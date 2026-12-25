@@ -87,6 +87,7 @@ final class DrawnMap {
     }
     func press(_ part:MapPart) {if let key=part.press {engine.press(key)}}
     func play(_ hunt:AtlasData.Hunt) {engine.play(hunt.file,hunt.id)}
+    func person(_ key:String,_ work:String?) {engine.person(key,work)}
     func closeCard() {if card != nil {card=nil;engine.closeCard()}}
     func pick(_ found:@escaping @MainActor @Sendable (Bool)->Void) {
         engine.pick { hit in Task { @MainActor in found(hit) } }

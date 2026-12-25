@@ -56,7 +56,7 @@ final class AtlasModel {
     /// An event that opens at the start, by its number.
     @ObservationIgnored private var first:Int?
     /// Years to open with, and a longitude and latitude or another region to look at.
-    struct Look:Hashable {let from,to:Int;var at:[Double]?;var region:String?}
+    struct Look:Hashable {let from,to:Int;var at:[Double]?;var region:String?;var person:String?;var work:String?}
     @ObservationIgnored private var look:Look?
     init(area:String,chart:String,query:String,event:Int?=nil,look:Look?=nil) {
         discovery=false
@@ -82,6 +82,7 @@ final class AtlasModel {
 
     func start() {
         DrawnMap.shared.act={ [weak self] in self?.act($0) }
+        if events.isEmpty,let key=look?.person {DrawnMap.shared.person(key,look?.work)}
         camera.limit={ [weak self] lon,lat in self?.discovery==true ? 80:AtlasData.closest(lon,lat) }
         guard events.isEmpty,!failed else {return}
         do {

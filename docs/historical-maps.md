@@ -890,6 +890,29 @@ Years of homes are rounded to calendar years, and short stays are left out. The 
 
 Build: `python3 scripts/weimar.py` (with a folder for downloads also the portraits), then `scripts/campaigns.py`, `scripts/history.py` and `scripts/introductions.py`. `src/people.js` draws the panel for any theme with data in the same form.
 
+## German inventors
+
+**1800–1945 · German inventors** shows 85 inventors, scientists and founders, from Friedrich Krupp and Georg Henschel's family to Siemens, Bosch, Benz, Diesel, Virchow and Zuse, on the lands of [German history](#german-history). 69 signs mark their workshops, works and laboratories in the colour of nine fields, such as electricity, machines, steel, cars, flight, chemistry and medicine. Tap one for what was made there, by whom, and when it closed or was destroyed. More appear as you zoom in.
+
+Under **People** choose a person, or tap a portrait: the panel shows life, family, partners, teachers and rivals, inventions, stations and works, and the map draws the way from town to town. **Periods**, **Fields** and **Areas** jump to a time, hide a field or go to a region.
+
+- Lives, stations and works: the articles of the [Neue Deutsche Biographie](https://www.deutsche-biographie.de) for 80 of the people. The others and some events rest on the Historical Lexicon of Switzerland, the German patent office, the Deutsches Historisches Museum, company archives and foundations. Each person's page and each event names its own source.
+- The Siemens brothers: also *Werner von Siemens* (Siemens Historical Institute, 2016), Wolfgang König, *Sir William Siemens* (2020), and Martin Lutz, *Carl von Siemens* (2013). Facts only, no text or pictures.
+- Portraits: [Wikimedia Commons](https://commons.wikimedia.org), in the public domain or under CC0, CC BY and CC BY-SA, with author and licence below each. Five people have none, because no picture with a clear licence was found.
+
+Stations are rounded to calendar years and leave out short stays. Points of vanished works are approximate, often the district. The lines between stations are schematic. The texts name forced labour, weapons and gas warfare where the firms and people took part in them.
+
+`data/inventors.txt`, `data/art/inventors.txt` and `scripts/inventors.py` build `public/inventors`. Run the script after `scripts/history.py`.
+
+## World's fairs
+
+The region **World's fairs** shows 40 world's fairs and large international exhibitions, from the Great Exhibition in London in 1851 to Port-au-Prince in 1949, each at its grounds. The card of a fair leads to the inventions that were shown there, and the card of an invention back to the fair.
+
+- Dates, visitors and grounds: the source named with each event, among them [Belexpo](https://belexpo.be) for the Belgian fairs and the [National Diet Library](https://www.ndl.go.jp) of Japan, and the [Bureau International des Expositions](https://www.bie-paris.org). Numbers of visitors count tickets or visits, not people, and are left out where sources differ much.
+- Pictures: [Wikimedia Commons](https://commons.wikimedia.org), with author and licence below each. Port-au-Prince has none.
+
+`data/fairs.txt` lists the fairs, `data/invention-links-fairs.txt` their inventions.
+
 ## Prussia
 
 **1226–1947 · Prussia** appears by itself when you choose **Prussia**. It follows the Teutonic Order, Brandenburg and the kingdom to the end of the state in 1947. The borders change with the last visible year in 17 stages, from the conquest of the Order to the Free State. Buttons in the panel lead through them. Land gained since the stage before is yellow. The region adds 118 events, each with its source.
@@ -1241,7 +1264,7 @@ The switch **Ice** shows the sea ice and the ice shelves of both poles. It is of
 
 The card of an invention shows a picture, the events before and after it, and the themes to which it belongs.
 
-**Browse all inventions**, below the switch, opens them as a wall of drawings. Choose a period or one of 19 subjects, or search for an invention, place or inventor. One opens large with its text. The arrows lead to the next, and **Show on the map** to its place. `data/invention-subjects.txt` gives each drawing its subject, and `public/inventions/browse.json` holds the subjects, periods and inventions in English and German.
+**Inventions, inventors, fairs**, below the switch and on the start page, opens them as a wall of drawings, beside a wall of [inventors](#german-inventors) and one of [world’s fairs](#worlds-fairs). Choose a period or one of 19 subjects, or search for an invention, place or inventor. One opens large with its text. The arrows lead to the next, and **Show on the map** to its place. `data/invention-subjects.txt` gives each drawing its subject, and `public/inventions/browse.json` holds the subjects, periods and inventions in English and German.
 
 - Drawings: made for MapHistory, in `data/drawings`. They are simplified and show the kind of thing, not one exact model, so related inventions share one. `data/invention-drawings.txt` says which invention has which drawing.
 - Patent drawings: 50 inventions show a page of their US patent instead, cut out of the scans at [Google Patents](https://patents.google.com/) and listed in `data/invention-patents.txt`. Patents of the United States of this age are in the public domain.

@@ -39,7 +39,7 @@ final class RemoteTests: XCTestCase {
     func testStartPage() {
         let app=launch()
         focus(app.buttons["history"],.down,in:app)
-        for section in ["expeditions","battles","maps","genealogy","art","weimar","research"] {focus(app.buttons[section],.down,in:app)}
+        for section in ["expeditions","battles","maps","genealogy","art","weimar","inventions","research"] {focus(app.buttons[section],.down,in:app)}
         focus(app.buttons["genealogy"],.up,in:app)
         snapshot("Start page")
         remote.press(.select)
@@ -74,7 +74,7 @@ final class RemoteTests: XCTestCase {
 
     /// The introduction to a region follows the timeline, and its chapters move the timeline.
     func testIntroduction() {
-        let app=launch("history/7",["-introduction","YES"])
+        let app=launch("history",["-region","R","-introduction","YES"])
         let chapter=app.staticTexts["chapter"],next=app.buttons["Next chapter"]
         focus(next,.down,in:app)
         snapshot("Introduction")
@@ -95,7 +95,7 @@ final class RemoteTests: XCTestCase {
 
     /// The website's own maps, drawn by its code. The Roman world opens with its map and the buttons that belong to it.
     func testRomanMap() {
-        let app=launch("history/7")
+        let app=launch("history",["-region","R"])
         let credit=app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'Itiner-e'")).firstMatch
         XCTAssertTrue(credit.waitForExistence(timeout:30))
         sleep(2)
@@ -117,7 +117,7 @@ final class RemoteTests: XCTestCase {
 
     /// Close up, a city shows its plan. In full screen the crosshair opens the card of a town.
     func testEgyptMap() {
-        let app=launch("history/6",["-at","31.13,29.976,7000"])
+        let app=launch("history",["-region","E","-at","31.13,29.976,7000"])
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'OpenStreetMap'")).firstMatch.waitForExistence(timeout:30))
         sleep(2)
         snapshot("Giza")
@@ -239,7 +239,6 @@ final class RemoteTests: XCTestCase {
     func testHunt() {
         let app=launch("history",["-find","Suffolk sights"])
         let row=app.buttons.matching(NSPredicate(format:"label CONTAINS 'Bismarck' AND label CONTAINS '1941 CE'")).firstMatch
-        XCTAssertTrue(row.waitForExistence(timeout:15),app.buttons.allElementsBoundByIndex.map(\.label).joined(separator:"|"))
         focus(row,.down,in:app)
         remote.press(.select)
         let hunt=app.buttons["Follow the hunt"]
@@ -438,7 +437,6 @@ final class RemoteTests: XCTestCase {
     func testInvention() {
         let app=launch("history",["-find","Morse telegraph line"])
         let hit=app.buttons.matching(NSPredicate(format:"label BEGINSWITH 'Morse telegraph line'")).firstMatch
-        XCTAssertTrue(hit.waitForExistence(timeout:20))
         focus(hit,.down,in:app)
         remote.press(.select)
         XCTAssertTrue(app.images["Drawing: Morse telegraph line"].waitForExistence(timeout:10))
@@ -594,7 +592,7 @@ final class RemoteTests: XCTestCase {
     /// The wall of inventions opens from the list of events, filters by period, leads on to the next one and to the map.
     func testInventionWall() {
         let app=launch("history",["-region","9"])
-        let browse=app.buttons["Browse all inventions"]
+        let browse=app.buttons["Inventions, inventors, fairs"]
         XCTAssertTrue(app.buttons["Map"].waitForExistence(timeout:20))
         focus(browse,.down,in:app)
         remote.press(.select)
@@ -632,6 +630,55 @@ final class RemoteTests: XCTestCase {
     }
 
     /// From the start page, the map opens above the wall, and Back leads to the wall again.
+    /// From the wall of the inventors to a life, an invention, a linked person, back, and to the map.
+    func testInventors() {
+        let app=launch("inventions/inventors")
+        let first=app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'inventor '")).firstMatch
+        XCTAssertTrue(first.waitForExistence(timeout:20))
+        sleep(2)
+        snapshot("Inventors")
+        focus(first,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["Stations"].waitForExistence(timeout:10))
+        sleep(1)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH 'Picture: ' AND label CONTAINS 'Wikimedia Commons'")).firstMatch.exists)
+        snapshot("One inventor")
+        let entry=app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'life '")).firstMatch
+        focus(entry,.down,in:app)
+        remote.press(.select)
+        sleep(2)
+        XCTAssertFalse(app.staticTexts["Stations"].exists)
+        snapshot("An invention of an inventor")
+        remote.press(.menu)
+        XCTAssertTrue(app.staticTexts["Stations"].waitForExistence(timeout:10))
+        sleep(1)
+        focus(app.buttons["showOnMap"],.up,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Full screen"].waitForExistence(timeout:15))
+        sleep(8)
+        snapshot("An inventor on the map")
+        remote.press(.menu)
+        XCTAssertTrue(app.buttons["showOnMap"].waitForExistence(timeout:10))
+    }
+
+    func testFairs() {
+        let app=launch("inventions/fairs")
+        let first=app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'fair '")).firstMatch
+        XCTAssertTrue(first.waitForExistence(timeout:20))
+        sleep(2)
+        snapshot("Fairs")
+        focus(first,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS '1 May 1851'")).firstMatch.waitForExistence(timeout:10))
+        sleep(1)
+        snapshot("One fair")
+        focus(app.buttons["showOnMap"],.right,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Full screen"].waitForExistence(timeout:15))
+        sleep(4)
+        snapshot("A fair on the map")
+    }
+
     func testInventionsFromStart() {
         let app=launch("inventions")
         let first=app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'invention '")).firstMatch

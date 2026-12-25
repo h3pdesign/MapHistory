@@ -4,7 +4,8 @@ import {regions,studyRegions} from '../src/regions.js'
 import {category,colors,period,periods,shapes as pictograms,sitePeriod} from '../src/symbols.js'
 import {readDEM,readDetail} from '../src/geo.js'
 import {fromGrid} from '../src/relief.js'
-import {deflateRawSync} from 'node:zlib'
+import {promisify} from 'node:util'
+import {deflateRaw,deflateRawSync} from 'node:zlib'
 import {battles,loadBattle,wars} from '../src/battles/index.js'
 import {journeyGroups} from '../src/startJourneys.js'
 import {fleetOf} from '../src/fleet.js'
@@ -222,6 +223,28 @@ await save('rulers',Object.fromEntries(Object.entries(await load('public/genealo
 })))
 await save('inventions',{subjects:browse.subjects.map(([id,...name])=>({id,name})),periods:browse.periods.map(([from,to,...name])=>({from,to,name})),
   items:browse.inventions.map(([year,name,,subject,words])=>({id:known.get(year+name),subject,words}))})
+// Inventors with their life and works, and the world's fairs, as src/inventionGallery.js joins them with the events.
+{
+  const {groups,people,places,meetings,pictures,works,sources}=await load('public/inventors/map.json')
+  const picture=p=>p&&{author:p[1],licence:p[2]},years=(a,b)=>a===b?String(a):a+'–'+b
+  await save('inventors',{
+    groups:groups.map(([tone,...name],i)=>({id:String(i),tone,name})),
+    people:people.map(([id,group,,,en,de,born,died,english,german,homes],i)=>{
+      const mine=meetings.filter(m=>m[1].includes(i)),event=m=>known.get(m[0]+m[4])
+      return {id,group:String(group),name:[en,de],dates:born+'–'+died,text:[english,german],picture:picture(pictures[id]),
+        homes:homes.map(([at,a,b])=>({years:years(a,b),name:places[at].slice(2)})),
+        events:mine.filter(event).map(m=>({event:event(m),years:String(m[0]),name:m.slice(4,6),text:m.slice(6,8)})),
+        works:works.filter(w=>w[9].includes(i)).map(w=>({years:w[2]+(w[3]?'–'+w[3]:' –'),name:w.slice(7,9),text:w.slice(10,12),key:JSON.stringify(w)})),
+        links:mine.filter(m=>!event(m)).map(m=>({person:people[m[1].find(n=>n!==i)][0],years:String(m[0]),name:m.slice(4,6).map(x=>x.split(' · ').at(-1)),text:m.slice(6,8)})),
+        sources:sources[id].map(([words])=>words)}
+    }),
+    fairs:(await load('public/inventors/fairs.json')).flatMap(([year,name,en,de,first,last,millions,shown])=>{
+      const event=known.get(year+name)
+      return event?[{event,name:[en,de],first,last,millions,file:shown?'inventors/'+shown[0]+'.webp':undefined,picture:shown?{author:shown[2],licence:shown[3]}:undefined}]:[]
+    })
+  })
+  for(const file of (await readdir('public/inventors')).filter(f=>f.endsWith('.webp')))await copy('inventors/'+file)
+}
 // The start page with the coloured groups of the website. Wars with few battles share a group there.
 {
   const all=wars.map(({name,short,tone,fits})=>({name:pair(name),short:short||pair(name),tone,ids:battles.filter(fits).map(b=>b.id)})).filter(w=>w.ids.length)
@@ -229,7 +252,7 @@ await save('inventions',{subjects:browse.subjects.map(([id,...name])=>({id,name}
     journeys:journeyGroups.map(({name,tone,rows})=>({name,tone,rows:rows.map(([id,years,en,de=en])=>({id,years,name:[en,de]}))}))})
 }
 await save('studies',[...studies,...registers].map(([r,m])=>({id:r.id,title:r.title,register:m.kind==='register'})))
-for(const id of ['header','history','expeditions','battles','maps','research','genealogy','art','music','weimar'])await copy('start/'+id+'.webp','start-'+id+'.webp')
+for(const id of ['header','history','expeditions','battles','maps','research','genealogy','art','music','weimar','inventions'])await copy('start/'+id+'.webp','start-'+id+'.webp')
 await save('symbols',{
   categories:Object.entries(colors).map(([id,color])=>({id,title:pair(id),color,shape:pictograms[id]})),
   periods:Object.entries(periods).map(([id,[,,color]])=>({id,title:pair(id),color}))
@@ -396,3 +419,10 @@ await save('questions',{
     charts:['en','de'].map(lang=>shapes(chart(q.id,results,lang)))})),
   gaps:content.luecken.map(l=>[l.en,l.de]),sources:content.quellen.map(q=>q[0])
 })
+
+// Pack what is not compressed yet. CollectionFiles in TV/Collections.swift unpacks it and lists the same kinds of files.
+const packed=/\.(json|levels|course|coast|coastindex|shoal|hull|rope|mesh|index|rgba)$/
+const files=(await readdir(out,{recursive:true})).filter(file=>packed.test(file)),pack=promisify(deflateRaw)
+await Promise.all(Array.from({length:8},async()=>{
+  for(let file;file=files.pop();)await writeFile(out+'/'+file,await pack(await readFile(out+'/'+file)))
+}))

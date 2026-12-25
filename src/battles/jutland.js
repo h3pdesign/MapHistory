@@ -1,5 +1,6 @@
 import {seaBattle} from './build.js'
-import {tracks,through,headingOf,min,place} from './jutland-tracks.js'
+import {tracks,min,place} from './jutland-tracks.js'
+import {through,headingOf} from './sailing.js'
 
 // Times are Greenwich Mean Time. Each phase is a stretch of the map and a scene of a few minutes in the 3D view.
 // Start of the phase; then the moment of the scene, its place in the phase, minutes shown, ship in the middle, nearest enemy, metres to her,

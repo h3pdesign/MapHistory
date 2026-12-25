@@ -72,6 +72,10 @@ struct AtlasTV: View {
             InventionsTV(wall:wall) { event,region in
                 browsing=false
                 model.visit(event,in:region)
+            } person: { person,work in
+                browsing=false
+                model.area=InventorData.area
+                DrawnMap.shared.person(person,work)
             }
         }
     }
@@ -350,7 +354,7 @@ private struct EventBrowser: View {
                     }.accessibilityElement(children:.contain).accessibilityLabel(tr("Topics","Themen"))
                     Switch(title:tr("Highlights only","Nur Höhepunkte"),on:$model.highlights)
                     Switch(title:tr("Inventions","Erfindungen"),on:$model.inventions).disabled(model.area=="9")
-                    Button(action:browse) {Label(tr("Browse all inventions","Alle Erfindungen durchblättern"),systemImage:"square.grid.2x2")}.buttonStyle(.tv)
+                    Button(action:browse) {Label(tr("Inventions, inventors, fairs","Erfindungen, Erfinder, Ausstellungen"),systemImage:"square.grid.2x2")}.buttonStyle(.tv)
                     Switch(title:tr("Art and music","Kunst und Musik"),on:$model.arts).disabled(model.area==ArtData.mark)
                     if let year=model.rulingYear {
                         NavigationLink(value:Destination.rulers(.init(area:model.area,year:year))) {Label(tr("Rulers and family trees","Herrscher und Stammbäume"),systemImage:"crown")}.buttonStyle(.tv)

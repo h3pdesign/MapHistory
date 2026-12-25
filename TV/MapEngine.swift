@@ -107,6 +107,8 @@ final class MapEngine: @unchecked Sendable {
     }
     /// Plays a campaign by day and hour, once its map is there.
     func play(_ file:String,_ id:String) {add { _=$0.code?.invokeMethod("play",withArguments:[file,id]) }}
+    /// Chooses an inventor, and one of the works, once the map of the inventors is there.
+    func person(_ key:String,_ work:String?) {add { _=$0.code?.invokeMethod("person",withArguments:[key,work ?? ""]) }}
     func closeCard() {add { _=$0.code?.invokeMethod("show",withArguments:[]) }}
     private func add(_ job:@escaping @Sendable (MapEngine)->Void) {gate.withLock {jobs.append(job);gate.signal()}}
 
@@ -141,7 +143,7 @@ final class MapEngine: @unchecked Sendable {
         js.exceptionHandler={ _,error in
             NSLog("Maps: %@ %@",error?.toString() ?? "",error?.objectForKeyedSubscript("stack")?.toString() ?? "")
         }
-        let canvas=canvas,folder=folder
+        let canvas=canvas
         var buffer:JSValue?
         func set<T>(_ name:String,_ block:T) {native.setObject(block,forKeyedSubscript:name as NSString)}
         let keep:@convention(block) (JSValue)->Void={buffer=$0}
@@ -167,7 +169,7 @@ final class MapEngine: @unchecked Sendable {
         let measure:@convention(block) (Int,Double,String)->Double={canvas.measure($0,$1,$2)}
         let close:@convention(block) (Int,Int,Int,Int,Int,Int,Double,Double)->Void={canvas.close([$0,$1,$2,$3,$4],$5,$6,$7)}
         let trim:@convention(block) (Int,Double)->Void={canvas.trim($0,$1)}
-        let read:@convention(block) (String)->Any?={try? String(contentsOf:folder.appendingPathComponent($0),encoding:.utf8)}
+        let read:@convention(block) (String)->Any?={CollectionFiles.text($0)}
         let after:@convention(block) (Int,Double)->Void={ [weak self] id,wait in
             let ring:@Sendable (MapEngine)->Void={ _=$0.code?.invokeMethod("ring",withArguments:[id]) }
             if wait<=0 {self?.add(ring)} else {DispatchQueue.global().asyncAfter(deadline:.now()+wait/1000) { [weak self] in self?.add(ring) }}

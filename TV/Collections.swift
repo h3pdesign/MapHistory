@@ -1,12 +1,31 @@
 import SwiftUI
 import ImageIO
+import os
 
 enum CollectionFiles {
     static func url(_ file:String) -> URL {
         Bundle.main.bundleURL.appendingPathComponent("Collections").appendingPathComponent(file)
     }
+    /// Kinds of files that scripts/tv-collections.mjs packs. Keep the two lists the same.
+    private static let packed:Set=["json","levels","course","coast","coastindex","shoal","hull","rope","mesh","index","rgba"]
+    static func data(_ file:String) -> Data? {
+        let from=url(file)
+        guard let data=try? Data(contentsOf:from) else {return nil}
+        guard packed.contains(from.pathExtension) else {return data}
+        return try? (data as NSData).decompressed(using:.zlib) as Data
+    }
+    /// Reads many files at once, on all cores.
+    static func data(_ files:[String]) -> [String:Data] {
+        let read=OSAllocatedUnfairLock(initialState:[String:Data]())
+        DispatchQueue.concurrentPerform(iterations:files.count) { i in
+            guard let next=data(files[i]) else {return}
+            read.withLock { $0[files[i]]=next }
+        }
+        return read.withLock { $0 }
+    }
+    static func text(_ file:String) -> String? {data(file).flatMap { String(data:$0,encoding:.utf8) }}
     static func read<T:Decodable>(_ name:String) -> T? {
-        guard let data=try? Data(contentsOf:url(name+".json")) else {return nil}
+        guard let data=Self.data(name+".json") else {return nil}
         do {return try JSONDecoder().decode(T.self,from:data)}
         catch {
             assertionFailure("\(name).json: \(error)")
@@ -27,12 +46,12 @@ enum CollectionFiles {
 
 /// A place in the app that the start page or another view can open directly.
 enum Destination: Hashable {
-    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions,rulers(FamilyTrees.Start),art(ArtStart),expeditions(String?),journey(String),battles,battle(String),city(String),maps(String?),research(String?),questions
+    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),expeditions(String?),journey(String),battles,battle(String),city(String),maps(String?),research(String?),questions
 
     @MainActor @ViewBuilder var page:some View {
         switch self {
         case .history(let area,let chart,let query,let event,let look): AtlasTV(area:area,chart:chart,query:query,event:event,look:look)
-        case .inventions: InventionsPage()
+        case .inventions(let start): InventionsPage(start:start)
         case .rulers(let start): FamilyTV(start:start)
         case .art(let start): ArtTV(start:start)
         case .expeditions(let type): AtlasTV(journeys:type)
@@ -82,7 +101,7 @@ struct Section: Identifiable {
     /// The group that is open at the start.
     var first=0
 
-    @MainActor static let all:[Section]=[history,expeditions,battles,maps,genealogy,art,music,weimar,research]
+    @MainActor static let all:[Section]=[history,expeditions,battles,maps,genealogy,art,music,weimar,inventions,research]
 
     @MainActor private static var history:Section {
         let sheets:[(String,String,String)]=[("spruner500","c. 500 CE","Spruner"),("janvier1762","1762","Janvier"),("europe1812","1812","Andriveau-Goujon"),("sduk1844","1844","SDUK"),("rand1912","1912","Rand McNally")]
@@ -96,7 +115,7 @@ struct Section: Identifiable {
         })
         return Section(id:"history",title:["History of the World","Weltgeschichte"],
                        text:["Battles, politics, nature, inventions, people and culture on a globe with a timeline.","Schlachten, Politik, Natur, Erfindungen, Menschen und Kultur auf einem Globus mit Zeitleiste."],
-                       route:.history(area:"A"),entries:[Entry(title:["All inventions","Alle Erfindungen"],route:.inventions)]+cities+wide,tabs:groups+[maps])
+                       route:.history(area:"A"),entries:[Entry(title:["All inventions","Alle Erfindungen"],route:.inventions())]+cities+wide,tabs:groups+[maps])
     }
     /// Years of a theme, such as "221 BCE – 220" or "1839 to today", as spanText() of src/start.js writes them.
     private static func years(_ span:[Int])->[String] {
@@ -142,6 +161,13 @@ struct Section: Identifiable {
                 route:.art(.init(mode:"musician")),entries:[Entry(title:["All musicians","Alle Musiker"],route:.art(.init(mode:"musician")))]+[
                     ("Johann Sebastian Bach","bach"),("Wolfgang Amadeus Mozart","mozart"),("Ludwig van Beethoven","beethoven")].map { Entry(title:[$0.0,$0.0],route:.art(.init(person:$0.1))) })
     }
+    private static var inventions:Section {
+        Section(id:"inventions",title:["Inventions and inventors","Erfindungen und Erfinder"],
+                text:["Drawings of inventions, the people behind them and the fairs that showed them.","Erfindungen in Zeichnungen, ihre Köpfe und die Ausstellungen, die sie zeigten."],
+                route:.inventions(),entries:[
+                    Entry(title:["Inventions","Erfindungen"],route:.inventions()),Entry(title:["German inventors","Deutsche Erfinder"],route:.inventions(.init(kind:"inventors"))),
+                    Entry(title:["World’s fairs","Weltausstellungen"],route:.inventions(.init(kind:"fairs"))),Entry(title:["Works on the map","Werke auf der Karte"],route:.history(area:"ŝ"))])
+    }
     private static var weimar:Section {
         let times:[(Int,Int,[String])]=[(1775,1788,["The court of the Muses","Der Musenhof"]),(1789,1795,["Goethe finds Schiller","Goethe findet Schiller"]),
                                         (1796,1805,["Romantics in Jena","Romantiker in Jena"]),(1816,1832,["Visitors for old Goethe","Besuch beim alten Goethe"])]
@@ -183,7 +209,7 @@ struct CollectionHome: View {
     private static var start:[Destination] {
         #if DEBUG
         let parts=(UserDefaults.standard.string(forKey:"open") ?? "").split(separator:"/")
-        if parts.first=="inventions" {return [.inventions]}
+        if parts.first=="inventions",UserDefaults.standard.string(forKey:"region")==nil {return [.inventions(.init(kind:parts.count>1 ? String(parts[1]):"inventions",person:UserDefaults.standard.string(forKey:"person")))]}
         if parts.first=="genealogy" {return [.rulers(.init(person:UserDefaults.standard.string(forKey:"person"),throne:parts.count>1 ? String(parts[1]):nil))]}
         if parts.first=="art" {return [.art(.init(mode:parts.count>1 ? String(parts[1]):"works",work:UserDefaults.standard.string(forKey:"work"),person:UserDefaults.standard.string(forKey:"person")))]}
         if let section=Section.all.first(where:{ $0.id==parts.first ?? "" }) {
