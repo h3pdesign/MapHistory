@@ -1,6 +1,6 @@
 """Build public/arctic/map.json and public/antarctica/map.json for src/polarMap.js.
 
-    python3 scripts/polar.py DOWNLOADS
+    python3 scripts/polar.py DOWNLOADS [arctic|antarctica]
 
 DOWNLOADS holds
   psn25.nc, pss25.nc        NOAA/NSIDC Climate Data Record of sea ice concentration, monthly, public domain
@@ -69,20 +69,23 @@ def ice(file,lat0,lon0,month,land,north):
     region=outline(*median_ice(file,lat0,lon0,month,north))
     region=shapely.unary_union([p for p in shapely.get_parts(region.simplify(.06)) if p.geom_type=='Polygon' and p.area>1.5])
     sea=region.difference(land)
-    fill,edge=[],[]
+    fill,edge,whole=[],[],[]
     for w in range(-180,180,30):
         part=sea.intersection(box(w,-90,w+30,90))
         # Meridians need points between their ends, or they would bend on the flat map.
         for p in shapely.get_parts(part):
             if p.geom_type=='Polygon' and p.area>.15:
                 fill+=[packed(shapely.segmentize(r,5).coords[:-1]) for r in [p.exterior,*[h for h in p.interiors if Polygon(h).area>.15]]]
+        # Close up the fine coast of public/shore cuts the ice, so there it goes on beneath the land.
+        for p in shapely.get_parts(region.intersection(box(w,-90,w+30,90))) if north else []:
+            if p.geom_type=='Polygon':whole+=[packed(shapely.segmentize(r,5).coords[:-1]) for r in [p.exterior,*p.interiors]]
         line=region.boundary.intersection(box(w+.01,-89.5,w+29.99,89.5)).difference(land.buffer(.15))
         for piece in shapely.get_parts(shapely.line_merge(line)):
             if piece.length>1:
                 c=piece.coords
                 edge+=[packed(c[i:i+25]) for i in range(0,len(c)-1,24)]
     print(file,month,len(fill),'areas',len(edge),'edges')
-    return [fill,edge]
+    return [fill,edge,whole]
 
 def dip_pole(start):
     track,at=[],start
@@ -104,6 +107,7 @@ shelves=shapely.unary_union(geometry('ne_10m_antarctic_ice_shelves_polys.json'))
 rows=[line.split('|') for line in (ROOT/'data/polar.txt').read_text().splitlines() if line and line[0]!='#']
 number=lambda t:int(t) if t else 0
 for key,file,lat0,lon0,start in [('arctic','psn25.nc',90,-45,(-96.2,70.5)),('antarctica','pss25.nc',-90,0,(148.3,-71.7))]:
+    if sys.argv[2:] and key not in sys.argv[2:]:continue
     north=lat0>0
     near=land.intersection(box(-180,40,180,90)) if north else shapely.union_all([land.intersection(box(-180,-90,180,-50)),shelves,box(-180,-90,180,-84)])
     near=shapely.unary_union([p.simplify(.05) for p in shapely.get_parts(near) if p.area>.25]).buffer(0)
