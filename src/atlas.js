@@ -153,7 +153,7 @@ export function createAtlas(){
       <button id="saveRoute">GeoJSON exportieren</button>
       <details class="baseMap"><summary><span>Kartengrundlage</span><small id="baseName"></small></summary>
       <div class="sheetControl">
-        <label><img src="./roberts1784.webp" alt=""><span>Historische Karte<small id="chartCredit">Henry Roberts</small></span><input type="checkbox" role="switch" id="oldSheet" checked aria-label="Historische Karte"></label>
+        <label><img loading="lazy" src="./roberts1784.webp" alt=""><span>Historische Karte<small id="chartCredit">Henry Roberts</small></span><input type="checkbox" role="switch" id="oldSheet" checked aria-label="Historische Karte"></label>
         <select id="chartChoice" aria-label="Historische Karte">
           <optgroup label="Welt">
             <option value="roberts1784">1784 · Roberts</option>
@@ -633,7 +633,8 @@ export function createAtlas(){
     if(view.moving||turning)rest=setTimeout(draw,120)
     if(!turning)turner.drop()
     scene=view
-    const relief=picture=>paint?.({w,h,dpr,globe,lon,lat,turned,projection,blend:layer?0:blend,tilt,gain:Number(gain.value),tone:historical?tone.globe:null,dim:historical&&tone.dim||1,picture})
+    // On the way to the other section its sheet is not known yet.
+    const relief=picture=>paint?.({w,h,dpr,globe,lon,lat,turned,projection,blend:layer||requested!==historical?0:blend,tilt,gain:Number(gain.value),tone:historical?tone.globe:null,dim:historical&&tone.dim||1,picture})
     if(!turning)relief()
     const path=geoPath(projection,ctx)
     function stroke(shape,ink,width,fill){
@@ -1644,6 +1645,7 @@ export function createAtlas(){
     close:()=>el.close(),
     openExpedition,openRelief,openYears:(...args)=>chronicle.openYears(...args),openEvent:key=>chronicle.openEvent(key),
     async open(historyMode=false){
+      requested=historyMode
       el.showModal()
       if(!data){
         el.setAttribute('aria-busy','true')
