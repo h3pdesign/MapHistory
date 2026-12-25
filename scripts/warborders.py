@@ -13,6 +13,7 @@ from pathlib import Path
 import numpy as np
 import shapely
 from shapely.geometry import Polygon, box, shape
+from realms import coarse
 from shore import offshore, pack
 
 root = Path(__file__).resolve().parents[1]
@@ -130,7 +131,7 @@ def build(number, features):
     # Thin strips cut off from their state go to the neighbour with the longest common border.
     cells = settle(cells)
     europe = box(-12, 27, 50, 71)
-    write(folder / 'detail.json', [rings(c, 10000, lambda p: .00015 if europe.intersects(p) else .0005) for c in shapely.coverage_simplify(cells, .002)])
+    write(folder / 'detail.json', coarse([rings(c, 10000, lambda p: .00015 if europe.intersects(p) else .0005) for c in shapely.coverage_simplify(cells, .002)], 2))
     for state, area in zip(states, shapely.coverage_simplify(cells, .06)):
         state[6] = rings(area, 1000, lambda p: .02)
         state[:2] = NAMES[number].get(state[0], state[:2])
