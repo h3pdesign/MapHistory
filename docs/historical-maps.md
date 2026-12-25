@@ -53,7 +53,7 @@ In the view of all maps, several maps describe the same land for different years
 
 ## Borders in Asia
 
-`scripts/asia.py` gives the maps finer borders from Anatolia and Arabia to Japan and Indonesia, in about 250 years from 650 BCE to 1950. It runs after the scripts for the Balkans, the Holy Roman Empire and the rest of Europe, whose lines it keeps. The maps of Persia, Alexander, the Seleucids, India, the Caliphates, the Mongols, Timur, Siam, modern China, Russia and the Seven Years' War in India use them, and so do the maps of the overseas empires for their lands in Asia.
+`scripts/asia.py` gives the maps finer borders from Anatolia and Arabia to Japan and Indonesia, in 313 years from 650 BCE to 1950. It runs after the scripts for the Balkans, the Holy Roman Empire and the rest of Europe, whose lines it keeps. The maps of Persia, Alexander, the Seleucids, India, the Caliphates, the Mongols, Timur, Siam, modern China, Russia and the Seven Years' War in India use them, and so do the maps of the overseas empires for their lands in Asia.
 
 - Who held which land: [Cliopatria](https://doi.org/10.5281/zenodo.24518977) (CC BY 4.0). Its lines follow a coarse grid and can be 25 km and more off.
 - Borders by treaty or survey, such as the Amur from 1860 and the Durand Line from 1893: today's borders of [Natural Earth](https://www.naturalearthdata.com) (public domain) from the year of the treaty.
@@ -62,6 +62,8 @@ In the view of all maps, several maps describe the same land for different years
 - Where a desert or steppe has neither river nor ridge, the line has light bends of its own. They mean only that nobody knows its course.
 
 Many realms of Asia ruled over towns, oases and tribes rather than up to a line. The eastern limits of the Persian Empire and of Alexander are drawn by hand along the Indus and the Hyphasis.
+
+To rebuild, run `scripts/asia.py` after `scripts/europe.py`, then the scripts of these maps with the folder `fine` that it writes, and `scripts/cyprus.py` last. The file with all years is large, so give each script only the years it draws. The maps of Persia, the Seleucids and Russia keep lines that three or more years have in common once, in `shared.json`.
 
 **British India** from 1858 to 1946 shows its borders of the time from OpenHistoricalMap, state of 25 December 2026, with 23 princely states or groups of them on their own: Hyderabad, Mysore, Jammu and Kashmir, Rajputana, Kathiawar and others. Hundreds of smaller ones are not drawn apart. Goa, Daman, Diu and the French towns come from the same source. The growth of the East India Company before 1858 follows Cliopatria. In the Gulf the Trucial States and Kuwait follow Cliopatria for 1892 to 1970 and 1899 to 1921; their limits in the desert were not fixed at that time.
 

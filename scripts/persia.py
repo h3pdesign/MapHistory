@@ -321,7 +321,7 @@ if __name__=='__main__':
     with ProcessPoolExecutor() as pool:every=list(pool.map(fit,[realms for *_,realms in states]))
     for (first,last,year,_),fitted in zip(states,every):
         sets={}
-        for name,unit,tolerance,least in (('map',1000,.035,.02),('detail',5000,.004,.0015)):
+        for name,unit,tolerance,least in (('map',1000,.15,.02),('detail',5000,.006,.0015)):
             simple=shapely.coverage_simplify(shapely.set_precision([a for _,a in fitted],1e-5),tolerance)
             sets[name]=[rings(polygons(a),unit,least) for a in simple]
         write(f'detail{year}',sets['detail'])

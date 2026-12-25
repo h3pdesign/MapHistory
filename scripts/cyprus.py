@@ -209,6 +209,9 @@ def periods(land):
             year, realms = period['year'], period['realms']
             sheet = root / f'public/{name}/{year}.json'
             exact = json.loads(sheet.read_text()) if sheet.exists() else None
+            # Lines of many periods stand in shared.json and come first in the numbers, see common() in scripts/borders.py.
+            shared = json.loads((sheet.parent / 'shared.json').read_text()) if exact and exact.get('shared') else []
+            if exact: lines = shared + exact['lines']
             def add(en, de, kind, place):
                 realms.append([en, de, *place, kind, 0, []])
                 if exact: exact['realms'].append([])
@@ -230,7 +233,7 @@ def periods(land):
                     if exact:
                         # There the island and the sea around it are a ring of their own, which goes to the new owner.
                         before, after = (next(i for i, r in enumerate(realms) if r is x) for x in (old, new))
-                        def closed(numbers): return Polygon(np.concatenate([ring(exact['lines'][x], 1000) if x >= 0 else ring(exact['lines'][~x], 1000)[::-1] for x in numbers])).buffer(0)
+                        def closed(numbers): return Polygon(np.concatenate([ring(lines[x], 1000) if x >= 0 else ring(lines[~x], 1000)[::-1] for x in numbers])).buffer(0)
                         alone = [r for r in exact['realms'][before] if (area := closed(r)).contains(HEART) and AREA.buffer(1).contains(area)]
                         assert len(alone) == 1, (name, year)
                         exact['realms'][before].remove(alone[0])
@@ -245,8 +248,8 @@ def periods(land):
                 add(*GENOESE, GENOESE_YEARS[name], [33.86, 35.12])[6].append(hole)
                 if exact:
                     exact['lines'].append(pack(GENOA.exterior.coords, 1000))
-                    exact['realms'][n].append([len(exact['lines']) - 1])
-                    exact['realms'][-1].append([len(exact['lines']) - 1])
+                    exact['realms'][n].append([len(shared) + len(exact['lines']) - 1])
+                    exact['realms'][-1].append([len(shared) + len(exact['lines']) - 1])
                     sheet.write_text(json.dumps(exact, ensure_ascii=False, separators=(',', ':')))
             if (name, year) == ('iran', -650) and not any(r[0] == 'Kition' for r in realms):
                 near = AREA.buffer(.9)
