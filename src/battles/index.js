@@ -148,6 +148,8 @@ export const battles=[
     sides:['Prussia, Saxony and Hesse against France','Preußen, Sachsen und Hessen gegen Frankreich'],outcome:['The largest battle of the war. The Guard bleeds on the slope of Saint-Privat, but the French are shut up in Metz.','Die größte Schlacht des Krieges. Die Garde verblutet am Hang von Saint-Privat, doch die Franzosen werden in Metz eingeschlossen.']},
   {id:'sedan',year:1870,at:[4.94,49.702],name:['Sedan','Sedan'],date:['1 September 1870','1. September 1870'],place:['Ardennes, France','Ardennen, Frankreich'],
     sides:['Prussia, Bavaria and Saxony against France','Preußen, Bayern und Sachsen gegen Frankreich'],outcome:['Two armies close a ring around Sedan. Napoleon III surrenders, and his empire falls three days later.','Zwei Armeen schließen den Ring um Sedan. Napoleon III. ergibt sich, drei Tage später fällt sein Kaiserreich.']},
+  {id:'tsushima',sea:true,apart:true,year:1905,at:[129.9,34.6],name:['Tsushima','Tsushima'],date:['27 and 28 May 1905','27. und 28. Mai 1905'],place:['Strait of Korea and Sea of Japan','Koreastraße und Japanisches Meer'],
+    sides:['Japan against Russia','Japan gegen Russland'],outcome:['After a voyage half round the world the Russian Baltic Fleet is destroyed in a day and a night. Russia makes peace.','Nach einer Fahrt um die halbe Welt wird die russische Ostseeflotte in einem Tag und einer Nacht vernichtet. Russland schließt Frieden.']},
   {id:'jutland',sea:true,year:1916,at:[6,56.7],name:['Jutland (Skagerrak)','Skagerrak (Jütland)'],date:['31 May and 1 June 1916','31. Mai und 1. Juni 1916'],place:['North Sea, west of Denmark','Nordsee, westlich von Dänemark'],
     sides:['Britain against Germany','Großbritannien gegen Deutschland'],outcome:['250 ships meet in the largest naval battle of the First World War. Britain loses more ships and men, but the blockade of Germany holds.','250 Schiffe treffen in der größten Seeschlacht des Ersten Weltkriegs aufeinander. Die Briten verlieren mehr Schiffe und Männer, doch die Blockade Deutschlands bleibt.']},
   {id:'dday',year:1944,at:[-.62,49.39],near:[[-1.18,49.415],[-.989,49.397],[-1.317,49.409],[-.58,49.342],[-.458,49.335],[-.29,49.297],[-.274,49.242]],name:['D-Day, Normandy','D-Day, Normandie'],date:['6 June 1944','6. Juni 1944'],place:['From the Cotentin to the Orne, France','Vom Cotentin bis zur Orne, Frankreich'],
@@ -163,7 +165,8 @@ export const wars=[
   {name:'Napoleonic battles at sea',short:['Napoleon at sea','Napoleon zur See'],tone:'#1a6c80',fits:b=>b.sea&&!b.apart&&b.year<1816,sea:true},
   {name:'Other naval battles, 1799–1815',short:['Naval 1799–1815','Seekrieg 1799–1815'],tone:'#116654',fits:b=>b.apart&&b.year<1816,sea:true},
   {name:'Napoleonic battles on land',short:['Napoleon on land','Napoleon an Land'],tone:'#2a6099',fits:b=>!b.sea&&b.year>1790&&b.year<1816},
-  {name:'American Civil War',tone:'#a03a3f',fits:b=>b.year>1860&&b.year<1866},
+  {name:'American Civil War',tone:'#a03a3f',fits:b=>!b.apart&&b.year>1860&&b.year<1866},
+  {name:'Naval battles, 1827–1905',short:['Naval 1827–1905','Seekrieg 1827–1905'],tone:'#2f5f8f',fits:b=>b.apart&&b.year>1815&&b.year<1906,sea:true},
   {name:'Franco-Prussian War',tone:'#64509c',fits:b=>b.year===1870},
   {name:'First World War',tone:'#9a3f78',fits:b=>b.year>1913&&b.year<1919},
   {name:'Second World War',tone:'#5d6470',fits:b=>b.year>1938&&b.year<1946}
