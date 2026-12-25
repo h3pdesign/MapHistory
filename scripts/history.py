@@ -6,6 +6,7 @@ import sqlite3
 import tempfile
 from itertools import accumulate
 from pathlib import Path
+from urllib.parse import quote
 
 root = Path(__file__).resolve().parents[1]
 out = root / 'public/history'
@@ -28,8 +29,8 @@ INDEX,NOTES = 2048,64
 # û Hanseatic League, ß Peasants' War, á British civil wars, õ Wars of the Roses,
 # ò Normans in southern Italy and Sicily, í Reformation, à Malta, ù Normandy, è Republic of Venice, ï Gothic cathedrals, ì history of Switzerland, ã castles and palaces,
 # æ history of Australia, â Vietnam War with Laos and Cambodia,
-# ý National Socialism and Communism.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâý'
+# ý National Socialism and Communism, œ culture and art.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâýœ'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -587,6 +588,21 @@ def in_australia(x,y):
 for i,r in enumerate(events):
     if 'æ' not in r[2] and (r[15] in to_australia or r[9]=='Battle of the Coral Sea' or r[3]!='x' and '9' not in r[2] and (in_australia(r[5],r[6]) or australian.search(r[9]+' '+r[11]))):
         events[i]=(*r[:2],r[2]+'æ',*r[3:])
+# Culture and art: works and pieces of music from scripts/art.py, and events of other themes that data/art names. New ones
+# carry this mark alone, because every other theme shows them only with the switch for art and music.
+art=json.loads((root/'public/art/art.json').read_text())
+shared={line for line in (root/'data/art/events.txt').read_text().splitlines() if line and line[0]!='#'}|{w['e'] for w in art['works']+art['pieces'] if 'e' in w}
+for i,r in enumerate(events):
+    if f'{r[0]} {r[9]}' in shared:
+        events[i]=(*r[:2],r[2]+'œ',*r[3:])
+        shared.remove(f'{r[0]} {r[9]}')
+assert not shared,shared
+for w in art['works']+art['pieces']:
+    if 'e' in w:continue
+    by,museum=art['people'][w['by']],art['museums'].get(w.get('m'),{})
+    names=w['n'] if w['by'].startswith('anon-') else [f'{a}: {b}' for a,b in zip(by['n'],w['n'])]
+    page=next(u for u in (w.get('url'),w.get('g'),museum.get('url'),by.get('g'),'https://artsandculture.google.com/search?q='+quote(by['n'][0])) if u and u.startswith('https:'))
+    events.append((w['y'],w.get('ca',0),'œ','c',1+w.get('top',0),*places[w['place']],*names,*w['t'],page,'',None,None))
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
 assert len({(r[0],r[9]) for r in events})==len(events)

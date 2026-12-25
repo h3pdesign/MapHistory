@@ -1,0 +1,114 @@
+# Where the works are today: key|Wikidata QID|name EN|name DE|city EN|city DE. The place and website come from Wikidata.
+acropolis|Q421084|Acropolis Museum|Akropolismuseum|Athens|Athen
+athensmuseum|Q637187|National Archaeological Museum|Archäologisches Nationalmuseum|Athens|Athen
+delphi|Q636928|Delphi Archaeological Museum|Archäologisches Museum Delphi|Delphi|Delphi
+olympia|Q637038|Archaeological Museum of Olympia|Archäologisches Museum Olympia|Olympia|Olympia
+giulia|-|Villa Giulia|Villa Giulia|Rome|Rom
+capitoline|Q333906|Capitoline Museums|Kapitolinische Museen|Rome|Rom
+massimo|Q510071|Palazzo Massimo alle Terme|Palazzo Massimo alle Terme|Rome|Rom
+arapacis|Q3867996|Museum of the Ara Pacis|Museum der Ara Pacis|Rome|Rom
+trajan|Q192784|Forum of Trajan|Trajansforum|Rome|Rom
+vatican|Q182955|Vatican Museums|Vatikanische Museen|Vatican City|Vatikanstadt
+sistine|Q2943|Sistine Chapel|Sixtinische Kapelle|Vatican City|Vatikanstadt
+stpeter|Q12512|St Peter’s Basilica|Petersdom|Vatican City|Vatikanstadt
+luigi|Q638283|San Luigi dei Francesi|San Luigi dei Francesi|Rome|Rom
+vittoria|Q863593|Santa Maria della Vittoria|Santa Maria della Vittoria|Rome|Rom
+borghese|Q841506|Galleria Borghese|Galleria Borghese|Rome|Rom
+colonna|Q1971299|Palazzo Colonna|Palazzo Colonna|Rome|Rom
+pallavicini|Q1817132|Palazzo Pallavicini-Rospigliosi|Palazzo Pallavicini-Rospigliosi|Rome|Rom
+cerite|Q3328387|National Archaeological Museum|Archäologisches Nationalmuseum|Cerveteri|Cerveteri
+naples|Q637248|National Archaeological Museum|Archäologisches Nationalmuseum|Naples|Neapel
+villa|Q1241298|Villa of the Mysteries|Mysterienvilla|Pompeii|Pompeji
+reggio|Q519204|National Archaeological Museum|Archäologisches Nationalmuseum|Reggio Calabria|Reggio Calabria
+abatellis|Q1255652|Palazzo Abatellis|Palazzo Abatellis|Palermo|Palermo
+uffizi|Q51252|Uffizi Gallery|Uffizien|Florence|Florenz
+academyflorence|Q10855544|Galleria dell’Accademia|Galleria dell’Accademia|Florence|Florenz
+bargello|Q388448|Museo Nazionale del Bargello|Museo Nazionale del Bargello|Florence|Florenz
+opera|Q1200696|Museo dell’Opera del Duomo|Museo dell’Opera del Duomo|Florence|Florenz
+brancacci|Q1042634|Santa Maria del Carmine|Santa Maria del Carmine|Florence|Florenz
+novella|Q51175|Santa Maria Novella|Santa Maria Novella|Florence|Florenz
+sanmarcoflorence|Q13453137|Museo di San Marco|Museo di San Marco|Florence|Florenz
+felicita|Q1069665|Santa Felicita|Santa Felicita|Florence|Florenz
+loggia|Q839746|Loggia dei Lanzi|Loggia dei Lanzi|Florence|Florenz
+pisa|-|Pisa Baptistery|Baptisterium|Pisa|Pisa
+pistoia|Q1148335|Sant’Andrea|Sant’Andrea|Pistoia|Pistoia
+siena|Q869130|Museo dell’Opera del Duomo|Museo dell’Opera del Duomo|Siena|Siena
+sienahall|Q1190961|Palazzo Pubblico|Palazzo Pubblico|Siena|Siena
+scrovegni|Q963954|Scrovegni Chapel|Scrovegni-Kapelle|Padua|Padua
+santo|Q810139|Piazza del Santo|Piazza del Santo|Padua|Padua
+urbino|Q1080108|Galleria Nazionale delle Marche|Galleria Nazionale delle Marche|Urbino|Urbino
+mantua|Q1635704|Ducal Palace|Herzogspalast|Mantua|Mantua
+brera|Q150066|Pinacoteca di Brera|Pinacoteca di Brera|Milan|Mailand
+grazie|Q244952|Santa Maria delle Grazie|Santa Maria delle Grazie|Milan|Mailand
+accademia|Q338330|Gallerie dell’Accademia|Gallerie dell’Accademia|Venice|Venedig
+frari|Q224961|Santa Maria Gloriosa dei Frari|Santa Maria Gloriosa dei Frari|Venice|Venedig
+giorgio|Q713558|San Giorgio Maggiore|San Giorgio Maggiore|Venice|Venedig
+sanmarco|Q172988|St Mark’s Basilica|Markusdom|Venice|Venedig
+valletta|Q613619|St John’s Co-Cathedral|St. John’s Co-Cathedral|Valletta|Valletta
+louvre|Q19675|Louvre|Louvre|Paris|Paris
+orsay|Q23402|Musée d’Orsay|Musée d’Orsay|Paris|Paris
+cluny|Q1124095|Musée de Cluny|Musée de Cluny|Paris|Paris
+armee|Q1996069|Musée de l’Armée|Musée de l’Armée|Paris|Paris
+etoile|Q64436|Arc de Triomphe|Triumphbogen|Paris|Paris
+malmaison|Q684846|Château de Malmaison|Schloss Malmaison|Rueil-Malmaison|Rueil-Malmaison
+versailles|Q2946|Palace of Versailles|Schloss Versailles|Versailles|Versailles
+chantilly|Q1236032|Musée Condé|Musée Condé|Chantilly|Chantilly
+blois|Q4055|Château de Blois|Schloss Blois|Blois|Blois
+champmol|Q922303|Chartreuse de Champmol|Kartause Champmol|Dijon|Dijon
+epernay|-|Municipal Library|Stadtbibliothek|Épernay|Épernay
+bayeux|Q21631145|Bayeux Museum|Museum von Bayeux|Bayeux|Bayeux
+unterlinden|Q1851283|Unterlinden Museum|Museum Unterlinden|Colmar|Colmar
+dominicans|Q1237974|Dominican Church|Dominikanerkirche|Colmar|Colmar
+ng|Q180788|National Gallery|National Gallery|London|London
+british|Q6373|British Museum|British Museum|London|London
+bl|Q23308|British Library|British Library|London|London
+tate|Q195436|Tate Britain|Tate Britain|London|London
+wallace|Q1327919|Wallace Collection|Wallace Collection|London|London
+royal|Q1459037|Royal Collection|Royal Collection|London|London
+keble|Q1276338|Keble College|Keble College|Oxford|Oxford
+edinburgh|Q942713|National Galleries of Scotland|National Galleries of Scotland|Edinburgh|Edinburgh
+trinity|Q856559|Library of Trinity College|Bibliothek des Trinity College|Dublin|Dublin
+bavo|Q938154|St Bavo’s Cathedral|St.-Bavo-Kathedrale|Ghent|Gent
+sintjan|Q2432540|Sint-Janshospitaal|Sint-Janshospitaal|Bruges|Brügge
+antwerpcathedral|Q5901|Cathedral of Our Lady|Liebfrauenkathedrale|Antwerp|Antwerpen
+brusselsmuseum|Q377500|Royal Museums of Fine Arts|Königliche Museen der Schönen Künste|Brussels|Brüssel
+rijks|Q190804|Rijksmuseum|Rijksmuseum|Amsterdam|Amsterdam
+mauritshuis|Q221092|Mauritshuis|Mauritshuis|The Hague|Den Haag
+prado|Q160112|Museo del Prado|Museo del Prado|Madrid|Madrid
+tome|Q3139146|Church of Santo Tomé|Kirche Santo Tomé|Toledo|Toledo
+khm|Q95569|Kunsthistorisches Museum|Kunsthistorisches Museum|Vienna|Wien
+winterthur|Q689829|Kunst Museum Winterthur|Kunst Museum Winterthur|Winterthur|Winterthur
+pinakothek|Q154568|Alte Pinakothek|Alte Pinakothek|Munich|München
+neuepinakothek|Q170152|Neue Pinakothek|Neue Pinakothek|Munich|München
+glyptothek|Q162077|Glyptothek|Glyptothek|Munich|München
+antiken|Q707981|Staatliche Antikensammlungen|Staatliche Antikensammlungen|Munich|München
+pergamon|Q157298|Pergamon Museum|Pergamonmuseum|Berlin|Berlin
+berlin|Q165631|Gemäldegalerie|Gemäldegalerie|Berlin|Berlin
+altenational|Q162111|Alte Nationalgalerie|Alte Nationalgalerie|Berlin|Berlin
+dresden|Q4890|Gemäldegalerie Alte Meister|Gemäldegalerie Alte Meister|Dresden|Dresden
+kunsthalle|Q169542|Hamburger Kunsthalle|Hamburger Kunsthalle|Hamburg|Hamburg
+cologne|Q4176|Cologne Cathedral|Kölner Dom|Cologne|Köln
+wallraf|Q700959|Wallraf-Richartz-Museum|Wallraf-Richartz-Museum|Cologne|Köln
+hildesheim|Q167231|Hildesheim Cathedral|Hildesheimer Dom|Hildesheim|Hildesheim
+bamberg|Q5924|Bamberg Cathedral|Bamberger Dom|Bamberg|Bamberg
+naumburg|Q5938|Naumburg Cathedral|Naumburger Dom|Naumburg|Naumburg
+heidelberg|Q880794|Heidelberg University Library|Universitätsbibliothek Heidelberg|Heidelberg|Heidelberg
+lorenz|-|St Lorenz|St. Lorenz|Nuremberg|Nürnberg
+jakob|-|St James’s Church|St. Jakob|Rothenburg ob der Tauber|Rothenburg ob der Tauber
+coburg|Q561923|Veste Coburg|Veste Coburg|Coburg|Coburg
+residenz|Q156316|Würzburg Residence|Würzburger Residenz|Würzburg|Würzburg
+krakow|Q1450630|Czartoryski Museum|Czartoryski-Museum|Kraków|Krakau
+krakowmary|-|St Mary’s Basilica|Marienkirche|Kraków|Krakau
+gdansk|Q1968661|National Museum|Nationalmuseum|Gdańsk|Danzig
+poznan|Q1967614|National Museum|Nationalmuseum|Poznań|Posen
+skokloster|Q1891413|Skokloster Castle|Schloss Skokloster|Håbo|Håbo
+smk|Q671384|National Gallery of Denmark|Statens Museum for Kunst|Copenhagen|Kopenhagen
+thorvaldsens|Q1992413|Thorvaldsens Museum|Thorvaldsens Museum|Copenhagen|Kopenhagen
+hermitage|Q132783|Hermitage Museum|Eremitage|Saint Petersburg|Sankt Petersburg
+russian|Q211043|Russian Museum|Russisches Museum|Saint Petersburg|Sankt Petersburg
+tretyakov|Q183334|Tretyakov Gallery|Tretjakow-Galerie|Moscow|Moskau
+sophia|Q12506|Hagia Sophia|Hagia Sophia|Istanbul|Istanbul
+met|Q160236|Metropolitan Museum of Art|Metropolitan Museum of Art|New York|New York
+nga|Q214867|National Gallery of Art|National Gallery of Art|Washington|Washington
+getty|Q731126|J. Paul Getty Museum|J. Paul Getty Museum|Los Angeles|Los Angeles
+huntington|Q1400558|The Huntington|The Huntington|San Marino, California|San Marino, Kalifornien
