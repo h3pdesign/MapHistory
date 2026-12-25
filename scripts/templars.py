@@ -13,6 +13,7 @@ import shapely
 from shapely.geometry import box,shape
 from shapely.ops import unary_union
 import crusades,empires
+from realms import share
 from empires import KNOWN,at,rings,source
 
 # West of this lies the ocean, elsewhere the map fades.
@@ -258,7 +259,8 @@ def prepare():
     empires.LAND=unary_union([shape(f['geometry']).buffer(0).intersection(box(-13,27,48,62)) for f in json.load(open(source/'ne_10m_land.geojson'))['features']])
     crusades.WINDOW=WINDOW
     # Fine borders only for the Levant, to keep the file small.
-    crusades.rings=lambda area,within,unit,least:rings(area,within,unit,least) if area.centroid.x>30 else rings(area,.05,unit,max(least,.012))
+    crusades.LINE=.045
+    crusades.rings=lambda area,within,unit,least:rings(area,within,unit,least) if area.centroid.x>30 else rings(area,.055,unit,max(least,.02))
     crusades.LATIN={k:(en,de,1 if k in 'JTAE' else 0) for k,(en,de,_) in crusades.LATIN.items()}
     crusades.OWN=REALMS;crusades.PROVINCES='1115|1188|Oultrejordain|Oultrejordain|35.75,30.8'
     KNOWN.update(NEIGHBOURS)
@@ -321,5 +323,5 @@ if __name__=='__main__':
     with ProcessPoolExecutor(4,initializer=prepare) as pool:done=list(pool.map(period,PERIODS))
     prepare()
     land=empires.LAND.intersection(WINDOW)
-    save('map',dict(land=rings(land,.02,1000,.0015),periods=done,places=listed))
+    save('map',dict(land=rings(land,.02,1000,.0015),**share(done),places=listed))
     save('detail',dict(land=rings(land,.0012,10000,.00001)))

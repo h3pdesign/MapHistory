@@ -447,8 +447,9 @@ def period(job):
     for label,shapes in sorted(found.items(),key=lambda s:sum(a.area for a in s[1])):
         area=unary_union([s.buffer(.004,join_style='mitre') for s in shapes]).buffer(-.004,join_style='mitre')
         area=unary_union(parts(shapely.set_precision(shapely.make_valid(area),1e-5)))
-        if used:area=area.difference(used,grid_size=1e-5)
-        used=shapely.union(used,area,grid_size=1e-5) if used else area
+        # Without the lines and points that such cuts leave.
+        if used:area=unary_union(parts(area.difference(used,grid_size=1e-5)))
+        used=unary_union(parts(shapely.union(used,area,grid_size=1e-5))) if used else area
         areas.append([label,area])
     # Carry each area out to sea and over the strip of land the general coast of the source leaves free.
     open_=unary_union([window.difference(land),land.boundary.simplify(.03).buffer(.16,quad_segs=1)]).difference(used,grid_size=1e-5)
@@ -467,7 +468,7 @@ def period(job):
         if owner is not None and cell.area>.004:cells[owner].append(cell)
     done,rows,led=[],[],[]
     kept=[(label,unary_union(c)) for (label,_),c in zip(areas,cells) if c]
-    exact,wide=[dict(zip(kept_keys,shapely.coverage_simplify(list(shapes),t))) for kept_keys,shapes in [zip(*kept)] for t in (.003,.07)]
+    exact,wide=[dict(zip(kept_keys,shapely.coverage_simplify(list(shapes),t))) for kept_keys,shapes in [zip(*kept)] for t in (.003,.085)]
     for label,area in kept:
         near=area.buffer(.08)
         taken=collections.Counter(t for t,a in done if a.intersects(near))
@@ -486,7 +487,7 @@ def period(job):
     arcs,refs=cut([r for row in rows for r in row[7]])
     refs=iter(refs)
     save(folder,str(year),dict(lines=arcs,realms=[[next(refs) for _ in row.pop()] for row in rows]))
-    cover=unary_union(led).buffer(.06,quad_segs=2).simplify(.05) if led and (folder=='ottoman')==(year>1453) else shapely.Polygon()
+    cover=unary_union(led).buffer(.06,quad_segs=2).simplify(.05) if led and folder==('ottoman' if year>1453 else 'byzantium') else shapely.Polygon()
     print(folder,year,len(rows),'realms',flush=True)
     return dict(cover=rings(cover,0,100,.02),year=year,first=first,last=last,realms=rows,provinces=names)
 

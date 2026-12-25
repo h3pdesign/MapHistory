@@ -261,7 +261,7 @@ def period(job):
                 entry[1]=flat(shapely.union(entry[1],gain,**grid))
     near=unary_union([a.boundary for shapes in drawn.values() for a in shapes]).buffer(.012);shapely.prepare(near)
     net=shapely.union_all([exact(a.boundary) for _,a in areas],grid_size=1e-4)
-    arcs=[l.simplify(.008) if near.contains(l.interpolate(.5,normalized=True)) else smooth(l) for l in parts(linemerge(net),'LineString')]
+    arcs=[l.simplify(.008) if near.contains(l.interpolate(.5,normalized=True)) else smooth(l).simplify(.02) for l in parts(linemerge(net),'LineString')]
     owners=[a for _,a in areas];shapely.prepare(owners)
     cells=[[] for _ in areas]
     for cell in polygonize(shapely.union_all(arcs,grid_size=1e-4)):
