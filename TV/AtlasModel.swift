@@ -79,6 +79,8 @@ final class AtlasModel {
         let at=(UserDefaults.standard.string(forKey:"at") ?? "").split(separator:",").compactMap { Double($0) }
         if UserDefaults.standard.bool(forKey:"flat") {camera.set(flat:true)}
         if let id=UserDefaults.standard.string(forKey:"region") {area=id}
+        let years=(UserDefaults.standard.string(forKey:"years") ?? "").split(separator:",").compactMap { Int($0) }
+        if years.count==2 {range=(years[0],years[1]);preset=false;slice()}
         rails=UserDefaults.standard.bool(forKey:"rails")
         if at.count==3 {camera.jump(lon:at[0],lat:at[1],zoom:at[2])}
         if let event=events.first(where:{ $0.id==UserDefaults.standard.integer(forKey:"event") }) {visit(event)}
