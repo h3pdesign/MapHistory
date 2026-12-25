@@ -10,7 +10,8 @@ enum CollectionFiles {
     static func data(_ file:String) -> Data? {
         let from=url(file)
         guard let data=try? Data(contentsOf:from) else {return nil}
-        return packed.contains(from.pathExtension) ? try? (data as NSData).decompressed(using:.zlib) as Data:data
+        guard packed.contains(from.pathExtension) else {return data}
+        return try? (data as NSData).decompressed(using:.zlib) as Data
     }
     static func text(_ file:String) -> String? {data(file).flatMap { String(data:$0,encoding:.utf8) }}
     static func read<T:Decodable>(_ name:String) -> T? {
