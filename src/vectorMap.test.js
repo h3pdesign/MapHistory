@@ -67,11 +67,12 @@ test('An outline around the view still encloses all of it',()=>{
     }
   }
 })
-test('Routes are thinnest on the whole globe and grow steadily while zooming in',()=>{
+test('Routes are hairlines on the whole globe and grow steadily while zooming in',()=>{
   const wide=size=>3*slim(size,3),sizes=[2,4,8,20,60,128,1000]
-  assert.equal(wide(4),1.5)
-  assert.ok(sizes.every((size,i)=>!i||wide(size)>=wide(sizes[i-1]))&&wide(1000)<3)
+  assert.ok(wide(4)<.9)
+  assert.ok(sizes.every((size,i)=>!i||wide(size)>=wide(sizes[i-1])))
+  assert.equal(wide(1000),3)
   // Fine lines stay visible.
-  assert.equal(1.2*slim(3,1.2),.75)
-  assert.equal(slim(3,.6),1)
+  assert.equal(1.2*slim(3,1.2),.5)
+  assert.equal(slim(3,.4),1)
 })

@@ -77,12 +77,12 @@ export function heldLand(draw,id,campaigns){
     return true
   }
   function fronts(ctx,view){
-    const {size,seen,line}=begin(ctx,view),solid=strength(view.alpha),width=Math.max(1.6,Math.min(4,1.4+Math.log2(Math.max(1,size/4))*.45)),fine=width*slim(size,width)
+    const {size,seen,line}=begin(ctx,view),solid=strength(view.alpha),width=Math.max(1.6,Math.min(4,1.4+Math.log2(Math.max(1,size/4))*.45)),less=slim(size,width),fine=width*less
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round';ctx.setLineDash([])
     for(const item of data.stages[now][4])if(seen(item)){
       ctx.beginPath();line(item,true)
-      ctx.globalAlpha=solid*.9;ctx.strokeStyle=halo;ctx.lineWidth=fine+2.4;ctx.stroke()
+      ctx.globalAlpha=solid*.9;ctx.strokeStyle=halo;ctx.lineWidth=fine+2.4*less;ctx.stroke()
       ctx.globalAlpha=solid;ctx.strokeStyle=ink;ctx.lineWidth=fine;ctx.stroke()
       tappable(view,item.about,{lines:[item]})
     }
