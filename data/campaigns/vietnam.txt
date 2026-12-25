@@ -1,0 +1,152 @@
+# Campaigns of the wars in Vietnam, Laos and Cambodia, 1945 to 1975. Format in scripts/campaigns.py.
+# Stops and dates after the histories of the US Army, Marine Corps and Air Force named in docs/historical-maps.md.
+# Routes join documented places. Their course in between is approximate, above all in the mountains and in the air.
+# data/campaigns/coldwar.txt and colonies.txt tell the same wars in short.
+title | Campaigns | Feldzüge
+side N | #a8352b | Viet Minh, North Vietnam and Viet Cong | Viet Minh, Nordvietnam und Vietcong
+side F | #2f5fa8 | France | Frankreich
+side U | #1f6f8f | United States | USA
+side S | #3f7a3d | South Vietnam | Südvietnam
+side A | #7a5a9a | Other allies of South Vietnam and Laos | Andere Verbündete Südvietnams und Laos
+side O | #b07a1e | China and the Soviet Union | China und Sowjetunion
+side K | #6b3a2a | Khmer Rouge | Rote Khmer
+side R | #5b7d2a | Governments of Laos and Cambodia | Regierungen von Laos und Kambodscha
+
+= return1945 | 1945-1946 | 106.3,16,10 | 1945–46 The French return | 1945–46 Rückkehr der Franzosen
+A l 1945 | British and Indian troops | Britische und indische Truppen | September 1945 | September 1945 | Rangoon 96.16,16.8; Bangkok 100.6,13.91; Saigon 106.68,10.8
+O a 1945 | Chinese army disarms the Japanese | Chinesische Armee entwaffnet die Japaner | September 1945 | September 1945 | Mengzi 103.39,23.37; Lào Cai 103.95,22.49; Yên Bái 104.88,21.72; Hanoi 105.85,21.03
+F a 1945 | Into the Mekong delta | Ins Mekongdelta | October–November 1945 | Oktober–November 1945 | Saigon 106.68,10.77; Mỹ Tho 106.36,10.36; Vĩnh Long 105.97,10.25; Cần Thơ 105.78,10.04
+F s 1946 | Leclerc returns to Tonkin | Leclerc kehrt nach Tonkin zurück | February–March 1946 | Februar–März 1946 | Saigon 106.7,10.777; off Cape Varella 109.6,12.9; Gulf of Tonkin 107.6,18.8; Haiphong 106.75,20.8; Hanoi 105.85,21.03
+
+= lea | 1947 | 105.9,22,45 | 1947 Operation Léa | 1947 Operation Léa
+F l | Paratroopers on Bắc Kạn | Fallschirmjäger auf Bắc Kạn | 7 October 1947 | 7. Oktober 1947 | Hanoi 105.85,21.03; Bắc Kạn 105.83,22.15
+F a | Armoured column by Route 4 | Panzerkolonne auf der Route 4 | October 1947 | Oktober 1947 | Lạng Sơn 106.76,21.85; Thất Khê 106.47,22.25; Đông Khê 106.43,22.43; Cao Bằng 106.26,22.67; Nguyên Bình 105.95,22.65; Bắc Kạn 105.83,22.15
+F a | River column | Flusskolonne | October 1947 | Oktober 1947 | Hanoi 105.86,21.04; Việt Trì 105.42,21.31; Tuyên Quang 105.21,21.82; Chiêm Hóa 105.26,22.15
+
+= rc4 | 1950 | 106.5,22.2,70 | 1950 Route 4 | 1950 Route 4
+N a | Việt Minh on Route 4 | Việt Minh an der Route 4 | September–October 1950 | September–Oktober 1950 | Quảng Uyên 106.45,22.69; Đông Khê 106.43,22.43; Thất Khê 106.47,22.25; Lạng Sơn 106.76,21.85
+F r | Garrison of Cao Bằng | Besatzung von Cao Bằng | 3–8 October 1950 | 3.–8. Oktober 1950 | Cao Bằng 106.26,22.67; Nậm Nàng 106.33,22.5; Cốc Xá 106.38,22.38
+F a | Lepage’s relief column | Lepages Entsatzkolonne | 30 September – 7 October 1950 | 30. September – 7. Oktober 1950 | Lạng Sơn 106.75,21.84; Thất Khê 106.46,22.25; Đông Khê 106.42,22.42; Cốc Xá 106.38,22.38
+
+= delta1951 | 1951-1952 | 105.8,20.9,45 | 1951–52 Battles for the delta | 1951–52 Kampf um das Delta
+N a 1951 | Giáp at Vĩnh Yên | Giáp vor Vĩnh Yên | January 1951 | Januar 1951 | Thái Nguyên 105.84,21.59; Tam Đảo 105.64,21.45; Vĩnh Yên 105.6,21.31
+N a 1951 | Giáp at Mạo Khê | Giáp vor Mạo Khê | March 1951 | März 1951 | Lục Nam 106.4,21.3; Yên Tử 106.7,21.16; Mạo Khê 106.6,21.05
+N a 1951 | Giáp at the Đáy river | Giáp am Đáy | May–June 1951 | Mai–Juni 1951 | Thanh Hóa 105.78,19.81; Phủ Nho Quan 105.75,20.32; Ninh Bình 105.97,20.25
+F a 1951 | French advance to Hòa Bình | Französischer Vorstoß nach Hòa Bình | November 1951 | November 1951 | Hanoi 105.85,21.03; Xuân Mai 105.58,20.9; Hòa Bình 105.34,20.82
+F r 1952 | Retreat from Hòa Bình | Rückzug aus Hòa Bình | 22–24 February 1952 | 22.–24. Februar 1952 | Hòa Bình 105.34,20.81; Xuân Mai 105.58,20.89; Hanoi 105.85,21.02
+N a 1952 | Into the Thai country | Ins Land der Thai | October–November 1952 | Oktober–November 1952 | Yên Bái 104.88,21.72; Nghĩa Lộ 104.5,21.6; Sơn La 103.91,21.33; Nà Sản 104.03,21.22
+
+= laos1953 | 1953-1954 | 103.8,19.6,22 | 1953 Invasion of Laos | 1953 Einmarsch in Laos
+N a 1953 | Along the Nam Ou | Den Nam Ou hinab | April 1953 | April 1953 | Dien Bien Phu 103.02,21.39; Muong Khoua 102.5,21.08; Nam Bac 102.42,20.63; Pak Ou 102.21,20.05
+N a 1953 | To the Plain of Jars | Zur Ebene der Tonkrüge | April 1953 | April 1953 | Mộc Châu 104.63,20.84; Sam Neua 104.05,20.42; Ban Ban 103.55,19.63; Plain of Jars 103.18,19.45
+N a 1953 | To the Mekong | An den Mekong | December 1953 | Dezember 1953 | Vinh 105.68,18.67; Nape 105.07,18.3; Thakhek 104.82,17.4
+
+= dienbienphu | 1953-1954 | 104.5,20.4,24 | 1953–54 Dien Bien Phu | 1953–54 Điện Biên Phủ
+F l | Airlift to Dien Bien Phu | Luftbrücke nach Dien Bien Phu | November 1953 – May 1954 | November 1953 – Mai 1954 | Hanoi 105.85,21.03; Dien Bien Phu 103.016,21.386
+N a | Giáp to Dien Bien Phu | Giáp nach Dien Bien Phu | December 1953 – May 1954 | Dezember 1953 – Mai 1954 | Thái Nguyên 105.84,21.59; Yên Bái 104.88,21.72; Sơn La 103.91,21.33; Tuần Giáo 103.42,21.58; Dien Bien Phu 103.016,21.386
+F r 1953 | Evacuation of Lai Châu | Räumung von Lai Châu | December 1953 | Dezember 1953 | Lai Châu 103.16,22.06; Mường Pồn 103.03,21.6; Dien Bien Phu 103.01,21.4
+F r 1954 | Mobile Group 100 on Route 19 | Groupe mobile 100 auf der Route 19 | 24–28 June 1954 | 24.–28. Juni 1954 | An Khê 108.66,13.95; Mang Yang Pass 108.42,14.02; Pleiku 108,13.98
+
+= regroup1954 | 1954-1955 | 107.5,15,9 | 1954–55 Moving north and south | 1954–55 Umzug nach Nord und Süd
+F s | Refugees to the south | Flüchtlinge in den Süden | August 1954 – May 1955 | August 1954 – Mai 1955 | Haiphong 106.75,20.8; Gulf of Tonkin 107.6,18.8; off Cape Varella 109.6,12.9; Vũng Tàu 107.05,10.3; Saigon 106.7,10.777
+F l 1954 | Refugees by air | Flüchtlinge auf dem Luftweg | August–October 1954 | August–Oktober 1954 | Hanoi 105.85,21.03; Da Nang 108.2,16.05; Saigon 106.66,10.82
+N s | Viet Minh from Qui Nhơn | Viet Minh aus Qui Nhơn | 1954 – May 1955 | 1954 – Mai 1955 | Qui Nhơn 109.25,13.77; off Da Nang 108.9,16.3; Sầm Sơn 105.95,19.73
+N s | Viet Minh from Cà Mau | Viet Minh aus Cà Mau | 1954 – February 1955 | 1954 – Februar 1955 | Sông Đốc 104.8,9.04; off Côn Đảo 107.2,8.4; off Cape Varella 109.8,12.9; Sầm Sơn 105.95,19.73
+
+= trail | 1959-1975 | 106.8,15,11 | 1959–75 Ho Chi Minh Trail | 1959–75 Ho-Chi-Minh-Pfad
+N a | Ho Chi Minh Trail | Ho-Chi-Minh-Pfad | 1959–1975 | 1959–1975 | Vinh 105.68,18.67; Mụ Giạ Pass 105.8,17.67; Tchepone 106.23,16.7; Saravane 106.42,15.72; Attapeu 106.83,14.81; Ratanakiri 106.9,13.7; Snuol 106.43,12.07; Lộc Ninh 106.59,11.85
+N a 1959-1975 | Branch to the A Shau valley | Abzweig ins A-Shau-Tal | 1959–1975 | 1959–1975 | Tchepone 106.23,16.7; Ta Oi 106.65,16.1; A Shau Valley 107.25,16.25
+N a 1965-1975 | Branch to the Highlands | Abzweig ins Hochland | 1965–1975 | 1965–1975 | Attapeu 106.83,14.81; tri-border area 107.5,14.7; Đắk Tô 107.83,14.65
+N s 1961-1972 | Sea route of the North | Seeweg des Nordens | 1961–1972 | 1961–1972 | Haiphong 106.9,20.7; Paracel Islands 112.5,16.5; east of Côn Đảo 108.5,8.5; Cà Mau 104.75,8.7
+O a 1966-1970 | Sihanouk Trail | Sihanouk-Pfad | 1966–1970 | 1966–1970 | Sihanoukville 103.53,10.62; Kompong Speu 104.52,11.45; Phnom Penh 104.92,11.57; Kompong Cham 105.46,11.99; Snuol 106.43,12.07
+
+= laoswar | 1960-1973 | 102.8,18.8,18 | 1960–73 War in Laos | 1960–73 Krieg in Laos
+A a 1960 | Phoumi takes Vientiane | Phoumi nimmt Vientiane ein | November–December 1960 | November–Dezember 1960 | Savannakhet 104.75,16.56; Thakhek 104.82,17.4; Paksane 103.65,18.38; Vientiane 102.6,17.97
+N a 1960-1961 | Kong Le to the Plain of Jars | Kong Le zur Ebene der Tonkrüge | December 1960 – January 1961 | Dezember 1960 – Januar 1961 | Vientiane 102.6,17.97; Vang Vieng 102.45,18.93; Sala Phou Khoun 102.42,19.45; Plain of Jars 103.18,19.45
+O l 1960-1961 | Soviet airlift | Sowjetische Luftbrücke | December 1960 – 1961 | Dezember 1960 – 1961 | Hanoi 105.85,21.03; Sam Neua 104.05,20.42; Plain of Jars 103.18,19.45
+R r 1962 | Flight from Nam Tha | Flucht aus Nam Tha | May 1962 | Mai 1962 | Nam Tha 101.4,20.95; Vieng Phouka 101.06,20.68; Ban Houei Sai 100.41,20.28
+R a 1969 | Vang Pao on the Plain of Jars | Vang Pao auf der Ebene der Tonkrüge | August–September 1969 | August–September 1969 | Long Tieng 102.92,19.11; Xieng Khouang 103.37,19.34; Phonsavan 103.2,19.45
+N a 1970 | North Vietnamese towards Long Tieng | Nordvietnamesen gegen Long Tieng | February–March 1970 | Februar–März 1970 | Nong Het 103.98,19.5; Plain of Jars 103.18,19.45; Sam Thong 102.9,19.2; Long Tieng 102.92,19.11
+
+= sealift | 1950-1973 | 150,28,1.4 | Weapons and troops from abroad | Waffen und Truppen aus dem Ausland
+U s 1962-1973 | American supplies by sea | Amerikanischer Nachschub zur See | 1962–1973 | 1962–1973 | Oakland 237.6,37.79; central Pacific 190,30; Luzon Strait 121,20.2; off Cam Ranh 110,12; Vũng Tàu 107.05,10.25
+U l 1965-1973 | American soldiers by air | Amerikanische Soldaten auf dem Luftweg | 1965–1973 | 1965–1973 | Travis 238.06,38.27; Honolulu 202.1,21.32; Wake 166.64,19.28; Guam 144.92,13.58; Biên Hòa 106.82,10.97
+A s 1965-1973 | South Koreans | Südkoreaner | 1965–1973 | 1965–1973 | Busan 129.1,35.05; East China Sea 124.5,29; Luzon Strait 119.5,20.5; Qui Nhơn 109.27,13.75
+A s 1965-1971 | Australians and New Zealanders | Australier und Neuseeländer | 1965–1971 | 1965–1971 | Sydney 151.3,-33.85; Coral Sea 154.5,-22; Torres Strait 142.2,-10.5; Java Sea 111,-5.5; Vũng Tàu 107.05,10.25
+O a 1950-1972 | Supplies by rail from China | Nachschub auf der Bahn aus China | 1950–1972 | 1950–1972 | Nanning 108.31,22.83; Pingxiang 106.75,22.1; Lạng Sơn 106.76,21.85; Hanoi 105.85,21.03
+O s 1965-1972 | Soviet ships | Sowjetische Schiffe | 1965–1972 | 1965–1972 | Vladivostok 131.9,43.05; Korea Strait 129.8,34.6; East China Sea 122.6,27; Hainan 111.5,18.5; Haiphong 106.9,20.7
+
+= airwar | 1964-1970 | 105.8,17,9 | 1964–70 War in the air | 1964–70 Krieg in der Luft
+U l 1965-1968 | Rolling Thunder | Rolling Thunder | 2 March 1965–November 1968 | 2. März 1965–November 1968 | Korat 102.08,14.93; Thakhek 104.8,17.4; Hanoi 105.85,21.03
+U l 1964-1968 | Carrier aircraft from the gulf | Trägerflugzeuge aus dem Golf | August 1964–November 1968 | August 1964–November 1968 | Yankee Station 108,17.5; Vinh 105.7,18.68; Thanh Hóa 105.79,19.83; Haiphong 106.67,20.85
+U l 1969-1970 | Secret B-52 raids on Cambodia | Geheime B-52-Angriffe auf Kambodscha | March 1969 – May 1970 | März 1969 – Mai 1970 | Guam 144.92,13.58; Philippine Sea 126,12.5; South China Sea 112,10.8; Fishhook 106.4,11.75
+
+= landings1965 | 1965 | 108,14.7,20 | 1965 American troops land | 1965 Amerikanische Truppen landen
+U s | Marines land at Da Nang | Marines landen in Da Nang | 8 March 1965 | 8. März 1965 | Okinawa 127.7,26.2; Da Nang 108.2,16.1
+U a | Operation Starlite | Operation Starlite | 18–24 August 1965 | 18.–24. August 1965 | Chu Lai 108.7,15.41; An Cường 108.87,15.3; Vạn Tường 108.88,15.33
+U a | Air cavalry to Ia Drang | Luftkavallerie zum Ia Drang | November 1965 | November 1965 | An Khê 108.66,13.95; Pleiku 108,13.98; Ia Drang 107.72,13.57
+N a | North Vietnamese regiments to Plei Me | Nordvietnamesische Regimenter nach Plei Me | October 1965 | Oktober 1965 | Chư Prông 107.66,13.52; Plei Me 107.9,13.6
+
+= search | 1966-1967 | 107.3,12.9,18 | 1966–67 Search and destroy | 1966–67 Suchen und zerstören
+U a 1966 | Masher and White Wing | Masher und White Wing | January–March 1966 | Januar–März 1966 | An Khê 108.66,13.95; Phù Cát 109.05,13.96; Bồng Sơn 109.02,14.43; An Lão 108.9,14.6
+U a 1967 | Cedar Falls in the Iron Triangle | Cedar Falls im Eisernen Dreieck | January 1967 | Januar 1967 | Lai Khê 106.6,11.28; Bến Súc 106.45,11.15
+U a 1967 | Junction City in War Zone C | Junction City in der Kriegszone C | February–May 1967 | Februar–Mai 1967 | Lai Khê 106.6,11.28; Suối Đá 106.23,11.38; Katum 106.217,11.667
+U a 1967 | Hills around Đắk Tô | Hügel um Đắk Tô | November 1967 | November 1967 | Pleiku 108,13.98; Kon Tum 108,14.35; Đắk Tô 107.8,14.65; Hill 875 107.6,14.58
+
+= khesanh | 1968 | 106.9,16.7,90 | 1968 Khe Sanh | 1968 Khe Sanh
+N a | Siege of Khe Sanh | Belagerung von Khe Sanh | January–April 1968 | Januar–April 1968 | Tchepone 106.23,16.7; Lang Vei 106.65,16.6; Khe Sanh 106.73,16.65
+U l | Supply by air | Versorgung aus der Luft | January–April 1968 | Januar–April 1968 | Da Nang 108.2,16.05; Phú Bài 107.7,16.4; Khe Sanh 106.73,16.655
+U a | Operation Pegasus | Operation Pegasus | 1–15 April 1968 | 1.–15. April 1968 | Đông Hà 107.1,16.82; Cà Lu 106.87,16.72; Khe Sanh 106.74,16.65
+
+= tet | 1968 | 107,14,13 | 1968 Tet Offensive | 1968 Tet-Offensive
+N a | Tet Offensive on Huế | Tet-Offensive auf Huế | 31 January 1968 | 31. Januar 1968 | A Shau Valley 107.25,16.25; Huế 107.58,16.46
+U a | Marines to Huế | Marines nach Huế | 31 January – 25 February 1968 | 31. Januar – 25. Februar 1968 | Phú Bài 107.68,16.4; Huế 107.585,16.465
+N a | Tet Offensive on Saigon | Tet-Offensive auf Saigon | 31 January 1968 | 31. Januar 1968 | Tây Ninh 106.1,11.4; Củ Chi 106.5,11; Saigon 106.68,10.78
+N a | Tet Offensive on Buôn Ma Thuột | Tet-Offensive auf Buôn Ma Thuột | 30 January 1968 | 30. Januar 1968 | Mondulkiri 107.2,12.45; Buôn Ma Thuột 108.04,12.67
+N a | Tet Offensive in the delta | Tet-Offensive im Delta | 31 January 1968 | 31. Januar 1968 | Plain of Reeds 105.8,10.65; Mỹ Tho 106.36,10.36; Bến Tre 106.38,10.24
+
+= ashau | 1969 | 107.1,16.4,75 | 1969 A Shau valley | 1969 A-Shau-Tal
+U l | Dewey Canyon | Dewey Canyon | January–March 1969 | Januar–März 1969 | Vandegrift 106.92,16.7; Đa Krông valley 106.95,16.45; Laotian border 107,16.33
+U l | Hamburger Hill | Hamburger Hill | 10–20 May 1969 | 10.–20. Mai 1969 | Blaze 107.38,16.33; A Shau Valley 107.25,16.25; Đồng Ấp Bia 107.17,16.25
+
+= cambodia1970 | 1970-1971 | 105.6,11.7,30 | 1970–71 Cambodia | 1970–71 Kambodscha
+U a 1970 | Into Cambodia | Nach Kambodscha | May–June 1970 | Mai–Juni 1970 | Saigon 106.68,10.78; Tây Ninh 106.1,11.31; Snuol 106.43,12.07
+S a 1970 | South Vietnamese to Neak Luong | Südvietnamesen nach Neak Luong | April–May 1970 | April–Mai 1970 | Gò Dầu Hạ 106.27,11.09; Svay Rieng 105.8,11.09; Neak Luong 105.28,11.26
+S s 1970 | Boats up the Mekong | Boote den Mekong hinauf | May 1970 | Mai 1970 | Tân Châu 105.24,10.8; Neak Luong 105.28,11.26; Phnom Penh 104.93,11.57
+N a 1970 | North Vietnamese to the west | Nordvietnamesen nach Westen | April–June 1970 | April–Juni 1970 | Snuol 106.43,12.07; Kratie 106.02,12.49; Kompong Thom 104.89,12.71; Siem Reap 103.86,13.36
+R a 1971 | Chenla II | Chenla II | August–December 1971 | August–Dezember 1971 | Phnom Penh 104.92,11.57; Skoun 105.07,12.05; Kompong Thmar 105.12,12.5; Kompong Thom 104.89,12.71
+
+= lamson | 1971 | 106.6,16.7,80 | 1971 Lam Son 719 | 1971 Lam Son 719
+S a | Lam Son 719 | Lam Son 719 | February–March 1971 | Februar–März 1971 | Đông Hà 107.1,16.82; Khe Sanh 106.73,16.63; Lao Bảo 106.6,16.61; Aloui 106.42,16.66; Tchepone 106.23,16.7
+S r | Retreat from Laos | Rückzug aus Laos | March 1971 | März 1971 | Tchepone 106.23,16.68; Aloui 106.42,16.64; Khe Sanh 106.73,16.61
+
+= easter | 1972 | 107,14.2,14 | 1972 Easter Offensive | 1972 Osteroffensive
+N a | Easter Offensive in the north | Osteroffensive im Norden | 30 March–1 May 1972 | 30. März–1. Mai 1972 | Bến Hải 107.05,17; Đông Hà 107.1,16.82; Quảng Trị 107.2,16.75
+N a | Easter Offensive on Kon Tum | Osteroffensive auf Kon Tum | April–May 1972 | April–Mai 1972 | Attapeu 106.83,14.81; Tân Cảnh 107.82,14.67; Kon Tum 108,14.35
+N a | Easter Offensive on An Lộc | Osteroffensive auf An Lộc | April–June 1972 | April–Juni 1972 | Snuol 106.43,12.07; Lộc Ninh 106.59,11.85; An Lộc 106.61,11.65
+S a | Back to Quảng Trị | Zurück nach Quảng Trị | June–September 1972 | Juni–September 1972 | Mỹ Chánh 107.33,16.63; Quảng Trị 107.19,16.75
+
+= linebacker | 1972 | 107,18.5,10 | 1972 Linebacker | 1972 Linebacker
+U l | Mines at Haiphong | Minen vor Haiphong | 9 May 1972 | 9. Mai 1972 | Yankee Station 108,17.5; Haiphong 106.85,20.7
+U l | Linebacker from Thailand | Linebacker aus Thailand | May–October 1972 | Mai–Oktober 1972 | Udorn 102.79,17.385; Sam Neua 104.05,20.42; Hanoi 105.85,21.03
+U l | B-52 bombers from Guam | B-52-Bomber aus Guam | 18–29 December 1972 | 18.–29. Dezember 1972 | Guam 144.92,13.58; north of Luzon 121,19.8; off Cam Ranh 111,13; Thakhek 104.8,17.4; Hanoi 105.85,21.03
+U l | B-52 bombers from U-Tapao | B-52-Bomber aus U-Tapao | 18–29 December 1972 | 18.–29. Dezember 1972 | U-Tapao 100.98,12.68; Udorn 102.79,17.385; Yên Bái 104.88,21.72; Hanoi 105.84,21.05
+
+= final1975 | 1974-1975 | 107.8,13.6,11 | 1975 The final offensive | 1975 Die letzte Offensive
+N a 1974-1975 | Phước Long | Phước Long | December 1974 – 6 January 1975 | Dezember 1974 – 6. Januar 1975 | Bù Gia Mập 107.15,12.1; Bù Đăng 107.25,11.8; Đồng Xoài 106.89,11.53; Phước Bình 106.98,11.83
+N a 1975 | Buôn Ma Thuột | Buôn Ma Thuột | 10–18 March 1975 | 10.–18. März 1975 | Đức Lập 107.65,12.45; Buôn Ma Thuột 108.04,12.67; Khánh Dương 108.75,12.75; Nha Trang 109.18,12.25
+S r 1975 | Retreat from the Highlands | Rückzug aus dem Hochland | March 1975 | März 1975 | Pleiku 108,13.98; Cheo Reo 108.45,13.4; Tuy Hòa 109.3,13.09
+N a 1975 | Final offensive along the coast | Letzte Offensive an der Küste | March–April 1975 | März–April 1975 | Quảng Trị 107.2,16.75; Huế 107.58,16.46; Da Nang 108.2,16.05; Qui Nhơn 109.2,13.78; Nha Trang 109.18,12.24; Phan Rang 108.98,11.57; Xuân Lộc 107.24,10.93; Saigon 106.69,10.78
+N a 1975 | From the Highlands to Saigon | Vom Hochland nach Saigon | March–April 1975 | März–April 1975 | Buôn Ma Thuột 108.04,12.67; Đồng Xoài 106.89,11.53; Saigon 106.68,10.8
+N a 1975 | From the north-west to Saigon | Von Nordwesten nach Saigon | April 1975 | April 1975 | Tây Ninh 106.1,11.31; Trảng Bàng 106.36,11.03; Củ Chi 106.5,10.97; Saigon 106.66,10.82
+S s 1975 | Ships from Da Nang | Schiffe aus Da Nang | 25–30 March 1975 | 25.–30. März 1975 | Da Nang 108.25,16.12; off Cape Varella 109.7,12.9; Cam Ranh 109.25,11.85; Vũng Tàu 107.05,10.3
+
+= evacuation | 1975 | 112,12,7 | 1975 Evacuation of Saigon | 1975 Evakuierung von Saigon
+U l | Helicopters from Saigon | Hubschrauber aus Saigon | 29–30 April 1975 | 29.–30. April 1975 | Saigon 106.7,10.783; Vũng Tàu 107.08,10.34; Task Force 76 107.6,9.9
+S s | South Vietnam’s fleet to Subic Bay | Südvietnams Flotte nach Subic Bay | May 1975 | Mai 1975 | Vũng Tàu 107.05,10.3; Côn Sơn 106.75,8.6; South China Sea 113,11.5; Subic Bay 120.2,14.75
+
+= khmer1975 | 1975 | 104.6,11.2,24 | 1975 Phnom Penh | 1975 Phnom Penh
+K a | Khmer Rouge from the north | Rote Khmer von Norden | January–April 1975 | Januar–April 1975 | Oudong 104.75,11.82; Prek Phnou 104.83,11.67; Phnom Penh 104.91,11.57
+K a | Khmer Rouge along the Mekong | Rote Khmer am Mekong | January–April 1975 | Januar–April 1975 | Prey Veng 105.32,11.48; Neak Luong 105.28,11.26; Phnom Penh 104.94,11.54
+U l | Eagle Pull | Eagle Pull | 12 April 1975 | 12. April 1975 | Phnom Penh 104.93,11.56; Kampot 104.18,10.61; Gulf of Thailand 103.3,10.1
+U l | Marines to Koh Tang | Marines nach Koh Tang | 15 May 1975 | 15. Mai 1975 | U-Tapao 100.98,12.68; Koh Tang 103.13,10.3

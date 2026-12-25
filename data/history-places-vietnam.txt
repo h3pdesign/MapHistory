@@ -1,0 +1,63 @@
+VnThaiBinh 106.34 20.45 Thái Bình
+VnHueCitadel 107.578 16.468 Huế
+VnSaigon1945 106.70 10.776 Saigon
+VnHanoiAccord 105.854 21.027 Hanoi
+VnHanoi1946 105.846 21.035 Hanoi
+VnParisElysee 2.3165 48.8704 Paris · Élysée Palace~Paris · Élysée-Palast
+VnTuyenQuang 105.35 21.78 Tân Trào · Tuyên Quang
+VnDongKhe 106.43 22.42 Đông Khê
+VnVinhYen 105.60 21.31 Vĩnh Yên
+VnNaSan 104.03 21.22 Nà Sản
+VnSamNeua 104.05 20.415 Sam Neua
+VnMangYang 108.51 13.97 Đắk Pơ · Route 19
+VnHaiphong1954 106.68 20.865 Haiphong
+VnSaigonPalace 106.695 10.777 Saigon · Independence Palace~Saigon · Unabhängigkeitspalast
+VnQuynhLuu 105.63 19.14 Quỳnh Lưu
+VnBienHoa 106.82 10.96 Biên Hòa
+VnVientianeCoup 102.61 17.965 Vientiane
+VnTanLap 106.0 11.75 Tân Lập · Tây Ninh
+VnBanHinHeup 102.355 18.635 Hin Heup
+VnLongTieng 102.925 19.11 Long Tieng
+VnRanchHand 106.95 11.35 Đồng Nai forests~Wälder am Đồng Nai
+VnBenCat 106.60 11.15 Bến Cát
+VnApBac 106.19 10.43 Ấp Bắc
+VnSaigonMonk 106.6863 10.7748 Saigon
+VnBinhGia 107.28 10.645 Bình Giã
+VnPleiku 108.02 13.97 Pleiku
+VnAnnArbor -83.738 42.277 Ann Arbor, Michigan
+VnVanTuong 108.88 15.33 Vạn Tường
+VnQuiNhon 109.22 13.77 Qui Nhơn
+VnLongTan 107.25 10.57 Long Tân
+VnIronTriangle 106.47 11.14 Iron Triangle~Eisernes Dreieck
+VnKatum 106.217 11.667 Katum
+VnForrestal 108.1 19.15 Gulf of Tonkin~Golf von Tonkin
+VnConThien 106.98 16.91 Con Thien
+VnPentagon -77.056 38.871 Washington · Pentagon
+VnDakTo 107.60 14.58 Hill 875 · Đắk Tô~Hügel 875 · Đắk Tô
+VnLangVei 106.66 16.607 Lang Vei
+VnHueGraves 107.60 16.44 Huế
+VnWhiteHouse -77.0365 38.8977 Washington · White House~Washington · Weißes Haus
+VnHamburgerHill 107.175 16.253 Đồng Ấp Bia
+VnMidway -177.37 28.21 Midway
+VnHanoiHo 105.835 21.038 Hanoi
+VnXiengKhouang 103.18 19.45 Plain of Jars~Ebene der Tonkrüge
+VnWashingtonMall -77.03 38.889 Washington
+VnFishhook 106.40 11.73 Fishhook~Angelhaken
+VnSonTay 105.50 21.14 Sơn Tây
+VnNewYork -73.987 40.756 New York
+VnKompongThmar 105.12 12.50 Kompong Thmar
+VnHaiphongMines 106.80 20.78 Haiphong
+VnTrangBang 106.36 11.03 Trảng Bàng
+VnQuangTri 107.19 16.75 Quảng Trị
+VnGiaLam 105.885 21.04 Hanoi · Gia Lâm
+VnVientianeAccord 102.62 17.96 Vientiane
+VnTanSonNhut 106.66 10.815 Saigon · Tân Sơn Nhứt
+VnNeakLuong 105.28 11.26 Neak Luong
+VnPhuocLong 106.98 11.83 Phước Long
+VnBanMeThuot 108.04 12.67 Buôn Ma Thuột
+VnDaNang 108.22 16.07 Da Nang
+VnBabylift 106.72 10.85 Saigon
+VnXuanLoc 107.24 10.93 Xuân Lộc
+VnEaglePull 104.93 11.55 Phnom Penh
+VnKohTang 103.13 10.31 Koh Tang
+VnVientiane1975 102.612 17.97 Vientiane

@@ -90,11 +90,11 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
   function settle(years){
     if(focus&&years&&focus.span&&(years[0]!==focus.span[0]||years[1]!==focus.span[1]))pick(null)
   }
-  // Campaigns shared from another file already show with that file when several maps are together.
+  // Campaigns shared from another file, or told again in detail by one, already show with that file when several maps are together.
   function visible(years,together){
     settle(years)
     if(focus)return [focus.campaign]
-    const all=data.campaigns.filter(c=>!(together&&c.shared)&&(!years||overlaps(c.years,years)))
+    const all=data.campaigns.filter(c=>!(together&&(c.shared||c.again))&&(!years||overlaps(c.years,years)))
     return all.length>most?all.filter(c=>lead.includes(c.id)):all
   }
   function pick(next){
