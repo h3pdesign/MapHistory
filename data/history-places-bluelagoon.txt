@@ -1,0 +1,11 @@
+BlLondon -0.1055 51.514 London
+BlIsland -138 -12.3 The lost island (invented)~Die verlorene Insel (erfunden)
+BlTheatre -0.1323 51.5106 London · Prince of Wales Theatre
+BlNatal 31.05 -29.85 Coast of KwaZulu-Natal~Küste von KwaZulu-Natal
+BlYasawa 177.422 -16.893 Yasawa Islands, Fiji~Yasawa-Inseln, Fidschi
+BlBonchurch -1.187 50.6 Bonchurch, Isle of Wight
+BlAta -176.208 -22.331 ʻAta, Tonga
+BlNanuyaLevu 177.364 -16.962 Nanuya Levu, Fiji~Nanuya Levu, Fidschi
+BlYaduaTabu 178.287 -16.838 Yadua Tabu, Fiji~Yadua Tabu, Fidschi
+BlTaveuni 179.946 -16.905 Taveuni, Fiji~Taveuni, Fidschi
+BlMakena -156.44 20.63 Makena, Maui

@@ -1,0 +1,10 @@
+# Château de La Bussière
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|1150||~|-||poly:2.747218,47.746928 2.746814,47.746955 2.746283,47.747145 2.746157,47.747381 2.746205,47.747545 2.746393,47.747761 2.746721,47.747880 2.747147,47.747824 2.747517,47.747889 2.748446,47.747750 2.748684,47.747656 2.748750,47.747468 2.748495,47.747149 2.748551,47.746844 2.748404,47.746672 2.748089,47.746635
+g|9|1850||~|-||built:labussiere_today,14
+h|1||||-||waters:60
+q|3||||-||streams:40;2.73653,47.74049 2.75707,47.74049 2.75707,47.75431 2.73653,47.75431
+r|2|1850||~|-||every:segment;residential,living_street,unclassified,tertiary,secondary,primary,trunk;40;2.73653,47.74049 2.75707,47.74049 2.75707,47.75431 2.73653,47.75431
+f|1|1150|1549|?|Older castle|Ältere Burg|l:2.746800,47.747400|Its plan is not drawn, only its place is known here.|Ihr Grundriss ist nicht gezeichnet, nur der Ort ist hier angegeben.
+b|0|1550||~|Château de La Bussière|Schloss La Bussière|with:2.746673,47.747410,532|A fortress on a lake between the Loire and the Loing, damaged by Protestants in the wars of religion and rebuilt from about 1600. It is known as the castle of the anglers.|Eine Festung in einem See zwischen Loire und Loing, in den Religionskriegen von Protestanten beschädigt und ab etwa 1600 neu gebaut. Sie heißt das Schloss der Angler.
+x|3|1850||~|-||every:building;*;20;2.748454,47.746810 2.747993,47.746430 2.747350,47.746197 2.746623,47.746147 2.745923,47.746288 2.745357,47.746598 2.745010,47.747030 2.744936,47.747519 2.745146,47.747990 2.745607,47.748370 2.746250,47.748603 2.746977,47.748653 2.747677,47.748512 2.748243,47.748202 2.748590,47.747770 2.748664,47.747281

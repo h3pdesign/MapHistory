@@ -1,7 +1,9 @@
 # Castles of data/castles.txt that have no plan of their own: id longitude latitude and the plan of the town in which they are drawn, if any.
-# Points come from the labels of those plans; Arsuf, Safed and Shaizar have no plan yet.
+# Points come from the labels of those plans; Arsuf, Safed, Shaizar and Montoire have no plan yet.
 versailles 2.1207 48.80471 versailles
 krakcastle 36.29477 34.7568 krak
 arsuf 34.8067 32.1955
 safed 35.4955 32.9685
 shaizar 36.5665 35.268
+valkhof 5.8703 51.848 nijmegen
+montoire 0.8572 47.75

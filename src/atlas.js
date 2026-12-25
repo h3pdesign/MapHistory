@@ -248,7 +248,7 @@ export function createAtlas(){
     controlled=key
     chronicle?.renewDays()
     if(!key)return chronicle?.setMap(null)
-    const api={setYears:chronicle.setYears,years:chronicle.years,camera:historyCamera,home:chronicle.home,showRoutes:chronicle.showRoutes,showRoads:chronicle.showRoads,playDays:chronicle.playDays,playable:chronicle.offerDays,openRelief}
+    const api={setYears:chronicle.setYears,only:chronicle.only,years:chronicle.years,camera:historyCamera,home:chronicle.home,showRoutes:chronicle.showRoutes,showRoads:chronicle.showRoads,playDays:chronicle.playDays,playable:chronicle.offerDays,openRelief}
     const chart=charts[selectedChart],part=(source,...more)=>{
       const box=Object.assign(document.createElement('div'),{className:'mapControls'})
       if(source)source.controls?.(box,api,...more)

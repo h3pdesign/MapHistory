@@ -1,0 +1,65 @@
+# Voyages of the Danish and Brandenburg colonies. Format in scripts/campaigns.py.
+# Courses at sea are schematic and keep off the land. On the islands the ways are approximate.
+unit | 100000
+title | Voyages, revolts and wars | Reisen, Aufstände und Kriege
+side D | #b0607f | Denmark-Norway | Dänemark-Norwegen
+side H | #2f5d8a | Brandenburg-Prussia | Brandenburg-Preußen
+side E | #2b2230 | Enslaved people | Versklavte Menschen
+side A | #8a6a1e | Akwamu | Akwamu
+side F | #3f62b0 | French soldiers | Französische Soldaten
+
+= giedde1618 | 1618-1622 | 40,8,4 | 1618–22 Expedition to Ceylon and Tranquebar | 1618–22 Expedition nach Ceylon und Tranquebar
+D s 1618-1620 | Ove Giedde’s fleet | Flotte Ove Gieddes | 29 November 1618–September 1620 | 29. November 1618–September 1620 | Copenhagen 12.625,55.7; 12.62,55.72; 12.62,55.9; 12.66,56.03; 12.2,56.4; 11.6,57.2; 10.8,57.95; 9.5,57.95; 6.5,57.6; 0,59.2; -1.6,59.46; -4,59.6; -9,59; -14,55; -16,45; -20,30; -26,16; -29,-3; -28,-20; -12,-34; 18,-37; 40,-35; 62,-24; 70,-9; 78,3.5; 80.6,5.3; 82.3,6.2; 82.3,7.5; 81.6,8.6; Trincomalee 81.33,8.57; 81.5,9; 80.7,10; Tranquebar 79.87,11.02
+D s 1621-1622 | Giedde sails home | Heimreise Gieddes | 13 February 1621–4 March 1622 | 13. Februar 1621–4. März 1622 | Tranquebar 79.87,11.02; 80.7,10; 81.8,8.6; 82.4,7.4; 82.3,6.2; 80.6,5.3; 78,3.5; 70,-9; 62,-24; 40,-35; 18,-37; -12,-34; -12,-20; -22,-3; -30,20; -20,45; -16,56; -9,59; -4,59.6; -1.6,59.46; 0,59.2; 6.5,57.6; 9.5,57.95; 10.8,57.95; 11.6,57.2; 12.2,56.4; 12.66,56.03; 12.62,55.9; Copenhagen 12.625,55.7
+
+= carolusborg1658 | 1658 | -1.24,5.12,6000 | 1658 Carloff takes Carolusborg | 1658 Carloff nimmt Carolusborg
+D s | Carloff’s landing | Landung Carloffs | 8 February 1658 | 8. Februar 1658 | -4,4; -1.6,4.6; -1.27,5.03; Carolusborg -1.2425,5.1015
+
+= stthomas1672 | 1672 | -45,35,6 | 1672 Settlers to St Thomas | 1672 Siedler nach St. Thomas
+D s | Voyage of the Færø | Reise der Færø | 26 February–25 May 1672 | 26. Februar–25. Mai 1672 | Bergen 5.285,60.395; 5.025,60.400; 4.980,60.445; 4.940,60.450; 4.400,60.200; 1.5,61; -4,61; -14,52; -20,32; -35,18; -59,15.72; -61.6,15.74; -63.5,16.6; -64.4,17.9; -64.75,18.2; -64.922,18.29; -64.9255,18.321; Charlotte Amalie -64.929,18.337
+
+= guinea1680 | 1680-1681 | -2,30,5 | 1680–81 Brandenburg’s first voyage to Africa | 1680–81 Brandenburgs erste Reise nach Afrika
+H s 1680 | Wappen and Morian | Wappen und Morian | from 1680 | ab 1680 | Pillau 19.86,54.64; 19.6,54.8; 17,55.2; 15.5,54.8; 14.4,54.8; 13,55.05; 12.78,55.25; 12.7,55.5; 12.7,55.66; 12.62,55.9; 12.66,56.03; 12.2,56.4; 11.6,57.2; 10.8,57.95; 9.5,57.95; 6.5,57.6; 0,59.2; -1.6,59.46; -4,59.6; -9,59; -14,55; -16,45; -20,30; -19.8,22; -18.8,14; -14.5,8; -8,3.6; Cape Three Points -2.1,4.68
+H s 1681 | Morian returns alone | Morian kehrt allein zurück | August 1681 | August 1681 | Cape Three Points -2.1,4.68; -8,3.4; -20,5; -28,20; -20,45; -16,56; -9,59; -4,59.6; -1.6,59.46; 0,59.2; 6.5,57.6; 9.5,57.95; 10.8,57.95; 11.6,57.2; 12.2,56.4; 12.66,56.03; 12.62,55.9; 12.7,55.66; 12.7,55.5; 12.78,55.25; 13,55.05; 14.4,54.8; 15.5,54.8; 17,55.2; 19.6,54.8; Pillau 19.86,54.64
+
+= groeben1682 | 1682-1683 | -2.13,4.78,3000 | 1682–83 Groeben founds Groß Friedrichsburg | 1682–83 Groeben gründet Groß Friedrichsburg
+H s 1682-1683 | Kurprinz and Morian | Kurprinz und Morian | May 1682–1 January 1683 | Mai 1682–1. Januar 1683 | Pillau 19.86,54.64; 19.6,54.8; 17,55.2; 15.5,54.8; 14.4,54.8; 13,55.05; 12.78,55.25; 12.7,55.5; 12.7,55.66; 12.62,55.9; 12.66,56.03; 12.2,56.4; 11.6,57.2; 10.8,57.95; 9.5,57.95; 6.5,57.6; 0,59.2; -1.6,59.46; -4,59.6; -9,59; -14,55; -16,45; -20,30; -19.8,22; -18.8,14; -14.5,8; Sierra Leone -13.35,8.5; -13.6,7.6; Cape Mount -11.45,6.7; -10.9,6.2; -8,4; Cape Palmas -7.75,4.25; -5,4.7; -3.2,4.9; -2.2,4.7; Groß Friedrichsburg -2.135,4.779
+H s 1683 | By São Tomé home | Über São Tomé heim | 1683, Emden in July | 1683, Emden im Juli | Groß Friedrichsburg -2.135,4.779; -2.16,4.72; -1.8,4.4; São Tomé 6.72,.47; 6.5,1; 5.7,.8; 5.2,-.6; -20,2; -30,22; -21,35; -17,43; -14,42; -8,48.3; -5.6,49.2; -2,49.95; 0,50.4; 1.45,51.0; 2.4,51.8; 4,53.4; 6.45,53.65; 6.6,53.55; 6.9,53.44; Emden 7.03,53.33
+
+= oettinger1692 | 1692-1693 | -20,22,5 | 1692–93 A Brandenburg slave ship | 1692–93 Ein Sklavenschiff aus Brandenburg
+H s | Oettinger to Whydah | Oettinger nach Whydah | 1692–93 | 1692–93 | Emden 7.03,53.33; 6.9,53.44; 6.6,53.55; 6.45,53.65; 4,53.4; 2.4,51.8; 1.45,51.0; 0,50.4; -2,49.95; -5.6,49.2; -8,48.3; -14,42; -18.5,30; -19,24; -18.3,20.9; Arguin -17,20.3; -18.6,18; -18.8,14; -14.5,8; -8,3.6; -2.4,4.55; Groß Friedrichsburg -2.135,4.779; -2.16,4.72; -1.6,4.5; Whydah 2.085,6.27
+E s 1693 | 738 people in chains | 738 Menschen in Ketten | 1693 | 1693 | Whydah 2.085,6.27; 5.2,3; São Tomé 6.72,.47; 6.5,1; 5.7,.8; 5.2,-.6; 1.5,1; -20,1; -45,10; -59,15.72; -61.6,15.74; -63.5,16.6; -64.4,17.9; -64.75,18.2; -64.922,18.29; -64.9255,18.321; Charlotte Amalie -64.929,18.337
+H s 1693 | Lost to the French | An Franzosen verloren | 1693 | 1693 | Charlotte Amalie -64.929,18.337; -64.9255,18.321; -64.922,18.28; -64.3,18.15; -63.95,18.45; -63.7,18.8; -60,24; -40,38; -12,47.5
+
+= asameni1693 | 1693 | -.24,5.7,1500 | 1693 Akwamu takes Christiansborg | 1693 Akwamu nimmt Christiansborg
+A a | Asameni’s men | Männer Asamenis | June 1693 | Juni 1693 | Nyanoase -.33,5.87; -.27,5.72; Christiansborg -.1834,5.5475
+
+= egede1721 | 1721-1728 | -28,62,7 | 1721 Hans Egede sails to Greenland | 1721 Hans Egede fährt nach Grönland
+D s 1721 | Voyage of the Haabet | Reise der Haabet | spring–3 July 1721 | Frühjahr–3. Juli 1721 | Bergen 5.285,60.395; 5.025,60.400; 4.980,60.445; 4.940,60.450; 4.400,60.200; 1.5,61; -8,61; -25,60; -43,59; -48.5,60; -52,62; -52.7,63.8; Haabets Koloni -52.045,64.092
+D s 1728 | Colony moves inland | Umzug nach Godthåb | 1728 | 1728 | Haabets Koloni -52.045,64.092; -51.98,64.09; -51.85,64.12; Godthåb -51.754,64.176
+
+= revolt1733 | 1733-1734 | -64.745,18.34,3600 | 1733–34 Revolt on St John | 1733–34 Aufstand auf St. John
+E a 1733 | The fort falls | Das Fort fällt | 23 November 1733 | 23. November 1733 | Carolina -64.715,18.3465; -64.711,18.3462; Fortsberg -64.70571,18.3446
+E a 1733 | March on Durloe’s | Marsch auf Durloes Plantage | November 1733 | November 1733 | Carolina -64.715,18.3465; -64.733,18.3445; Catherineberg -64.761,18.3443; -64.775,18.345; Durloe -64.7855,18.3432
+F s 1734 | Help from Martinique | Hilfe aus Martinique | April 1734 | April 1734 | Martinique -61.12,14.58; -61.4,14.7; -62.5,16; -64.4,17.9; -64.75,18.2; -64.922,18.29; -64.9255,18.321; Charlotte Amalie -64.929,18.337; -64.9255,18.321; -64.922,18.29; -64.78,18.28; -64.692,18.292; -64.6945,18.31; Coral Bay -64.6995,18.334
+F a 1734 | Hunt for rebels | Jagd auf die Aufständischen | 29 April–27 May 1734 | 29. April–27. Mai 1734 | Coral Bay -64.713,18.344; -64.73,18.335; Reef Bay -64.743,18.331; -64.752,18.339; Cinnamon Bay -64.755,18.352
+
+= nicobars1755 | 1755-1756 | 87,9.5,14 | 1755 Colony on the Nicobars | 1755 Kolonie auf den Nikobaren
+D s | From Tranquebar to Great Nicobar | Von Tranquebar nach Groß-Nikobar | December 1755 | Dezember 1755 | Tranquebar 79.87,11.02; 80.6,10.9; 92.3,7.65; 93.3,7.62; 94.05,7.45; Great Nicobar 93.97,7.1
+
+= fredensborg1767 | 1767-1768 | -25,32,5 | 1767–68 The slave ship Fredensborg | 1767–68 Das Sklavenschiff Fredensborg
+D s 1767 | To the Gold Coast | Zur Goldküste | 24 June–1 October 1767 | 24. Juni–1. Oktober 1767 | Copenhagen 12.625,55.7; 12.62,55.72; 12.62,55.9; 12.66,56.03; 12.2,56.4; 11.6,57.2; 10.8,57.95; 9.5,57.95; 6.5,57.6; 0,59.2; -1.6,59.46; -4,59.6; -9,59; -14,55; -16,45; -20,30; -19.8,22; -18.8,14; -14.5,8; -8,3.6; -2,4.4; Christiansborg -.183,5.53
+E s 1768 | 265 people in chains | 265 Menschen in Ketten | 23 April–9 July 1768 | 23. April–9. Juli 1768 | Christiansborg -.183,5.53; .2,4.5; 1.5,1; -20,1; -45,10; -59,15.72; -61.6,15.74; -63.5,16.6; -64.3,17.85; -64.6,17.84; -64.7,17.82; Christiansted -64.703,17.752
+D s 1768 | Home, wrecked | Heimfahrt und Untergang | September–December 1768 | September–Dezember 1768 | Christiansted -64.703,17.752; -64.7,17.82; -64.3,18.1; -63.95,18.45; -63.7,18.8; -60,24; -40,42; -12,58; -4,59.6; -1.6,59.46; 0,59.2; 6.5,57.6; 8.6,58.1; Tromøy 8.86,58.43
+
+= galathea1845 | 1845-1847 | 90,10,4 | 1845–47 The corvette Galathea | 1845–47 Die Korvette Galathea
+D s 1845-1846 | Galathea to the Pacific | Galathea zum Pazifik | 1845–46 | 1845–46 | Copenhagen 12.625,55.7; 12.62,55.72; 12.62,55.9; 12.66,56.03; 12.2,56.4; 11.6,57.2; 10.8,57.95; 9.5,57.95; 6.5,57.6; 0,59.2; -1.6,59.46; -4,59.6; -9,59; -14,55; -16,45; -15.8,33; -16.4,32.4; Madeira -16.92,32.61; -17.6,32; -20,28; -26,16; -29,-3; -28,-20; -12,-34; 18,-37; 40,-35; 62,-24; 70,-9; 78,3.5; 80.6,5.3; 82.3,6.2; 82.4,7.4; 81.9,8.7; 80.7,10.2; Tranquebar 79.9,11.02; 82.5,14; Calcutta 88.05,21.1; 91,14; Nancowry 93.3,8.02; 93.3,7.62; 94.1,7.5; 95,6.4; 97.8,5.6; 100.1,3.3; 100.8,2.85; 101.6,2.3; 102.5,1.65; 102.9,1.4; 103.6,1.12; 104.15,1.24; 104.8,1.6; 106.6,.6; 108.3,-.6; 108.4,-1.9; 108.7,-3.7; Batavia 106.85,-5.95; 106.95,-5.6; 108.7,-3.8; 108.4,-1.9; 108.3,-.3; 106.9,1.3; 107.2,4.8; 109.7,6; 114.5,10.5; 118.5,13.5; 120.2,14.2; 120.5,14.27; Manila 120.7,14.45; 120.5,14.27; 120.2,14.2; 119.3,15; 118.5,19; Canton 113.75,21.9; 114.5,21.9; 118.6,22.9; 119,23.9; 120.2,25.1; 121.2,26.4; 123.3,30.1; 123,31.1; Shanghai 122.1,31.3; 126,31; 130.6,29.6; 139,33.2; 160,32; 195,22; 199.5,21; Honolulu 202.15,21.2
+D s 1846-1847 | Galathea sails home | Heimreise der Galathea | 1846–47 | 1846–47 | Honolulu -157.85,21.2; -154.0,5; Tahiti -149.6,-17.42; -148.5,-17.2; -135.0,-35; -90.0,-38; Valparaíso -71.75,-33; -73.5,-31.5; -76.0,-20; Callao -77.3,-12.1; -85.0,-25; -81.0,-50; -70.0,-57.5; -63.0,-55.5; -56.5,-53; -56.0,-45; Montevideo -55.8,-35.3; -51.0,-34.5; Rio -43.1,-23.2; -41.8,-23.4; -38.0,-22; -30.0,-5; -28.0,20; -18.0,48; -12.0,57; -4.0,59.6; -1.6,59.46; 0.0,59.2; 6.5,57.6; 9.5,57.95; 10.8,57.95; 11.6,57.2; 12.2,56.4; 12.66,56.03; 12.62,55.9; Copenhagen 12.625,55.7
+
+= freedom1848 | 1848 | -64.8,17.73,3000 | 1848 Freedom on St Croix | 1848 Freiheit auf St. Croix
+E a | March to Fort Frederik | Marsch zum Fort Frederik | 2–3 July 1848 | 2.–3. Juli 1848 | -64.803,17.725; -64.84,17.713; -64.87,17.713; Fort Frederik -64.8825,17.715
+D j | Von Scholten’s ride | Fahrt von Scholtens | 3 July 1848 | 3. Juli 1848 | Christiansted -64.7038,17.7455; -64.73,17.7285; -64.77,17.725; -64.803,17.7225; -64.84,17.7105; -64.87,17.7115; Fort Frederik -64.8825,17.7145
+
+= fireburn1878 | 1878 | -64.8,17.73,3000 | 1878 Fireburn on St Croix | 1878 Fireburn auf St. Croix
+E a | Revolt spreads | Aufstand breitet sich aus | 1–4 October 1878 | 1.–4. Oktober 1878 | Frederiksted -64.8815,17.713; -64.862,17.7; Carlton -64.845,17.6975; -64.82,17.708; Grove Place -64.803,17.725
+D a | Soldiers and militia | Soldaten und Miliz | 3 October 1878 | 3. Oktober 1878 | Christiansted -64.7038,17.7455; Anna’s Hope -64.7297,17.7302; -64.75,17.755; -64.78,17.762; -64.82,17.757; -64.855,17.745; La Grange -64.8715,17.7194

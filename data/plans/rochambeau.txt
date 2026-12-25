@@ -1,0 +1,8 @@
+# Château de Rochambeau
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|1550||~|-||poly:0.982097,47.795899 0.981833,47.795918 0.981652,47.796025 0.981343,47.796581 0.981483,47.796825 0.981882,47.796936 0.982266,47.796826 0.982499,47.796551 0.982594,47.796258 0.982464,47.796011
+h|1||||Plan d'Eau de Villiers-sur-Loir|Plan d'Eau de Villiers-sur-Loir|waters:60
+q|3||||-||streams:40;0.97172,47.78949 0.99228,47.78949 0.99228,47.80331 0.97172,47.80331
+r|2|1850||~|-||every:segment;residential,living_street,unclassified,tertiary,secondary,primary,trunk;40;0.97172,47.78949 0.99228,47.78949 0.99228,47.80331 0.97172,47.80331
+r|3|1550||~|-||every:segment;footway,path,pedestrian,steps,service,track;15;0.983656,47.795810 0.983194,47.795430 0.982550,47.795197 0.981823,47.795147 0.981122,47.795288 0.980556,47.795598 0.980209,47.796030 0.980134,47.796519 0.980344,47.796990 0.980806,47.797370 0.981450,47.797603 0.982177,47.797653 0.982878,47.797512 0.983444,47.797202 0.983791,47.796770 0.983866,47.796281
+b|0|1550||~|Château de Rochambeau|Schloss Rochambeau|with:0.981988,47.796413,534|Seat of the Vimeur family since the 16th century. Marshal Rochambeau, who led the French troops at Yorktown in 1781, rebuilt it and died here in 1807.|Seit dem 16. Jahrhundert Sitz der Familie Vimeur. Marschall Rochambeau, der 1781 die französischen Truppen bei Yorktown führte, baute es um und starb hier 1807.

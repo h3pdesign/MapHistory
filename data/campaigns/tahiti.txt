@@ -10,6 +10,7 @@ side F | #1d4f9e | French | Franzosen
 side W | #2e7a49 | Workers from China | Arbeiter aus China
 side G | #4a4a4a | German squadron | Deutsches Geschwader
 side A | #3f7d5c | Americans | Amerikaner
+side N | #6b5b95 | The Blue Lagoon (fiction) | Die blaue Lagune (Dichtung)
 
 + polynesia/settlement
 = duff | 1796-1797 | 40,-10,.9 | 1796–97 The Duff | 1796–97 Die Duff
@@ -33,9 +34,15 @@ F s 1897 | French ships to Raiatea | Französische Schiffe nach Raiatea | Januar
 = cotton | 1865 | 170,0,1.6 | 1865 Chinese workers | 1865 Chinesische Arbeiter
 W s 1865 | The Ferdinand Brumm from Hong Kong | Die Ferdinand Brumm aus Hongkong | arrived 25 March 1865 | Ankunft am 25. März 1865 | Hong Kong 114.2,22.2; 122,20.5; 145,28; 180,25; 205,0; 209.9,-17.3; 209.95,-17.85; Atimaono 210.53,-17.8
 = spee | 1914 | -145,-16,2.6 | 1914 Spee crosses the Pacific | 1914 Spee im Pazifik
-G s 1914 | Scharnhorst and Gneisenau | Scharnhorst und Gneisenau | 14 September – 12 October 1914 | 14. September – 12. Oktober 1914 | Apia -171.75,-13.75; Suwarrow -163.1,-13.1; Bora Bora -151.8,-16.5; Papeete -149.6,-17.5; Nuku Hiva -140.1,-9.0; Easter Island -109.45,-27.1
+G s 1914 | Scharnhorst and Gneisenau | Scharnhorst und Gneisenau | 14 September – 12 October 1914 | 14. September – 12. Oktober 1914 | Apia -171.75,-13.75; Suwarrow -163.1,-13.1; Bora Bora -151.83,-16.56; Papeete -149.6,-17.5; Nuku Hiva -140.1,-9.0; Easter Island -109.45,-27.1
 = freefrance | 1941-1942 | 130,-10,1.2 | 1941–42 Volunteers to Bir Hakeim | 1941–42 Freiwillige nach Bir Hakeim
 F s 1941 | The Pacific Battalion | Das Pazifikbataillon | 21 April – summer 1941 | 21. April – Sommer 1941 | Papeete 210.4,-17.5; Nouméa 166.4,-22.4; Sydney 151.3,-33.9; 146.8,-40; 114,-36; Fremantle 115.5,-32.1; Ceylon 80,5.5; Aden 45,12.3; Suez 32.55,29.8
 F a 1941-1942 | To Bir Hakeim | Nach Bir Hakeim | 1941–June 1942 | 1941–Juni 1942 | Suez 32.5,30; Cairo 31.25,30.05; El Alamein 28.95,30.8; Tobruk 23.95,32.05; Bir Hakeim 23.48,31.59
 = bobcat | 1942 | -115,10,1.8 | 1942 Convoy to Bora Bora | 1942 Geleitzug nach Bora Bora
 A s 1942 | Convoy of Operation Bobcat | Geleitzug der Operation Bobcat | January – 17 February 1942 | Januar – 17. Februar 1942 | Charleston -79.7,32.6; -74.3,20.3; Panama -79.85,9.5; Panama Pacific -79.5,8.7; -95,2; -125,-9; Bora Bora -151.8,-16.5
+# A novel, https://archive.org/details/bluelagoonromanc00stacrich. It gives no exact positions, so the places at sea are guesses. The view of all maps leaves it out.
+= bluelagoon | 1908 | -120,-14,1.6 | The Blue Lagoon, a novel | Die blaue Lagune, ein Roman
+again
+N s | The Northumberland burns | Die Northumberland brennt | fiction, 1908 | Dichtung, 1908 | New Orleans -89.4,28.8; -80,24.3; -36,-2; Cape Horn -67.3,-57.5; -95,-40; -110,-28; - -134,-14.6
+N s | The children’s boat | Das Boot der Kinder | fiction, 1908 | Dichtung, 1908 | - -134,-14.6; Shenandoah -135.8,-13.8; The lost island (invented) -138,-12.3
+N s | The father’s search | Die Suche des Vaters | fiction, 1908 | Dichtung, 1908 | San Francisco -122.6,37.75; -130,15; The lost island (invented) -137.6,-11.6
