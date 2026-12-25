@@ -446,7 +446,7 @@ Borders are approximate and stand for a longer time than the year on the button.
 Routes cover 30 campaigns, from the People's Crusade of 1096 to the Hospitallers' move to Malta in 1530. Nine of them are shared with the maps of Byzantium, the Caliphates, France, Germany, Denmark, Prussia and the Ottoman Empire. The region gathers about 160 events and also takes those of other maps that concern the crusades.
 
 - Neighbours: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Coasts: [Natural Earth](https://www.naturalearthdata.com), public domain. Within the Holy Roman Empire the borders were moved onto those of [German history](#german-history) from OpenHistoricalMap with `scripts/borders.py`.
-- Crusader states: drawn by hand in `scripts/crusades.py`. Cliopatria keeps their borders unchanged for generations. The lines here join the towns and castles that each side held at the time, after the New Catholic Encyclopedia and Treccani.
+- Crusader states: drawn by hand in `scripts/crusades.py`. Cliopatria keeps their borders unchanged for generations. The lines here join the towns and castles that each side held at the time, after the New Catholic Encyclopedia and Treccani. Between these places `scripts/levant.py` lets them follow rivers and ridges, so their windings look exact but are estimates.
 - Routes: `data/campaigns/crusades.txt`, after the article Crociate in the Enciclopedia Italiana and Encyclopedia.com. The course between the named places is approximate.
 - Events: `data/chronology-crusades.txt`, each with its own source.
 
