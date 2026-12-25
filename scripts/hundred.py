@@ -15,7 +15,7 @@ import collections,gzip,json,re,sys
 from pathlib import Path
 import numpy as np
 import shapely
-from realms import ZONE
+from realms import ZONE,coarse
 from shapely.geometry import LineString,box,shape
 from shapely.ops import linemerge,polygonize,unary_union
 
@@ -319,5 +319,8 @@ if __name__=='__main__':
     coast=exact(unary_union([WINDOW.difference(rough),rough.boundary.simplify(.03).buffer(.16,quad_segs=1),kingdom.simplify(.02).buffer(.35,quad_segs=2)]))
     near=unary_union([u.boundary.simplify(.01) for u in units.values()]).buffer(.03,quad_segs=1)
     shapely.prepare(near)
-    save('map',dict(land=rings(land,.01,1000,.0006),periods=[period(*p,rough,coast,near,kingdom,units,features) for p in PERIODS],places=towns))
+    done=[period(*p,rough,coast,near,kingdom,units,features) for p in PERIODS]
+    for p in done:
+        for realm in p['realms']:realm[6]=coarse(realm[6],3)
+    save('map',dict(land=rings(land,.01,1000,.0006),periods=done,places=towns))
     save('detail',dict(land=rings(land,.0012,10000,.00001)))

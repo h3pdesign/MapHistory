@@ -13,6 +13,7 @@ import shapely
 from shapely.geometry import Polygon, box, shape
 
 from borders import cut, load, packed, parts, save, seamless, solid, thinner
+from realms import coarse
 from shore import offshore
 
 # Year of the borders in public/gallia and the relation of France at that time. 1871 and 1942
@@ -63,4 +64,6 @@ for period in data['periods']:
     save(f'gallia/{year}', dict(lines=arcs, realms=[[next(refs) for _ in realm] for realm in rings]))
     for n, realm in enumerate(period['realms']): realm[6] = packed(wide[n], 1000, .01) if n in wide else []
     print(year, 'lost', round(lost.area, 2), 'gained', round(gained.area, 2), flush=True)
+for period in data['periods']:
+    for realm in period['realms']: realm[6] = coarse(realm[6], 3)
 save('gallia/map', data)
