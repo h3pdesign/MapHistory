@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Build public/<id>/stages.json: who held which land of a war on certain days. Needs shapely.
 
-Usage: python3 scripts/fronts.py COUNTRIES
-  COUNTRIES  countries-10m.json of the npm package world-atlas 2 (Natural Earth, public domain)
+Usage: python3 scripts/fronts.py COUNTRIES [ID …]
+  COUNTRIES  countries-10m.json of the npm package world-atlas 2 (Natural Earth, public domain).
+             - if no zone is part of a present country
+  ID         files to build, such as ww2. All without it
 
 data/fronts/<id>.txt describes the days for the states in public/<id>/map.json. Its lines, with # for comments:
 
@@ -13,6 +15,7 @@ data/fronts/<id>.txt describes the days for the states in public/<id>/map.json. 
   zone Gains | not now Hungary                      outside. "in" and points narrow it: "| now Poland in 14,50 18,50 …"
   show east1941 | 1941-12-05                        the stage that belongs to a campaign of data/campaigns
   usual 1942-11-01                                  the stage for a view of the whole war
+  note | Text | Text                                the line below the key, in place of that on fronts
 
   = 1941-12-05 | Caption | Bildunterschrift         a stage. What it does not mention stays as in the one before
   ~ East | Eastern Front | Ostfront | 30.2,59.9 …   a front of this day, longitude and latitude of its points
@@ -92,7 +95,7 @@ def steps(points):
 def numbers(text):
     return [tuple(map(float,p.split(','))) for p in text.split()]
 
-now = countries(sys.argv[1])
+now = {} if sys.argv[1]=='-' else countries(sys.argv[1])
 old_names,old_shapes = states_of('ww1')
 before = dict(zip(old_names,old_shapes))
 
@@ -100,7 +103,7 @@ def build(file):
     folder = file.stem
     names,shapes = states_of(folder)
     index = {n:i for i,n in enumerate(names) if n}
-    sides,own,zones,shows,usual,stages = {},{},{},{},None,[]
+    sides,own,zones,shows,usual,note,stages = {},{},{},{},None,None,[]
     lands,known = [],{}
     held,labels,fronts,lines,fresh = {},{},{},{},set()
     def number(state):
@@ -170,6 +173,7 @@ def build(file):
             elif word=='zone':zones[after] = rest[0]
             elif word=='show':shows[after] = rest[0]
             elif word=='usual':usual = after
+            elif word=='note':note = rest
             elif word=='=':
                 finish()
                 assert not stages or after>stages[-1][0]
@@ -195,8 +199,9 @@ def build(file):
             raise SystemExit(f'{file.name}:{count}: {error!r}\n{line[:120]}')
     finish()
     order = [s[0] for s in stages]
-    data = dict(sides=sides,usual=order.index(usual),shows={k:order.index(v) for k,v in shows.items()},zones=lands,stages=stages)
+    data = dict(sides=sides,usual=order.index(usual),shows={k:order.index(v) for k,v in shows.items()},zones=lands,stages=stages,**(dict(note=note) if note else {}))
     text = json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n'
     (root/'public'/folder/'stages.json').write_text(text)
     print(folder,len(stages),'stages,',len(lands),'zones,',len(text)//1024,'KB,',len(gzip.compress(text.encode()))//1024,'KB compressed')
-for file in sorted((root/'data/fronts').glob('*.txt')):build(file)
+for file in sorted((root/'data/fronts').glob('*.txt')):
+    if not sys.argv[2:] or file.stem in sys.argv[2:]:build(file)
