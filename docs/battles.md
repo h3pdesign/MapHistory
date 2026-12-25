@@ -222,6 +222,13 @@ Small vessels have kinds of their own: `corvette` (a small full-rigged ship), `g
 - **Sources.** H. W. Wilson, [Ironclads in Action](https://archive.org/details/ironcladsinactio0001wils), for both. For Heligoland also [Danish Naval History](http://www.navalhistory.dk/English/History/1848_1864/Heligoland1864.htm) and a [study of Roskilde University](https://ojs.ruc.dk/index.php/cnk/article/view/50/49) with the losses of each ship.
 - **Weak points.** Courses between the known moments are reconstructed, at Lissa above all the melee from 11:00 to 11:30. Assumed are the order inside the second and third Austrian wedge and which ironclad had which funnel colour. Guns of most ships at Lissa are left out for want of a source.
 
+### Coronel and the Falkland Islands 1914, River Plate 1939
+
+[Coronel](https://h3pdesign.github.io/MapHistory/#coronel) shows all nine ships in 8 phases, [the Falkland Islands](https://h3pdesign.github.io/MapHistory/#falklands) eleven ships in 11, the [River Plate](https://h3pdesign.github.io/MapHistory/#riverplate) all four ships of 13 December in 9 phases, to the scuttling on the 17th.
+
+- **Sources.** Corbett, [Naval Operations](https://archive.org/details/navaloperations01corb), vol. 1, for 1914. Harwood's [despatch](https://www.ibiblio.org/hyperwar/UN/UK/LondonGazette/37989.pdf), [NZHistory](https://nzhistory.govt.nz/war/battle-of-river-plate/the-battle) and [NavWeaps](https://www.navweaps.com/index_oob/OOB_WWII_Atlantic/OOB_WWII_River-Plate.php) for 1939.
+- **Weak points.** Positions are worked out from courses, speeds and ranges. Corbett calls the order of the ships off the Falklands uncertain from 15:30 to 16:17. The way of the Admiral Graf Spee is reconstructed from bearings and ranges, the British patrol off the river mouth is a sketch. Bristol, Macedonia, Canopus and Cumberland are not shown.
+
 ### Other battles of steamships
 
 `src/battles/sailing.js` sets up a battle by the clock. `sailing(lat, lon, last)` keeps the ways of all ships: `line` for a column in the wake of its leader, `form` for a new column from a time on, `all` for ships that turn together, `near` and `beside` for ships that keep their place by another one. A ship's log reads `13:00 23 11; 14:08 @34.6,130.2`: time, then course and knots, or the place she reaches by the next entry. `steamBattle()` takes these ways, the plan of the scenes and gunfire by the clock, and hands them to `seaBattle()`. `sinking` as `[from, to, list, trim]` lets a ship capsize or go down by the bow.
