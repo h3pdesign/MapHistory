@@ -224,10 +224,18 @@ def periods(land):
                     old[0], old[1] = owner[:2]
                     old[2], old[3] = centre
                 elif isinstance(owner, tuple) or old[0] != owner:
-                    assert not exact, (name, year)
                     new = add(*owner, centre) if isinstance(owner, tuple) else next(r for r in realms if r[0] == owner)
                     old[6][at:at + 1] = [] if own else [stored(r.coords) for p in parts(area.difference(around)) if p.area > .02 for r in (p.exterior, *p.interiors)]
                     new[6].append(stored(around.exterior.coords))
+                    if exact:
+                        # There the island and the sea around it are a ring of their own, which goes to the new owner.
+                        before, after = (next(i for i, r in enumerate(realms) if r is x) for x in (old, new))
+                        def closed(numbers): return Polygon(np.concatenate([ring(exact['lines'][x], 1000) if x >= 0 else ring(exact['lines'][~x], 1000)[::-1] for x in numbers])).buffer(0)
+                        alone = [r for r in exact['realms'][before] if (area := closed(r)).contains(HEART) and AREA.buffer(1).contains(area)]
+                        assert len(alone) == 1, (name, year)
+                        exact['realms'][before].remove(alone[0])
+                        exact['realms'][after].append(alone[0])
+                        sheet.write_text(json.dumps(exact, ensure_ascii=False, separators=(',', ':')))
             if name in GENOESE_YEARS and 1374 <= year <= 1464 and not any(r[0] == GENOESE[0] for r in realms):
                 held = [(n, r) for n, r in enumerate(realms) if holds(r) is not None]
                 (n, king), = held
