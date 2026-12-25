@@ -1,5 +1,6 @@
 import {begin,course,free,read,strength,town,vectors,write} from './vectorMap.js'
 import {language} from './i18n.js'
+import {castlePlans} from './castlePlans.js'
 
 // Castles and palaces of Europe and the crusader castles. The sign of each follows the years, from the first castle to the
 // palace, the fortress or the ruin that it became. scripts/castles.py builds the data, castlePlans.js names the ground plans.
@@ -42,6 +43,13 @@ export const stateIn=(dates,year)=>year===undefined?dates.at(-1)[0]:dates.findLa
 export function castlesMap(draw){
   const at=[0,0,0],hidden=new Set(),pictures=new Map(),shapes={}
   let castles,loading
+  // Over an open plan the neighbours keep their signs, for castles stand close together on the Rhine. The plan in the middle
+  // of the view shows its castle itself, and so does the plan of a town.
+  const near=1400,reach=new Map(castlePlans.map(({id,box:[w,s,e,n],inside})=>[id,inside?[w-.1,s-.1,e+.1,n+.1]:[w,s,e,n]]))
+  const open=(plan,lon,lat)=>{
+    const [w,s,e,n]=reach.get(plan)||[1,1,0,0]
+    return lon>w&&lon<e&&lat>s&&lat<n
+  }
   function load(){
     return loading??=read('castles/map').then(data=>{
       castles=data.map(([rank,dates,lon,lat,en,de,text,german,source,plan])=>({
@@ -69,13 +77,13 @@ export function castlesMap(draw){
   function places(ctx,view,boxes=[]){
     if(!castles)return
     const {place,size}=begin(ctx,view),{globe,w,h,years,together}=view,german=Number(language==='de'),from=steps[Number(!!together)],year=years?.[1],large=together||size<14?5.5:size<40?7:9
-    const shown=[]
+    const shown=[],[lon,lat]=size>=near&&view.projection.invert?.([w/2,h/2])||[]
     ctx.save()
     ctx.globalAlpha=strength(view.alpha)
     for(const item of castles){
       if(size<from[item.rank])continue
       const state=stateIn(item.dates,year)
-      if(!state||hidden.has(state))continue
+      if(!state||hidden.has(state)||lon!==undefined&&open(item.place.plan,lon,lat))continue
       place(vectors(item.spot,globe),0,at)
       const [x,y,front]=at,r=large-item.rank*.8
       if(front<.05||x<-9||y<-9||x>w+9||y>h+9)continue
@@ -127,5 +135,5 @@ export function castlesMap(draw){
         :`${castles.length} castles and palaces. Each sign shows what stands there at the end of the chosen years. More appear as you zoom in, and nearly all have a ground plan.`),
       make('div','atlasHeading',german?'Gebiete':'Areas'),views)
   }
-  return {load,base(){},places,controls}
+  return {load,base(){},places,controls,ownNames:true}
 }

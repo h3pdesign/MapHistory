@@ -5,3 +5,4 @@ krakcastle 36.29477 34.7568 krak
 arsuf 34.8067 32.1955
 safed 35.4955 32.9685
 shaizar 36.5665 35.268
+valkhof 5.8703 51.848 nijmegen
