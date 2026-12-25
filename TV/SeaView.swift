@@ -286,6 +286,12 @@ final class SeaCanvas: MTKView {
             e.setVertexBuffer(each,offset:0,index:1)
             e.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:6,instanceCount:scene.puffs)
         }
+        if let each=buffer(scene.arrows),let p=pipeline("arrow") {
+            e.setRenderPipelineState(p)
+            e.setVertexBytes([Float(0),1],length:8,index:0)
+            e.setVertexBuffer(each,offset:0,index:1)
+            e.drawPrimitives(type:.line,vertexStart:0,vertexCount:2,instanceCount:scene.arrows.count/8)
+        }
         if let each=buffer(scene.beams),let p=pipeline("beam",.light) {
             e.setRenderPipelineState(p)
             e.setVertexBytes(Self.cone,length:4*Self.cone.count,index:0)

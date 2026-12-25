@@ -13,7 +13,7 @@ struct AtlasTV: View {
 
     init(area:String,chart:String,query:String,event:Int?=nil,look:AtlasModel.Look?=nil) {_model=State(initialValue:AtlasModel(area:area,chart:chart,query:query,event:event,look:look))}
     /// With a type of journey, or an empty text for all of them, the archive opens in place of Cook and Forster.
-    init(journeys:String?) {_model=State(initialValue:AtlasModel(journeys:journeys))}
+    init(journeys:String?,trip:String?=nil) {_model=State(initialValue:AtlasModel(journeys:journeys,trip:trip))}
 
     var body: some View {
         Workspace(full:full,docked:timeline && !model.discovery && model.tour==nil && model.sail==nil) {
@@ -72,6 +72,10 @@ struct AtlasTV: View {
             InventionsTV(wall:wall) { event,region in
                 browsing=false
                 model.visit(event,in:region)
+            } person: { person,work in
+                browsing=false
+                model.area=InventorData.area
+                DrawnMap.shared.person(person,work)
             }
         }
     }
@@ -350,7 +354,8 @@ private struct EventBrowser: View {
                     }.accessibilityElement(children:.contain).accessibilityLabel(tr("Topics","Themen"))
                     Switch(title:tr("Highlights only","Nur Höhepunkte"),on:$model.highlights)
                     Switch(title:tr("Inventions","Erfindungen"),on:$model.inventions).disabled(model.area=="9")
-                    Button(action:browse) {Label(tr("Browse all inventions","Alle Erfindungen durchblättern"),systemImage:"square.grid.2x2")}.buttonStyle(.tv)
+                    Button(action:browse) {Label(tr("Inventions, inventors, specials","Erfindungen, Erfinder, Specials"),systemImage:"square.grid.2x2")}.buttonStyle(.tv)
+                    Switch(title:tr("Art and music","Kunst und Musik"),on:$model.arts).disabled(model.area==ArtData.mark)
                     if let year=model.rulingYear {
                         NavigationLink(value:Destination.rulers(.init(area:model.area,year:year))) {Label(tr("Rulers and family trees","Herrscher und Stammbäume"),systemImage:"crown")}.buttonStyle(.tv)
                     }
@@ -634,6 +639,8 @@ private struct EventCard: View {
             }
             Text(tr(event.title)).font(.story(36)).fixedSize(horizontal:false,vertical:true)
             if let more,more.picture != nil {Drawing(more:more,title:tr(event.title),tr:tr,share:share)}
+            let works=ArtData.shared?.items(of:event) ?? []
+            if let first=works.first {Artwork(item:first,tr:tr,share:share)}
             Text(tr(event.note)).font(.copy).lineSpacing(4).fixedSize(horizontal:false,vertical:true)
             Text([event.source,URL(string:event.url)?.host()?.replacing(/^www\./,with:"") ?? ""].filter { !$0.isEmpty }.joined(separator:" · ")).font(.system(size:19)).foregroundStyle(Color.quiet).lineLimit(1)
             if interactive,!event.route.isEmpty {
@@ -644,6 +651,17 @@ private struct EventCard: View {
             }
             if interactive,let battle=BattleInfo.of(event) {
                 NavigationLink(value:Destination.battle(battle.id)) {Label(tr("Open the animated battle","Animierte Schlacht öffnen"),systemImage:"flag.2.crossed.fill")}.buttonStyle(.tv(.prominent)).padding(.top,6)
+            }
+            if interactive,DrawingData.holds(event) {
+                NavigationLink(value:Destination.inventions(.init(kind:"specials",event:event.id))) {Label(tr("Technical drawing","Technische Zeichnung"),systemImage:"compass.drawing")}.buttonStyle(.tv).padding(.top,6).accessibilityIdentifier("machine")
+            }
+            if interactive,!works.isEmpty {
+                Text(tr("In Art and music","In Kunst und Musik")).font(.caption24).padding(.top,6)
+                Flow(spacing:10) {
+                    ForEach(works) { item in
+                        NavigationLink(value:item.link) {Label(tr(item.name),systemImage:"paintpalette")}.buttonStyle(.tv(on:false,wraps:true)).accessibilityIdentifier("art "+item.id)
+                    }
+                }.frame(maxWidth:.infinity,alignment:.leading).focusSection()
             }
             if interactive {
                 let rulers=FamilyLinks.of(event)
@@ -742,6 +760,22 @@ private struct Drawing: View {
             }
             Text(more.caption(tr))
                 .font(.system(size:19)).foregroundStyle(Color.quiet)
+        }
+    }
+}
+
+/// The picture of a work or a musician on the card of its event, with its author and licence.
+private struct Artwork: View {
+    let item:ArtItem
+    let tr:Lang
+    let share:Double
+    var body: some View {
+        if let picture=item.picture {
+            VStack(alignment:.leading,spacing:4) {
+                DrawingImage(file:picture.file,size:1000).frame(maxWidth:.infinity).frame(height:260*share)
+                    .accessibilityElement().accessibilityLabel(tr("Picture: ","Bild: ")+tr(item.name))
+                Text(picture.by.credit(tr)).font(.system(size:19)).foregroundStyle(Color.quiet)
+            }
         }
     }
 }
