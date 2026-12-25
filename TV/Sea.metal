@@ -1011,7 +1011,7 @@ void paint(){
   // The number arrives a little off on some devices.
   float which=floor(vCell+.5);
   float2 cell=float2(glmod(which,3.),floor(which/3.));
-  float3 c=uSheet.sample(edged,float2((cell.x+mix(.01,.99,vUv2.x))/3.,1.-(cell.y+mix(.01,.985,1.-vUv2.y))/13.)).rgb;
+  float3 c=uSheet.sample(edged,float2((cell.x+mix(.01,.99,vUv2.x))/3.,1.-(cell.y+mix(.01,.985,1.-vUv2.y))/14.)).rgb;
   float d=dot(normalize(vN),light_.uSun);
   c*=light_.uSunColour*(.16+.3*abs(d))+light_.uHorizon*.45+light_.uZenith*.2;
   gl_FragColor=float4(inHaze(c,vWorld),1.);
