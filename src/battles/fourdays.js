@@ -6,9 +6,9 @@ ROC|0|90|Royal Charles|Admiral the Duke of Albemarle|82||||ft11.2 mt11.3||oak|ti
 OAK|0|80|Royal Oak|Vice-Admiral Jordan|76||||||oak|tired
 TRI|0|72|Triumph|Capt Terne|72||||mt5.3||oak|captain
 VAN|0|60|Vanguard|Capt Whitty|60||||zt9.4||oak|captain
-PLY|0|56|Plymouth|Capt Miller|56||||||oak|captain
-PRC|0|54|Princess|Capt Mootham|54||||ft10||oak|captain
-HNR|0|50|Henrietta|Capt Wood|50||||||oak|captain
+PLY|0|56|Plymouth|Capt Miller|56||||||oak|rupertcap
+PRC|0|54|Princess|Capt Mootham|54||||ft10||oak|rupertcap
+HNR|0|50|Henrietta|Capt Wood|50||||||oak|rupertcap
 GEO|0|66|St George|Capt Coppin|66||||mt11.4||oak|captain
 PRI|0|90|Royal Prince|Admiral Ayscue|92|||about 150 killed~etwa 150 Tote||7.45|oak|prince
 SWI|0|66|Swiftsure|Vice-Admiral Berkeley|66||||f2.9 mt2.8 zt2.7|3.4|oak|swiftsure
@@ -19,18 +19,18 @@ SWE|0|70|House of Sweeds|Capt Dare|70||||||oak|captain
 EAG|0|50|Black Eagle||48||||mt5.2||oak|eagle
 KAT|0|90|Royal Katherine|Vice-Admiral Teddiman|76||||||oak|tired
 CLO|0|62|Clove Tree|Capt Chappel|62||||m11.1|11.6|oak|taken4
-ESS|0|56|Essex||58||||ft11.2|11.7|oak|taken4
+ESS|0|56|Essex|Capt Reeves|58||||ft11.2|11.7|oak|taken4
 CVT|0|50|Convertine||54||||f11.1|11.55|oak|taken4
 BUL|0|50|Black Bull||40||||mt11.1|11.65|oak|bull
 PAU|0|50|St Paul||48||||m5.5||oak|paul
 JAM|0|90|Royal James|Admiral Prince Rupert|82||||mt11.05 z11.08||oak|rupert
 VIC|0|80|Victory|Vice-Admiral Myngs|76||||mt9.2 f9.5||oak|myngs
-DEF|0|64|Defiance|Capt Holmes|64||||||oak|rupert
-RUP|0|64|Rupert|Capt Utber|64||||z11.4||oak|rupert
+DEF|0|64|Defiance|Capt Holmes|64||||||oak|holmes
+RUP|0|64|Rupert|Capt Utber|64||||z11.4||oak|tired
 DRE|0|60|Dreadnought|Capt Spragge|58||||||oak|rupert
-WAR|0|64|Warspite|Capt Robinson|64||||||oak|rupert
-REV|0|60|Revenge||58||||||oak|rupert
-MON|0|60|Montagu||58||||||oak|rupert
+MNK|0|60|Monck|Capt Penrose|58||||||oak|tired
+REV|0|60|Revenge|Capt Elliot|58||||||oak|rupert
+BRS|0|50|Bristol|Capt Bacon|50||||||oak|captain
 LIE|1|66|Liefde|Capt Salomonszoon|66||||z5 mt5.2||oakGreen|liefde
 HOL|1|80|Hollandia|Lieutenant-Admiral Tromp|82||||b2.65 f2.7 m2.9 z3.1||oakGreen|hollandia
 CAL|1|66|Calantsoog|Capt de Haan|66||||mt5.1||oakGreen|home
@@ -71,6 +71,8 @@ const fates={
   bull:['Taken in De Ruyter’s last attack, then sinks','Bei De Ruyters letztem Angriff erobert, sinkt danach'],
   paul:['Leaks too much to follow the retreat and is burnt by her own side','Zieht zu viel Wasser für den Rückzug und wird von den eigenen Leuten verbrannt'],
   rupert:['Joins the fleet on the evening of the third day','Stößt am Abend des dritten Tages zur Flotte'],
+  rupertcap:['Joins with Prince Rupert on the evening of the third day. Her captain is killed on the fourth','Stößt am Abend des dritten Tages mit Prinz Rupert dazu. Ihr Kapitän fällt am vierten'],
+  holmes:['Holmes’s flagstaff is shot down on the first day. She fights all four days and returns to the Thames','Holmes’ Flaggenstock wird am ersten Tag weggeschossen. Sie kämpft alle vier Tage und kehrt in die Themse zurück'],
   myngs:['Joins on the third day. Vice-Admiral Myngs is mortally wounded on the fourth','Stößt am dritten Tag dazu. Am vierten wird Vizeadmiral Myngs tödlich verwundet'],
   hollandia:['Tromp’s first flagship. Collides with another Dutch ship on the first day, loses all her masts and is towed home. Tromp goes on in the Provincie Utrecht','Tromps erstes Flaggschiff. Stößt am ersten Tag mit einem anderen niederländischen Schiff zusammen, verliert alle Masten und wird nach Hause geschleppt. Tromp kämpft auf der Provincie Utrecht weiter'],
   liefde:['Burnt by an English fireship on the second day. Captain Salomonszoon is killed','Am zweiten Tag von einem englischen Brander verbrannt. Kapitän Salomonszoon fällt'],
@@ -93,10 +95,10 @@ const fates={
 
 // A squadron sails in line behind its first ship: phase, place and heading of the first, distance between two ships.
 const squadrons=[
-  ['ROC TRI OAK VAN PLY PRC HNR GEO SWE',[[0,400,590,135,13],[1,655,800,135,13],[1.9,700,846,135,13],[2.5,690,800,315,-13],[3,590,695,315,-13],[3.6,470,570,315,-13],[4,560,560,135,13],[4.45,690,700,135,13],[5,745,636,60,14],[5.5,660,560,315,13],[6,500,470,300,13],[7,292,335,270,13],[7.6,320,300,60,-13],[8,400,305,95,-13],[8.5,545,420,130,-13],[9,710,560,290,13],[9.5,690,520,350,13],[10,740,430,10,13],[10.5,790,330,10,13],[11,660,320,270,13],[12,360,340,265,13]]],
+  ['ROC TRI OAK VAN DEF RUP MNK GEO SWE',[[0,400,590,135,13],[1,655,800,135,13],[1.9,700,846,135,13],[2.5,690,800,315,-13],[3,590,695,315,-13],[3.6,470,570,315,-13],[4,560,560,135,13],[4.45,690,700,135,13],[5,745,636,60,14],[5.5,660,560,315,13],[6,500,470,300,13],[7,292,335,270,13],[7.6,320,300,60,-13],[8,400,305,95,-13],[8.5,545,420,130,-13],[9,710,560,290,13],[9.5,690,520,350,13],[10,740,430,10,13],[10.5,790,330,10,13],[11,660,320,270,13],[12,360,340,265,13]]],
   ['PRI EAG SWI LGE SEV HEN',[[0,310,500,135,13],[1,565,710,135,13],[1.9,690,800,135,13],[2.4,752,858,135,13]]],
-  ['KAT CLO ESS CVT BUL PAU',[[0,240,410,135,13],[1,470,615,135,13],[1.9,520,680,135,13],[2.4,510,650,315,-13],[3,430,550,315,-13],[3.6,330,440,315,-13],[4,445,445,135,13],[4.6,560,600,135,13],[5,580,640,110,14],[5.5,540,560,315,13],[6,390,405,300,13],[7,190,305,270,13],[7.6,290,265,70,-13],[8,470,285,110,-13],[8.5,670,445,130,-13],[9,832,603,290,14],[9.5,800,560,350,14],[10,800,480,350,14],[10.6,860,380,320,14],[11,790,350,268,14],[12,470,350,268,14]]],
-  ['JAM VIC DEF RUP DRE WAR REV MON',[[0,122,846,20,12],[5.6,122,846,20,12],[6.4,130,780,10,12],[7,190,640,40,13],[8,330,600,85,-13],[8.5,455,570,60,-13],[9,590,520,285,13],[9.5,520,545,250,13],[10,590,560,100,13],[10.6,640,500,60,13],[11,560,470,300,13],[12,300,450,268,13]]],
+  ['KAT CLO BRS CVT BUL PAU',[[0,240,410,135,13],[1,470,615,135,13],[1.9,520,680,135,13],[2.4,510,650,315,-13],[3,430,550,315,-13],[3.6,330,440,315,-13],[4,445,445,135,13],[4.6,560,600,135,13],[5,580,640,110,14],[5.5,540,560,315,13],[6,390,405,300,13],[7,190,305,270,13],[7.6,290,265,70,-13],[8,470,285,110,-13],[8.5,670,445,130,-13],[9,832,603,290,14],[9.5,800,560,350,14],[10,800,480,350,14],[10.6,860,380,320,14],[11,790,350,268,14],[12,470,350,268,14]]],
+  ['JAM VIC PRC HNR DRE PLY REV ESS',[[0,122,846,20,12],[5.6,122,846,20,12],[6.4,130,780,10,12],[7,190,640,40,13],[8,330,600,85,-13],[8.5,455,570,60,-13],[9,590,520,285,13],[9.5,520,545,250,13],[10,590,560,100,13],[10.6,640,500,60,13],[11,560,470,300,13],[12,300,450,268,13]]],
   ['HOL LIE CAL REI BES DUI SPI GOU PUT LAN DEV',[[0,520,660,225,14],[.35,540,690,180,14],[1,682,778,135,13],[1.9,726,820,135,13],[2.5,755,820,110,14],[3,760,800,80,14],[3.6,790,740,20,14],[4,780,690,315,14],[4.5,680,590,315,14],[5,775,600,135,14],[5.5,790,590,100,16],[6,780,600,300,-14],[7,520,480,270,14],[8,650,475,180,14],[8.5,755,555,240,14],[9,835,645,290,13],[9.5,800,610,300,13],[10,770,450,5,14],[10.6,850,270,30,16],[11,890,240,60,16],[12,900,330,110,16]]],
   ['ZEV EEN RID PAC VRY WUT DEL DOM',[[0,640,540,225,14],[.4,650,560,180,14],[1,660,690,135,13],[1.9,600,700,135,13],[2.5,580,650,315,13],[3,520,560,315,13],[3.6,560,500,325,14],[4,520,440,315,13],[4.5,490,425,315,13],[5,642,565,100,14],[5.5,700,600,30,14],[6,640,500,300,14],[7,500,390,270,14],[8,640,560,170,14],[8.5,640,640,240,14],[9,575,560,290,13],[9.5,500,590,290,13],[10,520,640,110,13],[10.6,620,600,90,14],[11,730,430,50,14],[11.4,700,380,280,14],[12,700,460,110,14]]],
   ['WAL HOF THO FRI WES GRO ENK VRE',[[0,760,420,225,14],[.4,740,440,225,14],[1,550,450,215,14],[1.5,450,560,200,14],[1.9,470,690,135,13],[2.5,560,760,135,13],[3,600,690,20,14],[3.6,680,620,20,14],[4,620,530,315,13],[4.5,570,490,315,13],[5,560,540,160,-14],[5.5,650,660,315,14],[6,560,560,300,14],[7,500,320,270,14],[8,760,540,180,14],[8.5,760,660,260,14],[9,710,610,290,13],[9.5,640,640,290,13],[10,640,690,110,13],[10.6,735,535,50,14],[11,820,430,30,14],[11.4,790,400,280,14],[12,800,520,110,14]]]
@@ -137,7 +139,7 @@ WUT 9.4 12 9.6 640 560 20; 10 730 440 20; 10.6 830 330 40; 11 900 290 70; 12 960
 DOM 9.4 12 9.6 660 550 20; 10 715 420 20; 10.6 815 300 40; 11 870 280 70; 12 940 310 90
 JAM 10.9 12 11 540 500 300; 11.5 460 480 275; 12 320 440 268
 CLO 10.7 12 11 850 400 280; 11.4 830 400 275; 12 822 402 275
-ESS 10.7 12 11 800 420 280; 11.4 772 424 270; 12 766 426 270
+ESS 10.1 12 10.3 590 515 45; 10.6 700 425 50; 10.9 780 420 300; 11.15 776 423 272; 11.4 772 424 270; 12 766 426 270
 CVT 10.7 12 11 815 455 290; 11.4 772 438 280; 12 768 438 280
 BUL 10.7 12 11 760 440 280; 11.4 742 420 270; 11.9 738 420 270
 GRO 10.7 12 11 826 462 20; 11.4 830 412 280; 12 824 412 280
@@ -155,15 +157,15 @@ const paths=Object.fromEntries(codes.map(code=>{
 
 const guns=[]
 const fight=(from,to,...couples)=>{for(const [i,pair] of couples.join(' ').split(' ').entries()){const [a,b]=pair.split('-'),f=(from+i%4*.06).toFixed(2);guns.push(`${f} ${to} ${a} ${b}`,`${f} ${to} ${b} ${a}`)}}
-fight(.7,1.95,'ROC-HOL TRI-LIE OAK-CAL VAN-REI PLY-BES PRC-DUI HNR-SPI GEO-GOU SWE-PUT PRI-LAN')
-fight(1.7,2.3,'KAT-ZEV CLO-EEN ESS-RID CVT-WAL BUL-THO PAU-FRI KAT-WES')
-fight(2.6,3.3,'SWI-CAL SWI-REI LGE-GOU SEV-BES HEN-WAL ROC-ZEV TRI-EEN OAK-RID VAN-PAC PLY-VRY')
-fight(3.95,4.6,'ROC-WAL TRI-THO OAK-FRI VAN-WES PLY-GRO PRC-ENK HNR-ZEV GEO-EEN SWE-RID KAT-PAC CLO-VRY ESS-WUT')
-fight(4.8,5.45,'ROC-LIE TRI-SPI OAK-GOU VAN-PUT PLY-CAL ZEV-GEO RID-HNR EEN-KAT WAL-CLO THO-ESS')
-fight(5.4,5.9,'SWE-ZEV GEO-WUT HNR-DOM PRI-WAL EAG-FRI')
+fight(.7,1.95,'ROC-HOL TRI-LIE OAK-CAL VAN-REI DEF-BES RUP-DUI MNK-SPI GEO-GOU SWE-PUT PRI-LAN')
+fight(1.7,2.3,'KAT-ZEV CLO-EEN BRS-RID CVT-WAL BUL-THO PAU-FRI KAT-WES')
+fight(2.6,3.3,'SWI-CAL SWI-REI LGE-GOU SEV-BES HEN-WAL ROC-ZEV TRI-EEN OAK-RID VAN-PAC DEF-VRY')
+fight(3.95,4.6,'ROC-WAL TRI-THO OAK-FRI VAN-WES DEF-GRO RUP-ENK MNK-ZEV GEO-EEN SWE-RID KAT-PAC CLO-VRY BRS-WUT')
+fight(4.8,5.45,'ROC-LIE TRI-SPI OAK-GOU VAN-PUT DEF-CAL ZEV-GEO RID-MNK EEN-KAT WAL-CLO THO-BRS')
+fight(5.4,5.9,'SWE-ZEV GEO-WUT MNK-DOM PRI-WAL EAG-FRI')
 fight(7,7.42,'PRI-GOU')
-fight(8.85,9.6,'JAM-ZEV VIC-RID DEF-DOM WAR-EEN MON-WUT ROC-WAL TRI-THO OAK-FRI VAN-WES PLY-GRO KAT-GOU CLO-LAN ESS-GOU')
-fight(9.9,10.8,'ROC-GOU TRI-LAN OAK-WUT KAT-WUT VAN-DOM PLY-EEN VIC-EEN')
+fight(8.85,9.6,'JAM-ZEV VIC-RID PRC-DOM PLY-EEN ESS-WUT ROC-WAL TRI-THO OAK-FRI VAN-WES DEF-GRO KAT-GOU CLO-LAN BRS-GOU')
+fight(9.9,10.8,'ROC-GOU TRI-LAN OAK-WUT KAT-WUT VAN-DOM DEF-EEN VIC-EEN')
 fight(10.9,11.5,'CLO-GRO ESS-FRI CVT-FRI BUL-ZEV KAT-ZEV GEO-THO RUP-WAL JAM-ZEV SWE-WES')
 
 export default seaBattle({
@@ -208,8 +210,8 @@ export default seaBattle({
   notes:[
     ['Around 140 ships fought here. The map shows 56 of them: the flagships, all ships lost and those whose fate the accounts tell. The dates follow the present calendar; in England the battle lasted from 1 to 4 June.','Rund 140 Schiffe kämpften hier. Die Karte zeigt 56 davon: die Flaggschiffe, alle verlorenen und die, von denen die Berichte erzählen. Die Daten folgen dem heutigen Kalender; in England dauerte die Schlacht vom 1. bis 4. Juni.'],
     ['In truth the fight moved over some hundred kilometres between Dunkirk and the Thames. Here everything lies on one small sea, and nights and pauses are skipped. The courses follow the text of the accounts and are reconstructed.','In Wirklichkeit zog der Kampf über gut hundert Kilometer zwischen Dünkirchen und der Themse. Hier liegt alles auf einem kleinen Meer, Nächte und Pausen sind übersprungen. Die Kurse folgen den Berichten und sind rekonstruiert.'],
-    ['The English side follows Clowes, for Rupert’s captains Charnock, the Dutch side Brandt’s life of De Ruyter (1687) with its list of the fleet. For the Revenge and the Montagu in Rupert’s squadron no old source was found. English and Dutch writers name different losses. Tromp changed his ship several times. The places of ships within their squadrons and the times at which masts fell are assumed. Fireships are left out.','Die englische Seite folgt Clowes, bei Ruperts Kapitänen Charnock, die niederländische Brandts Leben De Ruyters (1687) mit seiner Flottenliste. Für Revenge und Montagu in Ruperts Geschwader fand sich keine alte Quelle. Englische und niederländische Autoren nennen verschiedene Verluste. Tromp wechselte mehrmals das Schiff. Die Plätze der Schiffe in ihren Geschwadern und die Zeiten, zu denen Masten fielen, sind angenommen. Brander fehlen.'],
+    ['The English side follows Clowes, Charnock and letters of June 1666 in the Calendar of State Papers; which ships were with Rupert follows the database Three Decks; the Dutch side Brandt’s life of De Ruyter (1687) with its list of the fleet. English and Dutch writers name different losses. Tromp changed his ship several times. The places of ships within their squadrons and the times at which masts fell are assumed. Fireships are left out.','Die englische Seite folgt Clowes, Charnock und Briefen vom Juni 1666 im Calendar of State Papers; welche Schiffe zu Rupert gehörten, folgt der Datenbank Three Decks; die niederländische Brandts Leben De Ruyters (1687) mit seiner Flottenliste. Englische und niederländische Autoren nennen verschiedene Verluste. Tromp wechselte mehrmals das Schiff. Die Plätze der Schiffe in ihren Geschwadern und die Zeiten, zu denen Masten fielen, sind angenommen. Brander fehlen.'],
     ['3D ships are typical of the 17th century, not portraits. All English ships fly the red ensign here; the White and Blue squadrons had their own colours.','Die 3D-Schiffe sind typisch für das 17. Jahrhundert, keine Porträts. Alle englischen Schiffe führen hier die rote Flagge; das Weiße und das Blaue Geschwader hatten eigene Farben.']
   ],
-  links:[['Clowes, The Royal Navy, vol. 2','https://archive.org/details/royalnavyhistory02clowuoft'],['Brandt, Leven van Michiel de Ruiter (1687)','https://archive.org/details/ned-kbn-all-00001665-001'],['Charnock, Biographia Navalis, vol. 1','https://archive.org/details/biographianaval05chargoog']]
+  links:[['Clowes, The Royal Navy, vol. 2','https://archive.org/details/royalnavyhistory02clowuoft'],['Brandt, Leven van Michiel de Ruiter (1687)','https://archive.org/details/ned-kbn-all-00001665-001'],['Charnock, Biographia Navalis, vol. 1','https://archive.org/details/biographianaval05chargoog'],['Calendar of State Papers, 1665–1666','https://archive.org/details/sim_great-britain-public-record-papers-domestic-charles-ii_october-1665-july-1666'],['Three Decks: Four Days’ Battle','https://threedecks.org/index.php?display_type=show_battle&id=40']]
 })
