@@ -334,13 +334,16 @@ def realms_of(year):
     clean=shapely.set_precision(clean,1e-4)
     smooth=shapely.coverage_simplify(shapely.difference(clean,FINE,grid_size=1e-4),.35)
     smooth=[a.buffer(0) for a in shapely.union([flat(a) for a in smooth],[flat(a) for a in shapely.intersection(clean,FINE,grid_size=1e-4)],grid_size=1e-4)]
-    total=unary_union(smooth)
-    gap=land.intersection(total.buffer(.5,quad_segs=2)).difference(total).intersection(land.boundary.buffer(.5,quad_segs=1))
+    # Slivers stop GEOS unless every step snaps to a grid.
+    cut=lambda a,b:flat(shapely.intersection(shapely.make_valid(a),b,grid_size=1e-5))
+    less=lambda a,b:flat(shapely.difference(shapely.make_valid(a),b,grid_size=1e-5))
+    total=shapely.union_all(smooth,grid_size=1e-5)
+    gap=less(cut(land,cut(total.buffer(.5,quad_segs=2),land.boundary.buffer(.5,quad_segs=1))),total)
     fitted,taken=[],Polygon()
     for area in smooth:
-        more=gap.intersection(area.buffer(.55,quad_segs=2)).difference(taken)
-        taken=taken.union(more)
-        fitted.append(flat(area.union(more).buffer(.002).buffer(-.002).intersection(land)))
+        more=less(cut(gap,area.buffer(.55,quad_segs=2)),taken)
+        taken=shapely.union(taken,more,grid_size=1e-5)
+        fitted.append(cut(shapely.union(area,more,grid_size=1e-5).buffer(.002).buffer(-.002),land))
     fitted=list(shapely.set_precision(fitted,1e-5))
     order,fitted=zip(*[(i,a) for i,a in zip(order,fitted) if a.area>.3])
     views={name:shapely.coverage_simplify([flat(a) for a in fitted],tolerance) for name,(_,tolerance,_) in files.items()}
@@ -375,7 +378,7 @@ def save(folder,name,data):
     (out/folder/f'{name}.json').write_text(text)
     print(folder,name,len(data['shapes']),'shapes,',len(text)//1024,'KB')
 # A worker needs 3 GB with the finer borders of europe.py.
-with Pool(2) as pool:built={folder:borders(folder,pool.map(realms_of,years,1)) for folder,years in STAGES.items()}
+with Pool(3) as pool:built={folder:borders(folder,pool.map(realms_of,years,1)) for folder,years in STAGES.items()}
 
 # Kinds: 0 main land route, 1 other land route, 2 main sea route, 3 other sea route.
 routes={kind:[] for kind in range(4)}

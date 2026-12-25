@@ -17,6 +17,7 @@ SOURCES holds, besides the files of borders.py,
 "python3 scripts/europe.py SOURCES sources" makes SOURCES/ohm-europe.geojson and SOURCES/cells-eu.npz from them (needs osmium,
 pyflwdir, rasterio, SciPy, about 15 minutes). Later runs need only Shapely 2.1 and NumPy.
 "python3 scripts/europe.py SOURCES louis gallia" changes these two built maps instead, once after "borders.py SOURCES louis gallia".
+"python3 scripts/europe.py SOURCES finland" gives the Danish map the north and east of Sweden in the Kalmar Union, after scripts/denmark.py.
 """
 import json, math, re, sys
 from collections import defaultdict
@@ -318,8 +319,46 @@ def renewed(old, year, march, keep):
     finer = {n: solid(shapely.union_all([new[i] & coast, old[n] & fixed, old[n] - WINDOW], grid_size=1e-5)) for i, n in enumerate(names)}
     return borders.seamless(old | finer, unary_union([a.envelope for a in old.values()]).envelope)
 
+def finland(source):
+    """Finland in the Kalmar Union, whose eastern border scripts/denmark.py draws as a straight line, and the north of Sweden."""
+    file = next(f for f in (source / 'fine/cliopatria.geojson', source / 'cliopatria.geojson') if f.exists())
+    union = next(shape(f['geometry']) for f in json.load(open(file))['features'] for p in [f['properties']] if p['Name'] == 'Kalmar Union' and p['FromYear'] <= 1444 <= p['ToYear'])
+    land = unary_union([shape(f['geometry']).buffer(0) & box(14, 59, 32, 72) for f in json.load(open(source / 'ne_10m_land.geojson'))['features']])
+    units = borders.load('denmark/map')['units']
+    for name, unit, tolerance, least in (('map', 1000, .008, 1e-3), ('detail', 10000, .0012, 1e-5)):
+        data = borders.load(f'denmark/{name}')
+        points = lambda line: np.cumsum(np.array(line).reshape(-1, 2), axis=0) / unit
+        old = {u: solid(unary_union([shapely.make_valid(Polygon(points(r))) for r in data['areas'][n] if len(r) > 6]))
+               for n, u in enumerate(units) if u in ('FI', 'SE', 'NO', 'JA')}
+        finland, beside = units.index('FI'), {units.index(u): old[u] for u in ('SE', 'NO', 'JA')}
+        others = unary_union(list(beside.values()))
+        # Strips along Norway and Sweden are only the difference between two sources.
+        new = solid((union & land) - others)
+        new = [p for p in parts(new.buffer(-.04).buffer(.045) & new) if p.area > .05]
+        new = solid(unary_union([*new, *(p for p in parts(old['FI']) if p.area < .2)]) - others)
+        new = solid(new.simplify(tolerance) - others)
+        data['areas'][finland] = borders.packed(new, unit, least)
+        # Lines between two parts of the realm carry the numbers of both, those towards other realms -1.
+        coast, around, lines = land.boundary.buffer(.02), new.buffer(.03), []
+        def add(pair, line):
+            for l in shapely.get_parts(shapely.line_merge(line)):
+                if l.geom_type == 'LineString' and l.length > .3: lines.append([*pair, *(int(v) for v in np.diff(np.rint(np.array(l.coords) * unit).astype(int), axis=0, prepend=np.zeros((1, 2), int)).ravel())])
+        for b in data['borders']:
+            if finland in b[:2]: continue
+            if -1 in b[:2] and max(b[:2]) in beside: add(b[:2], LineString(points(b[2:])) - around)
+            else: lines.append(b)
+        edge = rim(shapely.set_precision(new, 1 / unit)) - coast
+        for n, area in beside.items():
+            near = area.buffer(.02)
+            add((n, finland), edge & near)
+            edge -= near
+        add((-1, finland), edge)
+        data['borders'] = lines
+        borders.save(f'denmark/{name}', data)
+
 if __name__ == '__main__':
     source = Path(sys.argv[1])
+    if 'finland' in sys.argv: finland(source), sys.exit()
     if 'sources' in sys.argv: extract(source), basins(source); sys.exit()
     built = [f for f in (borders.louis, borders.gallia) if f.__name__ in sys.argv]
     if built:
