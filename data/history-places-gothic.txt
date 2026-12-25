@@ -1,0 +1,39 @@
+GoHonnecourt 3.196 50.038 Honnecourt
+GoSagrada 2.17436 41.40361 Sagrada Família, Barcelona
+GoCanterbury 1.0830 51.2798 Canterbury Cathedral~Kathedrale von Canterbury
+GoChartres 1.4878 48.4478 Chartres Cathedral~Kathedrale von Chartres
+GoMagdeburg 11.6344 52.1247 Magdeburg Cathedral~Magdeburger Dom
+GoReims 4.0342 49.2539 Reims Cathedral~Kathedrale von Reims
+GoAmiens 2.3021 49.8946 Amiens Cathedral~Kathedrale von Amiens
+GoSalisbury -1.7975 51.0647 Salisbury Cathedral~Kathedrale von Salisbury
+GoBurgos -3.7045 42.3408 Burgos Cathedral~Kathedrale von Burgos
+GoBeauvais 2.0814 49.4325 Beauvais Cathedral~Kathedrale von Beauvais
+GoToledo -4.0239 39.8571 Toledo Cathedral~Kathedrale von Toledo
+GoMarburg 8.7697 50.8150 Saint Elizabeth’s, Marburg~Elisabethkirche, Marburg
+GoWestminster -0.1274 51.4994 Westminster Abbey
+GoSainteChapelle 2.3450 48.8554 Sainte-Chapelle, Paris
+GoNaumburg 11.8039 51.1547 Naumburg Cathedral~Naumburger Dom
+GoLausanne 6.6356 46.5225 Lausanne Cathedral~Kathedrale von Lausanne
+GoStrasbourg 7.7511 48.5819 Strasbourg Cathedral~Straßburger Münster
+GoUppsala 17.6333 59.8581 Uppsala Cathedral~Dom zu Uppsala
+GoOrvieto 12.1133 42.7170 Orvieto Cathedral~Dom von Orvieto
+GoFlorence 11.2569 43.7731 Florence Cathedral~Dom von Florenz
+GoBarcelona 2.1764 41.3839 Barcelona Cathedral~Kathedrale von Barcelona
+GoEly 0.2639 52.3986 Ely Cathedral~Kathedrale von Ely
+GoCologne 6.9583 50.9414 Cologne Cathedral~Kölner Dom
+GoMar 2.1819 41.3836 Santa Maria del Mar, Barcelona
+GoFreiburg 7.8522 47.9956 Freiburg Minster~Freiburger Münster
+GoGloucester -2.2465 51.8673 Gloucester Cathedral~Kathedrale von Gloucester
+GoSiena 11.3287 43.3176 Siena Cathedral~Dom von Siena
+GoPrague 14.4006 50.0908 Saint Vitus, Prague~Veitsdom, Prag
+GoVienna 16.3733 48.2084 Saint Stephen’s, Vienna~Stephansdom, Wien
+GoUlm 9.9925 48.3986 Ulm Minster~Ulmer Münster
+GoMilan 9.1906 45.4640 Milan Cathedral~Mailänder Dom
+GoSeville -5.9931 37.3857 Seville Cathedral~Kathedrale von Sevilla
+GoGirona 2.8264 41.9875 Girona Cathedral~Kathedrale von Girona
+GoRegensburg 12.0983 49.0195 Regensburg Cathedral~Regensburger Dom
+GoKrakow 19.9392 50.0617 Saint Mary’s, Kraków~Marienkirche, Krakau
+GoKutna 15.2636 49.9449 Saint Barbara’s, Kutná Hora~St. Barbara, Kutná Hora
+GoCambridge 0.1164 52.2047 King’s College Chapel, Cambridge
+GoOrleans 1.9104 47.9019 Orléans Cathedral~Kathedrale von Orléans
+GoParis 2.3498 48.8530 Notre-Dame, Paris

@@ -98,6 +98,7 @@ const kinds={
   f:['Founded','Gegründet'],h:['Inhabited since','Besiedelt seit'],m:['First recorded','Erste Erwähnung'],
   d:['Dates from','Stammt von'],e:['Founded or first recorded','Gegründet oder erstmals erwähnt'],r:['Town since','Stadt seit'],
   i:['Inhabited','Bewohnt'],t:['Heyday','Blütezeit'],k:['Radiocarbon dates','Radiokohlenstoffdaten'],
+  g:['Begun','Begonnen'],v:['Completed','Vollendet'],y:['Last late works','Letzte späte Bauten'],w:['Given up or destroyed','Aufgegeben oder zerstört'],
   x:['Closed','Aufgehoben'],c:['Roman colony since','Römische Kolonie seit'],s:['Known since','Bekannt seit'],o:['In use','In Gebrauch'],u:['Usual time of this kind','Übliche Zeit dieser Art'],b:['Existed by','Bestand spätestens']
 }
 // The periods of Pleiades in words, so that their years do not read as a founding date.
@@ -141,7 +142,7 @@ const books={
   o:['Arctic and Antarctica','Arktis und Antarktis','historical-maps.md#arctic-and-antarctica'],d:['MapHistory','MapHistory','historical-maps.md'],
   i:['Road book of Villuga, 1546','Straßenbuch von Villuga, 1546'],h:['Gough Map, about 1370','Gough-Karte, um 1370'],t:['List of medieval towns, about 1300','Liste mittelalterlicher Städte, um 1300']
 }
-const hosts={'hansischergeschichtsverein.de':'Hanse-Lexikon','openstreetmap.org':'OpenStreetMap','wikidata.org':'Wikidata','historicengland.org.uk':'Historic England'}
+const hosts={'treccani.it':'Enciclopedia Treccani','hansischergeschichtsverein.de':'Hanse-Lexikon','openstreetmap.org':'OpenStreetMap','wikidata.org':'Wikidata','historicengland.org.uk':'Historic England'}
 function source(code){
   if(code.startsWith('https')){
     const host=new URL(code).hostname.replace(/^www\./,''),volume=code.match(/\/hgbll(\d{4})/)
