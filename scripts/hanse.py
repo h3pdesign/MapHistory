@@ -16,6 +16,7 @@ import shapely
 from shapely.geometry import box,shape
 from shapely.ops import unary_union
 import crusades,empires
+from realms import share
 from empires import KNOWN,at,rings,source
 
 WINDOW=box(-11,46,42,66)
@@ -129,7 +130,7 @@ def prepare():
     global NOVGOROD,HUNGARY,PRUSSIA
     NOVGOROD,HUNGARY,PRUSSIA=old('Novgorod Republic',1210),old('Kingdom of Hungary',1500).buffer(.05),old('Duchy of Prussia',1600).buffer(.05)
     # Fine borders only around the Baltic and the North Sea, to keep the file small.
-    crusades.rings=lambda area,within,unit,least:rings(area,.02,unit,max(least,.006))
+    crusades.rings=lambda area,within,unit,least:rings(area,.026,unit,max(least,.006))
     crusades.OWN=REALMS;crusades.PROVINCES='1115|1188|Oultrejordain|Oultrejordain|35.75,30.8'
     KNOWN.update(NEIGHBOURS)
     before=crusades.neighbour
@@ -202,5 +203,5 @@ if __name__=='__main__':
     with ProcessPoolExecutor(4,initializer=prepare) as pool:done=list(pool.map(crusades.period,PERIODS))
     prepare()
     land=empires.LAND.intersection(WINDOW)
-    save('map',dict(land=rings(land,.02,1000,.0015),periods=done,places=listed))
+    save('map',dict(land=rings(land,.02,1000,.0015),**share(done),places=listed))
     save('detail',dict(land=rings(land,.0012,10000,.00001)))

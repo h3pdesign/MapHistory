@@ -6,7 +6,7 @@ Every drawn map of [History of the World](history-of-the-world.md): what it show
 
 ## Roads of Europe
 
-Every map of History of the World draws the same road network, each with the roads of its last 200 visible years. It covers Europe and the whole Roman Empire. The colour tells the period: prehistoric tracks, Roman roads, roads of the Middle Ages and the early modern era, post roads and highways up to the 19th century. Tap a road for its period, source and what is known of it. Names such as Via Appia stand along the lines.
+Every map of History of the World can draw the same road network, each with the roads of its last 200 visible years. Turn it on with **Roads in Europe** beside the heading of the region list. It covers Europe and the whole Roman Empire. The colour tells the period: prehistoric tracks, Roman roads, roads of the Middle Ages and the early modern era, post roads and highways up to the 19th century. Tap a road for its period, source and what is known of it. Names such as Via Appia stand along the lines.
 
 **Condition.** The style of a line says how well its course is known: strong where the source calls it certain, thin where it is roughly known, dashed where it is only presumed or where straight lines join known places. What is left of a road today is shown where a register says so, in close views: about 18,000 stretches of road, trackway and hollow way in England, a full green line where an earthwork was visible when it was recorded, a dotted one where it is levelled, and diamonds for some 190 scheduled monuments in England and 2,378 recorded roads in Ireland, most of them wooden trackways in bogs. For Sweden there are about 15,200 stretches of old road, hollow way, log road and cattle path, whose cards say whether they are undamaged, damaged or destroyed; for almost half of them the register does not record the damage. For all other roads the source does not record today's state, and the card says so. The surface, such as gravel or paving, is given where a source names it.
 
@@ -40,6 +40,16 @@ The switch **Railways** in History of the World shows the railways of the world 
 - Communes of France: IGN, Licence Ouverte, through [france-geojson](https://github.com/gregoiredavid/france-geojson).
 
 Until 1297 Portugal has its later border without the land beyond the Côa. The kingdom of Granada changes in seven steps between 1232 and 1492, so single towns can change hands some years early or late.
+
+## Borders in the rest of Europe
+
+`scripts/europe.py` gives the maps finer borders in Italy, France, Britain, Ireland, Scandinavia, Poland, Lithuania, Hungary, Russia and north of the Black Sea, in 194 years from 390 to 1914. It runs after `scripts/balkans.py` and `scripts/borders.py`, which take care of the Balkans and Anatolia, the Holy Roman Empire, the Teutonic Order, Spain and Portugal.
+
+- States that [OpenHistoricalMap](https://www.openhistoricalmap.org) shows with nearly the same extent have its borders: © OpenHistoricalMap contributors, state of 24 December 2026, CC0. Among them are Scotland, England, Hungary, Naples, Norway and the Grand Principality of Moscow for much of their time. Boundaries under CC BY-SA, ODbL or a non-commercial licence are left out.
+- **All other borders are approximate.** [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, CC BY 4.0, says who held which land, but its lines follow a coarse grid. Here they run along rivers and ridges close to those lines, because many old borders did, not because a source confirms each one. They can be off by 25 km and more.
+- Rivers: [Natural Earth](https://www.naturalearthdata.com), public domain. Watersheds are calculated from the heights of [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), with data of the USGS (SRTM, GMTED2010), NOAA (ETOPO1) and [others](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
+
+In the view of all maps, several maps describe the same land for different years. There one map draws each place: the map of a country or war shows its own lands, and one map of the continent the rest. `src/cover.js` holds the rules. For that view `scripts/stages.py` gives the maps of medieval and Renaissance Europe borders for 13 years between 1310 and 1575. Alone they still show 1400 and 1494. From 750 to 1100 the Viking map draws the lands that no other map shows.
 
 ## The coast in close views
 
@@ -240,7 +250,7 @@ The borders are approximate. Provinces of today only roughly follow those of 150
 
 Zoom in for more detail: 211 towns from the time of their first record, old roads and ferries, rivers and lakes, finds, castles and monasteries, the walls of the Danevirke, the Viking ring fortresses in their true size, and some 25,000 barrows, dolmens, runestones, ship settings, castle mounds and manors. The relief has cells of about 60 m, and 30 m at the main sites. The region adds 201 events, each with its source.
 
-- Borders: put together from the districts of today in [geoBoundaries](https://www.geoboundaries.org/) (CC BY 4.0) and [Natural Earth](https://www.naturalearthdata.com/) (public domain), with the shore of GSHHG. The border between Schleswig and Holstein along the Eider is that of [German history](#german-history), from OpenHistoricalMap. The years are in the table `TERRITORY` in `scripts/denmark.py`.
+- Borders: put together from the districts of today in [geoBoundaries](https://www.geoboundaries.org/) (CC BY 4.0) and [Natural Earth](https://www.naturalearthdata.com/) (public domain), with the shore of GSHHG. The border between Schleswig and Holstein along the Eider is that of [German history](#german-history), from OpenHistoricalMap. The east of Finland and the north of Sweden in the Kalmar Union follow the [borders in the rest of Europe](#borders-in-the-rest-of-europe) and are approximate. The years are in the table `TERRITORY` in `scripts/denmark.py`.
 - Towns, roads and ferries: [Viabundus](https://doi.org/10.5281/zenodo.25012263) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Rivers and lakes: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), through [Overture Maps](https://docs.overturemaps.org/attribution/) 2026-12-16.0, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). `public/denmark` is available under the ODbL too.
 - Monuments: [Wikidata](https://www.wikidata.org/) (CC0), which took protected sites from the Danish register of ancient monuments.
 - Events: [Aarhus University](https://cas.au.dk/en/danish-history), the [National Museum of Denmark](https://en.natmus.dk/), the encyclopedia [Lex.dk](https://lex.dk/) and others, in `data/chronology-denmark.txt`. Finds, castles and monasteries were listed by hand in `data/denmark-places.txt` and most positions compared with Wikidata.
@@ -1105,7 +1115,7 @@ To rebuild, run `python3 scripts/australia.py FOLDER`, whose header lists the fi
 
 ## World Wars
 
-**Routes** beside the heading of the region list hides or shows every campaign, expedition, voyage and trade lane, with its names, in all regions. Aqueducts and front lines stay. Choosing a campaign or an expedition brings the routes back. **Roads** next to it does the same for every road, causeway and ferry between towns. The streets in city plans stay. The Silk Road and other trade routes belong to **Routes**. The named ways of medieval Europe, such as the Via Regia, need both switches on.
+**Routes** beside the heading of the region list hides or shows every campaign, expedition, voyage and trade lane, with its names, in all regions. Aqueducts and front lines stay. Choosing a campaign or an expedition brings the routes back. **Roads in Europe** next to it shows the [road network](#roads-of-europe) of Europe and the Roman world, and is off at first. A button for a period of roads turns it on. **Roads elsewhere** hides or shows every other road, causeway and ferry between towns, and is on at first. The streets in city plans stay. The Silk Road and other trade routes belong to **Routes**. The named ways of medieval Europe, such as the Via Regia, need **Routes** and **Roads in Europe**.
 
 **Small towns** next to them hides or shows the lesser towns, castles and other places of every map, at every zoom. They are on at first. When off, only the places of the highest rank of each map stay from afar and those of the two highest close up, and so do battles, sieges, the place whose card is open and the markers of events. City plans, megalithic sites and the houses of the monastic orders do not change.
 
