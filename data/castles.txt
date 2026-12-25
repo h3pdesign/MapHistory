@@ -3,7 +3,7 @@
 # rank 0 shows from afar, 2 only close up. A state is a letter with the year from which it holds: B castle, S palace, F fortress for guns,
 # O castle of an order of knights or of the crusader states, R ruin, X gone. A year with ~ is approximate. The point comes from the plan or data/castles-points.txt.
 # A line with @ names a page and the castles whose dates were compared with it. The other castles have not been compared yet.
-@ https://kronborg.dk/en/knowledge/history-of-kronborg | kronborg
+@ https://lex.dk/Kronborg | kronborg
 @ https://denkongeligesamling.dk/koldinghus | koldinghus
 @ https://www.castlecollector.com/resources/locations/castles-denmark | rosenborg frederiksborg christiansborg amalienborg egeskov fredensborg
 @ https://www.visiteuropeancastles.com/denmark/best-castles-denmark/ | hammershus rosenholm valdemars marselisborg nyborg clausholm dragsholm frederiksberg eremitage
@@ -81,6 +81,8 @@
 @ https://great-castles.com/montrichard.html | montrichard
 @ https://montjoye.net/donjon-de-montbazon | montbazon
 @ https://castles.nl/freteval-castle | freteval
+@ https://pop.culture.gouv.fr/notice/merimee/PA00101294 | oiron
+@ https://pop.culture.gouv.fr/notice/merimee/PA00097267 | argy
 @ https://pop.culture.gouv.fr/notice/merimee/PA00109068 | montsabert
 @ https://monumentum.fr/monument-historique/pa00096859/le-noyer-chateau-de-boucard | boucard
 @ https://www.enpaysdelaloire.com/visites/chateaux/chateau-de-la-lorie | lorie
@@ -202,11 +204,11 @@ laverrerie 1 S1495~ | Château de la Verrerie | Schloss La Verrerie | The Scotti
 menetousalon 1 B1300~ S1884 | Château de Menetou-Salon | Schloss Menetou-Salon | Jacques Cœur, the treasurer of Charles VII, owned the old castle. Paul-Ernest Sanson built the present neo-Gothic palace from 1884 to 1890. | Jacques Cœur, der Schatzmeister Karls VII., besaß die alte Burg. Paul-Ernest Sanson baute von 1884 bis 1890 das heutige neugotische Schloss.
 boucard 2 B1450~ S1520~ | Château de Boucard | Schloss Boucard | A moated castle of the 15th century with a Renaissance wing of about 1520. François de Boucard, who led Condé’s artillery, added the north wing in 1560. | Eine Wasserburg des 15. Jahrhunderts mit einem Renaissanceflügel von etwa 1520. François de Boucard, Führer der Artillerie Condés, fügte 1560 den Nordflügel hinzu.
 mehun 1 B1150~ S1367 R1700~ | Château de Mehun-sur-Yèvre | Schloss Mehun-sur-Yèvre | John, Duke of Berry, had it rebuilt from 1367 by Guy de Dammartin as one of the finest palaces of its time. Charles VII died here on 22 July 1461. Two towers are left. | Johann, Herzog von Berry, ließ es ab 1367 von Guy de Dammartin zu einem der schönsten Schlösser seiner Zeit umbauen. Karl VII. starb hier am 22. Juli 1461. Zwei Türme blieben.
-oiron 1 S1515~ | Château d’Oiron | Schloss Oiron | Seat of the Gouffier family. Claude Gouffier had scenes of the Trojan War painted in its long gallery. Today it shows modern art. | Sitz der Familie Gouffier. Claude Gouffier ließ in der langen Galerie Szenen des Trojanischen Krieges malen. Heute zeigt es moderne Kunst.
+oiron 1 S1515~ | Château d’Oiron | Schloss Oiron | Seat of the Gouffier family. Claude Gouffier had scenes of the Trojan War painted in its long gallery. The house got its present shape in the 17th century. Today it shows modern art. | Sitz der Familie Gouffier. Claude Gouffier ließ in der langen Galerie Szenen des Trojanischen Krieges malen. Seine heutige Gestalt erhielt das Schloss im 17. Jahrhundert. Heute zeigt es moderne Kunst.
 thouars 1 S1635 | Château de Thouars | Schloss Thouars | Marie de La Tour d’Auvergne, Duchess of La Trémoille, built this long palace above the Thouet from 1635. | Marie de La Tour d’Auvergne, Herzogin von La Trémoille, baute dieses lange Schloss über dem Thouet ab 1635.
 mothechandeniers 1 B1250~ S1870~ R1932 | Château de la Mothe-Chandeniers | Schloss La Mothe-Chandeniers | An old moated castle, rebuilt around 1870 in the neo-Gothic style. Fire gutted it on 13 March 1932 and trees grew in its rooms. Thousands of people bought it together in 2017. | Eine alte Wasserburg, um 1870 neugotisch umgebaut. Am 13. März 1932 brannte sie aus, und in den Räumen wuchsen Bäume. 2017 kauften sie Tausende Menschen gemeinsam.
 = Denmark | Dänemark
-kronborg 0 B1420~ S1574 | Kronborg | Schloss Kronborg | Eric of Pomerania built the castle Krogen around 1420 to collect the toll of the Sound. Frederick II turned it into a Renaissance palace from 1574 to 1585. Shakespeare set Hamlet here. | Erich von Pommern baute um 1420 die Burg Krogen, um den Sundzoll zu erheben. Friedrich II. machte sie von 1574 bis 1585 zum Renaissanceschloss. Shakespeare ließ hier Hamlet spielen.
+kronborg 0 B1420~ S1574 | Kronborg | Schloss Kronborg | Eric of Pomerania built the castle Krogen around 1420 to collect the toll of the Sound. Frederick II turned it into a Renaissance palace from 1574 to 1585. Shakespeare set Hamlet here. It burned out in 1629, fell to the Swedes in 1658 and was a barracks from 1785 to 1924. | Erich von Pommern baute um 1420 die Burg Krogen, um den Sundzoll zu erheben. Friedrich II. machte sie von 1574 bis 1585 zum Renaissanceschloss. Shakespeare ließ hier Hamlet spielen. 1629 brannte es aus, 1658 fiel es an die Schweden, von 1785 bis 1924 war es Kaserne.
 frederiksborg 0 S1560 | Frederiksborg Castle | Schloss Frederiksborg | Christian IV had the palace built on three islands from 1602 to about 1620. After the fire of December 1859 it was restored and became the Museum of National History. | Christian IV. ließ das Schloss von 1602 bis etwa 1620 auf drei Inseln bauen. Nach dem Brand vom Dezember 1859 wurde es wiederhergestellt und zum Nationalhistorischen Museum.
 rosenborg 0 S1606 | Rosenborg Castle | Schloss Rosenborg | Christian IV built his summer house in gardens outside the walls of Copenhagen from 1606. It has kept the crown jewels since the 17th century. | Christian IV. baute sein Lusthaus ab 1606 in Gärten vor den Mauern Kopenhagens. Seit dem 17. Jahrhundert bewahrt es die Kronjuwelen.
 egeskov 0 S1554 | Egeskov Castle | Schloss Egeskov | Frands Brockenhuus finished this moated house in 1554. By tradition a whole oak forest went into the piles below it. | Frands Brockenhuus vollendete dieses Wasserschloss 1554. Der Überlieferung nach steckt ein ganzer Eichenwald in den Pfählen darunter.

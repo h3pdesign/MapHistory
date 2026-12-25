@@ -36,3 +36,19 @@ CityPalaceMuseum 116.3907 39.9188 Beijing · Forbidden City~Peking · Verbotene 
 CityWall 116.4291 39.9000 Beijing · south-east corner tower~Peking · Südostturm
 CityFortNicolas 5.3625 43.2912 Marseille · Fort Saint-Nicolas
 CityBourse 5.3749 43.2976 Marseille · Garden of the Ruins~Marseille · Garten der Ruinen
+CityZittau 14.8063 50.8961 Zittau
+CityLoebau 14.6680 51.0950 Löbau
+CityOybin 14.7417 50.8439 Oybin
+CityFastentuch 14.81112 50.89791 Zittau · Church of the Holy Cross~Zittau · Kreuzkirche
+CityZittauJohannis 14.80657 50.89680 Zittau · St John’s Church~Zittau · Johanniskirche
+CityZittauKloster 14.80790 50.89770 Zittau · monastery church~Zittau · Klosterkirche
+CityZittauNeustadt 14.8103 50.8964 Zittau · Neustadt
+CityZittauKreuz 14.8113 50.8981 Zittau · Church of the Holy Cross~Zittau · Kreuzkirche
+CityZittauGymnasium 14.80672 50.89745 Zittau · old Gymnasium~Zittau · Altes Gymnasium
+CityZittauRathaus 14.80773 50.89598 Zittau · Town Hall~Zittau · Rathaus
+CityZittauViadukt 14.82664 50.89341 Zittau · Neisse Viaduct~Zittau · Neißeviadukt
+CityZittauBahn 14.80663 50.90390 Zittau · narrow-gauge station~Zittau · Schmalspurbahnhof
+CityZittauPhaenomen 14.80382 50.90332 Zittau · Phänomen works~Zittau · Phänomen-Werke
+CityZittauSynagoge 14.8082 50.9012 Zittau · Synagogue~Zittau · Synagoge
+CityZittwerke 14.8398 50.8915 Kleinschönau, today Sieniawka~Kleinschönau, heute Sieniawka
+CityOlbersdorf 14.7801 50.8898 Lake Olbersdorf~Olbersdorfer See

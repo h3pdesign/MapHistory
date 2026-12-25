@@ -154,7 +154,7 @@ final class MapCanvas {
         return made
     }
 
-    private static let blends:[CGBlendMode]=[.normal,.destinationOut,.multiply,.destinationOver,.sourceAtop,.destinationIn]
+    private static let blends:[CGBlendMode]=[.normal,.destinationOut,.multiply,.destinationOver,.sourceAtop,.destinationIn,.sourceIn]
     private static let joins:[CGLineJoin]=[.miter,.round,.bevel],caps:[CGLineCap]=[.butt,.round,.square]
     private let space=CGColorSpace(name:CGColorSpace.sRGB)!
     private var colours:[Double:[CGFloat]]=[:]
@@ -220,7 +220,7 @@ final class MapCanvas {
                 i+=2
                 continue
             }
-            let length=[2:4,3:0,4:2,5:2,6:0,7:6,8:4,9:5,10:6,11:0,12:0,13:1,14:4,16:11,17:11,18:10,19:2,21:7,22:6,23:4,24:1,25:1,26:0][op] ?? (op==15 ? 7+whole(6):8+2*whole(4))
+            let length=[2:4,3:0,4:2,5:2,6:0,7:6,8:4,9:5,10:6,11:0,12:0,13:1,14:4,16:11,17:11,18:10,19:2,21:7,22:6,23:4,24:1,25:1,26:0,27:3][op] ?? (op==15 ? 7+whole(6):8+2*whole(4))
             i+=length
             guard let s=current else {continue}
             let ctx=s.ctx,m=s.matrix
@@ -296,6 +296,8 @@ final class MapCanvas {
                 let to=box(5).applying(m)
                 ctx.saveGState()
                 ctx.setBlendMode(Self.blends[whole(10)]);ctx.setAlpha(p[9])
+                if let shadow {ctx.setShadow(offset:CGSize(width:0,height:-shadow.down),blur:shadow.blur,color:shadow.colour)}
+                shadow=nil
                 ctx.translateBy(x:to.minX,y:to.maxY);ctx.scaleBy(x:1,y:-1)
                 ctx.draw(image,in:CGRect(origin:.zero,size:to.size))
                 ctx.restoreGState()
@@ -321,11 +323,14 @@ final class MapCanvas {
                 guard let kept=laid[whole(0)] else {break}
                 if kept.matrix==m {s.path.addPath(kept.path)} else {s.path.addPath(kept.path,transform:kept.matrix.inverted().concatenating(m))}
             case 26: ctx.setShouldAntialias(false);s.hard=true
+            case 27: shadow=(p[0],p[1],colour(p[2],1))
             default: assertionFailure("Unknown map command \(op)")
             }
         }
     }
     private var wanted=0
+    /// What the next picture casts.
+    private var shadow:(blur:CGFloat,down:CGFloat,colour:CGColor)?
 
     /// Port of line and ring in src/vectorMap.js. Mode 0 keeps every point, for dashes, and 2 closes a ring.
     private func follow(_ shape:MapOutline,_ mode:Int,_ s:Surface) {

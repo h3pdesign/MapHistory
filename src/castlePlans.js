@@ -118,7 +118,7 @@ const rows=[
   ['oiron','loire','Château d’Oiron','Schloss Oiron',1515,1900,-0.0774,46.952,167,-0.0875,46.9451,-0.0673,46.9589],
   ['thouars','loire','Château de Thouars','Schloss Thouars',1635,1900,-0.2171,46.971,220,-0.2272,46.9641,-0.207,46.9779],
   ['mothechandeniers','loire','Château de la Mothe-Chandeniers','Schloss La Mothe-Chandeniers',1250,1901,0.0322,47.0925,106,0.0221,47.0856,0.0423,47.0994],
-  ['kronborg','castlesDenmark','Kronborg','Schloss Kronborg',1420,1900,12.62166,56.03899,150,12.6088,56.0321,12.6336,56.0459],
+  ['kronborg','castlesDenmark','Kronborg','Schloss Kronborg',1420,1750,12.62166,56.03899,150,12.6088,56.0321,12.6336,56.0459],
   ['frederiksborg','castlesDenmark','Frederiksborg Castle','Schloss Frederiksborg',1560,1900,12.30123,55.93505,200,12.285,55.926,12.316,55.943],
   ['rosenborg','castlesDenmark','Rosenborg Castle','Schloss Rosenborg',1606,1900,12.57744,55.68569,126,12.5709,55.6822,12.5837,55.6894],
   ['egeskov','castlesDenmark','Egeskov Castle','Schloss Egeskov',1554,1900,10.49021,55.1762,170,10.4779,55.1692,10.5021,55.183],

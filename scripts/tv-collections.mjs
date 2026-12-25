@@ -16,6 +16,7 @@ import {chart,fill,pValue} from '../src/questionCharts.js'
 import {packMaps} from './tv-maps.mjs'
 import {packCities} from './tv-cities.mjs'
 import {packSea} from './tv-sea.mjs'
+import {KEEL,SHIP,keel,vesselFor,vessels} from '../src/ships.js'
 
 const out=process.argv[2]
 if(!out)throw Error('Missing TV resources directory')
@@ -91,9 +92,19 @@ const life=(await load('public/forster.geojson')).features.filter(f=>f.propertie
 // Pictures of the travellers. Their texts, authors and licences are in the database of the journeys.
 await mkdir(out+'/portraits',{recursive:true})
 for(const file of await readdir('public/expeditions/portraits'))await copy('expeditions/portraits/'+file,'portraits/'+file)
+// The vessel of a journey from each of its stops on, by the way it goes: mode, stop and name. See src/ships.js.
+const vesselsOf=({id,year,count})=>['sea','river','air','polar','port'].flatMap(mode=>{
+  const found=[]
+  for(let stop=1;stop<=Math.max(1,count);stop++){
+    const name=vesselFor(id,mode,stop,year??1770)
+    if(!found.length||found.at(-1)[2]!==name)found.push([mode,stop,name])
+  }
+  return found
+}).map(([mode,from,name])=>({mode,from,name}))
 await save('expeditions',{
+  flying:Object.keys(vessels).filter(name=>keel(name)[1]===.5),keel:KEEL[1],shape:SHIP,
   areas:areas.map(a=>a.slice(0,2)),
-  rows:index.map(({id,areas,year,kind,count,terms})=>({id,areas,year,kind,count,terms})),
+  rows:index.map(({id,areas,year,kind,count,terms})=>({id,areas,year,kind,count,terms,ships:vesselsOf({id,year,count})})),
   life:life.map(({geometry:{coordinates:[x,y]},properties:p})=>({x,y,date:p.date,source:p.source||'',name:pair(p.name),note:[english[p.id]?.description||p.description,p.description]}))
 })
 
@@ -385,7 +396,7 @@ for(const {id} of battles){
     troops:units.map(([army,type,name,path,square,until],i)=>{
       // The record of a ship ends with its fate.
       const [code,leader,strength,losses,scope,fate]=records[name],loss=sea&&scope?scope:losses
-      return {...ship?.(i),fate:fate&&say(fate),army,type,kind:say(type),name:say(name),path:sea?.ways?[]:path,until:until??13,code,leader:say(leader||'—'),strength,
+      return {...ship?.(i),fate:fate?say(fate):undefined,army,type,kind:say(type),name:say(name),path:sea?.ways?[]:path,until:until??13,code,leader:say(leader||'—'),strength,
         square:square?[square[0]??7,square[1]??11]:null,scope:!sea&&scope?say(scope):null,
         loss:sea?(typeof losses==="number"?losses:null):Array.isArray(loss)?loss.reduce((a,b)=>a+b):typeof loss==='number'?loss:null,
         lossText:typeof (sea?losses:loss)==="string"?say(sea?losses:loss):null,losses:Array.isArray(loss)?loss:null,
