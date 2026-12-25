@@ -312,15 +312,19 @@ A layer over the Roman and British maps shows the Wall between 122 and 410, in t
 
 ## British Civil Wars
 
-**1637–1660 · British Civil Wars** appears by itself when you choose that region. It follows the wars in England, Scotland and Ireland from the Scottish prayer book to the return of Charles II: 20 days between 1637 and 1660 show the land held by the king, Parliament, the Scottish Covenanters and the Irish Confederates, 15 campaigns show the marches, and 84 new events with their sources join the older ones.
+**1637–1660 · British Civil Wars** appears by itself when you choose that region. It follows the wars in England, Scotland and Ireland from the Scottish prayer book to the return of Charles II: 22 days between 1637 and 1660 show the land held by the king, Parliament, the Scottish Covenanters and the Irish Confederates, 15 campaigns show the marches, and 84 new events with their sources join the older ones.
 
-- Land held in England and Wales on 1 May, 25 September and 9 December 1643, 23 July and 5 November 1645, and in Ireland on 15 September 1643: traced by computer from the maps in S. R. Gardiner, [History of the Great Civil War](https://archive.org/details/historyofgreatcigard) (1886–1905), out of copyright, to about 5 km.
-- All other days: drawn by hand in `data/fronts/stuart.txt`, that of 23 November 1644 after Gardiner's [School Atlas of English History](https://archive.org/details/schoolatlasofeng00gard), the rest after the dates of sieges and marches in his books.
+- Land held, traced by computer from maps that are out of copyright, to about 5 km:
+  - S. R. Gardiner, [History of the Great Civil War](https://archive.org/details/historyofgreatcigard) (1886–1905): England and Wales on 1 May, 25 September and 9 December 1643, 23 July and 5 November 1645, Ireland on 15 September 1643, the Highland clans on 2 February 1645.
+  - Gardiner, [School Atlas of English History](https://archive.org/details/schoolatlasofeng00gard): England and Wales on 23 November 1644.
+  - Gardiner, [History of the Commonwealth and Protectorate](https://archive.org/details/historyofcommonwgard): Ireland on 26 May 1650 and in February 1652.
+  - Ramsay Muir, [A New School Atlas of Modern History](https://archive.org/details/newschoolatlasof00muir) (1911): England and Wales at the end of 1642.
+- Land held on all other days: no map was found. The lines in `data/fronts/stuart.txt` follow counties, the clan borders of 1645 or the nearest traced day, whichever fits the sieges and garrisons in Gardiner's books and in R. Bagwell, [Ireland under the Stuarts](https://archive.org/details/cu31924082159173) (1909). Counties and districts: [Natural Earth](https://www.naturalearthdata.com/), public domain, through `scripts/counties.py` for England.
 - Marches: `data/campaigns/stuart.txt`, after Gardiner's Great Civil War and Commonwealth and Protectorate. The map of Britain and Scotland shares seven of the campaigns.
 - Events: `data/chronology-stuart.txt`, after Gardiner and The Oxford Companion to British History.
 - Coast: GSHHG. Border between England and Scotland as on the [map of Britain](#britain-and-scotland).
 
-**Limits.** The colours tell who controlled an area, not where lines stood: between garrisons much land paid both sides or neither. On the days drawn by hand a line can be 30 km wrong, in Ireland and the Highlands more, and only the more important garrisons appear. Routes join documented stops, their course in between is approximate. Dates follow the Julian calendar, ten days behind most of Europe, with the year from 1 January. The Channel Islands, Scilly and the war at sea are not drawn.
+**Limits.** The colours tell who controlled an area, not where lines stood: between garrisons much land paid both sides or neither. On traced days two atlases of the same time, Gardiner’s and Muir’s, differ by 2 to 5 km along half of a line and by up to 11 km along four fifths of it. The days without a map are north-east England in 1640, Ireland in 1641, 1648, 1649, December 1650 and August 1651, northern England in June 1644, Scotland from July 1645 on and Cumberland in 1648. There a whole county stands for its garrisons, so the real limit can lie 20 km away or more. That figure is an estimate. In the Highlands the borders are those of clans that fought for one side, not of land held by troops. Only the more important garrisons appear. Routes join documented stops, their course in between is approximate. Dates follow the Julian calendar, ten days behind most of Europe, with the year from 1 January. The Channel Islands, Scilly and the war at sea are not drawn.
 
 `python3 scripts/stuart.py` rebuilds the coasts and places, `python3 scripts/fronts.py COUNTRIES stuart` the land held.
 
