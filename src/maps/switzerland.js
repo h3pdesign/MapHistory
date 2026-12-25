@@ -4,6 +4,6 @@ export default {
   // The whole history of Switzerland: the Confederation with its allied and subject lands by year, towns, routes, events.
   area:{id:'ì',name:['Switzerland','Schweiz'],view:[8.25,46.8,60]},
   closeUps:[[5.9,45.75,10.55,47.85,16000]],
-  span:[-13000,2026],box:[5.9,45.7,10.6,47.9],routes:'switzerland',related:['rome200','migrations','christianity','orders','medieval','habsburg','germany','renaissance','reformation','peasants','thirty','france','napoleon','gallia','ww1','ww2'],
+  span:[-13000,2026],box:[5.9,45.7,10.6,47.9],routes:'switzerland',related:['rome200','migrations','christianity','orders','medieval','gothic','habsburg','germany','renaissance','reformation','venice','peasants','thirty','france','napoleon','gallia','ww1','ww2'],
   load:()=>import('../kingdomMap.js').then(m=>draw=>m.kingdomMap(draw,'switzerland'))
 }

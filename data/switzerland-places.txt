@@ -5,79 +5,79 @@
 # c castle or fortress, x battlefield. Rank 0 shows first. Places that remain have no last year.
 t 0 1191 | 7.4474,46.9480 | Bern
 t 0 374 | 7.5878,47.5581 | Basel
-t 0 90 | 8.5411,47.3744 | Zurich | Zürich
+t 0 200 | 8.5411,47.3744 | Zurich | Zürich
 t 0 840 | 8.3059,47.0523 | Lucerne | Luzern
-t 0 150 | 6.1500,46.2000 | Geneva | Genf
+t 0 -51 | 6.1500,46.2000 | Geneva | Genf
 t 0 280 | 6.6333,46.5333 | Lausanne
 t 0 1157 | 7.1500,46.8000 | Fribourg | Freiburg im Üechtland
 t 0 219 | 7.5375,47.2081 | Solothurn
 t 0 1045 | 8.6339,47.6965 | Schaffhausen
 t 0 612 | 9.3772,47.4233 | St. Gallen
-t 0 284 | 9.5297,46.8521 | Chur
+t 0 201 | 9.5297,46.8521 | Chur
 t 0 590 | 9.0238,46.1956 | Bellinzona
 t 0 1011 | 6.9306,46.9903 | Neuchâtel | Neuenburg
-t 0 580 | 7.3661,46.2304 | Sion | Sitten
-t 0 1240 | 8.0446,47.3923 | Aarau
+t 0 859 | 7.3661,46.2304 | Sion | Sitten
+t 0 1245 | 8.0446,47.3923 | Aarau
 t 0 1180 | 8.7267,47.4992 | Winterthur
-t 0 860 | 8.6394,46.8806 | Altdorf
+t 0 1223 | 8.6394,46.8806 | Altdorf
 t 0 972 | 8.6583,47.0205 | Schwyz
-t 0 1242 | 8.5169,47.1681 | Zug
+t 0 1092 | 8.5169,47.1681 | Zug
 t 0 810 | 9.0664,47.0331 | Glarus
 t 0 1071 | 9.4167,47.3333 | Appenzell
-t 1 848 | 8.2469,46.8969 | Sarnen
-t 1 1124 | 8.3667,46.9594 | Stans
+t 1 1036 | 8.2469,46.8969 | Sarnen
+t 1 1100 | 8.3667,46.9594 | Stans
 t 1 837 | 9.2786,47.3851 | Herisau
 t 1 1246 | 8.8964,47.5558 | Frauenfeld
-t 1 1189 | 7.7350,47.4839 | Liestal
+t 1 1225 | 7.7350,47.4839 | Liestal
 t 1 736 | 7.3472,47.3653 | Delémont | Delsberg
-t 0 1141 | 7.0833,47.4167 | Porrentruy | Pruntrut
-t 1 1115 | 7.3708,47.2803 | Moutier
+t 0 1136 | 7.0833,47.4167 | Porrentruy | Pruntrut
+t 1 640 | 7.3708,47.2803 | Moutier
 t 0 1142 | 7.2470,47.1370 | Biel/Bienne | Biel
-t 1 1175 | 7.6264,47.0567 | Burgdorf
-t 0 1127 | 7.6300,46.7590 | Thun
+t 1 1236 | 7.6264,47.0567 | Burgdorf
+t 0 1133 | 7.6300,46.7590 | Thun
 t 1 515 | 7.1169,46.9281 | Murten
 t 1 1133 | 7.8649,46.6872 | Interlaken
-t 1 1173 | 8.2083,47.4864 | Brugg
-t 0 1040 | 8.3080,47.4729 | Baden
-t 1 1258 | 8.3400,47.3528 | Bremgarten
-t 1 1201 | 7.9475,47.2884 | Zofingen
-t 1 1036 | 8.1803,47.3875 | Lenzburg
-t 1 1130 | 7.7958,47.5539 | Rheinfelden
+t 1 1164 | 8.2083,47.4864 | Brugg
+t 0 101 | 8.3080,47.4729 | Baden
+t 1 1140 | 8.3400,47.3528 | Bremgarten
+t 1 1044 | 7.9475,47.2884 | Zofingen
+t 1 924 | 8.1803,47.3875 | Lenzburg
+t 1 1143 | 7.7958,47.5539 | Rheinfelden
 t 1 1207 | 8.0594,47.5608 | Laufenburg
 t 1 1201 | 7.9078,47.3531 | Olten
 t 1 1036 | 8.1081,47.1742 | Sursee
 t 1 1101 | 7.9928,47.1206 | Willisau
 t 1 1229 | 8.8317,47.2286 | Rapperswil
 t 1 754 | 9.0497,47.4664 | Wil
-t 1 1005 | 8.8592,47.6594 | Stein am Rhein
-t 1 1178 | 8.7497,47.6833 | Diessenhofen
+t 1 833 | 8.8592,47.6594 | Stein am Rhein
+t 1 757 | 8.7497,47.6833 | Diessenhofen
 t 1 1213 | 9.8398,46.8091 | Davos
 t 1 765 | 9.2060,46.7750 | Ilanz
 t 1 1137 | 9.8378,46.4972 | St. Moritz
 t 1 824 | 10.0497,46.3333 | Poschiavo
-t 0 789 | 8.7997,46.1664 | Locarno
+t 0 807 | 8.7997,46.1664 | Locarno
 t 0 804 | 8.9625,46.0103 | Lugano
-t 1 1171 | 8.9833,45.8667 | Mendrisio
+t 1 793 | 8.9833,45.8667 | Mendrisio
 t 1 1203 | 8.6314,46.6205 | Andermatt
-t 1 1251 | 6.6408,46.7785 | Yverdon
+t 1 101 | 6.6408,46.7785 | Yverdon
 t 1 1100 | 6.6443,46.8085 | Grandson
-t 1 1011 | 6.7974,46.6687 | Moudon
-t 1 1240 | 6.9181,46.7001 | Romont
-t 1 1090 | 6.8500,46.4667 | Vevey
-t 1 1295 | 6.9125,46.4350 | Montreux
-t 1 1032 | 6.2389,46.3820 | Nyon
+t 1 1000 | 6.7974,46.6687 | Moudon
+t 1 1177 | 6.9181,46.7001 | Romont
+t 1 280 | 6.8500,46.4667 | Vevey
+t 1 1215 | 6.9125,46.4350 | Montreux
+t 1 -45 | 6.2389,46.3820 | Nyon
 t 1 1286 | 6.4986,46.5094 | Morges
-t 1 515 | 7.0047,46.2190 | Saint-Maurice
-t 1 1100 | 7.0728,46.1000 | Martigny
+t 1 200 | 7.0047,46.2190 | Saint-Maurice
+t 1 1018 | 7.0728,46.1000 | Martigny
 t 1 1215 | 7.9876,46.3159 | Brig
 t 1 1280 | 7.7461,46.0193 | Zermatt
-t 1 1150 | 6.7482,47.0532 | Le Locle
+t 1 1332 | 6.7482,47.0532 | Le Locle
 t 1 1350 | 6.8296,47.0996 | La Chaux-de-Fonds
-t 1 1141 | 9.4333,47.5167 | Arbon
-t 1 1249 | 6.9333,46.8167 | Payerne
+t 1 280 | 9.4333,47.5167 | Arbon
+t 1 587 | 6.9333,46.8167 | Payerne
 t 1 861 | 7.7889,47.2153 | Langenthal
-t 1 1289 | 9.1783,47.6458 | Kreuzlingen
-t 1 741 | 8.7192,47.3492 | Uster
+t 1 1125 | 9.1783,47.6458 | Kreuzlingen
+t 1 775 | 8.7192,47.3492 | Uster
 f 0 -48000--28000 | 9.4100,47.2830 | Wildkirchli cave: Neanderthals | Wildkirchli: Neandertaler
 f 0 -13000--11000 | 8.6930,47.7450 | Kesslerloch cave | Kesslerloch
 f 1 -13000--11000 | 8.6100,47.7280 | Schweizersbild rock shelter | Schweizersbild
