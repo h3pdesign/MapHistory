@@ -60,6 +60,7 @@ o Haus Harkorten|7.4056,51.3471
 o Wetter|7.3869,51.3872|Wetter (Ruhr)
 o Essen|7.0131,51.4508
 o Wrocław|17.0325,51.1100|Breslau
+o Wojczyce|16.6842,51.1408|Polkendorf
 o Rheine|7.4333,52.2833
 o Kassel|9.4979,51.3158
 o Baden-Baden|8.2408,48.7619
@@ -215,7 +216,7 @@ p duisberg C|1861 Barmen; 1883 Elberfeld; 1912 Leverkusen|1912 Bayer moves to Le
 p hoffmann C|1868 Ludwigsburg; 1889 Munich; 1894 Elberfeld; 1928 Lausanne|1897 Aspirin|ndb=137596863
 p haber C|1868 Wrocław; 1894 Karlsruhe; 1911 Berlin; 1915 Ypres; 1919 Berlin; 1934 Basel|1909 Haber's ammonia synthesis; 1913 Haber-Bosch plant at Oppau; 1915 Poison gas at the Second Battle of Ypres|ndb=118699814
 p carlbosch C|1874 Cologne; 1896 Leipzig; 1899 Ludwigshafen; 1940 Heidelberg|1913 Haber-Bosch plant at Oppau; 1923 Industrial methanol; 1925 The chemical firms unite as IG Farben|ndb=11866204X
-p immerwahr C|1870 Wrocław; 1901 Karlsruhe; 1911 Berlin|1900 Clara Immerwahr earns a doctorate in Breslau|Landeszentrale für politische Bildung Baden-Württemberg=https://www.lpb-bw.de/clara-immerwahr-frau-im-fokus
+p immerwahr C|1870 Wojczyce; 1890 Wrocław; 1901 Karlsruhe; 1911 Berlin|1900 Clara Immerwahr earns a doctorate in Breslau|Landeszentrale für politische Bildung Baden-Württemberg=https://www.lpb-bw.de/clara-immerwahr-frau-im-fokus
 p merck C|1794 Darmstadt; 1810 Berlin; 1816 Darmstadt|1827 Emanuel Merck makes morphine in quantity|ndb=116891270
 p henkel D|1848 Vöhl; 1865 Elberfeld; 1874 Aachen; 1878 Düsseldorf|1907 Persil washes by itself|ndb=136201814
 p oetker D|1862 Obernkirchen; 1888 Berlin; 1891 Bielefeld|1893 Oetker sells baking powder by the packet|ndb=118786822

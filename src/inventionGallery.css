@@ -6,7 +6,7 @@
 #atlas .inventionGallery [data-all]{padding:0 11px;background:var(--tint);color:var(--accent)}
 .galleryTabs{padding:12px 18px 8px}
 .galleryTools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:4px 18px 12px;border-bottom:1px solid var(--line)}
-.galleryTools select{flex:0 1 230px;min-width:0;height:36px;padding:0 8px;border:1px solid var(--edge);border-radius:8px;background:#fff}
+.galleryTools select{flex:0 1 230px;min-width:0;max-width:260px;height:36px;padding:0 8px;border:1px solid var(--edge);border-radius:8px;background:#fff}
 .galleryTools input{flex:1 1 220px;max-width:320px;height:36px;padding:0 10px;border:1px solid var(--edge);border-radius:8px;background:#fff}
 .galleryWall{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));grid-auto-rows:max-content;align-content:start;gap:12px;padding:16px 18px}
 /* Tiles outside the view are not laid out, which keeps more than a thousand of them light. */
@@ -28,12 +28,38 @@
 .inventionGallery footer{display:flex;justify-content:space-between;gap:8px;padding:10px 18px;border-top:1px solid var(--line)}
 #atlas .inventionGallery footer button{min-height:40px;padding:0 13px;border:1px solid var(--edge)}
 #atlas .inventionGallery footer [data-map]{background:var(--accent);border-color:var(--accent);color:#fff}
+#atlas .galleryOne .lifePage{max-width:1040px;display:grid;grid-template-columns:minmax(200px,300px) minmax(0,1fr);gap:20px 40px;align-items:start;padding-top:12px}
+.lifePage>div{display:grid;gap:12px;min-width:0}
+#atlas .lifePage .inventionDrawing img{width:100%;height:auto;max-height:none;border-radius:8px}
+#atlas .lifePage h2{font-size:32px;line-height:1.15}
+#atlas .lifePage p{font-size:15px;line-height:1.6}
+#atlas .placeBody .lifePage section{display:block;margin:8px 0 0;padding:0;border:0}
+#atlas .lifePage h3{margin:0 0 10px;font-family:inherit;font-size:14px;font-weight:650;letter-spacing:0}
+.lifeStations>div{display:grid;grid-template-columns:84px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--line);font-size:13px}
+.lifeStations span,.lifeEntries>div>span{color:var(--muted);font-variant-numeric:tabular-nums}
+.lifeEntries>div{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:4px 12px;padding:14px 0;border-top:1px solid var(--line)}
+.lifeEntries>div>span{padding-top:1px;font-size:13px}
+.lifeEntries strong{font-size:15px}
+#atlas .lifeEntries p{margin:4px 0 9px;font-size:14px;line-height:1.55}
+#atlas .lifeEntries button{height:32px;min-height:0;padding:0 10px;border:1px solid var(--edge);font-size:12.5px}
+.lifeEntries img{width:132px;height:84px;object-fit:contain;background:#fff}
+#atlas .lifeLinks button{display:grid;grid-template-columns:52px minmax(0,1fr);justify-content:start;gap:12px;width:100%;padding:9px 0;border:0;border-top:1px solid var(--line);border-radius:0;text-align:left}
+.lifeLinks :is(img,i){width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:var(--tint)}
+.lifeLinks span{display:grid;gap:2px}
+#atlas .lifeLinks small{padding:0;font-weight:450;color:var(--muted)}
+#atlas .lifeSources :is(a,small){display:block;margin:4px 0}
 @media(max-width:650px){
+  #atlas .galleryOne .lifePage{grid-template-columns:minmax(0,1fr)}
+  #atlas .lifePage .inventionDrawing img{width:min(210px,60%)}
+  #atlas .lifePage h2{font-size:27px}
+  .lifeEntries>div{grid-template-columns:62px minmax(0,1fr)}
+  .lifeEntries img{grid-column:2}
+
   #atlas .inventionGallery[open]{width:100vw;height:100dvh;border-radius:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
   .galleryWall{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:12px}
   .galleryTabs{padding:10px 12px 8px}
   .galleryTools{padding:4px 12px 10px}
-  .galleryTools :is(input,select){flex:1 1 0;min-width:0;font-size:16px}
+  .galleryTools :is(input,select){flex:1 1 0;min-width:0;max-width:none;font-size:16px}
   .galleryTools .campaigns{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px}
   #atlas .galleryTools .campaigns button{flex:none;min-height:34px}
   .inventionGallery :is(header,footer){padding-inline:12px}

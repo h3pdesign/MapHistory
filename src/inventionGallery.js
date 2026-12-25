@@ -91,6 +91,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
       return {subjects:data.subjects,periods:data.periods,items:withPictures(rows,data.inventions,normalize)}
     },
     async inventors(){
+      ready.inventions??=await load.inventions()
       const data=await json('inventors/map'),list=data.people.map((p,i)=>({row:[p[6]],i,person:p,subject:String(p[1]),names:p.slice(4,6),
         about:()=>p[6]+'–'+p[7]+' · '+t(...data.groups[p[1]].slice(1)),
         src:data.pictures[p[0]]&&'./art/people/'+p[0]+'.webp',
@@ -138,42 +139,56 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
     open(item)
   }
   const followRow=row=>follow(row[2].includes('9')?'inventions':'fairs',item=>item.row===row,row)
+  // The page of a person: portrait beside the life, the inventions with drawings, works, links and stations.
   function life(section,{i,person:[key,group,,,en,de,born,died,english,german,homes]}){
-    const {data}=ready.inventors,name=t(en,de),part=(head,...children)=>{
+    const {data}=ready.inventors,name=t(en,de),known=new Map(rows.map(row=>[row[0]+row[9],row])),drawings=new Map(ready.inventions.items.map(item=>[item.row,item.src]))
+    const text=make('div'),side=make('div'),mine=data.meetings.filter(m=>m[1].includes(i))
+    const part=(host,head,className,children)=>{
       if(!children.length)return
-      const box=make('div')
-      box.className='connected'
-      box.append(make('strong',head),...children)
-      section.append(box)
+      const box=make('section')
+      box.className=className
+      box.append(make('h3',head),...children)
+      host.append(box)
     }
-    const button=(head,small,act)=>{
-      const b=make('button'),badge=make('span'),text=make('span',head)
-      b.className='historyRow'
-      badge.className='historyBadge'
-      text.append(make('small',small))
-      b.append(badge,text)
+    const action=(words,icon,act)=>{
+      const b=make('button')
+      b.append(createElement(icon),words)
       b.onclick=act
       return b
     }
+    // One line of the life: year, picture, title, text and where it leads.
+    const entry=(when,heading,about,src,button)=>{
+      const box=make('div'),words=make('div')
+      words.append(make('strong',heading),make('p',about),button)
+      box.append(make('span',when),words)
+      if(src)box.append(Object.assign(new Image(),{loading:'lazy',alt:'',src}))
+      return box
+    }
+    section.className='lifePage'
     section.style.setProperty('--tone',data.groups[group][0])
-    section.append(make('small',born+'–'+died+' · '+t(...data.groups[group].slice(1))),make('h2',name))
-    if(data.pictures[key])section.append(figure('./art/people/'+key+'.webp',data.pictures[key],name))
-    section.append(make('p',t(english,german)))
-    const mine=data.meetings.filter(m=>m[1].includes(i)),known=new Map(rows.map(row=>[row[0]+row[9],row]))
-    const events=mine.filter(m=>known.has(m[0]+m[4])),ties=mine.filter(m=>!events.includes(m))
-    part(t('Inventions and events','Erfindungen und Ereignisse'),...events.map(m=>{
-      const row=known.get(m[0]+m[4]),b=make('button')
-      line(b,row)
-      b.onclick=()=>followRow(row)
+    if(data.pictures[key])side.append(figure('./art/people/'+key+'.webp',data.pictures[key],name))
+    else side.append(make('small',t('No portrait with a clear licence was found.','Kein Bildnis mit klarer Lizenz gefunden.')))
+    part(side,t('Stations','Stationen'),'lifeStations',homes.map(([at,a,b])=>{
+      const line=make('div')
+      line.append(make('span',a===b?a:a+'–'+b),t(...data.places[at].slice(2)))
+      return line
+    }))
+    text.append(make('small',born+' – '+died+' · '+t(...data.groups[group].slice(1))),make('h2',name),make('p',t(english,german)))
+    part(text,t('Inventions and events','Erfindungen und Ereignisse'),'lifeEntries',mine.filter(m=>known.has(m[0]+m[4])).map(m=>{
+      const row=known.get(m[0]+m[4]),drawn=drawings.get(row)
+      return entry(m[0],t(m[4],m[5]),t(m[6],m[7]),drawn,drawn?action(t('About the invention','Zur Erfindung'),ChevronRight,()=>followRow(row)):action(t('Show on the map','Auf der Karte zeigen'),MapPin,()=>show(row)))
+    }))
+    part(text,t('Workshops, works and laboratories','Werkstätten, Werke und Labore'),'lifeEntries',data.works.filter(w=>w[9].includes(i)).map(w=>
+      entry(w[2]+(w[3]?'–'+w[3]:' –'),t(w[7],w[8]),t(w[10],w[11]),null,action(t('Show on the map','Auf der Karte zeigen'),MapPin,()=>person(key,w)))))
+    part(text,t('Linked with','Verbunden mit'),'lifeLinks',mine.filter(m=>!known.has(m[0]+m[4])).map(m=>{
+      const other=data.people[m[1].find(n=>n!==i)],b=make('button'),words=make('span'),src=data.pictures[other[0]]
+      words.append(make('strong',t(other[4],other[5])),make('small',t(m[4],m[5]).split(' · ').at(-1)+' · '+m[0]),make('small',t(m[6],m[7])))
+      b.append(src?Object.assign(new Image(),{loading:'lazy',alt:'',src:'./art/people/'+other[0]+'.webp'}):make('i'),words)
+      b.onclick=()=>follow('inventors',item=>item.person===other)
       return b
     }))
-    part(t('Works','Wirkungsstätten'),...data.works.filter(w=>w[9].includes(i)).map(w=>button(t(w[7],w[8]),w[2]+(w[3]?'–'+w[3]:t(' to today',' bis heute')),()=>person(key,w))))
-    part(t('Linked with','Verbunden mit'),...ties.map(m=>{
-      const other=data.people[m[1].find(n=>n!==i)]
-      return button(t(other[4],other[5]),m[0]+' · '+t(m[6],m[7]),()=>follow('inventors',item=>item.person===other))
-    }))
-    part(t('Stations','Stationen'),make('p',homes.map(([at,a,b])=>t(...data.places[at].slice(2))+' '+(a===b?a:a+'–'+b)).join(' · ')))
-    part(t('Sources','Quellen'),...data.sources[key].map(([text,url])=>url?link(text+' ↗︎',url):make('small',text)))
+    part(text,t('Sources','Quellen'),'lifeSources',data.sources[key].map(([words,url])=>url?link(words+' ↗︎',url):make('small',words)))
+    section.append(side,text)
   }
   async function fair(section,item){
     await note(section,item.row,followRow)

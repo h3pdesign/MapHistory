@@ -127,18 +127,18 @@ for line in lines('fairs.txt'):
     assert db.execute('SELECT count(*) FROM events WHERE year=? AND title_en=?',(year,title)).fetchone()==(1,),line
     fairs.append([int(year),title,en,de,first,last,float(visits or 0),file])
 
-def files(folder,wanted,size,target,quality,halves=()):
+def files(folder,wanted,size,target,quality,halves=(),width=330):
     """The free pictures among wanted, {key:file on Commons}, saved as target(key), with their credits.
     Of the stereo cards in halves only the left picture stays."""
     from PIL import Image
     from portraits import FREE,commons,fetch,plain
-    answers = commons(folder,sorted(set(wanted.values())))
+    answers = commons(folder,sorted(set(wanted.values())),width)
     found = {}
     for key,name in wanted.items():
         info = answers.get(name)
         meta = {k:v['value'] for k,v in info['extmetadata'].items()} if info else {}
         licence = meta.get('LicenseShortName','')
-        path = fetch(folder,info) if FREE.match(licence) else None
+        path = fetch(folder,info,whole=True) if FREE.match(licence) else None
         if not path:
             print('no picture',key,name,licence)
             continue
@@ -172,7 +172,9 @@ plain_name = lambda name:unicodedata.normalize('NFD',name).encode('ascii','ignor
 slug = lambda f:f'{f[0]}-'+re.sub(r'\W+','-',plain_name(f[2].split(',')[0].rsplit(' ',1)[0]))
 if len(sys.argv)>1:
     pictures = portraits(sys.argv[1])
-    got = files(sys.argv[1],{slug(f):f[7].lstrip('<') for f in fairs if f[7]},(480,360),lambda key:out/(key+'.webp'),62,{slug(f) for f in fairs if f[7][:1]=='<'})
+    large = os.path.join(sys.argv[1],'fairs')
+    os.makedirs(large,exist_ok=True)
+    got = files(large,{slug(f):f[7].lstrip('<') for f in fairs if f[7]},(560,420),lambda key:out/(key+'.webp'),62,{slug(f) for f in fairs if f[7][:1]=='<'},960)
     views = {f'{f[0]} {f[1]}':[slug(f),*got[slug(f)]] for f in fairs if slug(f) in got}
 def save(name,data):
     text = json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n'
