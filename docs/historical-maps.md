@@ -41,6 +41,16 @@ The switch **Railways** in History of the World shows the railways of the world 
 
 Until 1297 Portugal has its later border without the land beyond the Côa. The kingdom of Granada changes in seven steps between 1232 and 1492, so single towns can change hands some years early or late.
 
+## Borders in the rest of Europe
+
+`scripts/europe.py` gives the maps finer borders in Italy, France, Britain, Ireland, Scandinavia, Poland, Lithuania, Hungary, Russia and north of the Black Sea, in 194 years from 390 to 1914. It runs after `scripts/balkans.py` and `scripts/borders.py`, which take care of the Balkans and Anatolia, the Holy Roman Empire, the Teutonic Order, Spain and Portugal.
+
+- States that [OpenHistoricalMap](https://www.openhistoricalmap.org) shows with nearly the same extent have its borders: © OpenHistoricalMap contributors, state of 24 December 2026, CC0. Among them are Scotland, England, Hungary, Naples, Norway and the Grand Principality of Moscow for much of their time. Boundaries under CC BY-SA, ODbL or a non-commercial licence are left out.
+- **All other borders are approximate.** [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, CC BY 4.0, says who held which land, but its lines follow a coarse grid. Here they run along rivers and ridges close to those lines, because many old borders did, not because a source confirms each one. They can be off by 25 km and more.
+- Rivers: [Natural Earth](https://www.naturalearthdata.com), public domain. Watersheds are calculated from the heights of [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), with data of the USGS (SRTM, GMTED2010), NOAA (ETOPO1) and [others](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
+
+In the view of all maps, several maps describe the same land for different years. There one map draws each place: the map of a country or war shows its own lands, and one map of the continent the rest. `src/cover.js` holds the rules. For that view `scripts/stages.py` gives the maps of medieval and Renaissance Europe borders for 13 years between 1310 and 1575. Alone they still show 1400 and 1494.
+
 ## Ancient Egypt
 
 **Ancient Egypt** is drawn from open data like the Roman map and appears by itself when you choose **Egypt**. It shows the flood plain, the Nile, about 140 main sites with their ancient names and 400 smaller ones. Zoom in until each pixel covers about a metre to see the ground plans of some 1,460 pyramids, temples, tombs and other structures, among them Giza, Saqqara, Dahshur, Karnak, Luxor and the Theban west bank. The relief along the Nile has cells of about 60 m, and 30 m at the main sites. The menu **City plans and temples** leads to 15 [city plans](history-of-the-world.md#city-plans) and to 101 smaller sites with their main temple or what is known to have stood there. The card of a place on the map leads there too.

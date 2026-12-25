@@ -70,6 +70,12 @@ def stage(job):
     here = [f for f in FEATURES if f['properties']['FromYear'] <= year <= f['properties']['ToYear']]
     names = {f['properties']['Name'] for f in here if f['properties']['Name'][0] != '('}
     areas, _, borders, limit = build(None, year, [[n, *known.get(n, ('', ''))] for n in sorted(names)], WINDOW, features=here, land=LAND)
+    # The Genoese colonies on the Black Sea have a name of their own.
+    east = box(30, 40, 45, 50)
+    for i, ((name, *_), area) in enumerate(areas[:]):
+        if name == 'Republic of Genoa' and area.intersects(east) and not area.within(east):
+            areas[i] = areas[i][0], area - east
+            areas.append(([name, 'Genoese colonies', 'Genuesische Kolonien'], area & east))
     # A realm keeps the colour of the map's own year where no neighbour has it.
     usual = {en: tint for en, _, _, _, tint, _ in json.loads((root / 'public' / folder / 'map.json').read_text())['realms'] if en}
     tint, near = {}, [a.buffer(.05, quad_segs=1) for _, a in areas]

@@ -16,6 +16,7 @@ SOURCES holds, besides the files of borders.py,
   terrarium/            is filled with heights from https://registry.opendata.aws/terrain-tiles/
 "python3 scripts/europe.py SOURCES sources" makes SOURCES/ohm-europe.geojson and SOURCES/cells-eu.npz from them (needs osmium,
 pyflwdir, rasterio, SciPy, about 15 minutes). Later runs need only Shapely 2.1 and NumPy.
+"python3 scripts/europe.py SOURCES louis gallia" changes these two built maps instead, once after "borders.py SOURCES louis gallia".
 """
 import json, math, re, sys
 from collections import defaultdict
@@ -30,6 +31,7 @@ from shapely.geometry import LineString, Polygon, box, mapping, shape
 from shapely.ops import unary_union
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import borders
 import ohm
 from iberia import REGION as IBERIA
 from realms import ZONE
@@ -56,6 +58,7 @@ YEARS = [int(y) for y in '''390 395 420 450 460 480 500 511 526 555 565 568 590 
 1700 1710 1715 1720 1721 1725 1730 1735 1738 1740 1757 1760 1765 1766 1776 1785 1786 1789 1796 1797 1799 1800 1815 1835 1855 1865 1885 1914'''.split()]
 
 def parts(area): return [p for p in shapely.get_parts(shapely.get_parts(area)) if p.geom_type == 'Polygon' and not p.is_empty]
+def rim(area): return shapely.union_all([p.boundary for p in parts(area)])
 def solid(area): return shapely.set_precision(unary_union(parts(shapely.make_valid(area))), 1e-6)
 
 # ---- Sources ----
@@ -164,20 +167,8 @@ def shares(states, cells):
         rest = near[~whole]
         for c, a in zip(rest, shapely.area(shapely.intersection(cells[rest], area))): found[c].append((a, n))
     return found
-def improve(year):
-    """The states of Cliopatria in a year, as {name: area}, for those that change."""
-    old = defaultdict(list)
-    for name, first, last, wkb in FEATURES:
-        if first <= year <= last: old[name].append(solid(shapely.from_wkb(wkb)))
-    old = {n: a for n, a in ((n, unary_union(a)) for n, a in old.items()) if a.intersects(WINDOW)}
-    inner = {n: a & WINDOW for n, a in old.items()}
-    empire = unary_union([a for (first, last), rows in STAGES.items() if first <= year <= last for _, _, a in rows])
-    orders = [a for n, a in inner.items() if n in FIXED]
-    # The states of Iberia keep their borders to France, which run through some basins.
-    spain = [part for a in inner.values() for part in [a & IBERIA] if part.area and (part & ZONES).area > .5 * part.area]
-    fixed = solid(shapely.union_all([ZONES, empire, *orders, *spain], grid_size=1e-5))
-    names = [n for n in inner if n not in FIXED and not (inner[n] - fixed).area < 1e-4]
-    outside = [solid(inner[n] - fixed) for n in names]
+def carry(year, names, outside, fixed):
+    """Areas of a year outside the fixed land, moved to finer borders, by their number, and the names that OpenHistoricalMap knows."""
     # Basins outside the fixed areas, cut at their edge.
     shapely.prepare(fixed)
     touch, within = shapely.intersects(fixed, CELLS), shapely.contains_properly(fixed, CELLS)
@@ -223,7 +214,7 @@ def improve(year):
     tree = [new[n] for n in range(len(names))]
     shapely.prepare(tree)
     for n, piece in slivers:
-        beside = [((piece.boundary & tree[m].boundary).length if m != n else 0, m) for m in range(len(names)) if tree[m].intersects(piece)]
+        beside = [((rim(piece) & rim(tree[m])).length if m != n else 0, m) for m in range(len(names)) if tree[m].intersects(piece)]
         length, m = max(beside, default=(0, n))
         if not length or piece.area > 1.5: m = n
         new[m] = new[m] | piece
@@ -232,14 +223,29 @@ def improve(year):
     for hole in [Polygon(ring) for p in parts(held) for ring in p.interiors]:
         if hole.area > .3 or not (hole & LAND).area: continue
         if not any(a.intersects(hole) for a in new.values()): continue
-        length, n = max(((hole.boundary & new[n].boundary).length, n) for n in new if new[n].intersects(hole))
+        length, n = max(((rim(hole) & rim(new[n])).length, n) for n in new if new[n].intersects(hole))
         if length: new[n] = new[n] | hole
+    return new, [(names[n], OHM[m][0], round(q, 2)) for n, (q, m) in exact.items()]
+def improve(year):
+    """The states of Cliopatria in a year, as {name: area}, for those that change."""
+    old = defaultdict(list)
+    for name, first, last, wkb in FEATURES:
+        if first <= year <= last: old[name].append(solid(shapely.from_wkb(wkb)))
+    old = {n: a for n, a in ((n, unary_union(a)) for n, a in old.items()) if a.intersects(WINDOW)}
+    inner = {n: a & WINDOW for n, a in old.items()}
+    empire = unary_union([a for (first, last), rows in STAGES.items() if first <= year <= last for _, _, a in rows])
+    orders = [a for n, a in inner.items() if n in FIXED]
+    # The states of Iberia keep their borders to France, which run through some basins.
+    spain = [part for a in inner.values() for part in [a & IBERIA] if part.area and (part & ZONES).area > .5 * part.area]
+    fixed = solid(shapely.union_all([ZONES, empire, *orders, *spain], grid_size=1e-5))
+    names = [n for n in inner if n not in FIXED and not (inner[n] - fixed).area < 1e-4]
+    outside = [solid(inner[n] - fixed) for n in names]
+    new, exact = carry(year, names, outside, fixed)
     out = {}
     for n, name in enumerate(names): out[name] = solid(shapely.union_all([a for a in (new[n], inner[name] & fixed, old[name] - WINDOW) if not a.is_empty], grid_size=1e-5))
-    return year, out, [(names[n], OHM[m][0], round(q, 2)) for n, (q, m) in exact.items()]
+    return year, out, exact
 def prepare(source):
     global CELLS, GROUND, LAND, ROUGH, ZONES, STAGES, OHM, FEATURES
-    import borders
     borders.REGION = box(2, 41, 24, 56)
     STAGES = borders.territories()
     CELLS = shapely.from_wkb(np.load(source / 'cells-eu.npz', allow_pickle=True)['wkb'])
@@ -259,9 +265,27 @@ def prepare(source):
         OHM.append((p['en'], p['first'], p['last'], shapely.make_valid(shape(f['geometry']).simplify(.02)) & ROUGH, f['geometry']))
     print(len(CELLS), 'basins,', len(OHM), 'boundaries', flush=True)
 
+def renewed(old, year, march, keep):
+    """The areas of a built map on the finer borders outside the Empire and keep, in place of the function in borders.py."""
+    empire = unary_union([a for (first, last), rows in STAGES.items() if first <= year <= last for _, _, a in rows])
+    fixed = solid(shapely.union_all([ZONES, empire, keep], grid_size=1e-5))
+    names = [n for n, a in old.items() if (a - fixed).area > 1e-4]
+    new, exact = carry(year, [str(n) for n in names], [solid(old[n] - fixed) for n in names], fixed)
+    # A map that ends at the coast keeps it.
+    coast = LAND if all((a - LAND).area < .1 * a.area for a in old.values()) else WINDOW
+    print(year, exact, flush=True)
+    finer = {n: solid(shapely.union_all([new[i] & coast, old[n] & fixed, old[n] - WINDOW], grid_size=1e-5)) for i, n in enumerate(names)}
+    return borders.seamless(old | finer, unary_union([a.envelope for a in old.values()]).envelope)
+
 if __name__ == '__main__':
     source = Path(sys.argv[1])
     if 'sources' in sys.argv: extract(source), basins(source); sys.exit()
+    built = [f for f in (borders.louis, borders.gallia) if f.__name__ in sys.argv]
+    if built:
+        prepare(source)
+        borders.renewed, borders.REGION = renewed, box(-6, 41, 24, 56)
+        for change in built: change()
+        sys.exit()
     file = source / 'fine/cliopatria.geojson'
     data = json.load(open(file))
     only = [int(y) for y in sys.argv[2:]] or YEARS
