@@ -1,0 +1,33 @@
+DcCopenhagen 12.592 55.677 Copenhagen~Kopenhagen
+DcCape -1.241 5.104 Carolusborg, Cape Coast
+DcOsu -0.1834 5.5471 Christiansborg, Accra
+DcAkwidaa -2.022 4.753 Dorotheenschanze, Akwidaa
+DcFriedrichsburg -2.134 4.791 Groß Friedrichsburg
+DcArguin -16.456 20.609 Arguin
+DcThomas -64.93 18.341 Charlotte Amalie, St Thomas~Charlotte Amalie, St. Thomas
+DcVieques -65.42 18.12 Crab Island (Vieques)~Krabbeninsel (Vieques)
+DcHerrnhut -64.9016 18.3335 New Herrnhut, St Thomas~Neu-Herrnhut, St. Thomas
+DcCoral -64.7057 18.3446 Coral Bay, St John~Coral Bay, St. John
+DcAnnaberg -64.7298 18.3628 Annaberg, St John~Annaberg, St. John
+DcParkJohn -64.75 18.349 St John, Virgin Islands~St. John, Jungferninseln
+DcChristiansted -64.7016 17.747 Christiansted, St Croix~Christiansted, St. Croix
+DcFrederiksted -64.8834 17.7153 Frederiksted, St Croix~Frederiksted, St. Croix
+DcGrove -64.803 17.725 Grove Place, St Croix~Grove Place, St. Croix
+DcKeta 0.9936 5.9218 Prinsensten, Keta
+DcGave -0.2193 5.7462 Frederiksgave, Ghana
+DcAkropong -0.0885 5.974 Akropong
+DcTranquebar 79.856 11.0246 Tranquebar
+DcMission 79.854 11.0256 New Jerusalem Church, Tranquebar~Neu-Jerusalem-Kirche, Tranquebar
+DcBalasore 86.93 21.49 Balasore
+DcSerampore 88.3516 22.7516 Serampore
+DcNicobar 93.535 8.026 Nancowry, Nicobars~Nancowry, Nikobaren
+DcGreatNicobar 93.85 7.05 Great Nicobar~Groß-Nikobar
+DcCanton 113.252 23.109 Canton~Kanton
+DcTromoy 8.86 58.43 Tromøy, Norway~Tromøy, Norwegen
+DcGodthab -51.7448 64.1783 Godthåb (Nuuk)
+DcJakobshavn -51.11 69.22 Jakobshavn (Ilulissat)
+DcJulianehab -46.038 60.718 Julianehåb (Qaqortoq)
+DcAngmagssalik -37.637 65.6145 Angmagssalik (Tasiilaq)
+DcScoresby -21.967 70.485 Scoresbysund
+DcPillau 19.9 54.643 Pillau
+DcEmden 7.206 53.366 Emden
