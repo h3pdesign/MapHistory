@@ -19,8 +19,8 @@ function along(path,t){
   return [curve(1),curve(2),turn(a[3],b[3],k)]
 }
 
-/** Room in metres that ships keep, unless they lie alongside each other. Rowing boats need less. */
-const berth={boat:24,gunboat:50,gunboat1861:46,tugboat:46}
+/** Room in metres that ships keep, unless they lie alongside each other. Rowing boats and ships of oars need less. */
+const berth={boat:24,gunboat:50,gunboat1861:46,tugboat:46,trireme:40,phoenician:40,quinquereme:48,corvus:48,polyreme:58,liburnian:34,transport:36,galley:44,lantern:50,turk:42,galliot:34,galleass:66,panokseon:42,sekibune:34,atakebune:46,pinnace:44}
 
 export function fleetOf({units,sea}){
   const {ships,grapples,metres,gale=99}=sea,index=Object.fromEntries(ships.map((s,i)=>[s.code,i])),n=ships.length,berths=ships.map(s=>(berth[s.kind]||76)/2/metres)

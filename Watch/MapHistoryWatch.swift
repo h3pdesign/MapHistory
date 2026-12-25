@@ -89,7 +89,7 @@ struct HomeView: View {
         NavigationStack(path: $path) {
             List {
                 if let today {
-                    Section(tr("Event of the day", "Ereignis des Tages")) {
+                    Section(tr("Discover today", "Heute entdecken")) {
                         NavigationLink(value: today) { EventRow(event: today) }
                     }
                 }

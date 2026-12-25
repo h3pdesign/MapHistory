@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {common,shade,finish} from './seaLight.js'
+import {oaredClasses,oaredModels,oaredLooks,isOared,oaredPoints} from './oaredShip.js'
 
 // Sailing warships about 1800, built from a few measurements. The bow points to +x, starboard is +z, the water lies at y 0.
 // Typical forms of each rate, not surveys. One shader paints ports, bands, planks, windows and sailcloth, so detail costs no triangles.
@@ -12,18 +13,30 @@ const classes={
   steam:{L:80.7,B:15.7,ports:[3.1],upperPort:6,waist:4.9,upper:7,masts:[52,58,42],funnel:[.085,15.5,1.25]},
   brig:{L:29,B:8.6,ports:[1.8],waist:2.9,upper:2.9,masts:[29,32]},
   schooner:{L:22,B:6.4,ports:[1.4],waist:2.3,upper:2.3,masts:[22,24],foreAft:true},
-  boat:{L:11,B:3.2,ports:[],waist:1.3,upper:1.3,masts:[],oars:7}
+  // Ships of about 1650 to 1700: a high stern, a long beakhead, a lateen sail on the mizen and a small mast on the bowsprit.
+  oldThree:{L:51,B:14,ports:[1.9,4,6],upperPort:8,waist:7.1,upper:9.2,poop:12.2,masts:[45,51,40],old:true},
+  oldTwo:{L:43,B:11.6,ports:[1.8,3.8],upperPort:5.9,waist:4.9,upper:7,poop:9.6,masts:[38,43,32],old:true},
+  oldSmall:{L:29,B:7.8,ports:[1.6],upperPort:3.6,waist:2.7,upper:4.4,poop:6.2,masts:[25,28,21],old:true},
+  boat:{L:11,B:3.2,ports:[],waist:1.3,upper:1.3,masts:[],oars:7},
+  // Ships of oars and galleons have a builder of their own.
+  ...oaredClasses
 }
 /** Class of model and its scale for the rates used in battle data. */
-export const modelOf={136:['four',1],130:['four',.97],120:['three',1.08],112:['three',1.04],100:['three',1],98:['three',.97],90:['three',.95],84:['two',1.1],80:['two',1.09],74:['two',1],72:['two',.98],70:['two',.97],68:['two',.95],66:['two',.94],64:['two',.93],62:['two',.92],60:['two',.91],56:['two',.89],54:['two',.88],50:['two',.87],frigate:['frigate',1],greatfrigate:['frigate',1.22],steamfrigate:['steam',1],brig:['brig',1],schooner:['schooner',1],corvette:['frigate',.78],gunboat:['schooner',.8],boat:['boat',1],raft:['brig',1.35],fort:['brig',1]}
-export const lookOf={chequer:0,black:1,yellow1:2,yellow2:3,red1:4,spanish3:5,trinidad:6,white1:7}
+export const modelOf={136:['four',1],130:['four',.97],120:['three',1.08],112:['three',1.04],100:['three',1],98:['three',.97],90:['three',.95],84:['two',1.1],80:['two',1.09],74:['two',1],72:['two',.98],70:['two',.97],68:['two',.95],66:['two',.94],64:['two',.93],62:['two',.92],60:['two',.91],56:['two',.89],54:['two',.88],50:['two',.87],frigate:['frigate',1],greatfrigate:['frigate',1.22],steamfrigate:['steam',1],brig:['brig',1],schooner:['schooner',1],corvette:['frigate',.78],gunboat:['schooner',.8],boat:['boat',1],raft:['brig',1.35],fort:['brig',1],...oaredModels}
+for(const [kind,[name,scale]] of Object.entries(modelOf)){
+  const old={three:'oldThree',two:'oldTwo',frigate:'oldSmall',brig:'oldSmall'}[name]
+  if(old&&kind!=='raft'&&kind!=='fort')modelOf['old'+kind]=[old,scale]
+}
+/** Kind of model of a ship: battles before 1700 give their ships the word old. */
+export const formOf=ship=>(ship.old&&modelOf['old'+ship.kind]?'old':'')+ship.kind
+export const lookOf={chequer:0,black:1,yellow1:2,yellow2:3,red1:4,spanish3:5,trinidad:6,white1:25,oak:26,oakGreen:27,oakBlue:28,...oaredLooks}
 const pitch=3.5
 const place=[.355,-.045,-.325]
 const smooth=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)}
 
 function shape(c){
   const {L,B}=c
-  const sheer=s=>(2*s)**2*(s>0?.75:1.25)*L/57
+  const sheer=s=>(2*s)**2*(s>0?.75:1.25)*(c.old?1.7:1)*L/57
   const top=s=>c.poop&&s<-.335?c.poop:s<-.03||s>.225?c.upper:c.waist
   const deck=s=>top(s)-(c.poop&&s<-.335?.95:1.25)
   function half(s,y){
@@ -149,7 +162,7 @@ function build(c,detail){
   })
   const deckAt=s=>deck(s)+sheer(s)
   // Head, figurehead and stern lanterns
-  const stem=point(.5,c.waist*.8,1),tip=[stem[0]+L*.075,c.waist*.98+sheer(.5),0]
+  const stem=point(.5,c.waist*.8,1),tip=[stem[0]+L*(c.old?.12:.075),c.waist*(c.old?.8:.98)+sheer(.5),0]
   if(detail){
     using({colour:[.05,.045,.04]},()=>{
       const foot=point(.5,.6,1),up=point(.5,c.waist,1)
@@ -235,7 +248,7 @@ function build(c,detail){
     }
     const yards=[[lower-2.2,.98*B*k,.2],[.70*M,.70*B*k,.15],[.865*M,.44*B*k,.1],[.955*M,.3*B*k,.07]]
     yards.forEach(([y,w,thick],i)=>{
-      if(c.foreAft&&i!==1||!detail&&i===3)return
+      if(c.foreAft&&i!==1||!detail&&i===3||c.old&&(i===3||mizen&&i!==1))return
       const role=(i?2:1)+4,front=x+r*(i?2.6:1.6)+.25
       using({mast,role,colour:dark},()=>{spar([front,y,0],[front,y,w],thick,thick*.5);spar([front,y,-w],[front,y,0],thick*.5,thick)})
       const below=yards[i-1]
@@ -245,7 +258,7 @@ function build(c,detail){
         using({mast,role,colour:dark},()=>{const up=Math.min(M-.5,y+M*.075);for(const z of [1,-1]){line([x,up,0],[front,y,z*w*.96]);if(i<2)for(const g of [.3,.62]){line([front,y,z*w*g],[front,y-.7,z*w*(g-.13)]);line([front,y-.7,z*w*(g-.13)],[front,y,z*w*(g-.28)])}}})
       }
       // Studding sails outside the topsail and the course on the approach
-      if(detail&&!mizen&&(i===1||i===0)&&c.L>40)using({mast,role:role,surface:4,slot:4},()=>{for(const z of [1,-1]){
+      if(detail&&!mizen&&(i===1||i===0)&&c.L>40&&!c.old)using({mast,role:role,surface:4,slot:4},()=>{for(const z of [1,-1]){
         const low=i?yards[0][0]+1:c.upper+4,wide=w*(i?.42:.4),inside=i?below[1]*.88:w*.95,up=i?w*.95:w*.95
         sheet(3,3,(u,v)=>{const y1=y-.3-(y-.3-low)*v,edge=up+(inside-up)*v,p=[front+.25+.8*Math.sin(Math.PI*(.1+.7*v)),y1,z*(edge+wide*(z>0?1-u:u))];return {p,uv:[p[2],v*10],home:[front-p[0],y-p[1],z*w*.9-p[2]],billow:.8*Math.sin(Math.PI*(.1+.7*v))}})
       }})
@@ -261,8 +274,14 @@ function build(c,detail){
         }
       })
     }
+    // Lateen sail on a long sloping yard
+    if(c.old&&mizen){
+      const low=[x+.13*L,foot+.18*lower,.5],high1=[x-.19*L,lower*1.2,.5],clew=[x-.17*L,foot+2.6,.5],mix=(a,b,k)=>a.map((q,i)=>q+(b[i]-q)*k)
+      using({mast,role:1,colour:dark},()=>{const mid=mix(low,high1,.45);spar(mid,low,.2,.1,5);spar(mid,high1,.2,.08,5)})
+      using({surface:4,mast,role:1,slot:6},()=>sheet(nu,nv,(u,v)=>{const a=mix(low,high1,.03+.94*u),p=mix(a,mix(low,clew,u),v*.96);return {p,uv:[u*L*.3,v*12],home:a.map((q,i)=>q-p[i]),billow:-1.3*Math.sin(Math.PI*u)*Math.sin(Math.PI*(.1+.75*v)),n:[0,0,1]}}))
+    }
     // Spanker with its gaff and boom
-    if(m===c.masts.length-1&&!c.foreAft){
+    if(m===c.masts.length-1&&!c.foreAft&&!c.old){
       const y0=deckAt(-.45)+3.2,reach=c.L*.24,throat=lower-3,peak=lower+3
       using({mast,role:1,colour:dark},()=>{spar([x-.3,y0,0],[x-reach*1.25,y0+1.2,0],.17,.1,5);spar([x-.3,throat,0],[x-reach*.85,peak,0],.14,.08,5)})
       using({mast,role:9,colour:[.3,.2,.1]},()=>{const e=[x-reach*1.25,y0+1.2];spar([e[0],e[1]-1.7,0],[e[0],e[1]+1.9,0],.14,.14,4);spar([e[0],e[1]+.8,-1.1],[e[0],e[1]+.8,1.1],.14,.14,4)})
@@ -279,7 +298,7 @@ function build(c,detail){
     }
   })
   // What stands where masts are missing: a staff for the ensign, and on a hulk a pole for signals with its stays.
-  if(c.masts.length)using({mast:c.masts.length+1,role:11,colour:wood},()=>{const p=point(-.5,high,1);spar([p[0]-.3,p[1]-.5,0],[p[0]-.6,p[1]+6.8,0],.13,.08,5)})
+  if(c.masts.length)using({...c.old?{}:{mast:c.masts.length+1,role:11},colour:wood},()=>{const p=point(-.5,high,1);spar([p[0]-.3,p[1]-.5,0],[p[0]-.6,p[1]+6.8,0],.13,.08,5)})
   if(c.L>25)using({mast:3,role:10},()=>{
     const s=c.masts.length===2?.03:place[1],x=s*L,foot=deckAt(s),top0=foot+c.masts[1]*.3,side=point(s,c.upper,1)
     using({colour:wood},()=>{spar([x+1.3,foot-.3,0],[x+1.3,top0,0],.26,.13,5);spar([x+1.3,top0-2.2,-2.6],[x+1.3,top0-2.2,2.6],.08,.08,4)})
@@ -290,10 +309,10 @@ function build(c,detail){
   if(c.funnel)using({colour:[.045,.042,.04]},()=>{const [s,high,r]=c.funnel,x=s*L;spar([x,deckAt(s),0],[x,high,0],r,r,[6,12,20][detail]);if(detail)using({colour:[.09,.085,.08]},()=>{spar([x,high-.6,0],[x,high,0],r*1.08,r*1.08,20);spar([x-r-.2,deckAt(s),0],[x-r-.2,high-.5,0],.14,.14,5)})})
   // Bowsprit, jib-boom and head sails
   if(c.masts.length){
-  const [bx,by]=pivots[1],angle=.46,reach=L*(c.foreAft?.3:.52),out=k=>[bx+Math.cos(angle)*reach*k,by-.6+Math.sin(angle)*reach*k,0]
+  const [bx,by]=pivots[1],angle=c.old?.6:.46,reach=L*(c.foreAft?.3:c.old?.44:.52),out=k=>[bx+Math.cos(angle)*reach*k,by-.6+Math.sin(angle)*reach*k,0]
   using({mast:1,role:1,colour:wood},()=>{spar(out(-.05),out(.58),B*.027,B*.02);spar(out(.5),out(1),B*.013,B*.007);if(detail&&!c.foreAft)using({colour:dark},()=>spar([...out(.42).slice(0,2),-B*.55],[...out(.42).slice(0,2),B*.55],.13,.13,5))})
   const fore=c.masts[0],fx=pivots[2][0]
-  const jibs=[[.52,.72*fore,.2],[.78,.76*fore,.45],[.97,.92*fore,.74]].slice(0,detail?3:1)
+  const jibs=[[.52,.72*fore,.2],[.78,.76*fore,.45],[.97,.92*fore,.74]].slice(0,c.old?0:detail?3:1)
   jibs.forEach(([k,head,clew],i)=>{
     const a=out(k),b=[fx+.5,head,0],d=[out(clew*.42)[0]-(i?1:3),by+1.5+(i?2.5:.4)+i*2,0]
     using({mast:1,role:1,surface:4,slot:5},()=>sheet(nu,Math.max(2,nv-2),(u,v)=>{
@@ -303,6 +322,12 @@ function build(c,detail){
     // Stays, slot 7, go with the mast at either end.
     if(detail)using({mast:2,role:2,slot:7,colour:dark},()=>line(a,b))
   })
+  // Spritsail below the bowsprit, and the small mast at its end
+  if(c.old){
+    const [sx,sy]=out(.6),[ex,ey]=out(.96),h=.12*fore
+    using({mast:1,role:1,colour:dark},()=>{spar([sx,sy-.4,-B*.42],[sx,sy-.4,B*.42],.13,.13,4);spar([ex,ey,0],[ex,ey+h*1.35,0],.16,.1,5);spar([ex+.2,ey+h,-B*.2],[ex+.2,ey+h,B*.2],.07,.07,4)})
+    using({mast:1,role:1},()=>{square(sx+.2,sy-.6,sy-.36*sy,B*.4,B*.4,1,.12);square(ex+.3,ey+h-.1,ey+.6,B*.18,B*.24,2)})
+  }
   if(detail&&!c.foreAft)using({role:1,colour:dark},()=>{
     const p=pivots
     using({mast:2,slot:7},()=>line(out(.55),[fx,.43*fore,0]))
@@ -361,8 +386,20 @@ void main(){
   #endif
   bool spanish=role==9;
   if(spanish)role=1;
+  // An oar turns about its thole: aft through the water, forward above it. iSet.z is the beat of the ship, iSet.w how hard she rows, below 0 astern.
+  #ifndef LINES
+  if(role==12){
+    float beat=uTime*2.3+iSet.z+aHome.x*.012,swing=.42*iSet.w*sin(beat),lift=.15*abs(iSet.w)*smoothstep(-.35,.5,cos(beat)*sign(iSet.w+.0001)),side=sign(aHome.z);
+    vec3 q=p-aHome;
+    float c1=cos(lift),s1=sin(lift)*side;q=vec3(q.x,c1*q.y+s1*q.z,c1*q.z-s1*q.y);
+    float c2=cos(swing),s2=sin(swing)*side;p=vec3(c2*q.x+s2*q.z,q.y,c2*q.z-s2*q.x)+aHome;
+    n=vec3(c2*n.x+s2*n.z,n.y,c2*n.z-s2*n.x);
+    if(fract(sin(aHome.x*12.99+aHome.z*4.1+iPlace.w)*43.7)<iTrim.w*.55)role=13;
+  }
+  #endif
   float gone=0.;
   // Gear of ships without masts: 10 on hulks, 11 where the last mast is gone.
+  if(role>11){gone=role==13?1.:0.;role=0;mast=0;}
   if(role>9){gone=role==10?(iFall.x>2.5?0.:1.):(iFall[mast-1]>0.?0.:1.);role=0;mast=0;}
   if(role>4){float c=cos(iTrim.x),s=sin(iTrim.x);p.x-=uPivot[mast].x;p=vec3(c*p.x-s*p.z,p.y,s*p.x+c*p.z)+vec3(uPivot[mast].x,0.,0.);n=vec3(c*n.x-s*n.z,n.y,s*n.x+c*n.z);role-=4;}
   if(slot==5&&max(iFall.y,iTop.x)>.02)gone=1.;
@@ -411,6 +448,27 @@ uniform float uPorts[5];
 uniform float uLength,uWaist,uUpper;
 ${common}${shade}
 float band(float a,float b,float y,float w){return clamp((y-a)/w+.5,0.,1.)*clamp((b-y)/w+.5,0.,1.);}
+// Colours of the fleets of oars and of 1588: hull, first and second colour. The numbers are oaredLooks in oaredShip.js.
+vec3 coat(int look,int part){
+  if(look==7)return part==0?vec3(.04,.034,.03):part==1?vec3(.4,.085,.035):vec3(.6,.54,.4);
+  if(look==8)return part==0?vec3(.2,.12,.06):part==1?vec3(.2,.045,.16):vec3(.5,.33,.09);
+  if(look==9)return part==0?vec3(.07,.055,.045):part==1?vec3(.05,.15,.28):vec3(.5,.31,.09);
+  if(look==10)return part==0?vec3(.11,.07,.042):part==1?vec3(.42,.045,.03):vec3(.52,.36,.11);
+  if(look==11)return part==0?vec3(.19,.115,.06):part==1?vec3(.055,.2,.2):vec3(.58,.52,.38);
+  if(look==12)return part==0?vec3(.075,.05,.045):part==1?vec3(.27,.05,.13):vec3(.52,.35,.1);
+  if(look==13)return part==0?vec3(.2,.04,.15):part==1?vec3(.3,.045,.24):vec3(.64,.44,.12);
+  if(look==14)return part==0?vec3(.3,.055,.035):part==1?vec3(.56,.38,.1):vec3(.4,.05,.035);
+  if(look==15)return part==0?vec3(.2,.075,.04):part==1?vec3(.5,.05,.035):vec3(.6,.42,.1);
+  if(look==16)return part==0?vec3(.18,.11,.055):part==1?vec3(.55,.42,.12):vec3(.6,.56,.46);
+  if(look==17)return part==0?vec3(.17,.1,.05):part==1?vec3(.045,.23,.12):vec3(.44,.06,.04);
+  if(look==18)return part==0?vec3(.03,.027,.026):part==1?vec3(.46,.045,.035):vec3(.62,.58,.48);
+  if(look==19)return part==0?vec3(.2,.125,.06):part==1?vec3(.055,.24,.12):vec3(.6,.56,.45);
+  if(look==20)return part==0?vec3(.17,.1,.05):part==1?vec3(.42,.05,.035):vec3(.58,.5,.32);
+  if(look==21)return part==0?vec3(.12,.075,.045):part==1?vec3(.36,.05,.03):vec3(.52,.34,.09);
+  if(look==23)return part==0?vec3(.25,.15,.08):part==1?vec3(.05,.22,.19):vec3(.4,.07,.045);
+  if(look==24)return part==0?vec3(.05,.038,.034):part==1?vec3(.4,.05,.032):vec3(.55,.5,.4);
+  return part==0?vec3(.2,.13,.07):part==1?vec3(.3,.19,.09):vec3(.42,.29,.13);
+}
 float portsAt(vec2 q,float y,float shift,float from,float to,vec2 w){
   if(y<=0.)return 0.;
   float x=abs(fract(q.x/${pitch.toFixed(1)}-shift)-.5)*${pitch.toFixed(1)};
@@ -434,7 +492,7 @@ void main(){
       bool each=look==0||look==3||look==5||look==6;
       if(look==4||look==5||look==6)paint=red;
       if(look==5)paint=mix(red,ochre,.35);
-      if(look==7)paint=white;
+      if(look==25)paint=white;
       if(look!=1){
         for(int i=0;i<4;i++){float y=uPorts[i];if(y>0.&&each)stripe=max(stripe,band(y-.72,y+.68,q.y,w.y));}
         if(!each)stripe=band(uPorts[0]-.9,(uPorts[1]>0.?uPorts[1]:uPorts[0])+.85,q.y,w.y);
@@ -442,6 +500,17 @@ void main(){
       c=mix(black,paint,stripe);
       if(look==6)for(int i=0;i<4;i++){float y=uPorts[i];c=mix(c,white,band(y+.74,y+1.3,q.y,w.y));}
       if(look==1||look==4)c=mix(c,vec3(.33,.2,.06),band(uWaist-.42,uWaist-.24,q.y,w.y)*.8);
+      if(look>25){
+        // Bare oak below, painted and gilded upper works above, black wales between the rows of guns.
+        vec3 oak=vec3(.235,.125,.042),work=look==26?vec3(.026,.022,.02):look==27?vec3(.02,.07,.04):vec3(.014,.035,.12);
+        float over=band(uWaist-.1,99.,q.y,w.y);
+        c=mix(oak,work,over);
+        for(int i=0;i<4;i++){float y=uPorts[i];if(y>0.)c=mix(c,black,band(y-1.14,y-.74,q.y,w.y)*.9);}
+        float scroll=smoothstep(.5,.62,texture2D(uNoise,q*vec2(.05,.085)).x)*(1.-smoothstep(.15,.6,w.x));
+        float rails=0.;
+        for(int i=0;i<5;i++){float y=uWaist-.05+float(i)*1.05;rails=max(rails,band(y,y+.16,q.y,w.y));}
+        c=mix(c,vec3(.5,.33,.09),over*max(rails*.85,scroll*.45));
+      }
       float port=0.;
       for(int i=0;i<4;i++)port=max(port,portsAt(q,uPorts[i],mod(float(i),2.)*.5,-.44,.37,w));
       port=max(port,max(portsAt(q,uPorts[4],0.,-.44,-.05,w),portsAt(q,uPorts[4],0.,.25,.36,w)));
@@ -476,7 +545,7 @@ void main(){
       float post=(1.-smoothstep(.07,.1+w.x,abs(x-.725)))*band(y-.74,y+.8,q.y,w.y);
       rail=max(rail,post*.8);
     }
-    vec3 trim=int(look)==4||int(look)==6?mix(gold,vec3(.4,.06,.03),.45):gold;
+    vec3 trim=look==4||look==6?mix(gold,vec3(.4,.06,.03),.45):gold;
     c=mix(c,trim,rail);
     vec3 r=reflect(-view,n);
     c=mix(c,vec3(.02,.03,.035)+.14*skyColour(vec3(r.x,abs(r.y),r.z)),glass);
@@ -498,6 +567,11 @@ void main(){
     c*=1.-.16*(1.-smoothstep(.0,.025+w.x,seam))*(1.-smoothstep(.2,.6,w.x));
     if(vCloth>.5)c*=1.-.14*band(1.7,1.95,vUv2.y,max(w.y,.02))-.14*band(3.4,3.65,vUv2.y,max(w.y,.02));
     c*=1.-.35*damage*stain.w;
+    if(look==13)c*=vec3(.32,.07,.22);
+    if(look==17)c*=vec3(1.,.93,.8);
+    if(look==23)c*=vec3(.74,.6,.42);
+    // The red cross on the courses of the Armada
+    if(vColour.g<.5&&look==21){vec2 d=abs(vUv2-vec2(0.,4.3));float ragged=.45+.12*sin(d.x*9.+d.y*9.);c=mix(c,vec3(.36,.03,.02),(1.-smoothstep(ragged,ragged+.12+w.x,min(d.x,d.y)))*step(max(d.x,d.y),3.4));}
     if(vCloth>.4){
       float hole=texture2D(uNoise,vUv2*.06+.21*nation+uLength*.013).w;
       if(hole>1.-.17*damage)discard;
@@ -509,6 +583,29 @@ void main(){
     gl_FragColor=vec4(inHaze(c*(light+ambient+flashAt(vWorld)*vec3(1.,.5,.15)),vWorld),1.);
     ${finish}
     return;
+  }
+  if(kind>5){
+    // Planked wood in its own colour or in those of the fleet
+    vec2 q=vUv2,w=max(fwidth(q),vec2(.004));
+    vec4 grain=texture2D(uNoise,q*vec2(.03,.23));
+    if(kind==7){
+      if(vColour.r<.2)c=coat(look,0);
+      else if(vColour.r<.55)c=coat(look,1);
+      else if(vColour.r<.85)c=coat(look,2);
+      else{
+        // Painted lozenges of the castles and stripes of the canopies
+        vec2 d=abs(fract(vec2(q.x*.5+q.y*.62,q.x*.5-q.y*.62))-.5);
+        c=mix(coat(look,1),coat(look,2),mix(smoothstep(.24-w.x,.26+w.x,max(d.x,d.y)),.5,smoothstep(.5,1.6,w.x)));
+      }
+    }
+    float plank=abs(fract(q.y/.29)-.5)*.29;
+    c*=1.-.32*(1.-smoothstep(.0,.018+w.y,plank))*(1.-smoothstep(.07,.22,w.y));
+    c*=.72+.5*grain.z;
+    c*=mix(.42,1.,smoothstep(.0,.55,vWorld.y));
+    vec4 hit=texture2D(uNoise,q*vec2(.11,.15)+uLength*.017);
+    c=mix(c,vec3(.36,.24,.13)*(.5+grain.w),smoothstep(.93-.11*damage,.97-.11*damage,hit.w)*step(.02,damage));
+    c=mix(c,vec3(.004),smoothstep(.96-.11*damage,.99-.11*damage,hit.w)*step(.02,damage));
+    gloss=.22;
   }
   float lit=sunlit(vWorld+n*.18);
   float d=max(dot(n,uSun),0.);
@@ -529,9 +626,9 @@ export function shipYard(scene,light,most){
   function kit(name,detail){
     const key=name+detail
     if(kits.has(key))return kits.get(key)
-    const c=classes[name],{mesh,lines,pivots}=build(c,detail)
+    const c=classes[name],{mesh,lines,pivots}=(c.build||build)(c,detail)
     while(pivots.length<5)pivots.push([0,0,0])
-    const uniforms={...light.uniforms,uPivot:{value:pivots.map(p=>new T.Vector3(...p))},uPorts:{value:[...c.ports,0,0,0,0].slice(0,4).concat(c.upperPort||0)},uLength:{value:c.L},uWaist:{value:c.waist},uUpper:{value:c.upper}}
+    const uniforms={...light.uniforms,uPivot:{value:pivots.map(p=>new T.Vector3(...p))},uPorts:{value:[...c.ports,0,0,0,0].slice(0,4).concat(c.upperPort||0)},uLength:{value:c.L},uWaist:{value:c.waist||0},uUpper:{value:c.upper||0}}
     const store=Object.fromEntries(slots.map(s=>[s,new T.InstancedBufferAttribute(new Float32Array(most*4),4).setUsage(T.DynamicDrawUsage)]))
     const part=(geometry,Kind,line)=>{
       const g=new T.InstancedBufferGeometry()
@@ -575,11 +672,12 @@ export function shipYard(scene,light,most){
 }
 /** Points on a ship in its own metres, for flags, guns and labels. */
 export function pointsOf(kind){
+  if(isOared(kind))return oaredPoints(kind)
   if(kind==='fort')return {length:110,beam:64,height:16,deck:8,ports:[6,7],masts:[[0,14],[0,14],[0,14]],ensign:[0,13],staff:[0,13],jack:[[0,13],[0,13]]}
   if(kind==='boat')return {length:11,beam:3.2,height:3.6,deck:1.3,ports:[1.4],masts:[[0,3.4],[0,3.4],[0,3.4]],ensign:[-5.5,3],staff:[-5.5,3],jack:[[0,3],[0,3]]}
   const [name,scale]=modelOf[kind],c=classes[name],n=c.masts.length,M=c.masts
   const mast=i=>(n===2?[.2,-.14]:place)[Math.min(i,n-1)]*c.L*scale
   return {length:c.L*scale,beam:c.B*scale,height:M[1]*scale,deck:c.upper*scale,ports:c.ports.map(y=>y*scale),funnels:c.funnel&&[[c.funnel[0]*c.L*scale,c.funnel[1]*scale,c.funnel[2]*2*scale]],masts:M.map((h,i)=>[mast(i),h*scale]),
-    ensign:n===3?[(place[2]-.21)*c.L*scale,(.43*M[2]+1.5)*scale]:[(c.foreAft?-.41:-.344)*c.L*scale,(.43*M[1]+1.5)*scale],staff:[-.53*c.L*scale,((c.poop||c.upper)+5)*scale],
-    jack:[[(.36+.14)*c.L*scale,.62*M[0]*scale],[.12*c.L*scale,.55*M[1]*scale]]}
+    ensign:c.old?[-.53*c.L*scale,(c.poop+6.4)*scale]:n===3?[(place[2]-.21)*c.L*scale,(.43*M[2]+1.5)*scale]:[(c.foreAft?-.41:-.344)*c.L*scale,(.43*M[1]+1.5)*scale],staff:[-.53*c.L*scale,((c.poop||c.upper)+(c.old?6.4:5))*scale],
+    jack:[c.old?[(.46+.44*.96*Math.cos(.6))*c.L*scale,(c.upper+.44*.96*Math.sin(.6)*c.L+.2*M[0])*scale]:[(.36+.14)*c.L*scale,.62*M[0]*scale],[.12*c.L*scale,.55*M[1]*scale]]}
 }
