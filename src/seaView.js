@@ -212,7 +212,7 @@ function flagSheet(){
   texture.colorSpace=T.SRGBColorSpace
   return texture
 }
-function flagLocker(scene,light,most){
+export function flagLocker(scene,light,most){
   const g=new T.InstancedBufferGeometry(),plane=new T.PlaneGeometry(1,1,14,5)
   for(const k of ['position','uv'])g.setAttribute(k,plane.attributes[k])
   g.setIndex(plane.index)

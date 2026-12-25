@@ -251,8 +251,10 @@ export function water(c,from=26,to=180){
   c.strokeStyle='#ffffffcc';c.lineWidth=2;c.stroke()
 }
 
+// Painters keep what they were given as `look`; the models of the ships register are built from it, see voyageModels.js.
+const known=(kind,make)=>(look={})=>Object.assign(make(look),{look:{kind,...look}})
 // Upper edges of hulls by build.
-const edges={
+export const edges={
   bark:{edge:[[22,110],[62,118],[118,120],[168,112]],curve:true},
   bluff:{edge:[[22,104],[56,109],[62,115],[128,118],[134,112],[166,108]],bow:[176,128]},
   caravel:{edge:[[22,98],[58,106],[60,116],[118,121],[170,107]],bow:[176,138]},
@@ -263,7 +265,7 @@ const edges={
   small:{edge:[[46,122],[80,128],[120,128],[156,117]],curve:true,bow:[158,146],feet:[56,146],stern:[0,146]}
 }
 // Ships with masts. Each mast has a place, a height and its sails: a number of square ones, or lateen, gaff, bermuda or junk.
-export function sailing({build='bark',hull:look={},masts,jibs=2,sprit=[194,96],colour,mark,funnels=[],flag:ensign,top,rail,extra,before,ropes=true}){
+export const sailing=known('sailing',function({build='bark',hull:look={},masts,jibs=2,sprit=[194,96],colour,mark,funnels=[],flag:ensign,top,rail,extra,before,ropes=true}){
   return c=>{
     const shape={...edges[build],...look},{edge}=shape
     const deck=x=>{const i=Math.max(1,edge.findIndex(p=>p[0]>=x)),[a,b]=edge[i-1],[d,e]=edge[i];return b+(e-b)*(x-a)/(d-a||1)}
@@ -311,13 +313,13 @@ export function sailing({build='bark',hull:look={},masts,jibs=2,sprit=[194,96],c
     if(top)flag(c,lead.x===masts[0].x?lead.x:(masts.find(m=>m.top===Math.min(...masts.map(n=>n.top)))).x,Math.min(...masts.map(m=>m.top))-2,...top)
     water(c,shape.feet?.[0]??34,shape.feet?.[1]??160)
   }
-}
+})
 // A round shield row or oars along the side.
 export function oars(c,from,to,n,colour='#c9a067',y=132){near(c,()=>{for(let i=0;i<n;i++){const x=from+(to-from)*i/(n-1);stroke(c,[[x,y],[x-13-(depth?6:0),SEA+(depth?11:7)]],colour,1.8)}})}
 export function shields(c,from,to,n,y){near(c,()=>{for(let i=0;i<n;i++){const u=i/(n-1),x=from+(to-from)*u;dot(c,x,y+7*Math.sin(u*Math.PI),5.2,['#b3382a','#e0b545','#2c2c30'][i%3]);dot(c,x,y+7*Math.sin(u*Math.PI),1.7,'#ddd5c4')}})}
 
 // Open boats and long ships: a slim hull with raised ends.
-export function longship({beast,shields:guard,wide=1,colour='#7a4c28',sail:tint='#f3e7cd',mark,men}){
+export const longship=known('longship',function({beast,shields:guard,wide=1,colour='#7a4c28',sail:tint='#f3e7cd',mark,men}){
   return c=>{
     const f=guard?1:1.02
     stroke(c,[[100,132],[100,22]],MAST,4)
@@ -341,7 +343,7 @@ export function longship({beast,shields:guard,wide=1,colour='#7a4c28',sail:tint=
     men?.(c)
     water(c,42,164)
   }
-}
+})
 export function egyptian(c){
   // As in the reliefs of Deir el-Bahari: one wide low sail between two yards, a cable above the deck, a stern like a lotus.
   stroke(c,[[96,130],[96,38]],MAST,4.4)
@@ -365,7 +367,7 @@ export function egyptian(c){
   oars(c,62,146,8,'#e0bb7c',134)
   water(c,44,164)
 }
-export function galley({colour='#6d3f20',stripe='#b3382a',eye,horse,sail:tint=CANVAS,mark,banks=2,top}){
+export const galley=known('galley',function({colour='#6d3f20',stripe='#b3382a',eye,horse,sail:tint=CANVAS,mark,banks=2,top}){
   return c=>{
     stroke(c,[[104,128],[104,30]],MAST,4);stroke(c,[[104,34],[178,112]],ROPE,.9);stroke(c,[[104,34],[26,104]],ROPE,.9)
     square(c,104,40,104,78,82,{colour:tint,mark,belly:11})
@@ -384,8 +386,8 @@ export function galley({colour='#6d3f20',stripe='#b3382a',eye,horse,sail:tint=CA
     if(top)flag(c,104,24,...top)
     water(c,34,168)
   }
-}
-export function junk({masts=[[52,42,44],[104,14,64],[150,38,46]],colour='#7c4526',tint='#b5653a',eye=true,flag:sign=[['#d9352b','#f0c23b']]}={}){
+})
+export const junk=known('junk',function({masts=[[52,42,44],[104,14,64],[150,38,46]],colour='#7c4526',tint='#b5653a',eye=true,flag:sign=[['#d9352b','#f0c23b']]}={}){
   return c=>{
     for(const [x,top] of masts)stroke(c,[[x,120],[x,top-6]],'#6b4423',4)
     for(const [x,top,wide] of masts)battened(c,x,top,112,wide*.32,wide*.72,tint)
@@ -395,8 +397,8 @@ export function junk({masts=[[52,42,44],[104,14,64],[150,38,46]],colour='#7c4526
     if(sign)flag(c,masts[1]?.[0]??masts[0][0],Math.min(...masts.map(m=>m[1]))-15,...sign)
     water(c,36,166)
   }
-}
-export function dhow({masts=[[112,14,128],[56,40,72]],colour='#7b4d2a',tint='#f1e4c6',band='#e8dcc0'}={}){
+})
+export const dhow=known('dhow',function({masts=[[112,14,128],[56,40,72]],colour='#7b4d2a',tint='#f1e4c6',band='#e8dcc0'}={}){
   return c=>{
     for(const [x,top] of masts)stroke(c,[[x-3,122],[x+4,top+8]],MAST,4)
     for(const [x,top,wide] of masts){
@@ -409,10 +411,10 @@ export function dhow({masts=[[112,14,128],[56,40,72]],colour='#7b4d2a',tint='#f1
     near(c,()=>{for(let i=0;i<8;i++)stroke(c,[[60+i*12,126],[60+i*12,130]],'#d9b27b',1.4)})
     water(c,36,154)
   }
-}
+})
 
 // Small open craft with their crew.
-export const canoe=({colour='#c98d4e',crew=['#b3382a','#2f5f8f','#e0b545','#3f7a4a'],seams=true,dug})=>c=>{
+export const canoe=known('canoe',({colour='#c98d4e',crew=['#b3382a','#2f5f8f','#e0b545','#3f7a4a'],seams=true,dug})=>c=>{
   crew.forEach((tint,i)=>person(c,52+i*96/Math.max(1,crew.length-1),134,tint,{size:1.5,paddle:i%2?-13:13,hat:dug?'#d9bf86':null}))
   slab(c,c=>{
     c.beginPath();c.moveTo(14,dug?122:112);c.quadraticCurveTo(24,130,60,132);c.lineTo(140,132);c.quadraticCurveTo(176,130,186,dug?122:112)
@@ -422,8 +424,8 @@ export const canoe=({colour='#c98d4e',crew=['#b3382a','#2f5f8f','#e0b545','#3f7a
     if(seams)for(const x of [48,74,100,126,152])stroke(c,[[x,133],[x-1,152]],'#4a2d18',1.7)
   },{half:13,from:12,to:188,full:0,top:'#6b4527'})
   water(c,28,172)
-}
-export const boat=({sail:tint,colour='#e9e2d0',band='#2f5f8f',crew=5,mast=2,rowers=true,mark,deck})=>c=>{
+})
+export const boat=known('boat',({sail:tint,colour='#e9e2d0',band='#2f5f8f',crew=5,mast=2,rowers=true,mark,deck})=>c=>{
   if(tint){
     for(const [x,top] of mast===2?[[72,52],[122,38]]:[[104,30]]){
       stroke(c,[[x,132],[x,top]],MAST,3.4)
@@ -437,7 +439,7 @@ export const boat=({sail:tint,colour='#e9e2d0',band='#2f5f8f',crew=5,mast=2,rowe
   hull(c,{edge:[[22,118],[60,129],[140,129],[182,113]],curve:true,colour,bow:[184,146],feet:[42,160],stern:[2,146],bands:band?[[1,4.5,band]]:[]})
   if(deck)fill(c,[[60,128],[140,128],[176,116],[150,121],[64,122]],deck)
   water(c,38,166)
-}
+})
 export function raft(c){
   // Nine balsa logs, a bamboo hut and a mast of two legs.
   stroke(c,[[92,128],[106,24]],MAST,4);stroke(c,[[120,128],[106,24]],MAST,4)
@@ -454,7 +456,7 @@ export function raft(c){
   person(c,140,126,'#3d6ea0',{size:1.1});flag(c,176,96,[['#c8202f','#c8202f','#c8202f']][0],{cross:'#28407c'})
   water(c,24,176)
 }
-export const reed=({mark,colour,ends=82,masts=1,cabins=1})=>c=>{
+export const reed=known('reed',({mark,colour,ends=82,masts=1,cabins=1})=>c=>{
   if(masts===2){stroke(c,[[84,126],[100,20]],MAST,4);stroke(c,[[116,126],[100,20]],MAST,4)}
   else {stroke(c,[[88,126],[104,18]],MAST,4);stroke(c,[[120,126],[104,18]],MAST,4)}
   square(c,106,32,96,masts===2?92:74,masts===2?70:62,{colour,mark,belly:10})
@@ -468,7 +470,7 @@ export const reed=({mark,colour,ends=82,masts=1,cabins=1})=>c=>{
     for(let x=44;x<165;x+=20)stroke(c,[[x,126],[x+3,152]],'#7a5316',2)
   },{half:24,from:8,to:194,full:0,top:'#e6c375'})
   water(c,38,164)
-}
+})
 export function doubleCanoe(c){
   // Two hulls with a platform. The sails are shaped like claws.
   for(const [x,top,k] of [[62,34,.82],[118,16,1]]){
@@ -499,7 +501,7 @@ export function dinghy(c){
 }
 
 // Steamers and motor ships. decks are blocks of x, y, width, height and colour.
-export const steamer=({colour='#1f2226',foot='#8c2f25',stripe,edge=[[14,112],[60,117],[130,117],[184,106]],decks=[[52,102,92,15]],funnels=[{x:98}],masts=[44,152],wheel,sails,flag:sign,bow=[182,140],extra,hullBands=[],low=.86})=>c=>{
+export const steamer=known('steamer',({colour='#1f2226',foot='#8c2f25',stripe,edge=[[14,112],[60,117],[130,117],[184,106]],decks=[[52,102,92,15]],funnels=[{x:98}],masts=[44,152],wheel,sails,flag:sign,bow=[182,140],extra,hullBands=[],low=.86})=>c=>{
   c.save();c.translate(0,SEA*(1-low));c.scale(1,low)
   for(const x of masts){stroke(c,[[x,116],[x,40]],'#8c7350',3)}
   if(masts.length>1)stroke(c,[[masts[0],44],[masts.at(-1),44]],ROPE,.7)
@@ -516,9 +518,9 @@ export const steamer=({colour='#1f2226',foot='#8c2f25',stripe,edge=[[14,112],[60
   if(sign)flag(c,18,92,...sign)
   c.restore()
   water(c,28,176)
-}
+})
 // Warships of the Second World War, by their outline.
-export const warship=({kind='battleship',colour='#7d8a94',camouflage})=>c=>{
+export const warship=known('warship',({kind='battleship',colour='#7d8a94',camouflage})=>c=>{
   const dark='#55616b',guns=(x,y,way,long=24)=>{slab(c,c=>{line(c,[[x-9,y],[x+9,y],[x+7,y-8],[x-7,y-8]]);c.closePath()},c=>{c.fillStyle=colour;c.fill()},{half:7,from:x-9,to:x+9,top:'#a3aeb6'});for(const d of [2,5])stroke(c,[[x+way*6,y-d],[x+way*long,y-d-2]],dark,2)}
   const deck=kind==='carrier'?104:120
   c.save();c.translate(0,SEA*.22);c.scale(1,.78)
@@ -541,7 +543,7 @@ export const warship=({kind='battleship',colour='#7d8a94',camouflage})=>c=>{
   near(c,()=>stroke(c,[[depth?60:28,149],[depth?146:170,149]],'#7a2c25',3))
   c.restore()
   water(c,28,174)
-}
+})
 // The Bismarck of the hunt: painted over in plain greys at Bergen on 21 May 1941, dark turret tops, silver funnel cap.
 export function bismarck(c){
   const hullGrey='#78858b',light='#9aa5ab',top='#474a50',ink='#30383d'

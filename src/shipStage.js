@@ -1,0 +1,210 @@
+import * as T from 'three'
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
+import {seaLight,common,shade,finish} from './seaLight.js'
+import {shipYard,pointsOf,lookOf,formOf} from './shipModel.js'
+import {isSteel,steelYard,steelPoints} from './steelShip.js'
+import {isOared} from './oaredShip.js'
+import {flagLocker,flagOf} from './seaView.js'
+import {modelKit,tint,WOOD,METAL} from './modelKit.js'
+import {voyageModel} from './voyageModels.js'
+
+// One ship as a model on a wooden stand, for the ships register. Ships of the battles come from the yards of the 3D
+// battles, the vessels of the expeditions from src/voyageModels.js. All of them lie in the same light.
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rad=Math.PI/180
+const vertexShader=`
+attribute vec3 aColour;
+#ifndef LINES
+attribute float aKind;
+#endif
+varying vec3 vWorld,vN,vColour;varying vec2 vUv2;flat varying float vKind;
+void main(){
+  #ifdef LINES
+  vKind=0.;vN=vec3(0.,1.,0.);vUv2=vec2(0.);
+  #else
+  vKind=aKind;vN=normal;vUv2=uv;
+  #endif
+  vColour=aColour;vWorld=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vWorld,1.);
+}`
+const fragmentShader=`
+varying vec3 vWorld,vN,vColour;varying vec2 vUv2;flat varying float vKind;
+uniform sampler2D uSide,uCloth;uniform float uScale;
+${common}${shade}
+void main(){
+  int kind=int(vKind+.5);
+  vec3 c=vColour,n=normalize(vN),view=normalize(uEye-vWorld);
+  bool front=gl_FrontFacing;if(!front)n=-n;
+  vec2 q=vUv2;float gloss=.12,through=0.;
+  vec4 grain=texture2D(uNoise,vWorld.xy*vec2(.05,.09)/uScale+vWorld.z*.07/uScale);
+  if(kind==1){
+    // The painted side, and bare planks within
+    if(front){c=texture2D(uSide,q).rgb;gloss=.22;}
+    else c*=.75+.4*texture2D(uNoise,vWorld.xy*vec2(.08,.9)/uScale).z;
+    c*=.88+.24*grain.z;
+  }else if(kind==2){
+    vec2 r=vWorld.xz/uScale,f=max(fwidth(r),vec2(.004));float row=floor(r.y/.26);
+    float seam=1.-smoothstep(.012,.03+f.y,abs(fract(r.y/.26)-.5)*.26),butt=(1.-smoothstep(.02,.05+f.x,abs(fract(r.x/5.2+row*.37)-.5)*5.2));
+    c*=(.72+.42*texture2D(uNoise,vec2(r.x*.03+row*.17,row*.13)).z+.12*texture2D(uNoise,r*vec2(.05,1.1)).w)*(1.-.45*max(seam,butt)*(1.-smoothstep(.06,.2,f.y)));
+  }else if(kind==3){
+    vec2 w=max(fwidth(q),vec2(.004));
+    float pane=clamp((.4-abs(fract(q.x/1.7)-.5)*1.7)/w.x+.5,0.,1.)*clamp((q.y-1.05)/w.y+.5,0.,1.)*clamp((1.85-q.y)/w.y+.5,0.,1.)*step(abs(n.y),.5);
+    vec3 r=reflect(-view,n);c=mix(c*(.92+.16*grain.z),vec3(.02,.03,.04)+.2*skyColour(vec3(r.x,abs(r.y),r.z)),pane);
+  }else if(kind==4){c*=texture2D(uCloth,q).rgb*(.9+.2*grain.z);through=.5;gloss=0.;}
+  else if(kind==5){c*=.62+.75*texture2D(uNoise,vec2(q.x*.05,q.y*.8)/uScale+vWorld.y*.01/uScale).z;gloss=.3;}
+  else if(kind==6)gloss=1.2;
+  else if(kind==7){c*=.7+.5*texture2D(uNoise,vec2(q.x*.3,q.y*2.3)).w+.12*sin(q.y*110.);gloss=.05;}
+  else c*=.9+.2*grain.z;
+  float lit=sunlit(vWorld+n*.0035*uSpan),d=dot(n,uSun);
+  vec3 ambient=mix(uHorizon*vec3(.26,.28,.28),uZenith*.45+uHorizon*.5,n.y*.5+.5);
+  vec3 colour=c*(uSunColour*(max(d,0.)*lit+max(-d,0.)*through*mix(.45,1.,lit))+ambient*(1.+through*.25));
+  float edge=pow(1.-max(dot(n,view),0.),4.);
+  colour+=uSunColour*pow(max(dot(n,normalize(uSun+view)),0.),kind==6?60.:30.)*gloss*lit*.12;
+  if(kind==6){vec3 r=reflect(-view,n);colour+=c*skyColour(vec3(r.x,abs(r.y),r.z))*.55;}
+  colour+=uHorizon*edge*gloss*.1;
+  #ifdef LINES
+  colour=c*(uSunColour*.35+uHorizon*.5);
+  #endif
+  gl_FragColor=vec4(colour,1.);
+  ${finish}
+}`.replace('uniform float uScale;','uniform float uScale,uSpan;')
+// The sea on the stand: cast resin, quite still, with a little foam at the hull.
+const seaVertex=`varying vec3 vWorld;varying float vSide;uniform float uSpan;
+${common}
+float swell(vec2 p){return (sin(p.x*21./uSpan+p.y*9./uSpan-uTime*.5)+sin(p.x*13./uSpan-p.y*25./uSpan+uTime*.4)*.7+sin(p.y*47./uSpan+p.x*31./uSpan-uTime*.7)*.35)*.0016*uSpan;}
+void main(){vec3 p=position;vSide=normal.y;if(p.y>-.001)p.y=swell(p.xz)*uv.x;vWorld=p;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`
+const seaFragment=`varying vec3 vWorld;varying float vSide;uniform vec4 uHull;uniform float uSpan;
+${common}${shade}
+void main(){
+  vec3 view=normalize(uEye-vWorld);vec2 p=vWorld.xz/uSpan;
+  vec4 a=texture2D(uNoise,p*2.6+uTime*.004),b=texture2D(uNoise,p*6.3-uTime*.006);
+  vec3 n=vSide>.5?normalize(vec3((a.x+b.x-1.004)*.34,1.,(a.y+b.y-1.004)*.34)):vec3(0.,0.,sign(view.z));
+  float lit=sunlit(vWorld+vec3(0.,.004*uSpan,0.));
+  vec3 deep=vec3(.006,.05,.075),shallow=vec3(.02,.15,.17),c=mix(deep,shallow,.35+.5*a.z*b.z);
+  if(vSide>.5){
+    vec2 e=vec2((vWorld.x-uHull.z)/uHull.x*2.,vWorld.z/uHull.y*2.);
+    float hull=length(vec2(pow(abs(e.x),2.2),e.y)),noise=texture2D(uNoise,p*11.).w*.6+texture2D(uNoise,p*29.).z*.4;
+    float near=smoothstep(1.28,1.,hull)*smoothstep(.45,.75,noise+.06),bow=smoothstep(.55,1.05,e.x)*smoothstep(.55,.0,abs(abs(e.y)-max(0.,(1.15-e.x)*1.5+.15))*1.1)*smoothstep(.4,.68,noise+.1);
+    float wake=smoothstep(-.96,-1.02,e.x)*smoothstep(1.15,.1,abs(e.y))*smoothstep(-1.75,-1.,e.x)*smoothstep(.42,.66,noise+.1);
+    float crest=smoothstep(.76,.86,a.z*.6+b.w*.45)*.35;
+    c=mix(c,vec3(.62,.7,.7),clamp(near*.7+bow*.45+wake*.5+crest*.6,0.,.9)*uHull.w);
+  }else c=mix(vec3(.003,.03,.05),shallow*.8,smoothstep(-.03*uSpan,0.,vWorld.y));
+  float f=.03+.97*pow(1.-max(dot(n,view),0.),5.);
+  vec3 r=reflect(-view,n),colour=c*(uSunColour*(.25+.75*lit)*max(n.y,.25)*.6+uHorizon*.55+uZenith*.3);
+  colour=mix(colour,skyColour(vec3(r.x,abs(r.y),r.z)),f*.7);
+  colour+=uSunColour*pow(max(dot(n,normalize(uSun+view)),0.),260.)*.8*lit;
+  gl_FragColor=vec4(colour,1.);
+  ${finish}
+}`
+
+/** Oil on the name plate: the ship's name in brass. */
+function plateTexture(text,sub){
+  const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=192
+  const c=canvas.getContext('2d'),g=c.createLinearGradient(0,0,1024,192);g.addColorStop(0,'#c9a24a');g.addColorStop(.45,'#efd58c');g.addColorStop(1,'#b98f38')
+  c.fillStyle=g;c.fillRect(0,0,1024,192);c.strokeStyle='#6d4f16';c.lineWidth=5;c.strokeRect(14,14,996,164)
+  c.fillStyle='#3a2908';c.textAlign='center';c.textBaseline='middle'
+  let size=84;do c.font=`600 ${size}px Georgia,"Times New Roman",serif`;while(c.measureText(text).width>930&&(size-=4)>30)
+  c.fillText(text,512,sub?80:98);if(sub){let s=36;do c.font=`500 ${s}px "Inter Variable",Inter,Arial,sans-serif`;while(c.measureText(sub).width>930&&(s-=2)>18);c.fillText(sub,512,145)}
+  const texture=new T.CanvasTexture(canvas);texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=8
+  return texture
+}
+function modelOfSpec(spec,{scene,light}){
+  const q=new T.Quaternion(),flat={x:0,y:0,z:0,q}
+  if(spec.model==='voyage'){
+    const v=voyageModel(spec.name),side=new T.CanvasTexture(v.side),cloth=new T.CanvasTexture(v.cloth)
+    for(const t of [side,cloth]){t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter}
+    const uniforms={...light.uniforms,uSide:{value:side},uCloth:{value:cloth},uScale:{value:clamp(v.length/34,.16,2.4)},uSpan:{value:v.length}}
+    const mesh=new T.Mesh(v.mesh,new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,side:T.DoubleSide})),lines=v.lines&&new T.LineSegments(v.lines,new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,defines:{LINES:1}}))
+    scene.add(mesh);if(lines)scene.add(lines)
+    const box=new T.Box3().setFromBufferAttribute(v.mesh.getAttribute('position'))
+    return {length:v.length,beam:v.beam,wide:v.wide,box,dry:v.dry,casters:()=>[mesh],update(){},dispose(){v.mesh.dispose();v.lines?.dispose();mesh.material.dispose();lines&&lines.material.dispose();side.dispose();cloth.dispose()}}
+  }
+  const yard=shipYard(scene,light,1),flags=flagLocker(scene,light,6),steel=isSteel(spec.kind)&&steelYard(scene,light,1,yard.view,yard.shadowView)
+  const ship={kind:spec.kind,old:spec.old},p=steel?steelPoints(spec.kind):pointsOf(formOf(ship)),cell=flagOf[spec.flag],jack=flagOf[spec.jack]
+  if(steel)steel.add(spec.kind,2,{...flat,aim:0,trained:0})
+  else if(isOared(spec.kind))yard.add(spec.kind,2,{...flat,nation:spec.nation||0,trim:[.3,.8,lookOf[spec.look]??0,0],fall:[0,0,0,0],top:[0,0,0,1],set:p.sails?[1,1,0,p.oars?.3:0]:[1,0,0,p.oars?.3:0]})
+  else yard.add(formOf(ship),2,{...flat,nation:spec.nation||0,trim:[.32,.85,lookOf[spec.look]??0,0],fall:[0,0,0,0],top:[0,0,0,.9],set:[1,1,1,0]})
+  yard.end();steel&&steel.end()
+  const three=v=>[v[0],v[1],v[2]||0],size=steel?(p.small?2.4:4.6):p.length*.1
+  flags.begin();if(cell!==undefined){
+    flags.add(three(p.oars?p.tower||p.ensign:p.ensign),p.oars&&!p.sails?3:size,cell,1);if(p.oars&&p.masts[1])flags.add([p.masts[1][0],p.masts[1][1]+.4,0],2,cell,2)
+    if(jack!==undefined&&p.jack&&!p.oars&&!p.small)flags.add(three(p.jack[0]),size*.6,jack,3)
+  }flags.end()
+  const masts=Math.max(...p.masts.map(m=>m[1]),p.height||0),out=!steel&&!p.oars?.2:steel?.03:.08
+  const box=new T.Box3(new T.Vector3(-p.length*.54,-2,-p.beam*.6),new T.Vector3(p.length*(.5+out),Math.max(masts,p.length*.12)*1.03,p.beam*.6))
+  return {length:p.length,beam:p.beam,wide:p.oars?p.beam*2.9:0,box,flags,casters:()=>[...yard.casters(),...steel?steel.casters():[]],update(view){yard.view.value.copy(view)},shadow(view){yard.shadowView.value.copy(view)},dispose(){yard.dispose();steel&&steel.dispose();flags.dispose()}}
+}
+/**
+ * Shows a model. spec: {model:'voyage',name} or {model:'battle',kind,look,old,nation,flag,jack}. Gives back
+ * {canvas,resize,view(angle,height,zoom),dispose}. still renders single pictures only, for scripts/ship-pictures.mjs.
+ */
+export function shipStage(host,spec,{title='',sub='',still=false,label=''}={}){
+  const calm=still||matchMedia('(prefers-reduced-motion:reduce)').matches,phone=matchMedia('(pointer:coarse)').matches||innerWidth<700
+  const renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance',preserveDrawingBuffer:still}),canvas=renderer.domElement
+  renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.92;renderer.setClearColor(0,0)
+  canvas.tabIndex=0;canvas.setAttribute('role','img');if(label)canvas.setAttribute('aria-label',label)
+  host.append(canvas)
+  const scene=new T.Scene(),light=seaLight({wind:252,swell:250,sky:[[0,36,142,.18,.28,0]]}),u=light.uniforms;light.at(0);u.uHaze.value=0
+  const ship=modelOfSpec(spec,{scene,light}),{length:L,beam:B,box}=ship
+  // The stand
+  const from=Math.min(box.min.x,-L/2)-L*.07,to=Math.max(box.max.x,L/2)+L*.05,mid=(from+to)/2,long=to-from,wide=Math.max(B*1.75,L*.2,(ship.wide||0)*1.04),sea=L*.016,high=L*.062,lip=L*.012
+  const kit=modelKit(),step=(l,w,y0,y1)=>kit.box(mid,y0,0,l,y1-y0,w,{cut:lip*.5})
+  kit.using({kind:WOOD,colour:tint('#4a2817')},()=>{step(long+lip*3,wide+lip*3,-sea-high*.14,-sea);step(long+lip*1.6,wide+lip*1.6,-sea-high*.8,-sea-high*.14);step(long+lip*3.4,wide+lip*3.4,-sea-high,-sea-high*.8)})
+  kit.using({kind:METAL,colour:tint('#b98f38')},()=>{for(const s of [1,-1]){kit.spar([mid-long/2-lip,-sea+lip*.05,s*(wide/2+lip*.8)],[mid+long/2+lip,-sea+lip*.05,s*(wide/2+lip*.8)],lip*.09);kit.spar([mid+s*(long/2+lip*.8),-sea+lip*.05,-wide/2-lip],[mid+s*(long/2+lip*.8),-sea+lip*.05,wide/2+lip],lip*.09)}})
+  const none=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1);none.needsUpdate=true
+  const span={value:L},base=new T.Mesh(kit.made().mesh,new T.ShaderMaterial({uniforms:{...u,uSide:{value:none},uCloth:{value:none},uScale:{value:L/22},uSpan:span},vertexShader,fragmentShader,side:T.DoubleSide}));scene.add(base)
+  const top=new T.PlaneGeometry(long,wide,90,40).rotateX(-Math.PI/2),rim=top.getAttribute('position'),lift=top.getAttribute('uv');for(let i=0;i<rim.count;i++)lift.setXY(i,Math.min(1,(long/2-Math.abs(rim.getX(i)))/(L*.03),(wide/2-Math.abs(rim.getZ(i)))/(L*.03)),0)
+  const walls=new T.BoxGeometry(long,sea,wide).translate(0,-sea/2-.002,0),cast={value:new T.Vector4(L,B,0,ship.dry?0:1)},seaMaterial=new T.ShaderMaterial({uniforms:{...u,uHull:cast,uSpan:span},vertexShader:seaVertex,fragmentShader:seaFragment})
+  for(const g of [walls,top]){if(g===walls){const a=g.getAttribute('uv');for(let i=0;i<a.count;i++)a.setXY(i,0,0);const n=g.getAttribute('normal'),index=[...g.index.array].filter((_,i,all)=>n.getY(all[i-i%3])<.5);g.setIndex(index)}g.translate(mid,0,0);const m=new T.Mesh(g,seaMaterial);m.frustumCulled=false;scene.add(m)}
+  const text=title&&plateTexture(title,sub),wPlate=Math.min(long*.5,high*.54*1024/192),plate=text&&new T.Mesh(new T.PlaneGeometry(wPlate,wPlate*192/1024),new T.MeshBasicMaterial({map:text,toneMapped:false}))
+  if(plate){const h=wPlate*192/1024,room=high*.54;plate.scale.setScalar(Math.min(1,room/h));plate.position.set(mid,-sea-high*.47,wide/2+lip*.8+.002*L);scene.add(plate)}
+  // A soft shadow on the table
+  const soft=document.createElement('canvas');soft.width=soft.height=128;const sc=soft.getContext('2d'),g=sc.createRadialGradient(64,64,10,64,64,64);g.addColorStop(0,'rgba(0,0,0,.62)');g.addColorStop(.55,'rgba(0,0,0,.32)');g.addColorStop(1,'rgba(0,0,0,0)');sc.fillStyle=g;sc.fillRect(0,0,128,128)
+  const softMap=new T.CanvasTexture(soft),table=new T.Mesh(new T.PlaneGeometry(long*1.42,wide*2).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:softMap,transparent:true,depthWrite:false,toneMapped:false}));table.position.set(mid,-sea-high,0);table.renderOrder=-1;scene.add(table)
+  // Shadows of the ship on herself, the sea and the stand. She stands still, so they are drawn once.
+  const size=phone?2048:4096,shadow=new T.WebGLRenderTarget(size,size);shadow.depthTexture=new T.DepthTexture(size,size)
+  {
+    const camera=new T.OrthographicCamera(-1,1,1,-1,1,1),centre=new T.Vector3(mid,box.max.y*.42,0),r=Math.hypot(long/2,box.max.y*.55,wide/2)*1.04,both=new T.Matrix4()
+    Object.assign(camera,{left:-r,right:r,top:r,bottom:-r,near:1,far:r*4});camera.position.copy(centre).addScaledVector(u.uSun.value,r*2);camera.lookAt(centre);camera.updateProjectionMatrix();camera.updateMatrixWorld()
+    both.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);ship.shadow?.(both)
+    u.uShadowFrom.value.multiplyMatrices(new T.Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1),both)
+    const shades=new T.Scene();for(const m of ship.casters()){const c=spec.model==='voyage'?new T.Mesh(m.geometry,new T.MeshBasicMaterial({side:T.DoubleSide})):m;shades.add(c)}
+    renderer.setRenderTarget(shadow);renderer.clear();renderer.render(shades,camera);renderer.setRenderTarget(null)
+    u.uShadow.value=shadow.depthTexture;u.uShadowOn.value=1
+  }
+  const camera=new T.PerspectiveCamera(27,1,L*.01,L*30),controls=new OrbitControls(camera,canvas),centre=new T.Vector3(mid,(box.max.y-sea-high)*.47,0)
+  Object.assign(controls,{enablePan:false,enableDamping:!calm,maxPolarAngle:1.6,minPolarAngle:.12,rotateSpeed:.7,autoRotate:!calm,autoRotateSpeed:-.7})
+  controls.target.copy(centre)
+  // The distance from which the whole model fits into the picture
+  function fit(angle,height,zoom=1){
+    const a=angle*rad,e=height*rad,dir=new T.Vector3(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e)),right=new T.Vector3(Math.cos(a),0,-Math.sin(a)),above=new T.Vector3().crossVectors(dir,right),v=Math.tan(camera.fov/2*rad)*.96,h=v*camera.aspect
+    let far=L*.4
+    const y0=-sea-high,rig=B*1.25
+    for(const [x,y,z] of [...[from-lip*2.6,to+lip*2.6].flatMap(x=>[wide/2+lip*2.6,-wide/2-lip*2.6].map(z=>[x,y0,z])),...[box.min.x,box.max.x].flatMap(x=>[[x,box.max.y*.35,0]]),[-L*.25,box.max.y*.97,0],[L*.22,box.max.y,0],...[-L*.25,L*.22].flatMap(x=>[rig,-rig].map(z=>[x,box.max.y*.55,Math.min(1.6*wide,z)]))]){
+      const p=new T.Vector3(x,y,z).sub(centre),d=p.dot(dir);far=Math.max(far,Math.abs(p.dot(right))/h+d,Math.abs(p.dot(above))/v+d)
+    }
+    camera.position.copy(centre).addScaledVector(dir,far/zoom);controls.minDistance=L*.12;controls.maxDistance=far*1.6;controls.update()
+  }
+  let w=0,h=0,frame=0,last=0,time=2,shown=true,at=[28,13,1],own=false;const both=new T.Matrix4()
+  function draw(){
+    u.uEye.value.copy(camera.position);u.uTime.value=time
+    camera.updateMatrixWorld();both.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);ship.update(both)
+    renderer.render(scene,camera)
+  }
+  function tick(now){
+    frame=0;const dt=Math.min(.05,(now-last)/1000||0);last=now;if(!calm)time+=dt
+    controls.update(dt);draw();if(!calm&&shown&&w)request()
+  }
+  const request=()=>{if(!frame&&!still)frame=requestAnimationFrame(tick)}
+  function resize(){
+    const {clientWidth,clientHeight}=host;if(!clientWidth||!clientHeight||clientWidth===w&&clientHeight===h)return
+    w=clientWidth;h=clientHeight;renderer.setPixelRatio(still?1:Math.min(2,devicePixelRatio));renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();if(!own)fit(...at);request()
+  }
+  controls.addEventListener('start',()=>{own=true;controls.autoRotate=false});controls.addEventListener('change',()=>{if(calm)request()})
+  const keys=event=>{const step={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,5],ArrowDown:[0,-5]}[event.key],zoom={'+':1.15,'=':1.15,'-':1/1.15}[event.key];if(!step&&!zoom)return
+    event.preventDefault();event.stopPropagation();own=true;controls.autoRotate=false;const s=new T.Spherical().setFromVector3(camera.position.clone().sub(centre))
+    if(step){s.theta+=step[0]*rad;s.phi=clamp(s.phi-step[1]*rad,.12,1.6)}else s.radius=clamp(s.radius/zoom,controls.minDistance,controls.maxDistance);camera.position.setFromSpherical(s).add(centre);controls.update();request()}
+  canvas.addEventListener('keydown',keys)
+  const watch=new ResizeObserver(resize),seen=new IntersectionObserver(([e])=>{shown=e.isIntersecting;if(shown)request()});watch.observe(host);seen.observe(host);resize()
+  return {canvas,draw,resize,measures:{length:L,beam:B,height:box.max.y},
+    view(angle,height,zoom=1){own=false;at=[angle,height,zoom];controls.autoRotate=false;fit(angle,height,zoom);still?draw():request()},
+    dispose(){cancelAnimationFrame(frame);frame=1;watch.disconnect();seen.disconnect();controls.dispose();ship.dispose();base.geometry.dispose();base.material.dispose();top.dispose();walls.dispose();seaMaterial.dispose();text&&text.dispose();softMap.dispose();none.dispose();shadow.depthTexture.dispose();shadow.dispose();light.dispose();renderer.dispose();renderer.forceContextLoss();canvas.remove()}}
+}
