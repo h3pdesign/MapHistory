@@ -627,6 +627,10 @@ for letter,beside in (('ŝ',{(int(e[:4]),e[5:]) for p in inventors for e in p[2]
             beside.discard((r[0],r[9]))
             if letter not in r[2]:events[i]=(*r[:2],r[2]+letter,*r[3:])
     assert not beside,beside
+# The map of the inventors also shows the other inventions made in the German lands of its years.
+for i,r in enumerate(events):
+    if '9' in r[2] and 'd' in r[2] and 'ŝ' not in r[2] and 1800<=r[0]<=1945:
+        events[i]=(*r[:2],r[2]+'ŝ',*r[3:])
 # Specials on the steam engine, the diesel engine and rockets: the events data/specials.txt names.
 for part in (root/'data/specials.txt').read_text().split('\n= ')[1:]:
     letter=part.split('|')[1]
