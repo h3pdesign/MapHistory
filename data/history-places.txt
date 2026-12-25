@@ -169,7 +169,7 @@ Poltava 34.55 49.63 Poltava~Poltawa
 Salzburg 13.043 47.8 Salzburg
 Glasgow -4.25 55.86 Glasgow
 Laki -18.24 64.07 Laki
-Versailles 2.12 48.805 Versailles
+Versailles 2.1211 48.8045 Versailles
 Warsaw 21.014 52.248 Warsaw~Warschau
 Concorde 2.321 48.866 Paris · Place de la Concorde
 Berkeley -2.457 51.692 Berkeley
