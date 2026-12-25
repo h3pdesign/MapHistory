@@ -1,0 +1,14 @@
+# Cîteaux, the mother house of the Cistercians.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|1098||~|-||round:5.091927,47.128959 5.092544,47.129349 5.093513,47.129439 5.094483,47.128959 5.095716,47.128030 5.095496,47.127550 5.095144,47.126891 5.094395,47.126231 5.093646,47.125841 5.092544,47.125961 5.091839,47.126351 5.091751,47.127250 5.091795,47.128150
+r|3|1772|||-||paths:unclassified,service,track
+h|1||||La Vouge||water:La Vouge+basin:La Vouge
+h|2|1220|||Cent-Fonts canal|Kanal Cent-Fonts|line:5.093822,47.129948 5.093624,47.129469 5.093315,47.128749 5.092852,47.127910 5.092434,47.127070 5.092059,47.126351 5.093822,47.125961 5.094483,47.125766 5.095716,47.125557|The monks led water here over some ten kilometres.|Die Mönche leiteten das Wasser über rund zehn Kilometer hierher.
+h|2|||~|Pond|Teich|waters:900
+t|0|1106|1193|?|First stone church|Erste Steinkirche|rect:5.093778,47.127400,30,9,108|A small church of 1106. Its exact place is not surveyed here.|Eine kleine Kirche von 1106. Ihre genaue Lage ist hier nicht vermessen.
+t|0|1193|1791|?|Great abbey church|Große Abteikirche|church:5.093932,47.127484,85,40,26,108,62,24|Consecrated in 1193, sold in 1791 and pulled down. Place and shape are inferred.|1193 geweiht, 1791 verkauft und abgerissen. Lage und Form sind erschlossen.
+x|0|1193|1791|?|Cloister and monks’ buildings|Kreuzgang und Klausur|court:5.093602,47.126996,58,58,18,11|Pillaged and burned in 1589 and 1595, plundered in 1636, destroyed after 1791.|1589 und 1595 geplündert und verbrannt, 1636 ausgeraubt, nach 1791 zerstört.
+x|0|1772|||Lenoir building|Lenoir-Bau|at:5.092510,47.127539,1930|Meant as the first wing of a wholly new abbey, which the Revolution stopped. The monks have lived in it since their return in 1898.|Als erster Flügel einer ganz neuen Abtei gedacht, die die Revolution verhinderte. Seit ihrer Rückkehr 1898 wohnen die Mönche darin.
+t|1|1898||~|Church of today|Heutige Kirche|at:5.092995,47.128391,1082
+a|2|1898||~|Monks’ cemetery|Friedhof der Mönche|at:5.094085,47.127512,1623
+x|3|1750||~|-||at:5.093543,47.126651,276+at:5.094169,47.126639,73+at:5.092302,47.129449,311+at:5.093063,47.125942,1294+at:5.091842,47.129312,191+at:5.091643,47.128394,134+at:5.091163,47.128221,353+at:5.092357,47.128992,55+at:5.094012,47.128248,49+at:5.093834,47.128096,754+at:5.093231,47.128769,84+at:5.094891,47.127997,484+at:5.093856,47.128369,34+at:5.092509,47.128515,1791+at:5.093190,47.126737,282+at:5.094131,47.127816,156+at:5.095113,47.127246,1456+at:5.091765,47.129555,283+at:5.092089,47.129776,370
