@@ -1,4 +1,4 @@
-import {begin,free,tappable,read,shape,slim,strength,vectors,town,write,veil} from './vectorMap.js'
+import {begin,crowded,free,tappable,read,shape,slim,strength,vectors,town,write,veil} from './vectorMap.js'
 import {campaignMap,overlaps} from './campaignMap.js'
 import {SEA,rounded} from './curve.js'
 import {expeditions,journey,loadExpedition} from './catalogue.js'
@@ -160,7 +160,7 @@ export function colonialMap(draw,folder){
     function posts(low,high){
       ctx.textAlign='left'
       for(const p of map.posts){
-        if(p.rank<low||p.rank>high||size<steps[p.rank]||p.extra&&view.together)continue
+        if(p.rank<low||p.rank>high||size<steps[p.rank]||p.extra&&view.together||crowded(view,p,size))continue
         const power=holder(p.owners,year)
         // A post that passed to another power stays visible with either of its empires.
         if(!power||p.owners.every(([o])=>hidden.has(o)||!map.empires.includes(o))||hidden.has(power)||!spot(p,4))continue

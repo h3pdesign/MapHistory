@@ -170,6 +170,7 @@ for reach in (.12, .3, .6):
 
 # Round the border lines between two states. Each line is shared, so neighbours keep the same border.
 def rounded(line):
+    if line.length < .05 * len(line.coords): return line  # already fine, see borders.py
     points = np.array(line.simplify(.05).coords)
     for _ in range(3):
         if len(points) < 3: break

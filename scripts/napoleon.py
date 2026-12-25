@@ -4,7 +4,8 @@ FOLDER holds three files of Natural Earth 1:10m (public domain) as GeoJSON:
 ne_10m_admin_1_states_provinces, ne_10m_rivers_lake_centerlines and ne_10m_rivers_europe.
 Needs shapely 2.1. The states of 1812 are put together from the provinces of today. Where a
 border of 1812 crossed a province, a polygon or a river below moves a part of it to another state.
-These polygons were drawn by hand and are accurate to some 10 to 20 km. Towns are in
+These polygons were drawn by hand and are accurate to some 10 to 20 km. Prussia, Saxony, the Duchy of Warsaw and
+Danzig have finer borders from OpenHistoricalMap (CC0), in FOLDER/ohm-baltic.geojson by scripts/ohm.py. Towns are in
 data/napoleon-towns.txt. Writes public/napoleon/map.json and detail.json. Coordinates are steps
 from point to point in 1/1000 and 1/10000 degree.
 """
@@ -220,6 +221,27 @@ claimed = Polygon()
 for key in sorted(states, key=lambda k: states[k].area):
     states[key] = shapely.MultiPolygon(polygons(shapely.difference(states[key], claimed, grid_size=GRID)))
     claimed = shapely.union_all([claimed, states[key]], grid_size=GRID)
+
+# The states whose borders OpenHistoricalMap knows. What their old shape held too much goes to the neighbour beside it.
+import ohm
+ground = shapely.union_all(list(states.values()), grid_size=GRID)
+found = {r[3]: r[5] for r in ohm.load(source, 'ohm-baltic') if r[0] <= 1812 < r[1]}
+finer = {}
+for key, name in dict(PR='Kingdom of Prussia', DZ='Free City of Danzig', SA='Kingdom of Saxony', DW='Duchy of Warsaw').items():
+    area = found[name] if key != 'DW' else found[name].buffer(.02)
+    rim = shapely.difference(shapely.difference(found[name].buffer(.12), ground), shapely.union_all([a for n, a in found.items() if n != name and n in ('Kingdom of Prussia', 'Free City of Danzig')]))
+    # Along the coast the shape of the land is that of Natural Earth.
+    shore = shapely.intersection(rim.buffer(.05), found[name].buffer(.05))
+    area = shapely.intersection(shapely.union(area, shore), ground, grid_size=GRID)
+    finer[key] = shapely.difference(area, shapely.union_all(list(finer.values())), grid_size=GRID)
+taken = shapely.union_all(list(finer.values()), grid_size=GRID)
+loose = [p for key in finer for p in polygons(shapely.difference(states[key], taken, grid_size=GRID))]
+for key in states:
+    states[key] = finer.get(key) or shapely.difference(states[key], taken, grid_size=GRID)
+for piece in loose:
+    near = max(states, key=lambda k: shapely.intersection(states[k], piece.buffer(.01)).area / (3 if k in finer else 1) if states[k].distance(piece) < .01 else 0)
+    states[near] = shapely.union_all([states[near], piece], grid_size=GRID)
+states = {k: shapely.MultiPolygon(polygons(g)) for k, g in states.items()}
 
 def build(tolerance, unit, smallest):
     keys = list(states)

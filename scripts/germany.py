@@ -190,9 +190,21 @@ def bohemian(year):
 # The Uckermark was Pomeranian until 1250. Its southern border by hand.
 UCKERMARK = shapely.Polygon([(13.2, 53.5), (13.3, 53.32), (13.42, 53.2), (13.58, 53.13), (13.8, 53.07), (14.0, 53.09), (14.15, 53.02), (14.35, 53.07), (14.7, 53.2), (14.9, 54), (13.3, 54)])
 
+FEHMARN = box(10.93, 54.385, 11.4, 54.7)
 @lru_cache(None)
 def limits(year):
-    """The Empire with Italy and Burgundy as long as they belonged to it."""
+    """The Empire with Italy and Burgundy as long as they belonged to it, without the gaps of the sources."""
+    area = realm(year)
+    # Eastern Holstein, Lübeck and Lauenburg came to the Empire by 1143. The older borders of the source leave them out.
+    if 1157 <= year < 1459: area = area | (old('Holy Roman Empire', 1650) & box(8.4, 53.3, 11.4, 54.7))
+    # Fehmarn belonged to Schleswig.
+    area = area - FEHMARN
+    if year >= 1648: return area
+    # Holes are gaps of the source, unless they lie in France, such as Vaucouleurs.
+    france = old('Kingdom of France', 1650)
+    return solid(unary_union([area, *[h for p in parts(area, 'Polygon') for h in map(shapely.Polygon, p.interiors) if h.area < .05 and not france.contains(h.representative_point())]]))
+def realm(year):
+    """The Empire as the sources have it."""
     east = old('Brandenburg', 1405)
     if year < 1201:
         area = old('Holy Roman Empire', 1017 if 1002 <= year < 1017 else year)
@@ -488,8 +500,8 @@ def merged(lines):
     """Lines joined end to end."""
     net = unary_union(lines)
     return parts(linemerge(net) if net.geom_type == 'MultiLineString' else net, 'LineString')
-def fit(rows):
-    """Areas without overlaps, the first row winning, carried to the coast of Natural Earth."""
+def fit(rows, limit=None):
+    """Areas without overlaps, the first row winning, carried to the coast of Natural Earth, but not beyond the limit of the Empire."""
     found = []
     for status, en, de, area in rows:
         area = solid(area)
@@ -501,6 +513,9 @@ def fit(rows):
     closed = taken.buffer(.04, quad_segs=2).buffer(-.04, quad_segs=2)
     gap = (closed | (taken.buffer(.1, quad_segs=2) & land.boundary.buffer(.1, quad_segs=1))) & land
     foreign = unary_union([countries[c] for c in ('DNK', 'SWE')]) if not any(r[2] in ('Holstein',) for r in rows) else shapely.Point()
+    if limit: gap = gap & unary_union([limit.buffer(.01), *[r[3].buffer(.1) for r in found if r[0] < 'a']])
+    # The Eider and the Levensau were the border with Schleswig.
+    if limit and limit.contains(Point(9.6, 54.1)): foreign = without(land & box(8.2, 54.15, 10.3, 55.2), old('Holy Roman Empire', 1650)) | (land & FEHMARN)
     gap = solid(gap - taken - foreign)
     shards = parts(gap, 'Polygon')
     tree = shapely.STRtree([r[3] for r in found])
@@ -572,14 +587,30 @@ def filled(own):
     whole = unary_union(areas)
     whole = whole.buffer(.06, quad_segs=2).buffer(-.06, quad_segs=2) & land
     return [shapely.Polygon(p.exterior, [h for h in p.interiors if shapely.Polygon(h).area > .15]) for p in parts(whole, 'Polygon')]
-def cover(own):
-    """The land of a stage with a margin of about ten kilometres, for the older and coarser borders of other maps beneath it."""
-    whole = unary_union(filled(own)).buffer(.1, quad_segs=2).simplify(.03)
-    return [pack(r.coords, 1000) for p in parts(whole, 'Polygon') for r in (p.exterior, *p.interiors) if shapely.Polygon(r).area > .02]
-def outline(own):
-    """The border of the Empire from the areas of its stage, without the coast and small exclaves."""
-    border = unary_union([p.boundary for p in filled(own) if p.area > .05]).simplify(.015) - shore
-    return [pack(l.coords, 1000) for l in merged([border]) if l.length > .06]
+sea = window - land
+beach = sea.buffer(.025, quad_segs=1)
+def lands(own, areas, unit):
+    """The land of some areas as they are drawn, without the finest gaps between them."""
+    whole = []
+    for i in own:
+        # A ring within another is a hole.
+        whole.append(shapely.Polygon())
+        for ring in areas[i]:
+            line = np.cumsum(np.array(ring).reshape(-1, 2), axis=0) / unit
+            if len(line) > 3: whole[-1] = whole[-1].symmetric_difference(shapely.make_valid(shapely.Polygon(line)))
+    whole = solid(unary_union(whole).buffer(.004, quad_segs=1).buffer(-.004, quad_segs=1))
+    return solid(unary_union([shapely.Polygon(p.exterior, [h for h in p.interiors if shapely.Polygon(h).area > (.012 if unit == 1000 else .003)]) for p in parts(whole, 'Polygon')]))
+def cover(own, areas, unit):
+    """The land of a stage, where the other maps leave out theirs, so that both meet at the border. At the coast it reaches
+    out to sea, because theirs is coarser there."""
+    whole = lands(own, areas, unit)
+    whole = solid(unary_union([whole, whole.buffer(.1, quad_segs=2) & sea, whole.buffer(.02, quad_segs=1) & shore]).simplify(3 / unit))
+    return [pack(r.coords, unit) for p in parts(whole, 'Polygon') if p.area > .0007 for r in (p.exterior, *p.interiors)]
+def outline(own, areas, unit):
+    """The border of the Empire in a stage, the same line as that of its lands, without the coast and small exclaves."""
+    whole = lands(own, areas, unit)
+    border = unary_union([p.boundary for p in parts(whole, 'Polygon') if p.area > (.012 if unit == 1000 else .003)]) - beach
+    return [pack(l.coords, unit) for l in merged([border]) if l.length > .06]
 def outside(borders, unit, near):
     """The borders without the edges of small gaps in the middle of a stage."""
     return [b for b in borders if b[0] >= 0 or near[b[1]].intersects(LineString(np.cumsum(np.array(b[2:]).reshape(-1, 2), axis=0) / unit).interpolate(.5, normalized=True))]
@@ -587,7 +618,8 @@ def outside(borders, unit, near):
 def stage(index):
     """One stage: its rows with names, and its areas and borders twice."""
     first, last, make, rounded = STAGES[index]
-    rows = fit(make())
+    year = {962: 965, 983: 990, 1003: 1020, 1033: 1080, 1157: 1170, 1181: 1230, **{f: y for f, _, y in TERRITORIAL}}.get(first)
+    rows = fit(make(), limits(year) if year else None)
     drawn = pieces(rows, rounded)
     # A name stands where its largest area is widest, and only once.
     best = {}
@@ -616,14 +648,14 @@ together = defaultdict(list)
 for first, last, status, own, *_ in map_rows: together[first] += own
 edge = {}
 for own in together.values():
-    edges = shapely.prepared.prep(unary_union([p.boundary for p in filled(tuple(own))]).buffer(.03))
+    edges = shapely.prepared.prep(unary_union([p.boundary for p in filled(tuple(own))]).buffer(.05))
     for i in own: edge[i] = edges
 coarse, fine = (coarse[0], outside(coarse[1], 1000, edge)), (fine[0], outside(fine[1], 10000, edge))
 inside = defaultdict(list)
 for first, last, status, own, *_ in map_rows:
     if 962 <= first < 1806 and status in INSIDE: inside[first, last] += own
-empire_rows = [[*years, outline(tuple(own))] for years, own in sorted(inside.items())]
-covers = [[first, last, cover(tuple(i for r in map_rows if r[0] == first for i in r[3]))] for first, last in sorted(inside)]
+empire_rows, empire_fine = ([[*years, outline(own, areas, unit)] for years, own in sorted(inside.items())] for (areas, _), unit in ((coarse, 1000), (fine, 10000)))
+covers, covers_fine = ([[first, last, cover(together[first], areas, unit)] for first, last in sorted(inside)] for (areas, _), unit in ((coarse, 1000), (fine, 10000)))
 
 before = json.load(open(out / 'map.json')) if 'borders' in sys.argv else None
 if before: towns, sites = before['towns'], before['sites']
@@ -711,13 +743,17 @@ sheets = [[first, last] for first, last, *_ in TERRITORIAL]
 for first, _ in sheets:
     own = [i for r in map_rows if r[0] == first for i in r[3]]
     for part, (areas, borders) in (('', coarse), ('-detail', fine)):
-        save(f'{first}{part}', sheet(own, areas, [b for b in borders if own[0] <= b[1] <= own[-1]]))
+        data = sheet(own, areas, [b for b in borders if own[0] <= b[1] <= own[-1]])
+        # The land for close views, see cover().
+        if part: data['cover'] = next(c for f, _, c in covers_fine if f == first)
+        save(f'{first}{part}', data)
 kept = [i for r in map_rows if r[0] not in {f for f, _ in sheets} for i in r[3]]
 place = {-1: -1, **{u: i for i, u in enumerate(kept)}}
 starts = {f: min(i for r in map_rows if r[0] == f for i in r[3]) for f, _ in sheets}
 map_rows = [[*r[:3], [u - starts[r[0]] if r[0] in starts else place[u] for u in r[3]], *r[4:]] for r in map_rows]
 coarse, fine = [([areas[u] for u in kept], [[place[a], place[b], *line] for a, b, *line in borders if b in place]) for areas, borders in (coarse, fine)]
 save('map', dict(stages=1, sheets=sheets, statuses=STATUSES, periods=PERIODS, rows=map_rows, covers=covers, areas=coarse[0], borders=coarse[1], towns=towns, sites=sites, posts=[], rings=[], walls=[], lakes=[]))
-save('detail', dict(areas=fine[0], borders=fine[1], rivers=[], lakes=[]))
+save('detail', dict(areas=fine[0], borders=fine[1], covers=[c for c in covers_fine if c[0] not in {f for f, _ in sheets}], rivers=[], lakes=[]))
 if not before: save('monuments', monuments)
 save('empire', empire_rows)
+save('empire-detail', empire_fine)
