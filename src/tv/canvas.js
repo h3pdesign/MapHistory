@@ -31,7 +31,7 @@ function colour(text){
 }
 const joins={miter:0,round:1,bevel:2},caps={butt:0,round:1,square:2},aligns={left:0,start:0,center:1,right:2,end:2}
 const baselines={alphabetic:0,middle:1,top:2,hanging:2,bottom:3,ideographic:3}
-const blends={'source-over':0,'destination-out':1,'multiply':2,'destination-over':3,'source-atop':4,'destination-in':5}
+const blends={'source-over':0,'destination-out':1,'multiply':2,'destination-over':3,'source-atop':4,'destination-in':5,'source-in':6}
 
 const fonts=new Map(),words=new Map()
 function fontOf(text){
@@ -82,25 +82,35 @@ export class Path{
     }
   }
   read(source){
-    let x=0,y=0,startX=0,startY=0
+    // bent is the last control point, for a curve that goes on smoothly from the one before.
+    let x=0,y=0,startX=0,startY=0,bent=null
     for(const [,letter,rest] of source.matchAll(/([a-zA-Z])([^a-zA-Z]*)/g)){
-      const lower=letter.toLowerCase(),near=letter===lower,take={m:2,l:2,h:1,v:1,c:6,s:4,q:4,a:7,z:0}[lower]
+      const lower=letter.toLowerCase(),near=letter===lower,take={m:2,l:2,h:1,v:1,c:6,s:4,q:4,t:2,a:7,z:0}[lower]
       const n=lower==='a'?arcs(rest):(rest.match(/[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/gi)||[]).map(Number)
       if(lower==='z'){this.closePath();x=startX;y=startY;continue}
       for(let i=0;i<n.length;i+=take){
         const v=n.slice(i,i+take),dx=near?x:0,dy=near?y:0
+        let held=null
         if(lower==='h'){x=v[0]+dx;this.lineTo(x,y)}
         else if(lower==='v'){y=v[0]+dy;this.lineTo(x,y)}
         else{
           const toX=v[take-2]+dx,toY=v[take-1]+dy
           if(lower==='m'&&!i){this.moveTo(toX,toY);startX=toX;startY=toY}
           else if(lower==='m'||lower==='l')this.lineTo(toX,toY)
-          else if(lower==='c')this.bezierCurveTo(v[0]+dx,v[1]+dy,v[2]+dx,v[3]+dy,toX,toY)
-          else if(lower==='q')this.quadraticCurveTo(v[0]+dx,v[1]+dy,toX,toY)
+          else if(lower==='c'||lower==='s'){
+            const own=lower==='c',at=own?[v[0]+dx,v[1]+dy]:bent?.cubic?[2*x-bent.x,2*y-bent.y]:[x,y],end=v.slice(own?2:0)
+            this.bezierCurveTo(...at,end[0]+dx,end[1]+dy,toX,toY)
+            held={x:end[0]+dx,y:end[1]+dy,cubic:true}
+          }else if(lower==='q'||lower==='t'){
+            const at=lower==='q'?[v[0]+dx,v[1]+dy]:bent&&!bent.cubic?[2*x-bent.x,2*y-bent.y]:[x,y]
+            this.quadraticCurveTo(...at,toX,toY)
+            held={x:at[0],y:at[1]}
+          }
           else if(lower==='a')this.bow(x,y,v,toX,toY)
           else throw Error('Path command '+letter)
           x=toX;y=toY
         }
+        bent=held
       }
     }
   }
@@ -126,7 +136,7 @@ class Gradient{
   addColorStop(at,text){this.stops.push(at,colour(text))}
 }
 const fresh=()=>({fillStyle:'#000000',strokeStyle:'#000000',globalAlpha:1,lineWidth:1,lineJoin:'miter',lineCap:'butt',font:'10px sans-serif',textAlign:'left',
-  textBaseline:'alphabetic',letterSpacing:'0px',globalCompositeOperation:'source-over',dash:[],matrix:[1,0,0,1,0,0]})
+  textBaseline:'alphabetic',letterSpacing:'0px',globalCompositeOperation:'source-over',shadowColor:'transparent',shadowBlur:0,shadowOffsetY:0,dash:[],matrix:[1,0,0,1,0,0]})
 let shapes=0
 const freed=new WeakMap()
 
@@ -177,7 +187,12 @@ class Context{
     if(path instanceof Path){put(3);this.follows(path)}
     put(15,colour(this.strokeStyle),this.globalAlpha,this.lineWidth,joins[this.lineJoin],caps[this.lineCap],blends[this.globalCompositeOperation]??0,this.dash.length,...this.dash)
   }
-  fillRect(x,y,w,h){this.use();put(21,x,y,w,h,colour(this.fillStyle),this.globalAlpha,blends[this.globalCompositeOperation]??0)}
+  // With a gradient, and for strokeRect, the rectangle takes the place of the path.
+  fillRect(x,y,w,h){
+    if(this.fillStyle instanceof Gradient){this.beginPath();this.rect(x,y,w,h);return this.fill()}
+    this.use();put(21,x,y,w,h,colour(this.fillStyle),this.globalAlpha,blends[this.globalCompositeOperation]??0)
+  }
+  strokeRect(x,y,w,h){this.beginPath();this.rect(x,y,w,h);this.stroke()}
   clearRect(x,y,w,h){this.use();put(2,x,y,w,h)}
   createLinearGradient(...line){return new Gradient(...line)}
   measureText(text){
@@ -197,6 +212,8 @@ class Context{
     if(at.length<4)at=[at[0],at[1],from.width,from.height]
     if(at.length<8)at=[0,0,from.width,from.height,...at]
     this.use()
+    // Only pictures cast shadows.
+    if(this.shadowColor!=='transparent')put(27,this.shadowBlur,this.shadowOffsetY,colour(this.shadowColor))
     put(17,from.id,...at,this.globalAlpha,blends[this.globalCompositeOperation]??0)
   }
   // For src/tv/fit.js. TV/MapFit.swift does the work.

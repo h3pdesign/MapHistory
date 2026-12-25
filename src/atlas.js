@@ -248,7 +248,7 @@ export function createAtlas(){
     controlled=key
     chronicle?.renewDays()
     if(!key)return chronicle?.setMap(null)
-    const api={setYears:chronicle.setYears,years:chronicle.years,camera:historyCamera,home:chronicle.home,showRoutes:chronicle.showRoutes,showRoads:chronicle.showRoads,playDays:chronicle.playDays,playable:chronicle.offerDays,openRelief}
+    const api={setYears:chronicle.setYears,only:chronicle.only,years:chronicle.years,camera:historyCamera,home:chronicle.home,showRoutes:chronicle.showRoutes,showRoads:chronicle.showRoads,playDays:chronicle.playDays,playable:chronicle.offerDays,openRelief}
     const chart=charts[selectedChart],part=(source,...more)=>{
       const box=Object.assign(document.createElement('div'),{className:'mapControls'})
       if(source)source.controls?.(box,api,...more)
@@ -836,10 +836,14 @@ export function createAtlas(){
     // Reserve room for controls and fit each label around earlier place names.
     const boxes=[[w-66,h-180,w,h],[0,h-31,w,h],...moored]
     boxes.push([0,0,83,98])
+    let beside=[]
     if(!tour)boxes.push([w-340,0,w,100])
     else if(!pin.hidden){
       const [x,y]=projection(tour.sample.location)
-      boxes.push([x-spotOf[0],y-spotOf[1],x+spotOf[0],y+8])
+      const right=(parseFloat(pin.style.width)||36)-spotOf[0]
+      boxes.push([x-spotOf[0],y-spotOf[1],x+right,y+8])
+      // Where the ship stands in the way, the name goes just beyond it.
+      beside=[right+3,spotOf[0]+3]
     }
     const labelled=new Set()
     for(const {x,y,f} of hits){
@@ -847,7 +851,7 @@ export function createAtlas(){
       ctx.font=(f===active?'bold 13px':'600 11px')+' system-ui'
       const name=f.properties.name.split(' · ')[0],width=ctx.measureText(name).width
       if(labelled.has(name))continue
-      for(const [left,top] of [[x+10,y-9],[x-width-10,y-9],[x-width/2,y-29],[x-width/2,y+10]]){
+      for(const [left,top] of [[x+10,y-9],...beside.length?[[x+beside[0],y-9],[x-width-beside[1],y-9]]:[],[x-width-10,y-9],[x-width/2,y-29],[x-width/2,y+10]]){
         if(left<3||left+width>w-3||top<2||top+18>h)continue
         if(boxes.some(([a,b,c,d])=>left<c&&left+width>a&&top<d&&top+18>b))continue
         if(f!==active&&hits.some(p=>p.x>left-4&&p.x<left+width+4&&p.y>top-3&&p.y<top+21))continue
@@ -1151,7 +1155,7 @@ export function createAtlas(){
   const byWheel={pekingparis:Car,stinnes:Car,croisiere:Car,'hedin-1933':Car,stevens:Bike,murphy:Bike}
   // Sizes the ship that travels for the zoom, without drawing it anew.
   function fit(){
-    const wide=(host.clientWidth<600?64:78)*shipSize(scale),tall=wide*SHIP[1]/SHIP[0],[u,v]=keel(vessel)
+    const wide=(host.clientWidth<600?88:100)*shipSize(scale),tall=wide*SHIP[1]/SHIP[0],[u,v]=keel(vessel)
     spotOf=[wide*u,tall*v]
     pin.style.width=wide+'px';pin.style.height=tall+'px'
     return wide

@@ -195,6 +195,8 @@ export function inventorsMap(draw){
       title:['People','Personen'],first,chosen,words:[['Linked with','Verbunden mit'],['Links and inventions','Verbindungen und Erfindungen'],['Stations','Stationen']],
       choose(i){
         chosen=i
+        // Beside the way of a person only their own inventions and events stay.
+        api.only(i===null?null:data.meetings.filter(m=>m[1].includes(i)).map(m=>m[0]+' '+m[4]))
         if(i===null)api.home()
         else{
           const homes=data.people[i][10],points=homes.map(([place])=>data.places[place]),lon=points.map(p=>p[0]),lat=points.map(p=>p[1])
