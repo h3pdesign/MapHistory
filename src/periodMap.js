@@ -106,7 +106,7 @@ export function periodMap(draw,{maps,prepare,release}){
   }
   // Every map in view that has arrived, with its own view.
   function found(ctx,view){
-    const {seen,size}=begin(ctx,view),list=[]
+    const {seen,size:scale}=begin(ctx,view),list=[]
     for(const {map,whole,years} of shown){
       if(!inView(map,seen,view.globe))continue
       let layer
@@ -123,10 +123,12 @@ export function periodMap(draw,{maps,prepare,release}){
       }
       if(layer)list.push([layer,{...view,years,together:true,theme:map,roads:null}])
     }
-    // The map of German history leads within the Empire. The others leave their older and coarser borders and names out there.
-    for(const [lead,{years}] of list){
-      const cover=lead.cover?.(years,size)
-      if(cover)for(const [layer,own] of list)if(layer!==lead)own.cover=cover
+    // The map of German history leads within the Empire, those of Byzantium and the Ottomans in the Balkans and Anatolia.
+    // The others leave their older and coarser borders and names out there. Of two that lead, the smaller map comes first.
+    const leads=list.map(([layer,{years,theme}])=>({layer,cover:layer.cover?.(years,scale),reach:size(theme)})).filter(l=>l.cover).sort((a,b)=>a.reach-b.reach)
+    for(const [layer,own] of list){
+      const rank=leads.findIndex(l=>l.layer===layer),parts=leads.slice(0,rank<0?undefined:rank).map(l=>l.cover)
+      if(parts.length)own.cover={parts,has:item=>parts.some(p=>p.has(item))}
     }
     return list
   }

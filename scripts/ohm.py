@@ -8,6 +8,7 @@ Needs osmium and shapely 2.1, 5 GB of memory and about five minutes.
 
 "python3 scripts/ohm.py SOURCES baltic" writes SOURCES/ohm-baltic.geojson instead: the lands around the Baltic from the Elbe to
 Livonia until 1815, for the Teutonic Order and Prussia in borders.py.
+"python3 scripts/ohm.py SOURCES east" writes SOURCES/ohm-east.geojson: the Balkans and Anatolia until 1922, for balkans.py.
 
 germany.py and borders.py read the results with load(SOURCES).
 """
@@ -20,6 +21,7 @@ from shapely.ops import unary_union
 
 REGION = shapely.box(1.5, 40.8, 24, 57)
 BALTIC = shapely.box(5, 49, 33, 60.5)
+EAST = shapely.box(12, 33.5, 48, 50)
 
 def year(text):
     found = re.match(r'\s*-?\d+', text or '')
@@ -61,4 +63,4 @@ def extract(source, region=REGION, name='ohm', end=1806):
     (source / f'{name}.geojson').write_text(json.dumps(dict(type='FeatureCollection', features=features), ensure_ascii=False), encoding='utf-8')
     print(len(features), 'boundaries')
 
-if __name__ == '__main__': extract(Path(sys.argv[1]), *((BALTIC, 'ohm-baltic', 1815) if 'baltic' in sys.argv else ()))
+if __name__ == '__main__': extract(Path(sys.argv[1]), *((BALTIC, 'ohm-baltic', 1815) if 'baltic' in sys.argv else (EAST, 'ohm-east', 1923) if 'east' in sys.argv else ()))
