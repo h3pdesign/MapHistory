@@ -2,6 +2,7 @@ import {SEA,rounded} from './curve.js'
 import {language} from './i18n.js'
 import {writeAlong} from './routeLabels.js'
 import {reached,trackOf} from './voyages.js'
+import {SHIP,drawShip,keel,sailingIn} from './ships.js'
 import {begin,free,tappable,read,shape,slim,strength,vectors,write} from './vectorMap.js'
 
 // Routes of armies and fleets, drawn over the relief or over another drawn map.
@@ -159,7 +160,12 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
         if(spot)trace.push(spot)
         else if(trace.length)break
       }
-      if(until<Infinity&&!r.gone)r.ship=trace.at(-1)
+      if(until<Infinity&&!r.gone){
+        r.ship=trace.at(-1)
+        // Its bow points where it sails. On a course due north or south it stays as it was.
+        const back=trace.findLast(p=>Math.abs(p[0]-r.ship[0])>3)
+        if(back)r.left=back[0]>r.ship[0]
+      }
       if(trace.length<2)continue
       r.trace=trace
       tappable(view,r.about,{trace})
@@ -195,9 +201,20 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
     ctx.restore()
   }
   // The ships of a campaign that plays, with their names. A cross marks one that is lost.
-  function ships(ctx,shown,boxes,{w,h}){
-    const german=Number(language==='de')
+  // Each stands above its place on the course, unless another ship is already there. Then its place alone is marked.
+  function ships(ctx,shown,boxes,{w,h,dpr=devicePixelRatio||1}){
+    const german=Number(language==='de'),wide=w<600?60:78,tall=wide*SHIP[1]/SHIP[0],drawn=[]
     for(const r of shown)boxes.push([r.ship[0]-7,r.ship[1]-7,r.ship[0]+7,r.ship[1]+7])
+    for(const r of shown){
+      const name=sailingIn(r.names[0]),[x,y]=r.ship
+      r.above=0
+      if(!name||r.lost&&clock>=r.track.keys.at(-1)[0])continue
+      const [,v]=keel(name),box=[x-wide*.46,y-tall*Math.min(v,.95),x+wide*.46,y-6]
+      if(!free(drawn,box))continue
+      drawn.push(box)
+      r.above=tall*.7
+    }
+    boxes.push(...drawn)
     ctx.textBaseline='middle';ctx.textAlign='left'
     ctx.font='700 12.5px Georgia,"Times New Roman",serif'
     for(const r of shown){
@@ -208,13 +225,14 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
         ctx.strokeStyle=halo;ctx.lineWidth=6;ctx.stroke()
         ctx.strokeStyle=r.colour;ctx.lineWidth=3;ctx.stroke()
       }else{
-        ctx.arc(x,y,5,0,7)
+        ctx.arc(x,y,r.above?3.4:5,0,7)
         ctx.fillStyle=r.colour;ctx.fill()
         ctx.strokeStyle=halo;ctx.lineWidth=2;ctx.stroke()
+        if(r.above)drawShip(ctx,sailingIn(r.names[0]),x,y,wide,r.left,dpr)
       }
-      const name=r.names[german],wide=ctx.measureText(name).width
-      for(const [left,mid] of [[x+10,y],[x-10-wide,y],[x-wide/2,y-15],[x-wide/2,y+15],[x+10,y-13],[x+10,y+13],[x-10-wide,y-13],[x-10-wide,y+13],[x+14,y-27],[x+14,y+27],[x-14-wide,y-27],[x-14-wide,y+27]]){
-        const box=[left-2,mid-7,left+wide+2,mid+7]
+      const name=r.names[german],long=ctx.measureText(name).width
+      for(const [left,mid] of [[x+10,y],[x-10-long,y],[x-long/2,y+15],[x-long/2,y-15-r.above],[x+10,y-13],[x+10,y+13],[x-10-long,y-13],[x-10-long,y+13],[x+34,y-20],[x-34-long,y-20],[x+14,y+27],[x+14,y-27-r.above],[x-14-long,y+27],[x-14-long,y-27-r.above]]){
+        const box=[left-2,mid-7,left+long+2,mid+7]
         if(box[0]<2||box[2]>w-2||box[1]<2||box[3]>h-2||!free(boxes,box))continue
         boxes.push(box)
         write(ctx,name,left,mid,r.colour,halo,3.4)
