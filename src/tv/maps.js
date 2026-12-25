@@ -228,6 +228,8 @@ const api={
   },
   camera:(lon,lat,zoom)=>say({camera:[lon,lat,zoom]}),
   home:()=>say({home:true}),
+  // The events to keep to, each given as year and English title, or all of them.
+  only:events=>say({only:events||[]}),
   showRoutes:()=>say({routes:true}),
   showRoads:()=>say({roads:true}),
   // A campaign that plays by day and hour. The app has the clock and sends it with each view.

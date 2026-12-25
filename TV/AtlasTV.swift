@@ -74,8 +74,7 @@ struct AtlasTV: View {
                 model.visit(event,in:region)
             } person: { person,work in
                 browsing=false
-                model.area=InventorData.area
-                DrawnMap.shared.person(person,work)
+                model.show(inventor:person,work:work)
             }
         }
     }
@@ -370,7 +369,9 @@ private struct EventLayout {
         if crosshair {taken.append(CGRect(x:size.width/2-30,y:size.height/2-30,width:60,height:60))}
         for s in marks.sorted(by:{ $0.weight>$1.weight }) {
             if s.event.importance==0,projection.view.zoom<9,!s.chosen {continue}
-            let name=s.event.place[german ? 1:0].components(separatedBy:" · ")[0],short=name.count>24 ? name.prefix(23)+"…":name
+            // Among the inventors a single invention goes by its own name.
+            let named=model.area==InventorData.area && s.event.groups.contains("9") && (s.chosen || s.group.items.count==1),most=named ? 32:24
+            let name=named ? s.event.title[german ? 1:0]:s.event.place[german ? 1:0].components(separatedBy:" · ")[0],short=name.count>most ? name.prefix(most-1)+"…":name
             guard !short.isEmpty else {continue}
             let bold=s.chosen || s.event.importance==2,t=Self.measure(short,bold)
             for (x,y) in [(s.p.x+s.half+8,s.p.y-t.height/2),(s.p.x-s.half-8-t.width,s.p.y-t.height/2),(s.p.x-t.width/2,s.p.y+s.half+4),(s.p.x-t.width/2,s.p.y-s.half-4-t.height)] {
@@ -719,7 +720,27 @@ private struct EventCard: View {
                 Spacer(minLength:0)
                 if interactive {IconButton(title:tr("Close","Schließen"),icon:"xmark",action:close)}
             }
-            Text(tr(event.title)).font(.story(36)).fixedSize(horizontal:false,vertical:true)
+            let inventors=InventorData.people(of:event)
+            HStack(spacing:12) {
+                Text(tr(event.title)).font(.story(36)).fixedSize(horizontal:false,vertical:true)
+                if !interactive,!inventors.isEmpty {
+                    Spacer(minLength:0)
+                    ForEach(inventors.prefix(3),id:\.id) { if let file=$0.file {FaceImage(file:file,size:84)} }
+                }
+            }
+            // Above the text, so that the portraits show without scrolling.
+            if interactive,!inventors.isEmpty {
+                Flow(spacing:10) {
+                    ForEach(inventors,id:\.id) { person in
+                        Button {model.show(inventor:person.id)} label: {
+                            HStack(spacing:12) {
+                                if let file=person.file {FaceImage(file:file,size:56)}
+                                Text(tr(person.name))
+                            }
+                        }.buttonStyle(.tv(on:false,wraps:true)).accessibilityIdentifier("inventor "+person.id)
+                    }
+                }.frame(maxWidth:.infinity,alignment:.leading).focusSection()
+            }
             if let more,more.picture != nil {Drawing(more:more,title:tr(event.title),tr:tr,share:share)}
             let works=ArtData.shared?.items(of:event) ?? []
             if let first=works.first {Artwork(item:first,tr:tr,share:share)}

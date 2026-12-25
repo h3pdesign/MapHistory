@@ -661,6 +661,21 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(app.buttons["showOnMap"].waitForExistence(timeout:10))
     }
 
+    /// The card of an invention shows its inventor. A press leaves only the inventor's own events on the map.
+    func testInventorOfAnEvent() {
+        let app=launch("history",["-region","ŝ","-event","11227"])
+        let person=app.buttons["inventor diesel"]
+        XCTAssertTrue(person.waitForExistence(timeout:20))
+        sleep(3)
+        snapshot("Card with an inventor")
+        focus(person,.right,in:app)
+        remote.press(.select)
+        sleep(6)
+        snapshot("Only one inventor")
+        XCTAssertFalse(person.exists)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH '1858 CE'")).firstMatch.exists)
+    }
+
     /// The specials on steam, diesel and rockets: a page with its drawing, the way to the inventor and back, and the map.
     func testSpecials() {
         let app=launch("inventions/specials")

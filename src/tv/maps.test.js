@@ -96,6 +96,11 @@ test('the Apple TV bundle lists the regions and draws a map with its buttons',as
     }
     assert.deepEqual(errors,[],id+' '+map)
   }
+  // With an inventor chosen the app hears which events to keep to.
+  atlas.picture({...frame,chart:'inventors',area:'ŝ',lon:10,lat:50,years:[1871,1914],heard:1,shipSize:60})
+  atlas.person('diesel','')
+  while(jobs.length)atlas.ring(jobs.shift())
+  assert.ok(posts.findLast(p=>p.only).only.length)
   // The ships of the expeditions, and those of a voyage that plays by day and hour.
   for(const name in vessels)for(const left of [false,true])for(const style of ['drawn','solid'])atlas.ship(name,256,left,style)
   assert.equal(kept,4*Object.keys(vessels).length)

@@ -53,6 +53,8 @@ struct MapMessage: Decodable, Sendable {
     let camera:[Double]?
     let home,routes,roads:Bool?
     let follow,area:String?
+    /// The events that a map keeps to, by year and English title. An empty list stands for all.
+    let only:[String]?
     let voyage:Voyage?
 }
 /// A voyage or hunt at sea that plays by day and hour. The map code draws the ships, the app has the clock.

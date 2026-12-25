@@ -48,6 +48,12 @@ struct InventorData: Decodable, Sendable {
     let groups:[Group],people:[Person],fairs:[Fair]
     /// The region of the map with the inventors, and that of the fairs.
     static let area="ŝ",fairArea="ŷ"
+    static let shared:InventorData?=CollectionFiles.read("inventors")
+    /// Who made the invention or took part in the event.
+    static func people(of event:Event)->[Person] {
+        guard event.groups.contains(area) else {return []}
+        return shared?.people.filter { $0.events.contains { $0.event==event.id } } ?? []
+    }
 }
 
 /// A technical drawing with its origin and the parts that it names.
@@ -148,7 +154,7 @@ struct DrawingData: Decodable, Sendable {
                 events[row.id].map { Item(what:.invention($0),subject:row.subject,words:$0.terms+" "+Archive.normalize(row.words)) }
             }))
         }
-        if let data=CollectionFiles.read("inventors") as InventorData? {
+        if let data=InventorData.shared {
             add("inventors",Wall(subjects:data.groups.map { Subject(id:$0.id,name:$0.name) },items:data.people.map { p in
                 let words=p.name+p.text+[p.dates]+p.works.flatMap(\.name)+p.homes.flatMap(\.name)
                 return Item(what:.person(p),subject:p.group,words:Archive.normalize(words.joined(separator:" ")))
