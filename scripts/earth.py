@@ -85,6 +85,12 @@ MORE = {
              5: [(103.5, 13.1, 104.6, 14), (100.2, 14.1, 100.9, 14.8), (99.4, 16.7, 100, 17.3)],
              6: [(103.7, 13.25, 104.05, 13.55), (100.5, 14.3, 100.63, 14.4), (99.65, 16.98, 99.75, 17.05)],
              7: [(103.74, 13.32, 103.99, 13.48), (100.53, 14.32, 100.61, 14.39), (99.685, 16.99, 99.727, 17.035)]},
+    # Hawaii, finest where most of its old sites and battlefields lie.
+    'hawaii': {1: [(-161, 18.8, -154.7, 22.4)], 2: [(-161, 18.8, -154.7, 22.4)], 3: [(-160.6, 18.85, -154.75, 22.3)], 4: [(-160.3, 18.9, -154.8, 22.25)], 5: [(-160.3, 18.9, -154.8, 22.25)], 6: [(-160.3, 18.9, -154.8, 22.25)],
+               7: [(-158.05, 21.25, -157.7, 21.5), (-156.1, 19.4, -155.85, 19.75), (-155.35, 19.3, -155.2, 19.5), (-155.9, 19.95, -155.8, 20.28), (-156.72, 20.8, -156.4, 20.95), (-159.7, 21.9, -159.3, 22.1), (-157.05, 21.05, -156.75, 21.22)]},
+    # Tahiti with Moorea and the Leeward Islands.
+    'society': {1: [(-152.4, -18, -149, -16)], 2: [(-152.4, -18, -149, -16)], 3: [(-152.4, -18, -149, -16)], 4: [(-152.3, -17.95, -149.1, -16.2)], 5: [(-152.3, -17.95, -149.1, -16.2)],
+                6: [(-152.3, -17.95, -149.1, -16.2)], 7: [(-149.95, -17.9, -149.1, -17.45), (-151.5, -16.95, -151.3, -16.55), (-151.8, -16.56, -151.68, -16.42), (-151.05, -16.85, -150.94, -16.68)]},
     'mongols': {2: [(63, 27, 72, 54), (72, 45, 126, 54)]},
     'africa': {1: [(-18, -36, 53, 0)], 2: [(-18, -35.9, 52, 9)],
                3: [(-13.5, 4.5, 13.5, 13.5), (36, 4.5, 45, 13.5), (36, -13.5, 45, 4.5), (27, -22.5, 36, -13.5), (11, -9, 16, -4.6)]},
@@ -218,7 +224,8 @@ FINE = {'water': ((28.88, 29.08, 40.96, 41.1), [LANDFILL]), 'alexandria': ((29.8
         'kroton': ((17.05, 17.25, 39, 39.15), []), 'lokroi': ((16.15, 16.35, 38.15, 38.3), []), 'campania': ((14, 14.35, 40.76, 40.9), [PORT]),
         'metapontion': ((16.7, 16.95, 40.3, 40.45), []), 'rhegion': ((15.6, 15.7, 38.05, 38.15), []), 'elea': ((15.05, 15.25, 40.05, 40.2), []),
         'gela': ((14.1, 14.34, 37, 37.1), []), 'poseidonia': ((14.9, 14.999, 40.38, 40.46), []), 'selinous': ((12.7, 12.95, 37.54, 37.63), []),
-        'levant': ((34.25, 36.15, 31.25, 36.35), []), 'shanhaiguan': ((119.74, 119.86, 39.94, 40), []), 'rapanui': ((-109.6, -109.1, -27.35, -26.95), [])}
+        'levant': ((34.25, 36.15, 31.25, 36.35), []), 'shanhaiguan': ((119.74, 119.86, 39.94, 40), []), 'rapanui': ((-109.6, -109.1, -27.35, -26.95), []),
+        'hawaii': ((-160.6, -154.7, 18.8, 22.35), []), 'society': ((-152.35, -149, -18, -16.1), [])}
 
 
 # Cyprus with its two salt lakes comes from data/cyprus.json, see scripts/cyprus.py, from tiles of 4.5 degrees on. Reservoirs are left out.
@@ -350,8 +357,8 @@ def coast(west, north, step, nx, ny):
                     p = np.r_[p, [[p[-1, 0], foot], [p[0, 0], foot]]]
                 if len(p) > 2: cv2.fillPoly(canvas, [p.astype(np.int32)], fill)
     for name, ((w, e, s, n), filled) in FINE.items():
-        # At Easter Island the shorelines are kilometres off, so there all levels take the true coast.
-        if step > (.02 if name == 'rapanui' else .001) or west > e or east < w or south > n or north < s: continue
+        # At these islands in the Pacific the shorelines are up to kilometres off, so there all levels take the true coast.
+        if step > (.02 if name in ('rapanui', 'hawaii', 'society') else .001) or west > e or east < w or south > n or north < s: continue
         # The shorelines above are some 200 m off at the Golden Horn.
         def fill(points, value):
             p = (np.array(points) - (west, north)) / (step, -step) * k
