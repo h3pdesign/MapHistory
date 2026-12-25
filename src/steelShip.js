@@ -2,9 +2,11 @@ import * as T from 'three'
 import {common,shade,finish} from './seaLight.js'
 import {steel as modern,gunTypes as modernGuns} from './steelClasses.js'
 import {ironclads,ironGuns} from './ironclads.js'
+import {pacific,pacificGuns} from './pacificClasses.js'
+import {isPlane,buildPlane,planeLength} from './aircraft.js'
 
 // Steel warships, built from the lists in steelClasses.js. The bow points to +x, starboard is +z, the water lies at y 0.
-const rad=Math.PI/180,steel={...modern,...ironclads},gunTypes={...modernGuns,...ironGuns}
+const rad=Math.PI/180,steel={...modern,...ironclads,...pacific},gunTypes={...modernGuns,...ironGuns,...pacificGuns}
 const smooth=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)}
 const mix=(a,b,k)=>a+(b-a)*k
 export const isSteel=kind=>kind in steel
@@ -162,14 +164,14 @@ function build(c,detail){
     }
   }
   pen={...pen,over:c.island||0}
-  const [bf,by,levels]=c.bridge||[c.funnels[0][0],0,0],small=c.small?.5:L<150?.72:1
+  const [bf,by,levels]=c.bridge||[c.funnels[0]?.[0]??.4,0,0],small=c.small?.5:L<150?.72:1
   if(c.bridge){
     let y=by
     if(!c.small)tube(X(bf)+4.2*small,0,2.6*small,2.6*small,y-3.2,y+1.6) // conning tower
     for(let k=0;k<levels;k++){
       const w=(11.5-2.2*k)*small,l=(7-1.1*k)*small
       using({kind:3},()=>box(X(bf)-k*.7,y,0,l,2.5*Math.max(.8,small),w,l*.22))
-      using({kind:2,colour:[.25,.19,.12]},()=>box(X(bf)-k*.7,y+2.5*Math.max(.8,small),0,l+1.6,.18,Math.min(B*.92,w+(k?1.5:5*small)),1))
+      using({kind:2,colour:c.paint?.flight?paint.deck:[.25,.19,.12]},()=>box(X(bf)-k*.7,y+2.5*Math.max(.8,small),0,l+1.6,.18,c.flight?w*.8:Math.min(B*.92,w+(k?1.5:5*small)),1))
       y+=2.5*Math.max(.8,small)+.18
     }
     if(detail){
@@ -191,7 +193,7 @@ function build(c,detail){
     if(detail){
       if(c.german&&!c.small)tube(x,0,l/2+.35,w/2+.35,casing-.4,mix(casing,high,.55),{lid:false,n:round+4})
       for(const s of [1,-1])spar([x+s*(l/2+.35),casing,0],[x+s*(l/2+.35),high+(c.german?-1:1.2),0],.2)
-      if(detail>1){for(const y of [.35,.7])tube(x,0,l/2+.09,w/2+.09,mix(casing,high,y),mix(casing,high,y)+.2,{lid:false,n:round+4});for(const s of [1,-1])for(const z of [1,-1])line([x+s*l*.35,high-2.4,z*w*.45],[x+s*(l*.5+3),top(f)+.3,z*(w*.5+4)])}
+      if(detail>1){for(const y of [.35,.7])tube(x,0,l/2+.09,w/2+.09,mix(casing,high,y),mix(casing,high,y)+.2,{lid:false,n:round+4});if(!c.flight)for(const s of [1,-1])for(const z of [1,-1])line([x+s*l*.35,high-2.4,z*w*.45],[x+s*(l*.5+3),top(f)+.3,z*(w*.5+4)])}
     }
   }
   pen={...pen,over:c.island||0,colour:paint.grey}
@@ -225,7 +227,7 @@ function build(c,detail){
   // Masts
   const tips=[]
   c.masts.forEach(([f,high,type,plat],i)=>{
-    const x=X(f),y=top(f),r=c.small?.16:L<150?.3:.46,lower=plat||high*.62
+    const x=X(f),y=c.flight?c.flight.high:top(f),r=c.small?.16:L<150?.3:.46,lower=plat||high*.62
     tips.push([x-(high-y)*.02,high,0])
     if(type==='r')return rigged(x,y,high,plat,i)
     spar([x,y,0],[x,lower,0],type==='h'?1.3:r*1.15,type==='h'?1.1:r)
@@ -244,11 +246,11 @@ function build(c,detail){
       using({colour:dark},()=>{spar([x,cross,-wide],[x,cross,wide],.13,.13,4);if(!c.small)spar([x,mix(lower,high,.75),-wide*.55],[x,mix(lower,high,.75),wide*.55],.1,.1,4)
         if(c.german&&!c.small)spar([x-.5,high*.9,0],[x-6.5,high*.98,0],.12,.07,4)})
       for(const z of [1,-1]){
-        for(const dx of [-3.5,-1.2,1.2])line([x+dx*small-1,deckAt(f),z*Math.min(B*.42,half(f,8)*.92)],[x,lower-.5,z*.4])
+        if(!c.flight)for(const dx of [-3.5,-1.2,1.2])line([x+dx*small-1,deckAt(f),z*Math.min(B*.42,half(f,8)*.92)],[x,lower-.5,z*.4])
         line([x,cross,z*wide],[x-3,by,z*wide*.7])
-        if(detail>1){line([x,cross,z*wide*.6],[x-2,by,z*wide*.5]);line([x-6,deckAt(f),z*B*.3],[x,mix(lower,high,.75),0])}
+        if(detail>1&&!c.flight){line([x,cross,z*wide*.6],[x-2,by,z*wide*.5]);line([x-6,deckAt(f),z*B*.3],[x,mix(lower,high,.75),0])}
       }
-      line([x,mix(lower,high,.8),0],i?[X(.985),deckAt(.98)+1,0]:[X(.01),deckAt(.01)+1,0])
+      if(!c.flight)line([x,mix(lower,high,.8),0],i?[X(.985),deckAt(.98)+1,0]:[X(.01),deckAt(.01)+1,0])
     }
   })
   // Wireless aerials between the mastheads
@@ -324,7 +326,7 @@ function build(c,detail){
     box((X(hangar[0])+X(hangar[1]))/2,Math.min(top(.3),top(.7))-.4,0,X(hangar[0])-X(hangar[1]),high-1.1-Math.min(top(.3),top(.7))+.4,Math.min(B*.92,wide*.94),2)
     for(const f of [from+.02,from+.055,to-.02,to-.045])for(const s of [1,-1])if(f>0&&f<1)spar([X(f),top(f)-.5,s*Math.min(half(f,8),w)*.8],[X(f),high-1,s*w*.7],.4)
     const mark=(points,colour)=>using({kind:5,colour},()=>face(points.map(([x,z])=>[x,high+.05,z]),null,[0,1,0]))
-    for(const f of lifts)mark(rect(X(f),0,14,13),[.13,.115,.09])
+    for(const f of lifts)mark(rect(X(f),0,14,13),(paint.flight||[.3,.25,.17]).map(v=>v*.72))
     if(us)for(let x=a-12;x>b+12;x-=9)mark(rect(x,0,5,.5),[.5,.5,.48])
     else{for(const z of [-w*.8,w*.8])mark(rect((a+b)/2,z,(a-b)*.86,.35),[.55,.54,.5]);mark(ring(a-L*.09,0,w*.62,w*.62,28),[.55,.54,.5]);using({kind:5,colour:[.42,.035,.03]},()=>face(ring(a-L*.09,0,w*.56,w*.56,28).map(([x,z])=>[x,high+.09,z]),null,[0,1,0]))}
     // Funnels bent down over the side
@@ -460,8 +462,8 @@ export function steelYard(scene,light,most,view,shadowView){
   function kit(name,detail){
     const key=name+detail
     if(kits.has(key))return kits.get(key)
-    const c=steel[name],{mesh,lines}=build(c,detail)
-    const uniforms={...light.uniforms,uLength:{value:c.L},uTop:{value:c.old?40:c.deck[0][1]}}
+    const c=steel[name],air=isPlane(name),{mesh,lines}=air?buildPlane(name,detail):build(c,detail)
+    const uniforms={...light.uniforms,uLength:{value:air?planeLength(name):c.L},uTop:{value:air||c.old?40:c.deck[0][1]}}
     const store=Object.fromEntries(slots.map(s=>[s,new T.InstancedBufferAttribute(new Float32Array(most*8),4).setUsage(T.DynamicDrawUsage)]))
     const part=(geometry,Kind,line)=>{
       const g=new T.InstancedBufferGeometry()
@@ -506,7 +508,7 @@ export function steelYard(scene,light,most,view,shadowView){
 export function steelPoints(name){
   const c=steel[name],barrels=list=>list.map(m=>({x:m.x,y:m.y+gunTypes[m.type][2]*.55,z:m.z,dir:m.dir*rad,reach:gunTypes[m.type][6]*rad,out:gunTypes[m.type][0]*.42+gunTypes[m.type][4],size:gunTypes[m.type][5]*2}))
   if(c.points)return {...c.points,length:c.L,beam:c.B,guns:barrels(c.mounts)}
-  const {top}=hull(c),X=f=>(.5-f)*c.L,main=mounts(c).filter(m=>!m.battery||c.guns.length===0),fore=c.masts[0],aft=c.masts.at(-1),side=c.island||0
+  const {top}=hull(c),X=f=>(.5-f)*c.L,main=mounts(c).filter(m=>!m.battery||c.guns.length===0),fore=c.masts[0]||[.62,(c.flight?.high||0)+9],aft=c.masts.at(-1)||fore,side=c.masts.length?c.island||0:c.B*.6
   const heavy=main.filter(m=>c.guns.length?gunTypes[m.type][0]>5.5:true)
   return {length:c.L,beam:c.B,height:fore[1]*.72,deck:c.flight?.high||top(.5),small:!!c.small,german:!!c.german,
     masts:[fore,aft,aft].map(([f,h])=>[X(f),h]),ensign:[X(aft[0])-3,mix(aft[1],top(aft[0]),.35),side],staff:[X(1.004),top(.99)+(c.small?3:6)],jack:[[X(fore[0]),fore[1]*.8,side],[X(aft[0]),aft[1]*.8,side]],

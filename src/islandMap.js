@@ -8,8 +8,11 @@ import {language} from './i18n.js'
 //   periods   years, names, and view as longitude, latitude and zoom
 //   places    names and view
 //   note      text under the list of groups in both languages, from the number of sites
+//   closing   how far a plain colour covers the land close up: 1 where the globe shows another coast there, less
+//             where the relief of the globe should stay visible
 //   prepare   makes shapes from further data of the file, once
-//   ground    draws these on the land, beneath the coast and the sites, in every frame
+//   ground    draws these on the land, beneath the coast and the sites, in every frame. A group without sites is a
+//             button for a part of them: `hidden` holds the groups that are switched off
 const paper='#fffaf0',serif='Georgia,"Times New Roman",serif'
 // Pixels per degree from which each level of sites shows: the best known, others with a text, and then those without.
 export const steps=[300,1400,3200,5200,9000,42000]
@@ -22,7 +25,7 @@ export function site({kinds},[kind,,,,dates,lon,lat,[en,de=en],text,source]){
   return {names:[en,de],points:[lon,lat],record:[lon,lat,en,dates,['',0,0,''],[name,german],text||null,typeof source==='string'?['https://www.wikidata.org/wiki/'+source]:source]}
 }
 
-export const islandMap=({file,groups,periods,places,note,prepare,ground})=>draw=>{
+export const islandMap=({file,groups,periods,places,note,prepare,ground,closing=1})=>draw=>{
   const at=[0,0,0],hidden=new Set(),pictures=new Map(),shapes={}
   let map,loading
   function load(){
@@ -80,9 +83,9 @@ export const islandMap=({file,groups,periods,places,note,prepare,ground})=>draw=
       ctx.fillStyle='rgba(246,236,208,.62)';ctx.fill()
       // For the same reason land closes over it as the view comes near.
       const solid=Math.min(1,(size-4000)/9000)
-      if(solid>0){const full=ctx.globalAlpha;ctx.globalAlpha=full*solid;ctx.fillStyle='#ead9b4';ctx.fill();ctx.globalAlpha=full}
+      if(solid>0){const full=ctx.globalAlpha;ctx.globalAlpha=full*solid*closing;ctx.fillStyle='#ead9b4';ctx.fill();ctx.globalAlpha=full}
     }
-    ground?.(ctx,view,map.more,{seen,size,near,line,ring,draw})
+    ground?.(ctx,view,map.more,{seen,size,near,line,ring,hidden,draw})
     ctx.beginPath();for(const land of map.coast)if(seen(land))line(land,true)
     ctx.strokeStyle='#6b5a3c';ctx.lineWidth=1.1;ctx.stroke()
     const v=vectors(map.spots,view.globe),full=ctx.globalAlpha

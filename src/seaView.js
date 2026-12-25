@@ -8,6 +8,7 @@ import {isSteel,steelYard,steelPoints} from './steelShip.js'
 import {isOared,armsOf} from './oaredShip.js'
 import {seaSmoke,puff} from './seaSmoke.js'
 import {seaArrows} from './seaArrows.js'
+import {airWing} from './airWing.js'
 import {seaLand,shoalsOf} from './seaLand.js'
 
 // The sea battle in 3D. Everything about one battle comes from data.sea, see docs/battles.md.
@@ -356,8 +357,10 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
   scene.add(water,dome)
   const yard=shipYard(scene,light,ships.length),flags=flagLocker(scene,light,ships.length*4),smoke=seaSmoke(scene,light,(phone?900:2400)*(sea.scenes?2.5:1)),rain=rainfall(scene,light)
   const oared=ships.map(s=>isOared(s.kind)),arms=ships.map(s=>armsOf(s.kind)),arrows=arms.some(a=>a==='arrows'||a==='shot')&&seaArrows(scene,light,phone?1500:4000)
-  const metal=ships.map(s=>isSteel(s.kind)),steel=metal.some(Boolean)&&steelYard(scene,light,ships.length,yard.view,yard.shadowView),beams=steel&&searchlights(scene,light)
+  const metal=ships.map(s=>isSteel(s.kind)),steel=metal.some(Boolean)&&steelYard(scene,light,sea.planes?Math.max(ships.length,40):ships.length,yard.view,yard.shadowView),beams=steel&&searchlights(scene,light)
   const parts=ships.map((s,i)=>metal[i]?steelPoints(s.kind):pointsOf(formOf(s)))
+  // Aircraft, in battles that play in scenes
+  const air=sea.planes&&airWing(sea.planes,{points:code=>parts[fleet.index[code]],seconds:k=>scenes[k][2]*60,place:(code,t)=>{const at=fleet.at(t)[fleet.index[code]];if(!at)return null;const [x,z]=world(at.x,at.y);return {x,z,h:at.h}}})
   // What the fleets fly, and what happens when: phases, or never.
   const {approach=[0,0],flight=[99,99],gale:storming=99,ensigns=['white','french','spanish'],jack='jack',nations=[0,1,2],flags:own={},banners={},sailing={}}=sea
   const lights=lanterns(scene,light,ships.length)
@@ -536,20 +539,20 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
     }
     if(sound)boom?.(far*.6)
   }
-  // Coal smoke from the funnels
+  // Smoke from the funnels: thick from coal, thin where sea.oil is set
   function steam(t,from,to,eye){
     ships.forEach((ship,i)=>{
       const s=state[i]
       if(!s||!parts[i].funnels)return
       const d=Math.hypot(s.x-eye.x,s.z-eye.z),going=way(i,t)
-      if(d>4600||going<.2)return
+      if(d>(sea.oil?1500:4600)||going<.2)return
       const p=parts[i],often=(d<1300?6.5:d<2600?2.6:1)*(phone?.5:1),wide=d<1300?1:d<2600?1.5:2.2,shift=i*.37%1,fast=fleet.speed(i,t)/(sea.pace??24000)*1000,aft=[-Math.sin(s.h*rad)*fast,Math.cos(s.h*rad)*fast]
       for(let k=Math.floor(from*often+shift)+1;k<=Math.floor(to*often+shift);k++){
         const f=p.funnels[k%p.funnels.length],small=p.small?.6:1
         // Smoke of the last seconds starts where the ship was then.
         const at=local(s,[f[0],f[1]+1,f[3]||0]),born=Math.min(to,(k-shift+Math.random()*3)/often)
         at[0]+=aft[0]*(to-born);at[2]+=aft[1]*(to-born)
-        smoke.puff(puff.dark,at,[0,5+Math.random()*2,0],born,8+Math.random()*5,f[2]*.75*wide,(18+Math.random()*9)*small*wide)
+        smoke.puff(puff.dark,at,[0,5+Math.random()*2,0],born,(8+Math.random()*5)*(sea.oil?.3:1),f[2]*(sea.oil?.4:.75)*wide,(18+Math.random()*9)*small*wide*(sea.oil?.3:1))
       }
     })
   }
@@ -665,6 +668,7 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
     const jumped=lastT<0||cutNow||t<lastT-.001||t>lastT+.25
     if(jumped){smoke.clear();if(arrows)arrows.clear();fight(t,clock-45,clock,false)}
     else fight(t,clock-dt,clock,true)
+    if(air){const long=scenes[Math.min(scenes.length-1,Math.floor(t))][2]*60;air.effects(jumped?Math.max(Math.floor(t),t-45/long):lastT,t,e=>clock-(t-e)*long,smoke,{eye:camera.position,boom:jumped?null:boom,phone})}
     u.uFlash.value=0
     ships.forEach((ship,i)=>{
       if(!ship.blast||t<ship.blast)return
@@ -749,6 +753,7 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
         }
       }
     }
+    if(air)air.draw(t,(kind,[x,y,z],q)=>{const d=Math.hypot(x-camera.position.x,y-camera.position.y,z-camera.position.z);if(d<9000)steel.add(kind,d<240?2:d<900?1:0,{x,y,z,q})})
     // Ships that blew up break in two and go down. Some stand on the bottom with bow and stern out of the water.
     if(steel)ships.forEach((ship,i)=>{
       if(!metal[i]||!ship.blast||t<ship.blast||t>(ship.stands?Math.floor(ship.blast)+1:ship.blast+.32))return
