@@ -33,8 +33,9 @@ import {relatedTo} from './related.js'
 //             box in the history panel when the map appears or the language changes. api has
 //             setYears(first,last), setYears() for all, camera(lon,lat,zoom), home() and showRoutes().
 //             controlsFirst puts this box above the city plans.
-//             With view.noRoutes a map leaves out journeys, campaigns and trade, with view.noRoads its roads. A
-//             button that chooses routes or roads calls showRoutes() or showRoads() to bring them back.
+//             With view.noRoutes a map leaves out journeys, campaigns and trade, with view.noRoads its roads.
+//             Roads in Europe are off at first and show only with view.europeRoads. A button that chooses routes or
+//             roads of Europe calls showRoutes() or showRoads() to bring them back.
 //             view.rails is set while railways.js shows its lines, so maps do not draw railways of their own.
 //             view.foot is the height at the lower edge that something else covers, such as the credits on Apple TV.
 //             With view.noSmall a map leaves out the towns that town() in vectorMap.js marks as hidden. view.opened
