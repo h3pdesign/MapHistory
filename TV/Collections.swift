@@ -146,6 +146,7 @@ struct CollectionHome: View {
         "Napoleonic battles · A. K. Johnston, Atlas to Alison’s History of Europe, Edinburgh 1852. Scans © Cartography Associates, David Rumsey Map Collection. Waterloo · J. W. Haweis, 1908.",
         "Railways · © OpenHistoricalMap contributors, CC0, partly ODbL 1.0 with © OpenStreetMap contributors, some CC BY. Stations: Wikidata, CC0. The packed railways are available under the ODbL 1.0.",
         "Gravelotte, Sedan · Carte de l’état-major 1:40,000, 1820–1866. IGN, Licence Ouverte.",
+        "D-Day · drawn for this map with data of OpenStreetMap and Overture Maps, ODbL. Omaha Beach · Carte de France 1:50,000, about 1950. IGN, Licence Ouverte.",
         "Battles of the American Civil War · survey maps by army engineers, 1861–1892. Library of Congress, Geography and Map Division, public domain.",
         "Aarhus Vandværk · O. Jørgensen, 1922 · AarhusWiki. Århus Bygrunde · A. Hecht, 1858 · Klimadatastyrelsen. Cropped and georeferenced · creativecommons.org/licenses/by/4.0/",
         "Århus 1873 · scan by Sten Porse · Wikimedia Commons. Cropped and georeferenced · creativecommons.org/licenses/by-sa/3.0/",

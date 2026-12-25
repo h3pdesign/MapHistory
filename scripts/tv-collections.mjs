@@ -320,6 +320,7 @@ for(const {id} of battles){
     places:data.places.map(([x,y,name],i)=>({x,y,name:say(name),drop:data.labelOffsets?.[i]??0})),
     clashes:clashes.map(([from,to,x,y,name])=>({from,to,x,y,name:say(name),
       units:sectors[name].map(unit=>({unit:names.indexOf(unit),from:joins[unit]??0}))})),
+    held:(data.held||[]).map(([army,stages])=>({army,stages:stages.map(([at,points])=>({at,points}))})),
     fire:barrages.map(([from,to,unit,at])=>({from,to,unit:units.indexOf(unit),...sea?{x:0,y:0,target:units.indexOf(at)}:{x:at[0],y:at[1]}})),
     totals:(data.totals||[]).map(row=>row.map(say)),
     notes:{strength:say(data.strengthNote||'Campaign strength · parent units overlap · — unavailable'),
