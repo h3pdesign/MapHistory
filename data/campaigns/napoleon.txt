@@ -7,6 +7,8 @@ side R | #2c7a47 | Russians | Russen
 side P | #353b45 | Prussians | Preußen
 side B | #b3261e | British, Portuguese and Spanish | Briten, Portugiesen und Spanier
 side S | #7a3d8f | Army of the North | Nordarmee
+side N | #ab2f6d | Swedes | Schweden
+side O | #6a4a16 | Ottomans | Osmanen
 
 + france/italy1796 | F=F A=A
 + france/germany1796 | F=F A=A
@@ -44,6 +46,17 @@ F a 1807 | Napoleon to Eylau | Napoleon nach Eylau | January–February 1807 | J
 F a 1807 | March on Friedland | Marsch auf Friedland | June 1807 | Juni 1807 | Osterode 19.96,53.70; Mohrungen 19.93,53.92; Guttstadt 20.40,53.99; Heilsberg 20.58,54.13; Eylau 20.64,54.39; Friedland 21.01,54.45; Tilsit 21.88,55.08
 F a 1807 | Siege of Danzig | Belagerung von Danzig | March–May 1807 | März–Mai 1807 | Thorn 18.60,53.01; Marienwerder 18.93,53.72; Dirschau 18.78,54.09; Danzig 18.65,54.35
 R r 1807 | Bennigsen’s retreat | Bennigsens Rückzug | June 1807 | Juni 1807 | Heilsberg 20.58,54.13; Bartenstein 20.81,54.25; Friedland 21.01,54.45; Wehlau 21.24,54.62; Tilsit 21.88,55.08
+= turkey1806 | 1806-1812 | 27.2,44.4,24 | 1806–12 Russia and the Ottomans | 1806–12 Russland und die Osmanen
+R a 1806-1807 | Mikhelson to the Danube | Michelson an die Donau | November 1806–March 1807 | November 1806–März 1807 | Mogilev 27.79,48.45; Iași 27.6,47.16; Focșani 27.19,45.7; Bucharest 26.1,44.43; Giurgiu 25.97,43.9
+R a 1806-1807 | Meyendorff to Izmail | Meyendorff nach Ismail | November 1806–March 1807 | November 1806–März 1807 | Dubăsari 29.16,47.27; Bender 29.48,46.83; Izmail 28.84,45.34
+B s 1807 | Duckworth | Duckworth | February 1807 | Februar 1807 | Tenedos 26.0,39.8; Dardanelles 26.38,40.14; Constantinople 28.95,40.95
+R s 1807 | Senyavin | Senjawin | February–July 1807 | Februar–Juli 1807 | Corfu 19.95,39.65; Tenedos 26.0,39.8; Mount Athos 24.75,40.0
+O a 1807 | Ottoman advance on Bucharest | Vorstoß auf Bukarest | June 1807 | Juni 1807 | Shumla 26.92,43.27; Silistra 27.26,44.12; Călărași 27.33,44.2; Obilești 26.88,44.44
+R a 1809 | Bagration | Bagration | August–October 1809 | August–Oktober 1809 | Galați 28.05,45.43; Măcin 28.13,45.25; Hârșova 27.95,44.68; Rasova 27.94,44.25; Silistra 27.26,44.12
+R a 1810 | Kamensky | Kamenski | May–October 1810 | Mai–Oktober 1810 | Hârșova 27.95,44.68; Medgidia 28.27,44.25; Bazardzhik 27.83,43.57; Shumla 26.92,43.27; Razgrad 26.52,43.53; Ruse 25.95,43.85; Batin 25.69,43.67; Nikopol 24.9,43.7
+O a 1811 | Grand vizier Ahmed Pasha | Großwesir Ahmed Pascha | June–September 1811 | Juni–September 1811 | Shumla 26.92,43.27; Razgrad 26.52,43.53; Ruse 25.95,43.85; Slobozia 25.87,43.86
+R a 1811 | Kutuzov | Kutusow | April–July 1811 | April–Juli 1811 | Bucharest 26.1,44.43; Giurgiu 25.97,43.9; Ruse 25.98,43.82
+R a 1811 | Markov’s crossing | Markows Übergang | October 1811 | Oktober 1811 | Giurgiu 25.97,43.9; Petroșani 25.4,43.73; 25.55,43.68; Ruse 25.9,43.82
 = spain1808 | 1807-1809 | -5.4,40.7,20.1 | 1808 Spain | 1808 Spanien
 F a 1807 | Junot | Junot | October–November 1807 | Oktober–November 1807 | Bayonne -1.47,43.49; Vitoria -2.67,42.85; Burgos -3.70,42.34; Valladolid -4.72,41.66; Salamanca -5.66,40.97; Ciudad Rodrigo -6.53,40.60; Alcantara -6.88,39.72; Castelo Branco -7.49,39.82; Abrantes -8.20,39.46; Lisbon -9.15,38.73
 F a 1808 | Dupont | Dupont | May–July 1808 | Mai–Juli 1808 | Toledo -4.02,39.86; Valdepeñas -3.38,38.76; Andujar -4.05,38.04; Alcolea -4.66,37.94; Cordoba -4.77,37.89; Andujar -4.05,38.04; Bailen -3.78,38.10
@@ -54,6 +67,18 @@ B r 1808-1809 | Moore’s retreat | Moores Rückzug | December 1808–January 18
 F a 1809 | Soult in Portugal | Soult in Portugal | January–March 1809 | Januar–März 1809 | Corunna -8.40,43.37; Santiago -8.54,42.88; Ourense -7.86,42.34; Chaves -7.47,41.74; Braga -8.42,41.55; Oporto -8.61,41.15
 B a 1809 | Wellesley to Oporto | Wellesley nach Porto | May 1809 | Mai 1809 | Lisbon -9.15,38.73; Leiria -8.81,39.74; Coimbra -8.42,40.21; Oporto -8.61,41.15
 B a 1809 | Wellesley to Talavera | Wellesley nach Talavera | June–July 1809 | Juni–Juli 1809 | Abrantes -8.20,39.46; Castelo Branco -7.49,39.82; Zarza -6.75,39.93; Plasencia -6.09,40.03; Oropesa -5.17,39.92; Talavera -4.83,39.96
+= finland1808 | 1808-1809 | 23.4,62.9,16 | 1808–09 Finland | 1808–09 Finnland
+R a 1808 | Buxhoevden | Buxhoeveden | February–March 1808 | Februar–März 1808 | Hamina 27.2,60.57; Loviisa 26.22,60.46; Porvoo 25.66,60.39; Helsinki 24.94,60.17; Salo 23.13,60.38; Turku 22.27,60.45
+R a 1808 | Tuchkov through Savonia | Tutschkow durch Savo | February–April 1808 | Februar–April 1808 | Savonlinna 28.88,61.87; Kuopio 27.68,62.89; Iisalmi 27.19,63.56; Pulkkila 25.87,64.27; Revonlahti 25.0,64.69
+N r 1808 | Klingspor’s retreat | Klingspors Rückzug | March–April 1808 | März–April 1808 | Hämeenlinna 24.46,61; Tampere 23.76,61.5; Pori 21.8,61.49; Kristinestad 21.38,62.27; Vaasa 21.7,63.06; Nykarleby 22.53,63.52; Kokkola 23.13,63.84; Pyhäjoki 24.26,64.46; Siikajoki 24.75,64.82
+N a 1808 | Adlercreutz | Adlercreutz | April–August 1808 | April–August 1808 | Siikajoki 24.75,64.82; Revonlahti 25.0,64.69; Kokkola 23.13,63.84; Nykarleby 22.53,63.52; Lapua 23.01,62.97; Kuortane 23.51,62.81; Alavus 23.62,62.59
+N a 1808 | Sandels | Sandels | May 1808 | Mai 1808 | Oulu 25.47,65.01; Pulkkila 25.87,64.27; Iisalmi 27.19,63.56; Kuopio 27.68,62.89
+R a 1808 | Kamensky | Kamenski | August–November 1808 | August–November 1808 | Tampere 23.76,61.5; Alavus 23.62,62.59; Kuortane 23.51,62.81; Vaasa 21.7,63.06; Oravais 22.38,63.3; Nykarleby 22.53,63.52; Kokkola 23.13,63.84; Oulu 25.47,65.01
+N r 1808 | Retreat to Tornio | Rückzug nach Tornio | September–December 1808 | September–Dezember 1808 | Oravais 22.38,63.3; Nykarleby 22.53,63.52; Kokkola 23.13,63.84; Pyhäjoki 24.26,64.46; Oulu 25.47,65.01; Kemi 24.56,65.73; Tornio 24.15,65.85
+R a 1809 | Bagration to Åland | Bagration nach Åland | March 1809 | März 1809 | Turku 22.27,60.45; Kustavi 21.36,60.55; Kumlinge 20.78,60.26; Åland 19.94,60.15
+R a 1809 | Barclay across the ice | Barclay über das Eis | March 1809 | März 1809 | Vaasa 21.7,63.06; 21.05,63.33; Holmön 20.87,63.79; Umeå 20.26,63.83
+R a 1809 | Shuvalov | Schuwalow | March–May 1809 | März–Mai 1809 | Tornio 24.15,65.85; Kalix 23.15,65.85; Luleå 22.15,65.58; Skellefteå 20.95,64.75; Umeå 20.26,63.83
+N s 1809 | Landing at Ratan | Landung bei Ratan | August 1809 | August 1809 | Härnösand 18.0,62.6; Ratan 20.95,63.98
 = austria1809 | 1809 | 14.4,47.4,28.2 | 1809 Wagram | 1809 Wagram
 A a | Archduke Charles | Erzherzog Karl | April 1809 | April 1809 | Schärding 13.44,48.45; Landshut 12.16,48.53; Rohr 11.97,48.77; Eggmühl 12.18,48.84; Regensburg 12.10,49.02
 F a | Napoleon | Napoleon | April–July 1809 | April–Juli 1809 | Donauwörth 10.78,48.72; Ingolstadt 11.42,48.77; Abensberg 11.85,48.82; Landshut 12.16,48.53; Mühldorf 12.52,48.25; Burghausen 12.83,48.17; Ried 13.49,48.21; Lambach 13.87,48.09; Ebelsberg 14.33,48.25; Enns 14.48,48.21; Amstetten 14.87,48.12; Saint Pölten 15.62,48.20; Vienna 16.37,48.21; Aspern 16.49,48.21; Wagram 16.56,48.30; Hollabrunn 16.08,48.55; Znaim 16.02,48.86
@@ -116,3 +141,14 @@ P a | Blücher | Blücher | June 1815 | Juni 1815 | Liege 5.57,50.63; Namur 4.87
 F r | Grouchy | Grouchy | June 1815 | Juni 1815 | Ligny 4.57,50.51; Gembloux 4.70,50.56; Wavre 4.60,50.72; Namur 4.87,50.47; Givet 4.83,50.14
 B a | Wellington to Paris | Wellington nach Paris | June–July 1815 | Juni–Juli 1815 | Waterloo 4.41,50.68; Nivelles 4.33,50.60; LeCateau 3.54,50.10; Peronne 2.94,49.93; Senlis 2.59,49.21; Paris 2.35,48.85
 P a | Blücher to Paris | Blücher nach Paris | June–July 1815 | Juni–Juli 1815 | Plancenoit 4.43,50.66; Charleroi 4.44,50.41; Avesnes 3.93,50.12; SaintQuentin 3.29,49.85; Compiegne 2.83,49.42; Versailles 2.13,48.80
+= naples1815 | 1815 | 12.9,42.9,22 | 1815 Murat in Italy | 1815 Murat in Italien
+F a | Murat to the Panaro | Murat zum Panaro | March–April 1815 | März–April 1815 | Ancona 13.52,43.62; Pesaro 12.91,43.91; Rimini 12.57,44.06; Cesena 12.24,44.14; Bologna 11.34,44.49; Modena 10.93,44.65; Carpi 10.88,44.78
+F a | D’Ambrosio to the Po | D’Ambrosio an den Po | April 1815 | April 1815 | Bologna 11.34,44.49; Ferrara 11.62,44.84; Occhiobello 11.58,44.92
+F a | Royal Guard to Tuscany | Königliche Garde in die Toskana | March–April 1815 | März–April 1815 | Rome 12.48,41.9; Viterbo 12.1,42.42; Siena 11.33,43.32; Florence 11.26,43.77; Pistoia 10.92,43.93
+A a | Neipperg | Neipperg | April–May 1815 | April–Mai 1815 | Bologna 11.34,44.49; Forlì 12.04,44.22; Rimini 12.57,44.06; Pesaro 12.91,43.91; Senigallia 13.22,43.71
+A a | Bianchi | Bianchi | April–May 1815 | April–Mai 1815 | Florence 11.26,43.77; Arezzo 11.88,43.46; Perugia 12.39,43.11; Foligno 12.7,42.95; Colfiorito 12.89,43.03; Tolentino 13.29,43.21
+F r | Murat’s retreat to Tolentino | Murats Rückzug nach Tolentino | April–May 1815 | April–Mai 1815 | Bologna 11.34,44.49; Faenza 11.88,44.29; Forlì 12.04,44.22; Rimini 12.57,44.06; Pesaro 12.91,43.91; Ancona 13.52,43.62; Macerata 13.45,43.3; Tolentino 13.29,43.21
+F r | Murat’s retreat to Capua | Murats Rückzug nach Capua | May 1815 | Mai 1815 | Tolentino 13.29,43.21; Macerata 13.45,43.3; Porto di Fermo 13.8,43.18; Pescara 14.21,42.46; Popoli 13.83,42.17; Castel di Sangro 14.11,41.78; Venafro 14.05,41.48; Capua 14.21,41.11
+A a | Bianchi to Naples | Bianchi nach Neapel | May 1815 | Mai 1815 | Tolentino 13.29,43.21; Foligno 12.7,42.95; Spoleto 12.74,42.73; Terni 12.64,42.56; L’Aquila 13.4,42.35; Popoli 13.83,42.17; Sulmona 13.93,42.05; Castel di Sangro 14.11,41.78; Venafro 14.05,41.48; Capua 14.21,41.11; Naples 14.25,40.85
+A a | Nugent | Nugent | April–May 1815 | April–Mai 1815 | Florence 11.26,43.77; Viterbo 12.1,42.42; Rome 12.48,41.9; Ceprano 13.52,41.55; San Germano 13.83,41.49; Mignano 13.98,41.4
+F s | Murat’s last landing | Murats letzte Landung | September–October 1815 | September–Oktober 1815 | Ajaccio 8.73,41.9; Pizzo 16.15,38.74

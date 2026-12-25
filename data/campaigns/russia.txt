@@ -141,6 +141,8 @@ R a 1794 | Suvorov | Suworow | August–November 1794 | August–November 1794 |
 + france/alps1799 | F=F A=G R=R
 + napoleon/austerlitz1805 | F=F A=G R=R P=G
 + napoleon/poland1807 | F=F R=R P=G
++ napoleon/turkey1806 | R=R O=O B=F
++ napoleon/finland1808 | R=R N=S
 + napoleon/russia1812 | F=F R=R A=G P=G
 + napoleon/germany1813 | F=F R=R A=G P=G S=S
 

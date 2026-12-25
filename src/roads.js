@@ -8,10 +8,10 @@ import {language} from './i18n.js'
 const REACH=200,LONG=1500
 // Screen pixels per degree from which roads of each rank, the exact courses, and the registered remains show.
 const steps=[0,14,45,130],close=55,closest=400
-// The roads of Viabundus lie so close in Germany and the Netherlands that they stay faint from afar.
+// The roads of Viabundus lie so close in Germany and the Netherlands that they stay somewhat faint from afar.
 const dense=item=>item.card?.[2]===1
 const serif='Georgia,"Times New Roman",serif'
-export const ink={p:'#4f6f2f',r:'#8c2f1c',m:'#8a4513',c:'#36415c',late:'#6e5442',ferry:'#3b6b85',remains:'#1f6b45',halo:'#fbf5e4'}
+export const ink={p:'#4f6f2f',r:'#8c2f1c',m:'#8a4513',c:'#36415c',late:'#6e5442',kept:'#6a3a1c',ferry:'#3b6b85',remains:'#1f6b45',halo:'#fbf5e4'}
 const eras={
   p:[['Prehistoric track','Vorgeschichtlicher Weg'],[-1700,-1500]],r:[['Roman road','Römerstraße'],[100,300]],
   m:[['Medieval or early modern road','Straße des Mittelalters oder der frühen Neuzeit'],[1350,1500]],c:[['Post road or highway','Poststraße oder Chaussee'],[1780,1840]]
@@ -52,6 +52,9 @@ const since=y=>y<0?[`from ${-y} BCE`,`ab ${-y} v. Chr.`]:[`from ${y} CE`,`ab ${y
 const overlap=(first,last,years)=>first<=years[1]&&last>=years[0]
 
 // The years whose roads a view shows, or nothing where a view of all maps covers most of history.
+// Years in which a source ends, not its roads. Until 1950 these roads stay on the map in a brown of their own.
+const ends={m:[1850],c:[1860]}
+const lasting=item=>ends[item.period]?.includes(item.last)?1950:item.last
 const reach={p:[-3807,900],r:[-312,1500],m:[900,1850],c:[1632,1950]}
 export function window(years,theme){
   if(!years)return theme?.year===undefined?null:[theme.year,theme.year]
@@ -69,12 +72,12 @@ export function unpack({about,roads},unit){
   return roads.map(row=>({period:row[0],rank:row[1],course:row[2],first:row[3],last:row[4],card:about[row[5]],...shape(row.slice(6),unit)}))
 }
 // What the card says about one stretch of road.
-export function describe({period,course:known,first,last,card:[name,words,by,date]},sources){
+export function describe({period,course:known,first,last,card:[name,words,by,date]},sources,kept){
   const text=both(words),names=name?both(name):known===4?courses[4]:eras[period][0]
   const dates=by===4?[`Listed ${first}–${last}`,`Verzeichnet ${first}–${last}`]:by?recorded[by]:date===''?['2nd century CE','2. Jahrhundert n. Chr.']:since(date)
   return {
-    names,dates,colour:known===4?ink.ferry:ink[period],
-    text:[0,1].map(de=>[text[de],known<4&&by!==4&&courses[known][de],period==='r'&&last>500&&['Later use not proven','Spätere Nutzung nicht belegt'][de],unknown[de]].filter(Boolean).join(' · ')),
+    names,dates,colour:known===4?ink.ferry:kept?ink.kept:ink[period],
+    text:[0,1].map(de=>[text[de],known<4&&by!==4&&courses[known][de],(kept||period==='r'&&last>500)&&['Later use not proven','Spätere Nutzung nicht belegt'][de],unknown[de]].filter(Boolean).join(' · ')),
     theme:{credit:sources[by][0],source:sources[by][1]}
   }
 }
@@ -89,7 +92,7 @@ export function remain({kinds},[kind,state,first,last,words,id]){
 }
 
 export function roads(draw){
-  let map,key='',chosen=[]
+  let map,key='',chosen=[],note=null
   const maps={}
   const remains=[],asked=new Set(),cells=new Map(),at=[0,0,0]
   function fetch(file,use){
@@ -124,6 +127,19 @@ export function roads(draw){
     return map
   }
   const pick=item=>item.about??=Object.assign(describe(item,map.sources),{item})
+  const pickKept=item=>item.later??=Object.assign(describe(item,map.sources,true),{item})
+  // Says in the panel why no road shows, or that those on the map were recorded for earlier years.
+  function tell(view,found){
+    if(!note||!view.europeRoads||view.lon>95)return
+    const german=language==='de',years=window(view.years,view.theme),name=y=>y<0?-y+(german?' v. Chr.':' BCE'):y
+    const none=()=>(german?'Hier sind keine Straßen verzeichnet für ':'No roads on record here for ')+(years[0]===years[1]?name(years[0]):name(years[0])+'–'+name(years[1]))+'.'
+    const text=!years?(german?'Wählen Sie eine kürzere Zeitspanne, um Straßen zu sehen.':'Choose a shorter span of years to see roads.')
+      :years[0]>1950?(german?'Nach 1950 sind keine Straßen verzeichnet.':'No roads on record after 1950.')
+      :!found?''
+      :found.kept?(german?'Dunkelbraun: das zuletzt verzeichnete Netz, bis 1850 oder 1860. Spätere Nutzung nicht belegt.':'Dark brown: the last network on record, up to 1850 or 1860. Later use not proven.')
+      :found.own?'':found.closer?(german?'Vergrößern Sie die Karte, um Straßen zu sehen.':'Zoom in to see roads.'):none()
+    if(note.textContent!==text){note.textContent=text;note.hidden=!text}
+  }
   // The roads for the view, once they have arrived.
   function gather(view){
     const east=view.lon>95,years=(east?!view.noRoads:view.europeRoads)&&window(view.years,view.theme),size=view.projection.scale()*Math.PI/180
@@ -137,34 +153,42 @@ export function roads(draw){
     const fine=near.length>0&&near.every(c=>cells.has(c.file)),next=file+years+'|'+(fine?near.map(c=>c.file):'')
     if(next!==key){
       key=next
-      chosen=(fine?near.flatMap(c=>cells.get(c.file)):map.lines).filter(r=>overlap(r.first,r.last,years))
+      chosen=(fine?near.flatMap(c=>cells.get(c.file)):map.lines).filter(r=>overlap(r.first,lasting(r),years))
     }
     return {years,size,named:map.named.filter(r=>overlap(r.first,r.last,years))}
   }
   function base(ctx,view,armies=!view.theme?.id){
     const scene=gather(view)
-    if(!scene)return
+    if(!scene)return tell(view)
     const {years,size,named}=scene,{seen,line,place}=begin(ctx,view),near=Math.max(0,Math.log2(size/8)),mark=(about,where)=>tappable({marks:view.marks,theme:about.theme},about,where)
     // Behind armies and over the plans of cities the roads step back.
     const calm=view.city?.35:armies?Math.min(1,.65+Math.max(0,size-20)/110):1
-    const solid=strength(view.alpha)*calm,width=Math.min(3.2,.9+near*.4)*Math.sqrt(calm),late=years[0]>500,faint=Math.max(.22,Math.min(1,(size-10)/90))
+    const solid=strength(view.alpha)*calm,width=Math.min(3.2,.9+near*.4)*Math.sqrt(calm),late=years[0]>500,faint=Math.max(.6,Math.min(1,(size-10)/90))
     ctx.save()
     ctx.lineJoin=ctx.lineCap=view.moving?'butt':'round'
     if(view.moving)ctx.lineJoin='bevel'
-    const groups=new Map(),all=[]
+    const groups=new Map(),all=[],old=[],found={}
     const add=item=>{
-      const id=item.course===4?'ferry':(item.period==='r'&&late?'late':item.period)+Math.min(item.rank,2)+(item.course===3?'d':item.course===1?'s':'')+(faint<1&&dense(item)?'f':'')
+      const id=item.course===4?'ferry':(item.last<years[0]?'kept':item.period==='r'&&late?'late':item.period)+Math.min(item.rank,2)+(item.course===3?'d':item.course===1?'s':'')+(faint<1&&dense(item)?'f':'')
       if(!groups.has(id))groups.set(id,[])
       groups.get(id).push(item)
     }
-    for(const item of chosen)if(size>=steps[item.rank]&&seen(item)){add(item);all.push(item)}
+    for(const item of chosen)if(seen(item)){
+      if(size<steps[item.rank]){found.closer=true;continue}
+      add(item);(item.last<years[0]?old:all).push(item)
+    }
     if(all.length)view.marks?.push({lines:all,quiet:true,pick})
+    if(old.length)view.marks?.push({lines:old,quiet:true,pick:pickKept})
     for(const road of named){
       const lines=road.lines.filter(seen)
       if(!lines.length)continue
       lines.forEach(add)
       mark(road.about,{lines})
+      found.own=true
     }
+    found.own||=all.length>0
+    found.kept=old.length>0
+    tell(view,found)
     // Minor roads first, main roads on top. Short paths are drawn faster than a long one.
     const ranked=[...groups].sort(([a],[b])=>rankOf(b)-rankOf(a))
     function stroke(items,colour,wide,opacity,dash=[]){
@@ -179,7 +203,7 @@ export function roads(draw){
       if(id==='ferry'){stroke(items,ink.ferry,width*.8,.85,[1,5]);continue}
       const [,period,rank,mode,far]=id.match(/^(\D+)(\d)([ds]?)(f?)$/),clear=far?faint:1,wide=width*[1,.6,.45][rank]*(period==='late'?.8:1)
       // A light edge marks main roads, a stronger line those whose course is certain.
-      if(rank==='0'&&size>30&&!view.moving)stroke(items,ink.halo,wide+1.5,clear*Math.min(.65,.25+(size-30)/120))
+      if(rank==='0'&&size>18&&!view.moving)stroke(items,ink.halo,wide+1.5,clear*Math.min(.65,.35+(size-18)/120))
       if(mode==='d')stroke(items,ink[period],wide*.9,.8*clear,[5,4])
       else stroke(items,ink[period],mode==='s'?wide*1.5:wide,clear*(rank==='0'?.9:Math.min(.85,.3+near*.12)))
     }
@@ -272,6 +296,7 @@ export function roads(draw){
     const stroke=(colour,wide,dash=[])=>ctx=>{ctx.setLineDash(dash);ctx.lineCap='butt';ctx.beginPath();ctx.moveTo(1,8);ctx.lineTo(23,8);ctx.strokeStyle=colour;ctx.lineWidth=wide;ctx.stroke()}
     const signs=[
       ...Object.keys(eras).filter(id=>overlap(...reach[id],span)).map(id=>[short[id],stroke(ink[id],3)]),
+      ...span[1]>1850?[[['Recorded only for earlier years','Nur für frühere Jahre verzeichnet'],stroke(ink.kept,3)]]:[],
       [courses[1],stroke('#555',3.6)],[courses[2],stroke('#555',1.8)],[['Course presumed or straight line','Verlauf vermutet oder gerade Linie'],stroke('#555',1.8,[5,3])],
       [['Remains visible or on record','Reste sichtbar oder erfasst'],stroke(ink.remains,3)],[['Remains levelled or destroyed','Reste eingeebnet oder zerstört'],stroke(ink.remains,3,[3,3])],
       [['Recorded monument or short stretch','Erfasstes Denkmal oder kurzes Stück'],ctx=>sign(ctx,12,8,5,2)]
@@ -287,6 +312,7 @@ export function roads(draw){
   }
   // A button for each period of roads within the map in use.
   function controls(host,api,{box=[-180,-90,180,90],span=[-1e5,1e5]}){
+    note=null
     if(span[0]>1950||span[1]<reach.p[0]||box[0]>40||box[2]<-10||box[1]>65||box[3]<25)return
     const german=Number(language==='de'),list=Object.assign(document.createElement('div'),{className:'campaigns'})
     const button=(text,run)=>{
@@ -295,7 +321,8 @@ export function roads(draw){
       return b
     }
     for(const [id,[,years]] of Object.entries(eras))if(years[0]>=span[0]&&years[1]<=span[1])button(short[id][german],()=>{api.showRoads?.();api.setYears(...years)})
-    host.append(Object.assign(document.createElement('div'),{className:'atlasHeading',textContent:german?'Straßen':'Roads'}),list,legend(german,span))
+    note=Object.assign(document.createElement('small'),{hidden:true})
+    host.append(Object.assign(document.createElement('div'),{className:'atlasHeading',textContent:german?'Straßen':'Roads'}),note,list,legend(german,span))
   }
   return {base,places,controls}
 }

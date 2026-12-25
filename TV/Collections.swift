@@ -144,6 +144,7 @@ struct CollectionHome: View {
         "World atlas · Natural Earth II. Henry Roberts, 1784. Lowry & Sharpe, 1847. Karl von Spruner, c. 500. SDUK, 1844. Rand McNally, 1912, Library of Congress.",
         "Jean Janvier, 1762 · Andriveau-Goujon, 1812 · scans © Cartography Associates, David Rumsey Map Collection. Stonehenge, c. 1890–1900 · Library of Congress.",
         "Napoleonic battles · A. K. Johnston, Atlas to Alison’s History of Europe, Edinburgh 1852. Scans © Cartography Associates, David Rumsey Map Collection. Waterloo · J. W. Haweis, 1908.",
+        "Rivoli, Pyramids, Friedland, Aspern-Essling, Vitoria, Ligny · drawn for this map with data of OpenStreetMap and Overture Maps, ODbL. Dresden, Lützen · Saxon Meilenblätter, 1780–1806, HTW Dresden.",
         "Railways · © OpenHistoricalMap contributors, CC0, partly ODbL 1.0 with © OpenStreetMap contributors, some CC BY. Stations: Wikidata, CC0. The packed railways are available under the ODbL 1.0.",
         "Gravelotte, Sedan · Carte de l’état-major 1:40,000, 1820–1866. IGN, Licence Ouverte.",
         "D-Day · drawn for this map with data of OpenStreetMap and Overture Maps, ODbL. Omaha Beach · Carte de France 1:50,000, about 1950. IGN, Licence Ouverte.",
