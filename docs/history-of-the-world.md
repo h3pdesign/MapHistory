@@ -250,7 +250,7 @@ Roman cities:
 
 Gothic churches. All 168 churches of the theme [Gothic cathedrals](historical-maps.md#gothic-cathedrals) have a plan with walls, piers, vaults and towers and their building history. The outlines are surveyed, the inside is schematic.
 
-Castles and palaces. 355 castles of the theme [Castles and palaces](historical-maps.md#castles-and-palaces) have a plan with walls, towers, halls, moats and gardens. The outlines are those of today or, for eleven crusader castles, of Rey’s survey of 1871. 26 of them lie on the plan of a town. Their towers, wings and walls carry the year of the main building, because single dates were not looked up; before that year the plan of the town shows its own outline.
+Castles and palaces. 426 castles of the theme [Castles and palaces](historical-maps.md#castles-and-palaces) have a plan with walls, towers, halls, moats and gardens. The outlines are those of today or, for eleven crusader castles, of Rey’s survey of 1871. 26 of them lie on the plan of a town. Their towers, wings and walls carry the year of the main building, because single dates were not looked up; before that year the plan of the town shows its own outline.
 
 The ground of every plan thins out where it ends at no wall or shore, and streets that end in the open fade away, so that a plan passes into the land around it (`src/landscape.js`). Around castles and monasteries that stand by themselves lie the woods, meadows, fields, vineyards, waters, country roads and tracks **of today**, from the same map data, in every year (`public/plans/around`, built by `scripts/surroundings.py`). How the land looked in earlier centuries was not researched, and the caption of the map says so.
 
