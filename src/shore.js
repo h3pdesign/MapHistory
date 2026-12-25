@@ -115,6 +115,9 @@ function widen(ctx,far,mode='source-over'){
     }
   }
 }
+// The Apple TV app does the same with its own code, see src/tv/fit.js.
+let other
+export const fitWith=way=>{other=way}
 function noted(ctx,paint){
   const steps=[],stack=[],own=Object.getPrototypeOf(ctx)
   let path=new Path2D(),clips=[],spread=false
@@ -128,17 +131,18 @@ function noted(ctx,paint){
     // What work() fills colours only the gaps, for lands that a clip cuts out.
     spread(work){spread=true;work();spread=false}
   }
-  for(const name of ['moveTo','lineTo','closePath','rect','arc'])note[name]=(...at)=>path[name](...at)
+  // The canvas of the Apple TV app, src/tv/canvas.js, follows shapes by itself.
+  for(const name of ['moveTo','lineTo','closePath','rect','arc',...own.follow?['follow']:[]])note[name]=(...at)=>path[name](...at)
   Object.assign(ctx,note)
   try{paint(true)}finally{for(const name in note)delete ctx[name]}
   return steps
 }
 export function fit(ctx,view,draw,paint){
-  // The canvas of the Apple TV app, src/tv/canvas.js, cannot do this and keeps the rougher coast.
-  const coast=ctx.getLineDash&&shore(ctx,view,draw)
+  const coast=shore(ctx,view,draw)
   if(!coast)return paint(false)
   const steps=noted(ctx,paint),fills=steps.filter(s=>s.fill),lines=steps.filter(s=>s.stroke&&s.alpha)
   if(!steps.length)return
+  if(other)return other(ctx,view,coast,steps,2*REACH,FOREIGN)
   const land=new Path2D(),bank=new Path2D(),{size,seen}=begin(ctx,view),wide=2*REACH*size
   const {ring}=begin(land,view),{line}=begin(bank,view)
   for(const rings of coast.near)for(const r of rings)if(seen(r)){

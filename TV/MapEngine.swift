@@ -165,6 +165,8 @@ final class MapEngine: @unchecked Sendable {
         let font:@convention(block) (Int,Double,Double,Bool,Bool)->Void={canvas.font($0,size:$1,weight:$2,italic:$3,serif:$4)}
         let word:@convention(block) (Int,String)->Void={canvas.name($0,$1)}
         let measure:@convention(block) (Int,Double,String)->Double={canvas.measure($0,$1,$2)}
+        let close:@convention(block) (Int,Int,Int,Int,Int,Double,Double)->Void={canvas.close([$0,$1,$2,$3,$4],$5,$6)}
+        let trim:@convention(block) (Int,Double)->Void={canvas.trim($0,$1)}
         let read:@convention(block) (String)->Any?={try? String(contentsOf:folder.appendingPathComponent($0),encoding:.utf8)}
         let after:@convention(block) (Int,Double)->Void={ [weak self] id,wait in
             let ring:@Sendable (MapEngine)->Void={ _=$0.code?.invokeMethod("ring",withArguments:[id]) }
@@ -180,7 +182,7 @@ final class MapEngine: @unchecked Sendable {
             }catch {NSLog("Maps: %@",String(describing:error))}
         }
         let log:@convention(block) (String)->Void={NSLog("Maps: %@",$0)}
-        set("buffer",keep);set("run",run);set("shape",shape);set("font",font);set("word",word);set("measure",measure)
+        set("buffer",keep);set("run",run);set("shape",shape);set("font",font);set("word",word);set("measure",measure);set("close",close);set("trim",trim)
         set("read",read);set("after",after);set("redraw",redraw);set("post",post);set("log",log)
         js.setObject(native,forKeyedSubscript:"native" as NSString)
         js.evaluateScript(source)

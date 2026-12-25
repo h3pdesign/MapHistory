@@ -50,11 +50,16 @@ function wordOf(text){
   return id
 }
 
+// Paths with shapes of the map are drawn many times over in one picture, see fit() in src/shore.js. The app keeps them
+// where they lie on the screen until the next picture.
+let picture=0,marked=0
+export function renew(){picture++;marked=0;put(24,0)}
+
 // A path that keeps its commands. It can start from the notation of SVG.
 export class Path{
   constructor(source){
     this.steps=[]
-    if(source instanceof Path)this.steps=[...source.steps]
+    if(source instanceof Path){this.steps=[...source.steps];this.shapes=source.shapes}
     else if(source)this.read(source)
   }
   moveTo(x,y){this.steps.push([4,x,y])}
@@ -65,6 +70,7 @@ export class Path{
   roundRect(x,y,w,h,r=0){this.steps.push([9,x,y,w,h,Array.isArray(r)?r[0]:r])}
   bezierCurveTo(a,b,c,d,x,y){this.steps.push([22,a,b,c,d,x,y])}
   quadraticCurveTo(a,b,x,y){this.steps.push([23,a,b,x,y])}
+  follow(item,view,mode){this.steps.push([19,item,view,mode]);this.shapes=true}
   ellipse(x,y,rx,ry,turn,from,to,back=false){
     const n=24
     let sweep=to-from
@@ -131,6 +137,7 @@ class Context{
   save(){this.use();this.kept.push(Object.fromEntries(Object.keys(fresh()).map(k=>[k,this[k]])));put(11)}
   restore(){if(this.kept.length){this.use();Object.assign(this,this.kept.pop());put(12)}}
   setLineDash(list){this.dash=list}
+  getLineDash(){return this.dash}
   getTransform(){const [a,b,c,d,e,f]=this.matrix;return {a,b,c,d,e,f}}
   setTransform(a,b,c,d,e,f){this.matrix=typeof a==='object'?[a.a,a.b,a.c,a.d,a.e,a.f]:[a,b,c,d,e,f];this.use();put(10,...this.matrix)}
   transform(a,b,c,d,e,f){const [p,q,r,s,t,u]=this.matrix;this.setTransform(p*a+r*b,q*a+s*b,p*c+r*d,q*c+s*d,p*e+r*f+t,q*e+s*f+u)}
@@ -147,8 +154,17 @@ class Context{
   bezierCurveTo(a,b,c,d,x,y){this.use();put(22,a,b,c,d,x,y)}
   quadraticCurveTo(a,b,x,y){this.use();put(23,a,b,x,y)}
   ellipse(...all){const path=new Path();path.ellipse(...all);this.follows(path)}
-  follows(path){this.use();for(const step of path.steps)put(...step)}
-  clip(rule){this.use();put(13,Number(rule==='evenodd'))}
+  follows(path){
+    this.use()
+    if(path.shapes&&path.picture===picture&&path.long===path.steps.length)return put(25,path.mark)
+    for(const step of path.steps)if(step[0]===19)this.follow(step[1],step[2],step[3]);else put(...step)
+    if(path.shapes){path.picture=picture;path.long=path.steps.length;put(24,path.mark=++marked)}
+  }
+  clip(path,rule){
+    this.use()
+    if(path instanceof Path){put(3);this.follows(path)}else rule=path
+    put(13,Number(rule==='evenodd'))
+  }
   fill(path,rule){
     this.use()
     if(path instanceof Path){put(3);this.follows(path)}else rule=path
@@ -183,6 +199,13 @@ class Context{
     this.use()
     put(17,from.id,...at,this.globalAlpha,blends[this.globalCompositeOperation]??0)
   }
+  // For src/tv/fit.js. TV/MapFit.swift does the work.
+  // Paints all that this canvas gets from now on with hard edges.
+  hard(){this.use();put(26)}
+  // Closes the gaps between the lands on this canvas and the fine coast, and ends them there.
+  close({cover,colours,land,gap},wide,foreign){flush();native.close(this.canvas.id,...[cover,colours,land,gap].map(c=>c.canvas.id),wide,foreign)}
+  // Clears the lines along the rough coast, as far as they reach. Then ends them at the fine coast.
+  trim(far){flush();native.trim(this.canvas.id,far)}
   // Adds a line (0), a line that may leave out points (1) or a ring (2) of a shape to the path. The app places its
   // points on the screen, which takes far less time there than here.
   follow(item,view,mode){

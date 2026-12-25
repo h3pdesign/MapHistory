@@ -19,11 +19,13 @@ test('the Apple TV bundle lists the regions and draws a map with its buttons',as
   for(const area of groups.flatMap(g=>g.areas))assert.ok(area.name.length===2&&area.view.length===3,area.id)
 
   const jobs=[],posts=[],errors=[],asked=new Set()
-  let data,count=0
+  let data,count=0,closed=0,trimmed=0
   const world=vm.createContext({native:{
     font(){},word(){},shape:()=>({}),measure:(font,spacing,text)=>text.length*6,redraw(){},
     buffer:list=>{data=list},
     run:n=>{count+=n;assert.ok(!data.subarray(0,n).some(Number.isNaN),'a number is missing in the drawing')},
+    close:(...numbers)=>{closed++;assert.ok(numbers.length===7&&numbers.every(n=>n>0),'the fine coast needs five canvases and two lengths')},
+    trim:(id,far)=>{trimmed++;assert.ok(id>0&&far>0)},
     read:file=>asked.add(file)&&readFileSync(new URL('../../public/'+file,import.meta.url),'utf8'),
     after:id=>jobs.push(id),post:text=>posts.push(JSON.parse(text)),log:text=>errors.push(text)
   }})
@@ -47,6 +49,8 @@ test('the Apple TV bundle lists the regions and draws a map with its buttons',as
     atlas.picture(near)
   }
   assert.match(JSON.stringify(posts.at(-1).panel),/Hadrian's Wall/)
+  // So close up the lands end at the fine coast.
+  assert.ok(closed&&trimmed)
   assert.ok(asked.has('hadrian/map.json')&&asked.has('hadrian/detail.json'))
   // The railways come with their switch, close up with the finer files.
   const later={...frame,chart:'coldwar',lon:10,lat:51,zoom:14,scale:3000,years:[1945,1991],heard:1}
