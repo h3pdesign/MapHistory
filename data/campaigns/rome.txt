@@ -6,134 +6,134 @@ side P | #23577a | Opponents in civil wars and revolts | Gegner in Bürgerkriege
 side E | #4d5a2c | Foreign armies | Fremde Heere
 
 = sulla | -91--78 | 17,40,6 | Sulla | Sulla
-R a | Sulla sails against Mithridates | Sulla zieht gegen Mithridates | 87 BCE | 87 v. Chr. | Brundisium 17.94,40.64; - 19.4,39.9; Epirus 20.7,39.3; Athens 23.73,37.97
-R a | From Athens to Chaeronea and Orchomenus | Von Athen nach Chaironeia und Orchomenos | 86 BCE | 86 v. Chr. | Athens 23.73,37.97; Chaeronea 22.85,38.49; Orchomenus 22.98,38.49
-R a | Through Thrace to the peace of Dardanus | Durch Thrakien zum Frieden von Dardanos | 85 BCE | 85 v. Chr. | Orchomenus 22.98,38.49; Thessalonica 22.95,40.64; Philippi 24.28,41.01; - 26.6,40.6; Dardanus 26.4,40.08; Ephesus 27.34,37.94
-R s | Sulla returns to Italy | Rückkehr nach Italien | 83 BCE | 83 v. Chr. | Ephesus 27.34,37.94; Piraeus 23.64,37.94; - 22.9,36.2; - 21,37.4; - 19.4,40; Brundisium 17.94,40.64
-R a | Sulla marches on Rome | Sullas Marsch auf Rom | 83–82 BCE | 83–82 v. Chr. | Brundisium 17.94,40.64; Tarentum 17.23,40.47; Beneventum 14.78,41.13; Capua 14.25,41.08; Praeneste 12.89,41.84; Rome 12.49,41.89
-P a | Samnites try to reach Rome | Samniten ziehen vor Rom | November 82 BCE | November 82 v. Chr. | Bovianum 14.47,41.48; Praeneste 12.89,41.84; Rome 12.49,41.89
+R a -87 | Sulla sails against Mithridates | Sulla zieht gegen Mithridates | 87 BCE | 87 v. Chr. | Brundisium 17.94,40.64; - 19.4,39.9; Epirus 20.7,39.3; Athens 23.73,37.97
+R a -86 | From Athens to Chaeronea and Orchomenus | Von Athen nach Chaironeia und Orchomenos | 86 BCE | 86 v. Chr. | Athens 23.73,37.97; Chaeronea 22.85,38.49; Orchomenus 22.98,38.49
+R a -85 | Through Thrace to the peace of Dardanus | Durch Thrakien zum Frieden von Dardanos | 85 BCE | 85 v. Chr. | Orchomenus 22.98,38.49; Thessalonica 22.95,40.64; Philippi 24.28,41.01; - 26.6,40.6; Dardanus 26.4,40.08; Ephesus 27.34,37.94
+R s -83 | Sulla returns to Italy | Rückkehr nach Italien | 83 BCE | 83 v. Chr. | Ephesus 27.34,37.94; Piraeus 23.64,37.94; - 22.9,36.2; - 21,37.4; - 19.4,40; Brundisium 17.94,40.64
+R a -83--82 | Sulla marches on Rome | Sullas Marsch auf Rom | 83–82 BCE | 83–82 v. Chr. | Brundisium 17.94,40.64; Tarentum 17.23,40.47; Beneventum 14.78,41.13; Capua 14.25,41.08; Praeneste 12.89,41.84; Rome 12.49,41.89
+P a -82 | Samnites try to reach Rome | Samniten ziehen vor Rom | November 82 BCE | November 82 v. Chr. | Bovianum 14.47,41.48; Praeneste 12.89,41.84; Rome 12.49,41.89
 
 = pompey | -77--59 | 22,39,3.6 | Pompey | Pompeius
-R a | Pompey marches against Sertorius | Pompeius gegen Sertorius | 77–72 BCE | 77–72 v. Chr. | Rome 12.49,41.89; Genua 8.93,44.41; Narbo 3,43.18; Emporiae 3.12,42.13; Valentia -.38,39.48; Pompaelo -1.64,42.82; Osca -.41,42.14
-P a | Spartacus marches north and turns back | Spartacus zieht nach Norden und kehrt um | 73–71 BCE | 73–71 v. Chr. | Capua 14.25,41.08; - 15.9,41.4; Mutina 10.93,44.65; - 13.4,43.4; Thurii 16.49,39.72; - 16,38.3; Silarus 15.2,40.6
-R a | Lucullus invades Armenia | Lucullus dringt in Armenien ein | 69–68 BCE | 69–68 v. Chr. | Amisus 36.33,41.29; Cabira 36.55,40.59; Melitene 38.36,38.38; Tigranocerta 41.3,38.1; Nisibis 41.22,37.07
-R s | Pompey clears the sea of pirates | Pompeius vertreibt die Seeräuber | 67 BCE | 67 v. Chr. | Brundisium 17.94,40.64; - 19.4,38.4; - 21.4,36.4; - 23.2,36.1; Rhodes 28.23,36.44; Coracesium 31.99,36.54
-R a | Pompey defeats Mithridates and Tigranes | Pompeius besiegt Mithridates und Tigranes | 66–65 BCE | 66–65 v. Chr. | Coracesium 31.99,36.54; Tarsus 34.9,36.92; Nicopolis 38.36,40.15; Artaxata 44.55,39.89; Caucasus 45.6,41.4; Phasis 41.68,42.15; Amisus 36.33,41.29
-R a | Pompey takes Syria and Jerusalem | Pompeius nimmt Syrien und Jerusalem | 64–63 BCE | 64–63 v. Chr. | Amisus 36.33,41.29; Antioch 36.16,36.2; Damascus 36.31,33.51; Jerusalem 35.23,31.78
+R a -77--72 | Pompey marches against Sertorius | Pompeius gegen Sertorius | 77–72 BCE | 77–72 v. Chr. | Rome 12.49,41.89; Genua 8.93,44.41; Narbo 3,43.18; Emporiae 3.12,42.13; Valentia -.38,39.48; Pompaelo -1.64,42.82; Osca -.41,42.14
+P a -73--71 | Spartacus marches north and turns back | Spartacus zieht nach Norden und kehrt um | 73–71 BCE | 73–71 v. Chr. | Capua 14.25,41.08; - 15.9,41.4; Mutina 10.93,44.65; - 13.4,43.4; Thurii 16.49,39.72; - 16,38.3; Silarus 15.2,40.6
+R a -69--68 | Lucullus invades Armenia | Lucullus dringt in Armenien ein | 69–68 BCE | 69–68 v. Chr. | Amisus 36.33,41.29; Cabira 36.55,40.59; Melitene 38.36,38.38; Tigranocerta 41.3,38.1; Nisibis 41.22,37.07
+R s -67 | Pompey clears the sea of pirates | Pompeius vertreibt die Seeräuber | 67 BCE | 67 v. Chr. | Brundisium 17.94,40.64; - 19.4,38.4; - 21.4,36.4; - 23.2,36.1; Rhodes 28.23,36.44; Coracesium 31.99,36.54
+R a -66--65 | Pompey defeats Mithridates and Tigranes | Pompeius besiegt Mithridates und Tigranes | 66–65 BCE | 66–65 v. Chr. | Coracesium 31.99,36.54; Tarsus 34.9,36.92; Nicopolis 38.36,40.15; Artaxata 44.55,39.89; Caucasus 45.6,41.4; Phasis 41.68,42.15; Amisus 36.33,41.29
+R a -64--63 | Pompey takes Syria and Jerusalem | Pompeius nimmt Syrien und Jerusalem | 64–63 BCE | 64–63 v. Chr. | Amisus 36.33,41.29; Antioch 36.16,36.2; Damascus 36.31,33.51; Jerusalem 35.23,31.78
 
 = gaul | -58--50 | 3.4,47.3,8 | Caesar in Gaul | Caesar in Gallien
-R a | Caesar stops the Helvetii and Ariovistus | Caesar gegen Helvetier und Ariovist | 58 BCE | 58 v. Chr. | Geneva 6.15,46.2; Bibracte 4.04,46.92; Vesontio 6.03,47.24; Vosges 7.3,47.8
-E a | Helvetii set out for the west | Helvetier ziehen nach Westen | 58 BCE | 58 v. Chr. | - 7.4,46.95; Geneva 6.15,46.2; - 5.3,46.1; Saône 4.75,46; Bibracte 4.04,46.92
-R a | March against the Belgae | Zug gegen die Belger | 57 BCE | 57 v. Chr. | Vesontio 6.03,47.24; Aisne 3.8,49.4; Samarobriva 2.3,49.89; Sabis 3.7,50.3; Atuatuca 5.4,50.6
-R a | War against the Veneti | Krieg gegen die Veneter | 56 BCE | 56 v. Chr. | Samarobriva 2.3,49.89; Loire .7,47.4; Quiberon Bay -2.9,47.5
-R a | Across the Rhine | Über den Rhein | 55 BCE | 55 v. Chr. | Samarobriva 2.3,49.89; - 5.4,50.3; Rhine bridge 7.45,50.43
-R s | Landings in Britain | Landungen in Britannien | 55 and 54 BCE | 55 und 54 v. Chr. | Portus Itius 1.61,50.73; Deal 1.4,51.22; Thames -.3,51.4
-R a | Winter march to Avaricum and Gergovia | Wintermarsch nach Avaricum und Gergovia | 52 BCE | 52 v. Chr. | Narbo 3,43.18; Cevennes 3.9,44.8; Vienne 4.87,45.52; Agedincum 3.28,48.2; Cenabum 1.9,47.9; Avaricum 2.4,47.08; Gergovia 3.12,45.71
-R a | Alesia | Alesia | 52 BCE | 52 v. Chr. | Gergovia 3.12,45.71; Decetia 3.46,46.83; Agedincum 3.28,48.2; Alesia 4.5,47.54
-R a | Uxellodunum, the last siege | Uxellodunum, die letzte Belagerung | 51 BCE | 51 v. Chr. | Bibracte 4.04,46.92; Avaricum 2.4,47.08; Uxellodunum 1.72,44.95
+R a -58 | Caesar stops the Helvetii and Ariovistus | Caesar gegen Helvetier und Ariovist | 58 BCE | 58 v. Chr. | Geneva 6.15,46.2; Bibracte 4.04,46.92; Vesontio 6.03,47.24; Vosges 7.3,47.8
+E a -58 | Helvetii set out for the west | Helvetier ziehen nach Westen | 58 BCE | 58 v. Chr. | - 7.4,46.95; Geneva 6.15,46.2; - 5.3,46.1; Saône 4.75,46; Bibracte 4.04,46.92
+R a -57 | March against the Belgae | Zug gegen die Belger | 57 BCE | 57 v. Chr. | Vesontio 6.03,47.24; Aisne 3.8,49.4; Samarobriva 2.3,49.89; Sabis 3.7,50.3; Atuatuca 5.4,50.6
+R a -56 | War against the Veneti | Krieg gegen die Veneter | 56 BCE | 56 v. Chr. | Samarobriva 2.3,49.89; Loire .7,47.4; Quiberon Bay -2.9,47.5
+R a -55 | Across the Rhine | Über den Rhein | 55 BCE | 55 v. Chr. | Samarobriva 2.3,49.89; - 5.4,50.3; Rhine bridge 7.45,50.43
+R s -55--54 | Landings in Britain | Landungen in Britannien | 55 and 54 BCE | 55 und 54 v. Chr. | Portus Itius 1.61,50.73; Deal 1.4,51.22; Thames -.3,51.4
+R a -52 | Winter march to Avaricum and Gergovia | Wintermarsch nach Avaricum und Gergovia | 52 BCE | 52 v. Chr. | Narbo 3,43.18; Cevennes 3.9,44.8; Vienne 4.87,45.52; Agedincum 3.28,48.2; Cenabum 1.9,47.9; Avaricum 2.4,47.08; Gergovia 3.12,45.71
+R a -52 | Alesia | Alesia | 52 BCE | 52 v. Chr. | Gergovia 3.12,45.71; Decetia 3.46,46.83; Agedincum 3.28,48.2; Alesia 4.5,47.54
+R a -51 | Uxellodunum, the last siege | Uxellodunum, die letzte Belagerung | 51 BCE | 51 v. Chr. | Bibracte 4.04,46.92; Avaricum 2.4,47.08; Uxellodunum 1.72,44.95
 
 = caesar | -49--45 | 17,39,3.9 | Caesar against Pompey | Caesar gegen Pompeius
-R a | From the Rubicon to Brundisium | Vom Rubikon nach Brundisium | January to March 49 BCE | Januar bis März 49 v. Chr. | Ravenna 12.2,44.42; Rubicon 12.4,44.15; Ancona 13.51,43.62; Corfinium 13.84,42.12; - 15.5,41.5; Brundisium 17.94,40.64
-P s | Pompey escapes to Greece | Pompeius entkommt nach Griechenland | March 49 BCE | März 49 v. Chr. | Brundisium 17.94,40.64; Dyrrhachium 19.45,41.31
-R a | Caesar wins Spain | Caesar gewinnt Spanien | 49 BCE | 49 v. Chr. | Rome 12.49,41.89; Genua 8.93,44.41; Massilia 5.37,43.3; Narbo 3,43.18; Ilerda .63,41.61; Corduba -4.78,37.88; Gades -6.29,36.53
-R s | Crossing to Epirus | Überfahrt nach Epirus | January 48 BCE | Januar 48 v. Chr. | Brundisium 17.94,40.64; Palaeste 19.6,40.15
-R a | Dyrrhachium and Pharsalus | Dyrrhachium und Pharsalos | 48 BCE | 48 v. Chr. | Palaeste 19.6,40.15; Dyrrhachium 19.45,41.31; Gomphi 21.7,39.45; Pharsalus 22.38,39.29
-P s | Pompey flees to Egypt | Pompeius flieht nach Ägypten | 48 BCE | 48 v. Chr. | Amphipolis 23.84,40.82; Mytilene 26.55,39.1; - 27.5,36.4; Cyprus 32.4,34.6; Pelusium 32.6,31.05
-R s | Caesar follows to Alexandria | Caesar folgt nach Alexandria | 48 BCE | 48 v. Chr. | Hellespont 26.4,40.15; - 26,39; Rhodes 28.23,36.44; Alexandria 29.9,31.2
-R a | Through Syria to Zela | Durch Syrien nach Zela | 47 BCE | 47 v. Chr. | Alexandria 29.9,31.2; Pelusium 32.55,31.04; Antioch 36.16,36.2; Tarsus 34.9,36.92; Zela 35.89,40.3
-R s | Landing in Africa | Landung in Africa | December 47 BCE | Dezember 47 v. Chr. | Lilybaeum 12.44,37.8; - 11.6,37; Hadrumetum 10.64,35.83
-R a | Thapsus and Utica | Thapsus und Utica | 46 BCE | 46 v. Chr. | Hadrumetum 10.64,35.83; Thapsus 11.04,35.62; Utica 10.06,37.06
-R a | Last campaign in Spain | Letzter Feldzug in Spanien | 46–45 BCE | 46–45 v. Chr. | Saguntum -.28,39.68; Obulco -4.19,37.87; Corduba -4.78,37.88; Munda -4.8,37.35
+R a -49 | From the Rubicon to Brundisium | Vom Rubikon nach Brundisium | January to March 49 BCE | Januar bis März 49 v. Chr. | Ravenna 12.2,44.42; Rubicon 12.4,44.15; Ancona 13.51,43.62; Corfinium 13.84,42.12; - 15.5,41.5; Brundisium 17.94,40.64
+P s -49 | Pompey escapes to Greece | Pompeius entkommt nach Griechenland | March 49 BCE | März 49 v. Chr. | Brundisium 17.94,40.64; Dyrrhachium 19.45,41.31
+R a -49 | Caesar wins Spain | Caesar gewinnt Spanien | 49 BCE | 49 v. Chr. | Rome 12.49,41.89; Genua 8.93,44.41; Massilia 5.37,43.3; Narbo 3,43.18; Ilerda .63,41.61; Corduba -4.78,37.88; Gades -6.29,36.53
+R s -48 | Crossing to Epirus | Überfahrt nach Epirus | January 48 BCE | Januar 48 v. Chr. | Brundisium 17.94,40.64; Palaeste 19.6,40.15
+R a -48 | Dyrrhachium and Pharsalus | Dyrrhachium und Pharsalos | 48 BCE | 48 v. Chr. | Palaeste 19.6,40.15; Dyrrhachium 19.45,41.31; Gomphi 21.7,39.45; Pharsalus 22.38,39.29
+P s -48 | Pompey flees to Egypt | Pompeius flieht nach Ägypten | 48 BCE | 48 v. Chr. | Amphipolis 23.84,40.82; Mytilene 26.55,39.1; - 27.5,36.4; Cyprus 32.4,34.6; Pelusium 32.6,31.05
+R s -48 | Caesar follows to Alexandria | Caesar folgt nach Alexandria | 48 BCE | 48 v. Chr. | Hellespont 26.4,40.15; - 26,39; Rhodes 28.23,36.44; Alexandria 29.9,31.2
+R a -47 | Through Syria to Zela | Durch Syrien nach Zela | 47 BCE | 47 v. Chr. | Alexandria 29.9,31.2; Pelusium 32.55,31.04; Antioch 36.16,36.2; Tarsus 34.9,36.92; Zela 35.89,40.3
+R s -47 | Landing in Africa | Landung in Africa | December 47 BCE | Dezember 47 v. Chr. | Lilybaeum 12.44,37.8; - 11.6,37; Hadrumetum 10.64,35.83
+R a -46 | Thapsus and Utica | Thapsus und Utica | 46 BCE | 46 v. Chr. | Hadrumetum 10.64,35.83; Thapsus 11.04,35.62; Utica 10.06,37.06
+R a -46--45 | Last campaign in Spain | Letzter Feldzug in Spanien | 46–45 BCE | 46–45 v. Chr. | Saguntum -.28,39.68; Obulco -4.19,37.87; Corduba -4.78,37.88; Munda -4.8,37.35
 
 = heirs | -44--36 | 23,39,3.6 | Caesar’s heirs | Caesars Erben
-R s | Octavius sails home from Apollonia | Octavius segelt aus Apollonia heim | Spring 44 BCE | Frühjahr 44 v. Chr. | Apollonia 19.47,40.72; Lupiae 18.17,40.35
-R a | Octavian travels to Rome as Caesar's heir | Octavian reist als Caesars Erbe nach Rom | Spring 44 BCE | Frühjahr 44 v. Chr. | Lupiae 18.17,40.35; Brundisium 17.94,40.64; - 15.9,40.95; - 14.25,41.08; Tarracina 13.25,41.29; Rome 12.49,41.89
-R a | Octavian gathers Caesar's veterans | Octavian sammelt Caesars Veteranen | Autumn 44 BCE | Herbst 44 v. Chr. | Calatia 14.36,41.03; Casilinum 14.21,41.11; Rome 12.49,41.89; Arretium 11.88,43.46; Ravenna 12.2,44.42
-P a | Antony besieges Mutina | Antonius belagert Mutina | 44–43 BCE | 44–43 v. Chr. | Rome 12.49,41.89; Ariminum 12.57,44.06; Mutina 10.93,44.65; Forum Iulii 6.74,43.43
-R a | Octavian marches on Rome | Octavian zieht nach Rom | August 43 BCE | August 43 v. Chr. | Mutina 10.93,44.65; Ariminum 12.57,44.06; Rome 12.49,41.89
-R a | Octavian and Antony march to Philippi | Octavian und Antonius ziehen nach Philippi | 42 BCE | 42 v. Chr. | Brundisium 17.94,40.64; Dyrrhachium 19.45,41.31; Thessalonica 22.95,40.64; Amphipolis 23.84,40.82; Philippi 24.28,41.01
-P a | Brutus and Cassius march to Philippi | Brutus und Cassius ziehen nach Philippi | 42 BCE | 42 v. Chr. | Sardis 28.04,38.49; Abydus 26.4,40.2; - 26.4,40.65; Doriscus 26.2,40.9; Philippi 24.28,41.01
-E a | Parthians and Labienus overrun Syria and Asia | Parther und Labienus überrennen Syrien und Asia | 40 BCE | 40 v. Chr. | Zeugma 37.87,37.06; Apamea 36.4,35.42; Tarsus 34.9,36.92; - 31,37.8; Mylasa 27.78,37.31
-R a | Ventidius drives the Parthians back | Ventidius drängt die Parther zurück | 39–38 BCE | 39–38 v. Chr. | Ephesus 27.34,37.94; - 32,37.6; Cilician Gates 34.8,37.28; Gindarus 36.8,36.4
-R s | Agrippa defeats Sextus Pompey | Agrippa besiegt Sextus Pompeius | 36 BCE | 36 v. Chr. | Lake Avernus 14.07,40.84; - 14.6,39.6; Lipara 14.95,38.47; Mylae 15.24,38.22; Naulochus 15.45,38.26
-R a | Antony fails against Parthia | Antonius scheitert gegen die Parther | 36 BCE | 36 v. Chr. | Zeugma 37.87,37.06; Carana 41.27,39.9; - 45,39; Phraaspa 47,36.9
-R r | Retreat through Armenia | Rückzug durch Armenien | 36 BCE | 36 v. Chr. | Phraaspa 47,36.9; - 46.1,38.3; Araxes 45,39.4; Artaxata 44.55,39.89
+R s -44 | Octavius sails home from Apollonia | Octavius segelt aus Apollonia heim | Spring 44 BCE | Frühjahr 44 v. Chr. | Apollonia 19.47,40.72; Lupiae 18.17,40.35
+R a -44 | Octavian travels to Rome as Caesar's heir | Octavian reist als Caesars Erbe nach Rom | Spring 44 BCE | Frühjahr 44 v. Chr. | Lupiae 18.17,40.35; Brundisium 17.94,40.64; - 15.9,40.95; - 14.25,41.08; Tarracina 13.25,41.29; Rome 12.49,41.89
+R a -44 | Octavian gathers Caesar's veterans | Octavian sammelt Caesars Veteranen | Autumn 44 BCE | Herbst 44 v. Chr. | Calatia 14.36,41.03; Casilinum 14.21,41.11; Rome 12.49,41.89; Arretium 11.88,43.46; Ravenna 12.2,44.42
+P a -44--43 | Antony besieges Mutina | Antonius belagert Mutina | 44–43 BCE | 44–43 v. Chr. | Rome 12.49,41.89; Ariminum 12.57,44.06; Mutina 10.93,44.65; Forum Iulii 6.74,43.43
+R a -43 | Octavian marches on Rome | Octavian zieht nach Rom | August 43 BCE | August 43 v. Chr. | Mutina 10.93,44.65; Ariminum 12.57,44.06; Rome 12.49,41.89
+R a -42 | Octavian and Antony march to Philippi | Octavian und Antonius ziehen nach Philippi | 42 BCE | 42 v. Chr. | Brundisium 17.94,40.64; Dyrrhachium 19.45,41.31; Thessalonica 22.95,40.64; Amphipolis 23.84,40.82; Philippi 24.28,41.01
+P a -42 | Brutus and Cassius march to Philippi | Brutus und Cassius ziehen nach Philippi | 42 BCE | 42 v. Chr. | Sardis 28.04,38.49; Abydus 26.4,40.2; - 26.4,40.65; Doriscus 26.2,40.9; Philippi 24.28,41.01
+E a -40 | Parthians and Labienus overrun Syria and Asia | Parther und Labienus überrennen Syrien und Asia | 40 BCE | 40 v. Chr. | Zeugma 37.87,37.06; Apamea 36.4,35.42; Tarsus 34.9,36.92; - 31,37.8; Mylasa 27.78,37.31
+R a -39--38 | Ventidius drives the Parthians back | Ventidius drängt die Parther zurück | 39–38 BCE | 39–38 v. Chr. | Ephesus 27.34,37.94; - 32,37.6; Cilician Gates 34.8,37.28; Gindarus 36.8,36.4
+R s -36 | Agrippa defeats Sextus Pompey | Agrippa besiegt Sextus Pompeius | 36 BCE | 36 v. Chr. | Lake Avernus 14.07,40.84; - 14.6,39.6; Lipara 14.95,38.47; Mylae 15.24,38.22; Naulochus 15.45,38.26
+R a -36 | Antony fails against Parthia | Antonius scheitert gegen die Parther | 36 BCE | 36 v. Chr. | Zeugma 37.87,37.06; Carana 41.27,39.9; - 45,39; Phraaspa 47,36.9
+R r -36 | Retreat through Armenia | Rückzug durch Armenien | 36 BCE | 36 v. Chr. | Phraaspa 47,36.9; - 46.1,38.3; Araxes 45,39.4; Artaxata 44.55,39.89
 
 = actium | -35--30 | 22,38,3.8 | Antony and Cleopatra | Antonius und Kleopatra
-R a | Octavian fights in Illyricum | Octavian kämpft in Illyrien | 35–33 BCE | 35–33 v. Chr. | Aquileia 13.37,45.77; Senia 14.9,44.99; Metulum 15.2,45.2; Siscia 16.37,45.48; Salona 16.48,43.54
-P a | Antony annexes Armenia | Antonius besetzt Armenien | 34 BCE | 34 v. Chr. | Antioch 36.16,36.2; Nicopolis 38.36,40.15; Artaxata 44.55,39.89
-P s | Antony and Cleopatra gather their fleet | Antonius und Kleopatra sammeln die Flotte | 32 BCE | 32 v. Chr. | Ephesus 27.34,37.94; Samos 26.95,37.69; Athens 23.7,37.9; - 23,36.2; - 21.2,37; Patrae 21.73,38.25; Actium 20.76,38.94
-R s | Octavian lands in Epirus | Octavian landet in Epirus | 31 BCE | 31 v. Chr. | Brundisium 17.94,40.64; - 19.3,40; Toryne 20.4,39.28; Actium 20.76,38.94
-P r | Flight to Egypt | Flucht nach Ägypten | September 31 BCE | September 31 v. Chr. | Actium 20.76,38.94; - 20.9,37; Taenarum 22.48,36.35; Paraetonium 27.24,31.36; Alexandria 29.9,31.2
-R a | Octavian takes Alexandria | Octavian nimmt Alexandria | 30 BCE | 30 v. Chr. | Antioch 36.16,36.2; Ptolemais 35.08,32.92; Pelusium 32.55,31.04; Alexandria 29.9,31.2
+R a -35--33 | Octavian fights in Illyricum | Octavian kämpft in Illyrien | 35–33 BCE | 35–33 v. Chr. | Aquileia 13.37,45.77; Senia 14.9,44.99; Metulum 15.2,45.2; Siscia 16.37,45.48; Salona 16.48,43.54
+P a -34 | Antony annexes Armenia | Antonius besetzt Armenien | 34 BCE | 34 v. Chr. | Antioch 36.16,36.2; Nicopolis 38.36,40.15; Artaxata 44.55,39.89
+P s -32 | Antony and Cleopatra gather their fleet | Antonius und Kleopatra sammeln die Flotte | 32 BCE | 32 v. Chr. | Ephesus 27.34,37.94; Samos 26.95,37.69; Athens 23.7,37.9; - 23,36.2; - 21.2,37; Patrae 21.73,38.25; Actium 20.76,38.94
+R s -31 | Octavian lands in Epirus | Octavian landet in Epirus | 31 BCE | 31 v. Chr. | Brundisium 17.94,40.64; - 19.3,40; Toryne 20.4,39.28; Actium 20.76,38.94
+P r -31 | Flight to Egypt | Flucht nach Ägypten | September 31 BCE | September 31 v. Chr. | Actium 20.76,38.94; - 20.9,37; Taenarum 22.48,36.35; Paraetonium 27.24,31.36; Alexandria 29.9,31.2
+R a -30 | Octavian takes Alexandria | Octavian nimmt Alexandria | 30 BCE | 30 v. Chr. | Antioch 36.16,36.2; Ptolemais 35.08,32.92; Pelusium 32.55,31.04; Alexandria 29.9,31.2
 
 = augustus | -29-14 | 16,44,3.2 | Augustus | Augustus
-R s | Octavian returns for his triumph | Octavian kehrt zum Triumph zurück | Summer 29 BCE | Sommer 29 v. Chr. | Samos 26.95,37.69; Brundisium 17.94,40.64
-R a | Crassus reaches the lower Danube | Crassus erreicht die untere Donau | 29–28 BCE | 29–28 v. Chr. | Thessalonica 22.95,40.64; Serdica 23.32,42.7; Ratiaria 22.9,43.82
-R a | War in Cantabria and Asturia | Krieg in Kantabrien und Asturien | 26–19 BCE | 26–19 v. Chr. | Tarraco 1.25,41.12; Segisama -4.02,42.41; Bergida -6.65,42.6; Lucus -7.56,43.01
-R a | Gallus marches into Arabia | Gallus zieht nach Arabien | 25 BCE | 25 v. Chr. | Cleopatris 32.55,29.97; Leuke Kome 36.5,25.8; Najran 44.2,17.5; Mariba 45.33,15.42
-R a | Petronius takes Napata | Petronius nimmt Napata | 24–22 BCE | 24–22 v. Chr. | Syene 32.9,24.09; Primis 31.99,22.65; Napata 31.83,18.53
-R a | Drusus crosses the Alps | Drusus überquert die Alpen | 15 BCE | 15 v. Chr. | Verona 10.99,45.44; Tridentum 11.12,46.07; - 11.4,47.1; - 10.9,48.1
-R a | Tiberius advances from Gaul | Tiberius rückt aus Gallien vor | 15 BCE | 15 v. Chr. | Lugdunum 4.82,45.76; Vesontio 6.03,47.24; Dangstetten 8.35,47.6; Lake Constance 9.4,47.6
-R a | Drusus reaches the Elbe | Drusus erreicht die Elbe | 9 BCE | 9 v. Chr. | Mogontiacum 8.27,50; - 9.4,50.8; - 10.8,51.6; Elbe 11.7,52
-R a | Tiberius subdues Pannonia | Tiberius unterwirft Pannonien | 12–9 BCE | 12–9 v. Chr. | Aquileia 13.37,45.77; Emona 14.5,46.05; Siscia 16.37,45.48; Sirmium 19.61,44.98
-R a | Tiberius winters on the Lippe | Tiberius überwintert an der Lippe | 4–5 CE | 4–5 n. Chr. | Vetera 6.47,51.64; Anreppen 8.6,51.74; Elbe 10.5,53.35
-R r | Varus is ambushed | Varus gerät in den Hinterhalt | September 9 CE | September 9 n. Chr. | Weser 8.95,52.25; Kalkriese 8.13,52.41; Aliso 7.18,51.74; Vetera 6.47,51.64
+R s -29 | Octavian returns for his triumph | Octavian kehrt zum Triumph zurück | Summer 29 BCE | Sommer 29 v. Chr. | Samos 26.95,37.69; Brundisium 17.94,40.64
+R a -29--28 | Crassus reaches the lower Danube | Crassus erreicht die untere Donau | 29–28 BCE | 29–28 v. Chr. | Thessalonica 22.95,40.64; Serdica 23.32,42.7; Ratiaria 22.9,43.82
+R a -26--19 | War in Cantabria and Asturia | Krieg in Kantabrien und Asturien | 26–19 BCE | 26–19 v. Chr. | Tarraco 1.25,41.12; Segisama -4.02,42.41; Bergida -6.65,42.6; Lucus -7.56,43.01
+R a -25 | Gallus marches into Arabia | Gallus zieht nach Arabien | 25 BCE | 25 v. Chr. | Cleopatris 32.55,29.97; Leuke Kome 36.5,25.8; Najran 44.2,17.5; Mariba 45.33,15.42
+R a -24--22 | Petronius takes Napata | Petronius nimmt Napata | 24–22 BCE | 24–22 v. Chr. | Syene 32.9,24.09; Primis 31.99,22.65; Napata 31.83,18.53
+R a -15 | Drusus crosses the Alps | Drusus überquert die Alpen | 15 BCE | 15 v. Chr. | Verona 10.99,45.44; Tridentum 11.12,46.07; - 11.4,47.1; - 10.9,48.1
+R a -15 | Tiberius advances from Gaul | Tiberius rückt aus Gallien vor | 15 BCE | 15 v. Chr. | Lugdunum 4.82,45.76; Vesontio 6.03,47.24; Dangstetten 8.35,47.6; Lake Constance 9.4,47.6
+R a -9 | Drusus reaches the Elbe | Drusus erreicht die Elbe | 9 BCE | 9 v. Chr. | Mogontiacum 8.27,50; - 9.4,50.8; - 10.8,51.6; Elbe 11.7,52
+R a -12--9 | Tiberius subdues Pannonia | Tiberius unterwirft Pannonien | 12–9 BCE | 12–9 v. Chr. | Aquileia 13.37,45.77; Emona 14.5,46.05; Siscia 16.37,45.48; Sirmium 19.61,44.98
+R a 4-5 | Tiberius winters on the Lippe | Tiberius überwintert an der Lippe | 4–5 CE | 4–5 n. Chr. | Vetera 6.47,51.64; Anreppen 8.6,51.74; Elbe 10.5,53.35
+R r 9 | Varus is ambushed | Varus gerät in den Hinterhalt | September 9 CE | September 9 n. Chr. | Weser 8.95,52.25; Kalkriese 8.13,52.41; Aliso 7.18,51.74; Vetera 6.47,51.64
 
 = claudians | 14-68 | 14,44,3 | Tiberius to Nero | Tiberius bis Nero
-R a | Germanicus crosses the Rhine | Germanicus überschreitet den Rhein | 14–16 CE | 14–16 n. Chr. | Vetera 6.47,51.64; Aliso 7.18,51.74; Teutoburg Forest 8.13,52.35; Idistaviso 9.1,52.2
-R s | Invasion of Britain | Invasion Britanniens | 43 CE | 43 n. Chr. | Gesoriacum 1.61,50.73; Rutupiae 1.35,51.29
-R a | To Camulodunum | Nach Camulodunum | 43 CE | 43 n. Chr. | Rutupiae 1.35,51.29; Medway .5,51.38; Thames .1,51.5; Camulodunum .9,51.89
-R a | Vespasian in the south-west | Vespasian im Südwesten | 43–44 CE | 43–44 n. Chr. | Thames .1,51.5; Noviomagus -.78,50.84; Maiden Castle -2.47,50.69; Isca -3.53,50.72
-R a | Suetonius Paulinus crosses the Atlas | Suetonius Paulinus überquert den Atlas | 41–42 CE | 41–42 n. Chr. | Volubilis -5.55,34.07; - -4.8,32.9; Ger -4.4,31.5
-E a | Boudica's revolt | Aufstand der Boudicca | 60–61 CE | 60–61 n. Chr. | Venta .9,52.6; Camulodunum .9,51.89; Londinium -.09,51.51; Verulamium -.35,51.75; - -1.5,52.5
-R a | Corbulo in Armenia | Corbulo in Armenien | 58–59 CE | 58–59 n. Chr. | Melitene 38.36,38.38; Carana 41.27,39.9; Artaxata 44.55,39.89; Tigranocerta 41.3,38.1
+R a 14-16 | Germanicus crosses the Rhine | Germanicus überschreitet den Rhein | 14–16 CE | 14–16 n. Chr. | Vetera 6.47,51.64; Aliso 7.18,51.74; Teutoburg Forest 8.13,52.35; Idistaviso 9.1,52.2
+R s 43 | Invasion of Britain | Invasion Britanniens | 43 CE | 43 n. Chr. | Gesoriacum 1.61,50.73; Rutupiae 1.35,51.29
+R a 43 | To Camulodunum | Nach Camulodunum | 43 CE | 43 n. Chr. | Rutupiae 1.35,51.29; Medway .5,51.38; Thames .1,51.5; Camulodunum .9,51.89
+R a 43-44 | Vespasian in the south-west | Vespasian im Südwesten | 43–44 CE | 43–44 n. Chr. | Thames .1,51.5; Noviomagus -.78,50.84; Maiden Castle -2.47,50.69; Isca -3.53,50.72
+R a 41-42 | Suetonius Paulinus crosses the Atlas | Suetonius Paulinus überquert den Atlas | 41–42 CE | 41–42 n. Chr. | Volubilis -5.55,34.07; - -4.8,32.9; Ger -4.4,31.5
+E a 60-61 | Boudica's revolt | Aufstand der Boudicca | 60–61 CE | 60–61 n. Chr. | Venta .9,52.6; Camulodunum .9,51.89; Londinium -.09,51.51; Verulamium -.35,51.75; - -1.5,52.5
+R a 58-59 | Corbulo in Armenia | Corbulo in Armenien | 58–59 CE | 58–59 n. Chr. | Melitene 38.36,38.38; Carana 41.27,39.9; Artaxata 44.55,39.89; Tigranocerta 41.3,38.1
 
 = flavians | 69-96 | 16,44,3 | Flavians | Flavier
-P a | Vitellius' generals march on Italy | Die Generäle des Vitellius ziehen nach Italien | January to April 69 | Januar bis April 69 | Colonia Agrippina 6.96,50.94; Divodurum 6.18,49.12; Lugdunum 4.82,45.76; Mont Genèvre 6.72,44.93; Ticinum 9.16,45.19; Bedriacum 10.4,45.12
-R a | Flavian army takes Cremona and Rome | Das flavische Heer nimmt Cremona und Rom | Autumn 69 | Herbst 69 | Poetovio 15.87,46.42; Aquileia 13.37,45.77; Verona 10.99,45.44; Bedriacum 10.4,45.12; Cremona 10.02,45.13; Narnia 12.52,42.52; Rome 12.49,41.89
-E a | Batavian revolt | Bataveraufstand | 69–70 CE | 69–70 n. Chr. | Batavodurum 5.86,51.85; Vetera 6.47,51.64; Novaesium 6.72,51.18; Colonia Agrippina 6.96,50.94; Augusta Treverorum 6.64,49.75
-R a | Titus besieges Jerusalem | Titus belagert Jerusalem | 70 CE | 70 n. Chr. | Alexandria 29.9,31.2; Pelusium 32.55,31.04; Caesarea 34.89,32.5; Jerusalem 35.23,31.78
-R a | Agricola reaches the far north | Agricola erreicht den hohen Norden | 78–84 CE | 78–84 n. Chr. | Deva -2.89,53.19; Mona -4.3,53.25; Luguvalium -2.94,54.9; Forth -3.8,56.02; Inchtuthil -3.42,56.54; Mons Graupius -2.4,57.3
-R a | Domitian against the Chatti | Domitian gegen die Chatten | 83 CE | 83 n. Chr. | Mogontiacum 8.27,50; - 8.75,50.4
-R a | Tettius Julianus wins at Tapae | Tettius Iulianus siegt bei Tapae | 88 CE | 88 n. Chr. | Viminacium 21.22,44.74; Tibiscum 22.19,45.47; Tapae 22.73,45.51
+P a 69 | Vitellius' generals march on Italy | Die Generäle des Vitellius ziehen nach Italien | January to April 69 | Januar bis April 69 | Colonia Agrippina 6.96,50.94; Divodurum 6.18,49.12; Lugdunum 4.82,45.76; Mont Genèvre 6.72,44.93; Ticinum 9.16,45.19; Bedriacum 10.4,45.12
+R a 69 | Flavian army takes Cremona and Rome | Das flavische Heer nimmt Cremona und Rom | Autumn 69 | Herbst 69 | Poetovio 15.87,46.42; Aquileia 13.37,45.77; Verona 10.99,45.44; Bedriacum 10.4,45.12; Cremona 10.02,45.13; Narnia 12.52,42.52; Rome 12.49,41.89
+E a 69-70 | Batavian revolt | Bataveraufstand | 69–70 CE | 69–70 n. Chr. | Batavodurum 5.86,51.85; Vetera 6.47,51.64; Novaesium 6.72,51.18; Colonia Agrippina 6.96,50.94; Augusta Treverorum 6.64,49.75
+R a 70 | Titus besieges Jerusalem | Titus belagert Jerusalem | 70 CE | 70 n. Chr. | Alexandria 29.9,31.2; Pelusium 32.55,31.04; Caesarea 34.89,32.5; Jerusalem 35.23,31.78
+R a 78-84 | Agricola reaches the far north | Agricola erreicht den hohen Norden | 78–84 CE | 78–84 n. Chr. | Deva -2.89,53.19; Mona -4.3,53.25; Luguvalium -2.94,54.9; Forth -3.8,56.02; Inchtuthil -3.42,56.54; Mons Graupius -2.4,57.3
+R a 83 | Domitian against the Chatti | Domitian gegen die Chatten | 83 CE | 83 n. Chr. | Mogontiacum 8.27,50; - 8.75,50.4
+R a 88 | Tettius Julianus wins at Tapae | Tettius Iulianus siegt bei Tapae | 88 CE | 88 n. Chr. | Viminacium 21.22,44.74; Tibiscum 22.19,45.47; Tapae 22.73,45.51
 
 = trajan | 97-117 | 32,40,3.6 | Trajan | Trajan
-R a | First Dacian War | Erster Dakerkrieg | 101–102 CE | 101–102 n. Chr. | Viminacium 21.22,44.74; Lederata 21.38,44.83; Tibiscum 22.19,45.47; Tapae 22.73,45.51; Sarmizegetusa Regia 23.31,45.62
-R a | Second Dacian War | Zweiter Dakerkrieg | 105–106 CE | 105–106 n. Chr. | Drobeta 22.67,44.62; - 23.9,44.7; - 24.3,45.6; Sarmizegetusa Regia 23.31,45.62; Porolissum 23.16,47.18
-R a | Palma annexes the Nabataean kingdom | Palma nimmt das Nabatäerreich ein | 106 CE | 106 n. Chr. | Damascus 36.31,33.51; Bostra 36.48,32.52; Petra 35.44,30.33; Aila 35,29.53
-R a | Trajan takes Armenia | Trajan nimmt Armenien | 114 CE | 114 n. Chr. | Antioch 36.16,36.2; Melitene 38.36,38.38; Satala 39.6,40.03; Elegeia 41.1,39.9; Nisibis 41.22,37.07; Edessa 38.79,37.16
-R a | Down to the Persian Gulf | Bis zum Persischen Golf | 115–116 CE | 115–116 n. Chr. | Edessa 38.79,37.16; Nisibis 41.22,37.07; - 42.7,36.6; Ctesiphon 44.58,33.09; Babylon 44.42,32.54; Charax 47.6,30.9
-R r | Return and failure at Hatra | Rückkehr und Scheitern vor Hatra | 117 CE | 117 n. Chr. | Babylon 44.42,32.54; Ctesiphon 44.58,33.09; Hatra 42.72,35.59; Antioch 36.16,36.2; Selinus 32.28,36.25
+R a 101-102 | First Dacian War | Erster Dakerkrieg | 101–102 CE | 101–102 n. Chr. | Viminacium 21.22,44.74; Lederata 21.38,44.83; Tibiscum 22.19,45.47; Tapae 22.73,45.51; Sarmizegetusa Regia 23.31,45.62
+R a 105-106 | Second Dacian War | Zweiter Dakerkrieg | 105–106 CE | 105–106 n. Chr. | Drobeta 22.67,44.62; - 23.9,44.7; - 24.3,45.6; Sarmizegetusa Regia 23.31,45.62; Porolissum 23.16,47.18
+R a 106 | Palma annexes the Nabataean kingdom | Palma nimmt das Nabatäerreich ein | 106 CE | 106 n. Chr. | Damascus 36.31,33.51; Bostra 36.48,32.52; Petra 35.44,30.33; Aila 35,29.53
+R a 114 | Trajan takes Armenia | Trajan nimmt Armenien | 114 CE | 114 n. Chr. | Antioch 36.16,36.2; Melitene 38.36,38.38; Satala 39.6,40.03; Elegeia 41.1,39.9; Nisibis 41.22,37.07; Edessa 38.79,37.16
+R a 115-116 | Down to the Persian Gulf | Bis zum Persischen Golf | 115–116 CE | 115–116 n. Chr. | Edessa 38.79,37.16; Nisibis 41.22,37.07; - 42.7,36.6; Ctesiphon 44.58,33.09; Babylon 44.42,32.54; Charax 47.6,30.9
+R r 117 | Return and failure at Hatra | Rückkehr und Scheitern vor Hatra | 117 CE | 117 n. Chr. | Babylon 44.42,32.54; Ctesiphon 44.58,33.09; Hatra 42.72,35.59; Antioch 36.16,36.2; Selinus 32.28,36.25
 
 = antonines | 118-192 | 18,44,3 | Hadrian to Commodus | Hadrian bis Commodus
-R a | Lollius Urbicus moves the frontier north | Lollius Urbicus verlegt die Grenze nach Norden | 139–142 CE | 139–142 n. Chr. | Corstopitum -2.03,54.98; Trimontium -2.69,55.6; Antonine Wall -4,55.98
-R a | War against Bar Kokhba | Krieg gegen Bar Kochba | 132–135 CE | 132–135 n. Chr. | Caesarea 34.89,32.5; Jerusalem 35.23,31.78; Betar 35.14,31.73
-R a | Avidius Cassius takes Ctesiphon | Avidius Cassius nimmt Ktesiphon | 165 CE | 165 n. Chr. | Zeugma 37.87,37.06; Nicephorium 39.01,35.95; Dura-Europos 40.73,34.75; Ctesiphon 44.58,33.09
-E a | Marcomanni and Quadi reach Aquileia | Markomannen und Quaden erreichen Aquileia | c. 170 CE | um 170 n. Chr. | - 17,48.7; Carnuntum 16.86,48.11; Poetovio 15.87,46.42; Emona 14.5,46.05; Aquileia 13.37,45.77; Opitergium 12.49,45.78
-R a | Marcus Aurelius crosses the Danube | Mark Aurel überschreitet die Donau | 172–175 CE | 172–175 n. Chr. | Carnuntum 16.86,48.11; Mušov 16.6,48.9; Laugaricio 18.04,48.89
+R a 139-142 | Lollius Urbicus moves the frontier north | Lollius Urbicus verlegt die Grenze nach Norden | 139–142 CE | 139–142 n. Chr. | Corstopitum -2.03,54.98; Trimontium -2.69,55.6; Antonine Wall -4,55.98
+R a 132-135 | War against Bar Kokhba | Krieg gegen Bar Kochba | 132–135 CE | 132–135 n. Chr. | Caesarea 34.89,32.5; Jerusalem 35.23,31.78; Betar 35.14,31.73
+R a 165 | Avidius Cassius takes Ctesiphon | Avidius Cassius nimmt Ktesiphon | 165 CE | 165 n. Chr. | Zeugma 37.87,37.06; Nicephorium 39.01,35.95; Dura-Europos 40.73,34.75; Ctesiphon 44.58,33.09
+E a 170 | Marcomanni and Quadi reach Aquileia | Markomannen und Quaden erreichen Aquileia | c. 170 CE | um 170 n. Chr. | - 17,48.7; Carnuntum 16.86,48.11; Poetovio 15.87,46.42; Emona 14.5,46.05; Aquileia 13.37,45.77; Opitergium 12.49,45.78
+R a 172-175 | Marcus Aurelius crosses the Danube | Mark Aurel überschreitet die Donau | 172–175 CE | 172–175 n. Chr. | Carnuntum 16.86,48.11; Mušov 16.6,48.9; Laugaricio 18.04,48.89
 
 = severans | 193-235 | 22,42,3 | Severans | Severer
-R a | Severus marches on Rome | Severus zieht nach Rom | 193 CE | 193 n. Chr. | Carnuntum 16.86,48.11; Emona 14.5,46.05; Aquileia 13.37,45.77; Ravenna 12.2,44.42; Rome 12.49,41.89
-R a | War against Pescennius Niger | Krieg gegen Pescennius Niger | 193–194 CE | 193–194 n. Chr. | Perinthus 27.95,40.97; Cyzicus 27.87,40.39; Nicaea 29.72,40.43; Caesarea 35.48,38.72; Cilician Gates 34.8,37.28; Issus 36.17,36.84; Antioch 36.16,36.2
-R a | War against Clodius Albinus | Krieg gegen Clodius Albinus | 196–197 CE | 196–197 n. Chr. | Poetovio 15.87,46.42; Augusta Vindelicum 10.9,48.37; - 7.6,47.55; Tinurtium 4.9,46.56; Lugdunum 4.82,45.76
-P a | Albinus crosses from Britain | Albinus setzt aus Britannien über | 196 CE | 196 n. Chr. | Londinium -.09,51.51; Gesoriacum 1.61,50.73; Lugdunum 4.82,45.76
-R a | Severus sacks Ctesiphon | Severus plündert Ktesiphon | 197–198 CE | 197–198 n. Chr. | Antioch 36.16,36.2; Nisibis 41.22,37.07; - 40.5,35.1; Ctesiphon 44.58,33.09; Hatra 42.72,35.59
-R a | Severus in Caledonia | Severus in Kaledonien | 208–210 CE | 208–210 n. Chr. | Eburacum -1.08,53.96; Corstopitum -2.03,54.98; Trimontium -2.69,55.6; Cramond -3.3,55.98; Carpow -3.28,56.35
+R a 193 | Severus marches on Rome | Severus zieht nach Rom | 193 CE | 193 n. Chr. | Carnuntum 16.86,48.11; Emona 14.5,46.05; Aquileia 13.37,45.77; Ravenna 12.2,44.42; Rome 12.49,41.89
+R a 193-194 | War against Pescennius Niger | Krieg gegen Pescennius Niger | 193–194 CE | 193–194 n. Chr. | Perinthus 27.95,40.97; Cyzicus 27.87,40.39; Nicaea 29.72,40.43; Caesarea 35.48,38.72; Cilician Gates 34.8,37.28; Issus 36.17,36.84; Antioch 36.16,36.2
+R a 196-197 | War against Clodius Albinus | Krieg gegen Clodius Albinus | 196–197 CE | 196–197 n. Chr. | Poetovio 15.87,46.42; Augusta Vindelicum 10.9,48.37; - 7.6,47.55; Tinurtium 4.9,46.56; Lugdunum 4.82,45.76
+P a 196 | Albinus crosses from Britain | Albinus setzt aus Britannien über | 196 CE | 196 n. Chr. | Londinium -.09,51.51; Gesoriacum 1.61,50.73; Lugdunum 4.82,45.76
+R a 197-198 | Severus sacks Ctesiphon | Severus plündert Ktesiphon | 197–198 CE | 197–198 n. Chr. | Antioch 36.16,36.2; Nisibis 41.22,37.07; - 40.5,35.1; Ctesiphon 44.58,33.09; Hatra 42.72,35.59
+R a 208-210 | Severus in Caledonia | Severus in Kaledonien | 208–210 CE | 208–210 n. Chr. | Eburacum -1.08,53.96; Corstopitum -2.03,54.98; Trimontium -2.69,55.6; Cramond -3.3,55.98; Carpow -3.28,56.35
 
 = crisis | 236-284 | 22,42,2.8 | Crisis of the third century | Krise des 3. Jahrhunderts
-E a | Goths cross the Danube | Goten überqueren die Donau | 250–251 CE | 250–251 n. Chr. | - 25,44.6; Novae 25.39,43.61; Nicopolis 25.61,43.22; Philippopolis 24.75,42.15; Abritus 26.5,43.52
-E a | Shapur I captures Valerian | Schapur I. nimmt Valerian gefangen | 260 CE | 260 n. Chr. | Ctesiphon 44.58,33.09; Nisibis 41.22,37.07; Edessa 38.79,37.16; Samosata 38.48,37.55; Tarsus 34.9,36.92; Caesarea 35.48,38.72
-E s | Heruli raid the Aegean | Heruler überfallen die Ägäis | 267–268 CE | 267–268 n. Chr. | Byzantium 28.98,41; - 27.6,40.7; - 25.8,40; Lemnos 25.2,39.9; - 24.6,38.2; Athens 23.7,37.9
-P a | Zenobia's army takes Egypt | Zenobias Heer nimmt Ägypten | 270 CE | 270 n. Chr. | Palmyra 38.27,34.55; Damascus 36.31,33.51; Bostra 36.48,32.52; Pelusium 32.55,31.04; Alexandria 29.9,31.2
-R a | Aurelian defeats Zenobia | Aurelian besiegt Zenobia | 272 CE | 272 n. Chr. | Byzantium 28.98,41; Ancyra 32.86,39.94; Tyana 34.61,37.85; Antioch 36.16,36.2; Emesa 36.72,34.73; Palmyra 38.27,34.55
-R a | Aurelian ends the Gallic Empire | Aurelian beendet das Gallische Sonderreich | 274 CE | 274 n. Chr. | Rome 12.49,41.89; Mediolanum 9.19,45.46; Lugdunum 4.82,45.76; Durocatalaunum 4.36,48.96
+E a 250-251 | Goths cross the Danube | Goten überqueren die Donau | 250–251 CE | 250–251 n. Chr. | - 25,44.6; Novae 25.39,43.61; Nicopolis 25.61,43.22; Philippopolis 24.75,42.15; Abritus 26.5,43.52
+E a 260 | Shapur I captures Valerian | Schapur I. nimmt Valerian gefangen | 260 CE | 260 n. Chr. | Ctesiphon 44.58,33.09; Nisibis 41.22,37.07; Edessa 38.79,37.16; Samosata 38.48,37.55; Tarsus 34.9,36.92; Caesarea 35.48,38.72
+E s 267-268 | Heruli raid the Aegean | Heruler überfallen die Ägäis | 267–268 CE | 267–268 n. Chr. | Byzantium 28.98,41; - 27.6,40.7; - 25.8,40; Lemnos 25.2,39.9; - 24.6,38.2; Athens 23.7,37.9
+P a 270 | Zenobia's army takes Egypt | Zenobias Heer nimmt Ägypten | 270 CE | 270 n. Chr. | Palmyra 38.27,34.55; Damascus 36.31,33.51; Bostra 36.48,32.52; Pelusium 32.55,31.04; Alexandria 29.9,31.2
+R a 272 | Aurelian defeats Zenobia | Aurelian besiegt Zenobia | 272 CE | 272 n. Chr. | Byzantium 28.98,41; Ancyra 32.86,39.94; Tyana 34.61,37.85; Antioch 36.16,36.2; Emesa 36.72,34.73; Palmyra 38.27,34.55
+R a 274 | Aurelian ends the Gallic Empire | Aurelian beendet das Gallische Sonderreich | 274 CE | 274 n. Chr. | Rome 12.49,41.89; Mediolanum 9.19,45.46; Lugdunum 4.82,45.76; Durocatalaunum 4.36,48.96
 
 = tetrarchy | 285-337 | 22,41,2.8 | Diocletian and Constantine | Diokletian und Konstantin
-R s | Constantius sails to Britain | Constantius segelt nach Britannien | 296 CE | 296 n. Chr. | Gesoriacum 1.61,50.73; - 1.55,51.35; - .8,51.49; Londinium -.09,51.51
-R s | Asclepiodotus evades the fleet of Allectus | Asclepiodotus umgeht die Flotte des Allectus | 296 CE | 296 n. Chr. | Mouth of the Seine .1,49.45; - -.9,50.4; South coast -1.1,50.8
-R a | Asclepiodotus defeats Allectus | Asclepiodotus besiegt Allectus | 296 CE | 296 n. Chr. | South coast -1.1,50.8; Londinium -.09,51.51
-R a | Galerius defeats Narseh of Persia | Galerius besiegt Narseh von Persien | 298 CE | 298 n. Chr. | Satala 39.6,40.03; Armenia 42,39.9; - 42.3,38.5; Nisibis 41.22,37.07
-R a | Constantine marches on Rome | Konstantins Marsch auf Rom | 312 CE | 312 n. Chr. | Augusta Treverorum 6.64,49.75; Vesontio 6.03,47.24; - 6.6,45.4; Segusio 7.05,45.14; Augusta Taurinorum 7.68,45.07; Mediolanum 9.19,45.46; Verona 10.99,45.44; Ariminum 12.57,44.06; Rome 12.49,41.89
-R a | Constantine defeats Licinius | Konstantin besiegt Licinius | 324 CE | 324 n. Chr. | Thessalonica 22.95,40.64; Philippi 24.28,41.01; Hadrianopolis 26.56,41.68; Byzantium 28.98,41; Chrysopolis 29.02,41.03
-R s | Crispus wins at the Hellespont | Crispus siegt am Hellespont | 324 CE | 324 n. Chr. | Piraeus 23.64,37.94; Thessalonica 22.95,40.64; Callipolis 26.67,40.4
+R s 296 | Constantius sails to Britain | Constantius segelt nach Britannien | 296 CE | 296 n. Chr. | Gesoriacum 1.61,50.73; - 1.55,51.35; - .8,51.49; Londinium -.09,51.51
+R s 296 | Asclepiodotus evades the fleet of Allectus | Asclepiodotus umgeht die Flotte des Allectus | 296 CE | 296 n. Chr. | Mouth of the Seine .1,49.45; - -.9,50.4; South coast -1.1,50.8
+R a 296 | Asclepiodotus defeats Allectus | Asclepiodotus besiegt Allectus | 296 CE | 296 n. Chr. | South coast -1.1,50.8; Londinium -.09,51.51
+R a 298 | Galerius defeats Narseh of Persia | Galerius besiegt Narseh von Persien | 298 CE | 298 n. Chr. | Satala 39.6,40.03; Armenia 42,39.9; - 42.3,38.5; Nisibis 41.22,37.07
+R a 312 | Constantine marches on Rome | Konstantins Marsch auf Rom | 312 CE | 312 n. Chr. | Augusta Treverorum 6.64,49.75; Vesontio 6.03,47.24; - 6.6,45.4; Segusio 7.05,45.14; Augusta Taurinorum 7.68,45.07; Mediolanum 9.19,45.46; Verona 10.99,45.44; Ariminum 12.57,44.06; Rome 12.49,41.89
+R a 324 | Constantine defeats Licinius | Konstantin besiegt Licinius | 324 CE | 324 n. Chr. | Thessalonica 22.95,40.64; Philippi 24.28,41.01; Hadrianopolis 26.56,41.68; Byzantium 28.98,41; Chrysopolis 29.02,41.03
+R s 324 | Crispus wins at the Hellespont | Crispus siegt am Hellespont | 324 CE | 324 n. Chr. | Piraeus 23.64,37.94; Thessalonica 22.95,40.64; Callipolis 26.67,40.4

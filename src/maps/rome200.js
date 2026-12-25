@@ -4,7 +4,7 @@ export default {
   area:{id:'R',name:['Roman world','Römische Welt'],view:[15,41,4]},
   // The ground plans of src/plans.js lie all over the Roman, Greek and Byzantine world and in Europe up to Helsinki.
   closeUps:[[-10,22.5,45,61,16000]],
-  span:[-91,374],box:[-9.5,22.9,43.1,55.1],routes:'rome',
+  lead:1,span:[-91,374],box:[-9.5,22.9,43.1,55.1],routes:'rome',
   related:['greece','migrations','byzantium','caliphates','africa','britain'],
   load:()=>import('../romanMap.js').then(m=>m.romanMap)
 }

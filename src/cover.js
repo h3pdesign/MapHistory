@@ -4,8 +4,8 @@ import {course} from './vectorMap.js'
 // In the view of all maps several maps describe the same land, each with the borders of its own year. So that borders and
 // names do not double, one map draws each place:
 // 1. The countries that a map is about lead over all others. A layer gives their outline with cover(years,size), as {rings,has}.
-//    With plain:true it holds their neighbours too. Of two that lead, the one with lead in src/maps comes first, then the
-//    smaller map, and a map of a short time such as a war comes before the history of a country.
+//    With plain:true it holds their neighbours too. Of two that lead, one whose time is over comes last. Else the one with lead in src/maps
+//    comes first, then the smaller map, and a map of a short time such as a war comes before the history of a country.
 // 2. The rest belongs to one map of the whole continent, with fill:1 in src/maps, or without one to the largest map that
 //    draws neighbours, layer.neighbours. Maps with fill:3 come last, because they show Europe only at their rim.
 const extent=([w,s,e,n])=>(e-w)*(n-s)
@@ -51,7 +51,7 @@ function region({id,box,land,fill}){
 // (areas where it leaves out neighbours), own, and has and hides, which test a name in the same way.
 export function share(list,last,scale){
   const all=list.map(([layer,{years,theme}])=>({layer,theme,cover:layer.cover?.(years,scale)}))
-  const leads=all.filter(l=>l.cover?.rings.length).sort((a,b)=>(a.theme.lead||2)-(b.theme.lead||2)||late(a.theme,last)-late(b.theme,last)||size(a.theme)*short(a.theme)-size(b.theme)*short(b.theme))
+  const leads=all.filter(l=>l.cover?.rings.length).sort((a,b)=>late(a.theme,last)-late(b.theme,last)||(a.theme.lead||2)-(b.theme.lead||2)||size(a.theme)*short(a.theme)-size(b.theme)*short(b.theme))
   const fills=all.filter(l=>l.theme.fill===1||l.layer.neighbours).sort((a,b)=>(a.theme.fill||2)-(b.theme.fill||2)||late(a.theme,last)-late(b.theme,last)||size(b.theme)-size(a.theme))
   for(const [layer,view] of list){
     const rank=leads.findIndex(l=>l.layer===layer),place=fills.findIndex(l=>l.layer===layer),own=leads[rank]?.cover

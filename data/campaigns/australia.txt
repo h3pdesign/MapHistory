@@ -1,0 +1,88 @@
+# History of Australia: voyages, explorers, stock routes, gold roads, wars and migrations. Format in scripts/campaigns.py.
+# Voyages of the World Wars and the First Fleet are shared from their own files. Cook, Tasman, Flinders with Bungaree and Burke are expeditions.
+# Routes join known stops. Their course in between, above all in the inland and at sea, is approximate.
+title | Voyages and routes | Reisen und Wege
+side P | #8a4b1c | First Peoples | Erste Völker
+side M | #5b7a1e | Makasar | Makassaren
+side D | #c26a12 | Dutch | Niederländer
+side E | #a3302a | British explorers | Britische Entdecker
+side C | #5a5148 | Convicts | Sträflinge
+side S | #7a5a1e | Settlers and drovers | Siedler und Viehtreiber
+side G | #a87a08 | Gold seekers | Goldsucher
+side I | #6b3f8f | Pacific Islanders | Pazifikinsulaner
+side T | #2b5d8c | Telegraph, railways and airlines | Telegraf, Bahnen und Fluglinien
+side N | #2f7a5b | Immigrants | Einwanderer
+side A | #1f4e8c | Australian forces | Australische Streitkräfte
+side J | #b03a2e | Japanese | Japaner
+
+= sahul | -63000--60000 | 127,-10,4 | First crossing to Australia, probable routes | Erste Überfahrt nach Australien, wahrscheinliche Wege
+P s | Southern route by Timor | Südroute über Timor | at least 65,000 years ago | vor mindestens 65.000 Jahren | Flores 122.9,-8.3; Timor 126.2,-9.0; ancient coast north of the Kimberley 127.4,-12.2; Madjedbebe 132.8,-12.2
+P s | Northern route by New Guinea | Nordroute über Neuguinea | at least 65,000 years ago | vor mindestens 65.000 Jahren | Sulawesi 122.8,-4.2; Buru 126.7,-3.1; Seram 129.5,-2.8; New Guinea 132.3,-3.4
+= duyfken | 1605-1606 | 137,-8,5 | 1605–06 Voyage of the Duyfken | 1605–06 Reise der Duyfken
+D s 1605-1606 | Willem Janszoon in the Duyfken | Willem Janszoon mit der Duyfken | November 1605 – June 1606 | November 1605 – Juni 1606 | Banda 129.9,-4.55; Kai Islands 132.5,-5.6; Aru Islands 134.0,-6.6; coast of New Guinea 138.0,-8.4; Pennefather River 141.65,-12.2; Cape Keerweer 141.35,-13.95; Banda 129.9,-4.55
+= trepang | 1700-1907 | 128,-9,4.6 | 1700–1907 Makasar trade | 1700–1907 Handel der Makassaren
+M s | Makasar fleets to Arnhem Land | Flotten aus Makassar nach Arnhemland | every December, from about 1700 | jeden Dezember, ab etwa 1700 | Makassar 119.38,-5.13; Timor 126.8,-8.2; Cobourg Peninsula 132.2,-11.1; Croker Island 132.7,-11.0; Elcho Island 135.6,-11.8; Yirrkala 136.95,-12.2; Groote Eylandt 136.4,-13.7
+M s | Fleets to the Kimberley | Flotten an die Kimberley-Küste | 18th and 19th century | 18. und 19. Jahrhundert | Makassar 119.38,-5.13; Rote 123.0,-11.0; Kimberley coast 125.6,-14.2
++ empire/firstfleet
+= convicts | 1790-1868 | 80,-15,1.2 | 1790–1868 Transportation of convicts | 1790–1868 Deportation der Sträflinge
+C s 1790-1840 | Convict ships to Sydney | Sträflingsschiffe nach Sydney | 1790–1840 | 1790–1840 | Portsmouth -1.1,50.7; Tenerife -16.3,28.4; Rio de Janeiro -43.1,-23.0; Cape Town 18.4,-33.95; southern Indian Ocean 80,-41; Sydney 151.3,-33.83
+C s 1812-1853 | Convict ships to Hobart | Sträflingsschiffe nach Hobart | 1812–1853 | 1812–1853 | London 0.9,51.45; off Madeira -18,32; South Atlantic -22,-32; southern Indian Ocean 80,-42; Hobart 147.4,-43.1
+C s 1850-1868 | Convict ships to Fremantle | Sträflingsschiffe nach Fremantle | 1850–1868 | 1850–1868 | Portland -2.4,50.5; off Madeira -18,32; South Atlantic -22,-32; southern Indian Ocean 75,-39; Fremantle 115.7,-32.05
+= inland | 1813-1836 | 146.5,-34.5,8 | 1813–36 Into the south-east | 1813–36 In den Südosten
+E j 1813 | Over the Blue Mountains | Über die Blue Mountains | May 1813 | Mai 1813 | Emu Plains 150.67,-33.75; Mount York 150.22,-33.55; Mount Blaxland 150.0,-33.55
+E j 1813-1815 | Evans and the road to Bathurst | Evans und die Straße nach Bathurst | November 1813 – May 1815 | November 1813 – Mai 1815 | Parramatta 151.0,-33.815; Emu Plains 150.67,-33.75; Mount York 150.22,-33.55; Bathurst 149.58,-33.42
+E j 1824 | Hume and Hovell to Port Phillip | Hume und Hovell nach Port Phillip | October–December 1824 | Oktober–Dezember 1824 | Appin 150.79,-34.2; Lake George 149.4,-35.1; Tumut 148.22,-35.3; Albury 146.92,-36.08; Kilmore 144.95,-37.3; Corio Bay 144.4,-38.05
+E j 1829-1830 | Charles Sturt down the Murray | Charles Sturt den Murray hinab | November 1829 – February 1830 | November 1829 – Februar 1830 | Sydney 151.2,-33.87; Yass 148.91,-34.84; Gundagai 148.1,-35.07; Narrandera 146.55,-34.75; Murray junction 143.23,-34.73; Darling junction 141.91,-34.11; Overland Corner 140.33,-34.15; Lake Alexandrina 139.1,-35.4
+E j 1836 | Thomas Mitchell to Portland | Thomas Mitchell nach Portland | March–August 1836 | März–August 1836 | Orange 149.1,-33.28; Lachlan River 146.0,-33.4; Darling junction 141.91,-34.11; Swan Hill 143.55,-35.34; Pyramid Hill 144.12,-36.05; Grampians 142.4,-37.2; Portland 141.6,-38.34
+= blackline | 1830-1830 | 147.5,-42.3,30 | 1830 The Black Line | 1830 Die Black Line
+E a 1830 | Northern part of the line | Nördlicher Teil der Kette | October 1830 | Oktober 1830 | Launceston 147.14,-41.44; Campbell Town 147.49,-41.93; Oatlands 147.37,-42.3; Sorell 147.56,-42.78; East Bay Neck 147.86,-42.88
+E a 1830 | Eastern part of the line | Östlicher Teil der Kette | October 1830 | Oktober 1830 | St Patricks Head 148.2,-41.58; Waterloo Point 148.07,-42.12; Prosser River 147.87,-42.55; East Bay Neck 147.86,-42.88
+E a 1830 | Western part of the line | Westlicher Teil der Kette | October 1830 | Oktober 1830 | Lake Echo 146.62,-42.17; Bothwell 147.0,-42.38; Richmond 147.44,-42.73; Sorell 147.56,-42.78
+= crossings | 1840-1862 | 134,-25,4.8 | 1840–62 Across the continent | 1840–62 Quer durch den Kontinent
+E j 1840-1841 | Edward Eyre and Wylie to Albany | Edward Eyre und Wylie nach Albany | June 1840 – July 1841 | Juni 1840 – Juli 1841 | Adelaide 138.6,-34.93; Port Augusta 137.77,-32.49; Streaky Bay 134.21,-32.8; Head of the Bight 131.1,-31.5; Eucla 128.88,-31.68; Caiguna 125.5,-32.3; Rossiter Bay 122.15,-33.97; Albany 117.88,-35.02
+E j 1844-1845 | Ludwig Leichhardt to Port Essington | Ludwig Leichhardt nach Port Essington | October 1844 – December 1845 | Oktober 1844 – Dezember 1845 | Jimbour 151.22,-26.96; Taroom 149.8,-25.64; Peak Downs 148.0,-22.7; Burdekin River 146.0,-19.5; Mitchell River 142.7,-16.4; Leichhardt River 139.8,-18.2; Roper River 134.5,-14.8; Port Essington 132.15,-11.35
+E j 1844-1846 | Charles Sturt into the stony desert | Charles Sturt in die Steinwüste | August 1844 – January 1846 | August 1844 – Januar 1846 | Adelaide 138.6,-34.93; Menindee 142.42,-32.39; Milparinka 141.88,-29.74; Fort Grey 141.2,-29.1; edge of the Simpson Desert 138.7,-24.8
+E j 1861-1862 | John McDouall Stuart to the north coast | John McDouall Stuart an die Nordküste | October 1861 – July 1862 | Oktober 1861 – Juli 1862 | Adelaide 138.6,-34.93; Port Augusta 137.77,-32.49; Chambers Creek 137.0,-29.7; Finke River 133.2,-25.0; Central Mount Stuart 133.45,-21.9; Tennant Creek 134.19,-19.65; Newcastle Waters 133.41,-17.38; Roper River 133.4,-14.9; Chambers Bay 131.7,-12.2
+= gold | 1851-1893 | 134,-28,4.6 | 1851–93 Gold rushes | 1851–93 Goldräusche
+G j 1851-1861 | From Melbourne to Ballarat and Bendigo | Von Melbourne nach Ballarat und Bendigo | from August 1851 | ab August 1851 | Melbourne 144.96,-37.81; Bacchus Marsh 144.44,-37.68; Ballarat 143.86,-37.56; Clunes 143.79,-37.3; Castlemaine 144.22,-37.07; Bendigo 144.28,-36.76
+G j 1851-1861 | From Sydney to Ophir | Von Sydney nach Ophir | from May 1851 | ab Mai 1851 | Sydney 151.2,-33.87; Bathurst 149.58,-33.42; Ophir 149.24,-33.17; Hill End 149.42,-33.03
+G j 1857-1863 | Chinese miners from Robe | Chinesische Goldsucher aus Robe | from 1857 | ab 1857 | Robe 139.76,-37.16; Penola 140.84,-37.38; Coleraine 141.69,-37.6; Ararat 142.93,-37.28; Ballarat 143.86,-37.56
+G j 1873-1880 | From Cooktown to the Palmer River | Von Cooktown zum Palmer River | from 1873 | ab 1873 | Cooktown 145.25,-15.47; Laura 144.45,-15.56; Maytown 144.29,-16.05
+G j 1892-1893 | From Perth to Coolgardie and Kalgoorlie | Von Perth nach Coolgardie und Kalgoorlie | from September 1892 | ab September 1892 | Perth 115.86,-31.95; Northam 116.67,-31.65; Southern Cross 119.33,-31.23; Coolgardie 121.17,-30.95; Kalgoorlie 121.47,-30.75
+= islanders | 1863-1904 | 158,-17,4.6 | 1863–1904 Pacific Islanders for Queensland | 1863–1904 Pazifikinsulaner für Queensland
+I s 1863-1904 | From the New Hebrides to Brisbane | Von den Neuen Hebriden nach Brisbane | 1863–1904 | 1863–1904 | Tanna 169.2,-19.6; Efate 168.2,-17.8; Erromango 168.9,-18.6; Brisbane 153.4,-27.2
+I s 1871-1904 | From the Solomon Islands to Mackay | Von den Salomonen nach Mackay | 1871–1904 | 1871–1904 | Malaita 161.2,-9.2; Guadalcanal 159.6,-9.1; Mackay 149.3,-21.1
+= telegraph | 1870-1877 | 132,-25,4.8 | 1870–77 Telegraph lines | 1870–77 Telegrafenlinien
+T j 1870-1872 | Overland Telegraph | Überlandtelegraf | September 1870 – August 1872 | September 1870 – August 1872 | Adelaide 138.6,-34.93; Port Augusta 137.77,-32.49; Strangways Springs 136.55,-29.15; Charlotte Waters 134.9,-25.92; Alice Springs 133.89,-23.67; Barrow Creek 133.88,-21.53; Tennant Creek 134.19,-19.56; Daly Waters 133.37,-16.25; Katherine 132.27,-14.47; Darwin 130.84,-12.46
+T s 1871-1872 | Sea cable to Java | Seekabel nach Java | November 1871 | November 1871 | Darwin 130.8,-12.42; Timor Sea 124,-11.2; Banyuwangi 114.5,-8.4
+T j 1875-1877 | Line to Western Australia | Linie nach Westaustralien | 1875–1877 | 1875–1877 | Port Augusta 137.77,-32.49; Fowlers Bay 132.44,-31.99; Eucla 128.88,-31.68; Israelite Bay 123.87,-33.61; Esperance 121.89,-33.86; Albany 117.88,-35.02
+= droving | 1883-1931 | 134,-22,5 | 1883–1931 Great stock routes | 1883–1931 Große Viehtriebe
+S j 1883-1885 | The Duracks drive cattle to the Kimberley | Die Duracks treiben Rinder in die Kimberley | June 1883 – September 1885 | Juni 1883 – September 1885 | Thylungra 143.46,-26.1; Boulia 139.9,-22.91; Burketown 139.55,-17.74; Roper River 134.7,-14.75; Victoria River 131.0,-15.6; Argyle Downs 128.75,-16.3
+S j 1910-1931 | Canning Stock Route | Canning Stock Route | from 1910 | ab 1910 | Halls Creek 127.67,-18.23; Billiluna 127.66,-19.55; Well 35 125.0,-22.2; Durba Springs 122.5,-23.75; Wiluna 120.23,-26.59
+= railways | 1878-1929 | 131,-28,5 | 1878–1929 Railways through the desert | 1878–1929 Bahnen durch die Wüste
+T j 1912-1917 | Trans-Australian Railway | Transaustralische Eisenbahn | September 1912 – October 1917 | September 1912 – Oktober 1917 | Port Augusta 137.77,-32.49; Tarcoola 134.57,-30.71; Ooldea 131.84,-30.46; Forrest 128.1,-30.85; Rawlinna 125.33,-31.0; Kalgoorlie 121.47,-30.75
+T j 1878-1929 | The Ghan to Alice Springs | Der Ghan nach Alice Springs | 1878–1929 | 1878–1929 | Port Augusta 137.77,-32.49; Quorn 138.04,-32.35; Marree 138.06,-29.65; Oodnadatta 135.45,-27.55; Finke 134.58,-25.58; Alice Springs 133.88,-23.7
+= anzac | 1914-1915 | 75,0,1.7 | 1914–15 The Anzacs go to war | 1914–15 Die Anzacs ziehen in den Krieg
+A s 1914 | Convoy from Albany to Egypt | Geleitzug von Albany nach Ägypten | 1 November – 3 December 1914 | 1. November – 3. Dezember 1914 | Albany 117.95,-35.1; off the Cocos Islands 97.5,-11.0; Colombo 79.75,6.9; Aden 45.0,12.5; Suez 32.55,29.8; Alexandria 29.85,31.25
+A s 1915 | To Gallipoli | Nach Gallipoli | April 1915 | April 1915 | Alexandria 29.85,31.25; Lemnos 25.25,39.8; Anzac Cove 26.25,40.23
++ ww1/pacific1914:2 | E=A | 1914-1914 | 150,-15,4 | 1914 To German New Guinea | 1914 Nach Deutsch-Neuguinea
+= airlines | 1919-1947 | 110,5,1.4 | 1919–47 By air to Australia | 1919–47 Im Flugzeug nach Australien
+T l 1919 | Ross and Keith Smith from London to Darwin | Ross und Keith Smith von London nach Darwin | 12 November – 10 December 1919 | 12. November – 10. Dezember 1919 | London -0.4,51.47; Rome 12.5,41.9; Cairo 31.3,30.1; Baghdad 44.4,33.3; Karachi 67.0,24.9; Calcutta 88.4,22.6; Singapore 103.8,1.35; Surabaya 112.7,-7.2; Darwin 130.86,-12.41
+T l 1928 | Southern Cross across the Pacific | Southern Cross über den Pazifik | 31 May – 9 June 1928 | 31. Mai – 9. Juni 1928 | Oakland 237.8,37.8; Hawaii 202.0,21.4; Suva 178.4,-18.1; Brisbane 153.01,-27.44
+T l 1922 | First Qantas mail route | Erste Postlinie der Qantas | from November 1922 | ab November 1922 | Charleville 146.25,-26.4; Blackall 145.47,-24.42; Longreach 144.25,-23.44; Winton 143.04,-22.39; Cloncurry 140.51,-20.7
++ ww2/pacific1941:12,15 | J=J | 1942-1942 | 150,-8,6 | 1942 Coral Sea and Kokoda | 1942 Korallenmeer und Kokoda
+= darwin1942 | 1941-1942 | 131,-14,5 | 1941–42 War reaches Australia | 1941–42 Der Krieg erreicht Australien
+J l 1942 | Air raid on Darwin | Luftangriff auf Darwin | 19 February 1942 | 19. Februar 1942 | carriers in the Timor Sea 129.0,-9.5; Bathurst Island 130.6,-11.8; Darwin 130.84,-12.46
+J l 1942 | Air raid on Broome | Luftangriff auf Broome | 3 March 1942 | 3. März 1942 | Kupang 123.6,-10.15; Broome 122.23,-17.96
+J s 1942 | Midget submarines in Sydney Harbour | Kleinst-U-Boote im Hafen von Sydney | 31 May 1942 | 31. Mai 1942 | mother submarines off Sydney 151.9,-33.9; Sydney Harbour 151.28,-33.835
+A a 1942 | The Australians retake Kokoda | Die Australier nehmen Kokoda zurück | September–November 1942 | September–November 1942 | Port Moresby 147.18,-9.44; Ioribaiwa 147.5,-9.25; Kokoda 147.74,-8.88
++ ww2/pacific1943:3,10 | W=A | 1942-1945 | 132,-4,4 | 1942–45 Buna and Borneo | 1942–45 Buna und Borneo
+= migrants | 1947-1976 | 70,5,1.4 | 1947–76 New Australians | 1947–76 Neue Australier
+N s 1947-1953 | Displaced people from Bremerhaven | Heimatlose aus Bremerhaven | from October 1947 | ab Oktober 1947 | Bremerhaven 8.3,53.7; Gibraltar -5.4,35.95; Port Said 32.4,31.4; Aden 45.0,12.5; Colombo 79.75,6.9; Fremantle 115.7,-32.05; Melbourne 144.9,-37.95
+N s 1951-1971 | Italians and Greeks to Melbourne | Italiener und Griechen nach Melbourne | 1950s and 1960s | 1950er und 1960er Jahre | Naples 14.2,40.75; Piraeus 23.6,37.9; Port Said 32.4,31.4; Aden 45.0,12.5; Fremantle 115.7,-32.05; Melbourne 144.9,-37.95; Sydney 151.3,-33.83
+N s 1947-1972 | British “Ten Pound Poms” | Britische „Ten Pound Poms“ | 1947–1972 | 1947–1972 | Southampton -1.35,50.8; Gibraltar -5.4,35.95; Port Said 32.4,31.4; Aden 45.0,12.5; Fremantle 115.7,-32.05; Adelaide 138.4,-34.8; Melbourne 144.9,-37.95; Sydney 151.3,-33.83
+N s 1976 | First refugees from Vietnam to Darwin | Erste Flüchtlinge aus Vietnam nach Darwin | February–April 1976 | Februar–April 1976 | Rach Gia 104.9,9.9; coast of Borneo 109.0,2.2; Timor 123.4,-10.3; Darwin 130.8,-12.42
+= vietnam | 1965-1971 | 128,-10,2.6 | 1965–71 Vietnam War | 1965–71 Vietnamkrieg
+A s 1965-1971 | HMAS Sydney to Vung Tau | HMAS Sydney nach Vung Tau | 1965–1971 | 1965–1971 | Sydney 151.3,-33.83; Torres Strait 142.2,-10.55; Celebes Sea 122.5,3.6; Vung Tau 107.1,10.3
+= freedomride | 1965-1965 | 150.5,-31,10 | 1965 Freedom Ride | 1965 Freedom Ride
+P j 1965 | Charles Perkins and students against segregation | Charles Perkins und Studenten gegen Rassentrennung | February 1965 | Februar 1965 | Sydney 151.19,-33.89; Orange 149.1,-33.28; Wellington 148.94,-32.55; Dubbo 148.6,-32.25; Gulargambone 148.47,-31.33; Walgett 148.12,-30.02; Moree 149.84,-29.47; Lismore 153.28,-28.81; Bowraville 152.85,-30.64; Kempsey 152.84,-31.08; Sydney 151.19,-33.89
