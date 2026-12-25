@@ -5,8 +5,16 @@ enum CollectionFiles {
     static func url(_ file:String) -> URL {
         Bundle.main.bundleURL.appendingPathComponent("Collections").appendingPathComponent(file)
     }
+    /// Kinds of files that scripts/tv-collections.mjs packs. Keep the two lists the same.
+    private static let packed:Set=["json","levels","course","coast","coastindex","shoal","hull","rope","mesh","index","rgba"]
+    static func data(_ file:String) -> Data? {
+        let from=url(file)
+        guard let data=try? Data(contentsOf:from) else {return nil}
+        return packed.contains(from.pathExtension) ? try? (data as NSData).decompressed(using:.zlib) as Data:data
+    }
+    static func text(_ file:String) -> String? {data(file).flatMap { String(data:$0,encoding:.utf8) }}
     static func read<T:Decodable>(_ name:String) -> T? {
-        guard let data=try? Data(contentsOf:url(name+".json")) else {return nil}
+        guard let data=Self.data(name+".json") else {return nil}
         do {return try JSONDecoder().decode(T.self,from:data)}
         catch {
             assertionFailure("\(name).json: \(error)")

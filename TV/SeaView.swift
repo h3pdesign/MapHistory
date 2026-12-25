@@ -53,7 +53,7 @@ final class SeaCanvas: MTKView {
     // Models and pictures -----------------------------------------------------------------
 
     private func buffer(_ file:String)->MTLBuffer? {
-        guard let data=try? Data(contentsOf:CollectionFiles.url(file)) else {return nil}
+        guard let data=CollectionFiles.data(file) else {return nil}
         return data.withUnsafeBytes { raw in raw.baseAddress.flatMap { device?.makeBuffer(bytes:$0,length:raw.count) } }
     }
     private func buffer<T>(_ values:[T])->MTLBuffer? {
@@ -64,7 +64,7 @@ final class SeaCanvas: MTKView {
         return Mesh(points:p,index:i,count:i.length/4)
     }
     private func picture(_ file:String,_ w:Int,_ h:Int,_ format:MTLPixelFormat = .rgba8Unorm,flipped:Bool=false)->MTLTexture? {
-        guard var data=try? Data(contentsOf:CollectionFiles.url(file)),data.count==4*w*h else {return nil}
+        guard var data=CollectionFiles.data(file),data.count==4*w*h else {return nil}
         if flipped {
             var turned=Data(capacity:data.count)
             for y in (0..<h).reversed() {turned.append(data[4*w*y..<4*w*(y+1)])}
