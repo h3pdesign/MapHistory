@@ -1,0 +1,106 @@
+# Marches of the Wars of the Roses. Stops and dates mainly after J. H. Ramsay, Lancaster and York, volume 2 (1892), who
+# follows the household accounts and chronicles day by day, and for 1487 after J. Gairdner, Henry the Seventh (1889).
+# Lines join the recorded stops, so roads between them are approximate.
+side L | #a8322c | Lancaster and Henry Tudor | Lancaster und Heinrich Tudor
+side Y | #33598f | York | York
+side R | #a8731a | Rebels against a king of York | Aufständische gegen einen König von York
+side N | #6b5a72 | The Stanleys, waiting | Die Stanleys, abwartend
+
+= stalbans1455 | 1455 | -.4,51.85,190 | St Albans 1455 | St Albans 1455
+Y a | York, Salisbury and Warwick | York, Salisbury und Warwick | 20–22 May 1455 | 20.–22. Mai 1455 | Royston -.02,52.047; Ware -.029,51.817; St Albans -.337,51.754
+L a | Henry VI and Somerset | Heinrich VI. und Somerset | 21–22 May 1455 | 21.–22. Mai 1455 | London -.12,51.507; Watford -.396,51.655; St Albans -.337,51.754
+
+= ludford1459 | 1459 | -2.4,52.6,38 | Blore Heath and Ludford 1459 | Blore Heath und Ludford 1459
+Y a | Earl of Salisbury | Graf von Salisbury | September 1459 | September 1459 | Middleham -1.807,54.284; Newcastle-under-Lyme -2.229,53.011; Blore Heath -2.425,52.914; Market Drayton -2.485,52.904; Ludlow -2.723,52.367
+Y s | Warwick from Calais | Warwick aus Calais | September 1459 | September 1459 | Calais 1.856,50.952; Sandwich 1.34,51.274
+Y a | Warwick from Calais | Warwick aus Calais | September 1459 | September 1459 | Sandwich 1.34,51.274; London -.12,51.507; Coleshill -1.708,52.499; Ludlow -2.723,52.367
+L a | Henry VI | Heinrich VI. | September–October 1459 | September–Oktober 1459 | Nottingham -1.15,52.953; Eccleshall -2.257,52.863; Worcester -2.221,52.192; Leominster -2.739,52.227; Ludford -2.719,52.362
+Y r | York flees to Ireland | York flieht nach Irland | October 1459 | Oktober 1459 | Ludlow -2.723,52.367; Welsh coast -4.05,52.6
+Y s | York flees to Ireland | York flieht nach Irland | October 1459 | Oktober 1459 | Welsh coast -4.05,52.6; Dublin -6.2,53.345
+Y r | Warwick flees to Calais | Warwick flieht nach Calais | October 1459 | Oktober 1459 | Ludlow -2.723,52.367; Coast of Devon -4.2,51.06
+Y s | Warwick flees to Calais | Warwick flieht nach Calais | October–2 November 1459 | Oktober–2. November 1459 | Coast of Devon -4.2,51.06; Guernsey -2.53,49.455; Calais 1.856,50.952
+
+= northampton1460 | 1460 | -1.6,52.8,26 | Northampton and Wakefield 1460 | Northampton und Wakefield 1460
+Y s | Warwick and Edward of March | Warwick und Eduard von March | June 1460 | Juni 1460 | Calais 1.856,50.952; Sandwich 1.34,51.274
+Y a | Warwick and Edward of March | Warwick und Eduard von March | June–July 1460 | Juni–Juli 1460 | Sandwich 1.34,51.274; Canterbury 1.08,51.279; London -.12,51.507; Northampton -.884,52.223
+L a | Henry VI | Heinrich VI. | July 1460 | Juli 1460 | Coventry -1.51,52.408; Northampton -.884,52.223
+L r | Queen Margaret’s flight | Flucht der Königin Margarete | July 1460 | Juli 1460 | Eccleshall -2.257,52.863; Malpas -2.764,53.019; Harlech -4.109,52.86; Denbigh -3.421,53.181
+L s | Queen Margaret’s flight | Flucht der Königin Margarete | Late 1460 | Ende 1460 | Rhyl -3.5,53.33; Dumfries -3.6,54.98
+Y s | York returns from Ireland | York kehrt aus Irland zurück | September 1460 | September 1460 | Dublin -6.2,53.345; Chester -2.95,53.215
+Y a | York returns from Ireland | York kehrt aus Irland zurück | September–October 1460 | September–Oktober 1460 | Chester -2.891,53.191; Ludlow -2.723,52.367; Hereford -2.716,52.056; London -.12,51.507
+L a | Somerset and Devon | Somerset und Devon | November–December 1460 | November–Dezember 1460 | Exeter -3.533,50.722; Bath -2.36,51.381; Cirencester -1.968,51.717; Evesham -1.95,52.09; Coventry -1.51,52.408; York -1.082,53.96; Pontefract -1.304,53.695; Wakefield -1.497,53.672
+Y a | York’s last march | Yorks letzter Zug | 9–30 December 1460 | 9.–30. Dezember 1460 | London -.12,51.507; Worksop -1.123,53.31; Wakefield -1.491,53.659
+
+= towton1461 | 1461 | -1.4,52.9,24 | St Albans and Towton 1461 | St Albans und Towton 1461
+L a | Queen Margaret | Königin Margarete | January–February 1461 | Januar–Februar 1461 | York -1.082,53.96; Grantham -.642,52.912; Stamford -.48,52.652; Peterborough -.243,52.573; Huntingdon -.186,52.33; Royston -.02,52.047; Dunstable -.521,51.886; St Albans -.337,51.754
+L r | Queen Margaret withdraws | Rückzug der Königin Margarete | February–March 1461 | Februar–März 1461 | St Albans -.337,51.754; Dunstable -.521,51.886; York -1.082,53.96
+L a | Jasper Tudor and Wiltshire | Jasper Tudor und Wiltshire | January–February 1461 | Januar–Februar 1461 | Pembroke -4.921,51.677; Mortimer’s Cross -2.869,52.319
+Y a | Edward IV | Eduard IV. | February–March 1461 | Februar–März 1461 | Gloucester -2.244,51.865; Mortimer’s Cross -2.869,52.319; Hereford -2.716,52.056; Gloucester -2.244,51.865; Oxfordshire -1.5,51.85; London -.12,51.507; Barkway .015,52; Cambridge .121,52.205; Pontefract -1.304,53.695; Ferrybridge -1.273,53.712; Towton -1.273,53.837; York -1.082,53.96; Durham -1.575,54.776; Newcastle -1.614,54.971
+Y a | Lord Fauconberg | Lord Fauconberg | 28–29 March 1461 | 28.–29. März 1461 | Pontefract -1.304,53.695; Castleford -1.356,53.724; Towton -1.273,53.837
+Y a | Earl of Warwick | Graf von Warwick | February 1461 | Februar 1461 | London -.12,51.507; St Albans -.337,51.754; Oxfordshire -1.5,51.85
+L r | Henry VI flees to Scotland | Heinrich VI. flieht nach Schottland | March–April 1461 | März–April 1461 | York -1.082,53.96; Newcastle -1.614,54.971; Berwick -2.004,55.77; Edinburgh -3.195,55.949
+
+= castles1462 | 1462-1464 | -1.9,55.2,90 | War for the northern castles 1462–64 | Krieg um die Burgen im Norden 1462–64
+L s 1462 | Margaret and Pierre de Brézé | Margarete und Pierre de Brézé | October 1462 | Oktober 1462 | Normandy .233,49.43; Bamburgh -1.69,55.615
+Y a 1462 | Edward IV | Eduard IV. | November–December 1462 | November–Dezember 1462 | London -.12,51.507; York -1.082,53.96; Durham -1.575,54.776
+Y a 1462-1463 | Warwick’s sieges | Warwicks Belagerungen | December 1462–January 1463 | Dezember 1462–Januar 1463 | Durham -1.575,54.776; Newcastle -1.614,54.971; Warkworth -1.612,55.345; Alnwick -1.706,55.416; Dunstanburgh -1.594,55.491; Bamburgh -1.711,55.609
+L a 1463 | Scots relieve Alnwick | Schotten entsetzen Alnwick | January 1463 | Januar 1463 | Berwick -2.004,55.77; Alnwick -1.706,55.416
+L a 1463 | Siege of Norham | Belagerung von Norham | June–July 1463 | Juni–Juli 1463 | Bamburgh -1.711,55.609; Norham -2.15,55.722
+Y a 1463 | Warwick relieves Norham | Warwick entsetzt Norham | July 1463 | Juli 1463 | Newcastle -1.614,54.971; Norham -2.15,55.722
+L s 1463 | Margaret leaves England | Margarete verlässt England | August 1463 | August 1463 | Bamburgh -1.69,55.615; Sluys 3.38,51.36
+L a 1464 | Duke of Somerset | Herzog von Somerset | April–May 1464 | April–Mai 1464 | Bamburgh -1.711,55.609; Hedgeley Moor -1.924,55.471; Hexham -2.1,54.945
+Y a 1464 | Lord Montagu | Lord Montagu | April–May 1464 | April–Mai 1464 | Newcastle -1.614,54.971; Morpeth -1.69,55.166; Hedgeley Moor -1.924,55.471; Newcastle -1.614,54.971; Hexham -2.1,54.945
+Y a 1464 | Warwick takes the castles | Warwick nimmt die Burgen | June–July 1464 | Juni–Juli 1464 | Newcastle -1.614,54.971; Alnwick -1.706,55.416; Dunstanburgh -1.594,55.491; Bamburgh -1.711,55.609
+
+= edgecote1469 | 1469 | -1.4,52.9,26 | Edgecote 1469 | Edgecote 1469
+Y a | Edward IV | Eduard IV. | June–July 1469 | Juni–Juli 1469 | Windsor -.608,51.484; Bury St Edmunds .713,52.247; Norwich 1.297,52.63; Walsingham .874,52.894; Lynn .397,52.752; Fotheringhay -.436,52.524; Stamford -.48,52.652; Grantham -.642,52.912; Newark -.809,53.077; Nottingham -1.15,52.953
+R a | Robin of Redesdale | Robin of Redesdale | July 1469 | Juli 1469 | Middleham -1.807,54.284; Daventry -1.163,52.258; Edgecote -1.247,52.114
+Y a | Earl of Pembroke | Graf von Pembroke | July 1469 | Juli 1469 | Raglan -2.85,51.77; Cirencester -1.968,51.717; Banbury -1.337,52.062; Edgecote -1.247,52.114
+R s | Warwick and Clarence | Warwick und Clarence | July 1469 | Juli 1469 | Calais 1.856,50.952; Sandwich 1.34,51.274
+R a | Warwick and Clarence | Warwick und Clarence | July 1469 | Juli 1469 | Sandwich 1.34,51.274; Canterbury 1.08,51.279; London -.12,51.507; Coventry -1.51,52.408
+Y j | Edward IV, prisoner of Warwick | Eduard IV., Gefangener Warwicks | August–October 1469 | August–Oktober 1469 | Coventry -1.51,52.408; Warwick -1.586,52.28; Middleham -1.807,54.284; York -1.082,53.96; London -.12,51.507
+
+= readeption1470 | 1470 | -1.4,52.6,22 | Edward IV loses the throne 1470 | Eduard IV. verliert den Thron 1470
+Y a | Edward IV | Eduard IV. | March 1470 | März 1470 | London -.12,51.507; Royston -.02,52.047; Huntingdon -.186,52.33; Fotheringhay -.436,52.524; Stamford -.48,52.652; Losecoat Field -.536,52.686; Grantham -.642,52.912; Newark -.809,53.077; Doncaster -1.133,53.523; York -1.082,53.96
+R a | Sir Robert Welles | Sir Robert Welles | March 1470 | März 1470 | Ranby -.18,53.29; Grantham -.642,52.912; Losecoat Field -.536,52.686
+R r | Warwick and Clarence flee | Flucht von Warwick und Clarence | March–April 1470 | März–April 1470 | Coventry -1.51,52.408; Burton upon Trent -1.637,52.802; Derby -1.477,52.923; Chesterfield -1.428,53.236; Manchester -2.245,53.479; Severn valley -2.3,52.3; Dartmouth -3.58,50.351
+R s | Warwick and Clarence flee | Flucht von Warwick und Clarence | April–May 1470 | April–Mai 1470 | Dartmouth -3.56,50.335; Southampton -1.39,50.88; Calais 1.84,50.97; Honfleur .233,49.43
+L s | Warwick returns for Henry VI | Warwick kehrt für Heinrich VI. zurück | September 1470 | September 1470 | Honfleur .233,49.43; Dartmouth -3.56,50.335
+L a | Warwick returns for Henry VI | Warwick kehrt für Heinrich VI. zurück | September–6 October 1470 | September–6. Oktober 1470 | Dartmouth -3.58,50.351; Exeter -3.533,50.722; London -.12,51.507
+Y r | Edward IV escapes | Flucht Eduards IV. | September–October 1470 | September–Oktober 1470 | Doncaster -1.133,53.523; The Wash .02,52.95; Lynn .397,52.752
+Y s | Edward IV escapes | Flucht Eduards IV. | 3–11 October 1470 | 3.–11. Oktober 1470 | Lynn .37,52.8; Den Helder 4.75,52.98
+
+= barnet1471 | 1471 | -1.6,52.2,22 | Barnet and Tewkesbury 1471 | Barnet und Tewkesbury 1471
+Y s | Edward IV returns | Rückkehr Eduards IV. | 11–14 March 1471 | 11.–14. März 1471 | Flushing 3.57,51.435; Cromer 1.31,52.945; Ravenspur .13,53.58
+Y a | Edward IV to Barnet | Eduard IV. nach Barnet | March–April 1471 | März–April 1471 | Ravenspur .1,53.6; Beverley -.432,53.843; York -1.082,53.96; Tadcaster -1.262,53.885; Sandal -1.491,53.659; Doncaster -1.133,53.523; Nottingham -1.15,52.953; Leicester -1.137,52.634; Coventry -1.51,52.408; Warwick -1.586,52.28; Daventry -1.163,52.258; Northampton -.895,52.24; Dunstable -.521,51.886; St Albans -.337,51.754; London -.12,51.507; Barnet -.2,51.664
+Y a | Edward IV to Tewkesbury | Eduard IV. nach Tewkesbury | 24 April–4 May 1471 | 24. April–4. Mai 1471 | Windsor -.608,51.484; Abingdon -1.278,51.672; Cirencester -1.968,51.717; Malmesbury -2.1,51.585; Sodbury Hill -2.36,51.55; Cheltenham -2.078,51.897; Tewkesbury -2.161,51.985
+L a | Earl of Warwick | Graf von Warwick | April 1471 | April 1471 | Coventry -1.51,52.408; St Albans -.337,51.754; Barnet -.2,51.664
+L s | Queen Margaret | Königin Margarete | April 1471 | April 1471 | Honfleur .233,49.43; Weymouth -2.44,50.6
+L a | Queen Margaret | Königin Margarete | 14 April–4 May 1471 | 14. April–4. Mai 1471 | Weymouth -2.458,50.608; Cerne Abbey -2.481,50.81; Exeter -3.533,50.722; Taunton -3.103,51.015; Glastonbury -2.717,51.147; Wells -2.645,51.209; Bath -2.36,51.381; Bristol -2.594,51.455; Berkeley -2.459,51.691; Gloucester -2.244,51.865; Tewkesbury -2.161,51.985
+L s | Bastard of Fauconberg | Bastard von Fauconberg | May 1471 | Mai 1471 | Calais 1.856,50.952; Sandwich 1.34,51.274
+L a | Bastard of Fauconberg | Bastard von Fauconberg | May 1471 | Mai 1471 | Sandwich 1.34,51.274; Canterbury 1.08,51.279; London Bridge -.087,51.503; Kingston -.3,51.41; Blackheath .008,51.468; Sandwich 1.34,51.274
+L r | Jasper and Henry Tudor flee | Jasper und Heinrich Tudor fliehen | May–September 1471 | Mai–September 1471 | Chepstow -2.676,51.644; Pembroke -4.921,51.677; Tenby -4.7,51.672
+L s | Jasper and Henry Tudor flee | Jasper und Heinrich Tudor fliehen | September 1471 | September 1471 | Tenby -4.68,51.66; Brittany -4.8,48.4
+
+= berwick1482 | 1482 | -2.6,55.75,110 | Gloucester takes Berwick 1482 | Gloucester nimmt Berwick 1482
+Y a | Richard of Gloucester | Richard von Gloucester | July–24 August 1482 | Juli–24. August 1482 | Alnwick -1.706,55.416; Berwick -2.004,55.77; Haddington -2.783,55.956; Edinburgh -3.195,55.949; Lammermuir Hills -2.65,55.83; Berwick -2.004,55.77
+
+= buckingham1483 | 1483 | -2.3,51.7,34 | Buckingham’s rebellion 1483 | Buckinghams Aufstand 1483
+R a | Duke of Buckingham | Herzog von Buckingham | October 1483 | Oktober 1483 | Brecon -3.391,51.948; Weobley -2.873,52.159
+R r | Buckingham is taken | Buckinghams Gefangennahme | October–2 November 1483 | Oktober–2. November 1483 | Weobley -2.873,52.159; Wem -2.725,52.856; Shrewsbury -2.754,52.708; Salisbury -1.797,51.069
+Y a | Richard III | Richard III. | October–November 1483 | Oktober–November 1483 | Melton Mowbray -.886,52.766; Leicester -1.137,52.634; Coventry -1.51,52.408; Salisbury -1.797,51.069; Bridport -2.767,50.733; Exeter -3.533,50.722; Bridgwater -2.993,51.128; Winchester -1.317,51.062; Guildford -.575,51.235; London -.12,51.507
+R s | Henry Tudor’s first attempt | Heinrich Tudors erster Versuch | November 1483 | November 1483 | Paimpol -2.98,48.82; Plymouth -4.15,50.33; Paimpol -2.98,48.82
+
+= bosworth1485 | 1485 | -2.9,52.2,34 | Bosworth 1485 | Bosworth 1485
+L s | Henry Tudor | Heinrich Tudor | 1–7 August 1485 | 1.–7. August 1485 | Harfleur .15,49.46; Dale -5.15,51.69
+L a | Henry Tudor | Heinrich Tudor | 7–22 August 1485 | 7.–22. August 1485 | Dale -5.166,51.706; Haverfordwest -4.969,51.801; Cardigan -4.662,52.084; Machynlleth -3.853,52.592; Newtown -3.314,52.513; Welshpool -3.147,52.66; Shrewsbury -2.754,52.708; Newport -2.379,52.769; Stafford -2.117,52.806; Lichfield -1.826,52.683; Tamworth -1.695,52.633; Atherstone -1.547,52.576; Bosworth -1.41,52.591
+L a | Rhys ap Thomas | Rhys ap Thomas | August 1485 | August 1485 | Carmarthen -4.309,51.856; Welshpool -3.147,52.66
+Y a | Richard III | Richard III. | 19–22 August 1485 | 19.–22. August 1485 | Nottingham -1.15,52.953; Leicester -1.137,52.634; Bosworth -1.41,52.591
+Y a | Duke of Norfolk | Herzog von Norfolk | 16–22 August 1485 | 16.–22. August 1485 | Bury St Edmunds .713,52.247; Leicester -1.137,52.634
+N a | Lord Stanley | Lord Stanley | August 1485 | August 1485 | Lichfield -1.826,52.683; Atherstone -1.547,52.576; Market Bosworth -1.4,52.623
+
+= stoke1487 | 1487 | -3,53.2,19 | Stoke 1487 | Stoke 1487
+Y s | Earl of Lincoln and Martin Swart | Graf von Lincoln und Martin Swart | April–May 1487 | April–Mai 1487 | Low Countries 3.57,51.435; Dublin -6.2,53.345
+Y s | Lambert Simnel’s army | Lambert Simnels Heer | June 1487 | Juni 1487 | Dublin -6.2,53.345; Piel -3.18,54.055
+Y a | Lambert Simnel’s army | Lambert Simnels Heer | June 1487 | Juni 1487 | Piel -3.174,54.063; Masham -1.654,54.223; Southwell -.95,53.07; Stoke -.888,53.035
+L a | Henry VII | Heinrich VII. | April–June 1487 | April–Juni 1487 | Norwich 1.297,52.63; Walsingham .874,52.894; Coventry -1.51,52.408; Kenilworth -1.591,52.348; Nottingham -1.15,52.953; Stoke -.888,53.035
