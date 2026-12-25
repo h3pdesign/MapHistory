@@ -6,6 +6,7 @@ import {macApp} from './app.js'
 import {openLink} from './links.js'
 import {box,couples,familyOf,rulersIn,throneTree,yearOf} from './familyTree.js'
 import './genealogy.css'
+import {fetch} from './files.js'
 
 const t=(en,de)=>language==='de'?de:en
 const now=new Date().getFullYear(),first=324

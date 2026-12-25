@@ -2,6 +2,8 @@
 
 All apps use the data of the website and work offline.
 
+`npm run build` packs the data files (JSON, GeoJSON, elevation grids and databases) with gzip under their usual names, because GitHub Pages allows 1 GB for a website. `public` keeps the plain files. `src/files.js` unpacks them in the website and in the Mac, iPhone, iPad and Vision Pro apps, so every module takes its `fetch` from there. Apple TV and Apple Watch read the plain files.
+
 ## Mac app
 
 The Mac app opens on the same start page as the website and has a house button for it in its toolbar.

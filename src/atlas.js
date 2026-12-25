@@ -35,6 +35,7 @@ import {tone,onTone,tonePicker} from './battles/tones.js'
 import './atlas.css'
 import {app,macApp} from './app.js'
 import {withPro} from './pro.js'
+import {fetch} from './files.js'
 
 const journeys={
   endeavour:['1. Reise · Endeavour','1768–1771','#0063cd',165,-18,1],

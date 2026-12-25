@@ -1,4 +1,5 @@
 import {geoNaturalEarth1Raw} from 'd3-geo'
+import {fetch} from './files.js'
 
 // Geometry shared by the drawn maps. Each shape becomes three numbers per point that turn
 // into screen coordinates without trigonometry, on the globe and on the flat map.

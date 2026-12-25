@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {geoNaturalEarth1} from 'd3-geo'
 import {framing} from './turning.js'
+import {fetch} from './files.js'
 
 // Match D3's screen coordinates, so the routes remain sharp above either surface.
 function flatMap(){

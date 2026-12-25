@@ -5,6 +5,7 @@ import {makeTerrain} from './terrain.js'
 import {readDEM} from './geo.js'
 import {tone,onTone} from './battles/tones.js'
 import {dragMoves,trackpad} from './trackpad.js'
+import {fetch} from './files.js'
 
 // Least-squares fit from the 1200 × 702 plan to WGS 84 using the five
 // landmarks listed in docs/battles.md. Use the same fit for the ink and troops.

@@ -9,6 +9,7 @@ import {areaGroups} from './maps.js'
 import {app,macApp,touchApp} from './app.js'
 import {links,sectionOf} from './links.js'
 import './start.css'
+import {fetch} from './files.js'
 
 const t=(en,de)=>language==='de'?de:en
 const number=n=>n.toLocaleString(language==='de'?'de':'en')

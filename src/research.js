@@ -13,6 +13,7 @@ import {groups,bases,coarse,parseCSV,toCSV,fromRegister,fromCatalogue,fromAtlas,
 import {studyRegions} from './regions.js'
 import {tone,onTone,tonePicker} from './battles/tones.js'
 import './research.css'
+import {fetch} from './files.js'
 
 const tr=s=>language==='de'&&Object.hasOwn(de,s)?de[s]:t(s)
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';')
