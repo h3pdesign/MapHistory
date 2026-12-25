@@ -1,0 +1,163 @@
+# Towns and sites of the Australia map: kind, rank and years | longitude,latitude | English | German. Read by scripts/australia.py.
+# t town (rank 0 to 2), f place of the First Peoples from before 1788, c penal station or fort, m mission, x battle or massacre, s other site (rank 0 or 1).
+# Years are those of the first permanent settlement by Europeans or of the opening. Those before 1788 are dates of finds.
+t 0 1788 | 151.209,-33.868 | Sydney | Sydney
+t 1 1788 | 151.003,-33.815 | Parramatta | Parramatta
+t 2 1794 | 150.822,-33.612 | Windsor | Windsor
+t 1 1804 | 151.779,-32.927 | Newcastle | Newcastle
+t 0 1804 | 147.327,-42.882 | Hobart | Hobart
+t 1 1806 | 147.139,-41.434 | Launceston | Launceston
+t 2 1810 | 150.924,-33.920 | Liverpool | Liverpool
+t 1 1815 | 149.578,-33.419 | Bathurst | Bathurst
+t 2 1818 | 151.555,-32.733 | Maitland | Maitland
+t 2 1821 | 152.909,-31.431 | Port Macquarie | Port Macquarie
+t 0 1825 | 153.026,-27.470 | Brisbane | Brisbane
+t 1 1826 | 117.884,-35.027 | Albany | Albany
+t 2 1827 | 152.760,-27.615 | Ipswich | Ipswich
+t 0 1829 | 115.860,-31.953 | Perth | Perth
+t 1 1829 | 115.747,-32.056 | Fremantle | Fremantle
+t 2 1833 | 149.721,-34.754 | Goulburn | Goulburn
+t 1 1834 | 150.893,-34.425 | Wollongong | Wollongong
+t 1 1834 | 141.604,-38.343 | Portland | Portland
+t 0 1835 | 144.963,-37.814 | Melbourne | Melbourne
+t 0 1836 | 138.601,-34.929 | Adelaide | Adelaide
+t 1 1838 | 144.361,-38.147 | Geelong | Geelong
+t 2 1838 | 146.916,-36.081 | Albury | Albury
+t 2 1839 | 150.930,-31.091 | Tamworth | Tamworth
+t 2 1839 | 135.858,-34.722 | Port Lincoln | Port Lincoln
+t 2 1838 | 115.641,-33.327 | Bunbury | Bunbury
+t 2 1842 | 138.811,-34.922 | Hahndorf | Hahndorf
+t 2 1845 | 138.918,-33.675 | Burra | Burra
+t 2 1847 | 142.483,-38.383 | Warrnambool | Warrnambool
+t 1 1847 | 147.369,-35.108 | Wagga Wagga | Wagga Wagga
+t 1 1849 | 148.601,-32.243 | Dubbo | Dubbo
+t 1 1849 | 151.952,-27.560 | Toowoomba | Toowoomba
+t 2 1849 | 151.665,-30.513 | Armidale | Armidale
+t 1 1850 | 114.614,-28.774 | Geraldton | Geraldton
+t 1 1851 | 143.850,-37.562 | Ballarat | Ballarat
+t 1 1851 | 144.280,-36.757 | Bendigo | Bendigo
+t 2 1851 | 149.100,-33.283 | Orange | Orange
+t 2 1852 | 146.688,-36.358 | Beechworth | Beechworth
+t 2 1852 | 137.765,-32.492 | Port Augusta | Port Augusta
+t 1 1854 | 144.752,-36.127 | Echuca | Echuca
+t 1 1854 | 151.257,-23.843 | Gladstone | Gladstone
+t 1 1858 | 150.512,-23.378 | Rockhampton | Rockhampton
+t 2 1859 | 140.783,-37.829 | Mount Gambier | Mount Gambier
+t 2 1867 | 152.348,-24.866 | Bundaberg | Bundaberg
+t 1 1861 | 148.246,-20.013 | Bowen | Bowen
+t 1 1862 | 149.186,-21.141 | Mackay | Mackay
+t 1 1862 | 145.937,-30.090 | Bourke | Bourke
+t 0 1864 | 146.816,-19.259 | Townsville | Townsville
+t 2 1864 | 139.547,-17.741 | Burketown | Burketown
+t 2 1866 | 117.186,-20.679 | Cossack | Cossack
+t 1 1867 | 152.665,-26.190 | Gympie | Gympie
+t 0 1869 | 130.845,-12.463 | Darwin (Palmerston until 1911) | Darwin (bis 1911 Palmerston)
+t 1 1872 | 146.263,-20.077 | Charters Towers | Charters Towers
+t 0 1872 | 133.881,-23.698 | Alice Springs | Alice Springs
+t 1 1873 | 145.250,-15.473 | Cooktown | Cooktown
+t 0 1876 | 145.770,-16.919 | Cairns | Cairns
+t 2 1877 | 142.216,-10.581 | Thursday Island | Thursday Island
+t 2 1890 | 135.446,-27.550 | Oodnadatta | Oodnadatta
+t 1 1883 | 122.236,-17.962 | Broome | Broome
+t 1 1883 | 123.628,-17.303 | Derby | Derby
+t 0 1883 | 141.468,-31.957 | Broken Hill | Broken Hill
+t 1 1886 | 128.123,-15.483 | Wyndham | Wyndham
+t 1 1887 | 142.158,-34.185 | Mildura | Mildura
+t 1 1887 | 144.250,-23.442 | Longreach | Longreach
+t 1 1892 | 121.166,-30.955 | Coolgardie | Coolgardie
+t 0 1893 | 121.466,-30.749 | Kalgoorlie | Kalgoorlie
+t 1 1894 | 121.892,-33.861 | Esperance | Esperance
+t 1 1896 | 118.601,-20.311 | Port Hedland | Port Hedland
+t 2 1897 | 145.556,-42.081 | Queenstown | Queenstown
+t 0 1913 | 149.128,-35.282 | Canberra | Canberra
+t 1 1915 | 134.755,-29.013 | Coober Pedy | Coober Pedy
+t 1 1901 | 137.585,-33.033 | Whyalla | Whyalla
+t 1 1923 | 139.493,-20.726 | Mount Isa | Mount Isa
+t 1 1926 | 132.264,-14.465 | Katherine | Katherine
+t 2 1934 | 134.189,-19.648 | Tennant Creek | Tennant Creek
+t 1 1959 | 153.400,-28.017 | Gold Coast | Gold Coast
+t 2 1968 | 116.846,-20.737 | Karratha | Karratha
+t 1 1972 | 136.785,-12.181 | Nhulunbuy | Nhulunbuy
+t 2 1982 | 136.827,-30.563 | Roxby Downs | Roxby Downs
+t 1 1873 | 147.180,-9.443 | Port Moresby | Port Moresby
+t 1 1910 | 152.180,-4.200 | Rabaul | Rabaul
+t 2 1922 | 147.0,-6.733 | Lae | Lae
+f 0 -63000 | 132.883,-12.500 | Madjedbebe rock shelter | Felsdach Madjedbebe
+f 0 -40000 | 143.050,-33.750 | Lake Mungo | Lake Mungo
+f 1 -46000 | 114.0,-21.800 | Cape Range caves | Höhlen am Cape Range
+f 1 -46000 | 115.930,-34.070 | Devil’s Lair | Devil’s Lair
+f 1 -47000 | 138.900,-30.500 | Warratyi rock shelter | Felsdach Warratyi
+f 0 -33000 | 145.900,-42.500 | Caves of the south-west | Höhlen im Südwesten
+f 0 -15300 | 126.400,-14.700 | Gwion paintings of the Kimberley | Gwion-Malereien der Kimberley
+f 0 -26000 | 133.000,-12.900 | Nawarla Gabarnmang | Nawarla Gabarnmang
+f 0 -26000 | 132.810,-12.870 | Rock art of Kakadu (Burrungkuy) | Felskunst in Kakadu (Burrungkuy)
+f 0 -8000 | 116.800,-20.590 | Murujuga engravings | Felsbilder von Murujuga
+f 1 -20000 | 129.800,-31.530 | Koonalda Cave | Koonalda-Höhle
+f 1 -8000 | 140.330,-37.700 | Wyrie Swamp boomerangs | Bumerange von Wyrie Swamp
+f 0 -4600 | 141.880,-38.080 | Budj Bim eel traps | Aalfallen von Budj Bim
+f 1 -1000 | 146.850,-29.950 | Brewarrina fish traps (age unknown) | Fischfallen von Brewarrina (Alter unbekannt)
+f 1 -13000 | 143.900,-15.600 | Quinkan rock art | Quinkan-Felskunst
+f 1 -21000 | 144.780,-40.500 | Hunter Island cave | Höhle auf Hunter Island
+s 0 1700-1907 | 135.900,-12.100 | Makasar trepang camps | Trepanglager der Makassaren
+s 0 1616 | 112.970,-25.480 | Cape Inscription, Hartog’s plate | Cape Inscription, Hartogs Teller
+s 0 1629 | 113.790,-28.490 | Batavia wreck and mutiny | Wrack und Meuterei der Batavia
+s 1 1606 | 141.650,-13.930 | Cape Keerweer | Kap Keerweer
+s 0 1770 | 151.218,-34.004 | Cook’s landing at Botany Bay (Kamay) | Cooks Landung in der Botany Bay (Kamay)
+s 0 1770 | 142.400,-10.500 | Possession Island (Bedanug) | Possession Island (Bedanug)
+c 0 1788-1855 | 167.960,-29.056 | Kingston, Norfolk Island | Kingston, Norfolkinsel
+c 1 1803-1804 | 144.750,-38.355 | Sullivan Bay | Sullivan Bay
+c 0 1822-1833 | 145.450,-42.383 | Sarah Island | Sarah Island
+c 1 1824-1828 | 130.390,-11.400 | Fort Dundas | Fort Dundas
+c 1 1825-1850 | 148.070,-42.580 | Maria Island | Maria Island
+c 1 1827-1829 | 132.560,-11.220 | Fort Wellington | Fort Wellington
+c 0 1830-1877 | 147.850,-43.145 | Port Arthur | Port Arthur
+c 1 1838-1849 | 132.180,-11.360 | Victoria Settlement, Port Essington | Victoria Settlement, Port Essington
+c 0 1839 | 151.172,-33.848 | Cockatoo Island | Cockatoo Island
+c 1 1838-1931 | 115.500,-32.000 | Rottnest Island (Wadjemup) prison | Gefängnis Rottnest Island (Wadjemup)
+c 0 1855 | 115.754,-32.055 | Fremantle Prison | Gefängnis Fremantle
+c 1 1833-1847 | 148.080,-40.020 | Wybalenna, Flinders Island | Wybalenna, Flinders Island
+x 0 1804 | 150.900,-33.670 | Castle Hill rising | Aufstand von Castle Hill
+x 1 1804 | 147.300,-42.760 | Risdon Cove massacre | Massaker von Risdon Cove
+x 0 1816 | 150.720,-34.230 | Appin massacre | Massaker von Appin
+x 0 1834 | 115.880,-32.600 | Pinjarra massacre | Massaker von Pinjarra
+x 0 1838 | 150.717,-29.783 | Myall Creek massacre | Massaker von Myall Creek
+x 1 1838 | 149.950,-29.700 | Waterloo Creek massacre | Massaker von Waterloo Creek
+x 1 1843 | 146.500,-38.600 | Warrigal Creek massacre | Massaker von Warrigal Creek
+x 0 1854 | 143.886,-37.565 | Eureka Stockade | Eureka-Palisade
+x 1 1857 | 149.930,-26.0 | Hornet Bank | Hornet Bank
+x 1 1861 | 148.370,-23.990 | Cullin-la-ringo | Cullin-la-ringo
+x 1 1884 | 140.0,-20.0 | Battle Mountain, resistance of the Kalkadoon | Battle Mountain, Widerstand der Kalkadoon
+x 0 1928 | 132.200,-22.150 | Coniston massacre | Massaker von Coniston
+m 1 1838-1848 | 138.600,-34.915 | Piltawodli school in Adelaide | Schule Piltawodli in Adelaide
+m 0 1847 | 116.210,-30.980 | New Norcia | New Norcia
+m 0 1877 | 132.780,-23.950 | Hermannsburg (Ntaria) | Hermannsburg (Ntaria)
+m 1 1859-1974 | 139.180,-35.550 | Raukkan (Point McLeay) | Raukkan (Point McLeay)
+m 0 1863 | 145.530,-37.660 | Coranderrk | Coranderrk
+m 1 1867-1919 | 142.0,-38.130 | Lake Condah mission | Mission Lake Condah
+m 1 1886 | 145.200,-15.680 | Hope Vale | Hope Vale
+m 1 1890 | 122.950,-16.800 | Beagle Bay | Beagle Bay
+m 1 1904 | 141.850,-13.900 | Aurukun | Aurukun
+m 1 1911 | 130.630,-11.760 | Bathurst Island (Wurrumiyanga) | Bathurst Island (Wurrumiyanga)
+m 0 1918 | 146.580,-18.740 | Palm Island | Palm Island
+m 0 1935 | 136.890,-12.250 | Yirrkala | Yirrkala
+m 1 1888 | 144.980,-36.090 | Cummeragunja | Cummeragunja
+s 1 1861 | 142.660,-27.620 | Burke and Wills Dig Tree | Dig Tree von Burke und Wills
+s 0 1872 | 133.387,-15.577 | Daly Waters and the Overland Telegraph | Daly Waters und der Überlandtelegraf
+s 1 1886 | 128.0,-18.230 | Halls Creek gold | Gold von Halls Creek
+s 0 1880 | 145.790,-36.550 | Glenrowan, Kelly’s last stand | Glenrowan, Ned Kellys Ende
+s 0 1882 | 150.390,-23.640 | Mount Morgan gold mine | Goldmine Mount Morgan
+s 0 1917 | 131.830,-30.460 | Trans-Australian Railway: rails meet at Ooldea | Transaustralische Bahn: Schienen treffen sich bei Ooldea
+s 0 1949 | 148.300,-36.120 | Snowy Mountains Scheme | Snowy-Mountains-Kraftwerke
+s 0 1952 | 115.570,-20.410 | Montebello Islands atomic tests | Atomtests auf den Montebello-Inseln
+s 0 1956 | 131.610,-29.880 | Maralinga atomic test site | Atomtestgelände Maralinga
+s 0 1947 | 136.820,-31.160 | Woomera rocket range | Raketengelände Woomera
+s 0 1954 | 131.010,-13.040 | Rum Jungle uranium mine | Uranmine Rum Jungle
+s 0 1961 | 148.264,-32.998 | Parkes radio telescope | Radioteleskop Parkes
+s 0 1966 | 130.850,-17.390 | Wave Hill walk-off (Kalkaringi) | Streik von Wave Hill (Kalkaringi)
+s 1 1966 | 117.670,-22.680 | Iron ore of Mount Tom Price | Eisenerz von Mount Tom Price
+s 0 1971 | 131.910,-23.200 | Papunya | Papunya
+s 1 1970 | 133.737,-23.799 | Pine Gap | Pine Gap
+s 0 1983 | 145.850,-42.600 | Franklin River | Franklin River
+s 0 1944 | 148.690,-33.850 | Cowra prison camp breakout | Ausbruch aus dem Lager Cowra
+s 0 1975 | 146.500,-18.000 | Great Barrier Reef Marine Park | Meerespark Great Barrier Reef
+s 0 1985 | 131.036,-25.345 | Uluru, returned to the Anangu | Uluru, an die Anangu zurückgegeben
