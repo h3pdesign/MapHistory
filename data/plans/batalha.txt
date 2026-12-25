@@ -1,0 +1,16 @@
+# Batalha, monastery of the victory at Aljubarrota.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|1386||~|-||round:-8.826927,39.659563 -8.826450,39.660052 -8.825470,39.660052 -8.825179,39.659298 -8.824703,39.659033 -8.824703,39.658564 -8.825206,39.658503 -8.825868,39.658360 -8.826953,39.658401
+g|8|1500||~|Town|Ort|round:-8.825735,39.658075 -8.825259,39.658462 -8.824729,39.659196 -8.824226,39.660113 -8.823749,39.660113 -8.823749,39.657667 -8.825868,39.657667
+r|2|1500||~|-||line:-8.827125,39.660929 -8.827165,39.659706 -8.827207,39.658829 -8.827173,39.658666 -8.827192,39.658218 -8.827231,39.657871
+r|2|1500||~|-||road:Rua Nossa Senhora do Caminho+road:Rua dos Dominicanos+road:Rua António Maria dos Santos
+h|1||||Lena||line:-8.824014,39.659787 -8.824146,39.659563 -8.824226,39.658829 -8.825245,39.658503 -8.825643,39.658273 -8.825780,39.658044 -8.826021,39.657896 -8.827033,39.657885
+t|0|1434||~|Church of Our Lady of Victory|Kirche Unserer Lieben Frau vom Sieg|at:-8.825748,39.658790,2276|John I vowed it before the battle of Aljubarrota in 1385, which kept Portugal independent. Dominicans held it until 1834.|Johann I. gelobte sie vor der Schlacht von Aljubarrota 1385, die Portugals Unabhängigkeit sicherte. Bis 1834 bei den Dominikanern.
+t|0|1434|||Founder’s Chapel|Kapelle des Gründers|at:-8.826109,39.658589,505|Tombs of John I, his queen Philippa of Lancaster and their son Henry the Navigator.|Gräber Johanns I., seiner Königin Philippa von Lancaster und ihres Sohnes Heinrich des Seefahrers.
+x|0|1448||~|Monastery|Kloster|at:-8.825461,39.659228,9137
+a|0|1438||~|Royal Cloister|Königlicher Kreuzgang|at:-8.825892,39.659178,1867
+a|1|1477||~|Cloister of Afonso V|Kreuzgang Alfons’ V.|at:-8.825942,39.659734,1023
+x|1|1430||~|Chapter house|Kapitelsaal|l:-8.825457,39.659155
+t|0|1437||~|Unfinished Chapels|Unvollendete Kapellen|circle:-8.824994,39.658774,19|Begun around 1437 for King Edward and never roofed.|Um 1437 für König Eduard begonnen und nie überdacht.
+t|1|1532||~|Parish church|Pfarrkirche|at:-8.824041,39.657886,443
+x|3|1800||~|-||at:-8.824392,39.659661,126+at:-8.824570,39.659006,182+at:-8.825240,39.658143,319+at:-8.825203,39.657906,225+at:-8.824534,39.659401,936+at:-8.824402,39.659040,161+at:-8.824529,39.658923,71+at:-8.824762,39.657974,129+at:-8.825483,39.657961,284+at:-8.825028,39.658812,29+at:-8.825086,39.658192,60+at:-8.824155,39.660035,217+at:-8.824330,39.659336,174+at:-8.824291,39.659856,422+at:-8.824623,39.658247,925+at:-8.825502,39.657879,223+at:-8.824160,39.659679,40+at:-8.824654,39.659138,220+at:-8.824714,39.658481,173

@@ -1,0 +1,25 @@
+# Tomar: castle of the Templars and Convent of Christ.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|1160||~|-||round:-8.420639,39.603794 -8.420387,39.604086 -8.418286,39.604086 -8.417949,39.603762 -8.417319,39.603568 -8.417235,39.603244 -8.416731,39.602564 -8.417613,39.602305 -8.417949,39.602434 -8.418496,39.602661 -8.418790,39.602499 -8.419378,39.602596 -8.420261,39.602726 -8.420807,39.602985
+r|2|1160||~|-||road:Avenida Doutor Vieira Guimarães+road:Calçada de São Tiago
+r|3|1700||~|-||road:Estrada do Convento+road:Estrada Nova do Casal do Láparo
+h|2|||~|Riba Fria brook|Bach von Riba Fria|water:Ribeiro de Riba Fria
+r|2|1614|||Pegões Aqueduct|Aquädukt von Pegões|line:-8.422152,39.603390 -8.421731,39.603292 -8.421311,39.603205 -8.420303,39.603195|Completed in 1614, six kilometres long.|1614 vollendet, sechs Kilometer lang.
+w|0|1160|||Castle wall|Burgmauer|line:-8.418084,39.603752 -8.417907,39.603681 -8.417655,39.603542 -8.417424,39.603503 -8.417319,39.603519 -8.417286,39.603341 -8.417487,39.603114 -8.417403,39.602920 -8.417256,39.602758 -8.417025,39.602629 -8.416836,39.602515 -8.417109,39.602444 -8.417613,39.602347 -8.417781,39.602379 -8.418202,39.602629 -8.418454,39.602726 -8.418693,39.602532 -8.418874,39.602554 -8.419252,39.602629|Gualdim Pais, master of the Templars, built the castle in 1160. In 1190 it held out against the Almohads.|Gualdim Pais, Meister der Templer, baute die Burg 1160. 1190 hielt sie den Almohaden stand.
+w|2|1530||~|Convent wall|Klostermauer|line:-8.420534,39.603966 -8.420714,39.603762 -8.420731,39.603114 -8.420786,39.602969 -8.420609,39.602849 -8.420303,39.602771 -8.419273,39.602765
+f|1|1160||~|Keep|Bergfried|at:-8.417716,39.603478,69
+f|2|1160||~|Tower of Saint Catherine|Katharinenturm|at:-8.416873,39.602499,39
+f|2|1160||~|Tower of the Countess|Turm der Gräfin|at:-8.419272,39.602622,65
+x|0|1530||~|Convent of Christ|Christuskonvent|at:-8.419928,39.603594,11292|Seat of the Order of Christ, which took over the Templars’ lands in Portugal in 1319. Henry the Navigator led it from 1420.|Sitz des Christusordens, der 1319 die Güter der Templer in Portugal übernahm. Heinrich der Seefahrer leitete ihn ab 1420.
+t|0|1190|||Charola, round church of the Templars|Charola, Rundkirche der Templer|circle:-8.419021,39.603639,13|Built from around 1160 to 1190 and completed by 1250.|Von etwa 1160 bis 1190 gebaut und bis 1250 vollendet.
+t|0|1515|||Nave with the chapter window|Langhaus mit dem Kapitelfenster|rect:-8.419219,39.603623,20,13,90
+a|1|1420||~|Cloister of the cemetery|Friedhofskreuzgang|l:-8.418727,39.603772
+a|1|1433||~|Cloister of the laundry|Waschkreuzgang|l:-8.418487,39.603665
+a|0|1562||~|Great Cloister of John III|Großer Kreuzgang Johanns III.|l:-8.419378,39.603380
+a|1|1530||~|Cloister of Saint Barbara|Barbarakreuzgang|l:-8.419441,39.603616
+a|1|1540||~|Guest cloister|Gästekreuzgang|l:-8.419408,39.603827
+a|1|1540||~|Cloister of the Micha (bread for the poor)|Micha-Kreuzgang (Brot für die Armen)|l:-8.419916,39.603843
+a|1|1540||~|Cloister of the Crows|Rabenkreuzgang|l:-8.419903,39.603438
+x|1|1530||~|Unfinished chapter house|Unvollendeter Kapitelsaal|at:-8.419181,39.603129,319
+b|1|1420||~|Palace of Henry the Navigator|Palast Heinrichs des Seefahrers|at:-8.418188,39.603528,674
+t|1|1550||~|Chapel of the Immaculate Conception|Kapelle der Unbefleckten Empfängnis|at:-8.416850,39.605862,232

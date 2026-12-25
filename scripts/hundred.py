@@ -272,7 +272,7 @@ def period(year,first,last,land,coast,near,kingdom,units,features):
     islands=unary_union([box(-2.27,49.14,-1.99,49.28),box(-2.7,49.38,-2.32,49.53),box(-2.27,49.65,-2.13,49.75)]) # Channel Islands
     for entry in areas:entry[1]=exact(entry[1].union(islands) if entry[0][0]=='England' else entry[1].difference(islands))
     # Lines that follow French districts are fine already.
-    arcs=[l.simplify(.008) if near.contains(l.interpolate(.5,normalized=True)) else smooth(l) for l in parts(linemerge(shapely.union_all([a.boundary for _,a in areas],grid_size=1e-4)),'LineString')]
+    arcs=[l.simplify(.008) if near.contains(l.interpolate(.5,normalized=True)) else smooth(l).simplify(.006) for l in parts(linemerge(shapely.union_all([a.boundary for _,a in areas],grid_size=1e-4)),'LineString')]
     owners=[a for _,a in areas];shapely.prepare(owners)
     cells=[[] for _ in areas]
     for cell in polygonize(shapely.union_all(arcs,grid_size=1e-4)):

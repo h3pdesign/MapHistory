@@ -6,6 +6,8 @@ import {begin,read,shape,slim,strength,tappable} from './vectorMap.js'
 //   sides   {letter: [colour, English name, German name]}
 //   usual   number of the stage for a view of all years
 //   shows   {campaign: number of its stage}
+//   note    optional line below the key in English and German, in place of that on fronts
+//   plain   true if land that a side holds is not marked as occupied
 //   zones   list of zones, each a list of rings in 1/1000 of a degree. A zone reaches beyond its state, whose
 //           outline cuts it off
 //   stages  [date, English name, German name, states, fronts, names]
@@ -26,7 +28,7 @@ export function dateText(date,german){
   return new Intl.DateTimeFormat(german?'de':'en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(Date.UTC(y,m-1,d))
 }
 export function heldLand(draw,id,campaigns){
-  let data,held=null,buttons=[],play,playing,now=-1
+  let data,held=null,last=null,buttons=[],play,playing,now=-1
   async function load(){
     const {stages,zones,...rest}=await read(id+'/stages'),lands=zones.map(rings=>rings.map(r=>shape(r,1000)))
     data={...rest,stages:stages.map(([date,en,de,states,fronts,names])=>[date,en,de,
@@ -36,9 +38,12 @@ export function heldLand(draw,id,campaigns){
         return Object.assign(item,{about:{names:entry,dates:[dateText(date),dateText(date,true)],colour:ink,kind:'f',points:item.points}})
       }),names])}
   }
-  // A stage that someone chose stays until the visible years change.
+  // A stage that someone chose stays until the visible years change. A slow page may still draw the years from before.
+  const same=(a,b)=>a?.[0]===b?.[0]&&a?.[1]===b?.[1]
   function current(years){
-    if(held&&(campaigns.chosen()||years&&(held.span[0]!==years[0]||held.span[1]!==years[1])))held=null
+    if(held&&years&&same(held.span,years))held.before=null
+    else if(held&&(campaigns.chosen()||years&&!(held.before&&same(held.before,years))))held=null
+    last=years
     const next=held?held.at:data.shows[campaigns.chosen()?.id]??stageOf(data,years)
     if(next!==now){now=next;mark()}
     return data.stages[now]
@@ -53,7 +58,7 @@ export function heldLand(draw,id,campaigns){
     if(!state)return false
     const {own,holder,parts}=state
     const paint=side=>{
-      const occupied=side!==own&&side!=='-'
+      const occupied=!data.plain&&side!==own&&side!=='-'
       ctx.globalAlpha=alpha*.42;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
       ctx.globalAlpha=alpha*(side==='-'?.4:occupied?.5:.72);ctx.fillStyle=data.sides[side][0];ctx.fill('evenodd')
     }
@@ -109,7 +114,8 @@ export function heldLand(draw,id,campaigns){
     function show(at){
       const year=+data.stages[at][0].slice(0,4)
       campaigns.pick(null)
-      held={at,span:api.setYears(year,year)}
+      const before=last
+      held={at,before,span:api.setYears(year,year)}
       draw()
     }
     buttons=data.stages.map(([date,...name],at)=>{
@@ -134,7 +140,7 @@ export function heldLand(draw,id,campaigns){
     mark()
     list.append(play,...buttons)
     key.append(...Object.values(data.sides).map(([colour,...name])=>{const s=make('span',name[german]);s.style.setProperty('--tone',colour);return s}))
-    key.append(make('small',german?'Blasser: besetztes Land. Dunkle Linien: Fronten.':'Paler: occupied land. Dark lines: fronts.'))
+    key.append(make('small',data.note?data.note[german]:german?'Blasser: besetztes Land. Dunkle Linien: Fronten.':'Paler: occupied land. Dark lines: fronts.'))
     host.append(heading,list,key)
   }
   function label(){

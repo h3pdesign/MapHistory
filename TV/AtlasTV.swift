@@ -271,8 +271,8 @@ private struct EventLayout {
     init(_ model:AtlasModel,_ projection:WorldProjection,german:Bool,crosshair:Bool) {
         guard !model.ranked.isEmpty else {return}
         let selected=model.selected,size=projection.size
-        // The maps of the World Wars write their date at the top.
-        let k=DrawnPicture.points,date=["ww1","ww2"].contains(model.chart.id) ? CGRect(x:size.width/2-135*k,y:0,width:270*k,height:58*k):CGRect.null
+        // Maps that tell who held the land by date write it at the top.
+        let k=DrawnPicture.points,date=["ww1","ww2","stuart","roses"].contains(model.chart.id) ? CGRect(x:size.width/2-135*k,y:0,width:270*k,height:58*k):CGRect.null
         for group in model.groups(projection).reversed() {
             let active=selected.flatMap { s in group.items.first { $0.id==s.id } },event=active ?? group.items[0],count=group.items.count
             guard let p=projection.point(active?.position ?? group.point),projection.visible(p,margin:30) else {continue}
@@ -389,7 +389,14 @@ private struct MapSettings: View {
                 if model.chart.vector {
                     Switch(title:tr("Routes","Routen"),on:$model.routes)
                     Switch(title:tr("Roads","Straßen"),on:$model.roads)
-                    if !model.discovery {Switch(title:tr("Railways","Eisenbahnen"),on:$model.rails)}
+                    if !model.discovery {
+                        Switch(title:tr("Railways","Eisenbahnen"),on:$model.rails)
+                        Switch(title:tr("Small towns","Kleine Orte"),on:$model.smallTowns)
+                        if model.offersFaiths {
+                            Switch(title:tr("Protestant","Protestantisch"),on:$model.protestant)
+                            Switch(title:tr("Catholic","Katholisch"),on:$model.catholic)
+                        }
+                    }
                     if !model.discovery,let panel=DrawnMap.shared.panel {MapPartView(part:panel)}
                 }
                 if !model.discovery {

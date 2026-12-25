@@ -1,0 +1,115 @@
+# Campaigns of the wars in England, Scotland and Ireland, 1639 to 1652. Format in scripts/campaigns.py.
+# Dates follow the Julian calendar, ten days behind most of Europe, with the year from 1 January.
+# Stops and dates after S. R. Gardiner, History of the Great Civil War and History of the Commonwealth and Protectorate.
+# Routes join documented stops. Their course in between is approximate. data/campaigns/britain.txt shares some of them.
+title | Campaigns | Feldzüge
+side K | #a8352b | The king and his allies | Der König und seine Verbündeten
+side P | #2f6890 | Parliament and Commonwealth | Parlament und Commonwealth
+side C | #a8701a | Scottish Covenanters | Schottische Covenanters
+side I | #3f7a3d | Irish Confederates | Irische Konföderierte
+
+= bishops | 1639-1640 | -2.2,55.3,30 | Bishops’ Wars 1639–40 | Bischofskriege 1639–40
+K a 1639 | Charles I | Karl I. | March–June 1639 | März–Juni 1639 | London -.12,51.507; York -1.082,53.962; Newcastle -1.61,54.969; Berwick -2.005,55.771; Birks -2.08,55.745
+C a 1639 | Alexander Leslie | Alexander Leslie | May–June 1639 | Mai–Juni 1639 | Edinburgh -3.2,55.949; Dunbar -2.516,56; Duns Law -2.35,55.785
+C a 1640 | Alexander Leslie | Alexander Leslie | August 1640 | August 1640 | Duns Law -2.35,55.785; Coldstream -2.25,55.65; Newburn -1.75,54.987; Newcastle -1.61,54.969; Durham -1.575,54.775
+
+= edgehill | 1642 | -1.6,52.3,40 | Edgehill 1642 | Edgehill 1642
+K a | Charles I | Karl I. | August–October 1642 | August–Oktober 1642 | York -1.082,53.962; Nottingham -1.15,52.95; Derby -1.477,52.922; Stafford -2.117,52.807; Shrewsbury -2.754,52.708; Bridgnorth -2.419,52.535; Wolverhampton -2.128,52.587; Kenilworth -1.592,52.348; Edgcote -1.27,52.118; Edgehill -1.49,52.142
+K a | March on London | Marsch auf London | October–November 1642 | Oktober–November 1642 | Edgehill -1.49,52.142; Banbury -1.34,52.062; Oxford -1.257,51.754; Reading -.973,51.456; Brentford -.309,51.483; Turnham Green -.257,51.493
+K r | Return to Oxford | Rückzug nach Oxford | November 1642 | November 1642 | Turnham Green -.257,51.493; Reading -.973,51.456; Oxford -1.257,51.754
+P a | Earl of Essex | Graf von Essex | September–October 1642 | September–Oktober 1642 | London -.12,51.507; St Albans -.339,51.75; Northampton -.897,52.237; Worcester -2.22,52.193; Edgehill -1.49,52.142
+P r | Essex returns to London | Essex kehrt nach London zurück | October–November 1642 | Oktober–November 1642 | Edgehill -1.49,52.142; Warwick -1.585,52.28; Northampton -.897,52.237; St Albans -.339,51.75; London -.12,51.507; Turnham Green -.257,51.493
+
+= north1643 | 1642-1643 | -1,53.6,45 | War in the north 1643 | Krieg im Norden 1643
+K a | Earl of Newcastle | Graf von Newcastle | December 1642–June 1643 | Dezember 1642–Juni 1643 | Newcastle -1.61,54.969; Durham -1.575,54.775; York -1.082,53.962; Tadcaster -1.262,53.884; Pontefract -1.304,53.695; Wakefield -1.498,53.683; Adwalton Moor -1.678,53.757; Bradford -1.752,53.795
+K a 1643 | Newcastle in Lincolnshire | Newcastle in Lincolnshire | July–August 1643 | Juli–August 1643 | Bradford -1.752,53.795; Gainsborough -.773,53.4; Lincoln -.538,53.234
+K a 1643 | Siege of Hull | Belagerung von Hull | August–October 1643 | August–Oktober 1643 | Lincoln -.538,53.234; Gainsborough -.773,53.4; Beverley -.43,53.843; Hull -.332,53.744
+K a 1643 | Queen Henrietta Maria | Königin Henrietta Maria | February–July 1643 | Februar–Juli 1643 | Bridlington Quay -.19,54.083; York -1.082,53.962; Pontefract -1.304,53.695; Newark -.81,53.077; Ashby-de-la-Zouch -1.476,52.746; Stratford-upon-Avon -1.708,52.192; Edgehill -1.49,52.142; Oxford -1.257,51.754
+P r 1643 | The Fairfaxes retreat | Rückzug der Fairfax | July 1643 | Juli 1643 | Bradford -1.752,53.795; Leeds -1.549,53.797; Selby -1.066,53.783; Hull -.332,53.744
+P a 1643 | Oliver Cromwell | Oliver Cromwell | May–October 1643 | Mai–Oktober 1643 | Cambridge .12,52.205; Huntingdon -.184,52.331; Grantham -.641,52.912; Gainsborough -.773,53.4; Lincoln -.538,53.234; Boston -.024,52.978; Winceby -.035,53.2
+
+= west1643 | 1643 | -3,51,45 | War in the west 1643 | Krieg im Westen 1643
+K a | Sir Ralph Hopton | Sir Ralph Hopton | January–July 1643 | Januar–Juli 1643 | Bodmin -4.72,50.471; Braddock Down -4.571,50.439; Launceston -4.36,50.637; Stratton -4.521,50.836; Okehampton -4.0,50.738; Chard -2.963,50.873; Taunton -3.103,51.015; Wells -2.647,51.209; Lansdown -2.4,51.437; Chippenham -2.118,51.459; Devizes -1.995,51.352; Roundway Down -1.98,51.385
+K a | Prince Rupert takes Bristol | Prinz Ruprecht nimmt Bristol | July 1643 | Juli 1643 | Oxford -1.257,51.754; Cirencester -1.97,51.717; Bristol -2.59,51.455
+K a | Prince Maurice | Prinz Moritz | August–October 1643 | August–Oktober 1643 | Bristol -2.59,51.455; Dorchester -2.436,50.715; Exeter -3.53,50.722; Dartmouth -3.579,50.351; Plymouth -4.14,50.371
+P a | Sir William Waller | Sir William Waller | March–July 1643 | März–Juli 1643 | Bristol -2.59,51.455; Malmesbury -2.098,51.584; Gloucester -2.244,51.864; Hereford -2.716,52.056; Gloucester -2.244,51.864; Bristol -2.59,51.455; Bath -2.36,51.381; Lansdown -2.4,51.437; Bath -2.36,51.381; Devizes -1.995,51.352; Roundway Down -1.98,51.385
+P a | Earl of Stamford | Graf von Stamford | May 1643 | Mai 1643 | Exeter -3.53,50.722; Okehampton -4.0,50.738; Stratton -4.521,50.836
+
+= gloucester | 1643 | -1.4,51.75,55 | Gloucester and Newbury 1643 | Gloucester und Newbury 1643
+K a | Charles I | Karl I. | August–September 1643 | August–September 1643 | Oxford -1.257,51.754; Cirencester -1.97,51.717; Gloucester -2.244,51.864; Evesham -1.946,52.093; Swindon -1.78,51.556; Newbury -1.35,51.388
+K r | Return to Oxford | Rückzug nach Oxford | September 1643 | September 1643 | Newbury -1.35,51.388; Oxford -1.257,51.754
+P a | Essex relieves Gloucester | Essex entsetzt Gloucester | August–September 1643 | August–September 1643 | London -.12,51.507; Aylesbury -.81,51.816; Stow-on-the-Wold -1.722,51.93; Cheltenham -2.078,51.9; Gloucester -2.244,51.864
+P r | Essex marches home | Heimmarsch von Essex | September 1643 | September 1643 | Gloucester -2.244,51.864; Tewkesbury -2.158,51.993; Cirencester -1.97,51.717; Aldbourne Chase -1.62,51.48; Hungerford -1.517,51.415; Newbury -1.35,51.388; Reading -.973,51.456; London -.12,51.507
+
+= marston | 1644 | -1.8,54,30 | Marston Moor 1644 | Marston Moor 1644
+K a | Prince Rupert | Prinz Ruprecht | May–July 1644 | Mai–Juli 1644 | Shrewsbury -2.754,52.708; Whitchurch -2.683,52.969; Stockport -2.158,53.41; Bolton -2.43,53.578; Wigan -2.632,53.545; Liverpool -2.99,53.405; Preston -2.7,53.76; Clitheroe -2.392,53.871; Skipton -2.016,53.963; Knaresborough -1.468,54.008; Boroughbridge -1.397,54.093; York -1.082,53.962; Marston Moor -1.26,53.962
+K r | Rupert returns to Chester | Ruprecht kehrt nach Chester zurück | July 1644 | Juli 1644 | Marston Moor -1.26,53.962; York -1.082,53.962; Richmond -1.737,54.404; Preston -2.7,53.76; Chester -2.892,53.19
+C a | Earl of Leven | Graf von Leven | January–July 1644 | Januar–Juli 1644 | Berwick -2.005,55.771; Alnwick -1.707,55.413; Newcastle -1.61,54.969; Sunderland -1.38,54.905; Durham -1.575,54.775; York -1.082,53.962; Marston Moor -1.26,53.962
+P a | The Fairfaxes | Die Fairfax | January–July 1644 | Januar–Juli 1644 | Nantwich -2.522,53.067; Leeds -1.549,53.797; Selby -1.066,53.783; York -1.082,53.962; Marston Moor -1.26,53.962
+P a | Manchester and Cromwell | Manchester und Cromwell | May–July 1644 | Mai–Juli 1644 | Cambridge .12,52.205; Lincoln -.538,53.234; Gainsborough -.773,53.4; Selby -1.066,53.783; York -1.082,53.962; Marston Moor -1.26,53.962
+
+= lostwithiel | 1644 | -2.9,51.3,32 | Lostwithiel and Newbury 1644 | Lostwithiel und Newbury 1644
+K a | Charles I | Karl I. | June–September 1644 | Juni–September 1644 | Oxford -1.257,51.754; Worcester -2.22,52.193; Bewdley -2.316,52.375; Oxford -1.257,51.754; Buckingham -.987,52; Cropredy Bridge -1.303,52.115; Evesham -1.946,52.093; Bath -2.36,51.381; Exeter -3.53,50.722; Launceston -4.36,50.637; Lostwithiel -4.669,50.408
+K a | The king returns | Rückweg des Königs | September–November 1644 | September–November 1644 | Lostwithiel -4.669,50.408; Tavistock -4.144,50.55; Exeter -3.53,50.722; Chard -2.963,50.873; Blandford -2.16,50.857; Salisbury -1.795,51.069; Andover -1.48,51.208; Newbury -1.35,51.388; Oxford -1.257,51.754
+P a | Earl of Essex | Graf von Essex | May–September 1644 | Mai–September 1644 | Reading -.973,51.456; Abingdon -1.283,51.671; Salisbury -1.795,51.069; Dorchester -2.436,50.715; Lyme Regis -2.936,50.725; Tavistock -4.144,50.55; Bodmin -4.72,50.471; Lostwithiel -4.669,50.408; Fowey -4.637,50.336
+P a | Sir William Waller | Sir William Waller | May–June 1644 | Mai–Juni 1644 | Abingdon -1.283,51.671; Evesham -1.946,52.093; Gloucester -2.244,51.864; Cropredy Bridge -1.303,52.115
+P a | Manchester and Waller | Manchester und Waller | October 1644 | Oktober 1644 | Reading -.973,51.456; Basingstoke -1.087,51.266; Newbury -1.35,51.388
+
+= montrose | 1644-1645 | -4,56.7,30 | Montrose 1644–45 | Montrose 1644–45
+K s 1644 | Alasdair MacColla from Ireland | Alasdair MacColla aus Irland | June–July 1644 | Juni–Juli 1644 | Waterford Harbour -6.95,52.1; Ardnamurchan -6.2,56.73
+K a | Marquis of Montrose | Marquis von Montrose | August 1644–February 1645 | August 1644–Februar 1645 | Blair Castle -3.846,56.767; Tippermuir -3.52,56.387; Perth -3.43,56.395; Aberdeen -2.095,57.149; Fyvie -2.395,57.44; Blair Castle -3.846,56.767; Inveraray -5.073,56.231; Fort Augustus -4.679,57.144; Inverlochy -5.082,56.832
+K a 1645 | Marquis of Montrose | Marquis von Montrose | February–August 1645 | Februar–August 1645 | Inverlochy -5.082,56.832; Elgin -3.315,57.65; Dundee -2.97,56.462; Auldearn -3.81,57.574; Alford -2.72,57.24; Dunkeld -3.585,56.565; Kilsyth -4.05,55.985
+K a 1645 | March to the border | Marsch zur Grenze | August–September 1645 | August–September 1645 | Kilsyth -4.05,55.985; Bothwell -4.07,55.803; Kelso -2.433,55.598; Philiphaugh -2.873,55.54
+C a 1645 | David Leslie | David Leslie | September 1645 | September 1645 | Berwick -2.005,55.771; Philiphaugh -2.873,55.54
+
+= naseby | 1645 | -1.8,52.1,35 | Naseby and Langport 1645 | Naseby und Langport 1645
+K a | Charles I and Rupert | Karl I. und Ruprecht | May–June 1645 | Mai–Juni 1645 | Oxford -1.257,51.754; Stow-on-the-Wold -1.722,51.93; Evesham -1.946,52.093; Market Drayton -2.485,52.905; Ashby-de-la-Zouch -1.476,52.746; Leicester -1.13,52.635; Daventry -1.161,52.257; Harborough -.92,52.478; Naseby -.99,52.415
+K r | Flight into Wales | Flucht nach Wales | June 1645 | Juni 1645 | Naseby -.99,52.415; Leicester -1.13,52.635; Lichfield -1.827,52.683; Hereford -2.716,52.056; Raglan -2.85,51.77
+P a | Fairfax and the New Model Army | Fairfax und die New Model Army | April–June 1645 | April–Juni 1645 | Windsor -.61,51.482; Salisbury -1.795,51.069; Blandford -2.16,50.857; Newbury -1.35,51.388; Oxford -1.257,51.754; Buckingham -.987,52; Northampton -.897,52.237; Naseby -.99,52.415; Leicester -1.13,52.635
+P a | Fairfax in the west | Fairfax im Westen | June–September 1645 | Juni–September 1645 | Leicester -1.13,52.635; Warwick -1.585,52.28; Salisbury -1.795,51.069; Blandford -2.16,50.857; Langport -2.82,51.035; Bridgwater -3.003,51.128; Bath -2.36,51.381; Sherborne -2.517,50.947; Bristol -2.59,51.455
+
+= endgame | 1645-1646 | -2.4,52,28 | End of the first war 1645–46 | Ende des ersten Kriegs 1645–46
+K a 1645 | Charles I | Karl I. | August–November 1645 | August–November 1645 | Cardiff -3.18,51.483; Welbeck -1.156,53.262; Doncaster -1.13,53.523; Huntingdon -.184,52.331; Oxford -1.257,51.754; Hereford -2.716,52.056; Raglan -2.85,51.77; Rowton Heath -2.815,53.161; Denbigh -3.416,53.184; Newark -.81,53.077; Oxford -1.257,51.754
+K r 1646 | The king flees to the Scots | Flucht des Königs zu den Schotten | April–May 1646 | April–Mai 1646 | Oxford -1.257,51.754; St Albans -.339,51.75; Downham .376,52.602; Melton Mowbray -.886,52.766; Stamford -.48,52.652; Southwell -.955,53.077; Newark -.81,53.077; Newcastle -1.61,54.969
+P a | Fairfax takes the west | Fairfax erobert den Westen | October 1645–March 1646 | Oktober 1645–März 1646 | Bristol -2.59,51.455; Tiverton -3.491,50.903; Exeter -3.53,50.722; Dartmouth -3.579,50.351; Torrington -4.143,50.953; Launceston -4.36,50.637; Bodmin -4.72,50.471; Truro -5.051,50.263
+P a 1645 | Oliver Cromwell | Oliver Cromwell | September–October 1645 | September–Oktober 1645 | Bristol -2.59,51.455; Devizes -1.995,51.352; Winchester -1.313,51.06; Basing House -1.049,51.271
+
+= captive | 1647-1649 | -1,52.3,28 | The captive king 1647–49 | Der gefangene König 1647–49
+K j 1647 | Charles I as a prisoner | Karl I. als Gefangener | February–November 1647 | Februar–November 1647 | Newcastle -1.61,54.969; Durham -1.575,54.775; Leeds -1.549,53.797; Holmby House -.99,52.305; Newmarket .405,52.245; Royston -.02,52.048; Hatfield -.227,51.763; Windsor -.61,51.482; Caversham -.973,51.47; Woburn -.62,51.988; Hampton Court -.337,51.403
+K j 1647 | Escape to the Isle of Wight | Flucht auf die Insel Wight | November 1647 | November 1647 | Hampton Court -.337,51.403; Titchfield -1.238,50.856; Carisbrooke -1.313,50.687
+K j 1648-1649 | To the scaffold | Auf das Schafott | December 1648–January 1649 | Dezember 1648–Januar 1649 | Carisbrooke -1.313,50.687; Hurst Castle -1.551,50.706; Winchester -1.313,51.06; Farnham -.8,51.215; Windsor -.61,51.482; London -.12,51.507
+
+= second | 1648 | -2,53,18 | Second Civil War 1648 | Zweiter Bürgerkrieg 1648
+C a | Duke of Hamilton | Herzog von Hamilton | July–August 1648 | Juli–August 1648 | Carlisle -2.938,54.895; Appleby -2.49,54.578; Kendal -2.745,54.328; Preston -2.7,53.76; Winwick -2.6,53.43; Warrington -2.595,53.385; Uttoxeter -1.865,52.898
+P a | Cromwell in Wales | Cromwell in Wales | May–July 1648 | Mai–Juli 1648 | Gloucester -2.244,51.864; Chepstow -2.674,51.644; Cardiff -3.18,51.483; Pembroke -4.916,51.675
+P a | Cromwell to Preston | Cromwell nach Preston | July–August 1648 | Juli–August 1648 | Pembroke -4.916,51.675; Gloucester -2.244,51.864; Leicester -1.13,52.635; Doncaster -1.13,53.523; Knaresborough -1.468,54.008; Skipton -2.016,53.963; Clitheroe -2.392,53.871; Preston -2.7,53.76; Warrington -2.595,53.385
+P a | Cromwell to Edinburgh | Cromwell nach Edinburgh | August–October 1648 | August–Oktober 1648 | Preston -2.7,53.76; Durham -1.575,54.775; Berwick -2.005,55.771; Edinburgh -3.2,55.949
+P a | Sir Thomas Fairfax | Sir Thomas Fairfax | May–August 1648 | Mai–August 1648 | London -.12,51.507; Maidstone .52,51.274; Rochester .505,51.389; Colchester .9,51.89
+K a | Royalists of Kent and Essex | Royalisten aus Kent und Essex | June 1648 | Juni 1648 | Maidstone .52,51.274; Rochester .505,51.389; Bow Bridge -.015,51.528; Chelmsford .47,51.735; Colchester .9,51.89
+
+= confederates | 1642-1648 | -7.2,53.4,24 | Confederate War in Ireland 1642–48 | Krieg der Konföderierten in Irland 1642–48
+I a 1646 | Owen Roe O’Neill | Owen Roe O’Neill | May–June 1646 | Mai–Juni 1646 | Cavan -7.362,53.99; Loughgall -6.61,54.407; Benburb -6.74,54.413
+I a 1647 | Thomas Preston | Thomas Preston | July–August 1647 | Juli–August 1647 | Kilkenny -7.254,52.654; Trim -6.79,53.555; Dungan’s Hill -6.72,53.45
+I a 1647 | Viscount Taaffe | Viscount Taaffe | November 1647 | November 1647 | Kilkenny -7.254,52.654; Cashel -7.886,52.516; Knocknanuss -8.831,52.186
+C s 1642 | Scottish army of Monro | Schottisches Heer unter Monro | April 1642 | April 1642 | Ayr -4.66,55.46; Carrickfergus Bay -5.75,54.69
+C a 1646 | Robert Monro | Robert Monro | June 1646 | Juni 1646 | Carrickfergus -5.81,54.716; Lisburn -6.043,54.512; Benburb -6.74,54.413
+P a 1647 | Michael Jones | Michael Jones | August 1647 | August 1647 | Dublin -6.27,53.344; Dungan’s Hill -6.72,53.45
+P a 1647 | Baron Inchiquin | Baron Inchiquin | September–November 1647 | September–November 1647 | Cork -8.47,51.898; Cashel -7.886,52.516; Mallow -8.65,52.134; Knocknanuss -8.831,52.186
+
+= ireland1649 | 1649-1652 | -7.4,53.2,24 | Conquest of Ireland 1649–52 | Eroberung Irlands 1649–52
+K a 1649 | Marquis of Ormond | Marquis von Ormond | June–August 1649 | Juni–August 1649 | Kilkenny -7.254,52.654; Trim -6.79,53.555; Rathmines -6.262,53.32
+P s 1649 | Oliver Cromwell | Oliver Cromwell | August 1649 | August 1649 | Milford Haven -5.05,51.69; Dublin Bay -6.1,53.34
+P a 1649 | Cromwell in the east | Cromwell im Osten | September–December 1649 | September–Dezember 1649 | Dublin -6.27,53.344; Drogheda -6.35,53.715; Dublin -6.27,53.344; Wexford -6.46,52.337; New Ross -6.94,52.396; Waterford -7.11,52.259; Dungarvan -7.62,52.088; Youghal -7.85,51.954
+P a 1650 | Cromwell in Munster | Cromwell in Munster | January–May 1650 | Januar–Mai 1650 | Youghal -7.85,51.954; Mallow -8.65,52.134; Fethard -7.695,52.465; Cashel -7.886,52.516; Kilkenny -7.254,52.654; Clonmel -7.704,52.355; Youghal -7.85,51.954
+P a 1650 | Sir Charles Coote | Sir Charles Coote | June 1650 | Juni 1650 | Londonderry -7.32,54.995; Scarrifholis -7.79,54.94
+P a 1651 | Ireton to Limerick | Ireton nach Limerick | June–October 1651 | Juni–Oktober 1651 | Cashel -7.886,52.516; Portumna -8.218,53.089; Limerick -8.624,52.664
+P a 1651-1652 | Coote to Galway | Coote nach Galway | June 1651–April 1652 | Juni 1651–April 1652 | Athlone -7.94,53.423; Portumna -8.218,53.089; Galway -9.053,53.274
+
+= dunbar | 1650-1651 | -3,54.8,16 | Dunbar and Worcester 1650–51 | Dunbar und Worcester 1650–51
+K a 1650 | Last campaign of Montrose | Letzter Feldzug von Montrose | April 1650 | April 1650 | Thurso -3.52,58.595; Carbisdale -4.41,57.925
+P a 1650 | Oliver Cromwell | Oliver Cromwell | July–December 1650 | Juli–Dezember 1650 | Berwick -2.005,55.771; Dunbar -2.516,56; Musselburgh -3.05,55.942; Dunbar -2.516,56; Edinburgh -3.2,55.949; Stirling -3.947,56.124; Edinburgh -3.2,55.949; Hamilton -4.05,55.775; Edinburgh -3.2,55.949
+P a 1651 | Cromwell to Worcester | Cromwell nach Worcester | July–September 1651 | Juli–September 1651 | Edinburgh -3.2,55.949; Queensferry -3.4,55.99; Inverkeithing -3.4,56.03; Perth -3.43,56.395; Edinburgh -3.2,55.949; Newcastle -1.61,54.969; Catterick -1.63,54.377; Doncaster -1.13,53.523; Coventry -1.51,52.408; Stratford-upon-Avon -1.708,52.192; Evesham -1.946,52.093; Worcester -2.22,52.193
+P a 1651 | George Monck | George Monck | August–September 1651 | August–September 1651 | Stirling -3.947,56.124; Dundee -2.97,56.462; Aberdeen -2.095,57.149
+C a 1651 | Charles II and the Scots | Karl II. und die Schotten | July–September 1651 | Juli–September 1651 | Stirling -3.947,56.124; Carlisle -2.938,54.895; Kendal -2.745,54.328; Preston -2.7,53.76; Warrington -2.595,53.385; Worcester -2.22,52.193
+K r 1651 | Escape of Charles II | Flucht Karls II. | September–October 1651 | September–Oktober 1651 | Worcester -2.22,52.193; Boscobel -2.241,52.672; Bentley Hall -2.03,52.6; Stratford-upon-Avon -1.708,52.192; Abbots Leigh -2.66,51.462; Trent -2.585,50.962; Charmouth -2.9,50.74; Trent -2.585,50.962; Heale House -1.83,51.13; Shoreham -.27,50.832
+K s 1651 | Crossing to France | Überfahrt nach Frankreich | October 1651 | Oktober 1651 | Shoreham -.27,50.832; off Fécamp .33,49.78

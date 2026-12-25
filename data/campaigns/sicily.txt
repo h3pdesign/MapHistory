@@ -1,0 +1,87 @@
+# Journeys, wars and fleets of the Normans in the south, 1016 to 1194, and of Frederick II. scripts/campaigns.py describes the format.
+# Stops are places named in the sources of docs/historical-maps.md. The ways between them are approximate.
+title | Journeys, wars and fleets | Reisen, Kriege und Flotten
+side N | #a4321f | Normans and Kingdom of Sicily | Normannen und Königreich Sizilien
+side B | #7a4a86 | Byzantium | Byzanz
+side H | #8a6d14 | Holy Roman Empire | Heiliges Römisches Reich
+side P | #1f6f8b | Pisa, Genoa and the papacy | Pisa, Genua und Papsttum
+side M | #2f7a4f | Muslim fleets and armies | Muslimische Flotten und Heere
+
+= hauteville | 1016-1061 | 9,45,9 | 1016–1061 From Normandy to the south | 1016–1061 Von der Normandie in den Süden
+N j | Normans to southern Italy | Normannen nach Süditalien | from 1016 | ab 1016 | Hauteville -1.55,49.13; Paris 2.35,48.86; Dijon 5.04,47.32; Great St Bernard 7.17,45.87; Pavia 9.16,45.19; Lucca 10.5,43.84; Rome 12.48,41.9; Capua 14.213,41.107
+N j | Pilgrims to Monte Sant’Angelo | Pilger zum Monte Sant’Angelo | from 1016 | ab 1016 | Capua 14.213,41.107; Benevento 14.781,41.13; Troia 15.31,41.36; Siponto 15.89,41.61; Monte Sant’Angelo 15.955,41.708
+
+= melo1017 | 1017-1018 | 15.6,41.3,60 | 1017–1018 Revolt of Melo | 1017–1018 Aufstand des Melo
+N a | Melo and the first Normans | Melo und die ersten Normannen | Spring – summer 1017 | Frühjahr – Sommer 1017 | Capua 14.213,41.107; Benevento 14.781,41.13; Arenula 15.05,41.78; Civitate 15.263,41.76; Vaccarizza 15.42,41.4; Trani 16.418,41.28
+B a | Basil Boioannes | Basileios Boioannes | October 1018 | Oktober 1018 | Bari 16.87,41.13; Trani 16.418,41.28; Cannae 16.152,41.296
+N r | Melo flees to the emperor | Melo flieht zum Kaiser | 1018 – 1020 | 1018 – 1020 | Cannae 16.152,41.296; Benevento 14.781,41.13; Rome 12.48,41.9; Verona 10.99,45.44; Brenner 11.5,47; Bamberg 10.89,49.89
+
+= maniakes1038 | 1038-1040 | 15.6,38.3,36 | 1038–1040 Byzantium attacks Sicily | 1038–1040 Byzanz greift Sizilien an
+B s | George Maniakes | Georg Maniakes | 1038 | 1038 | Constantinople 28.97,41.0; Corfu 19.92,39.6; Reggio 15.63,38.11; Messina 15.565,38.19
+B a | Messina to Syracuse | Von Messina nach Syrakus | 1038 – 1040 | 1038 – 1040 | Messina 15.554,38.193; Rometta 15.414,38.171; Troina 14.597,37.785; Syracuse 15.293,37.06
+N j | Normans and Lombards join in | Normannen und Langobarden ziehen mit | 1038 | 1038 | Aversa 14.207,40.973; Salerno 14.76,40.68; Cosenza 16.254,39.288; Reggio 15.648,38.11
+
+= apulia1041 | 1041-1053 | 16,41,44 | 1041–1053 The Normans take Apulia | 1041–1053 Die Normannen nehmen Apulien
+N a 1041 | Arduin and the sons of Tancred | Arduin und die Söhne Tankreds | March – September 1041 | März – September 1041 | Aversa 14.207,40.973; Benevento 14.781,41.13; Melfi 15.653,40.996; Venosa 15.817,40.962; Cannae 16.152,41.296; Montepeloso 16.23,40.8
+N a 1045 | Drogo takes Bovino | Drogo nimmt Bovino | 1045 | 1045 | Venosa 15.817,40.962; Melfi 15.653,40.996; Bovino 15.342,41.251
+P a 1053 | Pope Leo IX | Papst Leo IX. | May – June 1053 | Mai – Juni 1053 | Rome 12.48,41.9; Montecassino 13.814,41.49; Benevento 14.781,41.13; Larino 14.91,41.8; Civitate 15.263,41.76
+N a 1053 | Humphrey, Richard and Robert | Humfred, Richard und Robert | June 1053 | Juni 1053 | Melfi 15.653,40.996; Troia 15.31,41.36; Civitate 15.263,41.76
+
+= calabria1057 | 1057-1060 | 16.4,39.4,40 | 1057–1060 Calabria | 1057–1060 Kalabrien
+N a | Robert Guiscard and Roger | Robert Guiskard und Roger | 1057 – 1060 | 1057 – 1060 | Melfi 15.653,40.996; San Marco Argentano 16.124,39.556; Cosenza 16.254,39.288; Mileto 16.067,38.608; Reggio 15.648,38.11
+
+= sicily1061 | 1061-1091 | 14.4,37.5,42 | 1061–1091 The conquest of Sicily | 1061–1091 Die Eroberung Siziliens
+N a 1061-1063 | Messina to Troina and Cerami | Von Messina nach Troina und Cerami | May 1061 – summer 1063 | Mai 1061 – Sommer 1063 | Reggio 15.648,38.11; Messina 15.554,38.193; Rometta 15.414,38.171; Paternò 14.896,37.569; Castrogiovanni 14.286,37.566; Troina 14.597,37.785; Cerami 14.507,37.81
+N a 1068-1072 | To Palermo | Nach Palermo | 1068 – January 1072 | 1068 – Januar 1072 | Troina 14.597,37.785; Petralia 14.09,37.8; Misilmeri 13.45,38.03; Palermo 13.36,38.111
+N s 1071 | Fleet from Bari to Palermo | Flotte von Bari nach Palermo | Summer 1071 | Sommer 1071 | Bari 16.87,41.14; Otranto 18.5,40.15; Reggio 15.63,38.11; Palermo 13.38,38.13
+N a 1072-1077 | Mazara and Trapani | Mazara und Trapani | 1072 – 1077 | 1072 – 1077 | Palermo 13.36,38.111; Mazara 12.588,37.652; Trapani 12.508,38.017
+N a 1079 | Siege of Taormina | Belagerung von Taormina | 1079 | 1079 | Troina 14.597,37.785; Randazzo 14.95,37.88; Taormina 15.287,37.852
+N a 1086-1091 | Syracuse, Agrigento and Noto | Syrakus, Agrigent und Noto | 1086 – 1091 | 1086 – 1091 | Troina 14.597,37.785; Catania 15.087,37.502; Syracuse 15.293,37.06; Agrigento 13.576,37.311; Castrogiovanni 14.286,37.566; Butera 14.184,37.19; Noto 15.025,36.944
+N s 1091 | Count Roger to Malta | Graf Roger nach Malta | July 1091 | Juli 1091 | Cape Passero 15.15,36.68; Gozo 14.3,36.02; Malta 14.52,35.9
+
+= mainland1071 | 1068-1084 | 15.6,41,30 | 1068–1084 Bari, Salerno and Rome | 1068–1084 Bari, Salerno und Rom
+N a 1068-1071 | Siege of Bari | Belagerung von Bari | August 1068 – April 1071 | August 1068 – April 1071 | Melfi 15.653,40.996; Venosa 15.817,40.962; Bari 16.87,41.13
+N a 1076 | Siege of Salerno | Belagerung von Salerno | May – December 1076 | Mai – Dezember 1076 | Melfi 15.653,40.996; Avellino 14.79,40.914; Salerno 14.76,40.68
+N a 1084 | Robert Guiscard frees the pope | Robert Guiskard befreit den Papst | May 1084 | Mai 1084 | Salerno 14.76,40.68; Capua 14.213,41.107; Montecassino 13.814,41.49; Rome 12.48,41.9
+
++ byzantium/normans1081 | L=N B=B
++ crusades/first1096:4 | C=N | 1096-1097 | 22,41,16 | 1096–97 Bohemond joins the crusade | 1096–97 Bohemund zieht auf den Kreuzzug
+
+= roger1127 | 1127-1139 | 15.3,40.4,24 | 1127–1139 Roger II unites the south | 1127–1139 Roger II. eint den Süden
+N s 1127 | Roger II to Salerno | Roger II. nach Salerno | August 1127 | August 1127 | Messina 15.565,38.19; Salerno 14.74,40.66
+N a 1127-1128 | Roger II becomes duke | Roger II. wird Herzog | 1127 – August 1128 | 1127 – August 1128 | Salerno 14.76,40.68; Melfi 15.653,40.996; Troia 15.31,41.36; Benevento 14.781,41.13
+N a 1132-1133 | War against the barons of Apulia | Krieg gegen die Barone Apuliens | 1132 – 1133 | 1132 – 1133 | Salerno 14.76,40.68; Nocera 14.64,40.745; Venosa 15.817,40.962; Montepeloso 16.23,40.8; Trani 16.418,41.28; Troia 15.31,41.36
+P s 1135 | Pisans plunder Amalfi | Pisaner plündern Amalfi | August 1135 | August 1135 | Pisa 10.28,43.68; Naples 14.25,40.82; Amalfi 14.602,40.62
+H a 1137 | Emperor Lothair III | Kaiser Lothar III. | Spring – summer 1137 | Frühjahr – Sommer 1137 | Verona 10.99,45.44; Bologna 11.34,44.49; Ancona 13.51,43.61; Siponto 15.89,41.61; Bari 16.87,41.13; Melfi 15.653,40.996; Salerno 14.76,40.68
+N a 1139 | Victory at Mignano, then Naples | Sieg bei Mignano, dann Neapel | July – autumn 1139 | Juli – Herbst 1139 | Salerno 14.76,40.68; Capua 14.213,41.107; Mignano 13.98,41.405; Benevento 14.781,41.13; Naples 14.255,40.848
+
+= africa1123 | 1123-1160 | 12,35.7,26 | 1123–1160 Fleets to Africa | 1123–1160 Flotten nach Afrika
+N s 1123 | Failed attack on Mahdia | Gescheiterter Angriff auf Mahdia | July 1123 | Juli 1123 | Marsala 12.43,37.8; Pantelleria 11.94,36.84; Mahdia 11.08,35.5
+N s 1135 | To Djerba | Nach Djerba | 1135 | 1135 | Trapani 12.5,38.02; Djerba 10.95,33.9
+N s 1146 | To Tripoli | Nach Tripolis | June 1146 | Juni 1146 | Palermo 13.38,38.13; Trapani 12.45,38.02; Tripoli 13.19,32.92
+N s 1148 | George of Antioch takes Mahdia | Georg von Antiochia nimmt Mahdia | June – July 1148 | Juni – Juli 1148 | Palermo 13.38,38.13; Trapani 12.45,38.02; Pantelleria 11.94,36.84; Mahdia 11.08,35.5; Susa 10.66,35.83; Sfax 10.8,34.72
+N s 1153 | To Bona | Nach Bona | 1153 | 1153 | Palermo 13.38,38.13; Trapani 12.45,38.02; Bona 7.78,36.91
+M a 1159-1160 | Abd al-Mumin and the Almohads | Abd al-Mumin und die Almohaden | 1159 – January 1160 | 1159 – Januar 1160 | Bejaia 5.08,36.75; Tunis 10.171,36.8; Mahdia 11.062,35.505
+
+= greece1147 | 1147-1149 | 21,38.6,20 | 1147–1149 Raids on Greece | 1147–1149 Raubzüge nach Griechenland
+N s | George of Antioch to Greece | Georg von Antiochia nach Griechenland | 1147 | 1147 | Brindisi 17.97,40.66; Corfu 19.93,39.6; Cape Matapan 22.48,36.33; Aetolia 21.3,38.28; Gulf of Corinth 23.05,38.2
+N a | Thebes and Corinth | Theben und Korinth | 1147 | 1147 | Gulf of Corinth 23.05,38.2; Thebes 23.317,38.32; Corinth 22.88,37.905
+N s 1149 | To the walls of Constantinople | Bis vor Konstantinopel | 1149 | 1149 | Palermo 13.38,38.13; Messina 15.565,38.19; Cape Malea 23.2,36.4; Dardanelles 26.3,40.1; Constantinople 28.97,41.0
+B s 1148-1149 | Manuel I wins back Corfu | Manuel I. gewinnt Korfu zurück | 1148 – 1149 | 1148 – 1149 | Constantinople 28.97,41.0; Cape Malea 23.2,36.4; Corfu 19.93,39.6
+
+= brindisi1155 | 1155-1156 | 16.4,40.6,34 | 1155–1156 Byzantium returns to Apulia | 1155–1156 Byzanz kehrt nach Apulien zurück
+B a | Byzantine army and rebels | Byzantinisches Heer und Aufständische | 1155 – 1156 | 1155 – 1156 | Ancona 13.51,43.61; Vieste 16.177,41.882; Trani 16.418,41.28; Bari 16.87,41.13; Brindisi 17.946,40.638
+N a | William I | Wilhelm I. | April – June 1156 | April – Juni 1156 | Messina 15.554,38.193; Cosenza 16.254,39.288; Taranto 17.23,40.475; Brindisi 17.946,40.638; Bari 16.87,41.13; Benevento 14.781,41.13
+
+= thessalonica1185 | 1174-1188 | 23,38,10 | 1174–1188 William II in the east | 1174–1188 Wilhelm II. im Osten
+N s 1174 | Fleet to Alexandria | Flotte nach Alexandria | July – August 1174 | Juli – August 1174 | Messina 15.565,38.19; Crete 24,34.7; Alexandria 29.85,31.22
+N a 1185 | Durazzo to Thessalonica | Von Durazzo nach Thessalonike | June – August 1185 | Juni – August 1185 | Durazzo 19.45,41.31; Ochrid 20.8,41.11; Edessa 22.05,40.8; Thessalonica 22.95,40.64; Mosynopolis 25.4,41.1
+N s 1185 | Fleet to Thessalonica | Flotte nach Thessalonike | June – August 1185 | Juni – August 1185 | Messina 15.565,38.19; Cape Malea 23.2,36.4; Thessalonica 22.9,40.55
+N s 1188 | Margaritus helps Tripoli and Tyre | Margaritus hilft Tripolis und Tyros | 1188 | 1188 | Messina 15.565,38.19; Crete 24,34.7; Tyre 35.18,33.27; Tripoli in Syria 35.8,34.45
+
+= henry1191 | 1191-1194 | 14,41,14 | 1191–1194 Henry VI claims the kingdom | 1191–1194 Heinrich VI. fordert das Königreich
+H a 1191 | Failed siege of Naples | Vergebliche Belagerung Neapels | April – August 1191 | April – August 1191 | Rome 12.48,41.9; Montecassino 13.814,41.49; Capua 14.213,41.107; Naples 14.255,40.848
+H a 1194 | Henry VI takes Sicily | Heinrich VI. nimmt Sizilien | May – December 1194 | Mai – Dezember 1194 | Trifels 7.98,49.2; Splügen 9.33,46.5; Milan 9.19,45.46; Genoa 8.93,44.41; Pisa 10.4,43.72; Naples 14.255,40.848; Salerno 14.76,40.68; Messina 15.554,38.193; Palermo 13.36,38.111
+P s 1194 | Fleets of Genoa and Pisa | Flotten Genuas und Pisas | August – October 1194 | August – Oktober 1194 | Genoa 8.92,44.39; Pisa 10.25,43.65; Gaeta 13.58,41.2; Messina 15.565,38.19
+
++ crusades/sixth1228 | C=N

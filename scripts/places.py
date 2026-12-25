@@ -93,6 +93,7 @@ def inventory():
         for r in data(m)['places']: add(m,r[1],r[2],r[3:5],None if m!='hundred' else 1337,r[7],other=r[5])
     for r in data('crusades')['places']: add('crusades',r[1],r[2],r[3:5],r[8] if len(r)>8 else 1095,r[7],other=r[5])
     for r in data('hittites')['places']: add('hittites',r[1],r[2],r[3:5],None,'M' if r[3] in('Karabel','Sirkeli','Fraktin','İvriz','Kızıldağ','Gavurkale') else 't' if r[3] in('Yazılıkaya','Eflatun Pınar','Yalburt') else '')
+    for r in data('roses')['places']: add('roses',r[1],r[2],r[3:5],1455,r[5])
     for r in data('peloponnesian')['places']: add('peloponnesian',r[1],r[2],r[3:5],-404)
     for r in data('caliphates')['places']: add('caliphates',r[1],r[2],r[3:5],r[5] or 700)
     for m in('civilwar','revolution'):
@@ -127,7 +128,7 @@ PLACES=inventory()
 # What a site is, by the kind on its map. Towns, also those with walls, have no sort.
 GROUND=dict(t='t',n='n',p='y',z='z',b='p',f='F',q='q',h='h',o='o',x='x')
 SORTS=dict(hittites=dict(M='M',t='t'),britain=dict(m='s',b='b',c='c',a='a',f='f',i='i',p='k'),denmark=dict(Sf='d',Sg='g',Sc='c',Sm='a',Sb='B',ring='r',post='P'),germany=dict(Sf='d',Sg='f',Sc='c',Sm='a',Sb='B'),netherlands=dict(Sf='d',Sg='g',Sc='c',Sm='a',Sb='B',Sx='J'),korea=dict(Sf='d',Sg='n',Sc='c',Sp='t',Sa='A'),japan=dict(Sf='d',Sg='n',Sc='c',Ss='t',Sp='t',Sm='a',Sx='J'),usa=dict(Sc='F',Sm='a',Ss='N'),
-    crusades=dict(f='c'),india=dict(h='w',f='F',e='e'),africa=dict(r='t',n='n',x='x',s='S',g='G'),arctic=dict(Pr='R',Pw='W',Pd='D'),antarctica=dict(Pr='R',Pw='W',Pd='D'),**{m:GROUND for m in 'aztec inca maya mesopotamia egypt china'.split()})
+    crusades=dict(f='c'),roses=dict(b='J',s='c',c='c',a='a'),india=dict(h='w',f='F',e='e'),africa=dict(r='t',n='n',x='x',s='S',g='G'),arctic=dict(Pr='R',Pw='W',Pd='D'),antarctica=dict(Pr='R',Pw='W',Pd='D'),**{m:GROUND for m in 'aztec inca maya mesopotamia egypt china'.split()})
 NAMED={'Heuneburg':'H','Oppidum of Manching':'d','Walhalla':'M','Hermann Monument':'M','Helmstedt–Marienborn crossing':'C','Point Alpha':'C','Glienicke Bridge':'C','Stasi prison Hohenschönhausen':'C','Kanhave Canal':'d','Dolaucothi':'q','Uppåkra':'g','Onyeo Mountain (Jolbon)':'g','Sanggyeong, capital of Balhae':'g','Junggyeong of Balhae':'g','Dolmens of Gochang':'n','Dolmens of Hwasun':'n','Dolmens of Ganghwa':'n',
     'Iwami silver mine':'q','Sado gold mine':'q','Hashima coal mine':'q','Ashio copper mine':'q','Tomioka silk mill':'i','Fukushima Daiichi nuclear plant':'i','Kansai airport':'i','Dejima':'P','Choryang Waegwan, Japanese house in Busan':'P','Goryōkaku fort':'F','Ōno fort':'F',
     'Fort Taga':'F','Fort Akita':'F','Fort Isawa':'F','Fort Shiwa':'F','Shōka Sonjuku school in Hagi':'M','Ōyu stone circles':'s','Ōdai Yamamoto':'s','Sannai-Maruyama':'s','Yoshinogari':'s',
@@ -365,6 +366,8 @@ for r in csv.DictReader(open(WORK/'domesday.csv')):
 def known(p):
     """A year by which the place existed"""
     if p['map'] in ANCIENT or re.match('S|ring|post|P',p['kind']): return None
+    # The villages of Domesday are older than the castles and battles beside them.
+    if p['map']=='roses' and p['kind']!='t': return None
     for n in p['names']+([p['best'][1]['en']] if p['best'] else []):
         for x,y,path in DOMESDAY.get(norm(n),[]):
             if km(p['lon'],p['lat'],x,y)<3: return ['b',1086,9,0,'e'+path]
