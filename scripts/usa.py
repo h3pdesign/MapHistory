@@ -1,10 +1,10 @@
-"""Build the map of the history of the United States: python3 scripts/usa.py FOLDER
+"""Build the map of the history of the United States: python3 scripts/usa.py FOLDER CELLS
 
 FOLDER holds these files, all free to use:
   ne_10m_admin_1_states_provinces.json, ne_10m_admin_0_countries.json, ne_10m_lakes.json,
   ne_10m_rivers_lake_centerlines.json   from https://github.com/nvkelso/natural-earth-vector (Natural Earth, public domain)
-  landmarks.json   National Historic Landmarks from Wikidata (CC0): i, at, en and t for each, see KINDS
-Needs shapely 2.1.
+  landmarks.json   optional, without it monuments.json stays as it is. National Historic Landmarks from Wikidata (CC0): i, at, en and t for each, see KINDS
+CELLS holds the catchments of scripts/catchments.py, along which lines drawn by hand run. Needs shapely 2.1.
 
 The colonies, territories and states are put together from the state lines of today. Lines that no longer
 exist are cut by hand along rivers, the Continental Divide and parallels, as the treaties and acts of
@@ -27,9 +27,11 @@ from shapely.ops import linemerge, polygonize, unary_union
 
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root / 'scripts'))
+from natural import Natural
 from realms import pack, parts
+from shore import offshore
 
-source = Path(sys.argv[1])
+source, natural = Path(sys.argv[1]), Natural(sys.argv[2])
 out = root / 'public/usa'
 out.mkdir(exist_ok=True)
 
@@ -80,10 +82,16 @@ PROCLAMATION, x, y = [], 0, 0
 for i in range(0, len(old), 2):
     x += old[i] / 1000; y += old[i + 1] / 1000
     PROCLAMATION.append((round(x, 3), round(y, 3)))
-beyond = west(PROCLAMATION)
+def divide(line, inside, reach=1.2):
+    """The land to the west of a line drawn by hand along a watershed. Beside it, inside tells by the mouths of the rivers which cells belong there."""
+    chosen, near = natural.pick(west(line)), shapely.dwithin(natural.spots, LineString(line), reach)
+    chosen[near] = inside(*natural.sea.T)[near]
+    return natural.join(chosen)
+# Rivers to the Atlantic between the Saint Johns and the Kennebec lie to the east of the line of 1763.
+beyond = divide(PROCLAMATION, lambda x, y: ~((x > -81.8) & (x < -69) & (y > 30) & (y < 45)))
 # From the Savannah along the falls of the rivers to the Delaware.
-falls = west([(-82.2, 30.7), (-82.0, 32.4), (-81.97, 33.47), (-81.03, 34.0), (-79.9, 34.7), (-78.7, 35.6), (-77.65, 36.46), (-77.45, 37.53), (-77.46, 38.3), (-77.1, 38.95), (-76.6, 39.35), (-75.75, 39.75), (-75.1, 40.2)])
-blue = west([(-78.1, 39.7), (-77.3, 40.2), (-76.9, 40.4), (-76.0, 40.65), (-75.1, 41.0)])
+falls = natural(west([(-82.2, 30.7), (-82.0, 32.4), (-81.97, 33.47), (-81.03, 34.0), (-79.9, 34.7), (-78.7, 35.6), (-77.65, 36.46), (-77.45, 37.53), (-77.46, 38.3), (-77.1, 38.95), (-76.6, 39.35), (-75.75, 39.75), (-75.1, 40.2)]))
+blue = natural(west([(-78.1, 39.7), (-77.3, 40.2), (-76.9, 40.4), (-76.0, 40.65), (-75.1, 41.0)]))
 mississippi = west(river('Mississippi', (-89.4, 29.2), (-95.1, 47.2)) + [(-95.2, 47.2), (-95.15, 49.4)])
 missouri = west([(-96.45, 42.4)] + river('Missouri', (-96.45, 42.4), (-103.9, 48.0)) + [(-103.9, 48.1), (-102.9, 49.1)])
 # The Continental Divide from New Mexico to Canada.
@@ -91,9 +99,10 @@ DIVIDE = [(-106.6, 36.9), (-106.8, 37.48), (-107.4, 37.65), (-107.5, 37.87), (-1
           (-105.65, 40.25), (-105.81, 40.42), (-106.62, 40.38), (-106.7, 40.7), (-106.95, 41.0), (-107.1, 41.4), (-107.25, 41.8), (-107.5, 42.0), (-108.2, 42.25), (-108.9, 42.37), (-109.15, 42.65), (-109.65, 43.18),
           (-110.07, 43.75), (-110.2, 44.1), (-110.6, 44.35), (-111.05, 44.5)]
 BITTERROOT = [(-113.94, 45.69), (-113.6, 45.93), (-113.2, 45.95), (-112.85, 45.7), (-112.44, 45.85), (-112.31, 46.56), (-112.37, 47.08), (-112.8, 47.4), (-113.0, 47.9), (-113.35, 48.32), (-113.52, 48.57), (-113.8, 48.9), (-114.0, 49.05)]
-rockies = west(DIVIDE)
+pacific = lambda x, y: (x < -108) & (y < 50)
+rockies = divide(DIVIDE, pacific)
 # Between the two the divide is the state line of Idaho and Montana.
-montana_west = modern['MT'] & west([(-113.94, 45.0), *BITTERROOT])
+montana_west = modern['MT'] & divide([(-113.94, 45.0), *BITTERROOT], pacific)
 # The Treaty of 1819: north from the source of the Arkansas to 42 degrees.
 arkansas = river('Arkansas', (-106.3, 39.2), (-100.0, 37.75))
 south_of_arkansas = Polygon([*arkansas, (-100, 37.75), (-100, 36), (-107, 36), (-107, 39.25), (-106.35, 39.25)]).buffer(0)
@@ -101,21 +110,22 @@ treaty = Polygon([(-106.35, 39.25), (-106.35, 42), (-125, 42), (-125, 36), (-106
 gila = river('Gila', (-114.6, 32.72), (-109.05, 32.65))
 gadsden = of('AZ NM') & Polygon([(-115.2, 32.72), *[p for p in gila if p[0] < -109.8], (-109.8, 32.9), (-109.8, 32.37), (-106.9, 32.37), (-106.5, 31.78), (-106.5, 31), (-115.2, 31)]).buffer(0)
 # Land that drains to Hudson Bay, British until 1818.
-hudson = of('ND SD MN') & Polygon([(-103.0, 49.1), (-101.8, 48.2), (-100.2, 47.9), (-99.4, 47.5), (-98.9, 46.9), (-98.0, 46.1), (-97.0, 45.75), (-96.7, 45.6), (-96.0, 46.0), (-95.6, 46.7), (-95.2, 47.2), (-95.15, 49.4), (-103, 49.4)])
+hudson = of('ND SD MN') & natural.basin((-100, 50, -60, 72)) & box(-105, 45, -95.15, 50)
 # Lines of longitude and latitude.
 def above(y): return box(-190, y, 0, 80)
 def left(x): return box(-190, 0, x, 80)
 
 M = modern
 new_plymouth = M['MA'] & Polygon([(-71.45, 42.02), (-71.0, 42.07), (-70.75, 42.25), (-69.8, 42.4), (-69.8, 41.5), (-70.3, 41.5), (-70.7, 41.5), (-71.45, 41.4)])
-maine_south = M['ME'] & west([(-68.8, 43.6), (-68.8, 45.0)]) - above(45.0)
-maine_east = M['ME'] - west([(-68.8, 43.6), (-68.8, 47.6)]) - above(45.6)
+maine_south = M['ME'] & natural(west([(-68.8, 43.6), (-68.8, 45.0)])) - above(45.0)
+maine_east = M['ME'] - natural(west([(-68.8, 43.6), (-68.8, 47.6)])) - above(45.6)
 aroostook = M['ME'] & north([(-70.35, 45.9), (-69.0, 46.2), (-67.79, 46.5)])
-hudson_valley = M['NY'] & Polygon([(-75.0, 41.0), (-75.0, 42.6), (-74.2, 43.1), (-73.2, 43.1), (-71.8, 41.4), (-71.8, 40.4), (-74.8, 40.4)])
-new_york_east = M['NY'] & Polygon([(-75.6, 41.5), (-75.5, 43.0), (-74.5, 43.6), (-73.2, 43.7), (-71.8, 41.4), (-71.8, 40.4), (-75.6, 40.4)])
-georgia_coast = M['GA'] - west([(-82.0, 30), (-82.0, 31.5), (-82.0, 33.5)]) - box(-83, 30, -80, 31.55)
-guale = M['GA'] - west([(-81.9, 30), (-81.9, 32)]) - above(32.0)
+hudson_valley = M['NY'] & natural(Polygon([(-75.0, 41.0), (-75.0, 42.6), (-74.2, 43.1), (-73.2, 43.1), (-71.8, 41.4), (-71.8, 40.4), (-74.8, 40.4)]))
+new_york_east = M['NY'] & natural(Polygon([(-75.6, 41.5), (-75.5, 43.0), (-74.5, 43.6), (-73.2, 43.7), (-71.8, 41.4), (-71.8, 40.4), (-75.6, 40.4)]))
+georgia_coast = M['GA'] - natural(west([(-82.0, 30), (-82.0, 31.5), (-82.0, 33.5)])) - box(-83, 30, -80, 31.55)
+guale = M['GA'] - natural(west([(-81.9, 30), (-81.9, 32)])) - above(32.0)
 minnesota_east = M['MN'] - mississippi
+hudson = hudson - minnesota_east
 dakota_east = of('ND SD') - missouri
 lower_michigan = M['MI'] & box(-87.2, 41, -82, 45.82)
 upper_michigan = M['MI'] - lower_michigan
@@ -141,11 +151,14 @@ platte = M['MO'] & left(-94.6) & above(39.1)
 nevada_south = M['NV'] - above(37)
 nm_east = M['NM'] - west([(-106.6, 31.7), *river('Rio Grande', (-106.6, 31.85), (-105.8, 36.95)), (-105.7, 37.1)])
 oklahoma_west = M['OK'] & west([(-98.1, 33.5), (-98.1, 35.0), (-97.4, 34.95), (-96.95, 35.4), (-96.6, 36.2), (-96.0, 36.4), (-96.0, 37.1)]) - panhandle
-california_coast = M['CA'] & west([(-115.9, 32.4), (-116.5, 33.8), (-118.5, 34.6), (-120, 35.6), (-121.2, 37), (-122.2, 38.5), (-123.2, 38.7), (-123.8, 38.7)]) - above(38.65)
+california_coast = M['CA'] & natural(west([(-115.9, 32.4), (-116.5, 33.8), (-118.5, 34.6), (-120, 35.6), (-121.2, 37), (-122.2, 38.5), (-123.2, 38.7), (-123.8, 38.7)])) - above(38.65)
 zone = overseas['PAN'] & LineString([(-79.95, 9.38), (-79.92, 9.2), (-79.8, 9.13), (-79.65, 9.05), (-79.53, 8.9)]).buffer(.075)
 prairie = purchase - old_louisiana - M['AR']
 old_carolina = of('NC SC') - falls
 dc = M['DC']
+# Virginia before the treaty of 1646: at first the peninsula around Jamestown, then both banks of the James up to its falls and the end of the Eastern Shore.
+jamestown = M['VA'] & natural(Polygon([(-76.95, 37.33), (-76.72, 37.4), (-76.4, 37.23), (-76.25, 37.0), (-76.45, 36.93), (-76.68, 37.13), (-76.95, 37.22)]))
+james = M['VA'] & (natural(Polygon([(-77.45, 37.62), (-77.1, 37.55), (-76.8, 37.48), (-76.4, 37.3), (-76.2, 37.0), (-76.25, 36.85), (-76.6, 36.9), (-77.0, 37.1), (-77.4, 37.25), (-77.5, 37.4)])) | box(-76.1, 37.0, -75.7, 37.5))
 
 AREAS = []
 def add(first, last, status, area, en='', de='', at=None):
@@ -175,7 +188,7 @@ add(1763, 1773, 'Q', northwest, 'Indian Reserve', 'Indianerreservat', (-87.5, 40
 
 # English and British colonies.
 east = lambda code: M[code] - beyond
-add(1607, 1715, 'e', M['VA'] - falls, 'Virginia'); add(1716, 1775, 'e', east('VA') | M['WV'] - beyond, 'Virginia')
+add(1607, 1618, 'e', jamestown, 'Virginia'); add(1619, 1645, 'e', james, 'Virginia'); add(1646, 1715, 'e', M['VA'] - falls, 'Virginia'); add(1716, 1775, 'e', east('VA') | M['WV'] - beyond, 'Virginia')
 add(1620, 1690, 'e', new_plymouth, 'Plymouth'); add(1629, 1690, 'e', M['MA'] - new_plymouth - box(-71, 41, -69.8, 41.5), 'Massachusetts Bay', '', (-72, 42.4)); add(1691, 1775, 'e', M['MA'], 'Massachusetts', '', (-72, 42.4))
 add(1652, 1759, 'e', maine_south); add(1760, 1775, 'e', M['ME'], 'Maine (Massachusetts)'); add(1629, 1775, 'e', M['NH'], 'New Hampshire'); add(1749, 1763, 'e', M['VT']); add(1764, 1776, 'e', M['VT'])
 add(1636, 1775, 'e', M['CT'], 'Connecticut'); add(1636, 1775, 'e', M['RI'], 'Rhode Island')
@@ -336,7 +349,7 @@ for a, u in enumerate(units):
         for j in u:
             if i < j and AREAS[i][0] <= AREAS[j][1] and AREAS[j][0] <= AREAS[i][1]: print('two owners', AREAS[i][:3], AREAS[i][4], '/', AREAS[j][:3], AREAS[j][4], round(land[a].area, 3), land[a].representative_point().wkt)
 
-def layer(tolerance, unit, least):
+def layer(tolerance, unit, least, land, others):
     """Areas and the borders between them from the same simplified lines, so that neighbours fit."""
     arcs = parts(linemerge(unary_union([g.boundary for g in land])), 'LineString')
     drawn = [a.simplify(tolerance, preserve_topology=False) for a in arcs]
@@ -360,9 +373,17 @@ def layer(tolerance, unit, least):
         s = linemerge(stretches)
         borders += [[a, b, *pack(l.coords, unit)] for l in getattr(s, 'geoms', [s])]
     return shapes, borders
-others = solid(unary_union([shape(f['geometry']).buffer(0) for f in features('ne_10m_admin_0_countries') if f['properties']['ADM0_A3'] in ('CAN', 'MEX')]) & box(-142, 25, -66, 71)) - water
+beside = [solid(shape(f['geometry']).buffer(0)) & box(-142, 14, -50, 72) for f in features('ne_10m_admin_0_countries') if f['properties']['ADM0_A3'] in ('CAN', 'MEX')]
+others = solid(unary_union(beside) & box(-142, 25, -66, 71)) - water
 shapely.prepare(others)
-coarse, fine = layer(.012, 1000, .0008), layer(.0015, 10000, .00004)
+coarse = layer(.012, 1000, .0008, land, others)
+# In close views the coast of src/shore.js cuts the areas, which reach out to sea.
+print('offshore')
+*grown, canada, mexico = shapely.set_precision(offshore([*land, *(solid(b - water) for b in beside)]), 1e-5)
+grown = [solid(g) for g in grown]
+outside = solid(canada | mexico)
+shapely.prepare(outside)
+fine = layer(.0015, 10000, .00004, grown, outside)
 
 print('places')
 towns, sites = [], []
@@ -400,7 +421,8 @@ KINDS = [
     ('Ships and lighthouses', 'Schiffe und Leuchttürme', 1760, 'ship|boat|submarine|lighthouse|schooner|carrier|destroyer|vessel|lightvessel|sloop|tug|ferry|steam|barque|yacht|cutter', 'Ship or lighthouse', 'Schiff oder Leuchtturm', 0),
     ('Archaeological sites', 'Archäologische Stätten', -9000, 'archaeolog|mound|pueblo|petroglyph|earthwork|rock art', 'Archaeological site', 'Archäologische Stätte', 0)]
 best = {}
-for r in json.load(open(source / 'landmarks.json')):
+known = source / 'landmarks.json'
+for r in json.load(open(known)) if known.exists() else []:
     at = re.fullmatch(r'Point\((-?[\d.]+) (-?[\d.]+)\)', r['at']['value'], re.I)
     name = r['en']['value']
     if not at or re.match(r'Q\d+$', name): continue
@@ -421,9 +443,9 @@ def save(name, data):
     text = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
     (out / f'{name}.json').write_text(text, encoding='utf-8')
     print(name, len(text) // 1000, 'kB', len(gzip.compress(text.encode())) // 1000, 'kB compressed')
-save('map', dict(units=[f'k{i}' for i in range(len(units))], statuses=STATUSES, periods=PERIODS, rows=[r for r in rows if r[3]], areas=coarse[0], borders=coarse[1], towns=towns, sites=sites, posts=[], rings=[], walls=[], lakes=[],
+save('map', dict(shore=1, units=[f'k{i}' for i in range(len(units))], statuses=STATUSES, periods=PERIODS, rows=[r for r in rows if r[3]], areas=coarse[0], borders=coarse[1], towns=towns, sites=sites, posts=[], rings=[], walls=[], lakes=[],
                  # The maps of the Seven Years' War, the Revolution and the Civil War show the land when all maps are together.
                  quiet=[[1753, 1783], [1861, 1865]],
                  hint=['Zoom in for rivers and National Historic Landmarks.', 'Näher heran: Flüsse und nationale historische Wahrzeichen.']))
-save('detail', dict(areas=fine[0], borders=fine[1], rivers=rivers(.002, 10000, .3), lakes=[]))
-save('monuments', monuments)
+save('detail', dict(shore=1, areas=fine[0], borders=fine[1], rivers=rivers(.002, 10000, .3), lakes=[]))
+if known.exists(): save('monuments', monuments)
