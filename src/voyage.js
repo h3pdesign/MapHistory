@@ -28,7 +28,12 @@ export function voyageTrack(line,stops){
     const location=j===to?points[j]:arcs[j]((travelled-distance[j])/arcs[j].distance)
     const modes=line.geometry.modes
     const mode=modes?.findLast(m=>m.start<=j)?.mode||'sea'
-    return {location,mode,km:Math.round(travelled*6371),trail:{modes,type:'LineString',coordinates:[...points.slice(0,j+1),location]}}
+    // A place somewhat ahead on this leg, for the bow. None at a stop where the journey ends.
+    const reach=travelled+Math.max(.004,(distance[to]-distance[from])*.12)
+    let ahead=j
+    while(ahead<to&&distance[ahead]<reach)ahead++
+    const next=ahead>j?points[ahead]:null
+    return {location,mode,next,km:Math.round(travelled*6371),trail:{modes,type:'LineString',coordinates:[...points.slice(0,j+1),location]}}
   }
 }
 
