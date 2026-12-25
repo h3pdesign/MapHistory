@@ -430,6 +430,7 @@ export const cities=[
   {id:'boston',region:'northamerica',name:['Boston','Boston'],view:[-71.063,42.354,3000],box:[-71.148,42.312,-71.002,42.394],span:[1630,2026],usual:2026},
   {id:'washington',region:'northamerica',name:['Washington','Washington'],view:[-77.025,38.895,2400],box:[-77.1,38.842,-76.95,38.972],span:[1751,2026],usual:2026},
   {id:'sydney',region:'australia',name:['Sydney','Sydney'],view:[151.2085,-33.8655,2300],box:[151.172,-33.895,151.246,-33.837],span:[1788,2026],usual:1900},
+  {id:'marrakesh',straight:true,region:'africa',name:['Marrakesh','Marrakesch'],view:[-7.9905,31.6265,2600],box:[-8.038,31.582,-7.947,31.658],span:[1070,2026],usual:1600},
   {id:'beijing',region:'east',name:['Beijing','Peking'],old:[[1153,'Nanjing of the Liao','Nanjing der Liao'],[1215,'Zhongdu','Zhongdu'],[1267,'Yanjing','Yanjing'],[1369,'Dadu','Dadu'],[1403,'Beiping','Beiping']],view:[116.388,39.916,2300],box:[116.29,39.84,116.47,40],span:[938,2026],usual:1750},
   {id:'athens',relief:true,region:'greece',name:['Athens','Athen'],view:[23.725,37.9735,2300],box:[23.615,37.92,23.75,37.995],span:[-800,2026],usual:-410},
   {id:'sparta',region:'greece',name:['Sparta','Sparta'],view:[22.4285,37.079,2600],box:[22.405,37.03,22.46,37.095],span:[-800,600],usual:250},
