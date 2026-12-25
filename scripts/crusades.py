@@ -24,6 +24,8 @@ WINDOW=box(10,25.5,47.5,48)
 PERIODS=[(1096,1095,1098),(1100,1099,1103),(1105,1104,1108),(1118,1109,1123),(1130,1124,1134),(1140,1135,1143),(1146,1144,1150),(1160,1151,1163),
          (1185,1164,1186),(1188,1187,1190),(1195,1191,1203),(1214,1204,1228),(1230,1229,1239),(1241,1240,1243),(1254,1244,1264),(1266,1265,1267),
          (1275,1268,1288),(1290,1289,1291),(1310,1292,1343),(1350,1344,1373),(1400,1374,1425),(1450,1426,1488),(1500,1489,1522)]
+# How far a border may lie off the source. Neighbours share the line, so unlike in rings() no gaps open. Other maps set it wider.
+LINE=.006
 # Classes: 1 Jerusalem, 2 Tripoli, 3 Antioch, 4 Edessa, 5 Cyprus, 6 Hospitallers and Smyrna, 7 Latin Greece, 8 Cilicia.
 LATIN={'J':('Kingdom of Jerusalem','Königreich Jerusalem',1),'T':('County of Tripoli','Grafschaft Tripolis',2),'A':('Principality of Antioch','Fürstentum Antiochia',3),
        'E':('County of Edessa','Grafschaft Edessa',4),'H':('Knights Hospitaller','Johanniterorden',6),'S':('Smyrna (crusaders)','Smyrna (Kreuzfahrer)',6),
@@ -395,8 +397,8 @@ def period(job):
     for reach in (.12,.4):
         for entry in areas:
             if entry[0] in drawn and entry[0][2]:continue
-            gain=entry[1].buffer(reach,quad_segs=2).intersection(open_)
-            open_=open_.difference(gain)
+            gain=unary_union(parts(entry[1].buffer(reach,quad_segs=2).intersection(open_,grid_size=1e-6)))
+            open_=unary_union(parts(open_.difference(gain,grid_size=1e-6)))
             entry[1]=entry[1].union(gain).buffer(.003,quad_segs=1).buffer(-.003,quad_segs=1)
     # Slits between the drawn borders and the rounder ones of the source.
     own=unary_union([a for l in drawn.values() for a in l]) if drawn else Polygon()
@@ -408,7 +410,7 @@ def period(job):
             entry[1]=entry[1].union(gain).buffer(0)
     near=own.boundary.buffer(.01) if drawn else Polygon();shapely.prepare(near)
     net=shapely.union_all([exact(a.boundary) for _,a in areas],grid_size=1e-4)
-    arcs=[l.simplify(.004) if near.contains(l.interpolate(.5,normalized=True)) else smooth(l).simplify(.006) for l in parts(linemerge(net),'LineString')]
+    arcs=[l.simplify(.004) if near.contains(l.interpolate(.5,normalized=True)) else smooth(l).simplify(LINE) for l in parts(linemerge(net),'LineString')]
     owners=[a for _,a in areas];shapely.prepare(owners)
     cells=[[] for _ in areas]
     for cell in polygonize(shapely.union_all(arcs,grid_size=1e-4)):

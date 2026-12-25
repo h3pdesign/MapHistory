@@ -1,9 +1,10 @@
-import {begin,crowded,free,tappable,read,shape,slim,strength,vectors,town,write,veil} from './vectorMap.js'
+import {begin,beyond,crowded,free,tappable,read,shape,slim,strength,vectors,town,write,veil} from './vectorMap.js'
 import {campaignMap,overlaps} from './campaignMap.js'
 import {SEA,rounded} from './curve.js'
 import {expeditions,journey,loadExpedition} from './catalogue.js'
 import {pieces,yearsOf} from './periodMap.js'
 import {language} from './i18n.js'
+import {CLOSE,shore} from './shore.js'
 import {trail,writeAlong} from './routeLabels.js'
 
 // Overseas empires: possessions, posts and trade lanes that change with the timeline, below dated voyages
@@ -25,6 +26,8 @@ import {trail,writeAlong} from './routeLabels.js'
 //            so that no data are stored twice. Powers without a letter here are left out
 //   home     shapes of the powers themselves, optional. The view of all maps draws those other maps itself, so
 //            there parts and home are left out
+//   detail.json has the same shapes for close views, points in 1/10000 of a degree. They reach out to sea, and the
+//            coast of src/shore.js cuts them
 //   journeys [id in Discovering the World,power], optional. Drawn while at most JOURNEYS years are visible.
 //            The view of all maps draws every journey itself
 const ink={border:'#4a342c',text:'#33211a',people:'#4d4a6b',slave:'#3b2430',halo:'#fbf5e4'}
@@ -41,12 +44,22 @@ export const holder=(owners,year)=>owners.find(([,first,last])=>during(year,[fir
 export function colonialMap(draw,folder){
   const at=[0,0,0],hidden=new Set(),campaigns=campaignMap(draw,folder,MOST,hidden)
   const batches=new Map()
-  let map,loading,note,noted,rows
+  let map,loading,note,noted,rows,fine
   // Shapes, names, posts and lanes of a file. Letters stands for the powers of another map, see parts above.
+  const outlines=(shapes,unit,as,extra)=>shapes.filter(s=>as(s[0])).map(([power,first,last,rings])=>({extra,power:as(power),years:[first,last],rings:rings.map(r=>shape(r,unit))}))
+  // The outlines of the close views, once needed.
+  function refine(){
+    if(fine)return
+    fine=[]
+    Promise.all(map.files.map(([other])=>read(other+'/detail'))).then(all=>{
+      fine=all.flatMap(({shapes,home=[]},i)=>[...outlines(shapes,10000,l=>i?map.files[i][1][l]:l,i>0),...outlines(home,10000,l=>l,true)])
+      draw()
+    }).catch(()=>{fine=null})
+  }
   function content({shapes,names=[],posts=[],lanes=[]},powers,letters){
     const as=l=>letters?letters[l]:l,extra=Boolean(letters)
     return {
-      shapes:shapes.filter(s=>as(s[0])).map(([power,first,last,rings])=>({extra,power:as(power),years:[first,last],rings:rings.map(r=>shape(r,1000))})),
+      shapes:outlines(shapes,1000,as,extra),
       names:names.filter(n=>!n[4]||as(n[4])).map(([en,de,lon,lat,power,first,last,wide])=>({extra,en,de,power:power&&as(power),years:[first,last],wide,points:[lon,lat]})),
       posts:posts.map(([rank,lon,lat,en,de,kind,owners])=>({extra,rank,en,de,kind,owners:owners.filter(([o])=>as(o)).map(([o,...years])=>[as(o),...years]),points:[lon,lat]})),
       lanes:lanes.filter(l=>as(l[2])).map(([en,de,power,kind,first,last,line])=>{
@@ -60,7 +73,7 @@ export function colonialMap(draw,folder){
       const {powers,parts=[],home=[]}=data,own=content(data,powers),same=Object.fromEntries(Object.keys(powers).map(l=>[l,l]))
       const others=await Promise.all(parts.map(([other])=>read(other+'/map')))
       const all=[own,content({shapes:home},powers,same),...others.map((part,i)=>content(part,powers,parts[i][1]))]
-      map={span:data.span,powers,empires:data.empires,joined:parts.length>0}
+      map={files:[[folder],...parts],span:data.span,powers,empires:data.empires,joined:parts.length>0}
       for(const kind of ['shapes','names','posts','lanes'])map[kind]=all.flatMap(c=>c[kind])
       // Peoples and states that this map names itself are not taken from the others.
       const named=new Set(own.names.map(n=>n.en))
@@ -101,17 +114,26 @@ export function colonialMap(draw,folder){
     if(!view.together)explain(year)
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
-    if(fade)for(const {power,years,rings,extra} of map.shapes){
-      if(hidden.has(power)||!during(year,years)||extra&&view.together)continue
-      const near=rings.filter(seen)
-      if(!near.length)continue
-      ctx.beginPath()
-      near.forEach(ring)
-      ctx.globalAlpha=alpha*.26;ctx.fillStyle=ink.halo;ctx.fill('evenodd')
-      ctx.globalAlpha=alpha*.56;ctx.fillStyle=map.powers[power][0];ctx.fill('evenodd')
-      // Inland limits are only known roughly, so they are soft.
-      ctx.globalAlpha=solid*.55*fade;ctx.strokeStyle=ink.border;ctx.lineWidth=.8;ctx.stroke()
+    if(fade&&size>=CLOSE*.8)refine()
+    const coast=fade&&fine?.length?shore(ctx,view,draw):null
+    const paint=mine=>{
+      for(const {power,years,rings,extra} of coast?fine:map.shapes){
+        if(hidden.has(power)||!during(year,years)||extra&&view.together)continue
+        const near=mine(rings).filter(seen)
+        if(!near.length)continue
+        ctx.beginPath()
+        near.forEach(ring)
+        ctx.globalAlpha=alpha*.26;ctx.fillStyle=ink.halo;ctx.fill('evenodd')
+        ctx.globalAlpha=alpha*.56;ctx.fillStyle=map.powers[power][0];ctx.fill('evenodd')
+        // Inland limits are only known roughly, so they are soft.
+        ctx.globalAlpha=solid*.55*fade;ctx.strokeStyle=ink.border;ctx.lineWidth=.8;ctx.stroke()
+      }
     }
+    // Where another map leads, it paints the land.
+    const open=beyond(ctx,view)
+    if(coast)coast.on(paint)
+    else if(fade)paint(rings=>rings)
+    open()
     const wide=Math.max(1,Math.min(2.6,.8+Math.log2(size/3)*.4)),less=slim(size,wide),width=wide*less
     for(const l of lanes(view,year)){
       if(!seen(l))continue
@@ -188,7 +210,7 @@ export function colonialMap(draw,folder){
       ctx.textAlign='center'
       for(const p of items){
         if(!during(year,p.years)||hidden.has(p.power)||!spot(p,0))continue
-        if(p.extra&&view.together||said.has(p.en))continue
+        if(p.extra&&view.together||said.has(p.en)||!p.power&&view.cover?.hides(p)||view.together&&taken.named?.has(t(p.en,p.de)))continue
         const [x,y]=at,own=Boolean(p.power),name=own?t(p.en,p.de).toUpperCase():t(p.en,p.de),tall=own?letters:letters*.95
         ctx.font=`${own?600:'italic 500'} ${tall}px ${serif}`
         if('letterSpacing' in ctx)ctx.letterSpacing=tall*(own?.1:.03)+'px'
@@ -198,6 +220,7 @@ export function colonialMap(draw,folder){
           if(!free(taken,area))continue
           taken.push(area)
           said.add(p.en)
+          if(view.together)(taken.named??=new Set()).add(t(p.en,p.de))
           write(ctx,name,x,mid,own?ink.text:ink.people,ink.halo,2.6)
           break
         }

@@ -74,7 +74,7 @@ export function worldWarMap(draw,id,start,dated,home){
       const county=s.side==='c',letters=county?small:large
       if(county&&size<55)return
       const name=(land?.names()[i]||s.names)[german]
-      if(!name)return
+      if(!name||!county&&view.together&&taken.named?.has(name))return
       vector(...s.at,globe,spot,0);place(spot,0,at)
       const [x,y,z]=at,room=s.reach*size*1.3
       if(z<.1||x<0||x>w||y<0||y>h||room<30)return
@@ -90,6 +90,7 @@ export function worldWarMap(draw,id,start,dated,home){
         const top=y-tall/2-shift*room,box=[x-wide/2-2,top,x+wide/2+2,top+tall]
         if(!free(taken,box))continue
         taken.push(box)
+        if(!county&&view.together)(taken.named??=new Set()).add(name)
         ctx.globalAlpha=solid*.9
         words.forEach((word,i)=>write(ctx,word,x,top+(i+.5)*line,ink.text,ink.halo,2.6))
         if(when){ctx.font=`italic ${letters*.85}px Georgia,"Times New Roman",serif`;write(ctx,when,x,top+(words.length+.5)*line,ink.text,ink.halo,2.6)}
