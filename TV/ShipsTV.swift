@@ -10,11 +10,12 @@ struct ShipsTV: View {
     private var tr:Lang {Lang(de:de)}
 
     var body: some View {
-        let open=wall.current != nil
+        let open=wall.current != nil || wall.detail
         ZStack {
             // The wall stays below an open page, so that it stands where it was.
             overview.opacity(open ? 0:1).disabled(open).accessibilityHidden(open)
-            if let ship=wall.current {ShipPage(ship:ship,wall:wall,tr:tr) {pages.open($0)}}
+            if wall.detail,let data=ResolutionData.shared {ResolutionPage(data:data,tr:tr) {wall.detail=false}}
+            else if let ship=wall.current {ShipPage(ship:ship,wall:wall,tr:tr) {pages.open($0)}}
         }
         .foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
         .onAppear {Music.shared.set(.init(area:"P",from:1700,to:1800))}
@@ -45,6 +46,19 @@ struct ShipsTV: View {
                 ScrollView {
                     if wall.ready,wall.found.isEmpty {
                         Text(tr("No ship matches. Try fewer filters.","Kein Schiff passt dazu. Versuchen Sie es mit weniger Filtern.")).font(.copy).foregroundStyle(Color.quiet).padding(.top,40)
+                    }
+                    if wall.query.isEmpty,wall.kind.isEmpty,wall.country.isEmpty,let special=ResolutionData.shared {
+                        Button {wall.detail=true} label: {
+                            HStack(spacing:30) {
+                                Color.tint.frame(width:330,height:200).overlay {DrawingImage(file:"ships/resolution-cover.webp",size:960,ground:.clear).scaleEffect(1.1)}.clipped()
+                                VStack(alignment:.leading,spacing:8) {
+                                    Text(tr("Special","Spezial")).font(.caption24).foregroundStyle(Color.accent)
+                                    Text(tr(special.title)).font(.story(36))
+                                    Text(tr(special.text)).font(.copy).foregroundStyle(Color.quiet).multilineTextAlignment(.leading)
+                                }
+                                Spacer(minLength:0)
+                            }
+                        }.buttonStyle(CoverButton()).padding(.horizontal,90).padding(.top,14).accessibilityIdentifier("shipSpecial")
                     }
                     LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:28,alignment:.top),count:5),alignment:.leading,spacing:28) {
                         ForEach(wall.found) { ship in
@@ -168,6 +182,9 @@ private struct ShipPage: View {
     @ViewBuilder private var text:some View {
         Text(ship.sort(tr)+" · "+tr(ShipData.shared?.country(ship.country) ?? [""])).font(.caption24).foregroundStyle(Color.accent)
         Text(tr(ship.name)).font(.story(46)).fixedSize(horizontal:false,vertical:true).accessibilityIdentifier("shipName")
+        if ship.id=="resolution",let special=ResolutionData.shared {
+            Button {wall.detail=true} label: {Label(tr(special.title),systemImage:"ruler")}.buttonStyle(.tv(.prominent)).accessibilityIdentifier("shipDetail")
+        }
         ForEach([ship.story,ship.about].compactMap { $0 },id:\.self) { words in
             Text(tr(words)).font(.system(size:27)).lineSpacing(5).fixedSize(horizontal:false,vertical:true)
         }

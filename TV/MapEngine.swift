@@ -134,6 +134,13 @@ final class MapEngine: @unchecked Sendable {
             $0.parts=StandParts()
         }
     }
+    /// A sheet of a ship drawn in detail as SVG text, from src/tv/sheet.js.
+    func sheet(_ order:String,done:@escaping @Sendable (String?)->Void) {
+        add {
+            let text=$0.code?.invokeMethod("sheet",withArguments:[order])
+            done(text?.isString==true ? text?.toString():nil)
+        }
+    }
     func closeCard() {add { _=$0.code?.invokeMethod("show",withArguments:[]) }}
     private func add(_ job:@escaping @Sendable (MapEngine)->Void) {gate.withLock {jobs.append(job);gate.signal()}}
 

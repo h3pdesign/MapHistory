@@ -17,6 +17,10 @@ import {packMaps} from './tv-maps.mjs'
 import {packCities} from './tv-cities.mjs'
 import {packSea} from './tv-sea.mjs'
 import {KEEL,SHIP,keel,vesselFor,vessels} from '../src/ships.js'
+import {specials as shipSpecials} from '../src/shipSpecials.js'
+import * as sheets from '../src/resolution/draw.js'
+import {check,fx,recorded,spars} from '../src/resolution/plan.js'
+import * as resolution from '../src/resolution/texts.js'
 
 const out=process.argv[2]
 if(!out)throw Error('Missing TV resources directory')
@@ -242,6 +246,36 @@ const known=new Map(rows.map((r,i)=>[r[0]+r[9],i+1])),browse=await load('public/
         sources:[...new Set([...(d.see||[]).map(s=>s[0]),...d.data?['Wikidata '+d.data+' (CC0)']:[],...(d.battles||[]).flatMap(([id])=>sources[id]).map(s=>s[0])])]}
     })
   })
+}
+// Cook's Resolution in detail. The app draws the sheets itself, see src/tv/sheet.js, and has the words from here.
+{
+  const {parts,proofs,sources,notes,story,doubts,nameYards}=resolution,{cross,crossReach}=sheets,source=await readFile('src/resolution.js','utf8')
+  nameYards(spars)
+  const part=(pattern,...names)=>{
+    const found=source.match(pattern)
+    if(!found)throw Error('Words of src/resolution.js not found as expected: '+pattern)
+    return (...values)=>Function(...names,'return '+found[1])(...values)
+  }
+  const said=[...source.matchAll(/t\((\['(?:[^'\\]|\\.)*','(?:[^'\\]|\\.)*'\])\)/g)].map(m=>Function('return '+m[1])())
+  const say=start=>said.find(([en])=>en.startsWith(start))||(()=>{throw Error('Not found in src/resolution.js: '+start)})()
+  const got=check(),number=(v,d,de)=>v.toLocaleString(de?'de':'en',{minimumFractionDigits:d,maximumFractionDigits:d}),both=run=>[0,1].map(run)
+  const rows=part(/const rows=(\[\[.*\]\])\n/,'recorded','got')(recorded,got),off=(is,was)=>both(de=>number(Math.abs(is-was)/was*100,1,de)+' %')
+  const draw={side:sheets.side,long:sheets.long,upper:sheets.deckUpper,gun:sheets.deckGun,lower:sheets.deckLower,hold:sheets.deckHold,ends:sheets.ends}
+  const ids=svg=>new Set([...svg.matchAll(/data-part="(\w+)"/g)].map(m=>m[1])),seen=banks=>{
+    const on=Object.entries(draw).map(([name,make])=>[name,ids(make({banks}))])
+    return id=>[...on.filter(([,set])=>set.has(id)).map(([name])=>name),...parts[id].cut!=null&&ids(cross(parts[id].cut,{banks})).has(id)?['cross']:[]]
+  },sailing=seen(false),spring=seen(true),{title,text,cover}=shipSpecials.resolution
+  await copy(cover.slice(2),'ships/resolution-cover.webp')
+  await save('ships/resolution',{title,text,kicker:say('Special'),intro:say('James Cook wrote'),
+    facts:part(/'resFacts',\.\.\.(\[\[.*?\]\])\.map/)().map(([name,value])=>({name,value})),
+    sheets:Object.entries(resolution.sheets).map(([id,name])=>({id,name,note:notes[id]})),
+    proofs:Object.entries(proofs).map(([id,name])=>({id,name})),
+    parts:Object.entries(parts).map(([id,p])=>({id,name:p.name,text:p.text,proof:p.proof,cut:p.cut,sources:p.from.map(k=>sources[k].slice(0,2)),sailing:sailing(id),spring:spring(id)})),
+    reach:crossReach,places:part(/t\((\[\[fx\(440\).*?\])\.find/,'fx')(fx).map(([to,...name])=>({to,name})),
+    checked:say('The figures stand'),
+    rows:[...rows.map(([name,old,was,is])=>({name,written:both(de=>de?old.replace('ft','Fuß').replace('in','Zoll'):old),drawn:both(de=>`${number(is,1,de)} ${de?'Fuß':'ft'} (${number(is*.3048,2,de)} m)`),off:off(is,was)})),
+      {name:say('Tonnage by'),written:['462','462'],drawn:both(de=>number(got.tons,0,de)),off:off(got.tons,462)}],
+    doubts,story:story.map(([year,name,text])=>({year,name,text})),sources:Object.values(sources).map(s=>s.slice(0,2)),plans:say('The four plans are')})
 }
 // The family trees: the data, the layout of the website as a plain script and the colours of the houses.
 const trees=await readFile('src/familyTree.js','utf8'),tones=(await readFile('src/genealogy.js','utf8')).match(/^const tones=(\[.*\])$/m)

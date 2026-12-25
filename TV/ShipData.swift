@@ -5,6 +5,8 @@ struct ShipStart: Hashable {
     var ship:String?
     var period=""
     var stories=false
+    /// Cook's Resolution in detail.
+    var detail=false
 }
 
 /// Every ship of the expeditions and sea battles, packed by scripts/tv-collections.mjs from public/ships.
@@ -84,6 +86,8 @@ struct ShipData: Decodable, Sendable {
     var query="" {didSet {if query != oldValue {filter()}}}
     /// The ship whose page is open. Without one the wall shows.
     private(set) var current:ShipData.Ship?
+    /// The page with the drawings of Cook's Resolution lies over the wall and over her page.
+    var detail=false
     var place:Int? {current.flatMap { found.firstIndex(of:$0) }}
 
     func load(_ start:ShipStart) async {
@@ -94,6 +98,7 @@ struct ShipData: Decodable, Sendable {
         ready=true
         filter()
         current=start.ship.flatMap { ShipData.shared?.ship($0) }
+        detail=start.detail
     }
     nonisolated private static func read()->([ShipData.Ship],[String:String]) {
         guard let data=ShipData.shared else {return ([],[:])}
