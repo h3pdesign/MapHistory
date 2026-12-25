@@ -989,7 +989,7 @@ export function createAtlas(){
       title.textContent=p.name+' · '+formatDate(p.date)
       const [x,y]=point(active)
       box.append(title,document.createElement('br'),tr(currentJourney(p.journey_id)[0])+' · '+coord(y,2)+'° '+(y<0?'S':'N')+' · '+coord(x,2)+'° '+(x<0?'W':east()))
-    }else box.textContent=tr(stops.length?matchMedia('(pointer:coarse)').matches?'Wähle eine Station auf der Karte oder in der Liste. Mit zwei Fingern zoomst und drehst du die Karte.':'Wähle eine Station auf der Karte oder in der Liste. Scrollen zum Zoomen, Umschalt + Scrollen zum Drehen des Globus, Umschalt + Ziehen oder zwei Finger zum Drehen der Karte.':'Schalte eine Reise ein, um ihre Stationen zu sehen.')
+    }else box.textContent=tr(stops.length?matchMedia('(pointer:coarse)').matches?'Wähle eine Station auf der Karte oder in der Liste. Zieh die Karte zum Zoomen auf oder zu und dreh sie mit derselben Geste.':'Wähle eine Station auf der Karte oder in der Liste. Scrollen zum Zoomen, Umschalt + Scrollen zum Drehen des Globus, Umschalt + Ziehen oder zwei Finger zum Drehen der Karte.':'Schalte eine Reise ein, um ihre Stationen zu sehen.')
     draw()
   }
   function focus(f){
