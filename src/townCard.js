@@ -141,10 +141,11 @@ const books={
   o:['Arctic and Antarctica','Arktis und Antarktis','historical-maps.md#arctic-and-antarctica'],d:['MapHistory','MapHistory','historical-maps.md'],
   i:['Road book of Villuga, 1546','Straßenbuch von Villuga, 1546'],h:['Gough Map, about 1370','Gough-Karte, um 1370'],t:['List of medieval towns, about 1300','Liste mittelalterlicher Städte, um 1300']
 }
-const hosts={'openstreetmap.org':'OpenStreetMap','wikidata.org':'Wikidata','historicengland.org.uk':'Historic England'}
+const hosts={'hansischergeschichtsverein.de':'Hanse-Lexikon','openstreetmap.org':'OpenStreetMap','wikidata.org':'Wikidata','historicengland.org.uk':'Historic England'}
 function source(code){
   if(code.startsWith('https')){
-    const host=new URL(code).hostname.replace(/^www\./,'')
+    const host=new URL(code).hostname.replace(/^www\./,''),volume=code.match(/\/hgbll(\d{4})/)
+    if(volume)return ['Hansische Geschichtsblätter '+volume[1],code]
     return [hosts[host]||(code.endsWith('zenodo.25284765')?'National Monuments Service':host),code]
   }
   const id=code.slice(1),book=!id&&books[code]
