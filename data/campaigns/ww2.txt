@@ -248,7 +248,7 @@ W l 1944 | Raid on Nuremberg | Angriff auf Nürnberg | 30 Mar 1944 | 30. März 1
 X l 1944-1945 | V-2 rockets on London | V2-Raketen auf London | Sep 1944 – Mar 1945 | Sept. 1944 – März 1945 | The Hague 4.30,52.08; London -0.10,51.51
 
 = pacific1941 | 1941-1942 | 140,12,2 | Pacific 1941–1942 | Pazifik 1941–1942
-J s 1941 | Carrier fleet to Pearl Harbor | Trägerflotte nach Pearl Harbor | 26 Nov – 7 Dec 1941 | 26. Nov. – 7. Dez. 1941 | Hitokappu Bay 147.7,44.9; 170,43; 195.00,42; 201.80,26.5; Pearl Harbor 202.04,21.35
+J s 1941 | Carrier fleet to Pearl Harbor | Trägerflotte nach Pearl Harbor | 26 Nov – 7 Dec 1941 | 26. Nov. – 7. Dez. 1941 | Hitokappu Bay 147.7,44.9; 170,43; 195.00,42; North of Oʻahu 201.80,26.5
 J s 1941 | Landing in Malaya | Landung in Malaya | 8 Dec 1941 | 8. Dez. 1941 | Sanya 109.5,18.1; 102.8,8.0; Kota Bharu 102.3,6.2
 J a | Down the Malay Peninsula | Die Malaiische Halbinsel hinab | Dec 1941 – Feb 1942 | Dez. 1941 – Feb. 1942 | Songkhla 100.6,7.2; Jitra 100.42,6.27; Kuala Lumpur 101.69,3.14; Singapore 103.85,1.32
 J a 1941 | Attack on Hong Kong | Angriff auf Hongkong | 8–25 Dec 1941 | 8.–25. Dez. 1941 | Canton (Guangzhou) 113.26,23.13; Hong Kong 114.17,22.32
@@ -267,13 +267,14 @@ J f 1942 | Japanese perimeter, August 1942 | Japanischer Machtbereich, August 19
 W l 1942 | Doolittle Raid | Doolittle-Angriff | 18 Apr 1942 | 18. April 1942 | USS Hornet 153.4,35.9; Tokyo 139.75,35.69; 135.5,33.2; 128,30.2; Quzhou 118.87,28.97
 J s 1942 | Raid into the Indian Ocean | Vorstoß in den Indischen Ozean | Mar – Apr 1942 | März – April 1942 | Staring Bay 122.7,-4.2; 125.0,-9.3; 112,-12; 92,-2; Colombo 79.6,6.8; Trincomalee 81.6,8.6
 J s 1942 | To Guadalcanal | Nach Guadalcanal | May – Nov 1942 | Mai – Nov. 1942 | Rabaul 152.3,-4.3; Shortland 155.9,-7.1; Guadalcanal 159.6,-9.1
+J l 1941 | Aircraft to Pearl Harbor | Flugzeuge nach Pearl Harbor | 7 Dec 1941 | 7. Dez. 1941 | North of Oʻahu 201.80,26.5; Pearl Harbor 202.04,21.35
 
 = pacific1943 | 1942-1945 | 140,12,2 | Pacific 1942–1945 | Pazifik 1942–1945
 W s 1942 | Landing on Guadalcanal | Landung auf Guadalcanal | 7 Aug 1942 | 7. Aug. 1942 | Fiji 179.3,-17.5; Guadalcanal 160.05,-9.4
 W s 1943 | Through the Solomons | Durch die Salomonen | Jun – Nov 1943 | Juni – Nov. 1943 | Guadalcanal 160.05,-9.4; New Georgia 157.3,-8.3; Bougainville 155.0,-6.2
 W a 1942-1943 | Buna and Gona | Buna und Gona | Nov 1942 – Jan 1943 | Nov. 1942 – Jan. 1943 | Port Moresby 147.15,-9.45; Kokoda 147.74,-8.88; Buna 148.4,-8.65
 W s 1943-1944 | Along New Guinea to the Philippines | Entlang Neuguineas zu den Philippinen | Sep 1943 – Oct 1944 | Sept. 1943 – Okt. 1944 | Milne Bay 150.5,-10.35; 151.2,-10.0; Finschhafen 147.9,-6.6; Saidor 146.5,-5.6; Hollandia (Jayapura) 140.7,-2.45; Biak 136.1,-1.25; Sansapor 132.1,-0.45; Morotai 128.3,1.95; Leyte 125.2,11.0
-W s 1943-1944 | Through the central Pacific | Durch den Zentralpazifik | Nov 1943 – Jul 1944 | Nov. 1943 – Juli 1944 | Pearl Harbor -157.96,21.35; Tarawa -187.00,1.4; Kwajalein -192.30,9.0; Eniwetok -197.70,11.4; Saipan -214.25,15.18; Guam -215.25,13.45
+W s 1943-1944 | Through the central Pacific | Durch den Zentralpazifik | Nov 1943 – Jul 1944 | Nov. 1943 – Juli 1944 | Pearl Harbor -157.96,21.31; Tarawa -187.00,1.4; Kwajalein -192.30,9.0; Eniwetok -197.70,11.4; Saipan -214.25,15.18; Guam -215.25,13.45
 W s 1944 | To Peleliu | Nach Peleliu | Sep 1944 | Sept. 1944 | Guadalcanal 160.05,-9.4; Peleliu 134.25,7.01
 W s 1945 | To Luzon | Nach Luzon | Jan – Feb 1945 | Jan. – Feb. 1945 | Leyte 125.2,11.0; 121.0,9.0; Lingayen 120.15,16.2; Manila 120.98,14.60
 W s 1945 | To Iwo Jima | Nach Iwojima | Feb 1945 | Feb. 1945 | Saipan 145.75,15.18; Iwojima 141.35,24.75
@@ -283,7 +284,7 @@ W s 1943 | Recapture of Attu | Rückeroberung von Attu | May 1943 | Mai 1943 | C
 W l 1945 | Firebombing of Tokyo | Brandbomben auf Tokio | 9 Mar 1945 | 9. März 1945 | Tinian 145.6,14.95; Tokyo 139.75,35.69
 W l 1945 | Atomic bombs | Atombomben | 6 – 9 Aug 1945 | 6 – 9. Aug. 1945 | Tinian 145.6,14.95; Hiroshima 132.45,34.40
 W a 1942-1943 | From Wau to Lae | Von Wau nach Lae | Jan – Sep 1943 | Jan. – Sept. 1943 | Wau 146.72,-7.34; Salamaua 147.05,-7.03; Lae 147.0,-6.73
-W s 1944-1945 | Submarines against Japan’s supplies | U-Boote gegen Japans Nachschub | 1944–1945 | 1944–1945 | Pearl Harbor 202.04,21.35; 180,24; Luzon Strait 121.0,20.4; South China Sea 113.5,14.5
+W s 1944-1945 | Submarines against Japan’s supplies | U-Boote gegen Japans Nachschub | 1944–1945 | 1944–1945 | Pearl Harbor 202.04,21.31; 180,24; Luzon Strait 121.0,20.4; South China Sea 113.5,14.5
 W s 1945 | Occupation force to Japan | Besatzungstruppen nach Japan | Aug – Sep 1945 | Aug. – Sept. 1945 | Okinawa 127.7,26.35; Tokyo Bay 139.75,35.3
 
 = burma | 1942-1945 | 96,21.5,9 | Burma 1942–1945 | Birma 1942–1945
