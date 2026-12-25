@@ -15,6 +15,8 @@ const ink={route:'#1f4a6b',halo:'#fbf5e4'},dashes={sea:[],land:[9,5],polar:[9,5]
 const t=(en,de)=>language==='de'?de:en
 // A file without a span counts for a century from its year.
 export const spanOf=m=>m.span||m.area?.years||[m.year,m.year+99]
+// The years in which a map takes part: churches still stand long after the time of their map.
+const lasting=m=>[spanOf(m)[0],m.remains??spanOf(m)[1]]
 const extent=([w,s,e,n])=>Math.max(0,e-w)*Math.max(0,n-s)
 const size=m=>m.box?extent(m.box):Infinity
 // Whether a map covers most of the land of another. A small country never hides a map of the continent.
@@ -28,10 +30,10 @@ function covers(over,under){
 // Views of most of history show the events alone.
 export function active(all,[from,to]){
   if(to-from>LONG)return []
-  const years=[Math.max(from,to-REACH),to],gap=m=>Math.max(0,to-spanOf(m)[1]),full=[]
-  const found=all.filter(m=>!m.joined&&overlaps(spanOf(m),years)).sort((a,b)=>gap(a)-gap(b))
+  const years=[Math.max(from,to-REACH),to],gap=m=>Math.max(0,to-lasting(m)[1]),full=[]
+  const found=all.filter(m=>!m.joined&&overlaps(lasting(m),years)).sort((a,b)=>gap(a)-gap(b))
   return found.map(map=>{
-    const whole=map.over||!full.some(other=>gap(other)<gap(map)&&covers(other,map)),[first,last]=spanOf(map)
+    const whole=map.over||!full.some(other=>gap(other)<gap(map)&&covers(other,map)),[first,last]=lasting(map)
     if(whole&&!map.over)full.push(map)
     return {map,whole,years:[Math.max(first,years[0]),Math.min(last,to)]}
   }).filter(({map,whole})=>whole||map.routes).sort((a,b)=>size(b.map)-size(a.map))
