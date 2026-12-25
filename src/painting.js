@@ -1,4 +1,4 @@
-// A picture that grows on the easel. Each layer has a target, computed from the finished picture, and brush strokes that
+// A picture that grows on the easel. Each layer has a target, computed from work, the finished picture, and brush strokes that
 // uncover it. The strokes follow the forms of the picture and go from place to place as a hand would.
 const sheet=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h})
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v))
@@ -25,9 +25,9 @@ function blur(data,w,h,r){
   }
   return from
 }
-/** images: the finished picture, the same without cracks, pearl, eyes and mouth, and its parts as a map of greys. W: width in pixels. */
+/** images: work, the finished picture, the same without cracks, pearl, eyes and mouth, and its parts as a map of greys. W: width in pixels. */
 export function createPainting(data,images,W){
-  const {girl,fresh,parts}=images,H=Math.round(W*girl.naturalHeight/girl.naturalWidth)
+  const {work,fresh,parts}=images,H=Math.round(W*work.naturalHeight/work.naturalWidth)
   // Looks are worked out on a small copy. w and h are its size.
   const w=540,h=Math.round(w*H/W),small=(...pictures)=>{
     const c=sheet(w,h),ctx=c.getContext('2d',{willReadFrequently:true})
@@ -101,7 +101,7 @@ export function createPainting(data,images,W){
     ctx.drawImage(small,0,0,W,H)
     if(photo){
       ctx.globalCompositeOperation='source-in'
-      ctx.drawImage(look==='final'?girl:fresh,0,0,W,H)
+      ctx.drawImage(look==='final'?work:fresh,0,0,W,H)
     }
     return c
   }
@@ -192,7 +192,7 @@ export function createPainting(data,images,W){
   const layersOf=k=>data.layers[data.steps[k].paint].map(([name,look,r,share],i)=>name==='lines'?{lines:true,share,make:lines}:{name,look,r,share,make:()=>target(name,look),seed:k*31+i})
   function complete(k){
     for(const layer of layersOf(k))b.drawImage(layer.made||layer.make(),0,0)
-    if(data.steps[k].paint==='age')b.drawImage(girl,0,0,W,H)
+    if(data.steps[k].paint==='age')b.drawImage(work,0,0,W,H)
     done=k+1
   }
   function enter(k){
@@ -217,7 +217,7 @@ export function createPainting(data,images,W){
     let tip=null
     if(data.steps[k].paint==='age'){
       ctx.globalAlpha=1;ctx.drawImage(base,0,0)
-      ctx.globalAlpha=p;ctx.drawImage(girl,0,0,W,H)
+      ctx.globalAlpha=p;ctx.drawImage(work,0,0,W,H)
       ctx.globalAlpha=1
       return null
     }

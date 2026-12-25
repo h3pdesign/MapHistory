@@ -20,17 +20,17 @@ const load=src=>new Promise((done,fail)=>{
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mix=(a,b,f)=>a+(b-a)*f,ease=f=>f*f*(3-2*f)
 const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
 
-// The map beside the easel, in Mercator's projection from two pictures of the land.
-const sheets=[['world',-130,-50,130,76],['holland',2.6,51.1,6.6,53.5]]
-const towns=[[4.3124,52.08,'The Hague','Den Haag'],[4.4792,51.9225,'Rotterdam'],[4.497,52.16,'Leiden'],[4.9,52.3731,'Amsterdam'],[5.1214,52.0907,'Utrecht']]
+// The map beside the easel, in Mercator's projection from pictures of the land: west, south, east, north and the
+// pixels per degree from which a finer one shows. scripts/atelier.py paints them.
+const sheets={world:[-130,-50,130,76],europe:[-12,34,42,61,13],holland:[2.6,51.1,6.6,53.5,70]}
 const mercator=lat=>Math.log(Math.tan(Math.PI/4+lat*Math.PI/360))*180/Math.PI
 const latitude=y=>(Math.atan(Math.exp(y*Math.PI/180))*360/Math.PI)-90
-function drawMap(ctx,w,h,[lon,lat,scale],step,images,share){
+function drawMap(ctx,w,h,[lon,lat,scale],step,{towns=[],maps=[]},images,share){
   const X=v=>w/2+(v-lon)*scale,Y=v=>h/2-(mercator(v)-mercator(lat))*scale
   ctx.fillStyle='#a8becb';ctx.fillRect(0,0,w,h)
-  sheets.forEach(([name,west,south,east,north],i)=>{
-    const image=images[name],show=i?clamp((scale-70)/70,0,1):1
-    if(!show)return
+  for(const [i,name] of ['world','europe',...maps].entries()){
+    const [west,south,east,north,from]=sheets[name],image=images[name],show=i?clamp((scale-from)/from,0,1):1
+    if(!show)continue
     ctx.globalAlpha=show
     // Rows of the picture become strips, because Mercator stretches towards the poles.
     const strip=6,left=X(west),wide=(east-west)*scale
@@ -39,7 +39,7 @@ function drawMap(ctx,w,h,[lon,lat,scale],step,images,share){
       const top=clamp((north-a)*k,0,image.naturalHeight-1)
       ctx.drawImage(image,0,top,image.naturalWidth,Math.max(.5,Math.min((a-b)*k,image.naturalHeight-top)),left,y,wide,strip+.6)
     }
-  })
+  }
   ctx.globalAlpha=1
   const german=Number(language==='de'),taken=[],serif='Georgia,"Times New Roman",serif'
   ctx.lineCap='round'
@@ -85,7 +85,7 @@ function drawMap(ctx,w,h,[lon,lat,scale],step,images,share){
 function placeOf({map,spots},w,h){
   if(map!=='fit')return [map[0],map[1],map[2]*clamp(Math.min(w,h*1.3)/350,.75,1.6)]
   const xs=spots.map(s=>s.at[0]),ys=spots.map(s=>mercator(s.at[1])),[a,b,c,d]=[Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)]
-  const [low,high]=[mercator(-49),mercator(75)],scale=Math.max(w/255,h/(high-low),Math.min((w-110)/(b-a),(h-110)/(d-c),20))
+  const [low,high]=[mercator(-49),mercator(75)],scale=Math.max(w/255,h/(high-low),Math.min((w-110)/(b-a),(h-110)/(d-c),150))
   return [clamp((a+b)/2,w/2/scale-130,130-w/2/scale),latitude(clamp((c+d)/2+8/scale,low+h/2/scale,high-h/2/scale)),scale]
 }
 
@@ -98,9 +98,9 @@ export function createAtelier(data,close){
     <div class="tale"><div class="taleText" aria-live="polite"></div><div class="taleMap"><canvas role="img"></canvas><small></small></div></div>
     <div class="taleBar"><button data-by="-1"></button><button data-play></button><button data-by="1"></button><div class="chapters" role="group"></div></div>`
   const q=s=>el.querySelector(s),stage=q('.easel canvas'),map=q('.taleMap canvas'),bar=q('.chapters')
-  languageButton(q('header'))
+  const ends=[languageButton(q('header'))]
   q('header').append(q('[data-close]'))
-  q('[data-close]').onclick=()=>stop()||close()
+  q('[data-close]').onclick=()=>close()
   const {canvas:frame,hand,sleeve,size}=data.scene
   let images,painting,k=0,time=0,playing=false,last=0,view=[...data.steps[0].view],place=null,from,spot={x:hand.grip[0]+38,y:hand.grip[1]-62},running=0,near=1
 
@@ -150,7 +150,7 @@ export function createAtelier(data,close){
     if(on&&time>=length(k))time=0
     write();wake()
   }
-  function stop(){playing=false;cancelAnimationFrame(running);running=0;window.removeEventListener('resize',wake);return false}
+  function stop(){playing=false;cancelAnimationFrame(running);running=0;window.removeEventListener('resize',wake)}
   function wake(){if(!running&&images){last=performance.now();running=requestAnimationFrame(tick)}}
 
   function fit(canvas){
@@ -261,7 +261,7 @@ export function createAtelier(data,close){
     if(f===1)from=null
     const share=still()&&!playing?1:clamp((time/whole-.07)/.8,0,1),tip=painting.to(k,still()?1:share)
     draw(tip,now)
-    if(w&&h)drawMap(mapping,w,h,place,step,images,still()?1:clamp(time/whole*4-.6,0,1))
+    if(w&&h)drawMap(mapping,w,h,place,step,data,images,still()?1:clamp(time/whole*4-.6,0,1))
     ;[...bar.children].forEach((b,i)=>b.firstChild.style.setProperty('--part',i<k?1:i>k?0:time/whole))
     const [ix,iy]=k?hand.down:hand.grip,settled=!tip&&(near===0||near===1)&&Math.hypot(spot.x-ix-30,spot.y-iy+52)<1
     if(playing||from||!settled&&(!still()||near>0&&near<1))wake()
@@ -272,13 +272,15 @@ export function createAtelier(data,close){
     if(e.key===' '&&!e.target.closest('button')){e.preventDefault();play(!playing)}
     else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(k+(e.key==='ArrowLeft'?-1:1))}
   })
-  onLanguage(()=>{write();wake()})
+  ends.push(onLanguage(()=>{if(images){write();wake()}}))
   el.start=async()=>{
     write()
     el.classList.add('loading')
-    const names=['girl','fresh','room','painter','hand','world','holland']
-    const all=await Promise.all([...names.map(n=>load('./'+data.folder+n+'.webp')),load('./'+data.folder+'parts.png')])
-    images=Object.fromEntries([...names,'parts'].map((n,i)=>[n,all[i]]))
+    const own=['work','fresh','room','painter','hand','parts'],shared=['world','europe',...data.maps||[]]
+    const all=await Promise.all([...own.map(n=>load('./'+data.folder+n+(n==='parts'?'.png':'.webp'))),...shared.map(n=>load('./art/atelier/'+n+'.webp'))])
+    // It may be closed again before all is there.
+    if(!el.isConnected)return
+    images=Object.fromEntries([...own,...shared].map((n,i)=>[n,all[i]]))
     // Phones hold a smaller picture.
     painting=createPainting(data,images,Math.min(1320,Math.max(820,Math.round(Math.min(innerWidth,innerHeight)*Math.min(2,devicePixelRatio)*.9))))
     el.classList.remove('loading')
@@ -287,6 +289,7 @@ export function createAtelier(data,close){
     playing=!still()
     go(0)
   }
+  el.stop=()=>{stop();images=painting=null;for(const end of ends)end()}
   // For tests and pictures: one state without waiting.
   el.show=(i,share)=>{stop();k=i;time=length(i)*(share*.8+.07);view=[...data.steps[i].view];from=null;place=null;write();for(let n=0;n<30;n++){last=performance.now();tick(last)}cancelAnimationFrame(running);running=0}
   return el

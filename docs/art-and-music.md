@@ -4,6 +4,14 @@ The tab Art holds 227 works by 136 artists and unknown masters, from the sixth c
 
 The same works are events of History of the World. The theme **Culture and art** shows them all. The other themes show them once "Art and music" is ticked on the page Events, which is off at first. A search that finds nothing else also finds them while the switch is off.
 
+## At the easel
+
+Under "At the easel" an artist paints one of the works, layer by layer, while the story, the pigments and a map stand beside it. `src/ateliers/index.js` lists these works by their id, and a file each holds chapters, layers and the studio. `src/atelier.js` shows the scene and `src/painting.js` paints: it works out how each layer looks from the finished picture and uncovers it with computed brush strokes. The link is `#art?paint=ID`.
+
+- The studio comes from pictures in the public domain and is changed for the scene, which the first chapter says.
+- **Vermeer, Girl with a Pearl Earring.** The studio is that of his Art of Painting. Order of work, layers and pigments follow Vandivere, Wadum and Leonhardt, [The Girl in the Spotlight](https://doi.org/10.1186/s40494-020-0359-6), Heritage Science 8 (2020). Life and history of the picture: [Mauritshuis](https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring), [Essential Vermeer](https://www.essentialvermeer.com/chronology.html), Encyclopedia.com. The look of the green curtain is a guess.
+- The pictures are made by `scripts/ateliers/*.py`, the maps by `scripts/atelier_maps.py`.
+
 ## Sources
 
 - Which works and people appear was chosen for this atlas, and every text was written for it. On 25 December 2026 the dates, places, museums and statements were compared with the sources below, not with Wikipedia:

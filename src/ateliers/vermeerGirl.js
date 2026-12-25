@@ -5,9 +5,8 @@ const near=[4.4,52.04,560],holland=[4.6,52.2,300]
 const wide=[480,480,960],easel=[590,470,640]
 const spot=(at,en,de=en,mark)=>({at,name:[en,de],mark})
 export const vermeerGirl={
-  work:'vermeer-girl-with-a-pearl-earring',
   artist:['Johannes Vermeer','Johannes Vermeer'],title:['Girl with a Pearl Earring','Das Mädchen mit dem Perlenohrring'],
-  folder:'art/atelier/',
+  folder:'art/atelier/vermeer-girl/',maps:['holland'],
   // The studio of Vermeer's own Art of Painting in units of 1/1683 of its width, from its point 880, 700.
   scene:{size:[960,940],canvas:[395,230,428,506],hand:{at:[440.1,355.4],size:[149.9,206.9],grip:[480,384],down:[452,640],reach:[448,300,620,640]},
     sleeve:{shoulder:[[475,408],[428,502]],cuff:[[494,438],[448,520]]}},
@@ -76,6 +75,7 @@ export const vermeerGirl={
       easel:['The dyes of the curtain have faded, and the ground has turned almost black.','Die Farbstoffe des Vorhangs sind verblasst, der Grund ist fast schwarz geworden.'],
       colours:[]}
   ],
+  towns:[[4.3124,52.08,'The Hague','Den Haag'],[4.4792,51.9225,'Rotterdam'],[4.497,52.16,'Leiden'],[4.9,52.3731,'Amsterdam'],[5.1214,52.0907,'Utrecht']],
   // Which layers a step lays down, in their order: part of the picture, look, radius of the brush, share of the time.
   layers:{
     ground:[],
