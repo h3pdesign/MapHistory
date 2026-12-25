@@ -1,0 +1,21 @@
+# Château de Beaugency
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|1020||~|-||poly:1.631342,47.777276 1.631413,47.777747 1.631737,47.778189 1.632327,47.778547 1.632563,47.778802 1.632948,47.778879 1.633177,47.778974 1.633523,47.779020 1.633821,47.778999 1.634115,47.779086 1.634297,47.779080 1.635362,47.778526 1.635460,47.778432 1.635469,47.778287 1.635007,47.777591 1.634889,47.777207 1.634536,47.776669 1.634267,47.776422 1.634119,47.776354 1.633763,47.776310 1.633498,47.776364 1.633174,47.776355 1.632880,47.776448 1.632449,47.776463 1.632094,47.776710 1.631641,47.776879
+g|9|1850||~|-||built:beaugency_today,14
+h|1||||-||waters:60
+q|3||||-||streams:40;1.62322,47.77089 1.64378,47.77089 1.64378,47.78471 1.62322,47.78471
+r|2|1850||~|-||every:segment;residential,living_street,unclassified,tertiary,secondary,primary,trunk;40;1.62322,47.77089 1.64378,47.77089 1.64378,47.78471 1.62322,47.78471
+r|3|1550||~|-||every:segment;footway,path,pedestrian,steps,service,track;15;1.635155,47.777210 1.634693,47.776830 1.634050,47.776597 1.633323,47.776547 1.632623,47.776688 1.632056,47.776998 1.631709,47.777430 1.631635,47.777919 1.631845,47.778390 1.632307,47.778770 1.632950,47.779003 1.633677,47.779053 1.634377,47.778912 1.634944,47.778602 1.635291,47.778170 1.635365,47.777681
+w|2|1020||~|-||every:infrastructure;wall,city_wall,defensive,castle_wall,retaining_wall;6;1.633365,47.778066 1.633412,47.778081 1.634172,47.778042 1.634185,47.777570 1.633204,47.777064 1.632658,47.777065 1.632627,47.777096 1.632632,47.777418
+f|1|1020|1451|?|Older castle|Ältere Burg|l:1.633500,47.777800|Its plan is not drawn, only its place is known here.|Ihr Grundriss ist nicht gezeichnet, nur der Ort ist hier angegeben.
+b|0|1452||~|Château de Beaugency|Schloss Beaugency|every:building;*;20;1.633365,47.778066 1.633412,47.778081 1.634172,47.778042 1.634185,47.777570 1.633204,47.777064 1.632658,47.777065 1.632627,47.777096 1.632632,47.777418|Dunois, a companion of Joan of Arc, built his house beside the great square keep of the 11th century. A council at Beaugency dissolved the marriage of Louis VII and Eleanor of Aquitaine in 1152.|Dunois, ein Gefährte der Jeanne d’Arc, baute sein Schloss neben dem großen viereckigen Wohnturm des 11. Jahrhunderts. Ein Konzil in Beaugency löste 1152 die Ehe Ludwigs VII. mit Eleonore von Aquitanien.
+x|3|1850||~|-||every:building;*;20;1.635155,47.777210 1.634693,47.776830 1.634050,47.776597 1.633323,47.776547 1.632623,47.776688 1.632056,47.776998 1.631709,47.777430 1.631635,47.777919 1.631845,47.778390 1.632307,47.778770 1.632950,47.779003 1.633677,47.779053 1.634377,47.778912 1.634944,47.778602 1.635291,47.778170 1.635365,47.777681
+t|2|1140||~|Abbey church of Notre-Dame|Abteikirche Notre-Dame|at:1.631970,47.776450,3524
+t|2|1140||~|Abbey church of Notre-Dame|Abteikirche Notre-Dame|at:1.631812,47.774981,3253
+t|2|1140||~|Abbey church of Notre-Dame|Abteikirche Notre-Dame|at:1.633853,47.777354,1370
+t|2|1140||~|Abbey church of Notre-Dame|Abteikirche Notre-Dame|at:1.634386,47.777344,680
+t|2|1140||~|Abbey church of Notre-Dame|Abteikirche Notre-Dame|at:1.632427,47.775711,393
+f|1|1020||~|Caesar’s Tower|Cäsarturm|at:1.632903,47.777280,236|The square keep of the lords of Beaugency.|Der viereckige Wohnturm der Herren von Beaugency.
+t|2|1530||~|Tower of Saint-Firmin|Turm Saint-Firmin|at:1.632252,47.776695,79
+f|2|1452||~|Devil’s Tower|Teufelsturm|at:1.634202,47.776814,54
+t|2|1452||~|Chapel of Sainte-Anne|Kapelle Sainte-Anne|at:1.633580,47.777339,182
