@@ -9,6 +9,7 @@ import {cities,plans,yearShown} from '../plans.js'
 import {aqueducts} from '../aqueducts.js'
 import {hadriansWall} from '../hadriansWall.js'
 import {greatWall} from '../greatWall.js'
+import {confessions} from '../confessions.js'
 import {railways} from '../railways.js'
 import {roads} from '../roads.js'
 import {periodMap} from '../periodMap.js'
@@ -39,7 +40,7 @@ export const info=()=>({
 const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
 let quiet=false
 const draw=()=>{if(!quiet)native.redraw()}
-const layers=new Map(),arriving={},ground=plans(draw),waters=aqueducts(draw),wall=hadriansWall(draw),greatwall=greatWall(draw),ways=roads(draw),tracks=railways(draw),grid=graticule()
+const layers=new Map(),arriving={},ground=plans(draw),waters=aqueducts(draw),wall=hadriansWall(draw),greatwall=greatWall(draw),ways=roads(draw),tracks=railways(draw),churches=confessions(draw),grid=graticule()
 let frame={},scene,rivers,chosen=null,controlled=''
 
 function prepare(id){
@@ -117,14 +118,14 @@ export function picture(next){
     quiet=false
   }
   frame=next
-  const {w,h,dpr,globe,lon,lat,tilt,scale,alpha,noRoutes,noRoads,noSmall,rails,zoom,river,history}=frame,years=history?frame.years:null,layer=layerOf(frame.chart)
+  const {w,h,dpr,globe,lon,lat,tilt,scale,alpha,noRoutes,noRoads,noSmall,rails,faiths,zoom,river,history}=frame,years=history?frame.years:null,layer=layerOf(frame.chart)
   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)
   ctx.setTransform(dpr,0,0,dpr,0,0)
   if(!layer){flush();return {credit:'',ready:false,canvas:canvas.canvas.id}}
   const projection=globe?geoOrthographic().rotate([-lon,-lat]):geoProjection((a,b)=>{const [x,y]=geoNaturalEarth1Raw(a,b);return [x,y*Math.cos(tilt)]}).rotate([-lon,0]).center([0,lat])
   projection.scale(scale).translate([w/2,h/2]).clipExtent([[0,0],[w,h]])
   const theme=charts[frame.chart].id?charts[frame.chart]:null
-  const view=scene={projection,globe,lon,lat,tilt,turned:0,w,h,alpha,years,noRoutes,noRoads,rails:history&&rails,noSmall:history&&noSmall,opened:chosen?.place,theme,marks:[],towns:[],spots:[],moving:false}
+  const view=scene={projection,globe,lon,lat,tilt,turned:0,w,h,alpha,years,noRoutes,noRoads,rails:history&&rails,faiths:history&&faiths,noSmall:history&&noSmall,opened:chosen?.place,theme,marks:[],towns:[],spots:[],moving:false}
   if(history){view.city=ground.here(view);view.covers=ground.covers(view)}
   if(zoom>1.8){
     ctx.save()
@@ -139,7 +140,7 @@ export function picture(next){
   ctx.lineWidth=.6;ctx.strokeStyle='#233c3c35';ctx.stroke()
   ctx.lineJoin=ctx.lineCap='round'
   let done=false
-  view.roads=(ctx,armies)=>{if(!done){done=true;ways.base(ctx,view,armies);tracks.base(ctx,view)}}
+  view.roads=(ctx,armies)=>{if(!done){done=true;churches.base(ctx,view);ways.base(ctx,view,armies);tracks.base(ctx,view)}}
   layer.base(ctx,view)
   view.roads(ctx)
   if(history){waters.base(ctx,view);wall.base(ctx,view);greatwall.base(ctx,view);ground.base(ctx,view)}
