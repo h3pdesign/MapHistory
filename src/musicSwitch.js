@@ -24,7 +24,7 @@ function controls(){
     panel.querySelector('p').textContent=piece?t(...piece.about):''
     link.hidden=!piece?.source
     link.href=piece?.source||''
-    link.textContent=t('Source','Quelle')+' ↗'
+    link.textContent=t('Source','Quelle')+' ↗︎'
     play.replaceChildren(createElement(on?Pause:Play),on?t('Turn off','Ausschalten'):t('Turn on','Einschalten'))
     next.replaceChildren(createElement(SkipForward),t('Next piece','Nächstes Stück'))
     next.disabled=!on

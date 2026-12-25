@@ -466,7 +466,7 @@ $('mapSelect').onclick=()=>{
   for(const m of d.maps) choice((m.id?m.id===map?.id:m===map)?Check:Map,m.name,t(m.year||'Imported overlay')+(m.partial?' · '+t('Partial coverage'):'')+(m.id==='city1670'?' · '+t('Approximate illustration'):''),async()=>showMap(m.id?await presetMap(m,d.bounds):m))
   if(map)choice(Maximize,'Inspect current map','Scroll or pinch to zoom · Double-click for detail',inspect)
   if(d.id==='aarhus')choice(Globe,'Find regional sheets','Danish survey maps · External archives',()=>modal('Regional surveys of Aarhus',`
-    <p><a href="https://historiskekort.dataforsyningen.dk/kort?geometri=POINT(10.179%2056.1515)" target="_blank" rel="noopener">Search Historiske Kort around Aarhus ↗</a></p>
+    <p><a href="https://historiskekort.dataforsyningen.dk/kort?geometri=POINT(10.179%2056.1515)" target="_blank" rel="noopener">Search Historiske Kort around Aarhus ↗︎</a></p>
     <p><b><a href="https://datafordeler.dk/dataoversigt/historiske-kort-og-data/lave-maalebordsblade-wms/" target="_blank" rel="noopener">Lave målebordsblade</a> · 1:20,000</b><br>1901–1971. Look for streams, field boundaries and roads before urban expansion.</p>
     <p><b><a href="https://datafordeler.dk/dataoversigt/historiske-kort-og-data/danmarks-topografiske-kortvaerk-historisk-wms/" target="_blank" rel="noopener">4 cm maps</a> · 1:25,000</b><br>1953–1976 and 1980–2001. Compare suburban growth and changes around the harbour.</p>
     <p>These are series dates. Local editions vary. To use a downloaded scan, crop the margins and choose Import historic map. Enter the sheet bounds to align it with the terrain.</p>`))

@@ -107,7 +107,7 @@ export function createGenealogy(leave){
     const link=(text,href)=>Object.assign(make('a','',text),{href,target:'_blank',rel:'noopener'})
     const image=picture(id)
     image.alt=t('Portrait: ','Bildnis: ')+data.people[id].n
-    credit.append(author?author+' · ':'',link(/^Public domain$/.test(name)?t('Public domain','Gemeinfrei'):name==='No restrictions'?t('No restrictions','Ohne Einschränkung'):name,address||'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file)),' · ',link('Wikimedia Commons ↗','https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file)))
+    credit.append(author?author+' · ':'',link(/^Public domain$/.test(name)?t('Public domain','Gemeinfrei'):name==='No restrictions'?t('No restrictions','Ohne Einschränkung'):name,address||'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file)),' · ',link('Wikimedia Commons ↗︎','https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file)))
     figure.append(image,credit)
     return figure
   }
@@ -346,7 +346,7 @@ export function createGenealogy(leave){
     const themes=new Map(own.map(r=>[r.throne.area,99])),from=own[0]?.from??yearOf(p.b),to=own.length?Math.max(...own.map(r=>r.to??now)):yearOf(p.d)
     for(const [,,,areas] of events)for(const area of areas)if(!'AUMn9z'.includes(area))themes.set(area,(themes.get(area)||0)+1)
     if(from&&to)block(t('On the maps of these years','Auf den Karten dieser Jahre'),make('div','campaigns',...[...themes].filter(([area])=>names.has(area)).sort((a,b)=>b[1]-a[1]).slice(0,7).map(([area])=>button('',()=>map(area,from,to),t(...names.get(area).name)))))
-    const source=make('a','',t('Entry in Wikidata','Eintrag in Wikidata')+' ↗')
+    const source=make('a','',t('Entry in Wikidata','Eintrag in Wikidata')+' ↗︎')
     Object.assign(source,{href:'https://www.wikidata.org/wiki/'+id,target:'_blank',rel:'noopener'})
     parts.push(make('p','source',source))
     // The same headings for several couples appear once.

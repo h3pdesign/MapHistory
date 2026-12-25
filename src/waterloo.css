@@ -114,6 +114,11 @@
 .battleInfo button[hidden]{display:none}
 .battleInfo button svg{width:15px;height:15px}
 .formations .unitBadge>line{pointer-events:none}
+/* A unit in a crowd of the 3D view: a plain mark, larger to the finger than to the eye. */
+.formations .small .unitBadge{display:inline}
+.formations .small :is(.tag,.glyph text,.moving){display:none}
+.small .glyph>g{transform:translateX(13px)}
+.small .badgeBody>rect{transform:scale(1.6)}
 #battle .tracked :is(.glyph,.tag)>rect{stroke:#ffdd75;stroke-width:3}
 @media(max-width:850px){
   .reliefField [role=button]>.unitBadge{transform:scale(.85)}
