@@ -23,3 +23,10 @@ test('long spans and other times show the conquests',()=>{
 test('the periods follow each other without a gap',()=>{
   periods.slice(1).forEach((p,i)=>assert.equal(p.years[0],periods[i].years[1]+1))
 })
+test('each army shows only in its own years',()=>{
+  const {campaigns}=JSON.parse(readFileSync(new URL('../public/campaigns/caliphates.json',import.meta.url)))
+  for(const r of campaigns.flatMap(c=>c.routes)){
+    const years=r[5].match(/\d{3,4}/g).map(Number)
+    assert.deepEqual(r[2],[years[0],years.at(-1)],r[3])
+  }
+})
