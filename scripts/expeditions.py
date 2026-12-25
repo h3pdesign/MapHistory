@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import quote, urlparse
 
 from curves import rounded
+from sealanes import clear,detour
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "public/expeditions"
@@ -91,13 +92,37 @@ def course(path,kind,changes,stops):
             index+=1
     visits=iter(sum(result,[]))
     assert all(stop[:2] in visits for stop in stops)
-    return smooth(result,modes)
+    return smooth(*around(result,modes))
+
+def around(path,modes):
+    # Lead voyages around the small islands whose exact coast is known.
+    result,moved,index,extra=[],{},0,0
+    starts={m['start']:m['mode'] for m in modes}
+    mode=None
+    for part in path:
+        result.append([])
+        for n,point in enumerate(part):
+            result[-1].append(point)
+            if index in starts:
+                mode=starts[index]
+                moved[index]=index+extra
+            if n<len(part)-1 and mode in ('sea','port'):
+                between=detour(tuple(point),tuple(part[n+1]))
+                result[-1]+=between
+                extra+=len(between)
+            index+=1
+    return result,[dict(start=moved[m['start']],mode=m['mode']) for m in modes]
 
 def smooth(path,modes):
     # Add the bends between the points. The points themselves stay, and so do their modes.
     points=sum(path,[])
     kinds=[m['mode'] for m,last in zip(modes,[*[m['start'] for m in modes[1:]],len(points)-1]) for _ in range(m['start'],last)]
     legs=rounded(points,kinds)
+    # A wide bend can touch an island again.
+    for i,leg in enumerate(legs):
+        if kinds[i] in ('sea','port'):
+            line=[tuple(points[i]),*map(tuple,leg),tuple(points[i+1])]
+            legs[i]=[[round(v,3) for v in p] for a,b in zip(line,line[1:]) for p in [a,*(clear(a,b) if abs(a[0]-b[0])<180 else [])]][1:]
     result,starts,count,index=[],[],0,0
     for part in path:
         result.append([])
