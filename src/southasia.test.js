@@ -6,7 +6,9 @@ import {stageAt} from './realmsMap.js'
 const read=async name=>JSON.parse(await readFile(new URL(`../public/southasia/${name}.json`,import.meta.url)))
 test('the states of South Asia have borders for every year, with disputed land marked',async()=>{
   const {stages,usual,own}=await read('map')
-  assert.deepEqual([stages[0][1],stages.at(-1)[2]],theme.span)
+  // The stages before the span belong to the theme of the East India Company. The map of India leads there.
+  assert.deepEqual([stages[0][1],stages.at(-1)[2]],[1600,theme.span[1]])
+  assert.ok(stages.some(s=>s[1]===theme.span[0]))
   stages.slice(1).forEach((s,i)=>assert.equal(s[1],stages[i][2]+1))
   for(const [year] of stages){
     const {states,shapes}=await read(year),detail=await read(year+'-detail')

@@ -275,9 +275,9 @@ built 1770 | Whitby | Whitby
 rig Three masts, 12 guns, a former collier | Drei Masten, 12 Kanonen, ein früheres Kohlenschiff
 crew 112 | 112
 fate Taken by the French in 1782 | 1782 von den Franzosen genommen
-en Cook called her the fittest ship for the service of any he had seen. In the Resolution he crossed the Antarctic Circle for the first time in 1773 and reached Hawaii in 1778, where he was killed a year later.
-de Cook nannte sie das für diesen Dienst geeignetste Schiff, das er je gesehen habe. Mit der Resolution überquerte er 1773 als Erster den südlichen Polarkreis und erreichte 1778 Hawaii, wo er ein Jahr später getötet wurde.
-look The side follows drawings from the voyages. | Die Seite folgt Zeichnungen von den Reisen.
+en Cook wrote that she suited the voyage as well as if she had been built for it. In the Resolution he crossed the Antarctic Circle for the first time in 1773 and reached Hawaii in 1778, where he was killed a year later.
+de Cook schrieb, sie eigne sich für die Reise so gut, als wäre sie dafür gebaut worden. Mit der Resolution überquerte er 1773 als Erster den südlichen Polarkreis und erreichte 1778 Hawaii, wo er ein Jahr später getötet wurde.
+look The model is simplified. The special on this ship shows her after the Admiralty plans. | Das Modell ist vereinfacht. Das Spezial zu diesem Schiff zeigt sie nach den Plänen der Admiralität.
 
 = *frenchship | sail | france
 rig Three masts, few guns, much room for stores | Drei Masten, wenige Kanonen, viel Platz für Vorräte

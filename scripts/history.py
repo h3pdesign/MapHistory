@@ -33,8 +33,8 @@ INDEX,NOTES = 2048,64
 # ŵ Goethe, Schiller and their circle,
 # œ culture and art, ŝ German inventors and industrialists, ŷ world's fairs,
 # ŧ steam engine, đ diesel engine, ř rockets, ĝ wars between Denmark and Sweden, ā Easter Island, ĥ St Helena,
-# ħ Hawaii, ţ Tahiti and the Society Islands, ð Norse Iceland and Greenland, ď Danish and Brandenburg colonies.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâýŵœŝŷŧđřāĥħţðďĝ'
+# ħ Hawaii, ţ Tahiti and the Society Islands, ð Norse Iceland and Greenland, ď Danish and Brandenburg colonies, ē East India Company.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâýŵœŝŷŧđřāĥħţðďĝē'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -418,6 +418,20 @@ colony=re.compile(r"Groß Friedrichsburg|Tranquebar|Serampore|Danish fort on the
 for i,r in enumerate(events):
     if 'ď' not in r[2] and r[3]!='x' and '9' not in r[2] and r[0]>=1616 and (-65.1<=r[5]<=-64.5 and 17.6<=r[6]<=18.4 or colony.search(r[9])):
         events[i]=(*r[:2],r[2]+'ď',*r[3:])
+# The East India Company: its own events are in chronology-eastindia.txt. These of other regions belong to its story too.
+company=re.compile(r"""^(?:English East India Company chartered|Dutch East India Company founded|Denmark founds an East India Company|French East India Company|First French factory in India
+    |Batavia is founded|Dutch trading post at Hirado|English beat the Portuguese at Swally|Sir Thomas Roe at Jahangir|Danish trading post at (?:Tranquebar|Serampore)|Persia takes Hormuz
+    |(?:The )?Dutch wipe out the English post on Amboyna|Battle off Hormuz|Fort St\.? George at Madras|.*St Helena|Bombay comes to Charles II|Shivaji sacks Surat|The French settle at Pondicherry
+    |Battle of Khanderi|English settle at Calcutta|Henry Every robs|Kidd takes the Quedagh Merchant|Thanjavur besieges Tranquebar|The Danish Asiatic Company|The French take Madras
+    |La Bourdonnais fights|Siraj ud-Daula takes Calcutta|Clive retakes Calcutta|Capture of Chandernagore|Battle of Plassey|Pocock and d.Aché|Lally takes Fort St David|Naval battle off Negapatam
+    |Battle of Condore|Battle of the Hooghly|Siege of Madras fails|Storming of Masulipatam|Dutch defeat at Bedara|Battle of Wandiwash|Fall of Pondicherry|Warren Hastings becomes governor-general
+    |Boston Tea Party|Battle of (?:Sadras|Providien|Negapatam|Trincomalee|Cuddalore)|Penang becomes a British port|Ceylon passes to Britain|End of the Dutch East India Company
+    |British missionaries find refuge in Danish Serampore|Battle of Pulo Aura|Maratha power is broken|Raffles founds British Singapore|(?:First|Second) war against Burma|The Burney treaty
+    |China seizes the opium at Canton|First battle of Chuenpi|Britain takes Aden|Treaty of Nanking|Denmark sells its towns in India|Battle of (?:Sobraon|Gujrat)
+    |Depot for indentured workers on Mauritius|Indian Rebellion begins at Meerut|Killings at Cawnpore|Siege of the Lucknow residency|The Crown takes over India)""".replace('\n    ',''))
+for i,r in enumerate(events):
+    if 'ē' not in r[2] and r[3]!='x' and '9' not in r[2] and 1600<=r[0]<=1874 and company.search(r[9]) and not (r[0]>1834 and 'St Helena' in r[9]):
+        events[i]=(*r[:2],r[2]+'ē',*r[3:])
 # The Hittites: Anatolia and northern Syria until the end of the Neo-Hittite kingdoms, and events of that time anywhere that name them.
 hittite=re.compile(r"Hittit|\bHatt[iu]|Mitanni|Kadesh|Anatolia|Sea Peoples")
 for i,r in enumerate(events):

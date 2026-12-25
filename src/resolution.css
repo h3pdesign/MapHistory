@@ -1,0 +1,77 @@
+.resolution{max-width:1420px;margin:0 auto;padding:26px 24px 56px;font-size:14px;line-height:1.55}
+#ships .resolution :is(h2,h3){height:auto;font-family:var(--serif);font-weight:400;letter-spacing:-.2px;line-height:1.2}
+#ships .resolution h2{margin:4px 0 10px;font-size:clamp(27px,3.4vw,40px)}
+.resolution h3{margin:0 0 10px;font-size:23px}
+.resolution h4{margin:22px 0 6px;font-size:14px;font-weight:640}
+#ships .resolution section{margin-top:36px;padding-top:26px;border-top:1px solid var(--line)}
+.resolution section>:is(p,ul){max-width:76ch}
+.resolution :is(ul,ol){margin:0;padding-left:20px}
+.resolution li{margin:4px 0}
+.resolution a{color:var(--accent)}
+.resHead small{font-size:12px;font-weight:600;color:var(--accent)}
+.resHead p{max-width:72ch;margin:0;font-size:15.5px}
+.resFacts{display:flex;flex-wrap:wrap;gap:12px 34px;margin:18px 0 22px}
+.resFacts dt{font-size:12px;color:var(--muted)}
+.resFacts dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.resBar,.resOptions,.resSwitch,.resChips,.resOther{display:flex;flex-wrap:wrap;gap:6px}
+.resBar{margin-bottom:12px;overflow-x:auto;scrollbar-width:none}
+#ships .resolution :is(.resBar,.resOptions,.resChips,.resOther) button{flex:none;height:34px;padding:0 13px;border:1px solid var(--edge);border-radius:17px;font-size:13px;font-weight:570;background:var(--surface)}
+#ships .resolution :is(.resBar,.resOptions,.resChips) [aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
+#ships .resolution .resSwitch{gap:0}
+#ships .resolution .resSwitch button{border-radius:17px 0 0 17px}
+#ships .resolution .resSwitch button+button{margin-left:-1px;border-radius:0 17px 17px 0}
+.resDraw{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.resLeft{display:grid;gap:10px;min-width:0}
+.resOptions:empty{display:none}
+/* The drawings are ink on paper and stay light in the dark setting. */
+.resPaper{position:relative;height:clamp(300px,calc(100dvh - 300px),860px);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fbf7ec;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.resPaper.near{cursor:grab;touch-action:none}
+.resPaper.near:active{cursor:grabbing}
+.resPaper:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.resPaper .resSheet{display:block;width:100%;height:100%;stroke-width:1}
+.resSheet [data-part]{cursor:pointer;transition:opacity .2s}
+.resSheet.pick [data-part]:not(.on){opacity:.28}
+.resLabel{position:absolute;left:12px;bottom:12px;padding:5px 10px;border-radius:8px;background:#2b241ce6;color:#fff;font-size:12.5px;font-weight:570;pointer-events:none}
+.resLabel:empty{display:none}
+.resZoom{position:absolute;top:10px;right:10px;display:grid;gap:4px}
+#ships .resZoom button{width:36px;height:36px;border:1px solid var(--edge);background:var(--surface)}
+.resNote{margin:0;font-size:13px;color:var(--muted)}
+.resKey{display:grid;gap:4px;max-width:440px}
+.resMini{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fbf7ec;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.resMini svg{display:block;width:100%;height:auto;aspect-ratio:1500/565;max-height:none;stroke-width:1}
+.resCut{stroke:#c2321f;stroke-width:7}
+/* Both ends of the slider lie under 9 and 103 feet of the small section, whose sheet runs from -19 to 131 feet. */
+.resKey input{width:calc(62.7% + 16px);margin:0 0 0 calc(18.7% - 8px);accent-color:var(--fill)}
+.resKey output{margin:0;padding:0;background:none;color:inherit;text-align:left;font-size:13px;font-weight:570;font-variant-numeric:tabular-nums}
+.resInfo{position:sticky;top:76px;left:auto;width:auto;max-height:none;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--tint)}
+.resInfo p{margin:12px 0 0}
+.resInfo .resFrom{font-size:12.5px;color:var(--muted)}
+.resLegend{display:grid;gap:8px;margin-top:14px!important;padding:0!important;list-style:none}
+.resLegend li{margin:0}
+.resProof{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600}
+.resProof:before,.resChips i{content:'';flex:none;width:10px;height:10px;border-radius:50%;background:var(--mark)}
+.plan{--mark:#1f8a63}.record{--mark:#2f6fb5}.derived{--mark:#c98a1b}.typical{--mark:#9a8f86}
+.resOther{margin-top:16px}
+.resOther small{flex:1 0 100%;font-size:12px;color:var(--muted)}
+.resAll{margin-top:16px}
+.resAll summary{width:fit-content;cursor:pointer;font-weight:600}
+.resChips{margin-top:10px}
+#ships .resolution .resChips button{height:30px;padding:0 11px;font-size:12.5px}
+.resTable{overflow-x:auto;margin-top:14px}
+.resTable table{border-collapse:collapse;min-width:620px;font-variant-numeric:tabular-nums}
+.resTable :is(th,td){padding:8px 22px 8px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:450}
+.resTable thead th{font-size:12.5px;font-weight:600;color:var(--muted)}
+#ships .resolution .resStory{display:grid;gap:14px;padding:0;list-style:none;max-width:80ch}
+.resStory li{display:grid;grid-template-columns:64px 1fr;gap:12px;margin:0}
+.resStory time{font:400 20px/1.2 var(--serif);color:var(--accent)}
+.resStory p{margin:2px 0 0}
+.resFine{font-size:13px;color:var(--muted)}
+@media(max-width:900px){
+  .resolution{padding:18px 16px 44px}
+  .resBar{flex-wrap:nowrap;margin-inline:-16px;padding-inline:16px}
+  .resDraw{grid-template-columns:minmax(0,1fr)}
+  .resInfo{position:static;box-shadow:none}
+  .resZoom{top:auto;bottom:8px;right:8px;grid-auto-flow:column}
+  .resPaper{height:min(58dvh,96vw)}
+  #ships .resolution .resSwitch button{height:auto;min-height:34px;padding:6px 12px;flex:1 1 0;white-space:normal;line-height:1.25}
+}
