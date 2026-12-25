@@ -23,6 +23,7 @@ import {moments,siege,year as siegeYear} from './dybbol.js'
 //   note   what else the caption says
 //   straight  walls that run straight from corner to corner, not in a curve
 //   relief true if it opens in 3D, see src/cityView.js. Such a city also stands in `reliefs` of src/links.js
+//   land   colour of the land that covers the coarser sea of the map, if not that of sand
 //   also   more buttons within the plan, each a name and a view
 // A map that draws some parts of a city itself lists their English names in view.without.
 export const regions={italy:['Italy','Italien'],malta:['Malta','Malta'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],gulf:['The Gulf','Persischer Golf'],egypt:['Egypt','Ägypten'],mesopotamia:['Mesopotamia','Mesopotamien'],persia:['Persia','Persien'],africa:['North Africa','Nordafrika'],west:['Western Europe','Westeuropa'],north:['Central Europe','Mitteleuropa'],nordic:['Scandinavia','Skandinavien'],eastern:['Eastern Europe','Osteuropa'],maya:['The Maya','Die Maya'],mexico:['Aztecs and central Mexico','Azteken und Zentralmexiko'],inca:['The Inca','Die Inka'],northamerica:['North America','Nordamerika'],siam:['Khmer Empire and Thailand','Khmer-Reich und Thailand'],hansecoast:['Hanseatic towns: the coast','Hansestädte: Küste'],hansesaxony:['Hanseatic towns: Saxony to Silesia','Hansestädte: Sachsen bis Schlesien'],hansewest:['Hanseatic towns: Westphalia and Rhine','Hansestädte: Westfalen und Rhein'],hansenl:['Hanseatic towns: Netherlands and Meuse','Hansestädte: Niederlande und Maas'],monasteries:['Monasteries','Klöster'],loire:['Castles of the Loire','Schlösser der Loire'],castlesDenmark:['Castles of Denmark','Burgen und Schlösser in Dänemark'],castlesGermany:['Castles of Germany','Burgen und Schlösser in Deutschland'],castlesFrance:['Castles of France','Burgen und Schlösser in Frankreich'],castlesBritain:['Castles of Britain and Ireland','Burgen und Schlösser der Britischen Inseln'],castlesLow:['Castles of the Low Countries','Burgen und Schlösser der Niederlande und Belgiens'],castlesIberia:['Castles of Spain and Portugal','Burgen und Schlösser in Spanien und Portugal'],castlesItaly:['Castles of Italy','Burgen und Schlösser in Italien'],castlesAlps:['Castles of the Alps','Burgen und Schlösser der Alpenländer'],castlesCentral:['Castles of Central Europe','Burgen und Schlösser in Ostmitteleuropa'],castlesBalkans:['Castles of the Balkans','Burgen auf dem Balkan'],castlesNorth:['Castles of Scandinavia and Finland','Burgen und Schlösser in Schweden, Norwegen und Finnland'],castlesEast:['Castles of the Baltic and Eastern Europe','Burgen und Schlösser im Baltikum und in Osteuropa'],castlesCrusaders:['Castles of the crusades','Burgen der Kreuzzugszeit'],cathedrals:['Gothic churches','Gotische Kirchen'],australia:['Australia','Australien']}
@@ -289,7 +290,8 @@ export const cities=[
   {id:'wesel',region:'hansewest',name:['Wesel','Wesel'],view:[6.6148,51.657,8500],box:[6.583,51.641,6.641,51.673],span:[800,2026],usual:1400},
   {id:'nykoeping',region:'nordic',name:['Nyköping','Nyköping'],view:[17.0106,58.7528,8500],box:[16.983,58.742,17.053,58.774],span:[1200,2026],usual:1400},
   {id:'erfurt',region:'hansesaxony',name:['Erfurt','Erfurt'],view:[11.0286,50.9789,6000],box:[11.0,50.962,11.058,50.994],span:[742,2026],usual:1400},
-  {id:'kiel',region:'hansecoast',name:['Kiel','Kiel'],view:[10.1402,54.3235,8500],box:[10.108,54.307,10.17,54.339],span:[1242,2026],usual:1400},
+  {id:'kiel',region:'north',name:['Kiel','Kiel'],view:[10.1470,54.3270,6200],box:[10.085,54.295,10.222,54.405],land:'#7b9766',span:[1242,2026],usual:1910,also:[['The whole fjord with the canal','Die ganze Förde mit dem Kanal',10.15,54.352,2700]]},
+  {id:'wilhelmshaven',region:'north',name:['Wilhelmshaven','Wilhelmshaven'],view:[8.1310,53.5215,5200],box:[8.022,53.492,8.195,53.618],land:'#829b67',span:[1200,2026],usual:1910,also:[['The coast to the JadeWeserPort','Die Küste bis zum JadeWeserPort',8.12,53.556,2300]]},
   {id:'buxtehude',region:'hansesaxony',name:['Buxtehude','Buxtehude'],view:[9.6998,53.4765,8500],box:[9.67,53.46,9.73,53.492],span:[1285,2026],usual:1400},
   {id:'einbeck',region:'hansesaxony',name:['Einbeck','Einbeck'],view:[9.8674,51.8182,8500],box:[9.838,51.802,9.896,51.834],span:[1080,2026],usual:1400},
   {id:'goettingen',region:'hansesaxony',name:['Göttingen','Göttingen'],view:[9.9343,51.5338,8500],box:[9.906,51.517,9.964,51.549],span:[953,2026],usual:1400},
@@ -793,7 +795,7 @@ export function plans(draw){
         const late=part.since!=null&&added(item,part)
         if(areas.length&&trace(areas,ring)){
           // Bare land where the coast of the map is coarser than the shore of the plan.
-          if(kind==='g'&&item.rank===8)fill(ink.land,1)
+          if(kind==='g'&&item.rank===8)fill(city?.land||ink.land,1)
           else if(kind==='g'){const tone=colour=>late&&part.growth?spreading(part.growth,colour):colour;fill(tone(ink.ground),.9);stroke(tone(ink.edge),1,.7)}
           else if(kind==='h'){
             // Water that the sea of the map continues has lines where its shores are.
