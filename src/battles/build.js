@@ -1,12 +1,13 @@
 // Expand a compact battle definition into the shape the battle view plays.
 // Text comes in [English, German] pairs. Coordinates use the 1200-unit wide plan.
 const ranks=[[/\bMarshal\b/g,'Marschall'],[/\bGen\b/g,'General'],[/Archduke Charles/g,'Erzherzog Karl'],[/Archduke John/g,'Erzherzog Johann'],
-  [/Grand Duke Constantine/g,'Großfürst Konstantin'],[/Prince of Hesse-Homburg/g,'Erbprinz von Hessen-Homburg'],[/Eugen of/g,'Eugen von'],
+  [/Grand Duke Constantine/g,'Großfürst Konstantin'],[/Prince of Hesse-Homburg/g,'Erbprinz von Hessen-Homburg'],[/Eugen of/g,'Eugen von'],[/Gustavus Adolphus/g,'Gustav Adolf'],
   [/Kutuzov/g,'Kutusow'],[/Tuchkov/g,'Tutschkow'],[/Raevsky/g,'Rajewski'],[/Dokhturov/g,'Dochturow'],[/Baggovut/g,'Baggowut'],[/Uvarov/g,'Uwarow'],
   [/Platov/g,'Platow'],[/Gorchakov/g,'Gortschakow'],[/Przhebyshevsky/g,'Przybyszewski'],[/Miloradovich/g,'Miloradowitsch'],[/Tolstoy/g,'Tolstoi'],[/Charles John/g,'Karl Johann'],
   [/\bCrown Prince\b/g,'Kronprinz'],[/\bPrince\b/g,'Fürst'],[/\band\b/g,'und'],[/\barmy command\b/g,'Oberbefehl']]
 const german=text=>ranks.reduce((s,[from,to])=>s.replace(from,to),text)
 
+// plan.source is [title and origin, address] of the map where it is not the atlas of 1852, plan.alt its short description. plan.troops marks a map with printed troops.
 export function battle({id,title,grid:{gain,...grid},plan,phases,armies,units,places,fights,barrages=[],totals,strengthNote,notes,...rest}){
   const de={}
   const text=pair=>{
@@ -36,7 +37,7 @@ export function battle({id,title,grid:{gain,...grid},plan,phases,armies,units,pl
   return {
     start:0,joins:{},...rest,id,de,gain,samples,title:text(title),
     grid:{...grid,file:`./battles/${id}.dem`},
-    plan:{...plan,image:`./battles/${id}.webp`,alt:text(plan.survey?['Survey map of the battlefield, 19th century','Topografische Karte des Schlachtfelds, 19. Jahrhundert']:['Plan of the battle, 1852','Schlachtplan, 1852']),ratio:1200/plan.height,scan:3600},
+    plan:{...plan,image:`./battles/${id}.webp`,alt:text(plan.alt||(plan.survey?['Survey map of the battlefield, 19th century','Topografische Karte des Schlachtfelds, 19. Jahrhundert']:['Plan of the battle, 1852','Schlachtplan, 1852'])),source:plan.source&&[text(plan.source[0]),plan.source[1]],ratio:1200/plan.height,scan:3600},
     phases:phases.map(([time,name,note])=>[text(time),text(name),text(note)]),
     armies:armies.map(text),units:troops,records,clashes,sectors,
     places:places.map(([x,y,name])=>[x,y,text(name)]),

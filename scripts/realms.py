@@ -30,6 +30,18 @@ def pack(points,unit):
         out+=[a-x,b-y]
         x,y=a,b
     return out
+def coarse(item,step):
+    """Packed lines, in lists of any depth, on a grid of so many units. Points that lines share stay shared, and the file gets much smaller."""
+    if not item or not isinstance(item,list):return item
+    if len(item)<4 or not all(isinstance(v,int) for v in item):return [coarse(v,step) for v in item]
+    out,x,y,p,q=[],0,0,0,0
+    for i in range(0,len(item),2):
+        x,y=x+item[i],y+item[i+1]
+        a,b=round(x/step)*step,round(y/step)*step
+        if out and (a,b)==(p,q):continue
+        out+=[a-p,b-q]
+        p,q=a,b
+    return out if len(out)>2 else [*out,0,0]
 def fine(line):
     """Whether borders.py, balkans.py, europe.py or asia.py drew this line already, with points closer than the grid of the source."""
     return line.length<.08*len(line.coords) or ZONE.contains(line)

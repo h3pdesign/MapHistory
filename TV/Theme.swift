@@ -290,6 +290,8 @@ struct CoverButton: ButtonStyle {
 
 /// Lays out buttons of different widths in rows.
 struct Flow: Layout {
+    /// A view that takes a whole row.
+    struct Whole:LayoutValueKey {static let defaultValue=false}
     var spacing=12.0
     private func rows(_ width:Double,_ views:Subviews)->(frames:[CGRect],size:CGSize) {
         var frames:[CGRect]=[],x=0.0,y=0.0,line=0.0,wide=0.0
@@ -297,6 +299,7 @@ struct Flow: Layout {
             var s=view.sizeThatFits(.unspecified)
             // Wider than a whole row: the text wraps.
             if s.width>width {s=view.sizeThatFits(ProposedViewSize(width:width,height:nil))}
+            if view[Whole.self],width.isFinite {s=view.sizeThatFits(ProposedViewSize(width:width,height:nil));s.width=width}
             if x>0,x+s.width>width {x=0;y+=line+spacing;line=0}
             frames.append(CGRect(origin:CGPoint(x:x,y:y),size:s))
             wide=max(wide,x+s.width);line=max(line,s.height)

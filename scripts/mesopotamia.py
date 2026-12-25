@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """Build the vector map of Mesopotamia in public/mesopotamia. Needs shapely, NumPy, SciPy, Pillow, OpenCV, scikit-image and pyarrow.
 
-Usage: python3 scripts/mesopotamia.py OVERTURE_FOLDER PLEIADES_ZIP CIGS_CSV AWMC_FOLDER TILES
+Usage: python3 scripts/mesopotamia.py OVERTURE_FOLDER PLEIADES_ZIP CIGS_CSV TILES
   OVERTURE_FOLDER  water, infrastructure, land_use, land and building as .parquet for 36-50.5° E and
                    29-38.5° N from Overture Maps 2026-12-16.0 (OpenStreetMap, ODbL). Buildings are
                    only needed inside the boxes of `ruins`.
   PLEIADES_ZIP     release 4.1 from https://doi.org/10.5281/zenodo.15540082 (CC BY 3.0)
   CIGS_CSV         Cuneiform Inscriptions Geographical Site Index 1.7 from
                    https://doi.org/10.5281/zenodo.14568765 (CC BY 4.0)
-  AWMC_FOLDER      a clone of https://github.com/AWMC/geodata (ODbL)
   TILES            Terrain Tiles as ZOOM/X-Y.png, zoom 9, see scripts/earth.py
 """
 import csv,io,json,math,re,sys,zipfile
@@ -21,13 +20,12 @@ import pyarrow.parquet as pq
 import shapely
 from PIL import Image
 from scipy import ndimage as nd
-from scipy.interpolate import splev,splprep
 from shapely.geometry import LineString,Point,Polygon,box,shape
 from shapely.ops import unary_union
 from skimage.graph import MCP_Geometric
 
 csv.field_size_limit(10**9)
-overture,pleiades,cigs,awmc,tiles=map(Path,sys.argv[1:6])
+overture,pleiades,cigs,tiles=map(Path,sys.argv[1:5])
 root=Path(__file__).parent.parent
 W,S,E,N=37.4,29.9,50.2,38
 
@@ -175,16 +173,6 @@ Royal Citadel|Palace of Sargon II|43.2285,36.5100|3
 Acropole||48.2445,32.1895|4
 Apadana||48.2492,32.1924|4
 Esagila|Temple of Marduk|44.4222,32.5338|4'''
-# Old courses of the rivers, drawn through the cities that lay on them. The Euphrates and the eastern
-# branch, which he takes for the Tigris, follow P. Steinkeller, Zeitschrift für Assyriologie 91 (2001);
-# the canal of Girsu, Lagash and Nigin and the Arahtum through Babylon run from city to city.
-courses=[[(43.95,33.33),(44.255,33.075),(44.45,32.86),(44.62,32.70),(44.61,32.555),(44.83,32.40),(45.054,32.253),(45.234,32.127),(45.41,32.0),(45.50,31.785),(45.56,31.55),(45.632,31.335),(45.72,31.24),(45.90,31.10),(46.09,30.965),(46.30,30.90),(46.55,30.86)],
-    [(44.52,33.09),(44.70,33.17),(44.93,32.80),(45.213,32.41),(45.37,32.16),(45.615,31.955),(45.70,31.82),(45.868,31.75),(45.96,31.71),(46.12,31.60)],
-    [(45.70,31.82),(45.76,31.65),(45.75,31.45),(45.78,31.30),(45.72,31.24)],
-    [(46.12,31.60),(46.185,31.565),(46.30,31.48),(46.41,31.43),(46.495,31.385),(46.62,31.30)],
-    [(45.868,31.75),(45.893,31.66),(45.99,31.50),(46.0,31.39),(45.87,31.285),(45.72,31.24)],
-    [(44.255,33.075),(44.35,32.80),(44.419,32.54),(44.42,32.42),(44.47,32.30),(44.62,32.18),(44.785,32.10),(45.0,31.95)],
-    [(46.09,30.965),(46.03,30.90),(45.995,30.825)]]
 # Roads as least-cost paths between attested stations: the King's Road and the lower Royal Road,
 # the Euphrates route, the way from Assur to the west and the road to Ecbatana.
 stations=[[(43.16,36.36),(42.597,36.43),(41.215,37.07),(40.04,36.827),(39.031,36.863),(38.408,36.848),(38.121,36.674),(37.163,36.199),(36.80,35.80)],
@@ -310,18 +298,6 @@ flood=unary_union([p for outer,p in shell if outer]).difference(unary_union([p f
 flood=flood.difference(unary_union(sea).buffer(.004))
 print('plain',round(flood.area,2),shapely.count_coordinates(flood))
 
-# Old courses and canals.
-def curve(points):
-    p=np.array(points);d,_=splprep(p.T,s=0,k=min(3,len(p)-1))
-    return LineString(np.stack(splev(np.linspace(0,1,40*len(p)),d),1))
-channels=[curve(c) for c in courses]
-canals=[]
-for f in json.load(open(awmc/'Cultural-Data/canals/canals.geojson'))['features']:
-    s=shape(f['geometry'])
-    if s.intersects(frame):canals+=lines(shapely.line_merge(s))
-# Canal of Sennacherib from the Khinis gorge over the aqueduct at Jerwan to the river Khosr.
-canals.append(curve([(43.414,36.757),(43.40,36.70),(43.394,36.670),(43.36,36.62),(43.31,36.56)]))
-
 # Roads.
 k=3
 ground=cv2.resize(height,None,fx=1/k,fy=1/k,interpolation=cv2.INTER_AREA)
@@ -441,6 +417,6 @@ def save(name,data):
 def layers(coarse):
     k=1 if coarse else 10
     return {'flood':rings(flood,.006 if coarse else .0009,1000*k,2e-3 if coarse else 4e-4),'river':rings(river,.0015 if coarse else .00012,2000*k,2e-5 if coarse else 2e-6),'lakes':rings(lakes,.004 if coarse else .0006,1000*k,1e-3 if coarse else 1e-4),
-        **{name:[pack(l.simplify(.002 if coarse else .0002).coords,2000*k) for l in found] for name,found in(('canals',canals),('channels',channels),('roads',roads))}}
+        **{name:[pack(l.simplify(.002 if coarse else .0002).coords,2000*k) for l in found] for name,found in(('roads',roads),)}}
 save('map',{**layers(True),'places':places,'regions':sorted(areas)})
 save('detail',{**layers(False),'marks':[[k,rings(s,1e-6,1e6)] for k,s in marks],'walls':[pack(l.coords,1e6) for l in walls],'labels':sorted(labels)})
