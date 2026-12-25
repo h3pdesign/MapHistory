@@ -1,5 +1,6 @@
 import {geoDistance,geoInterpolate} from 'd3-geo'
-import {SHEET,SEA,airship,balloon,bathyscaphe,bismarck,boat,britishShip,canoe,capsule,dhow,dinghy,doubleCanoe,egyptian,galley,junk,longship,marks,plane,raft,reed,sailing,steamer,submarine,warship} from './shipArt.js'
+import {SHEET,SEA,airship,balloon,bathyscaphe,bismarck,boat,britishShip,canoe,capsule,dhow,dinghy,doubleCanoe,egyptian,galley,junk,longship,marks,near,plane,raft,reed,sailing,solid,steamer,submarine,warship} from './shipArt.js'
+import {shipStyle} from './shipSize.js'
 
 // The vessels of the expeditions, drawn like the real ones where their look is known, otherwise like the type of their
 // time. docs/expeditions.md#ships tells which is which.
@@ -92,7 +93,7 @@ export const vessels={
   rurik:['Brig Rurik','Brigg Rurik',twoMasts({sign:flags.russia})],
   brig:['Brig','Brigg',twoMasts({sign:flags.red})],
   hecla:['HMS Hecla','HMS Hecla',full({build:'bluff',colour:'#23211f',bands:[[6,7,'#e0b545']],sign:flags.navy})],
-  victory:['Victory','Victory',sailing({hull:{colour:'#23211f',bands:[[6,5,'#e9dfc4']]},flag:flags.navy,jibs:2,funnels:stack(100,'#22201f',30),masts:[{x:70,top:20,wide:46,gaff:true,topsail:true},{x:130,top:14,wide:50,square:3}],extra:c=>{c.beginPath();c.arc(98,137,15,Math.PI,0);c.closePath();c.fillStyle='#4a3a2a';c.fill()}})],
+  victory:['Victory','Victory',sailing({hull:{colour:'#23211f',bands:[[6,5,'#e9dfc4']]},flag:flags.navy,jibs:2,funnels:stack(100,'#22201f',30),masts:[{x:70,top:20,wide:46,gaff:true,topsail:true},{x:130,top:14,wide:50,square:3}],extra:c=>near(c,()=>{c.beginPath();c.arc(98,137,15,Math.PI,0);c.closePath();c.fillStyle='#4a3a2a';c.fill()})})],
   beagle:['HMS Beagle','HMS Beagle',full({colour:'#23211f',bands:[[6,7,'#f1ead6']],ports:{down:9,n:6,size:4.4},sign:flags.navy,mizzen:0})],
   vincennes:['USS Vincennes','USS Vincennes',warship3({sign:flags.usa,stripe:'#f4f1e6'})],
   erebus:['HMS Erebus','HMS Erebus',full({build:'bluff',colour:'#1e1d1c',bands:[[6,6,'#e6c25a']],sign:flags.navy,mizzen:0})],
@@ -127,7 +128,7 @@ export const vessels={
   maud:['Maud','Maud',three({build:'bluff',colour:'#8a5a30',bands:[[1,5,'#f0ece0']],square:0,sign:flags.norway})],
   gjoa:['Gjøa','Gjøa',small('#3f7257',[{x:104,top:10,wide:62,gaff:true,topsail:true}],flags.norway,{jibs:2,sprit:[186,104],hull:{bands:[[1,3.5,'#f0ece0']]}})],
   spray:['Spray','Spray',small('#f3f0e6',[{x:44,top:66,wide:22,gaff:true,rake:3},{x:120,top:14,wide:68,gaff:true}],flags.usa,{jibs:2,sprit:[184,106],hull:{bands:[[1,3,'#2f6a45']]}})],
-  stroch:['St. Roch','St. Roch',twoMasts({schooner:true,colour:'#1f2a3a',bands:[[1,4,'#f0ece0']],sign:flags.red,extra:(c,deck)=>{c.fillStyle='#f4f1e8';c.fillRect(38,deck(48)-13,24,15);c.fillStyle='#2b4356';for(const x of [42,50,57])c.fillRect(x,deck(48)-9,4,4)}})],
+  stroch:['St. Roch','St. Roch',twoMasts({schooner:true,colour:'#1f2a3a',bands:[[1,4,'#f0ece0']],sign:flags.red,extra:(c,deck)=>near(c,()=>{c.fillStyle='#f4f1e8';c.fillRect(38,deck(48)-13,24,15);c.fillStyle='#2b4356';for(const x of [42,50,57])c.fillRect(x,deck(48)-9,4,4)},6)})],
   schooner:['Schooner','Schoner',twoMasts({schooner:true,sign:flags.red})],
   gypsymoth:['Gipsy Moth IV','Gipsy Moth IV',small('#f7f7f3',[{x:62,top:52,wide:28,bermuda:true,wood:'#b98a4a'},{x:108,top:8,wide:44,bermuda:true,wood:'#b98a4a'}],flags.red,{sprit:[166,118],hull:{colour:'#f7f7f3',bands:[[3,2.5,'#23408e']]}})],
   suhaili:['Suhaili','Suhaili',small('#f3f0e6',[{x:64,top:50,wide:30,bermuda:true},{x:110,top:14,wide:44,bermuda:true}],flags.red,{jibs:2,sprit:[182,108],hull:{bands:[[1,4,'#8d5a2e']]}})],
@@ -228,14 +229,22 @@ export const SHIP=[SHEET[0]+EDGE*2,SHEET[1]+EDGE*2]
 export const KEEL=[.5,(SEA+16+EDGE)/SHIP[1]]
 const inAir=new Set(['ornen','orbiter','norge','italia','zeppelin','vimy','wal','spirit','lockheed','fokker','ford','jason','klemm','polarstar','electra','vostok','catalina'])
 export const keel=name=>inAir.has(name)?[.5,.5]:KEEL
-export function shipPicture(name,wide,left=false){
-  const key=name+wide+left
+// Aeroplanes and balloons are drawn with depth in both styles.
+const still=new Set(['ornen','orbiter','vimy','wal','spirit','lockheed','fokker','ford','jason','klemm','polarstar','electra','vostok','catalina'])
+export function shipPicture(name,wide,left=false,style=shipStyle()){
+  const deep=style==='solid'&&!still.has(name),key=name+wide+left+deep
   if(pictures.has(key))return pictures.get(key)
   const scale=wide/SHIP[0],sheet=()=>Object.assign(document.createElement('canvas'),{width:Math.ceil(wide),height:Math.ceil(SHIP[1]*scale)})
   const art=sheet(),c=art.getContext('2d')
   if(left){c.translate(art.width,0);c.scale(-1,1)}
   c.scale(scale,scale);c.translate(EDGE,EDGE);c.lineJoin=c.lineCap='round'
-  vessels[name][2](c)
+  if(deep){
+    // What lies behind the masts and the water go below the rest.
+    const far=sheet(),sea=sheet()
+    solid(vessels[name][2],c,far.getContext('2d'),sea.getContext('2d'),Math.max(1,.5/scale))
+    c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='destination-over'
+    c.drawImage(far,0,0);c.drawImage(sea,0,0)
+  }else vessels[name][2](c)
   const shape=sheet(),s=shape.getContext('2d')
   s.drawImage(art,0,0);s.globalCompositeOperation='source-in';s.fillStyle='#fffdf4';s.fillRect(0,0,shape.width,shape.height)
   const picture=sheet(),p=picture.getContext('2d'),reach=Math.max(1.2,3.6*scale)

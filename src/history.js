@@ -6,7 +6,7 @@ import {routeCard,spanText} from './routeCard.js'
 import {withParts,yearShown} from './plans.js'
 import {cityStages} from './cityStages.js'
 import {dayPlayer} from './dayPlayer.js'
-import {sizeSlider} from './shipSize.js'
+import {shipControls} from './shipSize.js'
 import {voyageOf} from './voyages.js'
 import {stagesOf} from './stages.js'
 import {townCard,townLine,townRecord,townUnder} from './townCard.js'
@@ -132,7 +132,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   const lanes=q('eraLanes'),overview=q('eraOverview')
   const frost=iceSwitch(()=>draw())
   q('mapLayers').after(frost.label,frost.key)
-  panel.querySelector('.linkTrips').after(sizeSlider())
+  panel.querySelector('.linkTrips').after(shipControls())
   const pages=tabs(panel,()=>t('Contents of the panel','Inhalt der Leiste'),()=>[['theme',t('Theme','Thema')],['layers',t('Layers','Ebenen')],['places',t('Places','Orte')],['events',t('Events','Ereignisse')]])
   let range=null,preset=false,scope=[],rows=[],ranked=[],labelled=[],placeCount=0,selected=null,listed=null,version=0,playing,visible=false,routeCount=0,group=[],page=0,trail=null,topic='',routed=null,tags=[]
   // The development of a city takes the place of the timeline. Its years also choose the events and the map around it.
