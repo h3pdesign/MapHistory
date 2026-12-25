@@ -140,7 +140,7 @@ struct Section: Identifiable {
     private static var battles:Section {
         // Wars with few battles share a group.
         let wars=StartData.shared?.wars ?? [],battle=Dictionary(uniqueKeysWithValues:BattleInfo.all.map { ($0.id,$0) })
-        func entries(_ ids:[String])->[Entry] {ids.compactMap { battle[$0] }.map { Entry(title:$0.name,years:[String($0.year),String($0.year)],route:.battle($0.id)) }}
+        func entries(_ ids:[String])->[Entry] {ids.compactMap { battle[$0] }.map { Entry(title:$0.name,years:[$0.yearText(Lang(de:false)),$0.yearText(Lang(de:true))],route:.battle($0.id)) }}
         let late=wars.filter { (battle[$0.ids[0]]?.year ?? 0)>1865 },years=late.flatMap(\.ids).compactMap { battle[$0]?.year }
         var groups=wars.filter { w in !late.contains { $0.ids==w.ids } }.map { Tab(name:$0.short,tone:$0.tone,entries:entries($0.ids)) }
         if let from=years.min(),let to=years.max() {groups.append(Tab(name:["\(from)–\(to)","\(from)–\(to)"],tone:late[0].tone,entries:entries(late.flatMap(\.ids))))}

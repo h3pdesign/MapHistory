@@ -28,6 +28,13 @@ struct SeaPlan: Decodable {
         /// A steel ship has funnels (place, height, width) and trains her main guns: place, bearing, reach, length in front of the centre and size.
         let steel,small,german,stands,low:Bool?
         let funnels,barrels:[[Double]]?
+        /// A ship of oars or a galleon. She fights with arrows, with arquebuses (shot), with guns over the bow, or with these and broadsides (all).
+        /// She may set her sails for a time only (from, to, how much) and rows gently while held alongside another ship.
+        let arms:String?
+        let oared,sails,oars,ancient:Bool?
+        let sailing,held:[[Double]]?
+        let banner,own:Int?
+        let tower,bow:[Double]?
     }
     /// A phase of a battle over a wide sea, a few minutes in waters of its own. Some ships are left out there.
     struct Scene:Decodable {let away:[Int]}
@@ -81,7 +88,11 @@ struct SeaPlan: Decodable {
     let pace:Double
     /// Searchlights: from, to, the ship that has the lamp and the one it has found.
     let beams:[[Double]]
-    private enum CodingKeys:CodingKey {case scenes,pace,beams,step,start,gale,wind,winds,approach,flight,size,anchored,lanterns,coast,shoal,nations,ensigns,jack,waves,sky,guns,moon,ships,shots,views}
+    /// Two ships of oars that meet: from, to and their numbers.
+    let rams:[[Double]]
+    /// Pots of fire fly with the arrows.
+    let fireArrows:Bool
+    private enum CodingKeys:CodingKey {case scenes,pace,beams,rams,fireArrows,step,start,gale,wind,winds,approach,flight,size,anchored,lanterns,coast,shoal,nations,ensigns,jack,waves,sky,guns,moon,ships,shots,views}
     init(from decoder:Decoder) throws {
         let c=try decoder.container(keyedBy:CodingKeys.self)
         step=try c.decode(Double.self,forKey:.step);start=try c.decode(Double.self,forKey:.start)
@@ -94,6 +105,7 @@ struct SeaPlan: Decodable {
         waves=try c.decode([[Double]].self,forKey:.waves);sky=try c.decode([[Double]].self,forKey:.sky);guns=try c.decode([[Double]].self,forKey:.guns)
         scenes=try c.decodeIfPresent([Scene].self,forKey:.scenes) ?? [];pace=try c.decodeIfPresent(Double.self,forKey:.pace) ?? 24000
         beams=try c.decodeIfPresent([[Double]].self,forKey:.beams) ?? []
+        rams=try c.decodeIfPresent([[Double]].self,forKey:.rams) ?? [];fireArrows=try c.decodeIfPresent(Bool.self,forKey:.fireArrows) ?? false
         moonless=(try? c.decode(Bool.self,forKey:.moon))==false
         moon=moonless ? nil:try c.decodeIfPresent([[Double]].self,forKey:.moon)
         ships=try c.decode([Ship].self,forKey:.ships);shots=try c.decode([Shot].self,forKey:.shots);views=try c.decode([Shot].self,forKey:.views)
@@ -170,6 +182,10 @@ final class SeaScene {
     @ObservationIgnored private var trained:[(aim:Double,k:Double)]
     @ObservationIgnored private var cutAt = -9.0
     @ObservationIgnored private(set) var smoke=[Float](repeating:0,count:0)
+    /// Arrows in flight, with eight numbers each. Empty until the first is loosed.
+    @ObservationIgnored private(set) var arrows:[Float]=[]
+    @ObservationIgnored private var nock=0
+    private static let quiver=(0..<4000*8).map { $0%8==3 ? Float(-1e6):0 }
     @ObservationIgnored private(set) var shadowView:simd_float4x4?
     @ObservationIgnored var stage=CGSize(width:1300,height:700)
     @ObservationIgnored var boom:((Double,Bool)->Void)?
@@ -237,6 +253,14 @@ final class SeaScene {
         guard let a=place(i,from),let b=place(i,max(from+0.02,t)) else {return 0}
         return hypot(a.x-b.x,a.y-b.y)/0.02
     }
+    /// How hard a ship rows: ahead, astern or not at all.
+    private func effort(_ s:Ship,_ t:Double)->Double {
+        let ship=plan.ships[s.i],from=before(t,0.02)
+        if t>ship.struck ?? .infinity || t>ship.sinking?[0] ?? .infinity {return 0}
+        guard let a=place(s.i,from),let b=place(s.i,max(from+0.02,t)) else {return 0}
+        let held=ship.held?.contains { t>$0[0] && t<$0[1] } ?? false
+        return clamp(((b.x-a.x)*sin(s.heading*rad)-(b.y-a.y)*cos(s.heading*rad))/1.6,-1,1)*(held ? 0.25:1)
+    }
     /// Height of the water that a ship feels. Short waves do not move it.
     private func swell(_ x:Double,_ z:Double,_ size:Double)->Double {
         plan.waves.prefix(3).reduce(0) { h,w in h+w[3]*size*sin((w[0]*x+w[1]*z)*w[2]-sqrt(9.81*w[2])*clock) }
@@ -267,10 +291,14 @@ final class SeaScene {
         let full=clamp(cos((from+180+brace)*rad)*1.25,-0.25,1)
         // A turning ship leans outwards.
         let lean=fort ? 0:clamp(swing(place(i,before(t,0.01))?.z ?? h,h)*0.012,-0.05,0.05)
-        let roll=atan2(right-left,2*wide)*0.75-side*0.02*(1+size*0.4)-lean+sink*0.2
-        let pitch=atan2(bow-aft,2*long)*0.85+sink*0.05
+        // Some ships roll over or go down by one end.
+        let over=ship.sinking.flatMap { $0.count>3 ? $0[2]:nil } ?? 0,down=ship.sinking.flatMap { $0.count>3 ? $0[3]:nil } ?? 0
+        let lost=over != 0 || down != 0 ? ship.sinking.map { clamp((t-$0[0])/($0[1]-$0[0])) } ?? 0:0
+        let roll=atan2(right-left,2*wide)*0.75-side*0.02*(1+size*0.4)-lean+(lost>0 ? over*rad*ease(lost*1.5):sink*0.2)
+        let pitch=atan2(bow-aft,2*long)*0.85+(lost>0 ? down*rad*ease(lost*1.3):sink*0.05)
+        let depth=lost>0 ? ease((lost-0.3)/0.7)*(ship.deck+ship.beam*0.7+ship.length*0.5*abs(sin(down*rad))):sink*(ship.sinking.flatMap { $0.count>4 ? $0[4]:nil } ?? (ship.ancient==true ? 2.6:5))
         let turn=simd_quatd(angle:(90-h)*rad,axis:SIMD3(0,1,0))*simd_quatd(angle:pitch,axis:SIMD3(0,0,1))*simd_quatd(angle:roll,axis:SIMD3(1,0,0))
-        return Ship(i:i,at:SIMD3(x,(bow+aft+right+left)/4*0.85-sink*(ship.sinking.flatMap { $0.count>4 ? $0[4]:nil } ?? 5),z),heading:h,brace:brace,full:full,turn:turn,afloat:sink==0 && ship.low != true)
+        return Ship(i:i,at:SIMD3(x,(bow+aft+right+left)/4*0.85-depth,z),heading:h,brace:brace,full:full,turn:turn,afloat:sink==0 && ship.low != true)
     }
 
     // Light and weather -------------------------------------------------------------
@@ -326,6 +354,67 @@ final class SeaScene {
             }
         }
         if sound {boom?(far,false)}
+    }
+    /// Ships of oars: arrows and javelins, fire pots where the battle has them, arquebuses, or the guns over the bow of a galley.
+    private func missiles(_ g:Int,_ when:Double,_ eye:SIMD3<Double>,_ sound:Bool) {
+        let gun=guns[g]
+        guard let a=ships[gun.a],let b=ships[gun.b] else {return}
+        let p=plan.ships[gun.a],q=plan.ships[gun.b],dx=b.at.x-a.at.x,dz=b.at.z-a.at.z,gap=max(0.1,hypot(dx,dz)),far=hypot(a.at.x-eye.x,a.at.z-eye.z)
+        guard far<=2600 else {return}
+        if p.arms=="bow" || p.arms=="all" {
+            let count=far>1000 ? 2:4,ahead=SIMD3(sin(a.heading*rad),0,-cos(a.heading*rad)),bow=p.bow ?? [p.length*0.45,p.deck]
+            if (dx*ahead.x+dz*ahead.z)/gap>0.35 {
+                for k in 0..<count {
+                    let out=a.point([bow[0]+1,bow[1],(Double(k)-Double(count-1)/2)*0.8]),late=when+Double(k)*0.12
+                    puff(.flash,out,ahead*7,late,0.2,0.7,3.2);puff(.smoke,out,ahead*(13+some()*7),late,16+some()*12,1.4,9+some()*8)
+                }
+                if gap>60 {for j in 0..<4 {puff(.splash,SIMD3(b.at.x+(some()-0.5)*30,0.3,b.at.z+(some()-0.5)*30),SIMD3(0,8+Double(j)*2.5,0),when+1.1,2.2,0.5,1.6-Double(j)*0.3)}}
+                if sound {boom?(far,false)}
+                if p.arms=="bow",gap>90 {return}
+            }else if p.arms=="all" {return}
+        }
+        guard gap<=170 else {return}
+        let fire=plan.fireArrows && (when/7).truncatingRemainder(dividingBy:1)<0.5
+        for k in 0..<(far>900 ? 5:18) {
+            let from=a.point([(some()-0.5)*p.length*0.75,p.deck+1.5,(some()-0.5)*p.beam*0.6]),to=b.point([(some()-0.5)*q.length*0.95,q.deck+0.4,(some()-0.5)*q.beam*1.6]),late=when+some()*1.6
+            if p.arms=="arrows" {
+                shoot(from,to,late,0.5+gap*(0.012+some()*0.008))
+                if fire,k%5==0 {
+                    let flight=1+gap*0.014
+                    puff(.ember,from,(to-from)/flight+SIMD3(0,4.9*flight,0),late,flight*1.1,0.45,0.5)
+                }
+                continue
+            }
+            // Muskets: a small flash and a thread of smoke
+            if k%2==0 {
+                let go=SIMD3(dx/gap*4,0.6,dz/gap*4)
+                if far<700 {puff(.flash,from,go,late,0.12,0.2,0.7)}
+                puff(.smoke,from,go,late,7+some()*6,0.4,3+some()*2.5)
+            }
+            if p.arms=="shot",k%3==0 {shoot(from,to,late,0.5+gap*0.014)}
+        }
+    }
+    /// An arrow from a point to a point in a high or flat curve, by the time of flight. Port of src/seaArrows.js.
+    private func shoot(_ a:SIMD3<Double>,_ b:SIMD3<Double>,_ birth:Double,_ flight:Double) {
+        guard clock-birth<flight else {return}
+        if arrows.isEmpty {arrows=Self.quiver}
+        let v=(b-a)/flight+SIMD3(0,4.9*flight,0),o=nock*8
+        for (k,n) in [a.x,a.y,a.z,birth,v.x,v.y,v.z,flight].enumerated() {arrows[o+k]=Float(n)}
+        nock=(nock+1)%(arrows.count/8)
+    }
+    /// A ram strikes home: spray and splinters where two ships of oars meet.
+    private func impact(_ t:Double,_ from:Double,_ to:Double) {
+        for r in plan.rams where t>=r[0] && t<=min(r[1],r[0]+0.1) {
+            guard let a=ships[Int(r[2])],let b=ships[Int(r[3])] else {continue}
+            let s=sin(a.heading*rad),c=cos(a.heading*rad),k=plan.ships[a.i].length*0.55*((b.at.x-a.at.x)*s-(b.at.z-a.at.z)*c>0 ? 1:-1)
+            let first=Int(floor(from*4))+1,last=Int(floor(to*4))
+            guard first<=last else {continue}
+            for n in first...last {
+                for _ in 0..<5 {
+                    puff(.splash,SIMD3(a.at.x+s*k+(some()-0.5)*5,0.4,a.at.z-c*k+(some()-0.5)*5),SIMD3((some()-0.5)*5,4+some()*6,(some()-0.5)*5),Double(n)/4,1.8,0.5,1.5)
+                }
+            }
+        }
     }
     /// One gun of every turret that bears, then the shells raise columns of water round the target.
     private func salvo(_ g:Int,_ when:Double,_ eye:SIMD3<Double>,_ sound:Bool) {
@@ -408,10 +497,14 @@ final class SeaScene {
             guard a<=b else {continue}
             for k in a...b {
                 let when=Double(k)*g.period-g.shift
-                if plan.ships[g.a].steel==true {salvo(i,when,eye,sound)} else {broadside(i,when,t,eye,sound)}
+                if plan.ships[g.a].steel==true {salvo(i,when,eye,sound)} else {
+                    if plan.ships[g.a].arms != nil {missiles(i,when,eye,sound)}
+                    if plan.ships[g.a].arms==nil || plan.ships[g.a].arms=="all" {broadside(i,when,t,eye,sound)}
+                }
             }
         }
         steam(t,max(from,to-14),to,eye)
+        impact(t,max(from,to-1),to)
         for (i,ship) in plan.ships.enumerated() {
             guard let fire=ship.fire,let s=ships[i],t>=fire[0],t<=fire[1]+0.05 else {continue}
             let a=Int(floor(from*5))+1,b=Int(floor(to*5))
@@ -534,6 +627,7 @@ final class SeaScene {
         let jumped=lastT<0 || cut || t<lastT-0.001 || t>lastT+0.25
         if jumped {
             for i in stride(from:0,to:smoke.count,by:12) {smoke[i+3] = -1e6;smoke[i+7]=0}
+            if !arrows.isEmpty {arrows=Self.quiver}
             fight(t,clock-45,clock,false)
         }else {fight(t,clock-(still ? 0:dt),clock,true)}
         light.flash=0
@@ -618,6 +712,21 @@ final class SeaScene {
                 flag(s,ship.ensign,size,colours,seed)
                 if d<1500,!small,!german {flag(s,ship.jacks[0],size*0.6,plan.jack,seed+1)}
                 if let m=ship.lead {flag(s,[ship.tops[m][0],ship.tops[m][1]+0.6],size*0.7,german ? colours:ship.colours,seed+3)}
+                continue
+            }
+            if ship.oared==true,let model=ship.model {
+                let down=(0..<7).map { fall(ship,$0,t) },q=s.turn.vector,sailor=ship.sails==true
+                let up=ship.sailing.map { $0.map { ($0.count>2 ? $0[2]:1)*ease((t-$0[0])/0.12)*ease(($0[1]-t)/0.12) }.max() ?? 0 } ?? (sailor ? 0.85:0)
+                let sails=up*(ship.struck.map { t>$0+0.2 } ?? false ? 0.35:1)*(plan.anchored ? 0.25+0.75*going:1),rows=ship.oars==true ? effort(s,t):0
+                let set=sailor ? [sails*mix(1,0.55,ease((t-began[i])/0.3)),sails,0,rows]:[sails,0,Double(i)*1.7,rows]
+                let row:[Double]=[s.at.x,s.at.y,s.at.z,Double(plan.nations[ship.army])+ship.scale/2,q.x,q.y,q.z,q.w,
+                    s.brace*rad,s.full,Double(ship.look),harm(i,t)*(ship.ancient==true ? 0.7:1)]+down+[sails]+set
+                berths[Berth(name:model,detail:detail),default:[]]+=row.map(Float.init)
+                guard let cell=ship.banner,cell>=0,d<=4200,t<ship.struck ?? .infinity else {continue}
+                let seed=Double(i)*1.7,big=sailor ? ship.length*0.1:3.2
+                flag(s,ship.tower ?? ship.ensign,big,cell,seed)
+                if d<1800,down[2]==0,down[5]==0 {flag(s,[ship.tops[1][0],ship.tops[1][1]+0.4],big*(ship.lead==nil ? 0.6:1),cell,seed+1)}
+                if ship.lead != nil,down[1]==0,down[4]==0 {flag(s,[ship.tops[0][0],ship.tops[0][1]+0.4],big*0.9,ship.own ?? cell,seed+2)}
                 continue
             }
             let fought=ease((t-began[i]+0.25)/0.4),storm=ease((t-gale)/0.6),running=t>plan.flight[0] && !british && ship.struck==nil && t<plan.flight[1]

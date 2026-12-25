@@ -192,6 +192,7 @@
 
 .atSea .overSea .shipName{fill:#fff;stroke:#10212bb8;pointer-events:all}
 .atSea .formations .shipName.away{opacity:0;pointer-events:none}
+.overSea>text{display:none}
 .atSea .fire path{stroke-width:1.6;opacity:.7}
 .atSea .fire path:nth-of-type(2){stroke-width:1;stroke-dasharray:3 3}
 .atSea .fire circle{r:2.2px;stroke-width:.8}

@@ -1,7 +1,7 @@
 import {createElement,ArrowRight,Coffee,HandHeart,Heart,Search,Wallet} from 'lucide'
 import {language,onLanguage,languageButton,t as label} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
-import {battles,wars} from './battles/index.js'
+import {battles,wars,yearText} from './battles/index.js'
 import './battles/tones.js'
 import {regions,studyRegions} from './regions.js'
 import german from './research.de.json'
@@ -28,7 +28,7 @@ const warTabs=()=>{
   const groups=wars.map(({name,short,tone,fits})=>({name:short?t(...short):label(name),tone,rows:battles.filter(fits)})).filter(g=>g.rows.length)
   const late=groups.filter(({rows})=>rows[0].year>1865),years=late.flatMap(g=>g.rows.map(b=>b.year))
   return [...groups.filter(g=>!late.includes(g)),...late.length?[{name:Math.min(...years)+'–'+Math.max(...years),tone:late[0].tone,rows:late.flatMap(g=>g.rows)}]:[]]
-    .map(g=>({...g,rows:g.rows.map(b=>[b.name[language==='de'?1:0],b.year,'#'+b.id])}))
+    .map(g=>({...g,rows:g.rows.map(b=>[b.name[language==='de'?1:0],yearText(b.year,language==='de'),'#'+b.id])}))
 }
 // Everything the app offers. Each entry opens its view directly. A section with tabs has a row of its own. Each tab is
 // {name,tone,rows} with rows of [name, years, address], where tone colours it. first is the tab open at the start and

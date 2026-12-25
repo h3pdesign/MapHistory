@@ -81,7 +81,7 @@ export function shore(ctx,view,draw){
 // Without the fine coast, from afar or until it has arrived, paint(false) draws directly.
 // Land that a map leaves blank stays blank when it is wider than a gap could be.
 // Land that a map leaves blank and that is wider than FOREIGN times twice this gets no colour.
-const REACH=.05,FOREIGN=.2,ROUGH=1/3,ISLE=.15,FAR=[6,2.4],NEAR=[1,.6,.36,.2,.1],MOVING=[1,.36,.1],scratch=[]
+const REACH=.05,FOREIGN=.2,ROUGH=1/3,ISLE=.15,FAR=[6,2.4],NEAR=[1,.6,.36,.2,.1],MOVING=[1,.36],scratch=[]
 function sheet(n,ctx,share=1,plain=false){
   const layer=scratch[n]??=document.createElement('canvas').getContext('2d'),width=Math.ceil(ctx.canvas.width*share),height=Math.ceil(ctx.canvas.height*share)
   if(layer.canvas.width!==width||layer.canvas.height!==height)Object.assign(layer.canvas,{width,height})
@@ -118,12 +118,15 @@ function widen(ctx,far,mode='source-over'){
 // The Apple TV app does the same with its own code, see src/tv/fit.js.
 let other
 export const fitWith=way=>{other=way}
-function noted(ctx,paint){
+// Next to each path stands a rough one, with a point only every few pixels. Wide lines and coarse grids don't show the difference,
+// but following every small bend is most of the work for the graphics card.
+const COARSE=3
+function noted(ctx,paint,quick){
   const steps=[],stack=[],own=Object.getPrototypeOf(ctx)
-  let path=new Path2D(),clips=[],spread=false
+  let path=new Path2D(),rough=new Path2D(),x=0,y=0,clips=[],spread=false
   const note={
-    beginPath(){path=new Path2D()},
-    fill(rule='nonzero'){steps.push({path,clips,rule,spread,fill:ctx.fillStyle,alpha:ctx.globalAlpha})},
+    beginPath(){path=new Path2D();rough=new Path2D()},
+    fill(rule='nonzero'){steps.push({path,rough,clips,rule,spread,fill:ctx.fillStyle,alpha:ctx.globalAlpha})},
     stroke(){steps.push({path,clips,stroke:ctx.strokeStyle,alpha:ctx.globalAlpha,width:ctx.lineWidth,dash:ctx.getLineDash()})},
     clip(rule='nonzero'){clips=[...clips,[path,rule]]},
     save(){stack.push(clips);own.save.call(ctx)},
@@ -132,7 +135,12 @@ function noted(ctx,paint){
     spread(work){spread=true;work();spread=false}
   }
   // The canvas of the Apple TV app, src/tv/canvas.js, follows shapes by itself.
-  for(const name of ['moveTo','lineTo','closePath','rect','arc',...own.follow?['follow']:[]])note[name]=(...at)=>path[name](...at)
+  for(const name of ['moveTo','lineTo','closePath','rect','arc',...own.follow?['follow']:[]])note[name]=(...at)=>{
+    path[name](...at)
+    if(name==='lineTo'&&Math.abs(at[0]-x)+Math.abs(at[1]-y)<(quick?2*COARSE:COARSE))return
+    rough[name]?.(...at)
+    if(name==='moveTo'||name==='lineTo')[x,y]=at
+  }
   Object.assign(ctx,note)
   try{paint(true)}finally{for(const name in note)delete ctx[name]}
   return steps
@@ -142,15 +150,15 @@ const island=r=>r.isle??=r.reach<ISLE&&(b=>b.length===1&&b[0].length===r.points.
 export function fit(ctx,view,draw,paint){
   const coast=shore(ctx,view,draw)
   if(!coast)return paint(false)
-  const steps=noted(ctx,paint),fills=steps.filter(s=>s.fill),lines=steps.filter(s=>s.stroke&&s.alpha)
+  const quick=view.moving||view.passing,steps=noted(ctx,paint,quick),fills=steps.filter(s=>s.fill),lines=steps.filter(s=>s.stroke&&s.alpha)
   if(!steps.length)return
   if(other)return other(ctx,view,coast,steps,2*REACH,FOREIGN,island)
   // While the map moves, also as a picture (src/turning.js), half of the dots, simpler lines and fewer steps do, so that a drag
   // stays smooth. Only the coast itself and the lands within it are drawn as fine as ever. Small islands that the map leaves
   // out get their colour once it rests, because that takes as long as all the rest.
-  const quick=view.moving||view.passing,share=quick?.5:1,canvas=(n,part=share)=>sheet(n,ctx,part,quick)
+  const share=quick?.5:1,canvas=(n,part=share)=>sheet(n,ctx,part,quick)
   const land=new Path2D(),main=new Path2D(),isles=new Path2D(),bank=new Path2D(),{size,seen}=begin(ctx,view),wide=2*REACH*size
-  const {ring}=begin(land,view),{line}=begin(bank,view),{ring:larger}=begin(main,view),{ring:small}=begin(isles,view)
+  const {ring}=begin(land,view),{line}=begin(bank,{...view,moving:true}),{ring:larger}=begin(main,{...view,moving:true}),{ring:small}=begin(isles,view)
   let some=false
   for(const rings of coast.near)for(const r of rings)if(seen(r)){
     ring(r)
@@ -168,7 +176,7 @@ export function fit(ctx,view,draw,paint){
   // The gaps near the coast that no land of this map covers.
   const gap=canvas(0)
   gap.lineWidth=wide
-  for(const s of fills)if(s.alpha)within(gap,s,()=>gap.stroke(s.path))
+  for(const s of fills)if(s.alpha)within(gap,s,()=>gap.stroke(s.rough))
   gap.globalCompositeOperation='destination-out'
   for(const s of fills)if(!s.spread)within(gap,s,()=>gap.fill(s.path,s.rule))
   // The two canvases of the open land take part in no visible edge, so a coarser grid does and saves time.
@@ -178,7 +186,7 @@ export function fit(ctx,view,draw,paint){
   open.fillRect(0,0,view.w,view.h)
   open.globalCompositeOperation='destination-out'
   open.lineWidth=wide
-  for(const s of fills)within(open,s,()=>{if(s.alpha)open.stroke(s.path);if(!s.spread)open.fill(s.path,s.rule)})
+  for(const s of fills)within(open,s,()=>{if(s.alpha)open.stroke(s.rough);if(!s.spread)open.fill(s.rough,s.rule)})
   // Wide open land is foreign land that this map leaves blank, and not a gap, up to the land beside it.
   const foreign=(n,area,far)=>{
     const blank=canvas(n,ROUGH)
@@ -219,10 +227,11 @@ export function fit(ctx,view,draw,paint){
     for(const part of parts){
       if(wide*part<2)break
       layer.lineWidth=wide*part
+      const way=quick||wide*part>2*COARSE?'rough':'path'
       for(const s of fills)if(s.alpha||all)within(layer,s,()=>{
-        if(s.path!==last){layer.globalAlpha=1;layer.globalCompositeOperation='destination-out';layer.stroke(s.path);last=s.path}
+        if(s.path!==last){layer.globalAlpha=1;layer.globalCompositeOperation='destination-out';layer.stroke(s[way]);last=s.path}
         layer.globalCompositeOperation='source-over'
-        layer.globalAlpha=s.alpha;layer.strokeStyle=s.fill;layer.stroke(s.path)
+        layer.globalAlpha=s.alpha;layer.strokeStyle=s.fill;layer.stroke(s[way])
       })
       last=null
     }

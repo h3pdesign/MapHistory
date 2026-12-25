@@ -23,9 +23,10 @@
 .cover img{display:block;width:100%;height:100%;object-fit:cover}
 .battles .cover img{filter:var(--map-tone)}
 #start h2{height:auto;font-size:18px;letter-spacing:-.35px}
-#start h2 a{display:flex;align-items:center;gap:8px;color:var(--text);text-decoration:none}
+/* The arrow stands in the padding, so it never wraps to a line without a word. */
+#start h2 a{padding-right:25px;color:var(--text);text-decoration:none}
 #start h2 a:hover{color:var(--accent)}
-#start h2 svg{flex:none;width:17px;height:17px;color:var(--accent);transition:transform .15s}
+#start h2 svg{position:absolute;margin:calc(.6em - 8px) 0 0 8px;width:17px;height:17px;color:var(--accent);transition:transform .15s}
 #start h2 a:hover svg{transform:translateX(3px)}
 .sectionCards p{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
 /* History, expeditions and battles hold long lists. One group shows at a time, in its own colour. */
