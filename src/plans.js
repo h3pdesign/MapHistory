@@ -19,7 +19,7 @@ import {moments,siege,year as siegeYear} from './dybbol.js'
 //   relief true if it opens in 3D, see src/cityView.js. Such a city also stands in `reliefs` of src/links.js
 //   also   more buttons within the plan, each a name and a view
 // A map that draws some parts of a city itself lists their English names in view.without.
-export const regions={italy:['Italy','Italien'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],egypt:['Egypt','Ägypten'],mesopotamia:['Mesopotamia','Mesopotamien'],persia:['Persia','Persien'],africa:['North Africa','Nordafrika'],west:['Western Europe','Westeuropa'],north:['Central Europe','Mitteleuropa'],nordic:['Scandinavia','Skandinavien'],eastern:['Eastern Europe','Osteuropa'],maya:['The Maya','Die Maya'],mexico:['Aztecs and central Mexico','Azteken und Zentralmexiko'],inca:['The Inca','Die Inka'],siam:['Khmer Empire and Thailand','Khmer-Reich und Thailand']}
+export const regions={italy:['Italy','Italien'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],egypt:['Egypt','Ägypten'],mesopotamia:['Mesopotamia','Mesopotamien'],persia:['Persia','Persien'],africa:['North Africa','Nordafrika'],west:['Western Europe','Westeuropa'],north:['Central Europe','Mitteleuropa'],nordic:['Scandinavia','Skandinavien'],eastern:['Eastern Europe','Osteuropa'],maya:['The Maya','Die Maya'],mexico:['Aztecs and central Mexico','Azteken und Zentralmexiko'],inca:['The Inca','Die Inka'],siam:['Khmer Empire and Thailand','Khmer-Reich und Thailand'],monasteries:['Monasteries','Klöster']}
 export const cities=[
   {id:'rome',relief:true,region:'italy',name:['Rome','Rom'],view:[12.488,41.892,2300],box:[12.44,41.86,12.55,41.93],span:[-753,2026],usual:320},
   {id:'alexandria',region:'egypt',name:['Alexandria','Alexandria'],view:[29.899,31.197,1900],box:[29.84,31.14,29.97,31.23],span:[-331,1303],usual:200},
@@ -89,6 +89,22 @@ export const cities=[
   {id:'jaffa',region:'east',name:['Jaffa','Jaffa'],view:[34.7520,32.0540,11000],box:[34.74,32.04,34.765,32.065],span:[1000,1291],usual:1253},
   {id:'ascalon',region:'east',name:['Ascalon','Askalon'],view:[34.5470,31.6640,6000],box:[34.535,31.65,34.57,31.68],span:[1000,1291],usual:1160},
   {id:'krak',region:'east',name:['Krak des Chevaliers','Krak des Chevaliers'],view:[36.2947,34.7570,45000],box:[36.28,34.745,36.305,34.768],span:[1031,1500],usual:1260},
+  {id:'cluny',region:'monasteries',name:['Cluny Abbey','Abtei Cluny'],view:[4.6594,46.4346,44000],box:[4.648,46.427,4.67,46.442],span:[910,2026],usual:1140},
+  {id:'clairvaux',region:'monasteries',name:['Clairvaux Abbey','Abtei Clairvaux'],note:['place of the medieval church inferred','Lage der mittelalterlichen Kirche erschlossen'],view:[4.7884,48.147,33000],box:[4.777,48.139,4.8,48.155],span:[1115,2026],usual:1780},
+  {id:'fontenay',region:'monasteries',name:['Fontenay Abbey','Abtei Fontenay'],view:[4.3891,47.6397,77000],box:[4.38,47.633,4.398,47.645],span:[1118,2026],usual:1250},
+  {id:'montsaintmichel',region:'monasteries',name:['Mont-Saint-Michel','Mont-Saint-Michel'],view:[-1.5112,48.6358,50000],box:[-1.522,48.629,-1.501,48.643],span:[708,2026],usual:1450},
+  {id:'saintgall',region:'monasteries',name:['Saint Gall','Sankt Gallen'],view:[9.377,47.4235,50000],box:[9.366,47.416,9.389,47.431],span:[612,2026],usual:1780},
+  {id:'maulbronn',region:'monasteries',name:['Maulbronn','Maulbronn'],view:[8.8126,49.0011,56000],box:[8.803,48.994,8.824,49.008],span:[1147,2026],usual:1530},
+  {id:'lorsch',region:'monasteries',name:['Lorsch','Lorsch'],note:['church and cloister drawn after their size','Kirche und Klausur nach ihrer Größe gezeichnet'],view:[8.5695,49.6536,56000],box:[8.555,49.645,8.582,49.662],span:[767,2026],usual:1150},
+  {id:'corvey',region:'monasteries',name:['Corvey','Corvey'],view:[9.4097,51.7783,37000],box:[9.396,51.77,9.424,51.787],span:[822,2026],usual:1750},
+  {id:'melk',region:'monasteries',name:['Melk Abbey','Stift Melk'],view:[15.3326,48.2285,44000],box:[15.322,48.22,15.346,48.236],span:[985,2026],usual:1750},
+  {id:'montecassino',region:'monasteries',name:['Monte Cassino','Monte Cassino'],view:[13.8138,41.4908,65000],box:[13.804,41.482,13.824,41.498],span:[529,2026],usual:1100},
+  {id:'escorial',region:'monasteries',name:['El Escorial','El Escorial'],view:[-4.1478,40.5889,37000],box:[-4.159,40.581,-4.136,40.598],span:[1563,2026],usual:1650},
+  {id:'fountains',region:'monasteries',name:['Fountains Abbey','Fountains Abbey'],view:[-1.5814,54.1096,60000],box:[-1.596,54.101,-1.566,54.119],span:[1132,2026],usual:1530},
+  {id:'sinai',region:'monasteries',name:['Saint Catherine’s · Sinai','Katharinenkloster · Sinai'],view:[33.9758,28.5561,94000],box:[33.967,28.548,33.985,28.564],span:[330,2026],usual:900},
+  {id:'lavra',region:'monasteries',name:['Great Lavra','Große Lavra'],view:[24.3828,40.1708,77000],box:[24.374,40.164,24.392,40.178],span:[963,2026],usual:1600},
+  {id:'meteora',region:'monasteries',name:['Meteora','Meteora'],also:[['Great Meteoron and Varlaam','Großes Meteoron und Varlaam',21.6278,39.7257,32000],['Roussanou','Roussanou',21.6318,39.7216,60000],['Holy Trinity','Dreifaltigkeit',21.6355,39.7133,60000],['Saint Stephen','St. Stephan',21.6386,39.7092,50000]],view:[21.63,39.718,9000],box:[21.61,39.706,21.65,39.737],span:[1050,2026],usual:1600},
+  {id:'rila',region:'monasteries',name:['Rila Monastery','Kloster Rila'],view:[23.3401,42.1335,106000],box:[23.331,42.126,23.35,42.14],span:[1335,2026],usual:1850},
   {id:'edessa',region:'east',name:['Edessa','Edessa'],view:[38.7885,37.1505,4600],box:[38.765,37.135,38.815,37.17],span:[500,1300],usual:1120},
   {id:'antioch',region:'east',name:['Antioch','Antiochia'],view:[36.1680,36.2060,2400],box:[36.12,36.16,36.2,36.25],span:[-300,1291],usual:350},
   {id:'ephesus',region:'east',name:['Ephesus','Ephesos'],view:[27.3425,37.9410,5000],box:[27.31,37.92,27.375,37.965],span:[-650,650],usual:150},

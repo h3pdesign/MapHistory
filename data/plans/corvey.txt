@@ -1,0 +1,21 @@
+# Corvey on the Weser: abbey, lost town and palace.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|822||~|-||poly:9.407006,51.780279 9.412954,51.781050 9.412219,51.778537 9.412027,51.777667 9.411579,51.777152 9.410172,51.776974 9.408062,51.776757 9.407422,51.778221
+r|3|1700|||-||paths:unclassified,service,track,residential,tertiary,secondary
+h|0||||Weser||water:Weser
+h|2|||~|Ponds|Teiche|waters:500
+h|2|||~|Schelpe||basin:Schelpe
+w|1|1700||~|Abbey wall|Klostermauer|wall:9.407198,51.779606+wall:9.412155,51.778142+wall:9.410940,51.777073+wall:9.408701,51.777952
+t|0|844|884|~|First church|Erste Kirche|church:9.410268,51.778181,30,20,20,79,0,0
+t|0|885|1665|~|Church with its westwork|Kirche mit Westwerk|church:9.410268,51.778181,30,30,20,79,28,9|Monks from Corbie in France founded the abbey in 822. The church was in ruins after the Thirty Years’ War.|Mönche aus Corbie in Frankreich gründeten die Abtei 822. Nach dem Dreißigjährigen Krieg war die Kirche eine Ruine.
+t|0|885||~|Westwork|Westwerk|rect:9.409776,51.778130,20,19,79|Built from 873 to 885, the only westwork of the Carolingians that still stands.|873 bis 885 gebaut, das einzige Westwerk der Karolinger, das noch steht.
+t|0|1671|||Abbey church|Abteikirche|at:9.410128,51.778168,1386|Rebuilt from 1667 to 1671.|1667 bis 1671 neu gebaut.
+x|0|885|1698|?|Medieval cloister|Mittelalterliche Klausur|court:9.410076,51.778537,60,52,79,9
+b|0|1715||~|Abbey and palace|Abtei und Schloss|at:9.409521,51.778790,4912|Rebuilt from 1699 on as the seat of the prince-abbots. The library of the dukes of Ratibor came in the 19th century; the poet Hoffmann von Fallersleben kept it.|Ab 1699 als Sitz der Fürstäbte neu gebaut. Im 19. Jahrhundert kam die Bibliothek der Herzöge von Ratibor hinzu, die der Dichter Hoffmann von Fallersleben betreute.
+a|1|1715||~|Cloister garden|Friedgarten|l:9.410089,51.778419
+a|1|1715||~|Palace yard|Schlosshof|l:9.409980,51.778894
+x|1|1730||~|Farm of the abbey|Wirtschaftshof|at:9.407961,51.777521,5769+at:9.407734,51.778150,790+at:9.407602,51.778868,673+at:9.407789,51.777876,95
+x|2|1741||~|Tea house|Teehaus|at:9.407153,51.780208,177
+v|1|1150|1265|?|Town of Corvey|Stadt Corvey|poly:9.404864,51.777865 9.406974,51.777825 9.407486,51.776796 9.409596,51.776638 9.409596,51.776005 9.406782,51.776005 9.405120,51.776519|The town beside the abbey was destroyed by its neighbours in 1265 and later given up.|Die Stadt neben der Abtei wurde 1265 von ihren Nachbarn zerstört und später aufgegeben.
+x|3|1800||~|-||at:9.407617,51.778966,60+at:9.411130,51.778847,206+at:9.407431,51.779113,57+at:9.409438,51.777906,50+at:9.407481,51.778960,75+at:9.408428,51.777063,62+at:9.410208,51.777430,66+at:9.409255,51.777397,242+at:9.410051,51.777893,81+at:9.407924,51.779046,78+at:9.409202,51.777670,668+at:9.410784,51.778826,54+at:9.411349,51.779074,70+at:9.411071,51.777804,68
+x|3|1900||~|-||at:9.406328,51.778252,61+at:9.406014,51.776553,38+at:9.406837,51.775921,42+at:9.405056,51.775710,845+at:9.406398,51.776184,96+at:9.406585,51.778441,486+at:9.405607,51.775741,751+at:9.406299,51.777203,491+at:9.406945,51.777052,341+at:9.405219,51.775465,39+at:9.405457,51.777093,300+at:9.404326,51.776421,1126+at:9.404833,51.776319,434+at:9.407412,51.775580,26+at:9.405957,51.776165,244+at:9.405452,51.776150,197+at:9.406553,51.777918,704+at:9.406737,51.776080,143

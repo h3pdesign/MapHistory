@@ -1,0 +1,24 @@
+# Fountains Abbey in the valley of the Skell.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|1132||~|-||round:-1.585602,54.109610 -1.583915,54.109760 -1.582790,54.110030 -1.581358,54.110330 -1.580386,54.110240 -1.579159,54.109970 -1.579261,54.109670 -1.580233,54.109311 -1.581562,54.108861 -1.582790,54.108711 -1.584324,54.108681 -1.585602,54.108711
+r|3|1540|||-||line:-1.584886,54.109760 -1.584477,54.110030 -1.583940,54.110420 -1.584119,54.110929 -1.584298,54.112128
+r|3|1540|||-||line:-1.585858,54.109385 -1.584835,54.109490 -1.584094,54.109535 -1.583531,54.109640 -1.582381,54.110120 -1.581460,54.110345 -1.580642,54.110411 -1.579057,54.110435 -1.577676,54.110570 -1.576653,54.110660
+h|1||||Skell||water:River Skell+basin:River Skell
+x|0|1160|||Abbey buildings|Klostergebäude|at:-1.580720,54.109586,7893|Thirteen monks from York founded the abbey in 1132. It became the richest Cistercian house of England and was closed in 1539.|Dreizehn Mönche aus York gründeten die Abtei 1132. Sie wurde das reichste Zisterzienserkloster Englands und 1539 aufgehoben.
+t|1|1135|1160|?|First stone church|Erste Steinkirche|rect:-1.581230,54.109940,38,12,76.5
+t|0|1160||~|Church|Kirche|church:-1.581112,54.109958,74,31,19,76.5,46,13|The nave is of the 1150s and 1160s.|Das Langhaus stammt aus den 1150er und 1160er Jahren.
+t|1|1247||~|Chapel of the Nine Altars|Kapelle der neun Altäre|rect:-1.580550,54.110024,41,12,-13
+f|0|1526||~|Huby’s Tower|Hubys Turm|rect:-1.581199,54.110144,24,14,-13|Built under Abbot Marmaduke Huby, about 50 metres high.|Unter Abt Marmaduke Huby gebaut, etwa 50 Meter hoch.
+a|1|1170|||Cloister|Kreuzgang|l:-1.581511,54.109652
+x|1|1170||~|Chapter house|Kapitelsaal|l:-1.581026,54.109700
+x|1|1170||~|Refectory|Refektorium|l:-1.581358,54.109281
+x|2|1170||~|Kitchen|Küche|l:-1.581624,54.109370
+x|2|1170||~|Warming house|Wärmestube|l:-1.581077,54.109445
+x|0|1170|||Cellar and house of the lay brothers|Keller und Haus der Laienbrüder|l:-1.581931,54.109460|A vaulted range of more than 90 metres.|Ein gewölbter Bau von mehr als 90 Metern Länge.
+x|1|1160||~|Infirmary of the lay brothers|Krankenhaus der Laienbrüder|l:-1.581946,54.108987
+x|1|1170||~|Guest houses|Gästehäuser|l:-1.582662,54.109146
+x|1|1170||~|Abbot’s house|Haus des Abtes|l:-1.580489,54.109535
+x|1|1220||~|Infirmary of the monks|Krankenhaus der Mönche|l:-1.579645,54.109805
+f|1|1175||~|Gatehouse|Torhaus|l:-1.583633,54.109445
+x|1|1220||~|Mill|Mühle|at:-1.584624,54.108936,356|It worked until 1937.|Sie arbeitete bis 1937.
+x|3|1700||~|-||at:-1.584862,54.111186,114+at:-1.584862,54.109399,80+at:-1.584130,54.108815,90+at:-1.585335,54.110335,157+at:-1.584705,54.110646,719+at:-1.584267,54.108655,163

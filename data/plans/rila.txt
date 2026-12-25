@@ -1,0 +1,15 @@
+# Rila Monastery in the mountains of Bulgaria.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|1335||~|-||poly:23.340142,42.134117 23.340395,42.133805 23.340994,42.133260 23.340174,42.132815 23.339318,42.133107 23.339491,42.133439 23.339838,42.134016
+r|3|1850|||-||paths:unclassified,service,track,tertiary
+h|1||||Drushlyavitsa|Druschljawiza|basin:Река Друшлявица
+f|0|1335|||Tower of Hrelyo|Turm des Hreljo|at:23.340132,42.133587,11|Built by the lord Hrelyo in 1334 and 1335, the oldest building of the monastery.|1334 und 1335 vom Fürsten Hreljo gebaut, das älteste Gebäude des Klosters.
+t|0|1343|1833|~|Church of Hrelyo|Kirche des Hreljo|rect:23.340174,42.133369,16,10,95
+x|0|1335|1815|?|Medieval monastery|Mittelalterliches Kloster|court:23.340121,42.133447,86,46,28,8|The monks moved here from the first settlement of John of Rila, some kilometres away.|Die Mönche zogen von der ersten Siedlung des Johannes von Rila hierher, die einige Kilometer entfernt lag.
+x|0|1819|||Residential wings|Wohnflügel|at:23.339614,42.133486,4990|Built from 1816 to 1819, burnt in January 1833 and rebuilt at once with gifts from all over Bulgaria.|1816 bis 1819 gebaut, im Januar 1833 abgebrannt und mit Spenden aus ganz Bulgarien sofort erneuert.
+t|0|1837|||Church of the Nativity of the Virgin|Kirche Mariä Geburt|circle:23.339932,42.133338,8+church:23.340174,42.133369,20,17,18,95,24,9|Begun in 1834 with five domes, painted by Zahari Zograf and others.|1834 mit fünf Kuppeln begonnen, von Sachari Sograf und anderen ausgemalt.
+x|2|1844|||Bell tower|Glockenturm|l:23.340174,42.133559
+x|1|1819||~|Kitchen|Küche|l:23.339774,42.133571|Its chimney is about 22 metres high.|Ihr Schornstein ist etwa 22 Meter hoch.
+f|1|1819|||Samokov Gate|Samokower Tor|l:23.340237,42.133899
+f|1|1819|||Dupnitsa Gate|Dupnizaer Tor|l:23.339627,42.133080
+x|3|1850||~|-||at:23.340430,42.134432,684+at:23.339911,42.134470,335+at:23.341129,42.133133,138+at:23.341780,42.132926,66+at:23.340155,42.134571,393+at:23.341025,42.134186,860
