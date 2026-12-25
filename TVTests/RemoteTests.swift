@@ -185,6 +185,8 @@ final class RemoteTests: XCTestCase {
         remote.press(.select)
         XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout:15))
         snapshot("Expedition")
+        // The panel tells who travelled, and names author and licence of the picture.
+        XCTAssertTrue(app.descendants(matching:.any).matching(NSPredicate(format:"label CONTAINS 'Picture: ' AND label CONTAINS 'Wikimedia Commons'")).firstMatch.waitForExistence(timeout:10))
         remote.press(.menu)
         XCTAssertTrue(app.buttons["Shown"].waitForExistence(timeout:10))
     }

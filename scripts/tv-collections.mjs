@@ -85,6 +85,9 @@ const {pages,regions:areas}=await load('public/expeditions/manifest.json')
 const index=(await Promise.all(Array.from({length:pages},(_,i)=>load('public/expeditions/index-'+i+'.json')))).flat()
 const english=await load('src/atlas.en.json')
 const life=(await load('public/forster.geojson')).features.filter(f=>f.properties.journey_id==='leben')
+// Pictures of the travellers. Their texts, authors and licences are in the database of the journeys.
+await mkdir(out+'/portraits',{recursive:true})
+for(const file of await readdir('public/expeditions/portraits'))await copy('expeditions/portraits/'+file,'portraits/'+file)
 await save('expeditions',{
   areas:areas.map(a=>a.slice(0,2)),
   rows:index.map(({id,areas,year,kind,count,terms})=>({id,areas,year,kind,count,terms})),
