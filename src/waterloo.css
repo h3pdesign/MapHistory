@@ -63,6 +63,8 @@
 .reliefField canvas:active{cursor:grabbing}
 .reliefField .formations{pointer-events:none}
 .reliefField .formations text{font-size:14px}
+.formations>text{transition:opacity .25s}
+.formations>text.away{opacity:0}
 .reliefField [role=button]{pointer-events:all}
 .reliefField .detailControls,.reliefTools{z-index:2}
 .reliefTools{position:absolute;bottom:14px;left:14px;display:flex;gap:14px;padding:5px 12px;background:#fff;border-radius:8px;box-shadow:var(--floating)}
