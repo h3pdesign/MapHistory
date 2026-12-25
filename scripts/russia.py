@@ -331,8 +331,8 @@ def period(job):
         if owner is not None and cell.area>.004:cells[owner].append(cell)
     tint,done,rows=[],[],[]
     kept=[(label,unary_union(c)) for (label,_),c in zip(areas,cells) if c]
-    exact,wide=[shapely.coverage_simplify([a for _,a in kept],t) for t in (.006,.07)]
-    for (label,area),sharp,far in zip(kept,exact,wide):
+    exact=shapely.coverage_simplify([a for _,a in kept],.01)
+    for (label,area),sharp in zip(kept,exact):
         close=area.buffer(.08)
         taken=collections.Counter(t for t,a in done if a.intersects(close))
         shade=min(range(3),key=lambda t:taken[t]);done.append((shade,area))
@@ -343,7 +343,7 @@ def period(job):
         # The middle of the widest place keeps the name on land. Russia is named in the west of Siberia.
         spot=shapely.maximum_inscribed_circle(shown.simplify(.05),tolerance=.1).coords[0]
         if kind==1 and year>1630:spot=(75,61.5)
-        rows.append([en,de,round(spot[0],2),round(spot[1],2),0 if kind==9 else kind,shade,rings(far,0,1000,.03),rings(sharp,0,1000,.0005)])
+        rows.append([en,de,round(spot[0],2),round(spot[1],2),0 if kind==9 else kind,shade,rings(area,.05,1000,.03),rings(sharp,0,1000,.0005)])
     rows.sort(key=lambda r:r[4])
     names=[[en,de,*at(where)] for y,en,de,where in (l.split('|') for l in PROVINCES.splitlines()) if int(y)==year]
     lines,refs=cut([r for row in rows for r in row[7]])

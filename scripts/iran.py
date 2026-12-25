@@ -393,8 +393,8 @@ def period(job):
         if owner is not None and cell.area>.004:cells[owner].append(cell)
     done,rows=[],[]
     kept=[(name,unary_union(c)) for (name,_),c in zip(areas,cells) if c]
-    exact,wide=[shapely.coverage_simplify([a for _,a in kept],t) for t in (.004,.055)]
-    for (name,area),sharp,far in zip(kept,exact,wide):
+    exact=shapely.coverage_simplify([a for _,a in kept],.008)
+    for (name,area),sharp in zip(kept,exact):
         near=area.buffer(.08)
         taken=collections.Counter(t for t,a in done if a.intersects(near))
         shade=min(range(3),key=lambda t:taken[t]);done.append((shade,area))
@@ -405,7 +405,7 @@ def period(job):
         # Whole hundredths of a degree keep the file small.
         # The middle of the widest place keeps the name on land.
         spot=shapely.maximum_inscribed_circle(shown.simplify(.05),tolerance=.1).coords[0]
-        rows.append([en,de,round(spot[0],2),round(spot[1],2),0 if kind==9 else kind,shade,rings(far,0,100,.02),rings(sharp,0,1000,.0005)])
+        rows.append([en,de,round(spot[0],2),round(spot[1],2),0 if kind==9 else kind,shade,rings(area,.055,100,.02),rings(sharp,0,1000,.0005)])
     rows.sort(key=lambda r:r[4])
     names=[[en,de,*at(where)] for start,end,en,de,where in (l.split('|') for l in PROVINCES.splitlines()) if int(start)<=year<=int(end)]
     arcs,refs=cut([r for row in rows for r in row[7]])

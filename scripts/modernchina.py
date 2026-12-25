@@ -337,7 +337,7 @@ def build(stage):
         if suffix:
             # Close up the areas reach out to sea, where the fine coast of src/shore.js cuts them.
             others = land - unary_union([a.buffer(1e-4) for a in simple])
-            simple = [solid(a & window) for a in offshore(list(simple), parts(others))]
+            simple = shapely.coverage_simplify([solid(a & window) for a in offshore(list(simple), parts(others))], .006)
         # Points along the straight edges of the window, so that these follow their parallel on the globe and fade evenly.
         simple = shapely.segmentize(simple, 1.5)
         data = dict(shapes=[[i, 0, rings(a, unit, least)] for i, a in enumerate(simple)])

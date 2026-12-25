@@ -272,7 +272,7 @@ for year, first, last, *_ in stages:
         if suffix:
             # Close up the areas reach out to sea, where the fine coast of src/shore.js cuts them.
             others = land - unary_union([a.buffer(1e-4) for a in simple])
-            simple = [solid(a & window) for a in offshore(list(simple), parts(others))]
+            simple = shapely.coverage_simplify([solid(a & window) for a in offshore(list(simple), parts(others))], .003 if year > 1900 else .006)
         data = dict(shapes=[[i, 0, rings(a, unit, least)] for i, a in enumerate(simple)])
         if not suffix:
             data.update(states=heads, lands=[[en, de, *map(float, at.split(','))] for span, en, de, at in lands if int(span.split()[0]) <= year <= int(span.split()[1])])
