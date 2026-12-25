@@ -1,0 +1,108 @@
+# World map of the East India Company, read by scripts/eastindia.py. Fields as in scripts/colonial.py. The states of South Asia
+# come from public/southasia. Lanes give their stops, and scripts/sealanes.py leads them around land.
+= names
+Bencoolen|Benkulen|102.6,-3.4|E|1685|1824|2
+Java|Java|110.3,-7.3|E|1811|1815|4
+Arakan|Arakan|93.7,20.2|E|1826|1857|2
+Tenasserim|Tenasserim|98.6,14.6|E|1826|1857|2
+Pegu|Pegu|95.9,17.8|E|1853|1857|2.5
+St Helena|St. Helena|-5.7,-15.96|E|1659|1833|1
+Penang|Penang|100.35,5.4|E|1786|1857|1
+Qing China|China der Qing|108,31||1645|1874|14
+Ming China|China der Ming|110,31||1600|1644|14
+Japan|Japan|138,36.3||1600|1874|5
+Persia|Persien|54,32.5||1600|1874|8
+Ottoman Empire|Osmanisches Reich|36,38.5||1600|1874|9
+Oman|Oman|57,21.6||1650|1874|4
+Aceh|Aceh|96.6,4.6||1600|1873|2
+Siam|Siam|100.6,16||1600|1874|4
+Burma|Birma|95.9,21.6||1600|1874|4
+Mataram|Mataram|110.6,-7.4||1600|1754|3
+Sultanate of Bantam|Sultanat Bantam|106,-6.6||1600|1683|1.5
+Ethiopia|Äthiopien|39,11.5||1600|1874|5
+= posts
+0|London, East India House||-.0822,51.5131|c|E 1600 1874
+1|Blackwall, shipyard and docks|Blackwall, Werft und Docks|-.002,51.509|p|E 1614 1874
+0|Surat||72.812,21.196|p|E 1613 1857, K 1858 1874
+0|Bombay (Mumbai)||72.837,18.934|c|P 1600 1664, K 1665 1667, E 1668 1857, K 1858 1874
+0|Madras (Chennai)||80.287,13.08|c|E 1639 1745, F 1746 1748, E 1749 1857, K 1858 1874
+0|Calcutta (Kolkata)|Kalkutta (Kolkata)|88.346,22.568|c|E 1690 1857, K 1858 1874
+1|Hooghly|Hugli|88.4,22.9|p|P 1600 1632, E 1651 1686
+1|Balasore||86.93,21.49|p|E 1633 1857, K 1858 1874
+1|Kasimbazar||88.27,24.12|p|E 1658 1857, K 1858 1874
+1|Patna, saltpetre and opium|Patna, Salpeter und Opium|85.158,25.62|p|E 1657 1857, K 1858 1874
+2|Dacca (Dhaka)||90.4,23.71|p|E 1668 1857, K 1858 1874
+1|Masulipatam||81.137,16.178|p|E 1611 1857, K 1858 1874
+2|Armagon||80.17,13.98|p|E 1626 1640
+1|Vizagapatam||83.3,17.69|p|E 1682 1857, K 1858 1874
+1|Fort St David||79.77,11.742|f|E 1690 1757, F 1758 1759, E 1760 1857, K 1858 1874
+1|Anjengo||76.763,8.665|f|E 1696 1857, K 1858 1874
+1|Tellicherry||75.487,11.748|f|E 1708 1857, K 1858 1874
+2|Calicut||75.77,11.25|p|E 1664 1857, K 1858 1874
+2|Karwar||74.12,14.81|p|E 1638 1752
+2|Ahmedabad||72.585,23.025|p|E 1613 1700
+2|Broach||72.99,21.7|p|E 1616 1700
+2|Agra||78.02,27.18|p|E 1614 1660
+1|Bandar Abbas (Gombroon)||56.27,27.18|p|E 1623 1763
+1|Jask||57.77,25.65|p|E 1619 1622
+1|Isfahan||51.67,32.65|p|E 1617 1750
+1|Bushire|Buschehr|50.83,28.97|p|E 1763 1857, K 1858 1874
+1|Basra||47.82,30.5|p|E 1763 1857, K 1858 1874
+1|Mocha, coffee|Mokka, Kaffee|43.25,13.32|p|E 1618 1800
+0|Aden||45.03,12.78|f|E 1839 1857, K 1858 1874
+0|St Helena|St. Helena|-5.717,-15.925|f|E 1659 1833, K 1834 1874
+0|Bantam (Banten)||106.155,-6.03|p|E 1603 1682
+1|Jambi||103.61,-1.59|p|E 1615 1679
+1|Makassar||119.405,-5.134|p|E 1613 1667
+1|Ambon||128.18,-3.69|p|E 1615 1623
+1|Run, Banda Islands|Run, Banda-Inseln|129.68,-4.55|f|E 1616 1620
+1|Aceh||95.32,5.56|p|E 1602 1615
+0|Bencoolen, Fort Marlborough|Benkulen, Fort Marlborough|102.252,-3.787|f|E 1685 1759, F 1760 1760, E 1761 1824, N 1825 1874
+1|Hirado||129.555,33.371|p|E 1613 1623
+1|Ayutthaya||100.56,14.35|p|E 1612 1622
+1|Patani||101.26,6.87|p|E 1612 1623
+1|Tonkin (Hanoi)|Tongking (Hanoi)|105.85,21.03|p|E 1672 1697
+1|Amoy (Xiamen)||118.08,24.45|p|E 1676 1698
+0|Canton, factory|Kanton, Faktorei|113.253,23.111|p|E 1715 1833
+0|George Town, Penang||100.345,5.42|p|E 1786 1857, K 1858 1874
+0|Singapore|Singapur|103.852,1.287|p|E 1819 1857, K 1858 1874
+1|Malacca|Malakka|102.249,2.192|f|P 1600 1640, N 1641 1794, E 1795 1817, N 1818 1824, E 1825 1857, K 1858 1874
+1|Balambangan||116.9,7.25|f|E 1773 1775
+1|Pulo Condore||106.61,8.69|f|E 1702 1705
+0|Rangoon (Yangon)|Rangun (Yangon)|96.158,16.777|p|E 1852 1857, K 1858 1874
+1|Moulmein (Mawlamyine)||97.63,16.49|p|E 1827 1857, K 1858 1874
+1|Akyab (Sittwe)||92.9,20.15|p|E 1826 1857, K 1858 1874
+1|Karachi||66.98,24.83|p|E 1839 1857, K 1858 1874
+0|Batavia||106.812,-6.133|c|N 1619 1810, E 1811 1815, N 1816 1874
+0|Colombo||79.845,6.935|f|P 1600 1655, N 1656 1795, E 1796 1801, K 1802 1874
+1|Galle||80.217,6.027|f|P 1600 1639, N 1640 1795, E 1796 1801, K 1802 1874
+1|Trincomalee||81.235,8.58|f|P 1624 1638, N 1639 1794, E 1795 1801, K 1802 1874
+1|Cochin||76.24,9.967|f|P 1600 1662, N 1663 1794, E 1795 1857, K 1858 1874
+1|Pulicat||80.317,13.418|f|N 1610 1780, E 1781 1784, N 1785 1794, E 1795 1857, K 1858 1874
+1|Negapatam||79.85,10.76|f|P 1600 1657, N 1658 1780, E 1781 1857, K 1858 1874
+1|Chinsurah||88.395,22.888|p|N 1656 1824, E 1825 1857, K 1858 1874
+0|Goa||73.912,15.503|c|P 1600 1874
+1|Diu||70.985,20.714|f|P 1600 1874
+1|Daman||72.83,20.41|f|P 1600 1874
+1|Macau|Macao|113.545,22.195|p|P 1600 1874
+0|Pondicherry||79.834,11.934|c|F 1674 1692, N 1693 1698, F 1699 1760, E 1761 1764, F 1765 1777, E 1778 1784, F 1785 1792, E 1793 1815, F 1816 1874
+1|Chandernagore||88.365,22.865|p|F 1690 1756, E 1757 1762, F 1763 1777, E 1778 1782, F 1783 1792, E 1793 1815, F 1816 1874
+1|Mahé||75.535,11.702|f|F 1725 1760, E 1761 1764, F 1765 1778, E 1779 1784, F 1785 1792, E 1793 1816, F 1817 1874
+1|Karikal||79.835,10.92|p|F 1739 1759, E 1760 1764, F 1765 1777, E 1778 1784, F 1785 1792, E 1793 1816, F 1817 1874
+1|Tranquebar||79.856,11.026|f|D 1620 1844, E 1845 1857, K 1858 1874
+1|Serampore||88.343,22.757|p|D 1755 1844, E 1845 1857, K 1858 1874
+1|Port Louis, Isle de France||57.505,-20.16|p|F 1721 1809, K 1810 1874
+1|Cape Town|Kapstadt|18.42,-33.92|f|N 1652 1794, K 1795 1802, N 1803 1805, K 1806 1874
+2|Lisbon|Lissabon|-9.14,38.71|p|P 1600 1874
+= lanes
+London–Surat and Bombay, silver and wool|London–Surat und Bombay, Silber und Wolle|E|1613|1833|.05,51.505 1.5,51.1 -6.5,48.6 -18,33.5 -20,27 -25.8,14 -30,-12 -14,-34 20,-36.2 34,-34 38,-24 41.5,-17 44,-10.8 52,2 64,14 72.4,18.6 72.6,18.7
+London–Madras–Calcutta|London–Madras–Kalkutta|E|1639|1833|.05,51.505 1.5,51.1 -6.5,48.6 -18,33.5 -20,27 -26,14 -31,-12 -15,-36 20,-39 75,-37 88,-22 86,-3 83,6 80.6,11 80.35,13.05 82.5,14.2 86.5,17.6 88.2,20.6
+Homeward by the Cape and St Helena, cotton, silk and saltpetre|Heimreise über das Kap und St. Helena, Baumwolle, Seide und Salpeter|E|1660|1833|88.2,20.6 85,14 83.5,5.4 72,-14 56,-26 30,-35.5 19,-36 10,-27 -5.7,-15.85 -14.5,-7.8 -24,8 -34,24 -30,40 -10,48.9 1.5,51.1 .05,51.505
+Tea from Canton|Tee aus Kanton|E|1713|1833|113.62,22.7 113.65,22 111.5,14.5 109,7 107.4,-1.5 106.6,-5 105.6,-6.1 103,-8 75,-22 56,-29 30,-35.8 19,-36.5 9,-27 -5.8,-15.85 -15,-7.8 -25,8 -35,24 -31,40 -10,48.8 1.5,51.1 .05,51.505
+Opium from Calcutta to China|Opium von Kalkutta nach China|E|1773|1858|88.2,20.6 91,14 94.5,6.6 97.5,5.9 100.4,3.1 103.2,1.1 104.6,1.25 107.6,6 111.3,14.5 113.8,21.9 113.62,22.6
+Cotton cloth of the Coromandel Coast for pepper and spices|Baumwollstoffe der Koromandelküste gegen Pfeffer und Gewürze|E|1611|1682|81.2,16.1 82,13 86,7 94.5,-1 101,-7 105.2,-6.4 105.6,-6 106.16,-5.95
+Pepper from Bencoolen|Pfeffer aus Benkulen|E|1685|1824|102.2,-3.85 98,-6 90,-3 85,3 82.8,6.5 81.5,11 80.35,13.05
+Persian Gulf, silk and horses|Persischer Golf, Seide und Pferde|E|1623|1869|72.6,18.7 72.4,20.3 66,22 60.5,24.7 57.3,25.7 56.3,26.9 54,26.3 51,28.2 49.5,29.2 48.7,29.7
+Coffee from Mocha|Kaffee aus Mokka|E|1660|1800|43.1,13.35 43.3,12.5 45,12 52,13.6 62,16.5 72.6,18.7
+Steamers to Suez, mail in weeks instead of months|Dampfer nach Suez, Post in Wochen statt Monaten|E|1830|1874|72.6,18.7 62,16.5 52,13.6 45,12.4 43.3,12.6 41,16 37.5,22 34.5,27 32.55,29.8
+Enslaved people from Madagascar to St Helena|Versklavte Menschen von Madagaskar nach St. Helena|E|1673|1765|44.2,-16 41.5,-19 37,-28 30,-34.5 19,-36 10,-27 -5.65,-15.9
