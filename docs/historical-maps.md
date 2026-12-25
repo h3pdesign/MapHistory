@@ -2,7 +2,7 @@
 
 Every drawn map of [History of the World](history-of-the-world.md): what it shows, its sources and licences, its limits and how to rebuild it. Data files that are derived from ODbL or share-alike sources stay under the licence named in their section.
 
-**Contents:** [The coast in close views](#the-coast-in-close-views) · [Railways](#railways) · [Ancient Egypt](#ancient-egypt) · [Mesopotamia](#mesopotamia) · [Hittite Empire](#hittite-empire) · [African kingdoms](#african-kingdoms) · [Ancient China](#ancient-china) · [Great Wall of China](#great-wall-of-china) · [Roman Empire](#roman-empire) · [Persia and Alexander](#persia-and-alexander) · [Persian empires](#persian-empires) · [Seleucid Empire](#seleucid-empire) · [Migration period](#migration-period) · [The Caliphates](#the-caliphates) · [Viking Age](#viking-age) · [Medieval Europe](#medieval-europe) · [Renaissance Europe](#renaissance-europe) · [Leonardo da Vinci](#leonardo-da-vinci-and-his-time) · [Denmark](#denmark) · [Netherlands](#netherlands) · [Switzerland](#switzerland) · [German history](#german-history) · [Britain and Scotland](#britain-and-scotland) · [British Civil Wars](#british-civil-wars) · [British expansion overseas](#british-expansion-overseas) · [European colonies](#european-colonies) · [Spanish, Portuguese and Dutch expansion](#spanish-portuguese-and-dutch-expansion) · [Byzantium and the Ottoman Empire](#byzantium-and-the-ottoman-empire) · [Crusades and crusader states](#crusades-and-crusader-states) · [Knights Templar](#knights-templar) · [Normandy and the Norman conquest](#normandy-and-the-norman-conquest) · [Hanseatic League](#hanseatic-league) · [Normans in Sicily](#normans-in-sicily-and-southern-italy) · [Republic of Venice](#republic-of-venice) · [Establishing of Christianity](#establishing-of-christianity) · [Christian monastic orders](#christian-monastic-orders) · [Gothic cathedrals](#gothic-cathedrals) · [Castles and palaces](#castles-and-palaces) · [Russian Empire](#russian-empire) · [Mongols, Timur and the Silk Road](#mongols-timur-and-the-silk-road) · [Modern China](#modern-china) · [Khmer Empire and Thailand](#khmer-empire-and-thailand) · [Japan and the shoguns](#japan-and-the-shoguns) · [Minoan world](#minoan-world) · [Greek world](#greek-world) · [Peloponnesian War](#peloponnesian-war) · [Phoenicians, Greek colonies and Carthage](#phoenicians-greek-colonies-and-carthage) · [Hundred Years' War](#hundred-years-war) · [Wars of the Roses](#wars-of-the-roses) · [Reformation](#reformation) · [Peasants' War](#peasants-war) · [Thirty Years' War](#thirty-years-war) · [Prussia](#prussia) · [Habsburg Empire](#habsburg-empire) · [American War of Independence](#american-war-of-independence) · [American Civil War](#american-civil-war) · [Canada](#canada) · [Native peoples of North America](#native-peoples-of-north-america) · [French history](#french-history) · [Louis XIV](#louis-xiv) · [Great Northern War](#great-northern-war) · [The Maya](#the-maya) · [Aztec Empire](#aztec-empire) · [Inca Empire](#inca-empire) · [Pirates of the Caribbean](#pirates-of-the-caribbean) · [South American wars of independence](#south-american-wars-of-independence) · [Seven Years’ War](#seven-years-war) · [French Revolution](#french-revolution) · [Napoleonic Europe](#napoleonic-europe) · [India](#india) · [History of the United States](#history-of-the-united-states) · [History of Australia](#history-of-australia) · [Korean history](#korean-history) · [Modern Middle East](#modern-middle-east) · [Arctic and Antarctica](#arctic-and-antarctica) · [World Wars](#world-wars) · [Great Depression](#great-depression) · [Cold War](#cold-war) · [Malta](#malta) · [Megalithic sites](#megalithic-sites) · [Naval battles](#naval-battles) · [Ancient shipwrecks](#ancient-shipwrecks)
+**Contents:** [The coast in close views](#the-coast-in-close-views) · [Borders in the Americas](#borders-in-the-americas) · [Railways](#railways) · [Ancient Egypt](#ancient-egypt) · [Mesopotamia](#mesopotamia) · [Hittite Empire](#hittite-empire) · [African kingdoms](#african-kingdoms) · [Ancient China](#ancient-china) · [Great Wall of China](#great-wall-of-china) · [Roman Empire](#roman-empire) · [Persia and Alexander](#persia-and-alexander) · [Persian empires](#persian-empires) · [Seleucid Empire](#seleucid-empire) · [Migration period](#migration-period) · [The Caliphates](#the-caliphates) · [Viking Age](#viking-age) · [Medieval Europe](#medieval-europe) · [Renaissance Europe](#renaissance-europe) · [Leonardo da Vinci](#leonardo-da-vinci-and-his-time) · [Denmark](#denmark) · [Netherlands](#netherlands) · [Switzerland](#switzerland) · [German history](#german-history) · [Britain and Scotland](#britain-and-scotland) · [British Civil Wars](#british-civil-wars) · [British expansion overseas](#british-expansion-overseas) · [European colonies](#european-colonies) · [Spanish, Portuguese and Dutch expansion](#spanish-portuguese-and-dutch-expansion) · [Byzantium and the Ottoman Empire](#byzantium-and-the-ottoman-empire) · [Crusades and crusader states](#crusades-and-crusader-states) · [Knights Templar](#knights-templar) · [Normandy and the Norman conquest](#normandy-and-the-norman-conquest) · [Hanseatic League](#hanseatic-league) · [Normans in Sicily](#normans-in-sicily-and-southern-italy) · [Republic of Venice](#republic-of-venice) · [Establishing of Christianity](#establishing-of-christianity) · [Christian monastic orders](#christian-monastic-orders) · [Gothic cathedrals](#gothic-cathedrals) · [Castles and palaces](#castles-and-palaces) · [Russian Empire](#russian-empire) · [Mongols, Timur and the Silk Road](#mongols-timur-and-the-silk-road) · [Modern China](#modern-china) · [Khmer Empire and Thailand](#khmer-empire-and-thailand) · [Japan and the shoguns](#japan-and-the-shoguns) · [Minoan world](#minoan-world) · [Greek world](#greek-world) · [Peloponnesian War](#peloponnesian-war) · [Phoenicians, Greek colonies and Carthage](#phoenicians-greek-colonies-and-carthage) · [Hundred Years' War](#hundred-years-war) · [Wars of the Roses](#wars-of-the-roses) · [Reformation](#reformation) · [Peasants' War](#peasants-war) · [Thirty Years' War](#thirty-years-war) · [Prussia](#prussia) · [Habsburg Empire](#habsburg-empire) · [American War of Independence](#american-war-of-independence) · [American Civil War](#american-civil-war) · [Canada](#canada) · [Native peoples of North America](#native-peoples-of-north-america) · [French history](#french-history) · [Louis XIV](#louis-xiv) · [Great Northern War](#great-northern-war) · [The Maya](#the-maya) · [Aztec Empire](#aztec-empire) · [Inca Empire](#inca-empire) · [Pirates of the Caribbean](#pirates-of-the-caribbean) · [South American wars of independence](#south-american-wars-of-independence) · [Seven Years’ War](#seven-years-war) · [French Revolution](#french-revolution) · [Napoleonic Europe](#napoleonic-europe) · [India](#india) · [History of the United States](#history-of-the-united-states) · [History of Australia](#history-of-australia) · [Korean history](#korean-history) · [Modern Middle East](#modern-middle-east) · [Arctic and Antarctica](#arctic-and-antarctica) · [World Wars](#world-wars) · [Great Depression](#great-depression) · [Cold War](#cold-war) · [Malta](#malta) · [Megalithic sites](#megalithic-sites) · [Naval battles](#naval-battles) · [Ancient shipwrecks](#ancient-shipwrecks)
 
 ## Roads of Europe
 
@@ -53,13 +53,22 @@ In the view of all maps, several maps describe the same land for different years
 
 ## The coast in close views
 
-From 60 pixels per degree the maps of the overseas empires, of the USA and of Australia share one fine coast, the one of the relief. Their areas reach a little out to sea, and [shore.js](../src/shore.js) cuts them there, so colours and borders end at the same shore however many maps are drawn together.
+From 60 pixels per degree the maps of the overseas empires, the USA, Canada, the Native peoples, South American independence, the pirates and Australia share one fine coast, the one of the relief. Their areas reach a little out to sea, and [shore.js](../src/shore.js) cuts them there, so colours and borders end at the same shore however many maps are drawn together.
 
 - Coast: GSHHG at full resolution (LGPL), from `basemap_data_hires` on PyPI, kept to about 170 metres and north of 62° to about 600 metres. `scripts/shore.py` writes it to `public/shore` in tiles of ten degrees.
 - Svalbard, Greenland and Iceland: [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL), through [Overture Maps](https://overturemaps.org/), kept to about 90 metres and in Greenland to about 200 metres. From 30 pixels per degree [islands.js](../src/islands.js) draws this coast on every map in place of a rough outline of the whole island, so all periods end at the same shore. Older coasts, such as the sands in the south of Iceland or the fronts of glaciers, are not reconstructed.
 - It is the coast of today. Land won or lost since then, as in Hong Kong or the United Arab Emirates, is not shown.
 
 To give another map this coast, carry its areas out to sea with `offshore()` in `scripts/shore.py`, write `shore:1` into its files and draw them through `shore()`.
+
+## Borders in the Americas
+
+The maps of the empires take their American lands from the maps of the USA, Canada and the South American wars of independence, so all agree. `scripts/americas.py` hands them over, so build those three first.
+
+- Rough borders: `scripts/catchments.py` divides the land into about 160,000 small catchments, from [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) and the rivers of [Natural Earth](https://www.naturalearthdata.com/) (public domain). Borders that are only known roughly, such as the edge of Spanish rule in the 17th century, follow them. `CELLS` in the build commands is the folder with these catchments.
+- Latin America from 1831 to 1945, in 14 stages: the countries of today from Natural Earth, changed where [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, CC BY 4.0, differs by more than about 30 km.
+
+**Limits.** Borders along catchments look exact but are estimates and can be off by 25 km and more. Many borders of the 19th century were disputed; the map shows one line. The lands that Native peoples lost before 1784, and in eastern Canada, are estimates too. Later cessions keep the outlines of their sources, simplified to about 3 km.
 
 ## Ancient Egypt
 
@@ -398,7 +407,7 @@ Nineteen buttons show 55 routes of voyages and wars, from Roanoke, the Mayflower
 
 Inland borders were often claims rather than rule on the ground, and princely states count as part of British India. Courses at sea are approximate.
 
-To rebuild, run `python3 scripts/empire.py FOLDER`, whose header lists the files it needs. [colonialMap.js](../src/colonialMap.js) draws the map.
+To rebuild, run `python3 scripts/empire.py FOLDER CELLS`, whose header lists the files it needs. [colonialMap.js](../src/colonialMap.js) draws the map.
 
 ## European colonies
 
@@ -414,7 +423,7 @@ Forty-five buttons show 150 routes of expeditions and wars, among them New Swede
 
 Borders inland were often claims rather than rule on the ground, for example in the Sahara, the Congo and Greenland. Lands under Japanese occupation from 1942 to 1945 have no colour in the East Indies but keep it in Indochina. Siberia and Central Asia belong to the map of the [Russian Empire](#russian-empire). The short-lived colonies of Courland and Brandenburg have no area.
 
-To rebuild, run `python3 scripts/colonies.py FOLDER`, whose header lists the files it needs. [colonialMap.js](../src/colonialMap.js) draws the map.
+To rebuild, run `python3 scripts/colonies.py FOLDER CELLS`, whose header lists the files it needs. [colonialMap.js](../src/colonialMap.js) draws the map.
 
 ## Spanish, Portuguese and Dutch expansion
 
@@ -875,7 +884,7 @@ Arrows show 19 journeys, trades and wars: Champlain, Jolliet and Marquette, the 
 
 **Limits.** Pale colours are claims. New France, Rupert’s Land and the North-Western Territory were claims over the lands of First Nations and Inuit, who are named on the map but have no drawn borders. The settled area of New France, the watershed of Hudson Bay and the border of Quebec from 1763 are drawn by hand. Some short-lived lines are left out, such as those of the Stickeen Territories, the disputed west of Ontario before 1889 and the changes of the districts between 1882 and 1897. In the United States and Mexico the map only gives the outline of each time.
 
-Build: `python3 scripts/canada.py SOURCES`, then `scripts/campaigns.py` and `scripts/history.py`.
+Build: `python3 scripts/canada.py SOURCES CELLS`, then `scripts/campaigns.py` and `scripts/history.py`.
 
 ## Native peoples of North America
 
@@ -892,7 +901,7 @@ The colours show the ten culture areas and, in the last visible year, the land t
 
 **Limits.** Homelands overlapped, were shared and moved, so the map gives names without borders and draws cultures and confederacies as soft, approximate shapes. The culture areas are a later classification by scholars. A cession is the view of the state that made the treaty. Many were forced, disputed or never understood as a sale. Royce begins in 1784: the years in the old colonies, Texas, California, Alaska, Quebec and the Atlantic provinces are estimates for whole districts. Before the year 1000 the map shows cultures and places only. Mexico south of the first missions is not covered. Reservations were often larger than their borders of today.
 
-Build: `python3 scripts/natives.py SOURCES`, or with `--texts` after a change in `data/natives.txt`, then `scripts/campaigns.py` and `scripts/history.py`.
+Build: `python3 scripts/natives.py SOURCES CELLS`, or with `--texts` after a change in `data/natives.txt`, then `scripts/campaigns.py` and `scripts/history.py`.
 
 ## French history
 
@@ -1087,7 +1096,7 @@ Arrows and lines show the war with Tripoli, Washington, Baltimore and New Orlean
 
 **Limits.** The map shows claims of states, not who lived on the land. Most of the west belonged to Native nations long after a European power or the United States claimed it. Colonial claims overlapped, and their borders inland are drawn as simple lines. Borders follow the simplified shapes of Natural Earth, so they can be several kilometres off up close. The kind of a landmark comes from its entry in Wikidata, and its years are the usual ones of the kind. The course of trails, voyages and escapes between their stops is approximate.
 
-To rebuild, run `python3 scripts/usa.py FOLDER`, whose header lists the files it needs.
+To rebuild, run `python3 scripts/usa.py FOLDER CELLS`, whose header lists the files it needs.
 
 ## History of Australia
 

@@ -268,7 +268,8 @@ export function kingdomMap(draw,folder,close=folder,most=1){
       // Among many small lands the larger ones get their names first.
       const lands=map.sheets.length?[...current].sort((a,b)=>reachOf(coarse,b[3])-reachOf(coarse,a[3])):current,edge=Math.min(22,w/50)*calm
       for(const [,,,units,en,de,lon,lat] of lands){
-        if(!en||view.cover?.has({points:[lon,lat]})||view.together&&taken.named?.has([en,de][german]))continue
+        // Where another map already says Florida, Florida (Spain) stays away.
+        if(!en||view.cover?.has({points:[lon,lat]})||view.together&&[[en,de][german],[en,de][german].replace(/ \(.*\)$/,'')].some(n=>taken.named?.has(n)))continue
         vector(lon,lat,globe,spot,0);place(spot,0,at)
         const [x,y,z]=at,reach=reachOf(coarse,units),name=[en,de][german].toUpperCase(),wide=ctx.measureText(name).width
         if(z<.1||x<0||x>w||y<0||y>h||wide>Math.max(reach*size*(1.7-.3*calm),size>45&&reach>.25&&(!calm||reach*size>40)?wide:0))continue
