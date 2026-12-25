@@ -131,7 +131,7 @@ export function createStudio(scene,images,painting){
     if(roomThere&&images.front)paint(0,[sw,sh],room,{alpha:roomThere,masked:1,bend:true})
     ctx.drawImage(glass,0,0,w,h)
     // From close by there is only the brush.
-    const shown=(tip?1:0)*(arm?clamp(close*2-1):1)
+    const shown=(tip?1:0)*clamp(close*2-1)
     seen=still?shown:clamp(seen+(shown>seen?.08:-.06),0,Math.max(shown,seen))
     if(tip){
       const [x,y]=applied(onStage,tip.x,tip.y),size=length(corners)*tip.r,swing=still?0:Math.sin(time/55)*Math.min(12,size*1.2)
@@ -143,6 +143,7 @@ export function createStudio(scene,images,painting){
   }
   function brush(ctx,[x,y],thick,room,alpha){
     if(alpha<=.01)return
+    if(scene.chalk)return stick(ctx,x,y,Math.max(thick,room*.014),room*.2,alpha)
     const [ux,uy]=scene.handle||[.55,.835],long=room*.62,hair=thick*3.1,ferrule=hair+thick*3.4,at=d=>[x+ux*d,y+uy*d]
     const piece=(a,b,from,to,colour)=>{
       const [ax,ay]=at(a),[bx,by]=at(b)
@@ -160,6 +161,15 @@ export function createStudio(scene,images,painting){
     ctx.beginPath();ctx.moveTo(x,y)
     ctx.quadraticCurveTo(cx-uy*b,cy+ux*b,bx-uy*s,by+ux*s);ctx.lineTo(bx+uy*s,by-ux*s);ctx.quadraticCurveTo(cx+uy*b,cy-ux*b,x,y)
     ctx.fillStyle='#33241a';ctx.fill()
+    ctx.restore()
+  }
+  // Pastel is drawn with a stick of chalk.
+  function stick(ctx,x,y,thick,long,alpha){
+    ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y);ctx.rotate(-.58)
+    ctx.shadowColor='#0009';ctx.shadowBlur=thick*2;ctx.shadowOffsetX=ctx.shadowOffsetY=thick
+    const shine=ctx.createLinearGradient(-thick,0,thick,0);['#8b5a48','#d9a48c','#b07a64','#6f4638'].forEach((c,i)=>shine.addColorStop(i/3,c))
+    ctx.fillStyle=shine
+    ctx.beginPath();ctx.moveTo(-thick*.5,0);ctx.lineTo(thick*.6,-thick*.3);ctx.lineTo(thick,thick*.8);ctx.lineTo(thick,long);ctx.lineTo(-thick,long);ctx.lineTo(-thick,thick*.6);ctx.closePath();ctx.fill()
     ctx.restore()
   }
   return {draw,leave,end:()=>gl.getExtension('WEBGL_lose_context')?.loseContext()}

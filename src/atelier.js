@@ -83,11 +83,11 @@ function drawMap(ctx,w,h,[lon,lat,scale],step,{towns=[],maps=[]},images,share){
 }
 
 // The middle and scale that show all places of a step, or the given ones on a panel of 350 pixels.
-function placeOf({map,spots},w,h){
+function placeOf({map,spots,near=150,note},w,h){
   if(map!=='fit')return [map[0],map[1],map[2]*clamp(Math.min(w,h*1.3)/350,.75,1.6)]
   const xs=spots.map(s=>s.at[0]),ys=spots.map(s=>mercator(s.at[1])),[a,b,c,d]=[Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)]
-  const [low,high]=[mercator(-49),mercator(75)],scale=Math.max(w/255,h/(high-low),Math.min((w-110)/(b-a),(h-110)/(d-c),150))
-  return [clamp((a+b)/2,w/2/scale-130,130-w/2/scale),latitude(clamp((c+d)/2+8/scale,low+h/2/scale,high-h/2/scale)),scale]
+  const [low,high]=[mercator(-49),mercator(75)],scale=Math.max(w/255,h/(high-low),Math.min(Math.max(w*.5,w-110)/(b-a),Math.max(h*.42,h-(note&&near<150?160:110))/(d-c),near))
+  return [clamp((a+b)/2,w/2/scale-130,130-w/2/scale),latitude(clamp((c+d)/2+(note&&near<150&&h>200?-22:8)/scale,low+h/2/scale,high-h/2/scale)),scale]
 }
 
 /** The artist at work: a studio where the picture grows, and beside it the story with a map. */
@@ -293,7 +293,7 @@ export function createAtelier(data,close){
     images=Object.fromEntries([...quad?['work']:[],...own,...shared].map((n,i)=>[n,all[i]]))
     // Phones hold a smaller picture.
     painting=createPainting(data,images,Math.min(1320,Math.max(820,Math.round(Math.min(innerWidth,innerHeight)*Math.min(2,devicePixelRatio)*.9))))
-    if(quad)studio=createStudio(data.scene,images,painting)
+    if(quad)studio=createStudio({...data.scene,chalk:data.chalk},images,painting)
     plan()
     el.classList.remove('loading')
     window.addEventListener('resize',wake)
