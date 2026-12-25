@@ -23,6 +23,14 @@ struct MapScreen: View {
             // The page moves a text field above the keyboard itself.
             .ignoresSafeArea(.keyboard)
             .background(.white)
+            .overlay {
+                if !session.isReady {
+                    Color.white.ignoresSafeArea()
+                        .overlay { Image("Mark").resizable().scaledToFit().frame(width: 96, height: 96).accessibilityLabel("MapHistory") }
+                        .transition(.opacity)
+                }
+            }
+            .animation(.easeOut(duration: 0.25), value: session.isReady)
             // The pages have one light look.
             .preferredColorScheme(.light)
             .persistentSystemOverlays(session.isImmersive ? .hidden : .automatic)
@@ -81,6 +89,8 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
     var language = MapSession.savedLanguage
     var showsPro = false
     var isImmersive = false
+    /// Whether the first view of the page is open.
+    var isReady = false
     var failure: String?
     weak var browser: WKWebView?
 
@@ -101,7 +111,10 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
     }
 
     // The system ends the page when memory runs short. The address in it leads back to the same view.
-    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { webView.reload() }
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        isReady = false
+        webView.reload()
+    }
 
     // Only the packaged viewer can load in the app or access the save bridge.
     func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
@@ -151,6 +164,8 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
             UserDefaults.standard.set(value, forKey: "atlasLanguage")
         } else if let value = data["fullscreen"] {
             isImmersive = value == "on"
+        } else if data["ready"] != nil {
+            isReady = true
         } else if data["pro"] == "show" {
             showsPro = true
         } else if let name = data["name"], let encoded = data["data"], let bytes = Data(base64Encoded: encoded) {
