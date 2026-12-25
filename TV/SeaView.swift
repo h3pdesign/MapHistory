@@ -15,6 +15,8 @@ final class SeaCanvas: MTKView {
     private enum Blend {case none,over,light,ready,most}
     private var scene:SeaScene?
     private var stock:[SeaScene.Berth:Kit]=[:]
+    /// Steel ships that no battle has shown yet.
+    private var plates:[SeaScene.Berth:SeaPlan.Kit]=[:]
     private var pipelines:[String:MTLRenderPipelineState]=[:]
     private var water,cloth,coast:Mesh?
     private var noise,sheet,shoal,marks,shade,blank:MTLTexture?
@@ -92,11 +94,12 @@ final class SeaCanvas: MTKView {
     private func load() {
         guard let kits:SeaPlan.Kits=CollectionFiles.read("sea/kits") else {return}
         for k in kits.kits {
+            if k.steel==true {plates[SeaScene.Berth(name:k.name,detail:k.detail,steel:true)]=k;continue}
             let file="sea/"+k.name+String(k.detail),rope=buffer(file+".rope")
             var facts:[Float]=[]
             for i in 0..<5 {facts+=k.pivots[3*i..<3*i+3].map(Float.init)+[0]}
-            facts+=k.ports.map(Float.init)+[k.length,k.waist,k.upper].map(Float.init)
-            guard let hull=mesh(file+".hull",file+".index"),let made=buffer(facts) else {continue}
+            facts+=k.ports.map(Float.init)+[k.length,k.waist,k.upper,0].map(Float.init)
+            guard let hull=mesh(file+".hull",file+".index"),let made=buffer(facts+Self.room) else {continue}
             stock[SeaScene.Berth(name:k.name,detail:k.detail)]=Kit(hull:hull,rope:rope,ropes:(rope?.length ?? 0)/20,facts:made)
         }
         water=mesh("sea/water.mesh","sea/water.index")
@@ -111,6 +114,20 @@ final class SeaCanvas: MTKView {
             let p=(0..<3).map { _ in Float.random(in:0..<1) }
             return p+[0]+p+[1]
         })
+    }
+    /// Fills the facts of a kit up to their size in the shader.
+    private static let room=[Float](repeating:0,count:3)
+    /// The model of a ship. Those of steel are many, so each is read when it first sails.
+    private func kit(_ berth:SeaScene.Berth)->Kit? {
+        var whole=berth
+        whole.half=false
+        if let ready=stock[whole] {return ready}
+        guard let k=plates.removeValue(forKey:whole) else {return nil}
+        let file="sea/"+k.name+String(k.detail),rope=buffer(file+".rope")
+        guard let hull=mesh(file+".hull",file+".index"),let facts=buffer([Float](repeating:0,count:25)+[Float(k.length),0,0,Float(k.top ?? 0)]+Self.room) else {return nil}
+        let made=Kit(hull:hull,rope:rope,ropes:(rope?.length ?? 0)/16,facts:facts)
+        stock[whole]=made
+        return made
     }
     private func pipeline(_ name:String,_ blend:Blend = .none,_ colour:MTLPixelFormat = .bgra8Unorm,ink:Bool=true,depth:Bool=true,samples:Int=4)->MTLRenderPipelineState? {
         let key=name+(ink ? "":"-shadow")
@@ -156,6 +173,12 @@ final class SeaCanvas: MTKView {
     }
 
     private static let corners:[Float]=[-1,-1,0,1,-1,0,1,1,0,-1,-1,0,1,1,0,-1,1,0]
+    /// The beam of a searchlight along z, from the lamp to a circle of radius 1.
+    private static let cone:[Float]=(0..<24).flatMap { i in
+        func edge(_ i:Int,_ r:Float,_ z:Float)->[Float] {let turn=Float(i)*Float.pi/12;return [r*cos(turn),r*sin(turn),z]}
+        let a=edge(i,0.06,0),b=edge(i,1,1),c=edge(i+1,0.06,0),d=edge(i+1,1,1)
+        return [a,b,c,c,b,d].flatMap { $0 }
+    }
     private static let box:[Float]=[(0,1),(0,-1),(1,1),(1,-1),(2,1),(2,-1)].flatMap { axis,sign in
         [(-1,-1),(1,-1),(1,1),(-1,-1),(1,1),(-1,1)].flatMap { a,b in
             var p=[Float](repeating:0,count:3)
@@ -190,11 +213,11 @@ final class SeaCanvas: MTKView {
             e.endEncoding()
         }
         let berths=scene.berths.compactMap { berth,rows -> (SeaScene.Berth,Kit,MTLBuffer,Int)? in
-            guard let kit=stock[berth],let each=buffer(rows) else {return nil}
-            return (berth,kit,each,rows.count/24)
+            guard let kit=kit(berth),let each=buffer(rows) else {return nil}
+            return (berth,kit,each,rows.count/berth.numbers)
         }
-        func hulls(_ e:MTLRenderCommandEncoder,shadow:Bool) {
-            for (berth,kit,each,n) in berths where !shadow || berth.detail>0 {
+        func hulls(_ e:MTLRenderCommandEncoder,steel:Bool,shadow:Bool) {
+            for (berth,kit,each,n) in berths where berth.steel==steel && (!shadow || berth.detail>0 && !berth.half) {
                 e.setVertexBuffer(kit.hull.points,offset:0,index:0)
                 e.setVertexBuffer(each,offset:0,index:1)
                 e.setVertexBuffer(kit.facts,offset:0,index:3)
@@ -207,10 +230,12 @@ final class SeaCanvas: MTKView {
         below.depthAttachment.loadAction = .clear
         below.depthAttachment.storeAction = .store
         if let view=scene.shadowView,let e=command.makeRenderCommandEncoder(descriptor:below) {
-            if let p=pipeline("hull",ink:false,samples:1) {
-                e.setRenderPipelineState(p);e.setDepthStencilState(near)
-                set(e,view)
-                hulls(e,shadow:true)
+            e.setDepthStencilState(near)
+            set(e,view)
+            for steel in [false,true] where berths.contains(where:{ $0.0.steel==steel }) {
+                guard let p=pipeline(steel ? "steel":"hull",ink:false,samples:1) else {continue}
+                e.setRenderPipelineState(p)
+                hulls(e,steel:steel,shadow:true)
             }
             e.endEncoding()
         }
@@ -220,13 +245,12 @@ final class SeaCanvas: MTKView {
         e.setDepthStencilState(near)
         set(e,light.projection*light.view)
         for (i,t) in [noise,shade,marks,shoal ?? blank,sheet].enumerated() {e.setFragmentTexture(t,index:i)}
-        if let p=pipeline("hull") {
+        for steel in [false,true] where berths.contains(where:{ $0.0.steel==steel }) {
+            guard let p=pipeline(steel ? "steel":"hull"),let lines=pipeline(steel ? "stay":"rope") else {continue}
             e.setRenderPipelineState(p)
-            hulls(e,shadow:false)
-        }
-        if let p=pipeline("rope") {
-            e.setRenderPipelineState(p)
-            for (_,kit,each,n) in berths {
+            hulls(e,steel:steel,shadow:false)
+            e.setRenderPipelineState(lines)
+            for (berth,kit,each,n) in berths where berth.steel==steel {
                 guard let rope=kit.rope else {continue}
                 e.setVertexBuffer(rope,offset:0,index:0)
                 e.setVertexBuffer(each,offset:0,index:1)
@@ -254,7 +278,13 @@ final class SeaCanvas: MTKView {
             e.setRenderPipelineState(p)
             e.setVertexBytes(Self.corners,length:4*Self.corners.count,index:0)
             e.setVertexBuffer(each,offset:0,index:1)
-            e.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:6,instanceCount:SeaScene.puffs)
+            e.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:6,instanceCount:scene.puffs)
+        }
+        if let each=buffer(scene.beams),let p=pipeline("beam",.light) {
+            e.setRenderPipelineState(p)
+            e.setVertexBytes(Self.cone,length:4*Self.cone.count,index:0)
+            e.setVertexBuffer(each,offset:0,index:1)
+            e.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:Self.cone.count/3,instanceCount:scene.beams.count/8)
         }
         if let dots=buffer(scene.lanterns),let p=pipeline("lantern",.light) {
             e.setRenderPipelineState(p)

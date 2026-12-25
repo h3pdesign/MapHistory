@@ -85,6 +85,9 @@ const {pages,regions:areas}=await load('public/expeditions/manifest.json')
 const index=(await Promise.all(Array.from({length:pages},(_,i)=>load('public/expeditions/index-'+i+'.json')))).flat()
 const english=await load('src/atlas.en.json')
 const life=(await load('public/forster.geojson')).features.filter(f=>f.properties.journey_id==='leben')
+// Pictures of the travellers. Their texts, authors and licences are in the database of the journeys.
+await mkdir(out+'/portraits',{recursive:true})
+for(const file of await readdir('public/expeditions/portraits'))await copy('expeditions/portraits/'+file,'portraits/'+file)
 await save('expeditions',{
   areas:areas.map(a=>a.slice(0,2)),
   rows:index.map(({id,areas,year,kind,count,terms})=>({id,areas,year,kind,count,terms})),
@@ -258,13 +261,14 @@ await save('privacy',policy.map(html=>{
 await save('battles',battles)
 // Where a ship is at every twentieth of a phase: x, y and heading. Ships alongside each other stand a little apart, as on the web map.
 const STEPS=20,APART=2
-function course({units,sea,phases},fleet){
+// A name is translated only where the battle says so: HMS Defence is not Verteidigung.
+function course({units,sea,phases,de={}},fleet){
   const tracks=units.map(()=>[])
   for(let i=0;i<=(phases.length-1)*STEPS;i++)fleet.at(i/STEPS,APART).forEach((at,k)=>{if(at)tracks[k].push(...[at.x,at.y,at.h].map(v=>Math.round(v*10)/10))})
   const known=new Set(sea.views.map(v=>v[0]))
   return i=>{
     const {label,struck,flag,code}=sea.ships[i]
-    return {track:tracks[i],struck,label:pair(label),weight:(flag?3:0)+({'Three-decker':2,'Two-decker':1}[units[i][1]]||0)+(known.has(code)?4:0)}
+    return {track:tracks[i],struck,label:[label,de[label]||label],weight:(flag?3:0)+({'Three-decker':2,'Two-decker':1,Battleship:1.5,Battlecruiser:2,Cruiser:.5}[units[i][1]]||0)+(known.has(code)?4:0)}
   }
 }
 const atSea=[]
@@ -287,10 +291,10 @@ for(const {id} of battles){
     return key?part.replace(part.trim(),()=>say(key)[i]):part
   }).join('').replace(/ (Drag to orbit|Zum Drehen ziehen|Ziehen).*$/,'').trim()))
   const sources=data.sources?plain(data.sources):[
-    say('Selected formations, schematic movements and compressed time. Positions are interpreted from the accounts below'+(plan.survey||plan.source&&!plan.troops?'':' and the printed plan')+'. They are not measured. Symbols do not show troop strength.'),
+    say('Selected formations, schematic movements and compressed time. Positions are interpreted from the accounts below'+(plan.chart||plan.survey||plan.source&&!plan.troops?'':' and the printed plan')+'. They are not measured. Symbols do not show troop strength.'),
     ...data.notes.map(say),
     say('Accounts ·').map(s=>s+' '+data.links.map(l=>l[0]).join(' · ')),
-    ...plan.source?[say('Map ·').map((s,i)=>s+' '+say(plan.source[0])[i]),
+    ...plan.chart?[say('Chart · Drawn for this map. The coast is that of today, from').map((s,i)=>s+' Natural Earth'+say(', public domain.')[i])]:plan.source?[say('Map ·').map((s,i)=>s+' '+say(plan.source[0])[i]),
       say('3D uses modern').map((s,i)=>s+' Copernicus GLO-30 '+say('elevations. Modern buildings, quarries and embankments are included.')[i]),
       say('DEM '+demCredit)]:plan.survey?[say('Map ·').map((s,i)=>s+' '+say('Carte de l’état-major 1:40,000')[i]+say(', surveyed between 1820 and 1866. IGN, Licence Ouverte. It shows the ground, not the troops.')[i]),
       say('3D uses modern').map((s,i)=>s+' Copernicus GLO-30 '+say('elevations. Modern buildings, quarries and embankments are included.')[i]),
@@ -301,13 +305,13 @@ for(const {id} of battles){
   ]
   const names=units.map(u=>u[2])
   await save('battle-'+id,{
-    start:data.start,campaign:!!data.campaign,music:!!data.music,gain:data.gain??1,sea:sea&&{printed:sea.printed,keep:sea.keep,steps:STEPS},height:plan.height,image,grid,sources,
+    start:data.start,campaign:!!data.campaign,music:!!data.music,gain:data.gain??1,sea:sea&&{printed:sea.printed,keep:sea.keep,steps:STEPS,frames:sea.frames,ink:sea.ink},height:plan.height,image,grid,sources,
     armies:data.armies.map((name,i)=>({name:say(name),color:data.colours[i],command:data.commands[i]?say(data.commands[i]):null})),
     phases:phases.map(([time,name,note])=>({time:say(time),name:say(name),note:say(note)})),
     troops:units.map(([army,type,name,path,square,until],i)=>{
       // The record of a ship ends with its fate.
       const [code,leader,strength,losses,scope,fate]=records[name],loss=sea&&scope?scope:losses
-      return {...ship?.(i),fate:fate&&say(fate),army,type,kind:say(type),name:say(name),path,until:until??13,code,leader:say(leader||'—'),strength,
+      return {...ship?.(i),fate:fate&&say(fate),army,type,kind:say(type),name:say(name),path:sea?.ways?[]:path,until:until??13,code,leader:say(leader||'—'),strength,
         square:square?[square[0]??7,square[1]??11]:null,scope:!sea&&scope?say(scope):null,
         loss:sea?(typeof losses==="number"?losses:null):Array.isArray(loss)?loss.reduce((a,b)=>a+b):typeof loss==='number'?loss:null,
         lossText:typeof (sea?losses:loss)==="string"?say(sea?losses:loss):null,losses:Array.isArray(loss)?loss:null,

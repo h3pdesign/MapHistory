@@ -4,6 +4,7 @@ import {t as tr} from './i18n.js'
 import {dragMoves,trackpad} from './trackpad.js'
 import {seaLight,swellAt,common,shade,finish} from './seaLight.js'
 import {shipYard,pointsOf,lookOf} from './shipModel.js'
+import {isSteel,steelYard,steelPoints} from './steelShip.js'
 import {seaSmoke,puff} from './seaSmoke.js'
 import {seaLand,shoalsOf} from './seaLand.js'
 
@@ -122,9 +123,9 @@ function seaMesh(rings,spokes){
 }
 
 // Flags on one sheet. Before 1801 the Union Jack had no red saltire.
-export const flagOf={white:0,french:1,spanish:2,jack:3,george:4,blue:5,danish:6,dutch:7,oldWhite:8,oldJack:9,oldBlueEnsign:10,blueEnsign:11,red:12,italy:13,russian:14,ottoman:15,usa:16,argentina:17}
+export const flagOf={white:0,french:1,spanish:2,jack:3,george:4,blue:5,danish:6,dutch:7,oldWhite:8,oldJack:9,oldBlueEnsign:10,blueEnsign:11,red:12,italy:13,russian:14,ottoman:15,usa:16,argentina:17,germanWar:18}
 function flagSheet(){
-  const canvas=document.createElement('canvas');canvas.width=768;canvas.height=1026
+  const canvas=document.createElement('canvas');canvas.width=768;canvas.height=1197
   const c=canvas.getContext('2d'),W=256,H=170
   const cell=(i,draw)=>{c.save();c.beginPath();c.rect(i%3*W,Math.floor(i/3)*(H+1),W,H);c.clip();c.translate(i%3*W,Math.floor(i/3)*(H+1));draw();c.restore()}
   const fill=(colour,...r)=>{c.fillStyle=colour;c.fillRect(...r)}
@@ -157,6 +158,12 @@ function flagSheet(){
     c.fillStyle=white;for(let k=0;k<15;k++){const x=W*.42*((k%3*2+(Math.floor(k/3)%2)+.75)/6.5),y=H*8/15*((Math.floor(k/3)+.5)/5);c.beginPath();for(let q=0;q<10;q++){const a=q*Math.PI/5-Math.PI/2,r=q%2?3:7;c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}c.fill()}})
   // Buenos Aires
   cell(17,()=>{fill('#6fa3d0',0,0,W,H);fill(white,0,H/3,W,H/3)})
+  // War flag of the German Empire, 1903 to 1919, with a simplified eagle
+  cell(18,()=>{fill(white,0,0,W,H);const x=W*.42,y=H/2,black='#111';fill(black,0,y-9,W,18);fill(black,x-9,0,18,H);fill(white,0,y-5,W,2);fill(white,0,y+3,W,2);fill(white,x-5,0,2,H);fill(white,x+3,0,2,H)
+    for(const [size,colour] of [[33,black],[29,white]]){c.fillStyle=colour;c.beginPath();c.arc(x,y,size,0,7);c.fill()}
+    c.fillStyle=black;c.beginPath();for(const [u,v] of [[0,-22],[5,-15],[4,-9],[9,-14],[21,-15],[18,-7],[20,1],[13,6],[7,5],[12,17],[4,13],[0,23],[-4,13],[-12,17],[-7,5],[-13,6],[-20,1],[-18,-7],[-21,-15],[-9,-14],[-4,-9],[-5,-15]])c.lineTo(x+u,y+v);c.fill()
+    const w=x-9,h=y-9;fill(black,0,0,w,h/3);fill(white,0,h/3,w,h/3);fill(red,0,h*2/3,w,h/3)
+    for(const [grow,colour] of [[3,white],[0,black]]){c.fillStyle=colour;for(const [a,b] of [[0,1],[1,0],[0,-1],[-1,0]]){c.beginPath();for(const [u,v] of [[-4-grow,0],[-10-grow,-24-grow],[10+grow,-24-grow],[4+grow,0]])c.lineTo(w/2+u*b-v*a,h/2+u*a+v*b);c.fill()}}})
   const texture=new T.CanvasTexture(canvas)
   texture.colorSpace=T.SRGBColorSpace
   return texture
@@ -190,7 +197,7 @@ void main(){
   // The number arrives a little off on some devices.
   float which=floor(vCell+.5);
   vec2 cell=vec2(mod(which,3.),floor(which/3.));
-  vec3 c=texture2D(uSheet,vec2((cell.x+mix(.01,.99,vUv2.x))/3.,1.-(cell.y+mix(.01,.985,1.-vUv2.y))/6.)).rgb;
+  vec3 c=texture2D(uSheet,vec2((cell.x+mix(.01,.99,vUv2.x))/3.,1.-(cell.y+mix(.01,.985,1.-vUv2.y))/7.)).rgb;
   float d=dot(normalize(vN),uSun);
   c*=uSunColour*(.16+.3*abs(d))+uHorizon*.45+uZenith*.2;
   gl_FragColor=vec4(inHaze(c,vWorld),1.);
@@ -257,6 +264,20 @@ void main(){vec3 v=vec3(uWind.x*9.,-17.,uWind.y*9.),box=vec3(46.,34.,46.);vec3 p
   return {set(v){strength.value=v;mesh.visible=v>.02},dispose(){g.dispose();mesh.material.dispose()}}
 }
 
+// Beams of searchlights: a cone from the lamp to the ship it has found.
+function searchlights(scene,light){
+  const g=new T.CylinderGeometry(1,.06,1,24,1,true).translate(0,.5,0).rotateX(Math.PI/2),made=[]
+  const material=new T.ShaderMaterial({uniforms:{...light.uniforms,uStrength:{value:1}},transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,
+    vertexShader:'varying float vK;varying vec3 vN,vV;void main(){vK=position.z;vec4 p=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=normalize(-p.xyz);gl_Position=projectionMatrix*p;}',
+    fragmentShader:'uniform float uStrength;varying float vK;varying vec3 vN,vV;void main(){gl_FragColor=vec4(vec3(.8,.88,1.)*pow(abs(dot(vN,vV)),2.)*mix(.5,.13,vK)*uStrength,1.);}'})
+  let n=0
+  return {begin(){n=0},add(from,to,strength){
+    const mesh=made[n]||(made[n]=new T.Mesh(g,material)),far=Math.hypot(...to.map((v,i)=>v-from[i]))
+    if(!mesh.parent){mesh.frustumCulled=false;mesh.renderOrder=6;scene.add(mesh)}
+    n++;mesh.position.set(...from);mesh.lookAt(...to);mesh.scale.set(far*.045,far*.045,far);material.uniforms.uStrength.value=strength
+  },end(){made.forEach((m,i)=>{m.visible=i<n})},dispose(){g.dispose();material.dispose()}}
+}
+
 // Signal lanterns at night.
 function lanterns(scene,light,most){
   const g=new T.BufferGeometry(),at=new T.BufferAttribute(new Float32Array(most*16),4).setUsage(T.DynamicDrawUsage)
@@ -275,7 +296,7 @@ function lanterns(scene,light,most){
  * @param options data of the battle, fleet from fleetOf(), time() in phases, playing(), changed() after a new picture, boom(distance) for sound
  */
 export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
-  const {sea,units,barrages}=data,{ships}=sea,metres=sea.metres,height=data.plan.height
+  const {sea,units,barrages}=data,{ships}=sea,scenes=sea.scenes,metres=scenes?1:sea.metres,height=scenes?1200:data.plan.height
   const phone=matchMedia('(pointer:coarse)').matches||innerWidth<700,still=matchMedia('(prefers-reduced-motion:reduce)').matches
   const renderer=new T.WebGLRenderer({antialias:!phone||devicePixelRatio<2.5,powerPreference:'high-performance'})
   renderer.toneMapping=T.ACESFilmicToneMapping
@@ -290,8 +311,9 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
   water.frustumCulled=dome.frustumCulled=false
   dome.renderOrder=3;water.renderOrder=2
   scene.add(water,dome)
-  const yard=shipYard(scene,light,ships.length),flags=flagLocker(scene,light,ships.length*4),smoke=seaSmoke(scene,light,phone?900:2400),rain=rainfall(scene,light)
-  const parts=ships.map(s=>pointsOf(s.kind))
+  const yard=shipYard(scene,light,ships.length),flags=flagLocker(scene,light,ships.length*4),smoke=seaSmoke(scene,light,(phone?900:2400)*(sea.scenes?2.5:1)),rain=rainfall(scene,light)
+  const metal=ships.map(s=>isSteel(s.kind)),steel=metal.some(Boolean)&&steelYard(scene,light,ships.length,yard.view,yard.shadowView),beams=steel&&searchlights(scene,light)
+  const parts=ships.map((s,i)=>metal[i]?steelPoints(s.kind):pointsOf(s.kind))
   // What the fleets fly, and what happens when: phases, or never.
   const {approach=[0,0],flight=[99,99],gale:storming=99,ensigns=['white','french','spanish'],jack='jack',nations=[0,1,2],flags:own={}}=sea
   const lights=lanterns(scene,light,ships.length)
@@ -305,7 +327,7 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
   controls.maxPolarAngle=1.545
   controls.minPolarAngle=.05
   controls.minDistance=28
-  controls.maxDistance=8500
+  controls.maxDistance=scenes?12000:8500
   controls.enableDamping=!still
   controls.screenSpacePanning=false
   dragMoves(controls,false)
@@ -383,6 +405,59 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
     }
     if(sound)boom?.(far)
   }
+  // Turrets follow the target slowly. Which ship each one fires at, or is about to.
+  const trained=ships.map(()=>({aim:0,k:0}))
+  function train(i,t,dt,jumped){
+    const s=state[i],now=trained[i]
+    if(!s)return now
+    let foe
+    for(const g of guns)if(g.a===i&&t>g.from-.12&&t<g.to+.03&&state[g.b]&&(!foe||t<g.to))foe=state[g.b]
+    if(foe){
+      const a=Math.atan2(foe.x-s.x,s.z-foe.z)-s.h*rad,want=now.k<.02?a:now.aim+Math.atan2(Math.sin(a-now.aim),Math.cos(a-now.aim))
+      now.aim=jumped?a:mix(now.aim,want,1-Math.exp(-dt*1.6))
+    }
+    now.k=jumped?+!!foe:mix(now.k,+!!foe,1-Math.exp(-dt*1.2))
+    return now
+  }
+  const reachOf=(gun,aim)=>Math.abs(Math.atan2(Math.sin(aim-gun.dir),Math.cos(aim-gun.dir)))<gun.reach
+  // A salvo: one gun of every turret that bears, then the shells raise columns of water round the target.
+  function salvo(g,when,t,eye,sound){
+    const a=state[g.a],b=state[g.b]
+    if(!a||!b||clock-when>16)return
+    const p=parts[g.a],q=parts[g.b],dx=b.x-a.x,dz=b.z-a.z,gap=Math.hypot(dx,dz)||1,aim=Math.atan2(dx,-dz)-a.h*rad,far=Math.hypot(a.x-eye.x,a.z-eye.z),near=Math.hypot(b.x-eye.x,b.z-eye.z)
+    const go=[dx/gap,.12,dz/gap],bearing=p.guns.filter(gun=>reachOf(gun,aim)),big=bearing[0]?.size??1
+    bearing.slice(0,phone?3:6).forEach((gun,k)=>{
+      const at=local(a,[gun.x+Math.cos(aim)*gun.out,gun.y+gun.out*.07,gun.z+Math.sin(aim)*gun.out]),late=when+k*.09
+      if(far<7000)smoke.puff(puff.flash,at,go.map(n=>n*14),late,.34,4*big,20*big)
+      for(let n=0;n<(far<1600&&!phone?3:1);n++)smoke.puff(puff.smoke,at.map((v,i)=>v+go[i]*n*7*big),go.map(v=>v*(46-9*n)*big),late+.03,9+Math.random()*7,5*big,(26+Math.random()*16)*big)
+    })
+    if(near<6500&&clock-when<7){
+      const size=Math.max(.45,big),count=big>.7?4:2
+      for(let k=0;k<count;k++){
+        const over=(Math.random()-.45)*(130+q.length*.5),off=(Math.random()-.5)*q.length*.9,x=b.x+dx/gap*over+Math.sin(b.h*rad)*off,z=b.z+dz/gap*over-Math.cos(b.h*rad)*off,late=when+2.2+k*.12+Math.random()*.2
+        for(let j=0;j<(phone?4:9);j++)smoke.puff(puff.splash,[x+(Math.random()-.5)*3,1,z+(Math.random()-.5)*3],[(Math.random()-.5)*2,(9+j*2.6)*Math.sqrt(size),(Math.random()-.5)*2],late,4.2,3.4*size,(9.5-j*.6)*size)
+      }
+      if(Math.random()<.16){const at=local(b,[(Math.random()-.5)*q.length*.6,q.deck+2,(Math.random()-.5)*q.beam*.5]);smoke.puff(puff.flash,at,[0,6,0],when+2.3,.5,4,18*size);for(let j=0;j<3;j++)smoke.puff(puff.dark,at,[go[0]*4,9+j*4,go[2]*4],when+2.35,7+Math.random()*4,4,20*size)}
+    }
+    if(sound)boom?.(far*.6)
+  }
+  // Coal smoke from the funnels
+  function steam(t,from,to,eye){
+    ships.forEach((ship,i)=>{
+      const s=state[i]
+      if(!s||!metal[i])return
+      const d=Math.hypot(s.x-eye.x,s.z-eye.z),going=way(i,t)
+      if(d>4600||going<.2)return
+      const p=parts[i],often=(d<1300?6.5:d<2600?2.6:1)*(phone?.5:1),wide=d<1300?1:d<2600?1.5:2.2,shift=i*.37%1,fast=fleet.speed(i,t)/(sea.pace??24000)*1000,aft=[-Math.sin(s.h*rad)*fast,Math.cos(s.h*rad)*fast]
+      for(let k=Math.floor(from*often+shift)+1;k<=Math.floor(to*often+shift);k++){
+        const f=p.funnels[k%p.funnels.length],small=p.small?.6:1
+        // Smoke of the last seconds starts where the ship was then.
+        const at=local(s,[f[0],f[1]+1,0]),born=Math.min(to,(k-shift+Math.random()*3)/often)
+        at[0]+=aft[0]*(to-born);at[2]+=aft[1]*(to-born)
+        smoke.puff(puff.dark,at,[0,5+Math.random()*2,0],born,8+Math.random()*5,f[2]*.75*wide,(18+Math.random()*9)*small*wide)
+      }
+    })
+  }
   function burn(s,when,strength){
     const p=parts[s.i]
     for(let k=0;k<2;k++){
@@ -402,8 +477,9 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
     const eye=camera.position
     for(const g of guns){
       if(t<g.from||t>=g.to)continue
-      for(let k=Math.floor((from+g.shift)/g.period)+1;k<=Math.floor((to+g.shift)/g.period);k++)broadside(g,k*g.period-g.shift,t,eye,sound)
+      for(let k=Math.floor((from+g.shift)/g.period)+1;k<=Math.floor((to+g.shift)/g.period);k++)(metal[g.a]?salvo:broadside)(g,k*g.period-g.shift,t,eye,sound)
     }
+    if(steel)steam(t,Math.max(from,to-14),to,eye)
     for(let i=0;i<ships.length;i++){
       const {fire}=ships[i],s=state[i]
       if(fire&&s&&t>=fire[0]&&t<=fire[1]+.05)for(let k=Math.floor(from*5)+1;k<=Math.floor(to*5);k++)burn(s,k/5,.6+.6*ease((t-fire[0])/(fire[1]-fire[0])))
@@ -415,13 +491,19 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
     const [,at,distance,bearing,pitch]=shot
     let x,z,y=0
     if(typeof at==='string'){
-      const i=fleet.index[at],s=seen[i]||fleet.at(Math.min(time(),(ships[i].blast||99)-.001))[i]
+      const i=fleet.index[at],s=seen[i]||fleet.at(Math.min(time(),(ships[i].blast||units[i][5])-.001))[i]||{x:600,y:600}
       ;[x,z]=world(s.x,s.y);y=parts[i].height*.3
     }else [x,z]=world(...at)
     return {x,z,y,distance:distance*(w<h?1.3:1),bearing,pitch}
   }
   const between=(a,b,k)=>({x:mix(a.x,b.x,k),y:mix(a.y,b.y,k),z:mix(a.z,b.z,k),distance:Math.exp(mix(Math.log(a.distance),Math.log(b.distance),k)),bearing:turn(a.bearing,b.bearing,k),pitch:mix(a.pitch,b.pitch,k)})
   function shotAt(t){
+    // In scenes the camera glides from one view of a phase to the next and cuts between the phases.
+    if(scenes){
+      const k=Math.min(scenes.length-1,Math.floor(t)),own=sea.shots.filter(s=>Math.floor(s[0])===k),n=own.findIndex(s=>s[0]>t)
+      if(n<1)return pose(own.at(n<0?-1:0))
+      return between(pose(own[n-1]),pose(own[n]),ease((t-own[n-1][0])/(own[n][0]-own[n-1][0])))
+    }
     let i=sea.shots.findIndex(s=>s[0]>t)
     if(i<0)i=sea.shots.length
     const a=pose(sea.shots[Math.max(0,i-1)]),next=sea.shots[i]
@@ -433,11 +515,12 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
     camera.position.set(p.x-Math.sin(a)*Math.cos(e)*p.distance,p.y+Math.sin(e)*p.distance,p.z+Math.cos(a)*Math.cos(e)*p.distance)
   }
   const wide=()=>w<h?54:36
-  let tracked
+  let tracked,cutNow=false,cutAt=-9
   function steer(t,dt){
     if(mode.follow||mode.fly){
       const want=mode.follow?shotAt(t):pose(mode.fly)
-      if(mode.follow&&!still)want.bearing+=5*Math.sin(clock*.07)
+      if(mode.follow&&!still)want.bearing+=(scenes?2:5)*Math.sin(clock*.07)
+      if(scenes&&cutNow&&mode.follow)goal=null
       goal=goal&&placed&&!still?between(goal,want,1-Math.exp(-dt*(playing()?2.6:3.2))):want
       placed=true
       stand(goal)
@@ -469,10 +552,17 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
     const {size,storm,dark}=light.at(t)
     u.uTime.value=clock
     state=ships.map((_,i)=>shipState(i,t,size))
+    cutNow=!!scenes&&Math.floor(t)!==Math.floor(lastT)
+    if(cutNow&&lastT>=0){
+      // A free view stays with the battle when the scene changes.
+      if(!mode.follow&&!mode.fly){const p=pose(sea.shots.find(s=>Math.floor(s[0])===Math.min(scenes.length-1,Math.floor(t))));const off=v.copy(camera.position).sub(controls.target).clone();controls.target.set(p.x,p.y,p.z);camera.position.copy(controls.target).add(off);tracked=null;mode={ship:undefined}}
+      cutAt=clock
+    }
+    if(scenes)canvas.style.opacity=playing()?Math.min(1,.05+(clock-cutAt)/.7,.05+(Math.floor(t)+1-t)/.02):1
     steer(t,dt)
     u.uEye.value.copy(camera.position)
     // A jump in time clears the air and lets the smoke of the last half minute rise at once.
-    const jumped=lastT<0||t<lastT-.001||t>lastT+.25
+    const jumped=lastT<0||cutNow||t<lastT-.001||t>lastT+.25
     if(jumped){smoke.clear();fight(t,clock-45,clock,false)}
     else fight(t,clock-dt,clock,true)
     u.uFlash.value=0
@@ -490,7 +580,7 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
     if(dark)ships.forEach(({fire,blast=99},i)=>{
       const s=state[i]
       if(fire&&s&&t>fire[0]&&t<Math.min(blast,fire[1]+.05)&&u.uFlash.value<.05){
-        u.uFlash.value=dark*.9*ease((t-fire[0])/(fire[1]-fire[0])*1.6)*(.85+.15*Math.sin(clock*9)*Math.sin(clock*5.3))
+        u.uFlash.value=dark*(scenes?.45:.9)*ease((t-fire[0])/(fire[1]-fire[0])*1.6)*(.85+.15*Math.sin(clock*9)*Math.sin(clock*5.3))
         u.uFlashAt.value.set(s.x,s.z,85)
       }
     })
@@ -501,7 +591,7 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
     both.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
     frustum.setFromProjectionMatrix(both)
     yard.view.value.copy(both)
-    yard.begin();flags.begin();lights.begin();marks.begin(target.x,target.z,clamp(far*2.6,420,5200))
+    yard.begin();steel&&steel.begin();flags.begin();lights.begin();marks.begin(target.x,target.z,clamp(far*2.6,420,5200))
     const order=state.filter(Boolean).map(s=>({s,d:Math.hypot(s.x-camera.position.x,s.y+15-camera.position.y,s.z-camera.position.z)})).sort((a,b)=>a.d-b.d)
     let fine=phone?3:7
     for(const {s,d} of order){
@@ -510,10 +600,21 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
       const going=way(s.i,t),pace=playing()?1:.75,slow=1-.65*ease((t-battleFrom[s.i]+.1)/.4)*ease((storming-.6-t)/.4)
       marks.add(s.x,s.z,s.h,p.length,p.beam,mix(.6*pace*slow*going,.3,ease((t-storming-.2)/.4)),clamp(size*.5)+(s.afloat?2:0))
       }
-      sphere.center.set(s.x,s.y+p.height*.4,s.z);sphere.radius=p.height*1.1
-      const visible=frustum.intersectsSphere(sphere),near=Math.hypot(s.x-target.x,s.z-target.z)<230
+      sphere.center.set(s.x,s.y+p.height*.4,s.z);sphere.radius=metal[s.i]?p.length*.6:p.height*1.1
+      const visible=frustum.intersectsSphere(sphere),near=Math.hypot(s.x-target.x,s.z-target.z)<(metal[s.i]?330:230)
       if(!visible&&!near)continue
       const detail=d<520&&visible&&fine-->0?2:d<(phone?900:1500)?1:0
+      if(metal[s.i]){
+        const {aim,k}=train(s.i,t,dt,jumped)
+        steel.add(ship.kind,d<750&&visible&&(detail===2||fine-->0)?2:d<(phone?1500:2600)?1:0,{x:s.x,y:s.y,z:s.z,q:s.q,aim,trained:k,damage:Math.min(1,harm(s.i,t)*1.6)})
+        if(d<4200){
+          const colours=flagOf[ensigns[ship.army]],seed=s.i*1.7,size=p.small?2.4:4.6
+          flags.add(local(s,p.ensign),size,colours,seed)
+          if(d<1500&&!p.small&&!p.german)flags.add(local(s,p.jack[0]),size*.6,flagOf[jack],seed+1)
+          if(ship.flag)flags.add(local(s,[p.masts[ship.flag==='Admiral'?1:0][0],p.masts[ship.flag==='Admiral'?1:0][1]+.6]),size*.7,p.german?colours:flagOf.george,seed+3)
+        }
+        continue
+      }
       const began=battleFrom[s.i],fought=ease((t-began+.25)/.4),gale=ease((t-storming)/.6),going=way(s.i,t),british=ship.army===0,running=t>flight[0]&&!british&&!ship.struck&&t<flight[1]
       const damage=harm(s.i,t)
       const course=british?(1-fought)*(1-gale):running?.8:.06,top=mix(1,.42,gale)*(ship.struck&&t>ship.struck+.3?.75:1),gallant=(british?1-fought*.9:.8*(1-fought))*(1-gale)
@@ -536,7 +637,24 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
         }
       }
     }
-    yard.end();flags.end();lights.end()
+    // Ships that blew up break in two and go down. Some stand on the bottom with bow and stern out of the water.
+    if(steel)ships.forEach((ship,i)=>{
+      if(!metal[i]||!ship.blast||t<ship.blast||t>(ship.stands?Math.floor(ship.blast)+1:ship.blast+.32))return
+      const {x,y,h}=fleet.at(ship.blast-.002)[i],[wx,wz]=world(x,y),p=parts[i],k=ease((t-ship.blast)/(ship.stands?.2:.3)),s=Math.sin(h*rad),c=Math.cos(h*rad)
+      for(const half of [1,-1]){
+        const up=half*k*(ship.stands?66:48)*rad,arm=p.length*.25*half
+        yaw.setFromAxisAngle(v.set(0,1,0),(90-h)*rad);tilt.setFromEuler(euler.set(k*.3*half,0,up,'YZX'))
+        const q=yaw.clone().multiply(tilt),deep=ship.stands?p.length*.02*k:-p.length*.62*k*k,side=arm*(1-.25*k)
+        v.set(arm,0,0).applyQuaternion(q)
+        steel.add(ship.kind,1,{x:wx+s*side-v.x,y:deep-v.y,z:wz-c*side-v.z,q,half,damage:1})
+      }
+    })
+    if(beams){
+      beams.begin()
+      if(dark)for(const [from,to,a,b] of sea.beams||[]){const p=state[fleet.index[a]],q=state[fleet.index[b]];if(p&&q&&t>=from&&t<to){beams.add(local(p,[parts[p.i].funnels[0][0],parts[p.i].deck+9,0]),[q.x,6,q.z],dark);if(u.uFlash.value<.05){u.uFlash.value=.5*dark;u.uFlashAt.value.set(q.x,q.z,60)}}}
+      beams.end()
+    }
+    yard.end();steel&&steel.end();flags.end();lights.end()
     renderer.autoClear=true
     marks.end(renderer)
     // One shadow map around the ship or place in view
@@ -553,7 +671,7 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
       yard.shadowView.value.copy(both)
       u.uShadowFrom.value.multiplyMatrices(toMap,both)
       castScene.clear()
-      for(const mesh of yard.casters())castScene.add(mesh)
+      for(const mesh of steel?[...yard.casters(),...steel.casters()]:yard.casters())castScene.add(mesh)
       renderer.setRenderTarget(cast);renderer.clear();renderer.render(castScene,castCamera);renderer.setRenderTarget(null)
     }
     rain.set(ease((t-storming-.15)/.4))
@@ -607,7 +725,7 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
     goal=placed||goal?{x:controls.target.x,y:controls.target.y,z:controls.target.z,distance:camera.position.distanceTo(controls.target),
       bearing:Math.atan2(controls.target.x-camera.position.x,camera.position.z-controls.target.z)/rad,pitch:Math.asin(clamp((camera.position.y-controls.target.y)/camera.position.distanceTo(controls.target),-1,1))/rad}:null
     if(at==='follow')mode={follow:true}
-    else if(typeof at==='string'){const i=fleet.index[at];mode={ship:i,fly:[0,at,parts[i].length*3.3,away(i),7]}}
+    else if(typeof at==='string'){const i=fleet.index[at];mode={ship:i,fly:[0,at,parts[i].length*(metal[i]?1.7:3.3),away(i),metal[i]?9:7]}}
     else mode={fly:[0,at,distance,bearing,pitch]}
     if(still)goal=null
     request()
@@ -639,7 +757,7 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
     info:()=>({...renderer.info.render,ratio}),
     dispose(){
       observer.disconnect();cancelAnimationFrame(frame);w=0
-      controls.dispose();yard.dispose();flags.dispose();smoke.dispose();marks.dispose();lights.dispose();coast.dispose();shoals.uShoal.value.dispose();rain.dispose();light.dispose();cast.dispose()
+      controls.dispose();yard.dispose();if(steel){steel.dispose();beams.dispose()}flags.dispose();smoke.dispose();marks.dispose();lights.dispose();coast.dispose();shoals.uShoal.value.dispose();rain.dispose();light.dispose();cast.dispose()
       for(const m of [water,dome]){m.geometry.dispose();m.material.dispose()}
       renderer.dispose();renderer.forceContextLoss()
     }

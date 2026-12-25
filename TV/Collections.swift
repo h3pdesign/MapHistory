@@ -146,6 +146,7 @@ struct CollectionHome: View {
         "Napoleonic battles · A. K. Johnston, Atlas to Alison’s History of Europe, Edinburgh 1852. Scans © Cartography Associates, David Rumsey Map Collection. Waterloo · J. W. Haweis, 1908.",
         "Railways · © OpenHistoricalMap contributors, CC0, partly ODbL 1.0 with © OpenStreetMap contributors, some CC BY. Stations: Wikidata, CC0. The packed railways are available under the ODbL 1.0.",
         "Gravelotte, Sedan · Carte de l’état-major 1:40,000, 1820–1866. IGN, Licence Ouverte.",
+        "Battles of the American Civil War · survey maps by army engineers, 1861–1892. Library of Congress, Geography and Map Division, public domain.",
         "Aarhus Vandværk · O. Jørgensen, 1922 · AarhusWiki. Århus Bygrunde · A. Hecht, 1858 · Klimadatastyrelsen. Cropped and georeferenced · creativecommons.org/licenses/by/4.0/",
         "Århus 1873 · scan by Sten Porse · Wikimedia Commons. Cropped and georeferenced · creativecommons.org/licenses/by-sa/3.0/",
         "Aarhus nye Turistforening, 1915 · AarhusWiki. P. H. Resen, 1670 · Atlas Danicus. Frems Amtskort · Generalstabens Topografiske Afdeling. US Army Map Service · 1958, 1962.",
@@ -153,6 +154,7 @@ struct CollectionHome: View {
         "Study regions · Hotham, The Megalith Highway 2026 (© OpenStreetMap contributors, ODbL). p3k14c, Bird et al. 2022. XRONOS, Roe et al. 2025. © Historic England 2026, contains Ordnance Survey data © Crown copyright and database right 2026. Bilotti 2024, Riksantikvarieämbetet.",
         "Fund og Fortidsminder · SLKS · CC0. Coordinates are approximate. Site records do not grant access.",
         "Ice of both poles · HadISST © British Crown Copyright, Met Office, Open Government Licence. TermPicks, CC BY 4.0. Greene et al. 2022, MIT. © OpenStreetMap contributors, ODbL.",
+        "Portraits of the travellers · Wikimedia Commons, with author and licence beside each picture.",
         "Rulers and family trees · Wikidata, CC0. Portraits: Wikimedia Commons, with author and licence beside each picture. Cover: portraits in the public domain.",
         "Music · The British Grenadiers: US Army Strings. US Marine Band and discs of 1910 to 1923 from the National Jukebox, Library of Congress. Old notes from the music21 corpus, sounds from MuseScore General, MIT licence. New pieces: MapHistory. Their melodies are invented and are no evidence of how a period sounded."
     ]

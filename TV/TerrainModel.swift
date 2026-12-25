@@ -190,6 +190,13 @@ final class SheetCamera {
         if UIAccessibility.isReduceMotionEnabled {view=to;flight=nil;return}
         flight=(view,to,0,duration)
     }
+    /// Keeps to a part of the sheet that moves, once a flight has ended.
+    func track(_ center:CGPoint,zoom:Double) {
+        guard flight==nil else {return}
+        var next=view
+        next.center=center;next.zoom=min(Self.zooms.upperBound,max(Self.zooms.lowerBound,zoom))
+        if next != view {view=next}
+    }
     func reset() {fly { $0.center=home.center;$0.zoom=1;$0.yaw=$0.pitch==0 ? 0:Self.turn }}
     func set(raised:Bool) {
         home.pitch=raised ? 0.62:0

@@ -3,8 +3,10 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync,statSync} from 'node:fs'
 import {fleetOf} from './fleet.js'
+import {sceneFleet} from './seaScenes.js'
+import {isSteel} from './steelShip.js'
 import {modelOf,lookOf} from './shipModel.js'
-import {battleOf,battles} from './battles/index.js'
+import {battleOf,battles,loadBattle} from './battles/index.js'
 
 for(const entry of battles){
   test(entry.id+' has consistent battle data',async()=>{
@@ -39,12 +41,12 @@ for(const entry of battles){
 
 for(const {id} of battles.filter(b=>b.sea))test(id+' moves its ships without collisions or jumps',async()=>{
   const {default:b}=await import(`./battles/${id}.js`)
-  const {ships,grapples,shots,views,metres}=b.sea,fleet=fleetOf(b),last=b.phases.length-1
+  const {ships,grapples,shots,views,metres,scenes}=b.sea,fleet=fleetOf(b),last=b.phases.length-1
   assert.equal(new Set(ships.map(s=>s.code)).size,b.units.length)
   for(const [,,a,c] of grapples)assert.ok(a in fleet.index&&c in fleet.index,a+' '+c)
   for(const at of [...shots.map(s=>s[1]),...views.map(v=>v[1]||v[0])])assert.ok(Array.isArray(at)||at in fleet.index,at)
   for(const s of ships){
-    assert.ok(modelOf[s.kind]&&s.look in lookOf,s.name)
+    assert.ok(isSteel(s.kind)||modelOf[s.kind]&&s.look in lookOf,s.name)
     for(const at of [...Object.values(s.masts),s.struck??0])assert.ok(at>=0&&at<=last,s.name)
   }
   let before
@@ -53,6 +55,8 @@ for(const {id} of battles.filter(b=>b.sea))test(id+' moves its ships without col
     now.forEach((p,i)=>{
       if(!p)return
       assert.ok(p.x>=0&&p.x<=1200&&p.y>=0&&p.y<=b.plan.height&&Number.isFinite(p.h),ships[i].name+' leaves the plan at '+t)
+      // Over a wide sea hours pass in a phase. There the scenes below show the ships at close range.
+      if(scenes)return
       if(before?.[i]&&t<=(b.sea.gale??last+.18)-.18)assert.ok(Math.hypot(p.x-before[i].x,p.y-before[i].y)*metres<190,ships[i].name+' jumps at '+t)
       for(let j=0;j<i;j++)if(now[j])assert.ok(Math.hypot(p.x-now[j].x,p.y-now[j].y)*metres>13,ships[i].name+' on '+ships[j].name+' at '+t.toFixed(2))
     })
@@ -60,7 +64,7 @@ for(const {id} of battles.filter(b=>b.sea))test(id+' moves its ships without col
   }
 })
 
-for(const {id} of battles.filter(b=>b.sea))test(id+' sails smoothly at 60 pictures a second',async()=>{
+for(const {id} of battles.filter(b=>b.sea&&b.id!=='jutland'))test(id+' sails smoothly at 60 pictures a second',async()=>{
   const {default:b}=await import(`./battles/${id}.js`),fleet=fleetOf(b),last=b.phases.length-1,frame=1/1440
   let a,c
   for(let t=0;t<last-.05;t+=frame){
@@ -73,6 +77,37 @@ for(const {id} of battles.filter(b=>b.sea))test(id+' sails smoothly at 60 pictur
     })
     a=c;c=now
   }
+})
+
+test('the scenes of Jutland run smoothly and keep the ships apart',async()=>{
+  const {default:b}=await import('./battles/jutland.js'),{ships,scenes,pace,shots}=b.sea,fleet=sceneFleet(b),frame=60/pace,meant=['SPI-NAS']
+  assert.equal(scenes.length,b.phases.length)
+  for(const [t,code] of shots){const i=fleet.index[code];assert.ok(t<=(b.units[i][5]??99)||b.units[i][5]===ships[i].blast,code+' is gone at '+t)}
+  scenes.slice(0,-1).forEach(([,,span],k)=>{
+    let a,c
+    for(let t=k;t<k+.99;t+=frame){
+      const now=fleet.at(t)
+      now.forEach((p,i)=>{
+        if(!p)return
+        const name=ships[i].name+' at '+t.toFixed(3)
+        for(let j=0;j<i;j++)if(now[j]&&!meant.includes(ships[i].code+'-'+ships[j].code)&&!meant.includes(ships[j].code+'-'+ships[i].code))assert.ok(Math.hypot(p.x-now[j].x,p.y-now[j].y)>60,name+' on '+ships[j].name)
+        if(!a?.[i]||!c?.[i])return
+        const turn=(q,r)=>((r.h-q.h)%360+540)%360-180,knots=Math.hypot(p.x-c[i].x,p.y-c[i].y)/(frame*span*60)*1.944
+        assert.ok(knots<48,name+' makes '+knots)
+        assert.ok(Math.hypot(p.x-2*c[i].x+a[i].x,p.y-2*c[i].y+a[i].y)<.5,name+' changes speed at once')
+        assert.ok(Math.abs(turn(c[i],p))<2&&Math.abs(turn(c[i],p)-turn(a[i],c[i]))<.35,name+' turns at once')
+      })
+      a=c;c=now
+    }
+  })
+})
+
+test('Jutland has the ships and losses of the official record',async()=>{
+  const {default:b}=await import('./battles/jutland.js'),of=(army,type)=>b.units.filter(u=>u[0]===army&&u[1]===type).length
+  assert.deepEqual([0,1].map(a=>[of(a,'Battleship'),of(a,'Battlecruiser')]),[[28,9],[22,5]])
+  const sum=k=>b.units.filter(u=>!u[0]).reduce((n,u)=>n+(b.records[u[2]][4]?.[k]||0),0)
+  // Defender, Porpoise, Nessus and Moorsom are not shown.
+  assert.deepEqual([sum(0),sum(1)],[6097-1-2-7,510-2-2-7-1])
 })
 
 test('Trafalgar adds up to the official returns',async()=>{
@@ -114,4 +149,14 @@ test('every battle is tied to its event in History of the World',()=>{
   const rows=pages.flatMap((_,i)=>JSON.parse(readFileSync(new URL(`index-${i}.json`,folder))))
   const linked=new Set(rows.map(battleOf).filter(Boolean).map(b=>b.id))
   assert.deepEqual([...linked].sort(),battles.map(b=>b.id).sort())
+})
+
+test('ships keep their names in German unless the battle translates them',async()=>{
+  for(const {id} of battles.filter(b=>b.sea)){
+    const {de,sea}=await loadBattle(id)
+    for(const {name,label} of sea.ships)for(const text of [name,label])assert.ok(Object.hasOwn(de,text),`${id}: ${text}`)
+  }
+  const {de}=await loadBattle('jutland')
+  assert.equal(de.Defence,'Defence')
+  assert.equal(de['HMS Defence'],'HMS Defence')
 })

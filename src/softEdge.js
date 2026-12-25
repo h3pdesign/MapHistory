@@ -139,34 +139,51 @@ function softened(screen,view,folder){
 }
 
 // The same for a plan in a frame of west, south, east and north. sides tells for the south, east, north and west
-// whether the plan is cut off there, so that its outer part fades out.
-export function softFrame(screen,view,[west,south,east,north],sides,part=.1){
+// whether the plan is cut off there, so that its outer part fades out. It does so along a round and uneven
+// line, not along the frame, so that no square shows on the map.
+const ROUND=72,RINGS=14
+// How far the lines run in and out, the same for each plan at all times.
+const uneven=(angle,seed)=>.45*Math.sin(3*angle+seed)+.33*Math.sin(5*angle+seed*2.3)+.22*Math.sin(9*angle+seed*4.1)
+export function softFrame(screen,view,[west,south,east,north],sides,part=.24){
   const plain={ctx:screen,finish(){}},{place}=begin(screen,view),{w,h}=view
-  const corners=[[west,south],[east,south],[east,north],[west,north]].map(points=>{place(vectors({points},view.globe),0,at);return [at[0],at[1]]})
-  const [sw,se,,nw]=corners,far=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),wide=Math.min(far(sw,se),far(sw,nw))*part
-  const near=corners.map((a,i)=>{
-    // Going round from the south-west, the inside lies to the left of each side.
-    const b=corners[(i+1)%4],long=far(a,b),x=(b[0]-a[0])/long,y=(b[1]-a[1])/long
-    return {a,x,y,long,in:[y,-x]}
-  }).filter(({a,in:[x,y]},i)=>sides[i]&&Math.min(...[[0,0],[w,0],[w,h],[0,h]].map(c=>(c[0]-a[0])*x+(c[1]-a[1])*y))<wide)
-  if(!near.length)return plain
+  if(!sides.some(Boolean))return plain
+  const spot=(lon,lat)=>{place(vectors({points:[lon,lat]},view.globe),0,at);return [at[0],at[1]]}
+  const lon=(west+east)/2,lat=(south+north)/2,[cx,cy]=spot(lon,lat),[ex,ey]=spot(east,lat),[nx,ny]=spot(lon,north)
+  // Half the frame to the east and to the north, on the screen. A side that is not cut off lies far away.
+  const right=[ex-cx,ey-cy],up=[nx-cx,ny-cy],[s,e,n,o]=sides.map(cut=>cut?1:9),seed=(lon*97+lat*61)%6.283
+  // The outline at a step: 0 on the frame, 1 where nothing is faded any more.
+  const outline=step=>Array.from({length:ROUND},(_,i)=>{
+    const angle=i/ROUND*2*Math.PI,cos=Math.cos(angle),sin=Math.sin(angle),turn=v=>Math.sign(v)*Math.abs(v)**.42
+    const by=1-part*(step*(1+.35*uneven(angle,seed))+.12*(1+uneven(angle,seed+2)))
+    const x=turn(cos)*(cos>0?e:o)*(cos>0&&e>1||cos<0&&o>1?1:by),y=turn(sin)*(sin>0?n:s)*(sin>0&&n>1||sin<0&&s>1?1:by)
+    return [cx+right[0]*x+up[0]*y,cy+right[1]*x+up[1]*y]
+  })
+  const inner=outline(1),within=([x,y])=>inner.every(([ax,ay],i)=>{const [bx,by]=inner[(i+1)%ROUND];return (bx-ax)*(y-ay)-(by-ay)*(x-ax)<=0})
+  if([[0,0],[w,0],[w,h],[0,h]].every(within))return plain
   layer??=document.createElement('canvas').getContext('2d')
   const {canvas}=layer,{width,height}=screen.canvas
   clean(layer,width,height)
   layer.setTransform(screen.getTransform())
   return {ctx:layer,finish(){
+    const across=Math.ceil(w/COARSE),down=Math.ceil(h/COARSE)
+    mask??=document.createElement('canvas').getContext('2d')
+    clean(mask,across,down)
+    mask.scale(1/COARSE,1/COARSE)
+    let left=1
+    const rings=view.moving?RINGS/2:RINGS
+    for(let i=0;i<=rings;i++){
+      // From the innermost line outwards, all beyond it grows fainter.
+      const rest=smooth(1-i/rings)
+      mask.globalAlpha=1-rest/left
+      left=rest
+      mask.beginPath();mask.rect(-9,-9,w+18,h+18)
+      outline(1-i/rings).forEach(([x,y],k)=>k?mask.lineTo(x,y):mask.moveTo(x,y))
+      mask.closePath();mask.fill('evenodd')
+    }
     layer.save()
     layer.globalAlpha=1
     layer.globalCompositeOperation='destination-out'
-    for(const {a,x,y,long,in:[u,v]} of near){
-      const fade=layer.createLinearGradient(a[0],a[1],a[0]+u*wide,a[1]+v*wide)
-      for(let i=0;i<=8;i++)fade.addColorStop(i/8,`rgba(0,0,0,${1-smooth(i/8)})`)
-      layer.fillStyle=fade
-      layer.beginPath()
-      const more=long+w+h
-      for(const [t,d] of [[-more,-more],[long+more,-more],[long+more,wide],[-more,wide]])layer.lineTo(a[0]+x*t+u*d,a[1]+y*t+v*d)
-      layer.fill()
-    }
+    layer.drawImage(mask.canvas,0,0,across,down,0,0,across*COARSE,down*COARSE)
     layer.restore()
     screen.save()
     screen.setTransform(1,0,0,1,0,0)

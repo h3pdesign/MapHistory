@@ -74,6 +74,18 @@ struct Expedition: Identifiable, Sendable {
     let year: Int
     let areas: [Int]
     let count: Int
+    let about: About?
+    /// Who travelled and why it matters: a summary, the main points and a picture with its author and licence.
+    struct About: Sendable {
+        let summary,caption:[String]
+        let points:[[String]]
+        let picture,author,licence:String
+        func credit(_ tr:Lang)->String {
+            let name=licence=="Public domain" ? tr("Public domain","Gemeinfrei"):licence=="No restrictions" ? tr("No restrictions","Ohne Einschränkung"):licence
+            let what=tr("Picture: ","Bild: ")+tr(caption).replacing(/\.$/,with:"")
+            return what+". "+[author,name,"Wikimedia Commons"].filter { !$0.isEmpty }.joined(separator:" · ")
+        }
+    }
     /// The numbers in its dates, such as 1768 and 1771.
     var years: [Int] {dates.matches(of:/\d+/).compactMap { Int($0.output) }}
 }
@@ -147,11 +159,15 @@ enum Archive {
 
     static func expeditions() throws->[Expedition] {
         let rows=Dictionary(uniqueKeysWithValues:(extras?.rows ?? []).map { ($0.id,$0) })
-        var items:[Expedition]=[]
+        var items:[Expedition]=[],about:[String:Expedition.About]=[:]
+        try query("expeditions","SELECT expedition_id,summary_en,summary_de,points_en,points_de,picture,picture_en,picture_de,author,licence FROM explorers") { s in
+            let points=[text(s,3),text(s,4)].map { $0.split(separator:"\n").map(String.init) }
+            about[text(s,0)]=Expedition.About(summary:[text(s,1),text(s,2)],caption:[text(s,6),text(s,7)],points:points,picture:text(s,5),author:text(s,8),licence:text(s,9))
+        }
         try query("expeditions","SELECT id,dates,people,source,title_en,title_de,start_year,mode FROM expeditions ORDER BY start_year,rowid") { s in
             let id=text(s,0),row=rows[id]
             items.append(Expedition(id:id,dates:text(s,1),people:text(s,2),source:text(s,3),kind:row?.kind ?? text(s,7),terms:row?.terms ?? "",
-                title:[text(s,4),text(s,5)],year:Int(sqlite3_column_int(s,6)),areas:row?.areas ?? [],count:row?.count ?? 0))
+                title:[text(s,4),text(s,5)],year:Int(sqlite3_column_int(s,6)),areas:row?.areas ?? [],count:row?.count ?? 0,about:about[id]))
         }
         return items
     }

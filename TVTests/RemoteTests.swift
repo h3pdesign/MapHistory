@@ -185,6 +185,8 @@ final class RemoteTests: XCTestCase {
         remote.press(.select)
         XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout:15))
         snapshot("Expedition")
+        // The panel tells who travelled, and names author and licence of the picture.
+        XCTAssertTrue(app.descendants(matching:.any).matching(NSPredicate(format:"label CONTAINS 'Picture: ' AND label CONTAINS 'Wikimedia Commons'")).firstMatch.waitForExistence(timeout:10))
         remote.press(.menu)
         XCTAssertTrue(app.buttons["Shown"].waitForExistence(timeout:10))
     }
@@ -216,6 +218,8 @@ final class RemoteTests: XCTestCase {
     func testLandBattles() {
         open(["lutzen","nordlingen","marengo","austerlitz","jena","eylau","wagram","salamanca","borodino","leipzig","waterloo",
                    "gravelotte","sedan"])
+        open(["bullrun","shiloh","antietam","fredericksburg","chancellorsville","vicksburg","gettysburg","chickamauga",
+                   "chattanooga","wilderness","petersburg"])
     }
     func testSeaBattles() {
         open(["june","genoa","cornwallis","groix","hyeres","audierne","stvincent","camperdown","nile",
@@ -613,6 +617,27 @@ final class RemoteTests: XCTestCase {
         remote.press(.select)
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'Capt Harvey'")).firstMatch.waitForExistence(timeout:10))
         snapshot("Trafalgar")
+    }
+
+    /// Skagerrak: every phase is a scene of its own in 3D, and the map keeps to the fleets until it is moved.
+    func testSkagerrak() {
+        let app=launch("battles/jutland",["-phase","2.9","-play","YES"])
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'Queen Mary'")).firstMatch.waitForExistence(timeout:25))
+        sleep(3)
+        remote.press(.playPause)
+        snapshot("Skagerrak in 3D")
+        focus(app.buttons["Ships"],.right,in:app)
+        remote.press(.select)
+        focus(app.buttons.matching(NSPredicate(format:"label CONTAINS 'HMS Ajax'")).firstMatch,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'Capt Baird'")).firstMatch.waitForExistence(timeout:10))
+        app.terminate()
+        let map=launch("battles/jutland",["-phase","8.4","-deep","NO","-full","YES"])
+        sleep(4)
+        snapshot("Skagerrak on the map")
+        for press in [XCUIRemote.Button.left,.up] {remote.press(press);usleep(500_000)}
+        remote.press(.menu)
+        XCTAssertTrue(map.buttons["Phases"].waitForExistence(timeout:10))
     }
 
     /// The sea in 3D: full screen with the remote, then the flat map and back.
