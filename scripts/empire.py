@@ -118,15 +118,15 @@ B|Tuvalu|1892|1977
 states=[]
 for row in LANDS.strip().splitlines():
     power,names,first,last=row.split('|')
-    states.append((power,int(first),int(last),lands(names)))
+    states.append((power,int(first),int(last),lands(names),True))
 def part(name,area):return units[name].intersection(area)
 sarawak,peninsula=part('Malaysia',box(109,.5,120,8)),part('Malaysia',box(99,1,104.7,7))
 aden=polity('(British Empire)',1957).intersection(box(42.5,12,53.3,19.5))
 labrador=polity('(British Empire)',1938).intersection(box(-68,46,-52,61))
 islands=polity('(British Empire)',1840).intersection(box(19.3,36,21,39.95))
 java=part('Indonesia',box(105,-8.9,114.7,-5.7))
-states+=[('M',1888,1962,sarawak),('M',1909,1956,peninsula),('M',1873,1966,aden),('D',1907,1933,labrador),('B',1934,1948,labrador),
-    ('M',1815,1863,islands),('B',1811,1815,java),('B',1967,1967,aden.intersection(box(44.7,12.5,45.3,13)))]
+states+=[('M',1888,1962,sarawak,True),('M',1909,1956,peninsula,True),('M',1873,1966,aden),('D',1907,1933,labrador),('B',1934,1948,labrador),
+    ('M',1815,1863,islands),('B',1811,1815,java,True),('B',1967,1967,aden.intersection(box(44.7,12.5,45.3,13)))]
 
 # Area, countries that it is cut to (empty for all), last year, and the years taken from the source.
 # Each holds until the next one.

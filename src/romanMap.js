@@ -5,9 +5,9 @@ import {covers,latin} from './hadriansWall.js'
 import {begin,free as clear,read,shape,strength,vector,vectors,town,veil} from './vectorMap.js'
 
 // The Roman Empire around 200 CE as lines and labels, so it stays sharp at every zoom. When the visible
-// years end between 91 BCE and 284 CE, the map shows the territory of that time instead.
+// years end between 91 BCE and 395 CE, the map shows the territory of that time instead.
 // For earlier years it shows the map of the Phoenicians, Greeks and Carthage with the Punic Wars.
-// scripts/rome.py builds the data. The roads are those of roads.js.
+// scripts/rome.py and romephases.py build the data. The roads are those of roads.js.
 const tints=['#c98a63','#8faa6c','#d6b85f','#7fa48f','#b78fa6']
 const ink={edge:'#a02a1f',border:'#5d4034',wall:'#33241d',text:'#33211a',province:'#6b2f20',halo:'#fbf5e4'}
 // Screen pixels per degree from which each class of place appears.
@@ -66,7 +66,7 @@ export function romanMap(draw){
       ctx.stroke()
     }
     const near=Math.max(0,Math.log2(size/8))
-    const borders=map.borders.filter(b=>(!phase||b.kind===1&&year>=-7||b.kind===3&&year>=160)&&!(b.kind===3&&covers(b,view.years))&&seen(b)),edge=k=>borders.filter(b=>b.kind===k)
+    const borders=map.borders.filter(b=>(!phase||b.kind===1&&year>=-7&&year<297||b.kind===3&&year>=160)&&!(b.kind===3&&covers(b,view.years))&&seen(b)),edge=k=>borders.filter(b=>b.kind===k)
     const thick=Math.min(2.2,1+near*.25)
     stroke(edge(0),ink.halo,thick+1.8,.55)
     stroke(edge(0),ink.border,thick,.9,[7,3,1.5,3])

@@ -18,7 +18,7 @@ const look={
 }
 export default {
   id:'mideast',year:1920,group:'modern',label:['1918 to today · Modern Middle East','1918 bis heute · Moderner Naher Osten'],
-  author:'Natural Earth · MapHistory',credit:'MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#modern-middle-east',
+  author:'Natural Earth · OpenStreetMap · MapHistory',credit:'© OpenStreetMap · Natural Earth · MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#modern-middle-east',
   area:{id:'å',name:['Modern Middle East','Moderner Naher Osten'],view:[44,29.5,4.6],years:[1948,1957]},
   span:[1918,2026],box:[19,8,71,47],land:[25,12,63,42],routes:'mideast',
   closeUps:[[34,29.4,36.8,34.8,4000],[32,27.5,35,31.5,1200],[43,29,49,34,1200],[54.2,24.3,55.5,25.4,16000]],
