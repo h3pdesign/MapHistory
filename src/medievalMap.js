@@ -1,4 +1,4 @@
-import {begin,free,tappable,read,shape,slim,strength,vector,vectors,town,write,veil} from './vectorMap.js'
+import {begin,crowded,free,tappable,read,shape,slim,strength,vector,vectors,town,write,veil} from './vectorMap.js'
 import {softEdge} from './softEdge.js'
 import {language} from './i18n.js'
 import {rounded} from './curve.js'
@@ -181,6 +181,7 @@ export function medievalMap(draw,style={folder:'medieval',about,mark}){
     const marks=[]
     for(const p of map.places){
       if(size<steps[p.rank])break
+      if(crowded(view,p,size))continue
       place(vectors(p,globe),0,at)
       const [x,y,z]=at
       if(z<.05||x<4||x>w-4||y<4||y>h-4)continue

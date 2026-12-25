@@ -1,6 +1,6 @@
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
-import {begin,free,read,shape,strength,vector,vectors,town,write,veil} from './vectorMap.js'
+import {begin,crowded,free,read,shape,strength,vector,vectors,town,write,veil} from './vectorMap.js'
 import {softEdge} from './softEdge.js'
 
 // Europe in 1812: states, capitals and fortresses below the routes of the campaigns.
@@ -100,7 +100,7 @@ export function napoleonMap(draw){
     if('letterSpacing' in ctx)ctx.letterSpacing='0px'
     ctx.textAlign='left';ctx.globalAlpha=solid
     for(const t of map.towns){
-      if(size<steps[t.rank])continue
+      if(size<steps[t.rank]||crowded(view,t,size))continue
       place(vectors(t,globe),0,at)
       const [x,y,z]=at
       if(z<.05||x<4||x>w-4||y<4||y>h-4)continue
