@@ -1,0 +1,13 @@
+# Rheineck Castle
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|1115||~|-||poly:7.313300,50.495275 7.313020,50.495298 7.312545,50.495465 7.312170,50.495885 7.312124,50.496119 7.312215,50.496310 7.312587,50.496515 7.312930,50.496555 7.313237,50.496471 7.313818,50.495867 7.313833,50.495702 7.313679,50.495462 7.313507,50.495333
+g|9|1850||~|-||built:rheineck_today,14
+h|1||||-||waters:60
+q|3||||-||streams:40;7.30194,50.48906 7.32366,50.48906 7.32366,50.50288 7.30194,50.50288
+r|2|1850||~|-||every:segment;residential,living_street,unclassified,tertiary,secondary,primary,trunk;40;7.30194,50.48906 7.32366,50.48906 7.32366,50.50288 7.30194,50.50288
+r|3|1832||~|-||every:segment;footway,path,pedestrian,steps,service,track;15;7.314548,50.495380 7.314061,50.495000 7.313381,50.494767 7.312613,50.494717 7.311873,50.494858 7.311275,50.495168 7.310908,50.495600 7.310830,50.496089 7.311052,50.496560 7.311539,50.496940 7.312219,50.497173 7.312987,50.497223 7.313727,50.497082 7.314325,50.496772 7.314692,50.496340 7.314770,50.495851
+w|2|1115||~|-||every:infrastructure;wall,city_wall,defensive,castle_wall,retaining_wall;6;7.313238,50.495468 7.313129,50.495483 7.312754,50.495611 7.312524,50.495845 7.312460,50.495956 7.312434,50.496112 7.312502,50.496234 7.312691,50.496329 7.312901,50.496358 7.313042,50.496317 7.313430,50.495933 7.313528,50.495796 7.313530,50.495745 7.313412,50.495563 7.313307,50.495485
+f|1|1115|1163|?|Older castle|Ältere Burg|l:7.312800,50.495970|Its plan is not drawn, only its place is known here.|Ihr Grundriss ist nicht gezeichnet, nur der Ort ist hier angegeben.
+f|1|1164|1831|?|Older castle|Ältere Burg|l:7.312800,50.495970|Its plan is not drawn, only its place is known here.|Ihr Grundriss ist nicht gezeichnet, nur der Ort ist hier angegeben.
+b|0|1832|||Rheineck Castle|Burg Rheineck|with:7.312699,50.495933,758|It was destroyed in 1151 in the fight for the Palatinate and rebuilt by Cologne in 1164. The lawyer Bethmann-Hollweg had a new house built in the ruin from 1832.|1151 wurde sie im Kampf um die Pfalzgrafschaft zerstört und 1164 von Köln wieder aufgebaut. Der Jurist Bethmann-Hollweg ließ ab 1832 ein neues Schloss in die Ruine bauen.
+x|3|1832||~|-||every:building;*;15;7.313238,50.495468 7.313129,50.495483 7.312754,50.495611 7.312524,50.495845 7.312460,50.495956 7.312434,50.496112 7.312502,50.496234 7.312691,50.496329 7.312901,50.496358 7.313042,50.496317 7.313430,50.495933 7.313528,50.495796 7.313530,50.495745 7.313412,50.495563 7.313307,50.495485
