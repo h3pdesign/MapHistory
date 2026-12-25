@@ -11,6 +11,7 @@ import {townCard,townLine,townRecord,townUnder} from './townCard.js'
 import {createElement,Swords,Anchor,Amphora,Landmark,Leaf,Lightbulb,LayoutGrid,Star,UserRound,Palette,Compass,Crown,Route,ArrowRight,Play,Pause,Rotate3d,ChevronLeft,ChevronRight,TrainTrack,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {begin,vectors} from './vectorMap.js'
+import {tints as faithTones,keys as faithNames,yearOf as faithYear} from './confessions.js'
 import {download} from './export.js'
 import {battleOf} from './battles/index.js'
 import {openLink} from './links.js'
@@ -65,7 +66,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   panel.className='historyPanel'
   dock.className='historyDock'
   panel.innerHTML=`
-    <div class="regionRow"><div class="atlasHeading"></div><div class="lineSwitches"><label><input id="allRoutes" type="checkbox" checked><span></span></label><label><input id="allRoads" type="checkbox" checked><span></span></label><label><input id="allRails" type="checkbox"><span></span></label></div></div>
+    <div class="regionRow"><div class="atlasHeading"></div><div class="lineSwitches"><label><input id="allRoutes" type="checkbox" checked><span></span></label><label><input id="allRoads" type="checkbox" checked><span></span></label><label><input id="allRails" type="checkbox"><span></span></label><label><input id="smallTowns" type="checkbox" checked><span></span></label></div></div><div id="faithSwitches" class="lineSwitches" hidden><label><input id="protestantAreas" type="checkbox"><span></span></label><label><input id="catholicAreas" type="checkbox"><span></span></label></div><div id="faithKey" class="campaignKey" hidden></div>
     <select id="historyArea"></select>
     <details class="introduction" hidden></details>
     <div class="relatedThemes" hidden></div>
@@ -96,7 +97,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   card.innerHTML='<button id="hideEvent"></button><div class="placePicker"></div><div class="placeBody"></div><button class="aboutTown" hidden></button>'
   map.append(markers,tip,card)
   const q=id=>el.querySelector('#'+id)
-  const area=q('historyArea'),topics=panel.querySelector('.topics'),search=q('historySearch'),major=q('majorEvents'),inventions=q('inventions'),allRoutes=q('allRoutes'),allRoads=q('allRoads'),allRails=q('allRails')
+  const area=q('historyArea'),topics=panel.querySelector('.topics'),search=q('historySearch'),major=q('majorEvents'),inventions=q('inventions'),allRoutes=q('allRoutes'),allRoads=q('allRoads'),allRails=q('allRails'),smallTowns=q('smallTowns'),protestants=q('protestantAreas'),catholics=q('catholicAreas')
   const scrub=q('eventScrub'),play=q('eraPlay'),results=q('historyResults'),count=q('historyCount')
   for(const [id,icon] of [['eraPrev',ChevronLeft],['eraNext',ChevronRight],['clearRoutes',X],['hideEvent',X]])q(id).append(createElement(icon))
   const lanes=q('eraLanes'),overview=q('eraOverview')
@@ -275,6 +276,10 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     allRoutes.nextElementSibling.textContent=t('Routes','Routen')
     allRoads.nextElementSibling.textContent=t('Roads','Straßen')
     allRails.nextElementSibling.textContent=t('Railways','Eisenbahnen')
+    smallTowns.nextElementSibling.textContent=t('Small towns','Kleine Orte')
+    protestants.nextElementSibling.textContent=t('Protestant','Protestantisch')
+    catholics.nextElementSibling.textContent=t('Catholic','Katholisch')
+    offerFaiths()
     inventions.nextElementSibling.textContent=t('Inventions','Erfindungen')
     q('allInventions').replaceChildren(createElement(LayoutGrid),t('Browse all inventions','Alle Erfindungen durchblättern'))
     panel.querySelector(':scope>small').textContent=t('Selected events · approximate locations. Drag the timeline to move through the years. The lower strip chooses how many are visible.','Auswahl · ungefähre Orte. Ziehen Sie die Zeitleiste, um durch die Jahre zu gehen. Der untere Streifen bestimmt, wie viele sichtbar sind.')
@@ -651,7 +656,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   function heading(){
     q('familyTrees').hidden=!rulingYear()
     q('eraReset').disabled=!range
-    offerRails()
+    offerRails();offerFaiths()
     introduce()
     dock.querySelector('strong').textContent=scope.length?[...new Set(span())].map(fmt).join(' – '):'—'
     count.textContent=rows.length+t(' events · ',' Ereignisse · ')+placeCount+t(' places',' Orte')
@@ -1023,12 +1028,26 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     button.title=allRails.checked?t('Hide the railways','Eisenbahnen ausblenden'):t('Show the railways as they were built','Eisenbahnen nach Baujahr zeigen')
   }
   q('eraRails').onclick=()=>allRails.click()
+  // The confessions of Europe, for the years from the Reformation to 1700.
+  function offerFaiths(){
+    const there=scope.length&&faithYear(span()),chosen={protestant:protestants.checked,catholic:catholics.checked}
+    q('faithSwitches').hidden=!there
+    const kinds=there?Object.keys(faithNames).map(Number).filter(k=>k===1?chosen.catholic:k===5?chosen.protestant||chosen.catholic:chosen.protestant):[],key=q('faithKey')
+    key.hidden=!kinds.length
+    key.replaceChildren(...kinds.map(k=>{
+      const s=make('span',t(...faithNames[k]))
+      s.style.setProperty('--tone',faithTones[k]||'repeating-linear-gradient(90deg,'+[chosen.protestant&&faithTones[2],chosen.catholic&&faithTones[1]].map((c,i)=>`${c||'transparent'} ${i*4}px ${i*4+4}px`).join()+')')
+      return s
+    }))
+  }
+  protestants.onchange=catholics.onchange=()=>{offerFaiths();draw()}
   allRoutes.onchange=allRoads.onchange=allRails.onchange=e=>{
     offerRails()
     // The card of a hidden route or road closes, that of a town stays.
     if(!e.target.checked&&routed?.found.some(({about})=>!about.place))closeCard()
     else draw()
   }
+  smallTowns.onchange=()=>draw()
   // Someone who chooses a campaign or an expedition wants to see it.
   function showRoutes(){
     allRoutes.checked=true
@@ -1107,6 +1126,6 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   }
   return {render,openYears,openEvent,offerDays,playDays:days.open,
     // The buttons of another map follow, and what this one played ends.
-    renewDays(){playable.clear();days.close()},offerStages,limitStages:stages.limit,home,years:span,showRoutes,showRoads,noRoutes:()=>!allRoutes.checked,noRoads:()=>!allRoads.checked,rails:()=>allRails.checked,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
+    renewDays(){playable.clear();days.close()},offerStages,limitStages:stages.limit,home,years:span,showRoutes,showRoads,noRoutes:()=>!allRoutes.checked,noRoads:()=>!allRoads.checked,rails:()=>allRails.checked,faiths:()=>({protestant:protestants.checked,catholic:catholics.checked}),noSmall:()=>!smallTowns.checked,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
     setYears,open(){visible=true;if(scope.length){home();filter()}else enter()},close(){stop();halt();visible=false;awaited=null;stages.close();days.close();offerStages(null);version++;closeCard()}}
 }

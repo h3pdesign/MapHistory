@@ -271,8 +271,8 @@ private struct EventLayout {
     init(_ model:AtlasModel,_ projection:WorldProjection,german:Bool,crosshair:Bool) {
         guard !model.ranked.isEmpty else {return}
         let selected=model.selected,size=projection.size
-        // The maps of the World Wars write their date at the top.
-        let k=DrawnPicture.points,date=["ww1","ww2"].contains(model.chart.id) ? CGRect(x:size.width/2-135*k,y:0,width:270*k,height:58*k):CGRect.null
+        // Maps that tell who held the land by date write it at the top.
+        let k=DrawnPicture.points,date=["ww1","ww2","stuart","roses"].contains(model.chart.id) ? CGRect(x:size.width/2-135*k,y:0,width:270*k,height:58*k):CGRect.null
         for group in model.groups(projection).reversed() {
             let active=selected.flatMap { s in group.items.first { $0.id==s.id } },event=active ?? group.items[0],count=group.items.count
             guard let p=projection.point(active?.position ?? group.point),projection.visible(p,margin:30) else {continue}
@@ -368,6 +368,28 @@ private struct EventBrowser: View {
     }
 }
 
+/// The colours of the Protestant and Catholic areas, as on the website.
+private struct FaithKey: View {
+    let protestant:Bool,catholic:Bool
+    let tr:Lang
+    private func tones(_ faith:AtlasData.Faith)->[Color] {
+        if let tone=faith.tone {return [Color(hex:tone)]}
+        let of={ (kind:Int) in AtlasData.faiths.first { $0.kind==kind }?.tone.map { Color(hex:$0) } }
+        let pair=[protestant ? of(2):nil,catholic ? of(1):nil].map { $0 ?? .clear }
+        return pair+pair
+    }
+    var body: some View {
+        Flow(spacing:14) {
+            ForEach(AtlasData.faiths.filter { $0.kind==1 ? catholic:$0.kind==5 || protestant },id:\.kind) { faith in
+                HStack(spacing:10) {
+                    HStack(spacing:0) {ForEach(Array(tones(faith).enumerated()),id:\.offset) {$0.element}}
+                        .frame(width:22,height:14).clipShape(RoundedRectangle(cornerRadius:4))
+                    Text(tr(faith.name))
+                }.font(.small)
+            }
+        }.padding(.horizontal,16)
+    }
+}
 private struct MapSettings: View {
     @Bindable var model:AtlasModel
     let tr:Lang
@@ -389,7 +411,15 @@ private struct MapSettings: View {
                 if model.chart.vector {
                     Switch(title:tr("Routes","Routen"),on:$model.routes)
                     Switch(title:tr("Roads","Straßen"),on:$model.roads)
-                    if !model.discovery {Switch(title:tr("Railways","Eisenbahnen"),on:$model.rails)}
+                    if !model.discovery {
+                        Switch(title:tr("Railways","Eisenbahnen"),on:$model.rails)
+                        Switch(title:tr("Small towns","Kleine Orte"),on:$model.smallTowns)
+                        if model.offersFaiths {
+                            Switch(title:tr("Protestant","Protestantisch"),on:$model.protestant)
+                            Switch(title:tr("Catholic","Katholisch"),on:$model.catholic)
+                            if model.protestant || model.catholic {FaithKey(protestant:model.protestant,catholic:model.catholic,tr:tr)}
+                        }
+                    }
                     if !model.discovery,let panel=DrawnMap.shared.panel {MapPartView(part:panel)}
                 }
                 if !model.discovery {

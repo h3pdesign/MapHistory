@@ -106,7 +106,7 @@ export function napoleonMap(draw){
       if(z<.05||x<4||x>w-4||y<4||y>h-4)continue
       const r=[3.4,2.8,2.3][t.rank]*(size>60?1.2:1)
       const mark=town(view,t,x,y,r)
-      if(!free(taken,[x-r,y-r,x+r,y+r]))continue
+      if(mark.hidden||!free(taken,[x-r,y-r,x+r,y+r]))continue
       mark.drawn=true
       taken.push([x-r-1,y-r-1,x+r+1,y+r+1])
       ctx.beginPath()
