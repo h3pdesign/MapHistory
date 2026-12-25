@@ -6,6 +6,16 @@
 #atlas .historyPanel :is(input[type=search],select){width:100%;height:38px;font-size:13px}
 #atlas .historyPanel input[type=search]{border:1px solid var(--edge);border-radius:8px;padding:0 10px;background:#fff}
 .mapControls:not([hidden]){display:grid;gap:8px}
+.introduction{font-size:13px;line-height:1.5}
+.introduction summary{cursor:pointer;font-size:12px;font-weight:650;color:var(--accent)}
+.introduction p{margin:6px 0 10px;color:var(--text)}
+.introduction h3{color:var(--text);margin:12px 0 0;font-size:14px;font-weight:650;line-height:1.35}
+.introChapters{display:flex;gap:5px}
+#atlas .introChapters button{flex:none;width:34px;padding:0;border:1px solid var(--edge)}
+.introChapters svg{width:15px;height:15px}
+.introEvents{display:grid}
+#atlas .introEvents .historyRow{display:flex;width:100%;justify-content:start;align-items:start;gap:10px;padding:6px 0;line-height:1.35;text-align:left}
+#atlas .introEvents .historyRow>span:last-child{display:grid;gap:2px;min-width:0}
 .relatedThemes:not([hidden]){display:grid;gap:8px}
 .relatedThemes button{display:inline-flex;align-items:center;gap:3px}
 .relatedThemes svg{width:13px;height:13px;flex:none;color:var(--accent)}
@@ -54,6 +64,7 @@
 .historyDock{grid-column:2;padding:12px 20px;background:#fff;border-top:1px solid var(--line);min-width:0}
 .eraRow{display:flex;align-items:center;gap:5px}
 .eraRow strong{font-size:16px;font-weight:650;letter-spacing:-.2px;font-variant-numeric:tabular-nums;margin-right:8px}
+#eraChapter{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:var(--muted)}
 .eraRow button{border:1px solid var(--edge);padding:0 9px}
 #eraReset:disabled{visibility:hidden}
 #eraRails{display:flex;align-items:center;gap:6px}
@@ -148,6 +159,7 @@
  .historical .atlasPanel{grid-row:4}
  .historyDock{grid-column:1;grid-row:3;padding:6px 10px}
  .eraRow strong{font-size:13px;white-space:nowrap}
+ #eraChapter{color:transparent}
  #eraLanes{height:58px;margin:4px 0}
  #eraOverview{height:26px}
  .eventCard{top:5px;left:6px;padding:9px;font-size:12px;max-width:66%;max-height:68%}

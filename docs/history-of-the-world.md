@@ -14,6 +14,12 @@ Under **Base map**, choose [ancient Egypt](historical-maps.md#ancient-egypt), [M
 | 1844 | [Society for the Diffusion of Useful Knowledge, Europe](https://commons.wikimedia.org/wiki/File:1844_SDUK_Map_EUROPE_From_The_Society_for_the_Diffusion_of_Useful_Knowledge_London.jpg) |
 | 1912 | [Rand McNally, New Library Atlas Map of Europe](https://www.loc.gov/item/2007627462/), Library of Congress |
 
+## Introductions
+
+Every theme and region opens with an introduction in English and German: a text on all its years, and chapters that tell what happens in each period. The chapter follows the timeline: it appears once it covers at least half of the visible years, and its name stands beside them. Choosing a chapter moves the timeline to its years. Up to three events below each chapter lead to the map and to their sources. The texts themselves summarise standard accounts and round their numbers.
+
+The texts are in `data/introductions.txt`. After a change, run `python3 scripts/introductions.py`. A new region needs an entry there, and an event that is renamed in the database must be renamed there too. The tests check both.
+
 ## City plans
 
 The History globe zooms in to about a metre per pixel across the Roman, Greek and Byzantine world, in large cities of Europe, in Beijing and in the lands of the Maya, the Aztecs and the Inca. Close up, every historical map shows ground plans there: ancient **Rome**, **Alexandria**, **Babylon**, **Athens** with Piraeus, **Sparta**, and **Byzantium**, later **Constantinople**, and from their beginnings to today **London**, **Paris**, **Berlin**, **Hamburg** and, since 938, **Beijing**. The Egyptian and Roman sites listed below have plans too. So has **Stonehenge** with its landscape. Buttons under *City plans* open them, sorted by region, and so does the card of such a town or site. A plan shows the state of the last visible year, so walls, forums, baths and churches appear and vanish with the timeline. For a long period it shows a usual year, which stands at the top of the map: 320 for Rome, 200 for Alexandria, 565 for Constantinople, 540 BCE for Babylon, 410 BCE for Athens, 250 for Sparta, 1750 for London, Hamburg and Beijing, 1789 for Paris, 1800 for Berlin. A click on a name tells its years and how certain it is.
