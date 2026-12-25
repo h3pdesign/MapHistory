@@ -1,0 +1,22 @@
+BgVagen 5.3215 60.3968 Bergen · Vågen
+BgHolmen 5.3167 60.4001 Bergen · Holmen
+BgHaakonsHall 5.3174 60.3997 Bergen · Haakon’s Hall~Bergen · Håkonshalle
+BgSverresborg 5.3212 60.4010 Bergen · Sverresborg
+BgBryggen 5.3236 60.3976 Bergen · Bryggen
+BgMariakirken 5.3234 60.3989 Bergen · St Mary’s Church~Bergen · Marienkirche
+BgCathedral 5.3310 60.3938 Bergen · Cathedral~Bergen · Dom
+BgTown 5.3268 60.3946 Bergen
+BgRosenkrantz 5.3183 60.3990 Bergen · Rosenkrantz Tower~Bergen · Rosenkrantzturm
+BgFredriksberg 5.3090 60.3964 Bergen · Fredriksberg
+BgStrandsiden 5.3165 60.3957 Bergen · Strandsiden
+BgLungegard 5.3315 60.3920 Bergen · Lille Lungegårdsvann
+BgTheatre 5.3180 60.3920 Bergen · Theatre on Engen~Bergen · Theater auf Engen
+BgStrandgaten 5.3135 60.3968 Bergen · Strandgaten
+BgMuseum 5.3216 60.3876 Bergen · University Museum~Bergen · Universitätsmuseum
+BgPleiestiftelsen 5.3408 60.3882 Bergen · Leprosy hospital~Bergen · Leprahospital
+BgStation 5.3336 60.3901 Bergen · Railway station~Bergen · Bahnhof
+BgTorgallmenningen 5.3230 60.3930 Bergen · Torgallmenningen
+BgSkoltegrunn 5.3145 60.4008 Bergen · Skoltegrunnskaien
+BgFestningskaien 5.3176 60.3987 Bergen · Fortress Quay~Bergen · Festungskai
+BgLaksevag 5.2950 60.3890 Bergen · Laksevåg
+BgNostet 5.3160 60.3922 Bergen · Nøstet

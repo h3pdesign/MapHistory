@@ -1,0 +1,305 @@
+# Year of launch, yard and size of ships of the battles, from Wikidata (CC0), read on 25 December 2026. Only ships were taken
+# whose name, navy and time fit one entry alone. Corrections by hand stay, nothing builds this file again.
+# id of public/ships/index.json | launched | yard | length x beam in metres | Wikidata entry
+acasta-1806 | 1797 |  |  | Q2892845
+acasta-1916 | 1912 | John Brown & Company |  | Q11860909
+achille-1805-britain | 1798 |  |  | Q3124935
+achilles-1939 | 1905 | Armstrong Whitworth |  | Q4354224
+active-1797 | 1758 |  |  | Q4039990
+active-1807 | 1799 | Chatham Dockyard |  | Q4039991
+adamant | 1780 |  |  | Q4039993
+aeolus | 1801 |  |  | Q3124940
+aetna | 1803 |  |  | Q5631223
+affondatore | 1865 | Millwall Iron Works |  | Q2448309
+africa | 1781 |  |  | Q1479517
+agamemnon | 1781 |  |  | Q1541225
+agincourt-1797 | 1796 |  |  | Q3016780
+agincourt-1916 | 1913 | Armstrong Whitworth |  | Q1193053
+aid | 1562 |  |  | Q5378635
+ajax-1781 | 1767 | Portsmouth | 51.2x14.4 | Q412219
+ajax-1916 | 1880 | Pembroke Dockyard |  | Q5631243
+ajax-1939 | 1935 | Vickers-Armstrongs |  | Q1032005
+akagi | 1927 | Kure Naval Arsenal |  | Q320967
+albemarle | 1680 |  |  | Q5631258
+albion | 1802 |  |  | Q5631261
+alcide-1781 | 1779 |  |  | Q2710503
+alcmene | 1794 |  |  | Q5631265
+alexander | 1778 | Deptford Dockyard |  | Q2067279
+amazon-1797 | 1795 |  |  | Q938310
+amelia | 1796 |  |  | Q5631304
+anson | 1781 |  |  | Q4040005
+aquilon-1794 | 1758 |  |  | Q5631373
+ardent-1916 | 1913 | William Denny and Brothers |  | Q4352354
+ariel | 1777 |  |  | Q5631410
+arrow | 1796 |  |  | Q5631417
+atlas-1806 | 1782 |  |  | Q4040011
+audacious | 1785 |  |  | Q3007394
+barfleur | 1768 | Chatham Dockyard |  | Q2630820
+barham | 1915 | John Brown & Company |  | Q598079
+beagle-1809 | 1804 |  |  | Q5631513
+bedford | 1775 |  |  | Q4040021
+belleisle | 1794 |  |  | Q5631539
+bellerophon-1794 | 1786 |  |  | Q567834
+bellerophon-1916 | 1907 | Portsmouth |  | Q3270691
+berwick-1690 | 1689 |  |  | Q5631560
+berwick-1795 | 1775 |  |  | Q979333
+birkenhead | 1915 | Cammell Laird |  | Q730305
+birmingham-1916 | 1914 | Armstrong Whitworth |  | Q839203
+black-prince | 1906 | Thames Ironworks and |  | Q1564402
+blanche | 1786 |  |  | Q5631592
+blenheim | 1761 |  |  | Q4040028
+bonaventure | 1650 |  |  | Q5631625
+bonne-citoyenne | 1794 |  |  | Q2910217
+bristol | 1653 | Portsmouth |  | Q5631682
+britannia | 1762 | Portsmouth |  | Q829975
+broke | 1914 | J. Samuel White |  | Q5631694
+brunswick | 1790 | Deptford Dockyard |  | Q5631700
+caesar | 1793 | Devonport |  | Q5631739
+calpe | 1796 |  |  | Q5631749
+cambrian | 1797 |  |  | Q112317
+cambridge-1690 | 1666 | Deptford Dockyard |  | Q5631758
+canada-1798 | 1765 |  |  | Q283452
+canopus | 1798 |  |  | Q4040041
+canterbury | 1915 | John Brown & Company |  | Q2162858
+captain-1690 | 1678 |  |  | Q3782074
+captain-1795 | 1787 |  |  | Q2278525
+caroline | 1914 | Cammell Laird |  | Q1504233
+castelfidardo | 1864 |  |  | Q3662210
+castor-1916 | 1915 | Cammell Laird |  | Q4355100
+censeur | 1782 |  |  | Q5502398
+centaur-1781 | 1757 |  |  | Q4040044
+centaur-1808 | 1797 |  |  | Q3276360
+cerberus-1811 | 1794 |  |  | Q5631822
+cesar-1781 | 1768 |  | 54.6x14.1 | Q3010402
+charlotte | 1798 |  |  | Q5631842
+cherub | 1806 |  |  | Q5631859
+chester | 1916 | Cammell Laird |  | Q901205
+chichester | 1753 |  |  | Q5631870
+chippeway | 1812 |  |  | Q5631880
+circe | 1785 |  |  | Q5631884
+cochrane | 1905 | Fairfield Shipbuilding |  | Q4357059
+colossus-1795 | 1787 |  |  | Q5631925
+confiance | 1814 |  |  | Q5631935
+cornwall | 1902 |  |  | Q1564535
+coronation | 1685 | Portsmouth |  | Q1134543
+courageux-1795 | 1753 |  |  | Q4036618
+courageux-1805 | 1800 | Deptford Dockyard |  | Q5631988
+cumberland-1795 | 1774 | Deptford Dockyard |  | Q4040062
+defence-1794 | 1763 | Devonport |  | Q1538037
+defence-1916 | 1907 |  |  | Q340193
+defiance-1666 | 1666 |  |  | Q5632102
+defiance-1759 | 1744 |  |  | Q891566
+deptford | 1687 |  |  | Q5632108
+diadem | 1782 |  |  | Q4040070
+dictator | 1783 |  |  | Q5632139
+director | 1784 |  |  | Q3020477
+donegal | 1798 |  |  | Q5632165
+dorsetshire-1759 | 1757 |  |  | Q5632177
+dragon-1805 | 1798 |  |  | Q5632190
+dreadnought-1666 | 1660 |  |  | Q5632192
+dreadnought-1805 | 1801 |  |  | Q3125017
+dublin | 1912 | William Beardmore |  | Q520363
+duchess | 1679 |  |  | Q5632210
+duke | 1739 |  |  | Q5632214
+dunkirk | 1754 |  |  | Q5632232
+edgar-1690 | 1668 |  |  | Q5632260
+edgar-1801 | 1779 |  |  | Q4040079
+egmont | 1768 |  |  | Q4040080
+elephant-1801 | 1786 |  |  | Q5237843
+elizabeth | 1679 |  |  | Q5632282
+emerald | 1795 |  |  | Q18713387
+endymion | 1797 |  |  | Q1564652
+engadine | 1911 | William Denny and Brothers |  | Q3267618
+entreprenante | 1797 |  |  | Q5632312
+essex-1666 | 1653 |  |  | Q5632330
+ethalion | 1797 |  |  | Q5632334
+euryalus | 1803 |  |  | Q3125026
+excellent-1797 | 1787 |  |  | Q5632353
+exeter-1690 | 1680 |  |  | Q4040084
+exeter-1804 | 1763 |  |  | Q4040090
+exeter-1939 | 1931 | Devonport |  | Q428315
+expedition | 1689 |  |  | Q5632357
+falcon | 1802 |  |  | Q5632381
+falmouth | 1910 | William Beardmore |  | Q901734
+faulknor | 1914 | J. Samuel White |  | Q1564705
+formidable-1759 | 1751 | Brest Arsenal | 57.0x15.0 | Q3077526
+fortitude | 1780 |  |  | Q4040094
+fortune-1916 | 1913 | Fairfield Shipbuilding |  | Q5632481
+foxhound | 1806 |  |  | Q5632495
+gefion | 1844 |  | 59.4x13.5 | Q590249
+glasgow-1914 | 1909 | Fairfield Shipbuilding |  | Q929615
+glatton | 1795 |  |  | Q5632574
+glorieux-1759 | 1756 |  |  | Q5632580
+gloucester | 1909 | William Beardmore |  | Q901729
+goliath | 1781 |  |  | Q2328487
+good-hope | 1902 | Fairfield Shipbuilding |  | Q1032039
+grafton | 1679 |  |  | Q5632602
+guerriere-1812 | 1799 |  |  | Q938422
+hampshire | 1903 | Armstrong Whitworth |  | Q1060785
+hampton-court | 1678 |  |  | Q5632682
+henrietta | 1654 |  |  | Q5632755
+henry | 1656 |  |  | Q5632756
+hercules-1759 | 1759 | Deptford Dockyard |  | Q4040119
+hercules-1916 | 1911 | Palmers |  | Q2855975
+hero-1759 | 1759 |  |  | Q2913409
+hero-1805 | 1803 |  |  | Q3020098
+hind | 1785 |  |  | Q3125045
+hope-1690 | 1678 |  |  | Q5632811
+illustrious | 1789 |  |  | Q5632854
+imperieuse | 1793 |  |  | Q5632859
+implacable | 1805 |  |  | Q63218
+impregnable | 1786 |  |  | Q378279
+inconstant-1795 | 1783 |  |  | Q5632871
+inconstant-1916 | 1915 | William Beardmore |  | Q2888023
+indefatigable-1797 | 1784 |  |  | Q2707827
+indefatigable-1916 | 1911 | Devonport |  | Q1032042
+indomitable | 1907 | Fairfield Shipbuilding |  | Q1416982
+intrepid-1781 | 1770 |  |  | Q4040126
+invincible-1914 | 1907 | Armstrong Whitworth |  | Q907980
+iphigenia | 1808 | Chatham Dockyard |  | Q1564916
+iron-duke | 1914 | Portsmouth |  | Q1201408
+irresistible | 1782 |  |  | Q3007816
+isis | 1774 |  |  | Q4040128
+iwate | 1901 | Armstrong Whitworth |  | Q2975942
+java | 1811 |  |  | Q1544852
+jylland-1864 | 1862 |  |  | Q1668596
+kaga | 1928 | Kawasaki, Kobe |  | Q726146
+kent | 1901 | Portsmouth |  | Q1564980
+king-george-v-1916 | 1912 | Portsmouth |  | Q1564997
+kumano | 1936 | Kawasaki, Kobe |  | Q1791961
+lancaster | 1797 |  |  | Q3125054
+latona | 1781 |  |  | Q4040140
+leander | 1780 | Chatham Dockyard |  | Q5633082
+lenox | 1678 |  |  | Q5633104
+leviathan | 1790 | Chatham Dockyard | 52.5x14.6 | Q1565013
+lion-1916 | 1912 | Devonport |  | Q1500444
+london | 1766 |  |  | Q4040143
+lynx | 1794 |  |  | Q5633216
+magnanime-1798 | 1780 | Deptford Dockyard |  | Q4040148
+majestic | 1785 |  |  | Q568457
+malaya | 1915 | Armstrong Whitworth |  | Q1300547
+marlborough-1794 | 1767 |  |  | Q4040153
+marlborough-1916 | 1914 | Devonport |  | Q432251
+mars-1759 | 1759 |  |  | Q5633305
+martin | 1790 | Woolwich Dockyard |  | Q5633309
+mediator | 1782 |  |  | Q5633330
+melampus | 1782 |  |  | Q5633341
+mikasa | 1902 | Vickers |  | Q696891
+minerva-1804 | 1780 | Woolwich Dockyard |  | Q11680402
+minerve-1810 | 1788 | Arsenal da Marinha |  | Q5502203
+minotaur-1798 | 1793 | Woolwich Dockyard |  | Q2554524
+minotaur-1916 | 1908 | Devonport |  | Q2118602
+monarch-1916 | 1912 | Armstrong Whitworth |  | Q1516695
+monck | 1659 |  |  | Q5633420
+monmouth-1914 | 1901 | London and Glasgow |  | Q1032063
+montagu-1759 | 1757 |  |  | Q5633426
+montanes | 1795 |  |  | Q4301987
+mutine | 1794 |  |  | Q5633457
+naiad | 1797 |  |  | Q5633471
+nassau-1808 | 1785 | Hilhouse |  | Q5633489
+nestor-1916 | 1915 | Swan Hunter |  | Q5633505
+niger | 1759 | Sheerness Dockyard |  | Q5633519
+northumberland-1781 | 1780 |  |  | Q3023314
+nottingham | 1913 | Pembroke Dockyard |  | Q838844
+nymphe | 1780 |  |  | Q5633548
+ocean-1809 | 1790 | Toulon Arsenal | 65.2x16.2 | Q2707807
+onslow | 1916 | Fairfield Shipbuilding |  | Q5633580
+orion-1794 | 1787 |  |  | Q2574371
+otranto | 1909 | Workman, Clark |  | Q1561325
+pallas-1795 | 1757 |  |  | Q5633673
+pallas-1809 | 1804 | Devonport |  | Q3125081
+penelope | 1798 |  |  | Q5633734
+penguin | 1813 |  |  | Q5633735
+petard | 1916 | William Denny and Brothers |  | Q5633755
+phaeton-1794 | 1782 |  |  | Q1133931
+phoebe | 1795 |  | 43.6x11.6 | Q1565186
+phoenix | 1783 |  |  | Q5633768
+pickle | 1800 |  |  | Q3125084
+plymouth | 1653 |  |  | Q5633804
+podargus | 1808 |  |  | Q16223800
+polyphemus | 1782 | Sheerness Dockyard |  | Q4040179
+powerful | 1783 |  |  | Q11329523
+prince-1795 | 1788 | Woolwich Dockyard | 54.1x15.0 | Q1164923
+prince-george | 1772 |  |  | Q2713190
+princess | 1661 |  |  | Q5633882
+princess-royal-1795 | 1773 |  |  | Q685612
+princess-royal-1916 | 1912 | Vickers |  | Q132240
+quebec | 1781 |  |  | Q5633935
+queen | 1769 |  |  | Q4040201
+queen-charlotte-1794 | 1790 | Chatham Dockyard |  | Q680379
+queen-mary | 1913 | Palmers |  | Q589307
+racehorse | 1806 |  |  | Q5633958
+rainbow | 1586 | Deptford Dockyard |  | Q5378660
+raisonnable | 1768 |  |  | Q3020421
+redoutable | 1791 | Brest | 55.9x14.9 | Q1785916
+regina-maria-pia | 1864 | Société Nouvelle des Forges et Chantiers de la Méditerranée |  | Q3931839
+resolution-1759 | 1758 |  |  | Q3010563
+restoration | 1678 |  |  | Q5634040
+revenge-1588 | 1577 | Mathew Baker |  | Q906511
+revenge-1666 | 1654 |  |  | Q5634044
+revenge-1805 | 1805 |  |  | Q5634046
+robust | 1764 |  |  | Q4040216
+royal-charles | 1655 | Woolwich Dockyard |  | Q1494306
+royal-george-1759 | 1756 | Woolwich Dockyard | 54.3x15.8 | Q1194034
+royal-george-1804 | 1788 |  |  | Q2065598
+royal-james | 1658 |  |  | Q5634128
+royal-katherine | 1664 |  |  | Q3004202
+royal-oak-1666 | 1664 |  |  | Q5634130
+royal-oak-1781 | 1769 |  |  | Q4040220
+royal-sovereign-1794 | 1786 | Devonport |  | Q1565299
+rupert | 1666 |  |  | Q5634144
+russell-1794 | 1764 |  |  | Q4040229
+salvador-del-mundo | 1787 | Royal Shipyard of Esteiro |  | Q6117835
+san-antonio | 1762 |  |  | Q5634189
+san-francisco-de-asis | 1767 | Royal Shipyard of Guarnizo |  | Q7573464
+san-juan-nepomuceno | 1765 | Royal Shipyard of Guarnizo |  | Q740267
+san-martino | 1864 | Société Nouvelle des Forges et Chantiers de la Méditerranée |  | Q3947641
+sandwich | 1679 |  |  | Q5634203
+santa-ana-1805 | 1785 |  |  | Q3775702
+santa-margarita | 1779 |  |  | Q3125098
+saturn | 1786 |  |  | Q5634229
+shrewsbury | 1758 |  | 50.4x14.2 | Q4040236
+sirius | 1797 |  |  | Q5634348
+skane | 1683 |  |  | Q10671081
+soleil-royal-1690 | 1670 | Brest | 61.0x15.6 | Q2006248
+southampton-1797 | 1757 |  |  | Q1565378
+southampton-1916 | 1912 | John Brown & Company |  | Q901580
+st-andrew | 1670 |  |  | Q5634428
+st-george-1795 | 1785 | Portsmouth |  | Q642957
+standard | 1782 |  |  | Q5634464
+stately | 1784 |  |  | Q5634471
+stirling-castle | 1679 |  |  | Q5634479
+success | 1781 |  |  | Q5634496
+suffolk-1690 | 1680 |  |  | Q5634499
+swallow-1690 | 1653 |  |  | Q5634534
+swiftsure-1759 | 1750 |  |  | Q5634544
+talbot | 1807 |  |  | Q5634559
+temeraire-1805 | 1798 | Chatham Dockyard | 56.0x16.0 | Q1565509
+theseus | 1786 |  |  | Q3061555
+triumph-1795 | 1764 |  |  | Q2704794
+turbulent | 1916 | R. & W. Hawthorn, Leslie |  | Q1565593
+unicorn | 1794 |  |  | Q5634744
+union | 1756 |  |  | Q4040262
+valiant-1794 | 1759 |  |  | Q2713224
+valiant-1809 | 1807 |  |  | Q4040265
+valiant-1916 | 1914 | Fairfield Shipbuilding |  | Q524324
+vanguard-1666 | 1631 |  |  | Q5634802
+vanguard-1798 | 1787 | Deptford Dockyard |  | Q1504672
+vanguard-1916 | 1909 | Vickers Limited |  | Q1565641
+venerable | 1784 |  |  | Q5634812
+venus-1676 | 1672 |  |  | Q10650380
+veteran | 1787 |  |  | Q5634842
+victory-1795 | 1778 | Chatham Dockyard | 69.3x15.8 | Q213958
+volage | 1807 |  |  | Q5634876
+vrijheid-1797 | 1782 |  |  | Q18164255
+warrior-1801 | 1781 |  |  | Q682962
+warrior-1916 | 1905 |  |  | Q1354883
+warspite-1690 | 1666 |  |  | Q5634906
+warspite-1759 | 1758 |  |  | Q4352849
+weazel | 1805 |  |  | Q5634921
+windsor-castle-1690 | 1679 | Woolwich Dockyard |  | Q5634985
+windsor-castle-1795 | 1790 |  | 54.1x15.0 | Q1509194
+woolwich | 1675 |  |  | Q5635012
+yarmouth | 1912 |  |  | Q730288
+york | 1654 |  |  | Q5635028
+zealous | 1785 |  |  | Q5635035

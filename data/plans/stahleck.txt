@@ -1,0 +1,16 @@
+# Stahleck Castle
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|1135||~|-||poly:7.766682,50.057146 7.766508,50.057160 7.764916,50.057598 7.764645,50.057802 7.764671,50.058007 7.765047,50.058502 7.765908,50.058931 7.766361,50.058948 7.766588,50.058873 7.766727,50.058738 7.767052,50.057422 7.766949,50.057236
+g|9|1850||~|-||built:stahleck_today,14
+h|1||||-||waters:60
+q|3||||-||streams:40;7.75474,50.05099 7.77626,50.05099 7.77626,50.06481 7.75474,50.06481
+o|3|1925||~|-||every:land_use;garden,flowerbed,orchard,vineyard,grass;25;7.767232,50.057310 7.766749,50.056930 7.766076,50.056697 7.765315,50.056647 7.764582,50.056788 7.763989,50.057098 7.763626,50.057530 7.763548,50.058019 7.763768,50.058490 7.764251,50.058870 7.764924,50.059103 7.765685,50.059153 7.766418,50.059012 7.767011,50.058702 7.767374,50.058270 7.767452,50.057781
+r|2|1850||~|-||every:segment;residential,living_street,unclassified,tertiary,secondary,primary,trunk;40;7.75474,50.05099 7.77626,50.05099 7.77626,50.06481 7.75474,50.06481
+r|3|1925||~|-||every:segment;footway,path,pedestrian,steps,service,track;15;7.767232,50.057310 7.766749,50.056930 7.766076,50.056697 7.765315,50.056647 7.764582,50.056788 7.763989,50.057098 7.763626,50.057530 7.763548,50.058019 7.763768,50.058490 7.764251,50.058870 7.764924,50.059103 7.765685,50.059153 7.766418,50.059012 7.767011,50.058702 7.767374,50.058270 7.767452,50.057781
+w|2|1135||~|-||every:infrastructure;wall,city_wall,defensive,castle_wall,retaining_wall;6;7.766634,50.057341 7.765055,50.057775 7.764941,50.057856 7.764964,50.057945 7.765302,50.058391 7.765994,50.058742 7.766249,50.058764 7.766388,50.058723 7.766431,50.058683 7.766744,50.057421 7.766716,50.057365
+f|1|1135|1924|?|Stahleck Castle|Burg Stahleck|every:building;*;30;7.766634,50.057341 7.765055,50.057775 7.764941,50.057856 7.764964,50.057945 7.765302,50.058391 7.765994,50.058742 7.766249,50.058764 7.766388,50.058723 7.766431,50.058683 7.766744,50.057421 7.766716,50.057365|From here above Bacharach the counts palatine ruled in the 12th century. The French blew it up in 1689. It was rebuilt from 1925 as a youth hostel. The outline is that of the later rebuilding on the old walls.|Von hier über Bacharach regierten im 12. Jahrhundert die Pfalzgrafen. Die Franzosen sprengten sie 1689. Ab 1925 wurde sie als Jugendherberge wieder aufgebaut. Der Umriss ist der des späteren Wiederaufbaus auf den alten Mauern.
+f|0|1925||~|Stahleck Castle|Burg Stahleck|every:building;*;20;7.766634,50.057341 7.765055,50.057775 7.764941,50.057856 7.764964,50.057945 7.765302,50.058391 7.765994,50.058742 7.766249,50.058764 7.766388,50.058723 7.766431,50.058683 7.766744,50.057421 7.766716,50.057365|From here above Bacharach the counts palatine ruled in the 12th century. The French blew it up in 1689. It was rebuilt from 1925 as a youth hostel.|Von hier über Bacharach regierten im 12. Jahrhundert die Pfalzgrafen. Die Franzosen sprengten sie 1689. Ab 1925 wurde sie als Jugendherberge wieder aufgebaut.
+f|2|1925||~|Liebesturm|Liebesturm|at:7.765117,50.059187,42
+f|2|1925||~|Halbrundturm|Halbrundturm|at:7.766298,50.057957,19
+f|2|1925||~|Sonnenturm|Sonnenturm|at:7.767313,50.057282,17
+f|2|1925||~|Kühlbergturm|Kühlbergturm|at:7.766643,50.057443,7

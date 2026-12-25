@@ -56,9 +56,12 @@ const sections=()=>[
   {id:'genealogy',row:'archive',name:t('Rulers and family trees','Herrscher und Stammbäume'),
     text:t('Who ruled Europe from 324 to today, with parents, marriages and children.','Wer Europa von 324 bis heute regierte, mit Eltern, Ehen und Kindern.'),
     rows:[['england','England'],['france','France','Frankreich'],['empire','Empire and Germany','Reich und Deutschland'],['russia','Russia','Russland']].map(([id,en,de=en])=>[t(en,de),'?throne='+id])},
+  {id:'ships',row:'archive',name:t('Ships register','Schiffsregister'),
+    text:t('The ships of the voyages and sea battles as coloured models to turn, with their stories.','Die Schiffe der Reisen und Seeschlachten als farbige Modelle zum Drehen, mit ihren Geschichten.'),
+    rows:[[t('All ships','Alle Schiffe'),''],[t('Ships of discovery','Schiffe der Entdecker'),'?period=discovery&stories'],['HMS Victory','?ship=victory-1795'],['Bismarck','?ship=bismarck']]},
   {id:'art',row:'culture',name:t('Art','Kunst'),
     text:t('Paintings, sculptures and their artists, from ancient Greece to 1860.','Gemälde, Skulpturen und ihre Künstler, vom antiken Griechenland bis 1860.'),
-    rows:[[t('Artworks','Kunstwerke'),''],[t('All artists','Alle Künstler'),'?show=artists'],['Leonardo da Vinci','?person=leonardo'],[t('Works on the map','Werke auf der Karte'),links.history+'?area=œ']]},
+    rows:[[t('Artworks','Kunstwerke'),''],[t('All artists','Alle Künstler'),'?show=artists'],[t('Watch artists paint','Künstlern beim Malen zusehen'),'?show=atelier'],[t('Works on the map','Werke auf der Karte'),links.history+'?area=œ']]},
   {id:'music',row:'culture',name:t('Music','Musik'),
     text:t('Composers and musicians with portraits, main works and music to hear.','Komponisten und Musiker mit Bildnissen, Hauptwerken und Hörproben.'),
     rows:[[t('All musicians','Alle Musiker'),''],['Johann Sebastian Bach','?person=bach'],['Wolfgang Amadeus Mozart','?person=mozart'],['Ludwig van Beethoven','?person=beethoven']]},
@@ -126,7 +129,7 @@ export function createStart(go){
       [battles.length,t('animated battles','animierte Schlachten')],[sheets,t('regional map sheets','regionale Kartenblätter')]
     ].map(([value,name])=>`<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')
     const all=sections(),address=(id,to)=>to.startsWith('#')?to:links[id]+to
-    const title=({id,name})=>`<h2><a href="${links[id]}">${name}${createElement(ArrowRight).outerHTML}</a></h2>`
+    const title=({id,name})=>`<h2><a href="${links[id]}">${name.replace(/\S+$/,word=>`<span>${word}${createElement(ArrowRight).outerHTML}</span>`)}</a></h2>`
     const cover=id=>`<a class="cover" href="${links[id]}" tabindex="-1" aria-hidden="true">${id==='history'?picture(covers[shown],true):picture(id)}</a>`
     const wide=section=>{
       const {id,name,text,more,tabs}=section,open=Math.min(opened[id]??=section.first||0,tabs.length-1)

@@ -1,9 +1,10 @@
-import {createElement,ArrowLeft,ArrowUpRight,ChevronLeft,ChevronRight,Landmark,MapPin,Pause,Play,X} from 'lucide'
+import {createElement,ArrowLeft,ArrowUpRight,ChevronLeft,ChevronRight,Landmark,MapPin,Paintbrush,Pause,Play,X} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {music,setMusic} from './music.js'
 import {openLink} from './links.js'
 import {creditOf,loadArt,yearText} from './artData.js'
+import {ateliers} from './ateliers/index.js'
 import {personPage} from './personPage.js'
 import recordings from './pieces.json'
 import './art.css'
@@ -30,7 +31,7 @@ const periods=[
   ['enlightenment',['18th century','18. Jahrhundert']],['romanticism',['Romanticism','Romantik']],['realism',['Realism','Realismus']]
 ]
 const modes=[
-  ['works',['Artworks','Kunstwerke']],['artist',['Artists','Künstler']],['musician',['Musicians','Musiker']]
+  ['works',['Artworks','Kunstwerke']],['artist',['Artists','Künstler']],['atelier',['At the easel','An der Staffelei']],['musician',['Musicians','Musiker']]
 ]
 const bornIn=p=>{
   const year=+(/\d+/.exec(p.b[0])||[-600])[0]
@@ -68,7 +69,7 @@ export function createArt(leave){
   }
   function list(){
     const order=x=>periods.findIndex(([id])=>id===(x.kind?x:x.person).period)
-    const all=mode==='works'?[...data.works].sort((a,b)=>order(a)-order(b)||a.y-b.y):Object.values(data.people).filter(p=>p.kind===mode&&!p.key.startsWith('anon-')).sort((a,b)=>order(a)-order(b)||bornIn(a)-bornIn(b))
+    const all=mode==='works'||mode==='atelier'?data.works.filter(w=>mode==='works'||ateliers[w.id]).sort((a,b)=>order(a)-order(b)||a.y-b.y):Object.values(data.people).filter(p=>p.kind===mode&&!p.key.startsWith('anon-')).sort((a,b)=>order(a)-order(b)||bornIn(a)-bornIn(b))
     return all.map(x=>{
       const museum=data.museums[x.m]
       const words=x.kind?[...x.n,...x.t,...[...x.works,...x.pieces].flatMap(w=>w.n)]:[...x.n,...x.person.n,...x.t,...museum?[...museum.n,...museum.c]:[],String(Math.abs(x.y))]
@@ -77,7 +78,7 @@ export function createArt(leave){
   }
   function tile({x}){
     const src=picture(x),person=x.kind
-    const b=button(person?'faceTile':'workTile',()=>show(x),
+    const b=button(person?'faceTile':'workTile',()=>mode==='atelier'&&!current?paint(x):show(x),
       src?image(src+'-s',person?'':nameOf(x),true):initials(x),
       make('span','',make('strong','',nameOf(x)),make('small','',person?dates(x):[x.known&&nameOf(x.person),yearText(x)].filter(Boolean).join(' · '))))
     if(!person&&x.s){
@@ -94,7 +95,7 @@ export function createArt(leave){
       wall.replaceChildren(...periods.flatMap(([id,name])=>{
         const part=items.filter(i=>i.period===id)
         if(!part.length)return []
-        const box=make('div',mode==='works'?'works':'faces')
+        const box=make('div',mode==='works'||mode==='atelier'?'works':'faces')
         for(const i of part)box.append(i.tile=tile(i))
         const section=make('section','',make('h2','',t(...name)),box)
         for(const i of part)i.section=section
@@ -120,12 +121,12 @@ export function createArt(leave){
     q('[data-back]').setAttribute('aria-label',t('Back','Zurück'))
     search.placeholder=t('Search','Suchen')
     search.setAttribute('aria-label',t('Work, person or museum','Werk, Person oder Museum'))
-    const chosen=choice.value,used=new Set(mode==='works'?data.works.map(w=>w.person.period):Object.values(data.people).filter(p=>p.kind===mode).map(p=>p.period))
+    const chosen=choice.value,used=new Set(mode==='works'||mode==='atelier'?data.works.filter(w=>mode==='works'||ateliers[w.id]).map(w=>w.person.period):Object.values(data.people).filter(p=>p.kind===mode).map(p=>p.period))
     choice.setAttribute('aria-label',t('Period','Epoche'))
     choice.replaceChildren(new Option(t('All periods','Alle Epochen'),''),...periods.filter(([id])=>used.has(id)).map(([id,name])=>new Option(t(...name),id)))
     choice.value=used.has(chosen)?chosen:''
     q('.artModes').setAttribute('aria-label',t('Show','Zeigen'))
-    q('.artModes').replaceChildren(...modes.filter(([id])=>id==='works'||Object.values(data.people).some(p=>p.kind===id)).map(([id,name])=>{
+    q('.artModes').replaceChildren(...modes.filter(([id])=>id==='works'||id==='atelier'||Object.values(data.people).some(p=>p.kind===id)).map(([id,name])=>{
       const b=button('',()=>choose(id),t(...name))
       b.setAttribute('aria-pressed',id===mode)
       return b
@@ -174,7 +175,7 @@ export function createArt(leave){
       x.known&&button('byLine',()=>show(x.person),facePath(x.person)&&image(facePath(x.person)+'-s'),make('span','',make('strong','',nameOf(x.person)),make('small','',dates(x.person)))),
       make('p','',t(...x.t)),
       museum&&make('div','museum',icon(Landmark),make('div','',make('small','',t('Today','Heute')),make('strong','',t(...museum.n)),make('span','',t(...museum.c)))),
-      make('div','artLinks',toMap(x),museum&&(x.url||museum.url)&&outward(x.url?t('Page of the museum','Seite des Museums'):t('Museum website','Website des Museums'),x.url||museum.url),google(x))),
+      make('div','artLinks',ateliers[x.id]&&button('mapLink',()=>paint(x),icon(Paintbrush),t('Watch it being painted','Beim Malen zusehen')),toMap(x),museum&&(x.url||museum.url)&&outward(x.url?t('Page of the museum','Seite des Museums'):t('Museum website','Website des Museums'),x.url||museum.url),google(x))),
       strip(x.known?t('More by ','Mehr von ')+nameOf(x.person):t('More from this time','Mehr aus dieser Zeit'),others.slice(0,x.known?9:6))]
   }
   function listen(id){
@@ -230,6 +231,21 @@ export function createArt(leave){
     one.focus({preventScroll:true})
   }
 
+  // The artist at work on this picture, over everything else.
+  let atelier
+  async function paint(x){
+    const [{createAtelier},data]=await Promise.all([import('./atelier.js'),ateliers[x.id]()])
+    if(!el.open||atelier)return
+    atelier=createAtelier(data,leaveEasel)
+    el.append(atelier)
+    atelier.start().catch(e=>{console.error(e);leaveEasel()})
+  }
+  function leaveEasel(){
+    atelier?.stop()
+    atelier?.remove()
+    atelier=null
+  }
+
   // The slide show leads through everything on the wall, or starts at one work.
   let shown=[]
   function startSlides(x){
@@ -274,7 +290,8 @@ export function createArt(leave){
   for(const b of slides.querySelectorAll('[data-by]'))b.onclick=()=>turn(+b.dataset.by)
   search.oninput=choice.onchange=()=>{filter();wall.scrollTop=0}
   const back=()=>{
-    if(!slides.hidden)endSlides()
+    if(atelier)leaveEasel()
+    else if(!slides.hidden)endSlides()
     else if(current)trail.length?show(trail.pop(),true):overview()
     else return false
     return true
@@ -289,6 +306,7 @@ export function createArt(leave){
     else turn(e.key==='ArrowLeft'?-1:1)
   })
   el.addEventListener('close',()=>{
+    leaveEasel()
     endSlides()
     for(const audio of one.querySelectorAll('audio'))audio.pause()
   })
@@ -299,7 +317,7 @@ export function createArt(leave){
     if(current)show(current,true)
     if(!slides.hidden)draw()
   })
-  /** Opens #art, #music, #art?work=ID and #art?person=KEY, also with #music. */
+  /** Opens #art, #music, #art?paint=ID for the artist at work, #art?work=ID and #art?person=KEY, also with #music. */
   el.start=async link=>{
     if(!data){
       data=await loadArt()
@@ -307,7 +325,7 @@ export function createArt(leave){
     }
     const query=new URLSearchParams(link.split('?')[1]),person=data.people[query.get('person')],work=data.works.find(w=>w.id===query.get('work'))
     // ?show=artists opens the artists at once.
-    mode=person?person.kind:link.startsWith('#music')?'musician':query.get('show')==='artists'?'artist':'works'
+    mode=person?person.kind:link.startsWith('#music')?'musician':query.get('show')==='artists'?'artist':query.get('show')==='atelier'||ateliers[query.get('paint')]?'atelier':'works'
     current=null
     search.value=''
     labels()
@@ -315,6 +333,8 @@ export function createArt(leave){
     if(!el.open)el.showModal()
     overview()
     if(person||work)show(person||work)
+    leaveEasel()
+    if(ateliers[query.get('paint')])await paint({id:query.get('paint')})
   }
   return el
 }

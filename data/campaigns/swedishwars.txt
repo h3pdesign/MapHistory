@@ -1,0 +1,96 @@
+# The wars between Denmark and Sweden from 1563 to 1679. Format in scripts/campaigns.py. data/campaigns/denmark.txt shares them.
+# Dates follow the Julian calendar, which both countries used. The later war of 1700 to 1721 has a map of its own.
+# Routes join documented stops. Their course in between, above all at sea, is approximate.
+# Sources: J. A. Fridericia, Adelsvældens sidste Dage (1894); S. A. Sørensen, Kjøbenhavns Belejring og Fyens Gjenerobring (1896);
+# Generalerne Friderich og Carl von Arenstorff (1889); Dansk Biografisk Leksikon; lex.dk; Store norske leksikon.
+title | Wars | Kriege
+side D | #b3262d | Denmark | Dänemark
+side S | #1d4f9e | Sweden | Schweden
+side N | #1f7a6d | Dutch, Brandenburgers and other allies of Denmark | Niederländer, Brandenburger und andere Verbündete Dänemarks
+
+= sevenyears1563 | 1563-1570 | 13.8,57.4,55 | Northern Seven Years' War 1563–70 | Dreikronenkrieg 1563–70
+D a 1563 | Frederik II | Friedrich II. | August–September 1563 | August–September 1563 | Helsingborg 12.694,56.046; Halmstad 12.858,56.674; Varberg 12.242,57.106; Älvsborg 11.9,57.685
+D a 1567 | Daniel Rantzau | Daniel Rantzau | October–December 1567 | Oktober–Dezember 1567 | Halmstad 12.858,56.674; Jönköping 14.162,57.782; Vadstena 14.89,58.448; Skänninge 15.086,58.394; Norrköping 16.18,58.59
+D r 1568 | Daniel Rantzau | Daniel Rantzau | January–February 1568 | Januar–Februar 1568 | Skänninge 15.086,58.394; Lake Sommen 15.2,58.0; Eksjö 14.97,57.667; Halmstad 12.858,56.674
+S a 1563 | Erik XIV | Erik XIV. | October 1563 | Oktober 1563 | Jönköping 14.162,57.782; Halmstad 12.858,56.674
+S a 1564 | Claude Collart | Claude Collart | February–March 1564 | Februar–März 1564 | Frösö 14.65,63.18; Stjørdal 10.92,63.47; Trondheim 10.395,63.43
+D s 1564 | Erik Munk | Erik Munk | April–May 1564 | April–Mai 1564 | Bergen 5.25,60.4; off Stad 5.0,62.2; Trondheim 10.4,63.46
+S a 1567 | Swedish army | Schwedisches Heer | February–May 1567 | Februar–Mai 1567 | Hamar 11.07,60.79; Oslo 10.746,59.908
+S a 1565 | Swedish army | Schwedisches Heer | August–October 1565 | August–Oktober 1565 | Varberg 12.242,57.106; Axtorna 12.6,57.04
+D a 1566 | Daniel Rantzau | Daniel Rantzau | Summer 1566 | Sommer 1566 | Halmstad 12.858,56.674; Bogesund 13.553,57.795; Skara 13.44,58.386; Lidköping 13.158,58.505
+
+= kalmar1611 | 1611-1613 | 14.2,56.9,55 | Kalmar War 1611–13 | Kalmarkrieg 1611–13
+D a 1611 | Christian IV | Christian IV. | April–August 1611 | April–August 1611 | Kristianopel 16.043,56.256; Brömsebro 15.999,56.3; Kalmar 16.356,56.66
+D a 1612 | Christian IV | Christian IV. | May 1612 | Mai 1612 | Varberg 12.242,57.106; Kungsbacka 12.075,57.488; Älvsborg 11.9,57.685
+S a 1611 | Gustavus Adolphus | Gustav Adolf | June 1611 | Juni 1611 | Kalmar 16.33,56.7; Kristianopel 16.043,56.256
+D s 1612 | Danish fleet | Dänische Flotte | June 1612 | Juni 1612 | Copenhagen 12.62,55.7; off Falsterbo 12.7,55.3; south of Bornholm 15.0,54.85; Öland 16.63,56.7
+
+= torstensson | 1643-1645 | 11.6,55.5,60 | Torstensson War 1643–45 | Torstenssonkrieg 1643–45
+S a 1643-1644 | Lennart Torstensson | Lennart Torstensson | December 1643–January 1644 | Dezember 1643–Januar 1644 | Trittau 10.4,53.615; Oldesloe 10.375,53.81; Kiel 10.135,54.323; Rendsburg 9.664,54.304; Flensburg 9.436,54.785; Haderslev 9.488,55.254; Kolding 9.474,55.492; Snoghøj 9.72,55.523
+S a 1644 | Gustav Horn | Gustaf Horn | February–April 1644 | Februar–April 1644 | Markaryd 13.59,56.46; Helsingborg 12.694,56.046; Landskrona 12.83,55.87; Lund 13.193,55.704; Malmö 13.0,55.605
+D s 1644 | Christian IV | Christian IV. | June–July 1644 | Juni–Juli 1644 | Copenhagen 12.62,55.7; off Møn 12.7,54.95; off Gedser 12.0,54.5; Kolberger Heide 10.42,54.47
+D s 1644 | Pros Mund | Pros Mund | October 1644 | Oktober 1644 | Copenhagen 12.62,55.7; off Møn 12.7,54.95; off Gedser 12.0,54.5; Fehmarn 11.25,54.55
+S s 1644 | Wrangel and Louis De Geer’s ships | Wrangel und Louis De Geers Schiffe | October 1644 | Oktober 1644 | Stockholm 18.2,59.33; Kalmar 16.4,56.65; Wismar 11.4,54.0; Fehmarn 11.25,54.55
+
+= war1657 | 1657 | 10.8,55,45 | War of 1657 | Krieg von 1657
+D a | Anders Bille | Anders Bille | June 1657 | Juni 1657 | Glückstadt 9.43,53.79; Bremervörde 9.142,53.485
+S a 1657 | Charles X Gustav and Wrangel | Karl X. Gustav und Wrangel | July–October 1657 | Juli–Oktober 1657 | Trittau 10.4,53.615; Itzehoe 9.516,53.925; Rendsburg 9.664,54.304; Flensburg 9.436,54.785; Haderslev 9.488,55.254; Kolding 9.474,55.492; Frederiksodde 9.752,55.566
+S a | Charles X Gustav’s march from Poland | Karls X. Gustav Marsch aus Polen | July 1657 | Juli 1657 | Thorn 18.6,53.01; Stettin 14.55,53.43; Trittau 10.4,53.615
+S a | Pehr Brahe | Pehr Brahe | July 1657 | Juli 1657 | Värnamo 14.05,57.185; Laholm 13.036,56.514; Båstad 12.85,56.427; Ängelholm 12.86,56.243
+D a | Frederik III’s army | Heer Friedrichs III. | October 1657 | Oktober 1657 | Ängelholm 12.86,56.243; Laholm 13.036,56.514; Kattarp 13.0,56.57; Halmstad 12.858,56.674
+D r | Frederik III’s army | Heer Friedrichs III. | October 1657 | Oktober 1657 | Halmstad 12.858,56.674; Knäred 13.317,56.523; Markaryd 13.59,56.46
+
+= ice1658 | 1658 | 10.9,55.25,75 | March across the Belts 1658 | Zug über die Belte 1658
+S a 1658 | Charles X Gustav | Karl X. Gustav | 30 January–11 February 1658 | 30. Januar–11. Februar 1658 | Hejls 9.6,55.375 @1658-01-30T05:00; Brandsø 9.71,55.355 @1658-01-30T08:00; Tybrind 9.834,55.384 @1658-01-30T11:00; Odense 10.388,55.396 @1658-01-31T12:00; Odense 10.388,55.396 @1658-02-04T22:00; Nyborg 10.79,55.312 @1658-02-05T06:00; Svendborg 10.61,55.06; Rudkøbing 10.71,54.937 @1658-02-05T20:00; Spodsbjerg 10.83,54.933 @1658-02-06T08:00; Grimstedgaard 11.09,54.875 @1658-02-06T13:00; Maribo 11.51,54.776; Sakskøbing 11.626,54.8 @1658-02-07T19:00; Guldborg 11.755,54.87; Vålse 11.88,54.91 @1658-02-08T18:00; Vålse 11.88,54.91 @1658-02-10T18:00; Stubbekøbing 12.045,54.888; Vordingborg 11.91,55.007 @1658-02-11T14:00; Vordingborg 11.91,55.007 @1658-02-13T12:00; Præstø 12.05,55.123; Køge 12.182,55.457 @1658-02-15T18:00; Høje Taastrup 12.27,55.645 @1658-02-17T18:00; Høje Taastrup 12.27,55.645 @1658-02-18T18:00; Roskilde 12.08,55.642 @1658-02-26T18:00
+S a 1658 | Carl Gustaf Wrangel | Carl Gustaf Wrangel | January–February 1658 | Januar–Februar 1658 | Brandsø 9.72,55.345 @1658-01-30T08:00; Tybrind 9.834,55.372 @1658-01-30T10:00; Assens 9.9,55.27; Nyborg 10.79,55.312 @1658-02-02T18:00; Nyborg 10.79,55.312 @1658-02-07T06:00; Rudkøbing 10.72,54.93; Nakskov 11.136,54.83 @1658-02-09T12:00; Sakskøbing 11.63,54.795; Stubbekøbing 12.045,54.888 @1658-02-11T14:00; Vordingborg 11.92,55.0 @1658-02-12T12:00
+! 1658-01-30T05:00 9.72,55.37,330 | Before dawn at the Little Belt | Vor Tagesanbruch am Kleinen Belt | A hard winter has frozen the sea. The king has farmers called in at two in the morning. They tell him that it is still freezing hard, and he decides to go by the island of Brandsø. | Ein harter Winter hat das Meer zufrieren lassen. Um zwei Uhr nachts lässt der König Bauern rufen. Sie melden, dass es stark friert, und er entscheidet sich für den Weg über die Insel Brandsø.
+! 1658-01-30T11:00 9.78,55.37,360 | Battle of Tybrind Vig | Gefecht in der Tybrind Vig | About 9,000 horsemen meet some 3,000 Danish soldiers and 1,500 armed farmers. Ice breaks and two Swedish companies vanish in the current, but Colonel Jens surrenders with his men. | Etwa 9.000 Reiter treffen auf rund 3.000 dänische Soldaten und 1.500 bewaffnete Bauern. Eis bricht, zwei schwedische Kompanien verschwinden in der Strömung, doch Oberst Jens ergibt sich mit seinen Leuten.
+! 1658-01-31T12:00 10.2,55.38,230 | The king enters Odense | Der König zieht in Odense ein | Funen falls within days. Only Captain Peder Bredal holds out with four ships frozen in off Nyborg. He has water poured over their sides, so that ice keeps the attackers from climbing up. | Fünen fällt binnen Tagen. Nur Kapitän Peder Bredal hält mit vier eingefrorenen Schiffen vor Nyborg stand. Er lässt Wasser über die Bordwände gießen, damit Eis die Angreifer am Entern hindert.
+! 1658-02-04T22:00 10.6,55.15,170 | Dahlberg has tested the ice | Dahlberg hat das Eis geprüft | At nine in the evening Erik Dahlberg returns from Lolland with his measurements of the ice. In Nyborg Wrangel and Corfitz Ulfeldt advise against the crossing. The king trusts Dahlberg. | Um neun Uhr abends kommt Erik Dahlberg mit seinen Messungen des Eises von Lolland zurück. In Nyborg raten Wrangel und Corfitz Ulfeldt vom Übergang ab. Der König vertraut Dahlberg.
+! 1658-02-06T08:00 10.98,54.92,280 | Out on the Great Belt | Hinaus auf den Großen Belt | It is thawing a little. About 2,000 riders set out from Langeland. Snow melts under the hooves, so that they can hardly tell ice from water. | Es taut ein wenig. Rund 2.000 Reiter brechen von Langeland auf. Der Schnee schmilzt unter den Hufen, sodass Eis und Wasser kaum zu unterscheiden sind.
+! 1658-02-06T13:00 11.05,54.88,280 | Ashore on Lolland | An Land auf Lolland | Shortly after noon the army reaches Grimstedgaard, today’s Frederiksdal. In the night citizens of Nakskov walk out with lanterns to offer the surrender of their fortress. | Kurz nach Mittag erreicht das Heer Grimstedgaard, das heutige Frederiksdal. In der Nacht ziehen Bürger von Nakskov mit Laternen hinaus, um ihre Festung zur Übergabe anzubieten.
+! 1658-02-08T18:00 11.65,54.86,230 | Quarters at Vålse on Falster | Quartier in Vålse auf Falster | The king waits for Wrangel with the infantry. Here he gives Langeland to Corfitz Ulfeldt, once the first man of the Danish realm. | Der König wartet auf Wrangel mit dem Fußvolk. Hier schenkt er Langeland dem einst mächtigsten Mann Dänemarks, Corfitz Ulfeldt.
+! 1658-02-11T14:00 11.95,54.95,260 | On Zealand | Auf Seeland | Charles X Gustav sets foot on Zealand at Vordingborg. Danish envoys are waiting there to ask for peace. | Karl X. Gustav betritt bei Vordingborg Seeland. Dort warten schon dänische Gesandte, um über Frieden zu verhandeln.
+! 1658-02-18T18:00 12.2,55.45,170 | Preliminary peace at Høje Taastrup | Vorfriede in Høje Taastrup | The Swedes stand two hours from Copenhagen. Denmark accepts the terms. | Die Schweden stehen zwei Wegstunden vor Kopenhagen. Dänemark nimmt die Bedingungen an.
+! 1658-02-26T18:00 12.6,56,60 | Peace of Roskilde | Friede von Roskilde | Denmark and Norway give up Scania, Halland, Blekinge, Bohuslän, Trondheim and Bornholm. | Dänemark und Norwegen treten Schonen, Halland, Blekinge, Bohuslän, Drontheim und Bornholm ab.
+clock | Calendar of the time, ten days behind today’s. Hours are approximate. | Kalender der Zeit, zehn Tage hinter dem heutigen. Uhrzeiten sind ungefähr.
+
+= copenhagen1658 | 1658-1660 | 11.2,55.5,70 | Siege of Copenhagen 1658–60 | Belagerung Kopenhagens 1658–60
+S s 1658 | Charles X Gustav | Karl X. Gustav | August 1658 | August 1658 | Kiel 10.18,54.38; off Langeland 10.95,54.75; Korsør 11.13,55.33
+S a 1658 | Charles X Gustav | Karl X. Gustav | August 1658 | August 1658 | Korsør 11.14,55.33; Ringsted 11.79,55.443; Copenhagen 12.545,55.672
+S a 1658 | Carl Gustaf Wrangel | Carl Gustaf Wrangel | August–September 1658 | August–September 1658 | Copenhagen 12.545,55.672; Hørsholm 12.5,55.88; Kronborg 12.61,56.036
+N s 1658 | Dutch fleet | Niederländische Flotte | October 1658 | Oktober 1658 | Vlie 5.0,53.35; off Jutland 7.5,56.2; off Skagen 10.7,57.85; Kattegat 11.6,56.8; the Sound 12.66,56.03; Copenhagen 12.62,55.7
+N a 1658 | Brandenburgers, Imperial troops and Poles | Brandenburger, Kaiserliche und Polen | September–December 1658 | September–Dezember 1658 | Trittau 10.4,53.615; Rendsburg 9.664,54.304; Flensburg 9.436,54.785; Kolding 9.474,55.492
+S a 1659 | Wrangel on Langeland and Lolland | Wrangel auf Langeland und Lolland | March–July 1659 | März–Juli 1659 | Nyborg 10.79,55.312; Rudkøbing 10.71,54.937; Nakskov 11.136,54.83
+S a 1659 | Charles X Gustav | Karl X. Gustav | April–May 1659 | April–Mai 1659 | Vordingborg 11.91,55.007; Nykøbing 11.873,54.769; Nakskov 11.136,54.83
+
+= gonge1658 | 1657-1676 | 12.25,55.45,75 | Svend Poulsen, the real Gøngehøvding | Svend Poulsen, der echte Gøngehøvding
+D a 1657 | Svend Poulsen’s dragoons | Svend Poulsens Dragoner | July 1657 | Juli 1657 | Laholm 13.036,56.514; Hallandsås 13.0,56.4
+D a 1658 | Svend Poulsen | Svend Poulsen | August–autumn 1658 | August–Herbst 1658 | Copenhagen 12.57,55.677; Næstved 11.76,55.23; Vordingborg 11.91,55.007
+D r 1658 | Svend Poulsen | Svend Poulsen | Late 1658 | Ende 1658 | Vordingborg 11.91,55.007; Stege 12.29,54.983
+D r 1658-1659 | Svend Poulsen | Svend Poulsen | Turn of the year 1658–59 | Jahreswechsel 1658/59 | Stege 12.29,54.983; Præstø 12.05,55.123; Køge 12.182,55.457; Copenhagen 12.57,55.677
+D a 1676 | Major Svend Poulsen | Major Svend Poulsen | July 1676 | Juli 1676 | Stevns 12.44,55.28; Copenhagen 12.57,55.677; Landskrona 12.83,55.87
+
+= norway1658 | 1657-1660 | 11.4,60.8,20 | War in Norway 1657–60 | Krieg in Norwegen 1657–60
+D a 1657 | Jørgen Bielke | Jørgen Bielke | Autumn 1657 | Herbst 1657 | Trondheim 10.395,63.43; Stjørdal 10.92,63.47; Frösö 14.65,63.18
+D s 1658 | Rosenkrantz and von Hoven | Rosenkrantz und von Hoven | September 1658 | September 1658 | Bergen 5.25,60.4; off Stad 5.0,62.2; Trondheim 10.4,63.46
+D a 1658 | Georg von Reichwein | Georg von Reichwein | September–December 1658 | September–Dezember 1658 | Christiania 10.746,59.908; Hamar 11.07,60.79; Dovre 9.25,62.0; Trondheim 10.395,63.43
+S a 1658 | Harald Stake | Harald Stake | September 1658–February 1659 | September 1658–Februar 1659 | Uddevalla 11.94,58.349; Halden 11.387,59.122
+S a 1660 | Lars Kagg | Lars Kagg | January–February 1660 | Januar–Februar 1660 | Strömstad 11.17,58.94; Halden 11.387,59.122
+
+= funen1659 | 1659 | 10.4,55.35,150 | Liberation of Funen 1659 | Befreiung Fünens 1659
+N s | De Ruyter’s fleet | De Ruyters Flotte | October 1659 | Oktober 1659 | Lübeck Bay 11.0,54.1; Langeland Belt 11.0,54.85; Slipshavn 10.86,55.28; Kerteminde 10.7,55.465
+D a | Hans Schack | Hans Schack | 31 October–14 November 1659 | 31. Oktober–14. November 1659 | Kerteminde 10.658,55.45; Odense 10.388,55.396; Nyborg 10.79,55.312
+N a | Ernst Albrecht von Eberstein | Ernst Albrecht von Eberstein | 4–14 November 1659 | 4.–14. November 1659 | Snoghøj 9.72,55.523; Middelfart 9.73,55.506; Odense 10.388,55.396; Nyborg 10.79,55.312
+
+= scanian | 1675-1679 | 13.6,55.9,75 | Scanian War 1675–79 | Schonischer Krieg 1675–79
+D s 1676 | Christian V | Christian V. | June 1676 | Juni 1676 | Copenhagen 12.62,55.7; the Sound 12.66,55.85; Råå 12.742,55.995
+D a 1676 | Christian V | Christian V. | July–August 1676 | Juli–August 1676 | Råå 12.742,55.995; Helsingborg 12.694,56.046; Landskrona 12.83,55.87; Kristianstad 14.157,56.029
+S a 1676 | Charles XI | Karl XI. | October–December 1676 | Oktober–Dezember 1676 | Markaryd 13.59,56.46; Ängelholm 12.86,56.243; Lund 13.193,55.704
+D s 1676 | Niels Juel, later Cornelis Tromp | Niels Juel, später Cornelis Tromp | April–June 1676 | April–Juni 1676 | Copenhagen 12.62,55.7; off Falsterbo 12.7,55.3; south of Bornholm 15.0,54.85; Visby 18.27,57.64; off Öland 16.75,56.2
+D s 1677 | Niels Juel | Niels Juel | June–July 1677 | Juni–Juli 1677 | off Gedser 12.0,54.5; off Møn 12.7,54.95; Køge Bay 12.45,55.4
+D a 1677 | Christian V | Christian V. | June–July 1677 | Juni–Juli 1677 | Landskrona 12.83,55.87; Malmö 13.0,55.605; Landskrona 12.83,55.87
+D a 1676-1677 | Ulrik Frederik Gyldenløve | Ulrik Frederik Gyldenløve | 1676–1677 | 1676–1677 | Halden 11.387,59.122; Uddevalla 11.94,58.349; Vänersborg 12.323,58.381; Marstrand 11.583,57.886
+D a 1676 | Jakob Duncan | Jakob Duncan | August 1676 | August 1676 | Kristianstad 14.157,56.029; Halmstad 12.858,56.674
+S a 1678 | Charles XI | Karl XI. | Summer 1678 | Sommer 1678 | Malmö 13.0,55.605; Kristianstad 14.157,56.029
+N a 1678 | Frederick William of Brandenburg | Friedrich Wilhelm von Brandenburg | September–November 1678 | September–November 1678 | Rügen 13.55,54.35; Stralsund 13.09,54.313; Greifswald 13.383,54.096

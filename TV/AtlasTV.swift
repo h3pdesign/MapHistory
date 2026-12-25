@@ -149,17 +149,18 @@ private struct AtlasMap: View {
             if projection.view.zoom>1.8,!model.chart.vector,model.chart.id.isEmpty || model.opacity<0.3 {
                 Rivers.draw(&ctx,projection,color:Color(hex:history ? BattleTone.river ?? "#2f7480":"#2f7480"))
             }
-            func stroke(_ legs:[Leg],_ color:Color,_ width:Double) {
+            func stroke(_ legs:[Leg],_ color:Color,_ full:Double) {
+                let less=slim(projection,full),width=full*less
                 for leg in legs {
                     let path=projection.path(leg.points)
-                    ctx.stroke(path,with:.color(Color(hex:"#ffffe9").opacity(0.8)),style:StrokeStyle(lineWidth:width+3,lineCap:.round,lineJoin:.round,dash:leg.dash))
-                    ctx.stroke(path,with:.color(color),style:StrokeStyle(lineWidth:width,lineCap:.round,lineJoin:.round,dash:leg.dash))
+                    ctx.stroke(path,with:.color(Color(hex:"#ffffe9").opacity(0.8)),style:StrokeStyle(lineWidth:width+3*less,lineCap:.round,lineJoin:.round,dash:leg.dash.map { $0*CGFloat(less) }))
+                    ctx.stroke(path,with:.color(color),style:StrokeStyle(lineWidth:width,lineCap:.round,lineJoin:.round,dash:leg.dash.map { $0*CGFloat(less) }))
                 }
             }
             if let tour,let sample {
-                let whole=projection.path(tour.route.points)
-                ctx.stroke(whole,with:.color(Color(hex:"#19373d").opacity(0.75)),style:StrokeStyle(lineWidth:5,dash:[7,10]))
-                ctx.stroke(whole,with:.color(Color(hex:"#fff9de")),style:StrokeStyle(lineWidth:2.5,dash:[7,10]))
+                let whole=projection.path(tour.route.points),less=slim(projection,2.5)
+                ctx.stroke(whole,with:.color(Color(hex:"#19373d").opacity(0.75)),style:StrokeStyle(lineWidth:5*less,dash:[7*less,10*less]))
+                ctx.stroke(whole,with:.color(Color(hex:"#fff9de")),style:StrokeStyle(lineWidth:2.5*less,dash:[7*less,10*less]))
                 stroke(sample.done,tour.ink,4.5)
                 let p=projection.point(sample.location),vessel=tour.route.expedition.vessel(sample.mode,tour.stop+1),wide=100*ShipSize.of(projection)
                 stops(ctx:&ctx,projection,tour.route.stops.enumerated().map { ($1,tour.ink,$0==tour.stop,$0>tour.stop) },names:true,
@@ -308,6 +309,12 @@ enum ShipSize {
     private static func near(_ p:WorldProjection)->Double {min(1.5,max(0.75,0.8*pow(p.radius/DrawnPicture.points/350,0.3)))}
     static func of(_ p:WorldProjection)->Double {DrawnPicture.points*percent/100*near(p)}
     static func stops(_ p:WorldProjection)->Double {sqrt(percent/60*near(p))}
+}
+
+/// How much thinner a journey of the given width is drawn from afar, as slim() in src/vectorMap.js.
+private func slim(_ p:WorldProjection,_ width:Double)->Double {
+    let size=p.radius/DrawnPicture.points*Double.pi/180
+    return max(min(1,DrawnPicture.points*0.5/width),0.28+0.72*max(0,min(1,log2(size/4)/7)))
 }
 
 /// Where the ships of the shown journeys stand.
