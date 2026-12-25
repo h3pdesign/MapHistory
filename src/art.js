@@ -3,6 +3,7 @@ import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {music,setMusic} from './music.js'
 import {openLink} from './links.js'
+import {goBack,leaving} from './trail.js'
 import {creditOf,loadArt,yearText} from './artData.js'
 import {ateliers} from './ateliers/index.js'
 import {personPage} from './personPage.js'
@@ -140,6 +141,7 @@ export function createArt(leave){
     }
   }
   function choose(id){
+    leaving()
     mode=id
     choice.value=''
     search.value=''
@@ -214,10 +216,11 @@ export function createArt(leave){
     }),near.length&&make('section','more',make('h3','',t('From the same time','Aus derselben Zeit')),make('div','faces',...near.map(x=>tile({x}))))]
   }
   function show(x,returning){
+    if(!returning)leaving()
     if(current&&!returning)trail.push(current)
     current=x
-    const around=found.findIndex(i=>i.x===x),step=by=>button('',()=>{trail=[];current=null;show(found[around+by].x)},by<0&&icon(ChevronLeft),by<0?t('Previous','Zurück'):t('Next','Weiter'),by>0&&icon(ChevronRight))
-    const bar=make('nav','artBar',button('',()=>trail.length?show(trail.pop(),true):overview(),icon(ArrowLeft),trail.length?nameOf(trail.at(-1)):t('Overview','Übersicht')),make('span','spacer'))
+    const around=found.findIndex(i=>i.x===x),step=by=>button('',()=>{trail=[];show(found[around+by].x,true)},by<0&&icon(ChevronLeft),by<0?t('Previous','Zurück'):t('Next','Weiter'),by>0&&icon(ChevronRight))
+    const bar=make('nav','artBar',button('',()=>{if(trail.length)return goBack();leaving();overview()},icon(ArrowLeft),trail.length?nameOf(trail.at(-1)):t('Overview','Übersicht')),make('span','spacer'))
     if(around>=0){
       const [before,after]=[step(-1),step(1)]
       before.disabled=!around
@@ -233,12 +236,15 @@ export function createArt(leave){
 
   // The artist at work on this picture, over everything else.
   let atelier
-  async function paint(x){
+  async function paint(x,leave=goBack){
+    leaving()
     const [{createAtelier},data]=await Promise.all([import('./atelier.js'),ateliers[x.id]()])
     if(!el.open||atelier)return
-    atelier=createAtelier(data,leaveEasel)
+    atelier=createAtelier(data,leave)
+    atelier.leave=leave
+    atelier.work=x
     el.append(atelier)
-    atelier.start().catch(e=>{console.error(e);leaveEasel()})
+    atelier.start().catch(e=>{console.error(e);leave()})
   }
   function leaveEasel(){
     atelier?.stop()
@@ -290,9 +296,8 @@ export function createArt(leave){
   for(const b of slides.querySelectorAll('[data-by]'))b.onclick=()=>turn(+b.dataset.by)
   search.oninput=choice.onchange=()=>{filter();wall.scrollTop=0}
   const back=()=>{
-    if(atelier)leaveEasel()
+    if(atelier)atelier.leave()
     else if(!slides.hidden)endSlides()
-    else if(current)trail.length?show(trail.pop(),true):overview()
     else return false
     return true
   }
@@ -317,6 +322,19 @@ export function createArt(leave){
     if(current)show(current,true)
     if(!slides.hidden)draw()
   })
+  el.place=()=>{
+    const was={mode,current,trail:[...trail],search:search.value,period:choice.value,work:atelier?.work,leave:atelier?.leave}
+    return async()=>{
+      mode=was.mode
+      labels()
+      search.value=was.search
+      choice.value=was.period
+      drawWall()
+      trail=was.trail
+      if(was.current)show(was.current,true)
+      if(was.work)await paint(was.work,was.leave)
+    }
+  }
   /** Opens #art, #music, #art?paint=ID for the artist at work, #art?work=ID and #art?person=KEY, also with #music. */
   el.start=async link=>{
     if(!data){
@@ -334,7 +352,7 @@ export function createArt(leave){
     overview()
     if(person||work)show(person||work)
     leaveEasel()
-    if(ateliers[query.get('paint')])await paint({id:query.get('paint')})
+    if(ateliers[query.get('paint')])await paint({id:query.get('paint')},leaveEasel)
   }
   return el
 }
