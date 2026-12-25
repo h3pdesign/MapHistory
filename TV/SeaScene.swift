@@ -28,6 +28,8 @@ struct SeaPlan: Decodable {
         /// A steel ship has funnels (place, height, width) and trains her main guns: place, bearing, reach, length in front of the centre and size.
         let steel,small,german,stands,low:Bool?
         let funnels,barrels:[[Double]]?
+        /// The flight deck of a carrier: its fore and aft end, height and width.
+        let flight:[Double]?
         /// A ship of oars or a galleon. She fights with arrows, with arquebuses (shot), with guns over the bow, or with these and broadsides (all).
         /// She may set her sails for a time only (from, to, how much) and rows gently while held alongside another ship.
         let arms:String?
@@ -37,7 +39,11 @@ struct SeaPlan: Decodable {
         let tower,bow:[Double]?
     }
     /// A phase of a battle over a wide sea, a few minutes in waters of its own. Some ships are left out there.
-    struct Scene:Decodable {let away:[Int]}
+    struct Scene:Decodable {
+        let away:[Int]
+        /// Seconds of the battle that it shows.
+        let long:Double
+    }
     /// A ship or a place, and the view of it: distance, bearing and height in degrees.
     struct Shot:Decodable {
         let t:Double?
@@ -92,7 +98,11 @@ struct SeaPlan: Decodable {
     let rams:[[Double]]
     /// Pots of fire fly with the arrows.
     let fireArrows:Bool
-    private enum CodingKeys:CodingKey {case scenes,pace,beams,rams,fireArrows,step,start,gale,wind,winds,approach,flight,size,anchored,lanterns,coast,shoal,nations,ensigns,jack,waves,sky,guns,moon,ships,shots,views}
+    /// Aircraft, in battles that play in scenes.
+    let planes:[AirWing.Flight]
+    /// Ships that burn oil make little smoke.
+    let oil:Bool
+    private enum CodingKeys:CodingKey {case planes,oil,scenes,pace,beams,rams,fireArrows,step,start,gale,wind,winds,approach,flight,size,anchored,lanterns,coast,shoal,nations,ensigns,jack,waves,sky,guns,moon,ships,shots,views}
     init(from decoder:Decoder) throws {
         let c=try decoder.container(keyedBy:CodingKeys.self)
         step=try c.decode(Double.self,forKey:.step);start=try c.decode(Double.self,forKey:.start)
@@ -104,6 +114,7 @@ struct SeaPlan: Decodable {
         jack=try c.decode(Int.self,forKey:.jack)
         waves=try c.decode([[Double]].self,forKey:.waves);sky=try c.decode([[Double]].self,forKey:.sky);guns=try c.decode([[Double]].self,forKey:.guns)
         scenes=try c.decodeIfPresent([Scene].self,forKey:.scenes) ?? [];pace=try c.decodeIfPresent(Double.self,forKey:.pace) ?? 24000
+        planes=try c.decodeIfPresent([AirWing.Flight].self,forKey:.planes) ?? [];oil=try c.decodeIfPresent(Bool.self,forKey:.oil) ?? false
         beams=try c.decodeIfPresent([[Double]].self,forKey:.beams) ?? []
         rams=try c.decodeIfPresent([[Double]].self,forKey:.rams) ?? [];fireArrows=try c.decodeIfPresent(Bool.self,forKey:.fireArrows) ?? false
         moonless=(try? c.decode(Bool.self,forKey:.moon))==false
@@ -200,6 +211,7 @@ final class SeaScene {
     @ObservationIgnored private var booms:[Int:Double]=[:]
     @ObservationIgnored private var through=matrix_identity_double4x4
     @ObservationIgnored private var time=0.0
+    @ObservationIgnored private var air:AirWing?
 
     init?(_ id:String) {
         guard let plan:SeaPlan=CollectionFiles.read("battle-"+id+".sea"),let kits:SeaPlan.Kits=CollectionFiles.read("sea/kits"),
@@ -219,6 +231,7 @@ final class SeaScene {
         if w.count==6 {light.waves=(w[0],w[1],w[2],w[3],w[4],w[5])}
         light.wind=SIMD2(Float(-sin(plan.wind*rad)),Float(cos(plan.wind*rad)))
         light.shoalAt=SIMD4(0,0,Float(1/plan.size[0]),Float(1/plan.size[1]))
+        if !plan.planes.isEmpty {air=AirWing(plan.planes,ships:plan.ships,seconds:plan.scenes.map(\.long)) { [weak self] i,t in self?.place(i,t) }}
     }
 
     // Where the ships are ---------------------------------------------------------
@@ -453,7 +466,7 @@ final class SeaScene {
         for (i,ship) in plan.ships.enumerated() {
             guard let funnels=ship.funnels,!funnels.isEmpty,let s=ships[i] else {continue}
             let d=hypot(s.at.x-eye.x,s.at.z-eye.z)
-            guard d<=4600 else {continue}
+            guard d<=(plan.oil ? 1500:4600) else {continue}
             let speed=speed(i,t)
             guard ease(speed/90)>=0.2 else {continue}
             let often=d<1300 ? 6.5:d<2600 ? 2.6:1,wide=d<1300 ? 1:d<2600 ? 1.5:2.2,shift=(Double(i)*0.37).truncatingRemainder(dividingBy:1),fast=speed/plan.pace*1000
@@ -463,7 +476,7 @@ final class SeaScene {
             for k in a...b {
                 // Smoke of the last moments starts where the ship was then, so that it trails evenly at any frame rate.
                 let f=funnels[k%funnels.count],born=mix(from,to,some())
-                puff(.dark,s.point([f[0],f[1]+1,0])+aft*(to-born),SIMD3(0,5+some()*2,0),born,8+some()*5,f[2]*0.75*wide,(18+some()*9)*small*wide)
+                puff(.dark,s.point([f[0],f[1]+1,f.count>3 ? f[3]:0])+aft*(to-born),SIMD3(0,5+some()*2,0),born,(8+some()*5)*(plan.oil ? 0.3:1),f[2]*(plan.oil ? 0.4:0.75)*wide,(18+some()*9)*small*wide*(plan.oil ? 0.3:1))
             }
         }
     }
@@ -630,6 +643,10 @@ final class SeaScene {
             if !arrows.isEmpty {arrows=Self.quiver}
             fight(t,clock-45,clock,false)
         }else {fight(t,clock-(still ? 0:dt),clock,true)}
+        if let air {
+            let long=plan.scenes[scene(t)].long
+            air.effects(jumped ? max(floor(t),t-45/long):lastT,t,clock:{ self.clock-(t-$0)*long },eye:eye,boom:jumped ? nil:boom,puff)
+        }
         light.flash=0
         for (i,ship) in plan.ships.enumerated() {
             guard let blast=ship.blast,t>=blast,let at=place(i,blast-0.002) else {continue}
@@ -649,6 +666,11 @@ final class SeaScene {
         lastT=t
         for i in plan.ships.indices where plan.ships[i].steel==true {train(i,t,dt,jumped)}
         fleet(t,eye,target,far,size,dark,playing)
+        air?.draw(t) { kind,at,turn in
+            let d=simd_distance(at,eye),q=turn.vector
+            guard d<9000 else {return}
+            berths[Berth(name:kind,detail:d<240 ? 2:d<900 ? 1:0,steel:true),default:[]]+=[at.x,at.y,at.z,0,q.x,q.y,q.z,q.w,0,0,0,0].map(Float.init)
+        }
         wrecks(t);search(t,dark)
         // One shadow map around the ship or place in view
         shadowView=nil;light.shadowOn=0

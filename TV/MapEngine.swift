@@ -18,13 +18,15 @@ struct MapFrame: Equatable, Sendable {
     var moving=false
     /// Height at the lower edge that the credits or the hint cover. The maps write their date above it.
     var foot=0.0
+    /// Size of ships and stops in percent.
+    var shipSize=60.0,shipStyle="solid"
     var boxes:[Box]=[]
     struct Box:Equatable,Sendable {let left,top,right,bottom:Double;var text=""}
 
     fileprivate var values:[String:Any] {
         ["chart":chart,"area":area,"lang":german ? "de":"en","globe":globe,"lon":lon,"lat":lat,"tilt":tilt,"zoom":zoom,"w":width,"h":height,"scale":scale,"dpr":density,
          "alpha":alpha,"river":river,"years":years,"extent":extent,"heard":heard,"voyage":voyage,"clock":clock,"history":history,"noRoutes":!routes,"noRoads":!roads,"europeRoads":europeRoads,"noSmall":!smallTowns,"rails":rails,"faiths":["protestant":protestant,"catholic":catholic],
-         "foot":foot,"ice":ice,"boxes":boxes.map { [$0.left,$0.top,$0.right,$0.bottom,$0.text] as [Any] }]
+         "foot":foot,"shipSize":shipSize,"shipStyle":shipStyle,"ice":ice,"boxes":boxes.map { [$0.left,$0.top,$0.right,$0.bottom,$0.text] as [Any] }]
     }
 }
 struct MapPicture: @unchecked Sendable {
@@ -82,6 +84,7 @@ final class MapEngine: @unchecked Sendable {
     private let canvas=MapCanvas()
     private var code:JSValue?
     private var last:MapFrame?
+    private var kept:CGImage?
 
     init(folder:URL,show:@escaping @Sendable (MapPicture)->Void,hear:@escaping @Sendable (MapMessage,[Int:CGImage])->Void) {
         self.folder=folder;self.show=show;self.hear=hear
@@ -109,6 +112,15 @@ final class MapEngine: @unchecked Sendable {
     func play(_ file:String,_ id:String) {add { _=$0.code?.invokeMethod("play",withArguments:[file,id]) }}
     /// Chooses an inventor, and one of the works, once the map of the inventors is there.
     func person(_ key:String,_ work:String?) {add { _=$0.code?.invokeMethod("person",withArguments:[key,work ?? ""]) }}
+    /// The picture of a vessel, drawn by src/ships.js.
+    func ship(_ name:String,wide:Int,left:Bool,style:String,done:@escaping @Sendable (CGImage)->Void) {
+        add {
+            $0.kept=nil
+            _=$0.code?.invokeMethod("ship",withArguments:[name,wide,left,style])
+            if let image=$0.kept {done(image)}
+            $0.kept=nil
+        }
+    }
     func closeCard() {add { _=$0.code?.invokeMethod("show",withArguments:[]) }}
     private func add(_ job:@escaping @Sendable (MapEngine)->Void) {gate.withLock {jobs.append(job);gate.signal()}}
 
@@ -184,6 +196,8 @@ final class MapEngine: @unchecked Sendable {
             }catch {NSLog("Maps: %@",String(describing:error))}
         }
         let log:@convention(block) (String)->Void={NSLog("Maps: %@",$0)}
+        let ship:@convention(block) (Int)->Void={ [weak self] in self?.kept=canvas.image($0) }
+        set("keep",ship)
         set("buffer",keep);set("run",run);set("shape",shape);set("font",font);set("word",word);set("measure",measure);set("close",close);set("trim",trim)
         set("read",read);set("after",after);set("redraw",redraw);set("post",post);set("log",log)
         js.setObject(native,forKeyedSubscript:"native" as NSString)

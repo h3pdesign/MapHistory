@@ -339,7 +339,7 @@ for i,r in enumerate(events):
         beside.discard((r[0],r[9]));events[i]=(*r[:2],r[2]+'ï',*r[3:])
 assert not beside,beside
 # Castles and palaces: their events in the files of other themes. Its own file adds the rest.
-beside={(1020,'Habsburg Castle'),(1268,'Koldinghus guards the border'),(1808,'Koldinghus burns'),(1142,'The Hospitallers receive the Krak'),(1160,'Absalon’s castle at Copenhagen'),(1197,'Richard builds Château Gaillard'),(1202,'An earthquake damages the Krak'),(1204,'Château Gaillard falls and Normandy becomes French'),
+beside={(1020,'Habsburg Castle'),(1062,'The archbishop abducts the king'),(1268,'Koldinghus guards the border'),(1808,'Koldinghus burns'),(1142,'The Hospitallers receive the Krak'),(1160,'Absalon’s castle at Copenhagen'),(1197,'Richard builds Château Gaillard'),(1202,'An earthquake damages the Krak'),(1204,'Château Gaillard falls and Normandy becomes French'),
         (1217,'The Templars build Château Pèlerin'),(1271,'The Krak surrenders to Baybars'),(1283,'Edward I builds castles in north Wales'),(1291,'The last castles are abandoned'),(1309,'The Grand Master moves to Marienburg'),
         (1448,'Berlin rises against the elector’s palace'),(1462,'Siege of the northern castles'),(1464,'Cannon break Bamburgh Castle'),(1498,'A garden painted in the castle'),(1517,'A new palace for Romorantin'),(1521,'Luther hides at the Wartburg'),
         (1540,'Château of Chambord'),(1585,'Kronborg is completed'),(1624,'Louis XIII builds a hunting lodge at Versailles'),(1625,'Frederiksborg Castle is completed'),(1631,'Swedes storm the castle of Würzburg'),(1651,'Oranienburg Palace'),
@@ -625,6 +625,10 @@ for letter,beside in (('ŝ',{(int(e[:4]),e[5:]) for p in inventors for e in p[2]
             beside.discard((r[0],r[9]))
             if letter not in r[2]:events[i]=(*r[:2],r[2]+letter,*r[3:])
     assert not beside,beside
+# The map of the inventors also shows the other inventions made in the German lands of its years.
+for i,r in enumerate(events):
+    if '9' in r[2] and 'd' in r[2] and 'ŝ' not in r[2] and 1800<=r[0]<=1945:
+        events[i]=(*r[:2],r[2]+'ŝ',*r[3:])
 # Specials on the steam engine, the diesel engine and rockets: the events data/specials.txt names.
 for part in (root/'data/specials.txt').read_text().split('\n= ')[1:]:
     letter=part.split('|')[1]
