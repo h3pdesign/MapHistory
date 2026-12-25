@@ -43,7 +43,31 @@ const izumrud={L:110.9,B:12.2,paint:russia,deck:[[0,6.6],[.24,4],[.86,5.4]],guns
 const svetlana={L:101,B:13,paint:russia,deck:[[0,7],[.84,5]],guns:[],single:[[.11,7.2,0,'s6'],[.9,5.2,180,'s6']],funnels:[[.4,3,2.6,19],[.49,3,2.6,19],[.58,3,2.6,19]],masts:[[.26,36,'p',0],[.7,36,'p',0]],houses:[[.24,.34,6,7,2.4]],bridge:[.27,9.4,1],battery:[[.34,.66,2,4.4,'c6'],[.36,.66,4,7.2,'q3']],boats:[.36,.62,9]}
 const steamer={L:145,B:16.8,paint:{...russia,grey:[.3,.28,.22]},deck:[[0,9.4],[.18,7.6],[.86,9.2]],guns:[],single:[[.08,9.6,0,'q4'],[.93,9.4,180,'q4']],funnels:[[.42,4.4,3.6,25],[.55,4.4,3.6,25]],masts:[[.2,42,'p',0],[.75,42,'p',0]],houses:[[.28,.68,12,7.6,2.8],[.3,.62,10,10.4,2.6]],bridge:[.31,13,1],boats:[.36,.62,13.2]}
 
-export const steel2={mikasa,shikishima,fuji,nisshin,kasuga,asama,izumo,yakumo,azuma,chitose,naniwa,niitaka,destroyer,borodino,oslyabya,sissoi,navarin,nakhimov,nikolai,ushakov,apraxin,oleg,aurora,donskoi,monomakh,izumrud,svetlana,steamer,
+// Wood and iron, 1864 and 1866: steam and sail, guns behind ports along the side. old leaves out scuttles and wireless.
+const white=[.6,.58,.5],rig=(L,high,...at)=>at.map(([f,k])=>[f,high*k,'r',high*k*.45])
+const frigate={old:1,L:64,B:13.2,paint:{hull:[.02,.02,.022],grey:[.05,.05,.052],band:[4.1,5.9,white],deck:[.36,.27,.16]},deck:[[0,8]],guns:[],funnels:[[.4,2,2,13]],masts:rig(64,46,[.2,.92],[.5,1],[.8,.8]),
+  battery:[[.13,.87,13,4.1,'cm'],[.16,.34,4,8.1,'q3'],[.6,.84,5,8.1,'q3']],boats:[.43,.72,9.4]}
+const jylland=at(frigate,{L:64.2,B:13.2,funnels:[[.42,2.1,2.1,14]]})
+const juel=at(frigate,{L:58.6,B:13,funnels:[[.42,2.1,2.1,14]],battery:[[.14,.86,12,4.1,'cm'],[.16,.34,4,8.1,'q3'],[.6,.84,4,8.1,'q3']]})
+const radetzky=at(frigate,{L:63,B:12.6,battery:[[.15,.85,10,4.1,'cm'],[.18,.32,3,8.1,'q3'],[.62,.82,3,8.1,'q3']]})
+const corvette=at(frigate,{L:53.4,B:11.6,deck:[[0,6.2]],paint:{...frigate.paint,band:[2.6,4.2,white]},funnels:[[.42,1.8,1.8,11.5]],masts:rig(53,38,[.2,.92],[.5,1],[.8,.8]),battery:[[.16,.84,8,2.6,'cm']],boats:[.5,.7,7.4]})
+const aviso={old:1,L:62.8,B:9.4,paint:{hull:[.02,.02,.022],grey:[.05,.05,.052],deck:[.36,.27,.16]},deck:[[0,5]],guns:[],single:[[.14,5.2,0,'q4'],[.88,5.2,180,'q4']],funnels:[[.4,2,2,13],[.55,2,2,13]],masts:rig(62,30,[.22,1],[.74,.95]),paddles:[.475,9,7.4],boats:[.6,.7,6.2]}
+const cannonboat={old:1,L:43.3,B:7,paint:aviso.paint,deck:[[0,3.4]],guns:[],single:[[.16,3.5,0,'q4'],[.62,3.5,180,'q4'],[.84,3.5,180,'q4']],funnels:[[.46,1.4,1.4,8.6]],masts:rig(43,22,[.22,1],[.52,1.05],[.8,.85]),boats:[.55,.7,4.4],small:1}
+const twodecker=at(frigate,{L:77.7,B:16.3,deck:[[0,10.8]],paint:{...frigate.paint,band:[3.3,5.1,white]},funnels:[[.4,2.4,2.4,17]],masts:rig(78,56,[.18,.92],[.5,1],[.8,.78]),battery:[[.12,.88,16,3.3,'cm'],[.12,.88,16,6.9,'cm'],[.16,.34,5,10.9,'q3'],[.6,.86,6,10.9,'q3']],boats:[.44,.7,12.4]})
+// Austrian ironclads were black, each with a funnel of another colour. The Italians were painted light grey.
+const austrian=funnel=>({hull:[.016,.016,.018],grey:[.04,.04,.042],deck:[.36,.27,.16],funnel}),italian={hull:[.27,.285,.29],grey:[.25,.265,.27],deck:[.36,.27,.16],funnel:[.22,.2,.17]}
+const ferdinand={old:1,L:83.8,B:16,ram:1,paint:austrian([.5,.47,.4]),deck:[[0,6.6]],guns:[],funnels:[[.42,2.6,2.6,15]],masts:rig(84,34,[.2,.95],[.52,1],[.82,.8]),battery:[[.28,.76,8,2.7,'cm']],single:[[.1,6.7,0,'q4'],[.91,6.7,180,'q4']],boats:[.5,.7,8]}
+const kaisermax=at(ferdinand,{L:70.8,B:13.8,deck:[[0,6.2]],masts:rig(71,38,[.2,.95],[.52,1],[.82,.8]),battery:[[.2,.8,11,2.6,'cm']]})
+const drache=at(kaisermax,{L:70.1,B:13.9,battery:[[.2,.8,10,2.6,'cm']]})
+const reditalia={old:1,L:99.6,B:16.8,ram:1,paint:italian,deck:[[0,7]],guns:[],funnels:[[.36,2.6,2.6,16],[.46,2.6,2.6,16]],masts:rig(100,46,[.2,.95],[.55,1],[.82,.8]),battery:[[.18,.84,13,2.9,'cm']],single:[[.1,7.1,0,'s6'],[.92,7.1,180,'s6']],boats:[.58,.76,8.4]}
+const mariapia=at(reditalia,{L:81.2,B:15.2,funnels:[[.44,3,2.8,16]],masts:rig(81,42,[.2,.95],[.55,1],[.82,.8]),battery:[[.2,.82,11,2.8,'cm']]})
+const palestro=at(mariapia,{L:64.8,B:12.9,deck:[[0,6]],funnels:[[.45,2.2,2.2,13]],masts:rig(65,34,[.2,.95],[.55,1],[.82,.8]),battery:[[.42,.6,2,2.4,'cm']],single:[[.12,6.1,0,'s6'],[.9,6.1,180,'s6']]})
+const affondatore={old:1,L:93.9,B:12.2,ram:4,paint:italian,deck:[[0,4.2]],guns:[[.22,0,4.5,0,'u10'],[.78,0,4.5,180,'u10']],funnels:[[.44,2.4,2.4,13],[.53,2.4,2.4,13]],masts:[[.34,24,'p',12],[.66,24,'p',12]],houses:[[.38,.6,5,4.2,2.4]],bridge:[.37,6.6,1],boats:[.56,.66,6.8]}
+const terribile=at(mariapia,{L:65.8,B:14.4,deck:[[0,6]],funnels:[[.45,2.4,2.4,14]],masts:rig(66,36,[.2,.95],[.55,1],[.82,.8]),battery:[[.26,.76,8,2.4,'cm']]})
+
+export const steel2={frigate,jylland,juel,radetzky,corvette,aviso,cannonboat,twodecker,ferdinand,habsburg:at(ferdinand,{paint:austrian([.35,.05,.035])}),kaisermax:at(kaisermax,{paint:austrian([.5,.32,.05])}),juan:at(kaisermax,{paint:austrian([.05,.12,.32])}),
+  eugen:at(kaisermax,{paint:austrian([.06,.22,.08])}),drache:at(drache,{paint:austrian([.34,.31,.27])}),salamander:at(drache,{paint:austrian([.3,.14,.04])}),reditalia,mariapia,carignano:at(mariapia,{L:75.8,B:15.1}),palestro,affondatore,terribile,
+  mikasa,shikishima,fuji,nisshin,kasuga,asama,izumo,yakumo,azuma,chitose,naniwa,niitaka,destroyer,borodino,oslyabya,sissoi,navarin,nakhimov,nikolai,ushakov,apraxin,oleg,aurora,donskoi,monomakh,izumrud,svetlana,steamer,
   kamchatka:at(steamer,{L:85,B:15.2,deck:[[0,8],[.2,6],[.84,7.6]],funnels:[[.48,4,3.2,20]],masts:[[.22,34,'p',0],[.72,34,'p',0]],houses:[[.34,.62,10,6,5]],bridge:[.37,11,1],boats:[.42,.58,11.4]}),
   ruDestroyer:at(destroyer,{L:64,B:6.4,paint:russia})}
-export const gunTypes2={n6:[5.4,4.8,2.3,2,5.2,.17,120],cm:[1.4,1.4,1.2,1,1.8,.3,40]}
+export const gunTypes2={u10:[7,7,2.6,2,2.6,.34,140],n6:[5.4,4.8,2.3,2,5.2,.17,120],cm:[1.4,1.4,1.2,1,1.8,.3,40]}
