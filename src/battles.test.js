@@ -6,7 +6,7 @@ import {fleetOf} from './fleet.js'
 import {sceneFleet} from './seaScenes.js'
 import {isSteel} from './steelShip.js'
 import {modelOf,lookOf} from './shipModel.js'
-import {battleOf,battles} from './battles/index.js'
+import {battleOf,battles,loadBattle} from './battles/index.js'
 
 for(const entry of battles){
   test(entry.id+' has consistent battle data',async()=>{
@@ -149,4 +149,14 @@ test('every battle is tied to its event in History of the World',()=>{
   const rows=pages.flatMap((_,i)=>JSON.parse(readFileSync(new URL(`index-${i}.json`,folder))))
   const linked=new Set(rows.map(battleOf).filter(Boolean).map(b=>b.id))
   assert.deepEqual([...linked].sort(),battles.map(b=>b.id).sort())
+})
+
+test('ships keep their names in German unless the battle translates them',async()=>{
+  for(const {id} of battles.filter(b=>b.sea)){
+    const {de,sea}=await loadBattle(id)
+    for(const {name,label} of sea.ships)for(const text of [name,label])assert.ok(Object.hasOwn(de,text),`${id}: ${text}`)
+  }
+  const {de}=await loadBattle('jutland')
+  assert.equal(de.Defence,'Defence')
+  assert.equal(de['HMS Defence'],'HMS Defence')
 })
