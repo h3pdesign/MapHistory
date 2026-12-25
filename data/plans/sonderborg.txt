@@ -1,0 +1,5 @@
+# Sønderborg Castle
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+r|3|1557||~|-||every:segment;footway,path,pedestrian,steps,service,track;15;9.784958,54.906566 9.784670,54.906362 9.784268,54.906236 9.783813,54.906209 9.783374,54.906283 9.783018,54.906449 9.782800,54.906680 9.782752,54.906942 9.782882,54.907194 9.783170,54.907398 9.783572,54.907524 9.784027,54.907551 9.784466,54.907477 9.784822,54.907311 9.785040,54.907080 9.785088,54.906818
+b|0|1557||~|Sønderborg Castle|Schloss Sonderburg|with:9.783534,54.906935,2591|A castle on the sound of Als since the 12th century. King Christian II was held here from 1532 to 1549.|Seit dem 12. Jahrhundert eine Burg am Alsensund. König Christian II. wurde hier von 1532 bis 1549 festgehalten.
+a|1|1557||~|Castle court|Schlosshof|l:9.78392,54.90695

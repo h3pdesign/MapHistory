@@ -1,0 +1,14 @@
+# Berlin Palace
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+o|3|2020||~|-||every:land_use;garden,flowerbed,orchard,vineyard,grass;25;13.400509,52.518055 13.401336,52.518242 13.402065,52.518521 13.403837,52.517045 13.403229,52.516837 13.402866,52.516472 13.402342,52.516211 13.401839,52.516101 13.401161,52.516101 13.400521,52.516260 13.400030,52.516557 13.399805,52.516843 13.399721,52.517240 13.399572,52.517438
+r|3|2020||~|-||every:segment;footway,path,pedestrian,steps,service,track;15;13.400509,52.518055 13.401336,52.518242 13.402065,52.518521 13.403837,52.517045 13.403229,52.516837 13.402866,52.516472 13.402342,52.516211 13.401839,52.516101 13.401161,52.516101 13.400521,52.516260 13.400030,52.516557 13.399805,52.516843 13.399721,52.517240 13.399572,52.517438
+b|0|2020|||Berlin Palace|Berliner Schloss|with:13.400735,52.517215,14607|Elector Frederick II laid its foundation stone in 1443, Andreas Schlüter rebuilt it from 1698. East Germany blew it up in 1950. Its outer walls were built anew for the Humboldt Forum.|Kurfürst Friedrich II. legte 1443 den Grundstein, Andreas Schlüter baute es ab 1698 um. Die DDR sprengte es 1950. Die Fassaden entstanden für das Humboldt Forum neu.
+b|5|2020||~|-||every:part;*;6;13.401090,52.516244 13.400978,52.516268 13.400557,52.516564 13.399649,52.517322 13.399575,52.517393 13.399572,52.517438 13.399617,52.517477 13.401916,52.518494 13.402065,52.518521 13.402129,52.518495 13.403819,52.517107 13.403837,52.517045 13.403774,52.516999
+a|1|2020||~|Schlüterhof|Schlüterhof|at:13.402174,52.517383,3918
+a|2|2020||~|Stellahof|Stellahof|at:13.401538,52.517165,1249
+a|2|2020||~|Eosanderhof|Eosanderhof|l:13.401064,52.516958
+f|2|2020||~|Portal V|Portal V|l:13.401659,52.517823
+f|2|2020||~|Portal IV|Portal IV|l:13.401066,52.517555
+f|2|2020||~|Portal I|Portal I|l:13.402605,52.517021
+f|2|2020||~|Eosanderportal (Portal III)|Eosanderportal (Portal III)|l:13.400544,52.516726
+f|2|2020||~|Portal II|Portal II|l:13.402027,52.516760
