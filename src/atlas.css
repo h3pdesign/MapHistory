@@ -279,3 +279,6 @@
 .siteText{margin:8px 0;font-size:13px;line-height:1.45}
 .siteText p{margin:3px 0 0}
 .townSources{font-size:11px;color:var(--muted)}
+.shipSize{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:12px 0;font-size:12px;font-weight:500;cursor:pointer}
+.shipSize output{color:var(--muted)}
+.shipSize input[type=range]{flex:1 0 100%}
