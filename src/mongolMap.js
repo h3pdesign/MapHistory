@@ -170,7 +170,7 @@ export function mongolMap(draw){
     function names(mongol){
       ctx.textAlign='center'
       for(const r of realms){
-        if(steppe(r)!==mongol||view.together&&boxes.named?.has(r.name[german]))continue
+        if(steppe(r)!==mongol||view.cover?.has(r)||view.together&&boxes.named?.has(r.name[german]))continue
         const letters=Math.min(22,(mongol?11:8.5)+near*(mongol?2.4:1.9)),room=r.reach*size
         vector(...r.at,globe,spot,0);place(spot,0,at)
         const [x,y,z]=at

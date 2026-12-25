@@ -139,7 +139,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
     function realms(ours,chosen=()=>true){
       ctx.textAlign='center'
       for(const r of period.realms){
-        if(!r.name[german]||Boolean(r.kind)!==ours||!chosen(r)||hidden(r.kind,view,period)||view.together&&boxes.named?.has(r.name[german])||!spot(r,0))continue
+        if(!r.name[german]||Boolean(r.kind)!==ours||!chosen(r)||hidden(r.kind,view,period)||view.cover?.has(r)||view.together&&boxes.named?.has(r.name[german])||!spot(r,0))continue
         // Realms get their name once it fits into them.
         const large=Math.min(ours?22:15,(ours?10.5:9)+Math.max(0,Math.log2(r.reach*size/60))*(ours?2.4:1.3)),text=ours?r.name[german].toUpperCase():r.name[german]
         ctx.font=`${ours?'700':'italic 500'} ${large}px ${serif}`

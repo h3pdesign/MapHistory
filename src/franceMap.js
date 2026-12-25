@@ -132,7 +132,7 @@ export function franceMap(draw){
       ctx.font=`${style} ${letters}px ${serif}`
       if('letterSpacing' in ctx)ctx.letterSpacing=upper?letters*.08+'px':'0px'
       for(const p of items){
-        if(p.first>year||p.last<year||!spot(p,0))continue
+        if(p.first>year||p.last<year||view.cover?.has(p)||!spot(p,0))continue
         const [x,y]=at,whole=upper?p.name[german].toUpperCase():p.name[german],room=p.room*size*wider*.68
         const wide=text=>ctx.measureText(text).width,rows=wide(whole)>room?whole.split(' '):[whole],widest=Math.max(...rows.map(wide)),tall=rows.length*letters*1.15
         if(widest>room)continue

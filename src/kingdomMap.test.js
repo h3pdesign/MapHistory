@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {division,territory} from './kingdomMap.js'
+import {area,division,territory} from './kingdomMap.js'
+import {shape} from './vectorMap.js'
 
 const {units,rows}=JSON.parse(readFileSync(new URL('../public/denmark/map.json',import.meta.url)))
 const held=(from,to=from)=>{
@@ -47,4 +48,24 @@ test('the United States grow and no part belongs to two states in one year',()=>
   }
   // Every part but the Philippines has an owner once Alaska and Hawaii are states.
   assert.equal(territory(rows,[1960,1960]).owner.size,units.length-1)
+})
+const german=JSON.parse(readFileSync(new URL('../public/germany/map.json',import.meta.url)))
+test('the map of German history leads over the Empire from 962 to 1805',()=>{
+  const {covers}=german
+  assert.equal(covers[0][0],962)
+  assert.equal(covers.at(-1)[1],1805)
+  covers.slice(1).forEach((c,i)=>assert.equal(c[0],covers[i][1]+1))
+  for(const [first,,rings] of covers){
+    const {has}=area(rings.map(r=>shape(r,1000)))
+    for(const points of [[11.6,48.1],[8.7,50.1],[11.6,52.1]])assert.ok(has({points}),first+' '+points)
+    for(const points of [[2.3,48.9],[22.6,51.2],[12.6,55.7]])assert.ok(!has({points}),first+' '+points)
+  }
+})
+test('each land of the Empire has one name, and the Imperial Circles wait until 1512',()=>{
+  for(let year=962;year<=1805;year++){
+    const names=german.rows.filter(r=>r[0]<=year&&year<=r[1]&&r[5]).map(r=>r[5])
+    assert.equal(new Set(names).size,names.length,String(year))
+    assert.equal(names.some(n=>/Kreis/.test(n)),year>=1512,String(year))
+    if(year>=1157&&year<1701)assert.ok(names.includes('Brandenburg'),String(year))
+  }
 })

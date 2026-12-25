@@ -1,0 +1,59 @@
+"""Borders of the Holy Roman Empire and its territories from OpenHistoricalMap: python3 scripts/ohm.py SOURCES
+
+SOURCES holds planet.osm.pbf from https://planet.openhistoricalmap.org/planet/ (state of 2026-12-24), 1.5 GB. Writes
+SOURCES/ohm.geojson: every boundary of Central Europe that was in use between 900 and 1806, down to the level of counties, with its number in
+OpenHistoricalMap, first and last year, names, level and enclaves cut out. OpenHistoricalMap is CC0 except where a line
+names another licence. Boundaries with lines under CC BY-SA or a non-commercial licence are left out.
+Needs osmium and shapely 2.1, 5 GB of memory and about five minutes.
+
+germany.py and borders.py read the result with load(SOURCES).
+"""
+import json, re, sys
+from pathlib import Path
+
+import shapely
+from shapely.geometry import LineString, mapping, shape
+from shapely.ops import unary_union
+
+REGION = shapely.box(1.5, 40.8, 24, 57)
+
+def year(text):
+    found = re.match(r'\s*-?\d+', text or '')
+    return int(found[0]) if found else None
+def faces(lines):
+    """The area within the lines. A ring within a ring is an enclave."""
+    return shapely.build_area(unary_union([LineString(l) for l in lines]))
+def load(source):
+    """All boundaries as [first year, last year, level, English name, German name, area, number]."""
+    found = []
+    for f in json.load(open(Path(source) / 'ohm.geojson'))['features']:
+        p = f['properties']
+        found.append((p['first'], p['last'], p['level'], p['en'], p['de'], shape(f['geometry']), p['id']))
+    return found
+
+def extract(source):
+    import osmium
+    file, bounds = str(source / 'planet.osm.pbf'), []
+    for r in osmium.FileProcessor(file, osmium.osm.RELATION).with_filter(osmium.filter.KeyFilter('boundary')):
+        first, last = year(r.tags.get('start_date')), year(r.tags.get('end_date'))
+        if first is None or first >= 1806 or last is not None and last < 900 or r.tags.get('admin_level', '0') not in '02345': continue
+        bounds.append((r.id, first, last or 9999, dict(r.tags), [m.ref for m in r.members if m.type == 'w']))
+    need, ways, nodes, at = {w for *_, ws in bounds for w in ws}, {}, set(), {}
+    for w in osmium.FileProcessor(file, osmium.osm.WAY).with_filter(osmium.filter.IdFilter(need)):
+        ways[w.id] = [n.ref for n in w.nodes], w.tags.get('license', '')
+        nodes.update(ways[w.id][0])
+    for n in osmium.FileProcessor(file, osmium.osm.NODE).with_filter(osmium.filter.IdFilter(nodes)): at[n.id] = n.lon, n.lat
+    features = []
+    for ident, first, last, tags, members in bounds:
+        lines = [[at[n] for n in ways[w][0] if n in at] for w in members if w in ways]
+        lines = [l for l in lines if len(l) > 1]
+        if not any(1.5 < x < 24 and 40.8 < y < 57 for l in lines for x, y in l[::20]): continue
+        if any(re.search(r'\bSA\b|\bNC\b|share|noncommercial', text, re.I) for text in [tags.get('license', ''), *(ways[w][1] for w in members if w in ways)]): continue
+        area = shapely.set_precision(shapely.make_valid(faces(lines).simplify(.0008)) & REGION, 1e-5)
+        if area.area < .002: continue
+        name = tags.get('name', '')
+        features.append(dict(type='Feature', geometry=mapping(area), properties=dict(id=ident, first=first, last=last, level=tags.get('admin_level', ''), en=tags.get('name:en') or name, de=tags.get('name:de') or name)))
+    (source / 'ohm.geojson').write_text(json.dumps(dict(type='FeatureCollection', features=features), ensure_ascii=False), encoding='utf-8')
+    print(len(features), 'boundaries')
+
+if __name__ == '__main__': extract(Path(sys.argv[1]))

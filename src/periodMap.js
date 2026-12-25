@@ -123,6 +123,11 @@ export function periodMap(draw,{maps,prepare,release}){
       }
       if(layer)list.push([layer,{...view,years,together:true,theme:map,roads:null}])
     }
+    // The map of German history leads within the Empire. The others leave their older and coarser borders and names out there.
+    for(const [lead,{years}] of list){
+      const cover=lead.cover?.(years)
+      if(cover)for(const [layer,own] of list)if(layer!==lead)own.cover=cover
+    }
     return list
   }
   function base(ctx,view){

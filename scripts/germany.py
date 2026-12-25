@@ -1,17 +1,22 @@
 """Build the map of German history: python3 scripts/germany.py FOLDER
 
 FOLDER holds these files, all open data:
-  cliopatria.geojson       https://doi.org/10.5281/zenodo.24518977 (Seshat, CC BY 4.0), borders until 1805 and 1919
+  ohm.geojson              borders of the Empire and its territories from OpenHistoricalMap (CC0), made by scripts/ohm.py
+  cliopatria.geojson       https://doi.org/10.5281/zenodo.24518977 (Seshat, CC BY 4.0), borders until 961 and 1919, and
+                           where OpenHistoricalMap has none
   histogis/                single_files of https://github.com/acdh-oeaw/histogis-data (CC BY 4.0): Imperial Circles from
                            1512 to 1792, the German states from 1815 to 1918
   ne_10m_land, ne_10m_admin_0_countries, ne_10m_admin_1_states_provinces .geojson      Natural Earth (public domain)
   viabundus/               nodes.csv and edges.csv of Viabundus 2.1, zenodo.org/records/25012263 (CC BY 4.0)
   monuments.json           castles, palaces and monasteries in Germany from Wikidata (CC0), see MONUMENTS
-Needs shapely 2.1 and NumPy.
+Needs shapely 2.1 and NumPy. "python3 scripts/germany.py FOLDER borders" builds only the borders and keeps the towns and
+monuments, so it needs neither viabundus nor monuments.json.
 
-Each stage shows the borders of one year for a span of years. Cliopatria follows a coarse grid, so its lines are
-rounded. The duchies of 925 to 1180, the three kingdoms, the zones of 1945 within Baden-Württemberg and the border
-through Berlin are drawn by hand in LINES. src/kingdomMap.js draws the files: map.json, detail.json, monuments.json.
+Each stage shows the borders of one year for a span of years. From 962 the outer border and the territories come from
+OpenHistoricalMap, see limits() and territories(). Where it knows a territory only for a later time, SINCE carries it back.
+Cliopatria follows a coarse grid, so its lines are rounded. The duchies of 925 to 1180, the three kingdoms, the zones of 1945 within Baden-Württemberg and the border
+through Berlin are drawn by hand in LINES. src/kingdomMap.js draws the files: map.json, detail.json, monuments.json, and
+for each stage from 1260 to 1805 one like 1455.json with 1455-detail.json, see sheet().
 empire.json holds only the outer border of the Empire from 962 to 1805, for the maps of other themes.
 """
 import csv, gzip, json, multiprocessing, re, sys
@@ -24,6 +29,7 @@ import shapely
 from shapely.geometry import LineString, Point, box, shape
 from shapely.ops import linemerge, polygonize, unary_union
 
+import ohm
 from realms import pack, parts, smooth
 
 root = Path(__file__).resolve().parents[1]
@@ -37,6 +43,7 @@ STATUSES = dict(
     e=('#d9b64f', 'Kingdom and Empire', 'Königreich und Reich'), h=('#cf8a5b', 'Habsburg', 'Habsburg'), b=('#b58cc0', 'Bohemia and Luxembourg', 'Böhmen und Luxemburger'),
     w=('#7f9fc6', 'Wittelsbach: Bavaria and Palatinate', 'Wittelsbach: Bayern und Pfalz'), s=('#7fae78', 'Saxony', 'Sachsen'), p=('#8791a0', 'Brandenburg and Prussia', 'Brandenburg und Preußen'),
     g=('#c26a78', 'Hanover', 'Hannover'), m=('#d9cfa4', 'Smaller states', 'Kleinere Staaten'), c=('#c5ba8b', 'Imperial Circles without their large states', 'Reichskreise ohne ihre großen Staaten'),
+    q=('#a9c0c4', 'Church lands', 'Geistliche Gebiete'), i=('#cdb79a', 'Imperial Italy and Savoy', 'Reichsitalien und Savoyen'),
     o=('#c4a98c', 'Other lands of the Empire', 'Andere Länder des Reiches'), r=('#8fb6a6', 'Confederation of the Rhine', 'Rheinbund'), F=('#a48bc4', 'Annexed by France', 'Von Frankreich annektiert'),
     P=('#a9b0ba', 'Prussia outside the Empire or Confederation', 'Preußen außerhalb von Reich oder Bund'), L=('#cdbf9f', 'Frankish Middle Kingdom', 'Fränkisches Mittelreich'),
     d=('#d9b64f', 'German Empire and Weimar Republic', 'Deutsches Reich'), x=('#c9705c', 'Annexed in 1938 and 1939', '1938 und 1939 annektiert'), k=('#d9b64f', 'Federal Republic', 'Bundesrepublik'),
@@ -54,7 +61,7 @@ PERIODS = [
 LINES = dict(
     # The kingdoms of Burgundy and Italy, then the duchies, after maps of about 1000. Accurate to some tens of kilometres.
     burgundy=[[(4.3, 47.6), (5.6, 47.6), (6.8, 47.8), (7.5, 47.55), (8.05, 47.35), (8.3, 46.95), (8.3, 46.5), (7.9, 46.0), (7.0, 45.85), (6.8, 45.1), (7.1, 44.6), (6.95, 44.2), (7.5, 43.6)]],
-    italy=[[(6.8, 45.95), (7.9, 46.0), (8.45, 46.45), (9.2, 46.45), (10.1, 46.4), (10.45, 46.55), (11.1, 46.35), (11.7, 46.45), (12.4, 46.68), (13.7, 46.5), (13.75, 45.95), (13.7, 45.3)]],
+    italy=[[(6.8, 45.95), (7.9, 46.0), (8.45, 46.45), (9.2, 46.45), (10.1, 46.4), (10.45, 46.55), (11.1, 46.35), (11.7, 46.45), (12.4, 46.68), (13.7, 46.5), (13.75, 45.95), (13.6, 45.7), (13.3, 45.45)]],
     duchies=[
         [(3.0, 53.6), (7.0, 53.7), (6.95, 52.9), (6.8, 52.3), (6.75, 51.75), (7.0, 51.4), (7.35, 51.15), (7.55, 50.85), (7.35, 50.55), (7.35, 50.25), (7.1, 49.9), (7.1, 49.5), (7.3, 49.1), (7.15, 48.6), (6.95, 48.1), (6.8, 47.8), (5.6, 47.6), (4.3, 47.6)],
         [(7.55, 50.85), (8.1, 50.95), (8.65, 51.3), (9.35, 51.35), (9.9, 51.35), (10.45, 51.6), (11.5, 51.45), (11.95, 51.2)],
@@ -67,7 +74,7 @@ LINES = dict(
     neckar=[[(7.9, 48.9), (8.15, 48.93), (8.33, 48.9), (8.52, 48.85), (8.75, 48.72), (8.95, 48.62), (9.12, 48.6), (9.25, 48.58), (9.45, 48.53), (9.6, 48.45), (9.75, 48.33), (9.98, 48.3), (10.2, 48.2)]],
     berlin=[[(13.2, 52.72), (13.3, 52.655), (13.345, 52.625), (13.39, 52.625), (13.405, 52.555), (13.375, 52.535), (13.377, 52.508), (13.41, 52.504), (13.445, 52.5), (13.465, 52.48), (13.48, 52.45), (13.51, 52.42), (13.42, 52.405), (13.42, 52.36)]])
 DUCHIES = [('Saxony', 'Sachsen', 's', 9.6, 52.4), ('Franconia', 'Franken', 'e', 9, 50.1), ('Swabia', 'Schwaben', 'o', 9.2, 48.2), ('Bavaria', 'Bayern', 'w', 12, 48.5), ('Lotharingia', 'Lothringen', 'b', 5.9, 50.2),
-           ('Thuringia', 'Thüringen', 'm', 10.9, 51.0), ('Marches', 'Marken', 'p', 13, 52.2), ('Carinthia', 'Kärnten', 'h', 14.4, 46.9), ('Burgundy', 'Burgund', 'g', 5.8, 46.2), ('Italy', 'Italien', 'm', 10, 45), ('Italy', 'Italien', 'm', 11.3, 43.6)]
+           ('Thuringia', 'Thüringen', 'm', 10.9, 51.0), ('Marches', 'Marken', 'p', 13.3, 51.3), ('Carinthia', 'Kärnten', 'h', 14.4, 46.9), ('Burgundy', 'Burgund', 'g', 5.8, 46.2), ('Italy', 'Italien', 'i', 10, 45), ('Italy', 'Italien', 'i', 11.3, 43.6)]
 
 def solid(area): return shapely.set_precision(unary_union(parts(shapely.make_valid(area, method='structure', keep_collapsed=False), 'Polygon')), 1e-6)
 def natural(name): return json.load(open(source / f'{name}.geojson'))['features']
@@ -75,6 +82,7 @@ print('sources')
 everything = [f for f in natural('cliopatria') if f['properties']['ToYear'] >= 840 and f['properties']['FromYear'] <= 1939 and f['properties']['Type'] == 'POLITY']
 countries = {f['properties']['ADM0_A3']: shape(f['geometry']).buffer(0) for f in natural('ne_10m_admin_0_countries') if f['properties']['CONTINENT'] == 'Europe'}
 laender = {f['properties']['name']: shape(f['geometry']).buffer(0) for f in natural('ne_10m_admin_1_states_provinces') if f['properties']['adm0_a3'] == 'DEU'}
+switzerland = {f['properties']['name']: shape(f['geometry']).buffer(0) for f in natural('ne_10m_admin_1_states_provinces') if f['properties']['adm0_a3'] == 'CHE'}
 land = unary_union([(shape(f['geometry']).buffer(0) & window) for f in natural('ne_10m_land')])
 land = unary_union([p for p in parts(land, 'Polygon') if p.area > .0008])
 shore = land.boundary.buffer(.015, quad_segs=1)
@@ -102,101 +110,250 @@ def cut(area, *names):
     whole = shapely.prepared.prep(area)
     return [c for c in polygonize(net) if whole.contains(c.representative_point())]
 
-# States of Cliopatria within the Empire: status and names. The Electorate of Trier there is the Palatinate.
-HELD = {
-    'House of Habsburg': ('h', 'Habsburg', 'Habsburg'), 'Habsburg Monarchy': ('h', 'Habsburg', 'Habsburg'), 'Kingdom of Spain': ('h', 'Habsburg', 'Habsburg'), 'Iberian Union': ('h', '', ''), 'Duchy of Styria': ('h', 'Styria', 'Steiermark'),
-    'Kingdom of Bohemia': ('b', 'Bohemia', 'Böhmen'), 'House of Luxembourg': ('b', 'Luxembourg', 'Luxemburg'), 'Duchy of Luxembourg': ('b', 'Luxembourg', 'Luxemburg'), 'Margraviate of Moravia': ('b', 'Moravia', 'Mähren'),
-    'Duchy of Bavaria': ('w', 'Bavaria', 'Bayern'), 'House of Wittelsbach': ('w', 'Wittelsbach', 'Wittelsbach'), 'Electorate of Trier': ('w', 'Palatinate', 'Pfalz'),
-    'House of Ascania': ('s', 'Saxony', 'Sachsen'), 'Electorate of Saxony': ('s', 'Saxony', 'Sachsen'),
-    'Margraviate of Brandenburg': ('p', 'Brandenburg', 'Brandenburg'), 'Electorate of Brandenburg': ('p', 'Brandenburg', 'Brandenburg'), 'Brandenburg-Prussia': ('p', 'Brandenburg', 'Brandenburg'), 'Kingdom of Prussia': ('p', 'Prussia', 'Preußen'),
-    'Electorate of Hanover': ('g', 'Hanover', 'Hannover'), 'Kingdom of Hanover': ('g', 'Hanover', 'Hannover'),
-    'House of Hohenstaufen': ('e', 'Hohenstaufen', 'Staufer'), 'Swiss Confederation': ('o', 'Swiss Confederation', 'Eidgenossenschaft'), 'Duchy of Lorraine': ('o', 'Lorraine', 'Lothringen'), 'Duchy of Savoy': ('o', 'Savoy', 'Savoyen'), 'County of Savoy': ('o', 'Savoy', 'Savoyen'),
-    'Free County of Burgundy': ('o', 'Free County of Burgundy', 'Freigrafschaft Burgund'), 'County of Brabant': ('o', 'Brabant', 'Brabant'), 'County of Holland': ('o', 'Holland', 'Holland'), 'Duchy of Milan': ('o', 'Milan', 'Mailand'), 'Republic of Florence': ('o', 'Florence', 'Florenz'),
-    'Patriarchate of Aquileia': ('o', 'Aquileia', 'Aquileia'), 'Duchy of Burgundy': ('o', 'Burgundy', 'Burgund'), 'Dutch Republic': ('o', 'Dutch Republic', 'Niederlande'),
-    'Electorate of Baden': ('m', 'Baden', 'Baden'), 'Electorate of Württemberg': ('m', 'Württemberg', 'Württemberg'), 'Electorate of Hesse': ('m', 'Hesse', 'Hessen'), 'Electorate of Salzburg': ('m', 'Salzburg', 'Salzburg')}
 CIRCLES = dict(zip('bayerischer burgundischer frankischer kurrheinischer niederrheinisch-westfalischer niedersachsischer oberrheinischer obersachsischer osterreichischer schwabischer'.split(), [
     ('Bavarian Circle', 'Bayerischer Kreis'), ('Burgundian Circle', 'Burgundischer Kreis'), ('Franconian Circle', 'Fränkischer Kreis'), ('Electoral Rhine', 'Kurrheinischer Kreis'), ('Westphalian Circle', 'Westfälischer Kreis'),
     ('Lower Saxon Circle', 'Niedersächsischer Kreis'), ('Upper Rhenish Circle', 'Oberrheinischer Kreis'), ('Upper Saxon Circle', 'Obersächsischer Kreis'), ('Austrian Circle', 'Österreichischer Kreis'), ('Swabian Circle', 'Schwäbischer Kreis')]))
+
+# From OpenHistoricalMap. Territories that it has only from a later year, with the year from which they are shown here.
+# Their borders changed little in between.
+SINCE = {'Electorate of Mainz': 1260, 'Prince-Bishopric of Münster': 1260, 'Prince-Bishopric of Osnabrück': 1260, 'Prince-Bishopric of Hildesheim': 1260, 'Electorate of Cologne': 1260, 'Duchy of Lorraine': 1260,
+         'Duchy of Cleves': 1260, 'Duchy of Berg': 1260, 'County of Mark': 1260, 'County of Oldenburg': 1260, 'Duchy of Bar': 1260, 'Mecklenburg': 1260}
+OLD = ohm.load(source)
+@lru_cache(None)
+def old(name, year):
+    """A boundary of OpenHistoricalMap in a year."""
+    found = [solid(r[5]) for r in OLD if r[3] == name and r[0] <= year < r[1]]
+    if not found: raise KeyError(f'{name} in {year}')
+    return unary_union(found)
+def circle(name, year):
+    first, last = next(s for s in (('1512-01-01', '1554-12-31'), ('1555-01-01', '1647-12-31'), ('1648-01-01', '1791-12-31'), ('1792-01-01', '1792-12-31')) if year <= int(s[1][:4]) or s[0][:4] == '1792')
+    return gis(f'{name}__{first}_{last}')
+def without(area, *others): return solid(area - unary_union(others))
+def broad(area, wide=.03): return unary_union([p for p in parts(area.buffer(-wide).buffer(wide * 1.1) & area, 'Polygon') if p.area > .002])
+def crown(year): return circle('kreisfreies-gebiet', 1512) & box(11.5, 48, 20, 52.6)
+
+@lru_cache(None)
+def pomerania(): return old('Duchy of Pomerania', 1500) | old('Prince-Bishopric of Cammin', 1500)
+def bohemian(year):
+    """Moravia, before 1335 with the corner of Silesia that belonged to it."""
+    moravia = old('Moravia', 1600)
+    return moravia if year >= 1335 else moravia | (limits(year) & box(17, 49.3, 19.2, 50.6)) - old('Bohemia', 1600)
+# The Uckermark was Pomeranian until 1250. Its southern border by hand.
+UCKERMARK = shapely.Polygon([(13.2, 53.5), (13.3, 53.32), (13.42, 53.2), (13.58, 53.13), (13.8, 53.07), (14.0, 53.09), (14.15, 53.02), (14.35, 53.07), (14.7, 53.2), (14.9, 54), (13.3, 54)])
+
+@lru_cache(None)
+def limits(year):
+    """The Empire with Italy and Burgundy as long as they belonged to it."""
+    east = old('Brandenburg', 1405)
+    if year < 1201:
+        area = old('Holy Roman Empire', 1017 if 1002 <= year < 1017 else year)
+        # Brandenburg was won in 1157, Mecklenburg and Pomerania became fiefs by 1181.
+        if year >= 1157: area = area | (east - UCKERMARK) | old('Prince-Archbishopric of Magdeburg', 1200) | old('Lordship of Ruppin', 1475)
+        return solid(area.buffer(.02).buffer(-.02))
+    # OpenHistoricalMap has no border for 1660 to 1677, when it did not change.
+    late = old('Holy Roman Empire', 1650 if year < 1678 else year)
+    if year >= 1648: return late
+    circles = unary_union([circle(f'{n}-kreis', 1512) for n in CIRCLES] + [circle('kreisfreies-gebiet', 1512)])
+    swiss = old('Swiss Confederacy', 1700)
+    # Flanders west of the Scheldt and Artois were fiefs of France until 1529.
+    france = old('County of Artois', 1500) | (old('County of Flanders', 1720) | old('French Flanders', 1720) | box(2.4, 51, 3.35, 51.5)) - box(3.72, 50.75, 5, 52)
+    if year >= 1459:
+        # Metz, Toul and Verdun, Alsace, the Swiss and the Dutch left in 1648.
+        area = late | broad(without(circles, late)) | swiss
+        if year < 1529: area = area - france - box(1.5, 50.4, 3, 51)
+        return solid(area.buffer(.02).buffer(-.02))
+    # The kingdom of Burgundy lost Lyon in 1307 and the Dauphiné in 1349, Savoy and the Free County stayed. The Papal States and Venice were apart.
+    burgundy, first = old('Kingdom of Burgundy', 1170), old('Holy Roman Empire', 1170)
+    if year < 1378: rest = old('Kingdom of Burgundy', year)
+    else: rest = old('Savoyard state', max(year, 1390)) | old('Free County of Burgundy', 1500) | (old('Kingdom of Burgundy', 1360) & (swiss | box(5.3, 45.7, 8.6, 47.6)))
+    area = (first - burgundy) | rest | east | old('Mecklenburg', 1750) | pomerania() | old('Bohemia', 1600) | old('Moravia', 1600) | old('Lordship of Ruppin', 1475) | old('Prince-Archbishopric of Magdeburg', 1200)
+    if year >= 1260: area = area | old('Brandenburg', 1401)
+    if year >= 1335: area = area | crown(year)
+    area = area - old('Papal States', year) - old('Republic of Venice', max(year, 1210)) - france
+    return solid(unary_union([p for p in parts(area.buffer(.02).buffer(-.02), 'Polygon') if p.area > .3]))
 
 def early(year, mode=''):
     """The Empire without inner states until 1259: whole, in its kingdoms or in its duchies."""
     known, rows = realms(year), []
     if year < 911: rows.append(('e', 'East Francia', 'Ostfrankenreich', known['East Franks']))
-    else: area = known['Kingdom of Germany'] if year < 962 else max(parts(known['='], 'Polygon'), key=lambda p: p.area)
+    else: area = known['Kingdom of Germany'] if year < 962 else limits(year)
     if year < 870: rows.append(('L', 'Lotharingia and Italy', 'Lotharingien und Italien', known['Lotharingia']))
     if year < 911: return rows
     if not mode: return [('e', 'Kingdom of Germany', 'Königreich der Deutschen', area)]
     if year >= 1003:
-        bohemia = realms(1220)['Kingdom of Bohemia'] & area
-        rows.append(('b', 'Bohemia', 'Böhmen', bohemia)); area = solid(area - bohemia)
+        bohemia = old('Bohemia', 1600) | bohemian(year)
+        rows.append(('b', 'Bohemia', 'Böhmen', bohemia & area)); area = solid(area - bohemia)
+    if year >= 1157:
+        brandenburg = (old('Brandenburg', 1405) | old('Lordship of Ruppin', 1475)) - (UCKERMARK if year < 1250 else shapely.Point())
+        rows.append(('p', 'Brandenburg', 'Brandenburg', brandenburg & area)); area = solid(area - brandenburg)
+    if year >= 1181:
+        coast = pomerania() | (old('Brandenburg', 1405) & UCKERMARK)
+        rows += [('m', 'Mecklenburg', 'Mecklenburg', old('Mecklenburg', 1750) & area), ('m', 'Pomerania', 'Pommern', coast & area)]; area = solid(area - coast - old('Mecklenburg', 1750))
     if mode == 'kingdoms':
-        for piece in cut(area, 'burgundy', 'italy'):
-            c = piece.representative_point()
+        rows.append(('g', 'Kingdom of Burgundy', 'Königreich Burgund', old('Kingdom of Burgundy', year) & area)); area = solid(area - old('Kingdom of Burgundy', year))
+        for piece in cut(broad(area, .012), 'italy'):
+            if piece.area < .01: continue
             south = any(piece.contains(Point(*p)) for p in ((10, 45), (11.3, 43.6)))
-            west = piece.contains(Point(5.8, 46.2))
-            rows.append(('m', 'Kingdom of Italy', 'Königreich Italien', piece) if south else ('g', 'Kingdom of Burgundy', 'Königreich Burgund', piece) if west else
+            rows.append(('i', 'Kingdom of Italy', 'Königreich Italien', piece) if south else
                         ('e', 'Kingdom of Germany', 'Königreich der Deutschen', piece) if piece.area > 20 else ('e', '', '', piece))
         return rows
-    pieces = cut(area, 'duchies', *(['italy'] if year >= 962 else []), *(['burgundy'] if year >= 1003 else []))
     # Burgundy came to the Empire in 1033.
-    if year < 1033: pieces = [p for p in pieces if not p.contains(Point(5.8, 46.2))]
+    if year >= 1033:
+        burgundy = old('Kingdom of Burgundy', year) | (area & box(3, 42, 5.6, 47.9))
+        rows.append(('g', 'Burgundy', 'Burgund', burgundy & area)); area = solid(area - burgundy)
+    pieces = cut(broad(area, .012) if year >= 962 else area, 'duchies', *(['italy'] if year >= 962 else []))
     seeds = [(d, Point(*d[3:])) for d in DUCHIES]
     named = [(next((d for d, p in seeds if piece.contains(p)), None), piece) for piece in pieces]
     # Small pieces beside the lines belong to the duchy with the longest common border.
     whole = defaultdict(list)
     for d, piece in named:
-        if d is None: d = max(((piece.boundary & q.boundary.buffer(.01)).length, i) for i, (e, q) in enumerate(named) if e)[1]; d = named[d][0]
+        if d is None:
+            shared, near = max(((piece.boundary & q.boundary.buffer(.01)).length, i) for i, (e, q) in enumerate(named) if e)
+            d = named[near][0] if shared else DUCHIES[6]
         whole[d[:3]].append(piece)
     return rows + [(status, en, de, unary_union(p)) for (en, de, status), p in whole.items()]
 
-def middle(year):
-    """States of Cliopatria from 1260 to 1458."""
-    known = realms(year)
-    limit = known['='] - unary_union([a for n, a in known.items() if n == 'Teutonic Order' or n.startswith('Duch') and ('Poland' in n or 'Silesia' in n or 'Masovia' in n or n in ('Duchy of Opole', 'Duchy of Głogów', 'Duchy of Sandomierz', 'Duchy of Jawor', 'Duchy of Legnica', 'Duchy of Bytom', 'Duchy of Racibórz'))])
-    limit = solid(max(parts(limit, 'Polygon'), key=lambda p: p.area))
-    rows = [(*HELD[n], a & limit) for n, a in known.items() if n in HELD and (a & limit).area > .02]
-    if year == 1340:
-        # The Wittelsbach held Brandenburg from 1323 to 1373. Cliopatria gives them one area.
-        rows = [r for r in rows if r[1] != 'Brandenburg']
-        for en, de, side in (('Brandenburg', 'Brandenburg', box(0, 50.5, 30, 60)), ('Bavaria', 'Bayern', box(0, 40, 30, 50.5))): rows.append(('w', en, de, known['Margraviate of Brandenburg'] & limit & side))
-    rest = limit - unary_union([a for *_, a in rows]).buffer(.01)
-    # The minor states of Germany, without those of Italy and Burgundy.
-    for piece in cut(rest, 'italy', 'burgundy'):
-        south = piece.representative_point().y < 46.4 and piece.representative_point().x > 7
-        rows.append(('o' if south or piece.representative_point().x < 6.6 and piece.representative_point().y < 47.6 else 'm', '', '', piece))
-    return rows
+# Boundaries that hold several territories, or that lie within one of another name.
+WHOLES = re.compile('Circle|Kreis|Holy Roman|Bohemian Crown|^Kingdom|Voivod|Commonwealth|Union|Swedish Empire|Republic of Venice|Burgundian State|Prussia|Brandenburg|Savoyard|Gubernium|Directory|Gottorp|Swiss|Netherlands|Royal|'
+    'Moravia|^Bohemia|Silesia|Lusatia|Carniola|Krnov|Austria|Bavaria|Upper Palatinate|Hanover|Wolfenb|Electorate of Saxony|Duchy of Saxony|Saxe-Wittenberg|Hesse|Bremen-Verden|Styria|Carinthia|Ens|Istria|Triest|Champagne|Papal|Aprutium|Schleswig$|Swedish Pomerania|Province')
+LOW = re.compile('Flanders|Brabant|Holland|Hainaut|Artois|Namur|Luxembourg|Limburg|Mechelen|Guelders|Friesland|Drenthe|Zeeland|Utrecht|Overijssel|Groningen|Cambr|Tourn|Zutphen')
+CHURCH = re.compile('Prince-|Princely|Bishop|Abbey|Provost|Priory|Electorate of (Mainz|Cologne|Trier)|Duchy of Westphalia|Teutonic|Recklinghausen|Eichsfeld|Erfurt')
+FIRST = re.compile(r"^(the |Republic of |Signoria of |State of |Grand |Free and Hanseatic City of |Free Imperial City of |Imperial City of |Prince-Archbishopric of |Prince-Bishopric of |Prince-Provostry of |Princely Abbey of |Imperial Abbey of |Imperial County of |Princely County of |Electorate of |Archduchy of |Duchy of |Principality of |Margraviate of |Burgraviate of |Landgraviate of |Free County of |Imperial Lordship of |Wild- and Rhinegraviate of |County of |Lordship of |Bauernrepublik )+")
+ERST = re.compile(r'^(das |Republik |Signoria von |Staat |Großherzogtum |Duchia di |Ducato di |Estado de |Freie Reichsstadt |Freie und Hansestadt |Reichsstadt |Freie Stadt |Erzstift |Hochstift |Fürstbistum |Fürsterzbistum |Erzbistum |Bistum |Fürstpropstei |Fürststift |Reichsabtei |Fürstabtei |Reichskloster |Reichsgrafschaft |Kurfürstentum |Erzherzogtum |Herzogtum |Fürstentum |Markgrafschaft |Burggrafschaft |Landgrafschaft |Freigrafschaft |Grafschaft |Herrschaft |Bauernrepublik )+')
+SPELLING = {'Nuremberg': 'Nürnberg', 'Cologne': 'Köln', 'Lorraine': 'Lothringen', 'Cleves': 'Kleve', 'Liège': 'Lüttich', 'Savoy': 'Savoyen', 'Milan': 'Mailand', 'Mantua': 'Mantua', 'Tuscany': 'Toskana', 'Genoa': 'Genua', 'Basel': 'Basel', 'Westphalia': 'Westfalen', 'East Frisia': 'Ostfriesland', 'Burgundy': 'Burgund', 'Pomerania': 'Pommern', 'Florence': 'Florenz', 'Siena': 'Siena', 'Pisa': 'Pisa', 'Verona': 'Verona', 'Golden Ambrosian Republic': 'Mailand', 'Asti': 'Asti', 'Lucca': 'Lucca', 'Massa': 'Massa', 'Oneglia': 'Oneglia', 'Piombino': 'Piombino', 'Santa Fiora': 'Santa Fiora', 'Bonndorf': 'Bonndorf',
+            'Saint Blaise Abbey': 'Sankt Blasien', 'Swedish Wismar': 'Schwedisch-Wismar', 'Three Bishoprics': 'Drei Bistümer', 'Anhalt-Köthen': 'Anhalt-Köthen', 'Salm-Salm': 'Salm-Salm'}
+def names(en, de):
+    en, de = re.sub(r' \(.*', '', FIRST.sub('', en)), ERST.sub('', de)
+    if en == 'Golden Ambrosian Republic': en = 'Milan'
+    return en, SPELLING.get(en, de)
 
-def circled(year, circles):
-    """The Empire with the shape of its Imperial Circles, and the large states from Cliopatria within them."""
-    known, span = realms(year), {1512: '1512-01-01_1554-12-31', 1555: '1555-01-01_1647-12-31', 1648: '1648-01-01_1791-12-31', 1792: '1792-01-01_1792-12-31'}[circles]
-    # Savoy and the Italian lands had left the business of the Empire.
-    north = window - box(1, 40, 14, 46.05) - box(1, 40, 6.9, 46.55)
-    areas = {n: gis(f'{n}-kreis__{span}') & north for n in CIRCLES}
-    free = gis(f'kreisfreies-gebiet__{span}') & north
-    swiss = free & box(5.5, 45, 10.8, 48)
-    crown = gis('kreisfreies-gebiet__1512-01-01_1554-12-31') & box(11.5, 48, 20, 52.6)
-    limit = solid(unary_union([*areas.values(), free, crown]))
-    rows = []
-    if year < 1548: rows.append(('o', 'Swiss Confederation', 'Eidgenossenschaft', swiss))
-    limit -= swiss
-    known = {'Electorate of Saxony': realms(1770)['Electorate of Saxony'], **known}
-    if year < 1635: rows.append(('b', 'Bohemia', 'Böhmen', crown) if year < 1526 else ('h', 'Bohemia and Silesia', 'Böhmen und Schlesien', crown))
-    for name in ('Dutch Republic', 'Electorate of Trier', 'Duchy of Bavaria', 'Electorate of Saxony', 'House of Ascania', 'Electorate of Brandenburg', 'Brandenburg-Prussia', 'Kingdom of Prussia', 'Electorate of Hanover', 'Kingdom of Hanover',
-                 'Duchy of Lorraine', 'Electorate of Baden', 'Electorate of Württemberg', 'Electorate of Hesse', 'Electorate of Salzburg'):
-        if name in known and not (name == 'Dutch Republic' and year >= 1648): rows.append((*HELD[name], known[name] & limit))
-    for name in ('Brandenburg-Prussia', 'Kingdom of Prussia'):
-        if name in known: rows.append(('P', 'Duchy of Prussia' if year < 1701 else '', 'Herzogtum Preußen' if year < 1701 else '', known[name] - limit.buffer(.12)))
-    if year >= 1742:
-        # Prussia took Silesia. The strips left between the two sources go with it.
-        rest = crown - known['Kingdom of Prussia']
-        rows.append(('p', '', '', rest - rest.buffer(-.15).buffer(.17))); crown = rest & rest.buffer(-.15).buffer(.17)
-    if year >= 1635: rows.append(('h', 'Bohemia and Silesia' if year < 1740 else 'Bohemia', 'Böhmen und Schlesien' if year < 1740 else 'Böhmen', crown))
-    rows.append(('h', 'Austria', 'Österreich', areas.pop('osterreichischer')))
-    low = areas.pop('burgundischer')
-    names = ('Netherlands', 'Niederlande') if year < 1581 else ('Spanish Netherlands', 'Spanische Niederlande') if year < 1714 else ('Austrian Netherlands', 'Österreichische Niederlande')
-    rows.append(('h', *names, low) if year < 1794 else ('F', '', '', low))
-    if year >= 1798: rows.insert(0, ('F', 'Left bank of the Rhine', 'Linkes Rheinufer', next(known[n] for n in ('French Directory', 'French Consulate', 'First French Empire') if n in known) & limit))
-    return rows + [('c', *CIRCLES[n], a) for n, a in areas.items()] + [('c', '', '', limit)]
+# First and last year of each stage from 1260 to 1805 and the year of its borders.
+TERRITORIAL = [(1260, 1272, 1265), (1273, 1322, 1290), (1323, 1372, 1340), (1373, 1401, 1380), (1402, 1414, 1408), (1415, 1454, 1440), (1455, 1476, 1475), (1477, 1511, 1500), (1512, 1528, 1520), (1529, 1547, 1540),
+               (1548, 1580, 1560), (1581, 1617, 1600), (1618, 1647, 1630), (1648, 1679, 1670), (1680, 1700, 1690), (1701, 1741, 1725), (1742, 1771, 1770), (1772, 1794, 1780), (1795, 1802, 1798), (1803, 1805, 1804)]
+def territories(year):
+    """The Empire with its territories from 1260 to 1805. Earlier rows win over later ones."""
+    limit, known, rows = limits(year), realms(year), []
+    def add(status, en, de, area): rows.append((status, en, de, solid(area)))
+    def inside(status, en, de, area): add(status, en, de, area & limit)
+    # Brandenburg and Prussia. The Wittelsbach held the march from 1323, the Luxembourg from 1373.
+    ruler = 'w' if 1323 <= year < 1373 else 'b' if 1373 <= year < 1415 else 'p'
+    name = 'Brandenburg' if year < 1618 else 'Brandenburg-Prussia' if year < 1701 else 'Kingdom of Prussia'
+    held = old(name, max(year, 1401 if year < 1401 else 1400))
+    title = ('Brandenburg', 'Brandenburg') if year < 1701 else ('Prussia', 'Preußen')
+    inside(ruler, *title, held)
+    if year >= 1618: add('P', *(('Duchy of Prussia', 'Herzogtum Preußen') if year < 1701 else ('', '')), broad(without(held, limit), .02))
+    # The Teutonic Order held the Neumark from 1402 to 1454.
+    if 1402 <= year < 1455: inside('o', 'Neumark', 'Neumark', without(old('Brandenburg', 1401), held))
+    # Bohemia, with Silesia from 1335 and the Lusatias until 1635.
+    ruler, lands = 'b' if year < 1526 else 'h', crown(year)
+    bohemia, moravia = old('Bohemia', 1600), old('Moravia', 1600)
+    upper, lower = old('Margraviate of Upper Lusatia', 1700), old('Margraviate of Lower Lusatia', 1700)
+    inside(ruler, 'Bohemia', 'Böhmen', bohemia); inside(ruler, 'Moravia', 'Mähren', moravia if year >= 1335 else bohemian(year))
+    if year < 1477: lower = lower | (limit & old('Electorate of Saxony', 1430) & box(13.7, 52.05, 14.7, 52.5))
+    if year >= 1319 and year < 1635: inside(ruler, 'Upper Lusatia', 'Oberlausitz', upper)
+    if year >= 1367 and year < 1635: inside(ruler, 'Lower Lusatia', 'Niederlausitz', lower)
+    if year >= 1335:
+        silesia = without(lands | (limit & (box(16.5, 49.4, 20, 52.2) | (box(14.95, 51.4, 15.6, 52) if year < 1472 else shapely.Point()))), bohemia, moravia, upper, lower)
+        inside(ruler, 'Silesia' if year < 1742 else 'Austrian Silesia', 'Schlesien' if year < 1742 else 'Österreichisch-Schlesien', silesia if year < 1742 else broad(without(silesia, held), .05))
+        # Strips that are left between the two sources go to Prussia.
+        if year >= 1742: inside('p', '', '', silesia)
+    # The Habsburg lands: Austria and Styria from 1282, Carinthia and Carniola from 1335, Tyrol from 1363.
+    alps = old('Austrian Circle', 1520)
+    if year < 1363:
+        tyrol = alps & gis('gefurstete-grafschaft-tirol-mit-dem-lande-vorarlberg__1815-06-09_1860-10-20')
+        south = [(alps & gis(f'{n}__1849-03-05_1867-12-21') - tyrol, *t) for n, *t in (('herzogtum-karnten', 'Carinthia', 'Kärnten'), ('herzogtum-krain', 'Carniola', 'Krain'))]
+        inside('o', 'Tyrol', 'Tirol', tyrol)
+        for area, *title in south: inside('h' if year >= 1335 else 'o', *title, area)
+        inside('h' if year >= 1282 else 'b', 'Austria', 'Österreich', without(alps, tyrol, *[a for a, *_ in south]))
+    else: inside('h', 'Austria', 'Österreich', old('Austrian Circle', year) if year >= 1512 else alps)
+    # The Low Countries under Burgundy, then under the Habsburgs. The Dutch Republic from 1581.
+    low = circle('burgundischer-kreis', max(year, 1512))
+    church = solid(unary_union([r[5] for r in OLD if r[0] <= year < r[1] and r[3] in ('Prince-Bishopric of Liège', 'Princely Abbey of Stavelot-Malmedy', 'Duchy of Bouillon')] + [shapely.Point()]))
+    if 1581 <= year < 1648: inside('o', 'Dutch Republic', 'Niederlande', old('Republic of the Seven United Netherlands', year))
+    if 1430 <= year < 1477: inside('o', 'Burgundian Netherlands', 'Burgundische Niederlande', old('Burgundian State', max(year, 1470)) - church - box(1, 40, 9, 48.6))
+    elif year >= 1477:
+        # With the edge that is left between the two sources.
+        low = low | (limit & box(1.5, 49.8, 4.5, 51.6)) - old('Kingdom of France', 1650)
+        title = ('Netherlands', 'Niederlande') if year < 1581 else ('Spanish Netherlands', 'Spanische Niederlande') if year < 1714 else ('Austrian Netherlands', 'Österreichische Niederlande')
+        inside('h', *title, low - church - (box(1, 40, 9, 48.6) if year < 1548 else shapely.Point()))
+    swiss = old('Swiss Confederacy', 1700)
+    if year < 1548: inside('h' if year >= 1493 else 'o', 'Free County', 'Freigrafschaft', unary_union([shapely.Polygon(p.exterior) for p in parts(old('Free County of Burgundy', 1500), 'Polygon')]) - swiss)
+    # The Swiss: the old cantons, then with their allies until they left the Empire in 1648.
+    if 1315 <= year < 1415:
+        # The first cantons in their present borders, eight from 1353.
+        cantons = ['Uri', 'Schwyz', 'Obwalden', 'Nidwalden', 'Lucerne'] + (['Zürich', 'Glarus', 'Zug'] if year >= 1353 else [])
+        inside('o', 'Swiss Confederation', 'Eidgenossenschaft', unary_union([switzerland[n] for n in cantons] + ([old('Free Imperial City of Bern', year)] if year >= 1353 else [])))
+    elif 1415 <= year < 1648: inside('o', 'Swiss Confederation', 'Eidgenossenschaft', swiss - (old('Savoyard state', year) if year < 1536 else shapely.Point()))
+    if 1323 <= year < 1388: inside('i', 'Savoy', 'Savoyen', old('Savoyard state', 1390) - swiss)
+    elif 1388 <= year < 1601: inside('i', 'Savoy', 'Savoyen', old('Savoyard state', year) - swiss if year >= 1536 else old('Savoyard state', year))
+    # Wettin: Meissen and Thuringia, Saxony from 1423. The electorate went to the younger line in 1547.
+    wettin, elector = old('Electorate of Saxony', 1430), old('Electorate of Saxony', 1800)
+    # Beeskow and Sagan came to Saxony only in the 1470s.
+    if year < 1477: wettin = solid(wettin - box(13.7, 52.05, 14.7, 52.5) - box(14.7, 51.2, 15.6, 52))
+    if year < 1423:
+        inside('s', 'Saxe-Wittenberg', 'Sachsen-Wittenberg', old('Duchy of Saxe-Wittenberg', 1300)); inside('s', 'Meissen and Thuringia', 'Meißen und Thüringen', wettin)
+    elif year < 1547: inside('s', 'Saxony', 'Sachsen', wettin)
+    else:
+        inside('s', 'Saxony', 'Sachsen', elector - (upper | lower if year < 1635 else shapely.Point()))
+    # Welf: Brunswick, from 1692 the electorate of Hanover.
+    hanover, wolfenbuettel = old('Hanover', 1770), old('Brunswick-Wolfenbüttel', 1804)
+    inside('g', 'Brunswick', 'Braunschweig', wolfenbuettel)
+    if year < 1701: inside('g', 'Lüneburg', 'Lüneburg', hanover - old('Bremen-Verden', 1670) - old('Duchy of Saxe-Lauenburg', 1700))
+    else: inside('g', 'Hanover', 'Hannover', old('Hanover', max(year, 1735)) if year < 1803 else old('Hanover', 1804))
+    # Bavaria is the Bavarian Circle without its bishops. The Upper Palatinate was apart from 1329 to 1628.
+    bavaria, wide = old('Duchy of Bavaria', 1520), old('Bavarian Circle', 1502)
+    bishops = unary_union([r[5] for r in OLD if r[0] <= 1500 < r[1] and r[3] in ('Prince-Archbishopric of Salzburg', 'Prince-Bishopric of Passau', 'Prince-Bishopric of Freising', 'Prince-Bishopric of Regensburg', 'Imperial Abbey of Berchtesgaden', 'Prince-Bishopric of Eichstätt', 'Prince-Bishopric of Bamberg', 'Free Imperial City of Nuremberg', 'Principality of Bayreuth')])
+    palatine = broad(without(wide, bavaria, bishops)) & box(10.5, 48.95, 13, 50.3)
+    if year >= 1803: bishops = shapely.Point()
+    if year < 1329: inside('w', 'Bavaria', 'Bayern', wide - bishops)
+    elif year < 1505: inside('w', 'Upper Palatinate', 'Oberpfalz', palatine); inside('w', 'Bavaria', 'Bayern', wide - bishops)
+    else:
+        name = 'Duchy of Bavaria' if year < 1623 else 'Electorate of Bavaria'
+        inside('w', 'Bavaria', 'Bayern', old(name, min(year, 1778)))
+        if year < 1628: inside('w', 'Upper Palatinate', 'Oberpfalz', palatine)
+    # The Rhenish electors: Trier in the north and the Palatinate in the south of what Mainz and Cologne leave of the Electoral Rhine.
+    rhine = without(circle('kurrheinischer-kreis', max(1512, min(year, 1792))), old('Electorate of Mainz', 1700), old('Electorate of Cologne', 1700), old('Duchy of Westphalia', 1700))
+    if year < 1803:
+        north = unary_union([p for p in cut_at(rhine, 49.93) if p.representative_point().y > 49.93 and p.representative_point().x < 8.1])
+        inside('q', 'Trier', 'Trier', broad(north, .015)); inside('w', 'Palatinate', 'Pfalz', broad(rhine - north, .015))
+    hesse = old('Hesse-Kassel', 1770) | old('Hesse-Darmstadt', 1770)
+    hanau = old('Hesse-Hanau', 1770)
+    if year < 1803: inside('m', 'Hesse', 'Hessen', hesse - hanau - (box(5, 48, 12, 50.35) if year < 1479 else shapely.Point()))
+    else: inside('m', 'Hesse', 'Hessen', old('Electorate of Hesse', 1804))
+    if year < 1648 or year >= 1720: pass
+    # All others, the smaller first, since some lie within another.
+    others = {}
+    for first, last, level, en, de, area, ident in OLD:
+        if level not in ('3', '4') and en not in ('Duchy of Westphalia', 'Mecklenburg', 'Duchy of Saxe-Lauenburg', 'Vest Recklinghausen'): continue
+        if not (first <= year < last or SINCE.get(en, 9999) <= year < first) or WHOLES.search(en) and en != 'Duchy of Upper Guelders': continue
+        if LOW.search(en) and year >= 1430 and en != 'Prince-Bishopric of Utrecht': continue
+        if en == 'Mecklenburg' and any(r[0] <= year < r[1] and r[3].startswith('Duchy of Mecklenburg-S') for r in OLD): continue
+        area = area & limit
+        if area.area < .02: continue
+        if en not in others or first <= year < last: others[en] = (de, area)
+    if 1648 <= year < 1815: others['Swedish Pomerania'] = ('Schwedisch-Pommern', old('Swedish Pomerania', year) & limit)
+    elif year < 1478: others['Duchy of Pomerania'] = ('Herzogtum Pommern', pomerania() & limit)
+    if 1648 <= year < 1715: others['Bremen-Verden'] = ('Bremen-Verden', old('Bremen-Verden', 1670) & limit)
+    for en, (de, area) in sorted(others.items(), key=lambda o: o[1][1].area):
+        c = area.representative_point()
+        status = 'i' if c.y < 46.25 and c.x > 6.6 or 'Savoy' in en or c.y < 45.7 else 'q' if CHURCH.search(en) and not (year >= 1803 and 'Salzburg' in en) else 'o' if LOW.search(en) or c.x < 6.6 and c.y < 49.6 else 'm'
+        add(status, *names(en, de), area)
+    if 1547 <= year < 1803 or year >= 1803: inside('s', 'Saxon duchies', 'Sächsische Herzogtümer', wettin - elector)
+    if 1798 <= year: add('F', 'Left bank of the Rhine', 'Linkes Rheinufer', broad(without(old('Holy Roman Empire', 1790) & next(known[n] for n in ('French Directory', 'French Consulate', 'First French Empire') if n in known), limit)))
+    # What is left: the circles from 1512, unnamed before.
+    if year >= 1512:
+        for n, title in CIRCLES.items():
+            if n not in ('osterreichischer', 'burgundischer'): inside('c', *title, circle(f'{n}-kreis', year) - box(1, 40, 14, 46.05) - box(1, 40, 6.9, 46.55))
+    # Slivers go to a neighbour in fit().
+    rest, left = defaultdict(list), broad(without(limit, *[r[3] for r in rows]), .012)
+    if year < 1378:
+        rest['burgundy'].append(left & old('Kingdom of Burgundy', year)); left = solid(left - old('Kingdom of Burgundy', year))
+    for piece in cut(left, 'italy'):
+        c = piece.representative_point()
+        rest['i' if c.y < 46.4 and c.x > 6.8 else 'o' if c.x < 6.6 and c.y < 47.6 else 'c' if year >= 1512 else 'm'].append(piece)
+    for status, area in rest.items(): add(*(('o', 'Kingdom of Burgundy', 'Königreich Burgund') if status == 'burgundy' else (status, '', '')), unary_union(area))
+    return rows
+def cut_at(area, y): return parts(area & box(0, y, 30, 60), 'Polygon') + parts(area & box(0, 30, 30, y), 'Polygon')
 
 NAMES = {'Bayern': 'Bavaria', 'Hannover': 'Hanover', 'Sachsen': 'Saxony', 'Braunschweig': 'Brunswick', 'Holstein': 'Holstein', 'Hessen-Kassel': 'Electoral Hesse', 'Hessen-Darmstadt': 'Hesse', 'Lübeck': 'Lübeck', 'Preußen': 'Prussia',
          'Sachsen-Weimar-Eisenach': 'Saxe-Weimar', 'Sachsen-Meiningen': 'Saxe-Meiningen', 'Sachsen-Coburg und Gotha': 'Saxe-Coburg-Gotha', 'Sachsen-Altenburg': 'Saxe-Altenburg', 'Thüringen': 'Thuringia', 'Niedersachsen': 'Lower Saxony',
@@ -268,11 +425,10 @@ def unity(): return [('k', *german(n), a) for n, a in laender.items()]
 
 # First and last year, the borders, and how to treat their lines: Cliopatria is rounded.
 STAGES = [
-    (843, 869, lambda: early(850), 1), (870, 910, lambda: early(875), 1), (911, 924, lambda: early(919), 1), (925, 961, lambda: early(936, 'duchies'), 1), (962, 1002, lambda: early(965, 'duchies'), 1),
-    (1003, 1032, lambda: early(1020, 'duchies'), 1), (1033, 1137, lambda: early(1080, 'duchies'), 1), (1138, 1180, lambda: early(1155, 'duchies'), 1), (1181, 1259, lambda: early(1230, 'kingdoms'), 1),
-    (1260, 1272, lambda: middle(1265), 1), (1273, 1322, lambda: middle(1290), 1), (1323, 1372, lambda: middle(1340), 1), (1373, 1414, lambda: middle(1380), 1), (1415, 1458, lambda: middle(1440), 1),
-    (1459, 1525, lambda: circled(1500, 1512), 1), (1526, 1547, lambda: circled(1530, 1512), 1), (1548, 1580, lambda: circled(1560, 1555), 1), (1581, 1647, lambda: circled(1618, 1555), 1), (1648, 1700, lambda: circled(1670, 1648), 1),
-    (1701, 1741, lambda: circled(1725, 1648), 1), (1742, 1794, lambda: circled(1770, 1648), 1), (1795, 1802, lambda: circled(1798, 1792), 1), (1803, 1805, lambda: circled(1804, 1792), 1),
+    (843, 869, lambda: early(850), 1), (870, 910, lambda: early(875), 1), (911, 924, lambda: early(919), 1), (925, 961, lambda: early(936, 'duchies'), 1),
+    (962, 982, lambda: early(965, 'duchies'), 1), (983, 1002, lambda: early(990, 'duchies'), 1), (1003, 1032, lambda: early(1020, 'duchies'), 1), (1033, 1156, lambda: early(1080, 'duchies'), 1),
+    (1157, 1180, lambda: early(1170, 'duchies'), 1), (1181, 1259, lambda: early(1230, 'kingdoms'), 1),
+    *((first, last, lambda y=y: territories(y), 1) for first, last, y in TERRITORIAL),
     (1806, 1814, rhine, 0), (1815, 1866, bund, 0), (1867, 1870, north, 0), (1871, 1918, empire, 0), (1919, 1937, weimar, 0), (1938, 1944, dictatorship, 0), (1945, 1948, lambda: divided(1947), 0), (1949, 1956, lambda: divided(1950), 0),
     (1957, 1989, lambda: divided(1960), 0), (1990, 9999, unity, 0)]
 
@@ -282,11 +438,13 @@ def merged(lines):
     return parts(linemerge(net) if net.geom_type == 'MultiLineString' else net, 'LineString')
 def fit(rows):
     """Areas without overlaps, the first row winning, carried to the coast of Natural Earth."""
-    found, taken = [], None
+    found = []
     for status, en, de, area in rows:
-        area = solid(area) if taken is None else solid(solid(area) - taken)
-        taken = area if taken is None else solid(taken | area)
-        if area.area > .0003: found.append([status, en, de, area])
+        area = solid(area)
+        beside = [r[3] for r in found if r[3].intersects(area)]
+        if beside: area = solid(area - unary_union(beside))
+        if area.area > .0003: found.append([status, en, de, area]); shapely.prepare(area)
+    taken = solid(unary_union([r[3] for r in found]))
     # Slivers between the sources, and the strip between their coast and the finer one.
     closed = taken.buffer(.04, quad_segs=2).buffer(-.04, quad_segs=2)
     gap = (closed | (taken.buffer(.1, quad_segs=2) & land.boundary.buffer(.1, quad_segs=1))) & land
@@ -295,6 +453,11 @@ def fit(rows):
     shards = parts(gap, 'Polygon')
     tree = shapely.STRtree([r[3] for r in found])
     more = defaultdict(list)
+    reach = lru_cache(None)(lambda i: found[i][3].simplify(.01).buffer(.11, quad_segs=2))
+    def beside(shard, i):
+        """How much of an area lies along the edge of a shard."""
+        rim = shard.buffer(.003, quad_segs=1)
+        return (rim & shapely.clip_by_rect(found[i][3], *rim.bounds)).area
     for shard in shards:
         near = tree.query(shard, predicate='dwithin', distance=.02)
         if not len(near): continue
@@ -302,9 +465,9 @@ def fit(rows):
         if len(near) > 1 and shard.area > .003:
             left = shard
             for i in near:
-                piece = left & found[i][3].buffer(.11, quad_segs=2)
+                piece = left & reach(i)
                 more[i].append(piece); left = left - piece
-        else: more[max(near, key=lambda i: (shard.boundary & found[i][3].buffer(.003)).length)].append(shard)
+        else: more[near[0] if len(near) == 1 else max(near, key=lambda i: beside(shard, i))].append(shard)
     rows = []
     for i, r in enumerate(found):
         area = solid(unary_union([r[3], *more[i]]) & land)
@@ -316,7 +479,7 @@ def pieces(rows, rounded):
     arcs = []
     for l in merged([a.boundary for *_, a in rows]):
         coast = shore.intersects(l) and (shore & l).length > l.length * .5
-        arcs.append(smooth(l) if rounded and not coast else l)
+        arcs.append(smooth(l) if rounded and not coast and l.length > .05 * len(l.coords) else l)
     tree, result = shapely.STRtree([a for *_, a in rows]), []
     for near, unit in ((.02, 1000), (.0032 if not rounded else .0046, 10000)):
         lines = [a.simplify(near) for a in arcs]
@@ -344,19 +507,23 @@ def pieces(rows, rounded):
     return result
 
 # Statuses within the Empire, whose border src/empireBorder.js draws on the maps of other themes.
-INSIDE = set('ehbwspgmco')
+INSIDE = set('ehbwspgmcoqi')
+@lru_cache(None)
 def filled(own):
     """The land of these areas together, with the small gaps between them closed."""
-    rings = []
+    areas = []
     for i in own:
-        for ring in coarse[0][i]:
-            line = np.cumsum(np.array(ring).reshape(-1, 2), axis=0) / 1000
-            if len(line) > 3: rings.append(shapely.Polygon(line).buffer(0))
-    # A ring within another is a hole.
-    whole = shapely.Polygon()
-    for ring in sorted(rings, key=lambda r: -r.area): whole = whole.symmetric_difference(ring)
+        # A ring within another is a hole.
+        lines = [np.cumsum(np.array(ring).reshape(-1, 2), axis=0) / 1000 for ring in coarse[0][i]]
+        areas.append(shapely.Polygon())
+        for ring in sorted((shapely.make_valid(shapely.Polygon(l)) for l in lines if len(l) > 3), key=lambda r: -r.area): areas[-1] = areas[-1].symmetric_difference(ring)
+    whole = unary_union(areas)
     whole = whole.buffer(.06, quad_segs=2).buffer(-.06, quad_segs=2) & land
     return [shapely.Polygon(p.exterior, [h for h in p.interiors if shapely.Polygon(h).area > .15]) for p in parts(whole, 'Polygon')]
+def cover(own):
+    """The land of a stage with a margin of about ten kilometres, for the older and coarser borders of other maps beneath it."""
+    whole = unary_union(filled(own)).buffer(.1, quad_segs=2).simplify(.03)
+    return [pack(r.coords, 1000) for p in parts(whole, 'Polygon') for r in (p.exterior, *p.interiors) if shapely.Polygon(r).area > .02]
 def outline(own):
     """The border of the Empire from the areas of its stage, without the coast and small exclaves."""
     border = unary_union([p.boundary for p in filled(own) if p.area > .05]).simplify(.015) - shore
@@ -382,7 +549,7 @@ def stage(index):
     return named, drawn
 
 map_rows, coarse, fine = [], ([], []), ([], [])
-only = [int(a) for a in sys.argv[2:]]
+only = [int(a) for a in sys.argv[2:] if a.isdigit()]
 with multiprocessing.get_context('fork').Pool() as pool:
     for named, drawn in pool.imap(stage, [i for i, s in enumerate(STAGES) if not only or s[0] in only]):
         start = len(coarse[0])
@@ -397,57 +564,108 @@ together = defaultdict(list)
 for first, last, status, own, *_ in map_rows: together[first] += own
 edge = {}
 for own in together.values():
-    edges = shapely.prepared.prep(unary_union([p.boundary for p in filled(own)]).buffer(.03))
+    edges = shapely.prepared.prep(unary_union([p.boundary for p in filled(tuple(own))]).buffer(.03))
     for i in own: edge[i] = edges
 coarse, fine = (coarse[0], outside(coarse[1], 1000, edge)), (fine[0], outside(fine[1], 10000, edge))
 inside = defaultdict(list)
 for first, last, status, own, *_ in map_rows:
     if 962 <= first < 1806 and status in INSIDE: inside[first, last] += own
-empire_rows = [[*years, outline(own)] for years, own in sorted(inside.items())]
+empire_rows = [[*years, outline(tuple(own))] for years, own in sorted(inside.items())]
+covers = [[first, last, cover(tuple(i for r in map_rows if r[0] == first for i in r[3]))] for first, last in sorted(inside)]
 
-print('towns')
-region = box(4.2, 46.8, 17.5, 55.1)
-year = lambda text, other: int(text) if re.fullmatch(r'\d+', text or '') else other
-# Towns by hand: rank, first and last year on the map, place, names. They come before those of Viabundus.
-towns, seen, sites, home = [], [], [], shapely.prepared.prep(unary_union(list(laender.values())))
-for text in open(root / 'data/germany-places.txt', encoding='utf-8'):
-    if text.startswith('#') or not text.strip(): continue
-    head, at, *names = [part.strip() for part in text.split('|')]
-    kind, rank, span = head.split()
-    first, last = re.fullmatch(r'(-?\d+)(?:-(-?\d*))?', span).groups()
-    row = [int(rank), int(first), int(last or 9999), *map(float, at.split(',')), *names]
-    if kind == 't': towns.append(row); seen.append(row[3:5])
-    else: sites.append([kind, *row])
-for n in csv.DictReader(open(source / 'viabundus/nodes.csv', encoding='utf-8-sig')):
-    if n['Is_Town'] not in ('t', '1', 'true', 'True', 'TRUE', 'y'): continue
-    x, y = float(n['longitude']), float(n['latitude'])
-    if not home.contains(Point(x, y)): continue
-    if any(abs(x - a) < .05 and abs(y - b) < .03 for a, b in seen): continue
-    name = n['name'].strip().replace('Reuterstadt ', '').removesuffix(', Lutherstadt')
-    towns.append([2, year(n['Town_From'], 1200), year(n['Town_To'], 9999), round(x, 4), round(y, 4), name])
-towns.sort(key=lambda t: t[0])
+before = json.load(open(out / 'map.json')) if 'borders' in sys.argv else None
+if before: towns, sites = before['towns'], before['sites']
+else:
+    print('towns')
+    region = box(4.2, 46.8, 17.5, 55.1)
+    year = lambda text, other: int(text) if re.fullmatch(r'\d+', text or '') else other
+    # Towns by hand: rank, first and last year on the map, place, names. They come before those of Viabundus.
+    towns, seen, sites, home = [], [], [], shapely.prepared.prep(unary_union(list(laender.values())))
+    for text in open(root / 'data/germany-places.txt', encoding='utf-8'):
+        if text.startswith('#') or not text.strip(): continue
+        head, at, *names = [part.strip() for part in text.split('|')]
+        kind, rank, span = head.split()
+        first, last = re.fullmatch(r'(-?\d+)(?:-(-?\d*))?', span).groups()
+        row = [int(rank), int(first), int(last or 9999), *map(float, at.split(',')), *names]
+        if kind == 't': towns.append(row); seen.append(row[3:5])
+        else: sites.append([kind, *row])
+    for n in csv.DictReader(open(source / 'viabundus/nodes.csv', encoding='utf-8-sig')):
+        if n['Is_Town'] not in ('t', '1', 'true', 'True', 'TRUE', 'y'): continue
+        x, y = float(n['longitude']), float(n['latitude'])
+        if not home.contains(Point(x, y)): continue
+        if any(abs(x - a) < .05 and abs(y - b) < .03 for a, b in seen): continue
+        name = n['name'].strip().replace('Reuterstadt ', '').removesuffix(', Lutherstadt')
+        towns.append([2, year(n['Town_From'], 1200), year(n['Town_To'], 9999), round(x, 4), round(y, 4), name])
+    towns.sort(key=lambda t: t[0])
 
-print('monuments')
-# Name, first year from which they show, and their Wikidata classes. The first kind waits for the closest views.
-MONUMENTS = [('Castle mounds', 'Burgställe', 1000, 'Q1021645', 'Castle mound', 'Burgstall'), ('Castles', 'Burgen', 1000, 'Q23413 Q17715832', 'Castle', 'Burg'), ('Hillforts', 'Wallanlagen', -800, 'Q744099', 'Hillfort', 'Wallanlage'), ('Monasteries', 'Klöster', 750, 'Q44613 Q160742', 'Monastery', 'Kloster'), ('Palaces', 'Schlösser', 1500, 'Q751876 Q16560', 'Palace', 'Schloss')]
-kinds, best = {q: i for i, k in enumerate(MONUMENTS) for q in k[3].split()}, {}
-for q, rows in json.load(open(source / 'monuments.json')).items():
-    for ident, at, name, links in rows:
-        m = re.fullmatch(r'Point\((-?[\d.]+) (-?[\d.]+)\)', at)
-        if q not in kinds or not m or not links: continue
-        if ident not in best or kinds[q] < best[ident][0]: best[ident] = (kinds[q], *map(float, m.groups()), name, links)
-grid, named = defaultdict(list), []
-for kind, x, y, name, links in sorted(best.values(), key=lambda b: -b[4]):
-    if not (5.8 < x < 15.1 and 47.2 < y < 55.1): continue
-    grid[kind, int(x * 2), int(y * 2)].append((x, y))
-    if name and not re.match(r'Q\d+$', name): named.append([kind, round(x, 4), round(y, 4), name])
-monuments = dict(kinds=[[*k[:3], *k[4:6], k[2], 0] for k in MONUMENTS], cells=[[k[0], *pack(sorted(p), 10000)] for k, p in sorted(grid.items())], names=named)
+    print('monuments')
+    # Name, first year from which they show, and their Wikidata classes. The first kind waits for the closest views.
+    MONUMENTS = [('Castle mounds', 'Burgställe', 1000, 'Q1021645', 'Castle mound', 'Burgstall'), ('Castles', 'Burgen', 1000, 'Q23413 Q17715832', 'Castle', 'Burg'), ('Hillforts', 'Wallanlagen', -800, 'Q744099', 'Hillfort', 'Wallanlage'), ('Monasteries', 'Klöster', 750, 'Q44613 Q160742', 'Monastery', 'Kloster'), ('Palaces', 'Schlösser', 1500, 'Q751876 Q16560', 'Palace', 'Schloss')]
+    kinds, best = {q: i for i, k in enumerate(MONUMENTS) for q in k[3].split()}, {}
+    for q, rows in json.load(open(source / 'monuments.json')).items():
+        for ident, at, name, links in rows:
+            m = re.fullmatch(r'Point\((-?[\d.]+) (-?[\d.]+)\)', at)
+            if q not in kinds or not m or not links: continue
+            if ident not in best or kinds[q] < best[ident][0]: best[ident] = (kinds[q], *map(float, m.groups()), name, links)
+    grid, named = defaultdict(list), []
+    for kind, x, y, name, links in sorted(best.values(), key=lambda b: -b[4]):
+        if not (5.8 < x < 15.1 and 47.2 < y < 55.1): continue
+        grid[kind, int(x * 2), int(y * 2)].append((x, y))
+        if name and not re.match(r'Q\d+$', name): named.append([kind, round(x, 4), round(y, 4), name])
+    monuments = dict(kinds=[[*k[:3], *k[4:6], k[2], 0] for k in MONUMENTS], cells=[[k[0], *pack(sorted(p), 10000)] for k, p in sorted(grid.items())], names=named)
 
+def sheet(own, areas, borders):
+    """The areas and borders of one stage as lines that are stored once: each [a, b, ...steps] with the areas on both sides,
+    -1 for the land outside and -2 for a coast. The areas are rings of the numbers of these lines, ~n for one backwards."""
+    place, first = {u: i for i, u in enumerate(own)}, lambda line: [tuple(p) for p in np.cumsum(np.array(line).reshape(-1, 2), axis=0).tolist()]
+    side = lambda a, b: (a, b) if a < b else (b, a)
+    sides, kind, rings = defaultdict(set), {}, []
+    for a, b, *line in borders:
+        points = first(line)
+        for p, q in zip(points, points[1:]): kind[side(p, q)] = (place.get(a, -1), place[b])
+    for u in own:
+        rings.append([])
+        for flat in areas[u]:
+            ring = first(flat)
+            if ring[0] == ring[-1]: ring.pop()
+            if len(ring) < 3: continue
+            rings[-1].append(ring)
+            for p, q in zip(ring, ring[1:] + ring[:1]): sides[p].add(q); sides[q].add(p)
+    at = lambda p, q: kind.get(side(p, q), (-2, -2))
+    known, lines, made = {}, [], []
+    for unit in rings:
+        made.append([])
+        for ring in unit:
+            n = len(ring)
+            # A line ends where three meet or where the kind of the border changes.
+            ends = [i for i in range(n) if len(sides[ring[i]]) != 2 or at(ring[i - 1], ring[i]) != at(ring[i], ring[(i + 1) % n])] or [ring.index(min(ring))]
+            refs = []
+            for i, j in zip(ends, ends[1:] + [ends[0] + n]):
+                line = [ring[k % n] for k in range(i, j + 1)]
+                back = tuple(line[::-1])
+                if back in known: refs.append(~known[back]); continue
+                if tuple(line) not in known:
+                    known[tuple(line)] = len(lines)
+                    lines.append([*at(line[0], line[1]), *pack(line, 1)])
+                refs.append(known[tuple(line)])
+            made[-1].append(refs)
+    return dict(lines=lines, areas=made)
 def save(name, data):
     text = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
     (out / f'{name}.json').write_text(text + '\n', encoding='utf-8')
     print(name, len(text) // 1000, 'kB', len(gzip.compress(text.encode())) // 1000, 'kB compressed')
-save('map', dict(stages=1, statuses=STATUSES, periods=PERIODS, rows=map_rows, areas=coarse[0], borders=coarse[1], towns=towns, sites=sites, posts=[], rings=[], walls=[], lakes=[]))
+# The stages with territories get files of their own, which load when the timeline reaches them. Their rows count areas from 0.
+sheets = [[first, last] for first, last, *_ in TERRITORIAL]
+for first, _ in sheets:
+    own = [i for r in map_rows if r[0] == first for i in r[3]]
+    for part, (areas, borders) in (('', coarse), ('-detail', fine)):
+        save(f'{first}{part}', sheet(own, areas, [b for b in borders if own[0] <= b[1] <= own[-1]]))
+kept = [i for r in map_rows if r[0] not in {f for f, _ in sheets} for i in r[3]]
+place = {-1: -1, **{u: i for i, u in enumerate(kept)}}
+starts = {f: min(i for r in map_rows if r[0] == f for i in r[3]) for f, _ in sheets}
+map_rows = [[*r[:3], [u - starts[r[0]] if r[0] in starts else place[u] for u in r[3]], *r[4:]] for r in map_rows]
+coarse, fine = [([areas[u] for u in kept], [[place[a], place[b], *line] for a, b, *line in borders if b in place]) for areas, borders in (coarse, fine)]
+save('map', dict(stages=1, sheets=sheets, statuses=STATUSES, periods=PERIODS, rows=map_rows, covers=covers, areas=coarse[0], borders=coarse[1], towns=towns, sites=sites, posts=[], rings=[], walls=[], lakes=[]))
 save('detail', dict(areas=fine[0], borders=fine[1], rivers=[], lakes=[]))
-save('monuments', monuments)
+if not before: save('monuments', monuments)
 save('empire', empire_rows)

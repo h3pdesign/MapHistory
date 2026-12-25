@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
-import {joinArcs,stageAt} from './realmsMap.js'
+import {joinArcs} from './arcs.js'
+import {stageAt} from './realmsMap.js'
 const read=async file=>JSON.parse(await readFile(new URL('../public/prussia/'+file+'.json',import.meta.url)))
 test('the borders of Prussia follow the last visible year',async()=>{
   const {stages,usual}=await read('map'),year=(a,b)=>stageAt(stages,usual,[a,b])[0]
