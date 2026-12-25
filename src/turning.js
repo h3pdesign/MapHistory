@@ -73,14 +73,15 @@ export function turningPicture(){
       return finish()
     }
     // Zooming quickly leaves every picture before the next is drawn, so then one may grow further.
-    const scale=view.projection.scale(),quick=Math.abs(Math.log(scale/before))>.03||performance.now()-picture.made<250
+    const scale=view.projection.scale(),most=Math.abs(Math.log(scale/before))>.03||performance.now()-picture.made<250?3:1.25
     before=scale
-    if(!job&&(picture.key!==key||leaves(picture,view,quick?3:1.25)))job=start(view,dpr,key,boxes,steps)
+    if(!job&&(picture.key!==key||leaves(picture,view,most)))job=start(view,dpr,key,boxes,steps)
     if(!job)return
     const begun=performance.now()
     while(job.steps.length&&performance.now()-begun<BUDGET)job.steps.shift()()
     if(!job.steps.length)finish()
-    return !!job
+    // A quick swipe may have left the new picture before it was finished.
+    return !!job||leaves(picture,view,most)
   }
   // Makes the picture for the next movement once nothing has been drawn for a moment, with a pause after each part.
   function prepare(view,dpr,key,boxes,steps){
