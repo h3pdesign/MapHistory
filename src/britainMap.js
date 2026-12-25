@@ -75,7 +75,7 @@ export function britainMap(draw){
     if(!map)return
     const {size,seen,line,ring}=begin(ctx,view),fade=veil(size),alpha=view.alpha*fade,solid=strength(view.alpha),{now,within}=state(view),near=Math.max(0,Math.log2(size/8))
     if(size>70)refine()
-    const fine=size>70&&detail||map,course=fine===map?now:detail.periods[map.periods.indexOf(now)],least=1.2/size,calm=size>400?.7:1
+    const fine=size>70&&detail||map,course=fine===map?now:detail.periods[map.periods.indexOf(now)],least=1.2/size,calm=1-.3*Math.max(0,Math.min(1,size/400-.75))
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
     const land=fine.land.filter(r=>r.reach>least&&seen(r))

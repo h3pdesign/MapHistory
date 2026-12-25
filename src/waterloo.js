@@ -167,7 +167,7 @@ export function createBattle(data,battles,choose){
     <div class="battlePanel">
       <label class="markerPicker">Markers <select id="unitMode"><option>Activity</option><option>Commanders</option><option>${sea?sea.men?'Men on board':'Guns':'Troops'}</option><option>Casualties</option></select></label>
       <div class="markerNote"></div>
-      <p class="troopHint">${sea?'Click a ship to keep its report open.':'Click a unit to keep its report open.'}</p>
+      <p class="troopHint">${sea?'Select a ship to keep its report open.':'Select a unit to keep its report open.'}</p>
       <div class="battleKicker">Battle phases · approximate times</div>
       <div class="phaseList">${phases.map(([time,name],i)=>`<button data-phase="${i}"><time>${time}</time>${name}</button>`).join('')}</div>
       ${data.totals?totalsTable(data):''}
@@ -271,7 +271,7 @@ export function createBattle(data,battles,choose){
       Troops:data.strengthNote||'Campaign strength · parent units overlap · — unavailable',
       Casualties:data.campaign?'Final losses · campaign totals except Prussia (18 June) · — unavailable':'Losses where a source gives them · — unavailable'
     }[mode])
-    get('.keyHint').textContent=mode==='Activity'?tr(sea?'Click a ship to keep its report open.':'Click a code for the full unit report.'):get('.markerNote').textContent
+    get('.keyHint').textContent=mode==='Activity'?tr(sea?'Select a ship to keep its report open.':'Select a code for the full unit report.'):get('.markerNote').textContent
     layer.classList.toggle('hasTags',mode!=='Activity'&&!sea)
 
     nodes.forEach((node,i)=>{

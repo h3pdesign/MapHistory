@@ -18,6 +18,7 @@ import {islands} from './islands.js'
 import {closest,groups,maps} from './maps.js'
 import {cities,plans} from './plans.js'
 import {flow,still} from './flow.js'
+import {readingTime} from './readingTime.js'
 import {passage} from './stages.js'
 import {aqueducts,visible as aqueductsIn} from './aqueducts.js'
 import {hadriansWall,yearOf as wallIn} from './hadriansWall.js'
@@ -637,12 +638,13 @@ export function createAtlas(){
     const camera=[lon,lat,scale,turned,tilt,globe,w,h].join()
     view.moving=camera!==stood
     stood=camera
-    clearTimeout(rest);rest=0
     const period=String(view.years),passing=period!==passed
     passed=period
     // Slow views turn as a picture, also while the years pass, until the plans of cities begin (see scene() in plans.js).
-    const afar=globe&&paint&&historical&&layer&&!comparison&&scale*Math.PI/180<460,turning=afar&&slow&&(view.moving||passing)
-    if(view.moving||turning)pause()
+    const afar=globe&&paint&&historical&&layer&&!comparison&&scale*Math.PI/180<460,turning=afar&&slow&&(view.moving||passing||!!(rest&&turner.shown()))
+    // Something that arrives during a drag, such as another map, does not count as rest.
+    if(view.moving||turning&&passing)pause()
+    else if(!turning){clearTimeout(rest);rest=0}
     if(!turning)turner.drop()
     scene=view
     // On the way to the other section its sheet is not known yet.
@@ -743,7 +745,7 @@ export function createAtlas(){
         return [()=>below(ctx,view),()=>frost.base(ctx,view),...base,()=>view.roads(ctx),()=>{waters.base(ctx,view);wall.base(ctx,view);greatwall.base(ctx,view);if(marked)highlight(ctx,view,view.marks,marked)},()=>frost.places(ctx,view,boxes),...places,()=>{tracks.places(ctx,view,boxes);ways.places(ctx,view,boxes);wall.places(ctx,view,boxes);greatwall.places(ctx,view,boxes);waters.places(ctx,view,boxes)}]
       }
       if(turning){
-        turner.update(view,dpr,shows,boxes,parts)
+        if(turner.update(view,dpr,shows,boxes,parts))again()
         relief(turner.shown())
         return
       }
@@ -871,7 +873,7 @@ export function createAtlas(){
   // holds the map often stops for a moment, and the graphics card may be behind, so the full picture then waits longer.
   function pause(){
     clearTimeout(rest)
-    rest=setTimeout(()=>{rest=setTimeout(draw,pinch||drag?1000:120)})
+    rest=setTimeout(()=>{rest=setTimeout(()=>{rest=0;draw()},pinch||drag?1000:120)})
   }
   // The date of a city whose development is open. It fills up on the way to a later one. True: the map flows into it.
   let developed=null
@@ -987,7 +989,7 @@ export function createAtlas(){
       title.textContent=p.name+' · '+formatDate(p.date)
       const [x,y]=point(active)
       box.append(title,document.createElement('br'),tr(currentJourney(p.journey_id)[0])+' · '+coord(y,2)+'° '+(y<0?'S':'N')+' · '+coord(x,2)+'° '+(x<0?'W':east()))
-    }else box.textContent=tr(stops.length?'Wähle eine Station auf der Karte oder in der Liste. Scrollen zum Zoomen, Umschalt + Scrollen zum Drehen des Globus, Umschalt + Ziehen oder zwei Finger zum Drehen der Karte.':'Schalte eine Reise ein, um ihre Stationen zu sehen.')
+    }else box.textContent=tr(stops.length?matchMedia('(pointer:coarse)').matches?'Wähle eine Station auf der Karte oder in der Liste. Mit zwei Fingern zoomst und drehst du die Karte.':'Wähle eine Station auf der Karte oder in der Liste. Scrollen zum Zoomen, Umschalt + Scrollen zum Drehen des Globus, Umschalt + Ziehen oder zwei Finger zum Drehen der Karte.':'Schalte eine Reise ein, um ihre Stationen zu sehen.')
     draw()
   }
   function focus(f){
@@ -1292,13 +1294,14 @@ export function createAtlas(){
     }
     centreTrip()
   }
+  const tripReading=least=>readingTime(get('tripTitle').textContent+get('tripText').textContent,least)
   function tick(now){
     const dt=clamp(now-lastTick,0,80)
     lastTick=now
-    setTime(tour.time+dt*Number(get('tripSpeed').value)/6500)
+    setTime(tour.time+dt*Number(get('tripSpeed').value)/tripReading(6500))
     if(tour.time===stops.length-1){
       pauseTrip()
-      if(queueIndex+1<queue.length)advanceTimer=setTimeout(()=>playArchive(queue,queueIndex+1),3500/Number(get('tripSpeed').value))
+      if(queueIndex+1<queue.length)advanceTimer=setTimeout(()=>playArchive(queue,queueIndex+1),tripReading(3500)/Number(get('tripSpeed').value))
     }
     else animation=requestAnimationFrame(tick)
   }

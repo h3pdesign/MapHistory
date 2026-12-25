@@ -1,6 +1,7 @@
 import {begin,free,read,shape,strength,tappable,write} from './vectorMap.js'
 import {trail,writeAlong} from './routeLabels.js'
 import {language} from './i18n.js'
+import {readingTime} from './readingTime.js'
 
 // The siege of the Dybbøl redoubts in 1864, drawn over their plan in src/plans.js, moment by moment.
 // scripts/dybbol.py builds the file from data/dybbol.txt.
@@ -206,7 +207,7 @@ export function siege(draw){
         go(moment+1)
         if(moment<moments.length-1)step()
         else{pause();renew()}
-      },4500)
+      },readingTime(story.textContent,4500))
     }
     play.onclick=()=>{
       if(timer){pause();return renew()}
