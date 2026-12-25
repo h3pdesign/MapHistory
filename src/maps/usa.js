@@ -1,5 +1,5 @@
 export default {
-  id:'usa',year:1803,group:'modern',label:['History of the USA · colonies to today','Geschichte der USA · Kolonien bis heute'],
+  id:'usa',year:1803,theme:'countries',group:'modern',label:['History of the USA · colonies to today','Geschichte der USA · Kolonien bis heute'],
   author:'Natural Earth · Wikidata · MapHistory',credit:'Natural Earth / Wikidata / MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#history-of-the-united-states',
   area:{id:'ä',name:['History of the USA','Geschichte der USA'],view:[-97,38.5,4.2]},
   closeUps:[[-125,24,-66.5,49.5,480],[-74.1,40.6,-73.85,40.93,16000],[-71.2,42.27,-70.95,42.44,16000],[-77.15,38.8,-76.9,39.02,16000]],

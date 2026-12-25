@@ -260,6 +260,8 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   }
   // Buttons to the themes before, beside and after this one.
   function relatives(){
+    // The colour of the group to which the theme belongs, as on the start page.
+    area.style.setProperty('--tone',areaGroups.find(g=>g.areas.some(({id})=>id===area.value))?.tone||'transparent')
     const box=panel.querySelector('.relatedThemes'),found=related(area.value),list=make('div')
     box.hidden=!found.length
     list.className='campaigns'

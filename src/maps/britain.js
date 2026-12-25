@@ -1,5 +1,5 @@
 export default {
-  id:'britain',year:1296,group:'medieval',label:['British and Scottish history · Britain through the ages','Britische und schottische Geschichte · Britannien im Wandel der Zeit'],
+  id:'britain',year:1296,theme:'countries',group:'medieval',label:['British and Scottish history · Britain through the ages','Britische und schottische Geschichte · Britannien im Wandel der Zeit'],
   author:'GSHHG · OpenHistoricalMap · Itiner-e · Gough Map study · Atlas of Hillforts · Historic England',credit:'GSHHG / OpenHistoricalMap / Itiner-e / Gough Map study / Atlas of Hillforts / © Historic England / MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#britain-and-scotland',
   area:{id:'g',name:['Britain and Scotland','Großbritannien und Schottland'],view:[-4,54.6,12.5]},
   // Close zoom on both islands, down to single walls along Hadrian's Wall and to single stones at Stonehenge.
