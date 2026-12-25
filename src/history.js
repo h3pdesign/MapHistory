@@ -487,6 +487,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     }
     const [lo,hi]=span(),half=Math.max(25,(hi-lo)/2)
     if(row[0]<lo||row[0]>hi)setRange(row[0]-half,row[0]+half)
+    if(!rows.includes(row))only(null)
     choose(row)
   }
   function drawing(name,row){
@@ -524,6 +525,37 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       openLink(x.id?'#art?work='+x.id:(x.kind||x.person.kind)==='musician'?'#music?person='+keyOf(x):'#art?person='+keyOf(x))
     }
     function keyOf(x){return x.by||Object.keys(data.people).find(key=>data.people[key]===x)}
+  }
+  // The inventors of an event with their portraits, each leading to their life on the map.
+  async function inventors(section,row){
+    const {people,meetings,pictures,groups}=await read('../inventors/map'),who=meetings.find(m=>m[0]===row[0]&&m[4]===row[9])?.[1]
+    if(!who||!section.isConnected)return
+    const box=make('div'),faces=make('div')
+    box.className='connected'
+    faces.className='lifeFaces'
+    faces.append(...who.map(i=>{
+      const [key,group,,,en,de]=people[i],b=make('button')
+      b.className='lifeFace small'+(pictures[key]?'':' plain')
+      b.style.setProperty('--tone',groups[group][0])
+      if(pictures[key])b.append(Object.assign(new Image(),{alt:'',src:'./art/people/'+key+'.webp'}))
+      b.append(make('span',t(en,de)))
+      b.onclick=()=>showPerson(key)
+      return b
+    }))
+    box.append(make('strong',t('People','Personen')),faces)
+    section.querySelector(':scope>a[target]').before(box)
+  }
+  // The life of an inventor, or one of the works, on the map of the inventors.
+  async function showPerson(key,work){
+    stop()
+    closeCard()
+    gallery?.close()
+    if(area.value!=='ŝ'){
+      area.value='ŝ'
+      area.dispatchEvent(new Event('change',{bubbles:true}))
+      await enter()
+    }
+    ;(await import('./inventorsMap.js')).showInventor(key,work)
   }
   // Events before and after an invention, and the themes to which it belongs.
   async function connections(section,row,ties,follow){
@@ -608,6 +640,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       else if(picture)p.before(drawing(picture,row))
       if(row[2].includes(ART))artworks(section,row)
       if(/[ŧđř]/.test(row[2])&&!section.closest('.specialPage'))original(section,p,row)
+      if(row[2].includes('ŝ'))inventors(section,row)
       if(picture||ties||row[2].includes(ART))connections(section,row,ties,follow)
       families(section,row)
       if(!route)return
@@ -753,9 +786,16 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     count.textContent=rows.length+t(' events · ',' Ereignisse · ')+placeCount+t(' places',' Orte')
   }
   // Apply the visible years. Everything is in memory, so this follows a drag.
+  // A map can keep to some events of its region, such as those of one person, given as year and English title.
+  let own=null
+  function only(events){
+    own=events&&{area:area.value,events:new Set(events)}
+    slice()
+  }
   function slice(){
     const [lo,hi]=span()
     rows=range?scope.slice(firstFrom(scope,lo),firstFrom(scope,hi+1)):scope
+    if(own?.area===area.value)rows=rows.filter(r=>own.events.has(r[0]+' '+r[9]))
     rows.forEach((row,i)=>{row.index=i})
     ranked=[...rows].sort(byRank)
     placeCount=new Set(rows.map(r=>r[5]+','+r[6])).size
@@ -1047,7 +1087,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       b.spot={x,y}
       b.half=wide/2
       b.scale=scale
-      shown.push({x,y,r,chosen,half:wide/2,weight:chosen?1e9:r[4]*1e4+items.length})
+      shown.push({x,y,r,chosen,alone:items.length===1,half:wide/2,weight:chosen?1e9:r[4]*1e4+items.length})
       if(b.group===items&&b.row===r&&b.chosen===chosen&&b.language===language)continue
       Object.assign(b,{group:items,row:r,chosen,language})
       b.setAttribute('aria-label',date(r)+' · '+title(r)+' · '+place(r)+(items.length>1?' (+'+(items.length-1)+')':''))
@@ -1076,10 +1116,12 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     boxes.push([0,0,90,100],[w-70,h-210,w,h],[0,h-36,250,h])
     ctx.textBaseline='middle'
     ctx.lineJoin='round'
-    for(const {x,y,r,chosen,half} of shown.sort((a,b)=>b.weight-a.weight)){
+    for(const {x,y,r,chosen,alone,half} of shown.sort((a,b)=>b.weight-a.weight)){
       if(!r[4]&&zoom<9&&!chosen)continue
       ctx.font=(chosen||r[4]===2?'650':'550')+' 11.5px "Inter Variable",sans-serif'
-      const label=clip(ctx,place(r).split(' · ').at(zoom>400?-1:0),130),wide=ctx.measureText(label).width
+      // Among the inventors a single invention goes by its own name.
+      const named=area.value==='ŝ'&&r[2].includes('9')&&(chosen||alone)
+      const label=clip(ctx,named?title(r):place(r).split(' · ').at(zoom>400?-1:0),named?170:130),wide=ctx.measureText(label).width
       for(const [left,mid] of [[x+half+5,y],[x-half-5-wide,y],[x-wide/2,y+half+10],[x-wide/2,y-half-10]]){
         const box=[left-3,mid-8,left+wide+3,mid+8]
         if(box[0]<2||box[2]>w-2||box[1]<2||box[3]>h-2)continue
@@ -1225,13 +1267,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   async function openGallery(id,key){
     stop()
     gallery??=inventionGallery(el,{records,t,make,title,date,place,line,normalize,note,show:row=>visit(row),
-      async person(key,work){
-        gallery.close()
-        area.value='ŝ'
-        area.dispatchEvent(new Event('change',{bubbles:true}))
-        await enter()
-        ;(await import('./inventorsMap.js')).showInventor(key,work)
-      }})
+      person:showPerson})
     try{await gallery.open(language,id,key)}catch(e){count.textContent=t('Could not load inventions','Erfindungen nicht verfügbar');console.error(e)}
   }
   q('allInventions').onclick=()=>openGallery()
@@ -1278,5 +1314,5 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   return {render,openYears,openEvent,openGallery,offerDays,setMap,playDays:days.open,
     // The buttons of another map follow, and what this one played ends.
     renewDays(){playable.clear();days.close()},offerStages,limitStages:stages.limit,home,years:span,showRoutes,showRoads,noRoutes:()=>!allRoutes.checked,noRoads:()=>!allRoads.checked,europeRoads:()=>europeRoads.checked,rails:()=>allRails.checked,ice:frost.years,faiths:()=>({protestant:protestants.checked,catholic:catholics.checked}),noSmall:()=>!smallTowns.checked,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
-    setYears,open(){visible=true;if(scope.length){home();filter()}else enter()},close(){stop();halt();visible=false;awaited=null;stages.close();days.close();offerStages(null);version++;closeCard()}}
+    setYears,only,open(){visible=true;if(scope.length){home();filter()}else enter()},close(){stop();halt();visible=false;awaited=null;stages.close();days.close();offerStages(null);version++;closeCard()}}
 }
