@@ -1,0 +1,42 @@
+# World's fairs in the gallery of inventions, inventors and fairs. Read by scripts/inventors.py.
+# year|title of the event|name|German name|first day|last day|millions of visits|picture on Wikimedia Commons
+1851|The Great Exhibition|London 1851|London 1851|1851-05-01|1851-10-11|6|
+1853|New York builds a Crystal Palace|New York 1853|New York 1853|1853-07-14|1854-11-01||
+1855|First world’s fair in Paris|Paris 1855|Paris 1855|1855-05-15|1855-11-15|5.2|
+1862|Second great exhibition in London|London 1862|London 1862|1862-05-01|1862-11-15|6.2|
+1867|Paris shows dynamo and cannon side by side|Paris 1867|Paris 1867|1867-04-01|1867-10-31|9.1|
+1873|World’s Fair and stock market crash|Vienna 1873|Wien 1873|1873-05-01|1873-11-01|7.3|
+1876|Centennial Exhibition in Philadelphia|Philadelphia 1876|Philadelphia 1876|1876-05-10|1876-11-10|9.8|
+1878|Paris listens to Edison’s phonograph|Paris 1878|Paris 1878|1878-05-20|1878-11-10|16|
+1879|World exhibition in the Garden Palace of Sydney|Sydney 1879|Sydney 1879|1879-09-17|1880-04-20|1.1|
+1880|Melbourne holds an international exhibition|Melbourne 1880|Melbourne 1880|1880-10-01|1881-04-30||
+1881|First international exhibition of electricity|Paris 1881, electricity|Paris 1881, Elektrizität||||
+1885|First world’s fair in Antwerp|Antwerp 1885|Antwerpen 1885|1885-05-02|1885-11-02|3.5|
+1888|Barcelona’s first world’s fair|Barcelona 1888|Barcelona 1888||||
+1889|The Eiffel Tower opens|Paris 1889|Paris 1889|1889-05-06|1889-11-06|32.4|
+1891|International Electrotechnical Exhibition in Frankfurt|Frankfurt 1891, electricity|Frankfurt 1891, Elektrizität||||
+1893|World’s Columbian Exposition|Chicago 1893|Chicago 1893|1893-05-01|1893-10-30|27.5|
+1894|Antwerp shows the Congo|Antwerp 1894|Antwerpen 1894|1894-05-05|1894-11-12|3|
+1897|World’s fair in Brussels, with a colonial show at Tervuren|Brussels 1897|Brüssel 1897|1897-05-10|1897-11-08|6|
+1900|World’s fair, Olympic Games and the first Métro line|Paris 1900|Paris 1900|1900-04-15|1900-11-12|50.9|
+1901|Pan-American Exposition in Buffalo|Buffalo 1901|Buffalo 1901|1901-05-01|1901-11-02||
+1904|World’s fair in St. Louis|St. Louis 1904|St. Louis 1904|1904-04-30|1904-12-01|20|
+1905|World’s fair in Liège|Liège 1905|Lüttich 1905||||
+1906|Milan celebrates the Simplon Tunnel|Milan 1906|Mailand 1906|1906-04-28|1906-11-11|10|
+1910|Fire at the Brussels world’s fair|Brussels 1910|Brüssel 1910||||
+1911|Turin celebrates fifty years of Italy|Turin 1911|Turin 1911|1911-04-29|1911-11-19|7.4|
+1913|Last world’s fair in Europe before the war|Ghent 1913|Gent 1913||||
+1915|San Francisco shows an assembly line|San Francisco 1915|San Francisco 1915|1915-02-20|1915-12-04|18.9|
+1922|Rio celebrates independence with radio|Rio de Janeiro 1922|Rio de Janeiro 1922||||
+1924|British Empire Exhibition at Wembley|Wembley 1924|Wembley 1924|1924-04-23|1925-10-31|25|
+1925|The exhibition that gives Art Deco its name|Paris 1925|Paris 1925|1925-04-29|1925-11-08|16|
+1929|Barcelona builds the Magic Fountain|Barcelona 1929|Barcelona 1929||||
+1930|Two world’s fairs in Belgium at once|Antwerp and Liège 1930|Antwerpen und Lüttich 1930|1930-04-26|1930-11-05||
+1931|The Colonial Exhibition|Paris 1931, colonies|Paris 1931, Kolonien|||33|
+1933|A Century of Progress in Chicago|Chicago 1933|Chicago 1933|1933-05-27|1934-10-31|48.8|
+1935|World’s fair of transport in Brussels|Brussels 1935|Brüssel 1935|1935-04-27|1935-11-03||
+1937|Paris 1937, rivals face to face|Paris 1937|Paris 1937|1937-05-25|1937-11-25|31|
+1939|The World of Tomorrow in New York|New York 1939|New York 1939|1939-04-30|1940-10-27|45|
+1939|Golden Gate Exposition on an artificial island|San Francisco 1939|San Francisco 1939|1939-02-18|1940-09-29|17|
+1939|War closes the water exhibition in Liège|Liège 1939, water|Lüttich 1939, Wasser||||
+1949|World’s fair in Port-au-Prince|Port-au-Prince 1949|Port-au-Prince 1949|||0.25|

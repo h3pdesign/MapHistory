@@ -28,8 +28,9 @@ INDEX,NOTES = 2048,64
 # û Hanseatic League, ß Peasants' War, á British civil wars, õ Wars of the Roses,
 # ò Normans in southern Italy and Sicily, í Reformation, à Malta, ù Normandy, è Republic of Venice, ï Gothic cathedrals, ì history of Switzerland, ã castles and palaces,
 # æ history of Australia, â Vietnam War with Laos and Cambodia,
-# ý National Socialism and Communism.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâý'
+# ý National Socialism and Communism,
+# ŝ German inventors and industrialists, ŷ world's fairs.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâýŝŷ'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -587,6 +588,16 @@ def in_australia(x,y):
 for i,r in enumerate(events):
     if 'æ' not in r[2] and (r[15] in to_australia or r[9]=='Battle of the Coral Sea' or r[3]!='x' and '9' not in r[2] and (in_australia(r[5],r[6]) or australian.search(r[9]+' '+r[11]))):
         events[i]=(*r[:2],r[2]+'æ',*r[3:])
+# German inventors: the events data/inventors.txt names with each person, and their births. World's fairs: those of data/fairs.txt.
+inventors=[line[2:].split('|') for line in (root/'data/inventors.txt').read_text().splitlines() if line.startswith('p ')]
+fairs=[line.split('|') for line in (root/'data/fairs.txt').read_text().splitlines() if line and line[0]!='#']
+born={'Birth of '+line.split('|')[2] for line in (root/'data/art/inventors.txt').read_text().splitlines() if line.startswith('@')}
+for letter,beside in (('ŝ',{(int(e[:4]),e[5:]) for p in inventors for e in p[2].split('; ')}),('ŷ',{(int(f[0]),f[1]) for f in fairs})):
+    for i,r in enumerate(events):
+        if (r[0],r[9]) in beside or letter=='ŝ' and r[9] in born:
+            beside.discard((r[0],r[9]))
+            if letter not in r[2]:events[i]=(*r[:2],r[2]+letter,*r[3:])
+    assert not beside,beside
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
 assert len({(r[0],r[9]) for r in events})==len(events)
