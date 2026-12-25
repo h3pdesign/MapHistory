@@ -26,8 +26,8 @@ INDEX,NOTES = 2048,64
 # ø modern China, ê establishing of Christianity, ó Leonardo da Vinci and his time, ô European colonies worldwide,
 # ú Christian orders, î Habsburg Empire, ë history of the Netherlands,
 # û Hanseatic League, ß Peasants' War, á British civil wars, õ Wars of the Roses,
-# ò Normans in southern Italy and Sicily, í Reformation, à Malta, ù Normandy.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàù'
+# ò Normans in southern Italy and Sicily, í Reformation, à Malta, ù Normandy, è Republic of Venice.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùè'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -277,6 +277,17 @@ passing={'A field hospital starts the Teutonic Order'}
 for i,r in enumerate(events):
     if 'û' not in r[2] and r[3]!='x' and not set('9z')&set(r[2]) and r[9] not in passing and ((r[0],r[9]) in beside or 1143<=r[0]<=1669 and hanseatic.search(r[9]+' '+r[11])):
         beside.discard((r[0],r[9]));events[i]=(*r[:2],r[2]+'û',*r[3:])
+assert not beside,beside
+# The Republic of Venice: events of its years that name it, and a few in its lands or wars that do not.
+venetian=re.compile(r"\bVenice|\bVenetian")
+beside={(1370,'Petrarch retires to Arquà'),(1443,'Donatello goes to Padua'),(1482,"Euclid's Elements in print"),(1495,'Aldine Press'),(1499,'Hypnerotomachia Poliphili'),(1501,"Petrucci's printed Odhecaton"),
+        (1508,'Giorgione and Titian paint the German warehouse'),(1510,'Giorgione dies of the plague'),(1538,'Barbarossa wins at Preveza'),(1560,'Villa Barbaro at Maser'),(1564,'Tintoretto begins the Scuola di San Rocco'),
+        (1567,'Palladio’s Villa Rotonda'),(1570,"Palladio's Four Books of Architecture"),(1571,'Famagusta surrenders and Cyprus becomes Ottoman'),(1571,'Battle of Lepanto'),(1573,'Veronese before the Inquisition'),
+        (1585,'Teatro Olimpico opens in Vicenza'),(1588,'Tintoretto’s Paradise'),(1657,'Fourth battle of the Dardanelles'),(1699,'Treaty of Karlowitz'),(1718,'Peace of Passarowitz'),(1725,"Vivaldi's Four Seasons published")}
+passing={'Barbarossa is beaten at Legnano','The Grand Master moves to Marienburg','Pius II dies waiting for his crusade','Vitruvian Man','Siege of Radstadt, the last fight','El Greco settles in Toledo','Mansfeld dies on the way to Venice'}
+for i,r in enumerate(events):
+    if 'è' not in r[2] and r[3]!='x' and 'z' not in r[2] and r[9] not in passing and ((r[0],r[9]) in beside or '9' not in r[2] and 697<=r[0]<=1797 and venetian.search(r[9]+' '+r[11])):
+        beside.discard((r[0],r[9]));events[i]=(*r[:2],r[2]+'è',*r[3:])
 assert not beside,beside
 # Normandy and the Norman conquest: events of other themes about its raids, dukes and wars. Its file holds the rest.
 beside={(841,'Asgeir burns Rouen'),(843,'Nantes is sacked'),(845,'Ragnar’s fleet takes Paris'),(853,'Tours is burned'),(885,'The great siege of Paris'),(888,'Odo of Paris is chosen king'),(911,'Rollo receives Normandy'),
