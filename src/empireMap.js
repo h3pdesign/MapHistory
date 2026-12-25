@@ -1,4 +1,4 @@
-import {begin,course,free,read,shape,strength,vectors,town,write} from './vectorMap.js'
+import {begin,crowded,course,free,read,shape,strength,vectors,town,write} from './vectorMap.js'
 import {area} from './kingdomMap.js'
 import {softEdge} from './softEdge.js'
 import {campaignMap} from './campaignMap.js'
@@ -7,7 +7,7 @@ import {language} from './i18n.js'
 // Byzantium and the Ottoman Empire: borders that follow the visible years, towns and the campaigns.
 // scripts/empires.py builds the data. Another empire gives its own
 // look: tints, names (colours of the names) and keys for its classes of realms, and main for the class
-// whose colour the provinces take. most is that of campaignMap. With fine, each period has a file of its own with exact borders.
+// whose colour the provinces take. most and lead are those of campaignMap. With fine, each period has a file of its own with exact borders.
 // shades gives a class several tints, so that neighbours of one class differ.
 // eras gives buttons for ages instead of dates, own the realms shown among other maps, and towns keeps the towns there even without realms.
 // marks explains the signs of its places, and dots are the steps from which they appear, before their names. See src/maps/russia.js and iran.js.
@@ -40,7 +40,7 @@ function cross(ctx,x,y,r){
 const dated=(year,german)=>year<0?-year+(german?' v. Chr.':' BCE'):String(year)
 export function empireMap(draw,folder,usual,look=byzantine){
   const {tints,shades,names,keys,main=folder==='ottoman'?4:1}=look
-  const at=[0,0,0],campaigns=campaignMap(draw,folder,look.most),{city}=look
+  const at=[0,0,0],campaigns=campaignMap(draw,folder,look.most,undefined,look.lead),{city}=look
   let map,detail,loading,wanted=false
   function load(){
     return loading??=Promise.all([read(folder+'/map'),campaigns.load()]).then(([data])=>{
@@ -164,7 +164,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
     function towns(low,high){
       ctx.textAlign='left'
       for(const p of map.places){
-        if(p.rank<low||p.rank>high||p.from>period.last||p.to<period.first||size<(look.dots||steps)[p.rank]||named>=150||!spot(p,4))continue
+        if(p.rank<low||p.rank>high||p.from>period.last||p.to<period.first||size<(look.dots||steps)[p.rank]||named>=150||crowded(view,p,size)||!spot(p,4))continue
         const [x,y]=at,r=[4.4,3.4,2.7,2.3][p.rank],type=[14,12.5,12,11.5][p.rank]
         const mark=town(view,p,x,y,r)
         if(!free(boxes,[x-r,y-r,x+r,y+r]))continue

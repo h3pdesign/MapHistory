@@ -1,0 +1,30 @@
+# Mont-Saint-Michel: abbey, village and walls on a rock in the tidal bay.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|708|||-||at:-1.511460,48.635954,48318
+h|0||||Bay of Mont-Saint-Michel (dry at low tide)|Bucht des Mont-Saint-Michel (bei Ebbe trocken)|waters:3000
+x|3|1420||~|-||at:-1.510757,48.635047,66+at:-1.509710,48.635709,46+at:-1.510104,48.635472,30+at:-1.511021,48.635008,85+at:-1.510432,48.636123,42+at:-1.511434,48.635026,36+at:-1.510274,48.636559,70+at:-1.509853,48.635501,109+at:-1.509828,48.635687,113+at:-1.510964,48.635125,210+at:-1.510057,48.635581,59+at:-1.509671,48.635985,30+at:-1.512297,48.635238,487+at:-1.510712,48.635158,202+at:-1.509794,48.636098,303+at:-1.509917,48.635415,66+at:-1.510343,48.635725,60+at:-1.510009,48.636003,98+at:-1.510293,48.635783,37+at:-1.510371,48.635202,63+at:-1.509765,48.635846,132+at:-1.510000,48.635777,58+at:-1.510193,48.635650,60+at:-1.510166,48.636505,58+at:-1.510057,48.635630,94+at:-1.510415,48.635942,69+at:-1.509740,48.636273,52+at:-1.509763,48.635786,102+at:-1.510519,48.635171,77+at:-1.510516,48.635497,94+at:-1.509881,48.635570,36+at:-1.510102,48.635520,90+at:-1.510045,48.635302,72+at:-1.512388,48.635356,41+at:-1.510072,48.636457,76+at:-1.510162,48.635410,67+at:-1.510509,48.636055,166+at:-1.509847,48.636263,38+at:-1.510022,48.636343,71+at:-1.510358,48.635280,193+at:-1.509808,48.636195,197+at:-1.510480,48.635740,29+at:-1.510584,48.636193,70+at:-1.510054,48.636402,68+at:-1.510423,48.635614,128+at:-1.510380,48.636636,182+at:-1.509997,48.635870,44+at:-1.510023,48.635682,65+at:-1.510005,48.635733,63+at:-1.509980,48.635377,84+at:-1.509989,48.636274,57+at:-1.510251,48.635447,25+at:-1.510620,48.636293,102+at:-1.510432,48.635783,34+at:-1.510123,48.635444,31+at:-1.509840,48.635897,51+at:-1.510235,48.635372,112+at:-1.511149,48.635561,116+at:-1.510293,48.635327,91+at:-1.510821,48.635261,151+at:-1.509873,48.635613,136+at:-1.510105,48.635227,29+at:-1.511318,48.635108,30+at:-1.509999,48.635912,40+at:-1.509836,48.635987,140+at:-1.509891,48.635454,73+at:-1.510000,48.635829,58
+r|2|1879|2014|~|Causeway|Damm|way:-1.511297,48.634858 -1.511170,48.634053 -1.511094,48.633482 -1.510992,48.631132,12
+r|1|2014|||Footbridge|Stegbrücke|way:-1.511170,48.634059 -1.510484,48.633482 -1.507690,48.631300,9|Since 2014 the sea can flow around the rock again.|Seit 2014 kann das Meer den Felsen wieder umfließen.
+r|2|1200||~|Grande Rue||road:Grande Rue
+t|0|708|966|?|Oratory of Saint Aubert|Oratorium des heiligen Aubert|circle:-1.512008,48.635933,10|Bishop Aubert of Avranches founded it in 708 after a vision of the archangel Michael.|Bischof Aubert von Avranches gründete es 708 nach einer Erscheinung des Erzengels Michael.
+t|1|966||~|Notre-Dame-sous-Terre||rect:-1.512008,48.635926,14,12,75|The church of the first Benedictines, now below the western terrace.|Die Kirche der ersten Benediktiner, heute unter der Westterrasse.
+t|0|1084|||Abbey church|Abteikirche|at:-1.511481,48.636023,1514|Begun in 1023, with crypts on the slopes to carry it. The Romanesque choir fell in 1421; the present one was built from 1446 to 1523.|1023 begonnen, mit Krypten an den Hängen, die sie tragen. Der romanische Chor stürzte 1421 ein, der heutige entstand 1446 bis 1523.
+x|1|1186|||Western buildings of Robert of Torigni|Westbauten Roberts von Torigni|at:-1.512074,48.635899,1153|Built from 1154 to 1186. The terrace above them was once part of the nave.|1154 bis 1186 gebaut. Die Terrasse darüber gehörte einst zum Langhaus.
+x|0|1228|||La Merveille|La Merveille (das Wunder)|at:-1.511316,48.636244,1548|Three storeys of Gothic halls for monks and guests, built from 1211 to 1228.|Drei Geschosse gotischer Säle für Mönche und Gäste, 1211 bis 1228 gebaut.
+a|1|1228|||Cloister|Kreuzgang|at:-1.511515,48.636263,289
+x|2|1228|||Refectory|Refektorium|l:-1.511297,48.636302
+b|1|1257||~|Lodgings of the abbots|Wohnung der Äbte|at:-1.511163,48.635827,362+at:-1.510974,48.635999,103|Begun in the 13th century and enlarged until about 1520.|Im 13. Jahrhundert begonnen und bis etwa 1520 erweitert.
+x|2|1257|||Belle Chaise||at:-1.510896,48.636116,216
+f|1|1393|||Gatehouse (Châtelet)|Torburg (Châtelet)|at:-1.510818,48.636216,57
+f|2|1400||~|Tour Perrine||at:-1.510855,48.636034,26
+f|1|1311||~|North Tower|Nordturm|at:-1.510443,48.636795,102
+f|1|1420|||King’s Tower and gate|Königsturm und Tor|at:-1.510750,48.634977,56
+f|2|1420|||Tower of the Arcade|Arkadenturm|at:-1.510573,48.635033,41
+f|2|1420|||Tower of Liberty|Freiheitsturm|at:-1.509797,48.635272,116
+f|2|1450||~|Half-moon tower|Halbmondturm|at:-1.509609,48.636210,71
+f|2|1420|||Low Tower|Niederer Turm|at:-1.509564,48.635798,148
+f|1|1481|||Boucle bastion|Bastion Boucle|at:-1.509692,48.636427,321
+f|1|1524|||Gabriel Tower|Gabrielsturm|at:-1.512829,48.635535,63
+w|0|1420|||Walls|Mauern|line:-1.510509,48.636806 -1.510281,48.636604 -1.509823,48.636453 -1.509544,48.636520 -1.509544,48.636386 -1.509696,48.636336 -1.509620,48.636235 -1.509610,48.635966 -1.509620,48.635866 -1.509646,48.635664 -1.509747,48.635463 -1.509900,48.635278 -1.510027,48.635161 -1.510585,48.635010 -1.510840,48.635026 -1.511221,48.634926 -1.511170,48.635161 -1.511449,48.635177+line:-1.510509,48.636806 -1.510865,48.636688 -1.510890,48.636520 -1.511500,48.636504 -1.512262,48.636319 -1.512669,48.636269 -1.512821,48.636118|Abbot Robert Jolivet strengthened them during the Hundred Years’ War. The English never took the rock.|Abt Robert Jolivet verstärkte sie im Hundertjährigen Krieg. Die Engländer nahmen den Felsen nie ein.
+t|1|1420||~|Saint Peter, church of the village|St. Peter, Dorfkirche|at:-1.510134,48.636124,308
+t|2|1450||~|Chapel of Saint Aubert|Kapelle des heiligen Aubert|at:-1.513230,48.636501,38

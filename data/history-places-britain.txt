@@ -154,3 +154,7 @@ BrOrgreave -1.372 53.376 Orgreave
 BrHillsborough -6.084 54.461 Hillsborough
 BrPiperAlpha 0.251 58.461 Piper Alpha platform, North Sea~Plattform Piper Alpha, Nordsee
 BrLockerbie -3.358 55.121 Lockerbie
+BrWentbridge -1.263 53.649 Barnsdale near Wentbridge~Barnsdale bei Wentbridge
+BrSherwood -1.073 53.204 Sherwood Forest
+BrStSerfs -3.354 56.187 St Serf’s Inch, Loch Leven
+BrKirklees -1.7373 53.6899 Robin Hood’s Grave (legendary), Kirklees~Robin Hoods Grab (legendär), Kirklees
