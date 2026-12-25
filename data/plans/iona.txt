@@ -1,0 +1,20 @@
+# Iona, monastery of Columba and Benedictine abbey.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|563||~|-||round:-6.393300,56.335592 -6.392569,56.335966 -6.391444,56.336029 -6.390319,56.335779 -6.390038,56.335156 -6.390094,56.334376 -6.391106,56.333971 -6.392569,56.333940 -6.393525,56.334034 -6.393525,56.334844
+h|0||||Sound of Iona||poly:-6.387282,56.334532 -6.387394,56.334439 -6.387366,56.334330 -6.387451,56.334221 -6.387406,56.334174 -6.387619,56.334049 -6.387788,56.334002 -6.387957,56.333884 -6.388238,56.333800 -6.388041,56.333722 -6.388052,56.333566 -6.388238,56.333441 -6.388266,56.333338 -6.388575,56.333457 -6.388660,56.333316 -6.388997,56.333192 -6.389194,56.333067 -6.389588,56.332989 -6.389278,56.332927 -6.389475,56.332662 -6.386720,56.332662 -6.386720,56.334532
+r|2|1100||~|Street of the Dead|Straße der Toten|line:-6.393300,56.334570 -6.392962,56.334610 -6.392625,56.334813 -6.392344,56.334959 -6.391922,56.334900
+r|2|1200||~|-||line:-6.391584,56.337338 -6.392203,56.336746 -6.392765,56.336185 -6.392850,56.336029 -6.392962,56.335592 -6.393272,56.334751 -6.393609,56.333722 -6.393918,56.333176 -6.393963,56.332849 -6.393750,56.332662
+w|0|563|1200|?|Vallum of the monastery|Wall des Klosters|line:-6.393581,56.334034 -6.393553,56.334844 -6.393328,56.335561 -6.392597,56.335951 -6.391444,56.336013 -6.390375,56.335764 -6.390094,56.335187|A bank and ditch marked the holy ground of Columba’s monastery. Its course is known in part.|Ein Wall mit Graben umgab den heiligen Bezirk von Columbas Kloster. Sein Verlauf ist teilweise bekannt.
+o|1|563||~|Tòrr an Aba, Columba’s writing hut|Tòrr an Aba, Columbas Schreibhütte|at:-6.392573,56.335056,335
+t|0|563|1200|?|Church of Columba’s monastery|Kirche von Columbas Kloster|rect:-6.391444,56.334869,14,6,102|Columba came from Ireland in 563 with twelve companions. Vikings raided the island from 795; part of the relics went to Kells and Dunkeld.|Columba kam 563 mit zwölf Gefährten aus Irland. Wikinger überfielen die Insel ab 795; ein Teil der Reliquien kam nach Kells und Dunkeld.
+t|1|850||~|Saint Columba’s Shrine|Schrein des heiligen Columba|rect:-6.391871,56.334931,4,3,102
+o|1|800||~|High crosses|Hochkreuze|circle:-6.392034,56.334829,2+circle:-6.391961,56.334875,2+circle:-6.392119,56.334751,2|Saint Martin’s Cross still stands where it was set up more than 1,200 years ago.|Das Martinskreuz steht noch dort, wo es vor mehr als 1200 Jahren aufgestellt wurde.
+o|1|600||~|Reilig Odhráin, burial ground|Reilig Odhráin, Friedhof|at:-6.392960,56.334334,2293|Kings of the Isles and of Scotland were buried here by tradition.|Nach der Überlieferung liegen hier Könige der Inseln und Schottlands.
+t|1|1150||~|Saint Oran’s Chapel|Oranskapelle|at:-6.392823,56.334386,64|The oldest building of the abbey that still stands.|Das älteste noch stehende Gebäude der Abtei.
+x|0|1203||~|Cloister and ranges|Kreuzgang und Klosterflügel|at:-6.391364,56.335031,1706|Ranald, son of Somerled, founded the Benedictine abbey around 1200. The ranges were rebuilt between 1938 and 1965 by the Iona Community.|Ranald, der Sohn Somerleds, gründete die Benediktinerabtei um 1200. Die Flügel wurden von 1938 bis 1965 von der Iona Community wieder aufgebaut.
+t|0|1203|||Abbey church|Abteikirche|church:-6.391388,56.334863,27,16,10,102,22,8|Enlarged in the 15th century, a ruin after 1560 and restored from 1902 to 1910.|Im 15. Jahrhundert erweitert, nach 1560 Ruine und von 1902 bis 1910 wiederhergestellt.
+x|2|1300||~|Infirmary, now museum|Krankenhaus, heute Museum|at:-6.390979,56.335300,117
+t|2|1200||~|Michael Chapel|Michaelskapelle|at:-6.391133,56.335104,79
+t|3|1200||~|Saint Mary’s Chapel|Marienkapelle|at:-6.391066,56.334201,46
+x|2|1965||~|MacLeod Centre||at:-6.395006,56.335474,860
+x|3|1850||~|-||at:-6.393324,56.333959,50+at:-6.394412,56.333281,219+at:-6.394728,56.332811,79+at:-6.393503,56.333887,144+at:-6.393809,56.333649,52+at:-6.393198,56.334672,49+at:-6.393173,56.335454,234+at:-6.394853,56.332684,138+at:-6.394170,56.334126,235+at:-6.393331,56.335808,82+at:-6.394563,56.332956,138+at:-6.393451,56.333578,805
