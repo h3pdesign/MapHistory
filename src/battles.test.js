@@ -145,7 +145,7 @@ test('the First of June has the fleets and losses of the returns, without Audaci
 })
 
 test('links lead to their section',()=>{
-  for(const [hash,id] of [['','start'],['#history?area=G','history'],['#forster-map','expeditions'],['#maps?region=rugen','maps'],['#research?region=aarhus','research'],['#unknown',null]])assert.equal(sectionOf(hash),id)
+  for(const [hash,id] of [['','start'],['#history?area=G','history'],['#weimar','history'],['#forster-map','expeditions'],['#maps?region=rugen','maps'],['#research?region=aarhus','research'],['#unknown',null]])assert.equal(sectionOf(hash),id)
 })
 
 test('every battle is tied to its event in History of the World',()=>{
