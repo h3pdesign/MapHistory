@@ -45,6 +45,13 @@ def polities(source):
     def at(name,year):
         return unary_union([shapely.make_valid(shape(g)) for a,b,g in found[name] if a<=year<=b] or [shapely.Polygon()])
     return at
+def india(source):
+    """Function that gives a state of OpenHistoricalMap in India in a year, or in the year nearest to it. SOURCES/ohm-india.geojson comes from scripts/asia.py."""
+    found={}
+    for f in json.load(open(source/'ohm-india.geojson'))['features']:
+        p=f['properties']
+        found.setdefault(p['en'],[]).append((p['first'],p['last'],shapely.make_valid(shape(f['geometry']))))
+    return lambda name,year:min(found[name],key=lambda s:max(s[0]-year,year-s[1]+1,0))[2]
 def coast(source):
     """Function that fits a general outline to the coast of Natural Earth."""
     land=[p for f in json.load(open(source/'ne_10m_land.geojson'))['features'] for p in parts(shapely.make_valid(shape(f['geometry'])).simplify(.004).buffer(0),2e-4)]

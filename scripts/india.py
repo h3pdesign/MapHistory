@@ -15,6 +15,8 @@ import numpy as np
 import shapely
 from shapely.geometry import LineString, box, shape
 from shapely.ops import linemerge, polygonize, unary_union
+from realms import fine
+from shore import offshore
 
 root = Path(__file__).resolve().parents[1]
 source, out = Path(sys.argv[1]), root / 'public/india'
@@ -322,6 +324,7 @@ def rings(area, tolerance, unit, least):
     return [pack(r.coords, unit) for p in parts(area.simplify(tolerance)) if p.area > least for r in (p.exterior, *p.interiors)]
 def smooth(line):
     """Round the steps of the source grid."""
+    if fine(line): return line
     points = np.array(line.simplify(.07).coords)
     for _ in range(3):
         if len(points) < 3: break
@@ -380,14 +383,16 @@ for block in periods.strip().split('= ')[1:]:
         near = area.buffer(.3, quad_segs=1)
         taken = collections.Counter(tint[j] for j in tint if j != i and near.intersects(areas[j][1]))
         if i: tint[i] = min(range(1, 6), key=lambda c: (taken[c], (c + i) % 5))
-    listed, fine = [], []
+    listed, finer = [], []
+    # Close up the realms reach out to sea, where the fine coast of src/shore.js cuts them. Lands of others keep their own shore.
+    wide = offshore([area for _, area in areas], parts(land - unary_union([area.buffer(1e-4) for _, area in areas])))
     for i, ((_, en, de, at), area) in enumerate(areas):
         middle = shapely.maximum_inscribed_circle(max(parts(area), key=lambda p: p.area), tolerance=.05).coords[0]
         x, y = map(float, at.split(',')) if at else middle
         listed.append([en, de, round(x, 2), round(y, 2), tint[i], rings(area, .012, 1000, .002)])
-        fine.append(rings(area, .002, 10000, .0002))
+        finer.append(rings(wide[i], .002, 10000, .0002))
     overview.append(dict(id=name, year=int(year), realms=listed))
-    detail.append(fine)
+    detail.append(finer)
     print(name, year, len(areas), 'realms')
 
 towns = []

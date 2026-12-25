@@ -9,6 +9,15 @@ from shapely.ops import linemerge,polygonize,unary_union
 ZONE=Polygon([(13.4,44.4),(14.5,45.15),(15.6,45.7),(17,45.55),(18.6,45.45),(20,45.4),(21.3,45.1),(21.9,45.25),(22.6,45.75),(24.5,46),(25.3,46.5),
     (24.9,47.6),(24.6,48.4),(26.5,48.9),(29.5,48.4),(31,47.2),(31.8,46.2),(34,43.9),(40,43.4),(42.5,42.7),(45,42),(45.5,38),(44,36.5),(41,35.5),
     (36.5,34.7),(32,34.2),(24,34.3),(20.5,35.6),(18.7,39.5),(17.5,42.2),(15,43)])
+# Asia, whose borders scripts/asia.py draws finer. From the Aegean along the coast of the Levant and through the Red Sea.
+ASIA=Polygon([(26, 65.8), (26, 34.2), (32.2, 32), (32.3, 29.9), (34, 27.4), (38.6, 20), (42.3, 14.5), (43.3, 12.5), (45, 11.8), (52, 13), (60, -11.3), (149.8, -11.3), (149.8, 65.8)])
+# Areas that Cliopatria lacks, for scripts/persia.py: Persis, the Indus lands with Gandhara, the Panjab up to the Hyphasis, and Sind,
+# and their part west of the river. Drawn roughly by hand after the standard accounts and laid along rivers and ridges like
+# all others. They stand in the result under these names, each in a year of its own.
+HAND = {
+    'Hand: Persis': (-9001, [(50, 30.6), (51.2, 31.6), (54.5, 31.4), (57.5, 28.6), (57.2, 26), (50, 26)]),
+    'Hand: Indus': (-9002, [(66.3, 24.6), (66.9, 26.5), (67.6, 28.6), (69, 31), (70, 33.2), (71, 34.8), (73.2, 35), (74.6, 33.4), (75.8, 31.9), (74.6, 30.6), (72.2, 29.2), (70.6, 27.6), (69.6, 25.8), (69.2, 23.9), (67.5, 23.5)]),
+    'Hand: Western Indus': (-9003, [(66.3, 24.6), (66.9, 26.5), (67.6, 28.6), (69, 31), (70, 33.2), (71, 34.8), (73.2, 35), (73.4, 33.6), (72.2, 32), (71, 30), (70, 28.2), (69.4, 25.8), (69.2, 23.9), (67.5, 23.5)])}
 
 def parts(g,kind):
     return [p for p in getattr(g,'geoms',[g]) if p.geom_type==kind and not p.is_empty]
@@ -21,8 +30,11 @@ def pack(points,unit):
         out+=[a-x,b-y]
         x,y=a,b
     return out
+def fine(line):
+    """Whether borders.py, balkans.py, europe.py or asia.py drew this line already, with points closer than the grid of the source."""
+    return line.length<.08*len(line.coords) or ZONE.contains(line)
 def smooth(line):
-    if line.length < .05 * len(line.coords) or ZONE.contains(line): return line  # already fine, see borders.py
+    if fine(line):return line
     points=np.array(line.simplify(.07).coords)
     for _ in range(3):
         if len(points)<3:break
