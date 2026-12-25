@@ -1,0 +1,210 @@
+# Where the people of the other files were born and died, who taught them, and the page their dates and texts were compared with.
+# Read by scripts/art.py: key|born in|died in|teachers|source. Places nobody knows for sure are left empty.
+exekias||||https://www.encyclopedia.com/humanities/culture-magazines/exekias
+euphronios||||https://traffickingculture.org/encyclopedia/case-studies/euphronios-sarpedon-krater/
+myron|Eleutherae~Eleutherai|||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/myron
+phidias|Athens~Athen|||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/phidias
+polykleitos|Argos|||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/polykleitos
+praxiteles|Athens~Athen|||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/praxiteles
+lysippos|Sicyon~Sikyon|||https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/lysippos
+limbourg|Nijmegen~Nimwegen|||https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/limbourg-brothers
+nicola|Apulia~Apulien|||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/nicola-pisano
+giovanni|Pisa|Siena|nicola|https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/giovanni-pisano
+cimabue|Florence~Florenz|Pisa||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/giovanni-cimabue
+duccio|Siena|Siena||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/duccio-di-buoninsegna
+giotto|near Florence~bei Florenz|Florence~Florenz||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/giotto
+simone|Siena|Avignon||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/simone-martini
+ambrogio|Siena|Siena||https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/pietro-and-ambrogio-lorenzetti
+sluter|Haarlem|Dijon||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/claus-sluter
+rublev||Moscow~Moskau||https://www.encyclopedia.com/people/literature-and-arts/film-and-television-biographies/andrei-rublev
+caravaggio|Milan~Mailand|Porto Ercole||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/michelangelo-merisi-da-caravaggio
+carracci|Bologna|Rome~Rom||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/carracci
+reni|Bologna|Bologna||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/guido-reni
+artemisia|Rome~Rom|Naples~Neapel||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/artemisia-gentileschi
+bernini|Naples~Neapel|Rome~Rom||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/gian-lorenzo-bernini
+elsheimer|Frankfurt~Frankfurt am Main|Rome~Rom||https://www.sammlung.pinakothek.de/en/artwork/7yxYYEbxYm
+rubens|Siegen|Antwerp~Antwerpen||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/peter-paul-rubens
+dyck|Antwerp~Antwerpen|London|rubens|https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/sir-anthony-van-dyck
+jordaens|Antwerp~Antwerpen|Antwerp~Antwerpen||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/jacob-jordaens
+hals|Antwerp~Antwerpen|Haarlem||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/frans-hals
+leyster|Haarlem|Heemstede||https://www.encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/leyster-judith-1609-1660
+rembrandt|Leiden|Amsterdam||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/rembrandt
+vermeer|Delft|Delft||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/jan-vermeer
+steen|Leiden|Leiden||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/jan-steen
+ruisdael|Haarlem|Amsterdam||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/jacob-van-ruisdael
+ruysch|The Hague~Den Haag|Amsterdam||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/rachel-ruysch
+velazquez|Seville~Sevilla|Madrid||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/diego-rodriguez-de-silva-y-velazquez
+zurbaran|Fuente de Cantos|Madrid||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/francisco-zurbaran
+murillo|Seville~Sevilla|Seville~Sevilla||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/bartolome-esteban-murillo
+ribera|Xàtiva|Naples~Neapel||https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/jusepe-de-ribera
+poussin|Les Andelys|Rome~Rom||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/nicolas-poussin
+claude|Chamagne|Rome~Rom||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/claude-lorrain
+latour|Vic-sur-Seille|Lunéville||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/georges-de-la-tour
+lebrun|Paris|Paris|poussin|https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/charles-le-brun
+rigaud|Perpignan|Paris||https://en.chateauversailles.fr/discover/history/great-characters/hyacinthe-rigaud
+watteau|Valenciennes|Nogent-sur-Marne||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/jean-antoine-watteau
+carriera|Venice~Venedig|Venice~Venedig||https://www.pastellists.com/Articles/Carriera.pdf
+tiepolo|Venice~Venedig|Madrid||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/giovanni-battista-tiepolo
+canaletto|Venice~Venedig|Venice~Venedig||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/canaletto
+chardin|Paris|Paris||https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/jean-baptiste-simeon-chardin
+boucher|Paris|Paris||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/francois-boucher
+fragonard|Grasse|Paris|boucher,chardin|https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/jean-honore-fragonard
+liotard|Geneva~Genf|Geneva~Genf||https://apollo-magazine.com/?p=838841
+hogarth|London|London||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/william-hogarth
+reynolds|Plympton, Devon|London||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/sir-joshua-reynolds
+gainsborough|Sudbury|London||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/thomas-gainsborough
+stubbs|Liverpool|London||https://www.nationalgallery.org.uk/paintings/george-stubbs-whistlejacket
+wright|Derby|Derby||https://www.nationalgallery.org.uk/paintings/joseph-wright-of-derby-an-experiment-on-a-bird-in-the-air-pump
+kauffmann|Chur|Rome~Rom||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/angelica-kauffmann
+messerschmidt|Wiesensteig|Pressburg||https://www.getty.edu/art/exhibitions/messerschmidt/life_work.html
+houdon|Versailles|Paris||https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/antoine-houdon
+falconet|Paris|Paris||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/etienne-maurice-falconet
+vigee|Paris|Paris||https://www.encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/vigee-le-brun-elisabeth-1755-1842
+david|Paris|Brussels~Brüssel||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/jacques-louis-david
+canova|Possagno|Venice~Venedig||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/antonio-canova
+schadow|Berlin|Berlin||https://www.smb.museum/museen-einrichtungen/alte-nationalgalerie/sammeln-forschen/restaurierung/prinzessinnengruppe-johann-gottfried-schadow/
+thorvaldsen|Copenhagen~Kopenhagen|Copenhagen~Kopenhagen||https://arkivet.thorvaldsensmuseum.dk/articles/jason-and-the-hope-commission
+goya|Fuendetodos|Bordeaux||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/francisco-de-goya
+blake|London|London||https://www.encyclopedia.com/people/literature-and-arts/english-literature-19th-cent-biographies/william-blake
+friedrich|Greifswald|Dresden||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/caspar-david-friedrich
+runge|Wolgast|Hamburg||https://germanhistorydocs.org/en/from-vormaerz-to-prussian-dominance-1815-1866/philipp-otto-runge-the-huelsenbeck-children-1805-06
+overbeck|Lübeck|Rome~Rom||https://germanhistorydocs.org/from-vormaerz-to-prussian-dominance-1815-1866/friedrich-overbeck-italia-and-germania-1811-28
+constable|East Bergholt|London||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/john-constable
+turner|London|London||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/joseph-mallord-william-turner
+ingres|Montauban|Paris|david|https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/jean-auguste-dominique-ingres
+gericault|Rouen|Paris||https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/gericault-theodore
+delacroix|Saint-Maurice|Paris||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/eugene-delacroix
+rude|Dijon|Paris||https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/rude-francois
+eckersberg|Blåkrog, Schleswig|Copenhagen~Kopenhagen|david|https://artsandculture.google.com/asset/a-view-through-three-arches-of-the-third-storey-of-the-colosseum-c-w-eckersberg/6gHbhM9j6BwodQ
+kobke|Copenhagen~Kopenhagen|Copenhagen~Kopenhagen|eckersberg|https://www.thehistoryblog.com/archives/34066
+bryullov|Saint Petersburg~Sankt Petersburg|Manziana near Rome~Manziana bei Rom||https://myweb.rollins.edu/aboguslawski/Ruspaint/briullovpompeii.html
+ivanov|Saint Petersburg~Sankt Petersburg|Saint Petersburg~Sankt Petersburg||https://www.themoscowtimes.com/2007/01/12/the-making-of-a-master-a356761
+spitzweg|Munich~München|Munich~München||https://www.sammlung.pinakothek.de/en/artwork/9pL3KbKLeb/carl-spitzweg/der-arme-poet
+menzel|Breslau|Berlin||https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/menzel-adolph-von
+corot|Paris|Paris||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/jean-baptiste-camille-corot
+daumier|Marseille|Valmondois||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/honore-daumier
+courbet|Ornans|La Tour-de-Peilz||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/gustave-courbet
+millet|Gruchy|Barbizon||https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/millet-jean-francois
+bonheur|Bordeaux|Thomery||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/rosa-bonheur
+millais|Southampton|London||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/sir-john-everett-millais
+rossetti|London|Birchington||https://www.encyclopedia.com/people/literature-and-arts/english-literature-19th-cent-biographies/dante-gabriel-rossetti
+hunt|London|London||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/william-holman-hunt
+hildegard|Bermersheim|Rupertsberg near Bingen~Rupertsberg bei Bingen||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/hildegard-bingen
+perotin||||https://www.encyclopedia.com/literature-and-arts/performing-arts/music-history/perotin
+walther||Würzburg||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/walther-von-der-vogelweide
+adam|Arras|Naples~Neapel||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/adam-de-la-halle
+machaut|Reims|Reims||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/guillaume-de-machaut
+landini||Florence~Florenz||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/francesco-landini
+dunstaple||London||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/john-dunstable
+dufay|Beersel|Cambrai||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/guillaume-dufay
+ockeghem|Saint-Ghislain|Tours||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/johannes-ockeghem
+josquin||Condé-sur-l'Escaut~Condé-sur-l’Escaut||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/josquin-desprez
+isaac|Flanders~Flandern|Florence~Florenz||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/heinrich-isaac
+tallis||Greenwich||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/thomas-tallis
+palestrina|Palestrina|Rome~Rom||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/giovanni-pierluigi-da-palestrina-italian-composer
+lasso|Mons|Munich~München||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/orlando-di-lasso
+byrd||Stondon Massey|tallis|https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/byrd-william-ca-1542-1623-english-composer
+victoria|Ávila|Madrid||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/tomas-luis-de-victoria
+gesualdo||Gesualdo||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/carlo-gesualdo
+dowland||London||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/john-dowland
+monteverdi|Cremona|Venice~Venedig||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/claudio-monteverdi
+francesca|Florence~Florenz|Florence~Florenz||https://www.encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/caccini-francesca-1587-c-1626
+schutz|Köstritz|Dresden||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/heinrich-schutz
+strozzi|Venice~Venedig|Padua||https://www.encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/strozzi-barbara-1619-1664
+lully|Florence~Florenz|Paris||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/jean-baptiste-lully
+buxtehude||Lübeck||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/dietrich-buxtehude
+charpentier|Paris|Paris||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/marc-antoine-charpentier
+corelli|Fusignano|Rome~Rom||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/arcangelo-corelli
+purcell|Westminster|Westminster||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/henry-purcell
+couperin|Paris|Paris||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/francois-couperin
+vivaldi|Venice~Venedig|Vienna~Wien||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/antonio-vivaldi
+telemann|Magdeburg|Hamburg||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/georg-philipp-telemann
+rameau|Dijon|Paris||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/jean-philippe-rameau
+bach|Eisenach|Leipzig|buxtehude|https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/johann-sebastian-bach
+handel|Halle|London||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/george-frideric-handel
+scarlatti|Naples~Neapel|Madrid||https://www.encyclopedia.com/literature-and-arts/performing-arts/music-history/domenico-scarlatti
+pergolesi|Jesi|Pozzuoli||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/giovanni-battista-pergolesi
+gluck|Erasbach|Vienna~Wien||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/christoph-willibald-von-gluck
+cpe|Weimar|Hamburg|bach|https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/carl-philipp-emanuel-bach
+haydn|Rohrau|Vienna~Wien||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/franz-joseph-haydn
+boccherini|Lucca|Madrid||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/luigi-boccherini
+mozart|Salzburg|Vienna~Wien||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/wolfgang-amadeus-mozart
+salieri|Legnago|Vienna~Wien||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/antonio-salieri
+paradis|Vienna~Wien|Vienna~Wien|salieri|https://www.encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/paradis-maria-theresia-von-1759-1824
+cherubini|Florence~Florenz|Paris||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/luigi-cherubini
+beethoven|Bonn|Vienna~Wien|haydn,salieri|https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/ludwig-van-beethoven
+paganini|Genoa~Genua|Nice~Nizza||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/niccolo-paganini
+weber|Eutin|London||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/carl-maria-friedrich-ernst-von-weber
+rossini|Pesaro|Passy||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/gioacchino-antonio-rossini
+schubert|Vienna~Wien|Vienna~Wien|salieri|https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/franz-schubert
+donizetti|Bergamo|Bergamo||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/gaetano-donizetti
+vbellini|Catania|Puteaux||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/vincenzo-bellini
+berlioz|La Côte-Saint-André|Paris||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/louis-hector-berlioz
+glinka|Novospasskoye~Novospasskoe|Berlin||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/mikhail-ivanovich-glinka
+hensel|Hamburg|Berlin||https://www.encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/mendelssohn-hensel-fanny-1805-1847
+mendelssohn|Hamburg|Leipzig||https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/mendelssohn-bartholdy-felix
+chopin|Żelazowa Wola|Paris||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/frederic-francois-chopin
+schumann|Zwickau|Endenich near Bonn~Endenich bei Bonn||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/robert-alexander-schumann
+clara|Leipzig|Frankfurt~Frankfurt am Main||https://www.encyclopedia.com/people/history/historians-miscellaneous-biographies/clara-schumann
+liszt|Raiding|Bayreuth|salieri|https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/franz-liszt
+verdi|Le Roncole|Milan~Mailand||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/giuseppe-verdi
+wagner|Leipzig|Venice~Venedig||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/richard-wagner
+gounod|Paris|Saint-Cloud||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/charles-francois-gounod
+offenbach|Cologne~Köln|Paris||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/jacques-levy-offenbach
+lind|Stockholm|Malvern||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/jenny-lind
+gade|Copenhagen~Kopenhagen|Copenhagen~Kopenhagen||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/niels-vilhelm-gade
+franck|Liège~Lüttich|Paris||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/cesar-franck
+smetana|Litomyšl|Prague~Prag||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/bedrich-smetana
+bruckner|Ansfelden|Vienna~Wien||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/anton-bruckner
+strauss|Vienna~Wien|Vienna~Wien||https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/johann-strauss-jr
+brahms|Hamburg|Vienna~Wien||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/johannes-brahms
+bizet|Paris|Bougival||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/georges-bizet
+mussorgsky|Karevo|Saint Petersburg~Sankt Petersburg||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/modest-petrovich-mussorgsky
+tchaikovsky|Votkinsk~Wotkinsk|Saint Petersburg~Sankt Petersburg||https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/peter-ilyich-tchaikovsky
+ghiberti|Florence~Florenz|Florence~Florenz||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/lorenzo-ghiberti
+donatello|Florence~Florenz|Florence~Florenz|ghiberti|https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/donatello
+masaccio|San Giovanni Valdarno|Rome~Rom||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/masaccio
+angelico|Vicchio|Rome~Rom||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/fra-angelico
+uccello|Pratovecchio|Florence~Florenz||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/paolo-uccello
+lippi|Florence~Florenz|Spoleto||https://www.encyclopedia.com/people/history/historians-miscellaneous-biographies/filippo-lippi
+piero|Sansepolcro|Sansepolcro||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/piero-della-francesca
+mantegna|near Padua~bei Padua|Mantua||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/andrea-mantegna
+antonello|Messina|Messina||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/antonello-da-messina
+bellini|Venice~Venedig|Venice~Venedig||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/giovanni-bellini
+verrocchio|Florence~Florenz|Venice~Venedig||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/andrea-del-verrocchio
+botticelli|Florence~Florenz|Florence~Florenz|lippi|https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/sandro-botticelli
+ghirlandaio|Florence~Florenz|Florence~Florenz||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/domenico-ghirlandaio
+leonardo|near Vinci~bei Vinci|Amboise|verrocchio|https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/leonardo-da-vinci
+michelangelo|Caprese|Rome~Rom|ghirlandaio|https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/michelangelo-buonarroti
+raphael|Urbino|Rome~Rom||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/raphael
+giorgione|Castelfranco Veneto|Venice~Venedig|bellini|https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/giorgione
+titian|Pieve di Cadore|Venice~Venedig|bellini|https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/titian
+correggio|Correggio|Correggio||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/correggio
+pontormo|Pontorme|Florence~Florenz||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/jacopo-da-pontormo
+parmigianino|Parma|Casalmaggiore||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/parmigianino
+bronzino|Florence~Florenz|Florence~Florenz|pontormo|https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/agnolo-bronzino
+cellini|Florence~Florenz|Florence~Florenz||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/benvenuto-cellini
+giambologna|Douai|Florence~Florenz||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/giovanni-bologna
+anguissola|Cremona|Palermo||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/sofonisba-anguissola
+fontana|Bologna|Rome~Rom||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/lavinia-fontana
+arcimboldo|Milan~Mailand|Milan~Mailand||https://www.khm.at/en/digital/artists/giuseppe-arcimboldo
+tintoretto|Venice~Venedig|Venice~Venedig||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/tintoretto
+veronese|Verona|Venice~Venedig||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/paolo-veronese
+eyck|Maaseik|Bruges~Brügge||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/van-eyck
+weyden|Tournai|Brussels~Brüssel||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/roger-van-der-weyden
+goes|Ghent~Gent|Rooklooster near Brussels~Rooklooster bei Brüssel||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/hugo-van-der-goes
+memling|Seligenstadt|Bruges~Brügge|weyden|https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/hans-memling
+bosch|'s-Hertogenbosch|'s-Hertogenbosch||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/hieronymus-bosch
+fouquet|Tours|Tours||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/jean-fouquet
+lochner|Meersburg|Cologne~Köln||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/stephan-lochner
+schongauer|Colmar|Breisach~Breisach am Rhein||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/martin-schongauer
+stoss|Horb am Neckar|Nuremberg~Nürnberg||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/veit-stoss
+riemenschneider|Heiligenstadt|Würzburg||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/tilman-riemenschneider
+durer|Nuremberg~Nürnberg|Nuremberg~Nürnberg||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/albrecht-durer
+grunewald|Würzburg|Halle||https://www.encyclopedia.com/people/history/colombian-history-biographies/matthias-grunewald
+cranach|Kronach|Weimar||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/lucas-cranach
+altdorfer||Regensburg||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/albrecht-altdorfer
+holbein|Augsburg|London||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/hans-holbein
+bruegel||Brussels~Brüssel||https://www.encyclopedia.com/people/history/historians-miscellaneous-biographies/pieter-elder-bruegel
+greco|Candia, Crete~Candia auf Kreta|Toledo||https://www.encyclopedia.com/people/literature-and-arts/european-art-1599-biographies/el-greco
+clouet|Tours|Paris||https://www.encyclopedia.com/people/literature-and-arts/european-art-1600-present-biographies/francois-clouet

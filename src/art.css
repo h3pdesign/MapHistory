@@ -46,11 +46,9 @@
 #art .artBar button{height:36px;padding:0 12px;border:1px solid var(--edge);font-size:13px;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .artBar svg{flex:none;width:16px;height:16px}
 .artPage{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);gap:26px 44px;max-width:1240px;margin:0 auto;padding:28px 24px 40px}
-.artPage:has(.portrait){grid-template-columns:minmax(200px,340px) minmax(0,680px)}
 .artPage figure{margin:0;min-width:0}
 #art .frame{display:block;width:fit-content;max-width:100%;height:auto;margin:0 auto;padding:0;border:0;border-radius:3px;background:none;cursor:zoom-in}
 .frame img{display:block;max-width:100%;max-height:calc(100dvh - var(--head) - 190px);border-radius:3px}
-.portrait img{display:block;width:100%;border-radius:8px}
 .artCredit{display:block;margin-top:9px;font-size:11.5px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
 .artCredit a{color:inherit}
 .artText .kicker{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
@@ -68,16 +66,11 @@
 #art :is(.outward,.mapLink){display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 13px;border:1px solid var(--edge);border-radius:9px;font-size:13px;font-weight:570;color:var(--text);text-decoration:none;background:#fff}
 #art :is(.outward,.mapLink):hover{border-color:var(--accent);color:var(--accent)}
 :is(.outward,.mapLink) svg{width:15px;height:15px;color:var(--accent)}
-#art .artPage>.more{grid-column:1/-1;padding-top:18px;border-top:1px solid var(--line)}
+#art :is(.artPage,.personPage)>.more{grid-column:1/-1;padding-top:18px;border-top:1px solid var(--line)}
 .artPage h3{margin:0 0 13px;font-size:14px;font-weight:650}
 .more .works{gap:14px 10px}
 #art .more .workTile{flex-basis:calc(var(--ratio)*150px);max-width:calc(var(--ratio)*190px)}
-.pieces>div{display:grid;grid-template-columns:78px minmax(0,1fr);gap:4px 12px;padding:14px 0;border-top:1px solid var(--line)}
-.pieces .year{padding-top:1px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-.pieces strong{font-size:15px}
-.pieces p{margin:4px 0 9px;font-size:14px;line-height:1.55}
-#art .pieces .mapLink{height:32px;padding:0 10px;font-size:12.5px}
-.artText>section{margin-bottom:18px}
+
 .listen{display:grid;gap:7px;margin-bottom:16px}
 .listen audio{width:100%;height:42px}
 .listen small{font-size:12px;line-height:1.5;color:var(--muted)}
@@ -110,9 +103,8 @@
   .faces{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:16px 10px}
   .faceTile :is(img,.noFace){width:88px;height:88px}
   #art .artBar{padding:8px 14px}
-  .artPage,.artPage:has(.portrait){grid-template-columns:minmax(0,1fr);gap:20px;padding:16px 14px 28px}
+  .artPage{grid-template-columns:minmax(0,1fr);gap:20px;padding:16px 14px 28px}
   .frame img{max-height:62dvh}
-  .portrait img{width:min(210px,60%)}
   #art .artText h2{font-size:27px}
   .slides{grid-template:minmax(0,1fr) auto auto/minmax(0,1fr);gap:14px 0;padding-inline:16px}
   .slideText{max-height:36dvh}
