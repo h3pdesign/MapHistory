@@ -488,7 +488,8 @@ private struct JourneyFinder: View {
                             Image(systemName:picked ? "checkmark.square.fill":"square").font(.system(size:28))
                         }.buttonStyle(.tv(.row,on:picked)).accessibilityLabel(tr("Select","Auswählen")+" "+trip.people+", "+tr(trip.title))
                         Button {model.play([trip])} label: {
-                            HStack {
+                            HStack(spacing:14) {
+                                if let about=trip.about,!about.picture.isEmpty {TravellerFace(picture:about.picture)}
                                 VStack(alignment:.leading,spacing:3) {
                                     Text(trip.people)
                                     Text(tr.date(trip.dates)+" · "+tr(trip.title)).font(.small).opacity(0.75)
@@ -500,6 +501,47 @@ private struct JourneyFinder: View {
                 }
             }.padding(.vertical,8).padding(.horizontal,14).padding(.bottom,60)
         }.padding(.horizontal,-14)
+    }
+}
+
+/// The face of a traveller in the list of journeys.
+private struct TravellerFace: View {
+    let picture:String
+    @State private var image:UIImage?
+    var body: some View {
+        Color.tint.frame(width:64,height:64)
+            .overlay {if let image {Image(uiImage:image).resizable().scaledToFill()}}
+            .clipShape(Circle()).accessibilityHidden(true)
+            .task(id:picture) {
+                let file="portraits/"+picture+"-s.webp"
+                image=await Task.detached {CollectionFiles.image(file)}.value
+            }
+    }
+}
+/// Who travelled, and the main points of the journey.
+private struct TravellerText: View {
+    let about:Expedition.About
+    let tr:Lang
+    @State private var image:UIImage?
+    var body: some View {
+        Reading {
+            if let image {
+                Image(uiImage:image).resizable().scaledToFit().frame(maxWidth:.infinity,maxHeight:300,alignment:.leading)
+                    .clipShape(RoundedRectangle(cornerRadius:12)).accessibilityLabel(tr(about.caption))
+            }
+            Text(tr(about.summary))
+            let points=about.points[tr.de ? 1:0]
+            ForEach(points.indices,id:\.self) { i in
+                HStack(alignment:.firstTextBaseline,spacing:10) {Text(verbatim:"•");Text(points[i])}
+            }
+            if !about.picture.isEmpty {Text(about.credit(tr)).font(.system(size:19)).foregroundStyle(Color.quiet)}
+        }
+        .task(id:about.picture) {
+            image=nil
+            guard !about.picture.isEmpty else {return}
+            let file="portraits/"+about.picture+".webp"
+            image=await Task.detached {CollectionFiles.image(file)}.value
+        }
     }
 }
 
@@ -519,6 +561,7 @@ private struct ShownJourneys: View {
                 if model.life {
                     Button(tr("Cook’s three voyages only","Nur Cooks drei Reisen")) {model.excluded=["rhein","russland","life"]}.buttonStyle(.tv)
                 }
+                if model.shown.count==1,let about=model.shown[0].expedition.about {TravellerText(about:about,tr:tr)}
                 Text(tr("On the map","Auf der Karte")+" · \(model.visibleRoutes.count) / \(model.shown.count)").font(.small).foregroundStyle(Color.quiet).padding(.vertical,6)
                 ForEach(model.shown) { route in
                     Switch(title:tr.date(route.expedition.dates)+" · "+tr(route.expedition.title),on:binding(route.id),color:model.color(route.id))
@@ -540,6 +583,7 @@ private struct TourChapters: View {
                         if tour.queue.count>1 {Text("\(tr("Expedition","Expedition")) \(tour.index+1) / \(tour.queue.count)").font(.small).foregroundStyle(Color.quiet)}
                         Text(tr(tour.route.expedition.title)).font(.story(32)).fixedSize(horizontal:false,vertical:true)
                         Text(tour.route.expedition.people).font(.small).foregroundStyle(Color.quiet)
+                        if let about=tour.route.expedition.about {TravellerText(about:about,tr:tr)}
                         ForEach(Array(tour.route.stops.enumerated()),id:\.element.id) { i,stop in
                             Button {model.seek(Double(i))} label: {
                                 VStack(alignment:.leading,spacing:2) {
