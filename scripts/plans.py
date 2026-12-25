@@ -920,7 +920,7 @@ def entry(kind, rank, years, sure, english, german, shapes, unit=1e6):
         spot, half = dots[0], 0
     name = '' if english == '-' else english
     # Stones and pits are small.
-    by = 2e-7 if kind in 'cul' else 2.5e-6
+    by = 2e-7 if kind in 'culVP' else 2.5e-6
     # A ring that a line closes stays a line; the rings of an area follow each other in one list.
     return [kind, rank, *years, sure, name, german if german and german != '-' else name, round(spot.x, 6), round(spot.y, 6), round(half, 6),
             [pack(r.coords, unit) for a in areas for p in rings(simple(a, by)) for r in p], [p for s in lines if len(p := pack(s.simplify(4e-6).coords, unit)) > 2]]
