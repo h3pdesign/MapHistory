@@ -240,7 +240,7 @@ whole = shapely.union_all([shapely.union_all(list(raw.values())).buffer(.03).buf
 for name, area in sorted(raw.items(), key=lambda item: item[1].area):
     others = shapely.union_all([g for n, g in raw.items() if n != name])
     area = shapely.union_all([area, area.buffer(.16).difference(others)]).intersection(whole)
-    area = flat(shapely.difference(flat(shapely.intersection(area, land, grid_size=GRID)), taken, grid_size=GRID))
+    area = flat(shapely.difference(flat(shapely.intersection(flat(area), land, grid_size=GRID)), taken, grid_size=GRID))
     taken = shapely.union_all([taken, area], grid_size=GRID)
     STATES[name] = INDIA[name]
     states[name] = area
