@@ -1,4 +1,4 @@
-import {areaGroups,areas,closest,covering,related} from './maps.js'
+import {areaGroups,areas,closest,covering,maps,related} from './maps.js'
 import {placeCard} from './placeCard.js'
 import {inventionGallery} from './inventionGallery.js'
 import {routeCard,spanText} from './routeCard.js'
@@ -12,6 +12,7 @@ import {createElement,Swords,Anchor,Amphora,Landmark,Leaf,Lightbulb,LayoutGrid,S
 import {language,onLanguage} from './i18n.js'
 import {begin,vectors} from './vectorMap.js'
 import {tints as faithTones,keys as faithNames,yearOf as faithYear} from './confessions.js'
+import {iceSwitch,polar} from './ice.js'
 import {download} from './export.js'
 import {battleOf} from './battles/index.js'
 import {openLink} from './links.js'
@@ -101,6 +102,8 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   const scrub=q('eventScrub'),play=q('eraPlay'),results=q('historyResults'),count=q('historyCount')
   for(const [id,icon] of [['eraPrev',ChevronLeft],['eraNext',ChevronRight],['clearRoutes',X],['hideEvent',X]])q(id).append(createElement(icon))
   const lanes=q('eraLanes'),overview=q('eraOverview')
+  const frost=iceSwitch(()=>draw())
+  smallTowns.parentElement.before(frost.label);q('faithSwitches').before(frost.key)
   let range=null,preset=false,scope=[],rows=[],ranked=[],labelled=[],placeCount=0,selected=null,listed=null,version=0,playing,visible=false,routeCount=0,group=[],page=0,trail=null,topic='',routed=null,tags=[]
   // The development of a city takes the place of the timeline. Its years also choose the events and the map around it.
   let kept
@@ -280,7 +283,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     smallTowns.nextElementSibling.textContent=t('Small towns','Kleine Orte')
     protestants.nextElementSibling.textContent=t('Protestant','Protestantisch')
     catholics.nextElementSibling.textContent=t('Catholic','Katholisch')
-    offerFaiths()
+    offerFaiths();offerIce()
     inventions.nextElementSibling.textContent=t('Inventions','Erfindungen')
     q('allInventions').replaceChildren(createElement(LayoutGrid),t('Browse all inventions','Alle Erfindungen durchblättern'))
     panel.querySelector(':scope>small').textContent=t('Selected events · approximate locations. Drag the timeline to move through the years. The lower strip chooses how many are visible.','Auswahl · ungefähre Orte. Ziehen Sie die Zeitleiste, um durch die Jahre zu gehen. Der untere Streifen bestimmt, wie viele sichtbar sind.')
@@ -657,7 +660,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   function heading(){
     q('familyTrees').hidden=!rulingYear()
     q('eraReset').disabled=!range
-    offerRails();offerFaiths()
+    offerRails();offerFaiths();offerIce()
     introduce()
     dock.querySelector('strong').textContent=scope.length?[...new Set(span())].map(fmt).join(' – '):'—'
     count.textContent=rows.length+t(' events · ',' Ereignisse · ')+placeCount+t(' places',' Orte')
@@ -1041,6 +1044,8 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       return s
     }))
   }
+  // The ice of the poles, for the themes that reach so far north or south.
+  const offerIce=()=>frost.show(scope.length&&(area.value==='A'||polar(maps.find(m=>m.area?.id===area.value)))?span():null)
   protestants.onchange=catholics.onchange=()=>{offerFaiths();draw()}
   allRoutes.onchange=europeRoads.onchange=allRoads.onchange=allRails.onchange=e=>{
     offerRails()
@@ -1127,6 +1132,6 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   }
   return {render,openYears,openEvent,offerDays,playDays:days.open,
     // The buttons of another map follow, and what this one played ends.
-    renewDays(){playable.clear();days.close()},offerStages,limitStages:stages.limit,home,years:span,showRoutes,showRoads,noRoutes:()=>!allRoutes.checked,noRoads:()=>!allRoads.checked,europeRoads:()=>europeRoads.checked,rails:()=>allRails.checked,faiths:()=>({protestant:protestants.checked,catholic:catholics.checked}),noSmall:()=>!smallTowns.checked,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
+    renewDays(){playable.clear();days.close()},offerStages,limitStages:stages.limit,home,years:span,showRoutes,showRoads,noRoutes:()=>!allRoutes.checked,noRoads:()=>!allRoads.checked,europeRoads:()=>europeRoads.checked,rails:()=>allRails.checked,ice:frost.years,faiths:()=>({protestant:protestants.checked,catholic:catholics.checked}),noSmall:()=>!smallTowns.checked,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
     setYears,open(){visible=true;if(scope.length){home();filter()}else enter()},close(){stop();halt();visible=false;awaited=null;stages.close();days.close();offerStages(null);version++;closeCard()}}
 }
