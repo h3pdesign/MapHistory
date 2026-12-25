@@ -14,10 +14,11 @@ import {begin,vectors} from './vectorMap.js'
 import {download} from './export.js'
 import {battleOf} from './battles/index.js'
 import {openLink} from './links.js'
-import {byRank,cluster,mix,spread,firstFrom,pickLabels,ticks,timeScale,zoomStep} from './historyIndex.js'
+import {byRank,cluster,mix,spread,firstFrom,pickLabels,ticks,timeScale,zoomStep,chapterAt} from './historyIndex.js'
 import {setScene} from './music.js'
 import './history.css'
 import {withPro} from './pro.js'
+import {introduction} from './introduction.js'
 
 const t=(a,b)=>language==='en'?a:b
 const categories={
@@ -66,6 +67,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   panel.innerHTML=`
     <div class="regionRow"><div class="atlasHeading"></div><div class="lineSwitches"><label><input id="allRoutes" type="checkbox" checked><span></span></label><label><input id="allRoads" type="checkbox" checked><span></span></label><label><input id="allRails" type="checkbox"><span></span></label></div></div>
     <select id="historyArea"></select>
+    <details class="introduction" hidden></details>
     <div class="relatedThemes" hidden></div>
     <button id="familyTrees" hidden></button>
     <div class="mapControls" hidden></div>
@@ -78,7 +80,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     <div id="historyCount" role="status"></div><div id="historyResults"></div>
     <button id="historyDB"></button><small></small>`
   dock.innerHTML=`
-    <div class="eraRow"><strong></strong><button id="eraReset" disabled></button><button id="eraRails" hidden></button><div class="spacer"></div>
+    <div class="eraRow"><strong></strong><button id="eraReset" disabled></button><button id="eraRails" hidden></button><div id="eraChapter" class="spacer"></div>
     <button id="eraPrev"></button><button id="eraPlay"></button><button id="eraNext"></button></div>
     <input id="eventScrub" type="range" min="0" step="1" value="0">
     <canvas id="eraLanes"></canvas><canvas id="eraOverview" tabindex="0" role="group"></canvas>`
@@ -206,6 +208,30 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     routeCount=n
     q('historyRoutes').textContent=t('Expedition routes','Expeditionsrouten')+(n?' · '+n:' +')
     q('clearRoutes').hidden=!n
+  }
+  // What happens in this theme, and in the chapter that the timeline shows.
+  const intro=introduction(panel.querySelector('.introduction'),{t,fmt,find:key=>records().then(all=>all.find(r=>r[0]+' '+r[9]===key)),line,
+    choose:setYears,
+    async event(row){
+      stop()
+      if(!scope.includes(row)){
+        search.value=topic=''
+        for(const b of topics.children)b.setAttribute('aria-pressed',!b.dataset.topic)
+        major.checked=false
+        if(row[2].includes('9'))inventions.checked=true
+        await filter()
+      }
+      visit(row)
+    }})
+  let introductions
+  function introduce(){
+    introductions??=read('introductions').catch(error=>{introductions=null;throw error})
+    introductions.then(all=>{
+      const theme=all[area.value],chapter=theme&&scope.length&&!stages.plan?chapterAt(theme.chapters,span()):null
+      intro.show(theme,chapter)
+      const label=q('eraChapter')
+      label.textContent=label.title=chapter?t(...chapter.name):''
+    }).catch(console.error)
   }
   // Buttons to the themes before, beside and after this one.
   function relatives(){
@@ -626,6 +652,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     q('familyTrees').hidden=!rulingYear()
     q('eraReset').disabled=!range
     offerRails()
+    introduce()
     dock.querySelector('strong').textContent=scope.length?[...new Set(span())].map(fmt).join(' – '):'—'
     count.textContent=rows.length+t(' events · ',' Ereignisse · ')+placeCount+t(' places',' Orte')
   }

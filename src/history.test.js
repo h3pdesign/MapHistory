@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile,readdir} from 'node:fs/promises'
 import {geoDistance} from 'd3-geo'
-import {byRank,cluster,firstFrom,mix,pickLabels,spread,ticks,timeScale,zoomStep} from './historyIndex.js'
+import {byRank,chapterAt,cluster,firstFrom,mix,pickLabels,spread,ticks,timeScale,zoomStep} from './historyIndex.js'
 const read=async id=>JSON.parse(await readFile(new URL('../public/history/'+id+'.json',import.meta.url)))
 async function records(){
   const {pages}=await read('manifest')
@@ -126,4 +126,33 @@ test('every relief tile listed for the globe exists',async()=>{
     assert.ok(tiles.length&&(!i||size===levels[i-1].size/2))
     for(const id of tiles)assert.ok(files.has(i+'-'+id+'.webp'))
   }
+})
+test('every region has an introduction whose chapters lead to its events',async()=>{
+  const all=await read('introductions'),rows=new Map((await records()).map(r=>[r[0]+' '+r[9],r]))
+  const ids=['A','U','M']
+  for(const file of await readdir(new URL('maps',import.meta.url))){
+    const id=(await readFile(new URL('maps/'+file,import.meta.url),'utf8')).match(/area:\{id:'(.)'/u)
+    if(id)ids.push(id[1])
+  }
+  assert.deepEqual(Object.keys(all).sort(),[...new Set(ids)].sort(),'data/introductions.txt needs a text for each region')
+  for(const [id,{text,chapters}] of Object.entries(all)){
+    assert.ok(text.length===2&&text.every(Boolean)&&chapters.length>1,id)
+    for(const {years,name,text,events} of chapters){
+      assert.ok([...name,...text].every(Boolean)&&name.length===2&&text.length===2,id+' '+years)
+      for(const key of events){
+        const row=rows.get(key)
+        assert.ok(row,`${id}: "${key}" is not in the event database. Change data/introductions.txt and run scripts/introductions.py`)
+        assert.ok(id==='A'||row[2].includes(id)||row[2].includes('9'),id+' '+key)
+        assert.ok(row[0]>=years[0]&&row[0]<=years[1],id+' '+key)
+      }
+    }
+  }
+})
+test('the introduction follows the visible years',()=>{
+  const chapters=[{years:[-100,99]},{years:[100,199]},{years:[200,2026]}]
+  assert.equal(chapterAt(chapters,[120,180]),chapters[1])
+  assert.equal(chapterAt(chapters,[90,199]),chapters[1])
+  assert.equal(chapterAt(chapters,[-100,2026]),chapters[2])
+  assert.equal(chapterAt(chapters,[0,299]),null)
+  assert.equal(chapterAt(chapters,[-500,-300]),null)
 })
