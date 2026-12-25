@@ -1,0 +1,13 @@
+RnAnakena -109.323 -27.0735 Anakena
+RnIsland -109.352 -27.115 Easter Island~Osterinsel
+RnRaraku -109.288 -27.1256 Rano Raraku
+RnOrongo -109.4425 -27.1894 Orongo
+RnRoa -109.43 -27.1475 Hanga Roa
+RnPoike -109.2525 -27.1035 Poike
+RnParo -109.3015 -27.0854 Te Pito Kura
+RnMataveri -109.4335 -27.161 Mataveri
+RnAkivi -109.395 -27.115 Ahu Akivi
+RnTongariki -109.2769 -27.1258 Ahu Tongariki
+RnVaitea -109.376 -27.1225 Vaitea
+RnTahai -109.4271 -27.1402 Tahai
+RnToroke -109.352 -27.117 Ava Ranga Uka a Toroke Hau
