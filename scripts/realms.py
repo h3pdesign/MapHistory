@@ -31,6 +31,12 @@ def smooth(line):
     return LineString(points)
 def rings(area,tolerance,unit,least):
     return [pack(r.coords,unit) for p in parts(area.simplify(tolerance),'Polygon') if p.area>least for r in [p.exterior,*p.interiors]]
+def share(periods):
+    """Outlines that stay the same from one date to another stand in the file once, in 1/1000 degree. The realms hold their numbers."""
+    known={}
+    for p in periods:
+        for r in p['realms']:r[6]=[known.setdefault(tuple(ring),len(known)) for ring in r[6]]
+    return dict(shapes=[list(ring) for ring in known],unit=1000,periods=periods)
 def build(source,year,rows,window,correct=None,features=None,land=None):
     """Areas in the order of their size with their row, tints, borders as (0,line), and the limit of the Empire as (1,line).
 

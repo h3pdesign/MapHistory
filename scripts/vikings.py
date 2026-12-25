@@ -14,6 +14,7 @@ import shapely
 from shapely.geometry import box,shape
 from shapely.ops import unary_union
 import crusades,empires
+from realms import share
 from empires import KNOWN,at,rings,source
 
 # Europe to the Volga, the farms of Greenland, and Newfoundland with the south of Labrador.
@@ -80,7 +81,7 @@ def prepare():
     crusades.WINDOW=WINDOW;crusades.OWN=REALMS;crusades.PROVINCES=PROVINCES
     # Neighbours are drawn more coarsely, to keep the file small.
     crusades.LINE=.045
-    crusades.rings=lambda area,within,unit,least:rings(area,.02 if within==.03 else .01,unit,max(least,.02 if within==.03 else .004))
+    crusades.rings=lambda area,within,unit,least:rings(area,.03 if within==.03 else .015,unit,max(least,.02 if within==.03 else .004))
     KNOWN.update(NEIGHBOURS)
     old=lambda name,year:unary_union([shapely.make_valid(shape(g)) for p,g in empires.FEATURES if p['Name']==name and p['FromYear']<=year<=p['ToYear']])
     denmark,norway=old('Kingdom of Denmark',1005).buffer(.05),old('Old Kingdom of Norway',1005).buffer(.05)
@@ -135,5 +136,5 @@ if __name__=='__main__':
     with ProcessPoolExecutor(4,initializer=prepare) as pool:done=list(pool.map(crusades.period,PERIODS))
     prepare()
     land=empires.LAND.intersection(WINDOW)
-    save('map',dict(land=rings(land,.02,1000,.0015),periods=done,places=listed))
+    save('map',dict(land=rings(land,.02,1000,.0015),**share(done),places=listed))
     save('detail',dict(land=rings(land,.0012,10000,.00001)))
