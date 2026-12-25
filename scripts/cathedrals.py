@@ -354,7 +354,13 @@ class Church:
                 edge += wide
         # What another transept covers is drawn with that one.
         inner = [box(p['x0'] - .2, -FAR, p['x1'] + .2, FAR) for p in body if p is not part and p['kind'] == 'X' and kind != 'X' and p['x0'] < x1 - 1 and p['x1'] > x0 + 1]
-        self.fill(vessel, lines, piers, years, inner)
+        # The bay beside a transept stands only once the transept does.
+        later = [box(p['x0'] - (p['aisles'][0] if p['sides'] in 'wb' else 0), -FAR, p['x1'] + (p['aisles'][0] if p['sides'] in 'eb' else 0), FAR)
+                 for p in body if p['kind'] == 'X' and kind != 'X' and p['aisles'] and p['years'][1] > years[0]]
+        self.fill(vessel, lines, piers, years, inner + later)
+        for p, bay in zip([p for p in body if p['kind'] == 'X' and p['aisles'] and p['years'][1] > years[0]], later):
+            rest = box(-FAR, -FAR, FAR, FAR).difference(bay)
+            self.fill(vessel, lines, piers, [p['years'][1], years[1]], inner + [rest])
         if not apse:
             return
         sides, _, rings = apse['head'].partition('+')
