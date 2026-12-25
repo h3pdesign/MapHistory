@@ -1,5 +1,6 @@
 import { zipSync, strToU8 } from 'fflate'
 import { geoTIFF, distance } from './geo.js'
+import { app } from './app.js'
 
 export const demCredit='produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.'
 export const mapCredit='Århus 1873, scan by Sten Porse, cropped and georeferenced. CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ https://commons.wikimedia.org/wiki/File:Århus_1873.JPG'
@@ -37,10 +38,9 @@ export function asKML(collection) {
 
 export function download(data,name,type) {
   const blob=new Blob([data],{type})
-  const native=window.webkit?.messageHandlers?.mapHistory
-  if(native){
+  if(app){
     const reader=new FileReader()
-    reader.onload=()=>native.postMessage({name,data:reader.result.split(',')[1]})
+    reader.onload=()=>app.postMessage({name,data:reader.result.split(',')[1]})
     reader.readAsDataURL(blob)
     return
   }

@@ -6,6 +6,7 @@ import './battles/tones.js'
 import {regions,studyRegions} from './regions.js'
 import german from './research.de.json'
 import {areaGroups} from './maps.js'
+import {app,macApp,touchApp} from './app.js'
 import {links,sectionOf} from './links.js'
 import './start.css'
 
@@ -45,8 +46,8 @@ const sections=()=>[
 const covers=['history','history-persia','history-caliphates','history-renaissance','history-roman','history-napoleon']
 const picture=(name,wide)=>`<picture>${wide?`<source media="(min-width:701px)" srcset="./start/${name}-wide.webp">`:''}<img src="./start/${name}.webp" alt=""></picture>`
 
-// Donations are for the website only. Apple allows no outside payments in the Mac app, which has its own tip.
-const donations=window.webkit?.messageHandlers?.mapHistory?[]:[
+// Donations are for the website only. Apple allows no outside payments in the apps, which have their own tip.
+const donations=app?[]:[
   ['Buy Me a Coffee',Coffee,'https://buymeacoffee.com/h3pdesign'],
   ['PayPal',Wallet,'https://paypal.me/h3pdesign'],
   ['GitHub Sponsors',Heart,'https://github.com/sponsors/h3pdesign'],
@@ -63,7 +64,7 @@ export function createStart(go){
       <dl></dl>
     </div></div>
     <div class="wrap sectionCards"></div>
-    ${donations.length?'<section class="wrap support"></section>':''}
+    ${donations.length||touchApp?'<section class="wrap support"></section>':''}
     <footer class="wrap"></footer></div>`
   document.body.append(el)
   musicButton(el.querySelector('header'))
@@ -90,10 +91,17 @@ export function createStart(go){
     if(donations.length)q('.support').innerHTML=`<div><h2>${t('Support MapHistory','MapHistory unterstützen')}</h2>
       <p>${t('The website is free and has no ads. If you enjoy it, you can help pay for further work on it.','Die Website ist kostenlos und werbefrei. Wenn sie Ihnen gefällt, können Sie die weitere Arbeit daran unterstützen.')}</p></div>
       <ul>${donations.map(([name,icon,href])=>`<li><a href="${href}" target="_blank" rel="noopener">${createElement(icon).outerHTML}${name}</a></li>`).join('')}</ul>`
-    // The Mac app leaves out the beta link, because Apple allows no betas in the App Store.
+    // The Mac app has its Pro screen in the app menu.
+    if(touchApp){
+      q('.support').innerHTML=`<div><h2>MapHistory Pro</h2>
+        <p>${t('Battles and cities in 3D, the development of cities, import and export. Everything else is free.','Schlachten und Städte in 3D, die Entwicklung der Städte, Import und Export. Alles andere ist kostenlos.')}</p></div>
+        <button class="primary">${t('About Pro','Über Pro')}</button>`
+      q('.support button').onclick=()=>touchApp.postMessage({pro:'show'})
+    }
+    // The apps leave out the beta link, because Apple allows no betas in the App Store.
     q('footer').innerHTML=`<p><strong>© 2026 Hilthart Pedersen</strong> · ${t('Site design, texts and code. Maps, data and pictures from others keep the rights and licences of their','Gestaltung, Texte und Code. Für Karten, Daten und Bilder Dritter gelten die Rechte und Lizenzen ihrer')} <a href="https://github.com/h3pdesign/MapHistory#sources-and-licences" target="_blank" rel="noopener">${t('sources','Quellen')}</a>.</p>
       <span>${t('Header: Europe in 1812, Andriveau-Goujon, David Rumsey Map Collection. Research: Stonehenge, c. 1890–1900, Library of Congress. Genealogy: portraits in the public domain, Wikimedia Commons','Titelbild: Europa 1812, Andriveau-Goujon, David Rumsey Map Collection. Forschung: Stonehenge, um 1890–1900, Library of Congress. Genealogie: gemeinfreie Bildnisse, Wikimedia Commons')}</span>
-      ${window.webkit?.messageHandlers?.mapHistory?'':`<a href="https://testflight.apple.com/join/uv3X4rk4" target="_blank" rel="noopener">${t('Mac and Apple TV beta','Beta für Mac und Apple TV')}</a>`}
+      ${app?'':`<a href="https://testflight.apple.com/join/uv3X4rk4" target="_blank" rel="noopener">${t('Mac and Apple TV beta','Beta für Mac und Apple TV')}</a>`}
       <a href="https://h3pdesign.github.io/MapHistory/privacy.html" target="_blank" rel="noopener">${t('Privacy','Datenschutz')}</a>`
   }
   onLanguage(render)
@@ -120,7 +128,7 @@ export function createStart(go){
   // The Mac app keeps no address, so its links open the view themselves.
   el.addEventListener('click',e=>{
     const link=e.target.closest('a[href^="#"]')
-    if(!link||!window.webkit?.messageHandlers?.mapHistory)return
+    if(!link||!macApp)return
     e.preventDefault()
     const hash=link.getAttribute('href')
     go(sectionOf(hash),hash)

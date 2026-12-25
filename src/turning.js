@@ -2,8 +2,9 @@ import {geoOrthographic} from 'd3-geo'
 
 // While the globe moves, the drawn maps are one picture that src/atlasSurface.js turns with the Earth, because
 // drawing them anew takes far longer than a frame. The picture is wider than the view. Before the view leaves it,
-// the next one is drawn, one map at a time over several frames. At rest the maps are drawn on the view as always.
-const rad=Math.PI/180,MARGIN=.2,DOTS=4e6,BUDGET=6,TURN=Math.cos(12*rad)
+// the next one is drawn, one map at a time over several frames. So too while the visible years change. At rest the
+// maps are drawn on the view as always, and a picture for the next movement is made in the pauses after that.
+const rad=Math.PI/180,MARGIN=.2,DOTS=4e6,BUDGET=6,PAUSE=200,TURN=Math.cos(12*rad)
 
 // How a view of the globe looks at the Earth: the middle and radius on the screen, and the directions to the
 // right, down and out of the screen. A point p of the unit sphere lies at x + scale * right·p, y + scale * down·p.
@@ -27,10 +28,11 @@ export function widen(view){
   if(turned)wider.angle(-turned)
   return {...view,projection:wider,w:W,h:H,mx,my,moving:false,marks:[],towns:[],spots:[]}
 }
-// Whether it is time for the next picture: the view nears the rim of this one, or shows it too large or turned too far.
-export function leaves(picture,view){
+// Whether it is time for the next picture: the view nears the rim of this one, or shows it turned too far or
+// more than `most` times larger or smaller.
+export function leaves(picture,view,most=1.25){
   const now=framing(view),{then,w,h,mx,my}=picture,zoom=now.scale/then.scale
-  if(zoom>1.25||zoom<.8||dot(now.out,then.out)<TURN)return true
+  if(zoom>most||zoom<1/most||dot(now.out,then.out)<TURN)return true
   for(let i=0;i<5;i++)for(let k=0;k<5;k++){
     const at=carry(now,then,view.w*i/4,view.h*k/4)
     if(at&&at[2]>0&&(at[0]<mx/2||at[0]>w-mx/2||at[1]<my/2||at[1]>h-my/2))return true
@@ -39,7 +41,7 @@ export function leaves(picture,view){
 }
 
 export function turningPicture(){
-  let picture,job,spare=[],version=0
+  let picture,job,waiting,spare=[],version=0,before=0
   function start(view,dpr,key,boxes,steps){
     const wide=widen(view),{w,h,mx,my}=wide,ratio=Math.min(dpr,Math.sqrt(DOTS/w/h))
     const canvas=spare.pop()||document.createElement('canvas'),ctx=canvas.getContext('2d'),width=Math.round(w*ratio),height=Math.round(h*ratio)
@@ -57,25 +59,50 @@ export function turningPicture(){
     if(picture)spare.push(picture.canvas)
     picture=job
     picture.version=++version
+    picture.made=performance.now()
     job=null
   }
   // Draws what is needed for this frame. key names all that the picture shows, steps(ctx,view,boxes) gives the parts.
   function update(view,dpr,key,boxes,steps){
+    clearTimeout(waiting)
     if(!picture){
-      job=start(view,dpr,key,boxes,steps)
+      if(job&&(job.key!==key||leaves(job,view)))release()
+      job||=start(view,dpr,key,boxes,steps)
       for(const step of job.steps)step()
       return finish()
     }
-    if(!job&&(picture.key!==key||leaves(picture,view)))job=start(view,dpr,key,boxes,steps)
+    // Zooming quickly leaves every picture before the next is drawn, so then one may grow further.
+    const scale=view.projection.scale(),quick=Math.abs(Math.log(scale/before))>.03||performance.now()-picture.made<250
+    before=scale
+    if(!job&&(picture.key!==key||leaves(picture,view,quick?3:1.25)))job=start(view,dpr,key,boxes,steps)
     if(!job)return
     const begun=performance.now()
     while(job.steps.length&&performance.now()-begun<BUDGET)job.steps.shift()()
     if(!job.steps.length)finish()
   }
+  // Makes the picture for the next movement once nothing has been drawn for a moment, with a pause after each part.
+  function prepare(view,dpr,key,boxes,steps){
+    clearTimeout(waiting)
+    waiting=setTimeout(()=>{
+      job=start(view,dpr,key,boxes,steps)
+      const next=()=>{
+        job.steps.shift()()
+        if(job.steps.length)waiting=setTimeout(next,16)
+        else finish()
+      }
+      next()
+    },PAUSE)
+  }
+  function release(){
+    if(job)spare.push(job.canvas)
+    job=null
+  }
   // The map changed or the globe rests, so the next movement begins with a new picture.
   function drop(){
-    for(const old of [picture,job])if(old)spare.push(old.canvas)
-    picture=job=null
+    clearTimeout(waiting)
+    release()
+    if(picture)spare.push(picture.canvas)
+    picture=null
   }
-  return {update,drop,shown:()=>picture}
+  return {update,prepare,drop,shown:()=>picture}
 }

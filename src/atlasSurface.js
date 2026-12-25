@@ -56,8 +56,8 @@ export async function createSurface(host,redraw=()=>{}){
     return texture
   }
   const grey=file=>load('earth/'+file,T.RedFormat)
-  const [cover,shade,shore,sea,chart,heights,levels]=await Promise.all([
-    load('earth/cover.webp'),grey('shade.webp'),grey('shore.webp'),grey('sea.webp'),load('roberts1784.webp'),load('earth-height.png'),
+  const [cover,shade,shore,sea,heights,levels]=await Promise.all([
+    load('earth/cover.webp'),grey('shade.webp'),grey('shore.webp'),grey('sea.webp'),load('earth-height.png'),
     fetch('./earth/index.json').then(r=>{if(!r.ok)throw Error('earth');return r.json()})
   ])
   for(const level of levels)level.tiles=new Set(level.tiles)
@@ -69,7 +69,12 @@ export async function createSurface(host,redraw=()=>{}){
   const scene=new T.Scene()
   const camera=new T.OrthographicCamera(-1,1,1,-1,.1,6)
   camera.position.z=3
-  const uniforms={meridian:{value:150},bounds:{value:new T.Vector4()},heights:{value:heights},gain:{value:0},scale:{value:1},cover:{value:cover},shadeMap:{value:shade},shoreMap:{value:shore},seaMap:{value:sea},pixels:{value:1},density:{value:1},chart:{value:chart},blend:{value:0},offset:{value:0},toned:{value:false},dim:{value:1},tones:{value:[0,1,2,3].map(()=>new T.Vector3())},roundEarth:{value:false}}
+  // The first sheet is large and not every section shows it, so it loads once it is needed.
+  const none=new T.DataTexture(new Uint8Array(4),1,1)
+  none.needsUpdate=true
+  let chart,arriving
+  const first=()=>arriving??=load('roberts1784.webp').then(texture=>chart=texture).catch(error=>{arriving=null;throw error})
+  const uniforms={meridian:{value:150},bounds:{value:new T.Vector4()},heights:{value:heights},gain:{value:0},scale:{value:1},cover:{value:cover},shadeMap:{value:shade},shoreMap:{value:shore},seaMap:{value:sea},pixels:{value:1},density:{value:1},chart:{value:none},blend:{value:0},offset:{value:0},toned:{value:false},dim:{value:1},tones:{value:[0,1,2,3].map(()=>new T.Vector3())},roundEarth:{value:false}}
   // Relief tiles share one array texture. `spots` holds west, north and size in degrees.
   const atlas=new T.DataArrayTexture(null,FULL,FULL*2,SLOTS)
   Object.assign(atlas,{format:T.RedFormat,minFilter:T.LinearFilter,magFilter:T.LinearFilter,unpackAlignment:1,needsUpdate:true})
@@ -406,7 +411,7 @@ export async function createSurface(host,redraw=()=>{}){
   // Bounds are west, south, east and north in degrees. World charts have none.
   async function setChart(name,{bounds,detail}={}){
     const revision=++change
-    const next=name==='roberts1784'?chart:await load(name+'.webp')
+    const next=name==='roberts1784'?await first():await load(name+'.webp')
     if(change!==revision){
       if(next!==chart)next.dispose()
       return
@@ -417,7 +422,7 @@ export async function createSurface(host,redraw=()=>{}){
     uniforms.meridian.value=bounds||name==='sharpe1847'?0:150
     const [west,south,east,north]=bounds||[0,0,0,0]
     uniforms.bounds.value.set((west+east)/720+.5,(south+north)/360+.5,(east-west)/360,(north-south)/180)
-    if(previous!==chart)previous.dispose()
+    if(previous!==chart&&previous!==none)previous.dispose()
   }
   function paint({w,h,dpr,globe,lon,lat,projection,blend,gain,tilt,tone,dim=1,turned=0,picture}){
     if(w!==width||h!==height||dpr!==ratio){
@@ -425,6 +430,8 @@ export async function createSurface(host,redraw=()=>{}){
       renderer.setPixelRatio(dpr)
       renderer.setSize(w,h,false)
     }
+    if(blend&&!change)setChart('roberts1784').then(redraw).catch(()=>{})
+    if(uniforms.chart.value===none)blend=0
     const scale=projection.scale()
     const [cx,cy]=globe?projection.translate():projection([lon,0])
     Object.assign(camera,{left:-cx/scale,right:(w-cx)/scale,top:cy/scale,bottom:(cy-h)/scale})
