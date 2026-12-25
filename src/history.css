@@ -231,6 +231,11 @@
  .voyagePlayer{max-height:130px}
  #atlas .atlasZoom{bottom:8px}
 }
+#atlas .artwork button{display:block;width:100%;height:auto;min-height:0;padding:0;border:0;border-radius:8px;overflow:hidden;background:#eef1ef}
+.artwork img{height:180px;padding:0;border:0;background:none}
+#atlas .artwork .artCredit{display:block;margin:0;font-size:11px;font-weight:450;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+#atlas .artwork .artCredit a{color:inherit;font-size:inherit}
+@media(max-width:650px){.artwork img{height:104px}}
 /* People of a theme, see people.js. */
 .lifeBody{display:grid;gap:8px;margin:8px 0 14px}
 .lifeTop{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:start}
