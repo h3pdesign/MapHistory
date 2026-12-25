@@ -865,8 +865,9 @@ export function createAtlas(){
     if(!tour)named(boxes.concat(hits.map(({x,y})=>[x-5,y-5,x+5,y+5])))
     placeEntry()
   }
-  // Rivers appear by rank while zooming in.
-  let rivers
+  // Rivers appear by rank while zooming in. Germany and its neighbours have finer ones for a closer look.
+  let rivers,finer
+  const FINER=[3.6,46.1,16,55.1]
   // Leave out the common rivers where a drawn map has its own.
   // A fifth number is the size in pixels per degree from which that counts.
   function outside(ctx,[west,south,east,north,from=0],{projection,w,h}){
@@ -880,23 +881,32 @@ export function createAtlas(){
     ctx.clip('evenodd')
   }
   function streams(ctx,view){
+    // Each rank is one stroke. Ranks arrive in order.
+    const ranked=found=>{
+      const ranks=new Map()
+      for(const [rank,lines] of found){
+        if(!ranks.has(rank))ranks.set(rank,[])
+        for(const points of lines)ranks.get(rank).push(course(points))
+      }
+      return [...ranks]
+    }
     if(!rivers){
       rivers=[]
-      load('./earth/rivers.json').then(found=>{
-        // Each rank is one stroke. Ranks arrive in order.
-        const ranks=new Map()
-        for(const [rank,lines] of found){
-          if(!ranks.has(rank))ranks.set(rank,[])
-          for(const points of lines)ranks.get(rank).push(course(points))
-        }
-        rivers=[...ranks]
+      load('./earth/rivers.json').then(found=>{rivers=ranked(found);draw()}).catch(()=>{})
+    }
+    const [west,south,east,north]=FINER,close=view.projection.scale()*Math.PI/180>120&&lon>west-3&&lon<east+3&&lat>south-2&&lat<north+2
+    if(close&&!finer){
+      finer=[]
+      Promise.all(['./earth/rivers.json','./earth/rivers-centre.json'].map(file=>load(file))).then(([common,fine])=>{
+        const within=([x,y])=>x>west&&x<east&&y>south&&y<north
+        finer=ranked([...common.map(([rank,lines])=>[rank,lines.filter(points=>!points.some(within))]),...fine].sort((a,b)=>a[0]-b[0]))
         draw()
       }).catch(()=>{})
     }
     const most=2+2.6*Math.log2(zoom),{seen,line}=begin(ctx,view)
     ctx.lineJoin=ctx.lineCap='round'
     ctx.strokeStyle=historical&&tone.globe?`rgb(${tone.globe[3].map(c=>Math.round(c*205))})`:'#2f7480'
-    for(const [rank,courses] of rivers){
+    for(const [rank,courses] of close&&finer.length?finer:rivers){
       if(rank>most)break
       ctx.beginPath()
       for(const course of courses)if(seen(course))line(course,true)
