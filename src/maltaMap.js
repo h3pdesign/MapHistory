@@ -93,6 +93,9 @@ export function maltaMap(draw){
       }
       ctx.beginPath();for(const land of map.coast)if(seen(land))ring(land)
       ctx.fillStyle='rgba(246,236,208,.62)';ctx.fill()
+      // For the same reason land closes over it as the view comes near.
+      const solid=Math.min(1,(size-4000)/9000)
+      if(solid>0){const full=ctx.globalAlpha;ctx.globalAlpha=full*solid;ctx.fillStyle='#ead9b4';ctx.fill();ctx.globalAlpha=full}
     }
     ctx.beginPath();for(const land of map.coast)if(seen(land))line(land,true)
     ctx.strokeStyle='#6b5a3c';ctx.lineWidth=1.1;ctx.stroke()

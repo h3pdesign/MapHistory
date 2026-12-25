@@ -197,7 +197,7 @@ export function polarMap(which){
           if(p.rank!==rank||size<steps[rank]*1.6||!during(p.span,years)||!spot(p,4))continue
           const [x,y]=at,r=rank?2.8:3.4
           const mark=town(view,p,x,y,r)
-          if(!free(taken,[x-r,y-r,x+r,y+r]))continue
+          if(mark.hidden||!free(taken,[x-r,y-r,x+r,y+r]))continue
           mark.drawn=true
           taken.push([x-r-1,y-r-1,x+r+1,y+r+1])
           ctx.beginPath()

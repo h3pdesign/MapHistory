@@ -244,7 +244,7 @@ export function siteMap(draw,folder){
       if(size>9000&&'ptnzb'.includes(p.kind))continue
       const [x,y]=at,r=[4,3.4,3,2.6,2.2][p.rank]
       const mark=town(view,p,x,y,r)
-      if(!free(taken,[x-r,y-r,x+r,y+r]))continue
+      if(mark.hidden||!free(taken,[x-r,y-r,x+r,y+r]))continue
       mark.drawn=true
       taken.push([x-r-1,y-r-1,x+r+1,y+r+1])
       symbol(ctx,p.kind,x,y,r)

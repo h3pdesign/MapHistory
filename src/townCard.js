@@ -90,7 +90,7 @@ function when([kind,year,precision,about],lon){
   const y=Math.abs(year)
   // The usual time of a kind of monument, with an open end where there is none.
   if(kind==='u')return precision?y+(year<0&&precision>0?era(year):'')+t(' to ',' bis ')+Math.abs(precision)+(precision<0?era(precision):year<0?t(' CE',' n. Chr.'):''):t('from about ','ab etwa ')+y+era(year)
-  if('itko'.includes(kind)&&year!==precision)return (about?t('about ','etwa '):'')+(year<0&&precision>0?y+era(year)+t(' to ',' bis ')+precision+t(' CE',' n. Chr.'):y+'–'+Math.abs(precision)+era(precision))
+  if(kind&&'itko'.includes(kind)&&year!==precision)return (about?t('about ','etwa '):'')+(year<0&&precision>0?y+era(year)+t(' to ',' bis ')+precision+t(' CE',' n. Chr.'):y+'–'+Math.abs(precision)+era(precision))
   const text=precision===year?String(y):precision===6?order(Math.ceil(y/1000))+t(' millennium',' Jahrtausend'):precision===7?order(Math.ceil(y/100))+t(' century',' Jahrhundert'):precision===8?Math.floor(y/10)*10+t('s','er Jahre'):String(y)
   return (about?t('about ','etwa '):'')+text+era(year)
 }
@@ -141,10 +141,11 @@ const books={
   o:['Arctic and Antarctica','Arktis und Antarktis','historical-maps.md#arctic-and-antarctica'],d:['MapHistory','MapHistory','historical-maps.md'],
   i:['Road book of Villuga, 1546','Straßenbuch von Villuga, 1546'],h:['Gough Map, about 1370','Gough-Karte, um 1370'],t:['List of medieval towns, about 1300','Liste mittelalterlicher Städte, um 1300']
 }
-const hosts={'openstreetmap.org':'OpenStreetMap','wikidata.org':'Wikidata','historicengland.org.uk':'Historic England'}
+const hosts={'hansischergeschichtsverein.de':'Hanse-Lexikon','openstreetmap.org':'OpenStreetMap','wikidata.org':'Wikidata','historicengland.org.uk':'Historic England'}
 function source(code){
   if(code.startsWith('https')){
-    const host=new URL(code).hostname.replace(/^www\./,'')
+    const host=new URL(code).hostname.replace(/^www\./,''),volume=code.match(/\/hgbll(\d{4})/)
+    if(volume)return ['Hansische Geschichtsblätter '+volume[1],code]
     return [hosts[host]||(code.endsWith('zenodo.25284765')?'National Monuments Service':host),code]
   }
   const id=code.slice(1),book=!id&&books[code]

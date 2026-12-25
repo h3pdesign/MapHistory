@@ -1,0 +1,14 @@
+# Certosa di Pavia, charterhouse of the dukes of Milan.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|1396||~|-||round:9.145722,45.258133 9.147051,45.258583 9.147971,45.258889 9.149300,45.259302 9.150322,45.258115 9.150322,45.256820 9.150833,45.254518 9.150577,45.254302 9.147102,45.254302 9.146796,45.254950 9.146029,45.256856
+r|2|1396||~|-||line:9.143167,45.255975 9.144522,45.256263 9.146003,45.256532+line:9.146003,45.256532 9.146182,45.255903 9.146591,45.254950 9.146821,45.254446 9.146847,45.254302
+h|2|1396||~|Irrigation canal|Bewässerungskanal|line:9.145186,45.259698 9.145595,45.258439 9.145722,45.257755 9.146029,45.256532 9.146310,45.255813 9.146744,45.254842 9.146913,45.254374
+w|1|1396||~|Park wall|Parkmauer|line:9.150833,45.259698 9.150168,45.259579 9.147920,45.258896 9.146974,45.258565 9.145712,45.258140 9.145876,45.257504 9.146055,45.256856 9.146157,45.256442+line:9.146351,45.255874 9.146796,45.254950 9.147102,45.254302|The park of the dukes reached from here to the castle of Pavia.|Der Park der Herzöge reichte von hier bis zum Schloss von Pavia.
+x|0|1450||~|Charterhouse|Kartause|at:9.146663,45.256444,16409|Gian Galeazzo Visconti laid the first stone on 27 August 1396.|Gian Galeazzo Visconti legte am 27. August 1396 den Grundstein.
+t|0|1473|||Church|Kirche|at:9.148184,45.257045,3192|Complete but for the crossing tower in 1473, consecrated in 1497. The marble front was worked on until after 1542.|1473 bis auf den Vierungsturm fertig, 1497 geweiht. An der Marmorfassade wurde bis nach 1542 gearbeitet.
+a|0|1465||~|Great Cloister with the cells|Großer Kreuzgang mit den Zellen|poly:9.147112,45.256086 9.148456,45.256414 9.148819,45.255593 9.147480,45.255291|It has 123 arches; each monk had a small house of two storeys with a garden.|Er hat 123 Bögen; jeder Mönch hatte ein kleines Haus mit zwei Stockwerken und Garten.
+a|0|1465||~|Small Cloister|Kleiner Kreuzgang|at:9.148197,45.256669,639
+a|1|1450||~|Forecourt|Vorhof|poly:9.146346,45.256820 9.146796,45.256928 9.147537,45.257083 9.147675,45.256748 9.146438,45.256460
+x|1|1625||~|Palace for the guests|Palast für die Gäste|l:9.146949,45.256460
+x|1|1450||~|Gatehouse|Torhaus|l:9.146182,45.256568
+x|3|1700||~|-||at:9.146621,45.254547,266+at:9.144932,45.255932,262+at:9.145644,45.257013,117+at:9.145286,45.255623,154+at:9.146332,45.254713,43+at:9.146565,45.254661,200+at:9.146448,45.254554,162

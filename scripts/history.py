@@ -25,8 +25,8 @@ INDEX,NOTES = 2048,64
 # é Knights Templar, å modern Middle East,
 # ø modern China, ê establishing of Christianity, ó Leonardo da Vinci and his time, ô European colonies worldwide,
 # ú Christian orders, î Habsburg Empire, ë history of the Netherlands,
-# û Hanseatic League, ß Peasants' War, à Malta.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßà'
+# û Hanseatic League, ß Peasants' War, á British civil wars, õ Wars of the Roses, à Malta.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõà'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -205,6 +205,14 @@ for i,r in enumerate(events):
 for i,r in enumerate(events):
     if -11<=r[5]<=2 and 49.8<=r[6]<=61.5 and not (r[6]<50.3 and r[5]>-.5 or r[5]>1.55 and r[6]<51.1) and 'g' not in r[2]:
         events[i]=(*r[:2],''.join(k for k in AREAS if k in r[2]+'g'),*r[3:])
+# The Wars of the Roses take in England, Wales and Ireland. Their file adds events elsewhere.
+for i,r in enumerate(events):
+    if 1455<=r[0]<=1487 and -11<=r[5]<=2 and 49.8<=r[6]<=55.84 and r[3]!='x' and 'õ' not in r[2]:
+        events[i]=(*r[:2],r[2]+'õ',*r[3:])
+# The civil wars in England, Scotland and Ireland: everything there from 1637 to 1660 but the naval battles with the Dutch, births and inventions.
+for i,r in enumerate(events):
+    if 'g' in r[2] and 'á' not in r[2] and 1637<=r[0]<=1660 and r[3] not in 'xid' and not set('n9')&set(r[2]):
+        events[i]=(*r[:2],r[2]+'á',*r[3:])
 # British expansion overseas: the American War of Independence, events outside Europe that name Britain, and later ones on colonial rule and its end.
 british=re.compile(r"\bBritish\b(?! Museum)|\bBritain|\bEngland\b|\bEnglish\b|East India Company|Scottish colony|\bRoyal Navy")
 colonial=re.compile(r"British (?:rule|colon|Empire|India|mandate|occup|forces|troops|protect|control)|Commonwealth|Windrush")

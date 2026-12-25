@@ -117,14 +117,14 @@ export function picture(next){
     quiet=false
   }
   frame=next
-  const {w,h,dpr,globe,lon,lat,tilt,scale,alpha,noRoutes,noRoads,rails,zoom,river,history}=frame,years=history?frame.years:null,layer=layerOf(frame.chart)
+  const {w,h,dpr,globe,lon,lat,tilt,scale,alpha,noRoutes,noRoads,noSmall,rails,zoom,river,history}=frame,years=history?frame.years:null,layer=layerOf(frame.chart)
   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)
   ctx.setTransform(dpr,0,0,dpr,0,0)
   if(!layer){flush();return {credit:'',ready:false,canvas:canvas.canvas.id}}
   const projection=globe?geoOrthographic().rotate([-lon,-lat]):geoProjection((a,b)=>{const [x,y]=geoNaturalEarth1Raw(a,b);return [x,y*Math.cos(tilt)]}).rotate([-lon,0]).center([0,lat])
   projection.scale(scale).translate([w/2,h/2]).clipExtent([[0,0],[w,h]])
   const theme=charts[frame.chart].id?charts[frame.chart]:null
-  const view=scene={projection,globe,lon,lat,tilt,turned:0,w,h,alpha,years,noRoutes,noRoads,rails:history&&rails,theme,marks:[],towns:[],spots:[],moving:false}
+  const view=scene={projection,globe,lon,lat,tilt,turned:0,w,h,alpha,years,noRoutes,noRoads,rails:history&&rails,noSmall:history&&noSmall,opened:chosen?.place,theme,marks:[],towns:[],spots:[],moving:false}
   if(history){view.city=ground.here(view);view.covers=ground.covers(view)}
   if(zoom>1.8){
     ctx.save()
