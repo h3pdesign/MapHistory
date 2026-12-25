@@ -19,7 +19,7 @@ import numpy as np
 import shapely
 from shapely.geometry import LineString,Polygon,box,shape
 from shapely.ops import linemerge,polygonize,unary_union
-from realms import HAND,fine
+from realms import HAND,coarse,fine
 
 root=Path(__file__).resolve().parents[1]
 source,out=Path(sys.argv[1]),root/'public/persia'
@@ -334,7 +334,7 @@ if __name__=='__main__':
         result.append([first,last,year,realm_rows])
         print(year,[(r[0],len(r[5])) for r in realm_rows],(out/f'detail{year}.json').stat().st_size//1024,'KB')
     place=lambda text:[float(v) for v in text.split(',')]
-    write('map',dict(states=result,
+    write('map',dict(states=coarse(result,5),
         lands=[[en,de,*place(at),int(a),int(b)] for en,de,at,a,b in rows(lands)],
         towns=[[int(r[0]),r[1],r[2],*place(r[3]),*(map(int,r[4:]) if r[4:] else (-560,-30))] for r in rows(towns)],
         road=[-547,-330,'Royal Road','Königsstraße',flat(road,1000)]))

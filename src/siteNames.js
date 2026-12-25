@@ -3,7 +3,7 @@
 const list=text=>Object.fromEntries(text.trim().split(/\s*[;\n]\s*/).map(entry=>entry.split('=')))
 const names=list(`
 Western Desert=Westliche Wüste; Eastern Desert=Östliche Wüste; Lower Egypt=Unterägypten; Upper Egypt=Oberägypten; Lower Nubia=Unternubien
-Faiyum=Faijum; Wadi Natrun=Wadi an-Natrun; Luxor Temple=Luxor-Tempel; Great Temple of the Aten=Großer Aton-Tempel; Royal Wadi=Königliches Wadi
+site unknown=Lage unbekannt; Faiyum=Faijum; Wadi Natrun=Wadi an-Natrun; Luxor Temple=Luxor-Tempel; Great Temple of the Aten=Großer Aton-Tempel; Royal Wadi=Königliches Wadi
 Valley of the Queens=Tal der Königinnen; Valley of the Kings=Tal der Könige; West Valley=Westtal; Workmen's Village=Arbeiterdorf
 Thebes=Theben; Akhetaten=Achet-Aton; Giza=Gizeh; Saqqara=Sakkara; Dahshur=Dahschur; Lisht=Lischt; Itj-tawy nearby=bei Itj-taui; Menat-Khufu nearby=bei Menat-Chufu
 Avaris=Auaris; Shedet=Schedet; Crocodilopolis=Krokodilopolis; Heracleopolis=Herakleopolis; Asyut=Assiut; Aswan=Assuan

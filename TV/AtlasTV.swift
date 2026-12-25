@@ -408,26 +408,30 @@ private struct MapSettings: View {
                         model.camera.fly(lon:15,lat:48,zoom:3)
                     }
                 }),groups:[("",[Chart.relief,.period].map { ($0.id,tr($0.name)) })]+(AtlasData.charts+[(name:["Old maps","Alte Karten"],charts:Chart.sheets)]).map { group in (tr(group.name),group.charts.map { ($0.id,tr($0.name)) }) })
+                // The groups of the website's page "Layers", see src/historyPanel.js.
                 if model.chart.vector {
+                    if !model.discovery {Heading(text:tr("Routes and roads","Routen und Straßen"))}
                     Switch(title:tr("Routes","Routen"),on:$model.routes)
                     Switch(title:tr("Roads in Europe","Straßen in Europa"),on:$model.europeRoads)
                     Switch(title:tr("Roads elsewhere","Straßen anderswo"),on:$model.roads)
                     if !model.discovery {
                         Switch(title:tr("Railways","Eisenbahnen"),on:$model.rails)
+                        Heading(text:tr("Places and monuments","Orte und Bauwerke"))
                         Switch(title:tr("Small towns","Kleine Orte"),on:$model.smallTowns)
-                        if model.offersFaiths {
-                            Switch(title:tr("Protestant","Protestantisch"),on:$model.protestant)
-                            Switch(title:tr("Catholic","Katholisch"),on:$model.catholic)
-                            if model.protestant || model.catholic {FaithKey(protestant:model.protestant,catholic:model.catholic,tr:tr)}
-                        }
                     }
                 }
                 if model.iceYears != nil {
                     Switch(title:tr("Ice","Eis"),on:$model.ice)
                     if model.ice,let key=DrawnMap.shared.ice {MapPartView(part:key).padding(.horizontal,16)}
                 }
-                if model.chart.vector {
-                    if !model.discovery,let panel=DrawnMap.shared.panel {MapPartView(part:panel)}
+                if model.chart.vector,!model.discovery {
+                    if model.offersFaiths {
+                        Heading(text:tr("Confessions","Konfessionen"))
+                        Switch(title:tr("Protestant","Protestantisch"),on:$model.protestant)
+                        Switch(title:tr("Catholic","Katholisch"),on:$model.catholic)
+                        if model.protestant || model.catholic {FaithKey(protestant:model.protestant,catholic:model.catholic,tr:tr)}
+                    }
+                    if let panel=DrawnMap.shared.panel {MapPartView(part:panel)}
                 }
                 if !model.discovery {
                     TonePicker(tr:tr)
