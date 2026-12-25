@@ -1,6 +1,7 @@
 import {language} from './i18n.js'
 import {campaignMap} from './campaignMap.js'
 import {heldLand} from './heldLand.js'
+import {edges,softEdge} from './softEdge.js'
 import {warPlaces} from './warPlaces.js'
 import {begin,free,read,shape,strength,vector,write,veil} from './vectorMap.js'
 
@@ -8,12 +9,12 @@ import {begin,free,read,shape,strength,vector,write,veil} from './vectorMap.js'
 // their side from the year in which they entered the war.
 // scripts/worldwars.py builds the borders in public/<id>, scripts/campaigns.py the campaigns.
 // With dated, public/<id>/stages.json tells who held which land on certain days, see heldLand.js.
-// A state of side c is a county of a war at home: a thin border, and a small name that appears close up. map.json
-// can hold places too, see warPlaces.js. scripts/roses.py is an example of both.
+// With home it is a war at home: voyages wait for a closer view. There a state of side c is a county with a thin border
+// and a small name that appears close up. map.json can hold places too, see warPlaces.js. scripts/roses.py is an example of both.
 const tints={C:'#a5714a',E:'#5b8bd0',R:'#58a874',X:'#8f7466',J:'#dc9438',W:'#5b8bd0',S:'#d5605c',N:'#6fae58'}
 const neutral='#efe6c6',ink={border:'#5d4034',text:'#4a2c20',halo:'#fbf5e4'}
-export function worldWarMap(draw,id,start,dated){
-  const campaigns=campaignMap(draw,id),land=dated&&heldLand(draw,id,campaigns),at=[0,0,0],spot=new Float32Array(3)
+export function worldWarMap(draw,id,start,dated,home){
+  const campaigns=campaignMap(draw,id,undefined,undefined,home),land=dated&&heldLand(draw,id,campaigns),at=[0,0,0],spot=new Float32Array(3)
   let states,marks,detail,loading,wanted=false
   function load(){
     return loading??=Promise.all([read(id+'/map'),campaigns.load(),land?.load()]).then(([data])=>{
@@ -31,8 +32,9 @@ export function worldWarMap(draw,id,start,dated){
     read(id+'/detail').then(data=>{detail=data.map(rings=>rings.map(r=>shape(r,10000)));draw()}).catch(()=>{})
   }
   const joined=(s,years)=>s.year&&(!years||s.year<=years[1])
-  function base(ctx,view){
+  function base(screen,view){
     if(!states)return
+    const {ctx,finish}=edges[id]?softEdge(screen,view,id):{ctx:screen,finish(){}}
     const {size,seen,ring}=begin(ctx,view),fade=veil(size),alpha=view.alpha*fade,solid=strength(view.alpha)
     if(size>22)refine()
     const fine=size>22&&detail
@@ -53,8 +55,9 @@ export function worldWarMap(draw,id,start,dated){
       ctx.globalAlpha=solid*(county?Math.min(.5,.12+size/400):.75)*fade;ctx.strokeStyle=ink.border;ctx.lineWidth=county?.6:size>22?1.1:.7;ctx.stroke()
     })
     ctx.restore()
-    land?.fronts(ctx,view)
-    campaigns.base(ctx,land?{...view,noFronts:true}:view)
+    finish()
+    land?.fronts(screen,view)
+    campaigns.base(screen,land?{...view,noFronts:true}:view)
   }
   function places(ctx,view,boxes=[]){
     if(!states)return

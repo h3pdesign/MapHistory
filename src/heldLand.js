@@ -27,7 +27,7 @@ export function dateText(date,german){
   return new Intl.DateTimeFormat(german?'de':'en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(Date.UTC(y,m-1,d))
 }
 export function heldLand(draw,id,campaigns){
-  let data,held=null,buttons=[],play,playing,now=-1
+  let data,held=null,last=null,buttons=[],play,playing,now=-1
   async function load(){
     const {stages,zones,...rest}=await read(id+'/stages'),lands=zones.map(rings=>rings.map(r=>shape(r,1000)))
     data={...rest,stages:stages.map(([date,en,de,states,fronts,names])=>[date,en,de,
@@ -37,9 +37,12 @@ export function heldLand(draw,id,campaigns){
         return Object.assign(item,{about:{names:entry,dates:[dateText(date),dateText(date,true)],colour:ink,kind:'f',points:item.points}})
       }),names])}
   }
-  // A stage that someone chose stays until the visible years change.
+  // A stage that someone chose stays until the visible years change. A slow page may still draw the years from before.
+  const same=(a,b)=>a?.[0]===b?.[0]&&a?.[1]===b?.[1]
   function current(years){
-    if(held&&(campaigns.chosen()||years&&(held.span[0]!==years[0]||held.span[1]!==years[1])))held=null
+    if(held&&years&&same(held.span,years))held.before=null
+    else if(held&&(campaigns.chosen()||years&&!(held.before&&same(held.before,years))))held=null
+    last=years
     const next=held?held.at:data.shows[campaigns.chosen()?.id]??stageOf(data,years)
     if(next!==now){now=next;mark()}
     return data.stages[now]
@@ -110,7 +113,8 @@ export function heldLand(draw,id,campaigns){
     function show(at){
       const year=+data.stages[at][0].slice(0,4)
       campaigns.pick(null)
-      held={at,span:api.setYears(year,year)}
+      const before=last
+      held={at,before,span:api.setYears(year,year)}
       draw()
     }
     buttons=data.stages.map(([date,...name],at)=>{

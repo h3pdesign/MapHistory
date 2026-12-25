@@ -41,13 +41,15 @@ export function twins(campaigns){
   }
 }
 
+const VOYAGES=100
 // From how many pixels per degree each route shows while many campaigns share the map. The longest advance
 // of each campaign comes first, then the others, retreats last. A route waits until there is room between
-// those before it: each cell of two degrees holds one line for every 22 pixels of its width.
-export function room(campaigns){
+// those before it: each cell of two degrees holds one line for every 22 pixels of its width. In a war at home
+// voyages come after the marches and wait for a closer view.
+export function room(campaigns,home){
   const cells=new Map(),need=new Map()
   const long=({points:p})=>{let sum=0;for(let i=2;i<p.length;i+=2)sum+=Math.hypot((p[i]-p[i-2])*Math.cos(p[i+1]*Math.PI/180),p[i+1]-p[i-1]);return sum}
-  const ranked=campaigns.flatMap(routes=>routes.map(r=>({r,long:long(r),back:Number(r.kind==='r')}))
+  const ranked=campaigns.flatMap(routes=>routes.map(r=>({r,long:long(r),back:Number(r.kind==='r'||!!home&&r.kind==='s')}))
     .sort((a,b)=>a.back-b.back||b.long-a.long).map((item,rank)=>({...item,rank})))
   for(const {r,rank} of ranked.sort((a,b)=>a.rank-b.rank||b.long-a.long)){
     const touched=new Set(),p=r.points
@@ -58,7 +60,7 @@ export function room(campaigns){
     let before=0
     for(const cell of touched){const n=cells.get(cell)||0;before+=n;cells.set(cell,n+1)}
     // Front lines and the main route of a campaign always show.
-    need.set(r,rank&&r.kind!=='f'?before/touched.size*11:0)
+    need.set(r,rank&&r.kind!=='f'?Math.max(home&&r.kind==='s'?VOYAGES:0,before/touched.size*11):0)
   }
   return need
 }
@@ -66,7 +68,7 @@ export function room(campaigns){
 // Set most to leave the map clear while more campaigns than that are visible and none is chosen.
 // Sides in the set hidden are left out. With view.noRoutes only front lines remain,
 // view.noFronts leaves them to the map.
-export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
+export function campaignMap(draw,file,most=Infinity,hidden=new Set(),home=false){
   let data,loading,focus=null,mark=()=>{},crowd=''
   // The minutes of a campaign that plays by day and hour, otherwise null.
   let clock=null
@@ -132,7 +134,7 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
       const key=campaigns.map(c=>c.id)+'|'+view.years+'|'+!!view.noRoutes+'|'+[...hidden]
       if(key!==crowd){
         crowd=key
-        const need=room(campaigns.map(c=>c.routes.filter(r=>shown.includes(r))))
+        const need=room(campaigns.map(c=>c.routes.filter(r=>shown.includes(r))),home)
         for(const r of shown)r.need=need.get(r)
       }
     }
