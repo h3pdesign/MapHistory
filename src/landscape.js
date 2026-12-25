@@ -109,9 +109,13 @@ function inRing(area,x,y){
 const near=({centre:[a,b],reach},x,y)=>Math.abs(a-x)<reach&&Math.abs(b-y)<reach
 const holds=(areas,x,y)=>{let inside=false;for(const area of areas)if(near(area,x,y)&&inRing(area,x,y))inside=!inside;return inside}
 // The parts of the outlines of the visible grounds that lie in the open, by the width in metres over which the
-// ground thins out there. It ends firmly at walls and shores, and goes on where another ground follows.
+// ground thins out there. It ends firmly at walls and shores, also at those drawn as an area with corners of their
+// own, and goes on where another ground follows.
+const REACHES=[-4,0,2,4,6,8,11,14]
 export function openEdges(grounds,items){
-  const firm=new Set(),out=new Map()
+  const firm=new Set(),out=new Map(),stops=items.filter(i=>'whfd'.includes(i.kind)&&i.areas.length&&i.certainty<2)
+  // The curve of a ground can run some metres beside its wall.
+  const stopped=(x,y,ex,ey)=>stops.some(s=>REACHES.some(m=>holds(s.areas,x+ex*m,y+ey*m)))
   for(const {kind,areas,lines} of items)if('whi'.includes(kind))for(const {points} of [...areas,...lines])for(let i=0;i<points.length;i+=2)firm.add(spot(points[i],points[i+1]))
   for(const ground of grounds)for(const area of ground.areas){
     const {points}=area
@@ -139,7 +143,7 @@ export function openEdges(grounds,items){
       for(let k=0;k<parts;k++){
         const at=t=>[a+(c-a)*t,b+(d-b)*t],[x,y]=at((k+.5)/parts),nx=-dy/long*off/wide,ny=dx/long*off
         const side=holds(ground.areas,x+nx,y+ny)?-1:1
-        if(grounds.some(g=>g!==ground&&holds(g.areas,x+nx*side,y+ny*side))){close();continue}
+        if(grounds.some(g=>g!==ground&&holds(g.areas,x+nx*side,y+ny*side))||stopped(x,y,nx*side/off/METRES,ny*side/off/METRES)){close();continue}
         if(!run.length)run.push(...at(k/parts))
         run.push(...at((k+1)/parts))
       }
