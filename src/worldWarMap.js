@@ -1,23 +1,27 @@
 import {language} from './i18n.js'
 import {campaignMap} from './campaignMap.js'
 import {heldLand} from './heldLand.js'
+import {warPlaces} from './warPlaces.js'
 import {begin,free,read,shape,strength,vector,write,veil} from './vectorMap.js'
 
 // The world at the start of a world war with its fronts and campaigns. States take the colour of
 // their side from the year in which they entered the war.
 // scripts/worldwars.py builds the borders in public/<id>, scripts/campaigns.py the campaigns.
 // With dated, public/<id>/stages.json tells who held which land on certain days, see heldLand.js.
+// A state of side c is a county of a war at home: a thin border, and a small name that appears close up. map.json
+// can hold places too, see warPlaces.js. scripts/roses.py is an example of both.
 const tints={C:'#a5714a',E:'#5b8bd0',R:'#58a874',X:'#8f7466',J:'#dc9438',W:'#5b8bd0',S:'#d5605c',N:'#6fae58'}
 const neutral='#efe6c6',ink={border:'#5d4034',text:'#4a2c20',halo:'#fbf5e4'}
 export function worldWarMap(draw,id,start,dated){
   const campaigns=campaignMap(draw,id),land=dated&&heldLand(draw,id,campaigns),at=[0,0,0],spot=new Float32Array(3)
-  let states,detail,loading,wanted=false
+  let states,marks,detail,loading,wanted=false
   function load(){
     return loading??=Promise.all([read(id+'/map'),campaigns.load(),land?.load()]).then(([data])=>{
       states=data.states.map(([en,de,lon,lat,side,year,rings])=>{
         const lines=rings.map(r=>shape(r,1000))
         return {names:[en,de],at:[lon,lat],side,year,rings:lines,reach:Math.max(0,...lines.map(r=>r.reach))}
       })
+      marks=data.places&&warPlaces(data.places)
     }).catch(error=>{loading=null;throw error})
   }
   // Fine coasts and borders follow once the overview would look angular.
@@ -45,7 +49,8 @@ export function worldWarMap(draw,id,start,dated){
         ctx.globalAlpha=alpha*.6;ctx.fillStyle=!land&&joined(s,view.years)?tints[s.side]:neutral;ctx.fill('evenodd')
       }
       if(land){ctx.beginPath();outline()}
-      ctx.globalAlpha=solid*.75*fade;ctx.strokeStyle=ink.border;ctx.lineWidth=size>22?1.1:.7;ctx.stroke()
+      const county=s.side==='c'
+      ctx.globalAlpha=solid*(county?Math.min(.5,.12+size/400):.75)*fade;ctx.strokeStyle=ink.border;ctx.lineWidth=county?.6:size>22?1.1:.7;ctx.stroke()
     })
     ctx.restore()
     land?.fronts(ctx,view)
@@ -58,18 +63,21 @@ export function worldWarMap(draw,id,start,dated){
     if(!view.together&&!campaigns.chosen()?.days)land?.caption(ctx,view,taken)
     campaigns.places(ctx,land?{...view,noFronts:true}:view,taken)
     const {size,place}=begin(ctx,view),{globe,w,h}=view,german=Number(language==='de'),solid=strength(view.alpha)
+    marks?.(ctx,view,taken,[0,1])
     ctx.save()
     ctx.textBaseline='middle';ctx.textAlign='center';ctx.lineJoin='round'
-    const near=Math.max(0,Math.log2(size/6)),letters=Math.min(20,9+near*2)
-    if('letterSpacing' in ctx)ctx.letterSpacing=letters*.12+'px'
+    const near=Math.max(0,Math.log2(size/6)),large=Math.min(20,9+near*2),small=Math.min(15,8+near)
     states.forEach((s,i)=>{
+      const county=s.side==='c',letters=county?small:large
+      if(county&&size<55)return
       const name=(land?.names()[i]||s.names)[german]
       if(!name)return
       vector(...s.at,globe,spot,0);place(spot,0,at)
       const [x,y,z]=at,room=s.reach*size*1.3
       if(z<.1||x<0||x>w||y<0||y>h||room<30)return
-      const text=name.toUpperCase()
-      ctx.font=`600 ${letters}px Georgia,"Times New Roman",serif`
+      const text=county?name:name.toUpperCase()
+      if('letterSpacing' in ctx)ctx.letterSpacing=letters*(county?.03:.12)+'px'
+      ctx.font=`${county?'italic 500':600} ${letters}px Georgia,"Times New Roman",serif`
       const words=ctx.measureText(text).width>room*.8?text.split(' '):[text],wide=Math.max(...words.map(word=>ctx.measureText(word).width))
       if(wide>room*1.2)return
       // States that stayed out at first show when they entered.
@@ -87,6 +95,7 @@ export function worldWarMap(draw,id,start,dated){
     })
     if('letterSpacing' in ctx)ctx.letterSpacing='0px'
     ctx.restore()
+    marks?.(ctx,view,taken,[2,3])
   }
   function controls(host,api){
     land?.controls(host,api)
