@@ -166,7 +166,7 @@ struct Section: Identifiable {
                 text:["Drawings of inventions, the people behind them and the fairs that showed them.","Erfindungen in Zeichnungen, ihre Köpfe und die Ausstellungen, die sie zeigten."],
                 route:.inventions(),entries:[
                     Entry(title:["Inventions","Erfindungen"],route:.inventions()),Entry(title:["German inventors","Deutsche Erfinder"],route:.inventions(.init(kind:"inventors"))),
-                    Entry(title:["World’s fairs","Weltausstellungen"],route:.inventions(.init(kind:"fairs"))),Entry(title:["Works on the map","Werke auf der Karte"],route:.history(area:"ŝ"))])
+                    Entry(title:["World’s fairs","Weltausstellungen"],route:.inventions(.init(kind:"fairs"))),Entry(title:["Steam, diesel, rockets","Dampf, Diesel, Raketen"],route:.inventions(.init(kind:"specials"))),Entry(title:["Works on the map","Werke auf der Karte"],route:.history(area:"ŝ"))])
     }
     private static var weimar:Section {
         let times:[(Int,Int,[String])]=[(1775,1788,["The court of the Muses","Der Musenhof"]),(1789,1795,["Goethe finds Schiller","Goethe findet Schiller"]),

@@ -4,6 +4,8 @@ import SwiftUI
 struct InventionStart: Hashable {
     var kind="inventions"
     var person:String?
+    /// The event of a machine among the specials.
+    var event:Int?
 }
 /// The inventors with their life, and the world's fairs, from public/inventors through scripts/tv-collections.mjs.
 struct InventorData: Decodable, Sendable {
@@ -48,23 +50,56 @@ struct InventorData: Decodable, Sendable {
     static let area="ŝ",fairArea="ŷ"
 }
 
-/// Inventions, inventors and world's fairs, chosen by period, subject and words, as src/inventionGallery.js does it on the website.
+/// A technical drawing with its origin and the parts that it names.
+struct TechnicalDrawing: Decodable, Hashable, Sendable {
+    struct Part:Decodable,Hashable,Sendable {let mark:String;let text:[String]}
+    let file,kind,licence:String
+    let title,credit:[String]
+    let parts:[Part]
+    func caption(_ tr:Lang)->String {
+        let kind=kind=="original" ? tr("Original drawing","Originalzeichnung"):kind=="print" ? tr("Later engraving","Späterer Stich"):tr("Redrawn","Neu gezeichnet")
+        return [kind,tr(credit),licence=="Public domain" ? tr("Public domain","Gemeinfrei"):licence].filter { !$0.isEmpty }.joined(separator:" · ")
+    }
+}
+/// The specials on steam engine, diesel engine and rockets, and the original drawings of other inventions by their event.
+struct DrawingData: Decodable, Sendable {
+    struct Machine:Decodable,Sendable {
+        let event:Int
+        let name,text:[String]
+        let person:String?
+        let drawing:TechnicalDrawing
+    }
+    struct Special:Decodable,Sendable,Identifiable {
+        /// `area` is its region of the map.
+        let id,area:String
+        let name,text:[String]
+        let machines:[Machine]
+    }
+    let specials:[Special],plates:[String:[TechnicalDrawing]]
+    static let shared:DrawingData?=CollectionFiles.read("drawings")
+    /// Whether an event has a page among the specials.
+    static func holds(_ event:Event)->Bool {shared?.specials.contains { event.groups.contains($0.area) && $0.machines.contains { $0.event==event.id } } ?? false}
+    static func plates(of event:Int)->[TechnicalDrawing] {shared?.plates[String(event)] ?? []}
+}
+
+/// Inventions, inventors, world's fairs and specials, chosen by period, subject and words, as src/inventionGallery.js does it on the website.
 @MainActor @Observable final class InventionWall {
     struct Subject:Decodable,Sendable,Identifiable {let id:String;let name:[String]}
     struct Period:Decodable,Sendable {let from,to:Int?;let name:[String]}
     struct Item:Identifiable,Sendable {
-        enum What:Sendable {case invention(Event),person(InventorData.Person),fair(InventorData.Fair,Event)}
+        enum What:Sendable {case invention(Event),person(InventorData.Person),fair(InventorData.Fair,Event),machine(DrawingData.Machine,Event,area:String)}
         let what:What
         let subject,words:String
-        var id:String {switch what {case .invention(let e): "invention \(e.id)";case .person(let p): "inventor "+p.id;case .fair(_,let e): "fair \(e.id)"}}
-        var name:[String] {switch what {case .invention(let e): e.title;case .person(let p): p.name;case .fair(let f,_): f.name}}
-        var event:Event? {switch what {case .invention(let e),.fair(_,let e): e;case .person: nil}}
+        var id:String {switch what {case .invention(let e): "invention \(e.id)";case .person(let p): "inventor "+p.id;case .fair(_,let e): "fair \(e.id)";case .machine(_,let e,_): "machine \(e.id)"}}
+        var name:[String] {switch what {case .invention(let e): e.title;case .person(let p): p.name;case .fair(let f,_): f.name;case .machine(let m,_,_): m.name}}
+        var event:Event? {switch what {case .invention(let e),.fair(_,let e),.machine(_,let e,_): e;case .person: nil}}
     }
     /// The walls in their order. A further one needs an entry here, its items in `read` and a page.
     static let kinds:[(id:String,name:[String],count:[String])]=[
         ("inventions",["Inventions","Erfindungen"],["inventions","Erfindungen"]),
         ("inventors",["Inventors","Erfinder"],["inventors and industrialists","Erfinder und Industrielle"]),
-        ("fairs",["World’s fairs","Weltausstellungen"],["world’s fairs","Weltausstellungen"])]
+        ("fairs",["World’s fairs","Weltausstellungen"],["world’s fairs","Weltausstellungen"]),
+        ("specials",["Steam, diesel, rockets","Dampf, Diesel, Raketen"],["machines","Maschinen"])]
     private struct File:Decodable,Sendable {
         struct Row:Decodable,Sendable {let id:Int;let subject,words:String}
         let subjects:[Subject],periods:[Period],items:[Row]
@@ -77,6 +112,11 @@ struct InventorData: Decodable, Sendable {
     var periods:[Period] {wall.periods}
     var counts:[String:Int] {wall.counts}
     private(set) var found:[Item]=[]
+    /// The specials stand one below the other, each with its name and introduction. Other walls have a single group without one.
+    var groups:[(head:DrawingData.Special?,items:[Item])] {
+        guard kind=="specials",let specials=DrawingData.shared?.specials else {return [(nil,found)]}
+        return specials.map { s in (s,found.filter { $0.subject==s.id }) }.filter { !$0.1.isEmpty }
+    }
     var kind="inventions" {didSet {if kind != oldValue {enter()}}}
     var period:Int? {didSet {filter()}}
     var subject="" {didSet {filter()}}
@@ -93,6 +133,7 @@ struct InventorData: Decodable, Sendable {
         kind=start.kind
         enter()
         if let person=start.person {current=wall.items.first { $0.id=="inventor "+person }}
+        if let event=start.event {current=wall.items.first { $0.event?.id==event }}
     }
     nonisolated private static func read()->([String:Wall],[Int:Event]) {
         let events=Dictionary(uniqueKeysWithValues:((try? Archive.events()) ?? []).map { ($0.id,$0) })
@@ -114,6 +155,13 @@ struct InventorData: Decodable, Sendable {
             }))
             add("fairs",Wall(items:data.fairs.compactMap { f in
                 events[f.event].map { Item(what:.fair(f,$0),subject:"",words:$0.terms+" "+Archive.normalize(f.name.joined(separator:" "))) }
+            }))
+        }
+        if let specials=DrawingData.shared?.specials {
+            add("specials",Wall(subjects:specials.map { Subject(id:$0.id,name:$0.name) },items:specials.flatMap { s in
+                s.machines.compactMap { m in
+                    events[m.event].map { Item(what:.machine(m,$0,area:s.area),subject:s.id,words:$0.terms+" "+Archive.normalize((s.name+m.name+m.text).joined(separator:" "))) }
+                }
             }))
         }
         return (walls,events)
@@ -209,10 +257,21 @@ struct InventionsTV: View {
             ScrollViewReader { scroll in
                 ScrollView {
                     LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:28,alignment:.top),count:wall.kind=="fairs" ? 5:6),spacing:28) {
-                        ForEach(wall.found) { item in
-                            Button {wall.open(item)} label: {InventionTile(item:item,tr:tr)}
-                                .buttonStyle(CoverButton()).focused($focused,equals:item.id).id(item.id)
-                                .accessibilityLabel(tr(item.name)).accessibilityIdentifier(item.id)
+                        ForEach(wall.groups,id:\.head?.id) { group in
+                            SwiftUI.Section {
+                                ForEach(group.items) { item in
+                                    Button {wall.open(item)} label: {InventionTile(item:item,tr:tr)}
+                                        .buttonStyle(CoverButton()).focused($focused,equals:item.id).id(item.id)
+                                        .accessibilityLabel(tr(item.name)).accessibilityIdentifier(item.id)
+                                }
+                            } header: {
+                                if let head=group.head {
+                                    VStack(alignment:.leading,spacing:8) {
+                                        Text(tr(head.name)).font(.story(40)).accessibilityAddTraits(.isHeader)
+                                        Text(tr(head.text)).font(.copy).foregroundStyle(Color.quiet).frame(maxWidth:1250,alignment:.leading).fixedSize(horizontal:false,vertical:true)
+                                    }.frame(maxWidth:.infinity,alignment:.leading).padding(.top,14)
+                                }
+                            }
                         }
                     }.padding(.horizontal,90).padding(.top,20).padding(.bottom,60)
                 }.padding(.horizontal,-90).focusSection()
@@ -270,6 +329,9 @@ private struct InventionTile: View {
             case .fair(let fair,let event):
                 Color.tint.aspectRatio(1.4,contentMode:.fit).overlay {if let file=fair.file {DrawingImage(file:file,size:560,ground:.tint)}}.clipShape(RoundedRectangle(cornerRadius:10))
                 words(fair.visits(tr) ?? tr(event.place))
+            case .machine(let machine,let event,_):
+                DrawingImage(file:machine.drawing.file,size:480).aspectRatio(1.3,contentMode:.fit)
+                words(event.date(tr)+" · "+tr(event.place))
             }
         }.padding(14).frame(maxWidth:.infinity,alignment:.leading)
     }
@@ -292,6 +354,8 @@ private struct InventionPage: View {
     let show:(Event,String?)->Void
     let person:(String,String?)->Void
     @FocusState private var next:Bool
+    /// An original drawing that takes the place of the picture.
+    @State private var plate:TechnicalDrawing?
     var body: some View {
         VStack(alignment:.leading,spacing:30) {
             HStack(spacing:24) {
@@ -304,18 +368,19 @@ private struct InventionPage: View {
                 let i=wall.place ?? 0
                 Button {wall.step(-1)} label: {Label(tr("Previous","Zurück"),systemImage:"chevron.left")}.buttonStyle(.tv).disabled(i==0)
                 Button {wall.step(1)} label: {Label(tr("Next","Weiter"),systemImage:"chevron.right")}.buttonStyle(.tv).disabled(i+1>=wall.found.count).focused($next).accessibilityIdentifier("nextInvention")
-                Button {if case .person(let p)=item.what {person(p.id,nil)} else if let event=item.event {show(event,nil)}} label: {
+                Button {if case .person(let p)=item.what {person(p.id,nil)} else if case .machine(_,let event,let area)=item.what {show(event,area)} else if let event=item.event {show(event,nil)}} label: {
                     Label(tr("Show on the map","Auf der Karte zeigen"),systemImage:"mappin.and.ellipse")
                 }.buttonStyle(.tv(.prominent)).accessibilityIdentifier("showOnMap")
             }.focusSection()
             HStack(alignment:.top,spacing:60) {
-                VStack(alignment:.leading,spacing:10) {picture}.frame(maxWidth:.infinity)
+                VStack(alignment:.leading,spacing:10) {if let plate {technical(plate)} else {picture}}.frame(maxWidth:.infinity)
                 ScrollView {
                     VStack(alignment:.leading,spacing:16) {
                         switch item.what {
                         case .invention(let event): about(event)
                         case .person(let person): life(person)
                         case .fair(let fair,let event): about(event,fair)
+                        case .machine(let machine,let event,_): explain(machine,event)
                         }
                     }.padding(14)
                 }.frame(width:item.event==nil ? 960:760).focusSection().id(item.id)
@@ -323,11 +388,58 @@ private struct InventionPage: View {
         }.padding(.horizontal,90).padding(.vertical,50)
         .defaultFocus($next,true)
         .onAppear {next=true}
+        .onChange(of:item.id) {plate=nil}
     }
     private func large(_ file:String,_ label:String)->some View {
         DrawingImage(file:file,size:1400).frame(maxWidth:.infinity,maxHeight:.infinity).accessibilityElement().accessibilityLabel(label)
     }
     private func small(_ text:String)->some View {Text(text).font(.system(size:20)).foregroundStyle(Color.quiet)}
+    @ViewBuilder private func technical(_ drawing:TechnicalDrawing)->some View {
+        large(drawing.file,tr("Drawing: ","Zeichnung: ")+tr(drawing.title))
+        small(drawing.caption(tr))
+    }
+    @ViewBuilder private func parts(_ drawing:TechnicalDrawing)->some View {
+        if !drawing.parts.isEmpty {
+            heading(tr("In the drawing","In der Zeichnung"))
+            ForEach(drawing.parts,id:\.self) { part in
+                HStack(alignment:.firstTextBaseline,spacing:16) {
+                    Text(part.mark).fontWeight(.semibold).frame(width:90,alignment:.leading)
+                    Text(tr(part.text)).fixedSize(horizontal:false,vertical:true)
+                }.font(.small).accessibilityElement(children:.combine)
+            }
+        }
+    }
+    /// Original drawings, each to be shown large instead of the picture.
+    @ViewBuilder private func plates(_ all:[TechnicalDrawing])->some View {
+        if !all.isEmpty {
+            heading(tr("Original drawings","Originalzeichnungen"))
+            ForEach(all,id:\.self) { drawing in
+                Button {plate=plate==drawing ? nil:drawing} label: {
+                    HStack(spacing:18) {
+                        DrawingImage(file:drawing.file,size:300).frame(width:130,height:86).clipShape(RoundedRectangle(cornerRadius:8)).accessibilityHidden(true)
+                        lines(tr(drawing.title),drawing.caption(tr))
+                    }
+                }.buttonStyle(.tv(.row)).accessibilityIdentifier("plate").accessibilityAddTraits(plate==drawing ? .isSelected:[])
+            }
+            if let plate,all.contains(plate) {parts(plate)}
+        }
+    }
+    /// How a machine works, with the parts of its drawing and its event.
+    @ViewBuilder private func explain(_ machine:DrawingData.Machine,_ event:Event)->some View {
+        Text(event.date(tr)+" · "+tr(event.place)).font(.caption24).foregroundStyle(EventKind.named(event.category).color)
+        Text(tr(machine.name)).font(.story(46)).fixedSize(horizontal:false,vertical:true)
+        Text(tr(machine.text)).font(.system(size:29)).lineSpacing(6).fixedSize(horizontal:false,vertical:true)
+        let known=event.groups.contains("9"),person=machine.person.flatMap(wall.person)
+        if known || person != nil {
+            Flow(spacing:12) {
+                if known {Button(tr("About the invention","Zur Erfindung")) {if !wall.follow(event) {show(event,nil)}}.buttonStyle(.tv).accessibilityIdentifier("aboutInvention")}
+                if let person {Button(tr("About the person","Zur Person")) {_=wall.follow("inventor "+person.id)}.buttonStyle(.tv).accessibilityIdentifier("aboutPerson")}
+            }
+        }
+        parts(machine.drawing)
+        Text(tr(event.title)).font(.story(34)).padding(.top,16).fixedSize(horizontal:false,vertical:true)
+        story(event)
+    }
     private func heading(_ text:String)->some View {Text(text).font(.caption24).padding(.top,10)}
     @ViewBuilder private var picture:some View {
         switch item.what {
@@ -352,18 +464,27 @@ private struct InventionPage: View {
                 large(file,tr("Picture: ","Bild: ")+tr(fair.name))
                 small(credit.credit(tr))
             }
+        case .machine(let machine,_,_): technical(machine.drawing)
         }
     }
     @ViewBuilder private func about(_ event:Event,_ fair:InventorData.Fair?=nil)->some View {
-        let ties=wall.ties(of:event),themes=AtlasModel.themes(of:event)
         Text(event.date(tr)+" · "+tr(event.place)).font(.caption24).foregroundStyle(EventKind.named(event.category).color)
         Text(tr(event.title)).font(.story(46)).fixedSize(horizontal:false,vertical:true)
         if let fair {
             let line=[fair.days(tr),fair.visits(tr)].compactMap { $0 }
             if !line.isEmpty {Text(line.joined(separator:" · ")).font(.small).foregroundStyle(Color.quiet)}
         }
+        story(event)
+    }
+    /// The text of an event, its drawings and what belongs together with it.
+    @ViewBuilder private func story(_ event:Event)->some View {
+        let ties=wall.ties(of:event),themes=AtlasModel.themes(of:event)
         Text(tr(event.note)).font(.system(size:29)).lineSpacing(6).fixedSize(horizontal:false,vertical:true)
         small([event.source,URL(string:event.url)?.host()?.replacing(/^www\./,with:"") ?? ""].filter { !$0.isEmpty }.joined(separator:" · "))
+        plates(DrawingData.plates(of:event.id))
+        if DrawingData.holds(event),item.id != "machine \(event.id)" {
+            Button {_=wall.follow("machine \(event.id)")} label: {Label(tr("Technical drawing","Technische Zeichnung"),systemImage:"compass.drawing")}.buttonStyle(.tv).accessibilityIdentifier("machine")
+        }
         if !ties.isEmpty {
             heading(tr("Connected with","Verbunden mit"))
             ForEach(ties,id:\.event.id) { other,reason in
@@ -401,6 +522,7 @@ private struct InventionPage: View {
                 }.buttonStyle(.tv(.row)).accessibilityIdentifier("life \(entry.event)")
             }
         }
+        plates(p.events.flatMap { DrawingData.plates(of:$0.event) })
         if !p.works.isEmpty {
             heading(tr("Workshops, works and laboratories","Werkstätten, Werke und Labore"))
             ForEach(p.works,id:\.self) { work in

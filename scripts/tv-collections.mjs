@@ -5,6 +5,7 @@ import {category,colors,period,periods,shapes as pictograms,sitePeriod} from '..
 import {readDEM,readDetail} from '../src/geo.js'
 import {fromGrid} from '../src/relief.js'
 import {promisify} from 'node:util'
+import {execFile} from 'node:child_process'
 import {deflateRaw,deflateRawSync} from 'node:zlib'
 import {battles,loadBattle,wars} from '../src/battles/index.js'
 import {journeyGroups} from '../src/startJourneys.js'
@@ -244,6 +245,32 @@ await save('inventions',{subjects:browse.subjects.map(([id,...name])=>({id,name}
     })
   })
   for(const file of (await readdir('public/inventors')).filter(f=>f.endsWith('.webp')))await copy('inventors/'+file)
+}
+// Technical drawings: the machines of the specials, and the original drawings that belong to other events. As src/specials.js and src/plates.js join them.
+{
+  const run=promisify(execFile),parts=list=>(list||[]).map(([mark,...text])=>({mark,text})),both=credit=>[credit].flat().length>1?credit:[credit,credit].flat()
+  // Apple TV reads no SVG.
+  const drawn=async(folder,file)=>{
+    const to=folder+'/'+file.replace(/\.svg$/,'.png')
+    if(file.endsWith('.svg'))await run('/usr/bin/sips',['-s','format','png','-Z','1600','public/'+(folder==='plates'?'inventions/plates':folder)+'/'+file,'--out',out+'/'+to])
+    else await copy((folder==='plates'?'inventions/plates':folder)+'/'+file,to)
+    return to
+  }
+  await mkdir(out+'/specials',{recursive:true});await mkdir(out+'/plates',{recursive:true})
+  const specials=[],plates={}
+  for(const [id,area,en,de,english,german,machines] of await load('public/specials/specials.json')){
+    const list=[]
+    for(const [year,name,file,kind,title,titel,text,words,credit,herkunft,licence,,person,marks] of machines){
+      const event=known.get(year+name)
+      if(event)list.push({event,name:[title,titel],text:[text,words],person:person||undefined,drawing:{file:await drawn('specials',file),title:[title,titel],kind,credit:[credit,herkunft],licence,parts:parts(marks)}})
+    }
+    specials.push({id,area,name:[en,de],text:[english,german],machines:list})
+  }
+  for(const [key,list] of Object.entries(await load('public/inventions/plates/plates.json'))){
+    const event=known.get(key.replace(' ',''))
+    if(event)plates[event]=await Promise.all(list.map(async p=>({file:await drawn('plates',p.picture),title:p.title,kind:p.kind,credit:both(p.credit||''),licence:p.licence||'',parts:parts(p.parts)})))
+  }
+  await save('drawings',{specials,plates})
 }
 // The start page with the coloured groups of the website. Wars with few battles share a group there.
 {

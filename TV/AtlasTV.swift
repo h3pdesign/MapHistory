@@ -354,7 +354,7 @@ private struct EventBrowser: View {
                     }.accessibilityElement(children:.contain).accessibilityLabel(tr("Topics","Themen"))
                     Switch(title:tr("Highlights only","Nur Höhepunkte"),on:$model.highlights)
                     Switch(title:tr("Inventions","Erfindungen"),on:$model.inventions).disabled(model.area=="9")
-                    Button(action:browse) {Label(tr("Inventions, inventors, fairs","Erfindungen, Erfinder, Ausstellungen"),systemImage:"square.grid.2x2")}.buttonStyle(.tv)
+                    Button(action:browse) {Label(tr("Inventions, inventors, specials","Erfindungen, Erfinder, Specials"),systemImage:"square.grid.2x2")}.buttonStyle(.tv)
                     Switch(title:tr("Art and music","Kunst und Musik"),on:$model.arts).disabled(model.area==ArtData.mark)
                     if let year=model.rulingYear {
                         NavigationLink(value:Destination.rulers(.init(area:model.area,year:year))) {Label(tr("Rulers and family trees","Herrscher und Stammbäume"),systemImage:"crown")}.buttonStyle(.tv)
@@ -651,6 +651,9 @@ private struct EventCard: View {
             }
             if interactive,let battle=BattleInfo.of(event) {
                 NavigationLink(value:Destination.battle(battle.id)) {Label(tr("Open the animated battle","Animierte Schlacht öffnen"),systemImage:"flag.2.crossed.fill")}.buttonStyle(.tv(.prominent)).padding(.top,6)
+            }
+            if interactive,DrawingData.holds(event) {
+                NavigationLink(value:Destination.inventions(.init(kind:"specials",event:event.id))) {Label(tr("Technical drawing","Technische Zeichnung"),systemImage:"compass.drawing")}.buttonStyle(.tv).padding(.top,6).accessibilityIdentifier("machine")
             }
             if interactive,!works.isEmpty {
                 Text(tr("In Art and music","In Kunst und Musik")).font(.caption24).padding(.top,6)

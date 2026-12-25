@@ -142,7 +142,7 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(app.buttons["Music on"].waitForExistence(timeout:5))
         snapshot("Music")
         focus(app.buttons["history-entry"].firstMatch,.down,in:app)
-        focus(app.buttons["Egypt"],.right,in:app)
+        focus(app.buttons.matching(NSPredicate(format:"identifier == 'history-entry' AND label BEGINSWITH 'Egypt'")).firstMatch,.right,in:app)
         remote.press(.select)
         XCTAssertTrue(app.staticTexts["On the Nile"].waitForExistence(timeout:20),"The music does not follow the region")
         snapshot("Music of Egypt")
@@ -592,7 +592,7 @@ final class RemoteTests: XCTestCase {
     /// The wall of inventions opens from the list of events, filters by period, leads on to the next one and to the map.
     func testInventionWall() {
         let app=launch("history",["-region","9"])
-        let browse=app.buttons["Inventions, inventors, fairs"]
+        let browse=app.buttons["Inventions, inventors, specials"]
         XCTAssertTrue(app.buttons["Map"].waitForExistence(timeout:20))
         focus(browse,.down,in:app)
         remote.press(.select)
@@ -661,6 +661,39 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(app.buttons["showOnMap"].waitForExistence(timeout:10))
     }
 
+    /// The specials on steam, diesel and rockets: a page with its drawing, the way to the inventor and back, and the map.
+    func testSpecials() {
+        let app=launch("inventions/specials")
+        let first=app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'machine '")).firstMatch
+        XCTAssertTrue(first.waitForExistence(timeout:20))
+        XCTAssertTrue(app.staticTexts["Steam engine"].exists)
+        sleep(2)
+        snapshot("Specials")
+        focus(first,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH 'Later engraving'")).firstMatch.waitForExistence(timeout:10))
+        sleep(1)
+        snapshot("One machine")
+        focus(app.buttons["showOnMap"],.right,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Full screen"].waitForExistence(timeout:15))
+        let drawing=app.buttons["machine"]
+        XCTAssertTrue(drawing.waitForExistence(timeout:10),"The card has no way to the drawing")
+        sleep(3)
+        snapshot("A machine on the map")
+        focus(drawing,.left,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH 'Later engraving'")).firstMatch.waitForExistence(timeout:10))
+    }
+    /// The arrows and oars of the sea battles before the age of sail.
+    func testGalleys() {
+        let app=launch("battles/salamis",["-phase","4.7","-pro","YES"])
+        XCTAssertTrue(app.staticTexts["Salamis"].waitForExistence(timeout:30))
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS '480 BC'")).firstMatch.exists)
+        sleep(8)
+        snapshot("Salamis")
+        XCTAssertTrue(app.buttons["Phases"].exists)
+    }
     func testFairs() {
         let app=launch("inventions/fairs")
         let first=app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'fair '")).firstMatch
