@@ -5,7 +5,7 @@ import {relatedTo} from './related.js'
 const files=await readdir(new URL('maps',import.meta.url))
 const maps=await Promise.all(files.map(async file=>(await import('./maps/'+file)).default))
 // Named before their file exists.
-const planned=['gallia','louis','france','britain','denmark','prussia','russia','hundred','germany','usa','canada','natives']
+const planned=['gallia','louis','france','britain','denmark','prussia','russia','hundred','germany','usa','canada','natives','reformation']
 test('related maps exist and are not named twice',()=>{
   for(const m of maps){
     const ids=m.related||[]
