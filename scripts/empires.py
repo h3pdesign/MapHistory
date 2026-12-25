@@ -447,8 +447,9 @@ def period(job):
     for label,shapes in sorted(found.items(),key=lambda s:sum(a.area for a in s[1])):
         area=unary_union([s.buffer(.004,join_style='mitre') for s in shapes]).buffer(-.004,join_style='mitre')
         area=unary_union(parts(shapely.set_precision(shapely.make_valid(area),1e-5)))
-        if used:area=area.difference(used,grid_size=1e-5)
-        used=shapely.union(used,area,grid_size=1e-5) if used else area
+        # Without the lines and points that such cuts leave.
+        if used:area=unary_union(parts(area.difference(used,grid_size=1e-5)))
+        used=unary_union(parts(shapely.union(used,area,grid_size=1e-5))) if used else area
         areas.append([label,area])
     # Carry each area out to sea and over the strip of land the general coast of the source leaves free.
     open_=unary_union([window.difference(land),land.boundary.simplify(.03).buffer(.16,quad_segs=1)]).difference(used,grid_size=1e-5)
