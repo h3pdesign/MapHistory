@@ -8,6 +8,58 @@ function stroke(c,points,colour,width){line(c,points);c.strokeStyle=colour;c.lin
 function fill(c,points,colour){line(c,points);c.closePath();c.fillStyle=colour;c.fill()}
 const block=(c,x,y,w,h,colour)=>{c.fillStyle=colour;c.fillRect(x,y,w,h)}
 const dot=(c,x,y,r,colour)=>{c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=colour;c.fill()}
+// The same drawings with depth, as the second style. The sheet is then the middle plane of the ship, seen from ahead and a
+// little above. Hulls and houses are laid out in slices from the far side to the near one, each a cut through the
+// drawing, and square sails stand across the ship.
+let depth=null,girth=0
+// How far a place moves on the sheet for each unit towards the viewer.
+const ASIDE=-.62,DOWN=.34
+// reach(z) gives the part of a slice between stern and stem, z from 0 in the middle to 1 at the side.
+const reach=(z,full)=>[full?(1-Math.max(0,(z-full)/(1-full))**2.6)**.5:(1-z**2.2)**.6,(1-z**2.4)**.62]
+// path sets the outline and draw paints it, both on the canvas they are given. half is half the width of the body, full the
+// width of the stern as a part of it, and round makes a body turned on its long axis.
+function slab(c,path,draw,{half,from=0,to=200,full=.62,top='#c39a64',round,taper=.45}={}){
+  if(!depth){path(c);return draw(c)}
+  girth=round?0:half
+  const {far,step}=depth,mid=(from+to)/2,long=(to-from)/2,n=Math.max(2,Math.ceil(half/(round?step*.5:step)))
+  far.setTransform(c.getTransform())
+  for(let i=-n;i<=n;i++){
+    const z=i/n,k=i<0?far:c
+    k.save();k.translate(z*half*ASIDE,z*half*DOWN)
+    if(round){
+      const w=Math.sqrt(Math.max(0,1-z*z))
+      k.translate(mid,round);k.scale(1-taper+taper*w,w);k.translate(-mid,-round)
+      if(w>.05){path(k);draw(k)}
+    }else{
+      const [a,b]=reach(Math.abs(z),full)
+      // Cuts lie on whole pixels, so that no seams show.
+      const t=k.getTransform(),snap=x=>(Math.round(t.a*x+t.e)-t.e)/t.a
+      const left=snap(mid-long*a-(a>.97?20:0)),right=snap(mid+long*b+(b>.97?20:0))
+      k.beginPath();k.rect(left,-90,Math.max(0,right-left),360);k.clip()
+      if(i<n){path(k);k.clip();k.fillStyle=top;k.fill();k.translate(0,2.1)}
+      path(k);draw(k)
+    }
+    k.restore()
+  }
+}
+// One log of a raft, z units towards the viewer. Those behind the mast go to the far part.
+function slabLog(c,z,draw){
+  if(z>0)return near(c,draw,z)
+  const {far}=depth
+  far.save();far.setTransform(c.getTransform());far.translate(z*ASIDE,z*DOWN);draw(far);far.restore()
+}
+// Draws something on the near side of the hull, or z units from the middle.
+export function near(c,draw,z=girth){
+  if(!depth)return draw()
+  c.save();c.translate(z*ASIDE,z*DOWN);draw();c.restore()
+}
+export function solid(paint,c,far,sea,step){
+  depth={far,sea,step};girth=0
+  try{
+    c.translate(16,-2);c.transform(.84,.13,0,.93,0,0)
+    paint(c)
+  }finally{depth=null}
+}
 // Light from the bow, shade towards the stern, over whatever path is set.
 function shade(c,x1,y1,x2,y2,from='#0000004d',to='#ffffff40'){
   const g=c.createLinearGradient(x1,y1,x2,y2)
@@ -50,6 +102,20 @@ export const marks={
   }
 }
 export function square(c,x,top,bottom,w1,w2,{colour=CANVAS,mark,belly=9,yard=MAST}={}){
+  if(depth){
+    // Seen from ahead: the yard runs from the far side on the right to the near one on the left, the sail swells to the bow.
+    const swell=belly*1.1,rise=(bottom-top)*.12
+    c.save();c.transform(-ASIDE*1.15,-DOWN*1.15,0,1,x,0)
+    cloth(c,()=>{
+      c.beginPath();c.moveTo(-w1/2,top);c.lineTo(w1/2,top)
+      c.quadraticCurveTo(w1/2+swell*1.5,(top+bottom)/2,w2/2+swell*.6,bottom)
+      c.quadraticCurveTo(swell*1.6,bottom-rise,-w2/2+swell*.6,bottom)
+      c.quadraticCurveTo(-w1/2+swell*1.5,(top+bottom)/2,-w1/2,top)
+      c.closePath()
+    },[-w2/2+swell*.7,top,w2/2+swell*.7,bottom],colour,mark&&((k,box)=>mark(k,[box[0]+2,box[1],box[2]-2,box[3]])))
+    stroke(c,[[-w1/2-3,top],[w1/2+3,top]],yard,3)
+    return c.restore()
+  }
   const box=[x-w2/2,top,x+w2/2+belly,bottom]
   cloth(c,()=>{
     c.beginPath();c.moveTo(x-w1/2,top)
@@ -107,10 +173,12 @@ function smoke(c,x,y,size=1,colour='#5d636b'){
 function funnel(c,{x,y=110,w=10,h=26,colour='#d9b45a',top='#22201f',band,fume=.8,rake=0}){
   if(fume)smoke(c,x-rake,y-h,fume)
   const at=(u,v)=>[x+u*w/2-rake*v,y-h*v]
-  fill(c,[at(-1,0),at(1,0),at(1,1),at(-1,1)],colour)
+  slab(c,c=>{line(c,[at(-1,0),at(1,0),at(1,1),at(-1,1)]);c.closePath()},c=>{
+  c.fillStyle=colour;c.fill()
   fill(c,[at(-1,.8),at(1,.8),at(1,1),at(-1,1)],top)
   if(band)fill(c,[at(-1,.5),at(1,.5),at(1,.68),at(-1,.68)],band)
   line(c,[at(-1,0),at(1,0),at(1,1),at(-1,1)]);c.closePath();shade(c,x-w/2,0,x+w/2,0)
+  },{half:w*.5,from:x-w/2-rake,to:x+w/2,full:0,top:'#15171a'})
 }
 // Letters stay readable when the picture is turned round.
 function letter(c,text,x,y,size,colour){
@@ -128,9 +196,10 @@ function person(c,x,y,colour,{hat,size=1,paddle}={}){
 
 // The hull hangs below its upper edge, from the stern on the left to the stem on the right.
 // bands follow the curve of the planks: distance below the edge, width and colour.
-export function hull(c,{edge,colour=WOOD,bow=[178,142],stern=[-4,140],feet=[34,160],bands=[],ports,sheer,curve,below='#00000059'}){
+export function hull(c,{edge,colour=WOOD,bow=[178,142],stern=[-4,140],feet=[34,160],bands=[],ports,sheer,curve,below='#00000059',half,full}){
+  const span=[Math.min(...edge.map(p=>p[0])),Math.max(...edge.map(p=>p[0]))+4]
   const first=edge[0],last=edge.at(-1)
-  const path=()=>{
+  const path=c=>{
     c.beginPath();c.moveTo(...first)
     if(curve)for(let i=1;i<edge.length;i++){const [x,y]=edge[i],[a,b]=edge[i-1],m=(a+x)/2;c.bezierCurveTo(m,b,m,y,x,y)}
     else edge.slice(1).forEach(p=>c.lineTo(...p))
@@ -139,28 +208,37 @@ export function hull(c,{edge,colour=WOOD,bow=[178,142],stern=[-4,140],feet=[34,1
     c.quadraticCurveTo(first[0]+stern[0],stern[1],...first)
     c.closePath()
   }
-  path();c.fillStyle=colour;c.fill()
-  c.save();path();c.clip()
-  // Planks run in one even curve, whatever stands on the deck.
-  const [a,b,d]=sheer||[first[1],Math.max(...edge.map(p=>p[1])),last[1]]
-  const plank=(down,tint,width)=>{c.beginPath();c.moveTo(first[0]-20,a+down);c.quadraticCurveTo((first[0]+last[0])/2,2*b-(a+d)/2+down,last[0]+20,d+down);c.strokeStyle=tint;c.lineWidth=width;c.stroke()}
-  for(let down=5;down<60;down+=6)plank(down,'#00000024',1)
-  for(const [down,width,tint] of bands)plank(down+width/2,tint,width)
-  if(ports){
-    const {down,n,colour:tint='#1c1613',size=5,from=.16,to=.84}=ports
-    for(let i=0;i<n;i++){
-      const u=from+(to-from)*i/(n-1),x=first[0]-20+(last[0]-first[0]+40)*u,y=(1-u)**2*a+2*u*(1-u)*(2*b-(a+d)/2)+u*u*d+down
-      block(c,x-size/2,y-size/2,size,size,tint)
+  slab(c,path,c=>{
+    c.fillStyle=colour;c.fill()
+    c.save();path(c);c.clip()
+    // Planks run in one even curve, whatever stands on the deck.
+    const [a,b,d]=sheer||[first[1],Math.max(...edge.map(p=>p[1])),last[1]]
+    const plank=(down,tint,width)=>{c.beginPath();c.moveTo(first[0]-20,a+down);c.quadraticCurveTo((first[0]+last[0])/2,2*b-(a+d)/2+down,last[0]+20,d+down);c.strokeStyle=tint;c.lineWidth=width;c.stroke()}
+    for(let down=5;down<60;down+=6)plank(down,'#00000024',1)
+    for(const [down,width,tint] of bands)plank(down+width/2,tint,width)
+    if(ports){
+      const {down,n,colour:tint='#1c1613',size=5,from=.16,to=.84}=ports
+      for(let i=0;i<n;i++){
+        const u=from+(to-from)*i/(n-1),x=first[0]-20+(last[0]-first[0]+40)*u,y=(1-u)**2*a+2*u*(1-u)*(2*b-(a+d)/2)+u*u*d+down
+        block(c,x-size/2,y-size/2,size,size,tint)
+      }
     }
-  }
-  const g=c.createLinearGradient(0,Math.min(first[1],last[1]),0,SEA+4)
-  g.addColorStop(0,'#ffffff33');g.addColorStop(.45,'#ffffff00');g.addColorStop(1,below)
-  c.fillStyle=g;c.fillRect(0,0,200,172)
-  c.restore()
-  path();c.strokeStyle='#2a1c12';c.lineWidth=1.8;c.stroke()
+    const g=c.createLinearGradient(0,Math.min(first[1],last[1]),0,SEA+4)
+    g.addColorStop(0,'#ffffff33');g.addColorStop(.45,'#ffffff00');g.addColorStop(1,below)
+    c.fillStyle=g;c.fillRect(0,0,200,172)
+    c.restore()
+    path(c);c.strokeStyle='#2a1c12';c.lineWidth=1.8;c.stroke()
+  },{half:half??(span[1]-span[0])*.13,from:span[0],to:span[1],full})
 }
 // Water along the hull, so that the vessel sits in it.
 export function water(c,from=26,to=180){
+  if(depth){
+    const k=depth.sea,mid=(from+to)/2+2,ring=(more,y)=>{k.beginPath();for(let i=0;i<=40;i++){const a=i*Math.PI/20,z=(girth+more)*Math.sin(a),x=mid+((to-from)/2+more+8)*Math.cos(a)*(1-.1*Math.sin(a)**2);k.lineTo(x+z*ASIDE,y+z*DOWN)}k.closePath()}
+    k.setTransform(c.getTransform());k.lineJoin='round'
+    ring(9,SEA+5);const g=k.createLinearGradient(0,SEA-10,0,SEA+22);g.addColorStop(0,'#bfe3ee');g.addColorStop(.5,'#6fb4cf');g.addColorStop(1,'#3f8fb3');k.fillStyle=g;k.fill()
+    ring(3,SEA+4);k.fillStyle='#e9f7fb';k.fill()
+    return
+  }
   c.beginPath();c.moveTo(from-22,SEA+5)
   c.bezierCurveTo(from+10,SEA-3,from+30,SEA+3,(from+to)/2,SEA+1)
   c.bezierCurveTo(to-30,SEA-1,to-10,SEA-7,to+12,SEA+5)
@@ -235,8 +313,8 @@ export function sailing({build='bark',hull:look={},masts,jibs=2,sprit=[194,96],c
   }
 }
 // A round shield row or oars along the side.
-export function oars(c,from,to,n,colour='#c9a067',y=132){for(let i=0;i<n;i++){const x=from+(to-from)*i/(n-1);stroke(c,[[x,y],[x-13,SEA+7]],colour,1.8)}}
-export function shields(c,from,to,n,y){for(let i=0;i<n;i++){const u=i/(n-1),x=from+(to-from)*u;dot(c,x,y+7*Math.sin(u*Math.PI),5.2,['#b3382a','#e0b545','#2c2c30'][i%3]);dot(c,x,y+7*Math.sin(u*Math.PI),1.7,'#ddd5c4')}}
+export function oars(c,from,to,n,colour='#c9a067',y=132){near(c,()=>{for(let i=0;i<n;i++){const x=from+(to-from)*i/(n-1);stroke(c,[[x,y],[x-13-(depth?6:0),SEA+(depth?11:7)]],colour,1.8)}})}
+export function shields(c,from,to,n,y){near(c,()=>{for(let i=0;i<n;i++){const u=i/(n-1),x=from+(to-from)*u;dot(c,x,y+7*Math.sin(u*Math.PI),5.2,['#b3382a','#e0b545','#2c2c30'][i%3]);dot(c,x,y+7*Math.sin(u*Math.PI),1.7,'#ddd5c4')}})}
 
 // Open boats and long ships: a slim hull with raised ends.
 export function longship({beast,shields:guard,wide=1,colour='#7a4c28',sail:tint='#f3e7cd',mark,men}){
@@ -245,11 +323,14 @@ export function longship({beast,shields:guard,wide=1,colour='#7a4c28',sail:tint=
     stroke(c,[[100,132],[100,22]],MAST,4)
     for(const [x,y] of [[24,104],[178,104]])stroke(c,[[100,26],[x,y]],ROPE,1)
     square(c,100,32,112,94*wide,98*wide,{colour:tint,mark,belly:12})
-    c.beginPath();c.moveTo(12,84)
-    c.bezierCurveTo(16,118,50,128*f,100,128*f);c.bezierCurveTo(150,128*f,184,118,190,80)
-    c.bezierCurveTo(196,112,184,146,158,SEA+4);c.lineTo(42,SEA+4);c.bezierCurveTo(16,146,4,112,12,84);c.closePath()
-    c.fillStyle=colour;c.fill();shade(c,0,154,0,100,'#00000066','#ffffff40')
-    c.strokeStyle='#2a1c12';c.lineWidth=1.8;c.stroke()
+    slab(c,c=>{
+      c.beginPath();c.moveTo(12,84)
+      c.bezierCurveTo(16,118,50,128*f,100,128*f);c.bezierCurveTo(150,128*f,184,118,190,80)
+      c.bezierCurveTo(196,112,184,146,158,SEA+4);c.lineTo(42,SEA+4);c.bezierCurveTo(16,146,4,112,12,84);c.closePath()
+    },c=>{
+      c.fillStyle=colour;c.fill();shade(c,0,154,0,100,'#00000066','#ffffff40')
+      c.strokeStyle='#2a1c12';c.lineWidth=1.8;c.stroke()
+    },{half:guard?19:24,from:4,to:196,full:0})
     for(const d of [6,12,18]){c.beginPath();c.moveTo(20,112+d*.7);c.quadraticCurveTo(100,142+d,182,112+d*.7);c.strokeStyle='#00000038';c.lineWidth=1;c.stroke()}
     if(beast){
       c.beginPath();c.moveTo(182,96);c.quadraticCurveTo(188,72,178,60);c.lineTo(172,54);c.lineTo(181,54);c.lineTo(179,46);c.quadraticCurveTo(190,46,199,58);c.lineTo(191,60);c.lineTo(198,65);c.quadraticCurveTo(190,68,190,74);c.quadraticCurveTo(193,86,190,96);c.closePath()
@@ -267,10 +348,14 @@ export function egyptian(c){
   square(c,96,48,100,132,140,{colour:'#f4ead0',belly:8,yard:'#7a4d25'})
   stroke(c,[[26,99],[172,99]],'#7a4d25',3)
   for(let x=36;x<=164;x+=16)stroke(c,[[96,38],[x,99]],ROPE,.8)
-  c.beginPath();c.moveTo(6,72);c.quadraticCurveTo(2,96,24,116);c.quadraticCurveTo(100,136,176,112);c.lineTo(190,86);c.lineTo(196,88)
-  c.quadraticCurveTo(190,128,160,SEA+4);c.lineTo(44,SEA+4);c.quadraticCurveTo(-6,130,-1,74);c.closePath()
-  c.save();c.translate(3,0);c.fillStyle='#c98f4c';c.fill();shade(c,0,154,0,100,'#0000005c','#ffffff4d');c.strokeStyle='#4b2e14';c.lineWidth=1.8;c.stroke()
+  slab(c,c=>{
+    c.beginPath();c.moveTo(6,72);c.quadraticCurveTo(2,96,24,116);c.quadraticCurveTo(100,136,176,112);c.lineTo(190,86);c.lineTo(196,88)
+    c.quadraticCurveTo(190,128,160,SEA+4);c.lineTo(44,SEA+4);c.quadraticCurveTo(-6,130,-1,74);c.closePath()
+  },c=>{
+    c.fillStyle='#c98f4c';c.fill();shade(c,0,154,0,100,'#0000005c','#ffffff4d');c.strokeStyle='#4b2e14';c.lineWidth=1.8;c.stroke()
+  },{half:21,from:-2,to:196,full:0})
   // The stern curls inwards and ends in a papyrus flower.
+  c.save();c.translate(depth?0:3,0)
   c.beginPath();c.moveTo(2,78);c.quadraticCurveTo(2,58,18,58);c.strokeStyle='#c98f4c';c.lineWidth=6;c.stroke()
   fill(c,[[16,51],[31,47],[29,58],[31,69],[16,65]],'#3f8f6b');stroke(c,[[17,52],[17,65]],'#d8463a',2.4);c.restore()
   for(const x of [52,140])stroke(c,[[x,120],[x,106]],MAST,2.4)
@@ -284,14 +369,17 @@ export function galley({colour='#6d3f20',stripe='#b3382a',eye,horse,sail:tint=CA
   return c=>{
     stroke(c,[[104,128],[104,30]],MAST,4);stroke(c,[[104,34],[178,112]],ROPE,.9);stroke(c,[[104,34],[26,104]],ROPE,.9)
     square(c,104,40,104,78,82,{colour:tint,mark,belly:11})
-    c.beginPath();c.moveTo(10,74);c.quadraticCurveTo(22,112,46,118);c.lineTo(162,118);c.quadraticCurveTo(176,114,178,horse?84:90)
-    c.lineTo(184,horse?84:92);c.quadraticCurveTo(182,124,176,136);c.lineTo(196,143);c.lineTo(172,150);c.lineTo(168,SEA+4);c.lineTo(34,SEA+4)
-    c.quadraticCurveTo(10,138,4,76);c.closePath()
-    c.fillStyle=colour;c.fill();shade(c,0,154,0,104,'#00000066','#ffffff3d');c.strokeStyle='#2a1810';c.lineWidth=1.8;c.stroke()
-    stroke(c,[[34,122],[172,122]],stripe,3.4)
+    slab(c,c=>{
+      c.beginPath();c.moveTo(10,74);c.quadraticCurveTo(22,112,46,118);c.lineTo(162,118);c.quadraticCurveTo(176,114,178,horse?84:90)
+      c.lineTo(184,horse?84:92);c.quadraticCurveTo(182,124,176,136);c.lineTo(196,143);c.lineTo(172,150);c.lineTo(168,SEA+4);c.lineTo(34,SEA+4)
+      c.quadraticCurveTo(10,138,4,76);c.closePath()
+    },c=>{
+      c.fillStyle=colour;c.fill();shade(c,0,154,0,104,'#00000066','#ffffff3d');c.strokeStyle='#2a1810';c.lineWidth=1.8;c.stroke()
+      stroke(c,[[34,122],[172,122]],stripe,3.4)
+    },{half:18,from:4,to:196,full:0})
     c.beginPath();c.moveTo(6,78);c.quadraticCurveTo(2,56,22,58);c.strokeStyle=colour;c.lineWidth=5;c.stroke()
     if(horse){fill(c,[[176,90],[178,68],[186,58],[190,62],[199,72],[195,76],[188,73],[186,90]],'#a3702f');dot(c,188,66,1.3,'#1d130b')}
-    if(eye){c.beginPath();c.ellipse(166,131,6,3.6,0,0,7);c.fillStyle='#fff';c.fill();dot(c,167,131,2.2,'#111')}
+    if(eye)near(c,()=>{c.beginPath();c.ellipse(166,131,6,3.6,0,0,7);c.fillStyle='#fff';c.fill();dot(c,167,131,2.2,'#111')},8)
     for(let i=0;i<banks;i++)oars(c,52-i*4,152-i*4,14,i?'#c79c62':'#e2bd82',130+i*5)
     if(top)flag(c,104,24,...top)
     water(c,34,168)
@@ -303,7 +391,7 @@ export function junk({masts=[[52,42,44],[104,14,64],[150,38,46]],colour='#7c4526
     for(const [x,top,wide] of masts)battened(c,x,top,112,wide*.32,wide*.72,tint)
     hull(c,{edge:[[8,80],[40,88],[41,102],[66,107],[67,118],[134,120],[178,98],[190,100]],sheer:[94,122,104],colour,bow:[186,136],stern:[6,140],feet:[36,162],bands:[[2,4,'#d6a03a'],[10,3,'#a32c22']]})
     block(c,16,92,20,5,'#e7c67c')
-    if(eye){dot(c,170,114,4.6,'#fff');dot(c,171,114,2.3,'#111')}
+    if(eye)near(c,()=>{dot(c,170,114,4.6,'#fff');dot(c,171,114,2.3,'#111')},8)
     if(sign)flag(c,masts[1]?.[0]??masts[0][0],Math.min(...masts.map(m=>m[1]))-15,...sign)
     water(c,36,166)
   }
@@ -318,7 +406,7 @@ export function dhow({masts=[[112,14,128],[56,40,72]],colour='#7b4d2a',tint='#f1
       stroke(c,[[front[0]+5,front[1]+5],[peak[0]-3,peak[1]-4]],MAST,3)
     }
     hull(c,{edge:[[14,92],[46,100],[48,114],[108,122],[162,112],[196,90]],colour,bow:[166,142],feet:[36,150],sheer:[100,124,100],bands:[[3,3.5,band]]})
-    for(let i=0;i<8;i++)stroke(c,[[60+i*12,126],[60+i*12,130]],'#d9b27b',1.4)
+    near(c,()=>{for(let i=0;i<8;i++)stroke(c,[[60+i*12,126],[60+i*12,130]],'#d9b27b',1.4)})
     water(c,36,154)
   }
 }
@@ -326,10 +414,13 @@ export function dhow({masts=[[112,14,128],[56,40,72]],colour='#7b4d2a',tint='#f1
 // Small open craft with their crew.
 export const canoe=({colour='#c98d4e',crew=['#b3382a','#2f5f8f','#e0b545','#3f7a4a'],seams=true,dug})=>c=>{
   crew.forEach((tint,i)=>person(c,52+i*96/Math.max(1,crew.length-1),134,tint,{size:1.5,paddle:i%2?-13:13,hat:dug?'#d9bf86':null}))
-  c.beginPath();c.moveTo(14,dug?122:112);c.quadraticCurveTo(24,130,60,132);c.lineTo(140,132);c.quadraticCurveTo(176,130,186,dug?122:112)
-  c.quadraticCurveTo(190,144,168,SEA+4);c.lineTo(32,SEA+4);c.quadraticCurveTo(10,144,14,dug?122:112);c.closePath()
-  c.fillStyle=colour;c.fill();shade(c,0,154,0,112,'#00000066','#ffffff4d');c.strokeStyle='#3a2413';c.lineWidth=1.9;c.stroke()
-  if(seams)for(const x of [48,74,100,126,152])stroke(c,[[x,133],[x-1,152]],'#4a2d18',1.7)
+  slab(c,c=>{
+    c.beginPath();c.moveTo(14,dug?122:112);c.quadraticCurveTo(24,130,60,132);c.lineTo(140,132);c.quadraticCurveTo(176,130,186,dug?122:112)
+    c.quadraticCurveTo(190,144,168,SEA+4);c.lineTo(32,SEA+4);c.quadraticCurveTo(10,144,14,dug?122:112);c.closePath()
+  },c=>{
+    c.fillStyle=colour;c.fill();shade(c,0,154,0,112,'#00000066','#ffffff4d');c.strokeStyle='#3a2413';c.lineWidth=1.9;c.stroke()
+    if(seams)for(const x of [48,74,100,126,152])stroke(c,[[x,133],[x-1,152]],'#4a2d18',1.7)
+  },{half:13,from:12,to:188,full:0,top:'#6b4527'})
   water(c,28,172)
 }
 export const boat=({sail:tint,colour='#e9e2d0',band='#2f5f8f',crew=5,mast=2,rowers=true,mark,deck})=>c=>{
@@ -351,10 +442,14 @@ export function raft(c){
   // Nine balsa logs, a bamboo hut and a mast of two legs.
   stroke(c,[[92,128],[106,24]],MAST,4);stroke(c,[[120,128],[106,24]],MAST,4)
   square(c,108,36,104,76,76,{colour:'#efe0bd',mark:marks.face,belly:9})
-  fill(c,[[36,126],[36,104],[56,92],[84,104],[84,126]],'#b98c4c');fill(c,[[30,106],[56,88],[90,106],[84,108],[56,95],[36,109]],'#7e8f45')
-  block(c,54,110,12,16,'#4a3218')
-  for(let i=0;i<3;i++){c.beginPath();c.roundRect(16-i*2,126+i*8,166+i*4,9,4);c.fillStyle=['#d0a767','#bd9150','#a97c3f'][i];c.fill();c.strokeStyle='#4a3218';c.lineWidth=1.3;c.stroke()}
-  for(const x of [50,100,150])stroke(c,[[x,125],[x,150]],'#e9d9ae',3)
+  slab(c,c=>{line(c,[[30,106],[56,88],[90,106],[84,108],[84,126],[36,126],[36,109]]);c.closePath()},c=>{
+    fill(c,[[36,126],[36,104],[56,92],[84,104],[84,126]],'#b98c4c');fill(c,[[30,106],[56,88],[90,106],[84,108],[56,95],[36,109]],'#7e8f45')
+  },{half:15,from:30,to:90,full:1,top:'#8fa052'})
+  near(c,()=>block(c,54,110,12,16,'#4a3218'),15)
+  const logs=c=>{for(let i=0;i<3;i++){c.beginPath();c.roundRect(16-i*2,126+i*8,166+i*4,9,4);c.fillStyle=['#d0a767','#bd9150','#a97c3f'][i];c.fill();c.strokeStyle='#4a3218';c.lineWidth=1.3;c.stroke()}}
+  if(depth)for(let z=-4;z<5;z++)slabLog(c,z*6,(k=c)=>{const c=k;c.beginPath();c.roundRect(14,126,172,16,7);c.fillStyle=z%2?'#c99f5e':'#b98c4c';c.fill();c.strokeStyle='#4a3218';c.lineWidth=1.3;c.stroke()})
+  else logs(c)
+  near(c,()=>{for(const x of [50,100,150])stroke(c,[[x,125],[x,depth?142:150]],'#e9d9ae',3)},24);girth=24
   stroke(c,[[18,126],[4,150]],MAST,3.4)
   person(c,140,126,'#3d6ea0',{size:1.1});flag(c,176,96,[['#c8202f','#c8202f','#c8202f']][0],{cross:'#28407c'})
   water(c,24,176)
@@ -363,12 +458,15 @@ export const reed=({mark,colour,ends=82,masts=1,cabins=1})=>c=>{
   if(masts===2){stroke(c,[[84,126],[100,20]],MAST,4);stroke(c,[[116,126],[100,20]],MAST,4)}
   else {stroke(c,[[88,126],[104,18]],MAST,4);stroke(c,[[120,126],[104,18]],MAST,4)}
   square(c,106,32,96,masts===2?92:74,masts===2?70:62,{colour,mark,belly:10})
-  for(let i=0;i<cabins;i++){const x=cabins===2?48+i*56:52;c.beginPath();c.roundRect(x,102,cabins===2?36:46,24,[10,10,0,0]);c.fillStyle='#d9b871';c.fill();c.strokeStyle='#6b4f22';c.lineWidth=1.3;c.stroke();block(c,x+13,111,11,15,'#5a3c1a')}
-  c.beginPath();c.moveTo(16,ends);c.quadraticCurveTo(22,122,56,126);c.lineTo(146,126);c.quadraticCurveTo(178,122,186,ends);c.lineTo(194,ends+2)
-  c.quadraticCurveTo(192,148,162,SEA+4);c.lineTo(38,SEA+4);c.quadraticCurveTo(8,148,8,ends+2);c.closePath()
-  c.fillStyle='#d8ab52';c.fill();shade(c,0,154,0,104,'#5a340080','#fff2');c.strokeStyle='#5f4116';c.lineWidth=1.8;c.stroke()
-  for(let i=0;i<4;i++){c.beginPath();c.moveTo(13+i*3,106+i*6);c.quadraticCurveTo(100,142+i*6,188-i*3,106+i*6);c.strokeStyle='#7d5a1f80';c.lineWidth=1.2;c.stroke()}
-  for(let x=44;x<165;x+=20)stroke(c,[[x,126],[x+3,152]],'#7a5316',2)
+  for(let i=0;i<cabins;i++){const x=cabins===2?48+i*56:52;const w=cabins===2?36:46;slab(c,c=>{c.beginPath();c.roundRect(x,102,w,24,[10,10,0,0])},c=>{c.fillStyle='#d9b871';c.fill();c.strokeStyle='#6b4f22';c.lineWidth=1.3;c.stroke()},{half:13,from:x,to:x+w,full:1,top:'#e3c886'});near(c,()=>block(c,x+13,111,11,15,'#5a3c1a'),13)}
+  slab(c,c=>{
+    c.beginPath();c.moveTo(16,ends);c.quadraticCurveTo(22,122,56,126);c.lineTo(146,126);c.quadraticCurveTo(178,122,186,ends);c.lineTo(194,ends+2)
+    c.quadraticCurveTo(192,148,162,SEA+4);c.lineTo(38,SEA+4);c.quadraticCurveTo(8,148,8,ends+2);c.closePath()
+  },c=>{
+    c.fillStyle='#d8ab52';c.fill();shade(c,0,154,0,104,'#5a340080','#fff2');c.strokeStyle='#5f4116';c.lineWidth=1.8;c.stroke()
+    for(let i=0;i<4;i++){c.beginPath();c.moveTo(13+i*3,106+i*6);c.quadraticCurveTo(100,142+i*6,188-i*3,106+i*6);c.strokeStyle='#7d5a1f80';c.lineWidth=1.2;c.stroke()}
+    for(let x=44;x<165;x+=20)stroke(c,[[x,126],[x+3,152]],'#7a5316',2)
+  },{half:24,from:8,to:194,full:0,top:'#e6c375'})
   water(c,38,164)
 }
 export function doubleCanoe(c){
@@ -380,10 +478,9 @@ export function doubleCanoe(c){
   }
   block(c,48,120,96,4,'#a87b45');fill(c,[[84,120],[88,108],[110,108],[116,120]],'#e0cfa0')
   person(c,36,122,'#d8b23c',{size:1});person(c,72,120,'#b3382a',{size:1})
-  for(const d of [0,7]){
+  for(const d of [0,7])slab(c,c=>{
     c.beginPath();c.moveTo(6,104+d);c.quadraticCurveTo(24,130+d,60,130+d);c.lineTo(146,130+d);c.quadraticCurveTo(178,128+d,194,106+d);c.quadraticCurveTo(190,142+d,160,148+d);c.lineTo(38,148+d);c.quadraticCurveTo(12,142+d,6,104+d);c.closePath()
-    c.fillStyle=d?'#a8642f':'#6f3f1d';c.fill();c.strokeStyle='#2f1a0c';c.lineWidth=1.6;c.stroke()
-  }
+  },c=>{c.fillStyle=d?'#a8642f':'#6f3f1d';c.fill();c.strokeStyle='#2f1a0c';c.lineWidth=1.6;c.stroke()},{half:7,from:6,to:194,full:0})
   stroke(c,[[14,120],[30,137],[160,137],[188,122]],'#f0dfb4',1.8)
   water(c,34,166)
 }
@@ -392,9 +489,12 @@ export function dinghy(c){
   stroke(c,[[112,128],[112,34]],'#c7ccd0',3.4)
   sail(c,[[111,120],[111,50],[72,38],[60,118]],{bend:5});stroke(c,[[112,56],[70,36]],MAST,2)
   person(c,54,132,'#d06a2a',{size:1.5})
-  c.beginPath();c.moveTo(26,128);c.lineTo(150,128);c.quadraticCurveTo(178,122,184,112);c.quadraticCurveTo(190,140,160,SEA+3);c.lineTo(30,SEA+3);c.quadraticCurveTo(12,140,26,128);c.closePath()
-  c.fillStyle='#8f9aa3';c.fill();shade(c,0,154,0,122,'#00000066','#fff8');c.strokeStyle='#3b444b';c.lineWidth=1.8;c.stroke()
-  stroke(c,[[24,138],[172,138]],'#e9edf0',1.8)
+  slab(c,c=>{
+    c.beginPath();c.moveTo(26,128);c.lineTo(150,128);c.quadraticCurveTo(178,122,184,112);c.quadraticCurveTo(190,140,160,SEA+3);c.lineTo(30,SEA+3);c.quadraticCurveTo(12,140,26,128);c.closePath()
+  },c=>{
+    c.fillStyle='#8f9aa3';c.fill();shade(c,0,154,0,122,'#00000066','#fff8');c.strokeStyle='#3b444b';c.lineWidth=1.8;c.stroke()
+    stroke(c,[[24,138],[172,138]],'#e9edf0',1.8)
+  },{half:22,from:18,to:188,full:.6,top:'#6c777f'})
   water(c,28,164)
 }
 
@@ -406,12 +506,12 @@ export const steamer=({colour='#1f2226',foot='#8c2f25',stripe,edge=[[14,112],[60
   if(sails)for(const x of masts)sail(c,[[x-1,106],[x-1,58],[x-22,48],[x-30,106]],{bend:3})
   for(const f of funnels)funnel(c,{y:104,h:42,w:11,...f})
   for(const [x,y,w,h,tint='#f4f1e8',windows=true] of decks){
-    block(c,x,y,w,h,tint);c.strokeStyle='#00000059';c.lineWidth=1;c.strokeRect(x,y,w,h)
-    if(windows)for(let u=x+5;u<x+w-4;u+=7)block(c,u,y+h*.35,3.4,Math.min(4,h*.35),'#2b4356')
+    slab(c,c=>{c.beginPath();c.rect(x,y,w,h)},c=>{c.fillStyle=tint;c.fill();c.strokeStyle='#00000059';c.lineWidth=1;c.stroke()},{half:14,from:x,to:x+w,full:.95,top:'#cdb68c'})
+    if(windows)near(c,()=>{for(let u=x+5;u<x+w-4;u+=7)block(c,u,y+h*.35,3.4,Math.min(4,h*.35),'#2b4356')},14)
   }
   hull(c,{edge,curve:true,colour,bow,feet:[26,172],stern:[6,146],bands:[...stripe?[[2,3,stripe]]:[],...hullBands]})
-  stroke(c,[[28,149],[172,149]],foot,4)
-  if(wheel){c.beginPath();c.arc(wheel,134,19,Math.PI,0);c.closePath();c.fillStyle='#efe9da';c.fill();c.strokeStyle='#2a2320';c.lineWidth=1.8;c.stroke();for(let a=1;a<6;a++)stroke(c,[[wheel,134],[wheel-17*Math.cos(a*Math.PI/6),134-17*Math.sin(a*Math.PI/6)]],'#a43a2c',2)}
+  near(c,()=>stroke(c,[[depth?60:28,149],[depth?146:172,149]],foot,4))
+  if(wheel)near(c,()=>{c.beginPath();c.arc(wheel,134,19,Math.PI,0);c.closePath();c.fillStyle='#efe9da';c.fill();c.strokeStyle='#2a2320';c.lineWidth=1.8;c.stroke();for(let a=1;a<6;a++)stroke(c,[[wheel,134],[wheel-17*Math.cos(a*Math.PI/6),134-17*Math.sin(a*Math.PI/6)]],'#a43a2c',2)},girth+4)
   extra?.(c)
   if(sign)flag(c,18,92,...sign)
   c.restore()
@@ -419,7 +519,7 @@ export const steamer=({colour='#1f2226',foot='#8c2f25',stripe,edge=[[14,112],[60
 }
 // Warships of the Second World War, by their outline.
 export const warship=({kind='battleship',colour='#7d8a94',camouflage})=>c=>{
-  const dark='#55616b',guns=(x,y,way,long=24)=>{fill(c,[[x-9,y],[x+9,y],[x+7,y-8],[x-7,y-8]],colour);for(const d of [2,5])stroke(c,[[x+way*6,y-d],[x+way*long,y-d-2]],dark,2)}
+  const dark='#55616b',guns=(x,y,way,long=24)=>{slab(c,c=>{line(c,[[x-9,y],[x+9,y],[x+7,y-8],[x-7,y-8]]);c.closePath()},c=>{c.fillStyle=colour;c.fill()},{half:7,from:x-9,to:x+9,top:'#a3aeb6'});for(const d of [2,5])stroke(c,[[x+way*6,y-d],[x+way*long,y-d-2]],dark,2)}
   const deck=kind==='carrier'?104:120
   c.save();c.translate(0,SEA*.22);c.scale(1,.78)
   if(kind==='carrier'){
@@ -430,23 +530,25 @@ export const warship=({kind='battleship',colour='#7d8a94',camouflage})=>c=>{
     const big=kind==='battleship',small=kind==='destroyer'
     const stacks=big?[[92,36,15]]:small?[[88,30,9]]:[[74,34,9],[94,36,10],[112,34,9]]
     for(const [x,h,w] of stacks)funnel(c,{x,y:112,h,w,colour,fume:.75})
-    fill(c,[[56,120],[60,106],[120,104],[126,92],[132,72],[142,72],[146,104],[150,120]],colour)
-    line(c,[[56,120],[60,106],[120,104],[126,92],[132,72],[142,72],[146,104],[150,120]]);shade(c,56,0,150,0)
+    slab(c,c=>line(c,[[56,120],[60,106],[120,104],[126,92],[132,72],[142,72],[146,104],[150,120]]),c=>{c.fillStyle=colour;c.fill();shade(c,56,0,150,0)},{half:10,from:56,to:150,full:.8,top:'#a3aeb6'})
     block(c,129,68,17,5,dark);stroke(c,[[137,68],[137,34]],dark,2.6);stroke(c,[[129,46],[145,46]],dark,1.8);stroke(c,[[64,108],[64,56]],dark,2.2)
     if(big){guns(164,115,1);guns(150,107,1,26);guns(40,115,-1);guns(54,107,-1,26)}
     else if(small){guns(162,116,1,18);guns(44,116,-1,18)}
     else {guns(164,115,1,19);guns(152,108,1,19);guns(40,115,-1,19)}
     hull(c,{edge:[[10,deck],[100,deck-1],[190,deck-9]],curve:true,colour,bow:[176,142],feet:[24,170],stern:[4,146],sheer:[deck,deck,deck-8],bands:[[1,2,'#a9b4bc']]})
-    if(camouflage)for(const x of [52,70,132,150])fill(c,[[x,123],[x+7,123],[x-2,146],[x-9,146]],x%4?'#1f262b':'#f1f3f2')
+    if(camouflage)near(c,()=>{for(const x of [52,70,132,150])fill(c,[[x,123],[x+7,123],[x-2,146],[x-9,146]],x%4?'#1f262b':'#f1f3f2')})
   }
-  stroke(c,[[28,149],[170,149]],'#7a2c25',3)
+  near(c,()=>stroke(c,[[depth?60:28,149],[depth?146:170,149]],'#7a2c25',3))
   c.restore()
   water(c,28,174)
 }
 // The Bismarck of the hunt: painted over in plain greys at Bergen on 21 May 1941, dark turret tops, silver funnel cap.
 export function bismarck(c){
   const hullGrey='#78858b',light='#9aa5ab',top='#474a50',ink='#30383d'
-  const part=(points,colour=light)=>{fill(c,points,colour);line(c,points);c.closePath();shade(c,Math.min(...points.map(p=>p[0])),0,Math.max(...points.map(p=>p[0])),0,'#00000040','#ffffff4d');c.strokeStyle=ink;c.lineWidth=.9;c.stroke()}
+  const part=(points,colour=light)=>{
+    const xs=points.map(p=>p[0]),from=Math.min(...xs),to=Math.max(...xs)
+    slab(c,c=>{line(c,points);c.closePath()},c=>{c.fillStyle=colour;c.fill();shade(c,from,0,to,0,'#00000040','#ffffff4d');c.strokeStyle=ink;c.lineWidth=.9;c.stroke()},{half:Math.min(9,(to-from)*.45),from,to,full:.7,top:'#b3bcc0'})
+  }
   // A turret with two long barrels. way is 1 towards the bow.
   const turret=(x,y,way)=>{
     for(const d of [3.2,5.4])stroke(c,[[x+way*7,y-d],[x+way*25,y-d-2.2]],ink,1.7)
@@ -473,16 +575,18 @@ export function bismarck(c){
   block(c,66,119,74,1,'#5d696f')
   turret(150,125,1);turret(137,116,1);turret(48,126,-1);turret(61,117,-1)
   // The clipper bow and the rounded stern.
-  const edge=()=>{c.beginPath();c.moveTo(8,130);c.quadraticCurveTo(90,133,150,128);c.quadraticCurveTo(176,125,197,117);c.quadraticCurveTo(188,134,182,SEA+4);c.lineTo(18,SEA+4);c.quadraticCurveTo(6,144,8,130);c.closePath()}
-  edge();c.fillStyle=hullGrey;c.fill()
-  c.save();edge();c.clip()
-  block(c,0,145,200,12,'#383e42')
-  c.beginPath();c.moveTo(20,139);c.quadraticCurveTo(100,141,172,137);c.strokeStyle='#5f6b71';c.lineWidth=2.2;c.stroke()
-  for(let x=26;x<176;x+=7)block(c,x,134.5,1.3,1.3,ink)
-  c.restore()
-  edge();shade(c,0,154,0,118,'#0000004d','#ffffff4d');c.strokeStyle='#22292d';c.lineWidth=1.5;c.stroke()
+  const edge=c=>{c.beginPath();c.moveTo(8,130);c.quadraticCurveTo(90,133,150,128);c.quadraticCurveTo(176,125,197,117);c.quadraticCurveTo(188,134,182,SEA+4);c.lineTo(18,SEA+4);c.quadraticCurveTo(6,144,8,130);c.closePath()}
+  slab(c,edge,c=>{
+    c.fillStyle=hullGrey;c.fill()
+    c.save();edge(c);c.clip()
+    block(c,0,145,200,12,'#383e42')
+    c.beginPath();c.moveTo(20,139);c.quadraticCurveTo(100,141,172,137);c.strokeStyle='#5f6b71';c.lineWidth=2.2;c.stroke()
+    for(let x=26;x<176;x+=7)block(c,x,134.5,1.3,1.3,ink)
+    c.restore()
+    edge(c);shade(c,0,154,0,118,'#0000004d','#ffffff4d');c.strokeStyle='#22292d';c.lineWidth=1.5;c.stroke()
+  },{half:20,from:7,to:197,full:.4,top:'#8b8577'})
   // The medium guns stand along the side.
-  for(const [x,way] of [[127,1],[111,1],[90,-1]]){stroke(c,[[x+way*4,126],[x+way*13,124.5]],ink,1.3);part([[x-5,130],[x+5,130],[x+4,123],[x-4,123]],light)}
+  near(c,()=>{for(const [x,way] of [[127,1],[111,1],[90,-1]]){stroke(c,[[x+way*4,126],[x+way*13,124.5]],ink,1.3);part([[x-5,130],[x+5,130],[x+4,123],[x-4,123]],light)}},14)
   stroke(c,[[178,124],[179,131]],ink,1.4);stroke(c,[[176.5,131],[181.5,130.5]],ink,1.2)
   water(c,24,176)
 }
@@ -515,21 +619,26 @@ export function britishShip(name){
     extra:(c,deck)=>{
       // Windows of the great cabin and the figurehead.
       const x=aft+(gallery?6:5),y=high+9,n=windows
-      fill(c,[[x-2,y-2],[x+n*5+1,y-1],[x+n*5-1,y+8],[x,y+8]],'#e8c65a')
-      for(let i=0;i<n;i++)block(c,x+i*5,y,3.6,5.6,'#24343f')
-      if(gallery)fill(c,[[x,y+8],[x+n*5-1,y+8],[x+n*5-6,y+12],[x+3,y+12]],'#1f1d1b')
+      near(c,()=>{
+        fill(c,[[x-2,y-2],[x+n*5+1,y-1],[x+n*5-1,y+8],[x,y+8]],'#e8c65a')
+        for(let i=0;i<n;i++)block(c,x+i*5,y,3.6,5.6,'#24343f')
+        if(gallery)fill(c,[[x,y+8],[x+n*5-1,y+8],[x+n*5-6,y+12],[x+3,y+12]],'#1f1d1b')
+      },girth*.86)
       if(head){fill(c,[[169,107],[178,99],[183,101],[180,109],[172,117]],head);if(lady)dot(c,182,97,2.8,'#e9c9a4')}
       stroke(c,[[aft+1,high],[aft-1,high-7]],'#3a2a1a',1.2);dot(c,aft-1,high-9,2.6,'#e8c65a')
       // Shrouds end at channels on the side.
-      for(const at of [50,94,139]){const d=deck(at)+7;stroke(c,[[at-11,d],[at+7,d]],'#1f1d1b',1.8);for(let i=-9;i<7;i+=4)stroke(c,[[at+i,d],[at+i+.6,d+6]],'#1f1d1b',.8)}
+      near(c,()=>{for(const at of [50,94,139]){const d=deck(at)+7;stroke(c,[[at-11,d],[at+7,d]],'#1f1d1b',1.8);for(let i=-9;i<7;i+=4)stroke(c,[[at+i,d],[at+i+.6,d+6]],'#1f1d1b',.8)}},girth*.97)
       // The anchor at the bow.
       const [p,q]=[161,deck(161)+7]
-      stroke(c,[[p,q],[p+1,q+13]],'#1a1a1c',1.7);stroke(c,[[p-4,q+1],[p+4,q+1]],'#6b4a2a',2);c.beginPath();c.arc(p+1,q+8,5,.3,Math.PI-.3);c.strokeStyle='#1a1a1c';c.lineWidth=1.7;c.stroke()
+      near(c,()=>{stroke(c,[[p,q],[p+1,q+13]],'#1a1a1c',1.7);stroke(c,[[p-4,q+1],[p+4,q+1]],'#6b4a2a',2);c.beginPath();c.arc(p+1,q+8,5,.3,Math.PI-.3);c.strokeStyle='#1a1a1c';c.lineWidth=1.7;c.stroke()},girth*.6)
     }})
 }
 export function submarine(c){
-  c.beginPath();c.moveTo(6,136);c.quadraticCurveTo(24,120,60,120);c.lineTo(162,120);c.quadraticCurveTo(192,122,194,138);c.quadraticCurveTo(190,152,170,SEA+4);c.lineTo(30,SEA+4);c.closePath()
-  c.fillStyle='#2c3338';c.fill();shade(c,0,154,0,116,'#0007','#ffffff59');c.strokeStyle='#0d1113';c.lineWidth=1.8;c.stroke()
+  slab(c,c=>{
+    c.beginPath();c.moveTo(6,136);c.quadraticCurveTo(24,120,60,120);c.lineTo(162,120);c.quadraticCurveTo(192,122,194,138);c.quadraticCurveTo(190,152,170,SEA+4);c.lineTo(30,SEA+4);c.closePath()
+  },c=>{
+    c.fillStyle='#2c3338';c.fill();shade(c,0,154,0,116,'#0007','#ffffff59');c.strokeStyle='#0d1113';c.lineWidth=1.8;c.stroke()
+  },{half:15,from:6,to:194,full:0,top:'#454e55'})
   stroke(c,[[122,92],[122,64]],'#5b656c',3);stroke(c,[[114,92],[114,74]],'#5b656c',2.2)
   fill(c,[[92,121],[97,90],[130,90],[136,121]],'#353e44');line(c,[[92,121],[97,90],[130,90],[136,121]]);shade(c,92,0,136,0)
   letter(c,'571',115,111,16,'#fff')
@@ -538,9 +647,11 @@ export function submarine(c){
 }
 export function bathyscaphe(c){
   // A long float full of petrol, and below it the small sphere for two.
-  c.beginPath();c.roundRect(12,76,176,40,20);c.fillStyle='#f3f3ee';c.fill()
-  c.save();c.clip();for(const x of [18,50,82,114,146,178])block(c,x,70,9,52,'#d95b2b');c.restore();c.beginPath();c.roundRect(12,76,176,40,20)
-  shade(c,0,116,0,76,'#0006','#fff6');c.strokeStyle='#39424a';c.lineWidth=1.8;c.stroke()
+  slab(c,c=>{c.beginPath();c.roundRect(12,76,176,40,20)},c=>{
+    c.fillStyle='#f3f3ee';c.fill()
+    c.save();c.clip();for(const x of [18,50,82,114,146,178])block(c,x,70,9,52,'#d95b2b');c.restore();c.beginPath();c.roundRect(12,76,176,40,20)
+    shade(c,0,116,0,76,'#0006','#fff6');c.strokeStyle='#39424a';c.lineWidth=1.8;if(!depth)c.stroke()
+  },{half:20,from:12,to:188,round:96,taper:.1})
   block(c,84,56,34,21,'#e9ebe8');stroke(c,[[84,56],[118,56],[118,77]],'#39424a',1.5);stroke(c,[[100,56],[100,34]],'#5b656c',2.4);flag(c,100,26,['#b22234','#fff','#b22234','#fff'])
   stroke(c,[[88,116],[92,128]],'#39424a',2.4);stroke(c,[[116,116],[112,128]],'#39424a',2.4)
   dot(c,102,137,16,'#8b979f');c.beginPath();c.arc(102,137,16,0,7);shade(c,88,150,112,122,'#0007','#fff8');dot(c,111,139,4,'#1c2a33')
@@ -549,8 +660,9 @@ export function bathyscaphe(c){
 // Aircraft.
 export const airship=({colour='#c9ced2',name,cars=1,fins='#b9bfc4',stripe})=>c=>{
   fill(c,[[6,44],[32,58],[32,104],[6,118],[14,81]],fins)
+  slab(c,c=>{
   c.beginPath();c.moveTo(12,81);c.bezierCurveTo(34,40,150,40,186,74);c.quadraticCurveTo(192,81,186,88);c.bezierCurveTo(150,122,34,122,12,81);c.closePath()
-  c.fillStyle=colour;c.fill();shade(c,0,118,0,46,'#00000073','#ffffffb3');c.strokeStyle='#4a545c';c.lineWidth=1.8;c.stroke()
+  },c=>{c.fillStyle=colour;c.fill();shade(c,0,118,0,46,'#00000073','#ffffffb3');c.strokeStyle='#4a545c';c.lineWidth=1.8;if(!depth)c.stroke()},{half:30,from:12,to:190,round:81})
   for(const y of [66,81,96]){c.beginPath();c.moveTo(18,81);c.quadraticCurveTo(100,81+(y-81)*1.9,188,81);c.strokeStyle='#4a545c55';c.lineWidth=1.1;c.stroke()}
   if(stripe)fill(c,[[8,48],[24,56],[24,68],[8,62]],stripe)
   c.beginPath();c.roundRect(cars===1?112:142,108,cars===1?42:28,14,5);c.fillStyle='#e8e6de';c.fill();c.stroke()

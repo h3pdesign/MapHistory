@@ -12,17 +12,33 @@ const near=scale=>Math.min(1.5,Math.max(.75,.8*(scale/350)**.3))
 export const shipSize=scale=>percent/100*near(scale)
 // Stops grow less than ships, so that they stay small beads.
 export const stopSize=scale=>Math.sqrt(percent/usual*near(scale))
+// Ships are drawn from the side, or with depth from ahead.
+const styleKey='maphistory.shipStyle'
+let style='drawn'
+try{if(localStorage.getItem(styleKey)==='solid')style='solid'}catch{}
+export const shipStyle=()=>style
 export const onShipSize=fn=>{listeners.add(fn)}
 
-export function sizeSlider(){
+// The slider and the choice of the look belong together.
+export function shipControls(){
+  const box=document.createElement('div'),look=document.createElement('label'),looks=document.createElement('span'),pick=document.createElement('select')
   const label=document.createElement('label'),name=document.createElement('span'),value=document.createElement('output'),slider=document.createElement('input')
-  label.className='shipSize'
+  box.className='shipControls'
+  pick.append(new Option('','drawn'),new Option('','solid'))
+  look.append(looks,pick)
+  box.append(label,look)
   Object.assign(slider,{type:'range',min:least,max:most,step:10})
   label.append(name,value,slider)
   const sync=()=>{
     slider.value=percent
     slider.style.setProperty('--pct',(percent-least)/(most-least)*100+'%')
     value.textContent=percent+'%'
+    pick.value=style
+  }
+  pick.onchange=()=>{
+    style=pick.value
+    try{localStorage.setItem(styleKey,style)}catch{}
+    for(const fn of listeners)fn()
   }
   slider.oninput=()=>{
     percent=within(slider.value)
@@ -30,7 +46,12 @@ export function sizeSlider(){
     for(const fn of listeners)fn()
   }
   onShipSize(sync)
-  onLanguage(()=>{name.textContent=t('Size of ships and stops')})
+  onLanguage(()=>{
+    name.textContent=t('Size of ships and stops')
+    looks.textContent=t('Look of the ships')
+    pick.options[0].text=t('From the side')
+    pick.options[1].text='3D'
+  })
   sync()
-  return label
+  return box
 }

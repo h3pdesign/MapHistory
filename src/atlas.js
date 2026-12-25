@@ -33,7 +33,7 @@ import {begin,centreFor,course,graticule,pointAt,screenPoint,slim,tappable,uprig
 import {turningPicture} from './turning.js'
 import {trackpad} from './trackpad.js'
 import {tone,onTone,tonePicker} from './battles/tones.js'
-import {onShipSize,shipSize,sizeSlider,stopSize} from './shipSize.js'
+import {onShipSize,shipControls,shipSize,shipStyle,stopSize} from './shipSize.js'
 import {SHIP,drawShip,keel,moorings,shipPicture,vesselFor,vesselName} from './ships.js'
 import './atlas.css'
 import {app,macApp} from './app.js'
@@ -341,9 +341,11 @@ export function createAtlas(){
   const tripIce=iceSwitch(()=>draw())
   tripIce.label.className='iceSwitch'
   el.querySelector('.voyageActions').after(tripIce.label,tripIce.key)
-  tripIce.label.before(sizeSlider())
-  el.querySelector('.tripList').prepend(sizeSlider())
+  tripIce.label.before(shipControls())
+  el.querySelector('.tripList').prepend(shipControls())
+  let look=shipStyle()
   onShipSize(()=>{
+    if(look!==shipStyle()){look=shipStyle();journeyRows()}
     if(tour&&vessel)dress()
     draw()
   })
