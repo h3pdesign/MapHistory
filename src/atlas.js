@@ -639,9 +639,10 @@ export function createAtlas(){
     clearTimeout(rest)
     const period=String(view.years),passing=period!==passed
     passed=period
-    // Close views show few maps at once, so only slow views from afar turn as a picture, also while the years pass.
-    const afar=globe&&paint&&historical&&layer&&!comparison&&scale*Math.PI/180<200,turning=afar&&slow&&(view.moving||passing)
-    if(view.moving||turning)rest=setTimeout(draw,120)
+    // Slow views turn as a picture, also while the years pass, until the plans of cities begin (see scene() in plans.js).
+    const afar=globe&&paint&&historical&&layer&&!comparison&&scale*Math.PI/180<460,turning=afar&&slow&&(view.moving||passing)
+    // The time counts from the end of this picture. A slow one would else be followed by the full picture in the middle of a drag.
+    if(view.moving||turning)rest=setTimeout(()=>{rest=setTimeout(draw,120)})
     if(!turning)turner.drop()
     scene=view
     // On the way to the other section its sheet is not known yet.
