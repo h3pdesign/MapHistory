@@ -164,11 +164,11 @@ export function realmsMap(draw,folder,most,routes=true){
         mark.drawn=true
         taken.push([x-r-1,y-r-1,x+r+1,y+r+1])
         ctx.beginPath()
-        if(p.kind==='f')ctx.rect(x-r,y-r,2*r,2*r)
+        if(p.kind==='f'||p.kind==='k')ctx.rect(x-r,y-r,2*r,2*r)
         else if(p.kind==='p'){const d=r*1.5;ctx.moveTo(x,y-d);ctx.lineTo(x+d,y);ctx.lineTo(x,y+d);ctx.lineTo(x-d,y);ctx.closePath()}
         else if(p.kind==='w'){ctx.moveTo(x-r,y-r);ctx.lineTo(x+r,y+r);ctx.moveTo(x+r,y-r);ctx.lineTo(x-r,y+r)}
         else ctx.arc(x,y,r,0,7)
-        ctx.fillStyle=p.kind==='p'?ink.haven:p.rank?ink.halo:ink.state;ctx.fill()
+        ctx.fillStyle=p.kind==='k'?ink.text:p.kind==='p'?ink.haven:p.rank?ink.halo:ink.state;ctx.fill()
         ctx.strokeStyle=p.rank?ink.text:ink.halo;ctx.lineWidth=1.3;ctx.stroke()
         ctx.font=`${p.rank<2?700:500} ${type}px ${serif}`
         const name=p.name[german],wide=ctx.measureText(name).width
