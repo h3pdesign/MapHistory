@@ -369,6 +369,8 @@ coast=land.boundary.simplify(.03).buffer(.2,quad_segs=1)
 
 def rounded(line):
     """The source draws borders as steps of its grid."""
+    # Lines with close points are fine already, see borders.py.
+    if line.length<.05*len(line.coords):return line
     points=np.array(line.simplify(.09).coords)
     for _ in range(3):
         if len(points)<3:break
