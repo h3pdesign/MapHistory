@@ -26,6 +26,8 @@ final class AtlasModel {
     /// Journeys, campaigns and trade on the drawn maps, and their roads.
     var routes=true
     var roads=true
+    /// The roads of Europe and the Roman world. Off at first, as on the website.
+    var europeRoads=false
     /// The railways of the world by year. Off at first, as on the website.
     var rails=false
     /// The lesser towns, castles and other places of the drawn maps.
@@ -212,7 +214,7 @@ final class AtlasModel {
             slice()
         }
         if m.routes==true {routes=true}
-        if m.roads==true {roads=true}
+        if m.roads==true {europeRoads=true}
         if let c=m.camera,c.count==3 {camera.fly(lon:c[0],lat:c[1],zoom:c[2])}
         if m.home==true {home()}
         if let next=m.voyage,!discovery {
@@ -240,7 +242,7 @@ final class AtlasModel {
         f.history = !discovery
         f.years=[span.0,span.1];f.extent=[extent.0,extent.1];f.heard=heard
         if let sail {f.voyage=sail.voyage.count;f.clock=sail.time}
-        f.routes=routes;f.roads=roads;f.smallTowns=smallTowns;f.protestant=protestant;f.catholic=catholic;f.rails=rails;f.moving=moving
+        f.routes=routes;f.roads=roads;f.europeRoads=europeRoads;f.smallTowns=smallTowns;f.protestant=protestant;f.catholic=catholic;f.rails=rails;f.moving=moving
         if !discovery {
             let dx=(f.width-size.width/k)/2,dy=(f.height-size.height/k)/2
             f.foot=50+dy
