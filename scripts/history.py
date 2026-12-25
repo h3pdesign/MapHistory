@@ -511,9 +511,13 @@ for i,r in enumerate(events):
 austrian=re.compile(r"\bHabsburg|\bAustria|\bAustro-|\bMaria Theresa|\bMetternich|\bFranz Joseph|\bPrince Eugene")
 spanish=re.compile(r"\bCharles V\b(?! of (?:France|Lorraine))|\bPhilip II\b(?! of (?:France|Macedon))|\bMaximilian I\b|\bDuke of Alba")
 held=realm('habsburg')
+# Fought or signed by the Habsburgs, or for their crowns, although neither place nor text says so.
+theirs={'Battle of La Bicocca','Battle of Mohács','Buda comes under Ottoman rule','Siege of Szigetvár','Battle of Lepanto','Peace of Westphalia','Louis conquers the Franche-Comté','Condé overruns the Franche-Comté',
+    'Peace of Nijmegen','Buda is retaken from the Ottomans','Eugene of Savoy wins at Zenta','Matthias Corvinus elected King of Hungary','Battle of Kesselsdorf','Battle of the Trebbia','Battle of the Piave'}
+assert theirs<={r[9] for r in events}
 for i,r in enumerate(events):
     text=r[9]+' '+r[11]
-    if 'î' not in r[2] and r[3]!='x' and '9' not in r[2] and 1020<=r[0]<=1922 and (r[0]<=1918 and held(r[0],r[5],r[6]) or r[0]>=1273 and austrian.search(text) or 1477<=r[0]<=1600 and spanish.search(text)):
+    if 'î' not in r[2] and r[3]!='x' and '9' not in r[2] and 1020<=r[0]<=1922 and (r[9] in theirs or r[0]<=1918 and held(r[0],r[5],r[6]) or r[0]>=1273 and austrian.search(text) or 1477<=r[0]<=1600 and spanish.search(text)):
         events[i]=(*r[:2],r[2]+'î',*r[3:])
 # The theme or themes to which each invention from 1700 on belongs by its place and year, for the buttons on its card.
 def kingdom(folder):
