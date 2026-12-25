@@ -1,0 +1,33 @@
+# Castles of data/castles.txt that have no plan of their own: id longitude latitude and the plan of the town in which they are drawn, if any.
+# Points come from the labels of those plans; Arsuf, Safed and Shaizar have no plan yet.
+rosenborg 12.57744 55.68569 copenhagen
+christiansborg 12.57905 55.67572 copenhagen
+amalienborg 12.59322 55.68401 copenhagen
+frederiksberg 12.52525 55.67186 copenhagen
+kastellet 12.59293 55.69355 copenhagen
+sonderborg 9.78392 54.90688 dybbol
+nuernbergburg 11.07554 49.45786 nuremberg
+charlottenburg 13.29536 52.52078 berlin
+berlinschloss 13.4015 52.51716 berlin
+dresdenschloss 13.73695 51.05261 dresden
+altenaburg 7.67489 51.30014 altena
+gottorf 9.54115 54.51181 hedeby
+versailles 2.1207 48.80471 versailles
+louvre 2.33628 48.86029 paris
+tower -0.07608 51.50808 london
+edinburghcastle -3.20121 55.94827 edinburgh
+alhambra -3.58848 37.17635 granada
+sforza 9.1794 45.47038 milan
+castelnuovo 14.25329 40.83832 neapolis
+castelsantangelo 12.46635 41.90307 rome
+schoenbrunn 16.31229 48.18494 vienna
+praguecastle 14.39992 50.09034 prague
+wawel 19.9365 50.0545 krakow
+budacastle 19.03955 47.49583 budapest
+kalmarcastle 16.3555 56.65802 kalmar
+vadstenacastle 14.8846 58.446 vadstena
+akershus 10.7363 59.907 oslo
+krakcastle 36.29477 34.7568 krak
+arsuf 34.8067 32.1955
+safed 35.4955 32.9685
+shaizar 36.5665 35.268

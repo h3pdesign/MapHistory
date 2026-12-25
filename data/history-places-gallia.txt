@@ -161,3 +161,5 @@ GalMillau 3.0219 44.0797 Millau Viaduct~Viadukt von Millau
 GalTaillebourg -0.6436 45.8361 Taillebourg
 GalForeign -0.1290 51.5030 London · Foreign Office
 GalOdeon 2.3388 48.8495 Paris · Odéon
+GalVersOpera 2.1225 48.8061 Versailles · Royal Opera~Versailles · Königliche Oper
+GalVersHamlet 2.1131 48.8188 Versailles · Queen’s Hamlet~Versailles · Weiler der Königin

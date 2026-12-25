@@ -26,8 +26,8 @@ INDEX,NOTES = 2048,64
 # ø modern China, ê establishing of Christianity, ó Leonardo da Vinci and his time, ô European colonies worldwide,
 # ú Christian orders, î Habsburg Empire, ë history of the Netherlands,
 # û Hanseatic League, ß Peasants' War, á British civil wars, õ Wars of the Roses,
-# ò Normans in southern Italy and Sicily, í Reformation, à Malta, ù Normandy, è Republic of Venice, ï Gothic cathedrals.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèï'
+# ò Normans in southern Italy and Sicily, í Reformation, à Malta, ù Normandy, è Republic of Venice, ï Gothic cathedrals, ì history of Switzerland, ã castles and palaces.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìã'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -314,6 +314,17 @@ for i,r in enumerate(events):
     if (r[0],r[9]) in beside:
         beside.discard((r[0],r[9]));events[i]=(*r[:2],r[2]+'ï',*r[3:])
 assert not beside,beside
+# Castles and palaces: their events in the files of other themes. Its own file adds the rest.
+beside={(1020,'Habsburg Castle'),(1268,'Koldinghus guards the border'),(1808,'Koldinghus burns'),(1142,'The Hospitallers receive the Krak'),(1160,'Absalon’s castle at Copenhagen'),(1197,'Richard builds Château Gaillard'),(1202,'An earthquake damages the Krak'),(1204,'Château Gaillard falls and Normandy becomes French'),
+        (1217,'The Templars build Château Pèlerin'),(1271,'The Krak surrenders to Baybars'),(1283,'Edward I builds castles in north Wales'),(1291,'The last castles are abandoned'),(1309,'The Grand Master moves to Marienburg'),
+        (1448,'Berlin rises against the elector’s palace'),(1462,'Siege of the northern castles'),(1464,'Cannon break Bamburgh Castle'),(1498,'A garden painted in the castle'),(1517,'A new palace for Romorantin'),(1521,'Luther hides at the Wartburg'),
+        (1540,'Château of Chambord'),(1585,'Kronborg is completed'),(1624,'Louis XIII builds a hunting lodge at Versailles'),(1625,'Frederiksborg Castle is completed'),(1631,'Swedes storm the castle of Würzburg'),(1651,'Oranienburg Palace'),
+        (1668,'The Grand Canal of Versailles is begun'),(1682,'Court moves to Versailles'),(1698,'Schlüter rebuilds the Berlin Palace'),(1700,'Charlottenburg Palace'),(1710,'The chapel of Versailles'),(1745,'Sanssouci built in Potsdam'),(1763,'New Palace in Potsdam'),
+        (1766,'Eszterháza Palace and Haydn'),(1770,'A royal wedding opens the opera of Versailles'),(1817,'Wartburg Festival'),(1837,'Versailles becomes a museum of French history'),(1917,'Cecilienhof, the last Hohenzollern palace'),(1950,'The GDR blows up the Berlin Palace')}
+for i,r in enumerate(events):
+    if (r[0],r[9]) in beside:
+        beside.discard((r[0],r[9]));events[i]=(*r[:2],r[2]+'ã',*r[3:])
+assert not beside,beside
 # The establishing of Christianity: events up to the schism of 1054 that name the faith, its people, places and councils, but not Buddhist ones, and a few that do not name it.
 christian=re.compile(r"\bChrist|[Cc]hurch|\b[Bb]ishop|Archbishop|\b[Pp]opes?\b|\b[Pp]apal|[Mm]issionar|\bmonks?\b|[Mm]onast|\b[Aa]bb(?:ey|ot|ess)|[Bb]apti|\b[Cc]athedral|\b[Gg]ospel|\bBible|Jesus|\b[Pp]atriarch|\bicons?\b|\b[Ss]aints?\b|\bSt\.? [A-Z]")
 beside={(203,'Perpetua and Felicity are executed'),(312,'Battle of the Milvian Bridge'),(313,'Agreement at Milan'),(363,'Work begins to rebuild the Jewish Temple'),(391,'Serapeum of Alexandria is destroyed'),
@@ -508,6 +519,18 @@ def in_low(x,y,rings):
 for i,r in enumerate(events):
     if 'ë' not in r[2] and r[3]!='x' and '9' not in r[2] and (in_low(r[5],r[6],today) or 1384<=r[0]<=1830 and in_low(r[5],r[6],united) or r[9] not in by_the_way and dutch.search(r[9]+' '+r[11])):
         events[i]=(*r[:2],r[2]+'ë',*r[3:])
+# Switzerland: events of all themes within today's borders and in allied or subject lands of the year, and elsewhere if they name the Swiss.
+swiss=re.compile(r'\bSwiss\b|\bSwitzerland\b|\bHelveti')
+alps=json.loads((root/'public/switzerland/map.json').read_text())
+fields=[[[(x/1000,y/1000) for x,y in zip(accumulate(r[::2]),accumulate(r[1::2]))] for r in area] for area in alps['areas']]
+def in_swiss(year,x,y):
+    if not(5.9<x<10.6 and 45.7<y<47.9):return False
+    units={u for first,last,status,own,*_ in alps['rows'] if last==9999 or first<=year<=last and status in 'otu' for u in own}
+    # Towns on a lake may lie just outside the simplified shore.
+    return any(sum(inside(a,b,r) for r in fields[u])%2 for u in units for a,b in ((x,y),(x-.004,y),(x+.004,y),(x,y-.004),(x,y+.004)))
+for i,r in enumerate(events):
+    if 'ì' not in r[2] and r[3]!='x' and '9' not in r[2] and (in_swiss(r[0],r[5],r[6]) or swiss.search(r[9]+' '+r[11])):
+        events[i]=(*r[:2],r[2]+'ì',*r[3:])
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
 assert len({(r[0],r[9]) for r in events})==len(events)

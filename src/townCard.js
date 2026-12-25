@@ -99,7 +99,8 @@ const kinds={
   d:['Dates from','Stammt von'],e:['Founded or first recorded','Gegründet oder erstmals erwähnt'],r:['Town since','Stadt seit'],
   i:['Inhabited','Bewohnt'],t:['Heyday','Blütezeit'],k:['Radiocarbon dates','Radiokohlenstoffdaten'],
   g:['Begun','Begonnen'],v:['Completed','Vollendet'],y:['Last late works','Letzte späte Bauten'],w:['Given up or destroyed','Aufgegeben oder zerstört'],
-  x:['Closed','Aufgehoben'],c:['Roman colony since','Römische Kolonie seit'],s:['Known since','Bekannt seit'],o:['In use','In Gebrauch'],u:['Usual time of this kind','Übliche Zeit dieser Art'],b:['Existed by','Bestand spätestens']
+  x:['Closed','Aufgehoben'],c:['Roman colony since','Römische Kolonie seit'],s:['Known since','Bekannt seit'],o:['In use','In Gebrauch'],u:['Usual time of this kind','Übliche Zeit dieser Art'],b:['Existed by','Bestand spätestens'],
+  B:['Castle from','Burg ab'],S:['Palace from','Schloss ab'],F:['Fortress from','Festung ab'],O:['Castle of crusaders or orders from','Burg der Kreuzfahrer oder Orden ab'],R:['Ruin from','Ruine ab'],X:['Gone from','Verschwunden ab']
 }
 // The periods of Pleiades in words, so that their years do not read as a founding date.
 const ages={

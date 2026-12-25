@@ -2,6 +2,22 @@
 # id rank states | English | German | English text | German text
 # rank 0 shows from afar, 2 only close up. A state is a letter with the year from which it holds: B castle, S palace, F fortress for guns,
 # O castle of an order of knights or of the crusader states, R ruin, X gone. A year with ~ is approximate. The point comes from the plan or data/castles-points.txt.
+# A line with @ names a page and the castles whose dates were compared with it. The other castles have not been compared yet.
+@ https://kronborg.dk/en/knowledge/history-of-kronborg | kronborg
+@ https://denkongeligesamling.dk/koldinghus | koldinghus
+@ https://www.castlecollector.com/resources/locations/castles-denmark | rosenborg frederiksborg christiansborg amalienborg egeskov fredensborg
+@ https://www.visiteuropeancastles.com/denmark/best-castles-denmark/ | hammershus rosenholm valdemars marselisborg nyborg clausholm dragsholm frederiksberg eremitage
+@ https://stonekeepatlas.com/articles/chateaux-of-the-loire-valley/ | chambord blois amboise chenonceau chaumont azay villandry cheverny closluce
+@ https://francebalade.com/valdeloire/chateauxdelaloire.htm | usse montsoreau valencay langeais montpoupon
+@ https://www.castlecollector.com/resources/locations/castles-germany | neuschwanstein hohenzollern heidelberg wartburg sanssouci neuespalais herrenchiemsee rheinfels eltz
+@ https://www.bauredakteur.de/15-der-schoensten-burgen-und-schloesser-deutschlands/ | moritzburg gluecksburg burghausen anholt
+@ https://stonekeepatlas.com/articles/castles-of-the-rhine-gorge/ | marksburg stolzenfels
+@ https://erenow.org/postclassical/crusades/178.php | montreal kerak belvoir atlit margat safed krakcastle
+@ https://whc.unesco.org/en/list/1229 | saone
+@ https://historiceuropeancastles.com/the-best-castles-in-britain/ | warwick tower bodiam stirling urquhart caerlaverock caernarfon harlech eileandonan leeds alnwick
+@ https://www.castlecollector.com/resources/insights/castles-of-eastern-europe | malbork wawel ksiaz spis praguecastle karlstejn krumlov budacastle bran hunedoara
+@ https://historiceuropeancastles.com/europe/ | conwy dehaar vianden gripsholm hohenwerfen peles
+@ https://viajerosocultos.com/ruta-de-castillos-en-espana/ | coca loarre bellver belmonte penafiel
 = Loire | Loire
 chambord 0 S1519 | Château de Chambord | Schloss Chambord | Francis I had this hunting palace begun in 1519, with a double spiral staircase at the centre of its keep. It was still unfinished when he died in 1547. | Franz I. ließ dieses Jagdschloss 1519 beginnen, mit einer doppelten Wendeltreppe in der Mitte des Donjons. Bei seinem Tod 1547 war es noch unvollendet.
 chenonceau 0 S1513 | Château de Chenonceau | Schloss Chenonceau | Thomas Bohier and Katherine Briçonnet built the house in the Cher from 1513. Diane de Poitiers added the bridge, and Catherine de’ Medici the gallery on it, finished in 1576. | Thomas Bohier und Katherine Briçonnet bauten das Haus im Cher ab 1513. Diane de Poitiers fügte die Brücke hinzu, Katharina von Medici die 1576 vollendete Galerie darauf.
@@ -11,7 +27,7 @@ closluce 1 S1471 | Clos Lucé | Clos Lucé | A manor of 1471 below the castle of
 blois 0 B1200~ S1498 | Château de Blois | Schloss Blois | Four wings of four ages stand around its court: the hall of the counts, and the wings of Louis XII, Francis I and Gaston of Orléans. The Duke of Guise was murdered here in 1588. | Um den Hof stehen vier Flügel aus vier Zeiten: der Saal der Grafen und die Flügel Ludwigs XII., Franz’ I. und Gastons von Orléans. 1588 wurde hier der Herzog von Guise ermordet.
 chaumont 1 B1000~ S1468 | Château de Chaumont | Schloss Chaumont | Louis XI had the old castle burnt in 1465. The Amboise family rebuilt it from about 1468 to 1510. Catherine de’ Medici made Diane de Poitiers take it in exchange for Chenonceau. | Ludwig XI. ließ die alte Burg 1465 niederbrennen. Die Familie Amboise baute sie von etwa 1468 bis 1510 neu. Katharina von Medici gab sie Diane de Poitiers im Tausch gegen Chenonceau.
 cheverny 1 S1624 | Château de Cheverny | Schloss Cheverny | Built in a single campaign from about 1624 to 1640 and hardly changed since. | In einem Zug von etwa 1624 bis 1640 gebaut und seitdem kaum verändert.
-villandry 0 B1189~ S1536 | Château de Villandry | Schloss Villandry | Jean Breton, a minister of Francis I, finished the palace in 1536 beside the older keep. Joachim Carvallo laid out the Renaissance gardens anew from 1906. | Jean Breton, ein Minister Franz’ I., vollendete das Schloss 1536 neben dem älteren Wohnturm. Joachim Carvallo legte ab 1906 die Renaissancegärten neu an.
+villandry 0 B1189~ S1532 | Château de Villandry | Schloss Villandry | Jean Breton, a minister of Francis I, finished the palace in 1536 beside the older keep. Joachim Carvallo laid out the Renaissance gardens anew from 1906. | Jean Breton, ein Minister Franz’ I., vollendete das Schloss 1536 neben dem älteren Wohnturm. Joachim Carvallo legte ab 1906 die Renaissancegärten neu an.
 usse 1 B1050~ S1455~ | Château d’Ussé | Schloss Ussé | Jean de Bueil began the present castle in the 15th century. One wing was taken down in the 17th to open the court to the valley of the Indre. | Jean de Bueil begann das heutige Schloss im 15. Jahrhundert. Im 17. wurde ein Flügel abgetragen, um den Hof zum Tal der Indre zu öffnen.
 chinon 0 B954~ R1700~ | Château de Chinon | Burg Chinon | Henry II of England enlarged the fortress and died here in 1189. Joan of Arc met the future Charles VII here in 1429. | Heinrich II. von England baute die Festung aus und starb hier 1189. Jeanne d’Arc traf hier 1429 den künftigen Karl VII.
 loches 0 B1013~ | Château de Loches | Burg Loches | The keep of Fulk Nerra, from about 1013 to 1035, is among the oldest stone keeps that still stand. The royal lodgings are of the 14th to 16th centuries. | Der Wohnturm Fulko Nerras, von etwa 1013 bis 1035, gehört zu den ältesten erhaltenen aus Stein. Die königlichen Wohnbauten stammen aus dem 14. bis 16. Jahrhundert.

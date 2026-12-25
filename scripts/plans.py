@@ -79,6 +79,7 @@ CITIES = {
     'hamburg': ('hamburg', [9.91, 53.515, 10.07, 53.60]),
     'stonehenge': ('stonehenge', [-1.875, 51.155, -1.755, 51.215]),
     'beijing': ('beijing', [116.29, 39.84, 116.47, 40.00]),
+    'versailles': [2.072, 48.789, 2.150, 48.824],
     'vienna': [16.292, 48.164, 16.453, 48.253],
     'prague': [14.338, 50.045, 14.492, 50.125],
     'copenhagen': [12.498, 55.64, 12.658, 55.72],
@@ -957,7 +958,7 @@ def entry(kind, rank, years, sure, english, german, shapes, unit=1e6):
         spot, half = dots[0], 0
     name = '' if english == '-' else english
     # Stones and pits are small.
-    by = 2e-7 if kind in 'cul' else 2.5e-6
+    by = 2e-7 if kind in 'culVP' else 2.5e-6
     # A ring that a line closes stays a line; the rings of an area follow each other in one list.
     return [kind, rank, *years, sure, name, german if german and german != '-' else name, round(spot.x, 6), round(spot.y, 6), round(half, 6),
             [pack(r.coords, unit) for a in areas for p in rings(simple(a, by)) for r in p], [p for s in lines if len(p := pack(s.simplify(4e-6).coords, unit)) > 2]]
