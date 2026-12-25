@@ -46,7 +46,7 @@
 #atlas .lifeLinks button{display:grid;grid-template-columns:52px minmax(0,1fr);justify-content:start;gap:12px;width:100%;padding:9px 0;border:0;border-top:1px solid var(--line);border-radius:0;text-align:left}
 .lifeLinks :is(img,i){width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:var(--tint)}
 .lifeLinks span{display:grid;gap:2px}
-#atlas .lifeLinks small{padding:0;font-weight:450;color:var(--muted)}
+#atlas .placeBody .lifeLinks small{padding:0;font-weight:450;color:var(--muted)}
 #atlas .lifeSources :is(a,small){display:block;margin:4px 0}
 @media(max-width:650px){
   #atlas .galleryOne .lifePage{grid-template-columns:minmax(0,1fr)}
