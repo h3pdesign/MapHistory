@@ -1,4 +1,4 @@
-import {aside,begin,free,tappable,read,shape,slim,strength,vector,vectors,town,write,veil} from './vectorMap.js'
+import {aside,begin,crowded,free,tappable,read,shape,slim,strength,vector,vectors,town,write,veil} from './vectorMap.js'
 import {softEdge} from './softEdge.js'
 import {outline} from './cover.js'
 import {campaignMap} from './campaignMap.js'
@@ -141,7 +141,7 @@ export function mongolMap(draw){
     function towns(low,high){
       ctx.textAlign='left'
       for(const p of map.places){
-        if(p.rank<low||p.rank>high||size<steps[p.rank]||named>=120||p.from>until||p.to<until)continue
+        if(p.rank<low||p.rank>high||size<steps[p.rank]||named>=120||p.from>until||p.to<until||crowded(view,p,size))continue
         place(vectors(p,globe),0,at)
         const [x,y,z]=at,r=[3.8,3.1,2.5][p.rank]
         if(z<.05||x<4||x>w-4||y<4||y>h-4)continue

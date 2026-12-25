@@ -7,9 +7,10 @@ scripts of the other maps run with that folder, for example "python3 scripts/pru
 
 Within the Empire each territory goes to the state of Cliopatria that holds most of it. Territories that several states
 share are cut along their borders, and Brandenburg always gets its own. Beyond the Empire its neighbours reach up to its border.
+The Teutonic Order, Livonia, the Duchy of Prussia and Courland get their borders from SOURCES/ohm-baltic.geojson, see baltic().
 A second step, scripts/iberia.py, does the same for Spain and Portugal. It reads SOURCES/iberia.npz.
 
-"python3 scripts/borders.py SOURCES sevenyears louis gallia" changes these three maps in public/ instead. Run it once after
+"python3 scripts/borders.py SOURCES sevenyears louis gallia denmark" changes these four maps in public/ instead. Run it once after
 the scripts that build them.
 """
 import json, sys
@@ -25,6 +26,7 @@ from shapely.geometry import Polygon, box, mapping, shape
 from shapely.ops import unary_union
 
 import iberia
+import ohm
 
 root = Path(__file__).resolve().parents[1]
 # The years whose borders the scripts of other maps read.
@@ -74,10 +76,10 @@ def improve(year):
 def within(year, states):
     """The first step, for the Empire."""
     rows = rows_of(year)
-    old = {n: a for n, a in states.items() if a.intersects(REGION) and n != EMPIRE}
+    old = {n: a for n, a in states.items() if (a.intersects(REGION) or a.intersects(NORTH)) and n != EMPIRE}
     # The border of the Empire itself, which some maps draw.
     empire = unary_union([a for _, status, a in rows if status > 'Z'])
-    return moved(old, rows, next((n for n in old if n in OWN), None)) | {EMPIRE: solid(empire.buffer(.01).buffer(-.01))}
+    return baltic(year, moved(old, rows, next((n for n in old if n in OWN), None)), empire) | {EMPIRE: solid(empire.buffer(.01).buffer(-.01))}
 def moved(old, rows, march):
     """States as {name: area} on the territories of a stage. march is the name of Brandenburg among them."""
     # The margin takes in the coarse coast of Cliopatria, which lies up to 25 km beside the real one.
@@ -106,6 +108,49 @@ def moved(old, rows, march):
             if near and (n == march or bit.area < 1.5 and bit.intersects(LAND)): new[max(near, key=lambda m: (old[m] & bit.buffer(.05)).area)].append(bit)
             elif n != march: kept.append(bit)
         new[n][0] = unary_union(kept) if kept else Polygon()
+    return {n: solid(unary_union(a)) for n, a in new.items()}
+
+@lru_cache(None)
+def known(name, year):
+    """A boundary of OpenHistoricalMap around the Baltic in a year."""
+    return unary_union([r[5] for r in BALTIC if r[3] == name and r[0] <= year < r[1]])
+def baltic(year, states, empire):
+    """The same states, with the Order, Livonia, the Duchy of Prussia and Courland on borders of OpenHistoricalMap."""
+    order, livonia = 'State of the Teutonic Order', known('State of the Teutonic Order', 1300)
+    livonia = unary_union([livonia, *[known(n, 1300) for n in ('Archbishopric of Riga', 'Bishopric of Courland', 'Bishopric of Dorpat', 'Bishopric of Ösel-Wiek')]])
+    # Estonia was Danish until 1346.
+    if year < 1346: livonia = livonia - known('Duchy of Estonia', 1300)
+    fine = {}
+    if 1241 <= year < 1526 and 'Teutonic Order' in states:
+        area = known(order, 1460) if year < 1466 else known(order, 1500)
+        # Danzig and Pomerelia from 1309, Samogitia from 1404 to 1411.
+        if year < 1309: area = unary_union([p for p in parts(area - known('Pomeranian Voivodeship', 1500)) if p.centroid.x > 18])
+        if 1402 <= year < 1411: area = area | known('Duchy of Samogitia', 1400)
+        if 'Livonian Conference' not in states: area = area | livonia
+        # The land was won step by step until 1290. That line comes from Cliopatria.
+        if year < 1290: area = area & states['Teutonic Order'].buffer(.1).buffer(-.05)
+        fine['Teutonic Order'] = area
+    if 'Livonian Conference' in states and year < 1561: fine['Livonian Conference'] = livonia
+    if 'Duchy of Prussia' in states: fine['Duchy of Prussia'] = known('Duchy of Prussia', 1600)
+    if 'Duchy of Courland' in states: fine['Duchy of Courland'] = known('Duchy of Courland and Semigallia', 1700)
+    if not fine: return states
+    # At the coast an area reaches out to sea, as those of Cliopatria do.
+    fine = {n: solid(a.buffer(.002) - empire) for n, a in fine.items()}
+    fine = {n: solid(a | (a.buffer(.15) - COAST - unary_union([b for m, b in fine.items() if m != n]))) for n, a in fine.items()}
+    whole = unary_union(list(fine.values()))
+    new = {n: [solid(a - whole)] for n, a in states.items() if n not in fine}
+    near = {n: a for n, a in states.items() if n not in fine and a.distance(whole) < .3}
+    for n in fine:
+        # The Neumark within the Empire keeps the borders of its stage there.
+        kept = [fine[n], *([states[n] & empire] if n == 'Teutonic Order' else [])]
+        for bit in parts(solid((states[n] - whole - empire) & COAST)):
+            # What the coarse border held too much goes to the neighbour, islands far away stay.
+            shares = [(a.intersection(bit.buffer(.03)).area, m) for m, a in near.items() if a.distance(bit) < .02]
+            if shares and max(shares)[0] > 0: new[max(shares)[1]].append(bit)
+            # The district of Pilten within Courland was under Poland itself.
+            elif n == 'Duchy of Courland' and 'Polish-Lithuanian Commonwealth' in new: new['Polish-Lithuanian Commonwealth'].append(bit)
+            elif bit.distance(fine[n]) > .3: kept.append(bit)
+        new[n] = kept
     return {n: solid(unary_union(a)) for n, a in new.items()}
 
 # Maps that are not made from Cliopatria alone, or whose sources are hard to get, are changed as they are built.
@@ -226,6 +271,28 @@ def gallia():
         for n, realm in enumerate(period['realms']): realm[6] = packed(wide[n], 1000, .01) if n in wide else []
     save('gallia/map', data)
 
+def denmark():
+    """The border of Schleswig and Holstein along the Eider and the Levensau, which scripts/denmark.py draws by hand."""
+    empire = unary_union([r[5] for r in ohm.load(Path(sys.argv[1])) if r[3] == 'Holy Roman Empire' and r[0] <= 1650 < r[1]])
+    for name, unit, tolerance, least in (('map', 1000, .008, 1e-3), ('detail', 10000, .0012, 1e-5)):
+        data = load(f'denmark/{name}')
+        old = [joined(rings, unit) for rings in data['areas']]
+        north, south, west = (next(i for i, a in enumerate(old) if a.contains(shapely.Point(*p))) for p in ((9.2, 54.62), (9.9, 54.1), (9.0, 54.15)))
+        whole = solid(unary_union([old[i] for i in (north, south, west)]).buffer(1 / unit).buffer(-1 / unit))
+        beyond = solid(whole & box(8, 54.1, 10.3, 55.3)) - empire
+        new = {north: beyond | (old[north] - box(8, 54, 10.3, 55.3)), west: old[west] - beyond}
+        new[south] = whole - unary_union(list(new.values()))
+        new = thinner({i: solid(a) for i, a in new.items()}, tolerance)
+        pairs = {(a, b) for a in new for b in new if a < b}
+        for i, a in new.items(): data['areas'][i] = packed(a, unit, least)
+        lines = [b for b in data['borders'] if (min(b[:2]), max(b[:2])) not in pairs]
+        for a, b in sorted(pairs):
+            shared = shapely.line_merge(shapely.set_precision(new[a], 1 / unit).boundary & shapely.set_precision(new[b], 1 / unit).boundary)
+            for l in shapely.get_parts(shared):
+                if l.geom_type == 'LineString': lines.append([a, b, *(int(v) for v in np.diff(np.rint(np.array(l.coords) * unit).astype(int), axis=0, prepend=0 * np.array(l.coords[:1]).astype(int)).ravel())])
+        data['borders'] = lines
+        save(f'denmark/{name}', data)
+
 def cut(rings):
     """Lines between the points where three areas meet, and each ring as the numbers of its lines, ~n backwards."""
     loops, beside = [], {}
@@ -255,7 +322,9 @@ if __name__ == '__main__':
     REGION, STAGES = box(2, 41, 24, 56), territories()
     LAND = unary_union([shape(f['geometry']).buffer(0) & REGION for f in json.load(open(source / 'ne_10m_land.geojson'))['features']])
     shapely.prepare(LAND)
-    built = [f for f in (sevenyears, louis, gallia) if f.__name__ in sys.argv]
+    NORTH = box(18, 53, 29, 60)
+    BALTIC, COAST = ohm.load(source, 'ohm-baltic'), unary_union([shape(f['geometry']).buffer(0) & ohm.BALTIC for f in json.load(open(source / 'ne_10m_land.geojson'))['features']])
+    built = [f for f in (sevenyears, louis, gallia, denmark) if f.__name__ in sys.argv]
     for change in built: change()
     if built: sys.exit()
     ALL = sorted({*YEARS, *IBERIA})

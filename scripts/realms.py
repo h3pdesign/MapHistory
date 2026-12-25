@@ -22,6 +22,7 @@ def pack(points,unit):
         x,y=a,b
     return out
 def smooth(line):
+    if line.length < .05 * len(line.coords): return line  # already fine, see borders.py
     points=np.array(line.simplify(.07).coords)
     for _ in range(3):
         if len(points)<3:break

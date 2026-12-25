@@ -8,6 +8,8 @@ import {language} from './i18n.js'
 const REACH=200,LONG=1500
 // Screen pixels per degree from which roads of each rank, the exact courses, and the registered remains show.
 const steps=[0,14,45,130],close=55,closest=400
+// The roads of Viabundus lie so close in Germany and the Netherlands that they stay faint from afar.
+const dense=item=>item.card?.[2]===1
 const serif='Georgia,"Times New Roman",serif'
 export const ink={p:'#4f6f2f',r:'#8c2f1c',m:'#8a4513',c:'#36415c',late:'#6e5442',ferry:'#3b6b85',remains:'#1f6b45',halo:'#fbf5e4'}
 const eras={
@@ -139,13 +141,13 @@ export function roads(draw){
     const {years,size,named}=scene,{seen,line,place}=begin(ctx,view),near=Math.max(0,Math.log2(size/8)),mark=(about,where)=>tappable({marks:view.marks,theme:about.theme},about,where)
     // Behind armies and over the plans of cities the roads step back.
     const calm=view.city?.35:armies?Math.min(1,.65+Math.max(0,size-20)/110):1
-    const solid=strength(view.alpha)*calm,width=Math.min(3.2,.9+near*.4)*Math.sqrt(calm),late=years[0]>500
+    const solid=strength(view.alpha)*calm,width=Math.min(3.2,.9+near*.4)*Math.sqrt(calm),late=years[0]>500,faint=Math.max(.22,Math.min(1,(size-10)/90))
     ctx.save()
     ctx.lineJoin=ctx.lineCap=view.moving?'butt':'round'
     if(view.moving)ctx.lineJoin='bevel'
     const groups=new Map(),all=[]
     const add=item=>{
-      const id=item.course===4?'ferry':(item.period==='r'&&late?'late':item.period)+Math.min(item.rank,2)+(item.course===3?'d':item.course===1?'s':'')
+      const id=item.course===4?'ferry':(item.period==='r'&&late?'late':item.period)+Math.min(item.rank,2)+(item.course===3?'d':item.course===1?'s':'')+(faint<1&&dense(item)?'f':'')
       if(!groups.has(id))groups.set(id,[])
       groups.get(id).push(item)
     }
@@ -169,11 +171,11 @@ export function roads(draw){
     }
     for(const [id,items] of ranked){
       if(id==='ferry'){stroke(items,ink.ferry,width*.8,.85,[1,5]);continue}
-      const [,period,rank,mode]=id.match(/^(\D+)(\d)(\D?)$/),wide=width*[1,.6,.45][rank]*(period==='late'?.8:1)
+      const [,period,rank,mode,far]=id.match(/^(\D+)(\d)([ds]?)(f?)$/),clear=far?faint:1,wide=width*[1,.6,.45][rank]*(period==='late'?.8:1)
       // A light edge marks main roads, a stronger line those whose course is certain.
-      if(rank==='0'&&size>30&&!view.moving)stroke(items,ink.halo,wide+1.5,Math.min(.65,.25+(size-30)/120))
-      if(mode==='d')stroke(items,ink[period],wide*.9,.8,[5,4])
-      else stroke(items,ink[period],mode==='s'?wide*1.5:wide,rank==='0'?.9:Math.min(.85,.3+near*.12))
+      if(rank==='0'&&size>30&&!view.moving)stroke(items,ink.halo,wide+1.5,clear*Math.min(.65,.25+(size-30)/120))
+      if(mode==='d')stroke(items,ink[period],wide*.9,.8*clear,[5,4])
+      else stroke(items,ink[period],mode==='s'?wide*1.5:wide,clear*(rank==='0'?.9:Math.min(.85,.3+near*.12)))
     }
     ctx.setLineDash([])
     if(size>=closest)leftovers(ctx,view,size,solid)

@@ -1,5 +1,5 @@
 import {joinArcs} from './arcs.js'
-import {begin,beyond,free,read,shape,spots,strength,tappable,town,vector,vectors,write,veil} from './vectorMap.js'
+import {begin,crowded,beyond,free,read,shape,spots,strength,tappable,town,vector,vectors,write,veil} from './vectorMap.js'
 import {campaignMap,overlaps} from './campaignMap.js'
 import {language} from './i18n.js'
 import {area,outline as led} from './cover.js'
@@ -17,8 +17,13 @@ const ink={border:'#5d4034',edge:'#a02a1f',text:'#33211a',state:'#6b2f20',halo:'
 const marks=['#7a5a33','#3f3a36','#6d6152','#a02a1f','#8f2a1e','#4a5a2c','#4a4a55','#2f5f7a','#2f5f7a','#7a3f8c']
 // Screen pixels per degree from which each class of town and site appears.
 const towns=[22,55,110],sites=[45,150]
+// Among the many small lands of a map with sheets, from afar only the great ones have their borders and names, and
+// towns keep this distance in pixels. All appear step by step on zooming in, until these sizes.
+const CALM=[20,110],ROOM=26
+const calmed=size=>Math.max(0,Math.min(1,Math.log(CALM[1]/size)/Math.log(CALM[1]/CALM[0])))
 const serif='Georgia,"Times New Roman",serif'
 
+const reachOf=(sheet,units)=>Math.max(0,...units.map(u=>sheet.reach[u]))
 // The territory at the end of the visible years, and what was given up within them. Maps made of stages draw each
 // with areas of its own, so nothing counts as given up.
 export function territory(rows,[from,to],stages){
@@ -66,11 +71,12 @@ export function kingdomMap(draw,folder,close=folder,most=1){
       canals:(data.canals||[]).map(([first,...line])=>({first,...shape(line,unit)}))
     }
   }
+  const outlined=unit=>([first,last,rings])=>({first,last,...area(rings.map(r=>shape(r,unit)))})
   const point=(lon,lat,rest)=>({points:[lon,lat],...rest})
   function load(){
     return loading??=Promise.all([read(folder+'/map'),campaigns.load()]).then(([data])=>{
       map={
-        ...outline(data,1000),rows:data.rows,stages:data.stages,sheets:data.sheets||[],hint:data.hint,coastlines:data.coastlines||[],covers:(data.covers||[]).map(([first,last,rings])=>({first,last,...area(rings.map(r=>shape(r,1000)))})),quiet:data.quiet||[],statuses:data.statuses,periods:data.periods,
+        ...outline(data,1000),rows:data.rows,stages:data.stages,sheets:data.sheets||[],hint:data.hint,coastlines:data.coastlines||[],covers:(data.covers||[]).map(outlined(1000)),quiet:data.quiet||[],statuses:data.statuses,periods:data.periods,
         towns:data.towns.map(([rank,first,last,lon,lat,en,de])=>point(lon,lat,{rank,years:[first,last],names:[en,de||en]})),
         sites:[
           ...data.sites.map(([kind,rank,first,last,lon,lat,en,de])=>point(lon,lat,{kind,rank,years:[first,last],names:[en,de||en]})),
@@ -105,7 +111,7 @@ export function kingdomMap(draw,folder,close=folder,most=1){
       if(sheet['asked'+part])continue
       sheet['asked'+part]=true
       read(folder+'/'+first+part).then(data=>{
-        sheet[part||'coarse']={...map,...outline(unfold(data),part?10000:1000)}
+        sheet[part||'coarse']={...map,...outline(unfold(data),part?10000:1000),...(data.cover&&{covers:[outlined(10000)([first,first,data.cover])]})}
         if(!part)measure(sheet.coarse)
         draw()
       }).catch(()=>{sheet['asked'+part]=false})
@@ -122,12 +128,12 @@ export function kingdomMap(draw,folder,close=folder,most=1){
   function base(ctx,view){
     if(!map)return
     const {size,seen,line,ring}=begin(ctx,view),{years}=view,fade=veil(size),alpha=view.alpha*fade,solid=strength(view.alpha),near=Math.max(0,Math.log2(size/8))
-    if(size>70)refine('detail',data=>{detail=outline(data,10000)})
+    if(size>70)refine('detail',data=>{detail={...outline(data,10000),covers:(data.covers||[]).map(outlined(10000))}})
     if(size>450)refine('monuments',data=>{
       monuments={kinds:data.kinds,cells:data.cells.map(c=>shape(c,10000,1)),names:data.names.map(([kind,lon,lat,name])=>point(lon,lat,{kind,name,record:record(data.kinds[kind],lon,lat,name)}))}
       explain()
     })
-    const {state:{owner,lost},fine}=scene(years,size>70),quiet=silent(view)
+    const {state:{owner,lost},coarse,fine}=scene(years,size>70),quiet=silent(view)
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
     const trace=units=>{
@@ -173,9 +179,18 @@ export function kingdomMap(draw,folder,close=folder,most=1){
       if(size>130)stroke(fine.canals.filter(c=>c.first<=state.year),ink.water,Math.min(2.2,.6+near*.18),.95)
     }
     const thick=Math.min(2.4,.9+near*.25),kind=[[],[],[]]
-    if(!quiet)for(const b of fine.borders)kind[division(owner,b.a,b.b)].push(b)
+    // A border within the realm shows once the larger land beside it is wide enough on the screen, and the smaller one no speck.
+    const calm=map.sheets.length?calmed(size):0,wide=unit=>reachOf(coarse,owner.get(unit)?.[3]||[])*size
+    if(!quiet)for(const b of fine.borders){
+      const sort=division(owner,b.a,b.b)
+      if(sort===1&&calm){
+        const x=wide(b.a),y=wide(b.b)
+        if(Math.max(x,y)<45*calm||Math.min(x,y)<14*calm)continue
+      }
+      kind[sort].push(b)
+    }
     open=beyond(ctx,view)
-    stroke(kind[1],ink.border,thick*.8,.75*fade,[6,3])
+    stroke(kind[1],ink.border,thick*.8,(.75-.25*calm)*fade,[6,3])
     stroke(kind[2],ink.edge,thick+4,.2*fade)
     stroke(kind[2],ink.edge,thick,.9*fade)
     open()
@@ -229,7 +244,7 @@ export function kingdomMap(draw,folder,close=folder,most=1){
   }
   function places(ctx,view,boxes=[]){
     if(!map)return
-    const {size,place,seen}=begin(ctx,view),{globe,w,h,years}=view,taken=boxes,german=Number(language==='de'),{state:{current},coarse}=scene(years,size>70)
+    const {size,place,seen}=begin(ctx,view),{globe,w,h,years}=view,taken=boxes,german=Number(language==='de'),{state:{current},coarse}=scene(years,size>70),calm=map.sheets.length?calmed(size):0
     campaigns.places(ctx,view,taken)
     ctx.save()
     ctx.globalAlpha=strength(view.alpha)
@@ -239,15 +254,15 @@ export function kingdomMap(draw,folder,close=folder,most=1){
       ctx.textAlign='center';ctx.font=`600 ${letters}px ${serif}`
       if('letterSpacing' in ctx)ctx.letterSpacing=letters*.12+'px'
       // Among many small lands the larger ones get their names first.
-      const reachOf=units=>Math.max(...units.map(u=>coarse.reach[u])),lands=map.sheets.length?[...current].sort((a,b)=>reachOf(b[3])-reachOf(a[3])):current
+      const lands=map.sheets.length?[...current].sort((a,b)=>reachOf(coarse,b[3])-reachOf(coarse,a[3])):current,edge=Math.min(22,w/50)*calm
       for(const [,,,units,en,de,lon,lat] of lands){
         if(!en||view.cover?.has({points:[lon,lat]}))continue
         vector(lon,lat,globe,spot,0);place(spot,0,at)
-        const [x,y,z]=at,reach=reachOf(units),name=[en,de][german].toUpperCase(),wide=ctx.measureText(name).width
-        if(z<.1||x<0||x>w||y<0||y>h||wide>Math.max(reach*size*1.7,size>45&&reach>.25?wide:0))continue
+        const [x,y,z]=at,reach=reachOf(coarse,units),name=[en,de][german].toUpperCase(),wide=ctx.measureText(name).width
+        if(z<.1||x<0||x>w||y<0||y>h||wide>Math.max(reach*size*(1.7-.3*calm),size>45&&reach>.25&&(!calm||reach*size>40)?wide:0))continue
         for(const shift of [0,-1.4,1.4]){
           const mid=y+shift*letters,box=[x-wide/2,mid-letters*.6,x+wide/2,mid+letters*.6]
-          if(!free(taken,box))continue
+          if(!free(taken,calm?[box[0]-edge,box[1]-edge/2,box[2]+edge,box[3]+edge/2]:box))continue
           taken.push(box)
           write(ctx,name,x,mid,ink.state,ink.halo,2.6)
           break
@@ -256,6 +271,7 @@ export function kingdomMap(draw,folder,close=folder,most=1){
       if('letterSpacing' in ctx)ctx.letterSpacing='0px'
     }
     let count=0
+    const room=Math.min(ROOM,w/40)*calm
     ctx.textAlign='left'
     function label(p,x,y,r,type,colour,mark){
       const name=p.names[german],wide=ctx.measureText(name).width
@@ -270,14 +286,14 @@ export function kingdomMap(draw,folder,close=folder,most=1){
     // Names on top come first where space is short.
     function row(items,steps,site){
       for(const p of items){
-        if(count>=140||size<steps[p.rank]||!visible(p,years))continue
+        if(count>=140||size<steps[p.rank]||!visible(p,years)||crowded(view,p,size))continue
         place(vectors(p,globe),0,at)
         const [x,y,z]=at
         if(z<.05||x<4||x>w-4||y<4||y>h-4)continue
         // Ring fortresses in their true size.
         const real=p.wide?p.wide/2/111195*size:0,r=real>7?real:site?3.4:[3.6,3,2.4][p.rank],type=site?11.5:[13,12,11.5][p.rank]
         const mark=town(view,p,x,y,r)
-        if(r<7&&!free(taken,[x-r,y-r,x+r,y+r]))continue
+        if(r<7&&!free(taken,[x-r-room,y-r-room/2,x+r+room,y+r+room/2]))continue
         mark.drawn=true
         taken.push([x-r-1,y-r-1,x+r+1,y+r+1])
         ctx.beginPath()
@@ -346,12 +362,14 @@ export function kingdomMap(draw,folder,close=folder,most=1){
     if(!state)pick()
     explain()
   }
-  // The area in which this map leads over the others of the same years, see periodMap.js.
-  // The area in which the country leads over other maps of these years, see cover.js: the outline in the file or else its lands.
+  // The area in which the country leads over other maps of these years, see cover.js: the outline in the file, close up as fine
+  // as the lands themselves, or without one its lands.
   function cover(years,size){
     if(!years||!map||silent({together:true,years}))return
-    if(map.covers.length)return map.covers.find(c=>c.first<=years[1]&&years[1]<=c.last)
+    const known=map.covers.find(c=>c.first<=years[1]&&years[1]<=c.last)
+    if(map.covers.length&&(!known||size<=70))return known
     const {state,fine}=scene(years,size>70)
+    if(known)return fine.covers?.find(c=>c.first===known.first)||known
     return led((state.led??=new Map()).get(fine)||state.led.set(fine,[...state.owner.keys()].flatMap(unit=>fine.areas[unit])).get(fine))
   }
   return {load,base,places,controls,cover}
