@@ -34,7 +34,7 @@ import {turningPicture} from './turning.js'
 import {trackpad} from './trackpad.js'
 import {tone,onTone,tonePicker} from './battles/tones.js'
 import {onShipSize,shipControls,shipSize,shipStyle,stopSize} from './shipSize.js'
-import {SHIP,drawShip,keel,moorings,shipPicture,vesselFor,vesselName} from './ships.js'
+import {SHIP,drawShip,keel,moorings,shipPicture,flies,vesselFor,vesselName} from './ships.js'
 import './atlas.css'
 import {app,macApp} from './app.js'
 import {withPro} from './pro.js'
@@ -201,7 +201,7 @@ export function createAtlas(){
       </div>
       <div class="tripStory">
         <div class="tripFacts"><div id="queuePosition" hidden></div><div id="tripExpedition"></div><div id="tripLeader"></div><div id="tripLocation"></div><div id="tripTarget"></div></div>
-        <div><h2 id="tripTitle"></h2><p id="tripText"></p><span id="tripReference"></span> <a id="tripSource" target="_blank" rel="noopener"></a></div>
+        <div><h2 id="tripTitle"></h2><p id="tripText"></p><span id="tripReference"></span> <a id="tripSource" target="_blank" rel="noopener"></a> <a id="tripShip"></a></div>
       </div>
     </section>
     `
@@ -1371,6 +1371,10 @@ export function createAtlas(){
       const leader=tour.record?tour.row.people:expeditionLeader(tour.id,p.date),ship=vessel&&vesselName(vessel,language)
       get('tripLeader').textContent=ship&&!leader.includes(ship)?ship+' · '+leader:leader
       get('tripText').textContent=p.description
+      const shipLink=get('tripShip')
+      shipLink.hidden=!vessel||flies(vessel)
+      shipLink.textContent=language==='de'?'Zum Schiff':'About the ship'
+      shipLink.href='#ships?ship='+vessel
       const source=get('tripSource')
       get('tripReference').textContent=p.reference
       source.textContent=p.source?tr('Quelle ↗︎'):''

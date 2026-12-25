@@ -99,7 +99,7 @@ function editPin(p) {
     view.pins.splice(view.pins.indexOf(p),1)
   })
 }
-let start,atlas,battle,research,questions,genealogy,art
+let start,atlas,battle,research,questions,genealogy,art,ships
 const query=link=>new URLSearchParams(link.split('?')[1])
 const openers={
   async start(){
@@ -158,6 +158,14 @@ const openers={
     genealogy??=adopt((await import('./genealogy.js')).createGenealogy(()=>go('history')),'header')
     await genealogy.start(link)
   },
+  async ships(link){
+    if(!ships){
+      ships=adopt((await import('./shipRegister.js')).createShips(()=>go('start')),'header')
+      // A ship keeps its own address, so that it can be shared.
+      ships.addEventListener('shipchange',({detail})=>{if(ships.open&&section==='ships')setLink(links.ships+(detail?'?ship='+detail:''))})
+    }
+    await ships.start(link)
+  },
   art:openArt,
   music:openArt
 }
@@ -190,7 +198,7 @@ const setLink=hash=>{
 }
 let section
 // History, expeditions and each battle choose their music themselves.
-const scenes={start:['A',1919,2026],maps:['A',1919,2026],battles:['w',1800,1815],research:['m',-4000,-1700],questions:['m',-4000,-1700],genealogy:['D',1100,1500],art:['5',1480,1600],music:['A',1700,1800]}
+const scenes={start:['A',1919,2026],maps:['A',1919,2026],battles:['w',1800,1815],research:['m',-4000,-1700],questions:['m',-4000,-1700],genealogy:['D',1100,1500],art:['5',1480,1600],music:['A',1700,1800],ships:['P',1700,1800]}
 resumeMusic()
 function enter(id){
   if(scenes[id]){
@@ -234,7 +242,7 @@ function adopt(el,bar){
   return el
 }
 let request=0,opening=0
-const dialogs={start:['start'],history:['atlas'],expeditions:['atlas'],battles:['battles','battle'],research:['research'],questions:['questions'],genealogy:['genealogy'],art:['art'],music:['art'],maps:[]}
+const dialogs={start:['start'],history:['atlas'],expeditions:['atlas'],battles:['battles','battle'],research:['research'],questions:['questions'],genealogy:['genealogy'],art:['art'],music:['art'],ships:['ships'],maps:[]}
 async function go(id,link=links[id]){
   const turn=++request,previous=section
   enter(id)
