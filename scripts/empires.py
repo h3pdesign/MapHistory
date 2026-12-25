@@ -409,7 +409,8 @@ def rings(g,tolerance,unit,least):
     return [pack(r.coords,unit) for p in parts(g.simplify(tolerance)) if p.area>least for r in [p.exterior,*(i for i in p.interiors if shapely.Polygon(i).area>least)]]
 def at(text):return tuple(map(float,text.split(',')))
 def smooth(line):
-    if line.length < .05 * len(line.coords): return line  # already fine, see borders.py
+    # Already fine, see borders.py, and balkans.py, where a border along a straight river has few points.
+    if line.length < .05 * len(line.coords) or ZONE.contains(line): return line
     points=np.array(line.simplify(.07).coords)
     for _ in range(2):
         if len(points)<3:break
@@ -466,7 +467,7 @@ def period(job):
         if owner is not None and cell.area>.004:cells[owner].append(cell)
     done,rows,led=[],[],[]
     kept=[(label,unary_union(c)) for (label,_),c in zip(areas,cells) if c]
-    exact,wide=[dict(zip(kept_keys,shapely.coverage_simplify(list(shapes),t))) for kept_keys,shapes in [zip(*kept)] for t in (.003,.055)]
+    exact,wide=[dict(zip(kept_keys,shapely.coverage_simplify(list(shapes),t))) for kept_keys,shapes in [zip(*kept)] for t in (.003,.07)]
     for label,area in kept:
         near=area.buffer(.08)
         taken=collections.Counter(t for t,a in done if a.intersects(near))
