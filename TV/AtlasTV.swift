@@ -410,7 +410,8 @@ private struct MapSettings: View {
                 }),groups:[("",[Chart.relief,.period].map { ($0.id,tr($0.name)) })]+(AtlasData.charts+[(name:["Old maps","Alte Karten"],charts:Chart.sheets)]).map { group in (tr(group.name),group.charts.map { ($0.id,tr($0.name)) }) })
                 if model.chart.vector {
                     Switch(title:tr("Routes","Routen"),on:$model.routes)
-                    Switch(title:tr("Roads","Straßen"),on:$model.roads)
+                    Switch(title:tr("Roads in Europe","Straßen in Europa"),on:$model.europeRoads)
+                    Switch(title:tr("Roads elsewhere","Straßen anderswo"),on:$model.roads)
                     if !model.discovery {
                         Switch(title:tr("Railways","Eisenbahnen"),on:$model.rails)
                         Switch(title:tr("Small towns","Kleine Orte"),on:$model.smallTowns)

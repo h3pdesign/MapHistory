@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np
 import shapely
 from shapely.affinity import translate
+from realms import ZONE,share
 from shapely.geometry import LineString,Point,box,shape
 from shapely.ops import linemerge,polygonize,unary_union
 
@@ -254,12 +255,21 @@ def pack(points,unit):
         if out and (a,b)==(x,y):continue
         out+=[a-x,b-y];x,y=a,b
     return out
+EUROPE=box(14,42,40,58)
+def thinner(area):
+    """The outline with .03 degrees of tolerance between Poland and Kharkiv, where rivers show up close, and .11 elsewhere."""
+    def thin(ring):
+        line=LineString(ring.coords)
+        near,far=line.intersection(EUROPE).simplify(.03),line.difference(EUROPE).simplify(.11)
+        whole=linemerge([*parts(near,'LineString'),*parts(far,'LineString')])
+        return shapely.make_valid(shapely.Polygon(whole if whole.geom_type=='LineString' and whole.is_closed and len(whole.coords)>3 else ring.simplify(.02)))
+    return unary_union([thin(p.exterior).difference(unary_union([thin(h) for h in p.interiors if shapely.Polygon(h).area>.03])) for p in parts(area) if p.area>.03])
 def rings(g,tolerance,unit,least):
     # Long straight edges get points in between, because the globe joins two points by a straight line.
     return [pack(r.segmentize(2).coords,unit) for p in parts(g.simplify(tolerance)) if p.area>least for r in [p.exterior,*(i for i in p.interiors if shapely.Polygon(i).area>least)]]
 def at(text):return tuple(map(float,text.split(',')))
 def smooth(line):
-    if line.length < .015 * len(line.coords): return line  # already fine, see borders.py
+    if line.length < .015 * len(line.coords) or ZONE.contains(line): return line  # already fine, see borders.py
     points=np.array(line.simplify(.14).coords)
     for _ in range(2):
         if len(points)<3:break
@@ -339,7 +349,7 @@ def period(job):
         # The middle of the widest place keeps the name on land. Russia is named in the west of Siberia.
         spot=shapely.maximum_inscribed_circle(shown.simplify(.05),tolerance=.1).coords[0]
         if kind==1 and year>1630:spot=(75,61.5)
-        rows.append([en,de,round(spot[0],2),round(spot[1],2),0 if kind==9 else kind,shade,rings(area,.06,1000,.03)])
+        rows.append([en,de,round(spot[0],2),round(spot[1],2),0 if kind==9 else kind,shade,rings(thinner(area),0,1000,.03)])
     rows.sort(key=lambda r:r[4])
     names=[[en,de,*at(where)] for y,en,de,where in (l.split('|') for l in PROVINCES.splitlines()) if int(y)==year]
     print(year,len(rows),'realms, without a name:',', '.join(sorted(l[0] for l,_ in areas if l[2]==9)),flush=True)
@@ -359,5 +369,5 @@ if __name__=='__main__':
     for row in TOWNS.splitlines():
         rank,en,de,other,anders,where,kind,since=row.split('|')
         towns.append([int(rank),*at(where),en,de,other,anders,kind,*([int(since)] if since else [])])
-    save('map',dict(land=rings(LAND,.04,1000,.006),periods=done,places=towns))
+    save('map',dict(land=rings(LAND,.04,1000,.006),**share(done),places=towns))
     save('detail',dict(land=rings(LAND,.003,10000,.0002)))
