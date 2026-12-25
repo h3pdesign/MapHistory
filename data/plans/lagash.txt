@@ -1,15 +1,22 @@
 # Lagash. scripts/plans.py describes the columns:
 # kind | rank | first year | last year | certainty | English | German | shape
-# No plan is surveyed in OpenStreetMap. Everything is placed by hand after the distances in the reports of the excavators.
-g|9|-3000|-1700|?|-||round:46.4010,31.4030 46.3995,31.4100 46.4020,31.4180 46.4050,31.4260 46.4110,31.4320 46.4190,31.4330 46.4200,31.4270 46.4165,31.4200 46.4150,31.4130 46.4120,31.4050 46.4070,31.3995
-w|0|-2700|-2000|?|City wall|Stadtmauer|line:46.4010,31.4030 46.4070,31.3995 46.4120,31.4050 46.4150,31.4130
-x|2|-2700|-2000|?|Gate with towers|Tor mit Türmen|rect:46.40700,31.39970,20,14,70
-r|1|-2700|-2000|?|Main street|Hauptstraße|line:46.4070,31.3995 46.4050,31.4040 46.4025,31.4085
-t|0|-2900|-1800|?|Ibgal, oval temple of Inanna|Ibgal, ovaler Tempel der Inanna|oval:46.40120,31.40900,130,95,45
-t|2|-2420|-2300|?|Temple built by Enannatum I|Tempel, erbaut von Enannatum I.|rect:46.40150,31.40930,25,24,45
-t|0|-2600|-1800|?|Bagara, temple of Ningirsu|Bagara, Tempel des Ningirsu|rect:46.40680,31.42160,60,45,30
-x|1|-2500|-2300|?|Temple kitchen and brewery|Tempelküche und Brauerei|rect:46.40735,31.42200,30,20,30
-x|1|-2500|-2300|?|Administrative building|Verwaltungsgebäude|rect:46.40950,31.41930,40,30,30
-x|1|-2900|-2600|?|Offices and round wall|Amtsräume und runde Mauer|rect:46.40260,31.41520,45,30,30
-j|1|-2700|-2000|?|Potters’ quarter|Töpferviertel|l:46.40850,31.40150
-j|1|-2700|-2000|?|Densely built northern quarters|Dicht bebaute Nordviertel|l:46.41400,31.42700
+# Site, excavated areas, city wall and Area G after figs. 2, 6 and 7 of McMahon et al., Antiquity 97 (2023), CC BY 4.0, laid on Sentinel-2,
+# good to about 15 m (Area G about 20 m). The walls of Area G are in drawn/lagash.json. The outlines of the temples are simplified after the excavators' texts.
+g|9|-3000|-1700|~|-||poly:46.409248,31.432229 46.411884,31.433155 46.416488,31.433138 46.420432,31.432562 46.421296,31.429938 46.420401,31.426385 46.419513,31.424329 46.419500,31.421709 46.420364,31.419273 46.420571,31.416839 46.419462,31.414222 46.417262,31.412733 46.415936,31.410866 46.415266,31.408435 46.414923,31.405629 46.413050,31.403764 46.410412,31.402464 46.408216,31.401817 46.405368,31.402202 46.402522,31.403242 46.400122,31.405497 46.399261,31.408682 46.400375,31.412234 46.401922,31.414474 46.403031,31.417091 46.404250,31.419707 46.405906,31.421947 46.407455,31.424561 46.408018,31.427554
+x|0|-2500|-2000|~|City wall|Stadtmauer|poly:46.408973,31.404701 46.408669,31.404461 46.408492,31.404228 46.408354,31.403995 46.408285,31.403895 46.408373,31.403845 46.408413,31.403945 46.408511,31.404128 46.408649,31.404311 46.408816,31.404468 46.409022,31.404643+poly:46.408246,31.403787 46.408119,31.403816 46.407826,31.403850 46.407514,31.403910 46.407514,31.403820 46.407826,31.403760 46.408118,31.403726 46.408206,31.403712+poly:46.409120,31.404796 46.409326,31.404945 46.409384,31.404878 46.409188,31.404732|About 10 m thick, with buttresses every 20 m, seen by a magnetic survey. Ur-Nanshe says that he built the wall of Lagash. The rest of its course is not known|Etwa 10 m dick, mit Pfeilern alle 20 m, durch magnetische Messung erkannt. Ur-Nansche schreibt, dass er die Mauer von Lagasch baute. Ihr übriger Verlauf ist nicht bekannt
+x|3|-2500|-2000|~|-||rect:46.408868,31.404457,7,6,55+rect:46.408711,31.404280,7,6,55+rect:46.408554,31.404103,7,6,55+rect:46.408445,31.403891,7,6,55+rect:46.409378,31.404841,7,6,55
+x|1|-2500|-2000|~|City gate|Stadttor|l:46.409100,31.404717|The two towers are likely, not certain|Die beiden Türme sind wahrscheinlich, nicht sicher
+r|1|-2700|-2000|~|Main street|Hauptstraße|line:46.406722,31.405652 46.407210,31.405508 46.407795,31.405381 46.408263,31.405246 46.408497,31.405161 46.408770,31.405040 46.408964,31.404885 46.409139,31.404701 46.409314,31.404542
+q|3|-2500|-2000|?|Ditch|Graben|line:46.408913,31.404360 46.408765,31.404177 46.408667,31.403994 46.408597,31.403761
+t|0|-2900|-1800|~|Ibgal, oval temple of Inanna|Ibgal, ovaler Tempel der Inanna|oval:46.401549,31.405941,130,95,45|Its place is that of the excavated area. The oval is simplified|Die Lage ist die der Grabungsfläche. Das Oval ist vereinfacht
+t|2|-2420|-2300|~|Temple built by Enannatum I|Tempel, erbaut von Enannatum I.|rect:46.401660,31.406090,25,24,45
+t|0|-2600|-1800|~|Bagara, temple of Ningirsu|Bagara, Tempel des Ningirsu|rect:46.407915,31.420255,36,30,30
+x|1|-2500|-2300|~|Temple kitchen and brewery|Tempelküche und Brauerei|rect:46.408311,31.420440,28,20,30
+x|1|-2500|-2300|~|Administrative building|Verwaltungsgebäude|poly:46.410919,31.415920 46.411161,31.415994 46.411249,31.416106 46.411402,31.416105 46.411400,31.415637 46.411488,31.415637 46.411486,31.415412 46.410916,31.415414 46.410918,31.415639 46.411027,31.415695 46.410918,31.415733|The outline is that of the excavation in Area C|Der Umriss ist der der Grabungsfläche C
+x|3|-2600|-2300|~|Excavated houses|Ausgegrabene Häuser|poly:46.406942,31.418686 46.407973,31.418682 46.408323,31.418587 46.408388,31.418400 46.407686,31.418402 46.406941,31.418424
+a|4|-2900|-2600|~|-||poly:46.405057,31.413408 46.405112,31.413414 46.405109,31.413311 46.405041,31.413203 46.404991,31.413183 46.404991,31.413148 46.405018,31.413148 46.404945,31.413063 46.404877,31.413059 46.404891,31.413199 46.404991,31.413315
+x|1|-2900|-2600|~|Offices of Area G|Amtsräume im Areal G|drawn:offices,46.4075,31.413,0+l:46.404995,31.413265|A complex of rooms for administration, perhaps of a temple, from the beginning of the Early Dynastic period|Ein Komplex von Verwaltungsräumen, vielleicht eines Tempels, vom Beginn der frühdynastischen Zeit
+x|2|-2900|-2600|~|Curved enclosure wall|Gebogene Umfassungsmauer|poly:46.405341,31.413257 46.405371,31.413234 46.405394,31.413183 46.405410,31.413140 46.405410,31.413090 46.405371,31.413039 46.405351,31.412997 46.405328,31.412950 46.405344,31.412935 46.405366,31.412973 46.405394,31.413020 46.405423,31.413059 46.405432,31.413102 46.405428,31.413137 46.405412,31.413183 46.405392,31.413226 46.405357,31.413261
+j|1|-2700|-2000|~|Potters’ quarter|Töpferviertel|l:46.407957,31.406890|Kilns, ash and slag of a pottery workshop (Area H)|Öfen, Asche und Schlacke einer Töpferei (Areal H)
+j|1|-2700|-2000|~|Regular, densely built northern quarters|Regelmäßige, dicht bebaute Nordviertel|l:46.414491,31.428466
+j|2|-2700|-2000|~|Walled southern quarters|Ummauerte Südviertel|l:46.405185,31.409409

@@ -1,6 +1,8 @@
 # Nineveh. scripts/plans.py describes the columns:
 # kind | rank | first year | last year | certainty | English | German | shape
-# City wall, citadel and gates from Pleiades. The palaces have the sizes given by the excavators.
+# City wall, citadel and gates from Pleiades. The two palaces room by room after A. H. Layard (1853) and H. Rassam, and the temple of Nabu, from plans 2, 3 and 5 in
+# R. C. Thompson and R. W. Hutchinson, A Century of Exploration at Nineveh (1929, archive.org centuryofexplora0000unse), in drawn/nineveh.json. They are laid on the mound
+# by its shape in the relief, good to about 40 m.
 g|9|-6000|-700|~|-||poly:43.153623,36.357479 43.152673,36.356671 43.151015,36.355967 43.148880,36.358386 43.149835,36.360858 43.151091,36.361704 43.152587,36.362499 43.154127,36.363052 43.154400,36.362741 43.154599,36.362335 43.154588,36.360477 43.154846,36.359112
 g|9|-700|-612||-||poly:43.167325,36.339251 43.167873,36.338386 43.168495,36.337090 43.168827,36.336839 43.178033,36.336278 43.178269,36.336528 43.176155,36.347063 43.174052,36.357311 43.173355,36.360499 43.172057,36.363938 43.171252,36.365493 43.170115,36.367722 43.168924,36.369536 43.166904,36.372002 43.160566,36.377863 43.160137,36.377898 43.155105,36.375246 43.151178,36.373130 43.148142,36.371583 43.141415,36.367523 43.141334,36.366751 43.142445,36.365484 43.147831,36.359013 43.148904,36.357812 43.150857,36.355557 43.152391,36.354045 43.157541,36.349094 43.158292,36.348203 43.159633,36.346397 43.161092,36.345723 43.163160,36.344001
 g|9|-612|640|~|-||poly:43.153623,36.357479 43.152673,36.356671 43.151015,36.355967 43.148880,36.358386 43.149835,36.360858 43.151091,36.361704 43.152587,36.362499 43.154127,36.363052 43.154400,36.362741 43.154599,36.362335 43.154588,36.360477 43.154846,36.359112
@@ -10,10 +12,19 @@ w|0|-700|-612||City wall of Sennacherib|Stadtmauer Sanheribs|line:43.167325,36.3
 w|1|-700|-612||Wall of the citadel|Mauer der Zitadelle|line:43.153623,36.357479 43.152673,36.356671 43.151015,36.355967 43.148880,36.358386 43.149835,36.360858 43.151091,36.361704 43.152587,36.362499 43.154127,36.363052 43.154400,36.362741 43.154599,36.362335 43.154588,36.360477 43.154846,36.359112 43.153623,36.357479
 j|0|-6000|640||Kuyunjik, the citadel|Kujundschik, die Zitadelle|l:43.15300,36.36220
 j|1|-700|-612||Lower town|Unterstadt|l:43.16500,36.35800
-b|0|-700|-612|~|Palace without Rival, of Sennacherib|Palast ohnegleichen, Palast Sanheribs|rect:43.15150,36.35760,400,190,50
-b|0|-645|-612|~|North Palace, of Ashurbanipal|Nordpalast, Palast Assurbanipals|rect:43.15251,36.36130,200,120,50
+a|4|-700|-612|~|-||floor:southwest,43.152,36.3595,0
+b|0|-700|-612|~|Palace without Rival, of Sennacherib|Palast ohnegleichen, Palast Sanheribs|drawn:southwest,43.152,36.3595,0+l:43.151712,36.357072|About 70 rooms and halls, lined with some three kilometres of carved slabs. Drawn as far as it was dug out in 1847 to 1905|Rund 70 Räume und Höfe, mit etwa drei Kilometern Reliefplatten verkleidet. Gezeichnet, soweit bis 1905 ausgegraben
+a|3|-700|-612||Throne room|Thronsaal|l:43.152035,36.357652
+a|3|-700|-612||Court VI|Hof VI|l:43.151494,36.357641
+a|3|-700|-612||Hall with the siege of Lachish (XXXVI)|Saal mit der Belagerung von Lachisch (XXXVI)|l:43.151192,36.356802
+a|3|-700|-612||Library rooms (XL and XLI)|Bibliothek (XL und XLI)|l:43.151162,36.357163
+a|2|-645|-612|~|Terrace of the North Palace|Terrasse des Nordpalasts|poly:43.152924,36.361903 43.152019,36.361386 43.152099,36.361295 43.151338,36.360867 43.151968,36.360153 43.152031,36.360189 43.152087,36.360126 43.152887,36.360566 43.153237,36.360767 43.152841,36.361215 43.153299,36.361478
+b|0|-645|-612|~|North Palace, of Ashurbanipal|Nordpalast, Palast Assurbanipals|drawn:north,43.152,36.3595,0+l:43.152268,36.360712|Only its middle and its edge were dug out, in 1853 and 1854|Nur die Mitte und der Rand wurden ausgegraben, 1853 und 1854
+a|3|-645|-612||Room of the lion hunt|Raum der Löwenjagd|l:43.152397,36.360947
+a|3|-645|-612||Babylonian room|Babylonischer Raum|l:43.152676,36.360799
+a|4|-780|-612|~|-||floor:nabu,43.152,36.3595,0
+t|1|-780|-612|~|Ezida, temple of Nabu|Ezida, Tempel des Nabu|drawn:nabu,43.152,36.3595,0
 t|1|-1800|-612|~|Emashmash, temple of Ishtar|Emaschmasch, Tempel der Ischtar|rect:43.15273,36.35942,100,45,50
-t|1|-780|-612|~|Ezida, temple of Nabu|Ezida, Tempel des Nabu|rect:43.15193,36.36022,65,65,50
 t|2|-880|-612|?|Kidmuri temple|Kidmuri-Tempel|rect:43.15370,36.35950,40,30,50
 f|0|-700|-612||Review palace and arsenal, Nebi Yunus|Heerespalast und Zeughaus, Nebi Yunus|poly:43.163232,36.348557 43.163340,36.348812 43.163227,36.349110 43.163297,36.349158 43.163066,36.349654 43.161387,36.349650 43.160126,36.349374 43.159654,36.349184 43.158308,36.348764 43.158190,36.348618 43.158764,36.347524 43.159113,36.347231 43.159332,36.347084 43.159397,36.346911 43.160244,36.346064 43.160883,36.345813 43.162004,36.346535 43.162465,36.346794 43.163077,36.347634 43.163294,36.348097
 x|1|-700|-612|~|Adad Gate|Adad-Tor|rect:43.15439,36.37451,60,35,155

@@ -2,6 +2,7 @@
 # kind | rank | first year | last year | certainty | English | German | shape
 # Measured on plans K and F and the map on page 226 of Cros, Nouvelles fouilles de Tello (1910), and fitted at the mounds and pits in the
 # Copernicus elevation model. The scale bar of plan K is wrong; the distances in the text and two buildings of known size give the scale.
+# The palace (drawn/girsu.json) is plate II of Heuzey, Un palais chaldéen (1888), after de Sarzec, archive.org bnf-bpt6k65727204.
 # Edge of the site from Pleiades, bridge from OpenStreetMap.
 g|9|-4500|-1700|~|-||poly:46.175712,31.576909 46.168395,31.575246 46.168502,31.571205 46.168137,31.566397 46.167859,31.565282 46.168009,31.561845 46.168352,31.560492 46.167558,31.558389 46.168116,31.556798 46.170240,31.553982 46.172429,31.551258 46.172601,31.550362 46.175218,31.549338 46.178201,31.547930 46.179510,31.547802 46.180497,31.549319 46.183716,31.551496 46.185668,31.551843 46.189531,31.551240 46.190239,31.557237 46.188587,31.560949 46.181956,31.568518 46.180669,31.572156
 g|9|-350|-120|?|-||oval:46.175000,31.563750,300,220,140
@@ -32,4 +33,8 @@ t|1|-2130|-2000|?|Temple of Ningishzida|Tempel des Ningischzida|rect:46.179702,3
 x|0|-2110|-1750||Bridge, the oldest known|Brücke, die älteste bekannte|at:46.18127362,31.56210265+at:46.18131435,31.56197600+at:46.18141170,31.56220425
 q|1|-2500|-1750|?|Canal towards Lagash|Kanal nach Lagasch|line:46.17730,31.56720 46.17960,31.56440 46.18137,31.56208 46.18450,31.55800 46.18900,31.55300
 w|2|-350|-120|?|Walls seen in the colour of the ground|Mauern nach der Färbung des Bodens|line:46.173666,31.563919 46.174084,31.564394 46.174502,31.564617 46.175094,31.564780 46.175477,31.564973 46.176034,31.565106 46.176836,31.565151 46.176836,31.564557 46.177915,31.562688+line:46.172952,31.562851 46.173248,31.562020 46.173631,31.561797 46.174345,31.562346 46.175651,31.561842
-b|0|-320|-150||Palace of Adad-nadin-ahhe|Palast des Adad-nadin-ahhe|poly:46.174721,31.563851 46.174955,31.564008 46.175275,31.563649 46.175087,31.563498
+a|4|-320|-150|~|-||poly:46.174721,31.563851 46.174955,31.564008 46.175275,31.563649 46.175087,31.563498
+b|0|-320|-150||Palace of Adad-nadin-ahhe|Palast des Adad-nadin-ahhe|drawn:palace,46.175,31.56375,0|Built on the ruins of Eninnu, with bricks of Gudea used again. De Sarzec, its excavator, took it for a palace of Gudea|Auf den Ruinen des Eninnu errichtet, mit wiederverwendeten Ziegeln Gudeas. Der Ausgräber de Sarzec hielt es für einen Palast Gudeas
+a|3|-320|-150||Great court|Großer Hof|l:46.175041,31.563747
+a|3|-320|-150||Middle court|Mittlerer Hof|l:46.174910,31.563825
+a|3|-320|-150||Small court|Kleiner Hof|l:46.174962,31.563908

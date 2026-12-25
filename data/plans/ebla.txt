@@ -1,0 +1,18 @@
+# Ebla (Tell Mardikh). scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# Ramparts, gates and acropolis are read off in the Copernicus elevation model and Sentinel-2 (about 20 m). The two temples (drawn/ebla.json)
+# follow the measurements of M. Sala, Database of Religious History, CC BY 4.0, zenodo.org/records/12575097 and 13750774; doors and columns are estimated.
+# Everything else that was dug has no freely licensed plan and is named without an outline.
+g|9|-2700|-1600|~|-||poly:36.7960,35.8040 36.7949,35.8015 36.7942,35.8000 36.7943,35.7982 36.7949,35.7964 36.7958,35.7955 36.7972,35.7951 36.7985,35.7945 36.7999,35.7943 36.8012,35.7947 36.8021,35.7958 36.8024,35.7995 36.8019,35.8015 36.8010,35.8027 36.7990,35.8031 36.7976,35.8035
+j|0|-2700|-1600||Acropolis|Akropolis|circle:36.7987,35.7983,170
+x|0|-2000|-1600|~|Ramparts|Wälle|way:36.7961,35.8034 36.7958,35.8030 36.7954,35.8014 36.7948,35.7999 36.7949,35.7983 36.7954,35.7968 36.7957,35.79645,42+way:36.79625,35.7960 36.7973,35.7957 36.7986,35.7951 36.7998,35.7949 36.8007,35.79505 36.8011,35.7954,42+way:36.8015,35.7962 36.8017,35.7971 36.8018,35.7995 36.8014,35.8012,42+way:36.8009,35.8019 36.8002,35.8023 36.7988,35.8025 36.7978,35.8027 36.7974,35.8029,42+way:36.7968,35.8033 36.7961,35.8034,42+l:36.7950,35.7990|Earth ramparts of the Middle Bronze Age, still up to about 20 m high. The course of the older city wall is not known|Erdwälle der Mittelbronzezeit, noch bis etwa 20 m hoch. Der Verlauf der älteren Stadtmauer ist nicht bekannt
+x|1|-1950|-1600|~|Damascus Gate|Damaskustor|l:36.79600,35.79622
+x|1|-1950|-1600|~|Steppe Gate|Steppentor|l:36.80130,35.79580
+x|1|-1950|-1600|~|Euphrates Gate|Euphrattor|l:36.80115,35.80155
+x|1|-1950|-1600|~|Aleppo Gate|Aleppotor|l:36.79710,35.80310
+a|4|-2400|-2300|~|-||rect:36.79800,35.79862,17,24.2,90
+t|0|-2400|-2300|~|Red Temple|Roter Tempel|drawn:red,36.7985,35.7985,0|Temple of Kura, god of the city, beside the royal palace, 24.2 by 17 m, named after its red bricks. Its place is accurate to about 30 m|Tempel des Stadtgottes Kura neben dem Königspalast, 24,2 mal 17 m, nach seinen roten Ziegeln benannt. Die Lage ist auf etwa 30 m genau
+a|4|-2400|-2300|~|-||rect:36.80085,35.79608,21.5,28,0
+t|0|-2400|-2300|~|Temple of the Rock|Tempel des Felsens|drawn:rock,36.7985,35.7985,0|28 by 21.5 m, with walls about 6 m thick, over a hollow in the rock with three wells. Its place is accurate to about 50 m|28 mal 21,5 m mit etwa 6 m dicken Mauern, über einer Felsmulde mit drei Brunnen. Die Lage ist auf etwa 50 m genau
+b|0|-2400|-2300|?|Royal Palace with the archives|Königspalast mit den Archiven|l:36.79800,35.79800|Palace G, on the western slope of the acropolis. About 17,000 tablets and pieces of tablets were found there in 1974 to 1976. Its outline is not drawn, because no free plan was found|Palast G am Westhang der Akropolis. Dort kamen 1974 bis 1976 etwa 17.000 Tafeln und Bruchstücke zutage. Der Umriss fehlt, weil kein freier Plan gefunden wurde
+t|1|-2000|-1600|?|Temple of Ishtar|Tempel der Ischtar|l:36.79800,35.79862|Built over the Red Temple. Its outline is not drawn|Über dem Roten Tempel errichtet. Der Umriss ist nicht gezeichnet

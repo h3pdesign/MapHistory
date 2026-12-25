@@ -1,6 +1,9 @@
 # Uruk. scripts/plans.py describes the columns:
 # kind | rank | first year | last year | certainty | English | German | shape
-# City wall and ziggurat from OpenStreetMap. The other buildings are placed by hand after the reports of the German Archaeological Institute.
+# City wall and ziggurat from OpenStreetMap. Eanna in the time of Uruk VI to IV after S. Hageneuer, The visualisation of Uruk (CHNT 18, CC BY 4.0,
+# zenodo.org/records/7130169, plans of the German Archaeological Institute), figures 2 and 3, and S. Bator, M. van Ess and S. Hageneuer, Visualisierung der
+# Architektur von Uruk (CC BY 4.0, zenodo.org/records/7104940), figure 64.5; laid on the ziggurat, good to about 5 m. The Anu ziggurat and the White Temple after
+# figure 14 of SAOC 25 (Chicago), placed by the grid of the excavation, good to about 20 m. All in drawn/uruk.json. The other buildings are placed by hand.
 g|9|-4000|-2900|?|-||oval:45.6385,31.3235,2100,1700,20
 g|9|-2900|300||-||poly:45.62474,31.32135 45.62325,31.32402 45.62799,31.33113 45.63691,31.33784 45.63645,31.33993 45.63735,31.34038 45.63937,31.33802 45.64247,31.33789 45.65124,31.33248 45.65397,31.33396 45.65591,31.33193 45.65163,31.32960 45.65350,31.32378 45.65606,31.32005 45.65580,31.31726 45.64624,31.31120 45.64335,31.30865 45.62920,31.31122 45.62711,31.31146 45.62687,31.31281 45.62790,31.31384 45.62528,31.32011
 g|9|300|630|?|-||oval:45.6400,31.3215,1300,900,60
@@ -9,14 +12,44 @@ j|0|-3800|630||Eanna, precinct of Inanna|Eanna, Bezirk der Inanna|l:45.63950,31.
 j|0|-4000|630||Kullaba, precinct of Anu|Kullaba, Bezirk des Anu|l:45.63480,31.32440
 t|0|-2100|250||Ziggurat of Eanna|Zikkurat von Eanna|at:45.64021,31.32449
 a|2|-2100|250|~|Court of the ziggurat|Hof der Zikkurat|court:45.64021,31.32449,150,130,45,10
-t|1|-3400|-3100|?|Limestone Temple|Kalksteintempel|rect:45.63850,31.32420,76,30,125
-t|2|-3300|-3000|?|Temple C|Tempel C|rect:45.63900,31.32530,54,22,35
-t|2|-3300|-3000|?|Temple D|Tempel D|rect:45.63950,31.32490,80,50,35
-a|2|-3300|-3000|?|Great Court|Großer Hof|rect:45.63870,31.32345,50,50,45
-t|1|-4000|-2900|~|Terrace of Anu|Terrasse des Anu|rect:45.63510,31.32330,70,66,150
-t|0|-3450|-3000|~|White Temple|Weißer Tempel|rect:45.63510,31.32330,22,17.5,60
+a|4|-3600|-3450|~|-||floor:stonecone,45.6395,31.324,0
+t|1|-3600|-3450|~|Stone Cone Building|Steinstiftgebäude|drawn:stonecone,45.6395,31.324,0+l:45.637825,31.324466|Its walls were decorated with coloured stone cones. An outer wall with niches surrounded it|Seine Wände waren mit farbigen Steinstiften verziert. Eine Mauer mit Nischen umgab es
+a|4|-3600|-3450|~|-||floor:limestone,45.6395,31.324,0
+t|1|-3600|-3450|~|Limestone Building|Kalksteingebäude|drawn:limestone,45.6395,31.324,0+l:45.640659,31.324012|About 76 by 30 m, on footings of limestone|Etwa 76 mal 30 m, auf Fundamenten aus Kalkstein
+a|4|-3450|-3350|~|-||floor:e,45.6395,31.324,0
+x|1|-3450|-3350|~|Building E|Gebäude E|drawn:e,45.6395,31.324,0+l:45.639066,31.323587|Four alike wings with pillared halls around a square court. What a later wall covers in the plan is completed after the opposite wing|Vier gleiche Flügel mit Pfeilerhallen um einen quadratischen Hof. Was auf dem Plan eine spätere Mauer verdeckt, ist nach dem Flügel gegenüber ergänzt
+a|4|-3450|-3350|~|-||floor:f,45.6395,31.324,0
+t|2|-3450|-3350|~|Building F|Gebäude F|drawn:f,45.6395,31.324,0
+a|4|-3450|-3350|~|-||floor:h,45.6395,31.324,0
+t|2|-3450|-3350|~|Buildings G and H|Gebäude G und H|drawn:h,45.6395,31.324,0+l:45.639119,31.324726
+a|4|-3450|-3350|~|-||floor:j,45.6395,31.324,0
+t|2|-3450|-3350|~|Building J|Gebäude J|drawn:j,45.6395,31.324,0
+x|4|-3450|-3300|~|Terrace walls|Terrassenmauern|drawn:terrace,45.6395,31.324,0
+a|4|-3400|-3200|~|-||floor:a,45.6395,31.324,0
+t|1|-3400|-3200|~|Building A|Gebäude A|drawn:a,45.6395,31.324,0
+a|4|-3400|-3300|~|-||floor:b,45.6395,31.324,0
+t|2|-3400|-3300|~|Building B|Gebäude B|drawn:b,45.6395,31.324,0
+x|3|-3400|-3300|~|Building K and court wall|Gebäude K und Hofmauer|drawn:k,45.6395,31.324,0+l:45.639146,31.323865
+a|4|-3400|-3200|~|-||floor:c,45.6395,31.324,0
+t|1|-3400|-3200|~|Building C|Gebäude C|drawn:c,45.6395,31.324,0+l:45.639385,31.324114|About 54 by 23 m, with a hall 36 m long. Room by room after the plan of the excavation|Etwa 54 mal 23 m, mit einem 36 m langen Saal. Raum für Raum nach dem Plan der Ausgrabung
+a|4|-3350|-3200|~|-||floor:d,45.6395,31.324,0
+t|1|-3350|-3200|~|Building D|Gebäude D|drawn:d,45.6395,31.324,0|About 80 by 55 m, the largest building of its time in Eanna. Its northern part is lost|Etwa 80 mal 55 m, der größte Bau seiner Zeit in Eanna. Ein Teil ist verloren
+a|4|-3350|-3200|~|-||floor:hall,45.6395,31.324,0
+x|1|-3350|-3200|~|Hall with pillars (Hallenbau)|Hallenbau|drawn:hall,45.6395,31.324,0+l:45.638934,31.324477
+a|4|-3300|-3200|~|-||floor:bath,45.6395,31.324,0
+m|3|-3300|-3200|~|Bath|Bad|drawn:bath,45.6395,31.324,0
+a|4|-3350|-3200|~|-||floor:pillar,45.6395,31.324,0
+x|1|-3350|-3200|~|Pillar Hall|Pfeilerhalle|drawn:pillar,45.6395,31.324,0+l:45.638947,31.324228|Pillars and front were covered with mosaics of clay cones|Pfeiler und Front waren mit Mosaiken aus Tonstiften bedeckt
+a|4|-3350|-3200|~|-||floor:m,45.6395,31.324,0
+x|2|-3350|-3200|~|Buildings L and M, baths|Gebäude L und M, Bäder|drawn:m,45.6395,31.324,0+l:45.638575,31.324239
+a|4|-3350|-3200|~|-||floor:great,45.6395,31.324,0
+a|1|-3350|-3200|~|Great Court|Großer Hof|drawn:great,45.6395,31.324,0+l:45.638350,31.324001
+a|4|-3350|-3200|~|-||floor:red,45.6395,31.324,0
+t|2|-3350|-3200|~|Red Temple|Roter Tempel|drawn:red,45.6395,31.324,0
+a|1|-4000|-2900|~|Terrace of the Anu ziggurat|Terrasse der Anu-Zikkurat|poly:45.635249,31.323590 45.635219,31.323513 45.635153,31.323413 45.635067,31.323296 45.635133,31.323261 45.635026,31.323114 45.635417,31.322910 45.635456,31.322922 45.635560,31.322949 45.635733,31.323093 45.635810,31.323131 45.635787,31.323164 45.635712,31.323196 45.635599,31.323235 45.635671,31.323362 45.635706,31.323362 45.635667,31.323391 45.635601,31.323431 45.635581,31.323470 45.635479,31.323509 45.635456,31.323537 45.635335,31.323559+l:45.635486,31.322995|About 13 m high, with sloping sides and stairs on the north-east. Raised many times; the last form is drawn|Etwa 13 m hoch, mit schrägen Seiten und Treppen im Nordosten. Oft erhöht, gezeichnet ist die letzte Form
+a|4|-3450|-3000|~|-||floor:white,45.6395,31.324,0
+t|0|-3450|-3000|~|White Temple|Weißer Tempel|drawn:white,45.6395,31.324,0|17.5 by 22.3 m, whitewashed, with a table for offerings in its hall|17,5 mal 22,3 m, weiß getüncht, mit einem Opfertisch in der Halle
 x|2|-3500|-3000|?|Stone Building|Steingebäude|rect:45.63430,31.32355,32,27,60
-t|2|-3500|-3100|?|Stone Cone Temple|Steinstifttempel|rect:45.63775,31.32520,28,20,45
 b|1|-1860|-1740|?|Palace of King Sinkashid|Palast des Königs Sinkaschid|rect:45.62850,31.32520,140,110,45
 t|0|-244|250|?|Bit Resh, temple of Anu|Bit Resch, Tempel des Anu|rect:45.63680,31.32390,213,167,45
 t|1|-200|100|?|Irigal, temple of Ishtar and Nanaya|Irigal, Tempel der Ischtar und Nanaja|rect:45.63720,31.32060,205,198,45
