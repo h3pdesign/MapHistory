@@ -161,6 +161,8 @@ CHARTS = {
                        note='South Atlantic, off Uruguay', names=[(250, 90, 'Uruguay'), (95, 185, 'Montevideo'), (330, 245, 'Punta del Este'), (110, 330, 'Río de la Plata'), (760, 330, 'South Atlantic')]),
     'midway': dict(metres=420, height=1060, west=-180.95, north=31.95, degree=(95800, 111200), outline=True, miles=50, title=['MIDWAY', '4 to 7 June 1942'], at=(180, 700), rose=(160, 890), wind=135,
                    note='Pacific Ocean, north of Midway', names=[(800, 960, 'Midway'), (520, 760, 'Pacific Ocean')]),
+    'leyte': dict(metres=1010, height=1290, west=118.7, north=20.05, degree=(107730, 111200), outline=True, miles=100, title=['LEYTE GULF', '24 and 25 October 1944'], at=(1010, 420), rose=(1090, 590), wind=60,
+                  note='Philippines', names=[(265, 350, 'Luzon'), (672, 880, 'Samar'), (655, 992, 'Leyte'), (240, 780, 'Mindoro'), (740, 1215, 'Mindanao'), (375, 772, 'Sibuyan Sea'), (930, 960, 'Philippine Sea'), (78, 640, 'South China Sea'), (260, 1190, 'Sulu Sea'), (440, 165, 'Cape Engaño')]),
 }
 K, SEA, INK = 3, (226, 226, 211), (62, 56, 46)
 FONT = '/usr/share/fonts/truetype/liberation/LiberationSerif-%s.ttf'

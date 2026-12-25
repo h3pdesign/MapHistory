@@ -11,7 +11,7 @@ import {geoNaturalEarth1,geoNaturalEarth1Raw,geoProjection,geoOrthographic,geoPa
 import {courseSections,pieces,voyageTrack,expeditionLeader} from './voyage.js'
 import {music,onMusic,setMusic,setScene} from './music.js'
 import {musicButton} from './musicSwitch.js'
-import {createElement,Maximize,Minimize,PanelBottomClose,PanelBottomOpen,Play,Pause,Music,LocateFixed,Anchor,Sailboat,Footprints,Plane,Globe,Map as MapIcon,X,Scan,Minus,Plus,RotateCcw,ArrowLeft,ArrowRight,ChevronUp,Layers,ChevronLeft,ChevronRight,Download} from 'lucide'
+import {createElement,Maximize,Minimize,PanelBottomClose,PanelBottomOpen,Play,Pause,Music,LocateFixed,Anchor,Sailboat,Bike,Car,Footprints,Plane,Globe,Map as MapIcon,X,Scan,Minus,Plus,RotateCcw,ArrowLeft,ArrowRight,ChevronUp,Layers,ChevronLeft,ChevronRight,Download} from 'lucide'
 import {download} from './export.js'
 import {createSurface} from './atlasSurface.js'
 import {islands} from './islands.js'
@@ -33,6 +33,8 @@ import {begin,centreFor,course,graticule,pointAt,screenPoint,slim,tappable,uprig
 import {turningPicture} from './turning.js'
 import {trackpad} from './trackpad.js'
 import {tone,onTone,tonePicker} from './battles/tones.js'
+import {onShipSize,shipSize,sizeSlider,stopSize} from './shipSize.js'
+import {SHIP,drawShip,keel,moorings,shipPicture,vesselFor,vesselName} from './ships.js'
 import './atlas.css'
 import {app,macApp} from './app.js'
 import {withPro} from './pro.js'
@@ -47,9 +49,9 @@ const journeys={
   leben:['Lebensstationen','1768–1794','#536375',11,50,9]
 }
 const cook={
-  endeavour:{dash:[],symbol:'M0 -6L6 0L0 6L-6 0Z',ships:'HMS Endeavour'},
-  resolution:{dash:[],symbol:'M5 0A5 5 0 1 1-5 0A5 5 0 1 1 5 0',ships:'Resolution & Adventure'},
-  discovery:{dash:[],symbol:'M0 -6L6 5H-6Z',ships:'Resolution & Discovery'}
+  endeavour:{ships:'HMS Endeavour'},
+  resolution:{ships:'Resolution & Adventure'},
+  discovery:{ships:'Resolution & Discovery'}
 }
 // Scanned sheets. Regional ones list west, south, east and north in degrees. The drawn maps come from src/maps.
 const commons='https://commons.wikimedia.org/wiki/File:'
@@ -68,8 +70,6 @@ for(const map of maps)charts[map.id]={...map,vector:true}
 // Everything of the visible years together, for regions without a map of their own.
 const period='period'
 charts[period]={vector:true,label:['All maps of the visible years','Alle Karten der sichtbaren Jahre'],author:'MapHistory',credit:'MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/event-database.md#event-database-and-maps',load:()=>import('./periodMap.js').then(m=>m.periodMap)}
-const landMarker=new Path2D('M-5 -5H5V5H-5Z')
-const markers=Object.fromEntries(Object.entries(cook).map(([id,v])=>[id,new Path2D(v.symbol)]))
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v))
 function formatDate(date){
   if(!/^\d{4}(-\d{2}){0,2}$/.test(date))return dates(date)
@@ -341,6 +341,12 @@ export function createAtlas(){
   const tripIce=iceSwitch(()=>draw())
   tripIce.label.className='iceSwitch'
   el.querySelector('.voyageActions').after(tripIce.label,tripIce.key)
+  tripIce.label.before(sizeSlider())
+  el.querySelector('.tripList').prepend(sizeSlider())
+  onShipSize(()=>{
+    if(tour&&vessel)dress()
+    draw()
+  })
   let frosted
   function followIce(){
     if(frosted===lines)return
@@ -729,6 +735,32 @@ export function createAtlas(){
         if(count<30&&parts.some(seen)&&writeAlong(ctx,view,taken,trail(parts,place,globe,size),aboutJourney(f.properties.journey_id),{colour:'#fffdf3',halo:'#122e36e6'}))count++
       }
     }
+    // The ship of each journey on its route, where it covers no stop and no other ship. It keeps its place while it can.
+    function fleet(ctx,taken){
+      const {place,size}=begin(ctx,view),wide=(lines.length>12?34:w<600?42:52)*shipSize(scale),tall=wide*SHIP[1]/SHIP[0],drawn=[]
+      const spot=([lon,lat])=>{const [x,y,front]=screenPoint([lon,lat],view);return front>0&&[x,y]}
+      for(const f of lines){
+        const id=f.properties.journey_id
+        if(!berths.has(f.geometry)){
+          const own=stops.filter(s=>s.properties.journey_id===id),row=comparison?.rows.find(r=>r.id===id)
+          berths.set(f.geometry,{all:moorings(f.geometry,own.map(point),id,row?.year??1770),last:null})
+        }
+        const berth=berths.get(f.geometry)
+        for(const m of berth.last?[berth.last,...berth.all]:berth.all){
+          const at=spot(m.at)
+          if(!at)continue
+          const [x,y]=at,[,v]=keel(m.name),box=[x-wide*.47,y-tall*v,x+wide*.47,y+tall*(1-v)]
+          const hit=o=>box[0]<o[2]&&box[2]>o[0]&&box[1]<o[3]&&box[3]>o[1]
+          if(box[0]<4||box[1]<4||box[2]>w-4||box[3]>h-24||drawn.some(hit)||taken.some(hit))continue
+          const ahead=spot(m.next)
+          drawShip(ctx,m.name,x,y,wide,!!ahead&&ahead[0]<x,dpr)
+          drawn.push(box)
+          berth.last=m
+          break
+        }
+      }
+      return drawn
+    }
     if(historical){
       hits=[]
       if(comparison&&!view.noRoutes)for(const f of lines){
@@ -756,7 +788,7 @@ export function createAtlas(){
       slow=performance.now()-spent>4
       if(afar&&slow&&!view.moving)turner.prepare(view,dpr,shows,free,parts)
       chronicle.aboutTown()
-      if(comparison&&!view.noRoutes)named(boxes)
+      if(comparison&&!view.noRoutes){boxes.push(...fleet(ctx,boxes));named(boxes)}
       return
     }
     frost.places(ctx,{...view,alpha:1})
@@ -769,8 +801,10 @@ export function createAtlas(){
       route(tour.sample.trail,color(active),3)
       const location=tour.sample.location
       const [x,y]=projection(location)
+      if(vessel&&fit()*1.2>pin.firstChild.width/(devicePixelRatio||1))dress()
       pin.hidden=(globe&&geoDistance(location,[lon,lat])>Math.PI/2)||x<0||x>w||y<0||y>h
-      pin.style.transform='translate('+(x-18)+'px,'+(y-18)+'px)'
+      pin.style.transform='translate('+(x-spotOf[0])+'px,'+(y-spotOf[1])+'px)'
+      heading(x,y)
     }else for(const f of lines){
       tappable(view,aboutJourney(f.properties.journey_id),{lines:pieces(f.geometry)})
       route(f.geometry,color(f),comparison?1.85:2.2)
@@ -785,23 +819,25 @@ export function createAtlas(){
       hits.push({x,y,f})
     }
     hits.sort((a,b)=>Number(b.f===active)-Number(a.f===active))
-    const landIds=new Set(lines.filter(f=>f.geometry.modes?.some(m=>m.mode==='land'||m.mode==='polar')).map(f=>f.properties.journey_id))
+    // Stops are small beads in the colour of their journey, so that the ships stand out. A stop ahead is hollow, the
+    // open one has a ring.
+    const few=comparison&&!tour&&zoom<2
     for(const {x,y,f} of [...hits].reverse()){
-      const marker=landIds.has(f.properties.journey_id)?landMarker:markers[f.properties.journey_id]||markers.resolution
-      const size=f===active?1.45:comparison&&!tour&&zoom<2?.55:.9
-      ctx.save()
-      ctx.translate(x,y);ctx.scale(size,size)
-      ctx.fillStyle=tour&&f.properties.sequence>active.properties.sequence?'#38515a':color(f);ctx.fill(marker)
-      ctx.lineWidth=1.6;ctx.strokeStyle='white';ctx.stroke(marker)
-      ctx.restore()
+      const now=f===active,ahead=tour&&f.properties.sequence>active.properties.sequence,r=(few?2:now?4.2:3.4)*stopSize(scale)
+      const bead=(r,ink)=>{ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=ink;ctx.fill()}
+      if(now){bead(r+5,'#122e36b3');bead(r+4,'#fffdf4');bead(r+2.2,color(f));bead(r+.4,'#fffdf4')}
+      else {bead(r+(few?1.4:2.4),'#122e3699');bead(r+(few?.9:1.6),'#fffdf4')}
+      bead(r-(now?1.2:0),color(f))
+      if(ahead)bead(r-1.6,'#fffdf4')
     }
+    const moored=tour?[]:fleet(ctx,hits.map(({x,y})=>[x-4,y-4,x+4,y+4]))
     // Reserve room for controls and fit each label around earlier place names.
-    const boxes=[[w-66,h-180,w,h],[0,h-31,w,h]]
+    const boxes=[[w-66,h-180,w,h],[0,h-31,w,h],...moored]
     boxes.push([0,0,83,98])
     if(!tour)boxes.push([w-340,0,w,100])
     else if(!pin.hidden){
       const [x,y]=projection(tour.sample.location)
-      boxes.push([x-18,y-18,x+18,y+18])
+      boxes.push([x-spotOf[0],y-spotOf[1],x+spotOf[0],y+8])
     }
     const labelled=new Set()
     for(const {x,y,f} of hits){
@@ -900,7 +936,7 @@ export function createAtlas(){
   function placeEntry(){
     if(!preview)return
     const [px,py,front]=preview.place?screenPoint(preview.place,scene):[]
-    const spot=preview.place?front>0&&{x:px,y:py}:tour&&preview===active&&!pin.hidden?{x:pin.offsetLeft+new DOMMatrix(pin.style.transform).e+18,y:pin.offsetTop+new DOMMatrix(pin.style.transform).f+18}:hits.find(p=>p.f===preview)
+    const spot=preview.place?front>0&&{x:px,y:py}:tour&&preview===active&&!pin.hidden?{x:pin.offsetLeft+new DOMMatrix(pin.style.transform).e+spotOf[0],y:pin.offsetTop+new DOMMatrix(pin.style.transform).f+spotOf[1]}:hits.find(p=>p.f===preview)
     if(!spot){hideEntry();return}
     const {x,y}=spot
     const w=popup.offsetWidth,h=popup.offsetHeight
@@ -1065,8 +1101,10 @@ export function createAtlas(){
       const voyage=cook[id]
       label.append(check)
       if(voyage){
-        const sample=document.createElement('span')
-        sample.innerHTML=`<svg width="35" height="16" viewBox="-18 -8 36 16" aria-hidden="true"><path d="M-18 0H18" stroke="${ink}" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="${voyage.dash.join(' ')||'none'}"/><path d="${voyage.symbol}" fill="${ink}" stroke="white"/></svg>`
+        const sample=document.createElement('span'),ship=copyOf(vesselFor(id,'sea',1),46)
+        sample.className='shipSample'
+        sample.style.borderBottom='3px solid '+ink
+        sample.append(ship)
         label.append(sample)
         label.title=tr(name)+' · '+voyage.ships
       }
@@ -1095,6 +1133,44 @@ export function createAtlas(){
       row.append(btn)
       get(voyage?'cookList':'forsterList').append(row)
     }
+  }
+  // The place on the course within the sign that travels, from its upper left corner.
+  let spotOf=[18,18],vessel=null,left=false
+  const berths=new WeakMap()
+  // A picture of its own of a vessel, for the page.
+  function copyOf(name,wide,left=false){
+    const sharp=Math.min(3,Math.max(2,devicePixelRatio||1)),from=shipPicture(name,Math.round(wide*sharp),left),copy=document.createElement('canvas')
+    copy.width=from.width;copy.height=from.height
+    copy.getContext('2d').drawImage(from,0,0)
+    copy.style.width=wide+'px';copy.style.height=wide*SHIP[1]/SHIP[0]+'px'
+    copy.setAttribute('aria-hidden','true')
+    return copy
+  }
+  const byWheel={pekingparis:Car,stinnes:Car,croisiere:Car,'hedin-1933':Car,stevens:Bike,murphy:Bike}
+  // Sizes the ship that travels for the zoom, without drawing it anew.
+  function fit(){
+    const wide=(host.clientWidth<600?64:78)*shipSize(scale),tall=wide*SHIP[1]/SHIP[0],[u,v]=keel(vessel)
+    spotOf=[wide*u,tall*v]
+    pin.style.width=wide+'px';pin.style.height=tall+'px'
+    return wide
+  }
+  function dress(){
+    pin.classList.toggle('ship',!!vessel)
+    if(vessel){
+      pin.replaceChildren(copyOf(vessel,fit(),left))
+    }else{
+      pin.style.width=pin.style.height=''
+      spotOf=[18,18]
+      pin.replaceChildren(createElement(tour.mode==='port'?Anchor:tour.mode==='air'?Plane:tour.mode==='land'&&Object.hasOwn(byWheel,tour.id)?byWheel[tour.id]:['land','polar'].includes(tour.mode)?Footprints:Sailboat))
+    }
+  }
+  // The bow points where the journey goes on the screen. On a course straight up or down it stays as it was.
+  function heading(x,y){
+    if(!vessel||!tour.sample.next)return
+    const [a,b,front]=screenPoint(tour.sample.next,scene)
+    if(!(front>0)||Math.abs(a-x)<=Math.abs(b-y)*.35||Math.abs(a-x)<.01||a<x===left)return
+    left=a<x
+    dress()
   }
   const player=el.querySelector('.voyagePlayer'),panel=el.querySelector('.atlasPanel')
   const choice=get('tripChoice'),progress=get('tripTime'),play=get('tripPlay'),follow=get('tripFollow')
@@ -1236,6 +1312,7 @@ export function createAtlas(){
     play.replaceChildren(createElement(animation?Pause:end?RotateCcw:Play))
     play.title=tr(animation?'Pause':end?'Wiederholen':'Abspielen')
     play.setAttribute('aria-label',play.title)
+    pin.classList.toggle('under',!!animation)
   }
   function pauseTrip(){
     clearTimeout(advanceTimer)
@@ -1254,9 +1331,11 @@ export function createAtlas(){
     tour.time=clamp(time,0,end)
     const i=Math.floor(tour.time)
     tour.sample=tour.at(tour.time)
-    if(tour.mode!==tour.sample.mode){
+    const next=vesselFor(tour.id,tour.sample.mode,i+1,tour.row?.year??1770),changed=next!==vessel
+    if(tour.mode!==tour.sample.mode||changed){
       tour.mode=tour.sample.mode
-      pin.replaceChildren(createElement(tour.mode==='port'?Anchor:tour.mode==='air'?Plane:['land','polar'].includes(tour.mode)?Footprints:Sailboat))
+      vessel=next
+      dress()
     }
     progress.value=tour.time
     progress.style.setProperty('--pct',tour.time/end*100+'%')
@@ -1267,13 +1346,14 @@ export function createAtlas(){
       tour.lastReadout=performance.now()
       get('tripLocation').textContent=coord(y,1)+'° '+(y<0?'S':'N')+' · '+coord(x,1)+'° '+(x<0?'W':east())+' · ≈ '+tour.sample.km.toLocaleString(language)+' km'
     }
-    if(active!==stops[i]){
+    if(active!==stops[i]||changed){
       active=stops[i]
       const p=active.properties
       const title=formatDate(p.date)+' · '+p.name
       get('tripTitle').textContent=title
       get('tripExpedition').textContent=tour.row?dates(tour.row.years)+' · '+tour.row[language]:''
-      get('tripLeader').textContent=tour.record?tour.row.people:expeditionLeader(tour.id,p.date)
+      const leader=tour.record?tour.row.people:expeditionLeader(tour.id,p.date),ship=vessel&&vesselName(vessel,language)
+      get('tripLeader').textContent=ship&&!leader.includes(ship)?ship+' · '+leader:leader
       get('tripText').textContent=p.description
       const source=get('tripSource')
       get('tripReference').textContent=p.reference
@@ -1339,6 +1419,7 @@ export function createAtlas(){
     pauseTrip()
     if(!tour)restore={enabled:[...enabled],active,lon,lat,zoom,globe,scroll:panel.scrollTop}
     hideEntry()
+    vessel=null
     tour={id,row,record,ink:['polar','air'].includes(row?.kind)?'#006094':row?.kind==='land'?'#8f3c7c':'#bd480e'}
     journeyMusic(row?.year,row?.kind)
     if(record)showArchiveRoute()
