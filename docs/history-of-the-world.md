@@ -183,6 +183,8 @@ Roman cities:
 - **Milan** (-400 to today, usual year 390), **Aquileia** (-181 to 600, usual year 320) and **Ravenna** (-200 to 750, usual year 549): churches and excavated houses are surveyed. The walls, the circuses and the amphitheatres are simplified, and the harbour of Classe is uncertain.
 - **Split and Salona** (-150 to 800, usual year 310): the palace of Diocletian and, five kilometres away, the older town of Salona with its theatre, amphitheatre and churches. The wall of Salona is simplified.
 
+Gothic churches. All 168 churches of the theme [Gothic cathedrals](historical-maps.md#gothic-cathedrals) have a plan with walls, piers, vaults and towers and their building history. The outlines are surveyed, the inside is schematic.
+
 Monasteries. The outlines of churches, cloisters and houses that still stand are surveyed. What has vanished is placed by hand and drawn pale or dashed:
 
 - **Cluny** (910 to today, usual year 1140): the three abbey churches one after another, the great cloister, the wall with its towers and the town. Only the southern transept, some towers and the 18th-century buildings stand; the older churches follow their published size.
@@ -314,7 +316,7 @@ Limits: what has vanished was placed by hand after standard accounts, usually wi
 
 Stonehenge: earthworks and barrows from the aerial mapping of Historic England, © Historic England 2026, [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/), stones, river and roads from Overture Maps. Dates follow English Heritage on [Stonehenge](https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/history/) and [Woodhenge](https://www.english-heritage.org.uk/visit/places/woodhenge/history/), and the [Royal Archaeological Institute](https://www.royalarchinst.org/sites/royalarchinst.org/files/2023-05/SMR_Wiltshire_Stonehenge.pdf) on Coneybury and the Avenue. The years of the trilithon that fell and was raised again come from [Silent Earth](https://www.silentearth.net/restorations-at-stonehenge-2/).
 
-`data/plans` holds the cities, the list of sites and, in `egypt.txt`, the smaller sites of Egypt. Run `python3 scripts/plans.py SOURCES` to rebuild; the script explains the format.
+`data/plans` holds the cities, the list of sites and, in `egypt.txt`, the smaller sites of Egypt. Run `python3 scripts/plans.py SOURCES` to rebuild; the script explains the format. The Gothic churches come from `data/cathedrals.txt` and `scripts/cathedrals.py`.
 
 ## Aqueducts
 
