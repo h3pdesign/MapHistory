@@ -135,10 +135,13 @@ private struct AtlasMap: View {
     @AppStorage(BattleTone.key) private var tone=""
     @Environment(\.displayScale) private var scale
     @State private var size=CGSize.zero
+    @State private var harbour=Harbour()
     var body: some View {
         let frame=model.frame(size:size,scale:scale,german:de) { model.sail==nil ? EventLayout(model,$0,german:de,crosshair:crosshair).boxes:[] }
         let tour=model.tour,sample=tour.map { $0.track.sample($0.time) }
         let routes=model.visibleRoutes,colors=Dictionary(uniqueKeysWithValues:routes.map { ($0.id,model.color($0.id)) })
+        // Read here, so that the map is drawn again when a ship arrives.
+        let _=DrawnMap.shared.ships.count
         let history = !model.discovery,groups=model.sail==nil ? model.ranked.count:0,station=model.station
         WorldMap(camera:model.camera,chart:model.chart,opacity:model.opacity,gain:model.gain,tone:history ? .named(tone):nil,drawn:frame != nil) { ctx,projection in
             if projection.view.zoom>1.8,!model.chart.vector,model.chart.id.isEmpty || model.opacity<0.3 {
@@ -156,24 +159,55 @@ private struct AtlasMap: View {
                 ctx.stroke(whole,with:.color(Color(hex:"#19373d").opacity(0.75)),style:StrokeStyle(lineWidth:5,dash:[7,10]))
                 ctx.stroke(whole,with:.color(Color(hex:"#fff9de")),style:StrokeStyle(lineWidth:2.5,dash:[7,10]))
                 stroke(sample.done,tour.ink,4.5)
-                stops(ctx:&ctx,projection,tour.route.stops.enumerated().map { ($1,$0<=tour.stop ? tour.ink:Color(hex:"#38515a"),$0==tour.stop) },names:true)
+                stops(ctx:&ctx,projection,tour.route.stops.enumerated().map { ($1,tour.ink,$0==tour.stop,$0>tour.stop) },names:true)
                 if let p=projection.point(sample.location) {
-                    let icon=sample.mode=="port" ? "anchor":sample.mode=="air" ? "airplane":["land","polar"].contains(sample.mode) ? "figure.walk":"sailboat.fill"
-                    mark(&ctx,at:p,size:46,color:tour.ink,icon:UIImage(systemName:icon)==nil ? "sailboat.fill":icon,ring:.gold)
+                    if let vessel=tour.route.expedition.vessel(sample.mode,tour.stop+1) {
+                        // The bow points where the journey goes. On a course straight up or down it stays as it was.
+                        if let next=sample.next.flatMap(projection.point),abs(next.x-p.x)>abs(next.y-p.y)*0.35,abs(next.x-p.x)>=0.01 {harbour.left=next.x<p.x}
+                        ship(&ctx,vessel,at:p,wide:Harbour.sailing,left:harbour.left)
+                    }else {
+                        let wheels=["pekingparis":"car.fill","stinnes":"car.fill","croisiere":"car.fill","hedin-1933":"car.fill","stevens":"bicycle","murphy":"bicycle"]
+                        let icon=sample.mode=="air" ? "airplane":sample.mode=="land" ? wheels[tour.route.id] ?? "figure.walk":sample.mode=="polar" ? "figure.walk":"sailboat.fill"
+                        mark(&ctx,at:p,size:46,color:tour.ink,icon:icon,ring:.gold)
+                    }
                 }
             }else {
                 for route in routes {stroke(route.legs,colors[route.id] ?? .accent,routes.count>12 ? 2.5:3.5)}
                 if history {
-                    if groups>0 {events(&ctx,EventLayout(model,projection,german:de,crosshair:crosshair))}
+                    let layout=groups>0 ? EventLayout(model,projection,german:de,crosshair:crosshair):nil
+                    _=fleet(&ctx,projection,routes,clear:(layout?.marks ?? []).map { CGRect(x:$0.p.x-$0.half,y:$0.p.y-$0.half,width:2*$0.half,height:2*$0.half) }+(layout?.names ?? []).map(\.box))
+                    if let layout {events(&ctx,layout)}
                 }else {
                     let all=model.stations
-                    stops(ctx:&ctx,projection,all.enumerated().map { ($1.stop,colors[$1.route?.id ?? ""] ?? Color(hex:"#536375"),$0==station) },names:routes.count<4 || projection.view.zoom>2)
+                    stops(ctx:&ctx,projection,all.enumerated().map { ($1.stop,colors[$1.route?.id ?? ""] ?? Color(hex:"#536375"),$0==station,false) },names:routes.count<4 || projection.view.zoom>2,fleet:routes)
                 }
             }
             if crosshair {drawCrosshair(&ctx,projection.size)}
         }
         .onGeometryChange(for:CGSize.self) { $0.size } action: { size=$0 }
         .onChange(of:frame,initial:true) { _,frame in if let frame {DrawnMap.shared.draw(frame)} }
+    }
+    /// A vessel above its place on the course.
+    private func ship(_ ctx:inout GraphicsContext,_ name:String,at p:CGPoint,wide:Double,left:Bool) {
+        guard let image=DrawnMap.shared.ship(name,left:left,large:wide>=Harbour.sailing) else {return}
+        ctx.draw(Image(decorative:image,scale:1),in:Harbour.box(name,p,wide))
+    }
+    /// The ship of each journey on its route, where it covers no stop and no other ship. It keeps its place while it can.
+    private func fleet(_ ctx:inout GraphicsContext,_ projection:WorldProjection,_ routes:[Route],clear taken:[CGRect])->[CGRect] {
+        let wide=routes.count>12 ? Harbour.crowded:Harbour.moored,room=CGRect(origin:.zero,size:projection.size).insetBy(dx:6,dy:6)
+        var drawn:[CGRect]=[]
+        for route in routes {
+            for m in harbour.berths(route) {
+                guard let p=projection.point(m.at) else {continue}
+                let box=Harbour.box(m.name,p,wide).insetBy(dx:wide*0.03,dy:0)
+                guard room.contains(box),!drawn.contains(where:{ $0.intersects(box) }),!taken.contains(where:{ $0.intersects(box) }) else {continue}
+                ship(&ctx,m.name,at:p,wide:wide,left:projection.point(m.next).map { $0.x<p.x } ?? false)
+                drawn.append(box)
+                harbour.last[route.id]=m
+                break
+            }
+        }
+        return drawn
     }
     private func mark(_ ctx:inout GraphicsContext,at p:CGPoint,size:Double,color:Color,icon:String,ring:Color?=nil) {
         let box=CGRect(x:p.x-size/2,y:p.y-size/2,width:size,height:size)
@@ -224,15 +258,18 @@ private struct AtlasMap: View {
         ctx.draw(Text(n>999 ? "999+":"\(n)").font(.system(size:n>99 ? 15:17,weight:.bold)).foregroundStyle(Color.ink),at:p)
     }
     /// Stops with place names fitted around each other.
-    private func stops(ctx:inout GraphicsContext,_ projection:WorldProjection,_ list:[(stop:Stop,color:Color,active:Bool)],names:Bool) {
+    private func stops(ctx:inout GraphicsContext,_ projection:WorldProjection,_ list:[(stop:Stop,color:Color,active:Bool,ahead:Bool)],names:Bool,fleet routes:[Route]=[]) {
         let placed=list.compactMap { item in projection.point(item.stop.position).flatMap { projection.visible($0) ? (item,$0):nil } }
         for (item,p) in placed.sorted(by:{ !$0.0.active && $1.0.active }) {
-            let r=item.active ? 12.0:names ? 7.5:5
-            let dot=Path(ellipseIn:CGRect(x:p.x-r,y:p.y-r,width:2*r,height:2*r))
-            ctx.fill(dot,with:.color(item.color))
-            ctx.stroke(dot,with:.color(item.active ? .gold:.white),lineWidth:item.active ? 4:2)
+            // Small beads, so that the ships stand out. A stop ahead is hollow, the open one has a ring.
+            let r=item.active ? 7.5:names ? 6:3.6,dark=Color(hex:"#122e36"),pale=Color(hex:"#fffdf4")
+            func bead(_ r:Double,_ color:Color) {ctx.fill(Path(ellipseIn:CGRect(x:p.x-r,y:p.y-r,width:2*r,height:2*r)),with:.color(color))}
+            if item.active {bead(r+7.5,dark.opacity(0.7));bead(r+6,pale);bead(r+3.3,item.color);bead(r+0.6,pale)}
+            else {bead(r+(names ? 3.6:2.1),dark.opacity(0.6));bead(r+(names ? 2.4:1.35),pale)}
+            bead(item.active ? r-1.8:r,item.color)
+            if item.ahead {bead(r-2.4,pale)}
         }
-        var boxes:[CGRect]=[],used=Set<String>()
+        var boxes=fleet(&ctx,projection,routes,clear:placed.map { CGRect(x:$0.1.x-6,y:$0.1.y-6,width:12,height:12) }),used=Set<String>()
         for (item,p) in placed.sorted(by:{ $0.0.active && !$1.0.active }) where names || item.active {
             let name=(de ? item.stop.name[1]:item.stop.name[0]).components(separatedBy:" · ")[0]
             guard !used.contains(name) else {continue}
@@ -248,6 +285,25 @@ private struct AtlasMap: View {
                 break
             }
         }
+    }
+}
+
+/// Where the ships of the shown journeys stand, and their sizes, which are those of the website at one and a half times.
+@MainActor
+private final class Harbour {
+    static let sailing=156.0,moored=102.0,crowded=63.0
+    static func box(_ name:String,_ p:CGPoint,_ wide:Double)->CGRect {
+        let tall=wide*Archive.shipShape
+        return CGRect(x:p.x-wide/2,y:p.y-tall*Archive.keel(name),width:wide,height:tall)
+    }
+    /// The ship that sails has its bow to the left.
+    var left=false
+    var last:[String:Mooring]=[:]
+    private var known:[String:[Mooring]]=[:]
+    func berths(_ route:Route)->[Mooring] {
+        let all=known[route.id] ?? Mooring.of(route)
+        known[route.id]=all
+        return (last[route.id].map { [$0] } ?? [])+all
     }
 }
 

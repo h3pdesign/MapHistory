@@ -21,6 +21,7 @@ import {hasEmpire,withEmpire} from '../empireBorder.js'
 import {highlight,nearby,routeCard} from '../routeCard.js'
 import {spotAt,townAt,townCard} from '../townCard.js'
 import {voyages} from '../voyages.js'
+import {shipPicture} from '../ships.js'
 import {begin,course,graticule,read} from '../vectorMap.js'
 
 const native=globalThis.native,make=(tag,text='',name='')=>Object.assign(document.createElement(tag),{textContent:text,className:name})
@@ -125,6 +126,7 @@ export function picture(next){
   frame=next
   renew()
   const {w,h,dpr,globe,lon,lat,tilt,scale,alpha,noRoutes,noRoads,europeRoads,noSmall,rails,faiths,zoom,river,history,foot}=frame,cold=frame.ice?.length?frame.ice:null,years=history?frame.years:null,layer=layerOf(frame.chart)
+  globalThis.devicePixelRatio=dpr
   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)
   ctx.setTransform(dpr,0,0,dpr,0,0)
   showIce(cold)
@@ -171,6 +173,20 @@ export function picture(next){
   flush()
   controls(layer)
   return {credit:layer.credit?.()||theme?.credit||'',ready:true,canvas:canvas.canvas.id}
+}
+
+// The picture of a vessel of the expeditions, drawn once. The app keeps it, so its canvases go at once.
+export function ship(name,wide,left){
+  const make=document.createElement,made=[]
+  document.createElement=tag=>{const e=make(tag);if(tag==='canvas')made.push(e);return e}
+  try{
+    // A width of its own, so that the maps never get a canvas that is gone.
+    const picture=shipPicture(name,wide-.001,left)
+    flush()
+    native.keep(picture.canvas.id)
+  }finally{document.createElement=make}
+  for(const e of made)e.width=0
+  flush()
 }
 
 // The buttons and keys of the maps -----------------------------------------------------------------

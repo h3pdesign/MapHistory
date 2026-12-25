@@ -31,7 +31,7 @@ function colour(text){
 }
 const joins={miter:0,round:1,bevel:2},caps={butt:0,round:1,square:2},aligns={left:0,start:0,center:1,right:2,end:2}
 const baselines={alphabetic:0,middle:1,top:2,hanging:2,bottom:3,ideographic:3}
-const blends={'source-over':0,'destination-out':1,'multiply':2,'destination-over':3,'source-atop':4,'destination-in':5}
+const blends={'source-over':0,'destination-out':1,'multiply':2,'destination-over':3,'source-atop':4,'destination-in':5,'source-in':6}
 
 const fonts=new Map(),words=new Map()
 function fontOf(text){
@@ -126,7 +126,7 @@ class Gradient{
   addColorStop(at,text){this.stops.push(at,colour(text))}
 }
 const fresh=()=>({fillStyle:'#000000',strokeStyle:'#000000',globalAlpha:1,lineWidth:1,lineJoin:'miter',lineCap:'butt',font:'10px sans-serif',textAlign:'left',
-  textBaseline:'alphabetic',letterSpacing:'0px',globalCompositeOperation:'source-over',dash:[],matrix:[1,0,0,1,0,0]})
+  textBaseline:'alphabetic',letterSpacing:'0px',globalCompositeOperation:'source-over',shadowColor:'transparent',shadowBlur:0,shadowOffsetY:0,dash:[],matrix:[1,0,0,1,0,0]})
 let shapes=0
 const freed=new WeakMap()
 
@@ -177,7 +177,12 @@ class Context{
     if(path instanceof Path){put(3);this.follows(path)}
     put(15,colour(this.strokeStyle),this.globalAlpha,this.lineWidth,joins[this.lineJoin],caps[this.lineCap],blends[this.globalCompositeOperation]??0,this.dash.length,...this.dash)
   }
-  fillRect(x,y,w,h){this.use();put(21,x,y,w,h,colour(this.fillStyle),this.globalAlpha,blends[this.globalCompositeOperation]??0)}
+  // With a gradient, and for strokeRect, the rectangle takes the place of the path.
+  fillRect(x,y,w,h){
+    if(this.fillStyle instanceof Gradient){this.beginPath();this.rect(x,y,w,h);return this.fill()}
+    this.use();put(21,x,y,w,h,colour(this.fillStyle),this.globalAlpha,blends[this.globalCompositeOperation]??0)
+  }
+  strokeRect(x,y,w,h){this.beginPath();this.rect(x,y,w,h);this.stroke()}
   clearRect(x,y,w,h){this.use();put(2,x,y,w,h)}
   createLinearGradient(...line){return new Gradient(...line)}
   measureText(text){
@@ -197,6 +202,8 @@ class Context{
     if(at.length<4)at=[at[0],at[1],from.width,from.height]
     if(at.length<8)at=[0,0,from.width,from.height,...at]
     this.use()
+    // Only pictures cast shadows.
+    if(this.shadowColor!=='transparent')put(27,this.shadowBlur,this.shadowOffsetY,colour(this.shadowColor))
     put(17,from.id,...at,this.globalAlpha,blends[this.globalCompositeOperation]??0)
   }
   // For src/tv/fit.js. TV/MapFit.swift does the work.

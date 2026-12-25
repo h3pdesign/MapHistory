@@ -88,6 +88,18 @@ final class DrawnMap {
     func press(_ part:MapPart) {if let key=part.press {engine.press(key)}}
     func play(_ hunt:AtlasData.Hunt) {engine.play(hunt.file,hunt.id)}
     func person(_ key:String,_ work:String?) {engine.person(key,work)}
+    /// Pictures of the vessels of the expeditions, by their names, sizes and the way they face.
+    private(set) var ships:[String:CGImage]=[:]
+    @ObservationIgnored private var ordered=Set<String>()
+    func ship(_ name:String,left:Bool,large:Bool)->CGImage? {
+        let key=name+(large ? "+":"-")+(left ? "l":"r")
+        if let ready=ships[key] {return ready}
+        // Nothing may change while a view is drawn.
+        if ordered.insert(key).inserted {
+            engine.ship(name,wide:large ? 320:160,left:left) { image in Task { @MainActor in DrawnMap.shared.ships[key]=image } }
+        }
+        return nil
+    }
     func closeCard() {if card != nil {card=nil;engine.closeCard()}}
     func pick(_ found:@escaping @MainActor @Sendable (Bool)->Void) {
         engine.pick { hit in Task { @MainActor in found(hit) } }

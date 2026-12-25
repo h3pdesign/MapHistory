@@ -75,6 +75,10 @@ struct Expedition: Identifiable, Sendable {
     let areas: [Int]
     let count: Int
     let about: About?
+    let ships: [Berth]
+    /// The vessel from a stop on, counted from 1, by the way the journey goes there.
+    struct Berth: Decodable,Sendable {let mode:String;let from:Int;let name:String?}
+    func vessel(_ mode:String,_ stop:Int)->String? {ships.last { $0.mode==mode && $0.from<=stop }?.name}
     /// Who travelled and why it matters: a summary, the main points and a picture with its author and licence.
     struct About: Sendable {
         let summary,caption:[String]
@@ -145,13 +149,20 @@ enum Archive {
     }
 
     private struct Extras:Decodable {
-        struct Row:Decodable {let id:String;let areas:[Int];let year:Int;let kind:String;let count:Int;let terms:String}
+        struct Row:Decodable {let id:String;let areas:[Int];let year:Int;let kind:String;let count:Int;let terms:String;let ships:[Expedition.Berth]}
         struct Life:Decodable {let x,y:Double;let date,source:String;let name,note:[String]}
         let areas:[[String]],rows:[Row],life:[Life]
+        let flying:[String]
+        let keel:Double
+        let shape:[Double]
     }
     private static let extras:Extras?=CollectionFiles.read("expeditions")
     /// Regions of the expedition filter, English and German.
     static var areas:[[String]] {extras?.areas ?? []}
+    /// Height of a picture of a vessel by its width, and where its course lies in it.
+    static let shipShape=(extras?.shape).map { $0[1]/$0[0] } ?? 1
+    private static let flying=Set(extras?.flying ?? [])
+    static func keel(_ vessel:String)->Double {flying.contains(vessel) ? 0.5:extras?.keel ?? 0.9}
     /// Places in Georg Forster's life, which do not belong to a journey.
     static let life:[Stop]=(extras?.life ?? []).enumerated().map {
         Stop(id:"life-\($0)",position:Position(x:$1.x,y:$1.y),date:$1.date,source:$1.source,name:$1.name,note:$1.note)
@@ -167,7 +178,7 @@ enum Archive {
         try query("expeditions","SELECT id,dates,people,source,title_en,title_de,start_year,mode FROM expeditions ORDER BY start_year,rowid") { s in
             let id=text(s,0),row=rows[id]
             items.append(Expedition(id:id,dates:text(s,1),people:text(s,2),source:text(s,3),kind:row?.kind ?? text(s,7),terms:row?.terms ?? "",
-                title:[text(s,4),text(s,5)],year:Int(sqlite3_column_int(s,6)),areas:row?.areas ?? [],count:row?.count ?? 0,about:about[id]))
+                title:[text(s,4),text(s,5)],year:Int(sqlite3_column_int(s,6)),areas:row?.areas ?? [],count:row?.count ?? 0,about:about[id],ships:row?.ships ?? []))
         }
         return items
     }
@@ -194,9 +205,42 @@ enum Archive {
     }
 }
 
+/// Where the ship of a journey may stand while its whole route is shown. Port of moorings in src/ships.js.
+struct Mooring {
+    let name:String
+    let at,next:Position
+    static func of(_ route:Route)->[Mooring] {
+        let points=route.points
+        var cursor=0,reached:[Int]=[],found:[(berth:Mooring,rank:Double)]=[]
+        for stop in route.stops {
+            while cursor<points.count,points[cursor] != stop.position {cursor+=1}
+            reached.append(cursor)
+            cursor+=1
+        }
+        for (i,mode) in route.modes.enumerated() {
+            let end=i+1<route.modes.count ? route.modes[i+1].start:points.count-1
+            let bounds=[mode.start]+reached.filter { $0>mode.start && $0<end }+[end]
+            for (from,to) in zip(bounds,bounds.dropFirst()) where from<to {
+                guard let name=route.expedition.vessel(mode.mode,(reached.lastIndex { $0<=from } ?? -1)+1) else {continue}
+                var long=[0.0]
+                for j in from+1...to {long.append(long.last!+points[j-1].distance(to:points[j]))}
+                let whole=long.last!
+                guard whole>0 else {continue}
+                for part in [0.5,0.3,0.7] {
+                    guard let j=long.firstIndex(where:{ $0>whole*part }) else {continue}
+                    let arc=long[j]-long[j-1],k=(whole*part-long[j-1])/arc,a=points[from+j-1].vector,b=points[from+j].vector
+                    let at=arc>1e-9 ? Position((a*sin((1-k)*arc)+b*sin(k*arc))/sin(arc)):points[from+j]
+                    found.append((Mooring(name:name,at:at,next:points[from+j]),whole*(1-abs(part-0.5))))
+                }
+            }
+        }
+        return found.sorted { $0.rank>$1.rank }.prefix(12).map(\.berth)
+    }
+}
+
 /// Position along a route, with time counted in stops. Port of src/voyage.js.
 struct VoyageTrack: Sendable {
-    struct Sample {let location:Position;let mode:String;let km:Double;let done:[Leg]}
+    struct Sample {let location:Position;/** A place somewhat ahead on this leg, for the bow. */let next:Position?;let mode:String;let km:Double;let done:[Leg]}
     let route:Route
     private let distance:[Double]
     private let stopIndex:[Int]
@@ -233,11 +277,14 @@ struct VoyageTrack: Sendable {
                 location=Position((a*sin((1-k)*arc)+b*sin(k*arc))/sin(arc))
             }
         }
+        let reach=travelled+max(0.004,(distance[to]-distance[from])*0.12)
+        var ahead=j
+        while ahead<to,distance[ahead]<reach {ahead+=1}
         let done=route.modes.indices.compactMap { n->Leg? in
             let start=route.modes[n].start,end=min(j,n+1<route.modes.count ? route.modes[n+1].start:Int.max)
             guard start<=j else {return nil}
             return Leg(mode:route.modes[n].mode,points:Array(route.points[start...max(start,end)])+(end==j ? [location]:[]))
         }
-        return Sample(location:location,mode:route.mode(at:j),km:travelled*6371,done:done)
+        return Sample(location:location,next:ahead>j ? route.points[ahead]:nil,mode:route.mode(at:j),km:travelled*6371,done:done)
     }
 }

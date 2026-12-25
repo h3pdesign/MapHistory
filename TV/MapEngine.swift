@@ -82,6 +82,7 @@ final class MapEngine: @unchecked Sendable {
     private let canvas=MapCanvas()
     private var code:JSValue?
     private var last:MapFrame?
+    private var kept:CGImage?
 
     init(folder:URL,show:@escaping @Sendable (MapPicture)->Void,hear:@escaping @Sendable (MapMessage,[Int:CGImage])->Void) {
         self.folder=folder;self.show=show;self.hear=hear
@@ -109,6 +110,15 @@ final class MapEngine: @unchecked Sendable {
     func play(_ file:String,_ id:String) {add { _=$0.code?.invokeMethod("play",withArguments:[file,id]) }}
     /// Chooses an inventor, and one of the works, once the map of the inventors is there.
     func person(_ key:String,_ work:String?) {add { _=$0.code?.invokeMethod("person",withArguments:[key,work ?? ""]) }}
+    /// The picture of a vessel, drawn by src/ships.js.
+    func ship(_ name:String,wide:Int,left:Bool,done:@escaping @Sendable (CGImage)->Void) {
+        add {
+            $0.kept=nil
+            _=$0.code?.invokeMethod("ship",withArguments:[name,wide,left])
+            if let image=$0.kept {done(image)}
+            $0.kept=nil
+        }
+    }
     func closeCard() {add { _=$0.code?.invokeMethod("show",withArguments:[]) }}
     private func add(_ job:@escaping @Sendable (MapEngine)->Void) {gate.withLock {jobs.append(job);gate.signal()}}
 
@@ -184,6 +194,8 @@ final class MapEngine: @unchecked Sendable {
             }catch {NSLog("Maps: %@",String(describing:error))}
         }
         let log:@convention(block) (String)->Void={NSLog("Maps: %@",$0)}
+        let ship:@convention(block) (Int)->Void={ [weak self] in self?.kept=canvas.image($0) }
+        set("keep",ship)
         set("buffer",keep);set("run",run);set("shape",shape);set("font",font);set("word",word);set("measure",measure);set("close",close);set("trim",trim)
         set("read",read);set("after",after);set("redraw",redraw);set("post",post);set("log",log)
         js.setObject(native,forKeyedSubscript:"native" as NSString)
