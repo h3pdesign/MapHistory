@@ -32,8 +32,8 @@ INDEX,NOTES = 2048,64
 # ý National Socialism and Communism,
 # ŵ Goethe, Schiller and their circle,
 # œ culture and art, ŝ German inventors and industrialists, ŷ world's fairs,
-# ŧ steam engine, đ diesel engine, ř rockets, ā Easter Island.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâýŵœŝŷŧđřā'
+# ŧ steam engine, đ diesel engine, ř rockets, ā Easter Island, ĥ St Helena.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâýŵœŝŷŧđřāĥ'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -396,6 +396,10 @@ for i,r in enumerate(events):
 for i,r in enumerate(events):
     if 'ā' not in r[2] and r[3]!='x' and '9' not in r[2] and (-109.6<=r[5]<=-109.1 and -27.3<=r[6]<=-27 or re.search(r"\b(?:Easter Island|Rapa Nui)\b",r[9])):
         events[i]=(*r[:2],r[2]+'ā',*r[3:])
+# St Helena: every event on the island and beside it, and those elsewhere whose title names it.
+for i,r in enumerate(events):
+    if 'ĥ' not in r[2] and r[3]!='x' and '9' not in r[2] and (-5.9<=r[5]<=-5.5 and -16.1<=r[6]<=-15.8 or 'St Helena' in r[9]):
+        events[i]=(*r[:2],r[2]+'ĥ',*r[3:])
 # The Hittites: Anatolia and northern Syria until the end of the Neo-Hittite kingdoms, and events of that time anywhere that name them.
 hittite=re.compile(r"Hittit|\bHatt[iu]|Mitanni|Kadesh|Anatolia|Sea Peoples")
 for i,r in enumerate(events):
