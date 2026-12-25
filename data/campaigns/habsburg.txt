@@ -117,6 +117,7 @@ H a 1809 | Andreas Hofer to Bergisel | Andreas Hofer zum Bergisel | August 1809 
 G a 1809 | Lefebvre’s Bavarians and French | Lefebvres Bayern und Franzosen | August 1809 | August 1809 | Innsbruck 11.394,47.269; Brenner 11.505,47.002; Sterzing 11.433,46.898
 H d 1810 | Hofer is taken to Mantua | Hofer wird nach Mantua gebracht | January–February 1810 | Januar–Februar 1810 | Sankt Leonhard 11.246,46.813; Meran 11.16,46.671; Bozen 11.355,46.498; Trento 11.121,46.067; Verona 10.992,45.439; Mantua 10.791,45.164
 + napoleon/germany1813 | F=F A=H R=H P=H S=H
++ napoleon/naples1815 | F=F A=H
 
 = italy1848 | 1848-1849 | 9.8,45.3,44 | 1848–49 Radetzky in Italy | 1848–49 Radetzky in Italien
 H r 1848 | Radetzky leaves Milan | Radetzky räumt Mailand | March–April 1848 | März–April 1848 | Milan 9.19,45.465; Lodi 9.503,45.314; Montichiari 10.392,45.412; Verona 10.992,45.439

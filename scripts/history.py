@@ -197,13 +197,26 @@ for i,r in enumerate(events):
 # year, see scripts/germany.py, and events elsewhere that name the Empire.
 german=json.loads((root/'public/germany/map.json').read_text())
 shapes=[[[(x/1000,y/1000) for x,y in zip(accumulate(r[::2]),accumulate(r[1::2]))] for r in area] for area in german['areas']]
-frames=[(min(p[0] for r in a for p in r),min(p[1] for r in a for p in r),max(p[0] for r in a for p in r),max(p[1] for r in a for p in r)) if a else (0,0,0,0) for a in shapes]
+# Stages with a file of their own count their areas from 0 and keep them as rings of numbered lines, ~n backwards.
+def ring(lines,numbers):
+    points=[]
+    for n in numbers:
+        line=list(zip(accumulate(lines[max(n,~n)][2::2]),accumulate(lines[max(n,~n)][3::2])))
+        points+=(line if n>=0 else line[::-1])[1 if points else 0:]
+    return [(x/1000,y/1000) for x,y in points]
+for first,_ in german['sheets']:
+    drawn,start=json.loads((root/f'public/germany/{first}.json').read_text()),len(shapes)
+    shapes+=[[ring(drawn['lines'],r) for r in area] for area in drawn['areas']]
+    for r in german['rows']:
+        if r[0]==first:r[3]=[u+start for u in r[3]]
+german_frames=[(min(p[0] for r in a for p in r),min(p[1] for r in a for p in r),max(p[0] for r in a for p in r),max(p[1] for r in a for p in r)) if a else (0,0,0,0) for a in shapes]
 def within(unit,x,y):
-    w,s,e,n=frames[unit]
+    w,s,e,n=german_frames[unit]
     return w<=x<=e and s<=y<=n and sum((b>y)!=(d>y) and x<(c-a)*(y-b)/(d-b)+a for r in shapes[unit] for (a,b),(c,d) in zip(r,r[1:]+r[:1]))%2==1
 def in_germany(year,x,y):
     if not (2<x<23 and 46.4<y<56):return False
-    rows=[r for r in german['rows'] if r[0]==1990 or r[0]<=year<=r[1] and r[2] not in 'PFLx']
+    # Until 1814 also the German lands beyond the Empire that belonged to the one of 1871, such as Silesia and East Prussia.
+    rows=[r for r in german['rows'] if r[0]==1990 or r[0]==1871 and 1260<=year<=1814 or r[0]<=year<=r[1] and r[2] not in 'PFLx']
     return any(within(u,x,y) for r in rows for u in r[3])
 for i,r in enumerate(events):
     if 'd' not in r[2] and (in_germany(r[0],r[5],r[6]) or 962<=r[0]<=1806 and r[3]!='x' and concerns(r,'Holy Roman','Heilige Römische Reich','Heiligen Römischen','Frederick Barbarossa','Emperor Frederick','Hohenstaufen','Charles V ','Maximilian I ','Westphalia')):
@@ -524,7 +537,8 @@ def kingdom(folder):
     data=json.loads((root/f'public/{folder}/map.json').read_text())
     lands=[[[(x/1000,y/1000) for x,y in zip(accumulate(r[::2]),accumulate(r[1::2]))] for r in area] for area in data['areas']]
     return lambda year,x,y:any(r[0]<=year<=r[1] and any(sum(inside(x,y,ring) for ring in lands[unit])%2 for unit in r[3]) for r in data['rows'])
-germans,danes,koreans=map(kingdom,('germany','denmark','korea'))
+danes,koreans=map(kingdom,('denmark','korea'))
+germans=lambda year,x,y:any(r[0]<=year<=r[1] and any(within(u,x,y) for u in r[3]) for r in german['rows'])
 for i,r in enumerate(events):
     year,_,marks,kind,_,x,y=r[:7]
     if '9' not in marks or kind=='x' or year<1700:continue

@@ -160,3 +160,37 @@ TolentinoField 13.33 43.22 Tolentino
 LignyField 4.57 50.51 Ligny
 QuatreBras 4.45 50.57 Quatre-Bras
 WavreTown 4.61 50.72 Wavre
+Obilesti1807 26.88 44.44 Obilești
+SloboziaGiurgiu 25.87 43.86 Slobozia at Giurgiu~Slobozia bei Giurgiu
+Bucharest1806 26.1 44.43 Bucharest~Bukarest
+Izmail1809 28.84 45.34 Izmail~Ismail
+Tataritsa1809 27.08 44.11 Tataritsa near Silistra~Tatariza bei Silistra
+SilistraFort 27.26 44.12 Silistra
+Dobrich1810 27.83 43.57 Bazardzhik · now Dobrich~Basardschik · heute Dobritsch
+Shumla1810 26.92 43.27 Shumla · now Shumen~Schumla · heute Schumen
+RuseFort 25.95 43.85 Ruse
+Batin1810 25.69 43.67 Batin
+Loviisa1808 26.24 60.45 Loviisa
+Sveaborg1808 24.985 60.145 Sveaborg · now Suomenlinna~Sveaborg · heute Suomenlinna
+Siikajoki 24.75 64.82 Siikajoki
+Revonlahti 25.0 64.69 Revonlahti (Revolax)
+Pulkkila 25.87 64.27 Pulkkila
+Lemo1808 22.33 60.4 Lemo near Turku~Lemo bei Turku
+Lapua 23.01 62.97 Lapua (Lappo)
+Alavus 23.62 62.59 Alavus (Alavo)
+Ruona 23.45 62.8 Ruona and Salmi~Ruona und Salmi
+Juthas 22.56 63.48 Juthas near Nykarleby~Juthas bei Nykarleby
+OravaisField 22.38 63.3 Oravais
+Koljonvirta 27.16 63.6 Koljonvirta near Iisalmi~Koljonvirta bei Iisalmi
+Olkijoki 24.95 64.68 Olkijoki
+Umea1809 20.26 63.83 Umeå
+KalixTown 23.15 65.85 Kalix
+Savar1809 20.55 63.9 Sävar
+RatanHarbour 20.89 63.99 Ratan
+Hamina1809 27.2 60.57 Hamina (Fredrikshamn)
+Rimini1815 12.57 44.06 Rimini
+Panaro1815 11.03 44.61 Panaro at Sant’Ambrogio~Panaro bei Sant’Ambrogio
+Occhiobello 11.58 44.92 Occhiobello
+Mignano1815 13.98 41.4 Mignano and San Germano~Mignano und San Germano
+Casalanza 14.17 41.13 Casalanza near Capua~Casalanza bei Capua
+Pizzo1815 16.16 38.74 Pizzo
