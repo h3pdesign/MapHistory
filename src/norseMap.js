@@ -32,7 +32,7 @@ const places=[
   [['Iceland and Greenland','Island und Grönland'],...all],[['Iceland','Island'],...iceland],[['Þingvellir and the south-west','Þingvellir und der Südwesten'],-21.1,64.2,190],
   [['Borgarfjörður','Borgarfjörður'],-21.5,64.65,320],[['Breiðafjörður','Breiðafjörður'],-22.5,65.1,200],[['Skagafjörður and Hólar','Skagafjörður und Hólar'],-19.3,65.6,300],
   [['Eyjafjörður','Eyjafjörður'],-18.2,65.75,300],[['Mývatn','Mývatn'],-17.15,65.6,600],[['South and Hekla','Süden und Hekla'],-20,63.85,260],
-  [['Eastern Settlement','Ostsiedlung'],-45.6,60.85,150],[['Western Settlement','Westsiedlung'],-50.9,64.3,200],[['Norðursetur, the hunting grounds','Norðursetur, die Jagdgründe'],-54,69.5,45]
+  [['Eastern Settlement','Ostsiedlung'],-45.6,60.85,150],[['Western Settlement','Westsiedlung'],-50.6,64.25,200],[['Norðursetur, the hunting grounds','Norðursetur, die Jagdgründe'],-54,69.5,45]
 ]
 // The land is far larger than a single island, so its sites show earlier. The voyages lie under them.
 export const norseMap=islandMap({file:'norse/map',groups,periods,places,wide:8,mended:false,routes:'norse',note:count=>[
