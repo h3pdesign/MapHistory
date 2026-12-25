@@ -1,0 +1,21 @@
+# Clairvaux, abbey of Bernard and later a prison. The place of the lost church follows from the ranges that stand.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|1115||~|-||poly:4.782939,48.146495 4.785958,48.147351 4.787392,48.148107 4.786864,48.148409 4.787883,48.148812 4.790374,48.149894 4.791280,48.150700 4.791431,48.150675 4.793016,48.147351 4.793053,48.146344 4.792827,48.146092 4.789770,48.145362 4.786487,48.145488 4.786336,48.145639 4.785581,48.145362 4.782939,48.144883
+g|9|1850||~|-||built:clairvaux_today,14
+r|3|1850||~|-||net:4.780675,48.146445 4.786487,48.145437 4.789770,48.145337 4.795771,48.146193 4.795771,48.142919 4.780675,48.142919
+r|2|1850|||-||net:main
+h|2|1800||~|Channel|Kanal|waters:300
+w|0|1708||~|Outer wall|Umfassungsmauer|wall:4.791997,48.149567+wall:4.784222,48.146797+wall:4.788223,48.145493
+t|0|1174|1810|?|Abbey church|Klosterkirche|church:4.789264,48.146555,72,34,25,63,54,14|Begun under Bernard and consecrated in 1174, about 100 metres long. Pulled down between 1809 and 1812.|Unter Bernhard begonnen und 1174 geweiht, etwa 100 Meter lang. Zwischen 1809 und 1812 abgerissen.
+t|1|1115|1150|?|First monastery|Erstes Kloster|rect:4.786260,48.146797,30,14,70|Bernard came with twelve monks in 1115.|Bernhard kam 1115 mit zwölf Mönchen.
+x|0|1160||~|House of the lay brothers|Haus der Laienbrüder|at:4.787962,48.146652,3581|The range of the 12th century is the oldest building that stands.|Der Bau des 12. Jahrhunderts ist das älteste erhaltene Gebäude.
+x|0|1174|1740|?|Medieval cloister|Mittelalterlicher Kreuzgang|court:4.789355,48.147074,58,56,63,9
+x|0|1774|||Great cloister|Großer Kreuzgang|at:4.788837,48.147067,4345|Rebuilt in the 18th century. A prison from 1814 on.|Im 18. Jahrhundert neu gebaut. Ab 1814 ein Gefängnis.
+a|2|1774|||Yard|Hof|at:4.789359,48.147067,2660
+x|1|1774||~|Refectory, later prison chapel|Refektorium, später Gefängniskapelle|at:4.788639,48.146478,919
+x|1|1727|||House of the ladies|Hostellerie des Dames|at:4.786001,48.145932,382
+t|1|1727|||Chapel of Saint Anne|Kapelle St. Anna|at:4.785359,48.147098,217
+x|2|||~|Barn of the lay brothers|Scheune der Laienbrüder|at:4.788034,48.145758,541
+x|2|1850||~|Children’s prison|Kindergefängnis|at:4.787060,48.146019,763+at:4.786895,48.145701,688
+x|1|1970|2023|~|Modern prison|Modernes Gefängnis|at:4.787841,48.148095,1892+at:4.790058,48.148148,1248+at:4.790182,48.147820,2066+at:4.791008,48.148030,645+at:4.791324,48.148137,696+at:4.790588,48.147384,522
+x|3|1750||~|-||at:4.786298,48.145641,25+at:4.786411,48.145684,88+at:4.786934,48.147369,840+at:4.786316,48.146792,2628+at:4.786222,48.146517,276

@@ -3,6 +3,7 @@ import {campaignMap,overlaps} from './campaignMap.js'
 import {expeditions,journey,loadExpedition} from './catalogue.js'
 import {pieces} from './voyage.js'
 import {trail,writeAlong} from './routeLabels.js'
+import {share} from './cover.js'
 import {begin,course,free,slim,tappable,strength,write} from './vectorMap.js'
 
 export {pieces}
@@ -106,7 +107,7 @@ export function periodMap(draw,{maps,prepare,release}){
   }
   // Every map in view that has arrived, with its own view.
   function found(ctx,view){
-    const {seen}=begin(ctx,view),list=[]
+    const {seen,size}=begin(ctx,view),list=[]
     for(const {map,whole,years} of shown){
       if(!inView(map,seen,view.globe))continue
       let layer
@@ -123,13 +124,7 @@ export function periodMap(draw,{maps,prepare,release}){
       }
       if(layer)list.push([layer,{...view,years,together:true,theme:map,roads:null}])
     }
-    // The map of German history leads within the Empire, those of Byzantium and the Ottomans in the Balkans and Anatolia.
-    // The others leave their older and coarser borders and names out there. Of two that lead, the smaller map comes first.
-    const leads=list.map(([layer,{years,theme}])=>({layer,cover:layer.cover?.(years),reach:size(theme)})).filter(l=>l.cover).sort((a,b)=>a.reach-b.reach)
-    for(const [layer,own] of list){
-      const rank=leads.findIndex(l=>l.layer===layer),parts=leads.slice(0,rank<0?undefined:rank).map(l=>l.cover)
-      if(parts.length)own.cover={parts,has:item=>parts.some(p=>p.has(item))}
-    }
+    share(list,view.years[1],size)
     return list
   }
   function base(ctx,view){

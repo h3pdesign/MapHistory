@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {area,division,territory} from './kingdomMap.js'
+import {area} from './cover.js'
+import {division,territory} from './kingdomMap.js'
 import {shape} from './vectorMap.js'
 
 const {units,rows}=JSON.parse(readFileSync(new URL('../public/denmark/map.json',import.meta.url)))

@@ -1,5 +1,5 @@
-import {begin,course,free,read,shape,strength,vectors,town,write} from './vectorMap.js'
-import {area} from './kingdomMap.js'
+import {aside,begin,course,free,read,shape,strength,vectors,town,write} from './vectorMap.js'
+import {area,outline} from './cover.js'
 import {softEdge} from './softEdge.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
@@ -49,7 +49,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
       map={
         land:data.land.map(r=>shape(r,1000)),
         periods:data.periods.map(p=>({...p,
-          cover:p.cover?.length?area(p.cover.map(r=>shape(r,1000))):null,
+          cover:p.cover?.length?{...area(p.cover.map(r=>shape(r,1000))),plain:true}:null,
           realms:p.realms.map(([en,de,lon,lat,kind,tint,rings])=>{
             const shapes=rings.map(r=>shared?shared[r]:shape(r,1000))
             return {name:[en,de],kind,tint,rings:shapes,points:[lon,lat],reach:Math.max(0,...shapes.map(r=>r.reach))}
@@ -102,8 +102,8 @@ export function empireMap(draw,folder,usual,look=byzantine){
     const fade=Math.max(0,Math.min(1,1.7-near*.21))
     const period=periodAt(map.periods,usual,view.years,look.eras),close=look.fine&&size>45
     if(close)sharpen(period)
-    if(fade)for(const {kind,tint,rings,fine} of period.realms){
-      if(hidden(kind,view,period))continue
+    const paint=ours=>()=>{for(const {kind,tint,rings,fine} of period.realms){
+      if(Boolean(kind)!==ours||hidden(kind,view,period))continue
       const inside=(close&&fine||rings).filter(seen)
       if(!inside.length)continue
       ctx.beginPath()
@@ -111,7 +111,8 @@ export function empireMap(draw,folder,usual,look=byzantine){
       ctx.globalAlpha=alpha*(kind?.28:.22)*fade;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
       ctx.globalAlpha=alpha*(kind?.58:.38)*fade;ctx.fillStyle=shades?.[kind]?.[tint]||tints[kind]||plain[tint%3];ctx.fill('evenodd')
       ctx.globalAlpha=solid*(kind?.75:.4)*fade;ctx.strokeStyle=names[kind]||ink.border;ctx.lineWidth=kind?Math.min(2.2,1+near*.2):.8;ctx.stroke()
-    }
+    }}
+    if(fade){aside(ctx,view,paint(false));paint(true)()}
     ctx.restore()
     finish()
     if(routes(view,size))campaigns.base(screen,view)
@@ -141,7 +142,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
     function realms(ours,chosen=()=>true){
       ctx.textAlign='center'
       for(const r of period.realms){
-        if(!r.name[german]||Boolean(r.kind)!==ours||!chosen(r)||hidden(r.kind,view,period)||view.cover?.has(r)||view.together&&boxes.named?.has(r.name[german])||!spot(r,0))continue
+        if(!r.name[german]||Boolean(r.kind)!==ours||!chosen(r)||hidden(r.kind,view,period)||(r.kind?view.cover?.has(r):view.cover?.hides(r))||view.together&&boxes.named?.has(r.name[german])||!spot(r,0))continue
         // Realms get their name once it fits into them.
         const large=Math.min(ours?22:15,(ours?10.5:9)+Math.max(0,Math.log2(r.reach*size/60))*(ours?2.4:1.3)),text=ours?r.name[german].toUpperCase():r.name[german]
         ctx.font=`${ours?'700':'italic 500'} ${large}px ${serif}`
@@ -237,7 +238,13 @@ export function empireMap(draw,folder,usual,look=byzantine){
     campaigns.controls(host,api)
   }
   // ownNames: over the plan of a city, places leaves out the names itself and keeps those of a campaign.
-  // The area in which this map leads over the others of the same years, see periodMap.js.
-  const cover=years=>map&&periodAt(map.periods,usual,years,look.eras)?.cover
-  return {load,base,places,controls,cover,ownNames:Boolean(city)}
+  // The area in which this map leads over the others of the same years, see cover.js: that of its period or its own countries.
+  function cover(years,size){
+    const period=map&&periodAt(map.periods,usual,years,look.eras)
+    if(!period)return
+    if(period.cover)return period.cover
+    const ours=period.realms.filter(r=>r.kind&&own(r.kind,period)),sharp=look.fine&&size>45&&ours.every(r=>r.fine)?'sharp':'rough'
+    return outline((period.led??={})[sharp]??=ours.flatMap(r=>sharp==='sharp'?r.fine:r.rings))
+  }
+  return {load,base,places,controls,cover,neighbours:!look.own,ownNames:Boolean(city)}
 }

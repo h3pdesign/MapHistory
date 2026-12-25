@@ -2,6 +2,7 @@ import {joinArcs} from './arcs.js'
 import {begin,beyond,free,read,shape,spots,strength,tappable,town,vector,vectors,write,veil} from './vectorMap.js'
 import {campaignMap,overlaps} from './campaignMap.js'
 import {language} from './i18n.js'
+import {area,outline as led} from './cover.js'
 
 // One country through all its history: its territory in the last visible year, towns since their
 // founding, sites and walls, and thousands of monuments in close views.
@@ -36,20 +37,6 @@ export function division(owner,a,b){
   return x[2]===y[2]&&(x[2]==='k'||!x[4]||!y[4])?0:1
 }
 
-// Rings with a test whether the point of a name lies within them.
-export function area(rings){
-  const known=new WeakMap()
-  return {rings,has(item){
-    if(!known.has(item)){
-      const [x,y]=item.points||item.at
-      let inside=false
-      for(const {points:p} of rings)for(let i=0,j=p.length-2;i<p.length;j=i,i+=2)
-        if(p[i+1]>y!==p[j+1]>y&&x<(p[j]-p[i])*(y-p[i+1])/(p[j+1]-p[i+1])+p[i])inside=!inside
-      known.set(item,inside)
-    }
-    return known.get(item)
-  }}
-}
 // What the card of a monument says: its kind and when that kind was usual. The register gives no date for each.
 const record=([,,,en,de,first,last],lon,lat,name='')=>[lon,lat,name,[['u',first,last,0,'Q']],['',0,0,''],[en,de]]
 export function monument({kinds,cells,names},id,i){
@@ -360,6 +347,12 @@ export function kingdomMap(draw,folder,close=folder,most=1){
     explain()
   }
   // The area in which this map leads over the others of the same years, see periodMap.js.
-  const cover=years=>years&&map?.covers.find(c=>c.first<=years[1]&&years[1]<=c.last)
+  // The area in which the country leads over other maps of these years, see cover.js: the outline in the file or else its lands.
+  function cover(years,size){
+    if(!years||!map||silent({together:true,years}))return
+    if(map.covers.length)return map.covers.find(c=>c.first<=years[1]&&years[1]<=c.last)
+    const {state,fine}=scene(years,size>70)
+    return led((state.led??=new Map()).get(fine)||state.led.set(fine,[...state.owner.keys()].flatMap(unit=>fine.areas[unit])).get(fine))
+  }
   return {load,base,places,controls,cover}
 }

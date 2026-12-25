@@ -6,6 +6,8 @@ import {begin,read,shape,slim,strength,tappable} from './vectorMap.js'
 //   sides   {letter: [colour, English name, German name]}
 //   usual   number of the stage for a view of all years
 //   shows   {campaign: number of its stage}
+//   note    optional line below the key in English and German, in place of that on fronts
+//   plain   true if land that a side holds is not marked as occupied
 //   zones   list of zones, each a list of rings in 1/1000 of a degree. A zone reaches beyond its state, whose
 //           outline cuts it off
 //   stages  [date, English name, German name, states, fronts, names]
@@ -53,7 +55,7 @@ export function heldLand(draw,id,campaigns){
     if(!state)return false
     const {own,holder,parts}=state
     const paint=side=>{
-      const occupied=side!==own&&side!=='-'
+      const occupied=!data.plain&&side!==own&&side!=='-'
       ctx.globalAlpha=alpha*.42;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
       ctx.globalAlpha=alpha*(side==='-'?.4:occupied?.5:.72);ctx.fillStyle=data.sides[side][0];ctx.fill('evenodd')
     }
@@ -134,7 +136,7 @@ export function heldLand(draw,id,campaigns){
     mark()
     list.append(play,...buttons)
     key.append(...Object.values(data.sides).map(([colour,...name])=>{const s=make('span',name[german]);s.style.setProperty('--tone',colour);return s}))
-    key.append(make('small',german?'Blasser: besetztes Land. Dunkle Linien: Fronten.':'Paler: occupied land. Dark lines: fronts.'))
+    key.append(make('small',data.note?data.note[german]:german?'Blasser: besetztes Land. Dunkle Linien: Fronten.':'Paler: occupied land. Dark lines: fronts.'))
     host.append(heading,list,key)
   }
   function label(){

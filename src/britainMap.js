@@ -1,7 +1,8 @@
 import {covers} from './hadriansWall.js'
-import {begin,free,read,shape,spots,strength,tappable,town,vector,vectors,write,veil} from './vectorMap.js'
+import {begin,beyond,free,read,shape,spots,strength,tappable,town,vector,vectors,write,veil} from './vectorMap.js'
 import {campaignMap,overlaps} from './campaignMap.js'
 import {language} from './i18n.js'
+import {outline} from './cover.js'
 
 // Britain and Ireland from the last Ice Age to the present: the realms of 13 periods, tribes, regions and clans,
 // towns, castles, abbeys, military roads and walls. scripts/britain.py builds the files in public/britain.
@@ -76,6 +77,7 @@ export function britainMap(draw){
     const land=fine.land.filter(r=>r.reach>least&&seen(r))
     if(fade&&land.length){
       ctx.save()
+      const open=beyond(ctx,view)
       ctx.beginPath();land.forEach(ring);ctx.clip()
       for(const r of now.realms){
         const cells=r.cells.filter(seen)
@@ -89,6 +91,7 @@ export function britainMap(draw){
       ctx.strokeStyle=ink.border
       ctx.globalAlpha=solid*.2*fade;ctx.lineWidth=thick+4;ctx.stroke()
       ctx.globalAlpha=solid*.85*fade;ctx.lineWidth=thick;ctx.stroke()
+      open()
       ctx.restore()
       ctx.beginPath();land.forEach(ring)
       ctx.globalAlpha=solid*.55*fade;ctx.strokeStyle='#5d4034';ctx.lineWidth=.8;ctx.stroke()
@@ -137,6 +140,7 @@ export function britainMap(draw){
       letters=type
       ctx.font=`${font} ${letters}px ${serif}`;ctx.textAlign='center';spread(true)
       for(const r of list){
+        if(font[0]==='6'&&view.cover?.has(r))continue
         vector(...r.at,globe,spot,0);place(spot,0,at)
         const [x,y,z]=at,room=r.room*size
         if(z<.1||x<0||x>w||y<0||y>h)continue
@@ -256,5 +260,9 @@ export function britainMap(draw){
     campaigns.controls(army,api)
     mark(marked??map.periods.at(-1))
   }
-  return {load,base,places,controls}
+  // Both islands belong to this map while it knows their realms, see cover.js.
+  const cover=(years,size)=>{
+    if(map&&years&&period(map.periods,years,true).realms.length)return outline(size>70&&detail?detail.land:map.land)
+  }
+  return {load,base,places,controls,cover}
 }

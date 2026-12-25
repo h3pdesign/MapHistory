@@ -1,0 +1,35 @@
+# Maulbronn, abbey of the Cistercians and school. The names follow the present buildings.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|1147||~|-||poly:8.810004,49.001118 8.810541,49.001319 8.811821,49.001504 8.812537,49.001739 8.813816,49.002091 8.814200,49.001990 8.814251,49.001034 8.813663,49.000899 8.813151,49.000631 8.812281,49.000412 8.810848,49.000060 8.810541,49.000077
+g|9|1850||~|-||built:maulbronn_today,14
+r|3|1850|||-||net:main
+r|3|1700||~|-||net:8.808238,49.001504 8.817962,49.003854 8.817962,48.998146 8.808238,48.998146
+h|0|1200|||Tiefer See||waters:3000|A pond of the monks, now for swimming.|Ein Teich der Mönche, heute ein Schwimmbad.
+w|0|1250|||Abbey wall|Klostermauer|wall:8.813254,49.001907+wall:8.810285,49.000664+wall:8.814226,49.001235+wall:8.811616,49.000211|A closed wall is recorded around 1250. It was extended in the 14th century.|Um 1250 ist eine geschlossene Mauer bezeugt. Im 14. Jahrhundert wurde sie erweitert.
+x|3|1700||~|-||at:8.811067,49.000189,83+at:8.811104,49.001322,61+at:8.814206,49.001708,426+at:8.811619,49.000284,86+at:8.810697,49.000398,60+at:8.813764,49.002019,75+at:8.810584,49.000158,121+at:8.811405,49.000976,53+at:8.811149,49.001384,40+at:8.810228,49.001019,294+at:8.814028,49.002036,260+at:8.810864,49.000158,78+at:8.811323,49.001163,65+at:8.810648,49.000272,205+at:8.811828,49.001447,58+at:8.810836,49.000319,149+at:8.813980,49.001597,195+at:8.811932,49.001490,43+at:8.811406,49.001410,117
+t|0|1178|||Abbey church|Klosterkirche|at:8.812874,49.000927,2035|Consecrated in 1178. The vaults are of 1424.|1178 geweiht. Die Gewölbe sind von 1424.
+x|1|1215|||Paradise (porch)|Paradies (Vorhalle)|l:8.812424,49.000832
+x|0|1201|||Cloister and monks’ buildings|Kreuzgang und Klausur|at:8.812795,49.001344,3672|Built from about 1200 until the late 14th century. A Protestant school since 1556.|Von etwa 1200 bis ins späte 14. Jahrhundert gebaut. Seit 1556 evangelische Schule.
+a|2|1201|||Cloister garth|Kreuzgarten|at:8.812826,49.001192,613
+x|2|1201|||Refectory of the lay brothers|Laienrefektorium|l:8.812358,49.001336
+x|1|1225|||Refectory of the monks|Herrenrefektorium|l:8.812639,49.001453
+x|3|1201|||Fountain house|Brunnenhaus|l:8.812793,49.001285
+x|1|1512|||Ephorate, once the infirmary|Ephorat, einst Krankenhaus|at:8.813686,49.001555,468
+b|1|1588|||Hunting lodge of the dukes|Herzogliches Jagdschloss|at:8.813520,49.001865,364|On the cellars of an older building, probably the house of the abbot.|Über den Kellern eines älteren Baus, wohl des Abtshauses.
+f|1|1300||~|Faust Tower|Faustturm|at:8.814202,49.001040,48|The magician Faust is said to have lived at the abbey around 1516.|Der Magier Faust soll sich um 1516 im Kloster aufgehalten haben.
+f|1|1441||~|Haspel Tower|Haspelturm|at:8.809990,49.001103,60
+f|2|1400||~|Mill tower|Mühlturm|at:8.811238,49.001398,43
+x|1|1400|||Mill|Klostermühle|at:8.810912,49.001273,662
+x|2|1440|||Fruit loft and milking barn|Eichelboden und Melkstall|at:8.810375,49.001204,403
+x|2|1450|||Steward’s house|Speisemeisterei|at:8.811313,49.001253,160+at:8.811489,49.001275,168
+x|1|1210|||Great store with cellar and press|Fruchtkasten mit Keller und Kelter|at:8.811907,49.000459,1129|Of the early 13th century, raised by a storey in 1580.|Aus dem frühen 13. Jahrhundert, 1580 aufgestockt.
+x|1|1400||~|Stables, now town hall|Marstall, heute Rathaus|at:8.810762,49.000749,422
+x|2|1550|||Servants’ house|Gesindehaus|at:8.811475,49.001105,303
+x|2|1742|||Office of the bursar|Kameralamt|at:8.811558,49.000932,212
+x|2|||~|Oat store|Haberkasten|at:8.810663,49.000923,443
+x|2|||~|Bakery|Pfisterei|at:8.811031,49.001026,217
+x|2|||~|Smithy|Schmiede|at:8.810497,49.000521,391
+x|2|||~|Wheelwright|Wagnerei|at:8.810560,49.000398,114
+x|2|||~|Cooperage|Küferei|at:8.811409,49.000260,265
+x|2|||~|Winegrower’s house|Weingartmeisterei|at:8.812411,49.000572,283
+f|1|1250||~|Gate|Klostertor|at:8.810604,49.000083,48

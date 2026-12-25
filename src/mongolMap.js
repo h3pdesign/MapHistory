@@ -1,5 +1,6 @@
-import {begin,free,tappable,read,shape,slim,strength,vector,vectors,town,write,veil} from './vectorMap.js'
+import {aside,begin,free,tappable,read,shape,slim,strength,vector,vectors,town,write,veil} from './vectorMap.js'
 import {softEdge} from './softEdge.js'
+import {outline} from './cover.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
 import {SEA,rounded} from './curve.js'
@@ -93,16 +94,18 @@ export function mongolMap(draw){
     if(note&&year)caption(year)
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
-    if(fade)for(const {tint,id} of realms){
+    const paint=ours=>()=>{for(const {tint,id} of realms){
+      const mongol=steppe({tint})
+      if(mongol!==ours)continue
       const rings=(close&&found.fine||found.shapes)[id].filter(seen)
       if(!rings.length)continue
-      const mongol=steppe({tint})
       ctx.beginPath()
       rings.forEach(ring)
       ctx.globalAlpha=alpha*(mongol?.3:.2);ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
       ctx.globalAlpha=alpha*(mongol?.6:.45);ctx.fillStyle=tints[tint];ctx.fill('evenodd')
       ctx.globalAlpha=solid*(mongol?.85:.5)*fade;ctx.strokeStyle=mongol?ink.edge:ink.border;ctx.lineWidth=mongol?1.3:.7;ctx.stroke()
-    }
+    }}
+    if(fade){aside(ctx,view,paint(false));paint(true)()}
     const near=Math.max(0,Math.log2(size/6)),width=Math.min(3,1+near*.4),kinds=[[],[],[],[]]
     if(!view.noRoutes&&!(view.years?.[0]>SILK))for(const r of close&&map.fine||map.routes)if((r.kind===0||r.kind===2||size>7)&&seen(r))kinds[r.kind].push(r)
     kinds.forEach((lines,i)=>tappable(view,known[i],{lines,quiet:true}))
@@ -170,7 +173,7 @@ export function mongolMap(draw){
     function names(mongol){
       ctx.textAlign='center'
       for(const r of realms){
-        if(steppe(r)!==mongol||view.cover?.has(r)||view.together&&boxes.named?.has(r.name[german]))continue
+        if(steppe(r)!==mongol||(mongol?view.cover?.has(r):view.cover?.hides(r))||view.together&&boxes.named?.has(r.name[german]))continue
         const letters=Math.min(22,(mongol?11:8.5)+near*(mongol?2.4:1.9)),room=r.reach*size
         vector(...r.at,globe,spot,0);place(spot,0,at)
         const [x,y,z]=at
@@ -258,5 +261,12 @@ export function mongolMap(draw){
     host.append(key)
     draw()
   }
-  return {load,base,places,controls}
+  // The lands of the Mongols, which lead over other maps of these years, see cover.js.
+  function cover(years,size){
+    const {found,year,realms}=map?current({years,together:true}):{realms:[]}
+    if(!realms.length)return
+    const kept=size>40&&found.fine?'fine':'shapes',key=kept+year
+    return outline((found.led??={})[key]??=realms.filter(steppe).flatMap(r=>found[kept][r.id]))
+  }
+  return {load,base,places,controls,cover,neighbours:true}
 }

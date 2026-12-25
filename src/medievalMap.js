@@ -4,6 +4,8 @@ import {language} from './i18n.js'
 import {rounded} from './curve.js'
 
 // Europe around 1400: realms, named routes and towns. The roads are those of roads.js. scripts/medieval.py builds the data.
+// In the view of all maps the borders are those of the nearest year in stages of map.json, each with files of its own from
+// scripts/stages.py, such as 1310.json and 1310-detail.json.
 // renaissanceMap.js draws Europe in 1494 with it and gives its own notes and marks for towns.
 const tints=['#c98a63','#8faa6c','#d6b85f','#7fa48f','#b78fa6','#8fa3bf']
 const ink={road:'#8c2f1c',route:'#1f4e5f',border:'#5d4034',empire:'#7a3b78',text:'#33211a',realm:'#6b2f20',halo:'#fbf5e4',see:'#5b3a7a',hanse:'#1f6f78',pass:'#6b5a43'}
@@ -29,30 +31,45 @@ function mark(notes){
   if(/\b[hk]\b/.test(notes))return ['square',ink.hanse]
   if(/\bs\b/.test(notes))return ['dot',ink.see]
 }
-export function medievalMap(draw,style={folder:'medieval',about,mark}){
+export function medievalMap(draw,style={folder:'medieval',year:1400,about,mark}){
   const at=[0,0,0],spot=new Float32Array(3)
-  let map,detail,loading,wanted=false
+  const sheets=new Map()
+  let map,loading,held
   function load(){
     return loading??=read(style.folder+'/map').then(data=>{
       map={
-        realms:data.realms.map(([en,de,lon,lat,tint,rings])=>({en,de,at:[lon,lat],tint,rings:rings.map(r=>shape(r,1000))})),
-        borders:data.borders.map(b=>shape(b,1000,1)),
+        ...lands(data),file:'detail',unit:10000,stages:data.stages,
         routes:data.routes.map(([en,de,line])=>{
           const way=rounded(shape(line,1000))
           return {en,de,line:way,about:{names:[en,de],kind:'j',colour:ink.route,points:way.points}}
         }),
         places:data.places.map(([rank,lon,lat,en,de,notes])=>({rank,en,de,notes,mark:style.mark(notes),points:[lon,lat]}))
       }
-      for(const r of map.realms)r.reach=Math.max(0,...r.rings.map(x=>x.reach))
     }).catch(error=>{loading=null;throw error})
   }
-  function refine(){
-    if(wanted)return
-    wanted=true
-    read(style.folder+'/detail').then(data=>{
-      detail={realms:data.realms.map(rings=>rings.map(r=>shape(r,10000)))}
+  function lands(data){
+    const realms=data.realms.map(([en,de,lon,lat,tint,rings])=>({en,de,at:[lon,lat],tint,rings:rings.map(r=>shape(r,1000))}))
+    for(const r of realms)r.reach=Math.max(0,...r.rings.map(x=>x.reach))
+    return {realms,borders:data.borders.map(b=>shape(b,1000,1))}
+  }
+  // The borders to draw, or those before while a file loads.
+  function sheet({together,years}){
+    if(!together||!years||!map.stages)return map
+    const year=map.stages.reduce((best,y)=>Math.abs(y-years[1])<Math.abs(best-years[1])?y:best)
+    if(year===style.year)return held=map
+    if(!sheets.has(year)){
+      sheets.set(year,null)
+      read(style.folder+'/'+year).then(data=>{sheets.set(year,{...lands(data),file:year+'-detail',unit:1000});draw()}).catch(()=>sheets.delete(year))
+    }
+    return sheets.get(year)?held=sheets.get(year):held||map
+  }
+  function refine(now){
+    if(now.wanted)return
+    now.wanted=true
+    read(style.folder+'/'+now.file).then(data=>{
+      now.detail={realms:data.realms.map(rings=>rings.map(r=>shape(r,now.unit)))}
       draw()
-    }).catch(()=>{wanted=false})
+    }).catch(()=>{now.wanted=false})
   }
   // The named ways of the medieval map run on its roads, so either switch hides them.
   const bare=view=>view.noRoutes||view.noRoads&&style.folder==='medieval'
@@ -61,12 +78,13 @@ export function medievalMap(draw,style={folder:'medieval',about,mark}){
     if(!map)return
     const {ctx,finish}=softEdge(screen,view,style.folder)
     const {size,seen,line,ring}=begin(ctx,view),fade=veil(size),alpha=view.alpha*fade,solid=strength(view.alpha)
-    if(size>55)refine()
-    const fine=size>55&&detail,near=Math.max(0,Math.log2(size/8))
+    const now=sheet(view)
+    if(size>55)refine(now)
+    const fine=size>55&&now.detail,near=Math.max(0,Math.log2(size/8))
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
-    map.realms.forEach((r,i)=>{
-      const rings=(fine?detail.realms[i]:r.rings).filter(seen)
+    now.realms.forEach((r,i)=>{
+      const rings=(fine?fine.realms[i]:r.rings).filter(seen)
       if(!rings.length)return
       ctx.beginPath()
       rings.forEach(ring)
@@ -87,7 +105,7 @@ export function medievalMap(draw,style={folder:'medieval',about,mark}){
         ctx.stroke()
       }
     }
-    const borders=map.borders.filter(seen),thick=Math.min(2,.9+near*.22)
+    const borders=now.borders.filter(seen),thick=Math.min(2,.9+near*.22)
     // The course is only known roughly, so a wide soft band replaces the line close up.
     stroke(borders.filter(b=>b.kind===0),ink.border,thick+Math.max(0,near-3)*3,near>3?.16:.12)
     stroke(borders.filter(b=>b.kind===0),ink.border,thick,near>4?.5:.8,[7,3,1.5,3])
@@ -159,7 +177,7 @@ export function medievalMap(draw,style={folder:'medieval',about,mark}){
     ctx.globalAlpha=solid*Math.max(.45,Math.min(.95,1.6-size/130))
     ctx.font=`600 ${letters}px ${serif}`
     spacing(ctx,letters*.14)
-    for(const r of map.realms){
+    for(const r of sheet(view).realms){
       if(!r.en||view.cover?.has(r)||view.together&&taken.named?.has(t(r.en,r.de)))continue
       vector(...r.at,globe,spot,0);place(spot,0,at)
       const [x,y,z]=at,room=r.reach*size
