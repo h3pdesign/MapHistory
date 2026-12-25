@@ -32,8 +32,9 @@ INDEX,NOTES = 2048,64
 # ý National Socialism and Communism,
 # ŵ Goethe, Schiller and their circle,
 # œ culture and art, ŝ German inventors and industrialists, ŷ world's fairs,
-# ŧ steam engine, đ diesel engine, ř rockets, ā Easter Island.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâýŵœŝŷŧđřā'
+# ŧ steam engine, đ diesel engine, ř rockets, ā Easter Island,
+# ħ Hawaii, ţ Tahiti and the Society Islands.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâýŵœŝŷŧđřāħţ'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -396,6 +397,11 @@ for i,r in enumerate(events):
 for i,r in enumerate(events):
     if 'ā' not in r[2] and r[3]!='x' and '9' not in r[2] and (-109.6<=r[5]<=-109.1 and -27.3<=r[6]<=-27 or re.search(r"\b(?:Easter Island|Rapa Nui)\b",r[9])):
         events[i]=(*r[:2],r[2]+'ā',*r[3:])
+# Hawaii and Tahiti with the Society Islands in the same way.
+for i,r in enumerate(events):
+    if r[3]!='x' and '9' not in r[2]:
+        add=''.join(mark for mark,here in (('ħ',-160.7<=r[5]<=-154.6 and 18.8<=r[6]<=22.4 or re.search(r"\b(?:Hawai|Pearl Harbor)",r[9])),('ţ',-152.5<=r[5]<=-149 and -18<=r[6]<=-16 or 'Tahiti' in r[9])) if here and mark not in r[2])
+        if add:events[i]=(*r[:2],r[2]+add,*r[3:])
 # The Hittites: Anatolia and northern Syria until the end of the Neo-Hittite kingdoms, and events of that time anywhere that name them.
 hittite=re.compile(r"Hittit|\bHatt[iu]|Mitanni|Kadesh|Anatolia|Sea Peoples")
 for i,r in enumerate(events):

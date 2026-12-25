@@ -1,0 +1,21 @@
+TaMaupiti -152.26 -16.445 Maupiti
+TaMarquesas -140.1 -8.92 Nuku Hiva, Marquesas
+TaTaputapuatea -151.373 -16.8355 Taputapuātea, Raiatea
+TaBoraBora -151.748 -16.5 Bora Bora
+TaMatavai -149.5 -17.5 Matavai Bay, Tahiti~Bucht von Matavai, Tahiti
+TaHitiaa -149.306 -17.6 Hitiʻaʻa, Tahiti
+TaMahaiatea -149.4766 -17.7771 Mahaiatea, Papara
+TaPointVenus -149.4945 -17.4951 Point Venus, Tahiti
+TaTautira -149.1604 -17.7458 Tautira, Tahiti
+TaHuahine -151.0361 -16.7153 Fare, Huahine
+TaFeiPi -149.606 -17.637 Punaʻauia, Tahiti
+TaPapaoa -149.5269 -17.5227 Papaʻoa, ʻĀrue
+TaPapeete -149.567 -17.538 Papeete, Tahiti
+TaMahaena -149.3106 -17.5774 Mahaena, Tahiti
+TaMaeva -150.992 -16.704 Maeva, Huahine
+TaFautaua -149.511 -17.5954 Fautaua, Tahiti
+TaAtimaono -149.4596 -17.7744 Atimaono, Tahiti
+TaRaiatea -151.488 -16.7866 Tevaitoa, Raiatea
+TaMoruroa -138.9 -21.83 Moruroa
+TaFaaa -149.6114 -17.5567 Faʻaʻā, Tahiti
+TaTeahupoo -149.251 -17.8569 Teahupoʻo, Tahiti

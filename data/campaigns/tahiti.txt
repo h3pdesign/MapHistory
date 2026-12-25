@@ -1,0 +1,41 @@
+# History of Tahiti and the Society Islands: settlement, mission, wars and world wars. Format in scripts/campaigns.py.
+# Wallis, Bougainville, Cook, Tupaia, the Bounty and later voyages are expeditions. Main source for the wars: E. Caillot, Histoire de la
+# Polynésie orientale (1910), https://archive.org/details/histoiredelapoly00cail. Courses between the stops are approximate.
+title | Voyages and wars | Fahrten und Kriege
+side M | #1b6d9c | Missionaries | Missionare
+side K | #8f6a00 | Pōmare II | Pōmare II.
+side O | #7b5a4c | Followers of the old gods | Anhänger der alten Götter
+side T | #b3202c | Tahitians against France | Tahitianer gegen Frankreich
+side F | #1d4f9e | French | Franzosen
+side W | #2e7a49 | Workers from China | Arbeiter aus China
+side G | #4a4a4a | German squadron | Deutsches Geschwader
+side A | #3f7d5c | Americans | Amerikaner
+
++ polynesia/settlement
+= duff | 1796-1797 | 40,-10,.9 | 1796–97 The Duff | 1796–97 Die Duff
+M s 1796-1797 | The Duff brings the mission | Die Duff bringt die Mission | 24 September 1796 – 4 March 1797 | 24. September 1796 – 4. März 1797 | Portsmouth -1.1,50.7; Cape Verde -23.4,14.8; Rio de Janeiro -43.1,-23.1; 0,-39; 80,-42; 150,-47; 190,-45; 212,-30; Tahiti 210.48,-17.47
+= pomare | 1808-1815 | -149.65,-17.6,300 | 1808–15 Pōmare II wins Tahiti | 1808–15 Pōmare II. gewinnt Tahiti
+K r 1808 | Pōmare flees to Moorea | Pōmare flieht nach Moorea | December 1808 | Dezember 1808 | Matavai -149.51,-17.495; -149.65,-17.47; Papetōʻai -149.87,-17.485
+K s 1815 | Return from Moorea | Rückkehr von Moorea | 1815 | 1815 | Papetōʻai -149.87,-17.485; -149.75,-17.45; Pare -149.55,-17.515
+K a 1815 | To Punaʻauia | Nach Punaʻauia | November 1815 | November 1815 | Pare -149.55,-17.53; Faʻaʻā -149.605,-17.56; Feʻi Pī -149.606,-17.632
+O a 1815 | Upufara from Papara | Upufara aus Papara | 12 November 1815 | 12. November 1815 | Papara -149.51,-17.75; Pāʻea -149.585,-17.69; Feʻi Pī -149.606,-17.64
+= francotahitian | 1844-1846 | -149.5,-17.63,260 | 1844–46 War against France | 1844–46 Krieg gegen Frankreich
+F s 1844 | Bruat to Mahaena | Bruat nach Mahaena | 13–17 April 1844 | 13.–17. April 1844 | Papeete -149.575,-17.525; -149.54,-17.48; Matavai -149.505,-17.485; -149.4,-17.47; -149.28,-17.52; Mahaena -149.295,-17.575
+F a 1844 | March to Haʻapape | Marsch nach Haʻapape | 29–30 June 1844 | 29.–30. Juni 1844 | Papeete -149.567,-17.54; ʻĀrue -149.525,-17.525; Haʻapape -149.49,-17.515; Māhina -149.47,-17.51
+T a 1844 | From Punaʻauia against Papeete | Von Punaʻauia gegen Papeete | June 1844 | Juni 1844 | Punaʻauia -149.6,-17.635; Faʻaʻā -149.605,-17.56; Papeete -149.578,-17.545
+F s 1846 | Bonard to Huahine | Bonard nach Huahine | January 1846 | Januar 1846 | Papeete -149.575,-17.525; -149.9,-17.4; -150.8,-16.85; Maeva -150.975,-16.69
+T a 1846 | Night attack on Papeete | Nachtangriff auf Papeete | 19–22 March 1846 | 19.–22. März 1846 | Papenoʻo -149.425,-17.52; Haʻapape -149.49,-17.52; Papeete -149.56,-17.54
+F a 1846 | To Papenoʻo | Nach Papenoʻo | 9–10 May 1846 | 9.–10. Mai 1846 | Papeete -149.567,-17.54; ʻĀrue -149.525,-17.528; Haʻapape -149.49,-17.52; Papenoʻo -149.425,-17.52
+F a 1846 | To Punaruʻu | Nach Punaruʻu | 28–30 May 1846 | 28.–30. Mai 1846 | Papeete -149.57,-17.545; Faʻaʻā -149.603,-17.563; Punaruʻu -149.595,-17.637
+F a 1846 | The climb to Fautaua | Der Aufstieg nach Fautaua | December 1846 | Dezember 1846 | Papeete -149.562,-17.538; Fautaua valley -149.545,-17.56; Fautaua fort -149.511,-17.595
+= raiatea | 1897 | -151,-17,110 | 1897 War of Raiatea | 1897 Krieg von Raiatea
+F s 1897 | French ships to Raiatea | Französische Schiffe nach Raiatea | January 1897 | Januar 1897 | Papeete -149.575,-17.525; -150,-17.3; -151,-16.95; Uturoa -151.43,-16.73; -151.47,-16.7; Tevaitoa -151.51,-16.785
+= cotton | 1865 | 170,0,1.6 | 1865 Chinese workers | 1865 Chinesische Arbeiter
+W s 1865 | The Ferdinand Brumm from Hong Kong | Die Ferdinand Brumm aus Hongkong | arrived 25 March 1865 | Ankunft am 25. März 1865 | Hong Kong 114.2,22.2; 122,20.5; 145,28; 180,25; 205,0; 209.9,-17.3; 209.95,-17.85; Atimaono 210.53,-17.8
+= spee | 1914 | -145,-16,2.6 | 1914 Spee crosses the Pacific | 1914 Spee im Pazifik
+G s 1914 | Scharnhorst and Gneisenau | Scharnhorst und Gneisenau | 14 September – 12 October 1914 | 14. September – 12. Oktober 1914 | Apia -171.75,-13.75; Suwarrow -163.1,-13.1; Bora Bora -151.8,-16.5; Papeete -149.6,-17.5; Nuku Hiva -140.1,-9.0; Easter Island -109.45,-27.1
+= freefrance | 1941-1942 | 130,-10,1.2 | 1941–42 Volunteers to Bir Hakeim | 1941–42 Freiwillige nach Bir Hakeim
+F s 1941 | The Pacific Battalion | Das Pazifikbataillon | 21 April – summer 1941 | 21. April – Sommer 1941 | Papeete 210.4,-17.5; Nouméa 166.4,-22.4; Sydney 151.3,-33.9; 146.8,-40; 114,-36; Fremantle 115.5,-32.1; Ceylon 80,5.5; Aden 45,12.3; Suez 32.55,29.8
+F a 1941-1942 | To Bir Hakeim | Nach Bir Hakeim | 1941–June 1942 | 1941–Juni 1942 | Suez 32.5,30; Cairo 31.25,30.05; El Alamein 28.95,30.8; Tobruk 23.95,32.05; Bir Hakeim 23.48,31.59
+= bobcat | 1942 | -115,10,1.8 | 1942 Convoy to Bora Bora | 1942 Geleitzug nach Bora Bora
+A s 1942 | Convoy of Operation Bobcat | Geleitzug der Operation Bobcat | January – 17 February 1942 | Januar – 17. Februar 1942 | Charleston -79.7,32.6; -74.3,20.3; Panama -79.85,9.5; Panama Pacific -79.5,8.7; -95,2; -125,-9; Bora Bora -151.8,-16.5

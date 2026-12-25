@@ -1,0 +1,38 @@
+# More sites from Wikidata (CC0, December 2026), without a text: group | year, empty if not recorded | longitude and
+# latitude | item, OS for a place of OpenStreetMap | name | German name if it differs. Groups are those of data/tahiti.txt.
+C||-149.61560,-17.61600|Q110481871|Cemetery Saint-Étienne de Punaauia|Friedhof Saint-Étienne de Punaauia
+C||-149.58139,-17.54778|Q21008220|Cemetery Uranie|Friedhof Uranie
+C||-149.52430,-17.52450|Q110477553|Cemetery catholique d’Arue|Friedhof catholique d’Arue
+C||-149.77300,-17.52320|Q3378313|Lighthouse of Moorea|Leuchtturm von Moorea
+K||-149.59430,-17.66598|Q109994139|Chapel Papehue|Kapelle Papehue
+K||-149.50943,-17.51958|Q60382554|Chapel Saint-Louis des Armées, ʻĀrue|Kapelle Saint-Louis des Armées, ʻĀrue
+K||-149.30832,-17.66988|Q109682093|Church Faaone|Kirche Faaone
+K||-149.56008,-17.54186|Q38389319|Church Maria no te Hau de Papeete|Kirche Maria no te Hau de Papeete
+K||-151.44324,-16.73001|Q38414867|Church Saint-André d’Uturoa|Kirche Saint-André d’Uturoa
+K||-149.25446,-17.85567|Q26988113|Church Saint-Benoît de Teahupoo|Kirche Saint-Benoît de Teahupoo
+K||-151.50250,-16.58130|Q38488773|Church Saint-Clément de Patio|Kirche Saint-Clément de Patio
+K||-149.30930,-17.72590|Q38384076|Church Saint-Cœur-de-Marie de Taravao|Kirche Saint-Cœur-de-Marie de Taravao
+K||-149.58408,-17.69119|Q26833930|Church Saint-François-Xavier de Paea|Kirche Saint-François-Xavier de Paea
+K||-149.43205,-17.77179|Q38630192|Church Saint-Jean-Baptiste de Mataiea|Kirche Saint-Jean-Baptiste de Mataiea
+K||-149.60579,-17.55863|Q38644326|Church Saint-Joseph de Faaa|Kirche Saint-Joseph de Faaa
+K||-149.82380,-17.50300|Q38644341|Church Saint-Joseph de Paopao|Kirche Saint-Joseph de Paopao
+K||-149.50520,-17.76210|Q60389276|Church Saint-Michel de Papara|Kirche Saint-Michel de Papara
+K||-149.79038,-17.55639|Q133768009|Church Saint-Patrice d’Afareaitu|Kirche Saint-Patrice d’Afareaitu
+K||-149.47800,-17.50590|Q60389591|Church Saint-Paul de Mahina|Kirche Saint-Paul de Mahina
+K||-149.33770,-17.54710|Q60389708|Church Saint-Pierre-Chanel de Tiarei|Kirche Saint-Pierre-Chanel de Tiarei
+K||-151.51210,-16.66730|Q60391620|Church Saint-Pierre-Célestin de Poutoru|Kirche Saint-Pierre-Célestin de Poutoru
+K||-151.75039,-16.50705|Q46464728|Church Saint-Pierre-Célestin de Vaitape|Kirche Saint-Pierre-Célestin de Vaitape
+K||-149.61550,-17.61580|Q38570279|Church Saint-Étienne de Punaauia|Kirche Saint-Étienne de Punaauia
+K||-149.87010,-17.56440|Q60383793|Church Sainte-Famille de Haapiti|Kirche Sainte-Famille de Haapiti
+K||-149.29208,-17.81578|Q38566273|Church Sainte-Thérèse de Vairao|Kirche Sainte-Thérèse de Vairao
+K||-149.54430,-17.53440|Q60383850|Church Sainte-Trinité de Pirae|Kirche Sainte-Trinité de Pirae
+K||-149.35439,-17.75427|Q38512020|Church Sainte-Élisabeth de Papeari|Kirche Sainte-Élisabeth de Papeari
+K|1984|-149.55600,-17.53660|Q925963|Mormon temple of Tahiti|Mormonentempel von Tahiti
+K||-151.75052,-16.50709|Q60391622|Old church Saint-Pierre-Célestin, Vaitape|Alte Kirche Saint-Pierre-Célestin, Vaitape
+K||-151.75148,-16.50510|Q38387324|Protestant church of Vaitape|Protestantische Kirche von Vaitape
+K||-149.54464,-17.53016|Q60428558|Temple Thabor, Pirae|Tempel Thabor, Pirae
+N||-151.02167,-16.68722|Q1431508|Airport of Huahine|Flughafen von Huahine
+N||-152.24333,-16.42639|Q652443|Airport of Maupiti|Flughafen von Maupiti
+N|1967|-149.76222,-17.48944|Q120326|Airport of Moorea|Flughafen von Moorea
+N|1962|-151.46600,-16.72300|Q1432553|Airport of Raiatea|Flughafen von Raiatea
+N||-149.56800,-17.54000|Q16899356|Pearl Museum|Perlenmuseum

@@ -1,8 +1,9 @@
 import {begin,course,free,read,shape,strength,town,vectors,write} from './vectorMap.js'
 import {language} from './i18n.js'
+import {campaignMap} from './campaignMap.js'
 
-// The map of a small island: its true coast and every site on it, each with the sign of its group. Malta and Easter
-// Island describe themselves in maltaMap.js and rapanuiMap.js:
+// The map of a small island or a chain of them: the true coast and every site, each with the sign of its group. Malta,
+// Easter Island, Hawaii and Tahiti describe themselves in maltaMap.js, rapanuiMap.js, hawaiiMap.js and tahitiMap.js:
 //   file      data in public, built by a script such as scripts/malta.py: kinds, coast and sites
 //   groups    colour, names and drawing of each group. A drawing lies within 5 units around the middle
 //   periods   years, names, and view as longitude, latitude and zoom
@@ -10,6 +11,9 @@ import {language} from './i18n.js'
 //   note      text under the list of groups in both languages, from the number of sites
 //   closing   how far a plain colour covers the land close up: 1 where the globe shows another coast there, less
 //             where the relief of the globe should stay visible
+//   wide      how much earlier the sites show, 1 for a single island, more for a chain seen from farther away
+//   routes    campaign file of data/campaigns whose routes lie under the sites
+//   mended    false where the relief of the globe already has the true coast
 //   prepare   makes shapes from further data of the file, once
 //   ground    draws these on the land, beneath the coast and the sites, in every frame. A group without sites is a
 //             button for a part of them: `hidden` holds the groups that are switched off
@@ -25,11 +29,19 @@ export function site({kinds},[kind,,,,dates,lon,lat,[en,de=en],text,source]){
   return {names:[en,de],points:[lon,lat],record:[lon,lat,en,dates,['',0,0,''],[name,german],text||null,typeof source==='string'?['https://www.wikidata.org/wiki/'+source]:source]}
 }
 
-export const islandMap=({file,groups,periods,places,note,prepare,ground,closing=1})=>draw=>{
+// Islands of less than about five kilometres, which the relief of the globe can miss. A map can fill them in `ground`.
+export const islets=({coast})=>coast.filter(ring=>{
+  let x=0,y=0,w=0,s=0,e=0,n=0
+  for(let i=2;i<ring.length;i+=2){x+=ring[i];y+=ring[i+1];w=Math.min(w,x);e=Math.max(e,x);s=Math.min(s,y);n=Math.max(n,y)}
+  return Math.max(e-w,n-s)<5000
+}).map(ring=>shape(ring,1e5))
+
+export const islandMap=({file,groups,periods,places,note,prepare,ground,closing=1,wide=1,mended=true,routes})=>draw=>{
+  const ways=routes&&campaignMap(draw,routes)
   const at=[0,0,0],hidden=new Set(),pictures=new Map(),shapes={}
   let map,loading
   function load(){
-    return loading??=read(file).then(data=>{
+    return loading??=Promise.all([read(file),ways?.load()]).then(([data])=>{
       map={coast:data.coast.map(ring=>shape(ring,1e5)),more:prepare?.(data),spots:course(data.sites.map(s=>[s[5],s[6]])),
         list:data.sites.map(s=>({s,group:data.kinds[s[0]][0],level:s[1],place:site(data,s)}))}
       draw()
@@ -54,9 +66,9 @@ export const islandMap=({file,groups,periods,places,note,prepare,ground,closing=
   }
   function base(ctx,view){
     if(!map)return
-    const {place,seen,size,line,ring}=begin(ctx,view),{years,together,w,h}=view,near=reach(size,together)
+    const {place,seen,size,line,ring}=begin(ctx,view),{years,together,w,h}=view,near=reach(size,together)*wide
     for(const item of map.list)item.at=null
-    if(!seen(map.spots)||size<steps[0])return
+    if(!seen(map.spots)||size*wide<steps[0])return ways?.base(ctx,view)
     ctx.save()
     ctx.globalAlpha=strength(view.alpha)
     // The outlines of the other maps are coarse at this scale.
@@ -74,11 +86,11 @@ export const islandMap=({file,groups,periods,places,note,prepare,ground,closing=
       for(const [wide,part] of bands){ctx.globalAlpha=full*part;ctx.lineWidth=wide*size;ctx.stroke()}
       ctx.restore()
     }
-    mend('#2a6e74',[[.024,.35],[.018,.55],[.012,1]],true)
+    if(mended)mend('#2a6e74',[[.024,.35],[.018,.55],[.012,1]],true)
     // Among other maps the coast is put right before the sites appear.
-    if(near<steps[0]){ctx.restore();return}
+    if(near<steps[0]){ctx.restore();return ways?.base(ctx,view)}
     if(!together){
-      mend('#d8c493',[[.012,.3],[.008,.5],[.005,1]])
+      if(mended)mend('#d8c493',[[.012,.3],[.008,.5],[.005,1]])
       ctx.beginPath();for(const land of map.coast)if(seen(land))ring(land)
       ctx.fillStyle='rgba(246,236,208,.62)';ctx.fill()
       // For the same reason land closes over it as the view comes near.
@@ -88,6 +100,7 @@ export const islandMap=({file,groups,periods,places,note,prepare,ground,closing=
     ground?.(ctx,view,map.more,{seen,size,near,line,ring,hidden,draw})
     ctx.beginPath();for(const land of map.coast)if(seen(land))line(land,true)
     ctx.strokeStyle='#6b5a3c';ctx.lineWidth=1.1;ctx.stroke()
+    if(ways){const full=ctx.globalAlpha;ctx.restore();ways.base(ctx,view);ctx.save();ctx.globalAlpha=full}
     const v=vectors(map.spots,view.globe),full=ctx.globalAlpha
     // From the last to the first, so that the best known lie on top.
     for(let i=map.list.length-1;i>=0;i--){
@@ -110,6 +123,7 @@ export const islandMap=({file,groups,periods,places,note,prepare,ground,closing=
   // Names take the space that is left, the best known sites first.
   function names(ctx,view,taken=[]){
     if(!map)return
+    ways?.places(ctx,view,taken)
     const german=Number(language==='de'),{w,h}=view,list=map.list.filter(item=>item.at)
     for(const {at:[x,y,r],level} of list)if(level<3)taken.push([x-r,y-r,x+r,y+r])
     ctx.save()
@@ -154,6 +168,7 @@ export const islandMap=({file,groups,periods,places,note,prepare,ground,closing=
     host.append(make('div','atlasHeading',german?'Zeitalter':'Periods'),list,make('div','atlasHeading',german?'Arten':'Kinds'),key,
       make('small','stoneNote',note(count)[german]),
       make('div','atlasHeading',german?'Gebiete':'Areas'),views)
+    if(ways){const list=make('div','');ways.controls(list,api);host.append(list)}
   }
-  return {load,base,places:names,controls}
+  return {load,base,places:names,controls,...ways&&{settle:ways.settle,pick:ways.pick,voyage:ways.voyage}}
 }
