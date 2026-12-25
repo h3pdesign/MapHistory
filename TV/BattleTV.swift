@@ -387,6 +387,9 @@ private struct Battlefield: View {
     let tr:Lang
     @AppStorage(BattleTone.key) private var tone=""
     private static let badge=CGSize(width:62,height:28)
+    /// Where the names of places stood in the last picture: at their place, above or below. No entry means no room.
+    private final class Spots {var at:[Int:CGFloat]=[:]}
+    @State private var spots=Spots()
     var body: some View {
         let colours=model.original ? BattleTone.untouched:BattleTone.named(tone)
         ZStack {
@@ -458,15 +461,30 @@ private struct Battlefield: View {
                 ctx.stroke(swords,with:.color(Color(hex:"#8f1d00")),style:StrokeStyle(lineWidth:3.5,lineCap:.round))
             }
         }
-        for place in battle.places {
+        let signs=battle.sea==nil ? badges(ctx,battle,t,point):[:]
+        var taken=signs.values.map { $0.insetBy(dx:-4,dy:-3) }
+        for (i,place) in battle.places.enumerated() {
             let p=point(place.x,place.y)
             let label=ctx.resolve(Text(tr(place.name)).font(.system(size:19,weight:.semibold)).foregroundStyle(Color.ink)),s=label.measure(in:size)
-            let box=CGRect(x:p.x-s.width/2-7,y:p.y-s.height/2-2,width:s.width+14,height:s.height+4).offsetBy(dx:0,dy:model.camera.raised ? place.drop:0)
+            var box=CGRect(x:p.x-s.width/2-7,y:p.y-s.height/2-2,width:s.width+14,height:s.height+4).offsetBy(dx:0,dy:model.camera.raised ? place.drop:0)
+            if battle.sea==nil {
+                // A name keeps clear of the units and of other names. Where there is no room it waits until the map is zoomed.
+                let was=spots.at[i],step=box.height+3
+                let spot=[0,-step,step].map { $0/step }.sorted { ($0==was ? 0:1)<($1==was ? 0:1) }.first { side in
+                    // It needs some room to appear, so that it does not flicker.
+                    let more=side==was ? 0.0:-5,next=box.offsetBy(dx:0,dy:side*step).insetBy(dx:more,dy:more)
+                    return !taken.contains { $0.intersects(next) }
+                }
+                spots.at[i]=spot
+                guard let spot else {continue}
+                box=box.offsetBy(dx:0,dy:spot*step)
+                taken.append(box)
+            }
             ctx.fill(Path(roundedRect:box,cornerRadius:6),with:.color(.white.opacity(0.72)))
             ctx.draw(label,at:CGPoint(x:box.midX,y:box.midY))
         }
         if battle.campaign {directions(&ctx,t,colors,point)}
-        if battle.sea != nil {ships(&ctx,size,battle,t,colors,point)} else {units(&ctx,battle,t,colors,point)}
+        if battle.sea != nil {ships(&ctx,size,battle,t,colors,point)} else {units(&ctx,battle,t,colors,signs,point)}
     }
     private static let bows:[String:(Double,Double)]=["Three-decker":(11,3.2),"Two-decker":(9.6,2.8),"Frigate or brig":(7.4,2.1),"Gunboat or boat":(4.6,1.5),"Hulk or battery":(7.6,2.7),"Fort":(7,5),"Battleship":(12,2.7),"Battlecruiser":(13,2.4),"Cruiser":(9,1.5),"Destroyer or torpedo boat":(6,0.95)]
     /// Steel ships have turrets instead of masts.
@@ -575,13 +593,13 @@ private struct Battlefield: View {
             ctx.draw(label,at:CGPoint(x:box.midX,y:box.midY))
         }
     }
-    private func units(_ ctx:inout GraphicsContext,_ battle:Battle,_ t:Double,_ colors:[Color],_ point:(Double,Double)->CGPoint) {
-        var boxes:[CGRect]=[]
+    /// Where the signs of the units stand.
+    private func badges(_ ctx:GraphicsContext,_ battle:Battle,_ t:Double,_ point:(Double,Double)->CGPoint)->[Int:CGRect] {
+        var boxes:[CGRect]=[],placed:[Int:CGRect]=[:]
         let flags=model.markers == .activity
         for (i,unit) in battle.troops.enumerated() {
             guard let raw=unit.position(t) else {continue}
-            let at=point(raw.x,raw.y),color=colors[unit.army],active=i==model.selected
-            let label=ctx.resolve(Text(caption(unit)).font(.system(size:18,weight:.bold)).foregroundStyle(.white))
+            let at=point(raw.x,raw.y),label=ctx.resolve(Text(caption(unit)).font(.system(size:18,weight:.bold)))
             let glyph=flags && (unit.type != "Infantry" || unit.inSquare(t))
             let w=max(Self.badge.width,label.measure(in:CGSize(width:400,height:50)).width+(glyph ? 42:20)),h=Self.badge.height
             // Keep the unit anchored. Move only overlapping badges and draw a leader back to the position.
@@ -593,13 +611,28 @@ private struct Battlefield: View {
                     if !boxes.contains(where:{ $0.intersects(next.insetBy(dx:-1,dy:-1)) }) {box=next;break search}
                 }
             }
-            boxes.append(box)
+            boxes.append(box);placed[i]=box
+        }
+        return placed
+    }
+    private func units(_ ctx:inout GraphicsContext,_ battle:Battle,_ t:Double,_ colors:[Color],_ signs:[Int:CGRect],_ point:(Double,Double)->CGPoint) {
+        let flags=model.markers == .activity
+        // The lines back to the positions go below all signs.
+        for (i,box) in signs.sorted(by:{ $0.key<$1.key }) {
+            guard let raw=battle.troops[i].position(t) else {continue}
+            let at=point(raw.x,raw.y),color=colors[battle.troops[i].army]
             if box.midX != at.x || box.midY != at.y {
                 var line=Path()
                 line.move(to:at);line.addLine(to:CGPoint(x:box.midX,y:box.midY))
                 ctx.stroke(line,with:.color(color),lineWidth:3)
                 ctx.fill(Path(ellipseIn:CGRect(x:at.x-5,y:at.y-5,width:10,height:10)),with:.color(color))
             }
+        }
+        for (i,unit) in battle.troops.enumerated() {
+            guard let raw=unit.position(t),let box=signs[i] else {continue}
+            let at=point(raw.x,raw.y),color=colors[unit.army],active=i==model.selected
+            let label=ctx.resolve(Text(caption(unit)).font(.system(size:18,weight:.bold)).foregroundStyle(.white))
+            let glyph=flags && (unit.type != "Infantry" || unit.inSquare(t))
             let shape=Path(roundedRect:box,cornerRadius:4)
             if active {ctx.fill(Path(roundedRect:box.insetBy(dx:-6,dy:-6),cornerRadius:9),with:.color(.gold))}
             ctx.fill(shape,with:.color(color))
