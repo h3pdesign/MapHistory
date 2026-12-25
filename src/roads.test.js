@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readdir,readFile} from 'node:fs/promises'
 import {describe,remain,roads,unpack,window} from './roads.js'
+import {geoOrthographic} from 'd3-geo'
 import {nearby} from './routeCard.js'
 const read=async file=>JSON.parse(await readFile(new URL('../public/roads/'+file+'.json',import.meta.url)))
 const map=await read('map'),remains=await read('remains'),sweden=await read('sweden'),east=await read('east')
@@ -63,4 +64,28 @@ test('the roads of Europe load only when they are switched on, those of East Asi
   assert.equal(show({lon:10,europeRoads:true}),1)
   assert.equal(show({lon:138}),1)
   assert.equal(show({lon:138,noRoads:true,europeRoads:true}),0)
+})
+test('after the last records the known network stays, and the panel says so',async t=>{
+  const before=globalThis.fetch,doc=globalThis.document
+  const element=()=>({append(...nodes){(this.nodes??=[]).push(...nodes)},getContext:()=>new Proxy({},{get:()=>()=>{},set:()=>true})})
+  globalThis.fetch=async()=>({ok:true,json:async()=>map})
+  globalThis.document={createElement:element}
+  t.after(()=>{globalThis.fetch=before;globalThis.document=doc})
+  const layer=roads(()=>{}),host=element(),ctx=new Proxy({},{get:()=>()=>{},set:()=>true})
+  layer.controls(host,{},{id:'prussia',span:[1226,1947]})
+  const note=host.nodes[1],view=(years,more)=>({years,europeRoads:true,theme:{id:'prussia',span:[1226,1947]},globe:true,lon:9,lat:52,w:390,h:310,alpha:1,marks:[],projection:geoOrthographic().rotate([-9,-52]).scale(2600).translate([195,155]),...more})
+  layer.base(ctx,view([1920,1940]))
+  await new Promise(done=>setTimeout(done,20))
+  const show=(years,more)=>{const v=view(years,more);layer.base(ctx,v);return v.marks}
+  const [old]=show([1920,1940])
+  assert.ok(old.lines.length>100)
+  assert.match(old.pick(old.lines[0]).text[0],/Later use not proven/)
+  assert.match(note.textContent,/^Dark brown/)
+  const [own]=show([1750,1800])
+  assert.doesNotMatch(own.pick(own.lines[0]).text[0],/Later use/)
+  assert.equal(note.textContent,'')
+  show([1960,2000],{theme:{}})
+  assert.match(note.textContent,/after 1950/)
+  show([-3000,2000],{theme:{}})
+  assert.match(note.textContent,/shorter span/)
 })
