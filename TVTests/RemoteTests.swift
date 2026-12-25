@@ -349,6 +349,47 @@ final class RemoteTests: XCTestCase {
         }
     }
 
+    /// The roads of Europe wait behind a switch of their own, the others show at first.
+    func testRoads() {
+        let app=launch("history",["-years","120,121"])
+        let map=app.buttons["Map"]
+        XCTAssertTrue(map.waitForExistence(timeout:15))
+        focus(map,.right,in:app)
+        remote.press(.select)
+        let europe=app.buttons["Roads in Europe"],elsewhere=app.buttons["Roads elsewhere"]
+        XCTAssertTrue(europe.waitForExistence(timeout:20))
+        XCTAssertEqual(elsewhere.value as? String,"1")
+        XCTAssertEqual(europe.value as? String,"0")
+        focus(europe,.down,in:app)
+        remote.press(.select)
+        sleep(4)
+        XCTAssertEqual(europe.value as? String,"1")
+        snapshot("Roads in Europe")
+    }
+
+    /// The ice of both poles has one switch with a key, in the history and over the journeys, there also on an old map.
+    func testIce() {
+        for (page,arguments) in [("history",["-years","1950,2020","-at","10,80,2"]),("expeditions",["-at","10,78,2"])] {
+            let app=launch(page,arguments)
+            let map=app.buttons["Map"]
+            XCTAssertTrue(map.waitForExistence(timeout:15))
+            focus(map,.right,in:app)
+            remote.press(.select)
+            let ice=app.buttons["Ice"]
+            XCTAssertTrue(ice.waitForExistence(timeout:20))
+            XCTAssertFalse(app.staticTexts["Ice shelf"].exists)
+            focus(ice,.down,in:app)
+            remote.press(.select)
+            XCTAssertTrue(app.staticTexts["Ice shelf"].waitForExistence(timeout:20))
+            XCTAssertEqual(ice.value as? String,"1")
+            sleep(4)
+            snapshot("Ice "+page)
+            remote.press(.select)
+            XCTAssertTrue(app.staticTexts["Ice shelf"].waitForNonExistence(timeout:10))
+            app.terminate()
+        }
+    }
+
     /// The card of an invention has its drawing, and leads to a linked event and to another region.
     func testInvention() {
         let app=launch("history",["-find","Morse telegraph line"])

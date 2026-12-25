@@ -199,7 +199,10 @@ final class MapCanvas {
             case 13:
                 ctx.addPath(s.path)
                 // An empty path leaves nothing to draw on.
+                // Smooth edges on the many areas that one map leaves to another took longer than the maps themselves.
+                ctx.setShouldAntialias(false)
                 if s.path.isEmpty {ctx.clip(to:CGRect.zero)} else {ctx.clip(using:flag(0) ? .evenOdd:.winding)}
+                ctx.setShouldAntialias(true)
             case 14:
                 guard !s.path.isEmpty,p[1]>0 else {break}
                 ctx.setBlendMode(Self.blends[whole(3)])

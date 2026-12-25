@@ -172,6 +172,8 @@ struct WorldMap: View {
     let chart:Chart
     let opacity,gain:Double
     var tone:BattleTone?
+    /// True while the engine draws something over the relief or an old map.
+    var drawn=false
     let marks:(inout GraphicsContext,WorldProjection)->Void
     @State private var sheet:UIImage?
     private let relief=GlobeRelief.shared
@@ -185,7 +187,7 @@ struct WorldMap: View {
                 if relief.ready,let dem=Elevation.globe {
                     let projection=WorldProjection(size:geo.size,view:view,gain:gain)
                     WorldMesh(sheet:sheet,relief:relief,version:relief.version,dem:dem,projection:projection,chart:sheet==nil ? .relief:chart,opacity:opacity,tone:tone)
-                    if chart.vector,let picture=DrawnMap.shared.picture(view,flying:camera.flying) {DrawnPicture(picture:picture,projection:projection)}
+                    if drawn,let picture=DrawnMap.shared.picture(view,flying:camera.flying) {DrawnPicture(picture:picture,projection:projection)}
                     Canvas { ctx,_ in marks(&ctx,projection) }
                         .accessibilityHidden(true)
                         .onChange(of:projection.radius,initial:true) {camera.radius=projection.radius}

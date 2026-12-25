@@ -12,6 +12,8 @@ enum AtlasData {
         let map:String?
         let box:[Double]?
         let span:[Int]?
+        /// Whether the region reaches far enough north or south for the ice of the poles.
+        let ice:Bool?
         let related:[Link]
 
         /// Inventions lie over every region that covers their place and year.
@@ -57,6 +59,8 @@ final class DrawnMap {
     static let shared=DrawnMap()
     private(set) var panel:MapPart?
     private(set) var card:MapPart?
+    /// What the colours of the ice mean, while it shows.
+    private(set) var ice:MapPart?
     private(set) var credit=""
     private(set) var images:[Int:CGImage]=[:]
     /// The last two pictures. During a flight the older one can lie nearer.
@@ -95,6 +99,7 @@ final class DrawnMap {
             images=found
             self.panel=panel
             card=message.card
+            ice=message.ice
         }
         act?(message)
     }
