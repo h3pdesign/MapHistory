@@ -27,6 +27,8 @@ STAGES={
     'steppe':(1530,1560,1580,1620,1640,1660,1689,1697,1720,1740,1757)
 }
 window=box(14,-9.5,150,66)
+# Where the borders of the source are fine, see europe.py.
+FINE=box(13,34.7,68.5,66)
 
 # Names in Cliopatria, English and German label, tint. Tints 0 to 4 and 10 are the Mongol states and those that
 # followed them, the others neighbours. A label position follows where the middle of the largest part does not suit.
@@ -327,8 +329,11 @@ def realms_of(year):
         clean.append(flat(parts[i].difference(done)))
         done=done.union(parts[i])
     order,clean=zip(*[(i,a) for i,a in zip(order,clean) if a.area>.3])
-    # Its borders follow the steps of a grid, so straighten them, then carry them to the finer coast.
-    smooth=[a.buffer(0) for a in shapely.coverage_simplify(shapely.set_precision(clean,1e-4),.35)]
+    # Its borders follow the steps of a grid, so straighten them, then carry them to the finer coast. In Europe they are fine
+    # already with the sources of borders.py and europe.py.
+    clean=shapely.set_precision(clean,1e-4)
+    smooth=shapely.coverage_simplify(shapely.difference(clean,FINE,grid_size=1e-4),.35)
+    smooth=[a.buffer(0) for a in shapely.union([flat(a) for a in smooth],[flat(a) for a in shapely.intersection(clean,FINE,grid_size=1e-4)],grid_size=1e-4)]
     total=unary_union(smooth)
     gap=land.intersection(total.buffer(.5,quad_segs=2)).difference(total).intersection(land.boundary.buffer(.5,quad_segs=1))
     fitted,taken=[],Polygon()
@@ -369,7 +374,8 @@ def save(folder,name,data):
     text=json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n'
     (out/folder/f'{name}.json').write_text(text)
     print(folder,name,len(data['shapes']),'shapes,',len(text)//1024,'KB')
-with Pool(4) as pool:built={folder:borders(folder,pool.map(realms_of,years,1)) for folder,years in STAGES.items()}
+# A worker needs 3 GB with the finer borders of europe.py.
+with Pool(2) as pool:built={folder:borders(folder,pool.map(realms_of,years,1)) for folder,years in STAGES.items()}
 
 # Kinds: 0 main land route, 1 other land route, 2 main sea route, 3 other sea route.
 routes={kind:[] for kind in range(4)}

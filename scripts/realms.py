@@ -22,7 +22,7 @@ def pack(points,unit):
         x,y=a,b
     return out
 def smooth(line):
-    if line.length < .05 * len(line.coords): return line  # already fine, see borders.py
+    if line.length < .05 * len(line.coords) or ZONE.contains(line): return line  # already fine, see borders.py
     points=np.array(line.simplify(.07).coords)
     for _ in range(3):
         if len(points)<3:break
@@ -31,14 +31,20 @@ def smooth(line):
     return LineString(points)
 def rings(area,tolerance,unit,least):
     return [pack(r.coords,unit) for p in parts(area.simplify(tolerance),'Polygon') if p.area>least for r in [p.exterior,*p.interiors]]
-def build(source,year,rows,window,correct=None):
+def share(periods):
+    """Outlines that stay the same from one date to another stand in the file once, in 1/1000 degree. The realms hold their numbers."""
+    known={}
+    for p in periods:
+        for r in p['realms']:r[6]=[known.setdefault(tuple(ring),len(known)) for ring in r[6]]
+    return dict(shapes=[list(ring) for ring in known],unit=1000,periods=periods)
+def build(source,year,rows,window,correct=None,features=None,land=None):
     """Areas in the order of their size with their row, tints, borders as (0,line), and the limit of the Empire as (1,line).
 
     rows start with the name in the source. correct(shapes) may change the areas by name before they are fitted.
-    The source coast is general, so each area is carried to the finer coast."""
+    The source coast is general, so each area is carried to the finer coast. features and land replace the two files of source."""
     wanted={r[0]:r for r in rows}
     shapes,empire={},None
-    for f in json.load(open(source/'cliopatria.geojson'))['features']:
+    for f in features or json.load(open(source/'cliopatria.geojson'))['features']:
         p=f['properties']
         if not p['FromYear']<=year<=p['ToYear'] or p['Type']!='POLITY':continue
         if p['Name'] in wanted:shapes[p['Name']]=shapely.make_valid(shape(f['geometry'])).intersection(window)
@@ -48,7 +54,7 @@ def build(source,year,rows,window,correct=None):
     if correct:correct(shapes)
     # The source counts Livonia to the Empire.
     empire=max(parts(empire,'Polygon'),key=lambda p:p.area)
-    land=unary_union([shape(f['geometry']).simplify(.0015).buffer(0).intersection(window) for f in json.load(open(source/'ne_10m_land.geojson'))['features']])
+    land=unary_union([shape(f['geometry']).simplify(.0015).buffer(0).intersection(window) for f in land or json.load(open(source/'ne_10m_land.geojson'))['features']])
     land=unary_union([p for p in parts(land,'Polygon') if p.area>.0004])
     total=unary_union([g.buffer(0) for g in shapes.values()])
     coast=land.boundary.simplify(.03).buffer(.16,quad_segs=1)

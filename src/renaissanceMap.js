@@ -15,7 +15,7 @@ function mark(notes){
   return kind&&[kind==='t'?'square':'dot',kinds[kind][0]]
 }
 export function renaissanceMap(draw){
-  const land=medievalMap(draw,{folder:'renaissance',about,mark})
+  const land=medievalMap(draw,{folder:'renaissance',year:1494,about,mark})
   const routes=campaignMap(draw,'renaissance',6)
   return {
     load:()=>Promise.all([land.load(),routes.load()]),

@@ -179,7 +179,7 @@ def prepare():
     """Give the realms of each date their names here, and cut the land for this map."""
     empires.WINDOW['christianity']=WINDOW
     empires.PROVINCES['christianity']=PROVINCES
-    empires.rings=lambda area,within,unit,least:rings(area,.035,1000,.012)
+    empires.rings=lambda area,within,unit,least:rings(area,.055,1000,.015)
     empires.LAND=unary_union([shape(f['geometry']).buffer(0).intersection(box(-28,6,69,73)) for f in json.load(open(source/'ne_10m_land.geojson'))['features']])
     empires.FEATURES=[]
     def add(name,year,geometry):
