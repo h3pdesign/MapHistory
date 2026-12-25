@@ -1,0 +1,172 @@
+# Pictures of the explorers, from Wikimedia Commons. Format and use: scripts/explorers.py
+# Only public domain, CC0, CC BY and CC BY-SA. Say plainly where a likeness is imagined.
+colaeus|Kolaios of Samos, figure at the Naturhistorisches Museum, Vienna 8940.jpg|Figure at the Natural History Museum in Vienna. What he looked like is unknown.|Figur am Naturhistorischen Museum in Wien. Sein Aussehen ist unbekannt.
+necho|Necho-KnellingStatue BrooklynMuseum.png|Pharaoh Necho II, who sent the ships, as a small bronze|Pharao Necho II., der die Schiffe aussandte, als kleine Bronzefigur
+hanno|The Periplus of Hanno - Mediterranean Galley of the period of Hanno's Periplus.png|A galley of Hanno’s time, drawing in a book of 1912. There is no portrait of him.|Galeere aus Hannos Zeit, Zeichnung in einem Buch von 1912. Ein Bildnis von ihm gibt es nicht.
+pytheas|Pythéas.jpg|Statue in Marseille, 19th century. What he looked like is unknown.|Statue in Marseille, 19. Jahrhundert. Sein Aussehen ist unbekannt.|.5 .79 .34
+nearchus|The wounded Alexander passing through his fleet in India by Andre Castaigne (1898-1899).jpg|Alexander and the fleet in India, picture of 1898–99. There is no portrait of Nearchus.|Alexander und die Flotte in Indien, Bild von 1898/99. Ein Bildnis Nearchs gibt es nicht.
+zhang|ZhangQianTravels.jpg|Zhang Qian takes leave of Emperor Wu, wall painting at Dunhuang, 7th century|Zhang Qian nimmt Abschied von Kaiser Wu, Wandbild in Dunhuang, 7. Jahrhundert
+egeria|Codex Aretinus 405 containing the only surviving copy of Egeria’s Travels (Itinerarium Eteriae).jpg|The only surviving copy of her report, 11th century. There is no portrait of her.|Die einzige erhaltene Abschrift ihres Berichts, 11. Jahrhundert. Ein Bildnis von ihr gibt es nicht.
+faxian|Fa Hsien at the ruins of Asoka's palace.jpg|Faxian at the ruins of Ashoka’s palace, picture of the early 20th century|Faxian in den Ruinen von Ashokas Palast, Bild des frühen 20. Jahrhunderts
+xuanzang|Xuanzang w.jpg|Japanese painting of the 14th century|Japanisches Gemälde des 14. Jahrhunderts
+ingolfr|Ingolf by Raadsig.jpg|The landing in Iceland, imagined by J. P. Raadsig in 1850|Die Landung in Island, 1850 von J. P. Raadsig erdacht
+abdrahman|Monumento a Abderramán II en Murcia.jpg|Emir Abd al-Rahman II, who defended Seville. Modern monument in Murcia|Emir Abd ar-Rahman II., der Sevilla verteidigte. Modernes Denkmal in Murcia|.49 .46 .3
+ragnar|Ragnar Lodbroks död by Hugo Hamilton.jpg|Ragnar’s death in the legend, picture of 1830|Ragnars Tod in der Sage, Bild von 1830
+hastein|Hasting 859 in Luna (167660963).jpg|Hastein’s trick at Luna, picture of 1864|Hasteins List in Luna, Bild von 1864
+greatarmy|The Descent of the Danes - William Bell Scott.jpg|The Danes land in England, painting of the 19th century|Die Dänen landen in England, Gemälde des 19. Jahrhunderts
+rus|Nicholas Roerich, Guests from Overseas (corrected colour).jpg|Guests from Overseas, painting by Nicholas Roerich, 1901|Gäste aus Übersee, Gemälde von Nikolai Roerich, 1901
+wulfstan|02016 Visualization of Truso Settlement, ships.jpg|The harbour of Truso, reconstruction of the museum in Elbląg|Der Hafen von Truso, Rekonstruktion des Museums in Elbląg
+fadlan|Funeral of ruthenian noble by Siemiradzki.jpg|The funeral that Ibn Fadlan described, painted by Henryk Siemiradzki in 1883|Das Begräbnis, das Ibn Fadlan beschrieb, 1883 von Henryk Siemiradzki gemalt
+varangians|A Thracesian woman kills a Varangian.jpg|Varangians in the Byzantine chronicle of Skylitzes, 12th century|Waräger in der byzantinischen Chronik des Skylitzes, 12. Jahrhundert|.6 .17 .34
+erik|Eric the Red.png|Woodcut of 1688. What he looked like is unknown.|Holzschnitt von 1688. Sein Aussehen ist unbekannt.|.61 .22 .36
+leif|Christian Krohg - Leiv Eirikson discovering America - Google Art Project.jpg|Leif sees America, imagined by Christian Krohg in 1893|Leif erblickt Amerika, 1893 von Christian Krohg erdacht
+karlsefni|Thorfinn Karlsefni 1918.jpg|Statue in Philadelphia, 1918. What he looked like is unknown.|Statue in Philadelphia, 1918. Sein Aussehen ist unbekannt.
+svein|Sweyn Forkbeard by L. Frølich (cropped).jpg|Drawing by Lorenz Frølich, 19th century. What he looked like is unknown.|Zeichnung von Lorenz Frølich, 19. Jahrhundert. Sein Aussehen ist unbekannt.
+cnut|Knut der Große cropped.jpg|Cnut in an English manuscript, about 1320|Knut in einer englischen Handschrift, um 1320
+harald|Harald III of Norway.jpg|Harald in an English manuscript of the 13th century|Harald in einer englischen Handschrift des 13. Jahrhunderts
+ingvar|SÜ281 det02.jpg|Ingvar’s name on a rune stone at Strängnäs|Ingvars Name auf einem Runenstein in Strängnäs
+changchun|丘處機.jpg|Old Chinese painting of Qiu Chuji on a journey|Altes chinesisches Gemälde: Qiu Chuji auf Reisen
+carpini|LetterGuyugToInnocence.jpg|The letter of the Great Khan Güyük that he brought to the pope in 1247|Der Brief des Großkhans Güyük, den er 1247 dem Papst brachte
+rubruck|Guillaume de Rubrouck detail.jpg|Rubruck and his companion in a manuscript of the 14th century|Rubruk und sein Gefährte in einer Handschrift des 14. Jahrhunderts
+polo|Marco Polo Mosaic from Palazzo Tursi.jpg|Mosaic in Genoa, 1867. What he looked like is unknown.|Mosaik in Genua, 1867. Sein Aussehen ist unbekannt.
+sauma|ArghunLetterToPhilippeLeBelExtract1289.jpg|Letter of the Ilkhan Arghun to the king of France, 1289. It speaks of Sauma’s visit.|Brief des Ilchans Arghun an den König von Frankreich, 1289. Er erwähnt Saumas Besuch.
+battuta|Handmade oil painting reproduction of Ibn Battuta in Egypt, a painting by Hippolyte Leon Benett..jpg|Ibn Battuta in Egypt, after a drawing by Léon Benett of 1878. What he looked like is unknown.|Ibn Battuta in Ägypten, nach einer Zeichnung von Léon Benett von 1878. Sein Aussehen ist unbekannt.
+zheng|2016 Malakka, Stadhuys (09).jpg|Modern statue in Malacca. What he looked like is unknown.|Moderne Statue in Malakka. Sein Aussehen ist unbekannt.
+cadamosto|80. Alvise da Mosto, o Cadamosto presentato all' Infante D. Enrico di Portogallo, anno 1454.jpg|Cadamosto before Prince Henry of Portugal, later print. What he looked like is unknown.|Cadamosto vor Prinz Heinrich von Portugal, späterer Druck. Sein Aussehen ist unbekannt.
+nikitin|RR5110-0019R 525 лет путешествию Афанасия Никитина в Индию.gif|Russian coin of 1997. What he looked like is unknown.|Russische Münze von 1997. Sein Aussehen ist unbekannt.|.43 .4 .42
+cao|Diogo Cão.jpg|Portuguese coin of the 20th century. What he looked like is unknown.|Portugiesische Münze des 20. Jahrhunderts. Sein Aussehen ist unbekannt.
+dias|Bartolomeu Dias, South Africa House (cut).JPG|Statue at South Africa House in London. What he looked like is unknown.|Statue am South Africa House in London. Sein Aussehen ist unbekannt.
+covilha|Pero da Covilhã - Padrão dos Descobrimentos.png|Figure on the Monument to the Discoveries in Lisbon, 1960|Figur am Denkmal der Entdeckungen in Lissabon, 1960
+columbus|Ridolfo del Ghirlandaio - Ritratto di Cristoforo Colombo (1520).jpg|Painted about 1520, after his death. No picture was made in his lifetime.|Um 1520 gemalt, nach seinem Tod. Zu Lebzeiten entstand kein Bildnis.
+gama|Ignoto portoghese, ritratto di un cavaliere dell'ordine di cristo, 1525-50 ca. 02.jpg|Portrait of about 1525–50, thought to show him|Bildnis von etwa 1525–50, das ihn zeigen soll
+cabot|JohnCabotPainting.jpg|Painting of 1762. What he looked like is unknown.|Gemälde von 1762. Sein Aussehen ist unbekannt.
+vespucci|Amerigo Vespucci.jpg|Later portrait|Späteres Bildnis
+cabral|Pedro Álvares Cabral - steel engraving by American Bank Note Company.jpg|Engraving of the 19th century. What he looked like is unknown.|Stich des 19. Jahrhunderts. Sein Aussehen ist unbekannt.
+ponce|Appletons' Ponce de Leon Juan.jpg|Drawing published in 1900, after an older picture|1900 veröffentlichte Zeichnung nach einem älteren Bild
+balboa|Retrato de Vasco Nuñez de Balboa (1475-1517) - Anónimo.jpg|Painting of the 19th century after an older engraving|Gemälde des 19. Jahrhunderts nach einem älteren Stich|.47 .34 .5
+alvares|Jorge Álvares.JPG|Statue in Macau. What he looked like is unknown.|Statue in Macau. Sein Aussehen ist unbekannt.|.52 .37 .28
+magellan|Retrato de Hernando de Magallanes.jpg|Painting of 1848|Gemälde von 1848
+cortes|Hernán Cortés, Toledo.jpg|Portrait of the 17th or 18th century|Bildnis des 17. oder 18. Jahrhunderts
+verrazzano|GiovanniVerrazano.jpg|Engraving of the 18th century|Stich des 18. Jahrhunderts
+almagro|Diego de Almagro.JPG|Painting of 1873. What he looked like is unknown.|Gemälde von 1873. Sein Aussehen ist unbekannt.
+pizarro|Portrait of Francisco Pizarro.jpg|Painting by Amable-Paul Coutan, 1834–35|Gemälde von Amable-Paul Coutan, 1834/35
+cabeza|Cabeza de Vaca Portrait.jpg|Later portrait|Späteres Bildnis
+cartier|Jacques Cartier 1851-1852.jpg|Painting by Théophile Hamel, about 1844. What he looked like is unknown.|Gemälde von Théophile Hamel, um 1844. Sein Aussehen ist unbekannt.
+quesada|Gonzalo Jimenez de Quesada.jpg|Portrait of the 19th century|Bildnis des 19. Jahrhunderts
+desoto|De Soto by Telfer & Sartain.jpg|Engraving of the 19th century. What he looked like is unknown.|Stich des 19. Jahrhunderts. Sein Aussehen ist unbekannt.
+coronado|Coronado-Remington (cropped).jpg|Coronado on the march, painted by Frederic Remington in the 1890s|Coronado auf dem Marsch, in den 1890er Jahren von Frederic Remington gemalt|.5 .36 .42
+orellana|Francisco de Orellana Portrait.jpg|Later portrait|Späteres Bildnis
+cabrillo|Juan Rodríguez Cabrillo.jpg|Later painting. What he looked like is unknown.|Späteres Gemälde. Sein Aussehen ist unbekannt.
+willoughby|Sir Hugh Willoughby.jpg|Sir Hugh Willoughby, old portrait|Sir Hugh Willoughby, altes Bildnis
+urdaneta|Andres de Urdaneta.jpg|Later portrait|Späteres Bildnis
+mendana|Alvaro de Mendaña de Neyra.png|Later portrait|Späteres Bildnis
+frobisher|Martin Frobisher by Cornelis Ketel (1577).png|Painted by Cornelis Ketel in 1577|1577 von Cornelis Ketel gemalt
+drake|Gheeraerts Francis Drake 1591.jpg|Painted by Marcus Gheeraerts the Younger in 1591|1591 von Marcus Gheeraerts dem Jüngeren gemalt
+barreto|Découverte de la Terre 107.jpg|A scene of the voyage, imagined by Léon Benett in 1878|Eine Szene der Reise, 1878 von Léon Benett erdacht
+houtman|Cornelis de Houtman.jpg|Old Dutch portrait|Altes niederländisches Bildnis
+barentsz|Willem Barents (1883).png|Engraving of 1883 after a print of the 17th century|Stich von 1883 nach einem Blatt des 17. Jahrhunderts
+noort|Olivier van Noort.png|Engraving of the early 17th century|Stich des frühen 17. Jahrhunderts
+quiros|Pedro Fernández de Quirós.JPG|Later likeness. What he looked like is unknown.|Spätere Darstellung. Sein Aussehen ist unbekannt.
+hudson|Henry+Hudson-posterimage.png|Later likeness. What he looked like is unknown.|Spätere Darstellung. Sein Aussehen ist unbekannt.
+lemaire|Willem Cornelisz Schouten van Hoorn.jpg|Willem Schouten, captain of the voyage, old Dutch print|Willem Schouten, Kapitän der Reise, alter niederländischer Druck
+hartog|Drik hartog's plate, 1616 and vlaming's plate, 1697 - cyclopedia of western australia.jpg|The plates left in Australia by Hartog in 1616 and Vlamingh in 1697. There is no portrait of Hartog.|Die Teller, die Hartog 1616 und Vlamingh 1697 in Australien zurückließen. Ein Bildnis Hartogs gibt es nicht.|.25 .22 .42
+baffin|Baffin Chart of Hudson Strait.png|Baffin’s own chart of Hudson Strait, 1615. There is no certain portrait of him.|Baffins eigene Karte der Hudsonstraße, 1615. Ein sicheres Bildnis von ihm gibt es nicht.
+teixeira|Retrato Pedro Teixeira.jpg|Later portrait|Späteres Bildnis
+tasman|Abel Tasman Navigateur en Australie (cropped).jpg|Print of about 1850|Druck von etwa 1850
+dezhnev|RU060 09.jpg|Russian stamp of 2009. What he looked like is unknown.|Russische Briefmarke von 2009. Sein Aussehen ist unbekannt.
+vlamingh|Portrait of Willem de Vlamingh, Johannes en Nicholaas Verkolje (1690 - 1700).jpg|Portrait of 1690–1700, thought to show him|Bildnis von 1690–1700, das ihn zeigen soll
+merian|Bildnis der Maria Sibylla Merian, 1679.jpg|Painted by her stepfather Jacob Marrel in 1679|1679 von ihrem Stiefvater Jacob Marrel gemalt
+roggeveen|AMH-6903-KB Map of the voyage to the 'South Land' by Jacob Roggeveen.jpg|Map of his voyage. There is no certain portrait of him.|Karte seiner Reise. Ein sicheres Bildnis von ihm gibt es nicht.
+bering|Vitus Bering Reconstruction (cropped).jpg|His face, rebuilt by researchers from his skull|Sein Gesicht, von Forschern nach dem Schädel nachgebildet
+jrforster|Forster.jpg|Portrait of 1795|Bildnis von 1795
+baret|Jeanne Barret.jpg|Engraving of 1816. Nobody drew her in her lifetime.|Stich von 1816. Zu Lebzeiten wurde sie nicht gezeichnet.
+cook|Captainjamescookportrait.jpg|Painted by Nathaniel Dance-Holland, about 1775|Von Nathaniel Dance-Holland gemalt, um 1775
+tupaia|Tupaia's map, c. 1769.jpg|The map that Tupaia drew for Cook, 1769. There is no portrait of him.|Die Karte, die Tupaia 1769 für Cook zeichnete. Ein Bildnis von ihm gibt es nicht.
+godin|Isabel-de-Godin.jpg|Portrait of the 18th century|Bildnis des 18. Jahrhunderts
+bruce|James Bruce.jpg|Painted by Pompeo Batoni in 1762|1762 von Pompeo Batoni gemalt
+portola|Retrat Gaspar de Portolà (Lleida).jpg|Portrait of the 18th century in Lleida|Bildnis des 18. Jahrhunderts in Lleida
+anza|Portrait of Juan Bautista de Anza (Painted by Fray Orci; 1774, Mexico City).jpg|Portrait said to have been painted in Mexico City in 1774|Bildnis, das 1774 in Mexiko-Stadt entstanden sein soll
+laperouse|Jean-François de Galaup de La Pérouse jeune.jpg|Painted by Geneviève Brossard de Beaulieu in 1778|1778 von Geneviève Brossard de Beaulieu gemalt
+bligh|WilliamBligh.jpeg|Painted by Alexander Huey in 1814|1814 von Alexander Huey gemalt
+christian|Fletcher Christian2.jpg|The mutineers set Bligh adrift, print of 1790. There is no portrait of Christian.|Die Meuterer setzen Bligh aus, Druck von 1790. Ein Bildnis Christians gibt es nicht.
+forster|Georg Forster.jpg|Painted by J. H. W. Tischbein, about 1785|Von J. H. W. Tischbein gemalt, um 1785
+mackenzie|Alexander MacKenzie by Thomas Lawrence (c.1800).jpg|Painted by Thomas Lawrence, about 1800|Von Thomas Lawrence gemalt, um 1800
+park|Mungo Park portrait.jpg|Portrait of about 1800|Bildnis von etwa 1800
+humboldt|Stieler, Joseph Karl - Alexander von Humboldt - 1843.jpg|Painted by Joseph Karl Stieler in 1843|1843 von Joseph Karl Stieler gemalt
+bungaree|Augustus Earle Portrait of Bungaree.jpg|Painted by Augustus Earle in Sydney in 1826|1826 von Augustus Earle in Sydney gemalt
+sacagawea|Sacagawea Detail Lewis & Clark at Three Forks (cropped).jpg|Part of a painting by Edgar S. Paxson, 1912. What she looked like is unknown.|Ausschnitt eines Gemäldes von Edgar S. Paxson, 1912. Ihr Aussehen ist unbekannt.
+parry|Sir William Edward Parry by Samuel Drummond.jpg|Painted by Samuel Drummond, about 1820|Von Samuel Drummond gemalt, um 1820
+bellingshausen|Bellinsgauzen Faddey.jpg|Portrait of the 19th century|Bildnis des 19. Jahrhunderts
+weddell|James Weddell.jpg|Portrait of the 19th century|Bildnis des 19. Jahrhunderts
+jross|John Ross (1777-1856), by British school of the 19th century.jpg|Painting of about 1833|Gemälde von etwa 1833
+darwin|Charles Darwin portrait.jpg|Photograph of 1881, 45 years after the voyage|Fotografie von 1881, 45 Jahre nach der Reise
+durville|Jules dumont d urville.jpg|Portrait of the 19th century|Bildnis des 19. Jahrhunderts
+wilkes|Charles-Wilkes.jpg|Photograph from his later years|Fotografie aus späteren Jahren
+jcross|James Clark Ross.jpg|Painted by John R. Wildman in 1834|1834 von John R. Wildman gemalt
+franklin|John Franklin.jpg|Portrait of the 19th century|Bildnis des 19. Jahrhunderts
+pfeiffer|Ida Pfeiffer.jpg|Photograph of 1856|Fotografie von 1856
+qitdlarssuaq|First Communication with the Natives of Prince Regents Bay, as Drawn by Iohn Sackheouse, and Presented to Capt Ross, Augt 10 1818. Isabella and Alexandra RMG PW8028.tiff|Inughuit of northern Greenland in 1818, drawn by the Greenlander John Sacheuse. There is no portrait of Qitdlarssuaq.|Inughuit in Nordgrönland 1818, gezeichnet vom Grönländer John Sacheuse. Ein Bildnis Qitdlarssuaqs gibt es nicht.
+mcclure|Robert McClure.jpg|Picture in a book of 1857|Bild in einem Buch von 1857
+livingstone|David Livingstone by Thomas Annan.jpg|Photograph by Thomas Annan, 1864|Fotografie von Thomas Annan, 1864
+rae|John Rae by Stephen Pearce.jpg|Painted by Stephen Pearce in 1853|1853 von Stephen Pearce gemalt
+wallace|Alfred-Russel-Wallace-c1895.jpg|Photograph of about 1895|Fotografie von etwa 1895
+burke|William Strutt, Portrait of Robert O'Hara Burke, 1860.jpg|Drawn by William Strutt in 1860|1860 von William Strutt gezeichnet
+nain|Nain-singh.jpg|Picture of the 19th century|Bild des 19. Jahrhunderts
+weyprecht|Karl Weyprecht.jpg|Karl Weyprecht, photograph of the 19th century|Karl Weyprecht, Fotografie des 19. Jahrhunderts
+nares|George Strong Nares. Photograph. Wellcome V0026912.jpg|Photograph of the 19th century|Fotografie des 19. Jahrhunderts
+bird|Isabella Bird portrait.jpg|Photograph published in 1899|1899 veröffentlichte Fotografie
+nordenskiold|Portrait de Nils-Adolf-Eric Nordenskjoeld (1832-1901), explorateur et naturaliste. PH22367 (cropped 2).jpg|Photograph of the 19th century|Fotografie des 19. Jahrhunderts
+delong|GeorgeWashingtonDeLong (cropped).jpg|Picture of the 19th century|Bild des 19. Jahrhunderts
+greely|General A.W. Greely, half-length portrait, facing left, in uniform LCCN91786306.jpg|Photograph, about 1890|Fotografie, um 1890
+nansen|Fridtjof Nansen LOC 03377u-3.jpg|Photograph by Henry Van der Weyde|Fotografie von Henry Van der Weyde
+bly|Nellie Bly 2.jpg|Photograph of about 1890|Fotografie von etwa 1890
+peary|RobertPeary.jpg|Photograph|Fotografie
+hedin|Sven Hedin 01.jpg|Photograph, Library of Congress|Fotografie, Library of Congress
+kingsley|Mary H Kingsley Wellcome L0046617.jpg|Photograph of the 1890s|Fotografie der 1890er Jahre
+andree|Mansporträtt. Andrée, Salomon August - Nordiska Museet - NMA.0033031 (cropped).jpg|Photograph, Nordic Museum in Stockholm|Fotografie, Nordisches Museum in Stockholm
+gerlache|Adrien de Gerlache.jpg|Photograph from the 1890s|Fotografie aus den 1890er Jahren
+sverdrup|Otto Sverdrup 1895.jpg|Photograph of about 1895|Fotografie von etwa 1895
+borchgrevink|Carsten Borchgrevink.jpg|Photograph of the 1890s|Fotografie der 1890er Jahre
+cagni|Umberto Cagni capitano vascello.jpg|Photograph of 1911|Fotografie von 1911
+toll|Эдуард Толль.jpg|Photograph of the late 19th century|Fotografie des späten 19. Jahrhunderts
+scott|Scott of the Antarctic (bw) (cropped).jpg|Photograph of 1905|Fotografie von 1905
+drygalski|Erich Dagobert von Drygalski.jpg|Photograph of about 1900|Fotografie von etwa 1900
+nordenskjold|Otto Nordenskjöld.jpg|Photograph of the early 20th century|Fotografie des frühen 20. Jahrhunderts
+wsbruce|WilliamBruce.jpg|Photograph from before 1905|Fotografie aus der Zeit vor 1905
+amundsen|Amundsen in fur skins.jpg|Amundsen in polar clothing, photograph|Amundsen in Polarkleidung, Fotografie
+charcot|Jean-Baptiste Charcot.jpg|Photograph of 1925|Fotografie von 1925
+shackleton|Ernest Henry Shackleton Nadar.jpg|Photograph by Nadar, before 1910|Fotografie von Nadar, vor 1910
+david|Sir Tannatt William Edgeworth David (1858-1934).jpg|Portrait of 1922|Bildnis von 1922
+henson|Matthew Henson 1910.jpg|Photograph of 1910|Fotografie von 1910
+shirase|Nobu Shirase.jpg|Photograph|Fotografie
+filchner|Wilhelm Filchner.jpg|Photograph of about 1911|Fotografie von etwa 1911
+mawson|Sir Douglas Mawson, 1914.jpg|Photograph of 1914|Fotografie von 1914
+bartlett|Captain Bartlett per Stefansson.jpg|Photograph of 1913|Fotografie von 1913
+mackintosh|Aeneas Mackintosh crop 3.jpg|Photograph of 1914|Fotografie von 1914
+vilkitsky|Boris Andreyevich Vilkitsky.jpg|Photograph of 1913|Fotografie von 1913
+rasmussen|Knud Rasmussen 01.jpg|Photograph, Library of Congress|Fotografie, Library of Congress
+davidneel|Alexandra David-Néel, also know as Louise Eugenie Alexandrine Marie David 19th century (cropped).gif|Photograph from her youth|Fotografie aus ihrer Jugend
+nobile|Umberto Nobile 1920s.jpg|Photograph of the 1920s|Fotografie der 1920er Jahre
+wilkins|Hubert Wilkins 1931.jpg|Photograph published in 1931|1931 veröffentlichte Fotografie
+byrd|Richard E. Byrd cph.3b17378.jpg|Photograph of 1928|Fotografie von 1928
+wegener|Alfred Wegener ca.1924-30.jpg|Photograph of the 1920s|Fotografie der 1920er Jahre
+ellsworth|Lincoln ellsworth.jpg|Photograph, Library of Congress|Fotografie, Library of Congress
+papanin|Папанин Иван Дмитриевич 1.jpg|Photograph of about 1938|Fotografie von etwa 1938
+larsen|Henry Larsen on St Roch.jpg|Larsen on board the St Roch, 1944|Larsen an Bord der St Roch, 1944|.76 .32 .4
+heyerdahl|ThorHeyerdahl.jpg|Photograph of about 1980|Fotografie von etwa 1980
+tenzing|Tenzing Norgay, 1953 - 2.jpg|Photograph of 1953|Fotografie von 1953
+fuchs|Sir Vivian Fuchs, 1958 (cropped).jpg|Photograph of 1958|Fotografie von 1958
+nautilus|USS Nautilus (SSN-571) 1958 New York Harbor.jpg|The Nautilus arrives in New York after the voyage, 1958|Die Nautilus läuft nach der Fahrt in New York ein, 1958
+ra2|Ra II model at Guimar museum.JPG|Model of Ra II in the museum at Güímar on Tenerife|Modell der Ra II im Museum von Güímar auf Teneriffa
+hokulea|Hokule'a.jpg|Hōkūleʻa returns to Honolulu from Tahiti, 1976|Hōkūleʻa kehrt 1976 aus Tahiti nach Honolulu zurück
+arnesen|Liv Arnesen Portrait.jpg|Photograph of 2007|Fotografie von 2007
+ousland|Børge Ousland at Zero 2010.jpg|Photograph of 2010|Fotografie von 2010
+polarstern|RV Polarstern in the Antarctic in 2021.jpg|The Polarstern off Antarctica, 2021|Die Polarstern vor der Antarktis, 2021
+malaspina|Alejandro Malaspina by José María Galván y Candela.jpg|Painting by José María Galván, 19th century|Gemälde von José María Galván, 19. Jahrhundert
+lindisfarne|Viking Raider Doomsday Stone front.jpg|Warriors on a gravestone from Lindisfarne, 9th century|Krieger auf einem Grabstein aus Lindisfarne, 9. Jahrhundert
+jubayr|Arab ship or Indian ocean ship from 13th century Maqamat al-Hariri, reproduced in 1883 French edition of Ajayib al-Hind.jpg|An Arab ship in a manuscript of 1237. There is no portrait of Ibn Jubayr.|Arabisches Schiff in einer Handschrift von 1237. Ein Bildnis Ibn Dschubairs gibt es nicht.
+biscoe|Antarctica (4), Adelaide Island, Stonehouse Bay.JPG|Adelaide Island, which Biscoe discovered in 1832. There is no portrait of him.|Die Adelaide-Insel, die Biscoe 1832 entdeckte. Ein Bildnis von ihm gibt es nicht.
+arcticice|North Pole, Arctic Ocean, sea ice 02.jpg|Ice at the North Pole. No free photograph of Wally Herbert was found.|Eis am Nordpol. Ein freies Foto von Wally Herbert wurde nicht gefunden.
+caspian|Osebergskipet 2016.jpg|The Oseberg ship, 9th century. No picture of these Rus is known.|Das Osebergschiff, 9. Jahrhundert. Ein Bild dieser Rus ist nicht bekannt.
+ottar|Gokstadskipet1.jpg|The Gokstad ship from Ottar’s time. There is no portrait of him.|Das Gokstadschiff aus Ottars Zeit. Ein Bildnis von ihm gibt es nicht.
+bjarni|Gokstad-ship---Stern-showin.jpg|Stern of the Gokstad ship, about 900. There is no portrait of Bjarni.|Heck des Gokstadschiffs, um 900. Ein Bildnis Bjarnis gibt es nicht.

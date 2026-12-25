@@ -1,0 +1,1399 @@
+# Portraits, summaries and main points of the journeys in expeditions.txt. scripts/explorers.py explains the format.
+
+colaeus|colaeus
+Colaeus was a sea captain from Samos. According to Herodotus he was blown off course on the way to Egypt and became the first Greek to trade at Tartessos, beyond the Strait of Gibraltar.|Kolaios war ein Kapitän aus Samos. Nach Herodot kam er auf der Fahrt nach Ägypten vom Kurs ab und trieb als erster Grieche Handel in Tartessos, jenseits der Straße von Gibraltar.
+- Herodotus wrote about 200 years later and is the only detailed source.|Herodot schrieb rund 200 Jahre später und ist die einzige ausführliche Quelle.
+- The Samians earned 60 talents and gave a tenth of it to the temple of Hera.|Die Samier verdienten 60 Talente und gaben ein Zehntel davon dem Tempel der Hera.
+- Tartessos in southern Spain was known for its silver.|Tartessos im Süden Spaniens war für sein Silber bekannt.
+
+necho|necho
+The Egyptian king Necho II sent Phoenician crews from the Red Sea to sail around Africa. Herodotus says that they came home through the Strait of Gibraltar in the third year. Whether the voyage took place is still debated.|Der ägyptische König Necho II. schickte phönizische Seeleute vom Roten Meer aus um Afrika. Laut Herodot kehrten sie im dritten Jahr durch die Straße von Gibraltar zurück. Ob die Reise stattfand, ist bis heute umstritten.
+- If the report is true, it is the first known voyage around Africa, about 2,000 years before Vasco da Gama.|Stimmt der Bericht, ist es die erste bekannte Umrundung Afrikas, rund 2.000 Jahre vor Vasco da Gama.
+- The crews are said to have stopped each year to sow and harvest grain.|Die Mannschaften sollen jedes Jahr an Land Getreide gesät und geerntet haben.
+- The detail Herodotus doubted speaks for the story: sailing west, they had the sun on their right.|Gerade das von Herodot bezweifelte Detail spricht für den Bericht: Auf der Fahrt nach Westen stand die Sonne rechts.
+
+hanno|hanno
+Hanno led a Carthaginian fleet through the Strait of Gibraltar and down the Atlantic coast of Africa. A short Greek text, the Periplus, claims to translate the report that he put up in a temple at Carthage.|Hanno führte eine karthagische Flotte durch die Straße von Gibraltar und an der Atlantikküste Afrikas entlang. Ein kurzer griechischer Text, der Periplus, gibt sich als Übersetzung seines Berichts aus einem Tempel in Karthago.
+- The text speaks of 60 ships and new towns on the coast of Morocco.|Der Text nennt 60 Schiffe und neue Städte an der Küste Marokkos.
+- It describes a burning mountain and hairy people whom the interpreters called Gorillai. The animal got its name from this passage in 1847.|Er beschreibt einen brennenden Berg und behaarte Wesen, die die Dolmetscher Gorillai nannten. Daher erhielt 1847 der Gorilla seinen Namen.
+- How far south Hanno sailed is disputed. Proposals range from Morocco to Cameroon.|Wie weit Hanno nach Süden kam, ist umstritten. Die Vorschläge reichen von Marokko bis Kamerun.
+
+pytheas|pytheas
+Pytheas, a Greek astronomer from Massalia, today Marseille, sailed into the North Atlantic and around Britain. His book On the Ocean is lost, but later authors quote it, often in disbelief.|Pytheas, ein griechischer Astronom aus Massalia, dem heutigen Marseille, fuhr in den Nordatlantik und um Britannien. Sein Buch Über den Ozean ist verloren, doch spätere Autoren zitieren es, oft ungläubig.
+- He is the first author known to have described Britain and its tin trade.|Er beschrieb als erster bekannter Autor Britannien und seinen Zinnhandel.
+- He reported a land called Thule, six days north of Britain, where the summer night hardly gets dark.|Er berichtete von einem Land Thule, sechs Tage nördlich von Britannien, wo es in der Sommernacht kaum dunkel wird.
+- He measured latitude by the height of the sun and linked the tides to the moon.|Er bestimmte die geografische Breite nach dem Sonnenstand und brachte die Gezeiten mit dem Mond in Verbindung.
+
+nearchus|nearchus
+Nearchus commanded the fleet that brought part of Alexander the Great’s army from the Indus to the Persian Gulf. His own report survives in the Indica of Arrian.|Nearchos führte die Flotte, die einen Teil des Heeres Alexanders des Großen vom Indus zum Persischen Golf brachte. Sein Bericht ist in der Indike des Arrian erhalten.
+- Alexander wanted to know whether the sea linked India with Mesopotamia.|Alexander wollte wissen, ob das Meer Indien mit Mesopotamien verbindet.
+- The army marched through the desert of Gedrosia at the same time and lost many people.|Das Heer zog zur selben Zeit durch die Wüste Gedrosien und verlor viele Menschen.
+- The crews met whales and drove them off with shouting and trumpets.|Die Mannschaften trafen auf Wale und vertrieben sie mit Geschrei und Trompeten.
+
+zhang|zhang
+The Han emperor Wu sent Zhang Qian west to win the Yuezhi as allies against the Xiongnu. The alliance failed, but his report gave China its first detailed knowledge of Central Asia.|Kaiser Wu der Han schickte Zhang Qian nach Westen, um die Yuezhi als Verbündete gegen die Xiongnu zu gewinnen. Das Bündnis scheiterte, doch sein Bericht brachte China erste genaue Kenntnisse über Zentralasien.
+- The Xiongnu held him for about ten years. He married there and still escaped to finish his mission.|Die Xiongnu hielten ihn etwa zehn Jahre fest. Er heiratete dort und entkam dennoch, um seinen Auftrag zu erfüllen.
+- Of about 100 men who had left with him, only one came back with him.|Von rund 100 Begleitern kehrte nur einer mit ihm zurück.
+- He told the court of the strong horses of Ferghana, for which China later went to war.|Er berichtete dem Hof von den starken Pferden Ferghanas, um die China später Krieg führte.
+- His journeys are seen as the beginning of regular traffic on the Silk Road.|Seine Reisen gelten als Beginn des regelmäßigen Verkehrs auf der Seidenstraße.
+
+egeria|egeria
+Egeria travelled from the far west of the Roman Empire, perhaps from Galicia, to the holy places of the East. Her long letter to women at home is one of the earliest travel accounts by a woman.|Egeria reiste aus dem äußersten Westen des Römischen Reiches, vielleicht aus Galicien, zu den heiligen Stätten des Ostens. Ihr langer Brief an Frauen in der Heimat gehört zu den ältesten Reiseberichten einer Frau.
+- Only the middle part of the letter survives, in a manuscript found at Arezzo in 1884.|Nur der mittlere Teil des Briefes ist erhalten, in einer 1884 in Arezzo gefundenen Handschrift.
+- She climbed Mount Sinai on foot and had the matching Bible passage read at each place.|Sie bestieg den Sinai zu Fuß und ließ an jedem Ort die passende Bibelstelle lesen.
+- Her description of the services in Jerusalem is a key source on early Christian worship.|Ihre Schilderung der Gottesdienste in Jerusalem ist eine wichtige Quelle zur frühen Liturgie.
+
+faxian|faxian
+The Buddhist monk Faxian was already about 60 when he left Chang’an to find complete monastic rules in India. He walked there through Central Asia and came home by sea.|Der buddhistische Mönch Faxian war schon etwa 60 Jahre alt, als er Chang’an verließ, um in Indien vollständige Ordensregeln zu finden. Er ging zu Fuß durch Zentralasien und kehrte über das Meer zurück.
+- He wrote that the dead bones of earlier travellers were the only signposts in the desert.|Er schrieb, in der Wüste seien die Gebeine früherer Reisender die einzigen Wegweiser gewesen.
+- After years in India and Sri Lanka he survived two dangerous sea voyages to China.|Nach Jahren in Indien und Sri Lanka überstand er zwei gefährliche Seereisen nach China.
+- He translated the texts he had brought and wrote A Record of Buddhist Kingdoms.|Er übersetzte die mitgebrachten Texte und schrieb den Bericht über die buddhistischen Länder.
+
+xuanzang|xuanzang
+Xuanzang left China without permission to study Buddhism at its source. He came back after 16 years with hundreds of manuscripts and became one of the great translators of his time.|Xuanzang verließ China ohne Erlaubnis, um den Buddhismus an der Quelle zu studieren. Nach 16 Jahren kehrte er mit Hunderten Handschriften zurück und wurde einer der großen Übersetzer seiner Zeit.
+- He brought 657 texts, relics and statues to Chang’an.|Er brachte 657 Texte, Reliquien und Statuen nach Chang’an.
+- His Records of the Western Regions describe more than 100 states and still guide archaeologists.|Seine Aufzeichnungen über die westlichen Gebiete beschreiben mehr als 100 Staaten und helfen noch heute Archäologen.
+- The novel Journey to the West turned him into a figure of legend.|Der Roman Die Reise nach Westen machte ihn zur Sagengestalt.
+
+viking-isles|lindisfarne
+From 793 ships from Scandinavia attacked monasteries on the coasts of Britain and Ireland. The raid on Lindisfarne is often taken as the beginning of the Viking Age.|Ab 793 überfielen Schiffe aus Skandinavien Klöster an den Küsten Britanniens und Irlands. Der Angriff auf Lindisfarne gilt oft als Beginn der Wikingerzeit.
+- Monasteries were rich, stood by the sea and had no defences.|Klöster waren reich, lagen am Meer und waren unbefestigt.
+- The scholar Alcuin wrote from the court of Charlemagne that nobody had thought such an attack from the sea possible.|Der Gelehrte Alkuin schrieb vom Hof Karls des Großen, niemand habe einen solchen Angriff vom Meer für möglich gehalten.
+- After the killing of 806 many monks of Iona moved to Kells in Ireland.|Nach dem Überfall von 806 zogen viele Mönche von Iona nach Kells in Irland.
+
+viking-iceland|ingolfr
+Four voyages told in the Icelandic Book of Settlements led from the first chance sighting to a lasting farm at Reykjavík. Within about 60 years most of the usable land was taken.|Vier Fahrten aus dem isländischen Landnahmebuch führten von der ersten zufälligen Sichtung bis zum dauerhaften Hof in Reykjavík. Nach etwa 60 Jahren war das meiste brauchbare Land vergeben.
+- Naddodd called the island Snowland, Gardar named it after himself, and Flóki gave it the name Iceland.|Naddodd nannte die Insel Schneeland, Gardar benannte sie nach sich selbst, und Flóki gab ihr den Namen Island.
+- Flóki is said to have released ravens to find the way.|Flóki soll Raben freigelassen haben, um den Weg zu finden.
+- Ingólfr is said to have thrown his high-seat pillars overboard and settled where they drifted ashore.|Ingólfr soll die Pfeiler seines Hochsitzes über Bord geworfen und dort gesiedelt haben, wo sie antrieben.
+- Irish monks may have lived there earlier.|Irische Mönche lebten dort vielleicht schon früher.
+
+viking-seville|abdrahman
+In 844 a Viking fleet came from the Garonne to the Iberian Peninsula. It took Seville, but the troops of the emir Abd al-Rahman II drove it out after a few weeks.|844 kam eine Wikingerflotte von der Garonne zur Iberischen Halbinsel. Sie nahm Sevilla ein, doch die Truppen des Emirs Abd ar-Rahman II. vertrieben sie nach wenigen Wochen.
+- It was the first Viking attack on al-Andalus that is described in detail.|Es war der erste ausführlich beschriebene Angriff von Wikingern auf al-Andalus.
+- Arab authors called the raiders al-Majus, a word for fire-worshippers.|Arabische Autoren nannten die Angreifer al-Madschus, ein Wort für Feueranbeter.
+- The emir afterwards had walls, warships and a dockyard built.|Der Emir ließ danach Mauern, Kriegsschiffe und eine Werft bauen.
+
+viking-seine|ragnar
+In March 845 a fleet went up the Seine and plundered Paris at Easter. King Charles the Bald paid 7,000 pounds of silver and gold to make it leave.|Im März 845 fuhr eine Flotte die Seine hinauf und plünderte zu Ostern Paris. König Karl der Kahle zahlte 7.000 Pfund Silber und Gold für ihren Abzug.
+- It was the first of many payments to Vikings by Frankish kings.|Es war die erste von vielen Zahlungen fränkischer Könige an Wikinger.
+- The leader Reginherus is one of several men behind the legendary Ragnar Lodbrok.|Der Anführer Reginherus ist einer von mehreren Männern hinter dem sagenhaften Ragnar Lodbrok.
+- Monks wrote that a plague sent by Saint Germain killed the raiders on the way home.|Mönche schrieben, eine von Sankt Germanus gesandte Seuche habe die Angreifer auf dem Heimweg getötet.
+
+viking-med|hastein
+From 859 to 861 a fleet from western France raided the coasts of Spain, Morocco, southern France and Italy. Later tradition gives the command to Björn Ironside and Hastein.|Von 859 bis 861 plünderte eine Flotte aus Westfrankreich die Küsten Spaniens, Marokkos, Südfrankreichs und Italiens. Spätere Überlieferung nennt Björn Eisenseite und Hastein als Anführer.
+- It was the longest known Viking raid into the Mediterranean.|Es war der weiteste bekannte Raubzug der Wikinger ins Mittelmeer.
+- In a legend Hastein pretends to be dead to be carried into the town of Luni, which he takes for Rome.|In einer Legende stellt sich Hastein tot, um in die Stadt Luni getragen zu werden, die er für Rom hält.
+- On the way back Muslim ships attacked the fleet, and only part of it got home.|Auf dem Rückweg griffen muslimische Schiffe die Flotte an, und nur ein Teil kehrte heim.
+
+viking-army|greatarmy
+The Great Army came to England not for a raid but to conquer. In 13 years it destroyed the kingdoms of Northumbria and East Anglia and split Mercia. Only Wessex under Alfred held out.|Das Große Heer kam nicht zu einem Raubzug nach England, sondern um zu erobern. In 13 Jahren vernichtete es die Königreiche Northumbria und East Anglia und teilte Mercien. Nur Wessex unter Alfred hielt stand.
+- It moved each year to a new fortified winter camp, often by a river.|Es bezog jedes Jahr ein neues befestigtes Winterlager, oft an einem Fluss.
+- Its leaders Ivar and Halfdan were later called sons of Ragnar Lodbrok.|Die Anführer Ivar und Halfdan galten später als Söhne Ragnar Lodbroks.
+- From 876 many warriors settled as farmers. Their region was later called the Danelaw.|Ab 876 ließen sich viele Krieger als Bauern nieder. Ihr Gebiet hieß später Danelag.
+- Many English place names ending in -by and -thorpe go back to Scandinavian settlers.|Viele englische Ortsnamen auf -by und -thorpe gehen auf skandinavische Siedler zurück.
+
+viking-ottar|ottar
+Ottar, a chieftain and trader from northern Norway, told King Alfred of England about his voyages. He had sailed around the North Cape to the White Sea and south to Hedeby.|Ottar, ein Häuptling und Händler aus Nordnorwegen, erzählte König Alfred von England von seinen Fahrten. Er war um das Nordkap zum Weißen Meer und nach Süden bis Haithabu gefahren.
+- His words stand in the Old English translation of the history by Orosius.|Seine Worte stehen in der altenglischen Übersetzung der Weltgeschichte des Orosius.
+- It is the first known account of a voyage around the North Cape.|Es ist der erste bekannte Bericht über eine Fahrt um das Nordkap.
+- He says that he wanted to know how far the land reached north, and to hunt walrus.|Er sagt, er habe wissen wollen, wie weit das Land nach Norden reicht, und Walrosse jagen wollen.
+- The text contains one of the earliest uses of the name Norway.|Der Text enthält eine der frühesten Nennungen des Namens Norwegen.
+
+viking-wulfstan|wulfstan
+Wulfstan sailed from Hedeby along the southern coast of the Baltic to the trading place of Truso. His report was written down at the court of King Alfred together with that of Ottar.|Wulfstan segelte von Haithabu an der Südküste der Ostsee entlang zum Handelsplatz Truso. Sein Bericht wurde zusammen mit dem Ottars am Hof König Alfreds aufgeschrieben.
+- He names the lands on both sides and who rules them.|Er nennt die Länder zu beiden Seiten und ihre Herrscher.
+- He describes how the Prussians kept their dead at home for weeks and raced horses for their goods.|Er beschreibt, wie die Prußen ihre Toten wochenlang im Haus aufbahrten und um deren Besitz Pferderennen hielten.
+- Excavations at Janów Pomorski near Elbląg brought scales, weights and Arab coins to light.|Grabungen in Janów Pomorski bei Elbląg brachten Waagen, Gewichte und arabische Münzen ans Licht.
+
+viking-volga|rus
+Scandinavian traders, called Rus’, used the rivers of eastern Europe to reach the markets on the Volga. There they exchanged furs and enslaved people for Arab silver.|Skandinavische Händler, Rus genannt, erreichten über die Flüsse Osteuropas die Märkte an der Wolga. Dort tauschten sie Pelze und versklavte Menschen gegen arabisches Silber.
+- Tens of thousands of Arab silver coins have been found on the island of Gotland alone.|Allein auf der Insel Gotland wurden Zehntausende arabische Silbermünzen gefunden.
+- Boats were dragged over land between the rivers.|Zwischen den Flüssen wurden die Boote über Land gezogen.
+- The Volga Bulgars and the Khazars earned well from tolls and trade.|Wolgabulgaren und Chasaren verdienten gut an Zöllen und Handel.
+
+viking-caspian|caspian
+A large Rus’ fleet passed the land of the Khazars and plundered the southern and western coast of the Caspian Sea. Most of the raiders were killed on the way home.|Eine große Flotte der Rus zog durch das Land der Chasaren und plünderte die Süd- und Westküste des Kaspischen Meeres. Die meisten Angreifer wurden auf dem Heimweg getötet.
+- The main source is the Arab scholar al-Masudi.|Wichtigste Quelle ist der arabische Gelehrte al-Masudi.
+- He writes that no enemy had ever come to these coasts from the sea.|Er schreibt, nie zuvor sei ein Feind vom Meer her an diese Küsten gekommen.
+- His figure of 500 ships is probably too high.|Seine Zahl von 500 Schiffen ist wahrscheinlich zu hoch.
+
+fadlan|fadlan
+Ahmad ibn Fadlan travelled for the caliph al-Muqtadir to the king of the Volga Bulgars, who had asked for teachers of Islam and help with building a fort. His report is the best eyewitness account of the Rus’.|Ahmad ibn Fadlan reiste für den Kalifen al-Muqtadir zum König der Wolgabulgaren, der um Lehrer des Islam und Hilfe beim Bau einer Festung gebeten hatte. Sein Bericht ist die beste Augenzeugenschilderung der Rus.
+- He describes the burial of a Rus’ chieftain in a burning ship and the killing of an enslaved girl.|Er schildert die Bestattung eines Häuptlings der Rus in einem brennenden Schiff und die Tötung einer Sklavin.
+- He admired their build and was disgusted by their washing habits.|Er bewunderte ihren Körperbau und ekelte sich vor ihrer Körperpflege.
+- A long manuscript of his text was found only in 1923, in the Iranian city of Mashhad.|Eine lange Handschrift seines Textes wurde erst 1923 im iranischen Maschhad gefunden.
+
+viking-greeks|varangians
+The river route from the Baltic to the Black Sea linked Scandinavia with Constantinople. Emperor Constantine VII described how the Rus’ travelled down the Dnieper every year.|Der Flussweg von der Ostsee zum Schwarzen Meer verband Skandinavien mit Konstantinopel. Kaiser Konstantin VII. beschrieb, wie die Rus jedes Jahr den Dnjepr hinabfuhren.
+- The towns of Novgorod and Kyiv grew along this route.|Die Städte Nowgorod und Kiew wuchsen an diesem Weg.
+- Constantine gives the names of the Dnieper rapids in both Slavic and Norse.|Konstantin nennt die Namen der Dnjepr-Stromschnellen auf Slawisch und auf Nordisch.
+- Many Scandinavians stayed in Constantinople as guards of the emperor.|Viele Skandinavier blieben als Leibwächter des Kaisers in Konstantinopel.
+
+viking-erik|erik
+Erik the Red used his three years of exile from Iceland to explore the southwest of Greenland. Then he came back with settlers and founded the first Norse colony there.|Erik der Rote nutzte seine dreijährige Verbannung aus Island, um den Südwesten Grönlands zu erkunden. Dann kehrte er mit Siedlern zurück und gründete dort die erste nordische Kolonie.
+- According to the saga he chose the name Greenland because a good name would attract people.|Nach der Saga wählte er den Namen Grünland, weil ein schöner Name Menschen anziehe.
+- The two settlements lasted for more than 400 years.|Die beiden Siedlungen bestanden mehr als 400 Jahre.
+- The colonists lived from cattle, sheep and seals and sold walrus ivory to Europe.|Die Siedler lebten von Rindern, Schafen und Robben und verkauften Walrosselfenbein nach Europa.
+- His son was Leif Erikson.|Sein Sohn war Leif Eriksson.
+
+viking-bjarni|bjarni
+Bjarni Herjólfsson missed Greenland in the fog and came to unknown wooded coasts in the west. If the saga is right, he was the first European known to have seen America.|Bjarni Herjólfsson verfehlte im Nebel Grönland und geriet an unbekannte bewaldete Küsten im Westen. Trifft die Saga zu, sah er als erster bekannter Europäer Amerika.
+- He did not go ashore, for which people later reproached him.|Er ging nicht an Land, was man ihm später vorwarf.
+- The story stands only in the Saga of the Greenlanders. The Saga of Erik the Red gives the sighting to Leif.|Die Geschichte steht nur in der Grönländer-Saga. Die Saga von Erik dem Roten schreibt die Sichtung Leif zu.
+- Leif is said to have bought Bjarni’s ship for his own voyage.|Leif soll Bjarnis Schiff für seine eigene Fahrt gekauft haben.
+
+vinland|leif
+Leif Erikson, son of Erik the Red, sailed from Greenland to the coast of North America about 500 years before Columbus. The sagas call the southernmost land Vinland.|Leif Eriksson, Sohn Eriks des Roten, segelte rund 500 Jahre vor Kolumbus von Grönland an die Küste Nordamerikas. Die Sagas nennen das südlichste Land Vinland.
+- He named three lands: Helluland, Markland and Vinland.|Er benannte drei Länder: Helluland, Markland und Vinland.
+- Helge and Anne Stine Ingstad found the Norse houses of L’Anse aux Meadows in 1960.|Helge und Anne Stine Ingstad fanden 1960 die nordischen Häuser von L’Anse aux Meadows.
+- Wood from the site was cut with metal tools in the year 1021.|Holz vom Fundort wurde im Jahr 1021 mit Metallwerkzeug geschlagen.
+
+viking-karlsefni|karlsefni
+The Icelandic merchant Thorfinn Karlsefni and his wife Gudrid tried to found a colony in Vinland. Fighting with the Indigenous people and quarrels among the settlers ended it after about three years.|Der isländische Kaufmann Thorfinn Karlsefni und seine Frau Gudrid versuchten, in Vinland eine Kolonie zu gründen. Kämpfe mit den Einheimischen und Streit unter den Siedlern beendeten sie nach etwa drei Jahren.
+- Their son Snorri is the first child of European parents known to have been born in America.|Ihr Sohn Snorri ist das erste bekannte in Amerika geborene Kind europäischer Eltern.
+- At first the groups traded red cloth and milk for furs.|Anfangs tauschten die Gruppen roten Stoff und Milch gegen Pelze.
+- Gudrid is said to have made a pilgrimage to Rome later and to have died as a nun in Iceland.|Gudrid soll später nach Rom gepilgert und als Nonne in Island gestorben sein.
+
+viking-svein|svein
+Svein Forkbeard, king of Denmark, conquered England in 1013 within a few months. He was recognised as king at Christmas and died only five weeks later.|Sven Gabelbart, König von Dänemark, eroberte England 1013 in wenigen Monaten. Zu Weihnachten wurde er als König anerkannt und starb nur fünf Wochen später.
+- He had already raided England for years and collected large payments.|Er hatte England schon jahrelang überfallen und hohe Zahlungen eingezogen.
+- The massacre of Danes in England in 1002 may have been one of his motives.|Das Massaker an Dänen in England 1002 war vielleicht eines seiner Motive.
+- He was the first Danish king of England. His son Cnut had to conquer it again.|Er war der erste dänische König Englands. Sein Sohn Knut musste es erneut erobern.
+
+viking-cnut|cnut
+Cnut lost England after his father’s death and won it back in little more than a year of war. From 1016 he ruled England, later also Denmark and Norway.|Knut verlor England nach dem Tod seines Vaters und gewann es in gut einem Jahr Krieg zurück. Ab 1016 herrschte er über England, später auch über Dänemark und Norwegen.
+- His opponent Edmund Ironside fought five battles against him in 1016.|Sein Gegner Edmund Ironside lieferte ihm 1016 fünf Schlachten.
+- He married Emma, the widow of King Æthelred.|Er heiratete Emma, die Witwe König Æthelreds.
+- England paid 82,500 pounds of silver in 1018 so that most of the fleet would go home.|England zahlte 1018 82.500 Pfund Silber, damit der größte Teil der Flotte heimkehrte.
+
+viking-harald|harald
+Harald Sigurdsson fled from Norway at about 15, served the prince of Kyiv and became an officer of the emperor’s guard in Constantinople. He came home rich and became king of Norway.|Harald Sigurdsson floh mit etwa 15 Jahren aus Norwegen, diente dem Fürsten von Kiew und wurde Offizier der kaiserlichen Garde in Konstantinopel. Er kehrte reich heim und wurde König von Norwegen.
+- A Byzantine handbook of the 11th century mentions him as Araltes and gives his court titles.|Ein byzantinisches Handbuch des 11. Jahrhunderts erwähnt ihn als Araltes und nennt seine Hoftitel.
+- He fought in Sicily, in Bulgaria and probably in the eastern Mediterranean.|Er kämpfte auf Sizilien, in Bulgarien und wahrscheinlich im östlichen Mittelmeer.
+- He sent his booty to Kyiv for safekeeping and married Elisiv, daughter of Yaroslav the Wise.|Seine Beute ließ er in Kiew verwahren, und er heiratete Elisiv, die Tochter Jaroslaws des Weisen.
+
+viking-ingvar|ingvar
+Ingvar led the last known great Swedish expedition to the East. Almost nobody came back. About 26 rune stones around Lake Mälaren remember the dead.|Ingvar führte den letzten bekannten großen Zug aus Schweden nach Osten. Fast niemand kehrte zurück. Etwa 26 Runensteine rund um den Mälaren erinnern an die Toten.
+- The stone at Gripsholm says that the men travelled far for gold and fed the eagle in the east.|Der Stein von Gripsholm sagt, die Männer seien weit nach Gold gefahren und hätten im Osten den Adler gefüttert.
+- The later Saga of Ingvar mixes the journey with dragons and giants.|Die spätere Saga von Ingvar vermischt die Reise mit Drachen und Riesen.
+- Serkland, where they died, probably means the lands of the Muslims.|Serkland, wo sie starben, meint wahrscheinlich die Länder der Muslime.
+
+viking-hardrada|harald
+In 1066 King Harald Hardrada of Norway claimed the English throne together with Tostig, the exiled brother of King Harold of England. He won at Fulford and fell five days later at Stamford Bridge.|1066 beanspruchte König Harald der Harte von Norwegen den englischen Thron, zusammen mit Tostig, dem verbannten Bruder König Harolds von England. Er siegte bei Fulford und fiel fünf Tage später bei Stamford Bridge.
+- The Norwegians were surprised without their mail shirts, which they had left at the ships.|Die Norweger wurden ohne ihre Kettenhemden überrascht, die sie bei den Schiffen gelassen hatten.
+- According to the Chronicle 24 of about 300 ships were enough to take the survivors home.|Nach der Chronik reichten 24 von rund 300 Schiffen, um die Überlebenden heimzubringen.
+- Three days later William of Normandy landed in the south.|Drei Tage später landete Wilhelm von der Normandie im Süden.
+- 1066 is often taken as the end of the Viking Age.|1066 gilt oft als Ende der Wikingerzeit.
+
+jubayr|jubayr
+Ibn Jubayr, secretary to the governor of Granada, made the pilgrimage to Mecca. His diary describes the Mediterranean world at the time of Saladin, seen by a careful observer.|Ibn Dschubair, Sekretär des Statthalters von Granada, unternahm die Pilgerfahrt nach Mekka. Sein Tagebuch beschreibt die Welt des Mittelmeers zur Zeit Saladins mit den Augen eines genauen Beobachters.
+- A later story says that he made the journey to atone for drinking wine on the governor’s order.|Einer späteren Erzählung nach wollte er mit der Reise büßen, dass er auf Befehl des Statthalters Wein getrunken hatte.
+- He travelled on Christian ships, although the crusader states were at war with Saladin.|Er reiste auf christlichen Schiffen, obwohl die Kreuzfahrerstaaten mit Saladin im Krieg lagen.
+- On the way home he was shipwrecked at Messina and described Norman Sicily.|Auf dem Heimweg erlitt er bei Messina Schiffbruch und beschrieb das normannische Sizilien.
+- His Rihla became a model for later travel writers, also for Ibn Battuta’s book.|Seine Rihla wurde zum Vorbild späterer Reiseberichte, auch für das Buch Ibn Battutas.
+
+changchun|changchun
+Chinggis Khan invited the Daoist master Qiu Chuji, called Changchun, because he hoped for a means to live for ever. The master, more than 70 years old, travelled across Asia and told him that there was none.|Dschingis Khan lud den daoistischen Meister Qiu Chuji, genannt Changchun, ein, weil er auf ein Mittel für ewiges Leben hoffte. Der über 70-jährige Meister reiste durch Asien und sagte ihm, dass es keines gebe.
+- He advised the khan to live simply and to kill less.|Er riet dem Khan, einfach zu leben und weniger zu töten.
+- The khan freed the Daoist monks from taxes, which made their order powerful.|Der Khan befreite die daoistischen Mönche von Steuern, was ihren Orden mächtig machte.
+- The report by his disciple describes Mongolia, Samarkand and the Hindu Kush at the time of the conquests.|Der Bericht seines Schülers beschreibt die Mongolei, Samarkand und den Hindukusch zur Zeit der Eroberungen.
+
+carpini|carpini
+The Franciscan John of Plano Carpini, over 60 years old, rode to the court of the Great Khan for Pope Innocent IV. He was one of the first Europeans to come back from there with a full report.|Der über 60-jährige Franziskaner Johannes de Plano Carpini ritt für Papst Innozenz IV. an den Hof des Großkhans. Er brachte als einer der ersten Europäer einen ausführlichen Bericht von dort mit.
+- The pope wanted to know who the Mongols were and whether they would attack again.|Der Papst wollte wissen, wer die Mongolen waren und ob sie wieder angreifen würden.
+- He covered the last 3,000 miles to Karakorum in 106 days.|Die letzten 3.000 Meilen bis Karakorum legte er in 106 Tagen zurück.
+- Güyük’s answer to the pope still lies in the Vatican archives.|Güyüks Antwort an den Papst liegt noch heute im Vatikanischen Archiv.
+- His History of the Mongols advises Europe how to defend itself.|Seine Geschichte der Mongolen rät Europa, wie es sich verteidigen soll.
+
+rubruck|rubruck
+William of Rubruck went to the Mongols as a missionary and not as an envoy. He won few converts, but his letter to King Louis IX is the most exact European account of the Mongol Empire of that time.|Wilhelm von Rubruk ging als Missionar zu den Mongolen, nicht als Gesandter. Er bekehrte nur wenige, doch sein Brief an König Ludwig IX. ist der genaueste europäische Bericht über das Mongolenreich jener Zeit.
+- He showed that the Caspian is a lake and not a gulf of the ocean.|Er zeigte, dass das Kaspische Meer ein See ist und keine Bucht des Ozeans.
+- In Karakorum he met the Paris goldsmith Guillaume Boucher, who had built a silver tree that poured out drinks.|In Karakorum traf er den Pariser Goldschmied Guillaume Boucher, der einen silbernen Baum gebaut hatte, aus dem Getränke flossen.
+- He took part in a public debate between Christians, Muslims and Buddhists before the khan’s judges.|Er nahm vor Schiedsleuten des Khans an einem öffentlichen Streitgespräch zwischen Christen, Muslimen und Buddhisten teil.
+- He was the first European to describe Chinese writing.|Er beschrieb als erster Europäer die chinesische Schrift.
+
+polo|polo
+Marco Polo was about 17 when he left Venice with his father and uncle for the court of Kublai Khan. The journey took about three and a half years, and he stayed in the service of the khan for 17.|Marco Polo war etwa 17 Jahre alt, als er mit Vater und Onkel von Venedig an den Hof Kublai Khans aufbrach. Die Reise dauerte rund dreieinhalb Jahre, und 17 Jahre blieb er im Dienst des Khans.
+- The older Polos had met the khan before. He had asked for 100 learned Christians and oil from Jerusalem.|Die älteren Polos kannten den Khan schon. Er hatte um 100 gelehrte Christen und Öl aus Jerusalem gebeten.
+- Two friars who set out with them soon turned back.|Zwei Ordensbrüder, die mit ihnen aufbrachen, kehrten bald um.
+- His book tells of paper money, coal and the postal system of the empire.|Sein Buch erzählt von Papiergeld, Kohle und der Reichspost.
+- Some historians have doubted that he reached China. Most believe him today.|Einige Historiker bezweifelten, dass er China erreichte. Heute glauben ihm die meisten.
+
+polo-return|polo
+The Polos got home because the khan needed guides for a Mongol princess who was to marry in Persia. After a long voyage around South Asia they reached Venice in 1295, 24 years after leaving.|Die Polos kamen heim, weil der Khan Begleiter für eine mongolische Prinzessin brauchte, die in Persien heiraten sollte. Nach langer Seereise um Südasien erreichten sie 1295 Venedig, 24 Jahre nach dem Aufbruch.
+- Princess Kököchin arrived, but the Ilkhan Arghun was already dead. She married his son Ghazan.|Prinzessin Kököchin kam an, doch der Ilchan Arghun war schon tot. Sie heiratete seinen Sohn Ghazan.
+- According to the book only 18 of 600 travellers survived. The number is uncertain.|Laut dem Buch überlebten nur 18 von 600 Reisenden. Die Zahl ist unsicher.
+- Soon afterwards Marco was a prisoner in Genoa and told his story to the writer Rustichello of Pisa.|Bald darauf war Marco Gefangener in Genua und erzählte seine Geschichte dem Schriftsteller Rustichello da Pisa.
+- Columbus later owned a copy of the book and wrote notes in it.|Kolumbus besaß später ein Exemplar des Buches und schrieb Anmerkungen hinein.
+
+sauma|sauma
+Rabban Bar Sauma, a Christian monk born near today’s Beijing, came to Europe as envoy of the Mongol ruler of Persia. He was to win the pope and the kings for a common war against the Mamluks.|Rabban Bar Sauma, ein christlicher Mönch aus der Gegend des heutigen Peking, kam als Gesandter des mongolischen Herrschers von Persien nach Europa. Er sollte den Papst und die Könige für einen gemeinsamen Krieg gegen die Mamluken gewinnen.
+- He is the first traveller from China known to have reached western Europe.|Er ist der erste bekannte Reisende aus China, der Westeuropa erreichte.
+- At Bordeaux he gave communion to King Edward I of England.|In Bordeaux reichte er König Eduard I. von England das Abendmahl.
+- The kings were friendly, but the alliance never came about.|Die Könige waren freundlich, doch das Bündnis kam nie zustande.
+- His companion Markos had meanwhile become head of the Church of the East.|Sein Gefährte Markos war inzwischen Oberhaupt der Kirche des Ostens geworden.
+
+battuta-steppe|battuta
+On this part of his 24 years of travel Ibn Battuta crossed the Golden Horde, visited Constantinople and went on through Central Asia to India. He moved with a khan’s court, with merchants and with a princess.|In diesem Abschnitt seiner 24 Reisejahre durchquerte Ibn Battuta die Goldene Horde, besuchte Konstantinopel und zog durch Zentralasien nach Indien. Er reiste mit dem Hof eines Khans, mit Kaufleuten und mit einer Prinzessin.
+- He had left Tangier in 1325 for Mecca, at the age of 21.|Er war 1325 mit 21 Jahren von Tanger nach Mekka aufgebrochen.
+- The high standing of Turkish and Mongol women at court astonished him.|Das hohe Ansehen türkischer und mongolischer Frauen am Hof erstaunte ihn.
+- In winter he wore so many clothes that others had to lift him onto his horse.|Im Winter trug er so viele Kleider, dass andere ihn auf das Pferd heben mussten.
+- In Delhi the sultan made him a judge.|In Delhi machte ihn der Sultan zum Richter.
+
+battuta|battuta
+On his last great journey Ibn Battuta crossed the Sahara with a salt caravan to the Mali Empire. His report is one of the most important written sources on medieval West Africa.|Auf seiner letzten großen Reise durchquerte Ibn Battuta mit einer Salzkarawane die Sahara zum Reich Mali. Sein Bericht gehört zu den wichtigsten Schriftquellen über das mittelalterliche Westafrika.
+- He praised the safety and justice in Mali and found Mansa Sulayman stingy.|Er lobte Sicherheit und Gerechtigkeit in Mali und fand Mansa Sulayman geizig.
+- He took the Niger for the Nile.|Er hielt den Niger für den Nil.
+- He returned in a caravan with about 600 enslaved women.|Er kehrte mit einer Karawane zurück, die etwa 600 versklavte Frauen mitführte.
+- Back in Fez he dictated his book to the scholar Ibn Juzayy.|Zurück in Fès diktierte er sein Buch dem Gelehrten Ibn Dschuzayy.
+
+zheng|zheng
+Admiral Zheng He, a Muslim from Yunnan and a eunuch at court, led the largest fleet of its time to India. It was the first of seven voyages for the Ming emperors.|Admiral Zheng He, ein Muslim aus Yunnan und Eunuch am Hof, führte die größte Flotte seiner Zeit nach Indien. Es war die erste von sieben Fahrten für die Ming-Kaiser.
+- Chinese sources speak of about 27,800 men and 62 large ships, with many smaller ones.|Chinesische Quellen nennen rund 27.800 Mann und 62 große Schiffe, dazu viele kleinere.
+- The fleet was to show the power of the emperor Yongle and bring foreign envoys to his court.|Die Flotte sollte die Macht des Kaisers Yongle zeigen und fremde Gesandte an seinen Hof bringen.
+- On the way back it defeated the pirate Chen Zuyi near Palembang.|Auf dem Rückweg schlug sie bei Palembang den Piraten Chen Zuyi.
+- Later voyages reached Arabia and East Africa. After 1433 the court ended them.|Spätere Fahrten erreichten Arabien und Ostafrika. Nach 1433 beendete der Hof sie.
+
+cadamosto|cadamosto
+The young Venetian Alvise Cadamosto sailed for Prince Henry of Portugal to the Senegal and the Gambia. His lively report is one of the earliest European eyewitness accounts of West Africa.|Der junge Venezianer Alvise Cadamosto fuhr für Prinz Heinrich von Portugal zum Senegal und zum Gambia. Sein lebendiger Bericht gehört zu den ersten europäischen Augenzeugenberichten über Westafrika.
+- He was a guest of the Wolof ruler Budomel for about four weeks.|Etwa vier Wochen war er Gast des Wolof-Herrschers Budomel.
+- He tasted elephant meat and noted that he did not like it.|Er probierte Elefantenfleisch und notierte, dass es ihm nicht schmeckte.
+- At the Gambia he was the first to describe the stars of the Southern Cross.|Am Gambia beschrieb er als Erster die Sterne des Kreuzes des Südens.
+- In 1456 he came back and probably sighted the Cape Verde Islands.|1456 kam er wieder und sichtete wahrscheinlich die Kapverdischen Inseln.
+
+nikitin|nikitin
+Afanasy Nikitin, a merchant from Tver, lost his goods to robbers and went on to India because he could not go home with debts. He is the first Russian known to have described the country.|Afanassi Nikitin, ein Kaufmann aus Twer, verlor seine Ware an Räuber und zog weiter nach Indien, weil er mit Schulden nicht heimkehren konnte. Er ist der erste bekannte Russe, der das Land beschrieb.
+- His notes are called The Journey Beyond Three Seas, the Caspian, the Arabian and the Black Sea.|Seine Aufzeichnungen heißen Die Reise über drei Meere, das Kaspische, das Arabische und das Schwarze Meer.
+- He hoped to earn money with a stallion that he took to India by ship.|Er hoffte auf Gewinn mit einem Hengst, den er per Schiff nach Indien brachte.
+- He wrote openly about his doubts on how to keep his faith far from home.|Offen schrieb er über seine Zweifel, wie er fern der Heimat seinen Glauben bewahren könne.
+- He died on the way home, before he reached Smolensk.|Er starb auf dem Heimweg, bevor er Smolensk erreichte.
+
+cao|cao
+Diogo Cão was the first European known to have reached the mouth of the Congo. His stone pillars marked the coast for the king of Portugal and still tell how far he came.|Diogo Cão erreichte als erster bekannter Europäer die Mündung des Kongo. Seine Steinsäulen markierten die Küste für den König von Portugal und zeigen noch heute, wie weit er kam.
+- He was the first captain to use such stone pillars, called padrões, in place of wooden crosses.|Er stellte als erster Kapitän solche Steinsäulen, Padrões genannt, statt Holzkreuzen auf.
+- He took men from Kongo as hostages to Portugal and later brought them back.|Er nahm Männer aus dem Kongo als Geiseln nach Portugal mit und brachte sie später zurück.
+- On a second voyage in 1485 and 1486 he got as far as Cape Cross in Namibia.|Auf einer zweiten Reise 1485 und 1486 kam er bis Cape Cross in Namibia.
+- The contact with Kongo led to an alliance, to missions and later to a large slave trade.|Der Kontakt mit dem Kongo führte zu einem Bündnis, zur Mission und später zu einem großen Sklavenhandel.
+
+dias|dias
+Bartolomeu Dias was the first European known to have sailed around the southern tip of Africa. He proved that the Atlantic and the Indian Ocean are connected.|Bartolomeu Dias umsegelte als erster bekannter Europäer die Südspitze Afrikas. Er bewies, dass Atlantik und Indischer Ozean verbunden sind.
+- Storms drove him far south, so he did not see that he had passed the Cape.|Stürme trieben ihn weit nach Süden, sodass er das Kap umfuhr, ohne es zu sehen.
+- His crew forced him to turn back a little beyond Mossel Bay.|Seine Mannschaft zwang ihn etwas hinter Mossel Bay zur Umkehr.
+- He is said to have called it the Cape of Storms. King John II preferred Cape of Good Hope.|Er soll es Kap der Stürme genannt haben. König Johann II. zog Kap der Guten Hoffnung vor.
+- In 1500 he died in a storm near the same cape, with Cabral’s fleet.|1500 starb er mit der Flotte Cabrals in einem Sturm nahe demselben Kap.
+
+covilha|covilha
+Pêro da Covilhã explored the spice trade from within, disguised as a merchant, ten years before Vasco da Gama. He never came home and lived in Ethiopia for more than 30 years.|Pêro da Covilhã erkundete zehn Jahre vor Vasco da Gama als Kaufmann getarnt den Gewürzhandel von innen. Er kehrte nie heim und lebte mehr als 30 Jahre in Äthiopien.
+- He spoke Arabic and had already spied in Spain and Morocco.|Er sprach Arabisch und hatte schon in Spanien und Marokko spioniert.
+- He learned which ports lead to the pepper, and that one could sail there around Africa.|Er erfuhr, welche Häfen zum Pfeffer führen und dass man um Afrika dorthin segeln könne.
+- It is not certain that his letter from Cairo ever reached the king.|Ob sein Brief aus Kairo den König je erreichte, ist nicht sicher.
+- In Ethiopia he was given land and a wife and helped the embassy of 1520 as interpreter.|In Äthiopien erhielt er Land und eine Frau und half der Gesandtschaft von 1520 als Dolmetscher.
+
+columbus|columbus
+Columbus wanted to reach Asia by sailing west and came upon islands of the Caribbean. His voyage began lasting contact between Europe and the Americas, with terrible results for the people there.|Kolumbus wollte Asien auf dem Weg nach Westen erreichen und stieß auf Inseln der Karibik. Seine Fahrt begründete den dauerhaften Kontakt zwischen Europa und Amerika, mit furchtbaren Folgen für die Menschen dort.
+- He thought the Earth much smaller than it is and expected Japan about where America lies.|Er hielt die Erde für viel kleiner, als sie ist, und erwartete Japan etwa dort, wo Amerika liegt.
+- Queen Isabella and King Ferdinand paid for the voyage after Portugal had turned him down.|Königin Isabella und König Ferdinand bezahlten die Fahrt, nachdem Portugal abgelehnt hatte.
+- The crossing from La Gomera to the Bahamas took 36 days.|Die Überfahrt von La Gomera zu den Bahamas dauerte 36 Tage.
+- He took several Taíno to Spain by force.|Mehrere Taíno nahm er gewaltsam nach Spanien mit.
+
+columbus-2|columbus
+The second voyage was meant to found a colony, with 17 ships and more than 1,200 people. Within a few years war, forced labour and disease destroyed the life of the Taíno on Hispaniola.|Die zweite Reise sollte eine Kolonie gründen, mit 17 Schiffen und mehr als 1.200 Menschen. In wenigen Jahren zerstörten Krieg, Zwangsarbeit und Krankheiten das Leben der Taíno auf Hispaniola.
+- Horses, cattle, pigs, wheat and sugar cane came to the Caribbean.|Pferde, Rinder, Schweine, Weizen und Zuckerrohr kamen in die Karibik.
+- La Isabela was the first planned European town in the Americas and was soon given up.|La Isabela war die erste geplante europäische Stadt Amerikas und wurde bald aufgegeben.
+- In 1495 Columbus had about 500 Taíno shipped to Spain to be sold.|1495 ließ Kolumbus rund 500 Taíno zum Verkauf nach Spanien verschiffen.
+- Off Cuba his men had to swear that it was part of the mainland.|Vor Kuba mussten seine Leute schwören, dass es zum Festland gehöre.
+
+columbus-3|columbus
+On his third voyage Columbus reached the mainland of South America. At Santo Domingo the crown’s inspector arrested him, and he came back to Spain in chains.|Auf der dritten Reise erreichte Kolumbus das südamerikanische Festland. In Santo Domingo ließ ihn der Gesandte der Krone verhaften, und er kehrte in Ketten nach Spanien zurück.
+- The great mass of fresh water off the Orinoco told him that a continent lay there.|Die Menge an Süßwasser vor dem Orinoco zeigte ihm, dass dort ein Kontinent lag.
+- He wrote to the king and queen that the earthly paradise might be near.|Er schrieb dem Königspaar, das irdische Paradies könne in der Nähe sein.
+- Settlers had rebelled against him and his brothers on Hispaniola.|Auf Hispaniola hatten sich Siedler gegen ihn und seine Brüder erhoben.
+- He was set free but never again governed the colony.|Er wurde freigelassen, regierte die Kolonie aber nie wieder.
+
+columbus-4|columbus
+Columbus called his last voyage the high voyage. He searched the coast of Central America for a strait to Asia, lost all four ships and was stranded on Jamaica for a year.|Kolumbus nannte seine letzte Fahrt die hohe Reise. Er suchte an der Küste Mittelamerikas eine Durchfahrt nach Asien, verlor alle vier Schiffe und saß ein Jahr auf Jamaika fest.
+- His warning of a hurricane at Santo Domingo was ignored, and a treasure fleet sank.|Seine Warnung vor einem Hurrikan in Santo Domingo wurde missachtet, und eine Schatzflotte sank.
+- Diego Méndez crossed from Jamaica to Hispaniola by canoe to get help.|Diego Méndez fuhr mit einem Kanu von Jamaika nach Hispaniola, um Hilfe zu holen.
+- Columbus used an eclipse of the moon in February 1504 to frighten the islanders into bringing food.|Mit einer Mondfinsternis im Februar 1504 brachte Kolumbus die Inselbewohner dazu, weiter Nahrung zu liefern.
+- He died in Valladolid in 1506.|Er starb 1506 in Valladolid.
+
+gama|gama
+Vasco da Gama opened the sea route from Europe to India around the Cape of Good Hope. The voyage opened competition for the old trade by way of Egypt and Venice and began Portuguese power in the Indian Ocean.|Vasco da Gama eröffnete den Seeweg von Europa nach Indien um das Kap der Guten Hoffnung. Die Fahrt machte dem alten Handel über Ägypten und Venedig Konkurrenz und begründete Portugals Macht im Indischen Ozean.
+- He sailed in a wide arc through the open Atlantic and saw no land for about three months.|Er segelte in weitem Bogen durch den offenen Atlantik und sah rund drei Monate kein Land.
+- The Zamorin of Calicut found his gifts too poor for a king.|Dem Zamorin von Calicut waren seine Geschenke für einen König zu ärmlich.
+- Of about 170 men only some 55 came home. Most died of scurvy.|Von rund 170 Mann kehrten nur etwa 55 heim. Die meisten starben an Skorbut.
+- On his second voyage in 1502 he used brutal force against Muslim traders and pilgrims.|Auf der zweiten Reise 1502 ging er mit brutaler Gewalt gegen muslimische Händler und Pilger vor.
+
+cabot|cabot
+The Italian John Cabot sailed from Bristol for King Henry VII of England. He reached the coast of North America in 1497, probably Newfoundland, and thought that it was Asia.|Der Italiener John Cabot fuhr von Bristol aus für König Heinrich VII. von England. Er erreichte 1497 die Küste Nordamerikas, wahrscheinlich Neufundland, und hielt sie für Asien.
+- His ship Matthew was small and carried about 18 men.|Sein Schiff Matthew war klein und hatte etwa 18 Mann an Bord.
+- The crew reported so many cod that they could be caught in baskets.|Die Mannschaft berichtete von so viel Kabeljau, dass man ihn mit Körben fangen könne.
+- The king gave him ten pounds and later a pension.|Der König gab ihm zehn Pfund und später eine Rente.
+- He left again with five ships in 1498. His fate is not known.|1498 fuhr er mit fünf Schiffen erneut los. Sein Schicksal ist nicht bekannt.
+
+vespucci|vespucci
+The Florentine merchant Amerigo Vespucci took part in the voyage of Alonso de Ojeda and explored the coast of South America. Here he began to measure stars for his position.|Der Florentiner Kaufmann Amerigo Vespucci nahm an der Fahrt des Alonso de Ojeda teil und erkundete die Küste Südamerikas. Hier begann er, seine Position nach den Sternen zu bestimmen.
+- Juan de la Cosa, one of the pilots, drew the oldest surviving map with the Americas in 1500.|Juan de la Cosa, einer der Steuerleute, zeichnete 1500 die älteste erhaltene Karte mit Amerika.
+- Houses on stilts at Lake Maracaibo reminded the crews of Venice. The name Venezuela is usually traced to this.|Pfahlhäuser am Maracaibo-See erinnerten die Mannschaft an Venedig. Darauf wird der Name Venezuela meist zurückgeführt.
+- The ships also captured people to sell them as slaves.|Die Schiffe nahmen auch Menschen gefangen, um sie als Sklaven zu verkaufen.
+
+vespucci-2|vespucci
+For Portugal Vespucci followed the coast of Brazil far to the south. He came to the conclusion that this was not Asia but a New World.|Für Portugal folgte Vespucci der Küste Brasiliens weit nach Süden. Er kam zu dem Schluss, dass dies nicht Asien war, sondern eine Neue Welt.
+- The printed letter Mundus Novus made him famous across Europe.|Der gedruckte Brief Mundus Novus machte ihn in ganz Europa berühmt.
+- In 1507 Martin Waldseemüller named the continent America after him.|1507 benannte Martin Waldseemüller den Kontinent nach ihm Amerika.
+- Which of the letters he really wrote himself is still debated.|Welche der Briefe er wirklich selbst schrieb, ist bis heute umstritten.
+- In 1508 he became chief pilot of Spain.|1508 wurde er oberster Steuermann Spaniens.
+
+cabral|cabral
+Pedro Álvares Cabral was on the way to India when he landed on the coast of Brazil in April 1500 and claimed it for Portugal. He then went on around Africa to fetch spices.|Pedro Álvares Cabral war auf dem Weg nach Indien, als er im April 1500 an der Küste Brasiliens landete und sie für Portugal beanspruchte. Dann fuhr er um Afrika weiter, um Gewürze zu holen.
+- Whether he came to Brazil by chance or on purpose is debated.|Ob er zufällig oder absichtlich nach Brasilien kam, ist umstritten.
+- The letter of Caminha to the king is called the birth certificate of Brazil.|Der Brief Caminhas an den König gilt als Geburtsurkunde Brasiliens.
+- Off the Cape four ships sank in a storm, among them that of Bartolomeu Dias.|Vor dem Kap sanken vier Schiffe in einem Sturm, darunter das des Bartolomeu Dias.
+- Of 13 ships that left Lisbon fewer than half came back with cargo.|Von 13 Schiffen, die Lissabon verließen, kehrte weniger als die Hälfte mit Ladung zurück.
+
+ponce|ponce
+Juan Ponce de León, the former governor of Puerto Rico, led the first recorded European expedition to Florida. He gave the land its name and found the Gulf Stream.|Juan Ponce de León, früher Statthalter von Puerto Rico, führte die erste belegte europäische Expedition nach Florida. Er gab dem Land seinen Namen und fand den Golfstrom.
+- He named it after the Easter season, in Spanish Pascua Florida.|Er benannte es nach der Osterzeit, spanisch Pascua Florida.
+- The story that he looked for a fountain of youth was added after his death.|Dass er einen Jungbrunnen suchte, wurde erst nach seinem Tod erzählt.
+- The current his pilot Alaminos met later became the way home for the treasure fleets.|Die Strömung, auf die sein Steuermann Alaminos traf, wurde später zum Heimweg der Schatzflotten.
+- In 1521 he came back to found a colony and was fatally wounded by the Calusa.|1521 kam er zurück, um eine Kolonie zu gründen, und wurde von den Calusa tödlich verwundet.
+
+balboa|balboa
+Vasco Núñez de Balboa crossed the Isthmus of Panama and was the first European to see the Pacific from the Americas. He called it the South Sea.|Vasco Núñez de Balboa durchquerte die Landenge von Panama und sah als erster Europäer den Pazifik von Amerika aus. Er nannte ihn Südsee.
+- He had come to Darién as a stowaway to escape his debts.|Er war als blinder Passagier nach Darién gekommen, um seinen Schulden zu entgehen.
+- People of the isthmus told him of the other sea and of a rich land in the south.|Bewohner der Landenge erzählten ihm vom anderen Meer und von einem reichen Land im Süden.
+- He had dogs set on Indigenous people. Such cruelty was part of the march.|Er ließ Hunde auf Einheimische hetzen. Solche Grausamkeit gehörte zu dem Zug.
+- In 1519 the governor Pedrarias had him beheaded. Francisco Pizarro arrested him.|1519 ließ ihn der Statthalter Pedrarias enthaupten. Francisco Pizarro nahm ihn fest.
+
+alvares|alvares
+Jorge Álvares was the first Portuguese known to have reached China by sea. He came from Malacca, which Portugal had taken in 1511, and traded in the estuary of the Pearl River.|Jorge Álvares erreichte als erster bekannter Portugiese China auf dem Seeweg. Er kam aus Malakka, das Portugal 1511 erobert hatte, und trieb Handel in der Mündung des Perlflusses.
+- He put up a stone pillar with the arms of Portugal on the island of Tamão.|Er stellte auf der Insel Tamão eine Steinsäule mit dem Wappen Portugals auf.
+- He was not allowed to enter Guangzhou, but his goods sold at a profit.|Er durfte Guangzhou nicht betreten, verkaufte seine Ware aber mit Gewinn.
+- He died on Tamão in 1521 and was buried beside the pillar.|Er starb 1521 auf Tamão und wurde neben der Säule begraben.
+- Portuguese trade with China later found its centre in Macau.|Der portugiesische Handel mit China fand später in Macau sein Zentrum.
+
+magellan|magellan
+Ferdinand Magellan looked for a western route to the Spice Islands for Spain and found the strait that bears his name. He was killed in the Philippines, and Juan Sebastián Elcano finished the first voyage around the world.|Ferdinand Magellan suchte für Spanien einen westlichen Weg zu den Gewürzinseln und fand die Meeresstraße, die seinen Namen trägt. Er fiel auf den Philippinen, und Juan Sebastián Elcano vollendete die erste Weltumsegelung.
+- Five ships left with about 240 men. One ship came back with 18.|Fünf Schiffe mit rund 240 Mann fuhren ab. Ein Schiff kehrte mit 18 Mann zurück.
+- Crossing the Pacific took more than three months. The men ate leather, sawdust and rats.|Die Fahrt über den Pazifik dauerte mehr als drei Monate. Die Männer aßen Leder, Sägemehl und Ratten.
+- Enrique, a Malay enslaved by Magellan, interpreted in the Philippines.|Enrique, ein von Magellan versklavter Malaie, dolmetschte auf den Philippinen.
+- Pigafetta noticed that the ship had lost a day on the way around the world.|Pigafetta bemerkte, dass das Schiff auf dem Weg um die Welt einen Tag verloren hatte.
+
+cortes|cortes
+Hernán Cortés marched from the Gulf coast to the Aztec capital and brought down the empire within two years. He could do so only with tens of thousands of Indigenous allies.|Hernán Cortés zog von der Golfküste zur Hauptstadt der Azteken und stürzte das Reich in zwei Jahren. Das gelang ihm nur mit Zehntausenden einheimischer Verbündeter.
+- He acted against the orders of the governor of Cuba and had his ships put out of use.|Er handelte gegen den Befehl des Statthalters von Kuba und ließ seine Schiffe unbrauchbar machen.
+- Malintzin spoke Nahuatl and Maya and was his interpreter and adviser.|Malintzin sprach Nahuatl und Maya und war seine Dolmetscherin und Beraterin.
+- Smallpox killed a large part of the people of Tenochtitlan before and during the siege.|Die Pocken töteten vor und während der Belagerung einen großen Teil der Menschen in Tenochtitlan.
+- Mexico City was built on the ruins.|Auf den Trümmern entstand Mexiko-Stadt.
+
+cortes-honduras|cortes
+Cortés marched overland to Honduras to punish a rebellious captain. The march through swamps and rainforest cost many lives and achieved nothing, because the rebel was already dead.|Cortés zog auf dem Landweg nach Honduras, um einen abtrünnigen Hauptmann zu bestrafen. Der Marsch durch Sümpfe und Regenwald kostete viele Menschenleben und brachte nichts, denn der Rebell war schon tot.
+- He took the last Aztec ruler Cuauhtemoc along as a prisoner and had him hanged on the way.|Er führte den letzten Aztekenherrscher Cuauhtemoc als Gefangenen mit und ließ ihn unterwegs hängen.
+- The soldier Bernal Díaz, who was there, called the execution unjust.|Der Soldat Bernal Díaz, der dabei war, nannte die Hinrichtung ungerecht.
+- The Itza looked after his lame horse. After its death they made a statue of it, which friars smashed in 1618.|Die Itza pflegten sein lahmes Pferd. Nach dessen Tod schufen sie ein Standbild, das Mönche 1618 zerschlugen.
+- During his absence his enemies took over the government of Mexico.|Während seiner Abwesenheit übernahmen seine Gegner die Regierung in Mexiko.
+
+cortes-california|cortes
+Cortés paid for several expeditions along the Pacific coast himself. In 1535 he led one in person and founded the first Spanish settlement in Lower California, which failed after about a year.|Cortés bezahlte mehrere Expeditionen an der Pazifikküste selbst. 1535 führte er eine persönlich an und gründete die erste spanische Siedlung in Niederkalifornien, die nach etwa einem Jahr scheiterte.
+- He hoped for pearls and for a rich island in the west.|Er hoffte auf Perlen und eine reiche Insel im Westen.
+- The Spaniards thought that the peninsula was an island. In 1539 Francisco de Ulloa sailed to its end.|Die Spanier hielten die Halbinsel für eine Insel. 1539 segelte Francisco de Ulloa bis zu ihrem Ende.
+- The name California comes from a Spanish romance about an island of warrior women.|Der Name Kalifornien stammt aus einem spanischen Ritterroman über eine Insel kriegerischer Frauen.
+- The gulf is still also called the Sea of Cortés.|Der Golf heißt noch heute auch Cortés-See.
+
+verrazzano|verrazzano
+The Florentine Giovanni da Verrazzano explored the east coast of North America for King Francis I of France. He was the first European known to have entered the bay of New York.|Der Florentiner Giovanni da Verrazzano erkundete für König Franz I. von Frankreich die Ostküste Nordamerikas. Er fuhr als erster bekannter Europäer in die Bucht von New York ein.
+- He showed that a continuous coast runs from the Carolinas to Newfoundland.|Er zeigte, dass sich von den Carolinas bis Neufundland eine durchgehende Küste zieht.
+- He took the water behind the Outer Banks for the Pacific, a mistake that stayed on maps for decades.|Er hielt das Wasser hinter den Outer Banks für den Pazifik. Der Irrtum blieb jahrzehntelang auf den Karten.
+- He was killed on a later voyage in 1528, probably on an island of the Lesser Antilles.|Er wurde 1528 auf einer späteren Reise getötet, wahrscheinlich auf einer Insel der Kleinen Antillen.
+- A great suspension bridge in New York bears his name.|Eine große Hängebrücke in New York trägt seinen Namen.
+
+pizarro-1524|almagro
+Francisco Pizarro and Diego de Almagro searched for a rich land in the south of which they had heard in Panama. The first attempt failed in the swamps of the Colombian coast.|Francisco Pizarro und Diego de Almagro suchten ein reiches Land im Süden, von dem sie in Panama gehört hatten. Der erste Versuch scheiterte in den Sümpfen der kolumbianischen Küste.
+- The priest Hernando de Luque found the money for the partnership.|Der Priester Hernando de Luque beschaffte das Geld für die Partnerschaft.
+- The name Peru goes back to a small river or ruler in this region called Birú.|Der Name Peru geht auf einen kleinen Fluss oder Herrscher dieser Gegend namens Birú zurück.
+- Almagro lost an eye in the fighting. Later the partners became deadly enemies.|Almagro verlor im Kampf ein Auge. Später wurden die Partner Todfeinde.
+
+pizarro-1526|pizarro
+On the second voyage the Spaniards met the first signs of the Inca Empire, a trading raft and the city of Tumbes. Pizarro held out with a handful of men after nearly everyone had left him.|Auf der zweiten Reise trafen die Spanier auf die ersten Zeichen des Inkareiches, ein Handelsfloß und die Stadt Tumbes. Pizarro hielt mit einer Handvoll Männer aus, nachdem ihn fast alle verlassen hatten.
+- Bartolomé Ruiz was the first European to cross the Equator southwards in the Pacific.|Bartolomé Ruiz überquerte als erster Europäer im Pazifik den Äquator nach Süden.
+- The men who stayed on the Isla del Gallo are called the Thirteen of Fame.|Die Männer, die auf der Isla del Gallo blieben, heißen die Dreizehn vom Ruhm.
+- Boys whom Pizarro took along learned Spanish and became interpreters.|Jungen, die Pizarro mitnahm, lernten Spanisch und wurden Dolmetscher.
+- In 1529 Queen Isabella of Portugal signed his licence to conquer Peru.|1529 unterschrieb Königin Isabella von Portugal seine Erlaubnis zur Eroberung Perus.
+
+pizarro|pizarro
+With fewer than 200 men Pizarro captured the Inca ruler Atahualpa at Cajamarca. A year later he entered Cusco. A civil war and epidemics had already weakened the empire.|Mit weniger als 200 Mann nahm Pizarro in Cajamarca den Inka-Herrscher Atahualpa gefangen. Ein Jahr später zog er in Cusco ein. Bürgerkrieg und Seuchen hatten das Reich schon geschwächt.
+- Atahualpa had a room filled with gold and silver for his freedom and was still killed.|Atahualpa ließ für seine Freiheit einen Raum mit Gold und Silber füllen und wurde dennoch getötet.
+- Thousands of the Inca’s followers were killed in Cajamarca within a few hours.|In Cajamarca wurden in wenigen Stunden Tausende Gefolgsleute des Inka getötet.
+- Peoples such as the Huanca and Cañari fought on the side of the Spaniards.|Völker wie die Huanca und Cañari kämpften auf der Seite der Spanier.
+- Pizarro founded Lima in 1535 and was murdered there in 1541.|Pizarro gründete 1535 Lima und wurde dort 1541 ermordet.
+
+estevanico|cabeza
+Of about 300 men who marched into Florida with Pánfilo de Narváez only four came through to Mexico. Among them were Cabeza de Vaca and Estevanico, one of the first Africans known by name in North America.|Von rund 300 Männern, die mit Pánfilo de Narváez nach Florida marschierten, kamen nur vier bis Mexiko durch. Unter ihnen waren Cabeza de Vaca und Estevanico, einer der ersten namentlich bekannten Afrikaner in Nordamerika.
+- They lived for years among peoples of the Texas coast, partly as slaves and later as traders and healers.|Jahrelang lebten sie bei Völkern der texanischen Küste, teils als Sklaven, später als Händler und Heiler.
+- Estevanico learned languages quickly and spoke for the group.|Estevanico lernte schnell Sprachen und sprach für die Gruppe.
+- Cabeza de Vaca’s report criticises the violence of his countrymen.|Der Bericht Cabeza de Vacas kritisiert die Gewalt seiner Landsleute.
+- In 1539 Estevanico led the way to the Zuni pueblos and was killed there.|1539 ging Estevanico zu den Pueblos der Zuni voraus und wurde dort getötet.
+
+cartier|cartier
+Jacques Cartier explored the Gulf of St Lawrence for the king of France. He found no way to Asia but began French claims in Canada.|Jacques Cartier erkundete für den König von Frankreich den Sankt-Lorenz-Golf. Er fand keinen Weg nach Asien, begründete aber Frankreichs Ansprüche in Kanada.
+- He called the barren south coast of Labrador the land that God gave to Cain.|Er nannte die karge Südküste Labradors das Land, das Gott Kain gab.
+- The Mi’kmaq wanted to trade furs so much that they sold the clothes they wore.|Die Mi’kmaq wollten so gern Pelze tauschen, dass sie die eigene Kleidung hergaben.
+- The great wooden cross at Gaspé bore the arms of France.|Das große Holzkreuz von Gaspé trug das Wappen Frankreichs.
+
+cartier-2|cartier
+Guided by two sons of Donnacona, Cartier went up the St Lawrence as far as today’s Montréal. The winter in Québec killed 25 of his men, until the Iroquoians showed him a cure for scurvy.|Geführt von zwei Söhnen Donnaconas fuhr Cartier den Sankt-Lorenz-Strom bis zum heutigen Montréal hinauf. Der Winter in Québec tötete 25 seiner Leute, bis ihm die Irokesen ein Mittel gegen Skorbut zeigten.
+- The cure was a tea from the bark and needles of a tree, rich in vitamin C.|Das Mittel war ein Tee aus Rinde und Nadeln eines Baumes, reich an Vitamin C.
+- Kanata, the word for a village, became the name Canada.|Aus Kanata, dem Wort für Dorf, wurde der Name Kanada.
+- Donnacona and most of the others whom he abducted died in France.|Donnacona und die meisten anderen Entführten starben in Frankreich.
+- When Champlain came in 1603, the villages of the St Lawrence Iroquoians were gone.|Als Champlain 1603 kam, waren die Dörfer der Sankt-Lorenz-Irokesen verschwunden.
+
+quesada|quesada
+The lawyer Gonzalo Jiménez de Quesada followed the Magdalena River inland and conquered the land of the Muisca in the highlands of today’s Colombia. He founded Bogotá.|Der Jurist Gonzalo Jiménez de Quesada folgte dem Magdalena ins Landesinnere und eroberte das Land der Muisca im Hochland des heutigen Kolumbien. Er gründete Bogotá.
+- More than two thirds of his men died on the way of hunger, disease and attacks.|Mehr als zwei Drittel seiner Leute starben unterwegs an Hunger, Krankheiten und Angriffen.
+- The Muisca traded salt and emeralds and were skilled goldsmiths.|Die Muisca handelten mit Salz und Smaragden und waren geschickte Goldschmiede.
+- A ceremony of the Muisca at Lake Guatavita gave rise to the legend of El Dorado.|Aus einer Zeremonie der Muisca am Guatavita-See entstand die Legende von El Dorado.
+- In 1539 three rival expeditions met near Bogotá and left the decision to the crown.|1539 trafen bei Bogotá drei rivalisierende Expeditionen aufeinander und überließen der Krone die Entscheidung.
+
+desoto|desoto
+Hernando de Soto had grown rich in Peru and led some 600 men through the southeast of today’s United States in search of gold. The march brought war and disease to many Indigenous towns.|Hernando de Soto war in Peru reich geworden und führte rund 600 Mann auf der Suche nach Gold durch den Südosten der heutigen USA. Der Zug brachte vielen Orten der Einheimischen Krieg und Krankheit.
+- His men are the first Europeans known to have crossed the Mississippi.|Seine Leute überquerten als erste bekannte Europäer den Mississippi.
+- The accounts describe large towns with mounds, many of which were empty a century later.|Die Berichte beschreiben große Orte mit Erdhügeln, von denen viele hundert Jahre später leer waren.
+- His men sank his body in the river so that his death would stay secret.|Seine Leute versenkten den Leichnam im Fluss, damit sein Tod geheim blieb.
+- About half of the force reached Mexico in 1543 in boats they had built.|Etwa die Hälfte der Truppe erreichte 1543 in selbst gebauten Booten Mexiko.
+
+coronado|coronado
+Francisco Vázquez de Coronado searched for the Seven Cities of Cíbola, said to be full of gold. He found the pueblos of the Zuni and the plains of Kansas, but no treasure.|Francisco Vázquez de Coronado suchte die Sieben Städte von Cíbola, die voller Gold sein sollten. Er fand die Pueblos der Zuni und die Ebenen von Kansas, aber keinen Schatz.
+- The report of the friar Marcos de Niza had raised the hopes.|Der Bericht des Mönchs Marcos de Niza hatte die Hoffnungen geweckt.
+- A side party under García López de Cárdenas was the first group of Europeans to see the Grand Canyon.|Ein Trupp unter García López de Cárdenas sah als erste Gruppe von Europäern den Grand Canyon.
+- El Turco was killed when Quivira turned out to have no gold.|El Turco wurde getötet, als sich in Quivira kein Gold fand.
+- The expedition describes the great herds of bison and the people who lived from them.|Die Expedition beschreibt die großen Bisonherden und die Menschen, die von ihnen lebten.
+
+orellana|orellana
+Francisco de Orellana left a starving expedition to look for food and could not get back against the current. So he became the first European to follow the Amazon down to the sea.|Francisco de Orellana verließ eine hungernde Expedition, um Nahrung zu suchen, und kam gegen die Strömung nicht zurück. So fuhr er als erster Europäer den Amazonas bis zum Meer hinab.
+- The crew built a second boat on the way and made nails from scrap iron.|Unterwegs baute die Mannschaft ein zweites Boot und schmiedete Nägel aus altem Eisen.
+- Carvajal tells of fighting women. The river owes them its name.|Carvajal erzählt von kämpfenden Frauen. Ihnen verdankt der Fluss seinen Namen.
+- His report of large towns on the banks was long doubted. Archaeology now supports it in part.|Sein Bericht über große Orte an den Ufern wurde lange bezweifelt. Die Archäologie bestätigt ihn heute zum Teil.
+- Orellana came back in 1545 to found a colony and died in the delta.|Orellana kam 1545 zurück, um eine Kolonie zu gründen, und starb im Delta.
+
+cabrillo|cabrillo
+Juan Rodríguez Cabrillo led the first European voyage along the coast of today’s California. He was looking for a passage to the Atlantic and a way to China.|Juan Rodríguez Cabrillo führte die erste europäische Fahrt entlang der Küste des heutigen Kalifornien. Er suchte eine Durchfahrt zum Atlantik und einen Weg nach China.
+- He missed the entrance to San Francisco Bay, which stayed unknown to Europeans until 1769.|Er übersah die Einfahrt zur Bucht von San Francisco, die Europäern bis 1769 unbekannt blieb.
+- The Chumash came to trade in plank canoes.|Die Chumash kamen in Plankenbooten zum Handeln.
+- Whether he was Portuguese or Spanish is debated.|Ob er Portugiese oder Spanier war, ist umstritten.
+- After his death Ferrelo sailed on, perhaps as far as Oregon.|Nach seinem Tod fuhr Ferrelo weiter, vielleicht bis Oregon.
+
+willoughby|willoughby
+London merchants sent Hugh Willoughby to find a passage to China north of Russia. He and his men died in the winter, but Richard Chancellor reached Moscow and opened trade with Russia.|Londoner Kaufleute schickten Hugh Willoughby auf die Suche nach einer Durchfahrt nach China nördlich von Russland. Er und seine Leute starben im Winter, doch Richard Chancellor erreichte Moskau und eröffnete den Handel mit Russland.
+- Willoughby was a soldier with little experience at sea.|Willoughby war Soldat und hatte wenig Erfahrung auf See.
+- His journal and a will show that most of the crew were still alive in January 1554.|Sein Tagebuch und ein Testament zeigen, dass die meisten im Januar 1554 noch lebten.
+- They may have died of cold, scurvy or fumes from their stove.|Sie starben vielleicht an Kälte, Skorbut oder den Abgasen ihres Ofens.
+- Tsar Ivan the Terrible welcomed Chancellor. The Muscovy Company grew out of this.|Zar Iwan der Schreckliche empfing Chancellor. Daraus entstand die Moskauer Handelskompanie.
+
+urdaneta|urdaneta
+Miguel López de Legazpi began the Spanish colony in the Philippines. The friar Andrés de Urdaneta then found the way back across the Pacific, which several expeditions before had failed to find.|Miguel López de Legazpi begründete die spanische Kolonie auf den Philippinen. Der Mönch Andrés de Urdaneta fand dann den Rückweg über den Pazifik, an dem mehrere Expeditionen zuvor gescheitert waren.
+- Urdaneta sailed far north to use the westerly winds and the Kuroshio current.|Urdaneta segelte weit nach Norden, um die Westwinde und den Kuroshio-Strom zu nutzen.
+- The young captain was Felipe de Salcedo, a grandson of Legazpi.|Kapitän war der junge Felipe de Salcedo, ein Enkel Legazpis.
+- The ship San Lucas had come back two months earlier, but its report was hardly used.|Die San Lucas war schon zwei Monate früher zurück, doch ihr Bericht wurde kaum genutzt.
+- For the first time Asia, America and Europe were linked by regular trade.|Erstmals waren Asien, Amerika und Europa durch regelmäßigen Handel verbunden.
+
+mendana|mendana
+Álvaro de Mendaña, only about 25 years old, sailed from Peru to find rich islands in the west. He reached the Solomon Islands, whose position was then lost for 200 years.|Álvaro de Mendaña, erst etwa 25 Jahre alt, fuhr von Peru aus, um reiche Inseln im Westen zu finden. Er erreichte die Salomonen, deren Lage danach 200 Jahre lang verloren ging.
+- Inca stories of gold islands had inspired the voyage.|Geschichten der Inka von Goldinseln hatten die Reise angeregt.
+- The name recalls the gold of the biblical king Solomon, but no gold was found.|Der Name erinnert an das Gold des biblischen Königs Salomo, doch Gold fand sich nicht.
+- The Spaniards badly underestimated how far they had sailed.|Die Spanier unterschätzten stark, wie weit sie gesegelt waren.
+
+frobisher|frobisher
+Martin Frobisher looked for a northwest passage to Asia and came to Baffin Island. Later he sailed there twice more for ore that turned out to be worthless.|Martin Frobisher suchte eine Nordwestpassage nach Asien und kam nach Baffinland. Später fuhr er noch zweimal dorthin, um Erz zu holen, das sich als wertlos erwies.
+- On the third voyage in 1578 he led 15 ships, the largest Arctic expedition for a long time.|Auf der dritten Reise 1578 führte er 15 Schiffe, für lange Zeit die größte Arktisexpedition.
+- The ore was used to mend roads in Kent.|Mit dem Erz wurden in Kent Straßen ausgebessert.
+- Inuit told of the five missing sailors nearly 300 years later.|Inuit erzählten noch fast 300 Jahre später von den fünf vermissten Seeleuten.
+- Frobisher fought against the Spanish Armada in 1588 and was knighted.|Frobisher kämpfte 1588 gegen die spanische Armada und wurde zum Ritter geschlagen.
+
+drake|drake
+Francis Drake was the first captain to bring his own ship around the world. On the way he plundered Spanish ports and ships on the Pacific coast of America.|Francis Drake brachte als erster Kapitän sein eigenes Schiff um die ganze Welt. Unterwegs plünderte er spanische Häfen und Schiffe an der Pazifikküste Amerikas.
+- The treasure from the ship Cacafuego made the investors rich, among them Queen Elizabeth I.|Der Schatz der Cacafuego machte die Geldgeber reich, darunter Königin Elisabeth I.
+- He claimed a part of California as New Albion.|Er beanspruchte einen Teil Kaliforniens als New Albion.
+- Diego, an African who had escaped from slavery in Panama, sailed with him and died on the voyage.|Diego, ein Afrikaner, der in Panama der Sklaverei entkommen war, fuhr mit und starb auf der Reise.
+- The queen had him knighted on the deck of his ship in 1581.|1581 ließ ihn die Königin auf dem Deck seines Schiffes zum Ritter schlagen.
+
+barreto|barreto
+When Álvaro de Mendaña died on his second voyage, his wife Isabel Barreto took command. She is one of the first women known to have led an expedition across the ocean.|Als Álvaro de Mendaña auf seiner zweiten Reise starb, übernahm seine Frau Isabel Barreto das Kommando. Sie ist eine der ersten bekannten Frauen, die eine Expedition über den Ozean führten.
+- Nearly 400 people had left Peru, among them many families.|Fast 400 Menschen hatten Peru verlassen, darunter viele Familien.
+- The colony on Santa Cruz broke down after two months of violence and malaria.|Die Kolonie auf Santa Cruz zerbrach nach zwei Monaten an Gewalt und Malaria.
+- The pilot Quirós accused her of keeping water and food for herself. His report is the main source.|Der Steuermann Quirós warf ihr vor, Wasser und Vorräte für sich zu behalten. Sein Bericht ist die Hauptquelle.
+- In Manila she married again and later returned across the Pacific.|In Manila heiratete sie wieder und kehrte später über den Pazifik zurück.
+
+houtman|houtman
+Cornelis de Houtman led the first Dutch trading fleet to Java. The voyage was badly led and cost many lives, but it showed that the Portuguese could be bypassed.|Cornelis de Houtman führte die erste niederländische Handelsflotte nach Java. Die Fahrt war schlecht geführt und kostete viele Menschenleben, zeigte aber, dass man die Portugiesen umgehen konnte.
+- Knowledge of the route came from Jan Huygen van Linschoten, who had worked in Goa.|Das Wissen über den Weg stammte von Jan Huygen van Linschoten, der in Goa gearbeitet hatte.
+- Pieter Keyser observed the southern sky. Twelve new constellations came from this work.|Pieter Keyser beobachtete den Südhimmel. Daraus gingen zwölf neue Sternbilder hervor.
+- Within five years 65 Dutch ships followed. The East India Company was founded in 1602.|In den nächsten fünf Jahren folgten 65 niederländische Schiffe. 1602 entstand die Ostindien-Kompanie.
+- Houtman was killed in Aceh in 1599.|Houtman wurde 1599 in Aceh getötet.
+
+barentsz|barentsz
+On his third voyage Willem Barentsz discovered Spitsbergen and was then trapped by ice off Novaya Zemlya. His crew was the first from western Europe known to have survived a winter so far north.|Auf seiner dritten Reise entdeckte Willem Barentsz Spitzbergen und wurde dann vor Nowaja Semlja vom Eis eingeschlossen. Seine Mannschaft überstand als erste aus Westeuropa bekannte einen Winter so weit im Norden.
+- The hut was built of driftwood and planks from the ship.|Das Haus wurde aus Treibholz und Schiffsplanken gebaut.
+- The men lived on foxes and fought off polar bears.|Die Männer aßen Füchse und wehrten Eisbären ab.
+- Twelve of 17 men came home in two open boats.|Zwölf von 17 Männern kehrten in zwei offenen Booten heim.
+- The Norwegian Elling Carlsen found the hut with its contents in 1871.|1871 fand der Norweger Elling Carlsen das Haus mit seinem Inventar.
+
+noort|noort
+Olivier van Noort, an innkeeper from Rotterdam, was the first Dutchman to sail around the world. He was to trade in Asia and to harm the Spaniards.|Olivier van Noort, ein Gastwirt aus Rotterdam, umsegelte als erster Niederländer die Welt. Er sollte in Asien Handel treiben und den Spaniern schaden.
+- One of his captains was marooned in the Strait of Magellan for disobedience.|Einer seiner Kapitäne wurde wegen Ungehorsams an der Magellanstraße ausgesetzt.
+- The wreck of the San Diego was found in 1992 with thousands of objects.|Das Wrack der San Diego wurde 1992 mit Tausenden Gegenständen gefunden.
+- The profit was small, but the printed report sold very well.|Der Gewinn war klein, doch der gedruckte Reisebericht verkaufte sich sehr gut.
+
+quiros|quiros
+Pedro Fernández de Quirós wanted to find the great southern continent and convert its people. He turned back in Vanuatu, while his captain Torres sailed through the strait south of New Guinea.|Pedro Fernández de Quirós wollte den großen Südkontinent finden und seine Bewohner bekehren. Er kehrte in Vanuatu um, während sein Kapitän Torres durch die Meerenge südlich von Neuguinea segelte.
+- He founded a town called New Jerusalem, which lasted only a few weeks.|Er gründete eine Stadt namens Neu-Jerusalem, die nur wenige Wochen bestand.
+- Torres must have passed close to Australia without recognising it as a continent.|Torres muss dicht an Australien vorbeigefahren sein, ohne es als Kontinent zu erkennen.
+- Alexander Dalrymple found the forgotten report and named the strait after Torres in the 18th century.|Alexander Dalrymple fand im 18. Jahrhundert den vergessenen Bericht und benannte die Meerenge nach Torres.
+- Quirós asked the king for another voyage in about 50 petitions and died in Panama.|Quirós bat den König in rund 50 Eingaben um eine weitere Reise und starb in Panama.
+
+hudson-1609|hudson
+The Englishman Henry Hudson sailed for the Dutch East India Company and explored the river that bears his name. The Dutch claimed the region because of this voyage.|Der Engländer Henry Hudson fuhr für die Niederländische Ostindien-Kompanie und erkundete den Fluss, der seinen Namen trägt. Auf diese Reise stützten die Niederländer ihren Anspruch auf das Gebiet.
+- His ship Halve Maen had a crew of about 20 Dutch and English sailors.|Sein Schiff Halve Maen hatte rund 20 niederländische und englische Seeleute an Bord.
+- The company had ordered him to look only in the northeast.|Die Kompanie hatte ihm befohlen, nur im Nordosten zu suchen.
+- The colony of New Netherland grew here, with New Amsterdam, today New York.|Hier entstand die Kolonie Neuniederland mit Neu-Amsterdam, dem heutigen New York.
+- The officer Robert Juet kept the journal and also records violence against Indigenous people.|Der Offizier Robert Juet führte das Tagebuch und hält auch Gewalt gegen Einheimische fest.
+
+hudson|hudson
+On his last voyage Henry Hudson sailed into the vast bay named after him and thought that he had reached the Pacific. After a winter of hunger the crew mutinied.|Auf seiner letzten Reise fuhr Henry Hudson in die riesige Bucht ein, die nach ihm heißt, und glaubte, den Pazifik erreicht zu haben. Nach einem Hungerwinter meuterte die Mannschaft.
+- Hudson, his young son John and seven others were put into an open boat.|Hudson, sein junger Sohn John und sieben andere wurden in ein offenes Boot gesetzt.
+- Only eight men brought the Discovery back to England.|Nur acht Männer brachten die Discovery nach England zurück.
+- Four of them were tried and acquitted in 1618.|Vier von ihnen wurden 1618 vor Gericht gestellt und freigesprochen.
+- England later based the rights of the Hudson’s Bay Company on this voyage.|Auf diese Reise stützte England später die Rechte der Hudson’s Bay Company.
+
+lemaire|lemaire
+Jacob Le Maire and Willem Schouten found the way around Cape Horn. They wanted to reach the Spice Islands without using the Strait of Magellan, which was reserved for the Dutch East India Company.|Jacob Le Maire und Willem Schouten fanden den Weg um Kap Hoorn. Sie wollten die Gewürzinseln erreichen, ohne die Magellanstraße zu benutzen, die der Niederländischen Ostindien-Kompanie vorbehalten war.
+- Jacob’s father Isaac Le Maire had quarrelled with the company and paid for the voyage.|Jacobs Vater Isaac Le Maire hatte sich mit der Kompanie überworfen und bezahlte die Reise.
+- The crew wrote down words from Futuna, New Ireland and other islands. Linguists still use the lists.|Die Mannschaft schrieb Wörter aus Futuna, Neuirland und von anderen Inseln auf. Sprachforscher nutzen die Listen noch heute.
+- Jacob died on the way home, aged 31.|Jacob starb mit 31 Jahren auf dem Heimweg.
+- His father won the lawsuit against the company after years.|Sein Vater gewann nach Jahren den Prozess gegen die Kompanie.
+
+hartog|hartog
+Dirk Hartog was on his way to Java when he came to the west coast of Australia. The pewter plate that he left there is the oldest known European object from the continent.|Dirk Hartog war auf dem Weg nach Java, als er an die Westküste Australiens geriet. Der Zinnteller, den er dort zurückließ, ist der älteste bekannte europäische Gegenstand vom Kontinent.
+- He used the new fast route, straight east from the Cape with the westerly winds.|Er nutzte die neue schnelle Route, vom Kap aus mit den Westwinden geradewegs nach Osten.
+- He was the second European captain known to have landed in Australia, after Willem Janszoon in 1606.|Er war nach Willem Janszoon 1606 der zweite bekannte europäische Kapitän, der in Australien landete.
+- Maps then showed the coast as the Land of the Eendracht, after his ship.|Auf Karten hieß die Küste danach Land der Eendracht, nach seinem Schiff.
+- Willem de Vlamingh took the plate away in 1697. It is now in the Rijksmuseum in Amsterdam.|Willem de Vlamingh nahm den Teller 1697 mit. Er liegt heute im Rijksmuseum in Amsterdam.
+
+baffin|baffin
+Robert Bylot and William Baffin sailed around the great bay between Greenland and Canada. They found all three sounds that lead out of it but did not recognise the entrance to the Northwest Passage.|Robert Bylot und William Baffin umfuhren die große Bucht zwischen Grönland und Kanada. Sie fanden alle drei Sunde, die aus ihr herausführen, erkannten aber den Eingang zur Nordwestpassage nicht.
+- Bylot had been one of the survivors of Hudson’s last voyage.|Bylot gehörte zu den Überlebenden von Hudsons letzter Reise.
+- Baffin was among the first to work out longitude at sea from the moon.|Baffin bestimmte als einer der Ersten auf See die geografische Länge nach dem Mond.
+- His map was not printed, and later geographers doubted that the bay existed. John Ross confirmed it in 1818.|Seine Karte wurde nicht gedruckt, und spätere Geografen bezweifelten die Bucht. John Ross bestätigte sie 1818.
+- Baffin was killed in 1622 at the siege of a fort near Hormuz.|Baffin fiel 1622 bei der Belagerung einer Festung nahe Hormus.
+
+teixeira|teixeira
+Pedro Teixeira led the first known expedition up the whole Amazon to Quito and back. The voyage helped Portugal to extend Brazil far to the west.|Pedro Teixeira führte die erste bekannte Expedition den ganzen Amazonas hinauf bis Quito und zurück. Die Reise half Portugal, Brasilien weit nach Westen auszudehnen.
+- Two Spanish friars had come down the river shortly before and alarmed the Portuguese.|Zwei spanische Mönche waren kurz zuvor den Fluss herabgekommen und hatten die Portugiesen alarmiert.
+- Most of the work was done by more than 1,000 Indigenous paddlers and archers.|Die meiste Arbeit leisteten mehr als 1.000 einheimische Paddler und Bogenschützen.
+- Portugal still belonged to the king of Spain. It broke away in 1640.|Portugal gehörte noch zum König von Spanien. 1640 löste es sich.
+- The report by the Jesuit Acuña describes the peoples, animals and plants on the river.|Der Bericht des Jesuiten Acuña beschreibt Völker, Tiere und Pflanzen am Fluss.
+
+tasman|tasman
+Abel Tasman was the first European known to have reached Tasmania and New Zealand. He sailed all the way around Australia without seeing its mainland.|Abel Tasman erreichte als erster bekannter Europäer Tasmanien und Neuseeland. Er umfuhr Australien in weitem Bogen, ohne das Festland zu sehen.
+- The Dutch East India Company hoped for a rich southern land and a way to Chile.|Die Niederländische Ostindien-Kompanie hoffte auf ein reiches Südland und einen Weg nach Chile.
+- He named the bay where four of his men died Murderers’ Bay and never landed in New Zealand.|Die Bucht, in der vier seiner Leute starben, nannte er Mörderbucht. Neuseeland betrat er nie.
+- He took New Zealand for part of a great southern continent.|Er hielt Neuseeland für einen Teil eines großen Südkontinents.
+- In 1644 he mapped the north coast of Australia.|1644 kartierte er die Nordküste Australiens.
+
+dezhnev|dezhnev
+The Cossack Semyon Dezhnev was the first known to have sailed through the strait between Asia and America. His report lay forgotten in Yakutsk for nearly 90 years.|Der Kosak Semjon Deschnjow fuhr als Erster nachweislich durch die Meerenge zwischen Asien und Amerika. Sein Bericht lag fast 90 Jahre vergessen in Jakutsk.
+- The group was looking for walrus ivory and furs along a river called the Anadyr.|Die Gruppe suchte Walrosselfenbein und Pelze an einem Fluss namens Anadyr.
+- Of seven boats with about 90 people most were lost.|Von sieben Booten mit rund 90 Menschen gingen die meisten verloren.
+- The historian Gerhard Friedrich Müller found the report in 1736.|Der Historiker Gerhard Friedrich Müller fand den Bericht 1736.
+- The eastern tip of Asia has borne his name since 1898.|Die Ostspitze Asiens trägt seit 1898 seinen Namen.
+
+vlamingh|vlamingh
+Willem de Vlamingh, a former whaler, looked for the lost ship Ridderschap van Holland and mapped the west coast of Australia. He found neither ship nor survivors.|Willem de Vlamingh, ein früherer Walfänger, suchte das verschollene Schiff Ridderschap van Holland und kartierte die Westküste Australiens. Er fand weder Schiff noch Überlebende.
+- His maps were the most exact of this coast for a century.|Seine Karten dieser Küste waren ein Jahrhundert lang die genauesten.
+- Rottnest, the rats’ nest, got its name from the small marsupials called quokkas.|Rottnest, das Rattennest, erhielt seinen Namen von kleinen Beuteltieren, den Quokkas.
+- Black swans had seemed impossible in Europe.|Schwarze Schwäne galten in Europa als unmöglich.
+- An artist, Victor Victorsz, painted views of the coast from the ship.|Der Künstler Victor Victorsz malte vom Schiff aus Ansichten der Küste.
+
+merian|merian
+Maria Sibylla Merian sailed to Suriname at the age of 52 to study the development of insects. It was one of the first journeys made only for science, and she paid for it herself.|Maria Sibylla Merian reiste mit 52 Jahren nach Suriname, um die Entwicklung der Insekten zu erforschen. Es war eine der ersten Reisen allein für die Wissenschaft, und sie bezahlte sie selbst.
+- She showed caterpillar, pupa and butterfly together with the plant on which they live.|Sie zeigte Raupe, Puppe und Falter zusammen mit der Pflanze, auf der sie leben.
+- She wrote down what Indigenous and enslaved women told her about plants and about their suffering.|Sie schrieb auf, was ihr einheimische und versklavte Frauen über Pflanzen und über ihr Leid erzählten.
+- Illness, probably malaria, forced her to go home early.|Eine Krankheit, wahrscheinlich Malaria, zwang sie zur frühen Heimkehr.
+- Her large book of 1705 made her famous. Linnaeus used her pictures.|Ihr großes Buch von 1705 machte sie berühmt. Linné nutzte ihre Bilder.
+
+roggeveen|roggeveen
+Jacob Roggeveen, a lawyer aged 62, carried out a plan of his father and searched for the southern continent. He found Easter Island and islands of Samoa instead.|Jacob Roggeveen, ein 62-jähriger Jurist, verwirklichte einen Plan seines Vaters und suchte den Südkontinent. Stattdessen fand er die Osterinsel und Inseln Samoas.
+- He gave Easter Island its European name because he arrived on Easter Sunday.|Er gab der Osterinsel ihren europäischen Namen, weil er am Ostersonntag ankam.
+- He wondered how people without strong timber could have raised such statues.|Er fragte sich, wie Menschen ohne starkes Holz solche Statuen aufrichten konnten.
+- His men shot about ten islanders at the first meeting.|Seine Leute erschossen bei der ersten Begegnung etwa zehn Inselbewohner.
+- The company later had to pay for the ships that it had seized.|Die Kompanie musste später für die beschlagnahmten Schiffe Entschädigung zahlen.
+
+bering|bering
+Vitus Bering, a Dane in Russian service, sailed from Kamchatka to Alaska. He died on the way back, on the island that now bears his name.|Vitus Bering, ein Däne in russischem Dienst, fuhr von Kamtschatka nach Alaska. Er starb auf dem Rückweg auf der Insel, die heute seinen Namen trägt.
+- The voyage was part of the Great Northern Expedition, one of the largest scientific undertakings of its time.|Die Reise war Teil der Großen Nordischen Expedition, eines der größten wissenschaftlichen Unternehmen ihrer Zeit.
+- The naturalist Steller described the sea cow named after him. It was hunted to extinction within 27 years.|Der Naturforscher Steller beschrieb die nach ihm benannte Seekuh. Nach 27 Jahren war sie ausgerottet.
+- Of 77 men 46 reached Kamchatka in a boat made from the wreck.|Von 77 Mann erreichten 46 in einem Boot aus Wrackteilen Kamtschatka.
+- The sea otter furs they brought back started the Russian rush to Alaska.|Die mitgebrachten Seeotterfelle lösten den russischen Zug nach Alaska aus.
+
+russland|jrforster
+Johann Reinhold Forster travelled to the Volga for Catherine the Great to report on the new German colonies. His son Georg, only ten years old, came along and collected plants.|Johann Reinhold Forster reiste im Auftrag Katharinas der Großen an die Wolga, um über die neuen deutschen Kolonien zu berichten. Sein erst zehnjähriger Sohn Georg kam mit und sammelte Pflanzen.
+- His report spoke openly about the bad conditions, and the government did not like it.|Sein Bericht sprach offen über die schlechten Zustände und missfiel der Regierung.
+- He asked in vain for his pay and then went to England with Georg.|Er verlangte vergeblich seinen Lohn und ging dann mit Georg nach England.
+- Seven years later both sailed with James Cook.|Sieben Jahre später fuhren beide mit James Cook.
+
+baret|baret
+Jeanne Baret was the first woman known to have travelled around the world. She came aboard dressed as a man, as the assistant of the botanist Philibert Commerson.|Jeanne Baret ist die erste Frau, die nachweislich um die Welt reiste. Sie kam als Mann verkleidet an Bord, als Gehilfin des Botanikers Philibert Commerson.
+- She carried the heavy equipment and probably collected many of the plants under his name.|Sie trug die schwere Ausrüstung und sammelte wahrscheinlich viele der Pflanzen unter seinem Namen.
+- The climbing plant Bougainvillea was found on this voyage.|Auf dieser Reise wurde die Kletterpflanze Bougainvillea gefunden.
+- After Commerson’s death she ran an inn on Mauritius and married a soldier.|Nach Commersons Tod führte sie auf Mauritius ein Gasthaus und heiratete einen Soldaten.
+- In 1785 the French navy gave her a pension and called her an extraordinary woman.|1785 gab ihr die französische Marine eine Rente und nannte sie eine außergewöhnliche Frau.
+
+endeavour|cook
+James Cook’s first voyage took astronomers to Tahiti to watch Venus pass across the sun. Secret orders then sent him to look for the southern continent. He mapped New Zealand and the east coast of Australia.|James Cooks erste Reise brachte Astronomen nach Tahiti, um den Durchgang der Venus vor der Sonne zu beobachten. Geheime Befehle schickten ihn dann auf die Suche nach dem Südkontinent. Er kartierte Neuseeland und die Ostküste Australiens.
+- Joseph Banks and Daniel Solander brought home about 30,000 plants, many of them new to science.|Joseph Banks und Daniel Solander brachten rund 30.000 Pflanzen mit, viele davon der Wissenschaft neu.
+- Tupaia, a priest and navigator from Raiatea, made the talks with the Māori possible.|Tupaia, ein Priester und Navigator aus Raiatea, machte die Gespräche mit den Māori möglich.
+- In 1770 the ship struck the Great Barrier Reef and was repaired for seven weeks.|1770 lief das Schiff auf das Große Barriereriff und wurde sieben Wochen lang repariert.
+- Cook claimed eastern Australia for Britain without asking its people.|Cook beanspruchte den Osten Australiens für Großbritannien, ohne die Bewohner zu fragen.
+
+tupaia|tupaia
+Tupaia, a priest and navigator from Raiatea, joined James Cook in Tahiti. He guided the ship through the Society Islands and spoke with the Māori, whose language is close to his own.|Tupaia, ein Priester und Navigator aus Raiatea, schloss sich in Tahiti James Cook an. Er führte das Schiff durch die Gesellschaftsinseln und sprach mit den Māori, deren Sprache seiner eigenen nahesteht.
+- With Cook and others he made a map of 74 islands around Tahiti from memory.|Mit Cook und anderen zeichnete er aus dem Gedächtnis eine Karte von 74 Inseln rund um Tahiti.
+- He could point in the direction of Tahiti at any time of the voyage.|Er konnte zu jeder Zeit der Reise die Richtung nach Tahiti zeigen.
+- Watercolours long given to an unknown artist are by him, as a letter from Banks shows.|Aquarelle, die lange einem Unbekannten zugeschrieben wurden, stammen von ihm, wie ein Brief von Banks zeigt.
+- Many Māori saw him and not Cook as the leader of the ship.|Viele Māori hielten ihn und nicht Cook für den Anführer des Schiffes.
+
+godin|godin
+Isabel Godin travelled from Riobamba across the Andes and down the Amazon to rejoin her husband after 20 years. She was the only one of her group to survive the rainforest.|Isabel Godin reiste von Riobamba über die Anden und den Amazonas hinab, um nach 20 Jahren ihren Mann wiederzusehen. Sie überlebte als Einzige ihrer Gruppe den Regenwald.
+- Her husband Jean had come to measure the Earth with the French expedition to the Equator.|Ihr Mann Jean war mit der französischen Expedition zum Äquator gekommen, um die Erde zu vermessen.
+- Smallpox had emptied the mission of Canelos, and the guides ran away.|Die Pocken hatten die Mission Canelos entvölkert, und die Führer flohen.
+- She wandered alone for nine days until Indigenous people found her.|Neun Tage irrte sie allein umher, bis Einheimische sie fanden.
+- In 1773 the couple reached France.|1773 erreichte das Paar Frankreich.
+
+bruce|bruce
+The Scot James Bruce searched for the source of the Nile and reached the springs of the Blue Nile in Ethiopia. At home many people did not believe his stories.|Der Schotte James Bruce suchte die Quelle des Nils und erreichte die Quellen des Blauen Nils in Äthiopien. Zu Hause glaubten ihm viele seine Geschichten nicht.
+- He spoke Arabic and Amharic and won trust at court as a doctor.|Er sprach Arabisch und Amharisch und gewann als Arzt Vertrauen am Hof.
+- Pedro Páez had been at the springs in 1618. Bruce tried to deny this.|Pedro Páez war schon 1618 an den Quellen gewesen. Bruce versuchte das abzustreiten.
+- He brought home valuable Ethiopian manuscripts, among them the Book of Enoch.|Er brachte wertvolle äthiopische Handschriften mit, darunter das Buch Henoch.
+- His account of 1790 fills five volumes. Later travellers confirmed much of it.|Sein Bericht von 1790 füllt fünf Bände. Spätere Reisende bestätigten vieles davon.
+
+portola|portola
+Gaspar de Portolá led soldiers and friars from Lower California to the north, because Spain feared Russian and British settlements. His men were the first Europeans to see San Francisco Bay.|Gaspar de Portolá führte Soldaten und Mönche von Niederkalifornien nach Norden, weil Spanien russische und britische Siedlungen fürchtete. Seine Leute sahen als erste Europäer die Bucht von San Francisco.
+- Junípero Serra founded the first of 21 missions at San Diego.|Junípero Serra gründete in San Diego die erste von 21 Missionen.
+- On the way back the men ate their mules.|Auf dem Rückweg aßen die Männer ihre Maultiere.
+- For the Indigenous people the missions meant forced labour and deadly diseases.|Für die Einheimischen bedeuteten die Missionen Zwangsarbeit und tödliche Krankheiten.
+
+resolution|cook
+Cook sailed around the far south and proved that there is no large inhabited southern continent. Johann Reinhold Forster and his son Georg went along as naturalists. Georg’s book made him famous.|Cook umsegelte den tiefen Süden und bewies, dass es keinen großen bewohnten Südkontinent gibt. Johann Reinhold Forster und sein Sohn Georg fuhren als Naturforscher mit. Georgs Buch machte ihn berühmt.
+- On 17 January 1773 the ships were the first known to cross the Antarctic Circle.|Am 17. Januar 1773 überquerten die Schiffe als erste bekannte den südlichen Polarkreis.
+- Cook reached 71°10′ S in 1774 and saw only ice ahead.|1774 erreichte Cook 71°10′ S und sah vor sich nur Eis.
+- A copy of John Harrison’s sea clock gave the longitude reliably for the first time on such a voyage.|Eine Kopie von John Harrisons Seeuhr gab auf einer solchen Reise erstmals zuverlässig die geografische Länge an.
+- The ships called at Easter Island, Tonga, Vanuatu and New Caledonia, among others.|Die Schiffe besuchten unter anderem die Osterinsel, Tonga, Vanuatu und Neukaledonien.
+- Hardly anyone on the Resolution died of illness, thanks to fresh food and cleanliness.|Auf der Resolution starb dank frischer Nahrung und Sauberkeit kaum jemand an Krankheiten.
+
+anza|anza
+Juan Bautista de Anza led about 240 settlers from Sonora through deserts and snowy mountains to California. They became the first Spanish inhabitants of San Francisco.|Juan Bautista de Anza führte rund 240 Siedler aus Sonora durch Wüsten und verschneite Berge nach Kalifornien. Sie wurden die ersten spanischen Bewohner San Franciscos.
+- Only one person died on the march, a woman in childbirth. Several babies were born.|Nur ein Mensch starb auf dem Marsch, eine Frau im Kindbett. Mehrere Kinder kamen zur Welt.
+- He had opened the way in 1774 with the friar Francisco Garcés.|Den Weg hatte er 1774 mit dem Mönch Francisco Garcés erkundet.
+- Many of the settlers had African and Indigenous ancestors.|Viele der Siedler hatten afrikanische und einheimische Vorfahren.
+- In 1781 the Quechan rose against the Spaniards and closed the route.|1781 erhoben sich die Quechan gegen die Spanier und schlossen die Route.
+
+discovery|cook
+On his third voyage Cook looked for the Northwest Passage from the Pacific side. He was the first European known to reach Hawaii and was killed there in February 1779.|Auf seiner dritten Reise suchte Cook die Nordwestpassage von der Pazifikseite. Er erreichte als erster bekannter Europäer Hawaii und wurde dort im Februar 1779 getötet.
+- The ships mapped the coast from Oregon to the Bering Strait until ice stopped them at 70°44′ N.|Die Schiffe kartierten die Küste von Oregon bis zur Beringstraße, bis sie bei 70°44′ N am Eis scheiterten.
+- Mai, a man from Raiatea who had lived in London, was brought home.|Mai, ein Mann aus Raiatea, der in London gelebt hatte, wurde heimgebracht.
+- Cook died when he tried to take the Hawaiian ruler hostage for a stolen boat.|Cook starb, als er den Herrscher Hawaiis wegen eines gestohlenen Bootes als Geisel nehmen wollte.
+- Charles Clerke tried the passage again and died of tuberculosis. John Gore brought the ships home.|Charles Clerke versuchte die Passage erneut und starb an Tuberkulose. John Gore brachte die Schiffe heim.
+
+laperouse|laperouse
+King Louis XVI sent Jean-François de La Pérouse to complete Cook’s work in the Pacific. After leaving Australia in March 1788 both ships disappeared.|König Ludwig XVI. schickte Jean-François de La Pérouse aus, Cooks Arbeit im Pazifik zu vollenden. Nach der Abfahrt aus Australien im März 1788 verschwanden beide Schiffe.
+- He mapped coasts of northeast Asia that Europeans hardly knew. A strait bears his name.|Er kartierte Küsten Nordostasiens, die Europäer kaum kannten. Eine Meerenge trägt seinen Namen.
+- He refused to claim Maui for France, because the land belonged to its people.|Er lehnte es ab, Maui für Frankreich zu beanspruchen, weil das Land seinen Bewohnern gehörte.
+- In 1826 and 1827 Peter Dillon learned on Vanikoro what had happened.|1826 und 1827 erfuhr Peter Dillon auf Vanikoro, was geschehen war.
+- Both ships were wrecked on the reef in a storm. Some survivors left in a small boat and were never seen again.|Beide Schiffe zerschellten im Sturm am Riff. Einige Überlebende fuhren in einem kleinen Boot ab und wurden nie wieder gesehen.
+
+bounty|bligh
+HMS Bounty was to bring breadfruit from Tahiti to the Caribbean. On the way back Fletcher Christian and part of the crew took the ship from its commander William Bligh.|Die HMS Bounty sollte Brotfrucht von Tahiti in die Karibik bringen. Auf dem Rückweg nahmen Fletcher Christian und ein Teil der Mannschaft ihrem Kommandanten William Bligh das Schiff ab.
+- The five months on Tahiti had loosened discipline and created close ties.|Die fünf Monate auf Tahiti hatten die Disziplin gelockert und enge Bindungen geschaffen.
+- Bligh insulted his officers, but had men flogged less often than many other captains.|Bligh beleidigte seine Offiziere, ließ aber seltener auspeitschen als viele andere Kapitäne.
+- The mutineers threw the breadfruit plants overboard.|Die Meuterer warfen die Brotfruchtpflanzen über Bord.
+- Bligh completed the task in 1793 on a second voyage.|Auf einer zweiten Reise erfüllte Bligh 1793 den Auftrag.
+
+bounty-launch|bligh
+William Bligh and 18 loyal men were put into an open boat only seven metres long. He brought it more than 6,500 kilometres across the sea to Timor.|William Bligh und 18 treue Männer wurden in ein nur sieben Meter langes offenes Boot gesetzt. Er brachte es mehr als 6.500 Kilometer über das Meer nach Timor.
+- He had a sextant and a pocket watch, but no charts.|Er hatte einen Sextanten und eine Taschenuhr, aber keine Karten.
+- The daily ration was about 40 grams of bread and a quarter of a pint of water.|Die Tagesration waren rund 40 Gramm Brot und ein Achtelliter Wasser.
+- During the voyage he sketched islands of Fiji that no European had mapped.|Unterwegs zeichnete er Inseln Fidschis, die noch kein Europäer kartiert hatte.
+- All reached Kupang except John Norton. Several died soon afterwards of disease.|Alle bis auf John Norton erreichten Kupang. Mehrere starben bald danach an Krankheiten.
+
+bounty-pitcairn|christian
+Fletcher Christian searched for a hiding place for the mutineers and found Pitcairn, an island drawn in the wrong place on the charts. The colony there stayed unknown until 1808.|Fletcher Christian suchte ein Versteck für die Meuterer und fand Pitcairn, eine auf den Karten falsch eingezeichnete Insel. Die Kolonie dort blieb bis 1808 unbekannt.
+- Nine mutineers, six Polynesian men, twelve women and a baby landed there.|Neun Meuterer, sechs polynesische Männer, zwölf Frauen und ein Säugling landeten dort.
+- The Polynesian men were treated as servants. In 1793 there were killings, and Christian died.|Die polynesischen Männer wurden wie Diener behandelt. 1793 kam es zu Morden, und Christian starb.
+- When an American ship called in 1808, John Adams was the only mutineer alive.|Als 1808 ein amerikanisches Schiff kam, lebte von den Meuterern nur noch John Adams.
+- Their descendants still live on Pitcairn and Norfolk Island.|Ihre Nachkommen leben noch heute auf Pitcairn und der Norfolkinsel.
+
+malaspina|malaspina
+Alessandro Malaspina led the greatest scientific expedition of the Spanish Empire. For five years his two ships studied coasts, nature and politics from Patagonia to Alaska and Australia.|Alessandro Malaspina leitete die größte wissenschaftliche Expedition des spanischen Weltreichs. Fünf Jahre lang erforschten seine beiden Schiffe Küsten, Natur und Politik von Patagonien bis Alaska und Australien.
+- He was born in Tuscany and served in the Spanish navy.|Er stammte aus der Toskana und diente in der spanischen Marine.
+- He advised giving the colonies much self-government.|Er riet, den Kolonien weitgehende Selbstverwaltung zu geben.
+- After a court intrigue he spent more than six years in prison and was then sent out of the country.|Nach einer Hofintrige saß er mehr als sechs Jahre in Haft und wurde dann des Landes verwiesen.
+- Thaddäus Haenke, Luis Née and Antonio Pineda collected thousands of plants and animals.|Thaddäus Haenke, Luis Née und Antonio Pineda sammelten Tausende Pflanzen und Tiere.
+
+humboldt-rhine|humboldt
+As a student of 20 Humboldt made his first scientific journey, to the Rhine and the Palatinate. He looked at rocks and mines and met Georg Forster in Mainz.|Als 20-jähriger Student unternahm Humboldt seine erste wissenschaftliche Reise, an den Rhein und in die Pfalz. Er untersuchte Gesteine und Bergwerke und lernte in Mainz Georg Forster kennen.
+- The question was whether basalt had come from water or from fire.|Es ging um die Frage, ob Basalt aus Wasser oder aus Feuer entstanden sei.
+- His first book in 1790 took the side of water. Later he changed his mind.|Sein erstes Buch von 1790 entschied sich für das Wasser. Später änderte er seine Meinung.
+- Forster became his model as a traveller and writer.|Forster wurde sein Vorbild als Reisender und Schriftsteller.
+
+rhein|forster
+Georg Forster travelled with the young Alexander von Humboldt down the Rhine to the Netherlands, to England and to Paris in the year after the Revolution. His book Views of the Lower Rhine came out of it.|Georg Forster reiste mit dem jungen Alexander von Humboldt den Rhein hinab in die Niederlande, nach England und ins Paris des Jahres nach der Revolution. Daraus entstand sein Buch Ansichten vom Niederrhein.
+- He wrote about art, trade, workers and politics as well as about nature.|Er schrieb über Kunst, Handel, Arbeiter und Politik ebenso wie über die Natur.
+- Humboldt later said that Forster had founded a new era of scientific travel.|Humboldt sagte später, mit Forster habe eine neue Ära wissenschaftlicher Reisen begonnen.
+- In 1793 Forster was one of the leaders of the Republic of Mainz. He died in Paris in 1794.|1793 gehörte Forster zu den führenden Köpfen der Mainzer Republik. Er starb 1794 in Paris.
+
+mackenzie|mackenzie
+Alexander Mackenzie, a fur trader from Scotland, crossed North America to the Pacific. It is the first recorded crossing of the continent north of Mexico, twelve years before Lewis and Clark.|Alexander Mackenzie, ein Pelzhändler aus Schottland, durchquerte Nordamerika bis zum Pazifik. Es ist die erste belegte Durchquerung des Kontinents nördlich von Mexiko, zwölf Jahre vor Lewis und Clark.
+- In 1789 he had followed the river now called Mackenzie, which ends in the Arctic Ocean.|1789 war er dem Fluss gefolgt, der heute Mackenzie heißt und im Arktischen Ozean endet.
+- Ten people and a dog travelled in one birchbark canoe.|Zehn Menschen und ein Hund reisten in einem Birkenrindenkanu.
+- For the last part they followed an old trade path used for fish oil.|Auf dem letzten Teil folgten sie einem alten Handelsweg für Fischöl.
+- His message on the rock gives the date 22 July 1793.|Seine Inschrift auf dem Felsen nennt den 22. Juli 1793.
+
+park|park
+The Scottish doctor Mungo Park went to find the course of the Niger for the African Association in London. He was the first European to report that the river flows east.|Der schottische Arzt Mungo Park sollte für die African Association in London den Lauf des Niger klären. Er berichtete als erster Europäer, dass der Fluss nach Osten fließt.
+- He was robbed several times and held prisoner for months by a Moorish ruler.|Er wurde mehrmals ausgeraubt und monatelang von einem maurischen Herrscher gefangen gehalten.
+- Women in several villages gave him food and shelter.|Frauen in mehreren Dörfern gaben ihm Nahrung und Unterkunft.
+- He returned to the coast with a slave caravan and described the suffering of the captives.|Er kehrte mit einer Sklavenkarawane zur Küste zurück und beschrieb das Leid der Gefangenen.
+- On his second journey in 1806 he died in the Niger at Bussa.|Auf seiner zweiten Reise starb er 1806 bei Bussa im Niger.
+
+humboldt-alps|humboldt
+Humboldt used a leave from the Prussian mining service to see northern Italy and the Alps. He carried instruments and compared rocks, plants and air at different heights.|Humboldt nutzte einen Urlaub vom preußischen Bergdienst für eine Reise nach Oberitalien und in die Alpen. Er führte Instrumente mit und verglich Gesteine, Pflanzen und Luft in verschiedenen Höhen.
+- He met Alessandro Volta and other scholars.|Er traf Alessandro Volta und andere Gelehrte.
+- With Freiesleben he walked long distances on foot.|Mit Freiesleben legte er weite Strecken zu Fuß zurück.
+- The idea of comparing plants by height later led to his famous picture of Chimborazo.|Der Gedanke, Pflanzen nach der Höhe zu vergleichen, führte später zu seinem berühmten Bild des Chimborazo.
+
+humboldt-spain|humboldt
+With the money from his inheritance Humboldt prepared a long journey, but war spoiled one plan after another. In Madrid the king of Spain finally allowed him to visit the American colonies.|Mit dem Geld seines Erbes bereitete Humboldt eine große Reise vor, doch der Krieg durchkreuzte einen Plan nach dem anderen. In Madrid erlaubte ihm der König von Spanien schließlich den Besuch der amerikanischen Kolonien.
+- He tested the best instruments of his time in Salzburg and Paris.|In Salzburg und Paris erprobte er die besten Instrumente seiner Zeit.
+- A French voyage around the world under Baudin, which he wanted to join, was postponed.|Eine französische Weltreise unter Baudin, an der er teilnehmen wollte, wurde verschoben.
+- On the way to Madrid he measured heights and showed that inner Spain is a high plateau.|Auf dem Weg nach Madrid maß er Höhen und zeigte, dass das Innere Spaniens eine Hochebene ist.
+- Few foreigners had been given such a passport before.|Kaum ein Ausländer hatte zuvor einen solchen Pass erhalten.
+
+humboldt|humboldt
+For five years Alexander von Humboldt and the botanist Aimé Bonpland travelled through Venezuela, Cuba, the Andes and Mexico. They measured, collected and drew, and changed the picture of nature as one connected whole.|Fünf Jahre lang reisten Alexander von Humboldt und der Botaniker Aimé Bonpland durch Venezuela, Kuba, die Anden und Mexiko. Sie maßen, sammelten und zeichneten und prägten das Bild der Natur als zusammenhängendes Ganzes.
+- They confirmed that the Casiquiare links the Orinoco with the Amazon basin.|Sie bestätigten, dass der Casiquiare den Orinoco mit dem Amazonasgebiet verbindet.
+- On Chimborazo they reached about 5,900 metres by Humboldt’s own measurement, then thought to be a record.|Am Chimborazo erreichten sie nach Humboldts eigener Messung etwa 5.900 Meter, was damals als Rekord galt.
+- They brought home about 6,000 plant species, more than half of them new to science.|Sie brachten rund 6.000 Pflanzenarten mit, mehr als die Hälfte davon der Wissenschaft neu.
+- Humboldt condemned slavery and the treatment of Indigenous people.|Humboldt verurteilte die Sklaverei und den Umgang mit den Einheimischen.
+- The travel work fills about 30 volumes. Darwin took part of it with him on the Beagle.|Das Reisewerk füllt rund 30 Bände. Darwin nahm einen Teil davon mit auf die Beagle.
+
+bungaree|bungaree
+Bungaree, a man from Broken Bay north of Sydney, sailed with Matthew Flinders around Australia. He is the first Aboriginal Australian known to have done so and talked for the ship with people on the coasts.|Bungaree, ein Mann aus Broken Bay nördlich von Sydney, umrundete mit Matthew Flinders Australien. Er ist der erste Aborigine, von dem dies bekannt ist, und vermittelte zwischen dem Schiff und den Menschen an den Küsten.
+- He knew few of the languages, but his manner and the right customs opened many meetings.|Er kannte nur wenige der Sprachen, doch sein Auftreten und die richtigen Bräuche eröffneten viele Begegnungen.
+- Flinders praised his good temper and courage.|Flinders lobte sein freundliches Wesen und seinen Mut.
+- The voyage proved that Australia is one continent. Flinders made its name popular.|Die Reise bewies, dass Australien ein einziger Kontinent ist. Flinders machte seinen Namen bekannt.
+- Later Bungaree was a well-known figure in Sydney and was painted many times.|Später war Bungaree eine bekannte Gestalt in Sydney und wurde oft gemalt.
+
+humboldt-italy|humboldt
+Soon after his return from America Humboldt went to Italy with the chemist Gay-Lussac. In Naples they saw Vesuvius erupt.|Bald nach seiner Rückkehr aus Amerika reiste Humboldt mit dem Chemiker Gay-Lussac nach Italien. In Neapel erlebten sie einen Ausbruch des Vesuvs.
+- On the way they measured the magnetic field and analysed the air.|Unterwegs maßen sie das Magnetfeld und untersuchten die Luft.
+- The home of Wilhelm and Caroline von Humboldt in Rome was a meeting place for artists.|Das Haus Wilhelm und Caroline von Humboldts in Rom war ein Treffpunkt für Künstler.
+- He could now compare Vesuvius with the volcanoes of the Andes.|Er konnte den Vesuv nun mit den Vulkanen der Anden vergleichen.
+
+sacagawea|sacagawea
+President Jefferson sent Meriwether Lewis and William Clark across the newly bought west to the Pacific. The Shoshone woman Sacagawea, about 17 years old, interpreted and carried her baby all the way.|Präsident Jefferson schickte Meriwether Lewis und William Clark durch den neu gekauften Westen zum Pazifik. Die etwa 17-jährige Schoschonin Sacagawea dolmetschte und trug ihr Baby den ganzen Weg.
+- A woman with a child showed other peoples that the group came in peace.|Eine Frau mit Kind zeigte anderen Völkern, dass die Gruppe in Frieden kam.
+- She saved papers and instruments when a boat nearly overturned.|Sie rettete Papiere und Instrumente, als ein Boot fast kenterte.
+- York, enslaved by Clark, did the same work as the others and got neither pay nor freedom for it.|York, Clarks Sklave, leistete dieselbe Arbeit wie die anderen und erhielt dafür weder Lohn noch Freiheit.
+- The journals describe more than 100 animals and 170 plants that were new to science.|Die Tagebücher beschreiben mehr als 100 Tiere und 170 Pflanzen, die der Wissenschaft neu waren.
+- No picture of her was made in her lifetime.|Zu ihren Lebzeiten entstand kein Bild von ihr.
+
+parry|parry
+William Edward Parry sailed farther into the Northwest Passage than anyone before him. His crews were the first of the navy to spend a winter in the Arctic ice on purpose.|William Edward Parry kam weiter in die Nordwestpassage als alle vor ihm. Seine Mannschaften verbrachten als erste der Marine geplant einen Winter im arktischen Eis.
+- Against boredom the officers put on plays and printed a ship’s newspaper.|Gegen die Langeweile spielten die Offiziere Theater und gaben eine Schiffszeitung heraus.
+- Tinned food, lemon juice and cress grown on board kept scurvy away.|Konserven, Zitronensaft und an Bord gezogene Kresse hielten den Skorbut fern.
+- Only one man of 94 died.|Von 94 Mann starb nur einer.
+
+bellingshausen|bellingshausen
+Fabian von Bellingshausen, a Baltic German in the Russian navy, sailed around Antarctica. On 28 January 1820 he saw the edge of its ice, probably as the first person ever.|Fabian von Bellingshausen, ein Deutschbalte in der russischen Marine, umsegelte die Antarktis. Am 28. Januar 1820 sah er den Rand ihres Eises, wahrscheinlich als erster Mensch.
+- He admired Cook and planned his route to fill the gaps in Cook’s map.|Er bewunderte Cook und wählte seine Route so, dass sie Lücken in dessen Karte schloss.
+- He discovered Peter I Island and the coast of Alexander Island.|Er entdeckte die Peter-I.-Insel und die Küste der Alexander-I.-Insel.
+- He did not claim to have found a continent. His report was printed only in 1831.|Er behauptete nicht, einen Kontinent gefunden zu haben. Sein Bericht erschien erst 1831.
+- In the Pacific the expedition mapped many atolls of the Tuamotus.|Im Pazifik kartierte die Expedition viele Atolle der Tuamotus.
+
+humboldt-vesuvius|humboldt
+Humboldt went to Italy as a companion of the Prussian king and used the time for science. In 1822 he climbed Vesuvius three times, a few weeks after a great eruption.|Humboldt reiste als Begleiter des preußischen Königs nach Italien und nutzte die Zeit für die Wissenschaft. 1822 bestieg er dreimal den Vesuv, wenige Wochen nach einem großen Ausbruch.
+- He measured the rim of the crater again and compared it with his values of 1805.|Er maß den Kraterrand neu und verglich ihn mit seinen Werten von 1805.
+- The eruption of October 1822 had blown away the top of the cone.|Der Ausbruch vom Oktober 1822 hatte die Spitze des Kegels weggesprengt.
+- In Berlin he then spoke to the Academy about how volcanoes work.|In Berlin sprach er danach vor der Akademie über die Wirkungsweise der Vulkane.
+
+weddell|weddell
+The seal hunter James Weddell found an unusually open sea and got farther south than anyone before him. The sea is named after him today.|Der Robbenfänger James Weddell fand ein ungewöhnlich offenes Meer und kam weiter nach Süden als alle vor ihm. Heute trägt das Meer seinen Namen.
+- His ships Jane and Beaufoy were small and not built for ice.|Seine Schiffe Jane und Beaufoy waren klein und nicht für das Eis gebaut.
+- He named it after King George IV. The name Weddell Sea came in 1900.|Er benannte es nach König Georg IV. Der Name Weddellmeer kam 1900.
+- Later ships met heavy ice there, and many doubted his report.|Spätere Schiffe trafen dort auf schweres Eis, und viele bezweifelten seinen Bericht.
+- He died poor in London in 1834.|Er starb 1834 verarmt in London.
+
+parry-pole|parry
+Parry tried to reach the North Pole on foot with boats that could be pulled as sledges. The ice drifted south under his feet, but his record stood for almost 50 years.|Parry versuchte, den Nordpol zu Fuß mit Booten zu erreichen, die sich als Schlitten ziehen ließen. Das Eis trieb unter seinen Füßen nach Süden, doch sein Rekord hielt fast 50 Jahre.
+- The men travelled at night, when the snow was harder and the sun less blinding.|Die Männer reisten nachts, wenn der Schnee härter und die Sonne weniger grell war.
+- Reindeer had been brought along to pull the boats but were of no use.|Mitgebrachte Rentiere sollten die Boote ziehen, waren aber nicht zu gebrauchen.
+- They walked and rowed about 1,000 miles and were never more than 172 miles from their ship.|Sie legten etwa 1.000 Meilen zurück und waren nie mehr als 172 Meilen vom Schiff entfernt.
+
+humboldt-russia|humboldt
+At nearly 60 Humboldt travelled for the Russian government to the Urals and the Altai, about 18,000 kilometres in eight months. It was his last great expedition.|Mit fast 60 Jahren reiste Humboldt für die russische Regierung in den Ural und den Altai, rund 18.000 Kilometer in acht Monaten. Es war seine letzte große Expedition.
+- He had to promise to write only about nature and not about the condition of the serfs.|Er musste versprechen, nur über die Natur zu schreiben und nicht über die Lage der Leibeigenen.
+- More than 12,000 post horses were used on the way.|Unterwegs wurden mehr als 12.000 Postpferde gebraucht.
+- He explained why the inside of a continent is colder in winter than its coasts.|Er erklärte, warum es im Inneren eines Kontinents im Winter kälter ist als an der Küste.
+- His proposal led to a worldwide network of magnetic stations.|Sein Vorschlag führte zu einem weltweiten Netz magnetischer Stationen.
+- He warned that felling forests and draining water change the climate.|Er warnte, dass das Abholzen von Wäldern und veränderte Gewässer das Klima wandeln.
+
+ross-boothia|jross
+John Ross wanted to restore his name after a mistake in 1818 and searched for the Northwest Passage with private money. He was trapped for four winters and came back when everyone thought him dead.|John Ross wollte nach einem Irrtum von 1818 seinen Ruf wiederherstellen und suchte mit privatem Geld die Nordwestpassage. Er saß vier Winter fest und kehrte zurück, als ihn alle für tot hielten.
+- The gin maker Felix Booth paid. Boothia is named after him.|Der Ginhersteller Felix Booth bezahlte. Nach ihm heißt Boothia.
+- The steam engine was so poor that Ross threw it out.|Die Dampfmaschine war so schlecht, dass Ross sie ausbauen ließ.
+- The Netsilik supplied fresh meat and maps. The ship’s carpenter made a wooden leg for Tulluahiu.|Die Netsilik lieferten Frischfleisch und Karten. Der Schiffszimmermann fertigte ein Holzbein für Tulluahiu.
+- His nephew James Clark Ross found the North Magnetic Pole.|Sein Neffe James Clark Ross fand den magnetischen Nordpol.
+
+biscoe|biscoe
+John Biscoe sailed around Antarctica for a firm of seal hunters and discovered Enderby Land. Many of his crew died of scurvy.|John Biscoe umsegelte für eine Robbenfangfirma die Antarktis und entdeckte Enderbyland. Viele seiner Leute starben an Skorbut.
+- The firm Enderby Brothers wanted new land as well as seal skins.|Die Firma Enderby Brothers wünschte sich neues Land ebenso wie Robbenfelle.
+- At one time only three men besides him could still stand.|Zeitweise konnten außer ihm nur noch drei Mann stehen.
+- The Geographical Society in London gave him its gold medal.|Die Geographische Gesellschaft in London verlieh ihm ihre Goldmedaille.
+- He died at sea in 1843.|Er starb 1843 auf See.
+
+darwin|darwin
+Charles Darwin was 22 when he joined the survey ship Beagle as a companion for Captain FitzRoy and a naturalist. What he saw in five years led him to the theory of evolution.|Charles Darwin war 22, als er als Begleiter Kapitän FitzRoys und Naturforscher auf das Vermessungsschiff Beagle kam. Was er in fünf Jahren sah, führte ihn zur Evolutionstheorie.
+- He was seasick for much of the voyage and spent more than three years of it on land.|Er war oft seekrank und verbrachte mehr als drei Jahre der Reise an Land.
+- Fossil giant sloths resembled living animals of the same region.|Fossile Riesenfaultiere ähnelten lebenden Tieren derselben Gegend.
+- An earthquake in Chile showed him how land rises.|Ein Erdbeben in Chile zeigte ihm, wie sich Land hebt.
+- He explained atolls by reefs growing on sinking volcanoes. Drilling proved him right in the 1950s.|Er erklärte Atolle durch Riffe auf sinkenden Vulkanen. Bohrungen gaben ihm in den 1950er Jahren recht.
+- On the Origin of Species appeared only in 1859.|Über die Entstehung der Arten erschien erst 1859.
+
+durville|durville
+Jules Dumont d’Urville led two French ships into the Antarctic and discovered Adélie Land. He also looked for the South Magnetic Pole and explored islands across the Pacific.|Jules Dumont d’Urville führte zwei französische Schiffe in die Antarktis und entdeckte Adélieland. Er suchte auch den magnetischen Südpol und erkundete Inseln im ganzen Pazifik.
+- As a young officer he had helped France to acquire the Venus de Milo.|Als junger Offizier hatte er Frankreich zur Venus von Milo verholfen.
+- He is one of the authors of the terms Micronesia and Melanesia.|Er prägte die Begriffe Mikronesien und Melanesien mit.
+- More than 20 men died, most of them of dysentery and scurvy.|Mehr als 20 Mann starben, die meisten an Ruhr und Skorbut.
+- He was killed with his wife and son in a railway accident near Versailles in 1842.|1842 kam er mit Frau und Sohn bei einem Eisenbahnunglück nahe Versailles ums Leben.
+
+wilkes|wilkes
+Charles Wilkes led the first great scientific expedition of the United States around the world. He followed the coast of East Antarctica so far that he spoke of a continent.|Charles Wilkes leitete die erste große wissenschaftliche Expedition der USA um die Welt. Er folgte der Küste der Ostantarktis so weit, dass er von einem Kontinent sprach.
+- The expedition mapped about 280 islands in the Pacific.|Die Expedition kartierte rund 280 Inseln im Pazifik.
+- On Malolo in Fiji his men killed about 80 people in revenge for the death of two officers.|Auf Malolo in Fidschi töteten seine Leute aus Rache für zwei Offiziere etwa 80 Menschen.
+- Wilkes was hard on his crew and came before a court martial.|Wilkes war hart zu seiner Mannschaft und kam vor ein Kriegsgericht.
+- About 40 tons of finds went to Washington.|Rund 40 Tonnen Fundstücke gingen nach Washington.
+
+ross-antarctic|jcross
+James Clark Ross broke through the pack ice with two strong ships and discovered the sea, the volcano and the ice shelf at the edge of Antarctica. The Ross Sea is named after him.|James Clark Ross durchbrach mit zwei starken Schiffen das Packeis und entdeckte das Meer, den Vulkan und das Schelfeis am Rand der Antarktis. Das Rossmeer trägt seinen Namen.
+- He already knew the North Magnetic Pole and now wanted to reach the southern one. It lay inland, out of reach.|Er kannte schon den magnetischen Nordpol und wollte nun den südlichen erreichen. Der lag unerreichbar im Landesinneren.
+- He named two volcanoes after his ships, Erebus and Terror.|Zwei Vulkane benannte er nach seinen Schiffen Erebus und Terror.
+- Joseph Dalton Hooker, 22 years old, studied the plants and became a friend of Darwin.|Der 22-jährige Joseph Dalton Hooker erforschte die Pflanzen und wurde ein Freund Darwins.
+- It was the last great voyage of discovery made only under sail.|Es war die letzte große Entdeckungsreise allein unter Segeln.
+
+franklin|franklin
+Sir John Franklin was to complete the Northwest Passage with two modern ships. All 129 men died. The search for them mapped much of the Canadian Arctic.|Sir John Franklin sollte mit zwei modernen Schiffen die Nordwestpassage vollenden. Alle 129 Männer starben. Bei der Suche nach ihnen wurde ein großer Teil der kanadischen Arktis kartiert.
+- The ships had steam engines, heating and food for three years.|Die Schiffe hatten Dampfmaschinen, Heizung und Vorräte für drei Jahre.
+- Hunger, cold, scurvy and other illnesses killed the men. How much lead poisoning mattered is debated.|Hunger, Kälte, Skorbut und andere Krankheiten töteten die Männer. Welche Rolle Bleivergiftung spielte, ist umstritten.
+- Cut marks on bones confirm Inuit reports of cannibalism.|Schnittspuren an Knochen bestätigen Berichte der Inuit über Kannibalismus.
+- Lady Jane Franklin paid for several search expeditions.|Lady Jane Franklin bezahlte mehrere Suchexpeditionen.
+- The wrecks were found in 2014 and 2016 where Inuit tradition had pointed.|Die Wracks wurden 2014 und 2016 dort gefunden, wohin die Überlieferung der Inuit wies.
+
+pfeiffer|pfeiffer
+Ida Pfeiffer from Vienna began to travel at 44, when her sons were grown up. She went around the world twice, with little money and mostly alone, and lived from her books.|Ida Pfeiffer aus Wien begann mit 44 Jahren zu reisen, als ihre Söhne erwachsen waren. Sie umrundete zweimal die Welt, mit wenig Geld und meist allein, und lebte von ihren Büchern.
+- The first journey led through Brazil, Tahiti, China, India, Persia and Russia.|Die erste Weltreise führte durch Brasilien, Tahiti, China, Indien, Persien und Russland.
+- She collected plants, insects and shells for museums.|Sie sammelte Pflanzen, Insekten und Muscheln für Museen.
+- Her book A Woman’s Journey Round the World was translated into several languages.|Ihr Buch Eine Frauenfahrt um die Welt wurde in mehrere Sprachen übersetzt.
+- The geographical society of Berlin made her an honorary member. London did not admit women.|Die Geographische Gesellschaft in Berlin machte sie zum Ehrenmitglied. London nahm keine Frauen auf.
+
+qitdlarssuaq|qitdlarssuaq
+The shaman Qitdlarssuaq led a group of Inuit from Baffin Island to northwest Greenland. They met the Inughuit, who had lived cut off for a long time, and gave them back lost skills.|Der Schamane Qitdlarssuaq führte eine Gruppe von Inuit von Baffinland nach Nordwestgrönland. Sie trafen auf die Inughuit, die lange abgeschnitten gelebt hatten, und brachten ihnen verlorenes Wissen zurück.
+- It is the last known migration from Canada to Greenland.|Es ist die letzte bekannte Wanderung von Kanada nach Grönland.
+- The kayak, the bow and the fish spear changed the hunt of the Inughuit.|Kajak, Bogen und Fischspeer veränderten die Jagd der Inughuit.
+- The story was handed down by word of mouth. Knud Rasmussen and later authors wrote it down.|Die Geschichte wurde mündlich überliefert. Knud Rasmussen und spätere Autoren schrieben sie auf.
+- Many people around Qaanaaq trace their families back to the group.|Viele Menschen um Qaanaaq führen ihre Familie auf die Gruppe zurück.
+
+mcclure|mcclure
+Robert McClure searched for Franklin from the Pacific side and found the last link of the Northwest Passage. He lost his ship but crossed the passage with his men, partly on foot.|Robert McClure suchte Franklin von der Pazifikseite und fand das letzte Glied der Nordwestpassage. Er verlor sein Schiff, durchquerte die Passage aber mit seinen Leuten, zum Teil zu Fuß.
+- He had planned to send the weakest men off on a march that would have killed them. Pim arrived just before.|Er wollte die schwächsten Männer auf einen Marsch schicken, der sie getötet hätte. Kurz zuvor traf Pim ein.
+- Johann Miertsching, a missionary from Saxony, interpreted and kept a diary.|Der sächsische Missionar Johann Miertsching dolmetschte und führte Tagebuch.
+- Parliament gave 10,000 pounds for the discovery.|Das Parlament zahlte 10.000 Pfund für die Entdeckung.
+- Archaeologists found the wreck of the Investigator in Mercy Bay in 2010.|2010 fanden Archäologen das Wrack der Investigator in der Mercy Bay.
+
+livingstone|livingstone
+The Scottish missionary David Livingstone crossed Africa from the Atlantic to the Indian Ocean. He is the first European known to have done so, and he depended on the Kololo who travelled with him.|Der schottische Missionar David Livingstone durchquerte Afrika vom Atlantik zum Indischen Ozean. Er ist der erste Europäer, von dem dies belegt ist, und war auf die Kololo angewiesen, die mit ihm reisten.
+- Two African Portuguese traders, Pedro João Baptista and Amaro José, had crossed the continent decades earlier.|Zwei afrikanisch-portugiesische Händler, Pedro João Baptista und Amaro José, hatten den Kontinent schon Jahrzehnte früher durchquert.
+- He hoped that trade and missions would end the slave trade.|Er hoffte, Handel und Mission würden den Sklavenhandel beenden.
+- He took quinine against malaria and still had dozens of attacks of fever.|Er nahm Chinin gegen Malaria und hatte dennoch Dutzende Fieberanfälle.
+- His book of 1857 sold about 70,000 copies.|Sein Buch von 1857 verkaufte sich rund 70.000 Mal.
+
+rae|rae
+John Rae, a doctor from Orkney, surveyed the Arctic with small groups and lived as the Inuit did. In 1854 he brought the first certain news of the fate of Franklin’s men.|John Rae, ein Arzt von den Orkneyinseln, vermaß die Arktis mit kleinen Gruppen und lebte wie die Inuit. 1854 brachte er die erste sichere Nachricht vom Schicksal der Männer Franklins.
+- He bought spoons, a medal and other things of the lost crews from Inuit.|Er kaufte den Inuit Löffel, einen Orden und andere Dinge der Vermissten ab.
+- His report of cannibalism caused outrage. Charles Dickens attacked the Inuit witnesses.|Sein Bericht über Kannibalismus löste Empörung aus. Charles Dickens griff die Zeugen der Inuit an.
+- Rae Strait, which he found, was the way Amundsen later took.|Durch die von ihm gefundene Rae-Straße fuhr später Amundsen.
+- He is one of the few great Arctic explorers of his time who were not knighted.|Er ist einer der wenigen großen Arktisforscher seiner Zeit ohne Ritterschlag.
+
+wallace|wallace
+Alfred Russel Wallace collected animals in the Malay Archipelago for eight years. There he found the principle of natural selection on his own and wrote to Darwin about it.|Alfred Russel Wallace sammelte acht Jahre lang Tiere im Malaiischen Archipel. Dort fand er unabhängig das Prinzip der natürlichen Auslese und schrieb Darwin darüber.
+- In July 1858 papers by both men were read in London together.|Im Juli 1858 wurden Texte beider Männer in London gemeinsam vorgetragen.
+- The Wallace Line marks the border between the animals of Asia and Australia.|Die Wallace-Linie bezeichnet die Grenze zwischen der Tierwelt Asiens und Australiens.
+- He brought home more than 125,000 specimens, about 1,000 of them of new species.|Er brachte mehr als 125.000 Exemplare heim, darunter etwa 1.000 neue Arten.
+- Ali, a young Malay from Sarawak, collected thousands of the birds.|Ali, ein junger Malaie aus Sarawak, sammelte Tausende der Vögel.
+
+burke|burke
+Robert Burke and William Wills crossed Australia from south to north with great expense and little experience. On the way back they reached the depot nine hours too late and died.|Robert Burke und William Wills durchquerten Australien von Süd nach Nord, mit großem Aufwand und wenig Erfahrung. Auf dem Rückweg erreichten sie das Lager neun Stunden zu spät und starben.
+- The expedition left with 26 camels and about 20 tons of supplies.|Die Expedition brach mit 26 Kamelen und rund 20 Tonnen Vorräten auf.
+- The message carved on the Dig Tree told them where food was buried.|Die in den Dig Tree geritzte Nachricht zeigte ihnen, wo Vorräte vergraben waren.
+- They ate nardoo, a fern, without preparing it as the Yandruwandha did. This probably weakened them further.|Sie aßen den Farn Nardoo, ohne ihn wie die Yandruwandha zuzubereiten. Das schwächte sie wahrscheinlich weiter.
+- Search parties for them explored large parts of the interior.|Suchtrupps erkundeten danach weite Teile des Landesinneren.
+
+nain|nain
+Nain Singh Rawat, a teacher from the Himalayas, mapped the way to Lhasa in secret for the British survey of India. He counted every step on a string of beads.|Nain Singh Rawat, ein Lehrer aus dem Himalaya, vermaß im Geheimen für die britische Landesvermessung Indiens den Weg nach Lhasa. Er zählte jeden Schritt an einer Perlenschnur.
+- His prayer beads had 100 beads and not the holy number 108, so that counting was easier.|Seine Gebetskette hatte 100 Perlen statt der heiligen Zahl 108, damit er leichter zählen konnte.
+- Notes were hidden in a prayer wheel, a compass in his staff, and mercury in shells.|Notizen steckten in einer Gebetsmühle, ein Kompass im Stab und Quecksilber in Muschelschalen.
+- He walked about 2,000 kilometres and fixed the position and height of Lhasa.|Er ging rund 2.000 Kilometer zu Fuß und bestimmte Lage und Höhe von Lhasa.
+- In 1877 the Royal Geographical Society gave him its gold medal.|1877 verlieh ihm die Royal Geographical Society ihre Goldmedaille.
+
+payer|weyprecht
+Karl Weyprecht commanded the ship and Julius Payer the journeys on land. Their expedition from Austria-Hungary was carried by the ice to an unknown archipelago, Franz Josef Land.|Karl Weyprecht führte das Schiff und Julius Payer die Reisen an Land. Ihre österreichisch-ungarische Expedition wurde vom Eis zu einem unbekannten Archipel getragen, dem Franz-Josef-Land.
+- The crew came from many parts of the empire and spoke Italian on board.|Die Mannschaft kam aus vielen Teilen des Reiches und sprach an Bord Italienisch.
+- After two months of hauling boats they were only about 15 kilometres from the ship.|Nach zwei Monaten Bootsschleppen waren sie nur etwa 15 Kilometer vom Schiff entfernt.
+- Vienna gave them a huge welcome.|Wien bereitete ihnen einen riesigen Empfang.
+- Weyprecht then proposed that nations should work together. This led to the first International Polar Year of 1882.|Weyprecht schlug danach die Zusammenarbeit der Nationen vor. Daraus entstand das erste Internationale Polarjahr 1882.
+
+nares|nares
+George Nares was to reach the North Pole for the British navy. His men set a new record north but suffered badly from scurvy, and he brought the expedition home a year early.|George Nares sollte für die britische Marine den Nordpol erreichen. Seine Leute stellten einen neuen Rekord nach Norden auf, litten aber schwer an Skorbut, und er kehrte ein Jahr früher heim.
+- He had been called back from the research voyage of HMS Challenger.|Er war von der Forschungsfahrt der HMS Challenger zurückgerufen worden.
+- The idea of an open polar sea was disproved.|Die Vorstellung eines offenen Polarmeers war widerlegt.
+- The men hauled the heavy sledges themselves instead of using dogs.|Die Männer zogen die schweren Schlitten selbst, statt Hunde zu nutzen.
+- The expedition mapped the north coasts of Ellesmere Island and Greenland.|Die Expedition kartierte die Nordküsten von Ellesmere Island und Grönland.
+
+bird|bird
+Isabella Bird travelled through the north of Japan on horseback, where hardly any foreigner had been. Her letters about it became the book Unbeaten Tracks in Japan.|Isabella Bird ritt durch den Norden Japans, wo kaum ein Ausländer gewesen war. Aus ihren Briefen wurde das Buch Unbeaten Tracks in Japan.
+- She was 46 and suffered from back pain, which got better when she travelled.|Sie war 46 und litt an Rückenschmerzen, die auf Reisen nachließen.
+- Itō Tsurukichi, about 20 years old, was her interpreter, cook and guide.|Der etwa 20-jährige Itō Tsurukichi war ihr Dolmetscher, Koch und Führer.
+- Her notes on the Ainu are a valued source, though marked by the prejudices of her time.|Ihre Aufzeichnungen über die Ainu sind eine geschätzte Quelle, auch wenn sie Vorurteile ihrer Zeit tragen.
+- In 1892 she was among the first women in the Royal Geographical Society.|1892 gehörte sie zu den ersten Frauen in der Royal Geographical Society.
+
+vega|nordenskiold
+Adolf Erik Nordenskiöld was the first to sail through the Northeast Passage from the Atlantic to the Pacific. Explorers had searched for this way for more than 300 years.|Adolf Erik Nordenskiöld fuhr als Erster durch die Nordostpassage vom Atlantik zum Pazifik. Seit mehr als 300 Jahren hatten Entdecker diesen Weg gesucht.
+- He was born in Finland and moved to Sweden after trouble with the Russian authorities.|Er wurde in Finnland geboren und ging nach Ärger mit den russischen Behörden nach Schweden.
+- The Vega was a whaler with a steam engine, commanded by Louis Palander.|Die Vega war ein Walfänger mit Dampfmaschine unter dem Kommando Louis Palanders.
+- During the winter Oscar Nordqvist learned the Chukchi language and wrote a word list.|Im Winter lernte Oscar Nordqvist die Sprache der Tschuktschen und legte eine Wortliste an.
+- Nobody lost their life on the Vega.|Auf der Vega verlor niemand das Leben.
+
+jeannette|delong
+George W. De Long wanted to reach the pole through a warm current north of the Bering Strait. The current did not exist. His ship was crushed, and 20 of 33 men died.|George W. De Long wollte den Pol über eine warme Strömung nördlich der Beringstraße erreichen. Es gab sie nicht. Sein Schiff wurde zerdrückt, und 20 von 33 Männern starben.
+- The newspaper owner James Gordon Bennett paid for the voyage.|Der Zeitungsverleger James Gordon Bennett bezahlte die Reise.
+- De Long’s diary runs to his last days and was found beside him.|De Longs Tagebuch reicht bis in seine letzten Tage und lag bei ihm.
+- In 1884 things from the wreck washed up in southwest Greenland. This gave Nansen the idea of his drift with the Fram.|1884 trieben Reste des Wracks im Südwesten Grönlands an. Das brachte Nansen auf die Idee seiner Drift mit der Fram.
+
+greely|greely
+Adolphus Greely led the American station of the first International Polar Year. It brought excellent measurements and a new record north. When no ship came, most of the men starved.|Adolphus Greely leitete die amerikanische Station des ersten Internationalen Polarjahrs. Sie brachte hervorragende Messungen und einen neuen Rekord nach Norden. Als kein Schiff kam, verhungerten die meisten Männer.
+- Lockwood reached 83°24′ N, the first time in 300 years that the record was not British.|Lockwood erreichte 83°24′ N. Zum ersten Mal seit 300 Jahren war der Rekord nicht britisch.
+- One man was shot for stealing food again and again.|Ein Mann wurde erschossen, weil er immer wieder Nahrung stahl.
+- Greely saved all the records of the weather, tides and magnetism.|Greely rettete alle Aufzeichnungen zu Wetter, Gezeiten und Magnetismus.
+- He later headed the army’s weather service and lived to be 91.|Später leitete er den Wetterdienst der Armee und wurde 91 Jahre alt.
+
+greenland|nansen
+Fridtjof Nansen and five companions crossed the ice sheet of Greenland for the first time. They started from the empty east coast, so there was no way back.|Fridtjof Nansen und fünf Gefährten durchquerten zum ersten Mal das grönländische Inlandeis. Sie begannen an der unbewohnten Ostküste, sodass es kein Zurück gab.
+- They went on skis and pulled light sledges that Nansen had designed.|Sie gingen auf Skiern und zogen leichte Schlitten, die Nansen entworfen hatte.
+- At more than 2,700 metres it was as cold as −45 °C at night.|In mehr als 2.700 Metern Höhe war es nachts bis zu −45 °C kalt.
+- The crossing proved that ice covers the whole interior.|Die Durchquerung bewies, dass Eis das ganze Innere bedeckt.
+- In the winter at Nuuk Nansen learned from the Greenlanders and wrote a book about their life.|Im Winter in Nuuk lernte Nansen von den Grönländern und schrieb ein Buch über ihr Leben.
+
+bly|bly
+The reporter Nellie Bly travelled around the world for the New York World and beat the 80 days of Jules Verne’s novel. She needed 72 days, six hours and eleven minutes.|Die Reporterin Nellie Bly reiste für die New York World um die Erde und unterbot die 80 Tage aus Jules Vernes Roman. Sie brauchte 72 Tage, sechs Stunden und elf Minuten.
+- She travelled alone, with one dress, a coat and a small bag.|Sie reiste allein, mit einem Kleid, einem Mantel und einer kleinen Tasche.
+- She had become famous with a report from inside an asylum in New York.|Berühmt war sie durch einen Bericht aus dem Inneren einer New Yorker Anstalt.
+- Elizabeth Bisland raced her in the other direction and took four days longer.|Elizabeth Bisland trat in Gegenrichtung gegen sie an und brauchte vier Tage länger.
+- Almost a million guesses at her travel time reached the newspaper.|Fast eine Million Tipps zu ihrer Reisezeit gingen bei der Zeitung ein.
+
+peary-greenland|peary
+Robert Peary and the young Norwegian Eivind Astrup crossed the north of Greenland with dog sledges. The journey made Peary famous and began his long struggle for the North Pole.|Robert Peary und der junge Norweger Eivind Astrup durchquerten den Norden Grönlands mit Hundeschlitten. Die Reise machte Peary berühmt und war der Beginn seines langen Kampfes um den Nordpol.
+- Peary had broken his leg on the ship on the way there.|Peary hatte sich auf der Hinfahrt an Bord das Bein gebrochen.
+- He copied clothing, sledges and hunting from the Inughuit.|Er übernahm Kleidung, Schlitten und Jagdweise von den Inughuit.
+- He thought that a channel cuts off the north of Greenland. This error later cost others their lives.|Er glaubte, ein Kanal trenne den Norden Grönlands ab. Der Irrtum kostete später andere das Leben.
+- Matthew Henson took part in the expedition.|Matthew Henson nahm an der Expedition teil.
+
+fram|nansen
+Fridtjof Nansen let his ship freeze into the ice on purpose to prove a current across the Arctic Ocean. The Fram drifted for almost three years and came out unharmed.|Fridtjof Nansen ließ sein Schiff absichtlich einfrieren, um eine Strömung quer durch das Nordpolarmeer nachzuweisen. Die Fram trieb fast drei Jahre und kam unbeschädigt wieder frei.
+- The round hull made the ice push the ship upwards.|Durch den runden Rumpf drückte das Eis das Schiff nach oben.
+- A windmill gave electric light.|Ein Windrad lieferte elektrisches Licht.
+- Soundings showed that the polar sea is more than 3,000 metres deep.|Lotungen zeigten, dass das Polarmeer mehr als 3.000 Meter tief ist.
+- Nansen saw that ice drifts to the right of the wind, a key to modern oceanography.|Nansen sah, dass das Eis rechts von der Windrichtung treibt, ein Schlüssel der modernen Ozeanografie.
+
+nansen|nansen
+Nansen and Hjalmar Johansen left the Fram and went for the North Pole with 28 dogs, skis and kayaks. They reached 86°14′ N and then had to survive a whole winter alone.|Nansen und Hjalmar Johansen verließen die Fram und zogen mit 28 Hunden, Skiern und Kajaks Richtung Nordpol. Sie erreichten 86°14′ N und mussten dann einen ganzen Winter allein überleben.
+- It was the greatest advance to the north in centuries.|Es war der größte Fortschritt nach Norden seit Jahrhunderten.
+- They ate walrus and bear in their hut and shared one sleeping bag.|In ihrer Hütte aßen sie Walross und Bär und teilten einen Schlafsack.
+- Frederick Jackson recognised the black, bearded man with the words: You are Nansen, aren’t you?|Frederick Jackson erkannte den rußigen Mann mit den Worten: Sie sind Nansen, nicht wahr?
+- In 1922 Nansen received the Nobel Peace Prize for his help to refugees.|1922 erhielt Nansen für seine Hilfe für Flüchtlinge den Friedensnobelpreis.
+
+hedin-1893|hedin
+On his first great expedition the Swede Sven Hedin crossed the Pamirs, the Taklamakan and northern Tibet. In the desert he nearly died of thirst and lost two of his men.|Auf seiner ersten großen Expedition durchquerte der Schwede Sven Hedin den Pamir, die Taklamakan und Nordtibet. In der Wüste verdurstete er beinahe und verlor zwei seiner Männer.
+- He had studied geography in Berlin under Ferdinand von Richthofen.|Er hatte in Berlin bei Ferdinand von Richthofen Geografie studiert.
+- He mapped more than 10,000 kilometres of his route.|Er kartierte mehr als 10.000 Kilometer seines Weges.
+- He was the first European to see ruined towns deep in the Taklamakan.|Er sah als erster Europäer Ruinenstädte tief in der Taklamakan.
+
+hedin-1899|hedin
+On the second expedition Sven Hedin went down the Tarim by boat and found the ruins of Loulan. Disguised as a pilgrim he tried to enter Lhasa and was turned back.|Auf der zweiten Expedition fuhr Sven Hedin den Tarim hinab und fand die Ruinen von Loulan. Als Pilger verkleidet versuchte er, Lhasa zu erreichen, und wurde zurückgeschickt.
+- His guide Ordek went back for a forgotten spade in a sandstorm and came upon the ruins.|Sein Führer Ordek suchte im Sandsturm einen vergessenen Spaten und stieß auf die Ruinen.
+- The manuscripts show life at a Chinese garrison on the Silk Road.|Die Handschriften zeigen das Leben einer chinesischen Garnison an der Seidenstraße.
+- He explained that the lake Lop Nor moves when the river changes its bed.|Er erklärte, dass der See Lop Nor wandert, wenn der Fluss sein Bett verlegt.
+
+hedin-1905|hedin
+On the third expedition Sven Hedin explored the unknown south of Tibet, although the British and Chinese authorities had forbidden it. He mapped the mountains north of the Tsangpo.|Auf der dritten Expedition erforschte Sven Hedin den unbekannten Süden Tibets, obwohl es ihm britische und chinesische Behörden verboten hatten. Er kartierte die Gebirge nördlich des Tsangpo.
+- He searched for the sources of the Brahmaputra, the Indus and the Sutlej.|Er suchte die Quellen von Brahmaputra, Indus und Satluj.
+- At Tashilhunpo he drew temples and festivals.|In Tashilhunpo zeichnete er Tempel und Feste.
+- The British geographers disputed several of his claims.|Britische Geografen bestritten mehrere seiner Ansprüche.
+- The results fill the nine volumes of text of Southern Tibet, with atlases.|Die Ergebnisse füllen die neun Textbände von Southern Tibet, dazu Atlanten.
+
+hedin-1927|hedin
+Sven Hedin led the Sino-Swedish Expedition, on which Chinese, Swedish, German and Danish scholars worked together. He brought them across the Gobi to Xinjiang.|Sven Hedin leitete die Chinesisch-Schwedische Expedition, bei der chinesische, schwedische, deutsche und dänische Gelehrte zusammenarbeiteten. Er führte sie durch die Gobi nach Xinjiang.
+- Finds had to stay in China or come back there. This was new at the time.|Funde sollten in China bleiben oder dorthin zurückkehren. Das war damals neu.
+- The groups studied geology, weather, archaeology and languages.|Die Gruppen erforschten Geologie, Wetter, Archäologie und Sprachen.
+- The wooden slips from the Ejin River tell of soldiers on the Han frontier.|Die Holztäfelchen vom Ejin-Fluss erzählen von Soldaten an der Grenze der Han.
+- The results came out in more than 50 volumes.|Die Ergebnisse erschienen in mehr als 50 Bänden.
+
+hedin-1933|hedin
+At the age of 68 Sven Hedin explored routes for a motor road along the Silk Road for the Chinese government. He got into a civil war and saw Lop Nor again.|Mit 68 Jahren erkundete Sven Hedin für die chinesische Regierung Strecken für eine Autostraße entlang der Seidenstraße. Er geriet in einen Bürgerkrieg und sah den Lop Nor wieder.
+- The lake had moved back north, as he had predicted.|Der See war nach Norden zurückgewandert, wie er vorhergesagt hatte.
+- Bergman found graves about 3,500 to 4,000 years old near the Kum River.|Bergman fand nahe dem Kum-Fluss etwa 3.500 bis 4.000 Jahre alte Gräber.
+- It was his last expedition. He admired Hitler and publicly supported Nazi Germany.|Es war seine letzte Expedition. Er bewunderte Hitler und unterstützte öffentlich das nationalsozialistische Deutschland.
+
+kingsley|kingsley
+Mary Kingsley travelled through Gabon on her own at the age of 32, collected fish and climbed Mount Cameroon. Her witty books changed the British picture of West Africa.|Mary Kingsley reiste mit 32 Jahren allein durch Gabun, sammelte Fische und bestieg den Kamerunberg. Ihre witzigen Bücher veränderten das britische Bild von Westafrika.
+- She paid her way by trading cloth, fish hooks and tobacco.|Sie finanzierte sich durch den Handel mit Stoff, Angelhaken und Tabak.
+- She travelled through the land of the Fang with a few local companions.|Mit wenigen einheimischen Begleitern zog sie durch das Land der Fang.
+- Her thick skirt saved her when she fell into a pit with sharp stakes.|Ihr dicker Rock rettete sie, als sie in eine Fallgrube mit spitzen Pfählen stürzte.
+- She criticised missionaries and the tax on huts, but not empire itself.|Sie kritisierte Missionare und die Hüttensteuer, nicht aber das Kolonialreich selbst.
+- She died in 1900 as a nurse in the Boer War.|1900 starb sie als Krankenschwester im Burenkrieg.
+
+andree|andree
+The Swedish engineer Salomon August Andrée wanted to cross the North Pole by balloon. The flight lasted less than three days. All three men died, and their fate was solved only 33 years later.|Der schwedische Ingenieur Salomon August Andrée wollte den Nordpol im Ballon überqueren. Der Flug dauerte keine drei Tage. Alle drei Männer starben, und ihr Schicksal klärte sich erst 33 Jahre später.
+- King Oscar II and Alfred Nobel were among the sponsors.|König Oscar II. und Alfred Nobel gehörten zu den Geldgebern.
+- The balloon leaked, and Andrée knew of the problem.|Der Ballon war undicht, und Andrée wusste davon.
+- Strindberg’s films could still be developed in 1930. They show the landed balloon.|Strindbergs Filme ließen sich 1930 noch entwickeln. Sie zeigen den gelandeten Ballon.
+- How the men died is not known for certain.|Woran die Männer starben, ist nicht sicher bekannt.
+
+belgica|gerlache
+Adrien de Gerlache led the first expedition that spent a winter in the Antarctic ice. Among his men were Roald Amundsen and Frederick Cook, both later famous.|Adrien de Gerlache leitete die erste Expedition, die im antarktischen Eis überwinterte. Zu seinen Leuten gehörten die später berühmten Roald Amundsen und Frederick Cook.
+- The men came from Belgium, Norway, Poland, Romania and the United States.|Die Männer kamen aus Belgien, Norwegen, Polen, Rumänien und den USA.
+- During the polar night of 70 days several fell ill in body and mind.|In der 70-tägigen Polarnacht erkrankten mehrere an Körper und Seele.
+- They took the first weather readings through a whole Antarctic year.|Sie zeichneten als Erste das Wetter eines ganzen antarktischen Jahres auf.
+- The biologist Emil Racoviță found the largest land animal of the continent, a wingless midge.|Der Biologe Emil Racoviță fand das größte Landtier des Kontinents, eine flügellose Mücke.
+
+sverdrup|sverdrup
+Otto Sverdrup, captain of the Fram, was stopped by ice on the way to northern Greenland and turned west. In four years he mapped a huge region of unknown islands.|Otto Sverdrup, der Kapitän der Fram, wurde auf dem Weg nach Nordgrönland vom Eis aufgehalten und wandte sich nach Westen. In vier Jahren kartierte er ein riesiges Gebiet unbekannter Inseln.
+- The islands were named after the sponsors, Axel Heiberg and the Ringnes brothers, brewers in Oslo.|Die Inseln wurden nach den Geldgebern benannt, Axel Heiberg und den Osloer Brauern Ringnes.
+- His small groups lived well from hunting and travelled light with dogs.|Seine kleinen Gruppen lebten gut von der Jagd und reisten leicht mit Hunden.
+- Norway recognised the islands as Canadian in 1930. Canada paid Sverdrup 67,000 dollars for his maps.|Norwegen erkannte die Inseln 1930 als kanadisch an. Kanada zahlte Sverdrup 67.000 Dollar für seine Karten.
+
+borchgrevink|borchgrevink
+Carsten Borchgrevink led the first group that spent a winter on the Antarctic mainland. Britain gave him little credit for it at the time.|Carsten Borchgrevink leitete die erste Gruppe, die auf dem antarktischen Festland überwinterte. In Großbritannien wurde das damals kaum gewürdigt.
+- The publisher George Newnes paid for the expedition.|Der Verleger George Newnes bezahlte die Expedition.
+- The huts at Cape Adare are the oldest buildings of the continent.|Die Hütten am Kap Adare sind die ältesten Gebäude des Kontinents.
+- Hanson was the first person known to have been buried in Antarctica.|Hanson war der erste Mensch, der nachweislich in der Antarktis begraben wurde.
+- The expedition proved that people could live there through the winter and use dogs.|Die Expedition bewies, dass Menschen dort überwintern und Hunde einsetzen können.
+
+cagni|cagni
+Prince Luigi Amedeo, Duke of the Abruzzi, wanted to reach the North Pole from Franz Josef Land. Captain Umberto Cagni led the sledges and set a new record.|Prinz Luigi Amedeo, Herzog der Abruzzen, wollte den Nordpol von Franz-Josef-Land aus erreichen. Kapitän Umberto Cagni führte die Schlitten und stellte einen neuen Rekord auf.
+- Cagni’s record of 86°34′ N stood until Peary in 1906.|Cagnis Rekord von 86°34′ N hielt bis zu Peary 1906.
+- Cagni cut off one of his own fingers because of frostbite.|Cagni schnitt sich wegen einer Erfrierung selbst einen Finger ab.
+- They used groups that laid supplies and turned back, a method Peary also used.|Sie arbeiteten mit Gruppen, die Vorräte brachten und umkehrten, wie später auch Peary.
+- Petermann Land and King Oscar Land, seen by Payer, proved not to exist.|Petermannland und König-Oskar-Land, die Payer gesehen haben wollte, gab es nicht.
+
+toll|toll
+Eduard von Toll, a Baltic German geologist, searched for the legendary Sannikov Land for the Russian Academy. He disappeared with three companions on the way back from Bennett Island.|Der deutschbaltische Geologe Eduard von Toll suchte für die Russische Akademie das sagenhafte Sannikowland. Auf dem Rückweg von der Bennettinsel verschwand er mit drei Gefährten.
+- He believed that he had seen the land himself in 1886.|Er glaubte, das Land 1886 selbst gesehen zu haben.
+- It was probably a mirage or an island of ice that has melted.|Es war wahrscheinlich eine Luftspiegelung oder eine inzwischen geschmolzene Insel aus Eis.
+- He was an expert on fossil ice and mammoths in Siberia.|Er war Fachmann für fossiles Eis und Mammuts in Sibirien.
+- Alexander Kolchak, who searched for him, later led the White side in the Russian Civil War.|Alexander Koltschak, der ihn suchte, führte später die Weißen im Russischen Bürgerkrieg an.
+
+scott-discovery|scott
+Robert Falcon Scott led the first large British expedition to the Antarctic mainland. Ernest Shackleton and Edward Wilson were with him on the march south.|Robert Falcon Scott leitete die erste große britische Expedition auf das antarktische Festland. Ernest Shackleton und Edward Wilson begleiteten ihn auf dem Marsch nach Süden.
+- Scott went up in a balloon in 1902, the first flight in Antarctica.|1902 stieg Scott mit einem Ballon auf, der erste Flug in der Antarktis.
+- The group discovered the first known colony of emperor penguins at Cape Crozier.|Am Kap Crozier entdeckte die Gruppe die erste bekannte Brutkolonie von Kaiserpinguinen.
+- Shackleton was sent home ill. This was the beginning of their rivalry.|Shackleton wurde krank nach Hause geschickt. Damit begann ihre Rivalität.
+- In 1903 a sledge party found one of the ice-free dry valleys.|1903 fand eine Schlittengruppe eines der eisfreien Trockentäler.
+
+drygalski|drygalski
+Erich von Drygalski led the first German expedition to the Antarctic. His ship was locked in the ice for almost a year, which he used for science.|Erich von Drygalski leitete die erste deutsche Südpolarexpedition. Sein Schiff war fast ein Jahr im Eis eingeschlossen, und er nutzte die Zeit für die Forschung.
+- He was a geographer and had studied glaciers in Greenland.|Er war Geograf und hatte in Grönland Gletscher erforscht.
+- From the balloon he spoke to the ship by telephone.|Vom Ballon aus sprach er per Telefon mit dem Schiff.
+- Emperor Wilhelm II was disappointed that Scott had come farther south.|Kaiser Wilhelm II. war enttäuscht, dass Scott weiter nach Süden gekommen war.
+- The research volumes appeared until 1931.|Die Forschungsbände erschienen bis 1931.
+
+nordenskjold|nordenskjold
+Otto Nordenskjöld’s expedition lost its ship and was split into three groups that knew nothing of one another. Almost all survived a second winter and were rescued.|Otto Nordenskjölds Expedition verlor ihr Schiff und zerfiel in drei Gruppen, die nichts voneinander wussten. Fast alle überlebten einen zweiten Winter und wurden gerettet.
+- The three men from Hope Bay were so black with soot that Nordenskjöld did not recognise them.|Die drei Männer von der Hope Bay waren so rußgeschwärzt, dass Nordenskjöld sie nicht erkannte.
+- The finds include fossil plants and bones of giant penguins.|Zu den Funden gehören versteinerte Pflanzen und Knochen riesiger Pinguine.
+- Captain Larsen later founded the whaling station of Grytviken.|Kapitän Larsen gründete später die Walfangstation Grytviken.
+- Nordenskjöld was left with large debts.|Nordenskjöld blieb mit hohen Schulden zurück.
+
+scotia|wsbruce
+William Speirs Bruce led a Scottish expedition that cared for science and not for records. He founded the oldest research station in Antarctica that is still working.|William Speirs Bruce leitete eine schottische Expedition, der es um Wissenschaft und nicht um Rekorde ging. Er gründete die älteste noch arbeitende Forschungsstation der Antarktis.
+- He had turned down a place under Scott.|Er hatte einen Platz bei Scott abgelehnt.
+- The Coats family, makers of sewing thread, paid for the ship.|Die Garnfabrikanten der Familie Coats bezahlten das Schiff.
+- The ship’s piper Gilbert Kerr was photographed playing to a penguin.|Der Dudelsackpfeifer Gilbert Kerr wurde beim Spielen vor einem Pinguin fotografiert.
+- More than 1,100 kinds of animals were collected, 212 of them new.|Mehr als 1.100 Tierarten wurden gesammelt, 212 davon neu.
+
+gjoa|amundsen
+Roald Amundsen was the first to take a ship through the whole Northwest Passage. For two winters he learned from the Netsilik Inuit how to live and travel in the cold.|Roald Amundsen brachte als Erster ein Schiff durch die ganze Nordwestpassage. Zwei Winter lang lernte er von den Netsilik-Inuit, wie man in der Kälte lebt und reist.
+- He left at night in June 1903, before his creditors could stop him.|Er fuhr im Juni 1903 bei Nacht ab, bevor ihn seine Gläubiger aufhalten konnten.
+- The Gjøa was a small fishing vessel that could pass through shallow water.|Die Gjøa war ein kleines Fischereifahrzeug, das durch flaches Wasser fahren konnte.
+- His measurements proved that the magnetic pole moves.|Seine Messungen bewiesen, dass der magnetische Pol wandert.
+- Fur clothing and dog sledges later helped him at the South Pole.|Pelzkleidung und Hundeschlitten halfen ihm später am Südpol.
+
+charcot|charcot
+Jean-Baptiste Charcot, a doctor and sailor, first wanted to look for the missing Nordenskjöld. He then mapped the west coast of the Antarctic Peninsula.|Jean-Baptiste Charcot, Arzt und Segler, wollte zunächst den vermissten Nordenskjöld suchen. Dann kartierte er die Westküste der Antarktischen Halbinsel.
+- He was the son of the famous neurologist Jean-Martin Charcot and spent his inheritance on the ship.|Er war der Sohn des berühmten Neurologen Jean-Martin Charcot und gab sein Erbe für das Schiff aus.
+- During his absence his wife, a granddaughter of Victor Hugo, had left him.|Während seiner Abwesenheit hatte ihn seine Frau, eine Enkelin Victor Hugos, verlassen.
+- Argentina bought the Français and used it for its own polar service.|Argentinien kaufte die Français und nutzte sie für den eigenen Polardienst.
+
+charcot-2|charcot
+With the new ship Pourquoi-Pas? Charcot continued his survey of the Antarctic Peninsula. His exact charts were in use for decades.|Mit dem neuen Schiff Pourquoi-Pas? setzte Charcot die Vermessung der Antarktischen Halbinsel fort. Seine genauen Karten blieben jahrzehntelang in Gebrauch.
+- The name means Why not? He had called his toy ships that as a boy.|Der Name bedeutet Warum nicht? So hatte er schon als Junge seine Spielschiffe genannt.
+- The ship had three laboratories and a library.|Das Schiff hatte drei Laboratorien und eine Bibliothek.
+- He protested early against the killing of whales in the region.|Früh protestierte er gegen das Töten der Wale in der Region.
+- He died in 1936, when the ship was wrecked off Iceland. Only one man survived.|Er starb 1936, als das Schiff vor Island unterging. Nur ein Mann überlebte.
+
+nimrod|shackleton
+Ernest Shackleton came within 180 kilometres of the South Pole and turned back so that his men would live. It was the farthest south anyone had been.|Ernest Shackleton kam dem Südpol bis auf 180 Kilometer nahe und kehrte um, damit seine Männer überlebten. So weit im Süden war noch niemand gewesen.
+- He told his wife that a live donkey was better than a dead lion.|Seiner Frau sagte er, ein lebender Esel sei besser als ein toter Löwe.
+- He used ponies and brought the first motor car to Antarctica.|Er nutzte Ponys und brachte das erste Auto in die Antarktis.
+- The men printed a book in the hut, Aurora Australis, during the winter.|Im Winter druckten die Männer in der Hütte ein Buch, Aurora Australis.
+- Scott followed the same way in 1911.|Scott folgte 1911 demselben Weg.
+
+mawson-magnetic|david
+Edgeworth David, a geologist aged 50, led Douglas Mawson and Alistair Mackay to the region of the South Magnetic Pole. They walked about 2,000 kilometres and pulled their sledges themselves.|Der 50-jährige Geologe Edgeworth David führte Douglas Mawson und Alistair Mackay in die Gegend des magnetischen Südpols. Sie gingen rund 2.000 Kilometer und zogen ihre Schlitten selbst.
+- It was the longest sledge journey without dogs for many decades.|Es war für viele Jahrzehnte die längste Schlittenreise ohne Hunde.
+- David was a professor in Sydney and later helped other expeditions.|David war Professor in Sydney und half später anderen Expeditionen.
+- They were picked up just in time. Mawson fell into a crevasse within sight of the ship.|Sie wurden gerade noch rechtzeitig abgeholt. Mawson stürzte in Sichtweite des Schiffes in eine Spalte.
+
+henson|henson
+Matthew Henson went to the Arctic with Robert Peary for more than 18 years. In 1909 the two and four Inughuit came close to the North Pole. Whether they reached it is disputed.|Matthew Henson begleitete Robert Peary mehr als 18 Jahre lang in die Arktis. 1909 kamen die beiden und vier Inughuit dem Nordpol nahe. Ob sie ihn erreichten, ist umstritten.
+- Henson spoke Inuktun, built the sledges and drove the dogs better than anyone else in the group.|Henson sprach Inuktun, baute die Schlitten und führte die Hunde besser als alle anderen der Gruppe.
+- According to his own account he arrived at the last camp before Peary.|Nach eigener Darstellung kam er vor Peary am letzten Lager an.
+- Peary was honoured, while Henson, an African American, was passed over and worked as a clerk.|Peary wurde geehrt, während der Afroamerikaner Henson übergangen wurde und als Angestellter arbeitete.
+- In 1988 he was reburied beside Peary at Arlington.|1988 wurde er in Arlington neben Peary neu bestattet.
+- Frederick Cook claimed to have been at the pole a year earlier. Hardly anyone believes this.|Frederick Cook wollte schon ein Jahr früher am Pol gewesen sein. Das glaubt kaum jemand.
+
+shirase|shirase
+Lieutenant Nobu Shirase led the first Japanese expedition to Antarctica, with little money and a small ship. He went onto the ice shelf at the same time as Amundsen and Scott were marching.|Leutnant Nobu Shirase führte die erste japanische Expedition in die Antarktis, mit wenig Geld und einem kleinen Schiff. Er ging auf das Schelfeis, während Amundsen und Scott unterwegs waren.
+- He had wanted to go to the North Pole until he heard of Peary’s claim.|Er wollte zum Nordpol, bis er von Pearys Anspruch hörte.
+- Yamabe Yasunosuke and Hanamori Shinkichi were Ainu and cared for the dogs.|Yamabe Yasunosuke und Hanamori Shinkichi waren Ainu und versorgten die Hunde.
+- His party was the first to land on the coast of King Edward VII Land from the sea.|Seine Gruppe landete als erste vom Meer aus an der Küste von König-Edward-VII.-Land.
+- Japan’s modern icebreaker bears his name.|Japans moderner Eisbrecher trägt seinen Namen.
+
+amundsen|amundsen
+Roald Amundsen and four companions were the first people at the South Pole, on 14 December 1911. Dogs, skis and careful planning made the difference.|Roald Amundsen und vier Gefährten standen am 14. Dezember 1911 als erste Menschen am Südpol. Hunde, Skier und genaue Planung machten den Unterschied.
+- He had told the world that he was going to the North Pole and informed Scott by telegram.|Er hatte angekündigt, zum Nordpol zu fahren, und verständigte Scott per Telegramm.
+- Of 52 dogs eleven came back. Many were killed on the way as food.|Von 52 Hunden kamen elf zurück. Viele wurden unterwegs als Nahrung getötet.
+- He found a new way through the mountains, up the Axel Heiberg Glacier.|Er fand einen neuen Weg durch das Gebirge, über den Axel-Heiberg-Gletscher.
+- The journey of about 3,000 kilometres took 99 days.|Die Reise von rund 3.000 Kilometern dauerte 99 Tage.
+
+scott|scott
+Robert Falcon Scott reached the South Pole five weeks after Amundsen. On the way back he and his four companions died of cold, hunger and exhaustion.|Robert Falcon Scott erreichte den Südpol fünf Wochen nach Amundsen. Auf dem Rückweg starben er und seine vier Gefährten an Kälte, Hunger und Erschöpfung.
+- Oates, whose feet were frozen, walked out into a blizzard so as not to slow the others.|Oates, dessen Füße erfroren waren, ging in einen Schneesturm hinaus, um die anderen nicht aufzuhalten.
+- The last camp was about 18 kilometres from a large depot.|Das letzte Lager lag etwa 18 Kilometer von einem großen Vorratslager entfernt.
+- They had 16 kilograms of rock samples with fossils of plants that once grew in Antarctica.|Bei ihnen lagen 16 Kilogramm Gesteinsproben mit Fossilien von Pflanzen, die einst in der Antarktis wuchsen.
+- Scott’s diaries made him a hero. Later his decisions were strongly criticised.|Scotts Tagebücher machten ihn zum Helden. Später wurden seine Entscheidungen stark kritisiert.
+
+filchner|filchner
+Wilhelm Filchner wanted to cross Antarctica and solve the question whether it is one continent. He discovered the ice shelf at the southern end of the Weddell Sea.|Wilhelm Filchner wollte die Antarktis durchqueren und klären, ob sie ein einziger Kontinent ist. Er entdeckte das Schelfeis am Südende des Weddellmeers.
+- He was a Bavarian officer who had travelled in Tibet and the Pamirs.|Er war ein bayerischer Offizier, der Tibet und den Pamir bereist hatte.
+- A spring tide broke off the ice under the station, and most of the material was saved.|Eine Springflut brach das Eis unter der Station ab, doch das meiste Material wurde gerettet.
+- In the winter Filchner went out to look for New South Greenland and proved that it did not exist.|Im Winter suchte Filchner Neusüdgrönland und wies nach, dass es nicht existierte.
+- Later he measured the magnetic field on long journeys through Central Asia.|Später vermaß er auf langen Reisen durch Zentralasien das Magnetfeld.
+
+mawson|mawson
+Douglas Mawson lost both companions on a sledge journey and most of the food. Alone and ill he fought his way back to the base for a month.|Douglas Mawson verlor auf einer Schlittenreise beide Gefährten und die meisten Vorräte. Allein und krank kämpfte er sich einen Monat lang zur Station zurück.
+- The two men ate their dogs. Mertz may have died of too much vitamin A from the livers.|Die beiden aßen ihre Hunde. Mertz starb vielleicht an zu viel Vitamin A aus den Lebern.
+- Mawson hung over a crevasse on a rope and pulled himself out.|Mawson hing am Seil über einer Gletscherspalte und zog sich selbst heraus.
+- Cape Denison is one of the windiest places on Earth at sea level.|Kap Denison ist einer der windigsten Orte der Erde auf Meereshöhe.
+- His expedition had the first radio link from Antarctica.|Seine Expedition hatte die erste Funkverbindung aus der Antarktis.
+
+karluk|bartlett
+The Karluk, main ship of the Canadian Arctic Expedition, was crushed in the ice. Captain Robert Bartlett brought the people to Wrangel Island and went for help with Kataktovik.|Die Karluk, das Hauptschiff der Kanadischen Arktisexpedition, wurde vom Eis zerdrückt. Kapitän Robert Bartlett brachte die Menschen zur Wrangelinsel und holte mit Kataktovik Hilfe.
+- Eleven of the 25 people on board died.|Elf der 25 Menschen an Bord starben.
+- Bartlett played his gramophone records until the ship went down, the last one Chopin’s Funeral March.|Bartlett spielte Schallplatten, bis das Schiff sank, zuletzt Chopins Trauermarsch.
+- Hunting by the Iñupiat family kept the others alive.|Die Jagd der Iñupiat-Familie hielt die anderen am Leben.
+- The ship’s cat survived too.|Auch die Schiffskatze überlebte.
+
+shackleton|shackleton
+Ernest Shackleton wanted to cross Antarctica, but his ship Endurance was crushed before he landed. He saved all 28 people of his group.|Ernest Shackleton wollte die Antarktis durchqueren, doch sein Schiff Endurance wurde vor der Landung zerdrückt. Er rettete alle 28 Menschen seiner Gruppe.
+- The men lived on drifting ice for months.|Monatelang lebten die Männer auf treibendem Eis.
+- The voyage in the open James Caird covered about 1,300 kilometres of stormy sea.|Die Fahrt in der offenen James Caird führte über etwa 1.300 Kilometer stürmisches Meer.
+- Frank Hurley dived for his photographic plates in the sinking ship.|Frank Hurley tauchte im sinkenden Schiff nach seinen Fotoplatten.
+- The wreck was found in 2022 at a depth of 3,008 metres, very well preserved.|Das Wrack wurde 2022 in 3.008 Metern Tiefe gefunden, sehr gut erhalten.
+
+ross-sea|mackintosh
+While Shackleton was in the Weddell Sea, a second group laid food depots for him on the other side of the continent. They did their duty although their ship was gone, and three died.|Während Shackleton im Weddellmeer war, legte eine zweite Gruppe auf der anderen Seite des Kontinents Vorräte für ihn an. Sie erfüllte ihre Aufgabe, obwohl ihr Schiff fort war, und drei Männer starben.
+- They wore clothes sewn from old tent canvas and burned seal fat.|Sie trugen Kleidung aus altem Zelttuch und heizten mit Robbenfett.
+- Ernest Joyce and Dick Richards pulled the sick men back on sledges.|Ernest Joyce und Dick Richards zogen die Kranken auf Schlitten zurück.
+- The depots were never used, because Shackleton had not even landed.|Die Vorräte wurden nie gebraucht, weil Shackleton gar nicht gelandet war.
+- The Aurora drifted in the ice for ten months before she got free.|Die Aurora trieb zehn Monate im Eis, bevor sie freikam.
+
+vilkitsky|vilkitsky
+Boris Vilkitsky led the two icebreakers Taimyr and Vaigach from Vladivostok to Arkhangelsk. It was the first passage of the Northern Sea Route from east to west.|Boris Wilkizki führte die beiden Eisbrecher Taimyr und Waigatsch von Wladiwostok nach Archangelsk. Es war die erste Fahrt durch den Nördlichen Seeweg von Ost nach West.
+- In 1913 his crews had found Severnaya Zemlya, the last large archipelago on Earth to be discovered.|1913 hatten seine Mannschaften Sewernaja Semlja gefunden, die letzte große Inselgruppe der Erde, die entdeckt wurde.
+- They called it Emperor Nicholas II Land.|Sie nannten es Kaiser-Nikolaus-II.-Land.
+- During the winter Otto Sverdrup helped them from the ship Eclipse and by radio.|Im Winter half ihnen Otto Sverdrup vom Schiff Eclipse aus und über Funk.
+- Vilkitsky left Russia in 1920.|Wilkizki verließ Russland 1920.
+
+maud|amundsen
+Roald Amundsen wanted to drift over the North Pole with his ship Maud. The ice did not carry her there, but the seven years brought important scientific results.|Roald Amundsen wollte sich mit seinem Schiff Maud über den Nordpol treiben lassen. Das Eis trug sie nicht dorthin, doch die sieben Jahre brachten wichtige wissenschaftliche Ergebnisse.
+- He was attacked by a polar bear and poisoned by fumes from a lamp in the first winter.|Im ersten Winter griff ihn ein Eisbär an, und er erlitt eine Vergiftung durch Lampengase.
+- Amundsen went bankrupt in 1924.|Amundsen ging 1924 bankrott.
+- The wreck lay in Canada for almost 90 years and came home to Norway in 2018.|Das Wrack lag fast 90 Jahre in Kanada und kam 2018 nach Norwegen zurück.
+
+rasmussen|rasmussen
+Knud Rasmussen, who grew up in Greenland speaking its language, visited nearly all Inuit peoples of North America. He wrote down their stories, songs and beliefs.|Knud Rasmussen, der in Grönland mit dessen Sprache aufwuchs, besuchte fast alle Inuit-Völker Nordamerikas. Er schrieb ihre Geschichten, Lieder und Glaubensvorstellungen auf.
+- His mother’s family had Greenlandic roots.|Die Familie seiner Mutter hatte grönländische Wurzeln.
+- Arnarulunguaq was the first woman known to have travelled through the whole Northwest Passage by land and ice.|Arnarulunguaq war die erste bekannte Frau, die über Land und Eis die ganze Nordwestpassage bereiste.
+- The expedition collected about 20,000 objects for the museum in Copenhagen.|Die Expedition sammelte rund 20.000 Objekte für das Museum in Kopenhagen.
+- The journey showed how closely the Inuit from Greenland to Alaska are related.|Die Reise zeigte, wie eng die Inuit von Grönland bis Alaska verwandt sind.
+
+davidneel|davidneel
+Alexandra David-Néel walked to Lhasa at the age of 55, disguised as a poor Tibetan pilgrim. She was the first European woman known to have entered the forbidden city.|Alexandra David-Néel ging mit 55 Jahren zu Fuß nach Lhasa, verkleidet als arme tibetische Pilgerin. Sie war die erste bekannte Europäerin in der verbotenen Stadt.
+- Her companion Aphur Yongden, a young lama from Sikkim, later became her adopted son.|Ihr Begleiter Aphur Yongden, ein junger Lama aus Sikkim, wurde später ihr Adoptivsohn.
+- She had studied Buddhism for years and spoke Tibetan.|Sie hatte jahrelang den Buddhismus studiert und sprach Tibetisch.
+- She darkened her hair with ink and her skin with soot.|Sie färbte ihr Haar mit Tusche und ihre Haut mit Ruß.
+- She wrote about 30 books and renewed her passport at the age of 100.|Sie schrieb rund 30 Bücher und ließ noch mit 100 Jahren ihren Pass verlängern.
+
+n25|amundsen
+Roald Amundsen and Lincoln Ellsworth flew towards the North Pole in two flying boats. After landing on the ice the six men needed more than three weeks to get one aircraft into the air again.|Roald Amundsen und Lincoln Ellsworth flogen mit zwei Flugbooten in Richtung Nordpol. Nach der Landung im Eis brauchten die sechs Männer mehr als drei Wochen, um ein Flugzeug wieder in die Luft zu bringen.
+- They moved hundreds of tons of ice and snow with simple tools.|Mit einfachem Werkzeug bewegten sie Hunderte Tonnen Eis und Schnee.
+- They were only about 250 kilometres from the pole.|Sie waren nur etwa 250 Kilometer vom Pol entfernt.
+- Hjalmar Riiser-Larsen flew the overloaded N25 home.|Hjalmar Riiser-Larsen flog die überladene N25 nach Hause.
+
+norge|nobile
+The airship Norge flew from Spitsbergen over the North Pole to Alaska. Many historians regard its crew as the first people certain to have reached the pole.|Das Luftschiff Norge flog von Spitzbergen über den Nordpol nach Alaska. Viele Historiker halten seine Besatzung für die ersten Menschen, die den Pol sicher erreichten.
+- Umberto Nobile had designed the airship and commanded it, and Amundsen led the expedition.|Umberto Nobile hatte das Luftschiff entworfen und führte es, Amundsen leitete die Expedition.
+- Amundsen and Oscar Wisting were now the first to have seen both poles.|Amundsen und Oscar Wisting hatten nun als Erste beide Pole gesehen.
+- Between the pole and Alaska there was only sea and ice, no unknown land.|Zwischen Pol und Alaska lagen nur Meer und Eis, kein unbekanntes Land.
+- Amundsen and Nobile then quarrelled about who deserved the honour.|Danach stritten Amundsen und Nobile, wem die Ehre gebühre.
+
+wilkins-arctic|wilkins
+Hubert Wilkins and the pilot Carl Ben Eielson made the first flight by aeroplane across the Arctic Ocean. It went from Alaska to Spitsbergen, about 3,500 kilometres.|Hubert Wilkins und der Pilot Carl Ben Eielson überquerten als Erste das Nordpolarmeer im Flugzeug. Der Flug führte von Alaska nach Spitzbergen, rund 3.500 Kilometer.
+- They waited five days in the aircraft for the storm to end.|Fünf Tage warteten sie im Flugzeug das Ende des Sturms ab.
+- Wilkins, an Australian, had been a war photographer in the First World War.|Der Australier Wilkins war im Ersten Weltkrieg Kriegsfotograf.
+- He was knighted for the flight.|Für den Flug wurde er zum Ritter geschlagen.
+
+italia|nobile
+Umberto Nobile reached the North Pole again with his airship Italia, which crashed on the way back. The rescue brought together ships and aircraft from several countries.|Umberto Nobile erreichte mit seinem Luftschiff Italia erneut den Nordpol. Auf dem Rückflug stürzte es ab. An der Rettung beteiligten sich Schiffe und Flugzeuge aus mehreren Ländern.
+- A Russian radio amateur, Nikolai Schmidt, was the first to hear the call for help.|Der russische Funkamateur Nikolai Schmidt hörte den Hilferuf als Erster.
+- Nobile was flown out first and was heavily blamed for it.|Nobile wurde als Erster ausgeflogen und dafür scharf angegriffen.
+- Seventeen people died, half of them rescuers. Amundsen was one of them.|17 Menschen starben, etwa die Hälfte davon Retter. Einer von ihnen war Amundsen.
+- An Italian commission declared Nobile guilty. He was cleared in 1945.|Eine italienische Kommission sprach Nobile schuldig. 1945 wurde er entlastet.
+
+wilkins-antarctic|wilkins
+In the same year as the Arctic flight Wilkins and Eielson made the first flights by aeroplane in Antarctica. They discovered coast from the air for the first time.|Im selben Jahr wie den Arktisflug machten Wilkins und Eielson die ersten Flugzeugflüge der Antarktis. Zum ersten Mal wurde dort Küste aus der Luft entdeckt.
+- The runway was on volcanic ash on Deception Island.|Die Startbahn lag auf Vulkanasche auf Deception Island.
+- Wilkins thought that channels cut the peninsula into islands. This was wrong.|Wilkins glaubte, Kanäle zerteilten die Halbinsel in Inseln. Das war falsch.
+- The newspaper owner William Randolph Hearst was a sponsor.|Der Zeitungsverleger William Randolph Hearst war Geldgeber.
+
+byrd|byrd
+Richard E. Byrd and his crew were the first to fly over the South Pole. His base Little America was the largest that Antarctica had seen until then.|Richard E. Byrd und seine Mannschaft überflogen als Erste den Südpol. Seine Station Little America war die größte, die es bis dahin in der Antarktis gegeben hatte.
+- Bernt Balchen, a Norwegian, was the pilot.|Pilot war der Norweger Bernt Balchen.
+- Byrd’s claim to have flown to the North Pole in 1926 is doubted today.|Byrds Behauptung, 1926 zum Nordpol geflogen zu sein, wird heute bezweifelt.
+- Radio reports made the expedition a public event in the United States.|Funkberichte machten die Expedition in den USA zum öffentlichen Ereignis.
+- Aerial photographs showed mountains never seen before.|Luftbilder zeigten nie zuvor gesehene Gebirge.
+
+wegener|wegener
+Alfred Wegener, who had proposed the theory of continental drift, led a German expedition on the Greenland ice sheet. He died after bringing supplies to the station in the middle of the ice.|Alfred Wegener, der die Theorie der Kontinentalverschiebung aufgestellt hatte, leitete eine deutsche Expedition auf dem grönländischen Inlandeis. Er starb, nachdem er Vorräte zur Station in der Eismitte gebracht hatte.
+- Temperatures fell below −50 °C on the way there.|Auf dem Hinweg sank die Temperatur unter −50 °C.
+- Fritz Loewe’s frozen toes were cut off with a pocket knife. He survived.|Fritz Loewes erfrorene Zehen wurden mit einem Taschenmesser entfernt. Er überlebte.
+- Soundings with explosives showed that the ice is up to 2,700 metres thick or more.|Sprengmessungen ergaben Eisdicken bis etwa 2.700 Meter.
+- His theory of moving continents was accepted only in the 1960s.|Seine Theorie der wandernden Kontinente setzte sich erst in den 1960er Jahren durch.
+
+ellsworth|ellsworth
+The American Lincoln Ellsworth and the pilot Herbert Hollick-Kenyon flew across Antarctica for the first time. They landed four times on unknown ice.|Der Amerikaner Lincoln Ellsworth und der Pilot Herbert Hollick-Kenyon überflogen als Erste die Antarktis. Viermal landeten sie auf unbekanntem Eis.
+- Landing in the interior showed that aircraft could use the ice sheet.|Die Landungen im Inneren zeigten, dass Flugzeuge das Inlandeis nutzen können.
+- Their radio failed, and Australia sent a ship to look for them.|Ihr Funkgerät fiel aus, und Australien schickte ein Schiff, um sie zu suchen.
+- The highest mountains of the continent are named the Ellsworth Mountains.|Das höchste Gebirge des Kontinents heißt Ellsworthgebirge.
+- The aircraft Polar Star is in the museum in Washington.|Das Flugzeug Polar Star steht im Museum in Washington.
+
+papanin|papanin
+Ivan Papanin led the first research station on drifting ice. Four Soviet scientists and radio men lived on a floe that carried them from the pole to Greenland.|Iwan Papanin leitete die erste Forschungsstation auf treibendem Eis. Vier sowjetische Forscher und Funker lebten auf einer Scholle, die sie vom Pol bis vor Grönland trug.
+- They measured the depth of the sea near the pole at 4,290 metres.|In Polnähe maßen sie eine Meerestiefe von 4.290 Metern.
+- They showed that warm Atlantic water flows deep under the ice.|Sie zeigten, dass warmes Atlantikwasser tief unter dem Eis strömt.
+- The Soviet Union used the success for propaganda in the years of Stalin’s terror.|Die Sowjetunion nutzte den Erfolg in den Jahren von Stalins Terror für ihre Propaganda.
+- Drifting stations of this kind were used until the 21st century.|Solche Driftstationen gab es bis ins 21. Jahrhundert.
+
+st-roch|larsen
+Henry Larsen of the Canadian police took the schooner St Roch through the Northwest Passage from the Pacific to the Atlantic. He was the second to sail the passage, after Amundsen.|Henry Larsen von der kanadischen Polizei brachte den Schoner St Roch vom Pazifik durch die Nordwestpassage zum Atlantik. Er war nach Amundsen der Zweite, der sie durchfuhr.
+- The voyage was to show Canada’s rights in the north during the war.|Die Fahrt sollte im Krieg Kanadas Rechte im Norden zeigen.
+- The return in 1944 took only 86 days.|Die Rückfahrt 1944 dauerte nur 86 Tage.
+- For years the ship had supplied police posts and Inuit communities.|Jahrelang hatte das Schiff Polizeiposten und Inuit-Siedlungen versorgt.
+- She stands in the maritime museum of Vancouver today.|Heute steht sie im Schifffahrtsmuseum von Vancouver.
+
+kon-tiki|heyerdahl
+Thor Heyerdahl and five companions sailed from Peru to Polynesia on a raft of balsa logs. He wanted to show that people from South America could have settled the islands.|Thor Heyerdahl und fünf Gefährten segelten auf einem Floß aus Balsastämmen von Peru nach Polynesien. Er wollte zeigen, dass Menschen aus Südamerika die Inseln besiedelt haben könnten.
+- The crossing of about 7,000 kilometres took 101 days.|Die Überfahrt von rund 7.000 Kilometern dauerte 101 Tage.
+- Language, archaeology and genes show that Polynesians came from the west.|Sprache, Archäologie und Gene zeigen, dass die Polynesier von Westen kamen.
+- There was contact with South America, though. The sweet potato and traces in DNA prove it.|Kontakt mit Südamerika gab es dennoch. Süßkartoffel und Spuren im Erbgut belegen ihn.
+- The documentary film won an Oscar in 1951.|Der Dokumentarfilm gewann 1951 einen Oscar.
+
+everest|tenzing
+Tenzing Norgay and Edmund Hillary were the first known to stand on the highest mountain on Earth, at 11.30 a.m. on 29 May 1953. They belonged to a British expedition led by John Hunt.|Tenzing Norgay und Edmund Hillary standen am 29. Mai 1953 um 11.30 Uhr als erste bekannte Menschen auf dem höchsten Berg der Erde. Sie gehörten zu einer britischen Expedition unter John Hunt.
+- It was Tenzing’s seventh expedition to the mountain.|Für Tenzing war es die siebte Expedition an den Berg.
+- Some 20 Sherpas carried loads to the South Col. More than 300 porters brought the supplies to the foot of the mountain.|Rund 20 Sherpas trugen Lasten zum Südsattel. Mehr als 300 Träger brachten die Vorräte zum Fuß des Berges.
+- Three days earlier Charles Evans and Tom Bourdillon had turned back about 100 metres below the top.|Drei Tage zuvor waren Charles Evans und Tom Bourdillon rund 100 Meter unter dem Gipfel umgekehrt.
+- Hillary took a photograph of Tenzing. There is none of Hillary on the summit.|Hillary fotografierte Tenzing. Von Hillary gibt es kein Gipfelfoto.
+
+fuchs|fuchs
+Vivian Fuchs led the first crossing of Antarctica by land, 40 years after Shackleton’s attempt. Edmund Hillary laid depots from the other side.|Vivian Fuchs leitete die erste Durchquerung der Antarktis auf dem Landweg, 40 Jahre nach Shackletons Versuch. Edmund Hillary legte von der anderen Seite Vorräte an.
+- Hillary drove on to the pole with farm tractors against the plan.|Hillary fuhr entgegen dem Plan mit Ackerschleppern weiter bis zum Pol.
+- Hillary advised Fuchs to stop for the winter. Fuchs went on.|Hillary riet Fuchs, für den Winter abzubrechen. Fuchs fuhr weiter.
+- Soundings on the way showed how thick the ice is and that land lies beneath it.|Messungen unterwegs zeigten, wie dick das Eis ist und dass darunter Land liegt.
+- It took place in the International Geophysical Year, which led to the Antarctic Treaty.|Sie fiel in das Internationale Geophysikalische Jahr, aus dem der Antarktisvertrag hervorging.
+
+nautilus|nautilus
+Under Commander William R. Anderson the submarine Nautilus crossed the North Pole beneath the ice. It was the first ship to reach the pole.|Unter Kapitän William R. Anderson unterquerte das U-Boot Nautilus den Nordpol unter dem Eis. Es war das erste Schiff, das den Pol erreichte.
+- A first attempt in June 1958 had failed because of ice in shallow water.|Ein erster Versuch im Juni 1958 war an Eis in flachem Wasser gescheitert.
+- President Eisenhower had wanted an answer to the Soviet Sputnik.|Präsident Eisenhower suchte eine Antwort auf den sowjetischen Sputnik.
+- Nuclear power let the boat stay under water for weeks.|Dank Kernenergie konnte das Boot wochenlang tauchen.
+- The Nautilus is a museum ship at Groton in Connecticut.|Die Nautilus ist Museumsschiff in Groton in Connecticut.
+
+herbert|arcticice
+Wally Herbert and three companions crossed the Arctic Ocean from Alaska to Spitsbergen with dog sledges. The journey took more than 15 months.|Wally Herbert und drei Gefährten überquerten das Nordpolarmeer von Alaska nach Spitzbergen mit Hundeschlitten. Die Reise dauerte mehr als 15 Monate.
+- Herbert may have been the first to reach the pole on foot without doubt.|Herbert war vielleicht der erste Mensch, der den Pol zweifelsfrei zu Fuß erreichte.
+- Aircraft of the Canadian air force dropped supplies.|Flugzeuge der kanadischen Luftwaffe warfen Vorräte ab.
+- Roy Koerner measured the thickness of the ice all the way. Climate research still uses the data.|Roy Koerner maß unterwegs die Eisdicke. Die Klimaforschung nutzt die Daten noch heute.
+- The Moon landing in the same summer drew attention away from the journey.|Die Mondlandung im selben Sommer lenkte die Aufmerksamkeit von der Reise ab.
+
+ra|ra2
+Thor Heyerdahl wanted to show that boats of papyrus could cross the Atlantic. Ra II reached Barbados after 57 days with a crew from eight countries.|Thor Heyerdahl wollte zeigen, dass Boote aus Papyrus den Atlantik überqueren können. Ra II erreichte Barbados nach 57 Tagen mit einer Mannschaft aus acht Ländern.
+- The first Ra broke up in 1969, not far from the goal.|Die erste Ra zerbrach 1969 kurz vor dem Ziel.
+- Four Aymara from Lake Titicaca built the second boat.|Vier Aymara vom Titicacasee bauten das zweite Boot.
+- The voyage shows what was possible. It does not prove that Egyptians came to America.|Die Fahrt zeigt, was möglich war. Sie beweist nicht, dass Ägypter nach Amerika kamen.
+- Heyerdahl reported lumps of oil on the sea to the United Nations.|Heyerdahl meldete den Vereinten Nationen Ölklumpen auf dem Meer.
+
+hokulea|hokulea
+The double canoe Hōkūleʻa sailed from Hawaiʻi to Tahiti without instruments. Mau Piailug from Satawal found the way by stars, swells and birds.|Das Doppelkanu Hōkūleʻa segelte ohne Instrumente von Hawaiʻi nach Tahiti. Mau Piailug aus Satawal fand den Weg nach Sternen, Dünung und Vögeln.
+- The voyage refuted the idea that Polynesians had only drifted to their islands by chance.|Die Fahrt widerlegte die Vorstellung, die Polynesier seien nur zufällig zu ihren Inseln getrieben.
+- More than half of the people of Papeʻete, about 17,000, came to welcome the canoe.|Rund 17.000 Menschen, mehr als die Hälfte Papeʻetes, begrüßten das Kanu.
+- Piailug broke with custom and taught outsiders, among them Nainoa Thompson.|Piailug brach mit der Tradition und unterrichtete Fremde, darunter Nainoa Thompson.
+- From 2014 to 2017 the canoe sailed around the world.|Von 2014 bis 2017 umsegelte das Kanu die Welt.
+
+arnesen|arnesen
+The Norwegian teacher Liv Arnesen was the first woman to ski to the South Pole alone and without support. She arrived on Christmas Eve 1994.|Die norwegische Lehrerin Liv Arnesen lief als erste Frau allein und ohne Unterstützung auf Skiern zum Südpol. Sie kam am Heiligabend 1994 an.
+- She pulled a sledge of about 100 kilograms.|Sie zog einen Schlitten von rund 100 Kilogramm.
+- In 1992 she had led the first women’s group to cross the Greenland ice without support.|1992 hatte sie die erste Frauengruppe geführt, die das grönländische Eis ohne Unterstützung überquerte.
+- In 2001 she and Ann Bancroft crossed the land mass of Antarctica on skis.|2001 durchquerte sie mit Ann Bancroft die Landmasse der Antarktis auf Skiern.
+
+ousland|ousland
+The Norwegian Børge Ousland was the first to cross Antarctica alone. He covered about 2,800 kilometres on skis, often pulled by a sail.|Der Norweger Børge Ousland durchquerte als Erster allein die Antarktis. Er legte rund 2.800 Kilometer auf Skiern zurück, oft von einem Segel gezogen.
+- He had to give up a first attempt the year before because of frostbite.|Einen ersten Versuch im Jahr zuvor musste er wegen Erfrierungen abbrechen.
+- In 1994 he was the first to reach the North Pole alone and without support.|1994 erreichte er als Erster allein und ohne Unterstützung den Nordpol.
+- He had worked as a diver in the North Sea and as a marine commando.|Er hatte als Taucher in der Nordsee und als Marinejäger gearbeitet.
+
+mosaic|polarstern
+The research ship Polarstern drifted with the Arctic ice for ten months to study the climate through a whole year. Markus Rex of the Alfred Wegener Institute led the expedition.|Das Forschungsschiff Polarstern trieb zehn Monate mit dem arktischen Eis, um das Klima über ein ganzes Jahr zu erforschen. Markus Rex vom Alfred-Wegener-Institut leitete die Expedition.
+- Hundreds of people from 20 countries took part in turns.|Hunderte Menschen aus 20 Ländern nahmen abwechselnd teil.
+- They built a research camp on the ice and kept watch for polar bears.|Sie bauten ein Forschungslager auf dem Eis und hielten Wache gegen Eisbären.
+- The pandemic of 2020 disrupted the exchange of the crews.|Die Pandemie von 2020 störte den Wechsel der Mannschaften.
+- The drift was faster than expected, because the ice is thinner than in Nansen’s time.|Die Drift war schneller als erwartet, denn das Eis ist dünner als zu Nansens Zeit.

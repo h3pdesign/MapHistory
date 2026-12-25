@@ -919,6 +919,8 @@ Names of Native nations mark their approximate homelands, which had no fixed bor
 - Events: battles after the battle summaries of the [U.S. National Park Service](https://www.nps.gov/civilwar/index.htm), other events after the [Library of Congress](https://www.loc.gov/exhibits/civil-war-in-america/timeline.html). Dates, outcomes and losses were compared with the summaries in [J. B. Arnold’s open dataset](https://github.com/jrnold/acw_battle_data) (ODC-BY 1.0). Losses are estimates and sources differ.
 - Routes: `data/campaigns/civilwar.txt`. They join documented stops. The course between two stops, above all at sea, is approximate.
 
+Eleven battles, from Bull Run to Petersburg, have [a view of their own](battles.md#american-civil-war), which opens from the card of the event.
+
 `scripts/civilwar.py` rebuilds the map and `scripts/earth.py` the relief.
 
 ## Canada
