@@ -1,0 +1,37 @@
+VeHeraclea 12.68 45.58 Heraclea~Heraclea
+VeRialto 12.336 45.438 Venice · Rialto~Venedig · Rialto
+VeMarco 12.339 45.434 Venice · St Mark’s Square~Venedig · Markusplatz
+VeArsenal 12.353 45.435 Venice · Arsenal~Venedig · Arsenal
+VeGhetto 12.327 45.445 Venice · Ghetto~Venedig · Ghetto
+VeSalute 12.3347 45.4306 Venice · Santa Maria della Salute~Venedig · Santa Maria della Salute
+VeLido 12.383 45.43 Venice · Lido~Venedig · Lido
+VeMurano 12.352 45.458 Murano
+VeLastovo 16.88 42.74 Lastovo
+VeBari 16.87 41.13 Bari
+VeChios 26.14 38.37 Chios
+VeParenzo 13.594 45.228 Parenzo · Poreč~Parenzo · Poreč
+VeFerrara 11.62 44.836 Ferrara
+VeCorfu 19.927 39.624 Corfu~Korfu
+VeModon 21.705 36.821 Modon · Methoni
+VeCandia 25.134 35.339 Candia · Heraklion~Candia · Iraklio
+VeNegroponte 23.595 38.463 Negroponte · Chalkis
+VeTreviso 12.245 45.667 Treviso
+VeZara 15.224 44.116 Zara · Zadar
+VeTurin 7.686 45.071 Turin
+VeNauplia 22.796 37.565 Nauplia · Nafplio
+VeScutari 19.493 42.047 Scutari · Shkodër~Skutari · Shkodër
+VePadua 11.877 45.407 Padua
+VeCattaro 18.771 42.425 Cattaro · Kotor
+VeUdine 13.235 46.064 Udine
+VeMaclodio 10.042 45.477 Maclodio
+VeBrescia 10.22 45.539 Brescia
+VeTorbole 10.877 45.872 Torbole
+VeBagnolo 10.187 45.43 Bagnolo Mella
+VeAsolo 11.913 45.8 Asolo
+VeVerona 10.993 45.439 Verona
+VePalmanova 13.31 45.905 Palmanova
+VeGradisca 13.5 45.89 Gradisca
+VeStandia 25.23 35.45 Off Dia~Vor Dia
+VeLefkada 20.715 38.835 Santa Maura · Lefkada
+VeTinos 25.163 37.579 Tinos
+VeTunis 10.3 36.82 La Goulette~La Goulette
