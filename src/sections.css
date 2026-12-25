@@ -46,6 +46,7 @@
 .baseMap[open]>summary svg:last-child{transform:rotate(180deg)}
 .baseMap .sheetControl{margin:0;padding-bottom:20px}
 .atlasPanel>details:not(.baseMap){margin-top:18px}
+@media(max-width:760px){.baseMap{margin-right:-15px;margin-left:-15px;padding:0 15px}}
 
 /* Topics double as the colour key for markers and timeline lanes. */
 .topics{display:flex;flex-wrap:wrap;gap:6px}

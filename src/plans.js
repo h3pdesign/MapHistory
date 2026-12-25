@@ -25,6 +25,8 @@ import {moments,siege,year as siegeYear} from './dybbol.js'
 //   also   more buttons within the plan, each a name and a view
 // A map that draws some parts of a city itself lists their English names in view.without.
 export const regions={italy:['Italy','Italien'],malta:['Malta','Malta'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],gulf:['The Gulf','Persischer Golf'],egypt:['Egypt','Ägypten'],mesopotamia:['Mesopotamia','Mesopotamien'],persia:['Persia','Persien'],africa:['North Africa','Nordafrika'],west:['Western Europe','Westeuropa'],north:['Central Europe','Mitteleuropa'],nordic:['Scandinavia','Skandinavien'],eastern:['Eastern Europe','Osteuropa'],maya:['The Maya','Die Maya'],mexico:['Aztecs and central Mexico','Azteken und Zentralmexiko'],inca:['The Inca','Die Inka'],northamerica:['North America','Nordamerika'],siam:['Khmer Empire and Thailand','Khmer-Reich und Thailand'],hansecoast:['Hanseatic towns: the coast','Hansestädte: Küste'],hansesaxony:['Hanseatic towns: Saxony to Silesia','Hansestädte: Sachsen bis Schlesien'],hansewest:['Hanseatic towns: Westphalia and Rhine','Hansestädte: Westfalen und Rhein'],hansenl:['Hanseatic towns: Netherlands and Meuse','Hansestädte: Niederlande und Maas'],monasteries:['Monasteries','Klöster'],loire:['Castles of the Loire','Schlösser der Loire'],castlesDenmark:['Castles of Denmark','Burgen und Schlösser in Dänemark'],castlesGermany:['Castles of Germany','Burgen und Schlösser in Deutschland'],castlesFrance:['Castles of France','Burgen und Schlösser in Frankreich'],castlesBritain:['Castles of Britain and Ireland','Burgen und Schlösser der Britischen Inseln'],castlesLow:['Castles of the Low Countries','Burgen und Schlösser der Niederlande und Belgiens'],castlesIberia:['Castles of Spain and Portugal','Burgen und Schlösser in Spanien und Portugal'],castlesItaly:['Castles of Italy','Burgen und Schlösser in Italien'],castlesAlps:['Castles of the Alps','Burgen und Schlösser der Alpenländer'],castlesCentral:['Castles of Central Europe','Burgen und Schlösser in Ostmitteleuropa'],castlesBalkans:['Castles of the Balkans','Burgen auf dem Balkan'],castlesNorth:['Castles of Scandinavia and Finland','Burgen und Schlösser in Schweden, Norwegen und Finnland'],castlesEast:['Castles of the Baltic and Eastern Europe','Burgen und Schlösser im Baltikum und in Osteuropa'],castlesCrusaders:['Castles of the crusades','Burgen der Kreuzzugszeit'],cathedrals:['Gothic churches','Gotische Kirchen'],australia:['Australia','Australien']}
+// Regions that share one folded part of the list where there are several of them.
+const families=[[/^hanse/,['Hanseatic towns','Hansestädte']],[/^(loire|castles)/,['Castles and palaces','Burgen und Schlösser']]]
 export const cities=[
   {id:'rome',relief:true,region:'italy',name:['Rome','Rom'],view:[12.488,41.892,2300],box:[12.44,41.86,12.55,41.93],span:[-753,2026],usual:320},
   {id:'alexandria',region:'egypt',name:['Alexandria','Alexandria'],view:[29.899,31.197,1900],box:[29.84,31.14,29.97,31.23],span:[-331,1303],usual:200},
@@ -174,6 +176,7 @@ export const cities=[
   {id:'paris',region:'west',name:['Paris','Paris'],old:[[360,'Lutetia','Lutetia']],view:[2.342,48.857,2300],box:[2.245,48.81,2.42,48.905],span:[-40,2026],usual:1789},
   {id:'versailles',region:'west',name:['Versailles','Versailles'],view:[2.1155,48.8065,8500],also:[['Palace','Schloss',2.1212,48.8045,40000],['Gardens and groves','Gärten und Boskette',2.1155,48.8062,19000],['The Trianons','Die Trianons',2.1075,48.8160,26000],['Queen’s Hamlet','Weiler der Königin',2.1128,48.8188,60000],['Town','Stadt',2.1290,48.8045,13000]],box:[2.072,48.789,2.15,48.824],span:[1624,2026],usual:1715},
   {id:'berlin',region:'north',name:['Berlin','Berlin'],old:[[1709,'Berlin and Cölln','Berlin und Cölln']],view:[13.398,52.516,2300],box:[13.27,52.465,13.48,52.565],span:[1237,2026],usual:1800},
+  {id:'potsdam',region:'north',name:['Potsdam','Potsdam'],view:[13.0535,52.4005,5000],also:[['Old town and canal','Altstadt und Stadtkanal',13.0585,52.3980,13000],['Sanssouci Park','Park Sanssouci',13.0285,52.4015,9500],['New Garden','Neuer Garten',13.0700,52.4155,10000],['Babelsberg','Babelsberg',13.0905,52.4035,10000]],box:[12.99,52.375,13.11,52.43],span:[900,2026],usual:1790},
   {id:'hamburg',region:'north',name:['Hamburg','Hamburg'],view:[9.991,53.55,2600],box:[9.91,53.515,10.07,53.6],span:[820,2026],usual:1750},
   {id:'vienna',region:'north',name:['Vienna','Wien'],old:[[881,'Vindobona','Vindobona']],view:[16.3725,48.2085,2300],box:[16.292,48.164,16.453,48.253],span:[97,2026],usual:1750},
   {id:'prague',region:'north',name:['Prague','Prag'],view:[14.415,50.085,2300],box:[14.338,50.045,14.492,50.125],span:[885,2026],usual:1650},
@@ -892,12 +895,22 @@ export function plans(draw){
     if(found.length<=few)return host.append(row(found))
     const fold=(name,content)=>{const part=make('details','','planRegion');part.append(make('summary',name),content);return part}
     // Many plans are folded up by region.
+    const parents=new Map()
     for(const [id,name] of Object.entries(regions)){
       const group=found.filter(c=>c.region===id)
       if(!group.length)continue
       const part=fold(`${name[german]} · ${group.length}`,row(group))
       part.open=group.length===found.length
-      host.append(part)
+      const family=families.find(([test])=>test.test(id)),all=family&&found.filter(c=>family[0].test(c.region))
+      if(!family||all.length===group.length)host.append(part)
+      else{
+        if(!parents.has(family)){
+          const parent=fold(`${family[1][german]} · ${all.length}`,part)
+          parent.open=all.length===found.length
+          parents.set(family,parent)
+          host.append(parent)
+        }else parents.get(family).append(part)
+      }
       if(id!=='egypt')continue
       const more=make('div')
       part.append(more)

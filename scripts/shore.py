@@ -42,6 +42,14 @@ def land(folder, within=AREA, lakes=True):
             if len(near): whole[i] = shapely.difference(area, shapely.union_all(holes[near]))
     return whole
 
+def squares(areas, step):
+    """The areas cut into squares of so many degrees."""
+    cells = np.array([box(max(-180, x), max(-90, y), min(180, x + step), min(90, y + step)) for x in range(-180, 180, step) for y in range(-90, 90, step)])
+    areas = shapely.get_parts(np.atleast_1d(areas))
+    area, cell = shapely.STRtree(cells).query(areas, predicate='intersects')
+    cut = shapely.get_parts(shapely.get_parts(shapely.intersection(areas[area], cells[cell])))
+    return cut[shapely.get_type_id(cut) == 3]
+
 def offshore(cells, others=(), reach=.15):
     """Carries cells that share their borders out to sea, so that a finer coast can cut them.
 
@@ -49,20 +57,24 @@ def offshore(cells, others=(), reach=.15):
     their share of it but are not returned."""
     whole = [*cells, *others]
     total = shapely.union_all(whole, grid_size=1e-6)
-    around = shapely.simplify(shapely.buffer(shapely.simplify(total, .02), reach, quad_segs=2), .03)
+    # Square by square, which is much faster than a buffer around all land at once.
+    around = shapely.union_all(shapely.buffer(squares(shapely.simplify(total, .02), 10), reach, quad_segs=2))
+    around = shapely.simplify(around, .03)
     gap = shapely.difference(shapely.union(around, total), total)
     # Points along the coast, each with its cell. Where two cells meet, both have the point, so it counts for neither.
-    coast = shapely.buffer(total.boundary, 1e-5, quad_segs=1)
-    shapely.prepare(coast)
     points = {}
     for i, cell in enumerate(whole):
         for x, y in shapely.get_coordinates(shapely.segmentize(cell.boundary, .04)): points.setdefault((round(x, 5), round(y, 5)), set()).add(i)
     spots = np.array([p for p, owners in points.items() if len(owners) == 1])
     owner = np.array([next(iter(o)) for o in points.values() if len(o) == 1])
-    near = shapely.contains_xy(coast, spots)
+    places, ring = shapely.get_coordinates(shapely.get_rings(shapely.get_parts(total)), return_index=True)
+    lines = np.stack([places[:-1], places[1:]], axis=1)[ring[1:] == ring[:-1]]
+    near = np.zeros(len(spots), bool)
+    near[shapely.STRtree(shapely.linestrings(lines)).query(shapely.points(spots), predicate='dwithin', distance=1e-5)[0]] = True
     spots, owner = spots[near], owner[near]
     zones = shapely.get_parts(shapely.voronoi_polygons(shapely.multipoints(spots), extend_to=around, ordered=True))
-    pieces = shapely.get_parts(shapely.intersection(gap, box(-180, -90, 180, 90)))
+    # One cell meets only a few squares of the sea.
+    pieces = squares(squares(gap, 20), 4)
     tree, found = shapely.STRtree(pieces), []
     for i, cell in enumerate(cells):
         mine = zones[owner == i]
@@ -70,8 +82,8 @@ def offshore(cells, others=(), reach=.15):
         try: zone = shapely.coverage_union_all(mine)
         except shapely.errors.GEOSException: zone = shapely.union_all(mine, grid_size=1e-7)  # Cells that overlap by a rounding error.
         near = tree.query(zone, predicate='intersects')
-        share = shapely.intersection(shapely.union_all(pieces[near]), zone)
-        grown = shapely.union_all([cell, *(p for p in shapely.get_parts(share) if p.geom_type == 'Polygon')], grid_size=1e-6)
+        share = shapely.intersection(pieces[near], zone)
+        grown = shapely.union_all([cell, *(p for p in shapely.get_parts(shapely.get_parts(share)) if p.geom_type == 'Polygon')], grid_size=1e-6)
         found.append(shapely.multipolygons([p for p in shapely.get_parts(grown) if p.geom_type == 'Polygon']))
     return found
 
@@ -106,7 +118,8 @@ def northern():
         for i, area in enumerate(areas):
             near = tree.query(area, predicate='intersects')
             if len(near): areas[i] = shapely.difference(area, shapely.union_all(lakes[near]))
-        found.append(areas)
+        # The source of Greenland holds parts of Canada and Iceland too. Land drawn twice would count as sea.
+        found.append(areas[shapely.intersects(shapely.point_on_surface(areas), shapely.Polygon(earth.NORTH[name]))])
     return np.concatenate(found), shapely.union_all([shapely.Polygon(ring) for ring in earth.NORTH.values()])
 
 def main():

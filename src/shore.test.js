@@ -23,3 +23,17 @@ test('rings beyond the tiles keep the coast of their own map',()=>{
   assert.ok(!ashore({centre:[-86,37]},known))
   assert.ok(!ashore({centre:[-76,37]},undefined))
 })
+test('land lies in the fine coast once, as twice would count as sea',async()=>{
+  for(const [name,lon,lat] of [['Ellesmere Island',-70,82],['Baffin Island',-71,69],['Iceland',-19,65],['Greenland',-40,72]]){
+    let inside=false
+    for(const ring of await open(Math.floor((lon+180)/10)+'-'+Math.floor((lat+90)/10))){
+      const points=[]
+      for(let i=0,x=0,y=0;i<ring.length;i+=2)points.push([(x+=ring[i])/10000,(y+=ring[i+1])/10000])
+      points.forEach(([x,y],i)=>{
+        const [u,v]=points.at(i-1)
+        if(y>lat!==v>lat&&lon<x+(lat-y)*(u-x)/(v-y))inside=!inside
+      })
+    }
+    assert.ok(inside,name)
+  }
+})

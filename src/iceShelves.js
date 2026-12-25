@@ -1,9 +1,9 @@
 import {begin,free,read,shape,strength,tappable,vectors,write} from './vectorMap.js'
 import {language} from './i18n.js'
 
-// The ice shelves of Antarctica, a layer of polarMap.js that is only shown while its switch is on: the floating ice,
-// its front to the sea, the line where it lifts off the ground, and what broke off since 1997. A piece counts to its
-// shelf until the visible years reach its break. scripts/shelves.py builds the file.
+// The ice shelves of Antarctica or the Arctic, a part of ice.js: the floating ice, its front to the sea, the line where
+// it lifts off the ground, and what broke off. A piece counts to its shelf until the visible years reach its break.
+// scripts/shelves.py builds the file for Antarctica, scripts/arcticshelves.py that for the Arctic.
 const serif='Georgia,"Times New Roman",serif',halo='#fbf8ef'
 export const tones={shelf:'#3f9fd6',front:'#0f5c93',ground:'#4a6f86',lost:'#c8452b'}
 // Screen pixels per degree from which names of each rank and the lost pieces without a name of their own appear.
@@ -32,22 +32,23 @@ export function unpack({unit,shelves,names,lost}){
     const [en,de,textEn,textDe,who,link]=own||['Ice that broke off','Abgebrochenes Eis','','']
     // The outline of a named iceberg is what the masks show as still missing, so only the text gives its size.
     const dates=own?[String(year),String(year)]:area(km)
-    return {year,own:!!own,names:[en,de],rings:lines(rings),about:{names:[en,de],dates,colour:tones.lost,text:own?[textEn,textDe]:between,theme:theme(own?[who,link]:credit.mask)}}
+    return {year,own:!!own,wide:Math.sqrt(km)/111,names:[en,de],rings:lines(rings),about:{names:[en,de],dates,colour:tones.lost,text:own?[textEn,textDe]:between,theme:theme(own?[who,link]:credit.mask)}}
   })
   return {areas,labels,pieces}
 }
 export const broken=(piece,years)=>piece.year<=years[1]
 
-export function iceShelves(draw){
+// which is the folder, 'antarctica' or 'arctic'.
+export function iceShelves(draw,which){
   const at=[0,0,0]
-  let on=false,map,loading
+  let map,loading
   function load(){
-    loading??=read('antarctica/shelves').then(data=>{map=unpack(data);draw()}).catch(()=>{loading=null})
+    loading??=read(which+'/shelves').then(data=>{map=unpack(data);draw()}).catch(()=>{loading=null})
   }
   // These cards name the source of the layer, not that of the whole map.
   const marker=view=>({about},where)=>tappable(view,about,{...where,theme:about.theme})
   function base(ctx,view,years){
-    if(!on||!map)return
+    if(!map)return load()
     const mark=marker(view)
     const {size,seen,line,ring}=begin(ctx,view),solid=strength(view.alpha),wide=Math.max(.6,Math.min(1,size/12))
     const stroke=(items,tone,width,dash=[])=>{
@@ -79,7 +80,7 @@ export function iceShelves(draw){
     for(const piece of gone)if(piece.own||size>small)mark(piece,{lines:piece.rings})
   }
   function places(ctx,view,years,taken){
-    if(!on||!map)return
+    if(!map)return
     const mark=marker(view)
     const {size,place}=begin(ctx,view),{globe,w,h}=view,german=Number(language==='de')
     function name(label,type,tone){
@@ -99,15 +100,16 @@ export function iceShelves(draw){
       }
     }
     ctx.save()
+    // The name of a lost piece waits until the piece is about seven pixels wide.
     ctx.globalAlpha=strength(view.alpha);ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round'
     const type=Math.min(15,10.5+Math.max(0,Math.log2(size/6)))
-    for(const piece of map.pieces)if(piece.own&&size>steps[1]&&broken(piece,years)&&piece.rings[0])name(Object.assign(piece,{points:piece.rings[0].centre}),type*.92,tones.lost)
+    for(const piece of map.pieces)if(piece.own&&size>steps[1]&&size*piece.wide>7&&broken(piece,years)&&piece.rings[0])name(Object.assign(piece,{points:piece.rings[0].centre}),type*.92,tones.lost)
     for(const label of map.labels)if(size>steps[label.rank]&&!(label.shelf.gone&&label.shelf.gone<=years[1]))name(label,type*(1-.06*label.rank),tones.front)
     else if(size>steps[label.rank]&&label.shelf.gone){
       const end=map.pieces.find(p=>p.own&&!p.rings.length&&p.year===label.shelf.gone)
-      if(end)name({...end,points:label.points},type*.92,tones.lost)
+      if(end&&size*end.wide>7)name({...end,points:label.points},type*.92,tones.lost)
     }
     ctx.restore()
   }
-  return {base,places,on:()=>on,toggle(next){on=next;if(on)load();draw()}}
+  return {base,places}
 }

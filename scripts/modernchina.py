@@ -332,12 +332,12 @@ def build(stage):
         tint[n] = min(range(OTHER, len(tints)), key=lambda c: (taken[c], (c + sum(map(ord, n))) % 6))
     small = {n for n, a in areas if a.area < .5}
     heads = [[*(('', '') if n in small else rows[n][1:3]), *(rows[n][4] or middle(a)), tint[n]] for n, a in areas]
-    for suffix, unit, tolerance, least in (('', 1000, .03, 1e-2), ('-detail', 10000, .006, 2e-3)):
+    for suffix, unit, tolerance, least in (('', 1000, .05, 1e-2), ('-detail', 10000, .01, 2e-3)):
         simple = shapely.coverage_simplify([solid(a) for _, a in areas], tolerance)
         if suffix:
             # Close up the areas reach out to sea, where the fine coast of src/shore.js cuts them.
             others = land - unary_union([a.buffer(1e-4) for a in simple])
-            simple = shapely.coverage_simplify([solid(a & window) for a in offshore(list(simple), parts(others))], .006)
+            simple = shapely.coverage_simplify([solid(a & window) for a in offshore(list(simple), parts(others))], .01)
         # Points along the straight edges of the window, so that these follow their parallel on the globe and fade evenly.
         simple = shapely.segmentize(simple, 1.5)
         data = dict(shapes=[[i, 0, rings(a, unit, least)] for i, a in enumerate(simple)])

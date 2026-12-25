@@ -9,9 +9,8 @@ export async function packMaps(out){
   const made=await build({
     configFile:false,logLevel:'warn',root:src,publicDir:false,
     plugins:[{name:'tv',enforce:'pre',
-      resolveId(id,from){
+      resolveId(id){
         if(id.endsWith('/cityView.js'))return '\0none'
-        if(id.endsWith('/vectorMap.js')&&from!==src+'tv/vectorMap.js')return src+'tv/vectorMap.js'
       },
       load:id=>id==='\0none'?'export const openCity=()=>{}':null
     }],
