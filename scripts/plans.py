@@ -42,8 +42,12 @@ shape     parts joined by +. Points are lon,lat, or along;across in metres from 
   built:EXTRACT,metres[,near lon,lat]  ground covered by the buildings of an extract, with gaps up to twice the metres closed
   waters:metres[;POINTS]  all rivers, canals, lakes and docks of at least so many square metres, in an area if there are points
   A - B  the part A without the part B, for example a suburb without the town that it surrounds
+  A & B  parts that touch or overlap, drawn as one, such as the walls of a castle
   mapped:LAYER;WORDS  earthworks of the aerial mapping by layer, and by the number or, as a pattern, the type of the monument
   stone:lon,lat  the surveyed stone at a point
+  every:LAYER;CLASSES;least;POINTS  all outlines and lines of some classes (* for all) inside an area, of at least so many square metres or
+                  metres. The layer part holds parts of buildings, such as towers. Buildings that an earlier line drew are left out
+  streams:least;POINTS  rivers, streams and canals that are only lines, where no area of water covers them
   river:POINTS,width,start,end  water along a line, in a curve. It narrows to a point over so many metres at its start and end, where its further
                   course is not drawn; 0 where it meets other water
   poly:POINTS  round:POINTS (corners rounded off)  line:POINTS  way:POINTS,width  grid:along,across (streets inside the ground of the city)  l:POINT (name only)
@@ -459,6 +463,8 @@ CITIES = {
     'simeon': [36.833, 36.325, 36.855, 36.343],
     'gelati': [42.759, 42.288, 42.778, 42.302],
 }
+# Castles and palaces, whose boxes stand in src/castlePlans.js.
+CITIES |= {m[1]: [float(v) for v in m[2].split(',')] for m in re.finditer(r"^  \['(\w+)',.*?((?:-?[\d.]+,){3}-?[\d.]+)\],?$", (root / 'src/castlePlans.js').read_text(), re.M)}
 # Around the sites of egypt.txt.
 EGYPT = ('egypt', [24.6, 21.8, 36.2, 31.75])
 # Classes of buildings that are never ancient.
@@ -536,11 +542,14 @@ class City:
         # Land is only there where an island or a mound is needed.
         kinds = [t for t in ('building', 'infrastructure', 'land_use', 'segment', 'water', 'land') if t != 'land' or (source / f'{extract}_land.parquet').exists()]
         self.layers = {t: read(f'{extract}_{t}') for t in kinds}
+        if (source / f'{extract}_part.parquet').exists():
+            self.layers['part'] = read(f'{extract}_part')
         self.by = collections.defaultdict(list)
         for t, (rows, shapes, _) in self.layers.items():
             for row, shape in zip(rows, shapes):
                 if named(row):
                     self.by[t, named(row)].append(shape)
+        self.drawn = []
         self.origin = None
         self.ground = None
         self.aerial = None
@@ -568,6 +577,8 @@ class City:
         if len(parts := re.split(r' - (?=[a-z]+:)', text)) > 1:
             whole, *without = map(self.part, parts)
             return whole.difference(unary_union(without))
+        if len(parts := re.split(r' & (?=[a-z]+:)', text)) > 1:
+            return unary_union([*map(self.part, parts)])
         how, rest = text.split(':', 1)
         if how == 'l':
             return Point(self.point(rest))
@@ -613,6 +624,33 @@ class City:
             wet = [shapely.make_valid(s) for r, s in zip(*self.layers['water'][:2]) if 'Polygon' in s.geom_type and r['subtype'] != 'human_made' and r['class'] not in ('wastewater', 'basin', 'swimming_pool', 'fountain')]
             square = math.cos(math.radians(self.box[1])) * METRES ** 2
             return shapely.MultiPolygon([p for p in shapely.get_parts(unary_union(wet).intersection(area)) if p.geom_type == 'Polygon' and p.area * square >= float(least)])
+        if how == 'streams':
+            least, corners = rest.split(';')
+            rows, shapes, tree = self.layers['water']
+            area = shapely.make_valid(Polygon([self.point(p) for p in corners.split()]))
+            near = sorted(tree.query(area, 'intersects'))
+            wet = unary_union([shapely.make_valid(shapes[i]) for i in near if 'Polygon' in shapes[i].geom_type])
+            lines = [shapes[i] for i in near if 'Line' in shapes[i].geom_type and rows[i]['class'] in ('stream', 'river', 'canal')]
+            merged = shapely.line_merge(unary_union(lines).intersection(area).difference(wet))
+            return MultiLineString([p for p in shapely.get_parts(merged) if p.geom_type == 'LineString' and p.length * METRES >= float(least)])
+        if how == 'every':
+            layer, classes, least, corners = rest.split(';')
+            rows, shapes, tree = self.layers[layer]
+            area, square = shapely.make_valid(Polygon([self.point(p) for p in corners.split()])), math.cos(math.radians(self.box[1])) * METRES ** 2
+            found = []
+            for i in sorted(tree.query(area, 'intersects')):
+                shape = shapes[i]
+                if classes != '*' and (rows[i]['class'] or 'none') not in classes.split(','):
+                    continue
+                if 'Polygon' in shape.geom_type:
+                    if shape.area * square >= float(least) and area.contains(shape.representative_point()) and not (
+                            layer == 'building' and any(shape.intersection(d).area > max(shape.area, d.area) * .9 for d in self.drawn if d.intersects(shape))):
+                        found.append(shapely.make_valid(shape))
+                elif 'Line' in shape.geom_type and shape.length * METRES >= float(least):
+                    found.append(shape.intersection(area))
+            lines = [p for s in found for p in shapely.get_parts(s) if p.geom_type == 'LineString']
+            areas = [p for s in found for p in shapely.get_parts(s) if p.geom_type == 'Polygon']
+            return shapely.GeometryCollection([*areas, *shapely.get_parts(shapely.line_merge(unary_union(lines)))] if lines else areas)
         if how == 'lake':
             _, shapes, tree = self.layers['water']
             found = [shapes[i] for i in sorted(tree.query(Point(self.point(rest)), 'within')) if 'Polygon' in shapes[i].geom_type]
@@ -792,7 +830,7 @@ class City:
         return shapely.make_valid(Polygon(ring))
 
     def build(self):
-        items, zones, named_zones, drawn = [], [], [], []
+        items, zones, named_zones, drawn = [], [], [], self.drawn
         for number, line in enumerate((root / f'data/plans/{self.name}.txt').read_text().splitlines(), 1):
             if not line or line[0] == '#':
                 continue
@@ -903,7 +941,7 @@ class Sites(City):
 def entry(kind, rank, years, sure, english, german, shapes, unit=1e6):
     areas, lines, dots = [], [], []
     for shape in shapes:
-        for part in shapely.get_parts(shape):
+        for part in shapely.get_parts(shapely.get_parts(shape)):
             {'Polygon': areas, 'LineString': lines, 'LinearRing': lines, 'Point': dots}.get(part.geom_type, []).append(part)
     if areas:
         big = max(areas, key=lambda s: s.area)
