@@ -129,7 +129,7 @@ export const cathedrals=[
   {id:'church-zagreb',region:'cathedrals',name:['Zagreb Cathedral','Kathedrale von Zagreb'],view:[15.97986,45.81449,120000],box:[15.97614,45.8119,15.98357,45.81708],span:[1263,2026],usual:1500},
   {id:'church-sibenik',region:'cathedrals',name:['Šibenik Cathedral','Kathedrale von Šibenik'],view:[15.88910,43.73565,120000],box:[15.88552,43.73306,15.89269,43.73824],span:[1431,2026],usual:1500},
   {id:'church-uppsala',region:'cathedrals',name:['Uppsala Cathedral','Dom zu Uppsala'],view:[17.63358,59.85815,103000],box:[17.62842,59.85556,17.63874,59.86074],span:[1270,2026],usual:1500},
-  {id:'church-trondheim',region:'cathedrals',name:['Nidaros Cathedral, Trondheim','Nidarosdom, Trondheim'],view:[10.39687,63.42692,119000],box:[10.39108,63.42433,10.40266,63.42951],span:[1140,2026],usual:1500},
+  {id:'church-trondheim',region:'cathedrals',name:['Nidaros Cathedral, Trondheim','Nidarosdom, Trondheim'],inside:'trondheim',hides:["Nidaros Cathedral"],view:[10.39687,63.42692,119000],box:[10.39108,63.42433,10.40266,63.42951],span:[1140,2026],usual:1500},
   {id:'church-roskilde',region:'cathedrals',name:['Roskilde Cathedral','Dom zu Roskilde'],view:[12.08037,55.64264,120000],box:[12.07578,55.64005,12.08496,55.64523],span:[1175,2026],usual:1500},
   {id:'church-aarhus',region:'cathedrals',name:['Aarhus Cathedral','Dom zu Aarhus'],view:[10.21064,56.15689,120000],box:[10.20599,56.1543,10.21529,56.15948],span:[1200,2026],usual:1500},
   {id:'church-linkoping',region:'cathedrals',name:['Linköping Cathedral','Dom zu Linköping'],view:[15.61749,58.41125,109000],box:[15.61255,58.40866,15.62244,58.41384],span:[1230,2026],usual:1500},
