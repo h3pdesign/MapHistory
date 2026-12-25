@@ -19,12 +19,13 @@ test('finds the town under a tap by its dot or its name',()=>{
   assert.equal(townUnder([rome,ostia],{x:90,y:108,half:12,names:['Veii']}).mark,ostia)
 })
 test('small towns can be hidden, but not battles, the open card or the town under an event',()=>{
-  const spot=(rank,lon)=>({...place(['Town','Stadt'],lon,50),rank}),view={noSmall:true,opened:spot(3,10),towns:[]}
+  const spot=(rank,lon)=>({...place(['Town','Stadt'],lon,50),rank}),view={noSmall:true,projection:{scale:()=>6000},opened:spot(3,10),towns:[]}
   const hidden=(p,...battle)=>town(view,p,0,0,3,...battle).hidden
   assert.deepEqual([0,1,2,3].map(rank=>hidden(spot(rank,9))),[false,false,true,true])
+  assert.equal(town({...view,projection:{scale:()=>600}},spot(1,9),0,0,3).hidden,true)
   assert.equal(hidden(spot(3,9),true),false)
   assert.equal(hidden(spot(3,10)),false)
-  assert.equal(view.towns.length,6)
+  assert.equal(view.towns.length,7)
   assert.equal(town({},spot(3,9),0,0,3).hidden,false)
 })
 test('every map with small towns can hide them',()=>{
