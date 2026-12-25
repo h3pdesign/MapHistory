@@ -1,6 +1,7 @@
 import {begin,free,read,shape,strength,vectors,town,write,veil} from './vectorMap.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
+import {fit} from './shore.js'
 
 // Phoenician and Greek towns from 1100 to 146 BCE with the lands of Carthage and Rome, below the
 // routes of traders, settlers and armies. scripts/phoenicia.py builds the data. Towns appear with
@@ -46,7 +47,7 @@ export function phoeniciaMap(draw){
     }
     ctx.save()
     // Belts of neighbouring towns overlap. Filled as one path they keep an even tone.
-    for(const kind of ['c','r','p','g']){
+    fit(ctx,view,draw,()=>{for(const kind of ['c','r','p','g']){
       if(!near[kind].length)continue
       ctx.beginPath()
       near[kind].forEach(ring)
@@ -54,7 +55,7 @@ export function phoeniciaMap(draw){
       if(!land){ctx.globalAlpha=alpha*.2;ctx.fillStyle='#f6ecd2';ctx.fill()}
       ctx.globalAlpha=alpha*(land?.42:.7);ctx.fillStyle=tones[kind];ctx.fill()
       if(land){ctx.globalAlpha=strength(alpha)*.7;ctx.strokeStyle=tones[kind];ctx.lineWidth=1;ctx.stroke()}
-    }
+    }})
     ctx.restore()
     campaigns.base(ctx,view)
   }

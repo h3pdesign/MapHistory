@@ -4,6 +4,7 @@ import {joinArcs} from './arcs.js'
 import {stageAt} from './realmsMap.js'
 import {begin,crowded,free,read,shape,strength,vector,vectors,town,write,veil} from './vectorMap.js'
 import {softEdge} from './softEdge.js'
+import {fit} from './shore.js'
 
 // Europe from 1800 to 1815 in nine stages: states, capitals and fortresses below the routes of the campaigns.
 // The last visible year chooses the borders, a view of the whole time shows those of 1812.
@@ -60,7 +61,7 @@ export function napoleonMap(draw){
     const fine=size>40&&detail?.[n]
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
-    if(fade)sheet.states.forEach((s,i)=>{
+    const lands=()=>sheet.states.forEach((s,i)=>{
       const rings=(fine?fine.states[i]:s.rings).filter(seen)
       if(!rings.length)return
       ctx.beginPath()
@@ -68,6 +69,7 @@ export function napoleonMap(draw){
       ctx.globalAlpha=alpha*.36;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
       ctx.globalAlpha=alpha*.5;ctx.fillStyle=tints[s.group];ctx.fill('evenodd')
     })
+    if(fade)fit(ctx,view,draw,lands)
     const borders=(fine||sheet).borders.filter(seen),near=Math.max(0,Math.log2(size/8)),thick=Math.min(2.4,.9+near*.3)
     function stroke(kind,colour,width,opacity,dash=[]){
       ctx.beginPath()

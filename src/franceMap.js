@@ -2,6 +2,7 @@ import {begin,crowded,free,read,shape,strength,vectors,town,write} from './vecto
 import {softEdge} from './softEdge.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
+import {fit} from './shore.js'
 
 // The French Revolution: provinces of 1789, departments from 1791, borders of Europe at ten dates
 // up to March 1799, the Great Fear, towns and the campaigns. scripts/france.py builds the data.
@@ -69,7 +70,7 @@ export function franceMap(draw){
     const fade=Math.max(0,Math.min(1,1.6-size/1400))
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
-    if(fade)for(const [tint,rings] of fills){
+    if(fade)fit(ctx,view,draw,()=>{for(const [tint,rings] of fills){
       const near=rings.filter(seen)
       if(!near.length)continue
       ctx.beginPath()
@@ -77,7 +78,7 @@ export function franceMap(draw){
       ctx.globalAlpha=alpha*.3*fade;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
       ctx.globalAlpha=alpha*.68*fade;ctx.fillStyle=tint;ctx.fill('evenodd')
       ctx.globalAlpha=solid*.35*fade;ctx.strokeStyle=ink.border;ctx.lineWidth=.6;ctx.stroke()
-    }
+    }})
     const lines=(items,colour,width,opacity)=>{
       ctx.beginPath()
       for(const item of items)if(seen(item))line(item,true)

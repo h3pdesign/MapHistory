@@ -7,6 +7,7 @@ SOURCES holds
   histogis/                 single_files from https://github.com/acdh-oeaw/histogis-data (CC BY 4.0), the stages from 1815
   ne_10m_land.geojson, ne_10m_lakes.geojson, ne_10m_admin_0_countries.geojson, ne_10m_admin_1_states_provinces.geojson
                             https://github.com/nvkelso/natural-earth-vector (Natural Earth, public domain)
+  ohm-europe.geojson        OpenHistoricalMap (CC0), see europe.py: finer borders of the German states and provinces, see sharpen() in ohm.py
 
 The stage of 1812 comes from public/napoleon. The Free State is the Prussia of 1914 without the land lost
 in 1919 to 1922, with the new borders of OpenHistoricalMap (CC0) from ohm-europe.geojson.
@@ -18,6 +19,7 @@ from multiprocessing import get_context
 from pathlib import Path
 import numpy as np
 import shapely
+import ohm
 from realms import ZONE, napoleon
 from shapely.geometry import LineString, Polygon, box, shape
 from shapely.ops import linemerge, polygonize, unary_union
@@ -347,6 +349,9 @@ def modern(stage):
         provinces = pick('1900-01-01', 'Prussia Provinces 1914')
         provinces['Brandenburg'] = pick('1900-01-01', 'Prussia Provinces 1890')['Brandenburg'] | pick('1900-01-01', 'Prussia Provinces 1890')['Berlin']
         germans.pop('Lauenburg', None)
+    # Bergedorf fell to Hamburg in 1868.
+    if year > 1850: germans.pop('Bergedorf', None)
+    if year <= 1900: germans, provinces = (ohm.sharpen(source, g, {1867: 1872, 1900: 1895}.get(year, year), land) for g in (germans, provinces))
     small = [n for n in germans if n not in names]
     federal = (set(germans) - {'Bayern', 'Württemberg', 'Baden'}) if year == 1867 else set(germans) if year > 1867 else set()
     middle = {1850: (13.6, 52.75), 1867: (13.6, 52.8), 1900: (13.6, 52.8), 1920: (13.5, 52.75), 1930: (13.5, 52.75)}[year]
@@ -367,12 +372,13 @@ def modern(stage):
     today = {name: area if name == 'Saarland' else solid(area - state(REICH[year])) for name, area in today.items()}
     lost = solid(unary_union([*today.values()]))
     germans.pop('Waldeck')
-    provinces['Waldeck'] = pick('1867-06-15', 'German States')['Waldeck']
-    lines = [[solid(g - lost), *label, middle, 0] for g in provinces.values()]
-    for name, area in germans.items():
-        # The Thuringian states had joined in 1920.
-        name = 'Thüringen' if name.startswith(('Sachsen-', 'Reuß', 'Schwarzburg')) else name
-        other(name, area, 5)
+    # The Thuringian states had joined in 1920.
+    germans['Thüringen'] = solid(unary_union([germans.pop(n) for n in [*germans] if n.startswith(('Sachsen-', 'Reuß', 'Schwarzburg'))]))
+    known = [*ohm.states(source, 1925)]
+    whole = next(area for level, area in known if level == '3' and area.contains(shapely.Point(13.4, 52.3)))
+    provinces = [area for level, area in known if level == '4' and whole.contains(area.representative_point())]
+    lines = [[solid(g - lost) & window, *label, middle, 0] for g in provinces]
+    for name, area in ohm.sharpen(source, germans, 1925, land).items(): other(name, area, 5)
     for name, area in today.items(): other(name, area)
     return lines
 
@@ -471,7 +477,8 @@ def build(job):
             continue
         index[key] = [len(heads), area.area]
         heads.append([en, de, *(where or middle_of(area)), tint])
-    for suffix, unit, tolerance, least in (('', 1000, .014, 4e-3), ('-detail', 10000, .005, 6e-4)):
+    # Cliopatria holds no finer lines before 1815.
+    for suffix, unit, tolerance, least in (('', 1000, .014, 4e-3), ('-detail', 10000, .005 if year < 1815 else .0015, 6e-4)):
         simple = shapely.coverage_simplify([a for _, a in cut], tolerance)
         data = dict(shapes=[[index[(rows[n][1], rows[n][4]) if rows[n][1] else rows[n][4]][0], 0, rings(a, unit, least)] for (n, _), a in zip(cut, simple)])
         if not suffix: data.update(states=heads, lands=[[en, de, *map(float, at.split(','))] for span, en, de, at in lands if int(span.split()[0]) <= last and int(span.split()[1]) >= first and int(span.split()[0]) <= year + 5])

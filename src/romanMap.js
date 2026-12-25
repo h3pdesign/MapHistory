@@ -3,6 +3,7 @@ import {romanPhases} from './romanPhases.js'
 import {phoeniciaMap} from './phoeniciaMap.js'
 import {covers,latin} from './hadriansWall.js'
 import {begin,beyond,free as clear,read,shape,strength,vector,vectors,town,veil} from './vectorMap.js'
+import {fit} from './shore.js'
 
 // The Roman Empire around 200 CE as lines and labels, so it stays sharp at every zoom. When the visible
 // years end between 91 BCE and 395 CE, the map shows the territory of that time instead.
@@ -50,8 +51,7 @@ export function romanMap(draw){
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
     const open=beyond(ctx,view)
-    if(phase)phases.base(ctx,view)
-    else map.provinces.forEach((p,i)=>{
+    const lands=()=>phase?phases.base(ctx,view):map.provinces.forEach((p,i)=>{
       const rings=(fine?detail.provinces[i]:p.rings).filter(seen)
       if(!rings.length)return
       ctx.beginPath()
@@ -60,6 +60,7 @@ export function romanMap(draw){
       ctx.globalAlpha=alpha*.36;ctx.fillStyle=tints[p.tint];ctx.fill('evenodd')
       ctx.globalAlpha=solid*.5*fade;ctx.strokeStyle=ink.border;ctx.lineWidth=.8;ctx.stroke()
     })
+    fine?fit(ctx,view,draw,lands):lands()
     function stroke(items,colour,width,opacity=1,dash=[]){
       ctx.beginPath()
       for(const item of items)line(item,!dash.length)

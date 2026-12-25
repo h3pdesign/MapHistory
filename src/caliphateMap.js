@@ -4,6 +4,7 @@ import {SEA,rounded} from './curve.js'
 import {language} from './i18n.js'
 import {outline as led} from './cover.js'
 import {trail,writeAlong} from './routeLabels.js'
+import {fit} from './shore.js'
 
 // The Islamic world from 622 to 1258. Over long spans the map shows the conquests in three steps,
 // otherwise the realms of the period that fills most of the visible years. scripts/caliphates.py builds the data.
@@ -81,11 +82,13 @@ export function caliphateMap(draw){
       if((r.tint===9)!==beside)return
       area(fine?detail.periods[i][n]:r.rings,r.tint===9?neighbour:tints[r.tint],r.tint===9?.3:.56,r.tint===9?.3:.6)
     })
-    aside(ctx,view,()=>lands(true))
-    const open=beyond(ctx,view)
-    if(now)lands(false)
-    if(!now)map.conquests.forEach((rings,n)=>area(fine?detail.conquests[n]:rings,stages[n],.6))
-    open()
+    fit(ctx,view,draw,()=>{
+      aside(ctx,view,()=>lands(true))
+      const open=beyond(ctx,view)
+      if(now)lands(false)
+      if(!now)map.conquests.forEach((rings,n)=>area(fine?detail.conquests[n]:rings,stages[n],.6))
+      open()
+    })
     const lines=routes.filter(r=>seen(r.line)),wide=Math.min(3.2,1.5+near*.35),less=slim(size,wide),width=wide*less
     for(const r of lines)tappable(view,r.about,{lines:[r.line]})
     if(lines.length){

@@ -4,11 +4,11 @@ FOLDER holds these files, all open data:
   ohm.geojson              borders of the Empire and its territories from OpenHistoricalMap (CC0), made by scripts/ohm.py
   cliopatria.geojson       https://doi.org/10.5281/zenodo.24518977 (Seshat, CC BY 4.0), borders until 961, and
                            where OpenHistoricalMap has none
-  ohm-europe.geojson       states of Europe from OpenHistoricalMap (CC0), the borders of 1919 to 1944, see europe.py
+  ohm-europe.geojson       states of Europe from OpenHistoricalMap (CC0), the borders of 1815 to 1944, see europe.py
   towns/                   cities_borders.shp and cities_polities.csv from https://doi.org/10.5281/zenodo.13141937 (Cantoni, Mohr
                            and Weigand, CC BY 4.0): the rulers of 2390 towns from 1300 to 1789
   histogis/                single_files of https://github.com/acdh-oeaw/histogis-data (CC BY 4.0): Imperial Circles from
-                           1512 to 1792, the German states from 1815 to 1918
+                           1512 to 1792, the German states from 1815 to 1918, whose outlines ohm.sharpen() makes finer
   ne_10m_land, ne_10m_admin_0_countries, ne_10m_admin_1_states_provinces .geojson      Natural Earth (public domain)
   viabundus/               nodes.csv and edges.csv of Viabundus 2.1, zenodo.org/records/25012263 (CC BY 4.0)
   monuments.json           castles, palaces and monasteries in Germany from Wikidata (CC0), see MONUMENTS
@@ -456,13 +456,16 @@ def rhine(year):
         elif group == 'P': rows.append(('p', en, de, area))
         elif group == 'A': rows.append(('h', 'Austria', 'Österreich', area & limit))
     return rows
+def finer(areas, year): return {n: solid(a & window) for n, a in ohm.sharpen(source, areas, year, land).items()}
 def bund():
-    rows = [(of(n), *(german(n) if gis(f).area > .25 else ('', '')), gis(f)) for n, f in states('1840-01-01').items() if n != 'Preußen']
-    whole, east = gis(states('1840-01-01')['Preußen']), unary_union([gis(n) for n in EAST])
+    lines = finer({n: gis(f) for n, f in states('1840-01-01').items()}, 1840)
+    rows = [(of(n), *(german(n) if area.area > .25 else ('', '')), area) for n, area in lines.items() if n != 'Preußen']
+    whole, east = lines['Preußen'], unary_union([*finer({'Preußen': gis(EAST[0]) | gis(EAST[1]), 'Posen': gis(EAST[2])}, 1840).values()])
     return rows + [('p', 'Prussia', 'Preußen', whole - east), ('P', 'East Prussia, West Prussia, Posen', 'Ostpreußen, Westpreußen, Posen', whole & east), ('h', 'Austria', 'Österreich', unary_union([gis(n) for n in AUSTRIA])), ('m', 'Luxembourg', 'Luxemburg', gis('letzebuerg__1839-04-09_1919-12-31'))]
 def north():
-    lines = states('1867-06-01')
-    return [(of(n), *(german(n) if gis(f).area > .25 else ('', '')), gis(f)) for n, f in lines.items()]
+    # Bergedorf fell to Hamburg in 1868, Lauenburg to Prussia in 1876.
+    lines = finer({n: gis(f) for n, f in states('1867-06-01').items() if n != 'Bergedorf'}, 1872)
+    return [(of(n), *(german(n) if area.area > .25 else ('', '')), area) for n, area in lines.items()]
 def empire():
     alsace = gis('deutsches-reich__1871-02-27_1919-12-31') - gis('deutsches-reich__1871-01-01_1871-02-26').buffer(.002)
     return [*north(), ('m', 'Alsace-Lorraine', 'Elsass-Lothringen', unary_union([p for p in parts(alsace, 'Polygon') if p.area > .1]))]

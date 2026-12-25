@@ -3,7 +3,7 @@ import {begin,crowded,beyond,free,read,shape,spots,strength,tappable,town,vector
 import {campaignMap,overlaps} from './campaignMap.js'
 import {language} from './i18n.js'
 import {area,outline as led} from './cover.js'
-import {shore} from './shore.js'
+import {fit,shore} from './shore.js'
 
 // One country through all its history: its territory in the last visible year, towns since their
 // founding, sites and walls, and thousands of monuments in close views.
@@ -143,7 +143,7 @@ export function kingdomMap(draw,folder,close=folder,most=1){
     ctx.lineJoin=ctx.lineCap='round'
     let mine=rings=>rings
     // Paints what lies on the common coast within it, then the rest.
-    const ground=paint=>fine.shore&&coast?coast.on(chosen=>{mine=chosen;paint();mine=rings=>rings}):paint()
+    const ground=paint=>fine.shore&&coast?coast.on(chosen=>{mine=chosen;paint();mine=rings=>rings}):fine.shore||fine.coasts.length?paint():fit(ctx,view,draw,paint)
     const trace=units=>{
       let some=false
       ctx.beginPath()
@@ -151,7 +151,8 @@ export function kingdomMap(draw,folder,close=folder,most=1){
       return some
     }
     let open=beyond(ctx,view)
-    ground(()=>{
+    ground(all=>{
+    if(all===true&&trace(fine.areas.keys())){ctx.globalAlpha=0;ctx.fill()}
     if(!quiet)for(const [key,[colour]] of Object.entries(map.statuses)){
       if(!trace([...owner].filter(([,row])=>row[2]===key).map(([unit])=>unit)))continue
       // Close views keep the relief clear.

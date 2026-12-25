@@ -4,6 +4,7 @@ import {outline} from './cover.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
 import {SEA,rounded} from './curve.js'
+import {fit} from './shore.js'
 
 // The Mongols from Temüjin's rise to the fall of the Dzungars, Timur and his heirs, their neighbours, the Silk
 // Road and its towns. The borders follow the last visible year. scripts/mongols.py builds the data.
@@ -105,7 +106,7 @@ export function mongolMap(draw){
       ctx.globalAlpha=alpha*(mongol?.6:.45);ctx.fillStyle=tints[tint];ctx.fill('evenodd')
       ctx.globalAlpha=solid*(mongol?.85:.5)*fade;ctx.strokeStyle=mongol?ink.edge:ink.border;ctx.lineWidth=mongol?1.3:.7;ctx.stroke()
     }}
-    if(fade){aside(ctx,view,paint(false));paint(true)()}
+    if(fade)fit(ctx,view,draw,()=>{aside(ctx,view,paint(false));paint(true)()})
     const near=Math.max(0,Math.log2(size/6)),width=Math.min(3,1+near*.4),kinds=[[],[],[],[]]
     if(!view.noRoutes&&!(view.years?.[0]>SILK))for(const r of close&&map.fine||map.routes)if((r.kind===0||r.kind===2||size>7)&&seen(r))kinds[r.kind].push(r)
     kinds.forEach((lines,i)=>tappable(view,known[i],{lines,quiet:true}))

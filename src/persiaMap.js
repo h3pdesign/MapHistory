@@ -3,6 +3,7 @@ import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
 import {rounded} from './curve.js'
 import {outline} from './cover.js'
+import {fit} from './shore.js'
 
 // The Persian Empire, Alexander and his successors, 560 to 30 BCE. The borders follow the last
 // visible year. scripts/persia.py builds the data.
@@ -55,7 +56,7 @@ export function persiaMap(draw){
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
     const open=beyond(ctx,view)
-    realms.forEach((r,i)=>{
+    fit(ctx,view,draw,()=>realms.forEach((r,i)=>{
       const near=(detail?.[i]||r.rings).filter(seen)
       if(!near.length)return
       ctx.beginPath()
@@ -63,7 +64,7 @@ export function persiaMap(draw){
       ctx.globalAlpha=alpha*.3;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
       ctx.globalAlpha=alpha*.62;ctx.fillStyle=tints[r.tint];ctx.fill('evenodd')
       ctx.globalAlpha=solid*.7*fade;ctx.strokeStyle=ink.border;ctx.lineWidth=1;ctx.stroke()
-    })
+    }))
     open()
     if(!view.noRoads&&during(map.road,[shown.from,shown.to])&&size>9&&seen(map.road)){
       tappable(view,map.road.about,{lines:[map.road]})

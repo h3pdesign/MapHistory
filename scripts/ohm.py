@@ -82,5 +82,26 @@ def britain(source):
     features = [dict(type='Feature', geometry=mapping(unary_union([LineString([at[n] for n in ways[w]]) for w in sorted(found)])), properties=dict(name=name)) for name, found in shared.items()]
     (source / 'ohm-britain.geojson').write_text(json.dumps(dict(type='FeatureCollection', features=features)))
 
+def states(source, year):
+    """The states and provinces of Europe in a year, with their level."""
+    for f in json.load(open(source / 'ohm-europe.geojson'))['features']:
+        about = f['properties']
+        if about['level'] in ('2', '3', '4') and about['first'] <= year < about['last']: yield about['level'], shapely.make_valid(shape(f['geometry']))
+def sharpen(source, areas, year, land):
+    """Gives areas of HistoGIS, whose borders run straight for kilometres, the finer borders of OpenHistoricalMap in that year.
+
+    areas is a dict. What has no counterpart with nearly the same land keeps its outline."""
+    # OpenHistoricalMap counts the waters off the coast in, so only the land is compared.
+    found = [area for _, area in states(source, year)]
+    dry = [area & land for area in found]
+    tree, result = shapely.STRtree(dry), {}
+    for name, area in areas.items():
+        own = area & land
+        near = [i for i in tree.query(own) if own.area * .6 < dry[i].area < own.area / .6]
+        share, best = max(((shapely.intersection(dry[i], own, grid_size=1e-6).area / shapely.union(dry[i], own, grid_size=1e-6).area, i) for i in near), default=(0, None))
+        result[name] = found[best] if share > .6 else area
+        if share <= .6: print(year, name, 'keeps its outline', round(share, 2))
+    return result
+
 if __name__ == '__main__' and 'britain' in sys.argv: britain(Path(sys.argv[1]))
 elif __name__ == '__main__': extract(Path(sys.argv[1]), *((BALTIC, 'ohm-baltic', 1815) if 'baltic' in sys.argv else (EAST, 'ohm-east', 1923) if 'east' in sys.argv else (AFRICA, 'ohm-africa', 2100, 1780, .6) if 'africa' in sys.argv else ()))

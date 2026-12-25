@@ -2,6 +2,7 @@ import {begin,crowded,free,read,shape,strength,vectors,town,write,veil} from './
 import {softEdge} from './softEdge.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
+import {fit} from './shore.js'
 
 // Colonies or states with their towns, below the routes of the armies.
 // scripts/revolution.py and scripts/civilwar.py build the data.
@@ -37,7 +38,7 @@ export function statesMap(draw,folder,{tints,pale,key}){
     if(size>60)refine()
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
-    if(fade)for(const {colony,west,rings} of size>60&&detail||map.shapes){
+    if(fade)fit(ctx,view,draw,()=>{for(const {colony,west,rings} of size>60&&detail||map.shapes){
       const near=rings.filter(seen)
       if(!near.length)continue
       // Land beyond the Proclamation Line was claimed but mostly not settled, so it stays pale.
@@ -47,7 +48,7 @@ export function statesMap(draw,folder,{tints,pale,key}){
       ctx.globalAlpha=alpha*.3*full;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
       ctx.globalAlpha=alpha*.62*full;ctx.fillStyle=tints[tint];ctx.fill('evenodd')
       ctx.globalAlpha=solid*(west?.3:.55)*fade;ctx.strokeStyle=ink.border;ctx.lineWidth=.8;ctx.stroke()
-    }
+    }})
     if(map.line&&seen(map.line)){
       ctx.beginPath()
       line(map.line)

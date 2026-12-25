@@ -2,6 +2,7 @@ import {begin,crowded,free,tappable,read,shape,slim,strength,vector,vectors,town
 import {softEdge} from './softEdge.js'
 import {language} from './i18n.js'
 import {rounded} from './curve.js'
+import {fit} from './shore.js'
 
 // Europe around 1400: realms, named routes and towns. The roads are those of roads.js. scripts/medieval.py builds the data.
 // In the view of all maps the borders are those of the nearest year in stages of map.json, each with files of its own from
@@ -85,7 +86,7 @@ export function medievalMap(draw,style={folder:'medieval',year:1400,about,mark})
     const fine=size>55&&now.detail,near=Math.max(0,Math.log2(size/8))
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
-    now.realms.forEach((r,i)=>{
+    const lands=()=>now.realms.forEach((r,i)=>{
       const rings=(fine?fine.realms[i]:r.rings).filter(seen)
       if(!rings.length)return
       ctx.beginPath()
@@ -94,6 +95,7 @@ export function medievalMap(draw,style={folder:'medieval',year:1400,about,mark})
       ctx.globalAlpha=alpha*.46;ctx.fillStyle=tints[r.tint];ctx.fill('evenodd')
       ctx.globalAlpha=solid*.45*fade;ctx.strokeStyle=ink.border;ctx.lineWidth=.7;ctx.stroke()
     })
+    fine?fit(ctx,view,draw,lands):lands()
     function stroke(items,colour,width,opacity=1,dash=[]){
       // The full picture returns as soon as the globe rests: soft bands and round ends of lines.
       if(!items.length||view.moving&&width>4)return

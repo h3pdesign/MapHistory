@@ -2,6 +2,7 @@ import {begin,free,read,shape,strength,vectors,town,write,veil} from './vectorMa
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
 import {stands} from './phoeniciaMap.js'
+import {fit} from './shore.js'
 
 // Crete and the Aegean from 3000 to 1100 BCE: the reach of Minoan, Cycladic and Mycenaean culture, palaces,
 // towns, sanctuaries and tombs, below the sea routes. scripts/minoans.py builds the data.
@@ -55,14 +56,14 @@ export function minoanMap(draw){
     const {size,seen,ring}=begin(ctx,view),alpha=view.alpha*veil(size),year=cultureYear(era(view))
     if(size>45)refine()
     ctx.save()
-    for(const {kind,span,rings} of size>45&&detail||map.shapes){
+    fit(ctx,view,draw,()=>{for(const {kind,span,rings} of size>45&&detail||map.shapes){
       const near=year>=span[0]&&year<=span[1]?rings.filter(seen):[]
       if(!near.length)continue
       ctx.beginPath()
       near.forEach(ring)
       ctx.globalAlpha=alpha*.6;ctx.fillStyle=tones[kind];ctx.fill()
       ctx.globalAlpha=strength(alpha)*.6;ctx.strokeStyle=tones[kind];ctx.lineWidth=1;ctx.stroke()
-    }
+    }})
     ctx.restore()
     campaigns.base(ctx,view)
   }
