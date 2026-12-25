@@ -5,6 +5,7 @@ import {battles,loadBattle,wars,yearText} from './battles/index.js'
 import {createBattle} from './waterloo.js'
 import {tonePicker} from './battles/tones.js'
 import {sectionOf} from './links.js'
+import {leaving} from './trail.js'
 import './napoleon.css'
 
 // One overview for all battles, by war and by sea and land. Only the battle on screen keeps its plan and terrain in memory.
@@ -15,7 +16,7 @@ export function createNapoleon(notice,adopt){
   document.body.append(el)
   const back=el.querySelector('[data-back]'),groups=el.querySelector('.groups')
   let current,request=0
-  const setHash=hash=>history.replaceState(null,'',location.pathname+location.search+hash)
+  const setHash=hash=>history.replaceState(history.state,'',location.pathname+location.search+hash)
 
   el.querySelector('.intro').append(tonePicker().label)
   musicButton(el.querySelector('.battleTop'))
@@ -37,6 +38,7 @@ export function createNapoleon(notice,adopt){
     setHash('#battles')
   }
   async function show(id,relief=false){
+    leaving()
     const turn=++request
     if(!el.open)overview()
     try{
@@ -72,5 +74,14 @@ export function createNapoleon(notice,adopt){
     if(current?.view.open)current.view.close()
     if(sectionOf(location.hash)==='battles')setHash('')
   }
-  return {overview,show,close,get open(){return el.open}}
+  // The battle, its time and 3D view for the way back, or nothing for the overview.
+  function place(){
+    if(!current?.view.open)return
+    const {id,view}=current,back=view.place()
+    return async()=>{
+      await show(id)
+      if(current?.id===id)current.view.restore(back)
+    }
+  }
+  return {overview,show,close,place,get open(){return el.open}}
 }

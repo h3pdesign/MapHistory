@@ -6,8 +6,8 @@ import './battles/tones.js'
 import {regions,studyRegions} from './regions.js'
 import german from './research.de.json'
 import {areaGroups} from './maps.js'
-import {app,macApp,touchApp} from './app.js'
-import {links,sectionOf} from './links.js'
+import {app,touchApp} from './app.js'
+import {links} from './links.js'
 import {journeyGroups} from './startJourneys.js'
 import './start.css'
 import {fetch} from './files.js'
@@ -208,14 +208,6 @@ export function createStart(go){
     e.preventDefault()
     go('history','#history?area=A&q='+encodeURIComponent(input.value.trim()))
   }
-  // The Mac app keeps no address, so its links open the view themselves.
-  el.addEventListener('click',e=>{
-    const link=e.target.closest('a[href^="#"]')
-    if(!link||!macApp)return
-    e.preventDefault()
-    const hash=link.getAttribute('href')
-    go(sectionOf(hash),hash)
-  })
   // There is nothing behind the start page to return to.
   el.addEventListener('cancel',e=>e.preventDefault())
   return el
