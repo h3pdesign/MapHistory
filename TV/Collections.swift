@@ -103,7 +103,7 @@ struct Section: Identifiable {
     private static var battles:Section {
         Section(id:"battles",title:["Battles","Schlachten"],
                 text:["Printed plans, real terrain and the sea, animated phase by phase.","Gedruckte Pläne, echtes Gelände und See, Phase für Phase animiert."],
-                route:.battles,entries:BattleInfo.all.map { b in Entry(title:b.name.map { "\(b.year) "+$0 },route:.battle(b.id)) })
+                route:.battles,entries:BattleInfo.all.map { b in Entry(title:b.name.indices.map { b.yearText(Lang(de:$0==1))+" "+b.name[$0] },route:.battle(b.id)) })
     }
     private static var maps:Section {
         Section(id:"maps",title:["Regional maps in 3D","Regionale Karten in 3D"],

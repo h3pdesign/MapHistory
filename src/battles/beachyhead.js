@@ -12,7 +12,7 @@ CAS|2|50|Castricum|Capt Kuijper|50||||||oakGreen|escaped
 AGA|2|50|Agatha|Capt van der Zaan|50||||||oakGreen|escaped
 STA|2|62|Stad en Landen|Capt Taelman|62||||ft4.5||oakGreen|escaped
 MEN|2|72|Maagd van Enkhuizen|Capt van der Poel|72||||f4.3 mt4.5||oakGreen|burnt
-NHO|2|50|Noord-Holland|Capt Swaen|46||||||oakGreen|escaped
+NHO|2|50|Noord-Holland (46)|Capt Swaen|46||||||oakGreen|escaped
 MDO|2|68|Maagd van Dordrecht|Capt Pieterson|68||||||oakGreen|escaped
 HOL|2|74|Hollandia|Lieutenant-Admiral Evertsen|74||||mt4.8||oakGreen|escaped
 VEL|2|68|Veluwe|Rear-Admiral van Brakel|68||||||oakGreen|brakel
@@ -22,7 +22,7 @@ VRI|2|68|Vriesland|Capt van der Goes|68||||b4.75 f4.5 m4.4 z4.6|6.4|oakGreen|tak
 ELS|2|50|Elswout|Capt Noortheij|50||||m4.5||oakGreen|burnt
 REI|2|74|Reigersberg|Capt van Zijll|74||||||oakGreen|escaped
 GEK|2|62|Gekroonde Burg|Vice-Admiral van de Putte|62||||f4.6 mt4.4||oakGreen|burnt
-NKW|2|72|Noorderkwartier|Rear-Admiral Dick|72||||m4.55 z4.7||oakGreen|dick
+NKW|2|72|Noord-Holland (72)|Rear-Admiral Dick|72||||m4.55 z4.7||oakGreen|dick
 VEE|2|60|Veere|Capt Mosselman|60||||||oakGreen|escaped
 COT|2|50|Cortgene|Capt den Boer|50||||||oakGreen|escaped
 PLY|0|60|Plymouth|Capt Carter|60||||||oak|escaped
@@ -217,8 +217,8 @@ export default seaBattle({
   notes:[
     ['The order of both lines, the guns, the commanders and the times follow the table and the account of Clowes, in the present calendar (England then counted 30 June). His French table lacks one ship between Trident and Saint-Louis; Hardi is put in here. The frigate Constant Warwick and all fireships are left out.','Die Reihenfolge beider Linien, Geschütze, Kommandanten und Zeiten folgen der Tafel und dem Bericht von Clowes, im heutigen Kalender (in England zählte man den 30. Juni). In seiner französischen Tafel fehlt ein Schiff zwischen Trident und Saint-Louis; hier steht dort die Hardi. Die Fregatte Constant Warwick und alle Brander fehlen.'],
     ['The courses are reconstructed from the text. Which French ships doubled the Dutch line differs between accounts; here it is the first eight. The slow drift of both fleets to the north-west during the fight is left out. The fleets lie closer together than they did, and masts are shown falling at assumed times.','Die Kurse sind nach dem Text rekonstruiert. Welche französischen Schiffe die niederländische Linie umfassten, geben die Berichte verschieden an; hier sind es die ersten acht. Die langsame Fahrt beider Flotten nach Nordwesten während des Kampfes ist weggelassen. Die Flotten liegen enger beieinander als damals, und wann Masten fallen, ist angenommen.'],
-    ['Sources disagree on the Dutch ships burnt on the retreat. Clowes is sure only of Maagd van Enkhuizen, Tholen and Elswout. Gekroonde Burg and Noorderkwartier (listed by Clowes as a second Noord-Holland) follow later lists. The burning ships lay further east than this map reaches.','Welche niederländischen Schiffe auf dem Rückzug verbrannt wurden, ist umstritten. Clowes nennt sicher nur Maagd van Enkhuizen, Tholen und Elswout. Gekroonde Burg und Noorderkwartier (bei Clowes eine zweite Noord-Holland) folgen späteren Listen. Die brennenden Schiffe lagen weiter östlich, als diese Karte reicht.'],
+    ['Sources disagree on the Dutch ships burnt on the retreat. Clowes is sure only of Maagd van Enkhuizen, Tholen and Elswout. De Jonge adds the Gekroonde Burg, the Dutch heritage agency also Dick’s Noord-Holland. Two ships of that name stand in Clowes’ line, told apart here by their guns; some call Dick’s ship Noorderkwartier. The burning ships lay further east than this map reaches.','Welche niederländischen Schiffe auf dem Rückzug verbrannt wurden, ist umstritten. Clowes nennt sicher nur Maagd van Enkhuizen, Tholen und Elswout. De Jonge nennt auch die Gekroonde Burg, das niederländische Amt für Kulturerbe dazu Dicks Noord-Holland. Zwei Schiffe dieses Namens stehen in Clowes’ Linie, hier nach ihren Geschützen unterschieden; Dicks Schiff heißt bei manchen Noorderkwartier. Die brennenden Schiffe lagen weiter östlich, als diese Karte reicht.'],
     ['3D ships are typical of the late 17th century, not portraits. All English ships fly the red ensign here; the Blue squadron would have flown blue ones.','Die 3D-Schiffe sind typisch für das späte 17. Jahrhundert, keine Porträts. Alle englischen Schiffe führen hier die rote Flagge; beim Blauen Geschwader wäre sie blau gewesen.']
   ],
-  links:[['Clowes, The Royal Navy, vol. 2','https://archive.org/details/royalnavyhistory02clowuoft'],['Battle of Beachy Head','https://en.wikipedia.org/wiki/Battle_of_Beachy_Head_(1690)']]
+  links:[['Clowes, The Royal Navy, vol. 2','https://archive.org/details/royalnavyhistory02clowuoft'],['De Jonge, Geschiedenis van het Nederlandsche zeewezen','https://archive.org/details/geschiedenisvan03jonggoog'],['Maritime Stepping Stones: Beachy Head','https://mass.cultureelerfgoed.nl/slag-bij-beachy-head']]
 })
