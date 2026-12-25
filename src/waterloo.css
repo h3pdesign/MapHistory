@@ -1,4 +1,4 @@
-#battle{inset:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:#fff;border-radius:0;color:var(--text)}
+#battle{inset:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:var(--surface);border-radius:0;color:var(--text)}
 #battle[open]{display:grid;grid-template-columns:300px minmax(0,1fr);grid-template-rows:64px minmax(0,1fr) auto}
 .battleTop,.transport,.battleKey span{display:flex;align-items:center}
 .battleTop{grid-column:1/-1;gap:12px;padding:0 20px;border-bottom:1px solid var(--line)}
@@ -8,7 +8,7 @@
 .battleTop button,.transport button{width:36px;height:36px;border:1px solid var(--edge)}
 .transport button{border-radius:50%}
 #plateOnly{width:auto;border-radius:8px;font-size:12px;padding:0 12px}
-#plateOnly[aria-pressed=true],#playBattle{background:var(--accent);color:white}
+#plateOnly[aria-pressed=true],#playBattle{background:var(--fill);color:white}
 .field{grid-column:2;grid-row:2;background:var(--map-desk)}
 .field img,.formations{position:absolute;inset:0;width:100%;height:100%}
 .field img{pointer-events:none;filter:contrast(1.38) brightness(.87) var(--map-tone)}
@@ -21,7 +21,7 @@
 .formations text{text-anchor:middle;fill:#362719;stroke:#fff9e6;stroke-width:4px;paint-order:stroke;font:bold italic 17px Georgia,serif}
 .formations [role=button]{cursor:pointer;stroke:white;fill:currentColor;filter:drop-shadow(0 1px 2px #312415af)}
 .formations [role=button]:is(:focus,:hover){outline:none;stroke:#ffdd75;stroke-width:3}
-.battleInfo{position:absolute;top:12px;left:12px;z-index:1;pointer-events:none;background:#fff;padding:10px 14px;border-radius:8px;border-left:4px solid;font-weight:600;font-size:12px;box-shadow:0 3px 14px #4a381d26}
+.battleInfo{position:absolute;top:12px;left:12px;z-index:1;pointer-events:none;background:var(--surface);padding:10px 14px;border-radius:8px;border-left:4px solid;font-weight:600;font-size:12px;box-shadow:0 3px 14px #4a381d26}
 .battlePanel{grid-column:1;grid-row:2/4;overflow:auto;padding:21px 16px;border-right:1px solid var(--line);font-size:12px}
 .battleKicker{margin:0 6px 10px}
 .phaseList{display:grid;gap:2px}
@@ -57,7 +57,7 @@
   .battlePlayer,.field{grid-column:2}
   .battlePlayer{min-height:0;max-height:135px;overflow:auto}
 }
-#battleMode{width:auto;padding:0 12px;font-size:12px;background:var(--accent);border-color:var(--accent);color:white}
+#battleMode{width:auto;padding:0 12px;font-size:12px;background:var(--fill);border-color:var(--fill);color:white}
 .reliefField{position:relative;touch-action:none;overflow:hidden;min-width:0;min-height:0;background:radial-gradient(ellipse,#fdfcf7,#d8dacf)}
 .reliefField canvas{display:block;width:100%;height:100%;cursor:grab}
 .reliefField canvas:active{cursor:grabbing}
@@ -67,11 +67,11 @@
 .formations>text.away{opacity:0}
 .reliefField [role=button]{pointer-events:all}
 .reliefField .detailControls,.reliefTools{z-index:2}
-.reliefTools{position:absolute;bottom:14px;left:14px;display:flex;gap:14px;padding:5px 12px;background:#fff;border-radius:8px;box-shadow:var(--floating)}
+.reliefTools{position:absolute;bottom:14px;left:14px;display:flex;gap:14px;padding:5px 12px;background:var(--surface);border-radius:8px;box-shadow:var(--floating)}
 .reliefTools label,.actionKey label{font-size:12px;margin:0;gap:4px;cursor:pointer}
 .reliefTools select{width:52px;padding:4px 22px 4px 6px;background-position:right 5px center;border:0}
 .actionKey svg,.clash svg{width:16px;height:16px;fill:none;stroke-width:2.4}
-.actionKey svg{stroke:#972d0a}
+.actionKey svg{stroke:light-dark(#972d0a,#f08a5c)}
 
 .combat{pointer-events:none}
 .clash svg{color:#fffdf2;stroke:white}
@@ -87,7 +87,7 @@
   .reliefField .formations text{font-size:11px}
   .reliefField [role=button]>g{transform:scale(.7)}
 }
-#battle .detailControls [aria-pressed=true]{background:var(--accent);color:white}
+#battle .detailControls [aria-pressed=true]{background:var(--fill);color:white}
 .markerPicker{display:flex;align-items:center;gap:12px;margin:0 6px;font-size:12px;font-weight:650}
 .markerPicker select{flex:1;min-width:0;font:inherit;padding-block:7px}
 .markerNote{margin:7px 6px 16px;font-size:11px;line-height:1.45;color:var(--muted)}
@@ -95,7 +95,7 @@
 .markerNote i+i{background:#ffbf22}
 .battleInfo{line-height:1.5;max-width:calc(100% - 24px);font-weight:450}
 .battleInfo strong{font-size:14px}
-.battleInfo b{color:#8e310d}
+.battleInfo b{color:light-dark(#8e310d,#f0a07e)}
 .formations .tracked{stroke:#ffdd75;stroke-width:3}
 .flags,.tag{pointer-events:none;stroke-width:1.6;stroke:white}
 .formations:not(.hasTags) .tag,.hasTags .unitBadge,.hideActions :is(.flags,.combat),.formations [role=button]:not(.advancing) .moving,.formations [role=button]:not(.fighting,.firing) .engaged{display:none}
@@ -125,7 +125,7 @@
 }
 .unitReport hr{border:0;border-top:1px solid var(--line);margin:7px 0}
 
-.battleLegend{grid-area:2/2;align-self:start;justify-self:end;z-index:3;max-height:calc(100% - 24px);max-width:calc(100% - 24px);overflow:auto;overscroll-behavior:contain;margin:12px;border-radius:12px;background:#fff;box-shadow:var(--floating);font-size:12px;font-weight:550}
+.battleLegend{grid-area:2/2;align-self:start;justify-self:end;z-index:3;max-height:calc(100% - 24px);max-width:calc(100% - 24px);overflow:auto;overscroll-behavior:contain;margin:12px;border-radius:12px;background:var(--surface);box-shadow:var(--floating);font-size:12px;font-weight:550}
 .battleLegend summary,.armyKey,.armyKey span,.keySwatches{display:flex;align-items:center}
 .battleLegend summary{cursor:pointer;gap:12px;padding:10px 13px;font-size:13px;font-weight:650;list-style:none}
 .battleLegend[open] summary{border-bottom:1px solid var(--line)}
@@ -148,9 +148,9 @@
 .actionKey i{margin:0 3px;border-radius:50%;background:#c63709;border:1px solid #8e310d}
 .actionKey .shot{background:#ffbf22}
 .actionKey b{width:18px;text-align:center;font-size:16px;line-height:1}
-.actionKey em{width:18px;border-top:3px dashed #aa6200}
+.actionKey em{width:18px;border-top:3px dashed light-dark(#aa6200,#e0a63c)}
 .actionKey .ground{height:11px;border:1px solid #3d6b35;background:#3d6b354d}
-.actionKey .trail{border-color:#284c72}
+.actionKey .trail{border-color:light-dark(#284c72,#8fb8e0)}
 .keyHint{border-top:1px solid var(--line);padding:9px 0;color:var(--muted);line-height:1.4}
 @media(max-width:850px) and (min-height:521px){
   .battleLegend{grid-column:1;margin:6px;max-height:calc(100% - 12px)}
@@ -207,7 +207,10 @@
 .reliefTools #seaLook{width:auto;max-width:190px}
 .reliefTools button{width:28px;height:28px;border-radius:6px}
 .reliefTools button svg{width:16px;height:16px}
-.reliefTools button[aria-pressed=true]{background:var(--accent);color:#fff}
+.reliefTools button[aria-pressed=true]{background:var(--fill);color:#fff}
 @media(max-width:850px){.atSea .reliefTools{gap:6px;padding:4px 6px}.atSea .reliefTools label span{display:none}.reliefTools #seaLook{max-width:118px}.atSea .reliefField [role=button]>g{transform:none}}
 /* On a wide phone held sideways the map keeps more than half of the height, and the account scrolls. */
 @media(max-height:480px) and (min-width:851px){#battle .detailControls{grid-template-columns:1fr 1fr;right:6px;bottom:6px}#battle .detailControls button{height:32px}.battlePlayer{max-height:112px;min-height:0;overflow:auto;padding-block:8px}}
+
+/* Plans and terrain keep their colours in the dark, and so do the signs on them. */
+.formations{color:#18231f}

@@ -14,7 +14,7 @@ const ROK=f.squadron('R',{...korea,n:12,name:['Korean ship','Koreanisches Schiff
     11:{name:['Ship of Kim Eok-chu','Schiff des Kim Eok-chu'],leader:'Kim Eok-chu',fate:'far',then:'1.2 380 170 150; 2 300 130 150; 4 300 134 150; 5 340 170 140; 6 400 230 140; 7 470 300 140; 7.5 490 320 140; 8 400 210 320'},
     2:{name:['Ship of Song Yeo-jong','Schiff des Song Yeo-jong'],leader:'Song Yeo-jong',fate:'helpers',then:'4.4 440 236 140; 4.9 474 306 130; 5.8 480 308 135; 6.3 512 334 140; 7 572 402 140; 7.5 598 432 140; 8 470 256 320'},
     3:{name:['Ship of Jeong Eung-du','Schiff des Jeong Eung-du'],leader:'Jeong Eung-du',fate:'helpers',then:'4.5 452 230 140; 5 506 290 145; 5.8 508 296 140; 6.3 526 312 140; 7 566 378 140; 7.5 592 412 140; 8 496 268 320'}}})
-const FIS=f.squadron('F',{army:0,kind:'boat',look:'black1',n:8,count:10,name:['Boat of refugees','Flüchtlingsboot'],fate:'boats',way:[[0,330,90,160,14],[8,330,92,160,14]]})
+const FIS=f.squadron('F',{army:0,kind:'boat',look:'black',n:8,count:10,name:['Boat of refugees','Flüchtlingsboot'],fate:'boats',way:[[0,330,90,160,14],[8,330,92,160,14]]})
 // Japanese columns come up with the tide
 const VAN=f.squadron('K',{...japan,n:15,rows:5,deep:9,name:['Ship of the vanguard','Schiff der Vorhut'],fate:'van',
   way:[[0,672,620,340,8],[.35,686,560,330,7],[.65,652,518,318,7],[1.1,570,412,318,6.5],[1.6,508,326,320,6.5],[2.1,496,314,322,6.6,{melee:.6}],[3,496,314,322,6.6,{melee:.8}],[4,500,320,322,6.6,{melee:.8}],[5,504,324,322,6.6,{melee:1}],[5.8,512,332,322,6.6,{melee:1}],[6.4,546,368,322,6.6,{melee:1.4}],[7,612,446,322,6.6,{face:140,melee:1.4}],[7.5,690,596,340,7,{face:160,melee:1}],[8,700,690,0,9,{face:180}]],
@@ -70,7 +70,7 @@ export default seaBattle({
   places:[[220,560,['Jindo','Jindo']],[900,250,['Haenam','Haenam']],[640,205,['Usuyeong','Usuyeong']],[700,360,['Uldolmok','Uldolmok']]],
   strengthNote:['Men on board, estimated: about 130 on a Korean ship, 70 on a Japanese ship of the middle size','Männer an Bord, geschätzt: rund 130 auf einem koreanischen, 70 auf einem mittleren japanischen Schiff'],
   sea:{
-    printed:0,keep:[[0,0,1200,860]],men:true,metres:4,pace:42000,wind:330,swell:320,ensigns:['korea','japan'],nations:[0,1],anchored:true,fireArrows:true,ground,
+    printed:0,keep:[[0,0,1200,860]],men:true,metres:4,pace:42000,wind:330,swell:320,ensigns:['korea','japan1597'],nations:[0,1],anchored:true,fireArrows:true,ground,
     // Light by phase: height and compass bearing of the sun, clouds, height of the swell, haze.
     sky:[[0,6,112,.35,.3,.55],[1,20,128,.3,.4,.4],[3,36,158,.3,.4,.3],[5,41,190,.3,.3,.3],[6,34,218,.35,.5,.3],[7,20,238,.4,.5,.35],[7.7,-4,256,.4,.45,.45],[8,-10,262,.4,.45,.4]],
     moon:[[0,8,280],[7,-5,75],[8,24,88]],

@@ -30,8 +30,9 @@ INDEX,NOTES = 2048,64
 # ò Normans in southern Italy and Sicily, í Reformation, à Malta, ù Normandy, è Republic of Venice, ï Gothic cathedrals, ì history of Switzerland, ã castles and palaces,
 # æ history of Australia, â Vietnam War with Laos and Cambodia,
 # ý National Socialism and Communism,
-# ŵ Goethe, Schiller and their circle, œ culture and art.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâýŵœ'
+# ŵ Goethe, Schiller and their circle,
+# œ culture and art, ŝ German inventors and industrialists, ŷ world's fairs.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâýŵœŝŷ'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -126,12 +127,12 @@ for line in lines('chronology*.txt'):
     events.append((year,int(when.startswith('~')),''.join(k for k in AREAS if k in groups),kind[0].lower(),level,*places[key],*text,url,credit,trip,None))
 # Each expedition starts at its first stop and keeps its route ID for the globe.
 trips=set()
-BRITISH='cabot willoughby frobisher drake hudson endeavour tupaia resolution discovery bounty bounty-launch bounty-pitcairn mackenzie park bungaree darwin franklin mcclure livingstone rae wallace burke kingsley jenkinson fitch coryat dampier anson vancouver stanhope lander burton-mecca burton-speke speke stuart baker challenger stanley blunt marsden bell johnson'.split()
-ARCTIC='pytheas viking-ottar viking-erik vinland frobisher barentsz hudson dezhnev bering franklin rae greenland gjoa willoughby baffin parry ross-boothia mcclure payer nares vega jeannette greely fram sverdrup toll vilkitsky maud st-roch norge nautilus'.split()
-ANTARCTIC='resolution mawson bellingshausen weddell biscoe durville wilkes ross-antarctic belgica borchgrevink scott-discovery drygalski nordenskjold scotia charcot charcot-2 nimrod shirase filchner ross-sea challenger'.split()
-AFRICAN='battuta bruce park livingstone caillie lander barth burton-speke speke baker tinne rohlfs nachtigal stanley brazza serpapinto teleki'.split()
-RUSSIAN='nikitin dezhnev bering russland bellingshausen toll vilkitsky hedin-1899 jenkinson olearius poyarkov milescu benyovszky krusenstern kotzebue przhevalsky marsden mannerheim'.split()
-SILKROAD='changchun carpini rubruck polo sauma polo-return battuta-steppe odoric schiltberger clavijo jenkinson'.split()
+BRITISH='cabot willoughby frobisher drake hudson endeavour tupaia resolution discovery bounty bounty-launch bounty-pitcairn mackenzie park bungaree darwin franklin mcclure livingstone rae wallace burke kingsley jenkinson fitch coryat dampier anson vancouver stanhope lander burton-mecca burton-speke speke stuart baker challenger stanley blunt marsden bell johnson hearne mackenzie-1789 thompson franklin-1819 clapperton sturt eyre livingstone-last cameron kinthup stein mallory chichester'.split()
+ARCTIC='pytheas viking-ottar viking-erik vinland frobisher barentsz hudson dezhnev bering franklin rae greenland gjoa willoughby baffin parry ross-boothia mcclure payer nares vega jeannette greely fram sverdrup toll vilkitsky maud st-roch norge nautilus hearne mackenzie-1789 franklin-1819 transglobe'.split()
+ANTARCTIC='resolution mawson bellingshausen weddell biscoe durville wilkes ross-antarctic belgica borchgrevink scott-discovery drygalski nordenskjold scotia charcot charcot-2 nimrod shirase filchner ross-sea challenger transglobe'.split()
+AFRICAN='battuta bruce park livingstone caillie lander barth burton-speke speke baker tinne rohlfs nachtigal stanley brazza serpapinto teleki musa pombeiros clapperton livingstone-last schweinfurth cameron'.split()
+RUSSIAN='nikitin dezhnev bering russland bellingshausen toll vilkitsky hedin-1899 jenkinson olearius poyarkov milescu benyovszky krusenstern kotzebue przhevalsky marsden mannerheim yermak kodayu'.split()
+SILKROAD='changchun carpini rubruck polo sauma polo-return battuta-steppe odoric schiltberger clavijo jenkinson battuta-china'.split()
 with sqlite3.connect((root/'public/expeditions/expeditions.sqlite').as_uri()+'?mode=ro',uri=True) as archive:
     for key,year,dates,people,en,de,url,x,y,place,ort,note,detail in archive.execute("""
         SELECT id,start_year,dates,people,title_en,title_de,expeditions.source,longitude,latitude,name_en,name_de,description_en,description_de
@@ -142,8 +143,8 @@ with sqlite3.connect((root/'public/expeditions/expeditions.sqlite').as_uri()+'?m
             +'b'*(key=='humboldt')\
             +'a'*(key in ARCTIC)+'s'*(key in ANTARCTIC)\
             +'r'*(key in RUSSIAN)+'K'*(key in SILKROAD or key.startswith('hedin-'))\
-            +'C'*(key in ('hedin-1893','hedin-1899','hedin-1905','odoric','gois','grueber','milescu','garnier','przhevalsky','mannerheim','maillart'))+'4J'*(key=='hedin-1905')\
-            +'J'*(key in ('fitch','coryat','dellavalle','andrade'))+'ö'*(key in ('champlain','vancouver'))+'î'*(key=='novara')
+            +'C'*(key in ('hedin-1893','hedin-1899','hedin-1905','odoric','gois','grueber','milescu','garnier','przhevalsky','mannerheim','maillart','yijing','ennin','battuta-china','xavier','stein','pekingparis','croisiere'))+'4J'*(key=='hedin-1905')\
+            +'J'*(key in ('fitch','coryat','dellavalle','andrade','ganying','yijing','battuta-china','xavier'))+'ö'*(key in ('champlain','vancouver','hearne','mackenzie-1789','thompson','franklin-1819'))+'î'*(key=='novara')
         events.append((year,int(dates.startswith('c.')),groups,'x',1,x,y,place,ort,people+' · '+en,people+' · '+de,note,detail,url,'',key,None))
 # The Napoleonic map covers Europe and the campaign in Egypt and Syria.
 for i,r in enumerate(events):
@@ -594,6 +595,16 @@ def in_australia(x,y):
 for i,r in enumerate(events):
     if 'æ' not in r[2] and (r[15] in to_australia or r[9]=='Battle of the Coral Sea' or r[3]!='x' and '9' not in r[2] and (in_australia(r[5],r[6]) or australian.search(r[9]+' '+r[11]))):
         events[i]=(*r[:2],r[2]+'æ',*r[3:])
+# German inventors: the events data/inventors.txt names with each person, and their births. World's fairs: those of data/fairs.txt.
+inventors=[line[2:].split('|') for line in (root/'data/inventors.txt').read_text().splitlines() if line.startswith('p ')]
+fairs=[line.split('|') for line in (root/'data/fairs.txt').read_text().splitlines() if line and line[0]!='#']
+born={'Birth of '+line.split('|')[2] for line in (root/'data/art/inventors.txt').read_text().splitlines() if line.startswith('@')}
+for letter,beside in (('ŝ',{(int(e[:4]),e[5:]) for p in inventors for e in p[2].split('; ')}),('ŷ',{(int(f[0]),f[1]) for f in fairs})):
+    for i,r in enumerate(events):
+        if (r[0],r[9]) in beside or letter=='ŝ' and r[9] in born:
+            beside.discard((r[0],r[9]))
+            if letter not in r[2]:events[i]=(*r[:2],r[2]+letter,*r[3:])
+    assert not beside,beside
 # Culture and art: works and pieces of music from scripts/art.py, and events of other themes that data/art names. New ones
 # carry this mark alone, because every other theme shows them only with the switch for art and music.
 art=json.loads((root/'public/art/art.json').read_text())

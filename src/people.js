@@ -32,8 +32,11 @@ function face(data,i,{act,large=false}={}){
   }
   return host
 }
+const headings=[['Met','Begegnungen'],['Meetings and events','Begegnungen und Ereignisse'],['Homes','Wohnorte']]
 // chosen is the position of a person or null. choose(i) tells the map, visit(meeting) shows one on it.
-export function peoplePanel(host,data,{title,first,chosen,choose,visit,home}){
+// words replaces the headings for the people met, the meetings and the homes. more(i) gives further elements for a person.
+// Returns the function that opens a person.
+export function peoplePanel(host,data,{title,first,chosen,choose,visit,home,words:[met,meetings,stays]=headings,more}){
   const heading=make('div','atlasHeading',t(...title)),select=make('select'),body=make('div','lifeBody')
   select.setAttribute('aria-label',t(...title))
   select.append(new Option(t('Choose a person','Person wählen'),''))
@@ -95,8 +98,8 @@ export function peoplePanel(host,data,{title,first,chosen,choose,visit,home}){
     words.append(make('strong','',t(en,de)),make('span','',born+'–'+died+' · '+t(...data.groups[group].slice(1))),make('p','',t(english,german)),all)
     top.append(face(data,i,{large:true}),words)
     body.append(top)
-    const met=company(data.meetings,i)
-    if(met.length)body.append(make('h4','',t('Met','Begegnungen')),faces(met.map(([j,n])=>[j,n>1?n+'×':''])))
+    const others=company(data.meetings,i)
+    if(others.length)body.append(make('h4','',t(...met)),faces(others.map(([j,n])=>[j,n>1?n+'×':''])))
     const tales=make('div','lifeList'),list=make('div','lifeList')
     tales.append(...(data.stories||[]).filter(s=>s[1].includes(i)).map(tale))
     if(tales.children.length)body.append(make('h4','',t('Stories','Geschichten')),tales)
@@ -104,7 +107,7 @@ export function peoplePanel(host,data,{title,first,chosen,choose,visit,home}){
       const [year,,,,name,wann,text,wort,credit,url]=meeting
       list.append(entry(year,t(name,wann),t(text,wort),credit,url,()=>visit(meeting)))
     }
-    if(list.children.length)body.append(make('h4','',t('Meetings and events','Begegnungen und Ereignisse')),list)
+    if(list.children.length)body.append(make('h4','',t(...meetings)),list)
     const stations=make('div','campaigns')
     stations.append(...homes.map(([place,a,b])=>{
       const [lon,lat,name,ort]=data.places[place],button=make('button','',years(a,b)+' '+t(name,ort))
@@ -112,7 +115,7 @@ export function peoplePanel(host,data,{title,first,chosen,choose,visit,home}){
       button.onclick=()=>home(lon,lat,a,b)
       return button
     }))
-    body.append(make('h4','',t('Homes','Wohnorte')),stations)
+    body.append(make('h4','',t(...stays)),stations,...more?.(i)||[])
     if(data.pictures[key]){
       const [file,author,licence,address]=data.pictures[key],credit=make('small'),page='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file)
       credit.append(t('Portrait: ','Bildnis: ')+(author?author+' · ':''),link(licence==='Public domain'?t(licence,'Gemeinfrei'):licence,address||page),' · ',link('Wikimedia Commons ↗︎',page))
@@ -122,4 +125,5 @@ export function peoplePanel(host,data,{title,first,chosen,choose,visit,home}){
   select.onchange=()=>open(select.value===''?null:+select.value)
   host.append(heading,select,body)
   open(chosen,false)
+  return open
 }

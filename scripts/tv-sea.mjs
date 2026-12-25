@@ -9,9 +9,10 @@ import {sceneFleet} from '../src/seaScenes.js'
 const src=fileURLToPath(new URL('../src/',import.meta.url))
 // What the website keeps to itself in these files.
 const inner={'shipModel.js':'export {classes}','seaLight.js':'export {hours}','seaView.js':`export {T,seaMaterial,skyMaterial,seaMesh,flagLocker,wakes,rainfall,lanterns,seaLight,shipYard,pointsOf,seaSmoke,seaLand,shoalsOf}
-export {classes,modelOf,lookOf} from './shipModel.js'
+export {classes,modelOf,lookOf,formOf} from './shipModel.js'
 export {hours,waves} from './seaLight.js'
-export {isSteel,steelYard,steelPoints} from './steelShip.js'`}
+export {isSteel,steelYard,steelPoints} from './steelShip.js'
+export {isOared,armsOf} from './oaredShip.js'`}
 
 /** A small picture with the few drawing commands that the flags and shoals use. */
 class Paint {
@@ -256,7 +257,7 @@ export async function packSea(out,battles,shaders){
     const flagName=n=>{if(!(n in M.flagOf))throw Error('Unknown flag '+n);return M.flagOf[n]}
     for(const data of out?battles:[]){
       const {sea,units,barrages}=data,{ships,scenes}=sea,metres=scenes?1:sea.metres,height=scenes?1200:data.plan.height,file=out+'/battle-'+data.id,step=.02
-      const {approach=[0,0],flight=[99,99],gale=99,ensigns=['white','french','spanish'],jack='jack',nations=[0,1,2],flags={}}=sea
+      const {approach=[0,0],flight=[99,99],gale=99,ensigns=['white','french','spanish'],jack='jack',nations=[0,1,2],flags={},banners={},sailing={}}=sea,ensign=n=>n===null?-1:flagName(n)
       const start=data.start,held=ships.map(()=>null)
       let course,fleet=data.fleet
       if(scenes){
@@ -276,6 +277,8 @@ export async function packSea(out,battles,shaders){
       }else{
       const steps=Math.round((data.phases.length-1)/step)+1
       course=new Float32Array(steps*ships.length*3)
+      // A ship that arrives later waits where she will appear.
+      ships.forEach((s,i)=>{if(s.since){const at=fleet.at(s.since)[i];held[i]=[(at.x-600)*metres,(at.y-height/2)*metres,at.h]}})
       for(let s=0;s<steps;s++)fleet.at(start+s*step).forEach((at,i)=>{
         const was=held[i]
         // A ship that is gone keeps her last place. Headings run on without a jump at north.
@@ -294,19 +297,22 @@ export async function packSea(out,battles,shaders){
       await writeFile(file+'.sea.json',JSON.stringify({
         step,start,gale,approach,flight,wind:sea.wind,winds:sea.winds,anchored:!!sea.anchored,lanterns:!!sea.lanterns,coast:!!coast,shoal:shoal?[shoal.width,shoal.height]:null,size:[1200*metres,height*metres],
         pace:sea.pace??null,scenes:scenes?.map(s=>({away:(s[6]||'').split(' ').filter(Boolean).map(c=>code[c])})),beams:sea.beams?.map(([from,to,a,b])=>[from,to,code[a],code[b]]),
-        nations,ensigns:ensigns.map(flagName),jack:flagName(jack),waves:M.waves(sea.swell).map(w=>w.slice(0,4)),sky:sea.sky,moon:sea.moon??null,
+        nations,ensigns:ensigns.map(ensign),jack:flagName(jack),waves:M.waves(sea.swell).map(w=>w.slice(0,4)),sky:sea.sky,moon:sea.moon??null,
         ships:ships.map((s,i)=>{
           if(M.isSteel(s.kind)){
             const p=M.steelPoints(s.kind)
-            return {model:s.kind,steel:true,small:p.small,german:p.german,stands:!!s.stands,scale:1,army:s.army,look:0,big:false,schooner:false,hulk:false,wreck:false,bare:false,until:units[i][5]??null,masts:Array(7).fill(null),
+            return {model:s.kind,steel:true,small:p.small,german:ensigns[s.army]!=='white',low:p.low,stands:!!s.stands,scale:1,army:s.army,look:0,big:false,schooner:false,hulk:false,wreck:false,bare:false,until:units[i][5]??null,since:s.since??null,masts:Array(7).fill(null),
               struck:null,blast:s.blast??null,sinking:s.sinking??null,fire:s.fire??null,lead:s.flag?+(s.flag==='Admiral'):null,colours:s.flag?flagName(flags[s.code]||'george'):0,label:[s.label,data.de?.[s.label]||s.label],
               length:p.length,beam:p.beam,height:p.height,deck:p.deck,ports:[],tops:p.masts,ensign:p.ensign,staff:p.staff,jacks:p.jack,funnels:p.funnels,barrels:p.guns.map(g=>[g.x,g.y,g.z,g.dir,g.reach,g.out,g.size])}
           }
-          const p=M.pointsOf(s.kind),[model,scale]=M.modelOf[s.kind],m=s.masts
-          return {model:s.kind==='fort'?null:model,scale,army:s.army,look:M.lookOf[s.look]??0,big:s.kind>=50,schooner:s.kind==='schooner'||s.kind==='gunboat',hulk:!!s.hulk,wreck:!!s.wreck,bare:!!s.bare,until:units[i][5]??null,
+          // A ship of oars or a galleon: when her sails are set, when she is held alongside another ship, and the flag that she shows.
+          const oared=M.isOared(s.kind)?{oared:true,missiles:M.armsOf(s.kind)!=='side'&&M.armsOf(s.kind)!=='all',sailing:sailing[s.code]??sailing[s.army]??null,
+            held:sea.grapples.filter(g=>g[2]===s.code||g[3]===s.code).map(g=>g.slice(0,2)),banner:ensign(banners[s.code]??ensigns[s.army]),own:flags[s.code]?flagName(flags[s.code]):null}:{}
+          const p=M.pointsOf(M.formOf(s)),[model,scale]=M.modelOf[M.formOf(s)],m=s.masts
+          return {model:s.kind==='fort'?null:model,scale,army:s.army,look:M.lookOf[s.look]??0,big:s.kind>=50,schooner:s.kind==='schooner'||s.kind==='gunboat',hulk:!!s.hulk,wreck:!!s.wreck,bare:!!s.bare,until:units[i][5]??null,since:s.since??null,
             masts:['b','f','m','z','ft','mt','zt'].map(k=>m[k]??null),struck:s.struck??null,blast:s.blast??null,sinking:s.sinking??null,fire:s.fire??null,
             lead:s.flag?{Admiral:1,'Vice-Admiral':0,'Rear-Admiral':2}[s.flag]:null,colours:s.flag?flagName(flags[s.code]||'george'):0,label:[s.label,data.de?.[s.label]||s.label],
-            length:p.length,beam:p.beam,height:p.height,deck:p.deck,ports:p.ports,tops:p.masts,ensign:p.ensign,staff:p.staff,jacks:p.jack}
+            length:p.length,beam:p.beam,height:p.height,deck:p.deck,ports:p.ports,tops:p.masts,ensign:p.ensign,staff:p.staff,jacks:p.jack,funnels:p.funnels,...oared,...oared.oared&&{sails:p.sails,oars:p.oars,ancient:p.ancient,tower:p.tower||null}}
         }),
         guns:barrages.map(b=>[b[0],b[1],number[b[2]],number[b[3]]]),
         shots:sea.shots.map(([t,p,...rest])=>({t,...at(p),view:rest})),

@@ -68,8 +68,11 @@ for(const {id} of battles.filter(b=>b.sea))test(id+' moves its ships without col
   }
 })
 
-for(const {id} of battles.filter(b=>b.sea&&b.id!=='jutland'))test(id+' sails smoothly at 60 pictures a second',async()=>{
-  const {default:b}=await import(`./battles/${id}.js`),fleet=fleetOf(b),last=b.phases.length-1,frame=1/1440
+for(const {id} of battles.filter(b=>b.sea))test(id+' sails smoothly at 60 pictures a second',async()=>{
+  const {default:b}=await import(`./battles/${id}.js`)
+  // Battles over hours or days are shown in scenes, see below.
+  if(b.sea.scenes)return
+  const fleet=fleetOf(b),last=b.phases.length-1,frame=1/1440
   let a,c
   for(let t=0;t<last-.05;t+=frame){
     const now=fleet.at(t)
@@ -83,8 +86,11 @@ for(const {id} of battles.filter(b=>b.sea&&b.id!=='jutland'))test(id+' sails smo
   }
 })
 
-test('the scenes of Jutland run smoothly and keep the ships apart',async()=>{
-  const {default:b}=await import('./battles/jutland.js'),{ships,scenes,pace,shots}=b.sea,fleet=sceneFleet(b),frame=60/pace,meant=['SPI-NAS']
+for(const {id} of battles.filter(b=>b.sea))test('the scenes of '+id+' run smoothly and keep the ships apart',async()=>{
+  const {default:b}=await import(`./battles/${id}.js`),{ships,scenes,pace,shots,touch=['SPI-NAS']}=b.sea
+  if(!scenes)return
+  // touch: ships that ran into each other
+  const fleet=sceneFleet(b),frame=60/pace,meant=touch
   assert.equal(scenes.length,b.phases.length)
   for(const [t,code] of shots){const i=fleet.index[code];assert.ok(t<=(b.units[i][5]??99)||b.units[i][5]===ships[i].blast,code+' is gone at '+t)}
   scenes.slice(0,-1).forEach(([,,span],k)=>{
@@ -125,7 +131,7 @@ test('Trafalgar adds up to the official returns',async()=>{
 })
 
 test('the naval battles add up to the returns in their sources',async()=>{
-  const sums={genoa:[68,284,2],hyeres:[11,28,1],cornwallis:[0,12,0],dardanelles:[26,130,13],nile:[218,677,11],copenhagen:[255,688,12],stvincent:[73,227,4],camperdown:[203,622,11],sandomingo:[74,264,5],lissa:[45,145,3],finisterre:[41,162,2],ortegal:[24,111,4],algeciras:[121,252,1],gibraltar:[18,102,1],groix:[31,113,3],audierne:[3,34,0],toryisland:[15,72,4],basqueroads:[13,29,3],maltaconvoy:[1,9,2],guillaumetell:[17,110,1],puloaura:[1,1,0],zealandpoint:[5,48,1],vsevolod:[9,53,1],tamatave:[25,86,1],pirano:[27,99,1],lyngor:[9,35,2],grandport:[105,170,2],constellation:[2,3,1],philadelphia:[0,1,0],guerriere:[23,56,0],macedonian:[43,61,0],java:[48,102,0],chesapeake:[33,50,1],essex:[5,10,1],buceo:[2,1,4],plattsburgh:[57,72,0],penguin:[14,28,0]}
+  const sums={capes:[82,232,0],navarino:[75,196,0],genoa:[68,284,2],hyeres:[11,28,1],cornwallis:[0,12,0],dardanelles:[26,130,13],nile:[218,677,11],copenhagen:[255,688,12],stvincent:[73,227,4],camperdown:[203,622,11],sandomingo:[74,264,5],lissa:[45,145,3],finisterre:[41,162,2],ortegal:[24,111,4],algeciras:[121,252,1],gibraltar:[18,102,1],groix:[31,113,3],audierne:[3,34,0],toryisland:[15,72,4],basqueroads:[13,29,3],maltaconvoy:[1,9,2],guillaumetell:[17,110,1],puloaura:[1,1,0],zealandpoint:[5,48,1],vsevolod:[9,53,1],tamatave:[25,86,1],pirano:[27,99,1],lyngor:[9,35,2],grandport:[105,170,2],constellation:[2,3,1],philadelphia:[0,1,0],guerriere:[23,56,0],macedonian:[43,61,0],java:[48,102,0],chesapeake:[33,50,1],essex:[5,10,1],buceo:[2,1,4],plattsburgh:[57,72,0],penguin:[14,28,0]}
   for(const [id,[killed,wounded,taken]] of Object.entries(sums)){
     const {default:b}=await import(`./battles/${id}.js`)
     const british=b.sea.ships.filter(s=>!s.army).map(s=>b.records[s.name][4]||[0,0])

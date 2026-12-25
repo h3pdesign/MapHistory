@@ -24,14 +24,14 @@ const MID=f.squadron('K',{...punic,n:28,rows:2,deep:10,name:['Ship of the centre
   own:{7:{name:['Flagship of Hamilcar','Flaggschiff Hamilkars'],leader:'Hamilcar',fate:'hamilcar'},...Object.fromEntries([[1,4.9],[4,4.6],[10,4.4],[12,4.35]].map(([i,struck])=>[i,{struck,fate:'taken',then:`3.6 ${266} ${448+(i-6.5)*8.8} 92; 4.5 268 ${448+(i-6.5)*8.8} 92; 8 272 ${450+(i-6.5)*8.8} 100`}])),3:{sunk:4.2,fate:'sunk'},9:{sunk:4.4,fate:'sunk'},5:{sunk:5.2,fate:'sunk'}}})
 const HAN=f.squadron('R',{...punic,n:24,rows:2,deep:10,name:['Ship of the right wing','Schiff des rechten Flügels'],fate:'hanno',
   way:[[0,300,570,90,9],[1,440,580,90,9.6],[2,470,592,90,9.6],[2.7,600,622,85,9.4],[3.3,752,622,60,9],[3.8,826,560,12,8.8],[4.3,838,522,8,8.8,{melee:1}],[5.4,842,514,6,8.8,{melee:2}],[6.05,846,522,10,8.8,{melee:2}],[6.4,872,566,20,8.8,{face:150,melee:2}],[7,900,700,20,9,{face:170}],[8,900,846,20,9,{face:180}]],
-  own:{5:{name:['Flagship of Hanno','Flaggschiff Hannos'],leader:'Hanno',fate:'hannoflag'},2:{sunk:6.8,fate:'sunk'},8:{sunk:6.5,fate:'sunk'},...Object.fromEntries([[1,6.45],[10,6.55]].map(([i,struck])=>[i,{struck,fate:'taken',then:`4.3 ${838} ${522} 8; 6.4 ${838+(i-5.5)*8.8} 520 10; 8 ${842+(i-5.5)*8.8} 524 30`}]))}})
+  own:{5:{name:['Flagship of Hanno','Flaggschiff Hannos'],leader:'Hanno',fate:'hannoflag'},2:{sunk:6.8,fate:'sunk',then:'6.3 838 542 14; 6.7 850 552 30; 8 856 556 40'},8:{sunk:6.5,fate:'sunk'},...Object.fromEntries([[1,6.45],[10,6.55]].map(([i,struck])=>[i,{struck,fate:'taken',then:`4.3 ${838} ${522} 8; 6.4 ${838+(i-5.5)*8.8} 520 10; 8 ${842+(i-5.5)*8.8} 524 30`}]))}})
 const LEF=f.squadron('L',{...punic,n:18,rows:2,deep:10,name:['Ship of the left wing','Schiff des linken Flügels'],fate:'left',
   way:[[0,340,262,180,9],[1,520,246,180,9],[2.6,540,246,180,9],[3.2,650,268,130,8.6,{face:95}],[3.8,744,298,75,8.4,{face:75}],[4.4,798,300,15,8.2],[5,812,280,4,8,{melee:.6}],[7,812,276,4,8,{melee:.6}],[8,812,284,4,8,{melee:.6}]],
   own:{...Object.fromEntries([1,2,3,4,5,6,7,10,12,14,15].map((i,k)=>[i,{struck:7.1+k*.05,fate:'penned'}])),0:{fate:'slip',then:'7 780 276 4; 7.4 756 240 270; 8 560 232 270'},9:{fate:'slip',then:'7 786 286 4; 7.45 740 250 270; 8 570 246 270'}}})
 for(const [from,to,a,b,side,ahead] of [
   [3.7,5.2,ONE[3],MID[1],-1,-8],[3.8,5.3,ONE[6],MID[3],-1,4],[3.7,4.45,TWO[3],MID[10],1,3],[3.75,4.45,TWO[6],MID[12],1,-6],[3.65,5.4,ONE[9],MID[4],1,-4],[3.85,4.45,TWO[1],MID[9],-1,5],
   [4.4,4.95,HAN[3],TRI[3],1,-6],[5,5.5,HAN[7],TRI[12],-1,5],[5.3,5.8,HAN[6],TRI[8],1,2],
-  [6.62,7.02,TWO[2],HAN[2],-1,-5]
+  [6.6,6.95,TWO[2],HAN[2],-1,-5]
 ])f.ram(from,to,a,b,side,ahead,{out:24})
 const guns=[...f.exchange(3.5,4.2,[...ONE,...TWO],MID,18),...f.exchange(4.2,5,[...ONE,...TWO],MID,18),...f.exchange(4.2,5,TRI,HAN,18),...f.exchange(5,5.9,TRI,HAN,18),...f.exchange(5.9,6.6,[...TRI,...TWO],HAN,18),...f.exchange(4.6,5.6,TRE,LEF,16),...f.exchange(5.6,7,TRE,LEF,16),...f.exchange(7,7.8,[...ONE,...TWO],LEF,16)]
 

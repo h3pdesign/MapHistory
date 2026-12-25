@@ -16,7 +16,7 @@ struct SeaPlan: Decodable {
         let army,look,colours:Int
         /// A hulk has no masts but a pole for signals, a wreck has nothing, a bare ship only her lower masts.
         let big,schooner,hulk,wreck,bare:Bool
-        let until,struck,blast:Double?
+        let until,since,struck,blast:Double?
         let sinking,fire:[Double]?
         /// When a mast falls: bowsprit, fore, main, mizen and the three topmasts.
         let masts:[Double?]
@@ -24,9 +24,16 @@ struct SeaPlan: Decodable {
         let label:[String]
         let ports,ensign,staff:[Double]
         let tops,jacks:[[Double]]
+        /// The deck of a low ship is awash, so the sea is not left out inside her hull.
         /// A steel ship has funnels (place, height, width) and trains her main guns: place, bearing, reach, length in front of the centre and size.
-        let steel,small,german,stands:Bool?
+        let steel,small,german,stands,low:Bool?
         let funnels,barrels:[[Double]]?
+        /// A ship of oars or a galleon. Missiles are arrows, arquebuses and the few guns over a galley's bow, without broadsides.
+        /// She may set her sails for a time only (from, to, how much) and rows gently while held alongside another ship.
+        let oared,missiles,sails,oars,ancient:Bool?
+        let sailing,held:[[Double]]?
+        let banner,own:Int?
+        let tower:[Double]?
     }
     /// A phase of a battle over a wide sea, a few minutes in waters of its own. Some ships are left out there.
     struct Scene:Decodable {let away:[Int]}
@@ -208,7 +215,7 @@ final class SeaScene {
 
     /// A smooth curve through the stored places of a ship: x, z and heading.
     private func place(_ i:Int,_ t:Double)->SIMD3<Double>? {
-        guard t<=plan.ships[i].until ?? .infinity else {return nil}
+        guard t<=plan.ships[i].until ?? .infinity,t>=plan.ships[i].since ?? -1 else {return nil}
         let n=plan.ships.count
         var first=0,s=0.0,last=steps-1
         if plan.scenes.isEmpty {s=clamp((t-plan.start)/plan.step,0,Double(steps)-1.001)}
@@ -235,6 +242,14 @@ final class SeaScene {
         let from=before(t,0.02)
         guard let a=place(i,from),let b=place(i,max(from+0.02,t)) else {return 0}
         return hypot(a.x-b.x,a.y-b.y)/0.02
+    }
+    /// How hard a ship rows: ahead, astern or not at all.
+    private func effort(_ s:Ship,_ t:Double)->Double {
+        let ship=plan.ships[s.i],from=before(t,0.02)
+        if t>ship.struck ?? .infinity || t>ship.sinking?[0] ?? .infinity {return 0}
+        guard let a=place(s.i,from),let b=place(s.i,max(from+0.02,t)) else {return 0}
+        let held=ship.held?.contains { t>$0[0] && t<$0[1] } ?? false
+        return clamp(((b.x-a.x)*sin(s.heading*rad)-(b.y-a.y)*cos(s.heading*rad))/1.6,-1,1)*(held ? 0.25:1)
     }
     /// Height of the water that a ship feels. Short waves do not move it.
     private func swell(_ x:Double,_ z:Double,_ size:Double)->Double {
@@ -269,7 +284,7 @@ final class SeaScene {
         let roll=atan2(right-left,2*wide)*0.75-side*0.02*(1+size*0.4)-lean+sink*0.2
         let pitch=atan2(bow-aft,2*long)*0.85+sink*0.05
         let turn=simd_quatd(angle:(90-h)*rad,axis:SIMD3(0,1,0))*simd_quatd(angle:pitch,axis:SIMD3(0,0,1))*simd_quatd(angle:roll,axis:SIMD3(1,0,0))
-        return Ship(i:i,at:SIMD3(x,(bow+aft+right+left)/4*0.85-sink*5,z),heading:h,brace:brace,full:full,turn:turn,afloat:sink==0)
+        return Ship(i:i,at:SIMD3(x,(bow+aft+right+left)/4*0.85-sink*(ship.sinking.flatMap { $0.count>4 ? $0[4]:nil } ?? (ship.ancient==true ? 2.6:5)),z),heading:h,brace:brace,full:full,turn:turn,afloat:sink==0 && ship.low != true)
     }
 
     // Light and weather -------------------------------------------------------------
@@ -407,7 +422,7 @@ final class SeaScene {
             guard a<=b else {continue}
             for k in a...b {
                 let when=Double(k)*g.period-g.shift
-                if plan.ships[g.a].steel==true {salvo(i,when,eye,sound)} else {broadside(i,when,t,eye,sound)}
+                if plan.ships[g.a].steel==true {salvo(i,when,eye,sound)} else if plan.ships[g.a].missiles != true {broadside(i,when,t,eye,sound)}
             }
         }
         steam(t,max(from,to-14),to,eye)
@@ -438,7 +453,8 @@ final class SeaScene {
             return seen(a,t).towards(seen(b,t),ease((t-(a.t ?? 0))/((b.t ?? 1)-(a.t ?? 0))))
         }
         let i=plan.shots.firstIndex { ($0.t ?? 0)>t } ?? plan.shots.count,a=seen(plan.shots[max(0,i-1)],t)
-        guard i<plan.shots.count else {return a}
+        // A fourth number marks a cut: no gliding over miles of water.
+        guard i<plan.shots.count,(plan.shots[i].view?.count ?? 0)<4 else {return a}
         return a.towards(seen(plan.shots[i],t),ease((t-(plan.shots[i].t ?? 0)+0.32)/0.32))
     }
     func follow() {follows=true;tracked=nil}
@@ -505,6 +521,7 @@ final class SeaScene {
         time=t
         let (size,storm,dark)=weather(t)
         ships=plan.ships.indices.map { state($0,t,size) }
+        if follows,plan.shots.contains(where:{ ($0.view?.count ?? 0)>3 && (lastT<($0.t ?? 0)) != (t<($0.t ?? 0)) }) {placed=false}
         let cut = !plan.scenes.isEmpty && scene(t) != scene(lastT)
         if cut {
             cutAt=clock
@@ -617,7 +634,24 @@ final class SeaScene {
                 if let m=ship.lead {flag(s,[ship.tops[m][0],ship.tops[m][1]+0.6],size*0.7,german ? colours:ship.colours,seed+3)}
                 continue
             }
+            if ship.oared==true,let model=ship.model {
+                let down=(0..<7).map { fall(ship,$0,t) },q=s.turn.vector,sailor=ship.sails==true
+                let up=ship.sailing.map { $0.map { ($0.count>2 ? $0[2]:1)*ease((t-$0[0])/0.12)*ease(($0[1]-t)/0.12) }.max() ?? 0 } ?? (sailor ? 0.85:0)
+                let sails=up*(ship.struck.map { t>$0+0.2 } ?? false ? 0.35:1)*(plan.anchored ? 0.25+0.75*going:1),rows=ship.oars==true ? effort(s,t):0
+                let set=sailor ? [sails*mix(1,0.55,ease((t-began[i])/0.3)),sails,0,rows]:[sails,0,Double(i)*1.7,rows]
+                let row:[Double]=[s.at.x,s.at.y,s.at.z,Double(plan.nations[ship.army])+ship.scale/2,q.x,q.y,q.z,q.w,
+                    s.brace*rad,s.full,Double(ship.look),harm(i,t)*(ship.ancient==true ? 0.7:1)]+down+[sails]+set
+                berths[Berth(name:model,detail:detail),default:[]]+=row.map(Float.init)
+                guard let cell=ship.banner,cell>=0,d<=4200,t<ship.struck ?? .infinity else {continue}
+                let seed=Double(i)*1.7,big=sailor ? ship.length*0.1:3.2
+                flag(s,ship.tower ?? ship.ensign,big,cell,seed)
+                if d<1800,down[2]==0,down[5]==0 {flag(s,[ship.tops[1][0],ship.tops[1][1]+0.4],big*(ship.lead==nil ? 0.6:1),cell,seed+1)}
+                if ship.lead != nil,down[1]==0,down[4]==0 {flag(s,[ship.tops[0][0],ship.tops[0][1]+0.4],big*0.9,ship.own ?? cell,seed+2)}
+                continue
+            }
             let fought=ease((t-began[i]+0.25)/0.4),storm=ease((t-gale)/0.6),running=t>plan.flight[0] && !british && ship.struck==nil && t<plan.flight[1]
+            // Under steam the sails stay furled.
+            let set=ship.funnels==nil ? going:0
             let course=british ? (1-fought)*(1-storm):running ? 0.8:0.06
             let top=mix(1,0.42,storm)*(ship.struck.map { t>$0+0.3 } ?? false ? 0.75:1),gallant=(british ? 1-fought*0.9:0.8*(1-fought))*(1-storm)
             let extra=british && !ship.schooner ? ease((t-plan.approach[0])/0.4)*(1-ease((t-min(began[i],plan.approach[1])+0.45)/0.3)):0
@@ -625,8 +659,8 @@ final class SeaScene {
             if let model=ship.model {
                 let q=s.turn.vector
                 let row:[Double]=[s.at.x,s.at.y,s.at.z,Double(plan.nations[ship.army])+ship.scale/2,q.x,q.y,q.z,q.w,
-                    s.brace*rad,s.full,Double(ship.look),harm(i,t),down[0],down[1],down[2],down[3],down[4],down[5],down[6],mix(british ? 0.9:0.8,0.25,max(storm,fought*0.5))*going,
-                    course*going,top*going,gallant*going,extra*going]
+                    s.brace*rad,s.full,Double(ship.look),harm(i,t),down[0],down[1],down[2],down[3],down[4],down[5],down[6],mix(british ? 0.9:0.8,0.25,max(storm,fought*0.5))*set,
+                    course*set,top*set,gallant*set,extra*set]
                 berths[Berth(name:model,detail:detail),default:[]]+=row.map(Float.init)
             }
             if dark>0.1,british,plan.lanterns,ship.big {
