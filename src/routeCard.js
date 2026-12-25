@@ -165,7 +165,7 @@ export async function routeCard(section,{about,theme},{events,choose,row,details
       }))
       halts.append(heading(t('Stops','Stationen')+' · '+found.stops.length),list)
       if(found.source){
-        const a=make('a',(found.credit?found.credit+' · ':'')+t('Source ↗','Quelle ↗'))
+        const a=make('a',(found.credit?found.credit+' · ':'')+t('Source ↗︎','Quelle ↗︎'))
         a.href=found.source;a.target='_blank';a.rel='noopener'
         halts.append(a)
       }

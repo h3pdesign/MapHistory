@@ -543,7 +543,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       p.textContent=t(en,de)
       a.hidden=false
       a.href=url
-      a.textContent=(source?source+' · ':'')+new URL(url).hostname.replace(/^www\./,'')+' ↗'
+      a.textContent=(source?source+' · ':'')+new URL(url).hostname.replace(/^www\./,'')+' ↗︎'
       if(picture)p.before(drawing(picture,row))
       if(picture||ties)connections(section,row,ties)
       families(section,row)

@@ -173,7 +173,7 @@ export function createAtlas(){
             <option value="rand1912">1912 · Rand McNally</option>
           </optgroup>
         </select>
-        <small><a id="chartSource" target="_blank" rel="noopener">Quelle ↗</a></small>
+        <small><a id="chartSource" target="_blank" rel="noopener">Quelle ↗︎</a></small>
         <label for="oldAlpha">Deckkraft <output id="oldValue"></output></label>
         <input id="oldAlpha" type="range" min="0" max="100" value="60">
         <label for="atlasHeight">Geländeüberhöhung <output id="atlasGain"></output></label>
@@ -920,7 +920,7 @@ export function createAtlas(){
       if(lock&&p.source){
         const link=document.createElement('a')
         link.href=p.source;link.target='_blank';link.rel='noopener'
-        link.textContent=tr('Quelle ↗')
+        link.textContent=tr('Quelle ↗︎')
         source.append(' · ',link)
       }
     })
@@ -1268,7 +1268,7 @@ export function createAtlas(){
       get('tripText').textContent=p.description
       const source=get('tripSource')
       get('tripReference').textContent=p.reference
-      source.textContent=p.source?tr('Quelle ↗'):''
+      source.textContent=p.source?tr('Quelle ↗︎'):''
       if(p.source)source.href=p.source
       else source.removeAttribute('href')
       const target=i===end?tr('Ziel erreicht'):tr('Weiter nach')+' '+stops[i+1].properties.name

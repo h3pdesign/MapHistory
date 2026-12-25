@@ -195,7 +195,7 @@ export async function townCard(section,{about},open,{develops,develop,relief}={}
     const [name,link]=source(code)
     if(seen.has(name+link))continue
     seen.add(name+link)
-    const entry=make(link?'a':'span',name+(link?' ↗':''))
+    const entry=make(link?'a':'span',name+(link?' ↗︎':''))
     if(link){entry.href=link;entry.target='_blank';entry.rel='noopener'}
     foot.append(seen.size>1?' · ':t('Source: ','Quelle: '),entry)
   }

@@ -280,38 +280,70 @@ export function createBattle(data,battles,choose){
     })
   }
   picker.onchange=()=>{if(layer.style.display)original(false);markers();draw(t-start)}
-  // Places for a sign on a phone, the nearest to its unit first.
-  const nearby=[-3,-2,-1,0,1,2,3].flatMap(i=>Array.from({length:41},(_,j)=>[i*45,(j-20)*21])).sort((a,b)=>Math.hypot(...a)-Math.hypot(...b))
   // Keep the unit anchored. Offset only overlapping tags and draw a leader back to the position.
   function placeTag(node,[x,y],boxes){
     const activity=picker.value==='Activity'
-    const tag=node.querySelector(activity?'.unitBadge':'.tag')
-    const [line,rect,label]=tag.children
-    // Phones draw the signs smaller in 3D (see waterloo.css), so their distances shrink as well.
-    const k=relief.hidden||!narrow.matches?1:activity?.85:.9
-    const radius=k*(activity?21:Number(rect.getAttribute('width'))/2)
+    const radius=activity?21:Number(node.querySelector('.tag rect').getAttribute('width'))/2
     let dx=0,dy=0
-    const free=(offset,down)=>!boxes.some(b=>Math.abs(x+k*offset-b.x)<radius+b.radius+2&&Math.abs(y+k*down-b.y)<20*k)
     const columns=activity?[0,-45,45]:[0]
-    if(k<1&&activity)[dx,dy]=nearby.find(at=>free(...at))||[0,0]
-    else search: for(let n=0;n<units.length*2;n++){
+    search: for(let n=0;n<units.length*2;n++){
       dy=(n%2?1:-1)*Math.ceil(n/2)*21
       for(const offset of columns){
-        if(free(offset,dy)){
+        if(!boxes.some(b=>Math.abs(x+offset-b.x)<radius+b.radius+2&&Math.abs(y+dy-b.y)<20)){
           dx=offset
           break search
         }
       }
     }
-    boxes.push({x:x+k*dx,y:y+k*dy,radius,high:10*k})
+    boxes.push({x:x+dx,y:y+dy,radius})
+    setTag(node,dx,dy)
+  }
+  // A small sign is a plain mark without the code of the unit.
+  function setTag(node,dx,dy,small=false){
+    const activity=small||picker.value==='Activity'
+    const [line,rect,label]=node.querySelector(activity?'.unitBadge':'.tag').children
+    node.classList.toggle('small',small)
     line.setAttribute('x2',dx)
     line.setAttribute('y2',dy)
     if(activity){
-      rect.setAttribute('transform','translate('+dx+' '+dy+')')
+      rect.setAttribute('transform','translate('+dx+' '+dy+')'+(small?' scale(.5)':''))
       return
     }
     rect.setAttribute('y',dy-9)
     label.setAttribute('y',dy+4)
+  }
+  // In 3D every unit has a small mark at its place. It grows to the full sign where that covers no other unit,
+  // the strongest units first, so zooming in names more and more of them.
+  const around=(columns,rows,w,h)=>Array.from({length:(2*columns+1)*(2*rows+1)},(_,i)=>[(i%(2*columns+1)-columns)*w,(Math.floor(i/(2*columns+1))-rows)*h]).sort((a,b)=>Math.hypot(...a)-Math.hypot(...b))
+  const nudges=around(3,6,12,6),spots=around(2,4,22,11).filter(at=>Math.hypot(...at)<46)
+  const power=([,,name])=>Number(data.records?.[name]?.[2])||0
+  const byStrength=units.map((_,i)=>i).sort((a,b)=>power(units[b])-power(units[a]))
+  const grown=[],shrunk=[]
+  function placeSigns(points,boxes){
+    const activity=picker.value==='Activity'
+    // Phones draw the signs smaller in 3D (see waterloo.css), so their distances shrink as well.
+    const k=narrow.matches?activity?.85:.9:1,small=k*10.5,low=k*4.5
+    const hit=(x,y,radius,high,gap,own)=>boxes.some(b=>b!==own&&Math.abs(x-b.x)<radius+b.radius+gap&&Math.abs(y-b.y)<high+b.high+gap)
+    const marks=points.map(([x,y],i)=>{
+      const [dx,dy]=nudges.find(([dx,dy])=>!hit(x+k*dx,y+k*dy,small,low,1))||[0,0]
+      const mark={i,x:x+k*dx,y:y+k*dy,dx,dy,radius:small,high:low}
+      boxes.push(mark)
+      return mark
+    })
+    for(const i of byStrength.toSorted((a,b)=>(b===selected)-(a===selected)||!!grown[b]-!!grown[a])){
+      const mark=marks[i]
+      if(!mark)continue
+      const [x,y]=points[i],was=grown[i],node=nodes[i]
+      const radius=k*(activity?21:Number(node.querySelector('.tag rect').getAttribute('width'))/2)
+      // While the battle plays, a sign that has shrunk rests for a while and then needs more room to grow, so that it does not flicker.
+      const free=at=>(activity||!at[0])&&!hit(x+k*at[0],y+k*at[1],radius,10*k,at===was?0:frame&&!was?6:2,mark)
+      const rests=frame&&!was&&Math.abs(t-shrunk[i])<.4
+      const at=was&&free(was)?was:!rests&&spots.find(free)||(i===selected?spots[0]:null)
+      if(was&&!at)shrunk[i]=t
+      grown[i]=at
+      if(at)Object.assign(mark,{x:x+k*at[0],y:y+k*at[1],radius,high:10*k})
+      setTag(node,...at||[mark.dx,mark.dy],!at)
+    }
   }
   // In 3D a place name keeps clear of the units and of other names. Where there is no room it waits until the map is zoomed.
   const moved=[]
@@ -408,7 +440,7 @@ export function createBattle(data,battles,choose){
     ground()
     // Clean paper covers the printed ships except at the moment they show.
     if(sea)get('.paper').style.opacity=Math.min(1,Math.abs(t-sea.printed)*3)
-    const boxes=[]
+    const boxes=[],points=[]
     if(sea&&!relief.hidden)terrain?.request()
     if(sea)names()
     nodes.forEach((node,i)=>{
@@ -427,7 +459,8 @@ export function createBattle(data,battles,choose){
       if(!sea){
         point=screen(pos)
         node.setAttribute('transform','translate('+point.join(' ')+')')
-        placeTag(node,point,boxes)
+        if(relief.hidden)placeTag(node,point,boxes)
+        else points[i]=point
       }else if(relief.hidden){
         node.setAttribute('transform','translate('+pos.slice(0,2).join(' ')+')')
         node.querySelector('.unitBadge').setAttribute('transform','scale('+ink+') rotate('+(pos[2]-90)+')')
@@ -459,7 +492,7 @@ export function createBattle(data,battles,choose){
         if(i===selected)select(i)
       }
     })
-    if(!sea&&!relief.hidden)placeNames(boxes)
+    if(!sea&&!relief.hidden){placeSigns(points,boxes);placeNames(boxes)}
   }
   // Names of ships, the most important first, where they do not cover one another.
   const rank=units.map((u,i)=>i).sort((a,b)=>weight(b)-weight(a))

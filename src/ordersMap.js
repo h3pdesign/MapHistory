@@ -188,7 +188,7 @@ export function ordersMap(draw){
     function tell(){
       about.hidden=chosen<0
       if(chosen<0)return
-      const [,,,year,place,,,,[en,de,url]]=map.orders[chosen],link=Object.assign(make('a','',german?'Quelle ↗':'Source ↗'),{href:url,target:'_blank',rel:'noopener'})
+      const [,,,year,place,,,,[en,de,url]]=map.orders[chosen],link=Object.assign(make('a','',german?'Quelle ↗︎':'Source ↗︎'),{href:url,target:'_blank',rel:'noopener'})
       about.replaceChildren(`${year>400||place?year+(place?', '+place:'')+'. ':''}${german?de:en} `,link)
     }
     choice.setAttribute('aria-label',german?'Orden':'Order')

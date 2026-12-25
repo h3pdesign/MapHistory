@@ -35,7 +35,7 @@ export function explorer(id){
       picture.alt=t(en,de)
       picture.onload=()=>section.classList.toggle('wide',picture.naturalWidth>picture.naturalHeight*1.1)
       credit.append(t('Picture: ','Bild: ')+t(en,de).replace(/\.$/,'')+'. ',author?author+' · ':'',
-        link(name==='Public domain'?t(name,'Gemeinfrei'):name==='No restrictions'?t(name,'Ohne Einschränkung'):name,address||page),' · ',link('Wikimedia Commons ↗',page))
+        link(name==='Public domain'?t(name,'Gemeinfrei'):name==='No restrictions'?t(name,'Ohne Einschränkung'):name,address||page),' · ',link('Wikimedia Commons ↗︎',page))
       section.prepend(picture)
       section.append(credit)
     }

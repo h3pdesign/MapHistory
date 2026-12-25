@@ -231,5 +231,7 @@ button.languageChoice,#atlas button.languageChoice,#battle button.languageChoice
 .touchApp:not(.ready) body{visibility:hidden}
 /* The apps have no beta link, and the window or screen is already full. */
 .touchApp :is(#beta,#expand){display:none}
+/* Quick taps on a button would otherwise select the text of the page. */
+.touchApp :is(button,summary,label,.atlasMap,.battlePlayer .transport){-webkit-user-select:none;user-select:none}
 /* In the apps, a sign on what needs Pro, see src/pro.js. */
 .needsPro .proSign::after{content:'Pro';flex:none;display:inline-block;margin-left:6px;padding:1px 5px;border-radius:99px;background:var(--accent);color:white;font:650 10px/1.4 system-ui;letter-spacing:.02em;vertical-align:middle}
