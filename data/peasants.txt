@@ -1,0 +1,129 @@
+# The Peasants' War on the history globe, read by scripts/peasants.py.
+# source key|title|link
+# area first year|label longitude,latitude|English|German|when|German when|outline as longitude,latitude pairs
+#   The outlines are drawn by hand around the places of the rising named in the sources. They are approximate.
+# Places: kind rank first year[-last year] longitude,latitude|English~German name|text|German text|source keys
+#   j joined the rising, s besieged, d castle or abbey sacked or destroyed, x battle, a meeting or treaty.
+#   Rank 0 shows from afar, 1 closer, 2 closest.
+source bax|https://archive.org/details/peasantswaringer00baxeuoft
+source mueller|https://www.deutsche-biographie.de/pnd119122723.html
+source feuer|https://www.deutsche-biographie.de/pnd135963907.html
+source goetz|https://www.deutsche-biographie.de/pnd118509659.html
+source gerber|https://www.deutsche-biographie.de/pnd136429289.html
+source muentzer|https://www.deutsche-biographie.de/pnd118585533.html
+source gaismair|https://www.deutsche-biographie.de/pnd118537172.html
+source geyer|https://www.deutsche-biographie.de/pnd118694480.html
+source rohrbach|https://www.deutsche-biographie.de/pnd1012297888.html
+source hubmaier|https://www.deutsche-biographie.de/pnd118554158.html
+source hn|https://stadtarchiv.heilbronn.de/stadtgeschichte/unterrichtsmaterial/neuzeit/bauernkrieg-reformation/chronologie.html
+source tauber|https://www.geschichte.burgbernheim.de/bauernkriegsfurie.htm
+source ludwig|https://regionalia.blb-karlsruhe.de/files/24101/BLB_Wagner_Ludwig_V_Bauernkrieg_1525.pdf
+source pfalz|https://lpb.rlp.de/fileadmin/user_upload/51388_LpB_Broschuere_Bauernkriegdruck.pdf
+source thur|https://statistik.thueringen.de/analysen/Aufsatz-11b-2025.pdf
+source hessen|https://www.oberhessen-live.de/2025/06/20/als-die-bauernkriege-auch-in-alsfeld-fuer-unruhen-sorgte/
+source werra|https://www.widdershausen.de/bauernkrieg.html
+source eich|https://www.veh-eichsfeld.de/download/vortrag-bauernkrieg-im-eichsfeld%20(2).pdf
+source lorr|https://www.shpn.fr/histoire_pays_naborien/guerre_paysans.html
+source scher|https://scherwiller.fr/wp-content/uploads/2025/05/Dorf-special-1525.pdf
+source rad|https://www.daszentrum.at/wp-content/uploads/Vortrag-Radstadt-1526-Schlussstein-des-Deutschen-Bauernkriegs.pdf
+source salz|https://www.zobodat.at/pdf/MGSL_149_0191-0248.pdf
+source lindau|https://landkreis-lindau.de/media/custom/2846_5033_1.PDF?1751624342=
+source chron|https://pages.uoregon.edu/dluebke/Reformations441/PeasantsWar.html
+source map|https://germanhistorydocs.org/de/von-den-reformationen-bis-zum-dreissigjaehrigen-krieg-1500-1648/ghdi:map-3667
+
+area 1524|8.5,47.88|Black Forest and Hegau|Schwarzwald und Hegau|from summer 1524|ab Sommer 1524|7.75,47.58 8.05,47.54 8.45,47.62 8.75,47.68 9.05,47.7 9.1,47.88 8.85,48 8.6,48.14 8.3,48.2 8,48.12 7.85,47.9
+area 1525|9.95,47.86|Upper Swabia and Allgäu|Oberschwaben und Allgäu|from January 1525|ab Januar 1525|9.1,47.72 9.45,47.62 9.75,47.52 10.1,47.45 10.45,47.5 10.7,47.62 10.75,47.95 10.6,48.25 10.5,48.5 10.15,48.52 9.8,48.4 9.55,48.2 9.3,48.05 9.12,47.9
+area 1525|10.05,49.72|Franconia|Franken|from March 1525|ab März 1525|9.62,49.62 9.72,49.45 9.95,49.3 10.3,49.22 10.75,48.98 11,49.05 10.8,49.4 10.75,49.6 11.15,49.7 11.1,50.05 10.7,50.25 10.2,50.32 9.8,50.12 9.65,49.88
+area 1525|9.35,49.05|Odenwald and Württemberg|Odenwald und Württemberg|from April 1525|ab April 1525|8.75,49.1 8.85,48.85 8.75,48.55 8.95,48.4 9.4,48.42 9.8,48.6 10.05,48.85 10,49.15 9.75,49.35 9.6,49.6 9.35,49.8 9,49.72 8.88,49.4
+area 1525|7.6,48.3|Alsace and Breisgau|Elsass und Breisgau|from April 1525|ab April 1525|7.15,47.5 7.5,47.52 7.72,47.62 7.8,47.95 7.95,48.2 8.05,48.5 8.15,48.75 8.15,48.98 7.95,49.08 7.6,48.98 7.3,48.85 7.25,48.6 7.25,48.3 7.05,48 6.95,47.7
+area 1525|8.25,49.38|Palatinate and Speyer|Pfalz und Speyer|from April 1525|ab April 1525|7.98,49.1 8.25,49.02 8.65,49.02 8.8,49.18 8.62,49.35 8.42,49.55 8.38,49.75 8.1,49.72 7.98,49.5
+area 1525|10.5,51.12|Hesse and Thuringia|Hessen und Thüringen|from April 1525|ab April 1525|9.5,50.45 9.9,50.38 10.35,50.45 10.75,50.55 11.05,50.75 11.5,50.75 11.65,51 11.5,51.35 11.25,51.6 10.85,51.65 10.4,51.55 9.95,51.42 9.95,51.15 9.75,50.95 9.55,50.8
+area 1525|8.05,50.06|Rheingau and Mainz|Rheingau und Mainz|from April 1525|ab April 1525|7.8,50.02 8.05,49.93 8.4,49.96 8.75,50.02 9.15,49.9 9.25,50.02 9,50.12 8.65,50.2 8.2,50.15 7.85,50.12
+area 1525|11.3,46.75|Tyrol|Tirol|from May 1525|ab Mai 1525|10.5,46.65 10.9,46.5 11,46.15 10.95,45.95 11.25,45.95 11.4,46.25 11.7,46.5 12.05,46.72 11.95,46.92 11.75,47.15 11.95,47.4 11.6,47.45 11.2,47.38 11,47.2 11.2,46.95 10.8,46.85
+area 1525|13.15,47.35|Salzburg and Styria|Salzburg und Steiermark|from May 1525|ab Mai 1525|12.2,47.2 12.6,47.12 13.05,47 13.5,47.15 13.9,47.28 14.45,47.45 14.4,47.62 13.9,47.52 13.45,47.55 13.25,47.75 13.1,47.95 12.9,47.85 12.85,47.6 12.5,47.4
+
+j 0 1524-1525 8.446,47.745|Stühlingen|The first rising. In the summer of 1524 the subjects of the Count of Lupfen refuse their services. They surrender on 12 July 1525.|Der erste Aufstand. Im Sommer 1524 verweigern die Untertanen des Grafen von Lupfen ihre Dienste. Am 12. Juli 1525 ergeben sie sich.|mueller bax
+j 1 1524-1525 8.212,47.623|Waldshut|The town of the preacher Balthasar Hubmaier allies itself with the peasants. He flees in December 1525.|Die Stadt des Predigers Balthasar Hubmaier verbündet sich mit den Bauern. Im Dezember 1525 flieht er.|hubmaier mueller
+j 2 1525 8.343,47.819|Bonndorf|In April 1525 the rising in the Black Forest begins again around Bonndorf and Löffingen.|Im April 1525 beginnt der Aufstand im Schwarzwald um Bonndorf und Löffingen von neuem.|mueller
+x 2 1524-1525 8.784,47.765|Hilzingen|Peasants of the Hegau unite at a church fair in October 1524. In early July 1525 an Austrian army beats them here.|Im Oktober 1524 schließen sich Bauern des Hegaus bei einer Kirchweih zusammen. Anfang Juli 1525 schlägt sie hier ein österreichisches Heer.|mueller bax
+s 1 1525 8.97,47.737|Radolfzell|Nobles find shelter in the Austrian town. Peasants surround it from mid-May until early July.|Adlige finden in der österreichischen Stadt Schutz. Von Mitte Mai bis Anfang Juli schließen Bauern sie ein.|mueller bax
+s 2 1525 8.46,48.06|Villingen|The town holds out. Its garrison burns farms of the peasants nearby.|Die Stadt hält stand. Ihre Besatzung brennt Höfe der Bauern in der Umgebung nieder.|bax
+s 0 1525 7.85,47.995|Freiburg|Several bands besiege the town from 17 May. It joins their brotherhood on 24 May.|Ab 17. Mai belagern mehrere Haufen die Stadt. Am 24. Mai tritt sie ihrer Bruderschaft bei.|bax mueller
+d 2 1525 7.914,48.15|Tennenbach Abbey~Kloster Tennenbach|Peasants of the Breisgau plunder the Cistercian abbey.|Bauern des Breisgaus plündern das Zisterzienserkloster.|bax
+j 2 1525 7.768,48.192|Kenzingen|The small town is taken and garrisoned by peasants.|Bauern nehmen die kleine Stadt ein und besetzen sie.|bax
+a 1 1525 7.941,48.471|Offenburg|Peasants and lords of the Upper Rhine make treaties here in June and September 1525.|Im Juni und September 1525 schließen Bauern und Herren vom Oberrhein hier Verträge.|mueller bax
+
+j 1 1525 10.317,47.733|Kempten|The subjects of the prince-abbot meet on 21 January at the Leubas and lay a complaint against him.|Die Untertanen des Fürstabts treffen sich am 21. Januar an der Leubas und verklagen ihn.|bax
+j 1 1525 9.865,48.168|Baltringen|Thousands of peasants gather here. In February they hand the Swabian League more than 300 complaints.|Hier sammeln sich Tausende Bauern. Im Februar übergeben sie dem Schwäbischen Bund mehr als 300 Beschwerden.|lindau
+a 0 1525 10.181,47.986|Memmingen|Delegates of three bands found a Christian Union in early March. The Twelve Articles are written here.|Anfang März gründen Abgesandte dreier Haufen eine Christliche Vereinigung. Hier entstehen die Zwölf Artikel.|chron bax
+x 0 1525 10.221,48.449|Leipheim|On 4 April the army of the Swabian League crushes the band of Leipheim. Its preacher Jakob Wehe is beheaded.|Am 4. April zerschlägt das Heer des Schwäbischen Bundes den Leipheimer Haufen. Der Prediger Jakob Wehe wird enthauptet.|chron bax
+x 2 1525 9.899,47.909|Bad Wurzach|The army of the League defeats peasants here on 14 April.|Am 14. April besiegt das Bundesheer hier Bauern.|chron
+a 0 1525 9.642,47.808|Weingarten|Facing a stronger peasant army, Truchsess von Waldburg makes a treaty here on 17 April. The bands go home.|Einem stärkeren Bauernheer gegenüber schließt der Truchsess von Waldburg hier am 17. April einen Vertrag. Die Haufen ziehen heim.|chron lindau
+x 1 1525 10.337,47.765|Leubas|The last bands of the Allgäu break up here in mid-July. The army burns some 200 farms.|Mitte Juli lösen sich hier die letzten Haufen des Allgäus auf. Das Heer brennt etwa 200 Höfe nieder.|lindau bax
+
+j 2 1525 9.293,49.001|Großbottwar|The innkeeper Matern Feuerbacher is made captain of the Württemberg band on 17 April.|Der Wirt Matern Feuerbacher wird am 17. April Hauptmann des Württemberger Haufens.|feuer
+j 1 1525 9.18,48.778|Stuttgart|The Austrian government has fled. The Württemberg band enters on 25 April.|Die österreichische Regierung ist geflohen. Am 25. April zieht der Württemberger Haufen ein.|feuer bax
+x 0 1525 9,48.683|Böblingen|On 12 May Truchsess von Waldburg defeats about 12,000 peasants. Between 2,000 and 6,000 die.|Am 12. Mai besiegt der Truchsess von Waldburg etwa 12.000 Bauern. Zwischen 2.000 und 6.000 sterben.|bax feuer
+j 2 1525 9.217,49.1|Flein|Peasants of the Neckar valley choose Jäcklein Rohrbach as leader on 2 April.|Am 2. April wählen Bauern des Neckartals Jäcklein Rohrbach zum Anführer.|hn rohrbach
+j 1 1525 9.218,49.14|Heilbronn|The town opens its gates on 18 April. In May delegates meet here to plan a reform of the Empire.|Am 18. April öffnet die Stadt die Tore. Im Mai beraten hier Abgesandte über eine Reform des Reichs.|hn
+j 2 1525 9.5,49.2|Öhringen|Peasants take the Hohenlohe town in the first days of April.|In den ersten Apriltagen nehmen Bauern die hohenlohische Stadt ein.|hn
+d 2 1525 9.5,49.333|Schöntal Abbey~Kloster Schöntal|The bands of the Odenwald and the Neckar valley meet in the abbey on 4 April.|Die Haufen aus dem Odenwald und dem Neckartal treffen sich am 4. April im Kloster.|hn
+x 0 1525 9.286,49.148|Weinsberg|On Easter Sunday, 16 April, peasants storm the town. They kill Count Ludwig von Helfenstein and other nobles. In May the League’s army burns Weinsberg down.|Am Ostersonntag, dem 16. April, stürmen Bauern die Stadt. Sie töten Graf Ludwig von Helfenstein und weitere Adlige. Im Mai brennt das Bundesheer Weinsberg nieder.|hn bax
+s 2 1525 9.224,49.192|Neckarsulm|Peasants take the town in April. It surrenders to the League and the Elector Palatine at the end of May.|Im April nehmen Bauern die Stadt ein. Ende Mai ergibt sie sich dem Bund und dem Kurfürsten von der Pfalz.|hn ludwig
+d 2 1525 9.156,49.287|Horneck Castle~Burg Horneck|Seat of the Teutonic Order’s German Master. Peasants burn it.|Sitz des Deutschmeisters. Bauern brennen die Burg nieder.|ludwig
+d 1 1525 9.223,49.644|Amorbach|The Odenwald band plunders the abbey. On 4 May it softens the Twelve Articles in the Amorbach Declaration.|Der Odenwälder Haufen plündert das Kloster. Am 4. Mai mildert er die Zwölf Artikel in der Amorbacher Erklärung.|hn goetz
+a 2 1525 9.256,49.702|Miltenberg|The governor of the Archbishopric of Mainz accepts the peasants’ terms on 7 May.|Der Statthalter des Erzstifts Mainz nimmt am 7. Mai die Bedingungen der Bauern an.|hn
+
+j 0 1525 10.179,49.377|Rothenburg|The country people rise in March, and craftsmen take over the town. Margrave Kasimir occupies it on 28 June.|Im März erhebt sich das Landvolk, Handwerker übernehmen die Stadt. Am 28. Juni besetzt sie Markgraf Kasimir.|bax tauber
+j 2 1525 10.21,49.47|Ohrenbach|The rising in the Tauber region begins in this village on 21 March.|In diesem Dorf beginnt am 21. März der Aufstand im Taubergebiet.|tauber
+d 2 1525 9.897,49.498|Schäftersheim Convent~Kloster Schäftersheim|The Tauber valley band plunders the rich convent on 5 April.|Der Taubertaler Haufen plündert am 5. April das reiche Kloster.|tauber
+j 2 1525 10.072,49.663|Ochsenfurt|The town shuts its gates to the envoys of the bishop’s chapter in April.|Im April schließt die Stadt den Abgesandten des Domkapitels die Tore.|bax
+d 2 1525 10.023,49.653|Tückelhausen Charterhouse~Kartause Tückelhausen|Peasants plunder the monastery near Ochsenfurt.|Bauern plündern das Kloster bei Ochsenfurt.|bax
+s 0 1525 9.921,49.79|Würzburg, Marienberg|The town joins the rising. The bishop’s fortress above it holds out, also against the assault of 15 May.|Die Stadt schließt sich dem Aufstand an. Die Festung des Bischofs über ihr hält stand, auch dem Sturm vom 15. Mai.|hn ludwig
+j 1 1525 10.892,49.892|Bamberg|Citizens and peasants rise against the bishop in April. The League’s army restores his rule in June.|Im April erheben sich Bürger und Bauern gegen den Bischof. Im Juni stellt das Bundesheer seine Herrschaft wieder her.|bax map
+a 2 1525 10.233,50.05|Schweinfurt|A diet of the Franconian peasants meets here on 1 June, one day before Königshofen.|Am 1. Juni tagt hier ein Landtag der fränkischen Bauern, einen Tag vor Königshofen.|geyer
+j 2 1525 10.161,49.734|Kitzingen|The margrave’s town joins the peasants. In June Kasimir punishes it cruelly.|Die Stadt des Markgrafen schließt sich den Bauern an. Im Juni bestraft Kasimir sie grausam.|geyer tauber
+x 2 1525 10.691,49.023|Ostheim|Margrave Kasimir’s horsemen beat a peasant band in early May. More than a thousand die.|Anfang Mai schlagen Reiter des Markgrafen Kasimir einen Bauernhaufen. Mehr als tausend sterben.|bax
+x 0 1525 9.731,49.547|Königshofen|On 2 June the cavalry of the League and the princes destroys the Odenwald band. About 4,000 peasants die.|Am 2. Juni vernichtet die Reiterei des Bundes und der Fürsten den Odenwälder Haufen. Etwa 4.000 Bauern sterben.|hn ludwig
+x 1 1525 9.937,49.628|Ingolstadt and Sulzdorf~Ingolstadt und Sulzdorf|The Franconian band comes too late to help and is destroyed on 4 June near Giebelstadt.|Der fränkische Haufen kommt zu spät zu Hilfe und wird am 4. Juni bei Giebelstadt vernichtet.|hn ludwig
+
+j 2 1525 8.109,49.224|Nußdorf|At a village fair on 23 April the band of the southern Palatinate forms.|Auf einer Kirchweih bildet sich am 23. April der Haufen der Südpfalz.|pfalz bax
+j 2 1525 8.59,49.124|Bruchsal|Subjects of the Bishop of Speyer take the town on 23 April. The Elector retakes it on 26 May.|Untertanen des Bischofs von Speyer nehmen die Stadt am 23. April ein. Am 26. Mai erobert sie der Kurfürst zurück.|ludwig
+j 1 1525 8.136,49.353|Neustadt|The Palatine town opens to some 8,000 peasants on 6 May.|Die pfälzische Stadt öffnet sich am 6. Mai etwa 8.000 Bauern.|ludwig
+a 2 1525 8.189,49.424|Forst|Elector Ludwig comes to terms with the peasants here on 10 May. The peace does not last.|Kurfürst Ludwig einigt sich hier am 10. Mai mit den Bauern. Der Friede hält nicht.|pfalz
+x 1 1525 8.279,49.641|Pfeddersheim|On 23 and 24 June the Elector Palatine defeats the peasants of the left bank of the Rhine. Hundreds are cut down or executed.|Am 23. und 24. Juni besiegt der Kurfürst von der Pfalz die linksrheinischen Bauern. Hunderte werden erstochen oder hingerichtet.|pfalz ludwig
+s 1 1525 7.946,49.038|Wissembourg~Weißenburg|The imperial town sided with the peasants. It surrenders in July after days of shelling.|Die Reichsstadt hielt zu den Bauern. Im Juli ergibt sie sich nach tagelanger Beschießung.|ludwig bax
+j 2 1525 8.682,50.111|Frankfurt|Citizens force the council to accept a list of articles in April.|Im April zwingen Bürger den Rat, eine Reihe von Artikeln anzunehmen.|bax hessen
+
+j 2 1525 7.486,48.525|Dorlisheim|Erasmus Gerber gathers the peasants of the Molsheim area here on 13 April.|Am 13. April sammelt Erasmus Gerber hier die Bauern der Gegend um Molsheim.|gerber
+d 2 1525 7.528,48.522|Altorf|The band of Erasmus Gerber camps in the abbey in April.|Im April lagert der Haufen von Erasmus Gerber in der Abtei.|gerber
+d 1 1525 7.381,48.69|Marmoutier~Maursmünster|The peasants of Alsace plunder the abbey and make it their headquarters.|Die Elsässer Bauern plündern die Abtei und machen sie zu ihrem Hauptquartier.|gerber bax
+x 0 1525 7.362,48.741|Saverne~Zabern|On 17 May the soldiers of the Duke of Lorraine kill the peasants who have surrendered. Estimates range from 16,000 to 20,000 dead.|Am 17. Mai töten die Söldner des Herzogs von Lothringen die Bauern, die sich ergeben haben. Schätzungen reichen von 16.000 bis 20.000 Toten.|lorr gerber
+x 2 1525 7.487,48.737|Lupstein|On 16 May peasants marching to help Saverne are killed here. The village burns.|Am 16. Mai werden hier Bauern getötet, die Zabern zu Hilfe ziehen. Das Dorf brennt.|lorr scher
+x 1 1525 7.418,48.288|Scherwiller~Scherweiler|On the evening of 20 May Duke Antoine defeats the peasants of central Alsace. Some 4,000 to 6,000 die.|Am Abend des 20. Mai besiegt Herzog Anton die Bauern des mittleren Elsass. Etwa 4.000 bis 6.000 sterben.|scher lorr
+j 2 1525 7.084,49.015|Herbitzheim|Peasants from Lorraine occupy the convent in May and choose their captains.|Lothringische Bauern besetzen im Mai das Kloster und wählen ihre Hauptleute.|lorr
+s 2 1525 7.358,48.079|Colmar|The town is restless, but keeps its gates closed to the peasants.|In der Stadt gärt es, doch ihre Tore bleiben den Bauern verschlossen.|bax
+
+j 1 1525 9.678,50.553|Fulda|Town and country people rise on 18 April. Landgrave Philip of Hesse takes Fulda on 3 May.|Stadt und Landvolk erheben sich am 18. April. Landgraf Philipp von Hessen nimmt Fulda am 3. Mai ein.|hessen
+j 2 1525 9.708,50.868|Hersfeld|The abbey town joins the Fulda band. Philip of Hesse subdues it at the end of April.|Die Stiftsstadt schließt sich dem Fuldaer Haufen an. Ende April unterwirft Philipp von Hessen sie.|hessen werra
+s 2 1525 9.862,50.884|Friedewald|Peasants besiege the castle of the Landgrave of Hesse.|Bauern belagern die Burg des Landgrafen von Hessen.|werra
+j 2 1525 10.021,50.829|Vacha|The Werra band forms here on 22 April. It soon has 4,000 to 5,000 men.|Am 22. April entsteht hier der Werrahaufen. Bald zählt er 4.000 bis 5.000 Mann.|werra
+j 2 1525 10.417,50.568|Meiningen|The Werra band reaches the town at the end of its march.|Der Werrahaufen erreicht die Stadt am Ende seines Zuges.|werra thur
+j 0 1525 10.46,51.209|Mühlhausen|Thomas Müntzer and Heinrich Pfeiffer preach here. An “Eternal Council” rules from March. The town surrenders on 25 May.|Hier predigen Thomas Müntzer und Heinrich Pfeiffer. Ab März regiert ein „Ewiger Rat“. Am 25. Mai ergibt sich die Stadt.|muentzer thur
+j 2 1525 10.138,51.377|Heiligenstadt|The band from Mühlhausen enters the town in early May. In June Duke Heinrich of Brunswick punishes it.|Anfang Mai zieht der Mühlhäuser Haufen in die Stadt ein. Im Juni bestraft sie Herzog Heinrich von Braunschweig.|eich
+j 1 1525 11.029,50.978|Erfurt|Several thousand peasants come to the gates of the town.|Mehrere tausend Bauern ziehen vor die Tore der Stadt.|bax
+x 0 1525 11.1,51.363|Frankenhausen|On 15 May Hesse, Brunswick and Saxony crush the band led by Thomas Müntzer. More than 5,000 rebels die.|Am 15. Mai zerschlagen Hessen, Braunschweig und Sachsen den Haufen um Thomas Müntzer. Mehr als 5.000 Aufständische sterben.|thur muentzer
+
+j 1 1525 11.658,46.717|Brixen|Peasants free a condemned man on 9 May and take the bishop’s town.|Bauern befreien am 9. Mai einen Verurteilten und nehmen die Bischofsstadt ein.|rad gaismair
+d 1 1525 11.652,46.74|Neustift Abbey~Kloster Neustift|Peasants plunder the abbey in May. Michael Gaismair is chosen here as their captain.|Bauern plündern im Mai das Kloster. Hier wird Michael Gaismair zu ihrem Hauptmann gewählt.|gaismair bax
+a 2 1525 11.159,46.67|Meran|An assembly draws up the demands of Tyrol in 1525.|Eine Versammlung stellt 1525 die Forderungen der Tiroler zusammen.|gaismair
+a 1 1525 11.393,47.268|Innsbruck|Peasants sit in the diet that opens in June. Archduke Ferdinand grants a new law, then goes against the leaders.|Im Landtag, der im Juni beginnt, sitzen Bauern. Erzherzog Ferdinand gewährt eine neue Ordnung und geht dann gegen die Anführer vor.|gaismair rad
+s 2 1525 11.121,46.07|Trent~Trient|Peasants of the surrounding valleys besiege the bishop’s town.|Bauern der umliegenden Täler belagern die Bischofsstadt.|map
+j 1 1525 13.105,47.171|Gastein|Miners and mine owners rise against Archbishop Matthäus Lang on 24 May. The peasants follow.|Am 24. Mai erheben sich Bergleute und Gewerken gegen Erzbischof Matthäus Lang. Die Bauern folgen.|rad salz
+j 2 1525 13.1,47.682|Hallein|Miners and peasants occupy the town of salt works on 27 May.|Am 27. Mai besetzen Knappen und Bauern die Salinenstadt.|rad
+s 0 1525 13.047,47.795|Salzburg, Hohensalzburg|The citizens open the gates on 6 June. The archbishop holds the fortress for almost three months.|Am 6. Juni öffnen die Bürger die Tore. Der Erzbischof hält sich fast drei Monate in der Festung.|rad salz
+x 0 1525 13.689,47.394|Schladming|On 3 July 1525 Michael Gruber surprises the army of Styria and captures its governor Dietrichstein. In October Austrian troops burn the town.|Am 3. Juli 1525 überrascht Michael Gruber das steirische Heer und nimmt den Landeshauptmann Dietrichstein gefangen. Im Oktober brennen österreichische Truppen die Stadt nieder.|salz rad
+s 0 1526 13.467,47.383|Radstadt|Peasants besiege the town from April to July 1526, at the end under Michael Gaismair. It is the last great fight of the war.|Von April bis Juli 1526 belagern Bauern die Stadt, zuletzt unter Michael Gaismair. Es ist der letzte große Kampf des Krieges.|rad gaismair
+d 2 1526 12.467,47.267|Mittersill|Rebels of the Pinzgau take the archbishop’s castle in spring 1526.|Aufständische des Pinzgaus nehmen im Frühjahr 1526 die Burg des Erzbischofs ein.|rad
+x 2 1526 12.77,47.31|Zell am See|The band of Peter Päßler is beaten on the lake on 1 July 1526. About 400 peasants die.|Der Haufen von Peter Päßler wird am 1. Juli 1526 am See geschlagen. Etwa 400 Bauern sterben.|rad
+x 2 1526 13.578,47.401|Mandling|On 24 June 1526 Gaismair’s men destroy about 1,000 soldiers of the League at the pass.|Am 24. Juni 1526 vernichten Gaismairs Leute am Pass etwa 1.000 Söldner des Bundes.|rad
