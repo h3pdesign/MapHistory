@@ -88,3 +88,4 @@ A a 1198 | Richard to Courcelles and Gisors | Richard nach Courcelles und Gisors
 A a 1199 | Richard to Châlus | Richard nach Châlus | March–April 1199 | März–April 1199 | Le Mans .199,48.009; Poitiers .34,46.58; Châlus .98,45.655
 
 + gallia/normandy1204 | F=F E=N
++ sicily/hauteville | N=N

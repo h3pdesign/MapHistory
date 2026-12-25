@@ -13,6 +13,6 @@ export default {
   author:'Atlas de l’Ancien Régime · Cliopatria · MapHistory',credit:'T. Fressin (CC BY-SA 4.0) · Cliopatria (CC BY 4.0) · Natural Earth · MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#normandy-and-the-norman-conquest',
   area:{id:'ù',name:['Normandy','Normandie'],view:[-.3,50,30]},
   span:[799,1204],box:[-11,42.2,9.2,59.6],routes:'normandy',
-  related:['vikings','britain','gallia','medieval','crusades','christianity','orders','hundred'],empire:'line',
+  related:['vikings','sicily','britain','gallia','medieval','crusades','christianity','orders','hundred'],empire:'line',
   load:()=>import('../empireMap.js').then(m=>draw=>m.empireMap(draw,'normandy',1075,look))
 }

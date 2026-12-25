@@ -1,0 +1,19 @@
+# Studenica, foundation of Stefan Nemanja.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|1186||~|-||round:20.531336,43.487026 20.531717,43.487019 20.532047,43.486935 20.532245,43.486839 20.532404,43.486604 20.532411,43.486424 20.532345,43.486232 20.531865,43.486064 20.531518,43.486064 20.531122,43.486191 20.530940,43.486520 20.530940,43.486688 20.531105,43.486904
+r|2|1900||~|-||road:Немањина
+r|3|1186||~|-||line:20.530890,43.486592 20.531297,43.486577 20.531346,43.486570+line:20.532338,43.486261 20.532493,43.485968 20.532526,43.485717 20.532791,43.485333 20.532999,43.485115 20.533339,43.485069
+w|0|1190||~|Round wall|Rundmauer|line:20.530884,43.486527 20.530936,43.486520 20.530996,43.486347 20.531122,43.486191 20.531403,43.486088 20.531535,43.486062 20.531865,43.486064 20.532212,43.486184+line:20.532361,43.486268 20.532414,43.486424 20.532421,43.486520 20.532404,43.486604 20.532321,43.486748 20.532239,43.486839 20.532047,43.486935 20.531717,43.487019 20.531336,43.487024 20.531105,43.486904 20.531039,43.486844 20.530940,43.486671 20.530893,43.486678|Nemanja laid out the monastery in the 1180s as a circle around the church.|Nemanja legte das Kloster in den 1180er Jahren als Kreis um die Kirche an.
+f|1|1190||~|West gate|Westtor|at:20.530920,43.486610,41+at:20.530928,43.486647,25+at:20.530919,43.486544,24|The bell tower above it is of the 13th century.|Der Glockenturm darüber stammt aus dem 13. Jahrhundert.
+f|2|1190||~|East gate|Osttor|l:20.532295,43.486220
+t|0|1196||~|Church of the Virgin|Kirche der Gottesmutter|at:20.531597,43.486562,562|White marble, Byzantine in plan and Romanesque in its carving, complete in 1196. Nemanja, who became the monk Simeon, lies here. The porch was added around 1235 by King Radoslav.|Weißer Marmor, byzantinisch im Plan und romanisch in den Skulpturen, 1196 vollendet. Hier liegt Nemanja, der als Mönch Simeon hieß. Die Vorhalle fügte König Radoslav um 1235 an.
+t|0|1314|||King’s Church|Königskirche|at:20.531381,43.486356,75|Built by King Milutin in 1314, with some of the best paintings of its time.|1314 von König Milutin gebaut, mit Malereien, die zu den besten ihrer Zeit gehören.
+t|1|1200||~|Church of Saint Nicholas|Nikolauskirche|at:20.531850,43.486206,52
+t|2|1200||~|Foundations of Saint John’s|Fundamente der Johanneskirche|poly:20.531571,43.486273 20.531667,43.486290 20.531693,43.486266 20.531683,43.486242 20.531578,43.486227
+x|0|1210||~|Refectory|Refektorium|at:20.531048,43.486717,266|Built of rubble in the time of Archbishop Sava, son of Nemanja.|In der Zeit des Erzbischofs Sava, des Sohnes Nemanjas, aus Bruchstein gebaut.
+x|1|1750||~|Residences and museum|Konake und Museum|at:20.531165,43.486243,709+at:20.531014,43.486470,148+at:20.531309,43.486961,93
+x|2|1900||~|Treasury|Schatzkammer|at:20.531142,43.486876,112+at:20.531216,43.486951,32
+x|1|1250|1700|?|Medieval cells, foundations|Mittelalterliche Zellen, Grundmauern|poly:20.531535,43.487012 20.531865,43.486980 20.532235,43.486827 20.532173,43.486772 20.531832,43.486904 20.531551,43.486944+poly:20.532345,43.486496 20.532407,43.486496 20.532345,43.486268 20.532239,43.486299
+x|2|1950||~|Guest house|Gästehaus|at:20.531770,43.485460,858
+x|3|1950||~|-||at:20.529563,43.487252,412+at:20.529830,43.487231,73+at:20.529888,43.487088,207+at:20.529547,43.486968,504+at:20.529818,43.486717,292
+x|3|1950||~|-||at:20.532907,43.485481,153+at:20.532458,43.485524,262+at:20.533063,43.484968,466+at:20.533790,43.484949,26+at:20.533856,43.484885,26
