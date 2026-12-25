@@ -363,7 +363,7 @@ private struct InventionPage: View {
                     if let last=wall.last {Label(tr(last.name),systemImage:"arrow.left")}
                     else {Label(tr("Overview","Übersicht"),systemImage:"square.grid.2x2")}
                 }.buttonStyle(.tv)
-                if let i=wall.place {Text("\(i+1) / \(wall.found.count)").font(.small).foregroundStyle(Color.quiet).monospacedDigit()}
+                if let i=wall.place {Text(verbatim:tr.number(i+1)+" / "+tr.number(wall.found.count)).font(.small).foregroundStyle(Color.quiet).monospacedDigit()}
                 Spacer()
                 let i=wall.place ?? 0
                 Button {wall.step(-1)} label: {Label(tr("Previous","Zurück"),systemImage:"chevron.left")}.buttonStyle(.tv).disabled(i==0)
