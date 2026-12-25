@@ -25,8 +25,9 @@ INDEX,NOTES = 2048,64
 # é Knights Templar, å modern Middle East,
 # ø modern China, ê establishing of Christianity, ó Leonardo da Vinci and his time, ô European colonies worldwide,
 # ú Christian orders, î Habsburg Empire, ë history of the Netherlands,
-# û Hanseatic League, ß Peasants' War, á British civil wars, õ Wars of the Roses.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõ'
+# û Hanseatic League, ß Peasants' War, á British civil wars, õ Wars of the Roses,
+# ò Normans in southern Italy and Sicily.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõò'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -276,6 +277,13 @@ passing={'A field hospital starts the Teutonic Order'}
 for i,r in enumerate(events):
     if 'û' not in r[2] and r[3]!='x' and not set('9z')&set(r[2]) and r[9] not in passing and ((r[0],r[9]) in beside or 1143<=r[0]<=1669 and hanseatic.search(r[9]+' '+r[11])):
         beside.discard((r[0],r[9]));events[i]=(*r[:2],r[2]+'û',*r[3:])
+assert not beside,beside
+# The Normans in southern Italy and Sicily: their events in the files of other themes. Its own file adds the rest.
+beside={(1038,'Harald and the Varangians in Sicily'),(1071,'Bari falls to the Normans'),(1081,'Normans defeat Alexios at Dyrrhachion'),(1081,'Battle of Durazzo at sea'),(1082,'Venice wins trading privileges'),(1108,'Treaty of Devol'),
+        (1154,"Al-Idrisi's world map"),(1190,'Two kings winter at Messina'),(1225,'Frederick II marries the heiress of Jerusalem'),(1229,'Frederick II drives the Templars from Sicily')}
+for i,r in enumerate(events):
+    if (r[0],r[9]) in beside:
+        beside.discard((r[0],r[9]));events[i]=(*r[:2],r[2]+'ò',*r[3:])
 assert not beside,beside
 # The establishing of Christianity: events up to the schism of 1054 that name the faith, its people, places and councils, but not Buddhist ones, and a few that do not name it.
 christian=re.compile(r"\bChrist|[Cc]hurch|\b[Bb]ishop|Archbishop|\b[Pp]opes?\b|\b[Pp]apal|[Mm]issionar|\bmonks?\b|[Mm]onast|\b[Aa]bb(?:ey|ot|ess)|[Bb]apti|\b[Cc]athedral|\b[Gg]ospel|\bBible|Jesus|\b[Pp]atriarch|\bicons?\b|\b[Ss]aints?\b|\bSt\.? [A-Z]")

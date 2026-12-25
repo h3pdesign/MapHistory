@@ -1,0 +1,60 @@
+SiSalerno 14.760 40.680 Salerno
+SiCapua 14.213 41.107 Capua
+SiAversa 14.207 40.973 Aversa
+SiMelfi 15.653 40.996 Melfi
+SiCannae 16.152 41.296 Cannae
+SiOlivento 15.720 41.020 River Olivento near Melfi~Olivento bei Melfi
+SiCivitate 15.263 41.760 Civitate
+SiVenosa 15.826 40.969 Venosa
+SiBamberg 10.883 49.891 Bamberg
+SiReggio 15.648 38.110 Reggio di Calabria
+SiMileto 16.067 38.608 Mileto
+SiCerami 14.507 37.810 Cerami
+SiTroina 14.597 37.785 Troina
+SiPalermo 13.354 38.111 Palermo
+SiPalermoCathedral 13.356 38.1144 Palermo, cathedral~Palermo, Dom
+SiMartorana 13.3627 38.1149 Palermo, La Martorana
+SiTaormina 15.287 37.852 Taormina
+SiSyracuse 15.293 37.060 Syracuse~Syrakus
+SiEnna 14.286 37.566 Enna
+SiNoto 15.025 36.944 Noto
+SiMalta 14.403 35.886 Malta
+SiSerra 16.320 38.564 Serra San Bruno
+SiMazara 12.588 37.652 Mazara
+SiMontecassino 13.814 41.490 Montecassino
+SiSantAngelo 15.955 41.708 Monte Sant’Angelo
+SiBenevento 14.781 41.130 Benevento
+SiCeprano 13.516 41.545 Ceprano
+SiRome 12.466 41.903 Rome, Castel Sant’Angelo~Rom, Engelsburg
+SiCephalonia 20.550 38.450 Cephalonia~Kefalonia
+SiBari 16.870 41.130 Bari
+SiLarissa 22.417 39.639 Larissa
+SiTrani 16.418 41.280 Trani
+SiCanosa 16.067 41.223 Canosa
+SiCefalu 14.023 38.040 Cefalù
+SiMahdia 11.062 35.505 Mahdia
+SiDjerba 10.858 33.875 Djerba~Dscherba
+SiTripoli 13.187 32.895 Tripoli~Tripolis
+SiNocera 14.640 40.745 Nocera
+SiAmalfi 14.602 40.634 Amalfi
+SiRignano 15.587 41.678 Rignano
+SiMignano 13.985 41.405 Mignano
+SiNaples 14.255 40.848 Naples~Neapel
+SiAriano 15.089 41.153 Ariano
+SiThebes 23.317 38.320 Thebes~Theben
+SiConstantinople 28.980 41.005 Constantinople~Konstantinopel
+SiBrindisi 17.946 40.638 Brindisi
+SiCatania 15.087 37.502 Catania
+SiAlexandria 29.900 31.200 Alexandria
+SiMonreale 13.292 38.082 Monreale
+SiOtranto 18.490 40.147 Otranto
+SiLecce 18.172 40.352 Lecce
+SiThessalonica 22.950 40.640 Thessalonica~Thessalonike
+SiMilan 9.176 45.476 Milan, Sant’Ambrogio~Mailand, Sant’Ambrogio
+SiMessina 15.554 38.193 Messina
+SiJesi 13.244 43.523 Jesi
+SiLucera 15.337 41.507 Lucera
+SiFoggia 15.544 41.462 Foggia
+SiCastelDelMonte 16.271 41.085 Castel del Monte
+SiCastelFiorentino 15.190 41.640 Castel Fiorentino
+SiRavello 14.612 40.649 Ravello
