@@ -1,0 +1,9 @@
+# Nollig Castle
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|1300||~|-||poly:7.799876,50.047013 7.799698,50.047007 7.799400,50.047089 7.799199,50.047339 7.799347,50.047619 7.799722,50.047736 7.800158,50.047641 7.800341,50.047401 7.800207,50.047133
+g|9|1850||~|-||built:nollig_today,14
+h|1||||-||waters:60
+q|3||||-||streams:40;7.78901,50.04046 7.81053,50.04046 7.81053,50.05428 7.78901,50.05428
+r|2|1850||~|-||every:segment;residential,living_street,unclassified,tertiary,secondary,primary,trunk;40;7.78901,50.04046 7.81053,50.04046 7.81053,50.05428 7.78901,50.05428
+r|3|1850||~|-||every:segment;footway,path,pedestrian,steps,service,track;15;7.801502,50.046780 7.801019,50.046400 7.800346,50.046167 7.799585,50.046117 7.798852,50.046258 7.798259,50.046568 7.797896,50.047000 7.797818,50.047489 7.798038,50.047960 7.798521,50.048340 7.799194,50.048573 7.799955,50.048623 7.800688,50.048482 7.801281,50.048172 7.801644,50.047740 7.801722,50.047251
+f|0|1300||~|Nollig Castle|Burg Nollig|with:7.799756,50.047371,123|A tower above Lorch from about 1300. It was part of the defences of the town, not the seat of a lord.|Ein Turm über Lorch aus der Zeit um 1300. Er gehörte zur Befestigung der Stadt und war kein Herrensitz.
