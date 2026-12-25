@@ -22,7 +22,7 @@ final class RemoteTests: XCTestCase {
     private func focus(_ element:XCUIElement,_ direction:XCUIRemote.Button,in app:XCUIApplication,line:UInt=#line) {
         let current=app.descendants(matching:.any).matching(NSPredicate(format:"hasFocus == true")).firstMatch
         XCTAssertTrue(current.waitForExistence(timeout:30),"Nothing has the focus",line:line)
-        for _ in 0..<20 {
+        for _ in 0..<35 {
             guard element.exists else {remote.press(direction);continue}
             if element.hasFocus {return}
             let from=current.frame,to=element.frame
@@ -102,6 +102,9 @@ final class RemoteTests: XCTestCase {
         focus(app.buttons["Map"],.up,in:app)
         remote.press(.select)
         XCTAssertTrue(app.buttons["Routes"].waitForExistence(timeout:10))
+        let more=app.buttons["Show all 20"]
+        focus(more,.down,in:app)
+        remote.press(.select)
         let campaign=app.buttons.matching(NSPredicate(format:"label BEGINSWITH 'Trajan'")).firstMatch
         focus(campaign,.down,in:app)
         let years=app.staticTexts.matching(NSPredicate(format:"label CONTAINS ' – '")).firstMatch,before=years.label
@@ -365,6 +368,41 @@ final class RemoteTests: XCTestCase {
         sleep(4)
         XCTAssertEqual(europe.value as? String,"1")
         snapshot("Roads in Europe")
+    }
+
+    /// The switches stand in the groups of the website, and the plans of castles in folded lists within a folded list.
+    func testLayers() {
+        let app=launch("history",["-years","1600,1650"])
+        let map=app.buttons["Map"]
+        XCTAssertTrue(map.waitForExistence(timeout:15))
+        focus(map,.right,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["Places and monuments"].waitForExistence(timeout:20))
+        focus(app.buttons["Protestant"],.down,in:app)
+        snapshot("Groups")
+        func starting(_ text:String)->XCUIElement {app.buttons.matching(NSPredicate(format:"label BEGINSWITH %@",text)).firstMatch}
+        let castles=starting("Castles and palaces ·"),loire=starting("Castles of the Loire")
+        // The lists of maps and of plans begin short. The one that shows the castles once it is open is that of the plans.
+        XCTAssertFalse(castles.exists)
+        let all=app.buttons.matching(NSPredicate(format:"label BEGINSWITH 'Show all' AND hasFocus == true")).firstMatch
+        for _ in 0..<60 where !castles.exists {
+            remote.press(.down);usleep(300_000)
+            guard all.exists else {continue}
+            remote.press(.select);sleep(1)
+            if !castles.exists {remote.press(.select);sleep(1)}
+        }
+        XCTAssertTrue(castles.exists)
+        focus(castles,.up,in:app)
+        XCTAssertFalse(loire.exists)
+        remote.press(.select)
+        XCTAssertTrue(loire.waitForExistence(timeout:10))
+        snapshot("Castles")
+        let before=app.buttons.count
+        focus(loire,.down,in:app)
+        remote.press(.select)
+        sleep(2)
+        XCTAssertGreaterThan(app.buttons.count,before)
+        snapshot("Castles of the Loire")
     }
 
     /// The ice of both poles has one switch with a key, in the history and over the journeys, there also on an old map.
