@@ -144,5 +144,5 @@ export function gothicMap(draw){
       journeys,make('div','atlasHeading',german?'Gebiete':'Areas'),views)
     routes.controls(journeys,api)
   }
-  return {load,base,places,controls,controlsFirst:true,settle:routes.settle,pick:routes.pick,voyage:routes.voyage}
+  return {load,base,places,controls,settle:routes.settle,pick:routes.pick,voyage:routes.voyage}
 }

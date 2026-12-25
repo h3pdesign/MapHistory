@@ -1,6 +1,8 @@
-import {begin,free,read,shape,strength,vectors,town,write,veil} from './vectorMap.js'
+import {begin,beyond,free,read,shape,strength,vectors,town,write,veil} from './vectorMap.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
+import {outline} from './cover.js'
+import {shore} from './shore.js'
 
 // India in eleven periods: realms, places of the time and routes. The visible years choose the period.
 // scripts/india.py builds the data, data/campaigns/india.txt holds the routes and the years of each period.
@@ -24,6 +26,9 @@ export function choose(periods,years){
   })
   return best
 }
+// Realms of the west, which other maps draw when all show at once. The others lead over these maps, see cover.js.
+const west=new Set(['Persian Empire','Ghaznavids'])
+const own=(realm,view)=>!view.together||!west.has(realm.name[0])
 export function indiaMap(draw){
   const at=[0,0,0],campaigns=campaignMap(draw,'india')
   let map,detail,loading,wanted=false,note,shown=-1
@@ -41,7 +46,7 @@ export function indiaMap(draw){
       }
     }).catch(error=>{loading=null;throw error})
   }
-  // Fine coasts follow once the overview would look angular.
+  // Finer borders follow once the overview would look angular. They reach a little out to sea, and the coast of src/shore.js cuts them.
   function refine(){
     if(wanted)return
     wanted=true
@@ -62,10 +67,11 @@ export function indiaMap(draw){
     if(period!==shown){shown=period;caption()}
     if(period<0)return campaigns.base(ctx,now)
     if(size>40)refine()
+    const open=beyond(ctx,view),coast=fade&&shore(ctx,view,draw),fine=coast&&detail
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
-    if(fade)map.periods[period].realms.forEach((realm,i)=>{
-      const rings=(size>40&&detail?detail[period][i]:realm.rings).filter(seen)
+    const paint=pick=>map.periods[period].realms.forEach((realm,i)=>{
+      const rings=own(realm,view)?pick(fine?detail[period][i]:realm.rings).filter(seen):[]
       if(!rings.length)return
       ctx.beginPath()
       rings.forEach(ring)
@@ -73,7 +79,9 @@ export function indiaMap(draw){
       ctx.globalAlpha=alpha*.5;ctx.fillStyle=tints[realm.tint];ctx.fill('evenodd')
       ctx.globalAlpha=solid*.6*fade;ctx.strokeStyle=ink.border;ctx.lineWidth=.9;ctx.stroke()
     })
+    if(fade)fine?coast.on(paint):paint(rings=>rings)
     ctx.restore()
+    open()
     campaigns.base(ctx,now)
   }
   function places(ctx,view,boxes=[]){
@@ -122,7 +130,7 @@ export function indiaMap(draw){
     ctx.font=`600 ${letters}px ${serif}`
     if('letterSpacing' in ctx)ctx.letterSpacing=letters*.1+'px'
     for(const realm of map.periods[period].realms){
-      if(!realm.name[0]||size>400||!spot(realm,0))continue
+      if(!realm.name[0]||!own(realm,view)||view.cover?.has(realm)||size>400||!spot(realm,0))continue
       const [x,y]=at,text=realm.name[german()].toUpperCase(),whole=ctx.measureText(text).width,room=realm.reach*size*1.5
       const words=whole>room*.6?text.split(' '):[text],wide=Math.max(...words.map(word=>ctx.measureText(word).width)),tall=words.length*letters*1.15
       if(wide>room)continue
@@ -153,5 +161,9 @@ export function indiaMap(draw){
     host.append(key)
     caption()
   }
-  return {load,base,places,controls}
+  function cover(years,size){
+    const i=map&&years&&years[1]-years[0]<=900?choose(map.periods,years):-1,now=map?.periods[i],kept=size>40&&detail?'fine':'rough'
+    if(now)return outline((now.led??={})[kept]??=now.realms.flatMap((r,n)=>west.has(r.name[0])?[]:kept==='fine'?detail[i][n]:r.rings))
+  }
+  return {load,base,places,controls,cover}
 }

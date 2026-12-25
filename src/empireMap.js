@@ -55,17 +55,17 @@ const dated=(year,german)=>year<0?-year+(german?' v. Chr.':' BCE'):String(year)
 export function empireMap(draw,folder,usual,look=byzantine){
   const {tints,shades,names,keys,main=folder==='ottoman'?4:1}=look
   const at=[0,0,0],campaigns=campaignMap(draw,folder,look.most,undefined,look.lead),{city}=look
-  let map,detail,loading,wanted=false
+  let map,detail,loading,shared,wanted=false
   function load(){
     return loading??=Promise.all([read(folder+'/map'),campaigns.load()]).then(([data])=>{
       // Outlines shared by several periods stand in a list, and the realms hold their numbers.
-      const shared=data.shapes?.map(r=>shape(r,data.unit||100))
+      const outlines=data.shapes?.map(r=>shape(r,data.unit||100))
       map={
         land:data.land.map(r=>shape(r,1000)),
         periods:data.periods.flatMap(p=>look.faith?byFaith(p,r=>r[4],(r,kind)=>Object.assign([...r],{4:kind})):[p]).map(p=>({...p,
           cover:p.cover?.length?{...area(p.cover.map(r=>shape(r,100))),plain:true}:null,
           realms:p.realms.map(([en,de,lon,lat,kind,tint,rings])=>{
-            const shapes=rings.map(r=>shared?shared[r]:shape(r,1000))
+            const shapes=rings.map(r=>outlines?outlines[r]:shape(r,1000))
             return {name:[en,de],kind,tint,rings:shapes,points:[lon,lat],reach:Math.max(0,...shapes.map(r=>r.reach))}
           }),
           provinces:p.provinces.map(([en,de,lon,lat])=>({name:[en,de],points:[lon,lat]}))
@@ -86,8 +86,9 @@ export function empireMap(draw,folder,usual,look=byzantine){
     const same=map.periods.filter(p=>p.year===period.year)
     if(period.asked)return
     for(const p of same)p.asked=true
-    read(folder+'/'+period.year).then(data=>{
-      const lines=data.lines.map(line=>{
+    // Lines of many periods stand once in shared.json and come first in the numbers.
+    read(folder+'/'+period.year).then(async data=>{
+      const lines=[...data.shared?await(shared??=read(folder+'/shared')):[],...data.lines].map(line=>{
         let x=0,y=0
         return Array.from({length:line.length/2},(_,i)=>[(x+=line[i*2])/1000,(y+=line[i*2+1])/1000])
       })
@@ -97,7 +98,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
         for(const p of same)p.realms[i].fine=fine
       })
       draw()
-    }).catch(()=>{for(const p of same)p.asked=false})
+    }).catch(()=>{for(const p of same)p.asked=false;shared=null})
   }
   // Among other maps a country shows its own lands only, when look.own is set. As a function of the class and
   // the period it leaves out what another map of these years draws.

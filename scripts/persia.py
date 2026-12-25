@@ -19,6 +19,7 @@ import numpy as np
 import shapely
 from shapely.geometry import LineString,Polygon,box,shape
 from shapely.ops import linemerge,polygonize,unary_union
+from realms import HAND,coarse,fine
 
 root=Path(__file__).resolve().parents[1]
 source,out=Path(sys.argv[1]),root/'public/persia'
@@ -27,7 +28,7 @@ window=box(18.7,8,90,49)
 records={}
 for f in json.load(open(source/'cliopatria.geojson'))['features']:
     p=f['properties']
-    if p['Type']=='POLITY' and p['FromYear']<=-30 and p['ToYear']>=-560:
+    if p['Type']=='POLITY' and p['FromYear']<=-30 and p['ToYear']>=-560 or p['Name'] in HAND:
         records.setdefault(p['Name'],[]).append((p['FromYear'],p['ToYear'],f['geometry']))
 
 def src(year,*names):
@@ -35,11 +36,8 @@ def src(year,*names):
     assert len(found)==len(names),(year,names)
     return unary_union(found)
 
-# Areas set by hand after the standard accounts.
-persis=Polygon([(50,30.6),(51.2,31.6),(54.5,31.4),(57.5,28.6),(57.2,26),(50,26)])
-# The Indus lands: Gandhara, the Panjab up to the Hyphasis, and Sind down to the sea.
-indus=Polygon([(66.3,24.6),(66.9,26.5),(67.6,28.6),(69,31),(70,33.2),(71,34.8),(73.2,35),(74.6,33.4),(75.8,31.9),(74.6,30.6),(72.2,29.2),(70.6,27.6),(69.6,25.8),(69.2,23.9),(67.5,23.5)])
-west_indus=Polygon([(66.3,24.6),(66.9,26.5),(67.6,28.6),(69,31),(70,33.2),(71,34.8),(73.2,35),(73.4,33.6),(72.2,32),(71,30),(70,28.2),(69.4,25.8),(69.2,23.9),(67.5,23.5)])
+# Areas set by hand after the standard accounts. scripts/asia.py lays them along rivers and ridges.
+persis,indus,west_indus=[src(year,name) for name,(year,_) in HAND.items()]
 west_of=lambda x:box(-20,0,x,60)
 hellas=lambda y,*more:src(y,'Greek City-States',*more)
 
@@ -273,6 +271,7 @@ def rings(area,unit,least):
     return [r for r in found if len(r)>6]
 # The source draws borders as steps of its grid.
 def smooth(line):
+    if fine(line):return line
     points=np.array(line.simplify(.09).coords)
     for _ in range(3):
         if len(points)<3:break
@@ -322,7 +321,7 @@ if __name__=='__main__':
     with ProcessPoolExecutor() as pool:every=list(pool.map(fit,[realms for *_,realms in states]))
     for (first,last,year,_),fitted in zip(states,every):
         sets={}
-        for name,unit,tolerance,least in (('map',1000,.035,.02),('detail',5000,.004,.0015)):
+        for name,unit,tolerance,least in (('map',1000,.15,.02),('detail',5000,.006,.0015)):
             simple=shapely.coverage_simplify(shapely.set_precision([a for _,a in fitted],1e-5),tolerance)
             sets[name]=[rings(polygons(a),unit,least) for a in simple]
         write(f'detail{year}',sets['detail'])
@@ -335,7 +334,7 @@ if __name__=='__main__':
         result.append([first,last,year,realm_rows])
         print(year,[(r[0],len(r[5])) for r in realm_rows],(out/f'detail{year}.json').stat().st_size//1024,'KB')
     place=lambda text:[float(v) for v in text.split(',')]
-    write('map',dict(states=result,
+    write('map',dict(states=coarse(result,5),
         lands=[[en,de,*place(at),int(a),int(b)] for en,de,at,a,b in rows(lands)],
         towns=[[int(r[0]),r[1],r[2],*place(r[3]),*(map(int,r[4:]) if r[4:] else (-560,-30))] for r in rows(towns)],
         road=[-547,-330,'Royal Road','Königsstraße',flat(road,1000)]))

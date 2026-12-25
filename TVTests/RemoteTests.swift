@@ -22,7 +22,7 @@ final class RemoteTests: XCTestCase {
     private func focus(_ element:XCUIElement,_ direction:XCUIRemote.Button,in app:XCUIApplication,line:UInt=#line) {
         let current=app.descendants(matching:.any).matching(NSPredicate(format:"hasFocus == true")).firstMatch
         XCTAssertTrue(current.waitForExistence(timeout:30),"Nothing has the focus",line:line)
-        for _ in 0..<20 {
+        for _ in 0..<35 {
             guard element.exists else {remote.press(direction);continue}
             if element.hasFocus {return}
             let from=current.frame,to=element.frame
@@ -102,6 +102,9 @@ final class RemoteTests: XCTestCase {
         focus(app.buttons["Map"],.up,in:app)
         remote.press(.select)
         XCTAssertTrue(app.buttons["Routes"].waitForExistence(timeout:10))
+        let more=app.buttons["Show all 20"]
+        focus(more,.down,in:app)
+        remote.press(.select)
         let campaign=app.buttons.matching(NSPredicate(format:"label BEGINSWITH 'Trajan'")).firstMatch
         focus(campaign,.down,in:app)
         let years=app.staticTexts.matching(NSPredicate(format:"label CONTAINS ' – '")).firstMatch,before=years.label
@@ -211,7 +214,7 @@ final class RemoteTests: XCTestCase {
         }
     }
     func testLandBattles() {
-        open(["marengo","austerlitz","jena","eylau","wagram","salamanca","borodino","leipzig","waterloo",
+        open(["lutzen","nordlingen","marengo","austerlitz","jena","eylau","wagram","salamanca","borodino","leipzig","waterloo",
                    "gravelotte","sedan"])
     }
     func testSeaBattles() {
@@ -346,6 +349,82 @@ final class RemoteTests: XCTestCase {
             XCTAssertEqual(faith.value as? String,"1")
             XCTAssertTrue(app.staticTexts[name=="Catholic" ? "Several side by side":"Lutheran"].exists)
             snapshot(name)
+        }
+    }
+
+    /// The roads of Europe wait behind a switch of their own, the others show at first.
+    func testRoads() {
+        let app=launch("history",["-years","120,121"])
+        let map=app.buttons["Map"]
+        XCTAssertTrue(map.waitForExistence(timeout:15))
+        focus(map,.right,in:app)
+        remote.press(.select)
+        let europe=app.buttons["Roads in Europe"],elsewhere=app.buttons["Roads elsewhere"]
+        XCTAssertTrue(europe.waitForExistence(timeout:20))
+        XCTAssertEqual(elsewhere.value as? String,"1")
+        XCTAssertEqual(europe.value as? String,"0")
+        focus(europe,.down,in:app)
+        remote.press(.select)
+        sleep(4)
+        XCTAssertEqual(europe.value as? String,"1")
+        snapshot("Roads in Europe")
+    }
+
+    /// The switches stand in the groups of the website, and the plans of castles in folded lists within a folded list.
+    func testLayers() {
+        let app=launch("history",["-years","1600,1650"])
+        let map=app.buttons["Map"]
+        XCTAssertTrue(map.waitForExistence(timeout:15))
+        focus(map,.right,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["Places and monuments"].waitForExistence(timeout:20))
+        focus(app.buttons["Protestant"],.down,in:app)
+        snapshot("Groups")
+        func starting(_ text:String)->XCUIElement {app.buttons.matching(NSPredicate(format:"label BEGINSWITH %@",text)).firstMatch}
+        let castles=starting("Castles and palaces ·"),loire=starting("Castles of the Loire")
+        // The lists of maps and of plans begin short. The one that shows the castles once it is open is that of the plans.
+        XCTAssertFalse(castles.exists)
+        let all=app.buttons.matching(NSPredicate(format:"label BEGINSWITH 'Show all' AND hasFocus == true")).firstMatch
+        for _ in 0..<60 where !castles.exists {
+            remote.press(.down);usleep(300_000)
+            guard all.exists else {continue}
+            remote.press(.select);sleep(1)
+            if !castles.exists {remote.press(.select);sleep(1)}
+        }
+        XCTAssertTrue(castles.exists)
+        focus(castles,.up,in:app)
+        XCTAssertFalse(loire.exists)
+        remote.press(.select)
+        XCTAssertTrue(loire.waitForExistence(timeout:10))
+        snapshot("Castles")
+        let before=app.buttons.count
+        focus(loire,.down,in:app)
+        remote.press(.select)
+        sleep(2)
+        XCTAssertGreaterThan(app.buttons.count,before)
+        snapshot("Castles of the Loire")
+    }
+
+    /// The ice of both poles has one switch with a key, in the history and over the journeys, there also on an old map.
+    func testIce() {
+        for (page,arguments) in [("history",["-years","1950,2020","-at","10,80,2"]),("expeditions",["-at","10,78,2"])] {
+            let app=launch(page,arguments)
+            let map=app.buttons["Map"]
+            XCTAssertTrue(map.waitForExistence(timeout:15))
+            focus(map,.right,in:app)
+            remote.press(.select)
+            let ice=app.buttons["Ice"]
+            XCTAssertTrue(ice.waitForExistence(timeout:20))
+            XCTAssertFalse(app.staticTexts["Ice shelf"].exists)
+            focus(ice,.down,in:app)
+            remote.press(.select)
+            XCTAssertTrue(app.staticTexts["Ice shelf"].waitForExistence(timeout:20))
+            XCTAssertEqual(ice.value as? String,"1")
+            sleep(4)
+            snapshot("Ice "+page)
+            remote.press(.select)
+            XCTAssertTrue(app.staticTexts["Ice shelf"].waitForNonExistence(timeout:10))
+            app.terminate()
         }
     }
 

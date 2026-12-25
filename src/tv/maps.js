@@ -12,6 +12,8 @@ import {greatWall} from '../greatWall.js'
 import {confessions,keys as faithNames,tints} from '../confessions.js'
 import {railways} from '../railways.js'
 import {roads} from '../roads.js'
+import {ice,iceSwitch,polar} from '../ice.js'
+import {islands} from '../islands.js'
 import {periodMap} from '../periodMap.js'
 import {hasEmpire,withEmpire} from '../empireBorder.js'
 import {highlight,nearby,routeCard} from '../routeCard.js'
@@ -30,7 +32,7 @@ for(const city of cities)delete city.relief
 export const info=()=>({
   groups:areaGroups.map(({name,areas})=>({name,areas:areas.map(({id,name,view,years})=>{
     const entry=entries.find(m=>m.area?.id===id)
-    return {id,name,view,years,map:entry?.load&&entry.id,box:entry?.box,span:entry?.span,related:related(id).map(({area,side})=>({id:area.id,side}))}
+    return {id,name,view,years,map:entry?.load&&entry.id,box:entry?.box,span:entry?.span,ice:id==='A'||polar(entry)||undefined,related:related(id).map(({area,side})=>({id:area.id,side}))}
   })})),
   maps:Object.entries(groups).map(([id,name])=>({name,maps:maps.filter(m=>m.group===id).map(({id,label,credit})=>({id,label,credit}))})),
   closeUps:entries.flatMap(m=>m.closeUps||[]),
@@ -41,7 +43,7 @@ export const info=()=>({
 const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
 let quiet=false
 const draw=()=>{if(!quiet)native.redraw()}
-const layers=new Map(),arriving={},ground=plans(draw),waters=aqueducts(draw),wall=hadriansWall(draw),greatwall=greatWall(draw),ways=roads(draw),tracks=railways(draw),churches=confessions(draw),grid=graticule()
+const layers=new Map(),arriving={},ground=plans(draw),waters=aqueducts(draw),wall=hadriansWall(draw),greatwall=greatWall(draw),ways=roads(draw),tracks=railways(draw),churches=confessions(draw),frost=ice(draw),grid=graticule()
 let frame={},scene,rivers,chosen=null,controlled=''
 
 function prepare(id){
@@ -119,14 +121,24 @@ export function picture(next){
     quiet=false
   }
   frame=next
-  const {w,h,dpr,globe,lon,lat,tilt,scale,alpha,noRoutes,noRoads,europeRoads,noSmall,rails,faiths,zoom,river,history,foot}=frame,years=history?frame.years:null,layer=layerOf(frame.chart)
+  const {w,h,dpr,globe,lon,lat,tilt,scale,alpha,noRoutes,noRoads,europeRoads,noSmall,rails,faiths,zoom,river,history,foot}=frame,cold=frame.ice?.length?frame.ice:null,years=history?frame.years:null,layer=layerOf(frame.chart)
   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)
   ctx.setTransform(dpr,0,0,dpr,0,0)
-  if(!layer){flush();return {credit:'',ready:false,canvas:canvas.canvas.id}}
+  showIce(cold)
+  // The expeditions show the ice on the bare globe and on old maps too.
+  const bare=!layer&&!history&&cold&&!charts[frame.chart]
+  if(!layer&&!bare){flush();return {credit:'',ready:false,canvas:canvas.canvas.id}}
   const projection=globe?geoOrthographic().rotate([-lon,-lat]):geoProjection((a,b)=>{const [x,y]=geoNaturalEarth1Raw(a,b);return [x,y*Math.cos(tilt)]}).rotate([-lon,0]).center([0,lat])
   projection.scale(scale).translate([w/2,h/2]).clipExtent([[0,0],[w,h]])
-  const theme=charts[frame.chart].id?charts[frame.chart]:null
-  const view=scene={projection,globe,lon,lat,tilt,turned:0,w,h,alpha,years,noRoutes,noRoads,europeRoads,rails:history&&rails,faiths:history&&faiths,noSmall:history&&noSmall,opened:chosen?.place,foot,theme,marks:[],towns:[],spots:[],moving:false}
+  const theme=charts[frame.chart]?.id?charts[frame.chart]:null
+  const view=scene={projection,globe,lon,lat,tilt,turned:0,w,h,alpha,years,noRoutes,noRoads,europeRoads,ice:cold,rails:history&&rails,faiths:history&&faiths,noSmall:history&&noSmall,opened:chosen?.place,foot,theme,marks:[],towns:[],spots:[],moving:false}
+  if(bare){
+    const whole={...view,alpha:1}
+    frost.base(ctx,whole);frost.places(ctx,whole)
+    flush()
+    return {credit:'',ready:true,canvas:canvas.canvas.id}
+  }
+  if(lat>50)view.islands=islands(view,draw)
   if(history){view.city=ground.here(view);view.covers=ground.covers(view)}
   if(zoom>1.8){
     ctx.save()
@@ -142,11 +154,13 @@ export function picture(next){
   ctx.lineJoin=ctx.lineCap='round'
   let done=false
   view.roads=(ctx,armies)=>{if(!done){done=true;churches.base(ctx,view);ways.base(ctx,view,armies);tracks.base(ctx,view)}}
+  frost.base(ctx,view)
   layer.base(ctx,view)
   view.roads(ctx)
   if(history){waters.base(ctx,view);wall.base(ctx,view);greatwall.base(ctx,view);ground.base(ctx,view)}
   if(chosen&&!chosen.place)highlight(ctx,view,view.marks,chosen)
   const boxes=frame.boxes.map(([a,b,c,d,text])=>Object.assign([a,b,c,d],{text}))
+  if(!view.city)frost.places(ctx,view,boxes)
   if(!history||!ground.places(ctx,view,boxes)||layer.ownNames)layer.places(ctx,view,boxes)
   tracks.places(ctx,view,boxes)
   ways.places(ctx,view,boxes)
@@ -157,8 +171,25 @@ export function picture(next){
 }
 
 // The buttons and keys of the maps -----------------------------------------------------------------
-const panel=make('div'),card=make('div')
-panel.rooted=card.rooted=true
+const panel=make('div'),card=make('div'),frozen=make('div')
+panel.rooted=card.rooted=frozen.rooted=true
+// What the colours of the ice mean. The app has the switch itself.
+const iceKey=iceSwitch(()=>{})
+let iceShown
+{
+  const tags=make('div')
+  tags.append(...iceKey.key.children.filter(e=>e.tagName==='span'))
+  iceKey.key.prepend(tags)
+}
+function showIce(years){
+  const now=years&&years+language
+  if(now===iceShown)return
+  iceShown=now
+  const [input]=iceKey.label.children
+  if(input.checked!==!!years){input.checked=!!years;input.onchange()}
+  iceKey.show(years)
+  frozen.replaceChildren(...years?[iceKey.key]:[])
+}
 let asked=0,wanted=null
 const say=message=>native.post(JSON.stringify(message))
 const api={
@@ -247,7 +278,7 @@ onChange(()=>{
   setTimeout(()=>{
     due=false
     pressable.clear()
-    const text=JSON.stringify({panel:describe(panel),card:card.childElementCount?{...describe(card),tone:card.children[0].style['--tone']}:null})
+    const text=JSON.stringify({panel:describe(panel),ice:frozen.childElementCount?describe(frozen):null,card:card.childElementCount?{...describe(card),tone:card.children[0].style['--tone']}:null})
     if(text!==said){said=text;flush();native.post(text)}
   })
 })

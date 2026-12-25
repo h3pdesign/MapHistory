@@ -5,6 +5,7 @@ import {trail,writeAlong} from './routeLabels.js'
 import {soften} from './planEdges.js'
 import {cathedrals} from './cathedralPlans.js'
 import {softFrame} from './softEdge.js'
+import {around,drawAround,fading,openEdges,openEnds,softGround} from './landscape.js'
 import {castlePlans} from './castlePlans.js'
 import {moments,siege,year as siegeYear} from './dybbol.js'
 
@@ -25,6 +26,8 @@ import {moments,siege,year as siegeYear} from './dybbol.js'
 //   also   more buttons within the plan, each a name and a view
 // A map that draws some parts of a city itself lists their English names in view.without.
 export const regions={italy:['Italy','Italien'],malta:['Malta','Malta'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],gulf:['The Gulf','Persischer Golf'],egypt:['Egypt','Ägypten'],mesopotamia:['Mesopotamia','Mesopotamien'],persia:['Persia','Persien'],africa:['North Africa','Nordafrika'],west:['Western Europe','Westeuropa'],north:['Central Europe','Mitteleuropa'],nordic:['Scandinavia','Skandinavien'],eastern:['Eastern Europe','Osteuropa'],maya:['The Maya','Die Maya'],mexico:['Aztecs and central Mexico','Azteken und Zentralmexiko'],inca:['The Inca','Die Inka'],northamerica:['North America','Nordamerika'],siam:['Khmer Empire and Thailand','Khmer-Reich und Thailand'],hansecoast:['Hanseatic towns: the coast','Hansestädte: Küste'],hansesaxony:['Hanseatic towns: Saxony to Silesia','Hansestädte: Sachsen bis Schlesien'],hansewest:['Hanseatic towns: Westphalia and Rhine','Hansestädte: Westfalen und Rhein'],hansenl:['Hanseatic towns: Netherlands and Meuse','Hansestädte: Niederlande und Maas'],monasteries:['Monasteries','Klöster'],loire:['Castles of the Loire','Schlösser der Loire'],castlesDenmark:['Castles of Denmark','Burgen und Schlösser in Dänemark'],castlesGermany:['Castles of Germany','Burgen und Schlösser in Deutschland'],castlesFrance:['Castles of France','Burgen und Schlösser in Frankreich'],castlesBritain:['Castles of Britain and Ireland','Burgen und Schlösser der Britischen Inseln'],castlesLow:['Castles of the Low Countries','Burgen und Schlösser der Niederlande und Belgiens'],castlesIberia:['Castles of Spain and Portugal','Burgen und Schlösser in Spanien und Portugal'],castlesItaly:['Castles of Italy','Burgen und Schlösser in Italien'],castlesAlps:['Castles of the Alps','Burgen und Schlösser der Alpenländer'],castlesCentral:['Castles of Central Europe','Burgen und Schlösser in Ostmitteleuropa'],castlesBalkans:['Castles of the Balkans','Burgen auf dem Balkan'],castlesNorth:['Castles of Scandinavia and Finland','Burgen und Schlösser in Schweden, Norwegen und Finnland'],castlesEast:['Castles of the Baltic and Eastern Europe','Burgen und Schlösser im Baltikum und in Osteuropa'],castlesCrusaders:['Castles of the crusades','Burgen der Kreuzzugszeit'],cathedrals:['Gothic churches','Gotische Kirchen'],australia:['Australia','Australien']}
+// Regions that share one folded part of the list where there are several of them.
+const families=[[/^hanse/,['Hanseatic towns','Hansestädte']],[/^(loire|castles)/,['Castles and palaces','Burgen und Schlösser']]]
 export const cities=[
   {id:'rome',relief:true,region:'italy',name:['Rome','Rom'],view:[12.488,41.892,2300],box:[12.44,41.86,12.55,41.93],span:[-753,2026],usual:320},
   {id:'alexandria',region:'egypt',name:['Alexandria','Alexandria'],view:[29.899,31.197,1900],box:[29.84,31.14,29.97,31.23],span:[-331,1303],usual:200},
@@ -580,17 +583,19 @@ function cutAt({items,unit=1e6},box){
 }
 // What the card of a part says.
 export const openPart=(row,unit)=>({...unpack([row],unit)[0],theme})
-export function unpack(items,unit=1e6,straight=false){
+// faded: also with the ends of streets apart, see landscape.js.
+export function unpack(items,unit=1e6,straight=false,faded=false){
   let quarter=0
   const outline=points=>measured(points,unit)
   // Water lies on the tint of a quarter, but where a plan has ancient land in the water, the tint covers both.
   const land=items.some(([kind])=>kind==='i'),depth=({kind,areas})=>kind==='j'&&areas.length&&!land?order.indexOf('v')+.5:order.indexOf(kind)
-  return soften(items.map(row=>{
+  const made=soften(items.map(row=>{
     const [kind,rank,from,to,certainty,en,de,lon,lat,half,areas,lines,note]=row
     return {row,kind,rank,certainty,tint:kind==='j'&&areas.length?quarters[quarter++%quarters.length]:null,name:[en,de],points:[lon,lat],half,
       areas:areas.map(r=>flat(r,unit)),lines:lines.map(r=>flat(r,unit)),
       about:{names:[en,de],dates:spell(from,to),text:[0,1].map(i=>[what[kind]?.[i],sure[certainty]?.[i],note?.[i]].filter(Boolean).join(' · ')),colour:fills[kind]||ink.wall}}
-  }),straight).map(item=>({...item,areas:item.areas.map(outline),lines:item.lines.map(outline)})).sort((a,b)=>depth(a)-depth(b))
+  }),straight)
+  return (faded?openEnds(made,unit):made).map(item=>({...item,areas:item.areas.map(outline),lines:item.lines.map(outline)})).sort((a,b)=>depth(a)-depth(b))
 }
 // Where the remains of sites.txt lie.
 const ancient=[-12,20,50,58]
@@ -610,7 +615,7 @@ export function plans(draw){
     }
     return files[name]
   }
-  const city=(data,{box,straight})=>({cut:cutAt(data,box),items:unpack(data.items,data.unit,straight),ruins:data.ruins.map(([years,rings,walls])=>({years:[0,0,...years],rings:rings.flat().map(r=>shape(r,1e6)),walls:walls.map(w=>shape(w,1e6))}))})
+  const city=(data,{box,straight})=>({cut:cutAt(data,box),items:unpack(data.items,data.unit,straight,true),ruins:data.ruins.map(([years,rings,walls])=>({years:[0,0,...years],rings:rings.flat().map(r=>shape(r,1e6)),walls:walls.map(w=>shape(w,1e6))}))})
   const cell=data=>data.map(site=>({items:unpack(site.items),ruins:[{years:[],rings:[],walls:site.walls.map(w=>shape(w,1e6))}],plain:site.plain.map(([kind,rings])=>({kind,rings:rings.map(r=>shape(r,1e6))}))}))
   const sizeOf=view=>view.projection.scale()*Math.PI/180
   // The city whose plan fills the view.
@@ -687,12 +692,36 @@ export function plans(draw){
     }
     return list
   }
+  // Castles and monasteries that stand by themselves have a file with the land around them, for a box this much larger.
+  const landscape=/^(castles|loire|monasteries)/,AROUND=1.7,today=[' · woods, fields and roads around as today',' · Wald, Felder und Wege ringsum wie heute']
+  const landed=city=>(landscape.test(city.region)||city.id==='krak')&&!city.inside
+  function land({city}){
+    if(!landed(city))return
+    const data=file('around/'+city.id,around)
+    if(!data)return
+    const [w,s,e,n]=city.box,x=(w+e)/2,y=(s+n)/2,box=[x-(e-w)/2*AROUND,y-(n-s)/2*AROUND,x+(e-w)/2*AROUND,y+(n-s)/2*AROUND]
+    return {data,box}
+  }
   const fought=({city,year})=>city?.days?.year===year
   function base(screen,view){
     const list=scene(view),city=list.filter(part=>part.city),others=list.filter(part=>!part.city)
     // Rivers and suburbs go on beyond a plan, so it fades out at its border.
-    if(city.length){const {ctx,finish}=softFrame(screen,view,city[0].city.box,city[0].cut);paint(ctx,view,city);finish();if(fought(city[0]))fight.base(screen,view)}
+    if(city.length){
+      const wide=land(city[0])
+      if(wide){const {ctx,finish}=softFrame(screen,view,wide.box,[true,true,true,true],.4);drawAround(ctx,view,wide.data,strength(view.alpha)*Math.min(1,(sizeOf(view)-near)/1200+.25),ink);finish()}
+      const {ctx,finish}=softFrame(screen,view,city[0].city.box,city[0].cut);paint(ctx,view,city);finish()
+      if(fought(city[0]))fight.base(screen,view)
+    }
     if(others.length)paint(screen,view,others)
+  }
+  // The open edges of the grounds that stand, kept until others do.
+  const open=new WeakMap()
+  function edgesOf(part,ground){
+    const {items}=part,key=ground.map(i=>items.indexOf(i)).join()+(part.year!==undefined?'':'*')
+    let known=open.get(items)
+    if(!known)open.set(items,known=new Map())
+    if(!known.has(key))known.set(key,openEdges(ground,items.filter(i=>shown(i,part))))
+    return known.get(key)
   }
   function paint(ctx,view,list){
     const {size,seen,line,ring,place}=begin(ctx,view),solid=strength(view.alpha),fade=Math.min(1,(size-near)/1200+.25)
@@ -712,6 +741,13 @@ export function plans(draw){
     const fill=(colour,opacity)=>{ctx.globalAlpha=solid*fade*opacity;ctx.fillStyle=colour;ctx.fill('evenodd')}
     // Metres on the screen, for streets and walls.
     const metre=size/111195,edge=Math.min(1,size/16000)
+    // The ends of streets and streams in the open fade away. From afar and on the move they are left out.
+    const ends=({tails},colour,width,opacity)=>{
+      if(!tails||metre<.08||view.moving&&metre<.3)return
+      ctx.lineCap='butt'
+      for(const [step,strong] of fading(metre))if(trace(tails[step],solidLine))stroke(colour,width,opacity*strong)
+      ctx.lineCap=view.moving?'butt':'round'
+    }
     // New ground spreads from the middle of the city, with a soft edge.
     const spreading=({at,reach},colour)=>{
       const [x,y]=view.projection(at),r=reach*size,paint=ctx.createRadialGradient(x,y,0,x,y,r)
@@ -731,9 +767,22 @@ export function plans(draw){
         }
         for(const {kind,rings} of plain)if(trace(rings,ring)){fill(fills[kind],.7);stroke(ink.stone,edge*.7)}
       }
+      // The ground of a city is drawn as one, below all but the bare land.
+      const ground=city&&items.filter(i=>i.kind==='g'&&i.rank!==8&&i.areas.length&&shown(i,part)&&!part.hides?.(i))
+      let grounded=!ground?.length
+      const lay=()=>{
+        grounded=true
+        ctx.globalAlpha=solid*fade*.9
+        softGround(ctx,view,ground,edgesOf(part,ground),item=>part.growth&&part.since!=null&&added(item,part)?spreading(part.growth,ink.ground):ink.ground)
+      }
       for(const item of items){
         const {kind,certainty,areas,lines}=item
         if(!shown(item,part)||part.hides?.(item))continue
+        if(!grounded&&kind!=='g')lay()
+        if(kind==='g'&&item.rank!==8&&city){
+          if(part.since!=null&&!part.growth&&added(item,part)&&trace(areas,ring))stroke(ink.fresh,1.6)
+          continue
+        }
         // Remains without a name lie on the ground and below the monuments.
         if(bare&&order.indexOf(kind)>order.indexOf('r'))remains()
         ctx.setLineDash(certainty===2?[5,4]:[])
@@ -766,7 +815,7 @@ export function plans(draw){
             stroke(ink.text,edge,.8)
           }
         }
-        if(lines.length&&trace(lines,certainty===2?item=>line(item):solidLine)){
+        if(lines.length&&trace(item.body||lines,certainty===2?item=>line(item):solidLine)){
           if(kind==='L'){
             if(metre>1.2)stroke(ink.stone,Math.min(1.3,.3*metre),Math.min(.75,metre/4))
             continue
@@ -774,13 +823,20 @@ export function plans(draw){
           if(kind==='r'){
             const wide=streetWide(item.rank,metre),faint=item.rank<3?1:Math.min(1,.35+metre*2)
             const plain=view.moving&&wide<2&&lines.length>300
-            if(certainty<2)stroke(ink.kerb,wide+(plain?.6:1.4),faint)
-            if(!plain)stroke(certainty<2?ink.street:ink.kerb,wide,faint)
+            const kerb=certainty<2&&[ink.kerb,wide+(plain?.6:1.4),faint],top=!plain&&[certainty<2?ink.street:ink.kerb,wide,faint]
+            if(kerb)stroke(...kerb)
+            if(top)stroke(...top)
+            if(kerb)ends(item,...kerb)
+            if(top)ends(item,...top)
           }else if(kind==='q'&&aqueducts.has(city?.id)){
             const wide=Math.max(1.4,Math.min(4,3*metre))
             stroke(aqueduct.wall,wide+1.8);stroke(aqueduct.water,wide)
           }else if(kind==='i'||kind==='h'&&areas.length)stroke(ink.shore,1.1,.8)
-          else if(kind==='q'||kind==='h')stroke(ink.water,Math.max(1.3,Math.min(5,4*metre)))
+          else if(kind==='q'||kind==='h'){
+            const pen=[ink.water,Math.max(1.3,Math.min(5,4*metre)),1]
+            stroke(...pen)
+            ends(item,...pen)
+          }
           else if(kind==='w'){stroke(ink.halo,Math.max(3,Math.min(9,6*metre)),.8);stroke(ink.wall,wallWide(metre))}
           else if(kind==='e')stroke(ink.rail,Math.max(.8,Math.min(2.6,2*metre)),.75)
           else stroke(ink.stone,Math.max(1.2,Math.min(4,3*metre)))
@@ -788,6 +844,7 @@ export function plans(draw){
         }
       }
       ctx.setLineDash([])
+      if(!grounded)lay()
       if(bare)remains()
     }
     ctx.restore()
@@ -858,8 +915,8 @@ export function plans(draw){
     return Boolean(main)
   }
   function caption(found,german){
-    const {year,note,region}=found,then=nameIn(found,year,german),more=note?' · '+note[german]:'',faint=region==='cathedrals'?rising:pale
-    return german?`${then} um ${dated(year,1)}${more} · ${faint[1]}`:`${then} around ${dated(year,0)}${year>0?' CE':''}${more} · ${faint[0]}`
+    const {year,note,region}=found,then=nameIn(found,year,german),more=note?' · '+note[german]:'',faint=region==='cathedrals'?rising:pale,round=landed(found)?today[Number(Boolean(german))]:''
+    return german?`${then} um ${dated(year,1)}${more} · ${faint[1]}${round}`:`${then} around ${dated(year,0)}${year>0?' CE':''}${more} · ${faint[0]}${round}`
   }
   // A button for each plan within the map in use.
   function controls(host,api,{box=[-180,-90,180,90],span=[-Infinity,Infinity],plans=span}){
@@ -899,12 +956,22 @@ export function plans(draw){
     if(found.length<=few)return host.append(row(found))
     const fold=(name,content)=>{const part=make('details','','planRegion');part.append(make('summary',name),content);return part}
     // Many plans are folded up by region.
+    const parents=new Map()
     for(const [id,name] of Object.entries(regions)){
       const group=found.filter(c=>c.region===id)
       if(!group.length)continue
       const part=fold(`${name[german]} · ${group.length}`,row(group))
       part.open=group.length===found.length
-      host.append(part)
+      const family=families.find(([test])=>test.test(id)),all=family&&found.filter(c=>family[0].test(c.region))
+      if(!family||all.length===group.length)host.append(part)
+      else{
+        if(!parents.has(family)){
+          const parent=fold(`${family[1][german]} · ${all.length}`,part)
+          parent.open=all.length===found.length
+          parents.set(family,parent)
+          host.append(parent)
+        }else parents.get(family).append(part)
+      }
       if(id!=='egypt')continue
       const more=make('div')
       part.append(more)

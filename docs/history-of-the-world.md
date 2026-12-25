@@ -14,6 +14,17 @@ Under **Base map**, choose [ancient Egypt](historical-maps.md#ancient-egypt), [M
 | 1844 | [Society for the Diffusion of Useful Knowledge, Europe](https://commons.wikimedia.org/wiki/File:1844_SDUK_Map_EUROPE_From_The_Society_for_the_Diffusion_of_Useful_Knowledge_London.jpg) |
 | 1912 | [Rand McNally, New Library Atlas Map of Europe](https://www.loc.gov/item/2007627462/), Library of Congress |
 
+## The panel
+
+Below the choice of the region the panel has four pages:
+
+- **Theme**: the introduction with its chapters, the periods, borders and campaigns of the map with their keys, the related themes, and the family trees of the time. Long lists begin with ten buttons.
+- **Layers**: the switches of routes, roads, railways, small towns, aqueducts, walls, ice and confessions. A layer that is on has its buttons and its key right below. The key goes when the layer is off or has nothing to show in the visible years. Layers that a map cannot show, such as roads in Europe on the Maya map, are not in the list.
+- **Places**: the city plans, castles, monasteries and churches, by region.
+- **Events**: the search, topics, inventions and the list of the visible years.
+
+**Base map** stays at the lower edge on every page. `src/historyPanel.js` holds the pages and the rows of the layers, and `setMap` in `src/history.js` sorts the controls of each map into them.
+
 ## Introductions
 
 Every theme and region opens with an introduction in English and German: a text on all its years, and chapters that tell what happens in each period. The chapter follows the timeline: it appears once it covers at least half of the visible years, and its name stands beside them. Choosing a chapter moves the timeline to its years. Up to three events below each chapter lead to the map and to their sources. The texts themselves summarise standard accounts and round their numbers.
@@ -225,6 +236,8 @@ Roman cities:
 Gothic churches. All 168 churches of the theme [Gothic cathedrals](historical-maps.md#gothic-cathedrals) have a plan with walls, piers, vaults and towers and their building history. The outlines are surveyed, the inside is schematic.
 
 Castles and palaces. 355 castles of the theme [Castles and palaces](historical-maps.md#castles-and-palaces) have a plan with walls, towers, halls, moats and gardens. The outlines are those of today or, for eleven crusader castles, of Rey’s survey of 1871. 26 of them lie on the plan of a town. Their towers, wings and walls carry the year of the main building, because single dates were not looked up; before that year the plan of the town shows its own outline.
+
+The ground of every plan thins out where it ends at no wall or shore, and streets that end in the open fade away, so that a plan passes into the land around it (`src/landscape.js`). Around castles and monasteries that stand by themselves lie the woods, meadows, fields, vineyards, waters, country roads and tracks **of today**, from the same map data, in every year (`public/plans/around`, built by `scripts/surroundings.py`). How the land looked in earlier centuries was not researched, and the caption of the map says so.
 
 Monasteries. The outlines of churches, cloisters and houses that still stand are surveyed. What has vanished is placed by hand and drawn pale or dashed:
 

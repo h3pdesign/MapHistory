@@ -19,6 +19,7 @@ import numpy as np
 import shapely
 from shapely.geometry import box,shape
 from shapely.ops import unary_union
+from realms import coarse
 
 root = Path(__file__).resolve().parents[1]
 FINE = 10000
@@ -45,6 +46,13 @@ def polities(source):
     def at(name,year):
         return unary_union([shapely.make_valid(shape(g)) for a,b,g in found[name] if a<=year<=b] or [shapely.Polygon()])
     return at
+def india(source):
+    """Function that gives a state of OpenHistoricalMap in India in a year, or in the year nearest to it. SOURCES/ohm-india.geojson comes from scripts/asia.py."""
+    found={}
+    for f in json.load(open(source/'ohm-india.geojson'))['features']:
+        p=f['properties']
+        found.setdefault(p['en'],[]).append((p['first'],p['last'],shapely.make_valid(shape(f['geometry']))))
+    return lambda name,year:min(found[name],key=lambda s:max(s[0]-year,year-s[1]+1,0))[2]
 def coast(source):
     """Function that fits a general outline to the coast of Natural Earth."""
     land=[p for f in json.load(open(source/'ne_10m_land.geojson'))['features'] for p in parts(shapely.make_valid(shape(f['geometry'])).simplify(.004).buffer(0),2e-4)]
@@ -210,6 +218,7 @@ def build(source,folder,span,powers,empires,states,names,posts,lanes,journeys=''
     data=dict(span=span,powers=powers,empires=empires,
         **lines(runs,1000,tolerance,least),
         names=[],posts=[],lanes=[])
+    data['arcs']=coarse(data['arcs'],5)
     for en,de,at,power,first,last,wide in fields(names,7):
         assert not power or power in powers,en
         data['names'].append([en,de,*spot(at),power,int(first),int(last),float(wide)])

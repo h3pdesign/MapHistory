@@ -22,7 +22,7 @@ const views=[
   [['Cologne','Köln'],6.85,50.7,130,80],[['Carthage','Karthago'],10.2,36.62,130,160],[['Athens','Athen'],23.8,38.02,300,-520],
   [['Samos','Samos'],26.93,37.69,300,-530],[['Constantinople','Konstantinopel'],28.4,41.3,45,373]
 ]
-const visible=years=>!years||years[0]<=last&&years[1]>=-560
+export const visible=years=>!years||years[0]<=last&&years[1]>=-560
 export const standing=({first},years)=>!years||years[1]>=first&&years[0]<=last
 
 function source(link,sources){

@@ -3,7 +3,8 @@
 
 Usage: python3 scripts/expansion.py SOURCES CELLS
 SOURCES holds
-  cliopatria.geojson    https://doi.org/10.5281/zenodo.24518977 (CC BY 4.0)
+  cliopatria.geojson    https://doi.org/10.5281/zenodo.24518977 (CC BY 4.0), with the finer borders of scripts/asia.py (SOURCES/fine)
+  ohm-india.geojson     from scripts/asia.py, OpenHistoricalMap (CC0)
   ne_10m_land.geojson   Natural Earth (public domain)
 
 The empires follow Cliopatria for one year in each period below, in the Americas along the catchments in CELLS and with
@@ -17,10 +18,10 @@ import shapely
 from shapely.geometry import Polygon,box
 from shapely.ops import unary_union
 from americas import Americas
-from colonial import build,polities
+from colonial import build,india,polities
 
 source=Path(sys.argv[1])
-at=polities(source)
+at,held=polities(source),india(source)
 americas=Americas(source,sys.argv[2])
 # First and last year of a period and the year taken from the source.
 PERIODS=[(1415,1439,1425),(1440,1461,1450),(1462,1486,1480),(1487,1499,1497),(1500,1510,1505),(1511,1520,1517),(1521,1533,1530),(1534,1545,1539),
@@ -58,7 +59,8 @@ def portugal(year):
     guinea=g.intersection(box(-17.2,10.8,-13.5,12.7)) if year>=1588 else Polygon()
     angola=g.intersection(box(11.5,-18,20,-7.6)) if year>=1575 else Polygon()
     mozambique=g.intersection(box(31,-26.3,41.2,-14)) if year>=1507 else Polygon()
-    asia=g.intersection(unary_union([box(73.3,14.6,74.5,16),box(72.4,19,73.2,20.6)])) if year>=1510 else Polygon()
+    # Goa, Diu and Daman from OpenHistoricalMap, the coast north of Bombay from Cliopatria.
+    asia=unary_union([held(name,year) for name,since in (('Portuguese Goa',1510),('Portuguese Diu',1535),('Portuguese Daman',1559)) if year>=since]+[g.intersection(box(72.4,19,73.2,20.35))]) if year>=1510 else Polygon()
     timor=g.intersection(box(123,-10.5,127.5,-8)) if year>=1702 else Polygon()
     # Only the lowlands of Ceylon came under Portuguese rule, after the end of Kotte in 1597.
     ceylon=at('Portuguese Ceylon',1650) if 1600<=year<=1643 else Polygon()
@@ -72,10 +74,10 @@ def netherlands(year):
     keep.append(g.intersection(unary_union([box(-60,3,-53,8.7) if year>1659 else Polygon(),box(-70.3,11.9,-68,12.7),box(-63.4,17.3,-62.8,18.2)])))
     keep.append(g.intersection(box(17,-35.2,30,-28)) if 1652<=year<1795 else Polygon())
     keep.append(g.intersection(box(57,-21,58,-19.8)) if 1636<year<1720 else Polygon())
-    keep.append(g.intersection(box(79.5,5.8,82,10)) if 1658<year<1796 else Polygon())
+    keep.append(at('Dutch Ceylon',year) if 1658<year<1796 else Polygon())
     keep.append(g.intersection(box(119.9,21.8,122.1,25.4)) if year<1662 else Polygon())
     # Under Dutch rule in the archipelago: Java, the Moluccas and Banda. Elsewhere the company held forts and treaties.
-    keep.append(g.intersection(unary_union([box(105,-8.9,114.7,-5.7),box(126.5,-4.7,131,-2.5)])))
+    keep.append(at('Dutch East India Company',year).intersection(unary_union([box(105,-8.9,114.7,-5.7),box(126.5,-4.7,131,-2.5)])))
     return keep
 states=[]
 americas_box=box(-130,-57,-34,45)
