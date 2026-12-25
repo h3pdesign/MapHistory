@@ -258,7 +258,7 @@ export function kingdomMap(draw,folder,close=folder,most=1){
       // Among many small lands the larger ones get their names first.
       const lands=map.sheets.length?[...current].sort((a,b)=>reachOf(coarse,b[3])-reachOf(coarse,a[3])):current,edge=Math.min(22,w/50)*calm
       for(const [,,,units,en,de,lon,lat] of lands){
-        if(!en||view.cover?.has({points:[lon,lat]}))continue
+        if(!en||view.cover?.has({points:[lon,lat]})||view.together&&taken.named?.has([en,de][german]))continue
         vector(lon,lat,globe,spot,0);place(spot,0,at)
         const [x,y,z]=at,reach=reachOf(coarse,units),name=[en,de][german].toUpperCase(),wide=ctx.measureText(name).width
         if(z<.1||x<0||x>w||y<0||y>h||wide>Math.max(reach*size*(1.7-.3*calm),size>45&&reach>.25&&(!calm||reach*size>40)?wide:0))continue
@@ -267,6 +267,7 @@ export function kingdomMap(draw,folder,close=folder,most=1){
           if(!free(taken,calm?[box[0]-edge,box[1]-edge/2,box[2]+edge,box[3]+edge/2]:box))continue
           taken.push(box)
           write(ctx,name,x,mid,ink.state,ink.halo,2.6)
+          if(view.together)(taken.named??=new Set()).add([en,de][german])
           break
         }
       }

@@ -310,6 +310,8 @@ def prepare(source):
 def renewed(old, year, march, keep):
     """The areas of a built map on the finer borders outside the Empire and keep, in place of the function in borders.py."""
     empire = unary_union([a for (first, last), rows in STAGES.items() if first <= year <= last for _, _, a in rows])
+    # Between Rethel and Domrémy the old districts miss the line of the Empire by up to 20 km, so France reaches up to that line.
+    if year < 1552: keep = shapely.difference(keep, box(4.7, 48.1, 6.1, 49.8), grid_size=1e-5)
     fixed = solid(shapely.union_all([ZONES, empire, keep], grid_size=1e-5))
     names = [n for n, a in old.items() if (a - fixed).area > 1e-4]
     new, exact = carry(year, [str(n) for n in names], [solid(old[n] - fixed) for n in names], fixed)
