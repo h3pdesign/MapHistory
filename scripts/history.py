@@ -33,8 +33,8 @@ INDEX,NOTES = 2048,64
 # ŵ Goethe, Schiller and their circle,
 # œ culture and art, ŝ German inventors and industrialists, ŷ world's fairs,
 # ŧ steam engine, đ diesel engine, ř rockets, ā Easter Island, ĥ St Helena,
-# ħ Hawaii, ţ Tahiti and the Society Islands, ð Norse Iceland and Greenland.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâýŵœŝŷŧđřāĥħţð'
+# ħ Hawaii, ţ Tahiti and the Society Islands, ð Norse Iceland and Greenland, ď Danish and Brandenburg colonies.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâýŵœŝŷŧđřāĥħţðď'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -413,6 +413,11 @@ for i,r in enumerate(events):
     if 'ð' not in r[2] and r[3]!='x' and '9' not in r[2] and norse.search(r[9]) and (-25<=r[5]<=-13 and 63<=r[6]<=67 and (790<=r[0]<=1600 or r[0]==1944)
             or -74<=r[5]<=-42 and 59<=r[6]<=79 and 980<=r[0]<=1721 or -56<=r[5]<=-55 and 51<=r[6]<=52 and 990<=r[0]<=1030):
         events[i]=(*r[:2],r[2]+'ð',*r[3:])
+# The Danish and Brandenburg colonies: everything on St Thomas, St John and St Croix since 1650, and events elsewhere whose title names them.
+colony=re.compile(r"Groß Friedrichsburg|Tranquebar|Serampore|Danish fort on the Gold Coast|Hans Egede|Denmark (?:decides to end its slave trade|settles Saint Thomas|sells the Virgin Islands)|Danish West Indies|Greenland is no longer a colony|Home rule in Greenland")
+for i,r in enumerate(events):
+    if 'ď' not in r[2] and r[3]!='x' and '9' not in r[2] and r[0]>=1616 and (-65.1<=r[5]<=-64.5 and 17.6<=r[6]<=18.4 or colony.search(r[9])):
+        events[i]=(*r[:2],r[2]+'ď',*r[3:])
 # The Hittites: Anatolia and northern Syria until the end of the Neo-Hittite kingdoms, and events of that time anywhere that name them.
 hittite=re.compile(r"Hittit|\bHatt[iu]|Mitanni|Kadesh|Anatolia|Sea Peoples")
 for i,r in enumerate(events):
