@@ -11,6 +11,6 @@ export default {
   author:'MapHistory after excavation reports and museums, borders after Cliopatria',credit:'Borders: Cliopatria (CC BY 4.0) · Places: see their cards',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#viking-age',
   area:{id:'V',name:['Viking Age','Wikingerzeit'],view:[8,58,7]},
   span:[750,1100],box:[-60,33,55,72],routes:'vikings',
-  related:['medieval','byzantium','britain','denmark','russia','germany','gallia','netherlands','christianity','canada','arctic'],empire:'line',
+  related:['medieval','sicily','byzantium','britain','denmark','russia','germany','gallia','netherlands','christianity','canada','arctic'],empire:'line',
   load:()=>import('../empireMap.js').then(m=>draw=>m.empireMap(draw,'vikings',965,look))
 }
