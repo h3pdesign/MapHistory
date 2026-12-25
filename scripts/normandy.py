@@ -187,7 +187,7 @@ PLACES="""0|Rouen|Rouen|1.0993,49.4431|c|799-1204||Mhistoires/2/histoireNorm2_3.
 2|Dieppe|Dieppe|1.0780,49.9246||1030-1204||||
 2|Barfleur|Barfleur|-1.2640,49.6700||1066-1204||Hwhite-ship|Chief port for England in the 12th century. The White Ship sank outside the harbour in 1120.|Wichtigster Hafen nach England im 12. Jahrhundert. Vor der Einfahrt sank 1120 das Weiße Schiff.
 2|Dives|Dives|-0.1010,49.2860||1035-1204||Mhistoires/4/histoireNorm4_3.htm|William gathered his fleet for England on the banks of the Dives in summer 1066.|An den Ufern der Dives sammelte Wilhelm im Sommer 1066 seine Flotte für England.
-1|Saint-Valery-sur-Somme|Saint-Valery-sur-Somme|0.6300,50.1880||799-1204||Mhistoires/4/histoireNorm4_3.htm|Storms drove the fleet of 1066 here. It sailed for Pevensey on 27 September.|Stürme trieben die Flotte von 1066 hierher. Am 27. September lief sie nach Pevensey aus.
+1|Saint-Valery-sur-Somme|Saint-Valery-sur-Somme|1.6330,50.1880||799-1204||Mhistoires/4/histoireNorm4_3.htm|Storms drove the fleet of 1066 here. It sailed for Pevensey on 27 September.|Stürme trieben die Flotte von 1066 hierher. Am 27. September lief sie nach Pevensey aus.
 2|Pont-Audemer|Pont-Audemer|0.5150,49.3550||1025-1204||||
 2|Saint-Lô|Saint-Lô|-1.0930,49.1160||799-1204||Mhistoires/2/histoireNorm2_2.htm|Vikings took the fortress in 890.|Wikinger nahmen die Festung 890 ein.
 3|Honfleur|Honfleur|0.2330,49.4200||1050-1204||||
