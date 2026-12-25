@@ -1,0 +1,40 @@
+# Pictures of the explorers and journeys added on 25 December 2026. Format and use: scripts/explorers.py
+harkhuf|Flickr - schmuela - IMG 6385.jpg|Relief at the entrance of his tomb near Aswan|Relief am Eingang seines Grabes bei Assuan
+punt|Relief of Hatshepsut's expedition to the Land of Punt by Σταύρος.jpg|Soldiers of the expedition, relief in the temple of Hatshepsut|Soldaten der Expedition, Relief im Tempel der Hatschepsut
+yijing|Yi Jing.JPG|Modern drawing, imagined|Moderne Zeichnung, gedacht
+jianzhen|Ganjin wajyo portrait.JPG|Statue of the 8th century in the temple Toshodai-ji|Statue des 8. Jahrhunderts im Tempel Toshodai-ji
+ennin|Jikaku Daishi (Chorakuji Ota) cropped.jpg|Later Japanese painting|Späteres japanisches Gemälde
+musa|Catalan Atlas BNF Sheet 6 Mansa Musa (cropped).jpg|Imagined portrait in the Catalan Atlas of 1375|Gedachtes Bildnis im Katalanischen Atlas von 1375
+pinto|Fernao Mendes Pinto.jpg|Imagined portrait, engraving of a later time|Gedachtes Bildnis, Stich aus späterer Zeit
+xavier|Franciscus de Xabier.jpg|Japanese painting of the 17th century|Japanisches Gemälde des 17. Jahrhunderts
+yermak|Yermak Timofeyevich.jpg|Later painting, imagined|Späteres Gemälde, gedacht
+hasekura|Hasekura in Rome.JPG|Portrait painted in Rome in 1615, attributed to Archita Ricci|In Rom gemaltes Bildnis von 1615, Archita Ricci zugeschrieben
+evliya|Evliya Celebi by Piros Rostás Bea (2014) in Eger, 2016 Hungary.jpg|Modern statue in Eger, imagined|Moderne Statue in Eger, gedacht
+hearne|Samuel Hearne - Project Gutenberg etext 20110.jpg|Portrait of 1796, coloured later|Bildnis von 1796, später koloriert
+escalante|Pendentive - Father Escalante Discovers Utah Lake, 1776 - Utah State Capitol.jpg|At Utah Lake, wall painting in the Utah State Capitol, imagined|Am Utahsee, Wandbild im Kapitol von Utah, gedacht
+kodayu|Captain Daikokuya Kodayu and crewmate Isokichi 1792.png|Kodayu, left, and Isokichi after their return, Japanese drawing|Kodayu, links, und Isokichi nach der Heimkehr, japanische Zeichnung
+thompson|David Thompson (1770-1857).jpg|Later picture. No portrait from his lifetime is known|Späteres Bild. Ein Bildnis aus seiner Lebenszeit ist nicht bekannt
+clapperton|Hugh Clapperton portrait.jpg|Engraved portrait of the 19th century|Gestochenes Bildnis aus dem 19. Jahrhundert
+sturt|Charles Sturt by John Michael Crossland lowres color.jpg|Portrait by John Michael Crossland, about 1853|Bildnis von John Michael Crossland, um 1853
+stephens|Incidents of Travel in Central America portrait.png|John Lloyd Stephens, engraving from his travel book|John Lloyd Stephens, Stich aus seinem Reisebuch
+eyre|Edward John Eyre by Henry Hering.jpg|Photograph by Henry Hering, 1860s|Foto von Henry Hering, 1860er-Jahre
+schweinfurth|Georgschweinfurth.jpg|Engraved portrait of the 19th century|Gestochenes Bildnis aus dem 19. Jahrhundert
+powell|John Wesley Powell with Native American at Grand Canyon Arizona.jpg|Powell, right, with the Paiute Tau-gu, about 1873|Powell, rechts, mit dem Paiute Tau-gu, um 1873
+cameron|Verney Lovett Cameron Vanity Fair 15 July 1876.jpg|Caricature by Leslie Ward in Vanity Fair, 1876|Karikatur von Leslie Ward in Vanity Fair, 1876
+kinthup|Kinthup Bailey.jpg|Photograph of his old age|Foto aus seinem Alter
+slocum|Joshua Slocum cph.3b46344.jpg|Photograph of about 1899|Foto um 1899
+stein|Aurel Stein 1909.jpg|Photograph of 1909|Foto von 1909
+pekingparis|1907 Itala - being pulled - Project Gutenberg etext 17432.jpg|The Itala is pulled by hand, photograph from Barzini’s book|Der Itala wird von Hand gezogen, Foto aus Barzinis Buch
+bingham|Senator Hiram Bingham of Conn., (1-9-25) LCCN2016839105 (3x4a).jpg|Photograph as senator, 1925|Foto als Senator, 1925
+rondon|River-doubt-team.jpg|The members of the expedition at a meal, 1914|Die Teilnehmer der Expedition beim Essen, 1914
+hassanein|Ahmad Hasnein.jpg|Photograph in court uniform|Foto in Hofuniform
+mallory|George Mallory 1915.jpg|George Mallory, photograph of 1915|George Mallory, Foto von 1915
+lindbergh|Charles Lindbergh and the Spirit of Saint Louis (Crisco restoration, with wings).jpg|With his aircraft, 1927|Mit seinem Flugzeug, 1927
+southerncross|StateLibQld 1 139254 Landing the aircraft, Southern Cross in Brisbane, Queensland, ca. 1928.jpg|The Southern Cross lands in Brisbane, about 1928|Die Southern Cross landet in Brisbane, um 1928
+thomas|Bertram Thomas riding on his favorite camel "khawarah" during his trip from Sohar to Sharjah in 1927.jpg|On his camel in Oman, 1927|Auf seinem Kamel im Oman, 1927
+croisiere|Carte mission Centre - Asie Citroën 1931.jpg|Map of the expedition, 1931|Karte der Expedition, 1931
+earhart|Amelia Earhart standing under nose of her Lockheed Model 10-E Electra, small (cropped).jpg|In front of her Lockheed Electra, 1937|Vor ihrer Lockheed Electra, 1937
+trieste|Bathyscaphe Trieste.jpg|The Trieste on a crane, about 1958|Die Trieste am Kran, um 1958
+gagarin|Yuri Gagarin (1961) - Restoration.jpg|Photograph in Finland, July 1961|Foto in Finnland, Juli 1961
+chichester|Francis Chichester 1930 SLNSW FL20811658.jpg|As a pilot, photograph of 1930|Als Flieger, Foto von 1930
+tabei|Junko Tabei, Jaapani alpinist 85.jpg|In the Pamirs, photograph by Jaan Künnap, 1985|Im Pamir, Foto von Jaan Künnap, 1985
