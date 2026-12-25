@@ -21,6 +21,7 @@ from heapq import heappop, heappush
 from math import dist
 from pathlib import Path
 
+import numpy as np
 import shapely
 from shapely.geometry import LineString, Point, Polygon, box, shape
 from shapely.ops import linemerge, polygonize, unary_union
@@ -384,6 +385,17 @@ grown = [solid(g) for g in grown]
 outside = solid(canada | mexico)
 shapely.prepare(outside)
 fine = layer(.0015, 10000, .00004, grown, outside)
+# Here this map leads when all maps are together, but for the years of quiet below. The strip of sea keeps out the rougher coasts of others.
+sea = shapely.simplify(unary_union(grown), .02) - unary_union(land).buffer(-.02)
+def covered(level, unit, spot):
+    known = [shapely.make_valid(Polygon(np.cumsum(np.array(r).reshape(-1, 2), axis=0) / unit)) for g, rings in zip(land, level[0]) if spot(g.representative_point()) for r in rings if len(r) > 7]
+    near = [p for p in parts(sea, 'Polygon') if any(p.dwithin(k, .05) for k in known if k.area > .5)]
+    whole = unary_union([*known, *near]).buffer(1e-3, quad_segs=1)
+    return [pack(p.exterior.coords, unit) for p in parts(whole, 'Polygon') if p.area > .02]
+states, alaska = lambda p: 24 < p.y < 50 and -127 < p.x < -66, lambda p: p.y > 50
+def covers(level, unit):
+    early, late = covered(level, unit, states), covered(level, unit, lambda p: states(p) or alaska(p))
+    return [[1565, 1774, early], [1784, 1860, late], [1866, 9999, late]]
 
 print('places')
 towns, sites = [], []
@@ -443,9 +455,9 @@ def save(name, data):
     text = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
     (out / f'{name}.json').write_text(text, encoding='utf-8')
     print(name, len(text) // 1000, 'kB', len(gzip.compress(text.encode())) // 1000, 'kB compressed')
-save('map', dict(shore=1, units=[f'k{i}' for i in range(len(units))], statuses=STATUSES, periods=PERIODS, rows=[r for r in rows if r[3]], areas=coarse[0], borders=coarse[1], towns=towns, sites=sites, posts=[], rings=[], walls=[], lakes=[],
-                 # The maps of the Seven Years' War, the Revolution and the Civil War show the land when all maps are together.
-                 quiet=[[1753, 1783], [1861, 1865]],
+save('map', dict(shore=1, covers=covers(coarse, 1000), units=[f'k{i}' for i in range(len(units))], statuses=STATUSES, periods=PERIODS, rows=[r for r in rows if r[3]], areas=coarse[0], borders=coarse[1], towns=towns, sites=sites, posts=[], rings=[], walls=[], lakes=[],
+                 # The maps of the Revolution and the Civil War show the land when all maps are together.
+                 quiet=[[1775, 1783], [1861, 1865]],
                  hint=['Zoom in for rivers and National Historic Landmarks.', 'Näher heran: Flüsse und nationale historische Wahrzeichen.']))
-save('detail', dict(shore=1, areas=fine[0], borders=fine[1], rivers=rivers(.002, 10000, .3), lakes=[]))
+save('detail', dict(shore=1, covers=covers(fine, 10000), areas=fine[0], borders=fine[1], rivers=rivers(.002, 10000, .3), lakes=[]))
 if known.exists(): save('monuments', monuments)

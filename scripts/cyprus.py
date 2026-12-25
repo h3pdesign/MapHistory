@@ -408,10 +408,21 @@ def overseas(land, cells, wide, whole):
     for name, unit in (('map', 1000), ('detail', 10000)):
         path = root / f'public/empire/{name}.json'
         data = json.loads(path.read_text())
-        shapes = [s for s in data['shapes'] if not (s[0] == 'B' and s[3] and shapely.contains_xy(AREA, np.concatenate([ring(r, unit) for r in s[3]])).all())]
+        arcs = data['arcs']
+        inside = [bool(a) and shapely.contains_xy(AREA, ring(a, unit)).all() for a in arcs]
+        for shape in data['shapes']:
+            if shape[0] == 'B': shape[3] = [r for r in shape[3] if not all(inside[x if x >= 0 else ~x] for x in r)]
+        def refs(area, step):
+            own = []
+            for numbers in rings(fine(area, step), unit):
+                if numbers not in arcs: arcs.append(numbers)
+                own.append([arcs.index(numbers)])
+            return own
         rows = [(1878, 1959, land if unit == 1000 else whole, .006), (1960, 2026, bases if unit == 1000 else wide[0].union(wide[1]), .002 if unit == 1000 else .0004)]
-        shapes += [['B', first, last, rings(fine(area, step), unit)] for first, last, area, step in rows]
-        data['shapes'] = shapes
+        data['shapes'] = [s for s in data['shapes'] if s[3]] + [['B', first, last, refs(area, step)] for first, last, area, step in rows]
+        # Lines keep their numbers, so those out of use only become empty.
+        used = {x if x >= 0 else ~x for s in data['shapes'] for r in s[3] for x in r}
+        data['arcs'] = [a if i in used else [] for i, a in enumerate(arcs)]
         if unit == 1000:
             data['names'] = [n for n in data['names'] if n[0] != 'British bases']
         path.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')))

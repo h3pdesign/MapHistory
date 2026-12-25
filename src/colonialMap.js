@@ -1,4 +1,5 @@
 import {begin,beyond,crowded,free,tappable,read,shape,slim,strength,vectors,town,write,veil} from './vectorMap.js'
+import {joinArcs} from './arcs.js'
 import {campaignMap,overlaps} from './campaignMap.js'
 import {SEA,rounded} from './curve.js'
 import {expeditions,journey,loadExpedition} from './catalogue.js'
@@ -15,7 +16,8 @@ import {trail,writeAlong} from './routeLabels.js'
 //   span     first and last year of the data. The map shows the last visible year, no later than this span
 //   powers   {letter:[colour,English name,German name]}. The campaign file should use the same letters as sides
 //   empires  letters that get a button. The others appear only as later owners of a post
-//   shapes   [power,first year,last year,rings], points in 1/1000 of a degree, each from the one before
+//   arcs     the lines of the shapes, points in 1/1000 of a degree, each from the one before
+//   shapes   [power,first year,last year,rings]. A ring is a list of arcs, ~n for arc n backwards
 //   names    [English,German,longitude,latitude,power,first year,last year,width in degrees].
 //            Power "" marks peoples and states that kept their own land, written in italics
 //   posts    [rank 0-2,longitude,latitude,English,German,kind,[[power,first year,last year],...]].
@@ -46,20 +48,20 @@ export function colonialMap(draw,folder){
   const batches=new Map()
   let map,loading,note,noted,rows,fine
   // Shapes, names, posts and lanes of a file. Letters stands for the powers of another map, see parts above.
-  const outlines=(shapes,unit,as,extra)=>shapes.filter(s=>as(s[0])).map(([power,first,last,rings])=>({extra,power:as(power),years:[first,last],rings:rings.map(r=>shape(r,unit))}))
+  const outlines=({arcs,shapes},unit,as,extra)=>shapes.filter(s=>as(s[0])).map(([power,first,last,rings])=>({extra,power:as(power),years:[first,last],rings:rings.map(r=>shape(joinArcs(arcs,r),unit))}))
   // The outlines of the close views, once needed.
   function refine(){
     if(fine)return
     fine=[]
     Promise.all(map.files.map(([other])=>read(other+'/detail'))).then(all=>{
-      fine=all.flatMap(({shapes,home=[]},i)=>[...outlines(shapes,10000,l=>i?map.files[i][1][l]:l,i>0),...outlines(home,10000,l=>l,true)])
+      fine=all.flatMap(({arcs,shapes,home=[],homeArcs},i)=>[...outlines({arcs,shapes},10000,l=>i?map.files[i][1][l]:l,i>0),...outlines({arcs:homeArcs,shapes:home},10000,l=>l,true)])
       draw()
     }).catch(()=>{fine=null})
   }
-  function content({shapes,names=[],posts=[],lanes=[]},powers,letters){
+  function content({arcs,shapes,names=[],posts=[],lanes=[]},powers,letters){
     const as=l=>letters?letters[l]:l,extra=Boolean(letters)
     return {
-      shapes:outlines(shapes,1000,as,extra),
+      shapes:outlines({arcs,shapes},1000,as,extra),
       names:names.filter(n=>!n[4]||as(n[4])).map(([en,de,lon,lat,power,first,last,wide])=>({extra,en,de,power:power&&as(power),years:[first,last],wide,points:[lon,lat]})),
       posts:posts.map(([rank,lon,lat,en,de,kind,owners])=>({extra,rank,en,de,kind,owners:owners.filter(([o])=>as(o)).map(([o,...years])=>[as(o),...years]),points:[lon,lat]})),
       lanes:lanes.filter(l=>as(l[2])).map(([en,de,power,kind,first,last,line])=>{
@@ -70,9 +72,9 @@ export function colonialMap(draw,folder){
   }
   function load(){
     return loading??=Promise.all([read(folder+'/map'),campaigns.load()]).then(async([data])=>{
-      const {powers,parts=[],home=[]}=data,own=content(data,powers),same=Object.fromEntries(Object.keys(powers).map(l=>[l,l]))
+      const {powers,parts=[],home=[],homeArcs}=data,own=content(data,powers),same=Object.fromEntries(Object.keys(powers).map(l=>[l,l]))
       const others=await Promise.all(parts.map(([other])=>read(other+'/map')))
-      const all=[own,content({shapes:home},powers,same),...others.map((part,i)=>content(part,powers,parts[i][1]))]
+      const all=[own,content({arcs:homeArcs,shapes:home},powers,same),...others.map((part,i)=>content(part,powers,parts[i][1]))]
       map={files:[[folder],...parts],span:data.span,powers,empires:data.empires,joined:parts.length>0}
       for(const kind of ['shapes','names','posts','lanes'])map[kind]=all.flatMap(c=>c[kind])
       // Peoples and states that this map names itself are not taken from the others.
