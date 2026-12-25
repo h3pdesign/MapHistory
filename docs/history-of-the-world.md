@@ -64,6 +64,11 @@ Athens opens in the same way as Rome, also with the link `#athens-3d`. It shows 
 
 More cities of Europe, from their beginnings to today:
 
+- **Versailles** (from 1624, usual year 1715): the palace, gardens, Trianons and town in about 300 parts. Buttons lead to the palace, the groves, the Trianons, the Queen's Hamlet and the town.
+  - Palace: hunting lodge, château of 1634, the envelope of Le Vau, Hall of Mirrors, wings, chapel, opera, courts and gates. Gardens: 15 groves with the shape they had in each period, fountains, Orangery, Swiss lake and Grand Canal. Sources for the years: [Palace of Versailles](https://en.chateauversailles.fr/discover/history), [Princeton University Library](https://static-prod.lib.princeton.edu/versailles/content/chronology), [Larousse](https://www.larousse.fr/encyclopedie/divers/Versailles/148666).
+  - What stands today has its surveyed outline (OpenStreetMap, Overture). The Labyrinth, the Menagerie, the pond and the château of Clagny are drawn after the plans of Nicolas de Fer of about 1700, some 10 to 30 metres off.
+  - Drawn by hand: alleys inside the groves, the Water Mountain, the Three Fountains and the Triumphal Arch. Uncertain: shape of the lodge of 1624 and garden of Louis XIII, the woods before 1671, village before 1673, Porcelain Trianon, Grotto of Thetis, first Orangery, botanical garden, hall of the Estates General, and how far the canal reached before 1679.
+  - Town: streets of today with the year of their quarter; the years of the avenues, quarters and main buildings come from the [City of Versailles](https://www.versailles.fr). The years of the stables of the queen and of the Countess of Artois, the Notre-Dame market halls, the Congress Centre and the Jussieu pavilions are approximate and were not found in a source.
 - **Vienna** (from 97, usual year 1750): the Roman camp of Vindobona, the medieval town, the bastions of 1561 to 1858 with the open Glacis, the suburbs within the Linienwall, and the Ringstraße from 1865. The Danube before 1875 is only roughly drawn.
 - **Prague** (from 885, usual year 1650): the castle, the walls of the Old Town and the New Town of 1348, the Hunger Wall, the baroque bastions, and the clearance of the Jewish Town from 1893.
 - **Copenhagen** (from 1050, usual year 1750): Absalon's castle, the medieval town, the ramparts and Christianshavn of the 17th century, and the fires of 1728, 1795 and 1807. The shore is that of today, so harbour islands show too early.
@@ -182,6 +187,8 @@ Roman cities:
 - **Nîmes** (-120 to 600, usual year 120), **Arles** (-550 to 600, usual year 320), **Mérida** (-25 to 713, usual year 120) and **Tarragona** (-500 to 713, usual year 150): the theatres, amphitheatres, temples and circuses are surveyed where they stand. The walls are simplified, as are the circuses of Arles and Tarragona and the provincial forum of Tarragona. The harbour of Tarragona is uncertain.
 - **Milan** (-400 to today, usual year 390), **Aquileia** (-181 to 600, usual year 320) and **Ravenna** (-200 to 750, usual year 549): churches and excavated houses are surveyed. The walls, the circuses and the amphitheatres are simplified, and the harbour of Classe is uncertain.
 - **Split and Salona** (-150 to 800, usual year 310): the palace of Diocletian and, five kilometres away, the older town of Salona with its theatre, amphitheatre and churches. The wall of Salona is simplified.
+
+Gothic churches. All 168 churches of the theme [Gothic cathedrals](historical-maps.md#gothic-cathedrals) have a plan with walls, piers, vaults and towers and their building history. The outlines are surveyed, the inside is schematic.
 
 Monasteries. The outlines of churches, cloisters and houses that still stand are surveyed. What has vanished is placed by hand and drawn pale or dashed:
 
@@ -314,7 +321,7 @@ Limits: what has vanished was placed by hand after standard accounts, usually wi
 
 Stonehenge: earthworks and barrows from the aerial mapping of Historic England, © Historic England 2026, [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/), stones, river and roads from Overture Maps. Dates follow English Heritage on [Stonehenge](https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/history/) and [Woodhenge](https://www.english-heritage.org.uk/visit/places/woodhenge/history/), and the [Royal Archaeological Institute](https://www.royalarchinst.org/sites/royalarchinst.org/files/2023-05/SMR_Wiltshire_Stonehenge.pdf) on Coneybury and the Avenue. The years of the trilithon that fell and was raised again come from [Silent Earth](https://www.silentearth.net/restorations-at-stonehenge-2/).
 
-`data/plans` holds the cities, the list of sites and, in `egypt.txt`, the smaller sites of Egypt. Run `python3 scripts/plans.py SOURCES` to rebuild; the script explains the format.
+`data/plans` holds the cities, the list of sites and, in `egypt.txt`, the smaller sites of Egypt. Run `python3 scripts/plans.py SOURCES` to rebuild; the script explains the format. The Gothic churches come from `data/cathedrals.txt` and `scripts/cathedrals.py`.
 
 ## Aqueducts
 

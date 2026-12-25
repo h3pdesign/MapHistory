@@ -40,7 +40,7 @@ LouAugusta 15.35 37.25 Off Augusta, Sicily~Vor Augusta, Sizilien
 LouValenciennes 3.523 50.357 Valenciennes
 LouCassel 2.45 50.79 Cassel
 LouNijmegen 5.865 51.846 Nijmegen~Nimwegen
-LouMirrors 2.1203 48.8049 Versailles · Hall of Mirrors~Versailles · Spiegelsaal
+LouMirrors 2.1204 48.8048 Versailles · Hall of Mirrors~Versailles · Spiegelsaal
 LouArsenal 2.3642 48.8505 Paris · Arsenal
 LouGuenegaud 2.338 48.8553 Paris · Rue Guénégaud
 LouPoitiers 0.341 46.58 Poitiers
@@ -51,7 +51,7 @@ LouMarly 2.129 48.871 Machine of Marly, Bougival~Maschine von Marly, Bougival
 LouVictoires 2.3412 48.8657 Paris · Place des Victoires
 LouSaintCyr 2.0635 48.8008 Saint-Cyr
 LouProcope 2.3388 48.8530 Paris · Café Procope
-LouTrianon 2.105 48.8147 Versailles · Grand Trianon
+LouTrianon 2.1048 48.8148 Versailles · Grand Trianon
 LouPhilippsburg 8.455 49.237 Philippsburg
 LouHeidelberg 8.7153 49.4106 Heidelberg Castle~Heidelberger Schloss
 LouWalcourt 4.4333 50.25 Walcourt
@@ -95,3 +95,4 @@ LouRastatt 8.204 48.8585 Rastatt Palace~Schloss Rastatt
 LouBarcelona 2.177 41.383 Barcelona
 LouJardin 2.3595 48.8440 Paris · Jardin des Plantes
 LouHautvillers 3.942 49.083 Hautvillers
+LouCanal 2.1010 48.8097 Versailles · Grand Canal~Versailles · Großer Kanal
