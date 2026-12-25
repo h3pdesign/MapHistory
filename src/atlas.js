@@ -33,6 +33,7 @@ import {begin,centreFor,course,graticule,pointAt,screenPoint,slim,tappable,uprig
 import {turningPicture} from './turning.js'
 import {trackpad} from './trackpad.js'
 import {tone,onTone,tonePicker} from './battles/tones.js'
+import {onShipSize,shipSize,sizeSlider,stopSize} from './shipSize.js'
 import {SHIP,drawShip,keel,moorings,shipPicture,vesselFor,vesselName} from './ships.js'
 import './atlas.css'
 import {app,macApp} from './app.js'
@@ -340,6 +341,12 @@ export function createAtlas(){
   const tripIce=iceSwitch(()=>draw())
   tripIce.label.className='iceSwitch'
   el.querySelector('.voyageActions').after(tripIce.label,tripIce.key)
+  tripIce.label.before(sizeSlider())
+  el.querySelector('.tripList').prepend(sizeSlider())
+  onShipSize(()=>{
+    if(tour&&vessel)dress()
+    draw()
+  })
   let frosted
   function followIce(){
     if(frosted===lines)return
@@ -730,7 +737,7 @@ export function createAtlas(){
     }
     // The ship of each journey on its route, where it covers no stop and no other ship. It keeps its place while it can.
     function fleet(ctx,taken){
-      const {place,size}=begin(ctx,view),wide=lines.length>12?42:w<600?54:68,tall=wide*SHIP[1]/SHIP[0],drawn=[]
+      const {place,size}=begin(ctx,view),wide=(lines.length>12?34:w<600?42:52)*shipSize(scale),tall=wide*SHIP[1]/SHIP[0],drawn=[]
       const spot=([lon,lat])=>{const [x,y,front]=screenPoint([lon,lat],view);return front>0&&[x,y]}
       for(const f of lines){
         const id=f.properties.journey_id
@@ -794,6 +801,7 @@ export function createAtlas(){
       route(tour.sample.trail,color(active),3)
       const location=tour.sample.location
       const [x,y]=projection(location)
+      if(vessel&&fit()*1.2>pin.firstChild.width/(devicePixelRatio||1))dress()
       pin.hidden=(globe&&geoDistance(location,[lon,lat])>Math.PI/2)||x<0||x>w||y<0||y>h
       pin.style.transform='translate('+(x-spotOf[0])+'px,'+(y-spotOf[1])+'px)'
       heading(x,y)
@@ -815,7 +823,7 @@ export function createAtlas(){
     // open one has a ring.
     const few=comparison&&!tour&&zoom<2
     for(const {x,y,f} of [...hits].reverse()){
-      const now=f===active,ahead=tour&&f.properties.sequence>active.properties.sequence,r=few?2.4:now?5:4
+      const now=f===active,ahead=tour&&f.properties.sequence>active.properties.sequence,r=(few?2:now?4.2:3.4)*stopSize(scale)
       const bead=(r,ink)=>{ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=ink;ctx.fill()}
       if(now){bead(r+5,'#122e36b3');bead(r+4,'#fffdf4');bead(r+2.2,color(f));bead(r+.4,'#fffdf4')}
       else {bead(r+(few?1.4:2.4),'#122e3699');bead(r+(few?.9:1.6),'#fffdf4')}
@@ -1139,13 +1147,17 @@ export function createAtlas(){
     return copy
   }
   const byWheel={pekingparis:Car,stinnes:Car,croisiere:Car,'hedin-1933':Car,stevens:Bike,murphy:Bike}
+  // Sizes the ship that travels for the zoom, without drawing it anew.
+  function fit(){
+    const wide=(host.clientWidth<600?64:78)*shipSize(scale),tall=wide*SHIP[1]/SHIP[0],[u,v]=keel(vessel)
+    spotOf=[wide*u,tall*v]
+    pin.style.width=wide+'px';pin.style.height=tall+'px'
+    return wide
+  }
   function dress(){
     pin.classList.toggle('ship',!!vessel)
     if(vessel){
-      const wide=host.clientWidth<600?84:104,[u,v]=keel(vessel)
-      pin.replaceChildren(copyOf(vessel,wide,left))
-      spotOf=[wide*u,wide*SHIP[1]/SHIP[0]*v]
-      pin.style.width=wide+'px';pin.style.height=wide*SHIP[1]/SHIP[0]+'px'
+      pin.replaceChildren(copyOf(vessel,fit(),left))
     }else{
       pin.style.width=pin.style.height=''
       spotOf=[18,18]
