@@ -20,7 +20,7 @@ export const areas=[
 // The states of India go on until today, this theme does not.
 const during=view=>({...view,years:view.years?[Math.min(view.years[0],SPAN[1]),Math.min(view.years[1],SPAN[1])]:SPAN})
 export const eastIndiaMap=draw=>{
-  const company=colonialMap(draw,'eastindia'),states=realmsMap(draw,'southasia',12,false)
+  const company=colonialMap(draw,'eastindia'),states=realmsMap(draw,'southasia',12,false,1853)
   return {
     load:()=>Promise.all([company.load(),states.load()]),
     // Among all maps those of the empires show the same lands, and src/periodMap.js the voyages.
