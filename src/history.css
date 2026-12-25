@@ -216,6 +216,8 @@
 }
 /* On a phone the card is low: the account of the battle comes before the link to the town. */
 @media(max-width:650px){#atlas .eventCard:has(.battleLinks,.inventionDrawing) .aboutTown{display:none}}
+/* While the events play, a small card keeps its room for the text. A touch pauses and brings the buttons back. */
+@media(max-width:650px){#atlas .eventCard.playing :is(.placePicker,.aboutTown){display:none}}
 /* On a phone held sideways the map keeps most of the height: the panel stands beside it and the timeline shows its strip only. */
 @media(max-height:480px) and (orientation:landscape){
  #atlas[open]:not(.immersive):not(#_){grid-template-columns:230px minmax(0,1fr);grid-template-rows:var(--head) minmax(0,1fr) auto}
