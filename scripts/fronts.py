@@ -58,6 +58,17 @@ def evenodd(rings):
         holes = [shapes[j] for j in tree.query(p,'contains') if j>i]
         out.append(p.difference(unary_union(holes)) if holes else p)
     return unary_union(out)
+def straight(points):
+    """A ring that crosses the date line, such as Chukotka's, runs on beyond 180 degrees."""
+    out,turn = [],0
+    for i,(x,y) in enumerate(points):
+        if i:turn += 360*((points[i-1][0]-x>180)-(x-points[i-1][0]>180))
+        out.append((x+turn,y))
+    return out
+def around(area):
+    west,_,east,_ = area.bounds
+    turns = [t for t,beyond in ((0,True),(360,west<-180),(-360,east>180)) if beyond]
+    return unary_union([shapely.transform(area,lambda p:p+(t,0)) for t in turns])
 def countries(file):
     data = json.loads(Path(file).read_text())
     (sx,sy),(tx,ty) = data['transform']['scale'],data['transform']['translate']
@@ -68,8 +79,8 @@ def countries(file):
     for item in data['objects']['countries']['geometries']:
         if not item.get('arcs'):continue
         groups = [item['arcs']] if item['type']=='Polygon' else item['arcs']
-        rings = [[r for r in map(ring,g) if len(r)>3] for g in groups]
-        out[item['properties']['name']] = unary_union([shapely.make_valid(Polygon(g[0],g[1:])) for g in rings if g])
+        rings = [[r for r in map(straight,map(ring,g)) if len(r)>3] for g in groups]
+        out[item['properties']['name']] = around(unary_union([shapely.make_valid(Polygon(g[0],g[1:])) for g in rings if g]))
     return out
 def curve(points):
     """A smooth line through all points (centripetal Catmull-Rom)."""
@@ -127,7 +138,8 @@ def build(file):
             if inside:piece = piece.intersection(shapely.make_valid(Polygon(numbers(inside))))
             piece = piece.buffer(-.01).buffer(.01)
             assert piece.area>1e-4,f'{text} is empty'
-            grown = piece.buffer(.08).difference(shapes[i].difference(piece).buffer(-.004))
+            # Beyond the coast as far as the states of coast.json, see warborders.py.
+            grown = piece.buffer(.2).difference(shapes[i].difference(piece).buffer(-.004))
             return shapely.make_valid(grown).simplify(.008)
         points = []
         for word in re.findall(r'\[[^]]+\]|\S+',text):

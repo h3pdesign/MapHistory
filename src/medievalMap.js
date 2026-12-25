@@ -72,7 +72,9 @@ export function medievalMap(draw,style={folder:'medieval',year:1400,about,mark})
     }).catch(()=>{now.wanted=false})
   }
   // The named ways of the medieval map run on its roads, so either switch hides them.
-  const bare=view=>view.noRoutes||!view.europeRoads&&style.folder==='medieval'
+  // Before 1300 only its borders serve the view of all maps. Its towns and roads are those of 1400.
+  const early=view=>style.folder==='medieval'&&view.together&&view.years?.[1]<1300
+  const bare=view=>early(view)||view.noRoutes||!view.europeRoads&&style.folder==='medieval'
   // Realms, borders and named routes. These lie below events.
   function base(screen,view){
     if(!map)return
@@ -197,7 +199,7 @@ export function medievalMap(draw,style={folder:'medieval',year:1400,about,mark})
     spacing(ctx,0)
     ctx.globalAlpha=solid
     const marks=[]
-    for(const p of map.places){
+    if(!early(view))for(const p of map.places){
       if(size<steps[p.rank])break
       if(crowded(view,p,size))continue
       place(vectors(p,globe),0,at)

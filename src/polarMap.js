@@ -197,12 +197,13 @@ export function polarMap(which){
         ctx.textAlign='center';ctx.font=`${style} ${letters}px ${serif}`
         if('letterSpacing' in ctx)ctx.letterSpacing=letters*(upper?.12:.04)+'px'
         for(const p of map.labels){
-          if(!kinds.includes(p.kind)||p.rank!==rank||size<steps[rank]||!during(p.span,years)||!spot(p,0))continue
+          if(!kinds.includes(p.kind)||p.rank!==rank||size<steps[rank]||!during(p.span,years)||view.together&&taken.named?.has(p.names[german])||!spot(p,0))continue
           const [x,y]=at,text=upper?p.names[german].toUpperCase():p.names[german],wide=ctx.measureText(text).width
           for(const shift of [0,-1.3,1.3,-2.6,2.6]){
             const mid=y+shift*letters,area=[x-wide/2-2,mid-letters*.6,x+wide/2+2,mid+letters*.6]
             if(!fits(area))continue
             taken.push(area);write(ctx,text,x,mid,colour,ink.halo,2.5)
+            if(view.together)(taken.named??=new Set()).add(p.names[german])
             break
           }
         }

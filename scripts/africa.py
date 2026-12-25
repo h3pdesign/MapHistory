@@ -5,9 +5,10 @@ Usage: python3 scripts/africa.py SOURCES
 SOURCES holds
   cliopatria.geojson    https://doi.org/10.5281/zenodo.24518977 (CC BY 4.0)
   ne_10m_land.geojson   Natural Earth (public domain)
+  ne_10m_rivers_lake_centerlines.geojson
 
 Each realm has the years in which the map shows it. Realms that the source lacks were drawn by hand
-as approximate heartlands. Points count from the one before, in 1/1000 of a degree.
+as approximate heartlands. All borders are moved onto the rivers and ridges next to these outlines. Points count from the one before, in 1/1000 of a degree.
 detail.json has the rings of the realms for close views. They reach out to sea, where the coast of src/shore.js cuts them.
 """
 import json,sys
@@ -15,6 +16,7 @@ from pathlib import Path
 import shapely
 from shapely.geometry import LineString,Polygon,box,shape
 from shapely.ops import unary_union
+from course import course
 
 source,out=Path(sys.argv[1]),Path(__file__).resolve().parents[1]/'public/africa'
 out.mkdir(exist_ok=True)
@@ -193,8 +195,6 @@ for f in json.load(open(source/'cliopatria.geojson'))['features']:
         if about['Name']==name and about['FromYear']<=year<=about['ToYear']:found[name,year]=shape(f['geometry']).buffer(0)
 assert not wanted-set(found),wanted-set(found)
 
-def soft(area,by=.12):
-    return area.buffer(by).buffer(-2*by).buffer(by)
 def curve(points,steps=8):
     """A closed smooth line through hand-set points (Catmull-Rom)."""
     n,done=len(points),[]
@@ -225,14 +225,16 @@ for line in realms.strip().splitlines():
     en,de,first,last,at,tint,outline,phase=line.split('|')
     if '@' in outline:
         name,year=outline.split('@')
-        area=soft(found[name,int(year)])
+        area=found[name,int(year)]
         # Rough coasts of the source reach to the real shore.
         area=unary_union([area,area.buffer(.35).difference(area).intersection(land.boundary.buffer(.35))])
     else:area=curve(pairs(outline))
+    area=course(source,{en:area})[en]
     # The strip along the coast between this area and the open sea.
     strip=area.buffer(.15).difference(inland)
-    area=shapely.simplify(area.intersection(land),.02)
-    seaward=shapely.simplify(area.union(strip.intersection(area.buffer(.15))),.02)
+    area=area.intersection(land)
+    seaward=shapely.simplify(area.union(strip.intersection(area.buffer(.15))),.004)
+    area=shapely.simplify(area,.015)
     x,y=map(float,at.split(','))
     if not area.buffer(.3).contains(shapely.Point(x,y)):print('label outside',en,first)
     data['realms'].append([en,de,int(first),int(last),x,y,int(tint),int(phase=='p'),rings(area),rings(seaward)])
