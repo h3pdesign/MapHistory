@@ -18,7 +18,7 @@ from pathlib import Path
 import numpy as np
 import shapely
 from realms import ZONE
-from shapely.geometry import LineString, box, shape
+from shapely.geometry import LineString, Polygon, box, shape
 from shapely.ops import linemerge, polygonize, unary_union
 
 source, out = Path(sys.argv[1]), Path(__file__).parent.parent / 'public/thirty'
@@ -147,7 +147,9 @@ taken, wide, loose = None, [], []
 for i, (name, *_) in enumerate(states):
     area = known[name] if taken is None else solid(known[name] - taken)
     taken = solid(known[name]) if taken is None else solid(taken | known[name])
-    core = solid(area.buffer(-.04).buffer(.045, quad_segs=2) & area)
+    # Tiny holes at the coast make GEOS fail.
+    whole = unary_union([Polygon(p.exterior, [r for r in p.interiors if Polygon(r).area > 1e-3]) for p in parts(area)])
+    core = solid(whole.buffer(-.04).buffer(.045, quad_segs=2) & whole)
     small = .06 if name[0] == '*' or name == 'bohemia' else .01
     core = unary_union([p for p in parts(core) if p.area > small])
     loose += parts(solid(area - core))
