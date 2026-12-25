@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {area} from './cover.js'
 import {division,territory} from './kingdomMap.js'
-import {shape} from './vectorMap.js'
+import {crowded,shape} from './vectorMap.js'
 
 const {units,rows}=JSON.parse(readFileSync(new URL('../public/denmark/map.json',import.meta.url)))
 const held=(from,to=from)=>{
@@ -61,6 +61,23 @@ test('the map of German history leads over the Empire from 962 to 1805',()=>{
     for(const points of [[11.6,48.1],[8.7,50.1],[11.6,52.1]])assert.ok(has({points}),first+' '+points)
     for(const points of [[2.3,48.9],[22.6,51.2],[12.6,55.7]])assert.ok(!has({points}),first+' '+points)
   }
+})
+test('up close the Empire has a finer border over the same years',()=>{
+  const {covers}=JSON.parse(readFileSync(new URL('../public/germany/detail.json',import.meta.url))),sheets=german.sheets.map(s=>s[0])
+  for(const [first] of german.covers){
+    const rings=sheets.includes(first)?JSON.parse(readFileSync(new URL(`../public/germany/${first}-detail.json`,import.meta.url))).cover:covers.find(c=>c[0]===first)[2]
+    const {has}=area(rings.map(r=>shape(r,10000)))
+    // Munich and from 1157 Kiel belong to it, Schleswig and Reims do not.
+    assert.ok(has({points:[11.6,48.1]}),String(first))
+    if(first>=1157)assert.ok(has({points:[10.1,54.28]}),String(first))
+    for(const points of [[9.55,54.52],[4.03,49.25]])assert.ok(!has({points}),first+' '+points)
+  }
+})
+test('towns of other maps wait within a leading map until one zooms in',()=>{
+  const cover={has:()=>true},great={rank:0},small={rank:1}
+  assert.ok(crowded({cover},great,30)&&crowded({cover},small,60))
+  assert.ok(!crowded({cover},great,60)&&!crowded({cover},small,90))
+  assert.ok(!crowded({cover:{has:()=>false}},small,10)&&!crowded({},small,10))
 })
 test('each land of the Empire has one name, and the Imperial Circles wait until 1512',()=>{
   for(let year=962;year<=1805;year++){
