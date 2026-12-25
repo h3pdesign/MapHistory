@@ -2,9 +2,26 @@
 # = vessel of src/ships.js | kind | country | first year in the app, only where the journeys do not give it
 #   kind: galley sail line frigate small steam armour cruiser destroyer carrier boat
 #   A star before the name marks a type of ship, not one certain ship.
-# = battle:Name of the ship in src/battles | country       adds facts and a story to a ship of a battle
+# = battle:<id>, printed by scripts/ships.mjs --list --all, adds facts and a story to a ship of a battle
 # built year | place | Ort      rig, crew, fate: English | Deutsch      size: length x beam in metres
-# text, zusatz are not split. look: what is uncertain about the model. see: address and title of a source, may repeat.
+# days: a link into the app and its name in English and German. link: another ship, its id or vessel:<name>. model: class and flag of a steel ship.
+# ! battle name name     from this battle on it is another ship of the same name. Otherwise a ship of the same name, navy and size
+#                      within 30 years is taken for the same one.
+# look: what is uncertain about the model. data: entry of Wikidata with year and size. see: address and title of a source, may repeat.
+
+! fourdays eendracht
+! capes montagu resolution intrepid solitaire northumberland juste
+! june scipion
+! nile swiftsure
+! genoa victoire
+! copenhagen amazon
+! hyeres jupiter
+! sandomingo jupiter
+! finisterre ajax pluton scipion neptune
+! trafalgar britain/swiftsure britain/neptune
+! ortegal courageux
+! basqueroads valiant pallas
+! vsevolod centaur
 
 = *egyptian | sail | egypt
 rig Square sail between two yards, about 30 oars | Rahsegel zwischen zwei Spieren, etwa 30 Riemen
@@ -159,6 +176,7 @@ en Slimmer and lower than the carrack, the galleon carried the silver of America
 de Schlanker und niedriger als die Karacke trug die Galeone das Silber Amerikas und fuhr über den Pazifik zwischen Manila und Acapulco. Sie konnte kämpfen und Handel treiben.
 
 = goldenhind | sail | england
+data Q546198
 rig Three masts, 18 guns or more | Drei Masten, mindestens 18 Kanonen
 crew About 80 | Etwa 80
 fate Kept in a dock at Deptford until she had rotted | Lag in einem Dock in Deptford, bis sie verfault war
@@ -167,6 +185,7 @@ de Mit diesem Schiff umsegelte Francis Drake von 1577 bis 1580 als erster Englä
 look No drawing from life survives. Hull and colours are close to modern replicas. | Eine Zeichnung nach dem Schiff selbst gibt es nicht. Rumpf und Farben ähneln heutigen Nachbauten.
 
 = bautista | sail | japan
+data Q761816
 built 1613 | Tsuki-no-ura, Sendai | Tsuki-no-ura, Sendai
 rig Three masts, a galleon after Spanish plans | Drei Masten, eine Galeone nach spanischem Vorbild
 crew About 180 | Etwa 180
@@ -222,6 +241,7 @@ de Die Gesandtschaft des Herzogs von Holstein-Gottorf nach Persien ließ dieses 
 look Olearius shows the ship in an engraving. The model is a free reading of his description. | Olearius zeigt das Schiff in einem Stich. Das Modell folgt frei seiner Beschreibung.
 
 = lineship | line | britain
+data Q2706444
 built 1732 | Portsmouth | Portsmouth
 rig Three masts, 60 guns | Drei Masten, 60 Kanonen
 crew About 400, few of whom survived the voyage | Etwa 400, von denen nur wenige die Reise überlebten
@@ -238,6 +258,8 @@ en Vitus Bering reached Alaska in the St Peter in July 1741. On the way back the
 de Vitus Bering erreichte mit der St. Peter im Juli 1741 Alaska. Auf dem Rückweg strandete das Schiff an einer unbekannten Insel, auf der Bering starb. Im nächsten Sommer bauten die Überlebenden aus dem Holz eine kleinere St. Peter und segelten heim.
 
 = endeavour | sail | britain
+data Q312224
+size 29.8 x 8.9
 built 1764 | Whitby | Whitby
 rig Three masts, a collier made into a bark | Drei Masten, ein Kohlenschiff, zur Bark umgebaut
 crew 94 | 94
@@ -247,6 +269,8 @@ de James Cook fuhr mit der Endeavour von 1768 bis 1771. Er beobachtete auf Tahit
 look The side follows drawings from the voyage and the replica of 1994. | Die Seite folgt Zeichnungen von der Reise und dem Nachbau von 1994.
 
 = resolution | sail | britain
+data Q1898494
+size 33.7 x 9.3
 built 1770 | Whitby | Whitby
 rig Three masts, 12 guns, a former collier | Drei Masten, 12 Kanonen, ein früheres Kohlenschiff
 crew 112 | 112
@@ -277,6 +301,8 @@ en The Spanish corvettes Descubierta and Atrevida were built for the voyage of A
 de Die spanischen Korvetten Descubierta und Atrevida wurden für die Reise Alejandro Malaspinas an den Küsten des Pazifiks von 1789 bis 1794 gebaut. Auch Humboldt und Balmis fuhren auf spanischen Korvetten über das Meer.
 
 = bounty | sail | britain
+data Q900379
+size 27.7 x 7.4
 built 1784 | Hull | Hull
 rig Three masts, 4 guns and 10 swivels | Drei Masten, 4 Kanonen und 10 Drehbassen
 crew 46 | 46
@@ -286,6 +312,8 @@ de Die Bounty sollte Brotfruchtpflanzen von Tahiti in die Karibik bringen. Am 28
 look The side follows the plans of the Navy and modern replicas. | Die Seite folgt den Plänen der Marine und heutigen Nachbauten.
 
 = investigator | sail | britain
+data Q1564899
+size 30.6 x 8.7
 built 1795 | Monkwearmouth, Sunderland | Monkwearmouth, Sunderland
 rig Three masts, a collier made into a sloop | Drei Masten, ein Kohlenschiff, zur Sloop umgebaut
 crew About 80 | Etwa 80
@@ -293,6 +321,7 @@ en Matthew Flinders sailed round Australia in the Investigator from 1801 to 1803
 de Matthew Flinders umsegelte mit der Investigator von 1801 bis 1803 Australien. Mit ihm fuhr Bungaree vom Volk der Garigal, der erste Aborigine, von dem eine Umsegelung des Kontinents bekannt ist. Der Rumpf war so morsch, dass die Reise früher enden musste.
 
 = discoverer | sail | britain
+data Q1564601
 built 1789 | Rotherhithe | Rotherhithe
 rig Three masts, 20 guns | Drei Masten, 20 Kanonen
 crew 100 | 100
@@ -328,6 +357,7 @@ en Sealers and traders used brigs because a small crew could sail them. James We
 de Robbenfänger und Händler nutzten Briggs, weil wenige Leute sie segeln konnten. James Weddell kam 1823 mit einer Brigg bis 74° Süd, weiter als alle vor ihm.
 
 = hecla | sail | britain
+data Q3007443
 built 1815 | North Barton, Hull | North Barton, Hull
 rig Three masts, a bomb vessel with strong timbers | Drei Masten, ein Bombenschiff mit starkem Holzwerk
 crew 58 | 58
@@ -357,6 +387,7 @@ en In 1830 the Vincennes was the first warship of the United States to have sail
 de Die Vincennes war 1830 das erste Kriegsschiff der Vereinigten Staaten, das die Erde umsegelt hatte. Als Flaggschiff von Charles Wilkes folgte sie 1840 der Küste der Antarktis über rund 2400 Kilometer.
 
 = erebus | sail | britain
+data Q512615
 built 1826 | Pembroke Dockyard | Werft Pembroke
 rig Three masts, a bomb vessel made strong against the ice | Drei Masten, ein gegen das Eis verstärktes Bombenschiff
 crew About 64 | Etwa 64
@@ -364,6 +395,7 @@ en James Clark Ross sailed to the Antarctic with the Erebus and the Terror from 
 de James Clark Ross fuhr mit der Erebus und der Terror von 1839 bis 1843 in die Antarktis. Er entdeckte das Rossmeer und das große Schelfeis. Der Vulkan Mount Erebus ist nach dem Schiff benannt.
 
 = erebus1845 | steam | britain
+data Q512615
 built 1826 | Pembroke Dockyard | Werft Pembroke
 rig Three masts and a steam engine with a screw | Drei Masten und eine Dampfmaschine mit Schraube
 crew 129 on both ships, all lost | 129 auf beiden Schiffen, alle kamen um
@@ -373,6 +405,8 @@ de Für die Suche nach der Nordwestpassage erhielt die Erebus eine Dampfmaschine
 link vessel:erebus
 
 = investigator1850 | sail | britain
+data Q1564906
+size 36 x 8.6
 built 1848 | Greenock | Greenock
 rig Three masts, a merchant ship made strong against the ice | Drei Masten, ein gegen das Eis verstärktes Handelsschiff
 crew 66 | 66
@@ -386,14 +420,17 @@ en The bark needed fewer hands than a full-rigged ship. Whalers, traders and pas
 de Die Bark kam mit weniger Leuten aus als ein Vollschiff. So waren Walfänger, Handels- und Passagierschiffe getakelt. Ein Walfänger nahm 1833 John Ross und seine Männer nach vier Wintern in der Arktis auf.
 
 = novara | frigate | austria
+data Q474256
 built 1850 | Venice | Venedig
 rig Three masts, 44 guns, later also steam | Drei Masten, 44 Kanonen, später auch Dampf
 crew 345 | 345
 en The Novara took Austrian scholars round the world from 1857 to 1859. In 1862 she got an engine. In 1864 she took Archduke Maximilian to Mexico to become emperor, in 1866 she fought at Lissa and in 1868 she brought his body home.
 de Die Novara trug von 1857 bis 1859 österreichische Gelehrte um die Welt. 1862 bekam sie eine Maschine. 1864 brachte sie Erzherzog Maximilian als Kaiser nach Mexiko, 1866 kämpfte sie bei Lissa, und 1868 holte sie seinen Leichnam heim.
-link lissa1866/Novara
+link novara-1866
 
 = tegetthoff | steam | austria
+data Q359142
+size 38.4 x 7.3
 built 1872 | Bremerhaven | Bremerhaven
 rig Three masts and a steam engine | Drei Masten und eine Dampfmaschine
 crew 24 | 24
@@ -402,6 +439,8 @@ en Carl Weyprecht and Julius Payer drifted with the ship in the ice for more tha
 de Carl Weyprecht und Julius Payer trieben mit dem Schiff mehr als ein Jahr im Eis und entdeckten so 1873 das Franz-Josef-Land. Dann verließen sie es und erreichten nach drei Monaten mit Schlitten und Booten das offene Meer.
 
 = challenger | steam | britain
+data Q119397
+size 68.7 x 12.3
 built 1858 | Woolwich Dockyard | Werft Woolwich
 rig Three masts and a steam engine | Drei Masten und eine Dampfmaschine
 crew About 240 | Etwa 240
@@ -410,12 +449,15 @@ en The voyage of the Challenger from 1872 to 1876 was the beginning of oceanogra
 de Mit der Reise der Challenger von 1872 bis 1876 begann die Meereskunde. Labore traten an die Stelle der meisten Kanonen. Ihre Lotungen reichten nahe dem Marianengraben mehr als 8000 Meter tief.
 
 = alert | steam | britain
+data Q5631274
 built 1856 | Pembroke Dockyard | Werft Pembroke
 rig Three masts and a steam engine | Drei Masten und eine Dampfmaschine
 en George Nares wintered in the Alert at 82° 28′ north on Ellesmere Island in 1875, farther north than any ship before. A station there still bears her name.
 de George Nares überwinterte 1875 mit der Alert auf 82° 28′ Nord an der Ellesmere-Insel, nördlicher als jedes Schiff zuvor. Eine Station dort trägt noch heute ihren Namen.
 
 = vega | steam | sweden
+data Q175437
+size 45 x 8.6
 built 1872 | Bremerhaven | Bremerhaven
 rig Three masts and a steam engine | Drei Masten und eine Dampfmaschine
 crew 30 | 30
@@ -439,14 +481,19 @@ de Der Robbenfänger Proteus brachte 1881 die amerikanische Expedition Adolphus 
 look Colours and details are assumed. | Farben und Einzelheiten sind angenommen.
 
 = fram | steam | norway
+data Q110283
+size 39 x 11
 built 1892 | Larvik | Larvik
 rig Three masts with fore-and-aft sails and an engine | Drei Masten mit Schratsegeln und eine Maschine
 crew 16 to 19 | 16 bis 19
 fate Kept in the Fram Museum in Oslo | Steht im Fram-Museum in Oslo
 en Colin Archer built the Fram for Fridtjof Nansen with a round hull that the ice would lift and not crush. Otto Sverdrup charted islands in northern Canada with her, and Roald Amundsen took her to the Antarctic on his way to the South Pole.
 de Colin Archer baute die Fram für Fridtjof Nansen mit einem runden Rumpf, den das Eis heben und nicht zerdrücken sollte. Otto Sverdrup kartierte mit ihr Inseln im Norden Kanadas, und Roald Amundsen fuhr mit ihr auf dem Weg zum Südpol in die Antarktis.
+link vessel:framdrift
 
 = framdrift | steam | norway
+data Q110283
+size 39 x 11
 built 1892 | Larvik | Larvik
 rig Three masts, an engine and a windmill for electric light | Drei Masten, eine Maschine und ein Windrad für elektrisches Licht
 crew 13 | 13
@@ -455,6 +502,8 @@ de Im September 1893 ließ Nansen die Fram nördlich von Sibirien einfrieren. Fa
 link vessel:fram
 
 = belgica | steam | belgium
+data Q815476
+size 36 x 7.6
 built 1884 | Svelvik | Svelvik
 rig Three masts and a steam engine | Drei Masten und eine Dampfmaschine
 crew 19 | 19
@@ -463,6 +512,7 @@ en The Belgica under Adrien de Gerlache was the first ship to spend a winter in 
 de Die Belgica unter Adrien de Gerlache überwinterte 1898 als erstes Schiff im Eis der Antarktis. Roald Amundsen war Steuermann, Frederick Cook der Arzt.
 
 = southerncross | steam | britain
+data Q686323
 built 1886 | Arendal | Arendal
 rig Three masts and a steam engine | Drei Masten und eine Dampfmaschine
 crew 31 | 31
@@ -477,6 +527,7 @@ en Baron Eduard Toll looked for the legendary Sannikov Land with the Zarya, a fo
 de Baron Eduard Toll suchte mit der Sarja, einem früheren norwegischen Robbenfänger, das sagenhafte Sannikowland. 1902 zog er mit drei Männern über das Eis weiter und kehrte nie zurück.
 
 = discovery | steam | britain
+data Q82257
 built 1901 | Dundee | Dundee
 rig Three masts and a steam engine | Drei Masten und eine Dampfmaschine
 crew 47 | 47
@@ -485,6 +536,8 @@ en The Discovery was one of the last large wooden sailing ships built in Britain
 de Die Discovery war eines der letzten großen Segelschiffe aus Holz, die in Großbritannien gebaut wurden. Sie brachte Robert Falcon Scott und Ernest Shackleton auf ihrer ersten Reise in die Antarktis und lag zwei Jahre im Eis des McMurdo-Sunds.
 
 = gauss | steam | germany
+data Q828781
+size 46 x 11
 built 1901 | Kiel | Kiel
 rig Three masts and a steam engine | Drei Masten und eine Dampfmaschine
 crew 32 | 32
@@ -492,6 +545,7 @@ en The first German expedition to the Antarctic under Erich von Drygalski lay in
 de Die erste deutsche Südpolarexpedition unter Erich von Drygalski lag mit der Gauß ab 1902 fast ein Jahr im Eis. Eine Spur aus Asche und Abfall, die sich in der Sonne erwärmte, half ihr heraus. Später kaufte Kanada das Schiff und nannte es Arctic.
 
 = antarctic | steam | sweden
+data Q2557165
 built 1871 | Drammen | Drammen
 rig Three masts and a steam engine | Drei Masten und eine Dampfmaschine
 fate Crushed by the ice on 12 February 1903 | Am 12. Februar 1903 vom Eis zerdrückt
@@ -499,6 +553,8 @@ en Otto Nordenskjöld’s Swedish expedition wintered on Snow Hill Island while 
 de Otto Nordenskjölds schwedische Expedition überwinterte auf der Snow-Hill-Insel, während das Schiff auf dem Weg zu ihr sank. Die Leute überlebten in drei getrennten Gruppen, bis ein argentinisches Schiff sie alle fand.
 
 = argentine | steam | argentina
+data Q143615
+size 46.4 x 7.6
 built 1874 | Birkenhead | Birkenhead
 rig Three masts and a steam engine | Drei Masten und eine Dampfmaschine
 fate Museum ship in Buenos Aires | Museumsschiff in Buenos Aires
@@ -519,6 +575,8 @@ en Jean-Baptiste Charcot paid for a large part of this ship himself. In it he ch
 de Jean-Baptiste Charcot bezahlte dieses Schiff zum großen Teil selbst. Mit ihm kartierte er von 1903 bis 1905 die Westküste der Antarktischen Halbinsel. Danach kaufte es Argentinien.
 
 = pourquoipas | steam | france
+data Q11700192
+size 40 x 9
 built 1908 | Saint-Malo | Saint-Malo
 rig Three masts and a steam engine | Drei Masten und eine Dampfmaschine
 fate Wrecked off Iceland on 16 September 1936 | Am 16. September 1936 vor Island gescheitert
@@ -526,6 +584,7 @@ en The name means Why not? Charcot’s second polar ship had three laboratories 
 de Der Name heißt Warum nicht? Charcots zweites Polarschiff hatte drei Labore und eine Bibliothek. Er fuhr mit ihm in die Antarktis und später viele Jahre nach Grönland. In einem Sturm vor Island ging es mit ihm und bis auf einen Mann der ganzen Besatzung verloren.
 
 = nimrod | steam | britain
+data Q1117331
 built 1867 | Dundee | Dundee
 rig Three masts and a steam engine | Drei Masten und eine Dampfmaschine
 fate Wrecked off Norfolk in 1919 | 1919 vor Norfolk gestrandet
@@ -533,12 +592,16 @@ en Ernest Shackleton bought the old sealer for his own expedition of 1907. To sa
 de Ernest Shackleton kaufte den alten Robbenfänger für seine eigene Expedition von 1907. Um Kohle zu sparen, schleppte ihn ein Dampfer von Neuseeland bis zum Eis. Vier Männer kamen im Januar 1909 bis auf 180 Kilometer an den Südpol heran.
 
 = kainan | steam | japan
+data Q11655181
+size 30.5 x 7.9
+built 1909
 rig Three masts and a small engine | Drei Masten und eine kleine Maschine
 crew 27 | 27
 en Shirase Nobu led the first Japanese expedition to the Antarctic with this small ship from 1910 to 1912. In the Bay of Whales his men met the Fram, which was waiting for Amundsen.
 de Shirase Nobu leitete mit diesem kleinen Schiff von 1910 bis 1912 die erste japanische Expedition in die Antarktis. In der Walbucht trafen seine Leute die Fram, die auf Amundsen wartete.
 
 = deutschland | steam | germany
+data Q949364
 built 1905 | Risør | Risør
 rig Three masts and a steam engine | Drei Masten und eine Dampfmaschine
 crew 33 | 33
@@ -553,6 +616,8 @@ en The flagship of the Canadian Arctic Expedition was caught in the ice in Augus
 de Das Flaggschiff der Kanadischen Arktisexpedition geriet im August 1913 ins Eis und trieb bis vor Sibirien. Die Menschen an Bord erreichten die Wrangelinsel. Kapitän Bob Bartlett und der Inuk Kataktovik holten zu Fuß vom Festland Hilfe. Elf Menschen starben.
 
 = endurance | steam | britain
+data Q911858
+size 44 x 7.6
 built 1912 | Sandefjord | Sandefjord
 rig Three masts, square sails on the first, and a steam engine | Drei Masten, Rahsegel am ersten, und eine Dampfmaschine
 crew 28 | 28
@@ -561,6 +626,8 @@ en Ernest Shackleton wanted to cross Antarctica. The ice of the Weddell Sea held
 de Ernest Shackleton wollte die Antarktis durchqueren. Das Eis des Weddellmeers hielt die Endurance zehn Monate fest und zerdrückte sie dann. Alle 28 Männer an Bord wurden nach einem Weg über das Eis und in offenen Booten gerettet.
 
 = aurora | steam | britain
+data Q168699
+size 50.4 x 9.3
 built 1876 | Dundee | Dundee
 rig Three masts and a steam engine | Drei Masten und eine Dampfmaschine
 fate Lost between Australia and Chile in 1917 | 1917 zwischen Australien und Chile verschollen
@@ -568,14 +635,17 @@ en The sealer Aurora took Douglas Mawson’s expedition to the Antarctic in 1911
 de Der Robbenfänger Aurora brachte 1911 die Expedition Douglas Mawsons in die Antarktis. Für Shackleton trug er die Gruppe, die auf der Seite des Rossmeers Vorräte anlegte. Ein Sturm riss ihn 1915 los, und er trieb monatelang im Eis.
 
 = maud | small | norway
+data Q2697422
+size 36.5 x 12.3
 built 1916 | Vollen, Asker | Vollen, Asker
 rig Three masts and an engine | Drei Masten und eine Maschine
 crew 9 at first | Anfangs 9
 fate Sank at Cambridge Bay in 1930, brought back to Norway in 2018 | 1930 in Cambridge Bay gesunken, 2018 nach Norwegen gebracht
-en Roald Amundsen wanted to drift across the North Pole in the Maud as Nansen had tried in the Fram. From 1918 to 1920 she became the second expedition ship to pass the North-East Passage.
+en Roald Amundsen wanted to drift across the North Pole in the Maud as Nansen had tried in the Fram. From 1918 to 1920 she passed through the North-East Passage.
 de Roald Amundsen wollte mit der Maud über den Nordpol treiben, wie es Nansen mit der Fram versucht hatte. Von 1918 bis 1920 durchfuhr sie die Nordostpassage.
 
 = gjoa | small | norway
+data Q1528966
 built 1872 | Rosendal, Hardanger | Rosendal, Hardanger
 rig One mast with fore-and-aft sails and a small motor | Ein Mast mit Schratsegeln und ein kleiner Motor
 crew 7 | 7
@@ -604,6 +674,8 @@ en Fast and easy to handle, schooners served trade and travel along many coasts.
 de Schnell und leicht zu bedienen dienten Schoner an vielen Küsten Handel und Reise. Alfred Russel Wallace reiste mit kleinen Schonern und einheimischen Booten durch den Malaiischen Archipel.
 
 = gypsymoth | small | britain
+data Q440792
+size 16 x 3.2
 built 1966 | Gosport | Gosport
 rig A ketch, sailed by one man | Eine Ketsch, von einem Mann gesegelt
 crew 1 | 1
@@ -667,6 +739,8 @@ en The ship carried the Transglobe Expedition of Ranulph Fiennes and Charles Bur
 de Das Schiff trug von 1979 bis 1982 die Transglobe-Expedition von Ranulph Fiennes und Charles Burton. Sie umrundeten die Erde als Erste auf der Oberfläche über beide Pole. Gebaut wurde es als dänisches Polarschiff Kista Dan.
 
 = polarstern | steam | germany
+data Q558338
+size 117.9 x 25
 built 1982 | Kiel and Rendsburg | Kiel und Rendsburg
 rig Diesel engines of 14,000 kW, a research icebreaker | Dieselmotoren mit 14.000 kW, ein Forschungseisbrecher
 crew About 44 and 50 scientists | Etwa 44 und 50 Forschende
@@ -681,7 +755,7 @@ fate Museum ship in Groton | Museumsschiff in Groton
 en The first submarine with a nuclear engine could stay under water for weeks. On 3 August 1958 she passed under the ice at the North Pole, the first ship ever to reach it.
 de Das erste Unterseeboot mit Kernantrieb konnte wochenlang unter Wasser bleiben. Am 3. August 1958 fuhr es unter dem Eis am Nordpol hindurch, als erstes Schiff überhaupt.
 
-= trieste | boat | italy
+= trieste | boat | usa
 built 1953 | Castellammare di Stabia | Castellammare di Stabia
 rig A float full of petrol and a steel sphere below it | Ein Auftriebskörper voll Benzin und darunter eine Stahlkugel
 crew 2 | 2
@@ -698,6 +772,7 @@ en Thor Heyerdahl wanted to show that people from South America could have reach
 de Thor Heyerdahl wollte zeigen, dass Menschen aus Südamerika Polynesien erreicht haben könnten. Das Floß trieb in 101 Tagen fast 7000 Kilometer und lief auf das Riff von Raroia. Sprachen und Gene sprechen für eine Besiedlung aus Asien.
 
 = ra | boat | norway
+data Q10648253
 built 1970 | Safi, Morocco | Safi, Marokko
 rig Bundles of papyrus and a square sail | Bündel aus Papyrus und ein Rahsegel
 crew 8 | 8
@@ -788,24 +863,30 @@ en Henry Morton Stanley had the boat carried through East Africa in sections. In
 de Henry Morton Stanley ließ das Boot in Teilen durch Ostafrika tragen. Mit ihm umfuhr er von 1874 bis 1877 den Victoriasee und den Tanganjikasee und folgte dem Kongo bis zu den letzten Stromschnellen. Es war nach Alice Pike benannt.
 
 = titanic | steam | britain | 1912
+data Q25173
+size 269.1 x 28.2
 built 1911 | Belfast, Harland & Wolff | Belfast, Harland & Wolff
 rig Steam engines and a turbine, three screws, about 46,000 hp | Dampfmaschinen und eine Turbine, drei Schrauben, etwa 46.000 PS
 crew About 2,200 people on board, 1,500 of them died | Etwa 2200 Menschen an Bord, 1500 starben
 fate Struck an iceberg and sank on 15 April 1912. Wreck found in 1985 | Nach Zusammenstoß mit einem Eisberg am 15. April 1912 gesunken. Wrack 1985 gefunden
 en The largest ship of her day sank on her first voyage from Southampton to New York. She had boats for only about half of the people on board. The disaster led to the first international treaty on safety at sea.
 de Das größte Schiff seiner Zeit sank auf der ersten Fahrt von Southampton nach New York. Die Boote reichten nur für etwa die Hälfte der Menschen an Bord. Das Unglück führte zum ersten internationalen Vertrag über die Sicherheit auf See.
-days titanic
+days #history?event=1912%20EmTitanic | The voyage of the Titanic by the hour | Die Fahrt der Titanic nach Stunden
 
 = carpathia | steam | britain | 1912
+data Q504096
+size 164.6 x 19.7
 built 1902 | Wallsend, Swan & Hunter | Wallsend, Swan & Hunter
 rig Steam engines, two screws, one tall funnel | Dampfmaschinen, zwei Schrauben, ein hoher Schornstein
 fate Sunk by the German submarine U 55 on 17 July 1918 | Am 17. Juli 1918 vom deutschen U-Boot U 55 versenkt
 en Captain Arthur Rostron turned at once when he heard the Titanic call for help and drove his ship through the ice at more than her usual speed. The Carpathia took more than 700 survivors on board.
 de Kapitän Arthur Rostron wendete sofort, als er den Notruf der Titanic hörte, und fuhr schneller als je zuvor durch das Eis. Die Carpathia nahm mehr als 700 Überlebende an Bord.
-days titanic
+days #history?event=1912%20EmTitanic | The voyage of the Titanic by the hour | Die Fahrt der Titanic nach Stunden
 
 = hunt:Bismarck | armour | germany | 1941
+data Q150857
 model bismarck41 german1938
+days #history?event=1941%20WWBismarckSighted | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
 built 1939 | Hamburg, Blohm & Voss | Hamburg, Blohm & Voss
 rig Turbines of about 150,000 hp, 30 knots. Eight 38 cm guns | Turbinen mit etwa 150.000 PS, 30 Knoten. Acht 38-cm-Geschütze
 crew More than 2,200, about 115 were saved | Mehr als 2200, etwa 115 wurden gerettet
@@ -814,7 +895,9 @@ en On her only raid into the Atlantic the Bismarck sank the battlecruiser Hood o
 de Auf ihrer einzigen Fahrt in den Atlantik versenkte die Bismarck am 24. Mai 1941 den Schlachtkreuzer Hood. Die ganze Home Fleet jagte sie. Ein Torpedo eines Flugzeugs der Ark Royal klemmte ihr Ruder fest, und am nächsten Morgen wurde sie zusammengeschossen.
 
 = hunt:Prinz Eugen | cruiser | germany | 1941
+data Q155430
 model eugen41 german1938
+days #history?event=1941%20WWBismarckSighted | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
 built 1938 | Kiel, Germaniawerft | Kiel, Germaniawerft
 rig Turbines, 32 knots. Eight 20.3 cm guns | Turbinen, 32 Knoten. Acht 20,3-cm-Geschütze
 fate Capsized at Kwajalein in December 1946 after two atomic tests | Im Dezember 1946 nach zwei Atomtests vor Kwajalein gekentert
@@ -823,7 +906,9 @@ de Der Schwere Kreuzer lief mit der Bismarck aus und trennte sich am 24. Mai 194
 look The striped camouflage is not shown. | Der gestreifte Tarnanstrich fehlt.
 
 = hunt:Hood | armour | britain | 1941
+data Q220239
 model hood41 white
+days #history?event=1941%20WWBismarckSighted | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
 built 1918 | Clydebank, John Brown | Clydebank, John Brown
 rig Turbines of 144,000 hp, 31 knots. Eight 15 inch guns | Turbinen mit 144.000 PS, 31 Knoten. Acht 38,1-cm-Geschütze
 crew 1,418, three survived | 1418, drei überlebten
@@ -832,7 +917,9 @@ en The Hood was the largest warship in the world for twenty years and the pride 
 de Die Hood war zwanzig Jahre lang das größte Kriegsschiff der Welt und der Stolz der Royal Navy. Wenige Minuten nach Beginn des Gefechts erreichte eine Granate der Bismarck eine Munitionskammer.
 
 = hunt:Prince of Wales | armour | britain | 1941
+data Q724919
 model kgv41 white
+days #history?event=1941%20WWBismarckSighted | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
 built 1939 | Birkenhead, Cammell Laird | Birkenhead, Cammell Laird
 rig Turbines, 28 knots. Ten 14 inch guns | Turbinen, 28 Knoten. Zehn 35,6-cm-Geschütze
 fate Sunk by Japanese aircraft off Malaya on 10 December 1941 | Am 10. Dezember 1941 vor Malaya von japanischen Flugzeugen versenkt
@@ -841,7 +928,9 @@ de Ganz neu und noch mit Werftarbeitern an Bord kämpfte sie neben der Hood. Ihr
 look The camouflage of 1941 is not shown. | Der Tarnanstrich von 1941 fehlt.
 
 = hunt:King George V | armour | britain | 1941
+data Q1139653
 model kgv41 white
+days #history?event=1941%20WWBismarckSighted | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
 built 1939 | Newcastle, Vickers-Armstrongs | Newcastle, Vickers-Armstrongs
 rig Turbines, 28 knots. Ten 14 inch guns | Turbinen, 28 Knoten. Zehn 35,6-cm-Geschütze
 fate Scrapped from 1957 | Ab 1957 abgewrackt
@@ -849,7 +938,9 @@ en Admiral Tovey led the hunt for the Bismarck from this ship and closed in on h
 de Admiral Tovey leitete von diesem Schiff aus die Jagd auf die Bismarck und stellte sie am Morgen des 27. Mai 1941 zusammen mit der Rodney. Der Treibstoff war da fast verbraucht.
 
 = hunt:Rodney | armour | britain | 1941
+data Q855635
 model rodney41 white
+days #history?event=1941%20WWBismarckSighted | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
 built 1925 | Birkenhead, Cammell Laird | Birkenhead, Cammell Laird
 rig Turbines, 23 knots. Nine 16 inch guns, all before the bridge | Turbinen, 23 Knoten. Neun 40,6-cm-Geschütze, alle vor der Brücke
 fate Scrapped in 1948 | 1948 abgewrackt
@@ -857,7 +948,9 @@ en A treaty limited the size of battleships in 1922, so the designers put all th
 de Ein Vertrag begrenzte 1922 die Größe der Schlachtschiffe. Um Panzerung zu sparen, stellten die Konstrukteure alle drei Türme auf das Vorschiff. Am 27. Mai 1941 beschoss die Rodney die Bismarck aus kurzer Entfernung.
 
 = hunt:Suffolk | cruiser | britain | 1941
+data Q518329
 model suffolk41 white
+days #history?event=1941%20WWBismarckSighted | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
 built 1926 | Portsmouth Dockyard | Werft Portsmouth
 rig Turbines, 31 knots. Eight 8 inch guns | Turbinen, 31 Knoten. Acht 20,3-cm-Geschütze
 fate Scrapped in 1948 | 1948 abgewrackt
@@ -866,7 +959,9 @@ de Die Suffolk entdeckte am Abend des 23. Mai 1941 die deutschen Schiffe in der 
 look The camouflage of 1941 is not shown. | Der Tarnanstrich von 1941 fehlt.
 
 = hunt:Norfolk | cruiser | britain | 1941
+data Q238986
 model norfolk41 white
+days #history?event=1941%20WWBismarckSighted | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
 built 1928 | Govan, Fairfield | Govan, Fairfield
 rig Turbines, 32 knots. Eight 8 inch guns | Turbinen, 32 Knoten. Acht 20,3-cm-Geschütze
 fate Scrapped in 1950 | 1950 abgewrackt
@@ -874,7 +969,9 @@ en The flagship of the cruisers in the Denmark Strait shadowed the Bismarck and 
 de Das Flaggschiff der Kreuzer in der Dänemarkstraße beschattete die Bismarck und war auch am Ende dabei. Im Dezember 1943 kämpfte sie gegen die Scharnhorst.
 
 = hunt:Dorsetshire | cruiser | britain | 1941
+data Q967341
 model dorsetshire41 white
+days #history?event=1941%20WWBismarckSighted | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
 built 1929 | Portsmouth Dockyard | Werft Portsmouth
 rig Turbines, 32 knots. Eight 8 inch guns | Turbinen, 32 Knoten. Acht 20,3-cm-Geschütze
 fate Sunk by Japanese aircraft off Ceylon on 5 April 1942 | Am 5. April 1942 vor Ceylon von japanischen Flugzeugen versenkt
@@ -882,7 +979,9 @@ en The Dorsetshire fired the last torpedoes at the Bismarck and picked up most o
 de Die Dorsetshire schoss die letzten Torpedos auf die Bismarck und nahm die meisten Überlebenden auf. Als ein U-Boot gemeldet wurde, lief sie ab, während noch Hunderte im Wasser trieben.
 
 = hunt:Victorious | carrier | britain | 1941
+data Q1565666
 model victorious41 white
+days #history?event=1941%20WWBismarckSighted | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
 built 1939 | Newcastle, Vickers-Armstrongs | Newcastle, Vickers-Armstrongs
 rig Turbines, 30 knots. About 36 aircraft | Turbinen, 30 Knoten. Etwa 36 Flugzeuge
 fate Scrapped in 1969 | 1969 abgewrackt
@@ -890,7 +989,9 @@ en The new carrier sent nine Swordfish biplanes against the Bismarck in the nigh
 de Der neue Träger schickte in der Nacht des 24. Mai 1941 neun Doppeldecker vom Typ Swordfish gegen die Bismarck und erzielte einen Treffer. Später diente er im Nordmeer, im Mittelmeer und im Pazifik.
 
 = hunt:Ark Royal | carrier | britain | 1941
+data Q1333909
 model ark41 white
+days #history?event=1941%20WWBismarckSighted | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
 built 1937 | Birkenhead, Cammell Laird | Birkenhead, Cammell Laird
 rig Turbines, 31 knots. About 54 aircraft | Turbinen, 31 Knoten. Etwa 54 Flugzeuge
 fate Torpedoed by U 81, sank off Gibraltar on 14 November 1941 | Von U 81 torpediert, am 14. November 1941 vor Gibraltar gesunken
@@ -898,7 +999,9 @@ en In a gale on 26 May 1941 Swordfish aircraft from the Ark Royal hit the rudder
 de Im Sturm des 26. Mai 1941 trafen Flugzeuge der Ark Royal vom Typ Swordfish das Ruder der Bismarck. Dieser Treffer entschied die Jagd.
 
 = hunt:Renown | armour | britain | 1941
+data Q1324124
 model renown41 white
+days #history?event=1941%20WWBismarckSighted | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
 built 1916 | Govan, Fairfield | Govan, Fairfield
 rig Turbines, 30 knots. Six 15 inch guns | Turbinen, 30 Knoten. Sechs 38,1-cm-Geschütze
 fate Scrapped in 1948 | 1948 abgewrackt
@@ -906,9 +1009,320 @@ en The old battlecruiser had been rebuilt completely before the war. As flagship
 de Der alte Schlachtkreuzer war vor dem Krieg völlig umgebaut worden. Als Flaggschiff der Force H kam er mit der Ark Royal aus Gibraltar herauf, um der Bismarck den Weg nach Frankreich zu verlegen.
 
 = hunt:Cossack | destroyer | britain | 1941
+data Q258537
 model cossack41 white
+days #history?event=1941%20WWBismarckSighted | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
 built 1937 | Newcastle, Vickers-Armstrongs | Newcastle, Vickers-Armstrongs
 rig Turbines, 36 knots. Eight 4.7 inch guns, four torpedo tubes | Turbinen, 36 Knoten. Acht 12-cm-Geschütze, vier Torpedorohre
 fate Torpedoed by U 563, sank west of Gibraltar on 27 October 1941 | Von U 563 torpediert, am 27. Oktober 1941 westlich von Gibraltar gesunken
 en Captain Philip Vian’s destroyers attacked the Bismarck with torpedoes again and again in the last night. The Cossack had become famous in 1940, when she freed 299 prisoners from the German ship Altmark in a Norwegian fjord.
 de Die Zerstörer unter Captain Philip Vian griffen die Bismarck in der letzten Nacht immer wieder mit Torpedos an. Bekannt wurde die Cossack 1940, als sie in einem norwegischen Fjord 299 Gefangene von dem deutschen Schiff Altmark befreite.
+
+# Ships of the battles that have a story of their own. The key is the id that scripts/ships.mjs --list --all prints.
+= battle:real-flagship-of-don-john
+built 1568 | Barcelona | Barcelona
+en The Real was the galley of Don John of Austria, commander of the Holy League. At Lepanto she locked with the flagship of Ali Pasha, and the fight on the two decks decided the battle. Her stern was covered with gilded carvings. A full-size copy stands in the maritime museum of Barcelona.
+de Die Real war die Galeere Don Juans de Austria, des Befehlshabers der Heiligen Liga. Bei Lepanto verkeilte sie sich mit dem Flaggschiff Ali Paschas, und der Kampf auf beiden Decks entschied die Schlacht. Ihr Heck war mit vergoldeten Schnitzereien bedeckt. Eine Nachbildung in voller Größe steht im Seefahrtsmuseum von Barcelona.
+look The rich carvings and paintings of the stern are only hinted at. | Die reichen Schnitzereien und Gemälde am Heck sind nur angedeutet.
+
+= battle:ark
+built 1587 | Deptford | Deptford
+en Built for Sir Walter Raleigh and sold to the queen, the Ark Royal carried Lord Howard, who commanded the English fleet against the Armada. She was the first of several British ships of this name.
+de Für Sir Walter Raleigh gebaut und an die Königin verkauft trug die Ark Royal Lord Howard, den Befehlshaber der englischen Flotte gegen die Armada. Sie war das erste von mehreren britischen Schiffen dieses Namens.
+
+= battle:revenge-1588
+built 1577 | Deptford | Deptford
+fate Taken by the Spanish off the Azores in 1591 and lost in a storm soon after | 1591 vor den Azoren von den Spaniern genommen und kurz darauf im Sturm verloren
+en Francis Drake chose the Revenge as his ship against the Armada. In 1591 Richard Grenville fought a whole Spanish fleet with her for more than half a day off the Azores.
+de Francis Drake wählte die Revenge als sein Schiff gegen die Armada. 1591 kämpfte Richard Grenville mit ihr vor den Azoren mehr als einen halben Tag lang gegen eine ganze spanische Flotte.
+
+= battle:san-martin
+en The Portuguese galleon São Martinho became the flagship of the Duke of Medina Sidonia in the Armada of 1588. She came home to Santander after the long way round Scotland and Ireland.
+de Die portugiesische Galeone São Martinho wurde 1588 das Flaggschiff des Herzogs von Medina Sidonia in der Armada. Nach dem langen Weg um Schottland und Irland kehrte sie nach Santander zurück.
+
+= battle:krona-1676
+built 1668 | Stockholm | Stockholm
+crew About 850, some 40 survived | Etwa 850, rund 40 überlebten
+fate Capsized and blew up off Öland on 1 June 1676 | Am 1. Juni 1676 vor Öland gekentert und explodiert
+en The Kronan was one of the largest ships of her time. At Öland she turned with her lower gun ports open, heeled over and exploded. The wreck was found in 1980. Coins, instruments, clothes and medicine from it are shown in Kalmar.
+de Die Kronan war eines der größten Schiffe ihrer Zeit. Vor Öland wendete sie mit offenen unteren Stückpforten, legte sich auf die Seite und explodierte. Das Wrack wurde 1980 gefunden. Münzen, Instrumente, Kleidung und Medizin daraus sind in Kalmar zu sehen.
+
+= battle:de-zeven-provincien
+built 1665 | Delfshaven, Rotterdam | Delfshaven, Rotterdam
+fate Broken up in 1694 | 1694 abgewrackt
+en Michiel de Ruyter’s flagship carried him in the Four Days’ Battle, on the raid up the Medway and at Solebay and Texel. A copy has been under construction at Lelystad since 1995.
+de Das Flaggschiff Michiel de Ruyters trug ihn in der Viertageschlacht, beim Überfall im Medway und bei Solebay und Texel. In Lelystad entsteht seit 1995 ein Nachbau.
+
+= battle:royal-prince
+built 1610 | Woolwich | Woolwich
+fate Ran aground on the Galloper Sand and was burnt by the Dutch in June 1666 | Im Juni 1666 auf der Galloper-Sandbank gestrandet und von den Niederländern verbrannt
+en The Prince Royal was the first English ship with three full gun decks. She was rebuilt twice. In the Four Days’ Battle she ran aground, and Admiral Ayscue became the only English admiral ever to surrender in battle.
+de Die Prince Royal war das erste englische Schiff mit drei vollen Batteriedecks. Sie wurde zweimal umgebaut. In der Viertageschlacht lief sie auf Grund, und Admiral Ayscue ergab sich als einziger englischer Admiral je in einer Schlacht.
+
+= battle:royal-charles
+built 1655 | Woolwich | Woolwich
+fate Taken by the Dutch in the Medway in 1667, broken up in 1673 | 1667 im Medway von den Niederländern genommen, 1673 abgewrackt
+en Launched as the Naseby for Cromwell’s navy, she brought King Charles II home in 1660 and took his name. The Dutch towed her away from the Medway in 1667. Her stern carving hangs in the Rijksmuseum in Amsterdam.
+de Als Naseby für Cromwells Flotte gebaut brachte sie 1660 König Karl II. heim und erhielt seinen Namen. 1667 schleppten die Niederländer sie aus dem Medway fort. Ihr Heckschmuck hängt im Rijksmuseum in Amsterdam.
+
+= battle:soleil-royal-1690
+built 1669 | Brest | Brest
+fate Burnt at Cherbourg on 2 June 1692 | Am 2. Juni 1692 vor Cherbourg verbrannt
+en Named after the Sun King, she was the most richly decorated ship of the French navy. Admiral Tourville won the battle of Beachy Head in her. Two years later English fire ships burnt her at Cherbourg.
+de Nach dem Sonnenkönig benannt war sie das am reichsten geschmückte Schiff der französischen Flotte. Admiral Tourville gewann auf ihr die Schlacht von Beachy Head. Zwei Jahre später verbrannten englische Brander sie vor Cherbourg.
+look The famous carved stern is only hinted at. | Das berühmte geschnitzte Heck ist nur angedeutet.
+
+= battle:dannebroge
+built 1692 | Copenhagen | Kopenhagen
+fate Blew up in Køge Bay on 4 October 1710 | Am 4. Oktober 1710 in der Køgebucht explodiert
+en Captain Iver Huitfeldt’s ship caught fire at the beginning of the battle. He stayed at anchor and went on firing, so that the wind would not carry the burning ship into the Danish fleet. Only a few of about 550 men survived. A column in Copenhagen recalls him.
+de Das Schiff von Kapitän Iver Huitfeldt geriet zu Beginn der Schlacht in Brand. Er blieb vor Anker und feuerte weiter, damit der Wind das brennende Schiff nicht in die dänische Flotte trieb. Nur wenige von etwa 550 Mann überlebten. Eine Säule in Kopenhagen erinnert an ihn.
+
+= battle:victory-1795
+built 1765 | Chatham | Chatham
+rig Three masts, 104 guns at Trafalgar | Drei Masten, 104 Kanonen bei Trafalgar
+crew 821 at Trafalgar | 821 bei Trafalgar
+fate Kept in dry dock at Portsmouth | Steht im Trockendock in Portsmouth
+size 57 x 15.8
+en The Victory was forty years old when she led Nelson’s column into the enemy line at Trafalgar on 21 October 1805. He was shot on her quarterdeck and died below three hours later. She is the oldest warship in the world still in commission.
+de Die Victory war vierzig Jahre alt, als sie am 21. Oktober 1805 bei Trafalgar Nelsons Kolonne in die feindliche Linie führte. Er wurde auf ihrem Achterdeck erschossen und starb drei Stunden später unter Deck. Sie ist das älteste Kriegsschiff der Welt, das noch im Dienst steht.
+look The ship is shown in the black and yellow of 1805. Today she wears a paler shade that restorers found under old paint. | Das Schiff ist im Schwarz und Gelb von 1805 gezeigt. Heute trägt es einen blasseren Ton, den Restauratoren unter alter Farbe fanden.
+
+= battle:temeraire-1805
+built 1798 | Chatham | Chatham
+fate Broken up at Rotherhithe in 1838 | 1838 in Rotherhithe abgewrackt
+en The Temeraire followed the Victory at Trafalgar and took two French ships at once. William Turner painted her last voyage behind a steam tug in 1839. The picture is one of the best loved in Britain.
+de Die Temeraire folgte bei Trafalgar der Victory und nahm zwei französische Schiffe zugleich. William Turner malte 1839 ihre letzte Fahrt hinter einem Dampfschlepper. Das Bild ist eines der beliebtesten in Großbritannien.
+
+= battle:santisima-trinidad-1797
+built 1769 | Havana | Havanna
+fate Taken at Trafalgar, sank in the storm on 24 October 1805 | Bei Trafalgar genommen, am 24. Oktober 1805 im Sturm gesunken
+en Built of Cuban wood, she was the largest warship of her time after her spar deck had been closed to make a fourth row of guns. She was slow and hard to handle. At Trafalgar she lost all her masts.
+de Aus kubanischem Holz gebaut war sie das größte Kriegsschiff ihrer Zeit, nachdem ihr oberstes Deck zu einer vierten Reihe Kanonen geschlossen worden war. Sie war langsam und schwer zu führen. Bei Trafalgar verlor sie alle Masten.
+
+= battle:bucentaure
+built 1803 | Toulon | Toulon
+fate Taken at Trafalgar, wrecked in the storm the day after | Bei Trafalgar genommen, am Tag darauf im Sturm gestrandet
+en Villeneuve’s flagship at Trafalgar received the first broadside of the Victory through her stern. Within minutes some two hundred men were killed or wounded.
+de Villeneuves Flaggschiff bei Trafalgar bekam die erste Breitseite der Victory durch das Heck. In wenigen Minuten waren rund zweihundert Mann tot oder verwundet.
+
+= battle:redoutable
+built 1791 | Brest | Brest
+fate Sank in the storm after Trafalgar | Im Sturm nach Trafalgar gesunken
+en Captain Lucas had trained his men to board and to shoot from the tops. A musket ball from the Redoutable killed Nelson. More than 500 of her 640 men were killed or wounded, more than on any other ship of the battle.
+de Kapitän Lucas hatte seine Leute im Entern und im Schießen aus den Masten geübt. Eine Musketenkugel von der Redoutable tötete Nelson. Mehr als 500 der 640 Mann wurden getötet oder verwundet, mehr als auf jedem anderen Schiff der Schlacht.
+
+= battle:bellerophon-1794
+built 1786 | Frindsbury, Medway | Frindsbury, Medway
+fate Prison ship, broken up in 1836 | Gefängnisschiff, 1836 abgewrackt
+en Her sailors called her Billy Ruffian. She fought on the First of June, at the Nile and at Trafalgar. On 15 July 1815 Napoleon surrendered to Captain Maitland on her deck off Rochefort.
+de Ihre Matrosen nannten sie Billy Ruffian. Sie kämpfte am 1. Juni 1794, am Nil und bei Trafalgar. Am 15. Juli 1815 ergab sich Napoleon vor Rochefort an Bord dem Kapitän Maitland.
+
+= battle:agamemnon
+built 1781 | Buckler’s Hard | Buckler’s Hard
+fate Wrecked in the mouth of the Río de la Plata in 1809 | 1809 in der Mündung des Río de la Plata gestrandet
+en Nelson called the Agamemnon his favourite ship. In her he lost the sight of his right eye in Corsica and won his first fame.
+de Nelson nannte die Agamemnon sein Lieblingsschiff. In ihrer Zeit verlor er auf Korsika die Sehkraft des rechten Auges und gewann ersten Ruhm.
+
+= battle:guillaume-tell
+built 1795 | Toulon | Toulon
+fate Taken off Malta in 1800, became HMS Malta | 1800 vor Malta genommen, wurde zu HMS Malta
+en She escaped from the Nile with Villeneuve. Two years later she tried to break out of besieged Malta and fought three British ships for hours until all her masts were gone.
+de Sie entkam mit Villeneuve vom Nil. Zwei Jahre später versuchte sie, aus dem belagerten Malta auszubrechen, und kämpfte stundenlang gegen drei britische Schiffe, bis alle Masten fort waren.
+
+= battle:queen-charlotte-1794
+built 1790 | Chatham | Chatham
+fate Burnt off Livorno on 17 March 1800 with about 670 men | Am 17. März 1800 vor Livorno mit etwa 670 Mann verbrannt
+en Lord Howe led the British fleet on the First of June 1794 from this ship and broke through the French line in her.
+de Lord Howe führte die britische Flotte am 1. Juni 1794 von diesem Schiff aus und durchbrach mit ihm die französische Linie.
+
+= battle:montagne
+en The French flagship on the First of June 1794 had 120 guns. As Océan she served for more than fifty years.
+de Das französische Flaggschiff am 1. Juni 1794 hatte 120 Kanonen. Als Océan diente es mehr als fünfzig Jahre.
+
+= battle:elephant-1801
+built 1786 | Bursledon | Bursledon
+en On her deck at Copenhagen in 1801 Nelson is said to have put his telescope to his blind eye when the signal to break off the fight was shown.
+de Auf ihrem Deck vor Kopenhagen soll Nelson 1801 das Fernrohr an sein blindes Auge gehalten haben, als das Signal zum Abbruch der Schlacht gezeigt wurde.
+
+= battle:dannebrog
+fate Burnt and blew up at Copenhagen on 2 April 1801 | Am 2. April 1801 vor Kopenhagen verbrannt und explodiert
+en The old ship of the line was Commodore Olfert Fischer’s flagship in the Danish line of 1801. When fire broke out he moved to another ship and later to the Trekroner battery.
+de Das alte Linienschiff war 1801 das Flaggschiff von Kommandeur Olfert Fischer in der dänischen Linie. Als Feuer ausbrach, wechselte er auf ein anderes Schiff und später in die Batterie Trekroner.
+
+= battle:philadelphia
+built 1799 | Philadelphia | Philadelphia
+fate Burnt in the harbour of Tripoli on 16 February 1804 | Am 16. Februar 1804 im Hafen von Tripolis verbrannt
+en The American frigate ran aground off Tripoli in October 1803 and was taken. Stephen Decatur slipped into the harbour at night with a small ketch, set her on fire and got away without losing a man.
+de Die amerikanische Fregatte lief im Oktober 1803 vor Tripolis auf Grund und wurde genommen. Stephen Decatur fuhr nachts mit einer kleinen Ketsch in den Hafen, setzte sie in Brand und entkam ohne einen Toten.
+
+= battle:constitution
+built 1797 | Boston | Boston
+rig Three masts, rated at 44 guns, about 54 on board | Drei Masten, als 44-Kanonen-Fregatte geführt, etwa 54 an Bord
+fate Afloat in Boston | Schwimmt in Boston
+en Her thick sides of American live oak threw back British shot, and so the sailors called her Old Ironsides. In 1812 she beat the Guerriere and the Java. She is the oldest warship in the world that still floats.
+de An ihren dicken Seiten aus amerikanischer Lebenseiche prallten britische Kugeln ab, deshalb nannten die Matrosen sie Old Ironsides. 1812 besiegte sie die Guerriere und die Java. Sie ist das älteste Kriegsschiff der Welt, das noch schwimmt.
+
+= battle:constellation
+built 1797 | Baltimore | Baltimore
+en The Constellation won the first victory of the young United States Navy over a foreign warship when she took the French frigate Insurgente off Nevis in February 1799.
+de Die Constellation errang im Februar 1799 vor Nevis den ersten Sieg der jungen Marine der Vereinigten Staaten über ein fremdes Kriegsschiff, als sie die französische Fregatte Insurgente nahm.
+
+= battle:shannon-1813
+built 1806 | Frindsbury, Medway | Frindsbury, Medway
+en Captain Philip Broke drilled his gunners every day. On 1 June 1813 the Shannon beat the Chesapeake off Boston in about a quarter of an hour and took her to Halifax.
+de Kapitän Philip Broke übte täglich mit seinen Geschützmannschaften. Am 1. Juni 1813 besiegte die Shannon vor Boston in etwa einer Viertelstunde die Chesapeake und brachte sie nach Halifax.
+
+= battle:chesapeake
+built 1799 | Norfolk, Virginia | Norfolk, Virginia
+fate Sold in 1819, her timbers became a mill in Wickham | 1819 verkauft, aus ihrem Holz entstand eine Mühle in Wickham
+en Don’t give up the ship, said the dying Captain James Lawrence in 1813, and the words became a motto of the American navy. The ship was taken all the same. Chesapeake Mill in Hampshire still stands.
+de Gebt das Schiff nicht auf, sagte der sterbende Kapitän James Lawrence 1813, und die Worte wurden ein Wahlspruch der amerikanischen Marine. Das Schiff wurde dennoch genommen. Die Chesapeake Mill in Hampshire steht noch.
+
+= battle:niagara
+built 1813 | Erie, Pennsylvania | Erie, Pennsylvania
+en Oliver Hazard Perry had himself rowed to the Niagara under fire when his Lawrence was shot to pieces on Lake Erie. With her he broke through the British line. A reconstructed Niagara sails from Erie today.
+de Oliver Hazard Perry ließ sich unter Beschuss zur Niagara rudern, als seine Lawrence auf dem Eriesee zerschossen war. Mit ihr durchbrach er die britische Linie. Eine rekonstruierte Niagara segelt heute von Erie aus.
+
+= battle:essex-1814
+built 1799 | Salem, Massachusetts | Salem, Massachusetts
+en David Porter took the Essex round Cape Horn and hunted British whalers in the Pacific. Two British ships caught her at Valparaíso in 1814. One of the midshipmen was David Farragut, later the first admiral of the United States.
+de David Porter führte die Essex um Kap Hoorn und jagte britische Walfänger im Pazifik. 1814 stellten sie zwei britische Schiffe vor Valparaíso. Einer der Seekadetten war David Farragut, später der erste Admiral der Vereinigten Staaten.
+
+= battle:azov
+built 1826 | Arkhangelsk | Archangelsk
+en Mikhail Lazarev commanded the Russian flagship at Navarino. She was the first ship of the Russian navy to receive the flag of Saint George. Three later admirals, Nakhimov, Kornilov and Istomin, served in her as young men.
+de Michail Lasarew führte das russische Flaggschiff bei Navarino. Als erstes Schiff der russischen Flotte erhielt es die Georgsflagge. Drei spätere Admirale, Nachimow, Kornilow und Istomin, dienten auf ihm als junge Männer.
+
+= battle:christian-viii
+built 1840 | Copenhagen | Kopenhagen
+fate Blew up at Eckernförde on 5 April 1849 | Am 5. April 1849 vor Eckernförde explodiert
+en The Danish ship of the line attacked the batteries of Eckernförde. The wind kept her in the bay, red-hot shot set her on fire, and in the evening she blew up.
+de Das dänische Linienschiff griff die Batterien von Eckernförde an. Der Wind hielt es in der Bucht fest, glühende Kugeln setzten es in Brand, und am Abend flog es in die Luft.
+
+= battle:gefion
+built 1843 | Copenhagen | Kopenhagen
+fate Broken up in 1891, her figurehead stands in Eckernförde | 1891 abgewrackt, ihre Galionsfigur steht in Eckernförde
+en The frigate surrendered at Eckernförde in 1849 and became the Eckernförde in the first German fleet. From 1852 she served Prussia under her old name.
+de Die Fregatte ergab sich 1849 vor Eckernförde und wurde als Eckernförde Teil der ersten deutschen Flotte. Ab 1852 diente sie Preußen unter dem alten Namen.
+
+= battle:virginia-merrimack
+built 1855 | Boston, rebuilt at Norfolk in 1862 | Boston, 1862 in Norfolk umgebaut
+fate Blown up by her crew on 11 May 1862 | Am 11. Mai 1862 von der Mannschaft gesprengt
+en The Confederates raised the burnt frigate Merrimack and built an armoured casemate on her hull. On 8 March 1862 she sank two wooden warships at Hampton Roads. The next day she met the Monitor.
+de Die Konföderierten hoben die verbrannte Fregatte Merrimack und bauten eine gepanzerte Kasematte auf den Rumpf. Am 8. März 1862 versenkte sie vor Hampton Roads zwei hölzerne Kriegsschiffe. Am nächsten Tag traf sie auf die Monitor.
+
+= battle:monitor
+built 1862 | Brooklyn, New York | Brooklyn, New York
+rig Steam engine and one turning turret with two 28 cm guns | Dampfmaschine und ein drehbarer Turm mit zwei 28-cm-Geschützen
+fate Sank in a storm off Cape Hatteras on 31 December 1862 | Am 31. Dezember 1862 im Sturm vor Kap Hatteras gesunken
+en John Ericsson built the Monitor in about a hundred days. Her duel with the Virginia on 9 March 1862 was the first fight between ironclads. The wreck was found in 1973, and the turret is now in Newport News.
+de John Ericsson baute die Monitor in rund hundert Tagen. Ihr Duell mit der Virginia am 9. März 1862 war der erste Kampf zwischen Panzerschiffen. Das Wrack wurde 1973 gefunden, der Turm steht heute in Newport News.
+
+= battle:jylland-1864
+built 1860 | Copenhagen | Kopenhagen
+fate Museum ship in Ebeltoft | Museumsschiff in Ebeltoft
+en The Danish screw frigate fought the Austrians off Heligoland on 9 May 1864. She lies in a dry dock at Ebeltoft and is among the longest wooden ships that survive.
+de Die dänische Schraubenfregatte kämpfte am 9. Mai 1864 vor Helgoland gegen die Österreicher. Sie steht in Ebeltoft im Trockendock und gehört zu den längsten erhaltenen Holzschiffen.
+
+= battle:erzherzog-ferdinand-max
+built 1865 | Trieste | Triest
+en At Lissa on 20 July 1866 Tegetthoff’s flagship rammed the Italian Re d’Italia, which sank within minutes. For decades after that navies gave their ships a ram.
+de Bei Lissa rammte Tegetthoffs Flaggschiff am 20. Juli 1866 die italienische Re d’Italia, die in wenigen Minuten sank. Jahrzehntelang gaben die Marinen ihren Schiffen danach einen Rammsporn.
+
+= battle:re-ditalia
+built 1863 | New York | New York
+fate Rammed and sunk off Lissa on 20 July 1866 | Am 20. Juli 1866 vor Lissa gerammt und gesunken
+en The armoured frigate was built in New York for the young Italian navy. Admiral Persano left her for the Affondatore shortly before the fight. A hit in the rudder left her helpless when the Austrian flagship came on.
+de Die Panzerfregatte wurde in New York für die junge italienische Marine gebaut. Admiral Persano wechselte kurz vor dem Kampf auf die Affondatore. Ein Treffer im Ruder machte sie hilflos, als das österreichische Flaggschiff kam.
+
+= battle:mikasa
+built 1900 | Barrow-in-Furness, Vickers | Barrow-in-Furness, Vickers
+rig Steam engines, 18 knots. Four 30.5 cm guns | Dampfmaschinen, 18 Knoten. Vier 30,5-cm-Geschütze
+fate Museum ship in Yokosuka | Museumsschiff in Yokosuka
+en Admiral Tōgō led the Japanese fleet at Tsushima from the open bridge of the Mikasa. She was hit more than any other Japanese ship. She is the last battleship of her time that survives.
+de Admiral Tōgō führte die japanische Flotte bei Tsushima von der offenen Brücke der Mikasa aus. Sie wurde öfter getroffen als jedes andere japanische Schiff. Sie ist das letzte erhaltene Schlachtschiff ihrer Zeit.
+
+= battle:knyaz-suvorov
+fate Sunk at Tsushima on 27 May 1905, almost nobody survived | Am 27. Mai 1905 bei Tsushima gesunken, fast niemand überlebte
+en Admiral Rozhestvensky’s flagship had come from the Baltic round Africa in seven months. She burned for hours at Tsushima and kept firing with her last gun. The wounded admiral had been taken off before.
+de Das Flaggschiff von Admiral Roschestwenski war in sieben Monaten aus der Ostsee um Afrika gekommen. Bei Tsushima brannte es stundenlang und feuerte mit dem letzten Geschütz weiter. Der verwundete Admiral war vorher von Bord geholt worden.
+
+= battle:aurora-1905
+built 1900 | Saint Petersburg | Sankt Petersburg
+fate Museum ship in Saint Petersburg | Museumsschiff in Sankt Petersburg
+en The cruiser escaped from Tsushima to Manila. On 7 November 1917 her blank shot gave the sign for the attack on the Winter Palace in Petrograd.
+de Der Kreuzer entkam von Tsushima nach Manila. Am 7. November 1917 gab ihr Blindschuss in Petrograd das Zeichen zum Angriff auf den Winterpalast.
+
+= battle:scharnhorst
+built 1906 | Hamburg, Blohm & Voss | Hamburg, Blohm & Voss
+fate Sunk off the Falklands on 8 December 1914 with her whole crew | Am 8. Dezember 1914 vor den Falklandinseln mit der ganzen Besatzung gesunken
+en Maximilian von Spee led the German East Asia Squadron from this armoured cruiser. He crossed the whole Pacific, won at Coronel and went down with her five weeks later.
+de Maximilian von Spee führte das deutsche Ostasiengeschwader von diesem Panzerkreuzer aus. Er durchquerte den ganzen Pazifik, siegte bei Coronel und ging fünf Wochen später mit ihm unter.
+
+= battle:dresden
+fate Scuttled at Más a Tierra on 14 March 1915 | Am 14. März 1915 vor Más a Tierra selbst versenkt
+en She was the only German cruiser to escape from the Falklands and hid for weeks in the channels of Tierra del Fuego. Her crew sank her off Robinson Crusoe’s island. The later head of German intelligence, Wilhelm Canaris, was one of her officers.
+de Als einziger deutscher Kreuzer entkam sie von den Falklandinseln und versteckte sich wochenlang in den Kanälen Feuerlands. Vor der Robinson-Insel versenkte die Mannschaft sie selbst. Wilhelm Canaris, später Chef der deutschen Abwehr, war einer ihrer Offiziere.
+
+= battle:queen-mary
+built 1912 | Jarrow, Palmers | Jarrow, Palmers
+crew 1,286, some 20 survived | 1286, rund 20 überlebten
+fate Blew up at Jutland on 31 May 1916 | Am 31. Mai 1916 in der Skagerrakschlacht explodiert
+en The best gunnery ship of the British battlecruisers was hit by the Derfflinger and the Seydlitz at once and broke apart in an explosion.
+de Das am besten schießende Schiff der britischen Schlachtkreuzer wurde von Derfflinger und Seydlitz zugleich getroffen und zerbrach in einer Explosion.
+
+= battle:seydlitz
+built 1912 | Hamburg, Blohm & Voss | Hamburg, Blohm & Voss
+fate Scuttled at Scapa Flow in 1919 | 1919 in Scapa Flow selbst versenkt
+en At Jutland the Seydlitz took more than twenty heavy shells and a torpedo. With thousands of tons of water in the ship she reached the Jade stern first.
+de In der Skagerrakschlacht trafen die Seydlitz mehr als zwanzig schwere Granaten und ein Torpedo. Mit Tausenden Tonnen Wasser im Schiff erreichte sie mit dem Heck voran die Jade.
+
+= battle:warspite-1916
+built 1913 | Devonport | Devonport
+en Her rudder jammed at Jutland and she turned two full circles under German fire. She later fought at Narvik, Matapan and off Normandy and became the most decorated ship of the Royal Navy.
+de In der Skagerrakschlacht klemmte ihr Ruder, und sie drehte zwei volle Kreise im deutschen Feuer. Später kämpfte sie bei Narvik, Matapan und vor der Normandie und wurde das am häufigsten ausgezeichnete Schiff der Royal Navy.
+
+= battle:admiral-graf-spee
+built 1934 | Wilhelmshaven | Wilhelmshaven
+rig Diesel engines, 28 knots. Six 28 cm guns | Dieselmotoren, 28 Knoten. Sechs 28-cm-Geschütze
+fate Scuttled off Montevideo on 17 December 1939 | Am 17. Dezember 1939 vor Montevideo selbst versenkt
+en Captain Hans Langsdorff sank nine merchant ships without the loss of a single life. After the fight in the River Plate he believed that a superior force was waiting outside, blew up his ship and shot himself.
+de Kapitän Hans Langsdorff versenkte neun Handelsschiffe, ohne dass ein Mensch starb. Nach dem Gefecht vor dem Río de la Plata glaubte er, draußen warte eine Übermacht. Er sprengte sein Schiff und erschoss sich.
+
+= battle:akagi
+built 1925 | Kure | Kure
+fate Bombed at Midway, sank on 5 June 1942. Wreck found in 2019 | Bei Midway bombardiert, am 5. Juni 1942 gesunken. Wrack 2019 gefunden
+en Begun as a battlecruiser and finished as a carrier, she was Admiral Nagumo’s flagship at Pearl Harbor and at Midway. A single bomb among the armed aircraft in the hangar was enough to destroy her.
+de Als Schlachtkreuzer begonnen und als Träger vollendet war sie Admiral Nagumos Flaggschiff bei Pearl Harbor und Midway. Eine einzige Bombe zwischen den beladenen Flugzeugen im Hangar genügte, um sie zu zerstören.
+
+= battle:enterprise
+built 1936 | Newport News | Newport News
+fate Scrapped from 1958 | Ab 1958 abgewrackt
+en Her dive bombers hit two Japanese carriers at Midway within minutes. She took part in more actions of the Pacific War than any other American ship.
+de Ihre Sturzbomber trafen bei Midway in wenigen Minuten zwei japanische Träger. Sie nahm an mehr Gefechten des Pazifikkriegs teil als jedes andere amerikanische Schiff.
+
+= battle:yorktown
+built 1936 | Newport News | Newport News
+fate Sank on 7 June 1942 after bombs and torpedoes. Wreck found in 1998 | Am 7. Juni 1942 nach Bomben und Torpedos gesunken. Wrack 1998 gefunden
+en Badly damaged in the Coral Sea, she was made ready again at Pearl Harbor in about three days and reached Midway in time. Aircraft from the Hiryū and a submarine sank her.
+de In der Korallensee schwer beschädigt wurde sie in Pearl Harbor in etwa drei Tagen wieder einsatzbereit gemacht und erreichte Midway rechtzeitig. Flugzeuge der Hiryū und ein U-Boot versenkten sie.
+
+= battle:yamato
+built 1940 | Kure | Kure
+rig Turbines, 27 knots. Nine 46 cm guns, the largest ever put on a ship | Turbinen, 27 Knoten. Neun 46-cm-Geschütze, die größten, die je ein Schiff trug
+fate Sunk by American aircraft on 7 April 1945 with about 3,000 men | Am 7. April 1945 von amerikanischen Flugzeugen mit etwa 3000 Mann versenkt
+en The Yamato and her sister Musashi were the largest battleships ever built. Off Samar in October 1944 she fired on enemy ships for the only time. In April 1945 she was sent to Okinawa without enough air cover and never arrived.
+de Die Yamato und ihre Schwester Musashi waren die größten Schlachtschiffe aller Zeiten. Vor Samar feuerte sie im Oktober 1944 das einzige Mal auf feindliche Schiffe. Im April 1945 schickte man sie ohne Schutz aus der Luft nach Okinawa, wo sie nie ankam.
+
+= battle:musashi
+built 1940 | Nagasaki, Mitsubishi | Nagasaki, Mitsubishi
+fate Sunk in the Sibuyan Sea on 24 October 1944. Wreck found in 2015 | Am 24. Oktober 1944 in der Sibuyansee gesunken. Wrack 2015 gefunden
+en American aircraft hit her with some 19 torpedoes and 17 bombs before she sank. About a thousand of her 2,400 men died.
+de Amerikanische Flugzeuge trafen sie mit rund 19 Torpedos und 17 Bomben, bevor sie sank. Etwa tausend der 2400 Mann starben.
+
+= battle:johnston
+built 1943 | Seattle | Seattle
+fate Sunk off Samar on 25 October 1944. Wreck found in 2019 | Am 25. Oktober 1944 vor Samar gesunken. Wrack 2019 gefunden
+en Commander Ernest Evans, of Cherokee and Creek descent, turned his destroyer against battleships and cruisers without waiting for an order. He died with 185 others. The wreck lies more than 6,000 metres deep.
+de Commander Ernest Evans, von Cherokee- und Creek-Herkunft, wandte seinen Zerstörer ohne Befehl gegen Schlachtschiffe und Kreuzer. Er starb mit 185 anderen. Das Wrack liegt mehr als 6000 Meter tief.

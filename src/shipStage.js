@@ -205,6 +205,6 @@ export function shipStage(host,spec,{title='',sub='',still=false,label=''}={}){
   canvas.addEventListener('keydown',keys)
   const watch=new ResizeObserver(resize),seen=new IntersectionObserver(([e])=>{shown=e.isIntersecting;if(shown)request()});watch.observe(host);seen.observe(host);resize()
   return {canvas,draw,resize,measures:{length:L,beam:B,height:box.max.y},
-    view(angle,height,zoom=1){own=false;at=[angle,height,zoom];controls.autoRotate=false;fit(angle,height,zoom);still?draw():request()},
+    view(angle,height,zoom=1,turning=false){own=false;at=[angle,height,zoom];controls.autoRotate=turning&&!calm;fit(angle,height,zoom);still?draw():request()},
     dispose(){cancelAnimationFrame(frame);frame=1;watch.disconnect();seen.disconnect();controls.dispose();ship.dispose();base.geometry.dispose();base.material.dispose();top.dispose();walls.dispose();seaMaterial.dispose();text&&text.dispose();softMap.dispose();none.dispose();shadow.depthTexture.dispose();shadow.dispose();light.dispose();renderer.dispose();renderer.forceContextLoss();canvas.remove()}}
 }

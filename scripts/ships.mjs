@@ -1,0 +1,145 @@
+// Builds the ships register in public/ships from data/ships.txt, data/ship-types.txt, data/ship-facts.txt, src/ships.js and the sea battles.
+// Run it after adding a ship, a journey or a sea battle: node scripts/ships.mjs, then node scripts/ship-pictures.mjs. docs/ships.md explains the files.
+import fs from 'node:fs'
+import {battles,loadBattle} from '../src/battles/index.js'
+import {vessels,shipsOf,listed} from '../src/ships.js'
+import {steelSize} from '../src/steelShip.js'
+import {isOared} from '../src/oaredShip.js'
+import {sizes} from '../src/voyageModels.js'
+
+const read=name=>fs.readFileSync(new URL('../'+name,import.meta.url),'utf8')
+const lines=name=>read(name).split('\n').filter(l=>l.trim()&&!l.startsWith('#'))
+const cells=line=>line.split('|').map(s=>s.trim())
+const plain=text=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ø/gi,'o').replace(/æ/gi,'ae').replace(/ß/g,'ss').replace(/ł/gi,'l').toLowerCase()
+const slug=text=>plain(text).replace(/[ʻ’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
+const fail=text=>{throw Error(text)}
+
+// Hand-written entries
+const hand=[],newShip=new Set
+for(const line of lines('data/ships.txt')){
+  if(line.startsWith('! ')){const [battle,...names]=line.slice(2).split(' ');names.forEach(n=>newShip.add(battle+' '+n));continue}
+  if(line.startsWith('= ')){
+    const [key,kind,country,year]=cells(line.slice(2))
+    if(key.startsWith('battle:')&&kind)fail('A ship of a battle takes kind and country from there: '+key)
+    hand.push({key:key.replace(/^\*/,''),type:key.startsWith('*'),kind,country,year:year&&Number(year),see:[]})
+    continue
+  }
+  const [,field,rest]=/^(\S+) (.*)$/.exec(line)||fail('Cannot read: '+line),e=hand.at(-1)
+  if(field==='see'){const [url,...title]=rest.split(' ');e.see.push([title.join(' '),url])}
+  else if(field==='en'||field==='de'||field==='link'||field==='data')e[field]=rest
+  else if(field==='model'||field==='size')e[field]=rest.split(field==='size'?' x ':' ')
+  else e[field]=cells(rest)
+}
+const types=new Map(lines('data/ship-types.txt').flatMap(l=>{const [kinds,...rest]=cells(l);return kinds.split(' ').map(k=>[k,rest])}))
+// id | launched | builder or yard | length x beam | Wikidata id
+const known=new Map(lines('data/ship-facts.txt').map(l=>{const [id,...rest]=cells(l);return [id,rest]}))
+
+// Ships of the battles
+const countryOf={venice:'venice',burgundy:'spain',papal:'papal',malta:'malta',turkish:'ottoman',george:'england',korea:'korea',japan1597:'japan',danish:'denmark',sweden:'sweden',dutch:'netherlands',redEnsign1660:'england',blueEnsign1660:'england',oldBlueEnsign:'britain',oldWhite:'britain',redEnsign1707:'britain',bourbon:'france',french:'france',spanish:'spain',usa:'usa',white:'britain',blueEnsign:'britain',red:'britain',ottoman:'ottoman',russian:'russia',italy:'italy',argentina:'argentina',holstein:'holstein',confederate:'confederate',union:'usa',austria:'austria',prussia:'germany',italy1861:'italy',japan:'japan',germanWar:'germany',german1938:'germany',usa48:'usa'}
+const ancient={'Greeks':'greece','Persian fleet':'persia','Romans':'rome','Carthaginians':'carthage','Antony and Cleopatra':'egypt','Octavian':'rome'}
+const numbered=/\d+$|^(First|Second|Third|Fourth|Fifth|Sixth|Seventh|Eighth|Ninth|Tenth|Eleventh|Twelfth|Turkish|Samothracian|Guard ship|Maltese|Boats?|Fire ships?|Galleys?|Galleass|Galliot|Ships?|Flagship|Trireme|Frigate with|Gunboats?|Great ship|Five-oared|Capt|Perry’s|Liburnian|Pursuer|Horse transport|Six of|Cochrane’s|Floating|Papal|Samian|Phoenician|Sidonian|Athenian)\b/
+const byKind={corvette:'small',brig:'small',schooner:'small',pinnace:'small',raft:'small',galliot:'galley',boat:'boat',gunboat:'boat',frigate:'frigate',greatfrigate:'frigate',steamfrigate:'steam',screwfrigate:'steam',screwcorvette:'steam',radetzky:'steam',jylland:'steam',juel:'steam',twodecker:'steam',cannonboat:'steam',aviso:'steam',tugboat:'steam',gunboat1861:'steam',cambridge:'steam',jamestown:'steam',patrickhenry:'steam',steamer:'steam',otranto:'steam',monitor:'armour',virginia:'armour',engadine:'carrier'}
+const byWord={Galleon:'sail','Merchant ship':'sail','Light vessel':'small','Three-decker':'line','Two-decker':'line',Ironclad:'armour',Battleship:'armour',Battlecruiser:'armour',Cruiser:'cruiser','Destroyer or torpedo boat':'destroyer','Aircraft carrier':'carrier',Steamer:'steam','Hulk or battery':'small'}
+const words={Battleship:['Battleship','Schlachtschiff'],Battlecruiser:['Battlecruiser','Schlachtkreuzer'],Cruiser:['Cruiser','Kreuzer'],'Destroyer or torpedo boat':['Destroyer or torpedo boat','Zerstörer oder Torpedoboot'],'Aircraft carrier':['Aircraft carrier','Flugzeugträger'],Steamer:['Armed steamer','Bewaffneter Dampfer'],Ironclad:['Ironclad','Panzerschiff']}
+const bare=name=>name.replace(/^(HMS|USS|SMS|CSS) /,'').replace(/ \((wreck|Wrack)\)$/,'')
+const kindOf=(kind,word)=>byKind[kind]||(isOared(kind)&&!byWord[word]?'galley':/^\d+$/.test(kind)?'line':byWord[word])||fail(`No kind for ${kind} ${word}`)
+
+const ships=[],fleets={},unnamed=new Map(),gone=/\b(captured|taken|surrenders|sinks|sunk|blows up|burnt|burns|wrecked|founders)\b/i
+for(const b of battles.filter(b=>b.sea).sort((a,b)=>a.year-b.year)){
+  const d=await loadBattle(b.id),{ensigns=['white','french','spanish'],jack='jack',nations=[0,1,2],banners={}}=d.sea
+  fleets[b.id]=d.links
+  const de=text=>d.de?.[text]??(/[a-z]{4} [a-z]/.test(text)?fail(`${b.id}: no German for ${text}`):text)
+  d.sea.ships.forEach((s,i)=>{
+    if(s.kind==='fort')return
+    const [army,word,unit]=d.units[i],flag=banners[s.code]??ensigns[army]??null,record=d.records?.[unit]||[]
+    const country=flag?countryOf[flag]||fail('No country for the flag '+flag):ancient[d.armies[army]]||fail('No country for '+d.armies[army])
+    const steel=steelSize(s.kind),british=['white','blueEnsign','red'].includes(flag)
+    const model=steel?{kind:s.kind}:{kind:s.kind,look:s.look||'',...(s.old&&{old:true}),...(nations[army]&&{nation:nations[army]})}
+    if(flag)model.flag=flag
+    if(!steel&&british)model.jack=jack
+    const [,leader,guns,losses,split,fate]=record
+    const seen=[b.id,leader?[leader,de(leader)]:0,guns??0,losses==null?0:typeof losses==='string'?[losses,de(losses)]:losses,split||0,fate?[fate,de(fate)]:0]
+    const men=!!d.sea.men,kind=kindOf(s.kind,word),power=typeof guns==='number'?guns:0
+    // The Greeks at Salamis go by their cities, not by ships.
+    if((numbered.test(s.name)||b.id==='salamis')&&word!=='Destroyer or torpedo boat'){
+      const key=[country,s.kind,s.look||'',s.old?1:0].join(' ')
+      if(!unnamed.has(key))unnamed.set(key,{country,kind,model,form:s.kind,word,all:new Map(),year:b.year,last:b.year})
+      const t=unnamed.get(key);t.last=b.year;t.all.set(b.id,(t.all.get(b.id)||0)+1);return
+    }
+    const name=bare(unit),key=slug(name).replace(/^(the|la|le|l)-/,'')+' '+(country==='england'?'britain':country)
+    // The same ship in a later battle: same name and navy, about the same guns, not lost before.
+    const [word1,own]=key.split(' '),before=newShip.has(`${b.id} ${word1}`)||newShip.has(`${b.id} ${own}/${word1}`)?null:ships.findLast(o=>o.key===key&&!o.lost&&!o.seen.some(x=>x[0]===b.id)&&b.year-o.last<=30&&(steel||o.steel?o.model.kind===s.kind:Math.min(power||1,o.power||1)/Math.max(power||1,o.power||1)>=.72||!power||!o.power))
+    const lost=!!(s.sinking||s.struck||s.blast||(s.fire&&gone.test(fate||''))||/^(Sunk|Sinks|Captured|Taken|Blows up)/.test(fate||''))
+    if(before){before.seen.push(seen);before.last=b.year;before.lost=lost;if(power>before.power&&!steel){before.power=power;before.model=model;before.form=s.kind}return}
+    ships.push({key,name:[name,bare(de(unit))],country,kind,model,form:s.kind,word,steel:!!steel,men,power,year:b.year,last:b.year,lost,seen:[seen]})
+  })
+}
+
+// Journeys
+const manifest=JSON.parse(read('public/expeditions/manifest.json')),journeys=new Map
+for(const file of fs.readdirSync(new URL('../public/expeditions/',import.meta.url)).filter(f=>/^index-\d+\.json$/.test(f)))for(const j of JSON.parse(read('public/expeditions/'+file)))journeys.set(j.id,j)
+const sources=new Map(read('data/expeditions.txt').split('\n').map(l=>l.split('|')).filter(c=>/^https?:/.test(c[7]||'')).map(c=>[c[0],c[7].split(' ')[0]]))
+const voyages=new Map
+for(const id of listed)for(const name of new Set(shipsOf(id).map(s=>s.name).filter(Boolean))){
+  const j=journeys.get(id)||fail('No journey '+id)
+  if(!voyages.has(name))voyages.set(name,[])
+  voyages.get(name).push([id,j.year,j.years,j.people,j.en,j.de,sources.get(id)||''])
+}
+
+const index=[],details={},pictures=new Map(),used=new Set
+const pictureOf=m=>{const key=m.model==='voyage'?m.name:[m.old?'old':'',m.kind,m.look,m.nation||'',m.flag].filter(Boolean).join('-').toLowerCase();pictures.set(key,m);return key}
+function add(id,row,more){
+  if(used.has(id))fail('Two ships with the id '+id)
+  used.add(id)
+  const clean=o=>Object.fromEntries(Object.entries(o).filter(([,v])=>v&&!(Array.isArray(v)&&!v.length)))
+  index.push(clean({id,...row}));details[id]=clean(more)
+}
+const facts=e=>e&&{built:e.built&&[Number(e.built[0])||e.built[0],...e.built.slice(1)],rig:e.rig,crew:e.crew,fate:e.fate,story:e.en&&[e.en,e.de],look:e.look,see:e.see,days:e.days,data:e.data,link:e.link,size:e.size?.map(Number)}
+for(const [name,[en,de]] of Object.entries(vessels)){
+  const e=hand.find(h=>h.key===name)
+  if(!e)continue
+  e.done=true
+  const list=(voyages.get(name)||[]).sort((a,b)=>a[1]-b[1]),model={model:'voyage',name},years=[...list.map(v=>v[1]),...e.year?[e.year]:[]]
+  if(!years.length){console.warn('No journey sails with '+name);continue}
+  add(name,{n:[en,de],c:e.country,k:e.kind,y:Math.min(...years),z:Math.max(...years),p:pictureOf(model),t:e.type?1:0},{...facts(e),size:e.size?.map(Number)||sizes[name],model,voyages:list,rough:!e.size})
+}
+const pages=new Map
+ships.forEach(s=>{
+  const id=used.has(slug(s.name[0]))||ships.some(o=>o!==s&&slug(o.name[0])===slug(s.name[0]))||hand.some(h=>h.key.startsWith('hunt:')&&slug(h.key.slice(5))===slug(s.name[0]))?slug(s.name[0])+'-'+s.year:slug(s.name[0])
+  s.id=pages.has(id)?id+'-'+s.country:id
+  while(pages.has(s.id))s.id+='-2'
+  pages.set(s.id,s)
+})
+for(const h of hand.filter(h=>h.key.startsWith('hunt:'))){
+  h.done=true
+  const name=h.key.slice(5),[kind,flag]=h.model,model={model:'battle',kind,flag,...(flag==='white'&&{jack:'jack'})}
+  add(slug(name),{n:[name,name],c:h.country,k:h.kind,y:h.year,p:pictureOf(model)},{...facts(h),type:/^(hood|renown)/.test(kind)?words.Battlecruiser:h.kind==='armour'?words.Battleship:null,steel:true,size:steelSize(kind),model})
+}
+for(const s of ships){
+  const e=hand.find(h=>h.key==='battle:'+s.id),f=known.get(s.id),type=types.get(s.form)||words[s.word],model={model:'battle',...s.model}
+  if(e)e.done=true
+  if(!type)fail(`No type for ${s.form} (${s.word})`)
+  const size=f?.[2]?f[2].split('x').map(Number):s.steel?steelSize(s.form):null
+  add(s.id,{n:s.name,c:s.country,k:s.kind,y:s.year,z:s.last!==s.year&&s.last,[s.men?'m':'g']:!s.steel&&s.power,p:pictureOf(model)},{...facts(e),...(!e?.built&&f?.[0]&&{built:[Number(f[0]),...f[1]?cellsOf(f[1]):[]]}),data:e?.data||f?.[3],type:type.slice(0,2),kind:type[2]&&type.slice(2),guns:!s.steel&&!s.men&&s.power,men:s.men&&s.power,steel:s.steel,size,model,battles:s.seen})
+}
+function cellsOf(text){return [text,text]}
+const people={greece:['Greek','griechisch'],persia:['Persian','persisch'],rome:['Roman','römisch'],carthage:['Carthaginian','karthagisch'],egypt:['Egyptian','ägyptisch'],venice:['Venetian','venezianisch'],spain:['Spanish','spanisch'],papal:['Papal','päpstlich'],malta:['Maltese','maltesisch'],ottoman:['Ottoman','osmanisch'],england:['English','englisch'],britain:['British','britisch'],korea:['Korean','koreanisch'],japan:['Japanese','japanisch'],denmark:['Danish','dänisch'],sweden:['Swedish','schwedisch'],netherlands:['Dutch','niederländisch'],france:['French','französisch'],usa:['American','amerikanisch'],russia:['Russian','russisch'],holstein:['Holstein','holsteinisch'],austria:['Austrian','österreichisch'],italy:['Italian','italienisch'],germany:['German','deutsch'],argentina:['Argentine','argentinisch'],confederate:['Confederate','konföderiert']}
+const same=new Map
+for(const u of unnamed.values()){
+  const [en,de,...text]=types.get(u.form)||fail('No type for '+u.form),n=[`${en}, ${people[u.country][0]}`,`${de}, ${people[u.country][1]}`]
+  const base=slug(n[0]),k=(same.get(base)||0)+1;same.set(base,k)
+  if(k>1)n.forEach((t,i)=>n[i]=t+' '+k)
+  const model={model:'battle',...u.model}
+  add(slug(n[0]),{n,c:u.country,k:u.kind,y:u.year,z:u.last!==u.year&&u.last,p:pictureOf(model),t:1},{type:[en,de],kind:text,size:steelSize(u.form),model,battles:[...u.all].map(([id,count])=>[id,count])})
+}
+const open=hand.filter(h=>!h.done)
+if(open.length)fail('No such ship: '+open.map(h=>h.key))
+const lostFacts=[...known.keys()].filter(id=>!used.has(id))
+if(lostFacts.length)console.warn('Facts without a ship:',lostFacts.join(' '))
+for(const [id,d] of Object.entries(details))if(d.link){const [kind,to]=d.link.split(/:/);if(kind==='vessel')d.link=to;if(!used.has(d.link))fail(`${id}: no ship ${d.link}`)}
+index.sort((a,b)=>a.y-b.y||a.id.localeCompare(b.id))
+fs.mkdirSync(new URL('../public/ships/',import.meta.url),{recursive:true})
+const write=(name,data)=>fs.writeFileSync(new URL('../public/ships/'+name,import.meta.url),JSON.stringify(data))
+write('index.json',index);write('details.json',{ships:details,battles:fleets});write('models.json',Object.fromEntries([...pictures].sort()))
+console.log(`${index.length} ships, ${index.filter(s=>s.t).length} of them types, ${pictures.size} models`)
+if(process.argv.includes('--list'))for(const s of ships)if(s.seen.length>1||process.argv.includes('--all'))console.log(s.id,s.country,s.power,s.seen.map(x=>x[0]+':'+x[2]).join(' '))

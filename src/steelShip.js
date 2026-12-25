@@ -516,3 +516,5 @@ export function steelPoints(name){
     funnels:c.funnels.map(([f,l,w,h,over=0])=>[X(f),h,Math.max(l,w),side+over]),...c.flight&&{flight:[X(c.flight.from),X(c.flight.to),c.flight.high,c.flight.wide]},
     guns:barrels(heavy.length?heavy:main)}
 }
+/** Length and beam in metres of a class, null for ships of wood. */
+export const steelSize=name=>steel[name]?[steel[name].L,steel[name].B]:null

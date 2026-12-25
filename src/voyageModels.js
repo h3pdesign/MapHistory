@@ -611,7 +611,7 @@ const builders={sailing,longship,galley,egyptian,junk,dhow,boat,canoe,reed,steam
 const without={egyptian:'egyptian',kontiki:'raft',hokulea:'doubleCanoe',heretique:'dinghy',nautilus:'submarine',trieste:'bathyscaphe'}
 const usual={sailing:[30,8],longship:[20,4.5],galley:[30,4.6],junk:[30,8],dhow:[22,6],boat:[8,2],canoe:[7,1.2],reed:[12,5],steamer:[70,10]}
 const plates=new Set(['steamer'])
-const norway=[['#c8202f','#c8202f','#c8202f'],{cross:'#28407c'}],swiss=[['#c8202f','#fff','#23408e'],{}]
+const norway=[['#c8202f','#c8202f','#c8202f'],{cross:'#28407c'}],stars=[['#b22234','#fff','#b22234','#fff','#b22234'],{}]
 export const hasModel=name=>!!(vessels[name]&&(without[name]||builders[vessels[name][2].look?.kind]))
 /** The model of a vessel: a mesh and its lines, the painted side and the cloth, and its measures in metres. */
 export function voyageModel(name){
@@ -622,7 +622,7 @@ export function voyageModel(name){
   const defaults={galley:{bands:[[2,3.2,look.stripe||'#b3382a']],colour:look.colour||'#6d3f20'},junk:{colour:look.colour||'#7c4526'},dhow:{bands:[[3,3.5,look.band||'#e8dcc0']],colour:look.colour||'#7b4d2a'},boat:{bands:look.band===null?[]:[[1,4.5,look.band||'#2f5f8f']],colour:look.colour||'#e9e2d0'},longship:{colour:look.colour||'#7a4c28'},canoe:{colour:look.colour||'#c98d4e'}}
   const spec=kind==='sailing'?{colour:'#8a5a30',edge:edges[look.build||'bark'].edge,...own}:kind==='steamer'?{edge:look.edge||[[14,112],[60,117],[130,117],[184,106]],colour:look.colour||'#1f2226',bands:[...look.stripe?[[1,1.6,look.stripe]]:[],...look.hullBands||[]]}:{edge:[[0,110],[200,110]],...drawn[kind==='canoe'&&look.dug?'dug':kind],...defaults[kind]||{colour}}
   const side=sidePaint(spec,{plates:plates.has(kind),paint:kind==='canoe'&&!look.dug?c=>{c.fillStyle='#4a2d18cc';for(const x of [30,48,74,100,126,152,170])c.fillRect(x,100,.9,60);for(let i=0;i<60;i++){c.fillStyle='#5a351a55';c.fillRect(20+i*37%160,118+i*13%36,2.6,.3)}}:null})
-  const flags={kontiki:norway,trieste:swiss}[name]
+  const flags={kontiki:norway,trieste:stars}[name]
   const cloth=clothPaint({mark:look.mark||look.masts?.find?.(m=>m.mark)?.mark||(kind==='raft'&&raftFace),flag:look.flag,top:look.top||flags||kind==='junk'&&(look.flag===undefined?[['#d9352b','#f0c23b']]:look.flag)})
   return {...kit.made(),side,cloth,length:size[0],beam:size[1],...made}
 }

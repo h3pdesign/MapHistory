@@ -381,7 +381,7 @@ export function createBattle(data,battles,choose){
     info.hidden=i<0
     closeReport.hidden=!pinned
     if(i>=0){
-      const [army,,name]=units[i]
+      const [army,type,name]=units[i]
       const {code,leader,figures,lossText,fate}=reports[i]
       const node=nodes[i]
       node.classList.add('tracked')
@@ -390,7 +390,7 @@ export function createBattle(data,battles,choose){
       const activity='<br><b>'+node.dataset.activity+'</b>'
       const areas=Object.keys(sectors).filter(area=>sectors[area].includes(name))
       const command=tr(data.commands[army])
-      const extra=pinned?'<hr>'+tr(sea?'Fleet command':'Army command')+' · '+command+(areas.length?'<br>'+tr('Actions')+' · '+areas.map(tr).join(' / '):''):''
+      const extra=pinned?'<hr>'+tr(sea?'Fleet command':'Army command')+' · '+command+(areas.length?'<br>'+tr('Actions')+' · '+areas.map(tr).join(' / '):'')+(sea&&type!=='Fort'?`<br><a href="#ships?battle=${data.id}&name=${encodeURIComponent(name)}">${language==='de'?'Zum Schiff':'About the ship'}</a>`:''):''
       reportBody.innerHTML=heading+activity+'<br>'+figures+'<br>'+lossText+(fate?'<br>'+tr(fate):'')+extra
       info.style.borderLeftColor=colours[army]
     }
