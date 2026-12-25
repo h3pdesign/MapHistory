@@ -1659,6 +1659,86 @@ fragment float4 smokeInk(Out in [[stage_in]],bool front [[front_facing]],constan
 }
 }
 
+namespace arrow {
+struct Point {float aTail;};
+struct Each {packed_float4 aFrom; packed_float4 aGo;};
+struct Out {float4 place [[position]]; float3 vWorld;};
+struct Vertex {
+constant Light &light_; constant float4x4 &view_;
+float aTail; float4 aFrom; float4 aGo; float3 vWorld; float4 gl_Position; float gl_PointSize;
+
+
+
+
+
+
+
+float3 skyColour(float3 d){
+  float h=max(d.y,0.),s=max(dot(normalize(d),light_.uSun),0.);
+  float3 c=mix(light_.uHorizon,light_.uZenith,1.-exp(-h*4.2));
+  float clear=1.-.85*ramp(.45,1.,light_.uCloud);
+  return c+light_.uSunColour*(pow(s,6.)*.07+pow(s,48.)*.16)*clear;
+}
+// Light of a burning or exploding ship, weaker with the distance.
+float flashAt(float3 world){float d=length(world.xz-light_.uFlashAt.xy)/light_.uFlashAt.z;return light_.uFlash/(1.+d*d);}
+float3 inHaze(float3 c,float3 world){
+  float3 d=world-light_.uEye;float far=length(d);
+  float k=1.-exp(-pow(far*(.000035+.00013*light_.uHaze)/(1.+light_.uEye.y/700.),1.25));
+  return mix(c,skyColour(float3(d.x,abs(d.y)*.2,d.z)/max(far,1.)),k);
+}
+
+void paint(){
+  float s=light_.uTime-aFrom.w;
+  if(s<.06||s>aGo.w){gl_Position=float4(2.,2.,2.,1.);return;}
+  s-=aTail*.055;
+  vWorld=aFrom.xyz+aGo.xyz*s-float3(0.,4.9*s*s,0.);
+  gl_Position=light_.projectionMatrix*light_.viewMatrix*float4(vWorld,1.);
+}
+};
+struct Fragment {
+constant Light &light_; 
+float3 vWorld; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+
+
+
+
+
+
+
+float3 skyColour(float3 d){
+  float h=max(d.y,0.),s=max(dot(normalize(d),light_.uSun),0.);
+  float3 c=mix(light_.uHorizon,light_.uZenith,1.-exp(-h*4.2));
+  float clear=1.-.85*ramp(.45,1.,light_.uCloud);
+  return c+light_.uSunColour*(pow(s,6.)*.07+pow(s,48.)*.16)*clear;
+}
+// Light of a burning or exploding ship, weaker with the distance.
+float flashAt(float3 world){float d=length(world.xz-light_.uFlashAt.xy)/light_.uFlashAt.z;return light_.uFlash/(1.+d*d);}
+float3 inHaze(float3 c,float3 world){
+  float3 d=world-light_.uEye;float far=length(d);
+  float k=1.-exp(-pow(far*(.000035+.00013*light_.uHaze)/(1.+light_.uEye.y/700.),1.25));
+  return mix(c,skyColour(float3(d.x,abs(d.y)*.2,d.z)/max(far,1.)),k);
+}
+
+void paint(){gl_FragColor=float4(inHaze(float3(.05,.04,.03)+light_.uHorizon*.08,vWorld),1.);
+  gl_FragColor.rgb=filmic(gl_FragColor.rgb);
+  gl_FragColor.rgb=display(gl_FragColor.rgb);
+}
+};
+vertex Out arrowVertex(uint id [[vertex_id]],uint nth [[instance_id]],const device Point *points [[buffer(0)]],const device Each *all [[buffer(1)]],constant Light &light_ [[buffer(2)]],constant float4x4 &view_ [[buffer(4)]]) {
+  Vertex m{light_,view_};
+  m.aTail=points[id].aTail;m.aFrom=all[nth].aFrom;m.aGo=all[nth].aGo;
+  m.paint();
+  Out o;o.place=m.gl_Position;o.vWorld=m.vWorld;
+  return o;
+}
+fragment float4 arrowInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]]) {
+  Fragment m{light_,};
+  m.vWorld=in.vWorld;m.gl_FrontFacing=front;
+  m.paint();
+  return m.gl_FragColor;
+}
+}
+
 namespace coast {
 struct Point {packed_float3 position; packed_float3 normal; packed_float3 aColour;};
 struct Out {float4 place [[position]]; float3 vWorld; float3 vN; float3 vC;};
