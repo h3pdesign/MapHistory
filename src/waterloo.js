@@ -106,7 +106,7 @@ export function createBattle(data,battles,choose){
   }
   const height=data.plan.height
   const {date}=battles.find(b=>b.id===data.id)
-  extraTexts({...data.de,[date[0]]:date[1]})
+  extraTexts({...data.de,[date[0]]:date[1],...Object.fromEntries(battles.map(b=>[`${b.year} · ${b.name[0]}`,`${b.year} · ${b.name[1]}`]))})
   const el=document.createElement('dialog')
   el.id='battle'
   el.classList.toggle('engraved',!data.campaign)
