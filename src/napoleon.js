@@ -15,7 +15,8 @@ const wars=[
   ['Napoleonic battles on land',b=>!b.sea&&b.year>1790&&b.year<1816],
   ['American Civil War',b=>b.year>1860&&b.year<1866],
   ['Franco-Prussian War',b=>b.year===1870],
-  ['First World War',b=>b.year>1913&&b.year<1919]
+  ['First World War',b=>b.year>1913&&b.year<1919],
+  ['Second World War',b=>b.year>1938&&b.year<1946]
 ]
 
 // One overview for all battles, by war and by sea and land. Only the battle on screen keeps its plan and terrain in memory.

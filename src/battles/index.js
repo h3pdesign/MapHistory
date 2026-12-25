@@ -135,11 +135,16 @@ export const battles=[
   {id:'sedan',year:1870,at:[4.94,49.702],name:['Sedan','Sedan'],date:['1 September 1870','1. September 1870'],place:['Ardennes, France','Ardennen, Frankreich'],
     sides:['Prussia, Bavaria and Saxony against France','Preußen, Bayern und Sachsen gegen Frankreich'],outcome:['Two armies close a ring around Sedan. Napoleon III surrenders, and his empire falls three days later.','Zwei Armeen schließen den Ring um Sedan. Napoleon III. ergibt sich, drei Tage später fällt sein Kaiserreich.']},
   {id:'jutland',sea:true,year:1916,at:[6,56.7],name:['Jutland (Skagerrak)','Skagerrak (Jütland)'],date:['31 May and 1 June 1916','31. Mai und 1. Juni 1916'],place:['North Sea, west of Denmark','Nordsee, westlich von Dänemark'],
-    sides:['Britain against Germany','Großbritannien gegen Deutschland'],outcome:['250 ships meet in the largest naval battle of the First World War. Britain loses more ships and men, but the blockade of Germany holds.','250 Schiffe treffen in der größten Seeschlacht des Ersten Weltkriegs aufeinander. Die Briten verlieren mehr Schiffe und Männer, doch die Blockade Deutschlands bleibt.']}
+    sides:['Britain against Germany','Großbritannien gegen Deutschland'],outcome:['250 ships meet in the largest naval battle of the First World War. Britain loses more ships and men, but the blockade of Germany holds.','250 Schiffe treffen in der größten Seeschlacht des Ersten Weltkriegs aufeinander. Die Briten verlieren mehr Schiffe und Männer, doch die Blockade Deutschlands bleibt.']},
+  {id:'dday',year:1944,at:[-.62,49.39],near:[[-1.18,49.415],[-.989,49.397],[-1.317,49.409],[-.58,49.342],[-.458,49.335],[-.29,49.297],[-.274,49.242]],name:['D-Day, Normandy','D-Day, Normandie'],date:['6 June 1944','6. Juni 1944'],place:['From the Cotentin to the Orne, France','Vom Cotentin bis zur Orne, Frankreich'],
+    sides:['Americans, British and Canadians against Germany','Amerikaner, Briten und Kanadier gegen Deutschland'],outcome:['156,000 men land from the air and the sea on five beaches. No goal of the day is reached, but the Allies are back in France to stay.','156.000 Mann landen aus der Luft und über See an fünf Stränden. Kein Tagesziel wird erreicht, doch die Alliierten sind zurück in Frankreich und bleiben.']},
+  {id:'omaha',year:1944,at:[-.87,49.37],name:['Omaha Beach','Omaha Beach'],date:['6 June 1944','6. Juni 1944'],place:['Vierville to Colleville, Normandy','Vierville bis Colleville, Normandie'],
+    sides:['Americans against Germany','Amerikaner gegen Deutschland'],outcome:['The first wave is shot down at low tide. Small groups climb the bluffs between the strongpoints and save the landing.','Die erste Welle wird bei Niedrigwasser zusammengeschossen. Kleine Gruppen ersteigen die Hänge zwischen den Stützpunkten und retten die Landung.']}
 ]
 
+// near lists more places of the same battle whose events open it.
 // Naval battles have the kind w. The battle that an event of History of the World describes, if it has its own page.
-export const battleOf=([year,,,kind,,lon,lat])=>kind==='b'||kind==='w'?battles.find(b=>b.year===year&&Math.hypot((b.at[0]-lon)*.65,b.at[1]-lat)<.06):undefined
+export const battleOf=([year,,,kind,,lon,lat])=>kind==='b'||kind==='w'?battles.find(b=>b.year===year&&[b.at,...b.near||[]].some(([x,y])=>Math.hypot((x-lon)*.65,y-lat)<.06)):undefined
 
 export async function loadBattle(id){
   const {default:data}=await import(`./${id}.js`)

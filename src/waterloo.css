@@ -15,6 +15,8 @@
 .field .overviewScan img{filter:url(#plateInk) var(--map-tone)}
 #battle:has(#plateOnly[aria-pressed=true]) .field img{filter:none}
 .formations{stroke-width:1.8}
+.held{pointer-events:none;stroke-width:1.5}
+.held g{fill-opacity:1;opacity:.3}
 .marches{stroke-dasharray:6 5;stroke-width:3;opacity:.72;pointer-events:none}
 .formations text{text-anchor:middle;fill:#362719;stroke:#fff9e6;stroke-width:4px;paint-order:stroke;font:bold italic 17px Georgia,serif}
 .formations [role=button]{cursor:pointer;stroke:white;fill:currentColor;filter:drop-shadow(0 1px 2px #312415af)}
@@ -140,6 +142,7 @@
 .actionKey .shot{background:#ffbf22}
 .actionKey b{width:18px;text-align:center;font-size:16px;line-height:1}
 .actionKey em{width:18px;border-top:3px dashed #aa6200}
+.actionKey .ground{height:11px;border:1px solid #3d6b35;background:#3d6b354d}
 .actionKey .trail{border-color:#284c72}
 .keyHint{border-top:1px solid var(--line);padding:9px 0;color:var(--muted);line-height:1.4}
 @media(max-width:850px) and (min-height:521px){

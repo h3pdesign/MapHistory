@@ -9,11 +9,16 @@ struct BattleInfo: Decodable,Identifiable {
     let year:Int
     /// Longitude and latitude of the battlefield.
     let at:[Double]
+    /// More places of the same battle whose events open it.
+    let near:[[Double]]?
     let name,date,place,sides,outcome:[String]
     static let all:[BattleInfo]=CollectionFiles.read("battles") ?? []
     /// The animated battle that an event of History of the World describes. Port of battleOf in src/battles/index.js.
     static func of(_ event:Event)->BattleInfo? {
-        event.category=="b" || event.category=="w" ? all.first { $0.year==event.year && hypot(($0.at[0]-event.position.x)*0.65,$0.at[1]-event.position.y)<0.06 }:nil
+        guard event.category=="b" || event.category=="w" else {return nil}
+        return all.first { battle in
+            battle.year==event.year && ([battle.at]+(battle.near ?? [])).contains { hypot(($0[0]-event.position.x)*0.65,$0[1]-event.position.y)<0.06 }
+        }
     }
 }
 
@@ -233,7 +238,8 @@ struct BattlesTV: View {
         (["Napoleonic battles on land","Napoleonische Schlachten an Land"],{ !($0.sea ?? false) && $0.year>1790 && $0.year<1816 }),
         (["American Civil War","Amerikanischer Bürgerkrieg"],{ $0.year>1860 && $0.year<1866 }),
         (["Franco-Prussian War","Deutsch-Französischer Krieg"],{ $0.year==1870 }),
-        (["First World War","Erster Weltkrieg"],{ $0.year>1913 && $0.year<1919 })
+        (["First World War","Erster Weltkrieg"],{ $0.year>1913 && $0.year<1919 }),
+        (["Second World War","Zweiter Weltkrieg"],{ $0.year>1938 && $0.year<1946 })
     ]}
     @AppStorage("languageDE") private var de=Lang.preferred
     private var tr:Lang {Lang(de:de)}
@@ -593,6 +599,13 @@ private func insigniaMark(_ ctx:inout GraphicsContext,_ type:String,_ p:CGPoint)
     case "Artillery":
         path.move(to:CGPoint(x:p.x-11,y:p.y-2));path.addLine(to:CGPoint(x:p.x+10,y:p.y-2))
         for x in [-6.0,5] {path.addEllipse(in:CGRect(x:p.x+x-3.5,y:p.y,width:7,height:7))}
+    case "Airborne":
+        path.move(to:CGPoint(x:p.x-10,y:p.y-1));path.addQuadCurve(to:CGPoint(x:p.x+10,y:p.y-1),control:CGPoint(x:p.x,y:p.y-16));path.closeSubpath()
+        path.move(to:CGPoint(x:p.x-10,y:p.y-1));path.addLine(to:CGPoint(x:p.x,y:p.y+9));path.addLine(to:CGPoint(x:p.x+10,y:p.y-1))
+    case "Armour": path.addRoundedRect(in:CGRect(x:p.x-11,y:p.y-6,width:22,height:12),cornerSize:CGSize(width:6,height:6))
+    case "Ships":
+        path.move(to:CGPoint(x:p.x-12,y:p.y+1));path.addLine(to:CGPoint(x:p.x+12,y:p.y+1));path.addLine(to:CGPoint(x:p.x+7,y:p.y+8));path.addLine(to:CGPoint(x:p.x-7,y:p.y+8));path.closeSubpath()
+        path.move(to:CGPoint(x:p.x,y:p.y+1));path.addLine(to:CGPoint(x:p.x,y:p.y-9))
     default: return
     }
     ctx.stroke(path,with:.color(.white),lineWidth:2.4)
@@ -747,7 +760,7 @@ private struct BattleSources: View {
                         }
                     }
                     if battle.sea != nil {if battle.troops.contains(where:{ $0.struck != nil }) {Text(tr("A pale deck means that the flag is struck.","Ein helles Deck bedeutet: Flagge gestrichen."))}}
-                    else {ForEach([("Cavalry",["Cavalry","Kavallerie"]),("Artillery",["Artillery","Artillerie"]),("Square",["Square","Karree"])],id:\.0) { type,name in
+                    else {ForEach([("Cavalry",["Cavalry","Kavallerie"]),("Artillery",["Artillery","Artillerie"]),("Square",["Square","Karree"]),("Airborne",["Airborne","Luftlandetruppen"]),("Armour",["Armour","Panzer"]),("Ships",["Ships","Schiffe"])].filter { kind in ["Cavalry","Artillery","Square"].contains(kind.0) || battle.troops.contains { $0.type==kind.0 } },id:\.0) { type,name in
                         HStack(spacing:12) {
                             Canvas { ctx,size in insigniaMark(&ctx,type,CGPoint(x:size.width/2,y:size.height/2)) }.frame(width:46,height:24).background(Color.night,in:RoundedRectangle(cornerRadius:4))
                             Text(tr(name))

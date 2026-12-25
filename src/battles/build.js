@@ -4,9 +4,11 @@ const ranks=[[/\bMarshal\b/g,'Marschall'],[/\bGen\b/g,'General'],[/\bCol\b/g,'Ob
   [/Grand Duke Constantine/g,'Großfürst Konstantin'],[/Prince of Hesse-Homburg/g,'Erbprinz von Hessen-Homburg'],[/Eugen of/g,'Eugen von'],[/Gustavus Adolphus/g,'Gustav Adolf'],
   [/Kutuzov/g,'Kutusow'],[/Tuchkov/g,'Tutschkow'],[/Raevsky/g,'Rajewski'],[/Dokhturov/g,'Dochturow'],[/Baggovut/g,'Baggowut'],[/Uvarov/g,'Uwarow'],
   [/Platov/g,'Platow'],[/Gorchakov/g,'Gortschakow'],[/Przhebyshevsky/g,'Przybyszewski'],[/Miloradovich/g,'Miloradowitsch'],[/Tolstoy/g,'Tolstoi'],[/Charles John/g,'Karl Johann'],
-  [/\bCrown Prince\b/g,'Kronprinz'],[/\bPrince\b/g,'Fürst'],[/\band\b/g,'und'],[/\barmy command\b/g,'Oberbefehl']]
+  [/\bCrown Prince\b/g,'Kronprinz'],[/\bPrince\b/g,'Fürst'],[/\bLt Oberst\b/g,'Oberstleutnant'],[/\band\b/g,'und'],[/\barmy command\b/g,'Oberbefehl']]
 const german=text=>ranks.reduce((s,[from,to])=>s.replace(from,to),text)
 
+// held shows the ground an army has taken: [army, [[phase, points], ...]] with the same number of points in each outline, which grow into one another.
+// foldKey starts with the map legend closed where it would cover the fighting.
 // plan.source is [title and origin, address] of the map where it is not the atlas of 1852, plan.alt its short description. plan.troops marks a map with printed troops.
 export function battle({id,title,grid:{gain,...grid},plan,phases,armies,units,places,fights,barrages=[],totals,strengthNote,notes,...rest}){
   const de={}
@@ -31,7 +33,7 @@ export function battle({id,title,grid:{gain,...grid},plan,phases,armies,units,pl
     return [from,to,x,y,sector]
   })
   for(const name of rest.commands)de[name]=german(name)
-  const samples=['Infantry','Cavalry','Artillery'].map(type=>[type,units.find(u=>u.type===type)?.code]).filter(([,code])=>code)
+  const samples=['Infantry','Airborne','Armour','Cavalry','Artillery','Ships'].map(type=>[type,units.find(u=>u.type===type)?.code]).filter(([,code])=>code)
   const square=units.find(u=>u.square)
   if(square)samples.push(['Square',square.code])
   return {

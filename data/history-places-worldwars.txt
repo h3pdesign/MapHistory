@@ -129,6 +129,13 @@ WWCherbourg -1.62 49.63 Cherbourg
 WWHengyang 112.61 26.89 Hengyang
 WWStTropez 6.65 43.25 Saint-Tropez
 WWFalaise -0.20 48.89 Falaise
+WWNormandy -0.62 49.39 Bay of the Seine~Seinebucht
+WWUtah -1.175 49.415 Utah Beach
+WWGold -0.58 49.342 Gold Beach · Asnelles
+WWSword -0.29 49.297 Sword Beach · Hermanville
+WWPegasus -0.274 49.242 Bénouville
+WWSteMere -1.317 49.409 Sainte-Mère-Église
+WWPointeHoc -0.989 49.397 Pointe du Hoc
 WWIasi 27.60 47.16 Iași~Jassy
 WWPeleliu 134.25 7.01 Peleliu
 WWArnhem 5.91 51.98 Arnhem

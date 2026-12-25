@@ -39,7 +39,10 @@ function unitGlyph(type,code){
     Infantry:'',
     Cavalry:'<path d="M-19 6l12 -12M-6 -8v16"/>',
     Square:'<rect x="-18" y="-5" width="10" height="10" fill="none"/>',
-    Artillery:'<path d="M-20 0h14"/><circle cx="-16" r="2"/><circle cx="-10" r="2"/>'
+    Artillery:'<path d="M-20 0h14"/><circle cx="-16" r="2"/><circle cx="-10" r="2"/>',
+    Airborne:'<path fill="none" d="M-19 -1a6 5 0 0 1 12 0ZM-19 -1l6 6 6 -6"/>',
+    Armour:'<rect x="-19" y="-3.5" width="12" height="7" rx="3.5" fill="none"/>',
+    Ships:'<path fill="none" d="M-20 1h13l-2.5 4h-8ZM-14 1v-6"/>'
   }[type]
   return `<rect x="-21" y="-9" width="42" height="18" rx="2"/>
     <g stroke="white" stroke-width="1.6">${insignia}</g>
@@ -92,7 +95,7 @@ const totalsTable=({totals,colours})=>`<details class="battleTotals" open><summa
       ${totals.map(([name,strength,losses],i)=>`<div><i style="background:${colours[i]}"></i><b>${name}</b><span>Strength</span><span>${strength}</span><span>Losses</span><span>${losses}</span></div>`).join('')}</details>`
 
 export function createBattle(data,battles,choose){
-  const {start,phases,armies,colours,units,places,clashes,sectors,joins,barrages,sea}=data
+  const {start,phases,armies,colours,units,places,clashes,sectors,joins,barrages,sea,held:areas=[]}=data
   // At sea every unit is a ship with a heading; src/fleet.js knows where it is.
   const fleet=sea&&fleetOf(data),order=new Map(units.map((unit,i)=>[unit,i]))
   let ink=1,spread=1
@@ -141,7 +144,7 @@ export function createBattle(data,battles,choose){
         <button aria-label="Reset terrain">${icon(Scan)}</button>
       </div>
     </div>
-    <details class="battleLegend" ${!sea&&matchMedia('(min-width:1100px) and (min-height:690px)').matches?'open':''}>
+    <details class="battleLegend" ${!sea&&!data.foldKey&&matchMedia('(min-width:1100px) and (min-height:690px)').matches?'open':''}>
       <summary>Map legend <span class="keySwatches" aria-hidden="true">${colours.map(c=>`<i style="background:${c}"></i>`).join('')}</span>${icon(ChevronDown)}</summary>
       <div class="keyContent">
         <div class="armyKey">${armies.map((name,i)=>`<span><i style="background:${colours[i]}"></i>${name}</span>`).join('')}</div>
@@ -150,7 +153,7 @@ export function createBattle(data,battles,choose){
           <label><input type="checkbox" id="showActions" checked>Show battle actions</label>
           <div class="battleKey">
             ${sea?'':'<span><b>➤</b>Moving</span><span><i></i>Engaging</span><span><i class="shot"></i>Firing</span>'}<span>${icon(Swords)}Fighting</span>
-            <span><em></em>Gunfire</span><span><em class="trail"></em>Past route</span>
+            <span><em></em>Gunfire</span><span><em class="trail"></em>Past route</span>${areas.length?'<span><em class="ground"></em>Ground held</span>':''}
           </div>
         </div>
         <div class="keyHint"></div>
@@ -178,6 +181,7 @@ export function createBattle(data,battles,choose){
   scene.innerHTML=`<img alt="${data.plan.alt}" src="${data.plan.image}" draggable="false">${sea?`<svg viewBox="0 0 1200 ${height}" preserveAspectRatio="none" class="paper"><path fill-rule="evenodd" d="M9 9H1191V${height-9}H9Z${sea.keep.map(([x,y,w,h])=>`M${x} ${y}h${w}v${h}h${-w}Z`).join('')}"/></svg>`:''}
     <svg viewBox="0 0 1200 ${height}" preserveAspectRatio="none" class="formations">
       <g class="pursuit" pointer-events="none">${(data.campaign?['French retreat','Prussian pursuit']:[]).map((name,i)=>`<g><path fill="${colours[i+1]}" stroke="white" d="M-5 -25h10v30h8L0 25 -13 5h8Z"/><text y="-31">${name}</text></g>`).join('')}</g>
+      ${areas.length?`<g class="held">${armies.map((_,army)=>`<g fill="${colours[army]}" stroke="${colours[army]}">${areas.map(([side],i)=>side===army?`<path data-held="${i}"/>`:'').join('')}</g>`).join('')}</g>`:''}
       <g class="marches">${units.map(([army])=>`<path stroke="${colours[army]}"/>`).join('')}</g>
       <g class="combat">
         ${barrages.map(([, ,unit])=>`<g class="fire"><title>${unit[2]} · artillery fire</title><path/><path/><circle r="5"/></g>`).join('')}
@@ -228,6 +232,18 @@ export function createBattle(data,battles,choose){
       shot.setAttribute('cx',start[0]+(end[0]-start[0])*k)
       shot.setAttribute('cy',start[1]+(end[1]-start[1])*k)
     })
+  }
+  // Ground an army holds, with round corners. Between two phases one outline grows into the next.
+  const grounds=[...layer.querySelectorAll('[data-held]')]
+  function ground(){
+    for(const path of grounds){
+      const [,stages]=areas[path.dataset.held],next=stages.findIndex(([phase])=>phase>t)
+      if(next===0){path.removeAttribute('d');continue}
+      const [a,from]=stages.at(next<0?-1:next-1),[b,to]=stages.at(next),k=b>a?(t-a)/(b-a):0
+      const points=from.map(([x,y],i)=>screen([x+(to[i][0]-x)*k,y+(to[i][1]-y)*k]))
+      const middle=points.map(([x,y],i)=>{const [u,v]=points[(i+1)%points.length];return (x+u)/2+' '+(y+v)/2})
+      path.setAttribute('d','M'+middle.at(-1)+points.map((p,i)=>'Q'+p.slice(0,2).join(' ')+' '+middle[i]).join('')+'Z')
+    }
   }
   get('#showActions').onchange=e=>layer.classList.toggle('hideActions',!e.target.checked)
   const trails=layer.querySelectorAll('.marches path')
@@ -363,6 +379,7 @@ export function createBattle(data,battles,choose){
     }
     if(relief.hidden)stopDetail.show?.()
     action()
+    ground()
     // Clean paper covers the printed ships except at the moment they show.
     if(sea)get('.paper').style.opacity=Math.min(1,Math.abs(t-sea.printed)*3)
     const boxes=[]
