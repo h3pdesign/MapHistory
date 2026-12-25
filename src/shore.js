@@ -81,7 +81,7 @@ export function shore(ctx,view,draw){
 // Without the fine coast, from afar or until it has arrived, paint(false) draws directly.
 // Land that a map leaves blank stays blank when it is wider than a gap could be.
 // Land that a map leaves blank and that is wider than FOREIGN times twice this gets no colour.
-const REACH=.05,FOREIGN=.2,ROUGH=1/3,ISLE=.15,FAR=[6,4,2.6,1.6],NEAR=[1,.6,.36,.2,.1],scratch=[]
+const REACH=.05,FOREIGN=.2,ROUGH=1/3,ISLE=.15,FAR=[6,2.4],NEAR=[1,.6,.36,.2,.1],scratch=[]
 function sheet(n,ctx,share=1){
   const layer=scratch[n]??=document.createElement('canvas').getContext('2d'),width=Math.ceil(ctx.canvas.width*share),height=Math.ceil(ctx.canvas.height*share)
   if(layer.canvas.width!==width||layer.canvas.height!==height)Object.assign(layer.canvas,{width,height})
@@ -208,7 +208,7 @@ export function fit(ctx,view,draw,paint){
   gap.globalCompositeOperation='destination-in'
   gap.fill(land,'evenodd')
   // Each land gives its colours to the gaps beside it, from far to near, so that the nearest land has the last word.
-  const layer=sheet(2,ctx),spread=(parts,all)=>{
+  const layer=sheet(2,ctx),spread=(layer,parts,all)=>{
     let last
     for(const part of parts){
       if(wide*part<2)break
@@ -221,7 +221,7 @@ export function fit(ctx,view,draw,paint){
       last=null
     }
   }
-  spread(NEAR)
+  spread(layer,NEAR)
   lay(layer,gap,'destination-in')
   // Maps that lie beneath covered these gaps up to a coast of their own.
   if(view.together&&view.surface){
@@ -249,10 +249,13 @@ export function fit(ctx,view,draw,paint){
   left.globalCompositeOperation='destination-out'
   for(const s of fills)if(!s.spread)within(left,s,()=>left.fill(s.path,s.rule))
   lay(left,gap,'destination-out')
-  sheet(2,ctx)
-  spread(FAR,true)
-  lay(layer,abroad,'destination-out')
-  spread(NEAR,true)
-  lay(layer,left,'destination-in')
-  lay(ctx,layer)
+  // Colours without a visible edge need no more than the coarser grid.
+  const from=sheet(4,ctx,ROUGH)
+  spread(from,FAR,true)
+  lay(from,abroad,'destination-out')
+  spread(from,[1,.36],true)
+  const isle=sheet(2,ctx)
+  lay(isle,from)
+  lay(isle,left,'destination-in')
+  lay(ctx,isle)
 }
