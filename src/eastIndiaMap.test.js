@@ -42,7 +42,8 @@ test('sea routes and trade lanes keep off the lands of the map',()=>{
   assert.ok(lines.length>25)
   for(const [name,{points}] of lines){
     const flat=smooth(points,SEA)
-    // The ends lie in harbours and rivers.
-    for(let i=4;i+5<flat.length;i+=2)assert.ok(!lands.some(p=>inside(flat[i],flat[i+1],p)),`${name} at ${flat[i]},${flat[i+1]}`)
+    // Both ends lie in harbours and up rivers, such as that of Rangoon.
+    const near=(i,k)=>Math.hypot(flat[i]-flat[k],flat[i+1]-flat[k+1])<.4
+    for(let i=0;i<flat.length;i+=2)if(!near(i,0)&&!near(i,flat.length-2))assert.ok(!lands.some(p=>inside(flat[i],flat[i+1],p)),`${name} at ${flat[i]},${flat[i+1]}`)
   }
 })
