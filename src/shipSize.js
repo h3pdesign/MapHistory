@@ -7,9 +7,11 @@ const within=value=>Math.min(most,Math.max(least,Number(value)||usual))
 let percent=usual
 try{percent=within(localStorage.getItem(key))}catch{}
 
-export const shipSize=()=>percent/100
+// Both grow with the map, from small on the whole globe to about twice that close by. scale is the radius of the globe in pixels.
+const near=scale=>Math.min(1.5,Math.max(.75,.8*(scale/350)**.3))
+export const shipSize=scale=>percent/100*near(scale)
 // Stops grow less than ships, so that they stay small beads.
-export const stopSize=()=>Math.sqrt(percent/usual)
+export const stopSize=scale=>Math.sqrt(percent/usual*near(scale))
 export const onShipSize=fn=>{listeners.add(fn)}
 
 export function sizeSlider(){

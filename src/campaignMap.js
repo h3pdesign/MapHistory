@@ -203,8 +203,8 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
   }
   // The ships of a campaign that plays, with their names. A cross marks one that is lost.
   // Each stands above its place on the course, unless another ship is already there. Then its place alone is marked.
-  function ships(ctx,shown,boxes,{w,h,dpr=devicePixelRatio||1}){
-    const german=Number(language==='de'),wide=(w<600?46:58)*shipSize(),tall=wide*SHIP[1]/SHIP[0],drawn=[]
+  function ships(ctx,shown,boxes,{w,h,scale,dpr=devicePixelRatio||1}){
+    const german=Number(language==='de'),wide=(w<600?46:58)*shipSize(scale),tall=wide*SHIP[1]/SHIP[0],drawn=[]
     for(const r of shown)boxes.push([r.ship[0]-7,r.ship[1]-7,r.ship[0]+7,r.ship[1]+7])
     for(const r of shown){
       const name=sailingIn(r.names[0]),[x,y]=r.ship

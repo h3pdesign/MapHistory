@@ -248,7 +248,7 @@ export function shipPicture(name,wide,left=false){
   return done
 }
 export function drawShip(ctx,name,x,y,wide,left,dpr=1){
-  const picture=shipPicture(name,Math.round(wide*dpr),left),tall=wide*SHIP[1]/SHIP[0],[u,v]=keel(name)
+  const picture=shipPicture(name,Math.ceil(wide*dpr/8)*8,left),tall=wide*SHIP[1]/SHIP[0],[u,v]=keel(name)
   ctx.drawImage(picture,x-wide*u,y-tall*v,wide,tall)
 }
 
