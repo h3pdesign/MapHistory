@@ -1,0 +1,83 @@
+IdSmolny 30.3965 59.9465 Petrograd · Smolny~Petrograd · Smolny
+IdTauride 30.3757 59.9477 Petrograd · Tauride Palace~Petrograd · Taurisches Palais
+IdLubyanka 37.6283 55.7607 Moscow · Lubyanka~Moskau · Lubjanka
+IdMunichDAP 11.5745 48.1385 Munich~München
+IdComintern 37.6180 55.7530 Moscow · Kremlin~Moskau · Kreml
+IdBudapest1919 19.0455 47.5070 Budapest
+IdHofbrauhaus 11.5799 48.1376 Munich · Hofbräuhaus~München · Hofbräuhaus
+IdRadzymin 21.1760 52.4150 Radzymin near Warsaw~Radzymin bei Warschau
+IdKronstadt 29.7667 59.9917 Kronstadt
+IdMoscowNEP 37.6215 55.7545 Moscow · GUM~Moskau · GUM
+IdSamara 50.1000 53.2000 Samara
+IdBolshoi 37.6186 55.7601 Moscow · Bolshoi Theatre~Moskau · Bolschoi-Theater
+IdStaraya 37.6290 55.7540 Moscow · Old Square~Moskau · Alter Platz
+IdRomeMarch 12.4862 41.9009 Rome · Palazzo Venezia~Rom · Palazzo Venezia
+IdSolovki 35.7100 65.0250 Solovetsky Islands~Solowezki-Inseln
+IdGorki 37.7760 55.5030 Gorki Leninskiye~Gorki Leninskije
+IdMatteotti 12.4720 41.9140 Rome · Lungotevere~Rom · Lungotevere
+IdUlaanbaatar 106.9177 47.9185 Ulaanbaatar~Ulan Bator
+IdLandsberg 10.8640 48.0530 Landsberg am Lech
+IdBelweder 21.0280 52.2130 Warsaw · Belweder~Warschau · Belweder
+IdOdesaTrotsky 30.7480 46.4880 Odesa · harbour~Odessa · Hafen
+IdWedding 13.3700 52.5530 Berlin · Wedding
+IdPoltava 34.5510 49.5890 Poltava~Poltawa
+IdKaraganda 73.1000 49.8000 Karaganda
+IdKharkiv 36.2310 49.9900 Kharkiv~Charkiw
+IdMagadan 150.8000 59.5700 Magadan
+IdReichstagKroll 13.3755 52.5180 Berlin · Reichstag
+IdReichstagFire 13.3762 52.5186 Berlin · Reichstag
+IdKroll 13.3700 52.5180 Berlin · Kroll Opera~Berlin · Krolloper
+IdKadewe 13.3770 52.5100 Berlin · Leipziger Strasse~Berlin · Leipziger Straße
+IdEngelufer 13.4180 52.5080 Berlin · Union house~Berlin · Gewerkschaftshaus
+IdBelomorsk 34.8000 64.5250 Belomorsk~Belomorsk
+IdVienna1934 16.3630 48.2490 Vienna · Karl-Marx-Hof~Wien · Karl-Marx-Hof
+IdNeudeck 19.2900 53.6560 Neudeck (Ogrodzieniec)
+IdKirov 30.3960 59.9470 Leningrad · Smolny
+IdKadiivka 38.6380 48.5500 Kadiivka~Kadijiwka
+IdMoabit 13.3560 52.5240 Berlin · Moabit
+IdSachsenhausen 13.2640 52.7660 Sachsenhausen
+IdHouseUnions 37.6160 55.7588 Moscow · House of the Unions~Moskau · Haus der Gewerkschaften
+IdAlbacete -1.8560 38.9950 Albacete
+IdAnticomintern 13.3830 52.5120 Berlin · Wilhelmstrasse~Berlin · Wilhelmstraße
+IdTukhachevsky 37.6240 55.7570 Moscow · Military tribunal~Moskau · Militärgericht
+IdButovo 37.5950 55.5330 Butovo~Butowo
+IdVladivostok 131.8850 43.1150 Vladivostok~Wladiwostok
+IdBuchenwald 11.2490 51.0210 Buchenwald
+IdBukharin 37.6162 55.7586 Moscow · House of the Unions~Moskau · Haus der Gewerkschaften
+IdMauthausen 14.5010 48.2570 Mauthausen
+IdEvian 6.5890 46.4010 Évian-les-Bains
+IdZbaszyn 15.9180 52.2530 Zbąszyń
+IdMadrid1939 -3.7150 40.4350 Madrid
+IdRavensbruck 13.1660 53.1890 Ravensbrück
+IdKatyn 31.7900 54.7730 Katyn
+IdCoyoacan -99.1590 19.3580 Mexico City · Coyoacán~Mexiko-Stadt · Coyoacán
+IdNaujojiVilnia 25.4150 54.6920 Naujoji Vilnia near Vilnius~Naujoji Vilnia bei Vilnius
+IdPonary 25.1620 54.6260 Ponary (Paneriai)
+IdKamianets 26.5850 48.6750 Kamianets-Podilskyi~Kamjanez-Podilskyj
+IdJasenovac 16.9350 45.2820 Jasenovac
+IdRumbula 24.2470 56.8840 Riga · Rumbula
+IdBogdanivka 31.1360 47.8190 Bogdanivka~Bohdaniwka
+IdBelzec 23.4580 50.3720 Bełżec~Belzec
+IdPlotzensee 13.3220 52.5410 Berlin · Plötzensee
+IdTreblinka 22.0520 52.6310 Treblinka
+IdSobibor 23.5940 51.4470 Sobibór
+IdGrozny 45.6890 43.3180 Grozny~Grosny
+IdBakhchysarai 33.8600 44.7550 Bakhchysarai~Bachtschyssaraj
+IdBelowerWald 12.4400 53.2100 Below Forest near Wittstock~Belower Wald bei Wittstock
+IdDachau1945 11.4680 48.2680 Dachau
+IdSpecialCamp 14.1300 51.1870 Bautzen
+IdMunichLaw 11.5800 48.1410 Munich~München
+IdTallinn1949 26.3560 59.3460 Rakvere
+IdGoliOtok 14.8200 44.8400 Goli Otok
+IdRajk 19.0700 47.5070 Budapest
+IdStasi 13.4870 52.5140 Berlin · Normannenstrasse~Berlin · Normannenstraße
+IdArendt -73.9730 40.7950 New York
+IdSlansky 14.4260 50.0650 Prague · Pankrác~Prag · Pankrác
+IdPravda 37.5790 55.7850 Moscow · Pravda~Moskau · Prawda
+IdNorilsk 88.2000 69.3500 Norilsk
+IdNovyMir 37.6060 55.7670 Moscow · Novy Mir~Moskau · Nowy Mir
+IdTirana1967 19.8190 41.3280 Tirana
+IdHistorikerstreit 8.6500 50.1200 Frankfurt am Main
+IdSolovetskyStone 37.6273 55.7585 Moscow · Lubyanka Square~Moskau · Lubjanka-Platz
+IdBrusselsParliament 4.3740 50.8380 Brussels~Brüssel
+IdAddis 38.7610 9.0110 Addis Ababa~Addis Abeba
