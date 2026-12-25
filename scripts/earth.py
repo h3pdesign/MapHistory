@@ -10,11 +10,13 @@ SOURCES holds
                   water is the one of Constantinople, and levant also holds the rivers there
   ov/NAME-land.parquet, ov/NAME-water.parquet
                   land and lakes of the places in NORTH, themes base/land and base/water of the same source
+  ov/germany.parquet
+                  subtypes river and lake and the named canals of base/water in the box of CENTRE, of the same source
   rivers_lake_centerlines.json, rivers_europe.json
                   Natural Earth 1:10m, from https://github.com/nvkelso/natural-earth-vector
   lc/             NE2_HR_LC.zip from https://naturalearth.s3.amazonaws.com/10m_raster/, unpacked
 
-LEVEL is world, rivers, or 0 to 7, or index to list the present files again. Without one,
+LEVEL is world, rivers, centre (the rivers of Germany and its neighbours), or 0 to 7, or index to list the present files again. Without one,
 everything is built. A level can name one region of MORE, such as 5:china. Each tile stacks two grey
 pictures with a two pixel border: shaded relief above, distance to the shore below.
 """
@@ -60,6 +62,12 @@ MORE = {
               7: [(-72.58, -13.27, -72.4, -13.13), (-72.02, -13.55, -71.94, -13.47)]},
     'persia': {2: [(63, 18, 72, 45)], 3: [(63, 22.5, 76.5, 40.5)], 4: [(45, 29.25, 54, 36)]},
     'medieval': {4: [(-6.7, 47.3, 24.7, 56.2), (-6.7, 56.3, -2.3, 58.4), (4.6, 58.6, 11.2, 62.9)]},
+    # Germany throughout with the Rhine from Lake Constance to its delta, finest from Bingen to Bonn.
+    'germany': {5: [(5.8, 47.3, 15.1, 55.1), (4.6, 51.8, 5.6, 52.1), (6.8, 46.9, 10.7, 47.3)],
+                6: [(7.92, 54.61, 14.01, 55.08), (7.36, 54.05, 14.57, 54.51), (6.24, 53.49, 14.57, 53.95), (6.80, 52.92, 14.57, 53.39), (6.24, 52.36, 15.14, 52.83),
+                    (5.10, 51.80, 15.14, 52.26), (5.67, 51.24, 15.14, 51.70), (5.67, 50.67, 15.14, 51.14), (5.67, 50.11, 14.01, 50.58), (5.67, 49.55, 12.89, 50.01),
+                    (6.24, 48.99, 14.01, 49.45), (7.36, 48.42, 14.01, 48.89), (7.36, 47.86, 13.45, 48.33), (7.36, 47.30, 13.45, 47.76), (9.61, 46.74, 10.64, 47.20)],
+                7: [(7.1, 49.9, 8, 50.8)]},
     'britain': {3: [(-13.4, 50, -9.1, 58.4), (-9, 58.6, 0, 62.9)], 4: [(-10.6, 51.4, -6.8, 55.4), (-7.7, 56.3, -1.8, 61), (-6.6, 49.8, -4.6, 51.6), (-8.7, 57.7, -8.4, 57.9)],
                 5: [(-6.4, 54.7, -1.9, 58.6), (-7.6, 57, -6.1, 58.6), (-4.7, 52.6, -2.6, 53.5), (-2.4, 50.9, -1.6, 51.6), (-3.5, 58.8, -2.7, 59.3)],
                 6: [(-3.35, 55.88, -2.9, 56), (-1.9, 51.1, -1.75, 51.25), (-5.2, 56.6, -4.95, 56.85), (-3.3, 58.95, -3.15, 59.05)]},
@@ -328,6 +336,62 @@ def lakes():
     return [dead, *galilee, np.array(HULA)]
 
 
+# Rivers of Germany and its neighbours, from OpenStreetMap: west, south, east, north.
+# The same box stands in src/atlas.js.
+CENTRE = (3.6, 46.1, 16, 55.1)
+
+
+@lru_cache
+def central():
+    """The areas of rivers and of lakes in CENTRE, each with a tree to search them."""
+    import pyarrow.parquet as pq
+    import shapely
+    found = []
+    for kind in ('river', 'lake'):
+        rows = pq.read_table(source / 'ov/germany.parquet', columns=['geometry'], filters=[('subtype', '=', kind)])
+        areas = shapely.from_wkb(rows['geometry'].to_pylist())
+        areas = shapely.make_valid(areas[np.isin(shapely.get_type_id(areas), [3, 6])])
+        found.append((areas, shapely.STRtree(areas)))
+    return found
+
+
+@lru_cache
+def courses(): return [np.array(line) for _, lines in json.loads((out / 'earth/rivers-centre.json').read_text()) for line in lines]
+
+
+def inland(canvas, west, north, step, k, lakes):
+    """Draws the wide rivers of CENTRE, and in place of the given rings the lakes of OpenStreetMap at the same spot."""
+    import shapely
+    ny, nx = canvas.shape
+    view = shapely.box(west, north - ny * step / k, west + nx * step / k, north)
+    def fill(sheet, area, value):
+        for part in shapely.get_parts(area):
+            if part.geom_type != 'Polygon': continue
+            for ring, inner in ((part.exterior, value), *((hole, 1 - value) for hole in part.interiors)):
+                p = (np.array(ring.coords)[:, :2] - (west, north)) / (step, -step) * k
+                cv2.fillPoly(sheet, [np.clip(p, -40000, 40000).round().astype(np.int32)], inner)
+    (streams, stream_tree), (pools, pool_tree) = central()
+    for ring in lakes:
+        shape = shapely.make_valid(shapely.Polygon(ring))
+        same = [pools[i] for i in pool_tree.query(shape, 'intersects') if pools[i].intersection(shape).area > .5 * min(shape.area, pools[i].area)]
+        # A pond inside the shape is not the lake itself.
+        if sum(area.intersection(shape).area for area in same) < .4 * shape.area: same = [shape]
+        for area in same: fill(canvas, area, 0)
+    wet = np.zeros_like(canvas)
+    for i in stream_tree.query(view, 'intersects'): fill(wet, streams[i], 1)
+    # Rivers narrower than about a cell stay lines, see rivers().
+    disk = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k + 1, k + 1))
+    _, parts, about, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx(wet, cv2.MORPH_OPEN, disk))
+    x, y, w, h = about[:, :4].T
+    # Single wide spots of a narrow river would look like ponds, and arms and harbours without a line would hang in the air.
+    long = (np.maximum(w, h) > 25 * k) | (x == 0) | (y == 0) | (x + w == nx) | (y + h == ny)
+    course = np.zeros_like(canvas)
+    cv2.polylines(course, [np.clip((line - (west, north)) / (step, -step) * k, -40000, 40000).round().astype(np.int32) for line in courses()], False, 1)
+    long &= np.bincount(parts[course > 0], minlength=len(long)) > .3 * np.maximum(w, h)
+    long[0] = False
+    canvas[long[parts]] = 0
+
+
 shores = None
 
 
@@ -339,6 +403,8 @@ def coast(west, north, step, nx, ny):
     east, south = west + nx * step, north - ny * step
     least = (step * 111) ** 2 * .15
     canvas = np.zeros((ny * k, nx * k), np.uint8)
+    centre = step < .0015 and west < CENTRE[2] and east > CENTRE[0] and south < CENTRE[3] and north > CENTRE[1]
+    pools = []
     for kinds, fill in (((1, 5), 1), ((2,), 0), ((3,), 1)):
         for kind, area, low, high, points, first, last in shores:
             if kind not in kinds or area < least or high < south or low > north: continue
@@ -346,6 +412,9 @@ def coast(west, north, step, nx, ny):
             if kind == 2 and area > 100 and 30 < points[0, 0] < 33.6 and 20 < low < 24.2: continue
             if kind == 2 and any(math.hypot(points[:, 0].mean() - x, points[:, 1].mean() - y) < .05 for x, y in RESERVOIRS): continue
             if kind == 2 and any(w < first and last < e and s < low and high < n for w, s, e, n in LAKES): continue
+            if kind == 2 and centre and first > CENTRE[0] and last < CENTRE[2] and low > CENTRE[1] and high < CENTRE[3]:
+                if last > west and first < east: pools.append(points)
+                continue
             for shift in (-360, 0, 360):
                 if last + shift < west or first + shift > east: continue
                 x = points[:, 0] + shift
@@ -356,6 +425,7 @@ def coast(west, north, step, nx, ny):
                     foot = (90 + north) / step * k + 60
                     p = np.r_[p, [[p[-1, 0], foot], [p[0, 0], foot]]]
                 if len(p) > 2: cv2.fillPoly(canvas, [p.astype(np.int32)], fill)
+    if centre: inland(canvas, west, north, step, k, pools)
     for name, ((w, e, s, n), filled) in FINE.items():
         # At these islands in the Pacific the shorelines are up to kilometres off, so there all levels take the true coast.
         if step > (.02 if name in ('rapanui', 'hawaii', 'society') else .001) or west > e or east < w or south > n or north < s: continue
@@ -521,11 +591,77 @@ def rivers():
     print(len(found), 'rivers', sum(len(line) for _, lines in found for line in lines), 'points')
 
 
+# Ranks of the great rivers of CENTRE, those of Natural Earth, and the names of their parts. The others follow from their length in kilometres.
+RANKS = {
+    'Donau': (2, ''), 'Oder': (4, 'Odra|Odra Wschodnia|Odra Zachodnia|Regalica|Westoder'), 'IJssel': (4, ''), 'Seine': (4, ''),
+    'Rhein': (4, 'Rhin|Seerhein|Alpenrhein|Vorderrhein|Rain Anteriur|Rein Anteriur|Nederrijn|Lek|Nieuwe Maas|Scheur|Nieuwe Waterweg|Waal|Boven-Merwede|Beneden-Merwede|Nieuwe Merwede'),
+    'Elbe': (5, 'Labe|Norderelbe|Süderelbe|Köhlbrand'), 'Mosel': (7, 'Moselle|Moselle Canalisée'), 'Weser': (7, ''), 'Drau': (7, 'Drava'), 'Mur': (7, 'Mura'),
+    'Main': (8, ''), 'Inn': (8, 'En'), 'Ems': (8, ''), 'Maas': (8, 'Meuse|Bergsche Maas|Amer|Hollandsch Diep|Haringvliet'), 'Warta': (8, ''), 'Etsch': (8, 'Adige'),
+    'Schelde': (8, 'Bovenschelde|Zeeschelde|Escaut'), 'Doubs': (8, ''), 'Vltava': (9, 'Teplá Vltava'), 'Marne': (9, ''), 'Neckar': (10, ''), 'Saale': (10, ''),
+    'Spree': (10, 'Müggelspree|Fürstenwalder Spree|Treptower Spree'), 'Havel': (10, 'Brandenburger Niederhavel|Potsdamer Havel'), 'Aare': (10, ''), 'Isar': (10, ''), 'Saône': (10, ''),
+    'Saar': (10, 'Sarre'), 'Aller': (10, ''), 'Traun': (10, ''), 'Ohře': (10, 'Eger'), 'Fulda': (10, ''), 'Werra': (10, ''), 'Mulde': (11, 'Vereinigte Mulde')}
+LENGTHS = ((150, 11), (100, 12), (70, 13), (45, 15))
+
+
+def centre():
+    import pyarrow.parquet as pq
+    import re
+    import shapely
+    named, parts = {}, {part: name for name, (_, others) in RANKS.items() for part in (name, *others.split('|')) if part}
+    for row in pq.read_table(source / 'ov/germany.parquet', columns=['names', 'subtype', 'geometry'], filters=[('subtype', '!=', 'lake')]).to_pylist():
+        shape = shapely.from_wkb(row['geometry'])
+        # Names in two languages, such as Le Rhin / Rhein, count as the last one. Articles are left out.
+        name = re.sub(r"^(La |Le |L['’]|Les )", '', re.split(r' ?/ ?| - ', (row['names'] or {}).get('primary') or '')[-1])
+        if row['subtype'] == 'canal' and name not in parts: continue
+        name = parts.get(name, name)
+        if name and 'Line' in shape.geom_type: named.setdefault(name, []).append(shape)
+    found = []
+    for name, lines in sorted(named.items()):
+        course = shapely.intersection(shapely.union_all(lines), shapely.box(*CENTRE))
+        lines = shapely.get_parts(shapely.line_merge(course) if course.geom_type == 'MultiLineString' else course)
+        lines = [p for p in lines if p.geom_type == 'LineString']
+        # Several rivers can share a name. Pieces less than about 2 km apart are one, and up to 20 km for the great rivers, which run through lakes.
+        near = shapely.get_parts(shapely.union_all(shapely.buffer(shapely.simplify(lines, .003), .1 if name in RANKS else .01, quad_segs=1)))
+        groups = {}
+        for piece, area in shapely.STRtree(near).query([p.interpolate(.5, normalized=True) for p in lines], 'within').T: groups.setdefault(area, []).append(lines[piece])
+        for pieces in groups.values():
+            length = sum(np.hypot(*(np.diff(shapely.get_coordinates(p), axis=0) * (math.cos(math.radians(p.coords[0][1])), 1)).T).sum() for p in pieces) * 111.2
+            rank = RANKS[name][0] if name in RANKS and length > 70 else None
+            rank = rank or next((rank for least, rank in LENGTHS if length > least), 0)
+            pieces = [shapely.get_coordinates(p.simplify(.0003)) for p in pieces if p.length > .004]
+            if rank and pieces: found.append((rank, pieces))
+    # The page leaves out every line of rivers.json with a point in the box, so their parts beyond it are kept here.
+    # They begin a little beside the finer lines, so their first points there give way to the end of the finer line.
+    box = shapely.box(*CENTRE)
+    edge = box.exterior
+    ends = np.array([line[at] for _, lines in found for line in lines for at in (0, -1) if edge.distance(shapely.Point(line[at])) < 1e-6])
+    beyond = []
+    for rank, lines in json.loads((out / 'earth/rivers.json').read_text()):
+        for line in map(shapely.LineString, (line for line in lines if len(line) > 1)):
+            if not line.intersects(edge) or not shapely.intersects_xy(box, np.array(line.coords)).any(): continue
+            kept = []
+            for part in shapely.get_parts(line.difference(box)):
+                part = shapely.get_coordinates(part)
+                for _ in range(2):
+                    part = part[::-1]
+                    away = np.hypot(*(ends - part[0]).T)
+                    if edge.distance(shapely.Point(part[0])) > 1e-6 or away.min() > .1: continue
+                    far = np.hypot(*(part - part[0]).T) > 1.5 * away.min()
+                    if far.any(): part = np.r_[[ends[away.argmin()]], part[far.argmax():]]
+                kept.append(part)
+            beyond.append((rank, kept))
+    found = [(rank, [line.round(4).tolist() for line in lines]) for rank, lines in found + beyond]
+    found.sort(key=lambda river: river[0])
+    (out / 'earth/rivers-centre.json').write_text(json.dumps(found, separators=(',', ':')))
+    print(len(found), 'rivers', sum(len(line) for _, lines in found for line in lines), 'points')
+
+
 if __name__ == '__main__':
-    wanted = sys.argv[2:] or ['world', 'rivers', '0', '1', '2', '3', '4', '5', '6', '7']
+    wanted = sys.argv[2:] or ['world', 'rivers', 'centre', '0', '1', '2', '3', '4', '5', '6', '7']
     (out / 'earth').mkdir(exist_ok=True)
     if 'world' in wanted: world()
     if 'rivers' in wanted: rivers()
+    if 'centre' in wanted: centre()
     jobs = []
     for level, (size, _, (west, south, east, north)) in LEVELS.items():
         base = {(c, r) for r in range(round((north - south) / size)) for c in range(round((east - west) / size))}

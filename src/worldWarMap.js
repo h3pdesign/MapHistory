@@ -13,11 +13,12 @@ import {begin,free,read,shape,strength,vector,write,veil} from './vectorMap.js'
 // With shore in map.json, public/<id>/coast.json has the states for close views. They reach out to sea, and the coast of shore.js cuts them.
 // With home it is a war at home: voyages wait for a closer view. There a state of side c is a county with a thin border
 // and a small name that appears close up. A state of side n is only a name, as for the halves of a parted country. map.json can hold places too, see warPlaces.js. scripts/roses.py is an example of both.
+// With alone in map.json only its campaigns show among several maps, because those of its countries have the same borders.
 const tints={C:'#a5714a',E:'#5b8bd0',R:'#58a874',X:'#8f7466',J:'#dc9438',W:'#5b8bd0',S:'#d5605c',N:'#6fae58'}
 const neutral='#efe6c6',ink={border:'#5d4034',text:'#4a2c20',halo:'#fbf5e4'}
 export function worldWarMap(draw,id,start,dated,home){
   const campaigns=campaignMap(draw,id,undefined,undefined,undefined,home),land=dated&&heldLand(draw,id,campaigns),at=[0,0,0],spot=new Float32Array(3)
-  let states,marks,detail,loading,wanted=false,close,asked=false
+  let states,marks,detail,loading,wanted=false,close,asked=false,alone
   function load(){
     return loading??=Promise.all([read(id+'/map'),campaigns.load(),land?.load()]).then(([data])=>{
       states=data.states.map(([en,de,lon,lat,side,year,rings])=>{
@@ -25,6 +26,7 @@ export function worldWarMap(draw,id,start,dated,home){
         return {names:[en,de],at:[lon,lat],side,year,rings:lines,reach:Math.max(0,...lines.map(r=>r.reach))}
       })
       close=data.shore?[]:null
+      alone=data.alone
       marks=data.places&&warPlaces(data.places)
     }).catch(error=>{loading=null;throw error})
   }
@@ -69,6 +71,7 @@ export function worldWarMap(draw,id,start,dated,home){
   }
   function base(screen,view){
     if(!states)return
+    if(alone&&view.together)return campaigns.base(screen,view)
     lands(screen,view)
     if(close)view.floor?.push(ctx=>lands(ctx,view))
     land?.fronts(screen,view)
@@ -76,6 +79,7 @@ export function worldWarMap(draw,id,start,dated,home){
   }
   function places(ctx,view,boxes=[]){
     if(!states)return
+    if(alone&&view.together)return campaigns.places(ctx,view,boxes)
     const taken=boxes
     // A campaign that plays by the hour shows its own time.
     if(!view.together&&!campaigns.chosen()?.days)land?.caption(ctx,view,taken)

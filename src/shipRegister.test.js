@@ -1,0 +1,38 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {existsSync,readFileSync,readdirSync} from 'node:fs'
+import {battles,loadBattle} from './battles/index.js'
+import {listed,shipsOf,vessels,flies} from './ships.js'
+import {sectionOf} from './links.js'
+
+const read=name=>JSON.parse(readFileSync(new URL('../public/ships/'+name,import.meta.url),'utf8'))
+const index=read('index.json'),{ships,battles:sources}=read('details.json'),models=read('models.json')
+
+test('the register holds every vessel of the journeys and every ship of the sea battles',async()=>{
+  const ids=new Set(index.map(s=>s.id))
+  assert.equal(ids.size,index.length)
+  for(const id of listed)for(const {name} of shipsOf(id))if(name&&!flies(name))assert.ok(ids.has(name),`${id}: ${name} is missing. Run node scripts/ships.mjs`)
+  const count={}
+  for(const s of index)for(const b of ships[s.id].battles||[])count[b[0]]=(count[b[0]]||0)+(s.t?b[1]:1)
+  for(const {id} of battles.filter(b=>b.sea)){
+    const {sea}=await loadBattle(id)
+    assert.equal(count[id],sea.ships.filter(s=>s.kind!=='fort').length,`${id}: run node scripts/ships.mjs`)
+    assert.ok(sources[id].length,id)
+  }
+})
+test('every ship has a model, a picture and texts in both languages',()=>{
+  const files=new Set(readdirSync(new URL('../public/ships/models/',import.meta.url)))
+  for(const s of index){
+    const d=ships[s.id]
+    assert.ok(models[s.p]&&files.has(s.p+'.webp'),`${s.id}: run node scripts/ship-pictures.mjs`)
+    if(d.model.model==='voyage')assert.ok(vessels[d.model.name],s.id)
+    for(const pair of [s.n,d.story,d.kind,d.rig,d.crew,d.fate,d.look])if(pair)assert.ok(pair.length===2&&pair.every(Boolean),`${s.id}: ${pair}`)
+    assert.ok(d.story||d.kind||d.battles,s.id)
+    if(d.link)assert.ok(ships[d.link],s.id)
+  }
+  assert.equal(files.size,Object.keys(models).length)
+})
+test('the ships have a section of their own and a cover on the start page',()=>{
+  assert.equal(sectionOf('#ships?ship=fram'),'ships')
+  assert.ok(existsSync(new URL('../public/start/ships.webp',import.meta.url)))
+})

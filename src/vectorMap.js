@@ -9,10 +9,10 @@ export const strength=alpha=>Math.min(1,alpha*1.8)
 // The colours of countries give way close up, where their simplified borders would cross towns and coasts.
 export const veil=size=>Math.max(0,Math.min(1,1.6-size/2500))
 
-// How much thinner a route of the given width is drawn, from half its width on the whole globe to nearly all
-// of it close up. size is in pixels per degree. Dashes, arrowheads and light edges shrink by the same factor.
-// No route gets thinner than .75 pixels by this, so that it stays visible.
-export const slim=(size,width)=>Math.max(Math.min(1,.75/width),.5+.35*Math.max(0,Math.min(1,Math.log2(size/4)/5)))
+// How much thinner a route of the given width is drawn: a hairline on the whole globe, half its width where a
+// part of a continent fills the view, all of it close to a city. size is in pixels per degree. Dashes, arrowheads
+// and light edges shrink by the same factor. No route gets thinner than half a pixel by this, so that it stays visible.
+export const slim=(size,width)=>Math.max(Math.min(1,.5/width),.28+.72*Math.max(0,Math.min(1,Math.log2(size/4)/7)))
 
 export function shape(numbers,unit,skip=0){
   // Units below a millionth of a degree need more digits.

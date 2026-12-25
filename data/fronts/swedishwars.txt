@@ -1,0 +1,163 @@
+# Who held which land in the wars between Denmark and Sweden, 1563 to 1679. scripts/fronts.py describes the format.
+# Borders are those of the provinces in scripts/swedishwars.py. No map of the lines held on these days was found, so whole provinces
+# stand for who controlled them, after the works named in docs/historical-maps.md. Circles are garrisons and bridgeheads that held out,
+# not measured areas. Dates follow the Julian calendar, which Denmark and Sweden used until 1700.
+side D | #c4473f | Denmark–Norway | Dänemark-Norwegen
+side S | #3f6fae | Sweden | Schweden
+side A | #8a6bb0 | Allies of Denmark | Verbündete Dänemarks
+side - | #efe6c6 | Neutral or not at war here | Neutral oder hier nicht im Krieg
+
+own Jutland; Funen; Zealand; Lolland and Falster; Schleswig; Holstein; Bornholm; Norway | D 1500-01-01
+own Scania; Blekinge; Bohuslän | D 1500-01-01 | S 1658-02-26
+own Trondheim | D 1500-01-01 | S 1658-02-26 | D 1660-05-27
+own Halland; Gotland; Jämtland | D 1500-01-01 | S 1645-08-13
+own Ösel | D 1559-01-01 | S 1645-08-13
+own Sweden; Finland; Estonia | S 1500-01-01
+own Ingria and Kexholm | S 1617-02-27
+own Livonia | S 1629-09-16
+own Swedish Pomerania; Bremen-Verden | S 1648-10-24
+
+usual 1658-08-11
+note | Paler: land held by the other side. Whole provinces after written accounts, circles are fortresses that held out. | Blasser: vom Gegner besetztes Land. Ganze Provinzen nach Schriftquellen, Kreise sind Festungen, die sich hielten.
+show sevenyears1563 | 1565-09-15
+show kalmar1611 | 1612-06-30
+show torstensson | 1644-04-30
+show war1657 | 1657-10-24
+show ice1658 | 1658-02-11
+show copenhagen1658 | 1658-12-31
+show gonge1658 | 1658-09-06
+show norway1658 | 1658-12-31
+show funen1659 | 1659-11-15
+show scanian | 1676-08-31
+
+= 1563-08-05 | Frederik II goes to war | Friedrich II. zieht in den Krieg
+D Jutland; Funen; Zealand; Lolland and Falster; Schleswig; Holstein; Bornholm; Norway; Scania; Blekinge; Bohuslän; Trondheim; Halland; Gotland; Jämtland; Ösel
+S Sweden; Finland; Estonia
+
+= 1564-03-31 | Sweden loses Älvsborg and takes Trondheim | Schweden verliert Älvsborg und nimmt Drontheim
+S Sweden
+D Sweden | 12.216,57.690 12.187,57.756 12.108,57.809 11.994,57.839 11.866,57.839 11.752,57.809 11.673,57.756 11.644,57.690 11.673,57.624 11.752,57.571 11.866,57.541 11.994,57.541 12.108,57.571 12.187,57.624
+S Jämtland; Trondheim
+
+= 1565-09-15 | The Swedes storm Varberg | Die Schweden erstürmen Varberg
+D Trondheim
+D Halland
+S Halland | 12.02,56.98 12.02,57.24 12.24,57.26 12.45,57.20 12.48,57.02 12.35,56.95
+
+= 1570-12-13 | Peace of Stettin: the old borders | Friede von Stettin: die alten Grenzen
+free Sweden; Jämtland; Halland; Trondheim
+
+= 1611-08-03 | Christian IV takes Kalmar | Christian IV. nimmt Kalmar
+S Jämtland
+S Sweden
+D Sweden | 16.545,56.680 16.521,56.738 16.453,56.785 16.355,56.811 16.245,56.811 16.147,56.785 16.079,56.738 16.055,56.680 16.079,56.622 16.147,56.575 16.245,56.549 16.355,56.549 16.453,56.575 16.521,56.622
+
+= 1612-06-30 | Älvsborg and Öland fall | Älvsborg und Öland fallen
+S Sweden
+D Sweden | 16.545,56.680 16.521,56.738 16.453,56.785 16.355,56.811 16.245,56.811 16.147,56.785 16.079,56.738 16.055,56.680 16.079,56.622 16.147,56.575 16.245,56.549 16.355,56.549 16.453,56.575 16.521,56.622
+D Sweden | 16.38,56.1 16.2,56.55 16.42,56.72 16.5,56.9 16.75,57.2 16.9,57.45 17.4,57.45 17.3,57.0 16.9,56.5 16.7,56.1
+D Sweden | 12.216,57.690 12.187,57.756 12.108,57.809 11.994,57.839 11.866,57.839 11.752,57.809 11.673,57.756 11.644,57.690 11.673,57.624 11.752,57.571 11.866,57.541 11.994,57.541 12.108,57.571 12.187,57.624
+
+= 1613-01-20 | Peace of Knäred: Älvsborg is held for ransom | Friede von Knäred: Älvsborg bleibt als Pfand
+free Jämtland
+S Sweden
+D Sweden | 12.216,57.690 12.187,57.756 12.108,57.809 11.994,57.839 11.866,57.839 11.752,57.809 11.673,57.756 11.644,57.690 11.673,57.624 11.752,57.571 11.866,57.541 11.994,57.541 12.108,57.571 12.187,57.624
+
+= 1619-01-31 | Sweden has paid the ransom | Schweden hat das Lösegeld bezahlt
+free Sweden
+
+= 1644-01-31 | Torstensson holds Jutland | Torstensson hält Jütland
+S Jutland; Schleswig; Holstein
+D Holstein | 9.577,53.810 9.563,53.845 9.525,53.873 9.470,53.889 9.410,53.889 9.355,53.873 9.317,53.845 9.303,53.810 9.317,53.775 9.355,53.747 9.410,53.731 9.470,53.731 9.525,53.747 9.563,53.775
+
+= 1644-04-30 | Horn overruns Scania | Horn überrennt Schonen
+S Scania
+D Scania | 13.179,55.590 13.163,55.629 13.119,55.660 13.055,55.678 12.985,55.678 12.921,55.660 12.877,55.629 12.861,55.590 12.877,55.551 12.921,55.520 12.985,55.502 13.055,55.502 13.119,55.520 13.163,55.551
+D Scania | 14.302,56.029 14.287,56.064 14.247,56.092 14.189,56.108 14.125,56.108 14.067,56.092 14.027,56.064 14.012,56.029 14.027,55.994 14.067,55.966 14.125,55.950 14.189,55.950 14.247,55.966 14.287,55.994
+
+= 1645-08-13 | Peace of Brömsebro: Denmark loses Gotland, Ösel, Halland and Jämtland | Friede von Brömsebro: Dänemark verliert Gotland, Ösel, Halland und Jämtland
+free Jutland; Schleswig; Holstein; Scania; Halland; Gotland; Jämtland; Ösel
+
+= 1657-07-15 | The Danes enter Bremen | Die Dänen rücken in Bremen ein
+D Bremen-Verden
+S Bremen-Verden | 9.616,53.600 9.603,53.635 9.565,53.663 9.510,53.679 9.450,53.679 9.395,53.663 9.357,53.635 9.344,53.600 9.357,53.565 9.395,53.537 9.450,53.521 9.510,53.521 9.565,53.537 9.603,53.565
+
+= 1657-10-24 | Frederiksodde is stormed | Frederiksodde wird erstürmt
+free Bremen-Verden
+S Jutland; Schleswig; Holstein
+D Holstein | 9.577,53.810 9.563,53.845 9.525,53.873 9.470,53.889 9.410,53.889 9.355,53.873 9.317,53.845 9.303,53.810 9.317,53.775 9.355,53.747 9.410,53.731 9.470,53.731 9.525,53.747 9.563,53.775
+
+= 1658-01-30 | Over the ice to Funen | Über das Eis nach Fünen
+S Funen
+D Jämtland
+
+= 1658-02-11 | Over the ice to Zealand | Über das Eis nach Seeland
+S Lolland and Falster
+D Zealand
+S Zealand | 11.6,54.9 11.6,55.1 11.9,55.13 12.05,55.05 12.0,54.9
+
+= 1658-02-26 | Peace of Roskilde: Denmark loses a third of its land | Friede von Roskilde: Dänemark verliert ein Drittel seines Landes
+free Jutland; Schleswig; Holstein; Funen; Lolland and Falster; Zealand; Jämtland; Scania; Blekinge; Bohuslän; Trondheim; Halland
+S Bornholm
+
+= 1658-08-11 | Copenhagen is besieged | Kopenhagen wird belagert
+S Jutland; Schleswig; Holstein; Funen; Zealand; Bornholm
+D Holstein | 9.577,53.810 9.563,53.845 9.525,53.873 9.470,53.889 9.410,53.889 9.355,53.873 9.317,53.845 9.303,53.810 9.317,53.775 9.355,53.747 9.410,53.731 9.470,53.731 9.525,53.747 9.563,53.775
+D Funen | 10.60,54.68 10.64,54.86 10.735,54.95 10.80,55.10 10.90,55.22 11.05,55.18 11.0,54.9 10.8,54.65
+D Zealand | 12.40,55.62 12.45,55.72 12.56,55.74 12.70,55.73 12.72,55.50 12.50,55.50
+D Zealand | 12.662,56.035 12.658,56.045 12.646,56.053 12.629,56.058 12.611,56.058 12.594,56.053 12.582,56.045 12.578,56.035 12.582,56.025 12.594,56.017 12.611,56.012 12.629,56.012 12.646,56.017 12.658,56.025
+D Zealand | 11.95,54.98 12.02,55.03 12.20,55.06 12.65,55.10 12.70,54.85 12.10,54.85 11.98,54.93
+
+= 1658-09-06 | Kronborg falls | Kronborg fällt
+S Zealand
+D Zealand | 12.40,55.62 12.45,55.72 12.56,55.74 12.70,55.73 12.72,55.50 12.50,55.50
+D Zealand | 11.95,54.98 12.02,55.03 12.20,55.06 12.65,55.10 12.70,54.85 12.10,54.85 11.98,54.93
+
+= 1658-12-31 | Bornholm and Trondheim are free, allies hold Jutland | Bornholm und Drontheim sind frei, Verbündete halten Jütland
+D Bornholm; Trondheim
+A Jutland; Schleswig; Holstein
+S Jutland | 9.829,55.565 9.822,55.584 9.800,55.600 9.768,55.609 9.732,55.609 9.700,55.600 9.678,55.584 9.671,55.565 9.678,55.546 9.700,55.530 9.732,55.521 9.768,55.521 9.800,55.530 9.822,55.546
+S Holstein | 9.063,54.320 9.051,54.351 9.017,54.376 8.967,54.390 8.913,54.390 8.863,54.376 8.829,54.351 8.817,54.320 8.829,54.289 8.863,54.264 8.913,54.250 8.967,54.250 9.017,54.264 9.051,54.289
+D Holstein | 9.577,53.810 9.563,53.845 9.525,53.873 9.470,53.889 9.410,53.889 9.355,53.873 9.317,53.845 9.303,53.810 9.317,53.775 9.355,53.747 9.410,53.731 9.470,53.731 9.525,53.747 9.563,53.775
+
+= 1659-07-15 | Nakskov falls, only Copenhagen holds out | Nakskov fällt, nur Kopenhagen hält stand
+A Jutland
+S Funen; Zealand; Lolland and Falster
+D Zealand | 12.40,55.62 12.45,55.72 12.56,55.74 12.70,55.73 12.72,55.50 12.50,55.50
+
+= 1659-11-15 | Victory at Nyborg frees Funen | Der Sieg bei Nyborg befreit Fünen
+D Funen
+
+= 1660-05-27 | Peace of Copenhagen: the borders of today take shape | Friede von Kopenhagen: Die heutigen Grenzen entstehen
+free Jutland; Schleswig; Holstein; Funen; Zealand; Lolland and Falster; Bornholm; Trondheim
+
+= 1675-12-31 | Allies enter Sweden’s German lands | Verbündete besetzen Schwedens deutsche Länder
+A Bremen-Verden
+S Bremen-Verden | 9.616,53.600 9.603,53.635 9.565,53.663 9.510,53.679 9.450,53.679 9.395,53.663 9.357,53.635 9.344,53.600 9.357,53.565 9.395,53.537 9.450,53.521 9.510,53.521 9.565,53.537 9.603,53.565
+
+= 1676-08-31 | Christian V holds Scania | Christian V. hält Schonen
+D Scania; Blekinge; Gotland
+S Scania | 13.179,55.590 13.163,55.629 13.119,55.660 13.055,55.678 12.985,55.678 12.921,55.660 12.877,55.629 12.861,55.590 12.877,55.551 12.921,55.520 12.985,55.502 13.055,55.502 13.119,55.520 13.163,55.551
+S Sweden
+D Sweden | 16.38,56.1 16.2,56.55 16.42,56.72 16.5,56.9 16.75,57.2 16.9,57.45 17.4,57.45 17.3,57.0 16.9,56.5 16.7,56.1
+A Bremen-Verden
+
+= 1676-12-04 | The Swedes win at Lund | Die Schweden siegen bei Lund
+free Blekinge; Sweden
+S Scania
+D Scania | 12.972,55.875 12.961,55.902 12.930,55.924 12.885,55.936 12.835,55.936 12.790,55.924 12.759,55.902 12.748,55.875 12.759,55.848 12.790,55.826 12.835,55.814 12.885,55.814 12.930,55.826 12.961,55.848
+D Scania | 12.833,56.045 12.821,56.072 12.790,56.094 12.745,56.106 12.695,56.106 12.650,56.094 12.619,56.072 12.607,56.045 12.619,56.018 12.650,55.996 12.695,55.984 12.745,55.984 12.790,55.996 12.821,56.018
+D Scania | 14.302,56.029 14.287,56.064 14.247,56.092 14.189,56.108 14.125,56.108 14.067,56.092 14.027,56.064 14.012,56.029 14.027,55.994 14.067,55.966 14.125,55.950 14.189,55.950 14.247,55.966 14.287,55.994
+
+= 1677-08-31 | Norwegians hold Bohuslän | Norweger halten Bohuslän
+D Bohuslän
+S Bohuslän | 12.125,57.860 12.112,57.891 12.074,57.916 12.020,57.930 11.960,57.930 11.906,57.916 11.868,57.891 11.855,57.860 11.868,57.829 11.906,57.804 11.960,57.790 12.020,57.790 12.074,57.804 12.112,57.829
+
+= 1678-12-31 | Sweden has lost Pomerania | Schweden hat Pommern verloren
+A Swedish Pomerania
+S Scania
+D Scania | 12.972,55.875 12.961,55.902 12.930,55.924 12.885,55.936 12.835,55.936 12.790,55.924 12.759,55.902 12.748,55.875 12.759,55.848 12.790,55.826 12.835,55.814 12.885,55.814 12.930,55.826 12.961,55.848
+D Scania | 12.833,56.045 12.821,56.072 12.790,56.094 12.745,56.106 12.695,56.106 12.650,56.094 12.619,56.072 12.607,56.045 12.619,56.018 12.650,55.996 12.695,55.984 12.745,55.984 12.790,55.996 12.821,56.018
+
+= 1679-09-26 | Peace of Lund: all land goes back | Friede von Lund: Alles Land wird zurückgegeben
+free Scania; Bohuslän; Gotland; Swedish Pomerania; Bremen-Verden

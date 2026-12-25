@@ -34,10 +34,11 @@ import {turningPicture} from './turning.js'
 import {trackpad} from './trackpad.js'
 import {tone,onTone,tonePicker} from './battles/tones.js'
 import {onShipSize,shipControls,shipSize,shipStyle,stopSize} from './shipSize.js'
-import {SHIP,drawShip,keel,moorings,shipPicture,vesselFor,vesselName} from './ships.js'
+import {SHIP,drawShip,keel,moorings,shipPicture,flies,vesselFor,vesselName} from './ships.js'
 import './atlas.css'
 import {app,macApp} from './app.js'
 import {withPro} from './pro.js'
+import {leaving} from './trail.js'
 import {fetch} from './files.js'
 
 const journeys={
@@ -201,7 +202,7 @@ export function createAtlas(){
       </div>
       <div class="tripStory">
         <div class="tripFacts"><div id="queuePosition" hidden></div><div id="tripExpedition"></div><div id="tripLeader"></div><div id="tripLocation"></div><div id="tripTarget"></div></div>
-        <div><h2 id="tripTitle"></h2><p id="tripText"></p><span id="tripReference"></span> <a id="tripSource" target="_blank" rel="noopener"></a></div>
+        <div><h2 id="tripTitle"></h2><p id="tripText"></p><span id="tripReference"></span> <a id="tripSource" target="_blank" rel="noopener"></a> <a id="tripShip"></a></div>
       </div>
     </section>
     `
@@ -269,21 +270,22 @@ export function createAtlas(){
     solidCity.title=language==='de'?'Stadt in 3D zeigen':'Show the city in 3D'
     flatCity.setAttribute('aria-pressed',String(!solid))
     solidCity.setAttribute('aria-pressed',String(Boolean(solid)))
-    flatCity.onclick=()=>closeRelief()
+    flatCity.onclick=()=>{leaving();closeRelief()}
     if(city)solidCity.onclick=()=>openRelief(city,true)
   }
   // The address leads back to the city in 3D; the Mac app keeps its own.
-  const link=hash=>{if(!macApp)history.replaceState(null,'',hash)}
+  const link=hash=>{if(!macApp)history.replaceState(history.state,'',hash)}
   // Pixels per metre at the centre of the map.
   function mapScale(){
     render()
     const [a,b]=[scene.projection([lon,lat]),scene.projection([lon,lat+.001])]
     return Math.hypot(a[0]-b[0],a[1]-b[1])/111.195
   }
-  // here is true if the view starts where the map is, otherwise it shows the whole city.
+  // here is true if the view starts where the map is, or the centre, scale and direction of another. Otherwise it shows the whole city.
   const openRelief=(city,here)=>withPro(()=>showRelief(city,here))
   async function showRelief({id},here=false){
     if(solid?.id===id)return here?undefined:solid.home()
+    leaving()
     closeRelief(true)
     const asked=reliefAsked,plan=cities.find(c=>c.id===id),{cityFile,openCity}=await import('./cityView.js'),city=await cityFile(id)
     if(asked!==reliefAsked||!historical)return
@@ -295,8 +297,8 @@ export function createAtlas(){
     chronicle.limitStages(city.span)
     const year=ground.yearOf(plan,chronicle.years())
     if(year===null||year<city.span[0]||year>city.span[1])chronicle.setYears(...city.span)
-    const scale=mapScale()
-    solid=openCity({host,id,city,year:ground.yearOf(plan,chronicle.years())??plan.usual,from:here?{lon,lat,scale,turned}:null,
+    const from=here===true?{lon,lat,scale:mapScale(),turned}:here||null
+    solid=openCity({host,id,city,year:ground.yearOf(plan,chronicle.years())??plan.usual,from,
       setYear:year=>chronicle.setYears(Math.max(city.span[0],year-25)||1,year),turned:showTurn,ready:draw})
     solid.plan=plan
     host.classList.add('solid')
@@ -551,8 +553,8 @@ export function createAtlas(){
         details:expeditionStops,
         towns:()=>scene.towns,
         stage:develop,
-        async play(id){const row=await findExpedition(id);if(row)playArchive([row])},
-        open:openExpedition,
+        async play(id){const row=await findExpedition(id);if(row){leaving();playArchive([row])}},
+        open(id){leaving();return openExpedition(id)},
         relief:openRelief
       })
     }
@@ -582,7 +584,7 @@ export function createAtlas(){
     sheet()
     panel.scrollTop=0
   }
-  get('switchAtlas').onclick=()=>setMode(!historical)
+  get('switchAtlas').onclick=()=>{leaving();setMode(!historical)}
   const currentJourney=id=>journeys[id]||comparison?.legend.get(id)||[tour.row[language],tour.row.years,tour.ink]
   const color=f=>currentJourney(f.properties.journey_id)[2]
   // What the card of a route says about a journey drawn here.
@@ -796,9 +798,10 @@ export function createAtlas(){
     frost.places(ctx,{...view,alpha:1})
     if(layer)layer.places(ctx,view)
     if(tour){
-      ctx.setLineDash([4,6])
-      stroke(lines[0],'#19373dbf',3.3)
-      stroke(lines[0],'#fff9de',1.8)
+      const less=slim(scale*Math.PI/180,1.8)
+      ctx.setLineDash([4*less,6*less])
+      stroke(lines[0],'#19373dbf',3.3*less)
+      stroke(lines[0],'#fff9de',1.8*less)
       ctx.setLineDash([])
       route(tour.sample.trail,color(active),3)
       const location=tour.sample.location
@@ -865,8 +868,9 @@ export function createAtlas(){
     if(!tour)named(boxes.concat(hits.map(({x,y})=>[x-5,y-5,x+5,y+5])))
     placeEntry()
   }
-  // Rivers appear by rank while zooming in.
-  let rivers
+  // Rivers appear by rank while zooming in. Germany and its neighbours have finer ones for a closer look.
+  let rivers,finer
+  const FINER=[3.6,46.1,16,55.1]
   // Leave out the common rivers where a drawn map has its own.
   // A fifth number is the size in pixels per degree from which that counts.
   function outside(ctx,[west,south,east,north,from=0],{projection,w,h}){
@@ -880,23 +884,32 @@ export function createAtlas(){
     ctx.clip('evenodd')
   }
   function streams(ctx,view){
+    // Each rank is one stroke. Ranks arrive in order.
+    const ranked=found=>{
+      const ranks=new Map()
+      for(const [rank,lines] of found){
+        if(!ranks.has(rank))ranks.set(rank,[])
+        for(const points of lines)ranks.get(rank).push(course(points))
+      }
+      return [...ranks]
+    }
     if(!rivers){
       rivers=[]
-      load('./earth/rivers.json').then(found=>{
-        // Each rank is one stroke. Ranks arrive in order.
-        const ranks=new Map()
-        for(const [rank,lines] of found){
-          if(!ranks.has(rank))ranks.set(rank,[])
-          for(const points of lines)ranks.get(rank).push(course(points))
-        }
-        rivers=[...ranks]
+      load('./earth/rivers.json').then(found=>{rivers=ranked(found);draw()}).catch(()=>{})
+    }
+    const [west,south,east,north]=FINER,close=view.projection.scale()*Math.PI/180>120&&lon>west-3&&lon<east+3&&lat>south-2&&lat<north+2
+    if(close&&!finer){
+      finer=[]
+      Promise.all(['./earth/rivers.json','./earth/rivers-centre.json'].map(file=>load(file))).then(([common,fine])=>{
+        const within=([x,y])=>x>west&&x<east&&y>south&&y<north
+        finer=ranked([...common.map(([rank,lines])=>[rank,lines.filter(points=>!points.some(within))]),...fine].sort((a,b)=>a[0]-b[0]))
         draw()
       }).catch(()=>{})
     }
     const most=2+2.6*Math.log2(zoom),{seen,line}=begin(ctx,view)
     ctx.lineJoin=ctx.lineCap='round'
     ctx.strokeStyle=historical&&tone.globe?`rgb(${tone.globe[3].map(c=>Math.round(c*205))})`:'#2f7480'
-    for(const [rank,courses] of rivers){
+    for(const [rank,courses] of close&&finer.length?finer:rivers){
       if(rank>most)break
       ctx.beginPath()
       for(const course of courses)if(seen(course))line(course,true)
@@ -995,7 +1008,6 @@ export function createAtlas(){
   get('dismiss').onclick=()=>{hideEntry();canvas.focus();draw()}
   el.addEventListener('cancel',e=>{
     if(el.classList.contains('immersive')){e.preventDefault();fullscreen(false)}
-    else if(solid){e.preventDefault();closeRelief()}
     else if(pinned){e.preventDefault();hideEntry()}
   })
   function overview(id){
@@ -1257,7 +1269,7 @@ export function createAtlas(){
     const {rows,records,features,legend,excluded,area}=comparison
     const box=get('comparison'),reset=document.createElement('button')
     reset.textContent=language==='de'?'← Cook und Forster':'← Cook and Forster'
-    reset.onclick=()=>{comparison=null;active=null;update();overview()}
+    reset.onclick=()=>{leaving();comparison=null;active=null;update();overview()}
     const heading=document.createElement('strong')
     heading.textContent=(area?area[language==='de'?1:0]+' · ':'')+(rows.length-excluded.size)+' / '+rows.length
     const list=document.createElement('div')
@@ -1302,7 +1314,8 @@ export function createAtlas(){
     if(historical)await setMode(false)
     await showRoutes([row])
   }
-  const browse=catalogue(playArchive,(rows,area)=>{
+  const browse=catalogue(rows=>{leaving();return playArchive(rows)},(rows,area)=>{
+    leaving()
     if(historical)chronicle.showRoutes()
     return showRoutes(rows,area)
   })
@@ -1361,6 +1374,10 @@ export function createAtlas(){
       const leader=tour.record?tour.row.people:expeditionLeader(tour.id,p.date),ship=vessel&&vesselName(vessel,language)
       get('tripLeader').textContent=ship&&!leader.includes(ship)?ship+' · '+leader:leader
       get('tripText').textContent=p.description
+      const shipLink=get('tripShip')
+      shipLink.hidden=!vessel||flies(vessel)
+      shipLink.textContent=language==='de'?'Zum Schiff':'About the ship'
+      shipLink.href='#ships?ship='+vessel
       const source=get('tripSource')
       get('tripReference').textContent=p.reference
       source.textContent=p.source?tr('Quelle ↗︎'):''
@@ -1697,8 +1714,8 @@ export function createAtlas(){
   el.onclose=()=>{
     if(el.classList.contains('immersive'))fullscreen(false)
     if(historical)setMode(false)
-    if(location.hash==='#history')history.replaceState(null,'',location.pathname+location.search)
-    document.querySelector('#expeditions[open]')?.close();endTrip();hideEntry();if(location.hash.startsWith('#forster')&&!macApp)history.replaceState(null,'',location.pathname+location.search)}
+    if(location.hash==='#history')history.replaceState(history.state,'',location.pathname+location.search)
+    document.querySelector('#expeditions[open]')?.close();endTrip();hideEntry();if(location.hash.startsWith('#forster')&&!macApp)history.replaceState(history.state,'',location.pathname+location.search)}
   async function load(url){
     const res=await fetch(url)
     if(!res.ok)throw Error(tr('Reisekarte konnte nicht geladen werden.'))
@@ -1755,8 +1772,52 @@ export function createAtlas(){
     }
     if(locked&&stops[saved])entry(stops[saved],true)
   })
+  // What the map shows, for the way back: its place, sheet, city in 3D, theme and journeys.
+  function place(){
+    if(!data)return
+    const view={lon,lat,zoom},was={turned,globe,old:old.checked,chart:selectedChart,automatic,city:solid?.plan,eye:solid?.eye(),chosen:[...enabled],active}
+    const theme=historical?chronicle.bookmark():null,routes=comparison&&{...comparison,excluded:new Set(comparison.excluded)}
+    const trip=tour&&{...tour,queue,queueIndex,before:restore}
+    return async()=>{
+      closeRelief(true)
+      if(was.globe!==globe)changeProjection(was.globe)
+      await theme?.()
+      if(theme)await restoreChart(was)
+      if(routes){
+        await showRoutes(routes.rows,routes.area)
+        if(comparison?.rows===routes.rows){comparison.excluded=routes.excluded;update()}
+      }else if(comparison){endTrip();comparison=null;update()}
+      if(!historical){
+        endTrip()
+        if(!routes){
+          enabled.clear()
+          was.chosen.forEach(id=>enabled.add(id))
+          update()
+        }
+        if(trip){
+          ;({lon,lat,zoom}=trip.before)
+          ;({queue,queueIndex}=trip)
+          startTrip(trip.id,null,trip.row,trip.record)
+          seek(trip.time)
+        }else if(stops.includes(was.active)){active=was.active;describe()}
+      }
+      cancelFlight()
+      ;({lon,lat,zoom}=view)
+      turnTo(was.turned)
+      if(was.city)await openRelief(was.city,was.eye)
+    }
+  }
+  async function restoreChart(was){
+    if(was.automatic){automatic=true;return regionChart()}
+    try{await (charts[was.chart].vector?prepareMap(was.chart):was.old&&paint?.setChart(was.chart,charts[was.chart]))}catch{return}
+    automatic=false
+    selectChart(was.chart)
+    old.checked=was.old
+    sheet()
+  }
   let loading
   return {
+    place,
     get visible(){return el.open},
     close:()=>el.close(),
     openExpedition,openRelief,async openYears(...args){await chronicle.openYears(...args);return regionChart()},openEvent:key=>chronicle.openEvent(key),openGallery:(...args)=>chronicle.openGallery(...args),

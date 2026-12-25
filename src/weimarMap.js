@@ -1,4 +1,4 @@
-import {begin,course,crowded,free,read,strength,town,vectors,write} from './vectorMap.js'
+import {begin,course,crowded,free,read,slim,strength,town,vectors,write} from './vectorMap.js'
 import {campaignMap,overlaps} from './campaignMap.js'
 import {kingdomMap} from './kingdomMap.js'
 import {peoplePanel} from './people.js'
@@ -77,14 +77,15 @@ export function weimarMap(draw){
     if(chosen===null||campaigns.chosen())campaigns.base(ctx,view)
     if(chosen===null||!map.paths[chosen])return
     // The way of life from home to home.
-    const {seen,line}=begin(ctx,view),path=map.paths[chosen]
+    const {size,seen,line}=begin(ctx,view),path=map.paths[chosen]
     if(!seen(path))return
     ctx.save()
     ctx.globalAlpha=strength(view.alpha)
     ctx.lineJoin=ctx.lineCap='round'
+    const less=slim(size,2.4)
     ctx.beginPath();line(path)
-    ctx.strokeStyle=ink.halo;ctx.lineWidth=5;ctx.stroke()
-    ctx.strokeStyle=data.groups[data.people[chosen][1]][0];ctx.lineWidth=2.4;ctx.stroke()
+    ctx.strokeStyle=ink.halo;ctx.lineWidth=5*less;ctx.stroke()
+    ctx.strokeStyle=data.groups[data.people[chosen][1]][0];ctx.lineWidth=2.4*less;ctx.stroke()
     ctx.restore()
   }
   function places(ctx,view,boxes=[]){
