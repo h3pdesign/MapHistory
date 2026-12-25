@@ -216,6 +216,8 @@ private struct MapPartList: View {
         ForEach(shown,id:\.self) {MapPartView(part:parts[$0],interactive:interactive)}
         if long,interactive {
             Button(whole ? tr("Show fewer","Weniger zeigen"):tr("Show all \(count)","Alle \(count) zeigen")) {whole.toggle()}.buttonStyle(.tv(on:false,wraps:true))
+                // As wide as the panel for the remote, so that no step down passes it.
+                .frame(maxWidth:.infinity,alignment:.leading).focusSection().layoutValue(key:Flow.Whole.self,value:true)
         }
     }
 }

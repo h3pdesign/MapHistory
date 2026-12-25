@@ -22,7 +22,7 @@ final class RemoteTests: XCTestCase {
     private func focus(_ element:XCUIElement,_ direction:XCUIRemote.Button,in app:XCUIApplication,line:UInt=#line) {
         let current=app.descendants(matching:.any).matching(NSPredicate(format:"hasFocus == true")).firstMatch
         XCTAssertTrue(current.waitForExistence(timeout:30),"Nothing has the focus",line:line)
-        for _ in 0..<20 {
+        for _ in 0..<35 {
             guard element.exists else {remote.press(direction);continue}
             if element.hasFocus {return}
             let from=current.frame,to=element.frame
@@ -102,6 +102,9 @@ final class RemoteTests: XCTestCase {
         focus(app.buttons["Map"],.up,in:app)
         remote.press(.select)
         XCTAssertTrue(app.buttons["Routes"].waitForExistence(timeout:10))
+        let more=app.buttons["Show all 20"]
+        focus(more,.down,in:app)
+        remote.press(.select)
         let campaign=app.buttons.matching(NSPredicate(format:"label BEGINSWITH 'Trajan'")).firstMatch
         focus(campaign,.down,in:app)
         let years=app.staticTexts.matching(NSPredicate(format:"label CONTAINS ' – '")).firstMatch,before=years.label
