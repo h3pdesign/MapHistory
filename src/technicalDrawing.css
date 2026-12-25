@@ -5,10 +5,10 @@
 .technicalDrawing>button svg{position:absolute;right:9px;bottom:9px;width:28px;height:28px;padding:6px;border-radius:50%;background:var(--tint);color:var(--accent)}
 .technicalDrawing figcaption{margin-top:9px;font-size:12px;line-height:1.55;color:var(--muted)}
 .technicalDrawing figcaption strong{display:inline-block;margin-right:4px;padding:1px 7px;border-radius:5px;background:var(--tint);color:var(--accent);font-size:11px;font-weight:620}
-.technicalDrawing figcaption .redrawn{background:#f6efdf;color:#76541a}
+.technicalDrawing figcaption :is(.redrawn,.print){background:#f6efdf;color:#76541a}
 #atlas .technicalDrawing figcaption a,.technicalDrawing figcaption a{display:inline;padding:0;color:inherit}
 .technicalDrawing dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px 18px;margin:14px 0 0;font-size:13px;line-height:1.45}
-.technicalDrawing dl div{display:grid;grid-template-columns:26px minmax(0,1fr);gap:6px;padding:4px 0;border-top:1px solid var(--line)}
+.technicalDrawing dl div{display:grid;grid-template-columns:minmax(26px,max-content) minmax(0,1fr);gap:8px;padding:4px 0;border-top:1px solid var(--line)}
 .technicalDrawing dt{font-weight:650;color:var(--accent)}
 .technicalDrawing dd{margin:0}
 .drawingLarge[open]{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#fff;overflow:hidden}

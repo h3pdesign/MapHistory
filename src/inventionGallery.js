@@ -1,6 +1,7 @@
 import {createElement,ChevronLeft,ChevronRight,LayoutGrid,MapPin,X} from 'lucide'
 import './inventionGallery.css'
 import {fetch} from './files.js'
+import {specialHeads,specialItems,specialPage} from './specials.js'
 
 // Joins the events with public/inventions/browse.json by year and English title.
 // The page shows the sharp drawing, not its WebP copy.
@@ -13,13 +14,15 @@ function withPictures(rows,inventions,normalize){
 }
 const json=name=>fetch('./'+name+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(name);return r.json()})
 const commons=file=>'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file)
-// Titles of the three walls, and what stands beside their number.
+// Titles of the four walls, and what stands beside their number.
 const walls={
   inventions:['Inventions','Erfindungen','inventions','Erfindungen'],
   inventors:['Inventors','Erfinder','inventors and industrialists','Erfinder und Industrielle'],
-  fairs:['World’s fairs','Weltausstellungen','world’s fairs','Weltausstellungen']
+  fairs:['World’s fairs','Weltausstellungen','world’s fairs','Weltausstellungen'],
+  specials:['Steam, diesel, rockets','Dampf, Diesel, Raketen','machines','Maschinen']
 }
-// Inventions as a wall of drawings, inventors as one of portraits and the world's fairs as one of views. An item opens
+// Inventions as a wall of drawings, inventors as one of portraits, the world's fairs as one of views and the steam engine,
+// diesel engine and rockets as one of technical drawings. An item opens
 // large, with its text, and leads to the next and to items of the other walls.
 export function inventionGallery(host,{records,t,make,title,date,place,line,normalize,note,show,person}){
   const el=make('dialog')
@@ -37,6 +40,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
   function filter(){
     const terms=normalize(search.value.trim()).split(/\s+/)
     found=items.filter(({row,tile,words,subject:id})=>!(tile.hidden=!((!period||row[0]>=(period[0]??-Infinity)&&row[0]<=(period[1]??Infinity))&&(!subject.value||id===subject.value)&&terms.every(w=>words.includes(w)))))
+    for(const head of wall.querySelectorAll('.specialHead'))head.hidden=!found.some(item=>item.subject===head.dataset.subject)
     status.textContent=found.length+' '+t(...walls[wallOf].slice(2))
   }
   function labels(){
@@ -81,6 +85,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
       b.onclick=()=>{trail=[];open(item)}
       return b
     }))
+    if(wallOf==='specials')for(const head of specialHeads(ready.specials.data,{t,make}))items.find(item=>item.subject===head.dataset.subject)?.tile.before(head)
     wall.className='galleryWall '+wallOf
     filter()
   }
@@ -105,6 +110,10 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
         return row?[{row,names:[en,de],first,last,millions,picture,src:picture&&'./inventors/'+picture[0]+'.webp',words:row.text+' '+normalize(en+' '+de),
           about:()=>millions?t(millions+' million visits',String(millions).replace('.',',')+' Mio. Besuche'):place(row)}]:[]
       })}
+    },
+    async specials(){
+      const data=await json('specials/specials')
+      return {data,subjects:data.map(([id,,en,de])=>[id,en,de]),periods:[],items:specialItems(data,new Map(rows.map(row=>[row[0]+row[9],row])),normalize,date)}
     }
   }
   async function enter(id){
@@ -213,6 +222,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
     const section=make('section')
     one.replaceChildren(section)
     if(item.person)life(section,item)
+    else if(item.special)specialPage(section,item,{t,make,date,place,note:(host,row)=>note(host,row,followRow),person:key=>follow('inventors',other=>other.person[0]===key),event:()=>followRow(item.row)})
     else if(item.first)fair(section,item).catch(console.error)
     else note(section,item.row,followRow)
     one.focus({preventScroll:true})
@@ -263,7 +273,9 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
   })
   return {
     close:()=>el.close(),
+    // key is a person, a special or the event of a machine.
     async open(now,id='inventions',key=''){
+      if(el.open&&current)return follow(id,item=>item.row===key)
       await enter(id)
       if(language!==now){language=now;labels()}
       if(!el.open)el.showModal()
@@ -271,7 +283,8 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
       el.focus()
       // Coming back from the map, the wall stands where it was.
       overview()
-      if(key)open(items.find(item=>item.person?.[0]===key))
+      if(subjects.some(([subject])=>subject===key)&&id==='specials'){subject.value=key;filter();wall.scrollTop=0}
+      else if(key)open(items.find(item=>item.person?.[0]===key||item.row===key))
     }
   }
 }

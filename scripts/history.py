@@ -31,8 +31,9 @@ INDEX,NOTES = 2048,64
 # æ history of Australia, â Vietnam War with Laos and Cambodia,
 # ý National Socialism and Communism,
 # ŵ Goethe, Schiller and their circle,
-# œ culture and art, ŝ German inventors and industrialists, ŷ world's fairs.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâýŵœŝŷ'
+# œ culture and art, ŝ German inventors and industrialists, ŷ world's fairs,
+# ŧ steam engine, đ diesel engine, ř rockets.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâýŵœŝŷŧđř'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -602,6 +603,15 @@ born={'Birth of '+line.split('|')[2] for line in (root/'data/art/inventors.txt')
 for letter,beside in (('ŝ',{(int(e[:4]),e[5:]) for p in inventors for e in p[2].split('; ')}),('ŷ',{(int(f[0]),f[1]) for f in fairs})):
     for i,r in enumerate(events):
         if (r[0],r[9]) in beside or letter=='ŝ' and r[9] in born:
+            beside.discard((r[0],r[9]))
+            if letter not in r[2]:events[i]=(*r[:2],r[2]+letter,*r[3:])
+    assert not beside,beside
+# Specials on the steam engine, the diesel engine and rockets: the events data/specials.txt names.
+for part in (root/'data/specials.txt').read_text().split('\n= ')[1:]:
+    letter=part.split('|')[1]
+    beside={(int(m[1]),m[2]) for m in re.finditer(r'^(?:\+ )?(\d+)\|([^|\n]+)',part,re.M)}
+    for i,r in enumerate(events):
+        if (r[0],r[9]) in beside:
             beside.discard((r[0],r[9]))
             if letter not in r[2]:events[i]=(*r[:2],r[2]+letter,*r[3:])
     assert not beside,beside
