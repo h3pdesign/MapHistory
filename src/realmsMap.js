@@ -1,4 +1,5 @@
 import {begin,free,read,shape,strength,vectors,town,write,veil} from './vectorMap.js'
+import {joinArcs} from './arcs.js'
 import {softEdge} from './softEdge.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
@@ -30,19 +31,6 @@ const ink={border:'#5d4034',text:'#33211a',state:'#6b2f20',land:'#4d4a6b',halo:'
 // Screen pixels per degree from which each class of town appears.
 const steps=[7,17,34,70]
 const serif='Georgia,"Times New Roman",serif'
-// Puts the lines of a ring together, each point as the step from the one before.
-export function joinArcs(arcs,ring){
-  const out=[]
-  let x=0,y=0
-  ring.forEach((n,k)=>{
-    const steps=arcs[n<0?~n:n],points=[]
-    for(let i=0,a=0,b=0;i<steps.length;i+=2)points.push([a+=steps[i],b+=steps[i+1]])
-    if(n<0)points.reverse()
-    // Each line starts at the end of the one before.
-    for(const [a,b] of k?points.slice(1):points){out.push(a-x,b-y);x=a;y=b}
-  })
-  return out
-}
 // The stage in which the last visible year falls.
 export function stageAt(stages,usual,years){
   if(!years||years[0]<=stages[0][1]&&years[1]>=stages.at(-1)[1])return stages.find(s=>s[0]===usual)
@@ -190,7 +178,7 @@ export function realmsMap(draw,folder,most){
       if('letterSpacing' in ctx)ctx.letterSpacing=letters*(state?.1:.04)+'px'
       const width=text=>ctx.measureText(text).width
       for(const p of items){
-        if(!p.name[german]||view.together&&taken.named?.has(p.name[german])||!spot(p,0))continue
+        if(!p.name[german]||view.cover?.has(p)||view.together&&taken.named?.has(p.name[german])||!spot(p,0))continue
         const [x,y]=at,room=p.reach*size*1.2,text=p.name[german]
         const rows=!state?text.split(' · '):width(text.toUpperCase())>room*.8?text.toUpperCase().split(' '):[text.toUpperCase()]
         const wide=Math.max(...rows.map(width)),tall=rows.length*letters*1.15

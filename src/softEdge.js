@@ -1,4 +1,4 @@
-import {begin,course,vectors} from './vectorMap.js'
+import {begin,beyond,course,vectors} from './vectorMap.js'
 
 // Some maps show their neighbours only up to a line of longitude or latitude where their data end. There
 // the colours fade out instead of stopping at a straight cut. Each edge: side, the line in degrees, the
@@ -79,6 +79,10 @@ function extent(strip,place,{globe,projection},across,down){
 // Gives the context to draw the lands on and a function that puts them on the map with soft edges.
 // Without such an edge in view this is the map itself.
 export function softEdge(screen,view,folder){
+  const {ctx,finish}=softened(screen,view,folder),open=beyond(ctx,view)
+  return {ctx,finish(){open();finish()}}
+}
+function softened(screen,view,folder){
   const plain={ctx:screen,finish(){}}
   if(!edges[folder])return plain
   const {place,seen,size}=begin(screen,view),across=Math.ceil(view.w/COARSE),down=Math.ceil(view.h/COARSE),near=[]

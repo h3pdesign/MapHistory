@@ -1,4 +1,5 @@
-import {begin,free,read,shape,spots,strength,tappable,town,vector,vectors,write,veil} from './vectorMap.js'
+import {joinArcs} from './arcs.js'
+import {begin,beyond,free,read,shape,spots,strength,tappable,town,vector,vectors,write,veil} from './vectorMap.js'
 import {campaignMap,overlaps} from './campaignMap.js'
 import {language} from './i18n.js'
 
@@ -8,6 +9,8 @@ import {language} from './i18n.js'
 // reads map.json, detail.json (close views) and monuments.json (closer still) from public/denmark and the
 // campaigns of the same name. scripts/denmark.py builds the files and describes them.
 // Optional: coasts, canals and coastlines (scripts/netherlands.py), for a country whose coast moved.
+// With sheets in map.json (scripts/germany.py) the stages named there have files of their own, such as 1455.json and
+// 1455-detail.json, which load when the timeline reaches them. Until then the last stage stays.
 // A second map of one country names the folder with the files of its close views, kingdomMap(draw,'shogun','japan').
 const ink={border:'#5d4034',edge:'#a02a1f',text:'#33211a',state:'#6b2f20',halo:'#fbf5e4',water:'#5b93ad',wall:'#5a2d1c',site:'#7a3f8c',sea:'#2b7076',land:'#7f9c67'}
 const marks=['#7a5a33','#3f3a36','#6d6152','#a02a1f','#8f2a1e','#4a5a2c','#4a4a55','#2f5f7a','#2f5f7a','#7a3f8c']
@@ -33,6 +36,20 @@ export function division(owner,a,b){
   return x[2]===y[2]&&(x[2]==='k'||!x[4]||!y[4])?0:1
 }
 
+// Rings with a test whether the point of a name lies within them.
+export function area(rings){
+  const known=new WeakMap()
+  return {rings,has(item){
+    if(!known.has(item)){
+      const [x,y]=item.points||item.at
+      let inside=false
+      for(const {points:p} of rings)for(let i=0,j=p.length-2;i<p.length;j=i,i+=2)
+        if(p[i+1]>y!==p[j+1]>y&&x<(p[j]-p[i])*(y-p[i+1])/(p[j+1]-p[i+1])+p[i])inside=!inside
+      known.set(item,inside)
+    }
+    return known.get(item)
+  }}
+}
 // What the card of a monument says: its kind and when that kind was usual. The register gives no date for each.
 const record=([,,,en,de,first,last],lon,lat,name='')=>[lon,lat,name,[['u',first,last,0,'Q']],['',0,0,''],[en,de]]
 export function monument({kinds,cells,names},id,i){
@@ -41,15 +58,22 @@ export function monument({kinds,cells,names},id,i){
     ||{names:[kind[3],kind[4]],points:[lon,lat],record:record(kind,lon,lat)}
 }
 // With more campaigns in the visible years than most and none chosen, the map stays clear of routes.
+// The areas and borders of a stage whose lines are stored once, see sheet in scripts/germany.py.
+export function unfold({lines,areas}){
+  const arcs=lines.map(l=>l.slice(2))
+  return {areas:areas.map(rings=>rings.map(ring=>joinArcs(arcs,ring))),borders:lines.filter(l=>l[0]>-2)}
+}
+const KEEP=6
 export function kingdomMap(draw,folder,close=folder,most=1){
   const at=[0,0,0],spot=new Float32Array(3),campaigns=campaignMap(draw,folder,most)
-  let map,detail,monuments,loading,chosen,state,note
+  let map,detail,monuments,loading,chosen,state,note,held
+  const sheets=new Map()
   const wanted=new Set()
   function outline(data,unit){
     return {
       areas:data.areas.map(rings=>rings.map(r=>shape(r,unit))),
       borders:data.borders.map(([a,b,...line])=>({a,b,...shape(line,unit)})),
-      lakes:data.lakes.map(l=>shape(l,unit)),rivers:(data.rivers||[]).map(l=>shape(l,unit)),
+      lakes:(data.lakes||[]).map(l=>shape(l,unit)),rivers:(data.rivers||[]).map(l=>shape(l,unit)),
       // Old water (0) and old land (1) with their years, and canals with the year they opened.
       coasts:(data.coasts||[]).map(([first,last,kind,rings])=>({first,last,kind,rings:rings.map(r=>shape(r,unit))})),
       canals:(data.canals||[]).map(([first,...line])=>({first,...shape(line,unit)}))
@@ -59,7 +83,7 @@ export function kingdomMap(draw,folder,close=folder,most=1){
   function load(){
     return loading??=Promise.all([read(folder+'/map'),campaigns.load()]).then(([data])=>{
       map={
-        ...outline(data,1000),rows:data.rows,stages:data.stages,hint:data.hint,coastlines:data.coastlines||[],quiet:data.quiet||[],statuses:data.statuses,periods:data.periods,
+        ...outline(data,1000),rows:data.rows,stages:data.stages,sheets:data.sheets||[],hint:data.hint,coastlines:data.coastlines||[],covers:(data.covers||[]).map(([first,last,rings])=>({first,last,...area(rings.map(r=>shape(r,1000)))})),quiet:data.quiet||[],statuses:data.statuses,periods:data.periods,
         towns:data.towns.map(([rank,first,last,lon,lat,en,de])=>point(lon,lat,{rank,years:[first,last],names:[en,de||en]})),
         sites:[
           ...data.sites.map(([kind,rank,first,last,lon,lat,en,de])=>point(lon,lat,{kind,rank,years:[first,last],names:[en,de||en]})),
@@ -68,7 +92,7 @@ export function kingdomMap(draw,folder,close=folder,most=1){
         rings:data.rings.map(([lon,lat,name,wide])=>point(lon,lat,{kind:'r',rank:0,years:[975,9999],names:[name,name],wide})),
         walls:data.walls.map(([first,...line])=>({first,...shape(line,10000)}))
       }
-      map.reach=map.areas.map(rings=>Math.max(0,...rings.map(r=>r.reach)))
+      measure(map)
     }).catch(error=>{loading=null;throw error})
   }
   // Fine lines follow once the overview would look angular, monuments in close views.
@@ -81,6 +105,28 @@ export function kingdomMap(draw,folder,close=folder,most=1){
     if(years.join()!==chosen){chosen=years.join();state=territory(map.rows,years,map.stages);explain()}
     return state
   }
+  const measure=drawn=>{drawn.reach=drawn.areas.map(rings=>Math.max(0,...rings.map(r=>r.reach)))}
+  // The stage of the last visible year with the lines to draw, or the one before while its file loads.
+  function scene(years,close){
+    const year=pick(years).year,span=map.sheets.find(([first,last])=>first<=year&&year<=last)
+    if(!span)return held={state,coarse:map,fine:close&&detail||map}
+    const [first]=span
+    let sheet=sheets.get(first)
+    if(!sheet)sheets.set(first,sheet={})
+    else{sheets.delete(first);sheets.set(first,sheet)}
+    for(const part of close?['','-detail']:['']){
+      if(sheet['asked'+part])continue
+      sheet['asked'+part]=true
+      read(folder+'/'+first+part).then(data=>{
+        sheet[part||'coarse']={...map,...outline(unfold(data),part?10000:1000)}
+        if(!part)measure(sheet.coarse)
+        draw()
+      }).catch(()=>{sheet['asked'+part]=false})
+    }
+    for(const old of sheets.keys())if(sheets.size>KEEP&&old!==first)sheets.delete(old)
+    if(!sheet.coarse)return held||{state:{...state,owner:new Map(),lost:new Map(),current:[]},coarse:map,fine:map}
+    return held={state,coarse:sheet.coarse,fine:close&&sheet['-detail']||sheet.coarse}
+  }
   // Finds and markets of early times leave the map of later centuries.
   const early=p=>'fgr'.includes(p.kind)
   // With all maps together, a map of a single war shows the lands of its years.
@@ -88,13 +134,13 @@ export function kingdomMap(draw,folder,close=folder,most=1){
   const visible=(p,years)=>!years||overlaps(p.years,years)&&!(early(p)&&years[0]>1100)
   function base(ctx,view){
     if(!map)return
-    const {size,seen,line,ring}=begin(ctx,view),{years}=view,fade=veil(size),alpha=view.alpha*fade,solid=strength(view.alpha),{owner,lost}=pick(years),near=Math.max(0,Math.log2(size/8))
+    const {size,seen,line,ring}=begin(ctx,view),{years}=view,fade=veil(size),alpha=view.alpha*fade,solid=strength(view.alpha),near=Math.max(0,Math.log2(size/8))
     if(size>70)refine('detail',data=>{detail=outline(data,10000)})
     if(size>450)refine('monuments',data=>{
       monuments={kinds:data.kinds,cells:data.cells.map(c=>shape(c,10000,1)),names:data.names.map(([kind,lon,lat,name])=>point(lon,lat,{kind,name,record:record(data.kinds[kind],lon,lat,name)}))}
       explain()
     })
-    const fine=size>70&&detail||map,quiet=silent(view)
+    const {state:{owner,lost},fine}=scene(years,size>70),quiet=silent(view)
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
     const trace=units=>{
@@ -103,6 +149,7 @@ export function kingdomMap(draw,folder,close=folder,most=1){
       for(const unit of units)for(const r of fine.areas[unit])if(seen(r)){ring(r);some=true}
       return some
     }
+    let open=beyond(ctx,view)
     if(!quiet)for(const [key,[colour]] of Object.entries(map.statuses)){
       if(!trace([...owner].filter(([,row])=>row[2]===key).map(([unit])=>unit)))continue
       // Close views keep the relief clear.
@@ -114,6 +161,7 @@ export function kingdomMap(draw,folder,close=folder,most=1){
       ctx.globalAlpha=alpha*.3;ctx.fillStyle=ink.edge;ctx.fill('evenodd')
       ctx.globalAlpha=solid*.8*fade;ctx.strokeStyle=ink.edge;ctx.lineWidth=1.1;ctx.setLineDash([4,4]);ctx.stroke();ctx.setLineDash([])
     }
+    open()
     // The coast of the last visible year where the map knows older ones.
     for(const c of fine.coasts){
       if(state.year<c.first||state.year>c.last)continue
@@ -139,9 +187,11 @@ export function kingdomMap(draw,folder,close=folder,most=1){
     }
     const thick=Math.min(2.4,.9+near*.25),kind=[[],[],[]]
     if(!quiet)for(const b of fine.borders)kind[division(owner,b.a,b.b)].push(b)
+    open=beyond(ctx,view)
     stroke(kind[1],ink.border,thick*.8,.75*fade,[6,3])
     stroke(kind[2],ink.edge,thick+4,.2*fade)
     stroke(kind[2],ink.edge,thick,.9*fade)
+    open()
     if(size>130){
       const wide=Math.min(4.5,near*.9),walls=map.walls.filter(w=>!years||w.first<=years[1])
       stroke(walls,ink.halo,wide+2,.8)
@@ -192,7 +242,7 @@ export function kingdomMap(draw,folder,close=folder,most=1){
   }
   function places(ctx,view,boxes=[]){
     if(!map)return
-    const {size,place,seen}=begin(ctx,view),{globe,w,h,years}=view,taken=boxes,german=Number(language==='de'),{current}=pick(years)
+    const {size,place,seen}=begin(ctx,view),{globe,w,h,years}=view,taken=boxes,german=Number(language==='de'),{state:{current},coarse}=scene(years,size>70)
     campaigns.places(ctx,view,taken)
     ctx.save()
     ctx.globalAlpha=strength(view.alpha)
@@ -202,9 +252,9 @@ export function kingdomMap(draw,folder,close=folder,most=1){
       ctx.textAlign='center';ctx.font=`600 ${letters}px ${serif}`
       if('letterSpacing' in ctx)ctx.letterSpacing=letters*.12+'px'
       for(const [,,,units,en,de,lon,lat] of current){
-        if(!en)continue
+        if(!en||view.cover?.has({points:[lon,lat]}))continue
         vector(lon,lat,globe,spot,0);place(spot,0,at)
-        const [x,y,z]=at,reach=Math.max(...units.map(u=>map.reach[u])),name=[en,de][german].toUpperCase(),wide=ctx.measureText(name).width
+        const [x,y,z]=at,reach=Math.max(...units.map(u=>coarse.reach[u])),name=[en,de][german].toUpperCase(),wide=ctx.measureText(name).width
         if(z<.1||x<0||x>w||y<0||y>h||wide>Math.max(reach*size*1.7,size>45&&reach>.25?wide:0))continue
         for(const shift of [0,-1.4,1.4]){
           const mid=y+shift*letters,box=[x-wide/2,mid-letters*.6,x+wide/2,mid+letters*.6]
@@ -307,5 +357,7 @@ export function kingdomMap(draw,folder,close=folder,most=1){
     if(!state)pick()
     explain()
   }
-  return {load,base,places,controls}
+  // The area in which this map leads over the others of the same years, see periodMap.js.
+  const cover=years=>years&&map?.covers.find(c=>c.first<=years[1]&&years[1]<=c.last)
+  return {load,base,places,controls,cover}
 }

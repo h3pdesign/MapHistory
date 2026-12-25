@@ -241,17 +241,20 @@ To rebuild, run `python3 scripts/netherlands.py FOLDER`, whose header lists the 
 
 The region adds 175 events, each with its source, and ten campaigns and journeys from Otto the Great’s march to Rome to the Berlin Airlift. Five wars of 1849 to 1871 come from the map of Prussia. Events of the other themes that took place in Germany or in the Empire north of the Alps appear here as well.
 
+With **All regions**, this map leads within the Empire from 962 to 1805: the lands, borders and state names of the other maps end at its border, and their routes, towns and events stay.
+
 From 962 to 1805 the maps of the other themes that show Central Europe draw the border of the Empire in gold, for the last visible year. `src/empireBorder.js` adds it by `span` and `box`, so a new map needs nothing.
 
-- Borders until 1805 and of 1919 to 1938: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, CC BY 4.0. They follow a coarse grid and were rounded, so they can be off by 10 to 20 km. Hundreds of small territories are not shown one by one. The loose claims of the Empire in Italy after 1459 are left out.
-- Imperial Circles from 1512 to 1792 and the states from 1815 to 1918: [HistoGIS](https://github.com/acdh-oeaw/histogis-data), Austrian Academy of Sciences, CC BY 4.0. The circles of 1512 also stand for the years from 1459.
+- The Empire and its territories from 962 to 1805: © [OpenHistoricalMap](https://www.openhistoricalmap.org) contributors, state of 24 December 2026. Its data are CC0; lines marked CC BY 4.0 are used too, others are left out. Volunteers draw it and many sources are maps of the 19th century. Each stage shows one year. Several territories, such as Lorraine, Cleves, Mainz and Mecklenburg, are recorded only for later years and are shown with those borders from 1260 on. Württemberg and many small lordships are missing there, so they stay unnamed, from 1512 within their circle. Italian lands of the Empire are left out after 1648 except Savoy.
+- Borders until 961 and of 1919 to 1938: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, CC BY 4.0. They follow a coarse grid and were rounded, so they can be off by 10 to 20 km.
+- Imperial Circles from 1512 to 1792 and the states from 1815 to 1918: [HistoGIS](https://github.com/acdh-oeaw/histogis-data), Austrian Academy of Sciences, CC BY 4.0. The circles appear from 1512, the year of their final order.
 - The duchies from 925 to 1180, the kingdoms of Burgundy and Italy, the zones within Baden-Württemberg and the border through Berlin are drawn by hand and approximate.
 - Borders of 1812: the map of [Napoleonic Europe](#napoleonic-europe).
 - Coasts, today’s states and neighbours: [Natural Earth](https://www.naturalearthdata.com), public domain.
 - Roads and northern towns: [Viabundus 2.1](https://zenodo.org/records/25012263), CC BY 4.0. South of about 50° north it has few entries, so towns there come from `data/germany-places.txt`.
 - Castles, palaces and monasteries: [Wikidata](https://www.wikidata.org), CC0. Most have no year of foundation, so they appear together from a typical year of their kind.
 - Events: `data/chronology-germany.txt`, with links to [German History in Documents and Images](https://germanhistorydocs.org), the [Deutsche Biographie](https://www.deutsche-biographie.de), the [German Historical Museum](https://www.dhm.de/lemo) and encyclopedias.
-- Rebuild the borders with `python3 scripts/germany.py FOLDER`. The script lists its inputs.
+- Rebuild the borders with `python3 scripts/germany.py FOLDER`. The script lists its inputs. `scripts/ohm.py` reads the territories from OpenHistoricalMap, and `scripts/borders.py` moves the coarser borders of other maps onto them.
 
 ## Britain and Scotland
 

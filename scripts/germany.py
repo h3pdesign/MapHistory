@@ -15,7 +15,8 @@ monuments, so it needs neither viabundus nor monuments.json.
 Each stage shows the borders of one year for a span of years. From 962 the outer border and the territories come from
 OpenHistoricalMap, see limits() and territories(). Where it knows a territory only for a later time, SINCE carries it back.
 Cliopatria follows a coarse grid, so its lines are rounded. The duchies of 925 to 1180, the three kingdoms, the zones of 1945 within Baden-Württemberg and the border
-through Berlin are drawn by hand in LINES. src/kingdomMap.js draws the files: map.json, detail.json, monuments.json.
+through Berlin are drawn by hand in LINES. src/kingdomMap.js draws the files: map.json, detail.json, monuments.json, and
+for each stage from 1260 to 1805 one like 1455.json with 1455-detail.json, see sheet().
 empire.json holds only the outer border of the Empire from 962 to 1805, for the maps of other themes.
 """
 import csv, gzip, json, multiprocessing, re, sys
@@ -505,18 +506,22 @@ def pieces(rows, rounded):
 
 # Statuses within the Empire, whose border src/empireBorder.js draws on the maps of other themes.
 INSIDE = set('ehbwspgmcoqi')
+@lru_cache(None)
 def filled(own):
     """The land of these areas together, with the small gaps between them closed."""
-    rings = []
+    areas = []
     for i in own:
-        for ring in coarse[0][i]:
-            line = np.cumsum(np.array(ring).reshape(-1, 2), axis=0) / 1000
-            if len(line) > 3: rings.append(shapely.Polygon(line).buffer(0))
-    # A ring within another is a hole.
-    whole = shapely.Polygon()
-    for ring in sorted(rings, key=lambda r: -r.area): whole = whole.symmetric_difference(ring)
+        # A ring within another is a hole.
+        lines = [np.cumsum(np.array(ring).reshape(-1, 2), axis=0) / 1000 for ring in coarse[0][i]]
+        areas.append(shapely.Polygon())
+        for ring in sorted((shapely.make_valid(shapely.Polygon(l)) for l in lines if len(l) > 3), key=lambda r: -r.area): areas[-1] = areas[-1].symmetric_difference(ring)
+    whole = unary_union(areas)
     whole = whole.buffer(.06, quad_segs=2).buffer(-.06, quad_segs=2) & land
     return [shapely.Polygon(p.exterior, [h for h in p.interiors if shapely.Polygon(h).area > .15]) for p in parts(whole, 'Polygon')]
+def cover(own):
+    """The land of a stage with a margin of about ten kilometres, for the older and coarser borders of other maps beneath it."""
+    whole = unary_union(filled(own)).buffer(.1, quad_segs=2).simplify(.03)
+    return [pack(r.coords, 1000) for p in parts(whole, 'Polygon') for r in (p.exterior, *p.interiors) if shapely.Polygon(r).area > .02]
 def outline(own):
     """The border of the Empire from the areas of its stage, without the coast and small exclaves."""
     border = unary_union([p.boundary for p in filled(own) if p.area > .05]).simplify(.015) - shore
@@ -557,13 +562,14 @@ together = defaultdict(list)
 for first, last, status, own, *_ in map_rows: together[first] += own
 edge = {}
 for own in together.values():
-    edges = shapely.prepared.prep(unary_union([p.boundary for p in filled(own)]).buffer(.03))
+    edges = shapely.prepared.prep(unary_union([p.boundary for p in filled(tuple(own))]).buffer(.03))
     for i in own: edge[i] = edges
 coarse, fine = (coarse[0], outside(coarse[1], 1000, edge)), (fine[0], outside(fine[1], 10000, edge))
 inside = defaultdict(list)
 for first, last, status, own, *_ in map_rows:
     if 962 <= first < 1806 and status in INSIDE: inside[first, last] += own
-empire_rows = [[*years, outline(own)] for years, own in sorted(inside.items())]
+empire_rows = [[*years, outline(tuple(own))] for years, own in sorted(inside.items())]
+covers = [[first, last, cover(tuple(i for r in map_rows if r[0] == first for i in r[3]))] for first, last in sorted(inside)]
 
 before = json.load(open(out / 'map.json')) if 'borders' in sys.argv else None
 if before: towns, sites = before['towns'], before['sites']
@@ -606,11 +612,58 @@ else:
         if name and not re.match(r'Q\d+$', name): named.append([kind, round(x, 4), round(y, 4), name])
     monuments = dict(kinds=[[*k[:3], *k[4:6], k[2], 0] for k in MONUMENTS], cells=[[k[0], *pack(sorted(p), 10000)] for k, p in sorted(grid.items())], names=named)
 
+def sheet(own, areas, borders):
+    """The areas and borders of one stage as lines that are stored once: each [a, b, ...steps] with the areas on both sides,
+    -1 for the land outside and -2 for a coast. The areas are rings of the numbers of these lines, ~n for one backwards."""
+    place, first = {u: i for i, u in enumerate(own)}, lambda line: [tuple(p) for p in np.cumsum(np.array(line).reshape(-1, 2), axis=0).tolist()]
+    side = lambda a, b: (a, b) if a < b else (b, a)
+    sides, kind, rings = defaultdict(set), {}, []
+    for a, b, *line in borders:
+        points = first(line)
+        for p, q in zip(points, points[1:]): kind[side(p, q)] = (place.get(a, -1), place[b])
+    for u in own:
+        rings.append([])
+        for flat in areas[u]:
+            ring = first(flat)
+            if ring[0] == ring[-1]: ring.pop()
+            if len(ring) < 3: continue
+            rings[-1].append(ring)
+            for p, q in zip(ring, ring[1:] + ring[:1]): sides[p].add(q); sides[q].add(p)
+    at = lambda p, q: kind.get(side(p, q), (-2, -2))
+    known, lines, made = {}, [], []
+    for unit in rings:
+        made.append([])
+        for ring in unit:
+            n = len(ring)
+            # A line ends where three meet or where the kind of the border changes.
+            ends = [i for i in range(n) if len(sides[ring[i]]) != 2 or at(ring[i - 1], ring[i]) != at(ring[i], ring[(i + 1) % n])] or [ring.index(min(ring))]
+            refs = []
+            for i, j in zip(ends, ends[1:] + [ends[0] + n]):
+                line = [ring[k % n] for k in range(i, j + 1)]
+                back = tuple(line[::-1])
+                if back in known: refs.append(~known[back]); continue
+                if tuple(line) not in known:
+                    known[tuple(line)] = len(lines)
+                    lines.append([*at(line[0], line[1]), *pack(line, 1)])
+                refs.append(known[tuple(line)])
+            made[-1].append(refs)
+    return dict(lines=lines, areas=made)
 def save(name, data):
     text = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
     (out / f'{name}.json').write_text(text + '\n', encoding='utf-8')
     print(name, len(text) // 1000, 'kB', len(gzip.compress(text.encode())) // 1000, 'kB compressed')
-save('map', dict(stages=1, statuses=STATUSES, periods=PERIODS, rows=map_rows, areas=coarse[0], borders=coarse[1], towns=towns, sites=sites, posts=[], rings=[], walls=[], lakes=[]))
+# The stages with territories get files of their own, which load when the timeline reaches them. Their rows count areas from 0.
+sheets = [[first, last] for first, last, *_ in TERRITORIAL]
+for first, _ in sheets:
+    own = [i for r in map_rows if r[0] == first for i in r[3]]
+    for part, (areas, borders) in (('', coarse), ('-detail', fine)):
+        save(f'{first}{part}', sheet(own, areas, [b for b in borders if own[0] <= b[1] <= own[-1]]))
+kept = [i for r in map_rows if r[0] not in {f for f, _ in sheets} for i in r[3]]
+place = {-1: -1, **{u: i for i, u in enumerate(kept)}}
+starts = {f: min(i for r in map_rows if r[0] == f for i in r[3]) for f, _ in sheets}
+map_rows = [[*r[:3], [u - starts[r[0]] if r[0] in starts else place[u] for u in r[3]], *r[4:]] for r in map_rows]
+coarse, fine = [([areas[u] for u in kept], [[place[a], place[b], *line] for a, b, *line in borders if b in place]) for areas, borders in (coarse, fine)]
+save('map', dict(stages=1, sheets=sheets, statuses=STATUSES, periods=PERIODS, rows=map_rows, covers=covers, areas=coarse[0], borders=coarse[1], towns=towns, sites=sites, posts=[], rings=[], walls=[], lakes=[]))
 save('detail', dict(areas=fine[0], borders=fine[1], rivers=[], lakes=[]))
 if not before: save('monuments', monuments)
 save('empire', empire_rows)
