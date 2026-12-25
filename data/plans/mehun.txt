@@ -13,5 +13,4 @@ o|1|1950||~|Gardens of the Duke of Berry|Gärten des Herzogs von Berry|at:2.2146
 o|2|1367||~|Moat|Burggraben|at:2.216545,47.143063,1422
 t|2|1100||~|Church of Notre-Dame|Kirche Notre-Dame|at:2.215921,47.143703,740
 f|1|1367|||Tower of Charles VII|Turm Karls VII.|at:2.216617,47.142880,198
-x|1|1367||~|Château Charles VII|Château Charles VII|at:2.216647,47.142657,1560
 f|0|1367|||Tower of the keep|Turm des Wohnbaus|at:2.216409,47.142789,196

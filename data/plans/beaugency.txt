@@ -13,7 +13,7 @@ x|3|1850||~|-||every:building;*;20;1.635155,47.777210 1.634693,47.776830 1.63405
 t|2|1140||~|Abbey church of Notre-Dame|Abteikirche Notre-Dame|at:1.631970,47.776450,3524
 t|2|1140||~|Abbey church of Notre-Dame|Abteikirche Notre-Dame|at:1.631812,47.774981,3253
 t|2|1140||~|Abbey church of Notre-Dame|Abteikirche Notre-Dame|at:1.633853,47.777354,1370
-t|2|1140||~|Abbey church of Notre-Dame|Abteikirche Notre-Dame|at:1.634386,47.777344,680
+x|2|1690||~|Abbey buildings|Abteigebäude|at:1.634386,47.777344,680
 t|2|1140||~|Abbey church of Notre-Dame|Abteikirche Notre-Dame|at:1.632427,47.775711,393
 f|1|1020||~|Caesar’s Tower|Cäsarturm|at:1.632903,47.777280,236|The square keep of the lords of Beaugency.|Der viereckige Wohnturm der Herren von Beaugency.
 t|2|1530||~|Tower of Saint-Firmin|Turm Saint-Firmin|at:1.632252,47.776695,79
