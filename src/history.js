@@ -1193,8 +1193,8 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   }
   q('familyTrees').onclick=()=>{stop();openLink('#genealogy?year='+rulingYear()+'&area='+encodeURIComponent(area.value))}
   let gallery
-  // Wall of inventions, inventors or fairs.
-  async function openGallery(id){
+  // Wall of inventions, inventors or fairs. key opens the page of one inventor.
+  async function openGallery(id,key){
     stop()
     gallery??=inventionGallery(el,{records,t,make,title,date,place,line,normalize,note,show:row=>visit(row),
       async person(key,work){
@@ -1204,7 +1204,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
         await enter()
         ;(await import('./inventorsMap.js')).showInventor(key,work)
       }})
-    try{await gallery.open(language,id)}catch(e){count.textContent=t('Could not load inventions','Erfindungen nicht verfügbar');console.error(e)}
+    try{await gallery.open(language,id,key)}catch(e){count.textContent=t('Could not load inventions','Erfindungen nicht verfügbar');console.error(e)}
   }
   q('allInventions').onclick=()=>openGallery()
   q('historyRoutes').onclick=()=>{stop();journeys()}
