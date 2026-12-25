@@ -17,7 +17,7 @@ from shapely.ops import polygonize,unary_union
 
 root = Path(__file__).resolve().parents[1]
 window = box(-3,31,33,51)
-# English and German name, longitude and latitude of the name, today's provinces. "Rome" is the surroundings of the city.
+# English and German name, longitude and latitude of the name, today's provinces. 
 ITALY = [
     ('Venetia and Histria','Venetien und Histrien',12.1,45.75,'Belluno Padova Rovigo Treviso Venezia Verona Vicenza Gorizia Pordenone Trieste Udine Bozen Trento Brescia Mantova Cremona Bergamo'),
     ('Liguria','Ligurien',8.75,45.5,'Milano Pavia Lodi Como Lecco Monza_e_Brianza Varese Sondrio Novara Verbano-Cusio-Ossola Biella Vercelli Aoste Turin'),
@@ -28,7 +28,7 @@ ITALY = [
     ('Umbria','Umbrien',12.55,42.95,'Perugia Terni'),
     ('Picenum','Picenum',13.4,43.1,'Ancona Macerata Fermo Ascoli_Piceno Teramo Pescara'),
     ('Valeria','Valeria',13.2,42.25,"Rieti L'Aquila"),
-    ('Rome','Rom',12.75,42.02,'Roma'),
+    ('Surroundings of Rome','Umland von Rom',12.75,42.02,'Roma'),
     ('Campania','Kampanien',14.1,41.3,'Latina Frosinone Caserta Napoli Salerno'),
     ('Samnium','Samnium',14.6,41.65,'Isernia Campobasso Chieti Benevento Avellino'),
     ('Apulia and Calabria','Apulien und Kalabrien',16.4,41,'Foggia Barletta-Andria_Trani Bari Brindisi Lecce Taranto Matera'),

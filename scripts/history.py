@@ -239,7 +239,7 @@ for i,r in enumerate(events):
 for i,r in enumerate(events):
     if 'g' in r[2] and 'á' not in r[2] and 1637<=r[0]<=1660 and r[3] not in 'xid' and not set('n9')&set(r[2]):
         events[i]=(*r[:2],r[2]+'á',*r[3:])
-# The Gothic War: older events of 526 to 562 that name its people. Its own file adds the rest, up to the novel by Felix Dahn and the film.
+# The Gothic War: older events of 526 to 562 that name its people. Its own file adds the rest.
 gothic=re.compile(r"\bGoths?\b|\bGothic\b|Ostrogoth|Theoderic|Amalasuntha|Witigis|Totila|Narses|Belisarius (?:takes|enters|captures)|Vivarium")
 for i,r in enumerate(events):
     if 526<=r[0]<=562 and 'ŕ' not in r[2] and r[3]!='x' and 6<=r[5]<=20 and 36<=r[6]<=47 and (gothic.search(r[9]+' '+r[11]) or r[7] in ('Milan','Pavia','Casilinum · Capua')):
