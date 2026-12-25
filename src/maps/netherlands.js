@@ -1,5 +1,5 @@
 export default {
-  id:'netherlands',year:1650,group:'modern',label:['History of the Netherlands · Republic to today','Geschichte der Niederlande · Republik bis heute'],
+  id:'netherlands',year:1650,theme:'countries',group:'modern',label:['History of the Netherlands · Republic to today','Geschichte der Niederlande · Republik bis heute'],
   author:'geoBoundaries · Viabundus · M. R. Groenhuijzen · Overture Maps · Wikidata',credit:'geoBoundaries (CC BY 4.0) · Viabundus (CC BY 4.0) · Groenhuijzen, Zenodo 25073721 (CC BY 4.0) · GSHHG (LGPL) · © OpenStreetMap contributors, Overture Maps (ODbL) · Wikidata (CC0)',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#netherlands',
   // The whole history of the Netherlands: borders, coast and polders by year, towns, routes, events.
   area:{id:'ë',name:['Netherlands','Niederlande'],view:[4.9,51.6,35]},

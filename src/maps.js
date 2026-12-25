@@ -4,6 +4,8 @@ import {relatedTo} from './related.js'
 //   id        also names the preview public/<id>.webp
 //   year      place in the lists
 //   group     ancient, medieval or modern, in the lists of maps and of regions
+//   theme     countries or culture, for a region that follows one land or subject through many periods. The others
+//             stand under their period in the lists of regions
 //   label     English and German
 //   author, credit, source
 //   area      region of the history globe that opens with the map: id as in scripts/history.py,
@@ -46,8 +48,17 @@ import {relatedTo} from './related.js'
 const entries=Object.values(import.meta.glob('./maps/*.js',{eager:true,import:'default'})).sort((a,b)=>a.year-b.year)
 export const maps=entries.filter(m=>m.load)
 export const groups={ancient:['Antiquity','Antike'],medieval:['Middle Ages','Mittelalter'],modern:['Modern era','Neuzeit']}
-// Regions in groups: wide ones first, then by period.
-const era=({group,year})=>group||(year<500?'ancient':year<1500?'medieval':'modern')
+// Regions in groups: wide ones first, then by period, then those that run through many periods. Each group has its
+// colour on the start page and in the history panel.
+const themes={
+  ancient:[groups.ancient,'#8f5b10'],
+  medieval:[groups.medieval,'#a03a3f'],
+  early:[['1500 to 1789','1500 bis 1789'],'#2a6099'],
+  modern:[['Since 1789','Seit 1789'],'#64509c'],
+  countries:[['Countries and peoples','Länder und Völker'],'#116654'],
+  culture:[['Culture and faith','Kultur und Glaube'],'#9a3f78']
+}
+const era=({theme,group,year})=>theme||(group==='modern'||!group&&year>=1500?year<1789?'early':'modern':group||(year<500?'ancient':'medieval'))
 export const related=id=>relatedTo(entries,id)
 // Whether a drawn region covers an event by place and year, for the inventions that lie over every map.
 export const covering=id=>{
@@ -61,7 +72,10 @@ export const areaGroups=[
     {id:'U',name:['Europe','Europa'],view:[14,47,3]},
     {id:'M',name:['Mediterranean','Mittelmeer'],view:[19,37,3.8]}
   ]},
-  ...Object.entries(groups).map(([id,name])=>({name,areas:dated.filter(m=>era(m)===id).map(m=>m.area)}))
+  ...Object.entries(themes).map(([id,[name,tone]])=>{
+    const found=dated.filter(m=>era(m)===id)
+    return {name,tone,areas:found.map(m=>m.area),spans:found.map(m=>m.span||m.area.years)}
+  })
 ].filter(group=>group.areas.length)
 export const areas=areaGroups.flatMap(group=>group.areas)
 const closeUps=entries.flatMap(m=>m.closeUps||[])
