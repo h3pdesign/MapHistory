@@ -3,8 +3,10 @@ import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {unpack} from './megalithMap.js'
 import {alive,dates,groups,house} from './ordersMap.js'
+import {distance,orderColours} from './orderColours.js'
+import {habit} from './habits.js'
 const read=async file=>JSON.parse(await readFile(new URL('../public/orders/'+file+'.json',import.meta.url)))
-const [map,list]=await Promise.all(['map','sites'].map(read))
+const [map,list,ways]=await Promise.all(['map','sites','overview'].map(read))
 const chunks=unpack(list),n=list.kind.length
 test('every order has a family, two names and a text with its source',()=>{
   for(const [group,en,de,year,,lon,lat,count,[text,german,url]] of map.orders){
@@ -45,4 +47,27 @@ test('the card of a house names its order, its years and its register',()=>{
 test('a house shows from its foundation to its end, among other maps only if that year is known',()=>{
   assert.ok(alive(1114,1791,true,[1200,1300],true)&&!alive(1114,1791,true,[900,1000],false)&&!alive(1114,1791,true,[1800,1900],false))
   assert.ok(alive(1098,0,false,[1200,1300],false)&&!alive(1098,0,false,[1200,1300],true))
+})
+test('every named order has an origin, a rule, a way of life and a habit with its source',()=>{
+  assert.equal(ways.length,map.orders.findIndex(order=>order[0]==='U'))
+  ways.forEach(([key,older,founder,[end,sort],rule,life,who,spec,words,source,size,centuries,lands],k)=>{
+    assert.ok(founder[0]&&founder[1]&&'BAFCSO'.includes(rule)&&/^[chpkntmr]+$/.test(life)&&['m','w','mw'].includes(who),key)
+    assert.ok([0,1,2,3].includes(sort)&&(sort===0||sort===3&&!end||end>map.orders[k][3]),key)
+    for(const [parent] of older)assert.ok(parent!==k&&map.orders[parent][3]<=map.orders[k][3],key)
+    assert.ok(!spec||words&&/^<svg/.test(habit(spec)),key)
+    if(source){assert.match(source[1],/^https:/,key);assert.doesNotMatch(source[1],/wikipedia/,key)}
+    if(size)assert.ok(size[0]&&size[1],key)
+    assert.ok(centuries.reduce((sum,[,n])=>sum+n,0)<=map.orders[k][7]&&lands.length<=6,key)
+  })
+})
+test('every order has a colour of its own on which the white sign can be read',()=>{
+  const colours=orderColours(map.orders,groups),light=hex=>[1,3,5].reduce((sum,i,n)=>{
+    const c=parseInt(hex.slice(i,i+2),16)/255
+    return sum+[.2126,.7152,.0722][n]*(c<=.04045?c/12.92:((c+.055)/1.055)**2.4)
+  },0)
+  assert.equal(new Set(colours).size,map.orders.length)
+  colours.forEach((colour,k)=>{
+    assert.ok(1.05/(light(colour)+.05)>=3,map.orders[k][1])
+    for(const other of colours.slice(k+1))assert.ok(distance(colour,other)>.02,map.orders[k][1])
+  })
 })

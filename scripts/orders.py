@@ -7,7 +7,8 @@ r religions, m mother houses, k country, f founded and x closed as year and prec
 data/orders.txt describes the orders. A house gets its order from P611, else from its class, else from words in its names and
 descriptions. Eastern houses without an order go by country and church. Houses without an order show only if they have a date.
 data/orders-places.txt adds the best known houses with texts. Writes map.json and sites.json to public/orders, in the
-form of scripts/megaliths.py. Coordinates are steps in 1/10000 degree.
+form of scripts/megaliths.py. Coordinates are steps in 1/10000 degree. data/orders-ways.txt tells what sets the orders apart,
+and overview.json holds it for src/ordersOverview.js with the number of houses founded in each century and in each country.
 """
 import json
 import math
@@ -272,6 +273,54 @@ for name, data in dict(
                  best=[[index[b['key']], b['first'], b['last'], b['lon'], b['lat'], *b['names'], b['text'], b['about']] for b in best]),
         sites=rows).items():
     (out / (name + '.json')).write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+
+# What sets the orders apart.
+WORKS = {
+    'T': ('Tuker and Malleson, Handbook to Christian and Ecclesiastical Rome III, 1900', 'p3handbooktochri00tukeuoft'),
+    'M': ('Steele, Monasteries and Religious Houses of Great Britain and Ireland, 1903', 'monasteriesrelig00dale'),
+    'V': ('Steele, The Convents of Great Britain, 1902', 'theconventsofgre00steeuoft'),
+    'U': ('Currier, History of Religious Orders, 1896', 'historyofreligio00currrich'),
+}
+VOLUMES = {2: 'catholicencyclop02herbuoft', 3: 'catholicencyclop03herbuoft', 4: 'catholicencyclop04herbuoft', 6: 'catholicencyclop06herbuoft', 7: 'catholicencyclop07herbuoft', 9: 'catholic-encyclopedia-volum-9',
+           10: 'catholicencyclop10herbuoft', 12: 'catholicencyclop12herbuoft', 13: 'catholic-encyclopedia-volum-13', 14: 'catholicencyclop14herbuoft', 15: 'catholicencyclop15herbuoft'}
+
+
+def work(code, key):
+    if not code:
+        return None
+    if code == 'N':
+        return 0
+    if code == 'X':
+        return ['Catholic Encyclopedia: Conceptionists', 'https://www.newadvent.org/cathen/04190c.htm']
+    if code == 'Y':
+        return ['New Catholic Encyclopedia: Religious Habit', NCE + 'religious-habit']
+    name, item = WORKS[code] if code in WORKS else (f'Catholic Encyclopedia, volume {code[1:]}', VOLUMES[int(code[1:])])
+    return [name, 'https://archive.org/details/' + item]
+
+
+century = lambda year: (year - 1) // 100 + 1
+spread, lands_of = defaultdict(Counter), defaultdict(Counter)
+for s in kept:
+    lands_of[s['key']][s['land']] += 1
+    if s['began']:
+        spread[s['key']][century(first_year(s['began']))] += 1
+for b in best:
+    spread[b['key']][century(b['first'])] += 1
+ways = {}
+for line in (root / 'data/orders-ways.txt').read_text(encoding='utf-8').splitlines():
+    if not line or line.startswith('#'):
+        continue
+    parts = [part.strip() for part in line.split('|')]
+    key, older, founder, german, end, rule, life, who, habit, words, kleid, code, size, gross, *_ = parts + [''] * 14
+    assert key in orders and key not in ways and rule in 'BAFCSO' and set(life.split()) <= set('chpkntmr') and who in ('m', 'w', 'mw'), line
+    assert bool(words) == bool(code) and bool(size) == bool(gross) and (words or not habit), line
+    # The year for the end of the bar, and what is said of the end: 0 exists today, 1 a year, 2 a century, 3 not known here.
+    ended = [0, 0] if end == '-' else [0, 3] if end == '?' else [int(end[1:]) * 100 - 10, 2] if end[0] == 'c' else [int(end), 1]
+    ways[key] = [key, [[index[k.lstrip('~')], int(k[0] == '~')] for k in older.split()], [founder, german], ended, rule, life.replace(' ', ''), who, habit,
+                 [words, kleid] if words else 0, work(code, key), [size, gross] if size else 0,
+                 sorted(spread[key].items()), [[k, n] for k, n in lands_of[key].most_common(6) if k]]
+assert set(ways) == set(orders) - {'unknown'}, set(orders) ^ set(ways)
+(out / 'overview.json').write_text(json.dumps([ways[k] for k in orders if k in ways], ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
 if __name__ == '__main__':
     print(len(kept), 'kept', len(best), 'best known', dict(why))
     print('levels', rows['counts'], 'pairs', len(rows['pairs']) // 2)

@@ -2,17 +2,18 @@ import {begin,crowded,course,free,read,spots,strength,town,vectors,write} from '
 import {campaignMap} from './campaignMap.js'
 import {unpack} from './megalithMap.js'
 import {language} from './i18n.js'
+import {orderColours} from './orderColours.js'
 
-// Houses of the Christian orders, each with the sign of its family. scripts/orders.py builds map.json with the orders and
+// Houses of the Christian orders, each with the sign of its family in the colour of its order. scripts/orders.py builds map.json with the orders and
 // the best known houses, and sites.json with all others. Each has a level: how close one must be for it to show.
 const paper='#fffaf0',serif='Georgia,"Times New Roman",serif'
 // Colour, names and drawing of each family of orders. A drawing lies within 5 units around the middle.
 export const groups={
   B:['#2b4a6f','Benedictines','Benediktiner','M-1-5H1V-2.4H3.6V-.4H1V5H-1V-.4H-3.6V-2.4H-1Z'],
-  W:['#a06a10','Cistercians and Trappists','Zisterzienser und Trappisten','M0-5L4.4-1V4.6H1.4V1.4A1.4 1.4 0 0 0-1.4 1.4V4.6H-4.4V-1Z'],
+  W:['#ad7500','Cistercians and Trappists','Zisterzienser und Trappisten','M0-5L4.4-1V4.6H1.4V1.4A1.4 1.4 0 0 0-1.4 1.4V4.6H-4.4V-1Z'],
   H:['#4f7a34','Hermits: Carthusians, Camaldolese and others','Eremiten: Kartäuser, Kamaldulenser und andere','M0-4.6L5 0H3.6V4.2H-3.6V0H-5ZM-1 4.2H1V1.2H-1Z'],
   A:['#7d4fa8','Canons: Augustinians, Premonstratensians and others','Chorherren: Augustiner, Prämonstratenser und andere','M-.9-5H.9V-3.6H2.6V-2H.9V-.4H4.2V1.4H.9V5H-.9V1.4H-4.2V-.4H-.9V-2H-2.6V-3.6H-.9Z'],
-  F:['#8c5a2e','Franciscans, Capuchins and Poor Clares','Franziskaner, Kapuziner und Klarissen','M-4.4-4.4H4.4V-2H1.2V4.8H-1.2V-2H-4.4Z'],
+  F:['#8a4b2a','Franciscans, Capuchins and Poor Clares','Franziskaner, Kapuziner und Klarissen','M-4.4-4.4H4.4V-2H1.2V4.8H-1.2V-2H-4.4Z'],
   D:['#33333b','Dominicans','Dominikaner','M0-5L1.6-3.2 .8-1.2H1.2V-.8L3.2-1.6 5 0 3.2 1.6 1.2 .8V1.2H.8L1.6 3.2 0 5-1.6 3.2-.8 1.2H-1.2V.8L-3.2 1.6-5 0-3.2-1.6-1.2-.8V-1.2H-.8L-1.6-3.2Z'],
   C:['#6e6a1c','Carmelites','Karmeliten','M-5 4.2L-1.4-1H-.7V-2.4H-2V-3.7H-.7V-5H.7V-3.7H2V-2.4H.7V-1H1.4L5 4.2Z'],
   M:['#5c7480','Other friars: Augustinian friars, Servites, Minims and more','Andere Bettelorden: Augustiner-Eremiten, Serviten, Paulaner und mehr','M0-5C2.6-4 3.4-1.6 3.2 .6L4.6 4.8H-4.6L-3.2 .6C-3.4-1.6-2.6-4 0-5ZM0-2.8A1.7 2 0 0 0 0 1.4 1.7 2 0 0 0 0-2.8Z'],
@@ -22,7 +23,7 @@ export const groups={
   O:['#1d6fa5','Orthodox monasteries','Orthodoxe Klöster','M-.8-5H.8V-4H2.2V-2.7H.8V-1.8H3.8V-.3H.8V1.6L2.6 2.6 2 3.8 .8 3.1V5H-.8V2.2L-2.6 1.2-2 0-.8 .7V-.3H-3.8V-1.8H-.8V-2.7H-2.2V-4H-.8Z'],
   E:['#a83e74','Eastern churches: Copts, Armenians, Syrians, Ethiopians','Kirchen des Ostens: Kopten, Armenier, Syrer, Äthiopier','M-2-5H2V-3.6H.8V-.8H3.6V-2H5V2H3.6V.8H.8V3.6H2V5H-2V3.6H-.8V.8H-3.6V2H-5V-2H-3.6V-.8H-.8V-3.6H-2Z'],
   P:['#5b8c1e','Protestant communities, beguines','Evangelische Gemeinschaften, Beginen','M0-5A5 5 0 1 0 0 5 5 5 0 1 0 0-5ZM0-2.6A2.6 2.6 0 1 1 0 2.6 2.6 2.6 0 1 1 0-2.6Z'],
-  U:['#777','No order, or not recorded','Ohne Orden oder nicht verzeichnet','M0-4.6L4.6 0 0 4.6-4.6 0Z']
+  U:['#777777','No order, or not recorded','Ohne Orden oder nicht verzeichnet','M0-4.6L4.6 0 0 4.6-4.6 0Z']
 }
 // Periods to choose: years, names, and view as longitude, latitude and zoom.
 const periods=[
@@ -49,13 +50,14 @@ export function house({orders,list,chunks},id,i){
 
 export function ordersMap(draw){
   const at=[0,0,0],from=[0,0,0],hidden=new Set(),pictures=new Map(),shapes={},routes=campaignMap(draw,'orders',4)
-  let map,loading,chosen=-1
+  let map,colours,loading,chosen=-1
   function load(){
     return loading??=Promise.all([read('orders/map'),routes.load()]).then(([data])=>{
       map={total:data.total,dated:data.dated,orders:data.orders,best:data.best.map(([kind,first,last,lon,lat,name,german,text,about])=>({
         kind,first,last,spot:course([[lon,lat]]),
         place:{names:[name,german],points:[lon,lat],record:[lon,lat,name,[['f',first,9,about,''],...(last?[['x',last,9,0,'']]:[])],['',0,0,''],data.orders[kind].slice(1,3),text]}
       }))}
+      colours=orderColours(map.orders,groups)
       read('orders/sites').then(list=>{
         map.list=list;map.chunks=unpack(list)
         // Where each house stands, for the lines from mother to daughter.
@@ -65,10 +67,11 @@ export function ordersMap(draw){
     }).catch(error=>{loading=null;throw error})
   }
   // Each sign is drawn once and then copied. A house without a known beginning has a pale one.
-  function picture(group,r,known=true){
-    const scale=Math.min(3,window.devicePixelRatio||1),key=group+r+known+'/'+scale
+  // `colour` is that of the family unless an order gives its own.
+  function picture(group,r,known=true,colour=groups[group][0]){
+    const scale=Math.min(3,window.devicePixelRatio||1),key=group+colour+r+known+'/'+scale
     if(!pictures.has(key)){
-      const wide=Math.ceil(r*2+4),sheet=Object.assign(document.createElement('canvas'),{width:wide*scale,height:wide*scale}),ctx=sheet.getContext('2d'),[colour,,,path]=groups[group]
+      const wide=Math.ceil(r*2+4),sheet=Object.assign(document.createElement('canvas'),{width:wide*scale,height:wide*scale}),ctx=sheet.getContext('2d'),path=groups[group][3]
       ctx.scale(scale,scale);ctx.translate(wide/2,wide/2)
       ctx.beginPath();ctx.arc(0,0,r,0,2*Math.PI)
       ctx.fillStyle=known?colour:paper;ctx.fill()
@@ -98,7 +101,7 @@ export function ordersMap(draw){
       const [x,y]=from,[u,w]=at
       ctx.moveTo(x,y);ctx.quadraticCurveTo((x+u)/2+(w-y)*.12,(y+w)/2-(u-x)*.12,u,w)
     }
-    ctx.strokeStyle=groups[map.orders[chosen][0]][0];ctx.lineWidth=1.4;ctx.globalAlpha*=.6;ctx.stroke()
+    ctx.strokeStyle=colours[chosen];ctx.lineWidth=1.4;ctx.globalAlpha*=.6;ctx.stroke()
   }
   function base(ctx,view){
     if(!map)return
@@ -109,7 +112,7 @@ export function ordersMap(draw){
       if(chosen>=0&&!together){ctx.save();family(ctx,view,place);ctx.restore()}
       // Among other maps fewer houses show. Those of one chosen order show from further away.
       const reach=together?size/2.5:chosen>=0?Math.max(size*8,60):size,r=together?Math.min(small,5.5):small,{kind,first,last,date}=map.list
-      const signs=map.orders.map((order,k)=>shown(k)&&[picture(order[0],r,false),picture(order[0],r)]),list=spots(view,r,(id,i)=>house(map,id,i))
+      const signs=map.orders.map((order,k)=>shown(k)&&[picture(order[0],r,false,colours[k]),picture(order[0],r,true,colours[k])]),list=spots(view,r,(id,i)=>house(map,id,i))
       for(let id=map.chunks.length-1;id>=0;id--){
         const chunk=map.chunks[id]
         if(chunk.step>reach||!seen(chunk))continue
@@ -132,7 +135,7 @@ export function ordersMap(draw){
       place(vectors(item.spot,view.globe),0,at)
       const [x,y,front]=at
       if(front<.05||x<-12||y<-12||x>w+12||y>h+12)continue
-      const {sheet,wide}=picture(map.orders[item.kind][0],large)
+      const {sheet,wide}=picture(map.orders[item.kind][0],large,true,colours[item.kind])
       ctx.drawImage(sheet,x-wide/2,y-wide/2,wide,wide)
       item.at=[x,y]
       item.mark=town(view,item.place,x,y,large)
@@ -164,7 +167,7 @@ export function ordersMap(draw){
       }
     }
     for(const item of signs){
-      const area=label(item.place.names[german].split(' · ').at(-1),...item.at,large,size<40?11:12.5,groups[map.orders[item.kind][0]][0])
+      const area=label(item.place.names[german].split(' · ').at(-1),...item.at,large,size<40?11:12.5,colours[item.kind])
       if(area)item.mark.box=area
     }
     const list=!view.together&&size>=(chosen<0?300:60)&&view.spots?.find(group=>group.theme===view.theme)?.list
@@ -172,59 +175,78 @@ export function ordersMap(draw){
       let count=0
       for(let i=list.length-4;i>=0&&count<70;i-=4){
         const n=map.chunks[list[i+2]].from+list[i+3],text=[map.list.name[n]].flat().at(german?-1:0)
-        if(label(text.length>34?text.slice(0,32)+'…':text,list[i],list[i+1],small,11,groups[map.orders[map.list.kind[n]][0]][0]))count++
+        if(label(text.length>34?text.slice(0,32)+'…':text,list[i],list[i+1],small,11,colours[map.list.kind[n]]))count++
       }
     }
     ctx.restore()
   }
   function controls(host,api){
     const german=Number(language==='de'),make=(tag,name,text='')=>Object.assign(document.createElement(tag),{className:name,textContent:text})
-    const list=make('div','campaigns'),views=make('div','campaigns'),key=make('div','stoneKey'),journeys=make('div',''),about=make('small','stoneNote'),choice=make('select','')
+    const list=make('div','campaigns'),views=make('div','campaigns'),key=make('div','stoneKey'),journeys=make('div',''),about=make('div','orderAbout')
     const button=(parent,text,run)=>{const b=Object.assign(make('button','',text),{onclick:run});parent.append(b);return b}
     for(const [first,last,en,de,...view] of periods)button(list,[en,de][german],()=>{api.setYears(first,last);api.camera(...view)})
     for(const [text,...view] of places)button(views,text[german],()=>api.camera(...view))
-    // One order alone, with a few words on it.
-    const count=n=>n.toLocaleString(german?'de':'en')
-    function tell(){
-      about.hidden=chosen<0
-      if(chosen<0)return
-      const [,,,year,place,,,,[en,de,url]]=map.orders[chosen],link=Object.assign(make('a','',german?'Quelle ↗︎':'Source ↗︎'),{href:url,target:'_blank',rel:'noopener'})
-      about.replaceChildren(`${year>400||place?year+(place?', '+place:'')+'. ':''}${german?de:en} `,link)
+    const count=n=>n.toLocaleString(german?'de':'en'),known=map.orders.map((order,k)=>[order,k]).filter(([order])=>order[0]!=='U')
+    const drawn=(sheet,wide)=>{
+      const copy=Object.assign(document.createElement('canvas'),{width:sheet.width,height:sheet.height})
+      copy.getContext('2d').drawImage(sheet,0,0)
+      copy.style.width=copy.style.height=wide+'px'
+      return copy
     }
-    choice.setAttribute('aria-label',german?'Orden':'Order')
-    choice.append(new Option(german?'Alle Orden':'All orders',-1))
-    for(const [id,[,en,de]] of Object.entries(groups)){
-      const box=Object.assign(document.createElement('optgroup'),{label:[en,de][german]})
-      map.orders.map((order,k)=>[order,k]).filter(([order])=>order[0]===id&&order[7]).sort(([a],[b])=>a[3]-b[3]).forEach(([order,k])=>box.append(new Option(`${order[1+german]} · ${count(order[7])}`,k)))
-      if(box.children.length)choice.append(box)
-    }
-    choice.value=chosen
-    choice.onchange=()=>{
-      chosen=Number(choice.value);tell()
-      if(chosen>=0&&map.orders[chosen][4]){
-        const [,,,year,,lon,lat]=map.orders[chosen]
-        api.setYears(year,2026);api.camera(lon,lat,5)
+    // One order alone, with a few words on it. All other signs leave the map until all orders are shown again.
+    function choose(k,move=true){
+      chosen=k
+      about.hidden=k<0
+      for(const b of key.querySelectorAll('[data-order]'))b.setAttribute('aria-pressed',Number(b.dataset.order)===k)
+      if(k>=0){
+        const [family,,,year,place,lon,lat,,[en,de]]=map.orders[k],row=make('div','campaigns'),{sheet,wide}=picture(family,9,true,colours[k]),title=make('strong','',map.orders[k][1+german])
+        title.prepend(drawn(sheet,wide))
+        button(row,german?'Mehr zu diesem Orden':'More on this order',()=>overview(k))
+        button(row,german?'Alle Orden zeigen':'Show all orders',()=>choose(-1))
+        about.replaceChildren(title,make('p','',`${year>400||place?year+(place?', '+place:'')+'. ':''}${german?de:en}`),row)
+        if(move&&place){api.setYears(year,2026);api.camera(lon,lat,5)}
       }
       draw()
     }
-    tell()
+    const overview=async start=>{
+      try{
+        await (await import('./ordersOverview.js')).openOrders(host.closest('dialog')||document.body,{map,groups,colours,start,
+          show(k){choose(k);setTimeout(()=>about.scrollIntoView({block:'center'}),400)},visit(item){choose(item.kind,false);api.setYears(item.first,item.last||2026);api.camera(...item.place.points,400)}})
+      }catch(error){console.error(error);all.textContent=german?'Übersicht nicht verfügbar':'Overview not available'}
+    }
+    const all=button(make('div'),german?'Übersicht aller Orden':'Overview of all orders',()=>overview(-1))
+    all.className='ordersOpen'
     for(const [id,[,en,de]] of Object.entries(groups)){
-      const b=button(key,'',()=>{
+      const own=known.filter(([order])=>order[0]===id&&order[7]).sort(([a],[b])=>b[7]-a[7]),row=make('div','orderKeyRow'),b=button(row,'',()=>{
         if(!hidden.delete(id))hidden.add(id)
         b.setAttribute('aria-pressed',!hidden.has(id))
-        chosen=choice.value=-1;tell();draw()
+        choose(-1)
       })
       b.setAttribute('aria-pressed',!hidden.has(id))
-      const {sheet,wide}=picture(id,9),sign=Object.assign(document.createElement('canvas'),{width:sheet.width,height:sheet.height})
-      sign.getContext('2d').drawImage(sheet,0,0)
-      sign.style.width=sign.style.height=wide+'px'
-      b.append(sign,[en,de][german])
+      const {sheet,wide}=picture(id,9)
+      b.append(drawn(sheet,wide),[en,de][german])
+      key.append(row)
+      // The orders of the family, each with its own colour.
+      if(own.length>1){
+        const list=make('div','orderKeyList'),more=button(row,String(own.length),()=>{list.hidden=!list.hidden;more.setAttribute('aria-expanded',!list.hidden)})
+        more.className='orderKeyMore'
+        more.setAttribute('aria-label',german?`${own.length} Orden dieser Familie`:`${own.length} orders of this family`)
+        for(const [order,k] of own){
+          const one=button(list,'',()=>choose(chosen===k?-1:k)),{sheet,wide}=picture(id,7,true,colours[k])
+          one.dataset.order=k
+          one.append(drawn(sheet,wide),make('span','',order[1+german]),make('small','',count(order[7])))
+        }
+        list.hidden=!own.some(([,k])=>k===chosen)
+        more.setAttribute('aria-expanded',!list.hidden)
+        key.append(list)
+      }
     }
-    host.append(make('div','atlasHeading',german?'Zeitalter':'Periods'),list,make('div','atlasHeading',german?'Ein einzelner Orden':'One order'),choice,about,
-      make('div','atlasHeading',german?'Ordensfamilien':'Families of orders'),key,
-      make('small','stoneNote',german?`${count(map.total)} Häuser. Näher heran erscheinen mehr. Bei ${count(map.dated)} ist das Gründungsjahr bekannt. Die anderen haben ein blasses Zeichen und zeigen sich, sobald es ihren Orden gibt.`
-        :`${count(map.total)} houses. More appear as you zoom in. For ${count(map.dated)} the year of foundation is known. The others have a pale sign and show once their order exists.`),
+    host.append(all,about,make('div','atlasHeading',german?'Zeitalter':'Periods'),list,
+      make('div','atlasHeading',german?'Orden und ihre Farben':'Orders and their colours'),key,
+      make('small','stoneNote',german?`Jeder Orden hat eine eigene Farbe, jede Familie ein eigenes Zeichen. ${count(map.total)} Häuser. Näher heran erscheinen mehr. Bei ${count(map.dated)} ist das Gründungsjahr bekannt. Die anderen haben ein blasses Zeichen und zeigen sich, sobald es ihren Orden gibt.`
+        :`Each order has a colour of its own, each family a sign. ${count(map.total)} houses. More appear as you zoom in. For ${count(map.dated)} the year of foundation is known. The others have a pale sign and show once their order exists.`),
       journeys,make('div','atlasHeading',german?'Gebiete':'Areas'),views)
+    choose(chosen,false)
     routes.controls(journeys,api)
   }
   return {load,base,places:names,controls,settle:routes.settle,pick:routes.pick,voyage:routes.voyage}
