@@ -163,8 +163,9 @@ export function begin(ctx,view){
     const r=item.reach*size+4
     return at[2]>-.3&&at[0]>-r&&at[0]<w+r&&at[1]>-r&&at[1]<h+r
   }
-  // Points closer than this to the last one are left out. While the globe moves, a coarser line does.
-  const least=view.moving?2:.8
+  // Points closer than this to the last one are left out. While the globe moves, also as a picture
+  // (src/turning.js), a coarser line does.
+  const least=view.moving||view.passing?2:.8
   // Which edges of the view a point lies beyond. Points in a row that all lie beyond
   // one edge add nothing to the picture, so only the last of them is kept.
   const beyond=()=>(at[0]<-20?1:at[0]>w+20?2:0)|(at[1]<-20?4:at[1]>h+20?8:0)
