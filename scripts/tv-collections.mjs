@@ -81,7 +81,12 @@ for(const {name} of (await readdir('public',{withFileTypes:true})).filter(f=>f.i
     // The finer railways and the pictures of art and music lie one folder deeper.
     if(['railways','art'].includes(name)&&entry.isDirectory()){
       await mkdir(out+'/'+name+'/'+entry.name,{recursive:true})
-      for(const file of await readdir('public/'+name+'/'+entry.name))await copy(name+'/'+entry.name+'/'+file)
+      // The studios of the painters lie one folder deeper.
+      for(const file of await readdir('public/'+name+'/'+entry.name,{recursive:true,withFileTypes:true}))if(file.isFile()){
+        const at=file.parentPath.slice('public/'.length)
+        await mkdir(out+'/'+at,{recursive:true})
+        await copy(at+'/'+file.name)
+      }
     }
   }
 }
