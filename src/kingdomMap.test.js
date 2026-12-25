@@ -75,6 +75,7 @@ test('up close the Empire has a finer border over the same years',()=>{
 })
 test('towns of other maps wait within a leading map until one zooms in',()=>{
   const cover={has:()=>true},great={rank:0},small={rank:1}
+  assert.ok(crowded({cover},{rank:3},100)&&!crowded({cover},{rank:3},130))
   assert.ok(crowded({cover},great,30)&&crowded({cover},small,60))
   assert.ok(!crowded({cover},great,60)&&!crowded({cover},small,90))
   assert.ok(!crowded({cover:{has:()=>false}},small,10)&&!crowded({},small,10))

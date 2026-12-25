@@ -248,8 +248,8 @@ export function aside(ctx,view,draw){
   ctx.restore()
 }
 // From afar the leading map alone shows towns within its area, up close the others add theirs, great ones first.
-const CROWD=[45,75]
-export const crowded=(view,p,size)=>Boolean(view.cover)&&size<CROWD[p.rank?1:0]&&view.cover.has(p)
+const CROWD=[45,75,120]
+export const crowded=(view,p,size)=>Boolean(view.cover)&&size<CROWD[Math.min(2,p.rank||0)]&&view.cover.has(p)
 export async function read(file){
   const response=await fetch('./'+file+'.json')
   if(!response.ok)throw Error(file)
