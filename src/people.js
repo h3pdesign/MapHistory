@@ -3,7 +3,8 @@ import {language} from './i18n.js'
 // The people of a theme beside its map: portrait, life, homes, meetings, and the others they met. A script such as
 // scripts/weimar.py builds the data: groups [colour,en,de], people [key,group,short en,short de,name en,name de,born,
 // died,text en,text de,homes], places [lon,lat,en,de], meetings [year,people,lon,lat,en,de,text en,text de,credit,url]
-// and pictures {key:[file on Commons,author,licence,its address]}. Homes are [place,first year,last year].
+// and pictures {key:[file on Commons,author,licence,its address]}. Homes are [place,first year,last year]. Optional are
+// stories [year,people,1 for about that year + 2 for only told,en,de,text en,text de,credit,url].
 const t=(en,de)=>language==='de'?de:en
 const make=(tag,name='',text='')=>Object.assign(document.createElement(tag),{className:name,textContent:text})
 const link=(text,href)=>Object.assign(make('a','',text),{href,target:'_blank',rel:'noopener'})
@@ -53,12 +54,43 @@ export function peoplePanel(host,data,{title,first,chosen,choose,visit,home,word
     }))
     return row
   }
+  const entry=(year,title,text,credit,url,shown)=>{
+    const item=make('details'),head=make('summary'),about=make('p','',text+' ')
+    head.append(make('b','',year),make('span','',title))
+    about.append(link(credit+' ↗︎',url))
+    item.append(head,about)
+    item.ontoggle=()=>{
+      if(!item.open)return
+      for(const other of item.parentElement.children)if(other!==item)other.open=false
+      shown?.()
+    }
+    return item
+  }
+  const tale=([year,,sure,name,titel,text,wort,credit,url])=>
+    entry((sure&1?t('c. ','um '):'')+year,t(name,titel),t(text,wort)+(sure&2?t(' (Told later, not certain.)',' (Später erzählt, nicht gesichert.)'):''),credit,url)
+  // One story at a time while nobody is chosen.
+  function storyOf(host,at){
+    const story=data.stories[at],shown=tale(story),more=make('button','lifeAll',t('Another story','Andere Geschichte')),list=make('div','lifeList')
+    shown.open=true
+    more.type='button'
+    more.onclick=()=>storyOf(host,(at+1+Math.floor(Math.random()*(data.stories.length-1)))%data.stories.length)
+    list.append(shown)
+    host.replaceChildren(make('h4','',t('A story','Eine Geschichte')),list,faces(story[1].map(i=>[i])),more)
+  }
   function open(i,tell=true){
     chosen=i
     select.value=i??''
     body.replaceChildren()
     if(tell)choose(i)
-    if(i===null){body.append(faces(first.map(key=>[data.people.findIndex(p=>p[0]===key)])));return}
+    if(i===null){
+      body.append(faces(first.map(key=>[data.people.findIndex(p=>p[0]===key)])))
+      if(data.stories?.length){
+        const host=make('div','lifeBody')
+        body.append(host)
+        storyOf(host,Math.floor(Math.random()*data.stories.length))
+      }
+      return
+    }
     const [key,group,,,en,de,born,died,english,german,homes]=data.people[i],top=make('div','lifeTop'),words=make('div')
     const all=make('button','lifeAll',t('All people','Alle Personen'))
     all.type='button'
@@ -68,18 +100,12 @@ export function peoplePanel(host,data,{title,first,chosen,choose,visit,home,word
     body.append(top)
     const others=company(data.meetings,i)
     if(others.length)body.append(make('h4','',t(...met)),faces(others.map(([j,n])=>[j,n>1?n+'×':''])))
-    const list=make('div','lifeList')
+    const tales=make('div','lifeList'),list=make('div','lifeList')
+    tales.append(...(data.stories||[]).filter(s=>s[1].includes(i)).map(tale))
+    if(tales.children.length)body.append(make('h4','',t('Stories','Geschichten')),tales)
     for(const meeting of data.meetings.filter(m=>m[1].includes(i))){
-      const [year,,,,name,wann,text,wort,credit,url]=meeting,entry=make('details'),head=make('summary'),about=make('p','',t(text,wort)+' ')
-      head.append(make('b','',year),make('span','',t(name,wann)))
-      about.append(link(credit+' ↗︎',url))
-      entry.append(head,about)
-      entry.ontoggle=()=>{
-        if(!entry.open)return
-        for(const other of list.children)if(other!==entry)other.open=false
-        visit(meeting)
-      }
-      list.append(entry)
+      const [year,,,,name,wann,text,wort,credit,url]=meeting
+      list.append(entry(year,t(name,wann),t(text,wort),credit,url,()=>visit(meeting)))
     }
     if(list.children.length)body.append(make('h4','',t(...meetings)),list)
     const stations=make('div','campaigns')

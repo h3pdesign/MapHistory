@@ -3,7 +3,8 @@
 
 python3 scripts/weimar.py [FOLDER]          with FOLDER also the portraits, needs Pillow
 
-Reads data/weimar.txt, which describes its own format, data/art/writers.txt and the chronologies. With FOLDER it asks
+Reads data/weimar.txt and data/weimar-stories.txt, which describe their own formats, data/art/writers.txt and the
+chronologies. With FOLDER it asks
 Wikidata for the picture of each person and Wikimedia Commons for its licence, keeps only pictures in the public domain
 or under CC0, CC BY and CC BY-SA, and writes public/art/people/KEY.webp. Answers and downloads stay in FOLDER.
 data/art/portraits.txt holds choices made by hand: "use KEY File.jpg" or "skip KEY".
@@ -76,6 +77,16 @@ for line in lines('weimar.txt'):
     except (AssertionError,ValueError,KeyError,TypeError) as error:
         raise SystemExit(f'weimar.txt: {error!r}\n{line}')
 assert len(people)==len(known),set(known)-set(position)
+sources,stories = {},[]
+for line in lines('weimar-stories.txt'):
+    head,*rest = [part.strip() for part in line.split('|')]
+    if head.startswith('source '):sources[head[7:]] = rest
+    else:
+        when,keys,source = head.split()
+        assert len(rest)==4 and all(rest),line
+        # 1 about this year, 2 only told, 3 both
+        stories.append([int(when.strip('~?')),[position[k] for k in keys.split(',')],('~' in when)+2*('?' in when),*rest,*sources[source]])
+assert stories==sorted(stories,key=lambda story:story[0]),'the stories are not in order of their years'
 
 out = root/'public/weimar'
 out.mkdir(exist_ok=True)
@@ -117,7 +128,7 @@ def portraits(folder):
     return found
 
 if len(sys.argv)>1:pictures = portraits(sys.argv[1])
-data = dict(groups=list(groups.values()),people=people,places=places,meetings=meetings,pictures=pictures)
+data = dict(groups=list(groups.values()),people=people,places=places,meetings=meetings,stories=stories,pictures=pictures)
 text = json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n'
 file.write_text(text)
-print(len(people),'people,',len(places),'places,',len(meetings),'meetings,',len(pictures),'pictures,',len(text)//1024+1,'KB')
+print(len(people),'people,',len(places),'places,',len(meetings),'meetings,',len(stories),'stories,',len(pictures),'pictures,',len(text)//1024+1,'KB')
