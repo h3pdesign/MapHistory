@@ -1,0 +1,439 @@
+import * as T from 'three'
+import {common,shade,finish} from './seaLight.js'
+import {steel,gunTypes} from './steelClasses.js'
+
+// Steel warships, built from the lists in steelClasses.js. The bow points to +x, starboard is +z, the water lies at y 0.
+const rad=Math.PI/180
+const smooth=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)}
+const mix=(a,b,k)=>a+(b-a)*k
+export const isSteel=kind=>kind in steel
+/** Every mounting that trains: x, height, z, bearing and type. Guns of a battery stand in both sides. */
+function mounts(c){
+  const x=f=>(.5-f)*c.L,list=c.guns.map(([f,z,h,d,type])=>({x:x(f),y:h,z,dir:d,type}))
+  for(const [f,h,d,type] of c.single||[])list.push({x:x(f),y:h,z:0,dir:d,type})
+  if(c.battery)for(const [a,b,n,h,type] of c.battery)for(let i=0;i<n;i++)for(const side of [1,-1]){
+    const f=n>1?a+(b-a)*i/(n-1):a
+    list.push({x:x(f),y:h,z:side*(hull(c).half(f,Math.max(h,1))-(type[0]==='c'?1.5:1.4)),dir:side*(type[0]==='c'?80:90),type,battery:true})
+  }
+  return list
+}
+function hull(c){
+  const {L,B}=c
+  const top=f=>{let h=c.deck[0][1];for(const [from,y] of c.deck)if(f>=from)h=y;return h}
+  // The forecastle rises a little towards the bow.
+  const sheer=f=>c.small?1.1*Math.max(0,1-f/.27)**2:1.1*Math.max(0,1-f/.3)**2
+  function half(f,y){
+    const wet=smooth(4,-3,y),entry=c.small||L/B>9?.42:.36
+    const bow=f<entry?1-(1-f/entry)**mix(2.5,1.75,wet):1
+    const k=Math.max(0,(f-.7)/.3),aft=Math.sqrt(Math.max(0,1-k**mix(3.4,2.2,wet)))
+    const under=y<0?1-.3*(y/-8)**2:1
+    return Math.max(.12,B/2*bow*aft*under)
+  }
+  // The stem of the time ran forward under water.
+  const stem=y=>c.small?-.02*L*smooth(5,0,y)*.4:y<3?(c.ram?1.9:.9)*smooth(3,-3,y):0
+  const point=(f,y,side)=>[(.5-f)*L+(f<.06?stem(y)*(1-f/.06):0)+(f>.94&&y<1?(f-.94)/.06*Math.min(1,(1-y)/7)*L*.045:0),y+(y>1?sheer(f)*Math.min(1,(y-1)/5):0),side*half(f,y)]
+  return {top,sheer,half,point}
+}
+
+function build(c,detail){
+  const {L,B}=c,{top,sheer,half,point}=hull(c),X=f=>(.5-f)*L,deckAt=f=>top(f)+sheer(f)
+  const pos=[],nor=[],uv=[],col=[],kind=[],turn=[],index=[],rope=[],ropeCol=[]
+  // kind: 0 paint, 1 side, 2 deck, 3 windows, 4 bare metal, 5 the colour given
+  const grey=c.german?[.33,.345,.35]:[.165,.18,.19],hullGrey=c.german?[.235,.25,.26]:[.145,.16,.17],dark=[.05,.052,.055]
+  let pen={kind:0,colour:grey,mount:[0,0,9,0]}
+  const using=(next,draw)=>{const old=pen;pen={...pen,...next};draw();pen=old}
+  function vertex(p,n,t=[0,0]){
+    pos.push(...p);nor.push(...n);uv.push(...t);col.push(...pen.colour);kind.push(pen.kind);turn.push(...pen.mount)
+    return pos.length/3-1
+  }
+  const sub=(a,b)=>a.map((v,i)=>v-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
+  const unit=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)}
+  const mean=list=>[0,1,2].map(i=>list.reduce((s,p)=>s+p[i],0)/list.length)
+  function face(points,tex,out){
+    let n=unit(cross(sub(points[1],points[0]),sub(points.at(-1),points[0])))
+    if(out&&n.reduce((s,v,i)=>s+v*out[i],0)<0)n=n.map(v=>-v)
+    const k=points.map((p,i)=>vertex(p,n,tex?.[i]||[p[0],p[2]]))
+    for(let i=1;i<k.length-1;i++)index.push(k[0],k[i],k[i+1])
+  }
+  // A block between two outlines of the same number of points [x,z], from y0 to y1.
+  function prism(low,high,y0,y1,{lid=true,lidKind}={}){
+    const a=low.map(([x,z])=>[x,y0,z]),b=high.map(([x,z])=>[x,y1,z]),m=mean([...a,...b]);let run=0
+    for(let i=0;i<a.length;i++){
+      const j=(i+1)%a.length,mid=mean([a[i],a[j],b[i],b[j]]),wide=Math.hypot(a[j][0]-a[i][0],a[j][2]-a[i][2])
+      face([a[i],a[j],b[j],b[i]],[[run,0],[run+wide,0],[run+wide,y1-y0],[run,y1-y0]],[mid[0]-m[0],0,mid[2]-m[2]]);run+=wide
+    }
+    if(lid)using(lidKind===undefined?{}:{kind:lidKind},()=>face(b,null,[0,1,0]))
+  }
+  const rect=(x,z,l,w,cut=0)=>cut?[[x+l/2-cut,z-w/2],[x+l/2,z-w/2+cut],[x+l/2,z+w/2-cut],[x+l/2-cut,z+w/2],[x-l/2+cut,z+w/2],[x-l/2,z+w/2-cut],[x-l/2,z-w/2+cut],[x-l/2+cut,z-w/2]]:[[x+l/2,z-w/2],[x+l/2,z+w/2],[x-l/2,z+w/2],[x-l/2,z-w/2]]
+  const box=(x,y,z,l,h,w,cut=0,more)=>prism(rect(x,z,l,w,cut),rect(x,z,l,w,cut),y,y+h,more)
+  const ring=(x,z,a,b,n)=>Array.from({length:n},(_,i)=>[x+a*Math.cos(i/n*2*Math.PI),z+b*Math.sin(i/n*2*Math.PI)])
+  const round=[8,14,24][detail]
+  // An upright tube with smooth sides: half length a, half width b.
+  function tube(x,z,a,b,y0,y1,{lid=true,taper=1,n=round,lean=0}={}){
+    const first=pos.length/3
+    for(let i=0;i<=n;i++){const w=i/n*2*Math.PI,s=Math.cos(w),t=Math.sin(w),q=unit([s*b,0,t*a]);vertex([x+a*s,y0,z+b*t],q,[w*a,0]);vertex([x+a*s*taper+lean,y1,z+b*t*taper],q,[w*a,y1-y0])}
+    for(let i=0;i<n;i++){const k=first+i*2;index.push(k,k+1,k+2,k+1,k+3,k+2)}
+    if(lid)face(ring(x+lean,z,a*taper,b*taper,n).map(([u,v])=>[u,y1,v]),null,[0,1,0])
+  }
+  function spar(a,b,r0,r1=r0,sides=[3,5,8][detail]){
+    const axis=unit(sub(b,a)),s=unit(cross(axis,Math.abs(axis[1])>.9?[1,0,0]:[0,1,0])),t=cross(axis,s),first=pos.length/3
+    for(const [p,r] of [[a,r0],[b,r1]])for(let i=0;i<=sides;i++){const w=i/sides*Math.PI*2,n=s.map((v,k)=>v*Math.cos(w)+t[k]*Math.sin(w));vertex(p.map((v,k)=>v+n[k]*r),n)}
+    for(let i=0;i<sides;i++){const k=first+i,m=k+sides+1;index.push(k,m,k+1,k+1,m,m+1)}
+  }
+  const line=(a,b,colour=dark)=>{rope.push(...a,...b);ropeCol.push(...colour,...colour)}
+
+  // Hull and decks
+  const stations=[],n=[18,34,64][detail]
+  for(let i=0;i<=n;i++){const k=i/n;stations.push(k<.5?k*k*.6+k*.7:1-((1-k)**2*.6+(1-k)*.7))}
+  for(const [from] of c.deck)if(from)stations.push(from-.0004,from+.0004)
+  stations.sort((a,b)=>a-b)
+  const rows=detail>1?[-8,-5,-3,-1.4,0,1.2,2.4,3.6,4.8,6,7.2,8.4,9.6,11.2]:detail?[-6,-2,0,2.5,5,7.5,11.2]:[-3,0,4,11.2]
+  const draught=c.small?.36:B<16?.66:1
+  rows.forEach((y,i)=>{if(y<0)rows[i]=y*draught})
+  for(const side of [1,-1])using({kind:1,colour:hullGrey},()=>{
+    const first=pos.length/3,w=stations.length
+    for(const y0 of rows)for(const f of stations){
+      const y=Math.min(y0,top(f)),e=.004,q=Math.min(.994,Math.max(.006,f))
+      const a=point(q-e,y,side),b=point(q+e,y,side),d=point(q,y-.4,side),g=point(q,y+.4,side)
+      vertex(point(f,y,side),unit(cross(sub(b,a),sub(g,d)).map(v=>v*side)),[f*L,y])
+    }
+    for(let j=0;j<rows.length-1;j++)for(let i=0;i<w-1;i++){
+      if(rows[j]>=Math.min(top(stations[i]),top(stations[i+1])))continue
+      const a=first+j*w+i,b=a+w
+      index.push(a,b,a+1,a+1,b,b+1)
+    }
+  })
+  using({kind:2,colour:[.27,.2,.125]},()=>{
+    for(let i=0;i<stations.length-1;i++){
+      const f=stations[i],g=stations[i+1],y=deckAt(f),h=deckAt(g),a=point(f,top(f),1),b=point(g,top(g),1)
+      if(top(f)!==top(g)){using({kind:0},()=>face([[X(f),h,a[2]],[X(f),y,a[2]],[X(f),y,-a[2]],[X(f),h,-a[2]]],null,[-1,0,0]));const low=Math.min(y,h);face([[X(f),low,a[2]],[X(g),low,b[2]],[X(g),low,-b[2]],[X(f),low,-a[2]]],null,[0,1,0]);continue}
+      face([a,b,[b[0],b[1],-b[2]],[a[0],a[1],-a[2]]],null,[0,1,0])
+    }
+  })
+  // Capstans, anchors, chains, breakwater and hatches
+  const fore=deckAt(.08)
+  if(detail){
+    using({colour:dark},()=>{
+      for(const z of [1.5,-1.5])if(!c.small){tube(X(.085),z,.75,.75,deckAt(.085),deckAt(.085)+1,{n:10});spar([X(.082),deckAt(.082)+.2,z],[X(.02),deckAt(.02)+.2,z*.55],.16)}
+      for(const side of [1,-1]){const p=point(.028,top(.028)-1.8,side);spar(p,[p[0]-2.6,p[1]-1.2,p[2]+side*.5],.24);spar([p[0]-2.9,p[1]-.3,p[2]+side*.5],[p[0]-2,p[1]-2,p[2]+side*.35],.2)}
+    })
+    if(!c.small)for(const side of [1,-1])face([[X(.135),deckAt(.135),side*half(.135,8)*.92],[X(.118),deckAt(.118),0],[X(.118),deckAt(.118)+.9,0],[X(.135),deckAt(.135)+.9,side*half(.135,8)*.92]],null,[1,0,0])
+    using({colour:[.3,.29,.26]},()=>{for(const f of [.1,.15,.89,.925])if(!c.small)box(X(f),deckAt(f),0,1.8,.4,1.4)})
+  }
+  // Guard rails and boat booms with the rolled torpedo nets
+  if(detail>1){
+    const edge=stations.filter(f=>f>.004&&f<.996)
+    for(const side of [1,-1])for(let i=0;i<edge.length-1;i++){
+      const f=edge[i],g=edge[i+1],a=point(f,top(f),side),b=point(g,top(g),side)
+      if(top(f)!==top(g))continue
+      a[2]-=side*.15;b[2]-=side*.15
+      for(const up of [.45,.95])line([a[0],a[1]+up,a[2]],[b[0],b[1]+up,b[2]],[.2,.21,.22])
+      const posts=Math.max(1,Math.round((a[0]-b[0])/2))
+      for(let k=0;k<posts;k++){const p=a.map((v,j)=>mix(v,b[j],k/posts));line(p,[p[0],p[1]+.95,p[2]],[.2,.21,.22])}
+    }
+  }
+  if(detail&&c.nets)using({colour:dark},()=>{
+    const from=.17,to=.83,count=11
+    for(const side of [1,-1]){
+      for(let i=0;i<count;i++){const f=from+(to-from)*i/count,g=f+(to-from)/count,a=point(f,1.8,side),b=point(g,top(g)-1.1,side);a[2]+=side*.2;b[2]+=side*.2;spar(a,b,.14,.1,4)}
+      using({colour:[.17,.175,.17]},()=>{for(let i=0;i<26;i++){const f=from+(to-from)*i/26,g=from+(to-from)*(i+1)/26,low=Math.min(top(f),top(g))-.45,a=point(f,low,side),b=point(g,low,side);a[2]+=side*.35;b[2]+=side*.35;spar(a,b,.42,.42,6)}})
+    }
+  })
+
+  // Superstructure, conning tower and bridge
+  for(const [a,b,w,y,h] of c.houses||[]){
+    const l=(b-a)*L,x=X((a+b)/2)
+    box(x,y+sheer((a+b)/2),0,l,h,w,Math.min(w*.28,l*.2),{lidKind:2})
+    if(detail>1)for(const z of [1,-1]){
+      const top=y+h+.95;line([x-l/2+1,top,z*w/2],[x+l/2-1,top,z*w/2],[.2,.21,.22])
+      for(let k=-l/2+1;k<l/2;k+=2)line([x+k,y+h,z*w/2],[x+k,top,z*w/2],[.2,.21,.22])
+      using({colour:dark},()=>{for(let k=-l/2+3;k<l/2-2;k+=6.5)box(x+k,y+.2,z*(w/2+.03),.9,1.9,.08)})
+    }
+  }
+  const [bf,by,levels]=c.bridge,small=c.small?.5:L<150?.72:1
+  {
+    let y=by
+    if(!c.small)tube(X(bf)+4.2*small,0,2.6*small,2.6*small,y-3.2,y+1.6) // conning tower
+    for(let k=0;k<levels;k++){
+      const w=(11.5-2.2*k)*small,l=(7-1.1*k)*small
+      using({kind:3},()=>box(X(bf)-k*.7,y,0,l,2.5*Math.max(.8,small),w,l*.22))
+      using({kind:2,colour:[.25,.19,.12]},()=>box(X(bf)-k*.7,y+2.5*Math.max(.8,small),0,l+1.6,.18,Math.min(B*.92,w+(k?1.5:5*small)),1))
+      y+=2.5*Math.max(.8,small)+.18
+    }
+    if(detail){
+      using({colour:[.3,.3,.28]},()=>box(X(bf)-levels*.6,y,0,4.4*small,1.05,6.4*small,.8,{lid:false})) // canvas round the upper bridge
+      box(X(bf)-levels*.6,y,0,1.2,1.5,1.2);if(detail>1){spar([X(bf)-1,y,0],[X(bf)-1,y+2.2,0],.14);using({colour:dark},()=>{spar([X(bf)-1,y+2.2,-1.8*small],[X(bf)-1,y+2.2,1.8*small],.22)})}
+    }
+    // Searchlights on the wings of the bridge
+    if(detail&&!c.small)for(const z of [1,-1])for(const [x,h] of [[X(bf)-1.5,by+2.7],[X(c.funnels.at(-1)[0])-5.5,c.funnels.at(-1)[3]*.55]]){using({colour:[.3,.31,.31]},()=>spar([x-.6,h+1.2,z*4.4*small],[x+.5,h+1.2,z*4.4*small],.75,.75,10));spar([x,h-(h>by+3?h-top(.6)-3:0),z*4.4*small],[x,h+.7,z*4.4*small],.22)}
+  }
+
+  // Funnels with casing, cap, steam pipes and stays
+  for(const [f,l,w,high] of c.funnels){
+    const x=X(f),y0=top(f)-.5,casing=top(f)+3.6*(c.small?.5:1)
+    if(!c.small)box(x,y0,0,l+2.6,casing-y0,w+2.4,1.2)
+    tube(x,0,l/2,w/2,casing-.5,high,{lid:false,n:round+4})
+    using({colour:dark},()=>{tube(x,0,l/2+.12,w/2+.12,high-1.5,high+.1,{lid:false,n:round+4});face(ring(x,0,l/2-.15,w/2-.15,round).map(([u,v])=>[u,high-.8,v]),null,[0,1,0])})
+    if(detail){
+      if(c.german&&!c.small)tube(x,0,l/2+.35,w/2+.35,casing-.4,mix(casing,high,.55),{lid:false,n:round+4})
+      for(const s of [1,-1])spar([x+s*(l/2+.35),casing,0],[x+s*(l/2+.35),high+(c.german?-1:1.2),0],.2)
+      if(detail>1){for(const y of [.35,.7])tube(x,0,l/2+.09,w/2+.09,mix(casing,high,y),mix(casing,high,y)+.2,{lid:false,n:round+4});for(const s of [1,-1])for(const z of [1,-1])line([x+s*l*.35,high-2.4,z*w*.45],[x+s*(l*.5+3),top(f)+.3,z*(w*.5+4)])}
+    }
+  }
+  // Ventilators between the funnels
+  if(detail)for(const [f,l,w] of c.funnels)for(const s of [1,-1])for(const z of [1,-1]){const x=X(f)+s*(l/2+2.4*small),y=top(f),h=c.small?1.4:5.4;spar([x,y,z*(w*.5+.9)],[x,y+h,z*(w*.5+.9)],.42*small,.42*small);spar([x,y+h,z*(w*.5+.9)],[x+.9*small,y+h+.55,z*(w*.5+.9)],.5*small,.85*small)}
+
+  // Masts
+  const tips=[]
+  c.masts.forEach(([f,high,type,plat],i)=>{
+    const x=X(f),y=top(f),r=c.small?.16:L<150?.3:.46,lower=plat||high*.62
+    tips.push([x-(high-y)*.02,high,0])
+    spar([x,y,0],[x,lower,0],type==='h'?1.3:r*1.15,type==='h'?1.1:r)
+    spar([x-.1,lower-.5,0],[x-(high-y)*.02,high,0],r*.55,r*.2)
+    if(type==='t'||type==='f'||type==='s')for(const z of [1,-1]){const up=type==='s'?mix(y,lower,.5):lower-1,back=(type==='f'?1:-1)*(type==='s'?5:9.5)*L/185;spar([x+back,y,z*B*(type==='s'?.12:.2)],[x,up,z*.5],r*(type==='s'?.5:.85),r*.7)}
+    if(plat){
+      const w=type==='t'||type==='f'||type==='s'?5.4:c.german?3.4:3.6
+      if(type==='h'){for(const h of [.62,1]){const at=mix(y,lower,h);tube(x,0,2.5,2.5,at-.4,at+1.3);using({kind:3},()=>tube(x,0,2.1,2.1,at+1.3,at+2.4))}}
+      else{
+        box(x,lower-.4,0,w*.9,.25,w,.7);using({kind:0},()=>box(x,lower-.15,0,w*.8,1.35,w*.9,.7,{lid:false}));using({kind:3},()=>box(x+.2,lower+1.2,0,w*.62,.9,w*.72,.6))
+        if(type!=='p'&&L>150){tube(x+.2,0,1.5,1.5,lower-4.4,lower-2.4);spar([x+.4,lower-2,-1.9],[x+.4,lower-2,1.9],.16)} // director tower below the top
+      }
+    }
+    const cross=mix(lower,high,.42),wide=B*(c.small?.3:.27)
+    if(detail){
+      using({colour:dark},()=>{spar([x,cross,-wide],[x,cross,wide],.13,.13,4);if(!c.small)spar([x,mix(lower,high,.75),-wide*.55],[x,mix(lower,high,.75),wide*.55],.1,.1,4)
+        if(c.german&&!c.small)spar([x-.5,high*.9,0],[x-6.5,high*.98,0],.12,.07,4)})
+      for(const z of [1,-1]){
+        for(const dx of [-3.5,-1.2,1.2])line([x+dx*small-1,deckAt(f),z*Math.min(B*.42,half(f,8)*.92)],[x,lower-.5,z*.4])
+        line([x,cross,z*wide],[x-3,by,z*wide*.7])
+        if(detail>1){line([x,cross,z*wide*.6],[x-2,by,z*wide*.5]);line([x-6,deckAt(f),z*B*.3],[x,mix(lower,high,.75),0])}
+      }
+      line([x,mix(lower,high,.8),0],i?[X(.985),deckAt(.98)+1,0]:[X(.01),deckAt(.01)+1,0])
+    }
+  })
+  // Wireless aerials between the mastheads
+  if(detail&&tips.length>1)for(const z of detail>1?[-2.2,-.8,.8,2.2]:[-1.5,1.5]){const k=B/27;line([tips[0][0],tips[0][1]-1.5,z*k],[tips[1][0],tips[1][1]-1.5,z*k],[.12,.12,.12])}
+  using({colour:[.4,.36,.28]},()=>{spar([X(.992),deckAt(.99),0],[X(1.006),deckAt(.99)+(c.small?3.5:7),0],.09);spar([X(.008),deckAt(.01),0],[X(.004),deckAt(.01)+(c.small?2.6:5),0],.08)})
+
+  // Turrets and guns. Everything of a mounting turns about its centre in the shader.
+  for(const m of mounts(c)){
+    const [l,w,h,barrels,reach,r]=gunTypes[m.type],big=l>5.5,cased=m.type[0]==='c',y=m.y+sheer(.5-m.x/L)
+    if(!detail&&l<4)continue
+    // The barbette, a fixed drum below the turret
+    if(l>=5)tube(m.x,m.z,w*.52,w*.52,Math.min(y-1,top(.5-m.x/L)-.6),y)
+    else if(!cased){const base=deckAt(.5-m.x/L);if(y-base>.5)tube(m.x,m.z,w*.55,w*.55,base,y,{n:10})}
+    using({mount:[m.x,m.z,m.dir*rad,gunTypes[m.type][6]*rad]},()=>{
+      // Drawn as if looking ahead; the shader turns it to its bearing.
+      const x=m.x,z=m.z
+      if(l>=5){
+        const front=l*.46,back=-l*.54,cut=w*.24
+        const low=[[x+front,z-w*.36],[x+front,z+w*.36],[x+front-cut,z+w/2],[x+back+cut,z+w/2],[x+back,z+w*.3],[x+back,z-w*.3],[x+back+cut,z-w/2],[x+front-cut,z-w/2]]
+        // Sloping face and roof on German turrets, upright walls and a flat roof on British ones
+        const high=c.german?low.map(([u,v],i)=>[i<2?u-h*.62:u-(i===4||i===5?-h*.12:h*.08),z+(v-z)*.88]):low.map(([u,v],i)=>[i<2?u-h*.3:u,z+(v-z)*.97])
+        prism(low,high,y+.15,y+h)
+        if(detail&&big){
+          for(const s of c.german?[0]:[-1,0,1])box(x-l*.05+(s?0:l*.12),y+h,z+s*w*.33,1.5,.55,1.2,.3) // sighting hoods
+          using({colour:dark},()=>spar([x+back+1.6,y+h+.25,z-w*.42],[x+back+1.6,y+h+.25,z+w*.42],.32,.32,8)) // range-finder
+          if(detail>1)box(x+back+.7,y+h,z,1.1,.35,1.1)
+        }
+      }else if(detail){
+        const s=w/2;prism([[x+l*.45,z-s*.7],[x+l*.45,z+s*.7],[x-l*.35,z+s],[x-l*.35,z-s]],[[x+l*.32,z-s*.6],[x+l*.32,z+s*.6],[x-l*.35,z+s*.95],[x-l*.35,z-s*.95]],y+.5,y+h)
+        using({colour:dark},()=>tube(x,z,.5,.5,y,y+1,{n:8}))
+      }
+      const from=l*.42,gy=y+h*.52,rise=reach*.07
+      for(const s of barrels>1?[-1,1]:[0]){
+        const gz=z+s*w*.2
+        using({colour:big?[.05,.05,.052]:grey},()=>spar([x+from-.6,gy,gz],[x+from+.9,gy+.06,gz],r*1.7,r*1.5))
+        spar([x+from,gy,gz],[x+from+reach*.5,gy+rise*.5,gz],r*1.15,r*.9);spar([x+from+reach*.5,gy+rise*.5,gz],[x+from+reach,gy+rise,gz],r*.85,r*.62)
+        if(detail>1&&big)using({colour:dark},()=>spar([x+from+reach-.1,gy+rise,gz],[x+from+reach+.03,gy+rise,gz],r*.42,r*.42))
+      }
+    })
+  }
+  // Embrasures of a battery in the hull
+  if(detail&&c.battery)using({colour:dark},()=>{for(const m of mounts(c).filter(m=>m.type==='c6')){const s=Math.sign(m.z),y=m.y+sheer(.5-m.x/L),p=point(.5-m.x/L,m.y+1,s);face([[p[0]+2.6,y,p[2]+s*.04],[p[0]-2.6,y,p[2]+s*.04],[p[0]-2.6,y+2.3,p[2]+s*.04],[p[0]+2.6,y+2.3,p[2]+s*.04]],null,[0,0,s])}})
+
+  // Boats, davits, cranes and torpedo tubes
+  if(detail&&c.boats){
+    const [a,b,y]=c.boats,count=Math.max(1,Math.round((b-a)*L/11)),long=c.small?5.5:Math.min(12,(b-a)*L/count)
+    for(let i=0;i<count;i++)for(const s of [1,-1]){
+      const x=X(a+(b-a)*(i+.5)/count),z=s*Math.min(B*.32,half(a,8)*.8)*(c.small?.95:1),w=c.small?.8:1.55
+      using({colour:i%2?[.24,.25,.25]:[.16,.17,.18]},()=>prism([[x+long*.36,z],[x+long*.15,z+w*.55],[x-long*.36,z+w*.45],[x-long*.36,z-w*.45],[x+long*.15,z-w*.55]],[[x+long*.48,z],[x+long*.2,z+w],[x-long*.44,z+w*.8],[x-long*.44,z-w*.8],[x+long*.2,z-w]],y,y+1.5,{lidKind:5}))
+      if(!c.small&&i===0)using({colour:[.25,.2,.12]},()=>tube(x-1,z,.8,.7,y+1.5,y+2.6,{n:8}))
+      if(detail>1)for(const dx of [.3,-.3])spar([x+dx*long,y-1.5,z+s*w*.9],[x+dx*long,y+2.6,z+s*w*.5],.1,.1,4)
+      spar([x,y-3,z],[x,y,z],.25,.25,4)
+    }
+  }
+  for(const [f,side] of c.cranes||[]){
+    const x=X(f)
+    if(!detail)continue
+    // German cranes were bent like a goose neck; British ships used a derrick at the mast.
+    if(c.german){const z=side*B*.3,base=top(f);let was=[x,base,z];tube(x,z,.7,.7,base,base+5);for(let k=1;k<=6;k++){const w=k/6*Math.PI*.62,p=[x-9*Math.sin(w)*.75,base+5+8.5*Math.sin(w*.8),z+side*(1-Math.cos(w))*4.5];spar(k===1?[x,base+5,z]:was,p,.42-.03*k);was=p}line(was,[was[0],was[1]-4,was[2]])}
+    else{spar([x,top(f)+3,0],[x-15,top(f)+13,0],.32,.18);line([x-15,top(f)+13,0],[X(c.masts[0][0]),c.masts[0][3]-3,0])}
+  }
+  if(c.tubes)for(const f of c.tubes){const y=deckAt(f)+.5;using({colour:[.24,.25,.25]},()=>{tube(X(f),0,.9,.9,deckAt(f),y,{n:10});for(const z of [-.45,.45])spar([X(f)+3.1,y+.4,z],[X(f)-3.1,y+.4,z],.33,.33)})}
+  // Men on the bridge and the quarterdeck
+  if(detail>1){
+    let seed=23;const random=()=>(seed=seed*16807%2147483647)/2147483647
+    for(let i=0;i<(c.small?14:26);i++){
+      const f=i<8?bf:i<16?.3+random()*.3:.9+random()*.07,y=i<8?by+levels*2.68*Math.max(.8,small):deckAt(f),x=X(f)+(random()-.5)*(i<8?2.4:1),z=(random()-.5)*(i<8?4:half(f,6)*1.7)
+      using({kind:5,colour:[.035,.045,.075]},()=>box(x,y,z,.3,1.45,.42));using({kind:5,colour:[.5,.36,.28]},()=>box(x,y+1.45,z,.2,.25,.2))
+    }
+  }
+
+  // Wind every triangle to match its normals.
+  for(let i=0;i<index.length;i+=3){
+    const p=k=>pos.slice(3*index[i+k],3*index[i+k]+3),f=cross(sub(p(1),p(0)),sub(p(2),p(0)));let same=0
+    for(let k=0;k<3;k++)for(let j=0;j<3;j++)same+=f[j]*nor[3*index[i+k]+j]
+    if(same<0)[index[i+1],index[i+2]]=[index[i+2],index[i+1]]
+  }
+  const bytes=list=>new Uint8Array(list.map(v=>Math.round(Math.max(0,Math.min(1,v))*255)))
+  const mesh=new T.BufferGeometry(),lines=rope.length?new T.BufferGeometry():null
+  for(const [name,array,size,norm] of [['position',new Float32Array(pos),3],['normal',new Float32Array(nor),3],['uv',new Float32Array(uv),2],['aColour',bytes(col),3,true],['aKind',new Uint8Array(kind),1],['aMount',new Float32Array(turn),4]])mesh.setAttribute(name,new T.BufferAttribute(array,size,!!norm))
+  mesh.setIndex(index)
+  if(lines){lines.setAttribute('position',new T.BufferAttribute(new Float32Array(rope),3));lines.setAttribute('aColour',new T.BufferAttribute(bytes(ropeCol),3,true))}
+  return {mesh,lines}
+}
+
+const vertexShader=lines=>`
+${lines?'':'attribute vec4 aMount;attribute float aKind;'}
+attribute vec3 aColour;
+attribute vec4 iPlace,iTurn,iState; // place and half shown; attitude; bearing of the target, how far the guns are trained, damage, trim of the water
+uniform mat4 uView;
+varying vec3 vWorld,vNormal2,vColour,vBody;
+varying vec2 vUv2;
+flat varying vec3 vWhat; // kind, damage, half shown
+${common}
+vec3 spin(vec3 v,vec4 q){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}
+void main(){
+  vec3 p=position;
+  #ifdef LINES
+  vec3 n=vec3(0.,1.,0.);float kind=0.;vUv2=vec2(0.);
+  #else
+  vec3 n=normal;float kind=aKind;vUv2=uv;
+  if(aMount.z<8.){
+    float want=mod(iState.x-aMount.z+9.42478,6.28319)-3.14159,reach=aMount.w;
+    float a=aMount.z+clamp(want,-reach,reach)*(1.-smoothstep(reach+.1,reach+.5,abs(want)))*iState.y;
+    float c=cos(a),s=sin(a);
+    p.xz-=aMount.xy;p.xz=vec2(c*p.x-s*p.z,s*p.x+c*p.z)+aMount.xy;n.xz=vec2(c*n.x-s*n.z,s*n.x+c*n.z);
+  }
+  #endif
+  vBody=p;vWhat=vec3(kind,iState.z,iPlace.w);
+  vNormal2=spin(n,iTurn);
+  vWorld=spin(p,iTurn)+iPlace.xyz;
+  vColour=aColour;
+  gl_Position=uView*vec4(vWorld,1.);
+}`
+const cut='if(abs(vWhat.z)>.5&&vBody.x*vWhat.z<4.*sin(vBody.y*1.3)*sin(vBody.z*.7))discard;'
+const fragmentShader=`
+varying vec3 vWorld,vNormal2,vColour,vBody;
+varying vec2 vUv2;
+flat varying vec3 vWhat;
+uniform float uLength,uTop;
+${common}${shade}
+void main(){
+  ${cut}
+  int kind=int(vWhat.x+.5);float damage=vWhat.y;
+  vec3 c=vColour,n=normalize(vNormal2),view=normalize(uEye-vWorld);
+  if(!gl_FrontFacing)n=-n;
+  vec2 q=vUv2,w=max(fwidth(q),vec2(.004));
+  vec4 grain=texture2D(uNoise,vBody.xy*vec2(.03,.05)+vBody.z*.04);
+  float gloss=.3;
+  if(kind==1){
+    // Plates, scuttles, rust, and the boot-topping at the waterline
+    float seam=max((1.-smoothstep(.02,.05+w.y,abs(fract(q.y/2.1)-.5)*2.1))*(1.-smoothstep(.25,.7,w.y)),(1.-smoothstep(.02,.05+w.x,abs(fract(q.x/7.3+floor(q.y/2.1)*.5)-.5)*7.3))*(1.-smoothstep(.25,.7,w.x)));
+    c*=1.-.16*seam;
+    float row=step(uLength*.09,q.x)*step(q.x,uLength*.93);
+    vec2 hole=vec2((fract(q.x/3.6)-.5)*3.6,min(abs(q.y-uTop*.42),abs(q.y-uTop*.68)));
+    float glass=(1.-smoothstep(.2,.25+max(w.x,w.y),length(hole)))*row*(1.-smoothstep(.25,.6,max(w.x,w.y)));
+    c=mix(c,vec3(.012),glass);
+    c=mix(c,vec3(.2,.1,.05),smoothstep(.66,.95,texture2D(uNoise,q*vec2(.09,.006)).w)*.3*smoothstep(uTop,0.,q.y));
+    c=mix(c,vec3(.02,.021,.022),1.-smoothstep(.75,.85+w.y,q.y));
+    c=mix(c,vec3(.17,.035,.025),1.-smoothstep(-.9,-.75,q.y));
+    c*=.86+.28*grain.z;
+    c*=mix(.72,1.,smoothstep(.6,2.2,q.y));
+  }else if(kind==2){
+    vec2 r=vBody.xz,f=max(fwidth(r),vec2(.004));
+    float plank=1.-smoothstep(.012,.03+f.y,abs(fract(r.y/.24)-.5)*.24);
+    c*=(.72+.5*texture2D(uNoise,r*vec2(.03,.5)).z)*(1.-.4*plank*(1.-smoothstep(.05,.16,f.y)));
+    gloss=.12;
+  }else if(kind==3){
+    float pane=clamp((.42-abs(fract(q.x/1.15)-.5)*1.15)/w.x+.5,0.,1.)*clamp((q.y-1.25)/w.y+.5,0.,1.)*clamp((2.05-q.y)/w.y+.5,0.,1.);
+    vec3 r=reflect(-view,n);
+    c=mix(c*(.9+.2*grain.z),vec3(.015)+.18*skyColour(vec3(r.x,abs(r.y),r.z)),pane*step(abs(n.y),.5));
+  }else if(kind==0)c*=.88+.24*grain.z;
+  // Shell holes and scorched paint
+  if(kind<4){
+    vec4 hit=texture2D(uNoise,vBody.xy*.028+vBody.z*.031+uLength*.017);
+    c=mix(c,vec3(.03,.027,.025),smoothstep(.86-.3*damage,.98-.22*damage,hit.z)*.85*step(.02,damage));
+    c=mix(c,vec3(.004),smoothstep(.96-.13*damage,.985-.13*damage,hit.w)*step(.02,damage));
+  }
+  if(!gl_FrontFacing&&abs(vWhat.z)>.5)c=vec3(.03,.026,.024);
+  float lit=sunlit(vWorld+n*.18),d=max(dot(n,uSun),0.);
+  vec3 ambient=mix(uHorizon*vec3(.22,.26,.27),uZenith*.45+uHorizon*.47,n.y*.5+.5);
+  vec3 colour=c*(uSunColour*d*lit+ambient+flashAt(vWorld)*vec3(1.2,.7,.3));
+  colour+=uSunColour*pow(max(dot(n,normalize(uSun+view)),0.),38.)*gloss*lit*.1;
+  #ifdef LINES
+  colour=c*(uSunColour*.4+uHorizon*.5);
+  #endif
+  gl_FragColor=vec4(inHaze(colour,vWorld),1.);
+  ${finish}
+}`
+
+const slots=['iPlace','iTurn','iState']
+/** All steel ships of a scene: two draws for each class and level of detail. */
+export function steelYard(scene,light,most,view,shadowView){
+  const kits=new Map()
+  function kit(name,detail){
+    const key=name+detail
+    if(kits.has(key))return kits.get(key)
+    const c=steel[name],{mesh,lines}=build(c,detail)
+    const uniforms={...light.uniforms,uLength:{value:c.L},uTop:{value:c.deck[0][1]}}
+    const store=Object.fromEntries(slots.map(s=>[s,new T.InstancedBufferAttribute(new Float32Array(most*8),4).setUsage(T.DynamicDrawUsage)]))
+    const part=(geometry,Kind,line)=>{
+      const g=new T.InstancedBufferGeometry()
+      for(const [k,a] of Object.entries(geometry.attributes))g.setAttribute(k,a)
+      g.setIndex(geometry.index)
+      for(const s of slots)g.setAttribute(s,store[s])
+      g.instanceCount=0
+      const o=new Kind(g,new T.ShaderMaterial({defines:line?{LINES:1}:{},uniforms:{...uniforms,uView:view},vertexShader:vertexShader(line),fragmentShader,side:T.DoubleSide}))
+      o.frustumCulled=false
+      scene.add(o)
+      return o
+    }
+    const made={store,hull:part(mesh,T.Mesh,false),rope:lines&&part(lines,T.LineSegments,true),count:0}
+    if(detail){
+      const {uShadow,uShadowFrom,...rest}=uniforms
+      made.cast=new T.Mesh(made.hull.geometry,new T.ShaderMaterial({uniforms:{...rest,uView:shadowView},vertexShader:vertexShader(false),side:T.DoubleSide,
+        fragmentShader:`varying vec3 vBody;flat varying vec3 vWhat;void main(){${cut}gl_FragColor=vec4(1.);}`}))
+      made.cast.frustumCulled=false
+    }
+    kits.set(key,made)
+    return made
+  }
+  return {
+    begin(){for(const k of kits.values())k.count=0},
+    /** half: 0 the whole ship, 1 only her fore part, -1 only her after part. aim: bearing of the target from the bow in radians, trained 0 to 1. */
+    add(name,detail,{x,y,z,q,half=0,aim=0,trained=0,damage=0}){
+      const k=kit(name,detail),i=k.count++
+      k.store.iPlace.setXYZW(i,x,y,z,half);k.store.iTurn.setXYZW(i,q.x,q.y,q.z,q.w);k.store.iState.setXYZW(i,aim,trained,damage,0)
+    },
+    end(){
+      for(const k of kits.values()){
+        for(const o of [k.hull,k.rope])if(o){o.geometry.instanceCount=k.count;o.visible=k.count>0}
+        if(k.count)for(const s of slots){k.store[s].clearUpdateRanges();k.store[s].addUpdateRange(0,k.count*4);k.store[s].needsUpdate=true}
+      }
+    },
+    casters:()=>[...kits.values()].filter(k=>k.cast&&k.count).map(k=>k.cast),
+    dispose(){for(const k of kits.values())for(const o of [k.hull,k.rope,k.cast])if(o){o.geometry.dispose();o.material.dispose()}}
+  }
+}
+
+/** Points on a steel ship in metres, for flags, guns, smoke and labels. */
+export function steelPoints(name){
+  const c=steel[name],{top}=hull(c),X=f=>(.5-f)*c.L,main=mounts(c).filter(m=>!m.battery||c.guns.length===0),fore=c.masts[0],aft=c.masts[1]||fore
+  const heavy=main.filter(m=>c.guns.length?gunTypes[m.type][0]>5.5:true)
+  return {length:c.L,beam:c.B,height:fore[1]*.72,deck:top(.5),small:!!c.small,german:!!c.german,
+    masts:[fore,aft,aft].map(([f,h])=>[X(f),h]),ensign:[X(aft[0])-3,mix(aft[1],top(aft[0]),.35)],staff:[X(1.004),top(.99)+(c.small?3:6)],jack:[[X(fore[0]),fore[1]*.8],[X(aft[0]),aft[1]*.8]],
+    funnels:c.funnels.map(([f,l,w,h])=>[X(f),h,Math.max(l,w)]),
+    guns:(heavy.length?heavy:main).map(m=>({x:m.x,y:m.y+gunTypes[m.type][2]*.55,z:m.z,dir:m.dir*rad,reach:gunTypes[m.type][6]*rad,out:gunTypes[m.type][0]*.42+gunTypes[m.type][4],size:gunTypes[m.type][5]*2}))}
+}

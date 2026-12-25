@@ -6,6 +6,8 @@ from Copernicus GLO-30 (https://copernicus-dem-30m.s3.amazonaws.com) for the box
 One unit of a chart is `metres`; x runs from `west`, y from `north`. Coast and hills are those of today, except where
 `sea` clears later harbours and `isles` (x, y, half width, half height, metres high) puts back what they swallowed. `shoals`
 are drawn on the chart and handed to the 3D view, `level` is the height of a lake, `marsh` joins scattered reeds to land, `lines` (a boom) on the chart only.
+Jutland covers a whole sea: `outline` takes its coast from ne_10m_land.geojson (Natural Earth, public domain) in the same
+folder, `degree` gives the metres of a degree of longitude and latitude, and a net of degrees is drawn. `miles` is the length of the scale.
 """
 import json
 import sys
@@ -108,6 +110,8 @@ CHARTS = {
                    isles=[(520, 690, 130, 34, 1.5), (330, 760, 90, 40, 1.5), (700, 790, 120, 26, 1.5)], names=[(830, 110, 'St Joseph Island'), (520, 740, 'Malheureux Islands')]),
     'penguin': dict(metres=10, height=860, west=-12.385, north=-37.02, ground=(-12.44, -37.14, -12.20, -36.98), title=['TRISTAN DA CUNHA', '23 March 1815'], at=(960, 80), rose=(170, 170), wind=202,
                     names=[(890, 700, 'Tristan da Cunha')]),
+    'jutland': dict(metres=245, height=1417, west=3.6, north=58.02, degree=(61200, 111300), outline=True, miles=20, title=['JUTLAND · SKAGERRAK', '31 May and 1 June 1916'], at=(180, 1290), rose=(150, 1080), wind=225,
+                    note='North Sea, west of Denmark', names=[(1146, 760, 'Denmark'), (1035, 1150, 'Horns Reef'), (900, 380, 'Jutland Bank'), (1140, 1300, 'Sylt'), (150, 700, 'North Sea')]),
 }
 K, SEA, INK = 3, (226, 226, 211), (62, 56, 46)
 FONT = '/usr/share/fonts/truetype/liberation/LiberationSerif-%s.ttf'
@@ -149,7 +153,17 @@ def draw(name, c, folder):
     shade = (np.asarray(grain, 'f4') / 255 - .5) * 7
     paper = np.asarray(SEA, 'f4') + shade[..., None]
     land = None
-    if 'west' in c:
+    if 'outline' in c:
+        flat = Image.new('L', (W, H))
+        spot = lambda p: ((p[0] - c['west']) * c['degree'][0] / c['metres'] * K, (c['north'] - p[1]) * c['degree'][1] / c['metres'] * K)
+        for shape in json.loads((folder / 'ne_10m_land.geojson').read_text())['features']:
+            g = shape['geometry']
+            for rings in [g['coordinates']] if g['type'] == 'Polygon' else g['coordinates']:
+                if any(-W < spot(q)[0] < 2 * W and -H < spot(q)[1] < 2 * H for q in rings[0]):
+                    for k, ring in enumerate(rings):
+                        ImageDraw.Draw(flat).polygon([spot(q) for q in ring], fill=0 if k else 1)
+        z = np.asarray(flat, 'f4')
+    elif 'west' in c:
         w, s, e, n = c['ground']
         field = np.fromfile(folder / (name + '.f32'), 'f4').reshape(round((n - s) * 3600), round((e - w) * 3600))
         ew, ns = 111320 * cos(radians(c['north'])), 110900
@@ -170,6 +184,7 @@ def draw(name, c, folder):
             field = np.maximum(field, np.where(r < 1, high * np.sqrt(np.clip(1.15 - r, 0, 1)), 0)).astype('f4')
         x, y = np.meshgrid((np.arange(W) + .5) / K, (np.arange(H) + .5) / K)
         z = sample(field, c['ground'], *place(x, y))
+    if 'west' in c:
         soft = np.asarray(Image.fromarray(np.where(z > .4, 255, 0).astype('u1')).filter(ImageFilter.GaussianBlur(3)), 'f4') / 255
         land = soft > .5
         high = blur(z, 5)
@@ -185,6 +200,7 @@ def draw(name, c, folder):
             paper += (np.asarray((96, 128, 134), 'f4') - paper) * line[..., None]
         small = flat.filter(ImageFilter.FIND_EDGES).filter(ImageFilter.MaxFilter(3))
         paper = np.where((np.asarray(small) > 90)[..., None], np.asarray(INK, 'f4'), paper)
+    if 'ground' in c:
         # Hills for the 3D view on a grid that goes beyond the chart: one letter a height, finer near the shore.
         nx, ny, x0, y0, x1, y1 = 200, 110, -320, -300, 1520, c['height'] + 260
         gridx, gridy = np.meshgrid(np.linspace(x0, x1, nx), np.linspace(y0, y1, ny))
@@ -208,6 +224,13 @@ def draw(name, c, folder):
             d.ellipse([(x - .7) * K, (y - .7) * K, (x + .7) * K, (y + .7) * K], fill=(*INK, 170))
     for path in c.get('lines', []):
         d.line([(x * K, y * K) for x, y in path], fill=(*INK, 230), width=2 * K)
+    if 'degree' in c:
+        for k in range(-1, 20):
+            for axis, at in ((0, spot((4 + k / 2, 0))[0]), (1, spot((0, 58 - k / 2))[1])):
+                if 9 * K < at < (W, H)[axis] - 9 * K:
+                    d.line([(at, 9 * K), (at, H - 9 * K)] if axis == 0 else [(9 * K, at), (W - 9 * K, at)], fill=(*INK, 60 if k % 2 == 0 else 28), width=K)
+                    if k % 2 == 0:
+                        d.text((at, 22 * K) if axis == 0 else (16 * K, at - 9 * K), f'{4 + k // 2}° E' if axis == 0 else f'{58 - k // 2}° N', font=font('Italic', 13), fill=INK, anchor='mm' if axis == 0 else 'lm')
     # A net of lines at the eight winds from the compass rose
     rose = c.get('rose', (1090, 110))
     for k in range(16):
@@ -234,10 +257,10 @@ def draw(name, c, folder):
     if 'note' in c:
         d.text((x * K, (y + 39) * K), c['note'], font=font('Italic', 11), fill=INK, anchor='mm')
     # One nautical mile in ten cables
-    mile, y = 1852 / c['metres'], y + (52 if 'note' in c else 40)
+    mile, y = 1852 * c.get('miles', 1) / c['metres'], y + (52 if 'note' in c else 40)
     for k in range(10):
         d.rectangle([(x - mile / 2 + k * mile / 10) * K, y * K, (x - mile / 2 + (k + 1) * mile / 10) * K, (y + 4) * K], fill=INK if k % 2 == 0 else (240, 236, 220), outline=INK)
-    d.text((x * K, (y + 13) * K), '1 nautical mile', font=font('Italic', 11), fill=INK, anchor='mm')
+    d.text((x * K, (y + 13) * K), '1 nautical mile' if 'miles' not in c else f"{c['miles']} nautical miles", font=font('Italic', 11), fill=INK, anchor='mm')
     for x, y, text in c.get('names', []):
         d.text((x * K, y * K), text, font=font('Italic', 15), fill=INK, anchor='mm')
     d.rectangle([4 * K, 4 * K, W - 4 * K, H - 4 * K], outline=INK, width=2 * K)

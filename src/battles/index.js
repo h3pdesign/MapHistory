@@ -107,7 +107,9 @@ export const battles=[
   {id:'gravelotte',year:1870,at:[6.018,49.127],name:['Gravelotte','Gravelotte'],date:['18 August 1870','18. August 1870'],place:['West of Metz, France','Westlich von Metz, Frankreich'],
     sides:['Prussia, Saxony and Hesse against France','Preußen, Sachsen und Hessen gegen Frankreich'],outcome:['The largest battle of the war. The Guard bleeds on the slope of Saint-Privat, but the French are shut up in Metz.','Die größte Schlacht des Krieges. Die Garde verblutet am Hang von Saint-Privat, doch die Franzosen werden in Metz eingeschlossen.']},
   {id:'sedan',year:1870,at:[4.94,49.702],name:['Sedan','Sedan'],date:['1 September 1870','1. September 1870'],place:['Ardennes, France','Ardennen, Frankreich'],
-    sides:['Prussia, Bavaria and Saxony against France','Preußen, Bayern und Sachsen gegen Frankreich'],outcome:['Two armies close a ring around Sedan. Napoleon III surrenders, and his empire falls three days later.','Zwei Armeen schließen den Ring um Sedan. Napoleon III. ergibt sich, drei Tage später fällt sein Kaiserreich.']}
+    sides:['Prussia, Bavaria and Saxony against France','Preußen, Bayern und Sachsen gegen Frankreich'],outcome:['Two armies close a ring around Sedan. Napoleon III surrenders, and his empire falls three days later.','Zwei Armeen schließen den Ring um Sedan. Napoleon III. ergibt sich, drei Tage später fällt sein Kaiserreich.']},
+  {id:'jutland',sea:true,year:1916,at:[6,56.7],name:['Jutland (Skagerrak)','Skagerrak (Jütland)'],date:['31 May and 1 June 1916','31. Mai und 1. Juni 1916'],place:['North Sea, west of Denmark','Nordsee, westlich von Dänemark'],
+    sides:['Britain against Germany','Großbritannien gegen Deutschland'],outcome:['250 ships meet in the largest naval battle of the First World War. Britain loses more ships and men, but the blockade of Germany holds.','250 Schiffe treffen in der größten Seeschlacht des Ersten Weltkriegs aufeinander. Die Briten verlieren mehr Schiffe und Männer, doch die Blockade Deutschlands bleibt.']}
 ]
 
 // Naval battles have the kind w. The battle that an event of History of the World describes, if it has its own page.
