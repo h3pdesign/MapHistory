@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build the map of the Native peoples of North America in public/natives. Needs Shapely 2.1 and pyshp.
 
-Usage: python3 scripts/natives.py SOURCES
+Usage: python3 scripts/natives.py SOURCES CELLS
+CELLS holds the catchments of scripts/catchments.py. With --texts only the texts change, and SOURCES is not read.
 SOURCES holds these files, each in its own folder
   fs/S_USA.TRIBALCEDEDLANDS.shp                    land cessions after Royce, US Forest Service (CC0)
   royce/royce-areas.csv                            their nations and dates, Wovoka.org, https://doi.org/10.5281/zenodo.23584965 (CC BY 4.0)
@@ -18,7 +19,7 @@ today.json holds
   lands   [name, first year on the map, longitude, latitude, rings] of the larger reservations and reserves
   small   [name, longitude, latitude] of the others
   ceded   [nations, year, longitude, latitude, width in degrees] of cessions and treaties
-Points count from the one before, in 1/1000 of a degree.
+Points count from the one before, in 1/1000 of a degree. detail.json has the lands for close views, in 1/10000.
 """
 import csv
 import json
@@ -27,12 +28,15 @@ import sys
 import time
 import warnings
 from pathlib import Path
+import numpy as np
 import shapefile
 import shapely
 from shapely import affinity
 from shapely.geometry import Polygon,box,shape
 from shapely.ops import unary_union
 from colonial import pack,parts
+from natural import Natural
+from shore import offshore
 
 warnings.filterwarnings('ignore')
 root=Path(__file__).resolve().parents[1]
@@ -362,7 +366,40 @@ def main():
             names='; '.join(nations.split('; ')[:2])+(' …' if nations.count(';')>1 else '')
             marks.append([names,year,round(spot[0],2),round(spot[1],2),round(big.area**.5,1)])
         write('today',{'lands':large,'small':small,'ceded':marks})
+    if '--texts' not in sys.argv:data['lands']=settle(data['lands'],Natural(sys.argv[2]))
     write('map',{**data,**texts})
+    close(data['lands'])
+def polygons(lands):
+    """[number of the row in lands, polygon] for each part. Holes were stored as rings of their own."""
+    pieces=[]
+    for n,(_,_,_,rows) in enumerate(lands):
+        area=Polygon()
+        for r in sorted((shapely.make_valid(Polygon(np.cumsum(np.array(r).reshape(-1,2),axis=0)/1000)) for r in rows if len(r)>7),key=lambda r:-r.area):area=area.symmetric_difference(r)
+        pieces+=[(n,p) for p in parts(area)]
+    return pieces
+# Here no source gives the limits of treaties, only the estimates in losses.
+QUEBEC=box(-74.5,44.5,-50,56)
+def settle(lands,natural):
+    """The estimates of land lost before the first cessions of 1784 meet along catchments, not in straight cuts."""
+    early=[(n,p) for n,p in polygons(lands) if lands[n][1]<1784 or QUEBEC.contains(p.representative_point())]
+    areas=[p for _,p in early]
+    whole=shapely.union_all(areas,grid_size=1e-5)
+    cell,piece=shapely.STRtree(areas).query(natural.cells,predicate='intersects')
+    share=shapely.area(shapely.intersection(natural.cells[cell],np.array(areas)[piece]))
+    best={}
+    for c,n,a in zip(cell,piece,share):
+        if a>best.get(c,(0,0))[0]:best[c]=(a,early[n][0])
+    won={}
+    for c,(_,n) in best.items():won.setdefault(n,[]).append(c)
+    for n in {n for n,_ in early}:
+        area=shapely.union_all(natural.cells[won.get(n,[])],grid_size=1e-6).intersection(whole)
+        lands[n][3]=[r for p in parts(area,6e-4) for r in rings([p.simplify(.004)])]
+    return [l for l in lands if l[3]]
+def close(lands):
+    """The same lands reaching out to sea, for close views on the coast of src/shore.js."""
+    pieces=polygons(lands)
+    grown=offshore([p for _,p in pieces])
+    write('detail',{'lands':[[*lands[n][:3],[pack(r.coords,10000) for i,g in zip((i for i,_ in pieces),grown) if i==n for p in parts(shapely.simplify(g,.002),1e-4) for r in (p.exterior,*p.interiors)]] for n in range(len(lands))]})
 def write(name,data):
     text=json.dumps(data,ensure_ascii=False,separators=(',',':'))
     (out/f'{name}.json').write_text(text)

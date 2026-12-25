@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Build the map of French history from Gaul to today. Needs shapely.
 
-Usage: python3 scripts/gallia.py SOURCES
+Usage: python3 scripts/gallia.py SOURCES [YEAR]
+With a YEAR it replaces only that stage. The stages of 962 to 1805 were made finer afterwards by borders.py and
+europe.py, which a full run would undo. The year 120 needs only ne_10m_land.geojson.
 SOURCES holds
   cliopatria.geojson    https://doi.org/10.5281/zenodo.24518977 (CC BY 4.0)
   ne_10m_land.geojson, ne_10m_admin_1_states_provinces.geojson  Natural Earth (public domain)
@@ -543,9 +545,14 @@ def read(file,fine=.004):
 def merged(shapes):return unary_union([s.buffer(.006,quad_segs=1) for s in shapes]).buffer(-.005,quad_segs=1) if shapes else Polygon()
 
 U=collections.defaultdict(list)
+def shores():
+    global COAST,LAND
+    COAST=unary_union([shape(f['geometry']).buffer(0).intersection(WINDOW.buffer(.5)) for f in json.load(open(source/'ne_10m_land.geojson'))['features']])
+    LAND=shapely.make_valid(COAST.simplify(.004))
+
 def prepare():
     """All pieces by their mark and name, and the outlines that the periods need."""
-    global DIOCESES,LAND,STATES,HOME
+    global DIOCESES,STATES,HOME
     for mark,file,key in (('p','provinces','nom'),('b','bailliages','chef_lieu'),('d','dioceses','nom')):
         for p,g in read(f'donnees/{file}/{file}_1789.geojson'):
             # Corsica is a piece of its own. Bailliages of the same town belong together.
@@ -568,9 +575,7 @@ def prepare():
         area=Polygon(v).buffer(0)
         U['x:'+k]=[area.intersection(HOME) if k=='occupied' else area.difference(HOME)]
     DIOCESES={k for k in U if k[:2]=='d:'}
-    global COAST
-    COAST=unary_union([shape(f['geometry']).buffer(0).intersection(WINDOW.buffer(.5)) for f in json.load(open(source/'ne_10m_land.geojson'))['features']])
-    LAND=shapely.make_valid(COAST.simplify(.004))
+    shores()
     STATES=[(p['Name'],p['FromYear'],p['ToYear'],g.intersection(WINDOW)) for p,g in read('cliopatria.geojson') if p['Type']=='POLITY' and p['Name'][0]!='(' and g.intersects(WINDOW)]
 
 def pieces(text,states,spent):
@@ -603,11 +608,12 @@ def period(job):
         found[label]=unary_union([found[label],area]) if label in found else area
     if year==120:
         # The provinces of the Roman map, which reach a little too far where the coast is coarse.
-        for name,_,_,_,shapes in json.loads((root/'public/rome/map.json').read_text())['provinces']:
+        rome=[json.loads((root/f'public/rome/{f}.json').read_text())['provinces'] for f in ('land','land-detail')]
+        for (name,*_),shapes in zip(*rome):
             area=[]
             for r in shapes:
                 x=y=0;ring=[]
-                for i in range(0,len(r),2):x+=r[i];y+=r[i+1];ring.append((x/1000,y/1000))
+                for i in range(0,len(r),2):x+=r[i];y+=r[i+1];ring.append((x/10000,y/10000))
                 area.append(Polygon(ring).buffer(0))
             whole=unary_union(area).intersection(WINDOW)
             if whole.area>.02:take((name,name,6),[whole])
@@ -759,6 +765,15 @@ if __name__=='__main__':
         if re.match(r'-?\d+\|',line):jobs.append([line])
         else:jobs[-1].append(line)
     jobs.insert(1,['120|-52|395'])
+    if len(sys.argv)>2:
+        # The Roman provinces need no French districts.
+        if sys.argv[2]=='120':shores();STATES=[]
+        else:prepare()
+        stage,fine=split(period(next(j for j in jobs if j[0].split('|')[0]==sys.argv[2])))
+        old=json.loads((root/'public/gallia/map.json').read_text())
+        old['periods']=[stage if p['year']==stage['year'] else p for p in old['periods']]
+        save(str(stage['year']),fine);save('map',old)
+        sys.exit()
     with ProcessPoolExecutor(3,initializer=prepare) as pool:done=list(pool.map(period,jobs))
     prepare()
     land=COAST.intersection(WINDOW)

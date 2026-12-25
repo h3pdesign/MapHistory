@@ -3,7 +3,7 @@ export default {
   author:'Natural Earth · Wikidata · MapHistory',credit:'Natural Earth / Wikidata / MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#history-of-the-united-states',
   area:{id:'ä',name:['History of the USA','Geschichte der USA'],view:[-97,38.5,4.2]},
   closeUps:[[-125,24,-66.5,49.5,480],[-74.1,40.6,-73.85,40.93,16000],[-71.2,42.27,-70.95,42.44,16000],[-77.15,38.8,-76.9,39.02,16000]],
-  span:[1565,2026],box:[-125,24.4,-66.8,49.4],routes:'usa',
+  lead:1,span:[1565,2026],box:[-125,24.4,-66.8,49.4],routes:'usa',
   related:['expansion','empire','britain','gallia','louis','pirates','sevenyears','revolution','france','napoleon','bolivar','russia','civilwar','inventions','naval','ww1','ww2'],
   load:()=>import('../kingdomMap.js').then(m=>draw=>m.kingdomMap(draw,'usa','usa',Infinity))
 }

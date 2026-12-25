@@ -32,6 +32,16 @@ test('neighbours are drawn by the map of the continent, others keep only what it
   // Where a map leads with its neighbours too, they stay.
   assert.ok(!byzantium.hides(at(28,41))&&medieval.has(at(28,41)))
 })
+test('the Roman map leads in its lands, but not after its time',()=>{
+  const list=()=>[layer('rome200',square(-10,30,40,52)),layer('gallia',square(0,44,6,50)),layer('britain',square(-8,50,2,60))]
+  const roman=list()
+  share(roman,120,20)
+  assert.ok(roman[1][1].cover.has(at(2,48))&&!roman[0][1].cover.has(at(2,48)))
+  assert.ok(roman[2][1].cover.has(at(0,51))&&!roman[2][1].cover.has(at(-3,57)))
+  const later=list()
+  share(later,500,20)
+  assert.ok(later[0][1].cover.has(at(2,48))&&!later[1][1].cover.has(at(2,48)))
+})
 test('a map whose time is over leads after the others',()=>{
   const list=[layer('hundred',square(0,46,4,50)),layer('gallia',square(0,44,6,50))]
   share(list,1465,20)

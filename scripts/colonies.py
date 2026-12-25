@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the map of all European colonies in public/colonies. Needs Shapely 2.1, NumPy and pyshp.
 
-Usage: python3 scripts/colonies.py SOURCES
+Usage: python3 scripts/colonies.py SOURCES CELLS
 SOURCES holds
   cliopatria.geojson    https://doi.org/10.5281/zenodo.24518977 (CC BY 4.0)
   ne_10m_land.geojson   Natural Earth (public domain)
@@ -12,6 +12,8 @@ public/expansion, see PARTS. src/colonialMap.js joins them. This script adds eve
 Lands that grew step by step follow Cliopatria for one year in each period of GROWTH. Elsewhere the borders of
 today stand for the colonies that became these countries, with the years in LANDS. Africa since 1800 comes from
 public/africastates, so run africastates.py first.
+In the Americas the areas come from the maps of the USA, Canada and the wars of independence. From 1831 to 1945 the independent
+states of Latin America stand beside the colonies. scripts/americas.py describes both, and CELLS.
 """
 import json
 import sys
@@ -20,12 +22,14 @@ import shapefile
 import shapely
 from shapely.geometry import Polygon,box,shape
 from shapely.ops import unary_union
+from americas import Americas
 from colonial import africa,build,fields,polities
 from sealanes import way
 
 root=Path(__file__).resolve().parents[1]
 source=Path(sys.argv[1])
 polity=polities(source)
+americas=Americas(source,sys.argv[2])
 units={}
 for r in shapefile.Reader(str(source/'ne_10m_admin_0_map_units.zip')).iterShapeRecords():
     units.setdefault(r.record['GEOUNIT'],[]).append(shapely.make_valid(shape(r.shape.__geo_interface__)))
@@ -36,6 +40,7 @@ powers=dict(S=['#c9962a','Spain','Spanien'],P=['#2b8a78','Portugal','Portugal'],
     B=['#c4504a','Britain','Großbritannien'],F=['#4470b5','France','Frankreich'],G=['#5c6068','Germany','Deutschland'],
     I=['#7d9f3a','Italy','Italien'],K=['#8a5a9e','Belgium','Belgien'],D=['#b0607f','Denmark','Dänemark'],
     W=['#4c9fc0','Sweden','Schweden'],R=['#5f7f62','Russian America','Russisch-Amerika'],
+    A=['#b7a888','Independent states of the Americas','Unabhängige Staaten Amerikas'],
     L=['#7a6a55','Local rulers and independent states','Einheimische Herrscher und unabhängige Staaten'])
 # Folder and the letters that its powers get here. Powers without a letter are left out.
 PARTS=[['expansion',dict(S='S',P='P',N='N',B='B',F='F',L='L')],['empire',dict(H='B',B='B',D='B',M='B')]]
@@ -96,14 +101,11 @@ states.append(('I',1912,1946,dodecanese,True))
 # Each holds until the next one.
 world=box(-180,-60,180,84)
 # Without Spain and Portugal and their nearest islands, which belong to HOME, without Africa and Timor.
-abroad=world.difference(unary_union([box(123,-10.5,127.5,-8),box(-10,36,5,44),box(-32,27.7,-13.3,40),box(-26,-36,52,37.6)]))
+abroad=world.difference(unary_union([box(-130,-57,-34,50),box(123,-10.5,127.5,-8),box(-10,36,5,44),box(-32,27.7,-13.3,40),box(-26,-36,52,37.6)]))
 gold_coast=box(-4,4,2,8)
 GROWTH=[
-    ('F','New France',box(-100,24,-50,62),'',1762,[1609,1612,1636,1645,1670,1677,1687,1700,1713,1721,1734,1752]),
     ('F','French Indochina',box(95,5,112,25),'',1939,[1860,1866,1885,1890,1895,1905,1908]),
     ('D','Danish Gold Coast',gold_coast,'',1849,[1659,1662,1734,1744]),
-    ('W','New Sweden',world,'',1654,[1640]),
-    ('R','Russian Empire',box(-180,50,-129.9,71.6),'',1866,[1799,1805,1821,1840,1850,1860]),
     ('S','(Spanish Empire)',abroad,'',1931,[1801,1803,1805,1809,1810,1811,1812,1814,1815,1818,1820,1821,1822,1823,1825,1826,1830,1885,1898,1900,1912,1922,1924,1926]),
     ('P','(Portuguese Empire)',abroad,'',1907,[1801,1809,1811,1815,1820,1822,1836,1856,1885,1890,1895]),
     ('P','(Portuguese Empire)',abroad,'',1911,[1908]),
@@ -114,8 +116,14 @@ for power,name,area,out,end,years in GROWTH:
     for i,year in enumerate(years):
         last=years[i+1]-1 if i+1<len(years) else end
         states.append((power,year,last,polity(name,year).intersection(area)))
-states+=[('W',1638,1639,polity('New Sweden',1640)),
-    ('F',1682,1762,polity('New France',1752).intersection(box(-100,24,-80,40)).difference(polity('New France',1677)))]
+# The Americas, but for the islands and coasts in LANDS.
+states+=americas.states('F','F')+americas.states('R','R')+americas.states('W','D',1638,1654,without=[a for f,l,s,a in americas.usa if s=='D' and f!=1638])
+states+=[('F',first,min(last,1762),area,True) for state,pale,first,last,area in americas.canada if state[4]==1 and first<1763]
+mexico=americas.countries['MEX']
+states+=americas.states('S','P',1801)+[('S',1801,1820,mexico,True),('S',1831,1898,americas.countries['CUB'].union(americas.countries['PRI']),True)]
+states+=americas.bolivars('S','S',1801)+americas.bolivars('P','L',1801)
+states+=[('A',1821,1830,mexico,True)]+americas.states('A','M')+americas.bolivars('A','RGVQPBCUYOZA')+americas.latin(polity,'A')
+states.append(('A',1902,1945,americas.countries['CUB'],True))
 
 # Africa since 1800, by africastates.py. The British lands there come with public/empire,
 # and those of Spain, Portugal and the Netherlands until 1800 with public/expansion.
@@ -155,14 +163,14 @@ for *head,line in fields((data/'colonies-lanes.txt').read_text(),7):
     lanes.append('|'.join([*head,' '.join(f'{x:.2f},{y:.2f}' for x,y in course)]))
 journeys='''F cartier cartier-2 baret laperouse durville
 R bering'''
-buttons=[p for p in powers if p!='L']
+buttons=[p for p in powers if p not in 'LA']
 folder='colonies'
 build(source,folder,[1415,2026],powers,buttons,home,'','','','',.03,.003)
 file=root/'public'/folder/'map.json'
 close=file.with_name('detail.json')
-own,own_close=(json.loads(f.read_text())['shapes'] for f in (file,close))
-build(source,folder,[1415,2026],powers,buttons,states,(data/'colonies-names.txt').read_text(),'\n'.join(posts),'\n'.join(lanes),journeys,.025,.002)
+own,own_close=(dict(home=d['shapes'],homeArcs=d['arcs']) for d in (json.loads(f.read_text()) for f in (file,close)))
+build(source,folder,[1415,2026],powers,buttons,states,(data/'colonies-names.txt').read_text(),'\n'.join(posts),'\n'.join(lanes),journeys,.03,.003)
 result=json.loads(file.read_text())
-result.update(home=own,parts=PARTS)
+result.update(own,parts=PARTS)
 file.write_text(json.dumps(result,ensure_ascii=False,separators=(',',':'))+'\n')
-close.write_text(json.dumps(dict(json.loads(close.read_text()),home=own_close),separators=(',',':'))+'\n')
+close.write_text(json.dumps(dict(json.loads(close.read_text()),**own_close),separators=(',',':'))+'\n')

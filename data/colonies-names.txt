@@ -123,3 +123,15 @@ Kalaallit|Kalaallit|-46,64.5||1415|1720|10
 Tlingit|Tlingit|-133,58||1700|1866|7
 Unangan|Unangan|-168,53.5||1700|1866|8
 Kalina and Arawak|Kalina und Arawak|-53,3.9||1500|1663|5
+Federal Republic of Central America|Zentralamerikanische Republik|-86.3,14.2||1831|1839|7
+Guatemala|Guatemala|-90.4,15.4||1840|1945|3
+Honduras|Honduras|-86.6,14.8||1840|1945|4
+El Salvador|El Salvador|-88.9,13.7||1840|1945|2.4
+Nicaragua|Nicaragua|-85.2,12.8||1840|1945|4
+Costa Rica|Costa Rica|-84.1,9.9||1840|1945|3
+Panama|Panama|-80.5,8.4||1903|1945|4
+Dominican Republic|Dominikanische Republik|-70.4,18.8||1844|1945|3
+Cuba|Kuba|-78.8,21.7||1902|1945|7
+Ecuador|Ecuador|-78.4,-1.4||1831|1945|4.5
+Paraguay|Paraguay|-57.2,-24.6||1831|1945|5
+Uruguay|Uruguay|-56,-32.8||1831|1945|4.5

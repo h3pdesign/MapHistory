@@ -5,7 +5,7 @@ Usage: python3 scripts/crusades.py SOURCES
 SOURCES is the folder that scripts/empires.py uses, with cliopatria.geojson and ne_10m_land.geojson.
 
 It writes public/crusades. The crusader states are drawn by hand below, because the source keeps them
-unchanged for generations. The neighbours come from Cliopatria and fill what the hand-drawn borders leave free.
+unchanged for generations. scripts/levant.py gives them their course along rivers and ridges, run it after a change to STATES. The neighbours come from Cliopatria and fill what the hand-drawn borders leave free.
 """
 import collections,gzip,json,re,sys
 from concurrent.futures import ProcessPoolExecutor
@@ -16,6 +16,7 @@ from shapely.geometry import Point,Polygon,box,shape
 from shapely.ops import Point,linemerge,polygonize,unary_union
 import empires
 from empires import JOIN,KNOWN,at,pack,parts,rings,smooth,source
+from realms import share
 
 root=Path(__file__).resolve().parents[1]
 # West and north of this the map fades, and other maps of the same time go on.
@@ -359,12 +360,49 @@ def neighbour(name,area,year):
         return [('Mamluk Sultanate',area.intersection(syria)),(name,area.difference(syria))]
     return [(name,area)]
 
+def courses():
+    """The way of the border from point to point, from data/crusader-borders.txt."""
+    found={}
+    for line in open(root/'data/crusader-borders.txt'):
+        ends,way=([at(p) for p in part.split()] for part in line.split('|'))
+        found[ends[0],ends[1]]=way;found[ends[1],ends[0]]=way[::-1]
+    return found
+
+def border(text):
+    points=[at(p) for p in text.split()]
+    ways=[COURSES.get(pair) for pair in zip(points,points[1:]+points[:1])]
+    if not any(ways):return Polygon(rounded(np.array(points)))
+    line=Polygon([q for p,way in zip(points,ways) for q in way or [p]])
+    # Where two pieces run back over each other a thin spur is left.
+    return max(parts(shapely.make_valid(line).buffer(-.002).buffer(.002)),key=lambda p:p.area)
+
+COURSES=courses()
+
 def states(year):
     """The lands drawn by hand, by name. scripts/venice.py puts its own in their place."""
     drawn=collections.defaultdict(list)
     for letter,since,until,text in (l.split('|') for l in STATES.splitlines()):
-        if int(since)<=year<=int(until):drawn[LATIN[letter]].append(Polygon(rounded(np.array([at(p) for p in text.split()]))))
+        if int(since)<=year<=int(until):drawn[LATIN[letter]].append(border(text))
     return drawn
+
+# South of the Euphrates the finer source follows single hills of open desert, with spikes. A calm line says as much.
+DESERT=Polygon([(37,35.7),(38.2,35.6),(39.5,35.1),(41,33.9),(44,31.3),(47.5,29.6),(47.5,25.5),(37,25.5)])
+def calm(line):
+    out=[]
+    inside=[p for p in parts(shapely.intersection(line,DESERT),'LineString') if p.length>.3]
+    if not inside:return line
+    for piece in inside:
+        points=np.array([piece.interpolate(t,normalized=True).coords[0] for t in np.linspace(0,1,max(8,int(piece.length/.03)))])
+        way=np.linspace(points[0],points[-1],len(points))
+        # Take the straight way off first, so that both ends stay where they are.
+        off=points-way;reach=min(24,len(points)-1)
+        full=np.concatenate([-off[reach:0:-1],off,-off[-2:-reach-2:-1]])
+        steps=np.arange(-reach,reach+1);weights=np.exp(-steps**2/(2*(reach/3)**2));weights/=weights.sum()
+        soft=np.stack([np.convolve(full[:,i],weights,'same')[reach:reach+len(points)] for i in (0,1)],1)
+        soft[0]=soft[-1]=0
+        out.append(shapely.LineString(way+soft))
+    rest=parts(shapely.difference(line,shapely.union_all([p.buffer(1e-7) for p in inside])),'LineString')
+    return shapely.line_merge(shapely.union_all([*out,*rest],grid_size=1e-5))
 
 def period(job):
     year,first,last=job
@@ -410,7 +448,7 @@ def period(job):
             entry[1]=entry[1].union(gain).buffer(0)
     near=own.boundary.buffer(.01) if drawn else Polygon();shapely.prepare(near)
     net=shapely.union_all([exact(a.boundary) for _,a in areas],grid_size=1e-4)
-    arcs=[l.simplify(.004) if near.contains(l.interpolate(.5,normalized=True)) else smooth(l).simplify(LINE) for l in parts(linemerge(net),'LineString')]
+    arcs=[l.simplify(.0015) if near.contains(l.interpolate(.5,normalized=True)) else calm(smooth(l)).simplify(LINE) for l in parts(linemerge(net),'LineString')]
     owners=[a for _,a in areas];shapely.prepare(owners)
     cells=[[] for _ in areas]
     for cell in polygonize(shapely.union_all(arcs,grid_size=1e-4)):
@@ -430,7 +468,7 @@ def period(job):
         spot=shapely.maximum_inscribed_circle(shown.simplify(.02 if shown.area<3 else .05),tolerance=.03).coords[0]
         # The Levant is drawn finer than the rest.
         levant=area.intersects(own) or kind
-        rows.append([en,de,round(spot[0],2),round(spot[1],2),0 if kind==9 else kind,shade,rings(area,.006 if levant and area.area<30 else .03,1000,.0008 if kind else .012)])
+        rows.append([en,de,round(spot[0],2),round(spot[1],2),0 if kind==9 else kind,shade,rings(area,.002 if levant and area.area<30 else .03,1000,.0008 if kind else .012)])
     rows.sort(key=lambda r:r[4])
     names=[[en,de,*at(where)] for a,b,en,de,where in (l.split('|') for l in PROVINCES.splitlines()) if int(a)<=year<=int(b)]
     print(year,[r[0] for r in rows if r[0]],flush=True)
@@ -450,5 +488,5 @@ if __name__=='__main__':
     for row in TOWNS.splitlines():
         rank,en,de,later,spaeter,where,kind,since=row.split('|')
         towns.append([int(rank),*at(where),en,de,later,spaeter,kind,*([int(since)] if since else [])])
-    save('map',dict(land=rings(land,.02,1000,.0015),periods=done,places=towns))
+    save('map',dict(land=rings(land,.02,1000,.0015),**share(done),places=towns))
     save('detail',dict(land=rings(land,.0012,10000,.00001)))

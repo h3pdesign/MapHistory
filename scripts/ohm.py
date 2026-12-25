@@ -8,6 +8,8 @@ Needs osmium and shapely 2.1, 5 GB of memory and about five minutes.
 
 "python3 scripts/ohm.py SOURCES baltic" writes SOURCES/ohm-baltic.geojson instead: the lands around the Baltic from the Elbe to
 Livonia until 1815, for the Teutonic Order and Prussia in borders.py.
+"python3 scripts/ohm.py SOURCES britain" writes SOURCES/ohm-britain.geojson: the borders of England, Scotland, Wales and Northern Ireland
+today with their course through the estuaries, for britain.py. Their lines are from OS Boundary-Line and the LSIB.
 "python3 scripts/ohm.py SOURCES east" writes SOURCES/ohm-east.geojson: the Balkans and Anatolia until 1922, for balkans.py.
 "python3 scripts/ohm.py SOURCES africa" writes SOURCES/ohm-africa.geojson: the states and colonies of Africa since 1780, for africastates.py.
 
@@ -67,4 +69,18 @@ def extract(source, region=REGION, name='ohm', end=1806, start=900, within=0):
     (source / f'{name}.geojson').write_text(json.dumps(dict(type='FeatureCollection', features=features), ensure_ascii=False), encoding='utf-8')
     print(len(features), 'boundaries')
 
-if __name__ == '__main__': extract(Path(sys.argv[1]), *((BALTIC, 'ohm-baltic', 1815) if 'baltic' in sys.argv else (EAST, 'ohm-east', 1923) if 'east' in sys.argv else (AFRICA, 'ohm-africa', 2100, 1780, .6) if 'africa' in sys.argv else ()))
+def britain(source):
+    """The lines that two countries of the British Isles share."""
+    import osmium
+    pairs = dict(scotland=(2874395, 2874396), wales=(2874395, 2697730), ulster=(2874715, 2873753))
+    file, members, ways, at = str(source / 'planet.osm.pbf'), {}, {}, {}
+    for r in osmium.FileProcessor(file, osmium.osm.RELATION).with_filter(osmium.filter.IdFilter({i for p in pairs.values() for i in p})):
+        members[r.id] = {m.ref for m in r.members if m.type == 'w'}
+    shared = {name: members[a] & members[b] for name, (a, b) in pairs.items()}
+    for w in osmium.FileProcessor(file, osmium.osm.WAY).with_filter(osmium.filter.IdFilter(set().union(*shared.values()))): ways[w.id] = [n.ref for n in w.nodes]
+    for n in osmium.FileProcessor(file, osmium.osm.NODE).with_filter(osmium.filter.IdFilter({n for w in ways.values() for n in w})): at[n.id] = n.lon, n.lat
+    features = [dict(type='Feature', geometry=mapping(unary_union([LineString([at[n] for n in ways[w]]) for w in sorted(found)])), properties=dict(name=name)) for name, found in shared.items()]
+    (source / 'ohm-britain.geojson').write_text(json.dumps(dict(type='FeatureCollection', features=features)))
+
+if __name__ == '__main__' and 'britain' in sys.argv: britain(Path(sys.argv[1]))
+elif __name__ == '__main__': extract(Path(sys.argv[1]), *((BALTIC, 'ohm-baltic', 1815) if 'baltic' in sys.argv else (EAST, 'ohm-east', 1923) if 'east' in sys.argv else (AFRICA, 'ohm-africa', 2100, 1780, .6) if 'africa' in sys.argv else ()))

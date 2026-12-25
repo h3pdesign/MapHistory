@@ -98,7 +98,7 @@ def inventory():
     for r in data('caliphates')['places']: add('caliphates',r[1],r[2],r[3:5],r[5] or 700)
     for m in('civilwar','revolution'):
         for r in data(m)['places']: add(m,r[1],r[2],[r[3]],year[m],r[4])
-    for m in('denmark','germany','korea','japan','usa','netherlands','switzerland'): # the shoguns share the places of Japan
+    for m in('denmark','germany','korea','japan','usa','netherlands','switzerland','australia'): # the shoguns share the places of Japan
         d=data(m)
         for r in d['towns']: add(m,r[3],r[4],r[5:7],r[1],'t')
         for r in d['sites']: add(m,r[4],r[5],r[6:8],r[2],'S'+r[0])
@@ -127,8 +127,8 @@ def inventory():
 PLACES=inventory()
 # What a site is, by the kind on its map. Towns, also those with walls, have no sort.
 GROUND=dict(t='t',n='n',p='y',z='z',b='p',f='F',q='q',h='h',o='o',x='x')
-SORTS=dict(hittites=dict(M='M',t='t'),britain=dict(m='s',b='b',c='c',a='a',f='f',i='i',p='k'),denmark=dict(Sf='d',Sg='g',Sc='c',Sm='a',Sb='B',ring='r',post='P'),germany=dict(Sf='d',Sg='f',Sc='c',Sm='a',Sb='B'),netherlands=dict(Sf='d',Sg='g',Sc='c',Sm='a',Sb='B',Sx='J'),switzerland=dict(Sf='d',Sc='c',Sm='a',Sb='B',Sx='J'),korea=dict(Sf='d',Sg='n',Sc='c',Sp='t',Sa='A'),japan=dict(Sf='d',Sg='n',Sc='c',Ss='t',Sp='t',Sm='a',Sx='J'),usa=dict(Sc='F',Sm='a',Ss='N'),
-    crusades=dict(f='c'),roses=dict(b='J',s='c',c='c',a='a'),india=dict(h='w',f='F',e='e'),africa=dict(r='t',n='n',x='x',s='S',g='G'),arctic=dict(Pr='R',Pw='W',Pd='D'),antarctica=dict(Pr='R',Pw='W',Pd='D'),**{m:GROUND for m in 'aztec inca maya mesopotamia egypt china'.split()})
+SORTS=dict(hittites=dict(M='M',t='t'),britain=dict(m='s',b='b',c='c',a='a',f='f',i='i',p='k'),denmark=dict(Sf='d',Sg='g',Sc='c',Sm='a',Sb='B',ring='r',post='P'),germany=dict(Sf='d',Sg='f',Sc='c',Sm='a',Sb='B'),netherlands=dict(Sf='d',Sg='g',Sc='c',Sm='a',Sb='B',Sx='J'),switzerland=dict(Sf='d',Sc='c',Sm='a',Sb='B',Sx='J'),korea=dict(Sf='d',Sg='n',Sc='c',Sp='t',Sa='A'),japan=dict(Sf='d',Sg='n',Sc='c',Ss='t',Sp='t',Sm='a',Sx='J'),usa=dict(Sc='F',Sm='a',Ss='N'),australia=dict(Sf='d',Sc='F',Sm='a',Sx='J',Ss='N'),
+    crusades=dict(f='c'),roses=dict(b='J',s='c',c='c',a='a'),india=dict(h='w',f='F',e='e'),africa=dict(r='t',n='n',x='x',s='S',g='G'),arctic=dict(Pr='R',Pw='W',Pd='D',Pm='i'),antarctica=dict(Pr='R',Pw='W',Pd='D'),**{m:GROUND for m in 'aztec inca maya mesopotamia egypt china'.split()})
 NAMED={'Heuneburg':'H','Oppidum of Manching':'d','Walhalla':'M','Hermann Monument':'M','Helmstedt–Marienborn crossing':'C','Point Alpha':'C','Glienicke Bridge':'C','Stasi prison Hohenschönhausen':'C','Kanhave Canal':'d','Dolaucothi':'q','Uppåkra':'g','Onyeo Mountain (Jolbon)':'g','Sanggyeong, capital of Balhae':'g','Junggyeong of Balhae':'g','Dolmens of Gochang':'n','Dolmens of Hwasun':'n','Dolmens of Ganghwa':'n',
     'Iwami silver mine':'q','Sado gold mine':'q','Hashima coal mine':'q','Ashio copper mine':'q','Tomioka silk mill':'i','Fukushima Daiichi nuclear plant':'i','Kansai airport':'i','Dejima':'P','Choryang Waegwan, Japanese house in Busan':'P','Goryōkaku fort':'F','Ōno fort':'F',
     'Fort Taga':'F','Fort Akita':'F','Fort Isawa':'F','Fort Shiwa':'F','Shōka Sonjuku school in Hagi':'M','Ōyu stone circles':'s','Ōdai Yamamoto':'s','Sannai-Maruyama':'s','Yoshinogari':'s',
@@ -422,6 +422,8 @@ def dates(p):
     if read: return [read]
     # Our own years for sites of the Netherlands and Switzerland. The databases give those of the town or village around them.
     if p['map'] in('netherlands','switzerland') and p['kind']!='t': return [['e' if p['kind'] in('Sc','Sm','Sb') else 'd',p['since'],9,int(p['since']<600 or p['since']<1450 and p['since']%10==0),'d']]
+    # Our own years for Australia too. The databases often have the year of a council there.
+    if p['map']=='australia': return [['f' if p['kind']=='t' else 'e' if p['kind'] in('Sc','Sm') else 'd',p['since'],9,int(p['since']<1600),'d']]
     # A town of the same name is not a prehistoric site.
     if p['kind']=='Sf' or p['map']=='britain' and p['kind'] in('m','b'): return [['d',p['since'],9,1,'d']] if p['since']>-9000 or p['kind']=='Sf' else [['d',text[3],9,1,text[2]]] if text and len(text)>3 else []
     group=[p]+[q for q in GROUPS[root(p['k'])] if q is not p]; old=p['map'] in ANCIENT

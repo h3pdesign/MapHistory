@@ -11,6 +11,7 @@ the bounds of all buildings of today, and london_1893 those of about 1893 from h
 stonehenge_land has the stones, stonehenge_aerial.geojson the earthworks of Historic England's aerial mapping (layer HE_AIM_data,
 Open Government Licence) in the box -1.90,51.155,-1.755,51.215.
 In dubai_ and abudhabi_ the names are the English ones, motorways count as primary and the metro as light_rail.
+In marrakesh_ the Arabic part of names in two scripts is left out, and the building at -7.9956,31.63123 (Bab Doukkala Mosque) has no name.
 With names of cities after SOURCES only these and the sites are built. Without the extracts of the sites those files stay as they are. Needs pyarrow, numpy and Shapely.
 
 A line in a city file holds
@@ -335,6 +336,8 @@ CITIES = {
     'newyork': [-74.05, 40.66, -73.9, 40.88],
     'boston': [-71.148, 42.312, -71.002, 42.394],
     'washington': [-77.1, 38.842, -76.95, 38.972],
+    'sydney': [151.172, -33.895, 151.246, -33.837],
+    'marrakesh': [-8.038, 31.582, -7.947, 31.658],
     'constantinople': ('ist', [28.90, 40.98, 29.01, 41.05]),
     'athens': ('ath', [23.615, 37.92, 23.75, 37.995]),
     'sparta': ('spa', [22.405, 37.03, 22.46, 37.095]),
