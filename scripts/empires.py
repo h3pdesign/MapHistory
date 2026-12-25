@@ -410,7 +410,7 @@ def rings(g,tolerance,unit,least):
 def at(text):return tuple(map(float,text.split(',')))
 def smooth(line):
     # Lines with close points are fine already.
-    if len(line.coords)>3 and line.length/len(line.coords)<.03:return line.simplify(.002)
+    if len(line.coords)>3 and line.length/len(line.coords)<.08:return line.simplify(.002)
     points=np.array(line.simplify(.07).coords)
     for _ in range(2):
         if len(points)<3:break
@@ -445,18 +445,19 @@ def period(job):
         found[label if label[0] else (name,'',9)].append(area)
     areas,used=[],None
     for label,shapes in sorted(found.items(),key=lambda s:sum(a.area for a in s[1])):
-        area=unary_union([s.buffer(.004) for s in shapes]).buffer(0)
-        if used:area=area.difference(used)
-        used=unary_union([used,area]) if used else area
+        area=unary_union([s.buffer(.004,join_style='mitre') for s in shapes]).buffer(-.004,join_style='mitre')
+        area=unary_union(parts(shapely.set_precision(shapely.make_valid(area),1e-5)))
+        if used:area=area.difference(used,grid_size=1e-5)
+        used=shapely.union(used,area,grid_size=1e-5) if used else area
         areas.append([label,area])
     # Carry each area out to sea and over the strip of land the general coast of the source leaves free.
-    open_=unary_union([window.difference(land),land.boundary.simplify(.03).buffer(.16,quad_segs=1)]).difference(used)
+    open_=unary_union([window.difference(land),land.boundary.simplify(.03).buffer(.16,quad_segs=1)]).difference(used,grid_size=1e-5)
     for entry in areas:
-        gain=entry[1].buffer(.4,quad_segs=2).intersection(open_)
-        open_=open_.difference(gain)
-        entry[1]=entry[1].union(gain).buffer(.003,quad_segs=1).buffer(-.003,quad_segs=1)
+        gain=unary_union(parts(entry[1].simplify(.03).buffer(.4,quad_segs=2).intersection(open_,grid_size=1e-5)))
+        open_=open_.difference(gain,grid_size=1e-5)
+        entry[1]=entry[1].union(gain,grid_size=1e-5).buffer(.003,join_style='mitre').buffer(-.003,join_style='mitre')
     # Round the borders, which the source draws as steps of its grid.
-    net=unary_union([a.boundary for _,a in areas])
+    net=shapely.union_all([a.boundary for _,a in areas],grid_size=1e-4)
     arcs=[smooth(l) for l in parts(linemerge(net),'LineString')]
     owners=[a for _,a in areas];shapely.prepare(owners)
     cells=[[] for _ in areas]
@@ -466,7 +467,7 @@ def period(job):
         if owner is not None and cell.area>.004:cells[owner].append(cell)
     done,rows,led=[],[],[]
     kept=[(label,unary_union(c)) for (label,_),c in zip(areas,cells) if c]
-    exact,wide=[dict(zip(kept_keys,shapely.coverage_simplify(list(shapes),t))) for kept_keys,shapes in [zip(*kept)] for t in (.003,.024)]
+    exact,wide=[dict(zip(kept_keys,shapely.coverage_simplify(list(shapes),t))) for kept_keys,shapes in [zip(*kept)] for t in (.003,.055)]
     for label,area in kept:
         near=area.buffer(.08)
         taken=collections.Counter(t for t,a in done if a.intersects(near))
@@ -477,16 +478,17 @@ def period(job):
         if kind==9 or shown.area<(.02 if kind else .9):en=de=''
         # The middle of the widest place keeps the name on land.
         spot=shapely.maximum_inscribed_circle(shown.simplify(.05),tolerance=.1).coords[0]
-        rows.append([en,de,round(spot[0],2),round(spot[1],2),0 if kind==9 else kind,shade,rings(wide[label],0,1000,.012),rings(exact[label],0,1000,.0003)])
-        if leads(label,area.intersection(land)):led.append(area.intersection(land))
+        rows.append([en,de,round(spot[0],2),round(spot[1],2),0 if kind==9 else kind,shade,rings(wide[label],0,100,.025),rings(exact[label],0,1000,.0003)])
+        # Small pieces of other realms, such as Genoa's islands, would leave holes.
+        led+=[p for p in parts(area.intersection(land)) if leads(label,area.intersection(land)) or p.area<1.5 and ZONE.contains(p)]
     rows.sort(key=lambda r:r[4])
     names=[[en,de,*at(where)] for y,en,de,where in (l.split('|') for l in PROVINCES[folder].splitlines()) if int(y)==year]
     arcs,refs=cut([r for row in rows for r in row[7]])
     refs=iter(refs)
     save(folder,str(year),dict(lines=arcs,realms=[[next(refs) for _ in row.pop()] for row in rows]))
-    cover=unary_union(led).buffer(.06,quad_segs=2).simplify(.03) if led and (folder=='ottoman')==(year>1453) else shapely.Polygon()
+    cover=unary_union(led).buffer(.06,quad_segs=2).simplify(.05) if led and (folder=='ottoman')==(year>1453) else shapely.Polygon()
     print(folder,year,len(rows),'realms',flush=True)
-    return dict(cover=rings(cover,0,1000,.02),year=year,first=first,last=last,realms=rows,provinces=names)
+    return dict(cover=rings(cover,0,100,.02),year=year,first=first,last=last,realms=rows,provinces=names)
 
 def save(folder,name,data):
     out=root/'public'/folder;out.mkdir(exist_ok=True)
@@ -500,6 +502,11 @@ def realms():
     prepare()
     for folder in PERIODS:
         land=LAND.intersection(WINDOW[folder])
+        periods=[d for (f,_),d in zip(jobs,done) if f==folder]
+        # Outlines that stay the same from one date to another stand in the file once. The realms hold their numbers.
+        known={}
+        for p in periods:
+            for r in p['realms']:r[6]=[known.setdefault(tuple(ring),len(known)) for ring in r[6]]
         towns=[]
         for row in TOWNS.splitlines():
             rank,en,de,later,spaeter,where,kind=row.split('|')
@@ -510,7 +517,7 @@ def realms():
             show=folder=='byzantium' or en not in OTTOMAN_ONLY
             x,y=at(where)
             if WINDOW[folder].contains(Point(x,y)):towns.append([int(rank),x,y,*a,*(('','') if same or not show else b),kind])
-        save(folder,'map',dict(land=rings(land,.02,1000,.0015),periods=[d for (f,_),d in zip(jobs,done) if f==folder],places=towns))
+        save(folder,'map',dict(land=rings(land,.02,1000,.0015),shapes=list(map(list,known)),periods=periods,places=towns))
         save(folder,'detail',dict(land=rings(land,.0012,10000,.00001)))
 
 if __name__=='__main__':

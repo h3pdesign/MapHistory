@@ -134,7 +134,12 @@ def terrain():
     dy, dx = np.gradient(even)
     yy, yx = np.gradient(dy); xy, xx = np.gradient(dx)
     fall = np.clip(((xx + yy) / 2 - np.hypot((xx - yy) / 2, xy)) * -1 / 14, 0, 1)
-    cost = 1 + 2.5 * ranges + 9 * fall
+    # In plains the low watersheds count, measured against the land around them, or a border would run straight there.
+    even = smooth(1.2)
+    dy, dx = np.gradient(even)
+    yy, yx = np.gradient(dy); xy, xx = np.gradient(dx)
+    low = np.maximum(np.hypot((xx - yy) / 2, xy) - (xx + yy) / 2, 0)
+    cost = 1 + 2.5 * ranges + 9 * fall + 5 * np.clip(low / (ndimage.gaussian_filter(low, 6 / KM) + .3) - .6, 0, 1.4)
     streams = np.zeros((HEIGHT, WIDTH), np.uint8)
     rivers = [(f['properties'], shape(f['geometry'])) for f in json.load(open(source / 'ne_10m_rivers_lake_centerlines.geojson'))['features'] if f['geometry']]
     near = box(WEST, SOUTH, EAST, NORTH)
