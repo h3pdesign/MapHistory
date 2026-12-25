@@ -12,10 +12,10 @@ test('the groups of polar expeditions name journeys of the archive in their year
 })
 test('sea ice stays inside its hemisphere',async()=>{
   for(const [file,north] of [['arctic',true],['antarctica',false]]){
-    const {ice}=await read(file+'/map.json')
+    const {ice,unit=100}=await read(file+'/map.json')
     for(const [fill] of Object.values(ice))for(const ring of fill){
       let lat=0
-      for(let i=1;i<ring.length;i+=2){lat+=ring[i];assert.ok(north?lat>=4000&&lat<=9000:lat<=-4000&&lat>=-9000)}
+      for(let i=1;i<ring.length;i+=2){lat+=ring[i];assert.ok(north?lat>=40*unit&&lat<=90*unit:lat<=-40*unit&&lat>=-90*unit)}
     }
   }
 })
