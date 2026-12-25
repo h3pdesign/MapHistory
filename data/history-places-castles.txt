@@ -25,3 +25,24 @@ CaFrederiksborg 12.30123 55.93505 Frederiksborg Castle~Schloss Frederiksborg
 CaNeuschwanstein 10.74969 47.55754 Neuschwanstein Castle~Schloss Neuschwanstein
 CaMarksburg 7.6495 50.272 Marksburg
 CaEileandonan -5.51622 57.27388 Eilean Donan
+CaHammerstein 7.3576 50.4709 Hammerstein Castle~Burg Hammerstein
+CaKaiserswerth 6.7318 51.2995 Imperial palace of Kaiserswerth~Kaiserpfalz Kaiserswerth
+CaReichenstein 7.8535 50.0051 Reichenstein Castle~Burg Reichenstein
+CaMaeuseturm 7.8804 49.9721 Mouse Tower~Mäuseturm
+CaBoppard 7.5935 50.2327 Electoral Castle, Boppard~Kurfürstliche Burg, Boppard
+CaMaus 7.6964 50.1719 Maus Castle~Burg Maus
+CaZons 6.8511 51.1198 Friedestrom Castle, Zons~Burg Friedestrom, Zons
+CaRheinfelden 7.7896 47.5547 Stein of Rheinfelden~Stein zu Rheinfelden
+CaVaduz 9.5244 47.1396 Vaduz Castle~Schloss Vaduz
+CaGutenfels 7.7654 50.0877 Gutenfels Castle~Burg Gutenfels
+CaGodesburg 7.1505 50.6851 Godesburg
+CaDrachenfels 7.2102 50.6650 Drachenfels Castle~Burg Drachenfels
+CaAmerongen 5.4585 51.9954 Amerongen Castle~Kasteel Amerongen
+CaEhrenfels 7.8801 49.9755 Ehrenfels Castle~Burg Ehrenfels
+CaKoblenzSchloss 7.6023 50.3556 Electoral Palace, Koblenz~Kurfürstliches Schloss, Koblenz
+CaKatz 7.7240 50.1521 Katz Castle~Burg Katz
+CaRheinstein 7.8585 49.9936 Rheinstein Castle~Burg Rheinstein
+CaRolandseck 7.2043 50.6403 Rolandseck Castle~Burg Rolandseck
+CaDrachenburg 7.2063 50.6687 Drachenburg~Schloss Drachenburg
+CaStahleck 7.7655 50.0579 Stahleck Castle~Burg Stahleck
+CaDoornenburg 5.9991 51.8939 Doornenburg Castle~Kasteel Doornenburg
