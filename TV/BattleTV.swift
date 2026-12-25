@@ -65,6 +65,18 @@ struct Battle: Decodable {
         static let steps=20
         let printed:Double
         let keep:[[Double]]
+        /// What to show of a wide sea: time, centre and width in units of the plan. Without it, the whole plan.
+        let frames:[[Double]]?
+        /// Size of the ships against that on other plans.
+        let ink:Double?
+        func frame(_ t:Double)->(x:Double,y:Double,wide:Double)? {
+            guard let frames,let last=frames.last else {return nil}
+            guard let j=frames.firstIndex(where:{ $0[0]>t }) else {return (last[1],last[2],last[3])}
+            let b=frames[j]
+            guard j>0 else {return (b[1],b[2],b[3])}
+            let a=frames[j-1],k=(t-a[0])/(b[0]-a[0]),s=k*k*(3-2*k)
+            return (a[1]+(b[1]-a[1])*s,a[2]+(b[2]-a[2])*s,a[3]*pow(b[3]/a[3],s))
+        }
     }
     struct Notes:Decodable {let strength,loss:[String]}
     let start,gain,height:Double
@@ -103,6 +115,9 @@ final class BattleModel {
     /// Sea battles open in 3D. The choice stays from battle to battle.
     var deep=true {didSet {if deep {original=false};SeaSound.shared.show(sailing)}}
     var names=true
+    /// The map keeps to the fleets of a wide sea until it is moved.
+    @ObservationIgnored private var following=true
+    @ObservationIgnored var stage=CGSize.zero
     private(set) var progress=0.0
     var playing=false
     var speed=1.0
@@ -123,7 +138,7 @@ final class BattleModel {
         let raised=ProStore.shared.hasPro && (battle==nil || battle?.sea != nil || camera.raised)
         if let next {info=next}
         else if battle != nil {return}
-        playing=false;progress=0;selected=nil;original=false
+        playing=false;progress=0;selected=nil;original=false;following=true
         battle=CollectionFiles.read("battle-"+info.id)
         guard let battle else {return}
         dem=Elevation("battle-"+info.id,battle.grid)
@@ -146,7 +161,18 @@ final class BattleModel {
         selected=i
         if sailing,let i {scene?.look(ship:i)}
     }
-    func seek(_ value:Double) {playing=false;original=false;progress=min(end,max(0,value))}
+    func seek(_ value:Double) {
+        playing=false;original=false;progress=min(end,max(0,value))
+        // A phase from the list brings the view back to the fleets.
+        if value==value.rounded() {following=true;watch(flying:true)}
+    }
+    /// Shows the part of a wide sea where the fleets are.
+    private func watch(flying:Bool=false) {
+        guard following,!sailing,!original,let battle,let frame=battle.sea?.frame(time),stage.height>0 else {return}
+        let whole=TerrainCamera(aspect:1200/battle.height).scale(stage)
+        let at=CGPoint(x:frame.x/1200,y:frame.y/battle.height),zoom=min(stage.width,stage.height*1.35)/frame.wide*battle.height/whole
+        if flying {camera.fly { $0.center=at;$0.zoom=zoom }} else {camera.track(at,zoom:zoom)}
+    }
     func step(_ by:Int) {seek(by>0 ? floor(progress)+1:ceil(progress)-1)}
     func toggle() {
         original=false
@@ -156,19 +182,24 @@ final class BattleModel {
     func tick(_ dt:Double,_ input:PadInput) {
         if input.step != 0 {step(input.step)}
         if playing {
-            progress=min(end,progress+dt*speed/(battle?.sea==nil ? 5.5:sailing ? 24:9))
+            progress=min(end,progress+dt*speed/(battle?.sea==nil ? 5.5:sailing ? (scene?.plan.pace ?? 24000)/1000:9))
             if progress>=end {playing=false}
         }
-        if sailing,let scene {scene.tick(dt,input,time:time,playing:playing)} else {camera.advance(dt,input)}
+        if sailing,let scene {scene.tick(dt,input,time:time,playing:playing)}
+        else {
+            if input.move != .zero || input.turn != .zero || input.zoom != 0 {following=false}
+            watch()
+            camera.advance(dt,input)
+        }
     }
     func nudge(_ dx:Double,_ dy:Double) {
-        if sailing {scene?.turn(dx*15,-dy*7)} else {camera.nudge(dx,dy)}
+        if sailing {scene?.turn(dx*15,-dy*7)} else {following=false;camera.nudge(dx,dy)}
     }
     func zoom(by k:Double) {
-        if sailing {scene?.zoom(by:k)} else {camera.zoom(by:k)}
+        if sailing {scene?.zoom(by:k)} else {following=false;camera.zoom(by:k)}
     }
     func reset() {
-        if sailing {scene?.follow()} else {camera.reset()}
+        if sailing {scene?.follow()} else if battle?.sea?.frames != nil {following=true;watch(flying:true)} else {camera.reset()}
     }
     func project(_ p:CGPoint,in size:CGSize)->CGPoint? {
         guard let battle,let dem else {return nil}
@@ -268,7 +299,7 @@ struct BattleTV: View {
             }
         } stage: {
             Battlefield(model:model,image:image,crosshair:full && (!model.playing || model.sailing && model.scene?.follows==false),tr:tr)
-                .onGeometryChange(for:CGSize.self) { $0.size } action: { stage=$0 }
+                .onGeometryChange(for:CGSize.self) { $0.size } action: { stage=$0;model.stage=$0 }
                 .overlay(alignment:.topTrailing) {
                     if let battle=model.battle,let i=model.selected {
                         UnitCard(model:model,battle:battle,index:i,tr:tr,interactive:!full).padding(28).padding(.top,full ? 30:0)
@@ -285,7 +316,7 @@ struct BattleTV: View {
                     if !model.pick(in:stage) {
                         if model.sailing {
                             if model.scene?.closest==true {model.reset()} else {model.zoom(by:1.7)}
-                        }else if model.camera.target.zoom>=SheetCamera.zooms.upperBound*0.99 {model.camera.reset()} else {model.camera.zoom(by:1.7)}
+                        }else if model.camera.target.zoom>=SheetCamera.zooms.upperBound*0.99 {model.reset()} else {model.zoom(by:1.7)}
                     }
                 } hold: {model.zoom(by:1/1.7)} exit: {
                     if model.selected != nil {model.selected=nil} else {full=false}
@@ -303,6 +334,7 @@ struct BattleTV: View {
             // Checks can open a moment directly, for example with -phase 7.5 -play YES -full YES.
             let check=UserDefaults.standard
             if check.object(forKey:"phase") != nil {model.seek(check.double(forKey:"phase"))}
+            if check.object(forKey:"deep") != nil {model.deep=check.bool(forKey:"deep")}
             if check.bool(forKey:"play") {model.playing=true}
             if check.bool(forKey:"full") {full=true}
             #endif
@@ -344,6 +376,7 @@ private struct Battlefield: View {
             if let battle=model.battle,model.sailing,let scene=model.scene {
                 let frame=scene.frame
                 SeaPicture(scene:scene,frame:frame)
+                if frame>0,scene.veil>0 {Color.black.opacity(scene.veil)}
                 Canvas { ctx,size in
                     if frame>0 {names(&ctx,size,battle,scene)}
                     if crosshair {drawCrosshair(&ctx,size)}
@@ -372,10 +405,14 @@ private struct Battlefield: View {
             let tone=BattleTone.named(tone).paper,bare=tone.x==tone.y && tone.y==tone.z ? SIMD3<Float>(0.965,0.937,0.878):.one,c=tone*bare
             ctx.fill(paper,with:.color(Color(red:Double(c.x),green:Double(c.y),blue:Double(c.z)).opacity(min(1,abs(t-sea.printed)*3))),style:FillStyle(eoFill:true))
         }
+        let wide=battle.sea?.frames != nil
         for unit in battle.troops {
-            guard let a=unit.position(t-0.35),let b=unit.position(t),hypot(a.x-b.x,a.y-b.y)>(battle.sea==nil ? 20:6) else {continue}
+            guard let a=unit.position(t-0.35),let b=unit.position(t),hypot(a.x-b.x,a.y-b.y)>(battle.sea==nil ? 20:wide ? 1:6) else {continue}
             var path=Path()
-            path.move(to:point(a.x,a.y));path.addLine(to:point(b.x,b.y))
+            path.move(to:point(a.x,a.y))
+            // Over a wide sea the way of the last minutes bends.
+            if wide {for back in [0.28,0.21,0.14,0.07] {if let p=unit.position(t-back) {path.addLine(to:point(p.x,p.y))}}}
+            path.addLine(to:point(b.x,b.y))
             ctx.stroke(path,with:.color(.white.opacity(0.7)),style:StrokeStyle(lineWidth:6,dash:[9,7]))
             ctx.stroke(path,with:.color(colors[unit.army]),style:StrokeStyle(lineWidth:4,dash:[9,7]))
         }
@@ -413,7 +450,8 @@ private struct Battlefield: View {
         if battle.sea != nil {ships(&ctx,size,battle,t,colors,point)} else {units(&ctx,battle,t,colors,point)}
     }
     private static let bows:[String:(Double,Double)]=["Three-decker":(11,3.2),"Two-decker":(9.6,2.8),"Frigate or brig":(7.4,2.1),"Gunboat or boat":(4.6,1.5),"Hulk or battery":(7.6,2.7),"Fort":(7,5),"Battleship":(12,2.7),"Battlecruiser":(13,2.4),"Cruiser":(9,1.5),"Destroyer or torpedo boat":(6,0.95)]
-    private static let steel:Set<String>=["Battleship","Battlecruiser","Cruiser","Destroyer or torpedo boat"]
+    /// Steel ships have turrets instead of masts.
+    private static let turrets:[String:[Double]]=["Battleship":[0.66,0.44,-0.44,-0.66],"Battlecruiser":[0.62,0.4,-0.6],"Cruiser":[0.6,-0.62],"Destroyer or torpedo boat":[]]
     /// Ships from above with their heading, and as many names as fit, the most important first.
     /// The names of the nearest ships in 3D, the most important first.
     private func names(_ ctx:inout GraphicsContext,_ size:CGSize,_ battle:Battle,_ scene:SeaScene) {
@@ -434,7 +472,7 @@ private struct Battlefield: View {
     private func ships(_ ctx:inout GraphicsContext,_ size:CGSize,_ battle:Battle,_ t:Double,_ colors:[Color],_ point:(Double,Double)->CGPoint) {
         let o=point(0,0),unit=point(1200,0),k=hypot(unit.x-o.x,unit.y-o.y)/1200,yaw=model.camera.view.yaw
         // About the same size on every scale, but never longer than the room between two ships allows.
-        let ink=min(1.3,max(0.5,1.8/k))*k
+        let ink=min(1.3,max(0.5,1.8/k))*k*(battle.sea?.ink ?? 1)
         var boxes:[CGRect]=[],here:[Int:CGPoint]=[:]
         for (i,ship) in battle.troops.enumerated() {
             guard let (raw,heading)=ship.course(t),let (a,b)=Self.bows[ship.type] else {continue}
@@ -447,7 +485,8 @@ private struct Battlefield: View {
             hull.addQuadCurve(to:CGPoint(x:a*0.35,y:-b),control:CGPoint(x:-a*0.3,y:-b*1.1));hull.addQuadCurve(to:CGPoint(x:a,y:0),control:CGPoint(x:a*0.8,y:-b*0.7))
             hull.addQuadCurve(to:CGPoint(x:a*0.35,y:b),control:CGPoint(x:a*0.8,y:b*0.7));hull.addQuadCurve(to:CGPoint(x:-a,y:b*0.72),control:CGPoint(x:-a*0.3,y:b*1.1))
             hull.closeSubpath()
-            if !Self.steel.contains(ship.type) {for x in [0.42,-0.05,-0.55] {masts.move(to:CGPoint(x:a*x,y:-b*1.5));masts.addLine(to:CGPoint(x:a*x,y:b*1.5))}}
+            if let turrets=Self.turrets[ship.type] {for x in turrets {masts.move(to:CGPoint(x:a*x-1,y:0));masts.addLine(to:CGPoint(x:a*x+1,y:0))}}
+            else {for x in [0.42,-0.05,-0.55] {masts.move(to:CGPoint(x:a*x,y:-b*1.5));masts.addLine(to:CGPoint(x:a*x,y:b*1.5))}}
             let place=CGAffineTransform(scaleX:ink,y:ink).concatenating(CGAffineTransform(rotationAngle:turn)).concatenating(CGAffineTransform(translationX:at.x,y:at.y))
             let shape=hull.applying(place)
             if i==model.selected {ctx.stroke(shape,with:.color(.gold),lineWidth:9)}
@@ -707,7 +746,7 @@ private struct BattleSources: View {
                             Text(tr(battle.armies[i].name)+(battle.armies[i].command.map { " · "+tr($0) } ?? ""))
                         }
                     }
-                    if battle.sea != nil {Text(tr("A pale deck means that the flag is struck.","Ein helles Deck bedeutet: Flagge gestrichen."))}
+                    if battle.sea != nil {if battle.troops.contains(where:{ $0.struck != nil }) {Text(tr("A pale deck means that the flag is struck.","Ein helles Deck bedeutet: Flagge gestrichen."))}}
                     else {ForEach([("Cavalry",["Cavalry","Kavallerie"]),("Artillery",["Artillery","Artillerie"]),("Square",["Square","Karree"])],id:\.0) { type,name in
                         HStack(spacing:12) {
                             Canvas { ctx,size in insigniaMark(&ctx,type,CGPoint(x:size.width/2,y:size.height/2)) }.frame(width:46,height:24).background(Color.night,in:RoundedRectangle(cornerRadius:4))

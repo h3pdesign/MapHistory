@@ -1,0 +1,70 @@
+# Pictures of the European explorers added later. Format and use: scripts/explorers.py
+staden|Hans Staden.jpg|Imagined portrait, engraving made after his death|Gedachtes Bildnis, Stich nach seinem Tod
+rauwolf|Leonhard Rauwolf.jpg|Title page of his travel book, edition of 1582|Titelblatt seines Reisebuchs, Ausgabe von 1582
+erauso|Catalina de Erauso.jpg|Portrait of about 1626, attributed to Juan van der Hamen|Bildnis um 1626, Juan van der Hamen zugeschrieben
+coryat|Thomas Coryat British Traveller.jpg|Engraved portrait of his lifetime|Gestochenes Bildnis aus seiner Lebenszeit
+dellavalle|Portret van Pietro della Valla, RP-P-1909-4464 (cropped).jpg|Engraved portrait of the 17th century|Gestochenes Bildnis aus dem 17. Jahrhundert
+olearius|Adam-Olearius.jpg|Portrait by Jürgen Ovens|Bildnis von Jürgen Ovens
+milescu|Nicolae Milescu-Spatarul bust DERIVAT.jpg|Modern bust, imagined|Moderne Büste, gedacht
+lasalle|Cavelier de la salle.jpg|Engraving of the 19th century, imagined|Stich des 19. Jahrhunderts, gedacht
+dampier|Dampier-portrait.jpg|Portrait by Thomas Murray, about 1698|Bildnis von Thomas Murray, um 1698
+kaempfer|Engelbert Kaempfer cartouche.jpg|Figure on a map of Japan by Matthäus Seutter, imagined|Figur auf einer Japankarte von Matthäus Seutter, gedacht
+linnaeus|Carl von Linné, 1707-1778, botanist, professor (Alexander Roslin) - Nationalmuseum - 15723 (cropped).tif|Portrait by Alexander Roslin, 1775, more than 40 years after the journey|Bildnis von Alexander Roslin, 1775, mehr als 40 Jahre nach der Reise
+condamine|Charles Marie de La Condamine.jpg|Engraving after Charles-Nicolas Cochin|Stich nach Charles-Nicolas Cochin
+anson|1stLordAnson.jpg|Portrait, attributed to Thomas Hudson|Bildnis, Thomas Hudson zugeschrieben
+niebuhr|Carsten niebuhr.jpg|Engraved portrait|Gestochenes Bildnis
+benyovszky|Maurice Benyovszky engraving (crop).png|Engraved portrait|Gestochenes Bildnis
+thunberg|Carl Peter Thunberg x Jacob Fredrik Ek.jpg|Portrait in old age, by Jacob Fredrik Ek|Bildnis im Alter, von Jacob Fredrik Ek
+entrecasteaux|Antoine-Raymond-Joseph Bruny d’Entrecasteaux.jpg|Portrait, later copy|Bildnis, spätere Wiedergabe
+vancouver|Probably George Vancouver from NPG.jpg|Portrait of an unknown man, probably Vancouver|Bildnis eines Unbekannten, vermutlich Vancouver
+baudin|Nicolas Baudin 2.jpeg|Engraved portrait|Gestochenes Bildnis
+balmis|Francisco J. Balmis (49919701747).jpg|Modern bust|Moderne Büste
+krusenstern|Kruzenshtern I F.jpg|Portrait as admiral, long after the voyage|Bildnis als Admiral, lange nach der Reise
+burckhardt|Johann Ludwig Burckhardt.png|Painting with the Treasury of Petra, made after his death|Gemälde mit dem Schatzhaus von Petra, nach seinem Tod entstanden
+stanhope|Hester Stanhope.jpg|Lady Hester in Eastern dress, print of the 19th century|Lady Hester in orientalischer Kleidung, Druck des 19. Jahrhunderts|.63 .17 .3
+kotzebue|Otto von Kotzebue - Forschungsreisender.jpg|Portrait print|Druck nach einem Bildnis
+martius|Carl Friedrich Philipp von Martius00.jpg|Martius in old age, lithograph|Martius im Alter, Lithografie
+csoma|Kőrösi Csoma Sándor.jpg|Portrait print of the 19th century|Druck des 19. Jahrhunderts
+caillie|René Caillié.jpg|Portrait by Amélie Legrand de Saint-Aubin|Bildnis von Amélie Legrand de Saint-Aubin
+lander|Richard Lemon Lander by William Brockedon.jpg|Richard Lander, portrait by William Brockedon|Richard Lander, Bildnis von William Brockedon
+leichhardt|Ludwig Leichhardt.jpg|Portrait by Friedrich August Schmalfuß|Bildnis von Friedrich August Schmalfuß
+wallin|Georg August Wallin (1811-1852), Scandinavian orientalist and explorer.jpg|Wallin in Arab dress, painting by Robert Wilhelm Ekman|Wallin in arabischer Kleidung, Gemälde von Robert Wilhelm Ekman
+barth|Barth Unterschrift.jpg|Portrait with his signature|Bildnis mit seiner Unterschrift
+burton|Richard Francis Burton by Rischgitz, 1864.jpg|Photograph of 1864|Fotografie von 1864
+novara|Novara-expedition-report-book-cover-1865.jpg|The frigate Novara on the cover of the expedition report|Die Fregatte Novara auf dem Umschlag des Reiseberichts
+speke|JH Speke.jpg|Photograph by Southwell Brothers, 1860s|Fotografie der Southwell Brothers, 1860er Jahre|.53 .27 .3
+stuart|John McDouall Stuart (Portrait).jpg|Photograph of the 1860s|Fotografie der 1860er Jahre
+baker|Sir-Baker.jpg|Samuel Baker, photograph|Samuel Baker, Fotografie
+tinne|Alexandrine Tinne gefotografeerd door Robert Jefferson Bingham.jpg|Photograph by Robert Jefferson Bingham|Fotografie von Robert Jefferson Bingham|.58 .34 .35
+vambery|Portrait of Ármin Vámbéry.jpg|Photograph from Budapest, later in life|Fotografie aus Budapest, in späteren Jahren
+rohlfs|Gerhard Rohlfs - J E (...)Feilner Jean btv1b84509150 (cropped).jpg|Photograph by Johann Everhard Feilner|Fotografie von Johann Everhard Feilner
+garnier|Lieutenant Francis Garnier in the early 1870s.jpg|Francis Garnier in the early 1870s, painting by Paul Sarrut|Francis Garnier Anfang der 1870er Jahre, Gemälde von Paul Sarrut
+nachtigal|Gustav Nachtigal by Hanfstaengl (cropped).jpg|Photograph by Erwin Hanfstaengl|Fotografie von Erwin Hanfstaengl
+przhevalsky|Nikolay Przhevalsky photoportrait and signature.jpg|Portrait with his signature|Bildnis mit seiner Unterschrift
+challenger|HMS challenger William Frederick Mitchell.jpg|HMS Challenger among ice, painting by William Frederick Mitchell|Die HMS Challenger im Eis, Gemälde von William Frederick Mitchell
+stanley|No-nb bldsa 1c051 Henry Morton Stanley.jpg|Photograph in later years|Fotografie aus späteren Jahren
+brazza|Pierre Savorgnan de Brazza by Paul Nadar.jpg|Photograph by Paul Nadar|Fotografie von Paul Nadar
+serpapinto|AlexandreSerpaPinto.jpg|Photograph in uniform|Fotografie in Uniform
+blunt|Blunt, Lady Anne, par Maull and Fox, BNF Gallica.jpg|Lady Anne Blunt, photograph by Maull and Fox|Lady Anne Blunt, Fotografie von Maull und Fox|.48 .3 .35
+stevens|Thomas Stevens.jpg|Portrait with his signature|Bildnis mit seiner Unterschrift
+teleki|Count Teleki.jpg|Count Teleki on the journey, from Höhnel’s book|Graf Teleki auf der Reise, aus Höhnels Buch
+marsden|Kate and veil signed 1906.jpg|Kate Marsden, photograph signed in 1906|Kate Marsden, Fotografie, signiert 1906
+eberhardt|Isabelle Eberhardt.jpg|Isabelle Eberhardt in a sailor’s suit, photograph by Louis David, about 1895|Isabelle Eberhardt im Matrosenanzug, Fotografie von Louis David, um 1895
+mannerheim|Mannerheim1940.jpg|Mannerheim as marshal, more than 30 years after the ride|Mannerheim als Marschall, mehr als 30 Jahre nach dem Ritt
+bell|BellK 218 Gertrude Bell in Iraq in 1909 age 41.jpg|Gertrude Bell at her tent in Iraq, 1909|Gertrude Bell vor ihrem Zelt im Irak, 1909|.6 .17 .3
+alcock|Alcockandbrown mail.jpg|Alcock and Brown load mail before the flight, 1919|Alcock und Brown laden Post vor dem Flug, 1919|.42 .57 .35
+karlin|Alma Karlin.png|Photograph of Alma Karlin|Fotografie von Alma Karlin
+fawcett|PercyFawcett.jpg|Percy Fawcett, photograph of 1911|Percy Fawcett, Fotografie von 1911|.5 .22 .35
+stinnes|Clärenore Stinnes - 1930 - por Robert Sennecke - publicado en Tempo 1930 - recortado.jpg|Photograph by Robert Sennecke, printed in 1930|Fotografie von Robert Sennecke, gedruckt 1930
+zeppelin|ZeppelinLZ127a.jpg|The Graf Zeppelin above spectators|Der Graf Zeppelin über Zuschauern
+johnson|Amy Johnson (Our Generation, 1938).jpg|Amy Johnson in flying dress, 1930s|Amy Johnson in Fliegerkleidung, 1930er Jahre
+stark|Dame Freya Madeline Stark (1923).jpg|Freya Stark in 1923, painting by Herbert Arnould Olivier|Freya Stark 1923, Gemälde von Herbert Arnould Olivier
+beinhorn|Bundesarchiv Bild 183-2007-1205-500, Bernd Rosemeyer, Elly Beinhorn, Ferdinand Porsche.jpg|Elly Beinhorn, centre, with Bernd Rosemeyer and Ferdinand Porsche, 1930s|Elly Beinhorn, Mitte, mit Bernd Rosemeyer und Ferdinand Porsche, 1930er Jahre|.48 .19 .28
+maillart|Ella Maillart.jpg|Ella Maillart in old age|Ella Maillart im Alter
+harrer|Harrer Frankfurt 1997.jpg|Heinrich Harrer in Frankfurt in 1997|Heinrich Harrer 1997 in Frankfurt
+thesiger|SIR WILFRED THESIGER, MARALAL, KENYA.jpg|Wilfred Thesiger in old age in Maralal, Kenya|Wilfred Thesiger im Alter in Maralal, Kenia
+bombard|Alain Bombard 1981.jpg|Alain Bombard in 1981|Alain Bombard 1981
+murphy|Dervla Murphy Tibet 1965.jpg|Dervla Murphy with a Tibetan child, 1965|Dervla Murphy mit einem tibetischen Kind, 1965|.45 .28 .45
+knoxjohnston|Robin Knox-Johnston.jpg|Robin Knox-Johnston in later years|Robin Knox-Johnston in späteren Jahren
+chojnowska|Krystyna Chojnowska-Liskiewicz i SY Mazurek.JPG|Krystyna Chojnowska-Liskiewicz on her yacht Mazurek|Krystyna Chojnowska-Liskiewicz auf ihrer Yacht Mazurek|.56 .5 .6
+breitling|Breitling Orbiter 3.jpg|Breitling Orbiter 3 in an exhibition|Der Breitling Orbiter 3 in einer Ausstellung

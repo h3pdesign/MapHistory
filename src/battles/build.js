@@ -1,6 +1,6 @@
 // Expand a compact battle definition into the shape the battle view plays.
 // Text comes in [English, German] pairs. Coordinates use the 1200-unit wide plan.
-const ranks=[[/\bMarshal\b/g,'Marschall'],[/\bGen\b/g,'General'],[/Archduke Charles/g,'Erzherzog Karl'],[/Archduke John/g,'Erzherzog Johann'],
+const ranks=[[/\bMarshal\b/g,'Marschall'],[/\bGen\b/g,'General'],[/\bCol\b/g,'Oberst'],[/\bCapt\b/g,'Hauptmann'],[/\bLieut\b/g,'Leutnant'],[/Archduke Charles/g,'Erzherzog Karl'],[/Archduke John/g,'Erzherzog Johann'],
   [/Grand Duke Constantine/g,'Großfürst Konstantin'],[/Prince of Hesse-Homburg/g,'Erbprinz von Hessen-Homburg'],[/Eugen of/g,'Eugen von'],[/Gustavus Adolphus/g,'Gustav Adolf'],
   [/Kutuzov/g,'Kutusow'],[/Tuchkov/g,'Tutschkow'],[/Raevsky/g,'Rajewski'],[/Dokhturov/g,'Dochturow'],[/Baggovut/g,'Baggowut'],[/Uvarov/g,'Uwarow'],
   [/Platov/g,'Platow'],[/Gorchakov/g,'Gortschakow'],[/Przhebyshevsky/g,'Przybyszewski'],[/Miloradovich/g,'Miloradowitsch'],[/Tolstoy/g,'Tolstoi'],[/Charles John/g,'Karl Johann'],
@@ -37,7 +37,7 @@ export function battle({id,title,grid:{gain,...grid},plan,phases,armies,units,pl
   return {
     start:0,joins:{},...rest,id,de,gain,samples,title:text(title),
     grid:{...grid,file:`./battles/${id}.dem`},
-    plan:{...plan,image:`./battles/${id}.webp`,alt:text(plan.alt||(plan.survey?['Survey map of the battlefield, 19th century','Topografische Karte des Schlachtfelds, 19. Jahrhundert']:['Plan of the battle, 1852','Schlachtplan, 1852'])),source:plan.source&&[text(plan.source[0]),plan.source[1]],ratio:1200/plan.height,scan:3600},
+    plan:{...plan,image:`./battles/${id}.webp`,alt:text(plan.alt||(plan.survey?['Survey map of the battlefield, 19th century','Topografische Karte des Schlachtfelds, 19. Jahrhundert']:['Plan of the battle, 1852','Schlachtplan, 1852'])),source:plan.source&&[text(plan.source[0]),plan.source[1]],ratio:1200/plan.height,scan:plan.scan||3600},
     phases:phases.map(([time,name,note])=>[text(time),text(name),text(note)]),
     armies:armies.map(text),units:troops,records,clashes,sectors,
     places:places.map(([x,y,name])=>[x,y,text(name)]),
@@ -69,7 +69,10 @@ export function seaBattle({id,title,plan,phases,armies,ships,course,up=0,fates,r
     const [head,...lines]=entry.split('\n')
     const [code,army,kind,names,leader,count,killed,wounded,other,masts,struck,look,fate]=head.split('|')
     const [name,german]=names.split('~')
-    if(german)de[name]=german
+    // Every name gets its own entry, or the shared dictionary turns HMS Defence into Verteidigung.
+    const label=name.replace(/^(HMS|USS|SMS) /,'')
+    de[name]=german||name
+    de[label]=de[name].replace(/^(HMS|USS|SMS) /,'')
     const type=look==='hulk'||look==='wreck'?'Hulk or battery':looks[kind]||(types?types[kind]||'Cruiser':+kind<85?'Two-decker':'Three-decker')
     let heading=0
     const path=paths?paths[code]:lines.join(';').split(';').map(p=>p.trim().split(' ').map(Number)).map(([t,x,y,h=heading])=>[t,x,y,heading=h])
@@ -79,7 +82,7 @@ export function seaBattle({id,title,plan,phases,armies,ships,course,up=0,fates,r
     records[name]=[code,leader,+count,loss,killed!==''?[+killed,+(wounded||0)]:undefined,fate&&text(rigs[code]?fates[fate].map((s,k)=>s+'. '+rigs[code][k]):fates[fate])]
     const mast={}
     for(const m of masts?masts.split(' '):[]){const [,part,at]=m.match(/^([bfmz]t?)([\d.]+)$/);mast[part]=+at}
-    list.push({code,kind,look:paint[look]||look,army:+army,name,label:name.replace(/^(HMS|USS|SMS) /,''),hulk:look==='hulk'||look==='wreck',wreck:look==='wreck',bare:look==='bare',flag:leader.match(/(?:Vice-|Rear-)?Admiral/g)?.at(-1),masts:mast,struck:struck?+struck:undefined,
+    list.push({code,kind,look:paint[look]||look,army:+army,name,label,hulk:look==='hulk'||look==='wreck',wreck:look==='wreck',bare:look==='bare',flag:leader.match(/(?:Vice-|Rear-)?Admiral/g)?.at(-1),masts:mast,struck:struck?+struck:undefined,
       fire:fire[code],blast:blast[code],sinking:sinking[code],...stands.includes(code)&&{stands:true}})
     return codes[code]=[+army,type,name,path,undefined,blast[code]??until??end]
   })
