@@ -153,6 +153,12 @@ CHARTS = {
                            note='North Sea', names=[(225, 175, 'Heligoland'), (300, 780, 'North Sea')]),
     'lissa1866': dict(metres=26, height=940, west=15.865, north=43.275, degree=(81200, 111100), outline=True, miles=3, title=['LISSA', '20 July 1866'], at=(1030, 110), rose=(130, 800), wind=315,
                       note='Adriatic Sea', names=[(840, 905, 'Lissa · Vis'), (300, 640, 'Adriatic Sea')]),
+    'coronel': dict(metres=150, height=1130, west=-74.95, north=-35.92, degree=(88900, 111200), outline=True, miles=10, title=['CORONEL', '1 November 1914'], at=(200, 90), rose=(140, 960), wind=170,
+                    note='Pacific Ocean, off the coast of Chile', names=[(1085, 660, 'Santa María'), (1130, 420, 'Chile'), (330, 700, 'Pacific Ocean')]),
+    'falklands': dict(metres=300, height=1010, west=-58.85, north=-51.4, degree=(67900, 111200), outline=True, miles=20, title=['FALKLAND ISLANDS', '8 December 1914'], at=(900, 110), rose=(1080, 420), wind=315,
+                      note='South Atlantic', names=[(120, 250, 'East Falkland'), (150, 128, 'Port Stanley'), (330, 760, 'South Atlantic')]),
+    'riverplate': dict(metres=640, height=760, west=-57.05, north=-33.75, degree=(91800, 111200), outline=True, miles=40, title=['RIVER PLATE', '13 to 17 December 1939'], at=(880, 560), rose=(560, 600), wind=135,
+                       note='South Atlantic, off Uruguay', names=[(250, 90, 'Uruguay'), (95, 185, 'Montevideo'), (330, 245, 'Punta del Este'), (110, 330, 'Río de la Plata'), (760, 330, 'South Atlantic')]),
 }
 K, SEA, INK = 3, (226, 226, 211), (62, 56, 46)
 FONT = '/usr/share/fonts/truetype/liberation/LiberationSerif-%s.ttf'
