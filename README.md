@@ -42,7 +42,7 @@ MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joi
 <tr>
 <td valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#austerlitz-3d"><img src="docs/images/austerlitz.webp" alt="The battle of Austerlitz on 3D terrain with French and Allied units"></a>
-<p><strong>Battles.</strong> Fifty-three battles from the First of June 1794 to Waterloo and the war of 1870, played phase by phase on printed plans or sea charts and in 3D. Forty-two are sea battles, among them the <a href="https://h3pdesign.github.io/MapHistory/#nile-3d">Nile</a> by night and <a href="https://h3pdesign.github.io/MapHistory/#trafalgar-3d">Trafalgar</a> with 73 ships, but also the frigate duels of the War of 1812.</p>
+<p><strong>Battles.</strong> Fifty-six battles from Lützen in 1632 to Waterloo and Jutland in 1916, played phase by phase on printed plans or sea charts and in 3D. Forty-three are sea battles, among them the <a href="https://h3pdesign.github.io/MapHistory/#nile-3d">Nile</a> by night and <a href="https://h3pdesign.github.io/MapHistory/#trafalgar-3d">Trafalgar</a> with 73 ships, but also the frigate duels of the War of 1812.</p>
 </td>
 <td valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#maps"><img src="docs/images/aarhus.webp" alt="A map of Aarhus from around 1900 laid over 3D terrain"></a>

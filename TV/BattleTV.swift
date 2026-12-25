@@ -412,7 +412,8 @@ private struct Battlefield: View {
         if battle.campaign {directions(&ctx,t,colors,point)}
         if battle.sea != nil {ships(&ctx,size,battle,t,colors,point)} else {units(&ctx,battle,t,colors,point)}
     }
-    private static let bows:[String:(Double,Double)]=["Three-decker":(11,3.2),"Two-decker":(9.6,2.8),"Frigate or brig":(7.4,2.1),"Gunboat or boat":(4.6,1.5),"Hulk or battery":(7.6,2.7),"Fort":(7,5)]
+    private static let bows:[String:(Double,Double)]=["Three-decker":(11,3.2),"Two-decker":(9.6,2.8),"Frigate or brig":(7.4,2.1),"Gunboat or boat":(4.6,1.5),"Hulk or battery":(7.6,2.7),"Fort":(7,5),"Battleship":(12,2.7),"Battlecruiser":(13,2.4),"Cruiser":(9,1.5),"Destroyer or torpedo boat":(6,0.95)]
+    private static let steel:Set<String>=["Battleship","Battlecruiser","Cruiser","Destroyer or torpedo boat"]
     /// Ships from above with their heading, and as many names as fit, the most important first.
     /// The names of the nearest ships in 3D, the most important first.
     private func names(_ ctx:inout GraphicsContext,_ size:CGSize,_ battle:Battle,_ scene:SeaScene) {
@@ -446,7 +447,7 @@ private struct Battlefield: View {
             hull.addQuadCurve(to:CGPoint(x:a*0.35,y:-b),control:CGPoint(x:-a*0.3,y:-b*1.1));hull.addQuadCurve(to:CGPoint(x:a,y:0),control:CGPoint(x:a*0.8,y:-b*0.7))
             hull.addQuadCurve(to:CGPoint(x:a*0.35,y:b),control:CGPoint(x:a*0.8,y:b*0.7));hull.addQuadCurve(to:CGPoint(x:-a,y:b*0.72),control:CGPoint(x:-a*0.3,y:b*1.1))
             hull.closeSubpath()
-            for x in [0.42,-0.05,-0.55] {masts.move(to:CGPoint(x:a*x,y:-b*1.5));masts.addLine(to:CGPoint(x:a*x,y:b*1.5))}
+            if !Self.steel.contains(ship.type) {for x in [0.42,-0.05,-0.55] {masts.move(to:CGPoint(x:a*x,y:-b*1.5));masts.addLine(to:CGPoint(x:a*x,y:b*1.5))}}
             let place=CGAffineTransform(scaleX:ink,y:ink).concatenating(CGAffineTransform(rotationAngle:turn)).concatenating(CGAffineTransform(translationX:at.x,y:at.y))
             let shape=hull.applying(place)
             if i==model.selected {ctx.stroke(shape,with:.color(.gold),lineWidth:9)}

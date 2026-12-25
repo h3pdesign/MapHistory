@@ -287,10 +287,10 @@ for(const {id} of battles){
     return key?part.replace(part.trim(),()=>say(key)[i]):part
   }).join('').replace(/ (Drag to orbit|Zum Drehen ziehen|Ziehen).*$/,'').trim()))
   const sources=data.sources?plain(data.sources):[
-    say('Selected formations, schematic movements and compressed time. Positions are interpreted from the accounts below'+(plan.survey||plan.source&&!plan.troops?'':' and the printed plan')+'. They are not measured. Symbols do not show troop strength.'),
+    say('Selected formations, schematic movements and compressed time. Positions are interpreted from the accounts below'+(plan.chart||plan.survey||plan.source&&!plan.troops?'':' and the printed plan')+'. They are not measured. Symbols do not show troop strength.'),
     ...data.notes.map(say),
     say('Accounts ·').map(s=>s+' '+data.links.map(l=>l[0]).join(' · ')),
-    ...plan.source?[say('Map ·').map((s,i)=>s+' '+say(plan.source[0])[i]),
+    ...plan.chart?[say('Chart · Drawn for this map. The coast is that of today, from').map((s,i)=>s+' Natural Earth'+say(', public domain.')[i])]:plan.source?[say('Map ·').map((s,i)=>s+' '+say(plan.source[0])[i]),
       say('3D uses modern').map((s,i)=>s+' Copernicus GLO-30 '+say('elevations. Modern buildings, quarries and embankments are included.')[i]),
       say('DEM '+demCredit)]:plan.survey?[say('Map ·').map((s,i)=>s+' '+say('Carte de l’état-major 1:40,000')[i]+say(', surveyed between 1820 and 1866. IGN, Licence Ouverte. It shows the ground, not the troops.')[i]),
       say('3D uses modern').map((s,i)=>s+' Copernicus GLO-30 '+say('elevations. Modern buildings, quarries and embankments are included.')[i]),
@@ -307,7 +307,7 @@ for(const {id} of battles){
     troops:units.map(([army,type,name,path,square,until],i)=>{
       // The record of a ship ends with its fate.
       const [code,leader,strength,losses,scope,fate]=records[name],loss=sea&&scope?scope:losses
-      return {...ship?.(i),fate:fate&&say(fate),army,type,kind:say(type),name:say(name),path,until:until??13,code,leader:say(leader||'—'),strength,
+      return {...ship?.(i),fate:fate&&say(fate),army,type,kind:say(type),name:say(name),path:sea?.ways?[]:path,until:until??13,code,leader:say(leader||'—'),strength,
         square:square?[square[0]??7,square[1]??11]:null,scope:!sea&&scope?say(scope):null,
         loss:sea?(typeof losses==="number"?losses:null):Array.isArray(loss)?loss.reduce((a,b)=>a+b):typeof loss==='number'?loss:null,
         lossText:typeof (sea?losses:loss)==="string"?say(sea?losses:loss):null,losses:Array.isArray(loss)?loss:null,

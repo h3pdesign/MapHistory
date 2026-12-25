@@ -186,6 +186,10 @@
 .atSea .fire path:nth-of-type(2){stroke-width:1;stroke-dasharray:3 3}
 .atSea .fire circle{r:2.2px;stroke-width:.8}
 .atSea .marches path{stroke-width:1.6;stroke-dasharray:3 3}
+.wideSea .fire path{stroke-width:.55;opacity:.6}
+.wideSea .fire path:nth-of-type(2){stroke-width:.35;stroke-dasharray:1.6 1.4}
+.wideSea .fire circle{r:.9px;stroke-width:.35}
+.wideSea .marches path{fill:none;stroke-width:.6;stroke-dasharray:1.6 1.2}
 .atSea .battleKey .hull{fill:#33505a}
 .atSea .battleKey .masts{fill:none;stroke:#fff;stroke-width:.7}
 .atSea .reliefField{background:#8ea7b3}
