@@ -13,6 +13,7 @@ import {musicButton} from './musicSwitch.js'
 import {createElement,Maximize,Minimize,PanelBottomClose,PanelBottomOpen,Play,Pause,Music,LocateFixed,Anchor,Sailboat,Footprints,Plane,Globe,Map as MapIcon,X,Scan,Minus,Plus,RotateCcw,ArrowLeft,ArrowRight,ChevronUp,Layers,ChevronLeft,ChevronRight,Download} from 'lucide'
 import {download} from './export.js'
 import {createSurface} from './atlasSurface.js'
+import {islands} from './islands.js'
 import {closest,groups,maps} from './maps.js'
 import {cities,plans} from './plans.js'
 import {flow,still} from './flow.js'
@@ -617,7 +618,8 @@ export function createAtlas(){
     if(globe)projection.rotate([-lon,-lat])
     else projection.rotate([-lon,0]).center([0,lat])
     if(turned)projection.angle(-turned)
-    const layer=blend&&drawn[selectedChart],view={projection,globe,lon,lat,tilt,turned,w,h,alpha:blend,years:historical?chronicle.years():null,noRoutes:historical&&chronicle.noRoutes(),noRoads:historical&&chronicle.noRoads(),rails:historical&&chronicle.rails(),faiths:historical&&chronicle.faiths(),noSmall:historical&&chronicle.noSmall(),opened:historical&&chronicle.route()?.place,theme:layer?charts[selectedChart]:null,marks:[],towns:[],spots:[]}
+    const layer=blend&&drawn[selectedChart],view={projection,globe,lon,lat,tilt,turned,w,h,alpha:blend,years:historical?chronicle.years():null,noRoutes:historical&&chronicle.noRoutes(),noRoads:historical&&chronicle.noRoads(),europeRoads:Boolean(chronicle?.europeRoads()),rails:historical&&chronicle.rails(),faiths:historical&&chronicle.faiths(),noSmall:historical&&chronicle.noSmall(),opened:historical&&chronicle.route()?.place,theme:layer?charts[selectedChart]:null,marks:[],towns:[],spots:[]}
+    if(layer&&lat>50)view.islands=islands(view,draw)
     // Close to a city its own plan stands for rivers and roads of the wider maps.
     if(historical&&layer){view.city=ground.here(view);view.covers=ground.covers(view)}
     offerRelief(view.city?.relief?view.city:null)
@@ -722,7 +724,7 @@ export function createAtlas(){
       const marked=chronicle.route()&&!chronicle.route().place&&chronicle.route()
       if(marked)highlight(ctx,view,view.marks,marked)
       const boxes=chronicle.render(view,comparison?lines.length:0,zoom,ctx)
-      const shows=[selectedChart,view.years,view.noRoutes,view.noRoads,view.rails,...Object.values(view.faiths),view.noSmall&&[true,view.opened?.points],w,h,dpr,language].join(),free=[...boxes]
+      const shows=[selectedChart,view.years,view.noRoutes,view.noRoads,view.europeRoads,view.rails,...Object.values(view.faiths),view.noSmall&&[true,view.opened?.points],w,h,dpr,language].join(),free=[...boxes]
       const parts=(ctx,view,boxes)=>{
         withRoads(view)
         const {base,places}=layer.parts?.(ctx,view,boxes)||{base:[()=>layer.base(ctx,view)],places:[()=>layer.places(ctx,view,boxes)]}

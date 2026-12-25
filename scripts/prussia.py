@@ -18,6 +18,7 @@ from multiprocessing import get_context
 from pathlib import Path
 import numpy as np
 import shapely
+from realms import ZONE
 from shapely.geometry import LineString, Polygon, box, shape
 from shapely.ops import linemerge, polygonize, unary_union
 
@@ -377,13 +378,23 @@ def modern(stage):
     return lines
 
 def rounded(line):
-    if line.length < .05 * len(line.coords): return line  # already fine, see borders.py
+    if line.length < .05 * len(line.coords) or ZONE.contains(line): return line  # already fine, see borders.py
     points = np.array(line.simplify(.05).coords)
     for _ in range(3):
         if len(points) < 3: break
         a, b = points[:-1], points[1:]
         points = np.vstack([points[:1], np.stack([a * .75 + b * .25, a * .25 + b * .75], 1).reshape(-1, 2)[1:-1], points[-1:]])
     return LineString(points)
+
+def common(rim, body):
+    """How much of a narrow rim lies in a body. Where GEOS cannot cut the two, buffer(0) mends the clipped body first."""
+    near = shapely.clip_by_rect(body, *rim.bounds)
+    for mended in (shapely.make_valid(near), near.buffer(0), shapely.set_precision(shapely.make_valid(near), 1e-5)):
+        try: return shapely.intersection(rim, mended, grid_size=1e-6).area
+        except shapely.errors.GEOSException: continue
+    # The share of the rim's points inside the body tells the same roughly.
+    points = shapely.get_coordinates(shapely.segmentize(rim, .005))
+    return rim.area * shapely.contains_xy(body, points[:, 0], points[:, 1]).mean()
 
 def build(job):
     stage, rows, before, land = job
@@ -418,7 +429,7 @@ def build(job):
         if piece.area < 1e-5: continue
         rim = piece.buffer(.01, quad_segs=1)
         near = [n for n, body in enumerate(bodies) if body.intersects(rim)]
-        if near: shares[max(near, key=lambda n: rim.intersection(shapely.clip_by_rect(bodies[n], *rim.bounds)).area)].append(piece.buffer(1e-4, quad_segs=1))
+        if near: shares[max(near, key=lambda n: common(rim, bodies[n]))].append(piece.buffer(1e-4, quad_segs=1))
     for item, share in zip(wide, shares): item[1] = solid(unary_union(share))
     taken = Polygon()
     for item in wide:

@@ -8,6 +8,8 @@ SOURCES holds
   g/              basemap_data_hires from PyPI, unpacked (GSHHG shorelines, LGPL)
   ov/NAME.parquet  water around the places in FINE from Overture Maps (OpenStreetMap, ODbL), see plans.py.
                   water is the one of Constantinople, and levant also holds the rivers there
+  ov/NAME-land.parquet, ov/NAME-water.parquet
+                  land and lakes of the places in NORTH, themes base/land and base/water of the same source
   rivers_lake_centerlines.json, rivers_europe.json
                   Natural Earth 1:10m, from https://github.com/nvkelso/natural-earth-vector
   lc/             NE2_HR_LC.zip from https://naturalearth.s3.amazonaws.com/10m_raster/, unpacked
@@ -75,6 +77,9 @@ MORE = {
     'japan': {1: [(126, 24, 150, 46)], 2: [(126, 30.1, 146, 45.6), (122.9, 24, 131.4, 29)],
               3: [(129.7, 31, 132.1, 34.4), (131, 32.7, 137, 36), (135.5, 34.5, 142.1, 41.6), (139.8, 41.4, 145.8, 45.6), (127.6, 26, 128.4, 26.9), (129, 28, 130, 29)],
               4: [(129.6, 31.2, 132, 34), (131, 32.8, 141, 37), (138.4, 37, 141.6, 41.5)]},
+    # All of Australia, finer in the south-east, finest round Sydney.
+    'australia': {1: [(112.5, -44, 154, -9.5)], 2: [(112.6, -43.9, 153.9, -9.5)], 3: [(140.6, -39.1, 153.9, -27.1), (144.1, -43.8, 148.9, -40.6), (135.1, -36.1, 140.4, -31.6), (114.8, -35.2, 118.2, -31.6)],
+                  5: [(150.2, -34.4, 151.8, -33.3)], 6: [(150.75, -34.1, 151.45, -33.6)], 7: [(150.95, -33.95, 151.4, -33.75)]},
     # The Khmer Empire and Siam, finest around Angkor, Ayutthaya and Sukhothai.
     'siam': {1: [(92, -4, 112, 24)], 2: [(92, -4, 112, 24)], 3: [(95, 5.5, 109.5, 21)], 4: [(98, 12, 106.5, 17.9)],
              5: [(103.5, 13.1, 104.6, 14), (100.2, 14.1, 100.9, 14.8), (99.4, 16.7, 100, 17.3)],
@@ -122,6 +127,11 @@ MORE = {
         7: [(46.09, 30.95, 46.12, 30.97), (45.62, 31.31, 45.66, 31.34), (45.98, 30.8, 46, 30.83), (44.4, 32.5, 44.46, 32.56), (45.22, 32.11, 45.25, 32.14), (43.13, 36.33, 43.18, 36.38),
             (43.32, 36.09, 43.35, 36.11), (43.25, 35.45, 43.27, 35.47), (43.22, 36.49, 43.25, 36.52), (48.23, 32.17, 48.27, 32.21), (48.51, 32, 48.53, 32.02), (40.88, 34.54, 40.9, 34.56),
             (42.7, 35.57, 42.74, 35.6), (40.72, 34.74, 40.74, 34.75), (38.91, 37.21, 38.93, 37.23)]},
+    # Spitsbergen to its glaciers and fjords, the coast of Greenland without its blank ice sheet, and Iceland.
+    'north': {1: [(-74, 59, 34, 84)], 2: [(10, 74, 34, 81), (-74, 59.5, -11, 84), (-25, 63, -13, 67)], 3: [(10, 74, 34, 81), (-74, 59.5, -11, 84), (-25, 63, -13, 67)],
+              4: [(10, 76.4, 34, 80.9), (-25, 63, -13, 67), (-54, 60, -42, 62.9), (-54.5, 62.5, -49, 71), (-57, 70.5, -50, 74), (-61, 74, -54, 76.4), (-73.5, 75.8, -60, 78.6),
+                  (-28, 70, -17, 80), (-33, 67.5, -21.5, 70.5), (-42, 64.5, -33, 68), (-43.5, 60, -39.5, 65)],
+              5: [(10, 76.4, 28.5, 80.9), (-24.6, 63.3, -13.4, 66.6)]},
 }
 # Reservoirs of the 20th century in Iraq and Iran that the shorelines show as lakes, by their middle:
 # Tharthar, Razazah, Dukan, Darbandikhan and Dez.
@@ -159,6 +169,8 @@ def elevation(west, north, step, nx, ny, z):
     mosaic = np.block([[terrarium(z, i, j) for i in range(x0, x1 + 1)] for j in range(y0, y1 + 1)])
     # Average source cells that are smaller than the target.
     ratio = (abs(y[-1] - y[0]) / (ny - 1), (x[-1] - x[0]) / (nx - 1))
+    # In the far north a cell of the target is much narrower than high. The finer direction would only show noise.
+    if north > 60: ratio = (ratio[0], max(ratio[1], ratio[0] * .8))
     mosaic = nd.gaussian_filter(mosaic, [max(.35, .42 * r) if r > 1 else .35 for r in ratio])
     grid = np.meshgrid(y - y0 * 256, x - x0 * 256, indexing='ij')
     return nd.map_coordinates(mosaic, grid, order=3, mode='nearest')
@@ -214,6 +226,50 @@ def seas(name):
     clip = shapely.box(w - .01, s - .01, e + .01, n + .01)
     found = [clip.intersection(shapely.from_wkb(r['geometry'])) for r in rows if r['subtype'] in ('ocean', 'physical')]
     return [np.array(p.exterior.coords) for g in found for p in getattr(g, 'geoms', [g]) if p.geom_type == 'Polygon' and not p.is_empty]
+
+
+# The far north, where the shorelines are up to some kilometres off: each area is a ring on the sea around it.
+NORTH = {'svalbard': [(10, 74), (36, 74), (36, 81), (10, 81)], 'iceland': [(-25, 63), (-13, 63), (-13, 67), (-25, 67)],
+         'greenland': [(-57, 59), (-57.5, 66), (-60, 70), (-66, 73), (-74, 76), (-74, 78), (-72, 78.9), (-70, 79.5), (-68.8, 80.1), (-68.2, 80.4),
+                       (-67, 80.85), (-65.6, 81), (-63.5, 81.3), (-62, 81.6), (-62, 81.9), (-59.5, 82.2), (-56, 82.5), (-56, 84), (-10.5, 84), (-10.5, 70),
+                       (-20, 69.4), (-28, 67.6), (-30, 59)]}
+
+
+@lru_cache
+def northern(name):
+    """Land, then lakes of more than 1.5 square kilometres, each with a tree to search them."""
+    import pyarrow.parquet as pq
+    import shapely
+    found = []
+    for theme, kinds in (('land', ['land']), ('water', ['lake', 'reservoir', 'water'])):
+        rows = pq.read_table(source / f'ov/{name}-{theme}.parquet', columns=['geometry', 'class'], filters=[('subtype', 'in', kinds)]).to_pylist()
+        areas = shapely.from_wkb([r['geometry'] for r in rows if theme == 'water' or r['class'] == 'land'])
+        areas = shapely.get_parts(areas[np.isin(shapely.get_type_id(areas), [3, 6])])
+        if theme == 'water': areas = areas[shapely.area(areas) * np.cos(np.radians(shapely.get_y(shapely.centroid(areas)))) * 12364 > 1.5]
+        found.append((areas, shapely.STRtree(areas)))
+    return found
+
+
+def northward(canvas, west, north, step, k):
+    """Draws the coast of NORTH in place of the one on the canvas."""
+    import shapely
+    ny, nx = canvas.shape
+    view = shapely.box(west, north - ny * step / k, west + nx * step / k, north)
+    def fill(sheet, points, value):
+        p = (np.asarray(points) - (west, north)) / (step, -step) * k
+        cv2.fillPoly(sheet, [np.clip(p, -40000, 40000).round().astype(np.int32)], value)
+    for name, ring in NORTH.items():
+        if not shapely.intersects(view, shapely.Polygon(ring)): continue
+        within, fine = np.zeros_like(canvas), np.zeros_like(canvas)
+        fill(within, ring, 1)
+        for value, (areas, tree) in zip((1, 0), northern(name)):
+            for area in shapely.simplify(areas[tree.query(view)], step / 8, preserve_topology=False):
+                for part in getattr(area, 'geoms', [area]):
+                    if part.is_empty: continue
+                    fill(fine, part.exterior.coords, value)
+                    for hole in part.interiors: fill(fine, hole.coords, 1 - value)
+        canvas = np.where(within > 0, fine, canvas)
+    return canvas
 
 
 # The Dead Sea has fallen by more than 40 m since about 1900, and salt works cover its southern part. The map shows
@@ -291,6 +347,7 @@ def coast(west, north, step, nx, ny):
         for ring in seas(name) + filled: fill(ring, 0)
         x, y = west + (np.arange(nx * k) + .5) * step / k, north - (np.arange(ny * k) + .5) * step / k
         canvas = np.where(((y > s) & (y < n))[:, None] & ((x > w) & (x < e)), canvas, kept)
+    if step < .02: canvas = northward(canvas, west, north, step, k)
     if any(w < east and e > west and s < north and n > south for w, s, e, n in LAKES):
         for ring in lakes(): cv2.fillPoly(canvas, [np.clip((ring - (west, north)) / (step, -step) * k, -40000, 40000).round().astype(np.int32)], 0)
     land = canvas > 0
