@@ -26,7 +26,7 @@ export function widen(view){
   const {w,h,projection,lon,lat,turned=0}=view,mx=Math.round(w*MARGIN),my=Math.round(h*MARGIN),[x,y]=projection.translate(),W=w+2*mx,H=h+2*my
   const wider=geoOrthographic().scale(projection.scale()).translate([x+mx,y+my]).rotate([-lon,-lat]).clipExtent([[0,0],[W,H]])
   if(turned)wider.angle(-turned)
-  return {...view,projection:wider,w:W,h:H,mx,my,moving:false,marks:[],towns:[],spots:[]}
+  return {...view,projection:wider,w:W,h:H,mx,my,moving:false,passing:true,marks:[],towns:[],spots:[]}
 }
 // Whether it is time for the next picture: the view nears the rim of this one, or shows it turned too far or
 // more than `most` times larger or smaller.

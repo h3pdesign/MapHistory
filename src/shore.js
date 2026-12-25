@@ -145,9 +145,10 @@ export function fit(ctx,view,draw,paint){
   const steps=noted(ctx,paint),fills=steps.filter(s=>s.fill),lines=steps.filter(s=>s.stroke&&s.alpha)
   if(!steps.length)return
   if(other)return other(ctx,view,coast,steps,2*REACH,FOREIGN,island)
-  // While the map moves, half of the dots, simpler lines and fewer steps do, so that a drag stays smooth. Only the coast itself
-  // and the lands within it are drawn as fine as ever.
-  const share=view.moving?.5:1,canvas=(n,part=share)=>sheet(n,ctx,part,view.moving)
+  // While the map moves, also as a picture (src/turning.js), half of the dots, simpler lines and fewer steps do, so that a drag
+  // stays smooth. Only the coast itself and the lands within it are drawn as fine as ever. Small islands that the map leaves
+  // out get their colour once it rests, because that takes as long as all the rest.
+  const quick=view.moving||view.passing,share=quick?.5:1,canvas=(n,part=share)=>sheet(n,ctx,part,quick)
   const land=new Path2D(),main=new Path2D(),isles=new Path2D(),bank=new Path2D(),{size,seen}=begin(ctx,view),wide=2*REACH*size
   const {ring}=begin(land,view),{line}=begin(bank,view),{ring:larger}=begin(main,view),{ring:small}=begin(isles,view)
   let some=false
@@ -155,7 +156,7 @@ export function fit(ctx,view,draw,paint){
     ring(r)
     for(const b of r.banks??=banks(r.points).map(b=>measured(b)))if(seen(b))line(b,true)
     // A ring without a cut along its tile is a whole island.
-    if(r.reach<ISLE&&r.banks.length===1&&r.banks[0].points.length===r.points.length){small(r);some=true}
+    if(r.reach<ISLE&&r.banks.length===1&&r.banks[0].points.length===r.points.length){small(r);some=!quick}
     else larger(r)
   }
   const within=(on,{clips},work)=>{
@@ -226,7 +227,7 @@ export function fit(ctx,view,draw,paint){
       last=null
     }
   }
-  spread(layer,view.moving?MOVING:NEAR)
+  spread(layer,quick?MOVING:NEAR)
   lay(layer,gap,'destination-in')
   // Maps that lie beneath covered these gaps up to a coast of their own.
   if(view.together&&view.surface){
