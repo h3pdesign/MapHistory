@@ -11,7 +11,7 @@ struct MapFrame: Equatable, Sendable {
     var years=[0,0],extent=[0,0],heard=0
     /// The voyage that plays, by its number, and its time in minutes.
     var voyage=0,clock=0.0
-    var history=true,routes=true,roads=true,smallTowns=true,rails=false,protestant=false,catholic=false
+    var history=true,routes=true,roads=true,europeRoads=false,smallTowns=true,rails=false,protestant=false,catholic=false
     /// True for a rough picture with room at its edges, while the map moves under a stick.
     var moving=false
     /// Height at the lower edge that the credits or the hint cover. The maps write their date above it.
@@ -21,7 +21,7 @@ struct MapFrame: Equatable, Sendable {
 
     fileprivate var values:[String:Any] {
         ["chart":chart,"area":area,"lang":german ? "de":"en","globe":globe,"lon":lon,"lat":lat,"tilt":tilt,"zoom":zoom,"w":width,"h":height,"scale":scale,"dpr":density,
-         "alpha":alpha,"river":river,"years":years,"extent":extent,"heard":heard,"voyage":voyage,"clock":clock,"history":history,"noRoutes":!routes,"noRoads":!roads,"noSmall":!smallTowns,"rails":rails,"faiths":["protestant":protestant,"catholic":catholic],
+         "alpha":alpha,"river":river,"years":years,"extent":extent,"heard":heard,"voyage":voyage,"clock":clock,"history":history,"noRoutes":!routes,"noRoads":!roads,"europeRoads":europeRoads,"noSmall":!smallTowns,"rails":rails,"faiths":["protestant":protestant,"catholic":catholic],
          "foot":foot,"boxes":boxes.map { [$0.left,$0.top,$0.right,$0.bottom,$0.text] as [Any] }]
     }
 }
