@@ -30,8 +30,8 @@ test('small towns can be hidden, but not battles, the open card or the town unde
 })
 test('every map with small towns can hide them',()=>{
   const folder=new URL('./',import.meta.url)
-  // Megaliths and monastic orders have single sites, no towns.
-  for(const file of readdirSync(folder).filter(f=>/^(?!megalith|orders).*(Map|Places)\.js$/.test(f))){
+  // Megaliths, monastic orders and Malta have single sites, no towns.
+  for(const file of readdirSync(folder).filter(f=>/^(?!megalith|orders|malta).*(Map|Places)\.js$/.test(f))){
     const text=readFileSync(new URL(file,folder),'utf8')
     if(/=town\(view,/.test(text))assert.match(text,/mark\.hidden/,file)
   }
