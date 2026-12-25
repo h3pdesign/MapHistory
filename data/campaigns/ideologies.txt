@@ -1,0 +1,90 @@
+# National Socialism and Communism, 1917 to 1991. Format in scripts/campaigns.py, sources in docs/historical-maps.md.
+# Routes join places named in the sources. The course between them is approximate.
+title | Wars, deportations and flight | Kriege, Deportationen und Flucht
+side R | #b3262d | Red Army and communist forces | Rote Armee und kommunistische Kräfte
+side W | #2f6f9f | Opponents of the Bolsheviks | Gegner der Bolschewiki
+side N | #6b3f1d | Germany, Italy and their allies | Deutschland, Italien und Verbündete
+side S | #7a6a14 | Spanish Nationalists | Spanische Nationalisten
+side D | #3b3b3b | Deportees and prisoners | Deportierte und Häftlinge
+side P | #4a5560 | Refugees and exiles | Flüchtlinge und Exilanten
+
++ ww1/russia1918 | E=W
+
+= civilwar1919 | 1919-1920 | 45,54,4 | Russian Civil War 1919–20 | Russischer Bürgerkrieg 1919–20
+W a 1919 | Kolchak’s spring offensive | Koltschaks Frühjahrsoffensive | Mar – Apr 1919 | März – April 1919 | Perm 56.25,58.01; Glazov 52.67,58.14; Izhevsk 53.2,56.85; Bugulma 52.8,54.54
+W a 1919 | Kolchak’s army to Ufa and Buguruslan | Koltschaks Armee nach Ufa und Buguruslan | Mar – Apr 1919 | März – April 1919 | Chelyabinsk 61.4,55.16; Zlatoust 59.65,55.17; Ufa 55.97,54.74; Buguruslan 52.44,53.65
+W a 1919 | Denikin’s march on Moscow | Denikins Marsch auf Moskau | Jun – Oct 1919 | Juni – Okt. 1919 | Rostov 39.7,47.23; Kharkiv 36.23,49.99; Kursk 36.19,51.73; Oryol 36.07,52.97
+W a 1919 | Wrangel to Tsaritsyn | Wrangel nach Zarizyn | May – Jun 1919 | Mai – Juni 1919 | Stavropol 41.97,45.04; Velikoknyazheskaya 42.05,46.57; Tsaritsyn 44.51,48.71
+W a 1919 | Yudenich on Petrograd | Judenitsch auf Petrograd | Oct 1919 | Okt. 1919 | Narva 28.19,59.38; Gatchina 30.13,59.57; Pulkovo 30.33,59.77
+R a 1919-1920 | Red Army across Siberia | Rote Armee durch Sibirien | Jun 1919 – Mar 1920 | Juni 1919 – März 1920 | Samara 50.1,53.2; Ufa 55.97,54.74; Chelyabinsk 61.4,55.16; Omsk 73.37,54.99; Novonikolayevsk 82.93,55.03; Krasnoyarsk 92.87,56.01; Irkutsk 104.28,52.29
+R a 1919-1920 | Red Army to the Black Sea | Rote Armee ans Schwarze Meer | Oct 1919 – Mar 1920 | Okt. 1919 – März 1920 | Oryol 36.07,52.97; Voronezh 39.2,51.66; Rostov 39.7,47.23; Yekaterinodar 38.98,45.04; Novorossiysk 37.77,44.72
+R a 1920 | Storming of Perekop | Sturm auf Perekop | Nov 1920 | Nov. 1920 | Kakhovka 33.48,46.81; Perekop 33.69,46.16; Simferopol 34.1,44.95; Sevastopol 33.52,44.62
+P s 1920 | Wrangel’s army leaves Crimea | Wrangels Armee verlässt die Krim | Nov 1920 | Nov. 1920 | Sevastopol 33.5,44.62; Constantinople 28.98,41.01
+
+= warsaw1920 | 1920 | 27,52,10 | Polish–Soviet War 1920 | Polnisch-Sowjetischer Krieg 1920
+W a | Polish advance to Kyiv | Polnischer Vormarsch nach Kiew | Apr – May 1920 | April – Mai 1920 | Rivne 26.25,50.62; Zhytomyr 28.66,50.25; Kyiv 30.52,50.45
+R a | Tukhachevsky to Warsaw | Tuchatschewski nach Warschau | Jul – Aug 1920 | Juli – Aug. 1920 | Polatsk 28.77,55.49; Minsk 27.56,53.9; Vilnius 25.28,54.69; Grodno 23.83,53.68; Białystok 23.16,53.13; Radzymin 21.18,52.42
+R a | Budyonny’s cavalry to Lwów | Budjonnys Reiterei nach Lemberg | Jun – Aug 1920 | Juni – Aug. 1920 | Zhytomyr 28.66,50.25; Rivne 26.25,50.62; Brody 25.15,50.08; Lwów 24.03,49.84
+W a | Piłsudski’s attack from the Wieprz | Piłsudskis Angriff vom Wieprz | Aug 1920 | Aug. 1920 | Dęblin 21.85,51.56; Siedlce 22.29,52.17; Łomża 22.08,53.18
+
+= rome1922 | 1922 | 12.5,42.2,40 | March on Rome 1922 | Marsch auf Rom 1922
+N a | Blackshirts from Santa Marinella | Schwarzhemden aus Santa Marinella | 28–31 Oct 1922 | 28.–31. Okt. 1922 | Santa Marinella 11.86,42.03; Rome 12.48,41.9
+N a | Blackshirts from Monterotondo | Schwarzhemden aus Monterotondo | 28–31 Oct 1922 | 28.–31. Okt. 1922 | Perugia 12.39,43.11; Orte 12.39,42.46; Monterotondo 12.62,42.05; Rome 12.49,41.9
+N a | Blackshirts from Tivoli | Schwarzhemden aus Tivoli | 28–31 Oct 1922 | 28.–31. Okt. 1922 | Tivoli 12.8,41.96; Rome 12.5,41.9
+N j | Mussolini takes the sleeping car | Mussolini nimmt den Schlafwagen | 29–30 Oct 1922 | 29.–30. Okt. 1922 | Milan 9.19,45.46; Genoa 8.93,44.41; Pisa 10.4,43.72; Rome 12.5,41.9
+
+= trotsky | 1928-1937 | 10,45,2 | Trotsky’s exile 1928–37 | Trotzkis Exil 1928–37
+P j 1928-1929 | Trotsky to Alma-Ata | Trotzki nach Alma-Ata | Jan 1928 | Jan. 1928 | Moscow 37.62,55.75; Orenburg 55.1,51.77; Tashkent 69.24,41.3; Alma-Ata 76.95,43.25
+P s 1929-1933 | Trotsky to Turkey | Trotzki in die Türkei | Feb 1929 | Feb. 1929 | Odesa 30.75,46.48; Istanbul 28.98,41.01; Büyükada 29.12,40.87
+P s 1933 | Trotsky to France | Trotzki nach Frankreich | Jul 1933 | Juli 1933 | Istanbul 28.98,41.01; Marseille 5.35,43.3
+P s 1935 | Trotsky to Norway | Trotzki nach Norwegen | Jun 1935 | Juni 1935 | Antwerp 4.4,51.23; Oslo 10.74,59.91
+P s 1936-1937 | Trotsky to Mexico | Trotzki nach Mexiko | Dec 1936 – Jan 1937 | Dez. 1936 – Jan. 1937 | Oslo 10.74,59.91; Tampico -97.85,22.25
+
++ modernchina/longmarch | R=R
+
+= spain1936 | 1936-1939 | -3,40,12 | Spanish Civil War 1936–39 | Spanischer Bürgerkrieg 1936–39
+N l 1936 | German and Italian aircraft carry Franco’s army | Deutsche und italienische Flugzeuge bringen Francos Armee | Jul – Oct 1936 | Juli – Okt. 1936 | Tetuán -5.32,35.59; Seville -5.89,37.42
+S a 1936 | The Army of Africa to Madrid | Die Afrika-Armee nach Madrid | Aug – Nov 1936 | Aug. – Nov. 1936 | Seville -5.98,37.39; Mérida -6.34,38.92; Badajoz -6.97,38.88; Trujillo -5.88,39.46; Talavera -4.83,39.96; Toledo -4.02,39.86; Madrid -3.74,40.43
+S a 1936 | Mola’s columns from Pamplona | Molas Kolonnen aus Pamplona | Jul – Sep 1936 | Juli – Sept. 1936 | Pamplona -1.64,42.82; Burgos -3.7,42.34; Somosierra -3.58,41.13
+N a 1937 | Italians take Málaga | Italiener nehmen Málaga ein | Feb 1937 | Feb. 1937 | Antequera -4.56,37.02; Málaga -4.42,36.72
+S a 1937 | Campaign in the north | Feldzug im Norden | Mar – Oct 1937 | März – Okt. 1937 | Vitoria -2.67,42.85; Guernica -2.68,43.32; Bilbao -2.93,43.26; Santander -3.81,43.46; Gijón -5.66,43.54
+S a 1938 | To the Mediterranean | Zum Mittelmeer | Mar – Apr 1938 | März – April 1938 | Zaragoza -.88,41.65; Alcañiz -.13,41.05; Vinaròs .48,40.47
+R a 1938 | Republican attack across the Ebro | Angriff der Republik über den Ebro | Jul – Nov 1938 | Juli – Nov. 1938 | Falset .82,41.15; Móra d’Ebre .64,41.09; Gandesa .44,41.05
+S a 1938-1939 | Conquest of Catalonia | Eroberung Kataloniens | Dec 1938 – Feb 1939 | Dez. 1938 – Feb. 1939 | Lérida .62,41.62; Tarragona 1.25,41.12; Barcelona 2.17,41.39; Figueres 2.96,42.27
+R j 1936-1938 | Volunteers for the International Brigades | Freiwillige für die Internationalen Brigaden | 1936–1938 | 1936–1938 | Paris 2.35,48.86; Lyon 4.84,45.76; Perpignan 2.9,42.7; Barcelona 2.17,41.39; Valencia -.38,39.47; Albacete -1.86,39
+P j 1939 | Hundreds of thousands flee to France | Hunderttausende fliehen nach Frankreich | Jan – Feb 1939 | Jan. – Feb. 1939 | Barcelona 2.17,41.39; Girona 2.82,41.98; Le Perthus 2.86,42.46; Argelès-sur-Mer 3.02,42.55
+
+= gulag | 1923-1953 | 90,58,2 | Prisoners of the Gulag 1923–53 | Häftlinge des Gulag 1923–53
+D d 1923-1939 | From Petrograd to the Solovetsky Islands | Von Petrograd auf die Solowezki-Inseln | 1923–1939 | 1923–1939 | Petrograd (Leningrad) 30.32,59.94; Petrozavodsk 34.36,61.79; Kem 34.58,64.95; Solovki 35.71,65.02
+D d 1932-1953 | By rail to the Pacific | Mit der Bahn an den Pazifik | 1932–1953 | 1932–1953 | Moscow 37.62,55.75; Sverdlovsk 60.6,56.84; Omsk 73.37,54.99; Novosibirsk 82.93,55.03; Irkutsk 104.28,52.29; Khabarovsk 135.07,48.48; Vladivostok 131.89,43.12
+D s 1932-1953 | Prison ships to Kolyma | Gefangenenschiffe an die Kolyma | 1932–1953 | 1932–1953 | Vladivostok 131.95,43.05; Magadan 150.75,59.5
+D d 1932-1953 | The road of bones | Die Straße der Knochen | 1932–1953 | 1932–1953 | Magadan 150.8,59.57; Susuman 148.15,62.78; Ust-Nera 143.2,64.57; Khandyga 135.6,62.65; Yakutsk 129.73,62.03
+D d 1935-1953 | Down the Yenisei to Norilsk | Den Jenissei hinab nach Norilsk | 1935–1953 | 1935–1953 | Krasnoyarsk 92.87,56.01; Yeniseysk 92.18,58.45; 90.2,61.6; Turukhansk 87.96,65.8; Igarka 86.57,67.47; Dudinka 86.18,69.41; Norilsk 88.2,69.35
+D d 1937-1953 | To the coal mines of Vorkuta | In die Kohlengruben von Workuta | 1937–1953 | 1937–1953 | Kotlas 46.65,61.25; Ukhta 53.68,63.56; Pechora 57.22,65.15; Inta 60.13,66.04; Vorkuta 64.05,67.5
+
+= peoples1937 | 1937-1949 | 80,50,2 | Deported peoples of the Soviet Union 1937–49 | Deportierte Völker der Sowjetunion 1937–49
+D d 1937 | Koreans to Central Asia | Koreaner nach Zentralasien | Sep – Oct 1937 | Sept. – Okt. 1937 | Vladivostok 131.89,43.12; Khabarovsk 135.07,48.48; Chita 113.5,52.03; Irkutsk 104.28,52.29; Novosibirsk 82.93,55.03; Alma-Ata 76.95,43.25; Tashkent 69.24,41.3
+D d 1940-1941 | Poles from the annexed east | Polen aus dem annektierten Osten | Feb 1940 – Jun 1941 | Feb. 1940 – Juni 1941 | Lwów 24.03,49.84; Kyiv 30.52,50.45; Saratov 46.03,51.53; Kustanai 63.62,53.21; Pavlodar 76.97,52.29
+D d 1941 | Lithuanians to the Altai | Litauer in den Altai | June 1941 | Juni 1941 | Naujoji Vilnia 25.42,54.69; Minsk 27.56,53.9; Moscow 37.62,55.75; Sverdlovsk 60.6,56.84; Novosibirsk 82.93,55.03; Barnaul 83.78,53.36
+D d 1949 | Estonians and Latvians to Siberia | Esten und Letten nach Sibirien | March 1949 | März 1949 | Tapa 25.96,59.26; Riga 24.11,56.95; Pskov 28.33,57.82; Kirov 49.66,58.6; Omsk 73.37,54.99; Krasnoyarsk 92.87,56.01
+
+= refugees1933 | 1933-1939 | 8,51,6 | Flight from National Socialism 1933–39 | Flucht vor dem Nationalsozialismus 1933–39
+P j 1938-1939 | Children’s transports to Britain | Kindertransporte nach Großbritannien | Dec 1938 – Aug 1939 | Dez. 1938 – Aug. 1939 | Berlin 13.4,52.52; Hanover 9.74,52.37; Bentheim 7.16,52.3; Hook of Holland 4.13,51.98
+P s 1938-1939 | Children’s transports across the North Sea | Kindertransporte über die Nordsee | Dec 1938 – Aug 1939 | Dez. 1938 – Aug. 1939 | Hook of Holland 4.05,52; Harwich 1.29,51.95
+P s 1939 | The St. Louis to Havana | Die St. Louis nach Havanna | 13–27 May 1939 | 13.–27. Mai 1939 | Hamburg 9.95,53.54; Cherbourg -1.62,49.65; Havana -82.36,23.14
+P s 1939 | The St. Louis is sent back | Die St. Louis wird zurückgeschickt | 2–17 Jun 1939 | 2.–17. Juni 1939 | Havana -82.36,23.14; off Miami -79.9,25.8; Antwerp 4.4,51.23
+
++ ww2/deportations | D=D
+
+= marches1945 | 1945 | 14,51,9 | Death marches 1945 | Todesmärsche 1945
+D d | From Auschwitz to the railway at Loslau | Von Auschwitz zur Bahn in Loslau | Jan 1945 | Jan. 1945 | Auschwitz 19.18,50.04; Pszczyna 18.95,49.98; Loslau (Wodzisław) 18.46,50
+D d | From Stutthof to the west | Von Stutthof nach Westen | Jan – Mar 1945 | Jan. – März 1945 | Stutthof 19.15,54.33; Pruszcz Gdański 18.64,54.26; Żukowo 18.36,54.34; Lauenburg (Lębork) 17.75,54.54
+D d | From Sachsenhausen towards Schwerin | Von Sachsenhausen Richtung Schwerin | 20 Apr – 3 May 1945 | 20. April – 3. Mai 1945 | Sachsenhausen 13.26,52.77; Neuruppin 12.8,52.92; Below Forest 12.44,53.21; Crivitz 11.65,53.58
+D d | From Flossenbürg to the south | Von Flossenbürg nach Süden | April 1945 | April 1945 | Flossenbürg 12.36,49.73; Neunburg vorm Wald 12.39,49.35; Cham 12.66,49.22
+D d | From Dachau to the Alps | Von Dachau in die Alpen | 26 Apr – 2 May 1945 | 26. April – 2. Mai 1945 | Dachau 11.47,48.27; Starnberg 11.34,48; Wolfratshausen 11.42,47.91; Bad Tölz 11.56,47.76; Waakirchen 11.67,47.77
+
++ modernchina/civil1948 | R=R
++ coldwar/curtain | V=R
++ coldwar/budapest1956 | V=R P=P
++ coldwar/prague1968 | V=R
++ coldwar/cuba
