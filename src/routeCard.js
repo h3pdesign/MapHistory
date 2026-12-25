@@ -2,7 +2,7 @@ import {geoDistance} from 'd3-geo'
 import {createElement,ArrowRight,Play} from 'lucide'
 import {language} from './i18n.js'
 import {explorer} from './explorers.js'
-import {begin,read,vectors} from './vectorMap.js'
+import {begin,read,slim,vectors} from './vectorMap.js'
 
 // What a click or tap on a route opens. While a map draws, it adds a mark for each route to view.marks
 // through tappable() in vectorMap.js:
@@ -61,7 +61,8 @@ export function nearby(marks,view,x,y,reach){
 }
 // Marks the chosen route on the map.
 export function highlight(ctx,view,marks,about){
-  const {seen,line}=begin(ctx,view)
+  // It stays stronger than the others, so that it stands out from afar too.
+  const {size,seen,line}=begin(ctx,view),less=Math.sqrt(slim(size,3))
   ctx.save()
   ctx.lineJoin=ctx.lineCap='round'
   ctx.setLineDash([])
@@ -71,8 +72,8 @@ export function highlight(ctx,view,marks,about){
     if(mark.trace)mark.trace.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y))
     else for(const item of mark.lines)if(seen(item))line(item,true)
   }
-  ctx.globalAlpha=.6;ctx.strokeStyle='#ffc93c';ctx.lineWidth=10;ctx.stroke()
-  ctx.globalAlpha=1;ctx.strokeStyle=about.colour;ctx.lineWidth=3;ctx.stroke()
+  ctx.globalAlpha=.6;ctx.strokeStyle='#ffc93c';ctx.lineWidth=10*less;ctx.stroke()
+  ctx.globalAlpha=1;ctx.strokeStyle=about.colour;ctx.lineWidth=3*less;ctx.stroke()
   ctx.restore()
 }
 

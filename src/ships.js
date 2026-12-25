@@ -228,6 +228,7 @@ export const SHIP=[SHEET[0]+EDGE*2,SHEET[1]+EDGE*2]
 // so that the marker of a stop shows under the ship.
 export const KEEL=[.5,(SEA+16+EDGE)/SHIP[1]]
 const inAir=new Set(['ornen','orbiter','norge','italia','zeppelin','vimy','wal','spirit','lockheed','fokker','ford','jason','klemm','polarstar','electra','vostok','catalina'])
+export const flies=name=>inAir.has(name)
 export const keel=name=>inAir.has(name)?[.5,.5]:KEEL
 // Aeroplanes and balloons are drawn with depth in both styles.
 const still=new Set(['ornen','orbiter','vimy','wal','spirit','lockheed','fokker','ford','jason','klemm','polarstar','electra','vostok','catalina'])

@@ -8,7 +8,7 @@ import {sceneFleet} from '../src/seaScenes.js'
 
 const src=fileURLToPath(new URL('../src/',import.meta.url))
 // What the website keeps to itself in these files.
-const inner={'shipModel.js':'export {classes}','seaLight.js':'export {hours}','seaView.js':`export {T,seaMaterial,skyMaterial,seaMesh,flagLocker,wakes,rainfall,lanterns,seaLight,shipYard,pointsOf,seaSmoke,seaLand,shoalsOf}
+const inner={'shipModel.js':'export {classes}','seaLight.js':'export {hours}','seaView.js':`export {T,seaMaterial,skyMaterial,seaMesh,wakes,rainfall,lanterns,seaLight,shipYard,pointsOf,seaSmoke,seaLand,shoalsOf}
 export {classes,modelOf,lookOf,formOf} from './shipModel.js'
 export {hours,waves} from './seaLight.js'
 export {isSteel,steelYard,steelPoints} from './steelShip.js'

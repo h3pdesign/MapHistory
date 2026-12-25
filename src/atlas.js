@@ -34,7 +34,7 @@ import {turningPicture} from './turning.js'
 import {trackpad} from './trackpad.js'
 import {tone,onTone,tonePicker} from './battles/tones.js'
 import {onShipSize,shipControls,shipSize,shipStyle,stopSize} from './shipSize.js'
-import {SHIP,drawShip,keel,moorings,shipPicture,vesselFor,vesselName} from './ships.js'
+import {SHIP,drawShip,keel,moorings,shipPicture,flies,vesselFor,vesselName} from './ships.js'
 import './atlas.css'
 import {app,macApp} from './app.js'
 import {withPro} from './pro.js'
@@ -201,7 +201,7 @@ export function createAtlas(){
       </div>
       <div class="tripStory">
         <div class="tripFacts"><div id="queuePosition" hidden></div><div id="tripExpedition"></div><div id="tripLeader"></div><div id="tripLocation"></div><div id="tripTarget"></div></div>
-        <div><h2 id="tripTitle"></h2><p id="tripText"></p><span id="tripReference"></span> <a id="tripSource" target="_blank" rel="noopener"></a></div>
+        <div><h2 id="tripTitle"></h2><p id="tripText"></p><span id="tripReference"></span> <a id="tripSource" target="_blank" rel="noopener"></a> <a id="tripShip"></a></div>
       </div>
     </section>
     `
@@ -796,9 +796,10 @@ export function createAtlas(){
     frost.places(ctx,{...view,alpha:1})
     if(layer)layer.places(ctx,view)
     if(tour){
-      ctx.setLineDash([4,6])
-      stroke(lines[0],'#19373dbf',3.3)
-      stroke(lines[0],'#fff9de',1.8)
+      const less=slim(scale*Math.PI/180,1.8)
+      ctx.setLineDash([4*less,6*less])
+      stroke(lines[0],'#19373dbf',3.3*less)
+      stroke(lines[0],'#fff9de',1.8*less)
       ctx.setLineDash([])
       route(tour.sample.trail,color(active),3)
       const location=tour.sample.location
@@ -865,8 +866,9 @@ export function createAtlas(){
     if(!tour)named(boxes.concat(hits.map(({x,y})=>[x-5,y-5,x+5,y+5])))
     placeEntry()
   }
-  // Rivers appear by rank while zooming in.
-  let rivers
+  // Rivers appear by rank while zooming in. Germany and its neighbours have finer ones for a closer look.
+  let rivers,finer
+  const FINER=[3.6,46.1,16,55.1]
   // Leave out the common rivers where a drawn map has its own.
   // A fifth number is the size in pixels per degree from which that counts.
   function outside(ctx,[west,south,east,north,from=0],{projection,w,h}){
@@ -880,23 +882,32 @@ export function createAtlas(){
     ctx.clip('evenodd')
   }
   function streams(ctx,view){
+    // Each rank is one stroke. Ranks arrive in order.
+    const ranked=found=>{
+      const ranks=new Map()
+      for(const [rank,lines] of found){
+        if(!ranks.has(rank))ranks.set(rank,[])
+        for(const points of lines)ranks.get(rank).push(course(points))
+      }
+      return [...ranks]
+    }
     if(!rivers){
       rivers=[]
-      load('./earth/rivers.json').then(found=>{
-        // Each rank is one stroke. Ranks arrive in order.
-        const ranks=new Map()
-        for(const [rank,lines] of found){
-          if(!ranks.has(rank))ranks.set(rank,[])
-          for(const points of lines)ranks.get(rank).push(course(points))
-        }
-        rivers=[...ranks]
+      load('./earth/rivers.json').then(found=>{rivers=ranked(found);draw()}).catch(()=>{})
+    }
+    const [west,south,east,north]=FINER,close=view.projection.scale()*Math.PI/180>120&&lon>west-3&&lon<east+3&&lat>south-2&&lat<north+2
+    if(close&&!finer){
+      finer=[]
+      Promise.all(['./earth/rivers.json','./earth/rivers-centre.json'].map(file=>load(file))).then(([common,fine])=>{
+        const within=([x,y])=>x>west&&x<east&&y>south&&y<north
+        finer=ranked([...common.map(([rank,lines])=>[rank,lines.filter(points=>!points.some(within))]),...fine].sort((a,b)=>a[0]-b[0]))
         draw()
       }).catch(()=>{})
     }
     const most=2+2.6*Math.log2(zoom),{seen,line}=begin(ctx,view)
     ctx.lineJoin=ctx.lineCap='round'
     ctx.strokeStyle=historical&&tone.globe?`rgb(${tone.globe[3].map(c=>Math.round(c*205))})`:'#2f7480'
-    for(const [rank,courses] of rivers){
+    for(const [rank,courses] of close&&finer.length?finer:rivers){
       if(rank>most)break
       ctx.beginPath()
       for(const course of courses)if(seen(course))line(course,true)
@@ -1361,6 +1372,10 @@ export function createAtlas(){
       const leader=tour.record?tour.row.people:expeditionLeader(tour.id,p.date),ship=vessel&&vesselName(vessel,language)
       get('tripLeader').textContent=ship&&!leader.includes(ship)?ship+' · '+leader:leader
       get('tripText').textContent=p.description
+      const shipLink=get('tripShip')
+      shipLink.hidden=!vessel||flies(vessel)
+      shipLink.textContent=language==='de'?'Zum Schiff':'About the ship'
+      shipLink.href='#ships?ship='+vessel
       const source=get('tripSource')
       get('tripReference').textContent=p.reference
       source.textContent=p.source?tr('Quelle ↗︎'):''

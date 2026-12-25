@@ -1,4 +1,4 @@
-import {begin,crowded,course,free,read,spots,strength,town,vectors,write} from './vectorMap.js'
+import {begin,crowded,course,free,read,slim,spots,strength,town,vectors,write} from './vectorMap.js'
 import {campaignMap} from './campaignMap.js'
 import {unpack} from './megalithMap.js'
 import {language} from './i18n.js'
@@ -101,7 +101,7 @@ export function ordersMap(draw){
       const [x,y]=from,[u,w]=at
       ctx.moveTo(x,y);ctx.quadraticCurveTo((x+u)/2+(w-y)*.12,(y+w)/2-(u-x)*.12,u,w)
     }
-    ctx.strokeStyle=colours[chosen];ctx.lineWidth=1.4;ctx.globalAlpha*=.6;ctx.stroke()
+    ctx.strokeStyle=colours[chosen];ctx.lineWidth=1.4*slim(view.projection.scale()*Math.PI/180,1.4);ctx.globalAlpha*=.6;ctx.stroke()
   }
   function base(ctx,view){
     if(!map)return
