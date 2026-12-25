@@ -425,7 +425,7 @@ def period(job):
         spot=shapely.maximum_inscribed_circle(shown.simplify(.02 if shown.area<3 else .05),tolerance=.03).coords[0]
         # The Levant is drawn finer than the rest.
         levant=area.intersects(own) or kind
-        rows.append([en,de,round(spot[0],2),round(spot[1],2),0 if kind==9 else kind,shade,rings(area,.006 if levant and area.area<30 else .02,1000,.0008 if kind else .004)])
+        rows.append([en,de,round(spot[0],2),round(spot[1],2),0 if kind==9 else kind,shade,rings(area,.006 if levant and area.area<30 else .03,1000,.0008 if kind else .012)])
     rows.sort(key=lambda r:r[4])
     names=[[en,de,*at(where)] for a,b,en,de,where in (l.split('|') for l in PROVINCES.splitlines()) if int(a)<=year<=int(b)]
     print(year,[r[0] for r in rows if r[0]],flush=True)

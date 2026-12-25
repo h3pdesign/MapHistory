@@ -4,6 +4,8 @@ FOLDER holds these files, all open data:
   ohm.geojson              borders of the Empire and its territories from OpenHistoricalMap (CC0), made by scripts/ohm.py
   cliopatria.geojson       https://doi.org/10.5281/zenodo.24518977 (Seshat, CC BY 4.0), borders until 961 and 1919, and
                            where OpenHistoricalMap has none
+  towns/                   cities_borders.shp and cities_polities.csv from https://doi.org/10.5281/zenodo.13141937 (Cantoni, Mohr
+                           and Weigand, CC BY 4.0): the rulers of 2390 towns from 1300 to 1789
   histogis/                single_files of https://github.com/acdh-oeaw/histogis-data (CC BY 4.0): Imperial Circles from
                            1512 to 1792, the German states from 1815 to 1918
   ne_10m_land, ne_10m_admin_0_countries, ne_10m_admin_1_states_provinces .geojson      Natural Earth (public domain)
@@ -25,6 +27,8 @@ from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
+import pyproj
+import shapefile
 import shapely
 from shapely.geometry import LineString, Point, box, shape
 from shapely.ops import linemerge, polygonize, unary_union
@@ -125,9 +129,54 @@ def old(name, year):
     found = [solid(r[5]) for r in OLD if r[3] == name and r[0] <= year < r[1]]
     if not found: raise KeyError(f'{name} in {year}')
     return unary_union(found)
+def nearest():
+    """The land around each town."""
+    turn = pyproj.Transformer.from_crs(32632, 4326, always_xy=True).transform
+    return {str(s.record[0]): shapely.make_valid(shapely.transform(shape(s.shape.__geo_interface__), lambda p: np.stack(turn(*p.T), 1))) for s in shapefile.Reader(str(source / 'towns/cities_borders.shp')).shapeRecords()}
+NEAREST = nearest()
+RULERS = [(int(r['year']), r['city_id'], r['terr_id'], r['sterr_id']) for r in csv.DictReader(open(source / 'towns/cities_polities.csv'))]
 def circle(name, year):
     first, last = next(s for s in (('1512-01-01', '1554-12-31'), ('1555-01-01', '1647-12-31'), ('1648-01-01', '1791-12-31'), ('1792-01-01', '1792-12-31')) if year <= int(s[1][:4]) or s[0][:4] == '1792')
     return gis(f'{name}__{first}_{last}')
+# Territories that OpenHistoricalMap lacks, from the rulers of 2390 towns in each year from 1300 to 1789 (folder towns/).
+# Each town stands for the land nearest to it, so these borders are approximate. Codes of the rulers, names, status and
+# the box in which they count, since many of them ruled elsewhere too.
+RULED = [(codes.split(), *title, status, box(*at)) for codes, *title, status, at in (
+    ('W480', 'Württemberg', 'Württemberg', 'm', (7.8, 47.8, 10.5, 49.5)),
+    ('B0170 B017 B019', 'Baden', 'Baden', 'm', (7.4, 47.4, 9, 49.2)),
+    ('H010 H0101 H0102 H0103 H0104 T085 T0851', 'Further Austria', 'Vorderösterreich', 'h', (7.3, 47.4, 10.6, 48.7)),
+    ('F213 0F0029', 'Fürstenberg', 'Fürstenberg', 'm', (7.8, 47.6, 9.6, 48.6)),
+    ('H350', 'Hohenberg', 'Hohenberg', 'm', (8.3, 47.9, 9.3, 48.8)),
+    ('W021', 'Waldburg', 'Waldburg', 'm', (9, 47.6, 10.3, 48.4)),
+    ('A268', 'Augsburg', 'Augsburg', 'q', (10, 47.4, 11.2, 48.8)),
+    ('P054 P047', 'Palatinate-Neuburg', 'Pfalz-Neuburg', 'w', (10.2, 48.4, 12.3, 49.2)),
+    ('P047 0N0017', 'Palatinate', 'Pfalz', 'w', (7, 48.6, 9.7, 50.2)),
+    ('P060', 'Palatinate-Zweibrücken', 'Pfalz-Zweibrücken', 'w', (7, 48.9, 8.4, 50)),
+    ('N016 N019 N027 N029 N030 N031 0N0013 0N0014 0N0015', 'Nassau', 'Nassau', 'm', (7.6, 49.9, 8.8, 51.1)),
+    ('N027 N031 0N0013 0N0014', 'Nassau-Saarbrücken', 'Nassau-Saarbrücken', 'm', (6.7, 49, 7.6, 49.8)),
+    ('H069 H070 H262', 'Hanau', 'Hanau', 'm', (8.5, 49.8, 9.7, 50.5)),
+    ('K041', 'Katzenelnbogen', 'Katzenelnbogen', 'm', (7.5, 49.6, 9, 50.5)),
+    ('J032 J034 C016 P054 P047', 'Jülich', 'Jülich', 'm', (5.8, 50.3, 6.95, 51.35)),
+    ('W031', 'Waldeck', 'Waldeck', 'm', (8.5, 51, 9.4, 51.5)),
+    ('L243', 'Lippe', 'Lippe', 'm', (8.2, 51.6, 9.4, 52.3)),
+    ('S388', 'Schwarzburg', 'Schwarzburg', 'm', (10.3, 50.3, 11.6, 51.5)),
+    ('A134 A154 A158', 'Anhalt', 'Anhalt', 'm', (10.8, 51.4, 12.7, 52.2)),
+    ('H044', 'Halberstadt', 'Halberstadt', 'q', (10.5, 51.6, 11.8, 52.2)),
+    ('O161', 'East Frisia', 'Ostfriesland', 'm', (6.8, 53, 8, 53.8)),
+    ('S037', 'Saxe-Lauenburg', 'Sachsen-Lauenburg', 'm', (10, 53.2, 11, 53.8)),
+    ('H426 0I0006 O104 S253', 'Holstein', 'Holstein', 'm', (8.7, 53.4, 11.3, 54.4)))]
+@lru_cache(None)
+def ruled(year):
+    """The territories of RULED in a year, without corners."""
+    year, ruler = min(max(year, 1300), 1789), {}
+    for y, town, first, second in RULERS:
+        if y == year: ruler[town] = second or first
+    found = []
+    for codes, en, de, status, at in RULED:
+        area = unary_union([NEAREST[t] for t, code in ruler.items() if code in codes and t in NEAREST and at.contains(NEAREST[t].representative_point())])
+        area = solid(area.buffer(.02).buffer(-.045).buffer(.025))
+        if area.area > .02 and (en != 'Palatinate-Neuburg' or year >= 1505): found.append((status, en, de, area))
+    return found
 def without(area, *others): return solid(area - unary_union(others))
 def broad(area, wide=.03): return unary_union([p for p in parts(area.buffer(-wide).buffer(wide * 1.1) & area, 'Polygon') if p.area > .002])
 def crown(year): return circle('kreisfreies-gebiet', 1512) & box(11.5, 48, 20, 52.6)
@@ -332,7 +381,7 @@ def territories(year):
         if area.area < .02: continue
         if en not in others or first <= year < last: others[en] = (de, area)
     if 1648 <= year < 1815: others['Swedish Pomerania'] = ('Schwedisch-Pommern', old('Swedish Pomerania', year) & limit)
-    elif year < 1478: others['Duchy of Pomerania'] = ('Herzogtum Pommern', pomerania() & limit)
+    elif year < 1478 or 1529 <= year: others['Duchy of Pomerania'] = ('Herzogtum Pommern', pomerania() & limit)
     if 1648 <= year < 1715: others['Bremen-Verden'] = ('Bremen-Verden', old('Bremen-Verden', 1670) & limit)
     for en, (de, area) in sorted(others.items(), key=lambda o: o[1][1].area):
         c = area.representative_point()
@@ -340,6 +389,9 @@ def territories(year):
         add(status, *names(en, de), area)
     if 1547 <= year < 1803 or year >= 1803: inside('s', 'Saxon duchies', 'Sächsische Herzogtümer', wettin - elector)
     if 1798 <= year: add('F', 'Left bank of the Rhine', 'Linkes Rheinufer', broad(without(old('Holy Roman Empire', 1790) & next(known[n] for n in ('French Directory', 'French Consulate', 'First French Empire') if n in known), limit)))
+    for row in ruled(year) if 1273 <= year < 1803 else ():
+        # Not where OpenHistoricalMap has the territory or its lines, except lands that it holds only in part.
+        if row[1] in ('Palatinate', 'Nassau') or not any((r[1] + '-').startswith(row[1] + '-') for r in rows): inside(*row)
     # What is left: the circles from 1512, unnamed before.
     if year >= 1512:
         for n, title in CIRCLES.items():
@@ -456,8 +508,8 @@ def fit(rows):
     reach = lru_cache(None)(lambda i: found[i][3].simplify(.01).buffer(.11, quad_segs=2))
     def beside(shard, i):
         """How much of an area lies along the edge of a shard."""
-        rim = shard.buffer(.003, quad_segs=1)
-        return (rim & shapely.clip_by_rect(found[i][3], *rim.bounds)).area
+        rim = solid(shard.buffer(.003, quad_segs=1))
+        return (rim & solid(shapely.clip_by_rect(found[i][3], *rim.bounds))).area
     for shard in shards:
         near = tree.query(shard, predicate='dwithin', distance=.02)
         if not len(near): continue
