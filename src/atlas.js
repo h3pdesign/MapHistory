@@ -1660,7 +1660,7 @@ export function createAtlas(){
   return {
     get visible(){return el.open},
     close:()=>el.close(),
-    openExpedition,openRelief,openYears:(...args)=>chronicle.openYears(...args),openEvent:key=>chronicle.openEvent(key),
+    openExpedition,openRelief,async openYears(...args){await chronicle.openYears(...args);return regionChart()},openEvent:key=>chronicle.openEvent(key),
     async open(historyMode=false){
       requested=historyMode
       el.showModal()
