@@ -537,6 +537,8 @@ The colour of a realm tells how its rulers treated Christians, not how many peop
 
 20 routes in 9 campaigns follow builders, relics and stone: William of Sens to Canterbury, Villard de Honnecourt to Hungary, the Crown of Thorns to Paris, Étienne de Bonneuil to Uppsala, Matthias of Arras and the Parlers to and from Prague, Ulrich of Ensingen, Juan de Colonia and the marble of Milan. The region has 68 events, from the choir of Saint-Denis to the reopening of Notre-Dame and the tower of the Sagrada Família.
 
+Every church has a ground plan, opened from its card, from the list of city plans or by zooming in. It shows walls, piers, vaults, choir, transept, nave and towers, each from the year in which it stood, pale while it was being built. **Development** plays the building history. In towns with a plan of their own, such as Paris, London, Cologne or Prague, the church lies on that plan.
+
 - Churches: `data/gothic.txt`, with a source for each. Most are articles of the [Enciclopedia dell’Arte Medievale](https://www.treccani.it/enciclopedia/gotico_(Enciclopedia-dell'-Arte-Medievale)/), others of the Enciclopedia Italiana, the New Catholic Encyclopedia, [KuLaDig](https://www.kuladig.de/Objektansicht/Drucken/KLD-345901), [medievalheritage.eu](https://medievalheritage.eu/en/main-page/heritage/poland/pelplin-cistercian-abbey/) and the churches themselves.
 - Events: `data/chronology-gothic.txt`, each with its own source, for the German masters the [Deutsche Biographie](https://www.deutsche-biographie.de/sfz13399.html).
 - Positions: [Wikidata](https://www.wikidata.org), CC0.
@@ -544,7 +546,9 @@ The colour of a realm tells how its rulers treated Christians, not how many peop
 
 **Limits.** The choice of churches and their three ranks are our own. Building a cathedral rarely has one beginning and one end, so the years are a simplification: the start of the Gothic building, the year when choir and nave were in use or largely finished, and the last late work. Where the source gives only a period, the year is approximate or rounded. Some years, most heights and lengths, and several details of the texts come from general knowledge and were not found in the named source, for example the dates of Kilkenny, Ripon, Rodez, Bayonne, Guarda and Oviedo. The sentence attributed to the chapter of Seville is a tradition. The inscription that named Erwin for 1277 is probably later. For the end of the old cathedral of Orléans the Enciclopedia Italiana gives 1562, local histories 1568, which the map follows.
 
-Build: `python3 scripts/gothic.py`, then `scripts/campaigns.py`, `scripts/history.py` and `scripts/introductions.py`.
+**Limits of the ground plans.** The outlines are those of today from OpenStreetMap through [Overture Maps](https://docs.overturemaps.org/attribution/), and so are the streets, water and built-up ground around them; houses of today appear from 1800. What stands inside is schematic: the axis, bays, widths and towers were read from the mapped outlines and building parts, not from a survey, and the piers are spaced evenly. The number of bays, the type of vault and the years of single parts come from general knowledge and were not checked one by one. Choir, transept and nave are cut straight across the outline, so chapels take the date of the part beside them. Older churches on the same place are not shown. The outlines of Old St Paul’s, St Andrews, Elgin and the nave of Utrecht, which no longer stand, are drawn from their size; that of Elgin follows the remains of its piers.
+
+Build: `python3 scripts/gothic.py`, then `scripts/campaigns.py`, `scripts/history.py` and `scripts/introductions.py`. The ground plans: `data/cathedrals.txt` and `python3 scripts/cathedrals.py SOURCES`, which explains the format.
 
 ## Russian Empire
 
