@@ -274,7 +274,7 @@ final class AtlasModel {
         f.width=(size.width*room/k).rounded();f.height=(size.height*room/k).rounded()
         f.scale=p.radius/k;f.density=k*scale/room
         f.alpha=opacity;f.river=BattleTone.river ?? "#2f7480"
-        f.history = !discovery
+        f.history = !discovery;f.shipSize=ShipSize.percent
         if let cold {f.ice=[cold.0,cold.1]}
         f.years=[span.0,span.1];f.extent=[extent.0,extent.1];f.heard=heard
         if let sail {f.voyage=sail.voyage.count;f.clock=sail.time}

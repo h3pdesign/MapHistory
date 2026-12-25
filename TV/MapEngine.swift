@@ -18,13 +18,15 @@ struct MapFrame: Equatable, Sendable {
     var moving=false
     /// Height at the lower edge that the credits or the hint cover. The maps write their date above it.
     var foot=0.0
+    /// Size of ships and stops in percent.
+    var shipSize=60.0
     var boxes:[Box]=[]
     struct Box:Equatable,Sendable {let left,top,right,bottom:Double;var text=""}
 
     fileprivate var values:[String:Any] {
         ["chart":chart,"area":area,"lang":german ? "de":"en","globe":globe,"lon":lon,"lat":lat,"tilt":tilt,"zoom":zoom,"w":width,"h":height,"scale":scale,"dpr":density,
          "alpha":alpha,"river":river,"years":years,"extent":extent,"heard":heard,"voyage":voyage,"clock":clock,"history":history,"noRoutes":!routes,"noRoads":!roads,"europeRoads":europeRoads,"noSmall":!smallTowns,"rails":rails,"faiths":["protestant":protestant,"catholic":catholic],
-         "foot":foot,"ice":ice,"boxes":boxes.map { [$0.left,$0.top,$0.right,$0.bottom,$0.text] as [Any] }]
+         "foot":foot,"shipSize":shipSize,"ice":ice,"boxes":boxes.map { [$0.left,$0.top,$0.right,$0.bottom,$0.text] as [Any] }]
     }
 }
 struct MapPicture: @unchecked Sendable {

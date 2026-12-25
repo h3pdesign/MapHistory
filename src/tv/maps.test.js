@@ -5,6 +5,7 @@ import {tmpdir} from 'node:os'
 import {test} from 'node:test'
 import vm from 'node:vm'
 import {packMaps} from '../../scripts/tv-maps.mjs'
+import {vessels} from '../ships.js'
 
 const frame={chart:'rome200',lang:'en',globe:true,lon:15,lat:41,tilt:0,zoom:4,w:860,h:470,scale:860,dpr:1,alpha:.75,river:'#2f7480',years:[100,200],
   extent:[-3000,2000],heard:0,history:true,noRoutes:false,noRoads:false,boxes:[]}
@@ -19,12 +20,13 @@ test('the Apple TV bundle lists the regions and draws a map with its buttons',as
   for(const area of groups.flatMap(g=>g.areas))assert.ok(area.name.length===2&&area.view.length===3,area.id)
 
   const jobs=[],posts=[],errors=[],asked=new Set()
-  let data,count=0,closed=0,trimmed=0
+  let data,count=0,closed=0,trimmed=0,kept=0
   const world=vm.createContext({native:{
     font(){},word(){},shape:()=>({}),measure:(font,spacing,text)=>text.length*6,redraw(){},
     buffer:list=>{data=list},
     run:n=>{count+=n;assert.ok(!data.subarray(0,n).some(Number.isNaN),'a number is missing in the drawing')},
     close:(...numbers)=>{closed++;assert.ok(numbers.length===8&&numbers.every((n,i)=>i===5?n>=0:n>0),'the fine coast needs its canvases and two lengths')},
+    keep:id=>{kept++;assert.ok(id>0)},
     trim:(id,far)=>{trimmed++;assert.ok(id>0&&far>0)},
     read:file=>asked.add(file)&&readFileSync(new URL('../../public/'+file,import.meta.url),'utf8'),
     after:id=>jobs.push(id),post:text=>posts.push(JSON.parse(text)),log:text=>errors.push(text)
@@ -84,5 +86,28 @@ test('the Apple TV bundle lists the regions and draws a map with its buttons',as
     }
     assert.equal(/Siege of Dybbøl/.test(JSON.stringify(posts.at(-1).panel)),shown,years.join())
   }
+  // Every region opens its map without an error.
+  for(const {id,map,view:[lon,lat,zoom],span} of groups.flatMap(g=>g.areas).filter(a=>a.map&&a.span)){
+    const there={...frame,chart:map,area:id,lon,lat,zoom,scale:250*zoom,years:span,extent:span,heard:1,shipSize:60}
+    for(let i=0;i<8;i++){
+      atlas.picture(there)
+      await new Promise(done=>setImmediate(done))
+      while(jobs.length)atlas.ring(jobs.shift())
+    }
+    assert.deepEqual(errors,[],id+' '+map)
+  }
+  // The ships of the expeditions, and those of a voyage that plays by day and hour.
+  for(const name in vessels)for(const left of [false,true])atlas.ship(name,256,left)
+  assert.equal(kept,2*Object.keys(vessels).length)
+  const hunt={...frame,chart:'ww2',lon:-20,lat:55,years:[1941,1941],extent:[1939,1945],heard:1,shipSize:60}
+  atlas.play('ww2','bismarck')
+  let voyage
+  for(let i=0;i<20;i++){
+    voyage=posts.findLast(p=>p.voyage)?.voyage
+    atlas.picture({...hunt,...voyage&&{voyage:voyage.count,clock:voyage.moments[3].at}})
+    await new Promise(done=>setImmediate(done))
+    while(jobs.length)atlas.ring(jobs.shift())
+  }
+  assert.ok(voyage)
   assert.deepEqual(errors,[])
 })

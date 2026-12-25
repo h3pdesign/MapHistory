@@ -82,25 +82,35 @@ export class Path{
     }
   }
   read(source){
-    let x=0,y=0,startX=0,startY=0
+    // bent is the last control point, for a curve that goes on smoothly from the one before.
+    let x=0,y=0,startX=0,startY=0,bent=null
     for(const [,letter,rest] of source.matchAll(/([a-zA-Z])([^a-zA-Z]*)/g)){
-      const lower=letter.toLowerCase(),near=letter===lower,take={m:2,l:2,h:1,v:1,c:6,s:4,q:4,a:7,z:0}[lower]
+      const lower=letter.toLowerCase(),near=letter===lower,take={m:2,l:2,h:1,v:1,c:6,s:4,q:4,t:2,a:7,z:0}[lower]
       const n=lower==='a'?arcs(rest):(rest.match(/[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/gi)||[]).map(Number)
       if(lower==='z'){this.closePath();x=startX;y=startY;continue}
       for(let i=0;i<n.length;i+=take){
         const v=n.slice(i,i+take),dx=near?x:0,dy=near?y:0
+        let held=null
         if(lower==='h'){x=v[0]+dx;this.lineTo(x,y)}
         else if(lower==='v'){y=v[0]+dy;this.lineTo(x,y)}
         else{
           const toX=v[take-2]+dx,toY=v[take-1]+dy
           if(lower==='m'&&!i){this.moveTo(toX,toY);startX=toX;startY=toY}
           else if(lower==='m'||lower==='l')this.lineTo(toX,toY)
-          else if(lower==='c')this.bezierCurveTo(v[0]+dx,v[1]+dy,v[2]+dx,v[3]+dy,toX,toY)
-          else if(lower==='q')this.quadraticCurveTo(v[0]+dx,v[1]+dy,toX,toY)
+          else if(lower==='c'||lower==='s'){
+            const own=lower==='c',at=own?[v[0]+dx,v[1]+dy]:bent?.cubic?[2*x-bent.x,2*y-bent.y]:[x,y],end=v.slice(own?2:0)
+            this.bezierCurveTo(...at,end[0]+dx,end[1]+dy,toX,toY)
+            held={x:end[0]+dx,y:end[1]+dy,cubic:true}
+          }else if(lower==='q'||lower==='t'){
+            const at=lower==='q'?[v[0]+dx,v[1]+dy]:bent&&!bent.cubic?[2*x-bent.x,2*y-bent.y]:[x,y]
+            this.quadraticCurveTo(...at,toX,toY)
+            held={x:at[0],y:at[1]}
+          }
           else if(lower==='a')this.bow(x,y,v,toX,toY)
           else throw Error('Path command '+letter)
           x=toX;y=toY
         }
+        bent=held
       }
     }
   }

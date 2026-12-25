@@ -136,12 +136,14 @@ private struct AtlasMap: View {
     @Environment(\.displayScale) private var scale
     @State private var size=CGSize.zero
     @State private var harbour=Harbour()
+    // Read here, so that a new size draws the map again.
+    @AppStorage(ShipSize.key) private var shipSize=ShipSize.usual
     var body: some View {
         let frame=model.frame(size:size,scale:scale,german:de) { model.sail==nil ? EventLayout(model,$0,german:de,crosshair:crosshair).boxes:[] }
         let tour=model.tour,sample=tour.map { $0.track.sample($0.time) }
         let routes=model.visibleRoutes,colors=Dictionary(uniqueKeysWithValues:routes.map { ($0.id,model.color($0.id)) })
         // Read here, so that the map is drawn again when a ship arrives.
-        let _=DrawnMap.shared.ships.count
+        let _=(DrawnMap.shared.ships.count,shipSize)
         let history = !model.discovery,groups=model.sail==nil ? model.ranked.count:0,station=model.station
         WorldMap(camera:model.camera,chart:model.chart,opacity:model.opacity,gain:model.gain,tone:history ? .named(tone):nil,drawn:frame != nil) { ctx,projection in
             if projection.view.zoom>1.8,!model.chart.vector,model.chart.id.isEmpty || model.opacity<0.3 {
@@ -164,7 +166,7 @@ private struct AtlasMap: View {
                     if let vessel=tour.route.expedition.vessel(sample.mode,tour.stop+1) {
                         // The bow points where the journey goes. On a course straight up or down it stays as it was.
                         if let next=sample.next.flatMap(projection.point),abs(next.x-p.x)>abs(next.y-p.y)*0.35,abs(next.x-p.x)>=0.01 {harbour.left=next.x<p.x}
-                        ship(&ctx,vessel,at:p,wide:Harbour.sailing,left:harbour.left)
+                        ship(&ctx,vessel,at:p,wide:78*ShipSize.of(projection),left:harbour.left)
                     }else {
                         let wheels=["pekingparis":"car.fill","stinnes":"car.fill","croisiere":"car.fill","hedin-1933":"car.fill","stevens":"bicycle","murphy":"bicycle"]
                         let icon=sample.mode=="air" ? "airplane":sample.mode=="land" ? wheels[tour.route.id] ?? "figure.walk":sample.mode=="polar" ? "figure.walk":"sailboat.fill"
@@ -189,12 +191,12 @@ private struct AtlasMap: View {
     }
     /// A vessel above its place on the course.
     private func ship(_ ctx:inout GraphicsContext,_ name:String,at p:CGPoint,wide:Double,left:Bool) {
-        guard let image=DrawnMap.shared.ship(name,left:left,large:wide>=Harbour.sailing) else {return}
+        guard let image=DrawnMap.shared.ship(name,left:left,wide:wide*scale) else {return}
         ctx.draw(Image(decorative:image,scale:1),in:Harbour.box(name,p,wide))
     }
     /// The ship of each journey on its route, where it covers no stop and no other ship. It keeps its place while it can.
     private func fleet(_ ctx:inout GraphicsContext,_ projection:WorldProjection,_ routes:[Route],clear taken:[CGRect])->[CGRect] {
-        let wide=routes.count>12 ? Harbour.crowded:Harbour.moored,room=CGRect(origin:.zero,size:projection.size).insetBy(dx:6,dy:6)
+        let wide=(routes.count>12 ? 34:52)*ShipSize.of(projection),room=CGRect(origin:.zero,size:projection.size).insetBy(dx:6,dy:6)
         var drawn:[CGRect]=[]
         for route in routes {
             for m in harbour.berths(route) {
@@ -262,7 +264,7 @@ private struct AtlasMap: View {
         let placed=list.compactMap { item in projection.point(item.stop.position).flatMap { projection.visible($0) ? (item,$0):nil } }
         for (item,p) in placed.sorted(by:{ !$0.0.active && $1.0.active }) {
             // Small beads, so that the ships stand out. A stop ahead is hollow, the open one has a ring.
-            let r=item.active ? 7.5:names ? 6:3.6,dark=Color(hex:"#122e36"),pale=Color(hex:"#fffdf4")
+            let r=1.5*(names ? item.active ? 4.2:3.4:2)*ShipSize.stops(projection),dark=Color(hex:"#122e36"),pale=Color(hex:"#fffdf4")
             func bead(_ r:Double,_ color:Color) {ctx.fill(Path(ellipseIn:CGRect(x:p.x-r,y:p.y-r,width:2*r,height:2*r)),with:.color(color))}
             if item.active {bead(r+7.5,dark.opacity(0.7));bead(r+6,pale);bead(r+3.3,item.color);bead(r+0.6,pale)}
             else {bead(r+(names ? 3.6:2.1),dark.opacity(0.6));bead(r+(names ? 2.4:1.35),pale)}
@@ -288,10 +290,20 @@ private struct AtlasMap: View {
     }
 }
 
-/// Where the ships of the shown journeys stand, and their sizes, which are those of the website at one and a half times.
+/// How large ships and stops are drawn. Port of src/shipSize.js, at one and a half times as everything on a television.
+@MainActor
+enum ShipSize {
+    nonisolated static let key="shipSize",usual=60.0,choices=[40.0,60,80,100,120,150,200]
+    static var percent:Double {UserDefaults.standard.object(forKey:key)==nil ? usual:min(200,max(40,UserDefaults.standard.double(forKey:key)))}
+    /// Both grow with the map, from small on the whole globe to about twice that close by.
+    private static func near(_ p:WorldProjection)->Double {min(1.5,max(0.75,0.8*pow(p.radius/DrawnPicture.points/350,0.3)))}
+    static func of(_ p:WorldProjection)->Double {DrawnPicture.points*percent/100*near(p)}
+    static func stops(_ p:WorldProjection)->Double {sqrt(percent/usual*near(p))}
+}
+
+/// Where the ships of the shown journeys stand.
 @MainActor
 private final class Harbour {
-    static let sailing=156.0,moored=102.0,crowded=63.0
     static func box(_ name:String,_ p:CGPoint,_ wide:Double)->CGRect {
         let tall=wide*Archive.shipShape
         return CGRect(x:p.x-wide/2,y:p.y-tall*Archive.keel(name),width:wide,height:tall)
@@ -456,6 +468,7 @@ private struct MapSettings: View {
     let tr:Lang
     @AppStorage("languageDE") private var de=Lang.preferred
     @AppStorage("fullTime") private var timeline=true
+    @AppStorage(ShipSize.key) private var shipSize=ShipSize.usual
     var body: some View {
         ScrollView {
             VStack(alignment:.leading,spacing:12) {
@@ -481,6 +494,7 @@ private struct MapSettings: View {
                         Switch(title:tr("Small towns","Kleine Orte"),on:$model.smallTowns)
                     }
                 }
+                Choice(title:tr("Ships and stops","Schiffe und Stationen"),value:$shipSize,options:ShipSize.choices.map { ($0,"\(Int($0)) %") })
                 if model.iceYears != nil {
                     Switch(title:tr("Ice","Eis"),on:$model.ice)
                     if model.ice,let key=DrawnMap.shared.ice {MapPartView(part:key).padding(.horizontal,16)}
