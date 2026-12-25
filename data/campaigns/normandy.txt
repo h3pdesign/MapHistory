@@ -1,0 +1,91 @@
+# Viking fleets in Francia, the wars of the dukes of Normandy, and the campaigns that they share with Britain and France.
+# Format in scripts/campaigns.py. Ragnar's voyage to Paris in 845 is an expedition, see data/expeditions.txt.
+# Routes join places named in the sources listed in docs/historical-maps.md. Their course in between is approximate.
+title | Campaigns | Feldzüge
+side V | #22504a | Vikings | Wikinger
+side N | #a5321f | Normans | Normannen
+side F | #1d4f9e | Kings of the Franks and of France | Könige der Franken und Frankreichs
+side B | #4b7a2a | Bretons | Bretonen
+side A | #96610a | House of Anjou | Haus Anjou
+side E | #6b3f8c | English and rivals of the dukes | Engländer und Rivalen der Herzöge
+
+= seine841 | 841-862 | 1.3,49.3,60 | Raids on the Seine 841–862 | Züge auf der Seine 841–862
+V s 841 | Asgeir on the lower Seine | Asgeir an der unteren Seine | 12–31 May 841 | 12.–31. Mai 841 | off the mouth of the Seine -.35,49.5; Mouth of the Seine .2,49.43; Saint-Wandrille .766,49.52; Jumièges .819,49.432; Rouen 1.095,49.44
+V a 851-852 | Asgeir burns Fontenelle and Beauvais | Asgeir verbrennt Fontenelle und Beauvais | October 851–June 852 | Oktober 851–Juni 852 | Rouen 1.099,49.443; Saint-Wandrille .766,49.53; Rouen 1.099,49.443; Beauvais 2.082,49.432
+V a 852-858 | Fleets winter at Jeufosse | Flotten überwintern in Jeufosse | 852–858 | 852–858 | Rouen 1.095,49.44; Oissel 1.092,49.342; Pîtres 1.226,49.316; Jeufosse 1.55,49.036; Paris 2.348,48.855
+F a 858 | Charles the Bald at Oissel | Karl der Kahle vor Oissel | July–September 858 | Juli–September 858 | Paris 2.349,48.853; Jeufosse 1.55,49.033; Oissel 1.092,49.342
+
+= loire843 | 843-866 | -.6,47.4,40 | Raids on the Loire 843–866 | Züge auf der Loire 843–866
+V s 843 | To Nantes and Noirmoutier | Nach Nantes und Noirmoutier | June 843 | Juni 843 | off the mouth of the Loire -2.9,47.1; Mouth of the Loire -2.17,47.27; Nantes -1.554,47.21; Mouth of the Loire -2.17,47.27; Noirmoutier -2.245,47.02
+V a 853-856 | Up the Loire to Orléans | Die Loire hinauf bis Orléans | 853–856 | 853–856 | Nantes -1.554,47.212; Angers -.563,47.471; Tours .685,47.394; Blois 1.333,47.588; Orléans 1.909,47.902
+V a 855 | March on Poitiers | Marsch auf Poitiers | 855 | 855 | Nantes -1.554,47.212; Poitiers .34,46.58
+V a 866 | Hastein at Le Mans and Brissarthe | Hastein bei Le Mans und Brissarthe | 866 | 866 | Nantes -1.554,47.212; Le Mans .199,48.009; Brissarthe -.443,47.702
+
+= rollo | 876-924 | 1,49.2,55 | Rollo and his men 876–924 | Rollo und seine Männer 876–924
+V s 876 | Arrival at the mouth of the Seine | Ankunft an der Seinemündung | 876 | 876 | off the mouth of the Seine -.35,49.5; Mouth of the Seine .2,49.43; Rouen 1.095,49.44
+V a 885-890 | From Paris to the west | Von Paris nach Westen | 885–890 | 885–890 | Rouen 1.095,49.44; Paris 2.348,48.855; Évreux 1.151,49.025; Bayeux -.703,49.276; Saint-Lô -1.093,49.116
+V a 911 | Chartres and Saint-Clair | Chartres und Saint-Clair | 911 | 911 | Rouen 1.099,49.443; Chartres 1.488,48.447; Saint-Clair-sur-Epte 1.681,49.206; Rouen 1.099,49.443
+
+= nantes919 | 919-939 | -2.4,48,42 | Vikings rule Brittany 919–939 | Wikinger beherrschen die Bretagne 919–939
+V s 919 | Ragnald takes Nantes | Ragnald nimmt Nantes | 919 | 919 | off the mouth of the Loire -2.9,47.1; Mouth of the Loire -2.17,47.27; Nantes -1.554,47.212
+V a 924 | Ragnald raids Burgundy | Ragnald plündert Burgund | 924 | 924 | Nantes -1.554,47.218; Tours .685,47.394; Orléans 1.909,47.902; Auxerre 3.573,47.798
+B a 936-937 | Alan Wrybeard returns | Alan Schiefbart kehrt zurück | 936–937 | 936–937 | English Channel -2.1,49.05; Dol -1.75,48.549; Saint-Brieuc -2.76,48.514; Plourivo -3.07,48.743; Nantes -1.554,47.218
+B a 939 | Storm on Trans | Sturm auf Trans | August 939 | August 939 | Rennes -1.678,48.113; Trans -1.587,48.488
+
+= valesdunes | 1046-1050 | -.5,49.2,75 | Val-ès-Dunes 1047 | Val-ès-Dunes 1047
+N r 1046 | William flees from Valognes | Wilhelm flieht aus Valognes | 1046 | 1046 | Valognes -1.47,49.509; Ryes -.624,49.316; Falaise -.204,48.893
+F a 1047 | King Henry I and Duke William | König Heinrich I. und Herzog Wilhelm | 1047 | 1047 | Poissy 2.045,48.929; Évreux 1.151,49.025; Lisieux .226,49.146; Val-ès-Dunes -.17,49.1
+N a 1047-1050 | Siege of Brionne | Belagerung von Brionne | from 1047 | ab 1047 | Val-ès-Dunes -.17,49.1; Brionne .718,49.196
+
+= varaville | 1051-1057 | .3,49.1,60 | France and Anjou against William 1051–57 | Frankreich und Anjou gegen Wilhelm 1051–57
+N a 1051 | William takes Domfront and Alençon | Wilhelm nimmt Domfront und Alençon | about 1051 | um 1051 | Falaise -.204,48.893; Domfront -.654,48.593; Alençon .091,48.431
+F a 1054 | Odo to Mortemer | Odo nach Mortemer | 1054 | 1054 | Beauvais 2.082,49.432; Mortemer 1.549,49.765
+F a 1057 | Henry I to Varaville | Heinrich I. nach Varaville | August 1057 | August 1057 | Sées .172,48.606; Orne valley -.45,48.95; Caen -.37,49.183; Varaville -.159,49.254
+
+= brittany1064 | 1063-1064 | -1.2,48.5,60 | Maine and Brittany 1063–64 | Maine und Bretagne 1063–64
+N a 1063 | William takes Le Mans | Wilhelm nimmt Le Mans | 1063 | 1063 | Falaise -.204,48.893; Alençon .091,48.431; Le Mans .199,48.009
+N a 1064 | William and Harold in Brittany | Wilhelm und Harald in der Bretagne | 1064 | 1064 | Rouen 1.099,49.443; Mont-Saint-Michel -1.511,48.636; Dol -1.75,48.549; Dinan -2.046,48.454
+
++ britain/conquest1066 | N=N E=E
+
+= england1067 | 1067-1072 | -1.8,53.6,16 | Risings in England 1067–72 | Aufstände in England 1067–72
+N a 1067-1068 | William to Exeter | Wilhelm nach Exeter | early 1068 | Anfang 1068 | London -.12,51.507; Winchester -1.311,51.063; Exeter -3.53,50.726
+N a 1068 | Castles on the road north | Burgen auf dem Weg nach Norden | 1068 | 1068 | London -.12,51.507; Warwick -1.585,52.28; Nottingham -1.155,52.949; York -1.082,53.959; Lincoln -.541,53.235
+V s 1069-1070 | Danish fleet to the Humber and Ely | Dänische Flotte zum Humber und nach Ely | September 1069–summer 1070 | September 1069–Sommer 1070 | North Sea 3.5,54.8; Humber .1,53.58; York -1.075,53.94; Humber .1,53.58; The Wash .3,52.95; Ely .264,52.399
+N a 1072 | William to Scotland | Wilhelm nach Schottland | 1072 | 1072 | York -1.082,53.959; Durham -1.576,54.775; Edinburgh -3.195,55.949; Abernethy -3.312,56.333
+
+= gerberoy | 1077-1087 | 1.4,49.3,60 | Quarrels with France 1076–87 | Streit mit Frankreich 1076–87
+N a 1079 | Father against son at Gerberoy | Vater gegen Sohn vor Gerberoy | winter 1078–79 | Winter 1078/79 | Rouen 1.099,49.443; Gerberoy 1.85,49.534
+N a 1087 | William burns Mantes | Wilhelm brennt Mantes nieder | summer 1087 | Sommer 1087 | Rouen 1.099,49.443; Mantes 1.717,48.991; Rouen 1.099,49.443
+
+= tinchebray | 1101-1106 | -.6,49.8,26 | Robert and Henry I 1101–06 | Robert und Heinrich I. 1101–06
+E s 1101 | Robert lands at Portsmouth | Robert landet in Portsmouth | July 1101 | Juli 1101 | Le Tréport 1.37,50.07; Portsmouth -1.091,50.8
+N s 1105 | Henry I crosses to Normandy | Heinrich I. setzt in die Normandie über | spring 1105 | Frühjahr 1105 | Portsmouth -1.091,50.8; Barfleur -1.264,49.67
+N a 1105 | Henry I to Bayeux and Caen | Heinrich I. nach Bayeux und Caen | 1105 | 1105 | Barfleur -1.264,49.67; Bayeux -.703,49.276; Caen -.37,49.183
+N a 1106 | Henry I to Tinchebray | Heinrich I. nach Tinchebray | September 1106 | September 1106 | Caen -.37,49.183; Tinchebray -.734,48.763
+
+= bremule | 1118-1124 | 1.2,49.2,70 | Revolts and France 1118–24 | Aufstände und Frankreich 1118–24
+F a 1119 | Louis VI to Brémule | Ludwig VI. nach Brémule | August 1119 | August 1119 | Les Andelys 1.41,49.245; Brémule 1.375,49.323
+N a 1119 | Henry I to Évreux and Brémule | Heinrich I. nach Évreux und Brémule | summer 1119 | Sommer 1119 | Rouen 1.099,49.443; Évreux 1.151,49.025; Charleval 1.382,49.373; Brémule 1.375,49.323
+N a 1124 | Royal knights at Bourgthéroulde | Königliche Ritter bei Bourgthéroulde | March 1124 | März 1124 | Rouen 1.099,49.443; Bourgthéroulde .874,49.299
+
+= anarchy | 1136-1153 | -.8,50.2,18 | Matilda and Stephen 1136–53 | Matilda und Stephan 1136–53
+A a 1141-1144 | Geoffrey conquers Normandy | Gottfried erobert die Normandie | 1141–1144 | 1141–1144 | Angers -.563,47.471; Domfront -.654,48.593; Mortain -.941,48.649; Avranches -1.357,48.686; Coutances -1.444,49.048; Cherbourg -1.622,49.643; Caen -.37,49.183; Rouen 1.099,49.443; Arques 1.128,49.881
+A s 1139 | Empress Matilda to Arundel | Kaiserin Matilda nach Arundel | autumn 1139 | Herbst 1139 | Normandy .3,49.75; Arundel -.55,50.81
+A a 1139-1142 | Empress Matilda in England | Kaiserin Matilda in England | 1139–1142 | 1139–1142 | Arundel -.555,50.856; Bristol -2.588,51.455; Winchester -1.311,51.063; London -.12,51.507; Oxford -1.263,51.752; Wallingford -1.123,51.603
+E a 1140-1141 | Stephen to Lincoln | Stephan nach Lincoln | winter 1140–41 | Winter 1140/41 | London -.12,51.507; Lincoln -.541,53.235
+
+= ireland1170 | 1170-1172 | -6,52.7,30 | Normans in Ireland 1170–72 | Normannen in Irland 1170–72
+N s 1170 | Strongbow to Waterford | Strongbow nach Waterford | August 1170 | August 1170 | Milford Haven -5.05,51.69; Waterford -7.05,52.22
+N a 1170 | Strongbow to Dublin | Strongbow nach Dublin | September 1170 | September 1170 | Waterford -7.11,52.26; Dublin -6.267,53.344
+A s 1171 | Henry II to Waterford | Heinrich II. nach Waterford | October 1171 | Oktober 1171 | Milford Haven -5.05,51.69; Waterford -7.05,52.22
+A a 1171-1172 | Henry II to Dublin | Heinrich II. nach Dublin | winter 1171–72 | Winter 1171/72 | Waterford -7.11,52.26; Cashel -7.89,52.52; Dublin -6.267,53.344
+
+= richard1194 | 1193-1199 | 1.1,48.6,32 | Richard and Philip II 1193–99 | Richard und Philipp II. 1193–99
+F a 1193-1194 | Philip II takes the Vexin | Philipp II. nimmt das Vexin | April 1193–February 1194 | April 1193–Februar 1194 | Paris 2.349,48.853; Gisors 1.773,49.28; Rouen 1.099,49.443; Évreux 1.151,49.025
+A a 1194 | Richard returns | Richard kehrt zurück | May–July 1194 | Mai–Juli 1194 | Barfleur -1.264,49.67; Lisieux .226,49.146; Verneuil .928,48.739; Fréteval 1.213,47.888
+A a 1198 | Richard to Courcelles and Gisors | Richard nach Courcelles und Gisors | September 1198 | September 1198 | Château Gaillard 1.403,49.238; Courcelles 1.742,49.26; Gisors 1.773,49.28
+A a 1199 | Richard to Châlus | Richard nach Châlus | March–April 1199 | März–April 1199 | Le Mans .199,48.009; Poitiers .34,46.58; Châlus .98,45.655
+
++ gallia/normandy1204 | F=F E=N
++ sicily/hauteville | N=N
