@@ -1,6 +1,7 @@
-// The website has everything. In the Mac app, 3D battles, cities in 3D, the development of cities, import and export are part of Pro.
+// The website has everything. In the apps, 3D battles, cities in 3D, the development of cities, import and export are part of Pro.
 // The app sets mapHistoryPro before the page loads and calls setMapPro when Pro is unlocked, runs out or its screen closes.
-const native=typeof window==='undefined'?null:window.webkit?.messageHandlers?.mapHistory
+import {app as native} from './app.js'
+
 let waiting=null
 export const hasPro=()=>!native||window.mapHistoryPro!==false
 /** Runs the action, or opens the app's purchase screen and runs it once Pro is unlocked. */

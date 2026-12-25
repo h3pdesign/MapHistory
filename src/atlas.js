@@ -29,6 +29,7 @@ import {turningPicture} from './turning.js'
 import {trackpad} from './trackpad.js'
 import {tone,onTone,tonePicker} from './battles/tones.js'
 import './atlas.css'
+import {app,macApp} from './app.js'
 import {withPro} from './pro.js'
 
 const journeys={
@@ -272,7 +273,7 @@ export function createAtlas(){
     if(city)solidCity.onclick=()=>openRelief(city,true)
   }
   // The address leads back to the city in 3D; the Mac app keeps its own.
-  const link=hash=>{if(!window.webkit?.messageHandlers?.mapHistory)history.replaceState(null,'',hash)}
+  const link=hash=>{if(!macApp)history.replaceState(null,'',hash)}
   // Pixels per metre at the centre of the map.
   function mapScale(){
     render()
@@ -423,7 +424,6 @@ export function createAtlas(){
   let earth,data,original,stops=[],lines=[],hits=[],active,globe=false,lon,lat,zoom,scale,frame,middle,turned=0
   let comparison,chronicle,historical=false,chartBefore
   const expand=get('expandAtlas'),timeSwitch=get('timeSwitch')
-  const native=window.webkit?.messageHandlers?.mapHistory
   function screenLabel(){
     const full=el.classList.contains('immersive')
     expand.replaceChildren(createElement(full?Minimize:Maximize))
@@ -443,7 +443,7 @@ export function createAtlas(){
   function fullscreen(full){
     el.classList.toggle('immersive',full)
     screenLabel()
-    if(native)native.postMessage({fullscreen:full?'on':'off'})
+    if(app)app.postMessage({fullscreen:full?'on':'off'})
     else if(full)document.documentElement.requestFullscreen?.().catch(()=>{})
     else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
   }
@@ -1582,7 +1582,7 @@ export function createAtlas(){
     if(el.classList.contains('immersive'))fullscreen(false)
     if(historical)setMode(false)
     if(location.hash==='#history')history.replaceState(null,'',location.pathname+location.search)
-    document.querySelector('#expeditions[open]')?.close();endTrip();hideEntry();if(location.hash.startsWith('#forster')&&!window.webkit?.messageHandlers?.mapHistory)history.replaceState(null,'',location.pathname+location.search)}
+    document.querySelector('#expeditions[open]')?.close();endTrip();hideEntry();if(location.hash.startsWith('#forster')&&!macApp)history.replaceState(null,'',location.pathname+location.search)}
   async function load(url){
     const res=await fetch(url)
     if(!res.ok)throw Error(tr('Reisekarte konnte nicht geladen werden.'))

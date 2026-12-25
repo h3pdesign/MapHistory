@@ -194,3 +194,5 @@
 .reliefTools button svg{width:16px;height:16px}
 .reliefTools button[aria-pressed=true]{background:var(--accent);color:#fff}
 @media(max-width:850px){.atSea .reliefTools{gap:6px;padding:4px 6px}.atSea .reliefTools label span{display:none}.reliefTools #seaLook{max-width:118px}.atSea .reliefField [role=button]>g{transform:none}}
+/* On a wide phone held sideways the map keeps more than half of the height, and the account scrolls. */
+@media(max-height:480px) and (min-width:851px){.battlePlayer{max-height:112px;min-height:0;overflow:auto;padding-block:8px}}
