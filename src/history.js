@@ -496,7 +496,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     const [first]=items,p=section.querySelector('p'),shown=first.id?first:first.person.p?first.person:null
     if(shown){
       const figure=make('figure'),b=make('button'),img=Object.assign(new Image(),{alt:t(...shown.n),src:'./art/'+(first.id?'works/'+first.id:'artists/'+first.by)+'.webp'})
-      figure.className='artwork'
+      figure.className='inventionDrawing artwork'
       b.append(img)
       b.onclick=()=>openArt(first)
       figure.append(b,creditOf(shown.p,data.licences))
@@ -1071,6 +1071,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     ctx.textBaseline='alphabetic'
     return boxes
   }
+  let quiet=false,routesBefore=true
   function enter(){
     if(search.value.trim())pages.open('events')
     stages.close()
@@ -1080,6 +1081,12 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     const kept=area.value==='A'&&!preset&&range
     preset=!kept&&!search.value.trim()&&!!region().years
     range=search.value.trim()?null:kept||region().years||null
+    // The routes of every army and ship would lie over the works, so this theme begins without them.
+    if((area.value===ART)!==quiet){
+      quiet=!quiet
+      if(quiet)routesBefore=allRoutes.checked
+      allRoutes.checked=!quiet&&(routesBefore||allRoutes.checked)
+    }
     home()
     return filter()
   }

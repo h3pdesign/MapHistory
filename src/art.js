@@ -246,6 +246,7 @@ export function createArt(leave){
     draw()
   }
   function endSlides(){
+    if(slides.hidden)return
     clearTimeout(timer)
     playing=false
     slides.hidden=true
