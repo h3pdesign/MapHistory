@@ -1,0 +1,29 @@
+HwSouthPoint -155.681 18.911 South Point, Hawaiʻi~Südspitze, Hawaiʻi
+HwHana -156.0383 20.7992 Hāna, Maui
+HwWaipio -155.592 20.117 Waipiʻo Valley, Hawaiʻi~Waipiʻo-Tal, Hawaiʻi
+HwWaimeaKauai -159.6658 21.9535 Waimea, Kauaʻi
+HwKealakekua -155.9335 19.4813 Kealakekua Bay~Bucht von Kealakekua
+HwMokuohai -155.9228 19.4553 Mokuʻōhai
+HwLaPerouse -156.419 20.601 La Pérouse Bay, Maui~La-Pérouse-Bucht, Maui
+HwOlowalu -156.61 20.812 Olowalu, Maui
+HwIao -156.545 20.8808 ʻĪao Valley, Maui~ʻĪao-Tal, Maui
+HwKilauea -155.2868 19.4211 Kīlauea
+HwPuukohola -155.8217 20.0275 Puʻukoholā Heiau
+HwNuuanu -157.7931 21.3671 Nuʻuanu Pali, Oʻahu
+HwHualalai -155.99 19.77 Hualālai
+HwHonolulu -157.8583 21.3069 Honolulu
+HwFortElizabeth -159.6642 21.9517 Fort Elizabeth, Kauaʻi
+HwKamakahonu -155.997 19.6399 Kailua-Kona
+HwKuamoo -155.9589 19.5495 Kuamoʻo
+HwKoloa -159.4697 21.9067 Kōloa, Kauaʻi
+HwLahaina -156.6782 20.8734 Lāhainā, Maui
+HwNanawale -154.8967 19.5311 Nānāwale, Puna
+HwKalaupapa -156.982 21.189 Kalaupapa, Molokaʻi
+HwKau -155.52 19.2 Kaʻū
+HwIolani -157.859 21.3066 ʻIolani Palace, Honolulu~ʻIolani-Palast, Honolulu
+HwHilo -155.083 19.7233 Hilo
+HwChinatown -157.8628 21.3122 Chinatown, Honolulu
+HwHonouliuli -158.06 21.3917 Honouliuli, Oʻahu
+HwKahoolawe -156.607 20.548 Kahoʻolawe
+HwLeilani -154.903 19.462 Leilani Estates
+HwMaunaKea -155.473 19.826 Mauna Kea

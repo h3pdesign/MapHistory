@@ -1,0 +1,33 @@
+# History of Hawaii: settlement, the wars of Kamehameha, missionaries and workers, the way to Pearl Harbor. Format in scripts/campaigns.py.
+# Cook, Vancouver, Lisyansky, Kotzebue and the Hōkūleʻa are expeditions. Main source: W. D. Alexander, A Brief History of the Hawaiian People
+# (1891), https://archive.org/details/briefhistoryofha1891alex. Routes join known stops, their course in between is approximate.
+title | Voyages and wars | Fahrten und Kriege
+side K | #8f6a00 | Kamehameha | Kamehameha
+side O | #3b5f8a | His rivals | Seine Gegner
+side R | #5d3f7a | Rebels | Aufständische
+side M | #1b6d9c | Missionaries | Missionare
+side W | #2e7a49 | Plantation workers | Plantagenarbeiter
+
++ polynesia/settlement
+= bigisland | 1782-1791 | -155.6,19.7,90 | 1782–91 War for the island of Hawaii | 1782–91 Krieg um die Insel Hawaii
+K a 1782 | Kamehameha to Mokuʻōhai | Kamehameha nach Mokuʻōhai | 1782 | 1782 | Kohala -155.83,20.2; -155.78,19.97; Kailua -155.99,19.64; Kaʻawaloa -155.925,19.482; Mokuʻōhai -155.922,19.456
+O a 1782 | Kīwalaʻō from Kaʻū | Kīwalaʻō aus Kaʻū | 1782 | 1782 | Kaʻū -155.6,19.05; Hōnaunau -155.905,19.42; Mokuʻōhai -155.921,19.453
+O a 1790 | Keōua ravages the north | Keōua verwüstet den Norden | 1790 | 1790 | Kaʻū -155.55,19.15; Hilo -155.1,19.71; Hāmākua -155.35,20.03; Waipiʻo -155.592,20.105; Waimea -155.67,20.02
+O r 1790 | Keōua’s army passes Kīlauea | Keōuas Heer am Kīlauea | November 1790 | November 1790 | Hilo -155.1,19.71; Kīlauea -155.28,19.415; Kaʻū desert -155.36,19.33; Kaʻū -155.55,19.15
+O s 1791 | Keōua to Puʻukoholā | Keōua zum Puʻukoholā | 1791 | 1791 | Kaʻū -155.6,18.94; -155.7,18.87; -155.97,19.05; Kailua -156.01,19.63; -156.08,19.8; Kawaihae -155.835,20.03
+= conquest | 1790-1795 | -156.8,20.7,42 | 1790–95 Conquest of the islands | 1790–95 Eroberung der Inseln
+K s 1790 | To Maui and Kepaniwai | Nach Maui und Kepaniwai | 1790 | 1790 | Kohala -155.9,20.25; Hāna -155.97,20.76; Hāmākualoa -156.3,20.95; Kahului -156.47,20.905
+K a 1790 | Into the ʻĪao valley | In das ʻĪao-Tal | 1790 | 1790 | Kahului -156.47,20.895; Wailuku -156.503,20.888; Kepaniwai -156.545,20.881
+O s 1791 | Fleet of Kahekili to Hawaii | Kahekilis Flotte nach Hawaii | 1791 | 1791 | Oʻahu -157.8,21.25; -156.95,20.8; Hāna -155.97,20.74; Waipiʻo -155.59,20.125; Waimanu -155.63,20.155
+K s 1795 | The great fleet to Oʻahu | Die große Flotte nach Oʻahu | February–April 1795 | Februar–April 1795 | Kohala -155.92,20.23; -156.3,20.55; Lāhainā -156.69,20.87; Kaunakakai -157.03,21.07; -157.4,21.12; Waiʻalae -157.78,21.265
+K a 1795 | Up the Nuʻuanu valley | Das Nuʻuanu-Tal hinauf | April 1795 | April 1795 | Waiʻalae -157.78,21.27; Puʻuiwa -157.845,21.332; Laʻimi -157.832,21.345; Nuʻuanu Pali -157.793,21.367
+= kuamoo | 1819 | -155.95,19.57,900 | 1819 The last fight for the old gods | 1819 Der letzte Kampf für die alten Götter
+R a 1819 | Kekuaokalani | Kekuaokalani | December 1819 | Dezember 1819 | Kaʻawaloa -155.925,19.482; Kuamoʻo -155.955,19.549
+K a 1819 | Army of the king | Heer des Königs | December 1819 | Dezember 1819 | Kailua -155.994,19.64; Keauhou -155.96,19.565; Kuamoʻo -155.957,19.552
+= kauai1824 | 1824 | -159.5,21.98,300 | 1824 Rising on Kauaʻi | 1824 Aufstand auf Kauaʻi
+R a 1824 | Humehume attacks the fort | Humehume greift das Fort an | 8 August 1824 | 8. August 1824 | Hanapēpē -159.59,21.915; Waimea -159.664,21.953
+= newcomers | 1819-1868 | -150,15,1 | 1819–68 Missionaries and workers | 1819–68 Missionare und Arbeiter
+M s 1819-1820 | The Thaddeus from Boston | Die Thaddeus aus Boston | 23 October 1819 – April 1820 | 23. Oktober 1819 – April 1820 | Boston -70.8,42.3; -40,20; -32,-15; -55,-48; Cape Horn -67.3,-56.8; -90,-45; -120,-10; Kailua -156.02,19.62
+W s 1852 | First contract workers from China | Erste Vertragsarbeiter aus China | 1852 | 1852 | Xiamen -241.8,24.4; -230,27; -200,28; Honolulu -157.87,21.27
+W s 1868 | The Scioto from Yokohama | Die Scioto aus Yokohama | May–June 1868 | Mai–Juni 1868 | Yokohama -220.3,35.2; -200,33; -175,28; Honolulu -157.87,21.27
++ ww2/pacific1941:1 | 1941 | 180,33,2.2 | 1941 To Pearl Harbor | 1941 Nach Pearl Harbor

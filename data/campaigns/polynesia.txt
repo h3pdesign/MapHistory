@@ -1,0 +1,12 @@
+# The settlement of East Polynesia, shared by the maps of Hawaii, Tahiti and Easter Island. Format in scripts/campaigns.py.
+# Years: Wilmshurst and others 2011, https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3033267/. The order of the voyages within a period
+# and the islands from which each set out are probable, not proven. The courses are schematic.
+title | Voyages and wars | Fahrten und Kriege
+side P | #a8431f | Polynesian settlers | Polynesische Siedler
+
+= settlement | 1025-1300 | -158,-12,1.9 | 1025–1300 Settlement of East Polynesia | 1025–1300 Besiedlung Ostpolynesiens
+P s 1025-1120 | From Samoa to the Society Islands | Von Samoa zu den Gesellschaftsinseln | about 1025–1120 | etwa 1025–1120 | Samoa -171.6,-13.7; -165,-15.2; -158,-16.4; Society Islands -152.3,-16.45
+P s 1190-1290 | To the Marquesas | Zu den Marquesas | about 1190–1290 | etwa 1190–1290 | Tahiti -149.4,-17.45; -146.5,-14.2; -143,-11.2; Marquesas -140.2,-9.0
+P s 1190-1290 | To Hawaii | Nach Hawaii | about 1219–1266 | etwa 1219–1266 | Marquesas -140.2,-8.75; -143.5,0; -149,10; Hawaii -155.3,18.75
+P s 1190-1290 | To New Zealand | Nach Neuseeland | about 1230–1282 | etwa 1230–1282 | Tahiti -149.7,-17.7; Rarotonga -159.8,-21.3; -170,-28.5; Aotearoa -183,-36.8
+P s 1190-1290 | To Easter Island | Zur Osterinsel | about 1200 | um 1200 | Marquesas -139.0,-10.0; Mangareva -134.9,-23.2; Pitcairn -130.1,-25.2; Easter Island -109.4,-27.05

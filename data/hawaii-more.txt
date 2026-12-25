@@ -1,0 +1,252 @@
+# More sites from Wikidata (CC0, December 2026), without a text: group | year, empty if not recorded | longitude and
+# latitude | item, OS for a place of OpenStreetMap | name | German name if it differs. Groups are those of data/hawaii.txt.
+E||-157.93600,21.35310|Q20820800|Aloha Jewish Chapel|
+E|1975|-157.78300,21.30510|Q4973458|Broken Ridge Buddhist Temple|
+E|1968|-157.83179,21.43095|Q5004179|Byodo-in Temple|
+E||-157.85722,21.30972|Q5052213|Cathedral Church of Saint Andrew, Honolulu|
+E||-157.83663,21.30877|Q5060429|Central Baptist Church|
+E||-157.82444,21.29889|Q5117833|Church of the Crossroads|
+E||-156.50330,20.88780|Q112673142|Church of the Good Shepherd of Wailuku|
+E||-155.07778,19.70239|Q100918604|Church of the Holy Apostles, Hilo, Hawaii|
+E|1963|-157.85972,21.31083|Q5137402|Co-Cathedral of Saint Theresa of the Child Jesus|
+E|1921|-155.92806,19.54222|Q5209095|Daifukuji Soto Zen Mission|
+E|1972|-157.84329,21.36376|Q55443365|Daihonzan Chozen-ji Temple|
+E||-157.83747,21.33522|Q11327031|Daijingu Temple of Hawaii|
+E||-157.84500,21.33000|Q5453948|First Unitarian Church of Honolulu|
+E||-157.82944,21.29494|Q11327035|Hawaii Ishizuchi Jinja|
+E|1920|-157.86919,21.32833|Q11327036|Hawaii Kotohira Jinsha – Hawaii Dazaifu Tenmangu|
+E||-157.84917,21.28472|Q5684381|Hawaii Shingon Mission|
+E|1898|-155.07858,19.69403|Q24872796|Hilo Daijingu|
+E||-155.84667,19.96750|Q87090705|Hokuloa Church (Puako)|
+E||-156.32694,20.76278|Q5885567|Holy Ghost Catholic Church|
+E||-157.72917,21.28306|Q15224697|Holy Trinity Catholic Church|
+E||-155.46653,20.07827|Q125471992|Honoka’a United Methodist Church|
+E||-157.85194,21.31583|Q5897245|Honpa Hongwanji Mission of Hawaii|
+E||-159.36400,21.99030|Q6004341|Immaculate Conception Catholic Church in Lihue|
+E||-159.39695,22.05936|Q6066412|Iraivan Temple|
+E||-157.86100,21.31560|Q6102414|Izumo Taishakyo Mission of Hawaii|
+E||-156.50028,20.89694|Q6343279|Kaahumanu Church|
+E||-156.50564,20.88596|Q117549845|Kaahumanu Congregational Church Mauka Graveyard|
+E||-159.33778,22.08833|Q54871727|Kadavul Temple|
+E||-157.86667,21.32167|Q16851808|Kaumakapili Church|
+E||-155.98600,19.64160|Q3878242|Kona Hawaii Temple|
+E|1902|-156.67718,20.87341|Q121364925|Lahaina Shingon Mission|
+E||-159.36889,21.99556|Q15242347|Lihue Hongwanji Mission|
+E||-158.10221,21.59083|Q16979576|Lili’uokalani Protestant Church|
+E|1931|-156.68725,20.88288|Q121362746|Lāhainā Jodo Mission|
+E||-156.35083,20.89222|Q6738858|Makawao Union Church|
+E||-157.84626,21.29831|Q11339934|Makiki Christian Church|
+E||-156.67700,20.87530|Q6761339|Maria Lanakila Catholic Church|
+E||-156.48498,20.90726|Q134489499|Maui Jinsha Mission|
+E||-156.35515,20.70546|Q7110729|Our Lady Queen of Angels Catholic Church in Kula|
+E||-157.96491,21.40551|Q16962198|Our Lady of Good Counsel Catholic Church|
+E|1874|-156.81720,21.06779|Q60658596|Our Lady of Seven Sorrows Catholic Church|
+E||-157.86100,21.34580|Q7111025|Our Lady of the Mount Catholic Church in Honolulu|
+E||-157.99371,21.41035|Q7316553|Resurrection of the Lord Catholic Church in Waipahu|
+E||-155.83400,20.23780|Q7397133|Sacred Heart Catholic Church in Hawi|
+E|1914|-157.83111,21.30167|Q54871728|Sacred Heart Church-Punahou|
+E||-157.80533,21.42194|Q7400952|Saint Ann Catholic Church in Kaneohe|
+E||-157.88259,21.33070|Q7400979|Saint Anthony Catholic Church|
+E||-157.82312,21.27384|Q7401006|Saint Augustine by the Sea Catholic Church|
+E||-157.83474,21.30319|Q141808685|Saint Clement’s Church Crypt|
+E||-157.88102,21.33771|Q7401478|Saint John the Baptist Catholic Church|
+E||-155.09000,19.72220|Q7401543|Saint Joseph Catholic Church in Hilo|
+E||-156.30806,20.85611|Q7401545|Saint Joseph Catholic Church in Makawao|
+E||-155.98725,20.75235|Q7401851|Saint Mary Catholic Church in Hana|
+E||-157.80518,21.28510|Q7401992|Saint Patrick Catholic Church, Honolulu|
+E|1872|-156.94822,21.17719|Q60660759|Saint Philomena Church|
+E||-159.45751,21.89382|Q7402122|Saint Raphael Catholic Church in Koloa|
+E||-159.71224,21.96611|Q7402221|Saint Theresa Catholic Church in Kekaha|
+E||-157.84728,21.30576|Q65087352|Saints Constantine and Helen Greek Orthodox Cathedral of the Pacific|
+E||-157.83944,21.29386|Q7402416|Saints Peter and Paul Catholic Church|
+E|1908|-156.98362,21.19053|Q60660285|St. Francis Catholic Church|
+E|1876|-156.87202,21.05303|Q60658204|St. Joseph’s Church Kamalo, Hawaii|
+E||-155.99100,19.63690|Q7590750|St. Michael the Archangel Church|
+E||-157.85631,21.31079|Q112678556|St. Peter’s Church of Honolulu|
+E||-154.96694,19.37611|Q7601276|Star of the Sea Painted Church|
+E||-157.84400,21.33060|Q7698520|Temple Emanu-El|
+E||-155.08889,19.72222|Q7959891|Waiakea Mission Station-Hilo Station|
+E||-156.51500,20.93500|Q7959947|Waihee Church|
+E||-158.01150,21.38600|Q7960795|Wakamiya Inari Shrine|
+E||-155.98667,20.75167|Q7967058|Wananalua Congregational Church|
+E||-155.46800,19.26760|Q107547847|Wood Valley Temple|
+F|1950|-155.80667,19.33556|Q49298362|Honokua Lava Flow of 1950|Honokua, Lavastrom von 1950
+F|1950|-155.79750,19.26944|Q49298375|Kaʻapuna Lava Flow of 1950|Kaʻapuna, Lavastrom von 1950
+F|1823|-155.41222,19.20861|Q49298379|Keaīwa Lava Flow of 1823|Keaīwa, Lavastrom von 1823
+F|1955|-154.85111,19.48889|Q49298386|Kii Lava Flow of 1955|Kii, Lavastrom von 1955
+F|1750|-154.95889,19.37028|Q49298444|Lava Flow of 1750|Lavastrom von 1750
+F|1840|-155.15111,19.36583|Q49298447|Lava Flow of 1840|Lavastrom von 1840
+F|1843|-155.51833,19.68389|Q49298450|Lava Flow of 1843|Lavastrom von 1843
+F|1851|-155.69222,19.43639|Q49298451|Lava Flow of 1851|Lavastrom von 1851
+F|1852|-155.29917,19.64278|Q49298453|Lava Flow of 1852|Lavastrom von 1852
+F|1855|-155.30194,19.67944|Q49298454|Lava Flow of 1855|Lavastrom von 1855
+F|1880|-155.41528,19.46500|Q49298458|Lava Flow of 1880|Lavastrom von 1880
+F|1881|-155.37111,19.63556|Q49298459|Lava Flow of 1881|Lavastrom von 1881
+F|1887|-155.72806,19.06694|Q49298460|Lava Flow of 1887|Lavastrom von 1887
+F|1907|-155.73972,19.17389|Q49298463|Lava Flow of 1907|Lavastrom von 1907
+F|1916|-155.72194,19.21083|Q49298464|Lava Flow of 1916|Lavastrom von 1916
+F|1919|-155.27472,19.42389|Q49298465|Lava Flow of 1919|Lavastrom von 1919
+F|1920|-155.36139,19.33167|Q49298467|Lava Flow of 1920|Lavastrom von 1920
+F|1921|-155.28472,19.39722|Q49298469|Lava Flow of 1921|Lavastrom von 1921
+F|1922|-155.14000,19.37694|Q49298470|Lava Flow of 1922|Lavastrom von 1922
+F|1923|-155.18417,19.36361|Q49298471|Lava Flow of 1923|Lavastrom von 1923
+F|1926|-155.61000,19.38667|Q49298472|Lava Flow of 1926|Lavastrom von 1926
+F|1935|-155.52028,19.54750|Q49298474|Lava Flow of 1935|Lavastrom von 1935
+F|1949|-155.59389,19.42556|Q49298476|Lava Flow of 1949|Lavastrom von 1949
+F|1950|-155.64889,19.31611|Q49298477|Lava Flow of 1950|Lavastrom von 1950
+F|1954|-155.27667,19.41139|Q49298478|Lava Flow of 1954|Lavastrom von 1954
+F|1955|-154.94083,19.42417|Q49298479|Lava Flow of 1955|Lavastrom von 1955
+F|1959|-155.25167,19.41389|Q49298480|Lava Flow of 1959|Lavastrom von 1959
+F|1963|-155.12750,19.38250|Q49298482|Lava Flow of 1963|Lavastrom von 1963
+F|1965|-155.10722,19.38000|Q49298483|Lava Flow of 1965|Lavastrom von 1965
+F|1968|-155.14528,19.37250|Q49298484|Lava Flow of 1968|Lavastrom von 1968
+F|1972|-155.18278,19.37417|Q49298486|Lava Flow of 1972|Lavastrom von 1972
+F|1974|-155.28389,19.40694|Q49298487|Lava Flow of 1974|Lavastrom von 1974
+F|1919|-155.83111,19.23750|Q49298537|ʻĀlika Lava Flow of 1919|ʻĀlika, Lavastrom von 1919
+H||-157.81667,21.30806|Q5081043|Kūkaʻōʻō Heiau|
+K||-157.85838,21.30462|Q25939078|Lunalilo Mausoleum|
+K|1870|-157.85889,21.30750|Q16848439|ʻIolani Barracks|
+K||-157.82807,21.27752|Q8083961|ʻĀinahau, home of Princess Kaʻiulani|
+N|1941|-155.22889,19.34361|Q4697380|Ainahou Ranch|
+N|1924|-159.36833,21.97472|Q4711260|Albert Spencer Wilcox Building|
+N||-157.86275,21.30799|Q134488556|Alexander & Baldwin Building|
+N||-157.86028,21.30917|Q4720441|Alexander Young Building|
+N||-155.68600,20.02670|Q4767429|Anna Ranch Heritage Center|
+N|1830|-156.67764,20.87364|Q121359756|Baldwin Home Museum|
+N||-155.46753,20.07910|Q134487608|Bank of Hawaii Building|
+N||-159.66917,21.95944|Q15199467|Bishop National Bank of Hawaii|
+N||-155.79250,20.22583|Q21405628|Bond District|
+N||-157.86583,21.31306|Q5006312|C. Brewer Building|
+N||-157.85904,21.31123|Q99839578|Central Fire Station|
+N||-156.50806,20.89333|Q5089242|Chee Kung Tong Society Building|
+N||-156.35306,20.70972|Q5100611|Chinese Society Halls on Maui|
+N||-159.66222,22.13306|Q5124714|Civilian Conservation Corps Camp in Koke’e State Park|
+N||-157.86500,21.31222|Q15214012|Dillingham Transportation Building|
+N|1960|-157.81476,21.29691|Q5331041|East–West Center|
+N||-155.46564,20.07830|Q134487498|First Bank of Hilo, Ltd.|
+N|1853|-157.85917,21.31667|Q1976703|Foster Botanical Garden|
+N||-156.34500,20.88670|Q16891429|Fred C. Baldwin Memorial Home|
+N||-155.92000,19.51028|Q5604807|Greenwell Store|
+N||-159.49694,22.21222|Q5646871|Hanalei Pier|
+N||-157.86083,21.31056|Q12059678|Hawaii Capital Historic District|
+N|1988|-157.86500,21.30540|Q3783758|Hawaii Maritime Center|
+N||-157.85800,21.30860|Q5684387|Hawaii State Art Museum|
+N||-155.08806,19.72583|Q5764326|Hilo Masonic Lodge Hall-Bishop Trust Building|
+N|1922|-157.84871,21.30390|Q128316|Honolulu Museum of Art|Honolulu Museum
+N||-155.46544,20.07835|Q134487639|Hotel Honokaa Club|
+N||-155.08833,19.70083|Q6004068|Imiloa Astronomy Center of Hawaii|
+N|2004|-155.67250,20.04333|Q6077463|Isaacs Art Center|
+N||-157.84194,21.42972|Q15232363|Kahaluu Taro Lo’i|
+N||-156.46443,20.89280|Q134489434|Kahului Railroad Administration Building|
+N||-157.86556,21.30278|Q6349109|Kakaako Pumping Station|
+N||-157.87597,21.33145|Q99839587|Kalihi Fire Station|
+N||-155.04500,19.73139|Q100334842|Kamehameha Hall|
+N||-157.86306,21.30972|Q6356561|Kamehameha V Post Office|
+N||-157.78278,21.37944|Q15233463|Kaneohe Ranch Building|
+N||-157.86278,21.30944|Q6367408|Kapuāiwa Building|
+N||-155.96333,19.56139|Q6382356|Keauhou Bay|
+N||-155.91361,19.49000|Q6428704|Kona Coffee Living History Farm|
+N||-159.40972,22.21528|Q15239381|Kong Lung Store|
+N||-156.67780,20.87170|Q121564820|Lahaina Heritage Museum|
+N||-155.23390,19.98438|Q124428114|Laupahoehoe Train Museum|
+N||-159.36972,21.97972|Q15242346|Lihue Civic Center Historic District|
+N||-157.85528,21.30694|Q108597694|Mabel Smyth Memorial Building|
+N||-157.83919,21.30640|Q99839588|Makiki Fire Station|
+N|1914|-157.97308,21.70631|Q55622137|Marconi wireless station of Kahuku|
+N||-157.76972,21.44583|Q1029760|Marine Corps Air Station Kaneohe Bay|
+N|1938|-155.38518,19.49275|Q97723691|Mauna Loa Lookout|
+N|1973|-157.86306,21.30917|Q15253091|Merchant Street Historic District|
+N|1901|-157.82660,21.27654|Q5976838|Moana Hotel|
+N|1999|-158.07620,21.31480|Q48247337|Naval Air Museum Barbers Point|
+N||-158.07205,21.32379|Q90025575|Oahu Railway and Land Company Right-of-Way|
+N|2006|-157.96200,21.36000|Q7122302|Pacific Aviation Museum Pearl Harbor|
+N||-157.86782,21.32244|Q99839593|Palama Fire Station|
+N|1963|-157.92027,21.63906|Q7226616|Polynesian Cultural Center|
+N||-155.24194,19.29500|Q20714963|Puna-Ka’u Historic District|
+N|1900|-157.85903,21.30342|Q54871767|Royal Brewery|
+N||-155.08472,19.72361|Q7387529|S. Hata Building|
+N|1922|-157.81500,21.31917|Q15274644|Salvation Army Waiʻoli Tea Room|
+N||-158.05250,21.48360|Q134489338|Schofield Barracks Stockade|
+N|2002|-157.79500,21.25670|Q7488597|Shangri La Museum|Shangri La Museum of Islamic Art, Culture & Design
+N||-157.69778,21.32250|Q7683804|Tantalus-Round Top Road|
+N||-157.83500,21.28150|Q7863534|U.S. Army Museum of Hawaii|
+N||-157.86667,21.30444|Q7890687|United States Immigration Office|
+N|1939|-159.37194,21.97944|Q7891152|United States Post Office–Lihue|
+N|1877|-155.25821,19.43022|Q49367335|Volcano Art Center|
+N||-155.08728,19.72622|Q7940056|Volcano Block Building|
+N||-158.11196,21.58654|Q99839598|Waialua Fire Station|
+N|1927|-157.82194,21.26444|Q7960023|Waikiki Natatorium War Memorial|
+N||-156.50722,20.89028|Q7960077|Wailuku Civic Center Historic District|
+N|1912|-155.25865,19.42897|Q24257033|Whitney Seismograph Vault No. 29|
+N||-156.68306,20.88111|Q1822483|Wo Hing Society Hall|
+N||-155.57750,19.46083|Q4697388|ʻĀinapō Trail|Ainapo Trail
+S|1888|-158.10620,21.29640|Q4859611|Barbers Point Light|
+S|1898|-157.80944,21.25694|Q5270818|Diamond Head Light|
+S|1950|-158.03778,21.52611|Q116078090|Dole Plantation|
+S||-158.03600,21.34132|Q42369368|Ewa Plantation Theater|
+S||-156.32889,20.92556|Q15222527|Haiku Mill|
+S||-159.47700,22.20970|Q16864808|Haraguchi Rice Mill|
+S||-155.77200,20.24530|Q6378704|Kauhola Point Light|
+S|1880|-159.41222,22.20556|Q16247947|Kilauea Plantation|
+S||-156.67864,20.87219|Q28376274|Lahaina Lighthouse|
+S||-160.09833,22.01889|Q42509433|Lehua Rock Lighthouse|
+S|1915|-155.90150,20.18036|Q106394597|Mahukona Lighthouse|
+S|1897|-159.33583,21.95500|Q28376275|Ninini Point Lighthouse|
+S||-158.18628,21.44244|Q28224004|Waianae Sugar Company|
+V||-155.91350,19.13650|Q19460127|Ahole Holua Complex|
+V||-156.98013,21.07138|OS|Aliʻi Fishpond|Aliʻi (Fischteich)
+V||-155.69861,19.63500|Q4935784|Bobcat Trail Habitation Cave|
+V||-155.86848,19.94152|OS|Hopeala Fishpond|Hopeala (Fischteich)
+V||-155.88715,19.91669|OS|Kahapapa Fishpond|Kahapapa (Fischteich)
+V||-156.94163,21.06429|OS|Kakahaiʻa Fishpond|Kakahaiʻa (Fischteich)
+V||-157.73188,21.28226|OS|Kalauhaʻehaʻe Fishpond|Kalauhaʻehaʻe (Fischteich)
+V||-157.00132,21.07868|OS|Kalokoʻeli Fishpond|Kalokoʻeli (Fischteich)
+V||-158.02461,21.68830|OS|Kalou Fishpond|Kalou (Fischteich)
+V||-156.89203,21.05070|OS|Kamāhuʻehuʻe Fishpond|Kamāhuʻehuʻe (Fischteich)
+V||-157.79004,21.41988|OS|Kanohuluiwi Fishpond|Kanohuluiwi (Fischteich)
+V||-156.91223,21.05581|OS|Kanukuawa Fishpond|Kanukuawa (Fischteich)
+V||-156.97346,21.06987|OS|Kaoaini Fishpond|Kaoaini (Fischteich)
+V||-156.82060,21.06423|OS|Kaopeahina Fishpond|Kaopeahina (Fischteich)
+V||-156.92692,21.05921|OS|Kawiu Fishpond|Kawiu (Fischteich)
+V||-156.78348,21.08090|OS|Kihaloko Fishpond|Kihaloko (Fischteich)
+V||-156.79125,21.07454|OS|Kupeke Fishpond|Kupeke (Fischteich)
+V||-155.88671,19.91524|OS|Kuʻualiʻi Fishpond|Kuʻualiʻi (Fischteich)
+V||-156.85652,21.05558|OS|Kāināʻohe Fishpond|Kāināʻohe (Fischteich)
+V||-157.72682,21.28400|OS|Kānewai Fishpond|Kānewai (Fischteich)
+V||-156.96423,21.06666|OS|Kānoa Fishpond|Kānoa (Fischteich)
+V||-158.10202,21.59545|OS|Loko Ea Fishpond|Loko Ea (Fischteich)
+V||-155.98502,20.76320|OS|Loko Waihonu|Loko Waihonu (Fischteich)
+V||-157.80590,21.38883|OS|Loko Waimaluhia|Loko Waimaluhia (Fischteich)
+V||-155.98636,20.76338|OS|Loko Waipunalaea|Loko Waipunalaea (Fischteich)
+V||-159.52723,21.88644|OS|Nomilo Fishpond|Nomilo (Fischteich)
+V||-156.81467,21.06629|OS|Nīʻaupala Fishpond|Nīʻaupala (Fischteich)
+V||-156.90648,21.05534|OS|Pahiomu Fishpond|Pahiomu (Fischteich)
+V||-156.92054,21.05830|OS|Panahaka Fishpond|Panahaka (Fischteich)
+V||-156.89000,20.73389|Q7257199|Pu’upehe Platform|
+V||-156.83741,21.05419|OS|Pūhāloa Fishpond|Pūhāloa (Fischteich)
+V||-155.86818,19.94445|OS|Waipuhi Fishpond|Waipuhi (Fischteich)
+V||-155.86720,19.94521|OS|Waipuhi Iki Fishpond|Waipuhi Iki (Fischteich)
+V||-156.02590,19.67722|OS|ʻAimakapā Fishpond|ʻAimakapā (Fischteich)
+X||-157.90639,21.38583|Q1029839|Camp H. M. Smith|
+X||-157.93556,21.36250|Q5152212|Commander in Chief Pacific Fleet Headquarters|CINCPAC Fleet Headquarters
+X||-157.83361,21.27889|Q5471026|Fort DeRussy Military Reservation|
+X||-157.95944,21.32333|Q5471420|Fort Kamehameha|
+X|1905|-157.89028,21.35000|Q5472019|Fort Shafter|
+X||-158.10200,21.60440|Q5641466|Haleiwa Fighter Strip|
+X||-157.92243,21.31868|Q1617253|Hickam Air Force Base|
+X||-157.96700,21.70420|Q6347248|Kahuku Army Airfield|
+X||-155.27400,19.43360|Q3196571|Kilauea Military Camp|
+X||-158.01694,21.44611|Q15238571|Kipapa Airfield|
+X||-157.83900,21.52640|Q6441067|Kualoa Airfield|
+X|1952|-158.04900,21.32220|Q6764072|Marine Corps Air Station Ewa|
+X|1918|-157.74889,21.44361|Q1887264|Marine Corps Base Hawaii|
+X|1941|-155.67800,18.91610|Q6914251|Morse Field|
+X||-158.07028,21.30722|Q3015575|Naval Air Station Barbers Point|
+X|1916|-157.95976,21.36489|Q3016387|Naval Auxiliary Landing Field Ford Island|
+X||-159.78472,22.02500|Q10860388|Pacific Missile Range Facility|Kauai Test Facility
+X||-157.89028,21.35000|Q2195176|Palm Circle|
+X|1908|-157.96011,21.35052|Q2065881|Pearl Harbor Naval Shipyard|
+X|1955|-155.54700,19.75600|Q7207750|Pohakuloa Training Area|
+X||-158.07600,21.49000|Q7599450|Stanley Army Airfield|
+X||-157.93942,21.36869|Q1638840|USS Bowfin|
+X|1941|-158.04000,21.48000|Q2546471|Wheeler Army Airfield|Wheeler Armee Flugplatz
