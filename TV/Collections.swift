@@ -1,5 +1,6 @@
 import SwiftUI
 import ImageIO
+import os
 
 enum CollectionFiles {
     static func url(_ file:String) -> URL {
@@ -12,6 +13,15 @@ enum CollectionFiles {
         guard let data=try? Data(contentsOf:from) else {return nil}
         guard packed.contains(from.pathExtension) else {return data}
         return try? (data as NSData).decompressed(using:.zlib) as Data
+    }
+    /// Reads many files at once, on all cores.
+    static func data(_ files:[String]) -> [String:Data] {
+        let read=OSAllocatedUnfairLock(initialState:[String:Data]())
+        DispatchQueue.concurrentPerform(iterations:files.count) { i in
+            guard let next=data(files[i]) else {return}
+            read.withLock { $0[files[i]]=next }
+        }
+        return read.withLock { $0 }
     }
     static func text(_ file:String) -> String? {data(file).flatMap { String(data:$0,encoding:.utf8) }}
     static func read<T:Decodable>(_ name:String) -> T? {
