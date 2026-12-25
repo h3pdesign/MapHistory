@@ -6,8 +6,10 @@ SOURCES holds
   cliopatria.geojson   https://doi.org/10.5281/zenodo.24518977 (CC BY 4.0)
   ne_10m_land.geojson  Natural Earth (public domain)
 
-The format is that of scripts/empires.py: the land once and the realms of each period, which the viewer
-cuts at the coast. Longitudes run on beyond 180 to Alaska, so that no shape is cut at the date line.
+Run scripts/asia.py first and use SOURCES/fine, or the borders are coarse.
+
+The format is that of scripts/empires.py: the land once, the realms of each period, which the viewer
+cuts at the coast, and YEAR.json with exact borders for close views. Longitudes run on beyond 180 to Alaska, so that no shape is cut at the date line.
 """
 import collections,gzip,json,multiprocessing,re,sys
 from concurrent.futures import ProcessPoolExecutor
@@ -15,7 +17,8 @@ from pathlib import Path
 import numpy as np
 import shapely
 from shapely.affinity import translate
-from realms import ZONE,share
+from borders import cut
+from realms import fine,share
 from shapely.geometry import LineString,Point,box,shape
 from shapely.ops import linemerge,polygonize,unary_union
 
@@ -260,7 +263,7 @@ def rings(g,tolerance,unit,least):
     return [pack(r.segmentize(2).coords,unit) for p in parts(g.simplify(tolerance)) if p.area>least for r in [p.exterior,*(i for i in p.interiors if shapely.Polygon(i).area>least)]]
 def at(text):return tuple(map(float,text.split(',')))
 def smooth(line):
-    if line.length < .015 * len(line.coords) or ZONE.contains(line): return line  # already fine, see borders.py
+    if fine(line):return line
     points=np.array(line.simplify(.14).coords)
     for _ in range(2):
         if len(points)<3:break
@@ -319,7 +322,7 @@ def period(job):
         entry[1]=entry[1].union(gain).buffer(.003,quad_segs=1).buffer(-.003,quad_segs=1)
     # Round the borders, which the source draws as steps of its grid.
     net=unary_union([a.boundary for _,a in areas])
-    arcs=[smooth(l).simplify(.012) for l in parts(linemerge(net),'LineString')]
+    arcs=[smooth(l) for l in parts(linemerge(net),'LineString')]
     owners=[a for _,a in areas];shapely.prepare(owners)
     cells=[[] for _ in areas]
     for cell in polygonize(unary_union(arcs)):
@@ -327,9 +330,9 @@ def period(job):
         owner=next((i for i,a in enumerate(owners) if a.contains(inside)),None)
         if owner is not None and cell.area>.004:cells[owner].append(cell)
     tint,done,rows=[],[],[]
-    for (label,_),c in zip(areas,cells):
-        if not c:continue
-        area=unary_union(c)
+    kept=[(label,unary_union(c)) for (label,_),c in zip(areas,cells) if c]
+    exact,wide=[shapely.coverage_simplify([a for _,a in kept],t) for t in (.006,.07)]
+    for (label,area),sharp,far in zip(kept,exact,wide):
         close=area.buffer(.08)
         taken=collections.Counter(t for t,a in done if a.intersects(close))
         shade=min(range(3),key=lambda t:taken[t]);done.append((shade,area))
@@ -340,9 +343,12 @@ def period(job):
         # The middle of the widest place keeps the name on land. Russia is named in the west of Siberia.
         spot=shapely.maximum_inscribed_circle(shown.simplify(.05),tolerance=.1).coords[0]
         if kind==1 and year>1630:spot=(75,61.5)
-        rows.append([en,de,round(spot[0],2),round(spot[1],2),0 if kind==9 else kind,shade,rings(area,.07,1000,.03)])
+        rows.append([en,de,round(spot[0],2),round(spot[1],2),0 if kind==9 else kind,shade,rings(far,0,1000,.03),rings(sharp,0,1000,.0005)])
     rows.sort(key=lambda r:r[4])
     names=[[en,de,*at(where)] for y,en,de,where in (l.split('|') for l in PROVINCES.splitlines()) if int(y)==year]
+    lines,refs=cut([r for row in rows for r in row[7]])
+    refs=iter(refs)
+    save(str(year),dict(lines=lines,realms=[[next(refs) for _ in row.pop()] for row in rows]))
     print(year,len(rows),'realms, without a name:',', '.join(sorted(l[0] for l,_ in areas if l[2]==9)),flush=True)
     return dict(year=year,first=first,last=last,realms=rows,provinces=names)
 

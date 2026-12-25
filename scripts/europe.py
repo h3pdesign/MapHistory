@@ -62,30 +62,30 @@ def rim(area): return shapely.union_all([p.boundary for p in parts(area)])
 def solid(area): return shapely.set_precision(unary_union(parts(shapely.make_valid(area))), 1e-6)
 
 # ---- Sources ----
-def extract(source):
-    """SOURCES/ohm-europe.geojson: every state of Europe from 400 to 1950, with its number, first and last year, name and level."""
+def extract(source, window=WINDOW, to='ohm-europe', since=400):
+    """SOURCES/ohm-europe.geojson: every state of Europe from 400 to 1950, or of another window for scripts/asia.py, with its number, first and last year, name and level."""
     import osmium
     file, bounds = str(source / 'planet.osm.pbf'), []
     for r in osmium.FileProcessor(file, osmium.osm.RELATION).with_filter(osmium.filter.KeyFilter('boundary')):
         first, last = ohm.year(r.tags.get('start_date')), ohm.year(r.tags.get('end_date'))
-        if first is None or first > 1950 or last is not None and last < 400 or r.tags.get('admin_level', '0') not in '0234': continue
+        if first is None or first > 1950 or last is not None and last < since or r.tags.get('admin_level', '0') not in '0234': continue
         bounds.append((r.id, first, last or 9999, dict(r.tags), [m.ref for m in r.members if m.type == 'w']))
     need, ways, nodes, at = {w for *_, ws in bounds for w in ws}, {}, set(), {}
     for w in osmium.FileProcessor(file, osmium.osm.WAY).with_filter(osmium.filter.IdFilter(need)):
         ways[w.id] = [n.ref for n in w.nodes], w.tags.get('license', '')
         nodes.update(ways[w.id][0])
     for n in osmium.FileProcessor(file, osmium.osm.NODE).with_filter(osmium.filter.IdFilter(nodes)): at[n.id] = n.lon, n.lat
-    west, south, east, north = WINDOW.bounds
+    west, south, east, north = window.bounds
     global feature
     def feature(bound):
         ident, first, last, tags, members = bound
         lines = [l for w in members if w in ways if len(l := [at[n] for n in ways[w][0] if n in at]) > 1]
         if not any(west < x < east and south < y < north for l in lines for x, y in l[::20]): return
         if any(re.search(r'\bSA\b|\bNC\b|share|noncommercial|odbl', text, re.I) for text in [tags.get('license', ''), *(ways[w][1] for w in members if w in ways)]): return
-        area = shapely.set_precision(shapely.make_valid(ohm.faces(lines).simplify(.0008)) & WINDOW, 1e-5)
+        area = shapely.set_precision(shapely.make_valid(ohm.faces(lines).simplify(.0008)) & window, 1e-5)
         if area.area > .002: return dict(type='Feature', geometry=mapping(area), properties=dict(id=ident, first=first, last=last, level=tags.get('admin_level', ''), en=tags.get('name:en') or tags.get('name', '')))
     with get_context('fork').Pool(4) as pool: features = [f for f in pool.imap(call, bounds, chunksize=8) if f]
-    (source / 'ohm-europe.geojson').write_text(json.dumps(dict(type='FeatureCollection', features=features), ensure_ascii=False), encoding='utf-8')
+    (source / f'{to}.geojson').write_text(json.dumps(dict(type='FeatureCollection', features=features), ensure_ascii=False), encoding='utf-8')
     print(len(features), 'boundaries')
 
 def call(bound): return feature(bound)

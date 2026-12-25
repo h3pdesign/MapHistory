@@ -20,6 +20,7 @@ import shapely
 from shapely.geometry import Polygon, box, shape
 from shapely.ops import linemerge, polygonize, unary_union
 from realms import pack, smooth
+from shore import offshore
 
 source, root = Path(sys.argv[1]), Path(__file__).resolve().parents[1]
 out = root / 'public/modernchina'
@@ -331,9 +332,14 @@ def build(stage):
         tint[n] = min(range(OTHER, len(tints)), key=lambda c: (taken[c], (c + sum(map(ord, n))) % 6))
     small = {n for n, a in areas if a.area < .5}
     heads = [[*(('', '') if n in small else rows[n][1:3]), *(rows[n][4] or middle(a)), tint[n]] for n, a in areas]
-    for suffix, unit, tolerance, least in (('', 1000, .03, 1e-2), ('-detail', 10000, .01, 2e-3)):
+    for suffix, unit, tolerance, least in (('', 1000, .03, 1e-2), ('-detail', 10000, .006, 2e-3)):
+        simple = shapely.coverage_simplify([solid(a) for _, a in areas], tolerance)
+        if suffix:
+            # Close up the areas reach out to sea, where the fine coast of src/shore.js cuts them.
+            others = land - unary_union([a.buffer(1e-4) for a in simple])
+            simple = [solid(a & window) for a in offshore(list(simple), parts(others))]
         # Points along the straight edges of the window, so that these follow their parallel on the globe and fade evenly.
-        simple = shapely.segmentize(shapely.coverage_simplify([solid(a) for _, a in areas], tolerance), 1.5)
+        simple = shapely.segmentize(simple, 1.5)
         data = dict(shapes=[[i, 0, rings(a, unit, least)] for i, a in enumerate(simple)])
         if not suffix:
             data.update(states=heads, lands=[[en, de, *map(float, at.split(','))] for span, en, de, at in lands if int(span.split()[0]) <= stage[2] and stage[1] <= int(span.split()[1])])
@@ -354,6 +360,6 @@ if __name__ == '__main__':
     chosen = [s for s in stages if len(sys.argv) < 3 or str(s[0]) in sys.argv[2:]]
     with get_context('fork').Pool(4) as pool:
         for year, note in pool.imap(build, chosen): print(year, note, flush=True)
-    write('map', dict(tints=tints, key=key, usual=1932, own=5, stages=[list(s) for s in stages],
+    write('map', dict(shore=1, tints=tints, key=key, usual=1932, own=5, stages=[list(s) for s in stages],
         places=[[int(rank), *map(float, at.split(',')), en, de, kind, int(since or -5000), *([int(until)] if until else [])] for rank, at, en, de, kind, since, until in towns]))
     print(sum(f.stat().st_size for f in out.glob('*.json')) // 1024, 'KB')

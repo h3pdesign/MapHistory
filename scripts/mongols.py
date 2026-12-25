@@ -19,6 +19,7 @@ from pathlib import Path
 import shapely
 from shapely.geometry import Polygon,box,shape
 from shapely.ops import linemerge,polylabel,unary_union
+from realms import ASIA
 
 source,out=Path(sys.argv[1]),Path(__file__).resolve().parents[1]/'public'
 STAGES={
@@ -27,8 +28,8 @@ STAGES={
     'steppe':(1530,1560,1580,1620,1640,1660,1689,1697,1720,1740,1757)
 }
 window=box(14,-9.5,150,66)
-# Where the borders of the source are fine, see europe.py.
-FINE=box(13,34.7,68.5,66)
+# Where the borders of the source are fine, see europe.py and asia.py.
+FINE=unary_union([box(13,34.7,68.5,66),ASIA])
 
 # Names in Cliopatria, English and German label, tint. Tints 0 to 4 and 10 are the Mongol states and those that
 # followed them, the others neighbours. A label position follows where the middle of the largest part does not suit.
@@ -329,8 +330,8 @@ def realms_of(year):
         clean.append(flat(parts[i].difference(done)))
         done=done.union(parts[i])
     order,clean=zip(*[(i,a) for i,a in zip(order,clean) if a.area>.3])
-    # Its borders follow the steps of a grid, so straighten them, then carry them to the finer coast. In Europe they are fine
-    # already with the sources of borders.py and europe.py.
+    # Its borders follow the steps of a grid, so straighten them, then carry them to the finer coast. In Europe and Asia they
+    # are fine already with the sources of borders.py, europe.py and asia.py.
     clean=shapely.set_precision(clean,1e-4)
     smooth=shapely.coverage_simplify(shapely.difference(clean,FINE,grid_size=1e-4),.35)
     smooth=[a.buffer(0) for a in shapely.union([flat(a) for a in smooth],[flat(a) for a in shapely.intersection(clean,FINE,grid_size=1e-4)],grid_size=1e-4)]

@@ -8,7 +8,7 @@ The states at the start of 1756 are put together from the provinces of today. Wh
 1756 crossed a province, a polygon below moves a part of it to another state. These polygons were
 drawn by hand and are accurate to some 10 to 30 km in Europe and far less in North America, where
 the claims had no fixed limits. Towns are in data/sevenyears-towns.txt. Writes
-public/sevenyears/map.json and detail.json. Coordinates are steps from point to point in 1/1000
+public/sevenyears/map.json and detail.json. "python3 scripts/sevenyears.py FOLDER india" replaces only India. Coordinates are steps from point to point in 1/1000
 and 1/10000 degree.
 """
 import json
@@ -220,17 +220,11 @@ for key in STATES:
     if not whole.is_empty:
         states[key] = flat(shapely.set_precision(whole, GRID))
 
-# India follows the political outlines of Cliopatria, rounded because their source is coarse.
+# India follows the political outlines of Cliopatria with the finer borders of scripts/asia.py.
 INDIA = {
     'Kingdom of Mysore': ('M', 'Mysore', 'Mysore', 76.4, 13.1), 'Nawab of Awadh': ('M', 'Awadh', 'Avadh', 81.6, 26.6), 'Carnatic Sultanate': ('M', 'Carnatic', 'Karnatik', 78.7, 11.2),
     'Hyderabad State': ('M', 'Hyderabad', 'Haidarabad', 78.6, 17.6), 'Nawabs of Bengal': ('M', 'Bengal', 'Bengalen', 87.6, 24.6), 'Mughal Empire': ('M', 'Mughal Empire', 'Mogulreich', 76.6, 28.4),
     'Maratha Empire': ('M', 'Marathas', 'Marathen', 76.2, 21.8), 'Durrani Empire': ('M', 'Durrani Empire', 'Durrani-Reich', 67.8, 30.5)}
-def rounded(ring):
-    points = list(shapely.simplify(ring, .12).coords)
-    for _ in range(2):
-        points = [q for (a, b), (c, d) in zip(points, points[1:]) for q in ((a*.75+c*.25, b*.75+d*.25), (a*.25+c*.75, b*.25+d*.75))]
-        points.append(points[0])
-    return Polygon(points)
 land = shapely.union_all([shapely.make_valid(shape(f['geometry'])) for f in json.loads((source/'ne_10m_admin_1_states_provinces.geojson').read_text())['features']
                           if f['properties']['adm0_a3'] in 'IND PAK BGD AFG KAS'.split()], grid_size=GRID)
 taken = Polygon()
@@ -240,13 +234,12 @@ for f in json.loads((source/'cliopatria.geojson').read_text())['features']:
     if p['Type'] == 'POLITY' and p['Name'] in INDIA and p['FromYear'] <= 1755 <= p['ToYear']:
         raw[p['Name']] = shapely.make_valid(shape(f['geometry']))
 assert set(raw) == set(INDIA), set(INDIA)-set(raw)
-# Close the gaps that the source leaves between neighbours.
-whole = shapely.union_all([Polygon(p.exterior) for p in polygons(shapely.union_all(list(raw.values())).buffer(.9).buffer(-.9).buffer(.12))])
-smooth = {name: shapely.union_all([rounded(p.exterior) for p in polygons(area, .01)]) for name, area in raw.items()}
-for name, area in sorted(smooth.items(), key=lambda item: item[1].area):
-    # The coast of the source is general, so reach beyond it and cut at the finer coast.
-    others = shapely.union_all([g for n, g in smooth.items() if n != name])
-    area = shapely.union_all([area, area.buffer(1.6).difference(others)]).intersection(whole)
+# Close the slivers between neighbours. The coast of the source is general, so reach beyond it and cut at the finer coast.
+strip = shapely.union_all([p.boundary for p in polygons(shapely.union_all([p for p in polygons(land)], grid_size=1e-3))]).simplify(.02).buffer(.16)
+whole = shapely.union_all([shapely.union_all(list(raw.values())).buffer(.03).buffer(-.03), strip])
+for name, area in sorted(raw.items(), key=lambda item: item[1].area):
+    others = shapely.union_all([g for n, g in raw.items() if n != name])
+    area = shapely.union_all([area, area.buffer(.16).difference(others)]).intersection(whole)
     area = flat(shapely.difference(flat(shapely.intersection(area, land, grid_size=GRID)), taken, grid_size=GRID))
     taken = shapely.union_all([taken, area], grid_size=GRID)
     STATES[name] = INDIA[name]
@@ -300,6 +293,11 @@ out.mkdir(exist_ok=True)
 data = dict(tints=TINTS, states=[[en, de, lon, lat, tint] for tint, en, de, lon, lat in (STATES[k] for k in keys)],
             shapes=build(.03, 1000, 4e-3), lands=lands, places=places)
 for name, content in (('map', data), ('detail', dict(shapes=build(.004, 10000, 1e-4)))):
+    if 'india' in sys.argv:
+        # Other scripts have changed the rest of these files since.
+        old = json.loads((out/(name+'.json')).read_text())
+        indian = {keys.index(k) for k in INDIA}
+        content = dict(old, shapes=[s for s in old['shapes'] if s[0] not in indian]+[s for s in content['shapes'] if s[0] in indian])
     text = json.dumps(content, ensure_ascii=False, separators=(',', ':'))+'\n'
     (out/(name+'.json')).write_text(text)
     print(name, len(text)//1024, 'KB')
