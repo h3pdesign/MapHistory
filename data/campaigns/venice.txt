@@ -1,0 +1,83 @@
+# Trade routes, fleets and campaigns of the Republic of Venice, 1000 to 1797. scripts/campaigns.py describes the format.
+# Routes join ports and towns named in the sources of docs/historical-maps.md. The course between them is approximate.
+# The sources give the months and stops of the state galleys, but first and last years only for Flanders. The years of the other lines are rounded.
+title | Trade routes and wars | Handelswege und Kriege
+side T | #8a5a00 | State galleys and pilgrims | Staatsgaleeren und Pilger
+side V | #9b1f2a | Venetian fleets and armies | Flotten und Heere Venedigs
+side G | #1f4e8f | Genoa | Genua
+side O | #1f6b3a | Ottomans | Osmanen
+
+= orseolo | 1000 | 15.4,44.1,34 | 1000 Doge Orseolo in Dalmatia | 1000 Der Doge Orseolo in Dalmatien
+V s | Pietro II Orseolo to Dalmatia | Pietro II. Orseolo nach Dalmatien | May – July 1000 | Mai – Juli 1000 | Venice 12.42,45.42; Grado 13.4,45.65; Pola 13.8,44.88; Cres 14.35,44.9; Zara 15.2,44.12; Split 16.43,43.49; Korčula 17.1,42.98; Lastovo 16.85,42.77; Ragusa 18.08,42.63
+
++ crusades/ports1100:8 | V=V | 1122-1124 | 23.5,39.2,10 | 1122–24 Crusade to Tyre | 1122–24 Kreuzzug nach Tyrus
+
+= michiel | 1171-1172 | 20,40.5,14 | 1171–72 War with Byzantium | 1171–72 Krieg mit Byzanz
+V s | Vitale Michiel to Chios | Vitale Michiel nach Chios | September 1171 – May 1172 | September 1171 – Mai 1172 | Venice 12.42,45.42; Trogir 16.2,43.48; Ragusa 18.05,42.6; Corfu 19.85,39.6; Cape Malea 23.2,36.4; Chalkis 23.65,38.4; Chios 26.16,38.37; Lesbos 25.8,39.1; Skyros 24.6,38.95
+
++ byzantium/crusade1202 | L=V
+
+= romania | 1320-1452 | 26,42,9 | 1320–1452 Galleys to the Black Sea | 1320–1452 Galeeren ins Schwarze Meer
+T s | Galleys of Romania to Tana | Galeeren der Romania nach Tana | from late June, 14th and 15th centuries | ab Ende Juni, 14. und 15. Jahrhundert | Venice 12.42,45.42; Zara 15.15,44.15; Corfu 19.85,39.6; Modon 21.65,36.8; Candia 25.13,35.4; Negroponte 23.65,38.4; Thessaloniki 22.9,40.55; Constantinople 28.98,41.0; Sudak 34.98,44.8; Tana 39.3,47.08
+T s | Constantinople to Trebizond | Konstantinopel nach Trapezunt | 14th and 15th centuries | 14. und 15. Jahrhundert | Constantinople 29.0,41.02; Sinope 35.2,42.05; Trebizond 39.72,41.02
+
+= flanders | 1317-1533 | 6,43.5,8 | 1317–1533 Galleys to Flanders | 1317–1533 Galeeren nach Flandern
+T s | Galleys to Bruges and London | Galeeren nach Brügge und London | March or April, 1317 – 1533 | März oder April, 1317 – 1533 | Venice 12.42,45.42; Corfu 19.85,39.6; Messina 15.57,38.18; Palma 2.6,39.5; Gibraltar -5.4,36.0; Lisbon -9.4,38.65; Southampton -1.35,50.8; Bruges 3.2,51.38
+T s | Southampton to London | Southampton nach London | 1317 – 1533 | 1317 – 1533 | Southampton -1.35,50.8; Sandwich 1.4,51.28; London 0.1,51.5
+
+= alexandria | 1320-1500 | 21,38.4,9.5 | 1320–1500 Galleys to Alexandria | 1320–1500 Galeeren nach Alexandria
+T s | Galleys to Alexandria | Galeeren nach Alexandria | late August – November, 14th and 15th centuries | Ende August – November, 14. und 15. Jahrhundert | Venice 12.42,45.42; Ragusa 18.05,42.6; Corfu 19.85,39.6; Modon 21.65,36.8; Candia 25.13,35.4; Alexandria 29.88,31.22
+
+= beirut | 1320-1500 | 24,39,8.5 | 1320–1500 Galleys to Beirut | 1320–1500 Galeeren nach Beirut
+T s | Galleys to Beirut | Galeeren nach Beirut | late August – November, 14th and 15th centuries | Ende August – November, 14. und 15. Jahrhundert | Venice 12.42,45.42; Ragusa 18.05,42.6; Corfu 19.85,39.6; Modon 21.65,36.8; Candia 25.13,35.4; Rhodes 28.27,36.44; Famagusta 33.98,35.1; Beirut 35.47,33.92
+T j | Spices from Damascus | Gewürze aus Damaskus | 14th and 15th centuries | 14. und 15. Jahrhundert | Damascus 36.306,33.511; Beirut 35.51,33.9
+
+= west | 1400-1500 | 10,40.8,11 | 1400–1500 Galleys to the west | 1400–1500 Galeeren in den Westen
+T s | Galleys to Aigues-Mortes | Galeeren nach Aigues-Mortes | back in December, 15th century | Rückkehr im Dezember, 15. Jahrhundert | Venice 12.42,45.42; Corfu 19.85,39.6; Messina 15.57,38.18; Palermo 13.4,38.16; Marseille 5.32,43.26; Aigues-Mortes 4.15,43.48; Barcelona 2.2,41.36
+T s | Galleys of Barbary | Galeeren der Berberei | March or April – November, 15th century | März oder April – November, 15. Jahrhundert | Venice 12.42,45.42; Corfu 19.85,39.6; Messina 15.57,38.18; Syracuse 15.33,37.05; Tunis 10.35,36.83; Algiers 3.08,36.8
+
++ crusades/later1306:2 | V=V | 1343-1344 | 23,40,12 | 1343–44 League against Smyrna | 1343–44 Liga gegen Smyrna
+
+= chioggia | 1378-1381 | 15.5,41.5,12 | 1378–81 War of Chioggia | 1378–81 Chioggia-Krieg
+G s 1379 | Genoese fleet to Pola and Chioggia | Genuesische Flotte nach Pola und Chioggia | May – August 1379 | Mai – August 1379 | Genoa 8.93,44.35; Messina 15.57,38.18; Zara 15.15,44.15; Pola 13.8,44.85; Chioggia 12.33,45.22
+V s 1379-1380 | Carlo Zeno raids Genoese shores and returns | Carlo Zeno plündert die Küsten Genuas und kehrt heim | spring 1379 – January 1380 | Frühjahr 1379 – Januar 1380 | Venice 12.42,45.42; La Spezia 9.85,44.05; Messina 15.57,38.18; Candia 25.13,35.4; Rhodes 28.27,36.44; Corfu 19.85,39.6; Chioggia 12.36,45.2
+V s 1379-1380 | Vettor Pisani blocks Chioggia | Vettor Pisani sperrt Chioggia | December 1379 – June 1380 | Dezember 1379 – Juni 1380 | Venice 12.4,45.4; Chioggia 12.34,45.24
+
+= terraferma | 1404-1420 | 12.2,45.7,60 | 1404–20 Conquest of the mainland | 1404–20 Eroberung des Festlands
+V a 1404-1405 | Venetian army to Vicenza and Verona | Venezianisches Heer nach Vicenza und Verona | 1404 – 1405 | 1404 – 1405 | Treviso 12.245,45.667; Vicenza 11.546,45.547; Verona 10.993,45.439
+V a 1405 | Venetian army before Padua | Venezianisches Heer vor Padua | summer – November 1405 | Sommer – November 1405 | Mestre 12.243,45.491; Padua 11.877,45.407
+V a 1419-1420 | Venetian army into Friuli | Venezianisches Heer ins Friaul | July 1419 – June 1420 | Juli 1419 – Juni 1420 | Treviso 12.245,45.667; Sacile 12.503,45.954; Udine 13.235,46.064; Cividale 13.43,46.093
+
+= carmagnola | 1426-1431 | 10.4,45.4,80 | 1426–31 Carmagnola against Milan | 1426–31 Carmagnola gegen Mailand
+V a 1426-1427 | Carmagnola to Brescia and Maclodio | Carmagnola nach Brescia und Maclodio | March 1426 – October 1427 | März 1426 – Oktober 1427 | Verona 10.993,45.439; Peschiera 10.688,45.439; Brescia 10.22,45.539; Maclodio 10.042,45.477
+V a 1431 | Carmagnola towards Cremona | Carmagnola Richtung Cremona | spring – June 1431 | Frühjahr – Juni 1431 | Brescia 10.22,45.539; Soncino 9.873,45.4; Cremona 10.024,45.133
+
+= galleys1439 | 1439 | 11.2,45.6,90 | 1439 Galleys over the mountains | 1439 Galeeren über die Berge
+V s | By sea to the Adige | Über das Meer zur Etsch | January 1439 | Januar 1439 | Venice 12.42,45.42; Adige mouth 12.36,45.16
+V j | Up the Adige and over the pass | Etschaufwärts und über den Pass | January – February 1439 | Januar – Februar 1439 | Adige mouth 12.31,45.16; Legnago 11.31,45.19; Verona 10.993,45.439; Rovereto 11.04,45.89; Mori 10.98,45.852; Passo San Giovanni 10.905,45.868; Torbole 10.877,45.872
+
+= pilgrims | 1400-1530 | 24,39,8.5 | 1400–1530 Pilgrims to Jaffa | 1400–1530 Pilger nach Jaffa
+T s | Pilgrim galleys to Jaffa | Pilgergaleeren nach Jaffa | June – July, as Pietro Casola in 1494 | Juni – Juli, so Pietro Casola 1494 | Venice 12.42,45.42; Zara 15.15,44.15; Ragusa 18.05,42.6; Modon 21.65,36.8; Rhodes 28.27,36.44; Jaffa 34.7,32.05
+
++ renaissance/cambrai1509
++ ottoman/sea1538 | V=V
+
+= candia | 1645-1669 | 25,37.5,22 | 1645–69 War for Crete | 1645–69 Krieg um Kreta
+O s 1645 | Ottoman fleet to Canea | Osmanische Flotte nach Canea | April – June 1645 | April – Juni 1645 | Constantinople 28.98,40.98; Dardanelles 26.2,40.02; Chios 26.0,38.35; Navarino 21.65,36.9; Canea 23.95,35.55
+O a 1645-1669 | Along the coast to Candia | An der Küste nach Candia | 1645 – 1669 | 1645 – 1669 | Canea 24.018,35.517; Suda 24.08,35.49; Rettimo 24.471,35.372; Candia 25.134,35.339
+V s 1651-1657 | Venetian fleet to the Dardanelles | Venezianische Flotte zu den Dardanellen | 1651 – 1657 | 1651 – 1657 | Candia 25.13,35.4; Milos 24.5,36.8; Paros 25.3,37.2; Chios 26.0,38.35; Tenedos 25.98,39.8; Dardanelles 26.15,40.0
+
+= morosini | 1684-1688 | 21.8,38,40 | 1684–88 Morosini in the Morea | 1684–88 Morosini in der Morea
+V s 1684-1685 | Morosini to Santa Maura and Coron | Morosini nach Santa Maura und Coron | July 1684 – August 1685 | Juli 1684 – August 1685 | Venice 12.42,45.42; Corfu 19.85,39.6; Santa Maura 20.6,38.82; Preveza 20.7,38.93; Coron 22.0,36.8
+V s 1686-1687 | Morosini to Nauplia and Corinth | Morosini nach Nauplia und Korinth | June 1686 – August 1687 | Juni 1686 – August 1687 | Coron 22.0,36.8; Navarino 21.65,36.9; Modon 21.65,36.8; Nauplia 22.8,37.5; Patras 21.7,38.28; Lepanto 21.83,38.36; Corinth 22.9,37.97
+V s 1687 | Morosini to Athens | Morosini nach Athen | September 1687 | September 1687 | Nauplia 22.8,37.5; Aegina 23.4,37.75; Piraeus 23.6,37.92
+V s 1688 | Morosini against Negroponte | Morosini gegen Negroponte | July – October 1688 | Juli – Oktober 1688 | Piraeus 23.6,37.92; Cape Sounion 24.05,37.6; Negroponte 23.65,38.4
+
+= corfu1716 | 1715-1716 | 21.5,38.6,24 | 1715–16 The Ottomans strike back | 1715–16 Die Osmanen schlagen zurück
+O a 1715 | Ottoman army into the Morea | Osmanisches Heer in die Morea | June – September 1715 | Juni – September 1715 | Thessaloniki 22.944,40.633; Larissa 22.42,39.64; Thebes 23.32,38.32; Corinth 22.88,37.905; Nauplia 22.796,37.565; Tripolitsa 22.37,37.51; Modon 21.705,36.821
+O s 1716 | Ottoman landing on Corfu | Osmanische Landung auf Korfu | July – August 1716 | Juli – August 1716 | Modon 21.65,36.8; Zante 20.7,37.7; Corfu 19.95,39.64
+
+= emo | 1784-1786 | 14.5,40.6,13 | 1784–86 Emo against Tunis | 1784–86 Emo gegen Tunis
+V s | Angelo Emo to Tunis | Angelo Emo nach Tunis | 1784 – 1786 | 1784 – 1786 | Venice 12.42,45.42; Corfu 19.85,39.6; Malta 14.55,35.92; Sousse 10.68,35.83; Tunis 10.35,36.83
+
++ france/italy1796

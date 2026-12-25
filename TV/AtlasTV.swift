@@ -368,6 +368,28 @@ private struct EventBrowser: View {
     }
 }
 
+/// The colours of the Protestant and Catholic areas, as on the website.
+private struct FaithKey: View {
+    let protestant:Bool,catholic:Bool
+    let tr:Lang
+    private func tones(_ faith:AtlasData.Faith)->[Color] {
+        if let tone=faith.tone {return [Color(hex:tone)]}
+        let of={ (kind:Int) in AtlasData.faiths.first { $0.kind==kind }?.tone.map { Color(hex:$0) } }
+        let pair=[protestant ? of(2):nil,catholic ? of(1):nil].map { $0 ?? .clear }
+        return pair+pair
+    }
+    var body: some View {
+        Flow(spacing:14) {
+            ForEach(AtlasData.faiths.filter { $0.kind==1 ? catholic:$0.kind==5 || protestant },id:\.kind) { faith in
+                HStack(spacing:10) {
+                    HStack(spacing:0) {ForEach(Array(tones(faith).enumerated()),id:\.offset) {$0.element}}
+                        .frame(width:22,height:14).clipShape(RoundedRectangle(cornerRadius:4))
+                    Text(tr(faith.name))
+                }.font(.small)
+            }
+        }.padding(.horizontal,16)
+    }
+}
 private struct MapSettings: View {
     @Bindable var model:AtlasModel
     let tr:Lang
@@ -395,6 +417,7 @@ private struct MapSettings: View {
                         if model.offersFaiths {
                             Switch(title:tr("Protestant","Protestantisch"),on:$model.protestant)
                             Switch(title:tr("Catholic","Katholisch"),on:$model.catholic)
+                            if model.protestant || model.catholic {FaithKey(protestant:model.protestant,catholic:model.catholic,tr:tr)}
                         }
                     }
                     if !model.discovery,let panel=DrawnMap.shared.panel {MapPartView(part:panel)}

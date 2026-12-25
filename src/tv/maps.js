@@ -9,7 +9,7 @@ import {cities,plans,yearShown} from '../plans.js'
 import {aqueducts} from '../aqueducts.js'
 import {hadriansWall} from '../hadriansWall.js'
 import {greatWall} from '../greatWall.js'
-import {confessions} from '../confessions.js'
+import {confessions,keys as faithNames,tints} from '../confessions.js'
 import {railways} from '../railways.js'
 import {roads} from '../roads.js'
 import {periodMap} from '../periodMap.js'
@@ -34,7 +34,8 @@ export const info=()=>({
   })})),
   maps:Object.entries(groups).map(([id,name])=>({name,maps:maps.filter(m=>m.group===id).map(({id,label,credit})=>({id,label,credit}))})),
   closeUps:entries.flatMap(m=>m.closeUps||[]),
-  voyages:voyages.map(({file,id,area,year,words,label})=>({file,id,area,year,words:words.source,label}))
+  voyages:voyages.map(({file,id,area,year,words,label})=>({file,id,area,year,words:words.source,label})),
+  faiths:Object.entries(faithNames).map(([kind,name])=>({kind:Number(kind),name,tone:tints[kind]}))
 })
 
 const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
@@ -118,14 +119,14 @@ export function picture(next){
     quiet=false
   }
   frame=next
-  const {w,h,dpr,globe,lon,lat,tilt,scale,alpha,noRoutes,noRoads,noSmall,rails,faiths,zoom,river,history}=frame,years=history?frame.years:null,layer=layerOf(frame.chart)
+  const {w,h,dpr,globe,lon,lat,tilt,scale,alpha,noRoutes,noRoads,noSmall,rails,faiths,zoom,river,history,foot}=frame,years=history?frame.years:null,layer=layerOf(frame.chart)
   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)
   ctx.setTransform(dpr,0,0,dpr,0,0)
   if(!layer){flush();return {credit:'',ready:false,canvas:canvas.canvas.id}}
   const projection=globe?geoOrthographic().rotate([-lon,-lat]):geoProjection((a,b)=>{const [x,y]=geoNaturalEarth1Raw(a,b);return [x,y*Math.cos(tilt)]}).rotate([-lon,0]).center([0,lat])
   projection.scale(scale).translate([w/2,h/2]).clipExtent([[0,0],[w,h]])
   const theme=charts[frame.chart].id?charts[frame.chart]:null
-  const view=scene={projection,globe,lon,lat,tilt,turned:0,w,h,alpha,years,noRoutes,noRoads,rails:history&&rails,faiths:history&&faiths,noSmall:history&&noSmall,opened:chosen?.place,theme,marks:[],towns:[],spots:[],moving:false}
+  const view=scene={projection,globe,lon,lat,tilt,turned:0,w,h,alpha,years,noRoutes,noRoads,rails:history&&rails,faiths:history&&faiths,noSmall:history&&noSmall,opened:chosen?.place,foot,theme,marks:[],towns:[],spots:[],moving:false}
   if(history){view.city=ground.here(view);view.covers=ground.covers(view)}
   if(zoom>1.8){
     ctx.save()
