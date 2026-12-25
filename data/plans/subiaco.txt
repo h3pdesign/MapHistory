@@ -1,0 +1,19 @@
+# Subiaco: the monasteries of Saint Scholastica and of the Holy Cave above the Aniene.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+r|2|1000||~|Road to the monasteries|Straße zu den Klöstern|line:13.107715,41.918206 13.108805,41.917813 13.110313,41.917389 13.110732,41.917389 13.111402,41.916878 13.112408,41.916348 13.113497,41.916316 13.114168,41.915818 13.114587,41.915194 13.115676,41.915288 13.117017,41.915101 13.118357,41.914321 13.119614,41.913324
+r|3|1000||~|Path to the Holy Cave|Weg zur Heiligen Höhle|line:13.109726,41.918998 13.110900,41.918592 13.111821,41.918480 13.112743,41.918748 13.112743,41.918561 13.111905,41.918249 13.111612,41.918000 13.111738,41.917738 13.112743,41.917470 13.114084,41.917077 13.115760,41.916597 13.116933,41.916566 13.117687,41.916909
+h|0||||Aniene||water:Aniene+basin:Aniene
+h|1||||Fosso di Colle Lungo||line:13.107715,41.920806 13.108218,41.921024 13.108595,41.921043 13.108889,41.921292 13.109601,41.921411 13.110271,41.921910 13.110774,41.922003 13.111067,41.922427 13.111151,41.922676
+h|1|60|1305|?|Nero’s lake|Nerosee|round:13.108805,41.917314 13.110481,41.916535 13.112073,41.916067 13.112743,41.915537 13.114838,41.914820 13.115760,41.915007 13.116514,41.914695 13.115760,41.914633 13.114838,41.914664 13.113497,41.915163 13.112408,41.915444 13.111486,41.915911 13.110229,41.916441 13.108972,41.916691|Nero dammed the Aniene for his villa. The dam broke in 1305. The shore is only a guess.|Nero staute den Aniene für seine Villa. Der Damm brach 1305. Das Ufer ist nur geschätzt.
+g|9|520||~|-||round:13.108805,41.919309 13.109391,41.919559 13.110145,41.919185 13.111319,41.918624 13.111654,41.918374 13.111151,41.917875 13.110313,41.917875 13.109559,41.918374 13.108972,41.918374
+g|9|1050||~|-||round:13.117100,41.917127 13.118525,41.917127 13.119111,41.916628 13.118860,41.916379 13.118274,41.916566 13.117352,41.916878
+x|0|520|1000|?|First monastery|Erstes Kloster|rect:13.110606,41.918374,60,30,115|Benedict founded thirteen small houses here around 520. This one lives on; Saracens sacked it in the 9th century.|Benedikt gründete hier um 520 dreizehn kleine Klöster. Dieses besteht noch; im 9. Jahrhundert plünderten es Sarazenen.
+x|0|1000||~|Monastery of Saint Scholastica|Kloster der heiligen Scholastika|at:13.110205,41.918459,5402|In 1464 Sweynheym and Pannartz set up the first printing press of Italy here.|1464 stellten Sweynheym und Pannartz hier die erste Druckerpresse Italiens auf.
+t|0|1000|||Church of Saint Scholastica|Kirche der heiligen Scholastika|at:13.111024,41.918299,591|Of the 10th century, rebuilt in Gothic style in the 14th and renewed by Quarenghi from 1769.|Aus dem 10. Jahrhundert, im 14. gotisch umgebaut und ab 1769 von Quarenghi erneuert.
+f|1|1053||~|Bell tower|Glockenturm|at:13.110782,41.918280,71
+a|1|1689||~|Renaissance cloister|Renaissance-Kreuzgang|l:13.110212,41.918636|Built from 1580 to 1689, bombed on 23 May 1944 and rebuilt.|Von 1580 bis 1689 gebaut, am 23. Mai 1944 zerbombt und wieder aufgebaut.
+a|1|1362||~|Gothic cloister|Gotischer Kreuzgang|l:13.110590,41.918461
+a|1|1230||~|Cloister of the Cosmati|Kosmaten-Kreuzgang|l:13.110824,41.918118
+x|0|1200||~|Holy Cave (Sacro Speco)|Heilige Höhle (Sacro Speco)|at:13.118262,41.916869,1241|Two churches, one above the other, are built against the cliff around the cave where Benedict lived as a hermit.|Zwei Kirchen übereinander lehnen am Fels um die Höhle, in der Benedikt als Einsiedler lebte.
+x|1|1900||~|Later wing|Jüngerer Flügel|at:13.118755,41.916673,752
+x|3|1900||~|-||at:13.109135,41.918696,873+at:13.109219,41.919515,167+at:13.109473,41.918864,159+at:13.109296,41.919111,58+at:13.110814,41.919537,34+at:13.110909,41.918597,42+at:13.109452,41.919153,531+at:13.110567,41.919197,76+at:13.108504,41.918881,40+at:13.111502,41.917817,66+at:13.109040,41.918522,55+at:13.109546,41.918676,67+at:13.108888,41.919131,360
