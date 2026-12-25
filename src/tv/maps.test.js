@@ -59,6 +59,15 @@ test('the Apple TV bundle lists the regions and draws a map with its buttons',as
     assert.equal(/OpenHistoricalMap/.test(JSON.stringify(posts.at(-1).panel)),rails)
     assert.equal([...asked].some(file=>file.startsWith('railways/mid/')),rails)
   }
+  // The areas of the confessions show only in their time.
+  const then={...frame,chart:'thirty',lon:10,lat:51,years:[1600,1640],heard:1}
+  const churches=faiths=>{const before=count;atlas.picture({...then,faiths});return count-before}
+  for(let i=0;i<20;i++){
+    churches({protestant:true,catholic:true})
+    await new Promise(done=>setImmediate(done))
+    while(jobs.length)atlas.ring(jobs.shift())
+  }
+  assert.ok(churches({protestant:true,catholic:true})>churches({protestant:false,catholic:false}))
   // Without the small towns there is less to draw.
   const drawn=noSmall=>{const before=count;atlas.picture({...frame,noSmall});return count-before}
   assert.ok(drawn(true)<drawn(false))

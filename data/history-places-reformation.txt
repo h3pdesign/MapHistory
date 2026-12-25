@@ -1,0 +1,67 @@
+RefAmsterdam 4.8980 52.3740 Amsterdam
+RefAugsburg 10.8980 48.3690 Augsburg
+RefBaden 8.3060 47.4720 Baden in Aargau~Baden im Aargau
+RefBasel 7.5925 47.5565 Basel
+RefBerlin 13.2050 52.5380 Spandau near Berlin~Spandau bei Berlin
+RefBern 7.4510 46.9470 Bern
+RefBonn 7.1000 50.7330 Bonn
+RefBraunsberg 19.8170 54.3800 Braunsberg · Braniewo
+RefBrest 23.6850 52.0840 Brest
+RefBrussels 4.3525 50.8467 Brussels · Grand-Place~Brüssel · Grand-Place
+RefChanforan 7.2170 44.8480 Chanforan · Angrogna
+RefDonauwoerth 10.7760 48.7190 Donauwörth
+RefDresden 13.7370 51.0520 Dresden
+RefEisleben 11.5480 51.5280 Eisleben
+RefEmden 7.2060 53.3670 Emden
+RefErfurt 11.0290 50.9780 Erfurt
+RefGeneva 6.1486 46.2010 Geneva~Genf
+RefGraz 15.4390 47.0710 Graz
+RefHeidelberg 8.7070 49.4110 Heidelberg
+RefHomberg 9.4070 51.0310 Homberg in Hesse~Homberg (Efze)
+RefInnsbruck 11.3930 47.2680 Innsbruck
+RefJueterbog 13.0800 51.9930 Jüterbog
+RefKappel 8.5270 47.2280 Kappel am Albis
+RefKralice 16.1990 49.1980 Kralice nad Oslavou
+RefKronstadt 25.5880 45.6410 Kronstadt · Brașov
+RefLandstuhl 7.5710 49.4070 Landstuhl · Nanstein Castle~Landstuhl · Burg Nanstein
+RefLausanne 6.6350 46.5230 Lausanne
+RefLeipzig 12.3750 51.3400 Leipzig
+RefLocarno 8.7950 46.1690 Locarno
+RefLondon -0.0980 51.5130 London
+RefLutterworth -1.2010 52.4560 Lutterworth
+RefMarburg 8.7670 50.8100 Marburg
+RefMilan 9.1910 45.4640 Milan~Mailand
+RefNeuchatel 6.9280 46.9920 Neuchâtel~Neuenburg
+RefNimbschen 12.7220 51.2100 Nimbschen Abbey~Kloster Nimbschen
+RefOxford -1.2580 51.7544 Oxford
+RefParis 2.3440 48.8480 Paris
+RefPassau 13.4650 48.5740 Passau
+RefPoissy 2.0380 48.9290 Poissy
+RefRakow 21.0450 50.6760 Raków
+RefRegensburg 12.0980 49.0200 Regensburg
+RefRome 12.4534 41.9022 Rome~Rom
+RefSandomierz 21.7480 50.6780 Sandomierz
+RefSchleitheim 8.4840 47.7480 Schleitheim
+RefSchmalkalden 10.4510 50.7230 Schmalkalden
+RefSkalholt -20.5260 64.1260 Skálholt
+RefSpeyer 8.4420 49.3170 Speyer
+RefStAndrews -2.7900 56.3417 St Andrews
+RefStuttgart 9.1790 48.7770 Stuttgart
+RefTorda 23.7850 46.5700 Torda · Turda~Thorenburg · Turda
+RefTournai 3.3890 50.6060 Tournai
+RefTrent 11.1210 46.0670 Trento~Trient
+RefTrondheim 10.3970 63.4270 Trondheim
+RefTuebingen 9.0560 48.5200 Tübingen
+RefUppsala 17.6330 59.8580 Uppsala
+RefUrach 9.3990 48.4930 Urach
+RefVassy 4.9490 48.4990 Vassy~Wassy
+RefVasteras 16.5430 59.6110 Västerås
+RefVienna 16.3720 48.2080 Vienna~Wien
+RefVilnius 25.2870 54.6830 Vilnius
+RefVilvoorde 4.4290 50.9280 Vilvoorde
+RefVizsoly 21.2170 48.3850 Vizsoly
+RefWartburg 10.3064 50.9661 Wartburg
+RefWitmarsum 5.4690 53.0990 Witmarsum
+RefWittenberg 12.6480 51.8660 Wittenberg
+RefWorms 8.3590 49.6300 Worms
+RefZurich 8.5440 47.3700 Zurich~Zürich

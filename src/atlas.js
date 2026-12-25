@@ -20,6 +20,7 @@ import {passage} from './stages.js'
 import {aqueducts} from './aqueducts.js'
 import {hadriansWall} from './hadriansWall.js'
 import {greatWall} from './greatWall.js'
+import {confessions} from './confessions.js'
 import {roads} from './roads.js'
 import {railways} from './railways.js'
 import {hasEmpire,withEmpire} from './empireBorder.js'
@@ -336,11 +337,11 @@ export function createAtlas(){
   }
   const chartChoice=get('chartChoice')
   // Code and data of a drawn map arrive with its first use.
-  const drawn={},arriving={},ground=plans(()=>draw()),waters=aqueducts(()=>draw()),wall=hadriansWall(()=>draw()),greatwall=greatWall(()=>draw()),ways=roads(()=>draw()),tracks=railways(()=>draw())
+  const drawn={},arriving={},ground=plans(()=>draw()),waters=aqueducts(()=>draw()),wall=hadriansWall(()=>draw()),greatwall=greatWall(()=>draw()),ways=roads(()=>draw()),tracks=railways(()=>draw()),faiths=confessions(()=>draw())
   // One road network for every map. A map with armies draws it below them, for the rest it comes after their base.
   function withRoads(view){
     let done=false
-    view.roads=(ctx,armies)=>{if(!done){done=true;ways.base(ctx,view,armies);tracks.base(ctx,view)}}
+    view.roads=(ctx,armies)=>{if(!done){done=true;faiths.base(ctx,view);ways.base(ctx,view,armies);tracks.base(ctx,view)}}
   }
   function prepareMap(id){
     return arriving[id]??=charts[id].load().then(async create=>{
@@ -616,7 +617,7 @@ export function createAtlas(){
     if(globe)projection.rotate([-lon,-lat])
     else projection.rotate([-lon,0]).center([0,lat])
     if(turned)projection.angle(-turned)
-    const layer=blend&&drawn[selectedChart],view={projection,globe,lon,lat,tilt,turned,w,h,alpha:blend,years:historical?chronicle.years():null,noRoutes:historical&&chronicle.noRoutes(),noRoads:historical&&chronicle.noRoads(),rails:historical&&chronicle.rails(),noSmall:historical&&chronicle.noSmall(),opened:historical&&chronicle.route()?.place,theme:layer?charts[selectedChart]:null,marks:[],towns:[],spots:[]}
+    const layer=blend&&drawn[selectedChart],view={projection,globe,lon,lat,tilt,turned,w,h,alpha:blend,years:historical?chronicle.years():null,noRoutes:historical&&chronicle.noRoutes(),noRoads:historical&&chronicle.noRoads(),rails:historical&&chronicle.rails(),faiths:historical&&chronicle.faiths(),noSmall:historical&&chronicle.noSmall(),opened:historical&&chronicle.route()?.place,theme:layer?charts[selectedChart]:null,marks:[],towns:[],spots:[]}
     // Close to a city its own plan stands for rivers and roads of the wider maps.
     if(historical&&layer){view.city=ground.here(view);view.covers=ground.covers(view)}
     offerRelief(view.city?.relief?view.city:null)
@@ -721,7 +722,7 @@ export function createAtlas(){
       const marked=chronicle.route()&&!chronicle.route().place&&chronicle.route()
       if(marked)highlight(ctx,view,view.marks,marked)
       const boxes=chronicle.render(view,comparison?lines.length:0,zoom,ctx)
-      const shows=[selectedChart,view.years,view.noRoutes,view.noRoads,view.rails,view.noSmall&&[true,view.opened?.points],w,h,dpr,language].join(),free=[...boxes]
+      const shows=[selectedChart,view.years,view.noRoutes,view.noRoads,view.rails,...Object.values(view.faiths),view.noSmall&&[true,view.opened?.points],w,h,dpr,language].join(),free=[...boxes]
       const parts=(ctx,view,boxes)=>{
         withRoads(view)
         const {base,places}=layer.parts?.(ctx,view,boxes)||{base:[()=>layer.base(ctx,view)],places:[()=>layer.places(ctx,view,boxes)]}
