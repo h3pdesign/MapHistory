@@ -312,6 +312,43 @@ final class RemoteTests: XCTestCase {
         snapshot("Railways play")
     }
 
+    /// Small towns are shown at first and leave the map with their switch.
+    func testSmallTowns() {
+        let app=launch("history",["-region","d","-years","1464,1486","-at","13.5,52,40"])
+        let map=app.buttons["Map"]
+        XCTAssertTrue(map.waitForExistence(timeout:15))
+        focus(map,.right,in:app)
+        remote.press(.select)
+        let towns=app.buttons["Small towns"]
+        XCTAssertTrue(towns.waitForExistence(timeout:20))
+        focus(towns,.down,in:app)
+        XCTAssertEqual(towns.value as? String,"1")
+        remote.press(.select)
+        sleep(2)
+        XCTAssertEqual(towns.value as? String,"0")
+        snapshot("Without small towns")
+    }
+
+    /// The Protestant and Catholic areas have a switch each, off at first and only offered in their time.
+    func testFaiths() {
+        let app=launch("history",["-region","T"])
+        let map=app.buttons["Map"]
+        XCTAssertTrue(map.waitForExistence(timeout:15))
+        focus(map,.right,in:app)
+        remote.press(.select)
+        for name in ["Protestant","Catholic"] {
+            let faith=app.buttons[name]
+            XCTAssertTrue(faith.waitForExistence(timeout:20))
+            focus(faith,.down,in:app)
+            XCTAssertEqual(faith.value as? String,"0")
+            remote.press(.select)
+            sleep(3)
+            XCTAssertEqual(faith.value as? String,"1")
+            XCTAssertTrue(app.staticTexts[name=="Catholic" ? "Several side by side":"Lutheran"].exists)
+            snapshot(name)
+        }
+    }
+
     /// The card of an invention has its drawing, and leads to a linked event and to another region.
     func testInvention() {
         let app=launch("history",["-find","Morse telegraph line"])

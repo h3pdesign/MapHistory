@@ -166,7 +166,7 @@ export function colonialMap(draw,folder){
         if(!power||p.owners.every(([o])=>hidden.has(o)||!map.empires.includes(o))||hidden.has(power)||!spot(p,4))continue
         const [x,y]=at,r=[3.7,3.1,2.6][p.rank],type=[12.5,11.5,11][p.rank]
         const mark=town(view,p,x,y,r)
-        if(!free(taken,[x-r,y-r,x+r,y+r]))continue
+        if(mark.hidden||!free(taken,[x-r,y-r,x+r,y+r]))continue
         mark.drawn=true
         taken.push([x-r-1,y-r-1,x+r+1,y+r+1])
         symbol(ctx,p.kind,x,y,r,map.powers[power][0])

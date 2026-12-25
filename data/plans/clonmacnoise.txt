@@ -1,0 +1,22 @@
+# Clonmacnoise on the Shannon.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|544||~|-||round:-7.986602,53.326767 -7.985880,53.327163 -7.985558,53.327156 -7.984996,53.327019 -7.984695,53.326851 -7.984747,53.326552 -7.984976,53.326132 -7.985920,53.325892 -7.986241,53.325928 -7.986763,53.325640 -7.987285,53.325640 -7.987606,53.326024 -7.987405,53.326264 -7.986924,53.326384
+h|0||||Shannon||poly:-7.989252,53.326552 -7.989011,53.326619 -7.988911,53.326667 -7.988702,53.326734 -7.988289,53.326935 -7.987947,53.327115 -7.987707,53.327300 -7.986984,53.327799 -7.986763,53.327943 -7.989252,53.327943
+r|1|700||~|Pilgrims’ road|Pilgerweg|line:-7.985538,53.326496 -7.984916,53.326719 -7.984695,53.326779 -7.984153,53.326887 -7.983743,53.326990 -7.983350,53.327139 -7.982989,53.327259
+w|1|1750||~|Churchyard wall|Friedhofsmauer|line:-7.986924,53.326365 -7.986530,53.326628 -7.986602,53.326736 -7.986574,53.326772 -7.985888,53.326993 -7.985892,53.327067 -7.985683,53.327074 -7.985679,53.327000 -7.985016,53.327019 -7.984707,53.326851 -7.984719,53.326695 -7.984755,53.326547 -7.984972,53.326132 -7.985659,53.325957 -7.985920,53.325899 -7.986092,53.325894 -7.986289,53.325983
+t|0|544|909|?|First church|Erste Kirche|rect:-7.986012,53.326336,12,6,83|Ciarán founded the monastery in the 540s where the Shannon met the great road across Ireland.|Ciarán gründete das Kloster in den 540er Jahren, wo der Shannon die große Straße durch Irland kreuzte.
+t|0|909|||Cathedral|Kathedrale|at:-7.986009,53.326331,260|Built by King Flann and Abbot Colmán in 909. Rory O’Connor, the last High King, was buried here in 1198.|909 von König Flann und Abt Colmán gebaut. Rory O’Connor, der letzte Hochkönig, wurde hier 1198 begraben.
+t|1|909||~|Temple Ciarán||at:-7.985627,53.326462,17|The smallest church, by tradition the grave of the founder.|Die kleinste Kirche, nach der Überlieferung das Grab des Gründers.
+f|0|1124|||O’Rourke’s Tower|O’Rourke-Turm|at:-7.986638,53.326466,26|Complete in 1124; lightning took its top in 1135.|1124 vollendet; 1135 verlor er seine Spitze durch einen Blitz.
+t|0|1165||~|Temple Finghin||at:-7.985789,53.327028,64|Romanesque church joined to a small round tower.|Romanische Kirche mit einem kleinen Rundturm.
+t|1|1010||~|Temple Connor||at:-7.986117,53.326794,199|Still used by the Church of Ireland.|Noch heute von der Church of Ireland genutzt.
+t|1|1200||~|Temple Melaghlin||at:-7.985632,53.326297,93
+t|2|1000||~|Temple Dowling||at:-7.985953,53.326206,46
+t|2|1689||~|Temple Hurpan||at:-7.985827,53.326206,39
+t|3|1167||~|Temple Kelly||at:-7.985770,53.326485,17
+o|0|900||~|Cross of the Scriptures|Kreuz der Schriften|circle:-7.986249,53.326348,3|Set up around 900 for King Flann; the original is in the visitor centre.|Um 900 für König Flann aufgestellt; das Original steht im Besucherzentrum.
+o|1|850||~|South Cross|Südkreuz|circle:-7.986169,53.326216,3
+o|1|800||~|North Cross|Nordkreuz|circle:-7.986153,53.326456,3
+x|2|1993||~|Visitor centre|Besucherzentrum|at:-7.987034,53.326109,555+at:-7.986567,53.325925,101+at:-7.986960,53.325818,51+at:-7.986722,53.325941,69
+o|3|1955||~|New graveyard|Neuer Friedhof|at:-7.984197,53.327084,14655
+x|3|1950||~|-||at:-7.983449,53.325836,245+at:-7.984037,53.326210,81+at:-7.984435,53.326347,165+at:-7.983793,53.325781,51+at:-7.984691,53.326403,81+at:-7.983863,53.325922,101

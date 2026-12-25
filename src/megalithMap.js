@@ -64,6 +64,8 @@ export function site({kinds,list,chunks},id,i){
     record:[lon,lat,name,first||last?[['u',first,last,0,'m']]:[],['',0,0,list.lands[list.land[n]]],[en,de],null,[page[ref[0]](ref.slice(1))]]}
 }
 
+const malta=([lon,lat])=>lon>14.17&&lon<14.6&&lat>35.78&&lat<36.1
+
 export function megalithMap(draw){
   const at=[0,0,0],hidden=new Set(),pictures=new Map(),shapes={}
   let map,loading
@@ -103,15 +105,15 @@ export function megalithMap(draw){
       // Among other maps fewer sites show, and only those of the visible years.
       const reach=together?size/2.5:size,r=together?Math.min(small,5.5):small,show=map.kinds.map(kind=>!hidden.has(kind[0])&&alive(kind,years,together)&&picture(kind[0],r))
       const list=spots(view,r,(id,i)=>site(map,id,i)),{kind,land,lands}=map.list
-      // The map of Denmark has its own protected monuments close up.
-      const own=together&&size>450?lands.indexOf('DK'):-1
+      // The maps of Denmark and Malta have their own monuments close up.
+      const own=together&&size>450?lands.indexOf('DK'):-1,islands=together&&size>=1200?lands.indexOf('MT'):-1
       for(let id=map.chunks.length-1;id>=0;id--){
         const chunk=map.chunks[id]
         if(chunk.step>reach||!seen(chunk))continue
         const v=vectors(chunk,view.globe)
         for(let i=0,n=chunk.from;i<v.length;i+=3,n++){
           const sign=show[kind[n]]
-          if(!sign||land[n]===own)continue
+          if(!sign||land[n]===own||land[n]===islands)continue
           place(v,i,at)
           const [x,y,front]=at
           if(front<.05||x<-9||y<-9||x>w+9||y>h+9)continue
@@ -122,7 +124,7 @@ export function megalithMap(draw){
     }
     for(const item of map.best){
       item.at=null
-      if(hidden.has(item.group)||!alive(item.kind,years,together))continue
+      if(hidden.has(item.group)||!alive(item.kind,years,together)||together&&size>=1200&&malta(item.place.points))continue
       place(vectors(item.spot,view.globe),0,at)
       const [x,y,front]=at
       if(front<.05||x<-12||y<-12||x>w+12||y>h+12)continue

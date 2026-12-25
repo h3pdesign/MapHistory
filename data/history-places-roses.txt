@@ -1,0 +1,39 @@
+RosPembroke -4.9206 51.6769 Pembroke Castle
+RosBloreHeath -2.425 52.914 Blore Heath
+RosLudford -2.719 52.362 Ludford Bridge
+RosCoventry -1.507 52.4075 Coventry
+RosSandwich 1.34 51.274 Sandwich
+RosNorthampton -.884 52.223 Northampton
+RosWestminster -.1255 51.4992 Westminster Hall
+RosAbbey -.1275 51.4994 Westminster Abbey
+RosMortimersCross -2.869 52.319 Mortimer’s Cross
+RosStAlbans -.336 51.757 St Albans
+RosFerrybridge -1.2736 53.7125 Ferrybridge
+RosBerwick -2.007 55.774 Berwick Castle
+RosCarlisle -2.942 54.897 Carlisle
+RosAlnwick -1.706 55.4158 Alnwick Castle
+RosNorham -2.1504 55.7212 Norham Castle
+RosHedgeley -1.924 55.471 Hedgeley Moor
+RosHexham -2.1 54.945 Hexham
+RosBamburgh -1.711 55.6094 Bamburgh Castle
+RosStonyStratford -.853 52.057 Stony Stratford
+RosDenbigh -3.4207 53.1807 Denbigh Castle
+RosHarlech -4.1092 52.86 Harlech Castle
+RosEdgecote -1.2472 52.1144 Edgecote
+RosMiddleham -1.8069 54.284 Middleham Castle
+RosCaister 1.7011 52.6505 Caister Castle
+RosLosecoat -.5361 52.6861 Losecoat Field
+RosAngers -.561 47.4704 Angers
+RosLynn .394 52.754 Lynn
+RosTower -.0761 51.508 Tower of London~Tower von London
+RosRavenspur .1 53.6 Ravenspur
+RosLondonBridge -.0868 51.509 London Bridge
+RosTenby -4.699 51.6715 Tenby
+RosMount -5.478 50.1169 St Michael’s Mount
+RosStPauls -.0987 51.514 St Paul’s, London
+RosBrecon -3.391 51.948 Brecon
+RosSalisbury -1.795 51.0693 Salisbury
+RosDale -5.166 51.706 Dale, Milford Haven
+RosYork -1.082 53.962 York
+RosDublin -6.271 53.3434 Christ Church, Dublin
+RosPiel -3.1736 54.0625 Piel, Furness

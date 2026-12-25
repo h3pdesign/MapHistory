@@ -1,0 +1,77 @@
+# Journeys of reformers, refugees and preachers, 1518 to 1609. scripts/campaigns.py describes the format.
+# Routes join places named in the biographies listed in docs/historical-maps.md. The course between them is approximate.
+# The routes of large groups of refugees stand for many separate journeys.
+title | Journeys of reformers and refugees | Reisen der Reformatoren und Flüchtlinge
+side L | #2f5597 | Lutherans | Lutheraner
+side R | #1f7566 | Reformed | Reformierte
+side E | #6b48a5 | Church of England | Kirche von England
+side F | #a3472f | Free churches | Freikirchen
+side C | #94660e | Catholic reform | Katholische Reform
+
+= luther | 1518-1522 | 10.5,50.4,28 | 1518–22 Luther on the way to Worms | 1518–22 Luther auf dem Weg nach Worms
+L j 1518 | Luther to Cardinal Cajetan | Luther zu Kardinal Cajetan | Sep – Oct 1518 | Sept. – Okt. 1518 | Wittenberg 12.648,51.866; Leipzig 12.375,51.34; Weimar 11.329,50.979; Coburg 10.964,50.26; Nuremberg 11.078,49.454; Augsburg 10.898,48.369
+L j 1521 | Luther to the Diet of Worms | Luther zum Reichstag nach Worms | 2 – 16 Apr 1521 | 2. – 16. April 1521 | Wittenberg 12.648,51.866; Leipzig 12.375,51.34; Naumburg 11.81,51.152; Weimar 11.329,50.979; Erfurt 11.029,50.978; Gotha 10.702,50.948; Eisenach 10.32,50.976; Berka 10.075,50.945; Hersfeld 9.708,50.868; Frankfurt 8.682,50.111; Oppenheim 8.36,49.855; Worms 8.359,49.63
+L r 1521 | Luther is taken to the Wartburg | Luther wird auf die Wartburg gebracht | 26 Apr – 4 May 1521 | 26. April – 4. Mai 1521 | Worms 8.359,49.63; Frankfurt 8.682,50.111; Friedberg 8.755,50.335; Hersfeld 9.708,50.868; Eisenach 10.32,50.976; Möhra 10.262,50.87; Altenstein 10.34,50.832; Wartburg 10.306,50.966
+L j 1522 | Luther returns to Wittenberg | Luther kehrt nach Wittenberg zurück | 1 – 6 Mar 1522 | 1. – 6. März 1522 | Wartburg 10.306,50.966; Erfurt 11.029,50.978; Jena 11.587,50.927; Borna 12.495,51.124; Wittenberg 12.648,51.866
+
+= tyndale | 1524-1536 | 5,51.8,17 | 1524–36 Tyndale’s Bible | 1524–36 Tyndales Bibel
+E s 1524 | Tyndale leaves England | Tyndale verlässt England | 1524 | 1524 | London 0.07,51.5; Hamburg 9.9,53.54
+E j 1524-1526 | Tyndale has his Bible printed | Tyndale lässt seine Bibel drucken | 1524 – 26 | 1524 – 26 | Hamburg 9.993,53.55; Wittenberg 12.648,51.866; Hamburg 9.993,53.55; Cologne 6.958,50.941; Worms 8.359,49.63
+E s 1526 | Forbidden Bibles to London | Verbotene Bibeln nach London | from 1526 | ab 1526 | Antwerp 4.4,51.22; London 0.07,51.5
+E j 1526-1535 | Tyndale in Antwerp and Vilvoorde | Tyndale in Antwerpen und Vilvoorde | c. 1526 – 35 | um 1526 – 35 | Worms 8.359,49.63; Cologne 6.958,50.941; Antwerp 4.401,51.221; Vilvoorde 4.429,50.928
+
+= bugenhagen | 1528-1539 | 11.5,53.9,20 | 1528–39 Bugenhagen reforms the north | 1528–39 Bugenhagen reformiert den Norden
+L j 1528-1529 | Bugenhagen to Brunswick and Hamburg | Bugenhagen nach Braunschweig und Hamburg | May 1528 – Jun 1529 | Mai 1528 – Juni 1529 | Wittenberg 12.648,51.866; Magdeburg 11.639,52.126; Brunswick 10.521,52.264; Hamburg 9.993,53.55
+L j 1530-1532 | Bugenhagen to Lübeck | Bugenhagen nach Lübeck | Oct 1530 – Apr 1532 | Okt. 1530 – April 1532 | Wittenberg 12.648,51.866; Magdeburg 11.639,52.126; Lüneburg 10.414,53.25; Lübeck 10.686,53.866
+L j 1534-1535 | Bugenhagen to Pomerania | Bugenhagen nach Pommern | Dec 1534 – 1535 | Dez. 1534 – 1535 | Wittenberg 12.648,51.866; Berlin 13.405,52.517; Stettin 14.55,53.425; Treptow 15.26,54.06
+L j 1537-1539 | Bugenhagen to Copenhagen | Bugenhagen nach Kopenhagen | Jun 1537 – 1539 | Juni 1537 – 1539 | Wittenberg 12.648,51.866; Magdeburg 11.639,52.126; Hamburg 9.993,53.55; Haderslev 9.49,55.25; Odense 10.388,55.396; Copenhagen 12.574,55.679
+
+= farel | 1523-1536 | 6.8,46.8,24 | 1523–36 Farel in French Switzerland | 1523–36 Farel in der Westschweiz
+R j 1523-1526 | Farel flees from Meaux | Farel flieht aus Meaux | 1523 – 26 | 1523 – 26 | Meaux 2.878,48.96; Basel 7.592,47.557; Montbéliard 6.8,47.51; Strasbourg 7.75,48.582; Bern 7.451,46.947; Aigle 6.97,46.318
+R j 1530-1532 | Farel to Neuchâtel and Geneva | Farel nach Neuenburg und Genf | 1530 – 32 | 1530 – 32 | Aigle 6.97,46.318; Murten 7.116,46.928; Neuchâtel 6.928,46.992; Grandson 6.646,46.81; Orbe 6.532,46.725; Lausanne 6.635,46.523; Geneva 6.149,46.201
+R j 1532 | Farel visits the Waldensians | Farel besucht die Waldenser | Sep 1532 | Sept. 1532 | Murten 7.116,46.928; Lausanne 6.635,46.523; Great Saint Bernard 7.17,45.869; Aosta 7.32,45.737; Turin 7.682,45.07; Chanforan 7.217,44.848
+
+= calvin | 1533-1541 | 5.5,47.3,16 | 1533–41 Calvin’s way to Geneva | 1533–41 Calvins Weg nach Genf
+R r 1533-1535 | Calvin flees from Paris to Basel | Calvin flieht von Paris nach Basel | Nov 1533 – Jan 1535 | Nov. 1533 – Jan. 1535 | Paris 2.344,48.848; Angoulême 0.16,45.648; Orléans 1.909,47.902; Metz 6.176,49.12; Strasbourg 7.75,48.582; Basel 7.592,47.557
+R j 1536 | Calvin visits Renée in Ferrara | Calvin besucht Renée in Ferrara | spring 1536 | Frühjahr 1536 | Basel 7.592,47.557; Lucerne 8.307,47.051; Gotthard 8.567,46.556; Como 9.085,45.81; Mantua 10.792,45.156; Ferrara 11.619,44.837
+R j 1536 | Calvin is held in Geneva | Calvin wird in Genf festgehalten | summer 1536 | Sommer 1536 | Paris 2.344,48.848; Nevers 3.16,46.99; Lyon 4.834,45.76; Geneva 6.149,46.201
+R j 1538-1541 | Calvin in Strasbourg | Calvin in Straßburg | Apr 1538 – Sep 1541 | April 1538 – Sept. 1541 | Geneva 6.149,46.201; Bern 7.451,46.947; Basel 7.592,47.557; Strasbourg 7.75,48.582; Basel 7.592,47.557; Neuchâtel 6.928,46.992; Geneva 6.149,46.201
+
+= anabaptists | 1526-1561 | 12,50.5,12 | 1526–61 The Anabaptists | 1526–61 Die Täufer
+F j 1526 | Hubmaier to Moravia | Hubmaier nach Mähren | 1526 | 1526 | Zurich 8.544,47.37; Constance 9.177,47.66; Augsburg 10.898,48.369; Regensburg 12.098,49.02; Passau 13.465,48.574; Vienna 16.372,48.208; Nikolsburg 16.638,48.806
+F j 1529-1536 | Hutter leads Tyroleans to Moravia | Hutter führt Tiroler nach Mähren | 1529 – 36 | 1529 – 36 | Bruneck 11.94,46.796; Brenner 11.507,47.003; Innsbruck 11.393,47.268; Hall 11.51,47.281; Passau 13.465,48.574; Linz 14.286,48.306; Krems 15.61,48.41; Nikolsburg 16.638,48.806; Austerlitz 16.876,49.153
+F j 1536-1561 | Menno Simons along the coast | Menno Simons an der Küste | 1536 – 61 | 1536 – 61 | Witmarsum 5.469,53.099; Leeuwarden 5.799,53.201; Groningen 6.567,53.219; Emden 7.206,53.367; Bremen 8.807,53.076; Lübeck 10.686,53.866; Wismar 11.465,53.892; Lübeck 10.686,53.866; Oldesloe 10.374,53.808
+
+= exiles | 1550-1559 | 4,51.5,10 | 1550–59 Refugees under Mary I | 1550–59 Flüchtlinge unter Maria I.
+E s 1554 | English exiles to Emden | Englische Flüchtlinge nach Emden | 1554 | 1554 | London 0.07,51.5; Emden 7.1,53.33
+E j 1554-1558 | English exiles to the Rhine and Zurich | Englische Flüchtlinge an den Rhein und nach Zürich | 1554 – 58 | 1554 – 58 | Antwerp 4.401,51.221; Cologne 6.958,50.941; Frankfurt 8.682,50.111; Strasbourg 7.75,48.582; Basel 7.592,47.557; Zurich 8.544,47.37
+R j 1559 | John Knox returns to Scotland | John Knox kehrt nach Schottland zurück | Jan – May 1559 | Jan. – Mai 1559 | Geneva 6.149,46.201; Lyon 4.834,45.76; Paris 2.344,48.848; Dieppe 1.078,49.923
+R s 1559 | John Knox lands at Leith | John Knox landet in Leith | 2 May 1559 | 2. Mai 1559 | Dieppe 1.07,49.95; Leith -3.16,55.99
+R s 1553-1554 | Laski’s refugees find no harbour | Laskis Flüchtlinge finden keinen Hafen | Sep 1553 – 1554 | Sept. 1553 – 1554 | London 0.07,51.5; Helsingør 12.63,56.04; Copenhagen 12.62,55.69; Wismar 11.45,53.93
+
+= locarno | 1555-1555 | 8.9,46.7,55 | 1555 From Locarno to Zurich | 1555 Von Locarno nach Zürich
+R j 1555 | Protestants of Locarno to Zurich | Die Protestanten von Locarno nach Zürich | 3 Mar – 12 May 1555 | 3. März – 12. Mai 1555 | Locarno 8.795,46.169; Bellinzona 9.022,46.193; Roveredo 9.13,46.239; San Bernardino 9.171,46.496; Splügen 9.323,46.553; Chur 9.531,46.85; Zurich 8.544,47.37
+
+= lowcountries | 1567-1590 | 4.5,51.8,18 | 1567–90 Refugees from the Netherlands | 1567–90 Flüchtlinge aus den Niederlanden
+R s 1567-1573 | Flemish weavers to Norwich | Flämische Weber nach Norwich | from 1567 | ab 1567 | Nieuwpoort 2.75,51.15; Sandwich 1.42,51.28; Yarmouth 1.75,52.6; Norwich 1.296,52.628
+R j 1567-1573 | Refugees to Wesel and Frankenthal | Flüchtlinge nach Wesel und Frankenthal | from 1567 | ab 1567 | Antwerp 4.401,51.221; Maastricht 5.69,50.85; Wesel 6.62,51.657; Cologne 6.958,50.941; Frankfurt 8.682,50.111; Frankenthal 8.354,49.534
+R s 1567-1573 | Refugees to Emden | Flüchtlinge nach Emden | from 1567 | ab 1567 | Amsterdam 4.93,52.38; - 5.15,52.8; - 5.1,53.33; Emden 7.1,53.33
+R j 1585-1590 | From Antwerp to Holland | Von Antwerpen nach Holland | from 1585 | ab 1585 | Antwerp 4.401,51.221; Dordrecht 4.67,51.813; Rotterdam 4.48,51.92; Leiden 4.493,52.16; Haarlem 4.636,52.381; Amsterdam 4.898,52.374
+
+= huguenots1572 | 1572-1573 | 2.5,47.8,13 | 1572 Flight of the Huguenots | 1572 Flucht der Hugenotten
+R r 1572 | Huguenots to Geneva | Hugenotten nach Genf | from Aug 1572 | ab Aug. 1572 | Paris 2.344,48.848; Troyes 4.074,48.297; Dijon 5.041,47.322; Geneva 6.149,46.201
+R r 1572 | Huguenots to La Rochelle | Hugenotten nach La Rochelle | from Aug 1572 | ab Aug. 1572 | Paris 2.344,48.848; Orléans 1.909,47.902; Tours 0.689,47.394; Poitiers 0.34,46.58; La Rochelle -1.151,46.16
+R s 1572 | Huguenots to England | Hugenotten nach England | from Aug 1572 | ab Aug. 1572 | Dieppe 1.07,49.95; Rye 0.77,50.93
+
+= trubar | 1548-1564 | 11.5,47.3,22 | 1548–64 Trubar and his books | 1548–64 Trubar und seine Bücher
+L r 1548-1553 | Trubar flees to Germany | Trubar flieht nach Deutschland | 1548 – 53 | 1548 – 53 | Ljubljana 14.506,46.05; Villach 13.85,46.614; Salzburg 13.044,47.8; Nuremberg 11.078,49.454; Rothenburg 10.18,49.377; Kempten 10.316,47.727
+L j 1561-1564 | Books from Urach to Ljubljana | Bücher aus Urach nach Laibach | 1561 – 64 | 1561 – 64 | Urach 9.399,48.493; Ulm 9.991,48.398; Augsburg 10.898,48.369; Salzburg 13.044,47.8; Villach 13.85,46.614; Ljubljana 14.506,46.05
+
+= jesuits | 1549-1570 | 15,49.5,9 | 1549–70 The Jesuits in central Europe | 1549–70 Die Jesuiten in Mitteleuropa
+C j 1549-1556 | Peter Canisius in Germany | Petrus Canisius in Deutschland | 1549 – 56 | 1549 – 56 | Rome 12.48,41.902; Bologna 11.343,44.494; Trent 11.121,46.067; Innsbruck 11.393,47.268; Ingolstadt 11.426,48.764; Passau 13.465,48.574; Vienna 16.372,48.208; Prague 14.424,50.087
+C j 1564-1570 | Jesuits to Braniewo and Vilnius | Jesuiten nach Braunsberg und Vilnius | 1564 – 70 | 1564 – 70 | Vienna 16.372,48.208; Olomouc 17.252,49.594; Kraków 19.938,50.061; Warsaw 21.012,52.249; Pułtusk 21.083,52.703; Braniewo 19.817,54.38; Königsberg 20.511,54.706; Vilnius 25.287,54.683
+
+= separatists | 1608-1609 | 1.8,52.7,28 | 1608–09 English separatists in Holland | 1608–09 Englische Separatisten in Holland
+F s 1608 | John Smyth’s group to Amsterdam | John Smyths Gruppe nach Amsterdam | 1608 | 1608 | Gainsborough -.77,53.4; Hull -.3,53.73; - 4.6,52.99; - 5.15,52.8; Amsterdam 4.93,52.38
+F s 1608 | The Scrooby group to Amsterdam | Die Gruppe aus Scrooby nach Amsterdam | 1608 | 1608 | Immingham -.17,53.63; - 4.6,52.99; - 5.15,52.8; Amsterdam 4.93,52.38
+F j 1609 | From Amsterdam to Leiden | Von Amsterdam nach Leiden | 1609 | 1609 | Amsterdam 4.898,52.374; Haarlem 4.636,52.381; Leiden 4.493,52.16

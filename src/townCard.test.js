@@ -5,7 +5,7 @@ import {readdirSync,readFileSync} from 'node:fs'
 globalThis.document??={documentElement:{},querySelector:()=>null,querySelectorAll:()=>[]}
 globalThis.localStorage??={getItem:()=>'en',setItem(){}}
 const {match,spotAt,townAt,townLine,townUnder}=await import('./townCard.js')
-const {course}=await import('./vectorMap.js')
+const {course,town}=await import('./vectorMap.js')
 const place=(names,lon,lat)=>({names,points:course([[lon,lat]]).points})
 
 test('finds the town under a tap by its dot or its name',()=>{
@@ -17,6 +17,24 @@ test('finds the town under a tap by its dot or its name',()=>{
   // The marker of an event covers both. Its name decides, without it the distance.
   assert.equal(townUnder([rome,ostia],{x:90,y:108,half:12,names:['Rome']}).mark,rome)
   assert.equal(townUnder([rome,ostia],{x:90,y:108,half:12,names:['Veii']}).mark,ostia)
+})
+test('small towns can be hidden, but not battles, the open card or the town under an event',()=>{
+  const spot=(rank,lon)=>({...place(['Town','Stadt'],lon,50),rank}),view={noSmall:true,projection:{scale:()=>6000},opened:spot(3,10),towns:[]}
+  const hidden=(p,...battle)=>town(view,p,0,0,3,...battle).hidden
+  assert.deepEqual([0,1,2,3].map(rank=>hidden(spot(rank,9))),[false,false,true,true])
+  assert.equal(town({...view,projection:{scale:()=>600}},spot(1,9),0,0,3).hidden,true)
+  assert.equal(hidden(spot(3,9),true),false)
+  assert.equal(hidden(spot(3,10)),false)
+  assert.equal(view.towns.length,7)
+  assert.equal(town({},spot(3,9),0,0,3).hidden,false)
+})
+test('every map with small towns can hide them',()=>{
+  const folder=new URL('./',import.meta.url)
+  // Megaliths, monastic orders and Malta have single sites, no towns.
+  for(const file of readdirSync(folder).filter(f=>/^(?!megalith|orders|malta).*(Map|Places)\.js$/.test(f))){
+    const text=readFileSync(new URL(file,folder),'utf8')
+    if(/=town\(view,/.test(text))assert.match(text,/mark\.hidden/,file)
+  }
 })
 test('prefers the record of the same name, then the same spot',()=>{
   const records=[[12.5,41.9,'Roma'],[12.5,41.905,'Vaticanum'],[14,41,'Capua'],[14.08,41,'Capua Nova']]

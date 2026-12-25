@@ -95,7 +95,7 @@ export function indiaMap(draw){
         if(!(p.when&bit)||p.rank<low||p.rank>high||size<steps[p.rank]||named>=120||!spot(p,4))continue
         const [x,y]=at,seat=p.seat&bit,r=[3.8,3.2,2.7,2.3][p.rank],type=[13,12.5,12,11.5][p.rank]
         const mark=town(view,p,x,y,r)
-        if(!free(boxes,[x-r,y-r,x+r,y+r]))continue
+        if(mark.hidden||!free(boxes,[x-r,y-r,x+r,y+r]))continue
         mark.drawn=true
         boxes.push([x-r-1,y-r-1,x+r+1,y+r+1])
         ctx.beginPath()
