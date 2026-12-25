@@ -172,7 +172,7 @@ export function migrationsMap(draw){
         if(p.rank<low||p.rank>high||size<steps[p.rank]||named>=120||!spot(p,4))continue
         const [x,y]=at,r=[3.8,3.2,2.5][p.rank],type=[13,12,11.5][p.rank],seat=now.year>=p.from&&now.year<=p.to
         const mark=town(view,p,x,y,r)
-        if(!free(boxes,[x-r,y-r,x+r,y+r]))continue
+        if(mark.hidden||!free(boxes,[x-r,y-r,x+r,y+r]))continue
         mark.drawn=true
         boxes.push([x-r-1,y-r-1,x+r+1,y+r+1])
         ctx.beginPath()

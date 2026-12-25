@@ -233,9 +233,12 @@ export function tappable(view,about,where){
   view.marks?.push({about,theme:view.theme,...where})
 }
 // Notes a town or site while a map draws, so that a tap finds it. The map then sets drawn if there was space for it,
-// and box to the space of its name. See townCard.js.
-export function town(view,place,x,y,r){
-  const mark={place,x,y,r,theme:view.theme}
+// and box to the space of its name. See townCard.js. hidden tells the map to leave the town out: with view.noSmall only
+// ranks 0 and 1 stay, the town of the open card, and battles and sieges. The mark remains for the marker of an event there.
+export function town(view,place,x,y,r,battle=false){
+  const [lon,lat]=view.noSmall&&view.opened?.points||[]
+  const hidden=!!view.noSmall&&place.rank>1&&!battle&&!(place.points[0]===lon&&place.points[1]===lat)
+  const mark={place,x,y,r,theme:view.theme,hidden}
   view.towns?.push(mark)
   return mark
 }

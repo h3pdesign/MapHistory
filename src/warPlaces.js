@@ -31,8 +31,8 @@ export function warPlaces(list){
       const [x,y,z]=at
       if(z<.05||x<4||x>w-4||y<4||y>h-4)continue
       const r=[3.8,3.2,2.8,2.5][p.rank],type=[13,12.5,12,11.5][p.rank],fight=p.kind==='b'||p.kind==='s'
-      const mark=town(view,p,x,y,r)
-      if(!free(taken,[x-r,y-r,x+r,y+r]))continue
+      const mark=town(view,p,x,y,r,fight)
+      if(mark.hidden||!free(taken,[x-r,y-r,x+r,y+r]))continue
       mark.drawn=true
       taken.push([x-r-1,y-r-1,x+r+1,y+r+1])
       sign(ctx,p.kind,x,y,r)
