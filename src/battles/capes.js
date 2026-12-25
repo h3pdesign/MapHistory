@@ -39,9 +39,9 @@ SCE|1|74|Sceptre|Capt de Vaudreuil|74||||||yellow1|centre
 NOR|1|74|Northumberland|Capt de Bricqueville|74||||||yellow1|centre
 PAL|1|74|Palmier|Capt d’Arros d’Argelos|74||||||yellow2|centre
 SOL|1|64|Solitaire|Capt Champion de Cicé|64||||||yellow1|centre
-CIT|1|74|Citoyen|Capt d’Éthy|74||||||yellow1|centre
+CIT|1|74|Citoyen|Capt de Thy|74||||||yellow1|centre
 SCI|1|74|Scipion|Capt de Clavel|74||||||yellow2|rear
-MAG|1|74|Magnanime|Capt de Germiny|74||||||yellow1|rear
+MAG|1|74|Magnanime|Capt Le Bègue|74||||||yellow1|rear
 HER|1|74|Hercule|Capt Turpin du Breuil|74||||||yellow1|rear
 LAN|1|80|Languedoc|Commodore de Monteil|80||||||yellow2|monteil
 ZEL|1|74|Zélé|Capt de Gras-Préville|74||||||yellow1|rear
@@ -128,10 +128,10 @@ export default seaBattle({
   totals:[[['British','Briten'],['19 ships of the line, 7 frigates','19 Linienschiffe, 7 Fregatten'],['90 killed and 246 wounded, 1 ship burnt','90 Tote und 246 Verwundete, 1 Schiff verbrannt']],
     [['French','Franzosen'],['24 ships of the line, 2 frigates','24 Linienschiffe, 2 Fregatten'],['Just over 200 killed and wounded','Etwas über 200 Tote und Verwundete']]],
   notes:[
-    ['Ships, signals and times follow Clowes, whose account of this war was written by Mahan. The losses by ship add up to 82 killed and 232 wounded, a little less than the official total. For the French only the Auguste is known.','Schiffe, Signale und Zeiten folgen Clowes, dessen Kapitel über diesen Krieg von Mahan stammt. Die Verluste der einzelnen Schiffe ergeben 82 Tote und 232 Verwundete, etwas weniger als die amtliche Zahl. Bei den Franzosen ist nur die Auguste bekannt.'],
-    ['The order of the French line differs between witnesses, and the captain killed on the Réfléchi is named de Boades by some and Cillart de Surville by others. After 5 September the fleets drifted far out to sea; here they stay on the map and closer together. The courses are reconstructed.','Die Reihenfolge der französischen Linie geben Augenzeugen verschieden an, und der gefallene Kapitän der Réfléchi heißt teils de Boades, teils Cillart de Surville. Nach dem 5. September trieben die Flotten weit aufs Meer hinaus; hier bleiben sie auf der Karte und dichter beieinander. Die Kurse sind rekonstruiert.'],
+    ['Ships, signals and times follow Clowes, whose account of this war was written by Mahan. The losses by ship add up to 82 killed and 232 wounded, a little less than the official total. The French line and its captains follow Troude and Lacour-Gayet; losses by ship are known only for the Auguste.','Schiffe, Signale und Zeiten folgen Clowes, dessen Kapitel über diesen Krieg von Mahan stammt. Die Verluste der einzelnen Schiffe ergeben 82 Tote und 232 Verwundete, etwas weniger als die amtliche Zahl. Die französische Linie und ihre Kapitäne folgen Troude und Lacour-Gayet; Verluste einzelner Schiffe sind nur von der Auguste bekannt.'],
+    ['The order of the French line differs between witnesses. Troude still names Cillart de Suville as captain of the Réfléchi; her muster roll says that de Boades was killed on board on 5 September 1781. After 5 September the fleets drifted far out to sea; here they stay on the map and closer together. The courses are reconstructed.','Die Reihenfolge der französischen Linie geben Augenzeugen verschieden an. Troude nennt als Kapitän der Réfléchi noch Cillart de Suville; nach ihrer Musterrolle fiel dort am 5. September 1781 de Boades. Nach dem 5. September trieben die Flotten weit aufs Meer hinaus; hier bleiben sie auf der Karte und dichter beieinander. Die Kurse sind rekonstruiert.'],
     ['Hood and the log of the flagship contradict each other on how long the signal for the line was flying. Frigates are left out. The coast is that of today, the shoal is drawn roughly.','Hood und das Logbuch des Flaggschiffs widersprechen sich darin, wie lange das Signal für die Linie wehte. Fregatten fehlen. Die Küste ist die von heute, die Untiefe grob gezeichnet.'],
     ['3D ships are typical of their rate around 1800, the colours of their sides are assumed.','Die 3D-Schiffe sind typisch für ihre Größe um 1800, die Farben der Bordwände angenommen.']
   ],
-  links:[['Clowes, The Royal Navy, vol. 3','https://archive.org/details/royalnavyhistory03clowuoft'],['Battle of the Chesapeake','https://en.wikipedia.org/wiki/Battle_of_the_Chesapeake']]
+  links:[['Clowes, The Royal Navy, vol. 3','https://archive.org/details/royalnavyhistory03clowuoft'],['Troude, Batailles navales de la France, vol. 2','https://archive.org/details/bub_gb_TwZv6FX-RpsC'],['Lacour-Gayet, La marine militaire sous Louis XVI','https://archive.org/details/lamarinemilitai00lacouoft'],['Les combattants français de la guerre américaine','https://archive.org/details/combattantsfranc00fran']]
 })
