@@ -35,6 +35,16 @@ final class AtlasModel {
     /// The Protestant and Catholic areas, two layers that are off at first, as on the website.
     var protestant=false
     var catholic=false
+    /// The ice of both poles, off at first, as on the website.
+    var ice=false
+    /// The years for the ice: the visible ones, or those of the journeys. Nil where the website offers no ice, see src/ice.js.
+    var iceYears:(Int,Int)? {
+        if discovery {
+            let years=visibleRoutes.flatMap(\.expedition.years)
+            return (years.min() ?? 2026,years.max() ?? 2026)
+        }
+        return chart.vector && !scope.isEmpty && AtlasData.area(area)?.ice==true && span.1>=1550 ? span:nil
+    }
     /// They have data from the Reformation to 1700, see src/confessions.js.
     var offersFaiths:Bool {span.0<=1700 && span.1>=1517}
     var gain=3.0
@@ -91,6 +101,8 @@ final class AtlasModel {
         let years=(UserDefaults.standard.string(forKey:"years") ?? "").split(separator:",").compactMap { Int($0) }
         if years.count==2 {range=(years[0],years[1]);preset=false;slice()}
         rails=UserDefaults.standard.bool(forKey:"rails")
+        ice=UserDefaults.standard.bool(forKey:"ice")
+        europeRoads=UserDefaults.standard.bool(forKey:"europeRoads")
         protestant=UserDefaults.standard.bool(forKey:"faiths");catholic=protestant
         smallTowns=UserDefaults.standard.object(forKey:"smallTowns")==nil || UserDefaults.standard.bool(forKey:"smallTowns")
         if at.count==3 {camera.jump(lon:at[0],lat:at[1],zoom:at[2])}
@@ -232,7 +244,8 @@ final class AtlasModel {
 
     /// What the engine should draw. A flight asks for its end, so that the picture is there on arrival.
     func frame(size:CGSize,scale:Double,german:Bool,events:(WorldProjection)->[MapFrame.Box])->MapFrame? {
-        guard chart.vector,size.width>0 else {return nil}
+        let cold=ice ? iceYears:nil
+        guard chart.vector || discovery && cold != nil,size.width>0 else {return nil}
         let k=DrawnPicture.points,view=camera.target,moving=camera.steered
         let p=WorldProjection(size:size,view:view,gain:gain),room=moving ? 1.25:1
         var f=MapFrame(chart:chart.id,area:area,german:german,globe:!view.flat,lon:view.lon,lat:view.lat,tilt:view.flat ? view.tilt*Double.pi/180:0,zoom:view.zoom)
@@ -240,6 +253,7 @@ final class AtlasModel {
         f.scale=p.radius/k;f.density=k*scale/room
         f.alpha=opacity;f.river=BattleTone.river ?? "#2f7480"
         f.history = !discovery
+        if let cold {f.ice=[cold.0,cold.1]}
         f.years=[span.0,span.1];f.extent=[extent.0,extent.1];f.heard=heard
         if let sail {f.voyage=sail.voyage.count;f.clock=sail.time}
         f.routes=routes;f.roads=roads;f.europeRoads=europeRoads;f.smallTowns=smallTowns;f.protestant=protestant;f.catholic=catholic;f.rails=rails;f.moving=moving

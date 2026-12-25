@@ -127,5 +127,5 @@ export function castlesMap(draw){
         :`${castles.length} castles and palaces. Each sign shows what stands there at the end of the chosen years. More appear as you zoom in, and nearly all have a ground plan.`),
       make('div','atlasHeading',german?'Gebiete':'Areas'),views)
   }
-  return {load,base(){},places,controls,controlsFirst:true}
+  return {load,base(){},places,controls}
 }

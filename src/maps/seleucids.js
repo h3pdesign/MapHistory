@@ -1,5 +1,5 @@
 const look={
-  main:1,most:9,
+  main:1,most:9,fine:true,
   tints:{1:'#2f8f80',2:'#a3bf8d',3:'#d9b25a',4:'#9a8fc0',5:'#c0605a'},
   names:{1:'#0f4f45',2:'#3d6433',3:'#6d4c00',4:'#443a75',5:'#7a1d17'},
   keys:{1:['Seleucid Empire','Seleukidenreich'],2:['Broke away','Abgefallen'],3:['Ptolemies','Ptolemäer'],4:['Other successors','Andere Diadochen'],5:['Rome and its provinces','Rom und seine Provinzen']},

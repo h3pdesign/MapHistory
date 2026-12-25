@@ -3,7 +3,8 @@
 
 Usage: python3 scripts/colonies.py SOURCES CELLS
 SOURCES holds
-  cliopatria.geojson    https://doi.org/10.5281/zenodo.24518977 (CC BY 4.0)
+  cliopatria.geojson    https://doi.org/10.5281/zenodo.24518977 (CC BY 4.0), with the finer borders of scripts/asia.py (SOURCES/fine)
+  ohm-india.geojson     from scripts/asia.py, OpenHistoricalMap (CC0)
   ne_10m_land.geojson   Natural Earth (public domain)
   ne_10m_admin_0_map_units.zip  https://naturalearth.s3.amazonaws.com/10m_cultural/ (public domain)
 
@@ -23,12 +24,12 @@ import shapely
 from shapely.geometry import Polygon,box,shape
 from shapely.ops import unary_union
 from americas import Americas
-from colonial import africa,build,fields,polities
+from colonial import africa,build,fields,india,polities
 from sealanes import way
 
 root=Path(__file__).resolve().parents[1]
 source=Path(sys.argv[1])
-polity=polities(source)
+polity,held=polities(source),india(source)
 americas=Americas(source,sys.argv[2])
 units={}
 for r in shapefile.Reader(str(source/'ne_10m_admin_0_map_units.zip')).iterShapeRecords():
@@ -92,16 +93,15 @@ guinea=lands('Papua New Guinea+Bougainville').intersection(Polygon([(140.9,-5),(
 states.append(('G',1884,1913,guinea,True))
 # Timor was divided, so the island must not go to one power as a whole.
 states.append(('P',1801,1974,units['East Timor'],True))
-goa=lands('India').intersection(box(73.6,14.85,74.35,15.82))
-states.append(('P',1912,1960,goa,True))
+states+=[('P',1801,1960,held('Portuguese India',1905)),('F',1816,1953,held('French Settlements in India',1905))]
 dodecanese=units['Greece'].intersection(unary_union([box(26.7,35.95,28.4,37.05),box(26.2,36.45,26.7,37.5),box(26.9,35.3,27.4,36),box(26.7,37,27.1,37.4)]))
 states.append(('I',1912,1946,dodecanese,True))
 
 # Power, name in Cliopatria, area, countries that are cut out, last year, and the years taken from the source.
 # Each holds until the next one.
 world=box(-180,-60,180,84)
-# Without Spain and Portugal and their nearest islands, which belong to HOME, without Africa and Timor.
-abroad=world.difference(unary_union([box(-130,-57,-34,50),box(123,-10.5,127.5,-8),box(-10,36,5,44),box(-32,27.7,-13.3,40),box(-26,-36,52,37.6)]))
+# Without Spain and Portugal and their nearest islands, which belong to HOME, without Africa, Timor and Portuguese India.
+abroad=world.difference(unary_union([box(-130,-57,-34,50),box(123,-10.5,127.5,-8),box(68,14,76,22),box(-10,36,5,44),box(-32,27.7,-13.3,40),box(-26,-36,52,37.6)]))
 gold_coast=box(-4,4,2,8)
 GROWTH=[
     ('F','French Indochina',box(95,5,112,25),'',1939,[1860,1866,1885,1890,1895,1905,1908]),

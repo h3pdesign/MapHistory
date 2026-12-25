@@ -76,6 +76,7 @@ export function describe({beacon,name,work},works){
   ].filter(Boolean).join(' · '))}
 }
 // 2 in use during these years, 1 an older ruin, 0 not yet built.
+export const visible=years=>!years||years[1]>=first
 export const state=({first,last},years)=>!years||first<=years[1]&&last>=years[0]?2:first<=years[1]?1:0
 
 const line2=(ctx,colour,width)=>{ctx.strokeStyle=colour;ctx.lineWidth=width;ctx.stroke()}
@@ -107,7 +108,7 @@ export function greatWall(draw){
   }
   function scene(view){
     const size=view.projection.scale()*Math.PI/180
-    if(!shown||size<steps.wall||view.years&&view.years[1]<first)return null
+    if(!shown||size<steps.wall||!visible(view.years))return null
     const reach=Math.hypot(view.w,view.h)/2/size,wide=reach/Math.cos(55*Math.PI/180)
     if(view.lon+wide<box[0]||view.lon-wide>box[2]||view.lat+reach<box[1]||view.lat-reach>box[3])return null
     const map=file('map',unpack)

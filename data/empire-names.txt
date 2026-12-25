@@ -52,6 +52,15 @@ Malta|Malta|14.4,35.9|B|1800|1963|3
 Bengal|Bengalen|87,24.4|B|1757|1857|8
 Madras|Madras|78.6,11.5|B|1792|1857|7
 British India|Britisch-Indien|78.8,23|B|1858|1946|20
+Hyderabad|Hyderabad|78.6,17.8|M|1858|1946|5
+Mysore|Mysore|76.5,13.8|M|1858|1946|4
+Jammu and Kashmir|Jammu und Kaschmir|76,34.7|M|1858|1946|5
+Rajputana|Rajputana|73.3,26.6|M|1858|1946|6
+Kathiawar|Kathiawar|71,22|M|1858|1946|3
+Travancore and Cochin|Travancore und Cochin|76.8,9.7|M|1858|1946|2
+Kalat|Kalat|65.4,27.2|M|1876|1946|5
+Manipur|Manipur|93.9,24.7|M|1891|1946|2
+Sikkim|Sikkim|88.5,27.6|M|1890|1946|1
 Burma|Birma|96,21.3|B|1886|1947|7
 Ceylon|Ceylon|80.7,7.5|B|1796|1947|4
 Straits Settlements|Straits Settlements|101.2,3.2|B|1826|1908|5

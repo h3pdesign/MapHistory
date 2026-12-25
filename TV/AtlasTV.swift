@@ -136,7 +136,7 @@ private struct AtlasMap: View {
         let tour=model.tour,sample=tour.map { $0.track.sample($0.time) }
         let routes=model.visibleRoutes,colors=Dictionary(uniqueKeysWithValues:routes.map { ($0.id,model.color($0.id)) })
         let history = !model.discovery,groups=model.sail==nil ? model.ranked.count:0,station=model.station
-        WorldMap(camera:model.camera,chart:model.chart,opacity:model.opacity,gain:model.gain,tone:history ? .named(tone):nil) { ctx,projection in
+        WorldMap(camera:model.camera,chart:model.chart,opacity:model.opacity,gain:model.gain,tone:history ? .named(tone):nil,drawn:frame != nil) { ctx,projection in
             if projection.view.zoom>1.8,!model.chart.vector,model.chart.id.isEmpty || model.opacity<0.3 {
                 Rivers.draw(&ctx,projection,color:Color(hex:history ? BattleTone.river ?? "#2f7480":"#2f7480"))
             }
@@ -421,6 +421,12 @@ private struct MapSettings: View {
                             if model.protestant || model.catholic {FaithKey(protestant:model.protestant,catholic:model.catholic,tr:tr)}
                         }
                     }
+                }
+                if model.iceYears != nil {
+                    Switch(title:tr("Ice","Eis"),on:$model.ice)
+                    if model.ice,let key=DrawnMap.shared.ice {MapPartView(part:key).padding(.horizontal,16)}
+                }
+                if model.chart.vector {
                     if !model.discovery,let panel=DrawnMap.shared.panel {MapPartView(part:panel)}
                 }
                 if !model.discovery {
