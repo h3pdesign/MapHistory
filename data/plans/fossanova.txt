@@ -1,0 +1,15 @@
+# Fossanova Abbey south of Rome.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|1135||~|-||round:13.195355,41.438421 13.196104,41.438857 13.196312,41.438857 13.196853,41.438327 13.196832,41.438171 13.196395,41.437829 13.195979,41.437704 13.195771,41.437953
+r|2|1200|||Via dell’Abbazia|Via dell’Abbazia|road:Via dell'Abbazia
+r|3|1200|||-||road:Via San Tommaso d'Aquino+road:Via dei Guitti+road:Via dei Cistercensi
+h|2|1135|||-||line:13.195199,41.439169 13.195231,41.438966 13.195349,41.438624 13.195345,41.438156 13.195318,41.437704 13.195335,41.437517 13.195326,41.437447 13.195116,41.437260 13.195027,41.437205 13.194919,41.436940 13.194881,41.436831
+x|0|1190|||Abbey buildings|Klostergebäude|at:13.195651,41.438323,4618|Cistercians took over an older house in 1135 and drained the marshes around it. It became the first Cistercian Gothic abbey of Italy, was closed under Napoleon and is a friary today.|Zisterzienser übernahmen 1135 ein älteres Kloster und legten die Sümpfe ringsum trocken. Es wurde die erste gotische Zisterzienserabtei Italiens, unter Napoleon aufgehoben und ist heute wieder ein Konvent.
+t|0|1187|||Church|Kirche|poly:13.195387,41.438402 13.195871,41.438605 13.195834,41.438656 13.196052,41.438753 13.196106,41.438684 13.196175,41.438714 13.196270,41.438589 13.196202,41.438560 13.196250,41.438489 13.196033,41.438396 13.195998,41.438443 13.195516,41.438235|Consecrated in 1208 in the plain Gothic of Burgundy.|1208 geweiht, in der schlichten Gotik Burgunds.
+a|0|1200|||Cloister|Kreuzgang|poly:13.195807,41.438306 13.195985,41.438387 13.196116,41.438224 13.195936,41.438143|Three sides are Romanesque, the fourth, by the refectory, is Gothic.|Drei Seiten sind romanisch, die vierte am Refektorium ist gotisch.
+x|1|1250||~|Chapter house|Kapitelsaal|rect:13.196183,41.438390,16,11,150
+x|1|1200||~|Refectory|Refektorium|rect:13.196135,41.438059,30,11,150
+x|1|1200||~|Infirmary and house of Thomas Aquinas|Krankenhaus und Haus des Thomas von Aquin|at:13.196578,41.438450,598|Thomas Aquinas fell ill on his way to the council of Lyon and died in the abbey on 7 March 1274.|Thomas von Aquin erkrankte auf dem Weg zum Konzil von Lyon und starb am 7. März 1274 in der Abtei.
+x|1|1200||~|Guest house, now museum|Gästehaus, heute Museum|at:13.195921,41.437463,578
+x|2|1200||~|Farm buildings|Wirtschaftsgebäude|at:13.196382,41.438931,556+at:13.196583,41.437682,589+at:13.195555,41.437994,300+at:13.194512,41.438022,668+at:13.194868,41.437652,458
+x|3|1800||~|-||at:13.195390,41.437298,353+at:13.195168,41.438583,288+at:13.194991,41.438096,126+at:13.197078,41.438888,587+at:13.195184,41.437413,334+at:13.194974,41.438854,61+at:13.195460,41.437569,256+at:13.194382,41.438480,1568+at:13.195997,41.437773,57

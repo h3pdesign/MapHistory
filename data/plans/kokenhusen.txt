@@ -1,0 +1,13 @@
+# Kokenhusen (Koknese), castle and town of the archbishops of Riga where the Pērse meets the Düna. The town was given up after 1701.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+# Built-up ground, water and streets
+g|9|1277|1701|~|-||poly:25.418383,56.638191 25.419201,56.639899 25.421000,56.640349 25.422308,56.639270 25.423126,56.638191
+g|9|1950|||-||built:kokenhusen_today,30
+h|1|1965||~|Pļaviņas Reservoir|Stausee von Pļaviņas|waters:3000;25.380115,56.661483 25.461885,56.661483 25.461885,56.616517 25.380115,56.616517
+r|2|1930|||-||net:main
+h|0||1965|?|Düna (Daugava)|Düna|river:25.452072,56.630906 25.442260,56.632435 25.429504,56.635223 25.416748,56.635942 25.399740,56.633604 25.389928,56.632255,220,0,0|Before the reservoir of 1965; course and width are approximate.|Vor dem Stausee von 1965; Lauf und Breite sind ungefähr.
+h|1||1965|?|Pērse||river:25.406281,56.650691 25.407426,56.646285 25.409879,56.642507 25.416748,56.641608 25.419692,56.640169 25.418056,56.638281 25.417157,56.636482,25,0,0|Before the reservoir of 1965; the course is approximate.|Vor dem Stausee von 1965; der Lauf ist ungefähr.
+j|0|1277|1701|?|Town|Stadt|l:25.420836,56.639180|Extent and streets are not known; the reservoir of 1965 covers the old river banks.|Ausdehnung und Straßen sind nicht bekannt; der Stausee von 1965 bedeckt die alten Ufer.
+# Dated buildings, squares and parks: years from Wikidata, outlines from OpenStreetMap
+f|0|1209|1701|~|Castle|Burg|l:25.41750,56.63806
+x|0|1861|||Koknese||l:25.43987,56.65053
