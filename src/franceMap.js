@@ -1,4 +1,4 @@
-import {begin,free,read,shape,strength,vectors,town,write} from './vectorMap.js'
+import {begin,crowded,free,read,shape,strength,vectors,town,write} from './vectorMap.js'
 import {softEdge} from './softEdge.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
@@ -106,7 +106,7 @@ export function franceMap(draw){
     function towns(low,high){
       ctx.textAlign='left'
       for(const p of map.places){
-        if(p.rank<low||p.rank>high||size<steps[p.rank]||named>=150||!spot(p,4))continue
+        if(p.rank<low||p.rank>high||size<steps[p.rank]||named>=150||crowded(view,p,size)||!spot(p,4))continue
         const [x,y]=at,r=[4.2,3.3,2.7,2.2][p.rank],type=[14,12.5,12,11.5][p.rank]
         const mark=town(view,p,x,y,r)
         if(mark.hidden||!free(boxes,[x-r,y-r,x+r,y+r]))continue

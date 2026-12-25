@@ -1,4 +1,4 @@
-import {begin,course,free,read,spots,strength,town,vectors,write} from './vectorMap.js'
+import {begin,crowded,course,free,read,spots,strength,town,vectors,write} from './vectorMap.js'
 import {campaignMap} from './campaignMap.js'
 import {unpack} from './megalithMap.js'
 import {language} from './i18n.js'
@@ -119,7 +119,7 @@ export function ordersMap(draw){
           if(!sign||!alive(first[n],last[n],known,years,together))continue
           place(v,i,at)
           const [x,y,front]=at
-          if(front<.05||x<-9||y<-9||x>w+9||y>h+9)continue
+          if(front<.05||x<-9||y<-9||x>w+9||y>h+9||crowded(view,(map.seats??=[])[n]??={rank:1,points:map.spots[n]},size))continue
           const {sheet,wide}=sign[Number(known)]
           ctx.drawImage(sheet,x-wide/2,y-wide/2,wide,wide)
           list.push(x,y,id,i/3)
@@ -128,7 +128,7 @@ export function ordersMap(draw){
     }
     for(const item of map.best){
       item.at=null
-      if(!shown(item.kind)||!alive(item.first,item.last,true,years,together))continue
+      if(!shown(item.kind)||!alive(item.first,item.last,true,years,together)||crowded(view,item.spot,size))continue
       place(vectors(item.spot,view.globe),0,at)
       const [x,y,front]=at
       if(front<.05||x<-12||y<-12||x>w+12||y>h+12)continue

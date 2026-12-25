@@ -8,7 +8,7 @@ import {language} from './i18n.js'
 const FIRST=962,LAST=1805,CORE=[5,45,17,54.6]
 const gold='#8a5a00',halo='#fbf5e4'
 // Places for the name, the first with room wins.
-const spots=[[10.2,51.2],[9.6,49.2],[10.4,53],[12.2,48.2],[8.4,51.9],[13,51.6]].map(points=>({points}))
+const spots=[[10.2,51.2],[9.6,49.2],[10.4,53],[12.2,48.2],[8.4,51.9],[13,51.6],[11.5,50.6],[10,47.9],[9.8,52.2]].map(points=>({points}))
 
 export function hasEmpire({span,box,empire,over,joined}){
   if(empire===false||over||joined||!span||!box)return false
@@ -19,23 +19,30 @@ export const empireYear=(span,years)=>Math.min(span[1],years?.[1]??Infinity)
 // Adds the border to a drawn map.
 export function withEmpire(map,draw,{id,span,empire}){
   const at=[0,0,0]
-  let stages,loading
-  const lines=view=>{
+  const files={}
+  // The same border twice, for close views as fine as on the map of German history.
+  function stages(file,unit){
+    if(!files[file]){
+      files[file]={}
+      read('germany/'+file).then(data=>{
+        files[file].stages=data.map(([first,last,borders])=>({first,last,lines:borders.map(l=>shape(l,unit))}))
+        draw()
+      }).catch(()=>{delete files[file]})
+    }
+    return files[file].stages
+  }
+  const lines=(view,size=0)=>{
     const year=empireYear(span,view.years)
     if(view.together&&id!=='germany'||year<FIRST||year>LAST)return null
     // The file loads when the timeline first reaches the Empire.
-    loading??=read('germany/empire').then(data=>{
-      stages=data.map(([first,last,borders])=>({first,last,lines:borders.map(l=>shape(l,1000))}))
-      draw()
-    }).catch(()=>{loading=null})
-    return stages?.find(s=>s.first<=year&&year<=s.last)?.lines
+    const coarse=stages('empire',1000),known=size>70&&stages('empire-detail',10000)||coarse
+    return known?.find(s=>s.first<=year&&year<=s.last)?.lines
   }
   function base(ctx,view){
     map.base(ctx,view)
-    const shown=lines(view)
+    const {size,seen,line}=begin(ctx,view),shown=lines(view,size)
     if(!shown)return
-    const {size,seen,line}=begin(ctx,view)
-    // The border is known to ten kilometres or so, so close views leave it out.
+    // The border is not known to the kilometre, so close views leave it out.
     if(size>400)return
     const wide=Math.min(3,1.4+Math.max(0,Math.log2(size/8))*.3)
     ctx.save()

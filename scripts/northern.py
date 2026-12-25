@@ -131,6 +131,7 @@ land = unary_union([p for p in parts(land) if p.area > 4e-4]) - lakes
 
 # Round the border lines between two states. Each line is shared, so neighbours keep the same border.
 def rounded(line):
+    if line.length < .05 * len(line.coords): return line  # already fine, see borders.py
     points = np.array(line.simplify(.09).coords)
     for _ in range(3):
         if len(points) < 3: break

@@ -106,7 +106,7 @@ export function periodMap(draw,{maps,prepare,release}){
   }
   // Every map in view that has arrived, with its own view.
   function found(ctx,view){
-    const {seen}=begin(ctx,view),list=[]
+    const {seen,size}=begin(ctx,view),list=[]
     for(const {map,whole,years} of shown){
       if(!inView(map,seen,view.globe))continue
       let layer
@@ -125,7 +125,7 @@ export function periodMap(draw,{maps,prepare,release}){
     }
     // The map of German history leads within the Empire. The others leave their older and coarser borders and names out there.
     for(const [lead,{years}] of list){
-      const cover=lead.cover?.(years)
+      const cover=lead.cover?.(years,size)
       if(cover)for(const [layer,own] of list)if(layer!==lead)own.cover=cover
     }
     return list

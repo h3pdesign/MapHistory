@@ -395,6 +395,7 @@ def rings(g,tolerance,unit,least):
     return [pack(r.coords,unit) for p in parts(g.simplify(tolerance)) if p.area>least for r in [p.exterior,*(i for i in p.interiors if shapely.Polygon(i).area>least)]]
 def at(text):return tuple(map(float,text.split(',')))
 def smooth(line):
+    if line.length < .05 * len(line.coords): return line  # already fine, see borders.py
     points=np.array(line.simplify(.07).coords)
     for _ in range(2):
         if len(points)<3:break
