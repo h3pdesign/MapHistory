@@ -144,6 +144,8 @@ struct DrawnPicture: View {
 struct MapPartView: View {
     let part:MapPart
     var interactive=true
+    /// Whether the list below this title is open.
+    var open=false
     private var parts:[MapPart] {part.parts ?? []}
     private var small:Bool {["button","span","text","a","small","canvas","i","b","em","strong"].contains(part.tag)}
     private static func isSmall(_ p:MapPart)->Bool {MapPartView(part:p).small && !(p.tag=="small" && (p.text?.count ?? 0)>40)}
@@ -154,10 +156,16 @@ struct MapPartView: View {
                 Button {DrawnMap.shared.press(part)} label: {
                     HStack(spacing:10) {
                         tone
-                        if part.tag=="summary" {Image(systemName:"chevron.down").font(.system(size:18))}
+                        if part.tag=="summary" {Image(systemName:open ? "chevron.up":"chevron.down").font(.system(size:18))}
                         content
                     }
                 }.buttonStyle(.tv(on:part.on==true,wraps:true))
+            }
+        case "details":
+            // A folded list, with what it holds set in below its title.
+            VStack(alignment:.leading,spacing:10) {
+                if let title=parts.first {MapPartView(part:title,interactive:interactive,open:part.on==true)}
+                if parts.count>1 {VStack(alignment:.leading,spacing:10) {MapPartList(parts:Array(parts.dropFirst()),interactive:interactive)}.padding(.leading,24)}
             }
         case "canvas": picture
         case "h2","h3": Text(plain).font(.story(34)).fixedSize(horizontal:false,vertical:true)
@@ -173,9 +181,7 @@ struct MapPartView: View {
             }
         }
     }
-    private var children:some View {
-        ForEach(Array(parts.enumerated()),id:\.offset) {MapPartView(part:$0.element,interactive:interactive)}
-    }
+    private var children:some View {MapPartList(parts:parts,interactive:interactive)}
     @ViewBuilder private var tone:some View {
         if let tone=part.tone,tone.hasPrefix("#") {RoundedRectangle(cornerRadius:4).fill(Color(hex:tone)).frame(width:22,height:14)}
     }
@@ -193,6 +199,27 @@ struct MapPartView: View {
         }
     }
     private var plain:String {part.plain}
+}
+/// The parts within a part. Long lists of buttons or folded groups begin short, as shorten() of src/historyPanel.js does it
+/// on the website, so that the remote soon reaches what comes after them.
+private struct MapPartList: View {
+    let parts:[MapPart]
+    let interactive:Bool
+    @AppStorage("languageDE") private var de=Lang.preferred
+    @State private var whole=false
+    private static let most=10
+    var body: some View {
+        let tr=Lang(de:de),entries=parts.indices.filter { ["button","details"].contains(parts[$0].tag) },count=entries.count
+        let long=count>Self.most+4,last=long && !whole ? entries[Self.most-1]:parts.count
+        // What is on or open stays in sight.
+        let shown=parts.indices.filter { $0<=last || parts[$0].on==true || !["button","details"].contains(parts[$0].tag) }
+        ForEach(shown,id:\.self) {MapPartView(part:parts[$0],interactive:interactive)}
+        if long,interactive {
+            Button(whole ? tr("Show fewer","Weniger zeigen"):tr("Show all \(count)","Alle \(count) zeigen")) {whole.toggle()}.buttonStyle(.tv(on:false,wraps:true))
+                // As wide as the panel for the remote, so that no step down passes it.
+                .frame(maxWidth:.infinity,alignment:.leading).focusSection().layoutValue(key:Flow.Whole.self,value:true)
+        }
+    }
 }
 extension MapPart {
     /// All text within the part.

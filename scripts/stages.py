@@ -17,10 +17,10 @@ from shapely.geometry import box, shape
 from realms import build, pack, parts, rings
 
 root = Path(__file__).resolve().parents[1]
-STAGES = {'medieval': [1310, 1333, 1355, 1375, 1422, 1444, 1465], 'renaissance': [1517, 1530, 1550, 1575]}
+STAGES = {'medieval': [1115, 1145, 1175, 1205, 1235, 1270, 1310, 1333, 1355, 1375, 1422, 1444, 1465], 'renaissance': [1517, 1530, 1550, 1575]}
 OWN = {'medieval': 1400, 'renaissance': 1494}
 WINDOW = box(-25, 33.8, 60, 71.4)
-NAMES = '''Electorate of Trier|Trier|Trier
+NAMES = """Electorate of Trier|Trier|Trier
 Principality of Mingrelia|Mingrelia|Mingrelien
 County of Maine|Maine|Maine
 Duchy of Luxembourg|Luxembourg|Luxemburg
@@ -63,7 +63,61 @@ Kingdom of Arles|Provence|Provence
 Kingdom of Majorca|Majorca|Mallorca
 Kingdom of Syrmia|Syrmia|Syrmien
 Beylik of Sinop|Sinop|Sinop
-Eshrefids|Eshrefids|Eschrefoğulları'''
+Eshrefids|Eshrefids|Eschrefoğulları
+Mongol Empire|Mongol Empire|Mongolenreich
+Holy Roman Empire|Holy Roman Empire|Heiliges Römisches Reich
+House of Hohenstaufen|Hohenstaufen lands|Lande der Staufer
+Kievan Rus'|Rus’|Rus
+Principality of Kiev|Kiev|Kiew
+Principality of Volhynia|Volhynia|Wolhynien
+Principality of Halych|Halych|Halytsch
+Kingdom of Galicia|Halych|Halytsch
+Principality of Galicia-Volhynia|Galicia–Volhynia|Galizien-Wolhynien
+Halych-Volhynia occupation|Galicia–Volhynia|Galizien-Wolhynien
+Principality of Peremyshl|Peremyshl|Peremyschl
+Principality of Terebovlia|Terebovlia|Terebowlja
+Principality of Chernigov|Chernigov|Tschernigow
+Principality of Pereyaslavl|Pereyaslavl|Perejaslawl
+Principality of Rostov-Suzdal|Rostov–Suzdal|Rostow-Susdal
+Principality of Ryazan|Ryazan|Rjasan
+Principality of Turov and Pinsk|Turov|Turow
+Principality of Vitebsk|Vitebsk|Witebsk
+Principality of Polotsky|Polotsk|Polozk
+Principality of Drutsk|Drutsk|Druzk
+Principality of Jersika|Jersika|Gerzika
+Livonian Brothers of the Sword|Brothers of the Sword|Schwertbrüderorden
+Duchy of Silesia|Silesia|Schlesien
+Duchy of Greater Poland|Greater Poland|Großpolen
+Duchy of Sandomierz|Sandomierz|Sandomir
+Duchy of Wrocław|Wrocław|Breslau
+Duchy of Opole|Opole|Oppeln
+Duchy of Pomerania|Pomerania|Pommern
+Duchy of Styria|Styria|Steiermark
+Khwarezmid Dynasty|Khwarazm|Choresmien
+Abbasid Caliphate|Abbasids|Abbasiden
+Volga Bulgaria|Volga Bulgars|Wolgabulgaren
+Zirid Dynasty|Zirids|Ziriden
+Angevin Empire|Angevin lands|Angevinisches Reich
+Angevins|Anjou|Anjou
+Norman England|England|England
+Kingdom of Alba|Scotland|Schottland
+Kingdom of the Isles|Kingdom of the Isles|Königreich der Inseln
+Kingdom of Gwynedd|Gwynedd|Gwynedd
+Viking settlements|Norse settlements|Nordische Siedlungen
+Icelandic Commonwealth|Iceland|Island
+Jaemtland|Jämtland|Jämtland
+Kingdom of Castile|Castile|Kastilien
+Kingdom of León|León|León
+Kingdom of Aragon|Aragon|Aragonien
+County of Barcelona|Barcelona|Barcelona
+County of Portugal|Portugal|Portugal
+Taifa of Murcia|Murcia|Murcia
+County of Toulouse|Toulouse|Toulouse
+County of Champagne|Champagne|Champagne
+County of Poitou|Poitou|Poitou
+County of Vermandois|Vermandois|Vermandois
+County of Edessa|Edessa|Edessa
+Kingdom of Duklja|Duklja|Duklja"""
 
 def text(script, name):
     """A text in quotes that a script sets as name, without running the script."""

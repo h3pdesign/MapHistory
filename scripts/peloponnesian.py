@@ -2,11 +2,11 @@
 """Build the two alliances of the Peloponnesian War, 435 to 403 BCE. Needs shapely and numpy.
 
 Usage: python3 scripts/peloponnesian.py SOURCES
-SOURCES holds ne_10m_land.geojson, Natural Earth (public domain).
+SOURCES holds ne_10m_land.geojson, Natural Earth (public domain), and ne_10m_rivers_lake_centerlines.geojson.
 
 It writes public/peloponnesian. Thucydides and Xenophon say which city stood on which side and when, but
-nobody drew its borders. The regions below are placed by hand after towns, rivers and mountains, so every
-line is approximate. Neighbouring regions share their corner points. Islands follow the coast.
+nobody drew its borders. The regions below are placed by hand after towns, rivers and mountains and moved onto the
+rivers and ridges beside them. Every line is approximate. Neighbouring regions share their corner points. Islands follow the coast.
 """
 import json,sys
 from pathlib import Path
@@ -14,6 +14,7 @@ import shapely
 from shapely.geometry import Point,box,shape
 from shapely.ops import unary_union
 from hittites import pack,parts,regions,rings
+from course import course
 import hittites
 
 root=Path(__file__).resolve().parents[1]
@@ -418,9 +419,10 @@ if __name__=='__main__':
     at=lambda x,y:next(p for p in land if p.contains(Point(x,y)))
     europe,asia,sicily,italy=at(22,40),at(29,39),at(14.3,37.6),at(16.3,40.7)
     units={}
+    towns=[Point(*map(float,l.split('|')[3].split(','))) for l in TOWNS.splitlines()]
     for corners,ring,ground in ((GREECE,GREEK_UNITS,[europe,asia]),(SICILY,SICILIAN_UNITS,[sicily]),(ITALY,ITALIAN_UNITS,[italy])):
         ground=unary_union(ground)
-        for name,area in regions(None,corners,ring,[]).items():
+        for name,area in course(sys.argv[1],regions(None,corners,ring,[]),None,.45,9,towns).items():
             near=area.buffer(1e-7).intersection(ground)
             assert not near.is_empty,name
             units[name]=[near]

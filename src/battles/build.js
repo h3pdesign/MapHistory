@@ -1,7 +1,7 @@
 // Expand a compact battle definition into the shape the battle view plays.
 // Text comes in [English, German] pairs. Coordinates use the 1200-unit wide plan.
 const ranks=[[/\bMarshal\b/g,'Marschall'],[/\bGen\b/g,'General'],[/Archduke Charles/g,'Erzherzog Karl'],[/Archduke John/g,'Erzherzog Johann'],
-  [/Grand Duke Constantine/g,'Großfürst Konstantin'],[/Prince of Hesse-Homburg/g,'Erbprinz von Hessen-Homburg'],[/Eugen of/g,'Eugen von'],
+  [/Grand Duke Constantine/g,'Großfürst Konstantin'],[/Prince of Hesse-Homburg/g,'Erbprinz von Hessen-Homburg'],[/Eugen of/g,'Eugen von'],[/Gustavus Adolphus/g,'Gustav Adolf'],
   [/Kutuzov/g,'Kutusow'],[/Tuchkov/g,'Tutschkow'],[/Raevsky/g,'Rajewski'],[/Dokhturov/g,'Dochturow'],[/Baggovut/g,'Baggowut'],[/Uvarov/g,'Uwarow'],
   [/Platov/g,'Platow'],[/Gorchakov/g,'Gortschakow'],[/Przhebyshevsky/g,'Przybyszewski'],[/Miloradovich/g,'Miloradowitsch'],[/Tolstoy/g,'Tolstoi'],[/Charles John/g,'Karl Johann'],
   [/\bCrown Prince\b/g,'Kronprinz'],[/\bPrince\b/g,'Fürst'],[/\band\b/g,'und'],[/\barmy command\b/g,'Oberbefehl']]

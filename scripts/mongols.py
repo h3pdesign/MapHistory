@@ -19,7 +19,7 @@ from pathlib import Path
 import shapely
 from shapely.geometry import Polygon,box,shape
 from shapely.ops import linemerge,polylabel,unary_union
-from realms import ASIA
+from realms import ASIA,coarse
 from borders import seamless
 
 source,out=Path(sys.argv[1]),Path(__file__).resolve().parents[1]/'public'
@@ -309,8 +309,7 @@ def rings(area,unit,least):
             if Polygon(ring).area<least:continue
             numbers,x,y=[],0,0
             for a,b in ring.coords:
-                # Steps of 1/1000 degree are finer than the tolerance and keep the file for close views small.
-                p,q=(round(v*1000)*(unit//1000) for v in (a,b))
+                p,q=round(a*unit),round(b*unit)
                 if numbers and p==x and q==y:continue
                 numbers+=[p-x,q-y]
                 x,y=p,q
@@ -427,7 +426,7 @@ rows=[row[:3] for row in names]
 for name,(unit,tolerance,_) in files.items():
     whole=name=='map'
     for folder,(shapes,stages) in built.items():
-        data=dict(shapes=shapes[name])
+        data=dict(shapes=coarse(shapes[name],5 if whole else 10))
         if folder=='mongols':data|=dict(routes=lines(unit,tolerance/2))
         if whole:data|=dict(realms=rows,stages=stages)
         if whole and folder=='mongols':data|=dict(places=places,plague=plague,peoples=peoples)
