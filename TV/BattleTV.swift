@@ -479,12 +479,12 @@ private struct Battlefield: View {
         if battle.campaign {directions(&ctx,t,colors,point)}
         if battle.sea != nil {ships(&ctx,size,battle,t,colors,point)} else {units(&ctx,battle,t,colors,signs,point)}
     }
-    private static let bows:[String:(Double,Double)]=["Three-decker":(11,3.2),"Two-decker":(9.6,2.8),"Frigate or brig":(7.4,2.1),"Gunboat or boat":(4.6,1.5),"Hulk or battery":(7.6,2.7),"Fort":(7,5),"Battleship":(12,2.7),"Battlecruiser":(13,2.4),"Cruiser":(9,1.5),"Destroyer or torpedo boat":(6,0.95),"Ironclad":(9,2.6),"Steamer":(7,1.8),
+    private static let bows:[String:(Double,Double)]=["Three-decker":(11,3.2),"Two-decker":(9.6,2.8),"Frigate or brig":(7.4,2.1),"Gunboat or boat":(4.6,1.5),"Hulk or battery":(7.6,2.7),"Fort":(7,5),"Battleship":(12,2.7),"Battlecruiser":(13,2.4),"Aircraft carrier":(13,2.6),"Cruiser":(9,1.5),"Destroyer or torpedo boat":(6,0.95),"Ironclad":(9,2.6),"Steamer":(7,1.8),
         "Trireme":(6.6,1.1),"Great galley":(8,1.7),"Light galley":(5.4,1),"Galley":(7.4,1.1),"Flagship galley":(8.8,1.5),"Galleass":(9.2,2.2),"Galleon":(9,2.7),"Merchant ship":(7,2.4),"Light vessel":(5,1.6),"Panokseon":(6.8,2.4),"Atakebune":(7,2.2),"Sekibune":(5.6,1.4)]
     /// Ships that row show their oars.
     private static let rowers:Set=["Trireme","Great galley","Light galley","Galley","Flagship galley","Galleass","Panokseon","Atakebune","Sekibune"]
     /// Steel ships have turrets instead of masts.
-    private static let turrets:[String:[Double]]=["Battleship":[0.66,0.44,-0.44,-0.66],"Battlecruiser":[0.62,0.4,-0.6],"Cruiser":[0.6,-0.62],"Destroyer or torpedo boat":[],"Ironclad":[0.3],"Steamer":[]]
+    private static let turrets:[String:[Double]]=["Battleship":[0.66,0.44,-0.44,-0.66],"Battlecruiser":[0.62,0.4,-0.6],"Aircraft carrier":[],"Cruiser":[0.6,-0.62],"Destroyer or torpedo boat":[],"Ironclad":[0.3],"Steamer":[]]
     /// Ships from above with their heading, and as many names as fit, the most important first.
     /// The names of the nearest ships in 3D, the most important first.
     private func names(_ ctx:inout GraphicsContext,_ size:CGSize,_ battle:Battle,_ scene:SeaScene) {

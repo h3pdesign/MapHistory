@@ -6,10 +6,10 @@ python3 scripts/art.py FOLDER          needs Pillow and OpenCV before version 5
 Reads the text files of data/art, see docs/art-and-music.md. Asks Wikidata for pictures, museums and the pages at
 Google Arts & Culture, and Wikimedia Commons for author and licence. Keeps only pictures in the public domain or
 under CC0, CC BY and CC BY-SA. Answers and downloads stay in FOLDER, so a second run needs no network. Writes
-public/art/works/ID.webp, up to 1000 pixels, ID-s.webp, up to 320, public/art/artists/KEY.webp, up to 480, KEY-s.webp,
-a square around the face, and public/art/art.json. Run scripts/history.py afterwards.
+public/art/works/ID.webp, up to 1280 pixels, ID-s.webp, up to 800 by 480, public/art/artists/KEY.webp, up to 720,
+KEY-s.webp, a square around the face, and public/art/art.json. Run scripts/history.py afterwards.
 """
-import concurrent.futures,json,os,re,sys,unicodedata,urllib.parse
+import concurrent.futures,json,math,os,re,sys,unicodedata,urllib.parse
 from pathlib import Path
 from genealogy import ask_all
 from portraits import FREE,commons,fetch,plain,square
@@ -74,6 +74,17 @@ def read():
         assert all(teacher in people for teacher in people[key].get('by',[])),line
     return museums,people,works,pieces
 
+def lighter(picture):
+    # Dark paintings can hardly be read as a small tile. Only the preview is lifted, the large picture stays as it is.
+    from PIL import ImageStat
+    grey=picture.convert('L')
+    mean=max(ImageStat.Stat(grey).mean[0],1)
+    counts,total,bright=grey.histogram(),0,0
+    while total<.95*grey.width*grey.height:total+=counts[bright];bright+=1
+    if mean>=80 or bright>205:return picture # light things on a black ground are bright enough
+    gamma=max(.6,math.log(80/255)/math.log(mean/255))
+    return picture.point([round(255*(v/255)**gamma) for v in range(256)]*3)
+
 def shrink(job):
     from PIL import Image
     path,target,portrait=job
@@ -82,20 +93,20 @@ def shrink(job):
     if portrait:
         import cv2
         cascades=[cv2.CascadeClassifier(cv2.data.haarcascades+n) for n in('haarcascade_frontalface_alt2.xml','haarcascade_profileface.xml')]
-        square(picture,cascades,portrait if type(portrait) is list else None,200).save(target+'-s.webp',quality=70,method=6)
-        picture.thumbnail((480,480),1)
+        square(picture,cascades,portrait if type(portrait) is list else None,288).save(target+'-s.webp',quality=70,method=6)
+        picture.thumbnail((720,720),1)
         picture.save(target+'.webp',quality=74,method=6)
     else:
-        picture.thumbnail((1000,1000),1)
+        picture.thumbnail((1280,1280),1)
         picture.save(target+'.webp',quality=74,method=6)
         size=picture.size
-        picture.thumbnail((320,320),1)
-        picture.save(target+'-s.webp',quality=66,method=6)
+        picture.thumbnail((800,480),1)
+        lighter(picture).save(target+'-s.webp',quality=66,method=6)
         return size
 
 def main(folder):
     folder=os.path.abspath(folder)
-    for part in 'large','small':os.makedirs(os.path.join(folder,part),exist_ok=True)
+    for part in 'works-1280','faces-960':os.makedirs(os.path.join(folder,part),exist_ok=True)
     museums,people,works,pieces=read()
     items=sorted({x['q'] for group in(museums.values(),people.values(),works) for x in group if x['q'] not in('','-')})
     known={}
@@ -103,7 +114,7 @@ def main(folder):
         for r in ask_all(folder,items,'SELECT ?p ?i WHERE{VALUES ?p{IDS} ?p wdt:'+prop+' ?i}'):known.setdefault((r['p'],prop),[]).append(r['i'])
     def first(item,prop):return sorted(known.get((item,prop),[]))[:1]
     licences,jobs={},[]
-    for name,group,width,size in ('works',works,960,'large'),('artists',people.values(),500,'small'):
+    for name,group,width,size in ('works',works,1280,'works-1280'),('artists',people.values(),960,'faces-960'):
         keys=dict(zip(map(id,group),people if name=='artists' else [w['id'] for w in works]))
         def files(x):return [x['file']] if 'file' in x else sorted(urllib.parse.unquote(i.split('FilePath/')[1]) for i in known.get((x['q'],'P18'),[]))
         for x in group:x['files']=files(x)
@@ -128,7 +139,9 @@ def main(folder):
     for old in [*(OUT/'works').iterdir(),*(OUT/'artists').iterdir()]:
         if str(old.with_suffix('')).removesuffix('-s') not in kept:old.unlink()
     def google(x,prop,kind):
-        if found:=first(x['q'],prop):x['g']=f'https://artsandculture.google.com/{kind}/'+found[0]
+        # An address found by hand comes first.
+        if 'g' in x:x['g']='https://artsandculture.google.com/'+x['g']
+        elif found:=first(x['q'],prop):x['g']=f'https://artsandculture.google.com/{kind}/'+found[0]
     for x in works:
         google(x,'P4701','asset/wd')
         # The page of the museum about the work itself, without the pages of encyclopedias.

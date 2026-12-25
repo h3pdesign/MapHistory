@@ -50,7 +50,7 @@ function unitGlyph(type,code){
     <text x="${insignia?7:0}" y="4">${code}</text>`
 }
 // A ship from above, bow to the right. Its deck is pale once the flag is down.
-const bows={'Three-decker':[11,3.2],'Two-decker':[9.6,2.8],'Frigate or brig':[7.4,2.1],'Gunboat or boat':[4.6,1.5],'Hulk or battery':[7.6,2.7],Fort:[7,5],Battleship:[12,2.7],Battlecruiser:[13,2.4],Cruiser:[9,1.5],'Destroyer or torpedo boat':[6,.95],Ironclad:[9,2.6],Steamer:[7,1.8],
+const bows={'Three-decker':[11,3.2],'Two-decker':[9.6,2.8],'Frigate or brig':[7.4,2.1],'Gunboat or boat':[4.6,1.5],'Hulk or battery':[7.6,2.7],Fort:[7,5],Battleship:[12,2.7],Battlecruiser:[13,2.4],'Aircraft carrier':[13,2.6],Cruiser:[9,1.5],'Destroyer or torpedo boat':[6,.95],Ironclad:[9,2.6],Steamer:[7,1.8],
   Trireme:[6.6,1.1],'Great galley':[8,1.7],'Light galley':[5.4,1],Galley:[7.4,1.1],'Flagship galley':[8.8,1.5],Galleass:[9.2,2.2],Galleon:[9,2.7],'Merchant ship':[7,2.4],'Light vessel':[5,1.6],Panokseon:[6.8,2.4],Atakebune:[7,2.2],Sekibune:[5.6,1.4]}
 // Ships that row show their oars.
 const rowers=new Set(['Trireme','Great galley','Light galley','Galley','Flagship galley','Galleass','Panokseon','Atakebune','Sekibune'])
@@ -58,7 +58,7 @@ function shipGlyph(type){
   const [a,b]=bows[type]
   if(type==='Fort')return `<path class="hull" d="M-7 -2.5L-4 -5H4L7 -2.5V2.5L4 5H-4L-7 2.5Z"/>`
   // Steel ships have turrets and funnels instead of masts.
-  const steel={Battleship:[.66,.44,-.44,-.66],Battlecruiser:[.62,.4,-.6],Cruiser:[.6,-.62],Ironclad:[.3],Steamer:[]}[type],masted=!steel&&type!=='Hulk or battery'&&type!=='Destroyer or torpedo boat'
+  const steel={Battleship:[.66,.44,-.44,-.66],Battlecruiser:[.62,.4,-.6],'Aircraft carrier':[],Cruiser:[.6,-.62],Ironclad:[.3],Steamer:[]}[type],masted=!steel&&type!=='Hulk or battery'&&type!=='Destroyer or torpedo boat'
   if(rowers.has(type))return `<path class="hull" d="M${-a} 0L${-a*.8} ${-b}H${a*.6}L${a} 0L${a*.6} ${b}H${-a*.8}Z"/><path class="masts" d="${[-.62,-.36,-.1,.16,.42].map(x=>`M${a*x} ${-b-1.7}V${-b}M${a*x} ${b}V${b+1.7}`).join('')}"/>`
   return `<path class="hull" d="M${-a} ${-b*.72}Q${-a*.3} ${-b*1.1} ${a*.35} ${-b}Q${a*.8} ${-b*.7} ${a} 0Q${a*.8} ${b*.7} ${a*.35} ${b}Q${-a*.3} ${b*1.1} ${-a} ${b*.72}Z"/>
     ${!masted?steel?`<path class="masts" d="${steel.map(x=>`M${a*x-1} 0H${a*x+1}`).join('')}M${a*.1} 0h.1M${-a*.14} 0h.1"/>`:'':`<path class="masts" d="${[.42,-.05,-.55].map(x=>`M${a*x} ${-b*1.5}V${b*1.5}`).join('')}"/>`}`
