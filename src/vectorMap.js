@@ -235,21 +235,41 @@ export function begin(ctx,view){
   return {place,size,seen,line,ring}
 }
 
-// In the view of all maps some maps lead in their area, as view.cover: {parts:[{rings}], has}. Until the function that this
+// In the view of all maps some maps lead in their area, as view.cover, see src/cover.js. Until the function that this
 // returns is called, a map beneath it draws its lands and borders only outside that area.
 export function beyond(ctx,view){
-  const {cover,w,h}=view
-  if(!cover)return ()=>{}
-  const {seen,ring}=begin(ctx,view)
+  if(!view.cover)return ()=>{}
   ctx.save()
-  for(const {rings} of cover.parts){
+  outside(ctx,view,view.cover.parts)
+  return ()=>ctx.restore()
+}
+function outside(ctx,view,parts){
+  const {seen,ring}=begin(ctx,view)
+  for(const {rings} of parts){
     const near=rings.filter(seen)
     if(!near.length)continue
-    ctx.beginPath();ctx.rect(-9,-9,w+18,h+18)
+    ctx.beginPath();ctx.rect(-9,-9,view.w+18,view.h+18)
     near.forEach(ring)
     ctx.clip('evenodd')
   }
-  return ()=>ctx.restore()
+}
+// Draws the neighbours of a map's own countries, which only one map does in each place.
+export function aside(ctx,view,draw){
+  const {cover}=view
+  if(!cover)return draw()
+  ctx.save()
+  outside(ctx,view,cover.others)
+  draw()
+  ctx.restore()
+  if(!cover.own)return
+  const {seen,ring}=begin(ctx,view),near=cover.own.rings.filter(seen)
+  if(!near.length)return
+  ctx.save()
+  ctx.beginPath()
+  near.forEach(ring)
+  ctx.clip('evenodd')
+  draw()
+  ctx.restore()
 }
 // From afar the leading map alone shows towns within its area, up close the others add theirs, great ones first.
 const CROWD=[45,75,120]
