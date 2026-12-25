@@ -50,9 +50,12 @@ shape     parts joined by +. Points are lon,lat, or along;across in metres from 
   every:LAYER;CLASSES;least;POINTS  all outlines and lines of some classes (* for all) inside an area, of at least so many square metres or
                   metres. The layer part holds parts of buildings, such as towers. Buildings that an earlier line drew are left out
   streams:least;POINTS  rivers, streams and canals that are only lines, where no area of water covers them
+  drawn:NAME,lon,lat,azimuth  walls room by room, measured on the plan of an excavation: a part of data/plans/drawn/CITY.json, which holds
+                  its outlines and rooms in centimetres east and north of the point, turned clockwise by the azimuth
+  floor:NAME,lon,lat,azimuth  the ground that these walls enclose
   river:POINTS,width,start,end  water along a line, in a curve. It narrows to a point over so many metres at its start and end, where its further
                   course is not drawn; 0 where it meets other water
-  poly:POINTS  round:POINTS (corners rounded off)  line:POINTS  way:POINTS,width  grid:along,across (streets inside the ground of the city)  l:POINT (name only)
+  poly:POINTS  round:POINTS (corners rounded off)  line:POINTS  way:POINTS,width  grid:along,across (streets inside the ground of the city)  l:POINT (name only; joined to an area the place of its name)
 """
 import collections
 import json
@@ -389,6 +392,12 @@ CITIES = {
     'nineveh': [43.12, 36.32, 43.20, 36.395],
     'nimrud': [43.31, 36.08, 43.365, 36.12],
     'khorsabad': [43.21, 36.48, 43.26, 36.525],
+    'hatra': [42.700, 35.570, 42.735, 35.605],
+    'borsippa': [44.325, 32.375, 44.365, 32.405],
+    'ctesiphon': [44.49, 33.05, 44.61, 33.13],
+    'eshnunna': [44.71, 33.47, 44.75, 33.50],
+    'tutub': ('khafajah', [44.535, 33.335, 44.57, 33.37]),
+    'nerebtum': ('khafajah', [44.57, 33.29, 44.60, 33.315]),
     'ostia': [12.225, 41.735, 12.32, 41.8],
     'leptis': [14.255, 32.615, 14.325, 32.66],
     'ephesus': [27.31, 37.92, 27.375, 37.965],
@@ -564,6 +573,7 @@ class City:
         self.origin = None
         self.ground = None
         self.aerial = None
+        self.excavated = None
         # Single stones need more than the usual ten centimetres.
         self.unit = 1e7 if name == 'stonehenge' else 1e6
 
@@ -700,6 +710,17 @@ class City:
             k = math.cos(math.radians(points[0][1]))
             flat = LineString([(x * k, y) for x, y in points]).buffer(float(width) / 2 / METRES, cap_style='flat')
             return affinity.affine_transform(flat, [1 / k, 0, 0, 1, 0, 0])
+        if how in ('drawn', 'floor'):
+            name, lon, lat, azimuth = rest.split(',')
+            if self.excavated is None:
+                self.excavated = json.loads((root / f'data/plans/drawn/{self.name}.json').read_text())
+            walls = [Polygon(*[np.reshape(r, (-1, 2)) / 100 for r in rings[:1]], [np.reshape(r, (-1, 2)) / 100 for r in rings[1:]]).buffer(0) for rings in self.excavated[name]]
+            whole = unary_union(walls)
+            if how == 'floor':
+                # Doors and gaps up to six metres are closed.
+                whole = whole.buffer(3, join_style='mitre').buffer(-3, join_style='mitre')
+                whole = unary_union([Polygon(p.exterior) for p in shapely.get_parts(whole) if p.area > 30]).simplify(.5)
+            return self.lay(whole, (float(lon), float(lat)), float(azimuth))
         if how == 'net':
             rows, shapes, _ = self.layers['segment']
             area, omit = box(*self.box), set()
@@ -869,7 +890,7 @@ class City:
             if kind == 'y':
                 named_zones.append((shapes[0], years, english.replace(';', '|')))
                 continue
-            items.append(entry(kind, int(rank or 3), years, {'': 0, '~': 1, '?': 2}[sure], english, german, shapes, self.unit) + ([note] if note else []))
+            items.append(entry(kind, int(rank or 3), years, {'': 0, '~': 1, '?': 2}[sure], english, german, shapes, self.unit, 'drawn:' in text) + ([note] if note else []))
         for zone, years, leave in named_zones:
             for kind, english, german, shape in self.names(zone, leave):
                 if any(shape.intersection(d).area > shape.area / 2 for d in drawn if d.intersects(shape)):
@@ -949,7 +970,7 @@ class Sites(City):
         return sites
 
 
-def entry(kind, rank, years, sure, english, german, shapes, unit=1e6):
+def entry(kind, rank, years, sure, english, german, shapes, unit=1e6, fine=False):
     areas, lines, dots = [], [], []
     for shape in shapes:
         for part in shapely.get_parts(shapely.get_parts(shape)):
@@ -961,14 +982,16 @@ def entry(kind, rank, years, sure, english, german, shapes, unit=1e6):
             spot = big.representative_point()
         west, _, east, _ = big.bounds
         half = (east - west) / 2
+        if dots:
+            spot = dots[0]
     elif lines:
         long = max(lines, key=lambda s: s.length)
         spot, half = long.interpolate(.5, normalized=True), 0
     else:
         spot, half = dots[0], 0
     name = '' if english == '-' else english
-    # Stones and pits are small.
-    by = 2e-7 if kind in 'culVP' else 2.5e-6
+    # Stones and pits are small, and the walls of excavated rooms thin.
+    by = 2e-7 if fine or kind in 'culVP' else 2.5e-6
     # A ring that a line closes stays a line; the rings of an area follow each other in one list.
     return [kind, rank, *years, sure, name, german if german and german != '-' else name, round(spot.x, 6), round(spot.y, 6), round(half, 6),
             [pack(r.coords, unit) for a in areas for p in rings(simple(a, by)) for r in p], [p for s in lines if len(p := pack(s.simplify(4e-6).coords, unit)) > 2]]

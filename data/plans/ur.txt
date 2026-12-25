@@ -1,13 +1,18 @@
 # Ur. scripts/plans.py describes the columns:
 # kind | rank | first year | last year | certainty | English | German | shape
 # Outlines of excavated buildings from OpenStreetMap. City wall and harbours are placed by hand after Woolley's description.
+# Ziggurat, its terrace and the court of Nanna: figure 20 of OIP 98 after Woolley's Ur Excavations V, plate 68, laid on the ziggurat, in drawn/ur.json.
 g|9|-3800|-400|?|-||oval:46.1062,30.9599,1150,720,140
 w|0|-2100|-1740|?|City wall|Stadtmauer|oval:46.1062,30.9599,1150,720,140,1100,670
 h|1|-2100|-400|?|North harbour|Nordhafen|poly:46.1049,30.9652 46.1064,30.9650 46.1069,30.9640 46.1054,30.9642
 h|1|-2100|-400|?|West harbour|Westhafen|poly:46.1000,30.9606 46.1010,30.9614 46.1022,30.9600 46.1012,30.9592
 j|0|-2100|-400||Sacred precinct of Nanna|Heiliger Bezirk des Nanna|poly:46.106473,30.961271 46.105419,30.960266 46.101755,30.962614 46.103750,30.964399 46.106797,30.961549
-t|0|-2100|||Ziggurat of Ur-Nammu|Zikkurat des Ur-Nammu|at:46.10313,30.96279
-a|1|-2100|-400|~|Court of Nanna|Hof des Nanna|rect:46.10385,30.96322,66,44,57
+a|4|-2090|-1740|~|-||floor:terrace,46.103131,30.962786,0
+f|1|-2090|-1740||Terrace of the ziggurat|Terrasse der Zikkurat|drawn:terrace,46.103131,30.962786,0|Casemate walls of the Third Dynasty of Ur, completed after Woolley|Kasemattenmauern der Dritten Dynastie von Ur, ergänzt nach Woolley
+t|0|-2090|||Ziggurat of Ur-Nammu|Zikkurat des Ur-Nammu|drawn:ziggurat,46.103131,30.962786,0|62.5 by 43 m at its foot, with a long stair to the north-east|Am Fuß 62,5 mal 43 m, mit einer langen Treppe nach Nordosten
+a|4|-2090|-1740|~|-||floor:court,46.103131,30.962786,0
+t|1|-2090|-1740||Great Court of Nanna|Großer Hof des Nanna|drawn:court,46.103131,30.962786,0|Storerooms around a court in front of the ziggurat|Vorratsräume um einen Hof vor der Zikkurat
+a|1|-1740|-400|~|Court of Nanna|Hof des Nanna|rect:46.10385,30.96322,66,44,57
 t|1|-2050|-400||Giparu, house of the high priestess|Giparu, Haus der Hohepriesterin|at:46.10372,30.96195
 t|1|-2050|-400||Enunmah, storehouse of the god|Enunmah, Schatzhaus des Gottes|at:46.10445,30.96282
 x|2|-2040|-400|~|Edublalmah, gate and court of law|Edublalmah, Tor und Gerichtshalle|at:46.10411,30.96245
