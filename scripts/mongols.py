@@ -19,6 +19,7 @@ from pathlib import Path
 import shapely
 from shapely.geometry import Polygon,box,shape
 from shapely.ops import linemerge,polylabel,unary_union
+from borders import seamless
 
 source,out=Path(sys.argv[1]),Path(__file__).resolve().parents[1]/'public'
 STAGES={
@@ -314,7 +315,7 @@ def rings(area,unit,least):
             found.append(numbers)
     return found
 
-files={'map':(1000,.06,.02),'detail':(10000,.01,.002)}
+files={'map':(1000,.1,.02),'detail':(10000,.03,.002)}
 def realms_of(year):
     parts={}
     for f,area in zip(source_rows,geometry):
@@ -346,7 +347,9 @@ def realms_of(year):
         fitted.append(cut(shapely.union(area,more,grid_size=1e-5).buffer(.002).buffer(-.002),land))
     fitted=list(shapely.set_precision(fitted,1e-5))
     order,fitted=zip(*[(i,a) for i,a in zip(order,fitted) if a.area>.3])
-    views={name:shapely.coverage_simplify([flat(a) for a in fitted],tolerance) for name,(_,tolerance,_) in files.items()}
+    # One net, so that neighbours share every line and coverage_simplify can thin them.
+    net=list(seamless(dict(enumerate(fitted)),window).values())
+    views={name:shapely.coverage_simplify([flat(a) for a in net],tolerance) for name,(_,tolerance,_) in files.items()}
     found=[]
     for n,(i,area) in enumerate(zip(order,fitted)):
         largest=max(getattr(area,'geoms',[area]),key=lambda p:p.area)
