@@ -1,0 +1,67 @@
+# Journeys of Goethe, Schiller and their circle. The format is described in scripts/campaigns.py.
+# Stations are places named in the articles of Deutsche Biographie and the sources of chronology-weimar.txt.
+# The lines between them are schematic.
+title | Journeys | Reisen
+side G | #b0391c | Goethe | Goethe
+side S | #8a6114 | Schiller and Herder | Schiller und Herder
+side H | #1f6f6a | Humboldt and Forster | Humboldt und Forster
+side R | #7b3b96 | Romantics | Romantiker
+side F | #2c4f9e | Madame de Staël | Madame de Staël
+
+= herder | 1769-1771 | 7,52,9 | 1769 Herder to France | 1769 Herder nach Frankreich
+S s | Herder by ship to France | Herder zu Schiff nach Frankreich | June–July 1769 | Juni–Juli 1769 | Riga 24.106,56.95; Helsingør 12.62,56.03; Nantes -1.55,47.218
+S j | Herder to Goethe in Strasbourg | Herder zu Goethe nach Straßburg | 1769–1770 | 1769–1770 | Nantes -1.55,47.218; Paris 2.35,48.857; Brussels 4.35,50.85; Antwerp 4.4,51.22; Amsterdam 4.895,52.372; Hamburg 9.993,53.551; Eutin 10.616,54.138; Hanover 9.735,52.375; Kassel 9.492,51.313; Darmstadt 8.655,49.873; Karlsruhe 8.404,49.014; Strasbourg 7.75,48.581
+
+= rhine1774 | 1774 | 7.6,50.6,60 | 1774 Goethe on the Rhine | 1774 Goethe am Rhein
+G j | Goethe with Lavater and Basedow | Goethe mit Lavater und Basedow | July 1774 | Juli 1774 | Frankfurt 8.682,50.111; Bad Ems 7.71,50.335; Ehrenbreitstein 7.613,50.362; Neuwied 7.46,50.43; Cologne 6.957,50.938; Düsseldorf 6.776,51.226
+
+= harz | 1777 | 10.9,51.5,70 | 1777 Goethe in the Harz | 1777 Goethe im Harz
+G j | Goethe’s winter ride to the Brocken | Goethes Winterritt zum Brocken | December 1777 | Dezember 1777 | Weimar 11.329,50.98; Sondershausen 10.87,51.37; Ilfeld 10.78,51.58; Wernigerode 10.785,51.835; Goslar 10.43,51.906; Clausthal 10.334,51.805; Brocken 10.615,51.799
+
+= swiss | 1779-1780 | 8.6,48.6,18 | 1779 Goethe to Switzerland | 1779 Goethe in die Schweiz
+G j | Goethe and Duke Carl August | Goethe und Herzog Carl August | September 1779–January 1780 | September 1779–Januar 1780 | Weimar 11.329,50.98; Kassel 9.492,51.313; Frankfurt 8.682,50.111; Strasbourg 7.75,48.581; Emmendingen 7.85,48.12; Basel 7.59,47.557; Bern 7.447,46.948; Lausanne 6.633,46.52; Geneva 6.147,46.204; Chamonix 6.87,45.923; Furka Pass 8.415,46.573; Gotthard Pass 8.566,46.557; Lucerne 8.31,47.05; Zurich 8.541,47.372; Schaffhausen 8.634,47.697; Stuttgart 9.18,48.778; Karlsruhe 8.404,49.014; Mannheim 8.466,49.488; Darmstadt 8.655,49.873; Weimar 11.329,50.98
+
+= flight | 1782-1787 | 10.4,50.2,26 | 1782 Schiller’s flight to Weimar | 1782 Schillers Flucht bis Weimar
+S j 1782-1783 | Schiller’s flight | Schillers Flucht | September–December 1782 | September–Dezember 1782 | Stuttgart 9.18,48.778; Mannheim 8.466,49.488; Darmstadt 8.655,49.873; Frankfurt 8.682,50.111; Mainz 8.274,49.999; Worms 8.36,49.63; Oggersheim 8.38,49.49; Bauerbach 10.397,50.513
+S j 1783-1787 | Schiller by way of Dresden to Weimar | Schiller über Dresden nach Weimar | 1783–1787 | 1783–1787 | Bauerbach 10.397,50.513; Mannheim 8.466,49.488; Leipzig 12.375,51.34; Dresden 13.738,51.051; Weimar 11.329,50.98
+
+= italy | 1786-1788 | 12.5,44,9 | 1786 Goethe’s Italian Journey | 1786 Goethes Italienische Reise
+G j 1786-1787 | Goethe to Rome and Sicily | Goethe nach Rom und Sizilien | September 1786–May 1787 | September 1786–Mai 1787 | Karlsbad 12.87,50.23; Regensburg 12.1,49.017; Munich 11.576,48.137; Innsbruck 11.4,47.268; Trento 11.12,46.07; Verona 10.99,45.44; Venice 12.335,45.437; Bologna 11.343,44.494; Florence 11.255,43.77; Rome 12.48,41.9; Naples 14.25,40.84; Palermo 13.36,38.115; Agrigento 13.58,37.31; Catania 15.087,37.502; Messina 15.55,38.19
+G j 1788 | Goethe back to Weimar | Goethe zurück nach Weimar | April–June 1788 | April–Juni 1788 | Rome 12.48,41.9; Florence 11.255,43.77; Milan 9.19,45.464; Chiavenna 9.4,46.32; Lindau 9.68,47.546; Ulm 9.991,48.399; Nuremberg 11.077,49.453; Weimar 11.329,50.98
+
+= wilhelm1788 | 1788 | 8.3,50.8,32 | 1788 Wilhelm von Humboldt on the Rhine | 1788 Wilhelm von Humboldt am Rhein
+H j | Wilhelm von Humboldt to Forster and Jacobi | Wilhelm von Humboldt zu Forster und Jacobi | September–November 1788 | September–November 1788 | Göttingen 9.935,51.534; Kassel 9.492,51.313; Frankfurt 8.682,50.111; Mainz 8.274,49.999; Koblenz 7.6,50.36; Bonn 7.102,50.735; Düsseldorf 6.776,51.226
+
+= france1792 | 1792 | 7.6,50,20 | 1792 Goethe in the war | 1792 Goethe im Krieg
+G j | Goethe to Valmy | Goethe nach Valmy | August–September 1792 | August–September 1792 | Weimar 11.329,50.98; Frankfurt 8.682,50.111; Mainz 8.274,49.999; Trier 6.64,49.756; Longwy 5.76,49.52; Verdun 5.385,49.16; Valmy 4.767,49.08
+G r | Goethe by way of Jacobi back home | Goethe über Jacobi zurück | October–December 1792 | Oktober–Dezember 1792 | Valmy 4.767,49.08; Verdun 5.385,49.16; Luxembourg 6.13,49.61; Trier 6.64,49.756; Koblenz 7.6,50.36; Düsseldorf 6.776,51.226; Duisburg 6.76,51.434; Münster 7.626,51.962; Paderborn 8.754,51.719; Kassel 9.492,51.313; Weimar 11.329,50.98
+
+= franconia | 1793 | 11.2,49.8,75 | 1793 Tieck and Wackenroder | 1793 Tieck und Wackenroder
+R j | Tieck and Wackenroder | Tieck und Wackenroder | May–June 1793 | Mai–Juni 1793 | Erlangen 11.004,49.597; Streitberg 11.22,49.81; Bayreuth 11.578,49.946; Bad Berneck 11.67,50.045; Wunsiedel 12,50.037; Kulmbach 11.45,50.1; Bamberg 10.887,49.892; Erlangen 11.004,49.597; Nuremberg 11.077,49.453
+
+= dresden | 1798 | 12.6,51.4,45 | 1798 The Romantics to Dresden | 1798 Die Romantiker nach Dresden
+R j | August Wilhelm and Friedrich Schlegel from Berlin | August Wilhelm und Friedrich Schlegel aus Berlin | June–July 1798 | Juni–Juli 1798 | Berlin 13.398,52.517; Wittenberg 12.649,51.866; Dresden 13.738,51.051
+R j | Schelling from Leipzig | Schelling aus Leipzig | August 1798 | August 1798 | Leipzig 12.375,51.34; Meissen 13.47,51.163; Dresden 13.738,51.051
+R j | Novalis from Freiberg | Novalis aus Freiberg | August 1798 | August 1798 | Freiberg 13.343,50.917; Dresden 13.738,51.051
+
+= hoelderlin | 1801-1802 | 4.5,47.2,17 | 1801 Hölderlin to Bordeaux | 1801 Hölderlin nach Bordeaux
+R j 1801-1802 | Hölderlin to Bordeaux | Hölderlin nach Bordeaux | December 1801–January 1802 | Dezember 1801–Januar 1802 | Nürtingen 9.338,48.627; Strasbourg 7.75,48.581; Lyon 4.835,45.764; Bordeaux -0.579,44.838
+R r 1802 | Hölderlin comes home | Hölderlin kehrt heim | May–July 1802 | Mai–Juli 1802 | Bordeaux -0.579,44.838; Paris 2.35,48.857; Strasbourg 7.75,48.581; Stuttgart 9.18,48.778
+
+= kleist | 1801-1804 | 8,49.6,15 | 1801 Kleist’s wanderings | 1801 Kleists Irrfahrten
+R j 1801-1802 | Kleist to Paris and Thun | Kleist nach Paris und Thun | 1801–1802 | 1801–1802 | Berlin 13.398,52.517; Dresden 13.738,51.051; Göttingen 9.935,51.534; Mainz 8.274,49.999; Strasbourg 7.75,48.581; Paris 2.35,48.857; Basel 7.59,47.557; Thun 7.63,46.757
+R j 1802-1803 | Kleist to Wieland | Kleist zu Wieland | 1802–1803 | 1802–1803 | Thun 7.63,46.757; Basel 7.59,47.557; Weimar 11.329,50.98; Ossmannstedt 11.427,51.017; Leipzig 12.375,51.34; Dresden 13.738,51.051
+
+= stael | 1803-1804 | 8.8,49.6,16 | 1803 Madame de Staël in Germany | 1803 Madame de Staël in Deutschland
+F j | Madame de Staël to Weimar and Berlin | Madame de Staël nach Weimar und Berlin | October 1803–March 1804 | Oktober 1803–März 1804 | Paris 2.35,48.857; Metz 6.176,49.119; Frankfurt 8.682,50.111; Gotha 10.7,50.948; Weimar 11.329,50.98; Leipzig 12.375,51.34; Berlin 13.398,52.517
+F j 1804 | Madame de Staël and Schlegel to Coppet | Madame de Staël und Schlegel nach Coppet | April–May 1804 | April–Mai 1804 | Berlin 13.398,52.517; Weimar 11.329,50.98; Würzburg 9.933,49.793; Ulm 9.991,48.399; Zurich 8.541,47.372; Coppet 6.191,46.316
+
+= berlin1804 | 1804 | 12.4,51.7,45 | 1804 Schiller to Berlin | 1804 Schiller nach Berlin
+S j | Schiller to Berlin | Schiller nach Berlin | April–May 1804 | April–Mai 1804 | Weimar 11.329,50.98; Weissenfels 11.968,51.201; Leipzig 12.375,51.34; Wittenberg 12.649,51.866; Potsdam 13.058,52.4; Berlin 13.398,52.517
+
+= rhine1815 | 1814-1815 | 8.3,50.2,45 | 1814 Goethe back on the Rhine | 1814 Goethe wieder am Rhein
+G j 1814 | Goethe to Heidelberg | Goethe nach Heidelberg | July–October 1814 | Juli–Oktober 1814 | Weimar 11.329,50.98; Fulda 9.68,50.55; Hanau 8.916,50.133; Frankfurt 8.682,50.111; Wiesbaden 8.24,50.083; Winkel 8.017,50; Bingen 7.9,49.967; Frankfurt 8.682,50.111; Heidelberg 8.71,49.412
+G j 1815 | Goethe with Stein to Cologne | Goethe mit Stein nach Köln | July 1815 | Juli 1815 | Wiesbaden 8.24,50.083; Nassau 7.8,50.315; Ehrenbreitstein 7.613,50.362; Bonn 7.102,50.735; Cologne 6.957,50.938
+
+= harz1824 | 1824 | 10.7,51.4,75 | 1824 Heine’s Harz Journey | 1824 Heines Harzreise
+R j | Heine on foot to Goethe | Heine zu Fuß zu Goethe | September–October 1824 | September–Oktober 1824 | Göttingen 9.935,51.534; Osterode 10.25,51.73; Clausthal 10.334,51.805; Goslar 10.43,51.906; Brocken 10.615,51.799; Ilsenburg 10.68,51.866; Halle 11.97,51.482; Jena 11.586,50.927; Weimar 11.329,50.98
