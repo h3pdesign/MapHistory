@@ -11,7 +11,7 @@ import { save, demCredit } from './export.js'
 import { BookOpenText } from 'lucide'
 import {markSection,sectionTabs,studyTabs} from './sections.js'
 import {cityOf,links,sectionOf} from './links.js'
-import {app,macApp as native} from './app.js'
+import {app,macApp as native,touchApp} from './app.js'
 import {withPro} from './pro.js'
 
 const icons={FlaskConical,Landmark,ChevronRight,Globe,Layers, Map, MapPin, ChevronDown, PanelLeftClose, Upload, Download, CircleHelp, MountainSnow, Mountain, Sun, ChartNoAxesGantt, Box, Plus, Minus, Info, Orbit, Hand, Ruler, Maximize, RotateCcw, Crosshair, X}
@@ -255,7 +255,10 @@ function startMaps(id){
 }
 // The Mac app loads the regional maps behind the start page, because its toolbar names the region.
 const first=sectionOf(location.hash)||'start'
-go(first,location.hash||links[first])
+go(first,location.hash||links[first]).finally(()=>{
+  document.documentElement.classList.add('ready')
+  touchApp?.postMessage({ready:'yes'})
+})
 let view
 try { view=viewer(editPin,cluster=>sites.browse(cluster)) }
 catch(e) { notice('Enable WebGL 2 and hardware acceleration to view terrain.',0); throw e }

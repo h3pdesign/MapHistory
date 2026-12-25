@@ -227,6 +227,8 @@ button.languageChoice,#atlas button.languageChoice,#battle button.languageChoice
 #message{position:fixed;inset:auto auto 55px 50%;margin:0;border:0;overflow:visible}
 /* On a phone held sideways the map tools stand side by side below the compass. */
 @media(max-height:480px) and (orientation:landscape){#navigation{display:flex;align-items:end;bottom:58px}#navigation .card:not(button){display:flex}#navigation button+button{border-top:0;border-left:1px solid var(--line);border-radius:0 10px 10px 0}}
+/* The app for iPhone, iPad and Vision Pro shows its sign until the first view is open, not the empty map behind it. */
+.touchApp:not(.ready) body{visibility:hidden}
 /* The apps have no beta link, and the window or screen is already full. */
 .touchApp :is(#beta,#expand){display:none}
 /* In the apps, a sign on what needs Pro, see src/pro.js. */
