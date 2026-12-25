@@ -1,0 +1,29 @@
+# Kish with Hursagkalama. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# After the map and the plan of palace A in E. Mackay, A Sumerian Palace and the "A" Cemetery at Kish, part II (Field Museum, Chicago 1929,
+# archive.org sumerianpalaceac12mack), leaves 8, 161 and 163. The map is laid on the mounds in the relief, good to about 40 m. The palace is in drawn/kish.json.
+g|9|-3000|-2350|~|-||poly:44.602307,32.542505 44.603851,32.543833 44.605623,32.545118 44.608312,32.544418 44.611459,32.543632 44.613948,32.542162 44.615423,32.540476 44.614742,32.538786 44.612792,32.537735 44.610308,32.537388 44.608431,32.537535 44.606559,32.535864 44.604125,32.535710 44.601663,32.536368 44.600974,32.538312 44.601577,32.540622+poly:44.599070,32.549361 44.601572,32.552529 44.609157,32.551324 44.605901,32.545269 44.601417,32.543679 44.597709,32.545981
+g|9|-3000|-600|~|-||poly:44.576186,32.553403 44.577045,32.554858 44.580593,32.555613 44.582751,32.554708 44.583552,32.553651 44.586685,32.553272 44.588667,32.551694 44.588000,32.549598 44.585783,32.548899 44.582333,32.549438 44.578985,32.549453 44.577310,32.550370 44.576341,32.552163
+g|9|-2350|650|~|-||poly:44.602307,32.542505 44.603851,32.543833 44.605623,32.545118 44.608312,32.544418 44.611459,32.543632 44.613948,32.542162 44.615423,32.540476 44.614742,32.538786 44.612792,32.537735 44.610308,32.537388 44.608431,32.537535 44.606559,32.535864 44.604125,32.535710 44.601663,32.536368 44.600974,32.538312 44.601577,32.540622
+g|9|-1000|650|~|-||poly:44.595101,32.544245 44.598117,32.544795 44.600273,32.544799 44.602280,32.543317 44.602262,32.540495 44.601567,32.539211 44.600645,32.537970 44.598896,32.537689 44.597499,32.538755 44.596987,32.540464 44.595969,32.542066
+j|0|-3000|650||Kish, the western city|Kisch, die westliche Stadt|l:44.582324,32.553072
+j|0|-3000|650||Hursagkalama, the eastern city|Hursagkalama, die östliche Stadt|l:44.606394,32.540738
+q|2|-700|-400|~|Canal of Neo-Babylonian times|Kanal der neubabylonischen Zeit|line:44.608322,32.550873 44.605691,32.548133 44.603883,32.546248 44.601494,32.543059 44.601362,32.540258 44.599047,32.538266 44.597110,32.536809 44.596101,32.534777 44.595617,32.532647
+x|1|-2700|-2500|~|Plano-convex Building|Plankonvex-Gebäude|rect:44.602712,32.549835,55,35,45|A large building of the same time as the oldest palaces. Mackay’s map marks only its corner; its size is simplified|Ein großer Bau aus der Zeit der ältesten Paläste. Mackays Karte zeigt nur eine Ecke; die Größe ist vereinfacht
+a|4|-2600|-2400|~|-||floor:palace,44.595,32.545,0
+b|0|-2600|-2400||Palace A|Palast A|drawn:palace,44.595,32.545,0+l:44.603516,32.537823|One of the oldest known palaces of Sumer: a fortified main building, a wing with stairs and a hall with columns to the south|Einer der ältesten bekannten Paläste Sumers: ein befestigter Hauptbau, ein Flügel mit Treppe und im Süden eine Säulenhalle
+a|3|-2600|-2400||Court|Hof|l:44.603453,32.537934
+a|3|-2600|-2400||Hall of columns|Säulenhalle|l:44.603414,32.537557
+a|3|-2600|-2400||Stairs and gate|Treppe und Tor|l:44.604037,32.537611
+n|1|-2400|-2250|~|Cemetery A|Friedhof A|poly:44.603165,32.537847 44.603783,32.537658 44.603568,32.537289 44.603234,32.537412|Graves dug into the ruins of the palace|Gräber in den Ruinen des Palastes
+t|0|-2600|650|~|Great ziggurat of Ingharra|Große Zikkurat von Ingharra|rect:44.604189,32.539532,45,45,45|Twin temple towers of plano-convex bricks. Their outline is simplified|Zwei Tempeltürme aus plankonvexen Ziegeln. Ihr Umriss ist vereinfacht
+t|1|-2600|650|~|Small ziggurat|Kleine Zikkurat|rect:44.604754,32.539771,36,36,45
+t|1|-600|-300|?|Temple of Hursagkalama|Tempel von Hursagkalama|rect:44.604948,32.540239,92,82,45|A large double temple of Nebuchadnezzar II or Nabonidus. Its place is approximate and its rooms are not drawn|Großer Doppeltempel Nebukadnezars II. oder Nabonids. Die Lage ist ungefähr, die Räume sind nicht gezeichnet
+t|0|-1750|-500|~|Ziggurat of Zababa (Uhaimir)|Zikkurat des Zababa (Uhaimir)|poly:44.584955,32.551413 44.585424,32.551649 44.585716,32.551212 44.585248,32.550976|Of the first dynasty of Babylon, with a casing of Nebuchadnezzar II, still about 19 m high|Aus der 1. Dynastie von Babylon mit einem Mantel Nebukadnezars II., noch etwa 19 m hoch
+t|2|-1750|-500|?|Building beside the ziggurat|Bau neben der Zikkurat|poly:44.585700,32.551699 44.586011,32.551883 44.586238,32.551559 44.585931,32.551394
+j|2|-1894|-1595|~|Old Babylonian houses|Altbabylonische Häuser|poly:44.579027,32.553280 44.580000,32.553341 44.580407,32.553064 44.580792,32.552246 44.580374,32.552021 44.581247,32.551698 44.581583,32.551151 44.581214,32.550654 44.580405,32.550764 44.580477,32.551497 44.580071,32.552238 44.578940,32.552489 44.578833,32.552811
+f|2|-604|-539|~|Fort|Festung|circle:44.577603,32.550577,45
+x|2|-1800|-1600|~|Mound C|Hügel C|poly:44.604449,32.542915 44.604704,32.543432 44.605322,32.543782 44.605792,32.543473 44.605963,32.542936 44.605972,32.542329 44.605451,32.542628 44.604909,32.542385 44.604533,32.542778
+f|2|-300|250|?|Tell el-Bandar, late fortress|Tell el-Bandar, späte Festung|poly:44.605763,32.543639 44.606335,32.544179 44.607336,32.543428 44.607205,32.543291 44.606384,32.543908 44.606080,32.543661 44.606926,32.542960 44.606810,32.542880
+j|1|-1000|900|~|Mound W, houses with libraries of tablets|Hügel W, Häuser mit Tontafelbibliotheken|l:44.598859,32.542135
+b|1|250|650|~|Sasanian palaces and villas|Sassanidische Paläste und Villen|l:44.612482,32.540214
