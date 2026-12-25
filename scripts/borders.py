@@ -239,7 +239,8 @@ def cut(rings):
 
 if __name__ == '__main__':
     source = Path(sys.argv[1])
-    data = json.load(open(source / 'cliopatria.geojson'))
+    # scripts/balkans.py runs first and gives the Balkans and Anatolia finer borders.
+    data = json.load(open(next(f for f in (source / 'cliopatria-balkans.geojson', source / 'cliopatria.geojson') if f.exists())))
     REGION, STAGES = box(2, 41, 24, 56), territories()
     LAND = unary_union([shape(f['geometry']).buffer(0) & REGION for f in json.load(open(source / 'ne_10m_land.geojson'))['features']])
     shapely.prepare(LAND)

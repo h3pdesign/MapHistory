@@ -1,4 +1,5 @@
 import {begin,course,free,read,shape,strength,vectors,town,write} from './vectorMap.js'
+import {area} from './kingdomMap.js'
 import {softEdge} from './softEdge.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
@@ -13,7 +14,7 @@ import {language} from './i18n.js'
 const plain=['#d9c79c','#cdbd9d','#c9c3a2']
 // 1 Byzantium, 2 its successors, 3 crusader states, 4 Ottomans, 5 lands that paid them tribute.
 const byzantine={city:true,tints:{1:'#a3527a',2:'#c08bab',3:'#6f8fb5',4:'#4f8a5b',5:'#9dbd8c'},
-  names:{1:'#6e2349',2:'#7d3f62',3:'#2f4f78',4:'#1f5230',5:'#3d6433'},
+  fine:true,names:{1:'#6e2349',2:'#7d3f62',3:'#2f4f78',4:'#1f5230',5:'#3d6433'},
   keys:{1:['Byzantium','Byzanz'],2:['Successor states','Nachfolgestaaten'],3:['Crusader states','Kreuzfahrerstaaten'],4:['Ottomans','Osmanen'],5:['Tributaries','Tributpflichtige']}}
 const ink={border:'#5d4034',text:'#33211a',other:'#7a5c46',halo:'#fbf5e4',capital:'#8c2f1c'}
 // Screen pixels per degree from which each class of town appears.
@@ -48,6 +49,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
       map={
         land:data.land.map(r=>shape(r,1000)),
         periods:data.periods.map(p=>({...p,
+          cover:p.cover?.length?area(p.cover.map(r=>shape(r,1000))):null,
           realms:p.realms.map(([en,de,lon,lat,kind,tint,rings])=>{
             const shapes=rings.map(r=>shared?shared[r]:shape(r,1000))
             return {name:[en,de],kind,tint,rings:shapes,points:[lon,lat],reach:Math.max(0,...shapes.map(r=>r.reach))}
@@ -235,5 +237,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
     campaigns.controls(host,api)
   }
   // ownNames: over the plan of a city, places leaves out the names itself and keeps those of a campaign.
-  return {load,base,places,controls,ownNames:Boolean(city)}
+  // The area in which this map leads over the others of the same years, see periodMap.js.
+  const cover=years=>map&&periodAt(map.periods,usual,years,look.eras)?.cover
+  return {load,base,places,controls,cover,ownNames:Boolean(city)}
 }

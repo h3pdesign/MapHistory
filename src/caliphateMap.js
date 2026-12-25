@@ -1,4 +1,4 @@
-import {begin,free,tappable,read,shape,slim,strength,vector,vectors,town,write,veil} from './vectorMap.js'
+import {begin,beyond,free,tappable,read,shape,slim,strength,vector,vectors,town,write,veil} from './vectorMap.js'
 import {campaignMap} from './campaignMap.js'
 import {SEA,rounded} from './curve.js'
 import {language} from './i18n.js'
@@ -66,6 +66,7 @@ export function caliphateMap(draw){
     const fine=size>40&&detail,near=Math.max(0,Math.log2(size/8))
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
+    const open=beyond(ctx,view)
     function area(rings,colour,opacity,edge=.5){
       const shown=rings.filter(seen)
       if(!shown.length)return
@@ -82,6 +83,7 @@ export function caliphateMap(draw){
       area(fine?detail.periods[i][n]:r.rings,r.tint===9?neighbour:tints[r.tint],r.tint===9?.3:.56,r.tint===9?.3:.6)
     })
     if(!now)map.conquests.forEach((rings,n)=>area(fine?detail.conquests[n]:rings,stages[n],.6))
+    open()
     const lines=routes.filter(r=>seen(r.line)),wide=Math.min(3.2,1.5+near*.35),less=slim(size,wide),width=wide*less
     for(const r of lines)tappable(view,r.about,{lines:[r.line]})
     if(lines.length){
@@ -130,7 +132,7 @@ export function caliphateMap(draw){
       ctx.font=`600 ${letters}px ${serif}`;ctx.textAlign='center'
       if('letterSpacing' in ctx)ctx.letterSpacing=letters*.12+'px'
       for(const r of list){
-        if(!r.names[0])continue
+        if(!r.names[0]||view.cover?.has(r))continue
         vector(...r.at,globe,spot,0);place(spot,0,at)
         const [x,y,z]=at,room=r.reach*size*spread
         if(z<.1||x<0||x>w||y<0||y>h)continue
