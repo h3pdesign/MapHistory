@@ -1,0 +1,71 @@
+# Trade routes, embassies and wars of the Hanseatic League, 1161 to 1536. scripts/campaigns.py describes the format.
+# Routes join ports and towns named in the sources of docs/historical-maps.md. The course between them is approximate,
+# and the years are those in which the sources mention the trade.
+title | Trade routes and wars | Handelswege und Kriege
+side H | #9b2d20 | Main trade routes | Haupthandelswege
+side G | #7a5a16 | Salt, fish, grain and other goods | Salz, Fisch, Getreide und andere Waren
+side L | #1f4e8f | Fleets and armies of the Hanse | Flotten und Heere der Hanse
+side D | #a8327a | Denmark and other opponents | Dänemark und andere Gegner
+side V | #3b3b3b | Pirates | Seeräuber
+
+= axis1250 | 1250-1494 | 17,56.3,11 | 1250–1494 Bruges to Novgorod | 1250–1494 Von Brügge nach Nowgorod
+H s | Lübeck to Novgorod by Visby and Reval | Von Lübeck über Visby und Reval nach Nowgorod | 1250 – 1494 | 1250 – 1494 | Lübeck 10.87,53.96; Bornholm 15.2,55.4; Visby 18.27,57.64; Reval 24.74,59.45; Mouth of the Neva 30.15,59.93
+H j | Neva and Volkhov to Novgorod | Über Newa und Wolchow nach Nowgorod | 1250 – 1494 | 1250 – 1494 | Mouth of the Neva 30.3,59.94; Oreshek 31.04,59.95; Ladoga 32.3,59.99; Volkhov 32.33,59.92; Novgorod 31.281,58.518
+H j | Hamburg to Lübeck by land | Von Hamburg nach Lübeck über Land | 1250 – 1494 | 1250 – 1494 | Hamburg 9.993,53.548; Bad Oldesloe 10.374,53.807; Lübeck 10.685,53.866
+H s | Hamburg to Bruges | Von Hamburg nach Brügge | 1250 – 1494 | 1250 – 1494 | Hamburg 9.97,53.54; Elbe mouth 8.5,54.0; off Texel 4.5,53.1; Zwin 3.35,51.37
+H s | Bruges to London | Von Brügge nach London | 1250 – 1494 | 1250 – 1494 | Zwin 3.35,51.37; Thames 1.0,51.5; London -0.09,51.508
+H j | Cologne to Lübeck by Dortmund | Von Köln über Dortmund nach Lübeck | 1250 – 1494 | 1250 – 1494 | Cologne 6.961,50.937; Dortmund 7.467,51.514; Münster 7.628,51.963; Osnabrück 8.041,52.277; Bremen 8.807,53.076; Hamburg 9.993,53.548; Lübeck 10.685,53.866
+H j | Reval to Novgorod by land | Von Reval nach Nowgorod über Land | 1250 – 1494 | 1250 – 1494 | Reval 24.745,59.437; Narva 28.196,59.377; Novgorod 31.281,58.518
+
+= bergen1350 | 1277-1669 | 8,57,16 | 1277–1669 Stockfish from Bergen | 1277–1669 Stockfisch aus Bergen
+G s | Grain to Bergen, stockfish to Lübeck | Getreide nach Bergen, Stockfisch nach Lübeck | 1277 – 1669 | 1277 – 1669 | Lübeck 10.87,53.96; Øresund 12.65,55.9; Skagen 10.8,57.95; Lindesnes 6.9,57.8; Bergen 5.25,60.4
+G s | Stockfish from Lofoten to Bergen | Stockfisch von den Lofoten nach Bergen | 1277 – 1669 | 1277 – 1669 | Vågan 14.45,68.15; Trondheim coast 8.6,64.0; Stad 4.8,62.2; Bergen 5.25,60.4
+G s 1277-1500 | Stockfish to Boston | Stockfisch nach Boston | 1277 – 1500 | 1277 – 1500 | Bergen 5.25,60.4; North Sea 2.0,56.0; Boston 0.15,52.93
+
+= salt1398 | 1200-1500 | 12,54.4,40 | 1200–1500 Salt and herring | 1200–1500 Salz und Hering
+G j | Old Salt Road | Alte Salzstraße | 1200 – 1500 | 1200 – 1500 | Lüneburg 10.409,53.25; Artlenburg 10.486,53.375; Mölln 10.69,53.628; Lübeck 10.685,53.866
+G j 1398-1500 | Stecknitz Canal | Stecknitzkanal | from 1398 | ab 1398 | Lauenburg 10.556,53.372; Büchen 10.623,53.48; Mölln 10.69,53.628; Lübeck 10.685,53.866
+G s | Salt to Scania, herring to Lübeck | Salz nach Schonen, Hering nach Lübeck | August to October, 1200 – 1500 | August bis Oktober, 1200 – 1500 | Lübeck 10.87,53.96; Fehmarn Belt 11.35,54.5; off Gedser 12.0,54.5; Falsterbo 12.78,55.4
+G s 1300-1500 | Danzig to the herring fair | Von Danzig zur Heringsmesse | August to October, 1300 – 1500 | August bis Oktober, 1300 – 1500 | Danzig 18.75,54.42; Hel 18.85,54.75; Bornholm 14.9,54.9; Falsterbo 12.78,55.4
+
+= bay1370 | 1370-1580 | 7,52.5,10 | 1370–1580 The Bay fleet | 1370–1580 Die Baienflotte
+G s | Sea salt from Bourgneuf to the Baltic | Meersalz aus Bourgneuf in die Ostsee | 1370 – 1580 | 1370 – 1580 | Bourgneuf -2.15,47.0; Ushant -5.4,48.6; Dover 1.4,51.0; off Texel 4.5,53.1; Skagen 10.8,57.95; Øresund 12.65,55.9; Bornholm 14.9,55.4; Danzig 18.75,54.42; off Gotland 19.6,57.0; Reval 24.74,59.5
+G s | Wine and salt from La Rochelle | Wein und Salz aus La Rochelle | 1370 – 1580 | 1370 – 1580 | La Rochelle -1.25,46.13; Ushant -5.4,48.6; Dover 1.4,51.0; Zwin 3.35,51.37
+
+= prussia1358 | 1358-1669 | 13,54.5,13 | 1358–1669 Grain and timber from Danzig | 1358–1669 Getreide und Holz aus Danzig
+G s | Danzig to Flanders and Holland | Von Danzig nach Flandern und Holland | 1358 – 1669 | 1358 – 1669 | Danzig 18.75,54.42; Bornholm 14.9,54.9; Øresund 12.65,55.9; Skagen 10.8,57.95; off Texel 4.5,53.1; Zwin 3.35,51.37
+G j | Vistula from Kraków to Danzig | Über die Weichsel von Krakau nach Danzig | 1358 – 1669 | 1358 – 1669 | Kraków 19.937,50.062; Sandomierz 21.75,50.68; Warsaw 21.02,52.25; Toruń 18.605,53.01; Danzig 18.65,54.349
+G j 1440-1525 | Danzig to Kaunas | Von Danzig nach Kaunas | about 1440 – 1525 | etwa 1440 – 1525 | Danzig 18.65,54.349; Elbląg 19.396,54.158; Königsberg 20.511,54.709; Tilsit 21.89,55.08; Kaunas 23.886,54.897
+
+= daugava1229 | 1201-1500 | 27.5,55.9,24 | 1201–1500 Up the Daugava | 1201–1500 Die Düna hinauf
+G s | Visby to Riga | Von Visby nach Riga | 1201 – 1500 | 1201 – 1500 | Visby 18.27,57.64; Domesnäs 22.5,57.85; Riga 24.0,57.07
+G j | Riga to Polotsk and Smolensk | Von Riga nach Polozk und Smolensk | 1201 – 1500 | 1201 – 1500 | Riga 24.107,56.948; Kokenhusen 25.421,56.639; Polotsk 28.768,55.486; Vitebsk 30.2,55.19; Smolensk 32.056,54.789
+
+= venice1407 | 1407-1426 | 9,49,13 | 1407–26 Veckinchusen's company | 1407–26 Die Gesellschaft Veckinchusens
+G j | Bruges to Venice | Von Brügge nach Venedig | from 1407 | ab 1407 | Bruges 3.225,51.209; Cologne 6.961,50.937; Frankfurt 8.682,50.111; Augsburg 10.898,48.369; Innsbruck 11.394,47.268; Venice 12.34,45.435
+G j | Bruges to Lübeck | Von Brügge nach Lübeck | from 1407 | ab 1407 | Bruges 3.225,51.209; Antwerp 4.399,51.221; Deventer 6.16,52.252; Bremen 8.807,53.076; Hamburg 9.993,53.548; Lübeck 10.685,53.866
+
+= valdemar1361 | 1361-1362 | 14.5,56,24 | 1361–62 War over Gotland | 1361–62 Krieg um Gotland
+D s 1361 | Valdemar IV to Visby | Waldemar IV. nach Visby | July 1361 | Juli 1361 | Copenhagen 12.62,55.69; off Falsterbo 12.7,55.3; Öland 16.9,56.1; Visby 18.27,57.6
+L s 1362 | Johan Wittenborg | Johann Wittenborg | 1362 | 1362 | Lübeck 10.87,53.96; Fehmarn Belt 11.35,54.5; off Møn 12.7,54.95; Helsingborg 12.68,56.04
+
+= cologne1367 | 1367-1370 | 12.3,55.7,32 | 1367–70 War of the Cologne League | 1367–70 Krieg der Kölner Konföderation
+L s 1368-1369 | Bruno Warendorp | Bruno Warendorp | April 1368 – September 1369 | April 1368 – September 1369 | Lübeck 10.87,53.96; Fehmarn Belt 11.35,54.5; off Møn 12.7,54.95; Copenhagen 12.62,55.69; Helsingborg 12.68,56.04
+L s 1368 | Ships of the Dutch and Prussian towns | Schiffe der niederländischen und preußischen Städte | 1368 | 1368 | Kampen 5.78,52.6; off Texel 4.5,53.1; Skagen 10.8,57.95; Øresund 12.65,55.9
+D s 1368 | Valdemar IV leaves Denmark | Waldemar IV. verlässt Dänemark | 1368 | 1368 | Copenhagen 12.62,55.69; off Møn 12.7,54.95; Pomerania 13.5,54.4
+
+= pirates1392 | 1392-1401 | 14,55.8,13 | 1392–1401 Victual Brothers | 1392–1401 Vitalienbrüder
+V s 1392-1394 | Food for besieged Stockholm | Lebensmittel für das belagerte Stockholm | 1392 – 1394 | 1392 – 1394 | Wismar 11.4,53.96; off Bornholm 15.4,55.4; Gotland 18.1,57.4; Stockholm 18.4,59.3
+V s 1393 | Raid on Bergen | Überfall auf Bergen | 1393 | 1393 | Wismar 11.4,53.96; Fehmarn Belt 11.35,54.5; Great Belt 10.95,55.5; Skagen 10.8,57.95; Lindesnes 6.9,57.8; Bergen 5.25,60.4
+D s 1398 | The Teutonic Order takes Gotland | Der Deutsche Orden nimmt Gotland | March – April 1398 | März – April 1398 | Danzig 18.75,54.42; Hel 18.85,54.75; Visby 18.27,57.6
+L s 1400-1401 | Hamburg fleet to Heligoland | Hamburger Flotte nach Helgoland | 1400 or 1401 | 1400 oder 1401 | Hamburg 9.97,53.54; Elbe mouth 8.5,54.0; Heligoland 7.9,54.17
+
+= eric1426 | 1426-1435 | 11.6,56.5,14 | 1426–35 War with Eric of Pomerania | 1426–35 Krieg mit Erich von Pommern
+L s 1427-1428 | Hanseatic fleets to the Øresund | Hansische Flotten zum Øresund | 1427 – 1428 | 1427 – 1428 | Wismar 11.4,53.96; off Møn 12.7,54.95; Copenhagen 12.62,55.69
+V s 1428-1429 | Raids on Bergen | Überfälle auf Bergen | 1428 – 1429 | 1428 – 1429 | Rostock 12.08,54.2; Fehmarn Belt 11.35,54.5; Great Belt 10.95,55.5; Skagen 10.8,57.95; Lindesnes 6.9,57.8; Bergen 5.25,60.4
+
+= beneke1473 | 1470-1474 | 8,53.5,14 | 1470–74 War with England | 1470–74 Krieg mit England
+L s 1471 | The Peter of Danzig sails west | Die Peter von Danzig segelt nach Westen | 1471 | 1471 | Danzig 18.75,54.42; Bornholm 14.9,54.9; Øresund 12.65,55.9; Skagen 10.8,57.95; off Texel 4.5,53.1; Zwin 3.35,51.37
+L s 1473 | Paul Beneke takes a galley | Paul Beneke kapert eine Galeere | April 1473 | April 1473 | Zwin 3.35,51.37; Off the English coast 1.75,51.4; Elbe mouth 8.5,54.0
+
++ denmark/countsfeud | L=L D=D

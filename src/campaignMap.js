@@ -63,10 +63,10 @@ export function room(campaigns){
   return need
 }
 
-// Set most to leave the map clear while more campaigns than that are visible and none is chosen.
+// Set most to leave the map clear while more campaigns than that are visible and none is chosen. Those in lead stay.
 // Sides in the set hidden are left out. With view.noRoutes only front lines remain,
 // view.noFronts leaves them to the map.
-export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
+export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[]){
   let data,loading,focus=null,mark=()=>{},crowd=''
   // The minutes of a campaign that plays by day and hour, otherwise null.
   let clock=null
@@ -93,7 +93,7 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
     settle(years)
     if(focus)return [focus.campaign]
     const all=data.campaigns.filter(c=>!(together&&c.shared)&&(!years||overlaps(c.years,years)))
-    return all.length>most?[]:all
+    return all.length>most?all.filter(c=>lead.includes(c.id)):all
   }
   function pick(next){
     focus=next
