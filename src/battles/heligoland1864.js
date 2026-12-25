@@ -22,8 +22,8 @@ const plan=[
 const ships=`
 NJU|0|juel|Niels Juel|Capt Edouard Suenson|42|2|23|||||juel
 JYL|0|jylland|Jylland|Capt P. C. Holm|44|12|30|||||jylland
-HEJ|0|corvette|Hejmdal||16|0|2|||||hejmdal
-SCH|1|frigate|Schwarzenberg|Capt Wilhelm von Tegetthoff|51|32|69|||||schwarzenberg
+HEJ|0|screwcorvette|Hejmdal||16|0|2|||||hejmdal
+SCH|1|screwfrigate|Schwarzenberg|Capt Wilhelm von Tegetthoff|51|32|69|||||schwarzenberg
 RDZ|1|radetzky|Radetzky||37|5|23|||||radetzky
 ADL|2|aviso|Preussischer Adler||4|0|0|||||prussians
 BLZ|2|cannonboat|Blitz||3|0|0|||||prussians
@@ -51,7 +51,7 @@ export default steamBattle({
     ['15:42',['Radetzky covers the retreat','Die Radetzky deckt den Rückzug'],['The Radetzky stays between the burning flagship and the Danes. Suenson wants to cut off both. Then a hit disables Jylland’s steering, and for some minutes she runs out of the line. That is time enough for the Austrians.','Die Radetzky bleibt zwischen dem brennenden Flaggschiff und den Dänen. Suenson will beiden den Weg abschneiden. Da setzt ein Treffer das Ruder der Jylland außer Gefecht, und für einige Minuten läuft sie aus der Linie. Diese Zeit genügt den Österreichern.']],
     ['16:10',['Neutral water','Neutrales Wasser'],['At half past four the Austrians are within three miles of Heligoland, where the Aurora stands ready. Suenson must hold his fire. At night Tegetthoff slips away to Cuxhaven. Denmark has won the last sea fight between squadrons of wooden ships. But an armistice begins three days later, the blockade ends, and the war is lost on land.','Um halb fünf sind die Österreicher innerhalb der Drei-Meilen-Zone vor Helgoland, wo die Aurora bereitliegt. Suenson muss das Feuer einstellen. In der Nacht entkommt Tegetthoff nach Cuxhaven. Dänemark hat das letzte Seegefecht zwischen Geschwadern hölzerner Schiffe gewonnen. Doch drei Tage später beginnt ein Waffenstillstand, die Blockade endet, und der Krieg geht an Land verloren.']]
   ],
-  ships,fates,types:{'Frigate or brig':'juel jylland corvette frigate radetzky','Gunboat or boat':'aviso cannonboat'},
+  ships,fates,types:{'Frigate or brig':'juel jylland screwcorvette screwfrigate radetzky','Gunboat or boat':'aviso cannonboat'},
   burning:{SCH:['15:29','16:50']},
   fire:[
     ['13:45','13:56','SCH-NJU NJU-SCH'],['13:48','13:58','JYL-RDZ HEJ-RDZ RDZ-JYL'],['14:10','15:38','NJU-SCH SCH-NJU JYL-RDZ RDZ-JYL HEJ-RDZ'],['14:12','15:30','ADL-HEJ BLZ-HEJ'],

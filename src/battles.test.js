@@ -8,6 +8,8 @@ import {isSteel} from './steelShip.js'
 import {modelOf,lookOf} from './shipModel.js'
 import {battleOf,battles,loadBattle} from './battles/index.js'
 
+test('no steel ship takes the name of a sailing ship',()=>assert.deepEqual(Object.keys(modelOf).filter(isSteel),[]))
+
 for(const entry of battles){
   test(entry.id+' has consistent battle data',async()=>{
     const {default:b}=await import(`./battles/${entry.id}.js`)

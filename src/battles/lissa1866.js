@@ -63,12 +63,12 @@ JUA|0|juan|Don Juan d’Austria|||||||||right
 DRA|0|drache|Drache|Capt Heinrich von Moll||||||||drache
 EUG|0|eugen|Prinz Eugen|||||||||right
 KAI|0|twodecker|Kaiser|Commodore Anton von Petz|91|24|75|||||kaiser
-NOV|0|frigate|Novara|||||||||wooden
-SWZ|0|frigate|Schwarzenberg|||||||||wooden
+NOV|0|screwfrigate|Novara|||||||||wooden
+SWZ|0|screwfrigate|Schwarzenberg|||||||||wooden
 RDK|0|radetzky|Radetzky|||||||||wooden
-ADR|0|frigate|Adria|||||||||wooden
-DON|0|frigate|Donau|||||||||wooden
-FRI|0|corvette|Erzherzog Friedrich|||||||||wooden
+ADR|0|screwfrigate|Adria|||||||||wooden
+DON|0|screwfrigate|Donau|||||||||wooden
+FRI|0|screwcorvette|Erzherzog Friedrich|||||||||wooden
 HUM|0|cannonboat|Hum|||||||||gunboats
 VEL|0|cannonboat|Vellebich~Velebit|||||||||gunboats
 DAL|0|cannonboat|Dalmat|||||||||gunboats
@@ -88,10 +88,10 @@ POR|1|reditalia|Re di Portogallo|Capt Augusto Riboty||||||||portogallo
 MPI|1|mariapia|Regina Maria Pia|||||||||riboty
 VAR|1|palestro|Varese|||||||||varese
 TER|1|terribile|Terribile|||||||||terribile
-ADE|1|frigate|Maria Adelaide|Vice-Admiral Giovanni Battista Albini||||||||albini
-EMA|1|frigate|Vittorio Emanuele|||||||||albini
-UMB|1|frigate|Principe Umberto|||||||||albini
-GAE|1|frigate|Gaeta|||||||||albini
+ADE|1|screwfrigate|Maria Adelaide|Vice-Admiral Giovanni Battista Albini||||||||albini
+EMA|1|screwfrigate|Vittorio Emanuele|||||||||albini
+UMB|1|screwfrigate|Principe Umberto|||||||||albini
+GAE|1|screwfrigate|Gaeta|||||||||albini
 GOV|1|aviso|Governolo|||||||||governolo
 `
 const fates={
@@ -132,7 +132,7 @@ export default steamBattle({
     ['14:20',['Palestro blows up','Die Palestro explodiert'],['For three hours the crew of the Palestro have fought the fire. The magazines are flooded, but ammunition brought up for the battle has been forgotten. Captain Cappellini lets anyone leave who wishes. The crew stay with him. At about half past two the ship blows up. 19 of 230 men are saved.','Drei Stunden lang hat die Besatzung der Palestro gegen das Feuer gekämpft. Die Pulverkammern sind geflutet, doch die für die Schlacht heraufgeschaffte Munition wurde vergessen. Kapitän Cappellini stellt jedem frei zu gehen. Die Besatzung bleibt bei ihm. Gegen halb drei fliegt das Schiff in die Luft. 19 von 230 Mann werden gerettet.']],
     ['14:40',['Lissa is held','Lissa ist gehalten'],['At dusk Persano steers for Ancona. He first reports a victory and is later dismissed. Italy receives Venetia all the same, through Prussia’s victory on land. The first battle between fleets of ironclads makes the ram famous. For thirty years almost every new battleship gets one, though guns soon decide at a distance.','In der Dämmerung läuft Persano nach Ancona ab. Er meldet zuerst einen Sieg und wird später entlassen. Italien erhält Venetien trotzdem, durch Preußens Sieg an Land. Die erste Schlacht zwischen Panzerflotten macht den Rammsporn berühmt. Dreißig Jahre lang bekommt ihn fast jedes neue Linienschiff, obwohl bald die Geschütze auf Entfernung entscheiden.']]
   ],
-  ships,fates,types:{Ironclad:'ferdinand habsburg salamander kaisermax juan drache eugen carignano mariapia reditalia palestro affondatore terribile','Two-decker':'twodecker','Frigate or brig':'frigate radetzky corvette','Gunboat or boat':'aviso cannonboat'},
+  ships,fates,types:{Ironclad:'ferdinand habsburg salamander kaisermax juan drache eugen carignano mariapia reditalia palestro affondatore terribile','Two-decker':'twodecker','Frigate or brig':'screwfrigate radetzky screwcorvette','Gunboat or boat':'aviso cannonboat'},
   burning:{KAI:['11:08','12:40'],PAL:['11:05','14:31'],ANC:['11:04','11:12']},
   sinking:{ITA:[4.6,4.97,-105,-4]},
   gone:{ITA:4.97,PAL:7.62},blast:{PAL:7.5},
