@@ -1,4 +1,4 @@
-import {begin,course,free,read,strength,town,vectors,write} from './vectorMap.js'
+import {begin,course,free,read,slim,strength,town,vectors,write} from './vectorMap.js'
 import {kingdomMap} from './kingdomMap.js'
 import {peoplePanel} from './people.js'
 import {overlaps} from './campaignMap.js'
@@ -97,14 +97,15 @@ export function inventorsMap(draw){
     lands(view)?.base(ctx,{...view,alpha:view.alpha*.6,noRoutes:true})
     const way=chosen===null?null:ways[chosen].line
     if(!way)return
-    const {seen,line}=begin(ctx,view)
+    const {size,seen,line}=begin(ctx,view)
     if(!seen(way))return
     ctx.save()
     ctx.globalAlpha=strength(view.alpha)
     ctx.lineJoin=ctx.lineCap='round'
+    const less=slim(size,2.4)
     ctx.beginPath();line(way)
-    ctx.strokeStyle=paper;ctx.lineWidth=5;ctx.stroke()
-    ctx.strokeStyle=data.groups[data.people[chosen][1]][0];ctx.lineWidth=2.4;ctx.stroke()
+    ctx.strokeStyle=paper;ctx.lineWidth=5*less;ctx.stroke()
+    ctx.strokeStyle=data.groups[data.people[chosen][1]][0];ctx.lineWidth=2.4*less;ctx.stroke()
     ctx.restore()
   }
   // Writes a name with an optional second line beside a point and returns its box.

@@ -796,9 +796,10 @@ export function createAtlas(){
     frost.places(ctx,{...view,alpha:1})
     if(layer)layer.places(ctx,view)
     if(tour){
-      ctx.setLineDash([4,6])
-      stroke(lines[0],'#19373dbf',3.3)
-      stroke(lines[0],'#fff9de',1.8)
+      const less=slim(scale*Math.PI/180,1.8)
+      ctx.setLineDash([4*less,6*less])
+      stroke(lines[0],'#19373dbf',3.3*less)
+      stroke(lines[0],'#fff9de',1.8*less)
       ctx.setLineDash([])
       route(tour.sample.trail,color(active),3)
       const location=tour.sample.location
