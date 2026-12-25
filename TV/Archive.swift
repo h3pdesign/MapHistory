@@ -74,6 +74,8 @@ struct Expedition: Identifiable, Sendable {
     let year: Int
     let areas: [Int]
     let count: Int
+    /// The numbers in its dates, such as 1768 and 1771.
+    var years: [Int] {dates.matches(of:/\d+/).compactMap { Int($0.output) }}
 }
 
 struct Route: Identifiable, Sendable {
