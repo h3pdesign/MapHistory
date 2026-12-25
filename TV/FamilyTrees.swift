@@ -133,7 +133,7 @@ private final class FamilyLayout: @unchecked Sendable {
 
     private struct Loaded:Sendable {let data:Genealogy;let portraits:Portraits?;let layout:FamilyLayout;let index:[(id:String,terms:String)];let archive:[String:Int]}
     nonisolated private static func read()->Loaded? {
-        guard let text=try? String(contentsOf:CollectionFiles.url("genealogy/genealogy.json"),encoding:.utf8),let layout=FamilyLayout(text),
+        guard let text=CollectionFiles.text("genealogy/genealogy.json"),let layout=FamilyLayout(text),
               let data=try? JSONDecoder().decode(Genealogy.self,from:Data(text.utf8)) else {return nil}
         var lands:[String:[String]]=[:]
         for throne in data.thrones {for reign in throne.rulers {lands[reign.person,default:[]]+=throne.name}}

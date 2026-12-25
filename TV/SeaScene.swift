@@ -187,7 +187,7 @@ final class SeaScene {
 
     init?(_ id:String) {
         guard let plan:SeaPlan=CollectionFiles.read("battle-"+id+".sea"),let kits:SeaPlan.Kits=CollectionFiles.read("sea/kits"),
-              let data=try? Data(contentsOf:CollectionFiles.url("battle-"+id+".course")) else {return nil}
+              let data=CollectionFiles.data("battle-"+id+".course") else {return nil}
         self.id=id;self.plan=plan;self.kits=kits
         course=data.withUnsafeBytes { Array($0.bindMemory(to:Float.self)) }
         steps=course.count/3/max(1,plan.ships.count)
