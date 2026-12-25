@@ -168,7 +168,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
         if(p.rank<low||p.rank>high||p.from>period.last||p.to<period.first||size<(look.dots||steps)[p.rank]||named>=150||crowded(view,p,size)||!spot(p,4))continue
         const [x,y]=at,r=[4.4,3.4,2.7,2.3][p.rank],type=[14,12.5,12,11.5][p.rank]
         const mark=town(view,p,x,y,r)
-        if(!free(boxes,[x-r,y-r,x+r,y+r]))continue
+        if(mark.hidden||!free(boxes,[x-r,y-r,x+r,y+r]))continue
         mark.drawn=true
         boxes.push([x-r-1,y-r-1,x+r+1,y+r+1])
         ctx.beginPath()

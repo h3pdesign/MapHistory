@@ -124,7 +124,7 @@ export function periodMap(draw,{maps,prepare,release}){
       }
       if(layer)list.push([layer,{...view,years,together:true,theme:map,roads:null}])
     }
-    share(list,view.years[1],size)
+    share(list,view.years[1],scale)
     return list
   }
   function base(ctx,view){

@@ -184,7 +184,7 @@ export function britainMap(draw){
         if(size<steps[p.rank]||count>=140||years&&!overlaps(p.years,years)||!shown(p))continue
         const [x,y]=at,r=[3.8,3.2,2.7][p.rank],letters=[13,12,11.5][p.rank],colour=kinds[p.kind][0]
         const mark=town(view,p,x,y,r)
-        if(!free(taken,[x-r,y-r,x+r,y+r]))continue
+        if(mark.hidden||!free(taken,[x-r,y-r,x+r,y+r]))continue
         mark.drawn=true
         taken.push([x-r-1,y-r-1,x+r+1,y+r+1])
         symbol(ctx,p.kind,x,y,r)
