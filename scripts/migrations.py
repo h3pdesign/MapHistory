@@ -11,6 +11,7 @@ import gzip,json,sys
 from pathlib import Path
 import numpy as np
 import shapely
+from realms import ZONE
 from shapely.geometry import LineString,Point,box,shape
 from shapely.ops import linemerge,polygonize,unary_union
 
@@ -93,6 +94,8 @@ def pack(points,unit):
         x,y=a,b
     return out
 def smooth(line):
+    # Lines with close points are fine already, see europe.py.
+    if line.length<.05*len(line.coords) or ZONE.contains(line):return line
     points=np.array(line.simplify(.07).coords)
     for _ in range(3):
         if len(points)<3:break

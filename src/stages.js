@@ -65,7 +65,7 @@ export function passage(items,before,after,middle,most=8){
   const early=([kind])=>'hire'.includes(kind)?0:1
   events.sort((a,b)=>a[0]-b[0]||b[1]-a[1]||early(a[2])-early(b[2])||far(a[2])-far(b[2]))
   const count=ground.length?most:Math.max(1,Math.min(most,events.length))
-  const end=widest(ground)*1.3,start=Math.min(widest(there.filter(isGround)),end/2)
+  const end=widest(ground)*1.3,start=Math.min(widest(there.filter(row=>isGround(row)&&row[1]!==8)),end/2)
   const rows=new Set([...there,...ground]),steps=[]
   let year=before,done=0
   for(let i=1;i<count;i++){
