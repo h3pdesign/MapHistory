@@ -30,6 +30,11 @@ final class AtlasModel {
     var rails=false
     /// The lesser towns, castles and other places of the drawn maps.
     var smallTowns=true
+    /// The Protestant and Catholic areas, two layers that are off at first, as on the website.
+    var protestant=false
+    var catholic=false
+    /// They have data from the Reformation to 1700, see src/confessions.js.
+    var offersFaiths:Bool {span.0<=1700 && span.1>=1517}
     var gain=3.0
     private(set) var failed=false
 
@@ -84,6 +89,7 @@ final class AtlasModel {
         let years=(UserDefaults.standard.string(forKey:"years") ?? "").split(separator:",").compactMap { Int($0) }
         if years.count==2 {range=(years[0],years[1]);preset=false;slice()}
         rails=UserDefaults.standard.bool(forKey:"rails")
+        protestant=UserDefaults.standard.bool(forKey:"faiths");catholic=protestant
         smallTowns=UserDefaults.standard.object(forKey:"smallTowns")==nil || UserDefaults.standard.bool(forKey:"smallTowns")
         if at.count==3 {camera.jump(lon:at[0],lat:at[1],zoom:at[2])}
         if let event=events.first(where:{ $0.id==UserDefaults.standard.integer(forKey:"event") }) {visit(event)}
@@ -234,9 +240,10 @@ final class AtlasModel {
         f.history = !discovery
         f.years=[span.0,span.1];f.extent=[extent.0,extent.1];f.heard=heard
         if let sail {f.voyage=sail.voyage.count;f.clock=sail.time}
-        f.routes=routes;f.roads=roads;f.smallTowns=smallTowns;f.rails=rails;f.moving=moving
+        f.routes=routes;f.roads=roads;f.smallTowns=smallTowns;f.protestant=protestant;f.catholic=catholic;f.rails=rails;f.moving=moving
         if !discovery {
             let dx=(f.width-size.width/k)/2,dy=(f.height-size.height/k)/2
+            f.foot=50+dy
             f.boxes=events(p).map { MapFrame.Box(left:$0.left/k+dx,top:$0.top/k+dy,right:$0.right/k+dx,bottom:$0.bottom/k+dy,text:$0.text) }
         }
         return f
