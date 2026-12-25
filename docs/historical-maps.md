@@ -53,7 +53,7 @@ In the view of all maps, several maps describe the same land for different years
 
 ## Borders in Asia
 
-`scripts/asia.py` gives the maps finer borders from Anatolia and Arabia to Japan and Indonesia, in about 250 years from 650 BCE to 1950. It runs after the scripts for the Balkans, the Holy Roman Empire and the rest of Europe, whose lines it keeps. The maps of Persia, Alexander, the Seleucids, India, the Caliphates, the Mongols, Timur, Siam, modern China, Russia and the Seven Years' War in India use them.
+`scripts/asia.py` gives the maps finer borders from Anatolia and Arabia to Japan and Indonesia, in about 250 years from 650 BCE to 1950. It runs after the scripts for the Balkans, the Holy Roman Empire and the rest of Europe, whose lines it keeps. The maps of Persia, Alexander, the Seleucids, India, the Caliphates, the Mongols, Timur, Siam, modern China, Russia and the Seven Years' War in India use them, and so do the maps of the overseas empires for their lands in Asia.
 
 - Who held which land: [Cliopatria](https://doi.org/10.5281/zenodo.24518977) (CC BY 4.0). Its lines follow a coarse grid and can be 25 km and more off.
 - Borders by treaty or survey, such as the Amur from 1860 and the Durand Line from 1893: today's borders of [Natural Earth](https://www.naturalearthdata.com) (public domain) from the year of the treaty.
@@ -63,9 +63,11 @@ In the view of all maps, several maps describe the same land for different years
 
 Many realms of Asia ruled over towns, oases and tribes rather than up to a line. The eastern limits of the Persian Empire and of Alexander are drawn by hand along the Indus and the Hyphasis.
 
+**British India** from 1858 to 1946 shows its borders of the time from OpenHistoricalMap, state of 25 December 2026, with 23 princely states or groups of them on their own: Hyderabad, Mysore, Jammu and Kashmir, Rajputana, Kathiawar and others. Hundreds of smaller ones are not drawn apart. Goa, Daman, Diu and the French towns come from the same source. The growth of the East India Company before 1858 follows Cliopatria. In the Gulf the Trucial States and Kuwait follow Cliopatria for 1892 to 1970 and 1899 to 1921; their limits in the desert were not fixed at that time.
+
 ## The coast in close views
 
-From 60 pixels per degree the maps of the overseas empires and of the USA share one fine coast, the one of the relief. Their areas reach a little out to sea, and [shore.js](../src/shore.js) cuts them there, so colours and borders end at the same shore however many maps are drawn together.
+From 60 pixels per degree the maps of the overseas empires, the USA, India, Siam and modern China share one fine coast, the one of the relief. Their areas reach a little out to sea, and [shore.js](../src/shore.js) cuts them there, so colours and borders end at the same shore however many maps are drawn together.
 
 - Coast: GSHHG at full resolution (LGPL), from `basemap_data_hires` on PyPI, kept to about 170 metres and north of 62° to about 600 metres. `scripts/shore.py` writes it to `public/shore` in tiles of ten degrees.
 - It is the coast of today. Land won or lost since then, as in Hong Kong or the United Arab Emirates, is not shown.
@@ -405,7 +407,7 @@ Nineteen buttons show 55 routes of voyages and wars, from Roanoke, the Mayflower
 - Titanic and Carpathia: positions from [Samuel Halpern’s chronology](http://titanicology.com/Titanica/Chronology01-07-2024.pdf), numbers from the [British inquiry of 1912](https://www.titanicinquiry.org/BOTInq/BOTReport/botRep01.php) and [Royal Museums Greenwich](https://www.rmg.co.uk/collections/research-guides/research-guide-d1-rms-titanic-fact-sheet). The courses in the Channel, the Irish Sea and between New York and the ice are assumed. The voyage plays by day and hour in ship’s time.
 - Events: `data/chronology-empire.txt`, from the Oxford Companion to British History and other works at encyclopedia.com and from UNESCO. Each entry links its source.
 
-Inland borders were often claims rather than rule on the ground, and princely states count as part of British India. Courses at sea are approximate.
+Inland borders were often claims rather than rule on the ground, and princely states appear in the colour of protected lands. The smaller ones count as part of British India. Courses at sea are approximate.
 
 To rebuild, run `python3 scripts/empire.py FOLDER`, whose header lists the files it needs. [colonialMap.js](../src/colonialMap.js) draws the map.
 
@@ -1008,11 +1010,11 @@ Arrows show 79 routes in 24 voyages, raids and hunts: the Spanish treasure fleet
 
 Arrows show the advances, retreats and voyages of 14 campaigns, from the French forts on the Ohio in 1753 to Havana, Manila and Portugal in 1762. Choose one to see its routes and dates alone, with the events of those years. The region adds 128 battles, sieges and treaties. Those in India also appear in the region India.
 
-- Borders: put together from modern provinces of [Natural Earth](https://www.naturalearthdata.com), public domain. Where a border of 1756 crossed a province, it was drawn by hand. The Indian states follow [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), CC BY 4.0, with rounded outlines. Within the Holy Roman Empire the borders were moved onto those of [German history](#german-history) from OpenHistoricalMap with `scripts/borders.py`.
+- Borders: put together from modern provinces of [Natural Earth](https://www.naturalearthdata.com), public domain. Where a border of 1756 crossed a province, it was drawn by hand. The Indian states follow [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), CC BY 4.0, with the finer lines of [Borders in Asia](#borders-in-asia). Within the Holy Roman Empire the borders were moved onto those of [German history](#german-history) from OpenHistoricalMap with `scripts/borders.py`.
 - Events: J. Rickard's [HistoryOfWar.org](https://www.historyofwar.org), the battle database [CDB90](https://zenodo.org/records/23931975), the [National Army Museum](https://www.nam.ac.uk/explore/seven-years-war), [The Canadian Encyclopedia](https://www.thecanadianencyclopedia.ca/en/article/seven-years-war), the [Royal Collection Trust](https://militarymaps.rct.uk/the-seven-years-war-1756-63), Miniatures.de, the Tennessee Encyclopedia, and the older histories of Parkman, Mahan, Fortescue, Carlyle and Malleson. These older books are detailed on dates and places, but dated in their judgement, above all of Native and Indian people. Losses are estimates and sources differ.
 - Routes: `data/campaigns/sevenyears.txt`. They join towns, forts and battlefields named in the same sources. The course between two stops, above all at sea, is approximate.
 
-The borders are those of 1756 only and stay the same for every campaign. In Germany they can be 10 to 30 km off, and the smaller Imperial states are merged. In North America the claims had no fixed limits, and most of the land was held by Native nations. The outlines in India are rough. `scripts/sevenyears.py` rebuilds the map and `data/sevenyears-towns.txt` lists the towns.
+The borders are those of 1756 only and stay the same for every campaign. In Germany they can be 10 to 30 km off, and the smaller Imperial states are merged. In North America the claims had no fixed limits, and most of the land was held by Native nations. The outlines in India are approximate. `scripts/sevenyears.py` rebuilds the map and `data/sevenyears-towns.txt` lists the towns.
 
 ## French Revolution
 
@@ -1043,7 +1045,7 @@ The borders are those of 1812 only and stay the same for every campaign. Hand-dr
 
 **2600 BCE–1707 · India** appears by itself when you choose that region. It follows the visible years through eleven periods: the Indus cities, the time of the Buddha, the Mauryas, the Kushans and Satavahanas, the Guptas, Harsha and his southern rivals, the Cholas, the Sultanate of Delhi, Vijayanagara, and the Mughals before and after 1605. Choose a period to see its realms, places and routes alone. With all years visible the map shows the empire of Ashoka. Red dots are seats of rule, violet triangles holy sites and temples, teal squares places with an edict of Ashoka, blue dots ports. Its events run from the first farmers of Mehrgarh to the death of Aurangzeb, each with its source.
 
-- Realms: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), for one year in each period. The panel names that year. Borders were rounded and coasts fitted to [Natural Earth](https://www.naturalearthdata.com). Some states are missing in the source, such as Gujarat, Malwa and Mewar around 1500.
+- Realms: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), for one year in each period. The panel names that year. Borders follow [Borders in Asia](#borders-in-asia) and are approximate. Some states are missing in the source, such as Gujarat, Malwa and Mewar around 1500.
 - Places: listed by hand and compared with Wikidata. Edict sites follow the [UNESCO tentative list](https://whc.unesco.org/en/tentativelists/6803/).
 - Events: mainly the open textbook on Indian history of the [INFLIBNET Centre](https://ebooks.inflibnet.ac.in/icp01/), UNESCO, the Metropolitan Museum of Art and digitised books of the Library of Congress.
 - Routes: `data/campaigns/india.txt`. They join documented stops. The course between two stops is approximate, and the journeys of the Buddha follow tradition.

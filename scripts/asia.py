@@ -54,7 +54,8 @@ SEAM = Polygon([(-30, 42), (-30, 72), (53.6, 72), (53.6, 46.6), (50, 43.5), (48.
 YEARS = sorted({*europe.YEARS, *(int(y) for y in '''-650 -551 -550 -540 -530 -520 -500 -450 -380 -350 -336 -332 -330 -325 -323 -320 -305 -303 -301 -300 -281 -270 -250 -238 -217 -205 -195 -185 -146 -140 -115 -90 -75 -65 -55
 20 50 116 120 150 200 205 225 245 250 270 280 305 310 330 370 400 510 545 570 631 640 645 780 885 905 950 985 1010 1040 1050 1080 1150 1210 1214 1232 1250 1300 1335 1360 1366 1378 1400 1430 1512 1545
 1580 1605 1610 1630 1724 1728 1740 1755 1757 1763 1775 1783 1792 1799 1805 1820 1828 1840 1842 1846 1849 1850 1853 1856 1857 1861 1864 1870 1875 1880 1886 1895 1896 1900 1902 1908 1909 1913 1926 1929
-1932 1938 1940 1943 1945 1947 1948 1949 1950'''.split())})
+1932 1938 1940 1943 1945 1947 1948 1949 1950
+1788 1801 1803 1809 1811 1814 1822 1824 1825 1834 1860 1862 1866 1873 1890 1898 1905'''.split())})
 # Year of the treaty or survey from which a border ran about as today, and its two countries.
 TREATIES = '''1712 CHN-PRK|1727 MNG-RUS|1826 IND-MMR BGD-MMR|1828 IRN-AZE IRN-ARM|1847 IRN-IRQ IRN-TUR|1860 CHN-RUS IND-NPL|1865 BTN-IND|1868 MMR-THA|1872 IRN-PAK AFG-IRN|1881 CHN-KAZ IRN-TKM|1882 CHN-KGZ
 1887 AFG-TKM AFG-UZB CHN-VNM|1891 IDN-MYS|1893 AFG-PAK LAO-VNM|1895 AFG-TJK AFG-CHN CHN-TJK CHN-LAO IDN-PNG|1897 CHN-MMR|1907 LAO-THA KHM-THA KHM-VNM|1909 MYS-THA|1915 CHN-MNG|1921 SYR-TUR
@@ -282,7 +283,10 @@ def read(file):
 
 def main():
     global VIEW
-    if 'sources' in sys.argv: return europe.extract(source, box(WEST, SOUTH - .5, EAST, NORTH), 'ohm-asia', -700)
+    if 'sources' in sys.argv:
+        europe.extract(source, box(WEST, SOUTH - .5, EAST, NORTH), 'ohm-asia', -700)
+        # For scripts/empire.py.
+        return europe.extract(source, box(60, 4, 102, 38), 'ohm-india', 1757)
     # "asia.py SOURCES 1600 view=55,33,75,45" shows a part.
     VIEW = next((tuple(map(float, a[5:].split(','))) for a in sys.argv[2:] if a.startswith('view=')), None)
     wanted = [int(a) for a in sys.argv[2:] if not a.startswith('view=')]

@@ -65,7 +65,8 @@ def offshore(cells, others=(), reach=.15):
     for i, cell in enumerate(cells):
         mine = zones[owner == i]
         if not len(mine): found.append(cell); continue
-        zone = shapely.coverage_union_all(mine)
+        try: zone = shapely.coverage_union_all(mine)
+        except shapely.errors.GEOSException: zone = shapely.union_all(mine, grid_size=1e-7)  # Cells that overlap by a rounding error.
         near = tree.query(zone, predicate='intersects')
         share = shapely.intersection(shapely.union_all(pieces[near]), zone)
         grown = shapely.union_all([cell, *(p for p in shapely.get_parts(share) if p.geom_type == 'Polygon')], grid_size=1e-6)
