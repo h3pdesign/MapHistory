@@ -102,7 +102,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
       return {subjects:[],periods:[],items:(await json('inventors/fairs')).flatMap(([year,name,en,de,first,last,millions,picture])=>{
         const row=known.get(year+name)
         return row?[{row,names:[en,de],first,last,millions,picture,src:picture&&'./inventors/'+picture[0]+'.webp',words:row.text+' '+normalize(en+' '+de),
-          about:()=>millions?t(millions+' million visits',String(millions).replace('.',',')+' Mio. Besuche'):date(row)}]:[]
+          about:()=>millions?t(millions+' million visits',String(millions).replace('.',',')+' Mio. Besuche'):place(row)}]:[]
       })}
     }
   }

@@ -1150,7 +1150,9 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     gallery??=inventionGallery(el,{records,t,make,title,date,place,line,normalize,note,show:row=>visit(row),
       async person(key,work){
         gallery.close()
-        await openYears('ŝ',1800,1945)
+        area.value='ŝ'
+        area.dispatchEvent(new Event('change',{bubbles:true}))
+        await enter()
         ;(await import('./inventorsMap.js')).showInventor(key,work)
       }})
     try{await gallery.open(language,id)}catch(e){count.textContent=t('Could not load inventions','Erfindungen nicht verfügbar');console.error(e)}

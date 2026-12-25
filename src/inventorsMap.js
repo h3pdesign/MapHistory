@@ -32,7 +32,7 @@ const areas=[
   [['Berlin','Berlin'],13.35,52.5,420],[['Ruhr and Rhine','Ruhr und Rhein'],7,51.3,95],[['Stuttgart and Mannheim','Stuttgart und Mannheim'],9,49,70],[['Rhine and Main','Rhein und Main'],8.5,50,95],
   [['Saxony and Thuringia','Sachsen und Thüringen'],12.4,51,50],[['Bavaria','Bayern'],11.2,48.9,45],[['Kassel and Hanover','Kassel und Hannover'],9.7,52,50],[['Lake Constance','Bodensee'],9.4,47.7,120]
 ]
-const first=['wernersiemens','robertbosch','carlbenz','berthabenz','daimler','diesel','virchow','carlhenschel','alfredkrupp','zeiss','roentgen','zuse']
+const first=['wernersiemens','bosch','benz','berthabenz','daimler','diesel','virchow','henschel','alfredkrupp','zeiss','roentgen','zuse']
 // Screen pixels per degree from which each rank shows, alone and among other maps.
 const steps=[[0,13,38],[16,45,120]]
 
