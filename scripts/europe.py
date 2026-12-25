@@ -92,7 +92,7 @@ def extract(source):
 def call(bound): return feature(bound)
 
 ZOOM, LEFT, RIGHT, TOP, BOTTOM = 7, 55, 88, 26, 51
-def basins(source):
+def basins(source, name='cells-eu', window=(-30, 30, 75, 73)):
     """SOURCES/cells-eu.npz: river basins of about 100 square kilometres and more, divided along the larger rivers."""
     import urllib.request
     from concurrent.futures import ThreadPoolExecutor
@@ -125,7 +125,7 @@ def basins(source):
             for f in features('ne_10m_rivers_lake_centerlines') + features('ne_10m_rivers_europe'):
                 if f['properties'].get('scalerank', 9) > rank: continue
                 for line in [f['geometry']['coordinates']] if f['geometry']['type'] == 'LineString' else f['geometry']['coordinates']:
-                    near = [pixel(*p[:2]) for p in line if -30 < p[0] < 75 and 30 < p[1] < 73]
+                    near = [pixel(*p[:2]) for p in line if window[0] < p[0] < window[2] and window[1] < p[1] < window[3]]
                     if len(near) > 1: draw.line(near, fill=1)
         return paint
     land, large = drawn(coast), drawn(rivers(8))
@@ -153,7 +153,7 @@ def basins(source):
     cells = shapely.coverage_simplify(np.array([Polygon(g['coordinates'][0], g['coordinates'][1:]) for g, _ in shapes(label, mask=mask, connectivity=4)]), 1.6)
     def back(p): return np.stack([(p[:, 0] / 256 + LEFT) / side * 360 - 180, np.degrees(np.arctan(np.sinh(np.pi * (1 - 2 * (p[:, 1] / 256 + TOP) / side))))], 1)
     cells = shapely.set_precision(shapely.make_valid(shapely.transform(cells, back)), 1e-5)
-    np.savez_compressed(source / 'cells-eu.npz', wkb=np.array(shapely.to_wkb(cells), dtype=object))
+    np.savez_compressed(source / f'{name}.npz', wkb=np.array(shapely.to_wkb(cells), dtype=object))
     print(len(cells), 'basins')
 
 # ---- Borders ----

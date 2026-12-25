@@ -13,6 +13,7 @@ from pathlib import Path
 import shapely
 from shapely.geometry import box, shape
 from shapely.ops import unary_union
+from shore import offshore
 
 source, out = Path(sys.argv[1]), Path(__file__).parent.parent / 'public/pirates'
 out.mkdir(exist_ok=True)
@@ -275,12 +276,15 @@ def rings(area, unit, least):
     found = [ring(r.coords, unit) for p in sorted(parts(area), key=lambda p: -p.area) if p.area > least for r in (p.exterior, *p.interiors)]
     return [r for r in found if len(r) >= 8]
 
+lands_of = {row[0]: row[3] for row in lands}
 states, spans = [], []
 for name, german, spot, _, text in lands:
     rows = [row.split() for row in text.split(',')]
     for n, (year, owner) in enumerate(rows):
         end = int(rows[n + 1][0]) - 1 if n + 1 < len(rows) else last
         state = [name, german, *at(spot), tint[owner[0]]]
+        # These names came with the colonies.
+        if owner == 'K' and ('US-' in lands_of[name] and name != 'Florida'): state[:2] = ['', '']
         # The western part of Hispaniola became Haiti.
         if name == 'Saint-Domingue':
             if owner == 'A': state[:2] = ['Haiti', 'Haiti']
@@ -288,9 +292,12 @@ for name, german, spot, _, text in lands:
         if state not in states: states.append(state)
         spans.append((name, states.index(state), int(owner.endswith('*')), int(year), end))
 names = [row[0] for row in lands]
-def shapes(tolerance, unit, least):
+# The lands around that this map does not show, so that no area spreads into them.
+whole = unary_union(list(areas.values()))
+others = [rest for name, area in units.items() if len(name) == 3 and not (rest := solid(area - whole)).is_empty]
+def shapes(tolerance, unit, least, close=False):
     # Neighbours keep their common border.
-    simple = dict(zip(names, shapely.coverage_simplify([areas[n] for n in names], tolerance)))
+    simple = dict(zip(names, shapely.coverage_simplify(offshore([areas[n] for n in names], others) if close else [areas[n] for n in names], tolerance)))
     done = {}
     for n in names:
         done[n] = rings(simple[n], unit, least) or rings(simple[n], unit, 0) or rings(areas[n], unit, 0)
@@ -301,8 +308,8 @@ for row in places.split('\n'):
     rank, lon, lat, en, de, kind, *years = row.split()
     towns.append([int(rank), float(lon), float(lat), words(en), words(de), kind, *([int(v) for v in years[0].split('-')] if years else [])])
 
-write('map', dict(tints=[o[1] for o in owners], key=[[i, *map(words, o[2:])] for i, o in enumerate(owners)], states=states, shapes=shapes(.012, 1000, 3e-4),
+write('map', dict(shore=1, own=len(owners), tints=[o[1] for o in owners], key=[[i, *map(words, o[2:])] for i, o in enumerate(owners)], states=states, shapes=shapes(.012, 1000, 3e-4),
     lands=[[en, de, *at(spot)] for en, de, spot in regions], places=towns,
     periods=[[int(y), en, de] for y, en, de in (row.split('|') for row in periods.split('\n'))]))
-write('detail', dict(shapes=shapes(.0012, 10000, 2e-6)))
+write('detail', dict(shapes=shapes(.0012, 10000, 1e-5, True)))
 print(len(lands), 'lands,', len(states), 'owners,', len(towns), 'places')
