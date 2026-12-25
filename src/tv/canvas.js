@@ -202,8 +202,8 @@ class Context{
   // For src/tv/fit.js. TV/MapFit.swift does the work.
   // Paints all that this canvas gets from now on with hard edges.
   hard(){this.use();put(26)}
-  // Closes the gaps between the lands on this canvas and the fine coast, and ends them there.
-  close({cover,colours,land,gap},wide,foreign){flush();native.close(this.canvas.id,...[cover,colours,land,gap].map(c=>c.canvas.id),wide,foreign)}
+  // Closes the gaps between the lands on this canvas and the fine coast, and ends them there. isles may be missing.
+  close({cover,colours,land,gap,isles},wide,foreign){flush();native.close(this.canvas.id,...[cover,colours,land,gap].map(c=>c.canvas.id),isles?isles.canvas.id:0,wide,foreign)}
   // Clears the lines along the rough coast, as far as they reach. Then ends them at the fine coast.
   trim(far){flush();native.trim(this.canvas.id,far)}
   // Adds a line (0), a line that may leave out points (1) or a ring (2) of a shape to the path. The app places its

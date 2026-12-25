@@ -137,12 +137,14 @@ function noted(ctx,paint){
   try{paint(true)}finally{for(const name in note)delete ctx[name]}
   return steps
 }
+// A ring without a cut along its tile is a whole island.
+const island=r=>r.isle??=r.reach<ISLE&&(b=>b.length===1&&b[0].length===r.points.length)(banks(r.points))
 export function fit(ctx,view,draw,paint){
   const coast=shore(ctx,view,draw)
   if(!coast)return paint(false)
   const steps=noted(ctx,paint),fills=steps.filter(s=>s.fill),lines=steps.filter(s=>s.stroke&&s.alpha)
   if(!steps.length)return
-  if(other)return other(ctx,view,coast,steps,2*REACH,FOREIGN)
+  if(other)return other(ctx,view,coast,steps,2*REACH,FOREIGN,island)
   // While the map moves, half of the dots, simpler lines and fewer steps do, so that a drag stays smooth. Only the coast itself
   // and the lands within it are drawn as fine as ever.
   const share=view.moving?.5:1,canvas=(n,part=share)=>sheet(n,ctx,part,view.moving)
