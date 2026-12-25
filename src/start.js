@@ -25,7 +25,7 @@ const sections=()=>[
     groups:[[t('Journeys','Reisen'),[[t('Cook and Forster','Cook und Forster'),''],[t('Viking voyages','Fahrten der Wikinger'),'?list&q=viking'],[t('Search all expeditions','Alle Expeditionen durchsuchen'),'?list']]],
       [t('By type','Nach Art'),[['sea','Sea','Seefahrt'],['river','River','Fluss'],['land','Land','Landweg'],['polar','Polar','Polarreise'],['air','Air','Luftfahrt']].map(([mode,en,de])=>[t(en,de),'?list='+mode])]]},
   {id:'battles',name:t('Battles','Schlachten'),
-    text:t('The Napoleonic Wars and the war of 1870 on old plans and real terrain, animated phase by phase.','Die Napoleonischen Kriege und der Krieg von 1870 auf alten Plänen und echtem Gelände, Phase für Phase animiert.'),
+    text:t('The Thirty Years’ War, the Napoleonic Wars, the American Civil War, 1870 and Jutland on old plans and real terrain, animated phase by phase.','Dreißigjähriger Krieg, Napoleonische Kriege, Amerikanischer Bürgerkrieg, 1870 und Skagerrak auf alten Plänen und echtem Gelände, Phase für Phase animiert.'),
     groups:[['',battles.map(b=>[`<b>${b.year}</b> `+b.name[language==='de'?1:0],'#'+b.id])]]},
   {id:'maps',name:t('Regional maps in 3D','Regionale Karten in 3D'),
     text:t('Old map sheets on terrain, archaeological sites, measuring, import and export.','Alte Kartenblätter auf Gelände, archäologische Fundorte, Messen, Import und Export.'),
