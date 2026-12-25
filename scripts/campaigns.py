@@ -15,6 +15,7 @@ A line "+ sevenyears/russia" shares a campaign of another file, with its sides. 
 Sides of the same English name become one. Others can be matched: "+ sevenyears/russia | P=G" turns its P into G here.
 Part of a campaign is shared with the numbers of its routes, its years, view and name here:
 "+ rome/trajan:4,5,6 | R=R | 114-117 | 44,35,7 | Trajan in the east | Trajan im Osten".
+A line "again" below a campaign tells that another file has the same war in detail, so the view of all maps leaves it out.
 A line "title | English | German" replaces the heading Campaigns above the buttons.
 Routes by sea need only their stops. sealanes.py leads them around land. It needs NumPy and Shapely.
 Labels along the lines have at most three words, see scripts/shorten.py and data/short-names.txt.
@@ -70,6 +71,9 @@ for file in sorted((root/'data/campaigns').glob('*.txt')):
         try:
             head,*rest = [part.strip() for part in line.split('|')]
             assert all([head,*rest])
+            if head=='again':
+                campaigns[-1]['again'] = True
+                continue
             if head=='unit':
                 unit = int(rest[0])
                 continue

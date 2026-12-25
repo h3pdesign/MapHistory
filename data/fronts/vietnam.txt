@@ -1,0 +1,454 @@
+# Who held which land in the wars of Vietnam, Laos and Cambodia, 1945 to 1975. scripts/fronts.py describes the format.
+# Traced by hand from declassified maps, placed by their towns or their grid of longitude and latitude:
+#   3 November 1950   CIA, map supplement to NIE-5 (0001166784): areas where communist-led rebels challenge the government
+#   3 May 1961        cease-fire line in Laos: V. B. Anthony and R. R. Sexton, The War in Northern Laos, page 52 (DTIC ADA512223)
+#   August 1970       Cambodia: S. Sutsakhan, The Khmer Republic at War, map 8 (CMH Pub 92-5)
+#   6 June 1972       South Vietnam, Laos and Cambodia: CIA, Maps of Communist-Dominated Areas of Indochina
+#                     (LOC-HAK-310-3-9-4 and CIA-RDP80T01719R000300210003-6 to 210005-4)
+# The scale of these maps allows about 10 km for 1972, 20 km for 1961 and 1970 and 25 km for 1950. The CIA itself warned that
+# control of land and control of people differ, and that many small patches could not be drawn.
+# No map was found for the other days. There the shapes above are joined, cut or left out to fit the bases, sieges and captured
+# towns named in the US Army, Marine Corps and Air Force histories, see docs/historical-maps.md. They are estimates and can be
+# 50 km wrong, more in the countryside of 1945 to 1947 and 1961 to 1968.
+side V | #b8483c | Viet Minh, North Vietnam, Viet Cong, Pathet Lao, Khmer Rouge | Viet Minh, Nordvietnam, Vietcong, Pathet Lao, Rote Khmer
+side F | #7a6bb5 | France and its allies | Frankreich und Verbündete
+side S | #3f82c4 | South Vietnam, allied governments of Laos and Cambodia | Südvietnam, verbündete Regierungen von Laos und Kambodscha
+side C | #e3ad62 | Contested | Umkämpft
+side - | #efe6c6 | Neutral or held by neither side | Neutral oder von keiner Seite gehalten
+
+usual 1972-06-06
+plain
+note | Rough control, not front lines. After declassified maps for 1950, 1961, 1970 and 1972, other days are estimates. | Ungefähre Herrschaft, keine Frontlinien. Nach freigegebenen Karten für 1950, 1961, 1970 und 1972, andere Tage sind geschätzt.
+show return1945 | 1945-12-31
+show lea | 1947-12-31
+show rc4 | 1950-11-03
+show delta1951 | 1950-11-03
+show laos1953 | 1953-12-31
+show dienbienphu | 1953-12-31
+show regroup1954 | 1955-10-26
+show trail | 1968-01-31
+show laoswar | 1961-05-03
+show sealift | 1964-12-31
+show airwar | 1968-01-31
+show landings1965 | 1964-12-31
+show search | 1968-01-31
+show khesanh | 1968-01-31
+show tet | 1968-01-31
+show ashau | 1968-01-31
+show cambodia1970 | 1970-08-31
+show lamson | 1970-08-31
+show easter | 1972-06-06
+show linebacker | 1972-06-06
+show final1975 | 1975-03-31
+show evacuation | 1975-04-30
+show khmer1975 | 1975-04-17
+
+= 1945-12-31 | France returns, Ho Chi Minh governs the north | Frankreich kehrt zurück, Ho Chi Minh regiert im Norden
+# Shapes that the stages use, first the traced ones.
+~ [Viet Bac 1950] | 103.75,22.98 104.72,23.16 105.17,23.62 105.75,23.27 107.02,23.01 106.80,22.28 107.37,21.79 106.91,21.06 106.57,21.29 105.27,21.27 105.38,20.85 105.50,20.53 105.73,20.20 106.18,19.93 106.01,19.67 105.91,19.14 105.91,18.72 106.57,18.18 106.46,17.55 106.35,17.07 105.58,17.77 105.02,18.52 103.95,19.23 103.94,19.66 104.66,19.91 104.60,20.55 104.82,20.86 104.40,21.84 103.75,22.98
+~ [Interzone V 1950] | 106.46,17.13 106.90,17.12 107.34,16.86 107.66,16.33 108.09,16.02 108.52,15.65 109.11,15.44 109.40,14.20 109.42,13.38 109.03,12.96 108.68,13.78 108.60,14.61 108.07,15.13 107.21,15.39 107.11,16.07 106.46,16.60 106.46,17.13
+~ [Khanh Hoa 1950] | 109.05,12.34 109.03,12.12 108.99,11.96 108.94,11.90 108.89,11.96 108.87,12.12 108.86,12.34 108.88,12.55 108.92,12.71 108.97,12.77 109.02,12.71 109.05,12.56 109.05,12.34
+~ [Plain of Reeds 1950] | 105.98,10.37 105.93,10.26 105.82,10.18 105.66,10.14 105.50,10.17 105.39,10.25 105.35,10.36 105.39,10.47 105.51,10.55 105.67,10.59 105.82,10.56 105.94,10.48 105.98,10.37
+~ [Zone D 1950] | 106.83,11.12 106.80,11.02 106.74,10.95 106.65,10.93 106.56,10.95 106.49,11.02 106.47,11.11 106.50,11.21 106.57,11.28 106.66,11.30 106.74,11.28 106.81,11.21 106.83,11.12
+~ [Tay Ninh 1950] | 106.43,11.54 106.39,11.44 106.28,11.37 106.13,11.34 105.98,11.37 105.88,11.43 105.84,11.53 105.88,11.62 105.99,11.69 106.14,11.72 106.28,11.70 106.39,11.63 106.43,11.54
+~ [U Minh 1950] | 104.70,9.88 105.17,9.90 105.26,9.43 105.52,9.17 105.10,8.47 104.58,8.45 104.70,9.88
+~ [Can Tho 1950] | 105.75,9.65 105.71,9.59 105.62,9.54 105.49,9.52 105.37,9.53 105.28,9.57 105.25,9.64 105.28,9.70 105.37,9.75 105.50,9.77 105.62,9.76 105.71,9.72 105.75,9.65
+~ [Kampot 1950] | 103.18,11.33 103.71,11.39 104.08,11.08 104.02,10.50 103.66,10.33 103.24,10.69 103.18,11.33
+~ [Central 1972] | 106.32,17.02 107.13,17.02 107.27,16.91 107.39,16.80 107.33,16.66 107.30,16.55 107.50,16.52 107.65,16.40 107.67,16.19 107.90,16.19 107.98,15.92 108.02,15.59 108.25,15.42 108.34,15.26 108.54,15.06 108.66,14.79 109.00,14.80 109.23,14.65 109.32,14.37 109.09,14.29 108.89,14.12 108.80,14.04 108.66,14.04 108.63,14.29 108.54,14.43 108.50,14.63 108.42,14.81 108.25,14.86 108.12,14.73 108.09,14.48 108.06,14.26 107.67,14.23 107.62,14.04 107.33,13.96 107.10,14.10 107.27,14.59 107.27,15.06 107.56,15.26 107.70,15.37 107.70,15.64 107.60,15.86 107.44,16.00 107.10,16.00 106.84,16.25 106.46,16.30 106.29,16.66 106.32,17.02
+~ [Phu Yen 1972] | 108.66,13.81 108.83,13.91 108.99,13.76 109.11,13.31 109.22,12.91 109.18,12.79 109.03,13.03 108.88,13.41 108.68,13.69 108.66,13.81
+~ [Border 1972] | 107.25,14.05 107.89,14.05 108.01,13.60 107.92,13.08 107.82,12.51 107.67,12.22 107.25,11.90 107.29,11.75 107.20,11.61 106.95,11.50 106.70,11.46 106.45,11.58 106.25,11.46 106.05,11.32 105.98,11.13 105.66,11.56 105.71,11.80 106.25,11.89 106.35,12.08 106.90,12.18 107.44,12.46 107.44,13.08 107.54,13.50 107.25,14.05
+~ [Zone D 1972] | 106.91,11.23 106.99,11.42 107.12,11.47 107.17,11.37 107.06,11.18 106.97,11.12 106.91,11.23
+~ [Lam Dong 1972] | 107.32,10.94 107.34,11.23 107.64,11.51 108.14,11.61 108.44,11.64 108.39,11.54 107.74,11.37 107.49,11.18 107.40,10.93 107.32,10.94
+~ [U Minh 1972] | 105.00,9.98 105.17,9.88 105.11,9.63 105.21,9.39 104.97,9.11 104.85,8.74 104.68,8.74 104.68,9.34 104.85,9.77 105.00,9.98
+~ [Bac Lieu 1972] | 104.92,8.74 105.31,9.16 105.78,9.39 106.26,9.51 106.26,9.27 105.55,8.97 105.26,8.74 104.92,8.74
+~ [Kien Hoa 1972] | 106.24,10.26 106.50,10.16 106.89,10.14 106.79,9.86 106.60,9.44 106.36,9.51 106.22,9.95 106.24,10.26
+~ [Ha Tien 1972] | 104.42,10.37 104.78,10.54 105.02,10.37 105.00,10.19 105.12,10.05 104.88,10.00 104.54,10.05 104.42,10.37
+~ [Coast 1972] | 107.27,16.88 107.50,16.83 107.79,16.66 108.08,16.44 108.42,16.30 108.63,15.81 108.83,15.48 109.06,15.14 109.23,14.70 108.66,14.77 108.34,15.26 108.02,15.59 107.96,15.92 107.73,16.19 107.50,16.52 107.31,16.58 107.27,16.88
+~ Hue | 107.50,16.57 107.73,16.61 107.96,16.44 107.79,16.36 107.59,16.41 107.50,16.57
+~ [Da Nang] | 108.11,16.28 108.48,16.25 108.57,15.92 108.31,15.89 108.15,16.06 108.11,16.28
+~ [Quang Ngai] | 108.68,15.48 108.89,15.50 109.15,14.98 108.94,14.95 108.80,15.12 108.68,15.48
+~ [Highlands 1972] | 107.62,14.04 107.67,14.23 108.19,14.23 108.66,14.04 108.89,14.11 109.12,14.30 109.43,14.23 109.58,13.82 109.52,13.21 109.35,12.83 109.06,13.05 108.66,13.21 108.25,13.41 108.05,13.49 107.90,13.13 107.50,13.13 107.33,13.90 107.62,14.04
+~ Pleiku | 108.14,14.00 108.12,13.96 108.07,13.92 108.01,13.91 107.94,13.92 107.89,13.96 107.88,14.00 107.89,14.04 107.94,14.08 108.01,14.09 108.07,14.08 108.12,14.04 108.14,14.00
+~ [Kon Tum] | 108.23,14.36 108.22,14.32 108.18,14.29 108.14,14.28 108.09,14.29 108.06,14.32 108.04,14.36 108.06,14.40 108.09,14.43 108.14,14.44 108.18,14.43 108.22,14.40 108.23,14.36
+~ [Qui Nhon] | 109.17,13.99 109.55,14.04 109.55,13.66 109.23,13.74 109.17,13.99
+~ [Upper Kontum 1972] | 108.09,14.59 108.14,14.76 108.28,14.84 108.42,14.80 108.52,14.59 108.55,14.43 108.66,14.29 108.61,14.01 108.37,14.08 108.09,14.25 108.09,14.59
+~ [Phu Bon 1972] | 108.25,13.63 108.40,13.81 108.57,13.81 108.77,13.63 108.96,13.27 108.48,13.42 108.25,13.63
+~ [Western Quang Nam 1972] | 107.44,16.03 107.62,15.86 107.71,15.64 107.71,15.37 107.59,15.23 107.33,15.45 107.04,15.81 107.44,16.03
+~ [Southern Highlands 1972] | 108.06,13.57 108.54,13.22 109.18,12.79 109.16,12.36 109.18,11.94 108.98,11.84 108.49,12.03 108.29,11.70 107.64,11.56 107.34,11.27 107.25,11.61 107.27,11.89 107.67,12.20 107.84,12.51 107.92,12.98 108.06,13.57
+~ [Ban Me Thuot 1972] | 108.47,12.73 108.43,12.60 108.33,12.50 108.20,12.47 108.06,12.50 107.96,12.60 107.93,12.73 107.96,12.86 108.06,12.96 108.20,12.99 108.33,12.96 108.43,12.86 108.47,12.73
+~ [Ban Me Thuot] | 108.24,12.70 108.22,12.65 108.19,12.61 108.14,12.60 108.09,12.61 108.05,12.65 108.04,12.70 108.05,12.74 108.09,12.78 108.14,12.79 108.19,12.78 108.22,12.74 108.24,12.70
+~ [Binh Tuy 1972] | 107.39,10.90 107.49,11.16 107.89,11.37 108.54,11.42 108.49,11.04 108.14,10.99 108.04,10.75 107.64,10.80 107.39,10.90
+~ [Plain of Reeds 1972] | 105.35,10.89 105.93,10.98 106.22,10.66 106.07,10.37 105.55,10.54 105.35,10.89
+~ [Binh Duong 1972] | 105.96,11.42 106.35,11.65 106.75,11.42 106.77,11.09 106.45,10.97 106.25,11.01 106.05,11.04 105.96,11.42
+~ [Phuoc Tuy 1972] | 106.93,10.66 107.36,10.82 107.48,10.56 107.17,10.40 106.93,10.47 106.93,10.66
+~ [Chau Doc 1972] | 105.04,10.98 105.31,10.66 105.09,10.21 104.95,10.56 105.04,10.98
+~ [Lower Delta 1972] | 105.14,9.91 105.64,9.98 106.26,9.98 106.38,9.48 106.07,9.39 105.69,9.27 105.31,9.16 104.97,8.74 104.78,8.74 104.97,9.11 105.26,9.39 105.11,9.63 105.14,9.91
+~ [Cam Ranh 1972] | 108.29,11.65 108.54,12.06 109.13,12.34 109.23,11.94 109.03,11.68 108.83,11.84 108.59,11.87 108.39,11.61 108.29,11.65
+~ [An Loc] | 106.66,11.64 106.65,11.62 106.63,11.60 106.61,11.60 106.59,11.60 106.57,11.62 106.57,11.64 106.57,11.66 106.59,11.68 106.61,11.68 106.63,11.68 106.65,11.66 106.66,11.64
+~ [Centre 1972] | 102.82,13.48 103.62,13.47 103.76,13.22 104.18,12.67 104.56,12.45 105.10,12.27 105.52,11.99 105.34,11.72 105.41,11.23 105.34,10.96 105.02,10.93 104.95,11.24 104.63,11.52 104.32,11.59 104.11,12.08 103.90,12.32 103.55,12.50 103.21,12.92 102.93,12.99 102.82,13.48
+~ [Odong 1972] | 103.40,14.35 103.74,14.36 103.61,13.87 103.61,13.52 103.90,13.24 103.72,13.17 103.32,13.21 102.78,13.46 102.68,13.61 103.18,13.77 103.43,13.97 103.40,14.35
+~ [Battambang 1972] | 102.98,13.43 103.47,13.35 103.76,12.86 103.83,12.58 104.26,12.47 104.65,12.29 104.62,12.09 104.12,12.37 103.61,12.55 103.32,12.69 103.04,13.01 102.98,13.43
+~ [Phnom Penh 1972] | 104.76,11.73 105.10,11.69 105.28,11.30 105.17,10.96 104.98,10.93 104.91,11.31 104.67,11.45 104.76,11.73
+~ [Kompong Som 1972] | 104.39,11.32 104.65,11.42 104.62,10.97 104.56,10.56 104.18,10.73 103.94,10.57 103.62,10.23 103.00,10.58 102.96,11.61 103.21,11.54 103.34,11.26 103.90,11.12 104.39,11.32
+~ [Kampot 1972] | 103.95,10.57 104.18,10.73 104.43,10.66 104.39,10.87 104.49,10.90 104.56,10.63 104.46,10.42 104.18,10.51 103.95,10.57
+~ [Mondolkiri 1972] | 107.44,12.99 107.37,12.78 107.16,12.62 106.89,12.57 106.61,12.63 106.41,12.79 106.33,13.01 106.41,13.22 106.61,13.37 106.89,13.43 107.16,13.36 107.37,13.20 107.44,12.99
+~ [Preah Vihear 1972] | 104.12,14.06 104.33,14.13 104.83,13.98 105.14,13.89 105.24,13.78 105.22,13.56 105.10,13.44 104.44,13.57 104.29,13.82 104.12,14.06
+~ [Kompong Thom 1972] | 105.59,13.10 105.56,13.04 105.49,13.00 105.40,12.99 105.30,13.01 105.23,13.05 105.20,13.11 105.23,13.17 105.30,13.21 105.40,13.23 105.49,13.21 105.56,13.17 105.59,13.10
+~ [Cardamoms 1972] | 103.68,11.98 103.63,11.92 103.50,11.87 103.32,11.86 103.14,11.88 103.01,11.92 102.96,11.99 103.01,12.05 103.14,12.09 103.32,12.11 103.50,12.09 103.63,12.04 103.68,11.98
+~ [Oddar Meanchey 1972] | 103.00,14.36 103.43,14.35 103.44,13.97 103.14,13.73 102.68,13.67 102.68,13.95 103.00,14.36
+~ [Pailin 1972] | 102.24,13.54 102.64,13.54 102.80,13.36 102.75,13.22 102.59,13.12 102.60,12.84 102.89,12.70 102.91,12.49 102.75,12.39 102.32,12.67 102.24,13.54
+~ [North-east 1970] | 103.99,14.40 104.80,14.48 105.50,14.40 106.05,14.70 106.83,15.23 107.91,14.70 107.91,12.59 107.14,11.99 106.44,11.61 106.05,11.65 105.81,11.69 105.74,11.76 105.50,12.03 105.54,12.29 105.15,12.44 105.04,12.78 104.34,12.78 104.03,13.35 103.99,14.40
+~ [Cardamoms 1970] | 102.70,12.67 103.40,12.61 104.27,12.14 104.27,11.69 104.03,11.31 103.71,11.01 103.17,10.78 102.55,11.69 102.70,12.67
+~ [Kompong Thmar 1970] | 104.73,12.52 105.10,12.61 105.08,12.14 104.88,12.01 104.73,12.52
+~ [Prey Veng 1970] | 105.02,11.95 105.50,11.93 105.44,11.69 105.11,11.64 105.02,11.95
+~ [Svay Rieng 1970] | 105.53,11.82 105.83,11.69 106.24,11.09 106.05,10.97 105.58,11.39 105.53,11.82
+~ [Takeo 1970] | 104.73,11.40 104.76,11.09 104.41,10.69 104.05,10.91 104.34,11.24 104.73,11.40
+~ [DMZ line] | 107.15,17.03 107.02,17.02 106.93,16.98 106.86,16.93 106.40,16.93
+~ [Laos line 1961] | 101.60,21.60 101.60,21.17 101.60,20.68 101.97,20.20 102.45,20.24 102.30,19.70 102.13,18.90 102.47,18.75 103.25,18.90 103.85,18.70 104.60,18.20 104.97,17.50 105.45,16.90 105.80,16.62 106.53,16.65 107.00,16.65
+~ [Laos government 1972] | 101.55,17.20 101.60,18.10 101.90,18.90 101.90,19.50 101.95,20.10 102.30,20.10 102.35,19.50 102.75,19.30 103.05,19.15 103.45,18.90 103.95,18.70 104.45,18.25 104.75,17.70 104.85,17.10 104.95,16.60 105.20,16.20 105.45,15.80
+~ Sayaboury | 101.55,17.20 101.60,18.10 101.90,18.90 101.90,19.50 101.30,20.00 100.20,20.00 99.80,19.30 100.50,17.00 101.55,17.20
+~ [Lower Mekong Laos] | 105.45,15.80 105.75,15.35 105.95,15.10 105.90,14.60 106.10,13.70 105.10,13.70 105.00,15.80 105.45,15.80
+~ [Ban Houei Sai] | 99.90,20.10 100.30,20.70 100.70,20.60 100.65,20.05 99.90,20.10
+~ Bolovens | 105.60,15.45 106.10,15.80 106.55,15.85 106.95,15.10 106.90,14.70 106.10,14.60 105.60,14.60 105.60,15.45
+~ [Phong Saly] | 100.90,22.70 102.50,22.80 103.30,20.90 102.70,20.85 101.70,20.95 101.40,21.30 100.90,22.70
+~ [Sam Neua] | 103.60,20.90 104.80,20.90 105.30,20.20 104.90,19.40 104.10,19.55 103.60,20.00 103.60,20.90
+~ [Route Coloniale 4] | 105.95,22.90 106.50,22.95 107.00,22.10 107.90,21.70 107.60,21.20 107.00,21.40 106.55,21.75 106.30,22.20 105.95,22.55 105.95,22.90
+~ [Thai country] | 101.80,23.00 103.80,23.00 104.50,21.90 104.85,21.00 104.70,20.40 103.80,20.40 102.60,21.00 101.80,22.40 101.80,23.00
+~ [Dien Bien Phu] | 103.02,21.52 103.17,21.39 103.02,21.26 102.87,21.39 103.02,21.52
+~ [Southern Red River delta] | 105.40,20.55 105.95,20.60 106.25,20.55 106.75,20.50 106.90,20.00 105.90,19.70 105.40,20.55
+~ [Red River delta] | 105.30,21.30 106.30,21.35 107.00,20.90 106.80,20.20 105.90,19.90 105.50,20.50 105.30,21.30
+~ [Northern Highlands 1954] | 107.20,15.60 108.70,15.40 109.10,14.30 108.70,13.80 108.10,14.10 107.30,14.10 107.20,15.60
+~ South | 104.00,11.30 105.80,11.90 107.00,12.50 109.80,13.40 110.20,11.50 107.50,9.70 105.00,8.00 104.00,9.00 104.00,11.30
+~ Saigon | 106.40,11.00 106.75,11.15 107.05,10.95 107.00,10.55 106.65,10.50 106.40,10.70 106.40,11.00
+~ [Saigon and Bien Hoa] | 106.20,11.20 106.75,11.30 107.35,11.05 107.35,10.30 106.70,10.30 106.30,10.55 106.20,11.20
+~ [My Tho and Can Tho] | 105.55,10.25 106.10,10.50 106.50,10.45 106.45,10.25 105.95,10.10 105.75,9.90 105.55,10.25
+~ [Long Xuyen] | 105.00,10.70 105.60,10.65 105.75,10.10 105.50,9.95 105.20,10.20 105.00,10.70
+~ [Tay Ninh War Zone C] | 105.60,11.75 106.45,11.85 106.45,11.45 106.10,11.42 105.75,11.35 105.60,11.75
+~ [War Zone D] | 106.75,11.55 107.30,11.50 107.35,11.20 106.95,11.10 106.70,11.25 106.75,11.55
+~ [Mekong delta 1964] | 104.30,10.50 105.30,11.10 106.20,11.00 106.90,10.40 106.90,9.60 105.60,9.00 104.50,8.30 104.40,9.60 104.30,10.50
+~ [Central lowlands 1964] | 106.90,16.90 107.20,16.80 108.00,16.30 108.60,15.70 109.20,14.80 109.50,13.60 109.50,12.80 109.00,12.90 108.80,13.90 108.50,14.80 107.90,15.60 107.20,16.20 106.60,16.60 106.90,16.90
+~ [Western Highlands] | 106.40,16.60 107.10,16.30 107.60,15.90 108.10,15.40 108.30,14.90 107.90,14.60 107.70,14.00 107.60,13.20 107.50,12.30 107.00,12.50 107.00,14.70 106.90,15.50 106.40,16.60
+~ [An Lao] | 108.50,15.10 108.80,14.90 108.90,14.40 108.70,14.20 108.45,14.50 108.50,15.10
+~ [A Shau] | 106.80,16.55 107.30,16.40 107.75,16.00 107.60,15.70 107.00,15.80 106.60,16.30 106.80,16.55
+~ [Khe Sanh] | 106.55,16.80 106.90,16.75 106.90,16.50 106.55,16.40 106.45,16.60 106.55,16.80
+~ [Sanctuary Ratanakiri] | 107.10,14.80 107.80,14.80 107.80,12.20 107.35,12.20 107.30,13.20 107.10,14.80
+~ [Sanctuary Fishhook] | 105.70,11.90 106.40,12.20 107.10,12.30 107.10,11.80 106.40,11.50 105.70,11.50 105.70,11.90
+~ [Sanctuary Parrot’s Beak] | 105.70,11.15 106.20,11.15 106.40,10.80 105.70,10.80 105.70,11.15
+~ [Quang Tri 1973] | 107.13,16.82 107.45,16.90 107.60,16.55 107.45,16.40 107.20,16.50 107.10,16.68 107.13,16.82
+~ [Binh Dinh 1973] | 108.70,14.75 109.30,14.85 109.40,14.00 108.80,13.90 108.75,14.40 108.70,14.75
+~ [Phuoc Long] | 106.60,12.40 107.60,12.30 107.40,11.70 107.05,11.45 106.75,11.55 106.60,12.40
+~ [16th parallel] | 16th parallel: Chinese troops to the north, British to the south | 16. Breitengrad: Chinesische Truppen im Norden, britische im Süden | 102.0,16 103.2,16 104.4,16 105.6,16 106.8,16 107.6,16 108.35,16
+name North Vietnam | |
+name South Vietnam | |
+V Vietnam
+C Vietnam | South
+F Vietnam | [Saigon and Bien Hoa]
+F Vietnam | [My Tho and Can Tho]
+C Laos
+F Cambodia
+
+= 1947-12-31 | France holds the towns, the Viet Minh the mountains | Frankreich hält die Städte, der Viet Minh die Berge
+F Vietnam
+C Vietnam | South
+V Vietnam | [Viet Bac 1950]
+F Vietnam | [Route Coloniale 4]
+C Vietnam | [Red River delta]
+V Vietnam | [Interzone V 1950]
+F Vietnam | [Saigon and Bien Hoa]
+F Vietnam | [My Tho and Can Tho]
+F Vietnam | [Long Xuyen]
+V Vietnam | [Plain of Reeds 1950]
+V Vietnam | [U Minh 1950]
+F Laos
+
+= 1950-11-03 | The French lose the border with China | Die Franzosen verlieren die Grenze zu China
+F Vietnam
+V Vietnam | [Viet Bac 1950]
+V Vietnam | [Interzone V 1950]
+V Vietnam | [Khanh Hoa 1950]
+V Vietnam | [Plain of Reeds 1950]
+V Vietnam | [Zone D 1950]
+V Vietnam | [Tay Ninh 1950]
+V Vietnam | [U Minh 1950]
+V Vietnam | [Can Tho 1950]
+F Cambodia
+V Cambodia | [Kampot 1950]
+
+= 1953-12-31 | Paratroopers hold Dien Bien Phu | Fallschirmjäger halten Điện Biên Phủ
+F Vietnam
+V Vietnam | [Thai country]
+V Vietnam | [Viet Bac 1950]
+F Vietnam | [Dien Bien Phu]
+C Vietnam | [Southern Red River delta]
+V Vietnam | [Interzone V 1950]
+V Vietnam | [Plain of Reeds 1950]
+V Vietnam | [Zone D 1950]
+V Vietnam | [U Minh 1950]
+F Laos
+V Laos | [Phong Saly]
+V Laos | [Sam Neua]
+- Cambodia
+V Cambodia | [Kampot 1950]
+
+= 1954-07-21 | Ceasefire at Geneva | Waffenstillstand von Genf
+F Vietnam
+V Vietnam | [Thai country]
+V Vietnam | [Viet Bac 1950]
+V Vietnam | [Southern Red River delta]
+V Vietnam | [Interzone V 1950]
+V Vietnam | [Northern Highlands 1954]
+V Vietnam | [Plain of Reeds 1950]
+V Vietnam | [Zone D 1950]
+V Vietnam | [Tay Ninh 1950]
+V Vietnam | [U Minh 1950]
+F Laos
+V Laos | [Phong Saly]
+V Laos | [Sam Neua]
+
+= 1955-10-26 | Two states in Vietnam | Zwei Staaten in Vietnam
+~ DMZ | Demarcation line of 1954 | Demarkationslinie von 1954 | 107.15,17.03 107.02,17.02 106.93,16.98 106.86,16.93 106.60,16.93
+name Vietnam | |
+name North Vietnam | North Vietnam | Nordvietnam
+name South Vietnam | South Vietnam | Südvietnam
+V Vietnam
+S Vietnam | [DMZ line] 100,16.93 100,7 113,7 113,17.05
+S Laos
+V Laos | [Phong Saly]
+V Laos | [Sam Neua]
+- Cambodia
+
+= 1961-05-03 | Ceasefire in Laos, rising in South Vietnam | Waffenruhe in Laos, Aufstand in Südvietnam
+~ DMZ | Demarcation line of 1954 | Demarkationslinie von 1954 | 107.15,17.03 107.02,17.02 106.93,16.98 106.86,16.93 106.60,16.93
+~ Ceasefire | Ceasefire line in Laos | Waffenstillstandslinie in Laos | 101.60,21.17 101.60,20.68 101.97,20.20 102.45,20.24 102.30,19.70 102.13,18.90 102.47,18.75 103.25,18.90 103.85,18.70 104.60,18.20 104.97,17.50 105.45,16.90 105.80,16.62 106.53,16.65
+V Vietnam
+S Vietnam | [DMZ line] 100,16.93 100,7 113,7 113,17.05
+C Vietnam | [Tay Ninh War Zone C]
+C Vietnam | [An Lao]
+C Vietnam | [Plain of Reeds 1950]
+C Vietnam | [Lower Delta 1972]
+C Vietnam | [Kien Hoa 1972]
+V Vietnam | [War Zone D]
+V Vietnam | [U Minh 1972]
+S Laos
+V Laos | [Laos line 1961] 109,16.65 109,23 101.6,23
+
+= 1964-12-31 | The Viet Cong hold much of the countryside | Der Vietcong beherrscht weite Teile des Landes
+~ DMZ | Demarcation line of 1954 | Demarkationslinie von 1954 | 107.15,17.03 107.02,17.02 106.93,16.98 106.86,16.93 106.60,16.93
+V Vietnam
+S Vietnam | [DMZ line] 100,16.93 100,7 113,7 113,17.05
+C Vietnam | [Mekong delta 1964]
+C Vietnam | [Central lowlands 1964]
+C Vietnam | [Western Highlands]
+C Vietnam | [Binh Duong 1972]
+C Vietnam | [Phuoc Tuy 1972]
+C Vietnam | [Lam Dong 1972]
+V Vietnam | [An Lao]
+V Vietnam | [A Shau]
+V Vietnam | [Tay Ninh War Zone C]
+V Vietnam | [War Zone D]
+V Vietnam | [Plain of Reeds 1950]
+V Vietnam | [U Minh 1972]
+V Vietnam | [Bac Lieu 1972]
+V Vietnam | [Kien Hoa 1972]
+S Vietnam | Hue
+S Vietnam | [Da Nang]
+S Vietnam | [Quang Ngai]
+S Vietnam | Pleiku
+S Vietnam | [Kon Tum]
+S Vietnam | [Qui Nhon]
+S Vietnam | Saigon
+S Vietnam | [My Tho and Can Tho]
+S Vietnam | [Long Xuyen]
+S Laos
+V Laos | [Laos line 1961] 109,16.65 109,23 101.6,23
+V Laos | 106.35,16.8 107.8,16.8 107.8,14.2 107.1,14.2 106.9,15.2 106.5,15.9
+- Cambodia
+V Cambodia | [Sanctuary Ratanakiri]
+V Cambodia | [Sanctuary Fishhook]
+
+= 1968-01-31 | The Tet Offensive | Die Tet-Offensive
+~ DMZ | Demarcation line of 1954 | Demarkationslinie von 1954 | 107.15,17.03 107.02,17.02 106.93,16.98 106.86,16.93 106.60,16.93
+V Vietnam
+S Vietnam | [DMZ line] 100,16.93 100,7 113,7 113,17.05
+C Vietnam | [Mekong delta 1964]
+C Vietnam | [Central lowlands 1964]
+C Vietnam | [Western Highlands]
+C Vietnam | [Binh Duong 1972]
+C Vietnam | [Phuoc Tuy 1972]
+V Vietnam | [A Shau]
+C Vietnam | [Khe Sanh]
+V Vietnam | [Tay Ninh War Zone C]
+V Vietnam | [War Zone D]
+V Vietnam | [U Minh 1972]
+S Vietnam | [Da Nang]
+S Vietnam | [Quang Ngai]
+S Vietnam | [Qui Nhon]
+S Vietnam | [Long Xuyen]
+C Vietnam | Saigon
+V Laos
+S Laos | [Laos government 1972] 104.8,15.8 104.3,17.2 103.2,18 101.5,17
+S Laos | Sayaboury
+S Laos | [Ban Houei Sai]
+S Laos | [Lower Mekong Laos]
+S Laos | Bolovens
+- Cambodia
+V Cambodia | [Sanctuary Ratanakiri]
+V Cambodia | [Sanctuary Fishhook]
+V Cambodia | [Sanctuary Parrot’s Beak]
+
+= 1970-08-31 | The war spreads through Cambodia | Der Krieg erfasst Kambodscha
+~ DMZ | Demarcation line of 1954 | Demarkationslinie von 1954 | 107.15,17.03 107.02,17.02 106.93,16.98 106.86,16.93 106.60,16.93
+V Vietnam
+S Vietnam | [DMZ line] 100,16.93 100,7 113,7 113,17.05
+C Vietnam | [Western Highlands]
+C Vietnam | [An Lao]
+C Vietnam | [Lower Delta 1972]
+C Vietnam | [War Zone D]
+C Vietnam | [Kien Hoa 1972]
+V Vietnam | [A Shau]
+V Vietnam | [U Minh 1972]
+V Laos
+S Laos | [Laos government 1972] 104.8,15.8 104.3,17.2 103.2,18 101.5,17
+S Laos | Sayaboury
+S Laos | [Ban Houei Sai]
+S Laos | [Lower Mekong Laos]
+C Laos | Bolovens
+S Cambodia
+V Cambodia | [North-east 1970]
+V Cambodia | [Cardamoms 1970]
+V Cambodia | [Kompong Thmar 1970]
+V Cambodia | [Prey Veng 1970]
+V Cambodia | [Svay Rieng 1970]
+V Cambodia | [Takeo 1970]
+
+= 1972-06-06 | The Easter Offensive | Die Osteroffensive
+~ DMZ | Demarcation line of 1954 | Demarkationslinie von 1954 | 107.15,17.03 107.02,17.02 106.93,16.98 106.86,16.93 106.60,16.93
+name Cambodia | Khmer Republic | Khmer-Republik
+V Vietnam
+S Vietnam | [DMZ line] 100,16.93 100,7 113,7 113,17.05
+- Vietnam | [Western Quang Nam 1972]
+- Vietnam | [Upper Kontum 1972]
+- Vietnam | [Southern Highlands 1972]
+- Vietnam | [Binh Tuy 1972]
+- Vietnam | [Plain of Reeds 1972]
+C Vietnam | [Coast 1972]
+C Vietnam | [Highlands 1972]
+- Vietnam | [Phu Bon 1972]
+C Vietnam | [Ban Me Thuot 1972]
+C Vietnam | [Cam Ranh 1972]
+C Vietnam | [Binh Duong 1972]
+C Vietnam | [Phuoc Tuy 1972]
+C Vietnam | [Chau Doc 1972]
+C Vietnam | [Lower Delta 1972]
+V Vietnam | [Central 1972]
+V Vietnam | [Phu Yen 1972]
+V Vietnam | [Border 1972]
+V Vietnam | [Zone D 1972]
+V Vietnam | [Lam Dong 1972]
+V Vietnam | [U Minh 1972]
+V Vietnam | [Bac Lieu 1972]
+V Vietnam | [Kien Hoa 1972]
+V Vietnam | [Ha Tien 1972]
+S Vietnam | Hue
+S Vietnam | [Da Nang]
+S Vietnam | [Quang Ngai]
+S Vietnam | Pleiku
+S Vietnam | [Kon Tum]
+S Vietnam | [Qui Nhon]
+S Vietnam | [Ban Me Thuot]
+S Vietnam | [An Loc]
+V Laos
+S Laos | [Laos government 1972] 104.8,15.8 104.3,17.2 103.2,18 101.5,17
+C Laos | Sayaboury
+S Laos | [Ban Houei Sai]
+C Laos | [Lower Mekong Laos]
+V Cambodia
+C Cambodia | [Centre 1972]
+C Cambodia | [Odong 1972]
+S Cambodia | [Battambang 1972]
+S Cambodia | [Kompong Som 1972]
+C Cambodia | [Kampot 1972]
+S Cambodia | [Phnom Penh 1972]
+- Cambodia | [Mondolkiri 1972]
+- Cambodia | [Preah Vihear 1972]
+- Cambodia | [Kompong Thom 1972]
+- Cambodia | [Cardamoms 1972]
+- Cambodia | [Oddar Meanchey 1972]
+- Cambodia | [Pailin 1972]
+
+= 1973-01-28 | Ceasefire of Paris | Waffenstillstand von Paris
+~ DMZ | Demarcation line of 1954 | Demarkationslinie von 1954 | 107.15,17.03 107.02,17.02 106.93,16.98 106.86,16.93 106.60,16.93
+V Vietnam
+S Vietnam | [DMZ line] 100,16.93 100,7 113,7 113,17.05
+- Vietnam | [Upper Kontum 1972]
+- Vietnam | [Southern Highlands 1972]
+C Vietnam | [Lower Delta 1972]
+C Vietnam | [Binh Duong 1972]
+C Vietnam | [Lam Dong 1972]
+V Vietnam | [Central 1972]
+V Vietnam | [Western Quang Nam 1972]
+V Vietnam | [Border 1972]
+V Vietnam | [Zone D 1972]
+V Vietnam | [U Minh 1972]
+S Vietnam | [Quang Tri 1973]
+S Vietnam | Hue
+S Vietnam | [Binh Dinh 1973]
+S Vietnam | [Kon Tum]
+S Vietnam | [An Loc]
+S Vietnam | [Ban Me Thuot 1972]
+
+= 1975-01-07 | Phước Long falls | Phước Long fällt
+~ DMZ | Demarcation line of 1954 | Demarkationslinie von 1954 | 107.15,17.03 107.02,17.02 106.93,16.98 106.86,16.93 106.60,16.93
+V Vietnam
+S Vietnam | [DMZ line] 100,16.93 100,7 113,7 113,17.05
+- Vietnam | [Upper Kontum 1972]
+- Vietnam | [Southern Highlands 1972]
+C Vietnam | [Lower Delta 1972]
+C Vietnam | [Binh Duong 1972]
+C Vietnam | [Lam Dong 1972]
+V Vietnam | [Central 1972]
+V Vietnam | [Western Quang Nam 1972]
+V Vietnam | [Border 1972]
+V Vietnam | [Phuoc Long]
+V Vietnam | [Zone D 1972]
+V Vietnam | [U Minh 1972]
+S Vietnam | [Quang Tri 1973]
+S Vietnam | Hue
+S Vietnam | [Binh Dinh 1973]
+S Vietnam | [Kon Tum]
+S Vietnam | [An Loc]
+S Vietnam | [Ban Me Thuot 1972]
+V Cambodia
+S Cambodia | [Battambang 1972]
+S Cambodia | [Kompong Som 1972]
+V Cambodia | [Kampot 1972]
+S Cambodia | [Phnom Penh 1972]
+
+= 1975-03-31 | The Highlands and Da Nang are lost | Das Hochland und Da Nang sind verloren
+~ March | Limit of the North Vietnamese advance | Grenze des nordvietnamesischen Vormarschs | 109.35,13.60 108.95,12.90 108.60,12.55 108.35,12.15 107.90,11.80 107.60,11.35 107.20,11.30 106.80,11.45 106.45,11.45 105.80,11.35
+V Vietnam
+S Vietnam | March 100,11.35 100,7 113,7 113,13.6
+C Vietnam | [Lower Delta 1972]
+V Vietnam | [U Minh 1972]
+V Cambodia
+S Cambodia | [Battambang 1972]
+S Cambodia | [Phnom Penh 1972]
+S Cambodia | 103.3,10.4 103.9,10.4 103.8,10.9 103.4,10.9
+
+= 1975-04-17 | Phnom Penh falls, Xuân Lộc holds out | Phnom Penh fällt, Xuân Lộc hält stand
+~ April | Limit of the North Vietnamese advance | Grenze des nordvietnamesischen Vormarschs | 108.60,11.10 108.10,11.20 107.70,11.10 107.30,11.02 107.05,11.15 106.80,11.20 106.45,11.38 106.10,11.42 105.80,11.35
+name Cambodia | Cambodia | Kambodscha
+V Vietnam
+S Vietnam | April 100,11.35 100,7 113,7 113,11.1
+C Vietnam | [Lower Delta 1972]
+V Vietnam | [U Minh 1972]
+V Cambodia
+
+= 1975-04-30 | Saigon falls | Saigon fällt
+name North Vietnam | |
+name South Vietnam | |
+name Vietnam | Vietnam | Vietnam
+V Vietnam
+
+= 1975-12-02 | Laos becomes a people’s republic | Laos wird Volksrepublik
+V Laos
