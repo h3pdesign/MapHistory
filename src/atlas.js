@@ -744,7 +744,7 @@ export function createAtlas(){
         return [()=>below(ctx,view),()=>frost.base(ctx,view),...base,()=>view.roads(ctx),()=>{waters.base(ctx,view);wall.base(ctx,view);greatwall.base(ctx,view);if(marked)highlight(ctx,view,view.marks,marked)},()=>frost.places(ctx,view,boxes),...places,()=>{tracks.places(ctx,view,boxes);ways.places(ctx,view,boxes);wall.places(ctx,view,boxes);greatwall.places(ctx,view,boxes);waters.places(ctx,view,boxes)}]
       }
       if(turning){
-        turner.update(view,dpr,shows,boxes,parts)
+        if(turner.update(view,dpr,shows,boxes,parts))again()
         relief(turner.shown())
         return
       }
