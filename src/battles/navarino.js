@@ -63,7 +63,7 @@ IHS|1|60|Ihsania~Ihsanije||64||||ft3 mt3.4 z4||yellow1|ihsania
 0 706 526 198; 9 706 526 198
 SUR|1|60|Surya||56||||zt3.7 mt4.2 f5||yellow2|burnt
 0 719 464 185; 9 719 464 185
-EGF|1|frigate|Egyptian frigate~Ägyptische Fregatte||50||||mt4||yellow1|sunk
+EGF|1|frigate|Eighth Ottoman frigate~Achte osmanische Fregatte||48||||mt4||yellow1|sunk
 0 718 408 173; 9 718 408 173
 GUE|1|60|Guerrière|Admiral Moharrem Bey|60||||z3.1 m3.4 ft3.6||yellow1|moharrem
 0 704 346 160; 9 704 346 160
@@ -77,21 +77,21 @@ FEV|1|60|Fevz Nusrat~Fews Nusrat||64||||mt3.4 z3.8 f4.4||yellow1|sunk
 0 527 210 89; 9 527 210 89
 KAI|1|60|Ka’id Zafer~Kaid Safer||64||||m3.8 z4.2||red1|blown
 0 478 219 71; 9 478 219 71
-KEY|1|60|Keywan Bahri~Keiwan Bahri||48||||ft3.6 m4.3||yellow2|burnt
+KEY|1|60|Fifth Ottoman frigate~Fünfte osmanische Fregatte||48||||ft3.6 m4.3||yellow2|burnt
 0 432 243 54; 9 432 243 54
-FEY|1|60|Feyz Mi’raj~Feis Miradsch||48||||z3.9 mt4.5||red1|sunk
+FEY|1|60|Sixth Ottoman frigate~Sechste osmanische Fregatte||48||||z3.9 mt4.5||red1|sunk
 0 393 280 39; 9 393 280 39
-MEJ|1|60|Mejra Zafer~Medschra Safer||48||||m4.6 f5.2||yellow1|blown
+MEJ|1|60|Seventh Ottoman frigate~Siebte osmanische Fregatte||48||||m4.6 f5.2||yellow1|blown
 0 365 325 25; 9 365 325 25
-OFA|1|frigate|First Ottoman frigate~Erste osmanische Fregatte||44||||mt4 z4.5||yellow1|sunk
+OFA|1|frigate|First Ottoman frigate~Erste osmanische Fregatte||48||||mt4 z4.5||yellow1|sunk
 0 348 373 14; 9 348 373 14
-OFB|1|frigate|Second Ottoman frigate~Zweite osmanische Fregatte||44||||m5||red1|blown
+OFB|1|frigate|Second Ottoman frigate~Zweite osmanische Fregatte||48||||m5||red1|blown
 0 340 424 3; 9 340 424 3
-OFC|1|frigate|Third Ottoman frigate~Dritte osmanische Fregatte||44||||mt3.6 f4.3||yellow2|burnt
+OFC|1|frigate|Sultana||56||||mt3.6 f4.3||yellow2|sultana
 0 343 480 352; 9 343 480 352
-OFD|1|frigate|Fourth Ottoman frigate~Vierte osmanische Fregatte||44||||z5 mt5.2||red1|blown
+OFD|1|frigate|Third Ottoman frigate~Dritte osmanische Fregatte||48||||z5 mt5.2||red1|blown
 0 355 530 341; 9 355 530 341
-OFE|1|frigate|Fifth Ottoman frigate~Fünfte osmanische Fregatte||44||||mt4.8||yellow1|afloat
+OFE|1|frigate|Fourth Ottoman frigate~Vierte osmanische Fregatte||48||||mt4.8||yellow1|afloat
 0 376 575 329; 9 376 575 329
 COA|1|corvette|First corvette~Erste Korvette||22||||mt5||yellow1|sunk
 0 744 552 201; 9 744 552 201
@@ -177,6 +177,7 @@ const fates={
   rfrig:['Comes in with the last ships','Läuft mit den letzten Schiffen ein'],
   capitan:['Shot to pieces by the Asia, drifts away as a wreck','Von der Asia zusammengeschossen, treibt als Wrack ab'],
   moharrem:['Moharrem Bey sends word that he will not fire. When an interpreter is shot at her side, the Asia destroys her','Moharrem Bey lässt ausrichten, er werde nicht schießen. Als an ihrer Bordwand ein Dolmetscher erschossen wird, zerstört die Asia sie'],
+  sultana:['Strikes her flag to the Armide, whose captain hoists the British flag beside the French one in honour of the Talbot. Burns out later','Streicht die Flagge vor der Armide, deren Kapitän zu Ehren der Talbot die britische neben der französischen Flagge setzt. Brennt später aus'],
   tahir:['Flagship of Tahir Pasha, commander of the fleet. Dismasted, but still afloat','Flaggschiff von Tahir Pascha, dem Befehlshaber der Flotte. Entmastet, aber noch schwimmfähig'],
   ihsania:['Burns opposite the Sirène and blows up','Brennt der Sirène gegenüber und fliegt in die Luft'],
   blown:['Burns and blows up','Brennt und fliegt in die Luft'],
@@ -241,9 +242,9 @@ export default seaBattle({
     [['French','Franzosen'],['3 ships of the line, 2 frigates and 2 schooners','3 Linienschiffe, 2 Fregatten und 2 Schoner'],['43 killed, about 140 wounded','43 Tote, etwa 140 Verwundete']],
     [['Russians','Russen'],['4 ships of the line, 4 frigates','4 Linienschiffe, 4 Fregatten'],['59 killed, 139 wounded','59 Tote, 139 Verwundete']]],
   notes:[
-    ['Allied ships, commanders and losses follow the table of Clowes; its wounded add up to one less for the British. The strength of the other side is uncertain, the lists run from 60 to 90 ships. Here 44 are shown, among them all whose names are known.','Verbündete Schiffe, Kommandanten und Verluste folgen der Tabelle von Clowes; seine Zahlen der britischen Verwundeten ergeben einen weniger. Die Stärke der Gegenseite ist unsicher, die Listen reichen von 60 bis 90 Schiffen. Hier sind 44 gezeigt, darunter alle, deren Namen bekannt sind.'],
-    ['The order of the Ottoman and Egyptian ships and the end of most of them are assumed. Only the three flagships and the Ihsania are described by name. The horseshoe is drawn after the accounts, not measured.','Die Reihenfolge der osmanischen und ägyptischen Schiffe und das Ende der meisten sind angenommen. Nur die drei Flaggschiffe und die Ihsania werden mit Namen beschrieben. Das Hufeisen ist nach den Berichten gezeichnet, nicht vermessen.'],
+    ['Allied ships, commanders and losses follow the table of Clowes; its wounded add up to one less for the British. The strength of the other side is uncertain, the lists run from 60 to 90 ships. Here 44 are shown. The names follow an order of battle in the Russian magazine “Battles” and Troude, who counts 3 ships of the line, 4 Egyptian frigates of 64 guns and 15 others of 48; ships named only on Wikipedia are numbered.','Verbündete Schiffe, Kommandanten und Verluste folgen der Tabelle von Clowes; seine Zahlen der britischen Verwundeten ergeben einen weniger. Die Stärke der Gegenseite ist unsicher, die Listen reichen von 60 bis 90 Schiffen. Hier sind 44 gezeigt. Die Namen folgen einer Schlachtordnung in der russischen Zeitschrift „Schlachten“ und Troude, der 3 Linienschiffe, 4 ägyptische Fregatten zu 64 und 15 weitere zu 48 Geschützen zählt; Schiffe, deren Namen nur Wikipedia nennt, sind nummeriert.'],
+    ['The order of the Ottoman and Egyptian ships and the end of most of them are assumed. Only the three flagships, the Ihsania and the Sultana are described by name. The horseshoe is drawn after the accounts, not measured.','Die Reihenfolge der osmanischen und ägyptischen Schiffe und das Ende der meisten sind angenommen. Nur die drei Flaggschiffe, die Ihsania und die Sultana werden mit Namen beschrieben. Das Hufeisen ist nach den Berichten gezeichnet, nicht vermessen.'],
     ['Coast and hills are those of today without the harbour mole. The forts are drawn as simple batteries. 3D ships are typical of their rate, the colours of most sides are assumed.','Küste und Hügel sind die von heute ohne die Hafenmole. Die Festungen sind als einfache Batterien gezeichnet. Die 3D-Schiffe sind typisch für ihre Größe, die Farben der meisten Bordwände angenommen.']
   ],
-  links:[['Clowes, The Royal Navy, vol. 6','https://archive.org/details/royalnavyhistory06clowuoft'],['Battle of Navarino','https://en.wikipedia.org/wiki/Battle_of_Navarino']]
+  links:[['Clowes, The Royal Navy, vol. 6','https://archive.org/details/royalnavyhistory06clowuoft'],['Troude, Batailles navales de la France, vol. 4','https://archive.org/details/bub_gb_3cRCAAAAYAAJ'],['Codrington, Memoir, vol. 2','https://archive.org/details/memoiroflifeofad02codruoft'],['Bogdanovitch, La bataille de Navarin','https://archive.org/details/labatailledenav00bogdgoog']]
 })
