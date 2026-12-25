@@ -52,12 +52,18 @@ const since=y=>y<0?[`from ${-y} BCE`,`ab ${-y} v. Chr.`]:[`from ${y} CE`,`ab ${y
 const overlap=(first,last,years)=>first<=years[1]&&last>=years[0]
 
 // The years whose roads a view shows, or nothing where a view of all maps covers most of history.
+const reach={p:[-3807,900],r:[-312,1500],m:[900,1850],c:[1632,1950]}
 export function window(years,theme){
   if(!years)return theme?.year===undefined?null:[theme.year,theme.year]
   if(years[1]-years[0]>LONG&&!theme?.id)return null
   // The timeline can reach beyond the time of a map.
   const last=Math.max(years[0],Math.min(years[1],theme?.span?.[1]??years[1]))
   return [Math.max(years[0],last-REACH),last]
+}
+// Whether any road shows in these years.
+export function visible(years,theme){
+  const shown=window(years,theme)
+  return Boolean(shown)&&shown[0]<=1950&&shown[1]>=reach.p[0]
 }
 export function unpack({about,roads},unit){
   return roads.map(row=>({period:row[0],rank:row[1],course:row[2],first:row[3],last:row[4],card:about[row[5]],...shape(row.slice(6),unit)}))
@@ -279,7 +285,6 @@ export function roads(draw){
     }
     return box
   }
-  const reach={p:[-3807,900],r:[-312,1500],m:[900,1850],c:[1632,1950]}
   // A button for each period of roads within the map in use.
   function controls(host,api,{box=[-180,-90,180,90],span=[-1e5,1e5]}){
     if(span[0]>1950||span[1]<reach.p[0]||box[0]>40||box[2]<-10||box[1]>65||box[3]<25)return

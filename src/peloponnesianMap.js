@@ -97,5 +97,5 @@ export function peloponnesianMap(draw){
     war.controls(host,api)
   }
   // ownNames: over the plan of a city, places keeps the names of the siege.
-  return {load:()=>Promise.all([war.load(),siege.load()]),base,places,controls,ownNames:true,controlsFirst:true}
+  return {load:()=>Promise.all([war.load(),siege.load()]),base,places,controls,ownNames:true}
 }

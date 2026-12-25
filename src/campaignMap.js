@@ -268,7 +268,7 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
   function controls(host,api,{only,guests=[]}={}){
     const german=Number(language==='de'),make=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text})
     const list=make('div'),key=make('div'),heading=make('div',data.title?.[german]||(german?'Feldzüge':'Campaigns'))
-    heading.className='atlasHeading';list.className='campaigns';key.className='campaignKey'
+    heading.className='atlasHeading';list.className='campaigns';key.className='campaignKey routeKey'
     const team=[self,...guests.map(([map])=>map)]
     const offers=[[self,only],...guests].flatMap(([map,ids])=>map.campaigns(ids).map(campaign=>[campaign,map]))
     if(guests.length)offers.sort((a,b)=>a[0].years[0]-b[0].years[0])
