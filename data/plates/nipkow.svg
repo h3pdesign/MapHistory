@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 1130"><style>path,circle,rect{fill:none;stroke:#1c1c1c;stroke-width:2}.h{stroke-width:1}.b{fill:#1c1c1c}.d{stroke-dasharray:7 5}text{font:italic 21px Georgia,serif;fill:#1c1c1c}.s{font-size:17px}</style><rect x="0" y="0" width="640" height="1130" style="fill:#fff;stroke:none"/>
+<circle cx="320" cy="205" r="170"/><circle cx="320" cy="205" r="6"/>
+<path class="h d" d="M167.3 184.9 L179.2 146.7 L200.3 113.2 L229.1 86.5 L263.5 68.5 L300.9 60.1 L338.9 61.6 L374.7 72.8 L406.1 92.8 L431.0 119.8 L447.8 152.1 L455.6 187.1 L454.1 222.6 L443.5 256.1 L424.8 285.4 L399.5 308.5 L369.3 324.1 L336.6 331.3 L303.6 329.7 L272.4 319.8 L245.3 302.3 L223.9 278.7 L209.5 250.8 L203.0 220.4"/>
+<circle class="b" cx="167.3" cy="184.9" r="3.2"/>
+<circle class="b" cx="179.2" cy="146.7" r="3.2"/>
+<circle class="b" cx="200.3" cy="113.2" r="3.2"/>
+<circle class="b" cx="229.1" cy="86.5" r="3.2"/>
+<circle class="b" cx="263.5" cy="68.5" r="3.2"/>
+<circle class="b" cx="300.9" cy="60.1" r="3.2"/>
+<circle class="b" cx="338.9" cy="61.6" r="3.2"/>
+<circle class="b" cx="374.7" cy="72.8" r="3.2"/>
+<circle class="b" cx="406.1" cy="92.8" r="3.2"/>
+<circle class="b" cx="431.0" cy="119.8" r="3.2"/>
+<circle class="b" cx="447.8" cy="152.1" r="3.2"/>
+<circle class="b" cx="455.6" cy="187.1" r="3.2"/>
+<circle class="b" cx="454.1" cy="222.6" r="3.2"/>
+<circle class="b" cx="443.5" cy="256.1" r="3.2"/>
+<circle class="b" cx="424.8" cy="285.4" r="3.2"/>
+<circle class="b" cx="399.5" cy="308.5" r="3.2"/>
+<circle class="b" cx="369.3" cy="324.1" r="3.2"/>
+<circle class="b" cx="336.6" cy="331.3" r="3.2"/>
+<circle class="b" cx="303.6" cy="329.7" r="3.2"/>
+<circle class="b" cx="272.4" cy="319.8" r="3.2"/>
+<circle class="b" cx="245.3" cy="302.3" r="3.2"/>
+<circle class="b" cx="223.9" cy="278.7" r="3.2"/>
+<circle class="b" cx="209.5" cy="250.8" r="3.2"/>
+<circle class="b" cx="203.0" cy="220.4" r="3.2"/>
+<text x="176" y="190" class="s">1</text><text x="213" y="224" class="s">24</text><text x="316" y="190">T</text><text x="530" y="60">Fig. 1</text>
+<text x="60" y="450">Fig. 2</text>
+<path d="M317 420V742H327V420Z"/>
+<path d="M250 565H317 M250 573H317 M327 565H402 M327 573H402"/><path d="M160 555H250V583H130Q160 575 160 555Z M402 555H480L462 569L480 583H402Z"/><path d="M362 545V593 M356 545H368 M356 593H368"/><path class="h" d="M356 551H368 M356 557H368 M356 581H368 M356 587H368"/>
+<text x="275" y="552">J</text><text x="334" y="450">T</text>
+<path d="M150 690H317 M150 728H317 M327 690H455 M327 728H455"/><path d="M150 690Q138 709 150 728Q160 709 150 690Z"/><path d="M340 692Q326 709 340 726Q352 709 340 692Z"/><path d="M455 684V734H470Q486 709 470 684Z"/><path class="h" d="M460 690V728 M465 688V730 M470 688V730"/>
+<path class="h" d="M60 709H150"/><path class="h" d="M150 696L317 709 M150 722L317 709"/><path class="b" d="M96 704L108 709L96 714Z"/><text x="46" y="700" class="s"></text><text x="488" y="694">S</text>
+<path d="M478 700Q505 716 490 752Q470 782 380 790H303 M474 722Q488 740 474 752Q440 774 380 780Q350 800 300 808"/>
+<circle cx="280" cy="790" r="22"/><path d="M274 778V802 M286 783V797"/><text x="272" y="757">B</text>
+<path d="M258 790H226L190 1000Q186 1015 205 1026 M300 808Q250 822 240 824L206 1000Q203 1010 218 1018"/>
+<text x="60" y="900">Fig. 3</text><path d="M394 880V1092H404V880Z"/><text x="412" y="900">T</text>
+<path d="M130 1030H394 M130 1072H394 M404 1030H560 M404 1072H560"/><path d="M130 1030Q116 1051 130 1072Q142 1051 130 1030Z"/>
+<path d="M160 1030H200V1072H160Z M160 1072L200 1030 M335 1030H375V1072H335Z M335 1072L375 1030"/><path d="M215 1034H320V1068H215Z"/>
+<circle class="h" cx="218" cy="1022" r="4"/><circle class="h" cx="218" cy="1080" r="4"/>
+<circle class="h" cx="226" cy="1022" r="4"/><circle class="h" cx="226" cy="1080" r="4"/>
+<circle class="h" cx="234" cy="1022" r="4"/><circle class="h" cx="234" cy="1080" r="4"/>
+<circle class="h" cx="242" cy="1022" r="4"/><circle class="h" cx="242" cy="1080" r="4"/>
+<circle class="h" cx="250" cy="1022" r="4"/><circle class="h" cx="250" cy="1080" r="4"/>
+<circle class="h" cx="258" cy="1022" r="4"/><circle class="h" cx="258" cy="1080" r="4"/>
+<circle class="h" cx="266" cy="1022" r="4"/><circle class="h" cx="266" cy="1080" r="4"/>
+<circle class="h" cx="274" cy="1022" r="4"/><circle class="h" cx="274" cy="1080" r="4"/>
+<circle class="h" cx="282" cy="1022" r="4"/><circle class="h" cx="282" cy="1080" r="4"/>
+<circle class="h" cx="290" cy="1022" r="4"/><circle class="h" cx="290" cy="1080" r="4"/>
+<circle class="h" cx="298" cy="1022" r="4"/><circle class="h" cx="298" cy="1080" r="4"/>
+<circle class="h" cx="306" cy="1022" r="4"/><circle class="h" cx="306" cy="1080" r="4"/>
+<circle class="h" cx="314" cy="1022" r="4"/><circle class="h" cx="314" cy="1080" r="4"/>
+<path d="M205 1026L218 1022 M218 1018V1022"/><path d="M560 1030Q548 1051 560 1072Q573 1051 560 1030Z"/><path d="M596 1036Q580 1051 596 1066 M594 1036Q604 1051 594 1066"/><circle class="b" cx="592" cy="1051" r="3"/>
+<path class="h" d="M70 1051H128"/><path class="b" d="M96 1046L108 1051L96 1056Z"/><circle cx="58" cy="1051" r="8"/><path class="h" d="M58 1036V1030 M58 1066V1072 M43 1051H37 M47 1040L43 1036 M47 1062L43 1066 M69 1040L73 1036 M69 1062L73 1066"/>
+<text x="172" y="1100">N</text><text x="347" y="1100">N</text><text x="260" y="1058">F</text><text x="586" y="1092">A</text></svg>

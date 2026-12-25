@@ -28,33 +28,22 @@
 .inventionGallery footer{display:flex;justify-content:space-between;gap:8px;padding:10px 18px;border-top:1px solid var(--line)}
 #atlas .inventionGallery footer button{min-height:40px;padding:0 13px;border:1px solid var(--edge)}
 #atlas .inventionGallery footer [data-map]{background:var(--fill);border-color:var(--accent);color:#fff}
-#atlas .galleryOne .lifePage{max-width:1040px;display:grid;grid-template-columns:minmax(200px,300px) minmax(0,1fr);gap:20px 40px;align-items:start;padding-top:12px}
-.lifePage>div{display:grid;gap:12px;min-width:0}
-#atlas .lifePage .inventionDrawing img{width:100%;height:auto;max-height:none;border-radius:8px}
-#atlas .lifePage h2{font-size:32px;line-height:1.15}
-#atlas .lifePage p{font-size:15px;line-height:1.6}
-#atlas .placeBody .lifePage section{display:block;margin:8px 0 0;padding:0;border:0}
-#atlas .lifePage h3{margin:0 0 10px;font-family:inherit;font-size:14px;font-weight:650;letter-spacing:0}
-.lifeStations>div{display:grid;grid-template-columns:84px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--line);font-size:13px}
-.lifeStations span,.lifeEntries>div>span{color:var(--muted);font-variant-numeric:tabular-nums}
-.lifeEntries>div{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:4px 12px;padding:14px 0;border-top:1px solid var(--line)}
-.lifeEntries>div>span{padding-top:1px;font-size:13px}
-.lifeEntries strong{font-size:15px}
-#atlas .lifeEntries p{margin:4px 0 9px;font-size:14px;line-height:1.55}
-#atlas .lifeEntries button{height:32px;min-height:0;padding:0 10px;border:1px solid var(--edge);font-size:12.5px}
-.lifeEntries img{width:132px;height:84px;object-fit:contain;background:#fff}
+#atlas .galleryOne .lifePage{display:grid;gap:26px 44px;max-width:1240px}
+#atlas .lifePage :is(.personText>p,.personWorks p,.lifeWorks p){margin-bottom:12px}
+#atlas .lifePage h2{margin:0 0 14px;font:normal 32px/1.15 var(--serif)}
+#atlas .lifePage .personText>p{font-size:15px;line-height:1.6}
+#atlas .lifePage h3{margin:0 0 13px;font-family:inherit;font-size:14px;font-weight:650;letter-spacing:0}
+#atlas .galleryOne .lifePage section{max-width:none;margin:0 0 18px;padding:0;border:0}
+#atlas .lifePage .portrait figcaption{margin-top:7px;font-size:12px;color:var(--muted)}
+.lifeDrawings,.lifeWorks{display:grid;gap:22px}
+.lifeDrawings h3,.lifeWorks h3{margin-bottom:-8px!important}
+.lifeWorks{gap:14px}
 #atlas .lifeLinks button{display:grid;grid-template-columns:52px minmax(0,1fr);justify-content:start;gap:12px;width:100%;padding:9px 0;border:0;border-top:1px solid var(--line);border-radius:0;text-align:left}
 .lifeLinks :is(img,i){width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:var(--tint)}
 .lifeLinks span{display:grid;gap:2px}
 #atlas .placeBody .lifeLinks small{padding:0;font-weight:450;color:var(--muted)}
 #atlas .lifeSources :is(a,small){display:block;margin:4px 0}
 @media(max-width:650px){
-  #atlas .galleryOne .lifePage{grid-template-columns:minmax(0,1fr)}
-  #atlas .lifePage .inventionDrawing img{width:min(210px,60%)}
-  #atlas .lifePage h2{font-size:27px}
-  .lifeEntries>div{grid-template-columns:62px minmax(0,1fr)}
-  .lifeEntries img{grid-column:2}
-
   #atlas .inventionGallery[open]{width:100vw;height:100dvh;border-radius:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
   .galleryWall{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:12px}
   .galleryTabs{padding:10px 12px 8px}
