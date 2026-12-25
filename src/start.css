@@ -4,7 +4,7 @@
 #start .page{flex:1;min-height:0;overflow:auto}
 #start .wrap{width:min(1240px,100% - 48px);margin-inline:auto}
 .hero{color:#fff;background:linear-gradient(90deg,#0c2b32 0,#0c2b32f5 34%,#0c2b32a8 62%,#0c2b3240),url(/start/header.webp) 60% 45%/cover #0c2b32}
-.hero .wrap{padding:52px 0 40px}
+.hero .wrap{padding:42px 0 32px}
 .hero h1{max-width:620px;margin:0;font:normal 46px/1.1 var(--serif);letter-spacing:-1px;text-wrap:balance}
 .hero p{max-width:520px;margin:14px 0 26px;font-size:16px;line-height:1.55;color:#dfe9e7}
 .hero form{display:flex;flex-direction:row;align-items:center;gap:0;width:min(480px,100%);height:48px;padding:0 5px 0 15px;background:#fff;border-radius:11px;color:var(--text);box-shadow:var(--floating)}
@@ -13,43 +13,57 @@
 .hero input{flex:1;min-width:0;height:100%;padding:0 11px;border:0;outline:0;background:none;font-size:15px}
 .hero form button{height:38px;padding:0 18px;background:var(--accent);color:#fff}
 .hero form button:hover{background:var(--accent-deep)}
-.hero dl{display:flex;flex-wrap:wrap;gap:16px 40px;margin:34px 0 0}
+.hero dl{display:flex;flex-wrap:wrap;gap:16px 40px;margin:28px 0 0}
 .hero dl div{display:flex;flex-direction:column-reverse;gap:3px}
 .hero dt{font-size:13px;color:#c9d8d5}
 .hero dd{margin:0;font-size:21px;font-weight:640;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
-.sectionCards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;padding:34px 0 30px}
-.sectionCards section{grid-column:span 2;display:flex;flex-direction:column;padding:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-/* History lists every map and keeps growing, so it has a row of its own and never stretches another card. */
-.sectionCards .history{grid-column:1/-1}
-.history .cover{position:relative;height:260px}
-.history .cover img{position:absolute;inset:0}
-.sectionCards :is(.research,.genealogy){grid-column:1/-1;flex-direction:row}
-:is(.research,.genealogy) .cover{flex:0 0 38%;height:auto}
-.research .cover img{object-position:50% 45%}
-:is(.research,.genealogy) .about{flex:1;padding:26px 30px 28px}
-.kicker{margin-bottom:7px;font-size:12.5px;font-weight:620;color:var(--accent)}
-#start .research h2{font:normal 25px/1.2 var(--serif)}
-#start .question{margin:9px 0 0;font-size:15px;font-weight:570;color:var(--text)}
-.cover{display:block;height:150px;overflow:hidden;background:var(--night)}
+.sectionCards{display:flex;flex-direction:column;gap:20px;padding:28px 0 26px}
+.sectionCards section{padding:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cover{display:block;overflow:hidden;background:var(--night)}
 .cover img{display:block;width:100%;height:100%;object-fit:cover}
 .battles .cover img{filter:var(--map-tone)}
-.about{padding:20px 22px 22px}
 #start h2{height:auto;font-size:18px;letter-spacing:-.35px}
 #start h2 a{display:flex;align-items:center;gap:8px;color:var(--text);text-decoration:none}
 #start h2 a:hover{color:var(--accent)}
-#start h2 svg{width:17px;height:17px;color:var(--accent);transition:transform .15s}
+#start h2 svg{flex:none;width:17px;height:17px;color:var(--accent);transition:transform .15s}
 #start h2 a:hover svg{transform:translateX(3px)}
-.about p{margin:7px 0 16px;font-size:13.5px;line-height:1.55;color:var(--muted)}
-.about h3{margin:0;padding-top:13px;border-top:1px solid var(--line);font-size:12px;font-weight:600;color:var(--muted)}
-.about ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;margin:5px 0 12px;padding:0;list-style:none}
-.about p+ul{padding-top:9px;border-top:1px solid var(--line)}
-.about ul:last-child{margin-bottom:0}
-.history ul{grid-template-columns:repeat(6,minmax(0,1fr))}
-.expeditions ul:last-child,:is(.research,.genealogy) ul{grid-template-columns:repeat(3,minmax(0,1fr))}
-.maps ul{grid-template-columns:minmax(0,1fr)}
-.about li a{display:block;padding:6px 0;font-size:13.5px;font-weight:550;line-height:1.35;text-decoration:none}
+.sectionCards p{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+/* History, expeditions and battles hold long lists. One group shows at a time, in its own colour. */
+.wide{display:grid;grid-template-columns:auto minmax(0,1fr)}
+.wide .cover{width:236px;height:104px;margin:18px 0 0 20px;border-radius:8px}
+.wide.history .cover{grid-column:1/-1;position:relative;width:auto;height:240px;margin:0;border-radius:0}
+.history .cover img{position:absolute;inset:0}
+.wide .head{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;padding:18px 22px 0}
+.wide.history .head{grid-column:1/-1}
+.head nav{display:flex;flex:none;gap:8px}
+.head nav a{padding:8px 13px;border:1px solid var(--line);border-radius:8px;font-size:13px;font-weight:570;white-space:nowrap;color:var(--text);text-decoration:none}
+.head nav a:hover{border-color:var(--accent);color:var(--accent)}
+.groupTabs{grid-column:1/-1;display:flex;gap:4px;margin-top:16px;padding:0 20px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.groupTabs button{flex:none;gap:7px;height:42px;padding:0 11px;border-radius:0;font-size:13.5px;white-space:nowrap;color:var(--muted);box-shadow:inset 0 0 0 var(--tone)}
+.groupTabs button::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--tone)}
+.groupTabs button:hover{background:none;color:var(--tone)}
+.groupTabs [aria-selected=true]{color:var(--tone);box-shadow:inset 0 -3px var(--tone)}
+.groupTabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.groupTabs span{font-size:12px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.wide ul{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0;padding:16px 20px 20px;list-style:none}
+.wide ul[hidden]{display:none}
+.wide li a{display:flex;flex-direction:column;justify-content:center;gap:3px;height:100%;min-height:52px;padding:8px 10px 8px 12px;border-left:3px solid var(--tone);border-radius:3px 8px 8px 3px;background:color-mix(in srgb,var(--tone) 6%,#fff);font-size:13.5px;font-weight:570;line-height:1.25;color:var(--text);text-decoration:none;overflow-wrap:anywhere;transition:background .15s}
+.wide li a:hover{background:color-mix(in srgb,var(--tone) 14%,#fff)}
+.wide small{font-size:12px;font-weight:500;color:var(--tone);font-variant-numeric:tabular-nums}
+/* Small cards, three or four in a row. One or two of them lie flat with the picture at the side. */
+.cards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:20px}
+.cards .cover{height:130px}
+.flat section{display:flex}
+.flat .cover{flex:0 0 34%;height:auto}
+.flat .cover img{height:0;min-height:100%}
+.about{flex:1;min-width:0;padding:18px 20px}
+.kicker{margin-bottom:6px;font-size:12.5px;font-weight:620;color:var(--accent)}
+#start .research h2{font:normal 24px/1.2 var(--serif)}
+#start .question{margin-top:8px;font-size:15px;font-weight:570;color:var(--text)}
+.about ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;margin:12px 0 0;padding:7px 0 0;border-top:1px solid var(--line);list-style:none}
+.research ul{grid-template-columns:repeat(4,auto);justify-content:space-between}
+.about li a{display:block;padding:5px 0;font-size:13.5px;font-weight:550;line-height:1.35;text-decoration:none}
 .about li a:hover{text-decoration:underline;text-underline-offset:3px}
-.about li b{margin-right:3px;font-weight:450;color:var(--muted);font-variant-numeric:tabular-nums}
 #start .support{display:flex;align-items:center;justify-content:space-between;gap:18px 32px;margin-bottom:30px;padding:22px 24px;background:#fff;border:1px solid var(--line);border-radius:12px}
 .support p{margin:6px 0 0;font-size:13.5px;line-height:1.55;color:var(--muted)}
 .support ul{display:flex;flex:none;gap:10px;margin:0;padding:0;list-style:none}
@@ -68,12 +82,10 @@
 @media(max-width:1000px){
   #start .support{flex-direction:column;align-items:stretch}
   .support ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-  .sectionCards section{grid-column:span 3}
-  .sectionCards .expeditions{grid-column:1/-1;flex-direction:row}
-  .expeditions .cover{flex:0 0 38%;height:auto}
-  .expeditions .about{flex:1}
-  .history ul{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .history ul:last-child{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .wide ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .archive.flat{grid-auto-flow:row}
+  .four{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .research ul{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:700px){
   #start .support{margin-bottom:22px;padding:17px 16px}
@@ -86,11 +98,20 @@
   .hero p{font-size:15px;margin:11px 0 20px}
   .hero dl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
   .hero dd{font-size:17px}
-  .sectionCards{display:flex;flex-direction:column;gap:16px;padding-top:20px}
-  .sectionCards :is(.research,.genealogy),.sectionCards .expeditions{flex-direction:column}
-  .cover,.history .cover,:is(.research,.genealogy) .cover,.expeditions .cover{flex:none;height:120px}
-  .history .cover{height:150px}
-  .about,:is(.research,.genealogy) .about{padding:17px 16px}
-  .about ul,.about ul:last-child{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sectionCards,.cards{gap:14px}
+  .sectionCards{padding-top:18px}
+  .cards{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}
+  .flat section{flex-direction:column}
+  .cards .cover,.flat .cover{flex:none;height:104px}
+  .flat .cover img{height:100%}
+  .genealogy .cover img{object-position:50% 12%}
+  .wide .cover{grid-column:1/-1;width:auto;height:96px;margin:0;border-radius:0}
+  .wide.history .cover{height:140px}
+  .wide .head{grid-column:1/-1;flex-direction:column;align-items:stretch;padding:15px 16px 0}
+  .head nav a{flex:1;padding:10px 8px;text-align:center}
+  .groupTabs{margin-top:12px;padding:0 8px}
+  .groupTabs button{height:44px}
+  .wide ul{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px 12px 14px}
+  .about{padding:15px 16px}
   .about li a{padding:9px 0}
 }

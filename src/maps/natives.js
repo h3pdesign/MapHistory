@@ -1,5 +1,5 @@
 export default {
-  id:'natives',year:1750,group:'modern',label:['Ice Age–today · Native peoples of North America','Eiszeit–heute · Indigene Völker Nordamerikas'],
+  id:'natives',year:1750,theme:'countries',group:'modern',label:['Ice Age–today · Native peoples of North America','Eiszeit–heute · Indigene Völker Nordamerikas'],
   author:'Royce · MapHistory',credit:'C. C. Royce / US Forest Service · Wovoka.org · Crown-Indigenous Relations Canada · Natural Resources Canada · US Census Bureau · MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#native-peoples-of-north-america',
   area:{id:'l',name:['Native peoples of North America','Indigene Völker Nordamerikas'],view:[-98,47,2.3],years:[1492,1763]},
   closeUps:[[-170,24,-52,75,300]],

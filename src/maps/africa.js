@@ -1,5 +1,5 @@
 export default {
-  id:'africa',year:-790,group:'ancient',label:['800 BCE–today · Africa','800 v. Chr.–heute · Afrika'],
+  id:'africa',year:-790,theme:'countries',group:'ancient',label:['800 BCE–today · Africa','800 v. Chr.–heute · Afrika'],
   author:'OpenHistoricalMap · Cliopatria · Natural Earth',credit:'OpenHistoricalMap · Cliopatria · MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#african-kingdoms',
   area:{id:'F',name:['Africa','Afrika'],view:[17,4,1.75]},
   closeUps:[[-19,-36,52,23,480]],
