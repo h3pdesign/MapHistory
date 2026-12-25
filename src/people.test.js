@@ -15,3 +15,10 @@ test('people, homes and meetings fit together, and each picture exists',async()=
   }
   for(const [year,who,,,name] of data.meetings)for(const i of who)assert.ok(data.people[i][6]<=year&&data.people[i][7]>=year,name+' '+data.people[i]?.[0])
 })
+test('stories name their people, texts in both languages and a source',()=>{
+  assert.ok(data.stories.length>50)
+  for(const [year,who,sure,...texts] of data.stories){
+    assert.ok(who.length&&[0,1,2,3].includes(sure)&&texts.length===6&&texts.every(Boolean)&&texts[5].startsWith('https://'),texts[0])
+    for(const i of who)assert.ok(data.people[i][6]<=year&&data.people[i][7]>=year,texts[0])
+  }
+})
