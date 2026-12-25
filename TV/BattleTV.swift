@@ -83,6 +83,17 @@ struct Battle: Decodable {
             return (a[1]+(b[1]-a[1])*s,a[2]+(b[2]-a[2])*s,a[3]*pow(b[3]/a[3],s))
         }
     }
+    /// The ground that an army has taken. Between two stages one outline grows into the next.
+    struct Held:Decodable {
+        struct Stage:Decodable {let at:Double;let points:[[Double]]}
+        let army:Int
+        let stages:[Stage]
+        func outline(_ t:Double)->[CGPoint] {
+            guard let a=stages.last(where:{ $0.at<=t }) else {return []}
+            let b=stages.first { $0.at>t } ?? a,k=b.at>a.at ? (t-a.at)/(b.at-a.at):0
+            return zip(a.points,b.points).map { CGPoint(x:$0[0]+($1[0]-$0[0])*k,y:$0[1]+($1[1]-$0[1])*k) }
+        }
+    }
     struct Notes:Decodable {let strength,loss:[String]}
     let start,gain,height:Double
     let campaign,music:Bool
@@ -96,6 +107,7 @@ struct Battle: Decodable {
     let places:[Place]
     let clashes:[Clash]
     let fire:[Fire]
+    let held:[Held]
     let totals:[[[String]]]
     let notes:Notes
 
@@ -411,6 +423,7 @@ private struct Battlefield: View {
             let tone=BattleTone.named(tone).paper,bare=tone.x==tone.y && tone.y==tone.z ? SIMD3<Float>(0.965,0.937,0.878):.one,c=tone*bare
             ctx.fill(paper,with:.color(Color(red:Double(c.x),green:Double(c.y),blue:Double(c.z)).opacity(min(1,abs(t-sea.printed)*3))),style:FillStyle(eoFill:true))
         }
+        ground(&ctx,battle,t,colors,point)
         let wide=battle.sea?.frames != nil
         for unit in battle.troops {
             guard let a=unit.position(t-0.35),let b=unit.position(t),hypot(a.x-b.x,a.y-b.y)>(battle.sea==nil ? 20:wide ? 1:6) else {continue}
@@ -515,6 +528,33 @@ private struct Battlefield: View {
         }
     }
     /// The approach before Waterloo and the pursuit after it lead off the plan.
+    /// Areas of the same army overlap without getting darker.
+    private func ground(_ ctx:inout GraphicsContext,_ battle:Battle,_ t:Double,_ colors:[Color],_ point:(Double,Double)->CGPoint) {
+        for army in battle.armies.indices {
+            var areas:[Path]=[]
+            for held in battle.held where held.army==army {
+                let corners=held.outline(t).map { point($0.x,$0.y) }
+                guard let last=corners.last,let first=corners.first else {continue}
+                var path=Path()
+                path.move(to:CGPoint(x:(last.x+first.x)/2,y:(last.y+first.y)/2))
+                for (i,p) in corners.enumerated() {
+                    let q=corners[(i+1)%corners.count]
+                    path.addQuadCurve(to:CGPoint(x:(p.x+q.x)/2,y:(p.y+q.y)/2),control:p)
+                }
+                path.closeSubpath()
+                areas.append(path)
+            }
+            if areas.isEmpty {continue}
+            var pale=ctx
+            pale.opacity=0.3
+            pale.drawLayer { layer in
+                for area in areas {
+                    layer.fill(area,with:.color(colors[army]))
+                    layer.stroke(area,with:.color(colors[army]),lineWidth:3)
+                }
+            }
+        }
+    }
     private func directions(_ ctx:inout GraphicsContext,_ t:Double,_ colors:[Color],_ point:(Double,Double)->CGPoint) {
         guard t<0 || t>13 else {return}
         let names=t<0 ? [tr("Genappe road","Straße nach Genappe"),tr("Wavre approach","Aus Wavre")]:[tr("French retreat","Französischer Rückzug"),tr("Prussian pursuit","Preußische Verfolgung")]
@@ -766,6 +806,7 @@ private struct BattleSources: View {
                             Text(tr(name))
                         }
                     }
+                    if !battle.held.isEmpty {Text(tr("Pale area · ground held","Blasse Fläche · gehaltenes Gebiet"))}
                     Text(tr("Arrow · moving    Red dot · engaging    Gold dot · firing    Crossed swords · fighting","Pfeil · bewegt sich    Roter Punkt · im Gefecht    Goldener Punkt · feuert    Schwerter · Kampf"))}
                 }
                 if !battle.totals.isEmpty {
