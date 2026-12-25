@@ -27,8 +27,9 @@ INDEX,NOTES = 2048,64
 # ú Christian orders, î Habsburg Empire, ë history of the Netherlands,
 # û Hanseatic League, ß Peasants' War, á British civil wars, õ Wars of the Roses,
 # ò Normans in southern Italy and Sicily, í Reformation, à Malta, ù Normandy, è Republic of Venice, ï Gothic cathedrals, ì history of Switzerland, ã castles and palaces,
-# æ history of Australia, â Vietnam War with Laos and Cambodia.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâ'
+# æ history of Australia, â Vietnam War with Laos and Cambodia,
+# ý National Socialism and Communism.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâý'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -470,6 +471,19 @@ for i,r in enumerate(events):
     near=99.5<=r[5]<=110 and 8<=r[6]<=23.5 and not (r[5]<105 and 14.4<r[6]<17.3 or r[5]<102.3 and r[6]<14.4)
     if 'â' not in r[2] and 1945<=r[0]<=1975 and r[9] not in passing and r[3]!='x' and '9' not in r[2] and (near or indochina.search(r[9]+' '+r[11])):
         events[i]=(*r[:2],r[2]+'â',*r[3:])
+# National Socialism and Communism in all themes: events of 1917 to 1991 that name the two, their leaders, their police or their camps.
+ideologies=re.compile(r"\bNazis?\b|\bNSDAP\b|\bNational Socialis|\bHitler\b|\bGestapo\b|\bThe SS\b|\bSS men\b|\bHimmler\b|\b[Cc]ommunis[tm]|\bBolshevi|\bLenin\b|\bStalin\b|\bMao\b|\bGulag\b|\bHolocaust\b|\b[Cc]oncentration camp|\bAuschwitz\b|\bTreblinka\b|\b[Gg]hetto|\bMussolini\b|\b[Ff]ascis[tm]|\bFranco\b|\bKhmer Rouge\b|\bPol Pot\b|\bStasi\b|\bSolidarity\b|\bBerlin Wall\b")
+of_both={'Nuremberg Laws','German–Soviet Pact','Germany invades the Soviet Union','Soviet Union invades eastern Poland','The Soviet Union occupies the Baltic states','Murder of the Sinti and Roma','Graves found at Katyn','Mass shooting of Jews around Lublin',
+    'Jews must wear the star','Majdanek is liberated','Mauthausen is liberated','Liberation of Bergen-Belsen','Rescue of the Danish Jews','Students burn books','Germany occupies Prague','Massacre at Babyn Yar','Democratic People’s Republic of Korea',
+    'North Vietnam admits errors in the land reform','Laos becomes a people’s republic','The Cuban Revolution wins','The Prague Spring is crushed','End of the Munich Soviet Republic','Soviet power closes the monasteries','Soviet troops shoot strikers',
+    'Shipyard workers are shot in Poland','Gorbachev becomes Soviet leader','The red flag comes down','The army crushes the protests on Tiananmen Square','Bishop Galen speaks against murder','Uprising of 17 June in East Germany','Solzhenitsyn is expelled',
+    'Charter 77','Andrei Sakharov is banished','The Baltic Way','The Great Famine','The Great Leap Forward and the first commune','Uprising in Lhasa and flight of the Dalai Lama','Birth of Sophie Scholl','Picasso\'s Guernica'}
+passing={'Simone Veil’s law on abortion','The Colonial Exhibition','Sven Hedin dies','Battle of the Barents Sea','Battle of Britain','Battle of Cape Spartel in the Spanish Civil War','Romansh becomes a national language','Allied landing on Sicily',
+    'British boats raid Kronstadt','The Mayaguez and the battle of Koh Tang','German troops land in Georgia','SEATO is founded','Americans leave Phnom Penh','The Tet Offensive'} # name them only in passing
+assert of_both|passing<={r[9] for r in events}
+for i,r in enumerate(events):
+    if 'ý' not in r[2] and 1917<=r[0]<=1991 and r[9] not in passing and r[3]!='x' and '9' not in r[2] and (r[9] in of_both or ideologies.search(r[9]+' '+r[11])):
+        events[i]=(*r[:2],r[2]+'ý',*r[3:])
 # European colonies in all themes: the expansion of Spain, Portugal, the Netherlands and Britain overseas, without the campaigns of the American War
 # of Independence, and events anywhere from 1415 that name colonies, their conquest or their end.
 settled=re.compile(r"\b[Cc]olon(?:y|ies|ial\w*|is\w+)\b|\b[Pp]rotectorate\b|\bNew France\b|\bNew Sweden\b|\bRussian America\b|\bSaint-Domingue\b|\bDanish West Indies\b|\bTranquebar\b|\bGerman (?:East|South West) Africa\b|\bIndochina\b")
