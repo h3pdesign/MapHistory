@@ -19,7 +19,7 @@ struct MapFrame: Equatable, Sendable {
     /// Height at the lower edge that the credits or the hint cover. The maps write their date above it.
     var foot=0.0
     /// Size of ships and stops in percent.
-    var shipSize=60.0,shipStyle="drawn"
+    var shipSize=60.0,shipStyle="solid"
     var boxes:[Box]=[]
     struct Box:Equatable,Sendable {let left,top,right,bottom:Double;var text=""}
 

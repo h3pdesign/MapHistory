@@ -138,7 +138,7 @@ private struct AtlasMap: View {
     @State private var harbour=Harbour()
     // Read here, so that a new size draws the map again.
     @AppStorage(ShipSize.key) private var shipSize=ShipSize.usual
-    @AppStorage(ShipSize.lookKey) private var shipLook=ShipSize.plain
+    @AppStorage(ShipSize.lookKey) private var shipLook=ShipSize.deep
     var body: some View {
         let frame=model.frame(size:size,scale:scale,german:de) { model.sail==nil ? EventLayout(model,$0,german:de,crosshair:crosshair).boxes:[] }
         let tour=model.tour,sample=tour.map { $0.track.sample($0.time) }
@@ -162,12 +162,14 @@ private struct AtlasMap: View {
                 ctx.stroke(whole,with:.color(Color(hex:"#19373d").opacity(0.75)),style:StrokeStyle(lineWidth:5,dash:[7,10]))
                 ctx.stroke(whole,with:.color(Color(hex:"#fff9de")),style:StrokeStyle(lineWidth:2.5,dash:[7,10]))
                 stroke(sample.done,tour.ink,4.5)
-                stops(ctx:&ctx,projection,tour.route.stops.enumerated().map { ($1,tour.ink,$0==tour.stop,$0>tour.stop) },names:true)
-                if let p=projection.point(sample.location) {
-                    if let vessel=tour.route.expedition.vessel(sample.mode,tour.stop+1) {
+                let p=projection.point(sample.location),vessel=tour.route.expedition.vessel(sample.mode,tour.stop+1),wide=100*ShipSize.of(projection)
+                stops(ctx:&ctx,projection,tour.route.stops.enumerated().map { ($1,tour.ink,$0==tour.stop,$0>tour.stop) },names:true,
+                      around:p.map { p in vessel.map { Harbour.box($0,p,wide) } ?? CGRect(x:p.x-23,y:p.y-23,width:46,height:46) })
+                if let p {
+                    if let vessel {
                         // The bow points where the journey goes. On a course straight up or down it stays as it was.
                         if let next=sample.next.flatMap(projection.point),abs(next.x-p.x)>abs(next.y-p.y)*0.35,abs(next.x-p.x)>=0.01 {harbour.left=next.x<p.x}
-                        ship(&ctx,vessel,at:p,wide:78*ShipSize.of(projection),left:harbour.left)
+                        ship(&ctx,vessel,at:p,wide:wide,left:harbour.left)
                     }else {
                         let wheels=["pekingparis":"car.fill","stinnes":"car.fill","croisiere":"car.fill","hedin-1933":"car.fill","stevens":"bicycle","murphy":"bicycle"]
                         let icon=sample.mode=="air" ? "airplane":sample.mode=="land" ? wheels[tour.route.id] ?? "figure.walk":sample.mode=="polar" ? "figure.walk":"sailboat.fill"
@@ -261,7 +263,7 @@ private struct AtlasMap: View {
         ctx.draw(Text(n>999 ? "999+":"\(n)").font(.system(size:n>99 ? 15:17,weight:.bold)).foregroundStyle(Color.ink),at:p)
     }
     /// Stops with place names fitted around each other.
-    private func stops(ctx:inout GraphicsContext,_ projection:WorldProjection,_ list:[(stop:Stop,color:Color,active:Bool,ahead:Bool)],names:Bool,fleet routes:[Route]=[]) {
+    private func stops(ctx:inout GraphicsContext,_ projection:WorldProjection,_ list:[(stop:Stop,color:Color,active:Bool,ahead:Bool)],names:Bool,fleet routes:[Route]=[],around ship:CGRect?=nil) {
         let placed=list.compactMap { item in projection.point(item.stop.position).flatMap { projection.visible($0) ? (item,$0):nil } }
         for (item,p) in placed.sorted(by:{ !$0.0.active && $1.0.active }) {
             // Small beads, so that the ships stand out. A stop ahead is hollow, the open one has a ring.
@@ -273,12 +275,15 @@ private struct AtlasMap: View {
             if item.ahead {bead(r-2.4,pale)}
         }
         var boxes=fleet(&ctx,projection,routes,clear:placed.map { CGRect(x:$0.1.x-6,y:$0.1.y-6,width:12,height:12) }),used=Set<String>()
+        if let ship {boxes.append(ship)}
         for (item,p) in placed.sorted(by:{ $0.0.active && !$1.0.active }) where names || item.active {
             let name=(de ? item.stop.name[1]:item.stop.name[0]).components(separatedBy:" · ")[0]
             guard !used.contains(name) else {continue}
             let font=Font.system(size:item.active ? 24:20,weight:item.active ? .bold:.semibold)
             let label=ctx.resolve(Text(name).font(font).foregroundStyle(item.active ? Color(hex:"#ffe89a"):.white)),size=label.measure(in:projection.size)
-            for (x,y) in [(p.x+17,p.y-size.height/2),(p.x-size.width-17,p.y-size.height/2),(p.x-size.width/2,p.y-size.height-15),(p.x-size.width/2,p.y+15)] {
+            // Where the ship stands in the way, the name goes just beyond it.
+            let beyond=ship.map { [($0.maxX+7,p.y-size.height/2),($0.minX-size.width-7,p.y-size.height/2)] } ?? []
+            for (x,y) in [(p.x+17,p.y-size.height/2)]+(ship?.insetBy(dx:-20,dy:-20).contains(p)==true ? beyond:[])+[(p.x-size.width-17,p.y-size.height/2),(p.x-size.width/2,p.y-size.height-15),(p.x-size.width/2,p.y+15)] {
                 let box=CGRect(x:x,y:y,width:size.width,height:size.height)
                 if x<4 || box.maxX>projection.size.width-4 || y<4 || boxes.contains(where:{ $0.intersects(box.insetBy(dx:-6,dy:-3)) }) {continue}
                 boxes.append(box);used.insert(name)
@@ -295,14 +300,15 @@ private struct AtlasMap: View {
 @MainActor
 enum ShipSize {
     /// From the side (drawn) or with depth from ahead (solid).
-    nonisolated static let lookKey="shipStyle",plain="drawn"
-    static var look:String {UserDefaults.standard.string(forKey:lookKey)=="solid" ? "solid":plain}
-    nonisolated static let key="shipSize",usual=60.0,choices=[40.0,60,80,100,120,150,200]
-    static var percent:Double {UserDefaults.standard.object(forKey:key)==nil ? usual:min(200,max(40,UserDefaults.standard.double(forKey:key)))}
+    nonisolated static let lookKey="shipStyle",deep="solid"
+    static var look:String {UserDefaults.standard.string(forKey:lookKey)=="drawn" ? "drawn":deep}
+    /// Larger at first than on the website, because a television stands further away.
+    nonisolated static let key="shipSize",usual=60.0,choices=[20.0,30,40,60,80,100,120,150,200]
+    static var percent:Double {UserDefaults.standard.object(forKey:key)==nil ? usual:min(200,max(20,UserDefaults.standard.double(forKey:key)))}
     /// Both grow with the map, from small on the whole globe to about twice that close by.
     private static func near(_ p:WorldProjection)->Double {min(1.5,max(0.75,0.8*pow(p.radius/DrawnPicture.points/350,0.3)))}
     static func of(_ p:WorldProjection)->Double {DrawnPicture.points*percent/100*near(p)}
-    static func stops(_ p:WorldProjection)->Double {sqrt(percent/usual*near(p))}
+    static func stops(_ p:WorldProjection)->Double {sqrt(percent/60*near(p))}
 }
 
 /// Where the ships of the shown journeys stand.
@@ -473,7 +479,7 @@ private struct MapSettings: View {
     @AppStorage("languageDE") private var de=Lang.preferred
     @AppStorage("fullTime") private var timeline=true
     @AppStorage(ShipSize.key) private var shipSize=ShipSize.usual
-    @AppStorage(ShipSize.lookKey) private var shipLook=ShipSize.plain
+    @AppStorage(ShipSize.lookKey) private var shipLook=ShipSize.deep
     var body: some View {
         ScrollView {
             VStack(alignment:.leading,spacing:12) {
@@ -500,7 +506,7 @@ private struct MapSettings: View {
                     }
                 }
                 Choice(title:tr("Ships and stops","Schiffe und Stationen"),value:$shipSize,options:ShipSize.choices.map { ($0,"\(Int($0)) %") })
-                Choice(title:tr("Look of the ships","Aussehen der Schiffe"),value:$shipLook,options:[(ShipSize.plain,tr("From the side","Von der Seite")),("solid","3D")])
+                Choice(title:tr("Look of the ships","Aussehen der Schiffe"),value:$shipLook,options:[(ShipSize.deep,"3D"),("drawn",tr("From the side","Von der Seite"))])
                 if model.iceYears != nil {
                     Switch(title:tr("Ice","Eis"),on:$model.ice)
                     if model.ice,let key=DrawnMap.shared.ice {MapPartView(part:key).padding(.horizontal,16)}
