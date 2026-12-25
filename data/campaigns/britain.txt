@@ -46,11 +46,10 @@ S a 1315-1318 | Edward Bruce | Eduard Bruce | 1315–18 | 1315–18 | Larne -5.8
 W a 1400-1404 | Owain Glyndŵr | Owain Glyndŵr | 1400–04 | 1400–04 | Glyndyfrdwy -3.272,52.978; Ruthin -3.31,53.115; Hyddgen -3.8,52.54; Pilleth -3.09,52.306; Carmarthen -4.31,51.856; Aberystwyth -4.09,52.413; Harlech -4.109,52.86
 E a 1403 | Henry IV | Heinrich IV. | July 1403 | Juli 1403 | Burton upon Trent -1.63,52.803; Stafford -2.117,52.806; Shrewsbury -2.722,52.756
 
-= roses | 1455-1487 | -1.6,53,20 | Wars of the Roses 1455–87 | Rosenkriege 1455–87
-J a 1460-1461 | Queen Margaret | Königin Margarete | December 1460–February 1461 | Dezember 1460–Februar 1461 | Wakefield -1.497,53.683; Grantham -.64,52.912; Stamford -.48,52.652; Royston -.024,52.048; St Albans -.336,51.752
-E a 1461 | Edward IV (York) | Eduard IV. (York) | February–March 1461 | Februar–März 1461 | Mortimer's Cross -2.869,52.321; Hereford -2.716,52.056; London -.12,51.507; Pontefract -1.304,53.695; Towton -1.273,53.836; York -1.082,53.962
-E a 1471 | Edward IV (York) | Eduard IV. (York) | March–May 1471 | März–Mai 1471 | Ravenspur .1,53.6; York -1.082,53.962; Leicester -1.13,52.635; Coventry -1.51,52.408; London -.12,51.507; Barnet -.2,51.665; Cirencester -1.97,51.718; Tewkesbury -2.16,51.987
-J a 1485 | Henry Tudor | Heinrich Tudor | August 1485 | August 1485 | Milford Haven -5.17,51.69; Cardigan -4.66,52.082; Machynlleth -3.853,52.59; Shrewsbury -2.754,52.708; Stafford -2.117,52.806; Atherstone -1.547,52.576; Bosworth -1.44,52.585
+# The three campaigns that made kings. The Wars of the Roses have a map of their own.
++ roses/towton1461
++ roses/barnet1471
++ roses/bosworth1485
 
 = flodden | 1513 | -2.1,55.5,80 | Flodden 1513 | Flodden 1513
 S a | James IV | Jakob IV. | August–September 1513 | August–September 1513 | Edinburgh -3.2,55.949; Coldstream -2.255,55.652; Norham -2.15,55.722; Etal -2.119,55.648; Ford -2.09,55.63; Flodden -2.175,55.627
