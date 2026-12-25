@@ -17,13 +17,17 @@ struct ArtData: Decodable, Sendable {
         let picture:Picture?
         /// Recordings among the pieces of the background music.
         let listen:[String]?
+        /// Where they were born and died, and the people they learned from.
+        let from,to,teachers:[String]?
         /// Works of unknown masters belong to entries of this kind, which are no persons.
         var known:Bool {!id.hasPrefix("anon-")}
         func dates(_ tr:Lang)->String {born[0].isEmpty ? "":tr(born)+" – "+tr(died)}
-        var birth:Int {
-            let year=born[0].firstMatch(of:/\d+/).flatMap { Int($0.output) } ?? -600
-            return born[0].contains("BCE") ? -year:year
+        var birth:Int {Self.year(born[0]) ?? -600}
+        private static func year(_ text:String)->Int? {
+            text.firstMatch(of:/\d+/).flatMap { Int($0.output) }.map { text.contains("BCE") ? -$0:$0 }
         }
+        /// The middle of the life.
+        fileprivate var middle:Double {Double(birth+(Self.year(died[0]) ?? birth))/2}
     }
     struct Work:Decodable,Hashable,Sendable,Identifiable {
         let id,by:String
@@ -57,6 +61,12 @@ struct ArtData: Decodable, Sendable {
         (about==true ? tr("c. ","um "):"")+String(abs(y))+(y<0 ? tr(" BCE"," v. Chr."):y<500 ? tr(" CE"," n. Chr."):"")
     }
     func person(_ id:String)->Person? {people.first { $0.id==id }}
+    func pupils(of id:String)->[Person] {people.filter { $0.teachers?.contains(id)==true }}
+    /// The people of either kind who lived closest to someone in time.
+    func company(of person:Person)->[Person] {
+        guard !person.born[0].isEmpty else {return []}
+        return people.filter { $0.id != person.id && !$0.born[0].isEmpty }.map { (abs($0.middle-person.middle),$0) }.filter { $0.0<=40 }.sorted { $0.0<$1.0 }.prefix(6).map(\.1)
+    }
     func works(by id:String)->[Work] {works.filter { $0.by==id }}
     func pieces(by id:String)->[Piece] {pieces.filter { $0.by==id }}
     /// What an event of the history map shows: its works, or the musicians of its pieces.

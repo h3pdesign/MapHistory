@@ -317,8 +317,13 @@ private struct ArtPage: View {
     }
     @ViewBuilder private func about(_ person:ArtData.Person)->some View {
         let pieces=ArtData.shared?.pieces(by:person.id) ?? []
+        let teachers=(person.teachers ?? []).compactMap { ArtData.shared?.person($0) },pupils=ArtData.shared?.pupils(of:person.id) ?? []
         head(person.dates(tr))
         words
+        fact(tr("Born","Geboren"),person.born,person.from)
+        fact(tr("Died","Gestorben"),person.died,person.to)
+        names(tr("Learned from","Lernte bei"),teachers)
+        names(tr("Taught","Unterrichtete"),pupils)
         if let ids=person.listen {
             Text(tr("Listen","Anhören")).font(.caption24).padding(.top,10)
             ForEach(ids.compactMap(Music.named)) { piece in
@@ -345,7 +350,32 @@ private struct ArtPage: View {
                 }.padding(.bottom,10)
             }
         }
-        grid(tr("Works","Werke"),ArtData.shared?.works(by:person.id) ?? [])
+        grid(tr("Works","Werke"),(ArtData.shared?.works(by:person.id) ?? []).sorted { $0.year<$1.year })
+        names(tr("From the same time","Aus derselben Zeit"),ArtData.shared?.company(of:person) ?? [])
+    }
+    /// When and where a life began or ended.
+    @ViewBuilder private func fact(_ label:String,_ date:[String],_ place:[String]?)->some View {
+        if !date[0].isEmpty {
+            HStack(alignment:.firstTextBaseline,spacing:16) {
+                Text(label).foregroundStyle(Color.quiet).frame(width:130,alignment:.leading)
+                Text([tr(date),place.map { tr($0) }].compactMap { $0 }.joined(separator:", "))
+            }.font(.small).accessibilityElement(children:.combine)
+        }
+    }
+    @ViewBuilder private func names(_ title:String,_ people:[ArtData.Person])->some View {
+        if !people.isEmpty {
+            Text(title).font(.caption24).padding(.top,10)
+            Flow(spacing:12) {
+                ForEach(people) { other in
+                    Button {wall.open(.person(other))} label: {
+                        HStack(spacing:12) {
+                            if other.picture != nil {FaceImage(file:"art/artists/"+other.id+"-s.webp",size:44)}
+                            Text(tr(other.name))
+                        }
+                    }.buttonStyle(.tv)
+                }
+            }.focusSection()
+        }
     }
     @ViewBuilder private func grid(_ title:String,_ works:[ArtData.Work])->some View {
         if !works.isEmpty {

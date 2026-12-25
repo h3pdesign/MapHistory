@@ -188,7 +188,7 @@ const known=new Map(rows.map((r,i)=>[r[0]+r[9],i+1])),browse=await load('public/
     return {by,event,only:rows[event-1][2]==='œ'||undefined,year:x.y,about:x.ca?true:undefined,name:x.n,text:x.t}
   }
   await save('art/art',{
-    people:Object.entries(people).map(([id,p])=>({id,kind:p.kind,period:p.period,name:p.n,born:p.b,died:p.d,text:p.t,picture:picture(p.p),listen:p.listen})),
+    people:Object.entries(people).map(([id,p])=>({id,kind:p.kind,period:p.period,name:p.n,born:p.b,died:p.d,text:p.t,picture:picture(p.p),listen:p.listen,from:p.from,to:p.to,teachers:p.by})),
     works:works.map(w=>({id:w.id,...common(w,w.by),picture:picture(w.p),museum:museums[w.m]&&{name:museums[w.m].n,city:museums[w.m].c}})),
     pieces:pieces.map(p=>common(p,p.by))
   })
