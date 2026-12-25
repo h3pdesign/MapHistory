@@ -54,8 +54,9 @@
 .cards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:20px}
 .cards .cover{height:130px}
 .flat section{display:flex}
-.flat .cover{flex:0 0 34%;height:auto}
-.flat .cover img{height:0;min-height:100%}
+.flat .cover{position:relative;flex:0 0 34%;height:auto}
+/* On an iPad a height in percent of the stretched card left these pictures out, so they are laid over the cover. */
+.flat .cover img{position:absolute;inset:0}
 .about{flex:1;min-width:0;padding:18px 20px}
 .kicker{margin-bottom:6px;font-size:12.5px;font-weight:620;color:var(--accent)}
 #start .research h2{font:normal 24px/1.2 var(--serif)}
@@ -103,7 +104,6 @@
   .cards{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}
   .flat section{flex-direction:column}
   .cards .cover,.flat .cover{flex:none;height:104px}
-  .flat .cover img{height:100%}
   .genealogy .cover img{object-position:50% 12%}
   .wide .cover{grid-column:1/-1;width:auto;height:96px;margin:0;border-radius:0}
   .wide.history .cover{height:140px}
