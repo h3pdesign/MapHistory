@@ -2,6 +2,7 @@ import {begin,course,free,read,shape,strength,vectors,town,write,veil} from './v
 import {softEdge} from './softEdge.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
+import {fit} from './shore.js'
 
 // Europe from 375 to 568: the kingdoms of the time below the movements of peoples.
 // scripts/migrations.py builds the kingdoms, data/campaigns/migrations.txt holds the routes.
@@ -137,7 +138,7 @@ export function migrationsMap(draw){
     const fine=size>60&&detail?.[now.index]
     ctx.save()
     ctx.lineJoin='round'
-    now.realms.forEach((r,i)=>{
+    fit(ctx,view,draw,()=>now.realms.forEach((r,i)=>{
       const near=(fine?fine[i]:r.rings).filter(seen)
       if(!near.length)return
       ctx.beginPath()
@@ -145,7 +146,7 @@ export function migrationsMap(draw){
       ctx.globalAlpha=alpha*.3;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
       ctx.globalAlpha=alpha*.5;ctx.fillStyle=tints[r.colour];ctx.fill('evenodd')
       ctx.globalAlpha=solid*.55*fade;ctx.strokeStyle=ink.border;ctx.lineWidth=.8;ctx.stroke()
-    })
+    }))
     ctx.restore()
     finish()
     routes.base(screen,view)

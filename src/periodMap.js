@@ -109,7 +109,8 @@ export function periodMap(draw,{maps,prepare,release}){
   }
   // Every map in view that has arrived, with its own view.
   function found(ctx,view){
-    const {seen,size:scale}=begin(ctx,view),list=[]
+    // The maps that colour the land beneath all others, see src/shore.js.
+    const {seen,size:scale}=begin(ctx,view),list=[],floor=[]
     for(const {map,whole,years} of shown){
       if(!inView(map,seen,view.globe))continue
       let layer
@@ -124,7 +125,7 @@ export function periodMap(draw,{maps,prepare,release}){
           layer.load().then(draw).catch(()=>armies.delete(map.id))
         }
       }
-      if(layer)list.push([layer,{...view,years,together:true,theme:map,roads:null}])
+      if(layer)list.push([layer,{...view,years,together:true,floor,theme:map,roads:null}])
     }
     share(list,view.years[1],scale)
     return list

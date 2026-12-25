@@ -65,6 +65,7 @@ export function heldLand(draw,id,campaigns){
     const near=parts.map(p=>({side:p.side,rings:p.rings.filter(seen)})).filter(p=>p.rings.length)
     ctx.beginPath();path()
     if(!near.length){paint(holder);return true}
+    ctx.spread?.(()=>paint(holder))
     ctx.save()
     ctx.clip('evenodd')
     // The parts do not overlap, so together they are the holes in the rest.

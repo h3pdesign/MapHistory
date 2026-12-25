@@ -2,6 +2,7 @@ import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
 import {begin,crowded,free,read,shape,strength,vector,vectors,town,write,veil} from './vectorMap.js'
 import {softEdge} from './softEdge.js'
+import {fit} from './shore.js'
 
 // Europe in 1812: states, capitals and fortresses below the routes of the campaigns.
 // scripts/napoleon.py builds the data. The tints follow the colours of the armies.
@@ -40,7 +41,7 @@ export function napoleonMap(draw){
     const fine=size>40&&detail
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
-    if(fade)map.states.forEach((s,i)=>{
+    const lands=()=>map.states.forEach((s,i)=>{
       const rings=(fine?detail.states[i]:s.rings).filter(seen)
       if(!rings.length)return
       ctx.beginPath()
@@ -48,6 +49,7 @@ export function napoleonMap(draw){
       ctx.globalAlpha=alpha*.36;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
       ctx.globalAlpha=alpha*.5;ctx.fillStyle=tints[s.group];ctx.fill('evenodd')
     })
+    if(fade)fit(ctx,view,draw,lands)
     const borders=(fine?detail.borders:map.borders).filter(seen),near=Math.max(0,Math.log2(size/8)),thick=Math.min(2.4,.9+near*.3)
     function stroke(kind,colour,width,opacity,dash=[]){
       ctx.beginPath()

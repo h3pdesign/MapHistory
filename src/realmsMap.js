@@ -4,7 +4,7 @@ import {softEdge} from './softEdge.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
 import {area,outline} from './cover.js'
-import {shore} from './shore.js'
+import {fit,shore} from './shore.js'
 
 // The states of one year with their lands and towns, below the routes of the armies of a war.
 //   realmsMap(draw,'northern')
@@ -124,19 +124,21 @@ export function realmsMap(draw,folder,most,routes=true){
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
     const coast=map.shore&&fade?shore(ctx,view,draw):null,fine=sheet.detail&&(map.shore?coast:size>45)
-    const paint=mine=>{
+    const paint=(mine,all)=>{
       for(const {state,pale,rings} of current(fine?sheet.detail:sheet.shapes,view.years)){
-        if(!shown(sheet.states[state],view))continue
+        const here=shown(sheet.states[state],view)
+        if(!here&&!all)continue
         const near=mine(rings).filter(seen)
         if(!near.length)continue
         ctx.beginPath()
         near.forEach(ring)
+        if(!here){ctx.globalAlpha=0;ctx.fill('evenodd');continue}
         ctx.globalAlpha=alpha*.3*map.tone;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
         ctx.globalAlpha=alpha*(pale?.36:.72)*map.tone;ctx.fillStyle=map.tints[sheet.states[state].tint];ctx.fill('evenodd')
         ctx.globalAlpha=solid*.55*fade;ctx.strokeStyle=ink.border;ctx.lineWidth=.8;ctx.stroke()
       }
     }
-    if(fade)fine&&coast?coast.on(paint):paint(rings=>rings)
+    if(fade)fine&&coast?coast.on(paint):fine?fit(ctx,view,draw,all=>paint(rings=>rings,all)):paint(rings=>rings)
     ctx.restore()
     finish()
     campaigns.base(screen,view)

@@ -3,7 +3,7 @@ import {campaignMap} from './campaignMap.js'
 import {heldLand} from './heldLand.js'
 import {edges,softEdge} from './softEdge.js'
 import {warPlaces} from './warPlaces.js'
-import {CLOSE,shore} from './shore.js'
+import {CLOSE,fit,shore} from './shore.js'
 import {begin,free,read,shape,strength,vector,write,veil} from './vectorMap.js'
 
 // The world at the start of a world war with its fronts and campaigns. States take the colour of
@@ -40,8 +40,7 @@ export function worldWarMap(draw,id,start,dated,home){
     read(id+'/coast').then(data=>{close=data.map(rings=>rings.map(r=>shape(r,10000)));draw()}).catch(()=>{asked=false})
   }
   const joined=(s,years)=>s.year&&(!years||s.year<=years[1])
-  function base(screen,view){
-    if(!states)return
+  function lands(screen,view){
     const {ctx,finish}=edges[id]?softEdge(screen,view,id):{ctx:screen,finish(){}}
     const {size,seen,ring}=begin(ctx,view),fade=veil(size),alpha=view.alpha*fade,solid=strength(view.alpha)
     if(size>22)refine()
@@ -64,9 +63,14 @@ export function worldWarMap(draw,id,start,dated,home){
       const county=s.side==='c'
       ctx.globalAlpha=solid*(county?Math.min(.5,.12+size/400):.75)*fade;ctx.strokeStyle=ink.border;ctx.lineWidth=county?.6:size>22?1.1:.7;ctx.stroke()
     })
-    if(fade)coast?coast.on(paint):paint(rings=>rings)
+    if(fade)coast?coast.on(paint):close?paint(rings=>rings):fit(ctx,view,draw,()=>paint(rings=>rings))
     ctx.restore()
     finish()
+  }
+  function base(screen,view){
+    if(!states)return
+    lands(screen,view)
+    if(close)view.floor?.push(ctx=>lands(ctx,view))
     land?.fronts(screen,view)
     campaigns.base(screen,land?{...view,noFronts:true}:view)
   }

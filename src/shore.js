@@ -1,4 +1,4 @@
-import {begin,course,read,shape} from './vectorMap.js'
+import {begin,course,measured,read,shape} from './vectorMap.js'
 
 // The fine coast of the world, the same as in the relief. The close views of maps that use it carry their lands
 // a little out to sea, and this coast cuts them. So all maps end at the same line, however many are drawn together.
@@ -6,6 +6,7 @@ import {begin,course,read,shape} from './vectorMap.js'
 //   const coast=shore(ctx,view,draw)   null until the tiles in view are there. Then draw the rougher map instead
 //   coast.off(paint)                   calls paint() outside this coast, for what lies on the sea
 //   coast.on(paint)                    calls paint(rings=>the rings on this coast) within it, then paint(rings=>the others)
+//   fit(ctx,view,draw,paint)           the same for a map whose lands end at a rougher coast of its own, see below
 export const CLOSE=60
 const SIZE=10,tiles=new Map(),cells=new Map()
 let index,asked
@@ -13,6 +14,17 @@ const name=(column,row)=>column+'-'+row
 const outline=(column,row)=>{
   const w=column*SIZE-180,s=row*SIZE-90
   return course([[w,s],[w+SIZE,s],[w+SIZE,s+SIZE],[w,s+SIZE]])
+}
+// The parts of a ring that are coast, without the cuts along the edges of a tile. numbers are longitudes and latitudes.
+export function banks(numbers){
+  const parts=[],edge=v=>Math.abs(v/SIZE-Math.round(v/SIZE))<1e-6
+  let part=[]
+  for(let i=0;i+3<numbers.length;i+=2){
+    if([0,1].some(k=>Math.abs(numbers[i+k]-numbers[i+k+2])<1e-6&&edge(numbers[i+k]))){part=[];continue}
+    if(!part.length)parts.push(part=[numbers[i],numbers[i+1]])
+    part.push(numbers[i+2],numbers[i+3])
+  }
+  return parts
 }
 // Whether the middle of a ring lies on this coast. Beyond the tiles, as in Antarctica, maps keep their own.
 export const ashore=({centre:[lon,lat]},known=index)=>Boolean(known?.has(name(Math.floor((lon+180)/SIZE),Math.floor((lat+90)/SIZE))))
@@ -48,7 +60,7 @@ export function shore(ctx,view,draw){
     for(const rings of near)for(const r of rings)if(seen(r))ring(r)
     ctx.clip('evenodd')
   }
-  return {off(paint){
+  return {near,off(paint){
     cut(true)
     paint()
     ctx.restore()
@@ -58,4 +70,147 @@ export function shore(ctx,view,draw){
     ctx.restore()
     paint(rings=>rings.filter(r=>!ashore(r)))
   }}
+}
+
+// Most maps carry a coast of their own, simplified for their size. fit() ends their lands at the fine coast all the same.
+// paint() draws the lands and borders as always, on the same context. Here its steps are only noted, then
+//   the colours are cut at the fine coast,
+//   gaps that the rough coast leaves behind it get the colour of the land beside them, up to REACH degrees away,
+//   and lines along the rough coast are left out.
+// paint(true) asks a map to fill lands that it leaves to other maps too, with globalAlpha 0, so that no colour spreads there.
+// Without the fine coast, from afar or until it has arrived, paint(false) draws directly.
+// Land that a map leaves blank and that is wider than FOREIGN times twice this gets no colour.
+const REACH=.05,FOREIGN=.2,scratch=[]
+function sheet(n,ctx){
+  const layer=scratch[n]??=document.createElement('canvas').getContext('2d'),{width,height}=ctx.canvas
+  if(layer.canvas.width!==width||layer.canvas.height!==height)Object.assign(layer.canvas,{width,height})
+  layer.setTransform(1,0,0,1,0,0)
+  layer.globalAlpha=1;layer.globalCompositeOperation='source-over'
+  layer.clearRect(0,0,width,height)
+  layer.setTransform(ctx.getTransform())
+  layer.lineJoin=layer.lineCap='round'
+  layer.setLineDash([])
+  return layer
+}
+// Lays one canvas on another, moved by some of its dots.
+function lay(ctx,{canvas},mode='source-over',x=0,y=0){
+  ctx.save()
+  ctx.setTransform(1,0,0,1,0,0)
+  ctx.globalAlpha=1;ctx.globalCompositeOperation=mode
+  ctx.drawImage(canvas,x,y)
+  ctx.restore()
+}
+// Does it sixteen times on a circle of so many dots, which widens or narrows what is on the canvas.
+function around(ctx,layer,mode,far){
+  for(let i=0;i<16;i++)lay(ctx,layer,mode,far*Math.cos(i*Math.PI/8),far*Math.sin(i*Math.PI/8))
+}
+function noted(ctx,paint){
+  const steps=[],stack=[],own=Object.getPrototypeOf(ctx)
+  let path=new Path2D(),clips=[],spread=false
+  const note={
+    beginPath(){path=new Path2D()},
+    fill(rule='nonzero'){steps.push({path,clips,rule,spread,fill:ctx.fillStyle,alpha:ctx.globalAlpha})},
+    stroke(){steps.push({path,clips,stroke:ctx.strokeStyle,alpha:ctx.globalAlpha,width:ctx.lineWidth,dash:ctx.getLineDash()})},
+    clip(rule='nonzero'){clips=[...clips,[path,rule]]},
+    save(){stack.push(clips);own.save.call(ctx)},
+    restore(){clips=stack.pop()||clips;own.restore.call(ctx)},
+    // What work() fills colours only the gaps, for lands that a clip cuts out.
+    spread(work){spread=true;work();spread=false}
+  }
+  for(const name of ['moveTo','lineTo','closePath','rect','arc'])note[name]=(...at)=>path[name](...at)
+  Object.assign(ctx,note)
+  try{paint(true)}finally{for(const name in note)delete ctx[name]}
+  return steps
+}
+export function fit(ctx,view,draw,paint){
+  const coast=shore(ctx,view,draw)
+  if(!coast)return paint(false)
+  const steps=noted(ctx,paint),fills=steps.filter(s=>s.fill),lines=steps.filter(s=>s.stroke&&s.alpha)
+  if(!steps.length)return
+  const land=new Path2D(),bank=new Path2D(),{size,seen}=begin(ctx,view),wide=2*REACH*size
+  const {ring}=begin(land,view),{line}=begin(bank,view)
+  for(const rings of coast.near)for(const r of rings)if(seen(r)){
+    ring(r)
+    for(const b of r.banks??=banks(r.points).map(b=>measured(b)))if(seen(b))line(b,true)
+  }
+  const within=(on,{clips},work)=>{
+    on.save()
+    for(const [path,rule] of clips)on.clip(path,rule)
+    work()
+    on.restore()
+  }
+  // The gaps near the coast that no land of this map covers.
+  const gap=sheet(0,ctx)
+  gap.lineWidth=wide
+  for(const s of fills)if(s.alpha)within(gap,s,()=>gap.stroke(s.path))
+  gap.globalCompositeOperation='destination-out'
+  for(const s of fills)if(!s.spread)within(gap,s,()=>gap.fill(s.path,s.rule))
+  // Away from the coast only narrow gaps between lands count, such as the inner end of an inlet that the fine coast does not
+  // know: all that lies further than REACH from the open land.
+  const open=sheet(1,ctx),inner=sheet(2,ctx),dots=ctx.getTransform().a,r=wide/2*dots
+  open.fillRect(0,0,view.w,view.h)
+  open.globalCompositeOperation='destination-out'
+  open.lineWidth=wide
+  for(const s of fills)within(open,s,()=>{if(s.alpha)open.stroke(s.path);if(!s.spread)open.fill(s.path,s.rule)})
+  lay(inner,gap)
+  around(inner,open,'destination-out',r)
+  // Wide open land is foreign land that this map leaves blank, and not a gap, up to the land beside it.
+  const blank=sheet(3,ctx),core=sheet(4,ctx)
+  lay(blank,open)
+  blank.globalCompositeOperation='destination-in'
+  blank.fill(land,'evenodd')
+  lay(core,blank)
+  around(core,blank,'destination-in',r*FOREIGN)
+  for(const part of [1.4,1,.6,.2])around(gap,core,'destination-out',r*part)
+  gap.globalCompositeOperation='destination-in'
+  gap.lineWidth=2*wide
+  gap.stroke(bank)
+  gap.globalCompositeOperation='source-over'
+  lay(gap,inner)
+  // Lines go one width at a time, because the gaps clear a line as far as it reaches from the rough coast.
+  const drawn=sheet(1,ctx)
+  for(const width of new Set(lines.map(s=>s.width))){
+    const layer=sheet(2,ctx),far=(width/2+1)*dots
+    layer.lineWidth=width
+    for(const s of lines)if(s.width===width)within(layer,s,()=>{
+      layer.globalAlpha=s.alpha;layer.strokeStyle=s.stroke;layer.setLineDash(s.dash)
+      layer.stroke(s.path)
+    })
+    for(let i=0;i<8;i++)lay(layer,gap,'destination-out',far*Math.cos(i*Math.PI/4),far*Math.sin(i*Math.PI/4))
+    lay(drawn,layer)
+  }
+  gap.globalCompositeOperation='destination-in'
+  gap.fill(land,'evenodd')
+  // Each land gives its colours to the gaps beside it, from far to near, so that the nearest land has the last word.
+  const layer=sheet(2,ctx)
+  let last
+  for(const part of [1,.6,.36,.2,.1]){
+    if(wide*part<2)break
+    layer.lineWidth=wide*part
+    for(const s of fills)if(s.alpha)within(layer,s,()=>{
+      if(s.path!==last){layer.globalAlpha=1;layer.globalCompositeOperation='destination-out';layer.stroke(s.path);last=s.path}
+      layer.globalCompositeOperation='source-over'
+      layer.globalAlpha=s.alpha;layer.strokeStyle=s.fill;layer.stroke(s.path)
+    })
+    last=null
+  }
+  lay(layer,gap,'destination-in')
+  // Maps that lie beneath covered these gaps up to a coast of their own.
+  if(view.together&&view.surface){
+    const below=ctx.under||ctx
+    for(const [x,y] of [[0,0],[1,0],[-1,0],[0,1],[0,-1]])lay(below,gap,'destination-out',x*dots,y*dots)
+    // The colours of a world war lie beneath all maps, also here.
+    if(view.floor?.length){
+      const floor=sheet(3,ctx)
+      for(const paint of view.floor)paint(floor)
+      lay(floor,gap,'destination-in')
+      lay(below,floor)
+    }
+  }
+  ctx.save()
+  ctx.clip(land,'evenodd')
+  lay(ctx,layer)
+  for(const s of fills)if(s.alpha&&!s.spread)within(ctx,s,()=>{ctx.globalAlpha=s.alpha;ctx.fillStyle=s.fill;ctx.fill(s.path,s.rule)})
+  lay(ctx,drawn)
+  ctx.restore()
 }

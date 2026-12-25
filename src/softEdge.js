@@ -105,6 +105,8 @@ function softened(screen,view,folder){
   const {canvas}=layer,{width,height}=screen.canvas
   clean(layer,width,height)
   layer.setTransform(screen.getTransform())
+  // For src/shore.js, which clears what the maps beneath drew.
+  layer.under=screen
   return {ctx:layer,finish(){
     mask??=document.createElement('canvas').getContext('2d')
     clean(mask,across,down)

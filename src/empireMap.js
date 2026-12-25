@@ -4,6 +4,7 @@ import {softEdge} from './softEdge.js'
 import {campaignMap} from './campaignMap.js'
 import {byFaith} from './confessions.js'
 import {language} from './i18n.js'
+import {fit} from './shore.js'
 
 // Byzantium and the Ottoman Empire: borders that follow the visible years, towns and the campaigns.
 // scripts/empires.py builds the data. Another empire gives its own
@@ -115,25 +116,32 @@ export function empireMap(draw,folder,usual,look=byzantine){
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
     // Realms reach a little into the sea and are cut at the coast.
-    ctx.beginPath()
-    for(const r of size>45&&detail||map.land)if(seen(r))ring(r)
-    ctx.clip('evenodd')
+    const cut=()=>{
+      ctx.beginPath()
+      for(const r of size>45&&detail||map.land)if(seen(r))ring(r)
+      ctx.clip('evenodd')
+    }
     // Close to the city the colour gives way to the plan.
     const fade=Math.max(0,Math.min(1,(look.fade||1.7)-steps*.21))
     const period=periodAt(map.periods,usual,view.years,look.eras),sharp=look.fine&&size>45
     if(sharp)sharpen(period)
-    const paint=ours=>()=>{for(const realm of period.realms){
+    const paint=(ours,all)=>()=>{for(const realm of period.realms){
       const {kind,tint,rings,fine}=realm,near=!kind&&period.cover?.has(realm)
-      if(Boolean(kind)!==ours||hidden(kind,view,period))continue
+      const away=hidden(kind,view,period)
+      if(Boolean(kind)!==ours||away&&!all)continue
       const inside=(sharp&&fine||rings).filter(seen)
       if(!inside.length)continue
       ctx.beginPath()
       inside.forEach(ring)
+      if(away){ctx.globalAlpha=0;ctx.fill('evenodd');continue}
       ctx.globalAlpha=alpha*(kind?.28:.22)*fade;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
       ctx.globalAlpha=alpha*(kind?.58:near?.5:.38)*fade;ctx.fillStyle=shades?.[kind]?.[tint]||tints[kind]||(near?close:plain)[tint%3];ctx.fill('evenodd')
       ctx.globalAlpha=solid*(kind?.75:near?.65:.4)*fade;ctx.strokeStyle=names[kind]||ink.border;ctx.lineWidth=kind||near?wide:.8;ctx.stroke()
     }}
-    if(fade){aside(ctx,view,paint(false));paint(true)()}
+    if(fade)fit(ctx,view,draw,close=>{
+      if(!close)cut()
+      aside(ctx,view,paint(false,close));paint(true,close)()
+    })
     ctx.restore()
     finish()
     if(routes(view,size))campaigns.base(screen,view)

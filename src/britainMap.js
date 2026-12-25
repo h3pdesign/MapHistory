@@ -3,6 +3,7 @@ import {begin,beyond,free,read,shape,spots,strength,tappable,town,vector,vectors
 import {campaignMap,overlaps} from './campaignMap.js'
 import {language} from './i18n.js'
 import {outline} from './cover.js'
+import {fit} from './shore.js'
 
 // Britain and Ireland from the last Ice Age to the present: the realms of 13 periods, tribes, regions and clans,
 // towns, castles, abbeys, military roads and walls. scripts/britain.py builds the files in public/britain.
@@ -81,7 +82,10 @@ export function britainMap(draw){
     if(fade&&land.length){
       ctx.save()
       const open=beyond(ctx,view)
-      ctx.beginPath();land.forEach(ring);ctx.clip()
+      fit(ctx,view,draw,close=>{
+      ctx.save()
+      // The realms run on over the sea, also to the continent.
+      ctx.beginPath();(close?map.reach:land).forEach(ring);ctx.clip()
       for(const [i,r] of now.realms.entries()){
         const cells=(fine===map?r.cells:course.realms[i]).filter(seen)
         if(!cells.length)continue
@@ -97,10 +101,13 @@ export function britainMap(draw){
       // Borders between the countries of one state.
       ctx.beginPath();for(const l of course.inner)if(seen(l))line(l)
       ctx.globalAlpha=solid*.85*fade;ctx.lineWidth=Math.max(1.1,thick*.8);ctx.setLineDash([8,4]);ctx.stroke();ctx.setLineDash([])
-      open()
       ctx.restore()
+      if(close)return
       ctx.beginPath();land.forEach(ring)
       ctx.globalAlpha=solid*.55*fade;ctx.strokeStyle='#5d4034';ctx.lineWidth=.8;ctx.stroke()
+      })
+      open()
+      ctx.restore()
     }
     function stroke(items,colour,width,dash=[]){
       if(!items.length)return
