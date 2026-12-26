@@ -15,6 +15,7 @@ import {campaignMap} from './campaignMap.js'
 //   routes    campaign file of data/campaigns whose routes lie under the sites
 //   alone     true for sites that show only in their own theme, because other maps have some of them too
 //   mended    false where the relief of the globe already has the true coast
+//   pages     gives name and address of a page from an id at the end of a site
 //   prepare   makes shapes from further data of the file, once
 //   ground    draws these on the land, beneath the coast and the sites, in every frame. A group without sites is a
 //             button for a part of them: `hidden` holds the groups that are switched off
@@ -25,10 +26,10 @@ export const steps=[300,1400,3200,5200,9000,42000]
 export const reach=(size,together)=>together?size/4:size
 // A site shows once its time has begun, among other maps only in its time.
 export const alive=([,,first,last],years,together)=>!years||first<=years[1]&&(!together||last>=years[0])
-// A site may end with its ships, as name and id in the ships register.
-export function site({kinds},[kind,,,,dates,lon,lat,[en,de=en],text,source,ships]){
+// A site may end with its ships, as name and id in the ships register, or with ids of other pages, which `pages` turns into name and address.
+export function site({kinds},[kind,,,,dates,lon,lat,[en,de=en],text,source,last],pages){
   const [,name,german]=kinds[kind]
-  return {names:[en,de],points:[lon,lat],...ships&&{ships},record:[lon,lat,en,dates,['',0,0,''],[name,german],text||null,typeof source==='string'?['https://www.wikidata.org/wiki/'+source]:source]}
+  return {names:[en,de],points:[lon,lat],...last&&(pages?{pages:last.map(pages)}:{ships:last}),record:[lon,lat,en,dates,['',0,0,''],[name,german],text||null,typeof source==='string'?['https://www.wikidata.org/wiki/'+source]:source]}
 }
 
 // Islands of less than about five kilometres, which the relief of the globe can miss. A map can fill them in `ground`.
@@ -38,14 +39,14 @@ export const islets=({coast})=>coast.filter(ring=>{
   return Math.max(e-w,n-s)<5000
 }).map(ring=>shape(ring,1e5))
 
-export const islandMap=({file,groups,periods,places,note,prepare,ground,closing=1,wide=1,mended=true,alone=false,routes})=>draw=>{
+export const islandMap=({file,groups,periods,places,note,prepare,ground,closing=1,wide=1,mended=true,alone=false,routes,pages})=>draw=>{
   const ways=routes&&campaignMap(draw,routes)
   const at=[0,0,0],hidden=new Set(),pictures=new Map(),shapes={}
   let map,loading
   function load(){
     return loading??=Promise.all([read(file),ways?.load()]).then(([data])=>{
       map={coast:data.coast.map(ring=>shape(ring,1e5)),more:prepare?.(data),spots:course(data.sites.map(s=>[s[5],s[6]])),
-        list:data.sites.map(s=>({s,group:data.kinds[s[0]][0],level:s[1],place:site(data,s)}))}
+        list:data.sites.map(s=>({s,group:data.kinds[s[0]][0],level:s[1],place:site(data,s,pages)}))}
       draw()
     }).catch(error=>{loading=null;throw error})
   }

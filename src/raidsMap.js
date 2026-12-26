@@ -4,6 +4,7 @@ import {language} from './i18n.js'
 import {leaving} from './trail.js'
 import {classes,middle,shareText,toneOf} from './raidsScale.js'
 import {planesOf} from './planeData.js'
+import {ease} from './steady.js'
 
 // The bombing war over Germany. Each town is a disc as large as its people of 1939. The part of its dwellings that lies in
 // ruins fills it like the hand of a clock. Lines show the great raids. scripts/bombing.py builds the data.
@@ -123,7 +124,7 @@ export function raidsMap(draw){
   }
   // The aircraft of a chosen raid fly to its town once and stay before it.
   const near=.62,trip=6500
-  const reached=()=>{const k=left?Math.min(1,(performance.now()-left)/trip):1;return .06+(near-.06)*k*(2-k)}
+  const reached=()=>{const k=left?Math.min(1,(performance.now()-left)/trip):1;return .06+(near-.06)*ease(k)}
   function depart(){
     if(typeof requestAnimationFrame!=='function'||typeof matchMedia!=='function'||matchMedia('(prefers-reduced-motion:reduce)').matches)return
     const own=chosen
@@ -174,8 +175,9 @@ export function raidsMap(draw){
       const v=vectors(r.line,view.globe),way=[]
       for(let i=0;i<=32;i++){place(v,i*3,at);if(at[2]>.05)way.push([at[0],at[1]])}
       if(way.length<2)continue
-      // The point of the way at a share of its length, with the direction there.
-      const along=share=>{const k=share*(way.length-1),i=Math.min(way.length-2,Math.floor(k)),[x,y]=way[i],[u,v]=way[i+1];return {i,spot:[x+(u-x)*(k-i),y+(v-y)*(k-i)],angle:Math.atan2(v-y,u-x)}}
+      // The point of the way at a share of its length, with the direction there. It turns evenly from point to point.
+      const lean=i=>{const a=way[Math.max(0,i-1)],b=way[Math.min(way.length-1,i+1)];return [b[0]-a[0],b[1]-a[1]]},mix=(a,b,k)=>a+(b-a)*k
+      const along=share=>{const k=share*(way.length-1),i=Math.min(way.length-2,Math.floor(k)),[x,y]=way[i],[u,v]=way[i+1];return {i,spot:[x+(u-x)*(k-i),y+(v-y)*(k-i)],angle:Math.atan2(mix(lean(i)[1],lean(i+1)[1],k-i),mix(lean(i)[0],lean(i+1)[0],k-i))}}
       const tip=along(part),trace=part<1?[...way.slice(0,tip.i+1),tip.spot]:way
       const past=clock!==null&&r.day<clock-45,colour=forces[r.force][0]
       ctx.beginPath()
@@ -188,7 +190,9 @@ export function raidsMap(draw){
       const on=part<1?part:r===chosen?reached():clock===null&&!view.together?.42+r.i%4*.09:0
       if(on&&sprites[r.craft.bombers[0]]){
         const single=part===1&&r!==chosen,span=single?plane*.85:plane,{spot,angle}=along(on)
-        if(!single||flying.every(f=>Math.hypot(f.spot[0]-spot[0],f.spot[1]-spot[1])>span*1.25))flying.push({craft:r.craft,spot,span,single,angle})
+        if(!single||flying.every(f=>Math.hypot(f.spot[0]-spot[0],f.spot[1]-spot[1])>span*1.25))flying.push({craft:r.craft,spot,span,single,angle,
+          // In the player they appear over their airfield and are gone soon after the target.
+          solid:part<1?ease(part/.07)*ease((1-part)/.05):1})
       }
       else if(part<1){
         const [x,y]=trace.at(-1)
@@ -203,7 +207,7 @@ export function raidsMap(draw){
     const fly=alone=>{
       ctx.save()
       ctx.globalAlpha=strength(view.alpha);ctx.shadowColor='#10151880';ctx.shadowBlur=5;ctx.shadowOffsetY=5
-      for(const {craft,spot:[x,y],span,single,angle} of flying)if(single===alone)formation(ctx,craft,x,y,angle,span,single)
+      for(const {craft,spot:[x,y],span,single,angle,solid} of flying)if(single===alone){ctx.globalAlpha=strength(view.alpha)*solid;formation(ctx,craft,x,y,angle,span,single)}
       ctx.restore()
     }
     for(const {spot:[x,y],span,single,angle} of flying)if(!single)for(const [far,side] of wedge){

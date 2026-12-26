@@ -1,5 +1,6 @@
 import {geoInterpolate} from 'd3-geo'
 import {course} from './vectorMap.js'
+import {pass} from './steady.js'
 
 // Match in order so a return to the same harbour gets its own timeline position.
 // Keep the intermediate course changes and both sides of each date-line crossing.
@@ -18,16 +19,25 @@ export function voyageTrack(line,stops){
     if(cursor===points.length)throw Error('Station fehlt auf der Route: '+stop.properties.name)
     return cursor++
   })
+  // In the air there is no halt at each stop: the legs of one flight follow each other in one movement.
+  const modeAt=j=>line.geometry.modes?.findLast(m=>m.start<=j)?.mode||'sea'
+  const flown=indices.map((from,i)=>i<indices.length-1&&indices[i+1]>from&&modeAt(from)==='air'&&modeAt(indices[i+1]-1)==='air'),flights=[]
+  flown.forEach((air,i)=>{
+    if(!air)return
+    let first=i,last=i+1
+    while(flown[first-1])first--
+    while(flown[last])last++
+    flights[i]=flights[first]||pass(indices.slice(first,last+1).map((j,k)=>[first+k+(k?0:.22),distance[j]]))
+  })
   return time=>{
     const i=Math.floor(time),from=indices[i],to=indices[i+1]??from
     // Allow time to read on arrival, then ease into and out of each leg.
     const u=Math.max(0,(time-i-.22)/.78)
-    const travelled=distance[from]+(distance[to]-distance[from])*u*u*(3-2*u)
+    const travelled=flights[i]?Math.max(distance[from],Math.min(distance[to],flights[i](time))):distance[from]+(distance[to]-distance[from])*u*u*(3-2*u)
     let j=from
     while(j<to&&distance[j+1]<=travelled)j++
     const location=j===to?points[j]:arcs[j]((travelled-distance[j])/arcs[j].distance)
-    const modes=line.geometry.modes
-    const mode=modes?.findLast(m=>m.start<=j)?.mode||'sea'
+    const modes=line.geometry.modes,mode=modeAt(j)
     // A place somewhat ahead on this leg, for the bow. None at a stop where the journey ends.
     const reach=travelled+Math.max(.004,(distance[to]-distance[from])*.12)
     let ahead=j

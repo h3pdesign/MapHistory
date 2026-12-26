@@ -131,6 +131,15 @@
 .zeppelins ul{scrollbar-color:#76788a transparent}
 .zeppelins li img{height:86px;object-position:50%}
 .zeppelins li small{color:#bdbbc2}
+#start .register{background:#2f3428;border-color:light-dark(#2f3428,#525a45);color:#f1eee2}
+.register .cover{background:#cfd6c8}
+.register .cover span{background:linear-gradient(#20251a00,#20251ae6);color:#e4e3d3}
+.register p{color:#cfd0bf}
+.register nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13.5px}
+#start .register nav a{color:#f1eee2}
+.register ul{scrollbar-color:#767d66 transparent}
+.register li img{height:84px;background:linear-gradient(#e9ebe2,#c2c9b8);object-position:50%}
+.register li small{color:#b9bca8}
 .shipDetails .cover img{object-position:50% 78%}
 .shipDetails .cover span{background:linear-gradient(#17130f00,#17130fe6 55%)}
 .shipDetails nav{margin-top:14px;font-size:13.5px}
@@ -146,6 +155,16 @@
 .liners ul{scrollbar-color:#4a647c transparent}
 .liners li img{height:84px;background:linear-gradient(#dfe7ec,#b9c8d2);object-position:50%}
 .liners li small{color:#a4b6c5}
+/* Early aviation, in the colour of a clear morning. */
+.sectionCards .aviation{background:linear-gradient(100deg,#1c4a5e,#2f5f5a);border-color:light-dark(#1c4a5e,#4b7a80);color:#eef5f4}
+.aviation .cover{background:#c9dbe0}
+.aviation .cover span{background:linear-gradient(#12303d00,#12303de6);color:#dbe8ea}
+.aviation p{color:#cadcdc}
+.aviation nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13.5px}
+#start .aviation nav a{color:#eef5f4}
+.aviation ul{scrollbar-color:#5b8b91 transparent}
+.aviation li img{height:92px;background:linear-gradient(#edf4f5,#c3d6da);object-position:50%}
+.aviation li small{color:#b2cacc}
 /* The World Wars, in the colours of their overview. */
 .civilisations .cover{background:#c3d6da}
 .civilisations .cover span{background:linear-gradient(#10292d00,#10292de6);color:#dbe6df}
