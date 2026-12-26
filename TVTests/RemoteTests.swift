@@ -39,7 +39,7 @@ final class RemoteTests: XCTestCase {
     func testStartPage() {
         let app=launch()
         focus(app.buttons["history"],.down,in:app)
-        for section in ["expeditions","battles","maps","ships","genealogy","art","weimar","inventions","research"] {focus(app.buttons[section],.down,in:app)}
+        for section in ["expeditions","battles","maps","ships","genealogy","atelier","art","weimar","inventions","research"] {focus(app.buttons[section],.down,in:app)}
         focus(app.buttons["genealogy"],.up,in:app)
         snapshot("Start page")
         remote.press(.select)
@@ -508,6 +508,43 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(app.buttons["slides"].waitForExistence(timeout:10))
         sleep(1)
         XCTAssertFalse(count.exists)
+    }
+
+    /// The artist at work: chapters play, stop and turn, and Back leads to the page the painting was opened from.
+    func testAtelier() {
+        let app=launch("art/atelier")
+        let work=app.buttons["work leonardo-mona-lisa"]
+        XCTAssertTrue(work.waitForExistence(timeout:20))
+        focus(work,.down,in:app)
+        remote.press(.select)
+        let chapter=app.staticTexts["chapter"],play=app.buttons["playAtelier"]
+        XCTAssertTrue(chapter.waitForExistence(timeout:15))
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format:"identifier == 'playAtelier' AND label == 'Pause'")).firstMatch.waitForExistence(timeout:20),"The painting does not begin by itself")
+        remote.press(.playPause)
+        sleep(1)
+        XCTAssertEqual(play.label,"Play")
+        let first=chapter.label
+        focus(app.buttons["nextChapter"],.right,in:app)
+        remote.press(.select);remote.press(.select)
+        sleep(4)
+        XCTAssertNotEqual(chapter.label,first)
+        XCTAssertTrue(app.staticTexts["3 / 8"].exists)
+        snapshot("At the easel")
+        remote.press(.menu)
+        XCTAssertTrue(work.waitForExistence(timeout:10))
+        XCTAssertFalse(chapter.exists)
+    }
+
+    /// The page of a work leads to its painting.
+    func testPaintingFromWork() {
+        let app=launch("art/works",["-work","friedrich-wanderer-above-the-sea-of-fog"])
+        let paint=app.buttons["paint"]
+        XCTAssertTrue(paint.waitForExistence(timeout:20))
+        focus(paint,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["chapter"].waitForExistence(timeout:15))
+        remote.press(.menu)
+        XCTAssertTrue(paint.waitForExistence(timeout:10))
     }
 
     func testMusicians() {
