@@ -62,6 +62,11 @@ export function plan(f){
     if(x.s[7]?.k==='fire'){fire=start+1500;t=fire+FIRE*1000*CALM+2500}
     return {name:x.s.slice(2,4),when:x.s[4],text:x.s.slice(5,7),start:k?start-500:0,at:x.at,clock:minutes(x.s[4])}
   })
+  // Noon stands for a time that is not known. Where the ship left later on that day, her time lies between those of the places around it.
+  captions.forEach((c,i)=>{
+    const a=captions[i-1],b=captions.slice(i+1).find(n=>n.clock>a?.clock)
+    if(a&&a.clock!==null&&c.clock!==null&&c.clock<a.clock)c.clock=b?a.clock+(b.clock-a.clock)*(c.at-a.at)/Math.max(1e-6,b.at-a.at):a.clock
+  })
   if(fire!==null)t+=9000
   // After the last stop the ship finishes what is left of the way.
   if(told.at(-1).at<long-1){t+=1500*Math.sqrt((long-told.at(-1).at)/100);knots.push([t,long])}

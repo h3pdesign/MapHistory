@@ -4,6 +4,7 @@ import {musicButton} from './musicSwitch.js'
 import {openLink} from './links.js'
 import {leaving} from './trail.js'
 import {fetch} from './files.js'
+import {holding} from './holding.js'
 import {rocketNames} from './modelsData.js'
 import './moon.css'
 
@@ -164,6 +165,7 @@ export function createMoon(leave){
   }
   function controls(m){
     const range=Object.assign(make('input'),{type:'range',min:0,max:1000,value:0}),play=button('moonPlay',()=>scene.pause()),name=make('strong'),when=make('small'),pace=button('moonPace',()=>{fast=fast===1?2:fast===2?.5:1;scene.pace(fast);pace.textContent=fast.toLocaleString(language)+'×'})
+    const held=holding(range)
     let fast=1
     pace.textContent='1×'
     pace.title=t('Speed','Tempo')
@@ -173,7 +175,7 @@ export function createMoon(leave){
     player.querySelector('.moonAgain').title=t('From the beginning','Von vorn')
     player.update=p=>{
       if(!play.matches(`[data-going="${p.going}"]`)){play.dataset.going=p.going;play.replaceChildren(icon(p.going?Pause:Play));play.title=p.going?t('Pause','Anhalten'):t('Play','Abspielen');play.setAttribute('aria-label',play.title)}
-      if(document.activeElement!==range||p.going)range.value=p.t/p.flight.total*1000
+      if(!held())range.value=p.t/p.flight.total*1000
       range.style.setProperty('--pct',p.t/p.flight.total*100+'%')
       if(phase===p.now.phase)return
       phase=p.now.phase
