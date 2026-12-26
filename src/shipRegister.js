@@ -103,7 +103,7 @@ export function createShips(leave){
   const nameOf=s=>t(...s.n),picture=s=>s.picture||(s.land?landPicture(s.id):`./ships/models/${s.p}.webp`)
   const typeOf=s=>t(...details.ships[s.id].type||kinds[s.k].slice(2))
   const span=s=>s.z&&s.z!==s.y?s.y<0&&s.z<0?`${-s.y}–${yearText({y:s.z})}`:`${yearText({y:s.y})} – ${yearText({y:s.z})}`:yearText({y:s.y})
-  const image=(s,lazy)=>Object.assign(new Image(432,288),{src:picture(s),alt:'',decoding:'async',...lazy&&{loading:'lazy'}})
+  const image=(s,lazy)=>Object.assign(new Image(432,288),{src:picture(s),alt:'',decoding:'async',className:s.k==='airship'?'whole':'',...lazy&&{loading:'lazy'}})
   /** The number of guns or the heaviest gun of a ship, in the colour of its band. */
   const badgeOf=s=>s.land||s.m?undefined:gunBadge(s.g,details.arms[details.ships[s.id].arms]?.w)
   const badge=b=>Object.assign(make('span','gunBadge gun'+b.level,t(...b.words)),{title:b.scale==='sail'?t('Number of guns','Zahl der Kanonen'):t('Heaviest guns','Schwerste Geschütze')})
@@ -161,7 +161,7 @@ export function createShips(leave){
     arrange()
     if(!found.length)tiles.append(make('p','nothing',t('No model matches. Try fewer filters.','Kein Modell passt dazu. Versuchen Sie es mit weniger Filtern.')))
     q('[role=status]').textContent=t(`${number(found.length)} models`,`${number(found.length)} Modelle`)
-    q('.gunLegend').hidden=!!(part&&part!=='ships')
+    q('.gunLegend').hidden=!!(part&&part!=='ships'||kind.value&&!parts.ships[1].includes(kind.value))
     for(const b of q('.gunLegend').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.guns===guns))
     for(const b of chips.children)b.setAttribute('aria-pressed',String(b.dataset.period===period))
     for(const b of partChips.children){const on=b.dataset.part===part;b.setAttribute('aria-pressed',String(on));if(on)partChips.scrollLeft=Math.max(0,b.offsetLeft+b.offsetWidth-partChips.clientWidth)}
