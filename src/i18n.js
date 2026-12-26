@@ -1,12 +1,22 @@
 import de from './de.json' with {type:'json'}
 
+const germanZones=new Set(['Europe/Berlin','Europe/Busingen','Europe/Vienna','Europe/Zurich','Europe/Vaduz'])
+// The language for a visitor who has not chosen one: German where German is
+// spoken, told by the device's time zone so that nothing is looked up or sent,
+// and for German browsers anywhere. French and Italian Swiss get English.
+export function defaultLanguage(locale='',zone=''){
+  const spoken=locale.toLowerCase().split('-')[0]
+  if(spoken==='de')return 'de'
+  if(zone==='Europe/Zurich'&&['fr','it','rm'].includes(spoken))return 'en'
+  return germanZones.has(zone)?'de':'en'
+}
 function preferred(){
   if(typeof window==='undefined')return 'en'
   try{
     const saved=window.mapHistoryLanguage||localStorage.getItem('maphistory.language')
     if(saved==='de'||saved==='en')return saved
   }catch{}
-  return navigator.language.startsWith('de')?'de':'en'
+  return defaultLanguage(navigator.language,Intl.DateTimeFormat().resolvedOptions().timeZone)
 }
 export let language=preferred()
 // German text that arrives with a battle, kept apart from the shared dictionary.
