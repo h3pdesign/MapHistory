@@ -6,9 +6,10 @@ import {cannons,buildCannon} from './cannons.js'
 import {guns,buildGun} from './guns.js'
 import {greatGuns,buildGreatGun} from './greatGuns.js'
 import {engines} from './engines.js'
+import {oldGuns} from './oldGuns.js'
 
 const tanks={...firstTanks,...moreTanks}
-const own={...greatGuns,...engines}
+const own={...greatGuns,...engines,...oldGuns}
 export const forms={...unitForms,...tanks,...cannons,...guns,...own}
 /** The model of a unit, tank or cannon of src/land/data.js, for src/planeStage.js. */
 export const buildLand=id=>Object.hasOwn(tanks,id)?buildTank(id,tanks[id]):Object.hasOwn(cannons,id)?buildCannon(id):Object.hasOwn(guns,id)?buildGun(id):Object.hasOwn(own,id)?buildGreatGun(own[id]):buildUnit(unitForms[id])
