@@ -21,6 +21,7 @@ struct ShipData: Decodable, Sendable {
         let leader,fate,losses:[String]?
         let guns:Int?
     }
+    struct Entry:Decodable,Sendable {let date,text:[String]}
     struct Days:Decodable,Sendable {let event:Int;let name:[String]}
     struct Ship:Decodable,Sendable,Identifiable,Equatable {
         let id:String
@@ -36,6 +37,9 @@ struct ShipData: Decodable, Sendable {
         let days:Days?
         let voyages:[Voyage]?
         let battles:[Fight]?
+        /// Parts or all of the story still lack a source.
+        let unsure:String?
+        let history:[Entry]?
         let sources:[String]
         static func ==(a:Ship,b:Ship)->Bool {a.id==b.id}
         var file:String {"ships/"+model+".webp"}

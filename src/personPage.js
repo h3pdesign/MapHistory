@@ -9,7 +9,7 @@ const make=(tag,name='',...parts)=>{
   return el
 }
 /** The detail page of a person, the same for artists, musicians and inventors. Lay it out in an element of the class personPage.
- *  portrait: nodes, such as the picture and its credit. dates, name and text: strings.
+ *  portrait: nodes, such as the picture and its credit. dates, name and text: strings. text can be several paragraphs.
  *  facts: [label, ...strings or nodes]. works: {year, title, text, image, open, note, links}, where open shows the work and links are nodes.
  *  extra: further sections. links: nodes at the end. */
 export function personPage({portrait,dates,name,text,facts=[],heading=t('Main works','Hauptwerke'),works=[],extra=[],links=[]}){
@@ -21,7 +21,7 @@ export function personPage({portrait,dates,name,text,facts=[],heading=t('Main wo
     return make('li',image?'pictured':'',make('span','year',year),picture,make('div','',act('workTitle',title),make('p','',text),note&&make('small','',note),links.length&&make('div','personLinks',...links)))
   }
   return [make('figure','portrait',...portrait),make('div','personText',
-    dates&&make('p','kicker',dates),make('h2','',name),make('p','',text),
+    dates&&make('p','kicker',dates),make('h2','',name),...[text].flat().map(part=>make('p','',part)),
     facts.length&&make('dl','',...facts.flatMap(([label,...value])=>[make('dt','',label),make('dd','',...value)])),
     works.length&&make('section','',make('h3','',heading),make('ul','personWorks',...works.map(row))),
     ...extra,links.length&&make('div','personLinks',...links))]
