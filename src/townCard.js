@@ -154,8 +154,9 @@ function source(code){
   if(book)return [t(...book),book[2]&&(book[2].startsWith('https')?'':'https://github.com/h3pdesign/MapHistory/blob/main/docs/')+book[2]]
   return {Q:['Wikidata','https://www.wikidata.org/wiki/'+code],p:['Pleiades','https://pleiades.stoa.org/places/'+id],v:['Viabundus','https://doi.org/10.5281/zenodo.25012263'],e:['Open Domesday','https://opendomesday.org/place/'+id+'/']}[code[0]]
 }
-// open(plan) shows the ground plan of the place, where there is one, develop(plan) its stages if develops(plan), relief(plan) its view in 3D.
-export async function townCard(section,{about},open,{develops,develop,relief}={}){
+// open(plan) shows the ground plan of the place, where there is one, develop(plan) its stages if develops(plan), relief(plan) its view in 3D,
+// ship(id) a page of the ships register, for a place with `ships` as pairs of name and id.
+export async function townCard(section,{about},open,{develops,develop,relief,ship}={}){
   const make=(tag,text='',name='')=>Object.assign(document.createElement(tag),{textContent:text,className:name})
   const facts=make('dl','','townFacts'),foot=make('div','','townSources')
   section.style.setProperty('--tone',about.colour)
@@ -170,6 +171,13 @@ export async function townCard(section,{about},open,{develops,develop,relief}={}
   }
   const plan=open&&planOf(about.place,about.names)
   if(plan)offer(plan,t('Show the ground plan','Grundriss zeigen'))
+  const {ships=[]}=about.place
+  if(ship&&ships.length){
+    const links=make('div','','tripLinks')
+    if(ships.length>1)links.append(make('span',t('In the ships register:','Im Schiffsregister:')))
+    links.append(...ships.map(([name,id])=>Object.assign(make('button',ships.length>1?name:t('Show in the ships register','Im Schiffsregister zeigen'),'followRoute'),{onclick:()=>ship(id)})))
+    foot.before(links)
+  }
   facts.textContent='…'
   const [record,site]=await Promise.all([townRecord(about.place),open&&!plan&&siteOf(about.place).catch(()=>{})])
   if(!section.isConnected)return
