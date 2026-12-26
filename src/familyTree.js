@@ -39,7 +39,7 @@ export function throneTree({tree}){
     const put=(part,left,top)=>{
       const own={id:part.node.id,x:left+part.x,y:top}
       boxes.push(own)
-      for(const kid of part.kids)lines.push(elbow(bottom(own),[left+kid.shift+kid.x+box.width/2,top+row],['child','mother','adopted'][+kid.node.mother||0]))
+      for(const kid of part.kids)lines.push(elbow(bottom(own),[left+kid.shift+kid.x+box.width/2,top+row],['child','mother','adopted','partner'][+kid.node.mother||0]))
       for(const kid of part.kids)put(kid,left+kid.shift,top+row)
     }
     put(root,x-from,y)

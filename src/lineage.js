@@ -5,7 +5,7 @@ import {maps} from './maps.js'
 import {openLink} from './links.js'
 import {personPage} from './personPage.js'
 import {box,throneTree} from './familyTree.js'
-import {above,dateText,forest,spanText,yearOf} from './lineageData.js'
+import {dateText,forest,joined,spanText,yearOf} from './lineageData.js'
 import {backButton,goBack,leaving} from './trail.js'
 import './ordersOverview.css'
 import './lineage.css'
@@ -133,11 +133,14 @@ export async function openLineage(root,area,start='cards'){
       b.title=name(p)
       return b
     }))
-    return Object.assign(make('div','lineScroll',sheet),{tabIndex:0})
+    const scroll=Object.assign(make('div','lineScroll',sheet),{tabIndex:0}),[first]=boxes
+    // A wide tree opens at the person it begins with.
+    requestAnimationFrame(()=>{scroll.scrollLeft=first.x+(box.width-scroll.clientWidth)/2})
+    return scroll
   }
   function tree(){
-    const {trees,alone}=forest(people,new Set(holders.map(p=>p.key))),used=new Set(trees.flat().flatMap(row=>row[2]))
-    const key=[[0,'',t('child','Kind')],[1,'mother',t('through the mother','über die Mutter')],[2,'adopted',t('adopted','adoptiert')]].filter(([kind])=>used.has(kind))
+    const {trees,alone}=joined(people,forest(people,new Set(holders.map(p=>p.key)))),used=new Set(trees.flat().flatMap(row=>row[2]))
+    const key=[[0,'',t('child','Kind')],[1,'mother',t('through the mother','über die Mutter')],[2,'adopted',t('adopted','adoptiert')],[3,'partner',t('married','verheiratet')]].filter(([kind])=>used.has(kind))
     const parts=trees.map(rows=>{
       const own=rows.map(([k])=>people.get(k)).filter(p=>p.ruler),houses=groups.filter(g=>own.some(p=>p.group===g.id))
       return tone(make('section','orderFamily',make('div','familyHead',make('i','lineDot'),make('h3','',houses.map(g=>words(g.name)).join(' · ')),make('span','',own.length+t(' of them ruled',' davon regierten'))),drawing(rows)),houses[0])
