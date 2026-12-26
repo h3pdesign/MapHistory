@@ -7,7 +7,8 @@ import {openLink} from './links.js'
 export const groups={
   S:['#2f6176','Bases and sheds','Häfen und Hallen','M-5 4V-.4Q-5-4.4 0-4.4T5-.4V4H3V0Q3-2.4 0-2.4T-3 0V4ZM-1.8 4V.6Q-1.8-1.2 0-1.2T1.8 .6V4Z'],
   W:['#a8322a','Airships lost','Verlorene Luftschiffe','M0-5Q1-2.8 3-1.2 4.6 .4 3.6 2.8 2.6 4.8 0 4.8T-3.6 2.8Q-4.4 .8-2.6-1.2-2.4 .4-1.4 .6-1.8-2.6 0-5Z'],
-  M:['#4d5a35','Museums and traces','Museen und Spuren','M-5-1.6 0-4.8 5-1.6V-.6H-5ZM-4 0H-2.6V3H-4ZM-.7 0H.7V3H-.7ZM2.6 0H4V3H2.6ZM-5 3.6H5V4.8H-5Z']
+  M:['#4d5a35','Museums and traces','Museen und Spuren','M-5-1.6 0-4.8 5-1.6V-.6H-5ZM-4 0H-2.6V3H-4ZM-.7 0H.7V3H-.7ZM2.6 0H4V3H2.6ZM-5 3.6H5V4.8H-5Z'],
+  T:['#6b4a86','Mooring masts','Ankermasten','M-1.3-4.8H1.3V-3.2H-1.3ZM-.8-3.2H.8L3.6 4.8H1.9L1.3 2.6H-1.3L-1.9 4.8H-3.6ZM-.9 1.2H.9L.3-1.6H-.3Z']
 }
 // Periods to choose: years, names, and view as longitude, latitude and zoom.
 export const periods=[
