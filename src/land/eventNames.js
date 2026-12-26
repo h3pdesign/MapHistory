@@ -53,5 +53,19 @@ export const eventNames={
   '1944 Operation Bagration':'Operation Bagration',
   '1945 Battle of Iwo Jima':'Schlacht um Iwojima',
   '1945 Battle of Berlin':'Schlacht um Berlin',
-  '1945 Battle of Okinawa':'Schlacht um Okinawa'
+  '1945 Battle of Okinawa':'Schlacht um Okinawa',
+  '1346 Battle of Crécy':'Schlacht von Crécy',
+  '1476 Battle of Grandson':'Schlacht bei Grandson',
+  '1476 Battle of Murten':'Schlacht bei Murten',
+  '1631 Battle of Breitenfeld':'Schlacht bei Breitenfeld',
+  '1805 Battle of Trafalgar':'Schlacht von Trafalgar',
+  '1807 Duckworth passes the Dardanelles':'Duckworth durchfährt die Dardanellen',
+  '1855 Armstrong gun':'Armstrong-Kanone',
+  '1870 Battle of Mars-la-Tour':'Schlacht bei Mars-la-Tour',
+  '1914 Germans storm the forts of Liège':'Deutscher Angriff auf Lüttich',
+  '1915 Fall of Przemyśl':'Fall von Przemyśl',
+  '1917 Third Battle of Ypres (Passchendaele)':'Dritte Flandernschlacht (Passchendaele)',
+  '1918 The Paris Gun shells the capital':'Das Paris-Geschütz beschießt die Hauptstadt',
+  '1940 Battle of Britain':'Luftschlacht um England',
+  '1942 Guadalcanal campaign':'Schlacht um Guadalcanal'
 }

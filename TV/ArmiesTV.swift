@@ -232,7 +232,7 @@ private struct ArmyModels: View {
         let men=w.models.filter { !$0.weapon },arms=w.models.filter(\.weapon)
         ArmyPage(lead:tr("Every picture opens a model that you can turn, with strength, equipment and sources.","Jedes Bild öffnet ein Modell zum Drehen, mit Stärke, Ausrüstung und Quellen.")) {
             row(tr("Soldiers","Soldaten"),men)
-            row(w.id=="napoleon" ? tr("Field guns","Feldgeschütze"):tr("Tanks","Panzer"),arms)
+            row(["napoleon","seven"].contains(w.id) ? tr("Field guns","Feldgeschütze"):tr("Tanks and guns","Panzer und Geschütze"),arms)
         }
     }
     @ViewBuilder private func row(_ name:String,_ list:[ArmiesData.Model])->some View {

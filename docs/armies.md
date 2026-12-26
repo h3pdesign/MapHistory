@@ -1,6 +1,6 @@
 # Tanks, guns and soldiers
 
-The register [Ships, vehicles and armies](https://h3pdesign.github.io/MapHistory/#ships) holds, besides the [ships](ships.md), 30 tanks of the World Wars, 24 cannons from the Thirty Years' War to the Second World War and 62 units of soldiers: the Greek world, Rome, and the armies from the Seven Years' War to the Second World War. Each has a model on a base, facts, a short text, links to battles and events, and its sources. The addresses are those of the ships: `#ships?ship=tiger1`, `#ships?type=tank`, `#ships?part=units`. The kinds are `tank`, `cannon`, `greek`, `roman`, `foot` and `horse`, the parts `ships`, `arms` and `units`.
+The register [Ships, vehicles and armies](https://h3pdesign.github.io/MapHistory/#ships) holds, besides the [ships](ships.md), 30 tanks of the World Wars, 56 cannons from a Chinese hand cannon of 1288 to the Second World War and 62 units of soldiers: the Greek world, Rome, and the armies from the Seven Years' War to the Second World War. Each has a model on a base, facts, a short text, links to battles and events, and its sources. The addresses are those of the ships: `#ships?ship=tiger1`, `#ships?type=tank`, `#ships?part=units`. The kinds are `tank`, `cannon`, `greek`, `roman`, `foot` and `horse`, the parts `ships`, `arms` and `units`.
 
 ## Files
 
@@ -13,6 +13,7 @@ The register [Ships, vehicles and armies](https://h3pdesign.github.io/MapHistory
 | `tanks.js`, `tankKit.js` | Each tank from its own measures, and the parts that all have in common |
 | `cannons.js` | Guns on wooden carriages from calibre, length of barrel and height of wheels |
 | `guns.js` | Steel guns with recoil cylinders and shields |
+| `greatGuns.js` | Guns with a form of their own: bombards, ship guns, mortars, the heaviest guns, anti-aircraft guns, rockets |
 | `kit.js` | Shapes, materials and camouflage |
 | `register.js` | Puts everything into the shape of the register |
 | `eventNames.js` | German titles of the events that are linked |
@@ -27,7 +28,9 @@ In the 3D view of a land battle each battery stands on the terrain as a small gu
 
 - **Tanks** have the length, width and height of the sources. For the Tiger II, the IS-2, the Char B1 bis and the Type 97 no size was found in the sources used, and their pages give none. Plan of wheels, turret and gun follow what is generally known of the type. Fittings are simplified, and the paint is one that was in use.
 - **Guns** follow calibre, length of barrel and height of wheels where a source gives them. The carriages show the common form of each army. The measures of the Prussian 6-pounder are those of the pattern of 1816.
-- **Later guns.** The length of the Prussian C/64 and of the coastal gun C/36 is estimated, as are most wheels and carriages of the 17th and 19th century.
+- **Later guns.** The length of the Prussian C/64 and of the coastal gun C/36 is estimated, as are most wheels and carriages of the 17th and 19th century. So are the barrels of the Armstrong gun, the mitrailleuse, Big Bertha (one source gives the length of the older Gamma howitzer), the 13-inch mortar and the Type 92, and wheels, trails and shields of nearly all guns of the World Wars.
+- **The first guns.** The pole and rests of the hand cannon, the block of the Loshult gun, the bed of the bombard and the beams below the Dardanelles gun are added after the usual form. The date of the hand cannon and its measures come from one handbook. The weight of Mons Meg and of the Swedish 3-pounder differs between sources.
+- **Ship guns** stand on a piece of deck, cut open towards the viewer. Their figures come from the panels on HMS Victory, as copied by a visitor.
 - **Units** show the usual dress and arms. Shades, small details and part of the arms named come from general knowledge and were not checked one by one. The Don Cossacks had no uniform, and the yellow facings of the British redcoat stand for no certain regiment.
 - **Strength** is given only where a source gives it. It is missing for the Thessalian cavalry, the cataphracts, the Prussian, French and British infantry of the Seven Years' War, the 95th Rifles, the Ottoman infantry of 1915 and some others.
 - No Wikipedia article was used. German vehicles show the cross, but no swastika.
