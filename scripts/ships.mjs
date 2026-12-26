@@ -194,7 +194,7 @@ const history={},classes=[]
     coll:['Sunk after a collision','Nach einer Kollision gesunken'],ram:['Rammed and sunk','Gerammt und gesunken'],acc:['Sunk in an accident','Durch einen Unfall gesunken'],scut:['Scuttled by her crew','Von der Besatzung selbst versenkt'],scutn:['Scuttled or beached at Narvik','Bei Narvik selbst versenkt oder auf Strand gesetzt'],narvik:['Sunk in the battles of Narvik','In den Gefechten von Narvik versenkt'],beach:['Run aground and lost','Gestrandet und verloren'],blown:['Blown up by her crew','Von der Besatzung gesprengt'],block:['Sunk as a blockship','Als Blockschiff versenkt'],sunk:['Sunk','Gesunken'],storm:['Lost in a storm','Im Sturm verloren'],own:['Sunk by mistake by a German boat','Irrtümlich von einem deutschen Boot versenkt'],const:['Lost at Constanța','In Constanța verloren'],fire:['Destroyed by fire','Durch Feuer zerstört'],mutiny:['Lost in a mutiny','Bei einer Meuterei verloren'],
     capt:['Captured at sea','Auf See erbeutet'],hit:['Badly damaged by aircraft','Durch Flugzeuge schwer beschädigt'],unk:['Missing with all hands, cause not certain','Mit der ganzen Besatzung vermisst, Ursache nicht sicher'],surr:['Surrendered','Übergeben'],intern:['Interned in Spain','In Spanien interniert'],deadlight:['Sunk by the Royal Navy in deep water north-west of Ireland, Operation Deadlight','Von der Royal Navy in tiefem Wasser nordwestlich von Irland versenkt, Operation Deadlight'],
     raised:['Raised','Gehoben'],target:['Sunk as a target','Als Zielschiff versenkt'],scrap:['Broken up','Abgebrochen'],paid:['Taken out of service','Außer Dienst gestellt'],struck:['Struck from the list','Aus der Liste gestrichen'],sold:['Sold','Verkauft'],never:['Never commissioned','Nie in Dienst gestellt'],kept:['Preserved','Erhalten'],ferry:['Rebuilt as a ferry','Zur Fähre umgebaut'],
-    ussr:['Handed over to the Soviet Union','An die Sowjetunion übergeben'],uk:['Handed over to Britain','An Großbritannien übergeben'],usa:['Handed over to the United States','An die Vereinigten Staaten übergeben'],fr:['Handed over to France','An Frankreich übergeben'],no:['Handed over to Norway','An Norwegen übergeben'],dk:['Handed over to Denmark','An Dänemark übergeben'],nl:['Handed over to the Netherlands','An die Niederlande übergeben'],gr:['Handed over to Greece','An Griechenland übergeben'],it:['Handed over to Italy','An Italien übergeben'],es:['Sold to Spain','An Spanien verkauft'],brd:['Taken over by the West German navy','Von der Bundesmarine übernommen'],jap:['Taken over by Japan','Von Japan übernommen']}
+    ussr:['Handed over to the Soviet Union','An die Sowjetunion übergeben'],uk:['Handed over to Britain','An Großbritannien übergeben'],usa:['Handed over to the United States','An die Vereinigten Staaten übergeben'],fr:['Handed over to France','An Frankreich übergeben'],no:['Handed over to Norway','An Norwegen übergeben'],dk:['Handed over to Denmark','An Dänemark übergeben'],nl:['Handed over to the Netherlands','An die Niederlande übergeben'],gr:['Handed over to Greece','An Griechenland übergeben'],it:['Handed over to Italy','An Italien übergeben'],es:['Sold to Spain','An Spanien verkauft'],brd:['Taken over by the West German navy','Von der Bundesmarine übernommen'],jap:['Taken over by Japan','Von Japan übernommen'],yug:['Handed over to Yugoslavia','An Jugoslawien übergeben'],took:['Taken over by Germany','Von Deutschland übernommen'],sabot:['Destroyed by sabotage','Durch Sabotage zerstört'],fled:['Crew fled with her to Sweden','Von der Besatzung nach Schweden gebracht'],lost:['Destroyed','Zerstört']}
   const sources=new Map,yards=new Map,lost=new Map(lines('data/kriegsmarine-uboats-lost.txt').map(l=>{const [name,...rest]=cells(l);return [name,rest]}))
   const say=(date,de)=>{const [y,m,d]=date.split('-');return m?new Intl.DateTimeFormat(de?'de':'en-GB',{year:'numeric',month:'long',...d&&{day:'numeric'},timeZone:'UTC'}).format(new Date(Date.UTC(y,m-1,d||1))):y}
   const both=text=>{const [en,de=en]=text.split(' / ');return [en,de]}
@@ -207,9 +207,9 @@ const history={},classes=[]
     if(line.startsWith('rig ')){group.rig=cells(line.slice(4));continue}
     if(line.startsWith('arms ')){group.w=weapons(line.slice(5),line);continue}
     if(mark==='?'){group.text=c;continue}
-    const [name,yard,launched,commissioned,fate,older]=cells(line),[link,since]=older?.split(' ')||[],year=launched||commissioned
+    const [name,yard,launched,commissioned,fate,older]=cells(line),[link,since]=older?.split(' ')||[],year=launched||commissioned||/took (\d{4})/.exec(fate)?.[1]
     if(yard&&!yards.has(yard)||!year)fail('Cannot read: '+line)
-    group.arms??=arms.push({y:+(commissioned||launched).slice(0,4),s:sources.get(group.book),w:group.w})-1
+    if(group.w)group.arms??=arms.push({y:+(commissioned||year).slice(0,4),s:sources.get(group.book),w:group.w})-1
     const id=used.has(slug(name))?slug(name)+'-'+(since||year.slice(0,4)):slug(name),model={model:'battle',kind:group.form,flag:'german1938'}
     const rows=[],row=(date,text,book)=>{if(date)rows.push([date,...text,'navy-'+book])},see=[sources.get(group.book)],steps=[]
     if(launched)row(launched,common.launch,/^U \d/.test(name)?'np':group.book)
@@ -224,12 +224,13 @@ const history={},classes=[]
       if(by||/°/.test(where))see.push(sources.get('hw'))
       if(later)step(later,'1945-11..1946-02','hw')
     }
-    const told=steps.map(([text,date])=>text.map((t,i)=>t+(date&&!date.includes('..')?', '+say(date,i):''))),y=+(since||(commissioned||launched).slice(0,4)),z=Math.min(1945,+(steps[0]?.[1]||'1945').slice(0,4))
+    const told=steps.map(([text,date])=>text.map((t,i)=>t+(date&&!date.includes('..')?', '+say(date,i):''))),first=steps.find(([text])=>text!==ends.took),taken=steps.find(([text])=>text===ends.took),y=+(since||(commissioned||taken?.[1]||year).slice(0,4)),z=Math.min(1945,+(first?.[1]||'1945').slice(0,4))
     // What all ships of a class share stands once, see `classes` in src/shipRegister.js.
     group.as??=classes.push({type:group.type,kind:group.text,arms:group.arms,steel:true,...group.size&&{size:group.size},...group.crew&&{crew:group.crew},rig:group.rig,model})-1
     add(id,{n:[name,name],c:'germany',k:group.kind,y,z:z>y&&z,p:pictureOf(model)},{built:[launched?+launched.slice(0,4):'',...yard?yards.get(yard):[]],fate:told.length&&[0,1].map(i=>told.map(t=>t[i]).join('; ')),see,link})
     details[id].as=group.as
-    history[id]=rows
+    // A captured ship was taken over or raised before she was commissioned.
+    history[id]=rows.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0)
   }
   if(lost.size)fail('No such boats: '+[...lost.keys()])
 }

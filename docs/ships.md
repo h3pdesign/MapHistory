@@ -26,12 +26,13 @@ The wall shows the ships in groups with one row of the best known ones each. `or
 
 ## Kriegsmarine
 
-1,726 ships of the Kriegsmarine stand in [kriegsmarine.txt](../data/kriegsmarine.txt) by class: all 1,153 commissioned U-boats, the battleships, armoured ships, cruisers, the Graf Zeppelin, destroyers Z 1 to Z 45, torpedo boats, fleet escorts, minesweepers of 1935, 1940 and 1943, motor torpedo boats and nine auxiliary cruisers. Bismarck, Prinz Eugen and Admiral Graf Spee have their entry in ships.txt or come from a battle. `#ships?q=Kriegsmarine` shows them all.
+2,040 ships of the Kriegsmarine stand in [kriegsmarine.txt](../data/kriegsmarine.txt) by class: all 1,153 commissioned U-boats, the battleships, armoured ships, cruisers, the Graf Zeppelin, destroyers Z 1 to Z 45, torpedo boats, fleet escorts, minesweepers of 1935, 1940 and 1943, motor torpedo boats, nine auxiliary cruisers, 188 motor minesweepers (R-boats), minelayers, tenders, supply and training ships, and the captured ships that received a German name or number. Bismarck, Prinz Eugen and Admiral Graf Spee have their entry in ships.txt or come from a battle. `#ships?q=Kriegsmarine` shows them all.
 
 - What became of the U-boats stands in [kriegsmarine-uboats-lost.txt](../data/kriegsmarine-uboats-lost.txt). Date, cause and dead follow uboat.net. Attackers, positions and commanders come from the list of the US Navy of 1963 and are used only where cause and date agree, because later research corrected many losses.
 - `scripts/ships.mjs` writes launch, commissioning and end into the history. Deployments of the big ships stand in ship-history.txt. Most small ships and boats have no patrols or deployments yet.
 - The models show the class. Differences between sisters, rebuildings and camouflage are not shown. The auxiliary cruisers share one freighter.
-- Missing: S 1, S 6, S 159 to S 166 and other boats never finished or with unclear dates, R-boats, minelayers, tenders, supply ships, training ships, captured ships and boats, flak ships, barrage breakers, patrol boats, landing craft and midget submarines.
+- Captured ships carry their former name in brackets. `took` is the day they were seized. Data come from german-navy.de, those of the R-boats from navypedia.org. Where one page gives two dates for the same thing, only the month or year is used. The models show the type in the size of the class.
+- Missing: S 1, S 6, S 159 to S 166 and other boats never finished or with unclear dates, the R-boats R 1, R 8, R 25 to R 40, R 151 to R 217, R 271 to R 287 and those from R 291 on (their page could not be read), U-boats of foreign navies (UA, UB, UC, UD, UF, UIT), TA 3 to TA 6, ZF 7, the target ship Zähringen, seized Italian and Dutch cruisers that never got a German number, merchant ships used as minelayers apart from those listed, flak ships, barrage breakers, patrol boats, landing craft and midget submarines.
 - `classes` in details.json holds what the ships of a class share. `as` of a ship is the number of its class.
 
 ## Ocean liners
