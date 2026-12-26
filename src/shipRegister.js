@@ -136,7 +136,7 @@ export function createShips(leave){
     if(!found.length)tiles.append(make('p','nothing',t('No model matches. Try fewer filters.','Kein Modell passt dazu. Versuchen Sie es mit weniger Filtern.')))
     q('[role=status]').textContent=t(`${number(found.length)} models`,`${number(found.length)} Modelle`)
     for(const b of chips.children)b.setAttribute('aria-pressed',String(b.dataset.period===period))
-    for(const b of partChips.children)b.setAttribute('aria-pressed',String(b.dataset.part===part))
+    for(const b of partChips.children){const on=b.dataset.part===part;b.setAttribute('aria-pressed',String(on));if(on)partChips.scrollLeft=Math.max(0,b.offsetLeft+b.offsetWidth-partChips.clientWidth)}
   }
   function options(select,all,list){
     const chosen=select.value,before=chosen||list[0][0]
