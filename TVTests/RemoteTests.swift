@@ -237,6 +237,30 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(app.buttons["Shown"].waitForExistence(timeout:10))
     }
 
+    /// Each journey has the music of its time and its places, also when it only stands on the map.
+    func testJourneyMusic() {
+        func one(of names:[String],in app:XCUIApplication)->XCUIElement {app.staticTexts.matching(NSPredicate(format:"label IN %@",names)).firstMatch}
+        var app=launch("expeditions/0",["-musicOn","YES"])
+        focus(app.buttons.matching(NSPredicate(format:"label BEGINSWITH 'Select Hanno'")).firstMatch,.down,in:app)
+        remote.press(.select)
+        focus(app.buttons["Show · 1"],.up,in:app)
+        remote.press(.select)
+        XCTAssertTrue(one(of:["On the Nile","Song of Seikilos","Stroke of the oars","From cape to cape"],in:app).waitForExistence(timeout:10),"A journey on the map has the music of others")
+        snapshot("Hanno on the map")
+        app.terminate()
+        app=launch("expeditions/0",["-musicOn","YES","-journey","polo"])
+        var names=["Across the steppe","War galleys","Caravan","Mountain and stream","Robins m’aime","Chavalcando con un giovine","Dance in the hall","Ut queant laxis"]
+        let first=one(of:names,in:app)
+        XCTAssertTrue(first.waitForExistence(timeout:15),"No music of its own")
+        names.removeAll { $0==first.label }
+        // From the controls below the map to the panel first.
+        for _ in 0..<5 {remote.press(.left);usleep(400_000)}
+        focus(app.buttons["nextPiece"],.up,in:app)
+        remote.press(.select)
+        XCTAssertTrue(one(of:names,in:app).waitForExistence(timeout:10),"No other piece of its own")
+        snapshot("Marco Polo")
+    }
+
     func testBattles() {
         let app=launch("battles/waterloo")
         focus(app.buttons.matching(NSPredicate(format:"label CONTAINS 'Hougoumont'")).firstMatch,.down,in:app)
