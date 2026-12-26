@@ -29,6 +29,18 @@ The switch **Railways** in History of the World shows the railways of the world 
 
 **Limits.** The network has about 37,000 km in 1850, 176,000 in 1870 and 807,000 in 1913. OpenHistoricalMap is made by volunteers, is not finished, and its years were not checked one by one here. South America, China, India, northern Ontario and Iran have gaps, and lines that closed long ago are often missing. Closing years of straight lines are mostly unknown, so some stay too long. From afar the lines are generalised to steps of about 14 km and small works railways are left out. Trams, undergrounds, sidings and yards are not shown. `scripts/railways.py` rebuilds the files and describes its inputs.
 
+## Outlines of great cities
+
+Every map in History of the World shows the outline of the great cities, those whose built-up area has about a million people or more today. From afar a city is a small dark shape. The closer you come, the paler its ground and the clearer its edge, until it fades in the closest views. Where a city has a plan, the plan lies on the outline of today, and takes the place of an older outline. A click or tap on the edge names the city, the year of the outline and its size.
+
+- Today: built-up land of [ESA WorldCover](https://esa-worldcover.org) through [Overture Maps](https://docs.overturemaps.org/attribution/) 2026-12-16.0, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), measured on cells of 100 metres and shown from 1990 on.
+- Earlier: the built-up ground of the city plans, stage by stage, for the cities that have a plan. The last of these stays until 1989. Stages that reach beyond the edge of a plan are left out.
+- Cities: `data/million-cities.txt`.
+
+**Limits.** The outline is the town that has grown together, not the city within its official borders: Yokohama lies within the outline of Tokyo. Where a chain of towns goes on for more than 60 km, as around Shanghai, it is cut at narrow places, and where two great cities meet, the ground belongs to the first in the list. The choice of cities is our own, from city populations in OpenStreetMap, corrected by hand where these stand for a whole province. For cities without a plan nothing is shown before 1990, because no outline was measured.
+
+`python3 scripts/outlines.py <folder>` rebuilds the files. The script says how it measures.
+
 ## Borders in Spain and Portugal
 
 `scripts/iberia.py` gives the maps finer borders in Spain, Portugal, Andorra, Lower Navarre and Roussillon, from 395 to today. `scripts/borders.py` applies it to the states of Cliopatria before the script of a map reads them. Each municipality of today goes to the state that held most of it.
@@ -1335,7 +1347,7 @@ To rebuild, run `python3 scripts/australia.py FOLDER`, whose header lists the fi
 - Ground of Antarctica: heights from the [Reference Elevation Model of Antarctica](https://www.pgc.umn.edu/data/rema/) (REMA mosaic v2, Howat and others, Polar Geospatial Center, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), shaded by `scripts/south.py` with cells of about 460 m everywhere, 230 m along the coasts and in the mountains and 60 to 120 m around the bases and huts of the expeditions. Coast and bare rock, which is drawn darker, are © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), through [Overture Maps](https://overturemaps.org/) 2026-12-16.0 ([ODbL](https://opendatacommons.org/licenses/odbl/1-0/)). The coast is the outer edge of the ice as it was in recent decades, not in the time of the explorers. The tiles lie on a plane around the pole, so they stay sharp there.
 - Ice shelves and the sea ice of each decade: see [Ice of both poles](#ice-of-both-poles).
 - Coasts of the Arctic: [Natural Earth](https://www.naturalearthdata.com/) (public domain). Names, stations and claims are listed by hand in [polar.txt](../data/polar.txt). Names of peoples stand near the middle of their homelands and mark no borders. Claims follow the first official act. The Antarctic Treaty has suspended them all since 1961.
-- Spitsbergen: history, mines and whaling sites after the Cruise Handbook of the [Norwegian Polar Institute](https://cruisehandbook.npolar.no/), the [Svalbard Museum](https://svalbardmuseum.no/), [UNIS](https://www.unis.no/) and the Norwegian government. Glaciers: snow and ice at the end of summer in [ESA WorldCover 2020](https://esa-worldcover.org/) (CC BY 4.0), taken from [Overture Maps](https://overturemaps.org/) by `scripts/glaciers.py`. They show today, in earlier centuries most of them reached farther.
+- Spitsbergen: history, mines and whaling sites after the Cruise Handbook of the [Norwegian Polar Institute](https://cruisehandbook.npolar.no/), the [Svalbard Museum](https://svalbardmuseum.no/), [UNIS](https://www.unis.no/) and the Norwegian government. Glaciers: snow and ice at the end of summer in [ESA WorldCover](https://esa-worldcover.org/) (CC BY 4.0), taken from [Overture Maps](https://overturemaps.org/) by `scripts/glaciers.py`. They show today, in earlier centuries most of them reached farther.
 - Routes: stops come from the accounts named with each journey. The way between them is schematic. Sea routes were traced around land by a program and adjusted by hand, so the true course through the ice can differ. Some sites, such as Alfred Wegener’s grave, are approximate.
 - `scripts/polar.py` builds the two maps and names its downloads. Events are in `data/chronology-polar.txt`.
 
@@ -1645,3 +1657,16 @@ Choose **Famous ocean liners** as the region for the great passenger ships from 
 - Catalogue: [Ship wrecks](https://emodnet.ec.europa.eu/geonetwork/emodnet/api/records/e965088b-a265-4517-84df-c49b156af8a7), EMODnet Human Activities, version of 9 April 2025, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), only the entries from the [Oxford Roman Economy Project](https://oxrep.classics.ox.ac.uk/databases/shipwrecks_database/). `scripts/wrecks.py` turns them into events. Changes: medieval and undated wrecks and those among the 84 are left out, the wording is new and in two languages.
 
 **Limits.** The year is the middle of the span that a source gives, often of a century or more. The catalogue covers finds mostly from France, Italy and Croatia that were added after A. J. Parker's list of 1992, so some 1,000 older finds, and Spain, Greece, Türkiye and North Africa, are thin. Its authors warn that the positions are not accurate, so some points stand on land. Of the 84, the places marked approximate are only in the right waters. The date of the wreck off Kumluca is not certain.
+
+## Civilisations compared
+
+The page [Civilisations and their technology](https://h3pdesign.github.io/MapHistory/#civilisations) puts 21 civilisations beside 14 technologies. It is linked from the start page and from the panels of the maps of these civilisations. `?civ=maya` opens at one civilisation, `?tech=paper` at one technology on the map of the world, and both together open one date of the table.
+
+- **What a date means.** It is the first proof that we found in a source, or the time when something became common. Most dates are rounded. A text can also name a later step.
+- **Origin.** A date is marked as arisen on the spot, as debated or built on older foundations, or as brought from elsewhere. Where a civilisation began long after its region had a technology, the table says "known" and names the earlier one. The page has no scores and no ranking.
+- **Empty fields** mean that no date with a source was found. They do not say that something was unknown.
+- **Sources.** Each date has a study, an encyclopedia article or an event of the atlas with its own source. Many studies were read only in their summary. Smaller details in the texts, such as the length of the Inca roads, come from general knowledge and were not checked one by one.
+- **Debated.** The first home of the wheel, iron in West Africa and India, the origin of the qanats, the oldest writing in Mexico, the date of the Sushruta Samhita, the dock of Lothal, the hospital of Gundeshapur and the calendar of Yazılıkaya. The texts say so.
+- **Arrows** link two points of the page. They show the direction, not the road. The land comes from `public/land.json`, simplified.
+
+The data stands in [civilisations.txt](../data/civilisations.txt), whose head explains the format. [civilisations.py](../scripts/civilisations.py) builds `public/civilisations/overview.json` from it and takes titles and inventions from the event database, so run it after `scripts/history.py`.

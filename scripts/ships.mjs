@@ -1,7 +1,7 @@
 // Builds the ships register in public/ships from data/ships.txt, data/liners.txt, data/ship-types.txt, data/ship-guns.txt, data/ship-facts.txt, data/ship-history.txt, data/kriegsmarine.txt, src/ships.js and the sea battles.
 // Run it after adding a ship, a journey or a sea battle: node scripts/ships.mjs, then node scripts/ship-pictures.mjs. docs/ships.md explains the files.
 import fs from 'node:fs'
-import {battles,loadBattle} from '../src/battles/index.js'
+import {battleOf,battles,loadBattle} from '../src/battles/index.js'
 import {vessels,shipsOf,listed} from '../src/ships.js'
 import {steelSize} from '../src/steelShip.js'
 import {isOared} from '../src/oaredShip.js'
@@ -254,9 +254,42 @@ for(const line of past){
 }
 for(const [id,{rows}] of told)history[id]=history[id]?[...history[id].filter(r=>!rows.some(o=>o[0]===r[0])),...rows].sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0):rows
 for(const row of Object.values(history).flat()){if(!cited.includes(row[3]))cited.push(row[3]);row[3]=cited.indexOf(row[3])}
+const events=[],onMap={}
+// The events and themes of the atlas to which a ship belongs, see the first lines of data/ship-atlas.txt
+{
+  const {count,pages}=JSON.parse(fs.readFileSync(new URL('../public/history/manifest.json',import.meta.url))),rows=pages.flatMap((_,i)=>JSON.parse(fs.readFileSync(new URL(`../public/history/index-${i}.json`,import.meta.url))))
+  if(rows.length!==count)fail('The events are not complete')
+  const byKey=new Map(rows.map(r=>[r[0]+' '+r[9],r])),of=new Map,rules=[],told=events
+  const tie=(id,row)=>{if(!details[id])fail('No such ship: '+id);of.set(id,(of.get(id)||new Set).add(row))}
+  for(const line of lines('data/ship-atlas.txt')){
+    const [left,right]=cells(line)
+    if(line[0]==='*'){const [,kind,country,from,to]=left.split(' ');rules.push([kind,country,+from,+to,right]);continue}
+    const row=byKey.get(left)||fail('No such event: '+left)
+    for(const id of right.split(' '))tie(id,row)
+  }
+  const fought=new Map(rows.map(r=>[battleOf(r)?.id,r])),journeys=rows.filter(r=>r[3]==='x')
+  for(const [id,r] of fought)if(id&&fleets[id])onMap[id]=[r[0],r[9]]
+  for(const s of index){
+    const d=details[s.id],marks=new Set
+    // Boats lost in the worst month, scuttled at the end or sunk by the British afterwards, by their dated history
+    for(const [date,text] of s.k==='submarine'&&history[s.id]||[]){
+      if(date.startsWith('1943-05')&&/^(Sunk by|Missing)/.test(text))tie(s.id,byKey.get('1943 Black May: 41 boats lost in a month')||fail('Black May'))
+      if(date.startsWith('1945-05')&&/^Scuttled/.test(text))tie(s.id,byKey.get('1945 Regenbogen: 238 boats scuttled')||fail('Regenbogen'))
+      if(date==='1945-11..1946-02')tie(s.id,byKey.get('1945 Operation Deadlight')||fail('Deadlight'))
+    }
+    const mine=[...of.get(s.id)||[]],battles=(d.battles||[]).map(([id])=>fought.get(id)).filter(Boolean)
+    const voyages=(d.voyages||[]).map(([,year,,,en])=>journeys.find(r=>r[0]===year&&(r[9]===en||r[9].endsWith(' · '+en)))).filter(Boolean)
+    for(const [kind,country,from,to,given] of rules)if((kind==='-'||kind===s.k)&&(country==='-'||country===s.c)&&s.y>=from&&s.y<=to)for(const mark of given)marks.add(mark)
+    // U and M are Europe and the Mediterranean, the sagas and the marks of inventions say nothing about a ship.
+    for(const r of [...mine,...battles,...voyages])for(const mark of r[2])if(!'UM9ŝŷ'.includes(mark))marks.add(mark)
+    if(marks.size)s.a=[...marks].join('')
+    if(mine.length)d.events=mine.sort((a,b)=>a[0]-b[0]).map(r=>{const at=told.findIndex(e=>e[0]===r[0]&&e[1]===r[9]);return at<0?told.push([r[0],r[9],r[10]])-1:at})
+  }
+  console.log(index.filter(s=>s.a).length,'ships with a theme,',index.filter(s=>details[s.id].events).length,'with events')
+}
 index.sort((a,b)=>a.y-b.y||a.id.localeCompare(b.id,'en',{numeric:true}))
 fs.mkdirSync(new URL('../public/ships/',import.meta.url),{recursive:true})
 const write=(name,data)=>fs.writeFileSync(new URL('../public/ships/'+name,import.meta.url),JSON.stringify(data))
-write('index.json',index);write('details.json',{ships:details,classes,battles:fleets,arms});write('history.json',{sources:cited.map(b=>books.get(b)),ships:history});write('models.json',Object.fromEntries([...pictures].sort()))
+write('index.json',index);write('details.json',{ships:details,classes,battles:fleets,arms,events,onMap});write('history.json',{sources:cited.map(b=>books.get(b)),ships:history});write('models.json',Object.fromEntries([...pictures].sort()))
 console.log(`${index.length} ships, ${index.filter(s=>s.t).length} of them types, ${pictures.size} models, ${Object.keys(history).length} with a dated history`)
 if(process.argv.includes('--list'))for(const s of ships)if(s.seen.length>1||process.argv.includes('--all'))console.log(s.id,s.country,s.power,s.seen.map(x=>x[0]+':'+x[2]).join(' '))

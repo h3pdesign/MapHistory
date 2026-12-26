@@ -139,6 +139,12 @@
 .liners li img{height:84px;background:linear-gradient(#dfe7ec,#b9c8d2);object-position:50%}
 .liners li small{color:#a4b6c5}
 /* The World Wars, in the colours of their overview. */
+.civilisations .cover{background:#c3d6da}
+.civilisations .cover span{background:linear-gradient(#10292d00,#10292de6);color:#dbe6df}
+.civilisations p{color:#c6d3cb}
+.civilisations nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13.5px}
+#start .civilisations nav a{color:#eef3ec}
+.civilisations .about{padding-bottom:20px!important}
 .sectionCards .worldwars{background:linear-gradient(100deg,#2b2419,#1e2a31);border-color:light-dark(#2b2419,#4a4437);color:#f1ede4}
 .worldwars .cover{background:#c3d6da}
 .worldwars .cover span{background:linear-gradient(#1f1d1800,#1f1d18e6);color:#e4ddd0}

@@ -111,6 +111,7 @@ The **Start** tab or the MapHistory logo returns to the start page. Each section
 | Discovering the World | [`#forster`](https://h3pdesign.github.io/MapHistory/#forster) |
 | Battles | [`#battles`](https://h3pdesign.github.io/MapHistory/#battles) |
 | Ships register | [`#ships`](https://h3pdesign.github.io/MapHistory/#ships) |
+| Civilisations and their technology | [`#civilisations`](https://h3pdesign.github.io/MapHistory/#civilisations) |
 | All models | [`#models`](https://h3pdesign.github.io/MapHistory/#models) |
 | The navies of the World Wars | [`#navies`](https://h3pdesign.github.io/MapHistory/#navies) |
 | The Moon | [`#moon`](https://h3pdesign.github.io/MapHistory/#moon) |
@@ -169,6 +170,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Itiner-e](https://doi.org/10.5281/zenodo.17122148) and [Viabundus](https://doi.org/10.5281/zenodo.25012263) | Roman and medieval roads, simplified. All sources: [Roads of Europe](docs/historical-maps.md#roads-of-europe) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | © Instituto Geográfico Nacional and Direção-Geral do Território | Municipalities of Spain and Portugal, simplified, for older borders. See [Borders in Spain and Portugal](docs/historical-maps.md#borders-in-spain-and-portugal) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [OpenHistoricalMap](https://www.openhistoricalmap.org) contributors and Wikidata | Railways of the world by year and states of Europe, simplified. See [Railways](docs/historical-maps.md#railways) and [Borders](docs/historical-maps.md#borders-in-the-rest-of-europe). Border of the kingdom on the map of the [Normans in Sicily](docs/historical-maps.md#normans-in-sicily-and-southern-italy) (ODbL) | CC0, partly [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
+| [ESA WorldCover](https://esa-worldcover.org) through [Overture Maps](https://docs.overturemaps.org/attribution/) | Outlines of the cities with a million people, simplified. See [Outlines of great cities](docs/historical-maps.md#outlines-of-great-cities) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Building footprints from the Ordnance Survey map of 1891–1896](https://doi.org/10.5281/zenodo.25199855) | Built-up ground of London around 1893, simplified | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Pleiades](https://doi.org/10.5281/zenodo.15540082) | Ancient places | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | [Atlas Ancien Régime](https://github.com/t-fressin/atlas-ancien-regime) | French borders and provinces of 1789, also in `public/gallia/map.json`, `public/normandy/map.json` and `public/france` | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |

@@ -41,7 +41,7 @@ final class RemoteTests: XCTestCase {
     func testStartPage() {
         let app=launch()
         focus(app.buttons["history"],.down,in:app)
-        for section in ["expeditions","battles","maps","orders","lineage-rome","lineage-shoguns","raids","ships","moon","genealogy","atelier","art","weimar","inventions","research"] {focus(app.buttons[section],.down,in:app)}
+        for section in ["expeditions","battles","maps","orders","lineage-rome","lineage-shoguns","worldwars","raids","ships","liners","moon","genealogy","atelier","art","weimar","inventions","research"] {focus(app.buttons[section],.down,in:app)}
         focus(app.buttons["genealogy"],.up,in:app)
         snapshot("Start page")
         remote.press(.select)
@@ -674,6 +674,54 @@ final class RemoteTests: XCTestCase {
         sleep(2)
         snapshot("Back at the aircraft")
         XCTAssertFalse(name.exists)
+    }
+    /// The World Wars: the next day on the map, a chapter with its event, and a theme.
+    func testWorldWars() {
+        let app=launch("worldwars")
+        let map=app.otherElements["warMap"],day=app.staticTexts["warDay"]
+        XCTAssertTrue(day.waitForExistence(timeout:30))
+        expectation(for:NSPredicate(format:"value == '1'"),evaluatedWith:map)
+        waitForExpectations(timeout:30)
+        let before=day.label
+        focus(app.buttons["warPlay"],.down,in:app)
+        remote.press(.right)
+        remote.press(.select)
+        sleep(2)
+        XCTAssertNotEqual(day.label,before)
+        remote.press(.left)
+        remote.press(.select)
+        sleep(9)
+        snapshot("The war plays")
+        remote.press(.select)
+        for _ in 0..<5 where !app.buttons["warOpen"].hasFocus {remote.press(.right)}
+        remote.press(.right)
+        focus(app.buttons["chapter 1"],.down,in:app)
+        remote.press(.select)
+        sleep(1)
+        remote.press(.down)
+        sleep(1)
+        snapshot("A chapter")
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Map"].waitForExistence(timeout:20))
+        sleep(4)
+        snapshot("An event of the chapter")
+        remote.press(.menu)
+        sleep(2)
+        XCTAssertTrue(day.exists)
+    }
+    /// The navies: from the table of who sank whom to the ships, and one of them by name.
+    func testNavies() {
+        let app=launch("navies/who")
+        let disc=app.buttons["sank de uk"]
+        XCTAssertTrue(disc.waitForExistence(timeout:30))
+        remote.press(.down)
+        focus(disc,.left,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["allLost"].waitForExistence(timeout:10))
+        for _ in 0..<4 {remote.press(.down)}
+        let ship=app.staticTexts["lostShip"]
+        XCTAssertTrue(ship.waitForExistence(timeout:5))
+        snapshot("German ships sunk by Britain")
     }
     /// The panel of the raids leads to these pages, and the air war plays there.
     func testRaidsMap() {
