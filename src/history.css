@@ -6,6 +6,7 @@
 #atlas .historyPanel :is(input[type=search],select){width:100%;height:38px;font-size:13px}
 /* The colour of the group to which the theme belongs. */
 #atlas .historyPanel #historyArea{border-left:4px solid color-mix(in srgb,var(--tone),#fff var(--lift))}
+#atlas .overviewLink{display:block;margin-bottom:10px;font-size:13px;font-weight:570;color:var(--accent)}
 #atlas .historyPanel input[type=search]{border:1px solid var(--edge);border-radius:8px;padding:0 10px;background:var(--surface)}
 .mapControls:not([hidden]){display:grid;gap:8px}
 .introduction{font-size:13px;line-height:1.5}

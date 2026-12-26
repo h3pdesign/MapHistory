@@ -112,6 +112,7 @@ The **Start** tab or the MapHistory logo returns to the start page. Each section
 | Battles | [`#battles`](https://h3pdesign.github.io/MapHistory/#battles) |
 | Ships register | [`#ships`](https://h3pdesign.github.io/MapHistory/#ships) |
 | Civilisations and their technology | [`#civilisations`](https://h3pdesign.github.io/MapHistory/#civilisations) |
+| Science and discoveries | [`#science`](https://h3pdesign.github.io/MapHistory/#science) |
 | All models | [`#models`](https://h3pdesign.github.io/MapHistory/#models) |
 | The navies of the World Wars | [`#navies`](https://h3pdesign.github.io/MapHistory/#navies) |
 | The Moon | [`#moon`](https://h3pdesign.github.io/MapHistory/#moon) |

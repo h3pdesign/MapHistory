@@ -145,6 +145,15 @@
 .civilisations nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13.5px}
 #start .civilisations nav a{color:#eef3ec}
 .civilisations .about{padding-bottom:20px!important}
+/* Science and discoveries. */
+.science .cover{background:#1d2b45}
+.science .cover span{background:linear-gradient(#0f1f2600,#0f1f26e6);color:#dbe6df}
+.science p{color:#c9d3cf}
+.science nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13.5px}
+#start .science nav a{color:#eef1ea}
+.science ul{scrollbar-color:#5b7280 transparent}
+.science li img{height:84px;object-position:50% 40%;background:#e9eeeb}
+.science li small{color:#a9bab6}
 .sectionCards .worldwars{background:linear-gradient(100deg,#2b2419,#1e2a31);border-color:light-dark(#2b2419,#4a4437);color:#f1ede4}
 .worldwars .cover{background:#c3d6da}
 .worldwars .cover span{background:linear-gradient(#1f1d1800,#1f1d18e6);color:#e4ddd0}
