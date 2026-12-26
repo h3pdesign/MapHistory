@@ -8,7 +8,7 @@ Solid lines show sea passages. Long dashes mark land or ice, dots mark port conn
 
 Edit [the bilingual records](../data/expeditions.txt) and run `python3 scripts/expeditions.py` with SQLite FTS5 support. This rebuilds the database and static viewer files, including five journeys from the Forster GeoJSON. Search uses a compact index. Details load in batches of eight when needed. The SQLite download includes full-text search across notes, names, places and titles.
 
-Use **EN / DE** to switch languages in the viewer or Mac app. Original records retain source names. Imported images preserve proportions by default. Supply geographic bounds and adjust rotation for scans without georeferencing.
+Use **EN / DE** to switch languages in the viewer or Mac app. The website opens in German in Germany, Austria, Switzerland and Liechtenstein (told by the time zone, without a lookup) and for German browsers, otherwise in English, until you choose. Original records retain source names. Imported images preserve proportions by default. Supply geographic bounds and adjust rotation for scans without georeferencing.
 
 ## Ships
 
