@@ -66,14 +66,15 @@ export function tankKit(paint){
   }
   /** A gun from its mantlet to the muzzle. */
   function gun([x,y,z=0],length,r,{brake,collar=.3,taper=.78,look=P,tilt=.02}={}){
-    at([x,y,z],[0,0,tilt],()=>{
+    at([x,y,z],[0,0,tilt],()=>k.slides(Math.min(.35,length*.13),()=>{
+      k.muzzle([length,0,0],r*1.25)
       const rows=[[0,r*1.5],[length*collar,r*1.42],[length*collar+.02,r*1.12],[length-(brake?r*5:0),r*taper]]
       if(brake){const e=length-r*5;rows.push([e,r*1.5],[e+r*1.6,r*1.7],[e+r*1.7,r*.95],[e+r*2.5,r*.95],[e+r*2.6,r*1.65],[e+r*4.6,r*1.35],[e+r*4.7,r*.7],[e+r*4,r*.62])}
       else rows.push([length,r*taper],[length,r*.62],[length-.12,r*.6])
       turned(rows,look,{n:24});turned([[length-.1,0],[length-.09,r*.6]],dark)
-    })
+    }))
   }
-  const mg=([x,y,z=0],length=.45,tilt=0,turn=0)=>at([x,y,z],[0,turn,tilt],()=>{bar([0,0,0],[length*.6,0,0],.026,iron);bar([length*.6,0,0],[length,0,0],.013,iron)})
+  const mg=([x,y,z=0],length=.45,tilt=0,turn=0)=>at([x,y,z],[0,turn,tilt],()=>{k.muzzle([length,0,0],.008,'mg');bar([0,0,0],[length*.6,0,0],.026,iron);bar([length*.6,0,0],[length,0,0],.013,iron)})
   function star([x,y,z],r,colour,turn=[]){at([x,y,z],turn,()=>loft([-.006,.006].map(q=>Array.from({length:10},(_,i)=>{const a=i/10*Math.PI*2+Math.PI/2,d=i%2?r*.4:r;return [Math.cos(a)*d,Math.sin(a)*d,q]})),[colour,'paint']))}
   function cross([x,y,z],r,turn=[]){at([x,y,z],turn,()=>{for(const [w,d,c] of [[.34,.004,'#e6e2d6'],[.2,.009,'#1d1c1a']])for(const v of [0,1])box([0,0,0],v?[r*2,r*w*2*.55,d*2]:[r*w*2*.55,r*2,d*2],[c,'paint'])})}
   const hatch=(x,y,z,r,high=.05)=>{for(const s of [-1,1])box([x-r*.95,y+high*.5,z+s*r*.35],[r*.32,high*1.1,r*.2],P);bar([x-r*1.02,y+high*.6,z-r*.5],[x-r*1.02,y+high*.6,z+r*.5],.012,iron);turned([[0,r],[high*.7,r],[high,r*.9],[high,0]],P,{centre:[x,y,z],turn:[0,0,Math.PI/2],n:24});tube([[x-r*.3,y+high,z],[x,y+high+.04,z],[x+r*.3,y+high,z]],[.01,.01,.01],iron,{n:6})}

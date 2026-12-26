@@ -81,6 +81,13 @@
 .shipStage canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y;animation:shipIn .5s}
 .shipStage canvas:active{cursor:grabbing}
 .shipStage canvas:focus-visible{outline-offset:-4px;border-radius:12px}
+/* Fires the guns of the model */
+.gunTools{position:absolute;right:12px;bottom:12px;display:flex;gap:8px;animation:shipIn .5s}
+#ships .gunTools button{display:flex;align-items:center;justify-content:center;gap:7px;height:40px;min-width:40px;padding:0 11px;border:1px solid var(--edge);border-radius:20px;background:var(--surface);color:var(--text);font-size:14px;font-weight:600}
+#ships .gunTools .fireGuns{padding:0 17px 0 13px;border-color:#a8361f;background:#a8361f;color:#fff;transition:opacity .2s,transform .1s}
+#ships .gunTools .fireGuns:active{transform:scale(.96)}
+#ships .gunTools .fireGuns[aria-disabled=true]{opacity:.45;cursor:default}
+.gunTools svg{flex:none;width:17px;height:17px}
 @keyframes shipIn{from{opacity:0}}
 .shipPage figcaption{display:flex;align-items:center;gap:7px;margin-top:9px;font-size:12px;color:var(--muted)}
 .shipPage figure.flat figcaption{display:none}

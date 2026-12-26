@@ -2,6 +2,9 @@ import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
+import {firing,runBack} from './firing.js'
+import {gunSound} from './gunSound.js'
+import {seaLight} from './seaLight.js'
 
 const rad=Math.PI/180
 /** The plate on the stand, in brass. */
@@ -25,11 +28,70 @@ function ground([soil,grass]=['#6d5b40','#5d6a38']){
   return map
 }
 /**
+ * Lets the guns of a model fire: muzzles and parts come from landKit of src/land/kit.js or from src/planeModel.js. The barrel runs back, or a gun
+ * without cylinders rolls back on its wheels, and rockets fly off. Gives back {fire(),step(seconds since the last picture),busy(),dispose()}.
+ */
+function battery(scene,{group,muzzles,parts=[],footed},size,year){
+  const light=seaLight({wind:250,swell:250,sky:[[0,36,142,.1,.2,0]]}),u=light.uniforms,smoke=firing(scene,light,{limit:size*.42}),flash=new T.PointLight('#ffb25e',0,0,1.6),black=year<1888
+  light.at(0);u.uHaze.value=0;u.uWind.value.set(-size*.012,size*.004);scene.add(flash)
+  const grow=group.scale.x,tilt=group.rotation.z,rolling=parts.some(p=>p.kind==='wheel')&&!parts.some(p=>p.kind==='slide'),roll=size*.05/grow
+  const meshes=parts.map((_,i)=>group.children.filter(m=>m.userData.part===i)),turn=new T.Vector3(),axle=new T.Vector3(0,0,1)
+  // Heavy guns first, machine guns last
+  const order=[...muzzles].sort((a,b)=>(a.kind==='mg')-(b.kind==='mg')||(muzzles.some(m=>m.kind==='rocket')?0:b.cal-a.cal)),rockets=order.filter(m=>m.kind==='rocket').length,guns=order.filter(m=>m.kind==='gun').length
+  const flies=s=>s<=0?0:size*2.6*s*s
+  let now=0,shots=[],over=0
+  function fire(){
+    let t=now+.05,heard=0
+    const list=[]
+    group.updateMatrixWorld(true)
+    for(const m of order){
+      const at=new T.Vector3(...m.at).applyMatrix4(group.matrixWorld).toArray(),way=new T.Vector3(...m.way).transformDirection(group.matrixWorld).toArray(),cal=m.cal*grow
+      const rounds=m.kind==='mg'?9:m.kind==='burst'?m.cal<.02?16:8:1,pause=m.kind==='mg'?.085:m.cal<.02?.07:m.cal<.03?.09:.17
+      // Barrels of one kind fire together when they fire fast. Others take turns.
+      const from=m.kind==='burst'||m.kind==='mg'?t+(list.length%4)*.03:t
+      for(let i=0;i<rounds;i++){
+        const when=from+i*pause+(i?Math.random()*.012:0);list.push({part:m.part,when,cal:m.cal,rocket:m.kind==='rocket'})
+        if(m.kind==='rocket')smoke.rocket({at,way,cal},when,flies)
+        else smoke.shot({at,way,cal,black:black&&m.kind!=='burst',small:rounds>1},when)
+        if(heard++<48)gunSound.play({cal:m.cal,black,delay:when-now,rocket:m.kind==='rocket',loud:rounds>1?m.kind==='mg'?.28:.5:rockets?.6:1})
+      }
+      if(m.kind==='rocket')t+=Math.max(.14,Math.min(.7,5/rockets))
+      else if(m.kind==='gun')t+=guns>4?.13:.75
+    }
+    shots=list;over=Math.max(...list.map(s=>s.when))+(rolling?3.4:rockets?3:1.8)
+    return over-now
+  }
+  function step(past){
+    now+=past;u.uTime.value=now
+    // How far the whole gun and each part of it are moved
+    let back=0,rock=0
+    for(const s of shots){const q=now-s.when;if(q>0&&!s.rocket){back=Math.max(back,runBack(q,.28,.9,1.9));rock+=Math.min(1,s.cal*8)*Math.exp(-q*4.2)*Math.sin(q*13)}}
+    if(!rolling)back=0
+    group.position.x=-roll*grow*back;if(footed)group.rotation.z=tilt+rock*.011
+    parts.forEach((p,i)=>{
+      const mine=shots.filter(s=>s.part===i)
+      for(const mesh of meshes[i]){
+        if(p.kind==='stay')mesh.position.x=roll*back
+        if(p.kind==='wheel'){const a=roll*back/p.r;mesh.rotation.z=a;turn.set(...p.at).applyAxisAngle(axle,a);mesh.position.set(...p.at).sub(turn)}
+        if(p.kind==='slide'){const k=mine.reduce((m,s)=>Math.max(m,s.cal<.06?runBack(now-s.when,.03,0,.1):runBack(now-s.when,.09,.05,.95)),0);mesh.position.set(...p.way).multiplyScalar(-p.run*k)}
+        if(p.kind==='rocket'&&mine.length){
+          // A new one lies in its place once all are gone.
+          const s=now-mine[0].when,gone=s>1.1&&now<over;mesh.visible=!gone;mesh.position.set(...p.way).multiplyScalar(gone||now>=over?0:flies(s)/grow)
+        }
+      }
+    })
+    const {level,at}=smoke.glow(now)
+    flash.intensity=level*size*size*.5;if(at)flash.position.set(at[0],at[1]+size*.02,at[2])
+    smoke.flush()
+  }
+  return {fire,step,busy:()=>now<over||smoke.busy(now),dispose(){smoke.dispose();light.dispose();flash.dispose()}}
+}
+/**
  * Shows a model on a stand that can be turned. plane comes from buildPlane of src/planeModel.js, or is another {group,props,length,span,belly,box,dispose}
  * with its nose towards +x. A model with footed stands on the base with a floor of earth, others are held by a rod. still draws single pictures, for scripts/plane-pictures.mjs.
- * Gives back {canvas,view(angle,height,zoom),above(),dispose}.
+ * year tells which powder its guns burn. Gives back {canvas,view(angle,height,zoom),above(),armed,fire(),dispose}.
  */
-export function planeStage(host,plane,{title='',sub='',label='',still=false}={}){
+export function planeStage(host,plane,{title='',sub='',label='',still=false,year=1940}={}){
   const calm=still||matchMedia('(prefers-reduced-motion:reduce)').matches
   const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:still}),canvas=renderer.domElement
   renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap
@@ -52,6 +114,7 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false}={})
   Object.assign(sun.shadow.camera,{left:-size*.72,right:size*.72,top:size*.72,bottom:-size*.72,near:1,far:size*3});scene.add(sun,new T.HemisphereLight('#dbe9f4','#6b5d49',.55))
   const camera=new T.PerspectiveCamera(26,1.5,size*.02,size*20),controls=new OrbitControls(camera,canvas),centre=footed?new T.Vector3(mid.x,(floor-high+plane.box.max.y)/2,mid.z):new T.Vector3(0,(floor-high+plane.box.max.y)*.36,0)
   Object.assign(controls,{enablePan:false,enableDamping:!calm,maxPolarAngle:2,minPolarAngle:.05,autoRotate:!calm,autoRotateSpeed:-.55,minDistance:size*.35,maxDistance:size*4});controls.target.copy(centre)
+  const guns=!still&&plane.muzzles?.length?battery(scene,plane,size,year):null
   let w=0,h=0,frame=0,last=0,shown=true,placed=null
   function view(angle,height,zoom=1){
     placed=[angle,height,zoom]
@@ -73,6 +136,7 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false}={})
     const past=Math.min(.05,(now-last)/1000);last=now
     if(!shown||document.hidden)return
     if(!calm)for(const wheel of plane.props)wheel.rotation.x+=past*1.4
+    if(guns&&(!calm||guns.busy()))guns.step(past)
     controls.update();draw()
   }
   controls.addEventListener('start',()=>{controls.autoRotate=false;placed=null})
@@ -85,12 +149,14 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false}={})
   const watch=new ResizeObserver(resize),sight=new IntersectionObserver(([e])=>{shown=e.isIntersecting});watch.observe(host);sight.observe(host)
   resize();view(38,16,.94);if(!still)frame=requestAnimationFrame(loop)
   return {
-    canvas,view,
+    canvas,view,armed:!!guns,
+    /** Fires all guns once. Gives back the seconds until they can fire again. */
+    fire(){gunSound.ready();return guns.fire()},
     // From above without the stand, the nose upwards, for the aircraft on the map. The picture is as wide as the wings are.
     above(){
       stand.visible=false;plane.group.rotation.z=0;scene.updateMatrixWorld()
       const flat=new T.OrthographicCamera(-size*.52,size*.52,size*.52,-size*.52,1,size*6);flat.position.set(0,size*3,0);flat.up.set(1,0,0);flat.lookAt(0,0,0);renderer.render(scene,flat);stand.visible=true
     },
-    dispose(){cancelAnimationFrame(frame);watch.disconnect();sight.disconnect();controls.dispose();plane.dispose();for(const t of owned)t.dispose();sun.shadow.map?.dispose();light.dispose();room.dispose?.();renderer.dispose();renderer.forceContextLoss();canvas.remove()}
+    dispose(){cancelAnimationFrame(frame);watch.disconnect();sight.disconnect();controls.dispose();guns?.dispose();gunSound.hush();plane.dispose();for(const t of owned)t.dispose();sun.shadow.map?.dispose();light.dispose();room.dispose?.();renderer.dispose();renderer.forceContextLoss();canvas.remove()}
   }
 }

@@ -73,14 +73,17 @@ export function buildGun(id,fine=1){
   function tubeAndCradle(){
     at([0,H,0],[0,0,g.tilt],()=>{
       const r=cal/2
-      turned([[b+cal*2.4,r+wall*.62],[b+L*.42,r+wall*.58],[b+L*.43,r+wall*.42],[m-cal*.6,r+wall*.24],...g.brake?[]:[[m-cal*.55,r+wall*.32],[m,r+wall*.3]],[m,r],[m-cal*2,r*.97]],P,{n:36})
-      turned([[m-cal*2,0],[m-cal*1.96,r*.98]],['#14130f','iron'])
-      box([b+cal*1.2,0,0],[cal*2.6,cal*2.7,cal*2.7],P);box([b+cal*.9,cal*.1,0],[cal*1.3,cal*1.7,cal*2.9],steel);bar([b+cal*.9,cal*.6,cal*1.5],[b+cal*.4,cal*1.9,cal*1.7],cal*.12,dark)
-      if(g.brake){
-        const at0=m-cal*.2,l=cal*(g.brake==='double'?3:2.1)
-        turned([[at0,r],[at0,r+wall*.4],[at0+l*.18,r+wall*.75],[at0+l*.36,r+wall*.75],[at0+l*.37,r+wall*.35],[at0+l*.62,r+wall*.35],[at0+l*.63,r+wall*.75],[at0+l*.92,r+wall*.75],[at0+l,r+wall*.5],[at0+l,r]],P,{n:28})
-        for(const s of [-1,1])box([at0+l*.5,0,s*(r+wall*.3)],[l*.24,cal*.9,wall*.4],['#14130f','iron'])
-      }
+      k.slides(Math.min(cal*8,L*.2),()=>{
+        k.muzzle([g.brake?m+cal*(g.brake==='double'?2.8:1.9):m,0,0],cal)
+        turned([[b+cal*2.4,r+wall*.62],[b+L*.42,r+wall*.58],[b+L*.43,r+wall*.42],[m-cal*.6,r+wall*.24],...g.brake?[]:[[m-cal*.55,r+wall*.32],[m,r+wall*.3]],[m,r],[m-cal*2,r*.97]],P,{n:36})
+        turned([[m-cal*2,0],[m-cal*1.96,r*.98]],['#14130f','iron'])
+        box([b+cal*1.2,0,0],[cal*2.6,cal*2.7,cal*2.7],P);box([b+cal*.9,cal*.1,0],[cal*1.3,cal*1.7,cal*2.9],steel);bar([b+cal*.9,cal*.6,cal*1.5],[b+cal*.4,cal*1.9,cal*1.7],cal*.12,dark)
+        if(g.brake){
+          const at0=m-cal*.2,l=cal*(g.brake==='double'?3:2.1)
+          turned([[at0,r],[at0,r+wall*.4],[at0+l*.18,r+wall*.75],[at0+l*.36,r+wall*.75],[at0+l*.37,r+wall*.35],[at0+l*.62,r+wall*.35],[at0+l*.63,r+wall*.75],[at0+l*.92,r+wall*.75],[at0+l,r+wall*.5],[at0+l,r]],P,{n:28})
+          for(const s of [-1,1])box([at0+l*.5,0,s*(r+wall*.3)],[l*.24,cal*.9,wall*.4],['#14130f','iron'])
+        }
+      })
       const c=cal*.62,front=b+L*.62,low=-(r+wall*.62+c)
       if(g.recoil!=='above'){box([(b+cal*2.6+front)/2,low,0],[front-b-cal*2.6,c*1.7,cal*1.9],P);turned([[front,c*.8],[front+cal*.5,c*.8],[front+cal*.6,0]],dark,{centre:[0,low,0]})}
       if(g.recoil==='above'||g.recoil==='both')turned([[b+cal*2.8,0],[b+cal*2.8,c*.85],[front-cal,c*.85],[front-cal*.8,0]],P,{centre:[0,r+wall*.62+c*.85,0]})

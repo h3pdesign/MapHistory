@@ -279,6 +279,7 @@ float3 inHaze(float3 c,float3 world){
   return mix(c,skyColour(float3(d.x,abs(d.y)*.2,d.z)/max(far,1.)),k);
 }
 
+
 float3 spin(float3 v,float4 q){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}
 void paint(){
   float3 p=position;
@@ -629,6 +630,7 @@ float3 inHaze(float3 c,float3 world){
   float k=1.-exp(-pow(far*(.000035+.00013*light_.uHaze)/(1.+light_.uEye.y/700.),1.25));
   return mix(c,skyColour(float3(d.x,abs(d.y)*.2,d.z)/max(far,1.)),k);
 }
+
 
 float3 spin(float3 v,float4 q){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}
 void paint(){
@@ -1074,6 +1076,7 @@ float3 inHaze(float3 c,float3 world){
   return mix(c,skyColour(float3(d.x,abs(d.y)*.2,d.z)/max(far,1.)),k);
 }
 
+
 float3 spin(float3 v,float4 q){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}
 void paint(){
   float3 p=position;
@@ -1082,7 +1085,7 @@ void paint(){
   #else
   float3 n=normal;float kind=aKind;vUv2=uv;
   if(aMount.z<8.){
-    float want=glmod(iState.x-aMount.z+9.42478,6.28319)-3.14159,reach=aMount.w;
+    float want=glmod(iState.x-aMount.z+9.42478,6.28319)-3.14159,reach=glmod(aMount.w,10.); // the tens hold how far the barrel can run back
     float a=aMount.z+clamp(want,-reach,reach)*(1.-ramp(reach+.1,reach+.5,abs(want)))*iState.y;
     float c=cos(a),s=sin(a);
     p.xz-=aMount.xy;p.xz=float2(c*p.x-s*p.z,s*p.x+c*p.z)+aMount.xy;n.xz=float2(c*n.x-s*n.z,s*n.x+c*n.z);
@@ -1251,6 +1254,7 @@ float3 inHaze(float3 c,float3 world){
   return mix(c,skyColour(float3(d.x,abs(d.y)*.2,d.z)/max(far,1.)),k);
 }
 
+
 float3 spin(float3 v,float4 q){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}
 void paint(){
   float3 p=position;
@@ -1259,7 +1263,7 @@ void paint(){
   #else
   float3 n=normal;float kind=aKind;vUv2=uv;
   if(aMount.z<8.){
-    float want=glmod(iState.x-aMount.z+9.42478,6.28319)-3.14159,reach=aMount.w;
+    float want=glmod(iState.x-aMount.z+9.42478,6.28319)-3.14159,reach=glmod(aMount.w,10.); // the tens hold how far the barrel can run back
     float a=aMount.z+clamp(want,-reach,reach)*(1.-ramp(reach+.1,reach+.5,abs(want)))*iState.y;
     float c=cos(a),s=sin(a);
     p.xz-=aMount.xy;p.xz=float2(c*p.x-s*p.z,s*p.x+c*p.z)+aMount.xy;n.xz=float2(c*n.x-s*n.z,s*n.x+c*n.z);
@@ -1848,7 +1852,7 @@ void paint(){
   float edge=pow(1.-max(dot(n,view),0.),4.);
   colour+=light_.uSunColour*pow(max(dot(n,normalize(light_.uSun+view)),0.),kind==6?60.:30.)*gloss*lit*.12;
   if(kind==6){float3 r=reflect(-view,n);colour+=c*skyColour(float3(r.x,abs(r.y),r.z))*.55;}
-  colour+=light_.uHorizon*edge*gloss*.1;
+  colour+=light_.uHorizon*edge*gloss*.1+c*flashAt(vWorld)*float3(1.2,.6,.2);
   #ifdef LINES
   colour=c*(light_.uSunColour*.35+light_.uHorizon*.5);
   #endif
@@ -1982,7 +1986,7 @@ void paint(){
   float edge=pow(1.-max(dot(n,view),0.),4.);
   colour+=light_.uSunColour*pow(max(dot(n,normalize(light_.uSun+view)),0.),kind==6?60.:30.)*gloss*lit*.12;
   if(kind==6){float3 r=reflect(-view,n);colour+=c*skyColour(float3(r.x,abs(r.y),r.z))*.55;}
-  colour+=light_.uHorizon*edge*gloss*.1;
+  colour+=light_.uHorizon*edge*gloss*.1+c*flashAt(vWorld)*float3(1.2,.6,.2);
   #ifdef LINES
   colour=c*(light_.uSunColour*.35+light_.uHorizon*.5);
   #endif
@@ -2093,7 +2097,7 @@ void paint(){
   float f=.03+.97*pow(1.-max(dot(n,view),0.),5.);
   float3 r=reflect(-view,n),colour=c*(light_.uSunColour*(.25+.75*lit)*max(n.y,.25)*.6+light_.uHorizon*.55+light_.uZenith*.3);
   colour=mix(colour,skyColour(float3(r.x,abs(r.y),r.z)),f*.7);
-  colour+=light_.uSunColour*pow(max(dot(n,normalize(light_.uSun+view)),0.),260.)*.8*lit;
+  colour+=light_.uSunColour*pow(max(dot(n,normalize(light_.uSun+view)),0.),260.)*.8*lit+flashAt(vWorld)*float3(.9,.42,.12)*(.12+f);
   gl_FragColor=float4(colour,1.);
   
 gl_FragColor.rgb=filmic(gl_FragColor.rgb*light_.uExposure);
