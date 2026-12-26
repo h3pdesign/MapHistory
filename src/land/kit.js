@@ -64,17 +64,18 @@ export function landKit(fine=1){
   }
   /** look is [colour, finish]; a list of colours is camouflage paint. */
   function add(geometry,[colour,finish='cloth']){
-    let g=geometry.index?geometry.toNonIndexed():geometry
+    // The corners move to their place before each triangle gets three of its own, as they are far fewer then.
+    for(const name of Object.keys(geometry.attributes))if(!['position','normal'].includes(name))geometry.deleteAttribute(name)
+    geometry.applyMatrix4(place)
+    const g=geometry.index?geometry.toNonIndexed():geometry
     if(g!==geometry)geometry.dispose()
-    g.applyMatrix4(place)
-    const p=g.attributes.position,n=g.attributes.normal,uv=new Float32Array(p.count*2)
+    const count=g.attributes.position.count,p=g.attributes.position.array,n=g.attributes.normal.array,uv=new Float32Array(count*2)
     // The sheet lies on each triangle from the side that it faces most.
-    for(let i=0;i<p.count;i+=3){
-      const [x,y,z]=['getX','getY','getZ'].map(get=>Math.abs(n[get](i)+n[get](i+1)+n[get](i+2)))
-      for(let j=i;j<i+3;j++){uv[j*2]=(x>y&&x>z?p.getZ(j):p.getX(j))/4;uv[j*2+1]=(y>x&&y>z?p.getZ(j):p.getY(j))/4}
+    for(let i=0;i<count;i+=3){
+      const a=i*3,x=Math.abs(n[a]+n[a+3]+n[a+6]),y=Math.abs(n[a+1]+n[a+4]+n[a+7]),z=Math.abs(n[a+2]+n[a+5]+n[a+8]),across=x>y&&x>z?2:0,up=y>x&&y>z?2:1
+      for(let j=i;j<i+3;j++){uv[j*2]=p[j*3+across]/4;uv[j*2+1]=p[j*3+up]/4}
     }
     g.setAttribute('uv',new T.BufferAttribute(uv,2))
-    for(const name of Object.keys(g.attributes))if(!['position','normal','uv'].includes(name))g.deleteAttribute(name)
     const key=JSON.stringify([colour,finish,part])
     if(!bins.has(key))bins.set(key,[])
     bins.get(key).push(g)
@@ -82,12 +83,19 @@ export function landKit(fine=1){
   // Every shape is closed, so the sign of its volume tells whether its triangles face outwards.
   function closed(points,index,smooth){
     let volume=0
-    for(let i=0;i<index.length;i+=3){const [a,b,c]=[0,1,2].map(k=>points[index[i+k]]);volume+=a[0]*(b[1]*c[2]-b[2]*c[1])+a[1]*(b[2]*c[0]-b[0]*c[2])+a[2]*(b[0]*c[1]-b[1]*c[0])}
+    for(let i=0;i<index.length;i+=3){const a=points[index[i]],b=points[index[i+1]],c=points[index[i+2]];volume+=a[0]*(b[1]*c[2]-b[2]*c[1])+a[1]*(b[2]*c[0]-b[0]*c[2])+a[2]*(b[0]*c[1]-b[1]*c[0])}
     if(volume<0)for(let i=0;i<index.length;i+=3)[index[i+1],index[i+2]]=[index[i+2],index[i+1]]
-    let g=new T.BufferGeometry()
-    g.setAttribute('position',new T.Float32BufferAttribute(points.flat(),3));g.setIndex(index)
-    if(!smooth)g=g.toNonIndexed()
-    g.computeVertexNormals()
+    // As computeVertexNormals() of three.js, on the plain numbers. Without smooth each triangle has corners of its own.
+    const own=smooth?null:index,p=new Float32Array((own||points).length*3),n=new Float32Array(p.length),g=new T.BufferGeometry()
+    for(let i=0,o=0;o<p.length;i++,o+=3){const q=points[own?own[i]:i];p[o]=q[0];p[o+1]=q[1];p[o+2]=q[2]}
+    for(let i=0;i<index.length;i+=3){
+      const a=(own?i:index[i])*3,b=(own?i+1:index[i+1])*3,c=(own?i+2:index[i+2])*3
+      const x=p[c]-p[b],y=p[c+1]-p[b+1],z=p[c+2]-p[b+2],u=p[a]-p[b],v=p[a+1]-p[b+1],w=p[a+2]-p[b+2],s=y*w-z*v,t=z*u-x*w,r=x*v-y*u
+      n[a]+=s;n[a+1]+=t;n[a+2]+=r;n[b]+=s;n[b+1]+=t;n[b+2]+=r;n[c]+=s;n[c+1]+=t;n[c+2]+=r
+    }
+    for(let o=0;o<n.length;o+=3){const l=1/(Math.sqrt(n[o]*n[o]+n[o+1]*n[o+1]+n[o+2]*n[o+2])||1);n[o]*=l;n[o+1]*=l;n[o+2]*=l}
+    g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(n,3))
+    if(smooth)g.setIndex(index)
     return g
   }
   /** A body between outlines of the same number of points, each a list of [x,y,z]. */
@@ -163,7 +171,7 @@ export function landKit(fine=1){
     group.scale.setScalar(scale);group.updateMatrixWorld(true)
     const box=new T.Box3().setFromObject(group),foot=new T.Box3(),p=new T.Vector3(),low=box.min.y+(box.max.y-box.min.y)*.25
     // The base carries what stands on the ground. Lances and gun barrels reach beyond it.
-    for(const mesh of group.children){const all=mesh.geometry.attributes.position;for(let i=0;i<all.count;i++){p.fromBufferAttribute(all,i).multiplyScalar(scale);if(p.y<low)foot.expandByPoint(p)}}
+    for(const mesh of group.children){const all=mesh.geometry.attributes.position.array;for(let i=0;i<all.length;i+=3)if(all[i+1]*scale<low)foot.expandByPoint(p.fromArray(all,i).multiplyScalar(scale))}
     return {group,parts,muzzles,props:[],box,foot,length:box.max.x-box.min.x,span:box.max.z-box.min.z,belly:0,footed:true,dispose(){for(const t of trash)t.dispose()}}
   }
   return {at,frame,pad,add,loft,rect,wedge,oval,box,bar,tube,ball,turned,ring,slides,stays,wheels,flies,muzzle,made}
