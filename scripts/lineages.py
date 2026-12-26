@@ -106,7 +106,7 @@ def read(path):
 def archive():
     folder=ROOT/'public/history'
     pages=json.loads((folder/'manifest.json').read_text())['pages']
-    return {(row[0],row[9]) for i in range(len(pages)) for row in json.loads((folder/f'index-{i}.json').read_text())}
+    return {(row[0],row[9]):row[10] for i in range(len(pages)) for row in json.loads((folder/f'index-{i}.json').read_text())}
 
 def problems(data,events):
     people={p['key']:p for p in data['people']}
@@ -125,7 +125,7 @@ def problems(data,events):
             if 'died' in parent and born>year(parent['died'][0])+(kind=='father'):yield f'{key}: born after the death of the {kind}'
         for event in p.get('events',[]):
             if tuple(event) not in events:yield f'{key}: no event {event[0]} {event[1]}'
-        if p['group']!='-' and not('text' in p and 'sources' in p and ('picture' in p or 'nopicture' in p)):yield f'{key}: text, source or picture is missing'
+        if p['group']!='-' and not('text' in p and ('sources' in p or 'wd' in p) and ('picture' in p or 'nopicture' in p)):yield f'{key}: text, source or picture is missing'
         seen,line=set(),[key]
         while line:
             who=line.pop()
@@ -144,7 +144,7 @@ def save(job):
         picture=picture.convert('RGBA')
         ground=Image.new('RGBA',picture.size,'white')
         picture=Image.alpha_composite(ground,picture).convert('RGB')
-    square(picture,cascades,face,160).save(target+'-s.webp',quality=70,method=6)
+    square(picture,cascades,face,220).save(target+'-s.webp',quality=70,method=6)
     picture.thumbnail((640,640),1)
     picture.save(target+'.webp',quality=74,method=6)
 
@@ -176,6 +176,8 @@ def main(folder,names):
         wrong=list(problems(data,events))
         if wrong:sys.exit(name+':\n'+'\n'.join(wrong))
         people={p['key']:p for p in data['people']}
+        for p in data['people']:
+            for event in p.get('events',[]):event.append(events[tuple(event)])
         for p in data['people']: # a marriage may stand with one of the two
             for who in p.get('partners',[]):
                 other=people[who].setdefault('partners',[])
