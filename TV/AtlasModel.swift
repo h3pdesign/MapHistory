@@ -210,9 +210,12 @@ final class AtlasModel {
     }
     /// The music follows the region with its visible years, the open event or the journey.
     private func tune() {
-        // A single journey on the map has its music before it plays.
-        let alone=discovery && shown.count==1 ? shown[0].expedition:nil
-        if let trip=tour?.route.expedition ?? alone {Music.shared.set(.init(area:trip.kind=="polar" ? "a":"x",from:trip.year,to:trip.year,places:Set(trip.terms.split { !$0.isLetter }.map(String.init))))}
+        if let trip=tour?.route.expedition {Music.shared.set(.init(area:trip.kind=="polar" ? "a":"x",from:trip.year,to:trip.year,places:trip.words))}
+        else if discovery,!life,!shown.isEmpty {
+            // Journeys that only stand on the map are heard as well, together.
+            let trips=shown.map(\.expedition),years=trips.map(\.year)
+            Music.shared.set(.init(area:trips.allSatisfy { $0.kind=="polar" } ? "a":"x",from:years.min() ?? 1768,to:years.max() ?? 1790,places:trips.reduce(into:[]) { $0.formUnion($1.words) }))
+        }
         else if discovery {Music.shared.set(.init(area:"x",from:1768,to:1790,first:"grenadiers"))}
         else if !scope.isEmpty {Music.shared.set(.init(area:area,from:selected?.year ?? span.0,to:selected?.year ?? span.1))}
     }
@@ -405,9 +408,10 @@ final class AtlasModel {
     func showCook() {
         show(expeditions.filter { Self.inks[$0.id] != nil })
         life=true
+        tune()
         overview()
     }
-    func clearRoutes() {shown=[];life=false;trail=false;station=nil}
+    func clearRoutes() {shown=[];life=false;trail=false;station=nil;tune()}
     func overview() {
         if tour != nil {return recentre()}
         station=nil
@@ -532,7 +536,7 @@ final class AtlasModel {
             fromHistory=false;discovery=false
             tune()
             if let selected {choose(selected)}
-        }else {overview()}
+        }else {overview();tune()}
     }
 
     // Shared controls ------------------------------------------------------------

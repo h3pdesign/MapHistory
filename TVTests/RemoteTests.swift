@@ -237,6 +237,30 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(app.buttons["Shown"].waitForExistence(timeout:10))
     }
 
+    /// Each journey has the music of its time and its places, also when it only stands on the map.
+    func testJourneyMusic() {
+        func one(of names:[String],in app:XCUIApplication)->XCUIElement {app.staticTexts.matching(NSPredicate(format:"label IN %@",names)).firstMatch}
+        var app=launch("expeditions/0",["-musicOn","YES"])
+        focus(app.buttons.matching(NSPredicate(format:"label BEGINSWITH 'Select Hanno'")).firstMatch,.down,in:app)
+        remote.press(.select)
+        focus(app.buttons["Show · 1"],.up,in:app)
+        remote.press(.select)
+        XCTAssertTrue(one(of:["On the Nile","Song of Seikilos","Stroke of the oars","From cape to cape"],in:app).waitForExistence(timeout:10),"A journey on the map has the music of others")
+        snapshot("Hanno on the map")
+        app.terminate()
+        app=launch("expeditions/0",["-musicOn","YES","-journey","polo"])
+        var names=["Across the steppe","War galleys","Caravan","Mountain and stream","Robins m’aime","Chavalcando con un giovine","Dance in the hall","Ut queant laxis"]
+        let first=one(of:names,in:app)
+        XCTAssertTrue(first.waitForExistence(timeout:15),"No music of its own")
+        names.removeAll { $0==first.label }
+        // From the controls below the map to the panel first.
+        for _ in 0..<5 {remote.press(.left);usleep(400_000)}
+        focus(app.buttons["nextPiece"],.up,in:app)
+        remote.press(.select)
+        XCTAssertTrue(one(of:names,in:app).waitForExistence(timeout:10),"No other piece of its own")
+        snapshot("Marco Polo")
+    }
+
     func testBattles() {
         let app=launch("battles/waterloo")
         focus(app.buttons.matching(NSPredicate(format:"label CONTAINS 'Hougoumont'")).firstMatch,.down,in:app)
@@ -1250,6 +1274,35 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(period.waitForExistence(timeout:10))
         sleep(1)
         XCTAssertTrue(ship.hasFocus,"The wall does not stand where it was")
+    }
+    /// The guns in colour: the ships of one band only, the order by guns, and the guns of a ship deck by deck.
+    func testShipGuns() {
+        let app=launch("ships/order/guns")
+        let first=app.buttons["guns sail6"]
+        XCTAssertTrue(first.waitForExistence(timeout:30))
+        let heading=app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH 'Guns under sail: 100'")).firstMatch
+        XCTAssertTrue(heading.waitForExistence(timeout:10))
+        focus(first,.down,in:app)
+        focus(app.buttons["guns sail5"],.right,in:app)
+        remote.press(.select)
+        XCTAssertTrue(heading.waitForNonExistence(timeout:10))
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH 'Guns under sail: 80'")).firstMatch.exists)
+        sleep(2)
+        snapshot("Ships of 80 to 99 guns")
+        remote.press(.select)
+        XCTAssertTrue(heading.waitForExistence(timeout:10))
+        app.terminate()
+        for ship in ["vasa","bismarck"] {
+            let app=launch("ships/"+ship)
+            let last=app.descendants(matching:.any)["shipGuns"].firstMatch
+            XCTAssertTrue(app.buttons["turnShip"].waitForExistence(timeout:30))
+            XCTAssertTrue(app.descendants(matching:.any)["gunTotal"].firstMatch.waitForExistence(timeout:10))
+            focus(app.buttons["shipDetail"],.down,in:app)
+            for _ in 0..<3 where last.frame.minY>500 {remote.press(.down);sleep(1)}
+            sleep(2)
+            snapshot("The guns of "+ship)
+            app.terminate()
+        }
     }
     /// The register also holds tanks, guns and soldiers: a part of it, a unit on her base and one of the same time.
     func testArmies() {

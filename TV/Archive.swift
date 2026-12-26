@@ -90,6 +90,8 @@ struct Expedition: Identifiable, Sendable {
             return what+". "+[author,name,"Wikimedia Commons"].filter { !$0.isEmpty }.joined(separator:" · ")
         }
     }
+    /// The words by which it is found, among them the places it calls at.
+    var words:Set<String> {Set(terms.split { !$0.isLetter }.map(String.init))}
     /// The numbers in its dates, such as 1768 and 1771.
     var years: [Int] {dates.matches(of:/\d+/).compactMap { Int($0.output) }}
 }

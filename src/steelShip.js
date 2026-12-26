@@ -574,11 +574,12 @@ export function steelYard(scene,light,most,view,shadowView){
 /** Points on a steel ship in metres, for flags, guns, smoke and labels. ensign is the middle of the flag at the hoist, flag its height. */
 export function steelPoints(name){
   const c=steel[name],barrels=list=>list.map(m=>({x:m.x,y:m.y+gunTypes[m.type][2]*.55,z:m.z,dir:m.dir*rad,reach:gunTypes[m.type][6]*rad,out:gunTypes[m.type][0]*.42+gunTypes[m.type][4],size:gunTypes[m.type][5]*2}))
-  if(c.points)return {...c.points,length:c.L,beam:c.B,guns:barrels(c.mounts)}
+  const flag=Math.min(4.6,Math.max(.9,c.L*.026))
+  if(c.points)return {flag,...c.points,length:c.L,beam:c.B,guns:barrels(c.mounts)}
   const {top}=hull(c),X=f=>(.5-f)*c.L,main=mounts(c).filter(m=>!m.battery||c.guns.length===0),fore=c.masts[0]||[.62,(c.flight?.high||0)+9],aft=c.masts.at(-1)||fore,side=c.masts.length?c.island||0:c.B*.6
   const heavy=main.filter(m=>c.guns.length?gunTypes[m.type][0]>5.5:true)
   // Small ships fly the ensign on the staff at the stern, German ships at the gaff of the after mast, others at that mast.
-  const flag=Math.min(4.6,Math.max(.9,c.L*.026)),pole=3.4-flag/2,[mast,peak]=aft
+  const pole=3.4-flag/2,[mast,peak]=aft
   const ensign=c.small?[X(.992+.014*pole/3.5),top(.99)+pole,0]:!c.masts.length?[X(mast)-3,mix(peak,top(mast),.35),side]:c.german?[X(mast)-6.4,peak*.98-flag/2-.1,side]:[X(mast)-.25-(peak-top(mast))*.007,mix(peak,top(mast),.35),side]
   return {length:c.L,beam:c.B,flag,height:fore[1]*.72,deck:c.flight?.high||top(.5),small:!!c.small,german:!!c.german,
     masts:[fore,aft,aft].map(([f,h])=>[X(f),h]),ensign,staff:[X(1.004),top(.99)+(c.small?3:6)],jack:[[X(fore[0]),fore[1]*.8,side],[X(aft[0]),aft[1]*.8,side]],

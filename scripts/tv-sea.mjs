@@ -88,7 +88,8 @@ function body(source,ship){
     .replace(/#include <tonemapping_fragment>/g,'gl_FragColor.rgb=filmic(gl_FragColor.rgb*uExposure);').replace(/#include <colorspace_fragment>/g,'gl_FragColor.rgb=display(gl_FragColor.rgb);')
     .replace(/texture2D\(uShadow,((?:[^()]|\([^()]*\))+)\)\.r/g,'uShadow.sample(nearby,$1)')
     .replace(/texture2D\((\w+),/g,(_,n)=>`${n}.sample(${textures[n][2]},`)
-    .replace(/textureSize\((\w+),0\)/g,'int2($1.get_width(),$1.get_height())')
+    .replace(/textureGrad\((\w+),((?:[^(),]|\([^()]*\))+),([^,()]+),([^,()]+)\)/g,(_,n,at,x,y)=>`${n}.sample(${textures[n][2]},${at},gradient2d(${x},${y}))`)
+    .replace(/dFdx\(/g,'dfdx(').replace(/dFdy\(/g,'dfdy(').replace(/textureSize\((\w+),0\)/g,'int2($1.get_width(),$1.get_height())')
     .replace(/void main\(\)/g,'void paint()').replace(/\bmat3\(/g,'turnOf(').replace(/\bmod\(/g,'glmod(').replace(/\bsmoothstep\(/g,'ramp(')
     .replace(/\bdiscard;/g,'{discard_fragment();gone_=true;return;}').replace(/\b(vec[234])\b/g,(_,t)=>types[t])
   const left=/#include|texture2D|\bmat[234]\b/.exec(s)
@@ -299,6 +300,18 @@ export async function packSea(out,battles,shaders,models={},measured={}){
   else if(kind==9){float f=fwidth(q.x)*8.;c*=mix(mix(.4,1.15,1.-abs(fract(q.x*8.)-.5)*2.),.78,smoothstep(.35,1.1,f));gloss=.7;}
   else if(kind==10){vec2 f=fwidth(q),g=.5-abs(fract(q)-.5),e=vec2(1.-smoothstep(.008+f.x*.4,.02+f.x*1.2,g.x),1.-smoothstep(.008+f.y*.4,.02+f.y*1.2,g.y));c*=1.-.35*max(e.x,e.y)*(1.-smoothstep(.1,.4,max(f.x,f.y)));gloss=1.;}
   else if(kind==11){vec4 s=texture2D(uSide,q);if(s.a<.5)discard;c=s.rgb;gloss=.2;}
+  else if(kind>=12){
+    // The fine sheets of the soldiers, see sheets() in src/tv/stand.js: cloth, leather, fur, mail, scales and tartan shade the colour and stand in relief.
+    int k=kind-12;vec2 qx=dFdx(q),qy=dFdy(q),size=vec2(.875/6.,.875);
+    float relief=k==0?.7:k==1?.5:k==2?1.4:k==3?2.:k==4?2.2:.4;
+    vec2 tx=clamp(qx*size,-size/28.,size/28.),ty=clamp(qy*size,-size/28.,size/28.),cell=vec2(float(k)/6.+.0625/6.,.0625);
+    vec3 s=textureGrad(uCloth,cell+fract(q)*size,tx,ty).rgb;
+    vec3 way=vec3(.3,.6,.1);float at=dot(s,way),far=1.-smoothstep(.1,.5,max(length(qx),length(qy)));
+    vec2 rise=vec2(dot(textureGrad(uCloth,cell+fract(q+qx)*size,tx,ty).rgb,way)-at,dot(textureGrad(uCloth,cell+fract(q+qy)*size,tx,ty).rgb,way)-at)*relief*far;
+    vec3 sx=normalize(dFdx(vWorld)),sy=normalize(dFdy(vWorld)),r1=cross(sy,n),r2=cross(n,sx);float det=dot(sx,r1);
+    n=normalize(abs(det)*n-sign(det)*(rise.x*r1+rise.y*r2));
+    c*=s*(.95+.1*grain.z);gloss=k==3||k==4?.9:k==1?.25:.05;
+  }
 `+plain)
       const shaded=([vertexShader,fragmentShader],lines='')=>({vertexShader:lines+vertexShader,fragmentShader})
       code+=metal('stand',shaded(stand),corners)+metal('line',shaded(stand,'#define LINES\n'),[[f3,'position'],[f3,'aColour']])
