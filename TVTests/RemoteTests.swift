@@ -39,7 +39,7 @@ final class RemoteTests: XCTestCase {
     func testStartPage() {
         let app=launch()
         focus(app.buttons["history"],.down,in:app)
-        for section in ["expeditions","battles","maps","ships","genealogy","atelier","art","weimar","inventions","research"] {focus(app.buttons[section],.down,in:app)}
+        for section in ["expeditions","battles","maps","orders","ships","genealogy","atelier","art","weimar","inventions","research"] {focus(app.buttons[section],.down,in:app)}
         focus(app.buttons["genealogy"],.up,in:app)
         snapshot("Start page")
         remote.press(.select)
@@ -533,6 +533,37 @@ final class RemoteTests: XCTestCase {
         remote.press(.menu)
         XCTAssertTrue(work.waitForExistence(timeout:10))
         XCTAssertFalse(chapter.exists)
+    }
+
+    /// The Christian orders: a card leads to its page, that to related orders and to the map, and Back returns step by step.
+    func testOrders() {
+        let app=launch("orders")
+        let card=app.buttons["order armenians"].exists ? app.buttons["order armenians"]:app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'order '")).firstMatch
+        XCTAssertTrue(card.waitForExistence(timeout:20))
+        focus(app.buttons["orders tree"],.right,in:app)
+        remote.press(.select)
+        let row=app.buttons["tree benedictines"]
+        XCTAssertTrue(row.waitForExistence(timeout:10))
+        focus(row,.down,in:app)
+        snapshot("Family tree of the orders")
+        remote.press(.select)
+        let name=app.staticTexts["orderName"]
+        XCTAssertTrue(name.waitForExistence(timeout:10))
+        XCTAssertEqual(name.label,"Benedictines")
+        focus(app.buttons["nextOrder"],.left,in:app)
+        remote.press(.select)
+        sleep(1)
+        XCTAssertNotEqual(name.label,"Benedictines")
+        focus(app.buttons["orderMap"],.right,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Show all orders"].waitForExistence(timeout:40) || app.buttons["Map"].exists)
+        sleep(6)
+        snapshot("One order on the map")
+        remote.press(.menu)
+        XCTAssertTrue(name.waitForExistence(timeout:10))
+        remote.press(.menu)
+        XCTAssertTrue(app.buttons["orders ways"].waitForExistence(timeout:10))
+        XCTAssertFalse(name.exists)
     }
 
     /// The page of a work leads to its painting.

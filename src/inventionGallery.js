@@ -3,6 +3,7 @@ import './inventionGallery.css'
 import {fetch} from './files.js'
 import {personPage} from './personPage.js'
 import {platesOf} from './plates.js'
+import {livesOfInventors} from './details.js'
 import {backButton,goBack,leaving} from './trail.js'
 import {specialHeads,specialItems,specialPage} from './specials.js'
 
@@ -155,7 +156,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
   async function life(section,{i,person:[key,group,,,en,de,born,died,english,german,homes]}){
     const {data}=ready.inventors,name=t(en,de),known=new Map(rows.map(row=>[row[0]+row[9],row])),drawings=new Map(ready.inventions.items.map(item=>[item.row,item.src]))
     const mine=data.meetings.filter(m=>m[1].includes(i)),events=mine.filter(m=>known.has(m[0]+m[4])),others=mine.filter(m=>!known.has(m[0]+m[4]))
-    const plates=(await Promise.all(events.map(m=>platesOf(m[0],m[4])))).flat()
+    const [lives,...drawn]=await Promise.all([livesOfInventors(),...events.map(m=>platesOf(m[0],m[4]))]),plates=drawn.flat()
     if(!section.isConnected)return
     const button=(words,icon,act)=>{
       const b=make('button')
@@ -173,7 +174,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
     section.className='personPage lifePage'
     section.append(...personPage({
       portrait:data.pictures[key]?[...figure('./art/people/'+key+'.webp',data.pictures[key],name).childNodes]:[make('small',t('No portrait with a clear licence was found.','Kein Bildnis mit klarer Lizenz gefunden.'))],
-      dates:born+' – '+died,name,text:t(english,german),
+      dates:born+' – '+died,name,text:[[english,german],lives[key]].filter(Boolean).map(text=>t(...text)),
       facts:[[t('Field','Gebiet'),t(...data.groups[group].slice(1))],...homes.length?[[t('Stations','Stationen'),...homes.map(([at,a,b])=>make('div',t(...data.places[at].slice(2))+' · '+(a===b?a:a+'–'+b)))]]:[]],
       heading:t('Inventions and events','Erfindungen und Ereignisse'),
       works:events.map(m=>{

@@ -60,3 +60,14 @@ test('the dated history is in order, in both languages and names its sources',()
   }
   assert.ok(past['victory-1795'].some(r=>r[0]==='1805-10-21'))
 })
+
+test('measured ships carry their own length, beam and source into the model',()=>{
+  const measured=Object.entries(ships).filter(([,d])=>d.model.own)
+  assert.ok(measured.length>=60)
+  for(const [id,d] of measured){
+    const [length,beam,ports]=d.model.own
+    assert.ok(length>20&&length<65&&length/beam>3&&length/beam<5&&ports>=0&&ports<18,`${id} ${d.model.own}`)
+    assert.deepEqual(d.size,[length,beam])
+    assert.match(d.measured[1],/^https:/)
+  }
+})

@@ -114,6 +114,7 @@ final class MapEngine: @unchecked Sendable {
     /// Plays a campaign by day and hour, once its map is there.
     func play(_ file:String,_ id:String) {add { _=$0.code?.invokeMethod("play",withArguments:[file,id]) }}
     /// Chooses an inventor, and one of the works, once the map of the inventors is there.
+    func order(_ name:String,move:Bool) {add { _=$0.code?.invokeMethod("order",withArguments:[name,move]) }}
     func person(_ key:String,_ work:String?) {add { _=$0.code?.invokeMethod("person",withArguments:[key,work ?? ""]) }}
     /// The picture of a vessel, drawn by src/ships.js.
     func ship(_ name:String,wide:Int,left:Bool,style:String,done:@escaping @Sendable (CGImage)->Void) {
