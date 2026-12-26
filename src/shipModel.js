@@ -31,7 +31,19 @@ for(const [kind,[name,scale]] of Object.entries(modelOf)){
 export const formOf=ship=>(ship.old&&modelOf['old'+ship.kind]?'old':'')+ship.kind
 export const lookOf={chequer:0,black:1,yellow1:2,yellow2:3,red1:4,spanish3:5,trinidad:6,white1:25,oak:26,oakGreen:27,oakBlue:28,...oaredLooks}
 const pitch=3.5
+/**
+ * A class for one ship, from her length on the gun deck, her beam and the ports on a side of the lowest gun deck, 0 if unknown.
+ * Heights, rig and form stay those of the type. Gives the kind for shipYard and pointsOf.
+ */
+export function ownKind(kind,[length,beam,ports]){
+  const [name,scale]=modelOf[kind],c=classes[name],L=length*1.03,own=[kind,length,beam,ports].join(' '),high=y=>y&&y*scale
+  classes[own]={...c,L,B:beam,ports:c.ports.map(high),upperPort:high(c.upperPort),waist:high(c.waist),upper:high(c.upper),poop:high(c.poop),masts:c.masts.map(h=>h*L/c.L),pitch:ports?.81*L/ports:pitch*L/c.L}
+  modelOf[own]=[own,1]
+  return own
+}
 const place=[.355,-.045,-.325]
+// Distance from the middle of the next port in the shader below, for ports so many metres apart
+const row=gap=>{const metres=gap.toFixed(3).replace(/00$/,'');return `abs(fract(q.x/${metres}-shift)-.5)*${metres}`}
 const smooth=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)}
 
 function shape(c){
@@ -183,9 +195,9 @@ function build(c,detail){
   }
   // Guns and port lids
   if(detail>1)for(const side of [1,-1]){
-    const all=c.ports.map((y,i)=>[y,i%2*.5,-.44,.37])
+    const all=c.ports.map((y,i)=>[y,i%2*.5,-.44,.37]),gap=c.pitch||pitch
     if(c.upperPort)all.push([c.upperPort,0,-.44,-.05],[c.upperPort,0,.25,.36])
-    for(const [y,shift,from,to] of all)for(let x=(Math.ceil(from*L/pitch-shift-.5)+shift+.5)*pitch;x<to*L;x+=pitch){
+    for(const [y,shift,from,to] of all)for(let x=(Math.ceil(from*L/gap-shift-.5)+shift+.5)*gap;x<to*L;x+=gap){
       const p=point(x/L,y-.1,side),r=y===c.upperPort?.13:.19
       using({colour:[.03,.03,.032]},()=>spar([p[0],p[1],p[2]-side*.3],[p[0],p[1]+.04,p[2]+side*1.15],r,r*.8,6))
       if(y===c.upperPort||c.L<30)continue
@@ -471,7 +483,7 @@ vec3 coat(int look,int part){
 }
 float portsAt(vec2 q,float y,float shift,float from,float to,vec2 w){
   if(y<=0.)return 0.;
-  float x=abs(fract(q.x/${pitch.toFixed(1)}-shift)-.5)*${pitch.toFixed(1)};
+  float x=${row(pitch)};
   float inX=clamp((.5-x)/w.x+.5,0.,1.)*step(from*uLength,q.x)*step(q.x,to*uLength);
   inX=mix(inX,.28*step(from*uLength,q.x)*step(q.x,to*uLength),smoothstep(1.2,3.,w.x));
   return inX*band(y-.5,y+.46,q.y,w.y);
@@ -636,7 +648,7 @@ export function shipYard(scene,light,most){
       g.setIndex(geometry.index)
       for(const s of slots)g.setAttribute(s,store[s])
       g.instanceCount=0
-      const object=new Kind(g,new T.ShaderMaterial({uniforms:{...uniforms,uView:view},vertexShader:vertexShader(line),fragmentShader,side:T.DoubleSide}))
+      const object=new Kind(g,new T.ShaderMaterial({uniforms:{...uniforms,uView:view},vertexShader:vertexShader(line),fragmentShader:c.pitch?fragmentShader.replaceAll(row(pitch),row(c.pitch)):fragmentShader,side:T.DoubleSide}))
       object.frustumCulled=false
       scene.add(object)
       return object

@@ -57,6 +57,10 @@ function sailType(s,[en,de]){
 // id | launched | builder or yard | length x beam | Wikidata id
 const known=new Map(lines('data/ship-facts.txt').map(l=>{const [id,...rest]=cells(l);return [id,rest]}))
 
+// Own measurements of single ships, see the first lines of data/ship-measures.txt
+const books=new Map(lines('data/ship-history.txt').filter(l=>l[0]==='@').map(l=>{const [key,url,...title]=l.slice(1).split(' ');return [key,[title.join(' '),url]]}))
+const measured=new Map(lines('data/ship-measures.txt').map(l=>{const [id,size,book]=cells(l);return [id,{size:size.split(' x ').map(feet=>Math.round(feet*30.48)/100),book}]}))
+
 // Ships of the battles
 const countryOf={venice:'venice',burgundy:'spain',papal:'papal',malta:'malta',turkish:'ottoman',george:'england',korea:'korea',japan1597:'japan',danish:'denmark',sweden:'sweden',dutch:'netherlands',redEnsign1660:'england',blueEnsign1660:'england',oldBlueEnsign:'britain',oldWhite:'britain',redEnsign1707:'britain',bourbon:'france',french:'france',spanish:'spain',usa:'usa',white:'britain',blueEnsign:'britain',red:'britain',ottoman:'ottoman',russian:'russia',italy:'italy',argentina:'argentina',holstein:'holstein',confederate:'confederate',union:'usa',austria:'austria',prussia:'germany',italy1861:'italy',japan:'japan',germanWar:'germany',german1938:'germany',usa48:'usa'}
 const ancient={'Greeks':'greece','Persian fleet':'persia','Romans':'rome','Carthaginians':'carthage','Antony and Cleopatra':'egypt','Octavian':'rome'}
@@ -110,7 +114,7 @@ for(const id of listed)for(const name of new Set(shipsOf(id).map(s=>s.name).filt
 }
 
 const exactUsed=new Set,index=[],details={},pictures=new Map(),used=new Set
-const pictureOf=m=>{const key=m.model==='voyage'?m.name:[m.old?'old':'',m.kind,m.look,m.nation||'',m.flag].filter(Boolean).join('-').toLowerCase();pictures.set(key,m);return key}
+const pictureOf=({own,...m})=>{const key=m.model==='voyage'?m.name:[m.old?'old':'',m.kind,m.look,m.nation||'',m.flag].filter(Boolean).join('-').toLowerCase();pictures.set(key,m);return key}
 function add(id,row,more){
   if(used.has(id))fail('Two ships with the id '+id)
   used.add(id)
@@ -152,7 +156,10 @@ for(const s of ships){
   if(!type)fail(`No type for ${s.form} (${s.word})`)
   const named=sailType(s,type),same=named[0]===type[0],own=usual.find(u=>!s.steel&&s.power===u.guns&&u.lands.includes(s.country)&&u.kinds.includes(s.kind)&&s.year>=u.from&&s.year<=u.to)
   const size=f?.[2]?f[2].split('x').map(Number):s.steel?steelSize(s.form):null
-  add(s.id,{n:s.name,c:s.country,k:s.kind,y:s.year,z:s.last!==s.year&&s.last,[s.men?'m':'g']:!s.steel&&s.power,p:pictureOf(model)},{...facts(e),...(!e?.built&&f?.[0]&&{built:[Number(f[0]),...f[1]?cellsOf(f[1]):[]]}),data:e?.data||f?.[3],type:named,kind:!same&&/-rate/.test(named[0])&&explained(named[0])||(type[2]?type.slice(2):explained(type[0])),arms:own?.arms,guns:!s.steel&&!s.men&&s.power,men:s.men&&s.power,steel:s.steel,size,model,battles:s.seen,...typeOf(s.id,s.form)})
+  // The model takes the ship's own length and beam, and as many ports on the lowest gun deck as she had guns there.
+  const measure=measured.get(s.id),exactly=typeOf(s.id,s.form),deck=/(\d+)x\S+ (lower|main)$/.exec(arms[exactly.arms??own?.arms]?.w[0]||'')
+  if(measure)Object.assign(model,{own:[...measure.size,deck&&!s.men?Math.round(deck[1]/2):0]})
+  add(s.id,{n:s.name,c:s.country,k:s.kind,y:s.year,z:s.last!==s.year&&s.last,[s.men?'m':'g']:!s.steel&&s.power,p:pictureOf(model)},{...facts(e),...(!e?.built&&f?.[0]&&{built:[Number(f[0]),...f[1]?cellsOf(f[1]):[]]}),data:e?.data||f?.[3],type:named,kind:!same&&/-rate/.test(named[0])&&explained(named[0])||(type[2]?type.slice(2):explained(type[0])),arms:own?.arms,guns:!s.steel&&!s.men&&s.power,men:s.men&&s.power,steel:s.steel,size:measure?measure.size:size,measured:measure&&(books.get(measure.book)||fail('No source '+measure.book)),model,battles:s.seen,...exactly})
 }
 function cellsOf(text){return [text,text]}
 const people={greece:['Greek','griechisch'],persia:['Persian','persisch'],rome:['Roman','römisch'],carthage:['Carthaginian','karthagisch'],egypt:['Egyptian','ägyptisch'],venice:['Venetian','venezianisch'],spain:['Spanish','spanisch'],papal:['Papal','päpstlich'],malta:['Maltese','maltesisch'],ottoman:['Ottoman','osmanisch'],england:['English','englisch'],britain:['British','britisch'],korea:['Korean','koreanisch'],japan:['Japanese','japanisch'],denmark:['Danish','dänisch'],sweden:['Swedish','schwedisch'],netherlands:['Dutch','niederländisch'],france:['French','französisch'],usa:['American','amerikanisch'],russia:['Russian','russisch'],holstein:['Holstein','holsteinisch'],austria:['Austrian','österreichisch'],italy:['Italian','italienisch'],germany:['German','deutsch'],argentina:['Argentine','argentinisch'],confederate:['Confederate','konföderiert']}
@@ -168,16 +175,17 @@ const idle=[...exact].filter(([,e])=>!exactUsed.has(e)).map(([id])=>id)
 if(idle.length)console.warn('Types without a ship:',idle.join(' '))
 const open=hand.filter(h=>!h.done)
 if(open.length)fail('No such ship: '+open.map(h=>h.key))
+for(const id of measured.keys())if(!details[id]?.model.own)fail('Measurements without a sailing ship: '+id)
 const lostFacts=[...known.keys()].filter(id=>!used.has(id))
 if(lostFacts.length)console.warn('Facts without a ship:',lostFacts.join(' '))
 for(const [id,d] of Object.entries(details))if(d.link){const [kind,to]=d.link.split(/:/);if(kind==='vessel')d.link=to;if(!used.has(d.link))fail(`${id}: no ship ${d.link}`)}
 // Dated history, see the first lines of data/ship-history.txt
 const common={built:['Built','Gebaut'],laid:['Laid down','Kiellegung'],launch:['Launched','Stapellauf'],commission:['Commissioned','In Dienst gestellt'],paid:['Taken out of service','Außer Dienst gestellt'],reserve:['Placed in reserve','In die Reserve versetzt'],sold:['Sold','Verkauft'],struck:['Struck from the list','Aus der Liste gestrichen'],scrap:['Broken up','Abgebrochen'],
   thames:['Launched on the Thames','Stapellauf an der Themse'],'laid-at':['Laid down at','Kiellegung in'],'launch-at':['Launched at','Stapellauf in'],stars:['Battle stars for the Second World War:','Kampfsterne für den Zweiten Weltkrieg:']}
-const books=new Map,cited=[],history={}
+const cited=[],history={}
 let ship
 for(const line of lines('data/ship-history.txt')){
-  if(line[0]==='@'){const [key,url,...title]=line.slice(1).split(' ');books.set(key,[title.join(' '),url]);continue}
+  if(line[0]==='@')continue
   if(line.startsWith('= ')){const [id,book]=line.slice(2).split(' ');if(!used.has(id)||history[id]||!books.has(book))fail('Check the history of '+line);ship={book,rows:history[id]=[]};continue}
   const c=cells(line),[,word,more]=/^@(\S+) ?(.*)$/.exec(c[1])||[],text=word?(common[word]||fail('No such word: '+line)).map(w=>w+(more?(/-at$/.test(word)||w.endsWith(':')?' ':', ')+more:'')):c.slice(1,3),book=c[word?2:3]||ship.book
   if(!/^\d{4}(-\d\d){0,2}(\.\.\d{4}(-\d\d){0,2})?$/.test(c[0])||!text[1]||!books.has(book)||ship.rows.at(-1)?.[0].slice(0,4)>c[0].slice(0,4))fail('Cannot read or out of order: '+line)
