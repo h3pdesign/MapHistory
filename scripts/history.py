@@ -36,9 +36,9 @@ INDEX,NOTES = 2048,64
 # ŧ steam engine, đ diesel engine, ř rockets, ĝ wars between Denmark and Sweden, ā Easter Island, ĥ St Helena,
 # ħ Hawaii, ţ Tahiti and the Society Islands, ð Norse Iceland and Greenland, ď Danish and Brandenburg colonies, ē East India Company,
 # ŏ Moon missions and early space flight, ģ Greek and Roman historians.
-# ŭ U-boats in both World Wars, ł famous ocean liners, ĉ bombing of Germany.
+# ŭ U-boats in both World Wars, ł famous ocean liners, ĉ bombing of Germany, ž Zeppelins and airships.
 # þ Norse sagas. Þ is no region but marks what only a saga tells.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâýŵœŝŷŧđřāĥħţðďĝēŕþÞŏŭąģĉł'
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâýŵœŝŷŧđřāĥħţðďĝēŕþÞŏŭąģĉłž'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -139,6 +139,7 @@ ARCTIC='pytheas viking-ottar viking-erik vinland frobisher barentsz hudson dezhn
 ANTARCTIC='resolution mawson bellingshausen weddell biscoe durville wilkes ross-antarctic belgica borchgrevink scott-discovery drygalski nordenskjold scotia charcot charcot-2 nimrod shirase filchner ross-sea challenger transglobe'.split()
 AFRICAN='battuta bruce park livingstone caillie lander barth burton-speke speke baker tinne rohlfs nachtigal stanley brazza serpapinto teleki musa pombeiros clapperton livingstone-last schweinfurth cameron'.split()
 RUSSIAN='nikitin dezhnev bering russland bellingshausen toll vilkitsky hedin-1899 jenkinson olearius poyarkov milescu benyovszky krusenstern kotzebue przhevalsky marsden mannerheim yermak kodayu'.split()
+AIRSHIPS='zeppelin norge italia l59-africa lz126-atlantic graf-america graf-orient graf-brazil graf-arctic hindenburg'.split()
 SILKROAD='changchun carpini rubruck polo sauma polo-return battuta-steppe odoric schiltberger clavijo jenkinson battuta-china'.split()
 # Roman expeditions also belong to the peoples they reached.
 ROMAN={'roman-petronius':'F','roman-nile':'F','roman-balbus':'F','roman-agisymba':'F','roman-taprobane':'J','roman-muziris':'J','roman-seres':'C','roman-china':'C','roman-cattigara':'y'}
@@ -153,7 +154,7 @@ with sqlite3.connect((root/'public/expeditions/expeditions.sqlite').as_uri()+'?m
             +'a'*(key in ARCTIC)+'s'*(key in ANTARCTIC)\
             +'r'*(key in RUSSIAN)+'K'*(key in SILKROAD or key.startswith('hedin-'))\
             +'C'*(key in ('hedin-1893','hedin-1899','hedin-1905','odoric','gois','grueber','milescu','garnier','przhevalsky','mannerheim','maillart','yijing','ennin','battuta-china','xavier','stein','pekingparis','croisiere'))+'4J'*(key=='hedin-1905')\
-            +'J'*(key in ('fitch','coryat','dellavalle','andrade','ganying','yijing','battuta-china','xavier'))+'ö'*(key in ('champlain','vancouver','hearne','mackenzie-1789','thompson','franklin-1819'))+'î'*(key=='novara')+'R'*key.startswith('roman-')+ROMAN.get(key,'')
+            +'J'*(key in ('fitch','coryat','dellavalle','andrade','ganying','yijing','battuta-china','xavier'))+'ö'*(key in ('champlain','vancouver','hearne','mackenzie-1789','thompson','franklin-1819'))+'î'*(key=='novara')+'ž'*(key in AIRSHIPS)+'1'*(key=='l59-africa')+'R'*key.startswith('roman-')+ROMAN.get(key,'')
         events.append((year,int(dates.startswith('c.')),groups,'x',1,x,y,place,ort,people+' · '+en,people+' · '+de,note,detail,url,'',key,None))
 # The Napoleonic map covers Europe and the campaign in Egypt and Syria.
 for i,r in enumerate(events):

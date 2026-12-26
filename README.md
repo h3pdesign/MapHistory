@@ -47,6 +47,7 @@ MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joi
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#moon?mission=apollo17"><img src="docs/images/moon.webp" alt="The landing site of Apollo 17 with the drives of the rover"></a>
 <p><strong>The Moon.</strong> Fly along on more than 50 missions from Sputnik to Artemis II, see the landing sites up close and follow the <a href="https://h3pdesign.github.io/MapHistory/#moon?view=earth&amp;list=early">first satellites and the Mercury flights</a>.</p>
+<p><strong>Zeppelin flyovers.</strong> <a href="https://h3pdesign.github.io/MapHistory/#zeppelins">Follow the great airships</a> over the landscape, from the first ascent of 1900 to the last flight of the Hindenburg, with models of the ships and the lives of their people.</p>
 </td>
 </tr>
 <tr>
@@ -110,7 +111,9 @@ The **Start** tab or the MapHistory logo returns to the start page. Each section
 | Discovering the World | [`#forster`](https://h3pdesign.github.io/MapHistory/#forster) |
 | Battles | [`#battles`](https://h3pdesign.github.io/MapHistory/#battles) |
 | Ships register | [`#ships`](https://h3pdesign.github.io/MapHistory/#ships) |
+| The navies of the World Wars | [`#navies`](https://h3pdesign.github.io/MapHistory/#navies) |
 | The Moon | [`#moon`](https://h3pdesign.github.io/MapHistory/#moon) |
+| Zeppelin flyovers | [`#zeppelins`](https://h3pdesign.github.io/MapHistory/#zeppelins) |
 | Art, artists at work and music | [`#art`](https://h3pdesign.github.io/MapHistory/#art), [`#art?show=atelier`](https://h3pdesign.github.io/MapHistory/#art?show=atelier), [`#music`](https://h3pdesign.github.io/MapHistory/#music) |
 | Rulers and family trees | [`#genealogy`](https://h3pdesign.github.io/MapHistory/#genealogy) |
 | Regional maps, import and export | [`#maps`](https://h3pdesign.github.io/MapHistory/#maps) |
@@ -147,6 +150,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Battles](docs/battles.md) | Plans, terrain, sources, and how to add a battle |
 | [Ships register](docs/ships.md) | Models, facts and stories of all ships, and how to add one |
 | [The Moon](docs/moon.md) | Flights, landing sites, pictures and heights, and how to add a mission |
+| [Zeppelins](docs/zeppelins.md) | Flyovers, airships, sources, and how to add a flight |
 | [Regional maps](docs/regional-maps.md) | Using the terrain viewer, archaeological records, import, export, and sheet sources |
 | [Research](docs/research.md) | Study regions, data, methods and research questions |
 | [Apps for Apple devices](docs/apps.md) | Building, features and controls |
@@ -178,8 +182,9 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [David Rumsey Map Collection](https://www.davidrumsey.com/) | Battle plans, maps of Europe | Maps in the public domain, scans © Cartography Associates |
 | [Copernicus GLO-30](https://registry.opendata.aws/copernicus-dem/) and [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) | Terrain and relief | See the credit below |
 | NASA, [Lunar Reconnaissance Orbiter](https://astrogeology.usgs.gov/search/map/moon_lro_lroc_wac_global_morphology_mosaic_100m) and [image library](https://images.nasa.gov/) | Pictures and heights of [the Moon](docs/moon.md), photographs of the flights | Public domain |
+| [Library of Congress](https://www.loc.gov/pictures/) and H. Vissering, [Zeppelin](https://www.gutenberg.org/ebooks/32570), 1922 | Photographs of [the Zeppelins](docs/zeppelins.md) | Public domain or no known restrictions |
 | [Natural Earth](https://www.naturalearthdata.com/) | Coasts, rivers, land cover | Public domain |
 
 Terrain: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
 
-This list is a summary. The full credits are with each subject: [historical maps](docs/historical-maps.md), [globe, city plans and towns](docs/history-of-the-world.md), [expeditions](docs/expeditions.md), [battles](docs/battles.md), [ships](docs/ships.md), [the Moon](docs/moon.md), [art and music](docs/art-and-music.md), [regional sheets and sites](docs/regional-maps.md#data-and-limitations) and [research data](docs/research.md). Historical borders, routes and dates are often uncertain, and the same pages say where.
+This list is a summary. The full credits are with each subject: [historical maps](docs/historical-maps.md), [globe, city plans and towns](docs/history-of-the-world.md), [expeditions](docs/expeditions.md), [battles](docs/battles.md), [ships](docs/ships.md), [the Moon](docs/moon.md), [Zeppelins](docs/zeppelins.md), [art and music](docs/art-and-music.md), [regional sheets and sites](docs/regional-maps.md#data-and-limitations) and [research data](docs/research.md). Historical borders, routes and dates are often uncertain, and the same pages say where.

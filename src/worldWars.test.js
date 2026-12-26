@@ -22,8 +22,7 @@ test('the cards of the World Wars lead to themes, events and battles that exist'
   const cards=[...themes.flatMap(({cards})=>cards.map(([href,image])=>[href,image])),...startWars]
   for(const [href,image] of cards){
     const query=new URLSearchParams(href.split('?')[1])
-    // The comparison of the navies is a page of its own, and its card waits until it is there.
-    if(href!=='#navies')assert.ok(sectionOf(href),href)
+    assert.ok(sectionOf(href),href)
     if(query.has('area'))assert.ok(areas.has(query.get('area')),href)
     if(query.has('event'))assert.ok(titles.has(query.get('event')),href)
     if(image)await stat(new URL('public/'+image,root))

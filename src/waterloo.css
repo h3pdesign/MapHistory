@@ -18,7 +18,7 @@
 .held{pointer-events:none;stroke-width:1.5}
 .held g{fill-opacity:1;opacity:.3}
 .marches{stroke-dasharray:6 5;stroke-width:3;opacity:.72;pointer-events:none}
-.formations text{text-anchor:middle;fill:#362719;stroke:#fff9e6;stroke-width:4px;paint-order:stroke;font:bold italic 17px Georgia,serif}
+.formations text{text-anchor:middle;fill:#362719;stroke:#fff9e6;stroke-width:4px;paint-order:stroke;font:bold italic 14px Georgia,serif}
 .formations [role=button]{cursor:pointer;stroke:white;fill:currentColor;filter:drop-shadow(0 1px 2px #312415af)}
 .formations [role=button]:is(:focus,:hover){outline:none;stroke:#ffdd75;stroke-width:3}
 .battleInfo{position:absolute;top:12px;left:12px;z-index:1;pointer-events:none;background:var(--surface);padding:10px 14px;border-radius:8px;border-left:4px solid;font-weight:600;font-size:12px;box-shadow:0 3px 14px #4a381d26}
@@ -62,8 +62,7 @@
 .reliefField canvas{display:block;width:100%;height:100%;cursor:grab}
 .reliefField canvas:active{cursor:grabbing}
 .reliefField .formations{pointer-events:none}
-.reliefField .formations text{font-size:14px}
-.formations>text{transition:opacity .25s}
+.formations>text{font-size:var(--name);stroke-width:calc(var(--name)*.27);transition:opacity .25s}
 .formations>text.away{opacity:0}
 .reliefField [role=button]{pointer-events:all}
 .reliefField .detailControls,.reliefTools{z-index:2}
@@ -84,8 +83,6 @@
   .battleTop{gap:5px}
   #battleMode,#plateOnly{padding:0 7px;font-size:11px}
   .reliefTools{left:6px;bottom:6px}
-  .reliefField .formations text{font-size:11px}
-  .reliefField [role=button]>g{transform:scale(.7)}
 }
 #battle .detailControls [aria-pressed=true]{background:var(--fill);color:white}
 .markerPicker{display:flex;align-items:center;gap:12px;margin:0 6px;font-size:12px;font-weight:650}
@@ -105,7 +102,6 @@
   .battleInfo{font-size:10px;padding:5px 8px;top:5px;left:5px;line-height:1.35}
   .battleInfo strong{font-size:11px}
   .field .detailControls{grid-template-columns:repeat(2,32px)}
-  .reliefField [role=button]>.tag{transform:scale(.9)}
 }
 .formations .tag{pointer-events:visiblePainted}
 
@@ -114,15 +110,12 @@
 .battleInfo button[hidden]{display:none}
 .battleInfo button svg{width:15px;height:15px}
 .formations .unitBadge>line{pointer-events:none}
-/* A unit in a crowd of the 3D view: a plain mark, larger to the finger than to the eye. */
+/* A unit in a crowd: a plain mark, larger to the finger than to the eye. */
 .formations .small .unitBadge{display:inline}
 .formations .small :is(.tag,.glyph text,.moving){display:none}
 .small .glyph>g{transform:translateX(13px)}
 .small .badgeBody>rect{transform:scale(1.6)}
 #battle .tracked :is(.glyph,.tag)>rect{stroke:#ffdd75;stroke-width:3}
-@media(max-width:850px){
-  .reliefField [role=button]>.unitBadge{transform:scale(.85)}
-}
 .unitReport hr{border:0;border-top:1px solid var(--line);margin:7px 0}
 
 .battleLegend{grid-area:2/2;align-self:start;justify-self:end;z-index:3;max-height:calc(100% - 24px);max-width:calc(100% - 24px);overflow:auto;overscroll-behavior:contain;margin:12px;border-radius:12px;background:var(--surface);box-shadow:var(--floating);font-size:12px;font-weight:550}
@@ -208,7 +201,7 @@
 .reliefTools button{width:28px;height:28px;border-radius:6px}
 .reliefTools button svg{width:16px;height:16px}
 .reliefTools button[aria-pressed=true]{background:var(--fill);color:#fff}
-@media(max-width:850px){.atSea .reliefTools{gap:6px;padding:4px 6px}.atSea .reliefTools label span{display:none}.reliefTools #seaLook{max-width:118px}.atSea .reliefField [role=button]>g{transform:none}}
+@media(max-width:850px){.atSea .reliefTools{gap:6px;padding:4px 6px}.atSea .reliefTools label span{display:none}.reliefTools #seaLook{max-width:118px}}
 /* On a wide phone held sideways the map keeps more than half of the height, and the account scrolls. */
 @media(max-height:480px) and (min-width:851px){#battle .detailControls{grid-template-columns:1fr 1fr;right:6px;bottom:6px}#battle .detailControls button{height:32px}.battlePlayer{max-height:112px;min-height:0;overflow:auto;padding-block:8px}}
 

@@ -27,7 +27,7 @@ function hull(c){
   const {L,B}=c
   const top=f=>{let h=c.deck[0][1];for(const [from,y] of c.deck)if(f>=from)h=y;return h}
   // The forecastle rises a little towards the bow.
-  const sheer=f=>c.small?1.1*Math.max(0,1-f/.27)**2:1.1*Math.max(0,1-f/.3)**2
+  const sheer=f=>c.rise?c.rise[0]*Math.max(0,1-f/.35)**2+c.rise[1]*Math.max(0,(f-.7)/.3)**2:c.small?1.1*Math.max(0,1-f/.27)**2:1.1*Math.max(0,1-f/.3)**2
   function half(f,y){
     const wet=smooth(4,-3,y),entry=c.small||L/B>9?.42:.36
     const bow=f<entry?1-(1-f/entry)**mix(2.5,1.75,wet):1
@@ -36,7 +36,7 @@ function hull(c){
     return Math.max(.12,B/2*bow*aft*under)
   }
   // The stem of the time ran forward under water.
-  const stem=y=>c.small?-.02*L*smooth(5,0,y)*.4:y<3?(c.ram>1?c.ram*2:c.ram?1.9:.9)*smooth(3,-3,y):0
+  const stem=y=>c.clipper?-c.clipper*Math.max(0,Math.min(1,1-y/c.deck[0][1])):c.small?-.02*L*smooth(5,0,y)*.4:y<3?(c.ram>1?c.ram*2:c.ram?1.9:.9)*smooth(3,-3,y):0
   const point=(f,y,side)=>[(.5-f)*L+(f<.06?stem(y)*(1-f/.06):0)+(f>.94&&y<1?(f-.94)/.06*Math.min(1,(1-y)/7)*L*.045:0),y+(y>1?sheer(f)*Math.min(1,(y-1)/5):0),side*half(f,y)]
   return {top,sheer,half,point}
 }
@@ -165,6 +165,18 @@ function build(c,detail){
       using({colour:dark},()=>{for(let k=-l/2+3;k<l/2-2;k+=6.5)box(x+k,y+.2,z*(w/2+.03),.9,1.9,.08)})
     }
   }
+  // Houses with outlines from a plan: height, how high, half breadth along the ship from the stern. Round directors: place, off the centre line, height, radius.
+  for(const [y,h,edge] of c.forms||[])for(let i=0;i<edge.length;i++){
+    const [f,w]=edge[i],[g,v]=edge[i+1]||[f,0],x=X(f),x2=X(g),up=y+h
+    for(const s of [1,-1])if(i<edge.length-1){const l=Math.hypot(x2-x,v-w);if(l>.01)face([[x,y,s*w],[x2,y,s*v],[x2,up,s*v],[x,up,s*w]],[[0,0],[l,0],[l,h],[0,h]],x2-x>.01?[w-v,0,s*(x2-x)]:[Math.sign(w-v),0,0])}
+    if(x2-x>.01)using({kind:2},()=>face([[x,up,w],[x2,up,v],[x2,up,-v],[x,up,-w]],null,[0,1,0]))
+    if(w>.01&&(!i||i===edge.length-1))face([[x,y,w],[x,up,w],[x,up,-w],[x,y,-w]],null,[i?1:-1,0,0])
+  }
+  for(const [f,z,y,r] of c.balls||[])for(let i=0;i<8;i++){const a=(i/8-.5)*Math.PI,b=((i+1)/8-.5)*Math.PI;tube(X(f),z,r*Math.cos(a)+.01,r*Math.cos(a)+.01,y+r*Math.sin(a),y+r*Math.sin(b),{lid:false,taper:(r*Math.cos(b)+.01)/(r*Math.cos(a)+.01)})}
+  // Range-finders under round roofs: place, foot, height, length of each arm
+  for(const [f,y,h,arm] of c.finders||[]){tube(X(f),0,1.45,1.45,y,y+h);if(detail)spar([X(f),y+h*.55,-arm],[X(f),y+h*.55,arm],.5,.5,8)}
+  if(detail)for(const [f,z,y] of c.lamps||[]){spar([X(f),y-.9,z],[X(f),y+.6,z],.22);using({colour:[.3,.31,.31]},()=>spar([X(f)-.6,y+1.2,z],[X(f)+.5,y+1.2,z],.75,.75,10))}
+  if(detail&&c.catapult){const [f,y]=c.catapult;using({colour:dark},()=>box(X(f),y,0,1.2,.9,B*.8))}
   pen={...pen,over:c.island||0}
   const [bf,by,levels]=c.bridge||[c.funnels[0]?.[0]??.4,0,0],small=c.small?.5:L<150?.72:1
   if(c.bridge){
