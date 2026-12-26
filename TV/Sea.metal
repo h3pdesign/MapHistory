@@ -1759,12 +1759,13 @@ float3 position; float3 normal; float2 uv; float3 aColour; float aKind;  float3 
 #endif
 
 void paint(){
+  float3 p=position;
   #ifdef LINES
   vKind=0.;vN=float3(0.,1.,0.);vUv2=float2(0.);
   #else
   vKind=aKind;vN=normal;vUv2=uv;
   #endif
-  vColour=aColour;vWorld=(float4(position,1.)).xyz;gl_Position=light_.projectionMatrix*light_.viewMatrix*float4(vWorld,1.);
+    vColour=aColour;vWorld=(float4(p,1.)).xyz;gl_Position=light_.projectionMatrix*light_.viewMatrix*float4(vWorld,1.);
 }
 };
 struct Fragment {
@@ -1893,12 +1894,13 @@ float3 position; float3 aColour;  float3 vWorld; float3 vN; float3 vColour; floa
 #endif
 
 void paint(){
+  float3 p=position;
   #ifdef LINES
   vKind=0.;vN=float3(0.,1.,0.);vUv2=float2(0.);
   #else
   vKind=aKind;vN=normal;vUv2=uv;
   #endif
-  vColour=aColour;vWorld=(float4(position,1.)).xyz;gl_Position=light_.projectionMatrix*light_.viewMatrix*float4(vWorld,1.);
+    vColour=aColour;vWorld=(float4(p,1.)).xyz;gl_Position=light_.projectionMatrix*light_.viewMatrix*float4(vWorld,1.);
 }
 };
 struct Fragment {
