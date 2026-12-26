@@ -1,0 +1,84 @@
+CivAbydos 31.91 26.18 Abydos
+CivAlexandria 29.9 31.2 Alexandria
+CivAnatolia 33.8 39.4 Central Anatolia (approximate)~Zentralanatolien (ungefähr)
+CivAngkorBorei 104.97 10.99 Angkor Borei
+CivAnyang 114.31 36.12 Anyang
+CivAsSabiyah 47.9 29.6 As-Sabiyah, Kuwait
+CivAssyria 43.33 36.1 Assyria · Nimrud~Assyrien · Nimrud
+CivAsuka 135.82 34.48 Asuka
+CivAvaris 31.82 30.79 Avaris
+CivBabylon 44.42 32.54 Babylon
+CivBaghdad 44.36 33.34 Baghdad~Bagdad
+CivBalsas -99.55 18.33 Balsas valley~Balsas-Tal
+CivBelize -88.8 16.5 Southern Belize (approximate)~Südbelize (ungefähr)
+CivBibong 128.6 35.41 Bibong-ri
+CivChoghaGolan 46.27 33.38 Chogha Golan
+CivCorinth 22.88 37.91 Corinth~Korinth
+CivCusco -71.98 -13.52 Cusco
+CivDamascus 36.31 33.51 Damascus~Damaskus
+CivDelta 31 30.8 Nile Delta (approximate)~Nildelta (ungefähr)
+CivDufuna 11.3 12.25 Dufuna (approximate)~Dufuna (ungefähr)
+CivEastSudan 35.8 15.5 Eastern Sudan (approximate)~Ostsudan (ungefähr)
+CivEcuador -80.8 -1.9 Coast of Ecuador (approximate)~Küste Ecuadors (ungefähr)
+CivEgypt 31.2 29.5 Egypt (approximate)~Ägypten (ungefähr)
+CivEssouk 1.18 18.78 Essouk · Tadmekka
+CivFujiwara 135.81 34.5 Fujiwara-kyō
+CivFutuna -178.15 -14.28 Futuna
+CivGanges 83 25.5 Ganges plain (approximate)~Gangesebene (ungefähr)
+CivGreece 23.7 38.2 Central Greece (approximate)~Mittelgriechenland (ungefähr)
+CivGuanzhuang 113.35 34.85 Guanzhuang, Henan (approximate)~Guanzhuang, Henan (ungefähr)
+CivGuayas -79.7 -2.3 Guayas (approximate)~Guayas (ungefähr)
+CivGundeshapur 48.52 32.29 Gundeshapur~Gundischapur
+CivHarappa 72.87 30.63 Harappa
+CivHasanlu 45.46 37 Hasanlu
+CivHattusa 34.62 40.02 Hattusa
+CivIranPlateau 53 33 Iranian plateau (approximate)~Hochland von Iran (ungefähr)
+CivItaly 11 43.7 Tuscany (approximate)~Toskana (ungefähr)
+CivKaesong 126.55 37.97 Gaeseong~Kaesong
+CivKerma 30.41 19.6 Kerma
+CivKhorat 102.3 15.3 Khorat plateau~Khorat-Hochebene
+CivKnossos 25.16 35.3 Knossos
+CivKorea 127 37 Korea (approximate)~Korea (ungefähr)
+CivKyushu 130.4 33.55 Northern Kyushu (approximate)~Nordkyushu (ungefähr)
+CivLevant 35.5 32.3 Southern Levant (approximate)~Südliche Levante (ungefähr)
+CivMayaLand -89.8 17.9 Maya lowlands (approximate)~Maya-Tiefland (ungefähr)
+CivMayapan -89.46 20.63 Mayapan
+CivMehrgarh 67.62 29.39 Mehrgarh
+CivMekong 105 11.8 Lower Mekong (approximate)~Unterer Mekong (ungefähr)
+CivMeroe 33.75 16.94 Meroë
+CivMinaPerdida -76.86 -12.22 Mina Perdida
+CivMohenjoDaro 68.14 27.33 Mohenjo-Daro
+CivMonteAlban -96.77 17.04 Monte Albán
+CivMycenae 22.76 37.73 Mycenae~Mykene
+CivNaga 33.28 16.27 Naga
+CivNanchoc -79.25 -6.95 Ñanchoc valley~Ñanchoc-Tal
+CivNaples 14.25 40.84 Naples~Neapel
+CivNippur 45.23 32.13 Nippur
+CivNok 8 9.5 Nok
+CivNorthIndia 76 29.5 Northern India (approximate)~Nordindien (ungefähr)
+CivNorthKorea 125.8 39.6 North-west Korea (approximate)~Nordwestkorea (ungefähr)
+CivPiedrasNegras -91.26 17.17 Piedras Negras
+CivPreahKhan 104.75 13.4 Preah Khan of Kompong Svay~Preah Khan von Kompong Svay
+CivPurron -97.12 18.2 Purrón (approximate)~Purrón (ungefähr)
+CivQucun 111.55 35.73 Tianma-Qucun, Shanxi (approximate)~Tianma-Qucun, Shanxi (ungefähr)
+CivSambor 105.97 12.77 Sambor on the Mekong~Sambor am Mekong
+CivSanBartolo -89.4 17.53 San Bartolo
+CivSardis 28.04 38.49 Sardis~Sardes
+CivSociety -151.4 -16.8 Society Islands~Gesellschaftsinseln
+CivSouthKorea 127 36 South-west Korea (approximate)~Südwestkorea (ungefähr)
+CivSumer 45.8 31.4 Sumer (approximate)~Sumer (ungefähr)
+CivTenochtitlan -99.13 19.43 Tenochtitlan
+CivTichitt -9.5 18.45 Dhar Tichitt
+CivTikal -89.62 17.22 Tikal
+CivTilemsi 0.2 17 Tilemsi valley, Mali (approximate)~Tilemsi-Tal, Mali (ungefähr)
+CivTimbuktu -3 16.77 Timbuktu
+CivTlatelolco -99.14 19.45 Tlatelolco
+CivTonga -175.1 -21.14 Tongatapu
+CivTorihama 135.88 35.55 Torihama
+CivTyre 35.2 33.27 Tyre~Tyros
+CivWadiGarawi 31.44 29.8 Wadi Garawi
+CivWari -74.2 -13.06 Wari
+CivWestMexico -103.2 19 West Mexico (approximate)~Westmexiko (ungefähr)
+CivWinchester -1.31 51.06 Winchester
+CivYellowRiver 114 36 Yellow River (approximate)~Gelber Fluss (ungefähr)
+CivZana -79.2 -6.98 Zaña valley~Zaña-Tal

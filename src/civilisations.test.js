@@ -34,7 +34,7 @@ test('maps of the atlas lead to a civilisation of the comparison',async()=>{
   for(const file of await readdir(new URL('src/maps/',root))){
     const {area,overview}=(await import('./maps/'+file)).default
     if(area)areas.add(area.id)
-    if(overview?.[0].startsWith('#civilisations'))assert.ok(civs.has(new URLSearchParams(overview[0].split('?')[1]).get('civ')),file)
+    if(overview?.[0].startsWith('#civilisations?'))assert.ok(civs.has(new URLSearchParams(overview[0].split('?')[1]).get('civ')),file)
   }
   for(const {area,id} of data.civs)assert.ok(areas.has(area),id)
   assert.equal(sectionOf('#civilisations?civ=maya'),'civilisations')

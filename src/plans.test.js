@@ -52,7 +52,7 @@ test('plans of cities are complete and lie in their place',async()=>{
     else assert.ok(items.some(i=>i[0]==='g'),id+' ground')
     for(const [kind,rank,from,to,certainty,en,de,lon,lat,,areas,lines] of items){
       const about=id+' '+(en||kind)
-      assert.ok('ghiwqrjatxsmbfnpovekdculAFVLPT'.includes(kind)&&rank>=0&&[0,1,2].includes(certainty),about)
+      assert.ok('ghiwqrjBatxsmbfnpovekdculAFVLPT'.includes(kind)&&rank>=0&&[0,1,2].includes(certainty),about)
       assert.ok(from===null||to===null||from<=to,about)
       assert.ok((from??-9999)<=span[1]&&(to??9999)>=span[0],about+' never shows')
       assert.equal(Boolean(en),Boolean(de),about)

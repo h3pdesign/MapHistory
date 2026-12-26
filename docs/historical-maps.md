@@ -31,10 +31,10 @@ The switch **Railways** in History of the World shows the railways of the world 
 
 ## Outlines of great cities
 
-Every map in History of the World shows the outline of the great cities, those whose built-up area has about a million people or more today. From afar a city is a small dark shape. The closer you come, the paler its ground and the clearer its edge, until it fades in the closest views. Where a city has a plan, the plan lies on the outline of today, and takes the place of an older outline. A click or tap on the edge names the city, the year of the outline and its size.
+Every map in History of the World shows the outline of the great cities, those whose built-up area has about a million people or more today. From afar a city is a small dark shape. The closer you come, the paler its ground and the clearer its edge, until it fades in the closest views. Where a city has a plan, the plan lies on the outline of today, and takes the place of an older outline. The plan of London covers the whole city and takes the place of both. A click or tap on the edge names the city, the year of the outline and its size.
 
 - Today: built-up land of [ESA WorldCover](https://esa-worldcover.org) through [Overture Maps](https://docs.overturemaps.org/attribution/) 2026-12-16.0, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), measured on cells of 100 metres and shown from 1990 on.
-- Earlier: the built-up ground of the city plans, stage by stage, for the cities that have a plan. The last of these stays until 1989. Stages that reach beyond the edge of a plan are left out.
+- Earlier: the built-up ground of the city plans, stage by stage, for the cities that have a plan. The last of these stays until 1989. Stages that reach beyond the edge of a plan are left out, as are the villages around London.
 - Cities: `data/million-cities.txt`.
 
 **Limits.** The outline is the town that has grown together, not the city within its official borders: Yokohama lies within the outline of Tokyo. Where a chain of towns goes on for more than 60 km, as around Shanghai, it is cut at narrow places, and where two great cities meet, the ground belongs to the first in the list. The choice of cities is our own, from city populations in OpenStreetMap, corrected by hand where these stand for a whole province. For cities without a plan nothing is shown before 1990, because no outline was measured.
@@ -1668,6 +1668,7 @@ The page [Civilisations and their technology](https://h3pdesign.github.io/MapHis
 - **Sources.** Each date has a study, an encyclopedia article or an event of the atlas with its own source. Many studies were read only in their summary. Smaller details in the texts, such as the length of the Inca roads, come from general knowledge and were not checked one by one.
 - **Debated.** The first home of the wheel, iron in West Africa and India, the origin of the qanats, the oldest writing in Mexico, the date of the Sushruta Samhita, the dock of Lothal, the hospital of Gundeshapur and the calendar of Yazılıkaya. The texts say so.
 - **Arrows** link two points of the page. They show the direction, not the road. The land comes from `public/land.json`, simplified.
+- **On the globe.** The theme **Technology of the civilisations** shows every date of the table that has an event, and 89 ways as routes, one group for each technology. Who had something from whom, and by when, comes from the same sources. The courses follow known roads and sea lanes and are schematic. No way is drawn for the compass to Europe, because it is not known. Points marked as approximate stand for a region. The routes are in [technology.txt](../data/campaigns/technology.txt), the 95 events made for this in [chronology-civilisations.txt](../data/chronology-civilisations.txt).
 
 The data stands in [civilisations.txt](../data/civilisations.txt), whose head explains the format. [civilisations.py](../scripts/civilisations.py) builds `public/civilisations/overview.json` from it and takes titles and inventions from the event database, so run it after `scripts/history.py`.
 

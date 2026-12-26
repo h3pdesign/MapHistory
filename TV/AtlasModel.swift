@@ -86,7 +86,9 @@ final class AtlasModel {
     func start() {
         DrawnMap.shared.act={ [weak self] in self?.act($0) }
         if events.isEmpty,let name=look?.order {DrawnMap.shared.order(name,move:look?.at==nil)}
-        if events.isEmpty,let key=look?.person {DrawnMap.shared.person(key,look?.work)}
+        if events.isEmpty,let key=look?.person {
+            if area==HistoriansData.area {DrawnMap.shared.historian(key)} else {DrawnMap.shared.person(key,look?.work)}
+        }
         camera.limit={ [weak self] lon,lat in self?.discovery==true ? 80:AtlasData.closest(lon,lat) }
         guard events.isEmpty,!failed else {return}
         do {
@@ -270,6 +272,7 @@ final class AtlasModel {
         }
         if let id=m.area,!discovery {area=id}
         if let link=m.link,let start=MoonStart(link:link) {linked = .moon(start)}
+        if let link=m.link,let start=HistoriansStart(link:link) {linked = .historians(start)}
         if let id=m.follow,let trip=expeditions.first(where:{ $0.id==id }) {play([trip])}
     }
 

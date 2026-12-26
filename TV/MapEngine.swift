@@ -121,6 +121,7 @@ final class MapEngine: @unchecked Sendable {
     /// Chooses an inventor, and one of the works, once the map of the inventors is there.
     func order(_ name:String,move:Bool) {add { _=$0.code?.invokeMethod("order",withArguments:[name,move]) }}
     func person(_ key:String,_ work:String?) {add { _=$0.code?.invokeMethod("person",withArguments:[key,work ?? ""]) }}
+    func historian(_ key:String) {add { _=$0.code?.invokeMethod("historian",withArguments:[key]) }}
     /// The picture of a vessel, drawn by src/ships.js.
     func ship(_ name:String,wide:Int,left:Bool,style:String,done:@escaping @Sendable (CGImage)->Void) {
         add {
@@ -241,6 +242,8 @@ final class MapEngine: @unchecked Sendable {
                 self.hear(message,Dictionary(wanted.compactMap { id in canvas.image(id).map { (id,$0) } },uniquingKeysWith:{ a,_ in a }))
             }catch {NSLog("Maps: %@",String(describing:error))}
         }
+        let photo:@convention(block) (Int,String)->[Int]?={canvas.photo($0,$1)}
+        set("photo",photo)
         let log:@convention(block) (String)->Void={NSLog("Maps: %@",$0)}
         let ship:@convention(block) (Int)->Void={ [weak self] in self?.kept=canvas.image($0) }
         set("keep",ship)

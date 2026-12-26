@@ -108,6 +108,17 @@ final class MapCanvas {
     }
     func trim(_ id:Int,_ far:Double) {if let lines=surfaces[id]?.dots {fit.trim(lines,far:far)}}
     func image(_ id:Int)->CGImage? {surfaces[id]?.ctx.makeImage()}
+    /// Fills a canvas with a picture of the app and gives its size.
+    func photo(_ id:Int,_ file:String)->[Int]? {
+        guard let picture=CollectionFiles.image(file)?.cgImage,let made=Surface(picture.width,picture.height) else {return nil}
+        let area=CGRect(x:0,y:0,width:picture.width,height:picture.height)
+        made.ctx.saveGState()
+        made.ctx.concatenate(made.ctx.ctm.inverted())
+        made.ctx.draw(picture,in:area)
+        made.ctx.restoreGState()
+        surfaces[id]=made
+        return [picture.width,picture.height]
+    }
     /// Copies a canvas into a picture for Metal, which is made anew when its size does not fit.
     func copy(_ id:Int,_ old:MTLTexture?,_ device:MTLDevice)->MTLTexture? {
         guard let s=surfaces[id],let data=s.ctx.data else {return nil}
