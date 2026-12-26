@@ -368,7 +368,7 @@ export async function packSea(out,battles,shaders,models={},measured={}){
       await writeFile(file+'.sea.json',JSON.stringify({
         step,start,gale,approach,flight,wind:sea.wind,winds:sea.winds,anchored:!!sea.anchored,...sea.fireArrows&&{fireArrows:true},
         rams:sea.grapples.filter(g=>oars(g[2])&&oars(g[3])).map(([from,to,a,b])=>[from,to,code[a],code[b]]),lanterns:!!sea.lanterns,coast:!!coast,shoal:shoal?[shoal.width,shoal.height]:null,size:[1200*metres,height*metres],
-        pace:sea.pace??null,scenes:scenes?.map(s=>({long:s[2]*60,away:(s[6]||'').split(' ').filter(Boolean).map(c=>code[c])})),beams:sea.beams?.map(([from,to,a,b])=>[from,to,code[a],code[b]]),...sea.oil&&{oil:true},
+        pace:sea.pace??null,scenes:scenes?.map(s=>({long:s[2]*60,away:(s[6]||'').split(' ').filter(Boolean).map(c=>code[c])})),beams:sea.beams?.map(([from,to,a,b])=>[from,to,code[a],code[b]]),...sea.oil&&{oil:true},...sea.founder&&{founder:sea.founder},...sea.stars&&{stars:sea.stars.map(([from,to,c])=>[from,to,code[c]])},
         planes:sea.planes?.map(([from,to,what,act,home,target,{from:bearing,...more}={}])=>{const [kind,count='1']=what.split('*');return {from,to,kind,act,count:+count,size:M.planeLength(kind),home:code[home]??null,target:code[target]??null,bearing,...more,fore:!!more.fore}}),
         nations,ensigns:ensigns.map(ensign),jack:flagName(jack),waves:M.waves(sea.swell).map(w=>w.slice(0,4)),sky:sea.sky,moon:sea.moon??null,
         ships:ships.map((s,i)=>{

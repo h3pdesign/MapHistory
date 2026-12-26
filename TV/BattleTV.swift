@@ -18,9 +18,12 @@ struct BattleInfo: Decodable,Identifiable {
     static func of(_ event:Event)->BattleInfo? {
         guard event.category=="b" || event.category=="w" else {return nil}
         return all.first { battle in
-            battle.year==event.year && ([battle.at]+(battle.near ?? [])).contains { hypot(($0[0]-event.position.x)*0.65,$0[1]-event.position.y)<0.06 }
+            battle.year==event.year && ([battle.at]+(battle.near ?? [])).contains { here($0,event) }
         }
     }
+    private static func here(_ p:[Double],_ event:Event)->Bool {hypot((p[0]-event.position.x)*0.65,p[1]-event.position.y)<0.06}
+    /// The phase in which the battle begins for an event of hers, if it is not the first.
+    func phase(of event:Event)->Double? {near?.first { Self.here($0,event) }.flatMap { $0.count>2 ? $0[2]:nil }}
 }
 
 struct Battle: Decodable {
@@ -150,7 +153,9 @@ final class BattleModel {
     var contours=false
     var gain=4.0 {didSet {camera.set(gain:gain)}}
 
-    init(_ info:BattleInfo) {self.info=info}
+    /// The phase to begin with.
+    @ObservationIgnored private var first:Double?
+    init(_ info:BattleInfo,phase:Double?=nil) {self.info=info;first=phase}
     var sailing:Bool {deep && scene != nil && ProStore.shared.hasPro}
     var time:Double {progress+(battle?.start ?? 0)}
     var phase:Int {Int(progress)}
@@ -169,9 +174,10 @@ final class BattleModel {
         SeaSound.shared.show(sailing)
         camera.open(aspect:1200/battle.height,gain:battle.gain,raised:raised && battle.sea==nil)
         gain=battle.gain
+        if let start=first {progress=min(end,max(0,start));first=nil}
         #if DEBUG
         // A moment and a closer view for a look from the command line.
-        progress=min(end,UserDefaults.standard.double(forKey:"moment"))
+        if UserDefaults.standard.object(forKey:"moment") != nil {progress=min(end,UserDefaults.standard.double(forKey:"moment"))}
         if UserDefaults.standard.object(forKey:"closer") != nil {
             let at=(UserDefaults.standard.string(forKey:"at") ?? "").split(separator:",").compactMap { Double($0) }
             camera.fly(0.1) { if at.count==2 {$0.center=CGPoint(x:at[0]/1200,y:at[1]/battle.height)};$0.zoom=UserDefaults.standard.double(forKey:"closer") }
@@ -298,7 +304,7 @@ struct BattleTV: View {
     @AppStorage("languageDE") private var de=Lang.preferred
     private var tr:Lang {Lang(de:de)}
 
-    init(_ battle:BattleInfo) {_model=State(initialValue:BattleModel(battle))}
+    init(_ battle:BattleInfo,phase:Double?=nil) {_model=State(initialValue:BattleModel(battle,phase:phase))}
 
     var body: some View {
         Workspace(full:full) {

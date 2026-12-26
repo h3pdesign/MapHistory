@@ -66,6 +66,8 @@ struct Voyage: Decodable, Sendable {
         let at:Double
         let name,text:[String]
         let view:[Double]?
+        /// The link to a sea battle in 3D that shows this moment.
+        let scene:String?
     }
     let count:Int
     let name:[String]

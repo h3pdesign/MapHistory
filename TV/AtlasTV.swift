@@ -788,7 +788,7 @@ private struct EventCard: View {
                 Button {self.hunt(hunt)} label: {Label(tr(hunt.label),systemImage:"play.fill")}.buttonStyle(.tv(.prominent)).padding(.top,6)
             }
             if interactive,let battle=BattleInfo.of(event) {
-                NavigationLink(value:Destination.battle(battle.id)) {Label(tr("Open the animated battle","Animierte Schlacht öffnen"),systemImage:"flag.2.crossed.fill")}.buttonStyle(.tv(.prominent)).padding(.top,6)
+                NavigationLink(value:Destination.battle(battle.id,phase:battle.phase(of:event))) {Label(tr("Open the animated battle","Animierte Schlacht öffnen"),systemImage:"flag.2.crossed.fill")}.buttonStyle(.tv(.prominent)).padding(.top,6)
             }
             if interactive,event.groups.contains(MoonData.area),let flight=MoonData.shared?.mission(year:event.year,title:event.title[0]) {
                 NavigationLink(value:Destination.moon(.init(mission:flight.id,fly:true))) {Label(tr("Watch the flight","Flug ansehen"),systemImage:"play.fill")}.buttonStyle(.tv(.prominent)).padding(.top,6).accessibilityIdentifier("moonFlight")
@@ -1084,6 +1084,10 @@ private struct SailPlayer: View {
                 HStack(spacing:14) {
                     Transport(model:model,tr:tr)
                     ProgressView(value:sail.part).tint(Color.accent)
+                    // A moment that a sea battle shows leads to it.
+                    if let scene=sail.moment.scene.flatMap(Destination.init(link:)) {
+                        NavigationLink(value:scene) {Label(tr("See it in 3D","In 3D ansehen"),systemImage:"rotate.3d")}.buttonStyle(.tv(.prominent)).accessibilityIdentifier("huntScene")
+                    }
                     Choice(title:tr("Speed","Tempo"),value:$model.speed,options:[(0.5,"½×"),(1,"1×"),(2,"2×"),(4,"4×")]).frame(width:220)
                     IconButton(title:tr("Back to the timeline","Zurück zur Zeitleiste"),icon:"xmark") {model.endSail()}
                 }

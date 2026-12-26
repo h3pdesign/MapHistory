@@ -21,6 +21,8 @@ final class AirWing {
         let home,target:Int?
         let at,every,bearing,high,apart,flak:Double?
         let wide,speed,deck,aside,turn:Double?
+        /// Where torpedoes hit, from -0.5 at the stern to 0.5 at the bow.
+        let along:Double?
         let fore:Bool?
         let hits:[Int]?
         let down:[[Double]]?
@@ -138,7 +140,7 @@ final class AirWing {
                 guard let target=f.target else {return nil}
                 let middle=row-Double(n-1)/2,drop=at+abs(middle)*0.8+jig(1)*2,run=38.0,aim=place(target,phase(drop+run)),near=place(target,phase(drop+12)),ship=ships[target]
                 let b=(bearing+180)*rad,d=SIMD2(sin(b),-cos(b)),side=middle*(f.apart ?? 95)+jig(2)*30,right=hits.contains(k),h=aim.z*rad,hand:Double=side<0 ? -1:1
-                let along=right ? (0.2-odd(3)*0.4)*ship.length:hand*(ship.length*0.6+30+odd(5)*150)
+                let along=right ? (f.along ?? 0.2-odd(3)*0.4)*ship.length:hand*(ship.length*0.6+30+odd(5)*150)
                 let mark=SIMD3(aim.x+sin(h)*along,0,aim.y-cos(h)*along),start=SIMD2(near.x-d.x*820-d.y*side,near.y-d.y*820+d.x*side),speed=f.speed ?? 66
                 func point(_ t:Double,_ ahead:Double,_ high:Double,_ wide:Double=0)->(s:Double,at:SIMD3<Double>) {
                     (t,SIMD3(start.x+d.x*ahead-d.y*wide,high,start.y+d.y*ahead+d.x*wide))
@@ -200,6 +202,8 @@ final class AirWing {
         let d=b-a,l=hypot(d.x,d.z)
         return simd_quatd(angle:-atan2(d.z,d.x),axis:SIMD3(0,1,0))*simd_quatd(angle:atan2(d.y,l==0 ? 1e-6:l),axis:SIMD3(0,0,1))*simd_quatd(angle:roll,axis:SIMD3(1,0,0))
     }
+    /// Planes that carry their torpedo in sight: where it hangs, from the point between the wheels.
+    private static let slung=["swordfish":SIMD3(1.9,1.35,0)]
     /// Hands every plane, bomb and torpedo in the air at t to add.
     func draw(_ t:Double,_ add:(String,SIMD3<Double>,simd_quatd)->Void) {
         for w in scene(t) where t>=w.from && t<w.to {
@@ -219,7 +223,10 @@ final class AirWing {
                         let still=Self.facing(at,at+SIMD3(sin(deck.heading),0,-cos(deck.heading)))
                         turned=turned.map { simd_slerp(still,$0,deck.free) } ?? still
                     }
-                    if let turned {add(w.kind,at,turned)}
+                    if let turned {
+                        add(w.kind,at,turned)
+                        if let hold=Self.slung[w.kind],s<p.loose?.from ?? .infinity {add("torpedo",at+turned.act(hold),turned)}
+                    }
                 }
                 if let l=p.loose,s>=l.from,s<l.to {add(l.kind,l.at(s),Self.facing(l.at(s-0.05),l.at(s+0.05)))}
             }

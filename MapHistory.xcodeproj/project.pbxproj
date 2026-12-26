@@ -58,6 +58,7 @@
 		8D98EA8B867D253451223566 /* Collections.swift in Sources */ = {isa = PBXBuildFile; fileRef = E110BFF204C35B8073C07433 /* Collections.swift */; };
 		8F0CD6385AECD9EC76D9D040 /* SVGPath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4914EEB424B89BB65DE87F52 /* SVGPath.swift */; };
 		90562357E02B23CDA966F1F2 /* Moon.metal in Sources */ = {isa = PBXBuildFile; fileRef = 535FA54C0AD2E19AEC7D6434 /* Moon.metal */; };
+		9204B4C780EACAB19E1FEF51 /* SearchTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 470CC1262D00F056AC649E98 /* SearchTV.swift */; };
 		922B0F53E10FC20846F6B5B2 /* TileWall.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AB93297DC8E443409F34451 /* TileWall.swift */; };
 		93208397AC2B5F26B2660EEC /* Vision.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 269E86BE21297116C4284AB1 /* Vision.xcassets */; };
 		94AE7B188D063CADA12E5EA2 /* ShipGuns.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA3518D8CE804DB8E3D1BD38 /* ShipGuns.swift */; };
@@ -175,6 +176,7 @@
 		3C9805C8FDAF304C33D5386B /* Input.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Input.swift; sourceTree = "<group>"; };
 		41FA5656A26F20AA3FE6E039 /* MoonTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoonTV.swift; sourceTree = "<group>"; };
 		44A5AA7827FF572F9AA83618 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		470CC1262D00F056AC649E98 /* SearchTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchTV.swift; sourceTree = "<group>"; };
 		48301034A85AFA91C62702C9 /* SeaSound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeaSound.swift; sourceTree = "<group>"; };
 		4914EEB424B89BB65DE87F52 /* SVGPath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SVGPath.swift; sourceTree = "<group>"; };
 		492E5C61D64F1A8A3BB0E762 /* StudioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioView.swift; sourceTree = "<group>"; };
@@ -401,6 +403,7 @@
 				1A2A88E821F60CD82F113701 /* ResearchTV.swift */,
 				F118D1914B4279BB0E65BA86 /* ScienceTV.swift */,
 				02375844435AA22A63775432 /* Sea.metal */,
+				470CC1262D00F056AC649E98 /* SearchTV.swift */,
 				C872EB302AB42F27F4888CCD /* SeaScene.swift */,
 				48301034A85AFA91C62702C9 /* SeaSound.swift */,
 				D678D63D39403BF827AEB551 /* SeaView.swift */,
@@ -908,6 +911,7 @@
 				7608C4C992028738063690B0 /* SeaScene.swift in Sources */,
 				DF8E1630ED8608FD5538D467 /* SeaSound.swift in Sources */,
 				5F2762AD6A0D57299FA66FAE /* SeaView.swift in Sources */,
+				9204B4C780EACAB19E1FEF51 /* SearchTV.swift in Sources */,
 				62B69D0AB3E70D4E1288DD19 /* SheetDrawing.swift in Sources */,
 				1B2CF5A73615303F920BB886 /* ShipData.swift in Sources */,
 				EB8B0F0BD22391F7AFEF1AD6 /* ShipDetailTV.swift in Sources */,

@@ -41,8 +41,11 @@ final class RemoteTests: XCTestCase {
     func testStartPage() {
         let app=launch()
         focus(app.buttons["history"],.down,in:app)
-        for section in ["atelier","expeditions","moon","register","liners","aviation","historians","lineage-rome","lineage-shoguns","orders","science","civilisations","worldwars","raids","battles","maps","genealogy","art","weimar","inventions","research"] {focus(app.buttons[section],.down,in:app)}
-        focus(app.buttons["genealogy"],.up,in:app)
+        for section in ["atelier","expeditions","moon","register","seabattles","liners","aviation","historians","lineage-rome","lineage-shoguns","orders","science","civilisations","worldwars","raids","battles","maps","genealogy","art","weimar","inventions","research"] {focus(app.buttons[section],.down,in:app)}
+        focus(app.buttons["seabattles"],.up,in:app)
+        sleep(1)
+        snapshot("Sea battles on the start page")
+        focus(app.buttons["genealogy"],.down,in:app)
         snapshot("Start page")
         remote.press(.select)
         XCTAssertTrue(app.staticTexts["Rulers of France"].waitForExistence(timeout:30))
@@ -1512,6 +1515,24 @@ final class RemoteTests: XCTestCase {
         remote.press(.menu)
         XCTAssertTrue(special.waitForExistence(timeout:10))
     }
+    /// The search of the start page finds more than events, and each group leads to its own page.
+    func testSearch() {
+        var app=launch("search/bismarck")
+        let battle=app.buttons["found battles"].firstMatch
+        XCTAssertTrue(battle.waitForExistence(timeout:20))
+        for group in ["events","models"] {XCTAssertTrue(app.buttons["found "+group].firstMatch.exists)}
+        focus(battle,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Phases"].waitForExistence(timeout:30))
+        remote.press(.menu)
+        focus(app.buttons["all events"],.up,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Full screen"].waitForExistence(timeout:20))
+        snapshot("All events found")
+        app=launch("search/qqqq")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH 'Nothing found'")).firstMatch.waitForExistence(timeout:20))
+    }
+
     /// The hunt for the Bismarck and the battles of a ship open from her page.
     func testShipLinks() {
         var app=launch("ships/bismarck")
@@ -1520,6 +1541,19 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(app.buttons["Full screen"].waitForExistence(timeout:20))
         sleep(4)
         snapshot("The hunt from the page of the ship")
+        // The loss of the Hood leads to its scene in 3D.
+        let hunt=app.buttons["Follow the hunt"],next=app.buttons["Next"]
+        focus(hunt,.right,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Back to the timeline"].waitForExistence(timeout:20))
+        focus(next,.down,in:app)
+        for _ in 0..<8 where !app.buttons["huntScene"].exists {remote.press(.select);sleep(1)}
+        focus(app.buttons["huntScene"],.right,in:app)
+        snapshot("The way to the scene")
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Phases"].waitForExistence(timeout:30))
+        sleep(3)
+        snapshot("The scene of the moment")
         app=launch("ships/victory-1795")
         focus(app.buttons["battle trafalgar"],.down,in:app)
         remote.press(.select)
