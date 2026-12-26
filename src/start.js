@@ -1,4 +1,4 @@
-import {createElement,ArrowRight,ChevronLeft,ChevronRight,Coffee,HandHeart,Heart,Search,Wallet} from 'lucide'
+import {createElement,ArrowRight,Coffee,HandHeart,Heart,Search,Wallet} from 'lucide'
 import {language,onLanguage,languageButton,t as label} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {battles,wars,yearText} from './battles/index.js'
@@ -8,12 +8,14 @@ import german from './research.de.json'
 import {areaGroups} from './maps.js'
 import {app,touchApp} from './app.js'
 import {links} from './links.js'
-import {easels} from './ateliers/index.js'
+import {paintersAtWork,picture,turn} from './paintersAtWork.js'
 import {journeyGroups} from './startJourneys.js'
+import {startCities} from './startCities.js'
 import {startOrders} from './startOrders.js'
 import {startHistorians} from './startHistorians.js'
 import {startRaids} from './startRaids.js'
 import {startWars} from './startWars.js'
+import {startFlights} from './startFlights.js'
 import {linerPicture,startLiners} from './startLiners.js'
 import {ring} from './raidsScale.js'
 import {startLineages} from './startLineages.js'
@@ -67,7 +69,7 @@ const sections=()=>[
     rows:[['england','England'],['france','France','Frankreich'],['empire','Empire and Germany','Reich und Deutschland'],['russia','Russia','Russland']].map(([id,en,de=en])=>[t(en,de),'?throne='+id])},
   {id:'ships',row:'archive',name:t('Ships register','Schiffsregister'),
     text:t('Ships of the voyages and sea battles and famous liners as coloured models to turn, with their stories.','Schiffe der Reisen und Seeschlachten und berühmte Liner als farbige Modelle zum Drehen, mit ihren Geschichten.'),
-    rows:[[t('Cook’s Resolution in detail','Cooks Resolution im Detail'),'?special=resolution'],[t('Ocean liners','Ozeanliner'),'?type=liner'],[t('All ships','Alle Schiffe'),''],[t('Ships of discovery','Schiffe der Entdecker'),'?period=discovery&stories'],['HMS Victory','?ship=victory-1795']]},
+    rows:[[t('Cook’s Resolution in detail','Cooks Resolution im Detail'),'?special=resolution'],[t('All models of the atlas','Alle Modelle des Atlas'),links.models],[t('Ocean liners','Ozeanliner'),'?type=liner'],[t('Ships of discovery','Schiffe der Entdecker'),'?period=discovery&stories']]},
   {id:'enlightenment',row:'archive',name:t('The Enlightenment','Die Aufklärung'),
     text:t('Kant, Lessing, Voltaire and 76 others: where they lived, met and quarrelled.','Kant, Lessing, Voltaire und 76 andere: wo sie lebten, sich trafen und stritten.'),
     rows:[['1740-1758','Voltaire and the king','Voltaire und der König'],['1751-1772','Encyclopédie and salons','Encyclopédie und Salons'],['1770-1783','Reform and revolt','Reform und Aufstand'],['1784-1804','What is Enlightenment?','Was ist Aufklärung?']].map(([years,en,de])=>[t(en,de),links.enlightenment+'&years='+years])},
@@ -89,12 +91,6 @@ const sections=()=>[
     rows:[[t('Questions and findings','Fragen und Befunde'),links.questions],[t('Map of dated sites','Karte datierter Fundorte'),''],
       ...['SJA','WES'].filter(id=>studyRegions[id]).map(id=>[t(studyRegions[id],german[studyRegions[id]]||studyRegions[id]),'?region='+id])]}
 ]
-// The painters of the row 'Watch artists paint', in another order at every visit. Each has two covers in public/start,
-// atelier-ID-1 with the picture half done and -2 with the finished one, made by scripts/ateliers/covers.mjs.
-const painters=[...easels]
-for(let i=painters.length-1;i>0;i--){
-  const j=Math.floor(Math.random()*(i+1));[painters[i],painters[j]]=[painters[j],painters[i]]
-}
 // The flights in the row on the Moon: picture public/start/NAME, flight, and what it shows. Below, those with a photograph.
 const flights=[['moon','apollo11','Apollo 11',['on the way to the Moon','unterwegs zum Mond']],['moon-drive','apollo17','Apollo 17',['with the rover on the Moon','mit dem Mondauto unterwegs']],
   ['moon-artemis','artemis2','Artemis II',['around the Moon in 2026','2026 um den Mond']],['moon-mercury','friendship7','Friendship 7',['the first American in orbit','der erste Amerikaner in der Umlaufbahn']],['moon-launch','apollo11','Apollo 11',['lift-off on 16 July 1969','Start am 16. Juli 1969']]]
@@ -104,7 +100,6 @@ const cardRows=['archive','culture','research']
 
 // Pictures of the history card, which change slowly. Each has a cut for phones and a -wide one for large screens.
 const covers=['history','history-persia','history-caliphates','history-renaissance','history-roman','history-napoleon']
-const picture=(name,wide)=>`<picture>${wide?`<source media="(min-width:701px)" srcset="./start/${name}-wide.webp">`:''}<img src="./start/${name}.webp" alt=""></picture>`
 
 // Donations are for the website only. Apple allows no outside payments in the apps, which have their own tip.
 const donations=app?[]:[
@@ -132,23 +127,14 @@ export function createStart(go){
   const q=s=>el.querySelector(s),input=q('input')
   const year=y=>number(Math.abs(y)).replace(/[.,]/g,'')+(y<0?t(' BCE',' v. Chr.'):t(' CE',' n. Chr.'))
   const still=matchMedia('(prefers-reduced-motion: reduce)')
-  let archive,shown=0,painter=0,finished=false,rowUsed=-1e6,flight=0
+  const painters=paintersAtWork()
+  let archive,shown=0,flight=0
   // The open tab of each section, which stays when the language changes.
   const opened={}
   // On phones the bars of tabs scroll sideways. The open tab stays in view.
   const reveal=tab=>{
     const bar=tab.parentElement
     bar.scrollLeft=tab.offsetLeft-bar.offsetLeft-(bar.clientWidth-tab.offsetWidth)/2
-  }
-  const atWork=()=>`atelier-${painters[painter][0]}-${finished?2:1}`
-  // The picture of the painters says who is at work and opens that painting, and the row below follows.
-  function signCover(){
-    const [id,artist,title]=painters[painter],cover=q('.studio .cover'),row=q('.studio ul')
-    cover.href=links.art+'?paint='+id
-    cover.querySelector('span').innerHTML=`<strong>${t(artist[0],artist[1]||artist[0])}</strong> ${t(title[0],title[1]||title[0])}`
-    ;[...row.children].forEach((item,i)=>item.classList.toggle('now',i===painter))
-    const item=row.children[painter]
-    if(performance.now()>rowUsed+15000)row.scrollTo({left:item.offsetLeft-row.offsetLeft-20,behavior:still.matches?'auto':'smooth'})
   }
   // The picture of the Moon says which flight it shows and starts it.
   function signFlight(){
@@ -184,19 +170,16 @@ export function createStart(go){
         <div class="about">${kicker?`<div class="kicker">${kicker}</div>`:''}${title(section)}${lead?`<p class="question">${lead}</p>`:''}<p>${text}</p>
         <ul>${rows.map(([text,to])=>`<li><a href="${address(id,to)}">${text}</a></li>`).join('')}</ul></div></section>`
     }
-    const named=([,artist,title])=>[t(artist[0],artist[1]||artist[0]),t(title[0],title[1]||title[0])]
-    const paint=id=>links.art+'?paint='+id,every=links.art+'?show=atelier'
-    const feature=`<section class="feature studio"><div class="show"><a class="cover" href="${paint(painters[painter][0])}" draggable="false">${picture(atWork())}<span></span></a>
-        <div><button type="button" data-swipe="-1" aria-label="${t('Previous painter','Vorheriger Maler')}">${createElement(ChevronLeft).outerHTML}</button><button type="button" data-swipe="1" aria-label="${t('Next painter','Nächster Maler')}">${createElement(ChevronRight).outerHTML}</button></div></div>
-      <div class="about">${title({name:t('Watch artists paint','Künstlern beim Malen zusehen'),to:every})}
-        <p>${t('In the studio the picture grows stroke by stroke. Beside it, chapters with maps tell the story of artist and work.','Im Atelier wächst das Bild Strich für Strich. Daneben erzählen Kapitel mit Karten die Geschichte von Künstler und Werk.')}</p>
-        <a class="all" href="${every}">${t(`All ${easels.length} paintings`,`Alle ${easels.length} Gemälde`)}</a></div>
-      <ul aria-label="${t('Paintings','Gemälde')}">${painters.map(easel=>`<li><a href="${paint(easel[0])}"><img src="./art/works/${easel[0]}-s.webp" alt="" loading="lazy"><strong>${named(easel)[0]}</strong><small>${named(easel)[1]}</small></a></li>`).join('')}</ul></section>`
     const moon=`<section class="feature moon"><a class="cover" href="${links.moon}">${picture(flights[flight][0])}<span></span></a>
       <div class="about">${title({name:t('Fly to the Moon','Zum Mond fliegen'),to:links.moon})}
         <p>${t('The places where people and machines landed on the Moon, and the flights there in 3D. With the first satellites and the Mercury programme.','Die Orte, an denen Menschen und Maschinen auf dem Mond landeten, und die Flüge dorthin in 3D. Mit den ersten Satelliten und dem Mercury-Programm.')}</p>
         <a class="all" href="${links.moon}">${t('Open the Moon','Den Mond öffnen')}</a><nav aria-label="${t('More on the Moon','Mehr zum Mond')}"><a href="${links.moon}?view=journey">${t('All journeys','Alle Reisen')}</a><a href="${links.moon}?view=earth&list=early">${t('First satellites and Mercury','Erste Satelliten und Mercury')}</a></nav></div>
       <ul aria-label="${t('Flights','Flüge')}">${missions.map(([id,name,year])=>`<li><a href="${links.moon}?mission=${id}"><img src="./moon/photos/${id}.webp" alt="" loading="lazy"><strong>${name}</strong><small>${year}</small></a></li>`).join('')}</ul></section>`
+    const flyovers=`<section class="feature zeppelins"><a class="cover" href="${links.zeppelins}">${picture('zeppelins')}<span>${t('The Graf Zeppelin over the Dead Sea, 1929','Der Graf Zeppelin über dem Toten Meer, 1929')}</span></a>
+      <div class="about">${title({name:t('Zeppelin flyovers','Zeppelinflüge'),to:links.zeppelins})}
+        <p>${t(`Fly along on ${startFlights.length} great journeys over mountains, seas and cities, by day and night. With 20 airships as models to turn and the lives of the people behind them.`,`Fliegen Sie mit auf ${startFlights.length} großen Fahrten über Berge, Meere und Städte, bei Tag und Nacht. Mit 20 Luftschiffen als Modelle zum Drehen und dem Leben der Menschen dahinter.`)}</p>
+        <a class="all" href="${links.zeppelins}">${t('All flights','Alle Fahrten')}</a><nav aria-label="${t('More on the Zeppelins','Mehr zu den Zeppelinen')}"><a href="${links.zeppelins}?list=ships">${t('Airships','Luftschiffe')}</a><a href="${links.zeppelins}?list=people">${t('People','Menschen')}</a><a href="${links.history}?area=ž">${t('Map and events','Karte und Ereignisse')}</a></nav></div>
+      <ul aria-label="${t('Flights','Fahrten')}">${startFlights.map(([id,year,...name])=>`<li><a href="${links.zeppelins}?flight=${id}"><img src="./start/flyovers/${id}.webp" alt="" loading="lazy"><strong>${t(...name)}</strong><small>${year}</small></a></li>`).join('')}</ul></section>`
     const fleet=links.ships+'?type=liner'
     const liners=`<section class="feature liners"><a class="cover" href="${fleet}">${picture('liners')}<span>${t('To one scale, from 1838 to 2004','In einem Maßstab, von 1838 bis 2004')}</span></a>
       <div class="about">${title({name:t('Famous ocean liners','Berühmte Ozeanliner'),to:links.liners})}
@@ -208,6 +191,9 @@ export function createStart(go){
         <p>${t('99 Christian orders with their habits, rules and ways of life, each in its own colour and with its houses on the map.','99 christliche Orden mit Ordenskleid, Regel und Lebensweise, jeder in eigener Farbe und mit seinen Häusern auf der Karte.')}</p></div>
         <nav aria-label="${t('Orders','Orden')}">${[['tree','Family tree','Stammbaum'],['ways','Differences','Unterschiede']].map(([id,en,de])=>`<a href="${order(id)}">${t(en,de)}</a>`).join('')}<a href="${links.orders}">${t('On the map','Auf der Karte')}</a></nav></div>
       <ol>${startOrders.map(([id,year,en,de])=>`<li><a href="${order(id)}"><img src="./start/orders/${id}.svg" alt="" loading="lazy"><strong>${t(en,de)}</strong><small>${year<500?t('c. ','um '):''}${year}</small></a></li>`).join('')}</ol></section>`
+    const cities3d=`<section class="wide cities3d"><div class="head"><div>${title({name:t('Cities in 3D','Städte in 3D'),to:startCities[0][0]})}
+        <p>${t('Fly over three great cities as they once stood, down to the single house, and watch them grow through the years.','Fliegen Sie über drei große Städte, wie sie einst standen, bis hinab zum einzelnen Haus, und sehen Sie zu, wie sie über die Jahre wachsen.')}</p></div></div>
+      <ol>${startCities.map(([to,image,years,name,text])=>`<li><a href="${to}"><img src="./start/${image}.webp" alt="" loading="lazy"><strong>${t(...name)}</strong><small>${spanText(years)}</small><span>${t(...text)}</span></a></li>`).join('')}</ol></section>`
     const historian=id=>links.historians+'&historians='+id
     const historians=`<section class="wide monks historians"><div class="head"><div>${title({name:t('Greek and Roman historians','Griechische und römische Historiker'),to:historian('cards')})}
         <p>${t('49 writers from Hecataeus to Procopius: their lives and works, the journeys they made, and what they say about the events on the map.','49 Autoren von Hekataios bis Prokop: ihr Leben und ihre Werke, ihre Reisen und was sie über die Ereignisse auf der Karte sagen.')}</p></div>
@@ -233,9 +219,10 @@ export function createStart(go){
       <ol>${people.map(([key,en,de,when,wann])=>`<li><a href="${to(key)}"><img src="./lineages/${file}/${key}-s.webp" alt="" loading="lazy"><strong>${t(en,de||en)}</strong><small>${t(when,wann||when)}</small></a></li>`).join('')}</ol></section>`
     }).join('')
     const [first,...others]=all.filter(s=>s.tabs).map(wide)
-    q('.sectionCards').innerHTML=first+feature+others[0]+moon+liners+historians+ruled+monks+worldwars+raids+others.slice(1).join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
+    q('.sectionCards').innerHTML=first+'<section class="studio"></section>'+cities3d+others[0]+moon+flyovers+liners+historians+ruled+monks+worldwars+raids+others.slice(1).join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
       .map(row=>`<div class="cards ${row[0].row}${row.length<3?' flat':row.length===4?' four':''}">${row.map(card).join('')}</div>`).join('')
-    signCover()
+    q('.studio').replaceWith(painters.el)
+    painters.render()
     signFlight()
     el.querySelectorAll('.groupTabs [aria-selected=true]').forEach(reveal)
     if(donations.length)q('.support').innerHTML=`<div><h2>${t('Support MapHistory','MapHistory unterstützen')}</h2>
@@ -256,56 +243,14 @@ export function createStart(go){
   }
   onLanguage(render)
   fetch('./history/manifest.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{archive=data;render()}).catch(()=>{})
-  // The next picture loads only when its turn comes, and fades in once it is ready.
-  async function turn(cover,next,wide,duration,side){
-    const box=q(cover),old=box.querySelector('picture')
-    if(box.querySelectorAll('picture').length>1)return
-    old.insertAdjacentHTML('afterend',picture(next,wide))
-    const added=old.nextElementSibling
-    try{await added.lastElementChild.decode()}catch{return void added.remove()}
-    // A change of language draws the cards again.
-    if(!added.isConnected)return
-    if(side)old.animate({transform:['none',`translateX(${-side*100}%)`]},{duration,easing:'ease-in-out',fill:'forwards'})
-    added.animate(side?{transform:[`translateX(${side*100}%)`,'none']}:{opacity:[0,1]},{duration,easing:'ease-in-out'}).finished.catch(()=>{}).then(()=>old.remove())
-    return true
-  }
   const resting=()=>!el.open||document.hidden||still.matches
   setInterval(async()=>{
     const next=(shown+1)%covers.length
-    if(!resting()&&await turn('.history .cover',covers[next],true,2500))shown=next
+    if(!resting()&&await turn(q('.history .cover'),covers[next],true,2500))shown=next
   },9000)
-  // The painting is finished, then the next painter comes in from the side. A swipe or the arrows do it at once.
-  let changed=0,pressed,swiped=false
-  async function swipe(by){
-    // A change that is still running ends now.
-    for(const running of q('.studio .cover').getAnimations({subtree:true}))running.finish()
-    await new Promise(done=>setTimeout(done))
-    const was=[painter,finished]
-    painter=(painter+by+painters.length)%painters.length;finished=still.matches
-    if(await turn('.studio .cover',atWork(),false,still.matches?1:700,by)){changed=performance.now();signCover()}
-    else [painter,finished]=was
-  }
-  setInterval(async()=>{
-    if(resting()||pressed||performance.now()<changed+3800)return
-    if(finished)return swipe(1)
-    finished=true
-    if(await turn('.studio .cover',atWork(),false,1800))changed=performance.now()
-    else finished=false
-  },1000)
-  el.addEventListener('pointerdown',e=>{
-    swiped=false
-    if(e.target.closest('.studio .cover'))pressed=[e.clientX,e.clientY]
-  })
-  el.addEventListener('pointermove',e=>{
-    const x=pressed&&e.clientX-pressed[0]
-    if(!pressed||Math.abs(x)<36||Math.abs(x)<Math.abs(e.clientY-pressed[1]))return
-    pressed=null;swiped=true;swipe(x<0?1:-1)
-  })
-  for(const end of ['pointerup','pointercancel'])el.addEventListener(end,()=>{pressed=null})
-  for(const use of ['pointerdown','wheel'])el.addEventListener(use,e=>{if(e.target.closest('.studio ul'))rowUsed=performance.now()},{passive:true})
   setInterval(async()=>{
     const next=(flight+1)%flights.length
-    if(!resting()&&await turn('.moon .cover',flights[next][0],false,1800)){flight=next;signFlight()}
+    if(!resting()&&await turn(q('.moon .cover'),flights[next][0],false,1800)){flight=next;signFlight()}
   },6500)
   function choose(tab){
     const bar=tab.parentElement
@@ -318,12 +263,8 @@ export function createStart(go){
     reveal(tab)
   }
   el.addEventListener('click',e=>{
-    const tab=e.target.closest('[role=tab]'),arrow=e.target.closest('[data-swipe]')
+    const tab=e.target.closest('[role=tab]')
     if(tab)choose(tab)
-    if(arrow)swipe(Number(arrow.dataset.swipe))
-    // A swipe over the picture does not open it.
-    if(swiped&&e.target.closest('.studio .cover'))e.preventDefault()
-    swiped=false
   })
   el.addEventListener('keydown',e=>{
     const tab=e.target.closest('[role=tab]')

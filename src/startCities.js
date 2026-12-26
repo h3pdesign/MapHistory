@@ -1,0 +1,7 @@
+// Cities in 3D on the start page: address, picture in public/start, years that the view covers, name and one sentence, each in
+// English and German. The pictures are views of the cities themselves, without their names, 960 x 600 pixels.
+export const startCities=[
+  ['#paris-3d','city-paris',[1610,1789],['Paris','Paris'],['The city of Louis XIV with its boulevards, palaces and fields, seen from a bird’s eye.','Die Stadt Ludwigs XIV. mit Boulevards, Palästen und Feldern aus der Vogelschau.']],
+  ['#rome-3d','city-rome',[-753,640],['Rome','Rom'],['From the first huts to the city of the emperors, with the Colosseum, forums and baths.','Von den ersten Hütten zur Stadt der Kaiser mit Kolosseum, Foren und Thermen.']],
+  ['#athens-3d','city-athens',[-600,600],['Athens','Athen'],['The Acropolis, the Agora and the Long Walls down to the sea.','Die Akropolis, die Agora und die Langen Mauern bis zum Meer.']]
+]

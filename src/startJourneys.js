@@ -154,5 +154,13 @@ export const journeyGroups=[
     ['chojnowska','1976–1978','Krystyna Chojnowska'],
     ['brendan','1976–1977','Tim Severin'],
     ['breitling','1999','By balloon','Im Ballon']
+  ]},
+  {name:['By Zeppelin','Mit dem Zeppelin'],tone:'#3f6f8f',rows:[
+    ['l59-africa','1917','L 59 to Africa','L 59 nach Afrika'],
+    ['lz126-atlantic','1924','LZ 126 to America','LZ 126 nach Amerika'],
+    ['graf-america','1928','First guests to New York','Erste Gäste nach New York'],
+    ['graf-orient','1929','To the Orient','In den Orient'],
+    ['graf-arctic','1931','To the Arctic','In die Arktis'],
+    ['hindenburg','1937','Hindenburg']
   ]}
 ]

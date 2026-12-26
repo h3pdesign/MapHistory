@@ -1,0 +1,33 @@
+import {battles} from './battles/index.js'
+import {planes} from './planeData.js'
+import {specials} from './shipSpecials.js'
+import {cities,craft,navalPlanes,rockets} from './modelsData.js'
+
+const airNations={B:['Britain','Großbritannien'],A:['United States','Vereinigte Staaten'],D:['Germany','Deutschland']}
+const airGroups={early:['One of the first Zeppelins','Einer der ersten Zeppeline'],airline:['Airship of the first airline','Luftschiff der ersten Fluglinie'],war:['Airship of the First World War','Luftschiff des Ersten Weltkriegs'],ocean:['Airship across the oceans','Luftschiff über die Ozeane'],today:['Airship of today','Luftschiff von heute']}
+
+/** All models as {group,name,year,picture,link,about}, for src/models.js. known has the words of the ships register. kinds are the tiles that stand for the many ships of a type. */
+export function modelList({ships,airships,missions,machines,known}){
+  const first=test=>missions.filter(test).sort((a,b)=>a.a.localeCompare(b.a))[0],flown=m=>({year:+m.a.slice(0,4),link:'#moon?mission='+m.id})
+  const fame=s=>(specials[s.id]?4:0)+(s.t?0:1)
+  const kinds=Object.entries(known.kinds).map(([id,[en,de]])=>{
+    const of=ships.filter(s=>s.k===id),best=of.toSorted((a,b)=>fame(b)-fame(a))[0]
+    return best&&{group:'ships',name:[en,de],count:of.length,picture:`./ships/models/${best.p}.webp`,link:'#ships?type='+id}
+  }).filter(Boolean)
+  const list=[
+    ...ships.map(s=>({group:'ships',name:s.n,year:s.y,picture:`./ships/models/${s.p}.webp`,link:'#ships?ship='+s.id,about:known.kinds[s.k].slice(2),land:known.countries[s.c]})),
+    ...Object.entries(specials).map(([id,s])=>({group:'detail',name:s.title,year:ships.find(x=>x.id===id)?.y,picture:s.cover||s.feature.picture,link:'#ships?special='+id})),
+    ...planes.map(p=>({group:'planes',name:[p.name],year:p.since,picture:`./bombing/planes/${p.id}.webp`,link:'#history?area=ĉ&raids='+p.id,about:p.role,land:airNations[p.side]})),
+    ...navalPlanes.map(([id,name,about,land,battle])=>{
+      const b=battles.find(b=>b.id===battle)
+      return {group:'planes',name,year:b.year,picture:`./models/plane-${id}.webp`,link:`#${battle}-3d`,about,land:known.countries[land],where:b.name}
+    }),
+    ...airships.map(s=>({group:'airships',name:s.n[0]===s.no?s.n:s.n.map(n=>`${n} (${s.no})`),year:+s.a.slice(0,4),picture:`./zeppelins/ships/${s.id}.webp`,link:'#zeppelins?ship='+s.id,about:airGroups[s.g]})),
+    ...rockets.map(([id,name,about])=>({group:'rockets',name,about,picture:`./models/rocket-${id}.webp`,...flown(first(m=>m.rocket===id))})),
+    ...craft.map(([id,name,about])=>({group:'craft',name,about,picture:`./models/craft-${id}.webp`,...flown(first(m=>m.craft===id.replace(/^rover-/,'')))})),
+    ...machines.flatMap(([id,,en,de,,,rows])=>rows.map(([year,,file,,...names])=>({group:'machines',name:names.slice(0,2),year,picture:'./specials/'+file,link:'#history?specials='+file,about:[en,de]}))),
+    ...cities.map(([id,name,about])=>({group:'cities',name,about,picture:`./models/city-${id}.webp`,link:`#${id}-3d`})),
+    ...battles.map(b=>({group:'battles',name:b.name,year:b.year,picture:`./battles/${b.id}-thumb.webp`,link:`#${b.id}-3d`,about:b.sea?['Sea battle','Seeschlacht']:['Battlefield','Schlachtfeld'],land:b.place}))
+  ]
+  return {kinds,list}
+}

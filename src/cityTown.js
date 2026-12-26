@@ -1,0 +1,68 @@
+import {fetch} from './files.js'
+import {random} from './cityModel.js'
+
+// Cities whose houses stand along known streets, seen from high above with the country around them: Paris so far.
+// scripts/cityhouses.py describes the files.
+
+/** The houses, trees, extra buildings and roofs of a city, and its river beyond the fine ground. */
+export async function readTown(id,city){
+  const open=async(file,how)=>{const r=await fetch('./'+file);if(!r.ok)throw Error(file);return r[how]()}
+  const [{items,roofs},buffer,river]=await Promise.all([open(`plans/${id}-town.json`,'json'),open(`plans/${id}-town.dem`,'arrayBuffer'),city.beyond&&open(city.beyond+'.json','json')])
+  return {...unpackTown(buffer),roofs,river,
+    // A square or building that the plan only names gets its outline here.
+    join(plan){const drawn=new Set(items.filter(i=>i[5]&&i[10].length).map(i=>i[5]));return [...plan.filter(i=>!drawn.has(i[5])||i[10].length),...items]}}
+}
+export function unpackTown(buffer){
+  const data=new DataView(buffer),next=random(23),houses=[],trees=[]
+  const from=n=>n?1400+n*2:-Infinity,until=n=>n===255?Infinity:1400+n*2
+  let at=4
+  for(const end=at+10*data.getUint32(0,true);at<end;at+=10){
+    const a=data.getUint8(at+4)/256*Math.PI
+    houses.push({x:data.getInt16(at,true)/4,z:data.getInt16(at+2,true)/4,ux:Math.cos(a),uz:Math.sin(a),l:data.getUint8(at+5)/8,w:data.getUint8(at+6)/8,h:data.getUint8(at+7)/8,first:from(data.getUint8(at+8)),last:until(data.getUint8(at+9)),tint:next(),shape:next()})
+  }
+  const end=at+4+8*data.getUint32(at,true)
+  for(at+=4;at<end;at+=8)trees.push({x:data.getInt16(at,true)/4,z:data.getInt16(at+2,true)/4,h:data.getUint8(at+4)/8,first:from(data.getUint8(at+5)),last:until(data.getUint8(at+6))})
+  return {houses,trees}
+}
+
+// Open fields in long strips, as they were ploughed: every part of the land has its own direction, every strip its crop.
+// The graphics card draws them, so they are sharp at every distance and need no picture.
+const fields=`
+  float luck(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+  vec3 screen(vec3 c){return pow(c,vec3(2.2));}
+  vec3 fields(vec2 p,float garden){
+    vec2 g=p/290.;g+=.16*sin(g.yx*2.3+1.);
+    vec2 i=floor(g),f=fract(g),id=vec2(0.);float first=9.,second=9.;
+    for(int a=-1;a<2;a++)for(int b=-1;b<2;b++){
+      vec2 o=vec2(float(a),float(b)),q=i+o+400.,r=o+vec2(luck(q),luck(q+61.7))-f;float d=dot(r,r);
+      if(d<first){second=first;first=d;id=q;}else if(d<second)second=d;
+    }
+    float turn=luck(id+9.1)*3.1416,broad=mix(10.,27.,luck(id+3.7)),deep=mix(80.,240.,luck(id+5.3)),wide=max(fwidth(p.x),fwidth(p.y));
+    vec2 q=vec2(cos(turn)*p.x+sin(turn)*p.y,cos(turn)*p.y-sin(turn)*p.x);
+    float strip=floor(q.x/broad),piece=floor(q.y/deep+luck(vec2(strip,id.x))*.6),tone=luck(vec2(strip+500.,piece*7.+id.x*3.+id.y+500.));
+    vec3 crop=tone<.27?vec3(.84,.79,.56):tone<.47?vec3(.69,.74,.48):tone<.70?vec3(.58,.67,.40):tone<.88?vec3(.77,.76,.52):vec3(.72,.63,.48);
+    vec3 bed=tone<.3?vec3(.52,.60,.34):tone<.6?vec3(.60,.66,.39):tone<.85?vec3(.45,.54,.30):vec3(.66,.63,.42);
+    vec3 plain=mix(vec3(.70,.72,.48),luck(id+1.9)<.55?vec3(.61,.69,.42):vec3(.80,.76,.53),.6);
+    plain=mix(plain,vec3(.55,.65,.37),garden);crop=mix(crop,bed,garden);
+    crop=mix(plain,crop,.78*clamp(1.5-1.7*wide/broad,0.,1.));
+    // Yards between dense houses.
+    crop=mix(crop,vec3(.64,.64,.44),smoothstep(.62,.97,garden));
+    // Furrows show from close up.
+    crop*=1.-.09*step(.5,fract(q.x/2.4))*clamp(1.6-1.4*wide,0.,1.)*(1.-smoothstep(.4,.8,garden));
+    // Grass and a path between two parts of the land.
+    crop=mix(crop,vec3(.62,.63,.40),.3*(1.-garden)*(1.-smoothstep(.01,.035,sqrt(second)-sqrt(first)))*clamp(1.4-wide*.06,0.,1.));
+    return screen(crop*(.95+.1*luck(id+2.2)));
+  }
+`
+/** Puts the fields on a sheet of ground. With `gardens` ({map,x1,z1}) also its painted parts, the sharp ones near the view. */
+export function fieldsOf(shader,gardens){
+  shader.vertexShader='varying vec2 vGround;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvGround=position.xz;')
+  if(gardens){shader.uniforms.gardens={value:gardens.map};shader.uniforms.reach_={value:[gardens.x1,gardens.z1]}}
+  shader.fragmentShader='varying vec2 vGround;'+(gardens?'uniform sampler2D closeMap,gardens;uniform vec4 patch_;uniform vec2 reach_;':'')+fields+shader.fragmentShader.replace('#include <map_fragment>',gardens?`
+    {
+      vec2 at_=(vGround-patch_.xy)/patch_.z,all_=vGround/reach_;
+      float garden=texture2D(gardens,vec2(all_.x,-all_.y)*.5+.5).r;
+      vec4 ink=mix(texture2D(map,vMapUv),texture2D(closeMap,vec2(at_.x,-at_.y)*.5+.5),patch_.w*(1.-smoothstep(.82,.98,max(abs(at_.x),abs(at_.y)))));
+      diffuseColor.rgb=mix(fields(vGround,garden),screen(ink.rgb/max(ink.a,.004)),ink.a);
+    }`:'diffuseColor.rgb=fields(vGround,0.);')
+}

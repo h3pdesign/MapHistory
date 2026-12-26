@@ -3,7 +3,10 @@ import assert from 'node:assert/strict'
 import {readFile,stat} from 'node:fs/promises'
 import {journeyGroups} from './startJourneys.js'
 import {figures} from '../scripts/orders-figures.mjs'
+import {startFlights} from './startFlights.js'
 import {linerPicture,startLiners} from './startLiners.js'
+import {startCities} from './startCities.js'
+import {cityOf} from './links.js'
 import {startOrders} from './startOrders.js'
 import {startHistorians} from './startHistorians.js'
 import {battles,wars} from './battles/index.js'
@@ -39,6 +42,14 @@ test('the flights on the start page exist',async()=>{
     assert.ok(m?.pic&&m.n[0]===name&&m.a.startsWith(year),id)
   }
 })
+test('the flyovers on the start page are all flights of the zeppelins, with a picture',async()=>{
+  const {flights}=JSON.parse(await readFile(new URL('../public/zeppelins/zeppelins.json',import.meta.url),'utf8'))
+  assert.deepEqual(startFlights.map(f=>f[0]).sort(),flights.map(f=>f.id).sort())
+  for(const [id,year] of startFlights){
+    assert.equal(year,Number(flights.find(f=>f.id===id).y),id)
+    await stat(new URL('../public/start/flyovers/'+id+'.webp',import.meta.url))
+  }
+})
 test('the liners on the start page are in the ships register, with a picture',async()=>{
   const ships=new Map(JSON.parse(await readFile(new URL('../public/ships/index.json',import.meta.url))).map(s=>[s.id,s]))
   for(const [id,name,year] of startLiners){
@@ -54,5 +65,12 @@ test('the historians of the start page have a portrait and the dates of their pa
     const person=people.find(p=>p[0]===key)
     assert.deepEqual([...person.slice(2,4),...person[11].dates],[en,de,...dates])
     assert(pictures[key],key)
+  }
+})
+test('the 3D cities on the start page open with the years of their view and have a picture',async()=>{
+  for(const [to,image,years,name] of startCities){
+    const id=cityOf(to),city=(await import(`./${id}3d.js`))[id+'3d']
+    assert.deepEqual([years,name],[city.span,city.name],id)
+    await stat(new URL('../public/start/'+image+'.webp',import.meta.url))
   }
 })

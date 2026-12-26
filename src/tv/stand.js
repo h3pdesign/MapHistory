@@ -1,8 +1,9 @@
 // A ship of the register on her stand, for the Apple TV app. What src/shipStage.js builds with three.js for the page comes
 // from here as plain numbers. TV/ShipStand.swift draws them with the shaders of that file, so keep the two in step.
-import {modelKit,tint,WOOD,METAL} from '../modelKit.js'
+import {modelKit,tint,METAL,PAINT,SIDE,WOOD} from '../modelKit.js'
 import {voyageModel} from '../voyageModels.js'
 import {linerModel} from '../linerModels.js'
+import {buildPlane} from '../planeModel.js'
 import {flush} from './canvas.js'
 
 const native=globalThis.native
@@ -42,11 +43,55 @@ function water(mid,long,wide,sea,L){
   }
   native.mesh('water',Float32Array.from(points),Uint32Array.from(index))
 }
-/** text holds {name} of a vessel of the expeditions, {size,form} of an ocean liner, or the measures of a ship of the battles, with title and sub of the plate. */
+/** An aircraft of src/planeModel.js in one mesh. Its sheets of paint lie one below the other on a single picture. */
+function aircraft(id){
+  const made=buildPlane(id,{sharp:.75}),sheets=[],rows=[],index=[],box=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity]
+  made.group.rotation.z=3*Math.PI/180
+  made.group.updateMatrixWorld(true)
+  made.group.traverse(({material})=>{const canvas=material?.map?.image;if(canvas&&!sheets.includes(canvas))sheets.push(canvas)})
+  const paint=document.createElement('canvas'),tops=[]
+  paint.width=Math.max(...sheets.map(s=>s.width));paint.height=sheets.reduce((sum,s)=>{tops.push(sum);return sum+s.height},0)
+  const c=paint.getContext('2d')
+  sheets.forEach((s,i)=>c.drawImage(s,0,tops[i]))
+  made.group.traverse(part=>{
+    if(!part.isMesh)return
+    const {geometry:g,material:m,matrixWorld:{elements:e}}=part,p=g.attributes.position,n=g.attributes.normal,t=g.attributes.uv,at=sheets.indexOf(m.map?.image),first=rows.length/12
+    // Glass and bare metal shine as the metal of a ship does.
+    const kind=at>=0?SIDE:m.metalness>.5||m.transparent?METAL:PAINT,{r,g:green,b}=m.color,grow=Math.hypot(e[0],e[1],e[2])||1
+    for(let i=0;i<p.count;i++){
+      const [x,y,z,u,v,w]=[p.getX(i),p.getY(i),p.getZ(i),n.getX(i),n.getY(i),n.getZ(i)],place=[0,1,2].map(k=>e[k]*x+e[4+k]*y+e[8+k]*z+e[12+k])
+      place.forEach((q,k)=>{box[k]=Math.min(box[k],q);box[3+k]=Math.max(box[3+k],q)})
+      const over=at<0?[0,0]:[t.getX(i),1-(tops[at]+(1-t.getY(i))*sheets[at].height)/paint.height]
+      rows.push(...place,...[0,1,2].map(k=>(e[k]*u+e[4+k]*v+e[8+k]*w)/grow),...over,...at<0?[r,green,b]:[.3,.3,.3],kind)
+    }
+    if(g.index)for(let i=0;i<g.index.count;i++)index.push(first+g.index.getX(i))
+    else for(let i=0;i<p.count;i++)index.push(first+i)
+  })
+  native.mesh('ship',Float32Array.from(rows),Uint32Array.from(index))
+  flush()
+  native.paint('side',c.canvas.id)
+  const {length,span,belly}=made
+  made.dispose()
+  return {length,span,belly,box}
+}
+/** An aircraft on a brass rod over a wooden foot, as src/planeStage.js sets it. */
+function hangar({plane:id,title,sub}){
+  const {length,span,belly,box}=aircraft(id),size=Math.max(span,length),floor=belly-size*.13,long=size*.34,deep=size*.19,high=size*.036,low=floor-high*1.31,kit=modelKit()
+  kit.using({kind:WOOD,colour:tint('#4a2a18')},()=>{kit.box(0,floor-high,0,long,high,deep,{cut:high*.25});kit.box(0,low,0,long*1.07,high*.42,deep*1.13,{cut:high*.15})})
+  kit.using({kind:METAL,colour:tint('#b98f38')},()=>{kit.spar([0,floor,0],[0,belly+.25,0],size*.0085,size*.0065,16);kit.spar([0,floor,0],[0,floor+size*.008,0],size*.028,size*.024,24)})
+  give('stand',kit.made().mesh)
+  const name=plate(title,sub)
+  flush()
+  native.paint('plate',name.canvas.id)
+  const tall=high*.72,broad=tall*1024/192
+  return {length:size,beam:span,box,dry:true,air:true,from:-long/2,to:long/2,mid:0,long,wide:deep,sea:-floor,high:floor-low,lip:0,plate:[0,floor-high*.5,deep/2+.004*size,broad,tall]}
+}
+/** text holds {plane} of the bombing war, {name} of a vessel of the expeditions, {size,form} of an ocean liner, or the measures of a ship of the battles, with title and sub of the plate. */
 export function stand(text){
   const {title,sub,...given}=JSON.parse(text),make=document.createElement,made=[]
   document.createElement=tag=>{const e=make(tag);if(tag==='canvas')made.push(e);return e}
   try{
+    if(given.plane)return JSON.stringify(hangar({title,sub,...given}))
     let ship=given
     if(given.name||given.form){
       const v=given.form?linerModel(given.size,given.form):voyageModel(given.name),p=v.mesh.attributes.position.array,box=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity]

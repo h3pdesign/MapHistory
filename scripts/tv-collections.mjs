@@ -17,6 +17,7 @@ import {packMaps} from './tv-maps.mjs'
 import {packCities} from './tv-cities.mjs'
 import {packSea} from './tv-sea.mjs'
 import {packLineages} from './tv-lineages.mjs'
+import {packRaids} from './tv-raids.mjs'
 import {KEEL,SHIP,keel,vesselFor,vessels} from '../src/ships.js'
 import {ateliers} from '../src/ateliers/index.js'
 import {groups as families} from '../src/ordersMap.js'
@@ -282,6 +283,7 @@ const known=new Map(rows.map((r,i)=>[r[0]+r[9],i+1])),browse=await load('public/
   })
 }
 await packLineages({out,save,known})
+await packRaids({out,save})
 // The Christian orders side by side. TV/OrdersTV.swift shows what src/ordersOverview.js shows on the website.
 {
   const source=await readFile('src/ordersOverview.js','utf8'),words=source.match(/^const rules=\{[\s\S]*?(?=^let data$)/m)

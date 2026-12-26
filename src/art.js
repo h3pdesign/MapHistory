@@ -7,6 +7,7 @@ import {goBack,leaving} from './trail.js'
 import {creditOf,loadArt,yearText} from './artData.js'
 import {moreOnMusicians} from './details.js'
 import {ateliers} from './ateliers/index.js'
+import {paintersAtWork} from './paintersAtWork.js'
 import {personPage} from './personPage.js'
 import recordings from './pieces.json'
 import './art.css'
@@ -57,6 +58,9 @@ export function createArt(leave){
   q('[data-back]').append(icon(ArrowLeft))
   let data,items=[],found=[],mode='works',current=null,trail=[],slide=0,timer=0,playing=false,drawn=''
 
+  // The painters at work above the works and the artists. Vermeer opens the row.
+  const painters=paintersAtWork({first:'vermeer-girl-with-a-pearl-earring',open:id=>id?paint({id}):mode==='atelier'||choose('atelier')})
+
   const nameOf=x=>t(...x.n)
   const dates=p=>p.b[0]?t(...p.b)+' – '+t(...p.d):''
   const facePath=p=>p.p?'artists/'+p.key:null
@@ -95,7 +99,7 @@ export function createArt(leave){
     if(drawn!==state){
       drawn=state
       items=list()
-      wall.replaceChildren(...periods.flatMap(([id,name])=>{
+      wall.replaceChildren(...mode==='musician'?[]:[painters.el],...periods.flatMap(([id,name])=>{
         const part=items.filter(i=>i.period===id)
         if(!part.length)return []
         const box=make('div',mode==='works'||mode==='atelier'?'works':'faces')
@@ -104,6 +108,8 @@ export function createArt(leave){
         for(const i of part)i.section=section
         return [section]
       }))
+      painters.el.classList.toggle('all',mode==='atelier')
+      if(mode!=='musician')painters.render()
       wall.scrollTop=0
     }
     filter()
@@ -111,7 +117,8 @@ export function createArt(leave){
   function filter(){
     const terms=normalize(search.value.trim()).split(/\s+/)
     found=items.filter(i=>!(i.tile.hidden=!((!choice.value||choice.value===i.period)&&terms.every(w=>i.words.includes(w)))))
-    for(const section of wall.children)if(section.tagName==='SECTION')section.hidden=!found.some(i=>i.section===section)
+    for(const section of wall.children)if(section===painters.el)section.hidden=!!(choice.value||search.value.trim())
+    else if(section.tagName==='SECTION')section.hidden=!found.some(i=>i.section===section)
     wall.querySelector('.nothing')?.remove()
     if(!found.length)wall.append(make('p','nothing',t('Nothing found. Try another name or period.','Nichts gefunden. Versuchen Sie einen anderen Namen oder Zeitraum.')))
     q('[role=status]').textContent=found.length
@@ -353,6 +360,7 @@ export function createArt(leave){
     search.value=''
     labels()
     choice.value=''
+    painters.restart()
     if(!el.open)el.showModal()
     overview()
     if(person||work)show(person||work)

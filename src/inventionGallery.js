@@ -293,7 +293,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
       // Coming back from the map, the wall stands where it was.
       overview()
       if(subjects.some(([subject])=>subject===key)&&id==='specials'){subject.value=key;filter();wall.scrollTop=0}
-      else if(key)open(items.find(item=>item.person?.[0]===key||item.row===key))
+      else if(key)open(items.find(item=>item.person?.[0]===key||item.row===key||item.special?.file===key))
     }
   }
 }

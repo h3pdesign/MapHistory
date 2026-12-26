@@ -24,6 +24,11 @@
 .artOne:focus,.slides:focus{outline:0}
 .artWall{padding:8px 24px 32px}
 #art .artWall h2{margin:22px 0 12px;font:normal 25px/1.2 var(--serif);letter-spacing:-.4px}
+/* The painters at work. Where all their paintings follow below, the row needs no list. */
+#art .artWall .feature{margin:16px 0 28px;border:1px solid light-dark(#17130f,#3a3128);border-radius:12px;overflow:hidden}
+#art .artWall .feature h2{margin:0;font-size:29px;letter-spacing:-.35px}
+#art .feature p{margin-bottom:0}
+#art .studio.all :is(ul,.about .all){display:none}
 .nothing{padding:60px 0;text-align:center;color:var(--muted)}
 /* Pictures keep their shape: each row shares its width by the ratio of width to height. */
 .works{display:flex;flex-wrap:wrap;gap:16px 12px}
@@ -99,6 +104,7 @@
   .artTools select{flex:0 1 140px}
   .artTools [role=status],#art .artTools .primary span{display:none}
   .artWall{padding:0 14px 24px}
+  #art .artWall .feature{margin:14px 0 24px}
   #art .workTile{flex-basis:calc(var(--ratio)*130px);max-width:calc(var(--ratio)*230px)}
   .faces{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:16px 10px}
   .faceTile :is(img,.noFace){width:88px;height:88px}
@@ -110,3 +116,4 @@
   .slideText{max-height:36dvh}
   #art .slideText h2{font-size:22px}
 }
+@media(max-width:700px){#art .artWall .feature h2{font-size:24px} #art .studio.all .about{padding-bottom:18px}}

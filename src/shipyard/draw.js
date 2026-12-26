@@ -58,15 +58,19 @@ export function shipyard(S){
       S.decoration?.(o)??'',
       `<path d="${d([...xs.map(x=>[x,first.low(x)*.72]),[X1,-3],[X0,-3]],true)}" fill="#2b241c" opacity=".06"/><path d="${d([...xs.map(x=>[x,first.low(x)*.36]),[X1,-3],[X0,-3]],true)}" fill="#2b241c" opacity=".07"/>`])
   }
+  /** Guns of bronze instead of iron. */
+  const metal=svg=>S.metal?[svg].flat(9).join('').replaceAll(IRON,S.metal):svg
   const portZ=(b,x)=>z(b.deck,x+b.w/2)+b.sill
   const gunsOf=(b,o)=>b.ports.filter(x=>!(b.empty??[]).includes(x))
   function portSide(b,x,o){
     const v=portZ(b,x),paint=S.colours(o),lid=paint.lid??RED,k=b.gun?.k??1,armed=gunsOf(b,o).includes(x)
     // A gun behind an open rail: carriage and muzzle, no port.
     if(b.open)return [box(x+b.w/2-.75*k,v-b.sill+.3,x+b.w/2+.75*k,v+b.h*.45,'#8c5a2b',{w:.7}),ring(x+b.w/2,v+b.h*.45,.36*k,{f:IRON}),ring(x+b.w/2,v+b.h*.45,.17*k,{f:'#111'})]
+    // A round opening in the bulwark inside a carved ring.
+    if(b.round){const c=[x+b.w/2,v+b.h/2];return [ring(...c,b.w*.78,{f:b.round,w:.9}),dots(span(0,11,1).map(i=>turn(...c,b.w*.64,i*Math.PI/6)),{w:1.8,c:DARK}),ring(...c,b.w/2,{f:'#1d1713',w:.8}),armed&&b.gun?metal(ring(...c,.4*k,{f:IRON})+ring(...c,.2*k,{f:'#111'})):'']}
     if(!armed&&b.lid!==false)return [box(x,v,x+b.w,v+b.h,paint.shut??'#cfae76',{w:1.2}),many([[[x+.6,v+b.h],[x+.6,v+b.h*.5]],[[x+b.w-.6,v+b.h],[x+b.w-.6,v+b.h*.5]]],{w:1.6,c:IRON})]
     return [box(x,v,x+b.w,v+b.h,'#1d1713',{w:1.1}),b.lid===false?areas([square(x-.12,v-.15,x+b.w+.12,v)],OAK,{w:.5}):[area([[x-.05,v+b.h],[x+b.w+.05,v+b.h],[x+b.w-.05,v+b.h*1.62],[x+.05,v+b.h*1.62]],lid,{w:.8}),areas([.22,.78].map(q=>square(x+b.w*q-.11,v+b.h,x+b.w*q+.11,v+b.h*1.55)),IRON,{w:.35}),dots([.22,.78].flatMap(q=>[.1,.28,.46].map(h=>[x+b.w*q,v+b.h*(1+h)])),{w:.8,c:'#d8d4c8'}),many([.22,.78].map(q=>[[x+b.w*q,v+b.h*1.5],[x+b.w*q+(q-.5)*.4,v+b.h*1.9]]),{w:.55,c:ROPE}),areas([square(x-.14,v-.16,x+b.w+.14,v)],OAK,{w:.4})],
-      armed&&b.gun?[ring(x+b.w/2,v+b.h*.45,.36*k,{f:IRON}),ring(x+b.w/2,v+b.h*.45,.27*k,{w:.4,c:'#9aa0a3'}),ring(x+b.w/2,v+b.h*.45,.17*k,{f:'#111'})]:'']
+      armed&&b.gun?metal([ring(x+b.w/2,v+b.h*.45,.36*k,{f:IRON}),ring(x+b.w/2,v+b.h*.45,.27*k,{w:.4,c:'#9aa0a3'}),ring(x+b.w/2,v+b.h*.45,.17*k,{f:'#111'})]):'']
   }
   function anchorAt([x,v],l){
     // Shank, arms, flukes, wooden stock and puddened ring, lying along the bow.
@@ -86,7 +90,7 @@ export function shipyard(S){
     const far=S.box,hull=S.outline(o),rail=x=>S.rail(x,o),names=Object.keys(S.rig)
     const back=[S.ensign?part('ensign',S.ensign(o)):'',part('lantern',S.lanterns(o).map(([x,v,k=1.3])=>scaled(x,v,k,fine.lantern(0,0)))),part('stays',R.stays(o)),
       names.map(k=>part(k+'Mast',R.mast(S.rig[k]),R.top(S.rig[k]))),part('bowsprit',R.sprit()),S.sprit.yard?part('spritsailYard',R.spritsail()):'',S.sprit.extra?.(R,o)??'']
-    const left=far.left??340,right=Math.max(X1,R.boomEnd[0])*10+60
+    const left=far.left??340,right=far.right??Math.max(X1,R.boomEnd[0])*10+60
     return sheet([X0*10-left,-far.high*10,right-X0*10+left,far.high*10+110],S.name,[
       water(X0-14,X1+28),back,sail?R.sails(key,o).map(([id,s])=>part(id,s)):'',sail&&S.gaff?part(S.gaff.sail??'mizzenSail',R.spanker(key,o)):'',sail&&S.jib!==false?[part('jib',R.jib(key,o)),part('staysail',R.staysail(key,o))]:'',sail&&S.moreSails?S.moreSails(R,key,o):'',
       S.studding===false?'':R.studding(),R.yards(sail),S.gaff?part('gaff',R.gaff()):'',S.running===false?'':part('lines',R.running(sail,o)),S.boatsSide?part('boats',S.boatsSide(o)):'',
@@ -168,7 +172,7 @@ export function shipyard(S){
     const holes=id=>hatchesOf(id,o).map(h=>[h.x0,h.x1]).sort((a,b)=>a[0]-b[0])
     const pieces=q=>{const out=[];let a=q.from;for(const [s,e] of holes(q.id)){if(s>a)out.push([a,s]);a=Math.max(a,e)}if(a<q.to)out.push([a,q.to]);return out}
     const rooms=S.rooms.filter(r=>seen(r,o)&&(r.y1??99)>.5)
-    const guns=S.batteries.filter(b=>seen(b,o)&&b.gun).map(b=>part(b.id,b.open?'':b.ports.map(x=>box(x,portZ(b,x),x+b.w,portZ(b,x)+b.h,'#dce9ee',{w:.8})),gunsOf(b,o).filter(x=>b.gun.carronade||!rooms.some(r=>r.deck===b.deck&&r.hides&&x>r.x0-1&&x<r.x1-1)).map(x=>b.gun.carronade?carronadeBack(x+b.w/2,z(b.deck,x),b.gun.k):cannonBack(x+b.w/2,z(b.deck,x+1),b.gun.k)),b.racks===false?'':b.ports.slice(1,-1).filter((_,i)=>i%2).map(x=>fine.shotRack(x-3.6,z(b.deck,x-2),7))))
+    const guns=S.batteries.filter(b=>seen(b,o)&&b.gun).map(b=>part(b.id,b.open?'':b.ports.map(x=>b.round?ring(x+b.w/2,portZ(b,x)+b.h/2,b.w/2,{f:'#dce9ee',w:.8}):box(x,portZ(b,x),x+b.w,portZ(b,x)+b.h,'#dce9ee',{w:.8})),gunsOf(b,o).filter(x=>b.gun.carronade||!rooms.some(r=>r.deck===b.deck&&r.hides&&x>r.x0-1&&x<r.x1-1)).map(x=>b.gun.carronade?carronadeBack(x+b.w/2,z(b.deck,x),b.gun.k):metal(cannonBack(x+b.w/2,z(b.deck,x+1),b.gun.k))),b.racks===false?'':b.ports.slice(1,-1).filter((_,i)=>i%2).map(x=>fine.shotRack(x-3.6,z(b.deck,x-2),7))))
     const inside=clip(key+'in',hull,[
       area([[X0,-3],[X1,-3],[X1,far.top],[X0,far.top]],'#f6ecd4',{w:0}),fine.ceiling(x=>lineAt(S.decks[0].line,x),x=>lineAt(S.floor,x),9,2,L-3),
       decks.filter(q=>!q.roof).map(q=>{const up=decks.filter(p=>p!==q&&lineAt(p.line,(q.from+q.to)/2)>lineAt(q.line,(q.from+q.to)/2)+3)[0];if(!up||q.open)return '';const xs=span(q.from,q.to,2);return part(q.id,area([...xs.map(x=>[x,z(q.id,x)]),...[...xs].reverse().map(x=>[x,topOf({deck:q.id},x)])],q.f??'#f3e3c2',{w:0,o:.8}))}),
@@ -254,7 +258,7 @@ export function shipyard(S){
     batteries.forEach(b=>{
       const port=b.ports.find(v=>near(x,v+b.w/2,b.w/2+.3))
       if(port==null)return
-      out.push(part(b.id,both(s=>{const v=portZ(b,port),w=halfAt(whole,v+1),i=wide(v+1),g=v+b.h*.45;return [b.open?'':area([[s*(i-.35),v],[s*(w+.3),v],[s*(w+.3),v+b.h],[s*(i-.35),v+b.h]],'#fbf7ec',{w:.9}),b.lid===false?'':[line([[s*w,v+b.h],[s*(w+b.h*.85),v+b.h*1.42]],{w:3.4,c:S.colours(o).lid??RED}),rope([s*(w+b.h*.75),v+b.h*1.4],[s*(w+.15),v+b.h*1.95],.6)],b.gun&&gunsOf(b,o).includes(port)?cannonCross(s,i,w,z(b.deck,x),g,b.gun):'']})))
+      out.push(part(b.id,both(s=>{const v=portZ(b,port),w=halfAt(whole,v+1),i=wide(v+1),g=v+b.h*.45;return [b.open?'':area([[s*(i-.35),v],[s*(w+.3),v],[s*(w+.3),v+b.h],[s*(i-.35),v+b.h]],'#fbf7ec',{w:.9}),b.lid===false?'':[line([[s*w,v+b.h],[s*(w+b.h*.85),v+b.h*1.42]],{w:3.4,c:S.colours(o).lid??RED}),rope([s*(w+b.h*.75),v+b.h*1.4],[s*(w+.15),v+b.h*1.95],.6)],b.gun&&gunsOf(b,o).includes(port)?metal(cannonCross(s,i,w,z(b.deck,x),g,b.gun)):'']})))
     })
     // Channels where the shrouds of a mast come down.
     const held=Object.entries(S.rig).find(([,m])=>m.shrouds?.some(v=>near(x,v,.6)))
@@ -342,7 +346,7 @@ export function shipyard(S){
       }),r.name?(()=>{const [a,b,s]=sides[0],m=(r.x0+r.x1)/2,l=[r.name].flat(),y=r.at??(s?(a+edge(m,b))/2:0),size=Math.min(r.size??10,(r.x1-r.x0)*14/Math.max(...l.map(t=>t.length))*1.25),w=Math.max(...l.map(t=>t.length))*size*.052;return [areas([square(m-w/2,y-l.length*.52-.15,m+w/2,y+l.length*.52+.1)],'#fdf8ea',{w:0,o:.82}),named(m,y,l,size)]})():''))
     }
     for(const q of decks)for(const h of hatchesOf(q.id,o))parts.push(part(h.id??'ladder',hatch(h.x0,h.x1,h.h,{grate:h.kind==='grate',ladder:h.kind==='ladder'})))
-    for(const b of S.batteries.filter(b=>seen(b,o)&&b.gun&&decks.some(q=>q.id===b.deck)))parts.push(part(b.id,gunsOf(b,o).map(x=>gunTop(b,x,half(x+b.w/2)))))
+    for(const b of S.batteries.filter(b=>seen(b,o)&&b.gun&&decks.some(q=>q.id===b.deck)))parts.push(part(b.id,gunsOf(b,o).map(x=>metal(gunTop(b,x,half(x+b.w/2))))))
     const over=[...(S.fixtures??[]).filter(q=>seen(q,o)&&onHere(q)&&q.plan!==false).map(q=>part(q.id,typeof q.plan==='function'?q.plan(q,{half}):PLAN[q.kind]?.(q,o,id)??'')),
       P.boats?part('boats',S.boats.filter(b=>seen(b,o)).map(b=>[boatPlan(b.x,b.y??0,b.l,b.wide/2,b.f??'#e8dcbf'),fine.boatInside(b.x,b.y??0,b.l,b.wide/2)])):'',
       ...Object.entries(S.rig).filter(([,m])=>P.masts!==false&&(m.heel<z(main.id,m.x)+2)).map(([k,m])=>part(k+'Mast',mastSpot(m,m.low.thick/24)))]
@@ -362,7 +366,7 @@ export function shipyard(S){
       fr.map((c,i)=>[line(shift(i<mi?mirror(c):c,mid),{w:i===mi?2:1.1}),i===mi?line(shift(mirror(c),mid),{w:2}):''])))
     const band=(list,by,w)=>both(s=>{const e=l=>round(list.map(i=>[Math.max(.4,halfAt(fr[i],l(xs[i]))),l(xs[i])]),4).map(([y,v])=>[by+s*y,v]);return area([...e(w.high),...e(w.low).reverse()],w.f?.(o)??'#2b2724',{w:.5,o:.92})})
     const view=(list,by,id,tones)=>part(id,list.map((i,k)=>{const f=shift([...mirror(fr[i]).reverse(),...fr[i]],by);return [area(f,tones(k/(list.length-1||1)),{w:k?1:1.7}),clip(key+id+k,f,[area(square(by-B-3,S.water+.5,by+B+3,-1),{copper:'#b9764a',white:'#efe7d3',tar:'#4d443b',red:'#a5503c',green:'#5b7a5e',ice:'#7d5a38'}[S.colours(o).bottom],{w:0,o:.75})]),line(f,{w:k?.35:1})]}),many(fine.runs(list.map(i=>S.section(xs[i])),by,S.water+6,24,.5),{w:.5,c:'#8a7a5c'}),wales.map(w=>band(list,by,w)))
-    const tone=t=>{const m=(a,b)=>Math.round(a+(b-a)*t).toString(16).padStart(2,'0');return '#'+m(214,236)+m(187,219)+m(136,176)}
+    const [dark,pale]=S.tones?.(o)??[[214,187,136],[236,219,176]],tone=t=>'#'+dark.map((a,i)=>Math.round(a+(pale[i]-a)*t).toString(16).padStart(2,'0')).join('')
     out.push(view(xs.map((_,i)=>i).filter(i=>i<=mi).reverse(),0,'sternBody',tone),S.sternFace?part('sternWindows',S.sternFace(o,{key})):'',part('rudder',box(-.8,-S.keel[2],.8,S.rudder.shape[0][1],'#c9a468',{w:1.2}),S.rudder.irons.map(v=>box(-1.2,v-.2,1.2,v+.2,IRON,{w:.4}))))
     out.push(view(xs.map((_,i)=>i).filter(i=>i>=mi),right,'bowView',tone),part('stem',box(right-.7,-S.keel[2],right+.7,S.stem[0][1],'#c9a468',{w:1.2})),S.bowFace?part('head',S.bowFace(right,o)):'',S.hawse?part('hawse',both(s=>S.hawse.map(([x,v],i)=>[ring(right+s*(2.2+i*2.1),v,.85,{w:.9,c:ELM}),ring(right+s*(2.2+i*2.1),v,.6,{f:'#1d1713',w:1.3})]))):'',S.cathead?part('cathead',both(s=>area([[right+s*(B*.36),S.cathead[1]-3],[right+s*(B*.68),S.cathead[1]+.6],[right+s*(B*.71),S.cathead[1]-.6],[right+s*(B*.42),S.cathead[1]-4.2]],OAK))):'',part('bowsprit',ring(right,R.onSprit(S.sprit.low.feet*.3)[1],S.sprit.low.thick/24,{f:'#e3c48d',w:1.4}),ring(right,R.onSprit(S.sprit.low.feet*.3)[1],S.sprit.low.thick/70,{w:.8})))
     out.push(water(-B-3,B+3),water(right-B-3,right+B+3),ruler(-15,-S.keel[2]-2,30))
@@ -382,5 +386,5 @@ export function shipyard(S){
     if(S.boats)put('boats',S.boats[0].x+S.boats[0].l/2)
     return {...map,...S.cuts}
   }
-  return {S,side,long,cross,deckPlan,ends,reach,cuts,R,z,under,anchorAt,cannonCross,frame:[X0*10-80,(X1-X0)*10+(far.head??180)+80,-(far.top+2)*10,(far.top+2)*10+95]}
+  return {S,side,long,cross,deckPlan,ends,reach,cuts,R,z,under,anchorAt,cannonCross:(...a)=>metal(cannonCross(...a)),frame:[X0*10-80,(X1-X0)*10+(far.head??180)+80,-(far.top+2)*10,(far.top+2)*10+95]}
 }
