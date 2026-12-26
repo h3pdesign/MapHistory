@@ -447,7 +447,8 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},l
         for(const o of [command,cabin]){o.rotation.x=stack?Math.PI:0;o.position.y=stack?1.92:only==='capsule'?-1.4:-.4;o.scale.setScalar(k)}
       }
       if(a.m.craft==='changereturn')a.craft.parts.cabin.position.y=only==='capsule'?-1.3:0
-      const share=n.floats||chutes?.12:only==='lander'||only==='ascent'?.1*low:n.orbiting?.075:.095
+      // In a narrow, tall picture the length of the craft has to fit the width.
+      const share=Math.min(1,W/H/.85)*(n.floats||chutes?.12:only==='lander'||only==='ascent'?.1*low:n.orbiting?.075:.095)
       set(a.craft.group,p,ahead,share,n.floats?.25:0,undefined,only==='lander'||only==='ascent'?real:0)
       a.fire.visible=!!(burn||n.burn&&!stack)
       a.fire.scale.set(1,flick,1)
