@@ -57,6 +57,11 @@ export async function openOverview(start){
   await Promise.race([arrived,new Promise(done=>setTimeout(done,20000))])
   return desk?.overview(start)
 }
+/** Shows the houses of one order alone, by its English name. For the Apple TV app, which has an overview of its own. */
+export async function chooseOrder(name,move=true){
+  await arrived
+  desk.choose(desk.names.indexOf(name),move)
+}
 export function ordersMap(draw){
   const at=[0,0,0],from=[0,0,0],hidden=new Set(),pictures=new Map(),shapes={},routes=campaignMap(draw,'orders',4)
   let map,colours,loading,chosen=-1
@@ -259,7 +264,7 @@ export function ordersMap(draw){
         :`Each order has a colour of its own, each family a sign. ${count(map.total)} houses. More appear as you zoom in. For ${count(map.dated)} the year of foundation is known. The others have a pale sign and show once their order exists.`),
       journeys,make('div','atlasHeading',german?'Gebiete':'Areas'),views)
     choose(chosen,false)
-    desk={choose,about,overview}
+    desk={choose,about,overview,names:map.orders.map(order=>order[1])}
     arrive()
     routes.controls(journeys,api)
   }
