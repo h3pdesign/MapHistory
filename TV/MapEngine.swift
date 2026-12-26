@@ -140,6 +140,15 @@ final class MapEngine: @unchecked Sendable {
             $0.parts=StandParts()
         }
     }
+    /// One day of a World War on a small map, from src/tv/wars.js. The first time it only loads the map and gives nothing.
+    func war(_ order:String,done:@escaping @Sendable (CGImage?)->Void) {
+        add {
+            $0.kept=nil
+            _=$0.code?.invokeMethod("war",withArguments:[order])
+            done($0.kept)
+            $0.kept=nil
+        }
+    }
     /// Opens the globes of the Moon and the Earth, or gives them another size or language. See src/tv/moon.js.
     func moon(_ order:String) {add { _=$0.code?.invokeMethod("moon",withArguments:[order]) }}
     func moonAct(_ order:String) {add { _=$0.code?.invokeMethod("act",withArguments:[order]) }}
