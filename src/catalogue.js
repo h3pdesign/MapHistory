@@ -26,6 +26,8 @@ export async function searchRoutes(rows,query,min,max,cancelled=()=>false,area=-
   }
   return result
 }
+// The journeys by period of departure, each period with its names. Those without journeys are left out.
+export const byPeriod=rows=>periods.slice(1).map(([from,...names],i)=>({names,rows:rows.filter(r=>r.year>=from&&r.year<(periods[i+2]?.[0]??Infinity))})).filter(p=>p.rows.length)
 async function load(file){
   const response=await fetch('./expeditions/'+file,{cache:'no-cache'})
   if(!response.ok)throw Error(file)

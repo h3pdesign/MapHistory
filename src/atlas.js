@@ -1,7 +1,7 @@
 import {placeCard} from './placeCard.js'
 import {highlight,nearby,routeCard} from './routeCard.js'
 import {spotAt,townAt,townCard} from './townCard.js'
-import {catalogue,dates,findExpedition,journey,loadExpedition,localRoute} from './catalogue.js'
+import {byPeriod,catalogue,dates,expeditions,findExpedition,journey,loadExpedition,localRoute} from './catalogue.js'
 import {language,onLanguage,translateTemplate,languageButton} from './i18n.js'
 import {explorer} from './explorers.js'
 import english from './atlas.en.json'
@@ -599,7 +599,7 @@ export function createAtlas(){
     sheet()
     panel.scrollTop=0
   }
-  get('switchAtlas').onclick=()=>{leaving();setMode(!historical)}
+  get('switchAtlas').onclick=async()=>{leaving();await setMode(!historical);if(!historical)offerJourney()}
   const currentJourney=id=>journeys[id]||comparison?.legend.get(id)||[tour.row[language],tour.row.years,tour.ink]
   const color=f=>currentJourney(f.properties.journey_id)[2]
   // What the card of a route says about a journey drawn here.
@@ -1248,7 +1248,6 @@ export function createAtlas(){
     stops=points
     lines=[line]
     active=null
-    if(queue.length<2)choice.add(new Option(dates(row.years)+' · '+row[language],row.id))
     get('saveRoute').disabled=false
     get('saveRoute').onclick=()=>download(JSON.stringify({type:'FeatureCollection',features:[line,...points]}),row.id+'.geojson','application/geo+json')
   }
@@ -1342,6 +1341,29 @@ export function createAtlas(){
     if(!row)return
     if(historical)await setMode(false)
     await showRoutes([row])
+  }
+  // All journeys, for the menu of the player and the one that opens at first.
+  let archive,archiveLoading
+  function loadArchive(){
+    archiveLoading??=expeditions().then(rows=>{
+      archive=rows
+      if(tour){journeyChoices();choice.value=tour.id}
+      return rows
+    }).catch(error=>{archiveLoading=null;throw error})
+    return archiveLoading
+  }
+  // The view opens with any one journey. Journeys that the person chose stay.
+  let offered
+  async function offerJourney(){
+    if(comparison&&(comparison.rows.length>1||comparison.rows[0].id!==offered))return
+    const token=request
+    try{
+      const rows=(await loadArchive()).filter(r=>r.id!==offered)
+      if(token!==request||!el.open)return
+      const row=rows[Math.floor(Math.random()*rows.length)]
+      offered=row.id
+      await showRoutes([row])
+    }catch(error){console.error(error)}
   }
   const browse=catalogue(rows=>{leaving();return playArchive(rows)},(rows,area)=>{
     leaving()
@@ -1453,10 +1475,24 @@ export function createAtlas(){
     transport()
   }
   function journeyChoices(){
+    const option=row=>new Option(dates(row.years)+' · '+row[language],row.id)
+    const part=(label,rows)=>{
+      const group=document.createElement('optgroup')
+      group.label=label
+      group.append(...rows.map(option))
+      return group
+    }
     choice.replaceChildren()
-    if(queue.length>1){
-      for(const row of queue)choice.add(new Option(dates(row.years)+' · '+row[language],row.id))
-    }else for(const [id,title] of Object.entries(tourNames))choice.add(new Option(tr(title),id))
+    if(queue.length>1)choice.append(part(language==='de'?'Auswahl':'Selection',queue))
+    if(archive){
+      const chosen=new Set(queue.length>1?queue.map(row=>row.id):[])
+      for(const {names,rows} of byPeriod(archive.filter(row=>!chosen.has(row.id))))choice.append(part(names[language==='de'?1:0],rows))
+      return
+    }
+    // Until the archive is there.
+    if(queue.length>1)return
+    for(const [id,title] of Object.entries(tourNames))choice.add(new Option(tr(title),id))
+    if(tour?.row&&!tourNames[tour.id])choice.add(option(tour.row))
   }
   // The music of the journey that plays, or of those on the map. The first ones of the atlas are those of James Cook and Georg Forster.
   function journeyMusic(){
@@ -1470,12 +1506,13 @@ export function createAtlas(){
     get('atlasLoading').hidden=true
     if(!row){queue=[];queueIndex=0}
     queueLabel()
-    journeyChoices()
     pauseTrip()
     if(!tour)restore={enabled:[...enabled],active,lon,lat,zoom,globe,scroll:panel.scrollTop}
     hideEntry()
     vessel=null
     tour={id,row,record,ink:['polar','air'].includes(row?.kind)?'#006094':row?.kind==='land'?'#8f3c7c':'#bd480e'}
+    journeyChoices()
+    if(!archive)loadArchive().catch(error=>console.error(error))
     journeyMusic()
     if(record)showArchiveRoute()
     else isolate([id])
@@ -1542,10 +1579,18 @@ export function createAtlas(){
     startTrip(id,active)
   }
   choice.onchange=()=>{
-    if(queue.length>1)playArchive(queue,choice.selectedIndex)
-    else if(tourNames[choice.value])startTrip(choice.value)
+    const id=choice.value,place=queue.findIndex(row=>row.id===id)
+    if(queue.length>1&&place>=0)playArchive(queue,place)
+    else if(tourNames[id])startTrip(id)
+    else playArchive([archive.find(row=>row.id===id)])
   }
-  get('tripExit').onclick=endTrip
+  get('tripExit').onclick=()=>{
+    const id=tour.id
+    endTrip()
+    // Another journey than the single one on the map was chosen in the player. It stays on the map.
+    const row=comparison?.rows.length===1&&comparison.rows[0].id!==id&&archive?.find(r=>r.id===id)
+    if(row)showRoutes([row])
+  }
   get('tripPrev').onclick=()=>seek(Math.ceil(tour.time)-1)
   get('tripNext').onclick=()=>seek(Math.floor(tour.time)+1)
   progress.oninput=()=>seek(+progress.value)
@@ -1853,7 +1898,10 @@ export function createAtlas(){
     get visible(){return el.open},
     close:()=>el.close(),
     openExpedition,openRelief,async openYears(...args){await chronicle.openYears(...args);return regionChart()},openEvent:key=>chronicle.openEvent(key),openGallery:(...args)=>chronicle.openGallery(...args),openHistorians:start=>chronicle.openHistorians(start),
-    async open(historyMode=false){
+    // surprise: begin with a journey at random, unless the view is already open.
+    async open(historyMode=false,surprise=false){
+      surprise&&=!el.open||historical
+      if(surprise)loadArchive().catch(()=>{})
       requested=historyMode
       el.showModal()
       if(!data){
@@ -1879,8 +1927,9 @@ export function createAtlas(){
       clearTimeout(folding)
       folding=setTimeout(fold,6000)
       await setMode(historyMode)
-      if(!historyMode)journeyMusic()
       draw()
+      if(surprise)await offerJourney()
+      if(!historical)journeyMusic()
     }
   }
 }

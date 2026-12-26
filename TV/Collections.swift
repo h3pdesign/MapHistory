@@ -177,7 +177,7 @@ struct Section: Identifiable {
         }
     }
     @MainActor private static var expeditions:Section {
-        let journeys=[Entry(title:["Cook and Forster","Cook und Forster"],route:.expeditions(nil)),Entry(title:["All expeditions","Alle Expeditionen"],route:.expeditions(""))]
+        let journeys=[Entry(title:["Cook and Forster","Cook und Forster"],route:.expeditions("cook")),Entry(title:["All expeditions","Alle Expeditionen"],route:.expeditions(""))]
         let types=AtlasModel.kinds.dropFirst().map { Entry(title:$0.name,route:.expeditions($0.id)) }
         let groups=(StartData.shared?.journeys ?? []).map { group in
             Tab(name:group.name,tone:group.tone,entries:group.rows.map { Entry(title:$0.name,years:[$0.years,Lang(de:true).date($0.years)],route:.journey($0.id)) })
