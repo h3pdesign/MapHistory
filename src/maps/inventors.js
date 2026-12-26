@@ -1,5 +1,5 @@
 export default {
-  id:'inventors',year:1886,theme:'culture',group:'modern',label:['1800–1945 · German inventors','1800–1945 · Deutsche Erfinder'],
+  id:'inventors',year:1886,theme:'technology',group:'modern',label:['1800–1945 · German inventors','1800–1945 · Deutsche Erfinder'],
   author:'MapHistory · Deutsche Biographie',credit:'MapHistory / Deutsche Biographie',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#german-inventors',
   area:{id:'ŝ',name:['German inventors','Deutsche Erfinder'],view:[10,50.8,13],years:[1871,1914]},
   // Berlin has several works close together.

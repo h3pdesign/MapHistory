@@ -2,7 +2,7 @@
 
 The tab Art holds 229 works by 136 artists and unknown masters, from the sixth century BCE to 1860, and 72 musicians with 87 works, from the Middle Ages to 1870. Every work and person has a picture or, where no free one was found, initials. The page of a person shows life, teachers and pupils, main works, recordings and people of the same time. `src/personPage.js` builds it for artists, musicians and inventors alike. The slide show leads through whatever the filters leave on the wall.
 
-The same works are events of History of the World. The theme **Culture and art** shows them all. The other themes show them once "Art and music" is ticked on the page Events, which is off at first. A search that finds nothing else also finds them while the switch is off.
+The same works are events of History of the World. The theme **Culture and art** shows them all. The other themes show them once "Art and music" is chosen among the topics of the page Events, which is off at first. A search that finds nothing else also finds them while the switch is off.
 
 ## At the easel
 

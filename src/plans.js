@@ -7,6 +7,7 @@ import {cathedrals} from './cathedralPlans.js'
 import {softFrame} from './softEdge.js'
 import {around,drawAround,fading,openEdges,openEnds,softGround} from './landscape.js'
 import {castlePlans} from './castlePlans.js'
+import {normalize} from './historyPanel.js'
 import {moments,siege,year as siegeYear} from './dybbol.js'
 
 // Ground plans of ancient cities and sites, drawn over whichever historical map is in use. scripts/plans.py
@@ -22,15 +23,17 @@ import {moments,siege,year as siegeYear} from './dybbol.js'
 //   region its place in the list of plans, one of `regions`
 //   note   what else the caption says
 //   straight  walls that run straight from corner to corner, not in a curve
-//   relief true if it opens in 3D, see src/cityView.js. Such a city also stands in `reliefs` of src/links.js
+//   relief first and last year in 3D, if it opens there, see src/cityView.js. Such a city also stands in `reliefs` of src/links.js
 //   land   colour of the land that covers the coarser sea of the map, if not that of sand
 //   also   more buttons within the plan, each a name and a view
 // A map that draws some parts of a city itself lists their English names in view.without.
 export const regions={italy:['Italy','Italien'],malta:['Malta','Malta'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],gulf:['The Gulf','Persischer Golf'],egypt:['Egypt','Ägypten'],mesopotamia:['Mesopotamia','Mesopotamien'],persia:['Persia','Persien'],africa:['North Africa','Nordafrika'],west:['Western Europe','Westeuropa'],north:['Central Europe','Mitteleuropa'],nordic:['Scandinavia','Skandinavien'],eastern:['Eastern Europe','Osteuropa'],maya:['The Maya','Die Maya'],mexico:['Aztecs and central Mexico','Azteken und Zentralmexiko'],inca:['The Inca','Die Inka'],northamerica:['North America','Nordamerika'],siam:['Khmer Empire and Thailand','Khmer-Reich und Thailand'],hansecoast:['Hanseatic towns: the coast','Hansestädte: Küste'],hansesaxony:['Hanseatic towns: Saxony to Silesia','Hansestädte: Sachsen bis Schlesien'],hansewest:['Hanseatic towns: Westphalia and Rhine','Hansestädte: Westfalen und Rhein'],hansenl:['Hanseatic towns: Netherlands and Meuse','Hansestädte: Niederlande und Maas'],monasteries:['Monasteries','Klöster'],loire:['Castles of the Loire','Schlösser der Loire'],castlesDenmark:['Castles of Denmark','Burgen und Schlösser in Dänemark'],castlesRhine:['Castles along the Rhine','Burgen am Rhein'],castlesGermany:['Castles of Germany','Burgen und Schlösser in Deutschland'],castlesFrance:['Castles of France','Burgen und Schlösser in Frankreich'],castlesBritain:['Castles of Britain and Ireland','Burgen und Schlösser der Britischen Inseln'],castlesLow:['Castles of the Low Countries','Burgen und Schlösser der Niederlande und Belgiens'],castlesIberia:['Castles of Spain and Portugal','Burgen und Schlösser in Spanien und Portugal'],castlesItaly:['Castles of Italy','Burgen und Schlösser in Italien'],castlesAlps:['Castles of the Alps','Burgen und Schlösser der Alpenländer'],castlesCentral:['Castles of Central Europe','Burgen und Schlösser in Ostmitteleuropa'],castlesBalkans:['Castles of the Balkans','Burgen auf dem Balkan'],castlesNorth:['Castles of Scandinavia and Finland','Burgen und Schlösser in Schweden, Norwegen und Finnland'],castlesEast:['Castles of the Baltic and Eastern Europe','Burgen und Schlösser im Baltikum und in Osteuropa'],castlesCrusaders:['Castles of the crusades','Burgen der Kreuzzugszeit'],cathedrals:['Gothic churches','Gotische Kirchen'],australia:['Australia','Australien']}
 // Regions that share one folded part of the list where there are several of them.
 const families=[[/^hanse/,['Hanseatic towns','Hansestädte']],[/^(loire|castles)/,['Castles and palaces','Burgen und Schlösser']]]
+// These are no cities, or belong together for another reason than their place.
+const kinds=/^(hanse|loire|castles|monasteries|cathedrals)/
 export const cities=[
-  {id:'rome',relief:true,region:'italy',name:['Rome','Rom'],view:[12.488,41.892,2300],box:[12.44,41.86,12.55,41.93],span:[-753,2026],usual:320},
+  {id:'rome',relief:[-753,640],region:'italy',name:['Rome','Rom'],view:[12.488,41.892,2300],box:[12.44,41.86,12.55,41.93],span:[-753,2026],usual:320},
   {id:'alexandria',region:'egypt',name:['Alexandria','Alexandria'],view:[29.899,31.197,1900],box:[29.84,31.14,29.97,31.23],span:[-331,1303],usual:200},
   {id:'constantinople',region:'east',name:['Istanbul','Istanbul'],old:[[330,'Byzantium','Byzantion'],[1930,'Constantinople','Konstantinopel']],view:[28.953,41.013,1900],box:[28.9,40.98,29.01,41.05],span:[-657,2026],usual:565},
   {id:'hattusa',region:'east',name:['Hattusa','Hattuša'],note:['course of the city wall partly approximate','Verlauf der Stadtmauer teils ungefähr'],view:[34.6165,40.0137,5200],box:[34.595,39.995,34.645,40.035],span:[-2000,-550],usual:-1230,also:[['Hattusa: Great Temple','Hattuša: Großer Tempel',34.6155,40.0197,20000],['Hattusa: royal citadel','Hattuša: Königsburg',34.6193,40.0160,18000],['Hattusa: temple quarter','Hattuša: Tempelviertel',34.6178,40.0083,14000],['Yazılıkaya','Yazılıkaya',34.6325,40.0253,30000]]},
@@ -184,7 +187,7 @@ export const cities=[
   {id:'ostia',region:'italy',name:['Ostia and Portus','Ostia und Portus'],view:[12.2880,41.7535,5000],box:[12.225,41.735,12.32,41.8],span:[-620,850],usual:200},
   {id:'london',region:'west',name:['London','London'],old:[[886,'Londinium and Lundenwic','Londinium und Lundenwic']],view:[-.095,51.5125,2300],box:[-.22,51.465,.02,51.555],span:[50,2026],usual:1750},
   {id:'stonehenge',region:'west',name:['Stonehenge','Stonehenge'],view:[-1.8262,51.1789,75000],also:[['The whole landscape','Die ganze Landschaft',-1.818,51.183,4000],['Woodhenge','Woodhenge',-1.7858,51.1897,30000]],box:[-1.875,51.155,-1.755,51.215],span:[-8500,2026],usual:-2200},
-  {id:'paris',relief:true,region:'west',name:['Paris','Paris'],old:[[360,'Lutetia','Lutetia']],view:[2.342,48.857,2300],box:[2.245,48.81,2.42,48.905],span:[-40,2026],usual:1789},
+  {id:'paris',relief:[1610,1789],region:'west',name:['Paris','Paris'],old:[[360,'Lutetia','Lutetia']],view:[2.342,48.857,2300],box:[2.245,48.81,2.42,48.905],span:[-40,2026],usual:1789},
   {id:'versailles',region:'west',name:['Versailles','Versailles'],view:[2.1155,48.8065,8500],also:[['Palace','Schloss',2.1212,48.8045,40000],['Gardens and groves','Gärten und Boskette',2.1155,48.8062,19000],['The Trianons','Die Trianons',2.1075,48.8160,26000],['Queen’s Hamlet','Weiler der Königin',2.1128,48.8188,60000],['Town','Stadt',2.1290,48.8045,13000]],box:[2.072,48.789,2.15,48.824],span:[1624,2026],usual:1715},
   {id:'berlin',region:'north',name:['Berlin','Berlin'],old:[[1709,'Berlin and Cölln','Berlin und Cölln']],view:[13.398,52.516,2300],box:[13.27,52.465,13.48,52.565],span:[1237,2026],usual:1800},
   {id:'potsdam',region:'north',name:['Potsdam','Potsdam'],view:[13.0535,52.4005,5000],also:[['Old town and canal','Altstadt und Stadtkanal',13.0585,52.3980,13000],['Sanssouci Park','Park Sanssouci',13.0285,52.4015,9500],['New Garden','Neuer Garten',13.0700,52.4155,10000],['Babelsberg','Babelsberg',13.0905,52.4035,10000]],box:[12.99,52.375,13.11,52.43],span:[900,2026],usual:1790},
@@ -457,7 +460,7 @@ export const cities=[
   {id:'sydney',region:'australia',name:['Sydney','Sydney'],view:[151.2085,-33.8655,2300],box:[151.172,-33.895,151.246,-33.837],span:[1788,2026],usual:1900},
   {id:'marrakesh',straight:true,region:'africa',name:['Marrakesh','Marrakesch'],view:[-7.9905,31.6265,2600],box:[-8.038,31.582,-7.947,31.658],span:[1070,2026],usual:1600},
   {id:'beijing',region:'east',name:['Beijing','Peking'],old:[[1153,'Nanjing of the Liao','Nanjing der Liao'],[1215,'Zhongdu','Zhongdu'],[1267,'Yanjing','Yanjing'],[1369,'Dadu','Dadu'],[1403,'Beiping','Beiping']],view:[116.388,39.916,2300],box:[116.29,39.84,116.47,40],span:[938,2026],usual:1750},
-  {id:'athens',relief:true,region:'greece',name:['Athens','Athen'],view:[23.725,37.9735,2300],box:[23.615,37.92,23.75,37.995],span:[-800,2026],usual:-410},
+  {id:'athens',relief:[-600,600],region:'greece',name:['Athens','Athen'],view:[23.725,37.9735,2300],box:[23.615,37.92,23.75,37.995],span:[-800,2026],usual:-410},
   {id:'sparta',region:'greece',name:['Sparta','Sparta'],view:[22.4285,37.079,2600],box:[22.405,37.03,22.46,37.095],span:[-800,600],usual:250},
   {id:'giza',region:'egypt',name:['Giza','Gizeh'],view:[31.1328,29.9762,7500],box:[31.115,29.96,31.15,29.99],span:[-2600,640],usual:-2480},
   {id:'saqqara',region:'egypt',name:['Saqqara and Abusir','Sakkara und Abusir'],view:[31.2165,29.8715,7500],box:[31.19,29.822,31.24,29.91],span:[-3000,850],usual:-360},
@@ -511,7 +514,7 @@ const quarters=['#b9737c','#c79a4b','#7d9a72','#7f8fb0']
 // main vessel, ribs of the vaults, piers and towers.
 const order='gvhijoaArekdqxbtmsnpfcluwFVLPT',indoors='FVLP'
 // Screen pixels per degree from which names of each rank show, and from which plans show at all.
-const steps=[3500,9000,17000,34000,150000,400000],near=1400,few=8,church=90000
+const steps=[3500,9000,17000,34000,150000,400000],near=1400,few=8,most=30,church=90000
 // Here the lines of water are aqueducts, drawn like those outside the city. Elsewhere they are rivers and canals.
 const aqueducts=new Set(['rome','constantinople','caesarea','split','aquincum','merida'])
 const serif='Georgia,"Times New Roman",serif',long=400
@@ -933,6 +936,28 @@ export function plans(draw){
     const {year,note,region}=found,then=nameIn(found,year,german),more=note?' · '+note[german]:'',faint=region==='cathedrals'?rising:pale,round=landed(found)?today[Number(Boolean(german))]:''
     return german?`${then} um ${dated(year,1)}${more} · ${faint[1]}${round}`:`${then} around ${dated(year,0)}${year>0?' CE':''}${more} · ${faint[0]}${round}`
   }
+  // A field that finds plans by any of their names. The lists come back once it is empty.
+  function finder(found,row,lists,german){
+    const field=Object.assign(document.createElement('input'),{type:'search',placeholder:['City, castle or monastery','Stadt, Burg oder Kloster'][german]}),results=document.createElement('div')
+    field.setAttribute('aria-label',field.placeholder)
+    results.className='planResults'
+    results.hidden=true
+    results.setAttribute('role','status')
+    const words=c=>normalize([...c.name,...(c.old||[]).flatMap(([,...names])=>names),...(c.also||[]).flatMap(([en,de])=>[en,de])].join(' '))
+    let known=found.map(c=>[words(c),c]),asked=false
+    const look=()=>{
+      const terms=normalize(field.value.trim()).split(/\s+/).filter(Boolean),some=terms.length?known.filter(([text])=>terms.every(w=>text.includes(w))).map(([,c])=>c):[]
+      results.hidden=!terms.length
+      lists.hidden=!!terms.length
+      const note=!some.length?['No plan of this theme has this name.','Kein Plan dieses Themas trägt diesen Namen.'][german]:some.length>most?[`The first ${most} of ${some.length}`,`Die ersten ${most} von ${some.length}`][german]:''
+      results.replaceChildren(...some.length?[row(some.slice(0,most))]:[],...note?[Object.assign(document.createElement('small'),{textContent:note})]:[])
+      if(asked||!terms.length||!found.some(c=>c.region==='egypt'))return
+      asked=true
+      sitesOfEgypt().then(sites=>{known=[...known,...sites.map(planOfSite).map(c=>[words(c),c])];look()}).catch(()=>{asked=false})
+    }
+    field.oninput=look
+    return [field,results]
+  }
   // A button for each plan within the map in use.
   function controls(host,api,{box=[-180,-90,180,90],span=[-Infinity,Infinity],plans=span}){
     span=plans
@@ -961,30 +986,38 @@ export function plans(draw){
       siegePanel={part,year}
       host.append(part)
     }
-    host.append(make('div',['City plans','Stadtpläne'][german]+(found.some(c=>c.region==='egypt')?[' and temples',' und Tempel'][german]:''),'atlasHeading'))
-    const solid=found.filter(c=>c.relief)
+    const heading=text=>make('div',text,'atlasHeading')
+    // The cities that stand in 3D in these years.
+    const solid=found.filter(c=>c.relief&&c.relief[0]<=span[1]&&c.relief[1]>=span[0])
     if(solid.length){
       const list=make('div','','campaigns')
-      for(const c of solid)list.append(Object.assign(make('button',c.name[german]+' · 3D'),{onclick:()=>api.openRelief(c)}))
-      host.append(list)
+      for(const c of solid)list.append(Object.assign(make('button',c.name[german]),{onclick:()=>api.openRelief(c)}))
+      host.append(heading('3D'),list)
     }
-    if(found.length<=few)return host.append(row(found))
-    const fold=(name,content)=>{const part=make('details','','planRegion');part.append(make('summary',name),content);return part}
-    // Many plans are folded up by region.
-    const parents=new Map()
-    for(const [id,name] of Object.entries(regions)){
+    const title=['City plans','Stadtpläne'][german]+(found.some(c=>c.region==='egypt')?[' and temples',' und Tempel'][german]:'')
+    if(found.length<=few)return host.append(heading(title),row(found))
+    const lists=make('div','','planLists')
+    host.prepend(...finder(found,row,lists,german))
+    host.append(lists)
+    const fold=(name,count,content)=>{const part=make('details','','planRegion'),head=make('summary',name);head.append(make('small',count));part.append(head,content);return part}
+    // Many plans are folded up, the cities by region and other sites by their kind.
+    const parents=new Map(),sorted=[[title,([id])=>!kinds.test(id)],[['Other sites by kind','Andere Orte nach Art'][german],([id])=>kinds.test(id)]].map(([name,test])=>{
+      const own=Object.entries(regions).filter(test).filter(([id])=>found.some(c=>c.region===id)),box=make('div','','planGroup')
+      if(own.length){box.append(heading(name));lists.append(box)}
+      return own.map(entry=>[...entry,box])
+    }).flat()
+    for(const [id,name,box] of sorted){
       const group=found.filter(c=>c.region===id)
-      if(!group.length)continue
-      const part=fold(`${name[german]} · ${group.length}`,row(group))
+      const part=fold(name[german],group.length,row(group))
       part.open=group.length===found.length
       const family=families.find(([test])=>test.test(id)),all=family&&found.filter(c=>family[0].test(c.region))
-      if(!family||all.length===group.length)host.append(part)
+      if(!family||all.length===group.length)box.append(part)
       else{
         if(!parents.has(family)){
-          const parent=fold(`${family[1][german]} · ${all.length}`,part)
+          const parent=fold(family[1][german],all.length,part)
           parent.open=all.length===found.length
           parents.set(family,parent)
-          host.append(parent)
+          box.append(parent)
         }else parents.get(family).append(part)
       }
       if(id!=='egypt')continue
@@ -993,7 +1026,7 @@ export function plans(draw){
       const fill=()=>part.open&&!more.childElementCount&&sitesOfEgypt().then(sites=>{
         if(!more.childElementCount)for(const [key,name] of Object.entries(parts)){
           const some=sites.filter(s=>s.group===key).map(planOfSite)
-          more.append(fold(`${name[german]} · ${some.length}`,row(some)))
+          more.append(fold(name[german],some.length,row(some)))
         }
       }).catch(()=>{})
       part.ontoggle=fill
