@@ -1,0 +1,168 @@
+# Events of History of the World in which a ship of the register takes part, for the links on her page. scripts/ships.mjs reads it.
+#   YEAR ENGLISH TITLE OF THE EVENT | ids of the ships
+# The events of the sea battles and of the journeys are found by the build. So are the themes: a ship belongs to those of her
+# events. A line with * gives themes to all ships of a kind, country and time: kind country from to | marks of the themes, with - for any.
+* submarine germany 1935 1945 | ŭ2d
+* - germany 1920 1945 | 2d
+* liner - 1838 2026 | ł
+1591 Last fight of the Revenge | revenge-1588
+1628 The Vasa sinks | vasa
+1667 Raid on the Medway | royal-charles
+1782 Battle of the Saintes | ville-de-paris
+1808 HMS Phaeton in Nagasaki | phaeton-1794
+1838 The Sirius and the Great Western reach New York | sirius-1838 great-western
+1838 Great Western crosses the Atlantic | great-western
+1840 Cunard’s mail steamers begin to sail | britannia-1840
+1843 The Great Britain is launched at Bristol | great-britain
+1970 The Great Britain comes home | great-britain
+1856 The Persia, Cunard’s first steamer of iron | persia
+1857 The Novara sails round the world | novara novara-1866
+1864 A Habsburg leaves for Mexico | novara novara-1866
+1858 The Great Eastern is afloat | great-eastern
+1866 Lasting Atlantic cable | great-eastern
+1870 The Oceanic changes the comfort of the liners | oceanic-1871
+1773 Cook crosses the Antarctic Circle | resolution
+1791 HMS Pandora hunts the Bounty mutineers | bounty
+1836 Charles Darwin walks across St Helena | beagle
+1889 The City of Paris crosses at 20 knots | city-of-paris city-of-new-york
+1897 The Kaiser Wilhelm der Große sails for New York | kaiser-wilhelm-der-grosse
+1914 The Kaiser Wilhelm der Große is sunk as a cruiser | kaiser-wilhelm-der-grosse
+1899 The first winter on the Antarctic continent | southerncross
+1900 The Deutschland takes the record for Hamburg | deutschland-1900
+1907 The Lusitania and the Mauretania win back the Blue Riband | lusitania mauretania
+1909 Wireless saves the people of the Republic | republic
+1909 The Waratah vanishes | waratah
+1911 Launch of the Titanic | titanic
+1911 First voyage of the Olympic | olympic
+1912 The Titanic sets out on her maiden voyage | titanic
+1912 Sinking of the Titanic | titanic
+1912 Halifax buries the dead of the Titanic | titanic
+1912 The Carpathia brings the survivors to New York | carpathia titanic
+1914 First convention for safety at sea | titanic
+1985 Wreck of the Titanic found | titanic
+1913 The Imperator, the largest ship in the world | imperator
+1914 The Empress of Ireland sinks | empress-of-ireland
+1914 German cruisers shell Papeete | scharnhorst gneisenau
+1915 End of the Dresden at Más a Tierra | dresden
+1915 Battle of the Dogger Bank | seydlitz moltke
+1915 Battle of the Gulf of Riga | moltke
+1915 Sinking of the Lusitania | lusitania
+1916 The Britannic sinks off Kea | britannic
+1916 Lord Kitchener is lost at sea | hampshire
+1917 America takes over the German liners | vaterland
+1922 German giants sail under the British flag | majestic-1922 imperator vaterland
+1925 A motor ship on the North Atlantic | gripsholm
+1942 The Gripsholm exchanges prisoners of the war | gripsholm
+1927 The Île de France brings modern style on board | ile-de-france
+1927 The Principessa Mafalda sinks off Brazil | principessa-mafalda
+1927 The Cap Arcona sails to Buenos Aires | cap-arcona
+1945 The Cap Arcona is sunk | cap-arcona
+1929 The Bremen wins the Blue Riband | bremen-1929
+1939 The Bremen slips through the blockade | bremen-1929
+1950 The Europa becomes the Liberté | europa
+1930 The Hikawa Maru sails to Seattle | hikawa-maru
+1933 The Rex wins the Blue Riband for Italy | rex
+1933 L’Atlantique burns in the Channel | latlantique
+1934 The Morro Castle burns off New Jersey | morro-castle
+1932 The Normandie is launched | normandie
+1935 First voyage of the Normandie | normandie
+1942 The Normandie burns at New York | normandie
+1930 Work on the Queen Mary begins and stops | queen-mary-1936
+1936 First voyage of the Queen Mary | queen-mary-1936
+1942 The Queen Mary cuts a cruiser in two | queen-mary-1936
+1967 The Queen Mary retires to California | queen-mary-1936
+1936 The Batory sails for New York | batory
+1938 The Wilhelm Gustloff goes on her first cruise | wilhelm-gustloff
+1945 The Wilhelm Gustloff sinks | wilhelm-gustloff
+1939 The refugees of the St Louis | st-louis
+1939 Havana turns the St. Louis away | st-louis
+1939 The liner Athenia is sunk on the first day | athenia u-30
+1940 The Queen Elizabeth crosses in secret | queen-elizabeth
+1946 The Queen Elizabeth carries passengers at last | queen-elizabeth
+1972 The Queen Elizabeth burns at Hong Kong | queen-elizabeth
+1940 Bombs sink the Lancastria | lancastria
+1940 U 32 sinks the Empress of Britain | empress-of-britain u-32
+1948 Empire Windrush arrives | empire-windrush
+1954 Fire on the Empire Windrush | empire-windrush
+1952 The United States wins the Blue Riband for ever | united-states-1952
+1969 The United States is laid up | united-states-1952
+2026 The United States becomes a reef | united-states-1952
+1956 The Andrea Doria and the Stockholm collide | andrea-doria stockholm-1948
+1958 A submarine passes under the North Pole | nautilus
+1960 The Oriana reaches Sydney | oriana
+1962 First voyage of the France | france
+1974 The crew occupies the France | france
+1982 The Canberra lands troops in the Falklands | canberra
+2004 First voyage of the Queen Mary 2 | queen-mary-2
+2008 The Queen Elizabeth 2 goes to Dubai | queen-elizabeth-2
+1939 U-boat sinks the Royal Oak | royal-oak-1916 u-47
+1939 The carrier Courageous is lost | u-29
+1940 Germany takes Bergen, Britain sinks the Königsberg | konigsberg
+1940 Attack on Mers el-Kébir | hood ark-royal
+1940 Battle of Calabria | warspite-1916
+1940 Battle of Cape Spartivento | ark-royal renown
+1940 Altmark incident | cossack
+1941 The Bismarck is photographed near Bergen | bismarck
+1941 Suffolk sights the Bismarck | bismarck suffolk norfolk prinz-eugen
+1941 Battle of the Denmark Strait | bismarck prinz-eugen hood prince-of-wales
+1941 Swordfish from Victorious attack the Bismarck | bismarck victorious
+1941 A Catalina finds the Bismarck | bismarck
+1941 A torpedo cripples the Bismarck | bismarck ark-royal renown
+1941 Sinking of the Bismarck | bismarck king-george-v rodney dorsetshire norfolk
+1941 U 81 sinks the Ark Royal | ark-royal u-81
+1941 The battleship Barham blows up | barham u-331
+1941 HMAS Sydney and the Kormoran sink each other | kormoran
+1941 Prince of Wales and Repulse sunk | prince-of-wales
+1941 Italian frogmen raid Alexandria | valiant-1916
+1942 Channel Dash | scharnhorst-1936 gneisenau-1936 prinz-eugen
+1942 Convoy PQ 17 is destroyed | tirpitz
+1942 Battle of the Eastern Solomons | enterprise
+1942 Battle of the Santa Cruz Islands | enterprise hornet-1942
+1942 Naval battle of Guadalcanal | kirishima
+1942 Battle of the Barents Sea | deutschland-lutzow
+1943 Battle of the North Cape | scharnhorst-1936
+1944 Battle of the Sibuyan Sea | musashi yamato
+1944 Battle of Cape Engaño | zuikaku
+1945 Battle of the Malacca Strait | haguro
+1945 Last voyage of the Yamato | yamato
+1935 A new U 1 for the new navy | u-1
+1941 Germany loses its three best commanders | u-47 u-99 u-100
+1940 The Arandora Star with its prisoners | u-47
+1940 The children of the City of Benares | u-48
+1941 The Enigma of U 110 | u-110
+1941 A U-boat surrenders to an aircraft | u-570
+1941 Convoy SC 42 off Greenland | u-501
+1941 An American destroyer is sunk before America’s war | u-552
+1941 U 68 sinks the tanker Darkdale off St Helena | u-68
+1942 Operation Paukenschlag before New York | u-123
+1942 U 156 shells the refinery of Aruba | u-156
+1942 The Laconia: rescuers under bombs | u-156
+1942 The first U-boat sunk off America | u-85
+1942 U-boats in the St Lawrence | u-553
+1942 Saboteurs land from U-boats | u-202 u-584
+1942 U 166 off the mouth of the Mississippi | u-166
+1942 U 507 brings Brazil into the war | u-507
+1942 Ore ships sunk at anchor off Newfoundland | u-513 u-518
+1942 Two sailors die for the code books of U 559 | u-559
+1942 The Nova Scotia and the order not to rescue | u-177
+1942 One survivor of the Ceramic | u-515
+1943 U 515 sinks seven ships in one night | u-515
+1943 Four chaplains on the Dorchester | u-223
+1943 Subhas Chandra Bose changes boats at sea | u-180
+1943 German boats in Penang | u-178
+1943 A German weather station in Canada | u-537
+1944 The Americans capture U 505 | u-505
+1954 U 505 comes to Chicago | u-505
+1944 Shots at the shipwrecked of the Peleus | u-852
+1945 The Peleus trial in Hamburg | u-852
+1944 Christmas Eve off Cherbourg | u-486
+1945 U 1206 founders after an accident with its toilet | u-1206
+1945 U 977 appears in Argentina | u-977 u-530
+1945 Type XXI comes too late | u-2511
+1984 A boat of type XXI becomes a museum | u-2540
+1945 The last ships sunk by a U-boat | u-2336
+1945 U 234 arrives with uranium for Japan | u-234
+1945 A submarine sinks another, both under water | u-864
+1945 The last fight off the American coast | u-853
+1993 U 534 is raised from the Kattegat | u-534
+1936 Naval memorial at Laboe | u-995

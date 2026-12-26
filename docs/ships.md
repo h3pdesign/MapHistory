@@ -184,3 +184,7 @@ A ship has a folder there with four files:
 - Japan 1914–1918 is a minimum: Tsingtao (295), the Mediterranean (78), the Tsukuba (305) and the Kawachi (500). No total for the navy was found, also not in the Japanese government's statistics.
 
 **Battles.** A choice, not a count of all victories. Who won Jutland and the Coral Sea is open, so both have no winner.
+
+## Themes, events and journeys
+
+`data/ship-atlas.txt` says in which events of History of the World a ship takes part: year and English title of the event, then the ids of the ships. A line with `*` gives themes to all ships of a kind, country and time. `scripts/ships.mjs` adds the events of the sea battles and of the journeys by itself, and for the submarines Black May, Regenbogen and Operation Deadlight by the dates of their history. A ship belongs to the themes of all her events. Europe, the Mediterranean, the sagas and the inventions are left out. The build stops when an event or a ship does not exist, for example after an event got a new title. The page of a ship and the specials link to all of these, and `#ships?theme=2` or `#ships?order=theme` shows the register by theme.
