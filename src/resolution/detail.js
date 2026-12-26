@@ -291,7 +291,7 @@ export function deckNails(points,from,to,gap=.85,xs=beams){
   return [many(rows.flatMap(i=>at.filter((_,k)=>(k+i*2+60)%5===0).map(x=>[[x,i*gap],[x,(i+1)*gap]])),{w:.6,c:'#8a6f45'}),dots(rows.flatMap(i=>at.filter(x=>Math.abs((i+.5)*gap)<lineAt(points,x)-1.2).flatMap(x=>[[x-.18,(i+.28)*gap],[x+.18,(i+.72)*gap]])),{w:.75,c:'#8a6f45'})]
 }
 /** Knees along the side under the ends of the beams. */
-export const lodging=(points,xs)=>two(s=>areas(xs.filter(x=>x>2&&x<100).map(x=>{const y=lineAt(points,x)-1.05;return [[x+.42,s*y],[x+2.6,s*(lineAt(points,x+2.6)-1.05)],[x+2.5,s*(y-.35)],[x+1.2,s*(y-.55)],[x+.85,s*(y-2.2)],[x+.42,s*(y-2.4)]]}),'#c0935a',{w:.4,o:.55}))
+export const lodging=(points,xs,end=100)=>two(s=>areas(xs.filter(x=>x>2&&x<end).map(x=>{const y=lineAt(points,x)-1.05;return [[x+.42,s*y],[x+2.6,s*(lineAt(points,x+2.6)-1.05)],[x+2.5,s*(y-.35)],[x+1.2,s*(y-.55)],[x+.85,s*(y-2.2)],[x+.42,s*(y-2.4)]]}),'#c0935a',{w:.4,o:.55}))
 export const gunTop=(x,half)=>two(s=>{
   const y=k=>s*(half-k),m=x+1.02
   return [areas([[.12,1.3],[.12,3.9],[1.66,1.3],[1.66,3.9]].map(([a,b])=>square(x+a,y(b),x+a+.28,y(b+.75))),'#6d4522',{w:.4}),many([1.6,3.9].map(k=>[[x+.1,y(k)],[x+1.95,y(k)]]).concat([[[x+.55,y(2.4)],[x+1.5,y(2.4)]],[[x+.62,y(1.2)],[x+1.42,y(1.2)]],[[x+.66,y(0)],[x+1.38,y(0)]]]),{w:.5}),ring(m,y(5.1),.18,{f:IRON,w:.5}),areas([square(m-.24,y(4.7),m+.24,y(3.9))],OAK,{w:.4}),
