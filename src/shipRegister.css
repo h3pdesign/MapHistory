@@ -124,3 +124,7 @@
   #ships .shipHead h2{font-size:27px}
 }
 @media(prefers-reduced-motion:reduce){.shipStage canvas{animation:none}}
+.shipHistory{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.45}
+.shipHistory li{display:grid;grid-template-columns:7.6em minmax(0,1fr);gap:0 12px;padding:7px 0;border-top:1px solid var(--line);break-inside:avoid}
+.shipHistory .year{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.shipUnsure{font-size:13px;color:var(--muted)}

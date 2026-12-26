@@ -652,7 +652,7 @@ Abusir 31.203 29.898 Abusir
 TellBasta 31.51 30.57 Tell Basta
 ItjtawyLisht 31.225 29.575 Itjtawy · Lisht~Itjtaui · Lischt
 Heliopolis 31.307 30.129 Heliopolis
-Buhen 30.967 21.8 Buhen
+Buhen 31.283 21.917 Buhen
 Hawara 30.9 29.274 Hawara
 CrocodilopolisFaiyum 30.84 29.31 Crocodilopolis · Faiyum~Krokodilopolis · Faijum
 GizaSphinx 31.1376 29.9753 Giza · Sphinx~Gizeh · Sphinx
