@@ -120,7 +120,7 @@ struct WarsTV: View {
                         ForEach([("1",tr(data.wars[0].name)),("2",tr(data.wars[1].name)),("dead",tr("The dead","Die Toten")),("themes",tr("All themes","Alle Themen"))],id:\.0) { id,name in
                             Button(name) {courses.forEach { $0.playing=false };view=id}.buttonStyle(.tv(on:shown==id)).accessibilityIdentifier("wars "+id)
                         }
-                    }.focusSection()
+                    }.frame(maxWidth:.infinity,alignment:.leading).focusSection()
                     switch shown {
                     case "dead": Toll(data:data,tr:tr)
                     case "themes": Themes(data:data,tr:tr)

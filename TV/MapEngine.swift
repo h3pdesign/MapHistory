@@ -141,6 +141,15 @@ final class MapEngine: @unchecked Sendable {
             $0.parts=StandParts()
         }
     }
+    /// The map of one technology, from src/tv/civilisations.js.
+    func technology(_ order:String,done:@escaping @Sendable (CGImage?)->Void) {
+        add {
+            $0.kept=nil
+            _=$0.code?.invokeMethod("technology",withArguments:[order])
+            done($0.kept)
+            $0.kept=nil
+        }
+    }
     /// One day of a World War on a small map, from src/tv/wars.js. The first time it only loads the map and gives nothing.
     func war(_ order:String,done:@escaping @Sendable (CGImage?)->Void) {
         add {

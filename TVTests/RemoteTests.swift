@@ -41,13 +41,56 @@ final class RemoteTests: XCTestCase {
     func testStartPage() {
         let app=launch()
         focus(app.buttons["history"],.down,in:app)
-        for section in ["expeditions","battles","maps","orders","lineage-rome","lineage-shoguns","worldwars","raids","ships","liners","historians","moon","genealogy","atelier","art","weimar","inventions","research"] {focus(app.buttons[section],.down,in:app)}
+        for section in ["atelier","expeditions","moon","liners","historians","lineage-rome","lineage-shoguns","orders","science","civilisations","worldwars","raids","battles","maps","ships","genealogy","art","weimar","inventions","research"] {focus(app.buttons[section],.down,in:app)}
         focus(app.buttons["genealogy"],.up,in:app)
         snapshot("Start page")
         remote.press(.select)
         XCTAssertTrue(app.staticTexts["Rulers of France"].waitForExistence(timeout:30))
         remote.press(.menu)
         XCTAssertTrue(app.buttons["genealogy"].waitForExistence(timeout:15))
+    }
+
+    func testCivilisations() {
+        let app=launch("civilisations")
+        let iron=app.buttons["cell mesopotamia iron"]
+        focus(app.buttons["cell mesopotamia farming"],.down,in:app)
+        focus(iron,.right,in:app)
+        XCTAssertTrue(app.staticTexts["civStory"].label.hasPrefix("Iron · Mesopotamia"))
+        snapshot("Civilisations")
+        remote.press(.select)
+        XCTAssertTrue(app.descendants(matching:.any)["techMap"].firstMatch.waitForExistence(timeout:15))
+        XCTAssertTrue(app.buttons["step mesopotamia"].waitForExistence(timeout:5))
+        let step=XCTNSPredicateExpectation(predicate:NSPredicate(format:"hasFocus == true"),object:app.buttons["step mesopotamia"])
+        XCTAssertEqual(XCTWaiter.wait(for:[step],timeout:5),.completed)
+        snapshot("Iron around the world")
+        focus(app.buttons["civ cards"],.up,in:app)
+        remote.press(.select)
+        focus(app.buttons["civMap mesopotamia"],.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Events"].waitForExistence(timeout:30))
+    }
+
+    func testScience() {
+        let app=launch("science")
+        XCTAssertTrue(app.staticTexts["387 entries"].waitForExistence(timeout:30))
+        let time=app.buttons["scienceTime"]
+        focus(time,.down,in:app)
+        for _ in 0..<4 {remote.press(.right)}
+        XCTAssertTrue(time.hasFocus)
+        let name=time.value as? String ?? ""
+        XCTAssertNotEqual(name,"Plimpton 322, triangles in clay")
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["entryName"].waitForExistence(timeout:10))
+        XCTAssertEqual(app.staticTexts["entryName"].label,name)
+        snapshot("Science entry")
+        remote.press(.menu)
+        XCTAssertTrue(app.staticTexts["387 entries"].waitForExistence(timeout:10))
+        // The card of the entry has the focus again.
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'entry ' AND hasFocus == true")).firstMatch.waitForExistence(timeout:5))
+        focus(app.buttons["field animals"],.up,in:app)
+        remote.press(.select)
+        XCTAssertFalse(app.staticTexts["387 entries"].waitForExistence(timeout:2))
+        snapshot("Animals")
     }
 
     func testHistory() {

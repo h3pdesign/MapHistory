@@ -46,7 +46,22 @@ enum CollectionFiles {
 
 /// A place in the app that the start page or another view can open directly.
 enum Destination: Hashable {
-    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),wars(WarsStart),navies(NaviesStart),historians(HistoriansStart),expeditions(String?),journey(String),battles,battle(String),city(String),maps(String?),research(String?),questions
+    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),wars(WarsStart),navies(NaviesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String),city(String),maps(String?),research(String?),questions
+
+    /// A page that a link of the website names, such as #moon?mission=apollo11 or #worldwars?war=2.
+    init?(link:String) {
+        if let start=MoonStart(link:link) {self = .moon(start);return}
+        if let start=HistoriansStart(link:link) {self = .historians(start);return}
+        if let start=CivStart(link:link) {self = .civilisations(start);return}
+        if let start=ScienceStart(link:link) {self = .science(start);return}
+        if link=="#forster" {self = .expeditions(nil);return}
+        if link=="#history?inventions" {self = .inventions();return}
+        if link.hasPrefix("#history?area="),let area=link.dropFirst(14).split(separator:"&").first {self = .history(area:String(area).removingPercentEncoding ?? String(area));return}
+        let second=link.hasSuffix("war=2")
+        if link.hasPrefix("#worldwars") {self = .wars(.init(view:second ? "2":"1"));return}
+        if link.hasPrefix("#navies") {self = .navies(.init(war:link.hasSuffix("war=1") ? 0:1));return}
+        return nil
+    }
 
     @MainActor @ViewBuilder var page:some View {
         switch self {
@@ -62,6 +77,8 @@ enum Destination: Hashable {
         case .wars(let start): WarsTV(start:start)
         case .navies(let start): NaviesTV(start:start)
         case .historians(let start): HistoriansTV(start:start)
+        case .civilisations(let start): CivilisationsTV(start:start)
+        case .science(let start): ScienceTV(start:start)
         case .expeditions(let type): AtlasTV(journeys:type)
         case .journey(let id): AtlasTV(journeys:"",trip:id)
         case .battles: BattlesTV()
@@ -115,7 +132,7 @@ struct Section: Identifiable {
     /// The group that is open at the start.
     var first=0
 
-    @MainActor static let all:[Section]=[history,expeditions,battles,maps,orders]+lineages+[wars,raids,ships,liners,historians,moon,genealogy,atelier,art,music,weimar,inventions,research]
+    @MainActor static let all:[Section]=[history,atelier,expeditions,moon,liners,historians]+lineages+[orders,science,civilisations,wars,raids,battles,maps,ships,genealogy,art,music,weimar,inventions,research]
 
     @MainActor private static var history:Section {
         let sheets:[(String,String,String)]=[("spruner500","c. 500 CE","Spruner"),("janvier1762","1762","Janvier"),("europe1812","1812","Andriveau-Goujon"),("sduk1844","1844","SDUK"),("rand1912","1912","Rand McNally")]
@@ -198,6 +215,21 @@ struct Section: Identifiable {
                 route:.history(area:"ł"),entries:[Entry(title:["On the map","Auf der Karte"],route:.history(area:"ł"))]
                     + (StartData.shared?.linerEvents ?? []).map { Entry(title:["The loss of the "+$0.name[0],"Der Untergang der "+$0.name[1]],route:.history(area:"ł",event:$0.event)) }
                     + (StartData.shared?.liners ?? []).map { Entry(title:$0.name,years:[$0.years,$0.years],route:.ships(.init(ship:$0.id))) })
+    }
+    private static var science:Section {
+        let data=ScienceData.shared
+        return Section(id:"science",title:["Science and discoveries","Wissenschaft und Entdeckungen"],
+                text:["387 discoveries and inventions in time, with pictures and sources: plants, animals, medicine, stars and numbers, and over a hundred by Greeks and Romans.","387 Entdeckungen und Erfindungen in der Zeit, mit Bildern und Quellen: Pflanzen, Tiere, Medizin, Sterne und Zahlen, und über hundert von Griechen und Römern."],
+                route:.science(.init()),entries:[
+                    Entry(title:["Plants","Pflanzen"],route:.science(.init(field:"plants"))),Entry(title:["Animals","Tiere"],route:.science(.init(field:"animals"))),
+                    Entry(title:["Greeks","Griechen"],route:.science(.init(culture:"greek"))),Entry(title:["Romans","Römer"],route:.science(.init(culture:"roman"))),
+                    Entry(title:["On the map","Auf der Karte"],route:.history(area:ScienceData.area))]
+                    + (data?.start ?? []).compactMap { data?.entries[$0] }.map { Entry(title:$0.name,years:$0.when,route:.science(.init(entry:"\($0.year) \($0.name[0])"))) })
+    }
+    private static var civilisations:Section {
+        Section(id:"civilisations",title:["Civilisations and their technology","Kulturen und ihre Technik"],
+                text:["Who could write, sail or cast iron, and since when? 21 civilisations side by side: what arose on the spot and what came from elsewhere.","Wer konnte schreiben, segeln oder Eisen gießen, und seit wann? 21 Kulturen nebeneinander: was vor Ort entstand und was von anderswo kam."],
+                route:.civilisations(.init()),entries:(CivData.shared?.techs ?? []).filter { ["writing","numbers","wheel","iron","paper"].contains($0.id) }.map { Entry(title:$0.name,route:.civilisations(.init(view:"tech",tech:$0.id))) })
     }
     private static var historians:Section {
         let data=HistoriansData.shared
@@ -315,6 +347,8 @@ struct CollectionHome: View {
             let word=parts.count>1 ? String(parts[1]):"cards"
             return [.historians(HistoriansStart(link:"#historians="+word) ?? .init())]
         }
+        if parts.first=="science" {return [.science(.init(field:parts.count>1 && parts[1] != "all" ? String(parts[1]):"",culture:parts.count>2 ? String(parts[2]):"",entry:UserDefaults.standard.string(forKey:"entry")))]}
+        if parts.first=="civilisations" {return [.civilisations(.init(view:parts.count>1 ? String(parts[1]):"table",tech:parts.count>2 ? String(parts[2]):nil))]}
         if parts.first=="ships" {return [.ships(parts.last=="detail" ? .init(detail:parts.count>2 ? String(parts[1]):"resolution"):.init(ship:parts.count>1 ? String(parts[1]):nil))]}
         if let section=Section.all.first(where:{ $0.id==parts.first ?? "" }) {
             guard parts.count>1 else {return [section.route]}

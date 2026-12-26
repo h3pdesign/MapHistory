@@ -157,7 +157,7 @@ struct RaidsTV: View {
                     Choice(title:tr("Order","Reihenfolge"),value:$book.sort,options:[("share",tr("Most destroyed","Am stärksten zerstört")),("bombs",tr("Most bombs","Meiste Bomben")),("people",tr("Largest","Größte")),("name",tr("By name","Nach Namen"))]).frame(width:470)
                     Choice(title:tr("Size","Größe"),value:$book.size,options:[(100,tr("Over 100,000 people","Über 100.000 Einwohner")),(20,tr("Over 20,000 people","Über 20.000 Einwohner")),(0,tr("All towns","Alle Städte"))]).frame(width:470)
                 }
-            }.focusSection()
+            }.frame(maxWidth:.infinity,alignment:.leading).focusSection()
             ScrollView {
                 VStack(alignment:.leading,spacing:24) {
                     switch book.view {

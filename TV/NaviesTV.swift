@@ -76,7 +76,7 @@ struct NaviesTV: View {
                 ForEach([("fleets",tr("Fleets","Flotten")),("ships",tr("Ships lost","Verluste")),("who",tr("Who sank whom","Wer versenkte wen")),("battles",tr("Battles","Schlachten")),("trade",tr("Trade","Handel")),("dead",tr("The dead","Tote"))],id:\.0) { id,name in
                     Button(name) {view=id;pair=nil}.buttonStyle(.tv(on:shown==id)).accessibilityIdentifier("navies "+id)
                 }
-            }.focusSection()
+            }.frame(maxWidth:.infinity,alignment:.leading).focusSection()
             switch shown {
             case "ships": ShipsLost(data:data,war:i,pair:$pair,tr:tr).id("\(i)"+(pair ?? []).joined())
             case "who": WhoSankWhom(data:data,war:i,tr:tr) {pair=$0;view="ships"}
