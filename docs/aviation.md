@@ -8,7 +8,7 @@ Links: `#history?area=ă&aviation=aircraft`, `pioneers`, `airlines` or `makers` 
 
 ## Changing it
 
-1. Texts and figures of aircraft, pioneers, makers and airlines: [aviationData.js](../src/aviationData.js). An aircraft also needs its shape in [earlyPlaneForms.js](../src/earlyPlaneForms.js) under the same id. `node scripts/early-plane-pictures.mjs id` draws its picture, with `cover` the one of the start page.
+1. Texts and figures of aircraft, pioneers, makers and airlines: [aviationData.js](../src/aviationData.js). An aircraft also needs its shape in [earlyPlaneForms.js](../src/earlyPlaneForms.js) under the same id. `node scripts/early-plane-pictures.mjs id` draws its picture, with `cover` the one of the start page. The Spirit of St. Louis has parts of its own in [spiritParts.js](../src/spiritParts.js), such as its engine and lettering.
 2. Places: [aviation-places.txt](../data/aviation-places.txt), then `python3 -I scripts/aviation.py`.
 3. Flights and lines: [campaigns/aviation.txt](../data/campaigns/aviation.txt), then `python3 scripts/campaigns.py`.
 4. Events: [chronology-aviation.txt](../data/chronology-aviation.txt) and [history-places-aviation.txt](../data/history-places-aviation.txt), then `python3 scripts/history.py` and `python3 scripts/introductions.py`. Events of other files, such as the first flight of the Wrights or the founding of KLM, carry the mark `ă` there.
@@ -32,5 +32,6 @@ Every place, event, aircraft, maker and airline names its own source. The main o
 - Dates of companies describe their own beginnings, which each company counts in its own way.
 - The Westfalen, the ship in mid-ocean that lifted the mail aircraft of Luft Hansa, stands at an assumed place.
 - The shapes of the models are simplified. Length and span follow the sources. Where the page names none, as for the Dornier Wal, the Benoist and the 14-bis, they were estimated, as were all other measures, from drawings and photographs by eye. Registration letters show a typical aircraft and were not all checked.
+- The Spirit of St. Louis is measured from a [drawing on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ryan_NYP.svg) and from photographs of 1927 and of the museum in Washington. It is shown as on the flight to Paris, without the flags painted on its cowling later. The place of the ailerons and small fittings are estimated by eye.
 - The swastikas that German aircraft carried from 1935 are left out on purpose.
 - Speeds of different aircraft cannot be compared exactly: some sources give top speed, others cruising speed.

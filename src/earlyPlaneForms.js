@@ -1,7 +1,7 @@
 // The measures of the aircraft in src/earlyPlaneModel.js, in metres. x counts from the nose, y from the middle of the body, z outwards.
 // Length L and span are those of the sources in src/aviationData.js, the other measures are read from drawings and photographs by eye.
-//   skins   name:[colour, kind], where kind is cloth, wood, paint, metal or ridged
-//   bodies  s: rows of [x, half width, half height, height of the middle], z sideways on both sides, square 2 for an ellipse, more for a box
+//   skins   name:[colour, kind], where kind is cloth, wood, paint, dope for smooth cloth with silver paint, metal, swirl for metal polished in circles, or ridged
+//   bodies  s: rows of [x, half width, half height, height of the middle] and if need be its own square, z sideways on both sides, square 2 for an ellipse, more for a box
 //   wings   r: rows of [out, front edge, depth, height, thickness], also for tails. fins: s: rows of [height, front edge, depth]
 //   props   [x, y, z, radius, blades, prop of wood or blade of metal] without an engine housing. spats: [x, y, z, half length, half width, half height, skin]
 //   lines   painted along the body from x to `to`
@@ -304,15 +304,19 @@ export const earlyPlaneForms={
     struts:[[3.4,-.85,2.35,3.5,.1,2.15,.04],[3.4,-.85,2.35,3.5,.1,2.55,.04],[4.9,-.85,2.35,4.8,.1,2.35,.04],[3.5,2.2,2.35,3.6,.9,2.35,.04],[4.9,2.2,2.35,4.7,.85,2.35,.04],[4,-1.85,2.35,3.4,-.88,1.9,.05],[4,-1.85,2.35,4.9,-.88,1.9,.05],[4,-1.85,2.35,3.4,-.88,2.8,.05],[4,-1.85,2.35,4.9,-.88,2.8,.05]],
     wheels:[[4,-1.95,1.95,.45,.16,'cloth'],[4,-1.95,2.75,.45,.16,'cloth'],[12.2,-.05,0,.14,.08]],cockpits:[[2.45,.74,0,.95,1,.24]],people:[[2.55,.12,.24,'sit'],[2.55,.12,-.24,'sit']]
   },
+  // Measured from the drawing Ryan_NYP.svg of Wikimedia Commons. What only this aircraft has stands in src/spiritParts.js.
   spirit:{
-    L:8.41,span:14.02,middle:2.9,hold:-.72,skins:{cloth:['#c6cacb','cloth'],hood:['#dfe1e0','metal'],spinner:['#e6e2d6','metal']},
-    bodies:[{skin:'cloth',square:4,s:[[.4,.4,.42,0],[1,.46,.56,0],[1.9,.47,.68,.04],[3.7,.46,.68,.04],[5.6,.3,.44,.1],[8,.05,.14,.26]],parts:[['hood',x=>1.7-x]]},{skin:'spinner',s:[[.02,.04,.04,0],[.15,.17,.17,0],[.4,.27,.27,0]]}],
-    wings:[{skin:'cloth',thick:.115,camber:.03,round:.6,r:[[0,1.75,2.13,.84],[7.01,1.75,2.13,.9]]},{skin:'cloth',...flat,r:[[0,6.4,1.35,.22],[1.85,6.75,.8,.22]]}],
-    fins:[{skin:'cloth',thick:.05,round:.4,s:[[.1,6.7,1.55],[.6,7.1,1.25],[1.35,7.5,.75]]}],
-    engines:[{x:.5,r:.56,l:0,prop:1.33,name:'blade'}],
-    struts:[[2.35,-.5,.45,2.2,.86,3.4,.045,'cloth'],[3.35,-.5,.45,3.2,.86,3.4,.045,'cloth'],[1.75,-1.35,1.3,2.25,-.02,2.05,.05,'cloth'],[1.75,-1.35,1.3,2.35,-.5,.42,.045,'cloth'],[1.75,-1.35,1.3,3.1,-.55,.42,.04,'cloth']],
-    wheels:[[1.75,-1.45,1.36,.38,.12,'cloth'],[8,-.02,0,.08,.05]],windows:[{x:3.75,y:.3,n:1,w:.55,h:.42}],
-    letters:[{text:'Spirit of St. Louis',x:1.25,y:.16,h:.26},{text:'N-X-211',wing:0,z:4.5,h:1.35},{text:'RYAN NYP',x:7.85,y:.72,h:.2,fin:.03}]
+    L:8.41,span:14.02,middle:2.9,hold:-.6,skins:{cloth:['#a4a7a5','cloth'],dope:['#9fa4a5','dope'],swirl:['#ffffff','swirl']},
+    bodies:[{skin:'swirl',wrap:true,around:72,s:[[0.33,0.272,0.275,0,2],[0.51,0.335,0.3385,-0.0115,2],[0.8,0.4,0.433,-0.013,2.6],[1.11,0.452,0.515,-0.005,3.6],[1.36,0.482,0.5725,0.0075,5],[1.5,0.494,0.6075,0.0225,7],[1.712,0.5,0.635,0.035,9],[1.72,0.5,0.635,0.035,9]]},
+      {skin:'dope',around:72,s:[[1.72,0.5,0.635,0.035,9],[1.728,0.5,0.635,0.035,9],[2.48,0.503,0.6485,0.0215,9],[2.94,0.5,0.6415,0.0285,9],[3.41,0.475,0.6215,0.0385,9],[3.66,0.455,0.6025,0.0455,8],[4.38,0.39,0.517,0.075,8],[4.66,0.363,0.487,0.084,8],[6.2,0.223,0.3455,0.1515,7],[7,0.15,0.2725,0.1875,6],[7.56,0.045,0.225,0.215,5],[7.64,0.028,0.2185,0.2185,5]]}],
+    wings:[{skin:'cloth',crisp:true,thick:.135,camber:.05,round:.25,r:[[0,1.53,2.13,.645],[7.01,1.53,2.13,.645]]},
+      {skin:'cloth',crisp:true,...flat,round:.001,r:[[0,6.79,0.775,.453],[0.3,6.79,0.775,.453],[0.7,6.805,0.76,.453],[0.93,6.83,0.735,.453],[1.1,6.885,0.68,.453],[1.25,6.97,0.595,.453],[1.36,7.08,0.485,.453],[1.43,7.2,0.365,.453],[1.47,7.33,0.235,.453],[1.484,7.5,0.065,.453]]},
+      {skin:'cloth',crisp:true,...flat,round:.001,r:[[0.06,7.585,0.035,.453],[0.44,7.585,0.705,.453],[0.7,7.585,0.65,.453],[0.93,7.585,0.585,.453],[1.1,7.585,0.515,.453],[1.25,7.585,0.415,.453],[1.36,7.585,0.315,.453],[1.43,7.585,0.205,.453],[1.47,7.585,0.115,.453],[1.484,7.585,0.035,.453]]}],
+    fins:[{skin:'dope',crisp:true,thick:.055,round:.001,s:[[.44,7,.635],[.52,7.08,.555],[.6,7.1,.535],[.8,7.2,.435],[1.066,7.33,.305]]},
+      {skin:'dope',crisp:true,thick:.055,round:.001,s:[[0.01,7.655,0.095],[0.05,7.655,0.325],[0.12,7.655,0.455],[0.25,7.655,0.595],[0.45,7.655,0.72],[0.66,7.655,0.755],[0.85,7.655,0.73],[1.08,7.655,0.605]]},
+      {skin:'dope',crisp:true,thick:.055,round:.001,s:[[1.08,7.335,0.925],[1.19,7.42,0.72],[1.27,7.52,0.49],[1.31,7.6,0.31],[1.337,7.72,0.1]]}],
+    windows:[{of:1,x:3.24,y:.375,n:1,w:.49,h:.36}],
+    letters:[{text:'N-X-211',x:7.81,y:1.155,h:.17,fin:-.005},{text:'RYAN',x:8.03,y:.83,h:.235,fin:-.005},{text:'NYP',x:8.03,y:.63,h:.235,fin:-.005},{text:'MFG. BY',x:8.03,y:.475,h:.062,fin:-.006},{text:'RYAN AIRLINES',x:8.03,y:.42,h:.062,fin:-.006}]
   },
   bremen:{
     L:10.5,span:17.75,middle:3.8,hold:-.85,skins:{metal:['#b9bfc1','ridged'],hood:['#9ba2a5','metal']},
