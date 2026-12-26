@@ -37,3 +37,23 @@ A special with drawings of its own for one ship is added in [shipSpecials.js](..
 - `feature` in [shipSpecials.js](../src/shipSpecials.js) gives the ship the large place above all others in the register. After a change of the side view, take its picture `public/ships/resolution/feature.webp` anew: left half in colour, right half as line drawing.
 - [texts.js](../src/resolution/texts.js) explains each part, says whether it is on the plan, named in the records, worked out or only usual for the time, and gives the source.
 - Not certain: some digits in the table of masts and yards, the exact look after the alterations at Sheerness, the gun deck (no plan known), which ports had no gun, and all colours and contents.
+
+## Other ships in full detail
+
+The page itself is [shipDrawing.js](../src/shipDrawing.js) and the same for every ship. All ships but the Resolution are drawn by the tools in [src/shipyard](../src/shipyard).
+
+A ship has a folder there with four files:
+
+1. `plan.js` holds every measured number: deck lines, outlines, waterlines or frames, ports, masts, and the figures written on the plans. `check()` measures the finished drawing. The unit is a foot, x runs from the after end of the gun deck forward, z from the top of the keel upward.
+2. `ship.js` puts rooms, hatches, guns and fittings in place and draws what only this ship has, such as stern and figurehead. `shipyard(spec)` from [draw.js](../src/shipyard/draw.js) makes all sheets from it. `o.alt` is a second state of the ship. `enlarged` is the sheet with the fittings.
+3. `texts.js` has the sources, how sure each part is, and what is known of this ship only. General words for common parts are in [words.js](../src/shipyard/words.js).
+4. `page.js` has the head of the page and the table that compares the drawing with the plans.
+
+[rig.js](../src/shipyard/rig.js) draws masts, yards, ropes and sails and knows the rules printed by David Steel in 1794 for ships without a list of their own. [ornament.js](../src/shipyard/ornament.js) has windows, balusters, carvings and flags. Then add the ship to [shipSpecials.js](../src/shipSpecials.js) with a cover, and to [the test](../src/shipyard/shipyard.test.js). Pictures of plans under copyright are only measured and linked, never added to the repository.
+
+### HMS Victory
+
+- Measured on seven plans in Royal Museums Greenwich, ZAZ0120 to ZAZ0126, at 1:48. They are linked on the page.
+- Two states: Trafalgar 1805, and 1765 as built. Hull, decks and ports are the same for both.
+- Masts and yards follow Steel's rules, because no list of this ship was found.
+- Not certain: the use of single rooms on the orlop, the carvings of 1765, the shades of 1805, furniture and contents.

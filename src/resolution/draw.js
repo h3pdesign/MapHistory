@@ -1,5 +1,6 @@
 import {ink,areas,square,arc,dots,bar,INK,n,at,px,d,line,area,many,box,ring,words,part,clip,sheet,span,cutLine,between,ruler,noise,seaLine,man,FINE,CUT,WOOD,PALE,DARK,RED,ROPE,BLUE,IRON,pole,block,rope} from './pen.js'
 import * as fine from './detail.js'
+import {strip,cask,sack,rolled,coil,wall,ringOf,insetHalf,planks,hatch,mastSpot,named,boatPlan,door} from '../shipyard/stores.js'
 import {feet,fx,fz,lowerX,platformX,upperX,lines,lineAt,railAt,section,halfAt,upTo,inside,resample,round,outlines,beams,ports,portSize,portFoot,masts,heels,spars,frames,reach,water,scale} from './plan.js'
 
 /**
@@ -225,12 +226,6 @@ export function side({banks=false,sail=true,key='s'}={}){
 }
 
 /* ---- lengthwise section ---- */
-const strip=(points,thick=.28,f=CUT)=>area([...points,...[...points].reverse().map(([x,z])=>[x,z-thick])],f,{w:.7})
-const cask=(x,z,l=3.3,r=1.25)=>[area(round([[x,z+r*.8],[x+l/2,z+r],[x+l,z+r*.8]],5).concat(round([[x+l,z-r*.8],[x+l/2,z-r],[x,z-r*.8]],5)),'#b98f58',{w:.7}),many([.08,.27,.73,.92].map(t=>{const h=r*(.8+.2*Math.sin(Math.PI*t));return [[x+l*t,z+h],[x+l*t,z-h]]}),{w:1.1,c:'#4a3f35'}),many([-.45,0,.45].map(k=>[[x+.05,z+r*k],[x+l-.05,z+r*k]]),{w:.4,c:'#7d5c33'})]
-const sack=(x,z)=>area(round([[x,z],[x-.1,z+1],[x+.5,z+1.7],[x+1.3,z+1.6],[x+1.7,z+.9],[x+1.5,z]],4),'#d8c7a0',{w:.7})
-const rolled=(x,z,l)=>[box(x,z,x+l,z+.9,'#efe6d0',{w:.7}),many([.25,.5,.75].map(t=>[[x+l*t,z],[x+l*t,z+.9]]),{w:.8})]
-const coil=(x,z,r=1.5)=>span(0,3,1).map(i=>area(round([[x-r,z+i*.42],[x,z+i*.42-.1],[x+r,z+i*.42],[x+r,z+i*.42+.36],[x,z+i*.42+.28],[x-r,z+i*.42+.36]],3),'#a58a5c',{w:.5}))
-const wall=(x,a,b)=>area([[x-.1,a],[x+.1,a],[x+.1,b],[x-.1,b]],'#7a5a35',{w:.5})
 const room=(x0,x1,floor,ceiling,f)=>area([...cutLine(floor,x0,x1),...cutLine(ceiling,x0,x1).reverse().map(([x,z])=>[x,z-1.05])],f,{w:0,o:.75})
 const gun=(x,z)=>[ring(x,z+1.35,.42,{f:IRON}),box(x-.75,z+.25,x+.75,z+.95,'#8c5a2b',{w:.7}),ring(x-.55,z+.28,.28,{f:'#6d4522',w:.6}),ring(x+.55,z+.28,.28,{f:'#6d4522',w:.6}),fine.gunBack(x,z)]
 export function long({banks=false,key='l'}={}){
@@ -420,19 +415,12 @@ export function cross(x,{banks=false,key='c'}={}){
 }
 
 /* ---- decks from above ---- */
-const plan=(points,sign)=>points.map(([x,y])=>[x,sign*y])
-const ringOf=points=>[...points,...plan(points,-1).reverse()]
-const insetHalf=(points,by)=>points.map(([x,y],i)=>{const a=points[Math.max(0,i-1)],b=points[Math.min(points.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return [x+(b[1]-a[1])/l*by,Math.max(0,y-(b[0]-a[0])/l*by)]})
-const planks=(points,from,to,gap=.85)=>many(span(-Math.floor(15/gap),Math.floor(15/gap),1).map(i=>[[from,i*gap],[to,i*gap]]),{w:.4,c:'#c4ab7c'})
-const hatch=(x0,x1,h,{grate=false,ladder=false}={})=>[box(x0-.35,-h-.35,x1+.35,h+.35,'#b98d5d'),box(x0,-h,x1,h,grate?'#5c4a36':'#3a2f26'),grate?many([...span(x0+.4,x1-.2,.45).map(x=>[[x,-h],[x,h]]),...span(-h+.4,h-.2,.45).map(y=>[[x0,y],[x1,y]])],{w:1.3,c:'#c9a874'}):'',ladder?many(span(x0+.5,x1-.2,.55).map(x=>[[x,-h+.3],[x,h-.3]]),{w:1.8,c:'#c9a874'}):'',fine.hatchWork(x0,x1,h)]
-const mastSpot=(m,r)=>[ring(m.x,0,r*1.35,{f:'#c9a874'}),ring(m.x,0,r,{f:'#e3c48d'}),fine.mastPlan(m.x,r),ring(m.x,0,r*.2,{f:INK})]
 const gunPlan=(x,half)=>[1,-1].map(s=>[box(x+.3,s*(half-4.6),x+1.75,s*(half-.9),'#8c5a2b',{w:.7}),area([[x+.6,s*(half-4.9)],[x+1.45,s*(half-4.9)],[x+1.28,s*(half+1.2)],[x+.77,s*(half+1.2)]],IRON,{w:.7})]).concat(fine.gunTop(x,half))
 const gauge=ruler
 const deckSheet=(name,points,key,inner,over='')=>{
   const out=ringOf(points),inn=ringOf(insetHalf(points,1.05).filter(p=>p[0]<=points.at(-1)[0]))
   return sheet([-170,-190,1480,410],name,[part('hull',area(out,CUT,{w:1.8})),clip(key+'deck',inn,[area(inn,PALE,{w:0}),inner]),line(inn,{w:1,close:true}),part('futtocks',fine.rim(points,insetHalf(points,1.05),Math.max(points[0][0]+.5,2),Math.min(points.at(-1)[0]-6,103))),over,gauge(0,-17.6,100),words(116,17,'Port · Backbord',{s:12,c:FINE}),words(116,-16.4,'Starboard · Steuerbord',{s:12,c:FINE})])
 }
-const named=(x,y,list,s=8.5)=>list.map((w,i)=>words(x,y-(i-(list.length-1)/2)*.98-.25,w,{s}))
 export function deckUpper({banks=false,key='u'}={}){
   const U=upperX,p=outlines.upper,b=beams.map(x=>[[x-.42,-16],[x-.42,16]]),halfAtX=x=>lineAt(p,x)
   const parts=[]
@@ -455,7 +443,6 @@ export function deckUpper({banks=false,key='u'}={}){
   const over=[outside,part('bell',box(fx(925)-.4,-1.3,fx(925)+.4,1.3,'#8a6234',{w:.7}),ring(fx(925),0,.5,{f:'#c9a24a',w:.8})),part('mizzenMast',mastSpot({x:U(506)},.63)),part('mainMast',mastSpot({x:U(741)},.95)),part('foreMast',mastSpot({x:U(1104)},.9)),part('head',area([[U(1239),1.4],[U(1239)+9.5,.5],[U(1239)+9.5,-.5],[U(1239),-1.4]],'#c9a468'),many(span(.6,8.6,.5).flatMap(k=>[1,-1].map(s=>[[U(1239)+k,s*.5],[U(1239)+k,s*Math.max(.9,4.4-k*.42)]])),{w:.7,c:'#8c6b3f'}),[1,-1].map(s=>line(round([[U(1239)-1.6,s*5.6],[U(1239)+3,s*3.3],[U(1239)+9.3,s*.8]]),{w:2.4,c:'#8c6b3f'}))),part('bowsprit',pole([U(1131),0],[U(1239)+15,0],23.5,21))]
   return deckSheet('Upper deck',p,key,parts,over)
 }
-const boatPlan=(x,y,l,w,f='#e8dcbf')=>[area(round([[x,y-w*.62],[x+l*.25,y-w*.95],[x+l*.55,y-w],[x+l*.85,y-w*.6],[x+l,y],[x+l*.85,y+w*.6],[x+l*.55,y+w],[x+l*.25,y+w*.95],[x,y+w*.62]],5),f,{w:1}),many([.2,.4,.6,.78].map(t=>[[x+l*t,y-w*(.93-(t>.7?.25:0))],[x+l*t,y+w*(.93-(t>.7?.25:0))]]),{w:1.8,c:'#a98250'})]
 export function deckGun({banks=false,key='g'}={}){
   const S=lowerX,sideAt=x=>halfAt(section(x),lineAt(lines.gunDeck,x)+1.5),[r0,r1]=reach,first=outlines.upper[0]
   // No plan of this deck exists: its outline follows the measured frames, rounded to stem and stern.
@@ -470,7 +457,6 @@ export function deckGun({banks=false,key='g'}={}){
     part('bitts',box(fx(1022),-5.5,fx(1026.5),5.5,'#a98250'),[4,-4].map(y=>box(fx(1019),y-.6,fx(1030),y+.6,'#a98250')))],
     [part('mizzenMast',mastSpot(rig.mizzen,.63)),part('mainMast',mastSpot(rig.main,.95)),part('foreMast',mastSpot(rig.fore,.9)),part('bowsprit',pole([fx(1058),0],[fx(1058)+27,0],23.5,21))])
 }
-const door=(x,y,l,up,way=-1)=>{const tip=[x+way*l*.8,y+up*l*.6];return [line([[x,y],[x+way*l,y]],{w:2.6,c:PALE}),line([[x,y],tip],{w:1.3}),`<path d="M${at(tip)}A${n(l*10)} ${n(l*10)} 0 0 ${way*up>0?1:0} ${at([x+way*l,y])}" fill="none" stroke="${FINE}" stroke-width=".6" stroke-dasharray="2 2"/>`]}
 export function deckLower({key='w'}={}){
   const S=lowerX,Y=y=>(187-y)/scale.lower,p=outlines.lower,b=(x0,y0,x1,y1,f)=>area([[S(x0),Y(y0)],[S(x1),Y(y0)],[S(x1),Y(y1)],[S(x0),Y(y1)]],f,{w:1.2})
   const cabin=(id,x0,x1,port,f,names)=>{
