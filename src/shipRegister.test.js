@@ -6,7 +6,8 @@ import {listed,shipsOf,vessels,flies} from './ships.js'
 import {sectionOf} from './links.js'
 
 const read=name=>JSON.parse(readFileSync(new URL('../public/ships/'+name,import.meta.url),'utf8'))
-const index=read('index.json'),{ships,battles:sources}=read('details.json'),models=read('models.json')
+const index=read('index.json'),{ships,classes,battles:sources}=read('details.json'),models=read('models.json')
+for(const d of Object.values(ships))Object.assign(d,classes[d.as])
 
 test('the register holds every vessel of the journeys and every ship of the sea battles',async()=>{
   const ids=new Set(index.map(s=>s.id))
@@ -70,4 +71,11 @@ test('measured ships carry their own length, beam and source into the model',()=
     assert.deepEqual(d.size,[length,beam])
     assert.match(d.measured[1],/^https:/)
   }
+})
+
+test('the Kriegsmarine is complete by the lists of data/kriegsmarine.txt',()=>{
+  const {ships:past}=read('history.json'),list=index.filter(s=>s.c==='germany'&&s.y>1919&&ships[s.id].as!=null)
+  assert.equal(list.filter(s=>s.k==='submarine').length,1153)
+  for(const s of list)assert.ok(past[s.id]?.length,s.id)
+  assert.ok(ships['u-47'].fate[0].includes('1941')&&ships.bismarck&&ships.tirpitz&&ships['scharnhorst-1936'])
 })
