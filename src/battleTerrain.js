@@ -142,5 +142,5 @@ export async function battleTerrain(host,image,refresh,{grid,gain,plan,title}){
     renderer.dispose()
     renderer.forceContextLoss()
   }
-  return {project,resize,reset,zoom,set,panMode,dispose}
+  return {project,resize,reset,zoom,zoomed:()=>camera.zoom,set,panMode,dispose}
 }

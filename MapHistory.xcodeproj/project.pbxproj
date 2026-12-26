@@ -73,6 +73,7 @@
 		D6EBC2607E936D024654D8E5 /* expeditions.sqlite in Resources */ = {isa = PBXBuildFile; fileRef = A70C49BED8CD27D970DF718C /* expeditions.sqlite */; };
 		D8AC21EDF6DAD551168D23A2 /* AirWing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3759A0D23A3BBD7CD37C529C /* AirWing.swift */; };
 		DC6AD54FDCB3708C110B5A00 /* FamilyTrees.swift in Sources */ = {isa = PBXBuildFile; fileRef = B32B30C42DC5C2768BD861C3 /* FamilyTrees.swift */; };
+		DF3A7EDB39FE0FCE2A2DA9CA /* LineageTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C994C7E5F608736DA34AB94 /* LineageTV.swift */; };
 		DF8E1630ED8608FD5538D467 /* SeaSound.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48301034A85AFA91C62702C9 /* SeaSound.swift */; };
 		E2F2828FE376C50301AFFE59 /* ShipStand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75A7E2D47715B3D14965D929 /* ShipStand.swift */; };
 		E591A464D3B5225B9FAC79B4 /* MapHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = A272BEC276DCA570433A3A23 /* MapHistory.swift */; };
@@ -177,6 +178,7 @@
 		926C5DB1BE463B66AFCD41C3 /* OrdersTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrdersTV.swift; sourceTree = "<group>"; };
 		9405AE3105C31D203C87F938 /* MapHistoryTV.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MapHistoryTV.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		9C3671237C1574AF6FF9AEC1 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		9C994C7E5F608736DA34AB94 /* LineageTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LineageTV.swift; sourceTree = "<group>"; };
 		9F1C5BAF5CC8F32D3B382C9F /* CityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityView.swift; sourceTree = "<group>"; };
 		9FDAAA8AA292E65E8C7AFD26 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		A272BEC276DCA570433A3A23 /* MapHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapHistory.swift; sourceTree = "<group>"; };
@@ -337,6 +339,7 @@
 				3C9805C8FDAF304C33D5386B /* Input.swift */,
 				00534831406F151A910A7188 /* Introduction.swift */,
 				B20E4735952E32E2DCB7F7CB /* InventionsTV.swift */,
+				9C994C7E5F608736DA34AB94 /* LineageTV.swift */,
 				BF00EED5434A8AAF8A0815C6 /* MapCanvas.swift */,
 				6B9DD4AAEABB58EE3E0F694D /* MapEngine.swift */,
 				B0014C7DFF8C26515E2B8FA6 /* MapFit.swift */,
@@ -821,6 +824,7 @@
 				57F0138D8AAD7B5706FA2E45 /* Input.swift in Sources */,
 				59321B9FB83260E8E17D600D /* Introduction.swift in Sources */,
 				F58F66F695205C4A9E5EC31A /* InventionsTV.swift in Sources */,
+				DF3A7EDB39FE0FCE2A2DA9CA /* LineageTV.swift in Sources */,
 				62727DD43B47D6CADAACD630 /* MapCanvas.swift in Sources */,
 				9D8D497FF1FE0D53BD20887B /* MapEngine.swift in Sources */,
 				44880B9A3C9609283EC14CCE /* MapFit.swift in Sources */,

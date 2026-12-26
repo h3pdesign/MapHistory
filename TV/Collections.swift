@@ -46,7 +46,7 @@ enum CollectionFiles {
 
 /// A place in the app that the start page or another view can open directly.
 enum Destination: Hashable {
-    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),moon(MoonStart),orders(OrdersStart),expeditions(String?),journey(String),battles,battle(String),city(String),maps(String?),research(String?),questions
+    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),expeditions(String?),journey(String),battles,battle(String),city(String),maps(String?),research(String?),questions
 
     @MainActor @ViewBuilder var page:some View {
         switch self {
@@ -57,6 +57,7 @@ enum Destination: Hashable {
         case .ships(let start): ShipsTV(start:start)
         case .moon(let start): MoonTV(start:start)
         case .orders(let start): OrdersTV(start:start)
+        case .lineage(let start): LineageTV(start:start)
         case .expeditions(let type): AtlasTV(journeys:type)
         case .journey(let id): AtlasTV(journeys:"",trip:id)
         case .battles: BattlesTV()
@@ -100,11 +101,13 @@ struct Section: Identifiable {
     let text:[String]
     let route:Destination
     let entries:[Entry]
+    /// Six portraits in place of a picture of its own.
+    var faces:[String]=[]
     var tabs:[Tab]=[]
     /// The group that is open at the start.
     var first=0
 
-    @MainActor static let all:[Section]=[history,expeditions,battles,maps,orders,ships,moon,genealogy,atelier,art,music,weimar,inventions,research]
+    @MainActor static let all:[Section]=[history,expeditions,battles,maps,orders]+lineages+[ships,moon,genealogy,atelier,art,music,weimar,inventions,research]
 
     @MainActor private static var history:Section {
         let sheets:[(String,String,String)]=[("spruner500","c. 500 CE","Spruner"),("janvier1762","1762","Janvier"),("europe1812","1812","Andriveau-Goujon"),("sduk1844","1844","SDUK"),("rand1912","1912","Rand McNally")]
@@ -161,6 +164,17 @@ struct Section: Identifiable {
                     + ["benedictines","cistercians","knightstemplar","franciscans","jesuits"].compactMap { id in
                         data?.orders.first { $0.id==id }.map { Entry(title:$0.name,route:.orders(.init(order:id))) }
                     })
+    }
+    /// The people of an office, one section for each, as src/startLineages.js has them.
+    private static var lineages:[Section] {
+        LineageIndex.all.compactMap { line in
+            line.start.map { start in
+                Section(id:"lineage-"+line.file,title:start.name,text:start.text,route:.lineage(.init(file:line.file)),
+                        entries:start.views.map { Entry(title:$0.name,route:.lineage(.init(file:line.file,view:$0.id))) }+[Entry(title:["On the map","Auf der Karte"],route:.history(area:line.area))]
+                            + start.people.map { Entry(title:$0.name,years:$0.years,route:.lineage(.init(file:line.file,person:$0.key))) },
+                        faces:start.people.prefix(6).map { "lineages/"+line.file+"/"+$0.key+"-s.webp" })
+            }
+        }
     }
     private static var atelier:Section {
         Section(id:"atelier",title:["Watch artists paint","Künstlern beim Malen zusehen"],
@@ -251,6 +265,7 @@ struct CollectionHome: View {
         if parts.first=="art" {return [.art(.init(mode:parts.count>1 ? String(parts[1]):"works",work:UserDefaults.standard.string(forKey:"work"),person:UserDefaults.standard.string(forKey:"person"),paint:UserDefaults.standard.string(forKey:"paint")))]}
         if parts.first=="moon" {return [.moon(.init(mission:UserDefaults.standard.string(forKey:"mission"),fly:UserDefaults.standard.bool(forKey:"fly"),view:parts.count>1 ? String(parts[1]):"moon",list:UserDefaults.standard.string(forKey:"list") ?? "moon"))]}
         if parts.first=="orders" {return [.orders(.init(view:parts.count>1 ? String(parts[1]):"cards",order:UserDefaults.standard.string(forKey:"order")))]}
+        if parts.first=="lineage" {return [.lineage(.init(file:parts.count>1 ? String(parts[1]):"rome",view:parts.count>2 ? String(parts[2]):"cards",person:UserDefaults.standard.string(forKey:"person")))]}
         if parts.first=="ships" {return [.ships(parts.last=="detail" ? .init(detail:parts.count>2 ? String(parts[1]):"resolution"):.init(ship:parts.count>1 ? String(parts[1]):nil))]}
         if let section=Section.all.first(where:{ $0.id==parts.first ?? "" }) {
             guard parts.count>1 else {return [section.route]}
@@ -409,7 +424,14 @@ private struct SectionRow: View {
     var body: some View {
         HStack(alignment:.top,spacing:48) {
             NavigationLink(value:section.route) {
-                Color.tint.frame(width:480,height:270).overlay {if let cover {Image(uiImage:cover).resizable().scaledToFill().battleToned(section.id=="battles")}}.clipped()
+                Color.tint.frame(width:480,height:270).overlay {
+                    if let cover {Image(uiImage:cover).resizable().scaledToFill().battleToned(section.id=="battles")}
+                    else if !section.faces.isEmpty {
+                        VStack(spacing:0) {ForEach([0,3],id:\.self) { from in HStack(spacing:0) {
+                            ForEach(section.faces.dropFirst(from).prefix(3),id:\.self) { file in Color.clear.frame(width:160,height:135).overlay(alignment:.top) {DrawingImage(file:file,size:220,ground:.clear).frame(width:160,height:160)}.clipped() }
+                        }}}
+                    }
+                }.clipped()
             }.buttonStyle(CoverButton()).accessibilityLabel(tr(section.title)).accessibilityIdentifier(section.id)
             VStack(alignment:.leading,spacing:10) {
                 if let kicker=section.kicker {Text(tr(kicker)).font(.caption24).foregroundStyle(Color.accent)}

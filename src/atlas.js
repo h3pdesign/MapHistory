@@ -262,6 +262,9 @@ export function createAtlas(){
       button.onclick=()=>{leaving();import('./lineage.js').then(m=>m.openLineage(el,chart.area.id)).catch(console.error)}
       theme.prepend(button)
     }
+    for(const [href,...name] of [chart.navies,chart.overview].filter(Boolean)){
+      theme.prepend(Object.assign(document.createElement('a'),{href,className:'overviewLink',textContent:name[language==='de'?1:0]}))
+    }
     chronicle.setMap({theme,plans:part(ground,chart),roads:part(ways,chart),rails:part(tracks,chart),
       roadsShow:years=>roadsIn(years,chart),railsShow:years=>railsIn(years,chart)!==null,
       monuments:[[part(chart.aqueducts!==false&&waters,chart),aqueductsIn],[part(wall,chart),years=>wallIn(years)!==null],[part(greatwall,chart),greatWallIn]]})
