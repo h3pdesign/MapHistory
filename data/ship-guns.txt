@@ -12,6 +12,7 @@
 @james1716 https://archive.org/details/navalhistoryofgr01jameuoft William James, The Naval History of Great Britain, vol. 1, gun establishment of 1716
 @jamesfr https://archive.org/details/navalhistoryofgr01jameuoft William James, The Naval History of Great Britain, vol. 1, table of the French navy
 @jamesfrig https://archive.org/details/navalhistoryofgr01jameuoft William James, The Naval History of Great Britain, vol. 1, on the armament of frigates
+@victory https://www.gutenberg.org/ebooks/40847 A Short History of H.M.S. Victory, Portsmouth 1891
 @clowes3 https://archive.org/details/royalnavyhistory03clowuoft William Laird Clowes, The Royal Navy, vol. 3, p. 334, gun establishments of 1762 and 1792
 @janejapan https://archive.org/details/cu31924030895795 Fred T. Jane, The Imperial Japanese Navy, 1904
 @an02 https://archive.org/details/brasseysnavala1902brasuoft Brassey’s Naval Annual 1902
@@ -300,6 +301,7 @@ frederik | Flat-bottomed ship with sails and oars | Flachbodenschiff mit Segeln 
 lineship | Fourth-rate ship of the line, 60 guns | Linienschiff vierten Ranges, 60 Kanonen
 packet | Brig, called a packet boat, 14 guns | Brigg, Paketboot genannt, 14 Kanonen
 endeavour | Bark, a former Whitby collier | Bark, ein früheres Kohlenschiff aus Whitby
+victory-1795 |  |  | 1778 | victory | 30x32pdr lower;30x24pdr middle;32x12pdr upper;12x12pdr ends
 vasa | Two-decked warship (regal ship), 64 guns | Kriegsschiff mit zwei Batteriedecks (Regalschiff), 64 Kanonen | 1628 | vasamuseet | 24x24pdr lower;24x24pdr upper;8x3pdr;2x1pdr
 resolution | Sloop of war, a former Whitby collier, 12 guns | Kriegssloop, ein früheres Kohlenschiff aus Whitby, 12 Kanonen
 frenchship | Storeship of the French navy | Versorgungsschiff der französischen Marine

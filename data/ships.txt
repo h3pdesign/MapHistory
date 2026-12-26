@@ -5,7 +5,7 @@
 # = battle:<id>, printed by scripts/ships.mjs --list --all, adds facts and a story to a ship of a battle
 # built year | place | Ort      rig, crew, fate: English | Deutsch      size: length x beam in metres
 # unsure: "all" for a text from general knowledge that no source confirms yet, "part" where only parts are open.
-# days: a link into the app and its name in English and German. link: another ship, its id or vessel:<name>. model: class and flag of a steel ship.
+# days: a link into the app and its name in English and German. link: another ship, its id or vessel:<name>. model: class and flag of a steel ship, or a fine model of a battle ship.
 # ! battle name name     from this battle on it is another ship of the same name. Otherwise a ship of the same name, navy and size
 #                      within 30 years is taken for the same one.
 # look: what is uncertain about the model. data: entry of Wikidata with year and size. see: address and title of a source, may repeat.
@@ -1147,6 +1147,7 @@ fate Kept in dry dock at Portsmouth | Steht im Trockendock in Portsmouth
 size 57 x 15.8
 en The Victory was forty years old when she led Nelson’s column into the enemy line at Trafalgar on 21 October 1805. He was shot on her quarterdeck and died below three hours later. She is the oldest warship in the world still in commission.
 de Die Victory war vierzig Jahre alt, als sie am 21. Oktober 1805 bei Trafalgar Nelsons Kolonne in die feindliche Linie führte. Er wurde auf ihrem Achterdeck erschossen und starb drei Stunden später unter Deck. Sie ist das älteste Kriegsschiff der Welt, das noch im Dienst steht.
+model victory1805
 look The ship is shown in the black and yellow of 1805. Today she wears a paler shade that restorers found under old paint. | Das Schiff ist im Schwarz und Gelb von 1805 gezeigt. Heute trägt es einen blasseren Ton, den Restauratoren unter alter Farbe fanden.
 
 = battle:temeraire-1805

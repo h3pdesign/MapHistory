@@ -5,6 +5,7 @@ import {battles,loadBattle} from './battles/index.js'
 import {gunBadge,gunBand} from './shipGuns.js'
 import {listed,shipsOf,vessels,flies} from './ships.js'
 import {sectionOf} from './links.js'
+import {voyageModel} from './voyageModels.js'
 
 const read=name=>JSON.parse(readFileSync(new URL('../public/ships/'+name,import.meta.url),'utf8'))
 const index=read('index.json'),{ships,classes,battles:sources}=read('details.json'),models=read('models.json')
@@ -33,6 +34,17 @@ test('every ship has a model, a picture and texts in both languages',()=>{
     if(d.link)assert.ok(ships[d.link],s.id)
   }
   assert.equal(files.size,Object.keys(models).length)
+})
+test('the model of the Victory has her guns and measures',()=>{
+  const beside=globalThis.document,c=new Proxy({},{get:(o,k)=>o[k]||(()=>({width:100,addColorStop(){}})),set:(o,k,v)=>(o[k]=v,true)})
+  globalThis.document={createElement:()=>({getContext:()=>c})}
+  try{
+    const {mesh,guns,length,beam}=voyageModel('victory1805'),d=ships['victory-1795'],p=mesh.getAttribute('position').array
+    assert.deepEqual(d.model,{model:'fine',kind:'victory1805'})
+    assert.equal(guns.length,104)
+    assert.ok(Math.abs(length-d.size[0])<1&&Math.abs(beam-d.size[1])<.5)
+    assert.ok(p.every(Number.isFinite))
+  }finally{globalThis.document=beside}
 })
 test('the ships have a section of their own and a cover on the start page',()=>{
   assert.equal(sectionOf('#ships?ship=fram'),'ships')

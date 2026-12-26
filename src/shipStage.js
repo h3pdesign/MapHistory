@@ -4,7 +4,7 @@ import {seaLight,common,shade,finish} from './seaLight.js'
 import {shipYard,pointsOf,lookOf,formOf,ownKind} from './shipModel.js'
 import {isSteel,steelYard,steelPoints,steelGuns} from './steelShip.js'
 import {isOared} from './oaredShip.js'
-import {firing,delayOf} from './firing.js'
+import {firing,delayOf,shotDelay} from './firing.js'
 import {gunSound} from './gunSound.js'
 import {flagLocker,flagOf,streaming} from './seaView.js'
 import {modelKit,tint,WOOD,METAL} from './modelKit.js'
@@ -19,14 +19,23 @@ attribute vec3 aColour;
 #ifndef LINES
 attribute float aKind;
 #endif
+#ifdef GUNS
+attribute vec3 aHome;
+${shotDelay}
+#endif
 varying vec3 vWorld,vN,vColour;varying vec2 vUv2;flat varying float vKind;
 void main(){
+  vec3 p=position;
   #ifdef LINES
   vKind=0.;vN=vec3(0.,1.,0.);vUv2=vec2(0.);
   #else
   vKind=aKind;vN=normal;vUv2=uv;
   #endif
-  vColour=aColour;vWorld=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vWorld,1.);
+  #ifdef GUNS
+  // A gun of the side that fires runs in and slowly out again.
+  if(aHome.z*uShot.y>0.){float s=uShot.x-shotDelay(aHome,uShot);p.z-=sign(aHome.z)*smoothstep(0.,.1,s)*(1.-smoothstep(2.4,3.7,s))*1.1;}
+  #endif
+  vColour=aColour;vWorld=(modelMatrix*vec4(p,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vWorld,1.);
 }`
 const fragmentShader=`
 varying vec3 vWorld,vN,vColour;varying vec2 vUv2;flat varying float vKind;
@@ -137,13 +146,13 @@ export const AFT=[-.99,-.12]
 function modelOfSpec(spec,{scene,light}){
   const q=new T.Quaternion(),flat={x:0,y:0,z:0,q}
   if(spec.model!=='battle'){
-    const v=spec.model==='liner'?linerModel(spec.size,spec.form):voyageModel(spec.name),side=new T.CanvasTexture(v.side),cloth=new T.CanvasTexture(v.cloth)
+    const v=spec.model==='liner'?linerModel(spec.size,spec.form):voyageModel(spec.name||spec.kind),recoil=v.mesh.hasAttribute('aHome'),shot={value:new T.Vector4(-1,0,0,0)},side=new T.CanvasTexture(v.side),cloth=new T.CanvasTexture(v.cloth)
     for(const t of [side,cloth]){t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter}
-    const uniforms={...light.uniforms,uSide:{value:side},uCloth:{value:cloth},uScale:{value:clamp(v.length/34,.16,2.4)},uSpan:{value:v.length}}
-    const mesh=new T.Mesh(v.mesh,new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,side:T.DoubleSide})),lines=v.lines&&new T.LineSegments(v.lines,new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,defines:{LINES:1}}))
+    const uniforms={...light.uniforms,uSide:{value:side},uCloth:{value:cloth},uScale:{value:clamp(v.length/34,.16,2.4)},uSpan:{value:v.length},uShot:shot}
+    const mesh=new T.Mesh(v.mesh,new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,defines:recoil?{GUNS:1}:{},side:T.DoubleSide})),lines=v.lines&&new T.LineSegments(v.lines,new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,defines:{LINES:1}}))
     scene.add(mesh);if(lines)scene.add(lines)
     const box=new T.Box3().setFromBufferAttribute(v.mesh.getAttribute('position'))
-    return {length:v.length,beam:v.beam,wide:v.wide,box,dry:v.dry,casters:()=>[mesh],guns:broadsides(v.guns),update(){},dispose(){v.mesh.dispose();v.lines?.dispose();mesh.material.dispose();lines&&lines.material.dispose();side.dispose();cloth.dispose()}}
+    return {length:v.length,beam:v.beam,wide:v.wide,box,dry:v.dry,casters:()=>[mesh],shot:recoil&&shot.value,guns:broadsides(v.guns),update(){},dispose(){v.mesh.dispose();v.lines?.dispose();mesh.material.dispose();lines&&lines.material.dispose();side.dispose();cloth.dispose()}}
   }
   const shot={value:new T.Vector4(-1,0,0,0)},yard=shipYard(scene,light,1,shot),flags=flagLocker(scene,light,6),steel=isSteel(spec.kind)&&steelYard(scene,light,1,yard.view,yard.shadowView,shot)
   const ship=spec.own?{kind:ownKind(formOf(spec),spec.own)}:{kind:spec.kind,hull:spec.hull},p=steel?steelPoints(spec.kind):pointsOf(formOf(ship)),flown=name=>name in flagOf?streaming(flagOf[name],...AFT):undefined,cell=flown(spec.flag),jack=flown(spec.jack)
@@ -163,7 +172,7 @@ function modelOfSpec(spec,{scene,light}){
   return {length:p.length,beam:p.beam,keel:p.keel,wide:p.oars?p.beam*2.9:0,box,flags,casters:()=>[...yard.casters(),...steel?steel.casters():[]],shot:shot.value,guns:steel?turrets(steelGuns(spec.kind),train):broadsides(yard.guns(isOared(spec.kind)?spec.kind:formOf(ship),2)),update(view){yard.view.value.copy(view)},shadow(view){yard.shadowView.value.copy(view)},dispose(){yard.dispose();steel&&steel.dispose();flags.dispose()}}
 }
 /**
- * Shows a model. spec: {model:'voyage',name}, {model:'liner',size,form} or {model:'battle',kind,look,hull,nation,flag,jack,own}, where own are
+ * Shows a model. spec: {model:'voyage',name}, {model:'liner',size,form}, {model:'fine',kind} or {model:'battle',kind,look,hull,nation,flag,jack,own}, where own are
  * the measurements of a single ship for ownKind in shipModel.js. Gives back
  * {canvas,resize,view(angle,height,zoom),dispose}. still renders single pictures only, for scripts/ship-pictures.mjs.
  */
