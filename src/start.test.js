@@ -5,6 +5,8 @@ import {journeyGroups} from './startJourneys.js'
 import {figures} from '../scripts/orders-figures.mjs'
 import {startFlights} from './startFlights.js'
 import {linerPicture,startLiners} from './startLiners.js'
+import {startShipDetails} from './startShipDetails.js'
+import {specials} from './shipSpecials.js'
 import {startCities} from './startCities.js'
 import {cityOf} from './links.js'
 import {startOrders} from './startOrders.js'
@@ -56,6 +58,11 @@ test('the liners on the start page are in the ships register, with a picture',as
     assert.ok(ships.get(id)?.k==='liner'&&ships.get(id).n[0].startsWith(name)&&ships.get(id).y===year,id)
     await stat(new URL('../public/'+linerPicture(id),import.meta.url))
   }
+})
+
+test('the start page shows every ship drawn in full detail',async()=>{
+  assert.deepEqual(startShipDetails.map(s=>s[0]).sort(),Object.keys(specials).sort())
+  for(const [id] of startShipDetails)await stat(new URL('../public/ships/'+id+'/cover.webp',import.meta.url))
 })
 
 test('the historians of the start page have a portrait and the dates of their page',async()=>{

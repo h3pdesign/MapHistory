@@ -1,0 +1,6 @@
+// Ships drawn in full detail, in their section on the start page: id in shipSpecials.js, name, year of launch or first voyage.
+// Their pictures are the covers of the specials.
+export const startShipDetails=[
+  ['resolution','Resolution',1770],['victory-1795','Victory',1765],['beagle','Beagle',1820],['dannebrog','Dannebroge',1772],['endeavour','Endeavour',1768],['vasa','Vasa',1628],
+  ['bounty','Bounty',1787],['constitution','USS Constitution',1797],['framdrift','Fram',1892],['bismarck','Bismarck',1939]
+]
