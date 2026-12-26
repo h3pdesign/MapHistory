@@ -350,7 +350,7 @@ function lanterns(scene,light,most){
 
 /**
  * @param host element that gets the canvas
- * @param options data of the battle, fleet from fleetOf(), time() in phases, playing(), changed() after a new picture, boom(distance) for sound
+ * @param options data of the battle, fleet from fleetOf(), time() in phases, playing(), changed() after a new picture, boom(distance, whether something blows up, {cal,count,over} of the guns) for sound
  */
 export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
   const {sea,units,barrages}=data,{ships}=sea,scenes=sea.scenes,metres=scenes?1:sea.metres,height=scenes?1200:data.plan.height
@@ -464,7 +464,7 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
       const off=(Math.random()-.5)*60,over=(Math.random()-.4)*50,q=[b.x+dx/gap*over-dz/gap*off,.3,b.z+dz/gap*over+dx/gap*off],late=when+.9+Math.random()*1.4
       for(let j=0;j<3;j++)smoke.puff(puff.splash,q,[Math.random()-.5,9+j*3+Math.random()*2,Math.random()-.5],late,2.2,.5,1.7-j*.3)
     }
-    if(sound)boom?.(far)
+    if(sound)boom?.(far,false,{cal:clamp(p.length/350,.07,.17),count:Math.min(4,count),over:1.6})
   }
   // Ships of oars: arrows and javelins, fire pots where the battle has them, arquebuses, or the guns over the bow of a galley.
   function missiles(g,a,b,gap,when,eye,sound){
@@ -478,11 +478,12 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
           smoke.puff(puff.flash,out,ahead.map(v=>v*7),late,.2,.7,3.2);smoke.puff(puff.smoke,out,ahead.map(v=>v*(13+Math.random()*7)),late,16+Math.random()*12,1.4,9+Math.random()*8)
         }
         if(gap>60)for(let j=0;j<4;j++)smoke.puff(puff.splash,[b.x+(Math.random()-.5)*30,.3,b.z+(Math.random()-.5)*30],[0,8+j*2.5,0],when+1.1,2.2,.5,1.6-j*.3)
-        if(sound)boom?.(far)
+        if(sound)boom?.(far,false,{cal:.13,count:Math.min(3,count),over:count*.12})
         if(kind==='bow'&&gap>90)return
       }else if(kind==='all')return
     }
     if(gap>170)return
+    if(sound&&kind!=='arrows'&&far<900)boom?.(far,false,{muskets:true})
     const many=(far>900?5:phone?9:18),fire=sea.fireArrows&&when/7%1<.5
     for(let k=0;k<many;k++){
       const from=local(a,[(Math.random()-.5)*p.length*.75,p.deck+1.5,(Math.random()-.5)*p.beam*.6]),to=local(b,[(Math.random()-.5)*q.length*.95,q.deck+.4,(Math.random()-.5)*q.beam*1.6]),late=when+Math.random()*1.6
@@ -550,7 +551,7 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
       }
       if(Math.random()<.16){const at=local(b,[(Math.random()-.5)*q.length*.6,q.deck+2,(Math.random()-.5)*q.beam*.5]);smoke.puff(puff.flash,at,[0,6,0],when+2.3,.5,4,18*size);for(let j=0;j<3;j++)smoke.puff(puff.dark,at,[go[0]*4,9+j*4,go[2]*4],when+2.35,7+Math.random()*4,4,20*size)}
     }
-    if(sound)boom?.(far*.6)
+    if(sound)boom?.(far*.6,false,{cal:clamp(big*.42,.05,.46),count:clamp(bearing.length,1,4),over:.35})
   }
   // Smoke from the funnels: thick from coal, thin where sea.oil is set
   function steam(t,from,to,eye){

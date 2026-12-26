@@ -3,7 +3,9 @@ import {leaving} from './trail.js'
 import {language,t as tr,extraTexts,onLanguage,languageButton,translateTemplate} from './i18n.js'
 import {setScene} from './music.js'
 import {musicButton} from './musicSwitch.js'
-import {createElement,Volume2,LayoutGrid,ChevronLeft,ChevronDown,ChevronRight,Play,Pause,RotateCcw,Swords,Hand,X,Plus,Minus,Scan} from 'lucide'
+import {gunSound} from './gunSound.js'
+import {battleSound,calibreOf,distanceIn} from './battleSound.js'
+import {createElement,Volume2,VolumeX,LayoutGrid,ChevronLeft,ChevronDown,ChevronRight,Play,Pause,RotateCcw,Swords,Hand,X,Plus,Minus,Scan} from 'lucide'
 import {mapDetail} from './mapDetail.js'
 import {tonePicker,onTone} from './battles/tones.js'
 import {demCredit} from './export.js'
@@ -140,8 +142,7 @@ export function createBattle(data,battles,choose){
     <div class="field reliefField" hidden>
       <div class="reliefTools">${sea?`
         <label><span>View</span> <select id="seaLook"><option value="follow">Follow the battle</option>${sea.views.map(([name,at],i)=>`<option value="${i}">${at?name:units[fleet.index[name]][2]}</option>`).join('')}<option value="free" hidden>Free view</option></select></label>
-        <label><input id="seaNames" type="checkbox" checked>Names</label>
-        <button id="seaSound" aria-label="Sound" title="Sound" aria-pressed="false">${icon(Volume2)}</button>`:`
+        <label><input id="seaNames" type="checkbox" checked>Names</label>`:`
         <label>Relief <select id="battleGain">${[1,4,8,12,16].map(n=>`<option${n===data.gain?' selected':''}>${n}</option>`).join('')}</select>×</label>
         <label><input id="battleContours" type="checkbox">Contours</label>`}
       </div>
@@ -179,7 +180,7 @@ export function createBattle(data,battles,choose){
     <div class="battlePlayer">
       <div class="transport"><button id="prevPhase" aria-label="Previous phase">${icon(ChevronLeft)}</button><button id="playBattle"></button><button id="nextPhase" aria-label="Next phase">${icon(ChevronRight)}</button>
       <input type="range" min="0" max="${phases.length-1}" step=".001" value="0" aria-label="Battle progress">
-      <select aria-label="Playback speed"><option value=".5">½×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+      <select aria-label="Playback speed"><option value=".5">½×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select><button id="battleSound" aria-label="Sound" title="Sound"></button></div>
       <h2></h2><p></p>
     </div>`
   document.body.append(el)
@@ -604,6 +605,7 @@ export function createBattle(data,battles,choose){
       }
       field.hidden=active
       relief.hidden=!active
+      hear()
       mode.setAttribute('aria-pressed',active)
       syncHand()
       layer.classList.toggle('overSea',!!sea&&active)
@@ -624,19 +626,16 @@ export function createBattle(data,battles,choose){
       mode.textContent=tr(relief.hidden?mode3D:'2D map')
     }
   }
-  let sound
   async function openSea(){
-    const [{seaView},{seaSound}]=await Promise.all([import('./seaView.js'),import('./seaSound.js')])
+    const {seaView}=await import('./seaView.js')
     const view=get('#seaLook')
-    sound=seaSound()
-    const made=seaView(relief,{data,fleet:sea.scenes?sceneFleet(data):fleet,time:()=>t,playing:()=>!!frame,free:()=>{view.value='free'},boom:sound.boom,changed:names})
+    const made=seaView(relief,{data,fleet:sea.scenes?sceneFleet(data):fleet,time:()=>t,playing:()=>!!frame,free:()=>{view.value='free'},boom:(far,big,gun)=>{if(frame)big?sound.blast(far):gun?.muskets?sound.muskets(far):sound.guns(far,gun||{cal:.2,count:1})},changed:names})
     view.onchange=()=>{
       if(view.value==='follow')return made.look('follow')
       const [at,...rest]=sea.views[+view.value]
       made.look(at&&rest.length?at:sea.views[+view.value][0],...rest)
     }
     get('#seaNames').onchange=names
-    get('#seaSound').onclick=e=>e.currentTarget.setAttribute('aria-pressed',sound.toggle())
     // A tap on the water closes the report first, then the ship under the finger opens its own.
     made.canvas.addEventListener('click',e=>{
       if(!tapped)return
@@ -687,11 +686,44 @@ export function createBattle(data,battles,choose){
   if(!sea)get('#battleGain').onchange=get('#battleContours').onchange=()=>{
     terrain.set(+get('#battleGain').value,get('#battleContours').checked)
   }
-  function pause(){cancelAnimationFrame(frame);frame=0;transport()}
+  // The guns are heard while the battle plays, in step with the shots that leave each battery on the map.
+  const fought=battles.find(b=>b.id===data.id).year,sound=battleSound({year:fought,sea:!!sea}),loud=get('#battleSound')
+  function hear(){frame&&gunSound.on?sound.start(!!sea&&!relief.hidden):sound.stop()}
+  function mark(){loud.innerHTML=icon(gunSound.on?Volume2:VolumeX);loud.setAttribute('aria-pressed',gunSound.on)}
+  loud.onclick=()=>{gunSound.toggle();mark();hear()}
+  mark()
+  const cals=barrages.map(([, ,unit])=>calibreOf(unit[1],guns.find(([i])=>units[i]===unit)?.[1],fought))
+  let heard=t
+  function gunfire(){
+    const from=heard
+    heard=t
+    if(!frame||t<=from||t-from>.2||fought<1300||sea&&!relief.hidden)return
+    const box=relief.hidden?layer.getBoundingClientRect():relief.getBoundingClientRect(),seen=relief.hidden?field.getBoundingClientRect():box
+    // Where a place is heard: how far, and from which side
+    const ear=at=>{
+      const [x,y]=screen(at),k=relief.hidden?box.width/(sea?1200:wide):1,u=((box.left+x*k-seen.left)/seen.width-.5)*2,v=((box.top+y*k-seen.top)/seen.height-.5)*2
+      return [distanceIn(u,v,zoomed()),u*.7]
+    }
+    const beats=(rate,shift)=>Math.floor(t*rate+shift)>Math.floor(from*rate+shift)
+    // The dot of a barrage leaves its battery four times in each phase.
+    if(beats(4,0)){
+      const firing=barrages.map((b,i)=>[b,i]).filter(([b])=>t>=b[0]&&t<b[1])
+      for(let n=0;n<4&&firing.length;n++){
+        const [[,,unit],i]=firing.splice(Math.floor(Math.random()*firing.length),1)[0],at=place(unit,t)
+        if(!at)continue
+        const [far,pan]=ear(at)
+        later(n*140,()=>sound.guns(far,{cal:cals[i],pan}))
+      }
+    }
+    if(!sea)clashes.forEach(([a,b,x,y],i)=>{if(t>=a&&t<b&&beats(5,i*.37))sound.muskets(...ear([x,y]))})
+  }
+  const later=(ms,run)=>ms?setTimeout(run,ms):run()
+  function pause(){cancelAnimationFrame(frame);frame=0;transport();hear()}
   function tick(now){
     const elapsed=Math.min(100,now-last)
     last=now
     draw(t-start+elapsed*Number(speed.value)/(sea?relief.hidden?9000:sea.pace??24000:5500))
+    gunfire()
     if(t===end+start)pause()
     else frame=requestAnimationFrame(tick)
   }
@@ -709,6 +741,8 @@ export function createBattle(data,battles,choose){
     last=performance.now()
     frame=requestAnimationFrame(tick)
     transport()
+    heard=t
+    hear()
   }
   get('#plateOnly').onclick=()=>original(!layer.style.display)
   get('#prevPhase').onclick=()=>seek(Math.ceil(t-start)-1)
@@ -718,7 +752,6 @@ export function createBattle(data,battles,choose){
   get('#backBattle').onclick=()=>{leaving();el.close()}
   el.onclose=()=>{
     select(-1)
-    if(sound?.toggle(false)===false)get('#seaSound').setAttribute('aria-pressed',false)
     pause()
   }
   for(const option of picker.options)option.value=option.textContent
@@ -758,7 +791,7 @@ export function createBattle(data,battles,choose){
     tones.stop()
     stopTone()
     terrain?.dispose()
-    sound?.dispose()
+    sound.stop()
     planSize.disconnect()
     el.remove()
   }
