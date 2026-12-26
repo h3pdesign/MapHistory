@@ -1,4 +1,4 @@
-import {createElement,ArrowLeft,ArrowUpRight,Box,ChevronLeft,ChevronRight,Compass,Globe,MapPin,Rotate3d,Swords} from 'lucide'
+import {createElement,ArrowLeft,ArrowUpRight,Box,ChevronLeft,ChevronRight,Compass,Flame,Globe,MapPin,Rotate3d,Swords,Volume2,VolumeX} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {openLink} from './links.js'
@@ -11,6 +11,7 @@ import {specials} from './shipSpecials.js'
 import {landFacts,landModels,landPicture} from './land/register.js'
 import {airFacts,airshipModels,planeModels} from './airRegister.js'
 import {bands,gunBadge,gunBand} from './shipGuns.js'
+import {gunSound} from './gunSound.js'
 import {century,grouped,tileWall} from './tileWall.js'
 import './shipRegister.css'
 
@@ -320,6 +321,18 @@ export function createShips(leave){
     const stop=onLanguage(fill),end=clear
     clear=()=>{stop();end?.()}
   }
+  /** The button that fires the guns of a model, and one for their sound. */
+  function trigger(model){
+    const fire=button('fireGuns',()=>{
+      if(fire.getAttribute('aria-disabled')==='true')return
+      fire.setAttribute('aria-disabled','true')
+      setTimeout(()=>fire.setAttribute('aria-disabled','false'),model.fire()*1000)
+    },icon(Flame),make('span','',t('Fire','Feuern')))
+    const sound=button('gunSound',()=>{gunSound.toggle();mark()})
+    const mark=()=>{const on=gunSound.on;sound.replaceChildren(icon(on?Volume2:VolumeX));sound.setAttribute('aria-pressed',on);sound.title=t('Sound of the guns','Ton der Geschütze');sound.setAttribute('aria-label',sound.title)}
+    mark()
+    return make('div','gunTools',sound,fire)
+  }
   // The ships beside one are leafed through, which is no step of its own.
   async function show(s,step=s!==current){
     if(step)leaving()
@@ -341,10 +354,11 @@ export function createShips(leave){
       // The picture stays until the model stands, and for good where there is no WebGL.
       await new Promise(r=>setTimeout(r,60))
       if(mine!==turn||!el.open)return
-      if(s.land)stage=planeStage(host,s.land.air?buildAir(s.id,innerWidth>900):buildLand(s.id),{title:nameOf(s),sub:s.land.air?[span(s),s.l&&metres(s.l)+' m'].filter(Boolean).join(' · '):`${type} · ${span(s)}`,label:t(`Model: ${nameOf(s)}. Turn it with the arrow keys, plus and minus bring it closer.`,`Modell: ${nameOf(s)}. Mit den Pfeiltasten drehen, mit Plus und Minus näher heran oder weiter weg.`)})
-      else{stage=shipStage(host,d.model,{title:nameOf(s),sub:s.t?span(s):`${type} · ${span(s)}`,label:t(`Model of the ship ${nameOf(s)}. Turn it with the arrow keys, plus and minus bring it closer.`,`Modell des Schiffs ${nameOf(s)}. Mit den Pfeiltasten drehen, mit Plus und Minus näher heran oder weiter weg.`)})
+      if(s.land)stage=planeStage(host,s.land.air?buildAir(s.id,innerWidth>900):buildLand(s.id),{title:nameOf(s),sub:s.land.air?[span(s),s.l&&metres(s.l)+' m'].filter(Boolean).join(' · '):`${type} · ${span(s)}`,year:s.y,label:t(`Model: ${nameOf(s)}. Turn it with the arrow keys, plus and minus bring it closer.`,`Modell: ${nameOf(s)}. Mit den Pfeiltasten drehen, mit Plus und Minus näher heran oder weiter weg.`)})
+      else{stage=shipStage(host,d.model,{title:nameOf(s),sub:s.t?span(s):`${type} · ${span(s)}`,year:s.y,label:t(`Model of the ship ${nameOf(s)}. Turn it with the arrow keys, plus and minus bring it closer.`,`Modell des Schiffs ${nameOf(s)}. Mit den Pfeiltasten drehen, mit Plus und Minus näher heran oder weiter weg.`)})
       stage.view(8,6,1.04,false)}
       host.classList.add('ready')
+      if(stage.armed)host.append(trigger(stage))
     }catch(e){console.warn(e);host.parentElement.classList.add('flat')}
   }
   /** Leads from a ship back to the wall. */

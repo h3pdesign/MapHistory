@@ -290,7 +290,7 @@ function fittings(kit,hull,{build,masts,funnels,castle,head,id,forms:form,spec})
   }else if(L>8){kit.using({kind:PAINT,colour:tint('#e8dfca')},()=>{const x=masts.length>1?0:-L*.12,y=deckAt(x);kit.box(x,y,0,L*.24,.42,B*.42,{cut:.15,lidColour:tint('#cbb58c')});kit.using({kind:WINDOWS,colour:tint('#8a5c36')},()=>kit.box(x,y+.1,0,L*.2,.2,B*.424))
     kit.using({kind:PAINT,colour:tint('#5b3a22')},()=>kit.box(-L*.36,y-.1,0,L*.12,.3,B*.3))})}
   // Guns on the open deck where the ship has ports
-  if(spec.ports&&L>24)for(const q of [-.18,-.05,.2,.32])for(const side of [1,-1]){const x=q*L,z=side*(wide(x)-.95),y=deckAt(x);if(wide(x)<2)continue;kit.using({kind:PAINT,colour:tint('#7a2e20')},()=>kit.box(x,y+.12,z,.55,.34,1));kit.using({kind:METAL,colour:dark},()=>kit.spar([x,y+.6,z-side*.55],[x,y+.68,z+side*.95],.17,.11));}
+  if(spec.ports&&L>24)for(const q of [-.18,-.05,.2,.32])for(const side of [1,-1]){const x=q*L,z=side*(wide(x)-.95),y=deckAt(x);if(wide(x)<2)continue;kit.using({kind:PAINT,colour:tint('#7a2e20')},()=>kit.box(x,y+.12,z,.55,.34,1));kit.using({kind:METAL,colour:dark},()=>kit.spar([x,y+.6,z-side*.55],[x,y+.68,z+side*.95],.17,.11));(kit.guns??=[]).push({at:[x,y+.68,z+side*.95],way:[0,.05,side],cal:.09,home:[x,y,z]})}
   // Stern windows, gallery, lanterns; anchors and knees at the bow
   if(hull.h0>2&&form.transom&&!small){
     const w=half(0,h0*.8)*2,rows=h0>5&&castle?2:1
@@ -623,7 +623,7 @@ export function voyageModel(name){
   const side=sidePaint(spec,{plates:plates.has(kind),paint:kind==='canoe'&&!look.dug?c=>{c.fillStyle='#4a2d18cc';for(const x of [30,48,74,100,126,152,170])c.fillRect(x,100,.9,60);for(let i=0;i<60;i++){c.fillStyle='#5a351a55';c.fillRect(20+i*37%160,118+i*13%36,2.6,.3)}}:null})
   const flags={kontiki:norway,trieste:stars}[name]
   const cloth=clothPaint({mark:look.mark||look.masts?.find?.(m=>m.mark)?.mark||(kind==='raft'&&raftFace),flag:look.flag,top:look.top||flags||kind==='junk'&&(look.flag===undefined?[['#d9352b','#f0c23b']]:look.flag)})
-  return {...kit.made(),side,cloth,length:size[0],beam:size[1],...made}
+  return {...kit.made(),guns:kit.guns,side,cloth,length:size[0],beam:size[1],...made}
 }
 const raftFace=(c,box)=>{const s=88,x=47,y=50,ink='#9c2f1f';c.strokeStyle=c.fillStyle=ink;c.beginPath();c.ellipse(x,y,s*.27,s*.36,0,0,7);c.lineWidth=s*.05;c.stroke();for(const d of [-.11,.11]){c.beginPath();c.arc(x+d*s,y-s*.09,s*.07,0,7);c.fill()}c.fillRect(x-s*.03,y-s*.06,s*.06,s*.17);c.fillRect(x-s*.13,y+s*.15,s*.26,s*.07);for(let i=-2;i<3;i++){c.lineWidth=s*.035;c.beginPath();c.moveTo(x+i*s*.07,y-s*.36);c.lineTo(x+i*s*.1,y-s*.48);c.stroke()}}
 // The windmill that gave the Fram light while she drifted

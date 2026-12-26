@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {common,shade,finish} from './seaLight.js'
+import {shotDelay} from './firing.js'
 import {plain,addHulls} from './sailHulls.js'
 import {oaredClasses,oaredModels,oaredLooks,isOared,oaredPoints} from './oaredShip.js'
 
@@ -67,9 +68,10 @@ function build(c,detail){
   const {L,B}=c,{top,deck,half,point,sheer,steps,high,f}=shape(c)
   const pos=[],nor=[],uv=[],col=[],id=[],home=[],bill=[],index=[],rope=[],ropeCol=[],ropeId=[]
   // Surface: 0 paint, 1 side, 2 stern, 3 deck, 4 sail. Mast: 1 bowsprit, 2 fore, 3 main, 4 mizen. Role: 1 mast, 2 above the top, +4 turns with the yard, 8 Spanish only.
-  let pen={surface:0,mast:0,role:0,slot:0,colour:[1,1,1]}
+  let pen={surface:0,mast:0,role:0,slot:0,colour:[1,1,1],home:null}
+  const guns=[]
   const using=(next,draw)=>{const old=pen;pen={...pen,...next};draw();pen=old}
-  function vertex(p,n,t=[0,0],away=[0,0,0],billow=0){
+  function vertex(p,n,t=[0,0],away=pen.home||[0,0,0],billow=0){
     pos.push(...p);nor.push(...n);uv.push(...t);col.push(...pen.colour);id.push(pen.surface,pen.mast,pen.role,pen.slot);home.push(...away);bill.push(billow)
     return pos.length/3-1
   }
@@ -235,7 +237,9 @@ function build(c,detail){
     for(const [y,shift,from,to] of all)for(let x=(Math.ceil(from*L/gap-shift-.5)+shift+.5)*gap;x<to*L;x+=gap){
       if(y+.3>top(x/L))continue
       const p=point(x/L,y-.1,side),r=y===c.upperPort?.13:.19
-      using({colour:[.03,.03,.032]},()=>spar([p[0],p[1],p[2]-side*.3],[p[0],p[1]+.04,p[2]+side*1.15],r,r*.8,6))
+      // A gun can run in when it fires: role 14, home tells which one it is.
+      using({colour:[.03,.03,.032],role:14,home:p},()=>spar([p[0],p[1],p[2]-side*.3],[p[0],p[1]+.04,p[2]+side*1.15],r,r*.8,6))
+      guns.push({at:[p[0],p[1]+.04,p[2]+side*1.15],way:[0,.03,side],cal:r*.75,home:p})
       if(f.wreath&&y>=c.ports.at(-1))using({colour:[.6,.42,.11]},()=>{const q=point(x/L,y,side);sheet(10,1,(u,v)=>{const a=u*Math.PI*2,k=.6+.26*v;return {p:[q[0]+k*Math.cos(a),q[1]+k*Math.sin(a),point(x/L,y+k*Math.sin(a),side)[2]+side*.07],n:[0,0,side]}})})
       if(y===c.upperPort||f.wreath&&y===c.ports.at(-1)||c.L<30)continue
       const q=point(x/L,y+.5,side),w=.52,out=.72,a=[q[0]-w,q[1],q[2]+side*.03],b=[q[0]+w,q[1],q[2]+side*.03],d=[q[0]+w,q[1]+.42,q[2]+side*out],e=[q[0]-w,q[1]+.42,q[2]+side*out]
@@ -397,10 +401,16 @@ function build(c,detail){
   const mesh=make(new T.BufferGeometry(),[['position',pos,3],['normal',nor,3],['uv',uv,2],['aColour',bytes(col),3,Uint8Array,true],['aId',id,4,Uint8Array],['aHome',home,3],['aBillow',bill,1]])
   mesh.setIndex(index)
   const lines=rope.length?make(new T.BufferGeometry(),[['position',rope,3],['aColour',bytes(ropeCol),3,Uint8Array,true],['aId',ropeId,4,Uint8Array]]):null
-  return {mesh,lines,pivots}
+  return {mesh,lines,pivots,guns}
 }
 
-const vertexShader=lines=>`
+// The guns run in and out again. uShot: seconds since the first one fired, side that fires, where the first stands, seconds for each metre to the next.
+const running=`
+  if(role==14||role==15){
+    float s=uShot.x-shotDelay(aHome,uShot),in1=smoothstep(0.,.1,s)*(1.-smoothstep(2.4,3.7,s))*1.25;
+    if(role==15)p.x-=in1;else if(aHome.z*uShot.y>0.)p.z-=sign(aHome.z)*in1;
+  }`
+const vertexShader=(lines,shot)=>`
 ${lines?'#define LINES':'attribute vec3 aHome;attribute float aBillow;'}
 attribute vec3 aColour;
 attribute vec4 aId;
@@ -412,6 +422,7 @@ varying vec2 vUv2;
 flat varying vec4 vKind; // surface, look, damage, nation
 varying float vCloth;
 ${common}
+${shot?shotDelay:''}
 vec3 spin(vec3 v,vec4 q){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}
 void main(){
   vec3 p=position;
@@ -420,7 +431,7 @@ void main(){
   #else
   vec3 n=normal;
   #endif
-  int mast=int(aId.y+.5),role=int(aId.z+.5),slot=int(aId.w+.5);
+  int mast=int(aId.y+.5),role=int(aId.z+.5),slot=int(aId.w+.5);${shot&&!lines?running:''}
   vCloth=1.;
   #ifndef LINES
   if(slot>0){
@@ -669,13 +680,13 @@ void main(){
 
 const slots=['iPlace','iTurn','iTrim','iFall','iTop','iSet']
 /** All ships of a scene: a few draws for each class and level of detail, however many ships there are. */
-export function shipYard(scene,light,most){
+export function shipYard(scene,light,most,shot){
   const kits=new Map(),view={value:new T.Matrix4()},shadowView={value:new T.Matrix4()}
   const depth='precision highp float;void main(){gl_FragColor=vec4(1.);}'
   function kit(name,detail){
     const key=name+detail
     if(kits.has(key))return kits.get(key)
-    const c=classes[name],{mesh,lines,pivots}=(c.build||build)(c,detail)
+    const c=classes[name],{mesh,lines,pivots,guns}=(c.build||build)(c,detail)
     while(pivots.length<5)pivots.push([0,0,0])
     const uniforms={...light.uniforms,uPivot:{value:pivots.map(p=>new T.Vector3(...p))},uPorts:{value:[...c.ports,0,0,0,0].slice(0,4).concat(c.upperPort||0)},uLength:{value:c.L},uWaist:{value:c.waist||0},uUpper:{value:c.upper||0}}
     const store=Object.fromEntries(slots.map(s=>[s,new T.InstancedBufferAttribute(new Float32Array(most*4),4).setUsage(T.DynamicDrawUsage)]))
@@ -685,12 +696,12 @@ export function shipYard(scene,light,most){
       g.setIndex(geometry.index)
       for(const s of slots)g.setAttribute(s,store[s])
       g.instanceCount=0
-      const object=new Kind(g,new T.ShaderMaterial({uniforms:{...uniforms,uView:view},vertexShader:vertexShader(line),fragmentShader:c.pitch?fragmentShader.replaceAll(row(pitch),row(c.pitch)):fragmentShader,side:T.DoubleSide}))
+      const object=new Kind(g,new T.ShaderMaterial({uniforms:{...uniforms,...shot&&{uShot:shot},uView:view},vertexShader:vertexShader(line,shot),fragmentShader:c.pitch?fragmentShader.replaceAll(row(pitch),row(c.pitch)):fragmentShader,side:T.DoubleSide}))
       object.frustumCulled=false
       scene.add(object)
       return object
     }
-    const made={store,hull:part(mesh,T.Mesh,false),rope:lines&&part(lines,T.LineSegments,true),count:0,detail}
+    const made={store,hull:part(mesh,T.Mesh,false),rope:lines&&part(lines,T.LineSegments,true),count:0,detail,guns}
     if(detail){
       const {uShadow,uShadowFrom,...rest}=uniforms
       made.cast=new T.Mesh(made.hull.geometry,new T.ShaderMaterial({uniforms:{...rest,uView:shadowView},vertexShader:vertexShader(false),fragmentShader:depth,side:T.DoubleSide}))
@@ -716,6 +727,11 @@ export function shipYard(scene,light,most){
       }
     },
     casters:()=>[...kits.values()].filter(k=>k.cast&&k.count).map(k=>k.cast),
+    /** The guns of a ship that was added: {at,way,cal,home} in its own metres. home is what shotDelay wants. */
+    guns(kind,detail){
+      const [name,scale]=modelOf[kind]
+      return (kits.get(name+detail)?.guns||[]).map(g=>({...g,at:g.at.map(v=>v*scale),cal:g.cal*scale}))
+    },
     dispose(){for(const k of kits.values())for(const o of [k.hull,k.rope,k.cast])if(o){o.geometry.dispose();o.material.dispose()}}
   }
 }

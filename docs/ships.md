@@ -77,6 +77,8 @@ To add a liner, add an entry to liners.txt, run the two commands under [Adding a
 
 [shipStage.js](../src/shipStage.js) puts a model on its stand and lets people turn it. Ships of the battles are the models of the 3D battles. Ships of the expeditions are built in [voyageModels.js](../src/voyageModels.js) from the same description that draws them on the map in [ships.js](../src/ships.js). The twelve ships of 1941 are in [atlanticClasses.js](../src/atlanticClasses.js). WebGL is needed on a ship's page only. The wall shows pictures, and they also stand in where there is no WebGL.
 
+The button **Fire** fires the guns of the side that is seen. Ships under sail fire a broadside from the bow aft. Steel ships train their turrets first, then the heavy guns fire before the lighter ones. The guns come from the drawing itself: `yard.guns` in [shipModel.js](../src/shipModel.js), `steelGuns` in [steelShip.js](../src/steelShip.js), `guns` in [voyageModels.js](../src/voyageModels.js) and [uboats.js](../src/uboats.js). A ship without guns in her drawing has no button. Flash, smoke and sound are shared with the tanks and cannons, see [armies.md](armies.md). Calibres are read from the drawn barrels, so they are rough.
+
 ## Adding a ship
 
 1. A journey: add the vessel to `vessels` and `lists` in ships.js. The model follows from the drawing. Give its length and beam in `sizes` of voyageModels.js.

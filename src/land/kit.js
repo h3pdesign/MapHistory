@@ -45,7 +45,8 @@ function sheet(finish){
 export function landKit(fine=1){
   const sides=n=>fine<1?Math.max(6,Math.round(n*fine)):n
   const bins=new Map(),trash=[]
-  let place=new T.Matrix4()
+  let place=new T.Matrix4(),part=null
+  const parts=[],muzzles=[]
   /** Draws with another origin: at a place, turned by angles around x, y and z. */
   function at(position,[a=0,b=0,c=0]=[],draw,scale=1){
     const before=place
@@ -74,7 +75,7 @@ export function landKit(fine=1){
     }
     g.setAttribute('uv',new T.BufferAttribute(uv,2))
     for(const name of Object.keys(g.attributes))if(!['position','normal','uv'].includes(name))g.deleteAttribute(name)
-    const key=JSON.stringify([colour,finish])
+    const key=JSON.stringify([colour,finish,part])
     if(!bins.has(key))bins.set(key,[])
     bins.get(key).push(g)
   }
@@ -130,22 +131,40 @@ export function landKit(fine=1){
   /** A block with round edges. */
   const pad=(centre,size,look,turn=[],r=.02)=>at(centre,turn,()=>add(new RoundedBoxGeometry(...size,2,Math.min(r,...size.map(q=>q*.45))),look))
   const ring=(centre,r,thick,look,turn=[],n=32)=>at(centre,turn,()=>add(new T.TorusGeometry(r,thick,fine<1?4:8,sides(n)),look))
+  // What src/firing.js needs. A part is a group of shapes with meshes of its own, so that it can move: kind slide runs back with
+  // the barrel, stay does not roll with the gun, wheel turns, rocket flies off. A part in another part and models seen small have none.
+  function moving(kind,draw,more){
+    if(part!==null||fine<1)return draw()
+    part=parts.length;parts.push({kind,...more})
+    draw()
+    part=null
+  }
+  const spot=p=>v(p).applyMatrix4(place).toArray(),way=()=>new T.Vector3(1,0,0).transformDirection(place).toArray()
+  /** The barrel and what recoils with it, run metres back along x. */
+  const slides=(run,draw)=>moving('slide',draw,{way:way(),run})
+  /** What lies on the ground beside a gun. */
+  const stays=draw=>moving('stay',draw)
+  const wheels=(centre,r,draw)=>moving('wheel',draw,{at:spot(centre),r})
+  const flies=draw=>moving('rocket',draw,{way:way()})
+  /** The mouth of a barrel that points along x, with its calibre. kind: gun, burst for one that fires fast, mg or rocket. */
+  function muzzle(p,cal,kind='gun'){muzzles.push({at:spot(p),way:way(),cal,kind,part})}
   function made(scale=1){
-    const group=new T.Group(),surfaces={}
+    const group=new T.Group(),surfaces={},materials={}
     for(const [key,list] of bins){
-      const [colour,finish]=JSON.parse(key),camo=Array.isArray(colour),fineOnes=!camo&&fine===1&&sheets[finish]?surfaces[finish]||=sheet(finish):null,map=camo?camouflage(colour):fineOnes?.map||null
+      const [colour,finish,of]=JSON.parse(key),look=JSON.stringify([colour,finish]),camo=Array.isArray(colour),fineOnes=!camo&&fine===1&&sheets[finish]?surfaces[finish]||=sheet(finish):null,map=materials[look]?null:camo?camouflage(colour):fineOnes?.map||null
       // The stage is bright. Cloth and paint are toned down for it, so that they keep their colour.
-      const material=new T.MeshStandardMaterial({color:new T.Color(camo||finish==='tartan'?'#ffffff':colour).multiplyScalar(['cloth','paint'].includes(finish)?.62:1),map,...fineOnes?{bumpMap:map,bumpScale:fineOnes.relief}:{},side:T.DoubleSide,...finishes[finish]}),geometry=mergeGeometries(list)
+      const material=materials[look]||=new T.MeshStandardMaterial({color:new T.Color(camo||finish==='tartan'?'#ffffff':colour).multiplyScalar(['cloth','paint'].includes(finish)?.62:1),map,...fineOnes?{bumpMap:map,bumpScale:fineOnes.relief}:{},side:T.DoubleSide,...finishes[finish]}),geometry=mergeGeometries(list)
       list.forEach(g=>g.dispose())
       const mesh=new T.Mesh(geometry,material);mesh.castShadow=mesh.receiveShadow=true
-      group.add(mesh);trash.push(geometry,material);if(camo)trash.push(map)
+      mesh.userData.part=of
+      group.add(mesh);trash.push(geometry,material);if(camo&&map)trash.push(map)
     }
     for(const {map} of Object.values(surfaces))trash.push(map)
     group.scale.setScalar(scale);group.updateMatrixWorld(true)
     const box=new T.Box3().setFromObject(group),foot=new T.Box3(),p=new T.Vector3(),low=box.min.y+(box.max.y-box.min.y)*.25
     // The base carries what stands on the ground. Lances and gun barrels reach beyond it.
     for(const mesh of group.children){const all=mesh.geometry.attributes.position;for(let i=0;i<all.count;i++){p.fromBufferAttribute(all,i).multiplyScalar(scale);if(p.y<low)foot.expandByPoint(p)}}
-    return {group,props:[],box,foot,length:box.max.x-box.min.x,span:box.max.z-box.min.z,belly:0,footed:true,dispose(){for(const t of trash)t.dispose()}}
+    return {group,parts,muzzles,props:[],box,foot,length:box.max.x-box.min.x,span:box.max.z-box.min.z,belly:0,footed:true,dispose(){for(const t of trash)t.dispose()}}
   }
-  return {at,frame,pad,add,loft,rect,wedge,oval,box,bar,tube,ball,turned,ring,made}
+  return {at,frame,pad,add,loft,rect,wedge,oval,box,bar,tube,ball,turned,ring,slides,stays,wheels,flies,muzzle,made}
 }
