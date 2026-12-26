@@ -4,3 +4,9 @@ skip fouque
 use merck Heinrich-Emanuel-Merck-Lithographie.png
 use baeyer Adolf von Baeyer (1905).jpg
 skip bauer
+skip velleius
+skip florus
+skip trogus
+skip curtius
+skip berossus
+skip arrian

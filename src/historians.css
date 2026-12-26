@@ -1,0 +1,77 @@
+/* Greek and Roman historians, on top of ordersOverview.css. --tone is the colour of a group, the same as on the map. */
+.historianMark{width:14px;height:14px;border-radius:50%;background:var(--tone)}
+#atlas .historiansOverview .orderFamily>.familyHead{grid-template-columns:auto 1fr}
+.historianFace{display:grid;place-items:center;overflow:hidden;background:color-mix(in srgb,var(--tone) 24%,light-dark(#fff,#2a3331))}
+.historianFace img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.historianFace b{font:normal 34px/1 var(--serif);color:var(--clear,var(--tone))}
+#atlas .historiansOverview .orderCard{grid-template-columns:96px minmax(0,1fr)}
+.orderCard .historianFace{height:100%;min-height:134px}
+.orderCard .historianFace img{position:absolute;inset:0}
+.orderCard .historianFace{position:relative}
+.orderChip .historianFace{width:26px;height:26px;border-radius:50%}
+.orderChip .historianFace b{font-size:14px}
+/* Timeline */
+.historiansOverview .orderTree{--names:150px}
+.historiansOverview .treeRow>span:first-child{padding-left:22px}
+.historiansOverview .treeBar{height:9px;z-index:2}
+.historiansOverview .treeBar.tells{height:15px;z-index:1;border-radius:4px;background:color-mix(in srgb,var(--tone) 24%,var(--surface))}
+.historiansOverview .treeBar.older{border-radius:0 4px 4px 0;-webkit-mask:linear-gradient(90deg,#0004,#000 60px);mask:linear-gradient(90deg,#0004,#000 60px)}
+.historianKey .treeBar{--tone:#9a5b13;--clear:#9a5b13;position:static;display:inline-block;width:34px;margin:0 7px 0 0;transform:none;vertical-align:middle}
+.historianKey .treeBar.tells{margin-left:12px}
+/* Journeys */
+.historianMap{position:sticky;top:0;z-index:2;margin:0 -20px 16px;padding:0 20px 10px;background:var(--surface)}
+#atlas .historianMap svg{display:block;width:min(100%,90dvh);height:auto;margin:auto;border:1px solid var(--line);border-radius:12px;background:light-dark(#dfe9ec,#1b2a2f);fill:none;stroke:none}
+.historianMap .land{fill:light-dark(#f7f2e4,#34403b);stroke:light-dark(#b9b39c,#55645d);stroke-width:5}
+.historianMap .way{fill:none;stroke:color-mix(in srgb,var(--tone),#fff var(--lift));stroke-width:17;stroke-linejoin:round;stroke-linecap:round;cursor:pointer}
+.historianMap .other{opacity:.22}
+.historianMap .halo{stroke:light-dark(#fff,#101716);stroke-width:46}
+.historianMap .chosen{stroke-width:24;cursor:default}
+.historianMap circle{fill:color-mix(in srgb,var(--tone),#fff var(--lift));stroke:light-dark(#fff,#101716);stroke-width:9}
+.historianMap text{fill:light-dark(#fff,#101716);font:700 46px var(--sans,system-ui);text-anchor:middle}
+.journeyCards{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+.journeyCard{display:grid;grid-template-columns:104px minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.journeyCard.chosen{border-color:var(--clear);box-shadow:0 0 0 1px var(--clear)}
+.journeyCard>div{display:grid;align-content:start;gap:3px;padding:12px 14px}
+.journeyCard strong{font-size:15px}
+.journeyCard .years{font-size:12.5px;font-weight:600;color:var(--clear)}
+.journeyCard .title{font-size:13.5px;font-weight:570}
+.journeyCard p{margin:4px 0 8px;font-size:13px;line-height:1.5;color:var(--muted)}
+#atlas .historiansOverview .personLinks button{display:inline-flex;align-items:center;gap:7px;height:auto;min-height:34px;padding:0 11px;border:1px solid var(--edge);border-radius:9px;font-size:12.5px;font-weight:570}
+#atlas .historiansOverview .personLinks .primary{background:var(--fill);border-color:var(--fill);color:#fff}
+.historiansOverview .personLinks .primary svg{color:#fff}
+.journeyCard{scroll-margin-top:44dvh}
+.journeyCard>.historianFace{height:auto;min-height:0;aspect-ratio:4/5;align-self:start;margin:12px 0 0 12px;border-radius:9px}
+/* Passages */
+#atlas .historiansOverview .overviewTools input[type=search]{width:min(320px,100%);height:38px;padding:0 12px;border:1px solid var(--edge);border-radius:9px;background:var(--surface);color:var(--text);font-size:13px}
+.passageEvent{display:grid;grid-template-columns:86px minmax(0,1fr);gap:4px 12px;max-width:860px;padding:14px 0;border-top:1px solid var(--line)}
+.passageEvent .year{padding-top:3px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+#atlas .passageTitle{display:inline-flex;align-items:center;gap:7px;height:auto;min-height:26px;padding:0;font-size:15px;font-weight:650;text-align:left}
+#atlas .passageTitle:hover{background:none;color:var(--accent)}
+#atlas .passageTitle svg{flex:none;width:14px;height:14px;color:var(--accent)}
+.passage{display:grid;grid-template-columns:40px minmax(0,1fr);gap:11px;margin-top:8px}
+#atlas .passage>button{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;overflow:hidden}
+.passage .historianFace{width:40px;height:40px;border-radius:50%;border:2px solid var(--tone)}
+.passage .historianFace b{font-size:18px}
+.passage p{margin:0;font-size:14px;line-height:1.55}
+.passage a,.historianPage .personWorks p a,.historianPage blockquote a{font-size:12.5px;white-space:normal}
+/* The page of one historian */
+.historianLarge .historianFace{min-height:220px;border-radius:12px}
+.historianLarge .historianFace img{height:auto;max-height:460px;object-fit:contain}
+.historianLarge .historianFace b{font-size:110px}
+.historianPage blockquote{margin:0 0 22px;padding:2px 0 2px 18px;border-left:3px solid var(--clear)}
+.historianPage blockquote p{margin:0 0 5px;font:italic 19px/1.45 var(--serif)}
+.historianPage .personWorks .year:empty{display:none}
+.historianPage .personWorks li:has(.year:empty){grid-template-columns:minmax(0,1fr)}
+@media(max-width:700px){
+  .historiansOverview .orderTree{--names:0px}
+  .historiansOverview .treeRow>span:first-child{padding:0}
+  .historianMap{margin:0 -14px 12px;padding:0 14px 8px}
+  .journeyCards{grid-template-columns:minmax(0,1fr)}
+  .journeyCard{grid-template-columns:78px minmax(0,1fr)}
+  .historianMap .way{stroke-width:26}
+  .historianMap circle{r:62px}
+  .historianMap text{font-size:74px;transform:translateY(9px)}
+  .passageEvent{grid-template-columns:minmax(0,1fr)}
+  .historianLarge .historianFace{min-height:120px;width:min(210px,60%)}
+  #atlas .historiansOverview .overviewTools input[type=search]{flex:1 1 100%;width:100%;font-size:16px}
+}

@@ -1,0 +1,434 @@
+# Greek and Roman historians, read by scripts/historians.py. Passages behind the events are in historians-passages.txt.
+#   place KEY lon lat Name~in German
+#   group KEY | colour | English | German
+#   @key | Wikidata id | GROUP | name on the map~in German | full name~in German | born | died | dates | in German | text | in German | source | address
+#   home KEY | Place first:last; ...       homes, negative years are BCE. ~ before a place marks a guess at the years
+#   covers KEY | first:last | English | German       the time of which the works tell
+#   work REF KEY | title | in German | what it is | in German | address       REF is the name in the passages, - for lost works
+#     {1} {2} in the address stand for book and chapter, several addresses begin with their first book, as 1=https://… 3=https://…, urn: for a text at Perseus
+#   quote KEY | REF place | English | German
+#   used KEY | KEYS of the historians whose works this one used, named or continued
+#   life YEAR KEYS | English title of an event of the chronologies in which these people take part
+place Miletus 27.278 37.53 Miletus~Milet
+place Halicarnassus 27.424 37.038 Halicarnassus~Halikarnassos
+place Samos 26.94 37.69 Samos
+place Athens 23.726 37.974 Athens~Athen
+place Thurii 16.4925 39.7195 Thurii~Thurioi
+place Mytilene 26.555 39.11 Mytilene
+place Perperene 26.94 39.2 Perperene
+place Scapte 24.35 40.85 Scapte Hyle~Skapte Hyle
+place Scillus 21.6 37.61 Scillus~Skillus
+place Corinth 22.88 37.91 Corinth~Korinth
+place Sparta 22.4255 37.0822 Sparta
+place Cnidus 27.375 36.687 Cnidus~Knidos
+place Susa 48.25 32.19 Susa
+place Syracuse 15.2868 37.0712 Syracuse~Syrakus
+place Adria 12.056 45.055 Adria
+place Cyme 26.936 38.76 Cyme~Kyme
+place Chios 26.13 38.37 Chios
+place Pella 22.52 40.76 Pella
+place Alexandria 29.9128 31.1992 Alexandria
+place Olynthus 23.354 40.296 Olynthus~Olynth
+place Assos 26.337 39.49 Assos
+place Cardia 26.74 40.55 Cardia~Kardia
+place Thebes 23.32 38.32 Thebes~Theben
+place Arachosia 65.7 31.6 Alexandria in Arachosia · Kandahar~Alexandria in Arachosien · Kandahar
+place Babylon 44.42 32.54 Babylon
+place Heliopolis 31.307 30.129 Heliopolis
+place Tauromenium 15.292 37.852 Tauromenium~Tauromenion
+place Megalopolis 22.127 37.411 Megalopolis
+place Rome 12.49 41.89 Rome~Rom
+place Rhodes 28.225 36.445 Rhodes~Rhodos
+place Apamea 36.4 35.42 Apamea~Apameia
+place Tusculum 12.71 41.8 Tusculum
+place Utica 10.06 37.06 Utica
+place Patavium 11.877 45.407 Patavium · Padua
+place Vasio 5.07 44.24 Vasio · Vaison
+place Comum 9.085 45.81 Comum · Como
+place Misenum 14.085 40.785 Misenum
+place Tarraco 1.258 41.115 Tarraco · Tarragona
+place Agyrium 14.52 37.65 Agyrium~Agyrion
+place Amasia 35.83 40.65 Amasia~Amaseia
+place Damascus 36.306 33.511 Damascus~Damaskus
+place Jerusalem 35.235 31.778 Jerusalem
+place Chaeronea 22.85 38.49 Chaeronea~Chaironeia
+place Nicomedia 29.92 40.765 Nicomedia~Nikomedia
+place Caesareia 35.49 38.72 Caesarea in Cappadocia~Caesarea in Kappadokien
+place Magnesia 27.43 38.61 Magnesia on the Sipylus~Magnesia am Sipylos
+place Nicaea 29.72 40.43 Nicaea~Nicäa
+place Capua 14.25 41.09 Capua
+place Caesarea 34.892 32.5 Caesarea
+place Antioch 36.16 36.2 Antioch~Antiochia
+place Bracara -8.42 41.55 Bracara · Braga
+place Hippo 7.748 36.88 Hippo Regius
+place Panium 27.46 40.92 Panium~Panion
+place Constantinople 28.976 41.01 Constantinople~Konstantinopel
+
+group c | #9a5b13 | Classical Greece | Klassisches Griechenland
+group h | #1f6f6a | Hellenistic age | Hellenismus
+group r | #a8321f | Romans | Römer
+group g | #2c5a9e | Greeks and Jews under Rome | Griechen und Juden unter Rom
+group l | #7b3b86 | Late antiquity | Spätantike
+
+@hecataeus | Q242270 | c | Hecataeus~Hekataios | Hecataeus of Miletus~Hekataios von Milet | -550 | -490 | c. 550–490 BCE | um 550–490 v. Chr. | Drew a map of the world and described the coasts of Europe and Asia. He opened his book on the old Greek families with the remark that their stories were many and laughable. | Zeichnete eine Weltkarte und beschrieb die Küsten Europas und Asiens. Sein Buch über die alten griechischen Familien beginnt mit der Bemerkung, deren Geschichten seien zahlreich und lächerlich. | Livius | https://www.livius.org/articles/person/hecataeus-of-miletus/
+home hecataeus | ~Miletus -550:-490
+covers hecataeus | -550:-490 | Myths and the lands of his time | Mythen und die Länder seiner Zeit
+work - hecataeus | Journey round the World | Reise um die Welt | Two books, Europe and Asia. About 330 short fragments are left. | Zwei Bücher, Europa und Asien. Erhalten sind rund 330 kurze Bruchstücke. |
+
+@herodotus | Q26825 | c | Herodotus~Herodot | Herodotus~Herodot | -484 | -425 | c. 484–425 BCE | um 484–425 v. Chr. | The first great historian whose work survives whole. He travelled, asked priests, sailors and interpreters, and set down what they told him, also where he did not believe it. | Der erste große Historiker, dessen Werk ganz erhalten ist. Er reiste, befragte Priester, Seeleute und Dolmetscher und schrieb auf, was sie erzählten, auch wenn er es nicht glaubte. | Livius | https://www.livius.org/articles/person/herodotus/
+home herodotus | ~Halicarnassus -484:-460; ~Samos -460:-450; ~Athens -447:-443; ~Thurii -443:-425
+covers herodotus | -680:-479 | Lydia, Persia, Egypt, Scythia and the Persian Wars | Lydien, Persien, Ägypten, Skythien und die Perserkriege
+work herodotus herodotus | Histories | Historien | Nine books about how Greeks and Persians came to fight each other, with the customs and wonders of the lands in between. | Neun Bücher darüber, wie Griechen und Perser gegeneinander in den Krieg gerieten, mit Bräuchen und Wundern der Länder dazwischen. | urn:greekLit:tlg0016.tlg001.perseus-eng2
+work hecataeus-hdt hecataeus | Hecataeus in Herodotus | Hekataios bei Herodot | What Herodotus tells of him | Was Herodot von ihm erzählt | urn:greekLit:tlg0016.tlg001.perseus-eng2
+quote herodotus | herodotus 7.152.3 | It is my business to set down what is told me, but to believe it is none at all of my business. | Meine Aufgabe ist es, aufzuschreiben, was man mir erzählt. Alles zu glauben ist nicht meine Aufgabe.
+used herodotus | hecataeus
+
+@hellanicus | Q504744 | c | Hellanicus~Hellanikos | Hellanicus of Lesbos~Hellanikos von Lesbos | -480 | -400 | c. 480–400 BCE | um 480–400 v. Chr. | Brought order into Greek time. He counted the years by the priestesses of Hera at Argos and wrote the first history of Attica. | Brachte Ordnung in die griechische Zeit. Er zählte die Jahre nach den Priesterinnen der Hera in Argos und schrieb die erste Geschichte Attikas. | Encyclopædia Britannica, 1911 | https://studylight.org/encyclopedias/eng/bri/h/hellanicus.html
+home hellanicus | ~Mytilene -480:-410; ~Perperene -410:-400
+covers hellanicus | -683:-404 | Attica, and the myths before it | Attika und die Mythen davor
+work - hellanicus | Priestesses of Hera; History of Attica | Priesterinnen der Hera; Geschichte Attikas | Lost but for fragments. | Bis auf Bruchstücke verloren. |
+
+@thucydides | Q41683 | c | Thucydides~Thukydides | Thucydides~Thukydides | -460 | -399 | c. 460–400 BCE | um 460–400 v. Chr. | An Athenian general who came too late to save Amphipolis and was banished for twenty years. He used them to question both sides, and wrote a history without gods and fables. | Ein Athener General, der zu spät kam, um Amphipolis zu retten, und für zwanzig Jahre verbannt wurde. Er nutzte sie, um beide Seiten zu befragen, und schrieb eine Geschichte ohne Götter und Fabeln. | Thucydides 4.104–106 and 5.26 | https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0003.tlg001.perseus-eng4:5.26/
+home thucydides | ~Athens -460:-424; ~Scapte -424:-404; ~Athens -404:-399
+covers thucydides | -479:-411 | The Peloponnesian War and the fifty years before | Der Peloponnesische Krieg und die fünfzig Jahre davor
+work thucydides thucydides | The Peloponnesian War | Der Peloponnesische Krieg | Eight books, year by year in summers and winters. The text breaks off in the year 411. | Acht Bücher, Jahr für Jahr nach Sommern und Wintern. Der Text bricht im Jahr 411 ab. | urn:greekLit:tlg0003.tlg001.perseus-eng4
+quote thucydides | thucydides 1.22.4 | It is compiled for an everlasting possession, rather than to be rehearsed for a prize. | Es ist als Besitz für immer geschrieben, nicht als Prunkstück für einen Wettbewerb.
+used thucydides | hellanicus herodotus
+
+@xenophon | Q129772 | c | Xenophon | Xenophon | -430 | -354 | c. 430–354 BCE | um 430–354 v. Chr. | A pupil of Socrates who went to Persia as a volunteer and led ten thousand stranded Greeks home. Athens banished him, and Sparta gave him a farm near Olympia. | Ein Schüler des Sokrates, der als Freiwilliger nach Persien zog und zehntausend gestrandete Griechen heimführte. Athen verbannte ihn, Sparta gab ihm ein Landgut bei Olympia. | Xenophon: Anabasis 3.1 and 5.3 | https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0032.tlg006.perseus-eng2:5.3/
+home xenophon | ~Athens -430:-401; ~Scillus -390:-371; ~Corinth -371:-354
+covers xenophon | -411:-362 | Greece from the last years of the great war to Mantinea | Griechenland von den letzten Jahren des großen Krieges bis Mantineia
+work xenophon-anab xenophon | Anabasis | Anabasis | The march of the Ten Thousand, told by the man who led them, as if he were someone else. | Der Zug der Zehntausend, erzählt von dem Mann, der sie führte, als wäre er ein anderer. | urn:greekLit:tlg0032.tlg006.perseus-eng2
+work xenophon-hell xenophon | Hellenica | Hellenika | Takes up the story where Thucydides breaks off. | Setzt dort ein, wo Thukydides abbricht. | urn:greekLit:tlg0032.tlg001.perseus-eng2
+used xenophon | thucydides ctesias
+
+@ctesias | Q296325 | c | Ctesias~Ktesias | Ctesias of Cnidus~Ktesias von Knidos | -440 | -370 | c. 440–370 BCE | um 440–370 v. Chr. | A Greek doctor at the court of Persia, who treated King Artaxerxes at Cunaxa. His Persian history was full of palace tales, and already Plutarch did not trust it. | Ein griechischer Arzt am persischen Hof, der König Artaxerxes bei Kunaxa behandelte. Seine Persische Geschichte war voller Palastgeschichten, schon Plutarch traute ihr nicht. | Livius | https://www.livius.org/articles/person/ctesias-of-cnidus/
+home ctesias | ~Cnidus -440:-415; ~Susa -404:-398; ~Cnidus -398:-370
+covers ctesias | -800:-398 | Assyria, Media, Persia and India | Assyrien, Medien, Persien und Indien
+work - ctesias | Persica; Indica | Persika; Indika | Lost. The Byzantine patriarch Photius summed them up in the 9th century. | Verloren. Der byzantinische Patriarch Photios fasste sie im 9. Jahrhundert zusammen. |
+used ctesias | herodotus
+
+@philistus | Q712572 | c | Philistus~Philistos | Philistus of Syracuse~Philistos von Syrakus | -432 | -356 | c. 432–356 BCE | um 432–356 v. Chr. | Helped Dionysius to become tyrant of Syracuse, was banished by him and wrote the history of Sicily in exile. He died as admiral for the tyrant’s son. | Half Dionysios, Tyrann von Syrakus zu werden, wurde von ihm verbannt und schrieb im Exil die Geschichte Siziliens. Er starb als Admiral für den Sohn des Tyrannen. | Encyclopædia Britannica, 1911 | https://studylight.org/encyclopedias/eng/bri/p/philistus.html
+home philistus | ~Syracuse -432:-386; ~Thurii -386:-384; ~Adria -384:-366; ~Syracuse -366:-356
+covers philistus | -800:-363 | Sicily | Sizilien
+work - philistus | History of Sicily | Geschichte Siziliens | Eleven books, lost but for fragments. | Elf Bücher, bis auf Bruchstücke verloren. |
+
+@ephorus | Q313791 | c | Ephorus~Ephoros | Ephorus of Cyme~Ephoros von Kyme | -400 | -330 | c. 400–330 BCE | um 400–330 v. Chr. | Wrote the first general history of the Greeks, from the return of the Heraclids to his own day. Much of what Diodorus tells comes from him. | Schrieb die erste allgemeine Geschichte der Griechen, von der Rückkehr der Herakliden bis in seine Zeit. Vieles bei Diodor stammt von ihm. | Livius | https://www.livius.org/articles/person/ephorus-of-cyme
+home ephorus | ~Cyme -400:-330
+covers ephorus | -1100:-340 | All Greeks | Alle Griechen
+work - ephorus | General history | Allgemeine Geschichte | Thirty books, the last added by his son. Lost. | Dreißig Bücher, das letzte ergänzte sein Sohn. Verloren. |
+used ephorus | herodotus hellanicus thucydides
+
+@theopompus | Q4318 | c | Theopompus~Theopomp | Theopompus of Chios~Theopomp von Chios | -378 | -320 | c. 378–320 BCE | um 378–320 v. Chr. | Twice driven from his island, he lived for years at the court of Philip of Macedon and described the king with awe and disgust. | Zweimal von seiner Insel vertrieben, lebte er jahrelang am Hof Philipps von Makedonien und beschrieb den König mit Staunen und Abscheu. | Livius | https://www.livius.org/articles/person/theopompus/
+home theopompus | ~Chios -378:-371; ~Athens -365:-350; ~Pella -343:-336; ~Chios -333:-323; ~Alexandria -322:-320
+covers theopompus | -411:-336 | Greece after Thucydides, and King Philip | Griechenland nach Thukydides und König Philipp
+work - theopompus | Hellenica; Philippica | Hellenika; Philippika | 12 and 58 books, known from about 400 fragments. | 12 und 58 Bücher, bekannt aus rund 400 Bruchstücken. |
+used theopompus | herodotus thucydides
+
+@callisthenes | Q82793 | h | Callisthenes~Kallisthenes | Callisthenes of Olynthus~Kallisthenes von Olynth | -370 | -327 | c. 370–327 BCE | um 370–327 v. Chr. | A relative of Aristotle and Alexander’s own historian. He refused to throw himself down before the king, was accused of a plot and did not survive his arrest. | Verwandter des Aristoteles und Alexanders eigener Historiker. Er weigerte sich, sich vor dem König niederzuwerfen, wurde einer Verschwörung beschuldigt und überlebte die Haft nicht. | Livius | https://www.livius.org/articles/person/callisthenes-of-olynthus/
+home callisthenes | ~Olynthus -370:-348; ~Assos -347:-343
+covers callisthenes | -387:-328 | Greece, and Alexander’s campaign | Griechenland und Alexanders Feldzug
+work - callisthenes | Greek history; Deeds of Alexander | Griechische Geschichte; Taten Alexanders | Lost. The later Alexander Romance goes under his name but is not his. | Verloren. Der spätere Alexanderroman trägt seinen Namen, stammt aber nicht von ihm. |
+
+@ptolemy | Q168261 | h | Ptolemy~Ptolemaios | Ptolemy I Soter~Ptolemaios I. Soter | -367 | -283 | c. 367–283 BCE | um 367–283 v. Chr. | Officer of Alexander, then king of Egypt. In his old age he wrote down the campaign as he had seen it, and Arrian trusted him most. | Offizier Alexanders, dann König von Ägypten. Im Alter schrieb er den Feldzug auf, wie er ihn gesehen hatte. Arrian vertraute ihm am meisten. | Arrian, Anabasis, preface | https://www.gutenberg.org/ebooks/46976
+home ptolemy | ~Pella -367:-334; Alexandria -323:-283
+covers ptolemy | -335:-323 | Alexander’s campaign | Alexanders Feldzug
+work - ptolemy | History of Alexander | Geschichte Alexanders | Lost, but it lives on in Arrian. | Verloren, doch bei Arrian lebt sie weiter. |
+
+@hieronymus | Q435274 | h | Hieronymus | Hieronymus of Cardia~Hieronymos von Kardia | -354 | -250 | c. 354–250 BCE | um 354–250 v. Chr. | Served Eumenes, then his enemy Antigonus and two more kings of that house. He told how Alexander’s generals tore the empire apart, and is said to have lived to 104. | Diente Eumenes, dann dessen Gegner Antigonos und zwei weiteren Königen dieses Hauses. Er erzählte, wie Alexanders Generäle das Reich zerrissen, und soll 104 Jahre alt geworden sein. | Smith: Dictionary of Greek and Roman Biography | https://cts.perseids.org/read/pdlrefwk/viaf88890045/003/perseus-eng1/H.hieronymus_3
+home hieronymus | ~Cardia -354:-323; ~Thebes -292:-291; ~Pella -276:-250
+covers hieronymus | -323:-272 | The successors of Alexander | Die Nachfolger Alexanders
+work - hieronymus | History of the Successors | Geschichte der Diadochen | Lost. Books 18 to 20 of Diodorus rest on it. | Verloren. Die Bücher 18 bis 20 Diodors beruhen darauf. |
+
+@megasthenes | Q312548 | h | Megasthenes | Megasthenes | -350 | -290 | c. 350–290 BCE | um 350–290 v. Chr. | Envoy of King Seleucus to Chandragupta. He described the capital on the Ganges, its wooden walls and its officials, the first account of northern India by an eyewitness from the West. | Gesandter des Königs Seleukos bei Chandragupta. Er beschrieb die Hauptstadt am Ganges, ihre hölzernen Mauern und ihre Beamten, der erste Augenzeugenbericht aus dem Westen über Nordindien. | Smith: Dictionary of Greek and Roman Biography | https://cts.perseids.org/read/pdlrefwk/viaf88890045/003/perseus-eng1/M.megasthenes_1
+home megasthenes | ~Arachosia -323:-303
+covers megasthenes | -323:-290 | India in his time | Indien zu seiner Zeit
+work - megasthenes | Indica | Indika | Lost. Strabo, Diodorus and Arrian quote from it. | Verloren. Strabon, Diodor und Arrian zitieren daraus. |
+
+@berossus | Q312425 | h | Berossus | Berossus~Berossos | -340 | -260 | born before 323, wrote about 278 BCE | vor 323 geboren, schrieb um 278 v. Chr. | A priest of Marduk in Babylon who told the Greeks the history of his country in their own language, from the Flood to Alexander. | Ein Priester des Marduk in Babylon, der den Griechen die Geschichte seines Landes in ihrer Sprache erzählte, von der Sintflut bis zu Alexander. | Livius | https://livius.org/articles/person/berossus
+home berossus | ~Babylon -340:-260
+covers berossus | -2900:-323 | Babylonia, from the first kings | Babylonien seit den ersten Königen
+work - berossus | Babyloniaca | Babyloniaka | Three books in Greek, known from quotations in Josephus and Eusebius. | Drei Bücher auf Griechisch, bekannt aus Zitaten bei Josephus und Eusebius. |
+
+@manetho | Q174380 | h | Manetho | Manetho | -300 | -240 | 3rd century BCE | 3. Jahrhundert v. Chr. | An Egyptian priest from Sebennytus who served at Heliopolis. He divided the kings of Egypt into dynasties, and we still count by them. | Ein ägyptischer Priester aus Sebennytos, der in Heliopolis diente. Er teilte die Könige Ägyptens in Dynastien ein, nach denen noch heute gezählt wird. | W. G. Waddell, Introduction to Manetho | https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Manetho/Introduction*.html
+home manetho | ~Heliopolis -290:-240
+covers manetho | -3100:-343 | The kings of Egypt | Die Könige Ägyptens
+work - manetho | Aegyptiaca | Aigyptiaka | Lost. King lists and quotations survive in Josephus and Eusebius. | Verloren. Königslisten und Zitate stehen bei Josephus und Eusebius. |
+used manetho | herodotus
+
+@timaeus | Q367298 | h | Timaeus~Timaios | Timaeus of Tauromenium~Timaios von Tauromenion | -345 | -250 | c. 345–250 BCE | um 345–250 v. Chr. | Banished by the tyrant Agathocles, he sat fifty years in the libraries of Athens and wrote the history of the West. Polybius never forgave him for knowing it only from books. | Vom Tyrannen Agathokles verbannt, saß er fünfzig Jahre in den Bibliotheken Athens und schrieb die Geschichte des Westens. Polybios verzieh ihm nie, dass er sie nur aus Büchern kannte. | Encyclopædia Britannica, 1911 | https://www.studylight.org/encyclopedias/eng/bri/t/timaeus.html
+home timaeus | ~Tauromenium -345:-316; ~Athens -315:-265; ~Syracuse -264:-250
+covers timaeus | -800:-264 | Sicily, Italy and Carthage | Sizilien, Italien und Karthago
+work - timaeus | Histories | Historien | At least 38 books, dated by Olympiads. Lost. | Mindestens 38 Bücher, nach Olympiaden datiert. Verloren. |
+used timaeus | philistus ephorus
+
+@polybius | Q131169 | h | Polybius~Polybios | Polybius of Megalopolis~Polybios von Megalopolis | -200 | -118 | c. 200–118 BCE | um 200–118 v. Chr. | Brought to Rome as a hostage, he became the friend of Scipio Aemilianus and stood beside him when Carthage burned. He asked how Rome won the world in less than 53 years. | Als Geisel nach Rom gebracht, wurde er der Freund des Scipio Aemilianus und stand neben ihm, als Karthago brannte. Er fragte, wie Rom in kaum 53 Jahren die Welt gewann. | Polybius 1.1 and 32.9–10 | https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0543.tlg001.perseus-eng2:1.1/
+home polybius | ~Megalopolis -200:-168; Rome -167:-150; ~Megalopolis -144:-118
+covers polybius | -264:-146 | Rome’s rise from the first war with Carthage | Roms Aufstieg seit dem ersten Krieg mit Karthago
+work polybius polybius | Histories | Historien | Forty books, five of them whole. The numbers of the broken ones follow the translation by Shuckburgh. | Vierzig Bücher, davon fünf ganz erhalten. Die Zählung der übrigen folgt der Übersetzung von Shuckburgh. | urn:greekLit:tlg0543.tlg001.perseus-eng2
+quote polybius | polybius 1.1 | The only method of learning to bear with dignity the vicissitudes of fortune is to recall the catastrophes of others. | Der einzige Weg, die Wechselfälle des Glücks mit Würde zu tragen, ist die Erinnerung an das Unglück anderer.
+used polybius | timaeus pictor ephorus theopompus callisthenes
+
+@posidonius | Q185770 | h | Posidonius~Poseidonios | Posidonius of Apamea~Poseidonios von Apameia | -135 | -51 | c. 135–51 BCE | um 135–51 v. Chr. | Philosopher, geographer and historian on Rhodes. He watched the tides at Gades and the feasts of the Celts, and Pompey came to hear him. | Philosoph, Geograf und Historiker auf Rhodos. Er beobachtete die Gezeiten in Gades und die Gelage der Kelten, und Pompeius kam, um ihn zu hören. | MacTutor, University of St Andrews | https://mathshistory.st-andrews.ac.uk/Biographies/Posidonius/
+home posidonius | ~Apamea -135:-115; ~Athens -115:-110; ~Rhodes -95:-51
+covers posidonius | -146:-63 | From where Polybius stops | Von dort an, wo Polybios endet
+work - posidonius | Histories; On the Ocean | Historien; Über den Ozean | Lost. Strabo, Diodorus and Athenaeus quote from them. | Verloren. Strabon, Diodor und Athenaios zitieren daraus. |
+used posidonius | polybius
+
+@pictor | Q313500 | r | Fabius Pictor | Quintus Fabius Pictor | -254 | -200 | c. 254–200 BCE | um 254–200 v. Chr. | The first Roman to write history, and he wrote it in Greek. After Cannae the Senate sent him to Delphi to ask the oracle for help. | Der erste Römer, der Geschichte schrieb, und zwar auf Griechisch. Nach Cannae schickte ihn der Senat nach Delphi, um das Orakel um Rat zu fragen. | Smith: Dictionary of Greek and Roman Biography | https://cts.perseids.org/read/pdlrefwk/viaf88890045/003/perseus-eng1/P.pictor_5
+home pictor | Rome -254:-200
+covers pictor | -753:-217 | Rome | Rom
+work - pictor | Roman history | Römische Geschichte | Lost. Polybius, Livy and Dionysius used it. | Verloren. Polybios, Livius und Dionysios benutzten sie. |
+used pictor | timaeus
+
+@cato | Q180081 | r | Cato | Cato the Elder~Cato der Ältere | -234 | -149 | 234–149 BCE | 234–149 v. Chr. | Farmer, censor and the sharpest tongue in the Senate. His Origins was the first history in Latin, and in it he named the generals only by their office. | Bauer, Zensor und die schärfste Zunge im Senat. Seine Ursprünge waren das erste Geschichtswerk auf Latein, und die Feldherren nannte er darin nur beim Amt. | Plutarch, Marcus Cato | https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0007.tlg025.perseus-eng2:1/
+home cato | Tusculum -234:-217; Rome -204:-149
+covers cato | -753:-149 | Rome and the towns of Italy | Rom und die Städte Italiens
+work - cato | Origins | Ursprünge | Seven books, lost but for fragments. His handbook on farming survives. | Sieben Bücher, bis auf Bruchstücke verloren. Erhalten ist sein Handbuch der Landwirtschaft. |
+
+@caesar | Q1048 | r | Caesar | Julius Caesar~Gaius Iulius Caesar | -100 | -44 | 100–44 BCE | 100–44 v. Chr. | Wrote his own wars, in the third person and in the plainest Latin there is. That he told them to win over Rome belongs to the reading. | Beschrieb seine eigenen Kriege, in der dritten Person und im schlichtesten Latein. Dass er damit Rom für sich gewinnen wollte, gehört zum Lesen dazu. | Suetonius, Caesar 56 | https://scaife.perseus.org/reader/urn:cts:latinLit:phi1348.abo011.perseus-eng2:56/
+home caesar | Rome -100:-44
+covers caesar | -58:-48 | The Gallic War and the war with Pompey | Der Gallische Krieg und der Krieg mit Pompeius
+work caesar-gall caesar | The Gallic War | Der Gallische Krieg | Seven books by Caesar, an eighth by his officer Hirtius. | Sieben Bücher von Caesar, ein achtes von seinem Offizier Hirtius. | urn:latinLit:phi0448.phi001.perseus-eng2
+work caesar-civ caesar | The Civil War | Der Bürgerkrieg | Three books, from the Rubicon to Alexandria. | Drei Bücher, vom Rubikon bis Alexandria. | urn:latinLit:phi0448.phi002.perseus-eng2
+
+@sallust | Q7170 | r | Sallust | Sallust~Gaius Sallustius Crispus | -86 | -35 | 86–c. 35 BCE | 86–um 35 v. Chr. | Caesar’s governor in Africa came home rich and was accused of plunder. He left politics and wrote short, dark books on how greed ruined Rome. | Caesars Statthalter in Afrika kam reich zurück und wurde der Plünderung angeklagt. Er verließ die Politik und schrieb kurze, düstere Bücher darüber, wie Habgier Rom zerstörte. | World History Encyclopedia | https://www.worldhistory.org/Sallust/
+home sallust | ~Rome -65:-46; Utica -46:-45; Rome -44:-35
+covers sallust | -118:-62 | Jugurtha, and the plot of Catiline | Jugurtha und die Verschwörung Catilinas
+work sallust-cat sallust | The War with Catiline | Die Verschwörung Catilinas | The plot of the year 63, with the speeches of Caesar and Cato. | Die Verschwörung des Jahres 63, mit den Reden Caesars und Catos. | urn:latinLit:phi0631.phi001.perseus-eng2
+work sallust-jug sallust | The War with Jugurtha | Der Krieg gegen Jugurtha | How a Numidian king bought half of Rome. | Wie ein numidischer König halb Rom kaufte. | urn:latinLit:phi0631.phi002.perseus-eng2
+used sallust | thucydides cato
+
+@nepos | Q109594 | r | Nepos | Cornelius Nepos | -100 | -25 | c. 100–25 BCE | um 100–25 v. Chr. | Friend of Cicero, Atticus and Catullus. He wrote short lives of foreign generals beside Roman ones, simple enough that schools still read them. | Freund von Cicero, Atticus und Catull. Er stellte kurze Lebensbilder fremder Feldherren neben römische, so einfach, dass Schulen sie noch heute lesen. | Dickinson College Commentaries | https://dcc.dickinson.edu/node/4636
+home nepos | ~Rome -65:-25
+covers nepos | -490:-32 | Lives of commanders | Leben von Feldherren
+work - nepos | On Famous Men | Von berühmten Männern | At least 16 books. The one on foreign generals survives, with the lives of Cato and Atticus. | Mindestens 16 Bücher. Erhalten ist das über fremde Feldherren, dazu die Leben von Cato und Atticus. | https://www.attalus.org/info/nepos.html
+used nepos | thucydides theopompus timaeus polybius
+
+@livy | Q2039 | r | Livy~Livius | Livy~Titus Livius | -59 | 17 | 59 BCE–17 CE | 59 v. Chr.–17 n. Chr. | A man from Padua who never held an office and gave Rome its history, from Aeneas to his own day. Augustus teased him for his love of Pompey. | Ein Mann aus Padua, der nie ein Amt hatte und Rom seine Geschichte gab, von Aeneas bis in die eigene Zeit. Augustus neckte ihn wegen seiner Liebe zu Pompeius. | Livius | https://www.livius.org/articles/person/livy
+home livy | ~Patavium -59:-30; ~Rome -30:14; ~Patavium 14:17
+covers livy | -753:-9 | Rome from the foundation of the city | Rom seit der Gründung der Stadt
+work livy livy | From the Foundation of the City | Von der Gründung der Stadt an | 142 books, of which 35 are left: 1 to 10 and 21 to 45. | 142 Bücher, von denen 35 erhalten sind: 1 bis 10 und 21 bis 45. | urn:latinLit:phi0914.phi001.perseus-eng2
+used livy | pictor polybius cato
+
+@trogus | Q316119 | r | Trogus | Pompeius Trogus | -50 | 14 | time of Augustus | Zeit des Augustus | A Roman from Gaul whose grandfather owed his citizenship to Pompey. He wrote a history of the world in which not Rome but Macedon stood in the middle. | Ein Römer aus Gallien, dessen Großvater sein Bürgerrecht Pompeius verdankte. In seiner Weltgeschichte stand nicht Rom, sondern Makedonien in der Mitte. | Encyclopædia Britannica, 1911 | https://www.studylight.org/encyclopedias/eng/bri/g/gnaeus-pompeius-trogus.html
+home trogus | ~Vasio -50:14
+covers trogus | -2000:-20 | The world, from Assyria to Parthia | Die Welt, von Assyrien bis Parthien
+work - trogus | Philippic Histories | Philippische Geschichte | 44 books. What we read is the short version by Justin. | 44 Bücher. Lesen können wir die Kurzfassung des Justin. |
+used trogus | theopompus
+
+@velleius | Q316098 | r | Velleius | Velleius Paterculus | -19 | 31 | c. 19 BCE–after 30 CE | um 19 v. Chr.–nach 30 n. Chr. | Rode with Tiberius as commander of cavalry through Germany and Pannonia. His short history of Rome praises the emperor, but he had seen the Elbe himself. | Ritt als Befehlshaber der Reiterei mit Tiberius durch Germanien und Pannonien. Seine kurze Geschichte Roms preist den Kaiser, aber die Elbe hatte er selbst gesehen. | Velleius 2.104–111 | https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Velleius_Paterculus/2D*.html
+home velleius | ~Capua -19:1; ~Rome 7:30
+covers velleius | -1180:30 | Rome in two books | Rom in zwei Büchern
+work velleius velleius | Roman History | Römische Geschichte | Two books, dedicated to the consul Vinicius in the year 30. | Zwei Bücher, dem Konsul Vinicius im Jahr 30 gewidmet. | https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Velleius_Paterculus/2D*.html
+
+@curtius | Q5959 | r | Curtius Rufus | Quintus Curtius Rufus | 5 | 53 | 1st century CE | 1. Jahrhundert n. Chr. | Wrote the only Latin book on Alexander that survives, full of speeches and scenes. Who he was and when exactly he lived is disputed. | Schrieb das einzige erhaltene lateinische Buch über Alexander, voller Reden und Szenen. Wer er war und wann genau er lebte, ist umstritten. | Livius | https://livius.org/sources/content/curtius-rufus
+home curtius | ~Rome 5:53
+covers curtius | -334:-323 | Alexander | Alexander
+work - curtius | History of Alexander | Geschichte Alexanders | Ten books, the first two are lost. | Zehn Bücher, die ersten beiden sind verloren. | https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Curtius/home.html
+
+@plinyelder | Q82778 | r | Pliny~Plinius | Pliny the Elder~Plinius der Ältere | 23 | 79 | 23–79 | 23–79 | Cavalry officer on the Rhine, admiral and tireless reader. His history of the wars in Germany is lost, his Natural History is not. He died when Vesuvius erupted. | Reiteroffizier am Rhein, Admiral und unermüdlicher Leser. Seine Geschichte der Germanenkriege ist verloren, seine Naturkunde nicht. Er starb beim Ausbruch des Vesuvs. | Pliny the Younger, Letters 3.5 and 6.16 | https://www.gutenberg.org/ebooks/2811
+home plinyelder | Comum 23:35; ~Rome 35:77; Misenum 77:79
+covers plinyelder | -12:71 | The wars in Germany and his own time | Die Germanenkriege und seine eigene Zeit
+work - plinyelder | German Wars; Natural History | Germanenkriege; Naturkunde | The twenty books on Germany are lost. Tacitus used them. | Die zwanzig Bücher über Germanien sind verloren. Tacitus benutzte sie. |
+
+@tacitus | Q2161 | r | Tacitus | Tacitus~Publius Cornelius Tacitus | 56 | 120 | c. 56–120 | um 56–120 | Senator, consul and governor of Asia. Having kept silent under Domitian, he wrote about what one man’s power does to all the others. | Senator, Konsul und Statthalter von Asia. Nachdem er unter Domitian geschwiegen hatte, schrieb er darüber, was die Macht eines Einzelnen mit allen anderen macht. | World History Encyclopedia | https://www.worldhistory.org/Tacitus/
+home tacitus | ~Rome 75:120
+covers tacitus | 14:96 | The emperors from Tiberius to Domitian | Die Kaiser von Tiberius bis Domitian
+work tacitus-agr tacitus | Agricola | Agricola | The life of his father-in-law, who conquered northern Britain. | Das Leben seines Schwiegervaters, der den Norden Britanniens eroberte. | urn:latinLit:phi1351.phi001.perseus-eng4
+work tacitus-germ tacitus | Germania | Germania | Land and peoples beyond the Rhine. | Land und Völker jenseits des Rheins. | urn:latinLit:phi1351.phi002.perseus-eng2
+work tacitus-hist tacitus | Histories | Historien | From the year of the four emperors. Four books and a part of the fifth are left. | Vom Vierkaiserjahr an. Vier Bücher und ein Teil des fünften sind erhalten. | urn:latinLit:phi1351.phi004.perseus-eng2
+work tacitus-ann tacitus | Annals | Annalen | From the death of Augustus to Nero, with large gaps. | Vom Tod des Augustus bis Nero, mit großen Lücken. | urn:latinLit:phi1351.phi005.perseus-eng2
+quote tacitus | tacitus-agr 3 | As our bodies grow but slowly, perish in a moment, so it is easier to crush than to revive genius. | Wie unser Körper langsam wächst und im Nu vergeht, so lässt sich der Geist leichter ersticken als wiederbeleben.
+used tacitus | plinyelder sallust
+
+@suetonius | Q10133 | r | Suetonius~Sueton | Suetonius~Sueton | 70 | 126 | c. 70–after 122 | um 70–nach 122 | As Hadrian’s secretary he could read the letters of the emperors. He wrote their lives by subject, with what they ate, how they slept and what people whispered. | Als Sekretär Hadrians konnte er die Briefe der Kaiser lesen. Er ordnete ihre Leben nach Themen: was sie aßen, wie sie schliefen und was man über sie flüsterte. | World History Encyclopedia | https://www.worldhistory.org/Suetonius/
+home suetonius | ~Rome 85:126
+covers suetonius | -100:96 | Twelve Caesars | Zwölf Kaiser
+work suetonius-caes suetonius | Caesar | Caesar | From the Lives of the Caesars | Aus den Kaiserviten | urn:latinLit:phi1348.abo011.perseus-eng2
+work suetonius-aug suetonius | Augustus | Augustus | From the Lives of the Caesars | Aus den Kaiserviten | urn:latinLit:phi1348.abo012.perseus-eng2
+work suetonius-tib suetonius | Tiberius | Tiberius | From the Lives of the Caesars | Aus den Kaiserviten | urn:latinLit:phi1348.abo013.perseus-eng2
+work suetonius-claud suetonius | Claudius | Claudius | From the Lives of the Caesars | Aus den Kaiserviten | urn:latinLit:phi1348.abo015.perseus-eng2
+work suetonius-nero suetonius | Nero | Nero | From the Lives of the Caesars | Aus den Kaiserviten | urn:latinLit:phi1348.abo016.perseus-eng2
+work suetonius-tit suetonius | Titus | Titus | From the Lives of the Caesars | Aus den Kaiserviten | urn:latinLit:phi1348.abo021.perseus-eng2
+
+@florus | Q316483 | r | Florus | Florus | 75 | 140 | c. 75–140 | um 75–140 | Told the wars of Rome up to Augustus in two short books, as the childhood, youth and prime of one person. Schools used him for centuries. | Erzählte die Kriege Roms bis Augustus in zwei kurzen Büchern, als Kindheit, Jugend und Reife eines Menschen. Jahrhundertelang lernten Schulen aus ihm. | E. S. Forster, Introduction to Florus | https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Florus/Epitome/Introduction*.html
+home florus | ~Tarraco 95:117; ~Rome 117:140
+covers florus | -753:-9 | Rome’s wars | Roms Kriege
+work - florus | Epitome | Abriss | Two books | Zwei Bücher | https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Florus/Epitome/Introduction*.html
+used florus | livy sallust caesar
+
+@diodorus | Q171241 | g | Diodorus~Diodor | Diodorus of Sicily~Diodor von Sizilien | -90 | -30 | c. 90–30 BCE | um 90–30 v. Chr. | Put the history of all peoples into forty books and preserved many older writers by copying them. In Egypt he saw a Roman killed by a crowd because of a cat. | Fasste die Geschichte aller Völker in vierzig Bücher und bewahrte viele ältere Autoren, indem er sie ausschrieb. In Ägypten sah er, wie eine Menge einen Römer wegen einer Katze tötete. | C. H. Oldfather, Introduction to Diodorus | https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/Introduction*.html
+home diodorus | ~Agyrium -90:-60; Alexandria -60:-56; ~Rome -56:-30
+covers diodorus | -1200:-60 | The whole world he knew | Die ganze Welt, die er kannte
+work diodorus diodorus | Library of History | Historische Bibliothek | Forty books. 1 to 5 and 11 to 20 are whole. | Vierzig Bücher, davon 1 bis 5 und 11 bis 20 ganz. | https://www.livius.org/sources/content/diodorus/the-death-of-philip/
+used diodorus | ephorus hieronymus megasthenes ctesias timaeus philistus posidonius polybius
+
+@dionysius | Q26204 | g | Dionysius~Dionysios | Dionysius of Halicarnassus~Dionysios von Halikarnassos | -60 | -5 | c. 60–after 7 BCE | um 60–nach 7 v. Chr. | Came to Rome when the civil wars ended, learned Latin and spent 22 years proving to the Greeks that the Romans had been Greeks all along. | Kam nach Rom, als die Bürgerkriege endeten, lernte Latein und bewies den Griechen in 22 Jahren, dass die Römer eigentlich Griechen seien. | E. Cary, Introduction to Dionysius | https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Dionysius_of_Halicarnassus/Introduction.html
+home dionysius | ~Halicarnassus -60:-30; Rome -30:-7
+covers dionysius | -1200:-264 | Rome before the wars with Carthage | Rom vor den Kriegen mit Karthago
+work - dionysius | Roman Antiquities | Römische Altertümer | Twenty books, the first eleven of which survive. | Zwanzig Bücher, von denen die ersten elf erhalten sind. | https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Dionysius_of_Halicarnassus/Introduction.html
+used dionysius | pictor cato timaeus
+
+@strabo | Q45936 | g | Strabo~Strabon | Strabo of Amasia~Strabon von Amaseia | -64 | 24 | c. 64 BCE–24 CE | um 64 v. Chr.–24 n. Chr. | Sailed up the Nile with the governor of Egypt and boasted that no geographer had seen more of the world. His history is lost, his Geography is full of it. | Fuhr mit dem Statthalter Ägyptens den Nil hinauf und rühmte sich, kein Geograf habe mehr von der Welt gesehen. Sein Geschichtswerk ist verloren, doch die Geographie ist voll davon. | Strabo 17.1 | https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0099.tlg001.perseus-eng4:17.1.46/
+home strabo | ~Amasia -64:-45; ~Rome -44:-30; ~Alexandria -26:-20; ~Amasia -7:24
+covers strabo | -146:-27 | History from where Polybius stops; the world of Augustus | Geschichte von dort, wo Polybios endet; die Welt des Augustus
+work strabo strabo | Geography | Geographie | Seventeen books, from Iberia to India and Egypt. | Siebzehn Bücher, von Iberien bis Indien und Ägypten. | urn:greekLit:tlg0099.tlg001.perseus-eng4
+used strabo | polybius posidonius ephorus megasthenes hecataeus
+
+@nicolaus | Q313924 | g | Nicolaus~Nikolaos | Nicolaus of Damascus~Nikolaos von Damaskus | -64 | 10 | c. 64 BCE–after 4 CE | um 64 v. Chr.–nach 4 n. Chr. | Taught the children of Antony and Cleopatra, then served King Herod as friend, envoy and historian. He also wrote about the youth of Augustus. | Unterrichtete die Kinder von Antonius und Kleopatra und diente dann König Herodes als Freund, Gesandter und Historiker. Er schrieb auch über die Jugend des Augustus. | Imperium Romanum | https://imperiumromanum.pl/en/curiosities/nicolaus-of-damascus/
+home nicolaus | ~Damascus -64:-37; ~Alexandria -36:-30; ~Jerusalem -14:-4; ~Rome -4:10
+covers nicolaus | -2000:4 | The world, King Herod and the young Augustus | Die Welt, König Herodes und der junge Augustus
+work - nicolaus | Universal History; Life of Augustus | Weltgeschichte; Leben des Augustus | 144 books, known from excerpts. Josephus used them for Herod. | 144 Bücher, bekannt aus Auszügen. Josephus benutzte sie für Herodes. |
+used nicolaus | ephorus ctesias
+
+@josephus | Q134461 | g | Josephus | Flavius Josephus | 37 | 100 | 37–c. 100 | 37–um 100 | A priest from Jerusalem who fought against Rome, surrendered and foretold Vespasian the throne. He watched the fall of his city from the camp of the enemy. | Ein Priester aus Jerusalem, der gegen Rom kämpfte, sich ergab und Vespasian den Thron voraussagte. Den Fall seiner Stadt sah er aus dem Lager der Gegner. | Josephus, Life | https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0526.tlg002.perseus-eng2:1/
+home josephus | Jerusalem 37:66; Rome 71:100
+covers josephus | -2000:73 | The Jews, from the beginning to Masada | Die Juden, vom Anfang bis Masada
+work josephus-war josephus | The Jewish War | Der Jüdische Krieg | Seven books, first in Aramaic, then in Greek. | Sieben Bücher, erst auf Aramäisch, dann auf Griechisch. | https://www.gutenberg.org/ebooks/2850
+work josephus-ant josephus | Jewish Antiquities | Jüdische Altertümer | Twenty books, from the creation of the world to the war. | Zwanzig Bücher, von der Erschaffung der Welt bis zum Krieg. | https://www.gutenberg.org/ebooks/2848
+used josephus | nicolaus berossus manetho strabo
+
+@plutarch | Q41523 | g | Plutarch | Plutarch of Chaeronea~Plutarch von Chaironeia | 46 | 120 | c. 46–after 119 | um 46–nach 119 | Priest at Delphi who stayed in his small town so that it would not grow smaller still. He set a famous Greek beside a famous Roman and looked for the person in the anecdote. | Priester in Delphi, der in seiner kleinen Stadt blieb, damit sie nicht noch kleiner werde. Er stellte je einen berühmten Griechen neben einen Römer und suchte den Menschen in der Anekdote. | Stanford Encyclopedia of Philosophy | https://plato.stanford.edu/entries/plutarch/
+home plutarch | Chaeronea 46:66; Athens 66:70; Chaeronea 75:120
+covers plutarch | -1200:69 | Lives from Theseus to the emperor Otho | Leben von Theseus bis zu Kaiser Otho
+work plutarch-rom plutarch | Romulus | Romulus | Parallel Lives, beside Theseus | Parallelbiographien, neben Theseus | urn:greekLit:tlg0007.tlg002.perseus-eng2
+work plutarch-per plutarch | Pericles | Perikles | Parallel Lives, beside Fabius Maximus | Parallelbiographien, neben Fabius Maximus | urn:greekLit:tlg0007.tlg012.perseus-eng2
+work plutarch-art plutarch | Artaxerxes | Artaxerxes | A life on its own | Eine einzelne Biographie | urn:greekLit:tlg0007.tlg064.perseus-eng2
+work plutarch-dem plutarch | Demosthenes | Demosthenes | Parallel Lives, beside Cicero | Parallelbiographien, neben Cicero | urn:greekLit:tlg0007.tlg054.perseus-eng2
+work plutarch-alex plutarch | Alexander | Alexander | Parallel Lives, beside Caesar | Parallelbiographien, neben Caesar | urn:greekLit:tlg0007.tlg047.perseus-eng2
+work plutarch-pyrr plutarch | Pyrrhus | Pyrrhos | Parallel Lives, beside Marius | Parallelbiographien, neben Marius | urn:greekLit:tlg0007.tlg030.perseus-eng2
+work plutarch-marc plutarch | Marcellus | Marcellus | Parallel Lives, beside Pelopidas | Parallelbiographien, neben Pelopidas | urn:greekLit:tlg0007.tlg022.perseus-eng2
+work plutarch-aem plutarch | Aemilius Paulus | Aemilius Paullus | Parallel Lives, beside Timoleon | Parallelbiographien, neben Timoleon | urn:greekLit:tlg0007.tlg019.perseus-eng2
+work plutarch-tig plutarch | Tiberius Gracchus | Tiberius Gracchus | Parallel Lives, beside Agis and Cleomenes | Parallelbiographien, neben Agis und Kleomenes | urn:greekLit:tlg0007.tlg052.perseus-eng2:Tiberius.
+work plutarch-mar plutarch | Marius | Marius | Parallel Lives, beside Pyrrhus | Parallelbiographien, neben Pyrrhos | urn:greekLit:tlg0007.tlg031.perseus-eng2
+work plutarch-crass plutarch | Crassus | Crassus | Parallel Lives, beside Nicias | Parallelbiographien, neben Nikias | urn:greekLit:tlg0007.tlg039.perseus-eng2
+work plutarch-caes plutarch | Caesar | Caesar | Parallel Lives, beside Alexander | Parallelbiographien, neben Alexander | urn:greekLit:tlg0007.tlg048.perseus-eng2
+work plutarch-pomp plutarch | Pompey | Pompeius | Parallel Lives, beside Agesilaus | Parallelbiographien, neben Agesilaos | urn:greekLit:tlg0007.tlg045.perseus-eng2
+work plutarch-cato plutarch | Cato the Younger | Cato der Jüngere | Parallel Lives, beside Phocion | Parallelbiographien, neben Phokion | urn:greekLit:tlg0007.tlg050.perseus-eng2
+work plutarch-cic plutarch | Cicero | Cicero | Parallel Lives, beside Demosthenes | Parallelbiographien, neben Demosthenes | urn:greekLit:tlg0007.tlg055.perseus-eng2
+work plutarch-ant plutarch | Antony | Antonius | Parallel Lives, beside Demetrius | Parallelbiographien, neben Demetrios | urn:greekLit:tlg0007.tlg058.perseus-eng2
+quote plutarch | plutarch-alex 1.2 | A slight thing like a phrase or a jest often makes a greater revelation of character than battles where thousands fall. | Eine Kleinigkeit wie ein Wort oder ein Scherz verrät oft mehr über einen Menschen als Schlachten, in denen Tausende fallen.
+used plutarch | herodotus thucydides xenophon ctesias ephorus theopompus callisthenes timaeus philistus hieronymus polybius posidonius sallust livy caesar
+
+@arrian | Q31845 | g | Arrian | Arrian of Nicomedia~Arrian von Nikomedia | 87 | 150 | c. 87–after 145 | um 87–nach 145 | Pupil of the philosopher Epictetus, Roman consul and governor of Cappadocia. He built his Alexander on two men who had marched with the king. | Schüler des Philosophen Epiktet, römischer Konsul und Statthalter von Kappadokien. Seinen Alexander baute er auf zwei Männern auf, die mit dem König marschiert waren. | World History Encyclopedia | https://worldhistory.org/Arrian/
+home arrian | ~Nicomedia 87:105; ~Rome 117:130; Caesareia 131:137; ~Athens 140:150
+covers arrian | -336:-323 | Alexander | Alexander
+work arrian arrian | Anabasis of Alexander | Anabasis Alexanders | Seven books, still the best source for the campaign. | Sieben Bücher, bis heute die beste Quelle für den Feldzug. | https://www.gutenberg.org/ebooks/46976
+used arrian | ptolemy xenophon megasthenes
+
+@appian | Q190368 | g | Appian | Appian of Alexandria~Appian von Alexandria | 95 | 165 | c. 95–165 | um 95–165 | A lawyer from Alexandria who pleaded before the emperors. He told Rome’s wars land by land, and his is the only full account of the civil wars after the Gracchi. | Ein Anwalt aus Alexandria, der vor den Kaisern plädierte. Er erzählte Roms Kriege Land für Land. Nur bei ihm stehen die Bürgerkriege seit den Gracchen im Zusammenhang. | Livius | https://www.livius.org/sources/content/appian
+home appian | Alexandria 95:120; Rome 120:165
+covers appian | -264:-35 | Rome’s wars, land by land | Roms Kriege, Land für Land
+work appian-pun appian | Punic Wars | Punische Kriege | From the Roman History | Aus der Römischen Geschichte | urn:greekLit:tlg0551.tlg009.perseus-eng2
+work appian-hisp appian | Wars in Spain | Kriege in Spanien | From the Roman History | Aus der Römischen Geschichte | urn:greekLit:tlg0551.tlg007.perseus-eng2
+work appian-mith appian | Mithridatic Wars | Mithridatische Kriege | From the Roman History | Aus der Römischen Geschichte | urn:greekLit:tlg0551.tlg014.perseus-eng2
+work appian-civ appian | Civil Wars | Bürgerkriege | Five books of the Roman History | Fünf Bücher der Römischen Geschichte | urn:greekLit:tlg0551.tlg017.perseus-eng2
+used appian | polybius
+
+@pausanias | Q192931 | g | Pausanias | Pausanias | 115 | 180 | c. 115–180 | um 115–180 | Walked through Greece for years and wrote down what stood where and who had told him why. Excavators at Olympia and Delphi found their way with his book. | Zog jahrelang durch Griechenland und schrieb auf, was wo stand und wer ihm erzählt hatte, warum. Mit seinem Buch fanden sich die Ausgräber in Olympia und Delphi zurecht. | World History Encyclopedia | https://www.worldhistory.org/Pausanias_(Geographer)/
+home pausanias | ~Magnesia 115:180
+covers pausanias | -1200:176 | Greece, place by place | Griechenland, Ort für Ort
+work pausanias pausanias | Description of Greece | Beschreibung Griechenlands | Ten books, from Attica to Phocis. | Zehn Bücher, von Attika bis Phokis. | urn:greekLit:tlg0525.tlg001.perseus-eng2
+used pausanias | herodotus
+
+@dio | Q185223 | g | Cassius Dio | Cassius Dio | 164 | 235 | c. 164–after 229 | um 164–nach 229 | Senator and twice consul. He saw five emperors from close by, and dreams told him to write, he says. Ten years he collected, twelve years he wrote. | Senator und zweimal Konsul. Er sah fünf Kaiser aus der Nähe, und Träume befahlen ihm, wie er sagt, zu schreiben. Zehn Jahre sammelte er, zwölf Jahre schrieb er. | Cassius Dio 73.23 and 80 | https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/73*.html
+home dio | ~Nicaea 164:180; ~Rome 180:205; ~Capua 205:217; Nicaea 229:235
+covers dio | -753:229 | Rome from Aeneas to his own consulship | Rom von Aeneas bis zu seinem eigenen Konsulat
+work dio dio | Roman History | Römische Geschichte | Eighty books. 36 to 60 are left, the rest in excerpts. Books are numbered as in the Loeb edition. | Achtzig Bücher. Erhalten sind 36 bis 60, der Rest in Auszügen. Die Bücher sind wie in der Loeb-Ausgabe gezählt. | https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/{1}*.html
+used dio | thucydides livy
+
+@herodian | Q313056 | g | Herodian | Herodian | 178 | 250 | c. 178–250 | um 178–250 | A minor official who told the years from the death of Marcus Aurelius to Gordian III as a string of murders and parades. | Ein kleiner Beamter, der die Jahre vom Tod Mark Aurels bis zu Gordian III. als eine Kette von Morden und Aufzügen erzählte. | Livius | https://www.livius.org/sources/content/herodian-s-roman-history/
+home herodian | ~Antioch 178:200; ~Rome 200:250
+covers herodian | 180:238 | From Commodus to Gordian III | Von Commodus bis Gordian III.
+work herodian herodian | History after Marcus | Geschichte nach Marcus | Eight books | Acht Bücher | https://www.livius.org/sources/content/herodian-s-roman-history/herodian-{1}.{2}/
+used herodian | dio
+
+@eusebius | Q142999 | l | Eusebius~Eusebios | Eusebius of Caesarea~Eusebios von Caesarea | 260 | 339 | c. 260–339 | um 260–339 | Bishop of Caesarea. He saw churches pulled down and ten years later sat beside an emperor at a council. He wrote the first history of the Church, with documents. | Bischof von Caesarea. Er sah, wie Kirchen niedergerissen wurden, und saß zwei Jahrzehnte später neben einem Kaiser im Konzil. Er schrieb die erste Kirchengeschichte, mit Dokumenten. | Eusebius, Church History 8.2 | https://www.newadvent.org/fathers/250108.htm
+home eusebius | Caesarea 260:339
+covers eusebius | 1:337 | The Church from Christ to Constantine | Die Kirche von Christus bis Konstantin
+work eusebius-hist eusebius | Church History | Kirchengeschichte | Ten books | Zehn Bücher | https://www.newadvent.org/fathers/25010{1}.htm
+work eusebius-const eusebius | Life of Constantine | Leben Konstantins | Four books in praise of the emperor | Vier Bücher zum Lob des Kaisers | https://www.newadvent.org/fathers/2502{1}.htm
+used eusebius | josephus manetho berossus
+
+@ammianus | Q172198 | l | Ammianus | Ammianus Marcellinus | 330 | 395 | c. 330–395 | um 330–395 | Officer from the Greek East who wrote the last great history in Latin. He got out of besieged Amida by night and marched with Julian into Persia. | Offizier aus dem griechischen Osten, der das letzte große Geschichtswerk auf Latein schrieb. Aus dem belagerten Amida entkam er nachts, mit Julian zog er nach Persien. | Ammianus 19.8 and 31.16 | https://scaife.perseus.org/reader/urn:cts:latinLit:stoa0023.stoa001.perseus-eng2:31.16.9/
+home ammianus | ~Antioch 330:350; ~Antioch 363:378; ~Rome 384:395
+covers ammianus | 96:378 | From Nerva to the battle of Adrianople | Von Nerva bis zur Schlacht von Adrianopel
+work ammianus ammianus | Roman History | Römische Geschichte | 31 books. The last eighteen survive and tell of the years 353 to 378. | 31 Bücher. Erhalten sind die letzten achtzehn über die Jahre 353 bis 378. | urn:latinLit:stoa0023.stoa001.perseus-eng2
+quote ammianus | ammianus 31.16.9 | These events I, a former soldier and a Greek, have set forth to the measure of my ability. | Dies habe ich, einst Soldat und ein Grieche, nach meinen Kräften dargestellt.
+used ammianus | tacitus
+
+@eutropius | Q314694 | l | Eutropius | Eutropius | 320 | 390 | c. 320–390 | um 320–390 | Secretary of the emperor Valens, who wanted all of Rome’s history in a few pages. He had marched with Julian and wrote so clearly that pupils learned Latin from him. | Sekretär des Kaisers Valens, der die ganze Geschichte Roms auf wenigen Seiten wollte. Er war mit Julian gezogen und schrieb so klar, dass Schüler mit ihm Latein lernten. | Livius | https://www.livius.org/articles/person/eutropius/
+home eutropius | ~Constantinople 361:390
+covers eutropius | -753:364 | Rome in ten short books | Rom in zehn kurzen Büchern
+work eutropius eutropius | Short History | Abriss der römischen Geschichte | Ten books | Zehn Bücher | https://livius.org/sources/content/eutropius-short-history/eutropius-short-history-{1}
+used eutropius | livy suetonius
+
+@orosius | Q311456 | l | Orosius | Orosius | 385 | 420 | c. 385–after 418 | um 385–nach 418 | A young priest from Braga who fled across the sea to Augustine. At his wish he showed that the world had been no better before Christianity. | Ein junger Priester aus Braga, der übers Meer zu Augustinus floh. Auf dessen Wunsch zeigte er, dass die Welt vor dem Christentum nicht besser war. | Catholic Encyclopedia | https://www.newadvent.org/cathen/11322a.htm
+home orosius | ~Bracara 385:413; Hippo 414:415; Hippo 416:420
+covers orosius | -2000:417 | The world from Adam to the Goths | Die Welt von Adam bis zu den Goten
+work orosius orosius | History against the Pagans | Geschichte gegen die Heiden | Seven books. King Alfred had them put into English. | Sieben Bücher. König Alfred ließ sie ins Englische übertragen. | https://penelope.uchicago.edu/~grout/encyclopaedia_romana/greece/paganism/apologia.html
+used orosius | livy eutropius tacitus eusebius
+
+@priscus | Q311731 | l | Priscus~Priskos | Priscus of Panium~Priskos von Panion | 420 | 474 | c. 420–after 472 | um 420–nach 472 | Teacher of rhetoric who went to Attila with an embassy. Thanks to him we know the king’s wooden hall, his plain cup and his seat at table. | Lehrer der Rhetorik, der mit einer Gesandtschaft zu Attila reiste. Durch ihn kennen wir die hölzerne Halle des Königs, seinen schlichten Becher und seinen Platz an der Tafel. | Priscus, fr. 8 | https://sourcebooks.web.fordham.edu/source/priscus1.asp
+home priscus | ~Panium 420:440; ~Constantinople 440:474
+covers priscus | 433:474 | Byzantium and Attila | Byzanz und Attila
+work priscus priscus | Byzantine History | Byzantinische Geschichte | Eight books, known from excerpts about embassies. | Acht Bücher, bekannt aus Auszügen über Gesandtschaften. | https://sourcebooks.web.fordham.edu/source/priscus1.asp
+
+@zosimus | Q226858 | l | Zosimus~Zosimos | Zosimus~Zosimos | 460 | 520 | wrote about 500 | schrieb um 500 | A treasury lawyer in Constantinople and one of the last who still held to the old gods. He blamed Constantine for the fall of Rome. | Ein Anwalt der Staatskasse in Konstantinopel und einer der Letzten, die noch zu den alten Göttern hielten. Am Untergang Roms gab er Konstantin die Schuld. | Livius | https://www.livius.org/sources/content/zosimus/
+home zosimus | ~Constantinople 490:520
+covers zosimus | -31:410 | From Augustus to Alaric | Von Augustus bis Alarich
+work zosimus zosimus | New History | Neue Geschichte | Six books. The last breaks off in the summer of 410. | Sechs Bücher. Das letzte bricht im Sommer 410 ab. | https://tertullian.org/fathers/zosimus0{1}_book{1}.htm
+used zosimus | polybius
+
+@procopius | Q186153 | l | Procopius~Prokop | Procopius of Caesarea~Prokop von Caesarea | 500 | 565 | c. 500–after 554 | um 500–nach 554 | Adviser of the general Belisarius in Persia, Africa and Italy. In public he praised Justinian’s wars and buildings, in a secret book he called him a demon. | Berater des Generals Belisar in Persien, Afrika und Italien. Öffentlich rühmte er Justinians Kriege und Bauten, in einem geheimen Buch nannte er ihn einen Dämon. | Procopius, Wars 1.1 and 1.12 | https://www.gutenberg.org/ebooks/16764
+home procopius | ~Caesarea 500:527; ~Constantinople 542:565
+covers procopius | 395:553 | Justinian’s wars | Justinians Kriege
+work procopius-wars procopius | The Wars | Die Kriege | Eight books on Persians, Vandals and Goths. | Acht Bücher über Perser, Vandalen und Goten. | 1=https://www.gutenberg.org/ebooks/16764 3=https://www.gutenberg.org/ebooks/16765 5=https://www.gutenberg.org/ebooks/20298
+work procopius-build procopius | Buildings | Bauten | What Justinian built, from Hagia Sophia to the forts on the Danube. | Was Justinian baute, von der Hagia Sophia bis zu den Kastellen an der Donau. | https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Procopius/Buildings/1A*.html
+quote procopius | procopius-wars 1.1 | Cleverness is appropriate to rhetoric, and inventiveness to poetry, truth alone is appropriate to history. | Zur Rede passt Gewandtheit, zur Dichtung Erfindung, zur Geschichte allein die Wahrheit.
+used procopius | thucydides herodotus priscus
+
+life -499 hecataeus | Hecataeus warns against the revolt
+life -440 herodotus | Herodotus describes the Royal Road
+life -430 herodotus | Herodotus' Histories
+life -430 xenophon | Birth of Xenophon
+life -410 thucydides | Thucydides writes about the Peloponnesian War
+life -390 xenophon | Xenophon settles at Scillus
+life -386 philistus | Philistus is banished
+life -343 theopompus | Theopompus at the court of Philip
+life -327 callisthenes | Callisthenes refuses to bow
+life -316 timaeus | Timaeus goes into exile
+life -300 megasthenes | Megasthenes at the court of Chandragupta
+life -280 berossus | Berossus writes the history of Babylonia
+life -270 manetho | Manetho counts the dynasties of Egypt
+life -216 pictor | Fabius Pictor asks the oracle of Delphi
+life -184 cato | Cato becomes censor
+life -168 cato | Cato writes the first history in Latin
+life -167 polybius | Polybius is taken to Rome
+life -95 posidonius | Posidonius measures the tides at Gades
+life -59 diodorus | Diodorus sees a Roman killed for a cat
+life -42 sallust | Sallust turns from politics to history
+life -30 dionysius | Dionysius comes to Rome to learn Latin
+life -27 livy | Livy begins his history of Rome
+life -25 strabo | Strabo hears the statue of Memnon
+life -14 nicolaus | Nicolaus speaks for the Jews of Ionia
+life 30 velleius | Velleius dedicates his history to a consul
+life 46 plutarch | Birth of Plutarch
+life 64 josephus | Josephus survives a shipwreck
+life 77 plinyelder | Pliny dedicates his Natural History
+life 79 plinyelder | Eruption of Vesuvius
+life 98 tacitus | Tacitus describes Germania
+life 100 plutarch | Plutarch serves as priest at Delphi
+life 115 tacitus | Tacitus works on the Annals
+life 122 suetonius | Suetonius loses his post
+life 131 arrian | Arrian inspects the coast of the Black Sea
+life 173 pausanias | Pausanias describes Olympia
+life 192 dio | Cassius Dio chews laurel to keep from laughing
+life 325 eusebius | Eusebius at the council of Nicaea
+life 359 ammianus | Ammianus escapes from Amida
+life 369 eutropius | Eutropius sums up Rome for the emperor
+life 416 orosius | Orosius writes against the pagans
+life 449 priscus | Priscus dines with Attila
+life 500 zosimus | Zosimus blames the fall of Rome on the new faith
+life 533 procopius | Procopius spies in Syracuse

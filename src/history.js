@@ -561,6 +561,55 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     box.append(make('strong',t('People','Personen')),faces)
     section.querySelector(':scope>a[target]').before(box)
   }
+  // What the Greek and Roman historians tell of an event, with the passage. Each name leads to the page of that person.
+  async function told(section,row){
+    const {passages,people,meetings,pictures,groups}=await read('../historians/map'),same=r=>r[0]===row[0]
+    const found=passages.filter(p=>same(p)&&p[1]===row[9]),lives=meetings.filter(m=>same(m)&&m[4]===row[9]).flatMap(m=>m[1]),traveller=row[15]&&people.findIndex(p=>p[0]===row[15]&&p[11].journey)
+    if(traveller>=0)lives.push(traveller)
+    if(!found.length&&!lives.length||!section.isConnected)return
+    const box=make('div')
+    box.className='connected toldBy'
+    const face=i=>{
+      const [key,group,,,en,de]=people[i],b=make('button')
+      b.className='lifeFace small'+(pictures[key]?'':' plain')
+      b.style.setProperty('--tone',groups[group][0])
+      if(pictures[key])b.append(Object.assign(new Image(),{alt:'',src:'./art/people/'+key+'.webp'}))
+      b.append(make('span',t(en,de)))
+      b.onclick=()=>openHistorians(key)
+      return b
+    }
+    if(found.length)box.append(make('strong',t('Told by','Erzählt von')),...found.map(([,,,,,i,work,titel,place,en,de,url])=>{
+      const part=make('div'),text=make('p',t(en,de)+' '),source=Object.assign(make('a',t(people[i][2],people[i][3])+', '+t(work,titel)+' '+place+' ↗︎'),{href:url,target:'_blank',rel:'noopener'})
+      text.append(source)
+      part.append(face(i),text)
+      return part
+    }))
+    const others=[...new Set(lives)].filter(i=>!found.some(p=>p[5]===i))
+    if(others.length){
+      const faces=make('div')
+      faces.className='lifeFaces'
+      faces.append(...others.map(face))
+      box.append(make('strong',t('Historian','Historiker')),faces)
+    }
+    section.querySelector(':scope>a[target]').before(box)
+  }
+  // All Greek and Roman historians over the map. start is a view, a key, or what the overview kept for the way back.
+  async function openHistorians(start){
+    stop()
+    await (await import('./historians.js')).openHistorians(el,{
+      play:id=>routes.play(id),
+      visit:async key=>{const row=(await records()).find(r=>r[0]+' '+r[9]===key);if(row)await visit(row,'ģ')},
+      async show(key){
+        closeCard()
+        if(area.value!=='ģ'){
+          area.value='ģ'
+          area.dispatchEvent(new Event('change',{bubbles:true}))
+          await enter()
+        }
+        ;(await import('./historiansMap.js')).showHistorian(key)
+      }
+    },start)
+  }
   // The life of an inventor, or one of the works, on the map of the inventors.
   async function showPerson(key,work){
     leaving()
@@ -678,6 +727,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       if(/[ŧđř]/.test(row[2])&&!section.closest('.specialPage'))original(section,p,row)
       if(row[2].includes('ŏ'))moonFlight(section,p,row)
       if(row[2].includes('ŝ'))inventors(section,row)
+      if(row[2].includes('ģ'))told(section,row)
       if(picture||ties||row[2].includes(ART))connections(section,row,ties,follow)
       families(section,row)
       if(!route)return
@@ -1380,7 +1430,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       await wall?.()
     }
   }
-  return {render,bookmark,openYears,openEvent,openGallery,offerDays,setMap,playDays:days.open,
+  return {render,bookmark,openYears,openEvent,openGallery,openHistorians,offerDays,setMap,playDays:days.open,
     // The buttons of another map follow, and what this one played ends.
     renewDays(){playable.clear();days.close()},offerStages,limitStages:stages.limit,home,years:span,showRoutes,showRoads,noRoutes:()=>!allRoutes.checked,noRoads:()=>!allRoads.checked,europeRoads:()=>europeRoads.checked,rails:()=>allRails.checked,ice:frost.years,moon,faiths:()=>({protestant:protestants.checked,catholic:catholics.checked}),noSmall:()=>!smallTowns.checked,noSagas,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
     setYears,only,open(){visible=true;if(scope.length){home();filter()}else enter()},close(){stop();halt();gallery?.close();closeOrders();visible=false;awaited=null;stages.close();days.close();offerStages(null);version++;closeCard()}}

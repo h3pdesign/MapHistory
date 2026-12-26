@@ -278,6 +278,10 @@
 .lifeList summary::-webkit-details-marker{display:none}
 .lifeList b{flex:none;font-weight:640;color:var(--accent)}
 .lifeList [open]{padding-bottom:6px}
+/* What ancient historians tell of an event. */
+.toldBy>div:not(.lifeFaces){display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:start;margin-top:8px}
+#atlas .toldBy p{margin:0;font-size:13px;line-height:1.5}
+#atlas .toldBy p a{display:inline;font-size:12px}
 /* What only a saga tells stands apart from proven events: a dashed ring on the map, a line on the card. */
 #atlas .historyMarkers .saga{border:1.5px dashed #fff}
 .eventCard .sagaNote{margin:0 0 6px;color:light-dark(#8e2a7e,#e3a3d6);font-size:12px;font-weight:600}
