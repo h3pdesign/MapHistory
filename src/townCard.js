@@ -169,6 +169,8 @@ export async function townCard(section,{about},open,{develops,develop,relief}={}
     if(develops&&await develops(plan).catch(()=>false))links.append(Object.assign(make('button',t('Show its development','Entwicklung zeigen'),'followRoute proSign'),{onclick:()=>develop(plan)}))
   }
   const plan=open&&planOf(about.place,about.names)
+  // Some maps add a figure of their own to the card.
+  about.place.show?.(section)
   if(plan)offer(plan,t('Show the ground plan','Grundriss zeigen'))
   facts.textContent='…'
   const [record,site]=await Promise.all([townRecord(about.place),open&&!plan&&siteOf(about.place).catch(()=>{})])

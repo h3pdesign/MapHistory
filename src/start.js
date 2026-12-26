@@ -11,6 +11,8 @@ import {links} from './links.js'
 import {easels} from './ateliers/index.js'
 import {journeyGroups} from './startJourneys.js'
 import {startOrders} from './startOrders.js'
+import {startRaids} from './startRaids.js'
+import {ring} from './raidsScale.js'
 import './start.css'
 import {fetch} from './files.js'
 
@@ -193,8 +195,14 @@ export function createStart(go){
         <p>${t('99 Christian orders with their habits, rules and ways of life, each in its own colour and with its houses on the map.','99 christliche Orden mit Ordenskleid, Regel und Lebensweise, jeder in eigener Farbe und mit seinen Häusern auf der Karte.')}</p></div>
         <nav aria-label="${t('Orders','Orden')}">${[['tree','Family tree','Stammbaum'],['ways','Differences','Unterschiede']].map(([id,en,de])=>`<a href="${order(id)}">${t(en,de)}</a>`).join('')}<a href="${links.orders}">${t('On the map','Auf der Karte')}</a></nav></div>
       <ol>${startOrders.map(([id,year,en,de])=>`<li><a href="${order(id)}"><img src="./start/orders/${id}.svg" alt="" loading="lazy"><strong>${t(en,de)}</strong><small>${year<500?t('c. ','um '):''}${year}</small></a></li>`).join('')}</ol></section>`
+    const raid=id=>links.raids+'&raids='+encodeURIComponent(id)
+    const raids=`<section class="feature raids"><a class="cover" href="${links.raids}">${picture('raids')}<span>${t('Share of the dwellings destroyed in each city by 1945','Anteil der zerstörten Wohnungen je Stadt bis 1945')}</span></a>
+      <div class="about">${title({name:t('Germany’s cities in the bombing war','Deutschlands Städte im Bombenkrieg'),to:links.raids})}
+        <p>${t('The great raids of 1940 to 1945 on the map, and how much of each city lay in ruins at the end.','Die großen Angriffe von 1940 bis 1945 auf der Karte, und wie viel von jeder Stadt am Ende in Trümmern lag.')}</p>
+        <a class="all" href="${links.raids}">${t('Open the map','Karte öffnen')}</a><nav aria-label="${t('More on the bombing war','Mehr zum Bombenkrieg')}"><a href="${raid('cities')}">${t('All cities','Alle Städte')}</a><a href="${raid('months')}">${t('Month by month','Monat für Monat')}</a><a href="${raid('raids')}">${t('Great raids','Große Angriffe')}</a></nav></div>
+      <ul aria-label="${t('Cities','Städte')}">${startRaids.map(([en,de,share,exact])=>`<li><a href="${raid(de)}">${ring(share,exact)}<strong>${t(en,de)}</strong></a></li>`).join('')}</ul></section>`
     const [first,...others]=all.filter(s=>s.tabs).map(wide)
-    q('.sectionCards').innerHTML=first+feature+others[0]+moon+monks+others.slice(1).join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
+    q('.sectionCards').innerHTML=first+feature+others[0]+moon+monks+raids+others.slice(1).join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
       .map(row=>`<div class="cards ${row[0].row}${row.length<3?' flat':row.length===4?' four':''}">${row.map(card).join('')}</div>`).join('')
     signCover()
     signFlight()

@@ -1,0 +1,54 @@
+/* Overview of the bombing of Germany and the figure on the card of a town. It builds on ordersOverview.css. --tone is the colour of the share destroyed. */
+.raidRing circle{fill:none;stroke-width:15}
+.raidRing .rest{stroke:light-dark(#efe5d3,#3b4442)}
+.raidRing text{font-family:var(--serif);font-weight:600;text-anchor:middle;fill:currentColor}
+.raidFigure{display:block}
+#atlas .raidFigure svg{display:block;width:100%;height:auto;fill:none;stroke:none}
+#atlas .raidFigure circle{stroke-width:15}
+#atlas .raidFigure text{fill:currentColor;stroke:none}
+.raidsOverview .raidKey{max-width:620px}
+.raidCities{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:10px;padding-top:12px}
+#atlas .raidCity{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center;justify-content:stretch;gap:13px;min-height:106px;padding:10px 13px 10px 10px;border:1px solid var(--line);border-radius:12px;text-align:left;content-visibility:auto;contain-intrinsic-size:auto 106px}
+#atlas .raidCity:hover{border-color:var(--clear);background:none;color:inherit}
+.raidCity>span:last-child{display:grid;gap:3px;font-size:12.5px;font-weight:450;line-height:1.35;color:var(--muted)}
+.raidCity strong{font-size:15px;font-weight:650;color:var(--text);overflow-wrap:anywhere}
+.raidFacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px;margin:18px 0 6px}
+.raidFacts div{padding:13px 15px;border-radius:11px;background:light-dark(#f3f6f4,#243230)}
+.raidFacts strong,.raidFacts span{display:block}
+.raidFacts strong{font:normal 22px/1.2 var(--serif)}
+.raidFacts span{margin-top:4px;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.raidMonths{margin-top:10px}
+.raidMost{display:block;margin-bottom:4px;font-size:11.5px;color:var(--muted)}
+.raidBars{display:flex;align-items:end;gap:2px;border-bottom:1px solid var(--edge)}
+.raidBars span{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:end;gap:1px}
+.raidBars .january{box-shadow:-1px 0 var(--line)}
+.raidBars i{display:block;min-height:1px}
+.raidBars i:first-child{border-radius:2px 2px 0 0}
+.raidBars span:hover{background:var(--tint)}
+.raidYears{display:flex;gap:2px;padding-top:5px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.raidYears span{min-width:0}
+.raidSides{display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 0 4px;font-size:12.5px}
+.raidSides span:before{content:'';display:inline-block;width:11px;height:11px;margin-right:7px;border-radius:3px;background:var(--tone);vertical-align:-1px}
+.raidPlayRow{margin:20px 0 4px}
+#atlas .raidPlayButton{height:42px;padding:0 17px;background:var(--fill);color:#fff}
+.raidBefore{max-width:720px;margin:16px 0;padding-left:14px;border-left:3px solid var(--edge);font-size:14px;line-height:1.55}
+.raidList{display:grid;gap:0;margin:10px 0 0;padding:0;list-style:none}
+.raidRow{display:grid;grid-template-columns:148px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.raidRow time{padding-left:11px;border-left:4px solid var(--clear);font-size:13px;font-weight:600;line-height:1.4;height:fit-content}
+.raidRow strong{display:block;font:normal 18px/1.25 var(--serif)}
+.raidRow p{max-width:680px;margin:5px 0;font-size:13.5px;line-height:1.5}
+.raidRow small{font-size:12px;color:var(--muted)}
+#atlas .raidTown{height:auto;min-height:0;padding:0;margin-bottom:3px;font-size:12.5px;font-weight:650;color:var(--accent)}
+.raidPage .portrait .raidFigure{max-width:260px;margin:0 auto}
+.raidPage .portrait figcaption{text-align:center}
+.raidPage .raidRow{grid-template-columns:128px minmax(0,1fr)}
+.raidCard{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:6px 14px;margin:8px 0 12px}
+.raidCard p{margin:0 0 3px;font-size:13px;line-height:1.4}
+.raidCard b{font-weight:680}
+.raidCard .followRoute{grid-column:1/-1;justify-self:start}
+@media(max-width:700px){
+  .raidCities{grid-template-columns:minmax(0,1fr)}
+  .raidRow,.raidPage .raidRow{grid-template-columns:minmax(0,1fr);gap:7px}
+  .raidPage .portrait .raidFigure{max-width:180px}
+  .raidBars{gap:1px}
+}
