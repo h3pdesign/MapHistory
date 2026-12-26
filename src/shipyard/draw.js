@@ -8,7 +8,7 @@ import {rigging} from './rig.js'
 /**
  * Drawings of a ship as SVG text, all from one set of measured numbers: side view, lengthwise section, cross-section, decks from
  * above, and stern, lines and bow. The numbers of each ship stand in its own folder. docs/ships.md explains what a ship needs.
- * o.alt draws the second state of a ship, o.sail its sails. Whatever carries data-part can be chosen on the page.
+ * o.alt draws the second state of a ship, o.sail its sails. A ship with stripped lies without yards and sails in its second state. Whatever carries data-part can be chosen on the page.
  */
 const OAK='#a98250',ELM='#8a6234',BRASS='#c9a24a',TIMBER='#cba06a',KNEE='#c0935a'
 const mirror=points=>points.map(([y,z])=>[-y,z])
@@ -17,7 +17,7 @@ const turn=(x,z,r,a)=>[x+r*Math.cos(a),z+r*Math.sin(a)]
 const scaled=(x,z,k,svg)=>`<g transform="translate(${n(x*10)} ${n(-z*10)}) scale(${k})" style="--k:${k}">${[svg].flat(9).join('')}</g>`
 
 export function shipyard(S){
-  const R=rigging(S),far=S.box,X0=far.back,X1=far.front,B=S.breadth/2
+  const R=rigging(S),bareS=S.stripped&&{...S,...S.stripped},bareR=bareS&&rigging(bareS),far=S.box,X0=far.back,X1=far.front,B=S.breadth/2
   const deck=Object.fromEntries(S.decks.map(q=>[q.id,q])),z=(id,x)=>id==='floor'?lineAt(S.floor,x):lineAt(deck[id].line,x)
   const seen=(q,o)=>q.when==null||q.when===!!o.alt
   const depth=q=>(q.beam??1)+(q.plank??.3)
@@ -77,13 +77,17 @@ export function shipyard(S){
   const marks=()=>S.marks===false?'':part('marks',(()=>{const roman=v=>{let s='';for(const [k,c] of [[20,'XX'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']])while(v>=k){s+=c;v-=k}return s},from=Math.max(6,Math.round(S.water)-9);return span(from,Math.round(S.water)+4,1).map(v=>[words(stemAt(v)-1.8,v-S.keel[2],roman(v),{s:6,c:DARK}),words(postAt(v)+1.6,v-S.keel[2],roman(v),{s:6,c:DARK})])})())
 
   function side(o={}){
-    const {alt=false,sail=true,key='s'}=o,hull=S.outline(o),rail=x=>S.rail(x,o),names=Object.keys(S.rig)
+    const {alt=false,key='s'}=o,bare=alt&&bareS,sail=!bare&&(o.sail??true)
+    return sideOf(bare?bareS:S,bare?bareR:R,o,sail,key)
+  }
+  function sideOf(S,R,o,sail,key){
+    const far=S.box,hull=S.outline(o),rail=x=>S.rail(x,o),names=Object.keys(S.rig)
     const back=[S.ensign?part('ensign',S.ensign(o)):'',part('lantern',S.lanterns(o).map(([x,v,k=1.3])=>scaled(x,v,k,fine.lantern(0,0)))),part('stays',R.stays(o)),
       names.map(k=>part(k+'Mast',R.mast(S.rig[k]),R.top(S.rig[k]))),part('bowsprit',R.sprit()),S.sprit.yard?part('spritsailYard',R.spritsail()):'',S.sprit.extra?.(R,o)??'']
     const left=far.left??340,right=Math.max(X1,R.boomEnd[0])*10+60
     return sheet([X0*10-left,-far.high*10,right-X0*10+left,far.high*10+110],S.name,[
       water(X0-14,X1+28),back,sail?R.sails(key,o).map(([id,s])=>part(id,s)):'',sail&&S.gaff?part(S.gaff.sail??'mizzenSail',R.spanker(key,o)):'',sail&&S.jib!==false?[part('jib',R.jib(key,o)),part('staysail',R.staysail(key,o))]:'',sail&&S.moreSails?S.moreSails(R,key,o):'',
-      S.studding===false?'':R.studding(),R.yards(sail),S.gaff?part('gaff',R.gaff()):'',part('lines',R.running(sail,o)),S.boatsSide?part('boats',S.boatsSide(o)):'',
+      S.studding===false?'':R.studding(),R.yards(sail),S.gaff?part('gaff',R.gaff()):'',S.running===false?'':part('lines',R.running(sail,o)),S.boatsSide?part('boats',S.boatsSide(o)):'',
       rudder(),keel(),part('head',S.head(o)),part('hull',skin(o,key),line(hull,{w:1.9,close:true})),
       part('wales',wales.map(w=>area([...span(S.waleFrom??0,S.length,2).map(x=>[x,w.high(x)]),...span(S.waleFrom??0,S.length,2).reverse().map(x=>[x,w.low(x)])],'#2b2724',{w:1,o:.001}))),S.stern?part('stern',S.stern(o)):'',S.over?.(o)??'',
       S.steps?part('steps',S.steps.map(x=>fine.steps(x,rail(x),wales[0].high(x)+.4))):'',S.fenders?part('fenders',S.fenders.map(x=>area([[x,rail(x)],[x+.7,rail(x)],[x+.7,wales[0].low(x)],[x,wales[0].low(x)]],'#7a5a35',{w:.7}))):'',
@@ -307,7 +311,7 @@ export function shipyard(S){
     bread(x0,x1,y0,y1,s,p){return span(x0+.8,x1-.6,1.85).flatMap(x=>span(0,14,1).map(i=>i*1.75+.9).filter(y=>y>Math.abs(y0)&&y+1<Math.min(Math.abs(y1),lineAt(p,x)-1.3)&&y>2).map(y=>ring(x,s*y,.72,{f:'#d8c7a0',w:.6})))},
     powder(x0,x1,y0,y1,s,p){return span(x0+.7,x1-.6,1.3).flatMap(x=>span(0,14,1).map(i=>i*1.3+.7).filter(y=>y>Math.abs(y0)&&y+.6<Math.min(Math.abs(y1),lineAt(p,x)-1.3)&&y>1.6).map(y=>[ring(x,s*y,.56,{f:'#b98f58',w:.6}),ring(x,s*y,.42,{w:.35})]))},
     shot(x0,x1,y0,y1,s,p){return span(x0+.4,x1-.3,.55).flatMap(x=>span(Math.abs(y0)+.4,Math.min(Math.abs(y1),lineAt(p,x)-1.4)-.2,.55).filter(y=>y>1.4).map(y=>ring(x,s*y,.24,{f:'#33373a',w:.35})))},
-    coal(x0,x1,y0,y1,s,p){return span(0,Math.round((x1-x0)*8),1).map(i=>{const x=x0+.4+noise(i)*(x1-x0-.8);return ring(x,s*noise(i+31)*Math.max(1,lineAt(p,x)-1.6),.32,{f:'#3a3836',w:.3})})},
+    coal(x0,x1,y0,y1,s,p){return span(0,Math.round((x1-x0)*8),1).map(i=>{const x=x0+.4+noise(i)*(x1-x0-.8);return ring(x,s*noise(i+31)*Math.max(.6,Math.min(y1-.3,lineAt(p,x)-1.6)),.32,{f:'#3a3836',w:.3})})},
     cables(x0,x1,y0,y1,s,p){const m=(x0+x1)/2,w=Math.min((x1-x0)/2-.4,(Math.min(Math.abs(y1),lineAt(p,m)-1.3)-Math.abs(y0))/2-.3),y=s*(Math.abs(y0)+w+.3);return w<1?'':span(w*.35,w,.5).map(r=>ring(m,y,r,{w:3.6,c:'#a58a5c'})).concat(span(w*.35,w,.5).map(r=>ring(m,y,r+.24,{w:.5,c:'#5c4a33'})))},
     sails(x0,x1,y0,y1,s,p){const w=Math.min(Math.abs(y1),lineAt(p,(x0+x1)/2)-1.4);return span(Math.abs(y0)+.8,w-.6,1.1).filter(y=>y>1.6).map(y=>box(x0+.4,s*y-.4,x1-.4,s*y+.4,'#efe6d0',{w:.6}))},
     great(x0,x1,y0,y1,s,p,r){const m=r.table??(x0+x1)/2;return s<0?'':[box(m-3.5,-2,m+3.5,2,ELM,{w:.8}),box(m-2,-1.1,m+1.6,1,'#fff',{w:.5}),[-2.6,0,2.6].flatMap(k=>[1,-1].map(q=>box(m+k-.6,q*2.6,m+k+.6,q*3.7,'#b98d5d',{w:.6})))]},

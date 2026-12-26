@@ -57,3 +57,10 @@ A ship has a folder there with four files:
 - Two states: Trafalgar 1805, and 1765 as built. Hull, decks and ports are the same for both.
 - Masts and yards follow Steel's rules, because no list of this ship was found.
 - Not certain: the use of single rooms on the orlop, the carvings of 1765, the shades of 1805, furniture and contents.
+
+### Dannebroge
+
+- Measured on five drawings of Rigsarkivet of 1770 to 1772, shown at [Trap Danmark](https://trap.lex.dk/Dannebroge_(1772)): lines, section with lower deck, hold with orlop, sails with the table of spars, ornaments. Their use is restricted, so they are only linked.
+- Unit is the Danish foot of 0.31385 m. The five sheets are tied to each other at the three masts.
+- Two states: fitted out in 1774 and stripped as a blockship in 1801. `stripped` in ship.js holds what changes.
+- Not certain: single words of the room names, calibres, colours, and how far she was cut down for 1801.

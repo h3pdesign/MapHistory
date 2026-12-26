@@ -11,10 +11,11 @@ const idsIn=svg=>new Set([...svg.matchAll(/data-part="(\w+)"/g)].map(m=>m[1]))
  * draw: a function for each sheet, cross with the place of the cut in at. sheets, notes, parts, proofs, sources, story, doubts: words, see texts.js of a ship.
  * reach: first and last place of the cut in feet, at: where it starts, place(x): name of the place, from: what the feet are counted from.
  * mini: left end and width of the lengthwise section, its top and its height, in drawing units.
+ * foot: length of the foot in metres, if it is not the English one.
  * states: names of two states of the ship, changing: the sheets that show them. head, checked, rights: words and figures of the page.
  */
 export function createDrawing(host,ship){
-  const {draw,sheets,notes,parts,proofs,sources,story,doubts,changing}=ship
+  const {draw,sheets,notes,parts,proofs,sources,story,doubts,changing,foot=.3048}=ship
   const make=(tag,name='',...inside)=>{
     const e=document.createElement(tag)
     if(name)e.className=name
@@ -145,7 +146,7 @@ export function createDrawing(host,ship){
     const tell=()=>{
       cut.setAttribute('x1',state.at*10)
       cut.setAttribute('x2',state.at*10)
-      const metres=(state.at*.3048).toLocaleString(language,{maximumFractionDigits:1})
+      const metres=(state.at*foot).toLocaleString(language,{maximumFractionDigits:1})
       out.textContent=t(ship.place(state.at))+' · '+t([`${state.at} feet from ${ship.from[0]}`,`${metres} m ${ship.from[1]}`])
       slider.setAttribute('aria-valuetext',out.textContent)
     }
@@ -229,7 +230,7 @@ export function createDrawing(host,ship){
     const inches=v=>language==='de'?v.replace('ft','Fuß').replace('in','Zoll'):v
     // Every row: name, the figure as written, the same in feet, the drawing in feet. A plain number such as the tonnage has no unit.
     return make('div','resTable',make('table','',make('thead','',row('th',t(['Measure','Maß']),t(ship.checked.written),t(['Measured on this page’s drawing','In der Zeichnung dieser Seite gemessen']),t(['Difference','Abweichung']))),
-      make('tbody','',...ship.checked.rows.map(([name,old,was,is,plain])=>row('td',t(name),inches(old),plain?n(is,0):`${n(is)} ${t(['ft','Fuß'])} (${n(is*.3048,2)} m)`,off(is,was))))))
+      make('tbody','',...ship.checked.rows.map(([name,old,was,is,plain])=>row('td',t(name),inches(old),plain?n(is,0):`${n(is)} ${t(['ft','Fuß'])} (${n(is*foot,2)} m)`,off(is,was))))))
   }
   const words=()=>{
     root.replaceChildren(
