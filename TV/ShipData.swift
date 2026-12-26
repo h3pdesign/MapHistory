@@ -5,8 +5,8 @@ struct ShipStart: Hashable {
     var ship:String?
     var period=""
     var stories=false
-    /// Cook's Resolution in detail.
-    var detail=false
+    /// A ship drawn in detail, such as "resolution".
+    var detail:String?
 }
 
 /// Every ship of the expeditions and sea battles, packed by scripts/tv-collections.mjs from public/ships.
@@ -90,8 +90,8 @@ struct ShipData: Decodable, Sendable {
     var query="" {didSet {if query != oldValue {filter()}}}
     /// The ship whose page is open. Without one the wall shows.
     private(set) var current:ShipData.Ship?
-    /// The page with the drawings of Cook's Resolution lies over the wall and over her page.
-    var detail=false
+    /// The ship whose drawings are open. That page lies over the wall and over the page of the ship.
+    var detail:String?
     var place:Int? {current.flatMap { found.firstIndex(of:$0) }}
 
     func load(_ start:ShipStart) async {
