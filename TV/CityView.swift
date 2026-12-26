@@ -29,10 +29,10 @@ final class CityCanvas: MTKView {
     private var deep:MTLDepthStencilState?
     private weak var scene:CityScene?
     private var city="",stage = -1
-    private var solids:MTLBuffer?,country:MTLBuffer?,beyond:MTLBuffer?,ground:MTLBuffer?,index:MTLBuffer?
+    private var solids:MTLBuffer?,river:MTLBuffer?,country:MTLBuffer?,beyond:MTLBuffer?,ground:MTLBuffer?,index:MTLBuffer?
     private var parts:[Solid]=[]
     private var blocks:[Block]=[]
-    private var sheet,close,shade,blank:MTLTexture?
+    private var sheet,close,shade,blank,gardens:MTLTexture?
     /// Middle and half width of the sharp sheet, and what the shadow covers.
     private var patch=SIMD4<Float>(0,0,1,0),painting=false
     private var shaded:(at:SIMD3<Double>,reach:Double)?,stale=true
@@ -75,8 +75,9 @@ final class CityCanvas: MTKView {
         guard let data=CityPlan.file(file),!data.isEmpty else {return nil}
         return data.withUnsafeBytes { device?.makeBuffer(bytes:$0.baseAddress!,length:$0.count) }
     }
-    private func texture(_ data:Data,_ w:Int,_ h:Int)->MTLTexture? {
-        let d=MTLTextureDescriptor.texture2DDescriptor(pixelFormat:.rgba8Unorm_srgb,width:w,height:h,mipmapped:w>1)
+    /// plain: the numbers as they are, for sheets with their own transparency.
+    private func texture(_ data:Data,_ w:Int,_ h:Int,plain:Bool=false)->MTLTexture? {
+        let d=MTLTextureDescriptor.texture2DDescriptor(pixelFormat:plain ? .rgba8Unorm:.rgba8Unorm_srgb,width:w,height:h,mipmapped:w>1)
         d.storageMode = .shared
         d.usage=[.shaderRead,.renderTarget]
         guard let made=device?.makeTexture(descriptor:d) else {return nil}
@@ -106,7 +107,9 @@ final class CityCanvas: MTKView {
         if let ready=pipelines[key] {return ready}
         guard let device,let library=device.makeDefaultLibrary() else {return nil}
         let d=MTLRenderPipelineDescriptor()
-        d.vertexFunction=library.makeFunction(name:"city::"+key)
+        // Fields need a colour of their own on the same shapes.
+        let shape=["cityField":"cityWall","cityMeadow":"cityGround"][name] ?? name
+        d.vertexFunction=library.makeFunction(name:"city::"+shape+(shadow ? "Shadow":""))
         if !shadow {
             d.fragmentFunction=library.makeFunction(name:"city::"+(name=="cityHome" ? "cityWall":name)+"Ink")
             let c=d.colorAttachments[0]!
@@ -128,6 +131,9 @@ final class CityCanvas: MTKView {
     private func open(_ scene:CityScene) {
         city=scene.id;stage = -1;made=nil;old=nil
         solids=buffer(scene.id+".solid")
+        river=scene.plan.town==true ? buffer(scene.id+".river"):nil
+        let air=scene.haze
+        clearColor=MTLClearColor(red:Double(air.x),green:Double(air.y),blue:Double(air.z),alpha:1)
         country=scene.plan.ground.far ? buffer(scene.id+".country"):nil
         parts=scene.plan.solids.map { row in
             guard let raw=solids?.contents() else {return Solid(first:0,walls:0,thin:0,middle:.zero,radius:0)}
@@ -139,7 +145,7 @@ final class CityCanvas: MTKView {
             return Solid(first:row[0],walls:row[1],thin:row[2],middle:SIMD3<Double>((low+high)/2),radius:Double(simd_length(high-low)/2)+6)
         }
         // A plain disc under everything, to the horizon
-        let hex=Int((scene.plan.ground.far ? "#d5dfe2":"#a9b07c").dropFirst(),radix:16) ?? 0
+        let hex=Int((scene.plan.ground.far ? scene.plan.haze:"#a9b07c").dropFirst(),radix:16) ?? 0
         let light=[hex>>16,hex>>8&255,hex&255].map { v->UInt8 in let c=Double(v)/255;return UInt8((255*(c<=0.04045 ? c/12.92:pow((c+0.055)/1.055,2.4))).rounded()) }
         let y:Float=scene.plan.ground.far ? -3:2
         var disc:[CityWalls.Corner]=[]
@@ -175,7 +181,8 @@ final class CityCanvas: MTKView {
                 depths[r.item]=Float(most+2)
             }
         }
-        if let data=next.sheet {sheet=texture(data,CityStage.width,CityStage.height(g))}
+        if let data=next.sheet {sheet=texture(data,CityStage.width,CityStage.height(g),plain:scene.plan.town==true)}
+        gardens=next.gardens.flatMap { texture($0,CityGround.gardens,CityGround.gardens,plain:true) }
         patch.w=0;stale=true
     }
     /// Draws the ground around the place in view sharply once the view rests.
@@ -185,23 +192,25 @@ final class CityCanvas: MTKView {
         guard !painting,scene.still>0.14 else {return}
         if patch.w>0,hypot(at.x-Double(patch.x),at.z-Double(patch.y))<Double(patch.z)*0.3,half<Double(patch.z)*1.3,half>Double(patch.z)*0.55 {return}
         painting=true
-        let painter=next.painter,index=next.index
+        let painter=next.painter,index=next.index,plain=scene.plan.town==true
         Task {
             let data=await Task.detached(priority:.userInitiated) {painter.paint(width:2048,height:2048,x0:at.x-half,z0:at.z-half,scale:2048/(2*half),near:true)}.value
             painting=false
             guard let data,stage==index else {return}
-            close=texture(data,2048,2048)
+            close=texture(data,2048,2048,plain:plain)
             patch=SIMD4(Float(at.x),Float(at.z),Float(half),1)
         }
     }
     /// Houses near the camera get their details. Those left behind lose them.
     private func refine(_ scene:CityScene,_ next:CityStage) {
         let eye=scene.eye,style=scene.plan.periods[next.index].style
+        // The houses of a town stand so close that fewer of them can have every part.
+        let reach=scene.plan.town==true ? 700.0:1200
         var busy=blocks.contains { $0.building }
         for b in blocks {
             let away=simd_length(SIMD3(b.block.x-eye.x,eye.y-30,b.block.z-eye.z))-350
-            if b.near != nil,away>1500 {b.near=nil;b.nearBirths=nil;stale=true}
-            else if b.near==nil,!busy,away<1200,scene.sees(SIMD3(b.block.x,b.height,b.block.z),560) {
+            if b.near != nil,away>reach*1.25 {b.near=nil;b.nearBirths=nil;stale=true}
+            else if b.near==nil,!busy,away<reach,scene.sees(SIMD3(b.block.x,b.height,b.block.z),560) {
                 busy=true;b.building=true
                 let block=b.block,land=next.land
                 Task {
@@ -320,7 +329,7 @@ final class CityCanvas: MTKView {
             e.setRenderPipelineState(p)
         }
         func floor(_ e:MTLRenderCommandEncoder,shadow:Bool) {
-            guard let p=pipeline("cityGround",shadow:shadow) else {return}
+            guard let p=pipeline(scene.plan.town==true && !shadow ? "cityMeadow":"cityGround",shadow:shadow) else {return}
             e.setRenderPipelineState(p)
             e.setCullMode(.none)
             e.setVertexBuffer(ground,offset:0,index:0)
@@ -345,12 +354,14 @@ final class CityCanvas: MTKView {
         e.setFrontFacing(.counterClockwise)
         e.setDepthStencilState(deep)
         e.setVertexBytes(&light,length:size,index:1);e.setFragmentBytes(&light,length:size,index:1)
-        for (i,t) in [shade,sheet ?? blank,close ?? blank].enumerated() {e.setFragmentTexture(t,index:i)}
+        for (i,t) in [shade,sheet ?? blank,close ?? blank,gardens ?? blank].enumerated() {e.setFragmentTexture(t,index:i)}
         walls(e,shadow:false)
         // The wide country and the disc have plain colours.
         e.setCullMode(.none)
-        for plain in [country,beyond] {
-            guard let plain else {continue}
+        let wall=pipeline("cityWall"),field=scene.plan.fields==true ? pipeline("cityField"):wall
+        for (plain,look) in [(river,wall),(country,field),(beyond,wall)] {
+            guard let plain,let look else {continue}
+            e.setRenderPipelineState(look)
             e.setVertexBuffer(plain,offset:0,index:0)
             e.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:plain.length/Self.corner)
         }
