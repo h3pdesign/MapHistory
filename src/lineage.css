@@ -1,0 +1,65 @@
+/* People in an office: cards, family trees and pages. The rest of the looks is that of ordersOverview.css. */
+#atlas .lineage .overviewTools input[type=search]{width:240px;height:38px;margin:0;padding:0 11px;border:1px solid var(--edge);border-radius:8px;background:var(--surface);font-size:13.5px}
+.lineDot{width:14px;height:14px;margin:0 3px;border-radius:50%;background:var(--tone)}
+.lineFace{display:grid;place-items:center;overflow:hidden;background:color-mix(in srgb,var(--tone) 22%,light-dark(#fff,#d9dedb));color:color-mix(in srgb,var(--tone),#000 25%)}
+.lineFace img{display:block;width:100%;height:100%;object-fit:cover}
+.lineFace b,.lineNone b{font:normal 34px/1 var(--serif);text-transform:uppercase}
+#atlas .lineCard{min-height:104px;grid-template-columns:104px minmax(0,1fr);contain-intrinsic-size:auto 104px}
+#atlas .lineChip{padding-left:3px;border-radius:19px}
+.lineChip .lineFace{flex:none;width:30px;height:30px;border-radius:50%}
+.lineChip .lineFace b,.lineBox .lineFace b{font-size:16px}
+.lineChip small{display:block;font-size:11.5px;font-weight:450;color:var(--muted)}
+.lineScroll{overflow:auto;margin:0 -20px;padding:4px 20px 16px;overscroll-behavior-x:contain}
+.lineScroll .treeDrawing{position:relative}
+#atlas .lineScroll svg{position:absolute;inset:0;width:auto;height:auto;overflow:visible;stroke-width:1.5}
+.lineScroll path{fill:none;stroke:#9aaba4;stroke-linejoin:round}
+.lineScroll .mother{stroke-dasharray:5 4}
+.lineScroll .adopted{stroke:light-dark(#b77500,#e0a63c);stroke-width:2;stroke-dasharray:1.5 5;stroke-linecap:round}
+.lineScroll .partner{stroke:light-dark(#a0445c,#e08aa0);stroke-width:2}
+#atlas .lineBox{position:absolute;display:grid;grid-template-columns:46px minmax(0,1fr);justify-content:stretch;align-items:center;gap:9px;padding:6px 8px;border:1px dashed var(--edge);border-radius:9px;background:var(--surface);text-align:left}
+#atlas .lineBox.holder{border:1px solid color-mix(in srgb,var(--tone) 50%,var(--surface));background:color-mix(in srgb,var(--tone) 9%,var(--surface))}
+#atlas .lineBox:hover{border-color:var(--accent);color:inherit}
+.lineBox .lineFace{width:46px;height:46px;border-radius:7px}
+.lineBox strong,.lineBox small{display:block;overflow:hidden;text-overflow:ellipsis}
+.lineBox strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:12.5px;font-weight:600;line-height:1.2}
+.lineBox small{font-size:11.5px;line-height:1.35;color:var(--muted);white-space:nowrap}
+.lineKey{display:flex;flex-wrap:wrap;gap:6px 18px}
+.lineKey span{display:flex;align-items:center;gap:8px}
+.lineKey i{width:26px;border-top:2px solid #9aaba4}
+.lineKey .mother{border-top-style:dashed}
+.lineKey .adopted{border-top:2px dotted light-dark(#b77500,#e0a63c)}
+.lineKey .partner{border-color:light-dark(#a0445c,#e08aa0)}
+#atlas .linePage .portrait>img{width:auto;max-width:100%;max-height:min(520px,58dvh);margin:0 auto}
+.lineNone{display:grid;place-items:center;height:200px;border-radius:12px;background:var(--sunken);color:var(--muted)}
+.lineNone b{font-size:72px}
+#atlas .lineNative{display:block;margin-top:5px;font:450 16px/1.3 var(--sans,inherit);letter-spacing:0;color:var(--muted)}
+.linePage .orderChips{gap:5px}
+#atlas .linePage dd .orderChip{display:inline-flex}
+#atlas .linePage dd .orderChip:hover{text-decoration:none}
+@media(max-width:700px){
+  #atlas .lineage .overviewTools input[type=search]{flex:1 1 50%;width:auto;font-size:16px}
+  .lineScroll{margin-inline:-14px;padding-inline:14px}
+  #atlas .linePage .portrait>img{max-height:300px}
+}
+/* Consuls year by year */
+.overviewTools.fixed{position:sticky;top:0;z-index:3;padding-bottom:10px;background:var(--surface);border-bottom:1px solid var(--line)}
+#atlas .overviewTools .consulSlider{flex:1 1 200px;display:flex;align-items:center;gap:10px;max-width:460px}
+.consulSlider input{flex:1;min-width:0;background:light-dark(#dde5e0,#3b4945)}
+.consulSlider output{flex:none;min-width:82px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.consulCentury{padding:0;border:0;content-visibility:auto;contain-intrinsic-size:auto 3800px}
+.few .consulCentury{content-visibility:visible}
+.consulCentury h3{margin:22px 0 8px;font:normal 21px/1.2 var(--serif)}
+.consulYear{display:grid;grid-template-columns:78px minmax(0,1fr);gap:4px 12px;align-items:start;padding:5px 0;border-top:1px solid var(--line);scroll-margin-top:62px}
+.consulYear>b{padding-top:6px;font-size:12.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.consulYear>div{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}
+.consulYear :is(span,small){font-size:12.5px;color:var(--muted)}
+.consulYear small{padding:6px 7px}
+#atlas .consul{display:inline-flex;align-items:center;gap:7px;height:auto;min-height:30px;padding:3px 7px;border-radius:7px;font-size:13.5px;font-weight:520;line-height:1.25;color:var(--text);text-align:left}
+#atlas .consul:hover{background:var(--tint);color:var(--accent)}
+.consul .lineFace{flex:none;width:26px;height:26px;border-radius:50%}
+.consulYears .lineScroll{max-height:62dvh}
+@media(max-width:700px){
+  #atlas .overviewTools .consulSlider{flex-basis:100%;max-width:none}
+  .consulYear{grid-template-columns:66px minmax(0,1fr);gap:4px 6px;scroll-margin-top:200px}
+  .consulYear>div>span{flex-basis:100%;padding:4px 7px 0}
+}
