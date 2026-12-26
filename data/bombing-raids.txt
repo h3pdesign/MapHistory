@@ -1,0 +1,41 @@
+# Great raids on Germany, read by scripts/bombing.py. The texts and sources are those of the event at the end of each line.
+# first day|further days that count|B British, A American, J both|town|start of the route, longitude latitude|aircraft|dead|tons where the list of missions is wrong, 0 if not known|year and title of the event
+1940-12-16|1|B|Mannheim|-0.54 53.23|134|||1940 First raid meant for a German city centre
+1942-03-28|1|B|Lübeck|-0.54 53.23||||1942 Bombing of Lübeck
+1942-05-30|1|B|Köln|-0.54 53.23|1000|||1942 Thousand-bomber raid on Cologne
+1943-01-27|0|A|Wilhelmshaven|1.05 52.55|58|||1943 First American raid on Germany
+1943-03-05|1|B|Essen|-0.54 53.23|442|||1943 The Battle of the Ruhr begins in Essen
+1943-05-29|1|B|Wuppertal|-0.54 53.23||3380||1943 Fire in Wuppertal
+1943-06-11|1|B|Düsseldorf|-0.54 53.23|783|1200||1943 Whitsun raid on Düsseldorf
+1943-07-24|10|J|Hamburg|-0.54 53.23||35000–40000||1943 Firestorm in Hamburg
+1943-08-17|1|B|Peenemünde|-0.54 53.23||||1943 Raid on Peenemünde
+1943-10-10|0|A|Münster|1.05 52.55|200|670||1943 American bombers over the centre of Münster
+1943-10-14|0|A|Schweinfurt|1.05 52.55|291|||1943 Black Thursday over Schweinfurt
+1943-10-22|1|B|Kassel|-0.54 53.23|444|10000||1943 Kassel burns in one night
+1943-11-18|10|B|Berlin|-0.54 53.23||||1943 The air battle for Berlin
+1943-12-03|1|B|Leipzig|-0.54 53.23|430|2000||1943 The city of books burns
+1944-05-12|0|A|Merseburg|1.05 52.55||||1944 The attack on Germany’s fuel
+1944-08-18|1|B|Bremen|-0.54 53.23||1054|0|1944 Heaviest air raid on Bremen
+1944-08-29|1|B|Königsberg|-0.54 53.23||||1944 Königsberg loses its old city
+1944-09-11|1|B|Darmstadt|-0.54 53.23|235|11000–12000||1944 The night of fire in Darmstadt
+1944-10-14|1|B|Braunschweig|-0.54 53.23|233|561||1944 Firestorm in Brunswick
+1944-11-16|0|B|Düren|-0.54 53.23|474|3126|2750|1944 Düren is wiped out
+1944-11-27|1|B|Freiburg|-0.54 53.23||2797||1944 Bombs on Freiburg
+1944-12-04|1|B|Heilbronn|-0.54 53.23||6500||1944 Heilbronn burns
+1945-01-02|1|B|Nürnberg|-0.54 53.23||1800||1945 Nuremberg’s old town falls
+1945-01-16|1|B|Magdeburg|-0.54 53.23|371|2000–2500||1945 Magdeburg in ruins
+1945-02-03|0|A|Berlin|1.05 52.55|1000|||1945 Heaviest raid on Berlin
+1945-02-13|2|J|Dresden|-0.54 53.23||25000||1945 Bombing of Dresden
+1945-02-23|1|B|Pforzheim|-0.54 53.23|379|17600||1945 Pforzheim is destroyed in 22 minutes
+1945-02-27|0|B|Mainz|-0.54 53.23||1200||1945 Mainz in ruins
+1945-03-05|1|J|Chemnitz|-0.54 53.23|950|2100||1945 Chemnitz loses its centre
+1945-03-07|1|B|Dessau|-0.54 53.23||668||1945 The bombs of Dessau
+1945-03-12|0|A|Swinemünde|1.05 52.55|661|4000–6000||1945 Bombs on the port of refugees
+1945-03-16|1|B|Würzburg|-0.54 53.23|230|5000|0|1945 Würzburg burns in under 20 minutes
+1945-03-18|1|B|Hanau|-0.54 53.23|279|2000||1945 Hanau is destroyed before dawn
+1945-03-22|0|B|Hildesheim|-0.54 53.23||1000||1945 The end of old Hildesheim
+1945-04-03|1|B|Nordhausen|-0.54 53.23|247|8800||1945 Bombs on Nordhausen and the prisoners of the Boelcke barracks
+1945-04-08|0|A|Halberstadt|1.05 52.55||2500||1945 Halberstadt burns
+1945-04-10|1|B|Plauen|-0.54 53.23||||1945 Last raid on Plauen
+1945-04-14|1|B|Potsdam|-0.54 53.23|500|1593||1945 The night of Potsdam
+1945-04-18|0|B|Helgoland|-0.54 53.23|1000|||1945 Heligoland becomes uninhabitable
