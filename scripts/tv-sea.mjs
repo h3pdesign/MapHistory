@@ -8,7 +8,7 @@ import {sceneFleet} from '../src/seaScenes.js'
 
 const src=fileURLToPath(new URL('../src/',import.meta.url))
 // What the website keeps to itself in these files.
-const inner={'shipModel.js':'export {classes,row,pitch}','seaLight.js':'export {hours}','shipStage.js':'export const standShaders={stand:[vertexShader,fragmentShader],resin:[seaVertex,seaFragment]}','seaView.js':`export {standShaders} from './shipStage.js'
+const inner={'shipModel.js':'export {classes,row,pitch}','seaLight.js':'export {hours}','shipStage.js':'export const standShaders={stand:[vertexShader,fragmentShader],resin:[seaVertex,seaFragment]}','seaView.js':`export {standShaders,AFT} from './shipStage.js'
 export {T,seaMaterial,skyMaterial,seaMesh,wakes,rainfall,lanterns,seaLight,shipYard,pointsOf,seaSmoke,seaLand,shoalsOf}
 export {classes,modelOf,lookOf,formOf,ownKind,row,pitch} from './shipModel.js'
 export {hours,waves} from './seaLight.js'
@@ -362,7 +362,7 @@ export async function packSea(out,battles,shaders,models={},measured={}){
             const p=M.steelPoints(s.kind)
             return {model:s.kind,steel:true,small:p.small,german:ensigns[s.army]!=='white',low:p.low,stands:!!s.stands,scale:1,army:s.army,look:0,big:false,schooner:false,hulk:false,wreck:false,bare:false,until:units[i][5]??null,since:s.since??null,masts:Array(7).fill(null),
               struck:null,blast:s.blast??null,sinking:s.sinking??null,fire:s.fire??null,lead:s.flag?+(s.flag==='Admiral'):null,colours:s.flag?flagName(flags[s.code]||'george'):0,label:[s.label,data.de?.[s.label]||s.label],
-              length:p.length,beam:p.beam,height:p.height,deck:p.deck,ports:[],tops:p.masts,ensign:p.ensign,staff:p.staff,jacks:p.jack,funnels:p.funnels,flight:p.flight,barrels:p.guns.map(g=>[g.x,g.y,g.z,g.dir,g.reach,g.out,g.size])}
+              length:p.length,beam:p.beam,height:p.height,deck:p.deck,ports:[],tops:p.masts,ensign:p.ensign,flagSize:p.flag,staff:p.staff,jacks:p.jack,funnels:p.funnels,flight:p.flight,barrels:p.guns.map(g=>[g.x,g.y,g.z,g.dir,g.reach,g.out,g.size])}
           }
           // A ship of oars or a galleon: when her sails are set, when she is held alongside another ship, and the flag that she shows.
           const oared=M.isOared(s.kind)?{oared:true,arms:M.armsOf(s.kind)==='side'?null:M.armsOf(s.kind),sailing:sailing[s.code]??sailing[s.army]??null,
@@ -388,12 +388,12 @@ function standOf(M,spec,flagName,single){
   if(spec.model==='voyage')return {name:spec.name}
   if(spec.model==='liner')return {name:spec.name,size:spec.size,form:spec.form}
   const ship=single?{kind:single.kind}:{kind:spec.kind,hull:spec.hull},steel=M.isSteel(spec.kind),oared=M.isOared(spec.kind),p=steel?M.steelPoints(spec.kind):M.pointsOf(M.formOf(ship)),look=M.lookOf[spec.look]??0,flags=[]
-  const three=v=>[v[0],v[1],v[2]||0],size=steel?(p.small?2.4:4.6):p.length*.1
+  const three=v=>[v[0],v[1],v[2]||0],size=steel?p.flag:p.length*.1
   if(spec.flag){
-    const cell=flagName(spec.flag)
+    const flown=name=>M.streaming(flagName(name),...M.AFT),cell=flown(spec.flag)
     flags.push([...three(p.oars?p.tower||p.ensign:p.ensign),p.oars&&!p.sails?3:size,cell,1])
     if(p.oars&&p.masts[1])flags.push([p.masts[1][0],p.masts[1][1]+.4,0,2,cell,2])
-    if(spec.jack&&p.jack&&!p.oars&&!p.small)flags.push([...three(p.jack[0]),size*.6,flagName(spec.jack),3])
+    if(spec.jack&&p.jack&&!p.oars&&!p.small)flags.push([...three(p.jack[0]),size*.6,flown(spec.jack),3])
   }
   const [model,scale]=steel?[spec.kind]:M.modelOf[M.formOf(ship)],at=[0,0,0],straight=[0,0,0,1]
   const row=steel?[...at,0,...straight,0,0,0,0]:[...at,(spec.nation||0)+scale/2,...straight,

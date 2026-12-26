@@ -109,7 +109,7 @@ function submarine(kit,c,detail){
       if(c.saw)using({kind:0,colour:grey},()=>{spar(peak,[X(.982),top(.982)+.05,0],.07);for(const s of [1,-1])spar(peak,[X(.9),top(.9),s*.35],.05);spar(peak,[X(.934),top(.934),0],.05);using({colour:black},()=>{for(let i=1;i<9;i++){const q=i/9,x=mix(peak[0],X(.982),q),u=mix(peak[1],top(.982),q);face([[x-.12,u+.05,0],[x,u+.26,0],[x+.12,u+.02,0]],null,[0,0,1])}})})
     }
   }
-  if(c.points.ensign){const [a,b]=c.points.ensign;using({colour:grey},()=>spar([a,b-3.3,0],[a,b+.1,0],.035,.03,5))}
+  if(c.points.ensign){const [a,b]=c.points.ensign;using({colour:grey},()=>spar([a,b-2.75,0],[a,b+.6,0],.035,.03,5))}
   // Guns on deck: place, length of the barrel, 1 forward or -1 aft
   for(const [p,reach,d=1] of c.guns||[]){const x=X(p),f=top(p);using({kind:0,colour:[.13,.137,.142]},()=>{tube(x,0,.62,.62,f-.05,f+.12,{n:14});tube(x,0,.36,.3,f,f+.85,{n:12});box(x-d*.1,f+.8,0,1.25,.42,.5,.12);spar([x+d*.4,f+1.05,0],[x+d*reach*.55,f+1.09,0],.14,.11);spar([x+d*reach*.55,f+1.09,0],[x+d*reach,f+1.14,0],.09,.07);spar([x-d*1,f+1.02,0],[x+d*.4,f+1.05,0],.17);if(detail)for(const s of [1,-1]){spar([x,f+.95,s*.3],[x-d*.75,f+.75,s*.62],.05);tube(x-d*.3,s*.55,.12,.12,f+.9,f+1.1,{n:8})}})}
   // Mine shafts under round lids
@@ -124,7 +124,7 @@ function submarine(kit,c,detail){
 const boat=(L,B,deep,high,front,more)=>{
   const c={draw:submarine,small:1,L,B,deep,high,front,form:seven,broad:1,slots:[[.08,.93,.62,.34,.55]],deck:[[0,high]],mounts:[],...more},x=(front-.5)*L,tall=c.form.round?c.tower[2]:3.35,top=high+tall,back=c.garden?c.garden.at(-1)[0]+c.garden.at(-1)[1]*1.25:3.4*(c.wide||1)
   // The hull has its own half breadths of the deck, the name `deck` belongs to the ships
-  c.points={height:top+2,deck:high,small:true,german:true,low:true,masts:[[x-1,top+1.6],[x-2,top+1],[x-2,top+1]],ensign:c.form.round?[-.445*L,3.2]:[x-back,top+2-(c.garden?.at(-1)[3]||0)],staff:[-.445*L,high+1.6],jack:[[x,top],[x,top]],funnels:[]}
+  c.points={height:top+2,deck:high,small:true,german:true,low:true,masts:[[x-1,top+1.6],[x-2,top+1],[x-2,top+1]],flag:1,ensign:c.form.round?[-.445*L,2.65]:[x-back,top+1.45-(c.garden?.at(-1)[3]||0)],staff:[-.445*L,high+1.6],jack:[[x,top],[x,top]],funnels:[]}
   return c
 }
 const garden=(r=1.25,at=5.2)=>[[at,r,r,0,'c20']],flak=(k=1)=>[[6.3*k,2.1*k,1.75*k,0,'twins'],[9.7*k,1.6*k,1.5*k,.75,'c37']]

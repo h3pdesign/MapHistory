@@ -973,7 +973,9 @@ float3 inHaze(float3 c,float3 world){
 
 void paint(){
   float u=position.x+.5,s=iAt.w,blow=clamp(.55+light_.uSwell*.22,0.,1.);
-  float2 dir=light_.uWind,side=float2(-dir.y,dir.x);
+  // The fraction of the cell holds a direction of its own, see streaming(); without one the flag follows the wind.
+  float own=fract(iWhat.x+.001),turn=(own-.021)/.45*6.283185;
+  float2 dir=own>.01?float2(cos(turn),sin(turn)):light_.uWind,side=float2(-dir.y,dir.x);
   float w=u*7.-light_.uTime*(4.+light_.uSwell)+iWhat.y;
   float sway=sin(w)*.13*u*s,sway2=cos(w)*.9*u;
   float3 p=iAt.xyz+float3(dir.x,0.,dir.y)*u*s*1.5*mix(.8,1.,blow)+float3(side.x,0.,side.y)*sway;
