@@ -167,7 +167,7 @@ function plainSail(kit,[a,b,c,d],{colour,map=PLAIN,belly=.09}){
   kit.using({kind:CLOTH,colour},()=>kit.sheet(12,12,point,map))
 }
 function flagAt(kit,[x,y,z],size,map,pole){
-  kit.using({kind:CLOTH,colour:[1,1,1]},()=>kit.sheet(16,6,(u,v)=>[x+WIND[0]*u*size*1.5,y-v*size-u*u*size*.16,z+WIND[2]*u*size*1.5+Math.sin(u*7.5)*size*.13*u],map))
+  kit.using({kind:CLOTH,colour:[1,1,1]},()=>kit.sheet(16,6,(u,v)=>[x-.99*u*size*1.5,y-v*size-u*u*size*.16,z-.12*u*size*1.5+Math.sin(u*7.5)*size*.13*u],map))
   if(pole)kit.using({kind:WOOD,colour:pine},()=>kit.spar([x,y-pole,z],[x,y+.12*size,z],Math.max(.025,size*.035)))
 }
 function funnel(kit,x,y0,y1,l,w,{colour='#d9b45a',top='#22201f',band,rake=0}){

@@ -4,7 +4,7 @@ import {seaLight,common,shade,finish} from './seaLight.js'
 import {shipYard,pointsOf,lookOf,formOf,ownKind} from './shipModel.js'
 import {isSteel,steelYard,steelPoints} from './steelShip.js'
 import {isOared} from './oaredShip.js'
-import {flagLocker,flagOf} from './seaView.js'
+import {flagLocker,flagOf,streaming} from './seaView.js'
 import {modelKit,tint,WOOD,METAL} from './modelKit.js'
 import {voyageModel} from './voyageModels.js'
 import {linerModel} from './linerModels.js'
@@ -107,6 +107,8 @@ function plateTexture(text,sub){
   const texture=new T.CanvasTexture(canvas);texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=8
   return texture
 }
+/** Where the flags of all models stream: aft along the ship, a little to the lee side. */
+export const AFT=[-.99,-.12]
 function modelOfSpec(spec,{scene,light}){
   const q=new T.Quaternion(),flat={x:0,y:0,z:0,q}
   if(spec.model!=='battle'){
@@ -119,12 +121,12 @@ function modelOfSpec(spec,{scene,light}){
     return {length:v.length,beam:v.beam,wide:v.wide,box,dry:v.dry,casters:()=>[mesh],update(){},dispose(){v.mesh.dispose();v.lines?.dispose();mesh.material.dispose();lines&&lines.material.dispose();side.dispose();cloth.dispose()}}
   }
   const yard=shipYard(scene,light,1),flags=flagLocker(scene,light,6),steel=isSteel(spec.kind)&&steelYard(scene,light,1,yard.view,yard.shadowView)
-  const ship=spec.own?{kind:ownKind(formOf(spec),spec.own)}:{kind:spec.kind,hull:spec.hull},p=steel?steelPoints(spec.kind):pointsOf(formOf(ship)),cell=flagOf[spec.flag],jack=flagOf[spec.jack]
+  const ship=spec.own?{kind:ownKind(formOf(spec),spec.own)}:{kind:spec.kind,hull:spec.hull},p=steel?steelPoints(spec.kind):pointsOf(formOf(ship)),flown=name=>name in flagOf?streaming(flagOf[name],...AFT):undefined,cell=flown(spec.flag),jack=flown(spec.jack)
   if(steel)steel.add(spec.kind,2,{...flat,aim:0,trained:0})
   else if(isOared(spec.kind))yard.add(spec.kind,2,{...flat,nation:spec.nation||0,trim:[.3,.8,lookOf[spec.look]??0,0],fall:[0,0,0,0],top:[0,0,0,1],set:p.sails?[1,1,0,p.oars?.3:0]:[1,0,0,p.oars?.3:0]})
   else yard.add(formOf(ship),2,{...flat,nation:spec.nation||0,trim:[.32,.85,lookOf[spec.look]??0,0],fall:[0,0,0,0],top:[0,0,0,.9],set:[1,1,1,0]})
   yard.end();steel&&steel.end()
-  const three=v=>[v[0],v[1],v[2]||0],size=steel?(p.small?2.4:4.6):p.length*.1
+  const three=v=>[v[0],v[1],v[2]||0],size=steel?p.flag:p.length*.1
   flags.begin();if(cell!==undefined){
     flags.add(three(p.oars?p.tower||p.ensign:p.ensign),p.oars&&!p.sails?3:size,cell,1);if(p.oars&&p.masts[1])flags.add([p.masts[1][0],p.masts[1][1]+.4,0],2,cell,2)
     if(jack!==undefined&&p.jack&&!p.oars&&!p.small)flags.add(three(p.jack[0]),size*.6,jack,3)

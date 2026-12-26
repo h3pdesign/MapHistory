@@ -80,6 +80,12 @@ test('the Kriegsmarine is complete by the lists of data/kriegsmarine.txt',()=>{
   for(const s of list)assert.ok(past[s.id]?.length,s.id)
   assert.ok(ships['u-47'].fate[0].includes('1941')&&ships.bismarck&&ships.tirpitz&&ships['scharnhorst-1936'])
 })
+test('the war ensign of 1935 stands only on ships of the Kriegsmarine that came into service',()=>{
+  const {classes}=read('details.json'),flagOf=s=>({...ships[s.id],...classes[ships[s.id].as]}).model.flag
+  for(const s of index)if(flagOf(s)==='german1938')assert.ok(s.c==='germany'&&(s.z||1945)>1935,s.id)
+  assert.equal(flagOf(index.find(s=>s.n[0]==='Seydlitz'&&s.y>1919)),undefined)
+  assert.equal(flagOf(index.find(s=>s.n[0]==='Seydlitz'&&s.y<1919)),'germanWar')
+})
 test('events and themes of the ships exist in the history',()=>{
   const history=name=>JSON.parse(readFileSync(new URL(`../public/history/${name}.json`,import.meta.url),'utf8'))
   const keys=new Set(history('manifest').pages.flatMap((_,i)=>history('index-'+i)).map(r=>r[0]+' '+r[9])),{events,onMap}=read('details.json')

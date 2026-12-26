@@ -186,8 +186,14 @@ function flagSheet(){
     for(const [a,b] of [[0,1],[1,0],[0,-1],[-1,0]]){c.beginPath();for(const [u,v] of [[-4,0],[-10,-24],[10,-24],[4,0]])c.lineTo(36+u*b-v*a,34+u*a+v*b);c.fill()}})
   // Kingdom of Italy, 1861: tricolour with the shield of Savoy
   cell(28,()=>{fill('#2c7a45',0,0,W/3,H);fill(white,W/3,0,W/3,H);fill(red,W*2/3,0,W/3+1,H);shield('#1c3f8f',W/2,H/2,62,76);shield(red,W/2,H/2,52,66);fill(white,W/2-7,H/2-33,14,64);fill(white,W/2-26,H/2-12,52,14)})
-  // German war ensign of 1938 without its emblem
-  cell(29,()=>{fill(red,0,0,W,H);const x=W*.42,y=H/2;fill(white,0,y-15,W,30);fill(white,x-15,0,30,H);fill('#111',0,y-9,W,18);fill('#111',x-9,0,18,H);fill(white,0,y-5,W,2);fill(white,0,y+3,W,2);fill(white,x-5,0,2,H);fill(white,x+3,0,2,H);c.fillStyle=white;c.beginPath();c.arc(x,y,36,0,7);c.fill()})
+  // War ensign of the Kriegsmarine, 7 November 1935 to 1945, as it was, in the form of 1938. Only for ships that flew it, see docs/ships.md.
+  cell(29,()=>{fill(red,0,0,W,H);const x=W*.42,y=H/2,black='#111',disc=(r,colour)=>{c.fillStyle=colour;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+    disc(45,white);disc(42.5,black)
+    for(const [w,colour] of [[15,white],[12.5,black],[10.5,white],[8,black]]){fill(colour,0,y-w,W,w*2);fill(colour,x-w,0,w*2,H);if(w===10.5)disc(40,white)}
+    disc(38,white)
+    c.fillStyle=black;c.beginPath();for(let k=0;k<4;k++)for(const [u,v] of [[-.5,-2.5],[2.5,-2.5],[2.5,-1.5],[.5,-1.5],[.5,-.5]]){const a=k*Math.PI/2+Math.PI/4,r=9.4;c.lineTo(x+r*(u*Math.cos(a)-v*Math.sin(a)),y+r*(u*Math.sin(a)+v*Math.cos(a)))}c.fill()
+    // The Iron Cross in the canton
+    for(const [grow,colour] of [[2.5,white],[0,black]]){c.fillStyle=colour;for(const [a,b] of [[0,1],[1,0],[0,-1],[-1,0]]){c.beginPath();for(const [u,v] of [[-3-grow,0],[-9-grow,-22-grow],[9+grow,-22-grow],[3+grow,0]])c.lineTo((x-15)/2+u*b-v*a,(y-15)/2+u*a+v*b);c.fill()}}})
   // 48 stars, 1912 to 1959
   cell(30,()=>{fill(white,0,0,W,H);for(let k=0;k<13;k+=2)fill(red,0,k*H/13,W,H/13+.5);const w=W*.42,h=H*7/13;fill(blue,0,0,w,h);c.fillStyle=white
     for(let k=0;k<48;k++){const x=w*(k%8+.5)/8,y=h*(Math.floor(k/8)+.5)/6;c.beginPath();for(let q=0;q<10;q++){const a=q*Math.PI/5-Math.PI/2,r=q%2?2:5;c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}c.fill()}})
@@ -215,6 +221,8 @@ function flagSheet(){
   texture.colorSpace=T.SRGBColorSpace
   return texture
 }
+/** The number of a flag that streams towards x, z whatever the wind: its cell, and in the fraction the direction. */
+export const streaming=(cell,x,z)=>cell+.02+.45*(((Math.atan2(z,x)/Math.PI/2)%1+1)%1)
 export function flagLocker(scene,light,most){
   const g=new T.InstancedBufferGeometry(),plane=new T.PlaneGeometry(1,1,14,5)
   for(const k of ['position','uv'])g.setAttribute(k,plane.attributes[k])
@@ -228,7 +236,9 @@ attribute vec4 iAt;attribute vec2 iWhat;varying vec2 vUv2;varying vec3 vWorld,vN
 ${common}
 void main(){
   float u=position.x+.5,s=iAt.w,blow=clamp(.55+uSwell*.22,0.,1.);
-  vec2 dir=uWind,side=vec2(-dir.y,dir.x);
+  // The fraction of the cell holds a direction of its own, see streaming(); without one the flag follows the wind.
+  float own=fract(iWhat.x+.001),turn=(own-.021)/.45*6.283185;
+  vec2 dir=own>.01?vec2(cos(turn),sin(turn)):uWind,side=vec2(-dir.y,dir.x);
   float w=u*7.-uTime*(4.+uSwell)+iWhat.y;
   float sway=sin(w)*.13*u*s,sway2=cos(w)*.9*u;
   vec3 p=iAt.xyz+vec3(dir.x,0.,dir.y)*u*s*1.5*mix(.8,1.,blow)+vec3(side.x,0.,side.y)*sway;
@@ -715,10 +725,11 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
         const {aim,k}=train(s.i,t,dt,jumped)
         steel.add(ship.kind,d<750&&visible&&(detail===2||fine-->0)?2:d<(phone?1500:2600)?1:0,{x:s.x,y:s.y,z:s.z,q:s.q,aim,trained:k,damage:Math.min(1,harm(s.i,t)*1.6)})
         if(d<4200){
-          const colours=flagOf[ensigns[ship.army]],seed=s.i*1.7,size=p.small?2.4:4.6
-          flags.add(local(s,p.ensign),size,colours,seed)
-          if(d<1500&&!p.small&&colours===flagOf.white)flags.add(local(s,p.jack[0]),size*.6,flagOf[jack],seed+1)
-          if(ship.flag)flags.add(local(s,[p.masts[ship.flag==='Admiral'?1:0][0],p.masts[ship.flag==='Admiral'?1:0][1]+.6]),size*.7,colours===flagOf.white?flagOf.george:colours,seed+3)
+          // A ship under steam makes her own wind, so her flags stream aft unless she lies still.
+          const colours=flagOf[ensigns[ship.army]],seed=s.i*1.7,size=p.flag,go=1.8*way(s.i,t),flown=cell=>streaming(cell,u.uWind.value.x-Math.sin(s.h*rad)*go,u.uWind.value.y+Math.cos(s.h*rad)*go)
+          flags.add(local(s,p.ensign),size,flown(colours),seed)
+          if(d<1500&&!p.small&&colours===flagOf.white)flags.add(local(s,p.jack[0]),size*.6,flown(flagOf[jack]),seed+1)
+          if(ship.flag)flags.add(local(s,[p.masts[ship.flag==='Admiral'?1:0][0],p.masts[ship.flag==='Admiral'?1:0][1]+.6]),size*.7,flown(colours===flagOf.white?flagOf.george:colours),seed+3)
         }
         continue
       }

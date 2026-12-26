@@ -212,7 +212,7 @@ const history={},classes=[]
     const [name,yard,launched,commissioned,fate,older]=cells(line),[link,since]=older?.split(' ')||[],year=launched||commissioned||/took (\d{4})/.exec(fate)?.[1]
     if(yard&&!yards.has(yard)||!year)fail('Cannot read: '+line)
     if(group.w)group.arms??=arms.push({y:+(commissioned||year).slice(0,4),s:sources.get(group.book),w:group.w})-1
-    const id=used.has(slug(name))?slug(name)+'-'+(since||year.slice(0,4)):slug(name),model={model:'battle',kind:group.form,flag:'german1938'}
+    const id=used.has(slug(name))?slug(name)+'-'+(since||year.slice(0,4)):slug(name),unused=!commissioned&&/^(never|ussr)\b/.test(fate),model={model:'battle',kind:group.form,...!unused&&{flag:'german1938'}}
     const rows=[],row=(date,text,book)=>{if(date)rows.push([date,...text,'navy-'+book])},see=[sources.get(group.book)],steps=[]
     if(launched)row(launched,common.launch,/^U \d/.test(name)?'np':group.book)
     if(commissioned)row(commissioned,common.commission,/^U \d/.test(name)?'np':group.book)
@@ -228,9 +228,11 @@ const history={},classes=[]
     }
     const told=steps.map(([text,date])=>text.map((t,i)=>t+(date&&!date.includes('..')?', '+say(date,i):''))),first=steps.find(([text])=>text!==ends.took),taken=steps.find(([text])=>text===ends.took),y=+(since||(commissioned||taken?.[1]||year).slice(0,4)),z=Math.min(1945,+(first?.[1]||'1945').slice(0,4))
     // What all ships of a class share stands once, see `classes` in src/shipRegister.js.
-    group.as??=classes.push({type:group.type,kind:group.text,arms:group.arms,steel:true,...approximate.has(group.form)&&{typical:1},...group.size&&{size:group.size},...group.crew&&{crew:group.crew},rig:group.rig,model})-1
+    // Ships that never came into service never flew the ensign and form a class of their own.
+    const as=unused?'idle':'as'
+    group[as]??=classes.push({type:group.type,kind:group.text,arms:group.arms,steel:true,...approximate.has(group.form)&&{typical:1},...group.size&&{size:group.size},...group.crew&&{crew:group.crew},rig:group.rig,model})-1
     add(id,{n:[name,name],c:'germany',k:group.kind,y,z:z>y&&z,p:pictureOf(model)},{built:[launched?+launched.slice(0,4):'',...yard?yards.get(yard):[]],fate:told.length&&[0,1].map(i=>told.map(t=>t[i]).join('; ')),see,link})
-    details[id].as=group.as
+    details[id].as=group[as]
     // A captured ship was taken over or raised before she was commissioned.
     history[id]=taken||steps[0]?.[0]===ends.raised?rows.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0):rows
   }
