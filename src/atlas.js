@@ -657,6 +657,8 @@ export function createAtlas(){
     else if(!turning){clearTimeout(rest);rest=0}
     if(!turning)turner.drop()
     scene=view
+    if(historical&&!view.city)chronicle.moon.follow(view)
+    else chronicle?.moon.leave()
     // On the way to the other section its sheet is not known yet.
     const relief=picture=>paint?.({w,h,dpr,globe,lon,lat,turned,projection,blend:layer||requested!==historical?0:blend,tilt,gain:Number(gain.value),tone:historical?tone.globe:null,dim:historical&&tone.dim||1,picture})
     if(!turning)relief()

@@ -1,0 +1,443 @@
+# Moon missions, first satellites and Mercury flights for the section #moon. scripts/moon.py builds public/moon from it.
+# @ key|longitude latitude|English|German|years|English text|German text                       a launch site ("start base")
+# = id|group|English name|German name|launched|arrived or landed|ended|base|rocket|craft|latitude longitude or -|outcome|source name|source address
+#   group: walk (people on the Moon), round (people around the Moon), rover, sample, lander, probe, crash, satellite, vostok, mercury
+#   times are UTC. outcome: ok, partly, lost
+# t English|German                 one line below the name
+# p English|German                 the story
+# c names, separated by ;          the crew, commander first
+# f English|German|value|German value
+# o perigee km|apogee km|inclination|turns        an orbit around the Earth
+# w longitude latitude             where it came down on Earth
+# s longitude latitude|English|German            a place at the landing site; r crater|...|diameter in km
+# r English|German|lon lat, lon lat, ...         a way on the Moon, drawn by hand between the stations. "a17:3,-0" takes ways of the survey by Haase et al. (2019), - backwards
+# e year|title of the event in data/chronology-*.txt that tells of it already; without this line scripts/moon.py writes one
+# n number of the picture at images.nasa.gov
+@ tyuratam|63.3422 45.9203|Baikonur, site 1|Baikonur, Startplatz 1|1957-2019|The oldest launch pad for flights into orbit. Sputnik, Laika and Yuri Gagarin started here, and the first probes to reach the Moon. The last launch was in 2019.|Die älteste Startrampe für Flüge in die Umlaufbahn. Hier starteten Sputnik, Laika und Juri Gagarin und die ersten Sonden, die den Mond erreichten. Der letzte Start war 2019.
+@ proton|62.9850 46.0710|Baikonur, site 81|Baikonur, Startplatz 81|1965-today|Pads for the heavy Proton rocket. The Soviet Union sent its Moon rovers and the later sample return probes from here.|Rampen der schweren Proton-Rakete. Von hier schickte die Sowjetunion ihre Mondautos und die späteren Sonden für Bodenproben los.
+@ lc5|-80.5733 28.4394|Cape Canaveral, pad 5|Cape Canaveral, Rampe 5|1956-1961|Ham the chimpanzee, Alan Shepard and Virgil Grissom started here on Redstone rockets.|Der Schimpanse Ham, Alan Shepard und Virgil Grissom starteten hier auf Redstone-Raketen.
+@ lc14|-80.5469 28.4911|Cape Canaveral, pad 14|Cape Canaveral, Rampe 14|1957-1966|The Atlas rockets of the four Mercury flights into orbit stood here. John Glenn was the first.|Hier standen die Atlas-Raketen der vier Mercury-Flüge in die Umlaufbahn. John Glenn war der Erste.
+@ lc26|-80.5714 28.4443|Cape Canaveral, pad 26|Cape Canaveral, Rampe 26|1957-1963|Explorer 1 left the Earth from here. Today the pad belongs to a museum.|Von hier verließ Explorer 1 die Erde. Heute gehört die Rampe zu einem Museum.
+@ lc18|-80.5623 28.4495|Cape Canaveral, pad 18|Cape Canaveral, Rampe 18|1957-1967|The pad of the Vanguard rockets. The first try with a satellite ended in a ball of fire in December 1957.|Die Rampe der Vanguard-Raketen. Der erste Versuch mit einem Satelliten endete im Dezember 1957 in einem Feuerball.
+@ lc12|-80.5420 28.4806|Cape Canaveral, pad 12|Cape Canaveral, Rampe 12|1958-1967|Atlas rockets with an Agena upper stage carried the Ranger probes to the Moon from here.|Atlas-Raketen mit einer Agena-Oberstufe brachten von hier die Ranger-Sonden zum Mond.
+@ lc36|-80.5378 28.4715|Cape Canaveral, pad 36|Cape Canaveral, Rampe 36|1962-2005|The seven Surveyor landers started here on Atlas-Centaur rockets.|Die sieben Surveyor-Landesonden starteten hier auf Atlas-Centaur-Raketen.
+@ lc39a|-80.6041 28.6083|Kennedy Space Center, pad 39A|Kennedy Space Center, Rampe 39A|1967-today|Every crew that landed on the Moon left the Earth from this pad. Later the space shuttles used it, and today SpaceX does.|Jede Besatzung, die auf dem Mond landete, verließ die Erde von dieser Rampe. Später nutzten sie die Space Shuttles, heute SpaceX.
+@ lc39b|-80.6209 28.6272|Kennedy Space Center, pad 39B|Kennedy Space Center, Rampe 39B|1969-today|Apollo 10 started here, later space shuttles and now the Moon rocket of the Artemis programme.|Hier startete Apollo 10, später Space Shuttles und heute die Mondrakete des Artemis-Programms.
+@ slc40|-80.5772 28.5620|Cape Canaveral, pad 40|Cape Canaveral, Rampe 40|1965-today|Falcon 9 rockets have carried private and Israeli landers to the Moon from here.|Falcon-9-Raketen brachten von hier private und israelische Mondlander auf den Weg.
+@ xichang|102.0270 28.2460|Xichang|Xichang|1984-today|China's base in the hills of Sichuan. Chang’e 3 and Chang’e 4 started here.|Chinas Startplatz in den Bergen von Sichuan. Chang’e 3 und Chang’e 4 starteten hier.
+@ wenchang|110.9511 19.6144|Wenchang|Wenchang|2016-today|China's newest base lies on the island of Hainan. The heavy Long March 5 with Chang’e 5 and 6 needs the sea route, because its stages are too wide for the railway.|Chinas neuester Startplatz liegt auf der Insel Hainan. Die schwere Langer Marsch 5 mit Chang’e 5 und 6 kommt über das Meer, weil ihre Stufen für die Eisenbahn zu breit sind.
+@ sriharikota|80.2304 13.7199|Sriharikota|Sriharikota|1971-today|India's launch base on an island in the Bay of Bengal. All three Chandrayaan missions started here.|Indiens Startplatz auf einer Insel am Golf von Bengalen. Alle drei Chandrayaan-Missionen starteten hier.
+@ tanegashima|130.9775 30.4009|Tanegashima|Tanegashima|1975-today|Japan's launch base stands on the coast of a southern island. SLIM started here.|Japans Startplatz liegt an der Küste einer südlichen Insel. SLIM startete hier.
+@ vostochny|128.3340 51.8840|Vostochny|Wostotschny|2016-today|Russia's new base in the far east. Luna 25 started here in 2023.|Russlands neuer Startplatz im Fernen Osten. Hier startete 2023 Luna 25.
+
+= sputnik1|satellite|Sputnik 1|Sputnik 1|1957-10-04 19:28|1957-10-04|1958-01-04|tyuratam|r7|sputnik1|-|ok|NASA. Sputnik 1|https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1957-001B
+t The first satellite of the Earth|Der erste Satellit der Erde
+e 1957|Sputnik circles the Earth
+p A polished ball with four aerials circles the Earth in 96 minutes and sends its beeps for three weeks. Radio amateurs everywhere can hear them. The race into space has begun. In January 1958 Sputnik burns up in the air.|Eine polierte Kugel mit vier Antennen umkreist die Erde in 96 Minuten und piept drei Wochen lang. Funkamateure auf der ganzen Welt können sie hören. Der Wettlauf ins All hat begonnen. Im Januar 1958 verglüht Sputnik in der Luft.
+f Weight|Gewicht|83.6 kg|83,6 kg
+f Size|Größe|58 cm across|58 cm Durchmesser
+o 215|939|65.1|3
+= sputnik2|satellite|Sputnik 2|Sputnik 2|1957-11-03 02:30|1957-11-03|1958-04-14|tyuratam|r7|sputnik2|-|ok|NASA. Sputnik 2|https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1957-002A
+t Laika, the first animal in orbit|Laika, das erste Tier in der Umlaufbahn
+e 1957|Laika flies into orbit
+p The dog Laika flies in a cabin on top of the rocket stage. No return is planned. She dies within hours, because the cabin grows too hot. This only becomes known in 2002.|Die Hündin Laika fliegt in einer Kabine an der Spitze der Raketenstufe. Eine Rückkehr ist nicht vorgesehen. Sie stirbt nach wenigen Stunden, weil die Kabine zu heiß wird. Bekannt wird das erst 2002.
+f Weight|Gewicht|508 kg|508 kg
+o 212|1660|65.3|3
+= explorer1|satellite|Explorer 1|Explorer 1|1958-02-01 03:48|1958-02-01|1970-03-31|lc26|juno|explorer1|-|ok|NASA. Explorer 1|https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1958-001A
+t The first American satellite|Der erste amerikanische Satellit
+e 1958|Explorer 1, the first US satellite
+p Four months after Sputnik the United States follow. The slim satellite carries a counter for cosmic rays by James Van Allen. It finds the belts of radiation around the Earth that bear his name.|Vier Monate nach Sputnik ziehen die USA nach. Der schlanke Satellit trägt ein Zählgerät von James Van Allen für kosmische Strahlung. Es entdeckt die Strahlungsgürtel der Erde, die heute seinen Namen tragen.
+f Weight|Gewicht|14 kg|14 kg
+f Length|Länge|2 m|2 m
+o 358|2550|33.2|3
+n PIA04601
+= vanguard1|satellite|Vanguard 1|Vanguard 1|1958-03-17 12:15|1958-03-17||lc18|vanguard|vanguard1|-|ok|NASA. Vanguard 1|https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1958-002B
+t The oldest object still in orbit|Das älteste Objekt, das noch kreist
+p The ball is as large as a grapefruit and the first satellite with solar cells. Its path shows that the Earth is slightly pear-shaped. It fell silent in 1964, but it will circle the Earth for centuries.|Die Kugel ist so groß wie eine Grapefruit und der erste Satellit mit Solarzellen. Ihre Bahn zeigt, dass die Erde ein wenig birnenförmig ist. Seit 1964 schweigt sie, doch sie wird die Erde noch Jahrhunderte umkreisen.
+f Weight|Gewicht|1.5 kg|1,5 kg
+o 654|3969|34.3|3
+n 9139356
+
+= vostok1|vostok|Vostok 1|Wostok 1|1961-04-12 06:07|1961-04-12|1961-04-12 07:55|tyuratam|vostok|vostok|-|ok|NASA. Vostok 1|https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1961-012A
+t The first human in space|Der erste Mensch im All
+e 1961|Yuri Gagarin, first human in space
+p Yuri Gagarin circles the Earth once. The flight is controlled from the ground, and the code for the manual control lies in an envelope. He leaves the capsule seven kilometres up and lands by parachute near the Volga after 108 minutes.|Juri Gagarin umkreist die Erde einmal. Der Flug wird vom Boden gesteuert, der Code für die Handsteuerung liegt in einem Umschlag. In sieben Kilometern Höhe verlässt er die Kapsel und landet nach 108 Minuten am Fallschirm nahe der Wolga.
+c Yuri Gagarin
+o 169|315|65.0|1
+w 45.997 51.271
+= ham|mercury|Mercury-Redstone 2|Mercury-Redstone 2|1961-01-31 16:55|1961-01-31|1961-01-31 17:12|lc5|redstone|mercury|-|ok|NASA. Mercury-Redstone 2|https://www.nasa.gov/image-article/ham-first-great-ape-space/
+t Ham the chimpanzee tests the capsule|Der Schimpanse Ham testet die Kapsel
+p Ham pulls levers on signal and shows that work is possible in weightlessness. The rocket burns too long, and he flies higher and farther than planned. He comes back healthy and lives until 1983.|Ham zieht auf Zeichen Hebel und zeigt, dass man in der Schwerelosigkeit arbeiten kann. Die Rakete brennt zu lange, und er fliegt höher und weiter als geplant. Er kommt gesund zurück und lebt bis 1983.
+c Ham
+o 0|253|0|0
+w -73.5 27.5
+n S63-18198
+= freedom7|mercury|Freedom 7|Freedom 7|1961-05-05 14:34|1961-05-05|1961-05-05 14:49|lc5|redstone|mercury|-|ok|NASA. Mercury crewed flights summary|https://www.nasa.gov/missions/project-mercury/mercury-crewed-flights-summary
+t The first American in space|Der erste Amerikaner im All
+e 1961|First American in space
+p Alan Shepard rides a Redstone rocket to a height of 187 kilometres and turns his capsule by hand. After 15 minutes and 28 seconds he comes down in the Atlantic. Ten years later he walks on the Moon with Apollo 14.|Alan Shepard steigt mit einer Redstone-Rakete auf 187 Kilometer und dreht seine Kapsel von Hand. Nach 15 Minuten und 28 Sekunden wassert er im Atlantik. Zehn Jahre später geht er mit Apollo 14 über den Mond.
+c Alan Shepard
+f Duration|Dauer|15 min 28 s|15 min 28 s
+o 0|187|0|0
+w -75.88 27.23
+n s88-31376
+= libertybell7|mercury|Liberty Bell 7|Liberty Bell 7|1961-07-21 12:20|1961-07-21|1961-07-21 12:36|lc5|redstone|mercury|-|partly|NASA. Mercury crewed flights summary|https://www.nasa.gov/missions/project-mercury/mercury-crewed-flights-summary
+t The capsule that sank|Die Kapsel, die unterging
+p Virgil Grissom repeats Shepard's jump into space. After the splashdown the hatch blows open too early, and the capsule fills with water. Grissom swims free. The capsule was raised from the bottom of the ocean in 1999.|Virgil Grissom wiederholt Shepards Sprung ins All. Nach der Wasserung springt die Luke zu früh auf, und die Kapsel läuft voll. Grissom schwimmt sich frei. 1999 wurde die Kapsel vom Meeresgrund gehoben.
+c Virgil Grissom
+f Duration|Dauer|15 min 37 s|15 min 37 s
+o 0|190|0|0
+w -75.74 27.54
+n 61-mr4-48
+= friendship7|mercury|Friendship 7|Friendship 7|1962-02-20 14:47|1962-02-20|1962-02-20 19:43|lc14|atlas|mercury|-|ok|NASA. Mercury crewed flights summary|https://www.nasa.gov/missions/project-mercury/mercury-crewed-flights-summary
+t The first American in orbit|Der erste Amerikaner in der Umlaufbahn
+p John Glenn circles the Earth three times. A signal says that the heat shield is loose, so he keeps the braking rockets strapped on during the return. They burn away in glowing pieces outside his window. The signal was false.|John Glenn umkreist die Erde dreimal. Ein Signal meldet, der Hitzeschild sei locker. Deshalb bleiben die Bremsraketen bei der Rückkehr angeschnallt und verglühen in Stücken vor seinem Fenster. Das Signal war falsch.
+c John Glenn
+f Duration|Dauer|4 h 55 min|4 Std. 55 Min.
+o 161|261|32.5|3
+w -68.67 21.33
+n s62-00303
+= aurora7|mercury|Aurora 7|Aurora 7|1962-05-24 12:45|1962-05-24|1962-05-24 17:41|lc14|atlas|mercury|-|partly|NASA. Mercury crewed flights summary|https://www.nasa.gov/missions/project-mercury/mercury-crewed-flights-summary
+t Three turns and a long wait in the sea|Drei Runden und langes Warten im Meer
+p Scott Carpenter works on experiments and photographs the glowing particles that Glenn had seen. They are frost from the capsule. He lands about 400 kilometres beyond the target and waits for the ships in a raft.|Scott Carpenter macht Versuche und fotografiert die leuchtenden Teilchen, die Glenn gesehen hatte. Es ist Reif von der Kapsel. Er landet rund 400 Kilometer hinter dem Ziel und wartet im Schlauchboot auf die Schiffe.
+c Scott Carpenter
+f Duration|Dauer|4 h 56 min|4 Std. 56 Min.
+o 161|268|32.5|3
+w -63.98 19.45
+n S62-02849
+= sigma7|mercury|Sigma 7|Sigma 7|1962-10-03 12:15|1962-10-03|1962-10-03 21:28|lc14|atlas|mercury|-|ok|NASA. Mercury crewed flights summary|https://www.nasa.gov/missions/project-mercury/mercury-crewed-flights-summary
+t Six turns by the book|Sechs Runden nach Plan
+p Walter Schirra tests how little fuel a flight needs and lets the capsule drift for hours. He comes down in the Pacific in sight of the aircraft carrier that picks him up.|Walter Schirra prüft, mit wie wenig Treibstoff ein Flug auskommt, und lässt die Kapsel stundenlang treiben. Er wassert im Pazifik in Sichtweite des Flugzeugträgers, der ihn aufnimmt.
+c Walter Schirra
+f Duration|Dauer|9 h 13 min|9 Std. 13 Min.
+o 161|283|32.5|6
+w -174.47 32.07
+n s62-06160
+= faith7|mercury|Faith 7|Faith 7|1963-05-15 13:04|1963-05-15|1963-05-16 23:24|lc14|atlas|mercury|-|ok|NASA. Mercury crewed flights summary|https://www.nasa.gov/missions/project-mercury/mercury-crewed-flights-summary
+t A day and a half alone in space|Eineinhalb Tage allein im All
+p Gordon Cooper is the last American to fly alone in orbit. Near the end the electric supply fails. He lines up the capsule by the stars and the horizon, takes the time from his wristwatch and lands close to the ship.|Gordon Cooper fliegt als letzter Amerikaner allein in der Umlaufbahn. Gegen Ende fällt der Strom aus. Er richtet die Kapsel nach Sternen und Horizont aus, nimmt die Zeit von seiner Armbanduhr und landet nahe beim Schiff.
+c Gordon Cooper
+f Duration|Dauer|34 h 20 min|34 Std. 20 Min.
+o 162|267|32.5|22
+w -176.43 27.33
+n s63-07852
+
+= luna2|probe|Luna 2|Luna 2|1959-09-12 06:39|1959-09-13 21:02||tyuratam|vostok|luna2|29.1 -1.0|ok|NASA. Luna 2|https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1959-014A
+t The first object to reach the Moon|Das erste Objekt, das den Mond erreicht
+p The probe hits the plain near the crater Archimedes at about three kilometres a second. It carried two balls of small Soviet pennants. On the way it finds no magnetic field at the Moon and measures the solar wind.|Die Sonde schlägt mit rund drei Kilometern in der Sekunde nahe dem Krater Archimedes ein. An Bord waren zwei Kugeln aus kleinen sowjetischen Wimpeln. Unterwegs misst sie den Sonnenwind und findet am Mond kein Magnetfeld.
+= luna3|probe|Luna 3|Luna 3|1959-10-04 00:43|1959-10-07 03:30|1959-10-22|tyuratam|vostok|luna3|-|ok|NASA. Luna 3|https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1959-008A
+t The first pictures of the far side|Die ersten Bilder der Rückseite
+p A camera on film photographs what nobody had ever seen. The film is developed on board and sent by radio. The pictures are blurred, yet they show that the far side has hardly any dark plains.|Eine Kamera mit Film nimmt auf, was noch nie jemand gesehen hat. Der Film wird an Bord entwickelt und per Funk gesendet. Die Bilder sind unscharf, zeigen aber, dass es auf der Rückseite kaum dunkle Ebenen gibt.
+= ranger7|probe|Ranger 7|Ranger 7|1964-07-28 16:50|1964-07-31 13:25||lc12|atlasagena|ranger|-10.6340 -20.6770|ok|NASA. Ranger 7|https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1964-041A
+t The Moon from close up|Der Mond aus der Nähe
+p After six failures a Ranger probe works. In the last 17 minutes before it crashes it sends 4,308 pictures, a thousand times sharper than those of telescopes. The plain is later named the Known Sea.|Nach sechs Fehlschlägen gelingt der Flug einer Ranger-Sonde. In den letzten 17 Minuten vor dem Aufschlag sendet sie 4.308 Bilder, tausendmal schärfer als die der Fernrohre. Die Ebene heißt seitdem Bekanntes Meer.
+n PIA02975
+= luna9|lander|Luna 9|Luna 9|1966-01-31 11:41|1966-02-03 18:45|1966-02-06|tyuratam|molniya|luna9|7.13 -64.37|ok|NASA. Luna 9|https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1966-006A
+t The first soft landing|Die erste weiche Landung
+p A ball of about 100 kilograms is thrown off just above the ground and opens like a flower. It sends the first pictures from the surface and proves that a lander does not sink into deep dust. An observatory in England picks up the signals and prints them first.|Eine Kugel von rund 100 Kilogramm wird knapp über dem Boden abgeworfen und öffnet sich wie eine Blüte. Sie sendet die ersten Bilder von der Oberfläche und beweist, dass ein Lander nicht im Staub versinkt. Eine Sternwarte in England fängt die Signale auf und druckt sie zuerst.
+f Accuracy of the place|Genauigkeit des Ortes|a few dozen km|einige Dutzend km
+= luna10|probe|Luna 10|Luna 10|1966-03-31 10:47|1966-04-03 18:44|1966-05-30|tyuratam|molniya|luna10|-|ok|NASA. Luna 10|https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1966-027A
+t The first satellite of the Moon|Der erste Satellit des Mondes
+p Luna 10 brakes into an orbit around the Moon and measures radiation, dust and gravity for 56 days. For a party congress in Moscow it plays the notes of the Internationale.|Luna 10 bremst in eine Bahn um den Mond ein und misst 56 Tage lang Strahlung, Staub und Schwerkraft. Für einen Parteitag in Moskau spielt sie die Töne der Internationale.
+= surveyor1|lander|Surveyor 1|Surveyor 1|1966-05-30 14:41|1966-06-02 06:17|1967-01-07|lc36|atlascentaur|surveyor|-2.4745 -43.3398|ok|NASA. Surveyor 1|https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1966-045A
+t The first American soft landing|Die erste weiche Landung der USA
+p Surveyor 1 brakes with rockets all the way down and stands on three legs. It sends more than 11,000 pictures. The feet press only a few centimetres into the soil, so a crew can land too.|Surveyor 1 bremst bis zum Boden mit Raketen und steht auf drei Beinen. Sie sendet mehr als 11.000 Bilder. Die Füße drücken sich nur wenige Zentimeter in den Boden, also können auch Menschen landen.
+n PIA02976
+= luna13|lander|Luna 13|Luna 13|1966-12-21 10:17|1966-12-24 18:01|1966-12-28|tyuratam|molniya|luna9|18.87 -62.05|ok|NASA. Luna 13|https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1966-116A
+t A drill hammer tests the soil|Ein Schlagstift prüft den Boden
+p The sister of Luna 9 stretches out two arms. One fires a rod into the ground, the other measures its density with radiation.|Die Schwester von Luna 9 streckt zwei Arme aus. Der eine schießt einen Stift in den Boden, der andere misst dessen Dichte mit Strahlung.
+= surveyor3|lander|Surveyor 3|Surveyor 3|1967-04-17 07:05|1967-04-20 00:04|1967-05-04|lc36|atlascentaur|surveyor|-3.0162 -23.4180|ok|NASA. Surveyor 3|https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1967-035A
+t The lander that got visitors|Der Lander, der Besuch bekam
+p Surveyor 3 bounces twice before it stands and digs small trenches with a shovel. In November 1969 the crew of Apollo 12 lands nearby, walks over and takes its camera home.|Surveyor 3 hüpft zweimal, bevor sie steht, und gräbt mit einer Schaufel kleine Rinnen. Im November 1969 landet Apollo 12 in der Nähe. Die Astronauten gehen hinüber und nehmen ihre Kamera mit nach Hause.
+n as12-48-7121
+= surveyor5|lander|Surveyor 5|Surveyor 5|1967-09-08 07:57|1967-09-11 00:46|1967-12-17|lc36|atlascentaur|surveyor|1.4551 23.1943|ok|NASA. Surveyor 5|https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1967-084A
+t First analysis of another world|Erste Analyse einer anderen Welt
+p A small box on the ground finds that the Sea of Tranquility consists of basalt, a volcanic rock. The landing worked although the lander had lost gas on the way.|Ein kleiner Kasten am Boden stellt fest, dass das Meer der Ruhe aus Basalt besteht, einem vulkanischen Gestein. Die Landung gelang, obwohl unterwegs Gas ausgetreten war.
+= surveyor6|lander|Surveyor 6|Surveyor 6|1967-11-07 07:39|1967-11-10 01:01|1967-12-14|lc36|atlascentaur|surveyor|0.4742 -1.4275|ok|NASA. Surveyor 6|https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1967-112A
+t The first take-off from the Moon|Der erste Start vom Mond
+p A week after landing the engines fire again for two and a half seconds. The lander rises about three metres and comes down a little to the side.|Eine Woche nach der Landung zünden die Triebwerke noch einmal zweieinhalb Sekunden lang. Der Lander steigt rund drei Meter hoch und setzt ein Stück daneben wieder auf.
+= surveyor7|lander|Surveyor 7|Surveyor 7|1968-01-07 06:30|1968-01-10 01:05|1968-02-21|lc36|atlascentaur|surveyor|-40.9812 -11.5127|ok|NASA. Surveyor 7|https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1968-001A
+t Among the rocks of Tycho|Zwischen den Felsen von Tycho
+p The last Surveyor goes to the highlands beside the young crater Tycho. The ground there is poorer in iron than the dark plains. Its camera also sees two laser beams sent from the Earth.|Die letzte Surveyor fliegt ins Hochland neben dem jungen Krater Tycho. Der Boden enthält dort weniger Eisen als die dunklen Ebenen. Ihre Kamera sieht auch zwei Laserstrahlen von der Erde.
+= zond5|probe|Zond 5|Sonde 5|1968-09-14 21:42|1968-09-18 03:33|1968-09-21 16:08|proton|proton|zond|-|ok|NASA. Zond 5|https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1968-076A
+t Two tortoises fly around the Moon|Zwei Schildkröten fliegen um den Mond
+p The Soviet Union tests a spacecraft for two cosmonauts without a crew. On board are two tortoises, worms and plants. They are the first living beings to go around the Moon and come back to the Earth.|Die Sowjetunion testet ein Raumschiff für zwei Kosmonauten ohne Besatzung. An Bord sind zwei Schildkröten, Würmer und Pflanzen. Sie sind die ersten Lebewesen, die den Mond umrunden und zur Erde zurückkehren.
+w 65.55 -32.63
+
+= apollo8|round|Apollo 8|Apollo 8|1968-12-21 12:51|1968-12-24 09:59|1968-12-27 15:51|lc39a|saturnv|csm|-|ok|NASA. Apollo 8|https://www.nasa.gov/mission/apollo-8/
+t The first people at the Moon|Die ersten Menschen am Mond
+e 1968|Apollo 8 circles the Moon
+p Three men leave the Earth behind and circle the Moon ten times. On 24 December William Anders photographs the Earth as it rises over the horizon. That evening the crew reads from the Book of Genesis to a vast television audience.|Drei Männer lassen die Erde hinter sich und umkreisen den Mond zehnmal. Am 24. Dezember fotografiert William Anders, wie die Erde über dem Horizont aufgeht. Am Abend liest die Besatzung vor einem riesigen Fernsehpublikum aus der Schöpfungsgeschichte.
+c Frank Borman;James Lovell;William Anders
+f Turns around the Moon|Runden um den Mond|10|10
+w -165.02 8.13
+n as08-14-2383
+= apollo10|round|Apollo 10|Apollo 10|1969-05-18 16:49|1969-05-21 20:44|1969-05-26 16:52|lc39b|saturnv|apollo|-|ok|NASA. Apollo 10|https://www.nasa.gov/mission/apollo-10/
+t The dress rehearsal|Die Generalprobe
+p Thomas Stafford and Eugene Cernan take the lunar module Snoopy down to about 15 kilometres above the landing site of Apollo 11. They test everything but the landing itself. On the way home the crew reaches 39,897 kilometres an hour.|Thomas Stafford und Eugene Cernan fliegen mit der Mondfähre Snoopy bis auf rund 15 Kilometer an den Landeplatz von Apollo 11 heran. Sie proben alles außer der Landung selbst. Auf dem Heimweg erreicht die Besatzung 39.897 Kilometer in der Stunde.
+c Thomas Stafford;John Young;Eugene Cernan
+f Turns around the Moon|Runden um den Mond|31|31
+w -164.65 -15.03
+n as10-27-3873
+= apollo11|walk|Apollo 11|Apollo 11|1969-07-16 13:32|1969-07-20 20:17|1969-07-24 16:50|lc39a|saturnv|apollo|0.67416 23.47314|ok|NASA. Apollo 11|https://www.nasa.gov/mission/apollo-11/
+t The first people on the Moon|Die ersten Menschen auf dem Mond
+e 1969|Apollo 11 lands on the Moon
+p Neil Armstrong steers over a field of boulders and lands the module Eagle with fuel for less than a minute. He steps onto the Moon at 02:56 on 21 July, Universal Time. Buzz Aldrin follows, while Michael Collins circles above them. They set up two experiments, collect rocks and stay outside for two and a half hours.|Neil Armstrong steuert über ein Feld von Felsbrocken hinweg und landet die Fähre Eagle mit Treibstoff für weniger als eine Minute. Am 21. Juli um 02:56 Uhr Weltzeit betritt er den Mond. Buzz Aldrin folgt, während Michael Collins über ihnen kreist. Sie stellen zwei Versuche auf, sammeln Steine und bleiben zweieinhalb Stunden draußen.
+c Neil Armstrong;Michael Collins;Buzz Aldrin
+f Time outside|Zeit im Freien|2 h 31 min|2 Std. 31 Min.
+f Samples|Proben|21.5 kg|21,5 kg
+f On the surface|Auf dem Mond|21 h 36 min|21 Std. 36 Min.
+w -169.15 13.32
+s 23.47314 0.67416|Eagle|Eagle
+s 23.47315 0.67322|Seismometer|Seismometer
+s 23.47307 0.67345|Laser reflector|Laserspiegel
+r Little West|Little West|23.4756 0.6743|0.04
+r Double|Double|23.4727 0.6738|0.015
+r West|West|23.4908 0.6705|0.19
+r Walk with the experiments|Gang mit den Versuchen|23.47314 0.67416, 23.4728 0.6739, 23.47307 0.67345, 23.47315 0.67322
+r Armstrong runs to a crater|Armstrong läuft zu einem Krater|23.47314 0.67416, 23.4742 0.6741, 23.4751 0.6741
+n as11-40-5903
+= apollo12|walk|Apollo 12|Apollo 12|1969-11-14 16:22|1969-11-19 06:54|1969-11-24 20:58|lc39a|saturnv|apollo|-3.0128 -23.4219|ok|NASA. Apollo 12|https://www.nasa.gov/mission/apollo-12/
+t A visit to Surveyor 3|Besuch bei Surveyor 3
+p Lightning strikes the rocket twice after the start, but the flight goes on. Pete Conrad lands only 160 metres from the old probe Surveyor 3. He and Alan Bean walk there on their second outing and cut off the camera to study it at home.|Nach dem Start schlagen zwei Blitze in die Rakete ein, doch der Flug geht weiter. Pete Conrad landet nur 160 Meter neben der alten Sonde Surveyor 3. Beim zweiten Ausflug gehen er und Alan Bean hin und schneiden die Kamera ab, um sie zu Hause zu untersuchen.
+c Pete Conrad;Richard Gordon;Alan Bean
+f Time outside|Zeit im Freien|7 h 45 min|7 Std. 45 Min.
+f Samples|Proben|34.3 kg|34,3 kg
+w -165.15 -15.78
+s -23.4219 -3.0128|Intrepid|Intrepid
+s -23.4249 -3.0098|Experiments (ALSEP)|Messstation (ALSEP)
+s -23.4180 -3.0162|Surveyor 3|Surveyor 3
+r First outing|Erster Ausflug|-23.4219 -3.0128, -23.4232 -3.0115, -23.4249 -3.0098
+r Second outing|Zweiter Ausflug|-23.4219 -3.0128, -23.4262 -3.0130, -23.4290 -3.0165, -23.4300 -3.0195, -23.4250 -3.0190, -23.4180 -3.0162, -23.4205 -3.0140, -23.4219 -3.0128
+n AS12-48-7134
+= apollo13|round|Apollo 13|Apollo 13|1970-04-11 19:13|1970-04-15 00:21|1970-04-17 18:07|lc39a|saturnv|apollo|-|lost|NASA. Apollo 13|https://www.nasa.gov/mission/apollo-13/
+t An explosion on the way|Eine Explosion auf dem Weg
+p An oxygen tank bursts 330,000 kilometres from the Earth. The crew moves into the lunar module, swings around the Moon and flies home in cold and darkness. In the control centre others work out how to clean the air with cardboard and tape. All three come back alive.|330.000 Kilometer von der Erde entfernt platzt ein Sauerstofftank. Die Besatzung zieht in die Mondfähre um, schwingt um den Mond und fliegt in Kälte und Dunkelheit heim. Im Kontrollzentrum finden andere heraus, wie man mit Pappe und Klebeband die Luft reinigt. Alle drei kehren lebend zurück.
+c James Lovell;Jack Swigert;Fred Haise
+f Farthest from the Earth|Größte Entfernung zur Erde|400,171 km|400.171 km
+w -165.36 -21.64
+n as13-59-8500
+= apollo14|walk|Apollo 14|Apollo 14|1971-01-31 21:03|1971-02-05 09:18|1971-02-09 21:05|lc39a|saturnv|apollo|-3.64589 -17.47194|ok|NASA. Apollo 14|https://www.nasa.gov/mission/apollo-14/
+t Uphill to the Cone crater|Bergauf zum Cone-Krater
+p Alan Shepard, the first American in space, now lands at Fra Mauro. He and Edgar Mitchell pull a cart up to the Cone crater and turn back about 20 metres short of the rim without knowing it. At the end Shepard hits two golf balls.|Alan Shepard, der erste Amerikaner im All, landet nun bei Fra Mauro. Mit Edgar Mitchell zieht er einen Karren zum Cone-Krater hinauf. Rund 20 Meter vor dem Rand kehren sie um, ohne es zu wissen. Zum Schluss schlägt Shepard zwei Golfbälle.
+c Alan Shepard;Stuart Roosa;Edgar Mitchell
+f Time outside|Zeit im Freien|9 h 22 min|9 Std. 22 Min.
+f Samples|Proben|42.8 kg|42,8 kg
+w -172.65 -27.02
+s -17.47194 -3.64589|Antares|Antares
+s -17.47768 -3.64419|Experiments (ALSEP)|Messstation (ALSEP)
+s -17.4345 -3.6303|Turning point|Umkehrpunkt
+r Cone|Cone|-17.4336 -3.6248|0.333
+r Triplet|Triplet|-17.47 -3.65|0.32
+r First outing|Erster Ausflug|-17.47194 -3.64589, -17.4745 -3.6452, -17.47768 -3.64419
+r Climb to Cone|Aufstieg zum Cone|-17.47194 -3.64589, -17.4630 -3.6432, -17.4540 -3.6405, -17.4450 -3.6365, -17.4380 -3.6320, -17.4345 -3.6303, -17.4410 -3.6365, -17.4520 -3.6430, -17.4640 -3.6455, -17.47194 -3.64589
+n as14_66_09232
+= apollo15|walk|Apollo 15|Apollo 15|1971-07-26 13:34|1971-07-30 22:16|1971-08-07 20:45|lc39a|saturnv|apollorover|26.13239 3.63330|ok|NASA. Apollo 15|https://www.nasa.gov/mission/apollo-15/
+t The first car on the Moon|Das erste Auto auf dem Mond
+p David Scott and James Irwin land between high mountains and a winding valley, the Hadley Rille. With the rover they drive 28 kilometres in three days. At the crater Spur they find a piece of the oldest crust, later called the Genesis Rock. Scott also drops a hammer and a feather, and both hit the ground together.|David Scott und James Irwin landen zwischen hohen Bergen und einem gewundenen Tal, der Hadley-Rille. Mit dem Mondauto fahren sie in drei Tagen 28 Kilometer. Am Krater Spur finden sie ein Stück der ältesten Kruste, das später Genesis-Stein heißt. Scott lässt auch einen Hammer und eine Feder fallen, und beide kommen zugleich am Boden an.
+c David Scott;Alfred Worden;James Irwin
+f Time outside|Zeit im Freien|18 h 35 min|18 Std. 35 Min.
+f Driven|Gefahren|27.9 km|27,9 km
+f Samples|Proben|77.3 kg|77,3 kg
+w -158.13 26.12
+s 3.63330 26.13239|Falcon|Falcon
+s 3.62991 26.13406|Experiments (ALSEP)|Messstation (ALSEP)
+s 3.63803 26.13174|Rover today|Mondauto heute
+s 3.5991 26.0345|1 Elbow|1 Elbow
+s 3.5480 26.0010|2 St George|2 St. George
+s 3.6668 25.9845|7 Spur, Genesis Rock|7 Spur, Genesis-Stein
+s 3.6590 26.0420|4 Dune|4 Dune
+s 3.5715 26.1245|9A Hadley Rille|9A Hadley-Rille
+r Elbow|Elbow|3.5991 26.0296|0.34
+r St George|St. George|3.538 25.9633|2.42
+r Dune|Dune|3.6624 26.0368|0.38
+r Spur|Spur|3.6668 25.9819|0.084
+r Earthlight|Earthlight|3.6496 26.0608|0.2
+r Drive 1, 31 July|Fahrt 1, 31. Juli|3.63330 26.13239, 3.6200 26.1120, 3.6020 26.0800, 3.5980 26.0500, 3.5991 26.0345, 3.5700 26.0180, 3.5480 26.0010, 3.5760 26.0240, 3.6060 26.0560, 3.6260 26.1000, 3.63330 26.13239
+r Drive 2, 1 August|Fahrt 2, 1. August|3.63330 26.13239, 3.6520 26.1035, 3.6500 26.0750, 3.6680 26.0480, 3.6900 26.0100, 3.7080 25.9880, 3.6860 25.9850, 3.6668 25.9845, 3.6640 26.0150, 3.6590 26.0420, 3.6440 26.0800, 3.6400 26.1100, 3.63330 26.13239
+r Drive 3, 2 August|Fahrt 3, 2. August|3.63330 26.13239, 3.6120 26.1280, 3.5920 26.1220, 3.5715 26.1245, 3.5760 26.1300, 3.6000 26.1320, 3.6200 26.1350, 3.63330 26.13239
+n as15-88-11866
+= apollo16|walk|Apollo 16|Apollo 16|1972-04-16 17:54|1972-04-21 02:23|1972-04-27 19:45|lc39a|saturnv|apollorover|-8.9734 15.5011|ok|NASA. Apollo 16|https://www.nasa.gov/mission/apollo-16/
+t Into the highlands|Ins Hochland
+p John Young and Charles Duke are the first to explore the bright highlands. Geologists expected volcanic rock there, but almost every stone was smashed together by impacts. A telescope on the ground takes pictures of the Earth in ultraviolet light.|John Young und Charles Duke erkunden als Erste das helle Hochland. Geologen erwarteten dort vulkanisches Gestein, doch fast jeder Stein wurde durch Einschläge zusammengebacken. Ein Teleskop am Boden fotografiert die Erde im ultravioletten Licht.
+c John Young;Ken Mattingly;Charles Duke
+f Time outside|Zeit im Freien|20 h 14 min|20 Std. 14 Min.
+f Driven|Gefahren|26.7 km|26,7 km
+f Samples|Proben|95.7 kg|95,7 kg
+w -156.22 -0.72
+s 15.5011 -8.9734|Orion|Orion
+s 15.4986 -8.9759|Experiments (ALSEP)|Messstation (ALSEP)
+s 15.5037 -8.9729|Rover today|Mondauto heute
+s 15.4526 -8.9758|1 Plum|1 Plum
+s 15.5145 -9.0975|4 Stone Mountain|4 Stone Mountain
+s 15.4950 -8.8230|11 North Ray|11 North Ray
+s 15.5030 -8.8380|13 Shadow Rock|13 Shadow Rock
+r Flag|Flag|15.4491 -8.9728|0.243
+r Spook|Spook|15.4774 -8.9816|0.338
+r Palmetto|Palmetto|15.4972 -8.9218|0.76
+r Cinco|Cinco|15.5164 -9.1|0.073
+r North Ray|North Ray|15.4843 -8.8151|0.947
+r South Ray|South Ray|15.3827 -9.1493|0.695
+r Drive 1, 21 April|Fahrt 1, 21. April|15.5011 -8.9734, 15.4860 -8.9740, 15.4647 -8.9752, 15.4526 -8.9758, 15.4680 -8.9770, 15.4800 -8.9760, 15.5011 -8.9734
+r Drive 2, 22 April|Fahrt 2, 22. April|15.5011 -8.9734, 15.5040 -9.0000, 15.5080 -9.0400, 15.5120 -9.0750, 15.5145 -9.0975, 15.5110 -9.0830, 15.5060 -9.0680, 15.4890 -9.0480, 15.4920 -9.0300, 15.4970 -9.0000, 15.5011 -8.9734
+r Drive 3, 23 April|Fahrt 3, 23. April|15.5011 -8.9734, 15.5100 -8.9450, 15.5130 -8.9107, 15.5080 -8.8700, 15.5010 -8.8400, 15.4950 -8.8230, 15.5030 -8.8380, 15.5120 -8.8750, 15.5150 -8.9150, 15.5080 -8.9500, 15.5011 -8.9734
+n as16-113-18339
+= apollo17|walk|Apollo 17|Apollo 17|1972-12-07 05:33|1972-12-11 19:55|1972-12-19 19:25|lc39a|saturnv|apollorover|20.1911 30.7723|ok|NASA. Apollo 17|https://www.nasa.gov/mission/apollo-17/
+t The last people on the Moon so far|Die bisher letzten Menschen auf dem Mond
+p Eugene Cernan lands with Harrison Schmitt, a geologist, in a valley deeper than the Grand Canyon. They drive 36 kilometres and find orange soil, glass beads from an old fountain of lava. On 14 December 1972 Cernan climbs the ladder as the last person to leave the Moon.|Eugene Cernan landet mit dem Geologen Harrison Schmitt in einem Tal, das tiefer ist als der Grand Canyon. Sie fahren 36 Kilometer und finden orangefarbenen Boden, Glasperlen aus einer alten Lavafontäne. Am 14. Dezember 1972 steigt Cernan als letzter Mensch auf dem Mond die Leiter hinauf.
+c Eugene Cernan;Ronald Evans;Harrison Schmitt
+f Time outside|Zeit im Freien|22 h 4 min|22 Std. 4 Min.
+f Driven|Gefahren|35.7 km|35,7 km
+f Samples|Proben|110.5 kg|110,5 kg
+w -166.11 -17.88
+s 30.7723 20.1911|Challenger|Challenger
+s 30.7655 20.1923|Experiments (ALSEP)|Messstation (ALSEP)
+s 30.7769 20.1896|Rover today|Mondauto heute
+s 30.78653 20.15690|1 Steno|1 Steno
+s 30.53033 20.09916|2 Nansen|2 Nansen
+s 30.56556 20.17402|3 Lara|3 Lara
+s 30.62427 20.21532|4 Shorty, orange soil|4 Shorty, oranger Boden
+s 30.72611 20.18572|5 Camelot|5 Camelot
+s 30.79997 20.28993|6 Tracy's Rock|6 Tracys Felsen
+s 30.81714 20.29104|7 North Massif|7 Nordmassiv
+s 30.87753 20.27663|8 Sculptured Hills|8 Sculptured Hills
+s 30.83264 20.23141|9 Van Serg|9 Van Serg
+r Shorty|Shorty|30.6254 20.2172|0.113
+r Camelot|Camelot|30.7324 20.1947|0.61
+r Steno|Steno|30.7947 20.1465|0.52
+r Drive 1, 12 December|Fahrt 1, 12. Dezember|a17:4,5,6
+r Drive 2, 13 December|Fahrt 2, 13. Dezember|a17:3,-0,1,2
+r Drive 3, 14 December|Fahrt 3, 14. Dezember|a17:7,8
+n as17-140-21496
+
+= luna16|sample|Luna 16|Luna 16|1970-09-12 13:26|1970-09-20 05:18|1970-09-24 05:26|proton|proton|luna16|-0.5137 56.3638|ok|NASA. Luna 16|https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1970-072A
+t The first robot to bring back soil|Der erste Roboter, der Boden zurückbringt
+p In darkness an arm drills 35 centimetres deep and puts 101 grams of soil into a ball on top of the lander. A small rocket carries it back to Kazakhstan. No person took part on the spot.|Im Dunkeln bohrt ein Arm 35 Zentimeter tief und legt 101 Gramm Boden in eine Kugel an der Spitze des Landers. Eine kleine Rakete bringt sie nach Kasachstan zurück. Kein Mensch war dafür vor Ort.
+f Samples|Proben|101 g|101 g
+w 68.0 47.7
+= luna17|rover|Luna 17, Lunokhod 1|Luna 17, Lunochod 1|1970-11-10 14:44|1970-11-17 03:47|1971-09-14|proton|proton|lunokhod|38.23764 -35.00163|ok|NASA. Luna 17|https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1970-095A
+t The first rover on another world|Das erste Fahrzeug auf einer anderen Welt
+p Lunokhod 1 looks like a bathtub on eight wheels. A team in Crimea steers it by pictures that arrive with a delay. In the cold nights the lid closes and a radioactive heater keeps it warm. It drives about ten kilometres in ten months.|Lunochod 1 sieht aus wie eine Badewanne auf acht Rädern. Eine Mannschaft auf der Krim steuert es nach Bildern, die verzögert ankommen. In den kalten Nächten schließt sich der Deckel, und eine radioaktive Heizung hält es warm. In zehn Monaten fährt es rund zehn Kilometer.
+f Driven|Gefahren|about 10 km|rund 10 km
+s -35.00163 38.23764|Luna 17|Luna 17
+s -35.0081 38.3150|Lunokhod 1 today|Lunochod 1 heute
+= luna20|sample|Luna 20|Luna 20|1972-02-14 03:28|1972-02-21 19:19|1972-02-25|proton|proton|luna16|3.7863 56.6242|ok|NASA. Luna 20|https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1972-007A
+t Soil from the highlands|Boden aus dem Hochland
+p The drill meets hard rock and stops several times. Even so the probe brings home a small sample from the mountains north of the Sea of Fertility.|Der Bohrer trifft auf hartes Gestein und bleibt mehrmals stehen. Trotzdem bringt die Sonde eine kleine Probe aus den Bergen nördlich des Meeres der Fruchtbarkeit heim.
+w 67.0 48.0
+= luna21|rover|Luna 21, Lunokhod 2|Luna 21, Lunochod 2|1973-01-08 06:55|1973-01-15 22:35|1973-05-11|proton|proton|lunokhod|25.9994 30.4076|ok|NASA. Luna 21|https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1973-001A
+t Thirty-nine kilometres in four months|Neununddreißig Kilometer in vier Monaten
+p Lunokhod 2 crosses a plain, climbs hills and follows a long valley. In May 1973 its open lid touches a crater wall. Dust falls on the radiator, and the rover overheats. No other vehicle drove farther on another world until 2014.|Lunochod 2 quert eine Ebene, fährt Hügel hinauf und folgt einem langen Tal. Im Mai 1973 streift sein offener Deckel eine Kraterwand. Staub fällt auf den Kühler, und das Fahrzeug überhitzt. Bis 2014 fuhr kein anderes auf einer fremden Welt weiter.
+f Driven|Gefahren|about 39 km|rund 39 km
+s 30.4076 25.9994|Luna 21|Luna 21
+s 30.9222 25.8323|Lunokhod 2 today|Lunochod 2 heute
+= luna24|sample|Luna 24|Luna 24|1976-08-09 15:04|1976-08-18 06:36|1976-08-22|proton|proton|luna16|12.7142 62.2129|ok|NASA. Luna 24|https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1976-081A
+t The last landing for 37 years|Die letzte Landung für 37 Jahre
+p A drill brings up a core from about two metres deep. The lander stands only a few hundred metres from a small crater and near the broken Luna 23. After its return no probe lands softly on the Moon until 2013.|Ein Bohrer holt einen Kern aus rund zwei Metern Tiefe. Der Lander steht nahe der beschädigten Luna 23. Nach seiner Rückkehr landet bis 2013 keine Sonde mehr weich auf dem Mond.
+f Samples|Proben|170 g|170 g
+w 75.0 61.0
+
+= change3|rover|Chang’e 3, Yutu|Chang’e 3, Yutu|2013-12-01 17:30|2013-12-14 13:11||xichang|cz3b|change|44.1214 -19.5117|ok|NASA. Chang’e 3|https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2013-070A
+t China lands on the Moon|China landet auf dem Mond
+p It is the first soft landing since 1976. The rover Yutu, the Jade Rabbit, drives 114 metres before its motor fails. A radar shows several layers of lava below it.|Es ist die erste weiche Landung seit 1976. Das Fahrzeug Yutu, der Jadehase, fährt 114 Meter, bevor sein Antrieb ausfällt. Ein Radar zeigt mehrere Lavaschichten darunter.
+f Driven|Gefahren|114 m|114 m
+s -19.5117 44.1214|Chang’e 3|Chang’e 3
+s -19.5122 44.1208|Yutu|Yutu
+= change4|rover|Chang’e 4, Yutu 2|Chang’e 4, Yutu 2|2018-12-07 18:23|2019-01-03 02:26||xichang|cz3b|change|-45.457 177.589|ok|LROC. Chang’e 4 Lander Coordinates|https://lroc.im-ldi.com/images/1087
+t The first landing on the far side|Die erste Landung auf der Rückseite
+e 2019|Chang’e 4 lands on the far side of the Moon
+p No radio reaches the far side directly, so a relay satellite beyond the Moon passes on the signals. The rover Yutu 2 drives across the crater Von Kármán for years. In a closed tin a cotton seed sprouts and freezes in the first night.|Kein Funk erreicht die Rückseite direkt, deshalb leitet ein Satellit hinter dem Mond die Signale weiter. Das Fahrzeug Yutu 2 fährt jahrelang durch den Krater Von Kármán. In einer geschlossenen Dose keimt ein Baumwollsamen und erfriert in der ersten Nacht.
+f Driven|Gefahren|more than 1.6 km|mehr als 1,6 km
+= change5|sample|Chang’e 5|Chang’e 5|2020-11-23 20:30|2020-12-01 15:11|2020-12-16 17:59|wenchang|cz5|changereturn|43.0576 -51.9161|ok|LROC. First Look: Chang’e 5|https://lroc.im-ldi.com/images/1172
+t Young lava for China's laboratories|Junge Lava für Chinas Labore
+p Two days after landing a small rocket starts with 1,731 grams of soil and docks by itself in lunar orbit. The rocks are about two billion years old. The Moon had volcanoes far longer than thought.|Zwei Tage nach der Landung startet eine kleine Rakete mit 1.731 Gramm Boden und koppelt in der Mondbahn von selbst an. Die Gesteine sind rund zwei Milliarden Jahre alt. Der Mond hatte also viel länger Vulkane als gedacht.
+f Samples|Proben|1,731 g|1.731 g
+w 111.4 42.3
+= beresheet|crash|Beresheet|Beresheet|2019-02-22 01:45|2019-04-11 19:23||slc40|falcon9|smalllander|32.5956 19.3496|lost|NASA. Beresheet|https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2019-009B
+t An Israeli lander falls short|Ein israelischer Lander scheitert
+p The first privately paid Moon probe reaches lunar orbit. During the descent a sensor fails, the main engine stops, and it strikes the Sea of Serenity.|Die erste privat bezahlte Mondsonde erreicht die Mondbahn. Beim Abstieg fällt ein Sensor aus, das Haupttriebwerk stoppt, und sie schlägt im Meer der Heiterkeit auf.
+= vikram1|crash|Chandrayaan-2, Vikram|Chandrayaan-2, Vikram|2019-07-22 09:13|2019-09-06 20:23||sriharikota|lvm3|vikram|-70.881 22.784|lost|LROC. Vikram Lander Found|https://lroc.im-ldi.com/images/1131
+t India's first try|Indiens erster Versuch
+p Contact breaks off two kilometres above the ground. The orbiter of the mission works on and maps the Moon. An amateur in Chennai finds the first piece of the wreck in pictures of a NASA probe.|Zwei Kilometer über dem Boden reißt der Kontakt ab. Der Orbiter der Mission arbeitet weiter und kartiert den Mond. Ein Laie aus Chennai findet auf Bildern einer NASA-Sonde das erste Trümmerteil.
+= artemis1|probe|Artemis I|Artemis I|2022-11-16 06:47|2022-11-21 12:57|2022-12-11 17:40|lc39b|sls|orion|-|ok|NASA. Artemis I|https://www.nasa.gov/mission/artemis-i/
+t Orion's first flight to the Moon|Orions erster Flug zum Mond
+e 2022|Artemis I flies around the Moon
+p The new Moon rocket SLS flies for the first time, without a crew. Orion passes 130 kilometres above the Moon and goes 432,210 kilometres from the Earth. The heat shield loses more material than expected, which delays the next flight.|Die neue Mondrakete SLS fliegt zum ersten Mal, ohne Besatzung. Orion passiert den Mond in 130 Kilometern Höhe und entfernt sich 432.210 Kilometer von der Erde. Der Hitzeschild verliert mehr Material als erwartet, was den nächsten Flug verzögert.
+f Farthest from the Earth|Größte Entfernung zur Erde|432,210 km|432.210 km
+w -118.0 28.0
+n art001e002083
+= hakuto1|crash|Hakuto-R 1|Hakuto-R 1|2022-12-11 07:38|2023-04-25 16:40||slc40|falcon9|smalllander|47.581 44.094|lost|NASA. Hakuto-R Mission 1|https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2022-168A
+t A private Japanese lander runs out of fuel|Einem privaten Lander aus Japan geht der Treibstoff aus
+p The software takes the height from a crater rim for an error. The probe hovers five kilometres up until the tanks are empty and falls near the crater Atlas.|Die Software hält die Höhenmessung über einem Kraterrand für einen Fehler. Die Sonde schwebt in fünf Kilometern Höhe, bis die Tanks leer sind, und stürzt nahe dem Krater Atlas ab.
+= chandrayaan3|rover|Chandrayaan-3, Vikram|Chandrayaan-3, Vikram|2023-07-14 09:05|2023-08-23 12:33|2023-09-04|sriharikota|lvm3|vikram|-69.3741 32.32|ok|LROC. Chandrayaan-3 Landing Site|https://lroc.im-ldi.com/images/1314
+t India lands farther south than anyone before|Indien landet südlicher als alle zuvor
+p India is the fourth country to land softly on the Moon. The small rover Pragyan drives about 100 metres and finds sulphur in the soil. The lander hops once, 40 centimetres high.|Indien landet als viertes Land weich auf dem Mond. Das kleine Fahrzeug Pragyan fährt rund 100 Meter und findet Schwefel im Boden. Der Lander hüpft einmal 40 Zentimeter hoch.
+f Driven|Gefahren|about 100 m|rund 100 m
+= luna25|crash|Luna 25|Luna 25|2023-08-10 23:11|2023-08-19 11:57||vostochny|soyuz2|smalllander|-57.865 61.360|lost|LROC. Luna 25 Impact Crater|https://lroc.im-ldi.com/images/1311
+t Russia's return ends in a crater|Russlands Rückkehr endet in einem Krater
+p It is the first Russian Moon probe since 1976. An engine burns too long before the landing, and the probe digs a crater about ten metres wide.|Es ist die erste russische Mondsonde seit 1976. Vor der Landung brennt ein Triebwerk zu lange, und die Sonde schlägt einen rund zehn Meter breiten Krater.
+= slim|lander|SLIM|SLIM|2023-09-06 23:42|2024-01-19 15:20|2024-04-28|tanegashima|h2a|slim|-13.3160 25.2510|partly|LROC. JAXA SLIM Landing|https://lroc.im-ldi.com/images/1358
+t Japan lands on the spot, but on its nose|Japan landet genau, aber kopfüber
+p The Moon Sniper touches down only 55 metres from its target. An engine has broken off, and it tips over. Its solar cells wait for the light from the west, yet it wakes again after three lunar nights.|Der Mond-Scharfschütze setzt nur 55 Meter neben dem Ziel auf. Ein Triebwerk ist abgerissen, und er kippt um. Seine Solarzellen warten auf Licht von Westen, doch er erwacht noch nach drei Mondnächten.
+= im1|lander|IM-1, Odysseus|IM-1, Odysseus|2024-02-15 06:05|2024-02-22 23:23|2024-02-29|lc39a|falcon9|novac|-80.13 1.44|partly|LROC. Intuitive Machines IM-1 On The Moon|https://lroc.im-ldi.com/images/1360
+t The first private landing|Die erste private Landung
+p It is the first American landing since 1972 and the first by a company. Odysseus comes down too fast near the south pole, breaks a leg and leans over, but it sends data for a week.|Es ist die erste amerikanische Landung seit 1972 und die erste eines Unternehmens. Odysseus kommt nahe dem Südpol zu schnell herunter, bricht sich ein Bein und kippt, sendet aber eine Woche lang Daten.
+n IM_00309
+= change6|sample|Chang’e 6|Chang’e 6|2024-05-03 09:27|2024-06-01 22:23|2024-06-25 06:07|wenchang|cz5|changereturn|-41.6385 -153.9852|ok|LROC. First Look: Chang’e 6|https://lroc.im-ldi.com/images/1374
+t The first soil from the far side|Der erste Boden von der Rückseite
+p The probe lands in the Apollo basin on the far side and brings home 1,935 grams. The samples show that volcanoes were active there 2.8 billion years ago.|Die Sonde landet im Apollo-Becken auf der Rückseite und bringt 1.935 Gramm nach Hause. Die Proben zeigen, dass dort vor 2,8 Milliarden Jahren Vulkane tätig waren.
+f Samples|Proben|1,935 g|1.935 g
+w 111.4 42.3
+= blueghost|lander|Blue Ghost 1|Blue Ghost 1|2025-01-15 06:11|2025-03-02 08:34|2025-03-16|lc39a|falcon9|blueghost|18.5623 61.8103|ok|LROC. Blue Ghost Lunar Lander Seen From Above|https://lroc.im-ldi.com/images/1407
+t A company lands upright|Eine Firma landet aufrecht
+p Firefly's lander stands firm in the Sea of Crises and runs ten NASA experiments for a full lunar day. It films an eclipse in which the Earth covers the Sun.|Der Lander von Firefly steht fest im Meer der Gefahren und betreibt einen Mondtag lang zehn Versuche der NASA. Er filmt eine Finsternis, bei der die Erde die Sonne verdeckt.
+n KSC-20250114-PH-KLS01_0033
+= im2|lander|IM-2, Athena|IM-2, Athena|2025-02-27 00:16|2025-03-06 17:28|2025-03-07|lc39a|falcon9|novac|-84.7906 29.1957|partly|LROC. IM-2 Landing Region|https://lroc.im-ldi.com/images/1401
+t The southernmost landing|Die südlichste Landung
+p Athena falls on its side in a crater on Mons Mouton, close to the south pole. It takes a few pictures and measurements. Its solar cells point the wrong way, and after a day the batteries are empty.|Athena kippt auf dem Mons Mouton nahe dem Südpol in einem Krater auf die Seite. Sie macht noch einige Bilder und Messungen. Die Solarzellen zeigen in die falsche Richtung, und nach einem Tag sind die Batterien leer.
+= resilience|crash|Hakuto-R 2, Resilience|Hakuto-R 2, Resilience|2025-01-15 06:11|2025-06-05 19:17||lc39a|falcon9|smalllander|60.5 -4.6|lost|NASA. Lunar missions|https://nssdc.gsfc.nasa.gov/planetary/lunar/lunartimeline.html
+t The second Japanese private try|Der zweite private Versuch aus Japan
+p The laser for the height works too late, and the probe cannot brake enough. It strikes the Sea of Cold with a small rover on board.|Der Laser für die Höhe misst zu spät, und die Sonde kann nicht genug bremsen. Sie schlägt mit einem kleinen Fahrzeug an Bord im Meer der Kälte auf.
+= artemis2|round|Artemis II|Artemis II|2026-04-01 22:35|2026-04-06 23:00|2026-04-11 00:07|lc39b|sls|orion|-|ok|NASA. Artemis II flight day 6|https://www.nasa.gov/blogs/missions/2026/04/06/artemis-ii-flight-day-6-crew-wraps-historic-lunar-flyby/
+t The first people at the Moon since 1972|Die ersten Menschen am Mond seit 1972
+p Four people circle the Earth for a day and then fly around the Moon in the capsule Integrity. Victor Glover, Christina Koch and Jeremy Hansen are the first Black astronaut, the first woman and the first Canadian to go there. At 6,545 kilometres above the far side they see an eclipse of the Sun and six flashes of small impacts. With 406,771 kilometres they go farther from the Earth than anyone before.|Vier Menschen umkreisen einen Tag lang die Erde und fliegen dann in der Kapsel Integrity um den Mond. Mit Victor Glover, Christina Koch und Jeremy Hansen sind erstmals ein schwarzer Astronaut, eine Frau und ein Kanadier dabei. 6.545 Kilometer über der Rückseite sehen sie eine Sonnenfinsternis und sechs Lichtblitze kleiner Einschläge. Mit 406.771 Kilometern sind sie weiter von der Erde entfernt als je ein Mensch zuvor.
+c Reid Wiseman;Victor Glover;Christina Koch;Jeremy Hansen
+f Closest to the Moon|Kleinster Abstand zum Mond|6,545 km|6.545 km
+f Farthest from the Earth|Größte Entfernung zur Erde|406,771 km|406.771 km
+f What comes next|Wie es weitergeht|Artemis III is planned for 2027 and will test landers in Earth orbit. The first landing is planned with Artemis IV in 2028 (state: December 2026).|Artemis III soll 2027 die Landefähren in der Erdumlaufbahn testen. Die erste Landung ist mit Artemis IV für 2028 geplant (Stand: Dezember 2026).
+w -117.8 32.3
+n art002e021278
+
+# m longitude latitude|km across|English|German                names on the Moon's globe, places from the IAU's list
+m -56.7 18.4|2500|Ocean of Storms|Ozean der Stürme
+m -14.9 34.7|1100|Sea of Rains|Meer des Regens
+m 18.1 27.3|670|Sea of Serenity|Meer der Heiterkeit
+m 30.8 8.3|870|Sea of Tranquility|Meer der Ruhe
+m 59.1 16.2|550|Sea of Crises|Meer der Gefahren
+m 53.7 -7.8|840|Sea of Fertility|Meer der Fruchtbarkeit
+m 34.6 -15.2|340|Sea of Nectar|Honigmeer
+m -17.3 -20.6|710|Sea of Clouds|Wolkenmeer
+m -38.6 -24.5|420|Sea of Moisture|Meer der Feuchtigkeit
+m -22.6 -10.6|350|Known Sea|Bekanntes Meer
+m 0.0 57.6|1400|Sea of Cold|Meer der Kälte
+m 3.6 13.2|240|Sea of Vapours|Meer der Dünste
+m 1.7 1.7|330|Bay of the Centre|Bucht der Mitte
+m -92.8 -20.1|290|Eastern Sea|Ostmeer
+m 147.9 27.3|276|Sea of Moscow|Moskauer Meer
+m 163.5 -33.7|430|Sea of Ingenuity|Meer der Klugheit
+m -169.0 -53.0|2400|South Pole-Aitken Basin|Südpol-Aitken-Becken
+m -11.4 -43.3|85|Tycho|Tycho
+m -20.1 9.6|96|Copernicus|Kopernikus
+m -38.0 8.1|30|Kepler|Kepler
+m -47.5 23.7|40|Aristarchus|Aristarch
+m -9.4 51.6|101|Plato|Plato
+m -4.0 29.7|81|Archimedes|Archimedes
+m -14.1 -58.6|231|Clavius|Clavius
+m -1.9 -9.3|154|Ptolemaeus|Ptolemäus
+m 26.4 -11.4|98|Theophilus|Theophilus
+m 61.1 -8.9|131|Langrenus|Langrenus
+m 129.0 -20.2|185|Tsiolkovskiy|Ziolkowski
+m -151.4 -35.7|524|Apollo|Apollo
+m 176.3 -44.5|186|Von Kármán|Von Kármán
+m 129.0 -89.7|20|Shackleton|Shackleton
+m 3.0 18.9|600|Montes Apenninus|Mondapenninen

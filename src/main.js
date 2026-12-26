@@ -100,7 +100,7 @@ function editPin(p) {
     view.pins.splice(view.pins.indexOf(p),1)
   })
 }
-let start,atlas,battle,research,questions,genealogy,art,ships
+let start,atlas,battle,research,questions,genealogy,art,ships,moon
 const query=link=>new URLSearchParams(link.split('?')[1])
 const openers={
   async start(){
@@ -171,6 +171,13 @@ const openers={
     }
     await ships.start(link)
   },
+  async moon(link){
+    if(!moon){
+      moon=adopt((await import('./moon.js')).createMoon(()=>go('start')),'header')
+      moon.addEventListener('moonchange',({detail})=>{if(moon.open&&section==='moon')setLink(links.moon+(detail?'?mission='+detail:''))})
+    }
+    await moon.start(link)
+  },
   art:openArt,
   music:openArt
 }
@@ -203,7 +210,7 @@ const setLink=hash=>{
 }
 let section
 // History, expeditions and each battle choose their music themselves.
-const scenes={start:['A',1919,2026],maps:['A',1919,2026],battles:['w',1800,1815],research:['m',-4000,-1700],questions:['m',-4000,-1700],genealogy:['D',1100,1500],art:['5',1480,1600],music:['A',1700,1800],ships:['P',1700,1800]}
+const scenes={start:['A',1919,2026],maps:['A',1919,2026],battles:['w',1800,1815],research:['m',-4000,-1700],questions:['m',-4000,-1700],genealogy:['D',1100,1500],art:['5',1480,1600],music:['A',1700,1800],ships:['P',1700,1800],moon:['A',1919,2026]}
 resumeMusic()
 function enter(id){
   if(scenes[id]){
@@ -254,7 +261,7 @@ function adopt(el,bar){
   return el
 }
 let request=0,opening=0
-const dialogs={start:['start'],history:['atlas'],expeditions:['atlas'],battles:['battles','battle'],research:['research'],questions:['questions'],genealogy:['genealogy'],art:['art'],music:['art'],ships:['ships'],maps:[]}
+const dialogs={start:['start'],history:['atlas'],expeditions:['atlas'],battles:['battles','battle'],research:['research'],questions:['questions'],genealogy:['genealogy'],art:['art'],music:['art'],ships:['ships'],moon:['moon'],maps:[]}
 // Views where the tab that is open already changes nothing.
 const steady=['start','history','expeditions','maps','research','questions','genealogy']
 // then() completes a view on the way back, which is no new step.
@@ -282,7 +289,7 @@ async function go(id,link=links[id],then){
 function capture(){
   if(!section)return
   const id=section,region=d?.id
-  const back={art:()=>art?.place(),music:()=>art?.place(),ships:()=>ships?.place(),genealogy:()=>genealogy?.place(),research:()=>research?.place(),
+  const back={art:()=>art?.place(),music:()=>art?.place(),ships:()=>ships?.place(),moon:()=>moon?.place(),genealogy:()=>genealogy?.place(),research:()=>research?.place(),
     battles:()=>battle?.place(),history:()=>atlas?.place(),expeditions:()=>atlas?.place(),maps:()=>()=>region&&startMaps(region)}[id]?.()
   const scrolled=views().filter(v=>v.open).flatMap(v=>[v,...v.querySelectorAll('*')]).filter(e=>e.scrollTop||e.scrollLeft).map(e=>[e,e.scrollLeft,e.scrollTop])
   return {id,async restore(){
