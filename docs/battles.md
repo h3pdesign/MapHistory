@@ -266,6 +266,8 @@ Open [Kolberger Heide](https://h3pdesign.github.io/MapHistory/#kolbergerheide) (
 - **Added for it.** `sea.stars` hangs star shells behind a ship at night, `sea.founder` gives the two halves of a ship that blew up more time to sink, `along` says where on the hull a torpedo hits, `since` takes a clock. The `swordfish` of `src/aircraft.js` carries its torpedo in sight until it is dropped.
 - **Weak points.** The chart is an ocean on one scale (true at 56° north), so ways near Iceland look longer from west to east than they were. The turns of the Bismarck under attack, the ways of the destroyers and all planes are reconstructed. The attack of 26 May is shortened from half an hour to three minutes. Not shown are Sheffield, the other light cruisers, the Piorun and the submarines. The striped camouflage of the German ships is left out.
 
+The start page shows ten sea battles in 3D, with the hunt on the cover. They are listed in [startSeaBattles.js](../src/startSeaBattles.js).
+
 ### Midway 1942
 
 [Midway](https://h3pdesign.github.io/MapHistory/#midway) shows 41 ships in 13 phases from 4 to 7 June 1942, with the attacks of the carrier planes in 3D.
