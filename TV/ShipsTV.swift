@@ -52,6 +52,7 @@ struct ShipsTV: View {
             }.padding(.horizontal,90).padding(.vertical,8)}.scrollClipDisabled().padding(.horizontal,-90).padding(.vertical,-8).focusSection()
             ScrollViewReader { scroll in
                 ScrollView {
+                    TileWall<ShipData.Ship,ShipTile>.start
                     if wall.ready,wall.found.isEmpty {
                         Text(tr("No ship matches. Try fewer filters.","Kein Schiff passt dazu. Versuchen Sie es mit weniger Filtern.")).font(.copy).foregroundStyle(Color.quiet).padding(.top,40)
                     }

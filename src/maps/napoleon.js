@@ -5,5 +5,6 @@ export default {
   fill:1,span:[1800,1815],box:[-24.5,22,60,71.2],routes:'napoleon',
   related:['france','sevenyears','britain','denmark','prussia','germany','habsburg','russia','ottoman'],
   navies:['#navies?war=napoleon','The navies compared','Die Flotten im Vergleich'],
+  armies:['#armies?war=napoleon','The armies compared','Die Armeen im Vergleich'],
   load:()=>import('../napoleonMap.js').then(m=>m.napoleonMap)
 }

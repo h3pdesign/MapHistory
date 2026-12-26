@@ -1,0 +1,89 @@
+# Portraits of the generals on the page #armies: id, item of Wikidata, file on Wikimedia Commons, and where the picture is cut:
+# middle of the face from the left and from the top, width of the cut, as parts of the width of the picture. Read by scripts/generals.py.
+hindenburg|Q2667|Paul von Hindenburg in 1933.jpg|
+ludendorff|Q58579|Erich Ludendorff.jpg|
+falkenhayn|Q57153|Bundesarchiv Bild 146-2004-0023, Erich von Falkenhayn (2).jpg|
+mackensen|Q76909|General Feldmarschall August Von Mackensen (cropped).png|
+conrad|Q78521|Franz Conrad von Hötzendorf.jpg|
+boroevic|Q93363|Svetozar Boroëvić von Bojna 1914.jpg|
+kemal|Q5152|Atatürk Kemal.jpg|
+liman|Q57470|Otto Liman Von Sanders.jpg|
+haig|Q312564|Sir Douglas Haig.jpg|
+allenby|Q334846|Edmund Allenby.jpg|
+monash|Q2731333|6230649 Monash group portrait Captains cropped.jpg|
+joffre|Q207958|Joseph Joffre.jpg|
+foch|Q192615|Ferdinand Foch by Melcy, 1921.png|
+petain|Q5721|Pétain - portrait photographique.jpg|
+brusilov|Q207738|Brusilov Aleksei in 1917.jpg|
+yudenich|Q261965|Nikolai N. Yudenich.jpg|
+samsonov|Q504378|Alexander V. Samsonov.png|
+cadorna|Q333809|Luigi Cadorna 02.jpg|
+diaz|Q333778|Armando Diaz cropped 111-SC-44886 - NARA - 55248534.jpg|
+pershing|Q272383|General John Joseph Pershing head on shoulders.jpg|
+rommel|Q14060|Bundesarchiv Bild 183-J16362, Erwin Rommel.jpg|
+manstein|Q57135|Bundesarchiv Bild 183-H01758, Erich v. Manstein.jpg|
+guderian|Q70560|Heinz Guderian portrait.jpg|
+paulus|Q57160|Bundesarchiv Bild 183-B24575, Friedrich Paulus.jpg|
+messe|Q275640|Giovanni Messe.jpg|
+graziani|Q319156|Rodolfo Graziani 1940 (Retouched).jpg|
+yamashita|Q254004|Yamashita Tomoyuki.jpg|
+kuribayashi|Q297013|Tadamichi Kuribayashi.jpg|
+homma|Q517297|Honma Masaharu.jpg|
+montgomery|Q152025|General Sir Bernard Montgomery in England, 1943 TR1036.jpg|
+slim|Q335033|FM william Slim.jpg|
+alexander|Q39168|Harold Alexander E010750678-v8.jpg|
+gamelin|Q218280|Maurice Gamelin.jpg|
+degaulle|Q2042|General Charles de Gaulle in 1945.jpg|
+leclerc|Q312391|Général Leclerc.png|
+juin|Q381244|USA-MTO-NWA-p651 Alphonse Juin.jpg|
+zhukov|Q124617|Georgy Zhukov.jpg|
+konev|Q185024|Ivan Stepanovich Konev.jpg|
+rokossovsky|Q40482|Маршал Советского Союза дважды Герой Советского Союза Константин Константинович Рокоссовский.jpg|
+vasilevsky|Q150894|Aleksandr Vasilevsky 4.jpg|
+chuikov|Q157594|Vasily Chuikov's photo from autograf.jpg|
+eisenhower|Q9916|Dwight D. Eisenhower, official photo portrait, May 29, 1959.jpg|
+patton|Q186492|General George Patton by Robert F. Cranston, Lee Elkins, and Harry Warnecke, 1945, color carbro print, from the National Portrait Gallery - NPG-NPG 95 404Patton-000002.jpg|
+bradley|Q207955|Omar Bradley, official military photo, 1949.JPEG|
+macarthur|Q127417|MacArthur Manila (cropped2).jpg|
+chiang|Q16574|Chiang Kai-shek Colour.jpg|
+xueyue|Q715405|Xue Yue.jpg|
+frederick|Q33550|Friedrich der Große (1781 or 1786) - Google Art Project.jpg|
+ferdinand|Q215480|Prinz Ferdinand Braunschweig.jpg|
+henry|Q50993|HeinrichvonPreussenTischbein1769.jpg|
+seydlitz|Q61714|Friedrich wilhelm von seydlitz.jpg|
+zieten|Q63053|Hans Joachim von Zieten.jpg|
+wolfe|Q379812|James Wolfe.jpeg|
+clive|Q162296|Robert Clive, 1st Baron Clive by Nathaniel Dance, (later Sir Nathaniel Dance-Holland, Bt).jpg|
+amherst|Q335063|Joshua Reynolds-Sir Jeffrey Amherst.jpg|
+granby|Q333565|John Manners Marquess of Granby 1763 65.jpg|
+broglie|Q695929|Victor François duc de Broglie 06123.JPG|
+montcalm|Q453589|Louis-Joseph de Montcalm cph.3g09407.jpg|
+soubise|Q658916|Charles de Rohan, Prince of Soubise, Marshal of France - Versailles MV 1098.jpg|
+daun|Q93365|Leopold Joseph Graf Daun.jpg|
+laudon|Q440276|Gideon Ernst Freiherr von Laudon.jpg|
+lorraine|Q158232|Charles Alexandre de Lorraine.jpg|
+saltykov|Q663376|Pietro Antonio Rotari 12.jpg|
+fermor|Q180806|Willim Fermor.jpeg|
+napoleon|Q517|Jacques-Louis David - The Emperor Napoleon in His Study at the Tuileries - Google Art Project.jpg|
+davout|Q158778|Louis nicolas davout.jpg|
+massena|Q242609|Renault - André Masséna, duc de Rivoli, prince d'Essling, maréchal de France (1756-1817).jpg|
+ney|Q40756|Marechal Ney.jpg|
+soult|Q296023|Soult2.jpg|
+lannes|Q273032|Jean lannes.jpg|
+murat|Q151173|Murat2.jpg|
+wellington|Q131691|Sir Arthur Wellesley, 1st Duke of Wellington.jpg|
+moore|Q711378|Sir John Moore by Sir Thomas Lawrence.jpg|
+hill|Q336485|Roland Hill 1819.jpg|
+charles|Q84201|Thomas-Lawrence Archduke-Charles-of-Austria.jpg|
+schwarzenberg|Q163755|Karl-Philipp zu Schwarzenberg (8166128).jpg|
+mack|Q93489|Karl Mack von Leiberich.jpg|
+kutuzov|Q185801|Kutuzov by Volkov.jpg|
+barclay|Q157632|Barclay1829.jpg|
+bagration|Q239260|Bagration P I.jpg|
+bennigsen|Q57777|Bennigsen.jpg|
+bluecher|Q153522|Peter Edward Stroehling - Porträt Gebhard Leberecht von Blücher.jpg|
+gneisenau|Q165519|August von Gneisenau.jpg|
+yorck|Q65432|Ludwig Yorck von Wartenburg.jpg|
+buelow|Q63023|Friedrich Wilhelm Bülow.jpg|
+castanos|Q420319|General Francisco Javier Castaños (Museo del Prado).jpg|
+blake|Q3176687|El general Joaquín Blake y Joyes, por Manuel Ojeda.jpg|

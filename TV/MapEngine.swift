@@ -180,6 +180,20 @@ final class MapEngine: @unchecked Sendable {
             done(text?.isString==true ? text?.toString():nil)
         }
     }
+    /// Opens a running engine and gives its drawing, from src/tv/engines.js.
+    func engine(_ order:String,done:@escaping @Sendable ([EngineDrawing.Row]?)->Void) {
+        add {
+            let text=$0.code?.invokeMethod("engine",withArguments:[order])
+            done(text?.isString==true ? try? JSONDecoder().decode([EngineDrawing.Row].self,from:Data((text?.toString() ?? "").utf8)):nil)
+        }
+    }
+    func engineFrame(_ order:String,done:@escaping @Sendable (EngineFrame?)->Void) {
+        add {
+            let text=$0.code?.invokeMethod("engineFrame",withArguments:[order])
+            done(text?.isString==true ? try? JSONDecoder().decode(EngineFrame.self,from:Data((text?.toString() ?? "").utf8)):nil)
+        }
+    }
+    func engineRest() {add { _=$0.code?.invokeMethod("engineRest",withArguments:[]) }}
     func closeCard() {add { _=$0.code?.invokeMethod("show",withArguments:[]) }}
     private func add(_ job:@escaping @Sendable (MapEngine)->Void) {gate.withLock {jobs.append(job);gate.signal()}}
 

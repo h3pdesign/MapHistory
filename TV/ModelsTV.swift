@@ -123,6 +123,7 @@ struct ModelsTV: View {
                 Spacer(minLength:0)
             }.focusSection()
             ScrollViewReader { scroll in ScrollView {
+                TileWall<ModelData.Model,ModelTile>.start
                 if wall.ready,wall.count==0 {
                     Text(tr("No model matches. Try another word.","Kein Modell passt dazu. Versuchen Sie es mit einem anderen Wort.")).font(.copy).foregroundStyle(Color.quiet).padding(.top,40)
                 }
