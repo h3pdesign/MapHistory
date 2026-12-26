@@ -7,6 +7,7 @@ import {drawnIn,everySheet} from './words.js'
 const ships={victory:{deck:[186,.5],breadth:[50.5,1],plan:[50.5,1.5],hold:[21.5,2]},
   dannebroge:{deck:[158,.3],breadth:[42,1],plan:[42,1.5],mast:[100,1.5]},
   endeavour:{deck:[97.67,.6],later:[97.67,.6],breadth:[29.17,.5],plan:[29.17,1]},
+  fram:{length:[128,.5],water:[119,1],breadth:[36,1],nest:[100,1]},
   bounty:{deck:[84.5,.5],breadth:[24.25,1],plan:[24.25,2],hold:[11.33,2.5]},constitution:{deck:[174.875,.5],breadth:[43.5,1],mast:[172,1.5]}}
 for(const [id,sizes] of Object.entries(ships)){
   const {ship,enlarged}=await import(`./${id}/ship.js`),plan=await import(`./${id}/plan.js`),texts=await import(`./${id}/texts.js`),every=everySheet(ship,enlarged)

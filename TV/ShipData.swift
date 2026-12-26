@@ -38,7 +38,7 @@ struct ShipData: Decodable, Sendable {
         /// A page for all ships of a type whose names are not known.
         let common:Bool?
         let type,story,about,built,size,rig,crew,fate,look:[String]?
-        let voyager,steel:Bool?
+        let voyager,liner,steel:Bool?
         /// The place of its guns in the list of all.
         let armed:Int?
         /// Its years are those from the commissioning to the end, not only those of this atlas.

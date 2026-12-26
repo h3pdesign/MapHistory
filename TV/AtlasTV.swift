@@ -536,6 +536,9 @@ private struct MapSettings: View {
                     if model.area==OrdersData.area {
                         NavigationLink(value:Destination.orders(.init())) {Label(tr("Overview of all orders","Übersicht aller Orden"),systemImage:"square.grid.2x2")}.buttonStyle(.tv(.prominent)).accessibilityIdentifier("allOrders")
                     }
+                    if let line=LineageIndex.all.first(where:{ $0.area==model.area }) {
+                        NavigationLink(value:Destination.lineage(.init(file:line.file))) {Label(tr(line.button),systemImage:"person.3")}.buttonStyle(.tv(.prominent)).accessibilityIdentifier("lineage")
+                    }
                     if let panel=DrawnMap.shared.panel {MapPartView(part:panel)}
                 }
                 if !model.discovery {

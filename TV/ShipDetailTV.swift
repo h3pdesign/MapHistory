@@ -25,9 +25,11 @@ struct ShipDetail: Decodable, Sendable, Identifiable {
     struct Chapter:Decodable,Sendable {let year:String;let name,text:[String]}
     let id:String
     let title,text,kicker,intro,checked,written,rights:[String]
+    /// Heading of the check, and what the switch on the side view shows or hides.
+    let proven,shown:[String]
     /// What the feet of the cross-section are counted from.
     let from:[String]
-    /// Length of the foot in metres.
+    /// Length of the foot in metres. 1 for a ship measured in metres.
     let foot:Double
     /// Two states of the ship, such as before and after a rebuilding.
     let states:[[String]]
@@ -228,7 +230,7 @@ struct ShipDetailPage: View {
                 Button(state(0)) {model.order.banks=false}.buttonStyle(.tv(on:!model.order.banks)).accessibilityLabel(tr(data.states[0]))
                 Button(state(1)) {model.order.banks=true}.buttonStyle(.tv(on:model.order.banks)).accessibilityLabel(tr(data.states[1])).accessibilityIdentifier("banks")
             }
-            if sheet=="side" {Button(tr("Sails","Segel")) {model.order.sail.toggle()}.buttonStyle(.tv(on:model.order.sail)).accessibilityIdentifier("sails")}
+            if sheet=="side" {Button(tr(data.shown)) {model.order.sail.toggle()}.buttonStyle(.tv(on:model.order.sail)).accessibilityIdentifier("sails")}
             Button(tr("Pen drawing","Strichzeichnung")) {
                 model.order.pen.toggle()
                 UserDefaults.standard.set(model.order.pen,forKey:"penDrawing")
@@ -237,14 +239,16 @@ struct ShipDetailPage: View {
         if sheet=="cross" {Text(placeName).font(.small).foregroundStyle(Color.quiet).monospacedDigit()}
     }
     /// The date of a state, without what happened then: the name says that to those who listen.
+    /// Where the date is only a rough one, such as "spring 1941", the state goes by its name.
     private func state(_ i:Int)->String {
         let words=tr(data.states[i]).components(separatedBy:", "),dated=words.filter { $0.contains(/\d/) }
+        if data.states[i][0].contains(/, [a-z]/) {return words[0]}
         return dated.first ?? words[0]
     }
     /// Name of the place where the cross-section cuts.
     private var placeName:String {
         let at=model.order.at,name=data.places.first { at<$0.to }?.name ?? [""]
-        return tr(name)+" · "+tr("\(tr.number(at,digits:at==at.rounded() ? 0:1)) feet from \(data.from[0])","\(tr.number(at*data.foot,digits:1)) m \(data.from[1])")
+        return tr(name)+" · "+tr("\(tr.number(at,digits:at==at.rounded() ? 0:1)) \(data.foot==1 ? "m":"feet") from \(data.from[0])","\(tr.number(at*data.foot,digits:1)) m \(data.from[1])")
     }
     private var paper:some View {
         GeometryReader { room in
@@ -368,7 +372,7 @@ struct ShipDetailPage: View {
         }
     }
     @ViewBuilder private var check:some View {
-        Reading {Text(tr("Checked against the original","Am Original geprüft")).fontWeight(.semibold);Text(tr(data.checked))}
+        Reading {Text(tr(data.proven)).fontWeight(.semibold);Text(tr(data.checked))}
         ForEach(data.rows.indices,id:\.self) { i in
             let row=data.rows[i]
             Reading {

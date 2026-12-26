@@ -2,6 +2,7 @@
 // from here as plain numbers. TV/ShipStand.swift draws them with the shaders of that file, so keep the two in step.
 import {modelKit,tint,WOOD,METAL} from '../modelKit.js'
 import {voyageModel} from '../voyageModels.js'
+import {linerModel} from '../linerModels.js'
 import {flush} from './canvas.js'
 
 const native=globalThis.native
@@ -41,14 +42,14 @@ function water(mid,long,wide,sea,L){
   }
   native.mesh('water',Float32Array.from(points),Uint32Array.from(index))
 }
-/** text holds {name} of a vessel of the expeditions, or the measures of a ship of the battles, with title and sub of the plate. */
+/** text holds {name} of a vessel of the expeditions, {size,form} of an ocean liner, or the measures of a ship of the battles, with title and sub of the plate. */
 export function stand(text){
   const {title,sub,...given}=JSON.parse(text),make=document.createElement,made=[]
   document.createElement=tag=>{const e=make(tag);if(tag==='canvas')made.push(e);return e}
   try{
     let ship=given
-    if(given.name){
-      const v=voyageModel(given.name),p=v.mesh.attributes.position.array,box=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity]
+    if(given.name||given.form){
+      const v=given.form?linerModel(given.size,given.form):voyageModel(given.name),p=v.mesh.attributes.position.array,box=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity]
       for(let i=0;i<p.length;i++){box[i%3]=Math.min(box[i%3],p[i]);box[3+i%3]=Math.max(box[3+i%3],p[i])}
       ship={length:v.length,beam:v.beam,wide:v.wide||0,dry:!!v.dry,box}
       give('ship',v.mesh)
