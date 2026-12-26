@@ -66,10 +66,17 @@
 .monks.wide small{color:var(--muted)}
 /* Artists at work. The row is dark in both modes, as the gallery it opens. */
 .sectionCards .feature{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);background:#17130f;border-color:light-dark(#17130f,#3a3128);color:#f3ebdd}
+.feature .show{position:relative}
 .feature .cover{position:relative;height:300px;background:#17130f}
+.show .cover{touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
 .feature .cover img{position:absolute;inset:0}
+.show picture{position:absolute;inset:0;pointer-events:none}
 .feature .cover span{position:absolute;left:0;right:0;bottom:0;padding:34px 20px 13px;background:linear-gradient(#17130f00,#17130fd9);font-size:13px;color:#e4d8c4}
 .feature .cover strong{margin-right:6px;font-weight:620;color:#fff}
+.feature .show span{padding-right:110px}
+.feature .show div{position:absolute;right:10px;bottom:7px;display:flex;gap:6px}
+#start .feature .show button{width:40px;height:40px;padding:0;border-radius:50%;background:#17130fa6;color:#fff}
+#start .feature .show button:hover{background:#3a3128}
 .feature .about{align-self:center;padding:20px 30px}
 #start .feature h2{font:normal 29px/1.2 var(--serif)}
 #start .feature h2 a{color:#fff}
@@ -81,6 +88,7 @@
 .feature li{flex:0 0 138px;min-width:0;scroll-snap-align:start}
 .feature li a{display:block;color:inherit;text-decoration:none}
 .feature li img{display:block;width:100%;height:96px;border-radius:7px;object-fit:cover;object-position:50% 25%;transition:filter .15s}
+.feature .now img{outline:2px solid #e9b45f;outline-offset:2px}
 .feature li a:hover img{filter:brightness(1.16)}
 .feature li strong,.feature li small{display:block;overflow:hidden;font-size:12.5px;font-weight:600;line-height:1.35;text-overflow:ellipsis;white-space:nowrap}
 .feature li strong{margin-top:7px}

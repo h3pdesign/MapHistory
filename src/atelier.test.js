@@ -9,6 +9,7 @@ test('every artist at work has a known painting, all pictures and complete chapt
   for(const [id,load] of Object.entries(ateliers)){
     const data=await load(),file=name=>access(new URL('../public/'+name,import.meta.url))
     assert.ok(works.some(w=>w.id===id),id)
+    for(const n of [1,2])await file(`start/atelier-${id}-${n}.webp`)
     const [,artist,title]=easels.find(e=>e[0]===id)
     for(const [names,all] of [[artist,data.artist],[title,data.title]])assert.deepEqual([names[0],names[1]||names[0]],all)
     if(data.scene.quad){
