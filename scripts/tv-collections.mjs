@@ -273,10 +273,12 @@ let shipNames
     hourly=year=>{const words=new RegExp(voyages.find(v=>v.year===year)?.words||'^$');return rows.findIndex(r=>r[0]===year&&words.test(r[9]))+1},number=(n,de)=>n.toLocaleString(de?'de':'en'),metres=(n,de)=>number(Math.round(n*10)/10,de),pair=v=>v||undefined
   await mkdir(out+'/ships',{recursive:true})
   for(const file of await readdir('public/ships/models'))await copy('ships/models/'+file,'ships/'+file)
+  const used=new Set((await load('public/ships/index.json')).flatMap(s=>[s.k,s.c]))
   await save('ships/register',{
     periods:periods.map(([id,from,to,name])=>({id,from,to,name})),
-    kinds:Object.entries(kinds).map(([id,n])=>({id,name:n.slice(0,2),one:n.slice(2)})),
-    countries:Object.entries(countries).map(([id,name])=>({id,name})),
+    // The words also name tanks, guns and units, which are only on the website.
+    kinds:Object.entries(kinds).filter(([id])=>used.has(id)).map(([id,n])=>({id,name:n.slice(0,2),one:n.slice(2)})),
+    countries:Object.entries(countries).filter(([id])=>used.has(id)).map(([id,name])=>({id,name})),
     events,orders:Object.entries(orders).map(([id,name])=>({id,name})),
     ships:(await load('public/ships/index.json')).map(s=>{
       const {id,n,c,k,y,z,p,g,t,m,a}=s,d=ships[id],days=d.days&&hourly(parseInt(d.days[0].split('event=')[1]))

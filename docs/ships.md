@@ -1,6 +1,6 @@
-# Ships register
+# Ships in the register
 
-The [ships register](https://h3pdesign.github.io/MapHistory/#ships) shows every ship of the expeditions, the sea battles, the hunt for the Bismarck, and the famous ocean liners, as a coloured model on a stand. A page per ship gives its facts, its story, its voyages and battles, its sources and a note on how sure the look is. Links: `#ships?ship=victory-1795` for one ship, `#ships?period=discovery&type=sail&country=spain&stories&q=columbus` for a filtered wall, `#ships?special=<id>` for a special.
+The register [Ships, vehicles and armies](https://h3pdesign.github.io/MapHistory/#ships) also holds [tanks, guns and soldiers](armies.md). It shows every ship of the expeditions, the sea battles, the hunt for the Bismarck, and the famous ocean liners, as a coloured model on a stand. A page per ship gives its facts, its story, its voyages and battles, its sources and a note on how sure the look is. Links: `#ships?ship=victory-1795` for one ship, `#ships?period=discovery&type=sail&country=spain&stories&q=columbus` for a filtered wall, `#ships?special=<id>` for a special.
 
 The wall shows the ships in groups with one row of the best known ones each. `order` in the link chooses the order: `kind` (the usual one), `country`, `period`, `year`, `name` or `length`. Without a filter for one type or country, the first three show groups. Ships without a known length stand last in the order by length.
 
