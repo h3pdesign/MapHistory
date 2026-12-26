@@ -37,7 +37,7 @@ const warTabs=()=>{
 // {name,tone,rows} with rows of [name, years, address], where tone colours it. first is the tab open at the start, by its
 // number or as a mark on the tab, and
 // more holds links beside the title. The others are small cards of equal height with at most four links, [name, address],
-// and one short sentence. Cards of the same row stand side by side: 'archive' or 'culture' (art, music, people, inventions), at most four.
+// and one short sentence. Cards of the same row stand side by side: 'archive' (which also holds the Enlightenment) or 'culture' (art, music, people, inventions), at most four.
 // Their covers in public/start measure 1000 x 500 pixels.
 const sections=()=>[
   {id:'history',name:t('History of the World','Weltgeschichte'),
@@ -63,6 +63,9 @@ const sections=()=>[
   {id:'ships',row:'archive',name:t('Ships register','Schiffsregister'),
     text:t('The ships of the voyages and sea battles as coloured models to turn, with their stories.','Die Schiffe der Reisen und Seeschlachten als farbige Modelle zum Drehen, mit ihren Geschichten.'),
     rows:[[t('Cook’s Resolution in detail','Cooks Resolution im Detail'),'?special=resolution'],[t('All ships','Alle Schiffe'),''],[t('Ships of discovery','Schiffe der Entdecker'),'?period=discovery&stories'],['HMS Victory','?ship=victory-1795']]},
+  {id:'enlightenment',row:'archive',name:t('The Enlightenment','Die Aufklärung'),
+    text:t('Kant, Lessing, Voltaire and 76 others: where they lived, met and quarrelled.','Kant, Lessing, Voltaire und 76 andere: wo sie lebten, sich trafen und stritten.'),
+    rows:[['1740-1758','Voltaire and the king','Voltaire und der König'],['1751-1772','Encyclopédie and salons','Encyclopédie und Salons'],['1770-1783','Reform and revolt','Reform und Aufstand'],['1784-1804','What is Enlightenment?','Was ist Aufklärung?']].map(([years,en,de])=>[t(en,de),links.enlightenment+'&years='+years])},
   {id:'art',row:'culture',name:t('Art','Kunst'),
     text:t('Paintings, sculptures and their artists, from ancient Greece to 1860.','Gemälde, Skulpturen und ihre Künstler, vom antiken Griechenland bis 1860.'),
     rows:[[t('Artworks','Kunstwerke'),''],[t('All artists','Alle Künstler'),'?show=artists'],[t('Works on the map','Werke auf der Karte'),links.history+'?area=œ']]},
