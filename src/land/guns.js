@@ -1,0 +1,90 @@
+import {landKit} from './kit.js'
+
+// Steel guns from the end of the 19th century on, drawn from their measures in metres: cal is the calibre, barrel the whole tube, wheel the height of the wheels, high the place of the barrel above the ground.
+// back is the part of the barrel behind the trunnions, recoil where its cylinders lie, shield [width, height, lower edge, slope], trail its length and kind, brake the kind of muzzle brake.
+const dark=['#26282a','iron'],steel=['#7b8085','metal'],rubber=['#23231f','rubber']
+export const guns={
+  'de-c36':{cal:.15,barrel:7.2,high:2.2,back:.3,paint:['#7d8078'],tilt:.12,mount:'pedestal',recoil:'below',thick:1.5},
+  'cz-lefh14':{cal:.1,barrel:2.4,wheel:1.3,high:1.05,back:.32,paint:['#8a8f7a','#6c7358'],tilt:.3,mount:'box',trail:2.6,recoil:'below',shield:[1.45,1.05,.45,.1],tyre:'wood',track:1.53}
+}
+export function buildGun(id,fine=1){
+  const g=guns[id],k=landKit(fine),{at,add,loft,box,bar,tube,ball,turned,ring,made}=k,P=[g.paint.length>1&&fine===1?g.paint:g.paint[0],'paint'],R=(g.wheel||0)/2,half=(g.track||1.5)/2,H=g.high,cal=g.cal,L=g.barrel
+  const wheel=(x,z,r,tyre,s)=>at([x,r,z],[0,0,0],()=>{
+    if(tyre==='wood'){
+      ring([0,0,0],r-.035,.036,P,[],56);ring([0,0,0],r-.007,.016,dark,[],56)
+      for(let i=0;i<12;i++){const a=i/12*Math.PI*2;bar([Math.cos(a)*.08,Math.sin(a)*.08,-s*.02],[Math.cos(a)*(r-.05),Math.sin(a)*(r-.05),0],.022,P,.019,10)}
+      at([0,0,0],[0,-s*Math.PI/2,0],()=>turned([[-.12,0],[-.12,.07],[-.04,.1],[.06,.1],[.14,.055],[.14,0]],P))
+    }else{
+      const w=tyre==='rubber'?.17:.09
+      at([0,0,0],[0,Math.PI/2,0],()=>{
+        turned([[-w/2,r*.68],[-w/2,r*.93],[-w*.36,r],[w*.36,r],[w/2,r*.93],[w/2,r*.68]],rubber,{n:44})
+        turned([[-w*.36,0],[-w*.36,r*.2],[-w*.12,r*.3],[-w*.12,r*.52],[-w*.45,r*.62],[-w*.45,r*.7],[w*.45,r*.7],[w*.45,r*.62],[w*.12,r*.52],[w*.12,r*.3],[w*.36,r*.2],[w*.36,0]],P,{n:36})
+      })
+      for(let i=0;i<8;i++){const a=i/8*Math.PI*2;ball([Math.cos(a)*r*.25,Math.sin(a)*r*.25,s*w*.36],.014,dark,{n:6})}
+    }
+  })
+  // Barrel with breech ring, jacket, recoil cylinders and cradle
+  const b=-L*g.back,m=L*(1-g.back),wall=cal*(g.thick||1)
+  function tubeAndCradle(){
+    at([0,H,0],[0,0,g.tilt],()=>{
+      const r=cal/2
+      turned([[b+cal*2.4,r+wall*.62],[b+L*.42,r+wall*.58],[b+L*.43,r+wall*.42],[m-cal*.6,r+wall*.24],...g.brake?[]:[[m-cal*.55,r+wall*.32],[m,r+wall*.3]],[m,r],[m-cal*2,r*.97]],P,{n:36})
+      turned([[m-cal*2,0],[m-cal*1.96,r*.98]],['#14130f','iron'])
+      box([b+cal*1.2,0,0],[cal*2.6,cal*2.7,cal*2.7],P);box([b+cal*.9,cal*.1,0],[cal*1.3,cal*1.7,cal*2.9],steel);bar([b+cal*.9,cal*.6,cal*1.5],[b+cal*.4,cal*1.9,cal*1.7],cal*.12,dark)
+      if(g.brake){
+        const at0=m-cal*.2,l=cal*(g.brake==='double'?3:2.1)
+        turned([[at0,r],[at0,r+wall*.4],[at0+l*.18,r+wall*.75],[at0+l*.36,r+wall*.75],[at0+l*.37,r+wall*.35],[at0+l*.62,r+wall*.35],[at0+l*.63,r+wall*.75],[at0+l*.92,r+wall*.75],[at0+l,r+wall*.5],[at0+l,r]],P,{n:28})
+        for(const s of [-1,1])box([at0+l*.5,0,s*(r+wall*.3)],[l*.24,cal*.9,wall*.4],['#14130f','iron'])
+      }
+      const c=cal*.62,front=b+L*.62,low=-(r+wall*.62+c)
+      if(g.recoil!=='above'){box([(b+cal*2.6+front)/2,low,0],[front-b-cal*2.6,c*1.7,cal*1.9],P);turned([[front,c*.8],[front+cal*.5,c*.8],[front+cal*.6,0]],dark,{centre:[0,low,0]})}
+      if(g.recoil==='above'||g.recoil==='both')turned([[b+cal*2.8,0],[b+cal*2.8,c*.85],[front-cal,c*.85],[front-cal*.8,0]],P,{centre:[0,r+wall*.62+c*.85,0]})
+      bar([0,low*.4,-cal*2-.08],[0,low*.4,cal*2+.08],cal*.5,dark,cal*.5,18)
+    })
+  }
+  tubeAndCradle()
+  const side=cal*1.6+.05
+  if(g.mount==='pedestal'){
+    // The gun of a coastal battery turns on a pivot in a bed of concrete, behind a shield that is open to the rear.
+    const S=['#8b8b84','paint']
+    turned([[0,1.05],[.12,1.05],[.16,.8],[H*.52,.55],[H*.56,.75],[H*.62,.75],[H*.62,0]],P,{turn:[0,0,Math.PI/2],n:40})
+    for(const s of [-1,1])loft([-.05,.05].map(z=>[[-.75,H*.6],[.75,H*.6],[.35,H+.18],[-.3,H+.18]].map(([x,y])=>[x,y,s*(side+.12)+z])),P)
+    const w=1.35,panel=(a,z0,z1)=>loft([0,.05].map(d=>a.map(([x,y],i)=>[x-d,y,i%2?z1:z0])),P)
+    for(const s of [-1,1]){
+      loft([0,.05].map(d=>[[1.5-d,.75,s*.34],[1.35-d,.75,s*w],[1.05-d,3,s*w*.92],[1.2-d,3.05,s*.34]]),P)
+      loft([0,.05].map(d=>[[1.35,.75,s*(w-d)],[-1.1,.9,s*(w-d)],[-1.1,2.85,s*(w*.92-d)],[1.05,3,s*(w*.92-d)]]),P)
+    }
+    loft([0,.05].map(d=>[[1.2,3.05-d,-.34],[1.05,3-d,-w*.92],[-1.1,2.85-d,-w*.92],[-1.1,2.85-d,w*.92],[1.05,3-d,w*.92],[1.2,3.05-d,.34]]),P)
+    loft([0,.05].map(d=>[[1.5-d,.75,-.34],[1.5-d,.75,.34],[1.42-d,1.6,.34],[1.42-d,1.6,-.34]]),P)
+    turned([[-.32,0],[-.32,2.5],[-.02,2.5],[0,2.45],[0,0]],S,{turn:[0,0,Math.PI/2],n:56})
+    bar([-.6,H-.1,side+.2],[-.6,H-.1,side+.42],.2,dark,.2,20)
+    return made(1)
+  }
+  const T=g.trail
+  bar([0,R,-half-.12],[0,R,half+.12],.05,dark)
+  for(const s of [-1,1])wheel(0,s*half,R,g.tyre,s)
+  // Cheeks that carry the barrel, on the axle
+  for(const s of [-1,1])loft([-.022,.022].map(z=>[[-.35,R-.05],[.25,R-.05],[.16,H-cal*.2],[-.14,H-cal*.2]].map(([x,y])=>[x,y,s*side+z])),P)
+  box([-.05,R,0],[.5,.16,side*2+.1],P)
+  if(g.mount==='box'){
+    for(const s of [-1,1])loft([-.02,.02].map(z=>[[.2,R+.1],[-.5,R+.1],[-T,.26],[-T-.15,.1],[-T+.1,.06],[-.5,R-.16],[.2,R-.1]].map(([x,y])=>[x,y,s*(side-.02-Math.max(0,-x-.5)*.03)+z])),P)
+    for(const x of [-T*.55,-T*.8])box([x,R+.1-(R-.1)*(-x-.5)/(T-.5)-.07,0],[.1,.12,side*1.9],P)
+    loft([-1,1].map(s=>[[-T+.05,.22,s*side*.95],[-T-.2,.24,s*side*.95],[-T-.12,-.02,s*side*.95],[-T-.02,-.02,s*side*.95]]),P)
+    ring([-T-.25,.26,0],.07,.02,dark,[Math.PI/2,0,0]);bar([-T+.35,.3,0],[-T-.5,.62,0],.024,dark)
+  }else for(const s of [-1,1]){
+    // Split trails, spread as for firing
+    const z=side*.6,e=side*.6+T*.32
+    loft([[[-.1,R+.1],[-.1,R-.12]],[[-T,.24],[-T,.06]]].map(([[x,y],[,q]],i)=>{const m=s*(i?e:z),w=i?.045:.075;return [[x,y,m-w],[x,y,m+w],[x,q,m+w],[x,q,m-w]]}),P)
+    loft([-.02,.02].map(d=>[[-T+.1,.3,s*e-.16],[-T+.1,.3,s*e+.16],[-T-.12+d,-.02,s*e+.2],[-T-.12+d,-.02,s*e-.2]]),P);ring([-T-.06,.3,s*e],.05,.016,dark,[Math.PI/2,0,0]);bar([-T+.5,.34,s*(e-.12)],[-T-.35,.42,s*e],.02,dark)
+  }
+  if(g.shield){
+    const [w,h,y,slope]=g.shield,x=.24,gap=cal*1.5+.06,plate=(z0,z1,a,c)=>loft([0,.012].map(d=>[[x-d,a,z0],[x-d,a,z1],[x-d-slope*(c-a)/h,c,z1],[x-d-slope*(c-a)/h,c,z0]]),P)
+    for(const s of [-1,1]){plate(s*gap,s*w/2,y,y+h);bar([x-.02,y+h*.5,s*w*.36],[-.35,R+.05,s*side],.016,dark)}
+    plate(-gap,gap,y,H-cal*1.9-.06>y?H-cal*1.9-.06:y+.05);if(H+cal*1.6+.12<y+h)plate(-gap,gap,H+cal*1.6+.12+Math.max(0,g.tilt-.05)*.5,y+h)
+    for(let i=0;i<6;i++)for(const s of [-1,1])ball([x+.008-slope*i/6,y+.06+h*i/6.4,s*(w/2-.035)],.011,dark,{n:6})
+  }
+  // Laying wheels and the sight at the left
+  for(const [x,y] of [[-.28,H-.12],[-.42,H-.3]])ring([x,y,-side-.1],.09,.012,dark,[],24)
+  bar([-.1,H+.05,-side-.03],[-.1,H+.34,-side-.03],.018,dark);box([-.1,H+.38,-side-.03],[.09,.09,.06],dark)
+  return made(1.4)
+}

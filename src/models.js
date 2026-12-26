@@ -26,7 +26,7 @@ const groups={
   ships:[['Ships','Schiffe'],'#ships'],
   detail:[['Ships cut open, in full detail','Aufgeschnittene Schiffe in allen Einzelheiten'],'#ships'],
   tanks:[['Tanks of the World Wars','Panzer der Weltkriege'],'#ships?type=tank'],
-  cannons:[['Cannons of the Napoleonic Wars','Kanonen der Napoleonischen Kriege'],'#ships?type=cannon'],
+  cannons:[['Cannons','Kanonen'],'#ships?type=cannon'],
   ancient:[['Soldiers of Greece and Rome','Soldaten Griechenlands und Roms'],'#ships?part=units'],
   units:[['Soldiers from 1756 to 1945','Soldaten von 1756 bis 1945'],'#ships?part=units'],
   planes:[['Aircraft','Flugzeuge'],'#history?area=ĉ&raids=aircraft'],
