@@ -805,6 +805,25 @@ final class RemoteTests: XCTestCase {
         snapshot("German ships sunk by Britain")
     }
     /// The panel of the raids leads to these pages, and the air war plays there.
+    func testCities() {
+        let app=launch("cities/paris")
+        let year=app.buttons.matching(NSPredicate(format:"label CONTAINS '1789'")).firstMatch
+        XCTAssertTrue(year.waitForExistence(timeout:30))
+        focus(year,.down,in:app)
+        remote.press(.select)
+        let title=app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH 'Paris around 1789'")).firstMatch
+        XCTAssertTrue(title.waitForExistence(timeout:10))
+        sleep(6)
+        XCTAssertFalse(app.staticTexts["The 3D view could not be opened."].exists)
+        focus(app.buttons["Places"],.up,in:app)
+        remote.press(.select)
+        let sight=app.buttons["Notre-Dame"]
+        XCTAssertTrue(sight.waitForExistence(timeout:10))
+        focus(sight,.down,in:app)
+        remote.press(.select)
+        sleep(4)
+        snapshot("Notre-Dame")
+    }
     func testZeppelins() {
         let app=launch("zeppelins")
         let first=app.buttons["zeppelin first1900"]

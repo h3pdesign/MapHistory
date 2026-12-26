@@ -58,6 +58,7 @@ enum Destination: Hashable {
         if link=="#forster" {self = .expeditions(nil);return}
         if link=="#history?inventions" {self = .inventions();return}
         if link.hasPrefix("#history?area="),let area=link.dropFirst(14).split(separator:"&").first {self = .history(area:String(area).removingPercentEncoding ?? String(area));return}
+        if link.hasSuffix("-3d"),case let id=String(link.dropFirst().dropLast(3)),CityPlan.all.contains(where:{ $0.id==id }) {self = .city(id);return}
         let second=link.hasSuffix("war=2")
         if link.hasPrefix("#worldwars") {self = .wars(.init(view:second ? "2":"1"));return}
         if link.hasPrefix("#navies") {self = .navies(.init(war:link.components(separatedBy:"war=").dropFirst().first ?? "2"));return}
@@ -134,12 +135,12 @@ struct Section: Identifiable {
     /// The group that is open at the start.
     var first=0
 
-    @MainActor static let all:[Section]=[history,atelier,expeditions,moon,liners,zeppelins,historians]+lineages+[orders,science,civilisations,wars,raids,battles,maps,ships,genealogy,art,music,weimar,inventions,research]
+    @MainActor static let all:[Section]=[history,atelier,cities,expeditions,moon,liners,zeppelins,historians]+lineages+[orders,science,civilisations,wars,raids,battles,maps,ships,genealogy,art,music,weimar,inventions,research]
 
     @MainActor private static var history:Section {
         let sheets:[(String,String,String)]=[("spruner500","c. 500 CE","Spruner"),("janvier1762","1762","Janvier"),("europe1812","1812","Andriveau-Goujon"),("sduk1844","1844","SDUK"),("rand1912","1912","Rand McNally")]
         let wide=AtlasData.groups[0].areas.map { Entry(title:$0.name,route:.history(area:$0.id)) }
-        let cities=CityPlan.all.map { Entry(title:CityPlan.title($0),route:.city($0)) }
+        let cities=CityPlan.all.map { Entry(title:CityPlan.title($0.id),route:.city($0.id)) }
         let groups=AtlasData.groups.dropFirst().map { group in
             Tab(name:group.name,tone:group.tone ?? "#116654",entries:group.areas.map { Entry(title:$0.name,years:$0.time.map(Self.years),route:.history(area:$0.id)) })
         }
@@ -311,6 +312,11 @@ struct Section: Identifiable {
                        text:["Who met whom, where and when: poets, thinkers and scholars, with their stories.","Wer wen wo und wann traf: Dichter, Denker und Gelehrte, mit ihren Geschichten."],
                        route:.history(area:"ŵ"),entries:times.map { time in Entry(title:time.2,years:["\(time.0)–\(time.1)","\(time.0)–\(time.1)"],route:.history(area:"ŵ",look:.init(from:time.0,to:time.1))) })
     }
+    private static var cities:Section {
+        Section(id:"cities",title:["Cities in 3D","Städte in 3D"],
+                text:["Fly over three great cities as they once stood, down to the single house, and watch them grow through the years.","Fliegen Sie über drei große Städte, wie sie einst standen, bis hinab zum einzelnen Haus, und sehen Sie zu, wie sie über die Jahre wachsen."],
+                route:.city(CityPlan.all.first?.id ?? "rome"),entries:CityPlan.all.map { Entry(title:$0.name,years:years($0.years),route:.city($0.id)) })
+    }
     private static var maps:Section {
         Section(id:"maps",title:["Regional maps in 3D","Regionale Karten in 3D"],
                 text:["Old map sheets on terrain, archaeological sites and measuring.","Alte Kartenblätter auf Gelände, archäologische Fundorte und Messen."],
@@ -364,7 +370,7 @@ struct CollectionHome: View {
         if parts.first=="ships" {return [.ships(parts.last=="detail" ? .init(detail:parts.count>2 ? String(parts[1]):"resolution"):.init(ship:parts.count>1 ? String(parts[1]):nil))]}
         if let section=Section.all.first(where:{ $0.id==parts.first ?? "" }) {
             guard parts.count>1 else {return [section.route]}
-            return [section.id=="battles" ? .battle(String(parts[1])):CityPlan.all.contains(String(parts[1])) ? .city(String(parts[1])):Int(parts[1]).map { section.entries[$0].route } ?? section.route]
+            return [section.id=="battles" ? .battle(String(parts[1])):CityPlan.all.contains(where:{ $0.id==parts[1] }) ? .city(String(parts[1])):Int(parts[1]).map { section.entries[$0].route } ?? section.route]
         }
         #endif
         return []

@@ -8,7 +8,7 @@ struct CityGround:Sendable {
         let kind,name:String
         let rank:Int
         let rings,parts,ways:[[Flat]]
-        let bridge,paved:Bool
+        let bridge,paved,main:Bool
         let low,high:Flat
     }
     let plan:CityPlan
@@ -16,15 +16,18 @@ struct CityGround:Sendable {
     private let shapes:[Shape]
     private let town:[Flat]
     private let clear:[(ink:CGColor,ring:[Flat])]
+    /// The houses of a city whose streets are the trodden earth between them.
+    private let homes:[CityWalls.Home]
 
-    init(_ plan:CityPlan,_ period:CityPlan.Period) {
+    init(_ plan:CityPlan,_ period:CityPlan.Period,_ homes:[CityWalls.Home]) {
+        self.homes=plan.town==true ? homes:[]
         self.plan=plan;self.period=period
         shapes=period.rows.map { row in
             let item=plan.items[row.item],rings=item.parts.flatMap { $0.map(corners) },ways=item.ways.map(corners)
             var low=Flat(repeating:.infinity),high=Flat(repeating:-.infinity)
             for p in rings.joined() {low=min(low,p);high=max(high,p)}
             for p in ways.joined() {low=min(low,p);high=max(high,p)}
-            return Shape(kind:item.kind,name:item.name[0],rank:item.rank ?? 9,rings:rings,parts:item.parts.compactMap { $0.first.map(corners) },ways:ways,bridge:item.bridge ?? false,paved:row.paved,low:low-12,high:high+12)
+            return Shape(kind:item.kind,name:item.name[0],rank:item.rank ?? 8,rings:rings,parts:item.parts.compactMap { $0.first.map(corners) },ways:ways,bridge:item.bridge ?? false,paved:row.paved,main:item.main ?? false,low:low-20,high:high+20)
         }
         town=corners(period.town)
         clear=period.clear.map { (Self.ink($0.ink),corners($0.ring)) }
@@ -54,19 +57,40 @@ struct CityGround:Sendable {
         func fill(_ rings:[[Flat]],_ ink:CGColor) {guard !rings.isEmpty else {return};trace(rings);c.setFillColor(ink);c.fillPath(using:.evenOdd)}
         func line(_ ways:[[Flat]],_ ink:CGColor,_ width:Double,closed:Bool=false) {guard !ways.isEmpty else {return};trace(ways,closed:closed);c.setStrokeColor(ink);c.setLineWidth(width);c.strokePath()}
         let ink={ (hex:String) in Self.ink(hex) }
-        c.setFillColor(ink(plan.green));c.fill(CGRect(x:x0,y:z0,width:right-x0,height:low-z0))
+        let built=plan.town==true
+        if !built {c.setFillColor(ink(plan.green));c.fill(CGRect(x:x0,y:z0,width:right-x0,height:low-z0))}
         // Fields and pastures
         var next=Chance(3)
         let fields=["#c3b878","#8f9f63","#b7a86c","#7f9258","#cbbd86"].map { Self.ink($0,0.28) }
-        for _ in 0..<900 {
+        for _ in 0..<(built ? 0:900) {
             let x=next.next()*2*x1-x1,z=next.next()*2*z1-z1,turn=Double(Int(next.next()*3))*0.5+0.2,colour=fields[Int(next.next()*5)],w=60+next.next()*170,h=50+next.next()*110
             guard x+300>x0,z+300>z0,x-300<right,z-300<low else {continue}
             c.saveGState();c.translateBy(x:x,y:z);c.rotate(by:turn);c.setFillColor(colour);c.fill(CGRect(x:0,y:0,width:w,height:h));c.restoreGState()
         }
         if town.count>2 {fill([town],ink("#cdbb92"));line([town],Self.ink("#cdbb92",0.6),24,closed:true)}
         for f in clear {fill([f.ring],f.ink)}
-        for i in shown where i.kind=="o" {fill(i.rings,ink("#7f9a58"));line(i.rings,ink("#b8a878"),3,closed:true)}
-        for i in shown where i.kind=="h" {fill(i.rings,ink("#4b8794"));if i.name=="Tiber" {line(i.rings,ink("#8d8a5e"),5,closed:true)}}
+        if built {
+            // Trodden earth around the houses, which makes the streets between them.
+            var drawn=0
+            c.setFillColor(ink("#b8a67f"));c.beginPath()
+            for h in homes where h.x>x0-20 && h.x<right+20 && h.z>z0-20 && h.z<low+20 {
+                let a=h.l/2+3.4,b=h.w/2+3.4
+                for (n,(u,v)) in [(-a,-b),(a,-b),(a,b),(-a,b)].enumerated() {
+                    let p=CGPoint(x:h.x+u*h.ux-v*h.uz,y:h.z+u*h.uz+v*h.ux)
+                    n==0 ? c.move(to:p):c.addLine(to:p)
+                }
+                c.closePath();drawn+=1
+                // One path for all of them would take seconds.
+                if drawn%100==0 {c.fillPath();c.beginPath()}
+            }
+            c.fillPath()
+        }
+        for i in shown where i.kind=="o" && i.rank != 9 {fill(i.rings,ink("#7f9a58"));line(i.rings,ink("#b8a878"),3,closed:true)}
+        for i in shown where i.kind=="h" && i.rank != 9 {
+            let water=ink(built ? "#416567":"#4b8794")
+            fill(i.rings,water)
+            if i.main {line(i.rings,ink(built ? "#c6b98f":"#8d8a5e"),built ? 16:5,closed:true);if built {fill(i.rings,water)}}
+        }
         for i in shown where i.kind=="q" {if let w=plan.streams[i.name] {line(i.ways,ink("#8d8a5e"),w+5);line(i.ways,ink("#6d9190"),w)}}
         let roads=shown.filter { $0.kind=="r" && !$0.bridge }
         for r in roads {line(r.ways,ink("#9a8963"),Self.wide(r.rank)+(near ? 1.6:2.5))}
@@ -96,7 +120,8 @@ struct CityGround:Sendable {
                 paths=[]
             }
         }
-        for i in shown where i.kind=="a" || i.paved {
+        if built {for i in shown where i.rank==9 {if let tone=["a":"#d3c59c","o":"#7f9a55","h":"#5f8f98"][i.kind] {fill(i.rings,ink(tone))}}}
+        for i in shown where i.paved {
             fill(i.parts,ink(i.kind=="m" ? "#b9b98a":"#d9cfb8"))
             if !near || i.kind=="m" {continue}
             // Slabs of a square, laid along its long side
@@ -111,12 +136,27 @@ struct CityGround:Sendable {
             }
         }
         // The edge fades into the country beyond.
-        if let fade=CGGradient(colorsSpace:CGColorSpace(name:CGColorSpace.sRGB),colors:[ink(plan.green),Self.ink(plan.green,0)] as CFArray,locations:[0,1]) {
+        if !built,let fade=CGGradient(colorsSpace:CGColorSpace(name:CGColorSpace.sRGB),colors:[ink(plan.green),Self.ink(plan.green,0)] as CFArray,locations:[0,1]) {
             for (from,to) in [(CGPoint(x:-x1,y:0),CGPoint(x:700-x1,y:0)),(CGPoint(x:x1,y:0),CGPoint(x:x1-700,y:0)),(CGPoint(x:0,y:-z1),CGPoint(x:0,y:700-z1)),(CGPoint(x:0,y:z1),CGPoint(x:0,y:z1-700))] {
                 c.drawLinearGradient(fade,start:from,end:to,options:.drawsBeforeStartLocation)
             }
         }
         return c.data.map { Data(bytes:$0,count:4*width*height) }
+    }
+    /// Where the gardens around the houses lie, white on black.
+    static let gardens=512
+    func gardenSheet()->Data? {
+        let n=Self.gardens,g=plan.ground
+        guard plan.town==true,let c=CGContext(data:nil,width:n,height:n,bitsPerComponent:8,bytesPerRow:4*n,space:CGColorSpace(name:CGColorSpace.sRGB)!,
+                                              bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue) else {return nil}
+        let k=Double(n)/(2*g.x),q=Double(n)/(2*g.z),r=max(2,95*k)
+        c.setFillColor(Self.ink("#000000"));c.fill(CGRect(x:0,y:0,width:n,height:n))
+        c.setFillColor(Self.ink("#ffffff",0.16))
+        for i in stride(from:0,to:homes.count,by:3) {
+            let h=homes[i],s=r*(0.6+h.tint*0.8)
+            c.fillEllipse(in:CGRect(x:(h.x+g.x)*k-s,y:Double(n)-(h.z+g.z)*q-s,width:2*s,height:2*s))
+        }
+        return c.data.map { Data(bytes:$0,count:4*n*n) }
     }
     private static func along(_ line:[Flat],_ step:Double,_ found:(Double,Double,Double,Double)->Void) {
         var left=0.0
