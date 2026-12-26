@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync,readdirSync} from 'node:fs'
 import {battles} from '../battles/index.js'
+import {battleGuns,gunsOf} from '../battles/guns.js'
 import {startRegister} from '../startRegister.js'
 import {forms} from './build.js'
 import {landFacts,landModels,landPicture} from './register.js'
@@ -19,6 +20,16 @@ test('every tank, gun and unit has a form, a picture, sources and texts in both 
     assert.ok(!s.z||s.z>s.y,s.id)
     for(const de of [false,true])for(const row of landFacts(s.land,(en,d)=>de?d:en,String))assert.ok(!/undefined|NaN/.test(row.join()),`${s.id}: ${row}`)
   }
+})
+test('the guns in the 3D view of the battles have a model and stand for units that exist',async()=>{
+  for(const [id,list] of Object.entries(battleGuns)){
+    const {default:battle}=await import(`../battles/${id}.js`),codes=Object.values(battle.records).map(r=>r[0]),own=list.at(-1)?.constructor===Object?list.at(-1):{}
+    for(const gun of [...list.filter(g=>typeof g==='string'),...Object.values(own).filter(Boolean)])assert.ok(landModels.some(s=>s.id===gun&&s.k==='cannon'),`${id}: ${gun}`)
+    for(const code of Object.keys(own))assert.ok(codes.includes(code),`${id}: ${code}`)
+    const artillery=battle.units.filter(u=>u[1]==='Artillery').length,ships=Object.values(own).filter(g=>g===null).length
+    assert.equal(gunsOf({id,...battle}).length,artillery-ships,id)
+  }
+  for(const {id,sea} of battles)if(!sea&&!battleGuns[id])assert.ok(!(await import(`../battles/${id}.js`)).default.units.some(u=>u[1]==='Artillery'),`${id} has no guns`)
 })
 test('battles and events of the units exist',()=>{
   const names=new Map(read('history/manifest').pages.flatMap((_,i)=>read('history/index-'+i)).map(r=>[r[0]+' '+r[9],r[10]]))

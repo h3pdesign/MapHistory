@@ -23,7 +23,9 @@ function camouflage([base,...patches],seed=7){
   return map
 }
 
-export function landKit(){
+/** fine below 1 draws round shapes with fewer sides, for models that are only seen small. */
+export function landKit(fine=1){
+  const sides=n=>fine<1?Math.max(6,Math.round(n*fine)):n
   const bins=new Map(),trash=[]
   let place=new T.Matrix4()
   /** Draws with another origin: at a place, turned by angles around x, y and z. */
@@ -79,7 +81,7 @@ export function landKit(){
   const box=(centre,size,look,turn=[])=>at(centre,turn,()=>add(new T.BoxGeometry(...size),look))
   /** A round bar between two places. */
   function bar(from,to,r,look,r2=r,n=12){
-    const a=v(from),b=v(to),d=b.clone().sub(a),g=new T.CylinderGeometry(r2,r,d.length(),n)
+    const a=v(from),b=v(to),d=b.clone().sub(a),g=new T.CylinderGeometry(r2,r,d.length(),sides(n))
     g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),d.normalize()));g.translate(...a.add(b).multiplyScalar(.5).toArray())
     add(g,look)
   }
@@ -93,12 +95,12 @@ export function landKit(){
     }
     loft(rings,look,{smooth:true})
   }
-  const ball=(centre,size,look,{turn=[],from=0,to=Math.PI,n=20}={})=>at(centre,turn,()=>add(new T.SphereGeometry(1,n,Math.ceil(n*.7),0,Math.PI*2,from,to-from),look),[size].flat().length===3?size:[size,size,size])
+  const ball=(centre,size,look,{turn=[],from=0,to=Math.PI,n=20}={})=>at(centre,turn,()=>add(new T.SphereGeometry(1,sides(n),Math.ceil(sides(n)*.7),0,Math.PI*2,from,to-from),look),[size].flat().length===3?size:[size,size,size])
   /** A turned body along x: rows of [x, radius]. */
   function turned(rows,look,{n=28,centre=[0,0,0],turn=[]}={}){
-    at(centre,turn,()=>{const g=new T.LatheGeometry(rows.map(([x,r])=>new T.Vector2(Math.max(r,.0001),x)),n);g.rotateZ(-Math.PI/2);add(g,look)})
+    at(centre,turn,()=>{const g=new T.LatheGeometry(rows.map(([x,r])=>new T.Vector2(Math.max(r,.0001),x)),sides(n));g.rotateZ(-Math.PI/2);add(g,look)})
   }
-  const ring=(centre,r,thick,look,turn=[],n=32)=>at(centre,turn,()=>add(new T.TorusGeometry(r,thick,8,n),look))
+  const ring=(centre,r,thick,look,turn=[],n=32)=>at(centre,turn,()=>add(new T.TorusGeometry(r,thick,fine<1?4:8,sides(n)),look))
   function made(scale=1){
     const group=new T.Group()
     for(const [key,list] of bins){

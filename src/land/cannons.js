@@ -1,6 +1,6 @@
 import {landKit} from './kit.js'
 
-// Field guns of the Napoleonic Wars. calibre, barrel (its length) and wheel are in metres. The carriage is drawn after the common form of its army.
+// Guns on wheels with a wooden carriage. profile is the outline of the barrel where it is not that of the 18th century. calibre, barrel (its length) and wheel are in metres. The carriage is drawn after the common form of its army.
 const iron=['#2b2b2c','iron'],tan=['#8a5f36','wood']
 export const cannons={
   'fr-12':{calibre:.121,barrel:2.11,wheel:1.46,wood:'#5d6b45',track:1.52},
@@ -17,10 +17,18 @@ export const cannons={
   'sx-6':{calibre:.094,barrel:1.6,wheel:1.4,wood:'#8b8f8c',track:1.42},
   'ru-12':{calibre:.1204,barrel:1.98,wheel:1.4,wood:'#4f6b46',track:1.5},
   'ru-6':{calibre:.0956,barrel:1.63,wheel:1.35,wood:'#4f6b46',track:1.48},
-  'ru-unicorn':{calibre:.155,barrel:1.63,wheel:1.4,wood:'#4f6b46',track:1.5,unicorn:true}
+  'ru-unicorn':{calibre:.155,barrel:1.63,wheel:1.4,wood:'#4f6b46',track:1.5,unicorn:true},
+  'half-cartaun':{calibre:.148,barrel:2.85,wheel:1.6,wood:'#7a5a3a',track:1.7},
+  'us-napoleon':{calibre:.117,barrel:1.68,wheel:1.45,wood:'#6b7048',track:1.52,block:true,profile:'smooth'},
+  'us-ordnance':{calibre:.076,barrel:1.75,wheel:1.45,wood:'#6b7048',track:1.52,block:true,profile:'ordnance'},
+  'us-parrott-10':{calibre:.0737,barrel:1.88,wheel:1.45,wood:'#6b7048',track:1.52,block:true,profile:'parrott'},
+  'us-parrott-20':{calibre:.0932,barrel:2.13,wheel:1.52,wood:'#6b7048',track:1.55,block:true,profile:'parrott'},
+  'fr-lahitte':{calibre:.0865,barrel:1.6,wheel:1.4,wood:'#5d6b45',track:1.45,block:true,profile:'smooth'},
+  'pr-c64':{calibre:.0785,barrel:1.94,wheel:1.4,wood:'#5a7088',track:1.45,profile:'krupp'}
 }
-export function buildCannon(id){
-  const c=cannons[id],k=landKit(),{bar,box,turned,ring,at,loft,tube,ball}=k,W=[[c.wood,...c.wood==='#c29a3c'?['#b88f33']:[]],'paint'],bronze=['#b0803a','metal'],R=c.wheel/2,cal=c.calibre,L=c.barrel,half=c.track/2
+/** fine: see landKit. A rough model has no tools and no shot beside it. */
+export function buildCannon(id,fine=1){
+  const c=cannons[id],k=landKit(fine),{bar,box,turned,ring,at,loft,tube,ball}=k,W=[[c.wood,...c.wood==='#c29a3c'?['#b88f33']:[]],'paint'],bronze={ordnance:['#33363a','iron'],parrott:['#2b2b2d','iron'],krupp:['#6d737a','metal']}[c.profile]||['#b0803a','metal'],R=c.wheel/2,cal=c.calibre,L=c.barrel,half=c.track/2
   const axle=[0,R,0],trunnion=R+.24,tilt=c.howitzer?.2:.045
   // Wheels with twelve or fourteen spokes, dished a little outwards
   for(const s of [-1,1])at([0,R,s*half],[0,0,0],()=>{
@@ -39,14 +47,28 @@ export function buildCannon(id){
     for(const s of [-1,1])loft([[0,-.045],[0,.045]].map(([,z])=>[[.42,R+.02],[.4,trunnion+.0],[.1,trunnion+.03],[-.15,trunnion+.03],[-.75,R+.0],[trail,end+.1],[trail-.12,end-.02],[trail-.02,end-.09],[-.8,R-.2],[.1,R-.07]].map(([x,y])=>[x,y,s*(gap+(x<-.7?.02+(-.7-x)*.02:0))+z])),W)
     for(const [x,y] of [[.3,R+.08],[-.75,R-.12],[-1.5,R-.36],[trail+.12,end]])box([x,y,0],[.12,.13,gap*2],W);if(!c.plain&&!c.howitzer||c.seat)box([-1.12,R-.08,0],[.55,c.seat?.24:.2,gap*2-.1],c.seat?['#4a3320','leather']:W,[0,0,.33])
   }
-  for(const s of [-1,1]){loft([-.052,.052].map(z=>[[.18,trunnion+.03],[.12,trunnion+.085],[-.02,trunnion+.09],[-.12,trunnion+.055],[-.12,trunnion+.03]].map(([x,y])=>[x,y,s*gap+z])),iron);for(const x of [-.45,-.95,-1.5]){const y=c.block?R-.13:R-.05-(-x-.45)*.36;ball([x,y,s*(gap+.05+(x<-.7?.02:0))],.028,iron,{n:8})}for(const x of [-.55,.3])bar([x,trunnion-.12,s*(gap-.06)],[x,trunnion-.12,s*(gap+.07)],.018,iron)}
+  for(const s of [-1,1]){loft([-.052,.052].map(z=>[[.18,trunnion+.03],[.12,trunnion+.085],[-.02,trunnion+.09],[-.12,trunnion+.055],[-.12,trunnion+.03]].map(([x,y])=>[x,y,s*gap+z])),iron);for(const x of c.block?[-.45]:[-.45,-.95,-1.5]){const y=c.block?R-.13:R-.05-(-x-.45)*.36;ball([x,y,s*(gap+.05+(x<-.7?.02:0))],.028,iron,{n:8})}for(const x of [-.55,.3])bar([x,trunnion-.12,s*(gap-.06)],[x,trunnion-.12,s*(gap+.07)],.018,iron)}
   bar([-.72*L*.55,R+.02,0],[-.72*L*.55,trunnion-cal*.8,0],.022,iron);for(const s of [-1,1])bar([-.72*L*.55,R+.14,s*.1],[-.72*L*.55,R+.14,0],.014,iron)
   // The end of the trail with its ring and handspike
   ring([trail-.12,end+.06,0],.07,.014,iron,[0,0,Math.PI/2]);bar([trail+.28,end+.1,0],[trail-.72,end+.45,0],.026,tan,.02,10);box([trail,end+.02,0],[.2,.05,c.block?.2:gap*2+.12],iron)
   // Barrel, from the knob at the breech to the swelling of the muzzle
-  const wall=cal*(c.howitzer?.78:.92),q=c.howitzer||c.unicorn?.42:.43
+  const wall=cal*(c.howitzer?.78:.92),q=c.howitzer||c.unicorn?.42:.43,modern=c.profile
   at([0,trunnion+.01,0],[0,0,tilt],()=>{
     const b=-L*q,m=L*(1-q),r=x=>cal/2+x
+    // Smooth barrels of the 19th century: Napoleon and La Hitte, the slim Ordnance rifle, the Parrott with its band, Krupp's breech-loader
+    if(modern){
+      const outline={
+        smooth:[[0,1],[.3,.97],[.36,.9],[.92,.62],[.95,.63],[.985,.74],[1,.7]],
+        ordnance:[[0,1.12],[.2,1.18],[.4,1.02],[.7,.72],[1,.58]],
+        parrott:[[0,1.32],[.004,1.38],[.17,1.38],[.175,1.08],[.4,1],[.93,.68],[.95,.68],[.98,.78],[1,.74]],
+        krupp:[[0,1.06],[.24,1.06],[.245,.98],[.44,.95],[.445,.82],[1,.55]]
+      }[modern].map(([x,s])=>[b+L*x,cal/2+wall*s*(modern==='ordnance'?1.05:1)]),knob=modern==='krupp'?[[b,0]]:[[b-cal*1.35,0],[b-cal*1.2,cal*.3],[b-cal*.95,cal*.36],[b-cal*.7,cal*.26],[b-cal*.5,cal*.26],[b-cal*.3,cal*.6],[b-cal*.08,outline[0][1]*.9]]
+      turned([...knob,...outline,[m,cal/2],[m-cal*1.6,cal*.49]],bronze,{n:44});turned([[m-cal*1.6,0],[m-cal*1.55,cal*.495]],['#17130f','iron'])
+      bar([0,0,-gap-.07],[0,0,gap+.07],cal*.44,bronze,cal*.44,20)
+      // The wedge that closes the breech slides in from the side.
+      if(modern==='krupp'){box([b+cal*1.6,0,0],[cal*1.5,cal*2.3,cal*3.3],bronze);bar([b+cal*1.6,0,cal*1.6],[b+cal*1.6,0,cal*2.3],cal*.5,['#54585c','iron'],cal*.5,16);bar([b+cal*1.6,-cal*.6,cal*2.3],[b+cal*1.6,cal*.6,cal*2.3],cal*.12,['#54585c','iron'])}
+      return
+    }
     const rows=[[b-cal*1.35,0],[b-cal*1.3,cal*.2],[b-cal*1.0,cal*.33],[b-cal*.7,cal*.3],[b-cal*.5,cal*.16],[b-cal*.35,cal*.2],[b-cal*.2,cal*.7],[b-.01,r(wall)*.98],[b,r(wall)*1.08],[b+cal*.28,r(wall)*1.08],[b+cal*.34,r(wall)*.99]]
     if(c.unicorn)rows.push([b+L*.3,r(wall)*.86],[b+L*.3,r(wall)*.93],[b+L*.33,r(wall)*.93],[b+L*.34,r(wall)*.76],[b+L*.7,r(wall)*.7],[b+L*.7,r(wall)*.76],[b+L*.72,r(wall)*.76],[b+L*.73,r(wall)*.67])
     else rows.push([b+L*.28,r(wall)*.92],[b+L*.28,r(wall)*.98],[b+L*.3,r(wall)*.98],[b+L*.31,r(wall)*.86],[-cal,r(wall)*.83],[b+L*.56,r(wall)*.78],[b+L*.56,r(wall)*.84],[b+L*.58,r(wall)*.84],[b+L*.59,r(wall)*.74])
@@ -56,9 +78,15 @@ export function buildCannon(id){
     if(!c.howitzer||c.seat)for(const s of [-1,1])tube([[cal*.9,r(wall)*.74,s*cal*.42],[cal*.7,r(wall)*.74+cal*.62,s*cal*.55],[-cal*.6,r(wall)*.76+cal*.62,s*cal*.55],[-cal*.9,r(wall)*.76,s*cal*.42]],[.018,.018,.018,.018],bronze,{n:8,across:[0,0,1]})
     turned([[0,.016],[.025,.016],[.025,0]],bronze,{centre:[b+cal*.9,r(wall)*.96,0],turn:[0,0,Math.PI/2],n:12})
   })
+  if(fine<1)return k.made(1)
   // Rammer and sponge at the side, a bucket under the axle and a few shot on the ground
   const side=gap+.12;bar([-1.75,R-.42,side],[.35,R+.1,side],.017,tan,.017,10);bar([.35,R+.1,side],[.52,R+.142,side],cal*.42,['#c9bfa5','fur'],cal*.42,14);bar([-1.75,R-.42,side],[-1.88,R-.452,side],cal*.4,tan,cal*.4,14)
   bar([.16,R-.34,.0],[.16,R-.12,.0],.1,['#5b4128','wood'],.115,16);tube([[.16,R-.12,-.1],[.16,R+.0,0],[.16,R-.12,.1]],[.007,.007,.007],iron,{n:6})
+  if(['ordnance','parrott','krupp'].includes(modern)||id==='fr-lahitte'){
+    // Long shells for rifled barrels
+    for(const i of [0,1,2,3])turned([[0,0],[0,cal*.48],[cal*1.35,cal*.48],[cal*1.9,cal*.34],[cal*2.25,cal*.08],[cal*2.27,0]],iron,{centre:[.3+i*cal*1.4,0,half+.62],turn:[0,0,Math.PI/2]})
+    return k.made(1.6)
+  }
   const pile=cal/2,px=.35,pz=half+.62;for(const [i,j,l] of [[0,0,0],[1,0,0],[2,0,0],[.5,.87,0],[1.5,.87,0],[1,1.73,0],[.5,.29,1],[1.5,.29,1],[1,1.15,1],[1,.58,2]])ball([px+i*cal,pile+l*cal*.816,pz+j*cal],pile,iron,{n:18})
   return k.made(1.6)
 }

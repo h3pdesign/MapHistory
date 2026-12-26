@@ -6,6 +6,7 @@ import {readDEM} from './geo.js'
 import {tone,onTone} from './battles/tones.js'
 import {dragMoves,trackpad} from './trackpad.js'
 import {fetch} from './files.js'
+import {battleGuns} from './battleGuns.js'
 
 // Least-squares fit from the 1200 × 702 plan to WGS 84 using the five
 // landmarks listed in docs/battles.md. Use the same fit for the ink and troops.
@@ -25,7 +26,8 @@ function planGrid(buffer,{nx,ny,width,depth}){
   return {nx,ny,width,depth,values,min,max}
 }
 
-export async function battleTerrain(host,image,refresh,{grid,gain,plan,title}){
+/** guns are the models of the batteries, state(i) tells where one stands, at what it fires and how long it is drawn, in pixels. */
+export async function battleTerrain(host,image,refresh,{grid,gain,plan,title},guns=[],state){
   const res=await fetch(grid?.file||'./waterloo.tif')
   if(!res.ok)throw Error('Missing battlefield elevation')
   const buffer=await res.arrayBuffer()
@@ -68,15 +70,30 @@ export async function battleTerrain(host,image,refresh,{grid,gain,plan,title}){
   controls.maxZoom=14
   controls.maxTargetRadius=width
   const settings={gain,shade:true,opacity:1,contours:false}
+  const armament=guns.length?battleGuns(guns):null,here=new T.Vector3(),there=new T.Vector3()
   let w,h,pending
   function redraw(){
     if(pending)return
     pending=requestAnimationFrame(()=>{
       pending=null
       if(!host.clientWidth||!w||!h)return
+      renderer.autoClear=true
       renderer.render(scene,camera)
+      if(armament)drawGuns()
       refresh()
     })
+  }
+  // The guns lie over the terrain like the signs, so that no slope cuts through them.
+  function drawGuns(){
+    const metres=(camera.right-camera.left)/camera.zoom/w
+    guns.forEach((_,i)=>{
+      const at=state(i)
+      if(!at)return armament.put(i,null)
+      armament.put(i,ground(at.place,here),ground(at.target,there).sub(here),at.size*metres)
+    })
+    renderer.autoClear=false
+    renderer.clearDepth()
+    renderer.render(armament.scene,camera)
   }
   function resize(){
     w=host.clientWidth;h=host.clientHeight
@@ -116,7 +133,7 @@ export async function battleTerrain(host,image,refresh,{grid,gain,plan,title}){
   reset()
 
   const point=new T.Vector3()
-  function project([x,y]){
+  function ground([x,y],to){
     const u=grid?x/1200:(a*x+b*y+c-west)/(east-west)
     const v=grid?y/plan.height:(north-d*x-e*y-f)/(north-south)
     // Interpolate on the same pair of triangles as the rendered terrain.
@@ -127,7 +144,10 @@ export async function battleTerrain(host,image,refresh,{grid,gain,plan,title}){
     const height=dx+dy<=1
       ?position.getY(k)*(1-dx-dy)+position.getY(k+1)*dx+position.getY(k+nx)*dy
       :position.getY(k+nx+1)*(dx+dy-1)+position.getY(k+1)*(1-dy)+position.getY(k+nx)*(1-dx)
-    point.set((u-.5)*width,(height-min)*settings.gain,(v-.5)*depth).project(camera)
+    return to.set((u-.5)*width,(height-min)*settings.gain,(v-.5)*depth)
+  }
+  function project(place){
+    ground(place,point).project(camera)
     return [(point.x+1)*w/2,(1-point.y)*h/2]
   }
   function panMode(active){
@@ -139,8 +159,9 @@ export async function battleTerrain(host,image,refresh,{grid,gain,plan,title}){
     stopTone()
     cancelAnimationFrame(pending)
     controls.dispose()
+    armament?.dispose()
     renderer.dispose()
     renderer.forceContextLoss()
   }
-  return {project,resize,reset,zoom,zoomed:()=>camera.zoom,set,panMode,dispose}
+  return {project,resize,reset,zoom,zoomed:()=>camera.zoom,redraw,set,panMode,dispose}
 }
