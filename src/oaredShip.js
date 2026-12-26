@@ -13,6 +13,12 @@ function workshop(detail){
   const pos=[],nor=[],uv=[],col=[],id=[],home=[],bill=[],index=[],rope=[],ropeCol=[],ropeId=[]
   let pen={surface:0,mast:0,role:0,slot:0,colour:[1,1,1],home:null}
   const using=(next,draw)=>{const old=pen;pen={...pen,...next};draw();pen=old}
+  // The guns with what shipModel.js wants to know of them. Those that point ahead or to the side can run in, by role 15 and 14.
+  const guns=[]
+  function gun(a,b,r0,r1){
+    const [x,y,z]=[0,1,2].map(i=>b[i]-a[i]),long=Math.hypot(x,y,z),role=x/long>.9?15:Math.abs(z)/long>.9?14:0
+    using({role,home:a},()=>spar(a,b,r0,r1,6));guns.push({at:b,way:[x/long,y/long,z/long],cal:r1*.9,home:a})
+  }
   const sub=(a,b)=>a.map((v,i)=>v-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
   const unit=a=>{const l=Math.hypot(...a);return l<1e-9?[0,1,0]:a.map(v=>v/l)}
   function vertex(p,n,t=[p[0],p[1]],away=pen.home||[0,0,0],billow=0){
@@ -68,9 +74,9 @@ function workshop(detail){
     const bytes=list=>list.map(v=>Math.round(Math.max(0,Math.min(1,v))*255))
     const mesh=make([['position',pos,3],['normal',nor,3],['uv',uv,2],['aColour',bytes(col),3,Uint8Array,true],['aId',id,4,Uint8Array],['aHome',home,3],['aBillow',bill,1]])
     mesh.setIndex(index)
-    return {mesh,lines:rope.length?make([['position',rope,3],['aColour',bytes(ropeCol),3,Uint8Array,true],['aId',ropeId,4,Uint8Array]]):null,pivots}
+    return {mesh,lines:rope.length?make([['position',rope,3],['aColour',bytes(ropeCol),3,Uint8Array,true],['aId',ropeId,4,Uint8Array]]):null,pivots,guns}
   }
-  return {using,sheet,quad,box,spar,bend,blob,line,finish}
+  return {using,sheet,quad,box,spar,gun,bend,blob,line,finish}
 }
 
 /** Lines of a hull: s runs from -.5 at the stern to .5 at the bow, keel and top give heights in metres. */
@@ -326,8 +332,8 @@ function galley(c,detail){
     w.using({surface:7,colour:coat.first},()=>{for(const side of [1,-1])w.box([(bow0+bow1)/2,fy,side*fw],[bow1-bow0,.8,.1]);w.box([bow1,fy,0],[.1,.8,fw*2])})
   })
   w.using({surface:0,colour:bronze},()=>{
-    if(c.round)for(let i=0;i<c.guns;i++){const a=mix(-1.45,1.45,i/(c.guns-1)),r=bow1-bow0,q=[bow0+Math.cos(a)*r,high+1.1,Math.sin(a)*fw];w.spar([q[0]-Math.cos(a),q[1],q[2]-Math.sin(a)],[q[0]+Math.cos(a)*1.3,q[1]+.08,q[2]+Math.sin(a)*1.3],.24,.17,6)}
-    else for(let i=0;i<c.guns;i++){const k=i?(i+1>>1)*(i%2?1:-1):0,long=i?2.6:5.2;w.spar([bow1+.6-long,high+.75,k*.85],[bow1+.6+(i?0:.8),high+.85,k*.85],i?.17:.3,i?.13:.22,6)}
+    if(c.round)for(let i=0;i<c.guns;i++){const a=mix(-1.45,1.45,i/(c.guns-1)),r=bow1-bow0,q=[bow0+Math.cos(a)*r,high+1.1,Math.sin(a)*fw];w.gun([q[0]-Math.cos(a),q[1],q[2]-Math.sin(a)],[q[0]+Math.cos(a)*1.3,q[1]+.08,q[2]+Math.sin(a)*1.3],.24,.17)}
+    else for(let i=0;i<c.guns;i++){const k=i?(i+1>>1)*(i%2?1:-1):0,long=i?2.6:5.2;w.gun([bow1+.6-long,high+.75,k*.85],[bow1+.6+(i?0:.8),high+.85,k*.85],i?.17:.3,i?.13:.22)}
   })
   // Poop with its canopy, and a ladder on either side
   const p0=-.485*L,p1=(from-.012)*L,py=high+c.poop,pw=c.poopWide
@@ -397,7 +403,7 @@ function galleon(c,detail){
     const s=mix(from,to,count>1?i/(count-1):0),gy=y+sheer(s)*.55,z=gy<top(s)?h.half(s,gy):h.half(s,top(s))*(1-(gy-waist)*.022),x=h.x(s,gy)
     w.using({surface:0,colour:[.006,.006,.006]},()=>w.box([x,gy-.42,side*(z-.08)],[.92,.86,.24]))
     if(detail>1){
-      w.using({surface:0,colour:iron},()=>w.spar([x,gy,side*(z-.2)],[x,gy+.05,side*(z+1.15)],.19*size,.14*size,6))
+      w.using({surface:0,colour:iron},()=>w.gun([x,gy,side*(z-.2)],[x,gy+.05,side*(z+1.15)],.19*size,.14*size))
       if(size>.7)w.using({surface:7,colour:coat.first},()=>w.quad([x-.5,gy+.48,side*(z+.05)],[x+.5,gy+.48,side*(z+.05)],[x+.5,gy+.85,side*(z+.8)],[x-.5,gy+.85,side*(z+.8)],[0,1,0]))
     }
   }
@@ -458,7 +464,7 @@ function eastern(c,detail){
   for(const x of [x0,x1])for(let i=0;i<6;i++)w.using({surface:7,colour:c.panels[i%c.panels.length]},()=>w.box([x,floor-.05,((i+.5)/3-1)*wide],[.1,high,wide/3*.94]))
   if(detail)w.using({surface:0,colour:[.012,.01,.01]},()=>{for(const side of [1,-1])for(let i=0;i<k;i++){const x=mix(x0,x1,(i+.5)/k);w.box([x,mix(low,floor,.45),side*(wide+.03)],[.35,.3,.08]);if(c.loops)w.box([x,floor+high*.5,side*(wide+.09)],[.16,.22,.06])}})
   bank(w,detail,{n:c.oars,from:from+.03,to:to-.03,L,y:low+.1,z:wide,long:c.oar,inside:.25,thick:.08,blade:[1.8,.26],reach:.45})
-  if(c.guns)for(const side of [1,-1])for(let i=0;i<c.guns;i++){const x=mix(x0+1.6,x1-1.6,i/(c.guns-1));w.using({surface:0,colour:bronze},()=>w.spar([x,floor+.75,side*(wide-1)],[x,floor+.8,side*(wide+.75)],.17,.15,6))}
+  if(c.guns)for(const side of [1,-1])for(let i=0;i<c.guns;i++){const x=mix(x0+1.6,x1-1.6,i/(c.guns-1));w.using({surface:0,colour:bronze},()=>w.gun([x,floor+.75,side*(wide-1)],[x,floor+.8,side*(wide+.75)],.17,.15))}
   if(c.curtain&&detail)w.using({surface:7,colour:coat.chequer},()=>{for(const side of [1,-1])w.box([mix(x0,x1,.5),floor+high*.1,side*(wide+.12)],[long*.5,high*.7,.05])})
   // Tower for the commander
   const [ts,ta,tb,th]=c.tower,tx=ts*L

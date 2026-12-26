@@ -209,7 +209,7 @@ export const engines={
     // The launcher: a board with a hundred holes, an arrow with its charge in each
     at([-.1,1.02,0],[0,0,.42],()=>{
       box([.12,.3,0],[.34,.62,1.16],red);box([.3,.3,0],[.02,.66,1.2],oak);for(const y of [-.03,.63])box([.12,y,0],[.4,.05,1.22],oak);for(const s of [-1,1])box([-.25,.02,s*.5],[.9,.06,.08],oak)
-      for(let r=0;r<10;r++)for(let c=0;c<10;c++){const y=.035+r*.0585,z=-.5+c*.111;bar([-.52,y,z],[.62,y,z],.0055,ash,.0055,6);k.loft([[.62,.009],[.65,.014],[.7,.001]].map(([x,w])=>[[x,y,z-w],[x,y+w,z],[x,y,z+w],[x,y-w,z]]),iron);bar([.36,y-.004,z],[.5,y-.004,z],.013,['#cbb892','cloth'],.013,8);box([-.46,y,z],[.1,.026,.002],['#e6dfc8','paint'])}
+      for(let r=9;r>=0;r--)k.flies(()=>{const y=.035+r*.0585;k.muzzle([.7,y,0],.03,'rocket');for(let c=0;c<10;c++){const z=-.5+c*.111;bar([-.52,y,z],[.62,y,z],.0055,ash,.0055,6);k.loft([[.62,.009],[.65,.014],[.7,.001]].map(([x,w])=>[[x,y,z-w],[x,y+w,z],[x,y,z+w],[x,y-w,z]]),iron);bar([.36,y-.004,z],[.5,y-.004,z],.013,['#cbb892','cloth'],.013,8);box([-.46,y,z],[.1,.026,.002],['#e6dfc8','paint'])}})
     })
     return 1.9
   }

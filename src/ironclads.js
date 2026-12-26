@@ -123,7 +123,7 @@ function virginia(kit,c,detail){
     // An oval hole lying on the slope
     using({kind:5,colour:[.003,.003,.003]},()=>sheet(kit,detail?12:6,1,(u,v)=>{const w=u*TAU,p=Math.cos(w)*.42*v,q=Math.sin(w)*.55*v,out=.07-q*t;return [x+o*out-s*p,y+q,z+s*out+o*p]}))
     if(detail)using({kind:4,colour:[.05,.045,.04]},()=>{for(let i=0;i<10;i++){const g=k=>{const w=k/10*TAU,p=Math.cos(w)*.46,q=Math.sin(w)*.6,out=.08-q*t;return [x+o*out-s*p,y+q,z+s*out+o*p]};spar(g(i),g(i+1),.05,.05,4)}})
-    if(armed)using({mount:[x-o*1.2,z-s*1.2,a,ironGuns[Math.abs(dir%180)<1?'v7':'v9'][6]*Math.PI/180],kind:4,colour:dark},()=>{
+    if(armed)using({mount:[x-o*1.2,z-s*1.2,a,ironGuns[Math.abs(dir%180)<1?'v7':'v9'][6]*Math.PI/180],kind:4,colour:dark,kick:80},()=>{
       const gx=x-o*1.2,gz=z-s*1.2,r=Math.abs(dir%180)<1?.27:.33
       spar([gx-.6,y,gz],[gx+2.45,y+.05,gz],r*1.25,r*.85,detail>1?12:6);spar([gx+2.45,y+.05,gz],[gx+2.65,y+.05,gz],r,r*.95,detail>1?12:6)
       using({kind:5,colour:[.003,.003,.003]},()=>spar([gx+2.63,y+.05,gz],[gx+2.67,y+.05,gz],r*.42,r*.42,8))
@@ -201,7 +201,7 @@ function steamer(kit,c,detail){
     const [l,w,,,out,r,room]=ironGuns[m.type]
     using({mount:[m.x,m.z,m.dir*Math.PI/180,room*Math.PI/180]},()=>{
       using({kind:0,colour:[.2,.14,.08]},()=>{box(m.x-.1,m.y,m.z,l,.55,w*.8);if(detail)for(const s of [1,-1])box(m.x,m.y+.5,m.z+s*w*.3,l*.55,.4,.16)})
-      using({kind:4,colour:dark},()=>{spar([m.x-l*.45,m.y+1.05,m.z],[m.x+l*.1,m.y+1.07,m.z],r*1.5,r*1.45,detail>1?10:6);spar([m.x+l*.1,m.y+1.07,m.z],[m.x+l*.42+out,m.y+1.12,m.z],r*1.3,r*.8,detail>1?10:6)})
+      using({kind:4,colour:dark,kick:Math.round(r*260)},()=>{spar([m.x-l*.45,m.y+1.05,m.z],[m.x+l*.1,m.y+1.07,m.z],r*1.5,r*1.45,detail>1?10:6);spar([m.x+l*.1,m.y+1.07,m.z],[m.x+l*.42+out,m.y+1.12,m.z],r*1.3,r*.8,detail>1?10:6)})
     })
   }
   staff(kit,c.points.staff[0],deckAt(-.48),c.points.staff[1]-deckAt(-.48))

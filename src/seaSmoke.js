@@ -4,7 +4,8 @@ import {common} from './seaLight.js'
 // Smoke, flashes, splashes and fire. A puff is written once when it starts; the shader moves and ages it.
 export const puff={smoke:0,flash:1,splash:2,fire:3,dark:4,ember:5}
 
-export function seaSmoke(scene,light,most){
+/** solid: the scene stands on a light page, on which a flash that only adds light would be white. Its clouds are thicker and swell at once. */
+export function seaSmoke(scene,light,most,solid=false){
   const g=new T.InstancedBufferGeometry()
   g.setAttribute('position',new T.Float32BufferAttribute([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3))
   g.setIndex([0,1,2,0,2,3])
@@ -32,7 +33,7 @@ void main(){
   if(vKind==0)p.y+=s*.16;
   if(vKind==4)p.y+=s*2.6;
   if(vKind==3)p.y+=s*4.;
-  float size=mix(iForm.y,iForm.z,vKind==1?sqrt(age):1.-pow(1.-age,2.2));
+  float size=mix(iForm.y,iForm.z,vKind==1?sqrt(age):${solid?'mix(1.-exp(-3.2*s),age,.3)':'1.-pow(1.-age,2.2)'});
   if(vKind==0||vKind==4)p.y=max(p.y,size*.5);
   if(vKind==2&&p.y<-1.){gl_Position=vec4(2.,2.,2.,1.);return;}
   float a=vSeed*6.283+(vKind==0?s*.03*(fract(vSeed*3.7)-.5):0.),c=cos(a),d=sin(a);
@@ -58,10 +59,10 @@ void main(){
   vec3 c;float a,cover=1.;
   if(vKind==1){
     a=pow(1.-vAge,1.5)*smoothstep(1.,0.,r+(m.w-.5)*.6)*vFade;
-    c=vec3(5.,2.4,.7);cover=.4;
+    c=${solid?'mix(vec3(1.5,.24,.015),vec3(4.2,1.9,.36),smoothstep(.05,.8,a));cover=1.':'vec3(5.,2.4,.7);cover=.4'};
   }else if(vKind==3){
     float f=body*(1.-vAge)*smoothstep(0.,.12,vAge);
-    a=f;cover=.5;c=mix(vec3(2.6,.5,.06),vec3(3.4,1.9,.5),smoothstep(.25,.8,f+n.w*.3));
+    a=f;cover=${solid?'.92':'.5'};c=mix(vec3(2.6,.5,.06),vec3(3.4,1.9,.5),smoothstep(.25,.8,f+n.w*.3));
   }else if(vKind==5){
     a=smoothstep(1.,.3,r);
     c=vec3(1.6,.55,.12)*(1.-vAge)+.02;
@@ -73,7 +74,7 @@ void main(){
     float lit=.5+.5*dot(normalize(vec3(e,.75)),sun);
     c=(vKind==4?vec3(.07,.06,.055):vKind==2?vec3(.85):vec3(.6,.585,.55))*(uSunColour*(.12+.42*lit*lit)+uZenith*.35+uHorizon*.42);
     c+=flashAt(vWorld)*vec3(1.,.42,.12)*.6;
-    a=body*(vKind==2?smoothstep(1.,.5,vAge)*.8:smoothstep(0.,.03,vAge)*pow(1.-vAge,.8)*(vKind==4?.9:.8))*vFade;
+    a=body*(vKind==2?smoothstep(1.,.5,vAge)*.8:smoothstep(0.,.03,vAge)*pow(1.-vAge,.8)*(vKind==4?.9:${solid?'.95':'.8'}))*vFade;
     c=inHaze(c,vWorld);
   }
   gl_FragColor=vec4(c,1.);

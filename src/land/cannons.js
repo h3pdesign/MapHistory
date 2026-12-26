@@ -50,12 +50,12 @@ export function buildCannon(id,fine=1){
   const c=cannons[id],k=landKit(fine),{bar,box,turned,ring,at,loft,tube,ball}=k,W=[[c.wood,...c.wood==='#c29a3c'?['#b88f33']:[]],'paint'],bronze={ordnance:['#33363a','iron'],parrott:['#2b2b2d','iron'],krupp:['#6d737a','metal'],armstrong:['#3a3d40','iron'],whitworth:['#33363a','iron'],bange:['#4a4e4f','iron'],screw:['#3a3d40','iron'],gatling:['#a97b3c','metal']}[c.profile]||c.metal||['#b0803a','metal'],R=c.wheel/2,cal=c.calibre,L=c.barrel,half=c.track/2
   const axle=[0,R,0],trunnion=R+.24,tilt=c.howitzer?.2:.045
   // Wheels with twelve or fourteen spokes, dished a little outwards
-  for(const s of [-1,1])at([0,R,s*half],[0,0,0],()=>{
+  for(const s of [-1,1])k.wheels([0,R,s*half],R,()=>at([0,R,s*half],[0,0,0],()=>{
     const n=c.wheel>1.5?14:12
     ring([0,0,0],R-.035,.034,W,[],56);ring([0,0,0],R-.008,.013,iron,[],56);for(const z of [-.022,.022])ring([0,0,z],R-.008,.011,iron,[],56)
     for(let i=0;i<n;i++){const a=(i+.5)/n*Math.PI*2;bar([Math.cos(a)*.09,Math.sin(a)*.09,-s*.03],[Math.cos(a)*(R-.05),Math.sin(a)*(R-.05),0],.024,W,.02,10);const b=i/n*Math.PI*2;ball([Math.cos(b)*(R-.035),Math.sin(b)*(R-.035),s*.036],.012,iron,{n:6})}
     at([0,0,0],[0,-s*Math.PI/2,0],()=>{turned([[-.17,.055],[-.15,.085],[-.05,.11],[.05,.11],[.15,.085],[.18,.06],[.18,0]],W);for(const x of [-.15,-.06,.06,.15])turned([[x-.012,.09],[x-.012,x*x>.01?.092:.114],[x+.012,x*x>.01?.092:.114],[x+.012,.09]],iron)})
-  })
+  }))
   bar([0,R,-half-.2],[0,R,half+.2],.035,iron);box([0,R,0],[.13,.14,half*2-.32],W)
   // Carriage: two cheeks, or the single block trail of the British
   const trail=c.block?-2.25:-2.35-L*.12,gap=cal*1.35+.05,end=.13
@@ -73,7 +73,8 @@ export function buildCannon(id,fine=1){
   // Barrel, from the knob at the breech to the swelling of the muzzle
   const wall=cal*(c.howitzer?.78:.92),q=c.howitzer||c.unicorn?.42:.43,modern=c.profile
   at([0,trunnion+.01,0],[0,0,tilt],()=>{
-    const b=-L*q,m=L*(1-q),r=x=>cal/2+x
+    const b=-L*q,m=L*(1-q),r=x=>cal/2+x,many=['mitrailleuse','gatling'].includes(modern)
+    k.muzzle([m,0,0],many?.013:cal,many?'burst':'gun')
     // Smooth barrels of the 19th century: Napoleon and La Hitte, the slim Ordnance rifle, the Parrott with its band, Krupp's breech-loader
     if(modern){
       const outline={
@@ -124,17 +125,16 @@ export function buildCannon(id,fine=1){
   // Rammer and sponge at the side, a bucket under the axle and a few shot on the ground
   const side=gap+.12;bar([-1.75,R-.42,side],[.35,R+.1,side],.017,tan,.017,10);bar([.35,R+.1,side],[.52,R+.142,side],cal*.42,['#c9bfa5','fur'],cal*.42,14);bar([-1.75,R-.42,side],[-1.88,R-.452,side],cal*.4,tan,cal*.4,14)
   bar([.16,R-.34,.0],[.16,R-.12,.0],.1,['#5b4128','wood'],.115,16);tube([[.16,R-.12,-.1],[.16,R+.0,0],[.16,R-.12,.1]],[.007,.007,.007],iron,{n:6})
-  if(modern==='mitrailleuse'){
+  if(modern==='mitrailleuse')k.stays(()=>{
     // Two spare plates with their 25 cartridges
     for(const x of [.2,.55]){box([x,.03,half+.62],[.2,.06,.2],bronze);for(let i=-2;i<3;i++)for(let j=-2;j<3;j++)bar([x+i*.034,.06,half+.62+j*.034],[x+i*.034,.12,half+.62+j*.034],.009,['#8d8a80','metal'],.005,8)}
-    return k.made(1.6)
-  }
-  if(modern==='gatling')return k.made(1.6)
+  })
+  if(['mitrailleuse','gatling'].includes(modern))return k.made(1.6)
   if(['ordnance','parrott','krupp','armstrong','whitworth','bange','screw'].includes(modern)||id==='fr-lahitte'){
     // Long shells for rifled barrels
-    for(const i of [0,1,2,3])turned([[0,0],[0,cal*.48],[cal*1.35,cal*.48],[cal*1.9,cal*.34],[cal*2.25,cal*.08],[cal*2.27,0]],iron,{centre:[.3+i*cal*1.4,0,half+.62],turn:[0,0,Math.PI/2]})
+    k.stays(()=>{for(const i of [0,1,2,3])turned([[0,0],[0,cal*.48],[cal*1.35,cal*.48],[cal*1.9,cal*.34],[cal*2.25,cal*.08],[cal*2.27,0]],iron,{centre:[.3+i*cal*1.4,0,half+.62],turn:[0,0,Math.PI/2]})})
     return k.made(1.6)
   }
-  const pile=cal/2,px=.35,pz=half+.62;for(const [i,j,l] of [[0,0,0],[1,0,0],[2,0,0],[.5,.87,0],[1.5,.87,0],[1,1.73,0],[.5,.29,1],[1.5,.29,1],[1,1.15,1],[1,.58,2]])ball([px+i*cal,pile+l*cal*.816,pz+j*cal],pile,iron,{n:18})
+  const pile=cal/2,px=.35,pz=half+.62;k.stays(()=>{for(const [i,j,l] of [[0,0,0],[1,0,0],[2,0,0],[.5,.87,0],[1.5,.87,0],[1,1.73,0],[.5,.29,1],[1.5,.29,1],[1,1.15,1],[1,.58,2]])ball([px+i*cal,pile+l*cal*.816,pz+j*cal],pile,iron,{n:18})})
   return k.made(1.6)
 }
