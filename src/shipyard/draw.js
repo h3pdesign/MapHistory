@@ -10,6 +10,9 @@ import {rigging} from './rig.js'
  * above, and stern, lines and bow. The numbers of each ship stand in its own folder. docs/ships.md explains what a ship needs.
  * o.alt draws the second state of a ship, o.sail its sails. A ship with stripped lies without yards and sails in its second state,
  * unless stripped says dressed: then it carries the rig given there, on every sheet. Whatever carries data-part can be chosen on the page.
+ * altPaint gives the second state masts and yards of other colours. sheathed hides the planks below the copper. lidRise is how far
+ * the open lids stand up, as a part of the height of a port. fenderFill, painted (bands of colour on the bow and stern views),
+ * anchor.stock and face (stem, rudder and cathead seen from the ends) are colours that belong to one ship.
  */
 const OAK='#a98250',ELM='#8a6234',BRASS='#c9a24a',TIMBER='#cba06a',KNEE='#c0935a'
 const mirror=points=>points.map(([y,z])=>[-y,z])
@@ -18,7 +21,7 @@ const turn=(x,z,r,a)=>[x+r*Math.cos(a),z+r*Math.sin(a)]
 const scaled=(x,z,k,svg)=>`<g transform="translate(${n(x*10)} ${n(-z*10)}) scale(${k})" style="--k:${k}">${[svg].flat(9).join('')}</g>`
 
 export function shipyard(S){
-  const R=Object.assign(rigging(S),S.ownRig),bareS=S.stripped&&{...S,...S.stripped},bareR=bareS&&Object.assign(rigging(bareS),S.ownRig),far=S.box,X0=far.back,X1=far.front,B=S.breadth/2
+  const R=Object.assign(rigging(S),S.ownRig),bareS=S.stripped&&{...S,...S.stripped},bareR=bareS&&Object.assign(rigging(bareS),S.ownRig),altR=S.altPaint&&Object.assign(rigging({...S,paint:S.altPaint}),S.ownRig),far=S.box,X0=far.back,X1=far.front,B=S.breadth/2
   const deck=Object.fromEntries(S.decks.map(q=>[q.id,q])),z=(id,x)=>id==='floor'?lineAt(S.floor,x):lineAt(deck[id].line,x)
   const seen=(q,o)=>q.when==null||q.when===!!o.alt
   const depth=q=>(q.beam??1)+(q.plank??.3)
@@ -52,7 +55,7 @@ export function shipyard(S){
     const topRows=Math.max(4,Math.round((Math.max(...xs.filter(x=>x>0&&x<S.length).map(x=>rail(x)-last.high(x))))/1)),topLine=x=>last.high(x)+(level(S.sheer)(x)-last.high(x))
     return clip(key+'hull',hull,[
       area([[X0,-3],[X1,-3],[X1,far.top],[X0,far.top]],paint.wood??WOOD,{w:0}),(paint.bands??[]).map(([a,b,f])=>field(level(a),level(b),f)),
-      bottom(paint.bottom),planking(()=>0,first.low,S.rows?.bottom??22,paint.bottom==='white'?'#a89a80':paint.bottom==='copper'?'#8f5531':'#2f2a24',paint.bottom!=='copper'),
+      S.sheathed&&paint.bottom==='copper'?[planking(()=>0,first.low,S.rows?.bottom??22,tone),bottom(paint.bottom)]:[bottom(paint.bottom),planking(()=>0,first.low,S.rows?.bottom??22,paint.bottom==='white'?'#a89a80':paint.bottom==='copper'?'#8f5531':'#2f2a24',paint.bottom!=='copper')],
       wales.slice(1).map((w,i)=>planking(wales[i].high,w.low,w.rows??5,paint.seams?.[i]??tone)),planking(last.high,topLine,topRows,paint.upperSeam??tone),
       wales.map(w=>{const f=w.f?.(o)??paint.wale??'#2b2724',rows=w.planks??4;return [area([...xs.map(x=>[x,w.high(x)]),...[...xs].reverse().map(x=>[x,w.low(x)])],f,{w:1}),planking(w.low,w.high,rows,f==='#2b2724'?'#6d655c':'#7a5a35')]}),
       S.mouldings(o).map(m=>{const l=level(m.z);return [line(xs.filter(x=>x>(m.from??-99)&&x<(m.to??999)).map(x=>[x,l(x)]),{w:m.w??3,c:m.c??DARK}),m.gold===false?'':line(xs.filter(x=>x>(m.from??-99)&&x<(m.to??999)).map(x=>[x,l(x)+.3]),{w:.9,c:'#d9bd7f'})]}),
@@ -64,20 +67,20 @@ export function shipyard(S){
   const portZ=(b,x)=>z(b.deck,x+b.w/2)+b.sill
   const gunsOf=(b,o)=>b.ports.filter(x=>!(b.empty??[]).includes(x))
   function portSide(b,x,o){
-    const v=portZ(b,x),paint=S.colours(o),lid=paint.lid??RED,k=b.gun?.k??1,armed=gunsOf(b,o).includes(x)
+    const v=portZ(b,x),paint=S.colours(o),lid=paint.lid??RED,k=b.gun?.k??1,armed=gunsOf(b,o).includes(x),up=S.lidRise??.62
     // A gun behind an open rail: carriage and muzzle, no port.
     if(b.open)return [box(x+b.w/2-.75*k,v-b.sill+.3,x+b.w/2+.75*k,v+b.h*.45,'#8c5a2b',{w:.7}),ring(x+b.w/2,v+b.h*.45,.36*k,{f:IRON}),ring(x+b.w/2,v+b.h*.45,.17*k,{f:'#111'})]
     // A round opening in the bulwark inside a carved ring.
     if(b.round){const c=[x+b.w/2,v+b.h/2];return [ring(...c,b.w*.78,{f:b.round,w:.9}),dots(span(0,11,1).map(i=>turn(...c,b.w*.64,i*Math.PI/6)),{w:1.8,c:DARK}),ring(...c,b.w/2,{f:'#1d1713',w:.8}),armed&&b.gun?metal(ring(...c,.4*k,{f:IRON})+ring(...c,.2*k,{f:'#111'}),b):'']}
     if(!armed&&b.lid!==false)return [box(x,v,x+b.w,v+b.h,paint.shut??'#cfae76',{w:1.2}),many([[[x+.6,v+b.h],[x+.6,v+b.h*.5]],[[x+b.w-.6,v+b.h],[x+b.w-.6,v+b.h*.5]]],{w:1.6,c:IRON})]
-    return [box(x,v,x+b.w,v+b.h,'#1d1713',{w:1.1}),b.lid===false?areas([square(x-.12,v-.15,x+b.w+.12,v)],OAK,{w:.5}):[area([[x-.05,v+b.h],[x+b.w+.05,v+b.h],[x+b.w-.05,v+b.h*1.62],[x+.05,v+b.h*1.62]],lid,{w:.8}),areas([.22,.78].map(q=>square(x+b.w*q-.11,v+b.h,x+b.w*q+.11,v+b.h*1.55)),IRON,{w:.35}),dots([.22,.78].flatMap(q=>[.1,.28,.46].map(h=>[x+b.w*q,v+b.h*(1+h)])),{w:.8,c:'#d8d4c8'}),many([.22,.78].map(q=>[[x+b.w*q,v+b.h*1.5],[x+b.w*q+(q-.5)*.4,v+b.h*1.9]]),{w:.55,c:ROPE}),areas([square(x-.14,v-.16,x+b.w+.14,v)],OAK,{w:.4})],
+    return [box(x,v,x+b.w,v+b.h,'#1d1713',{w:1.1}),b.lid===false?areas([square(x-.12,v-.15,x+b.w+.12,v)],OAK,{w:.5}):[area([[x-.05,v+b.h],[x+b.w+.05,v+b.h],[x+b.w-.05,v+b.h*(1+up)],[x+.05,v+b.h*(1+up)]],lid,{w:.8}),areas([.22,.78].map(q=>square(x+b.w*q-.11,v+b.h,x+b.w*q+.11,v+b.h*(1+.55*(up/.62)))),IRON,{w:.35}),dots([.22,.78].flatMap(q=>[.1,.28,.46].map(h=>[x+b.w*q,v+b.h*(1+h*(up/.62))])),{w:.8,c:'#d8d4c8'}),many([.22,.78].map(q=>[[x+b.w*q,v+b.h*(1+.5*(up/.62))],[x+b.w*q+(q-.5)*.4,v+b.h*(1+.9*(up/.62))]]),{w:.55,c:ROPE}),areas([square(x-.14,v-.16,x+b.w+.14,v)],OAK,{w:.4})],
       armed&&b.gun?metal([ring(x+b.w/2,v+b.h*.45,.36*k,{f:IRON}),ring(x+b.w/2,v+b.h*.45,.27*k,{w:.4,c:'#9aa0a3'}),ring(x+b.w/2,v+b.h*.45,.17*k,{f:'#111'})],b):'']
   }
   function anchorAt([x,v],l){
     // Shank, arms, flukes, wooden stock and puddened ring, lying along the bow.
     const c=[x-l,v-l*.06],a=k=>round([[c[0],c[1]],[c[0]+l*.05,c[1]+k*l*.17],[c[0]+l*.2,c[1]+k*l*.33]],5),w=l*.42
     return [line([[x+.4,v+.2],c],{w:w+2.2,c:INK}),line([[x+.4,v+.2],c],{w,c:IRON}),[1,-1].map(k=>[line(a(k),{w:w+3,c:INK}),line(a(k),{w:w+1,c:IRON}),area([[c[0]+l*.09,c[1]+k*l*.24],[c[0]+l*.29,c[1]+k*l*.26],[c[0]+l*.21,c[1]+k*l*.38]],IRON,{w:.8})]),
-      area([[x-1.1,v+l*.34],[x-.2,v+l*.34],[x+.4,v],[x-.2,v-l*.34],[x-1.1,v-l*.34],[x-1.5,v]],ELM),many([.27,.16,-.16,-.27].map(k=>[[x-1.35,v+l*k],[x,v+l*k]]),{w:1.4,c:IRON}),ring(x+1.2,v+.3,l*.055,{w:2,c:IRON}),many(span(0,11,1).map(i=>[turn(x+1.2,v+.3,l*.043,i*Math.PI/6),turn(x+1.2,v+.3,l*.068,i*Math.PI/6+.2)]),{w:.5,c:ROPE}),many([-.25,-.27,-.7,-.72].map(k=>[[x+l*k,v+l*.02],[x+l*k,v-l*.1]]),{w:.9,c:ROPE})]
+      area([[x-1.1,v+l*.34],[x-.2,v+l*.34],[x+.4,v],[x-.2,v-l*.34],[x-1.1,v-l*.34],[x-1.5,v]],S.anchor?.stock??ELM),many([.27,.16,-.16,-.27].map(k=>[[x-1.35,v+l*k],[x,v+l*k]]),{w:1.4,c:IRON}),ring(x+1.2,v+.3,l*.055,{w:2,c:IRON}),many(span(0,11,1).map(i=>[turn(x+1.2,v+.3,l*.043,i*Math.PI/6),turn(x+1.2,v+.3,l*.068,i*Math.PI/6+.2)]),{w:.5,c:ROPE}),many([-.25,-.27,-.7,-.72].map(k=>[[x+l*k,v+l*.02],[x+l*k,v-l*.1]]),{w:.9,c:ROPE})]
   }
   const rudder=o=>S.rudder.own?part('rudder',S.rudder.own(o)):part('rudder',area(S.rudder.shape,S.rudder.f??'#c9a468'),S.rudder.irons.map(v=>{const x=postAt(v);return [areas([square(x-S.rudder.wide*.8,v-.18,x+S.rudder.wide*.7,v+.18)],IRON,{w:.5}),dots(span(-.6,.6,.2).map(k=>[x+k*S.rudder.wide,v]),{w:1.3,c:'#d8d4c8'}),areas([square(x-.22,v-.6,x+.22,v+.35)],IRON,{w:.5})]}),many((S.rudder.seams??[]),{w:.45,c:'#7d5c33'}))
   const keel=()=>S.keelSide?part('keel',S.keelSide()):part('keel',area([[S.keel[0],0],[S.keel[1],0],[S.keel[1]-1.5,-S.keel[2]],[S.keel[0]-.2,-S.keel[2]]],OAK),many([[[S.keel[0],-S.keel[2]*.74],[S.keel[1]-1.2,-S.keel[2]*.74]]],{w:.8}),many(span(S.keel[0]+24,S.keel[1]-14,26).map(x=>[[x-2.5,-.05],[x-2.5,-.25],[x+2.5,-S.keel[2]*.55],[x+2.5,-S.keel[2]*.74]]),{w:.8}),dots(span(S.keel[0]+24,S.keel[1]-14,26).flatMap(x=>[-1.6,-.5,.5,1.6].map(k=>[x+k,-S.keel[2]*.36])),{w:1.5,c:INK}))
@@ -85,7 +88,7 @@ export function shipyard(S){
 
   function side(o={}){
     const {alt=false,key='s'}=o,bare=alt&&bareS,sail=(!bare||S.stripped.dressed)&&(o.sail??true)
-    return sideOf(bare?bareS:S,bare?bareR:R,o,sail,key)
+    return sideOf(bare?bareS:S,bare?bareR:alt&&altR||R,o,sail,key)
   }
   function sideOf(S,R,o,sail,key){
     const far=S.box,hull=S.outline(o),rail=x=>S.rail(x,o),names=Object.keys(S.rig)
@@ -97,7 +100,7 @@ export function shipyard(S){
       S.studding===false?'':R.studding(),R.yards(sail),S.gaff?part('gaff',R.gaff(o)):'',S.running===false?'':part('lines',R.running(sail,o)),S.boatsSide?part('boats',S.boatsSide(o)):'',
       rudder(o),keel(),part('head',S.head(o)),part('hull',skin(o,key),line(hull,{w:1.9,close:true})),
       part('wales',wales.map(w=>area([...span(S.waleFrom??0,S.length,2).map(x=>[x,w.high(x)]),...span(S.waleFrom??0,S.length,2).reverse().map(x=>[x,w.low(x)])],'#2b2724',{w:1,o:.001}))),S.stern?part('stern',S.stern(o)):'',S.over?.(o)??'',
-      S.steps?part('steps',S.steps.map(x=>fine.steps(x,rail(x),wales[0].high(x)+.4))):'',S.fenders?part('fenders',S.fenders.map(x=>area([[x,rail(x)],[x+.7,rail(x)],[x+.7,wales[0].low(x)],[x,wales[0].low(x)]],'#7a5a35',{w:.7}))):'',
+      S.steps?part('steps',S.steps.map(x=>fine.steps(x,rail(x),wales[0].high(x)+.4))):'',S.fenders?part('fenders',S.fenders.map(x=>area([[x,rail(x)],[x+.7,rail(x)],[x+.7,wales[0].low(x)],[x,wales[0].low(x)]],S.fenderFill?.(o)??'#7a5a35',{w:.7}))):'',
       S.batteries.filter(b=>seen(b,o)).map(b=>part(b.id,b.ports.map(x=>portSide(b,x,o)))),
       S.gallery?part('gallery',S.gallery(o)):'',names.map(k=>S.rig[k].shrouds?part(k+'Shrouds',R.shrouds(S.rig[k],o)):''),marks(),S.hawse?part('hawse',fine.hawse(S.hawse)):'',
       S.anchor?part('anchor',anchorAt(S.anchor.at,S.anchor.long),fine.cable(round([[S.anchor.at[0]+1.2,S.anchor.at[1]-.3],[S.anchor.at[0]+3,S.anchor.at[1]-3.4],S.hawse.at(-1)],8),S.anchor.cable??.6)):'',S.cathead?part('cathead',S.catheadSide(o)):'',S.figure?part('figurehead',S.figure(o)):'',
@@ -366,10 +369,10 @@ export function shipyard(S){
     out.push(part('bodyPlan',line([[mid-B-2,S.water],[mid+B+2,S.water]],{w:1.1,c:BLUE}),many(span(3,top,3).map(v=>[[mid-B-1,v],[mid+B+1,v]]),{w:.28,c:'#8aa3b0'}),many(span(3,B,3).flatMap(y=>[1,-1].map(s=>[[mid+s*y,-.4],[mid+s*y,top]])),{w:.28,c:'#8aa3b0'}),many([[.25,.12],[.42,.35],[.62,.62]].flatMap(([a,b])=>[1,-1].map(s=>[[mid,top*a],[mid+s*B,top*b*.6]])),{w:.5,c:RED}),line([[mid,-S.keel[2]],[mid,top+1]],{w:.5}),line([[mid-B,0],[mid-B,top],[mid+B,top],[mid+B,0]],{w:.5,close:true}),box(mid-.7,0,mid+.7,-S.keel[2],CUT),
       fr.map((c,i)=>[line(shift(i<mi?mirror(c):c,mid),{w:i===mi?2:1.1}),i===mi?line(shift(mirror(c),mid),{w:2}):''])))
     const band=(list,by,w)=>both(s=>{const e=l=>round(list.map(i=>[Math.max(.4,halfAt(fr[i],l(xs[i]))),l(xs[i])]),4).map(([y,v])=>[by+s*y,v]);return area([...e(w.high),...e(w.low).reverse()],w.f?.(o)??'#2b2724',{w:.5,o:.92})})
-    const view=(list,by,id,tones)=>part(id,list.map((i,k)=>{const f=shift([...mirror(fr[i]).reverse(),...fr[i]],by);return [area(f,tones(k/(list.length-1||1)),{w:k?1:1.7}),clip(key+id+k,f,[area(square(by-B-3,S.water+.5,by+B+3,-1),{copper:'#b9764a',white:'#efe7d3',tar:'#4d443b',red:'#a5503c',green:'#5b7a5e',ice:'#7d5a38'}[S.colours(o).bottom],{w:0,o:.75})]),line(f,{w:k?.35:1})]}),many(fine.runs(list.map(i=>S.section(xs[i])),by,S.water+6,24,.5),{w:.5,c:'#8a7a5c'}),wales.map(w=>band(list,by,w)))
+    const view=(list,by,id,tones)=>part(id,list.map((i,k)=>{const f=shift([...mirror(fr[i]).reverse(),...fr[i]],by);return [area(f,tones(k/(list.length-1||1)),{w:k?1:1.7}),clip(key+id+k,f,[area(square(by-B-3,S.water+.5,by+B+3,-1),{copper:'#b9764a',white:'#efe7d3',tar:'#4d443b',red:'#a5503c',green:'#5b7a5e',ice:'#7d5a38'}[S.colours(o).bottom],{w:0,o:.75})]),line(f,{w:k?.35:1})]}),many(fine.runs(list.map(i=>S.section(xs[i])),by,S.water+6,24,.5),{w:.5,c:'#8a7a5c'}),[...(S.painted?.(o)??[]),...wales].map(w=>band(list,by,w)))
     const [dark,pale]=S.tones?.(o)??[[214,187,136],[236,219,176]],tone=t=>'#'+dark.map((a,i)=>Math.round(a+(pale[i]-a)*t).toString(16).padStart(2,'0')).join('')
-    out.push(view(xs.map((_,i)=>i).filter(i=>i<=mi).reverse(),0,'sternBody',tone),S.sternFace?part('sternWindows',S.sternFace(o,{key})):'',part('rudder',box(-.8,-S.keel[2],.8,S.rudder.shape[0][1],'#c9a468',{w:1.2}),S.rudder.irons.map(v=>box(-1.2,v-.2,1.2,v+.2,IRON,{w:.4}))))
-    out.push(view(xs.map((_,i)=>i).filter(i=>i>=mi),right,'bowView',tone),part('stem',box(right-.7,-S.keel[2],right+.7,S.stem[0][1],'#c9a468',{w:1.2})),S.bowFace?part('head',S.bowFace(right,o)):'',S.hawse?part('hawse',both(s=>S.hawse.map(([x,v],i)=>[ring(right+s*(2.2+i*2.1),v,.85,{w:.9,c:ELM}),ring(right+s*(2.2+i*2.1),v,.6,{f:'#1d1713',w:1.3})]))):'',S.cathead?part('cathead',both(s=>area([[right+s*(B*.36),S.cathead[1]-3],[right+s*(B*.68),S.cathead[1]+.6],[right+s*(B*.71),S.cathead[1]-.6],[right+s*(B*.42),S.cathead[1]-4.2]],OAK))):'',part('bowsprit',ring(right,R.onSprit(S.sprit.low.feet*.3)[1],S.sprit.low.thick/24,{f:'#e3c48d',w:1.4}),ring(right,R.onSprit(S.sprit.low.feet*.3)[1],S.sprit.low.thick/70,{w:.8})))
+    out.push(view(xs.map((_,i)=>i).filter(i=>i<=mi).reverse(),0,'sternBody',tone),S.sternFace?part('sternWindows',S.sternFace(o,{key})):'',part('rudder',box(-.8,-S.keel[2],.8,S.rudder.shape[0][1],S.face?.(o).rudder??'#c9a468',{w:1.2}),S.rudder.irons.map(v=>box(-1.2,v-.2,1.2,v+.2,IRON,{w:.4}))))
+    out.push(view(xs.map((_,i)=>i).filter(i=>i>=mi),right,'bowView',tone),part('stem',box(right-.7,-S.keel[2],right+.7,S.stem[0][1],S.face?.(o).stem??'#c9a468',{w:1.2})),S.bowFace?part('head',S.bowFace(right,o)):'',S.hawse?part('hawse',both(s=>S.hawse.map(([x,v],i)=>[ring(right+s*(2.2+i*2.1),v,.85,{w:.9,c:ELM}),ring(right+s*(2.2+i*2.1),v,.6,{f:'#1d1713',w:1.3})]))):'',S.cathead?part('cathead',both(s=>area([[right+s*(B*.36),S.cathead[1]-3],[right+s*(B*.68),S.cathead[1]+.6],[right+s*(B*.71),S.cathead[1]-.6],[right+s*(B*.42),S.cathead[1]-4.2]],S.face?.(o).cathead??OAK))):'',part('bowsprit',ring(right,R.onSprit(S.sprit.low.feet*(S.sprit.seen??.3))[1],S.sprit.low.thick/24,{f:'#e3c48d',w:1.4}),ring(right,R.onSprit(S.sprit.low.feet*(S.sprit.seen??.3))[1],S.sprit.low.thick/70,{w:.8})))
     out.push(water(-B-3,B+3),water(right-B-3,right+B+3),ruler(-15,-S.keel[2]-2,30))
     const h=far.end??far.top
     return sheet([-(B+7)*10,-h*10,(gap*2+B*2+14)*10,h*10+80],'Stern, body plan and bow',out)

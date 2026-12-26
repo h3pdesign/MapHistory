@@ -117,8 +117,12 @@ A ship has a folder there with four files:
 
 - Measured on seven plans in Royal Museums Greenwich, ZAZ0120 to ZAZ0126, at 1:48. They are linked on the page.
 - Two states: Trafalgar 1805, and 1765 as built. Hull, decks and ports are the same for both.
+- `carving.js` holds what is carved and painted: stern, galleries, figureheads, bulkhead at the bow, hammock nettings, rudder and catheads. 1805 follows the restored ship as seen on photographs, which were only looked at. The first figurehead follows the description of the museum's model.
+- Colours that differ from other ships are options in `spec`, explained at the top of draw.js. Without them a ship is drawn as before.
+- Guns of 1805 follow object 66475 in Greenwich: 28 on the middle deck, so the foremost port there is empty.
+- Yellow mast hoops, black hoops of the enemy and the union jacks on the stays are told by Beatty.
 - Masts and yards follow Steel's rules, because no list of this ship was found.
-- Not certain: the use of single rooms on the orlop, the carvings of 1765, the shades of 1805, furniture and contents.
+- Not certain: the use of single rooms on the orlop, the carvings of 1765, the shades of 1805, who stood beside the arms of the figurehead (children on Turner's sketch, sailor and marine in the history of 1891), furniture and contents.
 
 ### Dannebroge
 
