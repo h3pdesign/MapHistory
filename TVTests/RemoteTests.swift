@@ -41,7 +41,7 @@ final class RemoteTests: XCTestCase {
     func testStartPage() {
         let app=launch()
         focus(app.buttons["history"],.down,in:app)
-        for section in ["expeditions","battles","maps","orders","lineage-rome","lineage-shoguns","worldwars","raids","ships","liners","moon","genealogy","atelier","art","weimar","inventions","research"] {focus(app.buttons[section],.down,in:app)}
+        for section in ["expeditions","battles","maps","orders","lineage-rome","lineage-shoguns","worldwars","raids","ships","liners","historians","moon","genealogy","atelier","art","weimar","inventions","research"] {focus(app.buttons[section],.down,in:app)}
         focus(app.buttons["genealogy"],.up,in:app)
         snapshot("Start page")
         remote.press(.select)
@@ -708,6 +708,44 @@ final class RemoteTests: XCTestCase {
         remote.press(.menu)
         sleep(2)
         XCTAssertTrue(day.exists)
+    }
+    /// The historians: a page from the cards and back, a journey on the drawing, and the way from the map's panel to the overview.
+    func testHistorians() {
+        let app=launch("historians")
+        let card=app.buttons["cards herodotus"],name=app.staticTexts["historianName"]
+        XCTAssertTrue(card.waitForExistence(timeout:30))
+        remote.press(.down)
+        remote.press(.right)
+        remote.press(.select)
+        XCTAssertTrue(name.waitForExistence(timeout:10))
+        let first=name.label
+        remote.press(.left)
+        remote.press(.select)
+        sleep(1)
+        XCTAssertNotEqual(name.label,first)
+        snapshot("The next historian")
+        remote.press(.menu)
+        sleep(1)
+        XCTAssertFalse(name.exists)
+        remote.press(.select)
+        XCTAssertTrue(name.waitForExistence(timeout:10))
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Map"].waitForExistence(timeout:20))
+        sleep(8)
+        snapshot("A historian on the map")
+        remote.press(.menu)
+        XCTAssertTrue(name.waitForExistence(timeout:10))
+    }
+    func testHistoriansJourneys() {
+        let app=launch("historians/journeys")
+        XCTAssertTrue(app.buttons["follow herodotus"].waitForExistence(timeout:30))
+        remote.press(.down)
+        sleep(1)
+        snapshot("A journey on the drawing")
+        XCTAssertTrue(app.staticTexts["journeyStops"].exists)
+        remote.press(.select)
+        sleep(12)
+        snapshot("Following the journey")
     }
     /// The navies: from the table of who sank whom to the ships, and one of them by name.
     func testNavies() {

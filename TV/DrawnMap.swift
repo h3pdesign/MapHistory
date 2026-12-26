@@ -89,6 +89,7 @@ final class DrawnMap {
     func play(_ hunt:AtlasData.Hunt) {engine.play(hunt.file,hunt.id)}
     /// Shows the houses of one Christian order alone.
     func order(_ name:String,move:Bool) {engine.order(name,move:move)}
+    func historian(_ key:String) {engine.historian(key)}
     func person(_ key:String,_ work:String?) {engine.person(key,work)}
     /// Pictures of the vessels of the expeditions, by their names, sizes and the way they face.
     private(set) var ships:[String:CGImage]=[:]
