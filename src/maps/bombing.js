@@ -4,6 +4,7 @@ export default {
   area:{id:'ĉ',name:['Bombing of Germany','Bombenkrieg über Deutschland'],view:[10.6,51.2,12],years:[1940,1945],clear:[5.5,47,20.7,55.2]},
   // The raids and ruins lie over the map of the Second World War.
   span:[1940,1945],box:[-3,46.5,22,56],over:true,aqueducts:false,
+  overview:['#worldwars','Overview of the World Wars','Überblick über die Weltkriege'],
   related:['ww2','britain','germany','ideologies','inventors'],
   load:()=>import('../raidsMap.js').then(m=>draw=>m.raidsMap(draw))
 }

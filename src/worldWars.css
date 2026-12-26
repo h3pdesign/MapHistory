@@ -1,0 +1,112 @@
+/* Overview of both World Wars. --war is the colour of a war, shared with the comparison of the navies. */
+#worldwars{--war1:light-dark(#8a6a3a,#d0aa72);--war2:light-dark(#4f6472,#9db6c6);inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:light-dark(#f6f8f7,#121918)}
+#worldwars[open]{display:flex;flex-direction:column}
+#worldwars [hidden]{display:none!important}
+#worldwars>header{flex:none}
+#worldwars h1{margin:0;font-size:16px;font-weight:650;letter-spacing:-.3px}
+#worldwars.tabbed>header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#worldwars section{padding:0;border:0}
+#worldwars :is(button,a,input):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.warsPage{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.warsPage:focus{outline:0}
+.war1{--war:var(--war1)}
+.war2{--war:var(--war2)}
+.warsPage>section,.warsHero>div,.warsNav>div{width:min(1240px,100% - 48px);margin-inline:auto}
+.warsHero{padding:34px 0 30px;color:#f1ede4;background:linear-gradient(100deg,#2b2419,#1e2a31)}
+.warsHero small{font-size:13.5px;font-weight:600;color:#d8c39c;font-variant-numeric:tabular-nums}
+#worldwars .warsHero h2{height:auto;margin:5px 0 10px;font:normal 42px/1.1 var(--serif);letter-spacing:-.8px}
+.warsHero p{max-width:640px;margin:0;font-size:15.5px;line-height:1.55;color:#d6d3cb}
+.warsNav{position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line);background:var(--surface)}
+.warsNav>div{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+#worldwars .warsNav button{flex:none;height:46px;padding:0 13px;border-radius:0;font-size:14px;white-space:nowrap}
+#worldwars .warsNav button:first-child{margin-left:-13px}
+.warHead{display:flex;align-items:end;justify-content:space-between;gap:16px 32px;padding:34px 0 16px}
+.warHead>div{max-width:740px}
+.warYears{display:block;font-size:13.5px;font-weight:650;color:var(--war);font-variant-numeric:tabular-nums}
+#worldwars .warsPage>section h2{display:block;height:auto;margin:3px 0 7px;font:normal 30px/1.15 var(--serif);letter-spacing:-.4px}
+.warHead p,.warToll>p{margin:0;font-size:14.5px;line-height:1.55;color:var(--muted)}
+.warOpen{display:flex;align-items:center;gap:8px;flex:none;height:42px;padding:0 17px;border-radius:9px;background:var(--fill);color:#fff;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.warOpen:hover{background:var(--accent-deep)}
+.warCourse{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(290px,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.warStage{min-width:0;border-right:1px solid var(--line)}
+/* The map stays light in both settings, like all maps. */
+.warPicture{position:relative;height:clamp(250px,36vw,470px);background:#c3d6da}
+.warPicture canvas{display:block;width:100%;height:100%}
+.warFrames{position:absolute;right:12px;top:12px;display:flex;border-radius:9px;overflow:hidden;box-shadow:var(--floating)}
+#worldwars .warFrames button{height:36px;padding:0 12px;border-radius:0;background:var(--surface);font-size:13px}
+#worldwars .warFrames button:hover{background:var(--tint)}
+#worldwars .warFrames button[aria-pressed=true]{background:var(--fill);color:#fff}
+.warFrames svg{width:16px;height:16px}
+.warControls{display:flex;align-items:center;gap:14px;padding:13px 18px 2px}
+#worldwars .warPlay{flex:none;width:44px;height:44px;border-radius:50%;background:var(--fill);color:#fff}
+#worldwars .warPlay:hover{background:var(--accent-deep)}
+.warControls input{flex:1;min-width:0;margin:0}
+.warDay{display:flex;flex-wrap:wrap;gap:2px 10px;min-height:22px;padding:4px 18px 0 76px;font-size:14px;line-height:1.45;color:var(--muted)}
+.warDay strong{font-weight:650;color:var(--text);font-variant-numeric:tabular-nums}
+.warKey{display:flex;flex-wrap:wrap;gap:4px 16px;padding:9px 18px 16px 76px;font-size:12.5px;color:var(--muted)}
+.warKey span::before{content:'';display:inline-block;width:11px;height:11px;margin-right:7px;border-radius:3px;background:var(--tone);vertical-align:-1px}
+.warChapters{margin:0;padding:8px;list-style:none}
+#worldwars .warChapters button{display:grid;grid-template-columns:90px minmax(0,1fr);justify-content:stretch;gap:0;width:100%;min-height:46px;padding:9px 12px;border-radius:9px;text-align:left;line-height:1.3}
+.warChapters small{font-size:12.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.warChapters strong{font-size:14.5px;font-weight:600}
+.warChapters .open{border-radius:9px;background:color-mix(in srgb,var(--war) 13%,var(--surface))}
+.warChapters .open small{color:var(--war)}
+.warChapters li>div{padding:0 14px 12px 102px}
+.warChapters p{margin:0 0 6px;font-size:13.5px;line-height:1.55}
+.warChapters ul{margin:0;padding:0;list-style:none}
+.warChapters li li a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px;font-size:13.5px;font-weight:570;line-height:1.3;color:var(--accent);text-decoration:none}
+.warChapters li li a:hover{text-decoration:underline;text-underline-offset:3px}
+.warChapters li li svg{width:15px;height:15px}
+.warToll{padding-top:44px!important}
+.warToll>p{max-width:740px}
+.tollWars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:18px 0 12px}
+.tollWars>div{padding:18px 22px 20px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+#worldwars .tollWars h3,#worldwars .warRow h3{height:auto;margin:0;font:normal 20px/1.2 var(--serif)}
+.tollWars>div>div{margin-top:14px}
+.tollDots{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:5px;max-width:420px}
+.tollDots i{aspect-ratio:1;border-radius:50%;background:var(--war)}
+.tollDots.civilians i{background:none;border:2.5px solid var(--war)}
+.tollWars p{margin:8px 0 0;font-size:14px}
+.tollWars p strong{font:normal 19px/1.2 var(--serif)}
+#worldwars .tollNote{margin-top:14px;font-size:13.5px}
+.tollSources{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px!important}
+.tollSources a{font-size:12.5px;color:var(--accent)}
+.warThemes{padding:44px 0 56px!important}
+.warRow{margin-top:20px}
+.warRow ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:11px 0 0;padding:0;list-style:none}
+.warRow a{display:block;height:100%;padding-bottom:13px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);color:var(--text);text-decoration:none}
+.warRow a:hover{border-color:var(--accent)}
+.warRow a>:not(.warCover){display:block;margin:0 14px;line-height:1.4}
+.warCover{display:grid;place-items:center;height:104px;margin-bottom:11px;overflow:hidden;background:#2a363b}
+.warCover img{display:block;width:100%;height:100%;object-fit:cover}
+.air .warCover img[src*=planes]{object-fit:contain;background:radial-gradient(#f8faf9,#d3dedf)}
+.warCover b{font:normal 24px/1 var(--serif);color:#e6dfd0}
+.warRow small{font-size:12.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.warRow strong{margin-top:2px!important;font-size:14.5px;font-weight:620}
+.warRow a:hover strong{color:var(--accent)}
+.warRow a>span:last-child{margin-top:3px!important;font-size:13px;color:var(--muted)}
+.warMarks i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px;background:var(--war);vertical-align:-1px}
+.warMarks i:last-child{margin-right:8px}
+#atlas .overviewLink{display:block;margin-bottom:10px;font-size:13px;font-weight:570;color:var(--accent)}
+@media(max-width:900px){
+  .warCourse{grid-template-columns:minmax(0,1fr)}
+  .warStage{border-right:0;border-bottom:1px solid var(--line)}
+  .warPicture{height:clamp(240px,56vw,440px)}
+}
+@media(max-width:700px){
+  .warsPage>section,.warsHero>div,.warsNav>div{width:calc(100% - 32px)}
+  .warsHero{padding:26px 0 24px}
+  #worldwars .warsHero h2{font-size:33px}
+  .warHead{flex-direction:column;align-items:stretch;padding-top:26px}
+  .warOpen{justify-content:center;height:44px}
+  .warDay,.warKey{padding-left:18px}
+  .warControls{padding-inline:16px}
+  #worldwars .warChapters button{grid-template-columns:86px minmax(0,1fr)}
+  .warChapters li>div{padding-left:14px}
+  .warChapters li li a{min-height:44px}
+  .tollWars{grid-template-columns:minmax(0,1fr);gap:14px}
+  .tollWars>div{padding:16px}
+  .warRow ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .warRow a>:not(.warCover){margin-inline:11px}
+  .warCover{height:84px}
+}

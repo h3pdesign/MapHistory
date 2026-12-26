@@ -116,6 +116,17 @@
 .liners ul{scrollbar-color:#4a647c transparent}
 .liners li img{height:84px;background:linear-gradient(#dfe7ec,#b9c8d2);object-position:50%}
 .liners li small{color:#a4b6c5}
+/* The World Wars, in the colours of their overview. */
+.sectionCards .worldwars{background:linear-gradient(100deg,#2b2419,#1e2a31);border-color:light-dark(#2b2419,#4a4437);color:#f1ede4}
+.worldwars .cover{background:#c3d6da}
+.worldwars .cover span{background:linear-gradient(#1f1d1800,#1f1d18e6);color:#e4ddd0}
+.worldwars p{color:#cfcac0}
+.worldwars nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13.5px}
+#start .worldwars nav a{color:#f1ede4}
+.worldwars ul{scrollbar-color:#6b6350 transparent}
+.worldwars li img{height:84px;object-position:50%}
+.worldwars li img[src*=planes]{background:#dbe5e6}
+.worldwars li small{color:#b9b3a5}
 /* The bombing of Germany: rings show the share of dwellings destroyed. */
 .sectionCards .raids{background:#1f1719;border-color:light-dark(#1f1719,#43322f);color:#f5e9e2}
 .raids .cover{background:#1f6068}
