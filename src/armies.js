@@ -31,7 +31,7 @@ const middle=v=>Array.isArray(v)?(v[0]+v[1])/2:v
 const lands={germany:id=>id==='1'||id==='2'?'de':'pr',austria:id=>id==='1'?'at':'oe',britain:'uk',france:'fr',russia:id=>id==='2'?'su':'ru',usa:'us',japan:'jp',italy:'it',ottoman:'tr',china:'cn'}
 const armyOf=(war,s)=>s.id==='sx-6'?undefined:typeof lands[s.c]==='function'?lands[s.c](war):lands[s.c]
 /** The tanks, guns and soldiers of the register that belong to a war. */
-export const modelsOf=war=>landModels.filter(s=>s.k==='cannon'?war.id==='napoleon':s.y>=war.models[0]&&s.y<=war.models[1])
+export const modelsOf=war=>landModels.filter(s=>s.k==='cannon'?s.a.includes(war.map):s.y>=war.models[0]&&s.y<=war.models[1])
 
 export function createArmies(leave){
   const el=make('dialog')
@@ -86,9 +86,9 @@ export function createArmies(leave){
       const id=armyOf(w.id,s),tile=link('','#ships?ship='+s.id,Object.assign(make('img'),{src:landPicture(s.id),alt:'',loading:'lazy',width:528,height:352}),make('strong','',of(s.n)),make('small','',names[id]&&flag(id),of(s.type)))
       return make('li','',tile)
     }))]:[]
-    const arms=mine.filter(s=>s.k==='tank'||s.k==='cannon'),men=mine.filter(s=>!arms.includes(s))
+    const tanks=mine.filter(s=>s.k==='tank'),guns=mine.filter(s=>s.k==='cannon'),men=mine.filter(s=>s.k!=='tank'&&s.k!=='cannon')
     return section('armyModels',t('Soldiers and weapons','Soldaten und Waffen'),t('Every picture opens a model that you can turn, with strength, equipment and sources.','Jedes Bild öffnet ein Modell zum Drehen, mit Stärke, Ausrüstung und Quellen.'),
-      ...row(t('Soldiers','Soldaten'),men,'#ships?part=units'),...row(w.id==='napoleon'?t('Field guns','Feldgeschütze'):t('Tanks','Panzer'),arms,w.id==='napoleon'?'#ships?type=cannon':'#ships?type=tank'))
+      ...row(t('Soldiers','Soldaten'),men,'#ships?part=units'),...row(t('Tanks','Panzer'),tanks,'#ships?type=tank'),...row(t('Cannons','Kanonen'),guns,'#ships?type=cannon'))
   }
   function battles(){
     const w=wars[war],most=Math.max(...w.battles.flatMap(b=>b.sides.flatMap(s=>[middle(s.strength),middle(s.losses)])))

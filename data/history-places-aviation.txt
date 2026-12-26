@@ -63,3 +63,16 @@ AvHongKong 114.2 22.32 Kai Tak, Hong Kong~Kai Tak, Hongkong
 AvFloydBennett -73.89 40.59 Floyd Bennett Field, New York
 AvPortWashington -73.71 40.84 Port Washington, New York
 AvLosAngeles -118.28 34.16 Glendale, Los Angeles
+AvCrotoy 1.62 50.22 Le Crotoy
+AvRio -43.17 -22.9 Rio de Janeiro
+AvBuenosAires -58.36 -34.6 Buenos Aires
+AvWestminster -0.123 51.5 Westminster, London
+AvDarwin 130.85 -12.43 Darwin
+AvCurtissField -73.7 40.67 Curtiss Field, Valley Stream
+AvWenatchee -120.2 47.4 Wenatchee
+AvCulmore -7.26 55.05 Culmore, near Londonderry~Culmore bei Londonderry
+AvChicagoLake -87.6 41.88 Lake Michigan, Chicago~Michigansee, Chicago
+AvNatrun 30.1 30.3 Wadi Natrun~Wadi Natrun
+AvBaleine -59.83 45.95 Baleine Cove, Cape Breton~Baleine Cove, Kap-Breton-Insel
+AvMangere 174.78 -36.97 Mangere, Auckland
+AvPearson -122.66 45.62 Pearson Field, Vancouver (Washington)

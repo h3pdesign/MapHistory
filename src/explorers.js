@@ -19,6 +19,20 @@ export function face(key){
   small.loading='lazy'
   return small
 }
+// What a picture shows, its author, licence and page.
+function credit([file,author,licence,en,de],licences){
+  const [name,address]=licences[licence],line=make('small'),page='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file)
+  const link=(text,href)=>Object.assign(make('a','',text),{href,target:'_blank',rel:'noopener'})
+  line.append(t('Picture: ','Bild: ')+t(en,de).replace(/\.$/,'')+'. ',author?author+' · ':'',
+    link(name==='Public domain'?t(name,'Gemeinfrei'):name==='No restrictions'?t(name,'Ohne Einschränkung'):name,address||page),' · ',link('Wikimedia Commons ↗︎',page))
+  return line
+}
+/** The picture of a journey with its credit, for the pages of other sections. */
+export function portrait(id){
+  const picture=image(id),caption=make('figcaption')
+  explorers().then(({pictures,licences})=>{picture.alt=t(...pictures[id].slice(3));caption.append(credit(pictures[id],licences))}).catch(error=>console.error(error))
+  return [picture,caption]
+}
 // A section that fills itself, or stays hidden for a journey without a text.
 export function explorer(id){
   const section=make('section','explorer')
@@ -30,15 +44,11 @@ export function explorer(id){
     list.append(...t(english,german).map(point=>make('li','',point)))
     section.append(make('p','',summary(about)),list)
     if(pictures[key]){
-      const [file,author,licence,en,de]=pictures[key],[name,address]=licences[licence],picture=image(key),credit=make('small')
-      const page='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file)
-      const link=(text,href)=>Object.assign(make('a','',text),{href,target:'_blank',rel:'noopener'})
+      const [,,,en,de]=pictures[key],picture=image(key)
       picture.alt=t(en,de)
       picture.onload=()=>section.classList.toggle('wide',picture.naturalWidth>picture.naturalHeight*1.1)
-      credit.append(t('Picture: ','Bild: ')+t(en,de).replace(/\.$/,'')+'. ',author?author+' · ':'',
-        link(name==='Public domain'?t(name,'Gemeinfrei'):name==='No restrictions'?t(name,'Ohne Einschränkung'):name,address||page),' · ',link('Wikimedia Commons ↗︎',page))
       section.prepend(picture)
-      section.append(credit)
+      section.append(credit(pictures[key],licences))
     }
     section.hidden=false
   }).catch(error=>console.error(error))
