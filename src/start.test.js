@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {readFile,stat} from 'node:fs/promises'
 import {journeyGroups} from './startJourneys.js'
 import {figures} from '../scripts/orders-figures.mjs'
+import {startFlights} from './startFlights.js'
 import {linerPicture,startLiners} from './startLiners.js'
 import {startOrders} from './startOrders.js'
 import {startHistorians} from './startHistorians.js'
@@ -37,6 +38,14 @@ test('the flights on the start page exist',async()=>{
   for(const [,id,name,year] of rows){
     const m=missions.find(m=>m.id===id)
     assert.ok(m?.pic&&m.n[0]===name&&m.a.startsWith(year),id)
+  }
+})
+test('the flyovers on the start page are all flights of the zeppelins, with a picture',async()=>{
+  const {flights}=JSON.parse(await readFile(new URL('../public/zeppelins/zeppelins.json',import.meta.url),'utf8'))
+  assert.deepEqual(startFlights.map(f=>f[0]).sort(),flights.map(f=>f.id).sort())
+  for(const [id,year] of startFlights){
+    assert.equal(year,Number(flights.find(f=>f.id===id).y),id)
+    await stat(new URL('../public/start/flyovers/'+id+'.webp',import.meta.url))
   }
 })
 test('the liners on the start page are in the ships register, with a picture',async()=>{

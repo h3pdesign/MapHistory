@@ -21,6 +21,7 @@ export const themes=[
     ['#leyte','battles/leyte-thumb.webp',[2],'1944',['Leyte Gulf','Golf von Leyte'],['Four battles in two days in the Philippines.','Vier Schlachten in zwei Tagen vor den Philippinen.']]
   ]},
   {id:'air',name:['In the air','In der Luft'],cards:[
+    ['#zeppelins?flight=mathy1915','start/flyovers/raids.webp',[1],'1915–1918',['Zeppelin raids on Britain','Zeppelinangriffe auf Großbritannien'],['The airships over London, followed in 3D, and the men on both sides.','Die Luftschiffe über London, in 3D verfolgt, und die Männer auf beiden Seiten.']],
     ['#history?area=ĉ','start/raids.webp',[2],'1940–1945',['Bombing of Germany','Bombenkrieg über Deutschland'],['The great raids, and how much of each city was destroyed.','Die großen Angriffe und wie viel von jeder Stadt zerstört wurde.']],
     ['#history?area=ĉ&raids=aircraft','bombing/planes/lancaster.webp',[2],'1940–1945',['Aircraft in 3D','Flugzeuge in 3D'],['Bombers and fighters as models to turn.','Bomber und Jäger als Modelle zum Drehen.']]
   ]},
