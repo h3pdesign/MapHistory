@@ -4,7 +4,7 @@ import {binnacle,grain,belfry,lantern} from '../resolution/detail.js'
 
 /** A sheet with single fittings many times larger than on the other sheets. Every ship names the pieces that belong to it. */
 const side=(z,h,lid)=>[areas([square(-.1,-1.4,1.5,z),square(-.1,z+h,1.5,z+h+3)],CUT,{w:.9}),many([.25,1.1].flatMap(x=>[[[x,-1.4],[x,z]],[[x,z+h],[x,z+h+3]]]).concat(span(-.6,z-.3,1).concat(span(z+h+.9,z+h+2.6,1)).flatMap(v=>[[[-.1,v],[.25,v]],[[1.1,v+.3],[1.5,v+.3]]])),{w:.6}),lid?area([[1.5,z+h],[1.5+h*.8,z+h+h*.5],[1.4+h*.8,z+h+h*.5+.2],[1.45,z+h+.25]],RED,{w:.8}):'',box(-13,-.4,-.1,0,CUT,{w:.8}),many(span(-12.2,-.8,.95).map(x=>[[x,0],[x,-.4]]),{w:.5}),box(-13,-1.4,-.1,-.4,'#cba06a',{w:.8})]
-export const gunPiece=(yard,b,title)=>['gun',b.id,title,[-13,5],-1.7,[side(b.sill,b.h,b.lid!==false),yard.cannonCross(1,-.1,1.5,0,b.sill+b.h*.45,b.gun)],18.4,b.sill+b.h+3.4]
+export const gunPiece=(yard,b,title)=>['gun',b.id,title,[-13,5],-1.7,[side(b.sill,b.h,b.lid!==false),yard.cannonCross(1,-.1,1.5,0,b.sill+b.h*.45,b.gun,b)],18.4,b.sill+b.h+3.4]
 export function fittings(S,extra=[]){
   const all=[...extra,
     ['capstan','capstan','Capstan · Gangspill',[-2,2],-3.75,capstan(),8.8,5],['capstanTop','capstan','Capstan from above · Gangspill von oben',[-2,2],-4.4,capstanTop(),8.8,4.4],['side','futtocks','Side of the ship cut · Bordwand im Schnitt',[-4,-1],-3.7,sideCut(),6.6,5],

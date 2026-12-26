@@ -1,6 +1,6 @@
 // The parts of a browser that the drawn maps use, for the Apple TV app. It runs src/tv/maps.js in JavaScriptCore,
 // which has no page, no canvas and no network. TV/MapEngine.swift provides `native`. Import this file first.
-import {Canvas,Path} from './canvas.js'
+import {Canvas,Path,flush} from './canvas.js'
 
 const native=globalThis.native
 // Tells when the elements changed, so that the app shows them anew.
@@ -132,10 +132,32 @@ const make=tag=>{
   }
   return node
 }
+// The pictures that maps draw on the globe, in the folders of the app. All others are only named in a card.
+const photos={'./art/people/':'historians/','./danishcolonies/':'danishcolonies/'}
+function image(){
+  const node=make('img')
+  let src=''
+  Object.defineProperty(node,'src',{get:()=>src,set(address){
+    src=address
+    const folder=node.onload&&Object.keys(photos).find(f=>address.startsWith(f))
+    if(!folder)return
+    Promise.resolve().then(()=>{
+      const canvas=new Canvas()
+      flush()
+      const size=native.photo(canvas.id,address.replace(folder,photos[folder]))
+      if(!size)return
+      ;[canvas.wide,canvas.high]=[node.naturalWidth,node.naturalHeight]=size
+      node.canvas=canvas
+      node.onload()
+      native.redraw()
+    })
+  }})
+  return node
+}
 const window=globalThis
 Object.assign(globalThis,{
   window,Path2D:Path,Element,
-  Image:function(){return make('img')},Option:function(text,value){return Object.assign(make('option'),{textContent:text,value})},
+  Image:function(){return image()},Option:function(text,value){return Object.assign(make('option'),{textContent:text,value})},
   document:{createElement:make,createElementNS:(_,tag)=>make(tag),documentElement:make('html'),body:make('body')},
   navigator:{language:'en'},location:{hash:'',search:''},
   addEventListener(){},removeEventListener(){},

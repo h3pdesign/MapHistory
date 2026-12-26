@@ -1,0 +1,203 @@
+SciAbdera 24.98 40.934 Abdera
+SciAcragas 13.585 37.29 Acragas~Akragas
+SciAegospotami 26.6 40.33 Aegospotami~Aigospotamoi
+SciAlexandria 29.9 31.2 Alexandria
+SciAltenberg 16.24 48.34 Altenberg on the Danube~Altenberg an der Donau
+SciAmsterdam 4.9 52.37 Amsterdam
+SciArgiletum 12.486 41.894 Argiletum, Rome~Argiletum, Rom
+SciAthens 23.727 37.98 Athens~Athen
+SciAussig 14.04 50.66 Ústí nad Labem~Aussig an der Elbe
+SciBabylon 44.42 32.54 Babylon
+SciBaghdad 44.38 33.33 Baghdad~Bagdad
+SciBaiae 14.07 40.818 Baiae
+SciBaoxing 102.815 30.37 Baoxing, Sichuan
+SciBarbegal 4.721 43.703 Barbegal near Arles~Barbegal bei Arles
+SciBarcelona 2.17 41.385 Barcelona
+SciBatavia 106.83 -6.17 Batavia, now Jakarta~Batavia, heute Jakarta
+SciBath -2.36 51.38 Bath
+SciBeijing 116.4 39.9 Beijing~Peking
+SciBelgrade 20.457 44.818 Belgrade~Belgrad
+SciBengkulu 102.95 -4.45 Manna, southern Sumatra~Manna, Südsumatra
+SciBerbice -57.95 4.7 Berbice River, Guyana~Fluss Berbice, Guyana
+SciBeringIsland 166.2 55 Bering Island~Beringinsel
+SciBerkeley -122.26 37.872 Berkeley
+SciBerlin 13.39 52.518 Berlin
+SciBerlinAnatomy 13.397 52.519 Berlin
+SciBermuda -64.75 32.2 Bermuda
+SciBernissart 3.65 50.475 Bernissart
+SciBethesda -77.1 39 Bethesda
+SciBologna 11.343 44.494 Bologna
+SciBotanyBay 151.22 -34.005 Botany Bay
+SciBrittany -4.77 48.04 Brittany~Bretagne
+SciBrunnwinkl 13.45 47.74 Brunnwinkl, Lake Wolfgang~Brunnwinkl am Wolfgangsee
+SciBurgess -116.47 51.44 Burgess Pass, Canada~Burgess-Pass, Kanada
+SciCabira 36.95 40.59 Cabira~Kabeira
+SciCaesareaMaur 2.19 36.607 Caesarea in Mauretania, now Cherchell~Caesarea in Mauretanien, heute Cherchell
+SciCairo 31.26 30.047 Cairo~Kairo
+SciCalcutta 88.37 22.57 Calcutta~Kalkutta
+SciCambridge 0.12 52.205 Cambridge
+SciCambridgeRadio 0.04 52.165 Mullard Radio Astronomy Observatory, Cambridge
+SciCappadocia 35.48 38.72 Cappadocia~Kappadokien
+SciCayenne -52.33 4.94 Cayenne
+SciChangan 108.88 34.31 Chang’an
+SciChichen -88.568 20.683 Chichén Itzá, Yucatán
+SciCincinnati -84.508 39.145 Cincinnati
+SciCircus 12.486 41.886 Circus Maximus, Rome~Circus Maximus, Rom
+SciClapham -0.147 51.455 Clapham Common, London
+SciCleveland -81.608 41.504 Cleveland
+SciCnidus 27.375 36.686 Cnidus~Knidos
+SciColdSpring -73.47 40.86 Cold Spring Harbor
+SciColumbia -122.66 45.625 Fort Vancouver, Columbia River~Fort Vancouver am Columbia River
+SciColumbiaUni -73.962 40.808 New York
+SciComoBluff -106.07 41.88 Como Bluff, Wyoming
+SciConstantinople 28.955 41.013 Constantinople~Konstantinopel
+SciCopenhagen 12.57 55.69 Copenhagen~Kopenhagen
+SciCorinth 22.96 37.95 Isthmus of Corinth~Isthmus von Korinth
+SciCorinthTemple 22.88 37.906 Corinth~Korinth
+SciCroton 17.205 39.03 Croton~Kroton
+SciCyiza 60.4 25.35 Cyiza, Makran coast~Kyiza an der Küste von Makran
+SciCyrene 21.857 32.825 Cyrene~Kyrene
+SciDelft 4.357 52.012 Delft
+SciEastLondon 27.91 -33.02 East London, South Africa~East London, Südafrika
+SciEdiacara 138.13 -30.82 Ediacara Hills~Ediacara-Hügel
+SciEdinburgh -3.19 55.948 Edinburgh
+SciEldey -22.96 63.74 Eldey, Iceland~Eldey, Island
+SciEndeavourRiver 145.25 -15.46 Endeavour River
+SciEphesus 27.364 37.95 Ephesus~Ephesos
+SciFlagstaff -111.665 35.203 Lowell Observatory, Flagstaff~Lowell-Observatorium, Flagstaff
+SciFlamingCliffs 103.73 44.14 Flaming Cliffs, Mongolia~Flammende Klippen, Mongolei
+SciFlorence 11.255 43.77 Florence~Florenz
+SciForum 12.485 41.8925 Forum, Rome~Forum, Rom
+SciFreiburg 7.85 47.995 Freiburg im Breisgau
+SciGabon 9.45 0.39 Gabon Estuary~Gabun-Ästuar
+SciGalapagos -90.35 -0.65 Galápagos Islands~Galápagosinseln
+SciGalapagosRift -86.1 0.79 Galápagos Rift~Galápagos-Graben
+SciGeneva 6.143 46.226 Geneva~Genf
+SciGhent 3.725 51.054 Ghent~Gent
+SciGlenlair -3.95 55.03 Glenlair, Scotland~Glenlair, Schottland
+SciGoa 73.91 15.5 Goa
+SciGombe 29.62 -4.67 Gombe, Tanzania~Gombe, Tansania
+SciGottingen 9.935 51.534 Göttingen
+SciGubbio 12.58 43.36 Gubbio
+SciGuntur 80.44 16.3 Guntur
+SciHadar 40.55 11.13 Hadar, Ethiopia~Hadar, Äthiopien
+SciHalle 11.968 51.486 Halle
+SciHamadan 48.515 34.798 Hamadan
+SciHarvard -71.118 42.378 Harvard, Cambridge
+SciHavana -82.42 23.08 Havana~Havanna
+SciHeligoland 7.888 54.182 Heligoland~Helgoland
+SciHellCreek -106.9 47.5 Hell Creek, Montana
+SciHolmdel -74.185 40.39 Holmdel, New Jersey
+SciHongKong 114.15 22.285 Hong Kong~Hongkong
+SciHouston -95.4 29.717 Houston
+SciIturi 28.57 1.4 Ituri Forest, Congo~Ituri-Wald, Kongo
+SciJena 11.587 50.929 Jena
+SciJerusalem 35.232 31.776 Jerusalem
+SciJiankang 118.79 32.06 Jiankang, now Nanjing~Jiankang, heute Nanjing
+SciKaifeng 114.35 34.79 Kaifeng
+SciKew -0.295 51.48 Kew, London
+SciKlutz 11.165 53.966 Klütz, Mecklenburg
+SciKomodo 119.49 -8.55 Komodo
+SciKonigsberg 20.49 54.714 Königsberg
+SciKufa 44.4 32.03 Kufa
+SciKurukshetra 76.85 29.97 Kurukshetra
+SciLamont -73.91 41.004 Lamont Observatory, New York~Lamont-Observatorium, New York
+SciLarsa 45.857 31.286 Larsa
+SciLeiden 4.485 52.157 Leiden
+SciLeipzig 12.378 51.34 Leipzig
+SciLemgo 8.9 52.028 Lemgo
+SciLeningrad 30.31 59.931 Leningrad
+SciLivingston -90.774 30.563 Livingston, Louisiana
+SciLondon -0.09 51.513 London
+SciLondonCollege -0.116 51.516 Royal College of Surgeons, London
+SciLondonMuseum -0.127 51.519 British Museum, London
+SciLondonSoho -0.133 51.514 Soho, London
+SciLouvain 4.7 50.88 Leuven~Löwen
+SciLuoyang 112.6 34.73 Luoyang
+SciLyceum 23.744 37.974 Lyceum, Athens~Lykeion, Athen
+SciLymeRegis -2.93 50.725 Lyme Regis
+SciMadras 80.29 13.09 Madras
+SciManchester -2.243 53.48 Manchester
+SciMaunaLoa -155.576 19.536 Mauna Loa, Hawaii
+SciMauritius 57.72 -20.37 Mauritius
+SciMedulas -6.77 42.46 Las Médulas
+SciMetapontum 16.82 40.383 Metapontum~Metapont
+SciMexico -99.133 19.434 Mexico City~Mexiko-Stadt
+SciMiletus 27.278 37.53 Miletus~Milet
+SciModaoxi 108.68 30.42 Modaoxi, Hubei
+SciMountWilson -118.057 34.225 Mount Wilson Observatory~Mount-Wilson-Observatorium
+SciNamib 13 -15.9 Namib Desert, Angola~Namib-Wüste, Angola
+SciNandana 73.23 32.73 Nandana, Punjab
+SciNanjing 118.78 32.05 Nanjing
+SciNemi 12.703 41.713 Lake Nemi~Nemisee
+SciNeuchatel 6.93 46.992 Neuchâtel~Neuenburg
+SciNineveh 43.15 36.36 Nineveh~Ninive
+SciNuremberg 11.074 49.457 Nuremberg~Nürnberg
+SciOgasawara 142.2 26.9 Ogasawara Islands~Ogasawara-Inseln
+SciOslo 10.73 59.913 Oslo
+SciOxford -1.255 51.757 Oxford
+SciPadua 11.881 45.399 Padua
+SciPanopolis 31.75 26.565 Panopolis, Egypt~Panopolis, Ägypten
+SciParis 2.345 48.85 Paris
+SciParisJardin 2.36 48.843 Jardin des Plantes, Paris
+SciPasadena -118.125 34.138 Pasadena
+SciPasteur 2.311 48.84 Institut Pasteur, Paris
+SciPavia 9.158 45.187 Pavia
+SciPerga 30.854 36.961 Perga~Perge
+SciPergamon 27.184 39.132 Pergamon
+SciPerth 115.86 -31.95 Perth
+SciPetersburg 30.302 59.942 Saint Petersburg~Sankt Petersburg
+SciPicoVeleta -3.393 37.066 Pico del Veleta, one of eight telescopes~Pico del Veleta, eines von acht Teleskopen
+SciPiraeus 23.645 37.94 Piraeus~Piräus
+SciPompeii 14.482 40.751 Pompeii~Pompeji
+SciPrinceton -74.655 40.345 Princeton
+SciPrincipe 7.39 1.62 Príncipe
+SciPuteoli 14.12 40.826 Puteoli, now Pozzuoli~Puteoli, heute Pozzuoli
+SciPyrrha 26.28 39.16 Lagoon of Pyrrha, Lesbos~Lagune von Pyrrha, Lesbos
+SciRaetia 10.9 48.37 Augusta Vindelicum, Raetia~Augusta Vindelicum, Rätien
+SciReate 12.862 42.404 Reate, now Rieti~Reate, heute Rieti
+SciReims 4.033 49.254 Reims
+SciRhodes 28.227 36.445 Rhodes~Rhodos
+SciRioTinto -6.59 37.7 Rio Tinto, Spain~Rio Tinto, Spanien
+SciRomanAgora 23.727 37.9743 Roman Agora, Athens~Römische Agora, Athen
+SciRome 12.49 41.893 Rome~Rom
+SciRoyalInstitution -0.1425 51.5098 Royal Institution, London
+SciRoyalSociety -0.117 51.511 Royal Society, London
+SciSamos 26.943 37.69 Samos
+SciSangamagrama 76.21 10.34 Sangamagrama, Kerala
+SciSecunderabad 78.5 17.44 Secunderabad
+SciSeleucia 44.52 33.094 Seleucia on the Tigris~Seleukia am Tigris
+SciSenate 12.4853 41.8929 Senate, Rome~Senat, Rom
+SciSenecaFalls -76.797 42.91 Seneca Falls, New York
+SciSihetun 120.8 41.6 Sihetun, Liaoning
+SciSikkim 88.6 27.6 Sikkim
+SciSinope 35.15 42.027 Sinope
+SciSolnhofen 11 48.895 Solnhofen
+SciSouthall -0.377 51.507 Southall Green near London~Southall Green bei London
+SciSpandau 13.205 52.536 Spandau
+SciStockholm 18.07 59.327 Stockholm
+SciStrasbourg 7.75 48.582 Strasbourg~Straßburg
+SciSyracuse 15.293 37.06 Syracuse~Syrakus
+SciTapajos -55 -2.75 Boim on the Tapajós~Boim am Tapajós
+SciTaras 17.23 40.476 Taras, now Taranto~Taras, heute Tarent
+SciTaung 24.63 -27.62 Taung
+SciTeddington -0.333 51.426 Teddington
+SciTefe -64.71 -3.35 Tefé, Amazon~Tefé am Amazonas
+SciTernate 127.38 0.79 Ternate
+SciTheHague 4.31 52.08 The Hague~Den Haag
+SciThebes 32.61 25.72 Thebes~Theben
+SciTlatelolco -99.137 19.451 Tlatelolco
+SciToulouse 1.443 43.604 Toulouse
+SciTubingen 9.056 48.52 Tübingen
+SciUniversityCollege -0.134 51.5246 University College London
+SciUppsala 17.632 59.858 Uppsala
+SciVaranasi 83 25.31 Varanasi
+SciVienna 16.37 48.209 Vienna~Wien
+SciVuQuang 105.4 18.3 Vu Quang, Vietnam
+SciWhiteMountains -118.18 37.385 White Mountains, California~White Mountains, Kalifornien
+SciWollemi 150.5 -32.9 Wollemi National Park~Wollemi-Nationalpark
+SciWuyi 117.96 27.72 Wuyi Mountains~Wuyi-Gebirge
+SciXianyang 108.7 34.35 Xianyang
+SciZagreb 15.977 45.815 Zagreb
+SciZhenjiang 119.45 32.2 Zhenjiang
+SciZurich 8.543 47.371 Zurich~Zürich

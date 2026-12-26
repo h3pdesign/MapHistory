@@ -1,0 +1,43 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFile,readdir} from 'node:fs/promises'
+import {LEAST,left,look,stageOf,unpack,yearOf} from './cityOutlines.js'
+
+const folder=new URL('../public/outlines/',import.meta.url),load=async name=>JSON.parse(await readFile(new URL(name+'.json',folder)))
+const map=await load('map'),cities=unpack(map),city=name=>cities[map.cities.findIndex(c=>c[0]===name)]
+
+test('every great city has stages in order and lies in its own outline',()=>{
+  assert.ok(cities.length>400)
+  for(const [i,{stages}] of cities.entries()){
+    assert.ok(stages.length&&stages.every(({rings,wide})=>rings.length&&wide>0&&wide<2),map.cities[i][0])
+    stages.forEach(({from,to},k)=>assert.ok(from<=to&&(!k||stages[k-1].to<from),map.cities[i][0]))
+  }
+})
+test('an outline follows the year',()=>{
+  const wide=(name,year)=>stageOf(city(name),year)?.wide||0
+  assert.ok(wide('London',1700)>wide('London',1300)&&wide('London',2026)>wide('London',1700)*3)
+  assert.ok(wide('Rome',320)>wide('Rome',1000))
+  assert.equal(wide('London',-500),0)
+  assert.equal(wide('Tokyo',1600),0)
+  assert.equal(yearOf([1200,1300]),1300)
+  assert.equal(yearOf([1200,2026],{span:[843,1500]}),1500)
+  assert.equal(yearOf(null,{year:117}),117)
+})
+test('the finer files hold the same stages',async()=>{
+  const files=(await readdir(folder)).filter(f=>f!=='map.json')
+  let count=0
+  for(const file of files)for(const [number,stages] of (await load(file.slice(0,-5))).cities){
+    assert.equal(map.cities[number][4]+'.json',file)
+    assert.equal(stages.length,map.cities[number][5].length)
+    count++
+  }
+  assert.equal(count,cities.length)
+})
+test('a city gets a paler ground and a clearer edge as it grows on the screen, then gives way to its plan',()=>{
+  const small=look(LEAST+1),large=look(200)
+  assert.ok(small.ground>large.ground&&small.edge<large.edge&&small.opacity<large.opacity)
+  assert.equal(left(1000,true),1)
+  assert.equal(left(2600,true),0)
+  assert.equal(left(2600,false),1)
+  assert.equal(left(1300,false,true),0)
+})

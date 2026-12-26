@@ -18,6 +18,10 @@ import {packCities} from './tv-cities.mjs'
 import {packSea} from './tv-sea.mjs'
 import {packLineages} from './tv-lineages.mjs'
 import {packRaids} from './tv-raids.mjs'
+import {packWars} from './tv-wars.mjs'
+import {packHistorians} from './tv-historians.mjs'
+import {startLiners} from '../src/startLiners.js'
+import {rocketNames} from '../src/modelsData.js'
 import {KEEL,SHIP,keel,vesselFor,vessels} from '../src/ships.js'
 import {ateliers} from '../src/ateliers/index.js'
 import {groups as families} from '../src/ordersMap.js'
@@ -108,8 +112,7 @@ for(const folder of ['sites','photos']){
   for(const file of await readdir('public/moon/'+folder))await copy('moon/'+folder+'/'+file)
 }
 {
-  const source=await readFile('src/moon.js','utf8'),parts=source.match(/^const groups=\[[\s\S]*?^\]$/m)?.[0]+'\n'+source.match(/^const rocketNames=\{.*\}$/m)?.[0]
-  const {groups,rocketNames}=Function(parts+'\nreturn {groups,rocketNames}')()
+  const groups=Function((await readFile('src/moon.js','utf8')).match(/^const groups=\[[\s\S]*?^\]$/m)?.[0]+'\nreturn groups')()
   await save('moon/words',{groups:groups.map(([id,name])=>({id,name})),rockets:Object.fromEntries(Object.entries(rocketNames).map(([id,name])=>[id,Array.isArray(name)?name:[name,name]]))})
 }
 // Pictures of the travellers. Their texts, authors and licences are in the database of the journeys.
@@ -284,6 +287,11 @@ const known=new Map(rows.map((r,i)=>[r[0]+r[9],i+1])),browse=await load('public/
 }
 await packLineages({out,save,known})
 await packRaids({out,save})
+await packWars({out,save,known})
+await packHistorians({out,save,known})
+// The hills of the Danish islands, which the map draws as pictures.
+await mkdir(out+'/danishcolonies',{recursive:true})
+for(const name of ['stcroix','stthomas'])await copy(`danishcolonies/${name}.webp`)
 // The Christian orders side by side. TV/OrdersTV.swift shows what src/ordersOverview.js shows on the website.
 {
   const source=await readFile('src/ordersOverview.js','utf8'),words=source.match(/^const rules=\{[\s\S]*?(?=^let data$)/m)
@@ -423,10 +431,12 @@ await save('inventions',{subjects:browse.subjects.map(([id,...name])=>({id,name}
 {
   const all=wars.map(({name,short,tone,fits})=>({name:pair(name),short:short||pair(name),tone,ids:battles.filter(fits).map(b=>b.id)})).filter(w=>w.ids.length)
   await save('start',{entries:(await load('public/history/manifest.json')).count,wars:all,
-    journeys:journeyGroups.map(({name,tone,rows})=>({name,tone,rows:rows.map(([id,years,en,de=en])=>({id,years,name:[en,de]}))}))})
+    journeys:journeyGroups.map(({name,tone,rows})=>({name,tone,rows:rows.map(([id,years,en,de=en])=>({id,years,name:[en,de]}))})),
+    liners:startLiners.map(([id,name,year])=>({id,years:String(year),name:[name,name]})),
+    linerEvents:[['1912Sinking of the Titanic','Titanic'],['1915Sinking of the Lusitania','Lusitania'],['1956The Andrea Doria and the Stockholm collide','Andrea Doria']].map(([key,name])=>{if(!known.has(key))throw Error('Unknown event of a liner: '+key);return {event:known.get(key),name:[name,name]}})})
 }
 await save('studies',[...studies,...registers].map(([r,m])=>({id:r.id,title:r.title,register:m.kind==='register'})))
-for(const id of ['header','history','expeditions','battles','maps','research','genealogy','art','music','weimar','inventions','ships','moon'])await copy('start/'+id+'.webp','start-'+id+'.webp')
+for(const id of ['header','history','expeditions','battles','maps','research','genealogy','art','music','weimar','inventions','ships','moon','raids','worldwars','navies','liners','historians'])await copy('start/'+id+'.webp','start-'+id+'.webp')
 await copy('start/atelier-friedrich-wanderer-above-the-sea-of-fog-2.webp','start-atelier.webp')
 await save('symbols',{
   categories:Object.entries(colors).map(([id,color])=>({id,title:pair(id),color,shape:pictograms[id]})),

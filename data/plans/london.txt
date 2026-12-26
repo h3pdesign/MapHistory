@@ -11,12 +11,23 @@ g|9|1200|1550|~|-||poly:-0.10252,51.51120 -0.11353,51.51090 -0.11384,51.51100 -0
 g|9|1050|1550|~|-||poly:-0.12416,51.50170 -0.12405,51.50149 -0.12403,51.50125 -0.12444,51.49794 -0.12449,51.49778 -0.12461,51.49761 -0.12478,51.49749 -0.12494,51.49745 -0.12870,51.49699 -0.12894,51.49701 -0.12918,51.49715 -0.12933,51.49746 -0.12964,51.49936 -0.12810,51.50373 -0.12794,51.50397 -0.12773,51.50409 -0.12681,51.50439 -0.12659,51.50440 -0.12638,51.50432
 g|9|1550|1660|~|-||poly:-0.12741,51.50723 -0.12728,51.50762 -0.12708,51.51125 -0.12705,51.51148 -0.12694,51.51177 -0.12675,51.51201 -0.12647,51.51220 -0.12306,51.51400 -0.12279,51.51419 -0.12260,51.51446 -0.12249,51.51478 -0.12248,51.51511 -0.12257,51.51562 -0.12247,51.51605 -0.12222,51.51641 -0.12185,51.51663 -0.11138,51.51827 -0.11101,51.51844 -0.10568,51.52223 -0.10537,51.52239 -0.09822,51.52328 -0.09428,51.52452 -0.09386,51.52449 -0.09355,51.52435 -0.08786,51.52084 -0.08756,51.52075 -0.08713,51.52076 -0.08683,51.52088 -0.08071,51.52441 -0.08018,51.52484 -0.07988,51.52496 -0.07967,51.52499 -0.07935,51.52495 -0.07897,51.52477 -0.07874,51.52454 -0.07856,51.52416 -0.07854,51.52371 -0.07892,51.52091 -0.07888,51.52069 -0.07876,51.52040 -0.07847,51.52008 -0.07207,51.51541 -0.06005,51.50952 -0.05554,51.50782 -0.05536,51.50771 -0.05513,51.50747 -0.05499,51.50718 -0.05493,51.50685 -0.05498,51.50653 -0.05518,51.50614 -0.05551,51.50587 -0.05585,51.50575 -0.06991,51.50302 -0.07731,51.50237 -0.07759,51.50224 -0.07783,51.50204 -0.08106,51.49842 -0.08144,51.49819 -0.08188,51.49813 -0.09303,51.50128 -0.09331,51.50149 -0.09701,51.50501 -0.09738,51.50524 -0.10329,51.50622 -0.10363,51.50633 -0.10389,51.50652 -0.10404,51.50668 -0.10414,51.50687 -0.10423,51.50719 -0.10419,51.50762 -0.10396,51.50825 -0.10395,51.50847 -0.10402,51.50879 -0.10418,51.50908 -0.10434,51.50924 -0.10472,51.50945 -0.10505,51.50950 -0.11765,51.50949 -0.11806,51.50937 -0.11832,51.50918 -0.12244,51.50503 -0.12258,51.50471 -0.12430,51.49825 -0.12439,51.49802 -0.12457,51.49775 -0.12483,51.49755 -0.12513,51.49743 -0.12843,51.49705 -0.12864,51.49709 -0.12895,51.49723 -0.12912,51.49737 -0.12931,51.49764 -0.12942,51.49798 -0.12963,51.49914 -0.12964,51.49952 -0.12898,51.50449
 g|9|1660|1740|~|-||poly:-0.13073,51.50330 -0.13058,51.50371 -0.13061,51.50415 -0.13080,51.50455 -0.13114,51.50483 -0.13939,51.50744 -0.13979,51.50766 -0.13994,51.50781 -0.14011,51.50809 -0.14018,51.50841 -0.14016,51.50873 -0.13921,51.51167 -0.13609,51.51555 -0.13592,51.51572 -0.13566,51.51589 -0.12748,51.51777 -0.11759,51.52028 -0.11263,51.52178 -0.10191,51.52241 -0.09818,51.52329 -0.08746,51.52530 -0.07900,51.52698 -0.07868,51.52697 -0.07838,51.52686 -0.07812,51.52668 -0.07793,51.52643 -0.07781,51.52610 -0.07731,51.52385 -0.07720,51.52356 -0.07448,51.52023 -0.07232,51.51591 -0.07214,51.51565 -0.07182,51.51541 -0.07152,51.51531 -0.05003,51.51151 -0.03975,51.50930 -0.03942,51.50918 -0.03916,51.50898 -0.03893,51.50862 -0.03886,51.50830 -0.03888,51.50797 -0.03900,51.50767 -0.03921,51.50742 -0.03947,51.50723 -0.05100,51.50300 -0.05576,51.50014 -0.05606,51.50001 -0.07037,51.49872 -0.08138,51.49799 -0.09309,51.50129 -0.10398,51.50698 -0.10436,51.50728 -0.10478,51.50805 -0.10492,51.50822 -0.10509,51.50837 -0.10540,51.50851 -0.11771,51.50946 -0.11811,51.50933 -0.11836,51.50914 -0.12228,51.50522 -0.12246,51.50498 -0.12257,51.50470 -0.12479,51.49588 -0.12494,51.49559 -0.12517,51.49536 -0.12546,51.49521 -0.12578,51.49515 -0.12931,51.49574 -0.13286,51.49736 -0.13316,51.49755 -0.13337,51.49780 -0.13349,51.49810 -0.13353,51.49832 -0.13352,51.49854 -0.13342,51.49885
-g|9|1740|1800|~|-||poly:-0.14841,51.51455 -0.14808,51.51464 -0.14781,51.51483 -0.14623,51.51659 -0.14605,51.51675 -0.14577,51.51690 -0.13418,51.52002 -0.13393,51.52006 -0.13359,51.52003 -0.12795,51.51794 -0.12765,51.51788 -0.12734,51.51789 -0.12706,51.51800 -0.11878,51.52232 -0.11834,51.52235 -0.11288,51.52182 -0.11258,51.52183 -0.10021,51.52639 -0.09990,51.52641 -0.08750,51.52531 -0.07838,51.52711 -0.07805,51.52714 -0.07773,51.52706 -0.07165,51.52480 -0.05646,51.52003 -0.04000,51.51350 -0.02420,51.51042 -0.02382,51.51022 -0.02360,51.50998 -0.02346,51.50969 -0.02341,51.50937 -0.02346,51.50905 -0.02354,51.50885 -0.02383,51.50850 -0.03274,51.50121 -0.03302,51.50104 -0.03333,51.50096 -0.04810,51.49900 -0.07030,51.49872 -0.09264,51.50099 -0.09309,51.50089 -0.09650,51.49932 -0.09694,51.49927 -0.09726,51.49934 -0.09748,51.49945 -0.10407,51.50371 -0.10437,51.50384 -0.10470,51.50388 -0.10503,51.50382 -0.10532,51.50367 -0.11156,51.49908 -0.11187,51.49891 -0.11230,51.49885 -0.11262,51.49892 -0.11284,51.49903 -0.12116,51.50417 -0.12156,51.50432 -0.12187,51.50433 -0.12218,51.50425 -0.12245,51.50408 -0.12266,51.50385 -0.12279,51.50357 -0.12474,51.49435 -0.12490,51.49408 -0.12514,51.49387 -0.12542,51.49373 -0.12584,51.49369 -0.12615,51.49376 -0.12636,51.49387 -0.12932,51.49572 -0.13415,51.49708 -0.13438,51.49717 -0.13465,51.49736 -0.13484,51.49762 -0.13496,51.49792 -0.13498,51.49825 -0.13490,51.49856 -0.13260,51.50211 -0.13249,51.50241 -0.13247,51.50262 -0.13251,51.50293 -0.13259,51.50313 -0.13278,51.50339 -0.13303,51.50358 -0.14009,51.50756 -0.14053,51.50765 -0.14097,51.50756 -0.15002,51.50361 -0.15053,51.50357 -0.15083,51.50366 -0.15109,51.50384 -0.15714,51.51175 -0.15734,51.51217 -0.15738,51.51249 -0.15735,51.51271 -0.15722,51.51301 -0.15701,51.51326 -0.15673,51.51344 -0.15653,51.51351
-g|9|1800|1870|~|-||poly:-0.16879,51.48730 -0.16874,51.48767 -0.16889,51.49309 -0.16877,51.49352 -0.16858,51.49379 -0.15868,51.50199 -0.15819,51.50218 -0.15255,51.50305 -0.15219,51.50327 -0.15193,51.50361 -0.15183,51.50403 -0.15190,51.50446 -0.15212,51.50483 -0.15952,51.51284 -0.15988,51.51310 -0.16021,51.51318 -0.16044,51.51319 -0.17544,51.51168 -0.17579,51.51170 -0.17609,51.51180 -0.17637,51.51201 -0.18067,51.51625 -0.18083,51.51665 -0.18083,51.51708 -0.18067,51.51748 -0.18036,51.51779 -0.17994,51.51796 -0.17009,51.51983 -0.15733,51.52203 -0.14385,51.52406 -0.14348,51.52427 -0.14323,51.52462 -0.13880,51.53385 -0.13858,51.53410 -0.13819,51.53432 -0.13786,51.53437 -0.13761,51.53434 -0.12110,51.53101 -0.12072,51.53100 -0.10598,51.53317 -0.10570,51.53331 -0.09582,51.54030 -0.09560,51.54043 -0.09524,51.54052 -0.07663,51.54233 -0.07619,51.54229 -0.05713,51.53254 -0.05139,51.52800 -0.05112,51.52784 -0.03550,51.52491 -0.03507,51.52474 -0.03482,51.52452 -0.03469,51.52431 -0.02844,51.51244 -0.02818,51.51211 -0.02791,51.51195 -0.02761,51.51186 -0.02740,51.51186 -0.01007,51.51297 -0.00971,51.51285 -0.00358,51.50978 -0.00327,51.50949 -0.00312,51.50921 -0.00307,51.50900 -0.00309,51.50858 -0.00317,51.50838 -0.00334,51.50811 -0.00368,51.50786 -0.00412,51.50775 -0.03283,51.50599 -0.03328,51.50576 -0.03925,51.50063 -0.03948,51.50027 -0.03956,51.49996 -0.03951,51.49954 -0.03937,51.49925 -0.02994,51.48789 -0.02811,51.48465 -0.02798,51.48432 -0.02797,51.48390 -0.02808,51.48359 -0.02819,51.48341 -0.02851,51.48313 -0.02892,51.48299 -0.02924,51.48300 -0.02957,51.48311 -0.06011,51.49833 -0.06051,51.49845 -0.06083,51.49843 -0.06121,51.49826 -0.07641,51.48805 -0.09276,51.48470 -0.09316,51.48453 -0.09340,51.48431 -0.09352,51.48413 -0.09360,51.48393 -0.09364,51.48361 -0.09280,51.47583 -0.09287,51.47552 -0.09309,51.47517 -0.09344,51.47492 -0.09374,51.47483 -0.09406,51.47483 -0.09438,51.47493 -0.11127,51.48284 -0.11161,51.48294 -0.12621,51.48458 -0.14500,51.48600 -0.16855,51.48367 -0.16887,51.48375 -0.16922,51.48399 -0.16946,51.48435 -0.16954,51.48467 -0.16948,51.48512
-g|9|1870|1940||-||built:london_1893,45
-g|9|1940|||-||built:london_today,30
+g|9|1650|1799|?|-||outline:villages1650
+g|9|1550|1799|?|-||outline:villages1550
+g|9|1250|1799|?|-||outline:villages1250
+g|9|1086|1799|?|-||outline:villages1086
+g|9|838|1799|?|-||outline:villages838
+g|9|1740|1799|~|-||outline:ground1740
+g|9|1800|1861|~|-||outline:ground1800
+g|9|1862|1892|~|-||outline:ground1862
+g|9|1893|1917||-||outline:ground1893
+g|9|1918|1929|~|-||outline:ground1918
+g|9|1930|1938|~|-||outline:ground1930
+g|9|1939|1963|~|-||outline:ground1939
+g|9|1964|1981|~|-||outline:ground1964
+g|9|1982|2004|~|-||outline:ground1982
+g|9|2005|||-||outline:ground2026
 # Rivers and docks
-h|0||||-||water:River Thames!Lock
+h|0||||-||outline:rivers
 h|0||||Thames|Themse|l:-0.12050,51.50750
 h|0||||Thames|Themse|l:-0.04000,51.50600
 h|3|50|300|?|-||poly:-0.10250,51.51120 -0.09850,51.51140 -0.09299,51.51106 -0.08982,51.51016 -0.08646,51.50954 -0.08381,51.50935 -0.07850,51.50880 -0.07850,51.50750 -0.09000,51.50880 -0.10250,51.51000
@@ -193,7 +204,24 @@ r|1|1864|||Southwark Street||road:Southwark Street
 r|1|1905|||Kingsway||road:Kingsway
 r|1|1905|||Aldwych||road:Aldwych
 r|1|1660|||The Mall||road:The Mall
-r|3|1870|||-||net:main
+r|3|1870|||-||net:main;-0.22,51.465 0.02,51.465 0.02,51.555 -0.22,51.555
+r|2|1750||~|-||outline:road1750
+r|1|1924|||-||outline:road1924
+r|1|1925|||-||outline:road1925
+r|1|1927|||-||outline:road1927
+r|1|1928|||-||outline:road1928
+r|1|1931|||-||outline:road1931
+r|1|1970|||-||outline:road1970
+r|1|1965|||-||outline:motorways
+r|3|1800||~|-||outline:side1800
+r|3|1862||~|-||outline:side1862
+r|3|1893||~|-||outline:side1893
+r|3|1918||~|-||outline:side1918
+r|3|1930||~|-||outline:side1930
+r|3|1939||~|-||outline:side1939
+r|3|1964||~|-||outline:side1964
+r|3|1982||~|-||outline:side1982
+r|3|2005||~|-||outline:side2005
 r|0|1209|1831|~|Old London Bridge|Alte London Bridge|line:-0.08660,51.50930 -0.08770,51.50620
 r|1|1831|||London Bridge||road:London Bridge
 r|1|1750|||Westminster Bridge||road:Westminster Bridge
@@ -207,7 +235,153 @@ r|1|1862|||Lambeth Bridge||road:Lambeth Bridge
 r|1|1873|||Albert Bridge||road:Albert Bridge
 r|1|1894|||Tower Bridge||road:Tower Bridge
 r|1|2000|||Millennium Bridge||road:Millennium Bridge
-e|3|1870|||-||net:rail
+# Railways by their opening year, from OpenHistoricalMap
+e|2|1895|||-||outline:rail1
+e|2|1866|||-||outline:rail2
+e|2|1869|||-||outline:rail3
+e|2|1876|||-||outline:rail4
+e|1|1839|||-||outline:rail5
+e|1|1840|||-||outline:rail6
+e|1|1838|||-||outline:rail7
+e|2|1860|||-||outline:rail8
+e|1|1840|1950||-||outline:rail9
+e|1|1840|1962||-||outline:rail10
+e|1|1840|1967||-||outline:rail11
+e|1|1840|||-||outline:rail12
+e|1|1839|||-||outline:rail13
+e|1|1836|||-||outline:rail14
+e|1|1868|||-||outline:rail15
+e|2|1849|||-||outline:rail16
+e|1|1850|||-||outline:rail17
+e|1|1853|||-||outline:rail18
+e|1|1854|||-||outline:rail19
+e|1|1865|1985||-||outline:rail20
+e|1|1869|||-||outline:rail21
+e|1|1896|||-||outline:rail22
+e|1|1803|1845||Surrey Iron Railway||outline:rail23
+e|3|1803|1996||-||outline:rail24
+e|3|1805|1837||-||outline:rail25
+e|3|1836|||-||outline:rail26
+e|3|1837|||-||outline:rail27
+e|3|1838|1967||-||outline:rail28
+e|3|1838|||-||outline:rail29
+e|3|1839|||-||outline:rail30
+e|3|1840|||-||outline:rail31
+e|3|1841|||-||outline:rail32
+e|3|1842|||-||outline:rail33
+e|3|1844|1980||-||outline:rail34
+e|3|1846|1875||-||outline:rail35
+e|3|1846|||-||outline:rail36
+e|3|1847|||-||outline:rail37
+e|3|1848|||-||outline:rail38
+e|3|1849|||-||outline:rail39
+e|3|1850|||-||outline:rail40
+e|3|1851|||-||outline:rail41
+e|3|1852|||-||outline:rail43
+e|3|1853|||-||outline:rail44
+e|3|1854|1940||-||outline:rail45
+e|3|1854|||-||outline:rail46
+e|3|1855|1996||-||outline:rail47
+e|3|1856|1963||-||outline:rail48
+e|3|1856|||-||outline:rail49
+e|3|1857|1964||-||outline:rail50
+e|3|1857|||-||outline:rail51
+e|3|1858|||-||outline:rail52
+e|3|1859|1964||-||outline:rail53
+e|3|1859|||-||outline:rail54
+e|3|1860|||-||outline:rail55
+e|3|1861|1872||-||outline:rail56
+e|3|1862|||-||outline:rail57
+e|3|1863|1875||-||outline:rail58
+e|3|1863|1877||-||outline:rail59
+e|3|1863|1905||-||outline:rail60
+e|3|1863|1908||-||outline:rail61
+e|3|1863|1976||-||outline:rail62
+e|3|1863|||-||outline:rail63
+e|3|1864|1983||-||outline:rail64
+e|3|1864|1996||-||outline:rail65
+e|3|1864|||-||outline:rail66
+e|3|1865|1919||-||outline:rail67
+e|3|1865|1935||-||outline:rail68
+e|3|1865|1953||-||outline:rail69
+e|3|1865|||-||outline:rail70
+e|3|1866|1875||-||outline:rail71
+e|3|1866|2008||-||outline:rail72
+e|3|1866|||-||outline:rail73
+e|3|1867|1963||-||outline:rail74
+e|3|1867|1969||-||outline:rail75
+e|3|1867|||-||outline:rail76
+e|3|1868|1892||-||outline:rail77
+e|3|1868|1932||-||outline:rail78
+e|3|1868|1933||-||outline:rail79
+e|3|1868|1974||-||outline:rail80
+e|3|1868|||-||outline:rail81
+e|3|1869|1885||-||outline:rail82
+e|3|1869|1915||-||outline:rail83
+e|3|1869|||-||outline:rail84
+e|3|1870|||-||outline:rail85
+e|3|1871|1910||-||outline:rail86
+e|3|1871|1916||-||outline:rail87
+e|3|1871|1925||-||outline:rail88
+e|3|1871|1962||-||outline:rail89
+e|3|1871|1970||-||outline:rail90
+e|3|1871|||-||outline:rail91
+e|3|1872|||-||outline:rail92
+e|3|1873|1953||-||outline:rail93
+e|3|1873|1956||-||outline:rail94
+e|3|1873|||-||outline:rail95
+e|3|1874|1989||-||outline:rail96
+e|3|1874|||-||outline:rail97
+e|3|1876|1906||-||outline:rail98
+e|3|1876|||-||outline:rail99
+e|3|1878|1976||-||outline:rail100
+e|3|1878|||-||outline:rail101
+e|3|1879|||-||outline:rail102
+e|3|1880|1962||-||outline:rail103
+e|3|1880|||-||outline:rail104
+e|3|1882|||-||outline:rail105
+e|3|1883|||-||outline:rail106
+e|3|1884|||-||outline:rail107
+e|3|1885|1980||-||outline:rail108
+e|3|1885|||-||outline:rail109
+e|3|1886|||-||outline:rail110
+e|3|1887|1967||-||outline:rail111
+e|3|1887|||-||outline:rail112
+e|3|1888|1916||-||outline:rail113
+e|3|1888|||-||outline:rail114
+e|3|1889|||-||outline:rail115
+e|3|1890|1965||-||outline:rail116
+e|3|1891|||-||outline:rail117
+e|3|1892|||-||outline:rail118
+e|3|1893|||-||outline:rail119
+e|3|1894|||-||outline:rail120
+e|3|1895|1954||-||outline:rail121
+e|3|1895|||-||outline:rail122
+e|3|1897|||-||outline:rail123
+e|3|1898|||-||outline:rail124
+e|3|1899|||-||outline:rail125
+e|3|1903|||-||outline:rail126
+e|3|1904|||-||outline:rail127
+e|3|1905|||-||outline:rail128
+e|3|1906|||-||outline:rail129
+e|3|1907|1916||-||outline:rail130
+e|3|1907|1963||-||outline:rail131
+e|3|1907|||-||outline:rail132
+e|3|1909|||-||outline:rail133
+e|3|1910|||-||outline:rail134
+e|3|1929|||-||outline:rail135
+e|3|1930|||-||outline:rail136
+e|3|1935|1982||-||outline:rail137
+e|3|1937|1954||-||outline:rail138
+e|3|1938|||-||outline:rail139
+e|3|1939|||-||outline:rail140
+e|3|1942|||-||outline:rail141
+e|3|1955|||-||outline:rail142
+e|3|1971|1978||-||outline:rail143
+e|3|1992|||-||outline:rail144
+e|3|1998|||-||outline:rail145
+e|3|2008|||-||outline:rail146
+e|3|2012|||-||outline:rail147
 # Destroyed quarters
 v|0|1666|1672|~|Burnt in the Great Fire, 2–6 September 1666|Verbrannt im Großen Feuer, 2.–6. September 1666|poly:-0.11061,51.51392 -0.10990,51.51412 -0.10962,51.51431 -0.10937,51.51468 -0.10928,51.51500 -0.10910,51.51667 -0.10898,51.51698 -0.10870,51.51732 -0.10841,51.51748 -0.10819,51.51753 -0.10783,51.51753 -0.10489,51.51709 -0.10138,51.51722 -0.09701,51.51709 -0.09587,51.51687 -0.09553,51.51694 -0.09411,51.51765 -0.09369,51.51777 -0.08988,51.51742 -0.08966,51.51738 -0.08936,51.51724 -0.08555,51.51486 -0.08387,51.51442 -0.08194,51.51362 -0.08167,51.51346 -0.08037,51.51199 -0.07971,51.51045 -0.07966,51.51002 -0.07979,51.50961 -0.08006,51.50927 -0.08043,51.50907 -0.08075,51.50902 -0.08657,51.50957 -0.09304,51.51105 -0.10246,51.51080 -0.11022,51.51099 -0.11062,51.51112 -0.11080,51.51124 -0.11101,51.51148 -0.11117,51.51190 -0.11134,51.51289 -0.11125,51.51333 -0.11099,51.51369
 v|0|1940|1958|~|Destroyed in the Blitz, 1940–41|Zerstört im Blitz, 1940–41|poly:-0.09701,51.51466 -0.09719,51.51475 -0.09736,51.51493 -0.09746,51.51530 -0.09736,51.51962 -0.09725,51.51991 -0.09702,51.52011 -0.09307,51.52091 -0.08848,51.51951 -0.08825,51.51939 -0.08809,51.51920 -0.08802,51.51890 -0.08808,51.51861 -0.08877,51.51750 -0.08902,51.51726 -0.09416,51.51566 -0.09442,51.51538 -0.09467,51.51462 -0.09484,51.51444 -0.09501,51.51435 -0.09534,51.51433
@@ -303,6 +477,824 @@ x|1|1836|||London Bridge Station|Bahnhof London Bridge|l:-0.08550,51.50500
 x|1|1874|||Liverpool Street Station|Bahnhof Liverpool Street|l:-0.08150,51.51850
 x|2|1982|||Barbican||l:-0.09380,51.52000
 x|2|1940|1945||Cabinet War Rooms||l:-0.12900,51.50210
+# Greater London: palaces and houses
+b|0|1515|||Hampton Court Palace|Hampton Court|osm:Hampton Court Palace@-0.3377,51.4037|Begun by Cardinal Wolsey in 1515, then the palace of Henry VIII; east side by Christopher Wren from 1689.|Von Kardinal Wolsey 1515 begonnen, dann Palast Heinrichs VIII.; Ostseite von Christopher Wren ab 1689.
+b|1|1501|1660|~|Richmond Palace|Richmond Palace|rect:-0.30930,51.46080,110,130,60|Built by Henry VII after the fire of 1497; Elizabeth I died here in 1603. Taken down from 1649 on.|Von Heinrich VII. nach dem Brand von 1497 erbaut; hier starb 1603 Elisabeth I. Ab 1649 abgetragen.
+b|1|1443|1694|~|Greenwich Palace (Placentia)|Palast von Greenwich (Placentia)|rect:-0.00560,51.48390,60,190,0|Birthplace of Henry VIII and Elizabeth I.|Geburtsort Heinrichs VIII. und Elisabeths I.
+b|1|1305|||Eltham Palace|Eltham Palace|osm:Eltham Palace|Royal palace from 1305; great hall of Edward IV of the 1470s, new house of the Courtaulds of 1933–36.|Ab 1305 Königspalast; Große Halle Eduards IV. aus den 1470er-Jahren, neues Haus der Courtaulds von 1933–36.
+b|1|1547|||Syon House|Syon House|osm:Syon House|House in place of Syon Abbey (1431–1539); interiors by Robert Adam from 1762.|Haus an der Stelle der Abtei Syon (1431–1539); Innenräume von Robert Adam ab 1762.
+b|1|1576|||Osterley House|Osterley House|osm:Osterley House@-0.3522,51.4894|Built for Thomas Gresham, remodelled by Robert Adam from 1761.|Für Thomas Gresham erbaut, ab 1761 von Robert Adam umgestaltet.
+b|1|1729|||Chiswick House|Chiswick House|at:-0.2586,51.4837,300|Villa of Lord Burlington after Palladio.|Villa des Lord Burlington nach Palladio.
+b|1|1610|||Ham House|Ham House|at:-0.3142,51.4442,300
+b|2|1729|||Marble Hill House|Marble Hill House|osm:Marble Hill House|Built for Henrietta Howard between 1723 and 1729.|1723–1729 für Henrietta Howard erbaut.
+b|1|1749|||Strawberry Hill|Strawberry Hill|osm:Strawberry Hill House|Horace Walpole turned it into a little Gothic castle from 1749.|Horace Walpole baute es ab 1749 zu einem kleinen gotischen Schloss um.
+b|1|1631|||Kew Palace|Kew Palace|osm:Kew Palace
+b|1|1764|||Kenwood House|Kenwood House|osm:Kenwood House|Remodelled by Robert Adam from 1764.|Ab 1764 von Robert Adam umgestaltet.
+b|2|1500|||Fulham Palace|Fulham Palace|osm:Fulham Palace|House of the bishops of London until 1973.|Haus der Bischöfe von London bis 1973.
+b|2|1607|||Charlton House|Charlton House|osm:Charlton House|Finished in 1612, the best kept Jacobean house in London.|1612 fertig, das am besten erhaltene Haus dieser Zeit in London.
+b|2|1859|||Red House|Red House|at:0.1303,51.4555,100|Built by Philip Webb for William Morris.|Von Philip Webb für William Morris gebaut.
+b|1|1538|1682|~|Nonsuch Palace|Nonsuch Palace|rect:-0.23850,51.35530,60,105,0|Hunting palace of Henry VIII, begun in 1538; the village of Cuddington was cleared for it.|Jagdschloss Heinrichs VIII., 1538 begonnen; das Dorf Cuddington musste weichen.
+# Abbeys
+t|1|666|1539|~|Barking Abbey|Abtei Barking|rect:0.07560,51.53560,103,30,85|Founded about 666; the church drawn is that of the 12th century.|Um 666 gegründet; gezeichnet ist die Kirche des 12. Jahrhunderts.
+t|1|1117|1538|~|Merton Priory|Priorat Merton|rect:-0.18160,51.41420,100,32,85|Thomas Becket was educated here; the Statute of Merton was agreed in 1236.|Hier lernte Thomas Becket; 1236 wurde das Statut von Merton beschlossen.
+t|1|1178|1525|~|Lesnes Abbey|Abtei Lesnes|rect:0.12920,51.48880,70,40,65|Founded by Richard de Lucy in 1178.|1178 von Richard de Lucy gegründet.
+t|1|1135|1538|~|Stratford Langthorne Abbey|Abtei Stratford Langthorne|rect:0.00040,51.52890,95,40,85
+t|2|1134|1536|?|Kilburn Priory|Priorat Kilburn|l:-0.18960,51.53850
+t|1|1431|1539|~|Syon Abbey|Abtei Syon|rect:-0.31190,51.47640,100,35,85
+# Docks, dockyards and river works
+h|0|1855|||Royal Victoria Dock||basin:Royal Victoria Dock|The first dock for large steamships, with railways to the quays; closed in 1981 with the other Royal Docks.|Das erste Dock für große Dampfschiffe, mit Gleisen an den Kais; 1981 mit den anderen Royal Docks geschlossen.
+h|0|1880|||Royal Albert Dock||basin:Royal Albert Dock|Closed to trade in 1981.|1981 für den Handel geschlossen.
+h|1|1921|||King George V Dock||basin:King George V Dock|The last of the Royal Docks, closed in 1981.|Das letzte der Royal Docks, 1981 geschlossen.
+h|2|1807|1970|~|Surrey Commercial Docks|Surrey Commercial Docks|poly:-0.04520,51.50180 -0.03900,51.50050 -0.03650,51.49760 -0.03820,51.49720 -0.04120,51.49960 -0.04560,51.50060+poly:-0.04060,51.50320 -0.03560,51.50310 -0.03180,51.50110 -0.03250,51.50030 -0.03640,51.50190 -0.04060,51.50220+poly:-0.04400,51.49860 -0.04150,51.49920 -0.03890,51.49680 -0.04030,51.49610|Timber docks, joined as one company in 1864; closed in 1970 and mostly filled in. Drawn roughly.|Holzdocks, 1864 zu einer Gesellschaft vereint; 1970 geschlossen und großenteils zugeschüttet. Nur ungefähr gezeichnet.
+x|1|1513|1869|~|Deptford Dockyard|Werft Deptford|poly:-0.03180,51.48760 -0.02870,51.48830 -0.02560,51.48790 -0.02640,51.48580 -0.03050,51.48530|Royal dockyard founded by Henry VIII in 1513, closed in 1869.|Königliche Werft, 1513 von Heinrich VIII. gegründet, 1869 geschlossen.
+x|1|1512|1869|~|Woolwich Dockyard|Werft Woolwich|poly:0.04680,51.49490 0.05200,51.49520 0.05950,51.49510 0.05930,51.49350 0.05300,51.49330 0.04720,51.49370|Royal dockyard from 1512, when the Henry Grace à Dieu was laid down, to 1869.|Königliche Werft von 1512, als die Henry Grace à Dieu auf Stapel lag, bis 1869.
+x|1|1671|1994|~|Royal Arsenal|Königliches Arsenal|poly:0.06760,51.49380 0.07300,51.49560 0.08200,51.49790 0.08850,51.49950 0.08800,51.49450 0.07800,51.49220 0.06900,51.49110|Guns and shells for army and navy; about 80,000 people worked here in the First World War.|Geschütze und Granaten für Heer und Flotte; im Ersten Weltkrieg arbeiteten hier rund 80.000 Menschen.
+f|1|1802|||Royal Artillery Barracks|Kaserne der Royal Artillery|osm:Royal Artillery Barracks
+x|0|1982|||Thames Barrier|Thames Barrier|line:0.03650,51.49980 0.03690,51.49500|Flood barrier, in use since 1982 and opened in 1984.|Flutsperrwerk, seit 1982 in Betrieb, 1984 eröffnet.
+x|2|1868|||Abbey Mills Pumping Station|Pumpwerk Abbey Mills|osm:Abbey Mills Pumping Station (Station A)|Part of the main drainage of Joseph Bazalgette, built after the Great Stink of 1858.|Teil der Hauptentwässerung von Joseph Bazalgette, gebaut nach dem Großen Gestank von 1858.
+x|2|1865|||Crossness Pumping Station|Pumpwerk Crossness|osm:Crossness Pumping Station
+x|1|1931|||Ford works, Dagenham|Ford-Werk Dagenham|l:0.15000,51.52300|Cars were built here from 1931 to 2002, engines still are.|Hier wurden von 1931 bis 2002 Autos gebaut, Motoren bis heute.
+r|2|1897|||Blackwall Tunnel||road:Blackwall Tunnel Northern Approach
+x|2|1908|||Rotherhithe Tunnel||l:-0.04860,51.50640
+x|2|1889|||Woolwich Ferry|Fähre Woolwich|l:0.06200,51.49610
+r|1|1729|||Putney Bridge||road:Putney Bridge
+r|1|1827|||Hammersmith Bridge||line:-0.23080,51.48950 -0.22960,51.48735
+r|1|1777|||Richmond Bridge||road:Richmond Bridge
+r|1|1759|||Kew Bridge||road:Kew Bridge
+r|1|1190|||Kingston Bridge||road:Kingston Bridge
+r|2|1753|||Hampton Court Bridge||road:Hampton Court Way
+r|2|1873|||Wandsworth Bridge||road:Wandsworth Bridge
+r|2|1933|||Chiswick Bridge||road:Chiswick Bridge
+r|2|1933|||Twickenham Bridge||line:-0.31560,51.45960 -0.31340,51.46045
+# Rivers, canals and reservoirs
+h|1||||Lea|Lea|basin:River Lea
+q|1|1613|||New River|New River|basin:New River|Channel of Hugh Myddelton for drinking water from Hertfordshire, finished in 1613; course of today, partly straightened later.|Hugh Myddeltons Kanal für Trinkwasser aus Hertfordshire, 1613 vollendet; heutiger Lauf, später teils begradigt.
+q|1|1796|||Grand Junction Canal (Grand Union)|Grand Junction Canal (Grand Union)|basin:Grand Union Canal|Built from 1793, in use in Middlesex by 1796 and to the Midlands from 1805.|Ab 1793 gebaut, in Middlesex bis 1796 in Betrieb und ab 1805 bis in die Midlands.
+q|1|1801|||Paddington Arm|Paddington-Arm|basin:Grand Union Canal (Paddington Arm)+basin:Grand Union Canal (Paddington Branch)
+q|2|1770|||Lee Navigation|Lee Navigation|basin:River Lee Navigation
+q|1|1807|1971|~|Grand Surrey Canal|Grand-Surrey-Kanal|line:-0.04150,51.49500 -0.04420,51.48900 -0.04850,51.48620 -0.05500,51.48470 -0.06400,51.48370 -0.07200,51.48270 -0.08000,51.48230 -0.09100,51.48200+line:-0.07200,51.48270 -0.07060,51.47850 -0.06930,51.47420|To Camberwell in 1810 and to Peckham in 1826; filled in during the 1970s, partly Burgess Park today.|1810 bis Camberwell und 1826 bis Peckham; in den 1970er-Jahren zugeschüttet, heute zum Teil Burgess Park.
+h|2|1835|||Brent Reservoir (Welsh Harp)|Brent Reservoir (Welsh Harp)|basin:Brent Reservoir
+h|2|1913|||King George V Reservoir||basin:King George V Reservoir
+h|2|1951|||William Girling Reservoir||basin:William Girling Reservoir
+h|2|1897|||Walthamstow Reservoirs|Stauseen von Walthamstow|basin:Banbury Reservoir+basin:Lockwood Reservoir+basin:Warwick Reservoir East+basin:Warwick Reservoir West+basin:High Maynard Reservoir+basin:Low Maynard Reservoir|Built in stages between 1863 and 1903.|In Abschnitten zwischen 1863 und 1903 gebaut.
+h|2|1730|||The Serpentine|Serpentine|basin:The Serpentine
+h|3|1811|||Ruislip Lido||basin:Ruislip Lido
+# Parks, commons and cemeteries
+o|0|1637|||Richmond Park||osm:Richmond Park@-0.2747,51.4385|Hunting park of Charles I, enclosed in 1637.|Jagdpark Karls I., 1637 eingezäunt.
+o|1|1500|||Bushy Park||osm:Bushy Park@-0.3370,51.4168
+o|2|1500|||Hampton Court Park||osm:Hampton Court Park
+o|0|1759|||Kew Gardens||at:-0.2945,51.4790,400000|Botanic garden from 1759, national garden since 1840.|Botanischer Garten ab 1759, seit 1840 staatlich.
+o|1|1871|||Hampstead Heath|Hampstead Heath|at:-0.1640,51.5640,500000|Old common, bought for the public in 1871 after a long dispute.|Altes Gemeindeland, 1871 nach langem Streit für alle erworben.
+o|1|1871|||Wimbledon Common|Wimbledon Common|osm:Wimbledon Common@-0.2442,51.4271|Old common, protected by an act of 1871.|Altes Gemeindeland, seit 1871 durch Gesetz geschützt.
+o|2|1871|||Blackheath|Blackheath|osm:Blackheath@0.0058,51.4703
+o|2|1877|||Clapham Common|Clapham Common|at:-0.1490,51.4584,500000
+o|2|1869|||Finsbury Park|Finsbury Park|at:-0.1010,51.5700,200000
+o|2|1869|||Southwark Park|Southwark Park|at:-0.0550,51.4955,100000
+o|2|1873|||Alexandra Park|Alexandra Park|osm:Alexandra Park@-0.1279,51.5932
+o|2|1854|||Crystal Palace Park|Crystal Palace Park|osm:Crystal Palace Park
+o|2|1892|||Brockwell Park|Brockwell Park|osm:Brockwell Park
+o|2|1889|||Clissold Park|Clissold Park|osm:Clissold Park
+o|2|1879|||Wormwood Scrubs|Wormwood Scrubs|osm:Wormwood Scrubs
+o|3|1882|||Wanstead Park|Wanstead Park|osm:Wanstead Park
+o|2|1878|||Wanstead Flats|Wanstead Flats|osm:Wanstead Flats|Part of Epping Forest, saved by the act of 1878.|Teil des Epping Forest, durch das Gesetz von 1878 gerettet.
+o|1|2012|||Queen Elizabeth Olympic Park|Queen Elizabeth Olympic Park|osm:Queen Elizabeth Olympic Park|Park of the Olympic Games of 2012 on old industrial land.|Park der Olympischen Spiele 2012 auf altem Industrieland.
+n|2|1833|||Kensal Green Cemetery|Friedhof Kensal Green|at:-0.2241,51.5286,150000
+n|2|1837|||West Norwood Cemetery|Friedhof West Norwood|at:-0.0981,51.4330,100000
+n|1|1839|||Highgate Cemetery|Friedhof Highgate|at:-0.1488,51.5672,50000|Karl Marx has been buried in the eastern part since 1883.|Im östlichen Teil liegt seit 1883 Karl Marx begraben.
+n|2|1840|||Nunhead Cemetery|Friedhof Nunhead|at:-0.0530,51.4642,100000
+n|2|1840|||Abney Park Cemetery|Friedhof Abney Park|at:-0.0781,51.5649,60000
+n|2|1840|||Brompton Cemetery|Friedhof Brompton|at:-0.1908,51.4853,80000
+n|2|1841|||Tower Hamlets Cemetery|Friedhof Tower Hamlets|osm:Tower Hamlets Cemetery Park
+n|2|1856|||City of London Cemetery|Friedhof der City of London|at:0.0450,51.5575,200000
+# Public buildings, exhibitions and sport
+x|0|1696|||Royal Naval College, Greenwich|Royal Naval College, Greenwich|at:-0.00627,51.48263,1000+at:-0.00406,51.48299,1000+at:-0.00649,51.4834,1000+at:-0.00534,51.48396,1000|Hospital for old sailors by Christopher Wren, begun in 1696; naval college from 1873 to 1998.|Heim für alte Seeleute von Christopher Wren, 1696 begonnen; 1873–1998 Marinekolleg.
+x|1|1675|||Royal Observatory|Sternwarte Greenwich|l:-0.00140,51.47780|Founded in 1675; the prime meridian since 1884.|1675 gegründet; seit 1884 Nullmeridian.
+x|1|1682|||Royal Hospital Chelsea|Royal Hospital Chelsea|at:-0.15684,51.48717,1000
+x|0|1854|1936|~|Crystal Palace, Sydenham|Kristallpalast in Sydenham|rect:-0.07580,51.42200,490,95,28|Rebuilt larger here after the exhibition of 1851; burnt down on 30 November 1936.|Nach der Ausstellung von 1851 hier größer aufgebaut; am 30. November 1936 abgebrannt.
+x|1|1873|||Alexandra Palace|Alexandra Palace|osm:Alexandra Palace|Burnt after two weeks in 1873, reopened in 1875; first regular television service from 1936.|1873 nach zwei Wochen abgebrannt, 1875 neu eröffnet; ab 1936 erster regelmäßiger Fernsehdienst.
+s|1|1908|1985|~|White City Stadium|White-City-Stadion|oval:-0.22740,51.51360,300,190,0,220,100|Stadium of the Olympic Games of 1908, beside the Franco-British Exhibition.|Stadion der Olympischen Spiele 1908 neben der französisch-britischen Ausstellung.
+s|0|1923|2002|~|Wembley Stadium (old)|Wembley-Stadion (altes)|oval:-0.27960,51.55590,270,200,90,190,110|Built for the British Empire Exhibition; Olympic Games of 1948, World Cup final of 1966.|Für die Empire-Ausstellung gebaut; Olympische Spiele 1948, WM-Finale 1966.
+s|0|2007|||Wembley Stadium|Wembley-Stadion|at:-0.2796,51.5560,10000
+s|1|1909|||Twickenham Stadium|Twickenham-Stadion|at:-0.3417,51.4560,5000
+s|1|1922|||All England Club, Wimbledon|All England Club, Wimbledon|at:-0.2141,51.4337,2000|Home of the championships since 1922; the first were played in Worple Road in 1877.|Hier finden die Meisterschaften seit 1922 statt; die ersten waren 1877 an der Worple Road.
+s|1|2012|||London Stadium|London Stadium|at:-0.0164,51.5386,10000
+s|2|1899|2017|~|White Hart Lane|White Hart Lane|rect:-0.06580,51.60330,190,150,0
+s|2|2019|||Tottenham Hotspur Stadium|Tottenham Hotspur Stadium|at:-0.0664,51.6043,10000
+s|2|2006|||Emirates Stadium|Emirates Stadium|at:-0.1084,51.5549,10000
+s|2|1877|||Stamford Bridge|Stamford Bridge|at:-0.1909,51.4817,5000
+s|2|1896|||Craven Cottage|Craven Cottage|l:-0.22170,51.47490
+s|2|1814|||Lord’s Cricket Ground|Lord’s Cricket Ground|l:-0.17280,51.52940
+s|2|1845|||The Oval|The Oval|l:-0.11500,51.48370
+x|2|1886|||Olympia|Olympia|l:-0.20970,51.49640
+x|2|1937|2014|~|Earls Court Exhibition Centre|Messehalle Earls Court|poly:-0.19950,51.48980 -0.19720,51.49020 -0.19640,51.48880 -0.19800,51.48790 -0.19960,51.48830
+x|0|2000|||Millennium Dome (The O2)|Millennium Dome (The O2)|osm:The O2
+f|2|1842|||Pentonville Prison|Gefängnis Pentonville|l:-0.11580,51.54500
+f|2|1852|2016||Holloway Prison|Gefängnis Holloway|l:-0.12500,51.55420
+f|2|1851|||Wandsworth Prison|Gefängnis Wandsworth|osm:HMP Wandsworth
+f|2|1820|||Brixton Prison|Gefängnis Brixton|l:-0.12530,51.45160
+f|2|1875|||Wormwood Scrubs Prison|Gefängnis Wormwood Scrubs|l:-0.24020,51.51690
+x|1|1572|||Harrow School|Schule von Harrow|l:-0.33550,51.57290
+x|1|1619|||Dulwich College|Dulwich College|l:-0.08430,51.44060
+x|2|1901|||Horniman Museum||l:-0.06080,51.44060
+x|1|1960|||BBC Television Centre|BBC-Fernsehzentrum|l:-0.22630,51.50980
+x|2|1842|||Down House|Down House|l:0.05320,51.33110|Home of Charles Darwin until his death in 1882.|Wohnhaus von Charles Darwin bis zu seinem Tod 1882.
+# Airfields
+x|1|1920|1959|~|Croydon Airport|Flughafen Croydon|poly:-0.12600,51.36100 -0.11850,51.36050 -0.11600,51.35750 -0.11700,51.34900 -0.12400,51.34800 -0.12950,51.35400|Airfield of 1915, main airport of London from 1920 to 1939; closed in 1959. Outline rough.|Flugplatz von 1915, 1920–1939 Hauptflughafen Londons; 1959 geschlossen. Umriss nur ungefähr.
+x|1|1910|1957|~|Hendon Aerodrome|Flugplatz Hendon|poly:-0.25100,51.60700 -0.24200,51.60500 -0.23900,51.59800 -0.24300,51.59300 -0.24900,51.59700|Flying school of Claude Grahame-White; site of the Royal Air Force Museum today. Outline rough.|Flugschule von Claude Grahame-White; heute Museum der Royal Air Force. Umriss nur ungefähr.
+x|0|1946|||Heathrow Airport|Flughafen Heathrow|osm:London Heathrow Airport|Opened to civil flights in 1946 on an airfield begun in 1944.|1946 für die zivile Luftfahrt eröffnet, auf einem 1944 begonnenen Flugplatz.
+x|1|1915|||RAF Northolt|RAF Northolt|osm:RAF Northolt|Polish fighter squadrons flew from here in the Battle of Britain.|Von hier flogen in der Luftschlacht um England polnische Jagdstaffeln.
+x|1|1917|||Biggin Hill Airfield|Flugplatz Biggin Hill|osm:London Biggin Hill Airport|One of the main fighter stations of 1940.|1940 einer der wichtigsten Jägerflugplätze.
+x|1|1987|||London City Airport|London City Airport|at:0.0500,51.5053,300000
+x|2|1915|1962|~|Hornchurch Airfield|Flugplatz Hornchurch|poly:0.20000,51.54200 0.20900,51.54250 0.21500,51.53700 0.21200,51.53100 0.20200,51.53200|Fighter station of both world wars. Outline rough.|Jägerflugplatz beider Weltkriege. Umriss nur ungefähr.
+h|2||||Brent|Brent|outline:river River Brent
+h|2||||Wandle|Wandle|outline:river River Wandle
+h|2||||Ravensbourne|Ravensbourne|outline:river River Ravensbourne
+h|2||||Roding|Roding|outline:river River Roding
+h|2||||Cray|Cray|outline:river River Cray
+h|2||||Crane|Crane|outline:river River Crane
+h|2||||Ingrebourne|Ingrebourne|outline:river River Ingrebourne
+h|2||||Pinn|Pinn|outline:river River Pinn
+h|2||||Colne|Colne|outline:river River Colne
+h|2||||Quaggy|Quaggy|outline:river River Quaggy
+h|2||||Rom|Rom|outline:river River Rom
+h|2||||Beam|Beam|outline:river River Beam
+h|3||||Hogsmill River|Hogsmill River|outline:river Hogsmill River
+h|3||||Beverley Brook|Beverley Brook|outline:river Beverley Brook
+h|3||||Yeading Brook|Yeading Brook|outline:river Yeading Brook
+h|3||||Dollis Brook|Dollis Brook|outline:river Dollis Brook
+h|3||||Pymmes Brook|Pymmes Brook|outline:river Pymmes Brook
+h|3||||Salmons Brook|Salmons Brook|outline:river Salmons Brook
+h|3||||Turkey Brook|Turkey Brook|outline:river Turkey Brook
+h|3||||River Shuttle|River Shuttle|outline:river River Shuttle
+# Stations by their opening year, from Wikidata
+x|3|1836|||Bridge Station|Bahnhof Bridge|l:-0.08611,51.50500
+x|3|1836|||Deptford Station|Bahnhof Deptford|l:-0.02650,51.47880
+x|3|1836|1925||Spa Road Station|Bahnhof Spa Road|l:-0.06710,51.49560
+x|3|1838|||Clapham Common Station|Bahnhof Clapham Common|l:-0.17330,51.45940
+x|3|1838|||Ealing Broadway Station|Bahnhof Ealing Broadway|l:-0.30139,51.51472
+x|3|1838|||Greenwich Station|Bahnhof Greenwich|l:-0.01400,51.47810
+x|3|1838|||Hanwell Station|Bahnhof Hanwell|l:-0.33890,51.51160
+x|3|1838|||Nine Elms Station|Bahnhof Nine Elms|l:-0.12780,51.48460
+x|3|1838|||West Drayton Station|Bahnhof West Drayton|l:-0.47226,51.50994
+x|3|1838|||Wimbledon Station|Bahnhof Wimbledon|l:-0.20611,51.42111
+x|3|1839|||Anerley Station|Bahnhof Anerley|l:-0.06568,51.41247
+x|3|1839|||Devonshire Street Station|Bahnhof Devonshire Street|l:-0.04700,51.52600
+x|3|1839|||Forest Hill Station|Bahnhof Forest Hill|l:-0.05300,51.43900
+x|3|1839|||Ilford Station|Bahnhof Ilford|l:0.07000,51.55920
+x|3|1839|||New Cross Gate Station|Bahnhof New Cross Gate|l:-0.04017,51.47511
+x|3|1839|||Norwood Junction Station|Bahnhof Norwood Junction|l:-0.07500,51.39720
+x|3|1839|||Penge West Station|Bahnhof Penge West|l:-0.06048,51.41767
+x|3|1839|||Romford Station|Bahnhof Romford|l:0.18270,51.57490
+x|3|1839|||Southall Station|Bahnhof Southall|l:-0.37830,51.50600
+x|3|1839|||Stratford Station|Bahnhof Stratford|l:-0.00278,51.54111
+x|3|1839|||Sydenham Station|Bahnhof Sydenham|l:-0.05462,51.42715
+x|3|1839|||West Croydon Station|Bahnhof West Croydon|l:-0.10250,51.37830
+x|3|1840|2019||Angel Road Station|Bahnhof Angel Road|l:-0.04950,51.61180
+x|3|1840|||Bishopsgate Station|Bahnhof Bishopsgate|l:-0.07675,51.52340
+x|3|1840|||Blackwall Station|Bahnhof Blackwall|l:0.00007,51.50820
+x|3|1840|||Forest Gate Station|Bahnhof Forest Gate|l:0.02420,51.54940
+x|3|1840|||Lea Bridge Station|Bahnhof Lea Bridge|l:-0.03630,51.56720
+x|3|1840|||Limehouse Station|Bahnhof Limehouse|l:-0.03970,51.51240
+x|3|1840|||Limehouse Station|Bahnhof Limehouse|l:-0.02970,51.51060
+x|3|1840|1853||Minories Station|Bahnhof Minories|l:-0.07490,51.51080
+x|3|1840|||Ponders End Station|Bahnhof Ponders End|l:-0.03518,51.64210
+x|3|1840|||Poplar Station|Bahnhof Poplar|l:-0.00660,51.50800
+x|3|1840|||Shadwell and St George’s East Station|Bahnhof Shadwell and St George’s East|l:-0.05440,51.51190
+x|3|1840|||West India Docks Station|Bahnhof West India Docks|l:-0.02420,51.50860
+x|3|1841|||East Croydon Station|Bahnhof East Croydon|l:-0.09230,51.37520
+x|3|1841|||Fenchurch Street Station|Bahnhof Fenchurch Street|l:-0.07861,51.51167
+x|3|1841|||Mile End Station|Bahnhof Mile End|l:-0.05400,51.52440
+x|3|1841|||Purley Station|Bahnhof Purley|l:-0.11350,51.33770
+x|3|1841|||Willesden Station|Bahnhof Willesden|l:-0.25720,51.53530
+x|3|1842|1848||Cannon Street Road Station|Bahnhof Cannon Street Road|l:-0.06110,51.51155
+x|3|1842|||Northumberland Park Station|Bahnhof Northumberland Park|l:-0.05410,51.60170
+x|3|1842|||Wembley Central Station|Bahnhof Wembley Central|l:-0.29667,51.55222
+x|3|1844|||Bricklayers Arms Station|Bahnhof Bricklayers Arms|l:-0.08220,51.49250
+x|3|1844|||Mitre Bridge Exchange Station|Bahnhof Mitre Bridge Exchange|l:-0.23401,51.52574
+x|3|1844|||West London Junction Station|Bahnhof West London Junction|l:-0.24452,51.53020
+x|3|1845|||Surbiton Station|Bahnhof Surbiton|l:-0.30440,51.39260
+x|3|1846|||Barnes Station|Bahnhof Barnes|l:-0.24200,51.46710
+x|3|1846|||Mortlake Station|Bahnhof Mortlake|l:-0.26720,51.46820
+x|3|1846|||New Malden Station|Bahnhof New Malden|l:-0.25600,51.40390
+x|3|1846|||Putney Station|Bahnhof Putney|l:-0.21620,51.46110
+x|3|1846|||Wandsworth Town Station|Bahnhof Wandsworth Town|l:-0.18790,51.46090
+x|3|1847|||Cheam Station|Bahnhof Cheam|l:-0.21470,51.35600
+x|3|1847|2006||North Woolwich Station|Bahnhof North Woolwich|l:0.06330,51.49903
+x|3|1847|||Sutton Station|Bahnhof Sutton|l:-0.19030,51.36010
+x|3|1847|||Wallington Station|Bahnhof Wallington|l:-0.15330,51.35920
+x|3|1848|||Feltham Station|Bahnhof Feltham|l:-0.40880,51.44810
+x|3|1848|||Twickenham Station|Bahnhof Twickenham|l:-0.32960,51.45040
+x|3|1848|||Vauxhall Station|Bahnhof Vauxhall|l:-0.12275,51.48585
+x|3|1849|||Abbey Wood Station|Bahnhof Abbey Wood|l:0.12140,51.49100
+x|3|1849|||Blackheath Station|Bahnhof Blackheath|l:0.00890,51.46580
+x|3|1849|||Brentford Station|Bahnhof Brentford|l:-0.30960,51.48750
+x|3|1849|||Charlton Station|Bahnhof Charlton|l:0.03232,51.48686
+x|3|1849|||Chiswick Station|Bahnhof Chiswick|l:-0.26830,51.48130
+x|3|1849|||Enfield Town Station|Bahnhof Enfield Town|l:-0.07920,51.65160
+x|3|1849|||Erith Station|Bahnhof Erith|l:0.17540,51.48160
+x|3|1849|||Kew Bridge Station|Bahnhof Kew Bridge|l:-0.28780,51.48950
+x|3|1849|||Lewisham Station|Bahnhof Lewisham|l:-0.01399,51.46569
+x|3|1849|||Lower Edmonton Station|Bahnhof Lower Edmonton|l:-0.05990,51.62470
+x|3|1849|||Woolwich Arsenal Station|Bahnhof Woolwich Arsenal|l:0.06900,51.49000
+x|3|1849|||Woolwich Dockyard Station|Bahnhof Woolwich Dockyard|l:0.05360,51.49130
+x|3|1850|||Bow Station|Bahnhof Bow|l:-0.02211,51.52830
+x|3|1850|||Camden Road Station|Bahnhof Camden Road|l:-0.13880,51.54180
+x|3|1850|||Dalston Kingsland Station|Bahnhof Dalston Kingsland|l:-0.07630,51.54820
+x|3|1850|||Hackney Central Station|Bahnhof Hackney Central|l:-0.05590,51.54700
+x|3|1850|||Highbury & Islington Station|Bahnhof Highbury & Islington|l:-0.10500,51.54580
+x|3|1850|||Hornsey Station|Bahnhof Hornsey|l:-0.11160,51.58620
+x|3|1850|||Hounslow Station|Bahnhof Hounslow|l:-0.36220,51.46200
+x|3|1850|||Isleworth Station|Bahnhof Isleworth|l:-0.33700,51.47490
+x|3|1850|||New Barnet Station|Bahnhof New Barnet|l:-0.17330,51.64870
+x|3|1850|||New Cross Station|Bahnhof New Cross|l:-0.03278,51.47667
+x|3|1850|||New Southgate Station|Bahnhof New Southgate|l:-0.14320,51.61420
+x|3|1852|||Caledonian Road & Barnsbury Station|Bahnhof Caledonian Road & Barnsbury|l:-0.11450,51.54320
+x|3|1852|1915||Holloway and Caledonian Road Station|Bahnhof Holloway and Caledonian Road|l:-0.11357,51.55290
+x|3|1852|||Kilburn High Road Station|Bahnhof Kilburn High Road|l:-0.19190,51.53740
+x|3|1853|||Acton Central Station|Bahnhof Acton Central|l:-0.26300,51.50870
+x|3|1853|||Kew Station|Bahnhof Kew|l:-0.29160,51.49060
+x|3|1854|||Crystal Palace Station|Bahnhof Crystal Palace|l:-0.07257,51.41814
+x|3|1854|||Dagenham Dock Station|Bahnhof Dagenham Dock|l:0.14638,51.52611
+x|3|1854|1941||Necropolis Station|Bahnhof Necropolis|l:-0.11139,51.50306
+x|3|1854|||Rainham Station|Bahnhof Rainham|l:0.19050,51.51690
+x|3|1855|||Beddington Lane Station|Bahnhof Beddington Lane|l:-0.14199,51.38960
+x|3|1855|||Custom House Station|Bahnhof Custom House|l:0.02589,51.50964
+x|3|1855|||Enfield Lock Station|Bahnhof Enfield Lock|l:-0.02840,51.67090
+x|3|1855|||Mitcham railway station Station|Bahnhof Mitcham railway station|l:-0.17112,51.39754
+x|3|1855|1997||Morden Road Station|Bahnhof Morden Road|l:-0.19290,51.40880
+x|3|1855|1992||Primrose Hill Station|Bahnhof Primrose Hill|l:-0.15467,51.54320
+x|3|1856|||Balham Station|Bahnhof Balham|l:-0.15318,51.44342
+x|3|1856|||Gipsy Hill Station|Bahnhof Gipsy Hill|l:-0.08400,51.42460
+x|3|1856|||Kenley Station|Bahnhof Kenley|l:-0.10070,51.32460
+x|3|1856|||Streatham Hill Station|Bahnhof Streatham Hill|l:-0.12710,51.43800
+x|3|1856|||Uxbridge Vine Street Station|Bahnhof Uxbridge Vine Street|l:-0.47910,51.54440
+x|3|1856|||Wandsworth Common Station|Bahnhof Wandsworth Common|l:-0.16350,51.44640
+x|3|1856|||West Norwood Station|Bahnhof West Norwood|l:-0.10350,51.43180
+x|3|1857|||Beckenham Junction Station|Bahnhof Beckenham Junction|l:-0.02570,51.41090
+x|3|1857|||Catford Bridge Station|Bahnhof Catford Bridge|l:-0.02500,51.44460
+x|3|1857|||Ladywell Station|Bahnhof Ladywell|l:-0.01920,51.45620
+x|3|1858|||Bickley Station|Bahnhof Bickley|l:0.04410,51.39950
+x|3|1858|||Birkbeck Station|Bahnhof Birkbeck|l:-0.05680,51.40390
+x|3|1858|||Bromley South Station|Bahnhof Bromley South|l:0.01700,51.40000
+x|3|1858|||Hammersmith & Chiswick Station|Bahnhof Hammersmith & Chiswick|l:-0.24770,51.49350
+x|3|1858|1860||Pimlico terminus Station|Bahnhof Pimlico terminus|l:-0.14860,51.48230
+x|3|1858|||Shortlands Station|Bahnhof Shortlands|l:0.00130,51.40640
+x|3|1858|||Stewarts Lane Station|Bahnhof Stewarts Lane|l:-0.14266,51.47675
+x|3|1858|||Tidal Basin Station|Bahnhof Tidal Basin|l:0.01490,51.50900
+x|3|1859|||Alexandra Palace Station|Bahnhof Alexandra Palace|l:-0.11970,51.59830
+x|3|1859|||Belvedere Station|Bahnhof Belvedere|l:0.15240,51.49270
+x|3|1859|||Plumstead Station|Bahnhof Plumstead|l:0.08440,51.48970
+x|3|1859|||Worcester Park Station|Bahnhof Worcester Park|l:-0.24510,51.38120
+x|3|1860|||Brentford Station|Bahnhof Brentford|l:-0.31360,51.48240
+x|3|1860|||Brondesbury Station|Bahnhof Brondesbury|l:-0.20200,51.54510
+x|3|1860|||Finchley Road & Frognal Station|Bahnhof Finchley Road & Frognal|l:-0.18370,51.54990
+x|3|1860|||Gospel Oak Station|Bahnhof Gospel Oak|l:-0.15140,51.55520
+x|3|1860|||Hampstead Heath Station|Bahnhof Hampstead Heath|l:-0.16540,51.55530
+x|3|1860|||St Mary Cray Station|Bahnhof St Mary Cray|l:0.10600,51.39400
+x|3|1861|||Finsbury Park Station|Bahnhof Finsbury Park|l:-0.10611,51.56444
+x|3|1861|||Kensal Green and Harlesden Station|Bahnhof Kensal Green and Harlesden|l:-0.23410,51.53280
+x|3|1862|||Brixton Station|Bahnhof Brixton|l:-0.11320,51.46290
+x|3|1862|||Camberwell Station|Bahnhof Camberwell|l:-0.09770,51.47360
+x|3|1862|||Clapham High Street Station|Bahnhof Clapham High Street|l:-0.13242,51.46546
+x|3|1862|||Elephant & Castle Station|Bahnhof Elephant & Castle|l:-0.09980,51.49440
+x|3|1862|||Herne Hill Station|Bahnhof Herne Hill|l:-0.10200,51.45300
+x|3|1862|||Kensington Station|Bahnhof Kensington|l:-0.21019,51.49766
+x|3|1862|||Streatham Common Station|Bahnhof Streatham Common|l:-0.13620,51.41870
+x|3|1862|||Thornton Heath Station|Bahnhof Thornton Heath|l:-0.10040,51.39850
+x|3|1863|||Baker Street Station|Bahnhof Baker Street|l:-0.15669,51.52274
+x|3|1863|||Battersea Station|Bahnhof Battersea|l:-0.17219,51.47150
+x|3|1863|||Chelsea and Fulham Station|Bahnhof Chelsea and Fulham|l:-0.18749,51.48030
+x|3|1863|||Clapham Junction Station|Bahnhof Clapham Junction|l:-0.17139,51.46417
+x|3|1863|||Edgware Road Station|Bahnhof Edgware Road|l:-0.16778,51.52000
+x|3|1863|||Farringdon Station|Bahnhof Farringdon|l:-0.10500,51.52056
+x|3|1863|||Great Portland Street Station|Bahnhof Great Portland Street|l:-0.14380,51.52380
+x|3|1863|||Hampton Wick Station|Bahnhof Hampton Wick|l:-0.31070,51.41410
+x|3|1863|||Kingston Station|Bahnhof Kingston|l:-0.30120,51.41270
+x|3|1863|||Penge East Station|Bahnhof Penge East|l:-0.05426,51.41927
+x|3|1863|||Silvertown Station|Bahnhof Silvertown|l:0.04520,51.50190
+x|3|1863|||Sydenham Hill Station|Bahnhof Sydenham Hill|l:-0.08020,51.43260
+x|3|1863|||Teddington Station|Bahnhof Teddington|l:-0.33250,51.42470
+x|3|1863|||Waddon Station|Bahnhof Waddon|l:-0.11700,51.36740
+x|3|1863|||Walworth Road Station|Bahnhof Walworth Road|l:-0.09570,51.48420
+x|3|1863|||Wandsworth Road Station|Bahnhof Wandsworth Road|l:-0.13840,51.47000
+x|3|1863|||West Dulwich Station|Bahnhof West Dulwich|l:-0.09060,51.44090
+x|3|1864|||Addiscombe Station|Bahnhof Addiscombe|l:-0.08172,51.37910
+x|3|1864|1869||Blackfriars Station|Bahnhof Blackfriars|l:-0.10417,51.50420
+x|3|1864|||Borough Road Station|Bahnhof Borough Road|l:-0.09974,51.49900
+x|3|1864|||Chadwell Heath Station|Bahnhof Chadwell Heath|l:0.12920,51.56780
+x|3|1864|||Elmers End Station|Bahnhof Elmers End|l:-0.04990,51.39780
+x|3|1864|||Fulwell Station|Bahnhof Fulwell|l:-0.35080,51.43340
+x|3|1864|||Goldhawk Road Station|Bahnhof Goldhawk Road|l:-0.22700,51.50200
+x|3|1864|||Hammersmith Station|Bahnhof Hammersmith|l:-0.22504,51.49428
+x|3|1864|||Hampton Station|Bahnhof Hampton|l:-0.37170,51.41590
+x|3|1864|||Ladbroke Grove Station|Bahnhof Ladbroke Grove|l:-0.21060,51.51720
+x|3|1864|||Loughborough Junction Station|Bahnhof Loughborough Junction|l:-0.10200,51.46610
+x|3|1864|||New Beckenham Station|Bahnhof New Beckenham|l:-0.03480,51.41640
+x|3|1864|||Shepherd’s Bush Market Station|Bahnhof Shepherd’s Bush Market|l:-0.22639,51.50583
+x|3|1865|||Barbican Station|Bahnhof Barbican|l:-0.09770,51.52020
+x|3|1865|||Belmont Station|Bahnhof Belmont|l:-0.19860,51.34400
+x|3|1865|1986||Broad Street Station|Bahnhof Broad Street|l:-0.08333,51.51889
+x|3|1865|||Chislehurst Station|Bahnhof Chislehurst|l:0.05730,51.40570
+x|3|1865|||Coborn Road Station|Bahnhof Coborn Road|l:-0.03210,51.52900
+x|3|1865|||Crystal Palace Station|Bahnhof Crystal Palace|l:-0.07803,51.42183
+x|3|1865|||Denmark Hill Station|Bahnhof Denmark Hill|l:-0.08940,51.46830
+x|3|1865|||Honor Oak Station|Bahnhof Honor Oak|l:-0.05860,51.44980
+x|3|1865|||Lordship Lane Station|Bahnhof Lordship Lane|l:-0.06530,51.44030
+x|3|1865|1929||Ludgate Hill Station|Bahnhof Ludgate Hill|l:-0.10360,51.51290
+x|3|1865|||Moorgate Station|Bahnhof Moorgate|l:-0.08860,51.51860
+x|3|1865|||Old Ford Station|Bahnhof Old Ford|l:-0.02580,51.53590
+x|3|1865|||Peckham Rye Station|Bahnhof Peckham Rye|l:-0.06886,51.46989
+x|3|1865|||Selhurst Station|Bahnhof Selhurst|l:-0.08830,51.39210
+x|3|1865|||Shoreditch Station|Bahnhof Shoreditch|l:-0.07860,51.52750
+x|3|1865|||South Croydon Station|Bahnhof South Croydon|l:-0.09370,51.36290
+x|3|1866|||Bexley Station|Bahnhof Bexley|l:0.14790,51.44030
+x|3|1866|||Cannon Street Station|Bahnhof Cannon Street|l:-0.09056,51.51139
+x|3|1866|||Crayford Station|Bahnhof Crayford|l:0.17860,51.44830
+x|3|1866|||East Brixton Station|Bahnhof East Brixton|l:-0.10730,51.46360
+x|3|1866|||Lee Station|Bahnhof Lee|l:0.01350,51.44970
+x|3|1866|||Mottingham Station|Bahnhof Mottingham|l:0.05040,51.44010
+x|3|1866|||Old Kent Road Station|Bahnhof Old Kent Road|l:-0.05450,51.47820
+x|3|1866|||Poplar Station|Bahnhof Poplar|l:-0.01310,51.51100
+x|3|1866|||Queens Road Peckham Station|Bahnhof Queens Road Peckham|l:-0.05730,51.47360
+x|3|1866|||Sidcup Station|Bahnhof Sidcup|l:0.10400,51.43380
+x|3|1866|||South Bermondsey Station|Bahnhof South Bermondsey|l:-0.05440,51.48780
+x|3|1866|||West Brompton Station|Bahnhof West Brompton|l:-0.19556,51.48722
+x|3|1866|||Westbourne Park Station|Bahnhof Westbourne Park|l:-0.20111,51.52111
+x|3|1866|||Willesden Junction Station|Bahnhof Willesden Junction|l:-0.24417,51.53194
+x|3|1867|||Battersea Park Station|Bahnhof Battersea Park|l:-0.14758,51.47764
+x|3|1867|||Battersea Park Road Station|Bahnhof Battersea Park Road|l:-0.14528,51.47830
+x|3|1867|||Crouch End Station|Bahnhof Crouch End|l:-0.12692,51.57410
+x|3|1867|||East Finchley Station|Bahnhof East Finchley|l:-0.16486,51.58705
+x|3|1867|||Edgware Station|Bahnhof Edgware|l:-0.27700,51.61240
+x|3|1867|||Grosvenor Road Station|Bahnhof Grosvenor Road|l:-0.14694,51.48610
+x|3|1867|||Highgate Station|Bahnhof Highgate|l:-0.14583,51.57778
+x|3|1867|||Kentish Town West Station|Bahnhof Kentish Town West|l:-0.14680,51.54680
+x|3|1867|||Mill Hill East Station|Bahnhof Mill Hill East|l:-0.21028,51.60833
+x|3|1868|||Acton Main Line Station|Bahnhof Acton Main Line|l:-0.26680,51.51710
+x|3|1868|||Bayswater Station|Bahnhof Bayswater|l:-0.18800,51.51200
+x|3|1868|1916||Camden Road Station|Bahnhof Camden Road|l:-0.13350,51.54590
+x|3|1868|||Carshalton Station|Bahnhof Carshalton|l:-0.16590,51.36860
+x|3|1868|||Chelsfield Station|Bahnhof Chelsfield|l:0.10760,51.35650
+x|3|1868|||Cricklewood Station|Bahnhof Cricklewood|l:-0.21290,51.55860
+x|3|1868|||Crouch Hill Station|Bahnhof Crouch Hill|l:-0.11710,51.57130
+x|3|1868|||Croydon Central Station|Bahnhof Croydon Central|l:-0.09972,51.37220
+x|3|1868|||East Dulwich Station|Bahnhof East Dulwich|l:-0.08040,51.46160
+x|3|1868|1927||Finchley Road Station|Bahnhof Finchley Road|l:-0.18220,51.54870
+x|3|1868|||Gloucester Road Station|Bahnhof Gloucester Road|l:-0.18300,51.49470
+x|3|1868|||Hackbridge Station|Bahnhof Hackbridge|l:-0.15390,51.37780
+x|3|1868|||Harold Wood Station|Bahnhof Harold Wood|l:0.23430,51.59280
+x|3|1868|1916||Haverstock Hill Station|Bahnhof Haverstock Hill|l:-0.15690,51.55240
+x|3|1868|||Haydons Road Station|Bahnhof Haydons Road|l:-0.18800,51.42550
+x|3|1868|||Hayes & Harlington Station|Bahnhof Hayes & Harlington|l:-0.41912,51.50294
+x|3|1868|||Hendon Station|Bahnhof Hendon|l:-0.23890,51.58000
+x|3|1868|||High Street Kensington Station|Bahnhof High Street Kensington|l:-0.19250,51.50080
+x|3|1868|||Highgate Road railway stations Station|Bahnhof Highgate Road railway stations|l:-0.14553,51.55590
+x|3|1868|||Homerton Station|Bahnhof Homerton|l:-0.04310,51.54700
+x|3|1868|||Kentish Town Station|Bahnhof Kentish Town|l:-0.14083,51.55083
+x|3|1868|||Latimer Road Station|Bahnhof Latimer Road|l:-0.21722,51.51389
+x|3|1868|1939||Lord’s Station|Bahnhof Lord’s|l:-0.16917,51.53000
+x|3|1868|1939||Marlborough Road Station|Bahnhof Marlborough Road|l:-0.17667,51.53611
+x|3|1868|||Merton Abbey Station|Bahnhof Merton Abbey|l:-0.18190,51.41410
+x|3|1868|||Merton Park Station|Bahnhof Merton Park|l:-0.20060,51.41340
+x|3|1868|||Mill Hill Broadway Station|Bahnhof Mill Hill Broadway|l:-0.24890,51.61300
+x|3|1868|||Mitcham Junction Station|Bahnhof Mitcham Junction|l:-0.15760,51.39300
+x|3|1868|||North Dulwich Station|Bahnhof North Dulwich|l:-0.08832,51.45424
+x|3|1868|||Notting Hill Gate Station|Bahnhof Notting Hill Gate|l:-0.19700,51.50900
+x|3|1868|||Orpington Station|Bahnhof Orpington|l:0.08850,51.37410
+x|3|1868|||Sloane Square Station|Bahnhof Sloane Square|l:-0.15660,51.49250
+x|3|1868|||South Kensington Station|Bahnhof South Kensington|l:-0.17380,51.49410
+x|3|1868|||St. James’s Park Station|Bahnhof St. James’s Park|l:-0.13440,51.49940
+x|3|1868|||Streatham Station|Bahnhof Streatham|l:-0.13140,51.42600
+x|3|1868|1940||Swiss Cottage Station|Bahnhof Swiss Cottage|l:-0.17667,51.54361
+x|3|1868|||Tooting Junction Station|Bahnhof Tooting Junction|l:-0.16389,51.42000
+x|3|1868|||Tulse Hill Station|Bahnhof Tulse Hill|l:-0.10490,51.43990
+x|3|1868|||Upper Holloway Station|Bahnhof Upper Holloway|l:-0.12980,51.56380
+x|3|1868|||Westminster Station|Bahnhof Westminster|l:-0.12525,51.50110
+x|3|1869|||Gunnersbury Station|Bahnhof Gunnersbury|l:-0.27574,51.49126
+x|3|1869|||Kew Gardens Station|Bahnhof Kew Gardens|l:-0.28498,51.47714
+x|3|1869|||Norbiton Station|Bahnhof Norbiton|l:-0.28380,51.41240
+x|3|1869|||Richmond Station|Bahnhof Richmond|l:-0.30062,51.46319
+x|3|1869|||Rotherhithe Station|Bahnhof Rotherhithe|l:-0.05222,51.50083
+x|3|1869|1916||Shepherd’s Bush Station|Bahnhof Shepherd’s Bush|l:-0.22370,51.50230
+x|3|1869|||Surrey Quays Station|Bahnhof Surrey Quays|l:-0.04778,51.49333
+x|3|1869|||Turnham Green Station|Bahnhof Turnham Green|l:-0.25500,51.49528
+x|3|1869|1940||Uxbridge Road Station|Bahnhof Uxbridge Road|l:-0.21690,51.50540
+x|3|1869|||Wapping Station|Bahnhof Wapping|l:-0.05583,51.50417
+x|3|1870|||Canonbury Station|Bahnhof Canonbury|l:-0.09302,51.54854
+x|3|1870|||Embankment Station|Bahnhof Embankment|l:-0.12235,51.50722
+x|3|1870|||Shern Hall Street Station|Bahnhof Shern Hall Street|l:-0.00779,51.58503
+x|3|1870|||St James Street Station|Bahnhof St James Street|l:-0.03230,51.58100
+x|3|1870|||Temple Station|Bahnhof Temple|l:-0.11433,51.51095
+x|3|1870|||Walthamstow Central Station|Bahnhof Walthamstow Central|l:-0.02025,51.58286
+x|3|1870|||Welsh Harp Station|Bahnhof Welsh Harp|l:-0.23560,51.57550
+x|3|1871|1917||Blackheath Hill Station|Bahnhof Blackheath Hill|l:-0.01445,51.47240
+x|3|1871|||Brockley Station|Bahnhof Brockley|l:-0.03690,51.46450
+x|3|1871|||Burdett Road Station|Bahnhof Burdett Road|l:-0.03126,51.51820
+x|3|1871|||Earl’s Court Station|Bahnhof Earl’s Court|l:-0.19359,51.49188
+x|3|1871|||Grove Park Station|Bahnhof Grove Park|l:0.02190,51.43060
+x|3|1871|||Lewisham Road Station|Bahnhof Lewisham Road|l:-0.02290,51.46770
+x|3|1871|||Mansion House Station|Bahnhof Mansion House|l:-0.09410,51.51220
+x|3|1871|||Millwall Docks Station|Bahnhof Millwall Docks|l:-0.01440,51.49590
+x|3|1871|||Millwall Junction Station|Bahnhof Millwall Junction|l:-0.01280,51.50730
+x|3|1871|||Nunhead Station|Bahnhof Nunhead|l:-0.05270,51.46710
+x|3|1871|||Palmers Green Station|Bahnhof Palmers Green|l:-0.11020,51.61840
+x|3|1871|||Raynes Park Station|Bahnhof Raynes Park|l:-0.22990,51.40940
+x|3|1871|||Royal Oak Station|Bahnhof Royal Oak|l:-0.18806,51.51917
+x|3|1871|||South Tottenham Station|Bahnhof South Tottenham|l:-0.07200,51.58020
+x|3|1871|||St. Quintin Park and Wormwood Scrubs Station|Bahnhof St. Quintin Park and Wormwood Scrubs|l:-0.22790,51.52040
+x|3|1871|||West Ealing Station|Bahnhof West Ealing|l:-0.32030,51.51370
+x|3|1871|||West Hampstead Thameslink Station|Bahnhof West Hampstead Thameslink|l:-0.19300,51.54840
+x|3|1871|||Winchmore Hill Station|Bahnhof Winchmore Hill|l:-0.10130,51.63410
+x|3|1871|1997||Woodside Station|Bahnhof Woodside|l:-0.06470,51.38740
+x|3|1872|||Bethnal Green Station|Bahnhof Bethnal Green|l:-0.05960,51.52389
+x|3|1872|||Bruce Grove Station|Bahnhof Bruce Grove|l:-0.07040,51.59400
+x|3|1872|||Cambridge Heath Station|Bahnhof Cambridge Heath|l:-0.05720,51.53210
+x|3|1872|||Clapton Station|Bahnhof Clapton|l:-0.05710,51.56170
+x|3|1872|||Fields Station|Bahnhof Fields|l:-0.05770,51.54070
+x|3|1872|||Hackney Downs Station|Bahnhof Hackney Downs|l:-0.06010,51.54830
+x|3|1872|||Hornsey Road Station|Bahnhof Hornsey Road|l:-0.12390,51.56780
+x|3|1872|||Junction Road Station|Bahnhof Junction Road|l:-0.13700,51.55900
+x|3|1872|||North Greenwich Station|Bahnhof North Greenwich|l:-0.01083,51.48810
+x|3|1872|||Rectory Road Station|Bahnhof Rectory Road|l:-0.06800,51.55900
+x|3|1872|||Seven Sisters Station|Bahnhof Seven Sisters|l:-0.07528,51.58222
+x|3|1872|||Silver Street Station|Bahnhof Silver Street|l:-0.06700,51.61500
+x|3|1872|||South Dock Station|Bahnhof South Dock|l:-0.01290,51.50260
+x|3|1872|||Stamford Hill Station|Bahnhof Stamford Hill|l:-0.07667,51.57444
+x|3|1872|||Stoke Newington Station|Bahnhof Stoke Newington|l:-0.07300,51.56500
+x|3|1872|||White Hart Lane Station|Bahnhof White Hart Lane|l:-0.07100,51.60500
+x|3|1873|1954||Alexandra Palace Station|Bahnhof Alexandra Palace|l:-0.13200,51.59480
+x|3|1873|||Chingford Station|Bahnhof Chingford|l:0.00940,51.63310
+x|3|1873|||Highams Park Station|Bahnhof Highams Park|l:-0.00010,51.60840
+x|3|1873|||Kensal Rise Station|Bahnhof Kensal Rise|l:-0.22080,51.53420
+x|3|1873|||Manor Park Station|Bahnhof Manor Park|l:0.04630,51.55260
+x|3|1873|||Maryland Station|Bahnhof Maryland|l:0.00590,51.54600
+x|3|1873|||Maze Hill Station|Bahnhof Maze Hill|l:0.00300,51.48260
+x|3|1873|||Muswell Hill Station|Bahnhof Muswell Hill|l:-0.14060,51.59090
+x|3|1873|||Oakleigh Park Station|Bahnhof Oakleigh Park|l:-0.16670,51.63790
+x|3|1873|||Strawberry Hill Station|Bahnhof Strawberry Hill|l:-0.33880,51.43890
+x|3|1873|||Wood Street Station|Bahnhof Wood Street|l:-0.00210,51.58640
+x|3|1874|||Beckton Station|Bahnhof Beckton|l:0.07100,51.51500
+x|3|1874|||Holborn Viaduct Station|Bahnhof Holborn Viaduct|l:-0.10360,51.51620
+x|3|1874|||West Kensington Station|Bahnhof West Kensington|l:-0.20639,51.49083
+x|3|1875|||Dudding Hill Station|Bahnhof Dudding Hill|l:-0.24327,51.55480
+x|3|1875|||Harlesden Station|Bahnhof Harlesden|l:-0.25660,51.54080
+x|3|1876|||Aldgate Station|Bahnhof Aldgate|l:-0.07600,51.51400
+x|3|1876|||Knockholt Station|Bahnhof Knockholt|l:0.13070,51.34590
+x|3|1876|||Shadwell Station|Bahnhof Shadwell|l:-0.05690,51.51120
+x|3|1876|2006||Shoreditch Station|Bahnhof Shoreditch|l:-0.07083,51.52278
+x|3|1876|||St Margarets Station|Bahnhof St Margarets|l:-0.32040,51.45500
+x|3|1876|||Whitechapel Station|Bahnhof Whitechapel|l:-0.06111,51.51944
+x|3|1877|1941||Leman Street Station|Bahnhof Leman Street|l:-0.06810,51.51110
+x|3|1877|||Queenstown Road Station|Bahnhof Queenstown Road|l:-0.14700,51.47480
+x|3|1877|||Ravenscourt Park Station|Bahnhof Ravenscourt Park|l:-0.23583,51.49417
+x|3|1878|||New Eltham Station|Bahnhof New Eltham|l:0.07220,51.43750
+x|3|1878|||Noel Park and Wood Green Station|Bahnhof Noel Park and Wood Green|l:-0.10727,51.59540
+x|3|1878|||Norbury Station|Bahnhof Norbury|l:-0.12140,51.41140
+x|3|1878|||Sundridge Park Station|Bahnhof Sundridge Park|l:0.02210,51.41370
+x|3|1878|||West Green Station|Bahnhof West Green|l:-0.08886,51.58700
+x|3|1879|||Acton Town Station|Bahnhof Acton Town|l:-0.28000,51.50278
+x|3|1879|||Chiswick Park Station|Bahnhof Chiswick Park|l:-0.26775,51.49438
+x|3|1879|||Ealing Common Station|Bahnhof Ealing Common|l:-0.28825,51.51016
+x|3|1879|||Kilburn Station|Bahnhof Kilburn|l:-0.20472,51.54722
+x|3|1879|||South Hampstead Station|Bahnhof South Hampstead|l:-0.18020,51.54080
+x|3|1879|||West Hampstead Station|Bahnhof West Hampstead|l:-0.19056,51.54694
+x|3|1879|||Westcombe Park Station|Bahnhof Westcombe Park|l:0.01870,51.48420
+x|3|1879|||Willesden Green Station|Bahnhof Willesden Green|l:-0.22167,51.54917
+x|3|1880|||Bowes Park Station|Bahnhof Bowes Park|l:-0.12090,51.60780
+x|3|1880|||Bush Hill Park Station|Bahnhof Bush Hill Park|l:-0.06910,51.64180
+x|3|1880|||Central Station|Bahnhof Central|l:0.05397,51.50830
+x|3|1880|||Connaught Road Station|Bahnhof Connaught Road|l:0.03755,51.50840
+x|3|1880|||Fulham Broadway Station|Bahnhof Fulham Broadway|l:-0.19444,51.48056
+x|3|1880|||Gallions Station|Bahnhof Gallions|l:0.07710,51.50660
+x|3|1880|||Harringay Green Lanes Station|Bahnhof Harringay Green Lanes|l:-0.09770,51.57740
+x|3|1880|||Harrow-on-the-Hill Station|Bahnhof Harrow-on-the-Hill|l:-0.33700,51.57940
+x|3|1880|||Manor Way Station|Bahnhof Manor Way|l:0.06990,51.50740
+x|3|1880|1934||Mildmay Park Station|Bahnhof Mildmay Park|l:-0.08290,51.54870
+x|3|1880|||Neasden Station|Bahnhof Neasden|l:-0.25028,51.55417
+x|3|1880|||Parsons Green Station|Bahnhof Parsons Green|l:-0.20111,51.47528
+x|3|1880|||Putney Bridge Station|Bahnhof Putney Bridge|l:-0.20875,51.46828
+x|3|1881|||Stroud Green Station|Bahnhof Stroud Green|l:-0.11290,51.57310
+x|3|1882|||Eden Park Station|Bahnhof Eden Park|l:-0.02620,51.39000
+x|3|1882|||Hayes Station|Bahnhof Hayes|l:0.01020,51.37650
+x|3|1882|||St Ann’s Road Station|Bahnhof St Ann’s Road|l:-0.08083,51.57940
+x|3|1882|||West Wickham Station|Bahnhof West Wickham|l:-0.01450,51.38130
+x|3|1883|||Boston Manor Station|Bahnhof Boston Manor|l:-0.32520,51.49550
+x|3|1883|1886||Hounslow Town Station|Bahnhof Hounslow Town|l:-0.35444,51.47167
+x|3|1883|1934||Osterley & Spring Grove Station|Bahnhof Osterley & Spring Grove|l:-0.34833,51.48306
+x|3|1883|||South Ealing Station|Bahnhof South Ealing|l:-0.30722,51.50111
+x|3|1884|||Aldgate East Station|Bahnhof Aldgate East|l:-0.07220,51.51520
+x|3|1884|||Bank and Monument stations Station|Bahnhof Bank and Monument stations|l:-0.08800,51.51300
+x|3|1884|||Brimsdown Station|Bahnhof Brimsdown|l:-0.03080,51.65560
+x|3|1884|||Earlsfield Station|Bahnhof Earlsfield|l:-0.18770,51.44240
+x|3|1884|||Hounslow West Station|Bahnhof Hounslow West|l:-0.38556,51.47361
+x|3|1884|||Kent House Station|Bahnhof Kent House|l:-0.04530,51.41230
+x|3|1884|||Monument Station|Bahnhof Monument|l:-0.08608,51.51070
+x|3|1884|||Sanderstead Station|Bahnhof Sanderstead|l:-0.09400,51.34840
+x|3|1884|||South Bromley Station|Bahnhof South Bromley|l:-0.01470,51.51690
+x|3|1884|1938||St Mary’s Station|Bahnhof St Mary’s|l:-0.06458,51.51778
+x|3|1884|||Upper Sydenham Station|Bahnhof Upper Sydenham|l:-0.07060,51.43140
+x|3|1885|||Coombe Road Station|Bahnhof Coombe Road|l:-0.08361,51.36488
+x|3|1885|||Hadley Wood Station|Bahnhof Hadley Wood|l:-0.17610,51.66880
+x|3|1885|||Harringay Station|Bahnhof Harringay|l:-0.10520,51.57700
+x|3|1885|||Hornchurch Station|Bahnhof Hornchurch|l:0.21889,51.55389
+x|3|1885|||Pinner Station|Bahnhof Pinner|l:-0.38060,51.59280
+x|3|1885|1983||Selsdon Station|Bahnhof Selsdon|l:-0.09240,51.35800
+x|3|1885|||Upminster Station|Bahnhof Upminster|l:0.25111,51.55917
+x|3|1886|||Blackfriars Station|Bahnhof Blackfriars|l:-0.10362,51.51140
+x|3|1886|||Honor Oak Park Station|Bahnhof Honor Oak Park|l:-0.04560,51.45010
+x|3|1886|||Hounslow Central Station|Bahnhof Hounslow Central|l:-0.36639,51.47139
+x|3|1887|||Maiden Lane railway stations Station|Bahnhof Maiden Lane railway stations|l:-0.12705,51.54090
+x|3|1887|||Northwood Station|Bahnhof Northwood|l:-0.42440,51.61090
+x|3|1888|||Greenwich Park Station|Bahnhof Greenwich Park|l:-0.00920,51.47980
+x|3|1889|||Coulsdon South Station|Bahnhof Coulsdon South|l:-0.13800,51.31570
+x|3|1889|||East Putney Station|Bahnhof East Putney|l:-0.21130,51.45870
+x|3|1889|||Southfields Station|Bahnhof Southfields|l:-0.20639,51.44500
+x|3|1889|||Wimbledon Park Station|Bahnhof Wimbledon Park|l:-0.19904,51.43405
+x|3|1890|||Borough Station|Bahnhof Borough|l:-0.09389,51.50111
+x|3|1890|||Clock House Station|Bahnhof Clock House|l:-0.04100,51.40850
+x|3|1890|||Kennington Station|Bahnhof Kennington|l:-0.10556,51.48861
+x|3|1890|||Oval Station|Bahnhof Oval|l:-0.11250,51.48194
+x|3|1890|||Stanmore Village Station|Bahnhof Stanmore Village|l:-0.31310,51.61310
+x|3|1890|||Stockwell Station|Bahnhof Stockwell|l:-0.12222,51.47250
+x|3|1891|||Southbury Station|Bahnhof Southbury|l:-0.05300,51.64840
+x|3|1891|||Turkey Street Station|Bahnhof Turkey Street|l:-0.04720,51.67260
+x|3|1892|||Beckenham Hill Station|Bahnhof Beckenham Hill|l:-0.01610,51.42460
+x|3|1892|||Bellingham Station|Bahnhof Bellingham|l:-0.01940,51.43280
+x|3|1892|||Crofton Park Station|Bahnhof Crofton Park|l:-0.03670,51.45500
+x|3|1892|||Ravensbourne Station|Bahnhof Ravensbourne|l:-0.00750,51.41410
+x|3|1893|||Wembley Park Station|Bahnhof Wembley Park|l:-0.27944,51.56361
+x|3|1894|||Leyton Midland Road Station|Bahnhof Leyton Midland Road|l:-0.00720,51.56930
+x|3|1894|||Leytonstone High Road Station|Bahnhof Leytonstone High Road|l:0.00870,51.56340
+x|3|1894|||Tooting Station|Bahnhof Tooting|l:-0.16030,51.41960
+x|3|1894|||Walthamstow Queen’s Road Station|Bahnhof Walthamstow Queen’s Road|l:-0.02400,51.58170
+x|3|1894|||Wanstead Park Station|Bahnhof Wanstead Park|l:0.02640,51.55180
+x|3|1894|||Woodgrange Park Station|Bahnhof Woodgrange Park|l:0.04540,51.54870
+x|3|1895|||Barnehurst Station|Bahnhof Barnehurst|l:0.15950,51.46480
+x|3|1895|||Bexleyheath Station|Bahnhof Bexleyheath|l:0.13380,51.46350
+x|3|1895|||Eltham Station|Bahnhof Eltham|l:0.05150,51.45550
+x|3|1895|||Hither Green Station|Bahnhof Hither Green|l:-0.00080,51.45190
+x|3|1895|||Kidbrooke Station|Bahnhof Kidbrooke|l:0.02730,51.46210
+x|3|1895|||Welling Station|Bahnhof Welling|l:0.10170,51.46470
+x|3|1899|1983||Coulsdon North Station|Bahnhof Coulsdon North|l:-0.13439,51.32060
+x|3|1899|||Marylebone Station|Bahnhof Marylebone|l:-0.16306,51.52222
+x|3|1899|||Purley Oaks Station|Bahnhof Purley Oaks|l:-0.09870,51.34690
+x|3|1899|||Seven Kings Station|Bahnhof Seven Kings|l:0.09690,51.56350
+x|3|1900|||Bond Street Station|Bahnhof Bond Street|l:-0.14944,51.51444
+x|3|1900|1933||British Museum Station|Bahnhof British Museum|l:-0.12278,51.51750
+x|3|1900|||Chancery Lane Station|Bahnhof Chancery Lane|l:-0.11111,51.51833
+x|3|1900|||Clapham Common Station|Bahnhof Clapham Common|l:-0.13833,51.46181
+x|3|1900|||Clapham North Station|Bahnhof Clapham North|l:-0.13000,51.46500
+x|3|1900|||Holland Park Station|Bahnhof Holland Park|l:-0.20556,51.50722
+x|3|1900|||Lancaster Gate Station|Bahnhof Lancaster Gate|l:-0.17547,51.51175
+x|3|1900|||Marble Arch Station|Bahnhof Marble Arch|l:-0.15833,51.51333
+x|3|1900|||Oxford Circus Station|Bahnhof Oxford Circus|l:-0.14167,51.51528
+x|3|1900|||Queensway Station|Bahnhof Queensway|l:-0.18750,51.51028
+x|3|1900|||Slade Green Station|Bahnhof Slade Green|l:0.19040,51.46780
+x|3|1900|||St. Paul’s Station|Bahnhof St. Paul’s|l:-0.09750,51.51494
+x|3|1900|||Tottenham Court Road Station|Bahnhof Tottenham Court Road|l:-0.13083,51.51611
+x|3|1901|||Angel Station|Bahnhof Angel|l:-0.10490,51.53153
+x|3|1901|1922||City Road Station|Bahnhof City Road|l:-0.09750,51.52972
+x|3|1901|||Goodmayes Station|Bahnhof Goodmayes|l:0.11090,51.56550
+x|3|1901|||Old Street Station|Bahnhof Old Street|l:-0.08778,51.52611
+x|3|1901|||West Ham Station|Bahnhof West Ham|l:0.00472,51.52861
+x|3|1902|||Barking Station|Bahnhof Barking|l:0.08170,51.53930
+x|3|1902|||Bow Road Station|Bahnhof Bow Road|l:-0.02472,51.52722
+x|3|1902|||Bromley-by-Bow Station|Bahnhof Bromley-by-Bow|l:-0.01130,51.52400
+x|3|1902|||Cranley Gardens Station|Bahnhof Cranley Gardens|l:-0.14800,51.58700
+x|3|1902|||Dagenham East Station|Bahnhof Dagenham East|l:0.16556,51.54444
+x|3|1902|||East Ham Station|Bahnhof East Ham|l:0.05160,51.53900
+x|3|1902|||Mile End Station|Bahnhof Mile End|l:-0.03300,51.52500
+x|3|1902|||Plaistow Station|Bahnhof Plaistow|l:0.01722,51.53138
+x|3|1902|1925||Southwark Park Station|Bahnhof Southwark Park|l:-0.05310,51.48930
+x|3|1902|||Stepney Green Station|Bahnhof Stepney Green|l:-0.04639,51.52194
+x|3|1902|||Upton Park Station|Bahnhof Upton Park|l:0.03440,51.53500
+x|3|1903|||Alperton Station|Bahnhof Alperton|l:-0.29972,51.54083
+x|3|1903|||Barkingside Station|Bahnhof Barkingside|l:0.08861,51.58583
+x|3|1903|||Fairlop Station|Bahnhof Fairlop|l:0.09111,51.59583
+x|3|1903|||Hainault Station|Bahnhof Hainault|l:0.09333,51.60333
+x|3|1903|||Newbury Park Station|Bahnhof Newbury Park|l:0.09000,51.57556
+x|3|1903|||North Ealing Station|Bahnhof North Ealing|l:-0.28905,51.51755
+x|3|1903|||Park Royal Station|Bahnhof Park Royal|l:-0.27660,51.52720
+x|3|1903|1931||Park Royal & Twyford Abbey Station|Bahnhof Park Royal & Twyford Abbey|l:-0.28944,51.53140
+x|3|1903|||South Harrow Station|Bahnhof South Harrow|l:-0.35222,51.56472
+x|3|1903|||Sudbury Hill Station|Bahnhof Sudbury Hill|l:-0.33639,51.55694
+x|3|1903|||Sudbury Town Station|Bahnhof Sudbury Town|l:-0.31556,51.55083
+x|3|1904|||Castle Bar Park Station|Bahnhof Castle Bar Park|l:-0.33147,51.52282
+x|3|1904|||Cowley Station|Bahnhof Cowley|l:-0.47630,51.52950
+x|3|1904|||Drayton Park Station|Bahnhof Drayton Park|l:-0.10550,51.55280
+x|3|1904|||Elmstead Woods Station|Bahnhof Elmstead Woods|l:0.04410,51.41680
+x|3|1904|||Essex Road Station|Bahnhof Essex Road|l:-0.09630,51.54060
+x|3|1904|||Greenford Station|Bahnhof Greenford|l:-0.34583,51.54250
+x|3|1904|||Ruislip Station|Bahnhof Ruislip|l:-0.42124,51.57149
+x|3|1904|||Ruislip Manor Station|Bahnhof Ruislip Manor|l:-0.41250,51.57333
+x|3|1904|||Trumpers Crossing Halte Station|Bahnhof Trumpers Crossing Halte|l:-0.34410,51.50260
+x|3|1904|||Uxbridge Station|Bahnhof Uxbridge|l:-0.47830,51.54590
+x|3|1905|||Barons Court Station|Bahnhof Barons Court|l:-0.21361,51.49056
+x|3|1905|||Drayton Green Station|Bahnhof Drayton Green|l:-0.33000,51.51650
+x|3|1905|||Ickenham Station|Bahnhof Ickenham|l:-0.44194,51.56194
+x|3|1905|||South Acton Station|Bahnhof South Acton|l:-0.27070,51.49940
+x|3|1906|||Arsenal Station|Bahnhof Arsenal|l:-0.10583,51.55861
+x|3|1906|||Bingham Road Station|Bahnhof Bingham Road|l:-0.07310,51.37900
+x|3|1906|1934||Brompton Road Station|Bahnhof Brompton Road|l:-0.16890,51.49710
+x|3|1906|||Caledonian Road Station|Bahnhof Caledonian Road|l:-0.11861,51.54833
+x|3|1906|||Carshalton Beeches Station|Bahnhof Carshalton Beeches|l:-0.17140,51.35770
+x|3|1906|||Eastcote Station|Bahnhof Eastcote|l:-0.39702,51.57658
+x|3|1906|||Green Park Station|Bahnhof Green Park|l:-0.14299,51.50694
+x|3|1906|||Holborn Station|Bahnhof Holborn|l:-0.12000,51.51722
+x|3|1906|||Hyde Park Corner Station|Bahnhof Hyde Park Corner|l:-0.15278,51.50278
+x|3|1906|||Knightsbridge Station|Bahnhof Knightsbridge|l:-0.16083,51.50167
+x|3|1906|||Lambeth North Station|Bahnhof Lambeth North|l:-0.11167,51.49889
+x|3|1906|||Leicester Square Station|Bahnhof Leicester Square|l:-0.12806,51.51139
+x|3|1906|||Lower Sydenham Station|Bahnhof Lower Sydenham|l:-0.03360,51.42450
+x|3|1906|||Piccadilly Circus Station|Bahnhof Piccadilly Circus|l:-0.13451,51.50965
+x|3|1906|||Rayners Lane Station|Bahnhof Rayners Lane|l:-0.37103,51.57511
+x|3|1906|||Regent’s Park Station|Bahnhof Regent’s Park|l:-0.14667,51.52333
+x|3|1906|||Russell Square Station|Bahnhof Russell Square|l:-0.12444,51.52306
+x|3|1906|||Sudbury & Harrow Road Station|Bahnhof Sudbury & Harrow Road|l:-0.31670,51.55400
+x|3|1906|||Sudbury Hill Harrow Station|Bahnhof Sudbury Hill Harrow|l:-0.33580,51.55890
+x|3|1906|||Tottenham Hale Station|Bahnhof Tottenham Hale|l:-0.05966,51.58898
+x|3|1906|||Wembley Stadium Station|Bahnhof Wembley Stadium|l:-0.28630,51.55430
+x|3|1906|1932||York Road Station|Bahnhof York Road|l:-0.12250,51.53833
+x|3|1907|1994||Aldwych Station|Bahnhof Aldwych|l:-0.11595,51.51215
+x|3|1907|||Archway Station|Bahnhof Archway|l:-0.13500,51.56556
+x|3|1907|||Belsize Park Station|Bahnhof Belsize Park|l:-0.16431,51.55042
+x|3|1907|||Camden Town Station|Bahnhof Camden Town|l:-0.14250,51.53917
+x|3|1907|||Covent Garden Station|Bahnhof Covent Garden|l:-0.12444,51.51306
+x|3|1907|1932||Down Street Station|Bahnhof Down Street|l:-0.14750,51.50444
+x|3|1907|||Golders Green Station|Bahnhof Golders Green|l:-0.19417,51.57250
+x|3|1907|||Goodge Street Station|Bahnhof Goodge Street|l:-0.13444,51.52083
+x|3|1907|||Hampstead Station|Bahnhof Hampstead|l:-0.17833,51.55694
+x|3|1907|||Mornington Crescent Station|Bahnhof Mornington Crescent|l:-0.13886,51.53430
+x|3|1907|1924||South Kentish Town Station|Bahnhof South Kentish Town|l:-0.14167,51.54528
+x|3|1907|||Tufnell Park Station|Bahnhof Tufnell Park|l:-0.13833,51.55694
+x|3|1907|||Uxbridge High Street Station|Bahnhof Uxbridge High Street|l:-0.48330,51.55040
+x|3|1907|||Warren Street Station|Bahnhof Warren Street|l:-0.13833,51.52472
+x|3|1908|||Brondesbury Park Station|Bahnhof Brondesbury Park|l:-0.21030,51.54070
+x|3|1908|||Eltham Park Station|Bahnhof Eltham Park|l:0.06133,51.45667
+x|3|1908|||Northfields Station|Bahnhof Northfields|l:-0.31426,51.49939
+x|3|1908|||Preston Road Station|Bahnhof Preston Road|l:-0.29528,51.57222
+x|3|1908|||South Ruislip Station|Bahnhof South Ruislip|l:-0.39861,51.55639
+x|3|1908|1959||Wood Lane Station|Bahnhof Wood Lane|l:-0.22503,51.50900
+x|3|1909|||Bath Road Station|Bahnhof Bath Road|l:-0.24900,51.49680
+x|3|1909|||Dollis Hill Station|Bahnhof Dollis Hill|l:-0.23861,51.55194
+x|3|1909|||Emerson Park Station|Bahnhof Emerson Park|l:0.22040,51.56870
+x|3|1909|||Hounslow East Station|Bahnhof Hounslow East|l:-0.35639,51.47306
+x|3|1909|||Woodstock Road Station|Bahnhof Woodstock Road|l:-0.25290,51.50130
+x|3|1910|||Crews Hill Station|Bahnhof Crews Hill|l:-0.10720,51.68450
+x|3|1910|||Enfield Chase Station|Bahnhof Enfield Chase|l:-0.09080,51.65290
+x|3|1910|||Gidea Park Station|Bahnhof Gidea Park|l:0.20630,51.58200
+x|3|1910|||Gordon Hill Station|Bahnhof Gordon Hill|l:-0.09444,51.66306
+x|3|1910|||Grange Park Station|Bahnhof Grange Park|l:-0.09690,51.64310
+x|3|1911|||Brentham Station|Bahnhof Brentham|l:-0.29780,51.53100
+x|3|1911|||Reedham Station|Bahnhof Reedham|l:-0.12330,51.33130
+x|3|1912|||North Wembley Station|Bahnhof North Wembley|l:-0.30417,51.56222
+x|3|1912|||Stamford Brook Station|Bahnhof Stamford Brook|l:-0.24583,51.49500
+x|3|1912|||Stonebridge Park Station|Bahnhof Stonebridge Park|l:-0.27528,51.54389
+x|3|1913|||Headstone Lane Station|Bahnhof Headstone Lane|l:-0.35640,51.60240
+x|3|1913|||West Harrow Station|Bahnhof West Harrow|l:-0.35333,51.57972
+x|3|1915|||Kilburn Park Station|Bahnhof Kilburn Park|l:-0.19389,51.53500
+x|3|1915|||Maida Vale Station|Bahnhof Maida Vale|l:-0.18556,51.52972
+x|3|1915|||North Harrow Station|Bahnhof North Harrow|l:-0.36250,51.58500
+x|3|1915|||Queen’s Park Station|Bahnhof Queen’s Park|l:-0.20472,51.53389
+x|3|1915|||Warwick Avenue Station|Bahnhof Warwick Avenue|l:-0.18398,51.52336
+x|3|1916|||Barnes Bridge Station|Bahnhof Barnes Bridge|l:-0.25230,51.47220
+x|3|1916|||Carterhatch Lane Station|Bahnhof Carterhatch Lane|l:-0.04930,51.66040
+x|3|1916|||Kensal Green Station|Bahnhof Kensal Green|l:-0.22500,51.53056
+x|3|1917|||Harrow & Wealdstone Station|Bahnhof Harrow & Wealdstone|l:-0.33440,51.59239
+x|3|1917|||Hatch End Station|Bahnhof Hatch End|l:-0.36873,51.60939
+x|3|1917|||Kenton Station|Bahnhof Kenton|l:-0.31639,51.58167
+x|3|1918|||Hendon Factory Platform Station|Bahnhof Hendon Factory Platform|l:-0.23776,51.59536
+x|3|1920|||East Acton Station|Bahnhof East Acton|l:-0.24750,51.51639
+x|3|1923|||Brent Cross Station|Bahnhof Brent Cross|l:-0.21341,51.57682
+x|3|1923|||Hendon Central Station|Bahnhof Hendon Central|l:-0.22611,51.58306
+x|3|1923|||Hillingdon Station|Bahnhof Hillingdon|l:-0.45000,51.55380
+x|3|1923|||North Acton Station|Bahnhof North Acton|l:-0.25972,51.52333
+x|3|1923|||Northwick Park Station|Bahnhof Northwick Park|l:-0.31861,51.57861
+x|3|1923|||West Acton Station|Bahnhof West Acton|l:-0.28083,51.51778
+x|3|1924|||Burnt Oak Station|Bahnhof Burnt Oak|l:-0.26389,51.60278
+x|3|1924|||Colindale Station|Bahnhof Colindale|l:-0.25000,51.59556
+x|3|1925|||Motspur Park Station|Bahnhof Motspur Park|l:-0.23970,51.39580
+x|3|1926|||Becontree Station|Bahnhof Becontree|l:0.12667,51.54028
+x|3|1926|||Clapham South Station|Bahnhof Clapham South|l:-0.14787,51.45271
+x|3|1926|||Colliers Wood Station|Bahnhof Colliers Wood|l:-0.17791,51.41817
+x|3|1926|||Morden Station|Bahnhof Morden|l:-0.19500,51.40222
+x|3|1926|||Northolt Park Station|Bahnhof Northolt Park|l:-0.35950,51.55740
+x|3|1926|||South Greenford Station|Bahnhof South Greenford|l:-0.33690,51.53420
+x|3|1926|||South Wimbledon Station|Bahnhof South Wimbledon|l:-0.19208,51.41528
+x|3|1926|||Tooting Bec Station|Bahnhof Tooting Bec|l:-0.15969,51.43584
+x|3|1926|||Tooting Broadway Station|Bahnhof Tooting Broadway|l:-0.16800,51.42760
+x|3|1927|||Riddlesdown Station|Bahnhof Riddlesdown|l:-0.09960,51.33230
+x|3|1928|||Petts Wood Station|Bahnhof Petts Wood|l:0.07420,51.38890
+x|3|1929|||South Merton Station|Bahnhof South Merton|l:-0.20620,51.40300
+x|3|1929|||Wimbledon Chase Station|Bahnhof Wimbledon Chase|l:-0.21420,51.40950
+x|3|1930|||Morden South Station|Bahnhof Morden South|l:-0.19900,51.39650
+x|3|1930|||North Sheen Station|Bahnhof North Sheen|l:-0.28650,51.46560
+x|3|1930|||St Helier Station|Bahnhof St Helier|l:-0.19850,51.39010
+x|3|1930|||Sutton Common Station|Bahnhof Sutton Common|l:-0.19640,51.37510
+x|3|1930|||Waddon Marsh Station|Bahnhof Waddon Marsh|l:-0.11970,51.37860
+x|3|1930|||West Sutton Station|Bahnhof West Sutton|l:-0.20520,51.36590
+x|3|1930|||Whitton Station|Bahnhof Whitton|l:-0.35780,51.44950
+x|3|1931|||Park Royal Station|Bahnhof Park Royal|l:-0.28417,51.52694
+x|3|1931|||Syon Lane Station|Bahnhof Syon Lane|l:-0.32480,51.48180
+x|3|1932|||Arnos Grove Station|Bahnhof Arnos Grove|l:-0.13333,51.61611
+x|3|1932|1964||Belmont Station|Bahnhof Belmont|l:-0.31876,51.60170
+x|3|1932|||Bounds Green Station|Bahnhof Bounds Green|l:-0.12417,51.60694
+x|3|1932|||Canons Park Station|Bahnhof Canons Park|l:-0.29472,51.60778
+x|3|1932|||Dagenham Heathway Station|Bahnhof Dagenham Heathway|l:0.14694,51.54167
+x|3|1932|||Kingsbury Station|Bahnhof Kingsbury|l:-0.27861,51.58472
+x|3|1932|||Manor House Station|Bahnhof Manor House|l:-0.09611,51.57083
+x|3|1932|||Stanmore Station|Bahnhof Stanmore|l:-0.30278,51.61944
+x|3|1932|||Turnpike Lane Station|Bahnhof Turnpike Lane|l:-0.10278,51.59037
+x|3|1932|||Upney Station|Bahnhof Upney|l:0.10156,51.53847
+x|3|1932|||Wood Green Station|Bahnhof Wood Green|l:-0.11000,51.59722
+x|3|1932|||Woodmansterne Station|Bahnhof Woodmansterne|l:-0.15390,51.31920
+x|3|1933|||Berrylands Station|Bahnhof Berrylands|l:-0.28030,51.39880
+x|3|1933|||Cockfosters Station|Bahnhof Cockfosters|l:-0.14889,51.65167
+x|3|1933|||Northwood Hills Station|Bahnhof Northwood Hills|l:-0.40917,51.60056
+x|3|1933|||Oakwood Station|Bahnhof Oakwood|l:-0.13167,51.64750
+x|3|1933|||South Kenton Station|Bahnhof South Kenton|l:-0.30833,51.57000
+x|3|1933|||Southgate Station|Bahnhof Southgate|l:-0.12783,51.63230
+x|3|1934|||Osterley Station|Bahnhof Osterley|l:-0.35218,51.48127
+x|3|1934|||Queensbury Station|Bahnhof Queensbury|l:-0.28611,51.59417
+x|3|1934|||Ruislip Gardens Station|Bahnhof Ruislip Gardens|l:-0.41083,51.56056
+x|3|1934|||Upminster Bridge Station|Bahnhof Upminster Bridge|l:0.23417,51.55806
+x|3|1935|||Albany Park Station|Bahnhof Albany Park|l:0.12570,51.43540
+x|3|1935|||Elm Park Station|Bahnhof Elm Park|l:0.19778,51.54972
+x|3|1936|||Falconwood Station|Bahnhof Falconwood|l:0.07990,51.45920
+x|3|1936|||Roding Valley Station|Bahnhof Roding Valley|l:0.04389,51.61694
+x|3|1938|||Malden Manor Station|Bahnhof Malden Manor|l:-0.26100,51.38500
+x|3|1938|||Tolworth Station|Bahnhof Tolworth|l:-0.27940,51.37680
+x|3|1939|||Chessington North Station|Bahnhof Chessington North|l:-0.30050,51.36420
+x|3|1939|||Chessington South Station|Bahnhof Chessington South|l:-0.30800,51.35690
+x|3|1939|||St. John’s Wood Station|Bahnhof St. John’s Wood|l:-0.17417,51.53472
+x|3|1940|||Finchley Central Station|Bahnhof Finchley Central|l:-0.19333,51.60111
+x|3|1940|||High Barnet Station|Bahnhof High Barnet|l:-0.19417,51.65056
+x|3|1940|||Totteridge and Whetstone Station|Bahnhof Totteridge and Whetstone|l:-0.18056,51.63056
+x|3|1940|||West Finchley Station|Bahnhof West Finchley|l:-0.18833,51.60944
+x|3|1940|||Woodside Park Station|Bahnhof Woodside Park|l:-0.18556,51.61806
+x|3|1946|||Bethnal Green Station|Bahnhof Bethnal Green|l:-0.05556,51.52722
+x|3|1947|||Gants Hill Station|Bahnhof Gants Hill|l:0.06611,51.57667
+x|3|1947|||Hanger Lane Station|Bahnhof Hanger Lane|l:-0.29278,51.53000
+x|3|1947|||Leyton Station|Bahnhof Leyton|l:-0.00528,51.55667
+x|3|1947|||Leytonstone Station|Bahnhof Leytonstone|l:0.00833,51.56833
+x|3|1947|||Perivale Station|Bahnhof Perivale|l:-0.32361,51.53639
+x|3|1947|||Redbridge Station|Bahnhof Redbridge|l:0.04528,51.57611
+x|3|1947|||Snaresbrook Station|Bahnhof Snaresbrook|l:0.02167,51.58083
+x|3|1947|||South Woodford Station|Bahnhof South Woodford|l:0.02750,51.59167
+x|3|1947|||Wanstead Station|Bahnhof Wanstead|l:0.02889,51.57556
+x|3|1947|||White City Station|Bahnhof White City|l:-0.22417,51.51194
+x|3|1947|||Woodford Station|Bahnhof Woodford|l:0.03417,51.60694
+x|3|1948|||Northolt Station|Bahnhof Northolt|l:-0.36833,51.54806
+x|3|1948|||West Ruislip Station|Bahnhof West Ruislip|l:-0.43778,51.56944
+x|3|1968|||Blackhorse Road Station|Bahnhof Blackhorse Road|l:-0.04139,51.58694
+x|3|1972|||Pimlico Station|Bahnhof Pimlico|l:-0.13361,51.48917
+x|3|1975|||Hatton Cross Station|Bahnhof Hatton Cross|l:-0.42333,51.46694
+x|3|1977|||Heathrow Terminals 2 & 3 Station|Bahnhof Heathrow Terminals 2 & 3|l:-0.45250,51.47111
+x|3|1980|||Hackney Wick Station|Bahnhof Hackney Wick|l:-0.02439,51.54342
+x|3|1986|||Heathrow Terminal 4 Station|Bahnhof Heathrow Terminal 4|l:-0.44694,51.45944
+x|3|1987|||Devons Road Station|Bahnhof Devons Road|l:-0.01722,51.52222
+x|3|1987|||Heron Quays Station|Bahnhof Heron Quays|l:-0.02139,51.50338
+x|3|1987|||Mudchute Station|Bahnhof Mudchute|l:-0.01500,51.49120
+x|3|1987|||West India Quay Station|Bahnhof West India Quay|l:-0.02030,51.50670
+x|3|1991|||Canary Wharf Station|Bahnhof Canary Wharf|l:-0.02090,51.50510
+x|3|1994|||Beckton Station|Bahnhof Beckton|l:0.06138,51.51437
+x|3|1994|||Cyprus Station|Bahnhof Cyprus|l:0.06390,51.50850
+x|3|1994|||East India Station|Bahnhof East India|l:-0.00210,51.50930
+x|3|1994|||Prince Regent Station|Bahnhof Prince Regent|l:0.03370,51.50930
+x|3|1994|||Royal Albert Station|Bahnhof Royal Albert|l:0.04590,51.50830
+x|3|1994|||Royal Victoria Station|Bahnhof Royal Victoria|l:0.01870,51.50920
+x|3|1994|||Willesden Logistics Hub Station|Bahnhof Willesden Logistics Hub|l:-0.25181,51.53325
+x|3|1996|||Pudding Mill Lane Station|Bahnhof Pudding Mill Lane|l:-0.01380,51.53410
+x|3|1998|1998||Heathrow Junction Station|Bahnhof Heathrow Junction|l:-0.44910,51.50330
+x|3|1999|||Bermondsey Station|Bahnhof Bermondsey|l:-0.06389,51.49806
+x|3|1999|||Canada Water Station|Bahnhof Canada Water|l:-0.05000,51.49833
+x|3|1999|||Canning Town Station|Bahnhof Canning Town|l:0.00839,51.51392
+x|3|1999|||Cutty Sark for Maritime Greenwich Station|Bahnhof Cutty Sark for Maritime Greenwich|l:-0.01030,51.48150
+x|3|1999|||Deptford Bridge Station|Bahnhof Deptford Bridge|l:-0.02222,51.47444
+x|3|1999|||Elverson Road Station|Bahnhof Elverson Road|l:-0.01620,51.46840
+x|3|1999|||North Greenwich Station|Bahnhof North Greenwich|l:0.00361,51.50056
+x|3|2005|||City Airport Station|Bahnhof City Airport|l:0.04824,51.50366
+x|3|2005|||King George V Station|Bahnhof King George V|l:0.06278,51.50200
+x|3|2007|||Langdon Park Station|Bahnhof Langdon Park|l:-0.01400,51.51500
+x|3|2008|||Gates A1-A23 Station|Bahnhof Gates A1-A23|l:-0.48598,51.47098
+x|3|2008|||Gates B32-B48 Station|Bahnhof Gates B32-B48|l:-0.48127,51.47100
+x|3|2008|||Gates C52-C66 Station|Bahnhof Gates C52-C66|l:-0.47607,51.47098
+x|3|2008|||Heathrow Terminal 5 Station|Bahnhof Heathrow Terminal 5|l:-0.48800,51.47230
+x|3|2008|||Mitcham Eastfields Station|Bahnhof Mitcham Eastfields|l:-0.15470,51.40770
+x|3|2009|||Imperial Wharf Station|Bahnhof Imperial Wharf|l:-0.18281,51.47517
+x|3|2009|||Stratford International Station|Bahnhof Stratford International|l:-0.00860,51.54480
+x|3|2010|||Dalston Junction Station|Bahnhof Dalston Junction|l:-0.07474,51.54539
+x|3|2010|||Haggerston Station|Bahnhof Haggerston|l:-0.07540,51.53860
+x|3|2010|||Hoxton Station|Bahnhof Hoxton|l:-0.07540,51.53180
+x|3|2011|||Abbey Road Station|Bahnhof Abbey Road|l:0.00400,51.53200
+x|3|2011|||Star Lane Station|Bahnhof Star Lane|l:0.00420,51.52070
+x|3|2011|||Stratford High Street Station|Bahnhof Stratford High Street|l:-0.00060,51.53790
+x|3|2019|||Meridian Water Station|Bahnhof Meridian Water|l:-0.05015,51.61000
+x|3|2021|||Battersea Power Station Station|Bahnhof Battersea Power Station|l:-0.14200,51.47950
+x|3|2021|||Nine Elms Station|Bahnhof Nine Elms|l:-0.12850,51.48000
+x|3|2022|||Barking Riverside Station|Bahnhof Barking Riverside|l:0.11476,51.51911
+x|3|2022|||Woolwich Station|Bahnhof Woolwich|l:0.07182,51.49158
+x|3|2023|||Brent Cross West Station|Bahnhof Brent Cross West|l:-0.22690,51.56870
 # Districts
 j|0|50|600||Londinium||l:-0.08800,51.51400
 j|1|50|410||Southwark||l:-0.09050,51.50450
@@ -335,3 +1327,160 @@ j|1|1750|||Bethnal Green||l:-0.06000,51.52800
 j|1|1700|||Limehouse||l:-0.03100,51.51150
 j|1|1800|||Isle of Dogs||l:-0.01800,51.49500
 j|1|1500|||Greenwich||l:-0.00800,51.48000
+# Villages, towns and suburbs of Greater London
+j|0|666|||Barking||l:0.08000,51.54000|Abbey founded about 666, one of the great nunneries of England until 1539; later a fishing port.|Abtei um 666 gegründet, bis 1539 eines der großen Frauenklöster Englands; später Fischereihafen.
+j|1|705|||Brentford||l:-0.31010,51.48610|Recorded in 705, when the kings of Wessex and Essex met here; market of 1306.|705 genannt, als sich hier die Könige von Wessex und Essex trafen; Markt seit 1306.
+j|0|704|||Twickenham||l:-0.33690,51.44860|Settlement recorded by 704; villas of the 18th century along the Thames.|Siedlung bis 704 belegt; Villen des 18. Jahrhunderts an der Themse.
+j|0|838|||Kingston upon Thames||l:-0.29950,51.41030|Royal estate where Saxon kings were crowned in the 10th century; market town at the first bridge above London.|Königsgut, an dem im 10. Jahrhundert angelsächsische Könige gekrönt wurden; Marktstadt an der ersten Brücke oberhalb Londons.
+j|0|1086|||Croydon||l:-0.10028,51.37361|In Domesday Book, 1086. Manor of the archbishops of Canterbury; county borough in 1883, the largest suburb of the 19th century in the south.|Im Domesday Book von 1086. Gut der Erzbischöfe von Canterbury; 1883 kreisfreie Stadt, der größte südliche Vorort des 19. Jahrhunderts.
+j|0|1086|||Enfield||l:-0.08150,51.65200|In Domesday Book, 1086. Market town beside a royal hunting ground, Enfield Chase, enclosed in 1777.|Im Domesday Book von 1086. Marktort neben dem königlichen Jagdrevier Enfield Chase, das 1777 aufgeteilt wurde.
+j|0|1086|||Harrow||l:-0.33272,51.56550|In Domesday Book, 1086. Church of 1094 on the hill; school founded in 1572.|Im Domesday Book von 1086. Kirche von 1094 auf dem Hügel; Schule von 1572.
+j|0|1150|||Uxbridge||l:-0.47780,51.54040|Named in the 12th century; market town for corn and flour on the road to Oxford, with the canal from the 1790s.|Im 12. Jahrhundert genannt; Markt für Korn und Mehl an der Straße nach Oxford, seit den 1790er-Jahren am Kanal.
+j|0|1153|||Romford||l:0.18010,51.57680|First recorded in 1153–54; market granted in 1247.|1153–54 zuerst genannt; Marktrecht von 1247.
+j|0|1086|||Bromley||l:0.01831,51.40644|In Domesday Book, 1086. Manor of the bishops of Rochester; a market town that grew into a suburb after the railway came in 1858.|Im Domesday Book von 1086. Gut der Bischöfe von Rochester; Marktort, der nach dem Bahnanschluss von 1858 zum Vorort wuchs.
+j|0|1086|||Woolwich||l:0.06667,51.49167|In Domesday Book, 1086. Fishing village; royal dockyard from 1512, then the Royal Arsenal.|Im Domesday Book von 1086. Fischerdorf; ab 1512 königliche Werft, dann das Arsenal.
+j|0|1501|||Richmond||l:-0.30100,51.45600|The village of Sheen took the name of the palace that Henry VII rebuilt after the fire of 1497.|Das Dorf Sheen bekam den Namen des Palastes, den Heinrich VII. nach dem Brand von 1497 neu baute.
+j|0|1086|||Hampstead||l:-0.17440,51.55410|In Domesday Book, 1086. Hill village; spa from about 1700.|Im Domesday Book von 1086. Dorf auf dem Hügel; Kurort ab etwa 1700.
+j|0|1135|||Stratford||l:-0.00256,51.54230|At the crossing of the Lea; Cistercian abbey from 1135, railway works from 1847.|Am Übergang über den Lea; Zisterzienserabtei ab 1135, Eisenbahnwerkstätten ab 1847.
+j|0|1086|||Tottenham||l:-0.06806,51.59750|In Domesday Book, 1086. Village along the old Roman road to the north.|Im Domesday Book von 1086. Straßendorf an der alten Römerstraße nach Norden.
+j|0|950|||Wimbledon||l:-0.21400,51.42900|Village on the hill; the new town by the station grew after 1838.|Dorf auf dem Hügel; die neue Stadt am Bahnhof wuchs nach 1838.
+j|0|1127|||Ealing||l:-0.30580,51.51110|Church recorded about 1127; called the queen of the suburbs in the late 19th century.|Kirche um 1127 belegt; im späten 19. Jahrhundert „Königin der Vororte“ genannt.
+j|0|1198|||Hackney||l:-0.05949,51.54331|First recorded in 1198; country houses of merchants until the 19th century.|1198 zuerst genannt; bis ins 19. Jahrhundert Landhäuser der Kaufleute.
+j|0|1086|||Lewisham||l:-0.00537,51.46146|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|0|1086|||Sutton||l:-0.19630,51.36560|In Domesday Book, 1086. Village on the road to Brighton; suburb after the railway of 1847.|Im Domesday Book von 1086. Dorf an der Straße nach Brighton; Vorort nach dem Bahnbau von 1847.
+j|0|1086|||Ilford||l:0.08583,51.55750|In Domesday Book, 1086. Village until the 1880s, then one of the fastest growing suburbs.|Im Domesday Book von 1086. Bis in die 1880er-Jahre ein Dorf, dann einer der am schnellsten wachsenden Vororte.
+j|0|1086|||Walthamstow||l:-0.02110,51.58400|In Domesday Book, 1086. Village of large houses until cheap workmen’s trains from 1872 filled it with terraces.|Im Domesday Book von 1086. Dorf mit großen Landhäusern, bis ab 1872 billige Arbeiterzüge Reihenhäuser brachten.
+j|1|1300|||Wembley||l:-0.30420,51.55600|Medieval hamlet of Harrow; the British Empire Exhibition of 1924–25 made it known.|Mittelalterlicher Weiler von Harrow; bekannt durch die Empire-Ausstellung von 1924–25.
+j|1|704|||Fulham||l:-0.21050,51.46900|Estate of the bishops of London since about 704.|Seit etwa 704 Gut der Bischöfe von London.
+j|1|1086|||Battersea||l:-0.16771,51.46377|In Domesday Book, 1086. Market gardens until the railways of the 1840s to 1860s.|Im Domesday Book von 1086. Gemüsegärten, bis in den 1840er- bis 1860er-Jahren die Eisenbahnen kamen.
+j|1|1086|||Wandsworth||l:-0.19200,51.45500|In Domesday Book, 1086. Mills and calico works on the Wandle; the Surrey Iron Railway of 1803 began here.|Im Domesday Book von 1086. Mühlen und Kattundruck an der Wandle; hier begann 1803 die Surrey Iron Railway.
+j|1|1086|||Putney||l:-0.22110,51.46490|In Domesday Book, 1086. Ferry, then a timber bridge in 1729.|Im Domesday Book von 1086. Fähre, seit 1729 eine Holzbrücke.
+j|1|1086|||Clapham||l:-0.13394,51.46323|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|1|1086|||Streatham||l:-0.12350,51.42790|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|1|1086|||Camberwell||l:-0.09120,51.47360|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|1|1086|||Peckham||l:-0.06250,51.47140|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|1|1086|||Tooting||l:-0.16660,51.42860|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|2|1086|||Balham||l:-0.15250,51.44340|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|1|967|||Dulwich||l:-0.07790,51.44570|Recorded in 967; Edward Alleyn founded the college in 1619.|967 genannt; Edward Alleyn stiftete 1619 das College.
+j|1|1293|||Deptford||l:-0.02650,51.47800|Ford over the Ravensbourne; royal dockyard from 1513.|Furt durch den Ravensbourne; ab 1513 königliche Werft.
+j|1|1086|||Charlton||l:0.03899,51.48767|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|1|1086|||Eltham||l:0.05200,51.45100|In Domesday Book, 1086. Royal palace of the 14th and 15th centuries.|Im Domesday Book von 1086. Königspalast des 14. und 15. Jahrhunderts.
+j|1|1086|||Plumstead||l:0.07981,51.48699|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|1|1086|||Bexley||l:0.14900,51.44100|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|1|960|||Erith||l:0.16810,51.47630|Harbour on the Thames; naval stores of Henry VIII.|Hafen an der Themse; Marinelager Heinrichs VIII.
+j|1|1086|||Crayford||l:0.18120,51.44910|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|1|1254|||Sidcup||l:0.10240,51.42630|Name recorded from about 1254, after place-name books.|Name nach Ortsnamenbüchern seit etwa 1254 belegt.
+j|1|1086|||Orpington||l:0.09860,51.37410|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|1|973|||Chislehurst||l:0.07890,51.41500|Recorded in 973; Napoleon III died in exile here in 1873.|973 genannt; hier starb 1873 Napoleon III. im Exil.
+j|1|1086|||Beckenham||l:-0.02200,51.40770|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|2|1086|||West Wickham||l:-0.01930,51.37650|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|2|1086|||Foots Cray||l:0.11500,51.41600|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|2|1086|||St Mary Cray||l:0.10800,51.39200|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|3|1086|||North Cray||l:0.13500,51.42400|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|2|1177|||Hayes (Kent)||l:0.01860,51.37800|Name recorded from about 1177, after place-name books.|Name nach Ortsnamenbüchern seit etwa 1177 belegt.
+j|2|1086|||Keston||l:0.02710,51.36250|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|2|1086|||Cudham||l:0.07106,51.31930|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|2|1316|||Downe||l:0.05350,51.33590|Charles Darwin lived at Down House from 1842.|Charles Darwin wohnte ab 1842 in Down House.
+j|3|1086|||Chelsfield||l:0.12780,51.35820|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|2|1086|||Addington||l:-0.03050,51.35830|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|2|1935|||New Addington||l:-0.01670,51.34270|Estate begun in 1935 on open downland.|Siedlung, 1935 auf freiem Hügelland begonnen.
+j|2|1086|||Coulsdon||l:-0.13860,51.32110|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|2|1200|||Purley||l:-0.11410,51.33730|Name recorded from about 1200, after place-name books.|Name nach Ortsnamenbüchern seit etwa 1200 belegt.
+j|2|1086|||Sanderstead||l:-0.08180,51.33580|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|1|1086|||Carshalton||l:-0.16400,51.36550|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|2|1086|||Wallington||l:-0.14030,51.36470|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|2|1086|||Beddington||l:-0.13200,51.37100|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|1|1086|||Cheam||l:-0.21130,51.34780|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|1|1086|||Morden||l:-0.19490,51.40150|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|1|1086|||Mitcham||l:-0.15170,51.40090|In Domesday Book, 1086. Known for lavender fields in the 18th and 19th centuries.|Im Domesday Book von 1086. Im 18. und 19. Jahrhundert für Lavendelfelder bekannt.
+j|1|1086|||Merton||l:-0.20240,51.41020|In Domesday Book, 1086. Priory from 1117 to 1538; print works of William Morris from 1881.|Im Domesday Book von 1086. Priorat 1117–1538; Werkstätten von William Morris ab 1881.
+j|1|1846|||New Malden||l:-0.25200,51.40000
+j|1|1838|||Surbiton||l:-0.30000,51.39230|Grew around the station of 1838 after Kingston kept the railway at a distance.|Entstand um den Bahnhof von 1838, nachdem Kingston die Bahn auf Abstand gehalten hatte.
+j|2|1086|||Tolworth||l:-0.28070,51.38390|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|2|1086|||Chessington||l:-0.29980,51.36350|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|1|1086|||Hampton||l:-0.36250,51.41350|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|1|1100|||Teddington||l:-0.33210,51.42420|Name first recorded about 1100.|Der Name ist um 1100 zuerst belegt.
+j|2|1086|||Petersham||l:-0.30333,51.44636|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|2|1150|||Ham||l:-0.30900,51.43400|Name recorded from about 1150, after place-name books.|Name nach Ortsnamenbüchern seit etwa 1150 belegt.
+j|1|1327|||Kew||l:-0.27800,51.48370|Name recorded from about 1327, after place-name books.|Name nach Ortsnamenbüchern seit etwa 1327 belegt.
+j|1|1086|||Mortlake||l:-0.26430,51.46550|In Domesday Book, 1086. Tapestry works from 1619.|Im Domesday Book von 1086. Teppichmanufaktur ab 1619.
+j|1|1086|||Barnes||l:-0.23520,51.47410|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|2|1350|||Roehampton||l:-0.23590,51.45610|Name recorded from about 1350, after place-name books.|Name nach Ortsnamenbüchern seit etwa 1350 belegt.
+j|1|1086|||Isleworth||l:-0.33630,51.46660|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|1|1217|||Hounslow||l:-0.35070,51.46680|Priory of the 13th century; coaching town on the road to Bath.|Priorat des 13. Jahrhunderts; Poststation an der Straße nach Bath.
+j|2|1125|||Heston||l:-0.37880,51.48520|Name recorded from about 1125, after place-name books.|Name nach Ortsnamenbüchern seit etwa 1125 belegt.
+j|1|1086|||Feltham||l:-0.40890,51.44960|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|2|1086|||Hanworth||l:-0.38070,51.43120|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|2|1086|||Cranford||l:-0.40790,51.47660|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|2|1086|||Harlington||l:-0.43640,51.48590|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|2|1086|||Harmondsworth||l:-0.47960,51.48650|In Domesday Book, 1086. The great barn of 1426 still stands.|Im Domesday Book von 1086. Die große Scheune von 1426 steht noch.
+j|2|1086|||West Drayton||l:-0.46460,51.50430|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|2|1410|||Heathrow||l:-0.45290,51.46730|Hamlet cleared in 1944 for the airfield.|Weiler, 1944 für den Flugplatz geräumt.
+j|1|1086|||Hayes||l:-0.42110,51.51270|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|1|1086|||Hillingdon||l:-0.45500,51.53290|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|2|1086|||Ickenham||l:-0.44840,51.55800|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|1|1086|||Ruislip||l:-0.43300,51.57600|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|2|1435|||Northwood||l:-0.41760,51.60100|Name recorded from about 1435, after place-name books.|Name nach Ortsnamenbüchern seit etwa 1435 belegt.
+j|2|1086|||Harefield||l:-0.47800,51.60340|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|1|1231|||Pinner||l:-0.38940,51.59320|Name recorded from about 1231, after place-name books.|Name nach Ortsnamenbüchern seit etwa 1231 belegt.
+j|1|1086|||Stanmore||l:-0.32500,51.61700|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|1|975|||Edgware||l:-0.27290,51.61850|Name recorded from about 975, after place-name books.|Name nach Ortsnamenbüchern seit etwa 975 belegt.
+j|1|1086|||Hendon||l:-0.22800,51.59050|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|2|1547|||Mill Hill||l:-0.23000,51.62000|Name recorded from about 1547, after place-name books.|Name nach Ortsnamenbüchern seit etwa 1547 belegt.
+j|1|1208|||Finchley||l:-0.20100,51.59850|Name recorded from the early 13th century.|Der Name ist seit dem frühen 13. Jahrhundert belegt.
+j|1|1199|||Chipping Barnet||l:-0.20200,51.65300|Market of 1199 on the Great North Road.|Markt von 1199 an der Great North Road.
+j|2|1370|||Southgate||l:-0.12650,51.63160|Name recorded from about 1370, after place-name books.|Name nach Ortsnamenbüchern seit etwa 1370 belegt.
+j|1|1086|||Edmonton||l:-0.07080,51.61540|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|1|1202|||Hornsey||l:-0.11800,51.58700|Name recorded from about 1202, after place-name books.|Name nach Ortsnamenbüchern seit etwa 1202 belegt.
+j|1|1354|||Highgate||l:-0.14480,51.57160|Toll gate of the bishop’s park on the new road north.|Zollschranke am bischöflichen Park an der neuen Straße nach Norden.
+j|2|1159|||Muswell Hill||l:-0.14300,51.59200|Chapel by a well since at least 1159; suburb of about 1900.|Kapelle an einer Quelle seit spätestens 1159; Vorort um 1900.
+j|2|1465|||Crouch End||l:-0.12373,51.57971|Name recorded from about 1465, after place-name books.|Name nach Ortsnamenbüchern seit etwa 1465 belegt.
+j|2|1502|||Wood Green||l:-0.11490,51.59810|Name recorded from about 1502, after place-name books.|Name nach Ortsnamenbüchern seit etwa 1502 belegt.
+j|1|1134|||Kilburn||l:-0.20390,51.53660|Hermitage and then a priory of nuns, from about 1134 to 1536.|Einsiedelei, dann Nonnenpriorat, etwa 1134–1536.
+j|1|1086|||Willesden||l:-0.22950,51.54680|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|2|1086|||Harlesden||l:-0.24800,51.53600|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|2|1086|||Kingsbury||l:-0.27430,51.58260|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|1|1086|||Greenford||l:-0.35600,51.53600|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|2|1086|||Northolt||l:-0.37000,51.54667|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|1|1086|||Hanwell||l:-0.33760,51.50890|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|1|1198|||Southall||l:-0.37556,51.51111|Name recorded from about 1198, after place-name books.|Name nach Ortsnamenbüchern seit etwa 1198 belegt.
+j|1|1181|||Acton||l:-0.26266,51.51052|Name recorded in 1181; laundries, then motor works after 1900.|Der Name ist 1181 belegt; Wäschereien, nach 1900 Autowerke.
+j|1|1000|||Chiswick||l:-0.26330,51.49250|Recorded about 1000; four riverside hamlets.|Um 1000 genannt; vier Weiler am Fluss.
+j|1|1294|||Hammersmith||l:-0.22290,51.49280|Name recorded from about 1294, after place-name books.|Name nach Ortsnamenbüchern seit etwa 1294 belegt.
+j|1|1086|||Stoke Newington||l:-0.08350,51.55720|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|1|1086|||Leyton||l:-0.01546,51.56056|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|2|1370|||Leytonstone||l:0.01000,51.56900|Name recorded from about 1370, after place-name books.|Name nach Ortsnamenbüchern seit etwa 1370 belegt.
+j|1|1086|||Wanstead||l:0.02859,51.57779|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|1|1086|||Woodford||l:0.02979,51.60475|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|1|1086|||Chingford||l:0.01600,51.63100|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|1|1186|||West Ham||l:0.00769,51.53470|Name recorded from about 1186, after place-name books.|Name nach Ortsnamenbüchern seit etwa 1186 belegt.
+j|1|1086|||East Ham||l:0.05540,51.53230|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|1|690|||Dagenham||l:0.16400,51.54000|Village; the Becontree estate of 1921–35 made it a town.|Dorf; erst die Siedlung Becontree machte es 1921–35 zur Stadt.
+j|1|1163|||Hornchurch||l:0.21281,51.55650|Priory of 1159; airfield of both world wars.|Priorat von 1159; Flugplatz beider Weltkriege.
+j|1|1086|||Upminster||l:0.25124,51.55574|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|1|1086|||Rainham||l:0.19480,51.51770|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|2|1086|||Havering-atte-Bower||l:0.18770,51.62030|In Domesday Book, 1086. Royal residence until the 17th century.|Im Domesday Book von 1086. Königssitz bis ins 17. Jahrhundert.
+j|3|1086|||Cranham||l:0.26801,51.56198|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|1|1086|||Stepney||l:-0.04170,51.51650|In Domesday Book, 1086. Mother parish of the East End.|Im Domesday Book von 1086. Mutterpfarrei des East Ends.
+j|1|1327|||Poplar||l:-0.01780,51.50660|Name recorded from about 1327, after place-name books.|Name nach Ortsnamenbüchern seit etwa 1327 belegt.
+j|1|1166|||Blackheath||l:0.00900,51.47000|Rebels of 1381 and 1450 gathered on the heath.|Auf der Heide sammelten sich die Aufständischen von 1381 und 1450.
+j|2|1086|||Lee||l:0.00860,51.45220|In Domesday Book, 1086.|Im Domesday Book von 1086.
+j|2|1254|||Catford||l:-0.02070,51.44520|Name recorded from about 1254, after place-name books.|Name nach Ortsnamenbüchern seit etwa 1254 belegt.
+j|2|1206|||Sydenham||l:-0.05440,51.42540|Name recorded from about 1206, after place-name books.|Name nach Ortsnamenbüchern seit etwa 1206 belegt.
+j|2|957|||Penge||l:-0.06480,51.41740|Name recorded from about 957, after place-name books.|Name nach Ortsnamenbüchern seit etwa 957 belegt.
+j|2|1272|||Norwood||l:-0.09554,51.42703|Name recorded from about 1272, after place-name books.|Name nach Ortsnamenbüchern seit etwa 1272 belegt.
+j|1|1067|||Brixton||l:-0.11750,51.45750|Meeting place of the hundred; suburb after Vauxhall Bridge of 1816.|Versammlungsort der Hundertschaft; Vorort nach dem Bau der Vauxhall Bridge 1816.
+j|2|1612|||Golders Green||l:-0.19820,51.57340|Hamlet until the Underground arrived in 1907.|Weiler, bis 1907 die U-Bahn kam.
+j|2|1851|||Canning Town||l:0.02600,51.51500
+j|2|1852|||Silvertown||l:0.03000,51.50000|Named after the rubber works of S. W. Silver.|Nach der Gummifabrik von S. W. Silver benannt.
+j|2|1499|||Biggin Hill||l:0.03360,51.31270|Name recorded from about 1499, after place-name books.|Name nach Ortsnamenbüchern seit etwa 1499 belegt.
+j|1|1967|||Thamesmead||l:0.12610,51.50400|New town on the marshes of the Royal Arsenal, first residents in 1968.|Neue Stadt auf den Marschen des Arsenals, erste Bewohner 1968.
+j|2|1875|||Bedford Park||l:-0.26167,51.50000|Garden suburb begun in 1875.|Gartenvorstadt, 1875 begonnen.
+j|2|1907|||Hampstead Garden Suburb||l:-0.18500,51.58300|Garden suburb founded by Henrietta Barnett.|Von Henrietta Barnett gegründete Gartenvorstadt.
+j|2|1910|||Gidea Park||l:0.20250,51.59260|Garden suburb begun in 1910.|Gartenvorstadt, 1910 begonnen.
+j|2|1948|||Harold Hill||l:0.23220,51.61000|Some 8,200 homes of the London County Council, 1948–58.|Rund 8.200 Wohnungen des London County Council, 1948–58.
+j|1|1921|||Becontree||l:0.14270,51.54870|Estate of the London County Council, 1921–35, then the largest in the world.|Siedlung des London County Council, 1921–35, damals die größte der Welt.
+j|2|1928|||St Helier||l:-0.18700,51.38900|Estate of the London County Council, 1928–36.|Siedlung des London County Council, 1928–36.
+j|2|1924|||Downham||l:0.00580,51.42570|Estate of the London County Council, 1924–30.|Siedlung des London County Council, 1924–30.
+B|1|1889|1965||County of London, 1889–1965|County of London, 1889–1965|outline:lcc+l:-0.02000,51.42400|Area of the London County Council, with 28 boroughs from 1900. Drawn along the outer edge of the inner boroughs of today, which differs a little.|Gebiet des London County Council, ab 1900 mit 28 Stadtbezirken. Gezeichnet nach dem Außenrand der heutigen inneren Bezirke, der leicht abweicht.
+B|0|1965|||Greater London, since 1965|Greater London, seit 1965|outline:gla+l:0.01000,51.33800|32 boroughs and the City of London, formed on 1 April 1965.|32 Stadtbezirke und die City of London, gebildet am 1. April 1965.

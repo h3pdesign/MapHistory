@@ -46,7 +46,7 @@ enum CollectionFiles {
 
 /// A place in the app that the start page or another view can open directly.
 enum Destination: Hashable {
-    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),expeditions(String?),journey(String),battles,battle(String),city(String),maps(String?),research(String?),questions
+    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),wars(WarsStart),navies(NaviesStart),historians(HistoriansStart),expeditions(String?),journey(String),battles,battle(String),city(String),maps(String?),research(String?),questions
 
     @MainActor @ViewBuilder var page:some View {
         switch self {
@@ -59,6 +59,9 @@ enum Destination: Hashable {
         case .orders(let start): OrdersTV(start:start)
         case .lineage(let start): LineageTV(start:start)
         case .raids(let start): RaidsTV(start:start)
+        case .wars(let start): WarsTV(start:start)
+        case .navies(let start): NaviesTV(start:start)
+        case .historians(let start): HistoriansTV(start:start)
         case .expeditions(let type): AtlasTV(journeys:type)
         case .journey(let id): AtlasTV(journeys:"",trip:id)
         case .battles: BattlesTV()
@@ -81,6 +84,10 @@ struct StartData: Decodable, Sendable {
     let entries:Int
     let wars:[War]
     let journeys:[Journeys]
+    struct Tale:Decodable,Sendable {let event:Int;let name:[String]}
+    let liners:[Journeys.Row]
+    /// What happened to three of the liners, on the map.
+    let linerEvents:[Tale]
     static let shared:StartData?=CollectionFiles.read("start")
 }
 
@@ -108,7 +115,7 @@ struct Section: Identifiable {
     /// The group that is open at the start.
     var first=0
 
-    @MainActor static let all:[Section]=[history,expeditions,battles,maps,orders]+lineages+[raids,ships,moon,genealogy,atelier,art,music,weimar,inventions,research]
+    @MainActor static let all:[Section]=[history,expeditions,battles,maps,orders]+lineages+[wars,raids,ships,liners,historians,moon,genealogy,atelier,art,music,weimar,inventions,research]
 
     @MainActor private static var history:Section {
         let sheets:[(String,String,String)]=[("spruner500","c. 500 CE","Spruner"),("janvier1762","1762","Janvier"),("europe1812","1812","Andriveau-Goujon"),("sduk1844","1844","SDUK"),("rand1912","1912","Rand McNally")]
@@ -176,6 +183,30 @@ struct Section: Identifiable {
                         faces:start.people.prefix(6).map { "lineages/"+line.file+"/"+$0.key+"-s.webp" })
             }
         }
+    }
+    private static var wars:Section {
+        Section(id:"worldwars",title:["The World Wars","Die Weltkriege"],
+                text:["Both wars on one page: how the fronts moved, what happened when, how many died, and the way to every theme.","Beide Kriege auf einer Seite: wie sich die Fronten verschoben, was wann geschah, wie viele starben und der Weg zu jedem Thema."],
+                route:.wars(.init()),entries:[
+                    Entry(title:["The course of the First","Verlauf des Ersten"],route:.wars(.init(view:"1"))),Entry(title:["The course of the Second","Verlauf des Zweiten"],route:.wars(.init(view:"2"))),
+                    Entry(title:["The dead","Die Toten"],route:.wars(.init(view:"dead"))),Entry(title:["All themes","Alle Themen"],route:.wars(.init(view:"themes")))]
+                    + (WarsData.shared?.start ?? []).map { Entry(title:$0.name,years:[$0.years,$0.years],route:$0.goal.route) })
+    }
+    private static var liners:Section {
+        Section(id:"liners",title:["Famous ocean liners","Berühmte Ozeanliner"],
+                text:["From the first steamers of 1838 to the Queen Mary 2: their lines, ports and wrecks on the map, and the ships as models to turn.","Von den ersten Dampfern von 1838 bis zur Queen Mary 2: ihre Linien, Häfen und Wracks auf der Karte und die Schiffe als Modelle zum Drehen."],
+                route:.history(area:"ł"),entries:[Entry(title:["On the map","Auf der Karte"],route:.history(area:"ł"))]
+                    + (StartData.shared?.linerEvents ?? []).map { Entry(title:["The loss of the "+$0.name[0],"Der Untergang der "+$0.name[1]],route:.history(area:"ł",event:$0.event)) }
+                    + (StartData.shared?.liners ?? []).map { Entry(title:$0.name,years:[$0.years,$0.years],route:.ships(.init(ship:$0.id))) })
+    }
+    private static var historians:Section {
+        let data=HistoriansData.shared
+        return Section(id:"historians",title:["Greek and Roman historians","Griechische und römische Historiker"],
+                text:["49 writers from Hecataeus to Procopius: their lives and works, the journeys they made, and what they say about the events on the map.","49 Autoren von Hekataios bis Prokop: ihr Leben und ihre Werke, ihre Reisen und was sie über die Ereignisse auf der Karte sagen."],
+                route:.historians(.init()),entries:[
+                    Entry(title:["Journeys","Reisen"],route:.historians(.init(view:"journeys"))),Entry(title:["Passages","Textstellen"],route:.historians(.init(view:"references"))),
+                    Entry(title:["Timeline","Zeitleiste"],route:.historians(.init(view:"time"))),Entry(title:["On the map","Auf der Karte"],route:.history(area:HistoriansData.area))]
+                    + (data?.start ?? []).compactMap { id in data?.people.first { $0.id==id } }.map { Entry(title:$0.short,years:$0.dates,route:.historians(.init(person:$0.id))) })
     }
     private static var raids:Section {
         let data=RaidsData.shared
@@ -278,6 +309,12 @@ struct CollectionHome: View {
         if parts.first=="orders" {return [.orders(.init(view:parts.count>1 ? String(parts[1]):"cards",order:UserDefaults.standard.string(forKey:"order")))]}
         if parts.first=="lineage" {return [.lineage(.init(file:parts.count>1 ? String(parts[1]):"rome",view:parts.count>2 ? String(parts[2]):"cards",person:UserDefaults.standard.string(forKey:"person")))]}
         if parts.first=="raids" {return [.raids(.init(view:parts.count>1 ? String(parts[1]):"cities",city:UserDefaults.standard.string(forKey:"city"),plane:UserDefaults.standard.string(forKey:"plane")))]}
+        if parts.first=="worldwars" {return [.wars(.init(view:parts.count>1 ? String(parts[1]):"1"))]}
+        if parts.first=="navies" {return [.navies(.init(war:parts.count>2 ? Int(parts[2]) ?? 1:1,view:parts.count>1 ? String(parts[1]):"fleets"))]}
+        if parts.first=="historians" {
+            let word=parts.count>1 ? String(parts[1]):"cards"
+            return [.historians(HistoriansStart(link:"#historians="+word) ?? .init())]
+        }
         if parts.first=="ships" {return [.ships(parts.last=="detail" ? .init(detail:parts.count>2 ? String(parts[1]):"resolution"):.init(ship:parts.count>1 ? String(parts[1]):nil))]}
         if let section=Section.all.first(where:{ $0.id==parts.first ?? "" }) {
             guard parts.count>1 else {return [section.route]}

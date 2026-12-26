@@ -1,0 +1,136 @@
+/* Comparison of civilisations. The shape of a mark tells the origin, its colour only helps. */
+#civilisations{--own:light-dark(#116654,#7fcdb7);--brought:light-dark(#a0522d,#e0a27c);inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:light-dark(#f6f8f7,#121918)}
+#civilisations[open]{display:flex;flex-direction:column}
+#civilisations [hidden]{display:none!important}
+#civilisations>header{flex:none}
+#civilisations h1{margin:0;font-size:16px;font-weight:650;letter-spacing:-.3px}
+#civilisations.tabbed>header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#civilisations section{padding:34px 0 0;border:0}
+#civilisations :is(button,a,input,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.civPage{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.civPage:focus{outline:0}
+.civPage>section,.civHero>div,.civNav>div{width:min(1320px,100% - 48px);margin-inline:auto}
+.civHero{padding:34px 0 28px;color:#f1ede4;background:linear-gradient(100deg,#133e44,#2c3a2b)}
+#civilisations .civHero h2{height:auto;margin:0 0 10px;font:normal 42px/1.1 var(--serif);letter-spacing:-.8px}
+.civHero p{max-width:720px;margin:0;font-size:15.5px;line-height:1.55;color:#d3dbd5}
+.civHero .civOthers{margin-top:12px}
+.civOthers a{display:inline-flex;align-items:center;gap:6px;min-height:32px;font-size:14px;font-weight:570;color:#a9dccd}
+.civNav{position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);background:var(--surface)}
+.civNav>div{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+#civilisations .civNav button{flex:none;height:46px;padding:0 13px;border-radius:0;font-size:14px;white-space:nowrap}
+#civilisations .civNav button:first-child{margin-left:-13px}
+#civilisations .civPage>section>h2{display:block;height:auto;margin:0 0 7px;font:normal 30px/1.15 var(--serif);letter-spacing:-.4px}
+.civLead{max-width:780px;margin:0;font-size:14.5px;line-height:1.55;color:var(--muted)}
+.mark{display:inline-block;flex:none;width:13px;height:13px;border:2.5px solid var(--own);border-radius:50%;background:var(--own)}
+.mark.from{border-color:var(--brought);background:none}
+.mark.mixed{background:linear-gradient(90deg,var(--own) 50%,transparent 50%)}
+.mark.known{width:9px;height:9px;margin:2px;border:2px dotted var(--muted);background:none}
+.mark.none{height:0;border:0;border-top:2.5px solid var(--muted);border-radius:0;background:none}
+.civKey{display:flex;flex-wrap:wrap;gap:6px 20px;margin:14px 0 0;padding:0;list-style:none;font-size:13px}
+.civKey li{display:flex;align-items:center;gap:7px}
+.civControls{display:flex;align-items:center;gap:14px;margin:14px 0 12px}
+#civilisations .civPlay{flex:none;width:44px;height:44px;border-radius:50%;background:var(--fill);color:#fff}
+#civilisations .civPlay:hover{background:var(--accent-deep)}
+.civControls input{flex:1;min-width:0;max-width:620px;margin:0}
+.civControls strong{min-width:112px;font-weight:650;font-variant-numeric:tabular-nums}
+.civFrame{border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.civFrame table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.civFrame th,.civFrame td{padding:0;border-bottom:1px solid var(--line);font-weight:inherit}
+.civFrame tr:last-child>*{border-bottom:0}
+.civFrame thead th{position:sticky;top:47px;z-index:3;background:var(--surface)}
+.civFrame thead th:first-child{border-top-left-radius:14px}
+.civFrame thead th:last-child{border-top-right-radius:14px}
+.civFrame .corner{width:148px}
+#civilisations thead button{flex-direction:column;gap:5px;width:100%;height:72px;padding:0 2px;border-radius:0;font-size:12px;font-weight:600;line-height:1.2}
+#civilisations thead button span{display:grid;align-items:center;min-height:29px;hyphens:auto;overflow-wrap:anywhere}
+.civFrame tbody th{position:sticky;left:0;z-index:2;border-right:1px solid var(--line);background:var(--surface);text-align:left}
+#civilisations tbody th button{justify-content:start;width:100%;min-height:50px;padding:6px 8px 6px 14px;border-radius:0;font:normal 15px/1.2 var(--serif);text-align:left}
+#civilisations tbody td>button{flex-direction:column;gap:5px;width:100%;height:50px;border-radius:6px;font-size:11.5px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.civFrame td>button:is(.none,.known) span{color:var(--muted)}
+.civFrame td>button.later{opacity:.2}
+#civilisations td>button[aria-expanded=true]{background:var(--fill);color:#fff}
+#civilisations td>button[aria-expanded=true] :is(span,i){--own:#fff;--brought:#fff;--muted:#fff;color:#fff}
+.civFrame tbody tr:nth-child(odd):not(.civMore){--stripe:1}
+.civMore td{background:var(--tint)}
+.civStory{position:sticky;left:0;display:flex;justify-content:space-between;gap:12px;width:var(--room,100%);padding:16px 14px 16px 22px}
+#civilisations .civStory h3{height:auto;margin:0 0 6px;font:normal 21px/1.2 var(--serif)}
+.civStory p{max-width:760px;margin:0 0 8px;font-size:14.5px;line-height:1.55}
+.civOrigin{display:flex;align-items:center;gap:9px;color:var(--muted)}
+.civOrigin b{color:var(--text);white-space:nowrap}
+.civLinks{display:flex;flex-wrap:wrap;gap:2px 22px}
+#civilisations .civLinks :is(a,button){display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0;background:none;font-size:13.5px;font-weight:570;line-height:1.3;color:var(--accent);text-align:left;text-decoration:none}
+#civilisations .civLinks :is(a,button):hover{text-decoration:underline;text-underline-offset:3px}
+#civilisations .civLinks .civSource{font-weight:450;color:var(--muted)}
+.civLinks svg,.civInventions svg{width:15px;height:15px}
+.civChips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+#civilisations .civChips button{height:38px;padding:0 13px;border:1px solid var(--edge);border-radius:19px;background:var(--surface);font-size:13.5px;white-space:nowrap}
+#civilisations .civChips button:hover{background:var(--tint)}
+#civilisations .civChips button[aria-pressed=true]{border-color:var(--fill);background:var(--fill);color:#fff}
+.civCourse{display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);height:min(560px,70dvh);margin-top:16px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+/* The map stays light in both settings, like all maps. */
+.civPicture{position:relative;min-width:0;border-right:1px solid var(--line);background:#c3d6da;color:#33291f}
+.civPicture canvas{display:block;width:100%;height:100%;cursor:pointer}
+.civFrames{position:absolute;right:12px;top:12px;display:flex;border-radius:9px;overflow:hidden;box-shadow:var(--floating);color:var(--text)}
+#civilisations .civFrames button{height:36px;padding:0 12px;border-radius:0;background:var(--surface);font-size:13px}
+#civilisations .civFrames button:hover{background:var(--tint)}
+#civilisations .civFrames button[aria-pressed=true]{background:var(--fill);color:#fff}
+.civFrames svg{width:16px;height:16px}
+#civilisations .civPicture .civPlay{position:absolute;left:14px;bottom:14px;box-shadow:var(--floating)}
+.civPicture .civKey{--own:#116654;--brought:#a0522d;position:absolute;left:70px;bottom:17px;margin:0;padding:7px 12px;border-radius:9px;background:#fbf5e4e6;font-size:12.5px}
+.civSteps{margin:0;padding:8px;overflow:auto;list-style:none}
+#civilisations .civSteps button{justify-content:start;gap:10px;width:100%;min-height:44px;padding:8px 12px;border-radius:9px;text-align:left;line-height:1.3}
+.civSteps small{flex:0 0 108px;font-size:12.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.civSteps strong{font-size:14.5px;font-weight:600}
+.civSteps .open{border-radius:9px;background:var(--tint)}
+.civSteps li>div{padding:0 14px 10px 12px}
+.civSteps p{margin:0 0 6px;font-size:13.5px;line-height:1.55}
+.civWithout{min-height:20px;margin:10px 0 0;font-size:13.5px;color:var(--muted)}
+.civCards>ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin:16px 0 0;padding:0;list-style:none}
+.civCards>ul>li{display:flex;flex-direction:column;padding:16px 18px 10px;border:1px solid var(--line);border-radius:14px;background:var(--surface);transition:border-color .4s}
+.civCards>ul>.found{border-color:var(--accent)}
+.civCards small{font-size:12.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+#civilisations .civCards h3{height:auto;margin:2px 0 9px;font:normal 21px/1.2 var(--serif)}
+.civSpan{position:relative;height:5px;margin-bottom:11px;border-radius:3px;background:var(--line)}
+.civSpan i{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--own)}
+.civCards p{margin:0 0 8px;font-size:13.5px;line-height:1.5}
+.civCards b{font-weight:620}
+#civilisations .civOwn button{display:inline;padding:1px 0;border-radius:3px;background:none;font-weight:500;color:var(--accent)}
+#civilisations .civOwn button:hover{text-decoration:underline;text-underline-offset:3px}
+.civInventions{font-size:13.5px}
+.civInventions a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px;line-height:1.3;color:var(--accent);text-decoration:none}
+.civInventions a:hover{text-decoration:underline;text-underline-offset:3px}
+.civMap{display:flex;align-items:center;gap:8px;min-height:42px;margin-top:auto;font-size:13.5px;font-weight:600;color:var(--accent);text-decoration:none}
+.civMap:hover{text-decoration:underline;text-underline-offset:3px}
+.civNotes{padding-bottom:56px!important}
+.civNotes p{max-width:780px;margin:0 0 10px;font-size:14.5px;line-height:1.55}
+.civNotes summary{padding:10px 0;font-weight:600;color:var(--accent);cursor:pointer}
+.civNotes ul{margin:4px 0 0;padding:0;columns:300px;column-gap:30px;list-style:none}
+.civNotes li{break-inside:avoid;padding:4px 0;font-size:13px;line-height:1.4}
+.civNotes a{color:var(--accent)}
+/* Where the table does not fit, it scrolls in its own frame, with the names of both sides in view. */
+@media(max-width:1180px){
+  .civFrame{max-height:calc(100dvh - 190px);overflow:auto;overscroll-behavior:auto}
+  .civFrame table{width:1210px}
+  .civFrame thead th{top:0}
+  .civFrame thead .corner{left:0;z-index:4}
+}
+@media(max-width:900px){
+  .civCourse{grid-template-columns:minmax(0,1fr);height:auto}
+  .civPicture{height:clamp(260px,58vw,460px);border-right:0;border-bottom:1px solid var(--line)}
+  .civSteps{max-height:380px}
+}
+@media(max-width:700px){
+  .civPage>section,.civHero>div,.civNav>div{width:calc(100% - 32px)}
+  .civHero{padding:26px 0 22px}
+  #civilisations .civHero h2{font-size:32px}
+  .civFrame .corner{width:104px}
+  .civFrame table{width:1140px}
+  #civilisations tbody th button{padding-left:10px;font-size:14px}
+  .civStory{padding:14px 8px 12px 14px}
+  .civControls strong{min-width:88px}
+  .civChips{flex-wrap:nowrap;margin-inline:-16px;padding-inline:16px;overflow-x:auto;scrollbar-width:none}
+  #civilisations .civChips button{flex:none;height:44px;border-radius:22px}
+  #civilisations .civLinks :is(a,button),.civInventions a{min-height:44px}
+  .civPicture .civKey{display:none}
+  #civilisations .civFrames button{height:40px}
+}
