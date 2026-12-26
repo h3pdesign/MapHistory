@@ -1438,7 +1438,7 @@ final class RemoteTests: XCTestCase {
         sleep(3)
         snapshot("A machine on the map")
         // Into the card first, for its button can lie below the visible part.
-        focus(app.buttons["Close"].firstMatch,.right,in:app)
+        for _ in 0..<6 where !app.buttons["Close"].hasFocus && !drawing.hasFocus {remote.press(.right);usleep(400_000)}
         focus(drawing,.down,in:app)
         remote.press(.select)
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH 'Later engraving'")).firstMatch.waitForExistence(timeout:10))
