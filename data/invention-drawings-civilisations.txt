@@ -1,0 +1,96 @@
+# Drawings for data/chronology-civilisations.txt. Format as in invention-drawings.txt.
+-8500|Wheat and barley in the Levant|grain-ear
+-8000|Squash is grown in northern Peru|squash
+-7800|Farming begins at Chogha Golan|grain-ear
+-7000|Teeth are drilled at Mehrgarh|tooth
+-6700|Maize is bred from teosinte|maize-cob
+-6000|The dugout of Dufuna|dugout
+-6000|Millet and rice in China|grain-ear
+-5700|The pine boat of Bibong-ri|dugout
+-5000|Reed boats sail the Gulf|reed-boat
+-4700|The first canals of the Americas|field-canal
+-3500|Early wheels in Mesopotamia|wheel-early
+-3500|Sorghum is domesticated|grain-ear
+-3500|Millet comes to Korea|grain-ear
+-3500|The dugouts of Torihama|dugout
+-3300|The first hieroglyphs|stone-inscription
+-3200|Bronze tools in Mesopotamia|bronze-tools
+-3000|Metalworkers of the Iranian plateau|bronze-tools
+-2800|A calendar of 365 days|sun-and-moon
+-2800|The dam of Sadd el-Kafara|dam-wall
+-2700|Maize becomes the daily food of the Maya|maize-cob
+-2600|Paying with weighed silver|balance
+-2600|Bronze in the towns on the Indus|bronze-tools
+-2600|Ox carts on the Indus|wagon
+-2500|Pearl millet is domesticated|grain-ear
+-2000|Numbers by place, in sixties|clay-tablet
+-2000|Tin bronze spreads in Egypt|bronze-tools
+-2000|Rice farmers on the Mekong|grain-ear
+-1900|Early smelted iron in Anatolia|bloomery
+-1900|The bronze workshops of Kerma|bronze-tools
+-1800|Medical texts of Old Babylonia|clay-tablet
+-1800|The stone villages of Dhar Tichitt|stone-village
+-1800|Standard weights on Crete|balance
+-1650|Horse and chariot reach Egypt|chariot
+-1400|Healing texts of Hattusa|clay-tablet
+-1400|Chariots of the Mycenaean palaces|chariot
+-1400|Copper and gold foil at Mina Perdida|bronze-tools
+-1250|Numbers on oracle bones|oracle-bone
+-1200|The chariots of the Shang|chariot
+-1050|Iron replaces bronze in Greece|bloomery
+-1050|Bronze on the Khorat plateau|bronze-tools
+-1000|Iron weapons at Hasanlu|bloomery
+-950|Iron furnaces in the Levant|bloomery
+-890|Gardens cross the ocean|star-canoe
+-800|Bronze daggers in Korea|bronze-tools
+-750|Iron becomes common in Assyria|bloomery
+-750|Cast iron in China|bloomery
+-700|Corinth builds triremes|trireme
+-650|Smelted iron becomes common in Egypt|bloomery
+-650|The Purrón dam|dam-wall
+-600|Spade coins are cast at Guanzhuang|spade-coin
+-600|Zapotec writing at Monte Albán|stone-inscription
+-600|Dots and bars for numbers|dots-bars
+-600|A ritual year of 260 days|sun-and-moon
+-590|Iron smelting at Meroë|bloomery
+-540|Persia takes over the mint of Sardis|coin
+-500|Iron furnaces of the Nok culture|bloomery
+-450|Phoenician cities mint coins|coin
+-450|Punch-marked silver of India|coin
+-326|The first coins of Rome|coin
+-300|Egypt begins to use coins|coin
+-300|Bronze bells and weapons in Japan|bronze-tools
+-300|Iron tools reach Japan|bloomery
+-300|Early Maya writing at San Bartolo|stone-inscription
+-290|The Meroitic script|stone-inscription
+-250|Iron tools come to Korea|bloomery
+-250|A calendar day painted at San Bartolo|sun-and-moon
+-150|A water filter at Tikal|dam-wall
+-100|Balsa rafts under sail|balsa-raft
+1|The Great Hafir of Naga|dam-wall
+500|Copper axes as money|axe-money
+550|Medicine at Gundeshapur|healing-herbs
+600|Healing plants in the market of Piedras Negras|healing-herbs
+610|Papermaking comes to Japan|paper-making
+612|Khmer is written in stone|stone-inscription
+683|A zero in a Khmer inscription|stone-inscription
+700|Metalworking comes to West Mexico|hawk-bells
+700|Cacao and cloth become money|cacao-beans
+708|Japan mints coins on a Chinese model|cash-coin
+800|New crops travel west|sugar-cane
+800|Numbers knotted in cords|khipu
+900|Iron for the builders of Angkor|bloomery
+900|The taro ponds of Futuna|field-canal
+996|Goryeo casts its first coins|cash-coin
+1000|Steering by the stars|star-canoe
+1013|Writing on the gravestones of Essouk|stone-inscription
+1086|Thousands of mills in the Domesday Book|flour-mill
+1100|Paper reaches India|paper-making
+1100|Copper bells of Mayapan|hawk-bells
+1240|Saltpetre, the snow of China|explosive-powder
+1290|Spectacles are invented|rivet-spectacles
+1325|Gold dust, salt and cowries as money|balance
+1377|Choe Museon makes gunpowder|explosive-powder
+1400|Paying with cacao beans|cacao-beans
+1400|Skull surgery in the Andes|skull-healed
+1552|An Aztec book of healing plants|healing-herbs

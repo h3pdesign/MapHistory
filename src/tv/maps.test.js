@@ -22,7 +22,7 @@ test('the Apple TV bundle lists the regions and draws a map with its buttons',as
   const jobs=[],posts=[],errors=[],asked=new Set()
   let data,count=0,closed=0,trimmed=0,kept=0
   const world=vm.createContext({native:{
-    font(){},word(){},shape:()=>({}),measure:(font,spacing,text)=>text.length*6,redraw(){},
+    font(){},word(){},shape:()=>({}),measure:(font,spacing,text)=>text.length*6,photo:()=>[300,400],redraw(){},
     buffer:list=>{data=list},
     run:n=>{count+=n;assert.ok(!data.subarray(0,n).some(Number.isNaN),'a number is missing in the drawing')},
     close:(...numbers)=>{closed++;assert.ok(numbers.length===8&&numbers.every((n,i)=>i===5?n>=0:n>0),'the fine coast needs its canvases and two lengths')},

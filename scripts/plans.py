@@ -17,7 +17,7 @@ With names of cities after SOURCES only these and the sites are built. Without t
 A line in a city file holds
   kind | rank | first year | last year | certainty | English | German | shape, and if needed | English note | German note for the card
 kind      g ground of the city (rank 8: bare land, where the coast of the map is coarser than the shore of the plan), v quarter that was destroyed, e railway, h water, i land that is now under water or built over, or that was reclaimed from the sea, with its shore as lines, w wall, q aqueduct or canal, r street,
-          j district or hill (an area is tinted), a square, t temple or church, x other building, s theatre, circus or stadium, m baths, b palace,
+          j district or hill (an area is tinted), B boundary (an area, drawn as a dashed line), a square, t temple or church, x other building, s theatre, circus or stadium, m baths, b palace,
           f fortress, n tomb, p pyramid, o garden, k bank of earth, d ditch, c pit or post hole, u sarsen stone, l bluestone, z area whose surveyed remains are drawn without names,
           y area whose surveyed remains are drawn with the names they have in OpenStreetMap; in place of the English name stand
           patterns of names to leave out, divided by semicolons. A z area with the name terraces shows its retaining walls too
@@ -40,7 +40,7 @@ shape     parts joined by +. Points are lon,lat, or along;across in metres from 
   theatre:POINT,diameter,azimuth of the stage        circle:POINT,diameter[,inner diameter]
   oval:POINT,length,width,azimuth[,arena length,width]        circus:POINT,length,width,azimuth of the round end
   road:Name@lon,lat,radius  only the part of a road within a circle        basin:Name  a lake, canal or dock by name, as an area or else as a line
-  net:main  main roads of today        net:rail  railways of today above ground        net:POINTS!Name;Name  streets of today inside an area, without those named
+  net:main[;POINTS]  main roads of today, in an area if there are points        net:rail  railways of today above ground        net:POINTS!Name;Name  streets of today inside an area, without those named
   built:EXTRACT,metres[,near lon,lat]  ground covered by the buildings of an extract, with gaps up to twice the metres closed
   waters:metres[;POINTS]  all rivers, canals, lakes and docks of at least so many square metres, in an area if there are points
   A - B  the part A without the part B, for example a suburb without the town that it surrounds
@@ -53,6 +53,8 @@ shape     parts joined by +. Points are lon,lat, or along;across in metres from 
   drawn:NAME,lon,lat,azimuth  walls room by room, measured on the plan of an excavation: a part of data/plans/drawn/CITY.json, which holds
                   its outlines and rooms in centimetres east and north of the point, turned clockwise by the azimuth
   floor:NAME,lon,lat,azimuth  the ground that these walls enclose
+  outline:NAME  areas and lines traced or computed beforehand: a part of data/plans/drawn/CITY.json, in 1e-5 degrees, each number
+                  counted from the one before
   river:POINTS,width,start,end  water along a line, in a curve. It narrows to a point over so many metres at its start and end, where its further
                   course is not drawn; 0 where it meets other water
   poly:POINTS  round:POINTS (corners rounded off)  line:POINTS  way:POINTS,width  grid:along,across (streets inside the ground of the city)  l:POINT (name only; joined to an area the place of its name)
@@ -78,7 +80,7 @@ METRES = 111195
 CITIES = {
     'rome': ('rome', [12.44, 41.86, 12.55, 41.93]),
     'alexandria': ('alex', [29.84, 31.14, 29.97, 31.23]),
-    'london': ('london', [-0.22, 51.465, 0.02, 51.555]),
+    'london': ('london', [-0.53, 51.27, 0.35, 51.71]),
     'paris': ('paris', [2.245, 48.81, 2.42, 48.905]),
     'berlin': ('berlin', [13.27, 52.465, 13.48, 52.565]),
     'potsdam': ('potsdam', [12.99, 52.375, 13.11, 52.43]),
@@ -732,9 +734,20 @@ class City:
                 whole = whole.buffer(3, join_style='mitre').buffer(-3, join_style='mitre')
                 whole = unary_union([Polygon(p.exterior) for p in shapely.get_parts(whole) if p.area > 30]).simplify(.5)
             return self.lay(whole, (float(lon), float(lat)), float(azimuth))
+        if how == 'outline':
+            if self.excavated is None:
+                self.excavated = json.loads((root / f'data/plans/drawn/{self.name}.json').read_text())
+            ring = lambda numbers: np.cumsum(np.reshape(numbers, (-1, 2)), axis=0) / 1e5
+            traced = self.excavated[rest]
+            if 'lines' in traced:
+                return MultiLineString([ring(r) for r in traced['lines']])
+            return unary_union([shapely.make_valid(Polygon(ring(shell), [ring(r) for r in holes])) for shell, *holes in traced['areas']])
         if how == 'net':
             rows, shapes, _ = self.layers['segment']
             area, omit = box(*self.box), set()
+            rest, _, corners = rest.partition(';') if rest.startswith('main;') else (rest, '', '')
+            if corners:
+                area = Polygon([self.point(p) for p in corners.split()])
             if rest in ('main', 'rail'):
                 fits = (lambda r: r['class'] in ('trunk', 'primary', 'secondary', 'tertiary')) if rest == 'main' else (lambda r: r['class'] in ('standard_gauge', 'light_rail') and not r['tunnel'])
             else:

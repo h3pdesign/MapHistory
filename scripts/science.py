@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Builds public/science/science.json for the science section (src/science.js).
+
+python3 scripts/science.py [FOLDER]          with FOLDER also the pictures, which needs Pillow
+
+The entries stand in data/science.txt, their texts, sources, places and links in public/history. Run it after
+scripts/history.py. With FOLDER it fetches the files named in data/science-pictures.txt from Wikimedia Commons, only
+those in the public domain or under CC0, CC BY or CC BY-SA, writes public/science/NAME.webp and puts their authors and
+licences into public/science/pictures.json. Answers and downloads stay in FOLDER.
+
+Columns of a row: year, English title, field, culture, picture or 0, German title, 1 if the year is exact, longitude,
+latitude, place in English and German, text in English and German, address and name of the source, people [English,
+German], links to other events [year, English title, German title, reason in English and German, 1 for an entry of this
+section], 1 for an invention, drawing or 0, marks of its themes.
+"""
+import json,re,sys,unicodedata
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[1]
+public = root/'public'
+folder = public/'science'
+lines = lambda name:[line.split('|') for line in (root/'data'/name).read_text().splitlines() if line and line[0]!='#']
+
+def slug(title):
+    plain = unicodedata.normalize('NFKD',title.replace('’','').replace("'",'')).encode('ascii','ignore').decode().lower()
+    return re.sub(r'[^a-z0-9]+','-',plain).strip('-')[:48].strip('-')
+
+def read(kind):
+    files = sorted((public/'history').glob(kind+'-*.json'),key=lambda f:int(f.stem.split('-')[1]))
+    return [row for file in files for row in json.loads(file.read_text())]
+
+def pictures(cache,chosen):
+    from concurrent.futures import ThreadPoolExecutor
+    from PIL import Image
+    from portraits import FREE,commons,fetch,plain
+    Image.MAX_IMAGE_PIXELS = None
+    found = commons(cache,list(dict.fromkeys(chosen.values())),500)
+    licences,shown = [],{}
+    def save(item):
+        name,file = item
+        info = found[file]
+        meta = info['extmetadata']
+        licence = meta['LicenseShortName']['value']
+        assert FREE.match(licence),(file,licence)
+        picture = Image.open(fetch(cache,info,True)).convert('RGBA')
+        picture = Image.alpha_composite(Image.new('RGBA',picture.size,'white'),picture).convert('RGB')
+        picture.thumbnail((480,480))
+        picture.save(folder/(name+'.webp'),quality=58,method=6)
+        author = plain(re.sub(r'\(?\S+@\S+\)?','',meta.get('Artist',{}).get('value','')))
+        author = re.sub(r'No machine-readable author provided\. (.+?) assumed.*',r'\1',author).replace(' ,',',')
+        return name,info['title'],author,[licence,meta.get('LicenseUrl',{}).get('value','')]
+    with ThreadPoolExecutor(3) as pool:
+        for name,title,author,licence in pool.map(save,chosen.items()):
+            if licence not in licences:licences.append(licence)
+            shown[name] = [title,author,licences.index(licence)]
+    for file in folder.glob('*.webp'):
+        if file.stem not in chosen:file.unlink()
+    write('pictures',{'licences':licences,'pictures':shown})
+
+def write(name,data):
+    (folder/(name+'.json')).write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n')
+
+folder.mkdir(exist_ok=True)
+index = read('index')
+notes = read('notes')
+place = {(row[0],row[9]):i for i,row in enumerate(index)}
+entries = {(int(year),title):rest for year,title,*rest in lines('science.txt')}
+chosen = {(int(year),title):file for year,title,file in lines('science-pictures.txt')}
+assert set(chosen)<=set(entries),set(chosen)-set(entries)
+names = {key:slug(key[1]) for key in chosen}
+assert len(set(names.values()))==len(names),'two pictures with the same name'
+if len(sys.argv)>1:pictures(sys.argv[1],{names[key]:file for key,file in chosen.items()})
+rows = []
+for (year,title),(field,culture,people) in entries.items():
+    i = place[year,title]
+    _,approximate,marks,_,_,lon,lat,english,german,_,titel = index[i][:11]
+    text,deutsch,url,source,_,drawing,ties = (notes[i]+[0]*7)[:7]
+    key = (year,title)
+    rows.append([year,title,field,culture,f'science/{names[key]}.webp' if key in names else 0,titel,0 if approximate else 1,
+        lon,lat,english,german,text,deutsch,url,source or '',[[name.split('~')[0],name.split('~')[-1]] for name in people.split(';') if name],
+        [[index[j][0],index[j][9],index[j][10],*why,int((index[j][0],index[j][9]) in entries)] for j,*why in sorted(ties or [])],
+        int('9' in marks),f'inventions/{drawing}.svg' if type(drawing) is str else 0,marks.replace('ś','')])
+rows.sort(key=lambda row:row[0])
+write('science',{'rows':rows})
+print(len(rows),'entries,',len(chosen),'pictures,',(folder/'science.json').stat().st_size,'bytes')

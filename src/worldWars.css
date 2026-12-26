@@ -87,7 +87,6 @@
 .warRow a>span:last-child{margin-top:3px!important;font-size:13px;color:var(--muted)}
 .warMarks i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px;background:var(--war);vertical-align:-1px}
 .warMarks i:last-child{margin-right:8px}
-#atlas .overviewLink{display:block;margin-bottom:10px;font-size:13px;font-weight:570;color:var(--accent)}
 @media(max-width:900px){
   .warCourse{grid-template-columns:minmax(0,1fr)}
   .warStage{border-right:0;border-bottom:1px solid var(--line)}

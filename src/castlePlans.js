@@ -512,6 +512,7 @@ const rows=[
 // Castles on the plan of a town: they appear there from close up, in place of the simpler shapes of that plan with these names.
 const inTown={
   tower:['london',["Tower of London"]],
+  hamptoncourt:['london',["Hampton Court Palace"]],
   edinburghcastle:['edinburgh',["Edinburgh Castle", "St Margaret's"]],
   rosenborg:['copenhagen',["Rosenborg Castle"]],
   christiansborg:['copenhagen',["Christiansborg Palace"]],

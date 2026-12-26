@@ -19,7 +19,7 @@ test('the development of every city is complete and in order',async()=>{
   for(const city of cities){
     const {items}=JSON.parse(await readFile(new URL('../public/plans/'+city.id+'.json',import.meta.url)))
     const stages=stagesOf({...city,items})
-    assert.ok(stages.length<=16,city.id+' has '+stages.length)
+    assert.ok(stages.length<=(city.steps?20:16),city.id+' has '+stages.length)
     assert.equal(stages[0].year,city.span[0])
     for(const [i,{first,year,since}] of stages.entries()){
       assert.ok(year!==0&&first<=year&&year<=city.span[1],city.id)

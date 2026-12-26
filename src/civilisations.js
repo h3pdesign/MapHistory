@@ -242,7 +242,7 @@ export function createCivilisations(leave){
       choose(far.indexOf(near))
     }
     box.append(make('h2','',t('One technology around the world','Eine Technologie rund um die Welt')),chips,about,
-      make('div','civCourse',make('div','civPicture',canvas,frames,play,make('ul','civKey',[['own','Arose here','Hier entstanden'],['mixed','Debated or mixed','Umstritten oder gemischt'],['from','Came along the arrow','Kam auf dem Weg des Pfeils']].map(([id,...names])=>make('li','',mark(id),t(...names))))),events),make('p','civWithout'))
+      make('div','civCourse',make('div','civPicture',canvas,frames,play,make('ul','civKey',[['own','Arose here','Hier entstanden'],['mixed','Debated or mixed','Umstritten oder gemischt'],['from','Came along the arrow','Kam auf dem Weg des Pfeils']].map(([id,...names])=>make('li','',mark(id),t(...names))))),events),make('p','civWithout'),link('civMap','#history?area=ń',createElement(MapIcon),t('All ways on the history map','Alle Wege auf der Geschichtskarte')))
     const old=label
     label=()=>{
       old()

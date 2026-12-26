@@ -31,10 +31,10 @@ The switch **Railways** in History of the World shows the railways of the world 
 
 ## Outlines of great cities
 
-Every map in History of the World shows the outline of the great cities, those whose built-up area has about a million people or more today. From afar a city is a small dark shape. The closer you come, the paler its ground and the clearer its edge, until it fades in the closest views. Where a city has a plan, the plan lies on the outline of today, and takes the place of an older outline. A click or tap on the edge names the city, the year of the outline and its size.
+Every map in History of the World shows the outline of the great cities, those whose built-up area has about a million people or more today. From afar a city is a small dark shape. The closer you come, the paler its ground and the clearer its edge, until it fades in the closest views. Where a city has a plan, the plan lies on the outline of today, and takes the place of an older outline. The plan of London covers the whole city and takes the place of both. A click or tap on the edge names the city, the year of the outline and its size.
 
 - Today: built-up land of [ESA WorldCover](https://esa-worldcover.org) through [Overture Maps](https://docs.overturemaps.org/attribution/) 2026-12-16.0, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), measured on cells of 100 metres and shown from 1990 on.
-- Earlier: the built-up ground of the city plans, stage by stage, for the cities that have a plan. The last of these stays until 1989. Stages that reach beyond the edge of a plan are left out.
+- Earlier: the built-up ground of the city plans, stage by stage, for the cities that have a plan. The last of these stays until 1989. Stages that reach beyond the edge of a plan are left out, as are the villages around London.
 - Cities: `data/million-cities.txt`.
 
 **Limits.** The outline is the town that has grown together, not the city within its official borders: Yokohama lies within the outline of Tokyo. Where a chain of towns goes on for more than 60 km, as around Shanghai, it is cut at narrow places, and where two great cities meet, the ground belongs to the first in the list. The choice of cities is our own, from city populations in OpenStreetMap, corrected by hand where these stand for a whole province. For cities without a plan nothing is shown before 1990, because no outline was measured.
@@ -1675,5 +1675,18 @@ The page [Civilisations and their technology](https://h3pdesign.github.io/MapHis
 - **Sources.** Each date has a study, an encyclopedia article or an event of the atlas with its own source. Many studies were read only in their summary. Smaller details in the texts, such as the length of the Inca roads, come from general knowledge and were not checked one by one.
 - **Debated.** The first home of the wheel, iron in West Africa and India, the origin of the qanats, the oldest writing in Mexico, the date of the Sushruta Samhita, the dock of Lothal, the hospital of Gundeshapur and the calendar of Yazılıkaya. The texts say so.
 - **Arrows** link two points of the page. They show the direction, not the road. The land comes from `public/land.json`, simplified.
+- **On the globe.** The theme **Technology of the civilisations** shows every date of the table that has an event, and 89 ways as routes, one group for each technology. Who had something from whom, and by when, comes from the same sources. The courses follow known roads and sea lanes and are schematic. No way is drawn for the compass to Europe, because it is not known. Points marked as approximate stand for a region. The routes are in [technology.txt](../data/campaigns/technology.txt), the 95 events made for this in [chronology-civilisations.txt](../data/chronology-civilisations.txt).
 
 The data stands in [civilisations.txt](../data/civilisations.txt), whose head explains the format. [civilisations.py](../scripts/civilisations.py) builds `public/civilisations/overview.json` from it and takes titles and inventions from the event database, so run it after `scripts/history.py`.
+
+## Science and discoveries
+
+The page [Science and discoveries](https://h3pdesign.github.io/MapHistory/#science) shows 387 entries in nine fields: plants, animals, medicine, astronomy, mathematics, physics, chemistry, the Earth and technology. 107 of them are Greek or Roman. The same entries form a [theme of the globe](https://h3pdesign.github.io/MapHistory/#history?area=ś). `?field=plants`, `?culture=greek` and `?entry=` with year and English title open a part of the page.
+
+- **Entries.** 257 events are new, 130 were in the atlas before and only joined. [science.txt](../data/science.txt) names each with field, culture and people. An invention stays one event and appears in the gallery of inventions too. Later technology is only there.
+- **Sources.** Every event links to its source, mostly encyclopedias, universities, museums and ancient authors. The sources of the new events were opened and compared with the year and the main fact. Smaller details in the texts can come from general knowledge.
+- **Links** from discoveries to inventions stand with a reason in both languages in [invention-links-science.txt](../data/invention-links-science.txt). The reasons come from general knowledge.
+- **Pictures.** 354 files from Wikimedia Commons in the public domain or under CC0, CC BY or CC BY-SA, chosen in [science-pictures.txt](../data/science-pictures.txt). Author and licence stand below each large picture and in `public/science/pictures.json`. Portraits of ancient and medieval people are later inventions. Some pictures show the thing in general, such as a meteorite, and not the one of the event. Ten entries have neither picture nor drawing.
+- **Culture** is the language and world in which someone worked. Greek authors of the Roman period, such as Hero and Ptolemy, count as Greek.
+
+[science.py](../scripts/science.py) builds `public/science/science.json` after `scripts/history.py`. With a folder as argument it also fetches the pictures. The Apple TV app has no such page.

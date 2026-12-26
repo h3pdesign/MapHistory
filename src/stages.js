@@ -12,19 +12,20 @@ const named=rows=>[...new Map(rows.filter(row=>row[5]).sort(byRank).reverse().ma
  * Stages in order of time: {first, year, since, fresh, gone, ground, renamed}. The city is shown as it stood in `year`,
  * the last year of the stage; `since` is the year of the stage before, null for the first one. Years close together
  * share a stage, so that there are at most `most` after the first. A destroyed quarter always shows.
+ * A city can name the last years of its stages itself in `steps`.
  */
-export function stagesOf({items,span:[start,end],old=[]},most=12){
+export function stagesOf({items,span:[start,end],old=[],steps},most=12){
   const weights=new Map(),add=(year,weight)=>{if(year>start&&year<=end)weights.set(year,(weights.get(year)||0)+weight)}
   for(const row of items){
     if(row[2]!==null)add(row[2],weigh(row))
     if(row[3]!==null)add(next(row[3]),weigh(row)/3)
   }
   for(const [until] of old)add(until,3)
-  const groups=[...weights].sort((a,b)=>a[0]-b[0]).map(([year,weight])=>({first:year,year,weight,middle:year}))
+  const groups=steps?.filter(year=>year>start&&year<=end).map((year,i,all)=>({first:next(all[i-1]??start),year}))??[...weights].sort((a,b)=>a[0]-b[0]).map(([year,weight])=>({first:year,year,weight,middle:year}))
   const ruined=items.filter(row=>row[0]==='v'&&row[2]!==null&&row[3]!==null)
   // How much is lost if two neighbours become one stage.
   const cost=(a,b)=>ruined.some(row=>row[2]>=a.first&&row[2]<=a.year&&row[3]<b.year)?Infinity:(b.middle-a.middle)**2*a.weight*b.weight/(a.weight+b.weight)
-  while(groups.length>1){
+  while(!steps&&groups.length>1){
     let best=0,low=Infinity
     for(let i=1;i<groups.length;i++){
       const c=cost(groups[i-1],groups[i])

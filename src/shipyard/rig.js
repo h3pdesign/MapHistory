@@ -110,12 +110,12 @@ export function rigging(S){
     }
     return out
   }
-  const gaffAt=mizzen&&S.gaff?[mizzen.x-1,mizzen.tree-(S.gaff.drop??5)]:null,gaffEnd=gaffAt?[gaffAt[0]-S.gaff.feet*Math.cos(S.gaff.up??.62),gaffAt[1]+S.gaff.feet*Math.sin(S.gaff.up??.62)]:null
+  const driver=S.gaff?.on?rig[S.gaff.on]:mizzen,gaffAt=driver&&S.gaff?[driver.x-1,driver.tree-(S.gaff.drop??5)]:null,gaffEnd=gaffAt?[gaffAt[0]-S.gaff.feet*Math.cos(S.gaff.up??.62),gaffAt[1]+S.gaff.feet*Math.sin(S.gaff.up??.62)]:null
   function spanker(key,o){
-    const foot=rail(mizzen.x-4,o)+(S.gaff.clear??7),end=[Math.max(gaffEnd[0]-2,S.taff-4),rail(S.taff+4,o)+(S.gaff.clear??7)-1]
-    return [cloth(key+'mizzen',[[gaffEnd[0]+.8,gaffEnd[1]-.9],[gaffAt[0],gaffAt[1]-.6],[gaffAt[0],foot],end],{bulge:1.2}),many(span(foot+2,gaffAt[1]-1.5,1.8).map(z=>[[mizzen.x-1.3,z],[mizzen.x+.5,z+.1]]),{w:.8,c:ROPE}),many(span(.05,.95,.06).map(t=>{const p=between(gaffAt,gaffEnd,t);return [[p[0]-.1,p[1]+.4],[p[0]+.15,p[1]-.8]]}),{w:.5,c:'#efe6cf'}),[.4,.65,.9].map((q,i)=>rope(between(gaffAt,gaffEnd,q),[mizzen.x-(18-i*4),foot+7+i*8],.45))]
+    const foot=rail(driver.x-4,o)+(S.gaff.clear??7),end=[Math.max(gaffEnd[0]-2,S.taff-4),rail(S.taff+4,o)+(S.gaff.clear??7)-1]
+    return [cloth(key+'mizzen',[[gaffEnd[0]+.8,gaffEnd[1]-.9],[gaffAt[0],gaffAt[1]-.6],[gaffAt[0],foot],end],{bulge:1.2}),many(span(foot+2,gaffAt[1]-1.5,1.8).map(z=>[[driver.x-1.3,z],[driver.x+.5,z+.1]]),{w:.8,c:ROPE}),many(span(.05,.95,.06).map(t=>{const p=between(gaffAt,gaffEnd,t);return [[p[0]-.1,p[1]+.4],[p[0]+.15,p[1]-.8]]}),{w:.5,c:'#efe6cf'}),[.4,.65,.9].map((q,i)=>rope(between(gaffAt,gaffEnd,q),[driver.x-(18-i*4),foot+7+i*8],.45))]
   }
-  const gaff=()=>[S.gaff.tail?pole([gaffAt[0]+S.gaff.tail*Math.cos(S.gaff.up),gaffAt[1]-S.gaff.tail*Math.sin(S.gaff.up)],gaffAt,S.gaff.thick*.8,S.gaff.thick,'#6b4a2b'):'',pole(gaffAt,gaffEnd,S.gaff.thick,S.gaff.thick*.6,'#6b4a2b'),rope(gaffEnd,[mizzen.x,mizzen.cap],.8),rope(between(gaffEnd,gaffAt,.45),[mizzen.x,mizzen.cap-1],.8)]
+  const gaff=o=>[S.gaff.boom?(z=>pole([driver.x-1,z],[driver.x-1-S.gaff.boom.feet,z+(S.gaff.boom.rise??1.5)],S.gaff.boom.thick,S.gaff.boom.thick*.7,'#6b4a2b'))(rail(driver.x-4,o)+(S.gaff.clear??7)-1):'',S.gaff.tail?pole([gaffAt[0]+S.gaff.tail*Math.cos(S.gaff.up),gaffAt[1]-S.gaff.tail*Math.sin(S.gaff.up)],gaffAt,S.gaff.thick*.8,S.gaff.thick,'#6b4a2b'):'',pole(gaffAt,gaffEnd,S.gaff.thick,S.gaff.thick*.6,'#6b4a2b'),rope(gaffEnd,[driver.x,driver.cap],.8),rope(between(gaffEnd,gaffAt,.45),[driver.x,driver.cap-1],.8)]
   const jib=(key,o)=>{const a=[fore.x+5,fore.topTree-8],b=[boomEnd[0]-4,boomEnd[1]+1.4],c=[fore.x+15,rail(S.length-6,o)+14];return [triangle(key+'jib',a,b,c),many(span(.03,.97,.04).map(t=>{const p=between(a,b,t);return [[p[0]-.1,p[1]-.25],[p[0]+.4,p[1]+.25]]}),{w:.6,c:ROPE}),tackle(c,[fore.x+6,rail(fore.x+6,o)+1],2,.3)]}
   const staysail=(key,o)=>{const a=[fore.x+4,fore.tree+(fore.topTree-fore.tree)*.55],b=[onSprit(s.low.feet*.9)[0],onSprit(s.low.feet*.9)[1]+3],c=[fore.x+9,rail(S.length-6,o)+9];return [triangle(key+'stay',a,b,c),many(span(.03,.97,.05).map(t=>{const p=between(a,b,t);return [[p[0]-.1,p[1]-.25],[p[0]+.4,p[1]+.25]]}),{w:.6,c:ROPE}),tackle(c,[fore.x+3,rail(fore.x+3,o)+1],2,.3)]}
   const sprit=()=>{
