@@ -22,4 +22,4 @@ export const navalPlanes=[
   ['jake',['Aichi E13A (Jake)'],['Seaplane of battleships and cruisers','Wasserflugzeug der Schlachtschiffe und Kreuzer'],'japan','leyte']
 ]
 /** The cities of src/cityView.js. */
-export const cities=[['rome',['Rome','Rom'],['Ancient Rome, building by building','Das antike Rom, Gebäude für Gebäude']],['athens',['Athens','Athen'],['Ancient Athens, building by building','Das antike Athen, Gebäude für Gebäude']]]
+export const cities=[['rome',['Rome','Rom'],['Ancient Rome, building by building','Das antike Rom, Gebäude für Gebäude']],['athens',['Athens','Athen'],['Ancient Athens, building by building','Das antike Athen, Gebäude für Gebäude']],['paris',['Paris','Paris'],['Paris from 1610 to 1789, building by building','Paris von 1610 bis 1789, Gebäude für Gebäude']]]
