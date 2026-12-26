@@ -26,13 +26,13 @@ const places=[
   [['Africa','Afrika'],20,2,1.7],[['Way to India','Weg nach Indien'],52,28,2.6],[['South-east Asia and Australia','Südostasien und Australien'],122,-9,2],[['Pacific','Pazifik'],190,18,1.3]
 ]
 // The groups of the overview, in its order.
-export const views=[['aircraft','Aircraft as models','Flugzeuge als Modelle'],['airlines','Airlines','Fluglinien'],['makers','Makers','Hersteller']]
+export const views=[['aircraft','Aircraft as models','Flugzeuge als Modelle'],['pioneers','Pioneers and records','Pioniere und Rekorde'],['airlines','Airlines','Fluglinien'],['makers','Makers','Hersteller']]
 export const pageLink=id=>'#history?area=ă&aviation='+id
 export const nameOf=(thing,german=language==='de')=>german&&thing.german||thing.name
 
 let desk,arrive
 const arrived=new Promise(done=>{arrive=done})
-/** Opens the overview once the map stands: 'aircraft', 'airlines', 'makers' or the id of an aircraft, maker or airline. */
+/** Opens the overview once the map stands: 'aircraft', 'pioneers', 'airlines', 'makers' or the id of an aircraft, person, maker or airline. */
 export async function openAviation(start){
   await Promise.race([arrived,new Promise(done=>setTimeout(done,20000))])
   return desk?.overview(start)

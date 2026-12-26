@@ -2,13 +2,14 @@ import {createElement,ChevronLeft,ChevronRight,LayoutGrid,MapPin,Rotate3d,X} fro
 import {language} from './i18n.js'
 import {personPage} from './personPage.js'
 import {backButton,goBack,leaving} from './trail.js'
+import {portrait} from './explorers.js'
 import {nameOf,views} from './aviationMap.js'
-import {craft,craftBy,craftOf,craftPicture,firmOf,firms} from './aviationData.js'
+import {craft,craftBy,craftOf,craftPicture,crewOf,firmOf,firms,people,personOf} from './aviationData.js'
 import './ordersOverview.css'
 import './raidsOverview.css'
 import './aviationOverview.css'
 
-// The aircraft from Lilienthal to the clippers as models, their makers and the first airlines, with a page for each.
+// The aircraft from Lilienthal to the clippers as models, the pioneers, the makers and the first airlines, with a page for each.
 const t=(en,de)=>language==='de'?de:en
 const make=(tag,name='',...parts)=>{
   const el=document.createElement(tag)
@@ -19,7 +20,7 @@ const make=(tag,name='',...parts)=>{
 const press=(name,run,...parts)=>Object.assign(make('button',name,...parts),{type:'button',onclick:run})
 const link=(text,href)=>Object.assign(make('a','',text+' ↗︎'),{href,target:'_blank',rel:'noopener'})
 const number=n=>n.toLocaleString(language==='de'?'de':'en'),metres=n=>number(n)+' m'
-const groups=[['P','Pioneers and experiments','Pioniere und Versuche'],['L','Airliners on wheels','Verkehrsflugzeuge auf Rädern'],['S','Flying boats','Flugboote']]
+const groups=[['P','Pioneers and experiments','Pioniere und Versuche'],['R','Record flights','Rekordflüge'],['L','Airliners on wheels','Verkehrsflugzeuge auf Rädern'],['S','Flying boats','Flugboote']]
 const eventLink=event=>'#history?event='+encodeURIComponent(event)
 const yearsOf=f=>language==='de'&&f.jahre||f.years
 const image=(p,alt='')=>Object.assign(make('img'),{src:craftPicture(p.id),alt,loading:'lazy',width:528,height:352})
@@ -36,7 +37,7 @@ export function openAviationOverview(root,{visit},start='aircraft'){
   tabs.setAttribute('role','group')
   tabs.setAttribute('aria-label',t('View','Ansicht'))
   total.setAttribute('role','status')
-  const walls={aircraft:hangar,airlines:()=>wall('A'),makers:()=>wall('M')}
+  const walls={aircraft:hangar,pioneers:crew,airlines:()=>wall('A'),makers:()=>wall('M')}
   for(const [id,...names] of views)tabs.append(Object.assign(press('',()=>{leaving();scrolled=0;choose(id)},t(...names)),{value:id}))
   const steps=[press('',()=>step(-1),createElement(ChevronLeft),make('span')),press('onMap',()=>{leaving();el.close();visit({...open,span:yearSpan(open)})},createElement(MapPin),t('Show on the map','Auf der Karte zeigen')),press('',()=>step(1),make('span'),createElement(ChevronRight))]
   foot.append(...steps)
@@ -68,23 +69,29 @@ export function openAviationOverview(root,{visit},start='aircraft'){
         return press('firmTile',()=>visitPage(f),make('span','firmYears',yearsOf(f)),make('strong','',nameOf(f)),make('small','',t(...f.land)),own.length>0&&make('span','firmCraft',...own.slice(0,4).map(p=>image(p))))
       }))]
   }
+  const flownBy=p=>p.craft.map(craftOf)
+  function crew(){
+    total.textContent=t(`${people.length} pages`,`${people.length} Seiten`)
+    return [make('p','overviewLead',t('Men and women who dared to be the first, in the order of their great flights. Several paid with their lives.','Männer und Frauen, die sich als Erste trauten, in der Reihenfolge ihrer großen Flüge. Mehrere bezahlten mit dem Leben.')),
+      make('div','firmTiles',...people.map(p=>press('firmTile',()=>visitPage(p),make('span','firmYears',String(p.year)),make('strong','',nameOf(p)),make('small','',t(...p.land)),p.craft.length>0&&make('span','firmCraft',...flownBy(p).map(c=>image(c))))))]
+  }
   function quiet(){stage?.dispose();stage=null;turn++}
   const visitPage=what=>{leaving();page(what)}
-  const page=what=>(craftOf(what.id)?planePage:firmPage)(what)
-  const order=()=>craftOf(open.id)?groups.flatMap(([g])=>craft.filter(p=>p.group===g).sort((a,b)=>a.year-b.year)):firms.filter(f=>f.kind===open.kind)
+  const page=what=>(craftOf(what.id)?planePage:what.kind==='P'?crewPage:firmPage)(what)
+  const order=()=>craftOf(open.id)?groups.flatMap(([g])=>craft.filter(p=>p.group===g).sort((a,b)=>a.year-b.year)):open.kind==='P'?people:firms.filter(f=>f.kind===open.kind)
   function show(what,about){
     quiet()
     if(!open)scrolled=body.scrollTop
     // Its list is the one the way back leads to.
-    const own=craftOf(what.id)?'aircraft':what.kind==='A'?'airlines':'makers'
+    const own=craftOf(what.id)?'aircraft':what.kind==='P'?'pioneers':what.kind==='A'?'airlines':'makers'
     if(own!==view){view=own;scrolled=0}
     open=what
     body.replaceChildren(about)
     body.scrollTop=0
     tabs.hidden=true
     back.hidden=foot.hidden=false
-    backText.textContent=view==='aircraft'?t('All aircraft','Alle Flugzeuge'):view==='airlines'?t('All airlines','Alle Fluglinien'):t('All makers','Alle Hersteller')
-    steps[1].hidden=view==='aircraft'
+    backText.textContent=view==='aircraft'?t('All aircraft','Alle Flugzeuge'):view==='pioneers'?t('All pioneers','Alle Pioniere'):view==='airlines'?t('All airlines','Alle Fluglinien'):t('All makers','Alle Hersteller')
+    steps[1].hidden=view==='aircraft'||view==='pioneers'
     heading.textContent='';total.textContent=t('Early aviation','Frühe Luftfahrt')
     const all=order(),place=all.indexOf(what)
     for(const [b,by] of [[steps[0],-1],[steps[2],1]]){
@@ -94,16 +101,17 @@ export function openAviationOverview(root,{visit},start='aircraft'){
     body.focus({preventScroll:true})
   }
   const moment=what=>what.event&&Object.assign(make('a','momentLink',what.event.slice(0,4)+' · '+t('Its moment in history','Der Moment in der Geschichte')),{href:eventLink(what.event)})
-  const journey=p=>p.trip&&Object.assign(make('a','momentLink',t('Earhart’s last flight in 1937','Earharts letzter Flug 1937')),{href:'#'+p.trip})
+  const journey=p=>p.trip&&Object.assign(make('a','momentLink',t('Follow the flight stop by stop','Den Flug Station für Station verfolgen')),{href:'#forster?route='+p.trip})
   const chips=list=>make('div','raidCraft',...list.map(p=>press('',()=>visitPage(p),image(p),make('span','',nameOf(p)))))
   function planePage(p){
     const host=make('div','planeStage',image(p,t(`Model of the ${p.name}`,`Modell: ${nameOf(p)}`))),hint=make('figcaption','',createElement(Rotate3d),t('Drag to turn, scroll or pinch to come closer.','Ziehen zum Drehen, scrollen oder zwei Finger zum Heranholen.'))
-    const about=make('div','personPage orderPage planePage'),makers=p.firms.map(firmOf)
+    const about=make('div','personPage orderPage planePage'),makers=p.firms.map(firmOf),flyers=crewOf(p.id)
     hint.hidden=true
     about.append(...personPage({portrait:[host,hint],dates:`${p.year} · ${t(...p.role)}`,name:nameOf(p),text:t(...p.text),
       facts:[p.seats&&[t('Passengers','Fahrgäste'),(p.seats>1?t('up to ','bis '):'')+p.seats],p.span&&[t('Wing span','Spannweite'),metres(p.span)],p.length&&[t('Length','Länge'),metres(p.length)],p.engine&&[t('Engines','Motoren'),t(...p.engine)],
         p.speed&&[t('Speed','Geschwindigkeit'),t('about ','etwa ')+number(p.speed)+' km/h'],Number(p.range)>0&&[t('Range','Reichweite'),t('about ','etwa ')+number(p.range)+' km'],p.built&&[t('Built','Gebaut'),t(...p.built)]].filter(Boolean),
       extra:[(p.event||p.trip)&&make('section','momentRow',...[moment(p),journey(p)].filter(Boolean)),
+        flyers.length&&make('section','',make('h3','',t('Flown by','Geflogen von')),make('div','planeRaids',...flyers.map(f=>press('',()=>visitPage(f),make('strong','',nameOf(f)),make('small','',String(f.year)))))),
         makers.length&&make('section','',make('h3','',t('Makers and airlines','Hersteller und Fluglinien')),make('div','planeRaids',...makers.map(f=>press('',()=>visitPage(f),make('strong','',nameOf(f)),make('small','',f.kind==='M'?t('Maker','Hersteller'):t('Airline','Fluglinie'))))))].filter(Boolean),
       links:p.links.map(([name,url])=>link(name,url))}))
     show(p,about)
@@ -121,6 +129,13 @@ export function openAviationOverview(root,{visit},start='aircraft'){
       extra:[f.event&&make('section','momentRow',moment(f)),own.length&&make('section','',make('h3','',f.kind==='M'?t('Its aircraft','Ihre Flugzeuge'):t('Aircraft it flew','Flugzeuge der Linie')),chips(own))].filter(Boolean),
       links:f.links.map(([name,url])=>link(name,url))}))
     show(f,about)
+  }
+  function crewPage(p){
+    const own=flownBy(p),about=make('div','personPage orderPage firmPage')
+    about.append(...personPage({portrait:p.trip?portrait(p.trip):own.length?[press('firmCover',()=>visitPage(own[0]),image(own[0],nameOf(own[0]))),make('figcaption','',nameOf(own[0]))]:[make('div','firmSign',nameOf(p))],dates:[p.lives,t(...p.land)].filter(Boolean).join(' · '),name:nameOf(p),text:t(...p.text),
+      extra:[make('section','momentRow',...[moment(p),journey(p)].filter(Boolean)),own.length&&make('section','',make('h3','',t('Aircraft','Flugzeuge')),chips(own))].filter(Boolean),
+      links:p.links.map(([name,url])=>link(name,url))}))
+    show(p,about)
   }
   const step=by=>{const all=order(),next=all[all.indexOf(open)+by];if(next)page(next)}
   el.onkeydown=e=>{
@@ -141,7 +156,7 @@ export function openAviationOverview(root,{visit},start='aircraft'){
   else if(walls[start])view=start
   choose(view)
   el.showModal()
-  const wanted=start.view?start.open:start,first=craftOf(wanted)||firmOf(wanted)
+  const wanted=start.view?start.open:start,first=craftOf(wanted)||firmOf(wanted)||personOf(wanted)
   body.scrollTop=scrolled
   if(first)page(first)
   else el.focus()

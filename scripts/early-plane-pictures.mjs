@@ -32,7 +32,7 @@ async function worker(){
   }
 }
 // Places on the cover: aircraft, metres to the right, up and towards the viewer.
-const formation=[['b314',21,9,-24],['dox',-21,1,-6],['hp42',29,-9,4],['ju52',-29,-14,12],['dc3',2,-13,10],['f7',4,17,-30],['empire',-34,18,-40],['f13',-9,-5,26],['bleriot',15,-13.5,30],['wright',8,-2.5,30],['lilienthal',35,8,30]]
+const formation=[['b314',21,9,-24],['dox',-21,1,-6],['hp42',29,-9,4],['ju52',-29,-14,12],['dc3',2,-13,10],['f7',4,17,-30],['empire',-34,18,-40],['f13',-9,-5,26],['bleriot',15,-13.5,30],['wright',8,-2.5,30],['spirit',-2,6.5,28],['lilienthal',35,8,30]]
 async function group(){
   const page=await browser.newPage()
   page.on('pageerror',e=>console.error(e.message))
