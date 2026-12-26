@@ -9,6 +9,7 @@ import {ateliers} from './ateliers/index.js'
 import {personPage} from './personPage.js'
 import recordings from './pieces.json'
 import './art.css'
+import {locate} from './files.js'
 
 const t=(en,de)=>language==='de'?de:en
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ß','ss')
@@ -183,7 +184,7 @@ export function createArt(leave){
   function listen(id){
     const piece=recordings.find(p=>p.id===id)
     if(!piece)return
-    const audio=Object.assign(make('audio'),{controls:true,preload:'none',src:'./music/'+(piece.file||piece.id+'.mp3')})
+    const audio=Object.assign(make('audio'),{controls:true,preload:'none',src:locate('./music/'+(piece.file||piece.id+'.mp3'))})
     audio.setAttribute('aria-label',t(...piece.name))
     // One sound at a time: the background music and other recordings stop.
     audio.onplay=()=>{

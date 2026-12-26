@@ -1,8 +1,9 @@
-import {readdir,readFile,writeFile} from 'node:fs/promises'
+import {createHash} from 'node:crypto'
+import {readdir,readFile,rm,writeFile} from 'node:fs/promises'
 import {join} from 'node:path'
 import {promisify} from 'node:util'
 import {gzip} from 'node:zlib'
-import {packable} from './src/files.js'
+import {movable,packable} from './src/files.js'
 
 const pack=promisify(gzip)
 // Packs the data files in the build, so that the website stays under the 1 GB of GitHub Pages and the apps need less
@@ -16,12 +17,41 @@ export async function packFolder(folder){
     }
   }))
 }
-let out
+// The files that may lie on the second website, each with a hash of its content.
+export async function movables(folder){
+  const found={}
+  for(const file of (await readdir(folder,{recursive:true})).filter(file=>movable.test(file)).sort())
+    found[file]=createHash('sha1').update(await readFile(join(folder,file))).digest('hex')
+  return found
+}
+// Which files the second website lacks or holds in another version. They stay on the main one until it has caught up.
+export const missing=(files,there)=>Object.keys(files).filter(file=>files[file]!==there[file])
+// Only the published website sets MEDIA_SITE. The apps carry all files themselves.
+async function second(site,folder){
+  if(!site)return null
+  const files=await movables(folder)
+  let there={}
+  try{
+    const response=await fetch(site+'index.json',{cache:'no-store',signal:AbortSignal.timeout(20000)})
+    if(!response.ok)throw Error('status '+response.status)
+    there=(await response.json()).files
+  }catch(error){console.warn('The second website is not used:',error.message)}
+  const here=missing(files,there)
+  console.log(`${Object.keys(files).length-here.length} files from ${site}, ${here.length} stay here`)
+  return here.length<Object.keys(files).length?{site,here,gone:Object.keys(files).filter(file=>!here.includes(file))}:null
+}
+let out,media
 export default {
   plugins:[{
     name:'pack-data',apply:'build',
-    config:()=>({define:{__PACKED__:'true'}}),
+    async config(){
+      media=await second(process.env.MEDIA_SITE,'public')
+      return {define:{__PACKED__:'true',...media&&{__MEDIA__:JSON.stringify({site:media.site,here:media.here})}}}
+    },
     configResolved(config){out=join(config.root,config.build.outDir)},
-    closeBundle:()=>packFolder(out)
+    async closeBundle(){
+      if(media)await Promise.all(media.gone.map(file=>rm(join(out,file))))
+      await packFolder(out)
+    }
   }]
 }

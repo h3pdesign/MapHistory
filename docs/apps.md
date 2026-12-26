@@ -4,6 +4,8 @@ All apps use the data of the website and work offline.
 
 `npm run build` packs the data files (JSON, GeoJSON, elevation grids and databases) with gzip under their usual names, because GitHub Pages allows 1 GB for a website. `public` keeps the plain files. `src/files.js` unpacks them in the website and in the Mac, iPhone, iPad and Vision Pro apps, so every module takes its `fetch` from there. Apple Watch reads the plain files.
 
+The published website loads the relief pictures (`public/earth`) and the music (`public/music`) from a second website, [MapHistory-media](https://github.com/h3pdesign/MapHistory-media). The files stay in this repository, and `scripts/media-site.mjs` puts that website together. When `pages.yml` builds the main website, `vite.config.js` compares both and leaves out what the second one holds in the same version, so new files work at once. Code that sets the address of such a file itself passes it through `locate` in `src/files.js`; `fetch` from there does so already. The apps carry all files themselves.
+
 ## Mac app
 
 The Mac app opens on the same start page as the website and has a house button for it in its toolbar. The Back button beside it (⌘[) returns to the view before.
