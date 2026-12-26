@@ -134,7 +134,12 @@ const openers={
       pick('historyArea','ģ')
       return atlas.openHistorians(query(link).get('historians')||'cards')
     }
-    if(query(link).has('years'))return atlas.openYears(area,...query(link).get('years').split('-').map(Number),query(link).get('at'))
+    if(query(link).has('lineage')){
+      pick('historyArea',area)
+      return (await import('./lineage.js')).openLineage($('atlas'),area,query(link).get('lineage')||'cards')
+    }
+    // Years before Christ have a minus, as in -44--31.
+    if(query(link).has('years'))return atlas.openYears(area,...query(link).get('years').match(/^(-?\d+)-(-?\d+)$/)?.slice(1).map(Number)||[],query(link).get('at'))
     if(area){
       $('historySearch').value=words||''
       pick('historyArea',area)

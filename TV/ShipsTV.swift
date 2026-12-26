@@ -10,11 +10,11 @@ struct ShipsTV: View {
     private var tr:Lang {Lang(de:de)}
 
     var body: some View {
-        let open=wall.current != nil || wall.detail
+        let open=wall.current != nil || wall.detail != nil
         ZStack {
             // The wall stays below an open page, so that it stands where it was.
             overview.opacity(open ? 0:1).disabled(open).accessibilityHidden(open)
-            if wall.detail,let data=ResolutionData.shared {ResolutionPage(data:data,tr:tr) {wall.detail=false}}
+            if let data=wall.detail.flatMap(ShipDetail.of) {ShipDetailPage(data:data,tr:tr) {wall.detail=nil}}
             else if let ship=wall.current {ShipPage(ship:ship,wall:wall,tr:tr) {pages.open($0)}}
         }
         .foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
@@ -47,18 +47,22 @@ struct ShipsTV: View {
                     if wall.ready,wall.found.isEmpty {
                         Text(tr("No ship matches. Try fewer filters.","Kein Schiff passt dazu. Versuchen Sie es mit weniger Filtern.")).font(.copy).foregroundStyle(Color.quiet).padding(.top,40)
                     }
-                    if wall.query.isEmpty,wall.kind.isEmpty,wall.country.isEmpty,let special=ResolutionData.shared {
-                        Button {wall.detail=true} label: {
-                            HStack(spacing:30) {
-                                Color.tint.frame(width:330,height:200).overlay {DrawingImage(file:"ships/resolution-cover.webp",size:960,ground:.clear).scaleEffect(1.1)}.clipped()
-                                VStack(alignment:.leading,spacing:8) {
-                                    Text(tr("Special","Spezial")).font(.caption24).foregroundStyle(Color.accent)
-                                    Text(tr(special.title)).font(.story(36))
-                                    Text(tr(special.text)).font(.copy).foregroundStyle(Color.quiet).multilineTextAlignment(.leading)
-                                }
-                                Spacer(minLength:0)
+                    if wall.query.isEmpty,wall.kind.isEmpty,wall.country.isEmpty {
+                        LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:28,alignment:.top),count:3),alignment:.leading,spacing:28) {
+                            ForEach(ShipDetail.all) { special in
+                                Button {wall.detail=special.id} label: {
+                                    HStack(spacing:20) {
+                                        Color.tint.frame(width:190,height:230).overlay {DrawingImage(file:special.cover,size:960,ground:.clear).scaleEffect(1.1)}.clipped()
+                                        VStack(alignment:.leading,spacing:8) {
+                                            Text(tr("Special","Spezial")).font(.caption24).foregroundStyle(Color.accent)
+                                            Text(tr(special.title)).font(.story(28)).lineLimit(2)
+                                            Text(tr(special.text)).font(.system(size:20)).foregroundStyle(Color.quiet).multilineTextAlignment(.leading)
+                                        }.padding(.vertical,8)
+                                        Spacer(minLength:0)
+                                    }.frame(height:230)
+                                }.buttonStyle(CoverButton()).accessibilityIdentifier("shipSpecial "+special.id)
                             }
-                        }.buttonStyle(CoverButton()).padding(.horizontal,90).padding(.top,14).accessibilityIdentifier("shipSpecial")
+                        }.padding(.horizontal,90).padding(.top,14)
                     }
                     LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:28,alignment:.top),count:5),alignment:.leading,spacing:28) {
                         ForEach(wall.found) { ship in
@@ -182,8 +186,8 @@ private struct ShipPage: View {
     @ViewBuilder private var text:some View {
         Text(ship.sort(tr)+" · "+tr(ShipData.shared?.country(ship.country) ?? [""])).font(.caption24).foregroundStyle(Color.accent)
         Text(tr(ship.name)).font(.story(46)).fixedSize(horizontal:false,vertical:true).accessibilityIdentifier("shipName")
-        if ship.id=="resolution",let special=ResolutionData.shared {
-            Button {wall.detail=true} label: {Label(tr(special.title),systemImage:"ruler")}.buttonStyle(.tv(.prominent)).accessibilityIdentifier("shipDetail")
+        if let special=ShipDetail.of(ship.id) {
+            Button {wall.detail=special.id} label: {Label(tr(special.title),systemImage:"ruler")}.buttonStyle(.tv(.prominent)).accessibilityIdentifier("shipDetail")
         }
         ForEach([ship.story,ship.about].compactMap { $0 },id:\.self) { words in
             Text(tr(words)).font(.system(size:27)).lineSpacing(5).fixedSize(horizontal:false,vertical:true)

@@ -31,13 +31,14 @@ INDEX,NOTES = 2048,64
 # æ history of Australia, â Vietnam War with Laos and Cambodia,
 # ŕ Gothic War in Italy with Felix Dahn's novel Ein Kampf um Rom,
 # ý National Socialism and Communism,
-# ŵ Goethe, Schiller and their circle,
+# ŵ Goethe, Schiller and their circle, ą Enlightenment,
 # œ culture and art, ŝ German inventors and industrialists, ŷ world's fairs,
 # ŧ steam engine, đ diesel engine, ř rockets, ĝ wars between Denmark and Sweden, ā Easter Island, ĥ St Helena,
 # ħ Hawaii, ţ Tahiti and the Society Islands, ð Norse Iceland and Greenland, ď Danish and Brandenburg colonies, ē East India Company,
 # ŏ Moon missions and early space flight, ģ Greek and Roman historians.
+# ŭ U-boats in both World Wars.
 # þ Norse sagas. Þ is no region but marks what only a saga tells.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâýŵœŝŷŧđřāĥħţðďĝēŕþÞŏģ'
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâýŵœŝŷŧđřāĥħţðďĝēŕþÞŏŭąģ'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -139,6 +140,8 @@ ANTARCTIC='resolution mawson bellingshausen weddell biscoe durville wilkes ross-
 AFRICAN='battuta bruce park livingstone caillie lander barth burton-speke speke baker tinne rohlfs nachtigal stanley brazza serpapinto teleki musa pombeiros clapperton livingstone-last schweinfurth cameron'.split()
 RUSSIAN='nikitin dezhnev bering russland bellingshausen toll vilkitsky hedin-1899 jenkinson olearius poyarkov milescu benyovszky krusenstern kotzebue przhevalsky marsden mannerheim yermak kodayu'.split()
 SILKROAD='changchun carpini rubruck polo sauma polo-return battuta-steppe odoric schiltberger clavijo jenkinson battuta-china'.split()
+# Roman expeditions also belong to the peoples they reached.
+ROMAN={'roman-petronius':'F','roman-nile':'F','roman-balbus':'F','roman-agisymba':'F','roman-taprobane':'J','roman-muziris':'J','roman-seres':'C','roman-china':'C','roman-cattigara':'y'}
 with sqlite3.connect((root/'public/expeditions/expeditions.sqlite').as_uri()+'?mode=ro',uri=True) as archive:
     for key,year,dates,people,en,de,url,x,y,place,ort,note,detail in archive.execute("""
         SELECT id,start_year,dates,people,title_en,title_de,expeditions.source,longitude,latitude,name_en,name_de,description_en,description_de
@@ -150,7 +153,7 @@ with sqlite3.connect((root/'public/expeditions/expeditions.sqlite').as_uri()+'?m
             +'a'*(key in ARCTIC)+'s'*(key in ANTARCTIC)\
             +'r'*(key in RUSSIAN)+'K'*(key in SILKROAD or key.startswith('hedin-'))\
             +'C'*(key in ('hedin-1893','hedin-1899','hedin-1905','odoric','gois','grueber','milescu','garnier','przhevalsky','mannerheim','maillart','yijing','ennin','battuta-china','xavier','stein','pekingparis','croisiere'))+'4J'*(key=='hedin-1905')\
-            +'J'*(key in ('fitch','coryat','dellavalle','andrade','ganying','yijing','battuta-china','xavier'))+'ö'*(key in ('champlain','vancouver','hearne','mackenzie-1789','thompson','franklin-1819'))+'î'*(key=='novara')
+            +'J'*(key in ('fitch','coryat','dellavalle','andrade','ganying','yijing','battuta-china','xavier'))+'ö'*(key in ('champlain','vancouver','hearne','mackenzie-1789','thompson','franklin-1819'))+'î'*(key=='novara')+'R'*key.startswith('roman-')+ROMAN.get(key,'')
         events.append((year,int(dates.startswith('c.')),groups,'x',1,x,y,place,ort,people+' · '+en,people+' · '+de,note,detail,url,'',key,None))
 # The Napoleonic map covers Europe and the campaign in Egypt and Syria.
 for i,r in enumerate(events):
@@ -555,6 +558,15 @@ circle=re.compile(r"\bGoethe|\bSchiller\b|\bHerder\b|\bWieland\b|\bLessing\b|\bM
 for i,r in enumerate(events):
     if 'ŵ' not in r[2] and 1749<=r[0]<=1832 and r[3]!='x' and '9' not in r[2] and circle.search(r[9]+' '+r[11]):
         events[i]=(*r[:2],r[2]+'ŵ',*r[3:])
+# The Enlightenment in all themes: events of 1687 to 1804 that name one of its people or subjects.
+reason=re.compile(r"\bEnlightenment\b|\benlightened\b|\bIsaac Newton|\bNewton[’']s\b|\bJohn Locke|\bLocke[’']s\b|\bLeibniz\b|\bThomasius\b|\bChristian Wolff|\bGottsched\b|\bLessing\b|\bMendelssohn[’']s\b|\bMoses Mendelssohn|\bImmanuel Kant|\bKant[’']s\b|\bWinckelmann|\bMontesquieu|\bVoltaire|\bDiderot|\bd’Alembert|\bRousseau|\bEncyclopédie|\bBuffon\b|\bCondorcet|\bLavoisier|\bTurgot|\bOlympe de Gouges|\bMaupertuis|\bDavid Hume|\bAdam Smith|\bGibbon\b|\bPriestley|\bWollstonecraft|\bEquiano|\bHerschel\b|\bEuler\b|\bHaller\b|\bLinnaeus|\bLomonosov|\bRadishchev|\bHolberg\b|\bStruensee|\bBeccaria|\bVico[’']s\b|\bPombal\b|\bBenjamin Franklin|\bFranklin[’']s\b|\bThomas Paine|\bPhillis Wheatley|\bPestalozzi")
+reason_too={'Declaration of Independence','Joseph II grants toleration','Declaration of the Rights of Man and of the Citizen','The Constitution','Catherine’s Legislative Commission','The pope dissolves the Jesuits','University of Göttingen opens','University of Halle','British Museum opens',
+    'Lisbon earthquake','Danish peasants become free','John Peter Zenger is acquitted','Anna Göldi is executed as a witch','Denmark decides to end its slave trade',
+    'Radishchev’s Journey','Olympe de Gouges and Madame Roland are executed','Catherine the Great takes power','Goethe and Moritz in Rome'}
+assert reason_too<={r[9] for r in events},reason_too-{r[9] for r in events}
+for i,r in enumerate(events):
+    if 'ą' not in r[2] and 1687<=r[0]<=1804 and r[3]!='x' and '9' not in r[2] and (r[9] in reason_too or reason.search(r[9]+' '+r[11])):
+        events[i]=(*r[:2],r[2]+'ą',*r[3:])
 # European colonies in all themes: the expansion of Spain, Portugal, the Netherlands and Britain overseas, without the campaigns of the American War
 # of Independence, and events anywhere from 1415 that name colonies, their conquest or their end.
 settled=re.compile(r"\b[Cc]olon(?:y|ies|ial\w*|is\w+)\b|\b[Pp]rotectorate\b|\bNew France\b|\bNew Sweden\b|\bRussian America\b|\bSaint-Domingue\b|\bDanish West Indies\b|\bTranquebar\b|\bGerman (?:East|South West) Africa\b|\bIndochina\b")

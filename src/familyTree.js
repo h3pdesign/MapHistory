@@ -3,7 +3,7 @@
 //   throneTree(throne)      all rulers of a throne, joined by the people between them
 //   familyOf(people,id)     ancestors above a person, partners and children below
 // Both return {width,height,boxes,lines}. A box has the id of its person and its upper left corner x, y.
-// A line has points [x,y] and a kind: child, mother for descent through the mother, partner for a marriage
+// A line has points [x,y] and a kind: child, mother for descent through the mother, adopted, partner for a marriage
 // or bond for a couple known only from their children.
 export const box={width:196,height:60}
 const gap=16,row=102,shelf=1500
@@ -39,7 +39,7 @@ export function throneTree({tree}){
     const put=(part,left,top)=>{
       const own={id:part.node.id,x:left+part.x,y:top}
       boxes.push(own)
-      for(const kid of part.kids)lines.push(elbow(bottom(own),[left+kid.shift+kid.x+box.width/2,top+row],kid.node.mother?'mother':'child'))
+      for(const kid of part.kids)lines.push(elbow(bottom(own),[left+kid.shift+kid.x+box.width/2,top+row],['child','mother','adopted','partner'][+kid.node.mother||0]))
       for(const kid of part.kids)put(kid,left+kid.shift,top+row)
     }
     put(root,x-from,y)

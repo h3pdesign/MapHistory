@@ -267,7 +267,7 @@
 .lifeBody h4{margin:6px 0 0;font-size:12px;font-weight:640;color:var(--muted)}
 .lifeBody>small{font-size:11px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
 .lifeBody>small a,.lifeList a{color:inherit;font-size:11px}
-.lifeFaces{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));grid-auto-rows:max-content;gap:8px 4px;max-height:232px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.lifeFaces{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));grid-auto-rows:max-content;gap:8px 0;max-height:232px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
 #atlas .lifeFace.small{display:grid;justify-items:center;align-content:start;gap:3px;min-height:0;padding:0;border:0;background:none;font-size:10.5px;font-weight:500;line-height:1.15;text-align:center;overflow-wrap:anywhere}
 .lifeFace img{display:block;width:100%;max-height:150px;object-fit:cover;object-position:50% 20%;border-radius:10px;border-bottom:3px solid var(--tone);background:light-dark(#e9edeb,var(--sunken))}
 .lifeFace.small img{width:46px;height:46px;border:2px solid var(--tone);border-radius:50%}
@@ -285,3 +285,10 @@
 /* What only a saga tells stands apart from proven events: a dashed ring on the map, a line on the card. */
 #atlas .historyMarkers .saga{border:1.5px dashed #fff}
 .eventCard .sagaNote{margin:0 0 6px;color:light-dark(#8e2a7e,#e3a3d6);font-size:12px;font-weight:600}
+.uboatYears{--uboat-ships:light-dark(#a8322a,#e07a6e);--uboat-lost:light-dark(#1f5f6b,#62b1c0);margin:6px 0 12px}
+.uboatYears figcaption{font-size:12px}
+.uboatYears ol{display:flex;gap:3px;margin:4px 0 0;padding:0;list-style:none}
+.uboatYears li{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:78px;font-size:11px;line-height:1.3;font-variant-numeric:tabular-nums}
+.uboatYears b{font-weight:600}
+.uboatYears i{width:70%;max-width:24px;border-radius:3px 3px 0 0}
+.uboatYears span{width:100%;border-top:1px solid var(--line);color:var(--muted);text-align:center}

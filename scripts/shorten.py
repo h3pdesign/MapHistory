@@ -51,6 +51,8 @@ def head(words):
 def cut(name):
     """The short name, and whether a rule fitted that gives good words."""
     if len(name.split())<=LIMIT:return name,True
+    boat = re.match(r'U \d+(?= )',name)
+    if boat:return boat[0],True
     name = re.split(r' · |: |, | \(',name)[0]
     words = name.split()
     if len(words)<=LIMIT:return name,True

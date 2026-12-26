@@ -1,0 +1,902 @@
+# The shoguns of Japan and their families, for scripts/lineages.py. The format stands in its first lines.
+# Dates up to 1582 are Julian, later ones Gregorian. Days of birth and death come from Wikidata (CC0), compared with
+# Brinkley 1915 and the other sources by year. Where these disagree on the day, only the year is given.
+area: t
+title: The shoguns of Japan | Die Shōgune Japans
+lead: All 39 shoguns of the three shogunates from 1192 to 1868, and two princes who held the title in between, with their families and pictures. Generals of earlier times also bore the title for a single war. | Alle 39 Shōgune der drei Shōgunate von 1192 bis 1868 und zwei Prinzen, die den Titel dazwischen trugen, mit ihren Familien und Bildern. Auch frühere Feldherren führten den Titel, aber nur für einen Krieg.
+office: shogun | Shogun | Shōgun
+
+== kamakura | Kamakura shogunate | Kamakura-Shōgunat | #2f5b9c
+text: Minamoto no Yoritomo ruled from Kamakura. After his two sons the title went to boys of the Fujiwara and of the imperial house, while the Hōjō governed as regents. | Minamoto no Yoritomo herrschte von Kamakura aus. Nach seinen zwei Söhnen ging der Titel an Knaben der Fujiwara und des Kaiserhauses, während die Hōjō als Regenten regierten.
+
+[yoritomo] Minamoto no Yoritomo | Minamoto no Yoritomo | 源頼朝
+term: shogun 1192-08-21 to 1199-02-09
+born: 1147-05-09 | Atsuta, Owari | Atsuta, Owari
+died: 1199-02-09 | Kamakura | Kamakura
+father: yoshitomo
+partner: masako
+text: At thirteen he was exiled to Izu after his father’s defeat. Twenty years later he raised the warriors of the east, and his brothers destroyed the Taira for him. He built the first government of the warriors at Kamakura and drove his famous brother Yoshitsune to his death. He is said to have died after a fall from his horse. | Mit dreizehn wurde er nach der Niederlage seines Vaters nach Izu verbannt. Zwanzig Jahre später rief er die Krieger des Ostens zu den Waffen, und seine Brüder vernichteten für ihn die Taira. In Kamakura schuf er die erste Regierung der Krieger und trieb seinen berühmten Bruder Yoshitsune in den Tod. Er soll nach einem Sturz vom Pferd gestorben sein.
+fact: Mother | Mutter | Yura Gozen, daughter of the chief priest of Atsuta | Yura Gozen, Tochter des Oberpriesters von Atsuta
+source: Nippon.com, The Kamakura Shōguns | https://www.nippon.com/en/articles/-/18138
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: Minamoto no Yoritomo.jpg | Hanging scroll in Jingo-ji, Kyoto. By tradition it shows Yoritomo, but many scholars now see Ashikaga Tadayoshi in it. | Hängerolle im Jingo-ji, Kyōto. Nach der Überlieferung zeigt sie Yoritomo, viele Forscher sehen heute aber Ashikaga Tadayoshi darin.
+face: .47 .40 .42
+event: 1180 Yoritomo makes Kamakura his seat
+event: 1185 Stewards and constables for Yoritomo
+event: 1189 Yoshitsune’s death and the fall of Hiraizumi
+event: 1192 Yoritomo becomes shogun
+
+[yoriie] Minamoto no Yoriie | Minamoto no Yoriie | 源頼家
+term: shogun 1202 to 1203
+born: 1182-09-11 | Kamakura | Kamakura
+died: 1204-08-14 | Shuzen-ji, Izu | Shuzen-ji, Izu
+father: yoritomo
+mother: masako
+text: He led his house from 1199, but the court named him shogun only three years later, and a council of thirteen decided for him. When he fell ill in 1203, the Hōjō destroyed the family of his wife, the Hiki, and made him give way to his brother. A year later he was murdered at a temple in Izu. | Er führte sein Haus seit 1199, doch der Hof ernannte ihn erst drei Jahre später zum Shōgun, und ein Rat von dreizehn Männern entschied für ihn. Als er 1203 erkrankte, vernichteten die Hōjō die Familie seiner Frau, die Hiki, und zwangen ihn, seinem Bruder zu weichen. Ein Jahr später wurde er in einem Tempel in Izu ermordet.
+source: Nippon.com, The Kamakura Shōguns | https://www.nippon.com/en/articles/-/18138
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: Minamoto no Yoriie.jpg | Portrait in Kennin-ji, Kyoto, the temple he helped to found | Bildnis im Kennin-ji, Kyōto, dem Tempel, den er mitbegründete
+face: .46 .28 .4
+event: 1203 The Hōjō become regents
+
+[sanetomo] Minamoto no Sanetomo | Minamoto no Sanetomo | 源実朝
+term: shogun 1203 to 1219-02-13
+born: 1192-09-17 | Kamakura | Kamakura
+died: 1219-02-13 | Tsurugaoka Hachimangū, Kamakura | Tsurugaoka Hachimangū, Kamakura
+father: yoritomo
+mother: masako
+text: He became shogun at eleven and left the government to his mother and the Hōjō. His own field was poetry, which he studied by letter with Fujiwara no Teika. One of his poems stands in the One Hundred Poets. On the steps of the Hachiman shrine his nephew Kugyō, a son of Yoriie, killed him. He had no children, and the line of Yoritomo ended. | Mit elf wurde er Shōgun und überließ die Regierung seiner Mutter und den Hōjō. Sein Feld war die Dichtung, die er in Briefen bei Fujiwara no Teika lernte. Eines seiner Gedichte steht in den Hundert Dichtern. Auf den Stufen des Hachiman-Schreins tötete ihn sein Neffe Kugyō, ein Sohn Yoriies. Er hatte keine Kinder, und die Linie Yoritomos erlosch.
+source: Nippon.com, The Kamakura Shōguns | https://www.nippon.com/en/articles/-/18138
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: 源実朝 公家列影図.png | From a series of portraits of court nobles, Kamakura period | Aus einer Reihe von Bildnissen des Hofadels, Kamakura-Zeit
+face: .49 .22 .4
+event: 1203 The Hōjō become regents
+event: 1219 Murder of the last Minamoto shogun
+
+[yoritsune] Kujō Yoritsune | Kujō Yoritsune | 藤原頼経
+term: shogun 1226 to 1244
+born: 1218-02-12 | Kyoto | Kyōto
+died: 1256-09-01 | Kyoto | Kyōto
+father: michiie
+mother: rinshi
+partner: takenogosho
+text: The court refused to send an imperial prince, so the Hōjō fetched a Fujiwara boy of one year. Through his mother he descended from a sister of Yoritomo, and he married Yoriie’s daughter. When he grew up and gathered friends of his own, the regent had him resign for his son. In 1246 he was sent back to Kyoto. | Der Hof wollte keinen kaiserlichen Prinzen schicken, also holten die Hōjō einen einjährigen Knaben der Fujiwara. Über seine Mutter stammte er von einer Schwester Yoritomos ab, und er heiratete Yoriies Tochter. Als er erwachsen war und eigene Anhänger sammelte, ließ ihn der Regent zugunsten seines Sohnes abdanken. 1246 wurde er nach Kyōto zurückgeschickt.
+fact: Regents in his time | Regenten seiner Zeit | Hōjō Yasutoki, Hōjō Tsunetoki | Hōjō Yasutoki, Hōjō Tsunetoki
+source: Nippon.com, The Kamakura Shōguns | https://www.nippon.com/en/articles/-/18138
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: 神奈川縣鐮倉市明王院藏藤原賴經木像.jpg | Wooden statue in Myōō-in, Kamakura, a temple that he founded | Holzfigur im Myōō-in, Kamakura, einem Tempel, den er gründete
+face: .51 .22 .3
+event: 1232 Law of the warriors
+
+[yoritsugu] Kujō Yoritsugu | Kujō Yoritsugu | 藤原頼嗣
+term: shogun 1244 to 1252
+born: 1239-12-17 | Kamakura | Kamakura
+died: 1256-10-14 | Kyoto | Kyōto
+father: yoritsune
+text: He was four when his father had to step down for him. After a plot in which the regent Hōjō Tokiyori saw the hand of the Kujō family, he was deposed at twelve and sent to Kyoto. He died there at sixteen, a few weeks after his father. | Er war vier, als sein Vater für ihn abtreten musste. Nach einer Verschwörung, hinter der der Regent Hōjō Tokiyori die Familie Kujō sah, wurde er mit zwölf abgesetzt und nach Kyōto geschickt. Dort starb er mit sechzehn, wenige Wochen nach seinem Vater.
+fact: Mother | Mutter | Ōmiya-dono | Ōmiya-dono
+fact: Regents in his time | Regenten seiner Zeit | Hōjō Tsunetoki, Hōjō Tokiyori | Hōjō Tsunetoki, Hōjō Tokiyori
+source: Nippon.com, The Kamakura Shōguns | https://www.nippon.com/en/articles/-/18138
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+nopicture: No portrait with a free licence was found. | Es wurde kein Bildnis mit freier Lizenz gefunden.
+
+[munetaka] Prince Munetaka | Prinz Munetaka | 宗尊親王
+term: shogun 1252 to 1266
+born: 1242-12-15 | Kyoto | Kyōto
+died: 1274-09-02 | Kyoto | Kyōto
+father: gosaga
+text: With him the Hōjō at last had an imperial prince. He came to Kamakura at nine as the first of four princes in the office, wrote poetry and had no power. In 1266 he was accused of a plot and sent back to Kyoto. | Mit ihm hatten die Hōjō endlich einen kaiserlichen Prinzen. Er kam mit neun als erster von vier Prinzen in das Amt nach Kamakura, schrieb Gedichte und hatte keine Macht. 1266 warf man ihm eine Verschwörung vor und schickte ihn nach Kyōto zurück.
+fact: Mother | Mutter | Taira no Muneko | Taira no Muneko
+source: Nippon.com, The Kamakura Shōguns | https://www.nippon.com/en/articles/-/18138
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: Prince Munetaka.jpg | With one of his poems in a woodcut book of the 19th century. Not a likeness. | Mit einem seiner Gedichte in einem Holzschnittbuch des 19. Jahrhunderts. Kein Abbild nach dem Leben.
+face: .49 .84 .36
+event: 1252 The Great Buddha of Kamakura
+
+[koreyasu] Prince Koreyasu | Prinz Koreyasu | 惟康親王
+term: shogun 1266 to 1289
+born: 1264-05-26 | Kamakura | Kamakura
+died: 1326-11-25 | Kyoto | Kyōto
+father: munetaka
+text: He was two when he followed his father. Both Mongol fleets came in his time, and the regent Hōjō Tokimune led the defence. For some years he bore the family name Minamoto. At twenty-five he too was sent to Kyoto. | Er war zwei, als er seinem Vater folgte. In seine Zeit fielen beide Angriffe der Mongolen, und der Regent Hōjō Tokimune leitete die Abwehr. Einige Jahre trug er den Namen Minamoto. Mit fünfundzwanzig wurde auch er nach Kyōto geschickt.
+fact: Mother | Mutter | Konoe Saishi | Konoe Saishi
+fact: Regents in his time | Regenten seiner Zeit | Hōjō Tokimune, Hōjō Sadatoki | Hōjō Tokimune, Hōjō Sadatoki
+source: Nippon.com, The Kamakura Shōguns | https://www.nippon.com/en/articles/-/18138
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+nopicture: No portrait with a free licence was found. | Es wurde kein Bildnis mit freier Lizenz gefunden.
+event: 1274 First Mongol attack on Japan
+event: 1281 A typhoon destroys the second fleet
+
+[hisaaki] Prince Hisaaki | Prinz Hisaaki | 久明親王
+term: shogun 1289 to 1308
+born: 1276-10-19 | Kyoto | Kyōto
+died: 1328-11-16 | Kyoto | Kyōto
+father: gofukakusa
+text: A cousin of Munetaka’s son and a brother of the emperor Fushimi, he came to Kamakura at thirteen. He was at the centre of its poets, not of its government. The Hōjō did not like a shogun to stay long and replaced him with his son. | Der Vetter seines Vorgängers und Bruder des Kaisers Fushimi kam mit dreizehn nach Kamakura. Er stand im Mittelpunkt der Dichter, nicht der Regierung. Die Hōjō mochten keinen Shōgun, der lange blieb, und ersetzten ihn durch seinen Sohn.
+fact: Mother | Mutter | Sanjō Fusako | Sanjō Fusako
+fact: Regents in his time | Regenten seiner Zeit | Hōjō Sadatoki, Hōjō Morotoki | Hōjō Sadatoki, Hōjō Morotoki
+source: Nippon.com, The Kamakura Shōguns | https://www.nippon.com/en/articles/-/18138
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: Prince Hisaaki kao.jpg | His written seal. No portrait with a free licence was found. | Sein Handzeichen. Es wurde kein Bildnis mit freier Lizenz gefunden.
+face: .5 .65 1
+event: 1297 Debts of the warriors cancelled
+
+[morikuni] Prince Morikuni | Prinz Morikuni | 守邦親王
+term: shogun 1308 to 1333
+born: 1301-06-19 | Kamakura | Kamakura
+died: 1333-09-25 | Kamakura | Kamakura
+father: hisaaki
+mother: koreyasudaughter
+text: He was shogun for almost twenty-five years, longer than any other at Kamakura, and the chronicles say hardly anything about him. When the city fell and the Hōjō killed themselves, he became a monk. He died three months later. | Er war fast fünfundzwanzig Jahre Shōgun, länger als jeder andere in Kamakura, und die Chroniken sagen fast nichts über ihn. Als die Stadt fiel und die Hōjō sich töteten, wurde er Mönch. Drei Monate später starb er.
+source: Nippon.com, The Kamakura Shōguns | https://www.nippon.com/en/articles/-/18138
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+nopicture: No portrait with a free licence was found. | Es wurde kein Bildnis mit freier Lizenz gefunden.
+event: 1331 Go-Daigo rises against Kamakura
+event: 1333 Kamakura falls
+
+== kenmu | Kenmu Restoration | Kenmu-Restauration | #a8761a
+text: For three years the emperor Go-Daigo ruled in person. Two of his sons bore the title of shogun, but no shogunate stood behind them. | Drei Jahre lang herrschte Kaiser Go-Daigo selbst. Zwei seiner Söhne trugen den Titel des Shōguns, aber kein Shōgunat stand hinter ihnen.
+
+[moriyoshi] Prince Moriyoshi | Prinz Moriyoshi | 護良親王
+term: shogun 1333 to 1333
+born: 1308
+died: 1335 | Kamakura | Kamakura
+father: godaigo
+text: The abbot of Mount Hiei threw off his robe and fought for his father in the mountains of Yoshino. He distrusted Ashikaga Takauji and tried to have him removed. Instead he was arrested in 1334 and held at Kamakura. When enemies neared the city, Takauji’s brother had him killed. His name is also read Morinaga. | Der Abt vom Berg Hiei legte die Kutte ab und kämpfte in den Bergen von Yoshino für seinen Vater. Er misstraute Ashikaga Takauji und wollte ihn beseitigen. Stattdessen wurde er 1334 verhaftet und in Kamakura festgehalten. Als Feinde sich der Stadt näherten, ließ Takaujis Bruder ihn töten. Sein Name wird auch Morinaga gelesen.
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: Prince Otonomiya Escaping to Kumano by Kawakita Kaho, c. 1900-1912.jpg | On the flight to Kumano, painted by Kawakita Kahō about 1900 to 1912. Not a likeness. | Auf der Flucht nach Kumano, gemalt von Kawakita Kahō um 1900 bis 1912. Kein Abbild nach dem Leben.
+face: .65 .66 .45
+event: 1331 Go-Daigo rises against Kamakura
+event: 1333 Kenmu Restoration
+
+[nariyoshi] Prince Nariyoshi | Prinz Nariyoshi | 成良親王
+term: shogun 1335 to 1336
+born: 1326
+died: ~1344
+father: godaigo
+text: As a child he was sent to Kamakura with Ashikaga Tadayoshi as his guardian. In 1335, when Takauji asked for the title in vain, the emperor gave it to the boy. It ended with his father’s rule. When he died is disputed. His name is also read Narinaga. | Als Kind kam er mit Ashikaga Tadayoshi als Vormund nach Kamakura. Als Takauji 1335 vergeblich um den Titel bat, gab der Kaiser ihn dem Knaben. Mit der Herrschaft seines Vaters endete auch sein Amt. Wann er starb, ist umstritten. Sein Name wird auch Narinaga gelesen.
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+nopicture: No portrait with a free licence was found. | Es wurde kein Bildnis mit freier Lizenz gefunden.
+event: 1333 Kenmu Restoration
+
+== ashikaga | Ashikaga shogunate | Ashikaga-Shōgunat | #a3402f
+text: The Ashikaga ruled from Kyoto, later from its quarter Muromachi. After the Ōnin War the great lords made and drove out shoguns as they pleased. | Die Ashikaga herrschten von Kyōto aus, später aus dem Viertel Muromachi. Nach dem Ōnin-Krieg setzten die großen Fürsten Shōgune nach Belieben ein und vertrieben sie.
+
+[takauji] Ashikaga Takauji | Ashikaga Takauji | 足利尊氏
+term: shogun 1338 to 1358-06-07
+born: 1305
+died: 1358-06-07 | Kyoto | Kyōto
+father: sadauji
+partner: toshi
+text: Sent by the Hōjō against the emperor Go-Daigo, he changed sides and helped to bring them down. Two years later he turned against Go-Daigo as well, took Kyoto and set up another emperor, who made him shogun. The war between the two courts outlived him by decades, and he also fought his own brother Tadayoshi. | Die Hōjō schickten ihn gegen Kaiser Go-Daigo, doch er wechselte die Seite und half, sie zu stürzen. Zwei Jahre später wandte er sich auch gegen Go-Daigo, nahm Kyōto und setzte einen anderen Kaiser ein, der ihn zum Shōgun machte. Der Krieg der beiden Höfe überdauerte ihn um Jahrzehnte, und er kämpfte auch gegen seinen eigenen Bruder Tadayoshi.
+fact: Mother | Mutter | Uesugi Kiyoko | Uesugi Kiyoko
+source: Japan Reference, Ashikaga Clan | https://jref.com/articles/ashikaga-clan.256/
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: Ashikaga Takauji Jōdo-ji.jpg | Hanging scroll in Jōdo-ji, Onomichi | Hängerolle im Jōdo-ji, Onomichi
+face: .47 .30 .4
+event: 1333 Kenmu Restoration
+event: 1336 Minatogawa
+event: 1337 Two emperors at once
+event: 1338 Ashikaga Takauji becomes shogun
+
+[yoshiakira] Ashikaga Yoshiakira | Ashikaga Yoshiakira | 足利義詮
+term: shogun 1359 to 1367-12-28
+born: 1330-07-04
+died: 1367-12-28 | Kyoto | Kyōto
+father: takauji
+mother: toshi
+text: As a child of three he was carried along in the attack on Kamakura to stand for his father. As shogun he lost Kyoto to the southern court more than once and won it back each time. Before he died he gave his small son into the care of Hosokawa Yoriyuki. | Mit drei Jahren wurde er beim Angriff auf Kamakura mitgeführt, um für seinen Vater zu stehen. Er verlor Kyōto mehrmals an den südlichen Hof und gewann es jedes Mal zurück. Vor seinem Tod gab er seinen kleinen Sohn in die Obhut Hosokawa Yoriyukis.
+source: Japan Reference, Ashikaga Clan | https://jref.com/articles/ashikaga-clan.256/
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: Ashikaga Yoshiakira.jpg | Hanging scroll in Hōkyō-in, Kyoto | Hängerolle im Hōkyō-in, Kyōto
+face: .56 1.02 .42
+
+[yoshimitsu] Ashikaga Yoshimitsu | Ashikaga Yoshimitsu | 足利義満
+term: shogun 1369 to 1395
+born: 1358-09-25 | Kyoto | Kyōto
+died: 1408-05-31 | Kyoto | Kyōto
+father: yoshiakira
+text: Under him the shogunate reached its height. He broke the Yamana and the Ōuchi, brought the two courts together in 1392 and traded with Ming China, which called him King of Japan. He handed the office to his son at eight, but ruled on from his villa with the Golden Pavilion. There he watched the plays of Zeami, whom he had raised. | Unter ihm stand das Shōgunat auf seiner Höhe. Er brach die Macht der Yamana und der Ōuchi, vereinte 1392 die beiden Höfe und trieb Handel mit dem China der Ming, das ihn König von Japan nannte. Das Amt übergab er seinem achtjährigen Sohn, regierte aber von seiner Villa mit dem Goldenen Pavillon aus weiter. Dort sah er die Stücke Zeamis, den er gefördert hatte.
+fact: Mother | Mutter | Ki no Ryōshi | Ki no Ryōshi
+source: Japan Reference, Ashikaga Clan | https://jref.com/articles/ashikaga-clan.256/
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: Yoshimitsu Ashikaga cropped.jpg | As a monk. Hanging scroll of the temple Rokuon-ji, Kyoto, detail | Als Mönch. Hängerolle des Tempels Rokuon-ji, Kyōto, Ausschnitt
+face: .54 .275 .42
+event: 1392 The two courts unite
+event: 1397 The Golden Pavilion
+event: 1400 Zeami and the Nō theatre
+event: 1401 Yoshimitsu writes to the Ming
+
+[yoshimochi] Ashikaga Yoshimochi | Ashikaga Yoshimochi | 足利義持
+term: shogun 1395 to 1423
+born: 1386-03-12 | Kyoto | Kyōto
+died: 1428-02-03 | Kyoto | Kyōto
+father: yoshimitsu
+text: He ruled only after his father’s death, and then undid much of his work: he refused the honours meant for him and broke off relations with the Ming. In 1423 he retired for his son. When the son died, he governed again without taking the title. Asked on his deathbed for an heir, he named none. | Er regierte erst nach dem Tod seines Vaters und machte dann vieles rückgängig: Er lehnte die Ehrungen für ihn ab und brach die Beziehungen zu den Ming ab. 1423 trat er für seinen Sohn zurück. Als dieser starb, regierte er wieder, ohne den Titel anzunehmen. Auf dem Sterbebett nach einem Erben gefragt, nannte er keinen.
+fact: Mother | Mutter | Fujiwara no Yoshiko | Fujiwara no Yoshiko
+source: Japan Reference, Ashikaga Clan | https://jref.com/articles/ashikaga-clan.256/
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: Ashikaga Yoshimochi.jpg | Hanging scroll in Jingo-ji, Kyoto, detail | Hängerolle im Jingo-ji, Kyōto, Ausschnitt
+face: .45 .25 .38
+event: 1419 Joseon attacks Tsushima
+
+[yoshikazu] Ashikaga Yoshikazu | Ashikaga Yoshikazu | 足利義量
+term: shogun 1423 to 1425-03-17
+born: 1407-08-27 | Kyoto | Kyōto
+died: 1425-03-17 | Kyoto | Kyōto
+father: yoshimochi
+text: He became shogun at fifteen, while his father kept the power. He died after two years without an heir. Some historians blamed drink and high living. | Mit fünfzehn wurde er Shōgun, während sein Vater die Macht behielt. Er starb nach zwei Jahren ohne Erben. Manche Historiker gaben dem Trinken und einem ausschweifenden Leben die Schuld.
+fact: Mother | Mutter | Hino Eishi | Hino Eishi
+source: Japan Reference, Ashikaga Clan | https://jref.com/articles/ashikaga-clan.256/
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: Ashikaga Yoshikazu Banna-ji.jpg | Later wooden statue in Banna-ji, Ashikaga | Spätere Holzfigur im Banna-ji, Ashikaga
+credit: 宇治主水 (Wikimedia Commons)
+face: .49 .21 .38
+
+[yoshinori] Ashikaga Yoshinori | Ashikaga Yoshinori | 足利義教
+term: shogun 1429 to 1441-07-12
+born: 1394-07-12
+died: 1441-07-12 | Kyoto | Kyōto
+father: yoshimitsu
+text: He was an abbot when lots drawn before the god Hachiman chose him among four brothers. As shogun he was able and merciless. He destroyed the branch of his house that ruled at Kamakura and punished lords, nobles and monks for trifles. Akamatsu Mitsusuke, who feared to be next, had him beheaded at a feast. | Er war Abt, als das Los vor dem Gott Hachiman ihn unter vier Brüdern bestimmte. Als Shōgun war er fähig und unerbittlich. Er vernichtete den Zweig seines Hauses, der in Kamakura herrschte, und strafte Fürsten, Adlige und Mönche für Kleinigkeiten. Akamatsu Mitsusuke, der sich als Nächsten sah, ließ ihn bei einem Fest enthaupten.
+fact: Mother | Mutter | Fujiwara no Yoshiko | Fujiwara no Yoshiko
+source: Japan Reference, Ashikaga Clan | https://jref.com/articles/ashikaga-clan.256/
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: Ashikaga Yoshinori.jpg | Hanging scroll in Myōkō-ji, Aichi | Hängerolle im Myōkō-ji, Aichi
+face: .5 1 .42
+event: 1441 A shogun murdered at dinner
+
+[yoshikatsu] Ashikaga Yoshikatsu | Ashikaga Yoshikatsu | 足利義勝
+term: shogun 1442 to 1443-08-16
+born: 1434-03-19 | Kyoto | Kyōto
+died: 1443-08-16 | Kyoto | Kyōto
+father: yoshinori
+mother: shigeko
+text: The great houses chose him at seven after the murder of his father, and an army took revenge on the Akamatsu in his name. He died after less than a year in office. | Nach dem Mord an seinem Vater wählten ihn die großen Häuser mit sieben Jahren, und in seinem Namen rächte ein Heer den Mord an den Akamatsu. Er starb nach weniger als einem Jahr im Amt.
+source: Japan Reference, Ashikaga Clan | https://jref.com/articles/ashikaga-clan.256/
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: Ashikaga Yoshikatsu statue.jpg | Later wooden statue | Spätere Holzfigur
+credit: 宇治主水 (Wikimedia Commons)
+
+[yoshimasa] Ashikaga Yoshimasa | Ashikaga Yoshimasa | 足利義政
+term: shogun 1449 to 1474
+born: 1436-01-20 | Kyoto | Kyōto
+died: 1490-01-27 | Kyoto | Kyōto
+father: yoshinori
+mother: shigeko
+partner: tomiko
+text: He first named his brother Yoshimi as heir, then a son was born to him. The quarrel became the Ōnin War, which burned Kyoto down while he built and collected. In the eastern hills he made a villa with the Silver Pavilion. Much of what is thought of as Japanese taste, in tea, gardens and ink painting, took shape around him. | Zuerst bestimmte er seinen Bruder Yoshimi zum Erben, dann wurde ihm ein Sohn geboren. Aus dem Streit wurde der Ōnin-Krieg, in dem Kyōto niederbrannte, während er baute und sammelte. In den Hügeln im Osten schuf er eine Villa mit dem Silbernen Pavillon. Vieles, was als japanischer Geschmack gilt, bei Tee, Gärten und Tuschmalerei, nahm um ihn Gestalt an.
+source: Japan Reference, Ashikaga Clan | https://jref.com/articles/ashikaga-clan.256/
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: Ashikaga Yoshimasa.jpg | Painting attributed to Tosa Mitsunobu, Tokyo National Museum. Some doubt that it shows him. | Tosa Mitsunobu zugeschriebenes Bild, Nationalmuseum Tokio. Ob es ihn zeigt, ist nicht sicher.
+face: .43 .28 .3
+event: 1467 Ōnin War
+event: 1483 The Silver Pavilion
+
+[yoshihisa] Ashikaga Yoshihisa | Ashikaga Yoshihisa | 足利義尚
+term: shogun 1474 to 1489-04-26
+born: 1465-12-11 | Kyoto | Kyōto
+died: 1489-04-26 | Magari, Ōmi | Magari, Ōmi
+father: yoshimasa
+mother: tomiko
+text: The son for whom the Ōnin War was fought became shogun at eight. He wanted to bring the provinces back under his hand and marched against the Rokkaku in Ōmi. He died in the camp there at twenty-three. | Der Sohn, um den der Ōnin-Krieg geführt wurde, war mit acht Shōgun. Er wollte die Provinzen wieder unter seine Hand bringen und zog gegen die Rokkaku in Ōmi. Dort starb er mit dreiundzwanzig im Feldlager.
+source: Japan Reference, Ashikaga Clan | https://jref.com/articles/ashikaga-clan.256/
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: Ashikaga Yoshihisa.jpg | On the way to war in Ōmi, attributed to Kanō Masanobu, Jizō-in, Konan | Auf dem Zug nach Ōmi, Kanō Masanobu zugeschrieben, Jizō-in, Konan
+face: .46 .18 .36
+event: 1467 Ōnin War
+event: 1485 A province sends the armies home
+
+[yoshitane] Ashikaga Yoshitane | Ashikaga Yoshitane | 足利義稙
+term: shogun 1490 to 1493
+term: shogun 1508 to 1522
+born: 1466-09-09 | Kyoto | Kyōto
+died: 1523-05-23 | Muya, Awa | Muya, Awa
+father: yoshimi
+text: The only shogun who held the office twice. While he was at war in Kawachi, Hosokawa Masamoto seized Kyoto and put a cousin in his place. After fifteen years in the provinces he came back with the army of Ōuchi Yoshioki. In 1521 he fell out with Hosokawa Takakuni, fled and died on Shikoku. | Der einzige Shōgun, der das Amt zweimal hatte. Als er in Kawachi Krieg führte, nahm Hosokawa Masamoto Kyōto und setzte einen Vetter ein. Nach fünfzehn Jahren in den Provinzen kehrte er mit dem Heer Ōuchi Yoshiokis zurück. 1521 überwarf er sich mit Hosokawa Takakuni, floh und starb auf Shikoku.
+fact: Mother | Mutter | Hino Yoshiko | Hino Yoshiko
+source: Japan Reference, Ashikaga Clan | https://jref.com/articles/ashikaga-clan.256/
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: Ashikaga Yoshitane statue.jpg | Later wooden statue | Spätere Holzfigur
+face: .5 .18 .34
+
+[yoshizumi] Ashikaga Yoshizumi | Ashikaga Yoshizumi | 足利義澄
+term: shogun 1495 to 1508
+born: 1481-01-15 | Horigoe, Izu | Horigoe, Izu
+died: 1511-09-06 | Okayama Castle, Ōmi | Burg Okayama, Ōmi
+father: masatomo
+text: Hosokawa Masamoto took the boy out of a monastery to make him shogun and kept the power himself. After Masamoto’s murder in 1507 his cousin Yoshitane came back, and he had to flee to Ōmi. He died there a few days before a battle that his side lost. | Hosokawa Masamoto holte den Knaben aus einem Kloster, machte ihn zum Shōgun und behielt die Macht. Nach dem Mord an Masamoto 1507 kehrte sein Vetter Yoshitane zurück, und er musste nach Ōmi fliehen. Dort starb er wenige Tage vor einer Schlacht, die seine Seite verlor.
+source: Japan Reference, Ashikaga Clan | https://jref.com/articles/ashikaga-clan.256/
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: Yoshizumi asikaga.jpg | Copy of a portrait, from the picture collection Koga ruijū of about 1800 | Kopie eines Bildnisses aus der Bildersammlung Koga ruijū, um 1800
+
+[yoshiharu] Ashikaga Yoshiharu | Ashikaga Yoshiharu | 足利義晴
+term: shogun 1522 to 1547
+born: 1511-04-02 | Okayama Castle, Ōmi | Burg Okayama, Ōmi
+died: 1550-05-20 | Anō, Ōmi | Anō, Ōmi
+father: yoshizumi
+text: Hosokawa Takakuni called him to Kyoto at ten. The feuds of the Hosokawa and the Miyoshi drove him from the city again and again, and he spent years in castles and temples by Lake Biwa. He handed the office to his son there and died in exile. | Hosokawa Takakuni rief ihn mit zehn nach Kyōto. Die Fehden der Hosokawa und der Miyoshi vertrieben ihn immer wieder aus der Stadt, und er lebte jahrelang in Burgen und Tempeln am Biwa-See. Dort übergab er das Amt seinem Sohn und starb in der Verbannung.
+fact: Mother | Mutter | Hino Ako | Hino Ako
+source: Japan Reference, Ashikaga Clan | https://jref.com/articles/ashikaga-clan.256/
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: 足利義晴.jpg | Draft for a portrait of 1550, Kyoto City University of Arts | Entwurf für ein Bildnis von 1550, Städtische Kunsthochschule Kyōto
+face: .38 .2 .4
+
+[yoshiteru] Ashikaga Yoshiteru | Ashikaga Yoshiteru | 足利義輝
+term: shogun 1547 to 1565-06-17
+born: 1536-03-31 | Kyoto | Kyōto
+died: 1565-06-17 | Nijō palace, Kyoto | Nijō-Palast, Kyōto
+father: yoshiharu
+text: He tried to win back respect for his office by making peace between distant lords. He was also known as a swordsman. That made him dangerous to the Miyoshi and Matsunaga, who held Kyoto. Their men stormed his palace, and he died fighting. | Er wollte seinem Amt wieder Achtung verschaffen, indem er zwischen fernen Fürsten Frieden stiftete. Auch als Schwertkämpfer war er bekannt. Damit wurde er den Miyoshi und Matsunaga gefährlich, die Kyōto beherrschten. Ihre Männer stürmten seinen Palast, und er fiel im Kampf.
+fact: Mother | Mutter | Keijuin, of the Konoe family | Keijuin aus der Familie Konoe
+source: Japan Reference, Ashikaga Clan | https://jref.com/articles/ashikaga-clan.256/
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: Ashikaga Yoshiteru.jpg | Hanging scroll of 1577, National Museum of Japanese History, Sakura | Hängerolle von 1577, Nationalmuseum für japanische Geschichte, Sakura
+face: .5 .98 .45
+
+[yoshihide] Ashikaga Yoshihide | Ashikaga Yoshihide | 足利義栄
+term: shogun 1568 to 1568
+born: ~1538 | Awa, Shikoku | Awa, Shikoku
+died: 1568
+father: yoshitsuna
+text: The Miyoshi made this cousin of the murdered shogun his successor early in 1568. He could not enter Kyoto. In autumn Nobunaga marched in with Yoshiaki, and Yoshihide died of an illness about the same time. | Die Miyoshi machten den Vetter des ermordeten Shōguns Anfang 1568 zu dessen Nachfolger. Nach Kyōto konnte er nicht einziehen. Im Herbst rückte Nobunaga mit Yoshiaki ein, und Yoshihide starb um dieselbe Zeit an einer Krankheit.
+source: Japan Reference, Ashikaga Clan | https://jref.com/articles/ashikaga-clan.256/
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: Ashikaga Yoshihide.jpg | Later wooden statue, museum of the Awa shoguns, Anan | Spätere Holzfigur, Museum der Shōgune von Awa, Anan
+credit: 宇治主水 (Wikimedia Commons)
+
+[yoshiaki] Ashikaga Yoshiaki | Ashikaga Yoshiaki | 足利義昭
+term: shogun 1568 to 1588
+born: 1537-12-05 | Kyoto | Kyōto
+died: 1597-10-09 | Osaka | Ōsaka
+father: yoshiharu
+text: He was a monk in Nara when his brother was killed. Oda Nobunaga brought him to Kyoto as shogun, but soon Yoshiaki called on Nobunaga’s enemies for help. In 1573 he was driven out, and the rule of the Ashikaga was over. He kept the empty title in the lands of the Mōri until 1588, then became a monk again and lived on an income from Hideyoshi. | Er war Mönch in Nara, als sein Bruder getötet wurde. Oda Nobunaga brachte ihn als Shōgun nach Kyōto, doch bald rief Yoshiaki dessen Feinde zu Hilfe. 1573 wurde er vertrieben, und die Herrschaft der Ashikaga war vorbei. Den leeren Titel behielt er im Land der Mōri bis 1588. Dann wurde er wieder Mönch und lebte von einem Einkommen, das Hideyoshi ihm gab.
+fact: Mother | Mutter | Keijuin, of the Konoe family | Keijuin aus der Familie Konoe
+source: Japan Reference, Ashikaga Yoshiaki | https://jref.com/articles/ashikaga-yoshiaki-1537-1597.900/
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: Ashikaga Yoshiaki.jpg | Wooden statue in Tōji-in, Kyoto, photo from an old book | Holzfigur im Tōji-in, Kyōto, Foto aus einem alten Buch
+event: 1568 Nobunaga enters Kyoto
+
+== tokugawa | Tokugawa shogunate | Tokugawa-Shōgunat | #116654
+text: The Tokugawa ruled from Edo, today’s Tokyo, for more than 250 years of peace. When the main line died out, the branch houses founded by sons of Ieyasu and Yoshimune gave the next shogun. | Die Tokugawa herrschten von Edo aus, dem heutigen Tokio, über 250 Jahre Frieden. Starb die Hauptlinie aus, stellten die Nebenhäuser der Söhne Ieyasus und Yoshimunes den nächsten Shōgun.
+
+[ieyasu] Tokugawa Ieyasu | Tokugawa Ieyasu | 徳川家康
+term: shogun 1603-03-24 to 1605-06-02
+born: 1543-01-31 | Okazaki Castle | Burg Okazaki
+died: 1616-06-01 | Sunpu Castle | Burg Sunpu
+father: hirotada
+partner: saigo
+text: He grew up as a hostage, was an ally of Nobunaga and gave way to Hideyoshi, whom he outlived. His victory at Sekigahara made him master of Japan. He was shogun for only two years, so that all could see that the office would stay in his family. He then ruled on from Sunpu and destroyed the Toyotomi at Osaka. He is worshipped as a god at Nikkō. | Er wuchs als Geisel auf, war Nobunagas Verbündeter und fügte sich Hideyoshi, den er überlebte. Der Sieg bei Sekigahara machte ihn zum Herrn Japans. Er blieb nur zwei Jahre Shōgun, damit alle sahen, dass das Amt in seiner Familie blieb. Dann regierte er von Sunpu aus weiter und vernichtete die Toyotomi in Ōsaka. In Nikkō wird er als Gott verehrt.
+fact: Mother | Mutter | Odai no Kata | Odai no Kata
+fact: Tomb | Grab | Tōshō-gū, Nikkō | Tōshō-gū, Nikkō
+source: Japan Reference, The Tokugawa Family | https://jref.com/articles/tokugawa-family.69/
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: Tokugawa Ieyasu2.JPG | Painting by Kanō Tan’yū, Osaka Castle | Gemälde von Kanō Tan’yū, Burg Ōsaka
+event: 1573 Mikatagahara
+event: 1584 Ieyasu holds Hideyoshi at Nagakute
+event: 1600 Sekigahara
+event: 1603 Tokugawa Ieyasu becomes shogun
+event: 1615 Osaka falls
+event: 1617 Ieyasu is enshrined at Nikkō
+
+[hidetada] Tokugawa Hidetada | Tokugawa Hidetada | 徳川秀忠
+term: shogun 1605-06-02 to 1623-08-23
+born: 1579-05-02 | Hamamatsu | Hamamatsu
+died: 1632-03-14 | Edo | Edo
+father: ieyasu
+mother: saigo
+partner: oeyo
+text: A siege on the way made him miss the battle of Sekigahara, and his father was furious. Until 1616 the old man took the decisions. Afterwards Hidetada tightened the grip on lords, court and Christians, and limited European ships to Nagasaki and Hirado. His daughter Masako married the emperor. | Eine Belagerung unterwegs ließ ihn die Schlacht von Sekigahara verpassen, und sein Vater war außer sich. Bis 1616 entschied der Alte. Danach nahm Hidetada Fürsten, Hof und Christen fester in den Griff und beschränkte europäische Schiffe auf Nagasaki und Hirado. Seine Tochter Masako heiratete den Kaiser.
+fact: Tomb | Grab | Zōjō-ji, Edo | Zōjō-ji, Edo
+source: Japan Reference, The Tokugawa Family | https://jref.com/articles/tokugawa-family.69/
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: Hidetada2.jpg | Painting of the temple Saifuku-ji, Tokyo | Gemälde des Tempels Saifuku-ji, Tokio
+face: .51 .24 .4
+event: 1614 Christianity is banned
+event: 1615 Laws for the lords and for the court
+
+[iemitsu] Tokugawa Iemitsu | Tokugawa Iemitsu | 徳川家光
+term: shogun 1623-08-23 to 1651-06-08
+born: 1604-08-12 | Edo Castle | Burg Edo
+died: 1651-06-08 | Edo Castle | Burg Edo
+father: hidetada
+mother: oeyo
+partner: keishoin
+text: He gave the shogunate its lasting shape. The lords had to live in Edo every other year and leave their families there. After the rising at Shimabara he drove the Portuguese out, and only Dutch and Chinese could still trade at Nagasaki. He had his grandfather’s shrine at Nikkō rebuilt in splendour. | Er gab dem Shōgunat seine bleibende Gestalt. Die Fürsten mussten jedes zweite Jahr in Edo leben und ihre Familien dort lassen. Nach dem Aufstand von Shimabara vertrieb er die Portugiesen, und nur Niederländer und Chinesen durften noch in Nagasaki handeln. Den Schrein seines Großvaters in Nikkō ließ er prächtig neu bauen.
+fact: Tomb | Grab | Taiyū-in, Nikkō | Taiyū-in, Nikkō
+source: Japan Reference, The Tokugawa Family | https://jref.com/articles/tokugawa-family.69/
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: Iemitu.jpg | Painting of the temple Kinzan-ji, Okayama | Gemälde des Tempels Kinzan-ji, Okayama
+event: 1635 Lords must live in Edo by turns
+event: 1635 Japanese may no longer go abroad
+event: 1638 Shimabara Rebellion
+event: 1639 Japan expels the Portuguese
+event: 1641 The Dutch move to Dejima
+
+[ietsuna] Tokugawa Ietsuna | Tokugawa Ietsuna | 徳川家綱
+term: shogun 1651 to 1680-06-04
+born: 1641-09-07 | Edo Castle | Burg Edo
+died: 1680-06-04 | Edo Castle | Burg Edo
+father: iemitsu
+text: He was nine when his father died, and masterless samurai at once plotted to burn Edo and take the castle. His uncle Hoshina Masayuki and able ministers led the government. The great fire of 1657 destroyed most of the city. In 1663 his government forbade retainers to follow their lord into death. | Er war neun, als sein Vater starb, und herrenlose Samurai planten sofort, Edo anzuzünden und die Burg zu nehmen. Sein Onkel Hoshina Masayuki und fähige Minister führten die Regierung. Der große Brand von 1657 vernichtete den größten Teil der Stadt. 1663 verbot seine Regierung den Gefolgsleuten, ihrem Herrn in den Tod zu folgen.
+fact: Mother | Mutter | Hōju-in | Hōju-in
+fact: Tomb | Grab | Kan’ei-ji, Edo | Kan’ei-ji, Edo
+source: Japan Reference, Tokugawa Ietsuna | https://jref.com/articles/tokugawa-ietsuna-1641-1680.265/
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: Tokugawa Ietsuna.jpg | Draft for a portrait, attributed to Kanō Yasunobu | Entwurf für ein Bildnis, Kanō Yasunobu zugeschrieben
+face: .48 .27 .42
+event: 1657 The Great Fire of Meireki
+
+[tsunayoshi] Tokugawa Tsunayoshi | Tokugawa Tsunayoshi | 徳川綱吉
+term: shogun 1680 to 1709-02-19
+born: 1646-02-23 | Edo Castle | Burg Edo
+died: 1709-02-19 | Edo Castle | Burg Edo
+father: iemitsu
+mother: keishoin
+adopted: ietsuna
+text: He followed his brother and loved Confucian learning, on which he lectured himself. His laws for the protection of animals, dogs above all, made him the Dog Shogun and were hated. His age, named Genroku, was a golden one for the towns, with Bashō, Chikamatsu and the kabuki stage. He died of an infectious disease, smallpox or measles. | Er folgte seinem Bruder und liebte die Lehre des Konfuzius, über die er selbst Vorträge hielt. Seine Gesetze zum Schutz der Tiere, vor allem der Hunde, brachten ihm den Namen Hunde-Shōgun ein und waren verhasst. Seine Zeit, Genroku genannt, war für die Städte eine goldene, mit Bashō, Chikamatsu und dem Kabuki. Er starb an einer ansteckenden Krankheit, Pocken oder Masern.
+fact: Tomb | Grab | Kan’ei-ji, Edo | Kan’ei-ji, Edo
+source: Japan Reference, The Tokugawa Family | https://jref.com/articles/tokugawa-family.69/
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: Tsunyaoshi.jpg | Painting attributed to Tosa Mitsuoki, Tokugawa Art Museum, Nagoya | Tosa Mitsuoki zugeschriebenes Bild, Tokugawa-Kunstmuseum, Nagoya
+face: .49 .21 .4
+event: 1687 The Dog Shogun
+event: 1691 Kaempfer before the shogun
+event: 1703 The forty-seven rōnin
+event: 1707 Mount Fuji’s last eruption
+
+[ienobu] Tokugawa Ienobu | Tokugawa Ienobu | 徳川家宣
+term: shogun 1709 to 1712-11-12
+born: 1662-06-11 | Edo | Edo
+died: 1712-11-12 | Edo Castle | Burg Edo
+father: tsunashige
+adopted: tsunayoshi
+text: His uncle Tsunayoshi had no son left and adopted him in 1704. He became shogun at forty-six, ended the animal laws at once and trusted the scholar Arai Hakuseki, who gave the country better coins again. He ruled for three years only. | Sein Onkel Tsunayoshi hatte keinen Sohn mehr und adoptierte ihn 1704. Er wurde mit sechsundvierzig Shōgun, hob die Tiergesetze sofort auf und vertraute dem Gelehrten Arai Hakuseki, der dem Land wieder besseres Geld gab. Er regierte nur drei Jahre.
+fact: Mother | Mutter | Chōshō-in | Chōshō-in
+fact: Tomb | Grab | Zōjō-ji, Edo | Zōjō-ji, Edo
+source: Japan Reference, Tokugawa Ienobu | https://jref.com/articles/tokugawa-ienobu-1662-1712.740/
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: Tokugawa Ienobu.jpg | Draft for a portrait by a painter of the Kanō school | Entwurf für ein Bildnis von einem Maler der Kanō-Schule
+face: .48 .15 .3
+
+[ietsugu] Tokugawa Ietsugu | Tokugawa Ietsugu | 徳川家継
+term: shogun 1713 to 1716-06-19
+born: 1709-08-08 | Edo Castle | Burg Edo
+died: 1716-06-19 | Edo Castle | Burg Edo
+father: ienobu
+text: He was three when he became shogun and the youngest of all the Tokugawa in the office. His father’s advisers governed. He was betrothed to a daughter of the retired emperor Reigen, but died at six. With him the line of Hidetada’s heirs in Edo ended. | Er war drei, als er Shōgun wurde, der jüngste aller Tokugawa in diesem Amt. Die Ratgeber seines Vaters regierten. Er war mit einer Tochter des abgedankten Kaisers Reigen verlobt, starb aber mit sechs. Mit ihm endete die Linie von Hidetadas Erben in Edo.
+fact: Mother | Mutter | Gekkō-in | Gekkō-in
+fact: Tomb | Grab | Zōjō-ji, Edo | Zōjō-ji, Edo
+source: Japan Reference, Tokugawa Ietsugu | https://jref.com/articles/tokugawa-ietsugu-1709-1716.925/
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: Tokugawa Ietsugu.jpg | Draft for a portrait by a painter of the Kanō school | Entwurf für ein Bildnis von einem Maler der Kanō-Schule
+face: .45 .44 .32
+
+[yoshimune] Tokugawa Yoshimune | Tokugawa Yoshimune | 徳川吉宗
+term: shogun 1716 to 1745
+born: 1684-11-27 | Wakayama | Wakayama
+died: 1751-07-12 | Edo | Edo
+father: mitsusada
+adopted: ietsugu
+text: The lord of Kii was a great-grandson of Ieyasu and one of the ablest of the line. He saved wherever he could, wore cotton, raised the rice tax and had new land broken. A box for complaints stood before the court of justice, and Western books were allowed again if they did not speak of Christianity. | Der Fürst von Kii war ein Urenkel Ieyasus und einer der Fähigsten der Reihe. Er sparte, wo er konnte, trug Baumwolle, erhöhte die Reissteuer und ließ neues Land urbar machen. Vor dem Gericht stand ein Kasten für Beschwerden, und westliche Bücher waren wieder erlaubt, wenn sie nicht vom Christentum handelten.
+fact: Mother | Mutter | Jōen-in | Jōen-in
+fact: Tomb | Grab | Kan’ei-ji, Edo | Kan’ei-ji, Edo
+source: Japan Reference, The Tokugawa Family | https://jref.com/articles/tokugawa-family.69/
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: Tokugawa Yoshimune.jpg | Painting by Kanō Tadanobu | Gemälde von Kanō Tadanobu
+face: .47 .30 .36
+event: 1720 Foreign books allowed again
+event: 1732 Famine in the west
+
+[ieshige] Tokugawa Ieshige | Tokugawa Ieshige | 徳川家重
+term: shogun 1745 to 1760
+born: 1712-01-28 | Edo | Edo
+died: 1761-07-13 | Edo | Edo
+father: yoshimune
+text: He was in poor health and spoke so unclearly that only his chamberlain Ōoka Tadamitsu could understand him. His father chose him all the same, as the eldest, and led the government until 1751. When his remains were examined around 1960, his badly worn teeth were noted. | Er war kränklich und sprach so undeutlich, dass nur sein Kämmerer Ōoka Tadamitsu ihn verstand. Sein Vater bestimmte ihn trotzdem, weil er der Älteste war, und führte die Regierung bis 1751. Als seine Gebeine um 1960 untersucht wurden, fielen die stark abgenutzten Zähne auf.
+fact: Mother | Mutter | Osuma no Kata (Shintoku-in) | Osuma no Kata (Shintoku-in)
+fact: Tomb | Grab | Zōjō-ji, Edo | Zōjō-ji, Edo
+source: Japan Reference, Tokugawa Ieshige | https://jref.com/articles/tokugawa-ieshige-1712-1761.930/
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: Tokugawa Ieshige.jpg | Draft for a portrait, attributed to Kanō Terunobu | Entwurf für ein Bildnis, Kanō Terunobu zugeschrieben
+face: .54 .34 .38
+
+[ieharu] Tokugawa Ieharu | Tokugawa Ieharu | 徳川家治
+term: shogun 1760 to 1786-09-17
+born: 1737-06-20 | Edo Castle | Burg Edo
+died: 1786-09-17 | Edo Castle | Burg Edo
+father: ieshige
+text: His grandfather had great hopes for him, but he left the state to Tanuma Okitsugu and preferred painting and shōgi. Tanuma furthered trade and mines and was accused of taking bribes. Then Mount Asama erupted, and years of famine followed. His only grown son died before him. | Sein Großvater setzte große Hoffnungen in ihn, doch er überließ den Staat Tanuma Okitsugu und widmete sich lieber der Malerei und dem Shōgi. Tanuma förderte Handel und Bergbau und galt als bestechlich. Dann brach der Asama aus, und es folgten Jahre des Hungers. Sein einziger erwachsener Sohn starb vor ihm.
+fact: Mother | Mutter | Okō (Shishin-in) | Okō (Shishin-in)
+fact: Tomb | Grab | Kan’ei-ji, Edo | Kan’ei-ji, Edo
+source: Japan Reference, Tokugawa Ieharu | https://jref.com/articles/tokugawa-ieharu-1737-1786.931/
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: Tokugawa Ieharu.jpg | Portrait by a painter of the Kanō school | Bildnis von einem Maler der Kanō-Schule
+face: .46 .30 .36
+event: 1774 A new book of anatomy
+event: 1783 Asama erupts and famine follows
+
+[ienari] Tokugawa Ienari | Tokugawa Ienari | 徳川家斉
+term: shogun 1787 to 1837
+born: 1773-11-18 | Edo | Edo
+died: 1841 | Edo Castle | Burg Edo
+father: harusada
+adopted: ieharu
+text: No other shogun held the office for fifty years. At first Matsudaira Sadanobu ruled for him with strict reforms, later court life became costly. He had more than fifty children, whom he married into the houses of the lords. In his time Hokusai and Hiroshige drew, and foreign ships appeared more and more often. | Kein anderer Shōgun hatte das Amt fünfzig Jahre. Zuerst regierte Matsudaira Sadanobu für ihn mit strengen Reformen, später wurde das Leben am Hof teuer. Er hatte über fünfzig Kinder, die er in die Häuser der Fürsten verheiratete. In seiner Zeit zeichneten Hokusai und Hiroshige, und immer öfter erschienen fremde Schiffe.
+fact: Mother | Mutter | Otomi no Kata | Otomi no Kata
+fact: Tomb | Grab | Kan’ei-ji, Edo | Kan’ei-ji, Edo
+source: Japan Reference, Tokugawa Ienari | https://jref.com/articles/tokugawa-ienari-1773-1841.932/
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: Tokugawa Ienari.jpg | Draft for a portrait, attributed to Kanō Osanobu | Entwurf für ein Bildnis, Kanō Osanobu zugeschrieben
+face: .45 .3 .36
+event: 1788 Matsudaira Sadanobu’s reforms
+event: 1800 Inō Tadataka begins to map Japan
+event: 1808 HMS Phaeton in Nagasaki
+event: 1831 Hokusai’s Great Wave
+event: 1837 Ōshio Heihachirō’s rising
+
+[ieyoshi] Tokugawa Ieyoshi | Tokugawa Ieyoshi | 徳川家慶
+term: shogun 1837 to 1853-07-27
+born: 1793-06-22 | Edo Castle | Burg Edo
+died: 1853-07-27 | Edo Castle | Burg Edo
+father: ienari
+text: He was forty-four before his father made way for him. His minister Mizuno Tadakuni tried to save the finances with bans on luxury and failed after two years. In July 1853 Perry’s black ships anchored in the bay. Ieyoshi died less than three weeks later. | Er war vierundvierzig, als sein Vater ihm Platz machte. Sein Minister Mizuno Tadakuni wollte die Finanzen mit Verboten von Luxus retten und scheiterte nach zwei Jahren. Im Juli 1853 ankerten Perrys schwarze Schiffe in der Bucht. Keine drei Wochen später starb Ieyoshi.
+fact: Mother | Mutter | Kōrin-in | Kōrin-in
+fact: Tomb | Grab | Zōjō-ji, Edo | Zōjō-ji, Edo
+source: Japan Reference, Tokugawa Ieyoshi | https://jref.com/articles/tokugawa-ieyoshi-1793-1853.933/
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: Tokugawa Ieyoshi.JPG | Portrait by a painter of the Kanō school | Bildnis von einem Maler der Kanō-Schule
+face: .42 .32 .36
+event: 1853 Perry’s black ships
+
+[iesada] Tokugawa Iesada | Tokugawa Iesada | 徳川家定
+term: shogun 1853 to 1858-08-14
+born: 1824-05-06 | Edo Castle | Burg Edo
+died: 1858-08-14 | Edo Castle | Burg Edo
+father: ieyoshi
+partner: atsuhime
+text: He was sickly and had no children, and while the treaties with America were signed, the lords quarrelled over his heir. In 1857 he received the consul Townsend Harris, who described how the shogun stamped his foot before he spoke. His third wife Atsuhime of Satsuma later helped to save Edo from war. | Er war kränklich und kinderlos, und während die Verträge mit Amerika geschlossen wurden, stritten die Fürsten um seinen Erben. 1857 empfing er den Konsul Townsend Harris, der beschrieb, wie der Shōgun mit dem Fuß aufstampfte, bevor er sprach. Seine dritte Frau Atsuhime aus Satsuma half später, Edo vor dem Krieg zu bewahren.
+fact: Mother | Mutter | Honju-in | Honju-in
+fact: Tomb | Grab | Kan’ei-ji, Edo | Kan’ei-ji, Edo
+source: Japan Reference, Tokugawa Iesada | https://jref.com/articles/tokugawa-iesada-1824-1858.934/
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: Tokugawa Iesada.jpg | Portrait by a painter of the Kanō school | Bildnis von einem Maler der Kanō-Schule
+face: .46 .25 .36
+event: 1854 Treaty of Kanagawa
+event: 1855 Ansei earthquake in Edo
+event: 1858 Harris treaty
+
+[iemochi] Tokugawa Iemochi | Tokugawa Iemochi | 徳川家茂
+term: shogun 1858 to 1866-08-29
+born: 1846-07-17 | Edo | Edo
+died: 1866-08-29 | Osaka Castle | Burg Ōsaka
+father: nariyuki
+adopted: iesada
+partner: kazunomiya
+text: Ii Naosuke had the boy of twelve preferred to Yoshinobu. To reconcile court and shogunate he married the emperor’s sister Kazunomiya in 1862. The next year he went to Kyoto, the first shogun to do so in more than two hundred years. He died at twenty in Osaka, in the middle of the war against Chōshū. | Ii Naosuke zog den Zwölfjährigen Yoshinobu vor. Um Hof und Shōgunat zu versöhnen, heiratete er 1862 Kazunomiya, die Schwester des Kaisers. Im Jahr darauf reiste er nach Kyōto, als erster Shōgun seit über zweihundert Jahren. Er starb mit zwanzig in Ōsaka, mitten im Krieg gegen Chōshū.
+fact: Mother | Mutter | Jitsujō-in | Jitsujō-in
+fact: Tomb | Grab | Zōjō-ji, Edo | Zōjō-ji, Edo
+source: Japan Reference, Tokugawa Iemochi | https://jref.com/articles/tokugawa-iemochi-1846-1866.935/
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: Toku14-2.jpg | Painting by Tokugawa Mochinaga | Gemälde von Tokugawa Mochinaga
+face: .46 .21 .38
+event: 1860 Ii Naosuke is murdered
+event: 1864 Fighting at the palace gate
+event: 1866 Satsuma and Chōshū join hands
+
+[yoshinobu] Tokugawa Yoshinobu | Tokugawa Yoshinobu | 徳川慶喜
+term: shogun 1867-01-10 to 1868-01-03
+born: 1837-10-28 | Edo | Edo
+died: 1913-11-22 | Tokyo | Tokio
+father: nariaki
+mother: yoshikoprincess
+adopted: iemochi
+text: The last shogun came from the house of Mito and was head of the Hitotsubashi. He modernised the army with French help, then offered his power back to the emperor in November 1867. In January his rivals abolished the office. After the defeat at Toba and Fushimi he gave Edo up without a fight. He lived on for 45 years, hunting, painting and taking photographs, and was made a prince in 1902. | Der letzte Shōgun stammte aus dem Haus Mito und führte das Haus Hitotsubashi. Er erneuerte das Heer mit französischer Hilfe und bot im November 1867 dem Kaiser die Macht wieder an. Im Januar schafften seine Gegner das Amt ab. Nach der Niederlage bei Toba und Fushimi gab er Edo kampflos auf. Er lebte noch 45 Jahre, jagte, malte und fotografierte und wurde 1902 zum Fürsten erhoben.
+fact: Tomb | Grab | Yanaka cemetery, Tokyo | Friedhof Yanaka, Tokio
+source: Nippon.com, After the Shogunate | https://www.nippon.com/en/japan-topics/b06914/
+source: Japan Reference, Tokugawa Yoshinobu | https://jref.com/articles/tokugawa-yoshinobu-1837-1913.936/
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+picture: 1867 Osaka Yoshinobu Tokugawa.jpg | Photograph by Frederick Sutton, Osaka 1867 | Fotografie von Frederick Sutton, Ōsaka 1867
+face: .515 .31 .42
+event: 1867 The last shogun gives back his power
+event: 1868 Toba and Fushimi
+event: 1868 Edo is handed over without a fight
+
+== - | Relatives | Verwandte | #888888
+text: Parents, wives and other relatives through whom the shoguns are connected. | Eltern, Frauen und andere Verwandte, über die die Shōgune zusammenhängen.
+
+[yoshiie] Minamoto no Yoshiie | Minamoto no Yoshiie | 源義家
+born: 1039
+died: 1106
+text: The most admired warrior of his time, victor in the wars in the north. The Minamoto of Kamakura and the Ashikaga both descend from him. | Der meistbewunderte Krieger seiner Zeit, Sieger in den Kriegen im Norden. Die Minamoto von Kamakura und die Ashikaga stammen beide von ihm ab.
+
+[yoshichika] Minamoto no Yoshichika | Minamoto no Yoshichika | 源義親
+died: 1108
+father: yoshiie
+
+[tameyoshi] Minamoto no Tameyoshi | Minamoto no Tameyoshi | 源為義
+born: 1096
+died: 1156
+father: yoshichika
+text: He stood on the losing side in the Hōgen fighting of 1156 and was put to death by his own son. | Er stand in den Hōgen-Kämpfen von 1156 auf der Seite der Verlierer und wurde von seinem eigenen Sohn hingerichtet.
+
+[yoshitomo] Minamoto no Yoshitomo | Minamoto no Yoshitomo | 源義朝
+born: 1123
+died: 1160
+father: tameyoshi
+text: Yoritomo’s father lost the Heiji rebellion against the Taira and was murdered on his flight. | Yoritomos Vater verlor den Heiji-Aufstand gegen die Taira und wurde auf der Flucht ermordet.
+
+[masako] Hōjō Masako | Hōjō Masako | 北条政子
+born: 1157
+died: 1225
+partner: yoritomo
+text: She married the exile Yoritomo against her father’s will. As a nun after his death she guided the shogunate, so that people called her the nun shogun. | Sie heiratete den Verbannten Yoritomo gegen den Willen ihres Vaters. Nach seinem Tod lenkte sie als Nonne das Shōgunat, und man nannte sie den Nonnen-Shōgun.
+picture: Hojo Masako.jpg | Drawing after an old portrait. Not a likeness from life. | Zeichnung nach einem alten Bildnis. Nicht nach dem Leben.
+face: .58 .17 .34
+
+[bomonhime] Bōmon-hime | Bōmon-hime | 坊門姫
+born: 1145
+died: 1190
+father: yoshitomo
+text: A sister of Yoritomo and wife of the noble Ichijō Yoshiyasu. Through her the Kujō shoguns were related to him. | Schwester Yoritomos und Frau des Hofadligen Ichijō Yoshiyasu. Über sie waren die Kujō-Shōgune mit ihm verwandt.
+
+[zenshi] Ichijō Zenshi | Ichijō Zenshi | 一条全子
+died: 1227
+mother: bomonhime
+
+[rinshi] Saionji Rinshi | Saionji Rinshi | 西園寺掄子
+born: 1192
+died: 1251
+mother: zenshi
+partner: michiie
+
+[michiie] Kujō Michiie | Kujō Michiie | 九条道家
+born: 1193
+died: 1252
+text: Regent at the imperial court and for years its most powerful man. His son and grandson were shoguns. | Regent am Kaiserhof und jahrelang dessen mächtigster Mann. Sein Sohn und sein Enkel waren Shōgune.
+
+[takenogosho] Take no Gosho | Take no Gosho | 竹御所
+born: 1202
+died: 1234
+father: yoriie
+text: Yoriie’s daughter was married at 28 to the shogun Yoritsune, then twelve. She died in childbirth, and with her the last descendant of Yoritomo. | Yoriies Tochter wurde mit 28 mit dem zwölfjährigen Shōgun Yoritsune verheiratet. Sie starb im Kindbett und mit ihr die letzte Nachfahrin Yoritomos.
+
+[gosaga] Emperor Go-Saga | Kaiser Go-Saga | 後嵯峨天皇
+born: 1220
+died: 1272
+text: His two sons founded the rival lines of the imperial house, and a third became shogun. | Seine zwei Söhne begründeten die verfeindeten Linien des Kaiserhauses, ein dritter wurde Shōgun.
+picture: Emperor Go-Saga.jpg | From a series of portraits of the emperors | Aus einer Reihe von Bildnissen der Kaiser
+face: .49 .38 .42
+
+[gofukakusa] Emperor Go-Fukakusa | Kaiser Go-Fukakusa | 後深草天皇
+born: 1243
+died: 1304
+father: gosaga
+picture: Emperor Go-Fukakusa.jpg | From a series of portraits of the emperors | Aus einer Reihe von Bildnissen der Kaiser
+face: .47 .47 .42
+
+[kameyama] Emperor Kameyama | Kaiser Kameyama | 亀山天皇
+born: 1249
+died: 1305
+father: gosaga
+
+[gouda] Emperor Go-Uda | Kaiser Go-Uda | 後宇多天皇
+born: 1267
+died: 1324
+father: kameyama
+
+[godaigo] Emperor Go-Daigo | Kaiser Go-Daigo | 後醍醐天皇
+born: 1288
+died: 1339
+father: gouda
+text: He overthrew the shogunate of Kamakura and wanted to rule himself. After three years Takauji drove him to Yoshino, where he founded the southern court. | Er stürzte das Shōgunat von Kamakura und wollte selbst herrschen. Nach drei Jahren vertrieb ihn Takauji nach Yoshino, wo er den südlichen Hof gründete.
+
+[koreyasudaughter] Daughter of Prince Koreyasu | Tochter des Prinzen Koreyasu | 惟康親王女
+father: koreyasu
+partner: hisaaki
+
+[yoshikuni] Minamoto no Yoshikuni | Minamoto no Yoshikuni | 源義国
+born: 1091
+died: 1155
+father: yoshiie
+text: Father of the first Ashikaga and of the first Nitta, from whom the Tokugawa claimed to descend. That claim is not proven. | Vater des ersten Ashikaga und des ersten Nitta, von dem die Tokugawa abstammen wollten. Diese Abstammung ist nicht belegt.
+
+[yoshiyasu] Ashikaga Yoshiyasu | Ashikaga Yoshiyasu | 源義康
+born: 1127
+died: 1157
+father: yoshikuni
+text: The first who took his name from Ashikaga in Shimotsuke. | Der Erste, der sich nach Ashikaga in Shimotsuke nannte.
+
+[yoshikane] Ashikaga Yoshikane | Ashikaga Yoshikane | 足利義兼
+born: 1154
+died: 1199
+father: yoshiyasu
+
+[yoshiuji] Ashikaga Yoshiuji | Ashikaga Yoshiuji | 足利義氏
+born: 1189
+died: ~1255
+father: yoshikane
+
+[yasuuji] Ashikaga Yasuuji | Ashikaga Yasuuji | 足利泰氏
+born: 1216
+died: 1270
+father: yoshiuji
+
+[yoriuji] Ashikaga Yoriuji | Ashikaga Yoriuji | 足利頼氏
+born: 1240
+died: 1262
+father: yasuuji
+
+[ietoki] Ashikaga Ietoki | Ashikaga Ietoki | 足利家時
+born: 1260
+died: 1284
+father: yoriuji
+
+[sadauji] Ashikaga Sadauji | Ashikaga Sadauji | 足利貞氏
+born: 1273
+died: 1331
+father: ietoki
+
+[toshi] Akahashi Tōshi | Akahashi Tōshi | 赤橋登子
+born: 1306
+died: 1365
+partner: takauji
+text: She came from a branch of the Hōjō, the family that her husband helped to destroy. | Sie stammte aus einem Zweig der Hōjō, der Familie, die ihr Mann zu vernichten half.
+
+[shigeko] Hino Shigeko | Hino Shigeko | 日野重子
+born: 1411
+died: 1463
+partner: yoshinori
+
+[tomiko] Hino Tomiko | Hino Tomiko | 日野富子
+born: 1440
+died: 1496
+partner: yoshimasa
+text: She wanted her son to be shogun and called the Yamana to help him. In the Ōnin War she lent money at interest, even to lords of the other side. | Sie wollte ihren Sohn als Shōgun und rief die Yamana zu Hilfe. Im Ōnin-Krieg verlieh sie Geld gegen Zinsen, auch an Fürsten der Gegenseite.
+
+[yoshimi] Ashikaga Yoshimi | Ashikaga Yoshimi | 足利義視
+born: 1439
+died: 1491
+father: yoshinori
+text: Yoshimasa’s brother left a monastery to be his heir and was then passed over. His son Yoshitane became shogun in the end. | Yoshimasas Bruder verließ das Kloster, um sein Erbe zu werden, und wurde dann übergangen. Sein Sohn Yoshitane wurde am Ende doch Shōgun.
+
+[masatomo] Ashikaga Masatomo | Ashikaga Masatomo | 足利政知
+born: 1435
+died: 1491
+father: yoshinori
+text: Sent to rule the east, he never reached Kamakura and stayed at Horigoe in Izu. | Er sollte den Osten regieren, kam aber nie bis Kamakura und blieb in Horigoe in Izu.
+
+[yoshitsuna] Ashikaga Yoshitsuna | Ashikaga Yoshitsuna | 足利義維
+born: 1509
+died: 1573
+father: yoshizumi
+text: For some years the Miyoshi set him up in Sakai against his brother Yoshiharu, but he was never made shogun. | Einige Jahre stellten ihn die Miyoshi in Sakai gegen seinen Bruder Yoshiharu auf, doch Shōgun wurde er nie.
+
+[hirotada] Matsudaira Hirotada | Matsudaira Hirotada | 松平広忠
+born: 1526
+died: 1549
+text: Lord of Okazaki between two stronger neighbours. He gave his small son Ieyasu away as a hostage. | Herr von Okazaki zwischen zwei stärkeren Nachbarn. Er gab seinen kleinen Sohn Ieyasu als Geisel fort.
+
+[saigo] Lady Saigō | Dame Saigō | 西郷局
+born: 1552
+died: 1589
+partner: ieyasu
+
+[oeyo] Oeyo | Oeyo | 崇源院
+born: 1573
+died: 1626
+partner: hidetada
+text: A niece of Oda Nobunaga and sister of Yodo-dono, the mother of Toyotomi Hideyori. The two sisters stood on opposite sides in the siege of Osaka. | Nichte Oda Nobunagas und Schwester von Yodo-dono, der Mutter Toyotomi Hideyoris. Bei der Belagerung von Ōsaka standen die Schwestern auf verschiedenen Seiten.
+picture: Oeyo.jpg | Portrait in Yōgen-in, Kyoto | Bildnis im Yōgen-in, Kyōto
+face: .66 .21 .38
+
+[keishoin] Keishō-in | Keishō-in | 桂昌院
+born: 1627
+died: 1705
+partner: iemitsu
+text: By tradition a greengrocer’s daughter from Kyoto. Her son Tsunayoshi had temples built and repaired for her. | Nach der Überlieferung Tochter eines Gemüsehändlers aus Kyōto. Ihr Sohn Tsunayoshi ließ für sie Tempel bauen und erneuern.
+
+[tsunashige] Tokugawa Tsunashige | Tokugawa Tsunashige | 徳川綱重
+born: 1644
+died: 1678
+father: iemitsu
+text: Lord of Kōfu. He died before his brother Ietsuna, so his son came to the office only later. | Fürst von Kōfu. Er starb vor seinem Bruder Ietsuna, und so kam erst später sein Sohn an die Reihe.
+
+[yorinobu] Tokugawa Yorinobu | Tokugawa Yorinobu | 徳川頼宣
+born: 1602
+died: 1671
+father: ieyasu
+text: Ieyasu’s tenth son founded the house of Kii at Wakayama. | Ieyasus zehnter Sohn gründete in Wakayama das Haus Kii.
+picture: Tokugawa Yorinobu.jpg | Portrait | Bildnis
+
+[mitsusada] Tokugawa Mitsusada | Tokugawa Mitsusada | 徳川光貞
+born: 1627
+died: 1705
+father: yorinobu
+
+[munetada] Tokugawa Munetada | Tokugawa Munetada | 徳川宗尹
+born: 1721
+died: 1765
+father: yoshimune
+text: Yoshimune’s fourth son founded the house of Hitotsubashi, which gave a shogun when an heir was wanting. | Yoshimunes vierter Sohn gründete das Haus Hitotsubashi, das den Shōgun stellte, wenn ein Erbe fehlte.
+
+[harusada] Tokugawa Harusada | Tokugawa Harusada | 徳川治済
+born: 1751
+died: 1827
+father: munetada
+text: Father of Ienari and a power behind his throne. | Vater Ienaris und eine Macht hinter seinem Thron.
+
+[nariyuki] Tokugawa Nariyuki | Tokugawa Nariyuki | 徳川斉順
+born: 1801
+died: 1846
+father: ienari
+text: A son of Ienari who became lord of Kii. He died before Iemochi was born. | Ein Sohn Ienaris, der Fürst von Kii wurde. Er starb, bevor Iemochi geboren war.
+
+[atsuhime] Atsuhime (Tenshō-in) | Atsuhime (Tenshō-in) | 天璋院
+born: 1836
+died: 1883
+partner: iesada
+text: From the house of Shimazu in Satsuma. In 1868 she stayed in Edo Castle and wrote to the commanders of the emperor’s army to save the Tokugawa. | Aus dem Haus Shimazu in Satsuma. 1868 blieb sie in der Burg Edo und schrieb den Befehlshabern des kaiserlichen Heeres, um die Tokugawa zu retten.
+picture: Tenshō-in Atsuhime Photo.png | Photograph | Fotografie
+
+[kazunomiya] Princess Kazunomiya | Prinzessin Kazunomiya | 和宮親子内親王
+born: 1846
+died: 1877
+partner: iemochi
+text: A daughter of the emperor Ninkō. She had been betrothed to another when she was sent to Edo. In 1868 she too pleaded for the Tokugawa. | Tochter des Kaisers Ninkō. Sie war einem anderen versprochen, als man sie nach Edo schickte. 1868 bat auch sie für die Tokugawa.
+
+[yorifusa] Tokugawa Yorifusa | Tokugawa Yorifusa | 徳川頼房
+born: 1603
+died: 1661
+father: ieyasu
+text: Ieyasu’s youngest son founded the house of Mito. | Ieyasus jüngster Sohn gründete das Haus Mito.
+
+[yorishige] Matsudaira Yorishige | Matsudaira Yorishige | 松平頼重
+born: 1622
+died: 1695
+father: yorifusa
+text: Lord of Takamatsu. His descendants later ruled Mito as well. | Fürst von Takamatsu. Seine Nachkommen herrschten später auch in Mito.
+
+[yoritoshi] Matsudaira Yoritoshi | Matsudaira Yoritoshi | 松平頼侯
+born: 1661
+died: 1691
+father: yorishige
+
+[yoritoyo] Matsudaira Yoritoyo | Matsudaira Yoritoyo | 松平頼豊
+born: 1680
+died: 1735
+father: yoritoshi
+
+[munetakamito] Tokugawa Munetaka | Tokugawa Munetaka | 徳川宗堯
+born: 1705
+died: 1730
+father: yoritoyo
+text: Came from Takamatsu to Mito as its fourth lord. | Kam aus Takamatsu als vierter Fürst nach Mito.
+
+[munemoto] Tokugawa Munemoto | Tokugawa Munemoto | 徳川宗翰
+born: 1728
+died: 1766
+father: munetakamito
+
+[harumori] Tokugawa Harumori | Tokugawa Harumori | 徳川治保
+born: 1751
+died: 1805
+father: munemoto
+
+[harutoshi] Tokugawa Harutoshi | Tokugawa Harutoshi | 徳川治紀
+born: 1773
+died: 1816
+father: harumori
+
+[nariaki] Tokugawa Nariaki | Tokugawa Nariaki | 徳川斉昭
+born: 1800
+died: 1860
+father: harutoshi
+partner: yoshikoprincess
+text: The lord of Mito called for cannon and for resistance to the foreigners. He wanted his son Yoshinobu as heir in 1858 and was confined to his house by Ii Naosuke. | Der Fürst von Mito forderte Kanonen und Widerstand gegen die Fremden. 1858 wollte er seinen Sohn Yoshinobu als Erben und erhielt von Ii Naosuke Hausarrest.
+picture: Tokugawa Nariaki.jpg | Portrait | Bildnis
+
+[yoshikoprincess] Princess Yoshiko | Prinzessin Yoshiko | 吉子女王
+born: 1804
+died: 1893
+text: Of the house of Arisugawa, a branch of the imperial family. | Aus dem Haus Arisugawa, einem Zweig des Kaiserhauses.
