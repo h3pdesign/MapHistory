@@ -57,3 +57,33 @@ export function forest(people,holders){
   const start=rows=>Math.min(...rows.map(([key])=>holders.has(key)?born(people.get(key)):9999))
   return {trees:trees.sort((a,b)=>start(a)-start(b)),alone}
 }
+/** Joins the trees of forest() where a marriage or a parent who never ruled connects them: the rows between get the kind 3
+ *  for a marriage. A tree hangs below the older one, because its first person has a place free above. */
+export function joined(people,{trees,alone}){
+  const all=[...trees,...alone.map(key=>[[key,null,0]])],born=p=>yearOf(p.terms?.[0][1])??9999
+  const start=rows=>Math.min(...rows.map(([key])=>people.get(key).ruler?born(people.get(key)):9999))
+  all.sort((a,b)=>start(a)-start(b))
+  const home=new Map(all.flatMap(rows=>rows.map(([key])=>[key,rows])))
+  for(const rows of [...all]){
+    // The shortest way up from the first person, through one marriage at most and past nobody who has a box already.
+    const root=rows[0][0],seen=new Set([root]),ways=[[root,[],false]]
+    for(const [at,way,married] of ways){
+      const other=home.get(at)
+      if(other&&other!==rows){
+        rows[0]=way[0]
+        other.push(...way.slice(1).reverse(),...rows)
+        for(const [key] of [...way,...rows])home.set(key,other)
+        all.splice(all.indexOf(rows),1)
+        break
+      }
+      if(way.length>3||other&&at!==root)continue
+      const p=people.get(at)
+      for(const [key,kind] of [[p.father,0],[p.mother,1],[p.adopted,2],...married?[]:(p.partners||[]).map(key=>[key,3])]){
+        if(!people.has(key)||seen.has(key))continue
+        seen.add(key)
+        ways.push([key,[...way,[at,key,kind]],married||kind===3])
+      }
+    }
+  }
+  return {trees:all.filter(rows=>rows.length>1),alone:all.filter(rows=>rows.length===1).map(([[key]])=>key)}
+}

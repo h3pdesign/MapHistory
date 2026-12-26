@@ -1,0 +1,143 @@
+/** Words for the parts that many ships have in common: [name, German name, explanation, German explanation]. A ship adds what is known of its own. */
+const W={
+  anchor:['Anchor','Anker','Iron shank and arms with an oak stock across them, so that one arm always digs in. A large ship carried several.','Schaft und Arme aus Eisen, quer dazu ein Stock aus Eiche, damit sich immer ein Arm eingräbt. Ein großes Schiff führte mehrere.'],
+  bedPlace:['Bed place','Schlafkammer','A small cabin with a hanging cot. The walls were taken down before a battle.','Eine kleine Kammer mit hängender Koje. Vor einem Gefecht wurden die Wände abgebaut.'],
+  bell:['Ship’s bell','Schiffsglocke','Struck every half hour, eight times at the end of a watch.','Jede halbe Stunde angeschlagen, acht Mal am Ende einer Wache.'],
+  binnacle:['Binnacle','Kompasshaus','A case before the wheel with compasses and a lamp, so that the helmsman could steer by night.','Ein Kasten vor dem Steuerrad mit Kompassen und Lampe, damit auch nachts gesteuert werden konnte.'],
+  bitts:['Riding bitts','Ankerbeting','Heavy posts with a cross piece. The anchor cable was turned round them and held the whole ship.','Schwere Pfosten mit Querbalken. Um sie lag das Ankertau und hielt das ganze Schiff.'],
+  blocks:['Blocks','Blöcke','Shells of elm with turning sheaves, through which the ropes run. A large ship had many hundreds.','Gehäuse aus Ulmenholz mit drehenden Scheiben, durch die das Tauwerk läuft. Ein großes Schiff hatte viele hundert.'],
+  boats:['Boats','Boote','Carried amidships on spare spars. They fetched water, laid out anchors and landed people.','Mittschiffs auf Ersatzspieren gefahren. Sie holten Wasser, brachten Anker aus und setzten Leute an Land.'],
+  bodyPlan:['Body plan','Spantenriss','The frames seen from ahead and astern in one drawing: left the after half, right the fore half.','Die Spanten von vorn und hinten in einer Zeichnung: links die hintere, rechts die vordere Hälfte.'],
+  booms:['Studding-sail booms','Leesegelspieren','Run out beyond the yards in fair wind to carry extra sails.','Bei gutem Wind über die Rahen hinausgeschoben, um zusätzliche Segel zu tragen.'],
+  bowView:['Bow from ahead','Bug von vorn','Worked out from the frames and the side view.','Aus den Spanten und der Seitenansicht erschlossen.'],
+  bowsprit:['Bowsprit','Bugspriet','The spar over the bow. Its stays hold the fore mast, so the whole rig depends on it.','Der Baum über dem Bug. An ihm hängen die Stage des Fockmasts und damit die ganze Takelage.'],
+  breadRoom:['Bread room','Brotkammer','Ship’s biscuit in a dry room, away from the damp hold.','Schiffszwieback in einem trockenen Raum, fern vom feuchten Laderaum.'],
+  breasthooks:['Breast hooks','Bugbänder','Heavy timbers across the inside of the bow. They hold both sides together.','Schwere Hölzer quer im Bug. Sie halten beide Seiten zusammen.'],
+  cables:['Anchor cables','Ankertaue','Hemp ropes as thick as a leg, wet and heavy, coiled down on a deck of their own or over the casks.','Hanftaue, dick wie ein Bein, nass und schwer, auf einem eigenen Deck oder über den Fässern aufgeschossen.'],
+  capstan:['Capstan','Gangspill','Men pushed the bars round and so heaved up the anchor.','Männer schoben an den Spaken im Kreis und hievten so den Anker.'],
+  captainCabin:['Captain’s cabin','Kajüte des Kapitäns','The captain ate, wrote and slept here, with light from the stern windows.','Hier aß, schrieb und schlief der Kapitän, mit Licht von den Heckfenstern.'],
+  carronades:['Carronades','Karronaden','Short, light guns for heavy shot at close range.','Kurze, leichte Geschütze für schwere Kugeln auf kurze Entfernung.'],
+  cathead:['Catheads','Kranbalken','Beams over the bow. The anchor was hung from them so that it did not strike the side.','Balken über dem Bug. An ihnen hing der Anker, damit er nicht gegen die Bordwand schlug.'],
+  chainPumps:['Chain pumps','Kettenpumpen','An endless chain with leather discs drew the water up through a tube.','Eine endlose Kette mit Lederscheiben zog das Wasser in einem Rohr hoch.'],
+  coal:['Coal','Kohle','Fuel for the stove, kept low in the ship.','Brennstoff für den Herd, tief im Schiff gelagert.'],
+  cockpit:['Cockpit','Cockpit','Below the waterline and so safe from shot. In battle the surgeons worked here by lantern light.','Unter der Wasserlinie und damit vor Kugeln sicher. Im Gefecht arbeiteten hier die Ärzte beim Licht der Laternen.'],
+  companion:['Companion','Niedergang','A small house over the stairs that keeps out rain and sea.','Ein kleines Häuschen über der Treppe, das Regen und Seewasser abhält.'],
+  crossjack:['Crossjack yard','Kreuzrah','Carries no sail of its own and only spreads the foot of the topsail above.','Trägt kein eigenes Segel und spreizt nur das Marssegel darüber.'],
+  diningCabin:['Dining cabin','Speisekajüte','Guns stood here too. Before a battle furniture and walls were cleared away.','Auch hier standen Geschütze. Vor einem Gefecht wurden Möbel und Wände weggeräumt.'],
+  ensign:['Ensign','Flagge','Shows the nation. In battle it was struck only to surrender.','Zeigt die Nation. Im Gefecht wurde sie nur zum Zeichen der Übergabe gestrichen.'],
+  fenders:['Fenders','Reibhölzer','Timbers that keep boats and casks from rubbing the side when they are hoisted in.','Hölzer, an denen Boote und Fässer beim Einholen entlanggleiten, ohne die Bordwand zu beschädigen.'],
+  figurehead:['Figurehead','Galionsfigur','Carved and painted, the pride of the ship.','Geschnitzt und bemalt, der Stolz des Schiffes.'],
+  fishRoom:['Fish room','Fischkammer','Salted fish in casks, apart from the other food.','Gesalzener Fisch in Fässern, getrennt von den anderen Vorräten.'],
+  foreCourse:['Fore course','Focksegel','The lowest and largest sail of the fore mast.','Das unterste und größte Segel des Fockmasts.'],
+  foreGallantSail:['Fore topgallant sail','Vorbramsegel','A light sail for light winds.','Ein leichtes Segel für schwachen Wind.'],
+  foreGallantYard:['Fore topgallant yard','Vorbramrah','Light enough to be sent down on deck in bad weather.','Leicht genug, um bei schlechtem Wetter an Deck genommen zu werden.'],
+  foreGuns:['Forecastle guns','Geschütze auf der Back','Long guns that could also fire ahead at a ship being chased.','Lange Geschütze, die auch nach vorn auf ein verfolgtes Schiff schießen konnten.'],
+  foreHatch:['Fore hatch','Vorluke','Opening with a grating, so that light and air came down.','Öffnung mit einem Gitter, durch das Licht und Luft nach unten kamen.'],
+  foreMast:['Fore mast','Fockmast','Made in lengths one above the other: lower mast, topmast and topgallant mast.','Aus Stücken übereinander: Untermast, Stenge und Bramstenge.'],
+  foreShrouds:['Fore shrouds','Fockwanten','Tarred hemp ropes that hold the mast to the sides. Across them the ratlines form a ladder.','Geteerte Hanftaue, die den Mast seitlich halten. Die Webeleinen quer darüber bilden eine Leiter.'],
+  foreTopYard:['Fore topsail yard','Vormarsrah','Hoisted up the topmast together with its sail.','Wird mit dem Segel an der Stenge hochgezogen.'],
+  foreTopsail:['Fore topsail','Vormarssegel','Topsails were the working sails, set in almost any weather and made smaller with reefs.','Die Marssegel waren die wichtigsten Segel, bei fast jedem Wetter gesetzt und mit Reffs verkleinert.'],
+  foreYard:['Fore yard','Fockrah','The lowest yard of the fore mast.','Die unterste Rah des Fockmasts.'],
+  forecastle:['Forecastle','Back','The short deck over the bow. From here the head sails and the anchors were worked.','Das kurze Deck über dem Bug. Von hier wurden Vorsegel und Anker bedient.'],
+  futtocks:['Frames and planking','Spanten und Planken','The side is built in layers: planks outside, frames in the middle, a second skin of planks inside. Joints, seams and nails are drawn as was usual.','Die Bordwand besteht aus Schichten: außen Planken, in der Mitte Spanten, innen eine zweite Haut aus Planken. Stöße, Fugen und Nägel sind zeitüblich gezeichnet.'],
+  gaff:['Gaff','Gaffel','The slanting spar that carries the mizzen sail.','Die schräge Spiere, die das Besansegel trägt.'],
+  boom:['Boom','Baum','The spar along the foot of the sail.','Die Spiere am Fuß des Segels.'],
+  gallery:['Quarter gallery','Seitengalerie','A bay with windows on each side of the stern. The officers’ closets were here.','Ein Erker mit Fenstern an jeder Seite des Hecks. Hier lagen die Aborte der Offiziere.'],
+  galley:['Galley','Kombüse','An iron stove with coppers in which the food of the whole crew was cooked, with an oven and a spit.','Ein eiserner Herd mit Kesseln, in denen für die ganze Mannschaft gekocht wurde, mit Backofen und Bratspieß.'],
+  greatCabin:['Great cabin','Große Kajüte','The best room of the ship, across the whole stern. In battle it was cleared like every other deck.','Der beste Raum des Schiffes über die ganze Breite des Hecks. Im Gefecht wurde er geräumt wie jedes andere Deck.'],
+  gunDeck:['Gun deck','Batteriedeck','The heavy guns stand here, low in the ship. The men slept between them in hammocks.','Hier stehen tief im Schiff die schweren Geschütze. Dazwischen schliefen die Männer in Hängematten.'],
+  gunroom:['Gunroom','Konstabelkammer','The gunner’s stores, right aft under the tiller.','Das Lager des Stückmeisters, ganz achtern unter der Ruderpinne.'],
+  handPumps:['Hand pumps','Handpumpen','Bored elm trunks. They brought up sea water for washing the decks and for fire.','Durchbohrte Ulmenstämme. Sie förderten Seewasser zum Deckwaschen und gegen Feuer.'],
+  hawse:['Hawse holes','Ankerklüsen','The anchor cables run out here.','Hier laufen die Ankertaue aus.'],
+  head:['Head','Galion','The open platform before the bow. The seats of ease for the crew were here.','Die offene Plattform vor dem Bug. Hier lagen die Aborte der Mannschaft.'],
+  hold:['Hold','Laderaum','Water, beer and salt meat in casks, stowed in layers on iron or shingle ballast.','Wasser, Bier und Salzfleisch in Fässern, in Lagen über Ballast aus Eisen oder Kies gestaut.'],
+  hull:['Hull','Rumpf','The body of the ship.','Der Schiffskörper.'],
+  jib:['Jib','Klüver','A three-cornered sail before the fore mast. It helps to turn the ship.','Ein dreieckiges Segel vor dem Fockmast. Es hilft beim Drehen des Schiffes.'],
+  keel:['Keel','Kiel','The backbone, scarfed together from several long timbers.','Das Rückgrat, aus mehreren langen Balken zusammengelascht.'],
+  keelson:['Keelson','Kielschwein','Lies on the floor timbers above the keel and clamps them down. The masts stand on it.','Liegt über dem Kiel auf den Bodenwrangen und klemmt sie fest. Auf ihm stehen die Masten.'],
+  knees:['Knees','Knie','Grown pieces of oak that tie the ends of the beams to the side.','Krumm gewachsene Eichenstücke, die die Balkenenden mit der Bordwand verbinden.'],
+  ladder:['Ladders','Niedergänge','Steep stairs from deck to deck. They could be taken away.','Steile Treppen von Deck zu Deck. Sie ließen sich wegnehmen.'],
+  lantern:['Stern lantern','Hecklaterne','Ships in company followed its light at night.','Nachts folgten Schiffe im Verband ihrem Licht.'],
+  lightRoom:['Light room','Lichtkammer','A lamp behind glass lit the magazine from here. No flame was allowed among the powder.','Von hier beleuchtete eine Lampe hinter Glas die Pulverkammer. Beim Pulver war kein Feuer erlaubt.'],
+  lines:['Running rigging','Laufendes Gut','Ropes that move: braces turn the yards, sheets and tacks hold the corners of the sails.','Tauwerk, das bewegt wird: Brassen drehen die Rahen, Schoten und Halsen halten die Ecken der Segel.'],
+  lowerGuns:['Lower deck guns','Geschütze im unteren Deck','The heaviest guns stand lowest. Each needed a crew of a dozen men or more.','Die schwersten Geschütze stehen am tiefsten. Jedes brauchte ein Dutzend Männer oder mehr.'],
+  magazine:['Magazine','Pulverkammer','The powder in casks and cartridges, below the waterline, away from every flame.','Das Pulver in Fässern und Kartuschen, unter der Wasserlinie und fern von jedem Feuer.'],
+  mainCourse:['Main course','Großsegel','The lowest and largest sail of the ship.','Das unterste und größte Segel des Schiffes.'],
+  mainGallantSail:['Main topgallant sail','Großbramsegel','A light sail for light winds.','Ein leichtes Segel für schwachen Wind.'],
+  mainGallantYard:['Main topgallant yard','Großbramrah','Light enough to be sent down on deck in bad weather.','Leicht genug, um bei schlechtem Wetter an Deck genommen zu werden.'],
+  mainHatch:['Main hatch','Großluke','The largest opening. Casks and guns came down here.','Die größte Öffnung. Hier kamen Fässer und Geschütze hinunter.'],
+  mainMast:['Main mast','Großmast','Made in lengths one above the other: lower mast, topmast and topgallant mast. It stands on the keelson.','Aus Stücken übereinander: Untermast, Stenge und Bramstenge. Er steht auf dem Kielschwein.'],
+  mainShrouds:['Main shrouds','Großwanten','Tarred hemp ropes that hold the mast to the sides. Deadeyes and lanyards keep them tight.','Geteerte Hanftaue, die den Mast seitlich halten. Jungfern und Taljereeps spannen sie.'],
+  mainTopYard:['Main topsail yard','Großmarsrah','Hoisted up the topmast together with its sail.','Wird mit dem Segel an der Stenge hochgezogen.'],
+  mainTopsail:['Main topsail','Großmarssegel','Topsails were the working sails, set in almost any weather and made smaller with reefs.','Die Marssegel waren die wichtigsten Segel, bei fast jedem Wetter gesetzt und mit Reffs verkleinert.'],
+  mainYard:['Main yard','Großrah','The lowest and longest yard.','Die unterste und längste Rah.'],
+  manger:['Manger','Schlingerwand am Bug','A pen behind the hawse holes that caught the water from the wet cables. Animals for slaughter were kept here.','Ein Verschlag hinter den Klüsen, der das Wasser der nassen Ankertaue auffing. Hier stand auch das Schlachtvieh.'],
+  marks:['Draught marks','Tiefgangsmarken','Feet of water above the keel, in Roman numbers.','Fuß Wasser über dem Kiel, in römischen Zahlen.'],
+  mess:['Mess tables and hammocks','Backstische und Hängematten','The crew ate at tables hung between the guns and slept above them in hammocks.','Die Mannschaft aß an Tischen, die zwischen den Geschützen hingen, und schlief darüber in Hängematten.'],
+  middleDeck:['Middle gun deck','Mittleres Batteriedeck','The deck between the lower and the upper battery.','Das Deck zwischen der unteren und der oberen Batterie.'],
+  middleGuns:['Middle deck guns','Geschütze im mittleren Deck','Lighter than those below, so that the ship stayed stable.','Leichter als die darunter, damit das Schiff stabil blieb.'],
+  mizzenGallantSail:['Mizzen topgallant sail','Kreuzbramsegel','A light sail for light winds.','Ein leichtes Segel für schwachen Wind.'],
+  mizzenGallantYard:['Mizzen topgallant yard','Kreuzbramrah','The smallest of the yards.','Die kleinste der Rahen.'],
+  mizzenMast:['Mizzen mast','Kreuzmast','The aftermost mast. Its sails keep the ship turned to the wind.','Der hinterste Mast. Seine Segel halten das Schiff am Wind.'],
+  mizzenSail:['Mizzen sail','Besansegel','Set along the ship, it balances the sails at the bow.','Längs zum Schiff gesetzt, gleicht es die Segel am Bug aus.'],
+  mizzenShrouds:['Mizzen shrouds','Kreuzwanten','Tarred hemp ropes that hold the mast to the sides.','Geteerte Hanftaue, die den Mast seitlich halten.'],
+  mizzenTopYard:['Mizzen topsail yard','Kreuzmarsrah','Hoisted up the topmast together with its sail.','Wird mit dem Segel an der Stenge hochgezogen.'],
+  mizzenTopsail:['Mizzen topsail','Kreuzmarssegel','Backed against the wind, it took way off the ship.','Gegen den Wind gestellt, bremste es das Schiff.'],
+  mizzenCourse:['Mizzen course','Kreuzsegel','The lowest square sail of the mizzen mast.','Das unterste Rahsegel des Kreuzmasts.'],
+  orlop:['Orlop','Orlopdeck','The lowest deck, below the waterline, dark and without ports.','Das unterste Deck, unter der Wasserlinie, dunkel und ohne Pforten.'],
+  orlopCabins:['Cabins on the orlop','Kammern im Orlop','Small cabins for warrant officers and berths for midshipmen, lit by candles.','Kleine Kammern für Deckoffiziere und Kojen für Seekadetten, von Kerzen beleuchtet.'],
+  orlopStores:['Stores','Lasten','Sails, ropes, blocks and tools of sailmaker, boatswain and carpenter.','Segel, Tauwerk, Blöcke und Werkzeug von Segelmacher, Bootsmann und Zimmermann.'],
+  pillars:['Pillars','Deckstützen','They carry the weight of guns and decks down to the keelson.','Sie tragen das Gewicht der Geschütze und Decks bis zum Kielschwein.'],
+  poop:['Poop','Poopdeck','The short deck right aft, the roof of the captain’s cabin. Signals were hoisted here.','Das kurze Deck ganz achtern, zugleich das Dach der Kapitänskajüte. Hier wurden Signale gesetzt.'],
+  quarterDeck:['Quarterdeck','Achterdeck','From here the ship was commanded and steered.','Von hier wurde das Schiff geführt und gesteuert.'],
+  quarterGuns:['Quarterdeck guns','Geschütze auf dem Achterdeck','Light guns, because they stand high above the water.','Leichte Geschütze, weil sie hoch über dem Wasser stehen.'],
+  rail:['Rail and hammock nettings','Reling und Finknetze','By day the rolled hammocks were stowed in nets along the rail, a shelter against splinters and musket balls.','Tagsüber lagen die gerollten Hängematten in Netzen auf der Reling, ein Schutz gegen Splitter und Musketenkugeln.'],
+  rudder:['Rudder','Ruder','Hangs on the stern post by iron pintles that turn in gudgeons.','Hängt mit eisernen Zapfen in Ösen am Achtersteven.'],
+  scale:['Scale','Maßstab','Feet and metres on the drawing.','Fuß und Meter in der Zeichnung.'],
+  shotLocker:['Shot locker','Kugelkammer','Iron shot is the heaviest load, so it lies in the middle at the main mast.','Eisenkugeln sind die schwerste Last, deshalb liegen sie in der Mitte am Großmast.'],
+  sickBerth:['Sick berth','Lazarett','Cots for the sick near the bow, with more light and air than below.','Kojen für Kranke am Bug, mit mehr Licht und Luft als weiter unten.'],
+  spiritRoom:['Spirit room','Schnapslast','Rum, brandy and wine under lock and key.','Rum, Branntwein und Wein unter Verschluss.'],
+  spritsailYard:['Spritsail yard','Blinderah','Hangs across under the bowsprit and is seen here from its end.','Hängt quer unter dem Bugspriet und ist hier vom Ende gesehen.'],
+  stays:['Stays','Stage','Thick ropes that hold the masts from ahead.','Dicke Taue, die die Masten nach vorn halten.'],
+  staysail:['Staysails','Stagsegel','Three-cornered sails that run on the stays.','Dreieckige Segel, die an den Stagen laufen.'],
+  steerage:['Steerage','Vorraum','The lobby before the cabins.','Der Vorraum vor den Kajüten.'],
+  stem:['Stem','Vorsteven','The timber that closes the bow. The planks end in a groove in it.','Das Holz, das den Bug schließt. Die Planken enden in einer Nut darin.'],
+  steps:['Side steps','Bordtritte','The way on board from a boat, with a rope on each side.','Der Weg vom Boot an Bord, mit einem Tau an jeder Seite.'],
+  sternBody:['Stern','Heck','The ship from behind.','Das Schiff von hinten.'],
+  sternWindows:['Stern windows','Heckfenster','They light the cabins of admiral, captain and officers.','Sie geben den Kajüten von Admiral, Kapitän und Offizieren Licht.'],
+  surgeon:['Dispensary','Apotheke','Chests with medicines and instruments.','Kisten mit Arzneien und Instrumenten.'],
+  tiller:['Tiller','Ruderpinne','The long lever of the rudder. Ropes lead from its end over rollers up to the wheel.','Der lange Hebel des Ruders. Von seinem Ende führen Taue über Rollen hinauf zum Steuerrad.'],
+  transoms:['Transoms','Heckbalken','Timbers across the stern post that carry the stern.','Hölzer quer vor dem Achtersteven, die das Heck tragen.'],
+  upperDeck:['Upper deck','Oberdeck','The highest deck that runs the whole length of the ship.','Das oberste Deck, das über die ganze Länge durchläuft.'],
+  upperGuns:['Upper deck guns','Geschütze im Oberdeck','The upper battery.','Die obere Batterie.'],
+  waist:['Waist','Kuhl','The open middle of the ship between quarterdeck and forecastle.','Die offene Mitte des Schiffes zwischen Achterdeck und Back.'],
+  wales:['Wales','Barghölzer','Bands of extra thick planks that hold the ship together lengthwise.','Bänder aus besonders dicken Planken, die das Schiff in der Länge zusammenhalten.'],
+  wardroom:['Wardroom','Offiziersmesse','Lieutenants, master and surgeon ate here. Their cabins lay along the sides.','Hier aßen Leutnants, Steuermann und Arzt. Ihre Kammern lagen an den Seiten.'],
+  well:['Pump well','Pumpensod','A walled shaft around main mast and pumps, where the water in the ship gathers.','Ein mit Brettern verkleideter Schacht um Großmast und Pumpen, in dem sich das Wasser im Schiff sammelt.'],
+  wheel:['Steering wheel','Steuerrad','Ropes run from its barrel down to the tiller.','Von seiner Trommel laufen Taue hinunter zur Ruderpinne.'],
+  windlass:['Windlass','Bratspill','A lying drum turned with bars to heave up the anchor.','Eine liegende Trommel, mit Spaken gedreht, um den Anker zu hieven.'],
+  skylight:['Skylight','Oberlicht','Glass over the cabin, protected by bars.','Glas über der Kajüte, durch Stäbe geschützt.']
+}
+const lists=o=>Object.entries(o??{}).flatMap(([from,ids])=>ids.split(' ').map(id=>[id,from]))
+const spar={mainMast:'main',foreMast:'fore',mizzenMast:'mizzen',bowsprit:'bowsprit'},size=({feet,thick})=>{
+  const inches=Math.round(feet*12),f=Math.floor(inches/12),r=inches%12
+  return [`${f} feet${r?` ${r} inches`:''} long${thick?` and ${Math.round(thick)} inches thick`:''}`,`${f} Fuß${r?` ${r} Zoll`:''} lang${thick?` und ${Math.round(thick)} Zoll dick`:''}`]
+}
+/**
+ * The words of one ship. drawn: ids of all parts on its sheets. plan, record, derived: how sure a part is, {'source keys':'ids'}, the rest is usual for the time.
+ * own: {id:{name,text,more}} replaces name or text, or adds a sentence. cuts: places for the cross-section.
+ * spars and rule: lengths of masts and yards and a sentence on where they come from.
+ */
+export function words(drawn,{plan,record,derived,own={},cuts={},spars={},rule=['',''],units=['','']}){
+  const sure={}
+  for(const [proof,o] of Object.entries({derived,record,plan}))for(const [id,from] of lists(o))sure[id]={proof,from}
+  return Object.fromEntries(drawn.map(id=>{
+    const base=W[id],o=own[id]??{},{proof='typical',from=''}=sure[id]??{},s=spars[spar[id]??id]
+    if(!base&&!(o.name&&o.text))return [id,undefined]
+    const text=(o.text??base.slice(2)).map((v,i)=>[v,s&&!o.text?`${spar[id]&&id!=='bowsprit'?['Lower mast ','Untermast '][i]:''}${size(s)[i].replace(/^./,c=>spar[id]&&id!=='bowsprit'?c:c.toUpperCase())}${units[i]}.${rule[i]?' '+rule[i]:''}`:'',o.more?.[i]].filter(Boolean).join(' '))
+    return [id,{proof:o.proof??proof,name:o.name??base.slice(0,2),text,from:(o.from??from).split(' ').filter(Boolean),cut:cuts[id]}]
+  }))
+}
+export const drawnIn=svgs=>[...new Set(svgs.flatMap(s=>[...s.matchAll(/data-part="(\w+)"/g)].map(m=>m[1])))]
+/** Everything on the sheets of a ship in both states. */
+export const everySheet=(ship,enlarged=()=>'')=>[false,true].flatMap(alt=>[ship.side({alt}),ship.long({alt}),ship.ends({alt}),...Object.keys(ship.S.plans).map(id=>ship.deckPlan(id,{alt})),...Array.from({length:Math.floor((ship.reach[1]-ship.reach[0])/2)+1},(_,i)=>ship.cross(ship.reach[0]+i*2,{alt}))]).concat(enlarged())

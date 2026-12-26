@@ -53,7 +53,7 @@ export async function add(data){
           box=make('section','consulCentury',make('h3','',y<0?t(`${-at}${['th','st','nd','rd'][-at]||'th'} century BCE`,`${-at}. Jahrhundert v. Chr.`):t(`${at}${['th','st','nd','rd'][at]||'th'} century CE`,`${at}. Jahrhundert n. Chr.`)))
           parts.push(box)
         }
-        const el=make('div','consulYear',make('b','',date(String(y))),make('div','',...a.map(one),b.length&&make('span','',t('then: ','danach: ')),...b.map(one),note!==undefined&&make('small','',words(notes[note]))))
+        const el=make('div','consulYear',make('b','',date(String(y))),make('div','',...a.map(one),b.length>0&&make('span','',t('then: ','danach: ')),...b.map(one),note!==undefined&&make('small','',words(notes[note]))))
         el.dataset.year=y
         box.append(el)
       }

@@ -4,7 +4,7 @@ The [ships register](https://h3pdesign.github.io/MapHistory/#ships) shows every 
 
 ## Contents and limits
 
-- 1,800 entries. 107 of them are types: ships whose name is not known, or that go by their captain or city in the battles, share one page for each type and navy.
+- 3,528 entries. 109 of them are types: ships whose name is not known, or that go by their captain or city in the battles, share one page for each type and navy.
 - A ship that fought in several battles has one page. Same name, same navy and a similar number of guns within 30 years count as the same ship, unless she was lost before. Known exceptions stand in [ships.txt](../data/ships.txt) in the lines with `!`. Other mistakes of this kind are possible, above all in the 17th century.
 - About 150 ships have a story written for the register. The others show what the battle says about them and a text on their type.
 - Launch year, yard and some sizes of 302 ships of the battles come from [Wikidata](https://www.wikidata.org/) (CC0) in [ship-facts.txt](../data/ship-facts.txt). Only ships with one entry that fits name, navy and time were taken. Each page links its entry. The other facts of a battle come from the sources of [that battle](battles.md).
@@ -12,6 +12,16 @@ The [ships register](https://h3pdesign.github.io/MapHistory/#ships) shows every 
 - The dated history of a ship (launch, voyages, stations, refits, end) stands in [ship-history.txt](../data/ship-history.txt), each line with its source. The build reads it into `public/ships/history.json`. So far 308 ships have one: ships of the voyages, British ships from Lecky’s *The King’s Ships* (letters A to J only), American ships from the *Dictionary of American Naval Fighting Ships*, Japanese losses from JANAC. Pages of other ships say that the history is missing.
 - Stories were compared with sources in December 2026. A story that no source confirms yet is marked with `unsure` in ships.txt, and the page says so.
 - Models of sailing and rowed warships show the type of the time and not the single ship. A hundred and fifteen of them have the ship’s own length and beam from [ship-measures.txt](../data/ship-measures.txt), and as many ports on the lowest gun deck as the usual armament for her guns gives. Hull form, heights, stern, rig and paint stay those of the type; the pictures on the wall also do. Steel ships follow their class. Ships of the expeditions follow the [drawings on the map](expeditions.md#ships), with the same doubts about colours. Sizes marked as estimated were chosen to fit the type.
+
+## Kriegsmarine
+
+1,726 ships of the Kriegsmarine stand in [kriegsmarine.txt](../data/kriegsmarine.txt) by class: all 1,153 commissioned U-boats, the battleships, armoured ships, cruisers, the Graf Zeppelin, destroyers Z 1 to Z 45, torpedo boats, fleet escorts, minesweepers of 1935, 1940 and 1943, motor torpedo boats and nine auxiliary cruisers. Bismarck, Prinz Eugen and Admiral Graf Spee have their entry in ships.txt or come from a battle. `#ships?q=Kriegsmarine` shows them all.
+
+- What became of the U-boats stands in [kriegsmarine-uboats-lost.txt](../data/kriegsmarine-uboats-lost.txt). Date, cause and dead follow uboat.net. Attackers, positions and commanders come from the list of the US Navy of 1963 and are used only where cause and date agree, because later research corrected many losses.
+- `scripts/ships.mjs` writes launch, commissioning and end into the history. Deployments of the big ships stand in ship-history.txt. Most small ships and boats have no patrols or deployments yet.
+- The models show the class. Differences between sisters, rebuildings and camouflage are not shown. The auxiliary cruisers share one freighter.
+- Missing: S 1, S 6, S 159 to S 166 and other boats never finished or with unclear dates, R-boats, minelayers, tenders, supply ships, training ships, captured ships and boats, flak ships, barrage breakers, patrol boats, landing craft and midget submarines.
+- `classes` in details.json holds what the ships of a class share. `as` of a ship is the number of its class.
 
 ## Models
 
@@ -37,3 +47,44 @@ A special with drawings of its own for one ship is added in [shipSpecials.js](..
 - `feature` in [shipSpecials.js](../src/shipSpecials.js) gives the ship the large place above all others in the register. After a change of the side view, take its picture `public/ships/resolution/feature.webp` anew: left half in colour, right half as line drawing.
 - [texts.js](../src/resolution/texts.js) explains each part, says whether it is on the plan, named in the records, worked out or only usual for the time, and gives the source.
 - Not certain: some digits in the table of masts and yards, the exact look after the alterations at Sheerness, the gun deck (no plan known), which ports had no gun, and all colours and contents.
+
+## Other ships in full detail
+
+The page itself is [shipDrawing.js](../src/shipDrawing.js) and the same for every ship. All ships but the Resolution are drawn by the tools in [src/shipyard](../src/shipyard).
+
+A ship has a folder there with four files:
+
+1. `plan.js` holds every measured number: deck lines, outlines, waterlines or frames, ports, masts, and the figures written on the plans. `check()` measures the finished drawing. The unit is a foot, x runs from the after end of the gun deck forward, z from the top of the keel upward.
+2. `ship.js` puts rooms, hatches, guns and fittings in place and draws what only this ship has, such as stern and figurehead. `shipyard(spec)` from [draw.js](../src/shipyard/draw.js) makes all sheets from it. `o.alt` is a second state of the ship. `enlarged` is the sheet with the fittings.
+3. `texts.js` has the sources, how sure each part is, and what is known of this ship only. General words for common parts are in [words.js](../src/shipyard/words.js).
+4. `page.js` has the head of the page and the table that compares the drawing with the plans.
+
+[rig.js](../src/shipyard/rig.js) draws masts, yards, ropes and sails and knows the rules printed by David Steel in 1794 for ships without a list of their own. [ornament.js](../src/shipyard/ornament.js) has windows, balusters, carvings and flags. Then add the ship to [shipSpecials.js](../src/shipSpecials.js) with a cover, and to [the test](../src/shipyard/shipyard.test.js). Pictures of plans under copyright are only measured and linked, never added to the repository.
+
+### HMS Victory
+
+- Measured on seven plans in Royal Museums Greenwich, ZAZ0120 to ZAZ0126, at 1:48. They are linked on the page.
+- Two states: Trafalgar 1805, and 1765 as built. Hull, decks and ports are the same for both.
+- Masts and yards follow Steel's rules, because no list of this ship was found.
+- Not certain: the use of single rooms on the orlop, the carvings of 1765, the shades of 1805, furniture and contents.
+
+### Dannebroge
+
+- Measured on five drawings of Rigsarkivet of 1770 to 1772, shown at [Trap Danmark](https://trap.lex.dk/Dannebroge_(1772)): lines, section with lower deck, hold with orlop, sails with the table of spars, ornaments. Their use is restricted, so they are only linked.
+- Unit is the Danish foot of 0.31385 m. The five sheets are tied to each other at the three masts.
+- Two states: fitted out in 1774 and stripped as a blockship in 1801. `stripped` in ship.js holds what changes.
+- Not certain: single words of the room names, calibres, colours, and how far she was cut down for 1801.
+
+### HMS Endeavour
+
+- Measured on four draughts at Greenwich: ZAZ7844 (profile with decks), ZAZ6588 (frames and waterlines), ZAZ6593 (decks of July 1768) and ZAZ6594 (decks and table of spars of October 1771).
+- Rooms carry `when`: false for 1768, true for 1771.
+- She has open rails. `over` draws them, `open` on a battery draws a gun without a port.
+- Not on any draught: the stern from behind, places of the ten carriage guns, colours.
+
+### HMS Bounty
+
+- Measured on ZAZ6665 (profile, body plan, waterlines), ZAZ6668 (decks as fitted, November 1787) and ZAZ6666 (racks for the pots, 1790). ZAZ6667 shows a first plan of June 1787 that was changed.
+- The garden is a fixture with its own `long`, `cross` and `plan` drawings, once with plants (April 1789) and once with empty pots.
+- Breadth is 24 ft 10 in on the draught and 24 ft 3 in in Bligh's book. The lines give the smaller figure.
+- Not on the draughts used: the stern from behind, places of the four guns, colours. Most spars follow Steel's rules.

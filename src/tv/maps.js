@@ -198,7 +198,8 @@ export function ship(name,wide,left,style){
 }
 
 export {stand} from './stand.js'
-export {sheet} from './sheet.js'
+export {sheet,shipWords} from './sheet.js'
+export {act,arrived,frame as moonFrame,moon,moonRest} from './moon.js'
 
 // The buttons and keys of the maps -----------------------------------------------------------------
 const panel=make('div'),card=make('div'),frozen=make('div')

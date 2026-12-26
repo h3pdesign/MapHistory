@@ -1,6 +1,6 @@
 # Art and music
 
-The tab Art holds 227 works by 136 artists and unknown masters, from the sixth century BCE to 1860, and 72 musicians with 87 works, from the Middle Ages to 1870. Every work and person has a picture or, where no free one was found, initials. The page of a person shows life, teachers and pupils, main works, recordings and people of the same time. `src/personPage.js` builds it for artists, musicians and inventors alike. The slide show leads through whatever the filters leave on the wall.
+The tab Art holds 229 works by 136 artists and unknown masters, from the sixth century BCE to 1860, and 72 musicians with 87 works, from the Middle Ages to 1870. Every work and person has a picture or, where no free one was found, initials. The page of a person shows life, teachers and pupils, main works, recordings and people of the same time. `src/personPage.js` builds it for artists, musicians and inventors alike. The slide show leads through whatever the filters leave on the wall.
 
 The same works are events of History of the World. The theme **Culture and art** shows them all. The other themes show them once "Art and music" is ticked on the page Events, which is off at first. A search that finds nothing else also finds them while the switch is off.
 
@@ -8,20 +8,20 @@ The same works are events of History of the World. The theme **Culture and art**
 
 Under "At the easel" an artist paints one of the works, layer by layer, while the story, the pigments and a map stand beside it. `src/ateliers/index.js` lists these works by their id, and a file each holds chapters, layers and the studio. `src/atelier.js` shows the scene and `src/painting.js` paints: it works out how each layer looks from the finished picture and uncovers it with computed brush strokes. The link is `#art?paint=ID`.
 
-- The studio comes from pictures in the public domain and is changed for the scene, which the first chapter says.
+- The studio comes from historical pictures and is changed for the scene, which the first chapter says.
 - **Vermeer, Girl with a Pearl Earring.** The studio is that of his Art of Painting. Order of work, layers and pigments follow Vandivere, Wadum and Leonhardt, [The Girl in the Spotlight](https://doi.org/10.1186/s40494-020-0359-6), Heritage Science 8 (2020). Life and history of the picture: [Mauritshuis](https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring), [Essential Vermeer](https://www.essentialvermeer.com/chronology.html), Encyclopedia.com. The look of the green curtain is a guess.
 - The pictures are made by `scripts/ateliers/*.py`, the maps by `scripts/atelier_maps.py`.
 
 ### Add a painting
 
-1. Choose a picture of the painter at work in the public domain, best a self-portrait. No photographs of real people.
+1. Choose a picture of the painter at work in the public domain, best a self-portrait. No photographs of real people. If there is none, use the portrait of the Art section: `left` or `right` in `studios.json` adds a wall beside it, `stand` a wooden easel, `fade` blends the edge into the wall and `oval` fills the corners of an oval portrait.
 2. Describe the cutout, the arm and the canvas in `data/art/ateliers/studios.json` and the layers in `regions.json`, then run `scripts/ateliers/studio.py` and `parts.py`. They write `public/art/atelier/ID`, `src/ateliers/rooms.json` and `src/ateliers/outlines`.
-3. Write the chapters in `src/ateliers/NAME.js` with `story()` and add the work to `src/ateliers/index.js`, also to `easels` for the start page.
+3. Write the chapters in `src/ateliers/NAME.js` with `story()` and add the work to `src/ateliers/index.js`, also to `easels` for the start page. Then make its two covers there with `scripts/ateliers/covers.mjs` and look at them, some studios need a view of their own.
 4. `node --test src/atelier.test.js` finds missing layers, pictures and texts. Look at every chapter, above all at the arm.
 
 ### Studios and sources of the other paintings
 
-All studio pictures are in the public domain, from Wikimedia Commons, and changed. Nineteen painters have eight chapters each.
+The studio pictures come from Wikimedia Commons and are changed. All are in the public domain or CC0, except the photographs of the portraits of Watteau and Constable (CC BY-SA 4.0). All paintings but the Vermeer have eight chapters.
 
 | Painter | Studio picture | Sources of the text, besides Encyclopedia.com |
 | --- | --- | --- |
@@ -40,10 +40,34 @@ All studio pictures are in the public domain, from Wikimedia Commons, and change
 | Vigée Le Brun | Self-portrait, 1790, Uffizi | Fashion History Timeline (FIT), Metropolitan Museum |
 | Ingres | Ingres as a Young Man | Fondation Napoléon |
 | Goya | Self-portrait in the Studio | Museo del Prado |
-| Friedrich | Kersting, Friedrich in his Studio, 1811 | National Gallery, Staatliche Museen zu Berlin, Hamburger Kunsthalle |
+| Friedrich, Wanderer | Kersting, Friedrich in his Studio, 1811 | National Gallery, Staatliche Museen zu Berlin, Hamburger Kunsthalle |
+| Friedrich, Monk by the Sea | Self-portrait in chalk, 1800, Statens Museum for Kunst | Staatliche Museen zu Berlin (restoration 2013 to 2016, room texts 2024) |
+| Friedrich, Chalk Cliffs | Kersting, Friedrich in his Studio, 1811 | Kunst Museum Winterthur, German History in Documents, The History of Art, The Eclectic Light Company |
 | Courbet | The Painter's Studio, cropped | Fondation Napoléon |
 | Bonheur | Georges Achille-Fould, Rosa Bonheur in her studio, 1893 | Metropolitan Museum, National Gallery, Royal Collection Trust |
 | Ivanov | The Studio of Alexander Ivanov in Rome, 1830s | UCL Discovery (Davidson), Arthive, The Moscow Times |
+| van Eyck | Portrait of a Man, 1433, probably a self-portrait | National Gallery |
+| Botticelli | Himself in the Adoration of the Magi, c. 1475 | Finestre sull'Arte |
+| Dürer | Self-portrait, 1500 | Web Gallery of Art, Lutheran Reformation |
+| Holbein, Ambassadors | Self-portrait, drawing | National Gallery |
+| Holbein, Hermann von Wedigh | Self-portrait, drawing | Metropolitan Museum, Margolis, [The Book Half Open](https://press.ici-berlin.org/doi/10.37050/ci-23/margolis_the-book-half-open.html) (2022) |
+| Holbein, Edward VI | Self-portrait, drawing | National Gallery of Art, Web Gallery of Art |
+| Bruegel | The Painter and the Buyer, c. 1566, without the buyer | Kunsthistorisches Museum (bruegel2018.at) |
+| El Greco | Portrait of an Old Man, perhaps himself | The History of Art, Bangalore Review |
+| Caravaggio | Portrait drawing by Ottavio Leoni | National Gallery |
+| Rubens | Self-portrait, 1623 | Smarthistory |
+| Hals | Copy after a self-portrait | The History of Art, Studio International |
+| Ruysch | Portrait by Godfried Schalcken | National Museum of Women in the Arts, The Art Story |
+| Watteau | Pastel by Rosalba Carriera, 1721, Musei Civici Treviso, photograph CC BY-SA 4.0 | Metropolitan Museum, Rodama |
+| Stubbs | Self-portrait | National Gallery |
+| Wright of Derby | Self-portrait, c. 1765 | National Gallery |
+| David | Self-portrait, 1794 | Fondation Napoléon, University of Utah Pressbooks |
+| Turner | Self-portrait, c. 1799 | National Gallery |
+| Constable | Portrait by Daniel Gardner, 1796, photograph by Stephencdickson, CC BY-SA 4.0 | National Gallery |
+| Géricault | Portrait by Horace Vernet, c. 1822 | Paris Atlas |
+| Delacroix | Self-portrait, c. 1837 | The History of Art, Smithsonian Magazine |
+| Spitzweg | Self-portrait, c. 1842 | Bavarian State Painting Collections, Berliner Zeitung |
+| Millais | Self-portrait | Tate |
 
 - The order of work is a reconstruction. Pigments not proven for a painting are those usual at the time. The last chapter says so.
 - Some well-known details, such as quotations, come from general knowledge without a page that was read for them.
@@ -58,7 +82,7 @@ All studio pictures are in the public domain, from Wikimedia Commons, and change
 - Where people were born and died and who taught whom comes from Wikidata, corrected by hand. Places and teachers that are only guessed are left out.
 - Museums, their places and websites, pages about single works and the addresses at [Google Arts & Culture](https://artsandculture.google.com) come from [Wikidata](https://www.wikidata.org) (CC0). Where Wikidata knows none, `g:` in the data line names the page by the path after the domain (`g:asset/NAME/CODE`, `g:entity/m0…`), found by hand. Some of these pages show an old photograph of the work. Without either the link opens a search and says so.
 - Pictures of works are at most 1280 pixels, their previews 800 by 480, portraits 720 and their faces 288. The previews of dark paintings are lifted (`lighter` in `scripts/art.py`), the large pictures stay as they are.
-- Pictures come from [Wikimedia Commons](https://commons.wikimedia.org), only those in the public domain or under CC0, CC BY or CC BY-SA. The author, the licence and a link to the file stand below each picture.
+- Pictures come from [Wikimedia Commons](https://commons.wikimedia.org), only those in the public domain or under CC0, CC BY or CC BY-SA. The author, the licence and a link to the file stand below each picture. Hermann von Wedigh and Edward VI by Holbein come from the open collections of the Metropolitan Museum and the National Gallery of Art.
 - The fuller lives, stations and further works of the 72 musicians were written with the page each of them links. Some well-known dates that these pages leave out come from general knowledge. Further works are not events of the globe.
 - The recordings on the pages of musicians are those of the background music, see [Music](music.md).
 
@@ -85,6 +109,6 @@ The text files are in `data/art`. Lines beginning with `# ` are remarks.
 
 `lives.txt` adds `key|born in|died in|teachers|source` for each person. `data/details-musicians.txt` holds the second part of the life, the stations and further works of every musician and describes its own format. `python3 scripts/details.py` builds `public/art/musicians.json` from it.
 
-Further fields can follow: `file:Name.jpg` for another picture on Commons or `file:none`, `face:x y size` for the round portrait, `listen:id` for recordings in `src/pieces.json`, and `=year event title` when History of the World has the event already. `events.txt` lists more events that belong to the theme.
+Further fields can follow: `file:Name.jpg` for another picture on Commons or `file:none`, `own:` with the address of a museum page for a picture downloaded by hand from its open collection (CC0), which `art.py` then leaves alone, `face:x y size` for the round portrait, `listen:id` for recordings in `src/pieces.json`, and `=year event title` when History of the World has the event already. `events.txt` lists more events that belong to the theme.
 
 `python3 scripts/art.py FOLDER` writes `public/art`, then `python3 scripts/history.py` and `python3 scripts/introductions.py` renew the events. `src/art.js` is the section, `src/artData.js` joins it with the events.

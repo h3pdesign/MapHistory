@@ -7,7 +7,7 @@ import {modelKit,mix,smooth,tint,PAINT,SIDE,DECK,WINDOWS,CLOTH,WOOD,METAL,REED} 
 // say (hull, bands, ports, masts, sails, funnels, flags), so a new vessel there gets its model by itself. `sizes` holds
 // length and beam of the hull in metres; without a line here a vessel gets the usual size of its form.
 export const sizes={
-  egyptian:[22,5.4],trader:[19,6.2],phoenician:[26,4.4],trireme:[36,4.6],sewn:[22,6.4],dhow:[23,6.6],embassy:[30,8.5],redseal:[36,8.6],bezaisen:[22,7],junk:[32,8.6],treasure:[70,17],longship:[27,4.9],knarr:[16,4.8],rusboat:[18,3.4],
+  egyptian:[22,5.4],trader:[19,6.2],corbita:[27,8],liburnian:[30,5],phoenician:[26,4.4],trireme:[36,4.6],sewn:[22,6.4],dhow:[23,6.6],embassy:[30,8.5],redseal:[36,8.6],bezaisen:[22,7],junk:[32,8.6],treasure:[70,17],longship:[27,4.9],knarr:[16,4.8],rusboat:[18,3.4],
   round:[26,8.4],caravel:[21,6.4],roundcaravel:[23,7],santamaria:[21,7],nina:[18,5.6],carrack:[27,8.6],nau:[35,11],saogabriel:[26,8.4],matthew:[20,6.1],victoria:[21,6.9],dauphine:[24.5,7],englishcarrack:[27,7.8],galleon:[36,10.4],goldenhind:[24,6.4],bautista:[35,11],gabriel:[14,4],
   halvemaen:[21.3,5.3],dutchship:[28,7],indiaman:[45,10.5],englishship:[27,7],koch:[19,6],strug:[18,4.6],frederik:[36,11],lineship:[43.9,12.2],packet:[24.4,6.7],endeavour:[32.3,8.9],resolution:[33.7,10.8],frenchship:[41,8.9],etoile:[34,8.8],corvette:[38,9.7],spanishship:[33.3,8.8],bounty:[27.7,7.4],
   investigator:[30.6,8.7],discoverer:[30.2,8.6],ship:[36,9.5],oldship:[32,8.8],russianship:[37,9.6],rurik:[24,6.7],brig:[23,6.9],hecla:[32,8.8],victory:[26,6.2],beagle:[27.5,7.5],vincennes:[38.7,10.6],erebus:[32,8.8],erebus1845:[32,8.8],investigator1850:[36,8.6],whaler:[33,8.5],novara:[51,14.3],tegetthoff:[38.3,7.3],

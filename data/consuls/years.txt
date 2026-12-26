@@ -1,0 +1,1052 @@
+# year: consuls / those who took over during the year | note en | note de. Years before Christ have a minus.
+# Sources: Wikidata (CC0), checked against Liebenam, Fasti consulares, 1909 (public domain).
+-509: q223440 q353188 / q705766 q318726 q722098
+-508: q318726 q947179
+-507: q318726 q722098
+-506: q210415 q953155
+-505: q673518 q720505
+-504: q318726 q947179
+-503: q396971 q720505
+-502: q444151 q953614
+-501: q1236578 q529867
+-500: q145194 q947119
+-499: q529163 q784108
+-498: q512908 q529867
+-497: q548179 q1236570
+-496: q657468 q691028
+-495: q745111 q774066
+-494: q282684 q773119
+-493: q1236578 q444151
+-492: q1247709 q636872
+-491: q1236570 q548179
+-490: q1235703 q210415
+-489: q1235787 q767679
+-488: q1232450 q771120
+-487: q1235782 q720802
+-486: q444151 q1235715
+-485: q782025 q633484
+-484: q1236045 q763048
+-483: q1232953 q972109
+-482: q138217 q633484
+-481: q1236045 q687592
+-480: q1232953 q637903
+-479: q1236045 q936992
+-478: q763048 q1542243 / q1229504
+-477: q1215156 q1225680
+-476: q1215748 q692406
+-475: q1225441 q604505
+-474: q1229755 q772868
+-473: q763048 q542712
+-472: q1227240 q685423
+-471: q621105 q185519
+-470: q454549 q972109
+-469: q1227224 q637386
+-468: q1223660 q185519
+-467: q1236548 q454549
+-466: q1223660 q675499
+-465: q1236548 q185519
+-464: q787709 q728918
+-463: q1231937 q653740
+-462: q673761 q721616
+-461: q1235764 q286382
+-460: q1225441 q683347 / q309637
+-459: q1236548 q1229771
+-458: q604505 q12282629 / q1248143
+-457: q1215156 q1247362
+-456: q1225327 q1237502
+-455: q1215172 q1225290
+-454: q1215220 q682934
+-453: q747560 q730905 / q728918
+-452: q1215801 q1219393
+-451: q1051213 q670211 | In the course of the year ten men, the decemvirs, took over from the consuls. | Im Lauf des Jahres lösten zehn Männer, die Decemvirn, die Konsuln ab.
+-450:  | Ten men, the decemvirs, governed and wrote down the Twelve Tables. | Zehn Männer, die Decemvirn, regierten und schrieben die Zwölf Tafeln auf.
+-449: q1236600 q612508
+-448: q1223449 q1248386
+-447: q64612 q20819686
+-446: q185519 q396939
+-445: q1215372 q1243430
+-444:  / q643853 q1230967 | Consular tribunes governed first and had to resign. | Zuerst regierten Konsulartribunen, die zurücktreten mussten.
+-443: q185519 q64612
+-442: q1219081 q1229537
+-441: q1215548 q745715
+-440: q1227230 q635008
+-439: q1223456 q185519
+-438:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-437: q64612 q969058 / q19295754
+-436: q668731 q721605
+-435: q1215339 q20819686
+-434:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-433:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-432:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-431: q1215542 q1230271
+-430: q3838878 q5759246
+-429: q1225143 q969058
+-428: q772631 q1230271
+-427: q3231136 q3656047
+-426:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-425:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-424:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-423: q1226289 q776033
+-422:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-421: q1219173 q541631
+-420:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-419:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-418:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-417:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-416:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-415:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-414:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-413: q1223575 q11689777
+-412: q1215388 q763391
+-411: q545166 q28517125
+-410: q1224468 q1239057
+-409: q11689777 q1229778
+-408:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-407:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-406:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-405:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-404:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-403:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-402:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-401:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-400:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-399:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-398:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-397:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-396:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-395:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-394:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-393: q1243140 q1215519 / q1215182 q549304
+-392: q1243140 q435392
+-391:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-390:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-389:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-388:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-387:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-386:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-385:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-384:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-383:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-382:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-381:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-380:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-379:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-378:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-377:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-376:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-375:  | The ancient lists know no officials for these years; the tribunes of the people are said to have blocked the elections. | Für diese Jahre nennen die antiken Listen keine Beamten; die Volkstribunen sollen die Wahlen verhindert haben.
+-374:  | The ancient lists know no officials for these years; the tribunes of the people are said to have blocked the elections. | Für diese Jahre nennen die antiken Listen keine Beamten; die Volkstribunen sollen die Wahlen verhindert haben.
+-373:  | The ancient lists know no officials for these years; the tribunes of the people are said to have blocked the elections. | Für diese Jahre nennen die antiken Listen keine Beamten; die Volkstribunen sollen die Wahlen verhindert haben.
+-372:  | The ancient lists know no officials for these years; the tribunes of the people are said to have blocked the elections. | Für diese Jahre nennen die antiken Listen keine Beamten; die Volkstribunen sollen die Wahlen verhindert haben.
+-371:  | The ancient lists know no officials for these years; the tribunes of the people are said to have blocked the elections. | Für diese Jahre nennen die antiken Listen keine Beamten; die Volkstribunen sollen die Wahlen verhindert haben.
+-370:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-369:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-368:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-367:  | Consular tribunes governed instead of consuls. | Konsulartribunen regierten anstelle von Konsuln.
+-366: q1623851 q957585
+-365: q1219373 q1227246
+-364: q738433 q363096
+-363: q1623851 q761513
+-362: q1219373 q1227246
+-361: q738433 q762148
+-360: q1223522 q709224
+-359: q1223541 q1234317
+-358: q667426 q765449
+-357: q1223541 q935315
+-356: q709224 q1234317
+-355: q738433 q1219158
+-354: q709224 q1230841
+-353: q738433 q1219158
+-352: q1219030 q935315
+-351: q1230841 q738433
+-350: q1234317 q536510
+-349: q589448 q657609
+-348: q1234317 q453874
+-347: q678892 q714821
+-346: q453874 q1223522
+-345: q1225697 q531317
+-344: q714821 q935315
+-343: q453874 q772650
+-342: q1227246 q935315
+-341: q678892 q963870
+-340: q374579 q714821
+-339: q1234290 q957658
+-338: q1227354 q1231649
+-337: q524342 q857105
+-336: q1223439 q1229565
+-335: q453874 q579548
+-334: q1236455 q388233
+-333:  | A dictator instead of consuls; historians doubt that this year existed. | Ein Diktator anstelle von Konsuln; Historiker bezweifeln, dass es dieses Jahr gab.
+-332: q63447 q772650
+-331: q369710 q681987
+-330: q1219055 q1229565
+-329: q1219017 q963870
+-328: q667501 q1239485
+-327: q1234290 q655227
+-326: q682087 q465309
+-325: q1181853 q1227354
+-324:  | A dictator instead of consuls; historians doubt that this year existed. | Ein Diktator anstelle von Konsuln; Historiker bezweifeln, dass es dieses Jahr gab.
+-323: q186023 q857105
+-322: q1146364 q435352
+-321: q388233 q1236455
+-320: q1234290 q465309
+-319: q186023 q465309
+-318: q1229491 q646782
+-317: q929627 q1232881
+-316: q1541672 q780270
+-315: q465309 q1234290
+-314: q1225670 q857105
+-313: q465309 q929627
+-312: q1225268 q504145
+-311: q1232881 q929627
+-310: q435352 q1229497
+-309:  | A dictator instead of consuls; historians doubt that this year existed. | Ein Diktator anstelle von Konsuln; Historiker bezweifeln, dass es dieses Jahr gab.
+-308: q435352 q504145
+-307: q1236683 q297783
+-306: q1227261 q671846
+-305: q94504 q974489 / q1541247
+-304: q604360 q93734
+-303: q2005395 q3656285
+-302: q1406693 q1306266
+-301:  | A dictator instead of consuls; historians doubt that this year existed. | Ein Diktator anstelle von Konsuln; Historiker bezweifeln, dass es dieses Jahr gab.
+-300: q2005378 q453874
+-299: q135279 q541532 / q453874
+-298: q151478 q374630
+-297: q435352 q504145
+-296: q1236683 q297783
+-295: q435352 q504145
+-294: q94504 q939001
+-293: q1284884 q1873631
+-292: q921720 q3656280
+-291: q94504 q3622420
+-290: q382948 q723447
+-289: q1225268 q267630
+-288: q671846 q1227261
+-287: q1247322 q359960
+-286: q1491401 q3656277
+-285: q1379447 q1491434
+-284: q742159 q521498
+-283: q1074016 q716420
+-282: q1196109 q1266814
+-281: q534347 q930850
+-280: q1261606 q554292
+-279: q155350 q967385
+-278: q1196109 q1266814
+-277: q3622420 q723447
+-276: q165842 q921720
+-275: q1371755 q382948
+-274: q382948 q760991
+-273: q1491434 q741553
+-272: q1284884 q1873631
+-271: q1721011 q359963
+-270: q165842 q718803
+-269: q715851 q766216
+-268: q2352992 q938462
+-267: q318718 q324602
+-266: q1377947 q324608
+-265: q1278978 q3265890
+-264: q1284890 q453947
+-263: q589792 q715220
+-262: q126117 q1293236
+-261: q1159621 q2437174
+-260: q435408 q453853
+-259: q155097 q708483
+-258: q714798 q857110
+-257: q718803 q965435
+-256: q554325 q348825 / q318718
+-255: q1338514 q1533112
+-254: q453853 q714798
+-253: q451265 q868074
+-252: q2603991 q526243
+-251: q359810 q5316467
+-250: q554325 q965435
+-249: q3179370 q435404
+-248: q2603991 q526243
+-247: q2004905 q359810
+-246: q358759 q589792
+-245: q2341549 q542883
+-244: q451265 q772848
+-243: q3656290 q457620
+-242: q453899 q577184
+-241: q772848 q2741403
+-240: q155312 q434133
+-239: q2123411 q5317421
+-238: q1284899 q2486141
+-237: q710851 q934699
+-236: q1338451 q2005427
+-235: q2341549 q718133
+-234: q304970 q969126
+-233: q1278949 q274545
+-232: q1276902 q1822558
+-231: q1619093 q715490
+-230: q1392265 q736087
+-229: q304970 q974502
+-228: q969126 q274545
+-227: q721800 q781626
+-226: q1289385 q721806
+-225: q567799 q947736
+-224: q710851 q718133
+-223: q318879 q581419
+-222: q312306 q316475
+-221: q580979 q897654
+-220: q1439387 q6095291
+-219: q432244 q703448
+-218: q3293507 q382276
+-217: q554632 q318879 / q781626
+-216: q432244 q315274
+-215: q304970 q561677 / q312306 q274545
+-214: q274545 q312306
+-213: q1767765 q561677
+-212: q382007 q710851
+-211: q659723 q974512
+-210: q312306 q706722
+-209: q710851 q274545
+-208: q1672611 q312306
+-207: q441191 q703448
+-206: q3656247 q929498
+-205: q2253 q929472
+-204: q935520 q955084
+-203: q446819 q1491536
+-202: q1165004 q1280715
+-201: q868058 q943175
+-200: q659723 q976599
+-199: q947607 q1275457
+-198: q349222 q531948
+-197: q1284936 q629910
+-196: q451220 q709926
+-195: q180081 q430264
+-194: q1275151 q2253
+-193: q370027 q940749
+-192: q949270 q708263
+-191: q453860 q472433
+-190: q361377 q706305
+-189: q722307 q718125
+-188: q1284948 q1289336
+-187: q1284910 q319561
+-186: q938426 q940162
+-185: q441474 q644435
+-184: q1873641 q586046
+-183: q331245 q496727
+-182: q2507070 q298168
+-181: q919223 q947663
+-180: q773056 q776877 / q1799131
+-179: q939456 q975462
+-178: q3656292 q461456
+-177: q443505 q779957
+-176: q122321 q2123399 / q1491546
+-175: q2066659 q319561
+-174: q1280971 q531357
+-173: q1275693 q1372407
+-172: q1289376 q464897
+-171: q714622 q746582
+-170: q1289275 q772811
+-169: q940162 q868070
+-168: q298168 q5876471
+-167: q716360 q504782
+-166: q521485 q673402
+-165: q1232914 q509399
+-164: q1952825 q772838
+-163: q3290279 q443505
+-162: q503320 q1491486 / q568003 q725696
+-161: q10714080 q1289368
+-160: q1047983 q1236409
+-159: q1371739 q166579
+-158: q1275675 q464897
+-157: q3621479 q615040
+-156: q1873583 q1491486
+-155: q503320 q521485
+-154: q3414665 q1280982 / q716138
+-153: q3656275 q984407
+-152: q521485 q983290
+-151: q691847 q443983
+-150: q2626814 q716410
+-149: q1384777 q718143
+-148: q1275931 q334915
+-147: q1270114 q2307
+-146: q947137 q445455
+-145: q3623296 q459836
+-144: q3265869 q559871
+-143: q355768 q445785
+-142: q703354 q939993
+-141: q11472936 q448195
+-140: q1243849 q1283514
+-139: q3656193 q382964
+-138: q285755 q718090
+-137: q1268058 q949544
+-136: q1283509 q3656287
+-135: q1536606 q955356
+-134: q1491457 q2307
+-133: q261441 q550603
+-132: q1274572 q1283555
+-131: q1751216 q715499
+-130: q174536 q1276367 / q5759145
+-129: q561896 q776549
+-128: q3656324 q540465
+-127: q289392 q720358
+-126: q3300502 q3622705
+-125: q3656468 q712202
+-124: q1283935 q3656496
+-123: q1983920 q459870
+-122: q2933380 q445777
+-121: q720836 q921693
+-120: q9064247 q921025
+-119: q703362 q935566
+-118: q180281 q929593
+-117: q220978 q955339
+-116: q2760675 q720844
+-115: q365148 q521435
+-114: q1365491 q714670
+-113: q459853 q554395
+-112: q334907 q703346
+-111: q1241380 q6587844
+-110: q1376489 q938378
+-109: q1283595 q281025
+-108: q512493 q4245557 / q1283584
+-107: q177975 q553282
+-106: q2933377 q463000
+-105: q442449 q529617
+-104: q1283576 q177975
+-103: q177975 q2671895
+-102: q177975 q352035
+-101: q177975 q952904
+-100: q177975 q707670
+-99: q176122 q723230
+-98: q713394 q723438
+-97: q656527 q943702
+-96: q445752 q731534
+-95: q503187 q710877
+-94: q120122 q1274785
+-93: q1283524 q857131
+-92: q1275669 q1283518
+-91: q302813 q387928
+-90: q1293930 q465074
+-89: q336538 q705411
+-88: q1399121 q483783
+-87: q463034 q171083 / q713257
+-86: q171083 q177975 / q267534
+-85: q171083 q921658
+-84: q171083 q921658
+-83: q529884 q705372
+-82: q462978 q921658
+-81: q503212 q953130
+-80: q483783 q313680
+-79: q392647 q531923
+-78: q435329 q463027
+-77: q1181848 q721477
+-76: q1289292 q1401126
+-75: q705425 q953693
+-74: q242819 q720859
+-73: q370603 q459857
+-72: q431311 q462249
+-71: q366203 q5881568
+-70: q125414 q175121
+-69: q320902 q521507
+-68: q586974 q568498
+-67: q551225 q857024
+-66: q1283550 q718782
+-65: q720840 q1283539
+-64: q1289347 q515204
+-63: q1541 q435213
+-62: q518928 q708570
+-61: q510243 q722935
+-60: q472219 q505341
+-59: caesar q316775
+-58: q315456 q365840
+-57: q51380 q704362
+-56: q707738 q721788
+-55: q125414 q175121
+-54: q445758 q465212
+-53: q383846 q508134
+-52: q125414 / q316825 | Pompey was at first the only consul. | Pompeius war zunächst alleiniger Konsul.
+-51: q435163 q502900
+-50: q367828 q456950
+-49: q521670 q710489
+-48: caesar q521460
+-47: q521446 q561705
+-46: caesar q105452
+-45: caesar / q1283535 q550560 q1345437 | Caesar was at first the only consul. | Caesar war zunächst alleiniger Konsul.
+-44: caesar antony / q451597
+-43: q431423 q354990 / augustus q255465 q857029 q521552
+-42: q105452 q435167
+-41: q318803 q521460
+-40: q383846 q319273 / q766552 q637205
+-39: q1873622 q538539 / q2918852 q1241376
+-38: q621137 q976126 / q3656096 q251964
+-37: agrippa q1385959 / q2331658
+-36: q1283545 q1275480 / q9024736
+-35: q773808 q1896383 / q6090707 q6147558
+-34: antony q431201 / q983266 q375849 q3656438 q6758221
+-33: augustus q1270978 / q6697469 q3265878 q344410 q716394 q3265904 q3414662
+-32: q360920 q705416 / q664229 q1242076
+-31: augustus q508117 / q947630 q1533153
+-30: augustus q770792 / q1230217 q724735 q1238434
+-29: augustus q1112719 / q1225430
+-28: augustus agrippa
+-27: augustus agrippa
+-26: augustus q2331658
+-25: augustus q940041
+-24: augustus q662621
+-23: augustus q781472 / q1227214 q2980800
+-22: q21517620 q727792
+-21: q729102 q965231
+-20: q1216120 q536522
+-19: q1236610 q675710 / q1234352
+-18: q1230850 q542769
+-17: q1230198 q389950
+-16: q351495 q928894 / q6697618
+-15: q544382 q709811
+-14: q3622613 q729415
+-13: tiberius q214765
+-12: q705383 q313398 / q8817 q1216113 q1385205
+-11: q525629 q950770
+-10: q384571 q460160
+-9: drususmaior q1227220
+-8: q1223584 q450708
+-7: tiberius q453845
+-6: q1223495 q548832
+-5: augustus q329572 / q12900851 q1088287 q3656115
+-4: q5517422 q720516
+-3: q1232435 q334905
+-2: augustus q1232026 / q728335 q12276060 fabricius2
+-1: q548539 q662614 / q351771 severus1
+1: gaiuscaesar q703580 / q1236482 q20011936
+2: q1239806 q50672046 / q1241984 q3813490 q716731
+3: q666605 q3813490 / q1234375
+4: q778051 q1231994 / q12093928 q1229133
+5: q1236012 q966342 / q1147537
+6: q461688 q1076644 / q654348
+7: q1241839 q12271118 / q138887067 q1873452
+8: q666740 q5079120 / q12075884 q12271118 q1245038
+9: q351782 q1241566 / q1226028 q729008
+10: q1236503 q269158 / q1226456 q761736
+11: q666302 q718560 / q1873561
+12: germanicus q15107136 / q11015700
+13: q14852482 q343795
+14: q346415 q660112
+15: drususminor q649364 / q1226298
+16: q378099 q153600 / q767986
+17: q1215588 q10305658
+18: tiberius germanicus / q928302
+19: q1227252 q1238473 / q715494
+20: q29067758 q1216093
+21: tiberius drususminor / q12900094 q47468479 q776343
+22: q763627 q730479 / q176090
+23: q1234657 q716708
+24: q1239644 q12285177 / q27017193 q535512
+25: q1136276 q1236482
+26: q1236001 q1242043 / q11012438 q12275956
+27: q311545 q1233627
+28: q721170 q784140 / q11012438 q12275956 q12282864 q1873542
+29: q634791 q544717 / q352489
+30: q1247301 q377356 / q12285227
+31: tiberius q120015 / q1365457
+32: ahenobarbus q710717 / q1219046 q354598
+33: galba q716713 / q1242010 q432416
+34: q1233815 q351491 / q666629
+35: q382526 q1232970 / q1181866
+36: q12293517 q1225685 / q12275958
+37: q514996 q350792 / caligula claudius q2724155
+38: q655730 q745746 / q1219206 q1241440
+39: caligula q1238506 / q16167135 q313066 q712987 q868066
+40: caligula / q11934103 q12275992 q12286097 q16167135 | His colleague had died before taking office. | Sein Kollege war vor dem Amtsantritt gestorben.
+41: caligula q344275 / q47468435 q774281
+42: claudius q344257
+43: claudius q351491 / q12293516 q281368 q772732
+44: q718165 q718990
+45: q1247301 q718967 / q1028637 q655711 q74243 q767933 q774281
+46: q1181866 q1233616
+47: claudius q351491 / q12285167 q3387020 q537235 q643829
+48: vitellius q535097 / q1235522 q17417188 q721859
+49: q17417188 q774643 / q1159580 q285517
+50: q343804 q1239702
+51: claudius q1227238 / vespasian
+52: q705117 q11934157 / q1234468
+53: q329271 q1229378
+54: q716693 q13634217 / q48873203
+55: nero q343760 / q12291700 q1229393 q334937
+56: q1227277 q538201 / q12296392 q452194 q594441
+57: nero q549132
+58: nero q1229464
+59: q1237478 q673460 / q678659
+60: nero q638091 / q658411
+61: q703688 q1236445 / q12277061 q1873646
+62: q2425237 q1241860 / q12282867 q2116502 q710032
+63: q12276009 q704842 / q47180
+64: q677032 q764528 / q521520 q545857
+65: q533877 q650813 / q11220651 q1239850 q469118
+66: q12275999 q326600 / q1244627
+67: q659177 q1232939 / q11104064 q12286047 q48893567
+68: q316123 q730955 / nero q20005572 q672564 q82176
+69: galba q1236415 / otho q1032689 q11263725 q11934157 q1225299 q1239633 q1776893 q344278 q611287 q658411 q665053 q767961 q953748
+70: vespasian titus / q103839920 q109969603 q12285141 q12286113 q16183360 q46396031 q521520
+71: vespasian nerva / domitian q12093923 q12282863 q1239729 q1239883 q1671515 q348926 q736335
+72: vespasian titus / q1525772 q1533150 q1776893 q2520803 q521520
+73: domitian q1242001 / q11050021 q1525772 q2520803 q297377
+74: vespasian titus / q11050021 q1241969 q12900846 q1873587 q348926 q46396031 q710032
+75: vespasian titus / q1239764 q12900846 q46396031
+76: vespasian titus / q681450
+77: vespasian titus / q21106028 q272082 q41597651
+78: q646095 q899739 / q1873587 q682560 q82239067
+79: vespasian titus / q12285298 q12286054 q12291691 q976084
+80: titus domitian / q1159574 q12282840 q12286057 q12296379 q19997995 q5420635 q716698
+81: q652127 q1219066 / q12285199 q12286113 q12286125 q12296411 q1241650 q536515 q6357743 q783022
+82: domitian q241707 / q12291678 q1239465 q2274307 q47463635 q766478
+83: domitian q644110 / q12293508 q1231196 q21092607 q21106020 q426088
+84: domitian q719001 / q329556 q648189
+85: domitian q329114 / q12277935 q12282805 q12289308 q1239751 q1242001 q48893602 q543296
+86: domitian q654873 / q678333 q681352 q725585
+87: domitian q675161 / q11910925 q31381847 q3813411
+88: domitian q1238082 / q1153011 q12293528 q1237511 q1238043
+89: q1230832 q1237982 / q1234303
+90: domitian nerva / q12282792 q1234508 q1238411 q1238443 q1241889 q718552
+91: q672403 trajan / q12291715 q5420647
+92: domitian q673282 / q12276084 q12285170 q1241543 q656891 q734452
+93: q1961952 q766587 / q1239781 q1271002 q2274307 q85854004
+94: q638631 q6389488 / q12285261 q12285263 q717383 q772809
+95: domitian q280869 / q1219658 q3735617 q725585
+96: q547354 q778856 / q12276037 q12286090 q12296316
+97: nerva q704842 / q1225299 q12285185 q12285246 q49001621 q63389 q745241
+98: nerva trajan / q11262723 q12276030 q12277066 q297377
+99: q772652 q633112 / q741294
+100: trajan q297377 / q10566535 q1239602 q1239840 q168707 q341435 q544909
+101: trajan q82238997 / q11923651 q11935238 q650502
+102: q1234508 q682680 / q12286171 q1234303 q48893931 q721836 q777077
+103: trajan q1234303 / q12286151 q1239341 q1242065
+104: q725714 q1219183 / q11050072 q1700915
+105: q768013 q772809 / q12282857 q549880 q644101
+106: q545266 q11934171 / q343799
+107: q682680 q633112 / q12275957 q133190742 q343799 q535144 q653212 q783414
+108: q669830 q1233612 / hadrian q721898
+109: q772652 q10963713 / q12276079 q12285144 q284747 q668626
+110: q1239678 q334935 / q1215443 q1229431 q19918260
+111: q12275977 q11980948 / q10985352 q12285232 q12291742 q12296373
+112: trajan q891831 / q12285223 q12286102 q12291738 q12296408 q12296422 q140220 q5517429
+113: q721836 q734881 / q12285266 q12285272 q12296407 q179079
+114: q772926 q765417 / q12275986 q12285222 q12285279 q12285281
+115: q770991 q691548 / q12163251 q12285296 q12296409 q3019013
+116: q1247336 q12293509 / q1181858 q12285264 q3274090 q5517441 q6758149
+117: q657809 q12286132 / q12277053 q1367257
+118: hadrian q344282 / q1215443 q12273116 q12285245 q1491541 q2437184
+119: hadrian q11944275 / q12276062 q12282799 q12285284 q1367257 q2724168
+120: q1215819 antoninus / q11830843 q12275946 q12275980 q12285254
+121: q745241 q12277036 / q12282843 q12285247 q12285257 q12286143 q12286160 q12296398
+122: q1475832 q358939 / q12276047 q12285176 q12296329 q12296380
+123: q735917 q1237475 / q12277069 q12291717 q12296405 q28941170
+124: q1238263 q3951303 / q12271115 q12275955 q12276076 q12291687
+125: q717383 q1237544 / q111804324 q12286045 q138923675 q21154004
+126: q745241 q12275967 / q12276040 q12285209 q12291557
+127: q11951957 q677900 / q12277942 q12285191 q12286103 q666507
+128: q638631 q661915 / q12282841 q12286172 q12291714 q20498380 q250824 q6697482
+129: q1241433 q1219658 / q12282697 q12282861 q12296332 q55635840
+130: q12282851 q658973 / q12282690 q5517453 q797927
+131: q748946 q770851 / q1303092 q2123365
+132: q783888 q12276049 / q12282834 q3386993 q72088071 q72088090
+133: q12286055 q1228707 / q12282834 q12282852 q606409
+134: q1234508 q1241875 / q12285160 q12291709 q12406550
+135: q12296413 q12291693 / q12285165 q12286085 q12291732 q3656055
+136: aeliuscaesar q544494 / q138887067
+137: aeliuscaesar q716736 / q12296381
+138: q798150 q735162 / q11904046 q11939741 q12286071 q12286119 q12291696 q2437111 q5517453 q85854013
+139: antoninus q1229431 / q12276074 q12285206 q12286162 q12293873 q4781093 q723481
+140: antoninus marcus / q12286060 q12296416 q12299516 q30589513 q40164703 q4781093
+141: q1244140 q778111 / q105396545 q12285148 q675452
+142: q643645 q1244042 / q12275990 q12282698 q12285270 q2123363 q317055 q72396955
+143: q670818 q311879 / q12282865 q12286069 q85854013
+144: q1239863 q657163 / q12277937 q12282813 q12286091 q1403473 q24266227 q56063467
+145: antoninus marcus / q12275962 q12276051 q12277941 q12282825 q12285242 q1403473 q1533087 q3386984 q3656055 q958613
+146: q333092 q717647 / q12275936 q12277047 q12282814 q12285134 q12285187 q12285265 q12291716 q12296403 q15841410 q2123361 q55630943
+147: q1239692 q1239662 / q12276033 q12282856 q12284407 q12296322 q1680793 q335309 q3656055 q7458637
+148: q764882 q533755 / q12276038 q12285283 q12286051 q12291719 q12293003 q1403473 q14789049
+149: q329591 q1237517 / q12276072 q12282832 q2437136
+150: q765988 q2111068 / q12286092 q1631940 q30096930 q42221821 q68647374
+151: q717398 q334913 / q12285158 q12286096 q1376479 q42221821 q6692097
+152: q1237530 q1241449 / q12276012 q12285182 q12285205 q12285292 q12286137 q12291698 q12291741
+153: q709817 q12271124 / q12275982 q12282833 q12286128 q12291731 q12293525 q3290300 q721630
+154: verus q674793 / q12276078 q12291478 q12296319 q12296426 q1567783 q2265969
+155: q658640 q1237537 / q12277939 q12285293 q12286848 q329569
+156: q721630 q745338 / q12271107 q12275997 q12282811 q12295642 q55615438
+157: q334926 q1237498 / q12276064 q12285251 q6880532 q72924284
+158: q348830 q343774 / q12282868 q12286138 q3290272 q75164107 q75164261
+159: q717414 q200929 / q12271114 q12283733 q12285218 q12286127
+160: q348820 q12296389 / q12271119 q12276042 q12286131 q12288842 q12288898 q12296321 q12298843 q15728472 q75165029
+161: marcus verus / q12282809 q15975321 q1894078 q75173205
+162: q18999 q329602 / q11923677 q12286089 q12286153 q134029206 q69570056
+163: q1238252 q671102 / q1894078 q717647 q740977
+164: q684792 q1238164 / q12282859 q12296326
+165: q12286076 q2830143 / q12291679 q34023382
+166: q1229591 q11934092 / q12286070 q34023382
+167: verus q26471 / q12285256 q12286052 q1365424 q717806
+168: q783968 q644881
+169: q343780 q1238486
+170: q451275 q1238460 / q12296420 q132179276 q1558527 q7225684
+171: q329433 q12285140
+172: q2913424 q573991 / q12286065
+173: q717806 q947726 / q343045 q42971697
+174: q1239524 q12282803 / q1228686 q963764
+175: q1873551 q665706 / pertinax didius
+176: q1239611 q3735624
+177: commodus q333064
+178: q329554 q655935 / q134174471
+179: commodus q1225263 / q12285190 q12285291 q12285813 q12296412
+180: q709817 q1239817 / q102416062 q12291679 q132179515 q66899301 q85854011
+181: commodus q544477
+182: q1239872 q743192 / q12271061
+183: commodus q329569 / q12285258 q12286158 q1529767 q6758152
+184: q735122 q12277056 / q12276016
+185: q1239623 q739183 / q1048424 q7225683
+186: commodus q343045 / q108965576 q12274547 q12276036 q12282855 q12285145 q727886
+187: q1145554 q1239902
+188: q343764 q774688 / q12282855
+189: q1247356 q12282844
+190: commodus q1236586 / severus q12272263 q131736609
+191: q1237186 q1237063 / q12276008
+192: commodus pertinax / q12275969 q12285290 q12291745 q138913233 q138913356 q343834
+193: q629878 q1229553 / q12276025 q12291745 q1231642 q339398 q349334
+194: severus albinus / q24939757 q339398
+195: q1239652 q11951916
+196: q1227235 q1227209
+197: q2437193 q12284425 / q25396648
+198: q659883 q3838808 / q1260999
+199: q1228686 q716754
+200: q674757 q673087 / q12277044 q132859563 q133504847 q134125895 q25873659 q5517412 q66119789 q7810305
+201: q1231674 q681053
+202: severus caracalla / q12285207 q12296394 q132859563 q134006242 q723453
+203: q947550 q537421
+204: q1231642 q632253
+205: caracalla geta / q329611 q333064
+206: q282157 q1238452 / q138913233 q138913356 q1894109 q2116553
+207: q12285146 q1227346
+208: caracalla geta
+209: q716684 q329595
+210: q716689 q1238839 / q133728669 q48972090
+211: q329606 q1227338
+212: q716702 q24934431
+213: caracalla balbinus
+214: q254261 q329566 / q12279847
+215: q249282 q678644 / q5517409
+216: q637762 q716655 / q7810305
+217: q728993 q343032
+218: macrinus q343129 / elagabalus
+219: elagabalus q343834
+220: elagabalus q113856 / q1237577 q5517409 q722606
+221: q745547 q15141111
+222: elagabalus alexander
+223: q535137 q11934079
+224: q621101 q11934047
+225: q718546 q718526
+226: alexander q329611
+227: q343820 q12286099
+228: q668767 q1219136 / q134296041
+229: alexander q185223
+230: q741787 q348515 / q101244617
+231: q718779 q12296415
+232: q347208 q1236713
+233: q343814 q1237506
+234: pupienus q353214
+235: q343755 q657687
+236: maximinus q1233605
+237: q4249312 q568486 / q11242517 q11934137
+238: q720465 q344270
+239: gordian3 q716679
+240: q329566 q343785
+241: gordian3 q353219 / q12285200
+242: q1229730 q722606
+243: q1238392 q644972 / q133728825
+244: q343826 q334930
+245: philip q720511
+246: q1225336 q12275935
+247: philip philip2
+248: philip philip2
+249: q343744 q644648
+250: decius q720474 / q6758095
+251: decius etruscus
+252: gallus volusian
+253: volusian q664977
+254: valerian gallienus
+255: valerian gallienus
+256: q343814 q731690
+257: valerian gallienus
+258: q1216315 q798159
+259: q3724273 q640778
+260: q548894 q663433 / q3656080
+261: gallienus q962166
+262: gallienus faustianus262
+263: q1174041 q1216340
+264: gallienus q3950843
+265: q433850 q1223531 / q3682659
+266: gallienus q1239251
+267: q550504 q1237493 / q1237489
+268: q550504 q882958
+269: claudius2 q1237489
+270: q1225048 q1246182 / q16694432
+271: aurelian q640778
+272: q611183 q1216287
+273: tacitus q1231967
+274: aurelian q1216324
+275: aurelian marcellinus275 / q24939183
+276: tacitus q380873
+277: probus q719004
+278: probus q955304
+279: probus q671533
+280: q2175504 q740413
+281: probus q545268
+282: probus q385111
+283: carus carinus
+284: carinus numerian / diocletian q12272981
+285: carinus q740426 / diocletian
+286: q732843 q1216421 / q56349624
+287: diocletian maximian
+288: maximian q1216444
+289: q928906 q549244 / q1239273 q1239327 q1239367 q1239440
+290: diocletian maximian
+291: q3682659 q928239 / q545268
+292: q607934 q603233
+293: diocletian maximian
+294: constantius1 galerius
+295: q1148567 q1174024
+296: diocletian constantius1
+297: maximian galerius
+298: q4764504 q1216440
+299: diocletian maximian
+300: constantius1 galerius / q132454126 q132862234 q99937573
+301: q762093 q1115070
+302: constantius1 galerius
+303: diocletian maximian
+304: diocletian maximian
+305: constantius1 galerius
+306: constantius1 galerius
+307: severus2 daza maximian constantine | Rival emperors each named their own consuls. | Rivalisierende Kaiser ernannten jeweils eigene Konsuln.
+308: diocletian galerius maxentius q443147 | Rival emperors each named their own consuls. | Rivalisierende Kaiser ernannten jeweils eigene Konsuln.
+309: licinius constantine maxentius q443147 | Rival emperors each named their own consuls. | Rivalisierende Kaiser ernannten jeweils eigene Konsuln.
+310: q1174051 q1226472 maxentius | Rival emperors each named their own consuls. | Rivalisierende Kaiser ernannten jeweils eigene Konsuln.
+311: galerius daza q1232892 q548997 | Rival emperors each named their own consuls. | Rivalisierende Kaiser ernannten jeweils eigene Konsuln.
+312: constantine licinius maxentius | Rival emperors each named their own consuls. | Rivalisierende Kaiser ernannten jeweils eigene Konsuln.
+313: constantine licinius daza | Rival emperors each named their own consuls. | Rivalisierende Kaiser ernannten jeweils eigene Konsuln.
+314: q1232892 q768530
+315: constantine licinius
+316: q649003 q1131441
+317: q596777 q928891
+318: licinius crispus
+319: constantine licinius2
+320: constantine constantine2
+321: crispus constantine2 licinius licinius2 | Rival emperors each named their own consuls. | Rivalisierende Kaiser ernannten jeweils eigene Konsuln.
+322: q654123 q1223615
+323: q1131137 q1239423
+324: crispus constantine2
+325: q637456 julianus325 / q4102836
+326: constantine constantius2
+327: q637978 q1226341
+328: q1174046 q1174079
+329: constantine constantine2
+330: q519913 q1223650
+331: q646191 q957189
+332: q1131449 q1225215
+333: dalmatiuspater q1174076
+334: q637561 q532206
+335: juliusconstantius q1052718
+336: q1239793 q1174072
+337: q1026547 q1026534
+338: q1174056 q23835823
+339: constantius2 constans
+340: q781686 q762843
+341: q537311 q1219455
+342: constantius2 constans
+343: q1158189 q1216362
+344: q1157055 q636404 / q56350412
+345: q663471 q1174041
+346: constantius2 constans
+347: q1541651 q715508
+348: q776690 q636759
+349: q7879761 q1542104
+350: q1216396 q1174065
+351: magnentius q978971
+352: decentius q1174090 constantius2 constgallus | Rival emperors each named their own consuls. | Rivalisierende Kaiser ernannten jeweils eigene Konsuln.
+353: constantius2 constgallus magnentius decentius | Rival emperors each named their own consuls. | Rivalisierende Kaiser ernannten jeweils eigene Konsuln.
+354: constantius2 constgallus
+355: q629922 q1229473
+356: constantius2 julian
+357: constantius2 julian
+358: q1223419 q1229801
+359: q716670 q718532
+360: constantius2 julian
+361: q1542110 q1001940
+362: q649960 q668369
+363: julian q1084333
+364: jovian q882938
+365: valentinian1 valens
+366: gratian q642711
+367: q1225891 q915296
+368: valentinian1 valens
+369: q749909 q18874
+370: valentinian1 valens
+371: gratian q1542092
+372: q1227227 q670711
+373: valentinian1 valens
+374: gratian q1242982
+375:  | No consuls were named. | Es wurden keine Konsuln ernannt.
+376: valens valentinian2
+377: gratian q639688
+378: valens valentinian2
+379: q234593 q1148526
+380: gratian theodosius1
+381: q1238418 q1158196
+382: q661849 q654635
+383: q639688 q1230865
+384: q741377 q648684
+385: arcadius q519483
+386: honorius q1159285
+387: valentinian2 q314694
+388: theodosius1 q746667 magnusmaximus | Rival emperors each named their own consuls. | Rivalisierende Kaiser ernannten jeweils eigene Konsuln.
+389: q1084275 q3922924
+390: valentinian2 q953290
+391: q348570 q355720
+392: arcadius q363482
+393: theodosius1 q335990 eugenius | Rival emperors each named their own consuls. | Rivalisierende Kaiser ernannten jeweils eigene Konsuln.
+394: arcadius honorius q966315 | Rival emperors each named their own consuls. | Rivalisierende Kaiser ernannten jeweils eigene Konsuln.
+395: q1372249 q723472
+396: arcadius honorius
+397: q1158209 q3656039
+398: honorius q368084
+399: q371999 q1001947
+400: stilicho q1131436
+401: q4013076 q717405
+402: arcadius honorius
+403: theodosius2 q955044
+404: honorius q2696736
+405: stilicho q515350
+406: arcadius q2280783
+407: honorius theodosius2
+408: bassus408 q3745066
+409: honorius theodosius2 constantine3 | Rival emperors each named their own consuls. | Rivalisierende Kaiser ernannten jeweils eigene Konsuln.
+410: q1439380 q3655931
+411: theodosius2 | Only one consul is known. | Nur ein Konsul ist bekannt.
+412: honorius theodosius2
+413: q3656019 q878568
+414: constantius3 q3656021
+415: honorius theodosius2
+416: theodosius2 q3655921
+417: honorius constantius3
+418: honorius theodosius2
+419: q3655934 q24934872
+420: theodosius2 constantius3
+421: q2271381 q1410648
+422: honorius theodosius2
+423: q1449525 asclepiodotus423
+424: q947687 victor424
+425: theodosius2 valentinian3 john | Rival emperors each named their own consuls. | Rivalisierende Kaiser ernannten jeweils eigene Konsuln.
+426: theodosius2 valentinian3
+427: q1607531 q1291252
+428: q1394038 q1154981
+429: q3655918 q3746473
+430: theodosius2 valentinian3
+431: q1174096 q3618741
+432: q185476 q2329031
+433: theodosius2 petronius
+434: q361276 q1282468
+435: theodosius2 valentinian3
+436: q1427516 q3655925
+437: q185476 q2198014
+438: theodosius2 q3617459
+439: theodosius2 q3942350
+440: valentinian3 q2271852
+441: q972842 | Only one consul is known. | Nur ein Konsul ist bekannt.
+442: q3656011 q3656082
+443: petronius paterius443
+444: theodosius2 q3655909
+445: valentinian3 q3656038
+446: q185476 q1605274
+447: q218794 q1281374
+448: q3942351 zeno448
+449: q3627552 q3746716
+450: valentinian3 q1131457
+451: marcian q3655920
+452: q1410655 q1449535
+453: q379165 q3655981
+454: q3746479 q3746523
+455: valentinian3 anthemius
+456: varanes456 johannes456 avitus | Avitus was consul in the West only. | Avitus war nur im Westen Konsul.
+457: q3655701 rufus457
+458: leo1 majorian
+459: q309845 q888538
+460: q641216 apollonius460
+461: q728349 q1270265
+462: leo1 libius
+463: q921632 q3655955
+464: q741076 olybrius
+465: q3731984 basiliscus
+466: leo1 q3981690
+467: q1136565 johannes467
+468: anthemius | Only one consul is known. | Nur ein Konsul ist bekannt.
+469: marcianus469 zeno
+470: q927711 q3765130
+471: leo1 q1147557
+472: q24935234 q882941
+473: leo1 | Only one consul is known. | Nur ein Konsul ist bekannt.
+474: leo2 | Only one consul is known. | Nur ein Konsul ist bekannt.
+475: zeno | Only one consul is known. | Nur ein Konsul ist bekannt.
+476: basiliscus q288416
+477:  | No consuls were named. | Es wurden keine Konsuln ernannt.
+478: q1282438 | Only one consul is known. | Nur ein Konsul ist bekannt.
+479: zeno | Only one consul is known. | Nur ein Konsul ist bekannt.
+480: basilius480 | Only one consul is known. | Nur ein Konsul ist bekannt.
+481: placidus481 | Only one consul is known. | Nur ein Konsul ist bekannt.
+482: severinus482 q938392
+483: q3617458 | Only one consul is known. | Nur ein Konsul ist bekannt.
+484: q1133715 q105105
+485: q631833 | Only one consul is known. | Nur ein Konsul ist bekannt.
+486: q1131117 q886936
+487: q579432 | Only one consul is known. | Nur ein Konsul ist bekannt.
+488: q3680064 q1174032
+489: q3901088 q3734999
+490: q3617461 q886936
+491: q1270236 | Only one consul is known. | Nur ein Konsul ist bekannt.
+492: anastasius rufus492
+493: q2695924 q3734999
+494: q1382597 praesidius494
+495: viator495 | Only one consul is known. | Nur ein Konsul ist bekannt.
+496: q578291 | Only one consul is known. | Nur ein Konsul ist bekannt.
+497: anastasius | Only one consul is known. | Nur ein Konsul ist bekannt.
+498: q3655916 q1439366
+499: q1269247 | Only one consul is known. | Nur ein Konsul ist bekannt.
+500: q1259609 q709572
+501: q3942348 q960953
+502: avienus502 q3656025
+503: q4016363 q3706352
+504: q531017 | Only one consul is known. | Nur ein Konsul ist bekannt.
+505: q1293419 q977653
+506: q3658637 areobindus506
+507: anastasius q4009463
+508: venantius508 q1270250
+509: q1664321 | Only one consul is known. | Nur ein Konsul ist bekannt.
+510: q102851 | Only one consul is known. | Nur ein Konsul ist bekannt.
+511: felix511 q1118217
+512: paulus512 q2275344
+513: q1410751 clementinus513
+514: q192365 | Only one consul is known. | Nur ein Konsul ist bekannt.
+515: q3746714 anthemius515
+516: q3746511 | Only one consul is known. | Nur ein Konsul ist bekannt.
+517: q346136 anastasius517
+518: magnus518 | Only one consul is known. | Nur ein Konsul ist bekannt.
+519: justin1 q982066
+520: rusticius520 q878539
+521: justinian valerius521
+522: q1174068 q1439460
+523: maximus523 | Only one consul is known. | Nur ein Konsul ist bekannt.
+524: justin1 q4009470
+525: q1439413 philoxenus525
+526: olybrius526 | Only one consul is known. | Nur ein Konsul ist bekannt.
+527: q1372241 | Only one consul is known. | Nur ein Konsul ist bekannt.
+528: justinian | Only one consul is known. | Nur ein Konsul ist bekannt.
+529: decius529 | Only one consul is known. | Nur ein Konsul ist bekannt.
+530: lampadius530 q721703
+531:  | No consuls were named. | Es wurden keine Konsuln ernannt.
+532:  | No consuls were named. | Es wurden keine Konsuln ernannt.
+533: justinian | Only one consul is known. | Nur ein Konsul ist bekannt.
+534: justinian paulinus534
+535: q174943 | Only one consul is known. | Nur ein Konsul ist bekannt.
+536:  | No consuls were named. | Es wurden keine Konsuln ernannt.
+537:  | No consuls were named. | Es wurden keine Konsuln ernannt.
+538: q549818 | Only one consul is known. | Nur ein Konsul ist bekannt.
+539: q1427526 | Only one consul is known. | Nur ein Konsul ist bekannt.
+540: q653213 | Only one consul is known. | Nur ein Konsul ist bekannt.
+541: q546433 | Only one consul is known. | Nur ein Konsul ist bekannt.

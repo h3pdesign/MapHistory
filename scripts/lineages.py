@@ -6,7 +6,7 @@ python3 scripts/lineages.py FOLDER [NAME ...]          needs Pillow and OpenCV b
 Reads data/lineages/NAME.txt, all of them unless names are given, and checks keys, dates and the titles of events.
 Asks Wikimedia Commons for author and licence of the pictures and stops at one that is not in the public domain or
 under CC0, CC BY and CC BY-SA. Answers and downloads stay in FOLDER, so a second run needs no network. Writes
-public/lineages/NAME.json, public/lineages/NAME/KEY.webp, up to 640 pixels, and KEY-s.webp, a square around the face.
+public/lineages/NAME.json, public/lineages/NAME/KEY.webp, up to 480 pixels, and KEY-s.webp, a square around the face.
 
 A file starts with area, title, lead and office, then come groups and people. Texts are English | German:
 
@@ -145,8 +145,8 @@ def save(job):
         ground=Image.new('RGBA',picture.size,'white')
         picture=Image.alpha_composite(ground,picture).convert('RGB')
     square(picture,cascades,face,220).save(target+'-s.webp',quality=70,method=6)
-    picture.thumbnail((640,640),1)
-    picture.save(target+'.webp',quality=74,method=6)
+    picture.thumbnail((480,480),1)
+    picture.save(target+'.webp',quality=70,method=6)
 
 def pictures(folder,wanted,out):
     """wanted is {key: (file on Commons, face or None)}. Writes the pictures and gives {key: author, licence, address}."""
