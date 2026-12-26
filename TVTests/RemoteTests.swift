@@ -41,8 +41,11 @@ final class RemoteTests: XCTestCase {
     func testStartPage() {
         let app=launch()
         focus(app.buttons["history"],.down,in:app)
-        for section in ["atelier","expeditions","moon","register","liners","aviation","historians","lineage-rome","lineage-shoguns","orders","science","civilisations","worldwars","raids","battles","maps","genealogy","art","weimar","inventions","research"] {focus(app.buttons[section],.down,in:app)}
-        focus(app.buttons["genealogy"],.up,in:app)
+        for section in ["atelier","expeditions","moon","register","seabattles","liners","aviation","historians","lineage-rome","lineage-shoguns","orders","science","civilisations","worldwars","raids","battles","maps","genealogy","art","weimar","inventions","research"] {focus(app.buttons[section],.down,in:app)}
+        focus(app.buttons["seabattles"],.up,in:app)
+        sleep(1)
+        snapshot("Sea battles on the start page")
+        focus(app.buttons["genealogy"],.down,in:app)
         snapshot("Start page")
         remote.press(.select)
         XCTAssertTrue(app.staticTexts["Rulers of France"].waitForExistence(timeout:30))
