@@ -80,6 +80,8 @@
 .cities3d :is(strong,small){display:inline-block}
 .cities3d.wide small{font-size:13px;color:var(--muted)}
 .cities3d li span{display:block;margin-top:3px;font-size:13.5px;font-weight:400;line-height:1.45;color:var(--muted)}
+.engines .engineDrawing{aspect-ratio:16/10;border-radius:8px;touch-action:auto}
+.engines .engineDrawing .part{cursor:inherit}
 @media(max-width:700px){.cities3d ol{grid-template-columns:minmax(0,1fr)}}
 /* Artists at work. The row is dark in both modes, as the gallery it opens. */
 :is(.sectionCards,#art) .feature{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);background:#17130f;border-color:light-dark(#17130f,#3a3128);color:#f3ebdd}
@@ -129,6 +131,11 @@
 .zeppelins ul{scrollbar-color:#76788a transparent}
 .zeppelins li img{height:86px;object-position:50%}
 .zeppelins li small{color:#bdbbc2}
+.shipDetails .cover img{object-position:50% 78%}
+.shipDetails .cover span{background:linear-gradient(#17130f00,#17130fe6 55%)}
+.shipDetails nav{margin-top:14px;font-size:13.5px}
+#start .shipDetails nav a{color:#f3ebdd}
+.shipDetails li img{background:#fbf7ec;object-position:50%}
 .sectionCards .liners{background:#10263a;border-color:light-dark(#10263a,#2f4a62);color:#e8eff5}
 .liners .cover{background:#1d3a52}
 .liners .cover img{object-position:100% 50%}

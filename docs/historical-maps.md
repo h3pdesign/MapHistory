@@ -1021,12 +1021,25 @@ Three specials under **Inventions** follow one kind of machine from its beginnin
 - 8 were drawn for MapHistory because no original with a free licence was found: fire arrow, injection pump, Flying Hamburger, Sputnik, Vostok, Ariane 1, common rail and Falcon 9. They are marked **Redrawn**. Main dimensions of the rockets are to scale. The injection pump and common rail show only the principle, and no drawing of the fire arrow of 1232 survives.
 - Some engravings show a later or typical machine of the kind. The line below each says so.
 
-**Watt's engine at work** is the first tile of the steam engine. It shows the engine of 1788 in section, running, with its boiler, four valves, condenser, three pumps, parallel motion, sun and planet wheels, flywheel and governor. A tour of ten steps leads through it, a tap names each of 23 parts, and the wheel turns by hand. A slider changes how many of the 43 polishing machines it drives, and the governor answers. The page opens with `#history?specials=watt-engine`.
+**Engines at work** come first on the wall, at `#history?specials=running`: Watt's steam engine of 1788, Benz's petrol engine of 1886 and Diesel's engine of 1897, cut open and running. Each has a tour, a slowed clock, a wheel to turn by hand, a slider for the load, gauges and the pressure diagram of its cylinder. The cards of their three events lead there with **Engine at work**, and the start page shows all three running (`src/startEngines.js`).
+
+**Watt's engine** shows the engine of 1788 in section, running, with its boiler, four valves, condenser, three pumps, parallel motion, sun and planet wheels, flywheel and governor. A tour of ten steps leads through it, a tap names each of 23 parts, and the wheel turns by hand. A slider changes how many of the 43 polishing machines it drives, and the governor answers. The page opens with `#history?specials=watt-engine`.
 
 - Arrangement: engraving of a Boulton & Watt engine of 1784 in Thurston. The sun and planet wheels and the governor follow the [engine of 1788](https://collection.sciencemuseumgroup.org.uk/objects/co50948/rotative-steam-engine-by-boulton-and-watt-1788) in the Science Museum, London.
 - Bore of 18¾ inches and stroke of 4 feet are the figures commonly given for that engine. The museum's page does not state them. **All other sizes are estimated**, and some parts are moved side by side so that they can be seen.
-- `src/steamEngine/motion.js` calculates the linkage exactly and the pressures, speed and governor with a simple model: boiler at 1.2 bar, condenser at 0.12 bar. Its figures are not measurements. With all machines on, the steam does about 10 kilowatts of work at 24 double strokes a minute.
-- `src/steamEngine/drawing.js` holds the drawing, `src/steamEngine/texts.js` the words of parts and tour.
+- `src/engines/steam/motion.js` calculates the linkage exactly and the pressures, speed and governor with a simple model: boiler at 1.2 bar, condenser at 0.12 bar. Its figures are not measurements. With all machines on, the steam does about 10 kilowatts of work at 24 double strokes a minute.
+
+**Benz's engine** (`#history?specials=benz-engine`) is seen from the side and from above at the same moment, as in his patent, with 20 parts: surface carburettor, inlet slide with eccentric, exhaust valve with cam and push rod, coil and spark plug, evaporation tank, upright crankshaft and flat flywheel.
+
+- Bore of 90 and stroke of 150 millimetres, compression 2.7, 400 turns a minute, 0.55 kilowatts, slide, cam disc and carburettor: [Mercedes-Benz archive](https://mercedes-benz-publicarchive.com/). Flat flywheel, evaporation tank and belt: [patent DE 37435](https://patents.google.com/patent/DE37435C/de). The car in the corner is from US patent 385,087.
+- **Other sizes are estimated.** Carburettor, ignition, tank and countershaft are moved side by side so that they can be seen.
+
+**Diesel's engine** (`#history?specials=diesel-engine`) shows the third test engine, with 20 parts: air pump and bottle that blow in the fuel, needle, valves, camshaft, upright shaft, governor, crosshead and flywheel.
+
+- Bore of 250 and stroke of 400 millimetres, flywheel of 2.5 metres, 172 turns a minute, 14.7 kilowatts and 26.2 per cent efficiency: [Deutsches Museum](https://digital.deutsches-museum.de/en/digital-catalogue/collection-object/3096/), where the engine stands.
+- **Other sizes, the form of the governor and the place of bottle and tank are estimated or assumed.** The pressure of about 33 bar and the heat of about 510 °C after compression are calculated for a ratio of 13, not taken from a source.
+
+Code: `src/engines/page.js` is the page that all three share and `kit.js` their drawing tools. Each engine has a folder with `motion.js`, `drawing.js`, `texts.js` and `index.js`, which describes it to the page. `fourStroke.js` calculates gas, heat and speed of the two engines with four strokes. Its figures are not measurements: it leaves out friction and part of the losses, so the gas does more work than the engine gave at its shaft. To add an engine, make such a folder and add it to `list.js` and to the top of `page.js`.
 
 `data/specials.txt` holds the machines, parts and further events, `data/chronology-specials.txt` 14 events of its own. `python3 scripts/history.py`, then `python3 scripts/specials.py`, build `public/specials`. The address `#history?specials=diesel` opens one of them.
 

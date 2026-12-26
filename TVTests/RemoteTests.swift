@@ -805,6 +805,25 @@ final class RemoteTests: XCTestCase {
         snapshot("German ships sunk by Britain")
     }
     /// The panel of the raids leads to these pages, and the air war plays there.
+    func testCities() {
+        let app=launch("cities/paris")
+        let year=app.buttons.matching(NSPredicate(format:"label CONTAINS '1789'")).firstMatch
+        XCTAssertTrue(year.waitForExistence(timeout:30))
+        focus(year,.down,in:app)
+        remote.press(.select)
+        let title=app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH 'Paris around 1789'")).firstMatch
+        XCTAssertTrue(title.waitForExistence(timeout:10))
+        sleep(6)
+        XCTAssertFalse(app.staticTexts["The 3D view could not be opened."].exists)
+        focus(app.buttons["Places"],.up,in:app)
+        remote.press(.select)
+        let sight=app.buttons["Notre-Dame"]
+        XCTAssertTrue(sight.waitForExistence(timeout:10))
+        focus(sight,.down,in:app)
+        remote.press(.select)
+        sleep(4)
+        snapshot("Notre-Dame")
+    }
     func testZeppelins() {
         let app=launch("zeppelins")
         let first=app.buttons["zeppelin first1900"]
@@ -1102,8 +1121,11 @@ final class RemoteTests: XCTestCase {
         focus(period,.down,in:app)
         remote.press(.select)
         sleep(1)
+        focus(app.buttons["all sail"],.down,in:app)
+        remote.press(.select)
         let ship=app.buttons["santamaria"]
         XCTAssertTrue(ship.waitForExistence(timeout:10))
+        sleep(1)
         snapshot("Wall of ships")
         focus(ship,.down,in:app)
         remote.press(.select)
@@ -1132,6 +1154,51 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(period.waitForExistence(timeout:10))
         sleep(1)
         XCTAssertTrue(ship.hasFocus,"The wall does not stand where it was")
+    }
+    /// All models: the aircraft from their group, a model on its own page and the way back to all kinds.
+    func testModels() {
+        let app=launch("models")
+        let all=app.buttons["all planes"]
+        XCTAssertTrue(app.staticTexts["modelCount"].waitForExistence(timeout:30))
+        for _ in 0..<14 where !all.exists {remote.press(.down);usleep(400_000)}
+        focus(all,.down,in:app)
+        snapshot("Groups of models")
+        remote.press(.select)
+        let plane=app.buttons.matching(NSPredicate(format:"identifier CONTAINS 'raids=lancaster'")).firstMatch
+        XCTAssertTrue(plane.waitForExistence(timeout:10))
+        sleep(1)
+        XCTAssertTrue(plane.hasFocus,"The first of the group does not have the focus")
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["Avro Lancaster"].firstMatch.waitForExistence(timeout:20))
+        sleep(4)
+        snapshot("An aircraft from the overview")
+        // Back leads by way of the list of aircraft.
+        remote.press(.menu)
+        XCTAssertTrue(app.buttons["plane lancaster"].waitForExistence(timeout:15))
+        remote.press(.menu)
+        XCTAssertTrue(plane.waitForExistence(timeout:15))
+        remote.press(.menu)
+        XCTAssertTrue(app.buttons["all ships"].waitForExistence(timeout:10),"Back does not lead to all kinds")
+    }
+    /// The events and themes of a ship lead to the map.
+    func testShipEvents() {
+        let app=launch("ships/bismarck")
+        let event=app.buttons["shipEvent"].firstMatch
+        XCTAssertTrue(app.buttons["turnShip"].waitForExistence(timeout:30))
+        for _ in 0..<40 where !event.hasFocus {remote.press(.down);usleep(350_000)}
+        XCTAssertTrue(event.hasFocus)
+        sleep(1)
+        snapshot("Events and themes of a ship")
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Full screen"].waitForExistence(timeout:25))
+        sleep(6)
+        snapshot("An event of the ship on the map")
+        remote.press(.menu)
+        XCTAssertTrue(event.waitForExistence(timeout:15))
+        let theme=app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'shipTheme'")).firstMatch
+        focus(theme,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Full screen"].waitForExistence(timeout:25))
     }
     /// Cook's Resolution in detail: another sheet, a part from the list, the moving cut and the full screen.
     func testResolution() {

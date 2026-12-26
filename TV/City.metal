@@ -5,7 +5,7 @@ using namespace metal;
 namespace city {
 struct Light {
     float4x4 view,shadow;
-    float3 eye;
+    float3 eye,haze;
     /// Middle, half width and presence of the sharp sheet.
     float4 near;
     float2 fog;
@@ -13,7 +13,7 @@ struct Light {
     float2 half_;
     float reach;
 };
-constant float3 sun=float3(-.6026,.6609,.4471),haze=float3(.8353,.8745,.8863);
+constant float3 sun=float3(-.6026,.6609,.4471);
 constexpr sampler sheet(filter::linear,mip_filter::linear,address::clamp_to_edge,max_anisotropy(8));
 constexpr sampler dark(filter::linear,address::clamp_to_edge,compare_func::less_equal);
 
@@ -36,7 +36,7 @@ static float3 lit(float3 ink,float3 side,float3 place,constant Light &light,dept
 }
 static float4 veiled(float3 colour,float3 place,constant Light &light) {
     float far=dot(place-light.eye,normalize(float3(light.view[0].w,light.view[1].w,light.view[2].w)));
-    return float4(mix(display(colour),haze,saturate((far-light.fog.x)/(light.fog.y-light.fog.x))),1);
+    return float4(mix(display(colour),light.haze,saturate((far-light.fog.x)/(light.fog.y-light.fog.x))),1);
 }
 
 struct Corner {packed_float3 at;char side[3];uchar kind;uchar ink[3];uchar tall;packed_float2 pattern;};
@@ -186,6 +186,38 @@ fragment float4 cityWallInk(Wall in [[stage_in]],bool front [[front_facing]],con
     return veiled(lit(p.diffuseColor.rgb,front ? side:-side,in.at,light,shade),in.at,light);
 }
 
+/// Ploughed strips and gardens around a city, from src/cityTown.js.
+struct Fields {
+float luck(float2 p){float3 q=fract(float3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+  float3 screen(float3 c){return pow(c,float3(2.2));}
+  float3 fields(float2 p,float garden){
+    float2 g=p/290.;g+=.16*sin(g.yx*2.3+1.);
+    float2 i=floor(g),f=fract(g),id=float2(0.);float first=9.,second=9.;
+    for(int a=-1;a<2;a++)for(int b=-1;b<2;b++){
+      float2 o=float2(float(a),float(b)),q=i+o+400.,r=o+float2(luck(q),luck(q+61.7))-f;float d=dot(r,r);
+      if(d<first){second=first;first=d;id=q;}else if(d<second)second=d;
+    }
+    float turn=luck(id+9.1)*3.1416,broad=mix(10.,27.,luck(id+3.7)),deep=mix(80.,240.,luck(id+5.3)),wide=max(fwidth(p.x),fwidth(p.y));
+    float2 q=float2(cos(turn)*p.x+sin(turn)*p.y,cos(turn)*p.y-sin(turn)*p.x);
+    float strip=floor(q.x/broad),piece=floor(q.y/deep+luck(float2(strip,id.x))*.6),tone=luck(float2(strip+500.,piece*7.+id.x*3.+id.y+500.));
+    float3 crop=tone<.27?float3(.84,.79,.56):tone<.47?float3(.69,.74,.48):tone<.70?float3(.58,.67,.40):tone<.88?float3(.77,.76,.52):float3(.72,.63,.48);
+    float3 bed=tone<.3?float3(.52,.60,.34):tone<.6?float3(.60,.66,.39):tone<.85?float3(.45,.54,.30):float3(.66,.63,.42);
+    float3 plain=mix(float3(.70,.72,.48),luck(id+1.9)<.55?float3(.61,.69,.42):float3(.80,.76,.53),.6);
+    plain=mix(plain,float3(.55,.65,.37),garden);crop=mix(crop,bed,garden);
+    crop=mix(plain,crop,.78*clamp(1.5-1.7*wide/broad,0.,1.));
+    // Yards between dense houses.
+    crop=mix(crop,float3(.64,.64,.44),ramp(.62,.97,garden));
+    // Furrows show from close up.
+    crop*=1.-.09*step(.5,fract(q.x/2.4))*clamp(1.6-1.4*wide,0.,1.)*(1.-ramp(.4,.8,garden));
+    // Grass and a path between two parts of the land.
+    crop=mix(crop,float3(.62,.63,.40),.3*(1.-garden)*(1.-ramp(.01,.035,sqrt(second)-sqrt(first)))*clamp(1.4-wide*.06,0.,1.));
+    return screen(crop*(.95+.1*luck(id+2.2)));
+  }
+};
+fragment float4 cityFieldInk(Wall in [[stage_in]],constant Light &light [[buffer(1)]],depth2d<float> shade [[texture(0)]]) {
+    return veiled(lit(Fields().fields(in.at.xz,0),normalize(in.side),in.at,light,shade),in.at,light);
+}
+
 struct Ground {float4 place [[position]];float3 at,side;};
 struct Spot {packed_float3 at,side;};
 vertex Ground cityGround(uint id [[vertex_id]],const device Spot *spots [[buffer(0)]],constant Light &light [[buffer(1)]]) {
@@ -211,5 +243,12 @@ fragment float4 cityGroundInk(Ground in [[stage_in]],constant Light &light [[buf
     float far=saturate(1.4f-1.2f*max(fwidth(p.x),fwidth(p.y)));
     if(far>0) ink*=1+far*(.09f*(grain(p*1.7f)-.5f)+.09f*(grain(p*.23f)-.5f));
     return veiled(lit(ink,normalize(in.side),in.at,light,shade),in.at,light);
+}
+/// The same ground with fields: only streets, gardens and water are painted, with their own transparency.
+fragment float4 cityMeadowInk(Ground in [[stage_in]],constant Light &light [[buffer(1)]],depth2d<float> shade [[texture(0)]],texture2d<float> wide [[texture(1)]],texture2d<float> close [[texture(2)]],texture2d<float> gardens [[texture(3)]]) {
+    float2 p=in.at.xz,at=(p-light.near.xy)/light.near.z,all=p/light.half_*.5f+.5f;
+    float4 ink=mix(wide.sample(sheet,all),close.sample(sheet,at*.5f+.5f),light.near.w*(1-ramp(.82,.98,max(abs(at.x),abs(at.y)))));
+    float3 land=Fields().fields(p,gardens.sample(sheet,all).r),drawn=pow(ink.rgb/max(ink.a,.004f),2.2f);
+    return veiled(lit(mix(land,drawn,ink.a),normalize(in.side),in.at,light,shade),in.at,light);
 }
 }

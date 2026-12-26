@@ -1,16 +1,18 @@
 import {createElement,ChevronLeft,ChevronRight,Maximize,Minus,Pause,Play,Plus} from 'lucide'
-import {readingTime} from './readingTime.js'
-import {animate,colours,engineDrawing} from './steamEngine/drawing.js'
-import {atmosphere,boiler,createEngine,falling,topTurn,valves} from './steamEngine/motion.js'
-import {parts,tour} from './steamEngine/texts.js'
-import './steamEngine.css'
+import {readingTime} from '../readingTime.js'
+import {TAU,clamp} from './kit.js'
+import {loadEngine} from './list.js'
+import './page.css'
 
-const TAU=2*Math.PI,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),whole=tour[0][0],shape=960/565
-const speeds=[[.06,'1/16'],[.125,'1/8'],[.25,'1/4'],[.5,'1/2'],[1,'1']]
+const shape=960/565,speeds=[[1/64,'1/64'],[1/32,'1/32'],[1/16,'1/16'],[1/8,'1/8'],[1/4,'1/4'],[1/2,'1/2'],[1,'1']]
 
-/** Watt's engine of 1788 at work: a section that runs, with a guided tour, all parts, gauges and an indicator diagram. */
-export function steamEngine(section,{t,make,drawing,name}){
-  const engine=createEngine(),s=engine.state,still=matchMedia('(prefers-reduced-motion: reduce)').matches
+/** The page of a running engine: a section that moves, with a guided tour, all parts, gauges and an indicator diagram. machines names them. */
+export async function enginePage(section,id,tools){
+  const {machine}=await loadEngine(id)
+  if(section.isConnected)show(section,machine,tools)
+}
+function show(section,machine,{t,make,drawing,name}){
+  const {parts,tour}=machine,whole=tour[0][0],engine=machine.create(),s=engine.state,cycle=machine.cycle||TAU,start=machine.start||0,still=matchMedia('(prefers-reduced-motion: reduce)').matches
   const el=(tag,className,...inside)=>{const x=make(tag);x.className=className;x.append(...inside.filter(Boolean));return x}
   const button=(icon,label,act,words)=>{
     const b=el('button','',icon&&createElement(icon),words)
@@ -22,9 +24,9 @@ export function steamEngine(section,{t,make,drawing,name}){
   }
   section.className='enginePage'
   const paper=el('div','enginePaper'),now=el('p','engineNow'),zoom=el('div','engineZoom'),text=el('div','engineText'),steps=el('div','engineSteps')
-  paper.innerHTML=engineDrawing(name)
-  const svg=paper.querySelector('svg'),draw=animate(svg),signs=svg.querySelector('[data-at=signs]')
-  let playing=!still,speed=.5,view=[...whole],goal=null,step=0,picked=null,guided=false,next=0,time=0
+  paper.innerHTML=machine.drawing(name,t)
+  const svg=paper.querySelector('svg'),draw=machine.animate(svg),signs=svg.querySelector('[data-at=signs]')
+  let playing=!still,speed=machine.speed,view=[...whole],goal=null,step=0,picked=null,guided=false,next=0,time=0
 
   // Numbers on the parts keep their size on the screen.
   signs.innerHTML=parts.map(([id],i)=>`<g class="engineSign" data-part="${id}"><circle r="9.500"/><text text-anchor="middle" dy=".36em">${i+1}</text></g>`).join('')
@@ -38,7 +40,7 @@ export function steamEngine(section,{t,make,drawing,name}){
     const w=clamp(v[2],70,whole[2]),free=(whole[2]-w)/2
     return [clamp(v[0],whole[0]-free,whole[0]+free),clamp(v[1],whole[1]-free/shape,whole[1]+free/shape),w]
   }
-  const zoomBy=(f,at=view)=>{goal=null;const w=clamp(view[2]*f,70,whole[2]),k=w/view[2];view=reach([at[0]+(view[0]-at[0])*k,at[1]+(view[1]-at[1])*k,w]);show()}
+  const zoomBy=(f,at=view)=>{goal=null;const w=clamp(view[2]*f,70,whole[2]),k=w/view[2];view=reach([at[0]+(view[0]-at[0])*k,at[1]+(view[1]-at[1])*k,w]);paint()}
   const point=e=>{const r=svg.getBoundingClientRect();return [view[0]+((e.clientX-r.left)/r.width-.5)*view[2],view[1]+((e.clientY-r.top)/r.height-.5)*view[2]/shape]}
 
   // The text beside the drawing: a step of the tour or one part.
@@ -63,17 +65,17 @@ export function steamEngine(section,{t,make,drawing,name}){
     const [where,,pace,,,english,german,at]=tour[step]
     goal=[...where]
     setSpeed(pace)
-    if(at!==undefined)engine.turnTo((topTurn+at*TAU)%TAU)
+    if(at!==undefined)engine.turnTo((start+at*cycle)%cycle)
     next=performance.now()+readingTime(t(english,german),9000)
     if(still){view=goal;goal=null}
     tell()
-    show()
+    paint()
   }
   function pick(id){
     picked=picked===id?null:id
     guided=false
     tell()
-    show()
+    paint()
   }
   const manual=i=>{guided=false;go(i)}
   const before=button(ChevronLeft,t('Previous step','Voriger Schritt'),()=>manual(picked?step:step-1)),after=button(ChevronRight,t('Next step','Nächster Schritt'),()=>manual(picked?step:step+1))
@@ -99,19 +101,20 @@ export function steamEngine(section,{t,make,drawing,name}){
   run.onclick=()=>{play(!playing);if(!playing&&guided){guided=false;tell()}}
   const field=(label,input,out)=>{const x=el('label','',make('span',label),out,input);input.addEventListener('keydown',e=>{if(e.key.startsWith('Arrow'))e.stopPropagation()});return x}
   const range=(max,value,at)=>Object.assign(document.createElement('input'),{type:'range',min:0,max,step:at,value})
-  const fill=input=>input.style.setProperty('--pct',input.value/input.max*100+'%')
+  const fill=input=>input.style.setProperty('--pct',(input.value-input.min)/(input.max-input.min)*100+'%')
   const pace=document.createElement('select')
-  pace.append(...speeds.map(([v,words])=>new Option(v===1?t('Real speed','Echtes Tempo'):t(words+' speed',words+' Tempo'),v)))
+  pace.append(...speeds.filter(([v])=>v>=machine.slowest).map(([v,words])=>new Option(v===1?t('Real speed','Echtes Tempo'):t(words+' speed',words+' Tempo'),v)))
   const setSpeed=v=>{speed=v;pace.value=v}
   pace.onchange=()=>{speed=+pace.value}
-  const hand=range(360,0,1),load=range(43,s.machines,1),driven=make('output')
-  hand.oninput=()=>{play(false);if(guided){guided=false;tell()}engine.turnTo((topTurn+hand.value*TAU/360)%TAU);fill(hand);show()}
-  load.oninput=()=>{s.machines=+load.value;driven.textContent=load.value;fill(load)}
-  driven.textContent=s.machines
+  const hand=range(cycle*360/TAU,0,1),{load:{label,key:loaded,max,unit='',least=0}}=machine,load=range(max,s[loaded],1),driven=make('output')
+  hand.oninput=()=>{play(false);if(guided){guided=false;tell()}engine.turnTo((start+hand.value*TAU/360)%cycle);fill(hand);paint()}
+  const loading=()=>{s[loaded]=+load.value;driven.textContent=load.value+unit;fill(load)}
+  load.min=least
+  load.oninput=loading
   const numbers=Object.assign(document.createElement('input'),{type:'checkbox',checked:matchMedia('(min-width: 900px)').matches})
   const count=()=>signs.toggleAttribute('hidden',!numbers.checked)
   numbers.onchange=count
-  const controls=el('div','engineControls',run,field(t('Speed','Tempo'),pace),field(t('Turn by hand','Von Hand drehen'),hand),field(t('Polishing machines driven','Angetriebene Poliermaschinen'),load,driven),field(t('Numbers','Nummern'),numbers))
+  const controls=el('div','engineControls',run,field(t('Speed','Tempo'),pace),field(t('Turn by hand','Von Hand drehen'),hand),field(t(...label),load,driven),field(t('Numbers','Nummern'),numbers))
 
   const list=el('div','engineParts',...parts.map(([id,,en,de],i)=>{
     const b=button(null,t(en,de),()=>{pick(id);if(picked)text.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'})})
@@ -120,37 +123,37 @@ export function steamEngine(section,{t,make,drawing,name}){
     return b
   }))
 
-  // Gauges and the diagram that Watt's own indicator drew: pressure above the piston against its place.
-  const gauges=el('dl','engineGauges'),values=[[t('Double strokes','Doppelhübe'),t('per minute','pro Minute')],[t('Flywheel','Schwungrad'),t('turns per minute','Umdrehungen pro Minute')],[t('Pressure above','Druck oben'),'bar'],[t('Pressure below','Druck unten'),'bar'],[t('Power of the steam','Leistung des Dampfs'),'kW']].map(([label,unit])=>{
-    const value=make('strong'),row=el('div','',make('dt',label),el('dd','',value,' '+unit))
-    gauges.append(row)
+  // Gauges and the diagram of an indicator: pressure in the cylinder against the place of the piston.
+  const gauges=el('dl','engineGauges'),values=machine.gauges.map(([label,unit])=>{
+    const value=make('strong')
+    gauges.append(el('div','',make('dt',t(...label)),el('dd','',value,' '+(Array.isArray(unit)?t(...unit):unit))))
     return value
   })
   const number=(v,digits)=>v.toLocaleString(t('en','de'),{minimumFractionDigits:digits,maximumFractionDigits:digits})
-  const chart=el('figure','engineChart'),X=v=>34+v*216,Y=p=>112-p/boiler*98
-  chart.innerHTML=`<svg viewBox="0 0 262 140" role="img" aria-label="${t('Pressure above the piston during one round','Druck über dem Kolben während einer Runde')}"><path class="axis" d="M34 8V112H254"/><path class="air" d="M34 ${Y(atmosphere)}H254"/><text x="252" y="${Y(atmosphere)-4}" text-anchor="end">${t('pressure of the air','Luftdruck')}</text><text x="29" y="${Y(100)+3}" text-anchor="end">1</text><text x="29" y="115" text-anchor="end">0</text><text x="34" y="126">${t('piston at the top','Kolben oben')}</text><text x="252" y="126" text-anchor="end">${t('at the bottom','unten')}</text><text x="8" y="60" transform="rotate(-90 8 60)" text-anchor="middle">bar</text><path class="loop"/><path class="trace"/><circle r="3.500"/></svg>`
-  chart.append(make('figcaption',t('Pressure above the piston. The larger the area inside the loop, the more work one stroke does. Watt’s workshop drew such diagrams with an instrument, the indicator, and kept it secret for years.','Druck über dem Kolben. Je größer die Fläche in der Schleife, desto mehr Arbeit leistet ein Hub. Watts Werkstatt zeichnete solche Diagramme mit einem Gerät, dem Indikator, und hielt es jahrelang geheim.')))
+  const {highest,marks:levels,words:[left,right],about}=machine.chart,chart=el('figure','engineChart'),X=v=>34+v*216,Y=p=>112-p/highest*98
+  chart.innerHTML=`<svg viewBox="0 0 262 140" role="img" aria-label="${t('Pressure in the cylinder during one round','Druck im Zylinder während einer Runde')}"><path class="axis" d="M34 8V112H254"/>${levels.map(([p,words,line])=>(line?`<path class="air" d="M34 ${Y(p)}H254"/><text x="252" y="${Y(p)-4}" text-anchor="end">${t(...line)}</text>`:'')+(words?`<text x="29" y="${Y(p)+3}" text-anchor="end">${words}</text>`:'')).join('')}<text x="34" y="126">${t(...left)}</text><text x="252" y="126" text-anchor="end">${t(...right)}</text><text x="8" y="60" transform="rotate(-90 8 60)" text-anchor="middle">bar</text><path class="loop"/><path class="trace"/><circle r="3.500"/></svg>`
+  chart.append(make('figcaption',t(...about)))
   const loop=chart.querySelector('.loop'),trace=chart.querySelector('.trace'),dot=chart.querySelector('circle')
   const line=points=>points.length?'M'+points.filter((_,i)=>!(i%4)||i===points.length-1).map(([x,p])=>X(x).toFixed(1)+' '+Y(p).toFixed(1)).join('L'):''
 
   let slow=0
   /** Shows the engine as it stands. */
-  function show(){
+  function paint(){
     look()
     const joints=draw(s,time),small=view[2]/(svg.clientWidth||960)*.98
     parts.forEach(([,at],i)=>{
       const [x,y]=typeof at==='function'?at(joints):at
       marks[i].setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${small.toFixed(3)})`)
     })
-    const {down,up}=valves(s.turn),phrase=down?t('Steam above, vacuum below: the piston goes down','Dampf oben, Vakuum unten: Der Kolben sinkt'):up?t('Steam below, vacuum above: the piston rises','Dampf unten, Vakuum oben: Der Kolben steigt'):t('The valves change over, the flywheel carries on','Die Ventile wechseln, das Schwungrad läuft weiter')
+    const phrase=t(...machine.phrase(s))
     if(now.textContent!==phrase)now.textContent=phrase
-    if(document.activeElement!==hand||playing){hand.value=Math.round(((s.turn-topTurn)/TAU+1)%1*360);fill(hand)}
+    if(document.activeElement!==hand||playing){hand.value=Math.round((s.turn-start+cycle)%cycle*360/TAU);fill(hand)}
     if(performance.now()-slow<120&&playing)return
     slow=performance.now()
-    ;[number(s.speed*60/TAU,0),number(s.speed*120/TAU,0),number(s.above/100,2),number(s.below/100,2),number(s.power,1)].forEach((v,i)=>{values[i].textContent=v})
+    machine.gauges.forEach(([,,read,digits],i)=>{values[i].textContent=number(read(s),digits)})
     if(s.last)loop.setAttribute('d',line(s.last)+'Z')
     trace.setAttribute('d',line(s.trace))
-    const [x,p]=s.trace.at(-1)||[0,s.above]
+    const [x,p]=s.trace.at(-1)||s.last?.at(-1)||[0,0]
     dot.setAttribute('cx',X(x));dot.setAttribute('cy',Y(p))
   }
 
@@ -166,9 +169,9 @@ export function steamEngine(section,{t,make,drawing,name}){
       view=view.map((v,i)=>v+(goal[i]-v)*f)
       if(Math.abs(view[2]-goal[2])<.4&&Math.hypot(view[0]-goal[0],view[1]-goal[1])<.4){view=goal;goal=null}
     }
-    if(playing){time+=by*Math.max(.35,speed);engine.run(by*speed)}
+    if(playing){time+=by*machine.pulse(speed);engine.run(by*speed)}
     if(guided&&at>next){if(step<tour.length-1)go(step+1);else{guided=false;tell()}}
-    if(playing||goal)show()
+    if(playing||goal)paint()
     if(seen)frame=requestAnimationFrame(tick)
   }
   const watch=new IntersectionObserver(entries=>{
@@ -199,7 +202,7 @@ export function steamEngine(section,{t,make,drawing,name}){
       if(spread)zoomBy(spread/wide,point({clientX:(a[0]+b[0])/2,clientY:(a[1]+b[1])/2}))
       spread=wide
     }
-    if(!playing)show()
+    if(!playing)paint()
   }
   svg.onpointerup=svg.onpointercancel=e=>{fingers.delete(e.pointerId);spread=0}
   svg.onclick=e=>{
@@ -213,30 +216,28 @@ export function steamEngine(section,{t,make,drawing,name}){
     e.preventDefault()
     zoomBy(Math.exp(clamp(e.deltaY,-60,60)*.006),point(e))
   },{passive:false})
-  zoom.append(button(Plus,t('Zoom in','Vergrößern'),()=>zoomBy(.7)),button(Minus,t('Zoom out','Verkleinern'),()=>zoomBy(1/.7)),button(Maximize,t('Whole engine','Ganze Maschine'),()=>{goal=[...whole];if(still){view=goal;goal=null;show()}}))
+  zoom.append(button(Plus,t('Zoom in','Vergrößern'),()=>zoomBy(.7)),button(Minus,t('Zoom out','Verkleinern'),()=>zoomBy(1/.7)),button(Maximize,t('Whole engine','Ganze Maschine'),()=>{goal=[...whole];if(still){view=goal;goal=null;paint()}}))
 
-  const key=el('p','engineKey',...[['steam','Fresh steam','Frischer Dampf'],['spent','Spent steam','Verbrauchter Dampf'],['cold','Cold water','Kaltes Wasser'],['warm','Warm water','Warmes Wasser']].map(([id,en,de])=>{
+  const key=el('p','engineKey',...machine.key.map(([id,en,de])=>{
     const i=make('i')
-    i.style.background=colours[id]
+    i.style.background=id
     return el('span','',i,t(en,de))
   }))
-  const more=el('button','engineDrawingLink',t('Engraving of such an engine','Stich einer solchen Maschine'),createElement(ChevronRight))
+  const more=el('button','engineDrawingLink',t(...machine.more),createElement(ChevronRight))
   more.type='button'
   more.onclick=drawing
   paper.append(now,zoom)
-  section.append(el('div','engineHead',make('h2',name),make('p',t('Boulton & Watt, 1788. The first engine with a centrifugal governor drove 43 polishing machines in the Soho Manufactory near Birmingham.','Boulton & Watt, 1788. Die erste Maschine mit Fliehkraftregler trieb 43 Poliermaschinen in der Manufaktur Soho bei Birmingham an.'))),
+  section.append(el('div','engineHead',make('h2',name),make('p',t(...machine.intro))),
     el('div','engineStage',el('div','engineMain',paper,key,controls,gauges),el('div','engineSide',el('div','engineTour',text,steps,el('div','engineNav',before,guide,after)),chart)),
     make('h3',t('All parts','Alle Teile')),list,
-    el('p','engineNote',t('Drawn for MapHistory. The arrangement follows an engraving in R. H. Thurston, A History of the Growth of the Steam-Engine, with the sun and planet wheels and the governor of the engine of 1788, which stands in the Science Museum in London. Cylinder and stroke have its size. Other sizes are estimated and some parts are moved side by side to be seen. Motion, pressures and power are calculated, not measured.','Gezeichnet für MapHistory. Die Anordnung folgt einem Stich in R. H. Thurston, A History of the Growth of the Steam-Engine, mit den Sonnen- und Planetenrädern und dem Regler der Maschine von 1788, die im Science Museum in London steht. Zylinder und Hub haben deren Größe. Andere Maße sind geschätzt, und einige Teile sind zur besseren Sicht nebeneinander gerückt. Bewegung, Drücke und Leistung sind berechnet, nicht gemessen.')+' '),more)
-  section.querySelector('.engineNote').append(Object.assign(make('a','Science Museum ↗︎'),{href:'https://collection.sciencemuseumgroup.org.uk/objects/co50948/rotative-steam-engine-by-boulton-and-watt-1788',target:'_blank',rel:'noopener'}))
+    el('p','engineNote',t(...machine.note),...machine.links.flatMap(([words,href])=>[' ',Object.assign(make('a',words+' ↗︎'),{href,target:'_blank',rel:'noopener'})])),more)
   count()
   setSpeed(speed)
-  fill(load)
+  loading()
   play(playing)
-  engine.run(.2)
-  // One full round first, so that gauges and diagram have values from the start.
+  // Some rounds first, so that gauges and diagram have values from the start.
   for(let i=0;i<30;i++)engine.run(.2)
   tell()
-  show()
+  paint()
   watch.observe(section)
 }

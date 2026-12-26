@@ -15,6 +15,7 @@ import {bases,coarse,fromCatalogue,fromRegister,groups} from '../src/researchDat
 import {chart,fill,pValue} from '../src/questionCharts.js'
 import {packMaps} from './tv-maps.mjs'
 import {packCities} from './tv-cities.mjs'
+import {packModels} from './tv-models.mjs'
 import {packSea} from './tv-sea.mjs'
 import {packLineages} from './tv-lineages.mjs'
 import {packRaids} from './tv-raids.mjs'
@@ -236,11 +237,19 @@ const known=new Map(rows.map((r,i)=>[r[0]+r[9],i+1])),browse=await load('public/
   })
 }
 // The register of ships, with the words that src/shipRegister.js puts together for the page of a ship.
+let shipNames
 {
   const source=await readFile('src/shipRegister.js','utf8'),names=source.match(/^const periods=\[[\s\S]*?(?=^export const known)/m)
   if(!names)throw Error('Names of the ships register not found as expected')
-  const {periods,kinds,countries}=Function(names[0]+'return {periods,kinds,countries}')(),{ships,classes,battles:sources}=await load('public/ships/details.json'),past=await load('public/ships/history.json')
+  const {periods,kinds,countries}=Function(names[0]+'return {periods,kinds,countries}')(),{ships,classes,battles:sources,events:shipEvents}=await load('public/ships/details.json'),past=await load('public/ships/history.json')
+  shipNames={kinds,countries}
   for(const d of Object.values(ships))Object.assign(d,classes[d.as])
+  // How far the model can be trusted, in the words of page() there, and the plans of those that were measured.
+  const plans=source.match(/^const small=[\s\S]*?(?=^\/\/ The themes)/m),certain=source.match(/^ {4}const doubts=(\[[\s\S]*?\]\.filter\(Boolean\))$/m)
+  if(!plans||!certain)throw Error('Words on the look of the ships not found as expected')
+  const measured=Function(plans[0]+'return measuredModels')(),doubts=['en','de'].map(l=>Function('s','d','t','measuredModels','return '+certain[1]).bind(null)).map((f,i)=>(s,d)=>f(s,d,(en,de)=>i?de:en,measured).join(' '))
+  const events=shipEvents.map(([year,name,titel])=>{const event=known.get(year+name);if(!event)throw Error('Unknown event of a ship: '+year+' '+name);return {event,year,name:[name,titel]}})
+  const orders=Function(source.match(/^const orders=\{.*\}$/m)[0]+';return orders')()
   // The guns as gunSection() there lists them: number, kind and place of each, and where that comes from. Ships of a class share one list.
   const guns=source.match(/^  const countWords=\[[\s\S]*?(?=^  const section=)/m)
   if(!guns)throw Error('Guns of the ships register not found as expected')
@@ -268,13 +277,14 @@ const known=new Map(rows.map((r,i)=>[r[0]+r[9],i+1])),browse=await load('public/
     periods:periods.map(([id,from,to,name])=>({id,from,to,name})),
     kinds:Object.entries(kinds).map(([id,n])=>({id,name:n.slice(0,2),one:n.slice(2)})),
     countries:Object.entries(countries).map(([id,name])=>({id,name})),
-    ships:(await load('public/ships/index.json')).map(({id,n,c,k,y,z,p,g,t,m})=>{
-      const d=ships[id],days=d.days&&hourly(parseInt(d.days[0].split('event=')[1]))
+    events,orders:Object.entries(orders).map(([id,name])=>({id,name})),
+    ships:(await load('public/ships/index.json')).map(s=>{
+      const {id,n,c,k,y,z,p,g,t,m,a}=s,d=ships[id],days=d.days&&hourly(parseInt(d.days[0].split('event=')[1]))
       if(d.days&&!days)throw Error('No event for '+d.days[0])
       return {id,name:n,country:c,kind:k,from:y,to:z,model:p,guns:g,common:t?true:undefined,men:m,type:d.type,story:d.story,about:d.kind,
         built:d.built&&both(de=>[/^\d+$/.test(d.built[0])?String(d.built[0]):'',d.built[1+de]].filter(Boolean).join(', ')),
         size:d.size&&both(de=>`${metres(d.size[0],de)} m ${de?'lang':'long'}, ${metres(d.size[1],de)} m ${de?'breit':'wide'}`+(d.rough?[' (estimated)',' (geschätzt)'][de]:d.between?[' (length between the perpendiculars)',' (Länge zwischen den Loten)'][de]:'')),
-        rig:d.rig,armed:gunsOf(d),dated:d.as==null?undefined:true,crew:d.crew,fate:d.fate,look:d.look,unsure:d.unsure&&(d.unsure==='all'?'all':'parts'),history:past.ships[id]?.map(([date,en,de])=>({date:both(de=>dated(date,de)),text:[en,de]})),voyager:d.model.model==='voyage'||undefined,liner:d.model.model==='liner'||undefined,steel:d.steel,link:d.link,
+        rig:d.rig,armed:gunsOf(d),dated:d.as==null?undefined:true,crew:d.crew,fate:d.fate,doubts:doubts.map(f=>f(s,d)),themes:a,events:d.events,length:d.size?.[0],unsure:d.unsure&&(d.unsure==='all'?'all':'parts'),history:past.ships[id]?.map(([date,en,de])=>({date:both(de=>dated(date,de)),text:[en,de]})),voyager:d.model.model==='voyage'||undefined,liner:d.model.model==='liner'||undefined,steel:d.steel,link:d.link,
         days:days&&{event:days,name:d.days.slice(1)},
         voyages:d.voyages?.map(([route,,years,people,en,de])=>({id:route,years:[years,years.replace('BCE','v. Chr.').replace('c. ','ca. ')],people,text:[en,de]})),
         battles:d.battles?.map(([id,...rest])=>{
@@ -283,7 +293,7 @@ const known=new Map(rows.map((r,i)=>[r[0]+r[9],i+1])),browse=await load('public/
           return {id,leader:pair(leader),guns:pair(guns),fate:pair(fate),losses:split?both(de=>[['killed','Tote'],['wounded','Verwundete']].map((w,i)=>split[i]==null?'':number(split[i],de)+' '+w[de]).filter(Boolean).join(', ')):
             Array.isArray(losses)?losses:losses?both(de=>number(losses,de)+[' casualties',' Verluste'][de]):undefined}
         }),
-        sources:[...new Set([...(past.ships[id]||[]).map(row=>past.sources[row[3]][0]),...(d.see||[]).map(s=>s[0]),...d.data?['Wikidata '+d.data+' (CC0)']:[],...weapons[d.arms]?.s?[weapons[d.arms].s[0]]:[],...(d.battles||[]).flatMap(([id])=>sources[id]).map(s=>s[0])])]}
+        sources:[...new Set([...d.measured?[d.measured[0]]:[],...(measured[d.model.kind]?.[2]||[]).map(s=>s[0]),...(past.ships[id]||[]).map(row=>past.sources[row[3]][0]),...(d.see||[]).map(s=>s[0]),...d.data?['Wikidata '+d.data+' (CC0)']:[],...weapons[d.arms]?.s?[weapons[d.arms].s[0]]:[],...(d.battles||[]).flatMap(([id])=>sources[id]).map(s=>s[0])])]}
     }),
     arms:lists
   })
@@ -443,6 +453,7 @@ await save('inventions',{subjects:browse.subjects.map(([id,...name])=>({id,name}
 }
 await save('studies',[...studies,...registers].map(([r,m])=>({id:r.id,title:r.title,register:m.kind==='register'})))
 for(const id of ['header','history','expeditions','battles','maps','research','genealogy','art','music','weimar','inventions','ships','moon','raids','worldwars','navies','liners','historians','civilisations','science','zeppelins'])await copy('start/'+id+'.webp','start-'+id+'.webp')
+await copy('start/city-paris.webp','start-cities.webp')
 await copy('start/atelier-friedrich-wanderer-above-the-sea-of-fog-2.webp','start-atelier.webp')
 await save('symbols',{
   categories:Object.entries(colors).map(([id,color])=>({id,title:pair(id),color,shape:pictograms[id]})),
@@ -613,6 +624,8 @@ await save('questions',{
     charts:['en','de'].map(lang=>shapes(chart(q.id,results,lang)))})),
   gaps:content.luecken.map(l=>[l.en,l.de]),sources:content.quellen.map(q=>q[0])
 })
+
+await packModels({out,save,copy,known,names:shipNames})
 
 // Pack what is not compressed yet. CollectionFiles in TV/Collections.swift unpacks it and lists the same kinds of files.
 const packed=/\.(json|levels|course|coast|coastindex|shoal|hull|rope|mesh|index|rgba)$/

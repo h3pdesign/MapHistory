@@ -10,6 +10,8 @@ struct CityPlan:Decodable,Sendable {
         let kind:String
         let rank:Int?
         let bridge:Bool?
+        /// The river of the city.
+        let main:Bool?
         let spot:[Double]
         /// The year it was built.
         let from:Int?
@@ -48,6 +50,11 @@ struct CityPlan:Decodable,Sendable {
     /// The middle, from which the city grows.
     let middle:[Double]
     let fog:[Double]
+    let haze:String
+    /// Steps of a place in one metre.
+    let grid:Double
+    /// Houses along known streets with fields around them. Its names are light.
+    let town,fields,light:Bool?
     let river:Double
     let ground:Ground
     let sights:[Sight]
@@ -56,8 +63,10 @@ struct CityPlan:Decodable,Sendable {
     let items:[Item]
     let periods:[Period]
 
-    static let all=["rome","athens"]
-    static func title(_ id:String)->[String] {id=="rome" ? ["Rome in 3D","Rom in 3D"]:["Athens in 3D","Athen in 3D"]}
+    /// A city on the start page.
+    struct Entry:Decodable,Sendable {let id:String;let name,text:[String];let years:[Int]}
+    static let all:[Entry]=CollectionFiles.read("cities") ?? []
+    static func title(_ id:String)->[String] {(all.first { $0.id==id }?.name ?? ["City","Stadt"]).map { $0+" in 3D" }}
     static func file(_ name:String)->Data? {
         guard let packed=try? Data(contentsOf:CollectionFiles.url("cities/"+name)) else {return nil}
         return try? (packed as NSData).decompressed(using:.zlib) as Data
@@ -192,6 +201,9 @@ struct CityWalls {
     private static let walls=["e3cfa8","dcc096","d3ab7c","e8dabd","cf9f78","d9b58c","c98f68"].map(ink)
     private static let roofs=["b26a4a","a86143","ba7752","9d5b41","b87350","a96d50"].map(ink)
     private static let thatch=["9a8253","8a7449"].map(ink)
+    private static let fronts=["d9cbaa","cdbb95","e0d4b8","c9b592","d3c09a","bfa98a"].map(ink)
+    private static let northern=["a4583f","96503a","b0674a","8b4b39","a9614a","9c6a50","7f5445","b57355"].map(ink)
+    private static let slates=["6f7780","7d858c","666c74"].map(ink),brick=ink("c08a63"),dim=ink("4d3d30")
     private static let wood=ink("8b6b48"),terrace=ink("cdb78f")
     private static let cypress=ink([0.24,0.34,0.2]),crown=[ink([0.3,0.41,0.22]),ink([0.33,0.45,0.24])],bush=[ink([0.37,0.48,0.28]),ink([0.42,0.53,0.31])]
 
@@ -212,13 +224,13 @@ struct CityWalls {
         tri(a,b,c,ink,kind,tall,Flat(left,from),Flat(left+wide,from),Flat(left+wide,high))
         tri(a,c,d,ink,kind,tall,Flat(left,from),Flat(left+wide,high),Flat(left,high))
     }
-    private mutating func box(_ f:Frame,_ a0:Double,_ a1:Double,_ b0:Double,_ b1:Double,_ y0:Double,_ y1:Double,_ ink:Ink,roof:Bool=true) {
+    private mutating func box(_ f:Frame,_ a0:Double,_ a1:Double,_ b0:Double,_ b1:Double,_ y0:Double,_ y1:Double,_ ink:Ink,roof:Bool=true,top:Ink?=nil) {
         func p(_ a:Double,_ b:Double,_ y:Double)->P {f.put(a,b,y)}
         quad(p(a0,b1,y0),p(a1,b1,y0),p(a1,b1,y1),p(a0,b1,y1),ink)
         quad(p(a1,b0,y0),p(a0,b0,y0),p(a0,b0,y1),p(a1,b0,y1),ink)
         quad(p(a1,b1,y0),p(a1,b0,y0),p(a1,b0,y1),p(a1,b1,y1),ink)
         quad(p(a0,b0,y0),p(a0,b1,y0),p(a0,b1,y1),p(a0,b0,y1),ink)
-        if roof {quad(p(a0,b1,y1),p(a1,b1,y1),p(a1,b0,y1),p(a0,b0,y1),ink)}
+        if roof {quad(p(a0,b1,y1),p(a1,b1,y1),p(a1,b0,y1),p(a0,b0,y1),top ?? ink)}
     }
     private mutating func gable(_ f:Frame,_ a0:Double,_ a1:Double,_ b0:Double,_ b1:Double,_ y:Double,_ rise:Double,_ roof:Ink,_ end:Ink) {
         func p(_ a:Double,_ b:Double,_ h:Double)->P {f.put(a,b,h)}
@@ -255,22 +267,47 @@ struct CityWalls {
 
     struct Home:Sendable {
         let x,z,ux,uz,l,w,h,tint,shape:Double
-        init(_ n:ArraySlice<Int16>) {
+        init(_ n:ArraySlice<Int16>,_ grid:Double) {
             let v=n.map(Double.init)
-            x=v[0]/7;z=v[1]/7;ux=v[2]/32000;uz=v[3]/32000;l=v[4]/100;w=v[5]/100;h=v[6]/100;tint=v[7]/32000;shape=v[8]/32000
+            x=v[0]/grid;z=v[1]/grid;ux=v[2]/32000;uz=v[3]/32000;l=v[4]/100;w=v[5]/100;h=v[6]/100;tint=v[7]/32000;shape=v[8]/32000
         }
     }
     struct Plant:Sendable {
         let x,z,h,kind:Double
-        init(_ n:ArraySlice<Int16>) {let v=n.map(Double.init);x=v[0]/7;z=v[1]/7;h=v[2]/100;kind=v[3]/32000}
+        init(_ n:ArraySlice<Int16>,_ grid:Double) {let v=n.map(Double.init);x=v[0]/grid;z=v[1]/grid;h=v[2]/100;kind=v[3]/32000}
     }
 
-    /// style: 0 huts, 1 low houses around a yard as in Greece, 2 those of Rome. near adds everything that shows from close by.
+    /// A narrow house of a northern city: high roof, its ridge or its gable to the street, chimneys on the walls between neighbours.
+    private mutating func townhouse(_ f:Frame,_ q:Home,_ low:Double,_ y:Double,near:Bool) {
+        let h=q.h,tint=q.tint,wall=Self.fronts[Int(tint*97)%Self.fronts.count],roof=q.shape>0.8 ? Self.slates[Int(tint*31)%3]:Self.northern[Int(tint*61)%Self.northern.count]
+        let turned=q.shape<0.38 && f.w>f.l,g=turned ? Frame(x:f.x,z:f.z,ux:-f.uz,uz:f.ux,l:f.w,w:f.l):f,l=g.l,w=g.w,rise=min(6.5,w*0.46),floor=h/max(1,(h/3.1).rounded())
+        func face(_ a:Double,_ b:Double,_ c:Double,_ d:Double,_ long:Double,_ m:inout CityWalls) {
+            func p(_ a:Double,_ b:Double,_ y:Double)->P {g.put(a*l/2,b*w/2,y)}
+            m.quad(p(a,b,low),p(c,d,low),p(c,d,y+h),p(a,b,y+h),wall,near ? Self.house:Self.windows,max(1,(long/2.6).rounded()),h/floor,(low-y)/floor,Double(Int(tint*50)*7))
+        }
+        face(-1,1,1,1,l,&self);face(1,-1,-1,-1,l,&self);face(1,1,1,-1,w,&self);face(-1,-1,-1,1,w,&self)
+        let over=near ? 0.4:0
+        gable(g,-l/2,l/2,-w/2-over,w/2+over,y+h,rise,roof,wall)
+        if !near {return}
+        for s in tint<0.5 ? [-1.0]:[-1,1] {box(g,s*(l/2-0.45)-0.4,s*(l/2-0.45)+0.4,-w*0.12,w*0.04,y+h+rise*0.5,y+h+rise+1.5,Self.brick)}
+        // Windows in the roof
+        guard l>5,!turned else {return}
+        let n=l>8 ? 2:1
+        for s in [-1.0,1] {
+            for i in 0..<n {
+                let a=(Double(i)-Double(n-1)/2)*l*0.42,b=s*w*0.33,q=y+h+rise*0.2,c=b+s*0.03
+                box(g,a-0.65,a+0.65,min(b,b-s*1.6),max(b,b-s*1.6),q,q+1.6,wall,top:roof)
+                quad(g.put(a-s*0.4,c,q+0.3),g.put(a+s*0.4,c,q+0.3),g.put(a+s*0.4,c,q+1.35),g.put(a-s*0.4,c,q+1.35),Self.dim)
+            }
+        }
+    }
+    /// style: 0 huts, 1 low houses around a yard as in Greece, 2 those of Rome, 3 narrow houses with high roofs. near adds everything that shows from close by.
     mutating func add(_ q:Home,_ land:CityLand,_ style:Int,near:Bool) {
         let huts=style==0,greek=style==1,bay=greek ? 5:3.2,skin=greek ? Self.windows:Self.house
         let f=Frame(x:q.x,z:q.z,ux:q.ux,uz:q.uz,l:q.l,w:q.w),l=q.l,w=q.w,h=q.h,tint=q.tint,shape=q.shape
         let at=[(-0.5,-0.5),(0.5,-0.5),(0.5,0.5),(-0.5,0.5)].map { a,b in let p=f.put(a*l,b*w,0);return land.at(p.x,p.z) }
         let y=(at.max()!+at.min()!)/2,low=at.min()!-1
+        if style==3 {return townhouse(f,q,low,y,near:near)}
         let ink=greek ? Self.limed[Int(tint*97)%Self.limed.count]:Self.walls[Int(tint*97)%Self.walls.count]
         let roof=huts ? Self.thatch[Int(tint*31)%2]:Self.roofs[Int(tint*61)%Self.roofs.count]
         let rise=huts ? h*0.5:min(l,w)*0.2,floor=h/max(1,(h/3.4).rounded()),over=0.6
@@ -363,14 +400,14 @@ struct CityBlock:Sendable {
         for p in plants {out.add(p,land,near:near)}
         return Walls(corners:out.corners,ends:ends)
     }
-    static func all(_ file:String)->[CityBlock] {
+    static func all(_ file:String,_ grid:Double)->[CityBlock] {
         struct Key:Hashable {let i,j:Int}
         var squares:[Key:CityBlock]=[:]
         func key(_ x:Double,_ z:Double)->Key {Key(i:Int(floor(x/size)),j:Int(floor(z/size)))}
         func empty(_ k:Key)->CityBlock {CityBlock(x:(Double(k.i)+0.5)*size,z:(Double(k.j)+0.5)*size)}
         let a=CityPlan.numbers(file+".houses"),b=CityPlan.numbers(file+".trees")
-        for i in stride(from:0,to:a.count-8,by:9) {let h=CityWalls.Home(a[i..<i+9]),k=key(h.x,h.z);squares[k,default:empty(k)].homes.append(h)}
-        for i in stride(from:0,to:b.count-3,by:4) {let p=CityWalls.Plant(b[i..<i+4]),k=key(p.x,p.z);squares[k,default:empty(k)].plants.append(p)}
+        for i in stride(from:0,to:a.count-8,by:9) {let h=CityWalls.Home(a[i..<i+9],grid),k=key(h.x,h.z);squares[k,default:empty(k)].homes.append(h)}
+        for i in stride(from:0,to:b.count-3,by:4) {let p=CityWalls.Plant(b[i..<i+4],grid),k=key(p.x,p.z);squares[k,default:empty(k)].plants.append(p)}
         return Array(squares.values)
     }
 }
