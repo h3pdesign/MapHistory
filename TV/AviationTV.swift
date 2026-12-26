@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// What the section on early aviation opens with: the view "aircraft", "airlines" or "makers", or one of their entries.
+/// What the section on early aviation opens with: the view "aircraft", "pioneers", "airlines" or "makers", or one of their entries.
 struct AviationStart: Hashable {
     var view="aircraft"
     var item:String?
@@ -13,7 +13,7 @@ struct AviationStart: Hashable {
     }
 }
 
-/// The aircraft, makers and airlines, packed by scripts/tv-aviation.mjs.
+/// The aircraft, pioneers, makers and airlines, packed by scripts/tv-aviation.mjs.
 struct AviationData: Decodable, Sendable {
     struct Group:Decodable,Sendable {let id:String;let name:[String]}
     struct Start:Decodable,Sendable {let id:String;let year:Int;let name:[String]}
@@ -31,9 +31,13 @@ struct AviationData: Decodable, Sendable {
         var file:String {"aviation/planes/"+id+".webp"}
     }
     struct Firm:Decodable,Sendable,Identifiable {
-        /// Kind M is a maker, A an airline.
-        let id,kind,home:String
+        /// Kind M is a maker, A an airline, P a pioneer with the year of the great flight.
+        let id,kind:String
+        let home:String?
         let name,years,land,text,craft,sources:[String]
+        /// Years of birth and death of a pioneer, the journey in Discovering the World and its picture.
+        let lives,trip,picture:String?
+        let credit:[String]?
         let event:Moment?
         /// Longitude and latitude of its home on the map, and the years to show there.
         let place:[Double]?
@@ -48,25 +52,26 @@ struct AviationData: Decodable, Sendable {
     let groups:[Group]
     let start:[Start]
     let craft:[Craft]
-    let firms:[Firm]
+    let firms,people:[Firm]
     static let area="ă"
     static let shared:AviationData?=CollectionFiles.read("aviation/index")
-    static let views=[("aircraft",["Aircraft as models","Flugzeuge als Modelle"]),("airlines",["Airlines","Fluglinien"]),("makers",["Makers","Hersteller"])]
-    func page(_ id:String)->Page? {craft.first { $0.id==id }.map(Page.craft) ?? firms.first { $0.id==id }.map(Page.firm)}
+    static let views=[("aircraft",["Aircraft as models","Flugzeuge als Modelle"]),("pioneers",["Pioneers and records","Pioniere und Rekorde"]),("airlines",["Airlines","Fluglinien"]),("makers",["Makers","Hersteller"])]
+    func page(_ id:String)->Page? {craft.first { $0.id==id }.map(Page.craft) ?? (firms+people).first { $0.id==id }.map(Page.firm)}
     /// The pages of a view in their order.
     func list(_ view:String)->[Page] {
         if view=="aircraft" {return groups.flatMap { g in craft.filter { $0.group==g.id }.map(Page.craft) }}
+        if view=="pioneers" {return people.map(Page.firm)}
         return firms.filter { $0.kind==(view=="airlines" ? "A":"M") }.map(Page.firm)
     }
     static func view(of page:Page)->String {
         switch page {
         case .craft: "aircraft"
-        case .firm(let f): f.kind=="A" ? "airlines":"makers"
+        case .firm(let f): f.kind=="P" ? "pioneers":f.kind=="A" ? "airlines":"makers"
         }
     }
 }
 
-/// Early aviation: the aircraft from Lilienthal to the clippers as models, their makers and the first airlines.
+/// Early aviation: the aircraft from Lilienthal to the clippers as models, the pioneers, the makers and the first airlines.
 struct AviationTV: View {
     let start:AviationStart
     private let data=AviationData.shared
@@ -165,6 +170,7 @@ struct AviationTV: View {
     }
     private var lead:String {
         switch view {
+        case "pioneers": tr("Men and women who dared to be the first, in the order of their great flights. Several paid with their lives.","Männer und Frauen, die sich als Erste trauten, in der Reihenfolge ihrer großen Flüge. Mehrere bezahlten mit dem Leben.")
         case "airlines": tr("Who sold the first tickets, in the order of their founding. Below each are its aircraft.","Wer die ersten Flugscheine verkaufte, in der Reihenfolge der Gründung. Darunter stehen die Flugzeuge.")
         case "makers": tr("Bicycle makers, professors and a timber merchant: who built the first working aircraft.","Fahrradbauer, Professoren und ein Holzhändler: wer die ersten brauchbaren Flugzeuge baute.")
         default: tr("From the glider on which Otto Lilienthal learned to fly to the clippers that crossed the oceans in 1939. Choose one to turn its model.","Vom Gleiter, auf dem Otto Lilienthal fliegen lernte, bis zu den Clippern, die 1939 die Ozeane überquerten. Wählen Sie ein Flugzeug, um sein Modell zu drehen.")
@@ -233,7 +239,7 @@ struct AviationTV: View {
     }
     private func bar(_ page:AviationData.Page)->some View {
         HStack(spacing:24) {
-            Button(action:back) {Label(AviationData.view(of:page)=="aircraft" ? tr("All aircraft","Alle Flugzeuge"):AviationData.view(of:page)=="airlines" ? tr("All airlines","Alle Fluglinien"):tr("All makers","Alle Hersteller"),systemImage:"square.grid.2x2")}
+            Button(action:back) {Label(AviationData.view(of:page)=="aircraft" ? tr("All aircraft","Alle Flugzeuge"):AviationData.view(of:page)=="pioneers" ? tr("All pioneers","Alle Pioniere"):AviationData.view(of:page)=="airlines" ? tr("All airlines","Alle Fluglinien"):tr("All makers","Alle Hersteller"),systemImage:"square.grid.2x2")}
                 .buttonStyle(.tv).focused($focused,equals:"all").accessibilityIdentifier("allAviation")
             Spacer()
             if let before=step(-1) {Button {visit(before)} label: {Label(tr(before.name),systemImage:"chevron.left")}.buttonStyle(.tv).lineLimit(1)}
@@ -277,7 +283,12 @@ struct AviationTV: View {
     private func cover(_ f:AviationData.Firm)->some View {
         ZStack {
             RadialGradient(colors:[Color(hex:"#f8faf9"),Color(hex:"#dfe8e8")],center:UnitPoint(x:0.5,y:0.3),startRadius:0,endRadius:900)
-            if let first=f.craft.first.flatMap(craft) {
+            if let file=f.picture {
+                VStack(spacing:16) {
+                    DrawingImage(file:file,size:900,ground:.clear).frame(maxWidth:900,maxHeight:660)
+                    if let credit=f.credit {Text(tr(credit)).font(.system(size:19)).foregroundStyle(Color.quiet).multilineTextAlignment(.center)}
+                }.padding(30)
+            }else if let first=f.craft.first.flatMap(craft) {
                 VStack(spacing:10) {
                     DrawingImage(file:first.file,size:528,ground:.clear).frame(maxWidth:900,maxHeight:600)
                     Text(tr(first.name)).font(.small).foregroundStyle(Color.quiet)
@@ -293,10 +304,17 @@ struct AviationTV: View {
         if p.event != nil || p.trip != nil {
             Flow(spacing:12) {
                 if let event=p.event {moment(event)}
-                if let trip=p.trip {
-                    Button {pages.open(.journey(trip))} label: {Label(tr("Earhart’s last flight in 1937","Earharts letzter Flug 1937"),systemImage:"globe.europe.africa.fill")}.buttonStyle(.tv).accessibilityIdentifier("craftTrip")
-                }
+                if let trip=p.trip {journey(trip)}
             }.focusSection()
+        }
+        let flyers=(data?.people ?? []).filter { $0.craft.contains(p.id) }
+        if !flyers.isEmpty {
+            Heading(text:tr("Flown by","Geflogen von"))
+            ForEach(flyers) { f in
+                Button {visit(.firm(f))} label: {
+                    HStack {Text(tr(f.name));Spacer();Text(tr(f.years)).font(.small).opacity(0.8)}
+                }.buttonStyle(.tv(.row)).accessibilityIdentifier("to "+f.id)
+            }
         }
         let makers=p.firms.compactMap { id in data?.firms.first { $0.id==id } }
         if !makers.isEmpty {
@@ -310,18 +328,25 @@ struct AviationTV: View {
         sources(p.sources)
     }
     @ViewBuilder private func text(_ f:AviationData.Firm)->some View {
-        Text(tr(f.years)).font(.caption24).foregroundStyle(Color.accent)
+        Text(f.kind=="P" ? [f.lives,tr(f.land)].compactMap { $0 }.joined(separator:" · "):tr(f.years)).font(.caption24).foregroundStyle(Color.accent)
         Text(tr(f.name)).font(.story(46)).fixedSize(horizontal:false,vertical:true).accessibilityIdentifier("aviationName")
         Reading {Text(tr(f.text))}
-        Reading {
-            fact(tr("Kind","Art"),f.kind=="M" ? tr("Aircraft maker","Flugzeughersteller"):tr("Airline","Fluglinie"))
-            fact(tr("Country","Land"),tr(f.land))
-            fact(tr("Home","Sitz"),f.home)
+        if f.kind != "P" {
+            Reading {
+                fact(tr("Kind","Art"),f.kind=="M" ? tr("Aircraft maker","Flugzeughersteller"):tr("Airline","Fluglinie"))
+                fact(tr("Country","Land"),tr(f.land))
+                fact(tr("Home","Sitz"),f.home ?? "")
+            }
         }
-        if let event=f.event {moment(event)}
+        if f.event != nil || f.trip != nil {
+            Flow(spacing:12) {
+                if let event=f.event {moment(event)}
+                if let trip=f.trip {journey(trip)}
+            }.focusSection()
+        }
         let own=f.craft.compactMap(craft)
         if !own.isEmpty {
-            Heading(text:f.kind=="M" ? tr("Its aircraft","Ihre Flugzeuge"):tr("Aircraft it flew","Flugzeuge der Linie"))
+            Heading(text:f.kind=="P" ? tr("Aircraft","Flugzeuge"):f.kind=="M" ? tr("Its aircraft","Ihre Flugzeuge"):tr("Aircraft it flew","Flugzeuge der Linie"))
             LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:16,alignment:.top),count:3),alignment:.leading,spacing:16) {
                 ForEach(own) { p in
                     Button {visit(.craft(p))} label: {
@@ -337,6 +362,9 @@ struct AviationTV: View {
     }
     private func moment(_ m:AviationData.Moment)->some View {
         Button {pages.open(.history(area:"A",event:m.event))} label: {Label("\(m.year) · "+tr("Its moment in history","Der Moment in der Geschichte"),systemImage:"clock")}.buttonStyle(.tv).accessibilityIdentifier("aviationEvent")
+    }
+    private func journey(_ trip:String)->some View {
+        Button {pages.open(.journey(trip))} label: {Label(tr("Follow the flight stop by stop","Den Flug Station für Station verfolgen"),systemImage:"globe.europe.africa.fill")}.buttonStyle(.tv).accessibilityIdentifier("craftTrip")
     }
     private func fact(_ label:String,_ value:String)->some View {
         HStack(alignment:.firstTextBaseline,spacing:16) {
