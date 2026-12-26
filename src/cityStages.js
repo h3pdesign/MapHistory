@@ -126,17 +126,18 @@ export function cityStages(dock,{show,open,event,leave}){
       if(on&&at<stages.length-1)start()
     },
     get plan(){return plan},
-    // Opens with the first stage and plays, unless the person prefers less motion.
-    open(next){
+    get stage(){return at},
+    // Opens with the first stage and plays, unless the person prefers less motion. With a stage it stays there.
+    open(next,stage){
       pause()
       plan=next
       stages=divide(next)
       el.hidden=false
       dock.classList.add('developing')
-      at=0
-      events=show(plan,stages[0])
+      at=Math.min(stage||0,stages.length-1)
+      events=show(plan,stages[at])
       labels()
-      if(!still())start()
+      if(stage===undefined&&!still())start()
     }
   }
 }

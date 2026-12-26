@@ -1122,7 +1122,7 @@ export function createResearch() {
   new ResizeObserver(()=>{if(!el.open)return;layout();if(model)limits();relief?.resize();draw();drawChart()}).observe($('stage'))
   el.addEventListener('close',()=>{
     play(false)
-    if(/^#research(\?|$)/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)
+    if(/^#research(\?|$)/.test(location.hash))history.replaceState(history.state,'',location.pathname+location.search)
   })
   onLanguage(()=>{
     relabel()
@@ -1134,7 +1134,10 @@ export function createResearch() {
     play(!!timer)
     if(model){layers();render()}
   })
-  return Object.assign(el,{start(){
+  return Object.assign(el,{place(){
+    const id=current
+    return ()=>{if(id&&id!=='file'&&id!==current)return preset(id)}
+  },start(){
     if(!el.open)el.showModal()
     layout()
     // #research?region=FAL opens a study region directly.

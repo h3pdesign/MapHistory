@@ -32,6 +32,10 @@ struct MapWindow: View {
             }
             .toolbar {
                 ToolbarItem(placement: .navigation) {
+                    Button(session.language == "de" ? "Zurück" : "Back", systemImage: "chevron.left") { session.send("back") }
+                        .keyboardShortcut("[", modifiers: .command)
+                }
+                ToolbarItem(placement: .navigation) {
                     Button(session.language == "de" ? "Startseite" : "Start page", systemImage: "house") { session.send("start") }
                         .keyboardShortcut("h", modifiers: [.command, .shift])
                 }
