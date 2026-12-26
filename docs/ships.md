@@ -157,6 +157,12 @@ A ship has a folder there with four files:
 - `stripped.dressed` keeps sails and yards in the second state and gives it a rig of its own, `gaff.on` names the mast with the gaff, `gaff.boom` draws a boom, `metal` can differ from battery to battery, `waist` and `boats` can be functions of the state.
 - Not certain: size of mizzen mast and spanker, height of poop and forecastle, lower deck on the voyage, place of galley and chronometers, figurehead, colours. King drew from memory, so only the order of his rooms is used.
 
+### Fregatten Jylland
+
+- Measured on plans of the class in Rigsarkivet, [Orlogsværftets tegninger, group G](https://arkivalieronline.rigsarkivet.dk/da/billedviser?epid=17149179#190444,31922330): sheer plan (G 1859), midship section of the three sisters (G 1862), section, decks and hold of the Niels Juel (G 1863 to G 1875). Stern, figurehead, the 18 hits and the sail plan are in [Steensen's book](https://www.marinehist.dk/orlogsbib/s/Steensen-FregJylland.pdf). They are linked, not copied. The archive stops answering after many sheets, so open only a few at a time.
+- All measures are Danish feet, x from the rudder post. Two states: under sail with the screw lifted and the funnel lowered, and the battle of 1864 under steam with the hits marked.
+- Not compared yet: the later plans of the Jylland herself (G 1876 to G 1896). Not certain: side of the cylinders, place of the bridge, places of the rifled guns of 1864, use of small rooms, colours inside.
+
 ## The Bismarck
 
 [The special](https://h3pdesign.github.io/MapHistory/#ships?special=bismarck) shows side view (grey or with the Baltic stripes), lengthwise section, a cross-section at any frame, the superstructure deck by deck, the deck from above, the armour and turret Anton with shells, plane, propeller and rudder.
