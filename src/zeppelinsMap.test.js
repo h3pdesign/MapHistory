@@ -37,3 +37,9 @@ test('the Hindenburg sinks from the air to the ground in 34 seconds, without a l
   for(let s=.1;s<45;s+=.1){const now=pose(s);assert.ok(Math.abs(now.high-last.high)<2&&Math.abs(now.pitch-last.pitch)<.03&&now.high>0,String(s));last=now}
   assert.ok(pose(34).pitch<.01&&pose(34).high<airships.lz129.hull[1]/2)
 })
+test('the time of a flight never runs back, even where only the day of a place is known',async()=>{
+  for(const f of (await json('zeppelins/zeppelins')).flights.filter(f=>f.way)){
+    const clocks=plan(f).captions.map(c=>c.clock).filter(c=>c!==null)
+    clocks.forEach((c,i)=>assert.ok(!i||c>=clocks[i-1],f.id))
+  }
+})

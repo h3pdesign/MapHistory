@@ -5,6 +5,7 @@ import {openLink} from './links.js'
 import {leaving} from './trail.js'
 import {fetch,locate} from './files.js'
 import {app} from './app.js'
+import {holding} from './holding.js'
 import './zeppelins.css'
 
 const t=(en,de)=>language==='de'?de:en,of=pair=>t(...pair)
@@ -210,6 +211,7 @@ export function createZeppelins(leave){
     pace.textContent=fast.toLocaleString(language)+'×'
     pace.title=t('Speed','Tempo')
     range.setAttribute('aria-label',t('Moment of the flight','Zeitpunkt der Fahrt'))
+    const held=holding(range)
     range.oninput=()=>{scene.pause(true);scene.seek(range.value/1000*scene.playing.p.total)}
     name.textContent=of(f.n);shown=null
     const again=button('zepAgain',()=>{scene.seek(0);scene.pause(false)},icon(RotateCcw))
@@ -218,7 +220,7 @@ export function createZeppelins(leave){
     player.update=({p,t:time,going})=>{
       if(!ready){ready=true;for(const c of p.captions.slice(1)){const i=make('i');i.style.left=`calc(8px + (100% - 16px) * ${c.start/p.total})`;marks.append(i)}}
       if(!play.matches(`[data-going="${going}"]`)){play.dataset.going=going;play.replaceChildren(icon(going?Pause:Play));play.title=going?t('Pause','Anhalten'):t('Play','Abspielen');play.setAttribute('aria-label',play.title)}
-      if(document.activeElement!==range||going)range.value=time/p.total*1000
+      if(!held())range.value=time/p.total*1000
       range.style.setProperty('--pct',time/p.total*100+'%')
       far.textContent=t(`${number(Math.round(p.along(time)/p.long*f.km))} of ${number(f.km)} km`,`${number(Math.round(p.along(time)/p.long*f.km))} von ${number(f.km)} km`)
       const now=p.captions.findLast(c=>time>=c.start)

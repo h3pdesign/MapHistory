@@ -29,12 +29,12 @@ export function startSearch(form,go){
   function fit(){
     if(box.hidden)return
     const seen=globalThis.visualViewport,tabs=document.querySelector('#start .sections')?.getBoundingClientRect(),end=tabs?.top>innerHeight/2?tabs.top:innerHeight
-    const low=Math.min(seen?seen.offsetTop+seen.height:innerHeight,end)
-    box.style.maxHeight=Math.max(170,Math.min(560,low-form.getBoundingClientRect().bottom-16))+'px'
+    const room=()=>Math.min(seen?seen.offsetTop+seen.height:innerHeight,end)-form.getBoundingClientRect().bottom-16
+    // On a touch screen with little room the field moves up. On a phone held sideways start.css hides the header, too.
+    if(room()<360&&matchMedia('(pointer:coarse)').matches)form.scrollIntoView({block:'start'})
+    box.style.maxHeight=Math.max(90,Math.min(560,room()))+'px'
   }
   globalThis.visualViewport?.addEventListener('resize',fit)
-  // On a small screen the field moves up, so that the results have the room above the keyboard.
-  const raise=()=>{if(matchMedia('(pointer:coarse) and ((max-width:760px) or (max-height:500px))').matches)form.scrollIntoView({block:'start'})}
   async function load(){
     try{index??=await import('./searchIndex.js')}catch(error){console.error(error);return fail()}
     for(const {id,load} of index.sources){
@@ -78,7 +78,6 @@ export function startSearch(form,go){
   }
   function open(){
     if(!input.value.trim())return show(false)
-    if(box.hidden)raise()
     show(true)
     fit()
     fill()
