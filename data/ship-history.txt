@@ -93,6 +93,34 @@
 @hfriedrich https://www.german-navy.de/hochseeflotte/ships/battleships/friedrichdergrosse/index.html German Naval History, Friedrich der Große
 @hhelgoland https://www.german-navy.de/hochseeflotte/ships/battleships/helgoland/index.html German Naval History, Helgoland
 @hostfriesla https://www.german-navy.de/hochseeflotte/ships/battleships/ostfriesland/index.html German Naval History, Ostfriesland
+@ckazagumo https://www.combinedfleet.com/kazagu_t.htm Combined Fleet, Kazagumo
+@cmakigumo https://www.combinedfleet.com/makigu_t.htm Combined Fleet, Makigumo
+@cnowaki https://www.combinedfleet.com/nowaki_t.htm Combined Fleet, Nowaki
+@cyugumo https://www.combinedfleet.com/yugumo_t.htm Combined Fleet, Yūgumo
+@cakizuki https://www.combinedfleet.com/akizuk_t.htm Combined Fleet, Akizuki
+@casagumo https://www.combinedfleet.com/asagum_t.htm Combined Fleet, Asagumo
+@cfujinami https://www.combinedfleet.com/fujina_t.htm Combined Fleet, Fujinami
+@chatsuzuki https://www.combinedfleet.com/hatsuz_t.htm Combined Fleet, Hatsuzuki
+@cmichishio https://www.combinedfleet.com/michis_t.htm Combined Fleet, Michishio
+@cshigure https://www.combinedfleet.com/shigur_t.htm Combined Fleet, Shigure
+@cyamagumo https://www.combinedfleet.com/yamagu_t.htm Combined Fleet, Yamagumo
+@cyukikaze https://www.combinedfleet.com/yukika_t.htm Combined Fleet, Yukikaze
+@cnoshiro https://www.combinedfleet.com/noshiro_t.htm Combined Fleet, Noshiro
+@cnagato https://www.combinedfleet.com/nagatrom.htm Combined Fleet, Nagato
+@nchitose https://www.navypedia.org/ships/japan/jap_cr_chitose.htm Navypedia, Chitose class
+@notowa https://www.navypedia.org/ships/japan/jap_cr_otowa.htm Navypedia, Otowa
+@nkagero https://www.navypedia.org/ships/japan/jap_dd_kagero.htm Navypedia, Kagerō class
+@nasashio https://www.navypedia.org/ships/japan/jap_dd_asashio.htm Navypedia, Asashio class
+@nshiratsuyu https://www.navypedia.org/ships/japan/jap_dd_shiratsuyu.htm Navypedia, Shiratsuyu class
+@nmurakumo https://www.navypedia.org/ships/japan/jap_dd_murakumo.htm Navypedia, Murakumo class
+@nshirakumo https://www.navypedia.org/ships/japan/jap_dd_shirakumo.htm Navypedia, Shirakumo class
+@gnhessen https://www.german-navy.de/kriegsmarine/ships/misc/hessen/index.html German Naval History, Hessen
+@mqexeter https://www.maritimequest.com/warship_directory/great_britain/pages/cruisers/hms_exeter_data.htm MaritimeQuest, HMS Exeter
+@haexeter https://www.hmsajax.org/hms-exeter HMS Ajax & River Plate Veterans Association, HMS Exeter
+@haajax https://www.hmsajax.org/hms-ajax-v11 HMS Ajax & River Plate Veterans Association, HMS Ajax
+@dhjylland https://danmarkshistorien.lex.dk/Fregatten_Jylland,_1860- danmarkshistorien.dk, Fregatten Jylland
+@uhradetzky https://www.underwater-heritage.hr/en/fregataradetzky Underwater Heritage of Croatia, Radetzky
+@awi2m https://www.awi.de/en/about-us/service/press/single-view/zwei-millionen-seemeilen-im-dienst-der-forschung.html Alfred Wegener Institute, two million nautical miles of the Polarstern
 @cfuso https://www.combinedfleet.com/Fuso.htm Combined Fleet, Fusō
 @cyamashiro https://www.combinedfleet.com/Yamashiro.htm Combined Fleet, Yamashiro
 @cakagi https://www.combinedfleet.com/Akagi.htm Combined Fleet, Akagi
@@ -3046,3 +3074,220 @@
 
 = maria-adelaide wil1
 1866-07-20 | Hit fourteen times, one shell enters the coal bunkers | Vierzehnmal getroffen, eine Granate dringt in die Kohlenbunker
+
+= nagato cnagato
+1917-08-28 | @laid-at Kure
+1919-11-09 | @launch-at Kure
+1920-11-25 | @commission
+1925-12-01 | Flagship of the Combined Fleet | Flaggschiff der Vereinigten Flotte
+1941-12-02 | Sends the signal to go ahead with the attack on Pearl Harbor | Sendet das Signal zum Angriff auf Pearl Harbor
+1942-02-12 | The Yamato takes over as flagship | Die Yamato übernimmt als Flaggschiff
+1942-06-05 | Far behind the carriers at Midway, takes on survivors of the Kaga | Bei Midway weit hinter den Trägern, nimmt Überlebende der Kaga auf
+1944-06-20 | Battle of the Philippine Sea | Schlacht in der Philippinensee
+1944-10-24 | Two bomb hits in the Sibuyan Sea | Zwei Bombentreffer in der Sibuyansee
+1945-07-18 | A bomb wrecks the bridge at Yokosuka | Eine Bombe zerstört in Yokosuka die Brücke
+1946-07-24 | Target of the second atomic test at Bikini, sinks five days later | Ziel des zweiten Atomtests bei Bikini, sinkt fünf Tage später
+
+= kazagumo ckazagumo
+1942-03-28 | Completed at Tokyo | Fertiggestellt in Tokio
+1942-06-04 | Escorts the carriers at Midway | Geleitet die Träger bei Midway
+1942-08-24 | Battle of the Eastern Solomons | Schlacht bei den Ost-Salomonen
+1942-10-26 | Battle of Santa Cruz | Schlacht bei den Santa-Cruz-Inseln
+1942-11-14 | Helps rescue the crew of the cruiser Kinugasa | Hilft, die Besatzung des Kreuzers Kinugasa zu retten
+1943-04-03 | Damaged by a mine in Kahili Bay | In der Kahili-Bucht durch eine Mine beschädigt
+1943-07-29 | Brings 478 men away from Kiska | Bringt 478 Mann von Kiska fort
+1943-10-06 | Battle of Vella Lavella | Schlacht bei Vella Lavella
+1944-06-08 | Sunk by the submarine Hake at the mouth of Davao Bay, 133 survivors | Vom U-Boot Hake vor der Davao-Bucht versenkt, 133 Überlebende
+
+= makigumo cmakigumo
+1942-03-14 | Completed at Maizuru | Fertiggestellt in Maizuru
+1942-06-04 | Escorts the carriers at Midway | Geleitet die Träger bei Midway
+1942-08-24 | Battle of the Eastern Solomons | Schlacht bei den Ost-Salomonen
+1942-10-26 | Helps sink the abandoned carrier Hornet off Santa Cruz | Hilft bei Santa Cruz, den verlassenen Träger Hornet zu versenken
+1942-11-14 | Helps rescue the crew of the cruiser Kinugasa | Hilft, die Besatzung des Kreuzers Kinugasa zu retten
+1943-02-01 | Hits a mine during the evacuation of Guadalcanal. The Yūgumo sinks her in the night | Läuft bei der Räumung Guadalcanals auf eine Mine. Die Yūgumo versenkt sie in der Nacht
+
+= nowaki cnowaki
+1940-09-17 | @launch | nkagero
+1941-04 | Completed | Fertiggestellt | nkagero
+1942-06-04 | Escorts the carriers at Midway, rescues men of the Akagi and helps scuttle her | Geleitet die Träger bei Midway, rettet Männer der Akagi und hilft, sie zu versenken
+1942-08-24 | Battle of the Eastern Solomons | Schlacht bei den Ost-Salomonen
+1942-12-07 | Engine room flooded in an air attack, 17 dead | Maschinenraum bei einem Luftangriff geflutet, 17 Tote
+1944-10-25 | Off Samar, helps sink the destroyer Johnston and takes off the crew of the Chikuma | Hilft vor Samar, den Zerstörer Johnston zu versenken, und nimmt die Besatzung der Chikuma auf
+1944-10-26 | Sunk by American cruisers and the destroyer Owen off Legaspi, with all hands and the men of the Chikuma | Von amerikanischen Kreuzern und dem Zerstörer Owen vor Legaspi versenkt, mit der ganzen Besatzung und den Männern der Chikuma
+
+= yugumo cyugumo
+1941-03-16 | @launch-at Maizuru
+1941-12-05 | Completed | Fertiggestellt
+1942-06-04 | Escorts the carriers at Midway | Geleitet die Träger bei Midway
+1943-02-02 | Rescues the crew of the mined Makigumo and scuttles her | Rettet die Besatzung der auf eine Mine gelaufenen Makigumo und versenkt sie
+1943-10-06 | Sunk in the battle of Vella Lavella, 138 dead | In der Schlacht bei Vella Lavella versenkt, 138 Tote
+
+= akizuki cakizuki
+1942-06-11 | Completed at Maizuru | Fertiggestellt in Maizuru
+1942-10-25 | Damaged by bombs off Guadalcanal, 11 dead | Vor Guadalcanal durch Bomben beschädigt, 11 Tote
+1943-01-19 | Torpedoed by the submarine Nautilus, 14 dead | Vom U-Boot Nautilus torpediert, 14 Tote
+1944-06-19 | Rescues men of the carrier Taihō in the Philippine Sea | Rettet in der Philippinensee Männer des Trägers Taihō
+1944-10-25 | Sinks off Cape Engaño under air attack, about 150 rescued | Sinkt vor Kap Engaño bei einem Luftangriff, etwa 150 Gerettete
+
+= asagumo casagumo
+1937-11-05 | @launch | nasashio
+1938-03 | Completed | Fertiggestellt | nasashio
+1942-02-27 | Helps sink the destroyer Electra in the Java Sea, hit in the engine room | Hilft in der Javasee, den Zerstörer Electra zu versenken, Treffer im Maschinenraum
+1942-11-12..1942-11-15 | Both night battles off Guadalcanal, rescues men of the Kirishima | Beide Nachtschlachten vor Guadalcanal, rettet Männer der Kirishima
+1943-03-02 | Battle of the Bismarck Sea | Schlacht in der Bismarcksee
+1944-06-08 | Rescues the survivors of the Kazagumo | Rettet die Überlebenden der Kazagumo
+1944-10-25 | Sunk in Surigao Strait, 191 dead, 39 survivors | In der Straße von Surigao versenkt, 191 Tote, 39 Überlebende
+
+= fujinami cfujinami
+1943-04-20 | @launch-at Osaka
+1943-07-31 | Completed | Fertiggestellt
+1944-02-17 | Rescues survivors of three sunken transports | Rettet Überlebende von drei versenkten Transportern
+1944-10-25 | Takes off the crew of the cruiser Chōkai off Samar and scuttles her | Nimmt vor Samar die Besatzung des Kreuzers Chōkai auf und versenkt ihn
+1944-10-27 | Sunk by aircraft of the carrier Franklin north of Iloilo, no survivors | Von Flugzeugen des Trägers Franklin nördlich von Iloilo versenkt, keine Überlebenden
+
+= hatsuzuki chatsuzuki
+1942-12-29 | Completed at Maizuru | Fertiggestellt in Maizuru
+1944-01-16 | Tows the torpedoed Suzutsuki to Kure | Schleppt die torpedierte Suzutsuki nach Kure
+1944-06-19 | Helps rescue the crew of the carrier Taihō in the Philippine Sea | Hilft in der Philippinensee, die Besatzung des Trägers Taihō zu retten
+1944-10-25 | Sunk off Cape Engaño. Eight of her crew reach Formosa in a boat after 21 days | Vor Kap Engaño versenkt. Acht Mann der Besatzung erreichen nach 21 Tagen in einem Boot Formosa
+
+= michishio cmichishio
+1937-03-15 | @launch | nasashio
+1937-10 | Completed | Fertiggestellt | nasashio
+1942-02-19 | Badly hit in Badung Strait, 53 dead, towed to Makassar | In der Badung-Straße schwer getroffen, 53 Tote, nach Makassar geschleppt
+1942-11-14 | Damaged by aircraft off Guadalcanal, a year under repair | Vor Guadalcanal durch Flugzeuge beschädigt, ein Jahr in Reparatur
+1944-06-20 | Rescues 220 men of the carrier Hiyō in the Philippine Sea | Rettet in der Philippinensee 220 Mann des Trägers Hiyō
+1944-10-25 | Sunk in Surigao Strait by a torpedo of the destroyer McDermut | In der Straße von Surigao durch einen Torpedo des Zerstörers McDermut versenkt
+2017-11-26 | The wreck is surveyed | Das Wrack wird untersucht
+
+= shigure cshigure
+1935-05-18 | @launch | nshiratsuyu
+1936-09 | Completed | Fertiggestellt | nshiratsuyu
+1944-06-08 | Rescues 110 men of the Harusame on the way to Biak | Rettet auf der Fahrt nach Biak 110 Mann der Harusame
+1944-06-20 | Rescues about 150 men of the carrier Hiyō in the Philippine Sea | Rettet in der Philippinensee etwa 150 Mann des Trägers Hiyō
+1945-01-24 | Sunk by the submarine Blackfin in the Gulf of Siam, 37 dead, 202 survivors | Vom U-Boot Blackfin im Golf von Siam versenkt, 37 Tote, 202 Überlebende
+
+= yamagumo cyamagumo
+1937-07-24 | @launch | nasashio
+1938-01 | Completed | Fertiggestellt | nasashio
+1941-12-31 | Hits a Japanese mine in Lingayen Gulf, under repair until September 1942 | Läuft im Golf von Lingayen auf eine japanische Mine, bis September 1942 in Reparatur
+1943-11-19 | Sinks the submarine Sculpin and rescues 41 men | Versenkt das U-Boot Sculpin und rettet 41 Mann
+1944-06-20 | Battle of the Philippine Sea | Schlacht in der Philippinensee
+1944-10-25 | Sunk in Surigao Strait by torpedoes of the destroyer McDermut, two survivors | In der Straße von Surigao durch Torpedos des Zerstörers McDermut versenkt, zwei Überlebende
+
+= yukikaze cyukikaze
+1939-03-24 | @launch | nkagero
+1940-01 | Completed | Fertiggestellt | nkagero
+1942-02-27 | Battle of the Java Sea | Schlacht in der Javasee
+1942-10-26 | Helps the burning carrier Shōkaku off Santa Cruz | Hilft bei Santa Cruz dem brennenden Träger Shōkaku
+1942-11-13 | Takes Admiral Abe off the battleship Hiei off Guadalcanal | Nimmt vor Guadalcanal Admiral Abe vom Schlachtschiff Hiei
+1943-03-02 | Rescues shipwrecked men in the Bismarck Sea | Rettet Schiffbrüchige in der Bismarcksee
+1943-07-13 | Battle of Kolombangara | Schlacht bei Kolombangara
+1944-11-29 | Rescues 1,080 men of the carrier Shinano | Rettet 1080 Mann des Trägers Shinano
+1945-04-07 | With the Yamato on her last voyage, lightly damaged | Mit der Yamato auf deren letzter Fahrt, leicht beschädigt
+1947-07-01 | Handed over to China, later named Tan Yang | An China übergeben, später Tan Yang genannt
+
+= noshiro cnoshiro
+1942-07-19 | @launch-at Yokosuka
+1943-06-30 | @commission
+1944-01-01 | Bomb hit at Kavieng, 10 dead | Bombentreffer in Kavieng, 10 Tote
+1944-01-19 | Tows the torpedoed carrier Unyō to Saipan | Schleppt den torpedierten Träger Unyō nach Saipan
+1944-10-24 | Flagship in the Sibuyan Sea, not hit | Flaggschiff in der Sibuyansee, nicht getroffen
+1944-10-26 | Sunk by aircraft off Panay, over 628 men rescued | Vor Panay von Flugzeugen versenkt, über 628 Mann gerettet
+
+= chitose-1905 nchitose
+1897-05-16 | @laid
+1898-01-23 | @launch
+1899-03-01 | Completed | Fertiggestellt
+1928-07 | @struck
+1931-07-19 | Sunk as a target in the Bungo Channel | Als Zielschiff im Bungo-Kanal versenkt
+
+= kasagi nchitose
+1897-03 | @laid
+1898-01-20 | @launch
+1898-12 | Completed | Fertiggestellt
+1910 | Training ship | Schulschiff
+1916-07-20 | Wrecked in Tsugaru Strait while helping a merchant ship in distress | Strandet in der Tsugaru-Straße, als sie einem Handelsschiff in Seenot helfen will
+
+= otowa notowa
+1903-01-03 | @laid
+1903-11-02 | @launch
+1904-09-06 | Completed | Fertiggestellt
+1917-08-01 | Wrecked | Gestrandet
+
+= murakumo nmurakumo
+1898-11-16 | @launch
+1898-12 | Completed | Fertiggestellt
+1919-04 | Depot ship | Depotschiff
+1920-07 | Minesweeper | Minensucher
+1925-06-04 | Scuttled | Versenkt
+
+= shiranui nmurakumo
+1899-03-15 | @launch
+1899-05 | Completed | Fertiggestellt
+1922-04 | Minesweeper | Minensucher
+1925-02 | @sold
+
+= yugiri nmurakumo
+1899-01-26 | @launch
+1899-03 | Completed | Fertiggestellt
+1919-04 | Depot ship | Depotschiff
+1920-07 | Minesweeper | Minensucher
+1922-04 | @sold
+
+= kagero nmurakumo
+1899-08-23 | @launch
+1899-10 | Completed | Fertiggestellt
+1918 | Tender | Tender
+
+= shirakumo nshirakumo
+1901-10-01 | @launch
+1902-02 | Completed | Fertiggestellt
+1922-04 | Minesweeper | Minensucher
+1923-04 | Auxiliary | Hilfsschiff
+
+= hessen gnhessen
+1902-04-15 | @laid-at Kiel
+1903-09-18 | @launch
+1905 | @commission
+1912 | Rams the torpedo boat G 110 | Rammt das Torpedoboot G 110
+1916-12-12 | @paid
+1925-01-05 | Back in service, training ship until 1934 | Wieder in Dienst, bis 1934 Schulschiff
+1937-04-01 | Target ship steered by radio | Ferngelenktes Zielschiff
+1946-01-02 | Taken over by the Soviet Union, later renamed Tsel | Von der Sowjetunion übernommen, später in Zel umbenannt
+
+= exeter-1939 mqexeter
+1928-08-01 | @laid-at Devonport
+1929-07-18 | @launch
+1931-07-27 | @commission
+1940-02..1941-03 | Repaired and modernised at Plymouth | In Plymouth repariert und modernisiert | haexeter
+1942-02-27 | Hit in the boiler room in the Java Sea, 13 dead | In der Javasee im Kesselraum getroffen, 13 Tote | haexeter
+1942-03-01 | Sunk by Japanese cruisers and destroyers, 40 dead, 652 taken prisoner | Von japanischen Kreuzern und Zerstörern versenkt, 40 Tote, 652 Gefangene | haexeter
+
+= ajax-1939 haajax
+1934-03-01 | @launch-at Barrow-in-Furness
+1935-04-15 | @commission
+1940-08 | Joins the Mediterranean Fleet | Kommt zur Mittelmeerflotte
+1940-10-12 | Battle of Cape Passero | Gefecht bei Kap Passero
+1941-05 | Hit by dive bombers while taking troops off Crete | Bei der Räumung Kretas von Sturzkampfbombern getroffen
+1944-06-06 | Bombards Gold Beach in Normandy | Beschießt Gold Beach in der Normandie
+1949-11-18 | Arrives at the breakers in Newport | Trifft bei der Abwrackwerft in Newport ein
+
+= jylland-1864 dhjylland
+1860-11-20 | @launch
+1874 | Takes King Christian IX to Iceland | Bringt König Christian IX. nach Island
+1876 | Takes the royal family to Russia | Bringt die königliche Familie nach Russland
+1886..1887 | Last voyage, to the Danish West Indies | Letzte Reise, zu den Dänischen Westindischen Inseln
+1908 | Sold for scrap to Germany and bought back | Zum Abwracken nach Deutschland verkauft und zurückgekauft
+1947-12-02 | Capsizes in Copenhagen harbour | Kentert im Hafen von Kopenhagen
+1960 | Towed to Ebeltoft | Nach Ebeltoft geschleppt
+1994 | Opens as a museum | Als Museum eröffnet
+
+= radetzky uhradetzky
+1854 | Built in the United Kingdom | Im Vereinigten Königreich gebaut
+1869-02-20 | Blows up off Vis, 23 of 355 men survive | Explodiert vor Vis, 23 von 355 Mann überleben
+
+= polarstern awi2m
+1982-12-09 | Enters service | Wird in Dienst gestellt
+2026-08-26 | Reaches two million nautical miles | Erreicht zwei Millionen Seemeilen
