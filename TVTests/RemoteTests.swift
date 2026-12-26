@@ -805,6 +805,56 @@ final class RemoteTests: XCTestCase {
         snapshot("German ships sunk by Britain")
     }
     /// The panel of the raids leads to these pages, and the air war plays there.
+    func testZeppelins() {
+        let app=launch("zeppelins")
+        let first=app.buttons["zeppelin first1900"]
+        XCTAssertTrue(first.waitForExistence(timeout:30))
+        focus(first,.down,in:app)
+        remote.press(.select)
+        let fly=app.buttons["flyZeppelin"]
+        XCTAssertTrue(fly.waitForExistence(timeout:10))
+        sleep(2)
+        XCTAssertTrue(fly.hasFocus)
+        remote.press(.select)
+        let stage=app.otherElements["zeppelinStage"]
+        expectation(for:NSPredicate(format:"value == 'flight follow'"),evaluatedWith:stage)
+        waitForExpectations(timeout:30)
+        XCTAssertTrue(app.staticTexts["zeppelinStop"].waitForExistence(timeout:10))
+        // Holding changes where the picture is taken from.
+        remote.press(.select,forDuration:1)
+        expectation(for:NSPredicate(format:"value == 'flight side'"),evaluatedWith:stage)
+        waitForExpectations(timeout:10)
+        remote.press(.menu)
+        sleep(2)
+        let play=app.buttons["playZeppelin"]
+        XCTAssertTrue(play.hasFocus)
+        snapshot("The player below the globe")
+        focus(app.buttons["camera high"],.down,in:app)
+        remote.press(.select)
+        expectation(for:NSPredicate(format:"value == 'flight high'"),evaluatedWith:stage)
+        waitForExpectations(timeout:10)
+        remote.press(.menu)
+        sleep(2)
+        XCTAssertTrue(first.hasFocus)
+        focus(app.buttons["zeppelins ships"],.up,in:app)
+        remote.press(.select)
+        let ship=app.buttons["wall lz3"]
+        XCTAssertTrue(ship.waitForExistence(timeout:10))
+        focus(ship,.right,in:app)
+        remote.press(.select)
+        let model=app.otherElements["airshipModel"]
+        XCTAssertTrue(model.waitForExistence(timeout:10))
+        expectation(for:NSPredicate(format:"value == '1'"),evaluatedWith:model)
+        waitForExpectations(timeout:30)
+        remote.press(.select)
+        sleep(2)
+        remote.press(.right)
+        sleep(2)
+        snapshot("The airship alone")
+        remote.press(.menu)
+        sleep(2)
+        XCTAssertTrue(app.buttons["turnAirship"].hasFocus)
+    }
     func testRaidsMap() {
         let app=launch("history",["-region","ĉ"])
         let map=app.buttons["Map"]

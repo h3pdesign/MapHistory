@@ -6,11 +6,11 @@ import {between,lost,names,sources,wars} from '../src/naviesData.js'
 import {startWars} from '../src/startWars.js'
 
 const load=async file=>JSON.parse(await readFile('public/'+file,'utf8'))
-/** Where an address of the website leads in the app: a kind, an id and the number of an event. Nothing for what the app lacks. */
+/** Where an address of the website leads in the app: a kind, an id and the number of an event. */
 function goal(href,known,area='A'){
   const [name,query]=href.slice(1).split('?'),asked=new URLSearchParams(query)
   if(name==='navies')return {kind:'navies',id:asked.get('war')||undefined}
-  if(name==='zeppelins')return null
+  if(name==='zeppelins')return {kind:'zeppelins',id:asked.get('flight')||asked.get('ship')||undefined}
   if(name!=='history')return {kind:'battle',id:name}
   if(asked.get('raids'))return {kind:'raids',id:asked.get('raids')}
   if(asked.get('area'))return {kind:'area',id:asked.get('area')}

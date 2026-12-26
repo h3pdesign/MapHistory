@@ -33,6 +33,8 @@ struct StandParts: @unchecked Sendable {
         let form:[String:String]?
         /// An aircraft of the bombing war.
         var plane:String?
+        /// A Zeppelin of src/airships.js.
+        var airship:String?
     }
     private static let specs:[String:Spec]=CollectionFiles.read("sea/stands") ?? [:]
     private static let hours=(CollectionFiles.read("sea/kits") as SeaPlan.Kits?)?.hours ?? []
@@ -55,6 +57,7 @@ struct StandParts: @unchecked Sendable {
         self.init(spec)
     }
     convenience init?(plane:String) {self.init(Spec(name:nil,model:nil,steel:nil,row:nil,flags:nil,length:nil,beam:nil,wide:nil,box:nil,size:nil,form:nil,plane:plane))}
+    convenience init?(airship:String) {self.init(Spec(name:nil,model:nil,steel:nil,row:nil,flags:nil,length:nil,beam:nil,wide:nil,box:nil,size:nil,form:nil,airship:airship))}
     private init?(_ spec:Spec) {
         self.spec=spec
         // Late morning with few clouds, as the register of the website has it.
@@ -72,6 +75,7 @@ struct StandParts: @unchecked Sendable {
     func build(title:String,sub:String) async {
         var order:[String:Any]=["title":title,"sub":sub]
         if let plane=spec.plane {order["plane"]=plane}
+        else if let airship=spec.airship {order["airship"]=airship}
         else if let form=spec.form {order["size"]=spec.size;order["form"]=form}
         else if let name=spec.name {order["name"]=name}
         else {order["length"]=spec.length;order["beam"]=spec.beam;order["wide"]=spec.wide;order["box"]=spec.box}

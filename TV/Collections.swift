@@ -46,7 +46,7 @@ enum CollectionFiles {
 
 /// A place in the app that the start page or another view can open directly.
 enum Destination: Hashable {
-    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),wars(WarsStart),navies(NaviesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String),city(String),maps(String?),research(String?),questions
+    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),wars(WarsStart),navies(NaviesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String),city(String),maps(String?),research(String?),questions
 
     /// A page that a link of the website names, such as #moon?mission=apollo11 or #worldwars?war=2.
     init?(link:String) {
@@ -54,6 +54,7 @@ enum Destination: Hashable {
         if let start=HistoriansStart(link:link) {self = .historians(start);return}
         if let start=CivStart(link:link) {self = .civilisations(start);return}
         if let start=ScienceStart(link:link) {self = .science(start);return}
+        if let start=ZeppelinStart(link:link) {self = .zeppelins(start);return}
         if link=="#forster" {self = .expeditions(nil);return}
         if link=="#history?inventions" {self = .inventions();return}
         if link.hasPrefix("#history?area="),let area=link.dropFirst(14).split(separator:"&").first {self = .history(area:String(area).removingPercentEncoding ?? String(area));return}
@@ -74,6 +75,7 @@ enum Destination: Hashable {
         case .orders(let start): OrdersTV(start:start)
         case .lineage(let start): LineageTV(start:start)
         case .raids(let start): RaidsTV(start:start)
+        case .zeppelins(let start): ZeppelinsTV(start:start)
         case .wars(let start): WarsTV(start:start)
         case .navies(let start): NaviesTV(start:start)
         case .historians(let start): HistoriansTV(start:start)
@@ -132,7 +134,7 @@ struct Section: Identifiable {
     /// The group that is open at the start.
     var first=0
 
-    @MainActor static let all:[Section]=[history,atelier,expeditions,moon,liners,historians]+lineages+[orders,science,civilisations,wars,raids,battles,maps,ships,genealogy,art,music,weimar,inventions,research]
+    @MainActor static let all:[Section]=[history,atelier,expeditions,moon,liners,zeppelins,historians]+lineages+[orders,science,civilisations,wars,raids,battles,maps,ships,genealogy,art,music,weimar,inventions,research]
 
     @MainActor private static var history:Section {
         let sheets:[(String,String,String)]=[("spruner500","c. 500 CE","Spruner"),("janvier1762","1762","Janvier"),("europe1812","1812","Andriveau-Goujon"),("sduk1844","1844","SDUK"),("rand1912","1912","Rand McNally")]
@@ -240,6 +242,15 @@ struct Section: Identifiable {
                     Entry(title:["Timeline","Zeitleiste"],route:.historians(.init(view:"time"))),Entry(title:["On the map","Auf der Karte"],route:.history(area:HistoriansData.area))]
                     + (data?.start ?? []).compactMap { id in data?.people.first { $0.id==id } }.map { Entry(title:$0.short,years:$0.dates,route:.historians(.init(person:$0.id))) })
     }
+    private static var zeppelins:Section {
+        let data=ZeppelinData.shared
+        return Section(id:"zeppelins",title:["Zeppelins","Zeppeline"],
+                text:["Fly along with the giants of the air: 18 flights over the landscape in 3D, 20 airships as models and the people behind them.","Mitfliegen mit den Riesen der Luft: 18 Fahrten über die Landschaft in 3D, 20 Luftschiffe als Modelle und die Menschen dahinter."],
+                route:.zeppelins(.init()),entries:[
+                    Entry(title:["All airships","Alle Luftschiffe"],route:.zeppelins(.init(list:"ships"))),Entry(title:["The people","Die Menschen"],route:.zeppelins(.init(list:"people"))),
+                    Entry(title:["On the map","Auf der Karte"],route:.history(area:ZeppelinData.area))]
+                    + (data?.start ?? []).map { Entry(title:$0.name,years:[String($0.year),String($0.year)],route:.zeppelins(.init(item:$0.id))) })
+    }
     private static var raids:Section {
         let data=RaidsData.shared
         return Section(id:"raids",title:["Germany’s cities in the bombing war","Deutschlands Städte im Bombenkrieg"],
@@ -341,6 +352,7 @@ struct CollectionHome: View {
         if parts.first=="orders" {return [.orders(.init(view:parts.count>1 ? String(parts[1]):"cards",order:UserDefaults.standard.string(forKey:"order")))]}
         if parts.first=="lineage" {return [.lineage(.init(file:parts.count>1 ? String(parts[1]):"rome",view:parts.count>2 ? String(parts[2]):"cards",person:UserDefaults.standard.string(forKey:"person")))]}
         if parts.first=="raids" {return [.raids(.init(view:parts.count>1 ? String(parts[1]):"cities",city:UserDefaults.standard.string(forKey:"city"),plane:UserDefaults.standard.string(forKey:"plane")))]}
+        if parts.first=="zeppelins" {return [.zeppelins(.init(list:parts.count>1 ? String(parts[1]):"flights",item:parts.count>2 ? String(parts[2]):nil,fly:UserDefaults.standard.bool(forKey:"fly")))]}
         if parts.first=="worldwars" {return [.wars(.init(view:parts.count>1 ? String(parts[1]):"1"))]}
         if parts.first=="navies" {return [.navies(.init(war:parts.count>2 ? String(parts[2]):"2",view:parts.count>1 ? String(parts[1]):"fleets"))]}
         if parts.first=="historians" {

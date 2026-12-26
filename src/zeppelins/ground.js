@@ -34,6 +34,26 @@ function disc(rings,parts){
   return g
 }
 
+/** The tiles that show some points of the ground best, see tiles() below. */
+export function tilesFor(levels,points,most){
+  const needed=[]
+  for(const [d,km] of points){
+    const [lon,lat]=place(d),want=km*TILE/111.2*1.3
+    let k=levels.findIndex(l=>l.size<=want)
+    if(k<0)k=levels.length-1
+    if(want>40)continue
+    for(let used=0;k>=0&&used<2;k--){
+      const {size,west,north,tiles:have}=levels[k],around=Math.round(360/size),col=(Math.floor((lon-west)/size)%around+around)%around,left=west+col*size,row=Math.floor((north-lat)/size),id=col+'-'+row
+      if(!have.has(id))continue
+      used++
+      const name=k+'-'+id
+      if(!needed.some(t=>t.name===name))needed.push({name,west:left<180?left:left-360,north:north-row*size,size})
+    }
+  }
+  return needed.slice(0,most)
+}
+
+// TV/Zeppelin.metal has these shaders for the Apple TV app. Keep the two in step.
 export async function createGround(renderer,redraw,{fine=true}={}){
   const SLOTS=fine?14:9,loader=new T.TextureLoader(),most=Math.min(8,renderer.capabilities.getMaxAnisotropy())
   const load=async (file,grey)=>{const t=await loader.loadAsync(locate('./'+file));if(grey)t.format=T.RedFormat;t.wrapS=T.RepeatWrapping;t.anisotropy=most;t.colorSpace=T.NoColorSpace;return t}
@@ -173,21 +193,7 @@ export async function createGround(renderer,redraw,{fine=true}={}){
   renderer.domElement.addEventListener('webglcontextrestored',()=>{held.fill('');for(const s of uniforms.spots.value)s.z=-1;redraw()})
   /** The tiles for some points of the ground: [unit vector, kilometres per pixel there], the most important first. */
   function tiles(points){
-    needed=[]
-    for(const [d,km] of points){
-      const [lon,lat]=place(d),want=km*TILE/111.2*1.3
-      let k=levels.findIndex(l=>l.size<=want)
-      if(k<0)k=levels.length-1
-      if(want>40)continue
-      for(let used=0;k>=0&&used<2;k--){
-        const {size,west,north,tiles:have}=levels[k],col=Math.floor((lon-west)/size),row=Math.floor((north-lat)/size),id=col+'-'+row
-        if(!have.has(id))continue
-        used++
-        const name=k+'-'+id
-        if(!needed.some(t=>t.name===name))needed.push({name,west:west+col*size,north:north-row*size,size})
-      }
-    }
-    needed.length=Math.min(needed.length,SLOTS)
+    needed=tilesFor(levels,points,SLOTS)
     get()
   }
   function get(){

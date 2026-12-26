@@ -75,6 +75,9 @@ struct Voyage: Decodable, Sendable {
     let moments:[Moment]
 }
 
+/// The 3D scenes of the website that the app draws, by the names in src/tv/maps.js.
+enum GlobeScene:String,Sendable {case moon,zeppelins}
+
 /// Runs the map code of the website, src/tv/maps.js, on a thread of its own and draws its pictures.
 final class MapEngine: @unchecked Sendable {
     private let folder:URL
@@ -159,14 +162,14 @@ final class MapEngine: @unchecked Sendable {
             $0.kept=nil
         }
     }
-    /// Opens the globes of the Moon and the Earth, or gives them another size or language. See src/tv/moon.js.
-    func moon(_ order:String) {add { _=$0.code?.invokeMethod("moon",withArguments:[order]) }}
-    func moonAct(_ order:String) {add { _=$0.code?.invokeMethod("act",withArguments:[order]) }}
-    func moonRest() {add { _=$0.code?.invokeMethod("moonRest",withArguments:[]) }}
-    /// The next picture of the globes, or nothing while they stand still.
-    func moonFrame(_ dx:Double,_ dy:Double,_ zoom:Double,done:@escaping @Sendable (MoonShot?)->Void) {
+    /// Opens a 3D scene, or gives it another size or language. See src/tv/moon.js and src/tv/zeppelins.js.
+    func scene(_ scene:GlobeScene,_ order:String) {add { _=$0.code?.invokeMethod(scene.rawValue,withArguments:[order]) }}
+    func sceneAct(_ scene:GlobeScene,_ order:String) {add { _=$0.code?.invokeMethod(scene.rawValue+"Act",withArguments:[order]) }}
+    func sceneRest(_ scene:GlobeScene) {add { _=$0.code?.invokeMethod(scene.rawValue+"Rest",withArguments:[]) }}
+    /// The next picture of the scene, or nothing while it stands still.
+    func sceneFrame(_ scene:GlobeScene,_ dx:Double,_ dy:Double,_ zoom:Double,done:@escaping @Sendable (MoonShot?)->Void) {
         add {
-            let said=$0.code?.invokeMethod("moonFrame",withArguments:[dx,dy,zoom])
+            let said=$0.code?.invokeMethod(scene.rawValue+"Frame",withArguments:[dx,dy,zoom])
             done(said?.isObject==true ? $0.luna.shot(said?.toDictionary() ?? [:],$0.canvas):nil)
         }
     }
@@ -289,6 +292,25 @@ final class MapEngine: @unchecked Sendable {
                 }
             }
         }
+        // Heights of the Earth in steps of 32 metres, 1800 by 900.
+        let heights:@convention(block) ()->JSValue?={ [unowned js] in
+            guard let g=Elevation.globe,g.grid.nx==3600,g.grid.ny==1800,let room=malloc(1800*900) else {return nil}
+            let out=room.assumingMemoryBound(to:UInt8.self)
+            for y in 0..<900 {
+                for x in 0..<1800 {
+                    let k=2*(y*3600+x)
+                    out[y*1800+x]=UInt8((Int(g.levels[k])+Int(g.levels[k+1])+Int(g.levels[k+3600])+Int(g.levels[k+3601]))/4/257)
+                }
+            }
+            return JSValue(jsValueRef:JSObjectMakeArrayBufferWithBytesNoCopy(js.jsGlobalContextRef,room,1800*900,{ bytes,_ in free(bytes) },nil,nil),in:js)
+        }
+        let tiles:@convention(block) (String)->Void={ text in
+            guard let wanted=try? JSONDecoder().decode([GlobeRelief.Wanted].self,from:Data(text.utf8)) else {return}
+            Task { @MainActor in GlobeRelief.shared.request(wanted) }
+        }
+        let print:@convention(block) (Int,Int)->Void={ [weak self] number,id in self?.luna.pictures[number]=canvas.image(id).flatMap(MoonStock.texture) }
+        let unprint:@convention(block) (Int)->Void={ [weak self] in self?.luna.pictures[$0]=nil }
+        set("heights",heights);set("tiles",tiles);set("print",print);set("unprint",unprint)
         set("bytes",raw);set("solid",solid);set("forget",forget);set("scene",scene);set("picture",picture)
         set("mesh",mesh);set("paint",paint)
         set("buffer",keep);set("run",run);set("shape",shape);set("font",font);set("word",word);set("measure",measure);set("close",close);set("trim",trim)

@@ -4,6 +4,7 @@ import {modelKit,tint,METAL,PAINT,SIDE,WOOD} from '../modelKit.js'
 import {voyageModel} from '../voyageModels.js'
 import {linerModel} from '../linerModels.js'
 import {buildPlane} from '../planeModel.js'
+import {buildAirship} from '../airships.js'
 import {flush} from './canvas.js'
 
 const native=globalThis.native
@@ -43,9 +44,9 @@ function water(mid,long,wide,sea,L){
   }
   native.mesh('water',Float32Array.from(points),Uint32Array.from(index))
 }
-/** An aircraft of src/planeModel.js in one mesh. Its sheets of paint lie one below the other on a single picture. */
-function aircraft(id){
-  const made=buildPlane(id,{sharp:.75}),sheets=[],rows=[],index=[],box=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity]
+/** An aircraft of src/planeModel.js or an airship of src/airships.js in one mesh. Its sheets of paint lie one below the other on a single picture. */
+function aircraft(made){
+  const sheets=[],rows=[],index=[],box=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity]
   made.group.rotation.z=3*Math.PI/180
   made.group.updateMatrixWorld(true)
   made.group.traverse(({material})=>{const canvas=material?.map?.image;if(canvas&&!sheets.includes(canvas))sheets.push(canvas)})
@@ -75,8 +76,8 @@ function aircraft(id){
   return {length,span,belly,box}
 }
 /** An aircraft on a brass rod over a wooden foot, as src/planeStage.js sets it. */
-function hangar({plane:id,title,sub}){
-  const {length,span,belly,box}=aircraft(id),size=Math.max(span,length),floor=belly-size*.13,long=size*.34,deep=size*.19,high=size*.036,low=floor-high*1.31,kit=modelKit()
+function hangar({plane,airship,title,sub}){
+  const {length,span,belly,box}=aircraft(plane?buildPlane(plane,{sharp:.75}):buildAirship(airship)),size=Math.max(span,length),floor=belly-size*.13,long=size*.34,deep=size*.19,high=size*.036,low=floor-high*1.31,kit=modelKit()
   kit.using({kind:WOOD,colour:tint('#4a2a18')},()=>{kit.box(0,floor-high,0,long,high,deep,{cut:high*.25});kit.box(0,low,0,long*1.07,high*.42,deep*1.13,{cut:high*.15})})
   kit.using({kind:METAL,colour:tint('#b98f38')},()=>{kit.spar([0,floor,0],[0,belly+.25,0],size*.0085,size*.0065,16);kit.spar([0,floor,0],[0,floor+size*.008,0],size*.028,size*.024,24)})
   give('stand',kit.made().mesh)
@@ -86,12 +87,12 @@ function hangar({plane:id,title,sub}){
   const tall=high*.72,broad=tall*1024/192
   return {length:size,beam:span,box,dry:true,air:true,from:-long/2,to:long/2,mid:0,long,wide:deep,sea:-floor,high:floor-low,lip:0,plate:[0,floor-high*.5,deep/2+.004*size,broad,tall]}
 }
-/** text holds {plane} of the bombing war, {name} of a vessel of the expeditions, {size,form} of an ocean liner, or the measures of a ship of the battles, with title and sub of the plate. */
+/** text holds {plane} of the bombing war, {airship}, {name} of a vessel of the expeditions, {size,form} of an ocean liner, or the measures of a ship of the battles, with title and sub of the plate. */
 export function stand(text){
   const {title,sub,...given}=JSON.parse(text),make=document.createElement,made=[]
   document.createElement=tag=>{const e=make(tag);if(tag==='canvas')made.push(e);return e}
   try{
-    if(given.plane)return JSON.stringify(hangar({title,sub,...given}))
+    if(given.plane||given.airship)return JSON.stringify(hangar({title,sub,...given}))
     let ship=given
     if(given.name||given.form){
       const v=given.form?linerModel(given.size,given.form):voyageModel(given.name),p=v.mesh.attributes.position.array,box=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity]

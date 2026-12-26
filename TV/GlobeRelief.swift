@@ -115,6 +115,14 @@ final class GlobeRelief {
         needed=Array(found.prefix(Self.slots))
         fetch()
     }
+    /// A tile that src/tv/zeppelins.js asks for.
+    struct Wanted:Decodable,Sendable {let name:String;let west,north,size:Double}
+    /// The tiles below an airship, the most important first.
+    func request(_ wanted:[Wanted]) {
+        guard ready else {return}
+        needed=wanted.prefix(Self.slots).map { Tile(name:$0.name,west:$0.west,north:$0.north,size:$0.size,far:0) }
+        fetch()
+    }
     private func fetch() {
         for tile in needed {
             guard asked.count<3 else {return}

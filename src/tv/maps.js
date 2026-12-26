@@ -203,7 +203,8 @@ export {stand} from './stand.js'
 export {war} from './wars.js'
 export {technology} from './civilisations.js'
 export {sheet,shipWords} from './sheet.js'
-export {act,arrived,frame as moonFrame,moon,moonRest} from './moon.js'
+export {act as moonAct,arrived,frame as moonFrame,moon,moonRest} from './moon.js'
+export {zeppelins,zeppelinsAct,zeppelinsFrame,zeppelinsRest} from './zeppelins.js'
 
 // The buttons and keys of the maps -----------------------------------------------------------------
 const panel=make('div'),card=make('div'),frozen=make('div')

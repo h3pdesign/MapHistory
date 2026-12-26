@@ -111,7 +111,7 @@ struct MoonData: Decodable, Sendable {
 
     private func act(_ name:String,_ value:Any=NSNull()) {
         guard let text=try? JSONSerialization.data(withJSONObject:[name,value]) else {return}
-        DrawnMap.shared.moonAct(String(decoding:text,as:UTF8.self))
+        DrawnMap.shared.sceneAct(.moon,String(decoding:text,as:UTF8.self))
     }
     /// Tells the size of the stage, in the lengths of the web page: there a name is 13 points high, on a television 21.
     func stage(_ next:CGSize,_ density:Double,german:Bool) {
@@ -119,7 +119,7 @@ struct MoonData: Decodable, Sendable {
         let k=1.6,order="{\"w\":\((next.width/k).rounded()),\"h\":\((next.height/k).rounded()),\"ratio\":\(k*min(density,1.5)),\"still\":\(UIAccessibility.isReduceMotionEnabled),\"german\":\(german)}"
         guard order != said else {return}
         said=order
-        DrawnMap.shared.moon(order)
+        DrawnMap.shared.scene(.moon,order)
     }
     func begin(_ start:MoonStart) {
         act("shown",shown)
@@ -189,7 +189,7 @@ struct MoonData: Decodable, Sendable {
         if abs(want.zoom)<0.0005 {want.zoom=0}
         busy=true
         Task {
-            if let next=await DrawnMap.shared.moonFrame(step.x,step.y,step.zoom) {
+            if let next=await DrawnMap.shared.sceneFrame(.moon,step.x,step.y,step.zoom) {
                 shot=next
                 #if DEBUG
                 // A share of a flight to look at.
@@ -243,7 +243,7 @@ struct MoonTV: View {
             .onChange(of:model.state.going) {UIApplication.shared.isIdleTimerDisabled=model.state.going}
             .onDisappear {
                 UIApplication.shared.isIdleTimerDisabled=false
-                DrawnMap.shared.moonRest()
+                DrawnMap.shared.sceneRest(.moon)
             }
         }else {ContentUnavailableView(tr("Flights not available","Flüge nicht verfügbar"),systemImage:"exclamationmark.triangle")}
     }
@@ -262,7 +262,7 @@ struct MoonTV: View {
     private func stage(_ model:MoonModel)->some View {
         ZStack {
             Color(hex:"#05070c")
-            MoonView(stage:model,frame:model.frame)
+            MoonView(shot:model.shot,frame:model.frame)
         }
         .onGeometryChange(for:CGSize.self) {$0.size} action: { size in
             model.stage(size,density,german:de)
