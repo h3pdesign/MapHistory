@@ -255,6 +255,8 @@ export const cities=[
   {id:'goslar',region:'hansesaxony',name:['Goslar','Goslar'],view:[10.428,51.9062,8500],box:[10.391,51.884,10.467,51.928],span:[922,2026],usual:1400},
   {id:'lueneburg',region:'hansesaxony',name:['Lüneburg','Lüneburg'],view:[10.4052,53.2486,8500],box:[10.37,53.228,10.448,53.272],span:[956,2026],usual:1400},
   {id:'magdeburg',region:'hansesaxony',name:['Magdeburg','Magdeburg'],view:[11.6405,52.1305,5000],box:[11.601,52.11,11.677,52.154],span:[805,2026],usual:1600},
+  {id:'dubrovnik',region:'greece',name:['Dubrovnik','Dubrovnik'],old:[[1918,'Ragusa','Ragusa']],view:[18.1092,42.6409,16000],box:[18.05,42.617,18.142,42.678],span:[614,2026],usual:1600,land:'#66734f',also:[['Dubrovnik with Gruž and Lokrum','Dubrovnik mit Gruž und Lokrum',18.098,42.646,3600]]},
+  {id:'korcula',region:'greece',name:['Korčula','Korčula'],old:[[1918,'Curzola','Curzola']],view:[17.1358,42.9615,30000],box:[17.105,42.938,17.18,42.984],span:[1000,2026],usual:1600,land:'#66734f',also:[['Korčula with Badija','Korčula mit Badija',17.146,42.9585,4600]]},
   {id:'trondheim',region:'nordic',name:['Trondheim','Trondheim'],old:[[1537,'Nidaros','Nidaros'],[1931,'Trondhjem','Trondhjem']],view:[10.3965,63.4298,7500],box:[10.343,63.411,10.447,63.47],span:[960,2026],usual:1700,land:'#8ea37d',also:[['Munkholmen','Munkholmen',10.3835,63.4513,40000]]},
   {id:'bergen',region:'nordic',land:'#7b9766',name:['Bergen','Bergen'],view:[5.319,60.3965,8000],box:[5.278,60.373,5.372,60.417],span:[1070,2026],usual:1400},
   {id:'aarhus',region:'nordic',name:['Aarhus','Aarhus'],old:[[1200,'Aros','Aros']],view:[10.2085,56.1575,5200],box:[10.168,56.137,10.257,56.18],land:'#7b9766',span:[770,2026],usual:1900,also:[['The harbour','Der Hafen',10.222,56.155,3000]]},
