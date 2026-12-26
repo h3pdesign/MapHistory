@@ -56,12 +56,12 @@ test('plans of cities are complete and lie in their place',async()=>{
       assert.ok(from===null||to===null||from<=to,about)
       assert.ok((from??-9999)<=span[1]&&(to??9999)>=span[0],about+' never shows')
       assert.equal(Boolean(en),Boolean(de),about)
-      // A lake reaches further than the city.
-      const by=kind==='h'?.1:.03
+      // A lake reaches further than the city, and the old Nile at Memphis runs until it meets the river of today.
+      const nile=id==='memphis'&&en?.startsWith('Nile'),by=kind==='h'?.1:.03,far=nile?.11:.05
       assert.ok(lon>w-by&&lon<e+by&&lat>s-by&&lat<n+by,about)
       for(const part of [...areas,...lines]){
         const [x,y]=start(part,unit)
-        assert.ok(part.length>=4&&part.length%2===0&&x>w-.05&&x<e+.05&&y>s-.05&&y<n+.05,about)
+        assert.ok(part.length>=4&&part.length%2===0&&x>w-far&&x<e+far&&y>s-far&&y<n+far,about)
       }
     }
     for(const [years,rings,walls] of ruins)assert.ok(years.length===2&&rings.length+walls.length>0,id)
