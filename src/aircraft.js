@@ -71,7 +71,7 @@ export function buildPlane(name,detail){
   // Undercarriage that stays out, floats and struts
   const box=(x,y,z,l,h,w,k)=>{const at=(i,j,m)=>[x+l/2*i,y+h/2*j,z+w/2*m],mid=[x,y,z];for(const s of [1,-1]){face([at(s,-1,-1),at(s,1,-1),at(s,1,1),at(s,-1,1)],k,mid);face([at(-1,s,-1),at(1,s,-1),at(1,s,1),at(-1,s,1)],k,mid);face([at(-1,-1,s),at(1,-1,s),at(1,1,s),at(-1,1,s)],k,mid)}}
   if(c.spats)for(const s of [1,-1]){box(3.1,1.15,s*1.9,.9,1.4,.3,under);round([[2.4,.05,.1,.5],[2.9,.24,.42,.5],[3.6,.2,.36,.55],[4.4,.04,.1,.7]],()=>under,s*1.9)}
-  if(c.floats)for(const s of [1,-1]){round([[.6,.05,.1,.95],[1.4,.42,.45,.6],[4,.45,.5,.55],[7.8,.08,.14,.9]],()=>[.4,.41,.4],s*1.4);for(const x of [2.4,4.2])box(x,1.8,s*1.1,.16,1.9,.12,under);for(const x of [2.1,3.1])box(x+.1,3.9,s*4.4,.1,2.1,.08,under)}
+  if(c.floats)for(const s of [1,-1]){round([[.6,.05,.1,.95],[1.4,.42,.45,.6],[4,.45,.5,.55],[7.8,.08,.14,.9]],()=>[.4,.41,.4],s*1.4);for(const x of [2.4,4.2])box(x,1.8,s*1.1,.16,1.9,.12,under);if(c.upper)for(const x of [2.1,3.1])box(x+.1,3.9,s*4.4,.1,2.1,.08,under)}
   // Marks on wings and sides, two centimetres above the skin
   let slope=0
   const disc=(x,y,z,r,flat,s,colour,lift,many=14)=>face(Array.from({length:many},(_,i)=>{const q=i/many*2*Math.PI;return flat?[x+r*Math.cos(q),y+s*lift+slope*r*Math.sin(q),z+r*Math.sin(q)]:[x+r*Math.cos(q),y+r*Math.sin(q),z+s*lift]}),colour,flat?[x,y-s*9,z]:[x,y,z-s*9])

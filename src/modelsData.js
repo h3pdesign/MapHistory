@@ -13,12 +13,13 @@ export const craft=[
   ['rover-apollorover',['Lunar Roving Vehicle','Mondauto der Apollo-Flüge'],rover],['rover-lunokhod',['Lunokhod','Lunochod'],rover],['rover-change',['Yutu'],rover],['rover-vikram',['Pragyan'],rover]
 ]
 const fighter=['Fighter','Jagdflugzeug'],dive=['Dive bomber','Sturzkampfbomber'],torpedo=['Torpedo bomber','Torpedobomber']
-/** The models of src/aircraft.js, with the battle in which they fly. */
+/** The models of src/aircraft.js, with the battle in which they fly or stand on their ships. */
 export const navalPlanes=[
   ['f4f',['Grumman F4F Wildcat'],fighter,'usa','midway'],['f6f',['Grumman F6F Hellcat'],fighter,'usa','leyte'],['sbd',['Douglas SBD Dauntless'],dive,'usa','midway'],['sb2c',['Curtiss SB2C Helldiver'],dive,'usa','leyte'],
   ['tbd',['Douglas TBD Devastator'],torpedo,'usa','midway'],['tbf',['Grumman TBF Avenger'],torpedo,'usa','midway'],['b26',['Martin B-26 Marauder'],['Medium bomber','Mittlerer Bomber'],'usa','midway'],
   ['zero',['Mitsubishi A6M2 Zero'],fighter,'japan','midway'],['zero44',['Mitsubishi A6M5 Zero'],fighter,'japan','leyte'],['val',['Aichi D3A (Val)'],dive,'japan','midway'],['judy',['Yokosuka D4Y (Judy)'],dive,'japan','leyte'],['kate',['Nakajima B5N (Kate)'],torpedo,'japan','midway'],
-  ['seafox',['Fairey Seafox'],['Seaplane of a cruiser','Wasserflugzeug eines Kreuzers'],'britain','riverplate']
+  ['seafox',['Fairey Seafox'],['Seaplane of a cruiser','Wasserflugzeug eines Kreuzers'],'britain','riverplate'],['ar196',['Arado Ar 196'],['Seaplane of battleships and cruisers','Wasserflugzeug der Schlachtschiffe und Kreuzer'],'germany','riverplate'],
+  ['jake',['Aichi E13A (Jake)'],['Seaplane of battleships and cruisers','Wasserflugzeug der Schlachtschiffe und Kreuzer'],'japan','leyte']
 ]
 /** The cities of src/cityView.js. */
 export const cities=[['rome',['Rome','Rom'],['Ancient Rome, building by building','Das antike Rom, Gebäude für Gebäude']],['athens',['Athens','Athen'],['Ancient Athens, building by building','Das antike Athen, Gebäude für Gebäude']]]
