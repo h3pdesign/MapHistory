@@ -224,6 +224,9 @@ export function createStart(go){
   // The painting is finished, then the next painter comes in from the side. A swipe or the arrows do it at once.
   let changed=0,pressed,swiped=false
   async function swipe(by){
+    // A change that is still running ends now.
+    for(const running of q('.feature .cover').getAnimations({subtree:true}))running.finish()
+    await new Promise(done=>setTimeout(done))
     const was=[painter,finished]
     painter=(painter+by+painters.length)%painters.length;finished=still.matches
     if(await turn('.feature .cover',atWork(),false,still.matches?1:700,by)){changed=performance.now();signCover()}
