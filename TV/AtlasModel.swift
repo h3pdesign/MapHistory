@@ -113,7 +113,7 @@ final class AtlasModel {
         protestant=UserDefaults.standard.bool(forKey:"faiths");catholic=protestant
         smallTowns=UserDefaults.standard.object(forKey:"smallTowns")==nil || UserDefaults.standard.bool(forKey:"smallTowns")
         if at.count==3 {camera.jump(lon:at[0],lat:at[1],zoom:at[2])}
-        if let event=events.first(where:{ $0.id==UserDefaults.standard.integer(forKey:"event") }) {visit(event)}
+        if let key=UserDefaults.standard.string(forKey:"event"),let event=events.first(where:{ String($0.id)==key || "\($0.year) \($0.title[0])"==key }) {visit(event)}
         if let id=UserDefaults.standard.string(forKey:"journey"),let e=expeditions.first(where:{ $0.id==id }) {play([e])}
         if let id=UserDefaults.standard.string(forKey:"hunt"),let hunt=AtlasData.hunts.first(where:{ $0.id==id }) {play(hunt)}
         #endif

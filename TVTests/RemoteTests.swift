@@ -663,7 +663,7 @@ final class RemoteTests: XCTestCase {
 
     /// The card of an invention shows its inventor. A press leaves only the inventor's own events on the map.
     func testInventorOfAnEvent() {
-        let app=launch("history",["-region","ŝ","-event","11227"])
+        let app=launch("history",["-region","ŝ","-event","1893 Diesel engine"])
         let person=app.buttons["inventor diesel"]
         XCTAssertTrue(person.waitForExistence(timeout:20))
         sleep(3)
