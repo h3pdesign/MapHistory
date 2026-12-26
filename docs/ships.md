@@ -134,3 +134,26 @@ A ship has a folder there with four files:
 - No plan of the yard was used. [plan.js](../src/shipyard/bismarck/plan.js) holds the figures of José M. Rico's pages at [kbismarck.com](https://www.kbismarck.com/) in metres: x is the frame, counted from the after end of the waterline, z the height above the keel. The hull form is worked out until length, beam, area of the waterline and fullness fit, which [a test](../src/shipyard/bismarck/bismarck.test.js) checks.
 - Certain are the places of the four main turrets, the ends of the armour, the armour deck and the torpedo bulkhead. Superstructure, most limits of the 22 sections, the diameter of the barbettes and the furniture are worked out or usual for the time, and marked so.
 - [page.js](../src/shipyard/bismarck/page.js) sets `foot: 1`, so that [shipDrawing.js](../src/shipDrawing.js) gives metres only.
+
+## The navies compared
+
+[The comparison](https://h3pdesign.github.io/MapHistory/#navies) sets the German, British, French, Russian or Soviet, American and Japanese navies side by side, for 1914–1918 (`#navies?war=1`) and 1939–1945 (`#navies?war=2`). [naviesList.js](../src/naviesList.js) names every large warship lost, [naviesData.js](../src/naviesData.js) holds all other figures with their sources, [navies.js](../src/navies.js) draws the page. Totals of large ships and the table of who sank whom are counted from the list, so a corrected line changes them everywhere.
+
+**What the list holds.** Battleships, battlecruisers, German armoured ships, aircraft and seaplane carriers, escort carriers and cruisers that were finished and in service. Britain includes the Dominions.
+
+- A ship that its crew scuttled after enemy damage counts for the enemy (Graf Spee, Lützow, Dresden, Slava, San Giorgio). The French fleet scuttled at Toulon counts as lost by its own crew.
+- Ships that sank in shallow water and never served again count (Oklahoma, Conte di Cavour, Marat, the Japanese ships at Kure). Krivosheev leaves out the Marat.
+- Left out: the armoured cruiser Cochrane and the cruiser Cassandra, lost after the Armistice; the American Memphis and Milwaukee, lost before the country entered the war; the unfinished Seydlitz, Graf Zeppelin, Petropavlovsk and Ulpio Traiano; fast minelayers. Krivosheev lists the Russian Ryurik as lost, but she was only damaged.
+- Dates are those of the sinking. Sources differ by a day where a ship sank after midnight.
+- Other navies: Italy, Austria-Hungary and Turkey in the First World War, Italy until the armistice of 1943 and the Netherlands in the Second. Losses to partisans, at anchor under German control and of other countries are not listed.
+- Attackers and places that the lists of losses do not give follow common knowledge and were not checked one by one.
+
+**First World War.** Losses follow Brassey's Naval Annual 1919, the pages of naval-history.net and Krivosheev's table 54. Strength in August 1914 comes from one article of 1914-1918-online for all six navies; its Russian numbers are lower than others. British destroyers lost are the 62 destroyers and 3 leaders named in the Naval Annual, submarines the 54 named there, seven of them blown up at Helsingfors. German destroyers lost are 69 destroyers and 53 torpedo boats.
+
+**Second World War.** Losses follow Roskill (Britain, Germany, Italy), JANAC (Japan), Admiral King (United States), Krivosheev's table 191 (Soviet Union). naval-history.net counts 278 British ships; its 10 carriers include the Nabob and the Thane, damaged beyond repair, and its 34 cruisers two fast minelayers more than the list. German destroyers and torpedo boats are counted from the ship register up to 8 May 1945, with two captured destroyers. Japanese destroyers include 16 old ones. French destroyers and submarines add the ships scuttled at Toulon (NavWeaps) to those lost on other days (uboat.net) and are a minimum.
+
+**Who sank the U-boats.** Roskill's appendix Y, table IV: ships, aircraft, submarines and bombing raids, British and American counted apart. Boats sunk together, by mines, in accidents or for unknown reasons stand in the last group.
+
+**The dead.** Each number says what it counts. No total that we could cite was found for the French navy in either war, the German navy of 1939–1945 and the Japanese navy of 1914–1918. The page then gives a part and calls it a minimum: seven French ships of the First World War, Mers el-Kébir, the men of the U-boats, and for Japan Tsingtao (295), the Mediterranean (78), the Tsukuba (305) and the Kawachi (500). The Soviet number includes the missing and captured.
+
+**Battles.** A choice, not a count of all victories. Who won Jutland and the Coral Sea is open, so both have no winner.

@@ -23,12 +23,12 @@
 .cover img{display:block;width:100%;height:100%;object-fit:cover}
 .battles .cover img{filter:var(--map-tone)}
 #start h2{height:auto;font-size:18px;letter-spacing:-.35px}
-#start h2 a{color:var(--text);text-decoration:none}
+:is(#start,#art) h2 a{color:var(--text);text-decoration:none}
 #start h2 a:hover{color:var(--accent)}
 /* The arrow stays in the text beside the last word. Placed absolutely, Safari left it behind when the page changed. */
-#start h2 span{white-space:nowrap}
-#start h2 svg{margin-left:8px;vertical-align:-2px;width:17px;height:17px;color:var(--accent);transition:transform .15s}
-#start h2 a:hover svg{transform:translateX(3px)}
+:is(#start,#art) h2 span{white-space:nowrap}
+:is(#start,#art) h2 svg{margin-left:8px;vertical-align:-2px;width:17px;height:17px;color:var(--accent);transition:transform .15s}
+:is(#start,#art) h2 a:hover svg{transform:translateX(3px)}
 .sectionCards p{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
 /* History, expeditions and battles hold long lists. One group shows at a time, in its own colour. */
 .wide{display:grid;grid-template-columns:auto minmax(0,1fr)}
@@ -69,7 +69,7 @@
 .rulers li{flex-basis:118px}
 .rulers img{aspect-ratio:1;background:var(--sunken);object-fit:cover}
 /* Artists at work. The row is dark in both modes, as the gallery it opens. */
-.sectionCards .feature{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);background:#17130f;border-color:light-dark(#17130f,#3a3128);color:#f3ebdd}
+:is(.sectionCards,#art) .feature{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);background:#17130f;border-color:light-dark(#17130f,#3a3128);color:#f3ebdd}
 .feature .show{position:relative}
 .feature .cover{position:relative;height:300px;background:#17130f}
 .show .cover{touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
@@ -79,12 +79,12 @@
 .feature .cover strong{margin-right:6px;font-weight:620;color:#fff}
 .feature .show span{padding-right:110px}
 .feature .show div{position:absolute;right:10px;bottom:7px;display:flex;gap:6px}
-#start .feature .show button{width:40px;height:40px;padding:0;border-radius:50%;background:#17130fa6;color:#fff}
-#start .feature .show button:hover{background:#3a3128}
+:is(#start,#art) .feature .show button{width:40px;height:40px;padding:0;border-radius:50%;background:#17130fa6;color:#fff}
+:is(#start,#art) .feature .show button:hover{background:#3a3128}
 .feature .about{align-self:center;padding:20px 30px}
-#start .feature h2{font:normal 29px/1.2 var(--serif)}
-#start .feature h2 a{color:#fff}
-#start .feature h2 a:hover,#start .feature h2 svg{color:#e9b45f}
+:is(#start,#art) .feature h2{font:normal 29px/1.2 var(--serif)}
+:is(#start,#art) .feature h2 a{color:#fff}
+:is(#start,#art) .feature h2 a:hover,:is(#start,#art) .feature h2 svg{color:#e9b45f}
 .feature p{margin-top:11px;font-size:14.5px;line-height:1.55;color:#d2c6b4}
 .feature .all{display:inline-block;margin-top:18px;padding:11px 18px;border-radius:9px;background:#e9b45f;font-size:14px;font-weight:620;color:#17130f;text-decoration:none}
 .feature .all:hover{background:#f3c67d}
@@ -97,7 +97,7 @@
 .feature li strong,.feature li small{display:block;overflow:hidden;font-size:12.5px;font-weight:600;line-height:1.35;text-overflow:ellipsis;white-space:nowrap}
 .feature li strong{margin-top:7px}
 .feature li small{font-size:12px;font-weight:450;color:#bcae9a}
-#start .feature a:focus-visible{outline-color:#e9b45f}
+:is(#start,#art) .feature a:focus-visible{outline-color:#e9b45f}
 .sectionCards .moon{background:#0b1019;border-color:light-dark(#0b1019,#2c3647);color:#e6ebf3}
 .moon .cover{background:#05070c}
 .moon .cover span{background:linear-gradient(#05070c00,#05070cd9);color:#cfd7e3}
@@ -207,10 +207,10 @@
   .sectionCards{padding-top:18px}
   .cards{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}
   .flat section{flex-direction:column}
-  .sectionCards .feature{grid-template-columns:minmax(0,1fr)}
+  :is(.sectionCards,#art) .feature{grid-template-columns:minmax(0,1fr)}
   .feature .cover{height:200px}
   .feature .about{padding:16px 16px 4px}
-  #start .feature h2{font-size:24px}
+  :is(#start,#art) .feature h2{font-size:24px}
   .feature .all{display:block;margin-top:14px;text-align:center}
   .feature ul{padding:14px 16px 12px;scroll-padding:16px}
   .cards .cover,.flat .cover{flex:none;height:104px}

@@ -203,7 +203,11 @@ export function createBattle(data,battles,choose){
   const fights=layer.querySelectorAll('.clash'),fire=layer.querySelectorAll('.fire')
   const narrow=matchMedia('(max-width:850px)')
   let terrain
-  const screen=p=>relief.hidden?p.slice(0,2):terrain.project(p)
+  // Signs and names grow with the zoom, but much more slowly than the ground, so that room opens up between them.
+  // Land battles draw in pixels: wide is the width of the plan, scale the size of the signs.
+  let wide=1200,scale=1,nameSize=14
+  const grow=zoom=>zoom**.22
+  const screen=p=>!relief.hidden?terrain.project(p):sea?p.slice(0,2):[p[0]*wide/1200,p[1]*wide/1200]
   const mode3D=sea?'3D sea view':'3D terrain'
   const directions=layer.querySelectorAll('.pursuit g')
   function action(){
@@ -216,14 +220,14 @@ export function createBattle(data,battles,choose){
       const x=morning?(i?1080-(t+2)*45:562):(i?640:524)
       const y=morning?(i?350:600-(t+2)*45):440+(t-13)*79-i*47
       const [a,b]=screen([x,y]),[c,d]=screen(morning?(i?[x-10,y]:[x,y-10]):[x,y+10])
-      g.setAttribute('transform','translate('+a+' '+b+')')
+      g.setAttribute('transform','translate('+a+' '+b+') scale('+scale+')')
       g.firstElementChild.setAttribute('transform','rotate('+Math.atan2(a-c,d-b)*180/Math.PI+')')
     })
     clashes.forEach(([from,to,x,y],i)=>{
       const g=fights[i]
       g.style.display=t>=from&&t<to&&!(sea&&!relief.hidden)?'':'none'
       if(g.style.display)return
-      g.setAttribute('transform','translate('+screen([x,y]).join(' ')+')'+(sea?' scale('+ink+')':''))
+      g.setAttribute('transform','translate('+screen([x,y]).join(' ')+')'+' scale('+(sea?ink:scale)+')')
       g.children[1].setAttribute('r',14+3*Math.sin(t*22))
     })
     barrages.forEach(([from,to,unit,target],i)=>{
@@ -260,8 +264,8 @@ export function createBattle(data,battles,choose){
   let t=start,phase=-1,frame=0,last,selected=-1
   let reports=units.map(unit=>report(unit,data))
   const picker=get('#unitMode')
-  const shipSize=sea&&new ResizeObserver(()=>{if(relief.hidden)refresh()})
-  shipSize?.observe(scene)
+  const planSize=new ResizeObserver(()=>{if(relief.hidden&&scene.clientWidth)refresh()})
+  planSize.observe(scene)
   function markers(){
     const mode=picker.value
     get('.markerNote').innerHTML=tr({
@@ -287,24 +291,6 @@ export function createBattle(data,battles,choose){
     })
   }
   picker.onchange=()=>{if(layer.style.display)original(false);markers();draw(t-start)}
-  // Keep the unit anchored. Offset only overlapping tags and draw a leader back to the position.
-  function placeTag(node,[x,y],boxes){
-    const activity=picker.value==='Activity'
-    const radius=activity?21:Number(node.querySelector('.tag rect').getAttribute('width'))/2
-    let dx=0,dy=0
-    const columns=activity?[0,-45,45]:[0]
-    search: for(let n=0;n<units.length*2;n++){
-      dy=(n%2?1:-1)*Math.ceil(n/2)*21
-      for(const offset of columns){
-        if(!boxes.some(b=>Math.abs(x+offset-b.x)<radius+b.radius+2&&Math.abs(y+dy-b.y)<20)){
-          dx=offset
-          break search
-        }
-      }
-    }
-    boxes.push({x:x+dx,y:y+dy,radius})
-    setTag(node,dx,dy)
-  }
   // A small sign is a plain mark without the code of the unit.
   function setTag(node,dx,dy,small=false){
     const activity=small||picker.value==='Activity'
@@ -319,7 +305,7 @@ export function createBattle(data,battles,choose){
     rect.setAttribute('y',dy-9)
     label.setAttribute('y',dy+4)
   }
-  // In 3D every unit has a small mark at its place. It grows to the full sign where that covers no other unit,
+  // Every unit has a small mark at its place. It grows to the full sign where that covers no other unit,
   // the strongest units first, so zooming in names more and more of them.
   const around=(columns,rows,w,h)=>Array.from({length:(2*columns+1)*(2*rows+1)},(_,i)=>[(i%(2*columns+1)-columns)*w,(Math.floor(i/(2*columns+1))-rows)*h]).sort((a,b)=>Math.hypot(...a)-Math.hypot(...b))
   const nudges=around(3,6,12,6),spots=around(2,4,22,11).filter(at=>Math.hypot(...at)<46)
@@ -328,8 +314,7 @@ export function createBattle(data,battles,choose){
   const grown=[],shrunk=[]
   function placeSigns(points,boxes){
     const activity=picker.value==='Activity'
-    // Phones draw the signs smaller in 3D (see waterloo.css), so their distances shrink as well.
-    const k=narrow.matches?activity?.85:.9:1,small=k*10.5,low=k*4.5
+    const k=scale,small=k*10.5,low=k*4.5
     const hit=(x,y,radius,high,gap,own)=>boxes.some(b=>b!==own&&Math.abs(x-b.x)<radius+b.radius+gap&&Math.abs(y-b.y)<high+b.high+gap)
     const marks=points.map(([x,y],i)=>{
       const [dx,dy]=nudges.find(([dx,dy])=>!hit(x+k*dx,y+k*dy,small,low,1))||[0,0]
@@ -352,23 +337,23 @@ export function createBattle(data,battles,choose){
       setTag(node,...at||[mark.dx,mark.dy],!at)
     }
   }
-  // In 3D a place name keeps clear of the units and of other names. Where there is no room it waits until the map is zoomed.
+  // A place name keeps clear of the units and of other names. Where there is no room it waits until the map is zoomed.
   const moved=[]
   function placeNames(boxes){
-    const size=narrow.matches?11:14
+    const size=nameSize
     labels.forEach((label,i)=>{
-      const [x,y]=screen(places[i]),at=y+(data.labelOffsets?.[i]??0),wide=label.textContent.length*size*.27+2,was=moved[i]
+      const [x,y]=screen(places[i]),at=y+(relief.hidden?0:data.labelOffsets?.[i]??0),half=label.textContent.length*size*.27+size*.14,was=moved[i]
       const spot=[0,-size*1.1,size*1.1].sort((a,b)=>(b===was)-(a===was)).find(dy=>{
         // A name needs some room to appear, so that it does not flicker.
         const more=dy===was?0:size*.2,middle=at+dy-size*.3
-        return !boxes.some(b=>Math.abs(x-b.x)<wide+b.radius+more&&Math.abs(middle-b.y)<size*.55+b.high+more)
+        return !boxes.some(b=>Math.abs(x-b.x)<half+b.radius+more&&Math.abs(middle-b.y)<size*.55+b.high+more)
       })
       moved[i]=spot
       label.classList.toggle('away',spot===undefined)
       if(spot===undefined)return
       label.setAttribute('x',x)
       label.setAttribute('y',at+spot)
-      boxes.push({x,y:at+spot-size*.3,radius:wide,high:size*.55})
+      boxes.push({x,y:at+spot-size*.3,radius:half,high:size*.55})
     })
   }
   markers()
@@ -396,8 +381,8 @@ export function createBattle(data,battles,choose){
       info.style.borderLeftColor=colours[army]
     }
   }
-  // In 3D the sign of the chosen unit grows to its full size at once.
-  function pin(i){pinned=true;select(i);if(!sea&&!relief.hidden)draw(t-start)}
+  // The sign of the chosen unit grows to its full size at once.
+  function pin(i){pinned=true;select(i);if(!sea)draw(t-start)}
   nodes.forEach((node,i)=>{
     node.onclick=()=>pin(i)
     node.onpointerenter=e=>{if(e.pointerType==='mouse'&&!pinned)select(i)}
@@ -466,9 +451,8 @@ export function createBattle(data,battles,choose){
       let point
       if(!sea){
         point=screen(pos)
-        node.setAttribute('transform','translate('+point.join(' ')+')')
-        if(relief.hidden)placeTag(node,point,boxes)
-        else points[i]=point
+        node.setAttribute('transform','translate('+point.join(' ')+') scale('+scale+')')
+        points[i]=point
       }else if(relief.hidden){
         node.setAttribute('transform','translate('+pos.slice(0,2).join(' ')+')')
         node.querySelector('.unitBadge').setAttribute('transform','scale('+ink+') rotate('+(pos[2]-90)+')')
@@ -500,14 +484,14 @@ export function createBattle(data,battles,choose){
         if(i===selected)select(i)
       }
     })
-    if(!sea&&!relief.hidden){placeSigns(points,boxes);placeNames(boxes)}
+    if(!sea){placeSigns(points,boxes);placeNames(boxes)}
   }
   // Names of ships, the most important first, where they do not cover one another.
   const rank=units.map((u,i)=>i).sort((a,b)=>weight(b)-weight(a))
   function weight(i){const s=sea?.ships[i];return s?(s.flag?3:0)+({'Three-decker':2,'Two-decker':1,Battleship:1.5,Battlecruiser:2,Cruiser:.5}[units[i][1]]||0)+(sea.views.some(([code])=>code===s.code)?4:0):0}
   const beside=[]
   function names(){
-    const flat=relief.hidden,boxes=[],u=flat?1200/Math.max(1,scene.clientWidth):1,size=(flat?11.5:13)*u
+    const flat=relief.hidden,boxes=[],u=flat?1200/wide:1
     const box=(x,y,w,h)=>[x-w,y-h,x+w,y+h],hit=(b,own)=>flat&&(b[0]<0||b[2]>1200)||boxes.some(o=>o!==own&&b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1])
     // On the map a name stands beside its ship and keeps clear of the others.
     const here=flat?units.map(unit=>{
@@ -524,37 +508,44 @@ export function createBattle(data,battles,choose){
       const node=nodes[i],name=node.querySelector('.shipName')
       let at=flat?here[i]:terrain?.label(i)
       if(!flat)node.setAttribute('transform',at?'translate('+at[0]+' '+at[1]+')':'translate(-999 0)')
-      const wide=name.textContent.length*size*.29+2*u,was=beside[i]
+      // In 3D the names of near ships are larger than those far away.
+      const size=flat?11.5*grow(zoomed())*u:13*Math.min(1.5,Math.max(.85,(500/(at?.[3]||500))**.22))
+      const half=name.textContent.length*size*.29+2*u,was=beside[i]
       if(at&&!flat&&(at[2]>2600||at[1]<6||at[0]<0||at[0]>relief.clientWidth))at=null
-      const spots=flat&&at?[[at[3]+wide,0],[-at[3]-wide,0],[0,-at[4]-size*.55],[0,at[4]+size*.55]]:[[0,-9],[0,-24]]
+      const spots=flat&&at?[[at[3]+half,0],[-at[3]-half,0],[0,-at[4]-size*.55],[0,at[4]+size*.55]]:[[0,-size*.7],[0,-size*1.85]]
       const spot=at&&(all||i===selected)&&(spots.map((s,k)=>k).sort((a,b)=>(b===was)-(a===was)).map(k=>[...spots[k],k]).find(([x,y,k])=>{
         // A name stays where it is as long as it can, and needs some room to appear, so that it does not flicker.
         const more=k===was?0:size*.35
-        return !hit(box(at[0]+x,at[1]+y,wide+more,size*.5+more),flat&&at[5])
+        return !hit(box(at[0]+x,at[1]+y,half+more,size*.5+more),flat&&at[5])
       })||(i===selected?[...spots[0],0]:null))
       beside[i]=spot?.[2]
       name.classList.toggle('away',!spot)
       if(!spot)continue
       name.setAttribute('x',spot[0]);name.setAttribute('y',spot[1]+size*.35);name.style.fontSize=size+'px';name.style.strokeWidth=3*u+'px'
-      boxes.push(box(at[0]+spot[0],at[1]+spot[1],wide,size*.5))
+      boxes.push(box(at[0]+spot[0],at[1]+spot[1],half,size*.5))
     }
+    if(flat)placeNames(boxes.map(([a,b,c,d])=>({x:(a+c)/2,y:(b+d)/2,radius:(c-a)/2,high:(d-b)/2})))
+  }
+  // How far the map is zoomed in, 1 when all of it fits, or the part where the ships of a wide sea are.
+  function zoomed(){
+    if(!relief.hidden)return terrain.zoomed?.()??1
+    const fit=Math.max(1,Math.min(field.clientWidth,field.clientHeight*1200/height))
+    return sea?.frames?Math.max(.6,wide/fit*frameAt(sea.frames,t)[2]/1200):Math.max(1,wide/fit)
   }
   function refresh(){
+    if(relief.hidden)wide=scene.clientWidth||wide
+    const u=1200/wide,size=grow(zoomed())
+    scale=size*(narrow.matches?.85:1)
+    nameSize=size*(narrow.matches?11:14)*(sea&&relief.hidden?u:1)
+    layer.style.setProperty('--name',nameSize+'px')
     if(sea&&relief.hidden){
       // Symbols stay readable from afar and shrink to the true size of the ships on zooming in.
-      const u=1200/Math.max(1,scene.clientWidth)
       const real=2.9/sea.metres
       ink=Math.max(real,Math.min(1.3,1.1*u)*(sea.ink??1))
       spread=ink/real
     }
     if(!relief.hidden)layer.setAttribute('viewBox','0 0 '+relief.clientWidth+' '+relief.clientHeight)
-    if(relief.hidden)layer.setAttribute('viewBox','0 0 1200 '+height)
-    if(sea||relief.hidden)labels.forEach((label,i)=>{
-      const [x,y]=screen(places[i])
-      label.classList.remove('away')
-      label.setAttribute('x',x)
-      label.setAttribute('y',y+(relief.hidden?0:data.labelOffsets?.[i]??0))
-    })
+    else layer.setAttribute('viewBox',sea?'0 0 1200 '+height:'0 0 '+wide+' '+wide*height/1200)
     draw(t-start)
   }
   mode.onclick=()=>relief.hidden?withPro(switchMode):switchMode()
@@ -729,7 +720,7 @@ export function createBattle(data,battles,choose){
     stopTone()
     terrain?.dispose()
     sound?.dispose()
-    shipSize?.disconnect()
+    planSize.disconnect()
     el.remove()
   }
   return el

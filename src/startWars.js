@@ -3,6 +3,7 @@ export const startWars=[
   ['#history?area=1','ww1.webp','1914–1918','First World War','Erster Weltkrieg'],
   ['#history?area=2','ww2.webp','1937–1945','Second World War','Zweiter Weltkrieg'],
   ['#history?area=ŭ','uboats.webp','1914–1945','U-boats','U-Boote'],
+  ['#navies','start/navies.webp','1914–1945','The navies compared','Die Flotten im Vergleich'],
   ['#jutland','battles/jutland-thumb.webp','1916','Jutland','Skagerrak'],
   ['#riverplate','battles/riverplate-thumb.webp','1939','River Plate','Río de la Plata'],
   ['#history?area=ĉ&raids=aircraft','bombing/planes/lancaster.webp','1940–1945','Aircraft in 3D','Flugzeuge in 3D'],
