@@ -11,9 +11,25 @@ const mixed=(list,k)=>{
 /** A seeded row of numbers, so that a model looks the same each time. */
 function dice(seed){let s=seed;return ()=>(s=(s*16807)%2147483647)/2147483647}
 
-/** Builds the model with its nose towards +x. Gives back {group,props,box,dispose}. */
+/** Cuts the corners p of a triangle by a box [x0,x1,y0,y1,z0,z1] and gives back the pieces outside it. A corner is a list that begins with x, y, z. */
+function outside(p,box){
+  const out=[]
+  let rest=p
+  for(let k=0;k<6&&rest.length;k++){
+    const axis=k>>1,far=v=>k%2?v[axis]-box[k]:box[k]-v[axis],away=[],within=[]
+    rest.forEach((a,i)=>{
+      const b=rest[(i+1)%rest.length],u=far(a),v=far(b)
+      ;(u>0?away:within).push(a)
+      if(u>0!==v>0){const m=a.map((q,j)=>lerp(q,b[j],u/(u-v)));away.push(m);within.push(m)}
+    })
+    if(away.length>2)out.push(away)
+    rest=within
+  }
+  return out.flatMap(q=>q.slice(2).map((_,i)=>[q[0],q[i+1],q[i+2]]))
+}
+/** Builds the model with its nose towards +x, from a name in src/planeForms.js or from a form such as those of src/navalPlaneForms.js. Gives back {group,props,box,dispose}. */
 export function buildPlane(id,{sharp=1}={}){
-  const form=planeForms[id],{L,span,paint}=form,middle=L*.44,group=new T.Group(),props=[],trash=[]
+  const form=typeof id==='string'?planeForms[id]:id,{L,span,paint}=form,middle=L*.44,group=new T.Group(),props=[],trash=[]
   const at=(x,y,z)=>[middle-x,y,z]
   const sheets=drawSheets(form,sharp),skins={},own=thing=>{trash.push(thing);return thing}
   for(const [key,canvas] of Object.entries(sheets.canvases)){
@@ -41,21 +57,21 @@ export function buildPlane(id,{sharp=1}={}){
   }
   // Every triangle takes the sheet that it faces. `bare` leaves the signs and letters of the body off, for engines and booms.
   const buckets={}
-  function skin(points,index,bare){
+  function skin(points,index,bare,flat){
     const g=solid(points,index),p=g.attributes.position,n=g.attributes.normal
     for(let i=0;i<index.length;i+=3){
       const [a,b,c]=index.slice(i,i+3),up=(n.getY(a)+n.getY(b)+n.getY(c))/3,out=(n.getZ(a)+n.getZ(b)+n.getZ(c))/3
-      const key=Math.abs(up)>.66?up>0?'top':'under':(out>0?'right':'left')+(bare?'Bare':'')
+      // A wing goes by the way its own triangle faces, so that no colour runs around its edge. The fine bodies take the side sheets nearly to the top.
+      const over=flat?(p.getZ(b)-p.getZ(a))*(p.getX(c)-p.getX(a))-(p.getX(b)-p.getX(a))*(p.getZ(c)-p.getZ(a)):up
+      const key=flat||Math.abs(up)>(form.draw?.93:.66)?over>0?'top':'under':(out>0?'right':'left')+(bare?'Bare':'')
       const bucket=buckets[key]??={pos:[],nor:[],uv:[]}
-      for(const v of [a,b,c]){
-        const x=middle-p.getX(v),y=p.getY(v),z=p.getZ(v)
-        bucket.pos.push(p.getX(v),y,z);bucket.nor.push(n.getX(v),n.getY(v),n.getZ(v))
-        bucket.uv.push(...sheets.uv(key,x,y,z))
-      }
+      let parts=[[a,b,c].map(v=>[middle-p.getX(v),p.getY(v),p.getZ(v),n.getX(v),n.getY(v),n.getZ(v)])]
+      if(!bare)for(const hole of form.holes||[])parts=parts.flatMap(t=>outside(t,hole))
+      for(const [x,y,z,...way] of parts.flat()){bucket.pos.push(middle-x,y,z);bucket.nor.push(...way);bucket.uv.push(...sheets.uv(key,x,y,z))}
     }
     g.dispose()
   }
-  // A body of rings. Square is the power of the outline: 2 is an ellipse, more is nearer to a box.
+  // A body of rings. Square is the power of the outline: 2 is an ellipse, more is nearer to a box. A station may bring its own as a fifth number.
   function rings(stations,{z=0,square=2,around=32,close=true,fine=5}={}){
     const rows=[]
     stations.forEach((a,i)=>{
@@ -74,15 +90,15 @@ export function buildPlane(id,{sharp=1}={}){
       }
     })
     const points=[],index=[]
-    for(const [x,w,h,y] of rows)for(let i=0;i<around;i++){
-      const q=i/around*2*Math.PI,s=Math.sin(q),c=Math.cos(q),e=2/square
+    for(const [x,w,h,y,own] of rows)for(let i=0;i<around;i++){
+      const q=i/around*2*Math.PI,s=Math.sin(q),c=Math.cos(q),e=2/(own||square)
       points.push([x,y+h*Math.sign(s)*Math.abs(s)**e,z+w*Math.sign(c)*Math.abs(c)**e])
     }
     for(let r=0;r<rows.length-1;r++)for(let i=0;i<around;i++){
       const j=(i+1)%around,a=r*around+i,b=r*around+j,c=a+around,d=b+around
       index.push(a,b,d,a,d,c)
     }
-    if(close)for(const r of [0,rows.length-1]){
+    if(close)for(const r of close==='tail'?[rows.length-1]:[0,rows.length-1]){
       const [x,,,y]=rows[r],m=points.push([x,y,z])-1
       for(let i=0;i<around;i++){const a=r*around+i,b=r*around+(i+1)%around;index.push(...r?[a,b,m]:[b,a,m])}
     }
@@ -180,10 +196,10 @@ export function buildPlane(id,{sharp=1}={}){
       if(prop)propeller({x:x-(kind==='R'?.28:.12),y:y+(kind==='I'?h*.12:0),z:s*z,r:prop,blades,wide,hub:hub??(kind==='R'?.17:w*.42),cone:cone??(kind==='R'?.3:.55)})
     }
   }
-  skin(...rings(form.body,{square:form.square||2,around:36}))
+  skin(...rings(form.body,{square:form.square||2,around:form.around||36,close:form.open?'tail':true}))
   for(const s of [1,-1]){
-    skin(...blade(form.wing,{thick:form.thick||.16,round:form.round??1,side:s}))
-    if(form.tail)skin(...blade(form.tail,{thick:.11,round:form.tailRound??.6,side:s}))
+    skin(...blade(form.wing,{thick:form.thick||.16,round:form.round??1,side:s}),false,!!form.draw)
+    if(form.tail)skin(...blade(form.tail,{thick:.11,round:form.tailRound??.6,side:s}),false,!!form.draw)
   }
   for(const {z=0,s,start=0,round=.5,bare} of form.fins)for(const side of z?[1,-1]:[1])skin(...blade(s,{thick:.1,round,start,upright:true,z:side*z}),bare)
   for(const {z,s,square} of form.pods||[])for(const side of z?[1,-1]:[1])skin(...rings(s,{z:side*z,square,around:24}),true)
@@ -199,6 +215,7 @@ export function buildPlane(id,{sharp=1}={}){
       for(const k of [.35,1])rod([lerp(x+.5,x-long,k),y+v*high*lerp(.5,1,k)-.3,s*wide*lerp(.5,1,k)],[lerp(x+.5,x-long,k),y+v*high*lerp(.5,1,k)+.3,s*wide*lerp(.5,1,k)],.016,materials.steel)
     }
   }
+  form.extra?.({form,at,add,own,plain,solid,rings,blade,skin,rod,cabin,turret,propeller,materials,muzzles,group,props})
   if(form.mast)rod([form.mast[0],form.mast[1],0],[form.mast[0]+.15,form.mast[1]+form.mast[2],0],.03,materials.frame)
   for(const [key,{pos,nor,uv}] of Object.entries(buckets)){
     const g=new T.BufferGeometry()
@@ -210,7 +227,7 @@ export function buildPlane(id,{sharp=1}={}){
 
 /** The sheets of paint in one scale, and the place of a point on them. */
 function drawSheets(form,sharp){
-  const {L,span,paint,signs={}}=form,scale=Math.min(130,1900/Math.max(span,L))*sharp,edge=1
+  const {L,span,paint,signs={}}=form,scale=(form.scale||Math.min(130,1900/Math.max(span,L)))*sharp,edge=1
   const wide=Math.round((L+2*edge)*scale),deep=Math.round((span+2*edge)*scale),low=form.low??-3.2,tall=form.high??4.2,high=Math.round((tall-low)*scale)
   const X=x=>(x+edge)*scale,Z=z=>(z+span/2+edge)*scale,Y=y=>(tall-y)*scale
   const canvases={},sheet=(name,h)=>{const c=Object.assign(document.createElement('canvas'),{width:wide,height:h});canvases[name]=c;return c.getContext('2d')}
@@ -257,7 +274,7 @@ function drawSheets(form,sharp){
       }
     }
   }
-  panels(top);panels(below)
+  if(!form.draw){panels(top);panels(below)}
   // Soot behind the exhausts
   for(const e of form.engines)if(e.kind!=='J')for(const s of e.z?[1,-1]:[1])for(const c of [top,below]){
     const from=X(e.x+1.6),to=X(e.x+(e.l||5)+1.6)
@@ -267,18 +284,23 @@ function drawSheets(form,sharp){
   function side(name,s,marked){
     const c=sheet(name,high),row=Math.round(Z(s*form.body.reduce((m,r)=>Math.max(m,r[1]),0)*.8))
     if(others.length)c.drawImage(canvases.top,0,row,wide,1,0,0,wide,high)
-    else{c.fillStyle=first;c.fillRect(0,0,wide,high)}
+    else{c.fillStyle=paint.side||first;c.fillRect(0,0,wide,high)}
+    // The dark back of the later American paint runs softly into the sides, and these into the white below.
+    if(paint.deck!==undefined)for(let i=0;i<wide;i+=6){const y=paint.deck+(paint.deckRise||0)*Math.max(0,i/wide-.4)+Math.sin(i*.02)*.03,g=c.createLinearGradient(0,Y(y+.16),0,Y(y-.16));g.addColorStop(0,first);g.addColorStop(1,paint.side);c.fillStyle=g;c.fillRect(i,0,6,Y(y-.16))}
     // Where the colour of the underside begins, as a height for each place along the body
     const limit=paint.limit
     if(limit!==undefined){
       c.fillStyle=under
       if(paint.mottle){c.fillStyle=under;c.fillRect(0,Y(limit),wide,high);for(let i=0;i<L*26;i++){c.fillStyle=i%3?paint.mottle:first;c.globalAlpha=.42;blotch(c,X(random()*L),Y(limit-random()*(random()<.4?1.3:.55)),scale*(.05+random()*.1))}c.globalAlpha=1}
+      else if(paint.deck!==undefined)for(let i=0;i<wide;i+=6){const y=limit+(paint.rise||0)*Math.max(0,i/wide-.45)+Math.sin(i*.017)*.03,g=c.createLinearGradient(0,Y(y+.14),0,Y(y-.14));g.addColorStop(0,paint.side+'00');g.addColorStop(1,under);c.fillStyle=g;c.fillRect(i,Y(y+.14),6,high)}
       else{c.beginPath();c.moveTo(0,high);for(let i=0;i<=60;i++)c.lineTo(wide*i/60,Y(limit+Math.sin(i*.9)*.05+(paint.rise||0)*Math.max(0,i/60-.45)));c.lineTo(wide,high);c.fill()}
       if(paint.fin){c.fillStyle=paint.fin;c.fillRect(X(L*.8),0,wide,Y(limit+.75));for(let i=0;i<110;i++){c.fillStyle=paint.mottle||first;c.globalAlpha=.45;blotch(c,X(L*(.82+random()*.2)),Y(limit+.4+random()*2.6),scale*(.06+random()*.11))}c.globalAlpha=1}
     }
     c.strokeStyle=paint.metal?'rgba(40,46,50,.42)':'rgba(0,0,0,.26)';c.lineWidth=Math.max(1,scale*.014)
-    for(let x=L*.08;x<L*.98;x+=L/16)line(c,[X(x),0],[X(x),high])
-    for(const y of [-.55,.05,.6])line(c,[0,Y(y)],[wide,Y(y)])
+    if(!form.draw){
+      for(let x=L*.08;x<L*.98;x+=L/16)line(c,[X(x),0],[X(x),high])
+      for(const y of [-.55,.05,.6])line(c,[0,Y(y)],[wide,Y(y)])
+    }
     if(!marked)return
     if(signs.nose){c.fillStyle=signs.nose;c.fillRect(0,0,X(signs.noseTo),high)}
     for(const {x,y=0,w=.34,h=.3,n=1,step=.8,round} of form.windows||[])for(let i=0;i<n;i++){
@@ -304,14 +326,20 @@ function drawSheets(form,sharp){
     sign(over?top:below,signs.kind==='raf'&&over?'rafB':signs.kind,X(row[1]+row[2]*k),Z(s*z),r*scale,false,s)
   }
   for(const {z,w,colours} of signs.wingBands||[])for(const s of [1,-1])for(const c of [top,below])colours.forEach((k,i)=>{c.fillStyle=k;c.fillRect(X(mixed(form.wing,z)[1]-.4),Z(s*(z+i*w))-(s<0?w*scale:0),(mixed(form.wing,z)[2]+.8)*scale,w*scale+1)})
+  form.draw?.({top,below,left:canvases.left.getContext('2d'),right:canvases.right.getContext('2d'),X,Y,Z,scale,wide,deep,high,random,line,form})
   const heights={top:deep,under:deep}
   return {canvases,uv:(key,x,y,z)=>heights[key]?[X(x)/wide,1-Z(z)/deep]:[X(x)/wide,1-Y(y)/high]}
 }
 /** Signs of the air forces. The nose of the aircraft points to the left of every sheet. */
-function sign(c,kind,x,y,r,upright,s){
+export function sign(c,kind,x,y,r,upright,s){
   const disc=(k,colour)=>{c.beginPath();c.arc(x,y,r*k,0,7);c.fillStyle=colour;c.fill()}
   if(kind==='raf'){disc(1.12,'#c9a227');disc(1,'#1f2f57');disc(.46,'#e8e6df');disc(.36,'#8f2a23')}
   else if(kind==='rafB'){disc(1,'#1f2f57');disc(.4,'#8f2a23')}
+  else if(kind==='star'){
+    // The star as it was between May 1942 and June 1943
+    disc(1,'#1c2c50');c.save();c.translate(x,y);if(!upright)c.rotate(-Math.PI/2)
+    c.beginPath();for(let i=0;i<10;i++){const q=i/10*2*Math.PI-Math.PI/2,k=(i%2?.382:1)*r*.985;c.lineTo(Math.cos(q)*k,Math.sin(q)*k)}c.fillStyle='#e6e5de';c.fill();c.restore()
+  }else if(kind==='sun'||kind==='sunRim'){if(kind==='sunRim')disc(1.13,'#dcdad0');disc(1,'#a3271f')}
   else if(kind==='usa'){
     c.save();c.translate(x,y);if(!upright)c.rotate(-Math.PI/2)
     const bar=(e,colour)=>{c.fillStyle=colour;c.fillRect(-r*2-e,-r*.25-e,r*4+2*e,r*.5+2*e)}
