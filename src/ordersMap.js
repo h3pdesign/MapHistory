@@ -193,15 +193,17 @@ export function ordersMap(draw){
       copy.style.width=copy.style.height=wide+'px'
       return copy
     }
+    // The Apple TV app has these controls, but no page for the overview.
+    const choices=new Map(),pages=Boolean(host.closest)
     // One order alone, with a few words on it. All other signs leave the map until all orders are shown again.
     function choose(k,move=true){
       chosen=k
       about.hidden=k<0
-      for(const b of key.querySelectorAll('[data-order]'))b.setAttribute('aria-pressed',Number(b.dataset.order)===k)
+      for(const [one,b] of choices)b.setAttribute('aria-pressed',one===k)
       if(k>=0){
         const [family,,,year,place,lon,lat,,[en,de]]=map.orders[k],row=make('div','campaigns'),{sheet,wide}=picture(family,9,true,colours[k]),title=make('strong','',map.orders[k][1+german])
         title.prepend(drawn(sheet,wide))
-        button(row,german?'Mehr zu diesem Orden':'More on this order',()=>overview(k))
+        if(pages)button(row,german?'Mehr zu diesem Orden':'More on this order',()=>overview(k))
         button(row,german?'Alle Orden zeigen':'Show all orders',()=>choose(-1))
         about.replaceChildren(title,make('p','',`${year>400||place?year+(place?', '+place:'')+'. ':''}${german?de:en}`),row)
         if(move&&place){api.setYears(year,2026);api.camera(lon,lat,5)}
@@ -233,7 +235,7 @@ export function ordersMap(draw){
         more.setAttribute('aria-label',german?`${own.length} Orden dieser Familie`:`${own.length} orders of this family`)
         for(const [order,k] of own){
           const one=button(list,'',()=>choose(chosen===k?-1:k)),{sheet,wide}=picture(id,7,true,colours[k])
-          one.dataset.order=k
+          choices.set(k,one)
           one.append(drawn(sheet,wide),make('span','',order[1+german]),make('small','',count(order[7])))
         }
         list.hidden=!own.some(([,k])=>k===chosen)
@@ -241,6 +243,7 @@ export function ordersMap(draw){
         key.append(list)
       }
     }
+    all.hidden=!pages
     host.append(all,about,make('div','atlasHeading',german?'Zeitalter':'Periods'),list,
       make('div','atlasHeading',german?'Orden und ihre Farben':'Orders and their colours'),key,
       make('small','stoneNote',german?`Jeder Orden hat eine eigene Farbe, jede Familie ein eigenes Zeichen. ${count(map.total)} Häuser. Näher heran erscheinen mehr. Bei ${count(map.dated)} ist das Gründungsjahr bekannt. Die anderen haben ein blasses Zeichen und zeigen sich, sobald es ihren Orden gibt.`
