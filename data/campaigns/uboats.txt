@@ -1,0 +1,87 @@
+side U | #4a4037 | U-boats | U-Boote
+side W | #1c5a9e | Their opponents | Ihre Gegner
+title | Voyages | Fahrten
+
+# Dates and stations after uboat.net and the Naval History and Heritage Command. The courses between them are free drawings.
+= uboats1914 | 1914-1915 | 0,55.5,9 | First successes 1914 | Erste Erfolge 1914
+U s 1914 | U 21 sinks the Pathfinder | U 21 versenkt die Pathfinder | Sep 1914 | Sept. 1914 | Heligoland 7.9,54.1; 3,55.5; Off St Abb’s Head -2.1,56.1
+U s 1914 | U 9 sinks three cruisers | U 9 versenkt drei Kreuzer | 20–23 Sep 1914 | 20.–23. Sept. 1914 | Heligoland 7.9,54.1; 5,53.8; Broad Fourteens 3.6,52.3; Wilhelmshaven 8.0,53.7
+U s 1914 | U 17 stops the Glitra | U 17 stoppt die Glitra | Oct 1914 | Okt. 1914 | Heligoland 7.9,54.1; 5.5,56.5; Off Skudeneshavn 5.0,58.9
+U s 1914-1915 | U 24 in the Channel | U 24 im Ärmelkanal | Dec 1914 – Jan 1915 | Dez. 1914 – Jan. 1915 | Wilhelmshaven 8.0,53.7; 3,52.3; Dover Strait 1.45,51.0; Off Start Point -3.1,50.2
+
+= constantinople1915 | 1915 | 10,46,4 | U 21 to Constantinople 1915 | U 21 nach Konstantinopel 1915
+U s 1915 | U 21 to the Dardanelles | U 21 zu den Dardanellen | 25 Apr – 5 Jun 1915 | 25. April – 5. Juni 1915 | Wilhelmshaven 8.0,53.7; 2,59.5; -3,60.8; -12,55; Cape Finisterre -9.8,42.8; Gibraltar -5.6,35.95; 4,37.6; Cattaro (Kotor) 18.5,42.4; 20.5,36.0; Off Gallipoli 26.1,40.05; Constantinople (Istanbul) 28.9,40.95
+
++ ww1/uboats | C=U | E=W
+
+= mediterranean1916 | 1916 | 11,39,7 | U 35 in the Mediterranean 1916 | U 35 im Mittelmeer 1916
+U s 1916 | The record patrol of U 35 | Die Rekordfahrt von U 35 | 26 Jul – 20 Aug 1916 | 26. Juli – 20. Aug. 1916 | Cattaro (Kotor) 18.5,42.4; 18.7,39.5; 16.5,36.4; 11.3,37.4; Western Mediterranean 6,39.5; Off the Spanish coast 1.5,40.0; 8.5,43.3; 8.0,38.4; 11.3,37.4; 16.5,36.4; Cattaro (Kotor) 18.5,42.4
+U s 1916 | U 35 sinks the Gallia | U 35 versenkt die Gallia | Sep – Oct 1916 | Sept. – Okt. 1916 | Cattaro (Kotor) 18.5,42.4; 18.7,39.5; 16.5,36.4; 11.3,37.4; West of Sardinia 7.9,39.2
+
+= america1916 | 1916-1918 | -38,48,3 | Across the ocean 1916–1918 | Über den Ozean 1916–1918
+U s 1916 | U 53 to Newport and back | U 53 nach Newport und zurück | 17 Sep – 28 Oct 1916 | 17. Sept. – 28. Okt. 1916 | Wilhelmshaven 8.0,53.7; 2,60; -10,61; -45,46; Newport -71.35,41.45; Off Nantucket -69.4,40.65; -45,43.5; -12,60.5; 1,60.5; Wilhelmshaven 8.0,53.7
+U s 1917 | U 155 to the Azores | U 155 zu den Azoren | May – Sep 1917 | Mai – Sept. 1917 | Kiel 10.2,54.5; 11,57.5; 0,61; -14,58; -18,45; Ponta Delgada -25.67,37.6; -20,33; -16,46; -14,60; 1,61; Kiel 10.2,54.5
+U s 1918 | Last voyage of U 156 | Letzte Fahrt von U 156 | Jun – Sep 1918 | Juni – Sept. 1918 | Kiel 10.2,54.5; 11,57.5; 0,60.8; -40,45; Fire Island -73.0,40.55; Orleans -69.8,41.78; Off Nova Scotia -63,43.5; -30,58; Northern Barrage 0,59.8
+U s 1918 | U 117 lays mines off America | U 117 legt Minen vor Amerika | Jul – Oct 1918 | Juli – Okt. 1918 | Kiel 10.2,54.5; 11,57.5; 0,61.1; -40,46; Off New Jersey -73.9,39.6; Off Cape Hatteras -75.1,35.4; -40,48; 0,61; Kiel 10.2,54.5
+
+= harwich1918 | 1918-1919 | 4,54,10 | Surrender 1918 | Übergabe 1918
+U s 1918-1919 | The boats sail to Harwich | Die Boote fahren nach Harwich | Nov 1918 – Apr 1919 | Nov. 1918 – April 1919 | Wilhelmshaven 8.0,53.7; 4,53.9; Harwich 1.35,51.93
+
+# U 47: times and the positions of the way home from its log at uboatarchive.net (KTB 47, second patrol).
+# The boat passed the Kiel Canal, so the course begins at its western end. Points without a time lie on an assumed course.
+= scapaflow | 1939 | 3,57,7 | U 47 in Scapa Flow 1939 | U 47 in Scapa Flow 1939
+clock | Time on board, GMT+1 | Bordzeit, GMT+1
+U s | U 47 | U 47 | 8–17 Oct 1939 | 8.–17. Okt. 1939 | Heligoland Bight 8.3,54.05 @1939-10-08T20:00; Dogger Bank 2.5,54.2 @1939-10-09T18:00; 1.2,56.2 @1939-10-10T20:00; Devil’s Hole 0.6,56.7 @1939-10-11T18:00; Off Orkney -1.6,58.6 @1939-10-12T22:00; Off Orkney -1.7,58.72 @1939-10-13T04:37; Off Orkney -1.7,58.72 @1939-10-13T19:15; Holm Sound -2.82,58.88 @1939-10-13T23:31; Kirk Sound -2.898,58.894 @1939-10-14T00:15; Scapa Flow -2.925,58.897 @1939-10-14T00:27; -3.02,58.915; Scapa Flow -2.995,58.918 @1939-10-14T00:58; Scapa Flow -2.995,58.918 @1939-10-14T01:16; Scapa Flow -2.96,58.905 @1939-10-14T01:28; Kirk Sound -2.898,58.894; Holm Sound -2.82,58.88 @1939-10-14T02:15; On the bottom -1.05,57.97 @1939-10-14T06:30; On the bottom -1.05,57.97 @1939-10-14T19:35; -0.67,56.33 @1939-10-15T06:00; -0.67,56.33 @1939-10-15T18:23; Dogger Bank 2.97,54.95 @1939-10-16T07:02; 3.35,54.85 @1939-10-16T18:56; Wilhelmshaven 8.1,53.7 @1939-10-17T11:00
+! 1939-10-08T20:00 5,55.5,12 | To sea with a secret order | Mit geheimem Auftrag auf See | U 47 has come through the Kiel Canal. Only its commander Günther Prien knows the target. | U 47 ist durch den Kaiser-Wilhelm-Kanal gekommen. Nur der Kommandant Günther Prien kennt das Ziel.
+! 1939-10-13T04:37 -2,58.8,50 | A day on the bottom | Ein Tag auf Grund | The boat lies on the sea floor east of Orkney, 90 metres down. Here Prien tells his crew where they are going. | Das Boot liegt östlich der Orkneys in 90 Metern auf Grund. Hier sagt Prien der Besatzung, wohin es geht.
+! 1939-10-14T00:15 -2.92,58.89,500 | Between the blockships | Zwischen den Sperrschiffen | U 47 squeezes through Kirk Sound on the surface at high tide. Northern lights brighten the sky. | U 47 zwängt sich bei Hochwasser aufgetaucht durch den Kirk Sound. Nordlicht erhellt den Himmel.
+! 1939-10-14T00:58 -2.98,58.92,500 | First salvo | Erster Fächer | One torpedo strikes the bow of the battleship Royal Oak. On board they think of an explosion inside, and most men go back to sleep. | Ein Torpedo trifft den Bug des Schlachtschiffs Royal Oak. An Bord denkt man an eine Explosion im Innern, und die meisten legen sich wieder schlafen.
+! 1939-10-14T01:16 -2.98,58.92,500 | Three hits | Drei Treffer | The Royal Oak capsizes within a quarter of an hour. More than 830 men die, many of them boys under eighteen. | Die Royal Oak kentert binnen einer Viertelstunde. Mehr als 830 Mann sterben, viele von ihnen noch keine achtzehn.
+! 1939-10-14T02:15 -2.8,58.88,300 | Out against the tide | Hinaus gegen den Strom | U 47 leaves unseen by the way it came. Churchill later has the eastern sounds closed with barriers, built by Italian prisoners of war. | U 47 entkommt ungesehen auf demselben Weg. Churchill lässt die östlichen Zufahrten später mit Dämmen schließen, die italienische Kriegsgefangene bauen.
+! 1939-10-17T11:00 6,55,12 | Wilhelmshaven | Wilhelmshaven | The crew is flown to Berlin and paraded before Hitler. German propaganda makes Prien a hero. | Die Besatzung wird nach Berlin geflogen und Hitler vorgeführt. Die Propaganda macht Prien zum Helden.
+
++ ww2/atlantic | X=U
+
+= convoybattles | 1940-1943 | -28,52,3 | Convoy battles 1940–1943 | Geleitzugschlachten 1940–1943
+W s 1940 | Convoy SC 7 | Geleitzug SC 7 | 5–21 Oct 1940 | 5.–21. Okt. 1940 | Sydney, Nova Scotia -60.1,46.35; -50,50; -35,57; Attack of the pack -11.5,57.3; Liverpool -3.3,53.5
+W s 1941 | Convoy SC 42 | Geleitzug SC 42 | Aug – Sep 1941 | Aug. – Sept. 1941 | Sydney, Nova Scotia -60.1,46.35; -50,51; Off Greenland -40.5,61.6; -28,62.6; -10,58.8; Liverpool -3.3,53.5
+W s 1941 | Convoy HG 76 | Geleitzug HG 76 | 14–23 Dec 1941 | 14.–23. Dez. 1941 | Gibraltar -5.6,35.95; -10,35.8; West of Portugal -20.0,38.5; -21,45; -12,51; Liverpool -3.3,53.5
+W s 1943 | Convoy TM 1 | Geleitzug TM 1 | 28 Dec 1942 – 14 Jan 1943 | 28. Dez. 1942 – 14. Jan. 1943 | Port of Spain -61.7,10.7; -45,20; South of the Azores -32,28; Gibraltar -5.6,35.95
+W s 1943 | Convoy HX 229 | Geleitzug HX 229 | 8–23 Mar 1943 | 8.–23. März 1943 | New York -73.9,40.5; -50,45; Attack of the packs -34.0,51.5; -15,56; Liverpool -3.3,53.5
+W s 1943 | Convoy ONS 5 | Geleitzug ONS 5 | 21 Apr – 12 May 1943 | 21. April – 12. Mai 1943 | Liverpool -3.3,53.5; -10,57; -30,61.5; Off Cape Farewell -42.5,57; Attack of the packs -47,53.5; Halifax -63.3,44.4
+
+= uboatsmed | 1941-1944 | 10,41,5 | U-boats in the Mediterranean 1941–1944 | U-Boote im Mittelmeer 1941–1944
+U s 1941-1944 | Through the strait of Gibraltar | Durch die Straße von Gibraltar | Sep 1941 – May 1944 | Sept. 1941 – Mai 1944 | Lorient -3.4,47.6; -10.5,43.5; -10,37; Gibraltar -5.6,35.95; 3,38; La Spezia 9.85,44.0
+U s 1941 | U 331 sinks the Barham | U 331 versenkt die Barham | Nov – Dec 1941 | Nov. – Dez. 1941 | Salamis 23.5,37.9; 23.7,35.8; Off Sidi Barrani 26.4,32.5
+U s 1941 | U 81 sinks the Ark Royal | U 81 versenkt die Ark Royal | 4 Nov – 1 Dec 1941 | 4. Nov. – 1. Dez. 1941 | Brest -4.6,48.3; -10.5,43.5; -10,37; East of Gibraltar -4.7,36.05; La Spezia 9.85,44.0
+
+= paukenschlag | 1941-1942 | -45,42,3 | Paukenschlag 1941–1942 | Paukenschlag 1941–1942
+U s 1941-1942 | U 123 to New York | U 123 nach New York | 23 Dec 1941 – 9 Feb 1942 | 23. Dez. 1941 – 9. Feb. 1942 | Lorient -3.4,47.6; -25,46; Sinks the Cyclops -63.5,41.9; Sinks the Norness -70.85,40.45; Off New York -73.6,40.4; Cape Hatteras -75.1,35.4; -60,35.5; -30,42; Lorient -3.4,47.6
+U s 1942 | U 202 lands saboteurs | U 202 setzt Saboteure ab | May – Jul 1942 | Mai – Juli 1942 | Lorient -3.4,47.6; -30,46; -60,41.5; Amagansett -72.1,40.92
+U s 1942 | U 166 to the Mississippi | U 166 an den Mississippi | 17 Jun – 30 Jul 1942 | 17. Juni – 30. Juli 1942 | Lorient -3.4,47.6; -30,36; -60,25; -74.2,20; -80.5,23.6; -84,24.4; Off the Mississippi -88.5,28.6
+
+= southatlantic | 1942 | -30,15,2 | To the Caribbean and South Atlantic 1942 | In Karibik und Südatlantik 1942
+U s 1942 | U 156 to Aruba | U 156 nach Aruba | 19 Jan – 17 Mar 1942 | 19. Jan. – 17. März 1942 | Lorient -3.4,47.6; -30,30; -60,14.9; Aruba -70.0,12.35; Martinique -61.3,14.5; -30,33; Lorient -3.4,47.6
+U s 1942 | U 507 off Brazil | U 507 vor Brasilien | Jul – Oct 1942 | Juli – Okt. 1942 | Lorient -3.4,47.6; -22,30; -28,5; Off Aracaju -36.9,-11.8; Off Salvador -38.7,-13.4; Laconia -11.6,-5.0; -22,20; Lorient -3.4,47.6
+U s 1942 | Group Eisbär to Cape Town | Gruppe Eisbär nach Kapstadt | Aug – Dec 1942 | Aug. – Dez. 1942 | Lorient -3.4,47.6; -20,28; -20,5; Laconia -11.6,-5.0; South of St Helena -5,-22; Off Cape Town 18.1,-33.85; Off Durban 32,-30.5
+
+= monsun | 1943-1944 | 45,5,1.4 | To the Indian Ocean 1943–1944 | In den Indischen Ozean 1943–1944
+U s 1943 | U 178 to Penang | U 178 nach Penang | 28 Mar – 26 Aug 1943 | 28. März – 26. Aug. 1943 | Bordeaux -1.3,45.6; -20,28; -18,0; 5,-36; 25,-37; Off Mozambique 42,-19; Madagascar 52,-27; 80,-5; Penang 100.2,5.5
+U s 1943 | U 180 with Bose to Madagascar | U 180 mit Bose nach Madagaskar | 9 Feb – 27 Apr 1943 | 9. Feb. – 27. April 1943 | Kiel 10.2,54.5; 11,57.5; 0,61.5; -20,58; -28,25; -18,-10; 10,-38; 35,-37; Meeting with I-29 50.5,-27
+W s 1943 | I-29 takes Bose to Sumatra | I-29 bringt Bose nach Sumatra | Apr – May 1943 | April – Mai 1943 | Meeting with U 180 50.5,-27; 75,-10; Sabang 95.2,5.95
+U s 1944 | U 852 and the Peleus | U 852 und die Peleus | 18 Jan – 3 May 1944 | 18. Jan. – 3. Mai 1944 | Kiel 10.2,54.5; 11,57.5; 0,61.5; -20,58; -26,20; Peleus -10,-2; 5,-34; 25,-37; 45,-27; 55,-8; Somali coast 51.2,9.4
+
+= weather1943 | 1943 | -30,56,4 | A weather station in Labrador 1943 | Wetterstation in Labrador 1943
+U s 1943 | U 537 to Labrador | U 537 nach Labrador | Sep – Dec 1943 | Sept. – Dez. 1943 | Kiel 10.2,54.5; 11,57.2; Bergen 4.7,60.4; -10,63; -40,57.8; Martin Bay -64.2,60.08; -50,50; -20,46.5; Lorient -3.4,47.6
+
+= last1945 | 1944-1945 | -30,25,1.8 | Last voyages 1944–1945 | Letzte Fahrten 1944–1945
+W s 1944 | U 505 in tow to Bermuda | U 505 im Schlepp nach Bermuda | 4–19 Jun 1944 | 4.–19. Juni 1944 | Capture -19.2,21.5; -40,27; Bermuda -64.6,32.4
+U s 1945 | Last voyage of U 864 | Letzte Fahrt von U 864 | 7–9 Feb 1945 | 7.–9. Feb. 1945 | Bergen 4.9,60.35; 4.0,61.2; Off Fedje 4.62,60.77
+U s 1945 | U 853 to Block Island | U 853 nach Block Island | 23 Feb – 6 May 1945 | 23. Feb. – 6. Mai 1945 | Stavanger 5.4,59.0; -8,62.8; -35,52; Off Maine -69.9,43.4; -69.2,41.3; Block Island -71.45,41.22
+U s 1945 | U 234 bound for Japan | U 234 mit Ziel Japan | 15 Apr – 19 May 1945 | 15. April – 19. Mai 1945 | Kristiansand 8.1,58.0; 4,60; -8,62.8; Surrender -42,47.5; Portsmouth, New Hampshire -70.65,43.05
+U s 1945 | U 977 to Argentina | U 977 nach Argentinien | 2 May – 17 Aug 1945 | 2. Mai – 17. Aug. 1945 | Kristiansand 8.1,58.0; 3,60.5; -10,62.5; -18,45; Cape Verde -25.7,17; -30,-5; Mar del Plata -57.4,-38.05
+U s 1945 | U 530 to Argentina | U 530 nach Argentinien | 3 Mar – 10 Jul 1945 | 3. März – 10. Juli 1945 | Horten 10.55,59.4; 9,57.9; -8,62.5; Off New York -71.5,39.8; -45,20; -30,-5; Mar del Plata -57.4,-38.05
+
+= deadlight | 1945-1946 | -7,55.5,18 | Operation Deadlight 1945–1946 | Operation Deadlight 1945–1946
+W s 1945-1946 | From Loch Ryan | Aus dem Loch Ryan | Nov 1945 – Jan 1946 | Nov. 1945 – Jan. 1946 | Loch Ryan -5.07,55.05; North Channel -6.2,55.45; Sinking area -9.5,56.0
+W s 1945-1946 | From Lisahally | Aus Lisahally | Nov 1945 – Feb 1946 | Nov. 1945 – Feb. 1946 | Lough Foyle -6.9,55.22; Sinking area -9.3,55.8

@@ -5,7 +5,8 @@ import {drawnIn,everySheet} from './words.js'
 
 /** Allowed difference in percent between the drawing and the figures written on the plans. */
 const ships={victory:{deck:[186,.5],breadth:[50.5,1],plan:[50.5,1.5],hold:[21.5,2]},
-  dannebroge:{deck:[158,.3],breadth:[42,1],plan:[42,1.5],mast:[100,1.5]}}
+  dannebroge:{deck:[158,.3],breadth:[42,1],plan:[42,1.5],mast:[100,1.5]},
+  endeavour:{deck:[97.67,.6],later:[97.67,.6],breadth:[29.17,.5],plan:[29.17,1]}}
 for(const [id,sizes] of Object.entries(ships)){
   const {ship,enlarged}=await import(`./${id}/ship.js`),plan=await import(`./${id}/plan.js`),texts=await import(`./${id}/texts.js`),every=everySheet(ship,enlarged)
   test(`${id}: the drawings have the dimensions written on the plans`,()=>{
