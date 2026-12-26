@@ -113,13 +113,20 @@ def main(folder):
     for prop in 'P18','P4701','P10297','P973','P856','P625':
         for r in ask_all(folder,items,'SELECT ?p ?i WHERE{VALUES ?p{IDS} ?p wdt:'+prop+' ?i}'):known.setdefault((r['p'],prop),[]).append(r['i'])
     def first(item,prop):return sorted(known.get((item,prop),[]))[:1]
-    licences,jobs={},[]
+    from PIL import Image
+    licences,jobs,own={},[],set()
     for name,group,width,size in ('works',works,1280,'works-1280'),('artists',people.values(),960,'faces-960'):
         keys=dict(zip(map(id,group),people if name=='artists' else [w['id'] for w in works]))
         def files(x):return [x['file']] if 'file' in x else sorted(urllib.parse.unquote(i.split('FilePath/')[1]) for i in known.get((x['q'],'P18'),[]))
-        for x in group:x['files']=files(x)
+        for x in group:x['files']=[] if 'own' in x else files(x)
         found=commons(os.path.join(folder,size),sorted({f for x in group for f in x['files']}),width)
         for x in group:
+            if 'own' in x:
+                # Downloaded by hand from the open collection of a museum, whose page is named. The pictures in public/art stay.
+                with Image.open(OUT/name/(keys[id(x)]+'.webp')) as picture:x['s']=picture.size
+                x['url']=x.pop('own');x['p']=[x['url'],people[x['by']]['n'][0],licences.setdefault(('CC0','http://creativecommons.org/publicdomain/zero/1.0/deed.en'),len(licences))]
+                own.add(str(OUT/name/keys[id(x)]))
+                x.pop('files');continue
             free=[found[f] for f in x.pop('files') if f in found and FREE.match(found[f]['extmetadata'].get('LicenseShortName',{}).get('value',''))]
             if not free:
                 if x['q'] and x.get('file')!='none':print('no picture',name,keys[id(x)],x['n'][0])
@@ -135,7 +142,7 @@ def main(folder):
         licence=(meta['LicenseShortName'],meta.get('LicenseUrl',''))
         x['p']=[info['title'],plain(meta.get('Artist','')),licences.setdefault(licence,len(licences))]
         if size:x['s']=size
-    kept={j[3] for j,_ in ready}
+    kept={j[3] for j,_ in ready}|own
     for old in [*(OUT/'works').iterdir(),*(OUT/'artists').iterdir()]:
         if str(old.with_suffix('')).removesuffix('-s') not in kept:old.unlink()
     def google(x,prop,kind):
@@ -147,7 +154,7 @@ def main(folder):
         # The page of the museum about the work itself, without the pages of encyclopedias.
         own=urllib.parse.urlparse(first(museums[x['m']]['q'],'P856')[0]).netloc.removeprefix('www.') if x['m']!='street' and first(museums[x['m']]['q'],'P856') else '-'
         pages=[u for u in sorted(known.get((x['q'],'P973'),[])) if u.startswith('http') and '.'.join(own.split('.')[-2:]) in u]
-        if pages:x['url']=pages[0]
+        if pages:x.setdefault('url',pages[0])
     for x in people.values():google(x,'P10297','entity')
     for x in museums.values():
         if site:=first(x['q'],'P856'):x['url']=site[0]

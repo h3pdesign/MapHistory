@@ -49,7 +49,9 @@ The studio pictures come from Wikimedia Commons and are changed. All are in the 
 | van Eyck | Portrait of a Man, 1433, probably a self-portrait | National Gallery |
 | Botticelli | Himself in the Adoration of the Magi, c. 1475 | Finestre sull'Arte |
 | Dürer | Self-portrait, 1500 | Web Gallery of Art, Lutheran Reformation |
-| Holbein | Self-portrait, drawing | National Gallery |
+| Holbein, Ambassadors | Self-portrait, drawing | National Gallery |
+| Holbein, Hermann von Wedigh | Self-portrait, drawing | Metropolitan Museum, Margolis, [The Book Half Open](https://press.ici-berlin.org/doi/10.37050/ci-23/margolis_the-book-half-open.html) (2022) |
+| Holbein, Edward VI | Self-portrait, drawing | National Gallery of Art, Web Gallery of Art |
 | Bruegel | The Painter and the Buyer, c. 1566, without the buyer | Kunsthistorisches Museum (bruegel2018.at) |
 | El Greco | Portrait of an Old Man, perhaps himself | The History of Art, Bangalore Review |
 | Caravaggio | Portrait drawing by Ottavio Leoni | National Gallery |
@@ -80,7 +82,7 @@ The studio pictures come from Wikimedia Commons and are changed. All are in the 
 - Where people were born and died and who taught whom comes from Wikidata, corrected by hand. Places and teachers that are only guessed are left out.
 - Museums, their places and websites, pages about single works and the addresses at [Google Arts & Culture](https://artsandculture.google.com) come from [Wikidata](https://www.wikidata.org) (CC0). Where Wikidata knows none, `g:` in the data line names the page by the path after the domain (`g:asset/NAME/CODE`, `g:entity/m0…`), found by hand. Some of these pages show an old photograph of the work. Without either the link opens a search and says so.
 - Pictures of works are at most 1280 pixels, their previews 800 by 480, portraits 720 and their faces 288. The previews of dark paintings are lifted (`lighter` in `scripts/art.py`), the large pictures stay as they are.
-- Pictures come from [Wikimedia Commons](https://commons.wikimedia.org), only those in the public domain or under CC0, CC BY or CC BY-SA. The author, the licence and a link to the file stand below each picture.
+- Pictures come from [Wikimedia Commons](https://commons.wikimedia.org), only those in the public domain or under CC0, CC BY or CC BY-SA. The author, the licence and a link to the file stand below each picture. Hermann von Wedigh and Edward VI by Holbein come from the open collections of the Metropolitan Museum and the National Gallery of Art.
 - The fuller lives, stations and further works of the 72 musicians were written with the page each of them links. Some well-known dates that these pages leave out come from general knowledge. Further works are not events of the globe.
 - The recordings on the pages of musicians are those of the background music, see [Music](music.md).
 
@@ -107,6 +109,6 @@ The text files are in `data/art`. Lines beginning with `# ` are remarks.
 
 `lives.txt` adds `key|born in|died in|teachers|source` for each person. `data/details-musicians.txt` holds the second part of the life, the stations and further works of every musician and describes its own format. `python3 scripts/details.py` builds `public/art/musicians.json` from it.
 
-Further fields can follow: `file:Name.jpg` for another picture on Commons or `file:none`, `face:x y size` for the round portrait, `listen:id` for recordings in `src/pieces.json`, and `=year event title` when History of the World has the event already. `events.txt` lists more events that belong to the theme.
+Further fields can follow: `file:Name.jpg` for another picture on Commons or `file:none`, `own:` with the address of a museum page for a picture downloaded by hand from its open collection (CC0), which `art.py` then leaves alone, `face:x y size` for the round portrait, `listen:id` for recordings in `src/pieces.json`, and `=year event title` when History of the World has the event already. `events.txt` lists more events that belong to the theme.
 
 `python3 scripts/art.py FOLDER` writes `public/art`, then `python3 scripts/history.py` and `python3 scripts/introductions.py` renew the events. `src/art.js` is the section, `src/artData.js` joins it with the events.

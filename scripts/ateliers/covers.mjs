@@ -8,7 +8,7 @@ const {chromium}=createRequire(import.meta.url)('playwright')
 
 // The middle and width of the view where the usual one would cut off a head.
 const views={
-  ...Object.fromEntries(['anguissola-the-chess-game','artemisia-self-portrait-as-the-allegory-of-painting','bruegel-the-tower-of-babel','raphael-sistine-madonna','ingres-napoleon-i-on-his-imperial-throne','vigee-marie-antoinette-with-a-rose','zurbaran-agnus-dei','david-napoleon-crossing-the-alps'].map(id=>[id,room=>[room[0],0,room[2]]])),
+  ...Object.fromEntries(['anguissola-the-chess-game','artemisia-self-portrait-as-the-allegory-of-painting','bruegel-the-tower-of-babel','raphael-sistine-madonna','ingres-napoleon-i-on-his-imperial-throne','vigee-marie-antoinette-with-a-rose','zurbaran-agnus-dei','david-napoleon-crossing-the-alps','holbein-hermann-von-wedigh','holbein-edward-vi-as-a-child'].map(id=>[id,room=>[room[0],0,room[2]]])),
   'courbet-a-burial-at-ornans':()=>[660,380,315]
 }
 const [address,...ids]=process.argv.slice(2),todo=ids.length?ids:Object.keys(ateliers)
