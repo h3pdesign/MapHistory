@@ -19,7 +19,7 @@ const groups=[
   ['early',['The first Zeppelins','Die ersten Zeppeline']],['airline',['The first airline','Die erste Fluglinie']],['war',['First World War','Erster Weltkrieg']],
   ['ocean',['Across the oceans','Über die Ozeane']],['today',['Today','Heute']]
 ]
-const cameras=[['follow',['Behind the ship','Hinter dem Schiff']],['side',['From the side','Von der Seite']],['front',['From the front','Von vorn']],['high',['From high above','Von hoch oben']],['cabin',['From the gondola','Aus der Gondel']],['map',['The whole route','Die ganze Route']]]
+const cameras=[['follow',['Behind','Hinten'],['Behind the ship','Hinter dem Schiff']],['side',['Side','Seite'],['From the side','Von der Seite']],['front',['Front','Vorn'],['From the front','Von vorn']],['high',['Above','Oben'],['From high above','Von hoch oben']],['cabin',['Gondola','Gondel'],['From the gondola','Aus der Gondel']],['map',['Route','Route'],['The whole route','Die ganze Route']]]
 /** The history globe shows some of the flights as expeditions of Discovering the World. */
 const journeys={world1929:'zeppelin',africa1917:'l59-africa',america1924:'lz126-atlantic',america1928:'graf-america',orient1929:'graf-orient',brazil1930:'graf-brazil',arctic1931:'graf-arctic',hindenburg1937:'hindenburg'}
 const number=(v,digits=0)=>v.toLocaleString(language==='de'?'de':'en',{maximumFractionDigits:digits})
@@ -96,12 +96,12 @@ export function createZeppelins(leave){
       make('p','',t('The models follow published measures and photographs. The ships of 1936 to 1940 carried swastikas on their tail fins. The models leave them out.','Die Modelle folgen veröffentlichten Maßen und Fotografien. Die Schiffe von 1936 bis 1940 trugen Hakenkreuze auf den Leitwerken. Die Modelle zeigen sie nicht.')),
       make('p','',t('Photographs: H. Vissering, “Zeppelin” (1922), and Library of Congress.','Fotografien: H. Vissering, „Zeppelin“ (1922), und Library of Congress.')))
     if(list==='ships')return fill(make('p','zepKicker',t('Gallery','Galerie')),make('h2','',t('Airships from LZ 1 to today','Luftschiffe von LZ 1 bis heute')),
-      make('p','',t('119 rigid airships were built by the Zeppelin works and flew between 1900 and 1940. Here are nineteen of them, with a modern successor. Choose one to turn it on its stand and to read its life story.','119 Starrluftschiffe der Zeppelin-Werke fuhren zwischen 1900 und 1940. Hier stehen neunzehn von ihnen und ein heutiger Nachfolger. Wähle eines, um es auf seinem Ständer zu drehen und seine Geschichte zu lesen.')),
+      make('p','',t('119 rigid airships were built by the Zeppelin works and flew between 1900 and 1940. Here are nineteen of them, with a modern successor. Choose one to turn it on its stand and to read its life story.','119 Starrluftschiffe der Zeppelin-Werke fuhren zwischen 1900 und 1940. Hier stehen neunzehn von ihnen und ein heutiger Nachfolger. Wählen Sie eines, um es auf seinem Ständer zu drehen und seine Geschichte zu lesen.')),
       make('p','',t('The longest, LZ 129 Hindenburg, measured 245 metres. An Airbus A380 is 73 metres long.','Das längste, LZ 129 Hindenburg, maß 245 Meter. Ein Airbus A380 ist 73 Meter lang.')),globeLink(),exact)
     if(list==='people')return fill(make('p','zepKicker',t('Life stories','Lebensläufe')),make('h2','',t('The people behind the airships','Die Menschen hinter den Luftschiffen')),
       make('div','zepTiles',...data.people.map(x=>tile(x,photo(x)))),globeLink())
     fill(make('p','zepKicker',t('Airships 1900 to today','Luftschiffe 1900 bis heute')),make('h2','',t('Flying with the Zeppelins','Mit den Zeppelinen unterwegs')),
-      make('p','',t('Count Zeppelin’s giants carried the first airline passengers, bombed London, crossed the Atlantic and circled the world. Choose a flight and follow the ship over the landscape.','Die Riesen des Grafen Zeppelin trugen die ersten Fluggäste, bombardierten London, überquerten den Atlantik und umrundeten die Erde. Wähle eine Fahrt und folge dem Schiff über die Landschaft.')),
+      make('p','',t('Count Zeppelin’s giants carried the first airline passengers, bombed London, crossed the Atlantic and circled the world. Choose a flight and follow the ship over the landscape.','Die Riesen des Grafen Zeppelin trugen die ersten Fluggäste, bombardierten London, überquerten den Atlantik und umrundeten die Erde. Wählen Sie eine Fahrt und folgen Sie dem Schiff über die Landschaft.')),
       make('div','zepTiles',...pick(['world1929','africa1917','hindenburg1937','first1900','arctic1931','london1915'],'flights').map(f=>tile(f,photo(f)||model3(f.ship)))),globeLink(),exact)
   }
   const steps=x=>{const all=found(),i=all.indexOf(x),step=by=>{const n=all[i+by];return n&&button('zepStep',()=>show(n,false),by<0?icon(ArrowLeft):'',of(n.n),by>0?make('span','',icon(ArrowUpRight)):'')};return make('div','zepSteps',i>0&&step(-1),i>=0&&step(1))}
@@ -187,7 +187,7 @@ export function createZeppelins(leave){
     name.textContent=of(f.n);shown=null
     const again=button('zepAgain',()=>{scene.seek(0);scene.pause(false)},icon(RotateCcw))
     again.title=t('From the beginning','Von vorn');again.setAttribute('aria-label',again.title)
-    player.replaceChildren(play,make('div','zepPhase',name,far),marks,pace,again,button('zepEnd',()=>{leaving();scene.view('route',f);mark()},t('End','Beenden')))
+    player.replaceChildren(play,make('div','zepPhase',name,far),marks,pace,again,button('zepEnd',()=>{leaving();scene.view('route',f);mark()},t('End','Ende')))
     player.update=({p,t:time,going})=>{
       if(!ready){ready=true;for(const c of p.captions.slice(1)){const i=make('i');i.style.left=`calc(8px + (100% - 16px) * ${c.start/p.total})`;marks.append(i)}}
       if(!play.matches(`[data-going="${going}"]`)){play.dataset.going=going;play.replaceChildren(icon(going?Pause:Play));play.title=going?t('Pause','Anhalten'):t('Play','Abspielen');play.setAttribute('aria-label',play.title)}
@@ -236,10 +236,10 @@ export function createZeppelins(leave){
     search.setAttribute('aria-label',t('Search','Suchen'))
     tabs.setAttribute('aria-label',t('Lists','Listen'))
     tabs.replaceChildren(...Object.entries(lists).map(([id,name])=>{const b=button('',()=>open(id),of(name));b.dataset.list=id;return b}))
-    modes.setAttribute('aria-label',t('Where you look from','Von wo du schaust'))
-    modes.replaceChildren(...cameras.map(([id,name])=>{const b=button('',()=>{scene.camera(id);mark()},make('span','',of(name)));b.dataset.camera=id;return b}))
+    modes.setAttribute('aria-label',t('Where you look from','Blickrichtung'))
+    modes.replaceChildren(...cameras.map(([id,name,long])=>{const b=button('',()=>{scene.camera(id);mark()},make('span','',of(name)));b.dataset.camera=id;b.title=of(long);b.setAttribute('aria-label',of(long));return b}))
     switches.setAttribute('aria-label',t('Layers','Ebenen'))
-    switches.replaceChildren(...[['clouds',Cloud,['Clouds','Wolken']],['line',Route,['Route','Route']],['names',Tag,['Names','Namen']]].map(([id,sign,name])=>{const b=button('',()=>{kept[id]=!kept[id];scene?.setShow(kept);mark()},icon(sign),make('span','',of(name)));b.dataset.show=id;b.title=of(name);b.setAttribute('aria-label',of(name));return b}))
+    switches.replaceChildren(...[['clouds',Cloud,['Clouds','Wolken']],['line',Route,['Line','Linie']],['names',Tag,['Names','Namen']]].map(([id,sign,name])=>{const b=button('',()=>{kept[id]=!kept[id];scene?.setShow(kept);mark()},icon(sign),make('span','',of(name)));b.dataset.show=id;b.title=of(name);b.setAttribute('aria-label',of(name));return b}))
     q('.zepZoom').replaceChildren(...[[Plus,1.4,['Closer','Näher heran']],[Minus,1/1.4,['Farther','Weiter weg']],[Camera,0,['Usual view','Übliche Ansicht']]].map(([sign,by,name])=>{const b=button('icon',()=>by?scene?.zoom(by):scene?.home(),icon(sign));b.title=of(name);b.setAttribute('aria-label',of(name));return b}))
     if(scene)scene.canvas.setAttribute('aria-label',t('Globe with the flights of the airships. Arrow keys turn it, plus and minus bring it closer.','Globus mit den Fahrten der Luftschiffe. Die Pfeiltasten drehen, Plus und Minus holen ihn näher heran.'))
     gallery()

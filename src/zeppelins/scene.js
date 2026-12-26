@@ -60,11 +60,12 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
     if(way){drop(way.whole);drop(way.flown)}
     way=null
     if(!f)return
-    const p=planOf(f),points=[]
-    let h=0,was=-1
+    const p=planOf(f),points=[],heights=[]
+    let h=0,was=0
     // Where the ship only rises or sinks the line would stand upright.
-    for(let i=0;i<=PARTS;i++){const t=i/PARTS*p.total,s=p.along(t);if(i<2||s-was>p.reach(t)*.0025)h=height(p,t);was=s;points.push(...p.at(p.along(t)).map(v=>v*(R+h)))}
-    way={f,whole:strip(points,'#ffffff',1.6,.55),flown:strip(points,f.colour,3.4)}
+    for(let i=0;i<=PARTS;i++){const t=i/PARTS*p.total,s=p.along(t);if(s-was>p.reach(t)*.0025)h=height(p,t);was=s;heights.push(h);points.push(p.at(s))}
+    const first=heights.find(Boolean),line=points.flatMap((at,i)=>at.map(v=>v*(R+(heights[i]||first))))
+    way={f,whole:strip(line,'#ffffff',1.6,.55),flown:strip(line,f.colour,3.4)}
     globe.add(way.whole,way.flown)
   }
   function board(id){

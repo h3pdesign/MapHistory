@@ -44,6 +44,11 @@
 #zeppelins .zepModes [aria-pressed=true]{background:#f2f4f7;color:#10151d;border-color:#f2f4f7}
 #zeppelins .zepSwitches [aria-pressed=false]{color:#aab3bf;background:#10151d99}
 #zeppelins .zepSwitches [aria-pressed=true]{border-color:#ffc24a;}
+.zepModes{white-space:nowrap}
+@container (max-width:860px){
+  #zeppelins .zepSwitches button{width:36px;padding:0;justify-content:center}
+  .zepSwitches span{display:none}
+}
 .zepModes svg,.zepSwitches svg{flex:none;width:16px;height:16px}
 .zepZoom{position:absolute;right:14px;top:62px;display:grid;gap:4px}
 #zeppelins .zepZoom button{justify-content:center;width:36px;padding:0;border-radius:18px}
@@ -151,7 +156,7 @@
   .zepSwitches{top:52px;right:10px;flex-direction:column}
   #zeppelins .zepSwitches button{width:36px;padding:0;justify-content:center}
   .zepZoom{display:none}
-  .zepTold{bottom:112px;left:8px;width:calc(100% - 16px);padding:9px 12px 10px;font-size:13px;line-height:1.42}
+  .zepTold{bottom:84px;left:8px;width:calc(100% - 16px);padding:9px 12px 10px;font-size:13px;line-height:1.42}
   .zepTold strong{font-size:17px;margin:0 0 2px}
   .zepTrack{order:9;flex:1 0 100%}
   .zepWall{padding:12px 12px 20px}

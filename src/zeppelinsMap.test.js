@@ -18,7 +18,7 @@ test('every place of the zeppelins has a kind, both languages and sources',async
 test('the periods of the zeppelins follow each other',()=>periods.forEach(([first,last],i)=>assert.ok(first<=last&&(!i||first===periods[i-1][1]+1))))
 test('every airship has a model and a picture',async()=>{
   const {ships}=await json('zeppelins/zeppelins')
-  for(const {id,g} of ships){assert.ok(airships[g],id);await there(`zeppelins/ships/${id}.webp`)}
+  for(const {id} of ships){assert.ok(airships[id],id);await there(`zeppelins/ships/${id}.webp`)}
 })
 test('every flight has a ship and runs forward from its first to its last place',async()=>{
   const {ships,flights}=await json('zeppelins/zeppelins')
