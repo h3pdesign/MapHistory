@@ -1,0 +1,24 @@
+# What connects a story with the history behind it, or with another story. Format as in invention-links.txt.
+376|Svanhild under the horses’ hooves|375|Ermanaric, king of the Greuthungi, dies|The historical king behind Jörmunrek.|Der wirkliche König hinter Jörmunrek.
+430|Sigurd is murdered|413|Burgundians settle around Worms|The people of the real Gibica and Gundahar.|Das Volk der wirklichen Könige Gibica und Gundahar.
+437|Gunnar dies among the snakes|436|Burgundian kingdom is destroyed|The disaster that the story remembers.|Die Katastrophe, an die sich die Sage erinnert.
+453|Gudrun kills Atli|453|Attila dies on his wedding night|The death from which the story grew.|Der Tod, aus dem die Sage erwuchs.
+450|The Niflungs fall at Soest|1200|Nibelungenlied written down|The same story told in southern Germany.|Dieselbe Geschichte, in Süddeutschland erzählt.
+425|Sigurd kills the dragon Fafnir|1030|Sigurd’s story is carved in rock|The fight in a picture of the Viking Age.|Der Kampf in einem Bild der Wikingerzeit.
+425|Sigurd kills the dragon Fafnir|1200|Sigurd at the door of a church|The dragon carved on a church portal.|Der Drache, geschnitzt an einem Kirchenportal.
+425|Sigurd kills the dragon Fafnir|1876|First Bayreuth Festival|Wagner made his Ring from these stories.|Aus diesen Erzählungen schuf Wagner seinen Ring.
+820|Ragnar kills the serpent and wins Thora|845|Ragnar’s fleet takes Paris|A real leader of that name.|Ein wirklicher Anführer dieses Namens.
+861|Worn-out shoes save Rome|860|Hastein plunders Luni|What chronicles report.|Was Chroniken berichten.
+865|Ragnar dies in the snake pit|867|The Great Army holds York|The real end of King Ælla.|Das wirkliche Ende König Ællas.
+867|The blood eagle|867|The Great Army holds York|The battle in English chronicles.|Die Schlacht in englischen Chroniken.
+866|Harald vows not to cut his hair|872|Battle of Hafrsfjord|The victory that fulfilled the vow.|Der Sieg, der den Schwur erfüllte.
+937|Thorolf falls at Vínheiðr|937|Battle of Brunanburh|Probably the same battle.|Wahrscheinlich dieselbe Schlacht.
+948|Egil buys his head with a poem|954|End of the Viking kingdom of York|Eirik’s rule ends a few years later.|Wenige Jahre später endet Eiriks Herrschaft.
+986|The Jomsvikings face the axe|986|Battle of Hjørungavåg|The battle before it.|Die Schlacht davor.
+998|A blow with a glove costs Olaf his crown|1000|Battle of Svolder|The war that follows.|Der Krieg, der folgt.
+999|The Long Serpent is built|1000|Battle of Svolder|Olaf’s last fight aboard this ship.|Olafs letzter Kampf auf diesem Schiff.
+1014|Valkyries weave the battle of Clontarf|1014|Battle of Clontarf|The battle itself.|Die Schlacht selbst.
+1014|Freydis takes the axe|1021|Norse woodcutters in Newfoundland|Proof that Norse people were in America.|Der Beweis, dass Nordleute in Amerika waren.
+1039|Birds set a town on fire|1038|Harald and the Varangians in Sicily|Harald’s real campaign.|Haralds wirklicher Feldzug.
+999|Baptism or death on the Faroes|1000|Iceland becomes Christian|The same king sends missionaries there.|Dorthin schickt derselbe König Missionare.
+1230|Snorri writes the sagas of the kings|1241|Snorri Sturluson is murdered|The end of the writer.|Das Ende des Schreibers.
