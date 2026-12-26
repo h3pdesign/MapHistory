@@ -81,3 +81,11 @@ A ship has a folder there with four files:
 - Rooms carry `when`: false for 1768, true for 1771.
 - She has open rails. `over` draws them, `open` on a battery draws a gun without a port.
 - Not on any draught: the stern from behind, places of the ten carriage guns, colours.
+
+## The Bismarck
+
+[The special](https://h3pdesign.github.io/MapHistory/#ships?special=bismarck) shows side view (grey or with the Baltic stripes), lengthwise section, a cross-section at any frame, the deck, the armour and turret Anton with shells, plane, propeller and rudder.
+
+- No plan of the yard was used. [plan.js](../src/shipyard/bismarck/plan.js) holds the figures of José M. Rico's pages at [kbismarck.com](https://www.kbismarck.com/) in metres: x is the frame, counted from the after end of the waterline, z the height above the keel. The hull form is worked out until length, beam, area of the waterline and fullness fit, which [a test](../src/shipyard/bismarck/bismarck.test.js) checks.
+- Certain are the places of the four main turrets, the ends of the armour, the armour deck and the torpedo bulkhead. Superstructure, most limits of the 22 sections, the diameter of the barbettes and the furniture are worked out or usual for the time, and marked so.
+- [page.js](../src/shipyard/bismarck/page.js) sets `foot: 1`, so that [shipDrawing.js](../src/shipDrawing.js) gives metres only.
