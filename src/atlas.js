@@ -255,7 +255,14 @@ export function createAtlas(){
       if(source)source.controls?.(box,api,...more)
       return box
     }
-    chronicle.setMap({theme:part(layer),plans:part(ground,chart),roads:part(ways,chart),rails:part(tracks,chart),
+    const theme=part(layer)
+    // The people who ruled here stand on pages of their own.
+    if(chart.lineage){
+      const button=Object.assign(document.createElement('button'),{type:'button',className:'ordersOpen',textContent:chart.lineage[language==='de'?2:1]})
+      button.onclick=()=>{leaving();import('./lineage.js').then(m=>m.openLineage(el,chart.area.id)).catch(console.error)}
+      theme.prepend(button)
+    }
+    chronicle.setMap({theme,plans:part(ground,chart),roads:part(ways,chart),rails:part(tracks,chart),
       roadsShow:years=>roadsIn(years,chart),railsShow:years=>railsIn(years,chart)!==null,
       monuments:[[part(chart.aqueducts!==false&&waters,chart),aqueductsIn],[part(wall,chart),years=>wallIn(years)!==null],[part(greatwall,chart),greatWallIn]]})
   }

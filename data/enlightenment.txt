@@ -1,0 +1,270 @@
+# The Enlightenment in Europe and America, 1687-1804, read by scripts/weimar.py. The format is that of weimar.txt. People without
+# an "@" line come from data/art/writers.txt, the places are in history-places-enlightenment.txt.
+# Homes follow the sources named in docs/historical-maps.md, their years are rounded to the calendar year.
+group v | #6d5a2b | Forerunners | Wegbereiter
+group a | #b0391c | German Aufklärung | Deutsche Aufklärung
+group f | #2c4f9e | French philosophes and salons | Französische Philosophen und Salons
+group b | #1f6f6a | Britain | Britannien
+group r | #7b3b96 | Italy, Iberia, the North and Russia | Italien, Iberien, Norden und Russland
+group m | #a0567c | America | Amerika
+@newton|Q935|Isaac Newton||1643|1727|Mathematician and physicist. One law of gravity for apple, moon and planets showed the age what reason could do.|Mathematiker und Physiker. Ein einziges Gesetz der Schwerkraft für Apfel, Mond und Planeten zeigte der Zeit, was Vernunft vermag.
+@locke|Q9353|John Locke||1632|1704|Philosopher and physician. He taught that all knowledge comes from experience and that governments rest on consent.|Philosoph und Arzt. Er lehrte, dass alles Wissen aus Erfahrung kommt und jede Regierung auf Zustimmung beruht.
+@leibniz|Q9047|Gottfried Wilhelm Leibniz||1646|1716|Philosopher, mathematician and librarian in Hanover. He wrote to more than a thousand people and founded the academy in Berlin.|Philosoph, Mathematiker und Bibliothekar in Hannover. Er schrieb an mehr als tausend Menschen und gründete die Akademie in Berlin.
+@bayle|Q214816|Pierre Bayle||1647|1706|Huguenot refugee in Rotterdam. His Dictionary doubted almost everything and stood in every philosopher’s library.|Hugenottischer Flüchtling in Rotterdam. Sein Wörterbuch bezweifelte fast alles und stand in jeder Philosophenbibliothek.
+@thomasius|Q57501|Christian Thomasius||1655|1728|Lawyer who lectured in German instead of Latin and fought the witch trials and torture. The university of Halle grew around him.|Jurist, der auf Deutsch statt auf Latein lehrte und gegen Hexenprozesse und Folter stritt. Um ihn wuchs die Universität Halle.
+@wolff|Q76510|Christian Wolff||1679|1754|The teacher of the German Enlightenment. He put philosophy into clear German words and lost his chair for praising Confucius.|Der Lehrer der deutschen Aufklärung. Er brachte die Philosophie in klare deutsche Wörter und verlor seine Professur, weil er Konfuzius lobte.
+@gottsched|Q76442|Johann Christoph Gottsched||1700|1766|Professor in Leipzig who gave German literature and the stage strict rules after the French model.|Professor in Leipzig, der deutscher Dichtung und Bühne strenge Regeln nach französischem Vorbild gab.
+@gottschedin|Q65863|Luise Adelgunde Gottsched||1713|1762|Writer of comedies and translator of the Spectator, Bayle and much else. Her husband called her his helper; posterity thinks her the better writer.|Lustspieldichterin und Übersetzerin des Spectator, Bayles und vieler anderer. Ihr Mann nannte sie seine Gehilfin; die Nachwelt hält sie für die bessere Autorin.
+@reimarus|Q706888|Hermann Samuel Reimarus||1694|1768|Teacher of Hebrew in Hamburg. In secret he wrote the sharpest criticism of the Bible of his time.|Lehrer für Hebräisch in Hamburg. Im Geheimen schrieb er die schärfste Bibelkritik seiner Zeit.
+@nicolai|Q215853|Friedrich Nicolai||1733|1811|Bookseller and publisher in Berlin. His journals reviewed tens of thousands of new books for readers all over Germany.|Buchhändler und Verleger in Berlin. Seine Zeitschriften besprachen Zehntausende neuer Bücher für Leser in ganz Deutschland.
+@winckelmann|Q57280|Johann Joachim Winckelmann||1717|1768|Shoemaker’s son who taught Europe to see Greek art and founded its history.|Schustersohn, der Europa lehrte, griechische Kunst zu sehen, und ihre Geschichte begründete.
+@basedow|Q60247|Johann Bernhard Basedow||1724|1790|Reformer of schools. At his Philanthropin in Dessau children learned by play, sport and seeing, without beating.|Schulreformer. In seinem Philanthropin in Dessau lernten Kinder durch Spiel, Sport und Anschauung, ohne Prügel.
+@dohm|Q214983|Christian Wilhelm Dohm||1751|1820|Prussian official who demanded in 1781 that Jews should have the same rights as all citizens.|Preußischer Beamter, der 1781 für Juden dieselben Rechte wie für alle Bürger forderte.
+@maimon|Q465763|Salomon Maimon||1753|1800|Philosopher from a village in Lithuania who came to Berlin as a beggar. Kant said nobody had understood him so well.|Philosoph aus einem Dorf in Litauen, der als Bettler nach Berlin kam. Kant sagte, keiner habe ihn so gut verstanden.
+@erxleben|Q62931|Dorothea Erxleben||1715|1762|Physician in Quedlinburg, mother and stepmother of nine children and in 1754 the first woman in Germany with a doctorate in medicine.|Ärztin in Quedlinburg, Mutter und Stiefmutter von neun Kindern und 1754 die erste promovierte Ärztin Deutschlands.
+@sonnenfels|Q215122|Joseph von Sonnenfels||1733|1817|Professor in Vienna and adviser of the government. He fought torture until Maria Theresa abolished it.|Professor in Wien und Berater der Regierung. Er stritt gegen die Folter, bis Maria Theresia sie abschaffte.
+@amo|Q595486|Anton Wilhelm Amo||1703|1753|Philosopher from the Gold Coast, given to a German duke as a child. He taught at three universities. His years of birth and death are uncertain.|Philosoph von der Goldküste, als Kind einem deutschen Herzog geschenkt. Er lehrte an drei Universitäten. Geburts- und Todesjahr sind unsicher.
+@pestalozzi|Q105428|Johann Heinrich Pestalozzi||1746|1827|Swiss teacher of poor children and orphans. Head, heart and hand should learn together.|Schweizer Lehrer armer Kinder und Waisen. Kopf, Herz und Hand sollten gemeinsam lernen.
+@frederick|Q33550|Frederick II of Prussia|Friedrich II. von Preußen|1712|1786|King, flautist and author in French. He curbed torture and let everyone believe as they liked, but shared power with nobody.|König, Flötist und Autor auf Französisch. Er drängte die Folter zurück und ließ jeden glauben, was er wollte, teilte die Macht aber mit niemandem.
+@joseph2|Q76555|Joseph II||1741|1790|Emperor who wanted to turn the Habsburg lands into a state of reason by decree: tolerance, free peasants, fewer monasteries.|Kaiser, der die habsburgischen Länder per Erlass zum Staat der Vernunft machen wollte: Toleranz, freie Bauern, weniger Klöster.
+@montesquieu|Q15975|Montesquieu||1689|1755|Judge and wine grower from Bordeaux. In The Spirit of the Laws he explained why powers must check each other.|Richter und Winzer aus Bordeaux. Im Geist der Gesetze erklärte er, warum Gewalten einander in Schach halten müssen.
+@voltaire|Q9068|Voltaire||1694|1778|The most famous writer of the age: plays, histories, Candide and thousands of letters. He fought for victims of injustice until his death.|Der berühmteste Schriftsteller der Zeit: Dramen, Geschichtswerke, Candide und Tausende Briefe. Bis zum Tod stritt er für Opfer der Justiz.
+@chatelet|Q7286|Émilie du Châtelet||1706|1749|Mathematician and philosopher. Her French translation of Newton’s Principia, with commentary, became the standard one.|Mathematikerin und Philosophin. Ihre kommentierte französische Übersetzung von Newtons Principia wurde maßgeblich.
+@diderot|Q448|Denis Diderot||1713|1784|Cutler’s son from Langres and for twenty years the driving force of the Encyclopédie.|Sohn eines Messerschmieds aus Langres und zwanzig Jahre lang die treibende Kraft der Encyclopédie.
+@dalembert|Q153232|Jean Le Rond d’Alembert||1717|1783|Mathematician, left as a baby on the steps of a church in Paris. He edited the Encyclopédie with Diderot and wrote its preface.|Mathematiker, als Säugling auf den Stufen einer Pariser Kirche ausgesetzt. Er gab mit Diderot die Encyclopédie heraus und schrieb ihr Vorwort.
+@rousseau|Q6527|Jean-Jacques Rousseau||1712|1778|Watchmaker’s son from Geneva. He doubted that progress makes people better, and fell out with nearly everyone.|Uhrmachersohn aus Genf. Er bezweifelte, dass Fortschritt die Menschen besser macht, und überwarf sich mit fast allen.
+@buffon|Q229264|Georges-Louis de Buffon||1707|1788|Keeper of the king’s garden in Paris. His Natural History was read like a novel.|Leiter des königlichen Gartens in Paris. Seine Naturgeschichte las man wie einen Roman.
+@helvetius|Q190302|Claude-Adrien Helvétius||1715|1771|Rich tax farmer and host. His book On the Mind was burned in Paris in 1759.|Reicher Steuerpächter und Gastgeber. Sein Buch Vom Geist wurde 1759 in Paris verbrannt.
+@holbach|Q7104|Paul-Henri Thiry d’Holbach||1723|1789|Baron from the Palatinate. At his table in Paris atheists could speak freely, and under false names he printed against religion.|Baron aus der Pfalz. An seinem Pariser Tisch durften Atheisten frei reden, und unter falschen Namen druckte er gegen die Religion.
+@geoffrin|Q269865|Marie-Thérèse Geoffrin||1699|1777|Hostess of the best-run salon in Paris: artists on Mondays, writers on Wednesdays.|Gastgeberin des bestgeführten Salons in Paris: montags Künstler, mittwochs Schriftsteller.
+@lespinasse|Q450354|Julie de Lespinasse||1732|1776|Hostess of the encyclopédistes and friend of d’Alembert. Her love letters are still read.|Gastgeberin der Enzyklopädisten und Freundin d’Alemberts. Ihre Liebesbriefe werden noch heute gelesen.
+@condorcet|Q201477|Nicolas de Condorcet||1743|1794|Mathematician who demanded equal rights for women, Jews and Black people. He died in a prison of the Revolution.|Mathematiker, der gleiche Rechte für Frauen, Juden und Schwarze forderte. Er starb in einem Gefängnis der Revolution.
+@lavoisier|Q39607|Antoine Lavoisier||1743|1794|Founder of modern chemistry and tax farmer. The second cost him his head.|Begründer der modernen Chemie und Steuerpächter. Das zweite kostete ihn den Kopf.
+@marielavoisier|Q7229|Marie-Anne Lavoisier||1758|1836|She drew, translated and kept the records in the laboratory of her husband Antoine.|Sie zeichnete, übersetzte und führte Protokoll im Labor ihres Mannes Antoine.
+@turgot|Q221303|Anne Robert Jacques Turgot||1727|1781|Economist and minister of Louis XVI. His reforms failed after twenty months.|Ökonom und Minister Ludwigs XVI. Seine Reformen scheiterten nach zwanzig Monaten.
+@gouges|Q206972|Olympe de Gouges||1748|1793|Playwright from Montauban. She wrote against slavery and demanded for women what the Revolution gave to men.|Dramatikerin aus Montauban. Sie schrieb gegen die Sklaverei und forderte für Frauen, was die Revolution den Männern gab.
+@grimm|Q61852|Friedrich Melchior Grimm||1723|1807|German in Paris whose handwritten newsletter told Europe’s princes what the city read and thought.|Deutscher in Paris, dessen handgeschriebener Nachrichtenbrief Europas Fürsten erzählte, was die Stadt las und dachte.
+@lamettrie|Q7068|Julien Offray de La Mettrie||1709|1751|Army doctor who described man as a machine. Even the Dutch drove him out; Frederick II took him in.|Militärarzt, der den Menschen als Maschine beschrieb. Selbst die Niederländer vertrieben ihn; Friedrich II. nahm ihn auf.
+@maupertuis|Q164374|Pierre Louis Maupertuis||1698|1759|Mathematician who measured in Lapland that the Earth is flattened. Later he led the academy in Berlin.|Mathematiker, der in Lappland maß, dass die Erde abgeplattet ist. Später leitete er die Akademie in Berlin.
+@hume|Q37160|David Hume||1711|1776|Philosopher and historian of Edinburgh. His doubts about cause and effect woke Kant from his dogmatic slumber.|Philosoph und Historiker in Edinburgh. Seine Zweifel an Ursache und Wirkung weckten Kant aus dem dogmatischen Schlummer.
+@smith|Q9381|Adam Smith||1723|1790|Moral philosopher and founder of economics, famous for absent-mindedness.|Moralphilosoph und Begründer der Wirtschaftswissenschaft, berühmt für seine Zerstreutheit.
+@gibbon|Q161841|Edward Gibbon||1737|1794|Historian of the decline and fall of the Roman Empire.|Historiker des Niedergangs und Falls des Römischen Reiches.
+@priestley|Q159636|Joseph Priestley||1733|1804|Minister, chemist and friend of revolutions. He found oxygen, and a mob burned his house.|Prediger, Chemiker und Freund der Revolutionen. Er fand den Sauerstoff, und eine Menge brannte sein Haus nieder.
+@wollstonecraft|Q101638|Mary Wollstonecraft||1759|1797|Teacher and writer. In 1792 she demanded the same education for girls and boys.|Lehrerin und Schriftstellerin. 1792 forderte sie für Mädchen und Jungen dieselbe Bildung.
+@erasmusdarwin|Q234050|Erasmus Darwin||1731|1802|Physician, inventor and poet of plants, founder of the Lunar Society and grandfather of Charles Darwin.|Arzt, Erfinder und Dichter der Pflanzen, Gründer der Lunar Society und Großvater von Charles Darwin.
+@montagu|Q235121|Lady Mary Wortley Montagu||1689|1762|Letter writer who saw inoculation against smallpox in Turkey and brought it to England.|Briefschreiberin, die in der Türkei die Impfung mit Pocken kennenlernte und nach England brachte.
+@equiano|Q379887|Olaudah Equiano||1745|1797|Sailor who bought himself out of slavery. The story of his life became a weapon against the slave trade.|Seemann, der sich aus der Sklaverei freikaufte. Seine Lebensgeschichte wurde zur Waffe gegen den Sklavenhandel.
+@herschel|Q14277|William Herschel|Wilhelm Herschel|1738|1822|Musician from Hanover who built telescopes in Bath and discovered the planet Uranus.|Musiker aus Hannover, der in Bath Teleskope baute und den Planeten Uranus entdeckte.
+@carolineherschel|Q76948|Caroline Herschel||1750|1848|Singer, then astronomer. She found eight comets and was paid by the king for her science.|Sängerin, dann Astronomin. Sie fand acht Kometen und wurde vom König für ihre Wissenschaft bezahlt.
+@euler|Q7604|Leonhard Euler||1707|1783|The most productive mathematician of all, in Petersburg and Berlin. He went on working when he was blind.|Der produktivste Mathematiker überhaupt, in Petersburg und Berlin. Auch blind arbeitete er weiter.
+@haller|Q123225|Albrecht von Haller||1708|1777|Physician, botanist and poet of the Alps. He made Göttingen famous.|Arzt, Botaniker und Dichter der Alpen. Er machte Göttingen berühmt.
+@linnaeus|Q1043|Carl Linnaeus|Carl von Linné|1707|1778|Botanist in Uppsala who gave every plant and animal two Latin names.|Botaniker in Uppsala, der jeder Pflanze und jedem Tier zwei lateinische Namen gab.
+@lomonosov|Q58720|Mikhail Lomonosov|Michail Lomonossow|1711|1765|Fisherman’s son from the White Sea, chemist, poet and founder of Moscow University.|Fischersohn vom Weißen Meer, Chemiker, Dichter und Mitgründer der Moskauer Universität.
+@catherine|Q36450|Catherine II of Russia|Katharina II. von Russland|1729|1796|German princess who seized the Russian throne. She wrote to Voltaire and paid Diderot, but serfdom grew under her.|Deutsche Prinzessin, die sich den russischen Thron nahm. Sie schrieb Voltaire und bezahlte Diderot, doch die Leibeigenschaft wuchs unter ihr.
+@dashkova|Q235611|Yekaterina Dashkova|Jekaterina Daschkowa|1743|1810|Princess who helped Catherine to the throne and became the first woman to direct an academy of sciences.|Fürstin, die Katharina auf den Thron half und als erste Frau eine Akademie der Wissenschaften leitete.
+@radishchev|Q217470|Alexander Radishchev|Alexander Radischtschew|1749|1802|Customs officer who described the misery of the serfs and was sent to Siberia for it.|Zollbeamter, der das Elend der Leibeigenen beschrieb und dafür nach Sibirien kam.
+@holberg|Q216692|Ludvig Holberg||1684|1754|Norwegian in Copenhagen, historian and father of the Danish comedy.|Norweger in Kopenhagen, Historiker und Vater der dänischen Komödie.
+@struensee|Q61879|Johann Friedrich Struensee||1737|1772|Physician of the Danish king. For sixteen months he ruled in his place and issued well over a thousand orders.|Leibarzt des dänischen Königs. Sechzehn Monate regierte er an dessen Stelle und erließ weit über tausend Verordnungen.
+@beccaria|Q223723|Cesare Beccaria||1738|1794|Milanese marquis whose small book turned Europe against torture and the death penalty.|Mailänder Marchese, dessen schmales Buch Europa gegen Folter und Todesstrafe aufbrachte.
+@verri|Q550318|Pietro Verri||1728|1797|Economist in Milan and host of the Academy of Fists, whose journal was called The Coffee House.|Ökonom in Mailand und Gastgeber der Akademie der Fäuste, deren Zeitschrift Das Kaffeehaus hieß.
+@vico|Q178709|Giambattista Vico||1668|1744|Professor of rhetoric in Naples. He held that people can truly know what they made themselves: history.|Professor für Rhetorik in Neapel. Er meinte, wirklich erkennen könne der Mensch, was er selbst gemacht hat: die Geschichte.
+@bassi|Q541652|Laura Bassi||1711|1778|Physicist in Bologna, the first woman with a paid chair at a university.|Physikerin in Bologna, die erste Frau mit bezahlter Professur an einer Universität.
+@agnesi|Q200392|Maria Gaetana Agnesi||1718|1799|Mathematician in Milan. She wrote a clear textbook of analysis, then gave her life to the poor.|Mathematikerin in Mailand. Sie schrieb ein klares Lehrbuch der Analysis und widmete sich dann den Armen.
+@pombal|Q319511|Marquis of Pombal|Marquês de Pombal|1699|1782|Portugal’s minister. He rebuilt Lisbon, expelled the Jesuits and ruled with an iron hand.|Portugals Minister. Er baute Lissabon wieder auf, vertrieb die Jesuiten und regierte mit eiserner Hand.
+@jovellanos|Q282498|Gaspar Melchor de Jovellanos||1744|1811|Spanish judge, poet and reformer who spent seven years as a prisoner.|Spanischer Richter, Dichter und Reformer, der sieben Jahre gefangen saß.
+@franklin|Q34969|Benjamin Franklin||1706|1790|Printer, physicist and diplomat. He tamed lightning, and Paris adored him.|Drucker, Physiker und Diplomat. Er zähmte den Blitz, und Paris vergötterte ihn.
+@jefferson|Q11812|Thomas Jefferson||1743|1826|Author of the Declaration of Independence and third president. He called all men equal and kept slaves all his life.|Verfasser der Unabhängigkeitserklärung und dritter Präsident. Er nannte alle Menschen gleich und hielt lebenslang Sklaven.
+@paine|Q126462|Thomas Paine||1737|1809|English corset maker who wrote for two revolutions: Common Sense in America, Rights of Man for France.|Englischer Korsettmacher, der für zwei Revolutionen schrieb: Common Sense in Amerika, Die Rechte des Menschen für Frankreich.
+@wheatley|Q257911|Phillis Wheatley||1753|1784|Poet, brought from West Africa to Boston as a child and enslaved. Her poems appeared in London in 1773.|Dichterin, als Kind aus Westafrika nach Boston verschleppt und versklavt. Ihre Gedichte erschienen 1773 in London.
+live newton v Newton | Cambridge 1661-1696; London 1696-1727
+live locke v Locke | Oxford 1652-1667; London 1667-1675; Amsterdam 1683-1688; London 1689-1691; Oates 1691-1704
+live leibniz v Leibniz | Leipzig 1646-1666; Mainz 1668-1672; Paris 1672-1676; Hanover 1676-1716
+live bayle v Bayle | Sedan 1675-1681; Rotterdam 1681-1706
+live thomasius v Thomasius | Leipzig 1655-1690; Halle 1690-1728
+live wolff a Wolff | Breslau 1679-1699; Jena 1699-1702; Leipzig 1702-1706; Halle 1707-1723; Marburg 1723-1740; Halle 1740-1754
+live gottsched a Gottsched | Konigsberg 1714-1724; Leipzig 1724-1766
+live gottschedin a Luise Gottsched | Danzig 1713-1735; Leipzig 1735-1762
+live reimarus a Reimarus | Hamburg 1694-1714; Jena 1714-1716; Wittenberg 1716-1723; Wismar 1723-1728; Hamburg 1728-1768
+live lessing a Lessing | Meissen 1741-1746; Leipzig 1746-1748; Berlin 1748-1760; Breslau 1760-1765; Berlin 1765-1767; Hamburg 1767-1770; Wolfenbuettel 1770-1781
+live mendelssohn a Mendelssohn | Dessau 1729-1743; Berlin 1743-1786
+live kant a Kant | Konigsberg 1724-1804
+live nicolai a Nicolai | Berlin 1733-1749; FrankfurtOder 1749-1752; Berlin 1752-1811
+live lichtenberg a Lichtenberg | Goettingen 1763-1799
+live wieland a Wieland | Biberach 1736-1747; Zurich 1752-1759; Biberach 1760-1769; Erfurt 1769-1772; Weimar 1772-1797; Ossmannstedt 1797-1803; Weimar 1803-1813
+live herder a Herder | Konigsberg 1762-1764; Riga 1764-1769; Strasbourg 1770-1771; Bueckeburg 1771-1776; Weimar 1776-1803
+live moritz a Moritz | Berlin 1778-1786; Rome 1786-1788; Weimar 1788-1789; Berlin 1789-1793
+live laroche a Sophie La Roche | Biberach 1761-1768; Ehrenbreitstein 1771-1780; Speyer 1780-1786; Offenbach 1786-1807
+live winckelmann a Winckelmann | Stendal 1717-1735; Noethnitz 1748-1754; Dresden 1754-1755; Rome 1755-1768
+live basedow a Basedow | Hamburg 1724-1746; Leipzig 1746-1748; Soroe 1753-1761; Altona 1761-1771; Dessau 1771-1778
+live dohm a Dohm | Kassel 1776-1779; Berlin 1779-1786
+live maimon a Maimon | Berlin 1780-1783; Altona 1783-1785; Breslau 1785-1786; Berlin 1786-1795; Siegersdorf 1795-1800
+live erxleben a Erxleben | Quedlinburg 1715-1762
+live sonnenfels a Sonnenfels | Vienna 1763-1817
+live amo a Amo | Wolfenbuettel 1707-1727; Halle 1727-1730; Wittenberg 1730-1736; Halle 1736-1739; Jena 1740-1746; Shama 1747-1753
+live forster a Forster | Kassel 1779-1784; Vilnius 1784-1787; Mainz 1788-1793; Paris 1793-1794
+live lavater a Lavater | Zurich 1741-1801
+live pestalozzi a Pestalozzi | Zurich 1746-1768; Neuhof 1769-1798; Stans 1798-1799; Burgdorf 1799-1804; Yverdon 1804-1825; Neuhof 1825-1827
+live frederick a Frederick II~Friedrich II. | Berlin 1712-1736; Rheinsberg 1736-1740; Potsdam 1747-1786
+live joseph2 a Joseph II | Vienna 1741-1790
+live montesquieu f Montesquieu | LaBrede 1689-1728; London 1729-1731; LaBrede 1731-1755
+live voltaire f Voltaire | Paris 1694-1726; London 1726-1728; Paris 1729-1734; Cirey 1734-1749; Potsdam 1750-1753; Geneva 1755-1758; Ferney 1759-1778
+live chatelet f Du Châtelet | Paris 1706-1725; Cirey 1734-1749
+live diderot f Diderot | Langres 1713-1728; Paris 1729-1773; Petersburg 1773-1774; Paris 1774-1784
+live dalembert f D’Alembert | Paris 1717-1783
+live rousseau f Rousseau | Geneva 1712-1728; Chambery 1731-1740; Paris 1744-1756; Montmorency 1756-1762; Motiers 1762-1765; Wootton 1766-1767; Paris 1770-1778
+live buffon f Buffon | Montbard 1707-1739; Paris 1739-1788
+live helvetius f Helvétius | Paris 1715-1771
+live holbach f Holbach | Leiden 1744-1748; Paris 1749-1789
+live geoffrin f Mme Geoffrin | Paris 1699-1777
+live lespinasse f Lespinasse | Paris 1754-1776
+live condorcet f Condorcet | Paris 1770-1794
+live lavoisier f Lavoisier | Paris 1743-1794
+live marielavoisier f Mme Lavoisier | Paris 1771-1836
+live turgot f Turgot | Paris 1727-1761; Limoges 1761-1774; Paris 1774-1781
+live gouges f De Gouges | Montauban 1748-1770; Paris 1770-1793
+live grimm f Grimm | Regensburg 1723-1742; Leipzig 1742-1745; Paris 1749-1792
+live lamettrie f La Mettrie | SaintMalo 1734-1742; Paris 1742-1743; Leiden 1747-1748; Potsdam 1748-1751
+live maupertuis f Maupertuis | SaintMalo 1698-1714; Paris 1723-1745; Berlin 1745-1756; Basel 1758-1759
+live euler r Euler | Basel 1707-1727; Petersburg 1727-1741; Berlin 1741-1766; Petersburg 1766-1783
+live haller a Haller | Bern 1708-1723; Tuebingen 1723-1725; Leiden 1725-1727; Bern 1729-1736; Goettingen 1736-1753; Bern 1753-1777
+live hume b Hume | Edinburgh 1711-1734; LaFleche 1735-1737; Edinburgh 1751-1763; Paris 1763-1766; London 1767-1769; Edinburgh 1769-1776
+live smith b Smith | Glasgow 1737-1740; Oxford 1740-1746; Edinburgh 1748-1751; Glasgow 1751-1764; Toulouse 1764-1765; Paris 1766; Kirkcaldy 1767-1773; London 1773-1776; Kirkcaldy 1776-1778; Edinburgh 1778-1790
+live gibbon b Gibbon | Lausanne 1753-1758; London 1772-1783; Lausanne 1783-1793
+live priestley b Priestley | Leeds 1767-1773; Calne 1773-1780; Birmingham 1780-1791; London 1791-1794; Northumberland 1794-1804
+live wollstonecraft b Wollstonecraft | London 1784-1786; London 1787-1792; Paris 1792-1795; London 1795-1797
+live erasmusdarwin b E. Darwin | Lichfield 1756-1781; Derby 1783-1802
+live montagu b Lady Montagu | London 1712-1716; Istanbul 1717-1718; London 1718-1739; London 1762
+live equiano b Equiano | Montserrat 1763-1766; London 1777-1797
+live herschel b W. Herschel | Hanover 1738-1757; Bath 1766-1782; Slough 1782-1822
+live carolineherschel b C. Herschel | Hanover 1750-1772; Bath 1772-1782; Slough 1782-1822; Hanover 1822-1848
+live linnaeus r Linnaeus~Linné | Uppsala 1728-1735; Haarlem 1735-1738; Stockholm 1738-1741; Uppsala 1741-1778
+live lomonosov r Lomonosov~Lomonossow | Moscow 1731-1736; Marburg 1736-1739; Freiberg 1739-1740; Petersburg 1741-1765
+live catherine r Catherine II~Katharina II. | Stettin 1729-1744; Petersburg 1744-1796
+live dashkova r Dashkova~Daschkowa | Petersburg 1743-1769; Edinburgh 1776-1779; Petersburg 1782-1794
+live radishchev r Radishchev~Radischtschew | Leipzig 1767-1771; Petersburg 1771-1790; Ilimsk 1792-1797; Petersburg 1801-1802
+live holberg r Holberg | Bergen 1684-1702; Copenhagen 1718-1754
+live struensee r Struensee | Halle 1737-1757; Altona 1758-1768; Copenhagen 1769-1772
+live beccaria r Beccaria | Milan 1738-1794
+live verri r Verri | Milan 1728-1759; Vienna 1760; Milan 1761-1797
+live vico r Vico | Naples 1668-1744
+live bassi r Bassi | Bologna 1711-1778
+live agnesi r Agnesi | Milan 1718-1799
+live pombal r Pombal | London 1738-1743; Vienna 1745-1749; Lisbon 1750-1777; Pombal 1777-1782
+live jovellanos r Jovellanos | Sevilla 1768-1778; Madrid 1778-1790; Gijon 1790-1801; Palma 1801-1808
+live franklin m Franklin | Boston 1706-1723; Philadelphia 1726-1757; London 1757-1762; London 1764-1775; Paris 1776-1785; Philadelphia 1785-1790
+live jefferson m Jefferson | Monticello 1770-1784; Paris 1784-1789; Philadelphia 1790-1793; Washington 1801-1809; Monticello 1809-1826
+live paine m Paine | Philadelphia 1774-1787; Paris 1792-1802; NewYork 1802-1809
+live wheatley m Wheatley | Boston 1761-1784
+meet 1687 Thomasius lectures in German | thomasius
+meet 1689 Locke's Two Treatises of Government | locke
+meet 1697 Bayle’s Dictionary | bayle
+meet 1700 Leibniz founds the academy in Berlin | leibniz
+meet 1701 Thomasius against the witch trials | thomasius
+meet 1704 Newton’s Opticks | newton
+meet 1717 Lady Montagu sees smallpox beaten | montagu
+meet 1722 Holberg’s comedies in Danish | holberg
+meet 1723 Wolff must leave Prussia | wolff
+meet 1723 Franklin arrives with three rolls | franklin
+meet 1726 Voltaire goes to England | voltaire
+meet 1727 Franklin’s club of improvement | franklin
+meet 1728 Haller travels through the Alps | haller
+meet 1729 Montesquieu studies England | montesquieu
+meet 1730 Gottsched gives poetry its rules | gottsched gottschedin
+meet 1732 Laura Bassi becomes a professor | bassi
+meet 1732 Linnaeus sets out for Lapland | linnaeus
+meet 1734 Voltaire's Philosophical Letters | voltaire
+meet 1734 Anton Wilhelm Amo becomes a doctor | amo
+meet 1734 Voltaire and Émilie du Châtelet at Cirey | voltaire chatelet
+meet 1736 Maupertuis measures the Earth in Lapland | maupertuis
+meet 1736 Lomonosov studies with Wolff | lomonosov wolff
+meet 1737 Madame Geoffrin opens her salon | geoffrin
+meet 1739 Hume’s Treatise of Human Nature | hume
+meet 1739 Buffon takes over the king’s garden | buffon
+meet 1740 Frederick II curbs torture | frederick wolff
+meet 1741 Euler comes to Berlin | euler frederick
+meet 1744 Vico’s last New Science | vico
+meet 1747 Man, a machine | lamettrie
+meet 1748 Montesquieu’s Spirit of the Laws | montesquieu
+meet 1748 Agnesi’s textbook of analysis | agnesi
+meet 1749 Lessing’s play The Jews | lessing
+meet 1749 Diderot is imprisoned at Vincennes | diderot rousseau
+meet 1749 Émilie du Châtelet finishes Newton | chatelet
+meet 1750 Voltaire at the king’s table | voltaire frederick lamettrie maupertuis
+meet 1751 First volume of the Encyclopédie | diderot dalembert
+meet 1753 Grimm’s secret newsletter | grimm
+meet 1753 Voltaire is arrested in Frankfurt | voltaire frederick
+meet 1754 Dorothea Erxleben, doctor of medicine | erxleben
+meet 1754 Lessing meets Moses Mendelssohn | lessing mendelssohn
+meet 1755 Rousseau on inequality | rousseau voltaire
+meet 1755 Winckelmann on imitating Greek art | winckelmann
+meet 1755 Moscow University founded | lomonosov
+meet 1759 The Encyclopédie is banned | diderot dalembert helvetius
+meet 1759 Letters on the newest literature | lessing mendelssohn nicolai
+meet 1759 Voltaire's Candide | voltaire
+meet 1759 Portugal expels the Jesuits | pombal
+meet 1762 Princess Dashkova rides with Catherine | catherine dashkova
+meet 1762 Rousseau on the run | rousseau frederick
+meet 1762 Herder studies with Kant | herder kant
+meet 1763 Mendelssohn wins, Kant comes second | mendelssohn kant
+meet 1764 The Coffee House of Milan | verri beccaria
+meet 1764 Beccaria's On Crimes and Punishments | beccaria
+meet 1764 Gibbon’s idea on the Capitol | gibbon
+meet 1764 Adam Smith is bored in Toulouse | smith turgot
+meet 1764 Mademoiselle de Lespinasse opens her salon | lespinasse dalembert
+meet 1765 Voltaire clears the name of Calas | voltaire
+meet 1766 Hume brings Rousseau to England | hume rousseau
+meet 1766 The Lunar Society | erasmusdarwin priestley
+meet 1766 Beccaria and Verri in Paris | beccaria dalembert holbach diderot
+meet 1766 Madame Geoffrin visits her king | geoffrin joseph2
+meet 1767 Mendelssohn’s Phaedon | mendelssohn
+meet 1768 Winckelmann is murdered | winckelmann
+meet 1768 Reimarus dies with a secret | reimarus
+meet 1769 Lavater demands that Mendelssohn convert | lavater mendelssohn
+meet 1770 Herder visits Lessing | herder lessing
+meet 1770 Struensee frees the press | struensee
+meet 1770 Holbach’s System of Nature | holbach
+meet 1771 Sophie von La Roche opens her house | laroche wieland
+meet 1772 Pombal reforms the university | pombal
+meet 1773 The poems of Phillis Wheatley | wheatley
+meet 1773 Diderot and the empress | diderot catherine grimm
+meet 1774 Basedow opens the Philanthropin | basedow
+meet 1774 Turgot becomes minister | turgot condorcet
+meet 1774 Priestley dines with Lavoisier | priestley lavoisier marielavoisier
+meet 1774 Lessing publishes the Fragments | lessing
+meet 1776 Austria abolishes torture | sonnenfels joseph2
+meet 1776 Declaration of Independence | jefferson franklin
+meet 1776 Adam Smith's Wealth of Nations | smith
+meet 1776 Thomas Paine’s Common Sense | paine
+meet 1776 David Hume dies cheerfully | hume smith
+meet 1776 Franklin conquers Paris | franklin
+meet 1778 Voltaire’s triumph and death | voltaire franklin
+meet 1779 Lessing’s Nathan the Wise | lessing
+meet 1780 Lichtenberg’s lightning rod | lichtenberg
+meet 1781 William Herschel identifies Uranus | herschel carolineherschel
+meet 1781 Kant's Critique of Pure Reason | kant
+meet 1781 Joseph II grants toleration | joseph2
+meet 1781 Dohm demands equal rights for Jews | dohm mendelssohn nicolai
+meet 1782 Maimon meets Mendelssohn | maimon mendelssohn
+meet 1783 Princess Dashkova directs the academy | dashkova euler catherine
+meet 1783 Mendelssohn’s Jerusalem | mendelssohn kant
+meet 1784 What is Enlightenment? | kant mendelssohn
+meet 1786 Death of Mendelssohn | mendelssohn
+meet 1786 Caroline Herschel finds a comet | carolineherschel
+meet 1786 Goethe and Moritz in Rome | moritz
+meet 1787 Jefferson, Lafayette and the philosophers | jefferson condorcet
+meet 1789 Lavoisier’s new chemistry | lavoisier marielavoisier
+meet 1789 Olaudah Equiano tells his life | equiano
+meet 1790 Radishchev’s Journey | radishchev catherine
+meet 1790 Maimon corrects Kant | maimon kant
+meet 1791 A mob burns Priestley’s house | priestley
+meet 1791 Olympe de Gouges claims rights for women | gouges
+meet 1791 Paine, Wollstonecraft and Godwin at dinner | paine wollstonecraft
+meet 1792 Wollstonecraft's Vindication of the Rights of Woman | wollstonecraft
+meet 1792 Goethe’s evenings at Forster’s house | forster
+meet 1793 Olympe de Gouges and Madame Roland are executed | gouges
+meet 1794 Condorcet writes of progress and dies | condorcet
+meet 1794 Lavoisier is executed | lavoisier
+meet 1795 Kant’s Perpetual Peace | kant
+meet 1798 Pestalozzi and the orphans of Stans | pestalozzi
+meet 1801 Jovellanos is locked up | jovellanos
+meet 1804 Death of Kant | kant

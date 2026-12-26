@@ -82,6 +82,13 @@ A ship has a folder there with four files:
 - She has open rails. `over` draws them, `open` on a battery draws a gun without a port.
 - Not on any draught: the stern from behind, places of the ten carriage guns, colours.
 
+### HMS Bounty
+
+- Measured on ZAZ6665 (profile, body plan, waterlines), ZAZ6668 (decks as fitted, November 1787) and ZAZ6666 (racks for the pots, 1790). ZAZ6667 shows a first plan of June 1787 that was changed.
+- The garden is a fixture with its own `long`, `cross` and `plan` drawings, once with plants (April 1789) and once with empty pots.
+- Breadth is 24 ft 10 in on the draught and 24 ft 3 in in Bligh's book. The lines give the smaller figure.
+- Not on the draughts used: the stern from behind, places of the four guns, colours. Most spars follow Steel's rules.
+
 ## The Bismarck
 
 [The special](https://h3pdesign.github.io/MapHistory/#ships?special=bismarck) shows side view (grey or with the Baltic stripes), lengthwise section, a cross-section at any frame, the deck, the armour and turret Anton with shells, plane, propeller and rudder.
