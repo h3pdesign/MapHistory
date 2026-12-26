@@ -125,7 +125,8 @@ function submarine(kit,c,detail){
   }
   if(c.points.ensign){const [a,b]=c.points.ensign;using({colour:grey},()=>spar([a,b-2.75,0],[a,b+.6,0],.035,.03,5))}
   // Guns on deck: place, length of the barrel, 1 forward or -1 aft
-  for(const [p,reach,d=1] of c.guns||[]){const x=X(p),f=top(p);using({kind:0,colour:[.13,.137,.142]},()=>{tube(x,0,.62,.62,f-.05,f+.12,{n:14});tube(x,0,.36,.3,f,f+.85,{n:12});box(x-d*.1,f+.8,0,1.25,.42,.5,.12);spar([x+d*.4,f+1.05,0],[x+d*reach*.55,f+1.09,0],.14,.11);spar([x+d*reach*.55,f+1.09,0],[x+d*reach,f+1.14,0],.09,.07);spar([x-d*1,f+1.02,0],[x+d*.4,f+1.05,0],.17);if(detail)for(const s of [1,-1]){spar([x,f+.95,s*.3],[x-d*.75,f+.75,s*.62],.05);tube(x-d*.3,s*.55,.12,.12,f+.9,f+1.1,{n:8})}})}
+  // Drawn as if they pointed ahead; the shader of src/steelShip.js turns them.
+  for(const [p,reach,back] of c.guns||[]){const d=1,x=X(p),f=top(p);using({kind:0,colour:[.13,.137,.142],mount:[x,0,back?Math.PI:0,2.5]},()=>{tube(x,0,.62,.62,f-.05,f+.12,{n:14});tube(x,0,.36,.3,f,f+.85,{n:12});box(x-d*.1,f+.8,0,1.25,.42,.5,.12);using({kick:reach>3?45:20},()=>{spar([x+d*.4,f+1.05,0],[x+d*reach*.55,f+1.09,0],.14,.11);spar([x+d*reach*.55,f+1.09,0],[x+d*reach,f+1.14,0],.09,.07)});spar([x-d*1,f+1.02,0],[x+d*.4,f+1.05,0],.17);if(detail)for(const s of [1,-1]){spar([x,f+.95,s*.3],[x-d*.75,f+.75,s*.62],.05);tube(x-d*.3,s*.55,.12,.12,f+.9,f+1.1,{n:8})}})}
   // Mine shafts under round lids, those before the tower in a raised casing
   if(c.casing){const [from,to,w,h]=c.casing,a=X(from),b=X(to),low=(x,z)=>[x,top(x/L+.5)-.05,z],up=(x,z)=>[x,top(x/L+.5)+h,z];using({kind:0,colour:grey},()=>{for(const s of [1,-1])face([low(a,s*w),low(b,s*w),up(b-.4,s*w*.9),up(a+1.6,s*w*.9)],null,[0,0,s]);face([low(a,-w),low(a,w),up(a+1.6,w*.9),up(a+1.6,-w*.9)],null,[-.3,1,0]);face([low(b,-w),low(b,w),up(b-.4,w*.9),up(b-.4,-w*.9)],null,[1,0,0]);face([up(a+1.6,-w*.9),up(a+1.6,w*.9),up(b-.4,w*.9),up(b-.4,-w*.9)],null,[0,1,0])})}
   if(detail)using({colour:[.09,.095,.1]},()=>{for(const [from,to,count,out] of c.shafts||[])for(let i=0;i<count;i++)for(const s of out?[1,-1]:[1]){const p=mix(from,to,count>1?i/(count-1):0);tube(X(p),s*out*deck(p),.5,.5,top(p)-.02+(out?0:c.casing?.[3]||0),top(p)+.05+(out?0:c.casing?.[3]||0),{n:14})}})
@@ -140,6 +141,8 @@ const boat=(L,B,deep,high,front,more)=>{
   const c={draw:submarine,small:1,L,B,deep,high,front,form:seven,broad:1,slots:[[.08,.93,.62,.34,.55]],deck:[[0,high]],mounts:[],...more},x=(front-.5)*L,tall=c.form.round?c.tower[2]:1.5+1.85*(c.tall||1),top=high+tall,back=c.garden?c.garden.at(-1)[0]+c.garden.at(-1)[1]*1.25:3.4*(c.wide||1)
   // The hull has its own half breadths of the deck, the name `deck` belongs to the ships
   c.points={height:top+2,deck:high,keel:deep,small:true,german:true,low:true,masts:[[x-1,top+1.6],[x-2,top+1],[x-2,top+1]],flag:1,ensign:c.form.round?[-.445*L,2.65]:[x-back,top+1.45-(c.garden?.at(-1)[3]||0)],staff:[-.445*L,high+1.6],jack:[[x,top],[x,top]],funnels:[]}
+  // The deck guns for steelGuns: 10.5 cm, 8.8 cm and 3.7 cm, told by their length
+  c.decks=(c.guns||[]).map(([p,reach,back])=>({x:(p-.5)*L,z:0,dir:back?Math.PI:0,reach:2.5,cal:reach>4.5?.105:reach>3?.088:.037,light:false,mouths:[[reach,along(c.form.top,p)*high/along(c.form.top,.55)+1.14,0]]}))
   return c
 }
 const garden=(r=1.25,at=5.2)=>[[at,r,r,0,'c20']],flak=(k=1)=>[[6.3*k,2.1*k,1.75*k,0,'twins'],[9.7*k,1.6*k,1.5*k,.75,'c37']],steps=[[5.1,1.8,1.85,0,'twins'],[8.5,1.6,1.6,.85,'c37']]

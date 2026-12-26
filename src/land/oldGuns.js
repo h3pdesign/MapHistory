@@ -102,7 +102,7 @@ export const oldGuns={
     const {at,box,bar,turned,ring,loft}=k,cloth=['#7a4a2c','leather']
     const rocket=()=>{turned([[-.12,0],[-.12,.024],[-.115,.029],[.1,.029],[.125,.016],[.13,0]],iron,{n:22});bar([-1.65,.036,0],[.09,.036,0],.0085,bamboo,.012,10);for(let i=0;i<7;i++)ring([-1.5+i*.22,.036,0],.0115,.0022,bamboo,[0,Math.PI/2,0],10);for(const x of [-.08,-.01,.06])ring([x,.01,0],.034,.0045,cloth,[0,Math.PI/2,0],18)}
     // Launched from a rest pushed into the ground; more lie ready
-    at([.28,.98,0],[0,0,.5],rocket);for(const s of [-1,1])bar([.12,0,s*.18],[.2,.93,s*.01],.012,bamboo);bar([-.42,0,0],[.16,.86,0],.012,bamboo);bar([.1,.93,-.05],[.3,.93,.05],.008,rope)
+    at([.28,.98,0],[0,0,.5],()=>k.flies(()=>{k.muzzle([.13,0,0],.05,'rocket');rocket()}));for(const s of [-1,1])bar([.12,0,s*.18],[.2,.93,s*.01],.012,bamboo);bar([-.42,0,0],[.16,.86,0],.012,bamboo);bar([.1,.93,-.05],[.3,.93,.05],.008,rope)
     for(let i=0;i<5;i++)at([.75,.03+(i>2?.055:0),.42+(i%3)*.085+(i>2?.04:0)],[],rocket);for(const x of [-.6,.3])box([x,.0,.52],[.05,.02,.4],oak)
     return 2.6
   },
@@ -112,16 +112,17 @@ export const oldGuns={
     // A ladder on two legs gave the rocket its direction
     const a=.62,from=[-2.35,.1],to=[1.25,2.65];for(const s of [-1,1]){bar([from[0],from[1],s*.2],[to[0],to[1],s*.2],.032,oak);bar([to[0]-.05,to[1]-.08,s*.2],[1.9,0,s*.62],.036,oak);bar([.2,1.88,s*.2],[-.5,0,s*.7],.028,oak)}
     for(let i=0;i<9;i++){const f=(i+.5)/9;bar([from[0]+(to[0]-from[0])*f,from[1]+(to[1]-from[1])*f,-.2],[from[0]+(to[0]-from[0])*f,from[1]+(to[1]-from[1])*f,.2],.02,oak)}
-    for(const x of [-1.6,.95])box([x,.1+(x+2.35)*.708+.06,0],[.12,.05,.16],iron,[0,0,a]);at([.72,2.38,0],[0,0,a],rocket)
+    for(const x of [-1.6,.95])box([x,.1+(x+2.35)*.708+.06,0],[.12,.05,.16],iron,[0,0,a]);at([.72,2.38,0],[0,0,a],()=>k.flies(()=>{k.muzzle([.6,0,0],.1,'rocket');rocket()}))
     for(let i=0;i<3;i++)at([1.4,.06,1.15+i*.16],[],rocket);return .95
   },
   'us-rodman':({k,p})=>{
     const {at,box,bar,turned,ring}=k,cal=.381,H=2.15
     // Bed of stone with an iron track, the carriage of iron runs back on its rails
     turned([[0,3.1],[.3,3.1],[.32,3.05],[.32,0]],earth,{turn:[0,0,Math.PI/2],n:64});ring([0,.35,0],2.7,.05,steel,[Math.PI/2,0,0],64)
-    for(const s of [-1,1]){p.plate([[2.75,.55],[2.75,.8],[-2.9,1.15],[-2.9,.6]],s*.62,.12,iron);p.plate([[1.05,1.0],[.95,1.28],[.25,H+.08],[-.25,H+.08],[-1.35,1.45],[-1.5,1.13]],s*.6,.1,iron);p.rivets([.9,1.12,s*.66],[-1.35,1.25,s*.66],14);for(const x of [2.5,-2.6])bar([x,.48,s*.45],[x,.48,s*.8],.16,iron,.16,24);bar([0,H,s*.55],[0,H,s*.8],.19,iron,.19,24);p.wheel([.72,1.35,s*.8],.32,iron,{n:6,s,rim:.035,hub:.07})}
+    for(const s of [-1,1]){p.plate([[2.75,.55],[2.75,.8],[-2.9,1.15],[-2.9,.6]],s*.62,.12,iron);for(const x of [2.5,-2.6])bar([x,.48,s*.45],[x,.48,s*.8],.16,iron,.16,24)}
     for(const x of [2.6,1.2,-.4,-2.7])box([x,.75-x*.05,0],[.2,.3,1.2],iron);for(let i=0;i<4;i++)box([-3.1-.02*i,1.05-i*.22,0],[.3,.04,1],iron)
-    at([0,H,0],[0,0,.07],()=>{p.barrel([[-2.02,0],[-2,.2],[-1.9,.42],[-1.7,.56],[-1.35,.62],[-.6,.62],[.2,.56],[1.1,.42],[1.9,.335],[2.7,.32],[2.78,.31]],cal,black,60);for(let i=0;i<5;i++)box([-1.86+i*.0,.0+(i-2)*.07,0],[.36,.02,.09],black)})
+    k.slides(.7,()=>{for(const s of [-1,1]){p.plate([[1.05,1.0],[.95,1.28],[.25,H+.08],[-.25,H+.08],[-1.35,1.45],[-1.5,1.13]],s*.6,.1,iron);p.rivets([.9,1.12,s*.66],[-1.35,1.25,s*.66],14);bar([0,H,s*.55],[0,H,s*.8],.19,iron,.19,24);p.wheel([.72,1.35,s*.8],.32,iron,{n:6,s,rim:.035,hub:.07})}
+    at([0,H,0],[0,0,.07],()=>{p.barrel([[-2.02,0],[-2,.2],[-1.9,.42],[-1.7,.56],[-1.35,.62],[-.6,.62],[.2,.56],[1.1,.42],[1.9,.335],[2.7,.32],[2.78,.31]],cal,black,60);for(let i=0;i<5;i++)box([-1.86+i*.0,.0+(i-2)*.07,0],[.36,.02,.09],black)})})
     p.pile(1.9,3.6,cal*.49,iron,2);return .72
   },
   'gb-pompom':({k,p})=>{
@@ -130,7 +131,7 @@ export const oldGuns={
     turned([[0,.2],[.1,.2],[.14,.1],[.24,.1],[.24,0]],green,{centre:[0,R+.02,0],turn:[0,0,Math.PI/2],n:28});for(const s of [-1,1])box([0,1,s*.12],[.24,.34,.03],green)
     at([0,1.1,0],[0,0,.03],()=>{
       // A Maxim gun grown large: the jacket holds water, a belt of 25 rounds runs through
-      p.barrel([[-.1,0],[-.1,.085],[.92,.085],[.95,.07],[.96,.035],[1.12,.032],[1.13,.045],[1.18,.045]],.037,brass,32);box([-.45,0,0],[.72,.24,.17],green);for(const s of [-1,1])bar([-.84,-.03,s*.05],[-.92,-.03,s*.05],.016,oak);box([-.82,-.03,0],[.03,.12,.16],iron);bar([-.55,.02,-.1],[-.55,.12,-.16],.014,iron)
+      p.barrel([[-.1,0],[-.1,.085],[.92,.085],[.95,.07],[.96,.035],[1.12,.032],[1.13,.045],[1.18,.045]],.037,brass,32,'burst');box([-.45,0,0],[.72,.24,.17],green);for(const s of [-1,1])bar([-.84,-.03,s*.05],[-.92,-.03,s*.05],.016,oak);box([-.82,-.03,0],[.03,.12,.16],iron);bar([-.55,.02,-.1],[-.55,.12,-.16],.014,iron)
       for(let i=0;i<9;i++){const y=-.02-Math.max(0,i-2)*.05,z=.11+Math.min(i,2)*.045+Math.max(0,i-2)*.012;bar([-.36,y,z],[-.24,y,z],.02,brass,.02,12);bar([-.24,y,z],[-.185,y,z],.018,steel,.006,12);box([-.31,y,z],[.05,.052,.05],['#b9ab84','cloth'])}
       bar([-.4,.12,0],[-.4,.2,0],.012,iron)
     })
