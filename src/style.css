@@ -14,6 +14,8 @@
 }
 *{box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root{--lift:45%;--depth:50%}}
+/* Safari would enlarge texts on a phone held sideways. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;overflow:hidden;background:var(--surface)}
 button,input,select{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:550;border-radius:8px;padding:0;transition:background .15s,color .15s}
