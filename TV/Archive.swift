@@ -238,12 +238,33 @@ struct Mooring {
     }
 }
 
+/// Places on a way at given times: a monotone cubic that rests at both ends, passes the other places without a halt and never turns back.
+/// Port of pass() in src/steady.js.
+struct Passage: Sendable {
+    private let knots:[(time:Double,place:Double)],slope:[Double]
+    init(_ knots:[(time:Double,place:Double)]) {
+        self.knots=knots
+        let steep=zip(knots,knots.dropFirst()).map { a,b in (b.place-a.place)/(b.time-a.time) }
+        slope=knots.indices.map { i in i==0 || i==knots.count-1 || steep[i-1]*steep[i]<=0 ? 0:2/(1/steep[i-1]+1/steep[i]) }
+    }
+    func at(_ time:Double)->Double {
+        guard let first=knots.first,let last=knots.last else {return 0}
+        if time<=first.time {return first.place}
+        guard let i=knots.indices.dropFirst().first(where:{ time<=knots[$0].time }) else {return last.place}
+        let a=knots[i-1],b=knots[i],h=b.time-a.time,u=(time-a.time)/h,u2=u*u,u3=u2*u
+        let from=a.place*(2*u3-3*u2+1)+h*slope[i-1]*(u3-2*u2+u),to=b.place*(3*u2-2*u3)+h*slope[i]*(u3-u2)
+        return from+to
+    }
+}
+
 /// Position along a route, with time counted in stops. Port of src/voyage.js.
 struct VoyageTrack: Sendable {
     struct Sample {let location:Position;/** A place somewhat ahead on this leg, for the bow. */let next:Position?;let mode:String;let km:Double;let done:[Leg]}
     let route:Route
     private let distance:[Double]
     private let stopIndex:[Int]
+    /// The legs of one flight follow each other in one movement, without a halt at each stop.
+    private let flights:[Int:Passage]
 
     init?(_ route:Route) {
         self.route=route
@@ -260,13 +281,24 @@ struct VoyageTrack: Sendable {
         }
         guard !found.isEmpty else {return nil}
         stopIndex=found
+        var legs:[Int:Passage]=[:],first=0
+        while first<found.count-1 {
+            var last=first
+            while last<found.count-1,found[last+1]>found[last],route.mode(at:found[last])=="air",route.mode(at:found[last+1]-1)=="air" {last+=1}
+            if last>first {
+                let flight=Passage((first...last).map { k in (Double(k)+(k==first ? 0.22:0),total[found[k]]) })
+                for k in first..<last {legs[k]=flight}
+            }
+            first=max(last,first+1)
+        }
+        flights=legs
     }
     func sample(_ time:Double)->Sample {
         let i=min(max(0,Int(time)),stopIndex.count-1)
         let from=stopIndex[i],to=i+1<stopIndex.count ? stopIndex[i+1]:from
         // Allow time to read on arrival, then ease into and out of each leg.
         let u=max(0,(time-Double(i)-0.22)/0.78)
-        let travelled=distance[from]+(distance[to]-distance[from])*u*u*(3-2*u)
+        let travelled=flights[i].map { min(distance[to],max(distance[from],$0.at(time))) } ?? distance[from]+(distance[to]-distance[from])*u*u*(3-2*u)
         var j=from
         while j<to,distance[j+1]<=travelled {j+=1}
         var location=route.points[j]

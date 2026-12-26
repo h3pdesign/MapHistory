@@ -41,7 +41,7 @@ final class RemoteTests: XCTestCase {
     func testStartPage() {
         let app=launch()
         focus(app.buttons["history"],.down,in:app)
-        for section in ["atelier","expeditions","moon","liners","historians","lineage-rome","lineage-shoguns","orders","science","civilisations","worldwars","raids","battles","maps","ships","genealogy","art","weimar","inventions","research"] {focus(app.buttons[section],.down,in:app)}
+        for section in ["atelier","expeditions","moon","register","liners","aviation","historians","lineage-rome","lineage-shoguns","orders","science","civilisations","worldwars","raids","battles","maps","genealogy","art","weimar","inventions","research"] {focus(app.buttons[section],.down,in:app)}
         focus(app.buttons["genealogy"],.up,in:app)
         snapshot("Start page")
         remote.press(.select)
@@ -1214,6 +1214,72 @@ final class RemoteTests: XCTestCase {
         sleep(1)
         XCTAssertTrue(ship.hasFocus,"The wall does not stand where it was")
     }
+    /// The register also holds tanks, guns and soldiers: a part of it, a unit on her base and one of the same time.
+    func testArmies() {
+        let app=launch("ships")
+        let units=app.buttons["part units"]
+        XCTAssertTrue(units.waitForExistence(timeout:30))
+        focus(app.buttons["part all"],.up,in:app)
+        focus(units,.right,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["hoplite-athens"].waitForExistence(timeout:10))
+        XCTAssertFalse(app.buttons["santamaria"].exists)
+        sleep(1)
+        snapshot("Soldiers")
+        focus(app.buttons["hoplite-athens"],.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["Athenian hoplite"].firstMatch.waitForExistence(timeout:10))
+        let model=app.descendants(matching:.any)["shipModel"]
+        for _ in 0..<20 where model.value as? String != "1" {sleep(1)}
+        XCTAssertEqual(model.value as? String,"1","The model does not stand")
+        sleep(2)
+        snapshot("A unit on its base")
+        focus(app.buttons["near hoplite-sparta"],.down,in:app)
+        snapshot("Of the same time")
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["Spartan hoplite"].firstMatch.waitForExistence(timeout:10))
+    }
+    /// Early aviation: an aircraft to turn, an airline that flew it and the way back.
+    func testAviation() {
+        let app=launch("aviation")
+        let wright=app.buttons["craft wright"]
+        XCTAssertTrue(wright.waitForExistence(timeout:30))
+        sleep(1)
+        snapshot("Aircraft")
+        focus(app.buttons["craft lilienthal"],.down,in:app)
+        focus(wright,.right,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["aviationName"].waitForExistence(timeout:10))
+        let model=app.descendants(matching:.any)["craftModel"]
+        for _ in 0..<20 where model.value as? String != "1" {sleep(1)}
+        XCTAssertEqual(model.value as? String,"1","The model does not stand")
+        sleep(2)
+        snapshot("Wright Flyer")
+        focus(app.buttons["to wright"],.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["firmOnMap"].waitForExistence(timeout:10))
+        remote.press(.menu)
+        let makers=app.buttons["aviation makers"]
+        XCTAssertTrue(makers.waitForExistence(timeout:10))
+        for _ in 0..<3 {remote.press(.up);usleep(400_000)}
+        focus(app.buttons["aviationMap"],.right,in:app)
+        focus(makers,.left,in:app)
+        snapshot("Makers")
+        // The map leads back to the pages.
+        focus(app.buttons["aviationMap"],.right,in:app)
+        remote.press(.select)
+        let map=app.buttons["Map"]
+        XCTAssertTrue(map.waitForExistence(timeout:30))
+        focus(map,.right,in:app)
+        remote.press(.select)
+        let pages=app.buttons["Airlines"].firstMatch
+        XCTAssertTrue(pages.waitForExistence(timeout:30),"The map has no buttons for the pages")
+        focus(pages,.down,in:app)
+        sleep(2)
+        snapshot("Early aviation on the map")
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["firm klm"].waitForExistence(timeout:15),"The map does not open the airlines")
+    }
     /// All models: the aircraft from their group, a model on its own page and the way back to all kinds.
     func testModels() {
         let app=launch("models")
@@ -1227,6 +1293,7 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(plane.waitForExistence(timeout:10))
         sleep(1)
         XCTAssertTrue(plane.hasFocus,"The first of the group does not have the focus")
+        XCTAssertGreaterThan(plane.frame.minY,app.frame.height*0.1,"The first of the group is above the page")
         remote.press(.select)
         XCTAssertTrue(app.staticTexts["Avro Lancaster"].firstMatch.waitForExistence(timeout:20))
         sleep(4)

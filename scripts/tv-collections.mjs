@@ -24,9 +24,13 @@ import {packHistorians} from './tv-historians.mjs'
 import {packCivilisations} from './tv-civilisations.mjs'
 import {packScience} from './tv-science.mjs'
 import {packZeppelins} from './tv-zeppelins.mjs'
+import {packAviation} from './tv-aviation.mjs'
 import {packEngines} from './tv-engines.mjs'
 import {startLiners} from '../src/startLiners.js'
 import {startShipDetails} from '../src/startShipDetails.js'
+import {modelList} from '../src/modelList.js'
+import {startRegister} from '../src/startRegister.js'
+import {landFacts,landModels,landPicture} from '../src/land/register.js'
 import {rocketNames} from '../src/modelsData.js'
 import {KEEL,SHIP,keel,vesselFor,vessels} from '../src/ships.js'
 import {ateliers} from '../src/ateliers/index.js'
@@ -275,14 +279,27 @@ let shipNames
     hourly=year=>{const words=new RegExp(voyages.find(v=>v.year===year)?.words||'^$');return rows.findIndex(r=>r[0]===year&&words.test(r[9]))+1},number=(n,de)=>n.toLocaleString(de?'de':'en'),metres=(n,de)=>number(Math.round(n*10)/10,de),pair=v=>v||undefined
   await mkdir(out+'/ships',{recursive:true})
   for(const file of await readdir('public/ships/models'))await copy('ships/models/'+file,'ships/'+file)
-  const used=new Set((await load('public/ships/index.json')).flatMap(s=>[s.k,s.c]))
+  for(const s of landModels)await copy(landPicture(s.id).slice(2),'ships/land-'+s.id+'.webp')
+  // The parts of the register and the words on the look of tanks, guns and units, as landPage() there has them.
+  const shares=source.match(/^const parts=(\{ships:.*\})$/m),sure=source.match(/section\(t\('How sure is the look\?'.*?make\('p','',(s\.k==='tank'\?.*)\)\),$/m)
+  if(!shares||!sure)throw Error('Parts of the register not found as expected')
+  const sections=Function('kinds','return '+shares[1])(kinds),seen=['en','de'].map(l=>Function('s','t','return '+sure[1]).bind(null)).map((f,i)=>s=>f(s,(en,de)=>i?de:en))
+  // Models of the same time stand together, those of the same country first.
+  const near=s=>landModels.filter(o=>o!==s&&o.a[0]===s.a[0]&&sections.arms[1].includes(o.k)===sections.arms[1].includes(s.k)).sort((a,b)=>(b.c===s.c)-(a.c===s.c)||Math.abs(a.y-s.y)-Math.abs(b.y-s.y)).slice(0,6).map(o=>o.id)
+  const grouped=new Map(modelList({ships:[],airships:[],missions:(await load('public/moon/missions.json')).missions,machines:(await load('public/specials/specials.json')),known:{kinds,countries},land:landModels}).list.filter(m=>m.link.startsWith('#ships?ship=')).map(m=>[m.link.slice(12),m.group]))
+  const soldiers=landModels.map(s=>{
+    const d=s.land,facts=[0,1].map(de=>landFacts(d,(en,german)=>de?german:en,n=>number(n,de)))
+    return {id:s.id,name:s.n,country:s.c,kind:s.k,from:s.y,to:s.z,model:'land-'+s.id,land:true,group:grouped.get(s.id),type:s.type,story:d.text,facts:facts[0].map(([name,text],i)=>({name:[name,facts[1][i][0]],text:[text,facts[1][i][1]]})),doubts:seen.map(f=>f(s)),themes:s.a,length:s.l,near:near(s),
+      happened:d.events?.map(e=>{const [year,...name]=e.split(' '),event=known.get(year+name.join(' '));if(!event||!d.german[e])throw Error('Unknown event of '+s.id+': '+e);return {event,year:+year,name:[name.join(' '),d.german[e]]}}),
+      battles:d.battles?.map(id=>({id})),sources:d.sources.map(([name])=>name)}
+  })
   await save('ships/register',{
     periods:periods.map(([id,from,to,name])=>({id,from,to,name})),
-    // The words also name tanks, guns and units, which are only on the website.
-    kinds:Object.entries(kinds).filter(([id])=>used.has(id)).map(([id,n])=>({id,name:n.slice(0,2),one:n.slice(2)})),
-    countries:Object.entries(countries).filter(([id])=>used.has(id)).map(([id,name])=>({id,name})),
+    parts:Object.entries(sections).map(([id,[name,kinds]])=>({id,name,kinds})),
+    kinds:Object.entries(kinds).map(([id,n])=>({id,name:n.slice(0,2),one:n.slice(2)})),
+    countries:Object.entries(countries).map(([id,name])=>({id,name})),
     events,orders:Object.entries(orders).map(([id,name])=>({id,name})),
-    ships:(await load('public/ships/index.json')).map(s=>{
+    ships:[...(await load('public/ships/index.json')).map(s=>{
       const {id,n,c,k,y,z,p,g,t,m,a}=s,d=ships[id],days=d.days&&hourly(parseInt(d.days[0].split('event=')[1]))
       if(d.days&&!days)throw Error('No event for '+d.days[0])
       return {id,name:n,country:c,kind:k,from:y,to:z,model:p,own:d.model.own?true:undefined,guns:g,common:t?true:undefined,men:m,type:d.type,story:d.story,about:d.kind,
@@ -298,7 +315,7 @@ let shipNames
             Array.isArray(losses)?losses:losses?both(de=>number(losses,de)+[' casualties',' Verluste'][de]):undefined}
         }),
         sources:[...new Set([...d.measured?[d.measured[0]]:[],...(measured[d.model.kind]?.[2]||[]).map(s=>s[0]),...(past.ships[id]||[]).map(row=>past.sources[row[3]][0]),...(d.see||[]).map(s=>s[0]),...d.data?['Wikidata '+d.data+' (CC0)']:[],...weapons[d.arms]?.s?[weapons[d.arms].s[0]]:[],...(d.battles||[]).flatMap(([id])=>sources[id]).map(s=>s[0])])]}
-    }),
+    }),...soldiers],
     arms:lists
   })
 }
@@ -309,6 +326,7 @@ await packHistorians({out,save,known})
 await packCivilisations({out,save,known})
 await packScience({out,save,copy,known})
 await packZeppelins({out,save,copy})
+await packAviation({save,copy,out,known})
 await packEngines({save,copy:async file=>{await mkdir(out+'/models',{recursive:true});await copy(file)},known})
 // The hills of the Danish islands, which the map draws as pictures.
 await mkdir(out+'/danishcolonies',{recursive:true})
@@ -453,12 +471,13 @@ await save('inventions',{subjects:browse.subjects.map(([id,...name])=>({id,name}
   const all=wars.map(({name,short,tone,fits})=>({name:pair(name),short:short||pair(name),tone,ids:battles.filter(fits).map(b=>b.id)})).filter(w=>w.ids.length)
   await save('start',{entries:(await load('public/history/manifest.json')).count,wars:all,
     journeys:journeyGroups.map(({name,tone,rows})=>({name,tone,rows:rows.map(([id,years,en,de=en])=>({id,years,name:[en,de]}))})),
+    register:startRegister.map(([id,,name,[from,to]])=>({id,years:['BCE','v. Chr.'].map(bc=>from<0?`${-from}${to?'–'+-to:''} ${bc}`:to?`${from}–${to}`:String(from)),name:[name[0],name[1]||name[0]]})),
     details:startShipDetails.map(([id,name,year])=>({id,years:String(year),name:[name,name]})),
     liners:startLiners.map(([id,name,year])=>({id,years:String(year),name:[name,name]})),
     linerEvents:[['1912Sinking of the Titanic','Titanic'],['1915Sinking of the Lusitania','Lusitania'],['1956The Andrea Doria and the Stockholm collide','Andrea Doria']].map(([key,name])=>{if(!known.has(key))throw Error('Unknown event of a liner: '+key);return {event:known.get(key),name:[name,name]}})})
 }
 await save('studies',[...studies,...registers].map(([r,m])=>({id:r.id,title:r.title,register:m.kind==='register'})))
-for(const id of ['header','history','expeditions','battles','maps','research','genealogy','art','music','weimar','inventions','ships','moon','raids','worldwars','navies','liners','historians','civilisations','science','zeppelins','enlightenment'])await copy('start/'+id+'.webp','start-'+id+'.webp')
+for(const id of ['header','history','expeditions','battles','maps','research','genealogy','art','music','weimar','inventions','register','moon','raids','worldwars','navies','liners','historians','civilisations','science','zeppelins','aviation','enlightenment'])await copy('start/'+id+'.webp','start-'+id+'.webp')
 await copy('start/city-paris.webp','start-cities.webp')
 await copy('models/machine-watt-engine.webp','start-engines.webp')
 await copy('ships/resolution/feature.webp','start-details.webp')

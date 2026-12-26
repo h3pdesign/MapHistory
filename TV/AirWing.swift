@@ -4,6 +4,7 @@ import simd
 private let rad=Double.pi/180
 private func clamp(_ v:Double,_ a:Double=0,_ b:Double=1)->Double {max(a,min(b,v))}
 private func mix(_ a:Double,_ b:Double,_ k:Double)->Double {a+(b-a)*k}
+private func ease(_ k:Double)->Double {let k=clamp(k);return k*k*(3-2*k)}
 private func some()->Double {.random(in:0..<1)}
 private func r()->Double {.random(in:-0.5..<0.5)}
 
@@ -32,8 +33,8 @@ final class AirWing {
     private struct Lost {let from,s:Double;let at:SIMD3<Double>}
     private struct Plane {
         var way:Way
-        /// Stands on deck at this second.
-        var mark:(@MainActor (Double)->Bool)?
+        /// On deck: where the ship points, and how far the plane has turned into her own way.
+        var mark:(@MainActor (Double)->(heading:Double,free:Double))?
         var loose:Loose?
         var strike:Strike?
         var gone=Double.infinity
@@ -84,8 +85,13 @@ final class AirWing {
                 return last
             }
         }
-        let list=tables[key]!,f=clamp((t-Double(k))*Double(many),0,Double(many)-0.001),n=Int(f),a=list[n],b=list[n+1],q=f-Double(n)
-        return SIMD3(mix(a.x,b.x,q),mix(a.y,b.y,q),a.z+remainder(b.z-a.z,360)*q)
+        let list=tables[key]!,f=clamp((t-Double(k))*Double(many),0,Double(many)-0.001),n=Int(f),a=list[n],b=list[n+1],q=f-Double(n),before=n>0 ? list[n-1]:a,after=n+2<list.count ? list[n+2]:b
+        // A curve without corners, because planes that circle or stand on deck go with their ship.
+        func way(_ a:Double,_ b:Double,_ before:Double,_ after:Double)->Double {
+            let bend=1.5*(a-b)+(after-before)/2,sweep=before-2.5*a+2*b-after/2
+            return a+q*((b-before)/2+q*(sweep+q*bend))
+        }
+        return SIMD3(way(a.x,b.x,before.x,after.x),way(a.y,b.y,before.y,after.y),a.z+remainder(b.z-a.z,360)*q)
     }
     /// The flights of a scene, worked out when it is first shown.
     private func scene(_ t:Double)->[Wing] {
@@ -173,10 +179,10 @@ final class AirWing {
                 let beside=(k%2==1 ? 1:-1)*min(flight[3]*0.24,9)*(f.wide==1 ? 0:1),go=at+row*every,push=3.4,reach=fore-spot,off=sqrt(2*reach/push),turn=f.turn ?? 1
                 p=Plane(way:{ [unowned self] s in
                     let c=place(home,phase(clamp(s,0,end))),run=stay ? 0:max(0,s-go),fast=push*off,h=c.z*rad,air=max(0,run-off)
-                    let ahead=spot+(run<off ? 0.5*push*run*run:reach+fast*(run-off)+pow(min(run-off,12),2)*0.7),z=beside*(1-clamp(run/off))+turn*pow(max(0,air-7),2)*1.5
-                    let climb = -sin(clamp(air/3.4)*Double.pi)*2.4+pow(max(0,air-1.6),1.25)*3.4*min(1,air/5)+1.1
+                    let ahead=spot+(run<off ? 0.5*push*run*run:reach+fast*(run-off)+pow(min(run-off,12),2)*0.7),z=beside*(1-ease(run/off))+turn*pow(max(0,air-7),2)*1.5
+                    let climb = -sin(clamp(air/3.4)*Double.pi)*2.4+pow(max(0,air-1.6),1.25)*3.4*min(1,air/5)+1.1*ease(air/1.2)
                     return SIMD3(c.x+sin(h)*ahead+cos(h)*z,deck-1.1+(air>0 ? climb:0),c.y-cos(h)*ahead+sin(h)*z)
-                },mark:{ s in stay || s<go })
+                },mark:{ [unowned self] s in (place(home,phase(clamp(s,0,end))).z*rad,stay ? 0:ease((s-go-off*0.8)/2.6)) })
             }
             if let down=f.down?.last(where:{ Int($0[0])==k }),let strike=p.strike {
                 // Shot down: she keeps her speed and falls into the sea.
@@ -201,15 +207,19 @@ final class AirWing {
             for p in w.planes {
                 if s<p.gone {
                     let at=p.way(s)
-                    if p.mark?(s)==true {
-                        let c=p.way(s-0.5),ahead=p.way(s+0.5)
-                        add(w.kind,at,Self.facing(hypot(ahead.x-c.x,ahead.z-c.z)>0.2 ? c:at,ahead))
-                    }else {
+                    let deck=p.mark?(s)
+                    var turned:simd_quatd?
+                    if (deck?.free ?? 1)>0 {
                         let c=p.way(s-0.7),e=p.way(s+0.7),v1=at-c,v2=e-at,turn=atan2(v1.x*v2.z-v1.z*v2.x,v1.x*v2.x+v1.z*v2.z)/0.7,speed=hypot(v2.x,v2.z)/0.7
                         var roll=clamp(atan(turn*speed/9.81),-1.2,1.2)
                         if let lost=p.lost,s>lost.from {roll=(s-lost.from)*(p.seed>4.5 ? 1.1:-1.1)}
-                        add(w.kind,at,Self.facing(p.way(s-0.35),p.way(s+0.35),roll))
+                        turned=Self.facing(p.way(s-0.35),p.way(s+0.35),roll)
                     }
+                    if let deck,deck.free<1 {
+                        let still=Self.facing(at,at+SIMD3(sin(deck.heading),0,-cos(deck.heading)))
+                        turned=turned.map { simd_slerp(still,$0,deck.free) } ?? still
+                    }
+                    if let turned {add(w.kind,at,turned)}
                 }
                 if let l=p.loose,s>=l.from,s<l.to {add(l.kind,l.at(s),Self.facing(l.at(s-0.05),l.at(s+0.05)))}
             }

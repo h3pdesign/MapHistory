@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The register of ships: a wall of all ships, and a page for each with her model on a stand.
+/// The register of ships, vehicles and armies: a wall of all models, and a page for each with her model on a stand.
 struct ShipsTV: View {
     let start:ShipStart
     @State private var wall=ShipWall()
@@ -29,14 +29,18 @@ struct ShipsTV: View {
     private var overview:some View {
         VStack(alignment:.leading,spacing:18) {
             HStack(alignment:.firstTextBaseline,spacing:24) {
-                Text(tr("Ships register","Schiffsregister")).font(.story(48))
-                Text(tr("\(tr.number(wall.found.count)) ships","\(tr.number(wall.found.count)) Schiffe")).font(.small).foregroundStyle(Color.quiet).monospacedDigit()
-                Spacer()
+                Text(tr("Ships, vehicles and armies","Schiffe, Fahrzeuge und Armeen")).font(.story(42)).lineLimit(1).fixedSize()
+                Text(tr("\(tr.number(wall.found.count)) models","\(tr.number(wall.found.count)) Modelle")).font(.small).foregroundStyle(Color.quiet).monospacedDigit()
+                Spacer(minLength:0)
+                Button(tr("Everything","Alles")) {wall.part=""}.buttonStyle(.tv(on:wall.part.isEmpty)).accessibilityIdentifier("part all")
+                ForEach(ShipData.shared?.parts ?? []) { part in
+                    Button(tr(part.name)) {wall.part=part.id}.buttonStyle(.tv(on:wall.part==part.id)).accessibilityIdentifier("part "+part.id)
+                }
                 MusicButton(tr:tr)
             }.focusSection()
             HStack(spacing:14) {
-                SearchField(prompt:tr("Ship, captain, battle or voyage","Schiff, Kapitän, Schlacht oder Reise"),text:$wall.query).frame(width:370)
-                Choice(title:tr("Type","Typ"),value:$wall.kind,options:[("",tr("All types","Alle Typen"))]+(ShipData.shared?.kinds ?? []).map { ($0.id,tr($0.name)) }).frame(width:330)
+                SearchField(prompt:tr("Ship, tank, unit, battle","Schiff, Panzer, Einheit"),text:$wall.query).frame(width:370)
+                Choice(title:tr("Type","Typ"),value:$wall.kind,options:[("",tr("All types","Alle Typen"))]+(ShipData.shared?.kinds ?? []).filter { wall.kinds?.contains($0.id) != false }.map { ($0.id,tr($0.name)) }).frame(width:330)
                 Choice(title:tr("Country","Land"),value:$wall.country,options:[("",tr("All countries","Alle Länder"))]+(ShipData.shared?.countries ?? []).map { ($0.id,tr($0.name)) }.sorted { $0.1.localizedCompare($1.1) == .orderedAscending }).frame(width:330)
                 Choice(title:tr("Theme","Thema"),value:$wall.theme,options:[("",tr("All themes","Alle Themen"))]+Self.themes.map { ($0.id,tr($0.name)) }.sorted { $0.1.localizedCompare($1.1) == .orderedAscending }).frame(width:330)
                 Choice(title:tr("Order","Sortierung"),value:$wall.order,options:(ShipData.shared?.orders ?? []).map { ($0.id,tr($0.name)) }).frame(width:320)
@@ -48,13 +52,13 @@ struct ShipsTV: View {
                     Button(tr(period.name)) {wall.period=period.id}.buttonStyle(.tv(on:wall.period==period.id)).accessibilityIdentifier("ships "+period.id)
                 }
                 Button(tr("With a story","Mit Geschichte")) {wall.stories.toggle()}.buttonStyle(.tv(on:wall.stories)).accessibilityIdentifier("ship stories").padding(.leading,24)
-                Button("Kriegsmarine") {wall.query=navy ? "":"Kriegsmarine"}.buttonStyle(.tv(on:navy)).accessibilityIdentifier("kriegsmarine")
+                if wall.part.isEmpty || wall.part=="ships" {Button("Kriegsmarine") {wall.query=navy ? "":"Kriegsmarine"}.buttonStyle(.tv(on:navy)).accessibilityIdentifier("kriegsmarine")}
             }.padding(.horizontal,90).padding(.vertical,8)}.scrollClipDisabled().padding(.horizontal,-90).padding(.vertical,-8).focusSection()
             ScrollViewReader { scroll in
                 ScrollView {
                     TileWall<ShipData.Ship,ShipTile>.start
                     if wall.ready,wall.found.isEmpty {
-                        Text(tr("No ship matches. Try fewer filters.","Kein Schiff passt dazu. Versuchen Sie es mit weniger Filtern.")).font(.copy).foregroundStyle(Color.quiet).padding(.top,40)
+                        Text(tr("No model matches. Try fewer filters.","Kein Modell passt dazu. Versuchen Sie es mit weniger Filtern.")).font(.copy).foregroundStyle(Color.quiet).padding(.top,40)
                     }
                     if wall.plain {
                         LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:28,alignment:.top),count:3),alignment:.leading,spacing:28) {
@@ -144,7 +148,7 @@ private struct ShipPage: View {
             #endif
         }
         .task(id:ship.id+(tr.de ? " de":"")) {
-            let next=ShipStand(ship.own==true ? "own-"+ship.id:ship.model)
+            let next=ship.land==true ? ShipStand(land:ship.id):ShipStand(ship.own==true ? "own-"+ship.id:ship.model)
             ready=false
             stand=nil
             await next?.build(title:tr(ship.name),sub:ship.common==true ? ship.years(tr):ship.sort(tr)+" · "+ship.years(tr))
@@ -155,12 +159,12 @@ private struct ShipPage: View {
     }
     private var bar:some View {
         HStack(spacing:24) {
-            Button {wall.overview()} label: {Label(tr("All ships","Alle Schiffe"),systemImage:"square.grid.2x2")}.buttonStyle(.tv).accessibilityIdentifier("allShips")
+            Button {wall.overview()} label: {Label(tr("Whole register","Ganzes Register"),systemImage:"square.grid.2x2")}.buttonStyle(.tv).accessibilityIdentifier("allShips")
             if let i=wall.place {Text("\(tr.number(i+1)) / \(tr.number(wall.found.count))").font(.small).foregroundStyle(Color.quiet).monospacedDigit()}
             Spacer()
             if let i=wall.place {
-                Button {wall.step(-1)} label: {Label(tr("Previous ship","Voriges Schiff"),systemImage:"chevron.left")}.buttonStyle(.tv).disabled(i==0)
-                Button {wall.step(1)} label: {Label(tr("Next ship","Nächstes Schiff"),systemImage:"chevron.right")}.buttonStyle(.tv).disabled(i+1>=wall.found.count).accessibilityIdentifier("nextShip")
+                Button {wall.step(-1)} label: {Label(tr("Previous model","Voriges Modell"),systemImage:"chevron.left")}.buttonStyle(.tv).disabled(i==0)
+                Button {wall.step(1)} label: {Label(tr("Next model","Nächstes Modell"),systemImage:"chevron.right")}.buttonStyle(.tv).disabled(i+1>=wall.found.count).accessibilityIdentifier("nextShip")
             }
             Button {full=true} label: {Label(tr("Turn the model","Modell drehen"),systemImage:"rotate.3d")}
                 .buttonStyle(.tv(.prominent)).focused($turning).accessibilityIdentifier("turnShip")
@@ -187,7 +191,7 @@ private struct ShipPage: View {
             full=false
             turning=true
         }
-        .accessibilityElement(children:.contain).accessibilityLabel(tr("Model of the ship ","Modell des Schiffs ")+tr(ship.name)).accessibilityValue(ready ? "1":"0").accessibilityIdentifier("shipModel")
+        .accessibilityElement(children:.contain).accessibilityLabel(tr("Model: ","Modell: ")+tr(ship.name)).accessibilityValue(ready ? "1":"0").accessibilityIdentifier("shipModel")
     }
 
     @ViewBuilder private var text:some View {
@@ -204,13 +208,14 @@ private struct ShipPage: View {
                 tr("Parts of this text have not been confirmed with a source yet.","Teile dieses Textes sind noch nicht mit einer Quelle belegt.")).font(.system(size:22)).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)
         }
         Reading {
-            fact(ship.liner==true ? tr("In service","Im Dienst"):ship.dated==true ? tr("Years","Jahre"):tr("In this atlas","In diesem Atlas"),ship.years(tr))
+            fact(ship.liner==true ? tr("In service","Im Dienst"):ship.dated==true || ship.land==true ? tr("Years","Jahre"):tr("In this atlas","In diesem Atlas"),ship.years(tr))
             fact(tr("Built","Gebaut"),ship.built.map { tr($0) })
             fact(tr("Size","Größe"),ship.size.map { tr($0) })
             fact(ship.voyager==true || ship.liner==true || ship.guns==nil ? tr("Rig and engines","Antrieb"):tr("Rig","Takelung"),ship.rig.map { tr($0) })
             fact(tr("Men on board","Menschen an Bord"),ship.crew==nil ? ship.men.map { tr("about ","etwa ")+tr.number($0) }:nil)
             fact(tr("Crew","Besatzung"),ship.crew.map { tr($0) })
             fact(tr("Fate","Verbleib"),ship.fate.map { tr($0) })
+            ForEach(ship.facts ?? [],id:\.name) {fact(tr($0.name),tr($0.text))}
         }
         if let list=ship.armed,let arms=ShipData.shared?.arms[list] {
             Heading(text:tr("Guns","Bewaffnung"))
@@ -227,7 +232,7 @@ private struct ShipPage: View {
                 Text(tr(arms.note)).font(.system(size:21)).foregroundStyle(Color.quiet)
             }
         }
-        if ship.common != true {
+        if ship.common != true,ship.land != true {
             Heading(text:tr("History and deployments","Geschichte und Einsätze"))
             if let rows=ship.history {
                 // A few lines at a time take the focus, so that the page moves on with the remote.
@@ -255,17 +260,17 @@ private struct ShipPage: View {
             }
         }
         if let battles=ship.battles,!battles.isEmpty {
-            Heading(text:tr("Battles","Schlachten"))
+            Heading(text:ship.land==true ? tr("Battles in 3D","Schlachten in 3D"):tr("Battles","Schlachten"))
             ForEach(battles) { b in
                 if let info=BattleInfo.all.first(where:{ $0.id==b.id }) {
                     Button {show(.battle(b.id))} label: {row(info.yearText(tr),tr(info.name),notes(b))}.buttonStyle(.tv(.row)).accessibilityIdentifier("battle "+b.id)
                 }
             }
         }
-        if let list=ship.events,let events=ShipData.shared?.events {
+        if let events=ship.happened ?? ship.events.map({ $0.compactMap { ShipData.shared?.events[$0] } }),!events.isEmpty {
             Heading(text:tr("Events","Ereignisse"))
-            ForEach(list,id:\.self) { i in
-                Button {show(.history(area:"A",event:events[i].event))} label: {row(ArtData.year(events[i].year,nil,tr),tr(events[i].name),[])}.buttonStyle(.tv(.row)).accessibilityIdentifier("shipEvent")
+            ForEach(events,id:\.event) { e in
+                Button {show(.history(area:"A",event:e.event))} label: {row(ArtData.year(e.year,nil,tr),tr(e.name),[])}.buttonStyle(.tv(.row)).accessibilityIdentifier("shipEvent")
             }
         }
         if let marks=ship.themes,!marks.isEmpty {
@@ -278,6 +283,20 @@ private struct ShipPage: View {
         }
         if let other=ship.link.flatMap({ ShipData.shared?.ship($0) }) {
             Button {wall.open(other)} label: {Text(tr("See also: ","Siehe auch: ")+tr(other.name)+", "+other.years(tr))}.buttonStyle(.tv)
+        }
+        if let near=ship.near?.compactMap({ ShipData.shared?.ship($0) }),!near.isEmpty {
+            Heading(text:tr("Of the same time","Aus derselben Zeit"))
+            LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:16,alignment:.top),count:3),alignment:.leading,spacing:16) {
+                ForEach(near) { other in
+                    Button {wall.open(other)} label: {
+                        VStack(alignment:.leading,spacing:6) {
+                            DrawingImage(file:other.file,size:432,ground:.clear).frame(height:120)
+                            Text(tr(other.name)).font(.system(size:20,weight:.semibold)).lineLimit(1).minimumScaleFactor(0.7)
+                            Text(other.years(tr)).font(.system(size:18)).foregroundStyle(Color.quiet).lineLimit(1).minimumScaleFactor(0.7)
+                        }.padding(10).frame(maxWidth:.infinity,alignment:.leading)
+                    }.buttonStyle(CoverButton()).accessibilityLabel(tr(other.name)).accessibilityIdentifier("near "+other.id)
+                }
+            }.focusSection()
         }
         Heading(text:tr("How sure is the look?","Wie sicher ist das Aussehen?"))
         Reading {Text(tr(ship.doubts))}

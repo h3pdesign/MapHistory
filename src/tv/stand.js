@@ -4,7 +4,9 @@ import {modelKit,tint,METAL,PAINT,SIDE,WOOD} from '../modelKit.js'
 import {voyageModel} from '../voyageModels.js'
 import {linerModel} from '../linerModels.js'
 import {buildPlane} from '../planeModel.js'
+import {buildEarlyPlane} from '../earlyPlaneModel.js'
 import {buildAirship} from '../airships.js'
+import {buildLand} from '../land/build.js'
 import {flush} from './canvas.js'
 
 const native=globalThis.native
@@ -44,25 +46,28 @@ function water(mid,long,wide,sea,L){
   }
   native.mesh('water',Float32Array.from(points),Uint32Array.from(index))
 }
-/** An aircraft of src/planeModel.js or an airship of src/airships.js in one mesh. Its sheets of paint lie one below the other on a single picture. */
+// How the skins of src/earlyPlaneModel.js look, in the shader that scripts/tv-sea.mjs makes for the stand. Their pattern repeats, so the shader draws it.
+const LINEN=8,RIDGED=9,SHEETS=10,LETTERS=11,repeats=1000
+const skin=m=>m.bumpMap?RIDGED:m.metalness>.5?SHEETS:LINEN
+/** An aircraft of src/planeModel.js or src/earlyPlaneModel.js, or an airship of src/airships.js in one mesh. Its sheets of paint lie one below the other on a single picture. */
 function aircraft(made){
   const sheets=[],rows=[],index=[],box=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity]
   made.group.rotation.z=3*Math.PI/180
   made.group.updateMatrixWorld(true)
-  made.group.traverse(({material})=>{const canvas=material?.map?.image;if(canvas&&!sheets.includes(canvas))sheets.push(canvas)})
+  made.group.traverse(({material})=>{const canvas=material?.map?.wrapS!==repeats&&material?.map?.image;if(canvas&&!sheets.includes(canvas))sheets.push(canvas)})
   const paint=document.createElement('canvas'),tops=[]
-  paint.width=Math.max(...sheets.map(s=>s.width));paint.height=sheets.reduce((sum,s)=>{tops.push(sum);return sum+s.height},0)
+  paint.width=Math.max(8,...sheets.map(s=>s.width));paint.height=Math.max(8,sheets.reduce((sum,s)=>{tops.push(sum);return sum+s.height},0))
   const c=paint.getContext('2d')
   sheets.forEach((s,i)=>c.drawImage(s,0,tops[i]))
   made.group.traverse(part=>{
     if(!part.isMesh)return
     const {geometry:g,material:m,matrixWorld:{elements:e}}=part,p=g.attributes.position,n=g.attributes.normal,t=g.attributes.uv,at=sheets.indexOf(m.map?.image),first=rows.length/12
     // Glass and bare metal shine as the metal of a ship does.
-    const kind=at>=0?SIDE:m.metalness>.5||m.transparent?METAL:PAINT,{r,g:green,b}=m.color,grow=Math.hypot(e[0],e[1],e[2])||1
+    const pattern=at<0&&m.map,kind=pattern?skin(m):at>=0?m.transparent?LETTERS:SIDE:m.metalness>.5||m.transparent?METAL:PAINT,{r,g:green,b}=m.color,grow=Math.hypot(e[0],e[1],e[2])||1
     for(let i=0;i<p.count;i++){
       const [x,y,z,u,v,w]=[p.getX(i),p.getY(i),p.getZ(i),n.getX(i),n.getY(i),n.getZ(i)],place=[0,1,2].map(k=>e[k]*x+e[4+k]*y+e[8+k]*z+e[12+k])
       place.forEach((q,k)=>{box[k]=Math.min(box[k],q);box[3+k]=Math.max(box[3+k],q)})
-      const over=at<0?[0,0]:[t.getX(i),1-(tops[at]+(1-t.getY(i))*sheets[at].height)/paint.height]
+      const over=pattern?[t.getX(i),t.getY(i)]:at<0?[0,0]:[t.getX(i)*sheets[at].width/paint.width,1-(tops[at]+(1-t.getY(i))*sheets[at].height)/paint.height]
       rows.push(...place,...[0,1,2].map(k=>(e[k]*u+e[4+k]*v+e[8+k]*w)/grow),...over,...at<0?[r,green,b]:[.3,.3,.3],kind)
     }
     if(g.index)for(let i=0;i<g.index.count;i++)index.push(first+g.index.getX(i))
@@ -76,8 +81,8 @@ function aircraft(made){
   return {length,span,belly,box}
 }
 /** An aircraft on a brass rod over a wooden foot, as src/planeStage.js sets it. */
-function hangar({plane,airship,title,sub}){
-  const {length,span,belly,box}=aircraft(plane?buildPlane(plane,{sharp:.75}):buildAirship(airship)),size=Math.max(span,length),floor=belly-size*.13,long=size*.34,deep=size*.19,high=size*.036,low=floor-high*1.31,kit=modelKit()
+function hangar({plane,early,airship,title,sub}){
+  const {length,span,belly,box}=aircraft(plane?buildPlane(plane,{sharp:.75}):early?buildEarlyPlane(early):buildAirship(airship)),size=Math.max(span,length),floor=belly-size*.13,long=size*.34,deep=size*.19,high=size*.036,low=floor-high*1.31,kit=modelKit()
   kit.using({kind:WOOD,colour:tint('#4a2a18')},()=>{kit.box(0,floor-high,0,long,high,deep,{cut:high*.25});kit.box(0,low,0,long*1.07,high*.42,deep*1.13,{cut:high*.15})})
   kit.using({kind:METAL,colour:tint('#b98f38')},()=>{kit.spar([0,floor,0],[0,belly+.25,0],size*.0085,size*.0065,16);kit.spar([0,floor,0],[0,floor+size*.008,0],size*.028,size*.024,24)})
   give('stand',kit.made().mesh)
@@ -87,12 +92,72 @@ function hangar({plane,airship,title,sub}){
   const tall=high*.72,broad=tall*1024/192
   return {length:size,beam:span,box,dry:true,air:true,from:-long/2,to:long/2,mid:0,long,wide:deep,sea:-floor,high:floor-low,lip:0,plate:[0,floor-high*.5,deep/2+.004*size,broad,tall]}
 }
-/** text holds {plane} of the bombing war, {airship}, {name} of a vessel of the expeditions, {size,form} of an ocean liner, or the measures of a ship of the battles, with title and sub of the plate. */
+/** Trodden earth with a little grass, as src/planeStage.js has it. */
+function earth(c,x,y,w,h){
+  let s=11
+  const roll=()=>(s=(s*16807)%2147483647)/2147483647
+  c.fillStyle='#6d5b40';c.fillRect(x,y,w,h)
+  for(let i=0;i<2600;i++){c.globalAlpha=.12+roll()*.35;c.fillStyle=i%3?i%2?'#2e2415':'#a8946d':'#5d6a38';c.fillRect(x+roll()*(w-6),y+roll()*(h-8),1+roll()*4,1+roll()*(i%3?3:8))}
+  c.globalAlpha=1
+}
+/** A tank, a field gun or a unit of soldiers of src/land on a base with a floor of earth, as src/planeStage.js sets it. The middle of its floor is at 0. */
+function ground({land,title,sub}){
+  const made=buildLand(land),{min,max}=made.box,size=Math.max(made.span,made.length,max.y),x0=(made.foot.min.x+made.foot.max.x)/2,z0=(made.foot.min.z+made.foot.max.z)/2,y0=min.y
+  const soil=size*.018,long=made.foot.max.x-made.foot.min.x+size*.12,deep=made.foot.max.z-made.foot.min.z+size*.12,high=size*.055
+  // Its camouflage repeats. Each paint lies on the picture as often as the model needs it, and the earth below them all.
+  const W=1536,bands=new Map(),rows=[],index=[]
+  for(const {material:{map},geometry} of made.group.children)if(map){
+    const uv=geometry.attributes.uv,b=bands.get(map.image)||[Infinity,Infinity,-Infinity,-Infinity]
+    for(let i=0;i<uv.count;i++){const u=uv.getX(i),v=uv.getY(i);b[0]=Math.min(b[0],u);b[1]=Math.min(b[1],v);b[2]=Math.max(b[2],u);b[3]=Math.max(b[3],v)}
+    bands.set(map.image,b)
+  }
+  let tall=0
+  for(const [image,[u,v,U,V]] of bands){
+    const left=Math.floor(u),low=Math.floor(v),across=Math.max(1,Math.ceil(U)-left),up=Math.max(1,Math.ceil(V)-low),side=Math.min(512,W/across)
+    bands.set(image,{left,low,across,up,side,top:tall});tall+=side*up
+  }
+  const paint=document.createElement('canvas'),floor=384
+  paint.width=W;paint.height=Math.ceil(tall)+floor
+  const c=paint.getContext('2d')
+  for(const [image,b] of bands)for(let i=0;i<b.across;i++)for(let j=0;j<b.up;j++)c.drawImage(image,i*b.side,b.top+j*b.side,b.side,b.side)
+  earth(c,0,Math.ceil(tall),W,floor)
+  const {elements:e}=made.group.matrixWorld,grow=Math.hypot(e[0],e[1],e[2])
+  for(const {material:m,geometry:g} of made.group.children){
+    const p=g.attributes.position,n=g.attributes.normal,t=g.attributes.uv,b=m.map&&bands.get(m.map.image),first=rows.length/12,kind=b?SIDE:m.metalness>.7?METAL:PAINT,{r,g:green,b:blue}=m.color
+    for(let i=0;i<p.count;i++){
+      const over=b?[(t.getX(i)-b.left)*b.side/W,1-(b.top+(b.up-(t.getY(i)-b.low))*b.side)/paint.height]:[0,0]
+      rows.push(p.getX(i)*grow-x0,p.getY(i)*grow-y0,p.getZ(i)*grow-z0,n.getX(i),n.getY(i),n.getZ(i),...over,...b?[.12,.12,.1]:[r,green,blue],kind)
+    }
+    if(g.index)for(let i=0;i<g.index.count;i++)index.push(first+g.index.getX(i))
+    else for(let i=0;i<p.count;i++)index.push(first+i)
+  }
+  // The slab of earth: its top and four sides.
+  const a=long*.4825,b=(deep*.965-size*.012)/2,v=y=>1-(Math.ceil(tall)+4+y*(floor-8))/paint.height
+  for(const [corners,normal,cut] of [[[[-a,0,b],[a,0,b],[a,0,-b],[-a,0,-b]],[0,1,0],1],[[[-a,-soil,b],[a,-soil,b],[a,0,b],[-a,0,b]],[0,0,1],.05],[[[a,-soil,-b],[-a,-soil,-b],[-a,0,-b],[a,0,-b]],[0,0,-1],.05],
+    [[[a,-soil,b],[a,-soil,-b],[a,0,-b],[a,0,b]],[1,0,0],.05],[[[-a,-soil,-b],[-a,-soil,b],[-a,0,b],[-a,0,-b]],[-1,0,0],.05]]){
+    const first=rows.length/12
+    corners.forEach((q,i)=>rows.push(...q,...normal,i===1||i===2?1:0,v(i<2?cut:0),.3,.25,.17,SIDE))
+    index.push(first,first+1,first+2,first,first+2,first+3)
+  }
+  native.mesh('ship',Float32Array.from(rows),Uint32Array.from(index))
+  flush()
+  native.paint('side',c.canvas.id)
+  const kit=modelKit()
+  kit.using({kind:WOOD,colour:tint('#4a2a18')},()=>{kit.box(0,-soil-high,0,long,high,deep,{cut:high*.25});kit.box(0,-soil-high*1.31,0,long*1.07,high*.42,deep*1.13,{cut:high*.15})})
+  give('stand',kit.made().mesh)
+  const name=plate(title,sub),broad=Math.min(long*.62,high*.8*1024/192)
+  flush()
+  native.paint('plate',name.canvas.id)
+  made.dispose()
+  return {length:size,beam:made.span,box:[min.x-x0,0,min.z-z0,max.x-x0,max.y-y0,max.z-z0],dry:true,land:true,from:-long/2,to:long/2,mid:0,long,wide:deep,sea:soil,high:high*1.31,lip:0,plate:[0,-soil-high*.5,deep/2+.004*size,broad,broad*192/1024]}
+}
+/** text holds {plane} of the bombing war, {early} for an aircraft before 1940, {airship}, {land} of a tank, gun or unit, {name} of a vessel of the expeditions, {size,form} of an ocean liner, or the measures of a ship of the battles, with title and sub of the plate. */
 export function stand(text){
   const {title,sub,...given}=JSON.parse(text),make=document.createElement,made=[]
   document.createElement=tag=>{const e=make(tag);if(tag==='canvas')made.push(e);return e}
   try{
-    if(given.plane||given.airship)return JSON.stringify(hangar({title,sub,...given}))
+    if(given.plane||given.early||given.airship)return JSON.stringify(hangar({title,sub,...given}))
+    if(given.land)return JSON.stringify(ground({title,sub,...given}))
     let ship=given
     if(given.name||given.form){
       const v=given.form?linerModel(given.size,given.form):voyageModel(given.name),p=v.mesh.attributes.position.array,box=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity]

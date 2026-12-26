@@ -290,6 +290,14 @@ export async function packSea(out,battles,shaders,models={},measured={}){
       M.seaSmoke(scene,light,1);code+=metal('smoke',last().material,corner,puff)
       M.seaArrows(scene,light,1);code+=metal('arrow',last().material,[['float','aTail']],[['float4','aFrom'],['float4','aGo']])
       const corners=[[f3,'position'],[f3,'normal'],['float2','uv'],[f3,'aColour'],['float','aKind']],{stand,resin}=M.standShaders
+      // The skins of the early aircraft on their stands, as sheet() of src/earlyPlaneModel.js paints them: linen over ribs, corrugated metal, sheets of metal, and letters without a ground.
+      const plain='  else c*=.9+.2*grain.z;'
+      if(!stand[1].includes(plain))throw Error('Kinds of paint not found in the shader of the stand')
+      stand[1]=stand[1].replace(plain,`  else if(kind==8){float f=fwidth(q.x);c*=mix(vec3(1.),vec3(.27,.18,.04),.3*clamp(1.-abs(fract(q.x*3.+.5)-.5)/3./(.04+f*.7),0.,1.)*(1.-smoothstep(.1,.3,f)));through=.25;gloss=.05;}
+  else if(kind==9){float f=fwidth(q.x)*8.;c*=mix(mix(.4,1.15,1.-abs(fract(q.x*8.)-.5)*2.),.78,smoothstep(.35,1.1,f));gloss=.7;}
+  else if(kind==10){vec2 f=fwidth(q),g=.5-abs(fract(q)-.5),e=vec2(1.-smoothstep(.008+f.x*.4,.02+f.x*1.2,g.x),1.-smoothstep(.008+f.y*.4,.02+f.y*1.2,g.y));c*=1.-.35*max(e.x,e.y)*(1.-smoothstep(.1,.4,max(f.x,f.y)));gloss=1.;}
+  else if(kind==11){vec4 s=texture2D(uSide,q);if(s.a<.5)discard;c=s.rgb;gloss=.2;}
+`+plain)
       const shaded=([vertexShader,fragmentShader],lines='')=>({vertexShader:lines+vertexShader,fragmentShader})
       code+=metal('stand',shaded(stand),corners)+metal('line',shaded(stand,'#define LINES\n'),[[f3,'position'],[f3,'aColour']])
       code+=metal('resin',{vertexShader:resin[0].replaceAll('uv.x','aLift'),fragmentShader:resin[1]},[[f3,'position'],[f3,'normal'],['float','aLift']])

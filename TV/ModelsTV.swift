@@ -66,14 +66,14 @@ struct ModelData: Decodable, Sendable {
     nonisolated private static func read()->([(model:ModelData.Model,words:String)],[ModelData.Model]) {
         guard let data=ModelData.shared,let register=ShipData.shared else {return ([],[])}
         let ships=register.ships.map { s in
-            ModelData.Model(group:"ships",name:s.name,year:s.from,picture:s.file,link:"#ships?ship="+s.id,about:register.kind(s.kind)?.one,land:register.country(s.country))
+            ModelData.Model(group:s.group ?? "ships",name:s.name,year:s.from,picture:s.file,link:"#ships?ship="+s.id,about:s.land==true ? s.type:register.kind(s.kind)?.one,land:register.country(s.country))
         }
         let names=Dictionary(uniqueKeysWithValues:data.groups.map { ($0.id,$0.name) })
         let list=(ships+data.models).map { m in
             (model:m,words:ShipData.plain((m.name+(names[m.group] ?? [])+(m.about ?? [])+(m.land ?? [])+(m.where_ ?? [])+[m.year.map(String.init) ?? ""]).joined(separator:" ")))
         }
         let kinds=register.kinds.compactMap { kind->ModelData.Model? in
-            let of=register.ships.filter { $0.kind==kind.id }
+            let of=register.ships.filter { $0.kind==kind.id && $0.land != true }
             func fame(_ s:ShipData.Ship)->Int {(ShipDetail.of(s.id) != nil ? 4:0)+(s.common==true ? 0:1)}
             guard var best=of.first else {return nil}
             for s in of where fame(s)>fame(best) {best=s}
@@ -138,7 +138,7 @@ struct ModelsTV: View {
         // Back leads from one kind to all of them first.
         .onExitCommand(perform:wall.group.isEmpty || !start.group.isEmpty ? nil:{ wall.group="" })
         .onAppear {
-            wall.showShips={ pages.open(.ships(.init())) }
+            wall.showShips={ pages.open(.ships(.init(part:"ships"))) }
             Music.shared.set(.init(area:"P",from:1700,to:1800))
         }
         .onChange(of:de,initial:true) {wall.tr=tr}

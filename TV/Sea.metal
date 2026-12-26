@@ -1823,6 +1823,10 @@ void paint(){
   else if(kind==5){c*=.62+.75*uNoise.sample(tiled,float2(q.x*.05,q.y*.8)/light_.uScale+vWorld.y*.01/light_.uScale).z;gloss=.3;}
   else if(kind==6)gloss=1.2;
   else if(kind==7){c*=.7+.5*uNoise.sample(tiled,float2(q.x*.3,q.y*2.3)).w+.12*sin(q.y*110.);gloss=.05;}
+  else if(kind==8){float f=fwidth(q.x);c*=mix(float3(1.),float3(.27,.18,.04),.3*clamp(1.-abs(fract(q.x*3.+.5)-.5)/3./(.04+f*.7),0.,1.)*(1.-ramp(.1,.3,f)));through=.25;gloss=.05;}
+  else if(kind==9){float f=fwidth(q.x)*8.;c*=mix(mix(.4,1.15,1.-abs(fract(q.x*8.)-.5)*2.),.78,ramp(.35,1.1,f));gloss=.7;}
+  else if(kind==10){float2 f=fwidth(q),g=.5-abs(fract(q)-.5),e=float2(1.-ramp(.008+f.x*.4,.02+f.x*1.2,g.x),1.-ramp(.008+f.y*.4,.02+f.y*1.2,g.y));c*=1.-.35*max(e.x,e.y)*(1.-ramp(.1,.4,max(f.x,f.y)));gloss=1.;}
+  else if(kind==11){float4 s=uSide.sample(edged,q);if(s.a<.5){discard_fragment();gone_=true;return;}c=s.rgb;gloss=.2;}
   else c*=.9+.2*grain.z;
   float lit=sunlit(vWorld+n*.0035*light_.uSpan),d=dot(n,light_.uSun);
   float3 ambient=mix(light_.uHorizon*float3(.26,.28,.28),light_.uZenith*.45+light_.uHorizon*.5,n.y*.5+.5);
@@ -1941,6 +1945,10 @@ void paint(){
   else if(kind==5){c*=.62+.75*uNoise.sample(tiled,float2(q.x*.05,q.y*.8)/light_.uScale+vWorld.y*.01/light_.uScale).z;gloss=.3;}
   else if(kind==6)gloss=1.2;
   else if(kind==7){c*=.7+.5*uNoise.sample(tiled,float2(q.x*.3,q.y*2.3)).w+.12*sin(q.y*110.);gloss=.05;}
+  else if(kind==8){float f=fwidth(q.x);c*=mix(float3(1.),float3(.27,.18,.04),.3*clamp(1.-abs(fract(q.x*3.+.5)-.5)/3./(.04+f*.7),0.,1.)*(1.-ramp(.1,.3,f)));through=.25;gloss=.05;}
+  else if(kind==9){float f=fwidth(q.x)*8.;c*=mix(mix(.4,1.15,1.-abs(fract(q.x*8.)-.5)*2.),.78,ramp(.35,1.1,f));gloss=.7;}
+  else if(kind==10){float2 f=fwidth(q),g=.5-abs(fract(q)-.5),e=float2(1.-ramp(.008+f.x*.4,.02+f.x*1.2,g.x),1.-ramp(.008+f.y*.4,.02+f.y*1.2,g.y));c*=1.-.35*max(e.x,e.y)*(1.-ramp(.1,.4,max(f.x,f.y)));gloss=1.;}
+  else if(kind==11){float4 s=uSide.sample(edged,q);if(s.a<.5){discard_fragment();gone_=true;return;}c=s.rgb;gloss=.2;}
   else c*=.9+.2*grain.z;
   float lit=sunlit(vWorld+n*.0035*light_.uSpan),d=dot(n,light_.uSun);
   float3 ambient=mix(light_.uHorizon*float3(.26,.28,.28),light_.uZenith*.45+light_.uHorizon*.5,n.y*.5+.5);

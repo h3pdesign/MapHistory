@@ -87,12 +87,23 @@ struct TileWall<Item:Identifiable,Tile:View>: View where Item.ID==String {
                 }
             }
         }
+        // A wall of other parts is laid out anew. Kept, it would hold on to the place where a part stood before, below its first rows.
+        .id(parts.map(\.id))
         // Another choice of tiles starts at the top.
         .onChange(of:parts.map { $0.id+" \($0.count ?? $0.items.count)" }) {
             scroll.scrollTo(Self.top,anchor:.top)
             guard opened,let part=parts.first,let item=part.items.first else {return}
             opened=false
-            Self.focus(Self.key(part.id,item.id),focused)
+            let first=Self.key(part.id,item.id)
+            // From far down the page, the first call finds the wall as it was before.
+            Task {
+                for _ in 0..<10 {
+                    try? await Task.sleep(for:.milliseconds(100))
+                    scroll.scrollTo(Self.top,anchor:.top)
+                    if focused.wrappedValue==first {return}
+                    focused.wrappedValue=first
+                }
+            }
         }
     }
 }

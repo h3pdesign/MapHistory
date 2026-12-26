@@ -46,7 +46,7 @@ enum CollectionFiles {
 
 /// A place in the app that the start page or another view can open directly.
 enum Destination: Hashable {
-    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),models(ModelsStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),wars(WarsStart),navies(NaviesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String),city(String),maps(String?),research(String?),questions
+    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),models(ModelsStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),aviation(AviationStart),wars(WarsStart),navies(NaviesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String),city(String),maps(String?),research(String?),questions
 
     /// A page that a link of the website names, such as #moon?mission=apollo11 or #worldwars?war=2.
     init?(link:String) {
@@ -59,6 +59,7 @@ enum Destination: Hashable {
         if let start=CivStart(link:link) {self = .civilisations(start);return}
         if let start=ScienceStart(link:link) {self = .science(start);return}
         if let start=ZeppelinStart(link:link) {self = .zeppelins(start);return}
+        if let start=AviationStart(link:link) {self = .aviation(start);return}
         if link=="#forster" {self = .expeditions(nil);return}
         if link=="#history?inventions" {self = .inventions();return}
         if link.hasPrefix("#history?specials="),case let id=String(link.dropFirst(18)),EngineData.of(id) != nil {self = .inventions(.init(kind:"specials",engine:id));return}
@@ -83,6 +84,7 @@ enum Destination: Hashable {
         case .lineage(let start): LineageTV(start:start)
         case .raids(let start): RaidsTV(start:start)
         case .zeppelins(let start): ZeppelinsTV(start:start)
+        case .aviation(let start): AviationTV(start:start)
         case .wars(let start): WarsTV(start:start)
         case .navies(let start): NaviesTV(start:start)
         case .historians(let start): HistoriansTV(start:start)
@@ -114,6 +116,9 @@ struct StartData: Decodable, Sendable {
     /// The ships drawn in detail.
     let details:[Journeys.Row]
     let liners:[Journeys.Row]
+    /// Models of the register, by their place there.
+    struct Model:Decodable,Sendable {let id:String;let years,name:[String]}
+    let register:[Model]
     /// What happened to three of the liners, on the map.
     let linerEvents:[Tale]
     static let shared:StartData?=CollectionFiles.read("start")
@@ -143,7 +148,7 @@ struct Section: Identifiable {
     /// The group that is open at the start.
     var first=0
 
-    @MainActor static let all:[Section]=[history,atelier,engines,cities,expeditions,moon,liners,details,zeppelins,historians]+lineages+[orders,science,civilisations,wars,raids,battles,maps,ships,genealogy,enlightenment,art,music,weimar,inventions,research]
+    @MainActor static let all:[Section]=[history,atelier,engines,cities,expeditions,moon,register,liners,details,zeppelins,aviation,historians]+lineages+[orders,science,civilisations,wars,raids,battles,maps,genealogy,enlightenment,art,music,weimar,inventions,research]
 
     @MainActor private static var history:Section {
         let sheets:[(String,String,String)]=[("spruner500","c. 500 CE","Spruner"),("janvier1762","1762","Janvier"),("europe1812","1812","Andriveau-Goujon"),("sduk1844","1844","SDUK"),("rand1912","1912","Rand McNally")]
@@ -231,7 +236,7 @@ struct Section: Identifiable {
         Section(id:"details",title:["Famous ships in full detail","Berühmte Schiffe in allen Einzelheiten"],
                 text:["Ten ships cut open: rigging, every deck, cabins and guns, redrawn from original plans. Choose a part to learn what it was for and how sure it is.","Zehn Schiffe aufgeschnitten: Takelage, jedes Deck, Kammern und Geschütze, neu gezeichnet nach Originalplänen. Wählen Sie ein Teil und erfahren Sie, wozu es diente und wie sicher es belegt ist."],
                 route:.ships(.init(detail:"resolution")),entries:(StartData.shared?.details ?? []).map { Entry(title:$0.name,years:[$0.years,$0.years],route:.ships(.init(detail:$0.id))) }
-                    + [Entry(title:["All ships","Alle Schiffe"],route:.ships(.init()))])
+                    + [Entry(title:["All ships","Alle Schiffe"],route:.ships(.init(part:"ships")))])
     }
     private static var enlightenment:Section {
         let times:[(Int,Int,[String])]=[(1740,1758,["Voltaire and the king","Voltaire und der König"]),(1751,1772,["Encyclopédie and salons","Encyclopédie und Salons"]),
@@ -263,6 +268,15 @@ struct Section: Identifiable {
                     Entry(title:["Journeys","Reisen"],route:.historians(.init(view:"journeys"))),Entry(title:["Passages","Textstellen"],route:.historians(.init(view:"references"))),
                     Entry(title:["Timeline","Zeitleiste"],route:.historians(.init(view:"time"))),Entry(title:["On the map","Auf der Karte"],route:.history(area:HistoriansData.area))]
                     + (data?.start ?? []).compactMap { id in data?.people.first { $0.id==id } }.map { Entry(title:$0.short,years:$0.dates,route:.historians(.init(person:$0.id))) })
+    }
+    private static var aviation:Section {
+        let data=AviationData.shared
+        return Section(id:"aviation",title:["Early aviation","Frühe Luftfahrt"],
+                text:["From the first gliding flights to armchairs over the ocean in 1939: 31 aircraft as models to turn, 35 makers and airlines, and their lines on the map.","Von den ersten Gleitflügen bis zum Lehnsessel über dem Ozean 1939: 31 Flugzeuge als Modelle zum Drehen, 35 Hersteller und Fluglinien und ihre Linien auf der Karte."],
+                route:.aviation(.init()),entries:[
+                    Entry(title:["On the map","Auf der Karte"],route:.history(area:AviationData.area)),Entry(title:["All aircraft","Alle Flugzeuge"],route:.aviation(.init())),
+                    Entry(title:["Airlines","Fluglinien"],route:.aviation(.init(view:"airlines"))),Entry(title:["Makers","Hersteller"],route:.aviation(.init(view:"makers")))]
+                    + (data?.start ?? []).map { Entry(title:$0.name,years:[String($0.year),String($0.year)],route:.aviation(.init(item:$0.id))) })
     }
     private static var zeppelins:Section {
         let data=ZeppelinData.shared
@@ -298,12 +312,15 @@ struct Section: Identifiable {
                     Entry(title:["Artworks","Kunstwerke"],route:.art(.init())),Entry(title:["All artists","Alle Künstler"],route:.art(.init(mode:"artist"))),
                     Entry(title:["Leonardo da Vinci","Leonardo da Vinci"],route:.art(.init(person:"leonardo"))),Entry(title:["Works on the map","Werke auf der Karte"],route:.history(area:ArtData.mark))])
     }
-    private static var ships:Section {
-        Section(id:"ships",title:["Ships register","Schiffsregister"],
-                text:["The ships of the voyages and sea battles as coloured models to turn, with their stories.","Die Schiffe der Reisen und Seeschlachten als farbige Modelle zum Drehen, mit ihren Geschichten."],
+    private static var register:Section {
+        Section(id:"register",title:["Ships, vehicles and armies","Schiffe, Fahrzeuge und Armeen"],
+                text:["Thousands of ships, 30 tanks, 15 guns of the Napoleonic Wars and 62 units of soldiers, each a model to turn, with facts and sources.","Tausende Schiffe, 30 Panzer, 15 Geschütze der Napoleonischen Kriege und 62 Einheiten von Soldaten, alle als Modelle zum Drehen, mit Fakten und Quellen."],
                 route:.ships(.init()),entries:[
-                    Entry(title:["All ships","Alle Schiffe"],route:.ships(.init())),Entry(title:["All models of the atlas","Alle Modelle des Atlas"],route:.models(.init())),Entry(title:["Ships of discovery","Schiffe der Entdecker"],route:.ships(.init(period:"discovery",stories:true))),
-                    Entry(title:["Cook’s Resolution in detail","Cooks Resolution im Detail"],route:.ships(.init(detail:"resolution"))),Entry(title:["Bismarck","Bismarck"],route:.ships(.init(ship:"bismarck")))])
+                    Entry(title:["Whole register","Ganzes Register"],route:.ships(.init())),Entry(title:["Ships","Schiffe"],route:.ships(.init(part:"ships"))),
+                    Entry(title:["Tanks","Panzer"],route:.ships(.init(kind:"tank"))),Entry(title:["Cannons","Kanonen"],route:.ships(.init(kind:"cannon"))),
+                    Entry(title:["Greeks","Griechen"],route:.ships(.init(kind:"greek"))),Entry(title:["Romans","Römer"],route:.ships(.init(kind:"roman"))),
+                    Entry(title:["All soldiers","Alle Soldaten"],route:.ships(.init(part:"units"))),Entry(title:["All models of the atlas","Alle Modelle des Atlas"],route:.models(.init()))]
+                    + (StartData.shared?.register ?? []).map { Entry(title:$0.name,years:$0.years,route:.ships(.init(ship:$0.id))) })
     }
     private static var moon:Section {
         Section(id:"moon",title:["The Moon","Der Mond"],
@@ -394,6 +411,7 @@ struct CollectionHome: View {
         if parts.first=="lineage" {return [.lineage(.init(file:parts.count>1 ? String(parts[1]):"rome",view:parts.count>2 ? String(parts[2]):"cards",person:UserDefaults.standard.string(forKey:"person")))]}
         if parts.first=="raids" {return [.raids(.init(view:parts.count>1 ? String(parts[1]):"cities",city:UserDefaults.standard.string(forKey:"city"),plane:UserDefaults.standard.string(forKey:"plane")))]}
         if parts.first=="zeppelins" {return [.zeppelins(.init(list:parts.count>1 ? String(parts[1]):"flights",item:parts.count>2 ? String(parts[2]):nil,fly:UserDefaults.standard.bool(forKey:"fly")))]}
+        if parts.first=="aviation" {return [.aviation(.init(view:parts.count>1 ? String(parts[1]):"aircraft",item:parts.count>2 ? String(parts[2]):nil))]}
         if parts.first=="worldwars" {return [.wars(.init(view:parts.count>1 ? String(parts[1]):"1"))]}
         if parts.first=="navies" {return [.navies(.init(war:parts.count>2 ? String(parts[2]):"2",view:parts.count>1 ? String(parts[1]):"fleets"))]}
         if parts.first=="historians" {
@@ -402,7 +420,7 @@ struct CollectionHome: View {
         }
         if parts.first=="science" {return [.science(.init(field:parts.count>1 && parts[1] != "all" ? String(parts[1]):"",culture:parts.count>2 ? String(parts[2]):"",entry:UserDefaults.standard.string(forKey:"entry")))]}
         if parts.first=="civilisations" {return [.civilisations(.init(view:parts.count>1 ? String(parts[1]):"table",tech:parts.count>2 ? String(parts[2]):nil))]}
-        if parts.first=="ships" {return [.ships(parts.last=="detail" ? .init(detail:parts.count>2 ? String(parts[1]):"resolution"):parts.count>2 && parts[1]=="order" ? Self.ordered(String(parts[2])):.init(ship:parts.count>1 ? String(parts[1]):nil))]}
+        if parts.first=="ships" {return [.ships(parts.last=="detail" ? .init(detail:parts.count>2 ? String(parts[1]):"resolution"):parts.count>2 && parts[1]=="part" ? .init(part:String(parts[2])):parts.count>2 && parts[1]=="order" ? Self.ordered(String(parts[2])):.init(ship:parts.count>1 ? String(parts[1]):nil))]}
         if let section=Section.all.first(where:{ $0.id==parts.first ?? "" }) {
             guard parts.count>1 else {return [section.route]}
             return [section.id=="battles" ? .battle(String(parts[1])):CityPlan.all.contains(where:{ $0.id==parts[1] }) ? .city(String(parts[1])):Int(parts[1]).map { section.entries[$0].route } ?? section.route]
