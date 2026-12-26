@@ -10,6 +10,7 @@ import {craftOf} from './aviationData.js'
 import {startShipDetails} from './startShipDetails.js'
 import {specials} from './shipSpecials.js'
 import {startFiring} from './startFiring.js'
+import {startSeaBattles} from './startSeaBattles.js'
 import {landModels} from './land/register.js'
 import {startCities} from './startCities.js'
 import {cityOf} from './links.js'
@@ -96,5 +97,11 @@ test('the firing models on the start page are in the register, with their year a
   for(const [id,,year] of startFiring){
     assert.equal(models.get(id)?.y,year,id)
     await stat(new URL('../public/start/firing/'+id+'.webp',import.meta.url))
+  }
+})
+test('the sea battles on the start page exist, with a picture',async()=>{
+  for(const id of startSeaBattles){
+    assert.ok(battles.find(b=>b.id===id)?.sea,id)
+    await stat(new URL('../public/battles/'+id+'-thumb.webp',import.meta.url))
   }
 })
