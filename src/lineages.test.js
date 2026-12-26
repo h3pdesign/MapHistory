@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {access,readFile,readdir} from 'node:fs/promises'
+import {startLineages} from './startLineages.js'
 
 const root=new URL('../public/',import.meta.url)
 const read=async file=>JSON.parse(await readFile(new URL(file,root),'utf8'))
@@ -42,5 +43,15 @@ test('every shogun is there, one after the other',async()=>{
   for(const group of ['kamakura','ashikaga','tokugawa']){
     const terms=people.filter(p=>p.group===group).flatMap(p=>p.terms).sort((a,b)=>year(a[1])-year(b[1]))
     for(const [i,term] of terms.slice(1).entries())assert.ok(year(terms[i][2])<=year(term[1]),group+' '+term)
+  }
+})
+test('the start page shows rulers with a picture and the years of the data',async()=>{
+  for(const {file,people:shown} of startLineages.filter(l=>names.includes(l.file))){
+    const {people}=await read(`lineages/${file}.json`)
+    for(const [key,,,when] of shown){
+      const p=people.find(one=>one.key===key)
+      assert.ok(p?.picture,key)
+      if(file==='shoguns')assert.equal(when,p.terms[0].slice(1).map(year).join('–'),key)
+    }
   }
 })

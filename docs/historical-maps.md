@@ -761,6 +761,16 @@ The two regions add 223 events, each with its source, and share the older events
 - Routes: `data/campaigns/japan.txt` and `data/campaigns/shogun.txt`. They join documented stops, and their course in between is approximate, above all at sea.
 - Roads: the Five Highways of Edo in `data/roads-east.txt`, drawn with the [road network](#roads-of-europe) on every map of their time. The lines join the post stations, which lie 5 to 15 km apart.
 
+### All shoguns and their families
+
+Both maps have the button **All shoguns and their families**, and the start page has a section of its own. It shows the 39 shoguns of Kamakura, Muromachi and Edo as cards, as family trees with adoptions, and each on a page with dates, parents, wives, a short text, sources and links to events on the map. Two imperial princes who held the title in the 1330s stand in a group between the shogunates. Generals who bore the title before 1192, such as Sakanoue no Tamuramaro and Minamoto no Yoshinaka, are left out. 52 relatives join the lines.
+
+- Text and dates: `data/lineages/shoguns.txt`, after [Nippon.com](https://www.nippon.com/en/), Brinkley and [Japan Reference](https://jref.com), days of life from [Wikidata](https://www.wikidata.org), CC0. Where the sources differ by more than a day, only the year is given. Dates before 1582 follow the Julian calendar.
+- Pictures: [Wikimedia Commons](https://commons.wikimedia.org), in the public domain or under CC0, CC BY and CC BY-SA, with author and licence below each. Few were painted from life. The famous portrait of Yoritomo may show somebody else. For Yoritsugu, Koreyasu, Morikuni and Prince Nariyoshi no free portrait was found, and Hisaaki is shown by his written seal.
+- The descent of the Tokugawa from the Minamoto was claimed by Ieyasu and is not proven, so the tree does not draw it.
+
+Build: `python3 scripts/lineages.py FOLDER shoguns`. The format of the text file stands at the top of the script.
+
 Build: `python3 scripts/japan.py FOLDER` and `python3 scripts/roads_east.py`, then `scripts/campaigns.py` and `scripts/history.py`.
 
 ## Greek world
