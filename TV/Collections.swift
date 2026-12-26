@@ -46,7 +46,7 @@ enum CollectionFiles {
 
 /// A place in the app that the start page or another view can open directly.
 enum Destination: Hashable {
-    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),models(ModelsStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),aviation(AviationStart),wars(WarsStart),navies(NaviesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String),city(String),maps(String?),research(String?),questions
+    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),models(ModelsStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),aviation(AviationStart),wars(WarsStart),navies(NaviesStart),armies(ArmiesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String),city(String),maps(String?),research(String?),questions
 
     /// A page that a link of the website names, such as #moon?mission=apollo11 or #worldwars?war=2.
     init?(link:String) {
@@ -67,6 +67,7 @@ enum Destination: Hashable {
         if link.hasSuffix("-3d"),case let id=String(link.dropFirst().dropLast(3)),CityPlan.all.contains(where:{ $0.id==id }) {self = .city(id);return}
         let second=link.hasSuffix("war=2")
         if link.hasPrefix("#worldwars") {self = .wars(.init(view:second ? "2":"1"));return}
+        if link.hasPrefix("#armies") {self = .armies(.init(war:link.components(separatedBy:"war=").dropFirst().first ?? "2"));return}
         if link.hasPrefix("#navies") {self = .navies(.init(war:link.components(separatedBy:"war=").dropFirst().first ?? "2"));return}
         return nil
     }
@@ -87,6 +88,7 @@ enum Destination: Hashable {
         case .aviation(let start): AviationTV(start:start)
         case .wars(let start): WarsTV(start:start)
         case .navies(let start): NaviesTV(start:start)
+        case .armies(let start): ArmiesTV(start:start)
         case .historians(let start): HistoriansTV(start:start)
         case .civilisations(let start): CivilisationsTV(start:start)
         case .science(let start): ScienceTV(start:start)
@@ -414,6 +416,7 @@ struct CollectionHome: View {
         if parts.first=="aviation" {return [.aviation(.init(view:parts.count>1 ? String(parts[1]):"aircraft",item:parts.count>2 ? String(parts[2]):nil))]}
         if parts.first=="worldwars" {return [.wars(.init(view:parts.count>1 ? String(parts[1]):"1"))]}
         if parts.first=="navies" {return [.navies(.init(war:parts.count>2 ? String(parts[2]):"2",view:parts.count>1 ? String(parts[1]):"fleets"))]}
+        if parts.first=="armies" {return [.armies(.init(war:parts.count>2 ? String(parts[2]):"2",view:parts.count>1 ? String(parts[1]):"strength"))]}
         if parts.first=="historians" {
             let word=parts.count>1 ? String(parts[1]):"cards"
             return [.historians(HistoriansStart(link:"#historians="+word) ?? .init())]

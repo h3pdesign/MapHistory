@@ -54,6 +54,11 @@ fragment float4 moon(Out in [[stage_in]],constant Item &m [[buffer(1)]],texture2
     if(dot(normalize(in.at),m.a.xyz)>m.a.w) discard_fragment();
     return shown(c,1);
 }
+/// A finer piece of the Moon. Its points count from its own middle, and its picture lies with north above.
+fragment float4 square(Out in [[stage_in]],constant Item &m [[buffer(1)]],texture2d<float> picture [[texture(0)]]) {
+    if(dot(normalize(in.at+m.b.xyz),m.a.xyz)>m.a.w) discard_fragment();
+    return shown(picture.sample(sheet,in.uv).rgb,1);
+}
 fragment float4 sea(Out in [[stage_in]],texture2d<float> picture [[texture(0)]]) {
     float3 tone=picture.sample(ground,float2(in.uv.x,1-in.uv.y)).rgb;
     float3 q=normalize(in.at)+4;
@@ -69,12 +74,25 @@ fragment float4 site(Out in [[stage_in]],constant Item &m [[buffer(1)]],texture2
     float3 hole=m.a.xyz;
     float wide=m.a.w,soft=m.b.x;
     float3 tone=picture.sample(sheet,float2(in.uv.x,1-in.uv.y)).rgb;
-    float2 q=in.uv*2-1,away=abs(q-hole.xy),p=in.uv*wide;
+    bool flat=m.b.z>0;
+    float2 q=in.uv*2-1,away=abs(q-hole.xy),p=(in.uv-0.5)*wide;
     float stride=max(length(dfdx(p)),length(dfdy(p))),grain=0,size=wide/700;
     if(max(away.x,away.y)<hole.z) discard_fragment();
+    if(flat) tone/=1+0.4*tone;
     // Grain finer than the picture, only where the camera is near. It is made up.
-    for(int k=0;k<4;k++) {grain+=(noise(p/size)-0.5)*(1-smoothstep(size*0.25,size*0.6,stride));size*=0.41;}
-    return shown(tone*(1+grain*0.2),1-smoothstep(soft,0.99,max(abs(q.x),abs(q.y))));
+    for(int k=0;k<(flat ? 6:1);k++) {grain+=(noise(p/size)-0.5)*(1-smoothstep(size*0.25,size*0.6,stride));size*=0.41;}
+    // Close to a lander: clods and small hollows, lit from the upper left like the pictures.
+    if(!flat) for(int k=0;k<10;k++) {
+        if(size<stride*1.7 || size<0.02) break;
+        float show=(1-smoothstep(size*0.25,size*0.6,stride))*(1-smoothstep(1.5,9.0,stride));
+        float2 n=float2x2(float2(0.8,0.6),float2(-0.6,0.8))*p/size+float(k)*17.3;
+        grain+=show*1.5*(noise(n)-noise(n+float2(-0.16,0.34)));
+        float2 cell=floor(n*0.3),off=fract(n*0.3)-0.5-(float2(hash(cell),hash(cell+7.7))-0.5)*0.5;
+        float r=0.1+0.14*hash(cell+3.1),d=length(off)/r;
+        if(hash(cell+1.9)>0.45) grain+=show*2.1*dot(off/r,float2(0.35,-0.8))*(1-smoothstep(0.75,1.05,d))*smoothstep(0.0,0.5,d);
+        size*=0.41;
+    }
+    return shown(tone*(1+grain*(flat ? 0.3:0.2)),1-smoothstep(soft,0.99,max(abs(q.x),abs(q.y))));
 }
 
 // Lines and stars -----------------------------------------------------------------

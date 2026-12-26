@@ -36,6 +36,7 @@
 		50265D76601C0D66F95A328E /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 9C3671237C1574AF6FF9AEC1 /* PrivacyInfo.xcprivacy */; };
 		519F73F5545F6C80740D627D /* ResearchTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2A88E821F60CD82F113701 /* ResearchTV.swift */; };
 		51DAE3475BC070B50231AA56 /* StudioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 492E5C61D64F1A8A3BB0E762 /* StudioView.swift */; };
+		55E6A4B6539BBB4D69FD7772 /* ArmiesTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED207CBBC4D12781C12DDE8A /* ArmiesTV.swift */; };
 		57F0138D8AAD7B5706FA2E45 /* Input.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C9805C8FDAF304C33D5386B /* Input.swift */; };
 		59321B9FB83260E8E17D600D /* Introduction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00534831406F151A910A7188 /* Introduction.swift */; };
 		5F2762AD6A0D57299FA66FAE /* SeaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D678D63D39403BF827AEB551 /* SeaView.swift */; };
@@ -237,6 +238,7 @@
 		E4E4237C366EB860B6C6EB72 /* events.sqlite */ = {isa = PBXFileReference; lastKnownFileType = file; path = events.sqlite; sourceTree = "<group>"; };
 		E8DD84B3CF5DBB7C4ABAFE18 /* BattleTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BattleTV.swift; sourceTree = "<group>"; };
 		EBE9B1C677A90FCF8CE54890 /* EaselPicture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EaselPicture.swift; sourceTree = "<group>"; };
+		ED207CBBC4D12781C12DDE8A /* ArmiesTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArmiesTV.swift; sourceTree = "<group>"; };
 		F118D1914B4279BB0E65BA86 /* ScienceTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScienceTV.swift; sourceTree = "<group>"; };
 		FC7037CE0F3E3D38B28C3B9D /* DrawnMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrawnMap.swift; sourceTree = "<group>"; };
 		FCC4BF5A05281B9E65C3304A /* ArtData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtData.swift; sourceTree = "<group>"; };
@@ -345,6 +347,7 @@
 			children = (
 				3759A0D23A3BBD7CD37C529C /* AirWing.swift */,
 				CFAE0307A9FE6E11BA7AB95E /* Archive.swift */,
+				ED207CBBC4D12781C12DDE8A /* ArmiesTV.swift */,
 				FCC4BF5A05281B9E65C3304A /* ArtData.swift */,
 				A9A1CFD4C20C075C6092DEBC /* ArtTV.swift */,
 				D4843BBF2B00FC667329AAC2 /* Assets.xcassets */,
@@ -846,6 +849,7 @@
 			files = (
 				D8AC21EDF6DAD551168D23A2 /* AirWing.swift in Sources */,
 				8C8FA9DDBD532D0BA0A11910 /* Archive.swift in Sources */,
+				55E6A4B6539BBB4D69FD7772 /* ArmiesTV.swift in Sources */,
 				8310E3548921F75569E4D465 /* ArtData.swift in Sources */,
 				876CDE65E9FE09BB7FB65143 /* ArtTV.swift in Sources */,
 				88143E95CF918615C17D479C /* AtelierTV.swift in Sources */,
