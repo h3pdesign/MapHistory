@@ -760,7 +760,7 @@ en The dahabeah was a house on the water. Travellers lived in cabins at the ster
 de Die Dahabije war ein Haus auf dem Wasser. Reisende wohnten in Kabinen am Heck, während die Mannschaft das Boot den Nil hinauf segelte, ruderte oder zog.
 unsure all
 
-= *liner | steam | britain
+= *liner | liner | britain
 rig Steam engines, three funnels, masts almost without sails | Dampfmaschinen, drei Schornsteine, Masten fast ohne Segel
 en On fast liners Nellie Bly crossed the Atlantic and the Pacific in 1889 and 1890. She went round the world in 72 days and beat the hero of Jules Verne.
 de Auf schnellen Linienschiffen überquerte Nellie Bly 1889 und 1890 den Atlantik und den Pazifik. Sie kam in 72 Tagen um die Welt und schlug den Helden von Jules Verne.
@@ -905,7 +905,7 @@ rig Oars and one sail, in five sections | Riemen und ein Segel, in fünf Teilen
 en Henry Morton Stanley had the boat carried through East Africa in sections. In it he sailed round Lake Victoria and Lake Tanganyika and followed the Congo to the last cataracts, from 1874 to 1877. It was named after Alice Pike.
 de Henry Morton Stanley ließ das Boot in Teilen durch Ostafrika tragen. Mit ihm umfuhr er von 1874 bis 1877 den Victoriasee und den Tanganjikasee und folgte dem Kongo bis zu den letzten Stromschnellen. Es war nach Alice Pike benannt.
 
-= titanic | steam | britain | 1912
+= titanic | liner | britain | 1912
 data Q25173
 size 269.1 x 28.2
 built 1911 | Belfast, Harland & Wolff | Belfast, Harland & Wolff
@@ -916,7 +916,7 @@ en The largest ship of her day sank on her first voyage from Southampton to New 
 de Das größte Schiff seiner Zeit sank auf der ersten Fahrt von Southampton nach New York. Die Boote reichten nur für etwa die Hälfte der Menschen an Bord. Das Unglück führte zum ersten internationalen Vertrag über die Sicherheit auf See.
 days #history?event=1912%20EmTitanic | The voyage of the Titanic by the hour | Die Fahrt der Titanic nach Stunden
 
-= carpathia | steam | britain | 1912
+= carpathia | liner | britain | 1912
 data Q504096
 size 164.6 x 19.7
 built 1902 | Wallsend, Swan & Hunter | Wallsend, Swan & Hunter
