@@ -7,6 +7,12 @@ struct InventionStart: Hashable {
     /// The event of a machine among the specials.
     var event:Int?
 }
+/// How an invention works and, for major ones, what followed.
+enum InventionDetails {
+    private static let all:[String:[[String]]]=CollectionFiles.read("inventions/details") ?? [:]
+    static func of(_ event:Event)->[[String]] {all[String(event.id)] ?? []}
+    static func heading(_ i:Int,_ tr:Lang)->String {i>0 ? tr("What followed","Was daraus wurde"):tr("How it works","So funktioniert es")}
+}
 /// The inventors with their life, and the world's fairs, from public/inventors through scripts/tv-collections.mjs.
 struct InventorData: Decodable, Sendable {
     struct Group:Decodable,Sendable {let id,tone:String;let name:[String]}
@@ -20,6 +26,8 @@ struct InventorData: Decodable, Sendable {
         let name:[String]
         let dates:String
         let text:[String]
+        /// The second part of the life.
+        let more:[String]?
         let picture:ArtData.Picture?
         let homes:[Home],events:[Entry],works:[Work],links:[Link],sources:[String]
         var file:String? {picture==nil ? nil:"art/people/"+id+".webp"}
@@ -486,6 +494,10 @@ private struct InventionPage: View {
     @ViewBuilder private func story(_ event:Event)->some View {
         let ties=wall.ties(of:event),themes=AtlasModel.themes(of:event)
         Text(tr(event.note)).font(.system(size:29)).lineSpacing(6).fixedSize(horizontal:false,vertical:true)
+        ForEach(Array(InventionDetails.of(event).enumerated()),id:\.offset) { i,text in
+            heading(InventionDetails.heading(i,tr))
+            Text(tr(text)).font(.system(size:29)).lineSpacing(6).fixedSize(horizontal:false,vertical:true)
+        }
         small([event.source,URL(string:event.url)?.host()?.replacing(/^www\./,with:"") ?? ""].filter { !$0.isEmpty }.joined(separator:" · "))
         plates(DrawingData.plates(of:event.id))
         if DrawingData.holds(event),item.id != "machine \(event.id)" {
@@ -517,6 +529,7 @@ private struct InventionPage: View {
         Text(p.dates+(group.map { " · "+tr($0.name) } ?? "")).font(.caption24).foregroundStyle(Color.accent)
         Text(tr(p.name)).font(.story(46)).fixedSize(horizontal:false,vertical:true)
         Text(tr(p.text)).font(.system(size:29)).lineSpacing(6).fixedSize(horizontal:false,vertical:true)
+        if let more=p.more {Text(tr(more)).font(.system(size:29)).lineSpacing(6).fixedSize(horizontal:false,vertical:true)}
         if !p.events.isEmpty {
             heading(tr("Inventions and events","Erfindungen und Ereignisse"))
             ForEach(p.events,id:\.self) { entry in
