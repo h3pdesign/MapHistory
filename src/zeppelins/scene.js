@@ -10,6 +10,8 @@ import {above,read,soften,unwound} from '../steady.js'
 // The flyovers: an airship, drawn many times too large, follows its way over the relief of the Earth. Space moves with
 // the point in the middle of the view, see src/zeppelins/ground.js. Paths and ship hang in a group that carries the whole globe.
 const V=T.Vector3,{clamp,lerp,smoothstep}=T.MathUtils,rad=Math.PI/180,LONG=.36
+// How fast a flight goes by at the usual pace. Below 1 it leaves more time to look around.
+const CALM=.75
 export const colours={early:'#ffd24a',airline:'#7fd6a4',war:'#ff7f6b',ocean:'#8cc8ff',today:'#d9b8ff'}
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a))
 
@@ -276,7 +278,7 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
       playing.speed+=(goal-playing.speed)*(1-Math.exp(-past/170))
       if(!goal&&playing.speed<.01)playing.speed=0
       if(playing.speed){
-        playing.t=Math.min(playing.p.total,playing.t+past*playing.speed);moving=true
+        playing.t=Math.min(playing.p.total,playing.t+past*playing.speed*CALM);moving=true
         if(playing.t>=playing.p.total){playing.going=false;playing.speed=0}
         for(const w of ship?.props||[])w.rotation.x+=past*.02*Math.min(1,playing.speed)
         changed(playing)
