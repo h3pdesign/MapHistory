@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {check,recorded,spars,railAt,ports,portSize,portFoot} from './plan.js'
-import {side,long,cross,crossReach,deckUpper,deckGun,deckLower,deckHold,ends} from './draw.js'
+import {side,long,cross,crossReach,deckUpper,deckGun,deckLower,deckHold,ends,fittings,ink} from './draw.js'
 import {proofs,sources,sheets,notes,parts,nameYards} from './texts.js'
 
 nameYards(spars)
@@ -19,7 +19,7 @@ test('The drawings of the Resolution have the dimensions written on the Admiralt
 })
 
 test('Every part of every sheet can be explained, in two languages and with its source',()=>{
-  const drawn=new Set(),every=[true,false].flatMap(banks=>[side({banks}),side({banks,sail:false}),long({banks}),deckUpper({banks}),ends({banks}),...Array.from({length:crossReach[1]-crossReach[0]+1},(_,i)=>cross(crossReach[0]+i,{banks}))]).concat(deckGun(),deckLower(),deckHold())
+  const drawn=new Set(),every=[true,false].flatMap(banks=>[side({banks}),side({banks,sail:false}),long({banks}),deckUpper({banks}),ends({banks}),...Array.from({length:crossReach[1]-crossReach[0]+1},(_,i)=>cross(crossReach[0]+i,{banks}))]).concat(deckGun(),deckLower(),deckHold(),fittings())
   for(const svg of every){
     assert.doesNotMatch(svg,/NaN|undefined/)
     for(const [,id] of svg.matchAll(/data-part="(\w+)"/g))drawn.add(id)
@@ -33,4 +33,13 @@ test('Every part of every sheet can be explained, in two languages and with its 
     if(proof!=='typical')assert.ok(from.length,id+' needs a source')
   }
   assert.deepEqual(Object.keys(notes),Object.keys(sheets))
+})
+
+test('The line drawing holds every part and no colour',()=>{
+  for(const svg of [side(),long({banks:true}),cross(68),deckUpper(),deckLower(),ends(),fittings()]){
+    const pen=ink(svg),count=s=>[...s.matchAll(/data-part=/g)].length
+    assert.equal(count(pen),count(svg))
+    assert.doesNotMatch(pen,/NaN|undefined/)
+    assert.deepEqual([...new Set([...pen.matchAll(/(?:fill|stroke)="(#\w+)"/g)].map(m=>m[1]))].filter(c=>!['#111','#fff'].includes(c)),[])
+  }
 })

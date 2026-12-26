@@ -10,7 +10,7 @@ import {begin,read,slim,vectors} from './vectorMap.js'
 //            names, dates  English and German. dates or years, first and last
 //            colour, points (longitudes and latitudes in turn), and what else is known: kind as in kinds below,
 //            side and campaign as names, stops as [file,campaign,number] in public/stops, people,
-//            text for further words, expedition for its id in Discovering the World
+//            text for further words, told for the words that mark a route known from stories alone, expedition for its id in Discovering the World
 //   lines  its shapes, trace its line on the screen, or box the space of its name
 //   theme  the map that it belongs to, from view.theme
 //   quiet  true for a network without names. It only counts where there is nothing else
@@ -119,11 +119,12 @@ export function eventsAlong(rows,points,[from,to]){
 //   region(id)  opens the region of a map, if that is not the one in use
 export async function routeCard(section,{about,theme},{events,choose,row,details,follow,open,region}){
   const make=(tag,text='',name='')=>Object.assign(document.createElement(tag),{textContent:text,className:name})
-  const {names,dates,years,kind,side,campaign,people,text,stops,expedition,points,colour}=about
+  const {names,dates,years,kind,side,campaign,people,text,stops,expedition,points,colour,told}=about
   const when=dates?pick(dates):years?spanText(years):''
   section.style.setProperty('--tone',colour)
   section.append(make('small',[when,side&&pick(side),kind&&pick(kinds[kind])].filter(Boolean).join(' · ')),make('h2',pick(names)))
   const facts=[people,campaign&&pick(campaign)!==pick(names)&&pick(campaign),text&&pick(text)].filter(Boolean)
+  if(told)section.append(make('p',pick(told),'sagaNote'))
   if(points&&kind!=='f'){
     const long=kilometres(points),step=10**Math.max(0,Math.floor(Math.log10(long||1))-1)
     if(long>=1)facts.push(t('about ','etwa ')+(Math.round(long/step)*step).toLocaleString(language)+t(' km along the drawn line',' km entlang der gezeichneten Linie'))
@@ -179,7 +180,8 @@ export async function routeCard(section,{about,theme},{events,choose,row,details
       if(section.isConnected&&found.length)halts.append(heading(t('Route','Verlauf')),make('p',found.join(' – ')))
     }
     if(!points||!years||!section.isConnected)return
-    const near=eventsAlong(rows,points,dates?yearsIn(dates[0],years):years)
+    // Beside a proven route stand proven events only.
+    const near=eventsAlong(told?rows:rows.filter(r=>r[3]!=='t'),points,dates?yearsIn(dates[0],years):years)
     if(near.length)beside.append(heading(t('Events of that time along the route','Ereignisse dieser Zeit an der Route')),...near.map(item=>{
       const b=make('button')
       row(b,item)

@@ -13,6 +13,8 @@ import {begin,free,tappable,read,shape,slim,strength,vectors,write} from './vect
 // same boxes, so that names below keep clear. map.controls offers one button for each campaign.
 const halo='#fbf5e4'
 const dashes={r:[9,6],s:[2,6],l:[14,5]}
+// A route that a saga tells, on land and at sea.
+const TOLD=[11,4,2.5,4]
 // The width of a route where few share the map, before slim() of vectorMap.js.
 const broad=size=>Math.max(1.6,Math.min(4.6,1.1+Math.log2(size/5)*.75))
 export const overlaps=(a,b)=>a[0]<=b[1]&&a[1]>=b[0]
@@ -76,12 +78,12 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
   let clock=null
   const at=[0,0,0]
   function load(){
-    return loading??=read('campaigns/'+file).then(({sides,campaigns,title,short,unit=1000})=>{
-      data={title,sides,short,campaigns:campaigns.map(c=>{
+    return loading??=read('campaigns/'+file).then(({sides,campaigns,title,short,told,unit=1000})=>{
+      data={title,sides,short,told,campaigns:campaigns.map(c=>{
         const courses=c.routes.map(r=>shape(r.at(-1),unit)),lane=lanes(courses.map(r=>r.points))
         return {...c,routes:c.routes.map(([side,kind,years,en,de,when,wann],n)=>{
           const item=rounded(courses[n],kind==='s'?SEA:undefined)
-          const about={names:[en,de],dates:[when,wann],years,colour:sides[side][0],kind,side:sides[side].slice(1),campaign:c.name,stops:[file,c.id,n],points:courses[n].points}
+          const about={names:[en,de],dates:[when,wann],years,colour:sides[side][0],kind,side:sides[side].slice(1),campaign:c.name,told,stops:[file,c.id,n],points:courses[n].points}
           return Object.assign(item,{places:courses[n].points,about,side,kind,years,lane:lane[n],colour:sides[side][0],names:[en,de],dates:[when,wann]})
         })}
       })}
@@ -195,7 +197,7 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
       path();ctx.stroke()
       if(arrow)tip(1.3*less)
       ctx.globalAlpha=solid*open*.95
-      ctx.strokeStyle=ctx.fillStyle=r.colour;ctx.lineWidth=width;ctx.setLineDash((dashes[r.kind]||[]).map(d=>d*less))
+      ctx.strokeStyle=ctx.fillStyle=r.colour;ctx.lineWidth=width;ctx.setLineDash(((data.told?TOLD:dashes[r.kind])||[]).map(d=>d*less))
       path();ctx.stroke();ctx.setLineDash([])
       if(arrow)tip(0)
     }

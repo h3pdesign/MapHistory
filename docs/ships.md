@@ -8,6 +8,7 @@ The [ships register](https://h3pdesign.github.io/MapHistory/#ships) shows every 
 - A ship that fought in several battles has one page. Same name, same navy and a similar number of guns within 30 years count as the same ship, unless she was lost before. Known exceptions stand in [ships.txt](../data/ships.txt) in the lines with `!`. Other mistakes of this kind are possible, above all in the 17th century.
 - About 150 ships have a story written for the register. The others show what the battle says about them and a text on their type.
 - Launch year, yard and some sizes of 302 ships of the battles come from [Wikidata](https://www.wikidata.org/) (CC0) in [ship-facts.txt](../data/ship-facts.txt). Only ships with one entry that fits name, navy and time were taken. Each page links its entry. The other facts of a battle come from the sources of [that battle](battles.md).
+- The exact type and the guns stand in [ship-guns.txt](../data/ship-guns.txt), whose first lines explain the format. Steel ships go by their class. British ships under sail get their rate from the number of guns, all others are called after deck and guns. Guns under sail are the usual establishment for that number of guns and marked so. Classes without a source in the file were written from general knowledge, and the page says so. For the ironclads and gunboats of 1849 to 1866 and most ships of the journeys the calibres are still missing.
 - Models of sailing and rowed warships show the type of the time and not the single ship. Steel ships follow their class. Ships of the expeditions follow the [drawings on the map](expeditions.md#ships), with the same doubts about colours. Sizes marked as estimated were chosen to fit the type.
 
 ## Models
@@ -25,9 +26,12 @@ A special with drawings of its own for one ship is added in [shipSpecials.js](..
 
 ## Cook's Resolution
 
-[The special](https://h3pdesign.github.io/MapHistory/#ships?special=resolution) shows side view, lengthwise section, a cross-section that moves along the ship, five decks, stern, lines and bow, in two states: spring 1772 with the works built for Joseph Banks, and July 1772 as she sailed.
+[The special](https://h3pdesign.github.io/MapHistory/#ships?special=resolution) shows side view, lengthwise section, a cross-section that moves along the ship, five decks, stern, lines and bow, and a sheet with enlarged fittings, in two states: spring 1772 with the works built for Joseph Banks, and July 1772 as she sailed.
 
 - The numbers in [plan.js](../src/resolution/plan.js) were measured on pictures of four Admiralty plans in Royal Museums Greenwich: [ZAZ6559](https://www.rmg.co.uk/collections/objects/rmgc-object-86350), [ZAZ6560](https://www.rmg.co.uk/collections/objects/rmgc-object-86351), [ZAZ6561](https://www.rmg.co.uk/collections/objects/rmgc-object-86352) and [ZAZ6562](https://www.rmg.co.uk/collections/objects/rmgc-object-86353). The pictures are under copyright and are not in the repository.
 - [draw.js](../src/resolution/draw.js) makes every sheet from these numbers. [A test](../src/resolution/resolution.test.js) compares them with the dimensions written on the plans.
+- [detail.js](../src/resolution/detail.js) adds the small work (nails, joints, knees, blocks, tackles, furniture) and [fittings.js](../src/resolution/fittings.js) the enlarged pieces. Most of it is usual for the time and marked so.
+- `ink` in [pen.js](../src/resolution/pen.js) turns any sheet into a black and white line drawing. The page has a switch for it, off at first.
+- `feature` in [shipSpecials.js](../src/shipSpecials.js) gives the ship the large place above all others in the register. After a change of the side view, take its picture `public/ships/resolution/feature.webp` anew: left half in colour, right half as line drawing.
 - [texts.js](../src/resolution/texts.js) explains each part, says whether it is on the plan, named in the records, worked out or only usual for the time, and gives the source.
 - Not certain: some digits in the table of masts and yards, the exact look after the alterations at Sheerness, the gun deck (no plan known), which ports had no gun, and all colours and contents.
