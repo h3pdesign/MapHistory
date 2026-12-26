@@ -165,7 +165,7 @@ A ship has a folder there with four files:
 
 ## The navies compared
 
-[The comparison](https://h3pdesign.github.io/MapHistory/#navies) sets the German, British, French, Russian or Soviet, American and Japanese navies side by side, for 1914–1918 (`#navies?war=1`) and 1939–1945 (`#navies?war=2`). [naviesList.js](../src/naviesList.js) names every large warship lost, [naviesData.js](../src/naviesData.js) holds all other figures with their sources, [navies.js](../src/navies.js) draws the page. Totals of large ships and the table of who sank whom are counted from the list, so a corrected line changes them everywhere.
+[The comparison](https://h3pdesign.github.io/MapHistory/#navies) sets the German, British, French, Russian or Soviet, American and Japanese navies side by side, for 1914–1918 (`#navies?war=1`) and 1939–1945 (`#navies?war=2`). Two older wars have their own navies: the Seven Years' War (`#navies?war=seven`) and the Napoleonic Wars (`#navies?war=napoleon`), see below. [naviesList.js](../src/naviesList.js) and [naviesSail.js](../src/naviesSail.js) name every large warship lost, [naviesData.js](../src/naviesData.js) holds all other figures with their sources, [navies.js](../src/navies.js) draws the page. Totals of large ships and the table of who sank whom are counted from the list, so a corrected line changes them everywhere.
 
 **What the list holds.** Battleships, battlecruisers, German armoured ships, aircraft and seaplane carriers, escort carriers and cruisers that were finished and in service. Britain includes the Dominions.
 
@@ -191,6 +191,32 @@ A ship has a folder there with four files:
 - Japan 1914–1918 is a minimum: Tsingtao (295), the Mediterranean (78), the Tsukuba (305) and the Kawachi (500). No total for the navy was found, also not in the Japanese government's statistics.
 
 **Battles.** A choice, not a count of all victories. Who won Jutland and the Coral Sea is open, so both have no winner.
+
+### The Seven Years' War and the Napoleonic Wars
+
+[naviesSail.js](../src/naviesSail.js) holds both wars: every ship of 50 guns and more that was lost, and all other figures. Losses follow the appendices of Clowes, The Royal Navy, vols. 3 and 5, for Britain, France, Spain and the Netherlands, and Anderson, Naval Wars in the Baltic, for Russia, Sweden and Denmark.
+
+**What counts.** A ship of the line has 60 guns or more, a three-decker 90 or more; ships of 50 to 58 guns stand apart. A ship that its own side sank or burnt because of the enemy counts for the enemy, and so does a ship damaged in battle and wrecked soon after. The British Resolution and Essex ran aground undamaged at Quiberon Bay and count as wrecks.
+
+**1755–1763.**
+
+- Left out: the Oriflamme on 28 February 1758, which Clowes has driven ashore, because she reached Cartagena (Lacour-Gayet) and was taken in 1761; the Robuste "en flûte" of December 1758, because the warship of that name still served in 1759; two Spanish ships taken unfinished at Havana.
+- Clowes gives no day for the Léopard, the Dragon and the Aigle. The year of the Aigle, 1758, is from general knowledge and was not checked.
+- One Russian ship of 54 guns has no name in Anderson.
+- Strength in 1756: Mahan for Britain, France and Spain, Anderson for Russia (18 in the Baltic, 2 at Archangel) and Sweden.
+- The dead: Clowes gives 1,512 British sailors killed and 133,708 dead of disease or missing, deserters included; nobody has separated them. For France only the dead of Quiberon Bay are counted. The 64,373 prisoners are after Renaud Morieux.
+
+**1803–1815.**
+
+- William James (vol. 6) counts 13 British ships of the line lost, 36 French, 11 Spanish, 4 Dutch and 18 Danish. The list agrees for Britain and the Netherlands. It has four more French ones (Jean Bart, wrecked, and three taken at Venice, both from Troude), one more Spanish and one more Danish.
+- The Russian ships at Lisbon were handed over to Britain until the peace; two came back in 1813. Four in the Adriatic went to Austria and in 1809 to France. Anderson tells of both.
+- The Turkish ships burnt after Athos follow the sources of the battle in this app. One name is uncertain.
+- Strength is not of one year: James for Britain (83 fit for sea of 105) and France (40 to 45, the higher number is shown) in January 1805, for the Netherlands in 1803 (not more than seven) and for Spain the 25 to 29 ships promised in the treaty of January 1805. Anderson for Denmark in 1807 and for the 26 Russian ships commissioned in the Baltic in 1803.
+- The dead: Hodge (1855) covers 1793–1815, and his 72,102 dead of disease and accidents are an estimate. For the other navies there are only parts: Trafalgar for France and Spain, the prisoners for Denmark and Norway (about 5 in 100 of 7,000).
+
+**Frigates** are counted from Clowes for Britain and, for 1755–1763, for France and Spain (24 guns and more, for Britain after 1803 28 and more), from James for the other navies after 1803 and from Anderson for Russia.
+
+**Trade.** Mahan, partly after Martin and Norman. The French captures of 1756–1761 miss the second half of 1760.
 
 ## Themes, events and journeys
 

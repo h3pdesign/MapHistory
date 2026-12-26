@@ -219,7 +219,7 @@ const openers={
   },
   async navies(link){
     if(!navies){
-      navies=adopt((await import('./navies.js')).createNavies(()=>go('worldwars')),'header')
+      navies=adopt((await import('./navies.js')).createNavies(sail=>go(sail?'history':'worldwars')),'header')
       navies.addEventListener('warchange',({detail})=>{if(navies.open&&section==='navies')setLink(links.navies+'?war='+detail)})
     }
     await navies.start(link)

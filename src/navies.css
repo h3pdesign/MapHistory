@@ -1,9 +1,15 @@
-/* Comparison of six navies in both World Wars. One colour for each navy, checked for colour blindness in both settings. */
+/* Comparison of the navies in four wars. One colour for each navy, checked for colour blindness in both settings. */
 #navies{--uk:light-dark(#257de0,#338ced);--de:light-dark(#f47230,#e76624);--fr:light-dark(#00b894,#00a888);--ru:light-dark(#f2a600,#d28e05);--us:light-dark(#ee7fac,#e24d8b);--jp:light-dark(#008a17,#0aac23);--ot:light-dark(#6d5a8f,#a08cc4);--none:light-dark(#9aa5a6,#76827f);
+  /* Navies that never stand beside Germany, Japan and the United States share their colours. */
+  --es:light-dark(#f47230,#e76624);--nl:light-dark(#008a17,#0aac23);--se:light-dark(#008a17,#0aac23);--dk:light-dark(#ee7fac,#e24d8b);
   --war:light-dark(#8a6a3a,#d0aa72);inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:light-dark(#f6f8f7,#121918)}
 #navies.second{--war:light-dark(#4f6472,#9db6c6)}
+#navies.sail .navyScene svg{height:clamp(38px,6vw,76px)}
+#navies.sail .navyShape svg{height:24px}
+#navies.sail .navyShip{height:40px}
+#navies.sail .navyShip svg{height:32px}
 /* The sea stays dark in both settings, so its marks keep the colours for dark. */
-#navies :is(.navyHero,.navyRows){--uk:#4a9cf5;--de:#f0762f;--fr:#12b897;--ru:#dc9a14;--us:#ec6aa0;--jp:#24bd3b;--ot:#ab98d0;--none:#8d9a97;--text:#eef3f2}
+#navies :is(.navyHero,.navyRows){--uk:#4a9cf5;--de:#f0762f;--fr:#12b897;--ru:#dc9a14;--us:#ec6aa0;--jp:#24bd3b;--es:#f0762f;--nl:#24bd3b;--se:#24bd3b;--dk:#ec6aa0;--ot:#ab98d0;--none:#8d9a97;--text:#eef3f2}
 #navies[open]{display:flex;flex-direction:column}
 #navies [hidden]{display:none!important}
 #navies>header{flex:none}
@@ -22,7 +28,7 @@
 #navies .navyDeep{width:100%;padding:20px 0 28px;border-top:2px solid #8fc0cf;background:linear-gradient(#235467,#0d2733)}
 .navyDeep>div{color:var(--text);width:min(1240px,100% - 48px);margin:auto}
 #navies .navyDeep p{margin:0 0 10px;font-size:13.5px;font-weight:600;color:#d5e3e8}
-.navyScore{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.navyScore{display:grid;grid-template-columns:repeat(var(--count,6),minmax(0,1fr));gap:10px}
 .navyScore>div{padding:11px 13px 13px;border:1px solid #ffffff21;border-radius:12px;background:#07181f73}
 #navies .navyScore h3{white-space:nowrap}
 .navyScore>div>div{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:0 6px;margin-top:6px}
@@ -34,8 +40,8 @@
 .navyUp svg,.navyLinks svg,.navyBattles svg,.navyClear svg{width:15px;height:15px}
 #navies .navyHero h2{height:auto;margin:5px 0 10px;font:normal 42px/1.1 var(--serif);letter-spacing:-.8px}
 .navyHero p{max-width:640px;margin:0 0 20px;font-size:15.5px;line-height:1.55;color:#d3dadb}
-.navyWars{display:flex;gap:8px}
-#navies .navyWars button{display:grid;justify-items:start;gap:1px;height:auto;min-height:52px;padding:8px 16px;border:1px solid #ffffff3d;border-radius:10px;color:#e6ebeb;background:none;line-height:1.3}
+.navyWars{display:flex;flex-wrap:wrap;gap:8px}
+#navies .navyWars button{display:grid;justify-content:start;justify-items:start;text-align:left;gap:1px;height:auto;min-height:52px;padding:8px 16px;border:1px solid #ffffff3d;border-radius:10px;color:#e6ebeb;background:none;line-height:1.3}
 #navies .navyWars button:hover{background:#ffffff1a}
 #navies .navyWars button[aria-pressed=true]{background:#f1ede4;color:#17303b}
 .navyWars small{font-size:12.5px;font-variant-numeric:tabular-nums}
@@ -143,9 +149,10 @@
   #navies .navyHero h2{font-size:34px}
   .navyScore{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .navyScore>div{padding:10px 11px 12px}
-  #navies .navyWars button{flex:1}
+  #navies .navyWars button{flex:1 1 40%}
   .navyScene i:nth-child(n+5){display:none}
   .navyScene svg{height:20px}
+  #navies.sail .navyScene svg{height:46px}
   .navyRow{grid-template-columns:minmax(0,1fr);gap:9px;padding:14px}
   .navyRow>div:first-child{display:grid;grid-template-columns:1fr auto;align-items:baseline}
   .navyRow>div:first-child>span{grid-row:2;grid-column:1/-1}
@@ -153,6 +160,8 @@
   .navyGroup>div{gap:0 1px}
   #navies .navyShip{height:25px}
   .navyShip svg{height:13px}
+  #navies.sail .navyShip{height:34px}
+  #navies.sail .navyShip svg{height:26px}
   /* The whole table fits a phone. */
   .navyMatrix{table-layout:fixed}
   .navyMatrix :is(th,td){height:42px;padding:0}
