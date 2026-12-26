@@ -2,6 +2,17 @@
 
 The [ships register](https://h3pdesign.github.io/MapHistory/#ships) shows every ship of the expeditions, the sea battles, the hunt for the Bismarck, and the famous ocean liners, as a coloured model on a stand. A page per ship gives its facts, its story, its voyages and battles, its sources and a note on how sure the look is. Links: `#ships?ship=victory-1795` for one ship, `#ships?period=discovery&type=sail&country=spain&stories&q=columbus` for a filtered wall, `#ships?special=<id>` for a special.
 
+The wall shows the ships in groups with one row of the best known ones each. `order` in the link chooses the order: `kind` (the usual one), `country`, `period`, `year`, `name` or `length`. Without a filter for one type or country, the first three show groups. Ships without a known length stand last in the order by length.
+
+## All models
+
+[The overview](https://h3pdesign.github.io/MapHistory/#models) shows everything the atlas has as a model: the ships, the ships in full detail, aircraft, airships, rockets, spacecraft and rovers, the machines of the steam, diesel and rocket pages, the cities and the battles in 3D. Each tile leads to the place where the model is at home. Links: `#models?kind=airships`, `#models?order=year` or `name`, `#models?q=midway`.
+
+- [modelList.js](../src/modelList.js) reads the data of the galleries, so a new ship, airship, mission, machine or battle appears by itself. Rockets, spacecraft, aircraft of the sea battles and cities have their names in [modelsData.js](../src/modelsData.js). `src/models.test.js` fails when one is missing.
+- `node scripts/model-pictures.mjs` draws the pictures no other gallery has, into `public/models`.
+- The year of an aircraft of the sea battles is that of its battle, the year of a rocket or spacecraft that of its first flight in this atlas.
+- The machines are drawings, not models in 3D. Three landers without a model of their own share one, and its tile says so.
+
 ## Contents and limits
 
 - 3,608 entries. 109 of them are types: ships whose name is not known, or that go by their captain or city in the battles, share one page for each type and navy.

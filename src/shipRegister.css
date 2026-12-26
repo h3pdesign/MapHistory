@@ -1,26 +1,27 @@
-#ships{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:var(--surface)}
-#ships[open]{display:grid;grid-template:var(--head) auto minmax(0,1fr)/minmax(0,1fr)}
-#ships [hidden]{display:none!important}
-#ships h1{margin:0;font-size:16px;font-weight:650;letter-spacing:-.3px}
-#ships.tabbed header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#ships h2{display:block;height:auto}
-#ships section{padding:0;border:0}
-#ships :is(button,a,summary):focus-visible,.shipStage canvas:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+:is(#ships,#models){inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:var(--surface)}
+:is(#ships,#models)[open]{display:grid;grid-template:var(--head) auto minmax(0,1fr)/minmax(0,1fr)}
+:is(#ships,#models) [hidden]{display:none!important}
+:is(#ships,#models) h1{margin:0;font-size:16px;font-weight:650;letter-spacing:-.3px}
+:is(#ships,#models).tabbed header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:is(#ships,#models) h2{display:block;height:auto}
+:is(#ships,#models) section{padding:0;border:0}
+:is(#ships,#models) :is(button,a,summary):focus-visible,.shipStage canvas:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .shipTools{grid-row:2;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 24px 12px;border-bottom:1px solid var(--line)}
 .shipTools :is(input[type=search],select){height:36px;min-width:0;padding:0 11px;border:1px solid var(--edge);border-radius:8px;background:var(--surface);font-size:13px}
 .shipTools input[type=search]{flex:0 1 290px}
 .shipTools select{flex:0 1 215px;width:auto}
-#ships .shipTools [data-story]{height:36px;padding:0 13px;border:1px solid var(--edge);font-size:13px;font-weight:570}
-#ships .shipTools [data-story][aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
+:is(#ships,#models) .shipTools [data-story]{height:36px;padding:0 13px;border:1px solid var(--edge);font-size:13px;font-weight:570}
+:is(#ships,#models) .shipTools [data-story][aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
 .shipTools [role=status]{flex:1;font-size:12.5px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
 .shipPeriods{flex:1 0 100%;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
-#ships .shipPeriods button{flex:none;height:32px;padding:0 12px;border:1px solid var(--edge);border-radius:16px;font-size:12.5px;font-weight:570}
-#ships .shipPeriods [aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
+:is(#ships,#models) .shipPeriods button{flex:none;height:32px;padding:0 12px;border:1px solid var(--edge);border-radius:16px;font-size:12.5px;font-weight:570}
+:is(#ships,#models) .shipPeriods [aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
 .shipWall,.shipOne{grid-row:3;min-height:0;overflow:auto;overscroll-behavior:contain}
 .shipOne{grid-row:2/4}
 .shipOne:focus{outline:0}
 .shipWall{padding:16px 24px 32px}
 .shipLead{max-width:70ch;margin:0 0 16px;font-size:14px;line-height:1.55;color:var(--muted)}
+#ships .shipLead button{height:auto;text-align:left}
 .shipSpecials:not(:empty){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin-bottom:16px}
 #ships .shipSpecial{display:flex;align-items:center;justify-content:start;gap:16px;width:100%;height:auto;padding:0;border:1px solid var(--edge);border-radius:12px;overflow:hidden;background:var(--tint);text-align:left;white-space:normal}
 .shipFeature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;border:1px solid var(--edge);border-radius:14px;overflow:hidden;background:var(--tint)}
@@ -41,15 +42,24 @@
 .shipSpecial small{font-size:12px;font-weight:600;color:var(--accent)}
 .shipSpecial strong{font:normal 20px/1.2 var(--serif)}
 .shipTiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(206px,1fr));gap:14px}
-#ships .shipTile{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;justify-content:stretch;gap:2px;height:auto;padding:0 0 11px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);text-align:left;line-height:1.35;content-visibility:auto;contain-intrinsic-size:auto 220px}
-#ships .shipTile:hover{border-color:var(--accent)}
-.shipTile img{display:block;width:100%;height:auto;margin-bottom:7px}
+:is(#ships,#models) .shipTile{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;justify-content:stretch;gap:2px;height:auto;padding:0 0 11px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);text-align:left;line-height:1.35;content-visibility:auto;contain-intrinsic-size:auto 220px}
+:is(#ships,#models) .shipTile:hover{border-color:var(--accent)}
+.shipTile img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin-bottom:7px}
 /* Paper and sky behind the models, the same on the wall and on the page */
 .shipTile img,.shipStage{background:radial-gradient(120% 90% at 50% 30%,light-dark(#f8faf9,#33403f),light-dark(#dfe8e8,#1b2424))}
+.shipTile img.whole{object-fit:contain}
+.shipTile img.night{background:radial-gradient(120% 90% at 50% 25%,#2c405c,#131d2c)}
+/* Drawings are ink on paper and stay light in the dark setting. */
+.shipTile img.sheet{padding:8px;object-fit:contain;background:#fbf9f2}
 .shipTile :is(strong,small){padding:0 12px;overflow-wrap:anywhere}
 .shipTile strong{font-size:14px;font-weight:620;color:var(--text)}
 .shipTile small{font-size:12px;font-weight:450;color:var(--muted)}
-#ships .shipMore{display:block;height:40px;margin:20px auto 0;padding:0 18px;border:1px solid var(--edge)}
+:is(#ships,#models) .shipMore{display:block;height:40px;margin:20px auto 0;padding:0 18px;border:1px solid var(--edge)}
+.wallHead{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;margin:18px 0 -2px}
+.wallHead:first-child{margin-top:0}
+:is(#ships,#models) .wallHead h2{margin:0;font:normal 23px/1.25 var(--serif);letter-spacing:-.3px}
+.wallHead small{margin-left:9px;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+:is(#ships,#models) .wallHead button{flex:none;height:32px;white-space:nowrap;margin-left:auto;padding:0 12px;border:1px solid var(--edge);border-radius:16px;font-size:12.5px;font-weight:570}
 .shipTiles .nothing{grid-column:1/-1;padding:60px 0;text-align:center;color:var(--muted)}
 
 .shipBar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:10px 24px;background:var(--surface);border-bottom:1px solid var(--line)}
