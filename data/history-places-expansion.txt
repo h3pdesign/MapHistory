@@ -114,3 +114,16 @@ ExpAbancay -72.93 -13.64 Abancay
 ExpMala -76.632 -12.658 Mala
 ExpSalinas -71.94 -13.54 Las Salinas
 ExpChupas -74.21 -13.25 Chupas
+ExpMagdalenaMouth -74.85 11.11 Mouths of the Magdalena~Mündungen des Magdalena
+ExpDarienTown -77.02 8.22 Santa María la Antigua del Darién
+ExpAcla -77.65 8.8 Acla, Panama
+ExpSantaMarta -74.213 11.243 Santa Marta
+ExpSinu -75.55 8.9 Sinú plains~Ebenen des Sinú
+ExpCali -76.532 3.451 Cali
+ExpPopayan -76.606 2.441 Popayán
+ExpTunja -73.361 5.533 Tunja
+ExpCartagoOld -75.695 4.814 Cartago (Pereira)
+ExpAntioquia -75.9 6.9 Antioquia, first site~Antioquia, erster Ort
+ExpPozo -75.47 5.53 Loma de Pozo, Pácora
+ExpGuaviare -67.75 4.05 Mouth of the Guaviare~Mündung des Guaviare
+ExpMariquita -74.893 5.199 Mariquita
