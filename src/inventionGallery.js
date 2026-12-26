@@ -5,7 +5,7 @@ import {personPage} from './personPage.js'
 import {platesOf} from './plates.js'
 import {livesOfInventors} from './details.js'
 import {backButton,goBack,leaving} from './trail.js'
-import {specialHeads,specialItems,specialPage} from './specials.js'
+import {enginePage,specialHeads,specialItems,specialPage} from './specials.js'
 
 // Joins the events with public/inventions/browse.json by year and English title.
 // The page shows the sharp drawing, not its WebP copy.
@@ -224,7 +224,8 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
     const section=make('section')
     one.replaceChildren(section)
     if(item.person)life(section,item).catch(console.error)
-    else if(item.special)specialPage(section,item,{t,make,date,place,note:(host,row)=>note(host,row,followRow),person:key=>follow('inventors',other=>other.person[0]===key),event:()=>followRow(item.row)})
+    else if(item.engine)enginePage(section,item,{t,make,drawing:()=>{leaving();open(items.find(other=>other.row===item.row&&other!==item))}}).catch(console.error)
+    else if(item.special)specialPage(section,item,{t,make,date,place,note:(host,row)=>note(host,row,followRow),person:key=>follow('inventors',other=>other.person[0]===key),event:()=>followRow(item.row),engine:()=>{leaving();open(items.find(other=>other.engine))}})
     else if(item.first)fair(section,item).catch(console.error)
     else note(section,item.row,followRow)
     one.focus({preventScroll:true})
@@ -282,7 +283,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
     },
     // key is a person, a special or the event of a machine.
     async open(now,id='inventions',key=''){
-      if(el.open&&current)return follow(id,item=>item.row===key)
+      if(el.open&&current)return follow(id,item=>item.row===key&&!item.engine)
       await enter(id)
       if(language!==now){language=now;labels()}
       // The person may have left while it loaded.
@@ -293,7 +294,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
       // Coming back from the map, the wall stands where it was.
       overview()
       if(subjects.some(([subject])=>subject===key)&&id==='specials'){subject.value=key;filter();wall.scrollTop=0}
-      else if(key)open(items.find(item=>item.person?.[0]===key||item.row===key||item.special?.file===key))
+      else if(key)open(items.find(item=>item.person?.[0]===key||item.row===key&&!item.engine||item.special?.file===key))
     }
   }
 }

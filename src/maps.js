@@ -4,7 +4,7 @@ import {relatedTo} from './related.js'
 //   id        also names the preview public/<id>.webp
 //   year      place in the lists
 //   group     ancient, medieval or modern, in the lists of maps and of regions
-//   theme     countries or culture, for a region that follows one land or subject through many periods. The others
+//   theme     countries, culture, technology or sea, for a region that follows one land or subject through many periods. The others
 //             stand under their period in the lists of regions
 //   label     English and German
 //   author, credit, source
@@ -59,7 +59,9 @@ const themes={
   early:[['1500 to 1789','1500 bis 1789'],'#2a6099'],
   modern:[['Since 1789','Seit 1789'],'#64509c'],
   countries:[['Countries and peoples','Länder und Völker'],'#116654'],
-  culture:[['Culture and faith','Kultur und Glaube'],'#9a3f78']
+  culture:[['Culture and faith','Kultur und Glaube'],'#9a3f78'],
+  technology:[['Science and technology','Wissenschaft und Technik'],'#a8480f'],
+  sea:[['Seafaring','Seefahrt'],'#0b7285']
 }
 const era=({theme,group,year})=>theme||(group==='modern'||!group&&year>=1500?year<1789?'early':'modern':group||(year<500?'ancient':'medieval'))
 /** Link to the overview page of a region that has no map of its own. The panel of a drawn map shows its link itself. */

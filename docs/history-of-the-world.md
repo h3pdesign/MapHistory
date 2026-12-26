@@ -16,12 +16,12 @@ Under **Base map**, choose [ancient Egypt](historical-maps.md#ancient-egypt), [M
 
 ## The panel
 
-Below the choice of the region the panel has four pages:
+The button at the top opens the list of all themes, in groups with their years and with a search in English and German. The group is the `theme` of a file in `src/maps`, or its period. Below it the panel has four pages:
 
-- **Theme**: the introduction with its chapters, the periods, borders and campaigns of the map with their keys, the related themes, and the family trees of the time. Long lists begin with ten buttons.
-- **Layers**: the switches of routes, roads, railways, small towns, aqueducts, walls, ice, confessions and what the sagas tell. A layer that is on has its buttons and its key right below. The key goes when the layer is off or has nothing to show in the visible years. Layers that a map cannot show, such as roads in Europe on the Maya map, are not in the list.
-- **Places**: the city plans, castles, monasteries and churches, by region.
-- **Events**: the search, topics, inventions and the list of the visible years.
+- **Theme**: the introduction with its chapters, the pages that belong to the theme, such as an overview, rulers, family trees of the time and inventions, the periods, borders and campaigns of the map with their keys, and the related themes. Long lists begin with ten buttons.
+- **Layers**: the switches of routes, roads, railways, small towns, aqueducts, walls, ice and confessions. A layer that is on has its buttons and its key right below; those of aqueducts and walls, and the size and look of the ships, open at a click. The key goes when the layer is off or has nothing to show in the visible years. Layers that a map cannot show, such as roads in Europe on the Maya map, are not in the list.
+- **Places**: a search in the names of the plans, also older ones, the cities in 3D of these years, the city plans by region, and Hanseatic towns, monasteries, castles and churches by kind.
+- **Events**: the search, the topics and the list of the visible years. Topics can be combined. **All** leaves out the works of art and music, which **Art and music** adds.
 
 **Base map** stays at the lower edge on every page. `src/historyPanel.js` holds the pages and the rows of the layers, and `setMap` in `src/history.js` sorts the controls of each map into them.
 
@@ -52,7 +52,7 @@ From one stage to the next the city fills up in about three seconds: new ground 
 
 ### Rome in 3D
 
-Zoomed in on Rome, **2D | 3D** above the zoom buttons switches the map between the flat plan and ancient Rome as a city in space, in the same place, direction and period. **Rome · 3D** under *City plans*, the card of Rome and the link `#rome-3d` lead there too. It shows hills and Tiber, streets, walls, aqueducts on their arches, and about 150 monuments. Drag to move, use two fingers or the right button to turn and tilt, pinch or scroll to zoom. Buttons lead to the Forum, the Colosseum and other places. The timeline below the map chooses the year from 753 BCE to 640 CE, and **Development of Rome** plays the stages of the city in 3D as well. Full screen has a slider and a play button of its own. **2D** or Escape brings back the flat plan where the 3D view was. A click on a building or a name tells its years, how certain its place is, and its height.
+Zoomed in on Rome, **2D | 3D** above the zoom buttons switches the map between the flat plan and ancient Rome as a city in space, in the same place, direction and period. **Rome** under *3D* on the page Places, the card of Rome and the link `#rome-3d` lead there too. It shows hills and Tiber, streets, walls, aqueducts on their arches, and about 150 monuments. Drag to move, use two fingers or the right button to turn and tilt, pinch or scroll to zoom. Buttons lead to the Forum, the Colosseum and other places. The timeline below the map chooses the year from 753 BCE to 640 CE, and **Development of Rome** plays the stages of the city in 3D as well. Full screen has a slider and a play button of its own. **2D** or Escape brings back the flat plan where the 3D view was. A click on a building or a name tells its years, how certain its place is, and its height.
 
 - **From the plan:** outlines, names and years of the monuments.
 - **Simplified:** their volumes. Columns, windows, mouldings, roofs and statues follow what was usual for such a building, not a survey of each one. One that was rebuilt often has its later form from its first year on; a few, such as the Pantheon, have both. A height with a source names it on the card. All others are estimates from similar buildings, and the card says so.

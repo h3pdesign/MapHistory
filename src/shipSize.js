@@ -17,6 +17,8 @@ const styleKey='maphistory.shipLook'
 let style='solid'
 try{if(localStorage.getItem(styleKey)==='drawn')style='drawn'}catch{}
 export const shipStyle=()=>style
+/** Both choices in a few words. */
+export const shipChoice=()=>percent+'% · '+(style==='solid'?'3D':t('From the side'))
 export const onShipSize=fn=>{listeners.add(fn)}
 
 // The slider and the choice of the look belong together.

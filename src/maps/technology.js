@@ -1,5 +1,5 @@
 export default {
-  id:'technology',year:-3200,theme:'culture',group:'ancient',label:['8500 BCE–1613 · Technology of the civilisations','8500 v. Chr.–1613 · Technik der Kulturen'],
+  id:'technology',year:-3200,theme:'technology',group:'ancient',label:['8500 BCE–1613 · Technology of the civilisations','8500 v. Chr.–1613 · Technik der Kulturen'],
   author:'MapHistory',credit:'MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#civilisations-compared',
   overview:['#civilisations','Compare the civilisations','Die Kulturen vergleichen'],
   area:{id:'ń',name:['Technology of the civilisations','Technik der Kulturen'],view:[60,28,1.4],years:[-8500,1613]},

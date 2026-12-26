@@ -5,8 +5,32 @@
 .historyPanel .atlasHeading{margin:0}
 #atlas .historyPanel :is(input[type=search],select){width:100%;height:38px;font-size:13px}
 /* The colour of the group to which the theme belongs. */
-#atlas .historyPanel #historyArea{border-left:4px solid color-mix(in srgb,var(--tone),#fff var(--lift))}
-#atlas .overviewLink{display:block;margin-bottom:10px;font-size:13px;font-weight:570;color:var(--accent)}
+#atlas #themeButton{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:38px;height:auto;padding:7px 12px;border:1px solid var(--edge);border-left:4px solid color-mix(in srgb,var(--tone),#fff var(--lift));border-radius:8px;font-size:13px;font-weight:450;line-height:1.35;text-align:left}
+#themeButton:after,#atlas .themeGroups>details>summary:after,.moreLinks>:is(button,a):after,#mapLinks>*:after,.planRegion>summary:after{content:'';flex:none;width:6px;height:6px;margin:0 3px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(-45deg)}
+#themeButton:after{transform:translateY(-2px) rotate(45deg)}
+#themeButton[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
+/* The list of the themes takes the place of the pages. */
+.choosing>:is(.historyTabs,[data-pane]){display:none!important}
+.themeGroups{display:grid;margin-top:8px}
+.themeGroups>details>summary,.planRegion>summary{display:flex;align-items:center;gap:8px;min-height:34px;color:var(--text);font-size:13px;list-style:none}
+:is(.themeGroups>details,.planRegion)>summary::-webkit-details-marker{display:none}
+.themeGroups>details>summary:before{content:'';flex:none;width:4px;height:16px;border-radius:2px;background:color-mix(in srgb,var(--tone),#fff var(--lift))}
+:is(.themeGroups>details,.planRegion)>summary small{margin-left:auto;font-weight:450;font-variant-numeric:tabular-nums}
+#atlas :is(.themeGroups>details,.planRegion)[open]>summary:after{transform:translateY(-2px) rotate(45deg)}
+#atlas .themeGroups button{display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;min-height:32px;height:auto;padding:6px 8px 6px 12px;border-radius:6px;font-size:13px;font-weight:450;line-height:1.35;text-align:left}
+#atlas .themeGroups button[aria-current]{background:var(--tint);color:var(--accent);font-weight:650}
+.themeGroups button small{flex:none;max-width:45%;text-align:right}
+.themeGroups p{margin:8px 0;color:var(--muted)}
+/* Pages of their own, one row each. */
+.moreLinks,#mapLinks,.planGroup{display:grid}
+#atlas .moreLinks :is(button,a):not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:36px;height:auto;margin:0;padding:6px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--text);font-size:13px;font-weight:450;line-height:1.35;text-align:left;text-decoration:none}
+#atlas .moreLinks :is(button,a):hover{background:none;color:var(--accent)}
+.planLists{display:grid;gap:14px;margin-top:6px}
+#cityPlans>input+.planResults+.atlasHeading{margin-top:8px}
+.planLists[hidden]{display:none}
+.planResults:not([hidden]){display:grid;gap:6px;padding:4px 0}
+.layerFold>summary{padding:3px 0}
+.layerFold[open]{display:grid;gap:8px}
 #atlas .historyPanel input[type=search]{border:1px solid var(--edge);border-radius:8px;padding:0 10px;background:var(--surface)}
 .mapControls:not([hidden]){display:grid;gap:8px}
 .introduction{font-size:13px;line-height:1.5}
@@ -25,7 +49,7 @@
 .campaigns{display:flex;flex-wrap:wrap;gap:5px}
 #atlas .campaigns button{min-height:28px;padding:0 9px;border:1px solid var(--edge);font-size:12px}
 #atlas .campaigns [aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
-.planRegion{margin:0}.planRegion>summary{padding:4px 0}.planRegion .campaigns{padding:4px 0 8px}.planRegion .planRegion{margin-left:14px}
+.planRegion{margin:0;border-bottom:1px solid var(--line)}.planRegion .planRegion:last-child{border:0}.planRegion .campaigns{padding:4px 0 8px}.planRegion .planRegion{margin-left:14px}
 #cityPlans:not([hidden]){gap:2px}#cityPlans>.campaigns{padding:4px 0 8px}
 .siege:not([hidden]){display:grid;gap:8px}.siegeText{margin:0;font-size:12px;line-height:1.45}
 .waterKey{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:11px;color:var(--muted)}
@@ -91,7 +115,6 @@
 .historyPanel small,#historyCount{font-size:11px;color:var(--muted);line-height:1.45}
 .linkTrips{display:flex;gap:6px}
 #historyRoutes{flex:1;border:1px solid var(--edge)}
-:is(#allInventions,#familyTrees){border:1px solid var(--edge)}
 #atlas #historyDB{justify-self:start;padding:0;min-height:28px;font-size:12px;color:var(--accent)}
 #historyDB:hover{background:none;text-decoration:underline}
 #historyCount{border-top:1px solid var(--line);padding-top:12px}
