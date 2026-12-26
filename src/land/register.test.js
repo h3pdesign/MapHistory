@@ -21,6 +21,12 @@ test('every tank, gun and unit has a form, a picture, sources and texts in both 
     for(const de of [false,true])for(const row of landFacts(s.land,(en,d)=>de?d:en,String))assert.ok(!/undefined|NaN/.test(row.join()),`${s.id}: ${row}`)
   }
 })
+test('units stand after each number of a text',()=>{
+  const range=(...range)=>landFacts({facts:{mm:88,range}},en=>en,String).at(-1)[1]
+  assert.equal(range('14,800, up to 9,900 high','x'),'14,800 m, up to 9,900 m high')
+  assert.equal(range('366 level, 2,400 at 6°','x'),'366 m level, 2,400 m at 6°')
+  assert.equal(range('16,300 to 19,500','x'),'16,300 to 19,500 m')
+})
 test('the guns in the 3D view of the battles have a model and stand for units that exist',async()=>{
   for(const [id,list] of Object.entries(battleGuns)){
     const {default:battle}=await import(`../battles/${id}.js`),codes=Object.values(battle.records).map(r=>r[0]),own=list.at(-1)?.constructor===Object?list.at(-1):{}
