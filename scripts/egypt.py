@@ -2,6 +2,7 @@
 """Build the vector map of ancient Egypt in public/egypt. Needs shapely, NumPy, SciPy, Pillow, OpenCV and pyarrow.
 
 Usage: python3 scripts/egypt.py OVERTURE_FOLDER PLEIADES_ZIP TILES SHORELINES
+       python3 scripts/egypt.py OVERTURE_FOLDER water TILES SHORELINES   renews only the river, the flood plain and the lakes
   OVERTURE_FOLDER  water, infrastructure, land_use, land and building as .parquet for 24-37° E and
                    21.5-32° N from Overture Maps 2026-12-16.0 (OpenStreetMap, ODbL). Buildings are
                    only needed around the sites with monuments.
@@ -221,10 +222,35 @@ def features(name):
         yield row
 
 # The river and the lakes. The lakes at Toshka and Wadi el-Rayan are modern.
+def smooth(points):
+    """Rounds the corners of a line in degrees."""
+    for _ in range(2):points=[points[0],*[q for a,b in zip(points,points[1:]) for q in((a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25),(a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75))],points[-1]]
+    return points
 frame=box(W,S,E,N)
 water=[r for r in features('water') if r['shape'].geom_type.endswith('Polygon') and r['shape'].intersects(frame)]
 nile=[r['shape'] for r in water if r['class']=='river']
-nile=unary_union([p for p in polygons(unary_union(nile).buffer(3e-5)) if p.area>4e-6])
+# The pool between the two dams at Aswan is part of the river.
+nile+=[r['shape'] for r in water if r['subtype']=='reservoir' and r['shape'].within(box(32.85,23.96,32.91,24.05)) and r['shape'].area>1e-4]
+nile=unary_union([p.buffer(3e-5) for r in nile for p in polygons(r) if p.area>1e-7])
+# Without quays, the mouths of canals and other modern spikes up to about 35 m wide.
+nile=unary_union([p.buffer(-1.6e-4).buffer(1.9e-4) for p in polygons(nile) if p.area>4e-6]).intersection(nile)
+# Barrages and bridges do not part it, and islands stay.
+isles=unary_union([Polygon(i) for p in polygons(nile) for i in p.interiors])
+for x,y in((32.557,25.317),(32.879,24.034)):nile=nile.union(nile.intersection(Point(x,y).buffer(.012)).buffer(.0022).buffer(-.0022).difference(isles))
+nile=unary_union([p for p in polygons(nile) if p.area>3e-3])
+nile=unary_union([Polygon(p.exterior,[i for i in p.interiors if Polygon(i).area>4e-7]) for p in polygons(nile)])
+# Below Lake Nasser the old bed follows the line of OpenStreetMap. Its breadth of 600 m is an estimate.
+bed=[l for r in features('water') if r['class']=='river' and r['shape'].geom_type=='LineString' and r['shape'].length>3 and 31<r['shape'].bounds[0]<31.3 for l in [r['shape']]]
+if len(bed)!=1:sys.exit('the bed below Lake Nasser was not found')
+# Where it would run through a site known on its west (-1) or east bank (1) it gives way.
+course=np.array(LineString(smooth(list(bed[0].simplify(.002).coords))).segmentize(.002).coords)
+for x,y,bank in((31.483,22.2,-1),(31.5667,22.2667,-1),(31.3533,21.9739,-1),(32.767,23.183,1),(32.5797,22.791,0),(32.0909,22.7201,0)):
+    away=course-(x,y);far=np.hypot(*away.T);k=far.argmin();side=away[k]/far[k]
+    if bank*side[0]>0:side=-side;need=.0045+far[k]
+    else:need=.0045-far[k]
+    if need>0:course=course+side*need*np.exp(-(np.hypot(*(course-course[k]).T)/.02)**2)[:,None]
+bed=LineString(course).buffer(.0029).intersection(box(W,S,E,24.0)).difference(isles)
+nile=unary_union([nile,bed.difference(nile.buffer(.001)),bed]).buffer(.0002).buffer(-.0002)
 lakes=unary_union([r['shape'] for r in water if r['class'] in('lake','lagoon') and r['shape'].area>1.5e-3 and not re.search('Toshka|Ra[iy]',r['name'])])
 
 # The flood plain: flat land at most a few metres above the river nearby.
@@ -257,6 +283,10 @@ river=raster(nile)&(latitude>23.98)
 low=nd.percentile_filter(np.where(river,height,999),20,size=9)
 at=nd.distance_transform_edt(~river,return_distances=False,return_indices=True)
 level=nd.gaussian_filter(height[tuple(at)],6)
+# One low spot of the elevation model must not cut the plain, so the level counts at least the mean of some 10 km of river.
+near=nd.gaussian_filter(river.astype(np.float32),40,truncate=3)
+mean=nd.gaussian_filter(np.where(river,np.clip(low,-5,200),0).astype(np.float32),40,truncate=3)/np.maximum(near,1e-6)
+level=np.where((near>1e-4)&(latitude<30),np.maximum(level,mean[tuple(at)]),level)
 distance=nd.distance_transform_edt(~river)
 smooth=nd.median_filter(height,5)
 plain=(smooth<level+np.where(latitude>30.1,5.5,9))&(latitude>24)&(distance<np.where(latitude>30.05,900,190))
@@ -266,6 +296,10 @@ plain&=~delta|(smooth<np.clip((31.45-latitude)*14.5+2.5,2.5,24))
 plain&=~(delta&(longitude<30.95-(latitude-30.05)*1.12))&~(delta&(longitude>31.3+(latitude-30.05)*1.35))
 # The line in the south-west keeps out the depression of Wadi el-Rayan.
 faiyum=(longitude+.875*latitude>56.14)&(longitude>30.36)&(longitude<31.02)&(latitude>29.05)&(latitude<29.56)&(smooth<25)&(smooth>-44)
+# The fields end at Lake Qarun, north of it lies desert.
+shore=max((p for p in polygons(lakes) if p.bounds[0]>30.3 and p.bounds[2]<30.9 and 29.3<p.bounds[1]<29.5),key=lambda p:p.area)
+top={round(x,2):y for x,y in sorted((round(x,2),y) for x,y in shapely.get_coordinates(shore.segmentize(.002)))}
+faiyum&=latitude<np.interp(longitude,[30.36,*top,30.87,31.02],[next(iter(top.values())),*top.values(),29.545,29.56])
 plain=nd.binary_opening(plain,iterations=2)|faiyum|river
 plain=nd.binary_closing(plain,iterations=4)&(height>-60)
 part,count=nd.label(plain)
@@ -290,8 +324,18 @@ for row in open(shores/'gshhsmeta_f.dat'):
 # Closing the gap of the Suez Canal, which is not ancient.
 flood=flood.intersection(unary_union(coast)).buffer(.003).buffer(-.003)
 near=flood.buffer(.01)
-nile=unary_union([p for p in polygons(nile) if near.intersects(p)]).intersection(box(W,23.95,E,N))
+nile=unary_union([p for p in polygons(nile) if near.intersects(p)]).intersection(box(W,S,E,N))
 print('flood plain',round(flood.area,2),shapely.count_coordinates(flood))
+
+out=root/'public/egypt';out.mkdir(exist_ok=True)
+def save(name,data):
+    text=json.dumps(data,ensure_ascii=False,separators=(',',':'))
+    (out/f'{name}.json').write_text(text);print(name,len(text)//1024,'KB')
+land={'map':{'flood':rings(flood,.0035,1000,3e-4),'river':rings(nile,.0012,2000,1.2e-5),'lakes':rings(lakes,.002,1000,1e-4)},
+      'detail':{'flood':rings(flood,.0002,10000,1e-4),'river':rings(nile,.00006,20000,4e-7),'lakes':rings(lakes,.0003,10000,2e-5)}}
+if str(pleiades)=='water':
+    for name,data in land.items():save(name,json.loads((out/f'{name}.json').read_text())|data)
+    sys.exit()
 
 # Monuments.
 marks,labels,walls=[],[],[]
@@ -367,10 +411,5 @@ for p in places:
 areas=[]
 for row in regions.splitlines():
     name,other,at,rank=row.split('|');areas.append([int(rank),*map(float,at.split(',')),name,other])
-out=root/'public/egypt';out.mkdir(exist_ok=True)
-def save(name,data):
-    text=json.dumps(data,ensure_ascii=False,separators=(',',':'))
-    (out/f'{name}.json').write_text(text);print(name,len(text)//1024,'KB')
-save('map',{'flood':rings(flood,.0035,1000,3e-4),'river':rings(nile,.0012,2000,1.2e-5),'lakes':rings(lakes,.002,1000,1e-4),'places':places,'regions':sorted(areas)})
-save('detail',{'flood':rings(flood,.0002,10000,1e-4),'river':rings(nile,.00006,20000,1e-6),'lakes':rings(lakes,.0003,10000,2e-5),
-    'marks':[[k,rings(s,1e-6,1e6)] for k,s in marks],'walls':[pack(l.coords,1e6) for l in walls],'labels':sorted(labels)})
+save('map',land['map']|{'places':places,'regions':sorted(areas)})
+save('detail',land['detail']|{'marks':[[k,rings(s,1e-6,1e6)] for k,s in marks],'walls':[pack(l.coords,1e6) for l in walls],'labels':sorted(labels)})
