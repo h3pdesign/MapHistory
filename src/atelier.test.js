@@ -1,13 +1,16 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {access,readFile} from 'node:fs/promises'
-import {ateliers} from './ateliers/index.js'
+import {ateliers,easels} from './ateliers/index.js'
 
 const {works}=JSON.parse(await readFile(new URL('../public/art/art.json',import.meta.url)))
 test('every artist at work has a known painting, all pictures and complete chapters',async()=>{
+  assert.deepEqual(easels.map(e=>e[0]),Object.keys(ateliers))
   for(const [id,load] of Object.entries(ateliers)){
     const data=await load(),file=name=>access(new URL('../public/'+name,import.meta.url))
     assert.ok(works.some(w=>w.id===id),id)
+    const [,artist,title]=easels.find(e=>e[0]===id)
+    for(const [names,all] of [[artist,data.artist],[title,data.title]])assert.deepEqual([names[0],names[1]||names[0]],all)
     if(data.scene.quad){
       assert.equal(data.work,id)
       await file('art/works/'+id+'.webp')
