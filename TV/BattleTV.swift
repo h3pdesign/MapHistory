@@ -167,7 +167,8 @@ final class BattleModel {
         SeaSound.shared.show(sailing)
         camera.open(aspect:1200/battle.height,gain:battle.gain,raised:raised && battle.sea==nil)
         gain=battle.gain
-        Music.shared.set(Music.Scene(area:battle.sea==nil ? "w":"n",from:info.year,to:info.year,first:battle.music ? "grenadiers":nil))
+        Music.shared.set(Music.Scene(area:battle.sea==nil ? "w":"n",from:info.year,to:info.year,first:battle.music ? "grenadiers":nil,
+                                     sides:battle.sea==nil ? nil:info.sides[0]))
     }
     func close() {playing=false;SeaSound.shared.show(false)}
     /// Shows the battle in 3D once Pro is unlocked, and on the plan when the trial has run out.
