@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		098A059E68F91211B3BC046E /* Music.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF4293923B3B8C5567EBF1B9 /* Music.swift */; };
+		0D27DE32A9D046C7ACE8AE52 /* ZeppelinsTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8E6D6F616385CCCCB6EC5AE /* ZeppelinsTV.swift */; };
 		0D76D39EC1FE779AC780987C /* events.sqlite in Resources */ = {isa = PBXBuildFile; fileRef = E4E4237C366EB860B6C6EB72 /* events.sqlite */; };
 		0FE2E2B604741C6FAC211759 /* CityScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01821A87ADE1FBBC685C3BBD /* CityScene.swift */; };
 		10E754FB7F29FE575F6FEDEF /* MapHistoryWatch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EDC55C7213DA4BECC3D8B05 /* MapHistoryWatch.swift */; };
@@ -56,6 +57,7 @@
 		93208397AC2B5F26B2660EEC /* Vision.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 269E86BE21297116C4284AB1 /* Vision.xcassets */; };
 		9574F71211FBAAAAA31AB529 /* AtlasModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 032374E566C6058ADDAEBDC9 /* AtlasModel.swift */; };
 		96DB65902B9E19EDA1C65053 /* CivilisationsTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 147DA246BCFBE3774796D327 /* CivilisationsTV.swift */; };
+		972FBBDEC6EA5634AE3DB63B /* Zeppelin.metal in Sources */ = {isa = PBXBuildFile; fileRef = C26F6171DBE62CAEF8409F5C /* Zeppelin.metal */; };
 		97A645F6EF34D4AB78C7590B /* ProTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81AFD4FFA30E7ED92AAA858A /* ProTests.swift */; };
 		9D8D497FF1FE0D53BD20887B /* MapEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B9DD4AAEABB58EE3E0F694D /* MapEngine.swift */; };
 		9F294CAA0FEDCD630E79CF65 /* RaidsTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = E37D6AE8F444A71F038E58BE /* RaidsTV.swift */; };
@@ -205,6 +207,7 @@
 		B9755489B6D482D71ECDE962 /* FamilyTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FamilyTV.swift; sourceTree = "<group>"; };
 		BC1E1E0718D7ED072DD24A09 /* TerrainModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerrainModel.swift; sourceTree = "<group>"; };
 		BF00EED5434A8AAF8A0815C6 /* MapCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapCanvas.swift; sourceTree = "<group>"; };
+		C26F6171DBE62CAEF8409F5C /* Zeppelin.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Zeppelin.metal; sourceTree = "<group>"; };
 		C872EB302AB42F27F4888CCD /* SeaScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeaScene.swift; sourceTree = "<group>"; };
 		C9063E70AD7DE1BAB46C5ADC /* CityTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityTV.swift; sourceTree = "<group>"; };
 		CB858E4143C26F96BEFC0B94 /* MapHistory.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MapHistory.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -212,7 +215,9 @@
 		D4843BBF2B00FC667329AAC2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		D6497B378C4F94B49CE37917 /* RemoteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteTests.swift; sourceTree = "<group>"; };
 		D678D63D39403BF827AEB551 /* SeaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeaView.swift; sourceTree = "<group>"; };
+		D8E6D6F616385CCCCB6EC5AE /* ZeppelinsTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZeppelinsTV.swift; sourceTree = "<group>"; };
 		D943E6F203C95809FDCE04E8 /* MapHistoryTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapHistoryTV.swift; sourceTree = "<group>"; };
+		DBB3A081F2232EB8BC447425 /* Globes.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Globes.h; sourceTree = "<group>"; };
 		DF4293923B3B8C5567EBF1B9 /* Music.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Music.swift; sourceTree = "<group>"; };
 		E110BFF204C35B8073C07433 /* Collections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Collections.swift; sourceTree = "<group>"; };
 		E33B79809BD099D50C614B18 /* City.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = City.metal; sourceTree = "<group>"; };
@@ -349,6 +354,7 @@
 				B32B30C42DC5C2768BD861C3 /* FamilyTrees.swift */,
 				B9755489B6D482D71ECDE962 /* FamilyTV.swift */,
 				7DCB18398A2CF48A80ACC010 /* GlobeRelief.swift */,
+				DBB3A081F2232EB8BC447425 /* Globes.h */,
 				927873971B89D8F86C24AF2D /* HistoriansTV.swift */,
 				3C9805C8FDAF304C33D5386B /* Input.swift */,
 				00534831406F151A910A7188 /* Introduction.swift */,
@@ -386,6 +392,8 @@
 				7684E21EEE28CDDEB8FE5D50 /* Timeline.swift */,
 				7D80EE17B05E1BCF22483966 /* WarsTV.swift */,
 				2BFD3CDFFA30716ECDC55B80 /* WorldMap.swift */,
+				C26F6171DBE62CAEF8409F5C /* Zeppelin.metal */,
+				D8E6D6F616385CCCCB6EC5AE /* ZeppelinsTV.swift */,
 			);
 			path = TV;
 			sourceTree = "<group>";
@@ -878,6 +886,8 @@
 				7CF0A1F94FE739792EEB3E1C /* Timeline.swift in Sources */,
 				C6DD1AE33CB9923A0A7C3A79 /* WarsTV.swift in Sources */,
 				4EDFECD9D0B906992414EBC6 /* WorldMap.swift in Sources */,
+				972FBBDEC6EA5634AE3DB63B /* Zeppelin.metal in Sources */,
+				0D27DE32A9D046C7ACE8AE52 /* ZeppelinsTV.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

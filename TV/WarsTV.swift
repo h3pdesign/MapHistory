@@ -10,6 +10,7 @@ struct WarGoal: Decodable, Sendable, Hashable {
         case "navies": .navies(.init(war:id ?? "2"))
         case "raids": .raids(.init(view:id ?? "cities"))
         case "battle": .battle(id ?? "")
+        case "zeppelins": .zeppelins(.init(item:id))
         case "event": .history(area:id ?? "A",event:event)
         default: .history(area:id ?? "A")
         }

@@ -1,34 +1,10 @@
-#include <metal_stdlib>
+#include "Globes.h"
 using namespace metal;
 // The globes of the Moon and the Earth, the landing sites and the flights, see TV/MoonStage.swift. The shaders of src/moon/scene.js.
 // Near things have a large depth, so that a lander and a globe far behind it fit into one picture.
 namespace luna {
-struct Scene {
-    float4 first;      // number of records, width and height in points, the two scales of the lens ...
-    float4 second;     // ... the second scale, the nearest distance
-    float4 up,sun;
-    float4 pixels;     // pixels for each point
-};
-struct Item {
-    float4 head;       // kind, model, picture, how it blends
-    float4x4 place;
-    float4 colour;
-    float4 a,b;
-};
-struct Out {
-    float4 position [[position]];
-    float3 normal,eye,at;
-    float4 colour;
-    float2 uv;
-};
 struct Dot {float4 position [[position]];float size [[point_size]];float4 colour;};
 struct Stroke {float4 position [[position]];float2 uv [[center_no_perspective]];float along;float long_ [[flat]];};
-
-static float4 lens(float3 p,constant Scene &s) {return float4(p.x*s.first.w,p.y*s.second.x,s.second.y,-p.z);}
-static float4 shown(float3 linear,float alpha) {
-    float3 c=select(1.055*pow(max(linear,0.0),1/2.4)-0.055,linear*12.92,linear<=0.0031308);
-    return float4(saturate(c),alpha);
-}
 
 vertex Out body(uint id [[vertex_id]],constant Scene &s [[buffer(0)]],constant Item &m [[buffer(1)]],const device packed_float3 *position [[buffer(2)]],
                 const device packed_float3 *normal [[buffer(3)]],const device float *colour [[buffer(4)]],const device packed_float2 *uv [[buffer(5)]],constant int4 &has [[buffer(6)]]) {

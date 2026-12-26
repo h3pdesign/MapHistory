@@ -12,14 +12,15 @@ const V=T.Vector3,{clamp,lerp,smoothstep}=T.MathUtils,rad=Math.PI/180,LONG=.36
 export const colours={early:'#ffd24a',airline:'#7fd6a4',war:'#ff7f6b',ocean:'#8cc8ff',today:'#d9b8ff'}
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a))
 
-export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>'en',still=false}={}){
-  const fine=!matchMedia('(max-width:900px),(pointer:coarse)').matches,renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:still}),canvas=renderer.domElement
+// The Apple TV app has a renderer, a ground and ships of its own, see src/tv/zeppelins.js.
+export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>'en',still=false,renderer:given,makeGround=createGround,build=buildAirship}={}){
+  const fine=!matchMedia('(max-width:900px),(pointer:coarse)').matches,renderer=given||new T.WebGLRenderer({antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:still}),canvas=renderer.domElement
   const paper=Object.assign(document.createElement('canvas'),{className:'zepLabels'}),pen=paper.getContext('2d')
   paper.setAttribute('aria-hidden','true');canvas.tabIndex=0;host.append(canvas,paper)
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(40,1,1,1e5),globe=new T.Group()
   globe.matrixAutoUpdate=false
   let dirty=true,disposed=false,W=1,H=1,sharp=1
-  const redraw=()=>{dirty=true},ground=await createGround(renderer,redraw,{fine}),U=ground.uniforms
+  const redraw=()=>{dirty=true},ground=await makeGround(renderer,redraw,{fine}),U=ground.uniforms
   const lamp=new T.DirectionalLight('#fff3de',2.6),fill=new T.HemisphereLight('#dcecff','#64705f',1.5)
   scene.add(ground.sky,ground.mesh,ground.veil,globe,lamp,lamp.target,fill)
 
@@ -71,7 +72,7 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
   function board(id){
     if(shipId===id)return
     if(ship){ship.dispose();ship.group.removeFromParent()}
-    ship=id?buildAirship(id,fine):null;shipId=id
+    ship=id?build(id,fine):null;shipId=id
     if(ship){ship.group.matrixAutoUpdate=false;ship.group.traverse(o=>{o.castShadow=o.receiveShadow=false});globe.add(ship.group)}
   }
 

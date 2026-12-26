@@ -1,9 +1,11 @@
 import MetalKit
 import SwiftUI
 
-/// What src/tv/moon.js says about a picture: the view, and the flight that plays.
+/// What src/tv/moon.js or src/tv/zeppelins.js says about a picture: the view, and the flight that plays.
 struct MoonState: Equatable, Sendable {
     var mode="moon",flying=false,going=false,share=0.0,phase="",name:[String]=[]
+    /// Of a flyover: the part of the way that lies behind, and where the picture is taken from.
+    var way=0.0,camera=""
 }
 /// One picture of the globes: what to draw, and the sheet with the names.
 struct MoonShot: @unchecked Sendable {
@@ -14,7 +16,7 @@ struct MoonShot: @unchecked Sendable {
     let state:MoonState
 }
 
-/// The models and pictures of the globes, kept by the thread of the map code. They come from src/tv/moon.js.
+/// The models and pictures of the globes, kept by the thread of the map code. They come from src/tv/moon.js and src/tv/zeppelins.js.
 final class MoonStock {
     struct Solid:@unchecked Sendable {
         let points:MTLBuffer
@@ -43,11 +45,15 @@ final class MoonStock {
         turn=(turn+1)%sheets.count
         if let id=said["labels"] as? Int {sheets[turn]=canvas.copy(id,sheets[turn],device)}
         let state=MoonState(mode:said["mode"] as? String ?? "",flying:said["flying"] as? Bool ?? false,going:said["going"] as? Bool ?? false,
-                            share:said["share"] as? Double ?? 0,phase:said["phase"] as? String ?? "",name:said["name"] as? [String] ?? [])
+                            share:said["share"] as? Double ?? 0,phase:said["phase"] as? String ?? "",name:said["name"] as? [String] ?? [],
+                            way:said["way"] as? Double ?? 0,camera:said["camera"] as? String ?? "")
         return MoonShot(numbers:numbers,solids:solids,pictures:pictures,names:sheets[turn],state:state)
     }
     static func texture(_ file:String)->MTLTexture? {
-        guard let device,let image=CollectionFiles.image(file)?.cgImage,let space=CGColorSpace(name:CGColorSpace.sRGB) else {return nil}
+        CollectionFiles.image(file)?.cgImage.flatMap(texture)
+    }
+    static func texture(_ image:CGImage)->MTLTexture? {
+        guard let device,let space=CGColorSpace(name:CGColorSpace.sRGB) else {return nil}
         let w=image.width,h=image.height,d=MTLTextureDescriptor.texture2DDescriptor(pixelFormat:.rgba8Unorm_srgb,width:w,height:h,mipmapped:true)
         d.usage=[.shaderRead,.renderTarget]
         guard let ctx=CGContext(data:nil,width:w,height:h,bitsPerComponent:8,bytesPerRow:4*w,space:space,bitmapInfo:CGImageAlphaInfo.noneSkipLast.rawValue),
@@ -62,21 +68,48 @@ final class MoonStock {
     }
 }
 
+/// The round piece of the Earth below an airship: how far out its points lie, from 0 to 1, and where around the middle. TV/Zeppelin.metal gives them their places.
+enum EarthPiece {
+    struct Mesh:@unchecked Sendable {let spots,index:MTLBuffer;let count:Int}
+    static let ground=disc(230,300),veil=disc(70,140)
+    nonisolated(unsafe) static let heights:MTLTexture?={
+        guard let g=Elevation.globe else {return nil}
+        let d=MTLTextureDescriptor.texture2DDescriptor(pixelFormat:.r16Unorm,width:g.grid.nx,height:g.grid.ny,mipmapped:false)
+        let made=MoonStock.device?.makeTexture(descriptor:d)
+        g.levels.withUnsafeBytes { made?.replace(region:MTLRegionMake2D(0,0,g.grid.nx,g.grid.ny),mipmapLevel:0,withBytes:$0.baseAddress!,bytesPerRow:2*g.grid.nx) }
+        return made
+    }()
+    private static func disc(_ rings:Int,_ parts:Int)->Mesh? {
+        var spots:[SIMD2<Float>]=[],index:[UInt32]=[]
+        for r in 0...rings {
+            for p in 0...parts {
+                spots.append(SIMD2(Float(r)/Float(rings),Float(p)/Float(parts)*2 * .pi))
+                if r>0,p>0 {
+                    let a=UInt32(r*(parts+1)+p),row=UInt32(parts)
+                    index += [a,a-1,a-row-2,a,a-row-2,a-row-1]
+                }
+            }
+        }
+        guard let device=MoonStock.device,let s=device.makeBuffer(bytes:spots,length:8*spots.count),let i=device.makeBuffer(bytes:index,length:4*index.count) else {return nil}
+        return Mesh(spots:s,index:i,count:index.count)
+    }
+}
+
 struct MoonView: UIViewRepresentable {
-    let stage:MoonModel
+    let shot:MoonShot?
     let frame:Int
     func makeUIView(context:Context)->MoonCanvas {MoonCanvas()}
     func updateUIView(_ view:MoonCanvas,context:Context) {
-        guard view.shown != frame,let shot=stage.shot else {return}
+        guard view.shown != frame,let shot else {return}
         view.shown=frame
         view.shot=shot
         view.setNeedsDisplay()
     }
 }
 
-/// Draws the list that src/tv/moon.js writes.
+/// Draws the list that src/tv/writer.js writes.
 final class MoonCanvas: MTKView {
-    private enum Kind:Int {case solid,plain,moon,sea,air,site,line,stars}
+    private enum Kind:Int {case solid,plain,moon,sea,air,site,line,stars,coat,earth,veil,sky}
     private static let first=24,record=32
     var shot:MoonShot?
     var shown = -1
@@ -155,6 +188,35 @@ final class MoonCanvas: MTKView {
         depths[flags&6]=made
         return made
     }
+    /// A texture for ships' parts without a covering, which the shader does not read.
+    private lazy var blank:MTLTexture?=device?.makeTexture(descriptor:.texture2DDescriptor(pixelFormat:.r8Unorm,width:1,height:1,mipmapped:false))
+    /// The numbers that follow the records, see src/tv/zeppelins.js.
+    private func earth(_ shot:MoonShot,_ e:MTLRenderCommandEncoder) {
+        let at=Self.first+Self.record*Int(shot.numbers[0])
+        guard shot.numbers.count>=at+64 else {return}
+        shot.numbers.withUnsafeBytes {
+            e.setVertexBytes($0.baseAddress!+4*at,length:256,index:7);e.setFragmentBytes($0.baseAddress!+4*at,length:256,index:7)
+        }
+    }
+    /// The Earth below an airship, the clouds and the sky, with the relief of the history globe.
+    private func landscape(_ kind:Kind,_ item:[Float],_ shot:MoonShot,_ e:MTLRenderCommandEncoder) {
+        let relief=GlobeRelief.shared,names=kind == .sky ? ("dome","heaven"):kind == .veil ? ("roof","veil"):("land","soil")
+        guard let p=pipeline(names.0,names.1,0),relief.ready || kind == .sky else {return}
+        e.setRenderPipelineState(p)
+        e.setDepthStencilState(depth(Int(item[3])))
+        e.setCullMode(.none)
+        e.setVertexBytes(item,length:4*Self.record,index:1);e.setFragmentBytes(item,length:4*Self.record,index:1)
+        earth(shot,e)
+        if kind == .sky {e.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:3);return}
+        guard let mesh=kind == .veil ? EarthPiece.veil:EarthPiece.ground else {return}
+        if kind == .earth {
+            e.setVertexTexture(EarthPiece.heights,index:0)
+            for (i,t) in relief.textures.enumerated() {e.setFragmentTexture(t,index:i+1)}
+            e.setFragmentBytes(relief.spots,length:16*relief.spots.count,index:8)
+        }
+        e.setVertexBuffer(mesh.spots,offset:0,index:2)
+        e.drawIndexedPrimitives(type:.triangle,indexCount:mesh.count,indexType:.uint32,indexBuffer:mesh.index,indexBufferOffset:0)
+    }
     override func draw(_ rect:CGRect) {
         guard let shot,bounds.width>0,let ball else {return}
         // A sharper picture than this is not worth the time it takes.
@@ -171,7 +233,12 @@ final class MoonCanvas: MTKView {
         for i in 0..<count {
             let at=Self.first+Self.record*i
             var item=Array(shot.numbers[at..<at+Self.record])
-            guard let kind=Kind(rawValue:Int(item[0])),var solid=shot.solids[Int(item[1])] else {continue}
+            guard let kind=Kind(rawValue:Int(item[0])) else {continue}
+            if [.earth,.veil,.sky].contains(kind) {
+                landscape(kind,item,shot,e)
+                continue
+            }
+            guard var solid=shot.solids[Int(item[1])] else {continue}
             let flags=Int(item[3]),names:(String,String)
             switch kind {
             case .solid: names=("body","paint")
@@ -182,10 +249,16 @@ final class MoonCanvas: MTKView {
             case .site: names=("body","site")
             case .line: names=("stroke","ink")
             case .stars: names=("star","shine")
+            default: names=("body","coat")
             }
             if [.moon,.sea,.site].contains(kind) {
                 guard let picture=shot.pictures[Int(item[2])] else {continue}
                 e.setFragmentTexture(picture,index:0)
+            }
+            if kind == .coat {
+                if item[2]>0,shot.pictures[Int(item[2])]==nil {item[2]=0}
+                e.setFragmentTexture(shot.pictures[Int(item[2])] ?? blank,index:0)
+                earth(shot,e)
             }
             guard let p=pipeline(names.0,names.1,flags&1) else {continue}
             e.setRenderPipelineState(p)
