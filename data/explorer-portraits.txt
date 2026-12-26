@@ -53,6 +53,10 @@ pizarro|Portrait of Francisco Pizarro.jpg|Painting by Amable-Paul Coutan, 1834�
 cabeza|Cabeza de Vaca Portrait.jpg|Later portrait|Späteres Bildnis
 cartier|Jacques Cartier 1851-1852.jpg|Painting by Théophile Hamel, about 1844. What he looked like is unknown.|Gemälde von Théophile Hamel, um 1844. Sein Aussehen ist unbekannt.
 quesada|Gonzalo Jimenez de Quesada.jpg|Portrait of the 19th century|Bildnis des 19. Jahrhunderts
+bastidas|Bastidas.JPG|Later portrait. What he looked like is unknown.|Späteres Bildnis. Sein Aussehen ist unbekannt.|.42 .22 .34
+heredia|Pedro de Heredia, Spanish explorer and conquistador.jpeg|Later portrait|Späteres Bildnis
+belalcazar|Belalcazar-statue-cali.jpg|Statue in Cali. What he looked like is unknown.|Standbild in Cali. Sein Aussehen ist unbekannt.|.42 .2 .3
+robledo|Jorge Robledo-Busto-Medellin.JPG|Bust in Medellín. What he looked like is unknown.|Büste in Medellín. Sein Aussehen ist unbekannt.
 desoto|De Soto by Telfer & Sartain.jpg|Engraving of the 19th century. What he looked like is unknown.|Stich des 19. Jahrhunderts. Sein Aussehen ist unbekannt.
 coronado|Coronado-Remington (cropped).jpg|Coronado on the march, painted by Frederic Remington in the 1890s|Coronado auf dem Marsch, in den 1890er Jahren von Frederic Remington gemalt|.5 .36 .42
 orellana|Francisco de Orellana Portrait.jpg|Later portrait|Späteres Bildnis

@@ -8,7 +8,8 @@ import {sceneFleet} from '../src/seaScenes.js'
 
 const src=fileURLToPath(new URL('../src/',import.meta.url))
 // What the website keeps to itself in these files.
-const inner={'shipModel.js':'export {classes}','seaLight.js':'export {hours}','seaView.js':`export {T,seaMaterial,skyMaterial,seaMesh,wakes,rainfall,lanterns,seaLight,shipYard,pointsOf,seaSmoke,seaLand,shoalsOf}
+const inner={'shipModel.js':'export {classes}','seaLight.js':'export {hours}','shipStage.js':'export const standShaders={stand:[vertexShader,fragmentShader],resin:[seaVertex,seaFragment]}','seaView.js':`export {standShaders} from './shipStage.js'
+export {T,seaMaterial,skyMaterial,seaMesh,wakes,rainfall,lanterns,seaLight,shipYard,pointsOf,seaSmoke,seaLand,shoalsOf}
 export {classes,modelOf,lookOf,formOf} from './shipModel.js'
 export {hours,waves} from './seaLight.js'
 export {isSteel,steelYard,steelPoints} from './steelShip.js'
@@ -75,16 +76,16 @@ async function sources(){
 
 // Metal ---------------------------------------------------------------------------
 const lightFields=[['float4x4','projectionMatrix'],['float4x4','viewMatrix'],['float4x4','uShadowFrom'],...['uSun','uSunColour','uZenith','uHorizon','uEye','uFlashAt'].map(n=>['float3',n]),
-  ['float4','uWave',6],['float4','uMarksAt'],['float4','uShoalAt'],['float2','uWind'],...['uTime','uCloud','uHaze','uSwell','uFlash','uShadowOn','uRain'].map(n=>['float',n])]
+  ['float4','uWave',6],['float4','uMarksAt'],['float4','uShoalAt'],['float4','uHull'],['float2','uWind'],...['uTime','uCloud','uHaze','uSwell','uFlash','uShadowOn','uRain','uScale','uSpan','uExposure'].map(n=>['float',n])]
 const kitFields=[['float3','uPivot',5],['float','uPorts',5],['float','uLength'],['float','uWaist'],['float','uUpper'],['float','uTop']]
-const textures={uNoise:['texture2d<float>',0,'tiled'],uShadow:['depth2d<float>',1,'nearby'],uMarks:['texture2d<float>',2,'edged'],uShoal:['texture2d<float>',3,'edged'],uSheet:['texture2d<float>',4,'edged']}
+const textures={uNoise:['texture2d<float>',0,'tiled'],uShadow:['depth2d<float>',1,'nearby'],uMarks:['texture2d<float>',2,'edged'],uShoal:['texture2d<float>',3,'edged'],uSheet:['texture2d<float>',4,'edged'],uSide:['texture2d<float>',5,'edged'],uCloth:['texture2d<float>',6,'edged']}
 const types={float:'float',vec2:'float2',vec3:'float3',vec4:'float4',int:'int',mat4:'float4x4'}
 const list=(source,word)=>[...source.matchAll(new RegExp('(flat )?'+word+' (\\w+) ([^;]+);','g'))].flatMap(([,flat,type,names])=>names.split(',').map(n=>({flat:!!flat,type:types[type],name:n.trim()})))
 const once=a=>a.filter((v,i)=>a.findIndex(w=>w.name===v.name)===i)
 const struct=(name,fields)=>`struct ${name} {${fields.map(([t,n,k])=>`${t} ${n}${k?`[${k}]`:''};`).join(' ')}};\n`
 function body(source,ship){
-  let s=source.replace(/(flat )?(varying|attribute|uniform) [^;]+;(\s*\/\/[^\n]*)?/g,'').replace(/precision \w+ \w+;/g,'')
-    .replace(/#include <tonemapping_fragment>/g,'gl_FragColor.rgb=filmic(gl_FragColor.rgb);').replace(/#include <colorspace_fragment>/g,'gl_FragColor.rgb=display(gl_FragColor.rgb);')
+  let s=source.replace(/(flat )?(varying|attribute|uniform) [^;]+;(\s*\/\/[^\n]*)?/g,'').replace(/precision \w+ \w+;/g,'').replace(/\bmodelMatrix\*/g,'')
+    .replace(/#include <tonemapping_fragment>/g,'gl_FragColor.rgb=filmic(gl_FragColor.rgb*uExposure);').replace(/#include <colorspace_fragment>/g,'gl_FragColor.rgb=display(gl_FragColor.rgb);')
     .replace(/texture2D\(uShadow,((?:[^()]|\([^()]*\))+)\)\.r/g,'uShadow.sample(nearby,$1)')
     .replace(/texture2D\((\w+),/g,(_,n)=>`${n}.sample(${textures[n][2]},`)
     .replace(/textureSize\((\w+),0\)/g,'int2($1.get_width(),$1.get_height())')
@@ -148,6 +149,12 @@ void main(){
 }`,
   fragmentShader:'varying float vK,vPower;varying vec3 vN,vV;void main(){gl_FragColor=vec4(vec3(.8,.88,1.)*pow(abs(dot(normalize(vN),normalize(vV))),2.)*mix(.5,.13,vK)*vPower,1.);}'
 }
+// A picture on the stand of a ship: her name plate, or the soft shadow on the table. And what lies behind it all.
+const card={vertexShader:'attribute vec3 position;attribute vec2 uv;varying vec2 vUv2;void main(){vUv2=uv;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',
+  fragmentShader:'varying vec2 vUv2;uniform sampler2D uSide;void main(){gl_FragColor=texture2D(uSide,vUv2);\n#include <colorspace_fragment>\n}'}
+const shadow={vertexShader:card.vertexShader,fragmentShader:'varying vec2 vUv2;void main(){float r=(length(vUv2-.5)*128.-10.)/54.;gl_FragColor=vec4(0.,0.,0.,r<.55?mix(.62,.32,clamp(r/.55,0.,1.)):mix(.32,0.,clamp((r-.55)/.45,0.,1.)));}'}
+const ground={vertexShader:'attribute vec3 position;varying vec2 vUv2;void main(){vUv2=position.xy*.5+.5;gl_Position=vec4(position.xy,.99999,1.);}',
+  fragmentShader:'varying vec2 vUv2;void main(){vec2 p=(vUv2-vec2(.5,.7))/vec2(1.2,.9);gl_FragColor=vec4(mix(vec3(.973,.98,.976),vec3(.875,.91,.91),clamp(length(p),0.,1.)),1.);}'}
 // The light functions that a vertex shader never calls would need textures there.
 const vertexOnly=s=>s
 const head=`// Made by scripts/tv-sea.mjs from the sea shaders in src. Change those, not this file.
@@ -171,14 +178,14 @@ static float3 display(float3 c) {return select(pow(max(c,0.0031308f),1/2.4f)*1.0
 static float3 filmic(float3 c) {
     const float3x3 into=float3x3(float3(.59719,.076,.0284),float3(.35458,.90834,.13383),float3(.04823,.01566,.83777));
     const float3x3 back=float3x3(float3(1.60475,-.10208,-.00327),float3(-.53108,1.10813,-.07276),float3(-.07367,-.00605,1.07602));
-    c=into*(c*1.05f/.6f);
+    c=into*(c/.6f);
     c=(c*(c+.0245786f)-.000090537f)/(c*(.983729f*c+.432951f)+.238081f);
     return saturate(back*c);
 }
 `
 
 /** out is the folder of the packed files, shaders the file for the Metal code. Either can be left out. */
-export async function packSea(out,battles,shaders){
+export async function packSea(out,battles,shaders,models={}){
   const writeFile=(file,data)=>out||file===shaders?write(file,data):undefined
   const M=await import('data:text/javascript;base64,'+Buffer.from(await sources()).toString('base64')),{T}=M
   const before=globalThis.document
@@ -218,6 +225,8 @@ export async function packSea(out,battles,shaders){
     // Steel ships: one model for each class that sails in a battle.
     const steelHull=[[f3,'position'],[f3,'normal'],['float2','uv'],['colour','aColour'],['float','aKind'],['float4','aMount']],steelRope=[[f3,'position'],['colour','aColour']]
     const own={value:null},steel=M.steelYard(scene,light,1,own,own),classes=new Set(battles.flatMap(b=>b.sea.ships.map(s=>s.kind)).filter(M.isSteel)),plates={}
+    // The register shows more of them than the battles.
+    for(const {kind} of Object.values(models))if(kind&&M.isSteel(kind))classes.add(kind)
     // The planes over a battle come from the same yard, with their bombs and torpedoes.
     const planes=new Set(battles.flatMap(b=>b.sea.planes||[]).map(p=>p[2].split('*')[0]))
     if(planes.size)for(const arm of ['bomb','torpedo'])planes.add(arm)
@@ -254,6 +263,11 @@ export async function packSea(out,battles,shaders){
       M.lanterns(scene,light,1);code+=metal('lantern',last().material,[['float4','position']],[],{points:true})
       M.seaSmoke(scene,light,1);code+=metal('smoke',last().material,corner,puff)
       M.seaArrows(scene,light,1);code+=metal('arrow',last().material,[['float','aTail']],[['float4','aFrom'],['float4','aGo']])
+      const corners=[[f3,'position'],[f3,'normal'],['float2','uv'],[f3,'aColour'],['float','aKind']],{stand,resin}=M.standShaders
+      const shaded=([vertexShader,fragmentShader],lines='')=>({vertexShader:lines+vertexShader,fragmentShader})
+      code+=metal('stand',shaded(stand),corners)+metal('line',shaded(stand,'#define LINES\n'),[[f3,'position'],[f3,'aColour']])
+      code+=metal('resin',{vertexShader:resin[0].replaceAll('uv.x','aLift'),fragmentShader:resin[1]},[[f3,'position'],[f3,'normal'],['float','aLift']])
+      code+=metal('card',card,[[f3,'position'],['float2','uv']])+metal('shadow',shadow,[[f3,'position'],['float2','uv']])+metal('ground',ground,corner)
       const some=battles.find(b=>b.sea.land)
       M.seaLand(scene,light,some.sea,some.sea.ships,some.units,{metres:some.sea.metres,height:some.plan.height})
       code+=metal('coast',last().material,[[f3,'position'],[f3,'normal'],[f3,'aColour']])+'}\n'
@@ -328,9 +342,27 @@ export async function packSea(out,battles,shaders){
         views:sea.views.map(([p,...rest])=>typeof p==='string'&&!rest.length?{...at(p),name:null}:{...at(rest[0]),name:data.say(p),view:rest.slice(1)})
       }))
     }
+    if(out)await writeFile(out+'/sea/stands.json',JSON.stringify(Object.fromEntries(Object.entries(models).map(([key,spec])=>[key,standOf(M,spec,flagName)]))))
     await writeFile(out+'/sea/kits.json',JSON.stringify({kits,hours:M.hours,flags:[sheet.width,sheet.height],noise:noise.width}))
     T.Object3D.prototype.add=add
   }finally{globalThis.document=before}
+}
+/** How a ship of the register stands: a vessel of the expeditions by her name, or the model of a battle as modelOfSpec() of src/shipStage.js sets it. */
+function standOf(M,spec,flagName){
+  if(spec.model==='voyage')return {name:spec.name}
+  const ship={kind:spec.kind,old:spec.old},steel=M.isSteel(spec.kind),oared=M.isOared(spec.kind),p=steel?M.steelPoints(spec.kind):M.pointsOf(M.formOf(ship)),look=M.lookOf[spec.look]??0,flags=[]
+  const three=v=>[v[0],v[1],v[2]||0],size=steel?(p.small?2.4:4.6):p.length*.1
+  if(spec.flag){
+    const cell=flagName(spec.flag)
+    flags.push([...three(p.oars?p.tower||p.ensign:p.ensign),p.oars&&!p.sails?3:size,cell,1])
+    if(p.oars&&p.masts[1])flags.push([p.masts[1][0],p.masts[1][1]+.4,0,2,cell,2])
+    if(spec.jack&&p.jack&&!p.oars&&!p.small)flags.push([...three(p.jack[0]),size*.6,flagName(spec.jack),3])
+  }
+  const [model,scale]=steel?[spec.kind]:M.modelOf[M.formOf(ship)],at=[0,0,0],straight=[0,0,0,1]
+  const row=steel?[...at,0,...straight,0,0,0,0]:[...at,(spec.nation||0)+scale/2,...straight,
+    ...oared?[.3,.8,look,0]:[.32,.85,look,0],0,0,0,0,0,0,0,oared?1:.9,...!oared?[1,1,1,0]:p.sails?[1,1,0,p.oars?.3:0]:[1,0,0,p.oars?.3:0]]
+  const masts=Math.max(...p.masts.map(m=>m[1]),p.height||0),fore=!steel&&!p.oars?.2:steel?.03:.08
+  return {model,steel,row,flags,length:p.length,beam:p.beam,wide:p.oars?p.beam*2.9:0,box:[-p.length*.54,-2,-p.beam*.6,p.length*(.5+fore),Math.max(masts,p.length*.12)*1.03,p.beam*.6]}
 }
 // Alone, it only brings the shaders up to date before the app is compiled.
 if(process.argv[1]===fileURLToPath(import.meta.url))await packSea(null,[await loadBattle('nile')],process.argv[2])

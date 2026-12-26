@@ -128,9 +128,10 @@ struct SeaLight {
     var projection=matrix_identity_float4x4,view=matrix_identity_float4x4,shadowFrom=matrix_identity_float4x4
     var sun=SIMD3<Float>(0,1,0),sunColour=SIMD3<Float>.zero,zenith=SIMD3<Float>.zero,horizon=SIMD3<Float>.zero,eye=SIMD3<Float>.zero,flashAt=SIMD3<Float>(0,0,1)
     var waves=(SIMD4<Float>.zero,SIMD4<Float>.zero,SIMD4<Float>.zero,SIMD4<Float>.zero,SIMD4<Float>.zero,SIMD4<Float>.zero)
-    var marksAt=SIMD4<Float>(0,0,0.001,0),shoalAt=SIMD4<Float>.zero
+    var marksAt=SIMD4<Float>(0,0,0.001,0),shoalAt=SIMD4<Float>.zero,hull=SIMD4<Float>.zero
     var wind=SIMD2<Float>.zero
     var time:Float=0,cloud:Float=0,haze:Float=0,swell:Float=1,flash:Float=0,shadowOn:Float=0,rain:Float=0
+    var scale:Float=1,span:Float=1,exposure:Float=1.05
 }
 
 /// Ships, weather, gunfire and camera of a 3D sea battle. Port of src/seaView.js and src/fleet.js.

@@ -1296,6 +1296,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     step()
   }
   q('familyTrees').onclick=()=>{stop();openLink('#genealogy?year='+rulingYear()+'&area='+encodeURIComponent(area.value))}
+  const closeOrders=()=>el.querySelector('.ordersOverview[open]')?.close()
   let gallery
   // Wall of inventions, inventors, fairs or specials. key opens the page of one inventor or machine, or names a special.
   async function openGallery(id,key){
@@ -1348,9 +1349,10 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   // The theme, years, search and open card for the way back. The map itself is up to src/atlas.js.
   function bookmark(){
     const boxes=[major,inventions,arts,sagas].map(box=>[box,box.checked]),words=search.value,own=topic,years=kept||{range,preset},card={selected,group,listed,routed}
-    const id=entered,plan=stages.plan,stage=stages.stage,wall=gallery?.place()
+    const id=entered,plan=stages.plan,stage=stages.stage,wall=gallery?.place()||el.querySelector('.ordersOverview[open]')?.place()
     return async()=>{
       gallery?.close()
+      closeOrders()
       area.value=id
       search.value=words
       topic=own
@@ -1370,5 +1372,5 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   return {render,bookmark,openYears,openEvent,openGallery,offerDays,setMap,playDays:days.open,
     // The buttons of another map follow, and what this one played ends.
     renewDays(){playable.clear();days.close()},offerStages,limitStages:stages.limit,home,years:span,showRoutes,showRoads,noRoutes:()=>!allRoutes.checked,noRoads:()=>!allRoads.checked,europeRoads:()=>europeRoads.checked,rails:()=>allRails.checked,ice:frost.years,moon,faiths:()=>({protestant:protestants.checked,catholic:catholics.checked}),noSmall:()=>!smallTowns.checked,noSagas,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
-    setYears,only,open(){visible=true;if(scope.length){home();filter()}else enter()},close(){stop();halt();gallery?.close();visible=false;awaited=null;stages.close();days.close();offerStages(null);version++;closeCard()}}
+    setYears,only,open(){visible=true;if(scope.length){home();filter()}else enter()},close(){stop();halt();gallery?.close();closeOrders();visible=false;awaited=null;stages.close();days.close();offerStages(null);version++;closeCard()}}
 }

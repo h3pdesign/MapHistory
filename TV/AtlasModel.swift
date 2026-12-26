@@ -98,7 +98,7 @@ final class AtlasModel {
         if discovery {if journeys==nil {showCook()} else {show(found)}} else {home(jump:true)}
         if let event=events.first(where:{ $0.id==first }) {visit(event)}
         if let journey=expeditions.first(where:{ $0.id==trip }) {play([journey])}
-        Task.detached(priority:.utility) {_=ArtData.shared}
+        Task.detached(priority:.utility) {_=ArtData.shared;_=InventorData.shared}
         if let at=look?.at {camera.jump(lon:at[0],lat:at[1],zoom:40)}
         else if let v=look?.region.flatMap(AtlasData.area)?.view {camera.jump(lon:v[0],lat:v[1],zoom:v[2])}
         #if DEBUG
@@ -113,7 +113,7 @@ final class AtlasModel {
         protestant=UserDefaults.standard.bool(forKey:"faiths");catholic=protestant
         smallTowns=UserDefaults.standard.object(forKey:"smallTowns")==nil || UserDefaults.standard.bool(forKey:"smallTowns")
         if at.count==3 {camera.jump(lon:at[0],lat:at[1],zoom:at[2])}
-        if let event=events.first(where:{ $0.id==UserDefaults.standard.integer(forKey:"event") }) {visit(event)}
+        if let key=UserDefaults.standard.string(forKey:"event"),let event=events.first(where:{ String($0.id)==key || "\($0.year) \($0.title[0])"==key }) {visit(event)}
         if let id=UserDefaults.standard.string(forKey:"journey"),let e=expeditions.first(where:{ $0.id==id }) {play([e])}
         if let id=UserDefaults.standard.string(forKey:"hunt"),let hunt=AtlasData.hunts.first(where:{ $0.id==id }) {play(hunt)}
         #endif
@@ -190,9 +190,12 @@ final class AtlasModel {
         if let r=range,scope.isEmpty || r.1<extent.0 || r.0>extent.1 {range=nil}
         slice()
     }
+    /// The events of one person, while a map of the region keeps to them.
+    @ObservationIgnored private var own:(area:String,events:Set<String>)?
     private func slice() {
         let (low,high)=span
         rows=range==nil ? scope:scope.filter { $0.year>=low && $0.year<=high }
+        if let own,own.area==area {rows=rows.filter { own.events.contains("\($0.year) "+$0.title[0]) }}
         ranked=rows.sorted { ($1.importance,$0.year)<($0.importance,$1.year) }
         placeCount=Set(rows.map(\.position)).count
         clusters=[:]
@@ -247,6 +250,7 @@ final class AtlasModel {
             preset=false
             slice()
         }
+        if let only=m.only {own=only.isEmpty ? nil:(area,Set(only));slice()}
         if m.routes==true {routes=true}
         if m.roads==true {europeRoads=true}
         if let c=m.camera,c.count==3 {camera.fly(lon:c[0],lat:c[1],zoom:c[2])}
@@ -262,6 +266,14 @@ final class AtlasModel {
         }
         if let id=m.area,!discovery {area=id}
         if let id=m.follow,let trip=expeditions.first(where:{ $0.id==id }) {play([trip])}
+    }
+
+    /// The life of an inventor on the map of the inventors, or one of the works.
+    func show(inventor person:String,work:String?=nil) {
+        closeEvent()
+        playing=false
+        area=InventorData.area
+        DrawnMap.shared.person(person,work)
     }
 
     /// What the engine should draw. A flight asks for its end, so that the picture is there on arrival.
@@ -472,6 +484,8 @@ final class AtlasModel {
     private(set) var tour:Tour?
     var speed=1.0
     var follow=true {didSet {if follow {recentre()}}}
+    /// The journey that another page opened is still on. Back then leads to that page.
+    var visiting:Bool {trip != nil && tour?.route.expedition.id==trip}
     @ObservationIgnored private var fromHistory=false
 
     func play(_ queue:[Expedition],at i:Int=0) {

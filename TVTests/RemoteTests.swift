@@ -39,7 +39,7 @@ final class RemoteTests: XCTestCase {
     func testStartPage() {
         let app=launch()
         focus(app.buttons["history"],.down,in:app)
-        for section in ["expeditions","battles","maps","genealogy","art","weimar","inventions","research"] {focus(app.buttons[section],.down,in:app)}
+        for section in ["expeditions","battles","maps","ships","genealogy","atelier","art","weimar","inventions","research"] {focus(app.buttons[section],.down,in:app)}
         focus(app.buttons["genealogy"],.up,in:app)
         snapshot("Start page")
         remote.press(.select)
@@ -510,6 +510,43 @@ final class RemoteTests: XCTestCase {
         XCTAssertFalse(count.exists)
     }
 
+    /// The artist at work: chapters play, stop and turn, and Back leads to the page the painting was opened from.
+    func testAtelier() {
+        let app=launch("art/atelier")
+        let work=app.buttons["work leonardo-mona-lisa"]
+        XCTAssertTrue(work.waitForExistence(timeout:20))
+        focus(work,.down,in:app)
+        remote.press(.select)
+        let chapter=app.staticTexts["chapter"],play=app.buttons["playAtelier"]
+        XCTAssertTrue(chapter.waitForExistence(timeout:15))
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format:"identifier == 'playAtelier' AND label == 'Pause'")).firstMatch.waitForExistence(timeout:20),"The painting does not begin by itself")
+        remote.press(.playPause)
+        sleep(1)
+        XCTAssertEqual(play.label,"Play")
+        let first=chapter.label
+        focus(app.buttons["nextChapter"],.right,in:app)
+        remote.press(.select);remote.press(.select)
+        sleep(4)
+        XCTAssertNotEqual(chapter.label,first)
+        XCTAssertTrue(app.staticTexts["3 / 8"].exists)
+        snapshot("At the easel")
+        remote.press(.menu)
+        XCTAssertTrue(work.waitForExistence(timeout:10))
+        XCTAssertFalse(chapter.exists)
+    }
+
+    /// The page of a work leads to its painting.
+    func testPaintingFromWork() {
+        let app=launch("art/works",["-work","friedrich-wanderer-above-the-sea-of-fog"])
+        let paint=app.buttons["paint"]
+        XCTAssertTrue(paint.waitForExistence(timeout:20))
+        focus(paint,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["chapter"].waitForExistence(timeout:15))
+        remote.press(.menu)
+        XCTAssertTrue(paint.waitForExistence(timeout:10))
+    }
+
     func testMusicians() {
         let app=launch("art/musician",["-person","bach"])
         let recording=app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'listen '")).firstMatch
@@ -659,6 +696,112 @@ final class RemoteTests: XCTestCase {
         snapshot("An inventor on the map")
         remote.press(.menu)
         XCTAssertTrue(app.buttons["showOnMap"].waitForExistence(timeout:10))
+    }
+
+    /// The card of an invention shows its inventor. A press leaves only the inventor's own events on the map.
+    func testInventorOfAnEvent() {
+        let app=launch("history",["-region","ŝ","-event","1893 Diesel engine"])
+        let person=app.buttons["inventor diesel"]
+        XCTAssertTrue(person.waitForExistence(timeout:20))
+        sleep(3)
+        snapshot("Card with an inventor")
+        focus(person,.right,in:app)
+        remote.press(.select)
+        sleep(6)
+        snapshot("Only one inventor")
+        XCTAssertFalse(person.exists)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH '1858 CE'")).firstMatch.exists)
+    }
+
+    /// The register of ships: the wall, a ship on her stand, turning her, the next ship and the way to a voyage and back.
+    func testShips() {
+        let app=launch("ships")
+        let period=app.buttons["ships discovery"]
+        XCTAssertTrue(period.waitForExistence(timeout:30))
+        focus(period,.down,in:app)
+        remote.press(.select)
+        sleep(1)
+        let ship=app.buttons["santamaria"]
+        XCTAssertTrue(ship.waitForExistence(timeout:10))
+        snapshot("Wall of ships")
+        focus(ship,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["Santa María"].firstMatch.waitForExistence(timeout:10))
+        let turn=app.buttons["turnShip"]
+        focus(turn,.right,in:app)
+        sleep(4)
+        snapshot("A ship on her stand")
+        remote.press(.select)
+        for _ in 0..<4 {remote.press(.right)}
+        remote.press(.select)
+        sleep(2)
+        XCTAssertFalse(turn.exists)
+        snapshot("Turned and closer")
+        remote.press(.menu)
+        XCTAssertTrue(turn.waitForExistence(timeout:10))
+        focus(app.buttons["voyage columbus"],.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'Atlantic'")).firstMatch.waitForExistence(timeout:20))
+        sleep(3)
+        snapshot("Her voyage")
+        remote.press(.menu)
+        XCTAssertTrue(turn.waitForExistence(timeout:15))
+        focus(app.buttons["allShips"],.up,in:app)
+        remote.press(.select)
+        XCTAssertTrue(period.waitForExistence(timeout:10))
+        sleep(1)
+        XCTAssertTrue(ship.hasFocus,"The wall does not stand where it was")
+    }
+    /// Cook's Resolution in detail: another sheet, a part from the list, the moving cut and the full screen.
+    func testResolution() {
+        let app=launch("ships/detail")
+        XCTAssertTrue(app.staticTexts["resolution"].waitForExistence(timeout:30))
+        focus(app.buttons["sheet cross"],.right,in:app)
+        remote.press(.select)
+        let place=app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'feet from the after end'")).firstMatch
+        XCTAssertTrue(place.waitForExistence(timeout:10))
+        let before=place.label
+        remote.press(.playPause)
+        sleep(2)
+        remote.press(.playPause)
+        XCTAssertNotEqual(place.label,before,"The cut does not move")
+        snapshot("Moving cross-section")
+        let keel=app.buttons["part keel"]
+        focus(app.buttons["resolution tab 0"],.down,in:app)
+        focus(keel,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["partName"].waitForExistence(timeout:5))
+        snapshot("A part of the ship")
+        let full=app.buttons["sheetFull"]
+        focus(full,.up,in:app)
+        remote.press(.select)
+        sleep(1)
+        XCTAssertFalse(full.exists)
+        remote.press(.down)
+        sleep(1)
+        remote.press(.select)
+        remote.press(.select)
+        sleep(2)
+        snapshot("Full screen and closer")
+        remote.press(.menu)
+        XCTAssertTrue(full.waitForExistence(timeout:10))
+        remote.press(.menu)
+        XCTAssertTrue(app.buttons["ships discovery"].waitForExistence(timeout:10))
+        snapshot("Wall with the special")
+    }
+    /// The hunt for the Bismarck and the battles of a ship open from her page.
+    func testShipLinks() {
+        var app=launch("ships/bismarck")
+        focus(app.buttons["shipDays"],.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Full screen"].waitForExistence(timeout:20))
+        sleep(4)
+        snapshot("The hunt from the page of the ship")
+        app=launch("ships/victory-1795")
+        focus(app.buttons["battle trafalgar"],.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Phases"].waitForExistence(timeout:30))
+        snapshot("Her battle")
     }
 
     /// The specials on steam, diesel and rockets: a page with its drawing, the way to the inventor and back, and the map.

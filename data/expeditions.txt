@@ -1620,14 +1620,127 @@ covilha|1487|1487–1493|land|Pêro da Covilhã · Afonso de Paiva|In disguise t
 42.55 11.6
 39.6 9.8 Ethiopia~Äthiopien|1493|The emperor treats him well but never lets him leave. A Portuguese embassy still meets him in 1520.|Der Kaiser behandelt ihn gut, lässt ihn aber nie wieder ziehen. Noch 1520 trifft ihn eine portugiesische Gesandtschaft.
 
-quesada|1536|1536–1538|land|Gonzalo Jiménez de Quesada|Up the Magdalena to the Muisca|Den Magdalena hinauf zu den Muisca|https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/jimenez-de-quesada-gonzalo-1509-1579
+quesada|1536|1536–1538|land|Gonzalo Jiménez de Quesada · Gonzalo Suárez Rendón|Up the Magdalena to the Muisca|Den Magdalena hinauf zu den Muisca|https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/jimenez-de-quesada-gonzalo-1509-1579
 -74.2 11.24 Santa Marta|1536-04-05|Some 670 Spaniards set out for the interior.|Rund 670 Spanier brechen ins Landesinnere auf.
 -73.9 10.2
 -73.97 9
 -73.85 7.06 La Tora · Barrancabermeja|1536|Hunger, disease and the river kill many. Cakes of salt show that a rich people lives in the mountains.|Hunger, Krankheit und der Fluss töten viele. Salzkuchen verraten, dass in den Bergen ein reiches Volk lebt.
 -73.67 6.01 Vélez|1537-03|Fewer than 200 men reach the highlands.|Weniger als 200 Mann erreichen das Hochland.
--73.36 5.53 Tunja|1537|The Spaniards seize the treasure of a Muisca ruler.|Die Spanier rauben den Schatz eines Fürsten der Muisca.
+-73.36 5.53 Tunja|1537|The Spaniards capture the Muisca ruler Quemuenchatocha and seize his treasure. Captain Gonzalo Suárez Rendón founds a Spanish town here in 1539.|Die Spanier nehmen den Muisca-Fürsten Quemuenchatocha gefangen und rauben seinen Schatz. Hauptmann Gonzalo Suárez Rendón gründet hier 1539 eine spanische Stadt.
 -74.08 4.6 Santafé de Bogotá|1538|Quesada founds a town. Soon Belalcázar arrives from Quito and Federmann from Venezuela.|Quesada gründet eine Stadt. Bald treffen Belalcázar aus Quito und Federmann aus Venezuela ein.
+
+bastidas|1500|1500–1502|sea|Rodrigo de Bastidas · Juan de la Cosa · Vasco Núñez de Balboa|First along the coast of Colombia|Als Erste an der Küste Kolumbiens|https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/bastidas-rodrigo-de-c-1460-1526
+-6.35 36.5 Cádiz|1500-10|A notary from Seville sails west with two ships. Some accounts put the departure in September 1501.|Ein Notar aus Sevilla segelt mit zwei Schiffen nach Westen. Manche Darstellungen nennen den September 1501.
+-17.3 28.6
+-45 15
+-60.2 12
+-66 12.4
+-70.5 13
+-72.3 12.35 Cabo de la Vela|1501|Here the coast begins that no European ship is known to have followed before.|Hier beginnt die Küste, der vorher kein bekanntes europäisches Schiff gefolgt ist.
+-74.3 11.35 Bay of Santa Marta~Bucht von Santa Marta|1501|Bastidas trades trinkets for gold and pearls and mostly keeps the peace with the people of the coast.|Bastidas tauscht Tand gegen Gold und Perlen und hält mit den Menschen der Küste meist Frieden.
+-74.95 11.2 Mouths of the Magdalena~Mündungen des Magdalena|1501|The current of the great river nearly wrecks the ships. Bastidas gives it its name.|Die Strömung des großen Flusses bringt die Schiffe fast zum Scheitern. Bastidas gibt ihm seinen Namen.
+-75.75 10.35 Bay of Cartagena~Bucht von Cartagena|1501|The ships pass the bay, the islands of Barú and the mouth of the Sinú.|Die Schiffe passieren die Bucht, die Inseln von Barú und die Mündung des Sinú.
+-76.9 8.6 Gulf of Urabá~Golf von Urabá|1501|Balboa learns to know the coast to which he returns nine years later.|Balboa lernt die Küste kennen, an die er neun Jahre später zurückkehrt.
+-79.45 9.7 Near Nombre de Dios~Bei Nombre de Dios|1501|Shipworms have eaten through the hulls. Bastidas turns back towards Hispaniola.|Schiffsbohrwürmer haben die Rümpfe zerfressen. Bastidas kehrt um nach Hispaniola.
+-77.5 17.6 Jamaica~Jamaika|1502|A stop to look at the damaged ships.|Ein Halt, um die beschädigten Schiffe zu untersuchen.
+-72.7 18.6 Xaraguá|1502|The ships sink on the west coast of Hispaniola. The crews save part of the gold and walk to Santo Domingo. The place is approximate.|Vor der Westküste Hispaniolas sinken die Schiffe. Die Mannschaften retten einen Teil des Goldes und gehen zu Fuß nach Santo Domingo. Der Ort ist ungefähr.
+-69.88 18.47 Santo Domingo|1502|Bastidas is accused of illegal trade and sent to Spain, where he is cleared.|Bastidas wird wegen unerlaubten Handels angeklagt und nach Spanien geschickt, wo man ihn freispricht.
+
+bastidas-1525|1525|1525–1527|sea|Rodrigo de Bastidas · Rodrigo Álvarez Palomino|The founding of Santa Marta|Die Gründung von Santa Marta|https://archive.org/details/conquestofnewgra00markuoft
+-69.88 18.42 Santo Domingo|1525-07|Bastidas, now a rich cattle owner, sails with settlers and a licence of 1524 to found a town.|Bastidas, inzwischen ein reicher Viehzüchter, fährt mit Siedlern und einer Erlaubnis von 1524 aus, um eine Stadt zu gründen.
+-74.23 11.25 Santa Marta|1525-07-29|He founds the oldest Spanish town in Colombia that still exists. He makes treaties with the Gaira, Taganga and Dorsino and forbids forced labour. In 1527 his own men stab him.|Er gründet die älteste noch bestehende spanische Stadt Kolumbiens. Mit den Gaira, Taganga und Dorsino schließt er Verträge und verbietet Zwangsarbeit. 1527 stechen ihn die eigenen Leute nieder.
+-75.85 19.9 Santiago de Cuba|1527-07|On the way to a doctor in Santo Domingo the wind drives his ship to Cuba. He dies there of his wounds.|Auf dem Weg zu einem Arzt in Santo Domingo treibt der Wind sein Schiff nach Kuba. Dort stirbt er an den Wunden.
+
+heredia|1532|1532–1534|land|Pedro de Heredia · India Catalina · Francisco César · Alonso de Heredia|Cartagena and the gold of the Sinú|Cartagena und das Gold des Sinú|https://archive.org/details/conquestofnewgra00markuoft
+-6.35 36.5 Cádiz|1532|Heredia sails with about 150 men. Some accounts name Seville as the port.|Heredia fährt mit etwa 150 Mann ab. Manche Darstellungen nennen Sevilla als Hafen.
+-17.3 28.6
+-45 17
+-66.1 18.55 Puerto Rico|1532|The ships take on more men and supplies.|Die Schiffe nehmen weitere Leute und Vorräte an Bord.
+-69.88 18.42 Santo Domingo|1532|Recruits join. With them comes Catalina, abducted as a girl from the coast near Cartagena, as interpreter.|Weitere Männer schließen sich an. Mit ihnen kommt als Dolmetscherin Catalina, die als Mädchen von der Küste bei Cartagena verschleppt worden war.
+-75.55 10.42 Cartagena de Indias|1533-01-14|Heredia lands at the village of Calamar. 1 June 1533 counts as the founding day of the town.|Heredia landet beim Dorf Calamar. Als Gründungstag der Stadt gilt der 1. Juni 1533.
+-75.41 10.33 Turbaco|1533|People here had killed the pilot Juan de la Cosa in 1510. Now Heredia fights them.|Hier hatten die Bewohner 1510 den Seefahrer Juan de la Cosa getötet. Nun kämpft Heredia gegen sie.
+-75.3 9.4
+-75.55 8.9 Burial mounds of the Zenú~Grabhügel der Zenú|1534|In the plains of the Sinú the Spaniards dig up graves full of gold. They plunder them for years. The place is approximate.|In den Ebenen des Sinú graben die Spanier Gräber voller Gold aus. Sie plündern sie jahrelang. Der Ort ist ungefähr.
+-74.87 7.49 Towards Antioquia~Richtung Antioquia|1534|Heredia looks for the mines from which the gold comes. Exhausted, the men turn back. The place is approximate.|Heredia sucht die Minen, aus denen das Gold stammt. Erschöpft kehren die Männer um. Der Ort ist ungefähr.
+-75.1 9.2
+-75.55 10.42 Cartagena de Indias|1534|Soldiers accuse Heredia of hiding gold. He is tried several times.|Soldaten werfen Heredia vor, Gold zu verbergen. Mehrmals kommt er vor Gericht.
+
+belalcazar|1533|1533–1539|land|Sebastián de Belalcázar · Juan de Ampudia|From Peru to the Muisca|Von Peru zu den Muisca|https://enciclopedia.banrepcultural.org/index.php?title=Sebasti%C3%A1n_de_Belalc%C3%A1zar
+-80.63 -5.19 San Miguel de Piura|1533|Belalcázar leaves the base that Pizarro gave him and marches on Quito without orders.|Belalcázar verlässt den Stützpunkt, den Pizarro ihm anvertraut hat, und zieht ohne Befehl nach Quito.
+-79 -2.9 Tomebamba|1534|Cañari warriors join the Spaniards against the Inca.|Krieger der Cañari schließen sich den Spaniern gegen die Inka an.
+-78.65 -1.67 Riobamba|1534|The Inca general Rumiñahui fails to stop the horsemen.|Der Inka-Feldherr Rumiñahui kann die Reiter nicht aufhalten.
+-78.51 -0.22 Quito|1534|Rumiñahui has burned the city. The Spaniards refound it.|Rumiñahui hat die Stadt niedergebrannt. Die Spanier gründen sie neu.
+-77.28 1.21 Pasto|1536|Beyond the old border of the Inca the Pasto and Quillacinga resist.|Jenseits der alten Grenze der Inka leisten die Pasto und Quillacinga Widerstand.
+-76.61 2.44
+-76.53 3.45 Cali|1536-07-25|Belalcázar founds Santiago de Cali. The town is soon moved to its present place.|Belalcázar gründet Santiago de Cali. Bald wird die Stadt an ihren heutigen Platz verlegt.
+-76.61 2.44 Popayán|1537-01-13|The town becomes his capital. War and hunger empty the land around it. Some sources give December 1536.|Die Stadt wird sein Hauptort. Krieg und Hunger entvölkern das Land ringsum. Manche Quellen nennen den Dezember 1536.
+-75.28 2.93 Neiva|1538|On the way to El Dorado and to Spain he comes down into the valley of the Magdalena.|Auf dem Weg nach El Dorado und nach Spanien steigt er ins Tal des Magdalena hinab.
+-74.08 4.6 Santafé de Bogotá|1539|Quesada is already here, and Federmann comes from Venezuela. The three agree to let the king decide.|Quesada ist schon da, und aus Venezuela kommt Federmann. Die drei einigen sich, den König entscheiden zu lassen.
+-74.79 4.52 Guataquí|1539-05|All three board a boat on the Magdalena.|Alle drei besteigen ein Schiff auf dem Magdalena.
+-74.66 5.45
+-73.87 7.06
+-73.97 9
+-74.43 9.24
+-74.9 10.25
+-74.85 11.13
+-75.6 10.4 Cartagena de Indias|1539|They sail on to Spain. Belalcázar returns in 1541 as governor of Popayán.|Sie segeln weiter nach Spanien. Belalcázar kehrt 1541 als Statthalter von Popayán zurück.
+
+federmann|1536|1536–1539|land|Nikolaus Federmann · Pedro de Limpias · Diego Martínez|From Venezuela over the Andes to the Muisca|Von Venezuela über die Anden zu den Muisca|https://archive.org/details/diehuberseeisc00haebrich
+-69.67 11.41 Coro|1536|Federmann from Ulm serves the Welser, bankers of Augsburg who hold Venezuela. Santa Marta has barred his way to the Magdalena, so he tries the plains.|Federmann aus Ulm dient den Welsern, Augsburger Bankiers, denen Venezuela überlassen ist. Santa Marta hat ihm den Weg zum Magdalena versperrt, also versucht er es durch die Ebenen.
+-69.32 10.07 Barquisimeto|1536|Court files accuse him of laying the land waste and dragging its people away.|Gerichtsakten werfen ihm vor, das Land verwüstet und die Bewohner verschleppt zu haben.
+-69.79 9.79 El Tocuyo|1536|In late summer he joins his vanguard. Some 60 mutineers from the Orinoco have met it by chance. He sets out with 160 men and 70 horses. Other accounts speak of up to 400 men.|Im Spätsommer trifft er seine Vorhut, zu der zufällig rund 60 Meuterer vom Orinoco gestoßen sind. Mit 160 Mann und 70 Pferden bricht er auf. Andere Darstellungen nennen bis zu 400 Mann.
+-69.2 9.56 Acarigua|1536|Floods stop the march. The men wait for the end of the rains near the mountains.|Hochwasser hält den Zug auf. Nahe den Bergen warten die Männer das Ende der Regenzeit ab.
+-70.1 8.4
+-70.7 7.6 Río Apure|1537|His governor Georg Hohermuth is on the way back, worn out. Federmann hears of it and turns aside to avoid him. The place is approximate.|Sein Statthalter Georg Hohermuth ist erschöpft auf dem Rückweg. Federmann erfährt davon und weicht ihm aus. Der Ort ist ungefähr.
+-70.4 6.9 Swamps of the Sarare~Sümpfe des Sarare|1537|The troop passes shallow lakes between Sarare and Casanare. The place is approximate.|Der Zug kommt an flachen Seen zwischen Sarare und Casanare vorbei. Der Ort ist ungefähr.
+-71.3 6
+-71.95 5.6 Río Pauto|1538|A second rainy season in camp. The year and the place are approximate.|Eine zweite Regenzeit im Lager. Jahr und Ort sind ungefähr.
+-72.8 4.6
+-73.7 3.4 Nuestra Señora de la Fragua|1538|People here speak of a rich land beyond the mountains. Pedro de Limpias finds a way up. The place is approximate.|Hier berichten Bewohner von einem reichen Land jenseits der Berge. Pedro de Limpias findet einen Aufstieg. Der Ort ist ungefähr.
+-74.25 4.1 Páramo de Sumapaz|1539|The crossing takes 22 days. The horses are hauled up on ropes, and many people die of cold.|Der Übergang dauert 22 Tage. Die Pferde werden an Seilen hochgezogen, und viele Menschen erfrieren.
+-74.3 4.31 Pasca|1539-02|30 horsemen and 133 men on foot, dressed in animal skins, reach the land of the Muisca. Quesada’s people are already there.|30 Reiter und 133 Mann zu Fuß, in Tierfelle gekleidet, erreichen das Land der Muisca. Quesadas Leute sind schon da.
+-74.08 4.6 Santafé de Bogotá|1539-03-17|Federmann and Quesada agree to let the king decide. Belalcázar comes from Quito. Most of Federmann’s men stay.|Federmann und Quesada vereinbaren, den König entscheiden zu lassen. Aus Quito kommt Belalcázar. Die meisten Leute Federmanns bleiben.
+-74.79 4.52 Guataquí|1539-05-12|All three board boats on the Magdalena.|Alle drei besteigen Schiffe auf dem Magdalena.
+-74.66 5.45
+-73.87 7.06
+-73.97 9
+-74.43 9.24
+-74.9 10.25
+-74.85 11.13
+-75.6 10.4 Cartagena de Indias|1539|They sail on to Spain. The Welser take Federmann to court, and he never comes back.|Sie segeln weiter nach Spanien. Die Welser verklagen Federmann, und er kehrt nie zurück.
+
+robledo|1539|1539–1542|land|Jorge Robledo · Pedro Cieza de León · Jerónimo Luis Tejelo|Down the Cauca to Antioquia|Den Cauca hinab nach Antioquia|https://enciclopedia.banrepcultural.org/index.php/Jorge_Robledo
+-76.53 3.45 Cali|1539|Governor Lorenzo de Aldana sends Robledo to settle the Cauca valley and orders him to treat its people well.|Statthalter Lorenzo de Aldana schickt Robledo zur Besiedlung des Cauca-Tals und befiehlt ihm, die Menschen gut zu behandeln.
+-75.78 5.24 Anserma|1539|Robledo founds Santa Ana de los Caballeros.|Robledo gründet Santa Ana de los Caballeros.
+-75.65 5.27 Irra|1539|The troop crosses the Cauca.|Der Trupp überquert den Cauca.
+-75.46 5.53 Pozo · Pácora|1539|Robledo is wounded in a battle with the Pozo. In revenge the Spaniards massacre them.|Robledo wird im Kampf mit den Pozo verwundet. Aus Rache richten die Spanier ein Blutbad an.
+-75.69 4.81 Cartago · Pereira|1540-08-09|Robledo founds Cartago in the land of the Quimbaya, famous for their goldwork. The town moves in 1691.|Robledo gründet Cartago im Land der Quimbaya, die für ihre Goldarbeiten berühmt sind. 1691 zieht die Stadt um.
+-75.5 5.65
+-75.57 6.25 Aburrá valley~Aburrá-Tal|1541-08|Tejelo is the first to reach the valley of today’s Medellín.|Tejelo erreicht als Erster das Tal des heutigen Medellín.
+-75.9 6.9 Antioquia, first site~Antioquia, erster Ort|1541-12|Robledo founds Antioquia in the valley of Ebéjico. The sources give dates from 21 November to 4 December. The place is approximate.|Robledo gründet Antioquia im Tal von Ebéjico. Die Quellen nennen Daten vom 21. November bis zum 4. Dezember. Der Ort ist ungefähr.
+-76.3 7.6
+-76.78 8.43 San Sebastián de Urabá|1542|Robledo wants to ask the king for a province of his own. Heredia has him arrested and sent to Spain.|Robledo will den König um eine eigene Provinz bitten. Heredia lässt ihn verhaften und nach Spanien bringen.
+
+dorado-1541|1541|1541–1542|land|Hernán Pérez de Quesada · Lope Montalvo de Lugo|In search of El Dorado in the forests|Auf der Suche nach El Dorado in den Wäldern|https://asociacionlatinoamericanadeantropologia.net/revistas/index.php/plural/article/download/129/95
+-74.08 4.6 Santafé de Bogotá|1541|Quesada’s brother sets out with over 200 Spaniards and thousands of Muisca as porters. Some accounts give 1540.|Quesadas Bruder bricht mit über 200 Spaniern und Tausenden Muisca als Trägern auf. Manche Darstellungen nennen 1540.
+-74.25 4.2 Páramo de Sumapaz|1541|The way leads over the cold heights and down to the plains. Another account sends the men by the land of the Lache in the north.|Der Weg führt über die kalten Höhen hinab in die Ebenen. Eine andere Darstellung lässt die Männer den Umweg durch das Land der Lache im Norden nehmen.
+-73.7 3.4 Nuestra Señora de la Fragua|1541|Rest of twenty days at a place where the troops of the Welser had camped. The place is approximate.|Zwanzig Tage Rast an einem Ort, an dem schon die Truppen der Welser lagerten. Der Ort ist ungefähr.
+-74 2.4 Guayabero|1541|The course through the forest is a guess of modern research.|Der Weg durch den Wald ist eine Vermutung der heutigen Forschung.
+-75.4 1.2 Upper Caquetá~Oberer Caquetá|1542|Hunger and fever kill most of the porters. The men eat their horses.|Hunger und Fieber töten die meisten Träger. Die Männer essen ihre Pferde.
+-76.92 1.2 Sibundoy|1542|The survivors reach a farmed valley in the mountains.|Die Überlebenden erreichen ein bebautes Tal in den Bergen.
+-77.28 1.21 Pasto|1542|Belalcázar’s people help them. More than a hundred Spaniards and, it is said, 8,000 porters are dead.|Belalcázars Leute helfen ihnen. Mehr als hundert Spanier und angeblich 8.000 Träger sind tot.
+
+quesada-1569|1569|1569–1572|land|Gonzalo Jiménez de Quesada · Antonio de Medrano · Pedro de Aguado|Quesada’s last search for El Dorado|Quesadas letzte Suche nach El Dorado|https://archive.org/details/conquestofnewgra00cunnuoft
+-74.08 4.6 Santafé de Bogotá|1569|At about sixty Quesada sets out with 300 Spaniards, 1,500 Indigenous porters and great herds, all on credit.|Mit etwa sechzig Jahren bricht Quesada mit 300 Spaniern, 1.500 indigenen Trägern und großen Herden auf, alles auf Kredit.
+-74 3.2 Río Güejar|1569|A fire in the camp destroys the gunpowder and kills several men. The place is approximate.|Ein Feuer im Lager vernichtet das Schießpulver und tötet mehrere Männer. Der Ort ist ungefähr.
+-73.87 3.37 San Juan de los Llanos|1570-01|The last Spanish outpost. Beyond it the grass stands higher than a man.|Der letzte spanische Vorposten. Dahinter steht das Gras höher als ein Mann.
+-72.2 2.9
+-70.5 3 Guaviare|1571|Of the whole force 45 Spaniards are left. Twenty turn back, the rest march on. The place is approximate.|Vom ganzen Zug sind noch 45 Spanier übrig. Zwanzig kehren um, die anderen ziehen weiter. Der Ort ist ungefähr.
+-69 3.3
+-67.75 4.05 Near the Orinoco~Nahe dem Orinoco|1571-12|Close to the mouth of the Guaviare Quesada gives up. How far he came is not certain.|Nahe der Mündung des Guaviare gibt Quesada auf. Wie weit er kam, ist nicht sicher.
+-69.5 4.3
+-72 4.1
+-74.08 4.6 Santafé de Bogotá|1572|About fifty Spaniards and thirty porters come home in all. Quesada stays in debt until his death.|Insgesamt kehren etwa fünfzig Spanier und dreißig Träger heim. Quesada bleibt bis zu seinem Tod verschuldet.
 
 urdaneta|1564|1564–1565|sea|Miguel López de Legazpi · Andrés de Urdaneta · Felipe de Salcedo|To the Philippines and back|Zu den Philippinen und zurück|https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/urdaneta-andres-de-1508-1568
 -104.7 19.18 Navidad, Jalisco|1564-11|Four ships and about 350 men leave New Spain to settle the Philippines.|Vier Schiffe und rund 350 Mann verlassen Neuspanien, um sich auf den Philippinen festzusetzen.

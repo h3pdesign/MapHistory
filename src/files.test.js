@@ -3,8 +3,8 @@ import assert from 'node:assert/strict'
 import {mkdtemp,mkdir,readdir,readFile,rm,writeFile} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
-import {unpacked} from './files.js'
-import {packFolder} from '../vite.config.js'
+import {locate,unpacked} from './files.js'
+import {missing,movables,packFolder} from '../vite.config.js'
 
 test('packed data files read the same as plain ones, and other files stay as they are',async t=>{
   const folder=await mkdtemp(join(tmpdir(),'packed-'))
@@ -30,6 +30,22 @@ test('every module reads files through files.js',async()=>{
     if(!file.endsWith('.js')||file.endsWith('.test.js')||file.startsWith('tv/')||file==='files.js')continue
     const code=await readFile(new URL(file,folder),'utf8')
     if(!/(?<![\w.])fetch\(/.test(code)||code.includes('function fetch('))continue
-    assert.match(code,/import \{fetch\} from '(\.\.?\/)+files\.js'/,file+" must import fetch from files.js, because the build packs data files")
+    assert.match(code,/import \{fetch(,\w+)*\} from '(\.\.?\/)+files\.js'/,file+" must import fetch from files.js, because the build packs data files")
   }
+})
+test('large files come from the second website once it holds the same version',async t=>{
+  const folder=await mkdtemp(join(tmpdir(),'media-'))
+  t.after(()=>rm(folder,{recursive:true}))
+  for(const [file,text] of [['earth/a.webp','a'],['earth/index.json','{}'],['music/b.mp3','b'],['music/c.mp3','c'],['plans/d.webp','d']]){
+    await mkdir(join(folder,file.split('/')[0]),{recursive:true})
+    await writeFile(join(folder,file),text)
+  }
+  const files=await movables(folder)
+  assert.deepEqual(Object.keys(files),['earth/a.webp','music/b.mp3','music/c.mp3'])
+  assert.deepEqual(missing(files,{...files,'music/b.mp3':'older'}),['music/b.mp3'])
+  assert.deepEqual(missing(files,{}),Object.keys(files))
+  const media={site:'https://two.example/',here:['music/b.mp3']}
+  assert.equal(locate('./earth/a.webp',media),'https://two.example/earth/a.webp')
+  for(const url of ['./music/b.mp3','./earth/index.json','./plans/d.webp'])assert.equal(locate(url,media),url)
+  assert.equal(locate('./earth/a.webp'),'./earth/a.webp')
 })

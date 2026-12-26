@@ -6,6 +6,8 @@ struct ArtStart: Hashable {
     var mode="works"
     var work:String?
     var person:String?
+    /// The work whose painting can be watched.
+    var paint:String?
 }
 
 /// Works and people chosen by period and words, as src/art.js does it on the website.
@@ -26,6 +28,8 @@ struct ArtStart: Hashable {
     private(set) var slides:[ArtItem]=[]
     private(set) var slide=0
     var playing=false
+    /// The painter at work that lies over the wall or the page of the work.
+    var easel:Atelier?
     var place:Int? {current.flatMap { found.firstIndex(of:$0) }}
 
     func load(_ start:ArtStart) async {
@@ -35,6 +39,7 @@ struct ArtStart: Hashable {
         let person=start.person.flatMap { ArtData.shared?.person($0) },work=start.work.flatMap { id in ArtData.shared?.works.first { $0.id==id } }
         mode=person?.kind ?? start.mode
         filter()
+        easel=start.paint.flatMap(Atelier.of)
         if let person {current = .person(person)} else if let work {current = .work(work)}
     }
     nonisolated private static func read()->[String:[Entry]] {
@@ -50,6 +55,7 @@ struct ArtStart: Hashable {
         }
         let works=data.works.map { ($0,order[data.person($0.by)?.period ?? ""] ?? 0) }.sorted { ($0.1,$0.0.year)<($1.1,$1.0.year) }
         var made=["works":works.map { entry(.work($0.0)) }]
+        made["atelier"]=made["works"]?.filter { entry in Atelier.all.contains { "work "+$0.id==entry.id } }
         for kind in ["artist","musician"] {
             made[kind]=data.people.filter { $0.kind==kind && $0.known }.sorted { (order[$0.period] ?? 0,$0.birth)<(order[$1.period] ?? 0,$1.birth) }.map { entry(.person($0)) }
         }
@@ -93,11 +99,12 @@ struct ArtTV: View {
     @Environment(Pages.self) private var pages
     @AppStorage("languageDE") private var de=Lang.preferred
     @FocusState private var focused:String?
+    @State private var last:String?
     private var tr:Lang {Lang(de:de)}
-    private static let modes:[(id:String,name:[String])]=[("works",["Artworks","Kunstwerke"]),("artist",["Artists","Künstler"]),("musician",["Musicians","Musiker"])]
+    private static let modes:[(id:String,name:[String])]=[("works",["Artworks","Kunstwerke"]),("artist",["Artists","Künstler"]),("atelier",["At the easel","An der Staffelei"]),("musician",["Musicians","Musiker"])]
 
     var body: some View {
-        let shows = !wall.slides.isEmpty
+        let shows = !wall.slides.isEmpty || wall.easel != nil
         ZStack {
             // The wall stays below an open work, so that it stands where it was.
             overview.opacity(wall.current==nil ? 1:0).disabled(wall.current != nil || shows).accessibilityHidden(wall.current != nil || shows)
@@ -105,10 +112,11 @@ struct ArtTV: View {
                 ArtPage(item:item,wall:wall,listener:listener,tr:tr) { event,only in pages.open(.history(area:only ? ArtData.mark:"A",event:event)) }
                     .disabled(shows).accessibilityHidden(shows)
             }
-            if shows {ArtSlides(wall:wall,tr:tr)}
+            if !wall.slides.isEmpty {ArtSlides(wall:wall,tr:tr)}
+            if let story=wall.easel {AtelierPage(story:story,tr:tr) {wall.easel=nil}}
         }
         .foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
-        .onExitCommand(perform:shows ? { wall.endSlides() }:wall.current != nil ? { wall.back() }:nil)
+        .onExitCommand(perform:wall.easel != nil ? { wall.easel=nil }:shows ? { wall.endSlides() }:wall.current != nil ? { wall.back() }:nil)
         .onChange(of:wall.current) {listener.stop()}
         .onAppear {tune()}
         .onChange(of:wall.mode) {tune()}
@@ -147,14 +155,14 @@ struct ArtTV: View {
                     if wall.ready,wall.found.isEmpty {
                         Text(tr("Nothing found. Try another name or period.","Nichts gefunden. Versuchen Sie einen anderen Namen oder Zeitraum.")).font(.copy).foregroundStyle(Color.quiet).padding(.top,40)
                     }
-                    let works=wall.mode=="works"
+                    let works=wall.mode=="works" || wall.mode=="atelier"
                     LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:28,alignment:.top),count:works ? 5:7),alignment:.leading,spacing:28) {
                         ForEach(wall.periods,id:\.id) { period in
                             let items=wall.found.filter { $0.period==period.id }
                             if !items.isEmpty {
                                 SwiftUI.Section {
                                     ForEach(items) { item in
-                                        Button {wall.open(item)} label: {ArtTile(item:item,tr:tr)}
+                                        Button {if wall.mode=="atelier",case .work(let work)=item {last=item.id;wall.easel=Atelier.of(work.id)} else {wall.open(item)}} label: {ArtTile(item:item,tr:tr)}
                                             .buttonStyle(CoverButton()).focused($focused,equals:item.id).id(item.id)
                                             .accessibilityLabel(tr(item.name)+", "+item.line(tr)).accessibilityIdentifier(item.id)
                                     }
@@ -163,6 +171,13 @@ struct ArtTV: View {
                         }
                     }.padding(.horizontal,90).padding(.top,6).padding(.bottom,60)
                 }.padding(.horizontal,-90).focusSection()
+                .onChange(of:wall.easel?.id) { _,now in
+                    guard now==nil,wall.current==nil,let last else {return}
+                    Task {
+                        try? await Task.sleep(for:.milliseconds(80))
+                        focused=last
+                    }
+                }
                 .onChange(of:wall.current?.id) { before,now in
                     guard now==nil,let before,wall.found.contains(where:{ $0.id==before }) else {return}
                     scroll.scrollTo(before,anchor:.center)
@@ -300,6 +315,9 @@ private struct ArtPage: View {
                     Spacer(minLength:0)
                 }
             }.buttonStyle(.tv(.row)).accessibilityIdentifier("artAuthor")
+        }
+        if let story=Atelier.of(work.id) {
+            Button {wall.easel=story} label: {Label(tr("Watch it being painted","Beim Malen zusehen"),systemImage:"paintbrush.pointed")}.buttonStyle(.tv(.prominent)).accessibilityIdentifier("paint")
         }
         words
         if let museum=work.museum {

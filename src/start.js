@@ -10,6 +10,7 @@ import {app,touchApp} from './app.js'
 import {links} from './links.js'
 import {easels} from './ateliers/index.js'
 import {journeyGroups} from './startJourneys.js'
+import {startOrders} from './startOrders.js'
 import './start.css'
 import {fetch} from './files.js'
 
@@ -165,8 +166,13 @@ export function createStart(go){
         <p>${t('In the studio the picture grows stroke by stroke. Beside it, chapters with maps tell the story of artist and work.','Im Atelier wächst das Bild Strich für Strich. Daneben erzählen Kapitel mit Karten die Geschichte von Künstler und Werk.')}</p>
         <a class="all" href="${every}">${t(`All ${easels.length} paintings`,`Alle ${easels.length} Gemälde`)}</a></div>
       <ul aria-label="${t('Paintings','Gemälde')}">${easels.map(easel=>`<li><a href="${paint(easel[0])}"><img src="./art/works/${easel[0]}-s.webp" alt="" loading="lazy"><strong>${named(easel)[0]}</strong><small>${named(easel)[1]}</small></a></li>`).join('')}</ul></section>`
+    const order=id=>links.orders+'&orders='+id
+    const monks=`<section class="wide monks"><div class="head"><div>${title({name:t('Monks, nuns and knights','Mönche, Nonnen und Ritter'),to:order('cards')})}
+        <p>${t('99 Christian orders with their habits, rules and ways of life, each in its own colour and with its houses on the map.','99 christliche Orden mit Ordenskleid, Regel und Lebensweise, jeder in eigener Farbe und mit seinen Häusern auf der Karte.')}</p></div>
+        <nav aria-label="${t('Orders','Orden')}">${[['tree','Family tree','Stammbaum'],['ways','Differences','Unterschiede']].map(([id,en,de])=>`<a href="${order(id)}">${t(en,de)}</a>`).join('')}<a href="${links.orders}">${t('On the map','Auf der Karte')}</a></nav></div>
+      <ol>${startOrders.map(([id,year,en,de])=>`<li><a href="${order(id)}"><img src="./start/orders/${id}.svg" alt="" loading="lazy"><strong>${t(en,de)}</strong><small>${year<500?t('c. ','um '):''}${year}</small></a></li>`).join('')}</ol></section>`
     const [first,...others]=all.filter(s=>s.tabs).map(wide)
-    q('.sectionCards').innerHTML=first+feature+others.join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
+    q('.sectionCards').innerHTML=first+feature+others[0]+monks+others.slice(1).join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
       .map(row=>`<div class="cards ${row[0].row}${row.length<3?' flat':row.length===4?' four':''}">${row.map(card).join('')}</div>`).join('')
     signCover()
     el.querySelectorAll('.groupTabs [aria-selected=true]').forEach(reveal)

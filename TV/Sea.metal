@@ -5,7 +5,7 @@ namespace sea {
 constexpr sampler tiled(filter::linear,mip_filter::linear,address::repeat);
 constexpr sampler edged(filter::linear,mip_filter::linear,address::clamp_to_edge);
 constexpr sampler nearby(filter::nearest,address::clamp_to_edge);
-struct Light {float4x4 projectionMatrix; float4x4 viewMatrix; float4x4 uShadowFrom; float3 uSun; float3 uSunColour; float3 uZenith; float3 uHorizon; float3 uEye; float3 uFlashAt; float4 uWave[6]; float4 uMarksAt; float4 uShoalAt; float2 uWind; float uTime; float uCloud; float uHaze; float uSwell; float uFlash; float uShadowOn; float uRain;};
+struct Light {float4x4 projectionMatrix; float4x4 viewMatrix; float4x4 uShadowFrom; float3 uSun; float3 uSunColour; float3 uZenith; float3 uHorizon; float3 uEye; float3 uFlashAt; float4 uWave[6]; float4 uMarksAt; float4 uShoalAt; float4 uHull; float2 uWind; float uTime; float uCloud; float uHaze; float uSwell; float uFlash; float uShadowOn; float uRain; float uScale; float uSpan; float uExposure;};
 struct Kit {float3 uPivot[5]; float uPorts[5]; float uLength; float uWaist; float uUpper; float uTop;};
 
 static float3x3 turnOf(float4x4 m) {return float3x3(m[0].xyz,m[1].xyz,m[2].xyz);}
@@ -21,7 +21,7 @@ static float3 display(float3 c) {return select(pow(max(c,0.0031308f),1/2.4f)*1.0
 static float3 filmic(float3 c) {
     const float3x3 into=float3x3(float3(.59719,.076,.0284),float3(.35458,.90834,.13383),float3(.04823,.01566,.83777));
     const float3x3 back=float3x3(float3(1.60475,-.10208,-.00327),float3(-.53108,1.10813,-.07276),float3(-.07367,-.00605,1.07602));
-    c=into*(c*1.05f/.6f);
+    c=into*(c/.6f);
     c=(c*(c+.0245786f)-.000090537f)/(c*(.983729f*c+.432951f)+.238081f);
     return saturate(back*c);
 }
@@ -144,7 +144,7 @@ void paint(){
   colour+=flashAt(vWorld)*float3(.9,.35,.08)*(.3+mirror)*.5;
   gl_FragColor=float4(inHaze(colour,vWorld),1.);
   
-gl_FragColor.rgb=filmic(gl_FragColor.rgb);
+gl_FragColor.rgb=filmic(gl_FragColor.rgb*light_.uExposure);
 gl_FragColor.rgb=display(gl_FragColor.rgb);
 
 }
@@ -221,7 +221,7 @@ void paint(){
   c+=light_.uFlash*min(1.,light_.uFlashAt.z*.001)*float3(.5,.2,.05)*.25;
   gl_FragColor=float4(c,1.);
   
-gl_FragColor.rgb=filmic(gl_FragColor.rgb);
+gl_FragColor.rgb=filmic(gl_FragColor.rgb*light_.uExposure);
 gl_FragColor.rgb=display(gl_FragColor.rgb);
 
 }
@@ -533,7 +533,7 @@ void paint(){
     float3 ambient=mix(light_.uHorizon*.42,light_.uZenith*.4+light_.uHorizon*.38,n.y*.5+.5);
     gl_FragColor=float4(inHaze(c*(light+ambient+flashAt(vWorld)*float3(1.,.5,.15)),vWorld),1.);
     
-gl_FragColor.rgb=filmic(gl_FragColor.rgb);
+gl_FragColor.rgb=filmic(gl_FragColor.rgb*light_.uExposure);
 gl_FragColor.rgb=display(gl_FragColor.rgb);
 
     return;
@@ -570,7 +570,7 @@ gl_FragColor.rgb=display(gl_FragColor.rgb);
   if(kind==5)colour=c*(light_.uSunColour*.4+light_.uHorizon*.5);
   gl_FragColor=float4(inHaze(colour,vWorld),1.);
   
-gl_FragColor.rgb=filmic(gl_FragColor.rgb);
+gl_FragColor.rgb=filmic(gl_FragColor.rgb*light_.uExposure);
 gl_FragColor.rgb=display(gl_FragColor.rgb);
 
 }
@@ -883,7 +883,7 @@ void paint(){
     float3 ambient=mix(light_.uHorizon*.42,light_.uZenith*.4+light_.uHorizon*.38,n.y*.5+.5);
     gl_FragColor=float4(inHaze(c*(light+ambient+flashAt(vWorld)*float3(1.,.5,.15)),vWorld),1.);
     
-gl_FragColor.rgb=filmic(gl_FragColor.rgb);
+gl_FragColor.rgb=filmic(gl_FragColor.rgb*light_.uExposure);
 gl_FragColor.rgb=display(gl_FragColor.rgb);
 
     return;
@@ -920,7 +920,7 @@ gl_FragColor.rgb=display(gl_FragColor.rgb);
   if(kind==5)colour=c*(light_.uSunColour*.4+light_.uHorizon*.5);
   gl_FragColor=float4(inHaze(colour,vWorld),1.);
   
-gl_FragColor.rgb=filmic(gl_FragColor.rgb);
+gl_FragColor.rgb=filmic(gl_FragColor.rgb*light_.uExposure);
 gl_FragColor.rgb=display(gl_FragColor.rgb);
 
 }
@@ -1016,7 +1016,7 @@ void paint(){
   c*=light_.uSunColour*(.16+.3*abs(d))+light_.uHorizon*.45+light_.uZenith*.2;
   gl_FragColor=float4(inHaze(c,vWorld),1.);
   
-gl_FragColor.rgb=filmic(gl_FragColor.rgb);
+gl_FragColor.rgb=filmic(gl_FragColor.rgb*light_.uExposure);
 gl_FragColor.rgb=display(gl_FragColor.rgb);
 
 }
@@ -1191,7 +1191,7 @@ void paint(){
   #endif
   gl_FragColor=float4(inHaze(colour,vWorld),1.);
   
-gl_FragColor.rgb=filmic(gl_FragColor.rgb);
+gl_FragColor.rgb=filmic(gl_FragColor.rgb*light_.uExposure);
 gl_FragColor.rgb=display(gl_FragColor.rgb);
 
 }
@@ -1368,7 +1368,7 @@ void paint(){
   #endif
   gl_FragColor=float4(inHaze(colour,vWorld),1.);
   
-gl_FragColor.rgb=filmic(gl_FragColor.rgb);
+gl_FragColor.rgb=filmic(gl_FragColor.rgb*light_.uExposure);
 gl_FragColor.rgb=display(gl_FragColor.rgb);
 
 }
@@ -1639,7 +1639,7 @@ void paint(){
     c=inHaze(c,vWorld);
   }
   gl_FragColor=float4(c,1.);
-  gl_FragColor.rgb=filmic(gl_FragColor.rgb);
+  gl_FragColor.rgb=filmic(gl_FragColor.rgb*light_.uExposure);
   gl_FragColor.rgb=display(gl_FragColor.rgb);
   gl_FragColor=float4(gl_FragColor.rgb*a,a*cover);
 }
@@ -1720,7 +1720,7 @@ float3 inHaze(float3 c,float3 world){
 }
 
 void paint(){gl_FragColor=float4(inHaze(float3(.05,.04,.03)+light_.uHorizon*.08,vWorld),1.);
-  gl_FragColor.rgb=filmic(gl_FragColor.rgb);
+  gl_FragColor.rgb=filmic(gl_FragColor.rgb*light_.uExposure);
   gl_FragColor.rgb=display(gl_FragColor.rgb);
 }
 };
@@ -1734,6 +1734,434 @@ vertex Out arrowVertex(uint id [[vertex_id]],uint nth [[instance_id]],const devi
 fragment float4 arrowInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]]) {
   Fragment m{light_,};
   m.vWorld=in.vWorld;m.gl_FrontFacing=front;
+  m.paint();
+  return m.gl_FragColor;
+}
+}
+
+namespace stand {
+struct Point {packed_float3 position; packed_float3 normal; packed_float2 uv; packed_float3 aColour; float aKind;};
+struct Out {float4 place [[position]]; float3 vWorld; float3 vN; float3 vColour; float2 vUv2; float vKind [[flat]];};
+struct Vertex {
+constant Light &light_; constant float4x4 &view_;
+float3 position; float3 normal; float2 uv; float3 aColour; float aKind;  float3 vWorld; float3 vN; float3 vColour; float2 vUv2; float vKind; float4 gl_Position; float gl_PointSize;
+
+
+#ifndef LINES
+
+#endif
+
+void paint(){
+  #ifdef LINES
+  vKind=0.;vN=float3(0.,1.,0.);vUv2=float2(0.);
+  #else
+  vKind=aKind;vN=normal;vUv2=uv;
+  #endif
+  vColour=aColour;vWorld=(float4(position,1.)).xyz;gl_Position=light_.projectionMatrix*light_.viewMatrix*float4(vWorld,1.);
+}
+};
+struct Fragment {
+constant Light &light_; texture2d<float> uNoise; depth2d<float> uShadow; texture2d<float> uSide; texture2d<float> uCloth;
+float3 vWorld; float3 vN; float3 vColour; float2 vUv2; float vKind; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+
+
+
+
+
+
+
+
+
+float3 skyColour(float3 d){
+  float h=max(d.y,0.),s=max(dot(normalize(d),light_.uSun),0.);
+  float3 c=mix(light_.uHorizon,light_.uZenith,1.-exp(-h*4.2));
+  float clear=1.-.85*ramp(.45,1.,light_.uCloud);
+  return c+light_.uSunColour*(pow(s,6.)*.07+pow(s,48.)*.16)*clear;
+}
+// Light of a burning or exploding ship, weaker with the distance.
+float flashAt(float3 world){float d=length(world.xz-light_.uFlashAt.xy)/light_.uFlashAt.z;return light_.uFlash/(1.+d*d);}
+float3 inHaze(float3 c,float3 world){
+  float3 d=world-light_.uEye;float far=length(d);
+  float k=1.-exp(-pow(far*(.000035+.00013*light_.uHaze)/(1.+light_.uEye.y/700.),1.25));
+  return mix(c,skyColour(float3(d.x,abs(d.y)*.2,d.z)/max(far,1.)),k);
+}
+
+
+
+float sunlit(float3 world){
+  if(light_.uShadowOn<.5)return 1.;
+  float4 p=light_.uShadowFrom*float4(world,1.);
+  if(any(greaterThan(abs(p.xyz-.5),float3(.495))))return 1.;
+  float2 px=1./float2(int2(uShadow.get_width(),uShadow.get_height()));
+  float s=0.;
+  for(int i=0;i<4;i++){float2 o=(float2(float(i&1),float(i>>1))-.5)*1.5;s+=step(p.z-.0012,uShadow.sample(nearby,p.xy+o*px));}
+  float2 edge=ramp(.36,.49,abs(p.xy-.5));
+  return mix(s*.25,1.,max(edge.x,edge.y));
+}
+
+void paint(){
+  int kind=int(vKind+.5);
+  float3 c=vColour,n=normalize(vN),view=normalize(light_.uEye-vWorld);
+  bool front=gl_FrontFacing;if(!front)n=-n;
+  float2 q=vUv2;float gloss=.12,through=0.;
+  float4 grain=uNoise.sample(tiled,vWorld.xy*float2(.05,.09)/light_.uScale+vWorld.z*.07/light_.uScale);
+  if(kind==1){
+    // The painted side, and bare planks within
+    if(front){c=uSide.sample(edged,q).rgb;gloss=.22;}
+    else c*=.75+.4*uNoise.sample(tiled,vWorld.xy*float2(.08,.9)/light_.uScale).z;
+    c*=.88+.24*grain.z;
+  }else if(kind==2){
+    float2 r=vWorld.xz/light_.uScale,f=max(fwidth(r),float2(.004));float row=floor(r.y/.26);
+    float seam=1.-ramp(.012,.03+f.y,abs(fract(r.y/.26)-.5)*.26),butt=(1.-ramp(.02,.05+f.x,abs(fract(r.x/5.2+row*.37)-.5)*5.2));
+    c*=(.72+.42*uNoise.sample(tiled,float2(r.x*.03+row*.17,row*.13)).z+.12*uNoise.sample(tiled,r*float2(.05,1.1)).w)*(1.-.45*max(seam,butt)*(1.-ramp(.06,.2,f.y)));
+  }else if(kind==3){
+    float2 w=max(fwidth(q),float2(.004));
+    float pane=clamp((.4-abs(fract(q.x/1.7)-.5)*1.7)/w.x+.5,0.,1.)*clamp((q.y-1.05)/w.y+.5,0.,1.)*clamp((1.85-q.y)/w.y+.5,0.,1.)*step(abs(n.y),.5);
+    float3 r=reflect(-view,n);c=mix(c*(.92+.16*grain.z),float3(.02,.03,.04)+.2*skyColour(float3(r.x,abs(r.y),r.z)),pane);
+  }else if(kind==4){c*=uCloth.sample(edged,q).rgb*(.9+.2*grain.z);through=.5;gloss=0.;}
+  else if(kind==5){c*=.62+.75*uNoise.sample(tiled,float2(q.x*.05,q.y*.8)/light_.uScale+vWorld.y*.01/light_.uScale).z;gloss=.3;}
+  else if(kind==6)gloss=1.2;
+  else if(kind==7){c*=.7+.5*uNoise.sample(tiled,float2(q.x*.3,q.y*2.3)).w+.12*sin(q.y*110.);gloss=.05;}
+  else c*=.9+.2*grain.z;
+  float lit=sunlit(vWorld+n*.0035*light_.uSpan),d=dot(n,light_.uSun);
+  float3 ambient=mix(light_.uHorizon*float3(.26,.28,.28),light_.uZenith*.45+light_.uHorizon*.5,n.y*.5+.5);
+  float3 colour=c*(light_.uSunColour*(max(d,0.)*lit+max(-d,0.)*through*mix(.45,1.,lit))+ambient*(1.+through*.25));
+  float edge=pow(1.-max(dot(n,view),0.),4.);
+  colour+=light_.uSunColour*pow(max(dot(n,normalize(light_.uSun+view)),0.),kind==6?60.:30.)*gloss*lit*.12;
+  if(kind==6){float3 r=reflect(-view,n);colour+=c*skyColour(float3(r.x,abs(r.y),r.z))*.55;}
+  colour+=light_.uHorizon*edge*gloss*.1;
+  #ifdef LINES
+  colour=c*(light_.uSunColour*.35+light_.uHorizon*.5);
+  #endif
+  gl_FragColor=float4(colour,1.);
+  
+gl_FragColor.rgb=filmic(gl_FragColor.rgb*light_.uExposure);
+gl_FragColor.rgb=display(gl_FragColor.rgb);
+
+}
+};
+vertex Out standVertex(uint id [[vertex_id]],uint nth [[instance_id]],const device Point *points [[buffer(0)]],constant Light &light_ [[buffer(2)]],constant float4x4 &view_ [[buffer(4)]]) {
+  Vertex m{light_,view_};
+  m.position=points[id].position;m.normal=points[id].normal;m.uv=points[id].uv;m.aColour=points[id].aColour;m.aKind=points[id].aKind;
+  m.paint();
+  Out o;o.place=m.gl_Position;o.vWorld=m.vWorld;o.vN=m.vN;o.vColour=m.vColour;o.vUv2=m.vUv2;o.vKind=m.vKind;
+  return o;
+}
+fragment float4 standInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]],texture2d<float> uNoise [[texture(0)]],depth2d<float> uShadow [[texture(1)]],texture2d<float> uSide [[texture(5)]],texture2d<float> uCloth [[texture(6)]]) {
+  Fragment m{light_,uNoise,uShadow,uSide,uCloth};
+  m.vWorld=in.vWorld;m.vN=in.vN;m.vColour=in.vColour;m.vUv2=in.vUv2;m.vKind=in.vKind;m.gl_FrontFacing=front;
+  m.paint();
+  return m.gl_FragColor;
+}
+}
+
+namespace line {
+#define LINES
+struct Point {packed_float3 position; packed_float3 aColour;};
+struct Out {float4 place [[position]]; float3 vWorld; float3 vN; float3 vColour; float2 vUv2; float vKind [[flat]];};
+struct Vertex {
+constant Light &light_; constant float4x4 &view_;
+float3 position; float3 aColour;  float3 vWorld; float3 vN; float3 vColour; float2 vUv2; float vKind; float4 gl_Position; float gl_PointSize;
+
+
+
+#ifndef LINES
+
+#endif
+
+void paint(){
+  #ifdef LINES
+  vKind=0.;vN=float3(0.,1.,0.);vUv2=float2(0.);
+  #else
+  vKind=aKind;vN=normal;vUv2=uv;
+  #endif
+  vColour=aColour;vWorld=(float4(position,1.)).xyz;gl_Position=light_.projectionMatrix*light_.viewMatrix*float4(vWorld,1.);
+}
+};
+struct Fragment {
+constant Light &light_; texture2d<float> uNoise; depth2d<float> uShadow; texture2d<float> uSide; texture2d<float> uCloth;
+float3 vWorld; float3 vN; float3 vColour; float2 vUv2; float vKind; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+
+
+
+
+
+
+
+
+
+float3 skyColour(float3 d){
+  float h=max(d.y,0.),s=max(dot(normalize(d),light_.uSun),0.);
+  float3 c=mix(light_.uHorizon,light_.uZenith,1.-exp(-h*4.2));
+  float clear=1.-.85*ramp(.45,1.,light_.uCloud);
+  return c+light_.uSunColour*(pow(s,6.)*.07+pow(s,48.)*.16)*clear;
+}
+// Light of a burning or exploding ship, weaker with the distance.
+float flashAt(float3 world){float d=length(world.xz-light_.uFlashAt.xy)/light_.uFlashAt.z;return light_.uFlash/(1.+d*d);}
+float3 inHaze(float3 c,float3 world){
+  float3 d=world-light_.uEye;float far=length(d);
+  float k=1.-exp(-pow(far*(.000035+.00013*light_.uHaze)/(1.+light_.uEye.y/700.),1.25));
+  return mix(c,skyColour(float3(d.x,abs(d.y)*.2,d.z)/max(far,1.)),k);
+}
+
+
+
+float sunlit(float3 world){
+  if(light_.uShadowOn<.5)return 1.;
+  float4 p=light_.uShadowFrom*float4(world,1.);
+  if(any(greaterThan(abs(p.xyz-.5),float3(.495))))return 1.;
+  float2 px=1./float2(int2(uShadow.get_width(),uShadow.get_height()));
+  float s=0.;
+  for(int i=0;i<4;i++){float2 o=(float2(float(i&1),float(i>>1))-.5)*1.5;s+=step(p.z-.0012,uShadow.sample(nearby,p.xy+o*px));}
+  float2 edge=ramp(.36,.49,abs(p.xy-.5));
+  return mix(s*.25,1.,max(edge.x,edge.y));
+}
+
+void paint(){
+  int kind=int(vKind+.5);
+  float3 c=vColour,n=normalize(vN),view=normalize(light_.uEye-vWorld);
+  bool front=gl_FrontFacing;if(!front)n=-n;
+  float2 q=vUv2;float gloss=.12,through=0.;
+  float4 grain=uNoise.sample(tiled,vWorld.xy*float2(.05,.09)/light_.uScale+vWorld.z*.07/light_.uScale);
+  if(kind==1){
+    // The painted side, and bare planks within
+    if(front){c=uSide.sample(edged,q).rgb;gloss=.22;}
+    else c*=.75+.4*uNoise.sample(tiled,vWorld.xy*float2(.08,.9)/light_.uScale).z;
+    c*=.88+.24*grain.z;
+  }else if(kind==2){
+    float2 r=vWorld.xz/light_.uScale,f=max(fwidth(r),float2(.004));float row=floor(r.y/.26);
+    float seam=1.-ramp(.012,.03+f.y,abs(fract(r.y/.26)-.5)*.26),butt=(1.-ramp(.02,.05+f.x,abs(fract(r.x/5.2+row*.37)-.5)*5.2));
+    c*=(.72+.42*uNoise.sample(tiled,float2(r.x*.03+row*.17,row*.13)).z+.12*uNoise.sample(tiled,r*float2(.05,1.1)).w)*(1.-.45*max(seam,butt)*(1.-ramp(.06,.2,f.y)));
+  }else if(kind==3){
+    float2 w=max(fwidth(q),float2(.004));
+    float pane=clamp((.4-abs(fract(q.x/1.7)-.5)*1.7)/w.x+.5,0.,1.)*clamp((q.y-1.05)/w.y+.5,0.,1.)*clamp((1.85-q.y)/w.y+.5,0.,1.)*step(abs(n.y),.5);
+    float3 r=reflect(-view,n);c=mix(c*(.92+.16*grain.z),float3(.02,.03,.04)+.2*skyColour(float3(r.x,abs(r.y),r.z)),pane);
+  }else if(kind==4){c*=uCloth.sample(edged,q).rgb*(.9+.2*grain.z);through=.5;gloss=0.;}
+  else if(kind==5){c*=.62+.75*uNoise.sample(tiled,float2(q.x*.05,q.y*.8)/light_.uScale+vWorld.y*.01/light_.uScale).z;gloss=.3;}
+  else if(kind==6)gloss=1.2;
+  else if(kind==7){c*=.7+.5*uNoise.sample(tiled,float2(q.x*.3,q.y*2.3)).w+.12*sin(q.y*110.);gloss=.05;}
+  else c*=.9+.2*grain.z;
+  float lit=sunlit(vWorld+n*.0035*light_.uSpan),d=dot(n,light_.uSun);
+  float3 ambient=mix(light_.uHorizon*float3(.26,.28,.28),light_.uZenith*.45+light_.uHorizon*.5,n.y*.5+.5);
+  float3 colour=c*(light_.uSunColour*(max(d,0.)*lit+max(-d,0.)*through*mix(.45,1.,lit))+ambient*(1.+through*.25));
+  float edge=pow(1.-max(dot(n,view),0.),4.);
+  colour+=light_.uSunColour*pow(max(dot(n,normalize(light_.uSun+view)),0.),kind==6?60.:30.)*gloss*lit*.12;
+  if(kind==6){float3 r=reflect(-view,n);colour+=c*skyColour(float3(r.x,abs(r.y),r.z))*.55;}
+  colour+=light_.uHorizon*edge*gloss*.1;
+  #ifdef LINES
+  colour=c*(light_.uSunColour*.35+light_.uHorizon*.5);
+  #endif
+  gl_FragColor=float4(colour,1.);
+  
+gl_FragColor.rgb=filmic(gl_FragColor.rgb*light_.uExposure);
+gl_FragColor.rgb=display(gl_FragColor.rgb);
+
+}
+};
+#undef LINES
+vertex Out lineVertex(uint id [[vertex_id]],uint nth [[instance_id]],const device Point *points [[buffer(0)]],constant Light &light_ [[buffer(2)]],constant float4x4 &view_ [[buffer(4)]]) {
+  Vertex m{light_,view_};
+  m.position=points[id].position;m.aColour=points[id].aColour;
+  m.paint();
+  Out o;o.place=m.gl_Position;o.vWorld=m.vWorld;o.vN=m.vN;o.vColour=m.vColour;o.vUv2=m.vUv2;o.vKind=m.vKind;
+  return o;
+}
+fragment float4 lineInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]],texture2d<float> uNoise [[texture(0)]],depth2d<float> uShadow [[texture(1)]],texture2d<float> uSide [[texture(5)]],texture2d<float> uCloth [[texture(6)]]) {
+  Fragment m{light_,uNoise,uShadow,uSide,uCloth};
+  m.vWorld=in.vWorld;m.vN=in.vN;m.vColour=in.vColour;m.vUv2=in.vUv2;m.vKind=in.vKind;m.gl_FrontFacing=front;
+  m.paint();
+  return m.gl_FragColor;
+}
+}
+
+namespace resin {
+struct Point {packed_float3 position; packed_float3 normal; float aLift;};
+struct Out {float4 place [[position]]; float3 vWorld; float vSide;};
+struct Vertex {
+constant Light &light_; constant float4x4 &view_;
+float3 position; float3 normal; float aLift;  float3 vWorld; float vSide; float4 gl_Position; float gl_PointSize;
+
+
+
+
+
+
+
+float3 skyColour(float3 d){
+  float h=max(d.y,0.),s=max(dot(normalize(d),light_.uSun),0.);
+  float3 c=mix(light_.uHorizon,light_.uZenith,1.-exp(-h*4.2));
+  float clear=1.-.85*ramp(.45,1.,light_.uCloud);
+  return c+light_.uSunColour*(pow(s,6.)*.07+pow(s,48.)*.16)*clear;
+}
+// Light of a burning or exploding ship, weaker with the distance.
+float flashAt(float3 world){float d=length(world.xz-light_.uFlashAt.xy)/light_.uFlashAt.z;return light_.uFlash/(1.+d*d);}
+float3 inHaze(float3 c,float3 world){
+  float3 d=world-light_.uEye;float far=length(d);
+  float k=1.-exp(-pow(far*(.000035+.00013*light_.uHaze)/(1.+light_.uEye.y/700.),1.25));
+  return mix(c,skyColour(float3(d.x,abs(d.y)*.2,d.z)/max(far,1.)),k);
+}
+
+float swell(float2 p){return (sin(p.x*21./light_.uSpan+p.y*9./light_.uSpan-light_.uTime*.5)+sin(p.x*13./light_.uSpan-p.y*25./light_.uSpan+light_.uTime*.4)*.7+sin(p.y*47./light_.uSpan+p.x*31./light_.uSpan-light_.uTime*.7)*.35)*.0016*light_.uSpan;}
+void paint(){float3 p=position;vSide=normal.y;if(p.y>-.001)p.y=swell(p.xz)*aLift;vWorld=p;gl_Position=light_.projectionMatrix*light_.viewMatrix*float4(p,1.);}
+};
+struct Fragment {
+constant Light &light_; texture2d<float> uNoise; depth2d<float> uShadow;
+float3 vWorld; float vSide; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+
+
+
+
+
+
+
+float3 skyColour(float3 d){
+  float h=max(d.y,0.),s=max(dot(normalize(d),light_.uSun),0.);
+  float3 c=mix(light_.uHorizon,light_.uZenith,1.-exp(-h*4.2));
+  float clear=1.-.85*ramp(.45,1.,light_.uCloud);
+  return c+light_.uSunColour*(pow(s,6.)*.07+pow(s,48.)*.16)*clear;
+}
+// Light of a burning or exploding ship, weaker with the distance.
+float flashAt(float3 world){float d=length(world.xz-light_.uFlashAt.xy)/light_.uFlashAt.z;return light_.uFlash/(1.+d*d);}
+float3 inHaze(float3 c,float3 world){
+  float3 d=world-light_.uEye;float far=length(d);
+  float k=1.-exp(-pow(far*(.000035+.00013*light_.uHaze)/(1.+light_.uEye.y/700.),1.25));
+  return mix(c,skyColour(float3(d.x,abs(d.y)*.2,d.z)/max(far,1.)),k);
+}
+
+
+
+float sunlit(float3 world){
+  if(light_.uShadowOn<.5)return 1.;
+  float4 p=light_.uShadowFrom*float4(world,1.);
+  if(any(greaterThan(abs(p.xyz-.5),float3(.495))))return 1.;
+  float2 px=1./float2(int2(uShadow.get_width(),uShadow.get_height()));
+  float s=0.;
+  for(int i=0;i<4;i++){float2 o=(float2(float(i&1),float(i>>1))-.5)*1.5;s+=step(p.z-.0012,uShadow.sample(nearby,p.xy+o*px));}
+  float2 edge=ramp(.36,.49,abs(p.xy-.5));
+  return mix(s*.25,1.,max(edge.x,edge.y));
+}
+
+void paint(){
+  float3 view=normalize(light_.uEye-vWorld);float2 p=vWorld.xz/light_.uSpan;
+  float4 a=uNoise.sample(tiled,p*2.6+light_.uTime*.004),b=uNoise.sample(tiled,p*6.3-light_.uTime*.006);
+  float3 n=vSide>.5?normalize(float3((a.x+b.x-1.004)*.34,1.,(a.y+b.y-1.004)*.34)):float3(0.,0.,sign(view.z));
+  float lit=sunlit(vWorld+float3(0.,.004*light_.uSpan,0.));
+  float3 deep=float3(.006,.05,.075),shallow=float3(.02,.15,.17),c=mix(deep,shallow,.35+.5*a.z*b.z);
+  if(vSide>.5){
+    float2 e=float2((vWorld.x-light_.uHull.z)/light_.uHull.x*2.,vWorld.z/light_.uHull.y*2.);
+    float hull=length(float2(pow(abs(e.x),2.2),e.y)),noise=uNoise.sample(tiled,p*11.).w*.6+uNoise.sample(tiled,p*29.).z*.4;
+    float near=ramp(1.28,1.,hull)*ramp(.45,.75,noise+.06),bow=ramp(.55,1.05,e.x)*ramp(.55,.0,abs(abs(e.y)-max(0.,(1.15-e.x)*1.5+.15))*1.1)*ramp(.4,.68,noise+.1);
+    float wake=ramp(-.96,-1.02,e.x)*ramp(1.15,.1,abs(e.y))*ramp(-1.75,-1.,e.x)*ramp(.42,.66,noise+.1);
+    float crest=ramp(.76,.86,a.z*.6+b.w*.45)*.35;
+    c=mix(c,float3(.62,.7,.7),clamp(near*.7+bow*.45+wake*.5+crest*.6,0.,.9)*light_.uHull.w);
+  }else c=mix(float3(.003,.03,.05),shallow*.8,ramp(-.03*light_.uSpan,0.,vWorld.y));
+  float f=.03+.97*pow(1.-max(dot(n,view),0.),5.);
+  float3 r=reflect(-view,n),colour=c*(light_.uSunColour*(.25+.75*lit)*max(n.y,.25)*.6+light_.uHorizon*.55+light_.uZenith*.3);
+  colour=mix(colour,skyColour(float3(r.x,abs(r.y),r.z)),f*.7);
+  colour+=light_.uSunColour*pow(max(dot(n,normalize(light_.uSun+view)),0.),260.)*.8*lit;
+  gl_FragColor=float4(colour,1.);
+  
+gl_FragColor.rgb=filmic(gl_FragColor.rgb*light_.uExposure);
+gl_FragColor.rgb=display(gl_FragColor.rgb);
+
+}
+};
+vertex Out resinVertex(uint id [[vertex_id]],uint nth [[instance_id]],const device Point *points [[buffer(0)]],constant Light &light_ [[buffer(2)]],constant float4x4 &view_ [[buffer(4)]]) {
+  Vertex m{light_,view_};
+  m.position=points[id].position;m.normal=points[id].normal;m.aLift=points[id].aLift;
+  m.paint();
+  Out o;o.place=m.gl_Position;o.vWorld=m.vWorld;o.vSide=m.vSide;
+  return o;
+}
+fragment float4 resinInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]],texture2d<float> uNoise [[texture(0)]],depth2d<float> uShadow [[texture(1)]]) {
+  Fragment m{light_,uNoise,uShadow};
+  m.vWorld=in.vWorld;m.vSide=in.vSide;m.gl_FrontFacing=front;
+  m.paint();
+  return m.gl_FragColor;
+}
+}
+
+namespace card {
+struct Point {packed_float3 position; packed_float2 uv;};
+struct Out {float4 place [[position]]; float2 vUv2;};
+struct Vertex {
+constant Light &light_; constant float4x4 &view_;
+float3 position; float2 uv;  float2 vUv2; float4 gl_Position; float gl_PointSize;
+void paint(){vUv2=uv;gl_Position=light_.projectionMatrix*light_.viewMatrix*float4(position,1.);}
+};
+struct Fragment {
+constant Light &light_; texture2d<float> uSide;
+float2 vUv2; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+void paint(){gl_FragColor=uSide.sample(edged,vUv2);
+gl_FragColor.rgb=display(gl_FragColor.rgb);
+}
+};
+vertex Out cardVertex(uint id [[vertex_id]],uint nth [[instance_id]],const device Point *points [[buffer(0)]],constant Light &light_ [[buffer(2)]],constant float4x4 &view_ [[buffer(4)]]) {
+  Vertex m{light_,view_};
+  m.position=points[id].position;m.uv=points[id].uv;
+  m.paint();
+  Out o;o.place=m.gl_Position;o.vUv2=m.vUv2;
+  return o;
+}
+fragment float4 cardInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]],texture2d<float> uSide [[texture(5)]]) {
+  Fragment m{light_,uSide};
+  m.vUv2=in.vUv2;m.gl_FrontFacing=front;
+  m.paint();
+  return m.gl_FragColor;
+}
+}
+
+namespace shadow {
+struct Point {packed_float3 position; packed_float2 uv;};
+struct Out {float4 place [[position]]; float2 vUv2;};
+struct Vertex {
+constant Light &light_; constant float4x4 &view_;
+float3 position; float2 uv;  float2 vUv2; float4 gl_Position; float gl_PointSize;
+void paint(){vUv2=uv;gl_Position=light_.projectionMatrix*light_.viewMatrix*float4(position,1.);}
+};
+struct Fragment {
+constant Light &light_; 
+float2 vUv2; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+void paint(){float r=(length(vUv2-.5)*128.-10.)/54.;gl_FragColor=float4(0.,0.,0.,r<.55?mix(.62,.32,clamp(r/.55,0.,1.)):mix(.32,0.,clamp((r-.55)/.45,0.,1.)));}
+};
+vertex Out shadowVertex(uint id [[vertex_id]],uint nth [[instance_id]],const device Point *points [[buffer(0)]],constant Light &light_ [[buffer(2)]],constant float4x4 &view_ [[buffer(4)]]) {
+  Vertex m{light_,view_};
+  m.position=points[id].position;m.uv=points[id].uv;
+  m.paint();
+  Out o;o.place=m.gl_Position;o.vUv2=m.vUv2;
+  return o;
+}
+fragment float4 shadowInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]]) {
+  Fragment m{light_,};
+  m.vUv2=in.vUv2;m.gl_FrontFacing=front;
+  m.paint();
+  return m.gl_FragColor;
+}
+}
+
+namespace ground {
+struct Point {packed_float3 position;};
+struct Out {float4 place [[position]]; float2 vUv2;};
+struct Vertex {
+constant Light &light_; constant float4x4 &view_;
+float3 position;  float2 vUv2; float4 gl_Position; float gl_PointSize;
+void paint(){vUv2=position.xy*.5+.5;gl_Position=float4(position.xy,.99999,1.);}
+};
+struct Fragment {
+constant Light &light_; 
+float2 vUv2; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+void paint(){float2 p=(vUv2-float2(.5,.7))/float2(1.2,.9);gl_FragColor=float4(mix(float3(.973,.98,.976),float3(.875,.91,.91),clamp(length(p),0.,1.)),1.);}
+};
+vertex Out groundVertex(uint id [[vertex_id]],uint nth [[instance_id]],const device Point *points [[buffer(0)]],constant Light &light_ [[buffer(2)]],constant float4x4 &view_ [[buffer(4)]]) {
+  Vertex m{light_,view_};
+  m.position=points[id].position;
+  m.paint();
+  Out o;o.place=m.gl_Position;o.vUv2=m.vUv2;
+  return o;
+}
+fragment float4 groundInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]]) {
+  Fragment m{light_,};
+  m.vUv2=in.vUv2;m.gl_FrontFacing=front;
   m.paint();
   return m.gl_FragColor;
 }
@@ -1800,7 +2228,7 @@ void paint(){
   c*=light_.uSunColour*max(dot(n,light_.uSun),0.)*lit+light_.uZenith*.4+light_.uHorizon*.4+flashAt(vWorld)*float3(.5,.22,.06);
   gl_FragColor=float4(inHaze(c,vWorld),1.);
   
-gl_FragColor.rgb=filmic(gl_FragColor.rgb);
+gl_FragColor.rgb=filmic(gl_FragColor.rgb*light_.uExposure);
 gl_FragColor.rgb=display(gl_FragColor.rgb);
 
 }

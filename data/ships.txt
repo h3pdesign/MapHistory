@@ -4,6 +4,7 @@
 #   A star before the name marks a type of ship, not one certain ship.
 # = battle:<id>, printed by scripts/ships.mjs --list --all, adds facts and a story to a ship of a battle
 # built year | place | Ort      rig, crew, fate: English | Deutsch      size: length x beam in metres
+# unsure: "all" for a text from general knowledge that no source confirms yet, "part" where only parts are open.
 # days: a link into the app and its name in English and German. link: another ship, its id or vessel:<name>. model: class and flag of a steel ship.
 # ! battle name name     from this battle on it is another ship of the same name. Otherwise a ship of the same name, navy and size
 #                      within 30 years is taken for the same one.
@@ -32,47 +33,55 @@ de Mit solchen Schiffen fuhren die Leute der Königin Hatschepsut über das Rote
 rig One large square sail, a small one at the bow | Ein großes Rahsegel, ein kleines am Bug
 en Round, roomy ships carried grain, wine and oil across the ancient Mediterranean. They sailed and seldom rowed, and they steered with two broad oars at the stern.
 de Runde, geräumige Schiffe trugen Getreide, Wein und Öl über das antike Mittelmeer. Sie segelten und ruderten kaum. Gesteuert wurde mit zwei breiten Rudern am Heck.
+unsure all
 
 = *phoenician | galley | phoenicia
 rig Square sail and two banks of oars | Rahsegel und zwei Reihen Riemen
 en Phoenician and Carthaginian seafarers worked their way along unknown coasts in long rowed ships. A horse’s head often crowned the bow. Such ships belong to the reported voyages round Africa and down its Atlantic coast.
 de Phönizische und karthagische Seefahrer tasteten sich in langen Ruderschiffen an unbekannten Küsten entlang. Oft krönte ein Pferdekopf den Bug. Zu solchen Schiffen gehören die überlieferten Fahrten um Afrika und an seiner Atlantikküste.
+unsure all
 
 = *trireme | galley | greece
 rig Three banks of oars, square sail for the voyage | Drei Reihen Riemen, Rahsegel für die Fahrt
 crew About 200, of them 170 rowers | Etwa 200, davon 170 Ruderer
 en The trireme was the warship of the Greek city states. Its weapon was a bronze ram at the waterline. Nearchus also had long rowed ships in the fleet that Alexander sent from the Indus to the Gulf.
 de Die Triere war das Kriegsschiff der griechischen Stadtstaaten. Ihre Waffe war ein bronzener Rammsporn an der Wasserlinie. Auch Nearchos führte lange Ruderschiffe in der Flotte, die Alexander vom Indus zum Golf schickte.
+unsure all
 
 = *sewn | sail | india
 rig One mast with a tall fore-and-aft sail | Ein Mast mit hohem Schratsegel
 en In the Indian Ocean the planks of a ship were sewn together with coconut fibre instead of being nailed. Pilgrims and monks travelled between India, Sumatra and China in ships of this kind.
 de Im Indischen Ozean wurden die Planken eines Schiffs mit Kokosfasern zusammengenäht statt genagelt. Pilger und Mönche reisten auf solchen Schiffen zwischen Indien, Sumatra und China.
+unsure all
 
 = *dhow | sail | arabia
 rig Two masts with lateen sails | Zwei Masten mit Lateinersegeln
 en The dhow served the monsoon trade between Arabia, Persia, India and East Africa for many centuries. The ships went out with one monsoon and home with the next.
 de Die Dau diente über viele Jahrhunderte dem Monsunhandel zwischen Arabien, Persien, Indien und Ostafrika. Mit dem einen Monsun fuhren die Schiffe hinaus, mit dem nächsten heim.
+unsure all
 
 = *embassy | sail | japan
 rig Two masts with mat sails | Zwei Masten mit Mattensegeln
 en Japanese embassies to the Tang court crossed the East China Sea in ships like this, with well over a hundred people on board. Many were wrecked. The monk Jianzhen reached Japan only at the sixth attempt.
 de Japanische Gesandtschaften an den Hof der Tang querten in solchen Schiffen mit weit über hundert Menschen das Ostchinesische Meer. Viele gingen verloren. Der Mönch Jianzhen erreichte Japan erst beim sechsten Versuch.
+unsure part
 
 = *redseal | sail | japan
 rig Three masts, Asian and European sails together | Drei Masten, asiatische und europäische Segel zugleich
 en Merchants with a letter under the shogun’s red seal traded with South-East Asia in the early 17th century. Their ships mixed Chinese, Japanese and European ways of building. The closing of the country in the 1630s ended these voyages.
 de Kaufleute mit einem Brief unter dem roten Siegel des Shoguns handelten im frühen 17. Jahrhundert mit Südostasien. Ihre Schiffe verbanden chinesische, japanische und europäische Bauweisen. Der Abschluss des Landes in den 1630er Jahren beendete diese Fahrten.
+unsure all
 
 = *bezaisen | sail | japan
 rig One mast with a single square sail | Ein Mast mit einem einzigen Rahsegel
-en These coasters carried rice and goods round Japan. In December 1782 a storm drove one with the captain Daikokuya Kōdayū out into the Pacific as far as the Aleutians.
-de Diese Küstenschiffe brachten Reis und Waren rund um Japan. Im Dezember 1782 trieb ein Sturm eines davon mit dem Kapitän Daikokuya Kōdayū über den Pazifik bis zu den Aleuten.
+en These coasters carried rice and goods round Japan. In January 1783 a storm drove one with the captain Daikokuya Kōdayū out into the Pacific as far as the Aleutians.
+de Diese Küstenschiffe brachten Reis und Waren rund um Japan. Im Januar 1783 trieb ein Sturm eines davon mit dem Kapitän Daikokuya Kōdayū über den Pazifik bis zu den Aleuten.
 
 = *junk | sail | china
 rig Three masts with battened mat sails | Drei Masten mit Mattensegeln und Latten
 en Bulkheads, a rudder at the stern and sails with battens made the junk a safe ship long before Europe had anything like it. Marco Polo and Ibn Battuta admired the great junks in the harbours of southern China.
 de Querschotten, ein Heckruder und Segel mit Latten machten die Dschunke zu einem sicheren Schiff, lange bevor Europa Ähnliches kannte. Marco Polo und Ibn Battuta bewunderten die großen Dschunken in den Häfen Südchinas.
+unsure all
 
 = *treasure | sail | china
 rig Many masts with battened sails, five in the model | Viele Masten mit Lattensegeln, fünf im Modell
@@ -85,21 +94,25 @@ look Size, number of masts and colours are disputed. The model follows the small
 rig One square sail and 24 to 60 oars | Ein Rahsegel und 24 bis 60 Riemen
 en Slim, light and flat enough for rivers and beaches, the longship carried warriors under sail or oars. Finds at Gokstad, Skuldelev and Roskilde show how thin and supple the hulls were.
 de Schlank, leicht und flach genug für Flüsse und Strände trug das Langschiff Krieger unter Segel oder Riemen. Funde aus Gokstad, Skuldelev und Roskilde zeigen, wie dünn und biegsam die Rümpfe waren.
+unsure part
 
 = *knarr | sail | norse
 rig One square sail, few oars | Ein Rahsegel, wenige Riemen
 en The knarr was the ship of the settlers. It was shorter and higher than a longship and had an open hold for cattle, timber and tools. Ships of this kind took the Norse to Iceland, Greenland and North America.
 de Der Knorr war das Schiff der Siedler. Er war kürzer und höher als ein Langschiff und hatte einen offenen Laderaum für Vieh, Holz und Werkzeug. Mit solchen Schiffen kamen die Nordleute nach Island, Grönland und Nordamerika.
+unsure part
 
 = *rusboat | boat | rus
 rig Oars and a small square sail | Riemen und ein kleines Rahsegel
 en The Rus travelled the rivers from the Baltic to the Black Sea and the Caspian. Their boats were light enough to be dragged over land from one river to the next and round the rapids of the Dnieper.
 de Die Rus befuhren die Flüsse von der Ostsee zum Schwarzen und zum Kaspischen Meer. Ihre Boote waren so leicht, dass man sie über Land von einem Fluss zum anderen und um die Stromschnellen des Dnipro ziehen konnte.
+unsure all
 
 = *round | sail | genoa
 rig Two masts with lateen sails | Zwei Masten mit Lateinersegeln
 en Merchants, pilgrims and envoys crossed the medieval Mediterranean in high round ships, mostly from Venice, Genoa and Pisa. The travels of Marco Polo and many friars began on ships like this.
 de Kaufleute, Pilger und Gesandte überquerten das mittelalterliche Mittelmeer in hohen, runden Schiffen, meist aus Venedig, Genua und Pisa. Auf solchen Schiffen begannen die Reisen Marco Polos und vieler Mönche.
+unsure all
 
 = *caravel | sail | portugal
 rig Two masts with lateen sails | Zwei Masten mit Lateinersegeln
@@ -130,11 +143,13 @@ look No drawing of the ship survives. Size and hull follow the type of the time.
 rig Three masts, square sails and a lateen mizzen | Drei Masten, Rahsegel und ein lateinischer Besan
 en The carrack was the large ship of the first ocean voyages, with high castles at bow and stern. Columbus, Vespucci, Cortés and Magellan crossed the seas in ships of this kind.
 de Die Karacke war das große Schiff der ersten Ozeanreisen, mit hohen Aufbauten an Bug und Heck. Kolumbus, Vespucci, Cortés und Magellan fuhren mit Schiffen dieser Art über die Meere.
+unsure all
 
 = *nau | sail | portugal
 rig Three masts, the cross of the Order of Christ on the sails | Drei Masten, das Kreuz des Christusordens auf den Segeln
 en The Portuguese sailed to India and back in these large carracks once a year. The round trip took about a year and a half, and many ships did not return.
 de Mit diesen großen Karacken fuhren die Portugiesen jedes Jahr nach Indien. Hin- und Rückweg dauerten rund anderthalb Jahre, und viele Schiffe kehrten nicht zurück.
+unsure all
 
 = saogabriel | sail | portugal
 built 1497 | Lisbon | Lissabon
@@ -239,6 +254,7 @@ fate Wrecked on the coast of Dagestan in November 1636 | Im November 1636 an der
 en The embassy of the Duke of Holstein-Gottorp to Persia had this ship built on the Volga. Adam Olearius describes the voyage. On the Caspian Sea the ship proved too weak for the waves and was run ashore in a storm.
 de Die Gesandtschaft des Herzogs von Holstein-Gottorf nach Persien ließ dieses Schiff an der Wolga bauen. Adam Olearius beschreibt die Fahrt. Auf dem Kaspischen Meer war es zu schwach für die Wellen und wurde im Sturm auf den Strand gesetzt.
 look Olearius shows the ship in an engraving. The model is a free reading of his description. | Olearius zeigt das Schiff in einem Stich. Das Modell folgt frei seiner Beschreibung.
+unsure all
 
 = lineship | line | britain
 data Q2706444
@@ -246,7 +262,7 @@ built 1732 | Portsmouth | Portsmouth
 rig Three masts, 60 guns | Drei Masten, 60 Kanonen
 crew About 400, few of whom survived the voyage | Etwa 400, von denen nur wenige die Reise überlebten
 fate Broken up in 1769 | 1769 abgewrackt
-en George Anson sailed round the world in the Centurion from 1740 to 1744. Scurvy and storms killed most of the men in his squadron. Off the Philippines he took the treasure ship from Acapulco with more than a million pieces of eight.
+en George Anson sailed round the world in the Centurion from 1740 to 1744. Scurvy and storms killed most of the men who had left with his squadron. Off the Philippines he took the treasure ship from Acapulco with more than a million pieces of eight.
 de George Anson umsegelte mit der Centurion von 1740 bis 1744 die Erde. Skorbut und Stürme töteten die meisten Männer seines Geschwaders. Vor den Philippinen nahm er das Schatzschiff aus Acapulco mit mehr als einer Million Silberpesos.
 
 = packet | small | russia
@@ -333,11 +349,13 @@ de George Vancouver kartierte mit diesem Schiff von 1791 bis 1795 die Küste von
 rig Three masts with square sails | Drei Masten mit Rahsegeln
 en Most travellers of the early 19th century crossed the sea as passengers in plain merchant ships. Alexander von Humboldt came back from America on such a ship in 1804.
 de Die meisten Reisenden des frühen 19. Jahrhunderts fuhren als Passagiere auf schlichten Handelsschiffen über das Meer. Auf einem solchen Schiff kam Alexander von Humboldt 1804 aus Amerika zurück.
+unsure all
 
 = *oldship | sail | sweden
 rig Three masts with square sails | Drei Masten mit Rahsegeln
 en Scholars of the 18th century travelled with warships, traders and packets. The pupils of Linnaeus and the Danish Arabia expedition with Carsten Niebuhr left home on such ships.
 de Gelehrte des 18. Jahrhunderts reisten auf Kriegsschiffen, Handelsschiffen und Paketbooten. Auf solchen Schiffen brachen die Schüler Linnés und die dänische Arabienexpedition mit Carsten Niebuhr auf.
+unsure all
 
 = *russianship | sail | russia
 rig Three masts, 16 to 28 guns | Drei Masten, 16 bis 28 Kanonen
@@ -418,11 +436,12 @@ de Robert McClure suchte Franklin von Westen her. Nach drei Wintern im Eis ging 
 rig Three masts, no square sails on the last | Drei Masten, der letzte ohne Rahsegel
 en The bark needed fewer hands than a full-rigged ship. Whalers, traders and passenger ships were rigged in this way. In 1833 a whaler picked up John Ross and his men in the Arctic after four winters.
 de Die Bark kam mit weniger Leuten aus als ein Vollschiff. So waren Walfänger, Handels- und Passagierschiffe getakelt. Ein Walfänger nahm 1833 John Ross und seine Männer nach vier Wintern in der Arktis auf.
+unsure all
 
 = novara | frigate | austria
 data Q474256
 built 1850 | Venice | Venedig
-rig Three masts, 44 guns, later also steam | Drei Masten, 44 Kanonen, später auch Dampf
+rig Three masts, 42 guns, later also steam | Drei Masten, 42 Kanonen, später auch Dampf
 crew 345 | 345
 en The Novara took Austrian scholars round the world from 1857 to 1859. In 1862 she got an engine. In 1864 she took Archduke Maximilian to Mexico to become emperor, in 1866 she fought at Lissa and in 1868 she brought his body home.
 de Die Novara trug von 1857 bis 1859 österreichische Gelehrte um die Welt. 1862 bekam sie eine Maschine. 1864 brachte sie Erzherzog Maximilian als Kaiser nach Mexiko, 1866 kämpfte sie bei Lissa, und 1868 holte sie seinen Leichnam heim.
@@ -464,12 +483,13 @@ crew 30 | 30
 fate Sunk in the ice of Melville Bay in 1903 | 1903 im Eis der Melville-Bucht gesunken
 en Adolf Erik Nordenskiöld sailed through the North-East Passage in the Vega, the first ship to do so. She was caught in the ice for ten months shortly before the Bering Strait and came through in July 1879.
 de Adolf Erik Nordenskiöld durchfuhr mit der Vega als Erster die Nordostpassage. Kurz vor der Beringstraße lag sie zehn Monate im Eis fest und kam im Juli 1879 hindurch.
+unsure all
 
 = jeannette | steam | usa
 built 1861 | Pembroke Dockyard | Werft Pembroke
 rig Three masts and a steam engine | Drei Masten und eine Dampfmaschine
 crew 33 | 33
-fate Crushed by the ice on 12 June 1881 | Am 12. Juni 1881 vom Eis zerdrückt
+fate Crushed by the ice, sank on 13 June 1881 | Vom Eis zerdrückt, am 13. Juni 1881 gesunken
 en George De Long wanted to reach the North Pole through the Bering Strait. The ship drifted in the ice for 21 months and sank north of Siberia. Pieces of her came ashore in Greenland and gave Nansen the idea for the drift of the Fram.
 de George De Long wollte durch die Beringstraße zum Nordpol. Das Schiff trieb 21 Monate im Eis und sank nördlich von Sibirien. Trümmer erreichten Grönland und brachten Nansen auf die Idee zur Drift der Fram.
 
@@ -523,8 +543,8 @@ de Mit ihr fuhr Carsten Borchgrevink nach Süden. Seine zehn Männer verbrachten
 = zarya | steam | russia
 rig Three masts and a steam engine | Drei Masten und eine Dampfmaschine
 fate Left in the bay of Tiksi in 1902 | 1902 in der Bucht von Tiksi zurückgelassen
-en Baron Eduard Toll looked for the legendary Sannikov Land with the Zarya, a former Norwegian sealer. In 1902 he went on over the ice with three men and never returned.
-de Baron Eduard Toll suchte mit der Sarja, einem früheren norwegischen Robbenfänger, das sagenhafte Sannikowland. 1902 zog er mit drei Männern über das Eis weiter und kehrte nie zurück.
+en Baron Eduard Toll looked for the legendary Sannikov Land with the Zarya, a former Norwegian schooner. In 1902 he went on over the ice with three men and never returned.
+de Baron Eduard Toll suchte mit der Sarja, einem früheren norwegischen Schoner, das sagenhafte Sannikowland. 1902 zog er mit drei Männern über das Eis weiter und kehrte nie zurück.
 
 = discovery | steam | britain
 data Q82257
@@ -548,7 +568,7 @@ de Die erste deutsche Südpolarexpedition unter Erich von Drygalski lag mit der 
 data Q2557165
 built 1871 | Drammen | Drammen
 rig Three masts and a steam engine | Drei Masten und eine Dampfmaschine
-fate Crushed by the ice on 12 February 1903 | Am 12. Februar 1903 vom Eis zerdrückt
+fate Damaged by the ice, sank on 12 February 1903 | Vom Eis beschädigt, am 12. Februar 1903 gesunken
 en Otto Nordenskjöld’s Swedish expedition wintered on Snow Hill Island while the ship sank on the way back to it. Its people survived in three separate groups until an Argentine ship found them all.
 de Otto Nordenskjölds schwedische Expedition überwinterte auf der Snow-Hill-Insel, während das Schiff auf dem Weg zu ihr sank. Die Leute überlebten in drei getrennten Gruppen, bis ein argentinisches Schiff sie alle fand.
 
@@ -650,8 +670,8 @@ built 1872 | Rosendal, Hardanger | Rosendal, Hardanger
 rig One mast with fore-and-aft sails and a small motor | Ein Mast mit Schratsegeln und ein kleiner Motor
 crew 7 | 7
 fate Kept in the Fram Museum in Oslo | Steht im Fram-Museum in Oslo
-en Roald Amundsen and six men sailed through the whole North-West Passage in this fishing boat from 1903 to 1906, the first to do so in one ship. During two winters he learned from the Netsilik Inuit how to travel in the cold.
-de Roald Amundsen durchfuhr mit sechs Männern in diesem Fischerboot von 1903 bis 1906 die ganze Nordwestpassage, als Erster mit einem einzigen Schiff. In zwei Wintern lernte er von den Netsilik-Inuit, wie man in der Kälte reist.
+en Roald Amundsen and six men sailed through the whole North-West Passage in this small sloop from 1903 to 1906, the first to do so in one ship. During two winters he learned from the Netsilik Inuit how to travel in the cold.
+de Roald Amundsen durchfuhr mit sechs Männern in dieser kleinen Slup von 1903 bis 1906 die ganze Nordwestpassage, als Erster mit einem einzigen Schiff. In zwei Wintern lernte er von den Netsilik-Inuit, wie man in der Kälte reist.
 
 = spray | small | usa
 rig A yawl, sailed by one man | Eine Yawl, von einem Mann gesegelt
@@ -672,6 +692,7 @@ de Henry Larsen von der kanadischen Polizei fuhr mit der St. Roch von 1940 bis 1
 rig Two masts with fore-and-aft sails | Zwei Masten mit Schratsegeln
 en Fast and easy to handle, schooners served trade and travel along many coasts. Alfred Russel Wallace travelled among the islands of the Malay Archipelago in small schooners and native boats.
 de Schnell und leicht zu bedienen dienten Schoner an vielen Küsten Handel und Reise. Alfred Russel Wallace reiste mit kleinen Schonern und einheimischen Booten durch den Malaiischen Archipel.
+unsure all
 
 = gypsymoth | small | britain
 data Q440792
@@ -688,6 +709,7 @@ rig A ketch, sailed by one man | Eine Ketsch, von einem Mann gesegelt
 crew 1 | 1
 en Robin Knox-Johnston was the first to sail alone round the world without a stop. He was at sea for 312 days from June 1968 and was the only one of nine to finish the race.
 de Robin Knox-Johnston segelte als Erster allein und ohne Halt um die Welt. Ab Juni 1968 war er 312 Tage auf See und beendete als Einziger von neun Seglern das Rennen.
+unsure all
 
 = mazurek | small | poland
 built 1975 | Gdańsk | Danzig
@@ -700,31 +722,37 @@ de Krystyna Chojnowska-Liskiewicz, selbst Schiffbauerin, segelte als erste Frau 
 rig Steam engine and screw, masts for loading | Dampfmaschine und Schraube, Masten zum Laden
 en Regular steamers changed travel after 1870. Timetables, harbours for coal and the Suez Canal brought distant countries within weeks. Isabella Bird, Thomas Stevens and many others set out on ships like this.
 de Dampfer im Liniendienst veränderten das Reisen nach 1870. Fahrpläne, Kohlenhäfen und der Suezkanal rückten ferne Länder auf Wochen heran. Isabella Bird, Thomas Stevens und viele andere brachen auf solchen Schiffen auf.
+unsure all
 
 = *sailsteamer | steam | britain
 rig Steam engine and sails | Dampfmaschine und Segel
 en Early steamers kept their sails, because coal was dear and engines failed. Samuel Baker used steamers on his way to the Nile.
 de Frühe Dampfer behielten ihre Segel, denn Kohle war teuer und Maschinen versagten. Samuel Baker nutzte Dampfer auf dem Weg zum Nil.
+unsure all
 
 = *paddler | steam | britain
 rig Steam engine and two paddle wheels | Dampfmaschine und zwei Schaufelräder
 en Paddle steamers were at home on rivers and short sea routes. They carried Humboldt on the Volga, Ida Pfeiffer on her journeys round the world and Vámbéry over the Black Sea.
 de Raddampfer waren auf Flüssen und kurzen Seewegen zu Hause. Sie trugen Humboldt auf der Wolga, Ida Pfeiffer auf ihren Weltreisen und Vámbéry über das Schwarze Meer.
+unsure all
 
 = *nilesteamer | steam | egypt
 rig Steam engine and paddle wheels, very shallow | Dampfmaschine und Schaufelräder, sehr flach
 en Steamers on the Nile drew little water and burned wood. Alexine Tinne hired one in 1862 for her journey up the White Nile with her mother and aunt.
 de Dampfer auf dem Nil hatten wenig Tiefgang und verfeuerten Holz. Alexine Tinne mietete 1862 einen für ihre Reise mit Mutter und Tante den Weißen Nil hinauf.
+unsure all
 
 = *dahabeah | boat | egypt
 rig A very long lateen sail and oars | Ein sehr langes Lateinersegel und Riemen
 en The dahabeah was a house on the water. Travellers lived in cabins at the stern while the crew sailed, rowed or towed the boat up the Nile.
 de Die Dahabije war ein Haus auf dem Wasser. Reisende wohnten in Kabinen am Heck, während die Mannschaft das Boot den Nil hinauf segelte, ruderte oder zog.
+unsure all
 
 = *liner | steam | britain
 rig Steam engines, three funnels, masts almost without sails | Dampfmaschinen, drei Schornsteine, Masten fast ohne Segel
 en On fast liners Nellie Bly crossed the Atlantic and the Pacific in 1889 and 1890. She went round the world in 72 days and beat the hero of Jules Verne.
 de Auf schnellen Linienschiffen überquerte Nellie Bly 1889 und 1890 den Atlantik und den Pazifik. Sie kam in 72 Tagen um die Welt und schlug den Helden von Jules Verne.
+unsure all
 
 = icebreaker | steam | russia
 built 1909 | Saint Petersburg | Sankt Petersburg
@@ -785,8 +813,8 @@ built 1977 | Al-Qurnah, Iraq | Al-Qurna, Irak
 rig Bundles of reed and a square sail | Bündel aus Schilf und ein Rahsegel
 crew 11 | 11
 fate Burnt at Djibouti on 3 April 1978 | Am 3. April 1978 vor Dschibuti verbrannt
-en Heyerdahl sailed from the land of the Sumerians to the Indus and back to the Red Sea in a boat of reeds. When the wars of the region stopped him, the crew set fire to it as a protest.
-de Heyerdahl segelte mit einem Boot aus Schilf vom Land der Sumerer zum Indus und zurück bis vor das Rote Meer. Als die Kriege der Region ihn aufhielten, zündete die Mannschaft es aus Protest an.
+en Heyerdahl sailed from the land of the Sumerians to the Indus and on to Djibouti at the mouth of the Red Sea in a boat of reeds. When the wars of the region stopped him, the crew set fire to it as a protest.
+de Heyerdahl segelte mit einem Boot aus Schilf vom Land der Sumerer zum Indus und weiter bis Dschibuti am Eingang des Roten Meers. Als die Kriege der Region ihn aufhielten, zündete die Mannschaft es aus Protest an.
 
 = hokulea | boat | hawaii
 built 1975 | Oʻahu | Oʻahu
@@ -812,16 +840,19 @@ de Der Arzt Alain Bombard überquerte 1952 mit diesem Schlauchboot in 65 Tagen d
 rig Paddles | Paddel
 en Canoes of birch bark, sewn with roots and sealed with resin, were an invention of the peoples of the northern forests. Champlain, La Salle and Mackenzie explored North America in them, with native guides.
 de Kanus aus Birkenrinde, mit Wurzeln genäht und mit Harz gedichtet, sind eine Erfindung der Völker der nördlichen Wälder. Mit ihnen und mit einheimischen Führern erkundeten Champlain, La Salle und Mackenzie Nordamerika.
+unsure all
 
 = *dugout | boat | many
 rig Paddles or poles | Paddel oder Stangen
 en The dugout is one of the oldest vessels of all, made from a single trunk. Travellers used it on the Amazon, the Orinoco, the Niger and the Mekong, mostly with local paddlers.
 de Der Einbaum ist eines der ältesten Fahrzeuge überhaupt, gemacht aus einem einzigen Stamm. Reisende nutzten ihn auf dem Amazonas, dem Orinoko, dem Niger und dem Mekong, meist mit einheimischen Paddlern.
+unsure all
 
 = *rowboat | boat | many
 rig Oars | Riemen
 en Open boats brought explorers through shallow water and saved crews whose ships were lost in the ice, as with Barentsz in 1597 and Payer in 1874.
 de Offene Boote brachten Entdecker durch flaches Wasser und retteten Mannschaften, deren Schiffe im Eis verloren waren, so bei Barentsz 1597 und Payer 1874.
+unsure all
 
 = *whaleboat | boat | australia
 rig Oars and one sail | Riemen und ein Segel
@@ -936,6 +967,7 @@ rig Turbines, 28 knots. Ten 14 inch guns | Turbinen, 28 Knoten. Zehn 35,6-cm-Ges
 fate Scrapped from 1957 | Ab 1957 abgewrackt
 en Admiral Tovey led the hunt for the Bismarck from this ship and closed in on her with the Rodney on the morning of 27 May 1941. By then his fuel was almost used up.
 de Admiral Tovey leitete von diesem Schiff aus die Jagd auf die Bismarck und stellte sie am Morgen des 27. Mai 1941 zusammen mit der Rodney. Der Treibstoff war da fast verbraucht.
+unsure part
 
 = hunt:Rodney | armour | britain | 1941
 data Q855635
@@ -946,6 +978,7 @@ rig Turbines, 23 knots. Nine 16 inch guns, all before the bridge | Turbinen, 23 
 fate Scrapped in 1948 | 1948 abgewrackt
 en A treaty limited the size of battleships in 1922, so the designers put all three turrets on the foredeck to save armour. The Rodney fired on the Bismarck from close range on 27 May 1941.
 de Ein Vertrag begrenzte 1922 die Größe der Schlachtschiffe. Um Panzerung zu sparen, stellten die Konstrukteure alle drei Türme auf das Vorschiff. Am 27. Mai 1941 beschoss die Rodney die Bismarck aus kurzer Entfernung.
+unsure part
 
 = hunt:Suffolk | cruiser | britain | 1941
 data Q518329
@@ -957,6 +990,7 @@ fate Scrapped in 1948 | 1948 abgewrackt
 en The Suffolk found the German ships in the Denmark Strait in the evening of 23 May 1941. With her new radar she followed them through the night at the edge of the fog.
 de Die Suffolk entdeckte am Abend des 23. Mai 1941 die deutschen Schiffe in der Dänemarkstraße. Mit ihrem neuen Radar folgte sie ihnen durch die Nacht am Rand des Nebels.
 look The camouflage of 1941 is not shown. | Der Tarnanstrich von 1941 fehlt.
+unsure part
 
 = hunt:Norfolk | cruiser | britain | 1941
 data Q238986
@@ -967,6 +1001,7 @@ rig Turbines, 32 knots. Eight 8 inch guns | Turbinen, 32 Knoten. Acht 20,3-cm-Ge
 fate Scrapped in 1950 | 1950 abgewrackt
 en The flagship of the cruisers in the Denmark Strait shadowed the Bismarck and was there at the end. In December 1943 she also fought against the Scharnhorst.
 de Das Flaggschiff der Kreuzer in der Dänemarkstraße beschattete die Bismarck und war auch am Ende dabei. Im Dezember 1943 kämpfte sie gegen die Scharnhorst.
+unsure part
 
 = hunt:Dorsetshire | cruiser | britain | 1941
 data Q967341
@@ -1007,6 +1042,7 @@ rig Turbines, 30 knots. Six 15 inch guns | Turbinen, 30 Knoten. Sechs 38,1-cm-Ge
 fate Scrapped in 1948 | 1948 abgewrackt
 en The old battlecruiser had been rebuilt completely before the war. As flagship of Force H she came up from Gibraltar with the Ark Royal to cut the Bismarck off from France.
 de Der alte Schlachtkreuzer war vor dem Krieg völlig umgebaut worden. Als Flaggschiff der Force H kam er mit der Ark Royal aus Gibraltar herauf, um der Bismarck den Weg nach Frankreich zu verlegen.
+unsure part
 
 = hunt:Cossack | destroyer | britain | 1941
 data Q258537
@@ -1029,6 +1065,7 @@ look The rich carvings and paintings of the stern are only hinted at. | Die reic
 built 1587 | Deptford | Deptford
 en Built for Sir Walter Raleigh and sold to the queen, the Ark Royal carried Lord Howard, who commanded the English fleet against the Armada. She was the first of several British ships of this name.
 de Für Sir Walter Raleigh gebaut und an die Königin verkauft trug die Ark Royal Lord Howard, den Befehlshaber der englischen Flotte gegen die Armada. Sie war das erste von mehreren britischen Schiffen dieses Namens.
+unsure all
 
 = battle:revenge-1588
 built 1577 | Deptford | Deptford
@@ -1050,8 +1087,8 @@ de Die Kronan war eines der größten Schiffe ihrer Zeit. Vor Öland wendete sie
 = battle:de-zeven-provincien
 built 1665 | Delfshaven, Rotterdam | Delfshaven, Rotterdam
 fate Broken up in 1694 | 1694 abgewrackt
-en Michiel de Ruyter’s flagship carried him in the Four Days’ Battle, on the raid up the Medway and at Solebay and Texel. A copy has been under construction at Lelystad since 1995.
-de Das Flaggschiff Michiel de Ruyters trug ihn in der Viertageschlacht, beim Überfall im Medway und bei Solebay und Texel. In Lelystad entsteht seit 1995 ein Nachbau.
+en Michiel de Ruyter’s flagship carried him in the Four Days’ Battle, on the raid up the Medway and at Solebay and Texel. A copy was begun at Lelystad in 1995, but the work stopped in 2013.
+de Das Flaggschiff Michiel de Ruyters trug ihn in der Viertageschlacht, beim Überfall im Medway und bei Solebay und Texel. In Lelystad begann 1995 ein Nachbau, doch seit 2013 ruht die Arbeit.
 
 = battle:royal-prince
 built 1610 | Woolwich | Woolwich
@@ -1062,8 +1099,8 @@ de Die Prince Royal war das erste englische Schiff mit drei vollen Batteriedecks
 = battle:royal-charles
 built 1655 | Woolwich | Woolwich
 fate Taken by the Dutch in the Medway in 1667, broken up in 1673 | 1667 im Medway von den Niederländern genommen, 1673 abgewrackt
-en Launched as the Naseby for Cromwell’s navy, she brought King Charles II home in 1660 and took his name. The Dutch towed her away from the Medway in 1667. Her stern carving hangs in the Rijksmuseum in Amsterdam.
-de Als Naseby für Cromwells Flotte gebaut brachte sie 1660 König Karl II. heim und erhielt seinen Namen. 1667 schleppten die Niederländer sie aus dem Medway fort. Ihr Heckschmuck hängt im Rijksmuseum in Amsterdam.
+en Built at Woolwich in 1655 as the Naseby for Cromwell’s navy, she brought King Charles II home in 1660 and took his name. The Dutch towed her away from the Medway in 1667. Her stern carving hangs in the Rijksmuseum in Amsterdam.
+de 1655 in Woolwich als Naseby für Cromwells Flotte gebaut, brachte sie 1660 König Karl II. heim und erhielt seinen Namen. 1667 schleppten die Niederländer sie aus dem Medway fort. Ihr Heckschmuck hängt im Rijksmuseum in Amsterdam.
 
 = battle:soleil-royal-1690
 built 1669 | Brest | Brest
@@ -1075,8 +1112,8 @@ look The famous carved stern is only hinted at. | Das berühmte geschnitzte Heck
 = battle:dannebroge
 built 1692 | Copenhagen | Kopenhagen
 fate Blew up in Køge Bay on 4 October 1710 | Am 4. Oktober 1710 in der Køgebucht explodiert
-en Captain Iver Huitfeldt’s ship caught fire at the beginning of the battle. He stayed at anchor and went on firing, so that the wind would not carry the burning ship into the Danish fleet. Only a few of about 550 men survived. A column in Copenhagen recalls him.
-de Das Schiff von Kapitän Iver Huitfeldt geriet zu Beginn der Schlacht in Brand. Er blieb vor Anker und feuerte weiter, damit der Wind das brennende Schiff nicht in die dänische Flotte trieb. Nur wenige von etwa 550 Mann überlebten. Eine Säule in Kopenhagen erinnert an ihn.
+en Captain Iver Huitfeldt’s ship caught fire at the beginning of the battle. He stayed at anchor and went on firing, so that the wind would not carry the burning ship into the Danish fleet. Only a few of about 600 men survived. A column in Copenhagen recalls him.
+de Das Schiff von Kapitän Iver Huitfeldt geriet zu Beginn der Schlacht in Brand. Er blieb vor Anker und feuerte weiter, damit der Wind das brennende Schiff nicht in die dänische Flotte trieb. Nur wenige von etwa 600 Mann überlebten. Eine Säule in Kopenhagen erinnert an ihn.
 
 = battle:victory-1795
 built 1765 | Chatham | Chatham
@@ -1096,15 +1133,15 @@ de Die Temeraire folgte bei Trafalgar der Victory und nahm zwei französische Sc
 
 = battle:santisima-trinidad-1797
 built 1769 | Havana | Havanna
-fate Taken at Trafalgar, sank in the storm on 24 October 1805 | Bei Trafalgar genommen, am 24. Oktober 1805 im Sturm gesunken
+fate Taken at Trafalgar, sunk by the British on 24 October 1805 in the storm | Bei Trafalgar genommen, am 24. Oktober 1805 im Sturm von den Briten versenkt
 en Built of Cuban wood, she was the largest warship of her time after her spar deck had been closed to make a fourth row of guns. She was slow and hard to handle. At Trafalgar she lost all her masts.
 de Aus kubanischem Holz gebaut war sie das größte Kriegsschiff ihrer Zeit, nachdem ihr oberstes Deck zu einer vierten Reihe Kanonen geschlossen worden war. Sie war langsam und schwer zu führen. Bei Trafalgar verlor sie alle Masten.
 
 = battle:bucentaure
 built 1803 | Toulon | Toulon
 fate Taken at Trafalgar, wrecked in the storm the day after | Bei Trafalgar genommen, am Tag darauf im Sturm gestrandet
-en Villeneuve’s flagship at Trafalgar received the first broadside of the Victory through her stern. Within minutes some two hundred men were killed or wounded.
-de Villeneuves Flaggschiff bei Trafalgar bekam die erste Breitseite der Victory durch das Heck. In wenigen Minuten waren rund zweihundert Mann tot oder verwundet.
+en Villeneuve’s flagship at Trafalgar received the first broadside of the Victory through her stern. She was hit so hard that twenty of her guns were thrown over. Nearly four hundred of her men were killed or wounded in the battle.
+de Villeneuves Flaggschiff bei Trafalgar bekam die erste Breitseite der Victory durch das Heck. Sie traf so schwer, dass zwanzig Geschütze umstürzten. Fast vierhundert ihrer Männer wurden in der Schlacht getötet oder verwundet.
 
 = battle:redoutable
 built 1791 | Brest | Brest
@@ -1133,8 +1170,8 @@ de Sie entkam mit Villeneuve vom Nil. Zwei Jahre später versuchte sie, aus dem 
 = battle:queen-charlotte-1794
 built 1790 | Chatham | Chatham
 fate Burnt off Livorno on 17 March 1800 with about 670 men | Am 17. März 1800 vor Livorno mit etwa 670 Mann verbrannt
-en Lord Howe led the British fleet on the First of June 1794 from this ship and broke through the French line in her.
-de Lord Howe führte die britische Flotte am 1. Juni 1794 von diesem Schiff aus und durchbrach mit ihm die französische Linie.
+en Lord Howe led the British fleet on the First of June 1794 from this ship.
+de Lord Howe führte die britische Flotte am 1. Juni 1794 von diesem Schiff aus.
 
 = battle:montagne
 en The French flagship on the First of June 1794 had 120 guns. As Océan she served for more than fifty years.
@@ -1247,12 +1284,13 @@ de Admiral Tōgō führte die japanische Flotte bei Tsushima von der offenen Br�
 fate Sunk at Tsushima on 27 May 1905, almost nobody survived | Am 27. Mai 1905 bei Tsushima gesunken, fast niemand überlebte
 en Admiral Rozhestvensky’s flagship had come from the Baltic round Africa in seven months. She burned for hours at Tsushima and kept firing with her last gun. The wounded admiral had been taken off before.
 de Das Flaggschiff von Admiral Roschestwenski war in sieben Monaten aus der Ostsee um Afrika gekommen. Bei Tsushima brannte es stundenlang und feuerte mit dem letzten Geschütz weiter. Der verwundete Admiral war vorher von Bord geholt worden.
+unsure all
 
 = battle:aurora-1905
 built 1900 | Saint Petersburg | Sankt Petersburg
 fate Museum ship in Saint Petersburg | Museumsschiff in Sankt Petersburg
-en The cruiser escaped from Tsushima to Manila. On 7 November 1917 her blank shot gave the sign for the attack on the Winter Palace in Petrograd.
-de Der Kreuzer entkam von Tsushima nach Manila. Am 7. November 1917 gab ihr Blindschuss in Petrograd das Zeichen zum Angriff auf den Winterpalast.
+en The cruiser escaped from Tsushima to Manila. On 7 November 1917 a blank shot from her is said to have given the sign for the attack on the Winter Palace in Petrograd. Historians doubt it.
+de Der Kreuzer entkam von Tsushima nach Manila. Am 7. November 1917 soll ein Blindschuss von ihr in Petrograd das Zeichen zum Angriff auf den Winterpalast gegeben haben. Historiker bezweifeln das.
 
 = battle:scharnhorst
 built 1906 | Hamburg, Blohm & Voss | Hamburg, Blohm & Voss
@@ -1280,8 +1318,8 @@ de In der Skagerrakschlacht trafen die Seydlitz mehr als zwanzig schwere Granate
 
 = battle:warspite-1916
 built 1913 | Devonport | Devonport
-en Her rudder jammed at Jutland and she turned two full circles under German fire. She later fought at Narvik, Matapan and off Normandy and became the most decorated ship of the Royal Navy.
-de In der Skagerrakschlacht klemmte ihr Ruder, und sie drehte zwei volle Kreise im deutschen Feuer. Später kämpfte sie bei Narvik, Matapan und vor der Normandie und wurde das am häufigsten ausgezeichnete Schiff der Royal Navy.
+en Her rudder jammed at Jutland and she turned two full circles under German fire. She later fought at Narvik, Matapan and off Normandy.
+de In der Skagerrakschlacht klemmte ihr Ruder, und sie drehte zwei volle Kreise im deutschen Feuer. Später kämpfte sie bei Narvik, Matapan und vor der Normandie.
 
 = battle:admiral-graf-spee
 built 1934 | Wilhelmshaven | Wilhelmshaven
@@ -1314,12 +1352,14 @@ rig Turbines, 27 knots. Nine 46 cm guns, the largest ever put on a ship | Turbin
 fate Sunk by American aircraft on 7 April 1945 with about 3,000 men | Am 7. April 1945 von amerikanischen Flugzeugen mit etwa 3000 Mann versenkt
 en The Yamato and her sister Musashi were the largest battleships ever built. Off Samar in October 1944 she fired on enemy ships for the only time. In April 1945 she was sent to Okinawa without enough air cover and never arrived.
 de Die Yamato und ihre Schwester Musashi waren die größten Schlachtschiffe aller Zeiten. Vor Samar feuerte sie im Oktober 1944 das einzige Mal auf feindliche Schiffe. Im April 1945 schickte man sie ohne Schutz aus der Luft nach Okinawa, wo sie nie ankam.
+unsure all
 
 = battle:musashi
 built 1940 | Nagasaki, Mitsubishi | Nagasaki, Mitsubishi
 fate Sunk in the Sibuyan Sea on 24 October 1944. Wreck found in 2015 | Am 24. Oktober 1944 in der Sibuyansee gesunken. Wrack 2015 gefunden
 en American aircraft hit her with some 19 torpedoes and 17 bombs before she sank. About a thousand of her 2,400 men died.
 de Amerikanische Flugzeuge trafen sie mit rund 19 Torpedos und 17 Bomben, bevor sie sank. Etwa tausend der 2400 Mann starben.
+unsure all
 
 = battle:johnston
 built 1943 | Seattle | Seattle

@@ -403,7 +403,7 @@ New Netherland trade|Handel mit Neu-Niederland|N|t|1624|1664|4.6,53 2,51.3 -6,48
 # Journeys of Discovering the World, by power. The map draws them in the colour of the empire.
 journeys='''
 P cadamosto cao dias covilha gama cabral vespucci-2 alvares barreto teixeira
-S columbus columbus-2 columbus-3 columbus-4 vespucci ponce balboa magellan cortes cortes-honduras cortes-california estevanico pizarro-1524 pizarro-1526 pizarro quesada desoto coronado orellana cabrillo urdaneta mendana quiros portola anza malaspina
+S columbus columbus-2 columbus-3 columbus-4 vespucci bastidas ponce balboa magellan cortes cortes-honduras cortes-california estevanico pizarro-1524 pizarro-1526 pizarro bastidas-1525 heredia belalcazar quesada federmann robledo dorado-1541 quesada-1569 desoto coronado orellana cabrillo urdaneta mendana quiros portola anza malaspina
 N barentsz houtman noort hudson-1609 lemaire hartog tasman merian vlamingh roggeveen
 '''
 

@@ -17,6 +17,11 @@ import {packMaps} from './tv-maps.mjs'
 import {packCities} from './tv-cities.mjs'
 import {packSea} from './tv-sea.mjs'
 import {KEEL,SHIP,keel,vesselFor,vessels} from '../src/ships.js'
+import {specials as shipSpecials} from '../src/shipSpecials.js'
+import * as sheets from '../src/resolution/draw.js'
+import {check,fx,recorded,spars} from '../src/resolution/plan.js'
+import * as resolution from '../src/resolution/texts.js'
+import {ateliers} from '../src/ateliers/index.js'
 
 const out=process.argv[2]
 if(!out)throw Error('Missing TV resources directory')
@@ -73,7 +78,7 @@ await copy('atlas-core.json')
 await copy('history/introductions.json','introductions.json')
 await mkdir(out+'/genealogy/portraits',{recursive:true})
 for(const file of await readdir('public/genealogy/portraits'))await copy('genealogy/portraits/'+file)
-const others=['earth','research','battles','history','atlas-detail','start','icons','inventions']
+const others=['earth','research','battles','history','atlas-detail','start','icons','inventions','ships']
 for(const {name} of (await readdir('public',{withFileTypes:true})).filter(f=>f.isDirectory()&&!others.includes(f.name))){
   await mkdir(out+'/'+name,{recursive:true})
   for(const entry of await readdir('public/'+name,{withFileTypes:true})){
@@ -81,7 +86,12 @@ for(const {name} of (await readdir('public',{withFileTypes:true})).filter(f=>f.i
     // The finer railways and the pictures of art and music lie one folder deeper.
     if(['railways','art'].includes(name)&&entry.isDirectory()){
       await mkdir(out+'/'+name+'/'+entry.name,{recursive:true})
-      for(const file of await readdir('public/'+name+'/'+entry.name))await copy(name+'/'+entry.name+'/'+file)
+      // The studios of the painters lie one folder deeper.
+      for(const file of await readdir('public/'+name+'/'+entry.name,{recursive:true,withFileTypes:true}))if(file.isFile()){
+        const at=file.parentPath.slice('public/'.length)
+        await mkdir(out+'/'+at,{recursive:true})
+        await copy(at+'/'+file.name)
+      }
     }
   }
 }
@@ -205,6 +215,84 @@ const known=new Map(rows.map((r,i)=>[r[0]+r[9],i+1])),browse=await load('public/
     pieces:pieces.map(p=>common(p,p.by))
   })
 }
+// The register of ships, with the words that src/shipRegister.js puts together for the page of a ship.
+{
+  const source=await readFile('src/shipRegister.js','utf8'),names=source.match(/^const periods=\[[\s\S]*?(?=^export const known)/m)
+  if(!names)throw Error('Names of the ships register not found as expected')
+  const {periods,kinds,countries}=Function(names[0]+'return {periods,kinds,countries}')(),{ships,battles:sources}=await load('public/ships/details.json')
+  const both=run=>[0,1].map(run),{voyages}=await load(out+'/atlas.json'),
+    // The event whose card plays the days of a ship.
+    hourly=year=>{const words=new RegExp(voyages.find(v=>v.year===year)?.words||'^$');return rows.findIndex(r=>r[0]===year&&words.test(r[9]))+1},number=(n,de)=>n.toLocaleString(de?'de':'en'),metres=(n,de)=>number(Math.round(n*10)/10,de),pair=v=>v||undefined
+  await mkdir(out+'/ships',{recursive:true})
+  for(const file of await readdir('public/ships/models'))await copy('ships/models/'+file,'ships/'+file)
+  await save('ships/register',{
+    periods:periods.map(([id,from,to,name])=>({id,from,to,name})),
+    kinds:Object.entries(kinds).map(([id,n])=>({id,name:n.slice(0,2),one:n.slice(2)})),
+    countries:Object.entries(countries).map(([id,name])=>({id,name})),
+    ships:(await load('public/ships/index.json')).map(({id,n,c,k,y,z,p,g,t,m})=>{
+      const d=ships[id],days=d.days&&hourly(parseInt(d.days[0].split('event=')[1]))
+      if(d.days&&!days)throw Error('No event for '+d.days[0])
+      return {id,name:n,country:c,kind:k,from:y,to:z,model:p,guns:g,common:t?true:undefined,men:m,type:d.type,story:d.story,about:d.kind,
+        built:d.built&&both(de=>[/^\d+$/.test(d.built[0])?String(d.built[0]):'',d.built[1+de]].filter(Boolean).join(', ')),
+        size:d.size&&both(de=>`${metres(d.size[0],de)} m ${de?'lang':'long'}, ${metres(d.size[1],de)} m ${de?'breit':'wide'}`+(d.rough?[' (estimated)',' (geschätzt)'][de]:'')),
+        rig:d.rig,crew:d.crew,fate:d.fate,look:d.look,voyager:d.model.model==='voyage'||undefined,steel:d.steel,link:d.link,
+        days:days&&{event:days,name:d.days.slice(1)},
+        voyages:d.voyages?.map(([route,,years,people,en,de])=>({id:route,years:[years,years.replace('BCE','v. Chr.').replace('c. ','ca. ')],people,text:[en,de]})),
+        battles:d.battles?.map(([id,...rest])=>{
+          if(t)return {id,count:rest[0]}
+          const [leader,guns,losses,split,fate]=rest
+          return {id,leader:pair(leader),guns:pair(guns),fate:pair(fate),losses:split?both(de=>[['killed','Tote'],['wounded','Verwundete']].map((w,i)=>split[i]==null?'':number(split[i],de)+' '+w[de]).filter(Boolean).join(', ')):
+            Array.isArray(losses)?losses:losses?both(de=>number(losses,de)+[' casualties',' Verluste'][de]):undefined}
+        }),
+        sources:[...new Set([...(d.see||[]).map(s=>s[0]),...d.data?['Wikidata '+d.data+' (CC0)']:[],...(d.battles||[]).flatMap(([id])=>sources[id]).map(s=>s[0])])]}
+    })
+  })
+}
+// Painters at work. TV/EaselPicture.swift and TV/AtelierTV.swift do for the app what src/painting.js, studio.js and atelier.js do.
+{
+  const stories=[],pair=v=>Array.isArray(v)?v:[v,v]
+  for(const [id,read] of Object.entries(ateliers)){
+    const {steps,layers,oval,...story}=await read()
+    if(story.line&&!/^#\w{6}$/.test(story.line))throw Error('Unknown colour of the outline of '+id)
+    stories.push({id,...story,grey:story.grey||30,
+      oval:oval&&Object.fromEntries(Object.entries(oval).map(([name,o])=>[name,Array.isArray(o[0])?o:[o]])),
+      steps:steps.map(({view,year,map,colours,spots,...step})=>({...step,year:pair(year),near:step.near??150,...typeof view==='string'?{place:view}:{cut:view},map:map==='fit'?undefined:map,
+        spots:spots.map(({at,name})=>({at,name})),colours:colours.map(([tone,...name])=>({tone,name:[name[0],name[1]??name[0]]})),
+        layers:layers[step.paint]?.map(([part,look,r,share])=>({part,look,r,share}))||[]})),
+      towns:story.towns?.map(([lon,lat,en,de=en])=>({at:[lon,lat],name:[en,de]}))})
+  }
+  await save('art/ateliers',stories)
+}
+// Cook's Resolution in detail. The app draws the sheets itself, see src/tv/sheet.js, and has the words from here.
+{
+  const {parts,proofs,sources,notes,story,doubts,nameYards}=resolution,{cross,crossReach}=sheets,source=await readFile('src/resolution.js','utf8')
+  nameYards(spars)
+  const part=(pattern,...names)=>{
+    const found=source.match(pattern)
+    if(!found)throw Error('Words of src/resolution.js not found as expected: '+pattern)
+    return (...values)=>Function(...names,'return '+found[1])(...values)
+  }
+  const said=[...source.matchAll(/t\((\['(?:[^'\\]|\\.)*','(?:[^'\\]|\\.)*'\])\)/g)].map(m=>Function('return '+m[1])())
+  const say=start=>said.find(([en])=>en.startsWith(start))||(()=>{throw Error('Not found in src/resolution.js: '+start)})()
+  const got=check(),number=(v,d,de)=>v.toLocaleString(de?'de':'en',{minimumFractionDigits:d,maximumFractionDigits:d}),both=run=>[0,1].map(run)
+  const rows=part(/const rows=(\[\[.*\]\])\n/,'recorded','got')(recorded,got),off=(is,was)=>both(de=>number(Math.abs(is-was)/was*100,1,de)+' %')
+  const draw={side:sheets.side,long:sheets.long,upper:sheets.deckUpper,gun:sheets.deckGun,lower:sheets.deckLower,hold:sheets.deckHold,ends:sheets.ends}
+  const ids=svg=>new Set([...svg.matchAll(/data-part="(\w+)"/g)].map(m=>m[1])),seen=banks=>{
+    const on=Object.entries(draw).map(([name,make])=>[name,ids(make({banks}))])
+    return id=>[...on.filter(([,set])=>set.has(id)).map(([name])=>name),...parts[id].cut!=null&&ids(cross(parts[id].cut,{banks})).has(id)?['cross']:[]]
+  },sailing=seen(false),spring=seen(true),{title,text,cover}=shipSpecials.resolution
+  await copy(cover.slice(2),'ships/resolution-cover.webp')
+  await save('ships/resolution',{title,text,kicker:say('Special'),intro:say('James Cook wrote'),
+    facts:part(/'resFacts',\.\.\.(\[\[.*?\]\])\.map/)().map(([name,value])=>({name,value})),
+    sheets:Object.entries(resolution.sheets).map(([id,name])=>({id,name,note:notes[id]})),
+    proofs:Object.entries(proofs).map(([id,name])=>({id,name})),
+    parts:Object.entries(parts).map(([id,p])=>({id,name:p.name,text:p.text,proof:p.proof,cut:p.cut,sources:p.from.map(k=>sources[k].slice(0,2)),sailing:sailing(id),spring:spring(id)})),
+    reach:crossReach,places:part(/t\((\[\[fx\(440\).*?\])\.find/,'fx')(fx).map(([to,...name])=>({to,name})),
+    checked:say('The figures stand'),
+    rows:[...rows.map(([name,old,was,is])=>({name,written:both(de=>de?old.replace('ft','Fuß').replace('in','Zoll'):old),drawn:both(de=>`${number(is,1,de)} ${de?'Fuß':'ft'} (${number(is*.3048,2,de)} m)`),off:off(is,was)})),
+      {name:say('Tonnage by'),written:['462','462'],drawn:both(de=>number(got.tons,0,de)),off:off(got.tons,462)}],
+    doubts,story:story.map(([year,name,text])=>({year,name,text})),sources:Object.values(sources).map(s=>s.slice(0,2)),plans:say('The four plans are')})
+}
 // The family trees: the data, the layout of the website as a plain script and the colours of the houses.
 const trees=await readFile('src/familyTree.js','utf8'),tones=(await readFile('src/genealogy.js','utf8')).match(/^const tones=(\[.*\])$/m)
 if(!tones||/^import /m.test(trees))throw Error('Family trees not found as expected')
@@ -290,7 +378,8 @@ await save('inventions',{subjects:browse.subjects.map(([id,...name])=>({id,name}
     journeys:journeyGroups.map(({name,tone,rows})=>({name,tone,rows:rows.map(([id,years,en,de=en])=>({id,years,name:[en,de]}))}))})
 }
 await save('studies',[...studies,...registers].map(([r,m])=>({id:r.id,title:r.title,register:m.kind==='register'})))
-for(const id of ['header','history','expeditions','battles','maps','research','genealogy','art','music','weimar','inventions'])await copy('start/'+id+'.webp','start-'+id+'.webp')
+for(const id of ['header','history','expeditions','battles','maps','research','genealogy','art','music','weimar','inventions','ships'])await copy('start/'+id+'.webp','start-'+id+'.webp')
+await copy('start/atelier-friedrich-3.webp','start-atelier.webp')
 await save('symbols',{
   categories:Object.entries(colors).map(([id,color])=>({id,title:pair(id),color,shape:pictograms[id]})),
   periods:Object.entries(periods).map(([id,[,,color]])=>({id,title:pair(id),color}))
@@ -413,7 +502,7 @@ for(const {id} of battles){
   })
 }
 
-await packSea(out,atSea)
+await packSea(out,atSea,null,await load('public/ships/models.json'))
 await packCities(out)
 
 // Research questions. The web figures are plain SVG, reduced here to shapes the TV can draw.

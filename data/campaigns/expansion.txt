@@ -42,8 +42,6 @@ S a 1529-1531 | Nuño de Guzmán to Nueva Galicia | Nuño de Guzmán nach Neugal
 S a 1527-1546 | The Montejos in Yucatán | Die Montejos in Yucatán | 1527–1546 | 1527–1546 | Campeche -90.53,19.85; Mérida -89.62,20.97; ChichénItzá -88.57,20.68; Valladolid -88.20,20.69
 
 = andes | 1524-1572 | -73,-16,4.6 | 1524–72 The Andes and Chile | 1524–72 Die Anden und Chile
-S a 1534 | Belalcázar to Quito | Belalcázar nach Quito | 1534 | 1534 | Piura -80.63,-5.19; Tomebamba -79.00,-2.90; Riobamba -78.65,-1.67; Quito -78.51,-0.22
-S a 1536-1538 | Belalcázar to Popayán and Bogotá | Belalcázar nach Popayán und Bogotá | 1536–1539 | 1536–1539 | Quito -78.51,-0.22; Pasto -77.28,1.21; Popayán -76.61,2.44; Cali -76.53,3.45; Neiva -75.28,2.93; Bogotá -74.08,4.60
 S a 1535-1537 | Almagro to Chile | Almagro nach Chile | July 1535–1537 | Juli 1535–1537 | Cusco -71.98,-13.52; Titicaca -69.3,-17.2; Tupiza -65.72,-21.44; Salta -65.41,-24.79; Copiapó -70.33,-27.37; Aconcagua -70.7,-32.8
 S r 1536-1537 | Almagro’s return through the desert | Almagros Rückweg durch die Wüste | 1536–1537 | 1536–1537 | Aconcagua -70.7,-32.8; Copiapó -70.33,-27.37; Atacama -68.2,-22.91; Arequipa -71.54,-16.40; Cusco -71.98,-13.52
 S a 1540-1553 | Valdivia to Chile | Valdivia nach Chile | 1540–1553 | 1540–1553 | Cusco -71.98,-13.52; Arequipa -71.54,-16.40; Tacna -70.25,-18.01; Atacama -68.2,-22.91; Copiapó -70.33,-27.37; Santiago -70.65,-33.44; Concepción -73.03,-36.74; Tucapel -73.32,-37.62

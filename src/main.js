@@ -126,6 +126,10 @@ const openers={
     if(query(link).has('event'))return atlas.openEvent(query(link).get('event'))
     const wall=['inventions','inventors','fairs','specials'].find(id=>query(link).has(id))
     if(wall)return atlas.openGallery(wall,query(link).get(wall))
+    if(query(link).has('orders')){
+      pick('historyArea','ú')
+      return (await import('./ordersMap.js')).openOverview(query(link).get('orders')||'cards')
+    }
     if(query(link).has('years'))return atlas.openYears(area,...query(link).get('years').split('-').map(Number),query(link).get('at'))
     if(area){
       $('historySearch').value=words||''
