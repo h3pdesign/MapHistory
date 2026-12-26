@@ -69,6 +69,7 @@ export const vessels={
   englishcarrack:['English ship of the 16th century','Englisches Schiff des 16. Jahrhunderts',carrack({sign:flags.england,colour:'#77491f',bands:[[4,3,'#1f5a3a'],[10,3,'#f0ead8']]})],
   galleon:['Spanish galleon','Spanische Galeone',galleon({mark:spain,sign:flags.burgundy,colour:'#6d4222'})],
   goldenhind:['Golden Hind','Golden Hind',galleon({sign:flags.england,colour:'#8a5a30',bands:[[2,5,'#c8302a'],[7,5,'#e8bf45'],[14,2,'#2a1a10']]})],
+  vasa:['Vasa','Vasa',galleon({sign:flags.sweden,colour:'#7a4526',bands:[[2,7,'#b5322c'],[9,2,'#e0b545'],[12,3,'#b5322c']],ports:11})],
   bautista:['San Juan Bautista','San Juan Bautista',galleon({sign:flags.burgundy,colour:'#5f3a20',bands:[[2,4,'#d6a03a'],[8,4,'#8f2a20']]})],
   gabriel:['Gabriel','Gabriel',small('#7a4a26',[{x:78,top:34,wide:50,lateen:true},{x:122,top:24,wide:52,square:2}],flags.england,{jibs:0})],
   halvemaen:['Halve Maen','Halve Maen',galleon({sign:flags.dutch,colour:'#a8743a',bands:[[2,5,'#2f7a4a'],[7,4,'#e8bf45'],[12,4,'#c8302a']],ports:4})],

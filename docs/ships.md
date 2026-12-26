@@ -4,7 +4,7 @@ The [ships register](https://h3pdesign.github.io/MapHistory/#ships) shows every 
 
 ## Contents and limits
 
-- 3,608 entries. 109 of them are types: ships whose name is not known, or that go by their captain or city in the battles, share one page for each type and navy.
+- 3,609 entries. 109 of them are types: ships whose name is not known, or that go by their captain or city in the battles, share one page for each type and navy.
 - A ship that fought in several battles has one page. Same name, same navy and a similar number of guns within 30 years count as the same ship, unless she was lost before. Known exceptions stand in [ships.txt](../data/ships.txt) in the lines with `!`. Other mistakes of this kind are possible, above all in the 17th century.
 - About 150 ships have a story written for the register. The others show what the battle says about them and a text on their type.
 - Launch year, yard and some sizes of 302 ships of the battles come from [Wikidata](https://www.wikidata.org/) (CC0) in [ship-facts.txt](../data/ship-facts.txt). Only ships with one entry that fits name, navy and time were taken. Each page links its entry. The other facts of a battle come from the sources of [that battle](battles.md).
@@ -126,6 +126,15 @@ A ship has a folder there with four files:
 - Two states: under sail in 1893, and frozen in the ice in 1894 with the funnel lowered, the rudder hoisted and the windmill set up.
 - `sink` gives the depth of a keel that lies deeper aft, `ownRig` replaces single ropes, `deadwood` and `rudder.own` replace those parts, `flat` marks a band that is only paint.
 - Not certain: top of the fore mast (in the fold of the book), colours (from black and white photographs), form of the windmill, places of the small boats, contents of the rooms, flag with or without the mark of the union.
+
+### Vasa
+
+- Measured on the survey drawings of the raised ship printed in a [thesis of 2014](https://www.diva-portal.org/smash/get/diva2:757931/FULLTEXT01.pdf) (pages 62 to 67): lengthwise section, plan of the hold, main section of 1962, twelve sections of the hold. Rig after [Sam Svensson](https://digitaltmuseum.se/011024643967/ritning). They are linked, not copied.
+- Unit is the Swedish foot of 0.2969 m, x runs from the sternpost. The scan is stretched in height by about 4.6 percent, so both directions have a scale of their own.
+- Two states: ready for sea in August 1628, and the brown ship of the museum with lower masts only.
+- [carving.js](../src/shipyard/vasa/carving.js) draws lions, warriors, galleries and the stern, after photographs of the painted model. `round` on a battery gives round ports, `metal` guns of bronze, `tones` the colours of the body plan.
+- She sailed no journey and fought no battle of the atlas, so her entry in ships.txt names the year 1628 itself.
+- Not certain: shape above the hold away from the main section, ports in the middle of the ship, upper masts, shades, use of the rooms in hold and orlop, gratings, flags.
 
 ## The Bismarck
 
