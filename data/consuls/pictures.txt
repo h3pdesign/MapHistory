@@ -1,0 +1,64 @@
+# Pictures of consuls: Wikidata number or key | file on Commons | caption en | caption de | face as in data/lineages, if needed
+Q1541 | Bust of Cicero (1st-cent. BC) - Palazzo Nuovo - Musei Capitolini - Rome 2016.jpg | Bust from the 1st century, Capitoline Museums | Büste aus dem 1. Jahrhundert, Kapitolinische Museen
+Q2253 | Escipión africano.JPG | Ancient head, by tradition called Scipio | Antiker Kopf, der traditionell Scipio genannt wird
+Q105452 | Marcus Aemilius Lepidus (Musei Vaticani) replica in Pushkin museum 01 by shakko.jpg | Cast of an ancient bust taken for Lepidus | Abguss einer antiken Büste, die für Lepidus gehalten wird
+Q125414 | Pompey the Great.jpg | Ancient bust | Antike Büste
+Q175121 | Late Roman Republic bust in the Glyptothek, Copenhagen.jpg | Ancient bust, taken for Crassus | Antike Büste, die für Crassus gehalten wird
+Q177975 | Bust of Marius (GL 319) - Glyptothek - Munich - Germany 2017.jpg | Ancient bust, called Marius | Antike Büste, Marius genannt
+Q180081 | Patrizio Torlonia.jpg | Ancient portrait of an old Roman, often called Cato | Antikes Bildnis eines alten Römers, oft Cato genannt
+Q311879 | Herodes Atticus Louvre Ma1164 n2.jpg | Ancient bust | Antike Büste | credit: Marie-Lan Nguyen
+Q313066 | Pseudo-Corbulo Musei Capitolini MC561.jpg | Ancient bust, once taken for Corbulo | Antike Büste, die früher für Corbulo gehalten wurde | credit: Marie-Lan Nguyen
+Q360920 | EB1911 Roman Art - Domitius Ahenobarbus.jpg | Ancient bust, the name is not certain | Antike Büste, der Name ist nicht gesichert
+Q365840 | Statue della famiglia giulio claudia, dal foro di veleia, 14-54 dc ca., lucio calpurnio pisone.jpg | Ancient statue | Antike Statue | 0.48 0.19 0.36
+Q435167 | Bust of Plancus IMG 9753.jpg | Ancient bust, taken for Plancus | Antike Büste, die für Plancus gehalten wird | credit: Rama
+Q483783 | Q. Pompeius Rufus, denarius, 54 BC, RRC 434-1 (Sulla only).jpg | Coin struck by his grandson, with his portrait | Münze seines Enkels mit seinem Bildnis
+Q606409 | Statue of T. Claudius Atticus, father of Herodes Atticus, from the Nymphaeum of Herodes Atticus at Olympia, dating from between 149 and 153 AD (posthumous), Olympia Archaeological Museum, Greece (14007019955).jpg | Statue without its head, from the fountain of Herodes Atticus at Olympia | Statue ohne Kopf, vom Brunnen des Herodes Atticus in Olympia | 0.5 0.55 0.95
+Q675452 | Bust of Titus Caesernius Statianus (GL 534) - Glyptothek - Munich - Germany 2017.jpg | Ancient bust | Antike Büste
+Q709811 | L Calpurnius Piso Pontifex MAN Napoli Inv5601.jpg | Ancient portrait, identified as him | Antikes Bildnis, das für ihn gehalten wird | credit: Marie-Lan Nguyen
+Q947550 | Bust of the consul Gaius Fulvius Plautianus at Museo Pio-Clementino.jpg | Ancient bust | Antike Büste
+Q947726 | Ritratto di pompeiano, generale e genero di marco aurelio, 170-180 dc ca.jpg | Ancient portrait, identified as him | Antikes Bildnis, das für ihn gehalten wird
+Q1234508 | Busto de Lucio Julio Urso Serviano.jpg | Ancient portrait, identified as him | Antikes Bildnis, das für ihn gehalten wird
+Q1234657 | Gaius Asinius Pollio.jpg | Ancient portrait, identified as him | Antikes Bildnis, das für ihn gehalten wird
+Q1525772 | Lucius Cornelius Pusio.jpg | Ancient bust | Antike Büste
+Q312306 | Denarius Publius Cornelius Lentulus Marcellinus 3 Obverse.png | Coin of about 50 BCE with his portrait | Münze von etwa 50 v. Chr. mit seinem Bildnis
+Q318803 | Lucius Antonius.jpg | Coin with his portrait | Münze mit seinem Bildnis
+Q349222 | Tito Quinzio Flaminino.png | Gold coin struck in Greece with his portrait | In Griechenland geprägte Goldmünze mit seinem Bildnis
+Q351491 | L vitellius cens.jpg | Coin of his son, the emperor Vitellius, that shows him as censor | Münze seines Sohnes, des Kaisers Vitellius, die ihn als Zensor zeigt
+Q443147 | Valerius Romulus.jpg | Coin with his portrait | Münze mit seinem Bildnis | 0.25 0.24 0.49
+Q445752 | Repubblica, cn. domitius aenobabus, aureo, 41 a.c..JPG | Coin struck by his family; whose portrait it shows is not certain | Münze seiner Familie; wen das Bildnis zeigt, ist nicht gesichert
+Q1274785 | Cngcaldus10700646.jpg | Coin of his family, struck later, with his portrait | Später geprägte Münze seiner Familie mit seinem Bildnis | 0.25 0.24 0.49
+Q1385205 | Dupondius Byzacium Achulla 002 Reverse.PNG | Coin with his portrait | Münze mit seinem Bildnis | credit: Classical Numismatic Group, www.cngcoins.com
+Q1399121 | Pompeia 4 85000816.jpg | Coin of his family, struck later, with his portrait | Später geprägte Münze seiner Familie mit seinem Bildnis | 0.25 0.24 0.49
+Q214765 | Dupondius Byzacium Achulla 001.jpg | Coin from Achulla in Africa with his portrait | Münze aus Achulla in Africa mit seinem Bildnis | credit: Classical Numismatic Group, www.cngcoins.com | 0.75 0.24 0.49
+Q223440 | M. Junius Brutus, denarius, 54 BC, RRC 433-2 (obverse L. Junius).jpg | Coin of his descendant Marcus Brutus, 54 BCE, with a portrait imagined later | Münze seines Nachkommen Marcus Brutus, 54 v. Chr., mit einem später erdachten Bildnis | 0.5 0.46 0.92
+Q105105 | Theoderic Quarter Siliqua 80000847.jpg | Silver coin with the monogram of Theodoric | Silbermünze mit dem Monogramm Theoderichs | 0.75 0.24 0.49
+Q309845 | As Libius Severus-Ricimer MonogramRIC 2716.jpg | Coin of Emperor Libius Severus with a monogram read as Ricimer | Münze des Kaisers Libius Severus mit einem Monogramm, das als Ricimer gelesen wird | credit: Classical Numismatic Group, www.cngcoins.com | 0.75 0.24 0.49
+Q174943 | Meister von San Vitale in Ravenna 013.jpg | Mosaic in San Vitale, Ravenna: the bearded man beside Justinian is taken for Belisarius | Mosaik in San Vitale in Ravenna: Der bärtige Mann neben Justinian gilt als Belisar
+Q355720 | Symmacho portrait terrestre, British Museum.jpg | Ivory of about 402, perhaps showing Symmachus as a god | Elfenbein um 402, vielleicht Symmachus als Gott
+Q361276 | Piatto di ardaburio, argento fuso, 434 d.c. (found in 1769) 03.JPG | Silver plate of 434 with Aspar and his son Ardabur | Silberteller von 434 mit Aspar und seinem Sohn Ardabur | 0.4 0.52 0.36
+Q1281374 | Piatto di ardaburio, argento fuso, 434 d.c. (found in 1769) 03.JPG | Silver plate of 434 with Aspar and his son Ardabur | Silberteller von 434 mit Aspar und seinem Sohn Ardabur | 0.79 0.74 0.24
+Q546433 | AlbinusBasilius.jpg | Ivory diptych of his consulship | Elfenbeindiptychon zu seinem Konsulat
+Q653213 | Dittico consolare di giustino, costantinopoli, 540.JPG | Ivory diptych of his consulship | Elfenbeindiptychon zu seinem Konsulat
+Q1394038 | Flavius Felix 00.JPG | Ivory diptych of his consulship | Elfenbeindiptychon zu seinem Konsulat | credit: Clio20
+Q3627552 | Book cover of a lectionary, Stiftskirche St. Martin, ivory perhaps from Arles, 449 AD, surround from Luttich, c. 1270, ivory, gilt copper - Hessisches Landesmuseum Darmstadt, Germany - DSC00331.jpg | Ivory of his consulship, on a book cover | Elfenbein zu seinem Konsulat, auf einem Buchdeckel
+Q646191 | 0 'Processus consularis' - Opus sectile - Pal Massimo.JPG | Inlaid marble picture of his procession as consul | Marmorbild seines Aufzugs als Konsul
+Q682680 | Colonna traiana, traiano a colloquio con un generale (forse Lucio Licinio Sura).jpg | Trajan’s Column: the emperor with a general, perhaps Sura | Trajanssäule: der Kaiser mit einem Feldherrn, vielleicht Sura
+Q1174032 | Flavius Achilius Sividius 02.JPG | Silver plate, perhaps from his time as consul | Silberplatte, vielleicht aus seiner Zeit als Konsul | credit: Clio20
+Q2280783 | Consular diptych Probus 406.jpg | His ivory diptych, showing Emperor Honorius | Sein Elfenbeindiptychon mit Kaiser Honorius
+Q374630 | Lucius Cornelius Scipio Barbatus Tomb.jpg | His sarcophagus in the Vatican | Sein Sarkophag im Vatikan
+Q721703 | Diptych Rufus Gennadius Probus Orestes VandA 139-1866.jpg | Ivory diptych of his consulship | Elfenbeindiptychon zu seinem Konsulat | credit: Marie-Lan Nguyen | 0.5 0.55 0.95
+Q51380 | Gaius Cassius Longinus and Lentulus Spinther. 42 BC. AR Denarius.jpg | Coin struck in his name, not his portrait | In seinem Namen geprägte Münze, nicht sein Bildnis | credit: Classical Numismatic Group, www.cngcoins.com | 0.75 0.24 0.49
+Q251964 | L. Marcius Philippus.jpg | Coin struck in his name, not his portrait | In seinem Namen geprägte Münze, nicht sein Bildnis | 0.25 0.24 0.49
+Q302813 | SextusJuliusCaesar CNG.jpg | Coin struck in his name, not his portrait | In seinem Namen geprägte Münze, nicht sein Bildnis | 0.25 0.24 0.49
+Q315456 | Aulus Gabinius.jpg | Coin struck in his name, not his portrait | In seinem Namen geprägte Münze, nicht sein Bildnis | 0.25 0.27 0.5
+Q316825 | Silver denarius of Metellus Scipio 47 46 BCE.jpg | Coin struck in his name, not his portrait | In seinem Namen geprägte Münze, nicht sein Bildnis
+Q354990 | Aulus Hirtius aureus Gallica 14824 revers.jpg | Coin struck in his name, not his portrait | In seinem Namen geprägte Münze, nicht sein Bildnis
+Q383846 | Syd 1358.jpg | Coin struck in his name, not his portrait | In seinem Namen geprägte Münze, nicht sein Bildnis | 0.25 0.24 0.49
+Q705416 | Gaius Sosius.jpg | Coin struck in his name, not his portrait | In seinem Namen geprägte Münze, nicht sein Bildnis | 0.25 0.24 0.49
+Q714670 | C. Cato, Denarius, 123 BC, RRC 274-1.jpg | Coin struck in his name, not his portrait | In seinem Namen geprägte Münze, nicht sein Bildnis | 0.25 0.24 0.49
+Q721788 | Cornelia 55 620694.jpg | Coin struck in his name, not his portrait | In seinem Namen geprägte Münze, nicht sein Bildnis | 0.25 0.24 0.49
+Q725696 | Domitia 1 1960202.jpg | Coin struck in his name, not his portrait | In seinem Namen geprägte Münze, nicht sein Bildnis | 0.25 0.24 0.49
+Q952904 | Roma, denario di manius aquililius, 109-108 ac ca.JPG | Coin struck in his name, not his portrait | In seinem Namen geprägte Münze, nicht sein Bildnis
+Q1365491 | Acilius Balbus Denarius 125 BC.jpg | Coin struck in his name, not his portrait | In seinem Namen geprägte Münze, nicht sein Bildnis | 0.25 0.24 0.49
+magnus518 | CdM, dittico di magno, 518, avorio.JPG | Ivory diptych of his consulship | Elfenbeindiptychon zu seinem Konsulat
+anastasius517 | Consular diptych Anastasius 517.jpg | Ivory diptych of his consulship | Elfenbeindiptychon zu seinem Konsulat

@@ -1,0 +1,55 @@
+# Journeys of the Enlightenment. The format is described in scripts/campaigns.py.
+# Stations are places named in the sources of data/enlightenment.txt. The lines between them are schematic.
+title | Journeys | Reisen
+side A | #b0391c | German Aufklärung | Deutsche Aufklärung
+side F | #2c4f9e | French philosophes | Französische Philosophen
+side B | #1f6f6a | Britain | Britannien
+side R | #7b3b96 | Scholars of the North and Italy | Gelehrte des Nordens und Italiens
+side M | #a0567c | America | Amerika
+
+= voltaire1726 | 1726-1728 | 1,50.2,60 | 1726 Voltaire to England | 1726 Voltaire nach England
+F j 1726 | Voltaire to Calais | Voltaire nach Calais | May 1726 | Mai 1726 | Paris 2.337,48.857; Calais 1.855,50.955
+F s 1726 | Voltaire across the Channel to London | Voltaire über den Kanal nach London | May 1726 | Mai 1726 | Calais 1.88,50.99; Channel 1.5,51.2; North Foreland 1.52,51.42; Nore 0.8,51.49; London 0.08,51.505
+
+= montesquieu | 1728-1731 | 7,48,14 | 1728 Montesquieu studies Europe | 1728 Montesquieu studiert Europa
+F j 1728-1729 | Montesquieu to Vienna, Italy and Germany | Montesquieu nach Wien, Italien und Deutschland | April 1728–autumn 1729 | April 1728–Herbst 1729 | Paris 2.337,48.857; Strasbourg 7.75,48.581; Regensburg 12.1,49.017; Vienna 16.367,48.208; Graz 15.44,47.07; Venice 12.335,45.437; Milan 9.19,45.465; Turin 7.686,45.07; Genoa 8.94,44.41; Florence 11.255,43.77; Rome 12.483,41.895; Naples 14.255,40.847; Rome 12.483,41.895; Bologna 11.343,44.494; Innsbruck 11.4,47.268; Munich 11.576,48.137; Frankfurt 8.682,50.111; Hanover 9.735,52.372; Amsterdam 4.895,52.372; The Hague 4.3,52.08
+F s 1729 | Montesquieu to London | Montesquieu nach London | October 1729 | Oktober 1729 | The Hague 4.2,52.1; North Sea 2.8,51.8; Nore 0.8,51.49; London 0.08,51.505
+
+= haller | 1728 | 7.6,46.8,120 | 1728 Haller in the Alps | 1728 Haller in den Alpen
+A j | Haller and Gessner through the Alps | Haller und Gessner durch die Alpen | July–August 1728 | Juli–August 1728 | Basel 7.59,47.557; Biel 7.244,47.137; Neuchâtel 6.93,46.99; Lausanne 6.633,46.52; Bex 7.01,46.25; Sion 7.36,46.23; Leukerbad 7.63,46.38; Gemmi Pass 7.61,46.42; Interlaken 7.86,46.686; Meiringen 8.19,46.73; Engelberg 8.4,46.82; Lucerne 8.31,47.05; Zurich 8.541,47.372
+
+= linnaeus | 1732 | 20,64.5,20 | 1732 Linnaeus in Lapland | 1732 Linné in Lappland
+R j | Linnaeus through Lapland | Linné durch Lappland | May–October 1732 | Mai–Oktober 1732 | Uppsala 17.635,59.858; Gävle 17.14,60.675; Sundsvall 17.31,62.39; Umeå 20.26,63.825; Lycksele 18.67,64.595; Umeå 20.26,63.825; Luleå 22.15,65.585; Jokkmokk 19.82,66.607; Kvikkjokk 17.72,66.95; Rørstad 15.2,67.6
+R r | Linnaeus back round the Gulf of Bothnia | Linné zurück um den Bottnischen Meerbusen | July–October 1732 | Juli–Oktober 1732 | Rørstad 15.2,67.6; Kvikkjokk 17.72,66.95; Luleå 22.15,65.585; Tornio 24.147,65.848; Oulu 25.47,65.01; Vaasa 21.62,63.1; Turku 22.27,60.45
+
+= maupertuis | 1736-1737 | 14,58,8 | 1736 Maupertuis to Lapland | 1736 Maupertuis nach Lappland
+F s 1736 | Maupertuis by ship to Stockholm | Maupertuis zu Schiff nach Stockholm | May 1736 | Mai 1736 | Dunkirk 2.37,51.06; North Sea 5,55; Skagen 10.7,57.9; Kattegat 11.4,56.8; Øresund 12.62,56.05; Drogden 12.7,55.5; Bornholm 14.5,55; Öland 17.4,56.5; Landsort 18,58.65; Stockholm 18.6,59.3
+F j 1736 | Maupertuis up the coast to Tornio | Maupertuis die Küste hinauf nach Tornio | June 1736–June 1737 | Juni 1736–Juni 1737 | Stockholm 18.07,59.325; Uppsala 17.635,59.858; Sundsvall 17.31,62.39; Umeå 20.26,63.825; Luleå 22.15,65.585; Tornio 24.147,65.848; Kittisvaara 23.8,66.8
+
+= voltaire | 1750-1758 | 8.5,50,18 | 1750 Voltaire with the king and back | 1750 Voltaire beim König und zurück
+F j 1750 | Voltaire to Potsdam | Voltaire nach Potsdam | June–July 1750 | Juni–Juli 1750 | Paris 2.337,48.857; Compiègne 2.83,49.418; Cleves 6.14,51.79; Hanover 9.735,52.372; Potsdam 13.038,52.404
+F r 1753-1755 | Voltaire’s flight to Geneva | Voltaires Flucht nach Genf | March 1753–December 1754 | März 1753–Dezember 1754 | Potsdam 13.038,52.404; Leipzig 12.375,51.34; Gotha 10.71,50.95; Kassel 9.492,51.313; Frankfurt 8.682,50.111; Mainz 8.274,49.999; Schwetzingen 8.57,49.38; Strasbourg 7.75,48.581; Colmar 7.36,48.08; Lyon 4.83,45.76; Geneva 6.147,46.204
+
+= winckelmann | 1755 | 12.5,46.5,18 | 1755 Winckelmann to Rome | 1755 Winckelmann nach Rom
+A j | Winckelmann to Rome | Winckelmann nach Rom | September–November 1755 | September–November 1755 | Dresden 13.738,51.051; Regensburg 12.1,49.017; Augsburg 10.9,48.37; Innsbruck 11.4,47.268; Venice 12.335,45.437; Bologna 11.343,44.494; Ancona 13.51,43.616; Rome 12.483,41.895
+
+= rousseau | 1762-1767 | 2.5,49.5,20 | 1762 Rousseau in exile | 1762 Rousseau im Exil
+F j 1762-1765 | Rousseau flees to Switzerland | Rousseau flieht in die Schweiz | June 1762–October 1765 | Juni 1762–Oktober 1765 | Montmorency 2.322,48.989; Dijon 5.04,47.32; Yverdon 6.641,46.779; Môtiers 6.612,46.91; St. Peter’s Island 7.13,47.068; Basel 7.59,47.557; Strasbourg 7.75,48.581
+F j 1765-1766 | Rousseau with Hume to England | Rousseau mit Hume nach England | December 1765–January 1766 | Dezember 1765–Januar 1766 | Strasbourg 7.75,48.581; Paris 2.337,48.857; Calais 1.855,50.955; Dover 1.32,51.13; London -0.12,51.508; Wootton -1.872,53.012
+F r 1767 | Rousseau back to France | Rousseau zurück nach Frankreich | May 1767 | Mai 1767 | Wootton -1.872,53.012; Spalding -0.15,52.79; Dover 1.32,51.13; Calais 1.855,50.955; Amiens 2.3,49.894; Trye 1.76,49.28
+
+= smith | 1764-1766 | 1,49.5,14 | 1764 Adam Smith in France | 1764 Adam Smith in Frankreich
+B j | Adam Smith to Toulouse, Geneva and Paris | Adam Smith nach Toulouse, Genf und Paris | February 1764–November 1766 | Februar 1764–November 1766 | London -0.12,51.508; Dover 1.32,51.13; Calais 1.855,50.955; Paris 2.337,48.857; Bordeaux -0.58,44.838; Toulouse 1.444,43.604; Montpellier 3.877,43.611; Geneva 6.147,46.204; Paris 2.337,48.857; Compiègne 2.83,49.418
+
+= geoffrin | 1766 | 12,50.3,18 | 1766 Madame Geoffrin to Warsaw | 1766 Madame Geoffrin nach Warschau
+F j | Madame Geoffrin by way of Vienna to Warsaw | Madame Geoffrin über Wien nach Warschau | May–June 1766 | Mai–Juni 1766 | Paris 2.337,48.857; Strasbourg 7.75,48.581; Munich 11.576,48.137; Vienna 16.367,48.208; Kraków 19.94,50.06; Warsaw 21.012,52.248
+
+= beccaria | 1766 | 6,47.3,30 | 1766 Beccaria to Paris | 1766 Beccaria nach Paris
+R j | Beccaria and Alessandro Verri to Paris | Beccaria und Alessandro Verri nach Paris | October 1766 | Oktober 1766 | Milan 9.19,45.465; Turin 7.686,45.07; Mont Cenis 6.9,45.26; Lyon 4.83,45.76; Paris 2.337,48.857
+
+= diderot | 1773-1774 | 16,54,10 | 1773 Diderot to Petersburg | 1773 Diderot nach Petersburg
+F j | Diderot to Catherine II | Diderot zu Katharina II. | June–October 1773 | Juni–Oktober 1773 | Paris 2.337,48.857; The Hague 4.3,52.08; Düsseldorf 6.776,51.226; Leipzig 12.375,51.34; Dresden 13.738,51.051; Königsberg 20.51,54.706; Riga 24.106,56.949; Narva 28.19,59.377; St Petersburg 30.305,59.941
+
+= franklin | 1776 | -36,45,3 | 1776 Franklin to Paris | 1776 Franklin nach Paris
+M s | Franklin crosses the Atlantic on the Reprisal | Franklin überquert auf der Reprisal den Atlantik | October–December 1776 | Oktober–Dezember 1776 | Philadelphia -75.13,39.93; Delaware Bay -75.1,39.0; Atlantic -65,40; Atlantic -40,45; Atlantic -15,47.5; Quiberon Bay -3,47.5
+M j | Franklin to Paris | Franklin nach Paris | December 1776 | Dezember 1776 | Auray -2.98,47.67; Nantes -1.55,47.218; Paris 2.337,48.857

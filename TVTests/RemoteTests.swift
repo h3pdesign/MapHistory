@@ -584,6 +584,21 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["moonPhase"].firstMatch.waitForExistence(timeout:40))
         snapshot("moon from event")
     }
+    /// The panel of the U-boats ends with the ships hit and the boats lost in each year of both wars, as bars.
+    func testUboats() {
+        let app=launch("history",["-region","ŭ"])
+        let map=app.buttons["Map"]
+        XCTAssertTrue(map.waitForExistence(timeout:30))
+        focus(map,.right,in:app)
+        remote.press(.select)
+        sleep(6)
+        for _ in 0..<36 {remote.press(.down)}
+        let bars=app.otherElements.matching(identifier:"yearBars")
+        for _ in 0..<20 where bars.count<4 || !bars.element(boundBy:3).isHittable {for _ in 0..<2 {remote.press(.down)}}
+        XCTAssertTrue(bars.element(boundBy:3).isHittable)
+        sleep(1)
+        snapshot("U-boats in numbers")
+    }
     func testOrders() {
         let app=launch("orders")
         let card=app.buttons["order armenians"].exists ? app.buttons["order armenians"]:app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'order '")).firstMatch
@@ -634,6 +649,7 @@ final class RemoteTests: XCTestCase {
         remote.press(.select)
         sleep(1)
         XCTAssertEqual(recording.value as? String,"1")
+        XCTAssertTrue(app.staticTexts["Stations"].firstMatch.exists)
         snapshot("A musician")
         remote.press(.select)
         sleep(1)
@@ -783,6 +799,7 @@ final class RemoteTests: XCTestCase {
         let person=app.buttons["inventor diesel"]
         XCTAssertTrue(person.waitForExistence(timeout:20))
         sleep(3)
+        XCTAssertTrue(app.staticTexts["How it works"].firstMatch.exists)
         snapshot("Card with an inventor")
         focus(person,.right,in:app)
         remote.press(.select)
@@ -867,6 +884,30 @@ final class RemoteTests: XCTestCase {
         remote.press(.menu)
         XCTAssertTrue(app.buttons["ships discovery"].waitForExistence(timeout:10))
         snapshot("Wall with the special")
+    }
+    /// HMS Victory in detail from the register: a deck, the pen drawing, her second state and back to the wall.
+    func testVictory() {
+        let app=launch("ships",["-penDrawing","NO"])
+        let special=app.buttons["shipSpecial victory-1795"]
+        XCTAssertTrue(special.waitForExistence(timeout:30))
+        focus(special,.down,in:app)
+        remote.press(.select)
+        let deck=app.buttons["sheet middle"]
+        XCTAssertTrue(deck.waitForExistence(timeout:20))
+        focus(deck,.right,in:app)
+        remote.press(.select)
+        sleep(2)
+        snapshot("Middle gun deck")
+        focus(app.buttons["sheet side"],.left,in:app)
+        remote.press(.select)
+        focus(app.buttons["banks"],.down,in:app)
+        remote.press(.select)
+        focus(app.buttons["pen"],.right,in:app)
+        remote.press(.select)
+        sleep(3)
+        snapshot("Victory in 1765 as a pen drawing")
+        remote.press(.menu)
+        XCTAssertTrue(special.waitForExistence(timeout:10))
     }
     /// The hunt for the Bismarck and the battles of a ship open from her page.
     func testShipLinks() {

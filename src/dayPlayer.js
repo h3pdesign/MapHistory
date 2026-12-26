@@ -30,7 +30,7 @@ export function dayPlayer(dock,{camera}){
     now=time
     scrub.value=Math.round(time)
     scrub.style.setProperty('--pct',(time-scrub.min)/(scrub.max-scrub.min)*100+'%')
-    const when=stamp(time,{day:'numeric',month:'long',year:'numeric',...hour})
+    const when=stamp(time,{day:'numeric',month:'long',year:'numeric',...!voyage.byDay&&hour})
     scrub.setAttribute('aria-valuetext',when)
     q('strong').textContent=when+' · '+t(...voyage.name)
     const next=Math.max(0,voyage.moments.findLastIndex(([minutes])=>minutes<=time))
@@ -89,7 +89,7 @@ export function dayPlayer(dock,{camera}){
     scrub.setAttribute('aria-label',t('Day and hour','Tag und Stunde'))
     if(!voyage)return
     strip.replaceChildren(...voyage.moments.map(([minutes,...names],i)=>{
-      const b=make('button',stamp(minutes,{day:'numeric',month:'short'})+', '+stamp(minutes,hour))
+      const b=make('button',voyage.byDay?stamp(minutes,{day:'numeric',month:'short',year:'2-digit'}):stamp(minutes,{day:'numeric',month:'short'})+', '+stamp(minutes,hour))
       b.title=names[Number(language==='de')]
       b.onclick=()=>{pause();go(i)}
       return b
@@ -115,7 +115,7 @@ export function dayPlayer(dock,{camera}){
   return {
     pause,close,
     on:()=>!!voyage,
-    // next has the name of the campaign, its clock and moments, show(minutes) and leave(). It plays at once,
+    // next has the name of the campaign, its clock and moments, byDay where no hours are known, show(minutes) and leave(). It plays at once,
     // unless the person prefers less motion.
     open(next){
       close()

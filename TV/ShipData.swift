@@ -5,8 +5,8 @@ struct ShipStart: Hashable {
     var ship:String?
     var period=""
     var stories=false
-    /// Cook's Resolution in detail.
-    var detail=false
+    /// A ship drawn in detail, such as "resolution".
+    var detail:String?
 }
 
 /// Every ship of the expeditions and sea battles, packed by scripts/tv-collections.mjs from public/ships.
@@ -22,6 +22,12 @@ struct ShipData: Decodable, Sendable {
         let guns:Int?
     }
     struct Entry:Decodable,Sendable {let date,text:[String]}
+    /// What a ship carries, line by line, and where that is known from.
+    struct Arms:Decodable,Sendable {
+        struct Line:Decodable,Sendable {let count:String;let what:[String];let place:[String]?}
+        let lines:[Line]
+        let note:[String]
+    }
     struct Days:Decodable,Sendable {let event:Int;let name:[String]}
     struct Ship:Decodable,Sendable,Identifiable,Equatable {
         let id:String
@@ -33,6 +39,10 @@ struct ShipData: Decodable, Sendable {
         let common:Bool?
         let type,story,about,built,size,rig,crew,fate,look:[String]?
         let voyager,steel:Bool?
+        /// The place of its guns in the list of all.
+        let armed:Int?
+        /// Its years are those from the commissioning to the end, not only those of this atlas.
+        let dated:Bool?
         let link:String?
         let days:Days?
         let voyages:[Voyage]?
@@ -57,6 +67,7 @@ struct ShipData: Decodable, Sendable {
     let periods:[Period]
     let kinds,countries:[Named]
     let ships:[Ship]
+    let arms:[Arms]
     static let shared:ShipData?=CollectionFiles.read("ships/register")
     private static let places=Dictionary(uniqueKeysWithValues:(shared?.ships ?? []).enumerated().map { ($1.id,$0) })
 
@@ -90,8 +101,8 @@ struct ShipData: Decodable, Sendable {
     var query="" {didSet {if query != oldValue {filter()}}}
     /// The ship whose page is open. Without one the wall shows.
     private(set) var current:ShipData.Ship?
-    /// The page with the drawings of Cook's Resolution lies over the wall and over her page.
-    var detail=false
+    /// The ship whose drawings are open. That page lies over the wall and over the page of the ship.
+    var detail:String?
     var place:Int? {current.flatMap { found.firstIndex(of:$0) }}
 
     func load(_ start:ShipStart) async {

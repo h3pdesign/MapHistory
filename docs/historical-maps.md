@@ -210,6 +210,17 @@ Province borders are reconstructions, and those in deserts and mountains are the
 
 The extent of client states and all campaign routes are generalised by hand from standard accounts and ancient authors, so read them as an overview. Years of annexation are often debated. Uncertain above all are the years in which Thessaly and Epirus left Achaia (shown as 150 and 103) and Marmarica came to Egypt (150), the division of Britain (216) and all borders of its four late provinces, the Hejaz as part of Arabia, and the exact year of Diocletian’s reform, which took place in steps. Divisions made after about 325, such as the two Phrygias, are mostly missing. `scripts/romephases.py` holds the table of provinces and rulers, and `data/campaigns/rome.txt` the routes.
 
+### Consuls and emperors of Rome
+
+**Consuls and emperors** on the Roman map, the start page and the link `#history?area=R&lineage=cards` open three views. *Emperors* has a card for each of 155 emperors, co-emperors and rivals from Augustus to Justinian, sorted by dynasty. *Consuls* lists every year from 509 BCE to 541 CE with its consuls, with a search, a choice of the family and a slider for the year. *Family trees* shows who was a child, was adopted or married into the family. Each person has a page with dates, family, picture and, for the emperors, events on the map.
+
+- The two consuls who gave each year its name are complete as far as they are known. Of those who took over during a year, above all under the emperors, only people whose year stands in Wikidata or in Liebenam are listed, so many are missing. The lists of the first two centuries are partly legend. Consular tribunes and dictators are only mentioned.
+- Names, families, dates and fathers come from [Wikidata](https://www.wikidata.org) (CC0), corrected by hand. The years from 30 BCE to 284 CE were compared with [W. Liebenam, Fasti consulares imperii Romani, 1909](https://archive.org/details/LiebenamFasti1909) (public domain). Dates in Wikidata that contradict the year of office are left out. Approximate years of birth are marked with "c.".
+- Texts on the emperors and about 140 consuls were written for MapHistory from general knowledge. The other consuls have only names, dates and families.
+- Portraits come from Wikimedia Commons, with author and licence on each page: coins and busts for 210 emperors and relatives, and 63 consuls. The names of many busts are uncertain, and the captions say so. Consuls rarely stand on coins, so some have a coin struck in their name instead. For the rest no certain portrait that is free to use was found.
+
+Data: `data/lineages/rome.txt` and `data/consuls`. After a change run `python3 scripts/lineages.py FOLDER rome`, then `python3 scripts/consuls.py FOLDER`. FOLDER keeps the downloads. `src/lineage.js` is the view, `src/consuls.js` adds the consuls, `src/startLineages.js` holds the section of the start page.
+
 ## Persia and Alexander
 
 **550–30 BCE · Persia, Alexander and his successors** appears by itself when you choose **Persia and Alexander**. It shows the realms between Greece and India in 21 stages, from the kingdoms before Cyrus to the last Ptolemies. The borders follow the last visible year, so the timeline and playback move them too. With all years visible, the map shows Alexander's march and his empire in 323 BCE. Sixteen phases in the panel show 70 routes of armies and fleets, among them Cyrus, Xerxes, the Ten Thousand, Alexander as far as the Hyphasis, Seleucus, Antiochus III and the Parthians. A dashed line marks the Royal Road from Sardis to Susa. Towns appear from the time of their foundation.
@@ -623,7 +634,7 @@ The colour of a realm tells how its rulers treated Christians, not how many peop
 
 ## Christian monastic orders
 
-**270 to today · Christian monastic orders** appears by itself when you choose **Christian monastic orders**. It shows about 13,000 houses of monks, nuns, canons, friars, knights and later congregations worldwide, from the first desert monks to the present. Each of 15 families of orders has its own sign and each order its own colour, the same on the map, in the legend and in the overview. The legend switches families on and off and opens the orders of each. A house appears with its foundation and vanishes when it closed, if these years are known. From afar only the 87 best known houses and a few others show, and more appear as you zoom in, up close with their names. A tap on one of about 100 orders shows only its houses: the map moves to the place and year of its beginning, tells what the order is, and joins mother and daughter houses with lines where the data name them. The buttons lead through eight periods and 18 journeys, such as Benedict to Monte Cassino, the daughters of Cîteaux, the first friars, Francis Xavier to Japan and the flight of the Trappists. The region has 91 events of its own and takes over about 150 from other maps.
+**270 to today · Christian monastic orders** appears by itself when you choose **Christian monastic orders**. It shows about 13,000 houses of monks, nuns, canons, friars, knights and later congregations worldwide, from the first desert monks to the present. Each of 15 families of orders has its own sign and each order its own colour, the same on the map, in the legend and in the overview. The legend switches families on and off and opens the orders of each. A house appears with its foundation and vanishes when it closed, if these years are known. From afar only the 87 best known houses and a few others show, and more appear as you zoom in, up close with their names. A tap on one of about 100 orders shows only its houses: the map moves to the place and year of its beginning, tells what the order is, and joins mother and daughter houses with lines where the data name them. The buttons lead through eight periods and 18 journeys, such as Benedict to Monte Cassino, the daughters of Cîteaux, the first friars, Francis Xavier to Japan and the flight of the Trappists. The region has 90 events of its own and takes over about 150 from other maps.
 
 **Overview of all orders** puts them side by side in three views: cards with habit, years, rule and way of life; a family tree through time, in which lines lead from an older order to those that grew from it or took it as a model; and tables of the differences. Each order has a page with its founder, rule, members, origin, foundations per century and best known houses.
 
@@ -760,6 +771,16 @@ The two regions add 223 events, each with its source, and share the older events
 - Events: `data/chronology-japan.txt` and `data/chronology-shogun.txt`, after F. Brinkley and Baron Kikuchi, [A History of the Japanese People](https://archive.org/details/historyofjapanes00brin) (1915), articles on [Encyclopedia.com](https://www.encyclopedia.com), the National Diet Library, UNESCO, museums and Japanese cities. Brinkley follows the court chronicles, whose dates before about 600 are uncertain. Dates before 1582 follow the Julian calendar, later ones the Gregorian.
 - Routes: `data/campaigns/japan.txt` and `data/campaigns/shogun.txt`. They join documented stops, and their course in between is approximate, above all at sea.
 - Roads: the Five Highways of Edo in `data/roads-east.txt`, drawn with the [road network](#roads-of-europe) on every map of their time. The lines join the post stations, which lie 5 to 15 km apart.
+
+### All shoguns and their families
+
+Both maps have the button **All shoguns and their families**, and the start page has a section of its own. It shows the 39 shoguns of Kamakura, Muromachi and Edo as cards, as family trees with adoptions, and each on a page with dates, parents, wives, a short text, sources and links to events on the map. Two imperial princes who held the title in the 1330s stand in a group between the shogunates. Generals who bore the title before 1192, such as Sakanoue no Tamuramaro and Minamoto no Yoshinaka, are left out. 52 relatives join the lines.
+
+- Text and dates: `data/lineages/shoguns.txt`, after [Nippon.com](https://www.nippon.com/en/), Brinkley and [Japan Reference](https://jref.com), days of life from [Wikidata](https://www.wikidata.org), CC0. Where the sources differ by more than a day, only the year is given. Dates before 1582 follow the Julian calendar.
+- Pictures: [Wikimedia Commons](https://commons.wikimedia.org), in the public domain or under CC0, CC BY and CC BY-SA, with author and licence below each. Few were painted from life. The famous portrait of Yoritomo may show somebody else. For Yoritsugu, Koreyasu, Morikuni and Prince Nariyoshi no free portrait was found, and Hisaaki is shown by his written seal.
+- The descent of the Tokugawa from the Minamoto was claimed by Ieyasu and is not proven, so the tree does not draw it.
+
+Build: `python3 scripts/lineages.py FOLDER shoguns`. The format of the text file stands at the top of the script.
 
 Build: `python3 scripts/japan.py FOLDER` and `python3 scripts/roads_east.py`, then `scripts/campaigns.py` and `scripts/history.py`.
 
@@ -921,7 +942,22 @@ The region has 109 events of its own and further ones of other themes.
 
 Years of homes are rounded to calendar years, and short stays are left out. The lines between homes and between the stations of journeys are schematic. Some stories rest on one later account, such as Heine's own of his visit to Goethe.
 
-Build: `python3 scripts/weimar.py` (with a folder for downloads also the portraits), then `scripts/campaigns.py`, `scripts/history.py` and `scripts/introductions.py`. `src/people.js` draws the panel for any theme with data in the same form.
+Build: `python3 scripts/weimar.py weimar` (with a folder for downloads also the portraits), then `scripts/campaigns.py`, `scripts/history.py` and `scripts/introductions.py`. `src/people.js` draws the panel for any theme with data in the same form.
+
+## The Enlightenment
+
+**1687–1804 · The Enlightenment** shows 79 people of the Aufklärung in Germany and of the Enlightenment from Naples to Petersburg and Philadelphia, on the lands of [German history](#german-history). It works like [Goethe, Schiller and their circle](#goethe-schiller-and-their-circle): below each town stand the people who lived there in the visible years, in the colour of their group, and a chosen person shows portrait, life, homes, meetings and the way between the homes. The groups are forerunners, the German Aufklärung, French philosophes and salons, Britain, scholars and reformers of Italy, Iberia, the North and Russia, and America.
+
+**Times and places** leads to Halle and Leipzig, Berlin and Potsdam, the salons of Paris, Ferney and Geneva, Milan, Scotland, Russia and America. 13 buttons show journeys, from Voltaire's to England in 1726 to Franklin's to Paris in 1776. The panel tells 39 stories, each with its source; stories that were only told say so. The region has 90 events of its own, and those of other themes that name its people. Six chapters lead through the period.
+
+- German people: the articles of the [Deutsche Biographie](https://www.deutsche-biographie.de) (NDB and ADB).
+- Philosophers: the [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu). Mathematicians and astronomers: [MacTutor](https://mathshistory.st-andrews.ac.uk). Italians: [Treccani](https://www.treccani.it). Further lives: the scholarly reference works at [Encyclopedia.com](https://www.encyclopedia.com).
+- Memoirs, letters and older biographies at [Project Gutenberg](https://www.gutenberg.org), among them Franklin, Rousseau, Gibbon, Maimon, Equiano, Lady Montagu and Caroline Herschel in their own words. `data/enlightenment-stories.txt` names them all.
+- Portraits: [Wikimedia Commons](https://commons.wikimedia.org), in the public domain or under CC0, with their files named below each. No portrait of Anton Wilhelm Amo is known.
+
+Years of homes are rounded to calendar years, and short stays are left out. The years of birth and death of Amo and the birth of Equiano are uncertain. The lines between homes and between the stations of journeys are schematic. Some dates of homes and stations are generally known and were not checked one by one, above all for people outside Germany.
+
+Build: `python3 scripts/weimar.py enlightenment` (with a folder for downloads also the portraits) after `python3 scripts/weimar.py weimar`, then `scripts/campaigns.py`, `scripts/history.py` and `scripts/introductions.py`. The view is `src/weimarMap.js`, which serves both themes.
 
 ## German inventors
 
@@ -1498,6 +1534,16 @@ Five chapters have 20 routes: the settlers’ voyages, rides to the Althing, voy
 
 **Limits.** The surveyed farms carry no dates and come only from districts with a published survey, so empty land does not mean that nobody lived there. Settlers’ years are not recorded; their farms show from 870 on. The Landnámabók was written in the 12th and 13th centuries, and historians doubt many of its details. Many positions are those of today’s farm of the same name. Greenland has only its main farms: the national register of about 600 ruins is not included. Courses of all routes are schematic and lead around the land. How many people died in the plague of 1402 is disputed, and so are the reasons for the end in Greenland. `python3 -I scripts/norse.py` rebuilds the map.
 
+## Bombing of Germany
+
+**Bombing of Germany** shows the air war of 1940 to 1945 over the map of the Second World War. Each disc is one of 222 towns, as large as its people of 1939, and the part of its dwellings destroyed by the end of the war fills it. The zones around it add one step for each class of destruction and end in a core for the inner city. They show how much was destroyed, not where. Lines lead to 39 great raids, and **Play the air war** goes through them. **All cities and their destruction** compares the towns, shows the bombs month by month and has a page for each town, also as a link such as [`#history?area=ĉ&raids=Kassel`](https://h3pdesign.github.io/MapHistory/#history?area=ĉ&raids=Kassel).
+
+- Destruction: the classes of the map by V. Bode and C. Hanewinkel in the [National Atlas of Germany, volume 5](https://archiv.nationalatlas.de/wp-content/art_pdf/Band5_88-91_archiv.pdf) (2002, page 89), read from the map. 19 cities have exact figures from table 1 of [U. Hohn, Erdkunde 44](https://www.erdkunde.uni-bonn.de/article/download/2216/2205/2219) (1990). The people of 1939 are measured from the circles of the atlas.
+- Bombs: [Theater History of Operations](https://github.com/dlozeve/ww2-bombings), the digitised lists of missions of the US Department of Defense, in metric tonnes. `scripts/bombing.py` joins the targets of a town, leaves out lines entered twice and corrects errors that other sources prove, all noted in the script.
+- The events and raids link to the page each follows, mostly city archives, museums and memorials.
+
+**Limits.** Most shares are known only within ten percent. Along the Rhine and in the east part of the damage comes from fighting on the ground. Before the end of the war the fill of a disc is an estimate: the final damage divided by the bombs dropped until then, with area raids weighing four times as much as others. The mission lists have gaps, so tonnes are rounded, and raids with a known gap show none. Cities east of today's border and Heligoland have no comparable share and appear grey. The lines of the raids run straight from the area of the bases to the town and do not show the real courses. Counts of the dead differ between sources.
+
 ## Norse sagas
 
 Choose **Norse sagas** as the region for the stories that Icelanders wrote down in the 13th and 14th centuries: the Völsungs, the sword Tyrfing, Hrolf Kraki, Frithiof, Ragnar Lodbrok, the Jomsvikings, the kings of Norway, Egil, Gísli, Njál, Laxdæla, Gunnlaug, Grettir, Vinland, the Faroes and Orkney. The map marks 57 places: farms, halls, battlefields, carvings of Sigurd and the houses where the manuscripts were written and kept. Sixteen stories have 42 journeys as routes.
@@ -1511,14 +1557,14 @@ Whatever only a saga tells has a sign of its own: a purple scroll with a dashed 
 
 ## U-boats
 
-Choose **U-boats 1914–1945** as the region for the submarine war of both World Wars. The map marks 94 places with their own text: bases, shipyards, ships that U-boats sank, convoy battles, stations in the hunt for the boats, and museums and memorials. Smaller signs show where 938 boats were lost, 172 of the First and 766 of the Second World War. Form and colour tell the cause: ships, aircraft, both, mines, other submarines, or accident and unknown. Every kind can be switched off. A click names the boats, the day, the cause and who sank them. Sixteen groups of voyages follow, among them U 47 in Scapa Flow by day and hour. Small charts give the ships hit and the boats lost in each year. The lands beneath come from the maps of the [World Wars](#world-wars).
+Choose **U-boats 1914–1945** as the region for the submarine war of both World Wars. The map marks 94 places with their own text: bases, shipyards, ships that U-boats sank, convoy battles, stations in the hunt for the boats, and museums and memorials. Smaller signs show where 951 boats were lost, 172 of the First and 779 of the Second World War. Form and colour tell the cause: ships, aircraft, both, mines, other submarines, or accident and unknown. Every kind can be switched off. A click names the boats, the day, the cause and who sank them, and leads to the boats of 1935 to 1945 in the [ships register](ships.md). Sixteen groups of voyages follow, among them U 47 in Scapa Flow by day and hour. Small charts give the ships hit and the boats lost in each year. The lands beneath come from the maps of the [World Wars](#world-wars).
 
 - Lost boats, First World War: Albert Close, *The Fate of 212 U-boats*, after the lists of the British Admiralty, compared with [Wikidata](https://www.wikidata.org) (CC0) and the fates at [uboat.net](https://uboat.net/wwi/fates/losses/). [uboats-lost-ww1.txt](../data/uboats-lost-ww1.txt)
 - Lost boats, Second World War: *United States Submarine Losses, World War II* of the US Navy (1963, public domain), its table of German submarine casualties, compared with Wikidata and single fates at [uboat.net](https://uboat.net/fates/losses/). [uboats-lost-ww2.txt](../data/uboats-lost-ww2.txt)
 - Places, events and voyages: [uboats.txt](../data/uboats.txt), [chronology-uboats.txt](../data/chronology-uboats.txt) and [campaigns/uboats.txt](../data/campaigns/uboats.txt), each place and event with its own source. The times of U 47 come from its [log](https://www.uboatarchive.net/U-47/KTB47-2.htm).
 - Ships hit in each year: [uboat.net](https://uboat.net). It counts ships damaged too.
 
-**Limits.** Many positions are estimates of the time, above all for boats that vanished without a witness. The cards of the least certain ones say so. Where the navy’s list and later research lie 100 kilometres or more apart, the later research was taken. Boats that surrendered or were scuttled at the end of a war are not among the lost ones, nor are boats of other navies. The courses of the voyages are free drawings between known stations. `python3 -I scripts/uboats.py` rebuilds the places.
+**Limits.** Many positions are estimates of the time, above all for boats that vanished without a witness. The cards of the least certain ones say so. Where the navy’s list and later research lie 100 kilometres or more apart, the later research was taken. Dates and causes of the Second World War follow [kriegsmarine-uboats-lost.txt](../data/kriegsmarine-uboats-lost.txt), the list of the ships register, except for a few boats whose own page at uboat.net says otherwise. Where newer research no longer accepts the old attacker, the card names none and calls the place only roughly known. Seven boats were bombed before they entered service and are not in the register. Boats that surrendered or were scuttled at the end of a war are not among the lost ones, nor are boats of other navies. The courses of the voyages are free drawings between known stations. `python3 -I scripts/uboats.py` rebuilds the places.
 
 ## Megalithic sites
 

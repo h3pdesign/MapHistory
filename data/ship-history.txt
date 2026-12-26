@@ -1587,3 +1587,139 @@
 1796-06-09 | Takes the French corvette Utile from under the guns of Hyères | Holt die französische Korvette Utile unter den Kanonen von Hyères heraus
 1796-12-02 | Takes the Spanish brig Corso off Monaco | Nimmt vor Monaco die spanische Brigg Corso
 1812-11-27 | Wrecked off Conception Island in the Bahamas | Strandet vor Conception Island in den Bahamas | c5
+
+# Kriegsmarine. Launch, commissioning and end come from data/kriegsmarine.txt, and so do the sources with navy-.
+= tirpitz navy-gnb
+1936-11-02 | @laid
+1942-01-14 | Sails to Trondheim in Norway | Läuft nach Trondheim in Norwegen
+1942-03-05..1942-03-09 | Operation Sportpalast: searches in vain for the convoys PQ 12 and QP 8 | Unternehmen Sportpalast: sucht vergeblich nach den Geleitzügen PQ 12 und QP 8
+1942-07-05 | Short sortie against the convoy PQ 17 | Kurzer Vorstoß gegen den Geleitzug PQ 17
+1943-09-06..1943-09-07 | Shells the Allied stations on Spitsbergen, together with the Scharnhorst | Beschießt mit der Scharnhorst die alliierten Stationen auf Spitzbergen
+1943-09-22 | British midget submarines lay charges under her in the Altafjord. She is badly damaged | Britische Kleinst-U-Boote legen im Altafjord Sprengladungen unter sie. Sie wird schwer beschädigt
+1944-04-05 | Aircraft from British carriers hit her with 15 bombs | Flugzeuge britischer Träger treffen sie mit 15 Bomben
+1944-10-17 | Moved to Tromsø as a floating battery | Als schwimmende Batterie nach Tromsø verlegt
+1944-11-12 | Capsizes near Tromsø after hits by Tallboy bombs of Lancaster aircraft | Kentert bei Tromsø nach Treffern von Tallboy-Bomben aus Lancaster-Flugzeugen
+= scharnhorst-1936 navy-gnb
+1935-06-15 | @laid
+1939-11-23 | With the Gneisenau, sinks the armed merchant cruiser Rawalpindi | Versenkt mit der Gneisenau den Hilfskreuzer Rawalpindi
+1940-06-08 | With the Gneisenau, sinks the aircraft carrier Glorious and two destroyers off Norway | Versenkt mit der Gneisenau vor Norwegen den Flugzeugträger Glorious und zwei Zerstörer
+1941-01-22..1941-03-22 | Operation Berlin: with the Gneisenau, 22 ships sunk or taken in the Atlantic | Unternehmen Berlin: mit der Gneisenau 22 Schiffe im Atlantik versenkt oder aufgebracht
+1942-02-11..1942-02-13 | Breaks through the English Channel from Brest to Germany | Durchbricht von Brest aus den Ärmelkanal nach Deutschland
+1943-09-06..1943-09-07 | Shells the Allied stations on Spitsbergen, together with the Tirpitz | Beschießt mit der Tirpitz die alliierten Stationen auf Spitzbergen
+1943-12-26 | Lost off the North Cape while attacking a convoy to Russia | Geht vor dem Nordkap beim Angriff auf einen Geleitzug nach Russland verloren
+= gneisenau-1936 navy-gnb
+1935-05-06 | @laid
+1939-11-23 | With the Scharnhorst, sinks the armed merchant cruiser Rawalpindi | Versenkt mit der Scharnhorst den Hilfskreuzer Rawalpindi
+1940-04-09 | Fight with the battlecruiser Renown off Norway | Gefecht mit dem Schlachtkreuzer Renown vor Norwegen
+1940-06-08 | With the Scharnhorst, sinks the aircraft carrier Glorious and two destroyers off Norway | Versenkt mit der Scharnhorst vor Norwegen den Flugzeugträger Glorious und zwei Zerstörer
+1940-06-20 | Torpedoed by the submarine Clyde | Vom U-Boot Clyde torpediert
+1941-01-22..1941-03-22 | Operation Berlin: with the Scharnhorst, 22 ships sunk or taken in the Atlantic | Unternehmen Berlin: mit der Scharnhorst 22 Schiffe im Atlantik versenkt oder aufgebracht
+1942-02-11..1942-02-13 | Breaks through the English Channel from Brest to Germany and hits a mine | Durchbricht von Brest aus den Ärmelkanal nach Deutschland und läuft auf eine Mine
+= deutschland-lutzow navy-gnp
+1929-02-05 | @laid
+1937-05-29 | Bombed by aircraft of the Spanish Republic off Ibiza | Vor Ibiza von Flugzeugen der Spanischen Republik bombardiert
+1939-10 | Raids the North Atlantic and sinks or takes three ships | Fahrt in den Nordatlantik, drei Schiffe versenkt oder aufgebracht
+1939-12-15 | Back in port and renamed Lützow | Zurück im Hafen und in Lützow umbenannt
+1940-04-09 | Hit three times by the guns of Oskarsborg in the Oslofjord | Im Oslofjord dreimal von den Geschützen von Oskarsborg getroffen
+1940-04-11 | Torpedoed by the submarine Spearfish | Vom U-Boot Spearfish torpediert
+1941-06-13 | Hit by an aerial torpedo off Norway | Vor Norwegen von einem Lufttorpedo getroffen
+1942-12-31 | Battle of the Barents Sea | Gefecht in der Barentssee
+1945-04-16 | Badly damaged by British bombs at Swinemünde | In Swinemünde von britischen Bomben schwer beschädigt
+= admiral-scheer navy-gnp
+1931-06-25 | @laid
+1936 | Off Spain during the Civil War | Vor Spanien im Bürgerkrieg
+1940-10-23..1941-04-01 | Raids the Atlantic and the Indian Ocean | Kaperfahrt im Atlantik und im Indischen Ozean
+1940-11-05 | Attacks the convoy HX 84 and sinks the armed merchant cruiser Jervis Bay | Greift den Geleitzug HX 84 an und versenkt den Hilfskreuzer Jervis Bay
+1940-12-18 | Takes the refrigerator ship Duquesa | Bringt das Kühlschiff Duquesa auf
+1942-08-16..1942-08-31 | Operation Wunderland in the Kara Sea | Unternehmen Wunderland in der Karasee
+1944-11..1945-03 | Shells Soviet troops along the Baltic coast | Beschießt sowjetische Truppen an der Ostseeküste
+1945-04-09 | Capsizes at Kiel after bomb hits | Kentert in Kiel nach Bombentreffern
+= admiral-hipper navy-gnh
+1935-07-06 | @laid
+1940-04-08 | Fight with the destroyer Glowworm, which rams her | Gefecht mit dem Zerstörer Glowworm, der sie rammt
+1940-06-04 | Operation Juno off Norway. Sinks the Orama, the Oil Pioneer and the Juniper | Unternehmen Juno vor Norwegen. Versenkt die Orama, die Oil Pioneer und die Juniper
+1940-12-01..1940-12-27 | First cruise in the Atlantic | Erste Fahrt im Atlantik
+1941-02-01..1941-02-14 | Second cruise in the Atlantic. Sinks seven ships of the convoy SLS 64 | Zweite Fahrt im Atlantik. Versenkt sieben Schiffe des Geleitzugs SLS 64
+1942-07-05 | Sails against the convoy PQ 17 | Läuft gegen den Geleitzug PQ 17 aus
+1942-12-31 | Battle of the Barents Sea | Gefecht in der Barentssee
+1943-02-28 | @paid
+1944-03-01 | In service again | Wieder in Dienst
+1945-01-30 | Brings 1,529 refugees out of Gotenhafen | Bringt 1529 Flüchtlinge aus Gotenhafen
+1945-04-03 | Hit by bombs in dock at Kiel | Im Dock in Kiel von Bomben getroffen
+= blucher navy-gnh
+1935-08-15 | @laid
+1940-04-09 | Lost in the Drøbak Narrows on the way to Oslo, by the guns and torpedoes of Oskarsborg | Verloren in der Drøbak-Enge auf dem Weg nach Oslo, durch Geschütze und Torpedos von Oskarsborg
+= seydlitz-1939 navy-gnh
+1936-12-29 | @laid
+1942-08-26 | Work begins to turn her into the aircraft carrier Weser | Umbau zum Flugzeugträger Weser beginnt
+1943-01 | The work is stopped | Die Arbeiten werden eingestellt
+= lutzow-1939 navy-gnh
+1937-08-02 | @laid
+1940-05-31 | Towed to Leningrad unfinished after her sale to the Soviet Union | Nach dem Verkauf an die Sowjetunion unfertig nach Leningrad geschleppt
+1940-09-25 | Named Petropavlovsk | Petropawlowsk genannt
+1941-09-17 | Sunk by German guns before Leningrad | Vor Leningrad von deutschen Geschützen versenkt
+1942-09-17 | Raised | Gehoben
+= emden navy-gnc
+1921-12-08 | @laid
+1926..1938 | Training cruises around the world | Ausbildungsreisen um die Welt
+1939-09-04 | A British bomber crashes on her in the first air raid of the war on Wilhelmshaven | Beim ersten Luftangriff des Kriegs auf Wilhelmshaven stürzt ein britischer Bomber auf sie
+1940-04-10 | At Oslo during the invasion of Norway | Bei der Besetzung Norwegens in Oslo
+1941-09 | Off the Baltic islands | Vor den baltischen Inseln
+1945-04 | Bombed at Kiel and beached at Heikendorf | In Kiel bombardiert und bei Heikendorf auf Strand gesetzt
+= konigsberg navy-gnc
+1926-04-12 | @laid
+1936-11 | Off Spain during the Civil War | Vor Spanien im Bürgerkrieg
+1939-09 | Lays mines in the North Sea | Legt Minen in der Nordsee
+1940-04-09 | Damaged by coastal guns at Bergen | Bei Bergen von Küstenbatterien beschädigt
+1940-04-10 | Sunk at the quay of Bergen by dive bombers of the Fleet Air Arm | Am Kai von Bergen von Sturzkampfflugzeugen der britischen Marine versenkt
+1942-07-17 | Raised | Gehoben
+1944-09-22 | Capsizes again and is given up | Kentert erneut und wird aufgegeben
+= karlsruhe navy-gnc
+1926-07-27 | @laid
+1930..1936 | Five training cruises abroad | Fünf Ausbildungsreisen ins Ausland
+1940-04-09 | Torpedoed off Kristiansand by the submarine Truant and sunk by a German torpedo boat | Vor Kristiansand vom U-Boot Truant torpediert und von einem deutschen Torpedoboot versenkt
+= koln navy-gnc
+1926-08-07 | @laid
+1932..1933 | Cruise around the world | Reise um die Welt
+1940-04 | At Bergen during the invasion of Norway | Bei der Besetzung Norwegens in Bergen
+1941..1942 | Tries the helicopter Fl 282 | Erprobt den Hubschrauber Fl 282
+1945-03-31 | Sunk at Wilhelmshaven. Her after guns go on firing at the troops before the town | In Wilhelmshaven versenkt. Ihre hinteren Geschütze feuern weiter auf die Truppen vor der Stadt
+= leipzig-1929 navy-gnc
+1928-04-18 | @laid
+1936 | Off Spain during the Civil War | Vor Spanien im Bürgerkrieg
+1939-12-13 | Torpedoed by the submarine Salmon. She is never fully repaired | Vom U-Boot Salmon torpediert. Sie wird nie mehr ganz repariert
+1944-10-15 | Rammed amidships by the Prinz Eugen | Mittschiffs von der Prinz Eugen gerammt
+1945-03 | Fires at Soviet troops from Gotenhafen | Beschießt von Gotenhafen aus sowjetische Truppen
+1946-12-16 | Scuttled in the North Sea with a load of gas shells | Mit einer Ladung Gasgranaten in der Nordsee versenkt
+= schlesien-1936 navy-gnl
+1939-09 | Shells the Polish positions on Hela | Beschießt die polnischen Stellungen auf Hela
+1940-04 | Takes part in the occupation of Denmark | Nimmt an der Besetzung Dänemarks teil
+1941 | Icebreaker in the Baltic | Eisbrecher in der Ostsee
+1945 | At Gotenhafen, carries 1,000 wounded away | In Gotenhafen, bringt 1000 Verwundete fort
+= schleswig-holstein-1936 navy-gnl
+1939-09-01 | Opens fire on the Westerplatte at Danzig. The Second World War begins | Eröffnet das Feuer auf die Westerplatte bei Danzig. Der Zweite Weltkrieg beginnt
+1940-04-09 | Off Nyborg during the occupation of Denmark | Bei der Besetzung Dänemarks vor Nyborg
+1945-03-21 | Blown up at Gotenhafen | In Gotenhafen gesprengt
+= graf-zeppelin navy-gna
+1936-12-28 | @laid
+1940-04 | The work is stopped | Die Arbeiten werden eingestellt
+1942-12 | The work begins again, for a few weeks only | Die Arbeiten beginnen wieder, nur für wenige Wochen
+1943-04 | Towed to Stettin | Nach Stettin geschleppt
+2006-07 | Her wreck is found in the Baltic | Ihr Wrack wird in der Ostsee gefunden
+= stier navy-gnx
+1942-05-10 | Begins her cruise in the South Atlantic. She sinks four ships | Beginnt ihre Fahrt im Südatlantik. Sie versenkt vier Schiffe
+1942-09-27 | Sinks after a fight with the American freighter Stephen Hopkins, which goes down too | Sinkt nach einem Gefecht mit dem amerikanischen Frachter Stephen Hopkins, der ebenfalls untergeht
+= prinz-eugen navy-gnh
+1936-04-23 | @laid
+1938-08-22 | @launch
+1940-08-01 | @commission
+1941-05-18 | Leaves Gotenhafen with the Bismarck | Verlässt mit der Bismarck Gotenhafen
+1941-05-24 | Fights the Hood and the Prince of Wales in the Denmark Strait, then sails on alone | Kämpft in der Dänemarkstraße gegen Hood und Prince of Wales und fährt danach allein weiter
+1941-07-02 | Hit by a bomb at Brest | In Brest von einer Bombe getroffen
+1942-02-11..1942-02-13 | Breaks through the English Channel to Germany | Durchbricht den Ärmelkanal nach Deutschland
+1942-02-23 | Torpedoed off Norway by the submarine Trident | Vor Norwegen vom U-Boot Trident torpediert
+1944-10-15 | Rams the light cruiser Leipzig in fog | Rammt im Nebel den Leichten Kreuzer Leipzig
+1945-04-08 | Leaves for Copenhagen, her last port of the war | Läuft nach Kopenhagen aus, ihrem letzten Hafen im Krieg
+1946-07-01 | Target ship of the first atomic test at Bikini. She stays afloat | Zielschiff beim ersten Atomtest von Bikini. Sie bleibt schwimmfähig
+1946-07-25 | Survives the second test too | Übersteht auch den zweiten Test
+1946-12-22 | Capsizes and sinks at Kwajalein | Kentert und sinkt bei Kwajalein

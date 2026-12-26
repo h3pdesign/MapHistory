@@ -10,11 +10,11 @@ struct ShipsTV: View {
     private var tr:Lang {Lang(de:de)}
 
     var body: some View {
-        let open=wall.current != nil || wall.detail
+        let open=wall.current != nil || wall.detail != nil
         ZStack {
             // The wall stays below an open page, so that it stands where it was.
             overview.opacity(open ? 0:1).disabled(open).accessibilityHidden(open)
-            if wall.detail,let data=ResolutionData.shared {ResolutionPage(data:data,tr:tr) {wall.detail=false}}
+            if let data=wall.detail.flatMap(ShipDetail.of) {ShipDetailPage(data:data,tr:tr) {wall.detail=nil}}
             else if let ship=wall.current {ShipPage(ship:ship,wall:wall,tr:tr) {pages.open($0)}}
         }
         .foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
@@ -47,18 +47,22 @@ struct ShipsTV: View {
                     if wall.ready,wall.found.isEmpty {
                         Text(tr("No ship matches. Try fewer filters.","Kein Schiff passt dazu. Versuchen Sie es mit weniger Filtern.")).font(.copy).foregroundStyle(Color.quiet).padding(.top,40)
                     }
-                    if wall.query.isEmpty,wall.kind.isEmpty,wall.country.isEmpty,let special=ResolutionData.shared {
-                        Button {wall.detail=true} label: {
-                            HStack(spacing:30) {
-                                Color.tint.frame(width:330,height:200).overlay {DrawingImage(file:"ships/resolution-cover.webp",size:960,ground:.clear).scaleEffect(1.1)}.clipped()
-                                VStack(alignment:.leading,spacing:8) {
-                                    Text(tr("Special","Spezial")).font(.caption24).foregroundStyle(Color.accent)
-                                    Text(tr(special.title)).font(.story(36))
-                                    Text(tr(special.text)).font(.copy).foregroundStyle(Color.quiet).multilineTextAlignment(.leading)
-                                }
-                                Spacer(minLength:0)
+                    if wall.query.isEmpty,wall.kind.isEmpty,wall.country.isEmpty,wall.period.isEmpty,!wall.stories {
+                        LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:28,alignment:.top),count:3),alignment:.leading,spacing:28) {
+                            ForEach(ShipDetail.all) { special in
+                                Button {wall.detail=special.id} label: {
+                                    HStack(spacing:20) {
+                                        Color.tint.frame(width:190,height:230).overlay {DrawingImage(file:special.cover,size:960,ground:.clear).scaleEffect(1.1)}.clipped()
+                                        VStack(alignment:.leading,spacing:8) {
+                                            Text(tr("Special","Spezial")).font(.caption24).foregroundStyle(Color.accent)
+                                            Text(tr(special.title)).font(.story(28)).lineLimit(2)
+                                            Text(tr(special.text)).font(.system(size:20)).foregroundStyle(Color.quiet).multilineTextAlignment(.leading)
+                                        }.padding(.vertical,8)
+                                        Spacer(minLength:0)
+                                    }.frame(height:230)
+                                }.buttonStyle(CoverButton()).accessibilityIdentifier("shipSpecial "+special.id)
                             }
-                        }.buttonStyle(CoverButton()).padding(.horizontal,90).padding(.top,14).accessibilityIdentifier("shipSpecial")
+                        }.padding(.horizontal,90).padding(.top,14)
                     }
                     LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:28,alignment:.top),count:5),alignment:.leading,spacing:28) {
                         ForEach(wall.found) { ship in
@@ -182,8 +186,8 @@ private struct ShipPage: View {
     @ViewBuilder private var text:some View {
         Text(ship.sort(tr)+" · "+tr(ShipData.shared?.country(ship.country) ?? [""])).font(.caption24).foregroundStyle(Color.accent)
         Text(tr(ship.name)).font(.story(46)).fixedSize(horizontal:false,vertical:true).accessibilityIdentifier("shipName")
-        if ship.id=="resolution",let special=ResolutionData.shared {
-            Button {wall.detail=true} label: {Label(tr(special.title),systemImage:"ruler")}.buttonStyle(.tv(.prominent)).accessibilityIdentifier("shipDetail")
+        if let special=ShipDetail.of(ship.id) {
+            Button {wall.detail=special.id} label: {Label(tr(special.title),systemImage:"ruler")}.buttonStyle(.tv(.prominent)).accessibilityIdentifier("shipDetail")
         }
         ForEach([ship.story,ship.about].compactMap { $0 },id:\.self) { words in
             Text(tr(words)).font(.system(size:27)).lineSpacing(5).fixedSize(horizontal:false,vertical:true)
@@ -193,14 +197,28 @@ private struct ShipPage: View {
                 tr("Parts of this text have not been confirmed with a source yet.","Teile dieses Textes sind noch nicht mit einer Quelle belegt.")).font(.system(size:22)).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)
         }
         Reading {
-            fact(tr("In this atlas","In diesem Atlas"),ship.years(tr))
+            fact(ship.dated==true ? tr("Years","Jahre"):tr("In this atlas","In diesem Atlas"),ship.years(tr))
             fact(tr("Built","Gebaut"),ship.built.map { tr($0) })
             fact(tr("Size","Größe"),ship.size.map { tr($0) })
             fact(ship.voyager==true || ship.guns==nil ? tr("Rig and engines","Antrieb"):tr("Rig","Takelung"),ship.rig.map { tr($0) })
-            fact(tr("Guns","Kanonen"),ship.rig==nil ? ship.guns.map { tr.number($0) }:nil)
             fact(tr("Men on board","Menschen an Bord"),ship.crew==nil ? ship.men.map { tr("about ","etwa ")+tr.number($0) }:nil)
             fact(tr("Crew","Besatzung"),ship.crew.map { tr($0) })
             fact(tr("Fate","Verbleib"),ship.fate.map { tr($0) })
+        }
+        if let list=ship.armed,let arms=ShipData.shared?.arms[list] {
+            Heading(text:tr("Guns","Bewaffnung"))
+            Reading {
+                ForEach(arms.lines.indices,id:\.self) { i in
+                    HStack(alignment:.firstTextBaseline,spacing:16) {
+                        Text(arms.lines[i].count).bold().monospacedDigit().frame(width:80,alignment:.trailing)
+                        VStack(alignment:.leading,spacing:2) {
+                            Text(tr(arms.lines[i].what))
+                            if let place=arms.lines[i].place {Text(tr(place)).font(.system(size:21)).foregroundStyle(Color.quiet)}
+                        }.frame(maxWidth:.infinity,alignment:.leading)
+                    }.accessibilityElement(children:.combine).accessibilityIdentifier("shipGuns")
+                }
+                Text(tr(arms.note)).font(.system(size:21)).foregroundStyle(Color.quiet)
+            }
         }
         if ship.common != true {
             Heading(text:tr("History and deployments","Geschichte und Einsätze"))
