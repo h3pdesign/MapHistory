@@ -10,13 +10,15 @@ const make=(tag,name='',...parts)=>{
 }
 /** The detail page of a person, the same for artists, musicians and inventors. Lay it out in an element of the class personPage.
  *  portrait: nodes, such as the picture and its credit. dates, name and text: strings. text can be several paragraphs.
+ *  A tap on the picture calls watch instead, where there is one, and mark is a sign for it on the picture.
  *  facts: [label, ...strings or nodes]. works: {year, title, text, image, open, note, links}, where open shows the work and links are nodes.
  *  extra: further sections. links: nodes at the end. */
 export function personPage({portrait,dates,name,text,facts=[],heading=t('Main works','Hauptwerke'),works=[],extra=[],links=[]}){
-  const row=({year,title,text,image,open,note,links=[]})=>{
+  const row=({year,title,text,image,open,watch,mark,note,links=[]})=>{
     const act=(name,...parts)=>open?Object.assign(make('button',name,...parts),{type:'button',onclick:open}):make('span',name,...parts)
     const picture=image&&act('workPicture',image)
     // The title leads to the same place, so the picture needs no stop of its own.
+    if(picture&&watch){picture.onclick=watch;picture.append(mark)}
     if(picture&&open){picture.tabIndex=-1;picture.setAttribute('aria-hidden','true')}
     return make('li',image?'pictured':'',make('span','year',year),picture,make('div','',act('workTitle',title),make('p','',text),note&&make('small','',note),links.length&&make('div','personLinks',...links)))
   }

@@ -29,6 +29,11 @@
 #art .artWall .feature h2{margin:0;font-size:29px;letter-spacing:-.35px}
 #art .feature p{margin-bottom:0}
 #art .studio.all :is(ul,.about .all){display:none}
+/* A brush marks the paintings that can be watched at the easel. */
+.easelMark{position:absolute;right:7px;top:7px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#17130fc7;color:#e9b45f}
+.easelMark svg{width:15px;height:15px}
+#art :is(.workTile,.workPicture){position:relative}
+#art .watch{display:flex;width:fit-content;height:42px;margin:14px auto 0;padding:0 18px;gap:8px}
 .nothing{padding:60px 0;text-align:center;color:var(--muted)}
 /* Pictures keep their shape: each row shares its width by the ratio of width to height. */
 .works{display:flex;flex-wrap:wrap;gap:16px 12px}
