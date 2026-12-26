@@ -129,10 +129,11 @@ A ship has a folder there with four files:
 
 ## The Bismarck
 
-[The special](https://h3pdesign.github.io/MapHistory/#ships?special=bismarck) shows side view (grey or with the Baltic stripes), lengthwise section, a cross-section at any frame, the deck, the armour and turret Anton with shells, plane, propeller and rudder.
+[The special](https://h3pdesign.github.io/MapHistory/#ships?special=bismarck) shows side view (grey or with the Baltic stripes), lengthwise section, a cross-section at any frame, the superstructure deck by deck, the deck from above, the armour and turret Anton with shells, plane, propeller and rudder.
 
-- No plan of the yard was used. [plan.js](../src/shipyard/bismarck/plan.js) holds the figures of José M. Rico's pages at [kbismarck.com](https://www.kbismarck.com/) in metres: x is the frame, counted from the after end of the waterline, z the height above the keel. The hull form is worked out until length, beam, area of the waterline and fullness fit, which [a test](../src/shipyard/bismarck/bismarck.test.js) checks.
-- Certain are the places of the four main turrets, the ends of the armour, the armour deck and the torpedo bulkhead. Superstructure, most limits of the 22 sections, the diameter of the barbettes and the furniture are worked out or usual for the time, and marked so.
+- Measured on the general plans of the yard, [Blohm & Voss ship 509, 1:200, 16 sheets](https://archive.org/details/yn509bogp193x) from the Bundesarchiv (RM 25). They are linked, not copied. They are stamped "Vorläufige Zeichnung" and "Unberichtigt", so the finished ship may differ in details.
+- [plan.js](../src/shipyard/bismarck/plan.js) holds the hull (twelve cross-sections, deck edge, stem, stern, limits of the 22 sections), [yard.js](../src/shipyard/bismarck/yard.js) the superstructure, guns, rooms and the plans of its decks. Metres: x is the frame, counted from the after end of the waterline, z the height above the keel. [A test](../src/shipyard/bismarck/bismarck.test.js) compares the hull with the figures of José M. Rico's pages at [kbismarck.com](https://www.kbismarck.com/), which also give the armour. The area of the waterline comes out 2.4 percent smaller than published.
+- Not on the plans: radar, the two mounts with four 2 cm barrels, boats, paint. Windows, doors, furniture and machines are placed freely, and marked so.
 - [page.js](../src/shipyard/bismarck/page.js) sets `foot: 1`, so that [shipDrawing.js](../src/shipDrawing.js) gives metres only.
 
 ## The navies compared
