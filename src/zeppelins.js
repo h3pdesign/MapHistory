@@ -1,9 +1,10 @@
-import {createElement,ArrowLeft,ArrowUpRight,Camera,Cloud,Globe,Minus,Pause,Plane,Play,Plus,RotateCcw,Route,Search,Tag} from 'lucide'
+import {createElement,ArrowLeft,ArrowUpRight,Camera,Cloud,Globe,Maximize,Minimize,Minus,Pause,Plane,Play,Plus,RotateCcw,Route,Search,Tag} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {openLink} from './links.js'
 import {leaving} from './trail.js'
 import {fetch,locate} from './files.js'
+import {app} from './app.js'
 import './zeppelins.css'
 
 const t=(en,de)=>language==='de'?de:en,of=pair=>t(...pair)
@@ -53,6 +54,25 @@ export function createZeppelins(leave){
   const shipOf=f=>data.ships.find(s=>s.id===f.ship),groupOf=x=>list==='people'?'person':x.way?x.war?'war':shipOf(x).g:x.g
   const photo=x=>x.pic&&locate(`./zeppelins/photos/${x.pic[0]}.webp`),model3=id=>locate(`./zeppelins/ships/${id}.webp`)
   const flying=()=>scene?.mode==='flight'
+  // Full screen for the picture alone. A phone that has none for a page still gives it the whole window.
+  const whole=()=>el.classList.contains('immersive')
+  function screenLabel(){
+    const b=switches.querySelector('.zepFull')
+    if(!b)return
+    b.replaceChildren(icon(whole()?Minimize:Maximize))
+    b.title=whole()?t('Exit full screen','Vollbild beenden'):t('Full screen','Vollbild')
+    b.setAttribute('aria-label',b.title)
+  }
+  function fullscreen(on){
+    if(on===whole())return
+    el.classList.toggle('immersive',on)
+    screenLabel()
+    if(app)app.postMessage({fullscreen:on?'on':'off'})
+    else if(on)document.documentElement.requestFullscreen?.().then(()=>{if(!whole())return document.exitFullscreen()}).catch(()=>{})
+    else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
+  }
+  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&whole()){el.classList.remove('immersive');screenLabel()}})
+  el.addEventListener('cancel',e=>{if(whole()){e.preventDefault();fullscreen(false)}})
 
   const found=()=>{
     const words=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean)
@@ -76,9 +96,9 @@ export function createZeppelins(leave){
     if(active&&nav.scrollHeight>nav.clientHeight){const a=active.getBoundingClientRect(),n=nav.getBoundingClientRect();if(a.top<n.top||a.bottom>n.bottom)nav.scrollTop+=a.top-n.top-n.height/2}
     const sky=wall.hidden&&stand.hidden,going=flying()&&sky
     modes.hidden=!going;player.hidden=!going;switches.hidden=!sky;q('.zepZoom').hidden=!sky
-    if(!going)told.hidden=true
+    if(!going){told.hidden=true;fullscreen(false)}
     for(const b of modes.children)b.setAttribute('aria-pressed',String(b.dataset.camera===scene?.cameraName))
-    for(const b of switches.children){b.setAttribute('aria-pressed',String(kept[b.dataset.show]));b.hidden=!going&&b.dataset.show!=='names'}
+    for(const b of switches.children){if(b.dataset.show)b.setAttribute('aria-pressed',String(kept[b.dataset.show]));b.hidden=!going&&b.dataset.show!=='names'}
     note.hidden=!sky||going
     note.textContent=scene?.mode==='route'?t('Drag to turn, pinch or scroll to come closer.','Ziehen zum Drehen, zwei Finger oder Mausrad für nah und fern.'):t('Tap a line to read about the flight. Drag to turn the globe.','Eine Linie antippen, um mehr zu lesen. Ziehen dreht den Globus.')
     el.dataset.view=going?'flight':sky?'globe':stand.hidden?'wall':'stand'
@@ -170,15 +190,16 @@ export function createZeppelins(leave){
     clear();wall.hidden=true
     controls(f)
     scene.play(f,at,going)
+    scene.pace(fast)
     scene.camera(camera||(flying()&&scene.cameraName)||'follow')
     mark()
     if(innerWidth<=900)q('.zepStage').scrollIntoView({block:'start'})
   }
   const tell=x=>el.dispatchEvent(new CustomEvent('zepchange',{detail:x?`${x.way?'flight':x.size?'ship':'person'}=${x.id}`:list==='flights'?null:'list='+list}))
-  let shown=null
+  let shown=null,fast=1
   function controls(f){
     const range=Object.assign(make('input'),{type:'range',min:0,max:1000,value:0}),play=button('zepPlay',()=>scene.pause()),name=make('strong'),far=make('small'),marks=make('div','zepTrack',range)
-    let fast=scene.playing?.pace||1,ready=false
+    let ready=false
     const pace=button('zepPace',()=>{fast=fast===1?2:fast===2?.5:1;scene.pace(fast);pace.textContent=fast.toLocaleString(language)+'×'})
     pace.textContent=fast.toLocaleString(language)+'×'
     pace.title=t('Speed','Tempo')
@@ -240,7 +261,8 @@ export function createZeppelins(leave){
     modes.setAttribute('aria-label',t('Where you look from','Blickrichtung'))
     modes.replaceChildren(...cameras.map(([id,name,long])=>{const b=button('',()=>{scene.camera(id);mark()},make('span','',of(name)));b.dataset.camera=id;b.title=of(long);b.setAttribute('aria-label',of(long));return b}))
     switches.setAttribute('aria-label',t('Layers','Ebenen'))
-    switches.replaceChildren(...[['clouds',Cloud,['Clouds','Wolken']],['line',Route,['Line','Linie']],['names',Tag,['Names','Namen']]].map(([id,sign,name])=>{const b=button('',()=>{kept[id]=!kept[id];scene?.setShow(kept);mark()},icon(sign),make('span','',of(name)));b.dataset.show=id;b.title=of(name);b.setAttribute('aria-label',of(name));return b}))
+    switches.replaceChildren(...[['clouds',Cloud,['Clouds','Wolken']],['line',Route,['Line','Linie']],['names',Tag,['Names','Namen']]].map(([id,sign,name])=>{const b=button('',()=>{kept[id]=!kept[id];scene?.setShow(kept);mark()},icon(sign),make('span','',of(name)));b.dataset.show=id;b.title=of(name);b.setAttribute('aria-label',of(name));return b}),button('zepFull',()=>fullscreen(!whole())))
+    screenLabel()
     q('.zepZoom').replaceChildren(...[[Plus,1.4,['Closer','Näher heran']],[Minus,1/1.4,['Farther','Weiter weg']],[Camera,0,['Usual view','Übliche Ansicht']]].map(([sign,by,name])=>{const b=button('icon',()=>by?scene?.zoom(by):scene?.home(),icon(sign));b.title=of(name);b.setAttribute('aria-label',of(name));return b}))
     if(scene)scene.canvas.setAttribute('aria-label',t('Globe with the flights of the airships. Arrow keys turn it, plus and minus bring it closer.','Globus mit den Fahrten der Luftschiffe. Die Pfeiltasten drehen, Plus und Minus holen ihn näher heran.'))
     gallery()
@@ -266,7 +288,7 @@ export function createZeppelins(leave){
   }).catch(e=>{console.warn(e);el.classList.add('flat');stage.replaceChildren(make('p','zepNothing',t('This device cannot draw the flyovers. The stories can still be read.','Dieses Gerät kann die Rundflüge nicht zeichnen. Die Geschichten lassen sich trotzdem lesen.')))})
   search.oninput=fillList
   q('[data-back]').onclick=()=>back()||leave()
-  el.addEventListener('close',()=>{scene?.pause(true);clear()})
+  el.addEventListener('close',()=>{fullscreen(false);scene?.pause(true);clear()})
   document.addEventListener('visibilitychange',()=>{if(document.hidden)scene?.pause(true)})
   el.place=()=>{
     const x=current,l=list,words=search.value,was=flying()&&wall.hidden&&stand.hidden,spot=scene?.place()

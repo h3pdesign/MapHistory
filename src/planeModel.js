@@ -111,6 +111,7 @@ export function buildPlane(id,{sharp=1}={}){
     for(let i=1;i<n-1;i++)index.push(...(upright?false:side>0)?[end,end+i,end+i+1]:[end,end+i+1,end+i])
     return [points,index]
   }
+  const muzzles=[]
   const rod=(from,to,r,material=materials.dark,sides=8)=>{
     const a=new T.Vector3(...at(...from)),b=new T.Vector3(...at(...to)),g=new T.CylinderGeometry(r,r,a.distanceTo(b),sides)
     g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),b.clone().sub(a).normalize())).translate(...a.add(b).multiplyScalar(.5).toArray())
@@ -135,6 +136,7 @@ export function buildPlane(id,{sharp=1}={}){
     for(let i=0;i<guns;i++){
       const s=(guns===1?0:i%2?1:-1)*r*.42,lift=guns>2?(i<2?.12:-.12):0
       rod([x+dx*r*.5,y+dy*r*.5+lift,z+s],[x+dx*(r+.85),y+dy*(r+.85)+lift,z+s],.032)
+      muzzles.push({at:at(x+dx*(r+.85),y+dy*(r+.85)+lift,z+s),way:[-dx,dy,0],cal:.013,kind:'mg'})
     }
   }
   function propeller({x,y,z,r,blades=3,wide=1,spin=1,hub=.24,cone=.5}){
@@ -188,7 +190,7 @@ export function buildPlane(id,{sharp=1}={}){
   for(const e of form.engines)engine(e)
   for(const c of form.cabins||[])cabin(c)
   for(const row of form.turrets||[])turret(row)
-  for(const [x,y,z,long,r=.03] of form.guns||[])for(const s of z?[1,-1]:[1])rod([x,y,s*z],[x-long,y,s*z],r)
+  for(const [x,y,z,long,r=.03] of form.guns||[])for(const s of z?[1,-1]:[1]){rod([x,y,s*z],[x-long,y,s*z],r);muzzles.push({at:at(x-long,y,s*z),way:[1,0,0],cal:r>.05?.05:.02,kind:'burst'})}
   // Aerials of a night fighter's radar
   if(form.radar){
     const {x,y,wide,high,long=.9}=form.radar
@@ -203,7 +205,7 @@ export function buildPlane(id,{sharp=1}={}){
     g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(nor,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
     add(g,skins[key])
   }
-  return {group,props,length:L,span,belly:Math.min(...form.body.map(([,,h,y])=>y-h)),box:new T.Box3().setFromObject(group),dispose(){for(const thing of trash)thing.dispose()}}
+  return {group,props,muzzles,length:L,span,belly:Math.min(...form.body.map(([,,h,y])=>y-h)),box:new T.Box3().setFromObject(group),dispose(){for(const thing of trash)thing.dispose()}}
 }
 
 /** The sheets of paint in one scale, and the place of a point on them. */

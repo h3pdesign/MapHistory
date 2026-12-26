@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {common,shade,finish} from './seaLight.js'
+import {shotDelay} from './firing.js'
 import {steel as modern,gunTypes as modernGuns} from './steelClasses.js'
 import {ironclads,ironGuns} from './ironclads.js'
 import {pacific,pacificGuns} from './pacificClasses.js'
@@ -17,6 +18,10 @@ const smooth=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3
 const mix=(a,b,k)=>a+(b-a)*k
 const along=(list,f)=>{const i=Math.max(1,list.findIndex(p=>p[0]>=f)),[a,u]=list[i-1],[b,v]=list[i];return mix(u,v,Math.max(0,Math.min(1,(f-a)/(b-a))))}
 export const isSteel=kind=>kind in steel
+// Where the barrels of a turret lie beside each other, by their number
+const abreast=[[0],[-1,1],[-1,0,1],[-1.15,-.38,.38,1.15]]
+// How far a barrel runs back in centimetres. From 500 on it is one of the lighter guns, which fire after the heavy ones.
+const kickOf=(r,light)=>r<.05?0:Math.round(Math.min(1.1,r*2.6)*100)+(light?500:0)
 const turretForms={...germanTurrets,...japaneseTurrets,...hipperTurrets,...usTurrets}
 /** Every mounting that trains: x, height, z, bearing and type. Guns of a battery stand in both sides. */
 function mounts(c){
@@ -60,10 +65,10 @@ function build(c,detail){
   // Colours of a class: grey for all above the deck, hull, funnel and deck; band [from, to, colour] is a stripe along the side.
   const paint={grey,hull:hullGrey,funnel:c.paint?.grey||grey,deck:[.27,.2,.125],...c.paint},band=c.paint?.band
   // over moves what is drawn to the side, for the island of a carrier.
-  let pen={kind:0,colour:paint.grey,mount:[0,0,9,0],over:0}
+  let pen={kind:0,colour:paint.grey,mount:[0,0,9,0],over:0,kick:0}
   const using=(next,draw)=>{const old=pen;pen={...pen,...next};draw();pen=old}
   function vertex(p,n,t=[0,0]){
-    pos.push(p[0],p[1],p[2]+pen.over);nor.push(...n);uv.push(...t);col.push(...pen.colour);kind.push(pen.kind);turn.push(...pen.mount)
+    pos.push(p[0],p[1],p[2]+pen.over);nor.push(...n);uv.push(...t);col.push(...pen.colour);kind.push(pen.kind);turn.push(...pen.mount.slice(0,3),pen.mount[3]+pen.kick*10)
     return pos.length/3-1
   }
   const sub=(a,b)=>a.map((v,i)=>v-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
@@ -321,9 +326,10 @@ function build(c,detail){
   using({colour:[.4,.36,.28]},()=>{spar([X(.992),deckAt(.99),0],[X(1.006),deckAt(.99)+(c.small?3.5:7),0],.09);spar([X(.008),deckAt(.01),0],[X(.004),deckAt(.01)+(c.small?2.6:5),0],.08)})
 
   pen={...pen,over:0}
-  // Turrets and guns. Everything of a mounting turns about its centre in the shader.
+  // Turrets and guns. Everything of a mounting turns about its centre in the shader, and the barrels can run back.
+  const heaviest=Math.max(...mounts(c).map(m=>gunTypes[m.type][5]))
   for(const m of mounts(c)){
-    const [l,w,h,barrels,reach,r]=gunTypes[m.type],big=l>5.5,cased=m.type[0]==='c',y=m.y+sheer(.5-m.x/L)
+    const [l,w,h,barrels,reach,r]=gunTypes[m.type],kick=kickOf(r,m.battery||r<heaviest*.6),big=l>5.5,cased=m.type[0]==='c',y=m.y+sheer(.5-m.x/L)
     if(!detail&&l<4)continue
     // The barbette, a fixed drum below the turret
     if(l>=5)tube(m.x,m.z,w*.52,w*.52,Math.min(y-1,top(.5-m.x/L)-.6),y)
@@ -354,12 +360,12 @@ function build(c,detail){
         using({colour:dark},()=>tube(x,z,.5,.5,y,y+1,{n:8}))
       }
       const from=l*.42,gy=y+h*.52,rise=reach*.07
-      for(const s of [[0],[-1,1],[-1,0,1],[-1.15,-.38,.38,1.15]][barrels-1]){
+      using({kick},()=>{for(const s of abreast[barrels-1]){
         const gz=z+s*w*(barrels>2?.29:.2)
         using({colour:big?[.05,.05,.052]:paint.grey},()=>spar([x+from-.6,gy,gz],[x+from+.9,gy+.06,gz],r*1.7,r*1.5))
         spar([x+from,gy,gz],[x+from+reach*.5,gy+rise*.5,gz],r*1.15,r*.9);spar([x+from+reach*.5,gy+rise*.5,gz],[x+from+reach,gy+rise,gz],r*.85,r*.62)
         if(detail>1&&big)using({colour:dark},()=>spar([x+from+reach-.1,gy+rise,gz],[x+from+reach+.03,gy+rise,gz],r*.42,r*.42))
-      }
+      }})
     })
   }
   // Embrasures of a battery in the hull
@@ -433,7 +439,14 @@ function build(c,detail){
   }
 }
 
-const vertexShader=lines=>`
+// The barrels run back. uShot: seconds since the first gun fired, seconds until the lighter ones begin, where the first stands, seconds for each metre to the next.
+const recoil=`
+    int kick=int(aMount.w*.1);
+    if(kick>0){
+      float s=uShot.x-shotDelay(vec3(aMount.x,0.,0.),uShot)-(kick>=500?uShot.y:0.);
+      p.x-=float(kick>=500?kick-500:kick)*.01*smoothstep(0.,.08,s)*(1.-smoothstep(.16,1.5,s));
+    }`
+const vertexShader=(lines,shot)=>`
 ${lines?'':'attribute vec4 aMount;attribute float aKind;'}
 attribute vec3 aColour;
 attribute vec4 iPlace,iTurn,iState; // place and half shown; attitude; bearing of the target, how far the guns are trained, damage, trim of the water
@@ -442,6 +455,7 @@ varying vec3 vWorld,vNormal2,vColour,vBody;
 varying vec2 vUv2;
 flat varying vec3 vWhat; // kind, damage, half shown
 ${common}
+${shot?shotDelay:''}
 vec3 spin(vec3 v,vec4 q){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}
 void main(){
   vec3 p=position;
@@ -449,8 +463,8 @@ void main(){
   vec3 n=vec3(0.,1.,0.);float kind=0.;vUv2=vec2(0.);
   #else
   vec3 n=normal;float kind=aKind;vUv2=uv;
-  if(aMount.z<8.){
-    float want=mod(iState.x-aMount.z+9.42478,6.28319)-3.14159,reach=aMount.w;
+  if(aMount.z<8.){${shot&&!lines?recoil:''}
+    float want=mod(iState.x-aMount.z+9.42478,6.28319)-3.14159,reach=mod(aMount.w,10.); // the tens hold how far the barrel can run back
     float a=aMount.z+clamp(want,-reach,reach)*(1.-smoothstep(reach+.1,reach+.5,abs(want)))*iState.y;
     float c=cos(a),s=sin(a);
     p.xz-=aMount.xy;p.xz=vec2(c*p.x-s*p.z,s*p.x+c*p.z)+aMount.xy;n.xz=vec2(c*n.x-s*n.z,s*n.x+c*n.z);
@@ -531,7 +545,7 @@ void main(){
 
 const slots=['iPlace','iTurn','iState']
 /** All steel ships of a scene: two draws for each class and level of detail. */
-export function steelYard(scene,light,most,view,shadowView){
+export function steelYard(scene,light,most,view,shadowView,shot){
   const kits=new Map()
   function kit(name,detail){
     const key=name+detail
@@ -545,7 +559,7 @@ export function steelYard(scene,light,most,view,shadowView){
       g.setIndex(geometry.index)
       for(const s of slots)g.setAttribute(s,store[s])
       g.instanceCount=0
-      const o=new Kind(g,new T.ShaderMaterial({defines:line?{LINES:1}:{},uniforms:{...uniforms,uView:view},vertexShader:vertexShader(line),fragmentShader,side:T.DoubleSide}))
+      const o=new Kind(g,new T.ShaderMaterial({defines:line?{LINES:1}:{},uniforms:{...uniforms,...shot&&{uShot:shot},uView:view},vertexShader:vertexShader(line,shot),fragmentShader,side:T.DoubleSide}))
       o.frustumCulled=false
       scene.add(o)
       return o
@@ -578,6 +592,18 @@ export function steelYard(scene,light,most,view,shadowView){
   }
 }
 
+/** Every gun that src/firing.js can fire: the middle of its mounting, where its mouths lie when it points ahead, its bearing, how far it turns, and whether it is one of the lighter guns. */
+export function steelGuns(name){
+  const c=steel[name]
+  if(isPlane(name)||!c)return []
+  if(c.decks)return c.decks
+  // Torpedo tubes stand among the guns of the small boats.
+  const all=mounts(c).filter(m=>m.type!=='pt'),lift=c.mounts?()=>0:hull(c).sheer,heaviest=Math.max(...all.map(m=>gunTypes[m.type][5]))
+  return all.flatMap(m=>{
+    const [l,w,h,barrels,out,r,arc]=gunTypes[m.type],light=!!m.battery||r<heaviest*.6
+    return r<.05&&light?[]:[{x:m.x,z:m.z,dir:m.dir*rad,reach:arc*rad,cal:r*.8,light,mouths:abreast[barrels-1].map(s=>[l*.42+out,m.y+lift(.5-m.x/c.L)+h*.52+out*.07,s*w*(barrels>2?.29:.2)])}]
+  })
+}
 /** Points on a steel ship in metres, for flags, guns, smoke and labels. ensign is the middle of the flag at the hoist, flag its height. */
 export function steelPoints(name){
   const c=steel[name],barrels=list=>list.map(m=>({x:m.x,y:m.y+gunTypes[m.type][2]*.55,z:m.z,dir:m.dir*rad,reach:gunTypes[m.type][6]*rad,out:gunTypes[m.type][0]*.42+gunTypes[m.type][4],size:gunTypes[m.type][5]*2}))
