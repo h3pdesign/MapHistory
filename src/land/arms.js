@@ -107,7 +107,8 @@ export const tanks=[
   tank('semovente','italy',['Semovente da 75/18','Semovente da 75/18'],1942,2,{role:['Assault gun','Sturmgeschütz'],size:[4.9,2.3,1.9],t:13.1,crew:3,guns:['one 75 mm howitzer L/18, 1 machine gun','eine 75-mm-Haubitze L/18, 1 MG'],armour:'6–30',kmh:31,hp:125,built:['about 470','etwa 470']},
     ['A howitzer in a low hull on the chassis of the M13/40, after the German assault guns. In Libya from January 1942, it was the Italian vehicle that enemy tanks had most to fear.','Eine Haubitze in niedriger Wanne auf dem Fahrgestell des M13/40, nach dem Vorbild der deutschen Sturmgeschütze. Ab Januar 1942 in Libyen, war es das italienische Fahrzeug, das gegnerische Panzer am meisten fürchten mussten.'],{events:['1942 Second Battle of El Alamein']})
 ]
-const gun=(id,c,name,y,facts,text,see,battles,a='N',events)=>({id,k:'cannon',c,n:name,y,a,facts,text,see,battles,events})
+/** facts of the engines before the cannon can have shot: what they threw. */
+export const gun=(id,c,name,y,facts,text,see,battles,a='N',events)=>({id,k:'cannon',c,n:name,y,a,facts,text,see,battles,events})
 // barrel in metres, kg: weight of the barrel, mm: calibre, wheel: height in metres.
 export const cannons=[
   gun('fr-12','france',['French 12-pounder, Gribeauval','Französischer 12-Pfünder, Gribeauval'],1765,{mm:121,barrel:2.11,kg:['885 to 985','885 bis 985'],wheel:1.46,crew:15,horses:6},
