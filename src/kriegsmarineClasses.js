@@ -162,4 +162,6 @@ const boats={
   uxxi:boat(76.7,8,6.3,1.4,[.44,13.4,2.7,3.2],{sleek:1,flak:1}),uxxiii:boat(34.7,3,3.7,.7,[.42,4.2,1.3,2],{sleek:1,one:1})
 }
 export const kriegsmarine={scharnhorst39,tirpitz41,hipper39,schlesien36,koenigsberg29,leipzig31,nuernberg35,emden25,zeppelin38,z1934,z1936,z1936a,z1936b,t1923,t1924,t1935,t1937,t1939,f1935,m1935,m1940,m1943,s1940,s1939,s1933,s1931,freighter,tanker,tender,yacht,gunship,...support,...captured,...boats}
+/** Models of which only the size is that of the class, see `typical` in shipRegister.js. */
+export const approximate=new Set(['freighter','tanker','tender','yacht',...Object.keys(support),...Object.keys(captured)])
 export const kriegsmarineGuns={k28:[12,10.8,3.4,3,12,.36,145],k28d:[9.6,8,3,2,7.6,.36,140],k15r:[7.4,6.6,2.7,3,6.6,.19,145],k15s:[2.6,2.6,2.4,1,5.6,.2,120],z12:[3.4,3,2.3,1,4.4,.14,150],z15:[3.8,3.2,2.4,1,5.4,.17,150],z15t:[6,5,2.6,2,5.6,.17,140],t10:[2.6,2.4,2.1,1,3.6,.12,150],f37:[1.2,1.2,1,2,1.8,.05,150],f2:[.8,.8,.8,1,1.3,.04,150]}

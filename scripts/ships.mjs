@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import {battleOf,battles,loadBattle} from '../src/battles/index.js'
 import {vessels,shipsOf,listed} from '../src/ships.js'
 import {steelSize} from '../src/steelShip.js'
+import {approximate} from '../src/kriegsmarineClasses.js'
 import {isOared} from '../src/oaredShip.js'
 import {sizes} from '../src/voyageModels.js'
 
@@ -226,7 +227,7 @@ const history={},classes=[]
     }
     const told=steps.map(([text,date])=>text.map((t,i)=>t+(date&&!date.includes('..')?', '+say(date,i):''))),first=steps.find(([text])=>text!==ends.took),taken=steps.find(([text])=>text===ends.took),y=+(since||(commissioned||taken?.[1]||year).slice(0,4)),z=Math.min(1945,+(first?.[1]||'1945').slice(0,4))
     // What all ships of a class share stands once, see `classes` in src/shipRegister.js.
-    group.as??=classes.push({type:group.type,kind:group.text,arms:group.arms,steel:true,...group.size&&{size:group.size},...group.crew&&{crew:group.crew},rig:group.rig,model})-1
+    group.as??=classes.push({type:group.type,kind:group.text,arms:group.arms,steel:true,...approximate.has(group.form)&&{typical:1},...group.size&&{size:group.size},...group.crew&&{crew:group.crew},rig:group.rig,model})-1
     add(id,{n:[name,name],c:'germany',k:group.kind,y,z:z>y&&z,p:pictureOf(model)},{built:[launched?+launched.slice(0,4):'',...yard?yards.get(yard):[]],fate:told.length&&[0,1].map(i=>told.map(t=>t[i]).join('; ')),see,link})
     details[id].as=group.as
     // A captured ship was taken over or raised before she was commissioned.
