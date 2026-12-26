@@ -44,7 +44,7 @@ struct ResolutionData: Decodable, Sendable {
     var order=Order() {
         didSet {
             guard order != oldValue else {return}
-            if order.sheet != oldValue.sheet {playing=false;whole=nil}
+            if order.sheet != oldValue.sheet {playing=false}
             refresh()
         }
     }
@@ -117,6 +117,8 @@ struct ResolutionData: Decodable, Sendable {
                     guard let data=try? JSONEncoder().encode(next),let text=await DrawnMap.shared.sheet(String(decoding:data,as:UTF8.self)),
                           let made=await Task.detached(operation:{ SheetDrawing(text) }).value else {return}
                     loaded=next
+                    // Another sheet starts whole. A moved cut keeps the view.
+                    if made.box != drawing?.box {whole=nil}
                     drawing=made
                     fit()
                     continue

@@ -715,6 +715,43 @@ final class RemoteTests: XCTestCase {
         sleep(1)
         XCTAssertTrue(ship.hasFocus,"The wall does not stand where it was")
     }
+    /// Cook's Resolution in detail: another sheet, a part from the list, the moving cut and the full screen.
+    func testResolution() {
+        let app=launch("ships/detail")
+        XCTAssertTrue(app.staticTexts["resolution"].waitForExistence(timeout:30))
+        focus(app.buttons["sheet cross"],.right,in:app)
+        remote.press(.select)
+        let place=app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'feet from the after end'")).firstMatch
+        XCTAssertTrue(place.waitForExistence(timeout:10))
+        let before=place.label
+        remote.press(.playPause)
+        sleep(2)
+        remote.press(.playPause)
+        XCTAssertNotEqual(place.label,before,"The cut does not move")
+        snapshot("Moving cross-section")
+        let keel=app.buttons["part keel"]
+        focus(app.buttons["resolution tab 0"],.down,in:app)
+        focus(keel,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["partName"].waitForExistence(timeout:5))
+        snapshot("A part of the ship")
+        let full=app.buttons["sheetFull"]
+        focus(full,.up,in:app)
+        remote.press(.select)
+        sleep(1)
+        XCTAssertFalse(full.exists)
+        remote.press(.down)
+        sleep(1)
+        remote.press(.select)
+        remote.press(.select)
+        sleep(2)
+        snapshot("Full screen and closer")
+        remote.press(.menu)
+        XCTAssertTrue(full.waitForExistence(timeout:10))
+        remote.press(.menu)
+        XCTAssertTrue(app.buttons["ships discovery"].waitForExistence(timeout:10))
+        snapshot("Wall with the special")
+    }
     /// The hunt for the Bismarck and the battles of a ship open from her page.
     func testShipLinks() {
         var app=launch("ships/bismarck")
