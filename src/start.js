@@ -1,4 +1,4 @@
-import {createElement,ArrowRight,Coffee,HandHeart,Heart,Search,Wallet} from 'lucide'
+import {createElement,ArrowRight,ChevronLeft,ChevronRight,Coffee,HandHeart,Heart,Search,Wallet} from 'lucide'
 import {language,onLanguage,languageButton,t as label} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {battles,wars,yearText} from './battles/index.js'
@@ -79,9 +79,12 @@ const sections=()=>[
     rows:[[t('Questions and findings','Fragen und Befunde'),links.questions],[t('Map of dated sites','Karte datierter Fundorte'),''],
       ...['SJA','WES'].filter(id=>studyRegions[id]).map(id=>[t(studyRegions[id],german[studyRegions[id]]||studyRegions[id]),'?region='+id])]}
 ]
-// The painters of the row 'Watch artists paint', each at work in three stages, public/start/atelier-NAME-1 to -3.
-const stages=[['vigee','vigee-marie-antoinette-with-a-rose'],['friedrich','friedrich-wanderer-above-the-sea-of-fog'],['leonardo','leonardo-mona-lisa'],['goya','goya-the-third-of-may-1808']]
-  .flatMap(([name,id])=>[1,2,3].map(i=>({name:'atelier-'+name+'-'+i,id})))
+// The painters of the row 'Watch artists paint', in another order at every visit. Each has two covers in public/start,
+// atelier-ID-1 with the picture half done and -2 with the finished one, made by scripts/ateliers/covers.mjs.
+const painters=[...easels]
+for(let i=painters.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));[painters[i],painters[j]]=[painters[j],painters[i]]
+}
 const cardRows=['archive','culture','research']
 
 // Pictures of the history card, which change slowly. Each has a cut for phones and a -wide one for large screens.
@@ -113,7 +116,8 @@ export function createStart(go){
   languageButton(el.querySelector('header'))
   const q=s=>el.querySelector(s),input=q('input')
   const year=y=>number(Math.abs(y)).replace(/[.,]/g,'')+(y<0?t(' BCE',' v. Chr.'):t(' CE',' n. Chr.'))
-  let archive,shown=0,stage=0
+  const still=matchMedia('(prefers-reduced-motion: reduce)')
+  let archive,shown=0,painter=0,finished=false,rowUsed=-1e6
   // The open tab of each section, which stays when the language changes.
   const opened={}
   // On phones the bars of tabs scroll sideways. The open tab stays in view.
@@ -121,11 +125,15 @@ export function createStart(go){
     const bar=tab.parentElement
     bar.scrollLeft=tab.offsetLeft-bar.offsetLeft-(bar.clientWidth-tab.offsetWidth)/2
   }
-  // The picture of the painters says who is at work and opens that painting.
+  const atWork=()=>`atelier-${painters[painter][0]}-${finished?2:1}`
+  // The picture of the painters says who is at work and opens that painting, and the row below follows.
   function signCover(){
-    const [id,artist,title]=easels.find(([id])=>id===stages[stage].id),cover=q('.feature .cover')
+    const [id,artist,title]=painters[painter],cover=q('.feature .cover'),row=q('.feature ul')
     cover.href=links.art+'?paint='+id
     cover.querySelector('span').innerHTML=`<strong>${t(artist[0],artist[1]||artist[0])}</strong> ${t(title[0],title[1]||title[0])}`
+    ;[...row.children].forEach((item,i)=>item.classList.toggle('now',i===painter))
+    const item=row.children[painter]
+    if(performance.now()>rowUsed+15000)row.scrollTo({left:item.offsetLeft-row.offsetLeft-20,behavior:still.matches?'auto':'smooth'})
   }
   function render(){
     el.setAttribute('aria-label',t('Start page','Startseite'))
@@ -157,11 +165,12 @@ export function createStart(go){
     }
     const named=([,artist,title])=>[t(artist[0],artist[1]||artist[0]),t(title[0],title[1]||title[0])]
     const paint=id=>links.art+'?paint='+id,every=links.art+'?show=atelier'
-    const feature=`<section class="feature"><a class="cover" href="${paint(stages[stage].id)}">${picture(stages[stage].name)}<span></span></a>
+    const feature=`<section class="feature"><div class="show"><a class="cover" href="${paint(painters[painter][0])}" draggable="false">${picture(atWork())}<span></span></a>
+        <div><button type="button" data-swipe="-1" aria-label="${t('Previous painter','Vorheriger Maler')}">${createElement(ChevronLeft).outerHTML}</button><button type="button" data-swipe="1" aria-label="${t('Next painter','Nächster Maler')}">${createElement(ChevronRight).outerHTML}</button></div></div>
       <div class="about">${title({name:t('Watch artists paint','Künstlern beim Malen zusehen'),to:every})}
         <p>${t('In the studio the picture grows stroke by stroke. Beside it, chapters with maps tell the story of artist and work.','Im Atelier wächst das Bild Strich für Strich. Daneben erzählen Kapitel mit Karten die Geschichte von Künstler und Werk.')}</p>
         <a class="all" href="${every}">${t(`All ${easels.length} paintings`,`Alle ${easels.length} Gemälde`)}</a></div>
-      <ul aria-label="${t('Paintings','Gemälde')}">${easels.map(easel=>`<li><a href="${paint(easel[0])}"><img src="./art/works/${easel[0]}-s.webp" alt="" loading="lazy"><strong>${named(easel)[0]}</strong><small>${named(easel)[1]}</small></a></li>`).join('')}</ul></section>`
+      <ul aria-label="${t('Paintings','Gemälde')}">${painters.map(easel=>`<li><a href="${paint(easel[0])}"><img src="./art/works/${easel[0]}-s.webp" alt="" loading="lazy"><strong>${named(easel)[0]}</strong><small>${named(easel)[1]}</small></a></li>`).join('')}</ul></section>`
     const [first,...others]=all.filter(s=>s.tabs).map(wide)
     q('.sectionCards').innerHTML=first+feature+others.join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
       .map(row=>`<div class="cards ${row[0].row}${row.length<3?' flat':row.length===4?' four':''}">${row.map(card).join('')}</div>`).join('')
@@ -179,15 +188,14 @@ export function createStart(go){
     }
     // The apps leave out the beta link, because Apple allows no betas in the App Store.
     q('footer').innerHTML=`<p><strong>© 2026 Hilthart Pedersen</strong> · ${t('Site design, texts and code. Maps, data and pictures from others keep the rights and licences of their','Gestaltung, Texte und Code. Für Karten, Daten und Bilder Dritter gelten die Rechte und Lizenzen ihrer')} <a href="https://github.com/h3pdesign/MapHistory#sources-and-licences" target="_blank" rel="noopener">${t('sources','Quellen')}</a>.</p>
-      <span>${t('Header: Europe in 1812, Andriveau-Goujon, David Rumsey Map Collection. Research: Stonehenge, c. 1890–1900, Library of Congress. Genealogy: portraits in the public domain. Art: Raphael, The School of Athens. Painters at work: studio pictures by Vigée Le Brun, Kersting, Maccari and Goya, changed. Music: portraits of Vivaldi, Bach, Mozart and Beethoven. Inventions: Galerie des Machines, Paris 1889 (CC BY 2.0). All Wikimedia Commons','Titelbild: Europa 1812, Andriveau-Goujon, David Rumsey Map Collection. Forschung: Stonehenge, um 1890–1900, Library of Congress. Genealogie: gemeinfreie Bildnisse. Kunst: Raffael, Die Schule von Athen. Maler bei der Arbeit: Atelierbilder von Vigée Le Brun, Kersting, Maccari und Goya, verändert. Musik: Bildnisse von Vivaldi, Bach, Mozart und Beethoven. Erfindungen: Galerie des Machines, Paris 1889 (CC BY 2.0). Alle Wikimedia Commons')}</span>
+      <span>${t('Header: Europe in 1812, Andriveau-Goujon, David Rumsey Map Collection. Research: Stonehenge, c. 1890–1900, Library of Congress. Genealogy: portraits in the public domain. Art: Raphael, The School of Athens. Painters at work: portraits and studio pictures of their time, changed, credits in each story; photographs for Watteau (Museo Santa Caterina, Treviso) and Constable (Stephencdickson) CC BY-SA 4.0. Music: portraits of Vivaldi, Bach, Mozart and Beethoven. Inventions: Galerie des Machines, Paris 1889 (CC BY 2.0). All Wikimedia Commons','Titelbild: Europa 1812, Andriveau-Goujon, David Rumsey Map Collection. Forschung: Stonehenge, um 1890–1900, Library of Congress. Genealogie: gemeinfreie Bildnisse. Kunst: Raffael, Die Schule von Athen. Maler bei der Arbeit: historische Bildnisse und Atelierbilder, verändert, Nachweise in jeder Geschichte; Aufnahmen zu Watteau (Museo Santa Caterina, Treviso) und Constable (Stephencdickson) CC BY-SA 4.0. Musik: Bildnisse von Vivaldi, Bach, Mozart und Beethoven. Erfindungen: Galerie des Machines, Paris 1889 (CC BY 2.0). Alle Wikimedia Commons')}</span>
       ${app?'':`<a href="https://testflight.apple.com/join/uv3X4rk4" target="_blank" rel="noopener">${t('Mac and Apple TV beta','Beta für Mac und Apple TV')}</a>`}
       <a href="https://h3pdesign.github.io/MapHistory/privacy.html" target="_blank" rel="noopener">${t('Privacy','Datenschutz')}</a>`
   }
   onLanguage(render)
   fetch('./history/manifest.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{archive=data;render()}).catch(()=>{})
-  const still=matchMedia('(prefers-reduced-motion: reduce)')
   // The next picture loads only when its turn comes, and fades in once it is ready.
-  async function turn(cover,next,wide,duration){
+  async function turn(cover,next,wide,duration,side){
     const box=q(cover),old=box.querySelector('picture')
     if(box.querySelectorAll('picture').length>1)return
     old.insertAdjacentHTML('afterend',picture(next,wide))
@@ -195,7 +203,8 @@ export function createStart(go){
     try{await added.lastElementChild.decode()}catch{return void added.remove()}
     // A change of language draws the cards again.
     if(!added.isConnected)return
-    added.animate({opacity:[0,1]},{duration,easing:'ease-in-out'}).finished.catch(()=>{}).then(()=>old.remove())
+    if(side)old.animate({transform:['none',`translateX(${-side*100}%)`]},{duration,easing:'ease-in-out',fill:'forwards'})
+    added.animate(side?{transform:[`translateX(${side*100}%)`,'none']}:{opacity:[0,1]},{duration,easing:'ease-in-out'}).finished.catch(()=>{}).then(()=>old.remove())
     return true
   }
   const resting=()=>!el.open||document.hidden||still.matches
@@ -203,11 +212,32 @@ export function createStart(go){
     const next=(shown+1)%covers.length
     if(!resting()&&await turn('.history .cover',covers[next],true,2500))shown=next
   },9000)
-  // The painting grows in three stages, then the next painter follows.
+  // The painting is finished, then the next painter comes in from the side. A swipe or the arrows do it at once.
+  let changed=0,pressed,swiped=false
+  async function swipe(by){
+    const was=[painter,finished]
+    painter=(painter+by+painters.length)%painters.length;finished=still.matches
+    if(await turn('.feature .cover',atWork(),false,still.matches?1:700,by)){changed=performance.now();signCover()}
+    else [painter,finished]=was
+  }
   setInterval(async()=>{
-    const next=(stage+1)%stages.length
-    if(!resting()&&await turn('.feature .cover',stages[next].name,false,1800)){stage=next;signCover()}
-  },4200)
+    if(resting()||pressed||performance.now()<changed+3800)return
+    if(finished)return swipe(1)
+    finished=true
+    if(await turn('.feature .cover',atWork(),false,1800))changed=performance.now()
+    else finished=false
+  },1000)
+  el.addEventListener('pointerdown',e=>{
+    swiped=false
+    if(e.target.closest('.feature .cover'))pressed=[e.clientX,e.clientY]
+  })
+  el.addEventListener('pointermove',e=>{
+    const x=pressed&&e.clientX-pressed[0]
+    if(!pressed||Math.abs(x)<36||Math.abs(x)<Math.abs(e.clientY-pressed[1]))return
+    pressed=null;swiped=true;swipe(x<0?1:-1)
+  })
+  for(const end of ['pointerup','pointercancel'])el.addEventListener(end,()=>{pressed=null})
+  for(const use of ['pointerdown','wheel'])el.addEventListener(use,e=>{if(e.target.closest('.feature ul'))rowUsed=performance.now()},{passive:true})
   function choose(tab){
     const bar=tab.parentElement
     opened[bar.dataset.section]=[...bar.children].indexOf(tab)
@@ -219,8 +249,12 @@ export function createStart(go){
     reveal(tab)
   }
   el.addEventListener('click',e=>{
-    const tab=e.target.closest('[role=tab]')
+    const tab=e.target.closest('[role=tab]'),arrow=e.target.closest('[data-swipe]')
     if(tab)choose(tab)
+    if(arrow)swipe(Number(arrow.dataset.swipe))
+    // A swipe over the picture does not open it.
+    if(swiped&&e.target.closest('.feature .cover'))e.preventDefault()
+    swiped=false
   })
   el.addEventListener('keydown',e=>{
     const tab=e.target.closest('[role=tab]')
