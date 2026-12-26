@@ -7,7 +7,7 @@ import {fromGrid} from '../src/relief.js'
 import {promisify} from 'node:util'
 import {execFile} from 'node:child_process'
 import {deflateRaw,deflateRawSync} from 'node:zlib'
-import {gunBadge,gunBand} from '../src/shipGuns.js'
+import {bands as gunBands,gunBadge,gunBand} from '../src/shipGuns.js'
 import {battles,loadBattle,wars} from '../src/battles/index.js'
 import {journeyGroups} from '../src/startJourneys.js'
 import {fleetOf} from '../src/fleet.js'
@@ -264,11 +264,12 @@ let shipNames
   const armed=['en','de'].map(l=>Function('t','number','make','section','outward',guns[0]+'return gunSection')((en,de)=>l==='de'?de:en,n=>n.toLocaleString(l),
     (tag,name,...inside)=>({tag,inside}),(title,list,note)=>({lines:(list?.inside||[]).map(({inside:[n,text]})=>[n.inside[0],text.inside[0],text.inside[1]?.inside?.[0]||'']),note:note.inside.filter(Boolean).join('')}),text=>text))
   // The colour of a ship's guns: 6 for the most or heaviest to 1, see src/shipGuns.js.
-  const badgeOf=(count,list)=>{const b=gunBadge(count,list);return b&&{level:b.level,steel:b.scale==='steel'||undefined,text:b.words}}
+  const badgeOf=(count,list)=>{const b=gunBadge(count,list);return b&&{level:b.level,steel:b.scale==='steel'||undefined,text:b.words,rank:b.scale==='sail'?1e6+b.value*100:b.value*100+parseInt(b.words[0])}}
   const gunsOf=d=>{
     const own=weapons[d.arms],plain=d.guns&&!d.steel&&d.model.model==='battle'
     if(!own&&!plain&&!d.steel)return
-    const [en,de]=armed.map(f=>f(own,plain&&d.guns)),list={lines:en.lines.map((line,i)=>({count:line[0],what:[line[1],de.lines[i][1]],place:line[2]?[line[2],de.lines[i][2]]:undefined,level:own?gunBand(own.w[i])?.level:undefined})),note:[en.note,de.note]},key=JSON.stringify(list)
+    const [en,de]=armed.map(f=>f(own,plain&&d.guns)),list={lines:en.lines.map((line,i)=>({count:line[0],what:[line[1],de.lines[i][1]],place:line[2]?[line[2],de.lines[i][2]]:undefined,level:own?gunBand(own.w[i])?.level:undefined,
+      each:own&&gunBand(own.w[i])?.n||undefined,mixed:own?.w[i].includes('/')||undefined})),scale:own?.w.map(gunBand).find(Boolean)?.scale,note:[en.note,de.note]},key=JSON.stringify(list)
     if(!listed.has(key))listed.set(key,lists.push(list)-1)
     return listed.get(key)
   }
@@ -301,6 +302,8 @@ let shipNames
     parts:Object.entries(sections).map(([id,[name,kinds]])=>({id,name,kinds})),
     kinds:Object.entries(kinds).map(([id,n])=>({id,name:n.slice(0,2),one:n.slice(2)})),
     countries:Object.entries(countries).map(([id,name])=>({id,name})),
+    // The heaviest band of each scale stands first.
+    bands:Object.fromEntries(Object.entries(gunBands).map(([id,list])=>[id,list.map(([,name])=>name)])),
     events,orders:Object.entries(orders).map(([id,name])=>({id,name})),
     ships:[...(await load('public/ships/index.json')).map(s=>{
       const {id,n,c,k,y,z,p,g,t,m,a}=s,d=ships[id],days=d.days&&hourly(parseInt(d.days[0].split('event=')[1]))

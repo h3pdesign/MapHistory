@@ -59,6 +59,7 @@
 		90562357E02B23CDA966F1F2 /* Moon.metal in Sources */ = {isa = PBXBuildFile; fileRef = 535FA54C0AD2E19AEC7D6434 /* Moon.metal */; };
 		922B0F53E10FC20846F6B5B2 /* TileWall.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AB93297DC8E443409F34451 /* TileWall.swift */; };
 		93208397AC2B5F26B2660EEC /* Vision.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 269E86BE21297116C4284AB1 /* Vision.xcassets */; };
+		94AE7B188D063CADA12E5EA2 /* ShipGuns.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA3518D8CE804DB8E3D1BD38 /* ShipGuns.swift */; };
 		9567C6FFE287FC0A64D85C76 /* EngineTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B5AA69A7C34563D2CC2B274 /* EngineTV.swift */; };
 		9574F71211FBAAAAA31AB529 /* AtlasModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 032374E566C6058ADDAEBDC9 /* AtlasModel.swift */; };
 		96DB65902B9E19EDA1C65053 /* CivilisationsTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 147DA246BCFBE3774796D327 /* CivilisationsTV.swift */; };
@@ -240,6 +241,7 @@
 		EBE9B1C677A90FCF8CE54890 /* EaselPicture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EaselPicture.swift; sourceTree = "<group>"; };
 		ED207CBBC4D12781C12DDE8A /* ArmiesTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArmiesTV.swift; sourceTree = "<group>"; };
 		F118D1914B4279BB0E65BA86 /* ScienceTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScienceTV.swift; sourceTree = "<group>"; };
+		FA3518D8CE804DB8E3D1BD38 /* ShipGuns.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShipGuns.swift; sourceTree = "<group>"; };
 		FC7037CE0F3E3D38B28C3B9D /* DrawnMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrawnMap.swift; sourceTree = "<group>"; };
 		FCC4BF5A05281B9E65C3304A /* ArtData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtData.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -402,6 +404,7 @@
 				19A70BF775378C029013F9CD /* SheetDrawing.swift */,
 				1185537A5A0F419A7A7C83A1 /* ShipData.swift */,
 				7A3A82E66AEC30EDA5CA6892 /* ShipDetailTV.swift */,
+				FA3518D8CE804DB8E3D1BD38 /* ShipGuns.swift */,
 				75A7E2D47715B3D14965D929 /* ShipStand.swift */,
 				9128B9FE0EFAC79ECEB3B420 /* ShipsTV.swift */,
 				B332C9E058E8BF495553EED6 /* Studio.metal */,
@@ -904,6 +907,7 @@
 				62B69D0AB3E70D4E1288DD19 /* SheetDrawing.swift in Sources */,
 				1B2CF5A73615303F920BB886 /* ShipData.swift in Sources */,
 				EB8B0F0BD22391F7AFEF1AD6 /* ShipDetailTV.swift in Sources */,
+				94AE7B188D063CADA12E5EA2 /* ShipGuns.swift in Sources */,
 				E2F2828FE376C50301AFFE59 /* ShipStand.swift in Sources */,
 				F97922F06CC7E972D5FB9F5E /* ShipsTV.swift in Sources */,
 				C9AE87ABFF0F2A2FA34BD5BA /* Studio.metal in Sources */,

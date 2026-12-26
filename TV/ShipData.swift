@@ -38,9 +38,19 @@ struct ShipData: Decodable, Sendable {
     struct Entry:Decodable,Sendable {let date,text:[String]}
     /// What a ship carries, line by line, and where that is known from.
     struct Arms:Decodable,Sendable {
-        struct Line:Decodable,Sendable {let count:String;let what:[String];let place:[String]?}
+        struct Line:Decodable,Sendable {let count:String;let what:[String];let place:[String]?;let level,each:Int?;let mixed:Bool?}
         let lines:[Line]
+        /// Which bands its colours come from: shot or steel.
+        let scale:String?
         let note:[String]
+    }
+    /// The number of guns, or the heaviest gun of a steel ship, with its band from 1 to 6.
+    struct Badge:Decodable,Sendable {
+        let level:Int
+        let rank:Double
+        let steel:Bool?
+        let text:[String]
+        var scale:String {steel==true ? "steel":"sail"}
     }
     struct Moment:Decodable,Sendable {let event,year:Int;let name:[String]}
     struct Days:Decodable,Sendable {let event:Int;let name:[String]}
@@ -65,6 +75,7 @@ struct ShipData: Decodable, Sendable {
         let own:Bool?
         /// The place of its guns in the list of all.
         let armed:Int?
+        let badge:Badge?
         /// Its years are those from the commissioning to the end, not only those of this atlas.
         let dated:Bool?
         let link:String?
@@ -103,6 +114,8 @@ struct ShipData: Decodable, Sendable {
     let arms:[Arms]
     let events:[Moment]
     let orders:[Named]
+    /// The names of the colours of the guns, the heaviest first, by their scale.
+    let bands:[String:[[String]]]
     static let shared:ShipData?=CollectionFiles.read("ships/register")
     private static let places=Dictionary(uniqueKeysWithValues:(shared?.ships ?? []).enumerated().map { ($1.id,$0) })
 
@@ -147,6 +160,8 @@ struct ShipData: Decodable, Sendable {
     var order="kind" {didSet {arrange()}}
     var tr=Lang(de:Lang.preferred) {didSet {if tr.de != oldValue.de {arrange()}}}
     var stories=false {didSet {filter()}}
+    /// A band of guns, such as "sail6" for a hundred and more.
+    var guns="" {didSet {filter()}}
     var query="" {didSet {if query != oldValue {filter()}}}
     /// The ship whose page is open. Without one the wall shows.
     private(set) var current:ShipData.Ship?
@@ -184,12 +199,13 @@ struct ShipData: Decodable, Sendable {
         let kinds=kinds
         found=all.filter { s in
             (kinds?.contains(s.kind) != false) && (kind.isEmpty || s.kind==kind) && (country.isEmpty || s.country==country) && (theme.isEmpty || s.themes?.contains(theme)==true) && (!stories || s.story != nil)
+                && (guns.isEmpty || s.badge.map { $0.scale+String($0.level)==guns }==true)
                 && (within.map { s.from<=$0.to && (s.to ?? s.from)>=$0.from } ?? true) && Archive.matches(words[s.id] ?? "",wanted)
         }
         arrange()
     }
     /// Whether nothing is chosen, so that the ships drawn in detail stand above the wall.
-    var plain:Bool {(part.isEmpty || part=="ships") && order=="kind" && query.isEmpty && kind.isEmpty && country.isEmpty && theme.isEmpty && period.isEmpty && !stories}
+    var plain:Bool {(part.isEmpty || part=="ships") && order=="kind" && query.isEmpty && kind.isEmpty && country.isEmpty && theme.isEmpty && period.isEmpty && guns.isEmpty && !stories}
     /// Leads from a chosen group back to all of them.
     var widen:(()->Void)? {
         if order=="kind",!kind.isEmpty {return { self.kind="" }}
@@ -233,6 +249,9 @@ struct ShipData: Decodable, Sendable {
             let sorted=found.map { ($0,tr($0.name)) }.sorted { $0.1.localizedStandardCompare($1.1) == .orderedAscending }
             let heads=Dictionary(sorted.map { ($0.0.id,String(ShipData.plain($0.1).first { $0.isLetter } ?? "#").uppercased()) },uniquingKeysWith:{ a,_ in a })
             parts=Part.headed(sorted.map(\.0)) { heads[$0.id] ?? "" };return
+        case "guns":
+            let sorted=found.enumerated().sorted { ($1.element.badge?.rank ?? -1,$0.offset)<($0.element.badge?.rank ?? -1,$1.offset) }.map(\.element)
+            parts=Part.headed(sorted) { GunBand.title($0,tr) };return
         case "length": parts=[Part(id:"length",items:found.filter { $0.length != nil }.sorted { ($0.length ?? 0)>($1.length ?? 0) })];return
         default: break
         }

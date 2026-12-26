@@ -1251,6 +1251,35 @@ final class RemoteTests: XCTestCase {
         sleep(1)
         XCTAssertTrue(ship.hasFocus,"The wall does not stand where it was")
     }
+    /// The guns in colour: the ships of one band only, the order by guns, and the guns of a ship deck by deck.
+    func testShipGuns() {
+        let app=launch("ships/order/guns")
+        let first=app.buttons["guns sail6"]
+        XCTAssertTrue(first.waitForExistence(timeout:30))
+        let heading=app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH 'Guns under sail: 100'")).firstMatch
+        XCTAssertTrue(heading.waitForExistence(timeout:10))
+        focus(first,.down,in:app)
+        focus(app.buttons["guns sail5"],.right,in:app)
+        remote.press(.select)
+        XCTAssertTrue(heading.waitForNonExistence(timeout:10))
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH 'Guns under sail: 80'")).firstMatch.exists)
+        sleep(2)
+        snapshot("Ships of 80 to 99 guns")
+        remote.press(.select)
+        XCTAssertTrue(heading.waitForExistence(timeout:10))
+        app.terminate()
+        for ship in ["vasa","bismarck"] {
+            let app=launch("ships/"+ship)
+            let last=app.descendants(matching:.any)["shipGuns"].firstMatch
+            XCTAssertTrue(app.buttons["turnShip"].waitForExistence(timeout:30))
+            XCTAssertTrue(app.descendants(matching:.any)["gunTotal"].firstMatch.waitForExistence(timeout:10))
+            focus(app.buttons["shipDetail"],.down,in:app)
+            for _ in 0..<3 where last.frame.minY>500 {remote.press(.down);sleep(1)}
+            sleep(2)
+            snapshot("The guns of "+ship)
+            app.terminate()
+        }
+    }
     /// The register also holds tanks, guns and soldiers: a part of it, a unit on her base and one of the same time.
     func testArmies() {
         let app=launch("ships")

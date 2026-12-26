@@ -57,6 +57,7 @@ struct ShipsTV: View {
             ScrollViewReader { scroll in
                 ScrollView {
                     TileWall<ShipData.Ship,ShipTile>.start
+                    if wall.part.isEmpty || wall.part=="ships" {GunLegend(chosen:$wall.guns,tr:tr)}
                     if wall.ready,wall.found.isEmpty {
                         Text(tr("No model matches. Try fewer filters.","Kein Modell passt dazu. Versuchen Sie es mit weniger Filtern.")).font(.copy).foregroundStyle(Color.quiet).padding(.top,40)
                     }
@@ -105,6 +106,7 @@ private struct ShipTile: View {
             RadialGradient(colors:[Color(hex:"#f8faf9"),Color(hex:"#dfe8e8")],center:UnitPoint(x:0.5,y:0.3),startRadius:0,endRadius:300)
                 .aspectRatio(1.5,contentMode:.fit).overlay {DrawingImage(file:ship.file,size:432,ground:.clear)}
                 .clipShape(RoundedRectangle(cornerRadius:10))
+                .overlay(alignment:.topTrailing) {if let badge=ship.badge {GunBadge(text:tr(badge.text),level:badge.level,size:17).padding(6)}}
             Text(tr(ship.name)).font(.system(size:22,weight:.semibold)).lineLimit(1).minimumScaleFactor(0.8).padding(.top,6)
             Text(ship.years(tr)+" · "+tr(ShipData.shared?.country(ship.country) ?? [""])).font(.system(size:19)).foregroundStyle(Color.quiet).lineLimit(1).minimumScaleFactor(0.8)
             Text(length ? ship.length.map { tr("\(tr.number($0)) m long","\(tr.number($0)) m lang") } ?? " ":ship.strength(tr)).font(.system(size:19)).foregroundStyle(Color.quiet).lineLimit(1)
@@ -218,19 +220,7 @@ private struct ShipPage: View {
             ForEach(ship.facts ?? [],id:\.name) {fact(tr($0.name),tr($0.text))}
         }
         if let list=ship.armed,let arms=ShipData.shared?.arms[list] {
-            Heading(text:tr("Guns","Bewaffnung"))
-            Reading {
-                ForEach(arms.lines.indices,id:\.self) { i in
-                    HStack(alignment:.firstTextBaseline,spacing:16) {
-                        Text(arms.lines[i].count).bold().monospacedDigit().frame(width:80,alignment:.trailing)
-                        VStack(alignment:.leading,spacing:2) {
-                            Text(tr(arms.lines[i].what))
-                            if let place=arms.lines[i].place {Text(tr(place)).font(.system(size:21)).foregroundStyle(Color.quiet)}
-                        }.frame(maxWidth:.infinity,alignment:.leading)
-                    }.accessibilityElement(children:.combine).accessibilityIdentifier("shipGuns")
-                }
-                Text(tr(arms.note)).font(.system(size:21)).foregroundStyle(Color.quiet)
-            }
+            ShipGuns(ship:ship,arms:arms,tr:tr)
         }
         if ship.common != true,ship.land != true {
             Heading(text:tr("History and deployments","Geschichte und Einsätze"))
