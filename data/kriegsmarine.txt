@@ -133,6 +133,11 @@ rig Steam turbines, 160,000 hp, 31 knots | Dampfturbinen, 160.000 PS, 31 Knoten
 arms 9x28cm 3t3;12x15cm c;14x10.5cm aa;16x3.7cm aa;3 planes
 ? Fast, well armoured battleships with guns that were light for their size. The two sisters mostly sailed together until the dash through the Channel in 1942. | Schnelle, gut gepanzerte Schlachtschiffe mit Geschützen, die für ihre Größe leicht waren. Die beiden Schwestern fuhren meist zusammen, bis zum Kanaldurchbruch 1942.
 Scharnhorst | kmw | 1936-10-03 | 1939-01-07 | ships 1943-12-26
+
+= armour | gneisenau38 | Scharnhorst-class battleship | Schlachtschiff der Scharnhorst-Klasse | 234.9 x 30.0 | 1,669 to 1,840 / 1669 bis 1840 | gnb
+rig Steam turbines, 160,000 hp, 31 knots | Dampfturbinen, 160.000 PS, 31 Knoten
+arms 9x28cm 3t3;12x15cm c;14x10.5cm aa;16x3.7cm aa;3 planes
+? Fast, well armoured battleships with guns that were light for their size. The two sisters mostly sailed together until the dash through the Channel in 1942. | Schnelle, gut gepanzerte Schlachtschiffe mit Geschützen, die für ihre Größe leicht waren. Die beiden Schwestern fuhren meist zusammen, bis zum Kanaldurchbruch 1942.
 Gneisenau | dwk | 1936-12-08 | 1938-05-21 | block 1945-03-27, scrap 1951
 
 = cruiser | deutschland33 | Deutschland-class armoured ship | Panzerschiff der Deutschland-Klasse | 186.0 x 20.7 | about 1,150 / etwa 1150 | gnp
@@ -153,6 +158,11 @@ arms 8x20.3cm 4t2;12x10.5cm aa;12x3.7cm aa;8x2cm aa;12x53.3cm tt;3 planes
 ? Large heavy cruisers with thirsty and delicate engines, badly suited for raids in the Atlantic. Of five ships only three were finished. | Große Schwere Kreuzer mit durstigen und empfindlichen Maschinen, für Fahrten im Atlantik schlecht geeignet. Von fünf Schiffen wurden nur drei fertig.
 Admiral Hipper | bv | 1937-02-06 | 1939-04-29 | scut 1945-05-03, scrap 1949
 Blücher | dwk | 1937-06-08 | 1939-09-20 | coast 1940-04-09
+
+= cruiser | seydlitz39 | Admiral Hipper-class heavy cruiser | Schwerer Kreuzer der Admiral-Hipper-Klasse | 212.5 x 21.8 | about 1,600 / etwa 1600 | gnh
+rig Steam turbines, 132,000 hp, 32 knots | Dampfturbinen, 132.000 PS, 32 Knoten
+arms 8x20.3cm 4t2;12x10.5cm aa;12x3.7cm aa;8x2cm aa;12x53.3cm tt;3 planes
+? Large heavy cruisers with thirsty and delicate engines, badly suited for raids in the Atlantic. Of five ships only three were finished. | Große Schwere Kreuzer mit durstigen und empfindlichen Maschinen, für Fahrten im Atlantik schlecht geeignet. Von fünf Schiffen wurden nur drei fertig.
 Seydlitz | weser | 1939-01-19 | | never, scut 1945-01-29, scrap 1958
 Lützow | weser | 1939-07-01 | | ussr 1940-05, scrap 1960
 
