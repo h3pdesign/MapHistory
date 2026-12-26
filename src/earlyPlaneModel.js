@@ -1,10 +1,13 @@
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {earlyPlaneForms} from './earlyPlaneForms.js'
+import {spiritParts,swirls} from './spiritParts.js'
 
 // Aircraft from the first gliders to the airliners of 1939 as models: cloth and corrugated metal, struts, wires, floats and wheels.
 // src/earlyPlaneForms.js holds the measures of each in metres. x counts from the nose to the tail, y up, z to starboard.
 // The fighters and bombers of the Second World War come from src/planeModel.js.
+// Parts that only one aircraft has.
+const special={spirit:spiritParts}
 const lerp=(a,b,k)=>a+(b-a)*k
 const along=(rows,k)=>{
   const i=Math.max(1,rows.findIndex(r=>r[0]>=k)),b=rows[rows.at(-1)[0]<k?rows.length-1:i],a=rows[rows.indexOf(b)-1]||b,part=a===b?0:Math.min(1,Math.max(0,(k-a[0])/(b[0]-a[0])))
@@ -20,6 +23,7 @@ function sheet(kind){
   const map=new T.CanvasTexture(c);map.wrapS=map.wrapT=T.RepeatWrapping;map.anisotropy=8
   return map
 }
+function polished(){const map=new T.CanvasTexture(swirls());map.colorSpace=T.SRGBColorSpace;map.anisotropy=8;return map}
 /** Builds the model with its nose towards +x. Gives back {group,props,length,span,belly,box,dispose} for src/planeStage.js. */
 export function buildEarlyPlane(id){
   const form=earlyPlaneForms[id],{L,span}=form,middle=form.middle??L*.44,group=new T.Group(),props=[],trash=[],heaps=new Map(),maps={}
@@ -27,9 +31,9 @@ export function buildEarlyPlane(id){
   const plain=(color,more={})=>own(new T.MeshStandardMaterial({color,roughness:.6,metalness:.05,side:T.DoubleSide,...more}))
   const skins={}
   for(const [key,[colour,kind='paint']] of Object.entries(form.skins)){
-    const map=kind==='paint'||kind==='wood'?null:maps[kind]??=own(sheet(kind))
+    const map=['paint','wood','dope'].includes(kind)?null:maps[kind]??=own(kind==='swirl'?polished():sheet(kind))
     skins[key]=plain(colour,{
-      cloth:{map,roughness:.82},wood:{roughness:.5},paint:{roughness:.42},metal:{map,metalness:.75,roughness:.34},
+      cloth:{map,roughness:.82},wood:{roughness:.5},paint:{roughness:.42},metal:{map,metalness:.75,roughness:.34},dope:{roughness:.46,metalness:.4},swirl:{map,metalness:.7,roughness:.36},
       ridged:{bumpMap:map,bumpScale:2.2,map,metalness:.6,roughness:.42}
     }[kind])
   }
@@ -57,8 +61,8 @@ export function buildEarlyPlane(id){
     g.setAttribute('position',new T.Float32BufferAttribute(flat,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv.flat(),2));g.setIndex(index);g.computeVertexNormals()
     return g
   }
-  const edge=([x,w,h,y],q,square,z=0)=>{const a=q*2*Math.PI,s=Math.sin(a),c=Math.cos(a),e=2/square;return [x,y+h*Math.sign(s)*Math.abs(s)**e,z+w*Math.sign(c)*Math.abs(c)**e]}
-  // Bodies, boats, floats and nacelles: rows of [x, half width, half height, height of the middle]. `parts` gives [skin, test] for a second colour, where test(x, y) is above 0.
+  const edge=([x,w,h,y,own],q,square,z=0)=>{const a=q*2*Math.PI,s=Math.sin(a),c=Math.cos(a),e=2/(own??square);return [x,y+h*Math.sign(s)*Math.abs(s)**e,z+w*Math.sign(c)*Math.abs(c)**e]}
+  // Bodies, boats, floats and nacelles: rows of [x, half width, half height, height of the middle], and a fifth for its own `square`. `wrap` lays one picture around it. `parts` gives [skin, test] for a second colour, where test(x, y) is above 0.
   // The painted edge between two parts is cut through the triangles, so that it stays clean.
   const smoothed=(s,smooth)=>{
     const rows=[]
@@ -77,11 +81,16 @@ export function buildEarlyPlane(id){
     })
     return rows
   }
-  function body({s,z=0,square=2,skin,smooth=4,parts=[],shift=0}){
-    const rows=smoothed(s,smooth),around=36
+  function body({s,z=0,square=2,skin,smooth=4,parts=[],shift=0,wrap,around=36}){
+    const rows=smoothed(s,smooth)
     mirrored(z,side=>{
       const points=[],uv=[],index=[],n=around+1
       for(const row of rows)for(let i=0;i<=around;i++){points.push(edge(row,i/around,square,side*z+shift));uv.push([i/around*(row[1]+row[2])*3.6,row[0]])}
+      if(wrap)rows.forEach((row,r)=>{
+        let far=0
+        const way=points.slice(r*n,r*n+n).map((p,i,all)=>far+=i&&Math.hypot(p[1]-all[i-1][1],p[2]-all[i-1][2]))
+        way.forEach((w,i)=>{uv[r*n+i]=[w/far,(row[0]-rows[0][0])/(rows.at(-1)[0]-rows[0][0])]})
+      })
       for(let r=0;r<rows.length-1;r++)for(let i=0;i<around;i++){const a=r*n+i;index.push(a,a+1,a+n+1,a,a+n+1,a+n)}
       for(const r of [0,rows.length-1]){
         const [x,,,y]=rows[r],m=points.push([x,y,side*z+shift])-1;uv.push([0,x])
@@ -116,21 +125,26 @@ export function buildEarlyPlane(id){
   }
   // Wings and tails: rows of [out, front edge, depth, height]. upright: rows of [height, front edge, depth] for fins.
   const profile=[[0,0],[.012,.32],[.05,.6],[.13,.86],[.3,1],[.5,.86],[.75,.45],[1,.02]],outline=[...profile,...profile.slice(1,-1).reverse().map(([x,y])=>[x,-y*.72])]
-  function blade({r,thick=.05,camber=.045,round=.4,skin},{upright,z=0,side=1}={}){
-    const first=r[0][0],last=r.at(-1)[0],cuts=[],points=[],uv=[],index=[],n=outline.length
+  // `crisp` rounds the section more finely, keeps the light on top and below apart at the rear edge, for thin tails with curved outlines, and leaves the wing open in the middle, where both halves meet.
+  const fine=smoothed(profile,3),sharp=[...fine,[1,-.02],...fine.slice(1,-1).reverse().map(([x,y])=>[x,-y*.72])]
+  function blade({r,thick=.05,camber=.045,round=.4,skin,crisp},{upright,z=0,side=1}={}){
+    if(crisp&&r.length>5)r=smoothed(r,4)
+    const first=r[0][0],last=r.at(-1)[0],ring=crisp?sharp:outline,points=[],uv=[],index=[],n=ring.length
+    let cuts=[]
     for(let i=0;i<=24;i++)cuts.push(lerp(first,last-round,i/24))
     for(let i=1;i<=8;i++)cuts.push(last-round+round*Math.sin(i/8*Math.PI/2))
     for(const row of r.slice(1,-1))if(row[0]<last-round)cuts.push(row[0])
     cuts.sort((a,b)=>a-b)
+    if(crisp)cuts=cuts.filter((k,i)=>!i||k-cuts[i-1]>1e-3)
     for(const k of cuts){
       const row=along(r,k),over=round&&k>last-round?(k-last+round)/round:0,kept=Math.sqrt(Math.max(.003,1-over*over)),deep=row[2]*kept,front=row[1]+row[2]*(1-kept)*.42,half=(row[4]??thick)*row[2]/2*kept
-      for(const [u,v] of outline){
+      for(const [u,v] of ring){
         points.push(upright?[front+deep*u,k,z+v*half]:[front+deep*u,row[3]+v*half+camber*4*u*(1-u)*deep,side*k])
         uv.push([k,front+deep*u])
       }
     }
-    for(let i=0;i<cuts.length-1;i++)for(let j=0;j<n;j++){const a=i*n+j,b=i*n+(j+1)%n;index.push(a,b,b+n,a,b+n,a+n)}
-    for(const row of [0,cuts.length-1])for(let j=1;j<n-1;j++)index.push(...row?[row*n,row*n+j,row*n+j+1]:[0,j+1,j])
+    for(let i=0;i<cuts.length-1;i++)for(let j=0;j<n;j++)if(!crisp||j!==fine.length-1){const a=i*n+j,b=i*n+(j+1)%n;index.push(a,b,b+n,a,b+n,a+n)}
+    for(const row of crisp&&!first?[cuts.length-1]:[0,cuts.length-1])for(let j=1;j<n-1;j++)index.push(...row?[row*n,row*n+j,row*n+j+1]:[0,j+1,j])
     add(solid(points,index,uv),skin)
   }
   const bar=(a,b,r,name,sides=6,flat=1)=>{
@@ -204,9 +218,11 @@ export function buildEarlyPlane(id){
   }
   // What lies on the side of a body follows its curve: half width at x and y of body number `of`.
   const shells=(form.bodies||[]).map(b=>smoothed(b.s,b.smooth??4))
-  const flank=(of,X,Y)=>{const {square=2}=form.bodies[of],[,W,H,mid]=along(shells[of],X),k=Math.min(.999,Math.abs(Y-mid)/H);return W*(1-k**square)**(1/square)}
+  const flank=(of,X,Y)=>{const [,W,H,mid,square=form.bodies[of].square??2]=along(shells[of],X),k=Math.min(.999,Math.abs(Y-mid)/H);return W*(1-k**square)**(1/square)}
+  // flank.side is set while something lies on one side only.
+  flank.side=0
   function patch(of,points,index,far,name){
-    for(const side of [1,-1]){
+    for(const side of flank.side?[flank.side]:[1,-1]){
       const g=new T.BufferGeometry()
       g.setAttribute('position',new T.Float32BufferAttribute(points.flatMap(([x,y])=>at([x,y,side*(flank(of,x,y)+far)]).toArray()),3));g.setAttribute('uv',new T.Float32BufferAttribute(points.flat(),2))
       g.setIndex(side>0?index.toReversed():index);g.computeVertexNormals();add(g,name)
@@ -286,12 +302,14 @@ export function buildEarlyPlane(id){
     if(screen)add(new T.CylinderGeometry(wide*.42,wide*.5,screen,16,1,true,Math.PI*.25-Math.PI/4+.4,Math.PI-.8).translate(...at([x-long*.35,y+screen/2,z]).toArray()),'glass')
   }
   for(const l of form.letters||[])letters(l)
+  special[id]?.({add,at,bar,ball,own,plain,group,props,form,patch,field,flank,along,shells,section:sharp})
   for(const [material,list] of heaps){
     const g=own(mergeGeometries(list));for(const part of list)part.dispose()
     const mesh=new T.Mesh(g,material);mesh.castShadow=mesh.receiveShadow=true;group.add(mesh)
   }
+  // The stage lifts the nose by 3 degrees. The post leans against that, so that it stands upright on its foot.
   // The post of the stand reaches up between the wheels or floats to the body.
   const box=new T.Box3().setFromObject(group),belly=box.min.y,size=Math.max(span,L)
-  if(form.hold>belly){const post=new T.Mesh(own(new T.CylinderGeometry(size*.0065,size*.0065,form.hold-belly,20)),basic.brass);post.position.y=(form.hold+belly)/2;group.add(post)}
+  if(form.hold>belly){const post=new T.Mesh(own(new T.CylinderGeometry(size*.0065,size*.0065,form.hold-belly,20)),basic.brass);const y=(form.hold+belly)/2,lift=Math.PI/60;post.rotation.z=-lift;post.position.set(y*Math.sin(lift),y*Math.cos(lift),0);group.add(post)}
   return {group,props,length:L,span,belly,box,dispose(){for(const thing of trash)thing.dispose()}}
 }
