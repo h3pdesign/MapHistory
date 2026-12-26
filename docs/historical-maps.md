@@ -634,7 +634,7 @@ The colour of a realm tells how its rulers treated Christians, not how many peop
 
 ## Christian monastic orders
 
-**270 to today · Christian monastic orders** appears by itself when you choose **Christian monastic orders**. It shows about 13,000 houses of monks, nuns, canons, friars, knights and later congregations worldwide, from the first desert monks to the present. Each of 15 families of orders has its own sign and each order its own colour, the same on the map, in the legend and in the overview. The legend switches families on and off and opens the orders of each. A house appears with its foundation and vanishes when it closed, if these years are known. From afar only the 87 best known houses and a few others show, and more appear as you zoom in, up close with their names. A tap on one of about 100 orders shows only its houses: the map moves to the place and year of its beginning, tells what the order is, and joins mother and daughter houses with lines where the data name them. The buttons lead through eight periods and 18 journeys, such as Benedict to Monte Cassino, the daughters of Cîteaux, the first friars, Francis Xavier to Japan and the flight of the Trappists. The region has 91 events of its own and takes over about 150 from other maps.
+**270 to today · Christian monastic orders** appears by itself when you choose **Christian monastic orders**. It shows about 13,000 houses of monks, nuns, canons, friars, knights and later congregations worldwide, from the first desert monks to the present. Each of 15 families of orders has its own sign and each order its own colour, the same on the map, in the legend and in the overview. The legend switches families on and off and opens the orders of each. A house appears with its foundation and vanishes when it closed, if these years are known. From afar only the 87 best known houses and a few others show, and more appear as you zoom in, up close with their names. A tap on one of about 100 orders shows only its houses: the map moves to the place and year of its beginning, tells what the order is, and joins mother and daughter houses with lines where the data name them. The buttons lead through eight periods and 18 journeys, such as Benedict to Monte Cassino, the daughters of Cîteaux, the first friars, Francis Xavier to Japan and the flight of the Trappists. The region has 90 events of its own and takes over about 150 from other maps.
 
 **Overview of all orders** puts them side by side in three views: cards with habit, years, rule and way of life; a family tree through time, in which lines lead from an older order to those that grew from it or took it as a model; and tables of the differences. Each order has a page with its founder, rule, members, origin, foundations per century and best known houses.
 
@@ -932,7 +932,22 @@ The region has 109 events of its own and further ones of other themes.
 
 Years of homes are rounded to calendar years, and short stays are left out. The lines between homes and between the stations of journeys are schematic. Some stories rest on one later account, such as Heine's own of his visit to Goethe.
 
-Build: `python3 scripts/weimar.py` (with a folder for downloads also the portraits), then `scripts/campaigns.py`, `scripts/history.py` and `scripts/introductions.py`. `src/people.js` draws the panel for any theme with data in the same form.
+Build: `python3 scripts/weimar.py weimar` (with a folder for downloads also the portraits), then `scripts/campaigns.py`, `scripts/history.py` and `scripts/introductions.py`. `src/people.js` draws the panel for any theme with data in the same form.
+
+## The Enlightenment
+
+**1687–1804 · The Enlightenment** shows 79 people of the Aufklärung in Germany and of the Enlightenment from Naples to Petersburg and Philadelphia, on the lands of [German history](#german-history). It works like [Goethe, Schiller and their circle](#goethe-schiller-and-their-circle): below each town stand the people who lived there in the visible years, in the colour of their group, and a chosen person shows portrait, life, homes, meetings and the way between the homes. The groups are forerunners, the German Aufklärung, French philosophes and salons, Britain, scholars and reformers of Italy, Iberia, the North and Russia, and America.
+
+**Times and places** leads to Halle and Leipzig, Berlin and Potsdam, the salons of Paris, Ferney and Geneva, Milan, Scotland, Russia and America. 13 buttons show journeys, from Voltaire's to England in 1726 to Franklin's to Paris in 1776. The panel tells 39 stories, each with its source; stories that were only told say so. The region has 90 events of its own, and those of other themes that name its people. Six chapters lead through the period.
+
+- German people: the articles of the [Deutsche Biographie](https://www.deutsche-biographie.de) (NDB and ADB).
+- Philosophers: the [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu). Mathematicians and astronomers: [MacTutor](https://mathshistory.st-andrews.ac.uk). Italians: [Treccani](https://www.treccani.it). Further lives: the scholarly reference works at [Encyclopedia.com](https://www.encyclopedia.com).
+- Memoirs, letters and older biographies at [Project Gutenberg](https://www.gutenberg.org), among them Franklin, Rousseau, Gibbon, Maimon, Equiano, Lady Montagu and Caroline Herschel in their own words. `data/enlightenment-stories.txt` names them all.
+- Portraits: [Wikimedia Commons](https://commons.wikimedia.org), in the public domain or under CC0, with their files named below each. No portrait of Anton Wilhelm Amo is known.
+
+Years of homes are rounded to calendar years, and short stays are left out. The years of birth and death of Amo and the birth of Equiano are uncertain. The lines between homes and between the stations of journeys are schematic. Some dates of homes and stations are generally known and were not checked one by one, above all for people outside Germany.
+
+Build: `python3 scripts/weimar.py enlightenment` (with a folder for downloads also the portraits) after `python3 scripts/weimar.py weimar`, then `scripts/campaigns.py`, `scripts/history.py` and `scripts/introductions.py`. The view is `src/weimarMap.js`, which serves both themes.
 
 ## German inventors
 
