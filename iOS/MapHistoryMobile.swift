@@ -133,7 +133,7 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
                     "geojson": "application/geo+json", "jpg": "image/jpeg", "png": "image/png", "webp": "image/webp", "svg": "image/svg+xml",
                     "sqlite": "application/vnd.sqlite3", "mp3": "audio/mpeg", "tif": "image/tiff", "dem": "application/octet-stream",
                     "gpkg": "application/geopackage+sqlite3", "webmanifest": "application/manifest+json"]
-        guard let url = task.request.url, url.host == "app", let type = mime[url.pathExtension],
+        guard let url = task.request.url, url.host == "app",
               let root = Bundle.main.resourceURL?.appendingPathComponent("dist").standardizedFileURL else {
             task.didFailWithError(URLError(.badURL))
             return
@@ -143,6 +143,8 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
             task.didFailWithError(URLError(.fileDoesNotExist))
             return
         }
+        // Other files, such as the ground of the Moon, are plain data.
+        let type = mime[url.pathExtension] ?? "application/octet-stream"
         // Fetch checks response.ok, which is false for a plain URLResponse with status 0.
         guard let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil,
                                              headerFields: ["Content-Type": type, "Content-Length": String(bytes.count)]) else {
