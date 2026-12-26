@@ -100,7 +100,7 @@ export function openAviationOverview(root,{visit},start='aircraft'){
     }
     body.focus({preventScroll:true})
   }
-  const moment=what=>what.event&&Object.assign(make('a','momentLink',what.event.slice(0,4)+' · '+t('Its moment in history','Der Moment in der Geschichte')),{href:eventLink(what.event)})
+  const moment=what=>what.event&&Object.assign(make('a','momentLink',what.event.slice(0,4)+' · '+t('The moment in history','Der Moment in der Geschichte')),{href:eventLink(what.event)})
   const journey=p=>p.trip&&Object.assign(make('a','momentLink',t('Follow the flight stop by stop','Den Flug Station für Station verfolgen')),{href:'#forster?route='+p.trip})
   const chips=list=>make('div','raidCraft',...list.map(p=>press('',()=>visitPage(p),image(p),make('span','',nameOf(p)))))
   function planePage(p){
