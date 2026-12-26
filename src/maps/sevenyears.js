@@ -4,5 +4,6 @@ export default {
   area:{id:'7',name:['Seven Years’ War','Siebenjähriger Krieg'],view:[13,51.3,4.5]},
   fill:1,span:[1753,1763],box:[-130,-10,140,72],land:[-24.5,34,60,71.2],routes:'sevenyears',
   related:['louis','revolution','india','prussia','russia','britain'],
+  navies:['#navies?war=seven','The navies compared','Die Flotten im Vergleich'],
   load:()=>import('../realmsMap.js').then(m=>draw=>m.realmsMap(draw,'sevenyears'))
 }

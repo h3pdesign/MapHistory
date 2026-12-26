@@ -114,7 +114,7 @@ The **Start** tab or the MapHistory logo returns to the start page. Each section
 | Civilisations and their technology | [`#civilisations`](https://h3pdesign.github.io/MapHistory/#civilisations) |
 | Science and discoveries | [`#science`](https://h3pdesign.github.io/MapHistory/#science) |
 | All models | [`#models`](https://h3pdesign.github.io/MapHistory/#models) |
-| The navies of the World Wars | [`#navies`](https://h3pdesign.github.io/MapHistory/#navies) |
+| Navies compared, from the Seven Years' War to 1945 | [`#navies`](https://h3pdesign.github.io/MapHistory/#navies) |
 | The Moon | [`#moon`](https://h3pdesign.github.io/MapHistory/#moon) |
 | Zeppelin flyovers | [`#zeppelins`](https://h3pdesign.github.io/MapHistory/#zeppelins) |
 | Art, artists at work and music | [`#art`](https://h3pdesign.github.io/MapHistory/#art), [`#art?show=atelier`](https://h3pdesign.github.io/MapHistory/#art?show=atelier), [`#music`](https://h3pdesign.github.io/MapHistory/#music) |

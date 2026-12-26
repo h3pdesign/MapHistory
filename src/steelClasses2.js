@@ -1,3 +1,4 @@
+import {deutschland,germanGuns,scheer,spee} from './panzerschiffe.js'
 // Warships before and after 1916, in the form of steelClasses.js. Further fields:
 // paint {grey, hull, funnel, deck, band [from, to, colour]}. Mast kind r carries yards and furled sails. Gun type cm is a small port in a wooden or iron side.
 // A fifth number of a funnel, bridge or mast shifts it to starboard. flight: the deck of a carrier, see steelShip.js.
@@ -77,16 +78,14 @@ const glasgow={L:138.1,B:14.3,deck:[[0,7],[.2,4.6]],guns:[],funnels:[[.33,3.2,2.
 const otranto={L:163,B:19.5,deck:[[0,11.4],[.14,8.8],[.84,11]],guns:[],funnels:[[.42,5,4,27],[.57,5,4,27]],masts:[[.17,44,'p',26],[.8,42,'p',0]],houses:[[.24,.77,16,8.8,2.7],[.25,.75,15,11.5,2.7],[.27,.72,13,14.2,2.6]],bridge:[.275,16.8,1],
   single:[[.1,11.5,0,'q4'],[.91,11.1,180,'q4']],battery:[[.17,.21,1,8.9,'q4'],[.8,.81,1,8.9,'q4']],boats:[.34,.68,17]}
 // 1939, River Plate
-const spee={L:186,B:21.7,german:1,deck:[[0,8.2],[.8,5.8]],guns:[[.225,0,9.8,0,'t28'],[.755,0,9.4,180,'t28']],funnels:[[.545,6.4,5.4,22]],masts:[[.395,38,'p',0],[.575,34,'p',0]],
-  houses:[[.29,.68,12.6,8.2,2.8],[.3,.44,9.6,11,2.8],[.36,.42,7.4,13.8,5.4],[.372,.408,5.8,19.2,6.4],[.366,.412,8.4,25.6,2.4],[.6,.66,8,11,3.2],[.61,.645,4.4,14.2,4]],battery:[[.33,.66,4,8.4,'k15']],boats:[.47,.58,11.6],cranes:[[.5,1],[.5,-1]],tubes:[.88]}
 const exeter={L:175.3,B:17.7,deck:[[0,9.4],[.62,6.8]],guns:[[.17,0,10.2,0,'e8'],[.245,0,12.8,0,'e8'],[.79,0,8.2,180,'e8']],funnels:[[.41,5.4,3.8,22],[.515,4.2,3.4,22]],masts:[[.36,40,'t',0],[.635,36,'t',0]],
   houses:[[.29,.6,8.4,9.4,2.8],[.29,.345,8.6,12.2,3],[.295,.34,8,15.2,3],[.3,.33,6.6,18.2,2.8],[.64,.73,6,6.8,3.4]],battery:[[.44,.5,2,9.6,'q4']],boats:[.54,.6,10.4],cranes:[[.56,1]],tubes:[.63]}
 const ajax={L:169,B:17,deck:[[0,8.8],[.64,6.2]],guns:[[.16,0,9.6,0,'l6'],[.225,0,12.2,0,'l6'],[.745,0,9.8,180,'l6'],[.82,0,7.4,180,'l6']],funnels:[[.445,8.4,4.4,22]],masts:[[.35,40,'t',0],[.61,38,'t',0]],
   houses:[[.27,.58,8,8.8,2.8],[.275,.33,8.4,11.6,3],[.28,.325,7.8,14.6,3],[.285,.315,6.4,17.6,2.8],[.65,.72,6,6.2,3.6]],battery:[[.49,.55,2,9,'q4']],boats:[.38,.42,10.4],cranes:[[.57,1]],tubes:[.6]}
 
-export const steel2={goodhope,monmouth,scharnhorst,glasgow,otranto,spee,exeter,ajax,screwfrigate:frigate,jylland,juel,radetzky,screwcorvette:corvette,aviso,cannonboat,twodecker,ferdinand,habsburg:at(ferdinand,{paint:austrian([.35,.05,.035])}),kaisermax:at(kaisermax,{paint:austrian([.5,.32,.05])}),juan:at(kaisermax,{paint:austrian([.05,.12,.32])}),
+export const steel2={goodhope,monmouth,scharnhorst,glasgow,otranto,spee,scheer34:scheer,deutschland33:deutschland,exeter,ajax,screwfrigate:frigate,jylland,juel,radetzky,screwcorvette:corvette,aviso,cannonboat,twodecker,ferdinand,habsburg:at(ferdinand,{paint:austrian([.35,.05,.035])}),kaisermax:at(kaisermax,{paint:austrian([.5,.32,.05])}),juan:at(kaisermax,{paint:austrian([.05,.12,.32])}),
   eugen:at(kaisermax,{paint:austrian([.06,.22,.08])}),drache:at(drache,{paint:austrian([.34,.31,.27])}),salamander:at(drache,{paint:austrian([.3,.14,.04])}),reditalia,mariapia,carignano:at(mariapia,{L:75.8,B:15.1}),palestro,affondatore,terribile,
   mikasa,shikishima,fuji,nisshin,kasuga,asama,izumo,yakumo,azuma,chitose,naniwa,niitaka,destroyer,borodino,oslyabya,sissoi,navarin,nakhimov,nikolai,ushakov,apraxin,oleg,aurora,donskoi,monomakh,izumrud,svetlana,steamer,
   kamchatka:at(steamer,{L:85,B:15.2,deck:[[0,8],[.2,6],[.84,7.6]],funnels:[[.48,4,3.2,20]],masts:[[.22,34,'p',0],[.72,34,'p',0]],houses:[[.34,.62,10,6,5]],bridge:[.37,11,1],boats:[.42,.58,11.4]}),
   ruDestroyer:at(destroyer,{L:64,B:6.4,paint:russia})}
-export const gunTypes2={s62:[5.4,5,2.4,2,4.8,.18,130],g21:[7.4,6.4,2.6,2,6.6,.28,130],k21:[3.4,3.4,2.4,1,6,.28,70],t28:[10.8,10.4,3,3,11,.4,140],k15:[3.2,3.2,2.4,1,5.6,.2,120],e8:[7,6.4,2.6,2,7.4,.28,140],l6:[5.4,5.4,2.4,2,5.4,.2,140],u10:[7,7,2.6,2,2.6,.34,140],n6:[5.4,4.8,2.3,2,5.2,.17,120],cm:[1.4,1.4,1.2,1,1.8,.3,40]}
+export const gunTypes2={...germanGuns,s62:[5.4,5,2.4,2,4.8,.18,130],g21:[7.4,6.4,2.6,2,6.6,.28,130],k21:[3.4,3.4,2.4,1,6,.28,70],t28:[10.8,10.4,3,3,11,.4,140],k15:[3.2,3.2,2.4,1,5.6,.2,120],e8:[7,6.4,2.6,2,7.4,.28,140],l6:[5.4,5.4,2.4,2,5.4,.2,140],u10:[7,7,2.6,2,2.6,.34,140],n6:[5.4,4.8,2.3,2,5.2,.17,120],cm:[1.4,1.4,1.2,1,1.8,.3,40]}

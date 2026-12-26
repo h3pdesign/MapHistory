@@ -47,6 +47,7 @@
 .groupTabs button:hover{background:none;color:var(--shade)}
 .groupTabs [aria-selected=true]{color:var(--shade);box-shadow:inset 0 -3px var(--shade)}
 .groupTabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+@media(min-width:761px){.groupTabs{flex-wrap:wrap}.groupTabs button{padding:0 9px}}
 .groupTabs span{font-size:12px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
 .wide ul{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0;padding:16px 20px 20px;list-style:none}
 .wide ul[hidden]{display:none}

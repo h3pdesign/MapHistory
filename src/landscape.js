@@ -115,7 +115,10 @@ const REACHES=[-4,0,2,4,6,8,11,14]
 export function openEdges(grounds,items){
   const firm=new Set(),out=new Map(),stops=items.filter(i=>'whfd'.includes(i.kind)&&i.areas.length&&i.certainty<2)
   // The curve of a ground can run some metres beside its wall.
-  const stopped=(x,y,ex,ey)=>stops.some(s=>REACHES.some(m=>holds(s.areas,x+ex*m,y+ey*m)))
+  const stopped=(x,y,ex,ey)=>stops.some(s=>{
+    const beside=s.areas.filter(a=>near(a,x,y))
+    return beside.length>0&&REACHES.some(m=>holds(beside,x+ex*m,y+ey*m))
+  })
   for(const {kind,areas,lines} of items)if('whi'.includes(kind))for(const {points} of [...areas,...lines])for(let i=0;i<points.length;i+=2)firm.add(spot(points[i],points[i+1]))
   for(const ground of grounds)for(const area of ground.areas){
     const {points}=area

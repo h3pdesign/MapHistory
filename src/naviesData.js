@@ -1,4 +1,5 @@
-import {lost} from './naviesList.js'
+import {lost as lostSteel} from './naviesList.js'
+import {lostSail,warsSail} from './naviesSail.js'
 
 // Figures for the comparison of the navies. Each names its source by a key of `sources`; docs/ships.md explains the counts.
 export const sources={
@@ -35,23 +36,44 @@ export const sources={
   ffldead:['The Northern Mariner 2015, after Auphan and Mordal','https://www.cnrs-scrn.org/northern_mariner/vol25/tnm_25_375-398.pdf'],
   torch:['Aux Marins, November 1942','https://www.amedenosmarins.fr/article-novembre-1942-operation-torch-drame-pour-la-marine-113131686.html'],
   uboatffl:['uboat.net, Free French losses','https://uboat.net/allies/warships/war_losses.html?navy=FFL'],
-  teikoku:['Teikoku Shoin, after the Japanese government’s long-term statistics','https://www.teikokushoin.co.jp/statistics/history/detail/4/']
+  teikoku:['Teikoku Shoin, after the Japanese government’s long-term statistics','https://www.teikokushoin.co.jp/statistics/history/detail/4/'],
+  clowes3:['Clowes, The Royal Navy, vol. 3','https://archive.org/details/royalnavyhistory03clowuoft'],
+  clowes5:['Clowes, The Royal Navy, vol. 5','https://archive.org/details/royalnavyhistory05clowuoft'],
+  james3:['James, Naval History, vol. 3','https://archive.org/details/navalhistoryofgr03jameuoft'],
+  james6:['James, Naval History, vol. 6','https://archive.org/details/navalhistoryofgr06jameuoft'],
+  troude4:['Troude, Batailles navales de la France, vol. 4','https://archive.org/details/bataillesnavale00trougoog'],
+  anderson:['Anderson, Naval Wars in the Baltic','https://archive.org/details/navalwarsinbalti00andeuoft'],
+  mahan:['Mahan, The Influence of Sea Power upon History','https://www.gutenberg.org/ebooks/13529'],
+  mahan2:['Mahan, Sea Power upon the French Revolution, vol. 2','https://archive.org/details/influenceofseap02mahauoft'],
+  hodge:['Hodge, On the Mortality arising from Naval Operations, 1855','https://archive.org/details/jstor-41134732'],
+  guegan:['Guégan 2021, the epidemic of Brest','https://www.shabretagne.com/scripts/files/6810f6cb4fc6b2.26614622/2021_09.pdf'],
+  morieux:['University of Cambridge, after Renaud Morieux','https://www.cam.ac.uk/stories/french-love-letters-confiscated-by-britain-read-after-265-years'],
+  marine:['Musée national de la Marine, Paris','https://musee-marine.fr/fileadmin/user_upload/Reseau/Enseignant/Dossier_pedagogique/DP_2024/GuerreMer_Revo_Empire_REPERES.pdf'],
+  ehs:['Economic History Society, Danish and Norwegian prisoners','https://ehs.org.uk/surprisingly-gentle-confinement/']
 }
+export const lost=[...lostSteel,...lostSail]
 export const navies=['de','uk','fr','ru','us','jp']
-export const names={de:['Germany','Deutschland'],uk:['Britain','Großbritannien'],fr:['France','Frankreich'],ru:[['Russia','Russland'],['Soviet Union','Sowjetunion']],us:['United States','USA'],jp:['Japan','Japan'],ot:['Other navies','Andere Marinen'],'-':['Accident or own crew','Unfall oder eigene Hand']}
-export const classes=[['battle',['Battleships','Schlachtschiffe'],'bk'],['carrier',['Carriers','Träger'],'ce'],['cruiser',['Cruisers','Kreuzer'],'r'],['destroyer',['Destroyers','Zerstörer']],['submarine',['Submarines','U-Boote']]]
+export const names={de:['Germany','Deutschland'],uk:['Britain','Großbritannien'],fr:['France','Frankreich'],ru:[['Russia','Russland'],['Soviet Union','Sowjetunion']],us:['United States','USA'],jp:['Japan','Japan'],es:['Spain','Spanien'],nl:['Netherlands','Niederlande'],dk:['Denmark','Dänemark'],se:['Sweden','Schweden'],ot:['Other navies','Andere Marinen'],'-':['Accident or own crew','Unfall oder eigene Hand']}
+// Classes of the fleets: id, name, kinds of ship in it, shape.
+const classes=[['battle',['Battleships','Schlachtschiffe'],'bk','b'],['carrier',['Carriers','Träger'],'ce','c'],['cruiser',['Cruisers','Kreuzer'],'r','r'],['destroyer',['Destroyers','Zerstörer'],'','d'],['submarine',['Submarines','U-Boote'],'','u']]
+const kinds={b:['Battleship','Schlachtschiff'],k:['Battlecruiser','Schlachtkreuzer'],c:['Aircraft carrier','Flugzeugträger'],e:['Escort carrier','Geleitträger'],r:['Cruiser','Kreuzer']}
+const causes={g:['Ships','Schiffe'],s:['Submarine','U-Boot'],a:['Aircraft','Flugzeuge'],m:['Mine','Mine'],t:['Torpedo craft or frogmen','Torpedoboote oder Kampfschwimmer'],c:['Coast guns','Küstengeschütze'],x:['Explosion on board','Explosion an Bord'],w:['Wreck or collision','Strandung oder Kollision'],o:['Own crew','Eigene Besatzung']}
+const groups=[['bk',['battleship','battleships'],['Schlachtschiff','Schlachtschiffe']],['ce',['carrier','carriers'],['Träger','Träger']],['r',['cruiser','cruisers'],['Kreuzer','Kreuzer']]]
+const counts=['The list holds ships that were finished and in service, also those raised and used again by others. A ship sunk by its own crew after enemy damage counts for the enemy. “Other navies” holds only losses of Italy, Austria-Hungary, Turkey and the Netherlands in these battles.','Die Liste enthält fertige Schiffe im Dienst, auch wenn andere sie später hoben und nutzten. Versenkte die eigene Besatzung ein Schiff nach feindlichen Treffern, zählt es für den Gegner. „Andere Marinen“ enthält nur Verluste Italiens, Österreich-Ungarns, der Türkei und der Niederlande in diesen Kämpfen.']
+const steel={navies,kinds,causes,groups,counts,scene:[['uk','b'],['us','c'],['de','b'],['jp','k'],['fr','r'],['ru','d']]}
 const big=(war,navy,kinds)=>lost[war].filter(s=>s.navy===navy&&kinds.includes(s.kind)).length
 // Strength at the start in the order of `classes`, then destroyers and submarines lost. Large ships lost are counted from the list.
-const fleet=(war,navy,strength,destroyers,submarines,from)=>({navy,strength,from,lost:[...classes.slice(0,3).map(c=>big(war,navy,c[2])),destroyers,submarines]})
+const fleet=(war,navy,strength,destroyers,submarines,from)=>({navy,strength,from,lost:[...(war?['bk','ce','r']:['bk','r']).map(kinds=>big(war,navy,kinds)),destroyers,submarines]})
+// In the battles, `ot` can have the name of the country at the end of the line.
 export const wars=[
-  {years:'1914–1918',name:['First World War','Erster Weltkrieg'],
+  {...steel,id:'1',map:'1',classes:classes.filter(c=>c[0]!=='carrier'),from:['annual','nhfr','nhjp','nhus','kriv1'],years:'1914–1918',name:['First World War','Erster Weltkrieg'],
     fleets:[
-      fleet(0,'de',[42,0,40,205,31],122,178,['online','annual','online2']),
-      fleet(0,'uk',[71,0,121,221,73],65,54,['online','annual']),
-      fleet(0,'fr',[24,0,28,81,75],12,14,['online','nhfr']),
-      fleet(0,'ru',[10,0,10,25,22],11,8,['online','kriv1']),
-      fleet(0,'us',[33,0,34,50,18],2,1,['online','nhus']),
-      fleet(0,'jp',[13,0,33,50,12],2,0,['online','nhjp'])
+      fleet(0,'de',[42,40,205,31],122,178,['online','annual','online2']),
+      fleet(0,'uk',[71,121,221,73],65,54,['online','annual']),
+      fleet(0,'fr',[24,28,81,75],12,14,['online','nhfr']),
+      fleet(0,'ru',[10,10,25,22],11,8,['online','kriv1']),
+      fleet(0,'us',[33,34,50,18],2,1,['online','nhus']),
+      fleet(0,'jp',[13,33,50,12],2,0,['online','nhjp'])
     ],
     fleetNote:['Strength in August 1914. The American ships count from April 1917, when the country entered the war. Destroyers include torpedo boats for Germany. Three British seaplane carriers were lost too.','Stärke im August 1914. Die amerikanischen Verluste zählen ab April 1917, dem Kriegseintritt des Landes. Bei Deutschland sind Torpedoboote unter den Zerstörern. Auch drei britische Flugzeugmutterschiffe gingen verloren.'],
     // Dead, missing or captured, whether the numbers are only part of them, what they count, sources.
@@ -73,11 +95,11 @@ export const wars=[
       ['1914-11-01',['Coronel','Coronel'],'de','uk',['Two British cruisers sink with all hands.','Zwei britische Kreuzer sinken mit der ganzen Besatzung.'],'coronel'],
       ['1914-12-08',['Falkland Islands','Falklandinseln'],'uk','de',['Four of the five German cruisers sink.','Vier der fünf deutschen Kreuzer sinken.'],'falklands'],
       ['1915-01-24',['Dogger Bank','Doggerbank'],'uk','de',['The armoured cruiser Blücher sinks.','Der Panzerkreuzer Blücher sinkt.']],
-      ['1915-03-18',['Dardanelles','Dardanellen'],'ot','uk fr',['Turkish mines sink three Allied battleships in one day.','Türkische Minen versenken an einem Tag drei Schlachtschiffe der Alliierten.']],
+      ['1915-03-18',['Dardanelles','Dardanellen'],'ot','uk fr',['Turkish mines sink three Allied battleships in one day.','Türkische Minen versenken an einem Tag drei Schlachtschiffe der Alliierten.'],null,['Turkey','Türkei']],
       ['1916-05-31',['Jutland','Skagerrak'],'','uk de',['Britain loses 14 ships, Germany 11. The Germans sink more, but the British keep control of the North Sea.','Großbritannien verliert 14 Schiffe, Deutschland 11. Die Deutschen versenken mehr, doch die Briten behalten die Kontrolle über die Nordsee.'],'jutland'],
       ['1917-10-17',['Moon Sound','Moonsund'],'de','ru',['The battleship Slava is lost, the Germans take the islands off Estonia.','Das Linienschiff Slawa geht verloren, die Deutschen nehmen die Inseln vor Estland.']]
     ]},
-  {years:'1939–1945',name:['Second World War','Zweiter Weltkrieg'],
+  {...steel,id:'2',map:'2',classes,from:['roskill','roskillIt','janac','king','toulon','kriv2'],years:'1939–1945',name:['Second World War','Zweiter Weltkrieg'],
     fleets:[
       fleet(1,'de',[7,0,7,32,57],58,785,['register','roskill']),
       fleet(1,'uk',[15,7,64,181,65],153,76,['fleets','nhuk']),
@@ -107,11 +129,11 @@ export const wars=[
     battles:[
       ['1939-12-13',['River Plate','Río de la Plata'],'uk','de',['The damaged Admiral Graf Spee is scuttled four days later.','Die beschädigte Admiral Graf Spee wird vier Tage später selbst versenkt.'],'riverplate'],
       ['1940-04-13',['Narvik','Narvik'],'uk','de',['Germany loses ten destroyers in two battles, Britain two.','Deutschland verliert in zwei Gefechten zehn Zerstörer, Großbritannien zwei.']],
-      ['1940-11-12',['Taranto','Tarent'],'uk','ot',['Carrier aircraft put three Italian battleships out of action.','Trägerflugzeuge setzen drei italienische Schlachtschiffe außer Gefecht.']],
-      ['1941-03-29',['Cape Matapan','Kap Matapan'],'uk','ot',['Italy loses three heavy cruisers and two destroyers.','Italien verliert drei Schwere Kreuzer und zwei Zerstörer.']],
+      ['1940-11-12',['Taranto','Tarent'],'uk','ot',['Carrier aircraft put three Italian battleships out of action.','Trägerflugzeuge setzen drei italienische Schlachtschiffe außer Gefecht.'],null,['Italy','Italien']],
+      ['1941-03-29',['Cape Matapan','Kap Matapan'],'uk','ot',['Italy loses three heavy cruisers and two destroyers.','Italien verliert drei Schwere Kreuzer und zwei Zerstörer.'],null,['Italy','Italien']],
       ['1941-05-27',['Hunt for the Bismarck','Jagd auf die Bismarck'],'uk','de',['The Hood sinks on 24 May, the Bismarck three days later.','Am 24. Mai sinkt die Hood, drei Tage später die Bismarck.'],'history?event=1941 Sinking of the Bismarck'],
       ['1941-12-07',['Pearl Harbor','Pearl Harbor'],'jp','us',['Two of the battleships hit are lost for good.','Zwei der getroffenen Schlachtschiffe sind endgültig verloren.']],
-      ['1942-02-27',['Java Sea','Javasee'],'jp','ot uk us',['Two Dutch cruisers sink, by 1 March also the Exeter, the Perth and the Houston.','Zwei niederländische Kreuzer sinken, bis zum 1. März auch die Exeter, die Perth und die Houston.']],
+      ['1942-02-27',['Java Sea','Javasee'],'jp','ot uk us',['Two Dutch cruisers sink, by 1 March also the Exeter, the Perth and the Houston.','Zwei niederländische Kreuzer sinken, bis zum 1. März auch die Exeter, die Perth und die Houston.'],null,['the Netherlands','Niederlande']],
       ['1942-05-08',['Coral Sea','Korallenmeer'],'','jp us',['One carrier is lost on each side. Japan gives up the landing at Port Moresby.','Jede Seite verliert einen Träger. Japan verzichtet auf die Landung bei Port Moresby.']],
       ['1942-06-04',['Midway','Midway'],'us','jp',['Japan loses four carriers and a cruiser, the United States one carrier.','Japan verliert vier Träger und einen Kreuzer, die USA einen Träger.'],'midway'],
       ['1942-08-09',['Savo Island','Savo'],'jp','us uk',['Three American cruisers and an Australian one sink.','Drei amerikanische Kreuzer und ein australischer sinken.']],
@@ -119,8 +141,8 @@ export const wars=[
       ['1943-12-26',['North Cape','Nordkap'],'uk','de',['The Scharnhorst sinks. 36 of nearly 2,000 men are rescued.','Die Scharnhorst sinkt. 36 von fast 2.000 Mann werden gerettet.']],
       ['1944-06-20',['Philippine Sea','Philippinensee'],'us','jp',['Japan loses three carriers and most of its naval pilots.','Japan verliert drei Träger und die meisten seiner Marineflieger.']],
       ['1944-10-25',['Leyte Gulf','Golf von Leyte'],'us','jp',['Japan loses three battleships, four carriers and ten cruisers from 23 to 26 October.','Japan verliert vom 23. bis 26. Oktober drei Schlachtschiffe, vier Träger und zehn Kreuzer.'],'leyte']
-    ]}
+    ]},
+  ...warsSail
 ]
 /** Ships of the list by the navy that lost them and the one that sank them. */
 export const between=(war,navy,by)=>lost[war].filter(s=>s.navy===navy&&s.by===by)
-export {lost}

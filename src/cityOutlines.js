@@ -1,4 +1,5 @@
 import {begin,read,shape,strength,tappable} from './vectorMap.js'
+import {cities as plans} from './plans.js'
 
 // The outlines of the built-up area of the great cities, those with a million people or more today, for views from
 // further away than their plans, on every historical map. scripts/outlines.py builds the files in public/outlines and
@@ -8,7 +9,9 @@ const ink={edge:'#8a2a17',ground:'#b4472c',halo:'#fff6df'}
 const theme={credit:'MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#outlines-of-great-cities'}
 // Screen pixels per degree from which the finer outlines are used, and between which an outline from a plan gives way to
 // that plan. A measured one goes on around the plan, which shows only the middle of a large city, and fades later.
-const FINE=230,PLAN=[1400,2600],OPEN=[6000,12000]
+// A plan of the whole city shows from further away and takes the place of both.
+const FINE=230,PLAN=[1400,2600],OPEN=[6000,12000],WIDE=[1000,1300]
+const whole=new Set(plans.filter(({wide})=>wide).map(({name})=>name[0]))
 // The width on the screen in pixels below which a city is left out.
 export const LEAST=4
 const clamp=(v,low=0,high=1)=>Math.max(low,Math.min(high,v))
@@ -24,7 +27,7 @@ export function look(wide){
   return {opacity:clamp((wide-LEAST)/4+.35),ground:.72-.5*large,edge:.8+1.2*large,halo:clamp((wide-12)/20)}
 }
 // How much of an outline is left at so many pixels per degree.
-export const left=(size,plan)=>{const [from,to]=plan?PLAN:OPEN;return clamp((to-size)/(to-from))}
+export const left=(size,plan,wide)=>{const [from,to]=wide?WIDE:plan?PLAN:OPEN;return clamp((to-size)/(to-from))}
 
 function about(names,{seen,area}){
   const text=german=>area?['Built-up area','Bebaute Fläche'][german]+` · ${area.toLocaleString(german?'de':'en')} km²`:['Extent of the city, from its plan','Ausdehnung der Stadt nach ihrem Stadtplan'][german]
@@ -32,7 +35,7 @@ function about(names,{seen,area}){
 }
 export function unpack({unit,cities}){
   return cities.map(([en,de,,lat,cell,stages])=>({
-    cell,
+    cell,whole:whole.has(en),
     stages:stages.map(([from,to,seen,area,rings])=>{
       const shapes=rings.map(ring=>shape(ring,unit))
       const span=axis=>{let low=Infinity,high=-Infinity;for(const {points} of shapes)for(let i=axis;i<points.length;i+=2){low=Math.min(low,points[i]);high=Math.max(high,points[i])}return high-low}
@@ -59,7 +62,7 @@ export function cityOutlines(draw){
     ctx.lineJoin='round'
     ctx.setLineDash([])
     cities.forEach((city,number)=>{
-      const stage=stageOf(city,year),wide=stage?stage.wide*size:0,rest=left(size,stage?.plan)
+      const stage=stageOf(city,year),wide=stage?stage.wide*size:0,rest=left(size,stage?.plan,city.whole)
       if(wide<LEAST||!rest||!stage.rings.some(seen))return
       let {rings}=stage
       if(size>=FINE){
