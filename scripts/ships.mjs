@@ -230,7 +230,7 @@ const history={},classes=[]
     add(id,{n:[name,name],c:'germany',k:group.kind,y,z:z>y&&z,p:pictureOf(model)},{built:[launched?+launched.slice(0,4):'',...yard?yards.get(yard):[]],fate:told.length&&[0,1].map(i=>told.map(t=>t[i]).join('; ')),see,link})
     details[id].as=group.as
     // A captured ship was taken over or raised before she was commissioned.
-    history[id]=rows.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0)
+    history[id]=taken||steps[0]?.[0]===ends.raised?rows.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0):rows
   }
   if(lost.size)fail('No such boats: '+[...lost.keys()])
 }
