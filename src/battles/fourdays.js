@@ -169,7 +169,7 @@ fight(9.9,10.8,'ROC-GOU TRI-LAN OAK-WUT KAT-WUT VAN-DOM DEF-EEN VIC-EEN')
 fight(10.9,11.5,'CLO-GRO ESS-FRI CVT-FRI BUL-ZEV KAT-ZEV GEO-THO RUP-WAL JAM-ZEV SWE-WES')
 
 export default seaBattle({
-  old:true,paths,gone,
+  paths,gone,
   id:'fourdays',title:['Four Days’ Battle','Viertageschlacht'],colours:['#a81f2d','#b86a08'],
   commands:['Albemarle and Rupert','De Ruyter'],
   plan:{height:950,drawn:true},

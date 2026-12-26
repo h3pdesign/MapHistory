@@ -121,7 +121,7 @@ KRB 0 7 0 412 190 90
 HEB 0 7 0 676 150 270`)
 
 export default seaBattle({
-  old:true,paths,gone:{BRE:5.6,MOR:5.5},since:{TRE:5.5,TLO:5.5,NOR:5.5,HAN:5.5,GRU:5.5},
+  paths,gone:{BRE:5.6,MOR:5.5},since:{TRE:5.5,TLO:5.5,NOR:5.5,HAN:5.5,GRU:5.5},
   id:'oresund',title:['Battle of the Sound','Schlacht im Öresund'],colours:['#b86a08','#2459a8','#a81f2d'],
   commands:['Wassenaer','Wrangel','Bjelke'],
   plan:{height:1050,drawn:true},
