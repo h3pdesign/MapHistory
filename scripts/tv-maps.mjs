@@ -1,5 +1,5 @@
 // Packs the map code of the website into one file for JavaScriptCore on Apple TV, with a list of the regions and maps.
-import {writeFile} from 'node:fs/promises'
+import {copyFile,mkdir,writeFile} from 'node:fs/promises'
 import {fileURLToPath} from 'node:url'
 import vm from 'node:vm'
 import {build} from 'vite'
@@ -11,8 +11,10 @@ export async function packMaps(out){
     plugins:[{name:'tv',enforce:'pre',
       resolveId(id){
         if(id.endsWith('/cityView.js'))return '\0none'
+        if(id.endsWith('/shipDrawing.js'))return '\0ship'
       },
-      load:id=>id==='\0none'?'export const openCity=()=>{}':null
+      // The drawings of a ship come without the page around them, see src/tv/sheet.js.
+      load:id=>id==='\0none'?'export const openCity=()=>{}':id==='\0ship'?'export const createDrawing=(host,ship)=>ship':null
     }],
     build:{write:false,target:'safari18',minify:true,lib:{entry:src+'tv/maps.js',formats:['iife'],name:'atlas'}}
   })
@@ -22,5 +24,9 @@ export async function packMaps(out){
   const world=vm.createContext({native:{...native,measure:()=>0,read:()=>null}})
   vm.runInContext(code,world)
   await writeFile(out+'/atlas.json',vm.runInContext('JSON.stringify(atlas.info())',world))
+  const ships=vm.runInContext('atlas.shipWords()',world)
+  await mkdir(out+'/ships',{recursive:true})
+  await writeFile(out+'/ships/details.json',ships)
+  for(const {id,cover} of JSON.parse(ships))await copyFile(fileURLToPath(new URL('../public/'+cover,import.meta.url)),out+'/ships/'+id+'-cover.webp')
 }
 if(process.argv[1]===fileURLToPath(import.meta.url))await packMaps(process.argv[2])

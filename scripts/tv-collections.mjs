@@ -17,10 +17,6 @@ import {packMaps} from './tv-maps.mjs'
 import {packCities} from './tv-cities.mjs'
 import {packSea} from './tv-sea.mjs'
 import {KEEL,SHIP,keel,vesselFor,vessels} from '../src/ships.js'
-import {specials as shipSpecials} from '../src/shipSpecials.js'
-import * as sheets from '../src/resolution/draw.js'
-import {check,fx,recorded,spars} from '../src/resolution/plan.js'
-import * as resolution from '../src/resolution/texts.js'
 import {ateliers} from '../src/ateliers/index.js'
 import {groups as families} from '../src/ordersMap.js'
 import {orderColours} from '../src/orderColours.js'
@@ -217,7 +213,8 @@ for(const file of (await readdir('public/history')).filter(f=>/^index-\d+\.json$
 const known=new Map(rows.map((r,i)=>[r[0]+r[9],i+1])),browse=await load('public/inventions/browse.json')
 // Art and music. Every work and piece knows its event, and whether it only belongs to the theme of culture and art.
 {
-  const {licences,museums,people,works,pieces}=await load('public/art/art.json')
+  const {licences,museums,people,works,pieces}=await load('public/art/art.json'),musicians=await load('public/art/musicians.json')
+  const dated=x=>({year:x.y,about:x.ca?true:undefined,name:x.n,text:x.t}),more=m=>m&&{text:m.t,stations:m.stations.map(dated),works:m.works.map(dated)}
   const picture=p=>p&&{author:p[1],licence:licences[p[2]][0]}
   const common=(x,by)=>{
     const title=x.e||x.y+' '+(by.startsWith('anon-')?'':people[by].n[0]+': ')+x.n[0],cut=title.indexOf(' '),event=known.get(title.slice(0,cut)+title.slice(cut+1))
@@ -225,7 +222,7 @@ const known=new Map(rows.map((r,i)=>[r[0]+r[9],i+1])),browse=await load('public/
     return {by,event,only:rows[event-1][2]==='œ'||undefined,year:x.y,about:x.ca?true:undefined,name:x.n,text:x.t}
   }
   await save('art/art',{
-    people:Object.entries(people).map(([id,p])=>({id,kind:p.kind,period:p.period,name:p.n,born:p.b,died:p.d,text:p.t,picture:picture(p.p),listen:p.listen,from:p.from,to:p.to,teachers:p.by})),
+    people:Object.entries(people).map(([id,p])=>({id,kind:p.kind,period:p.period,name:p.n,born:p.b,died:p.d,text:p.t,picture:picture(p.p),listen:p.listen,from:p.from,to:p.to,teachers:p.by,more:more(musicians[id])})),
     works:works.map(w=>({id:w.id,...common(w,w.by),picture:picture(w.p),museum:museums[w.m]&&{name:museums[w.m].n,city:museums[w.m].c}})),
     pieces:pieces.map(p=>common(p,p.by))
   })
@@ -316,36 +313,6 @@ const known=new Map(rows.map((r,i)=>[r[0]+r[9],i+1])),browse=await load('public/
   }
   await save('art/ateliers',stories)
 }
-// Cook's Resolution in detail. The app draws the sheets itself, see src/tv/sheet.js, and has the words from here.
-{
-  const {parts,proofs,sources,notes,story,doubts,nameYards}=resolution,{cross,crossReach}=sheets,source=await readFile('src/resolution.js','utf8')
-  nameYards(spars)
-  const part=(pattern,...names)=>{
-    const found=source.match(pattern)
-    if(!found)throw Error('Words of src/resolution.js not found as expected: '+pattern)
-    return (...values)=>Function(...names,'return '+found[1])(...values)
-  }
-  const said=[...source.matchAll(/t\((\['(?:[^'\\]|\\.)*','(?:[^'\\]|\\.)*'\])\)/g)].map(m=>Function('return '+m[1])())
-  const say=start=>said.find(([en])=>en.startsWith(start))||(()=>{throw Error('Not found in src/resolution.js: '+start)})()
-  const got=check(),number=(v,d,de)=>v.toLocaleString(de?'de':'en',{minimumFractionDigits:d,maximumFractionDigits:d}),both=run=>[0,1].map(run)
-  const rows=part(/const rows=(\[\[.*\]\])\n/,'recorded','got')(recorded,got),off=(is,was)=>both(de=>number(Math.abs(is-was)/was*100,1,de)+' %')
-  const draw={side:sheets.side,long:sheets.long,upper:sheets.deckUpper,gun:sheets.deckGun,lower:sheets.deckLower,hold:sheets.deckHold,ends:sheets.ends}
-  const ids=svg=>new Set([...svg.matchAll(/data-part="(\w+)"/g)].map(m=>m[1])),seen=banks=>{
-    const on=Object.entries(draw).map(([name,make])=>[name,ids(make({banks}))])
-    return id=>[...on.filter(([,set])=>set.has(id)).map(([name])=>name),...parts[id].cut!=null&&ids(cross(parts[id].cut,{banks})).has(id)?['cross']:[]]
-  },sailing=seen(false),spring=seen(true),{title,text,cover}=shipSpecials.resolution
-  await copy(cover.slice(2),'ships/resolution-cover.webp')
-  await save('ships/resolution',{title,text,kicker:say('Special'),intro:say('James Cook wrote'),
-    facts:part(/'resFacts',\.\.\.(\[\[.*?\]\])\.map/)().map(([name,value])=>({name,value})),
-    sheets:Object.entries(resolution.sheets).map(([id,name])=>({id,name,note:notes[id]})),
-    proofs:Object.entries(proofs).map(([id,name])=>({id,name})),
-    parts:Object.entries(parts).map(([id,p])=>({id,name:p.name,text:p.text,proof:p.proof,cut:p.cut,sources:p.from.map(k=>sources[k].slice(0,2)),sailing:sailing(id),spring:spring(id)})),
-    reach:crossReach,places:part(/t\((\[\[fx\(440\).*?\])\.find/,'fx')(fx).map(([to,...name])=>({to,name})),
-    checked:say('The figures stand'),
-    rows:[...rows.map(([name,old,was,is])=>({name,written:both(de=>de?old.replace('ft','Fuß').replace('in','Zoll'):old),drawn:both(de=>`${number(is,1,de)} ${de?'Fuß':'ft'} (${number(is*.3048,2,de)} m)`),off:off(is,was)})),
-      {name:say('Tonnage by'),written:['462','462'],drawn:both(de=>number(got.tons,0,de)),off:off(got.tons,462)}],
-    doubts,story:story.map(([year,name,text])=>({year,name,text})),sources:Object.values(sources).map(s=>s.slice(0,2)),plans:say('The four plans are')})
-}
 // The family trees: the data, the layout of the website as a plain script and the colours of the houses.
 const trees=await readFile('src/familyTree.js','utf8'),tones=(await readFile('src/genealogy.js','utf8')).match(/^const tones=(\[.*\])$/m)
 if(!tones||/^import /m.test(trees))throw Error('Family trees not found as expected')
@@ -376,15 +343,24 @@ await save('rulers',Object.fromEntries(Object.entries(await load('public/genealo
 })))
 await save('inventions',{subjects:browse.subjects.map(([id,...name])=>({id,name})),periods:browse.periods.map(([from,to,...name])=>({from,to,name})),
   items:browse.inventions.map(([year,name,,subject,words])=>({id:known.get(year+name),subject,words}))})
+// How each invention works and, for major ones, what followed, by the number of the event.
+{
+  const {texts,inventions}=await load('public/inventions/details.json')
+  await save('inventions/details',Object.fromEntries(Object.entries(inventions).map(([title,at])=>{
+    const cut=title.indexOf(' '),event=known.get(title.slice(0,cut)+title.slice(cut+1))
+    if(!event)throw Error('No event for '+title)
+    return [event,at.map(i=>texts[i])]
+  })))
+}
 // Inventors with their life and works, and the world's fairs, as src/inventionGallery.js joins them with the events.
 {
-  const {groups,people,places,meetings,pictures,works,sources}=await load('public/inventors/map.json')
+  const {groups,people,places,meetings,pictures,works,sources}=await load('public/inventors/map.json'),lives=await load('public/inventors/lives.json')
   const picture=p=>p&&{author:p[1],licence:p[2]},years=(a,b)=>a===b?String(a):a+'–'+b
   await save('inventors',{
     groups:groups.map(([tone,...name],i)=>({id:String(i),tone,name})),
     people:people.map(([id,group,,,en,de,born,died,english,german,homes],i)=>{
       const mine=meetings.filter(m=>m[1].includes(i)),event=m=>known.get(m[0]+m[4])
-      return {id,group:String(group),name:[en,de],dates:born+'–'+died,text:[english,german],picture:picture(pictures[id]),
+      return {id,group:String(group),name:[en,de],dates:born+'–'+died,text:[english,german],more:lives[id],picture:picture(pictures[id]),
         homes:homes.map(([at,a,b])=>({years:years(a,b),name:places[at].slice(2)})),
         events:mine.filter(event).map(m=>({event:event(m),years:String(m[0]),name:m.slice(4,6),text:m.slice(6,8)})),
         works:works.filter(w=>w[9].includes(i)).map(w=>({years:w[2]+(w[3]?'–'+w[3]:' –'),name:w.slice(7,9),text:w.slice(10,12),key:JSON.stringify(w)})),

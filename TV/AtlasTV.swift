@@ -762,6 +762,12 @@ private struct EventCard: View {
             let works=ArtData.shared?.items(of:event) ?? []
             if let first=works.first {Artwork(item:first,tr:tr,share:share)}
             Text(tr(event.note)).font(.copy).lineSpacing(4).fixedSize(horizontal:false,vertical:true)
+            if interactive {
+                ForEach(Array(InventionDetails.of(event).enumerated()),id:\.offset) { i,text in
+                    Text(InventionDetails.heading(i,tr)).font(.caption24).padding(.top,4)
+                    Text(tr(text)).font(.copy).lineSpacing(4).fixedSize(horizontal:false,vertical:true)
+                }
+            }
             Text([event.source,URL(string:event.url)?.host()?.replacing(/^www\./,with:"") ?? ""].filter { !$0.isEmpty }.joined(separator:" · ")).font(.system(size:19)).foregroundStyle(Color.quiet).lineLimit(1)
             if interactive,!event.route.isEmpty {
                 Button(action:follow) {Label(tr("Follow the journey","Reise verfolgen"),systemImage:"play.fill")}.buttonStyle(.tv(.prominent)).padding(.top,6)
