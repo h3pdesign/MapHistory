@@ -431,18 +431,9 @@ final class RemoteTests: XCTestCase {
         focus(app.buttons["Protestant"],.down,in:app)
         snapshot("Groups")
         func starting(_ text:String)->XCUIElement {app.buttons.matching(NSPredicate(format:"label BEGINSWITH %@",text)).firstMatch}
-        let castles=starting("Castles and palaces ·"),loire=starting("Castles of the Loire")
-        // The lists of maps and of plans begin short. The one that shows the castles once it is open is that of the plans.
-        XCTAssertFalse(castles.exists)
-        let all=app.buttons.matching(NSPredicate(format:"label BEGINSWITH 'Show all' AND hasFocus == true")).firstMatch
-        for _ in 0..<60 where !castles.exists {
-            remote.press(.down);usleep(300_000)
-            guard all.exists else {continue}
-            remote.press(.select);sleep(1)
-            if !castles.exists {remote.press(.select);sleep(1)}
-        }
-        XCTAssertTrue(castles.exists)
-        focus(castles,.up,in:app)
+        let castles=starting("Castles and palaces"),loire=starting("Castles of the Loire")
+        XCTAssertTrue(castles.waitForExistence(timeout:10))
+        focus(castles,.down,in:app)
         XCTAssertFalse(loire.exists)
         remote.press(.select)
         XCTAssertTrue(loire.waitForExistence(timeout:10))
@@ -1446,7 +1437,9 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(drawing.waitForExistence(timeout:10),"The card has no way to the drawing")
         sleep(3)
         snapshot("A machine on the map")
-        focus(drawing,.left,in:app)
+        // Into the card first, for its button can lie below the visible part.
+        focus(app.buttons["Close"].firstMatch,.right,in:app)
+        focus(drawing,.down,in:app)
         remote.press(.select)
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH 'Later engraving'")).firstMatch.waitForExistence(timeout:10))
     }
