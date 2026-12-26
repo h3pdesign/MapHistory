@@ -26,7 +26,7 @@ MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joi
 </td>
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#history?area=R"><img src="docs/images/rome.webp" alt="Plan of ancient Rome with its walls, forums and baths"></a>
-<p><strong>City plans.</strong> Over 1,100 plans of cities, castles, cathedrals and monasteries, from Babylon and Machu Picchu to Paris, New York and Stonehenge. Walls, streets and temples appear and vanish with the timeline. <a href="https://h3pdesign.github.io/MapHistory/#rome-3d">Rome</a> and <a href="https://h3pdesign.github.io/MapHistory/#athens-3d">Athens</a> also open in 3D.</p>
+<p><strong>City plans.</strong> Over 1,100 plans of cities, castles, cathedrals and monasteries, from Babylon and Machu Picchu to Paris, New York and Stonehenge. Walls, streets and temples appear and vanish with the timeline. <a href="https://h3pdesign.github.io/MapHistory/#rome-3d">Rome</a>, <a href="https://h3pdesign.github.io/MapHistory/#athens-3d">Athens</a> and <a href="https://h3pdesign.github.io/MapHistory/#paris-3d">Paris around 1700</a> also open in 3D.</p>
 </td>
 </tr>
 <tr>
@@ -112,6 +112,7 @@ The **Start** tab or the MapHistory logo returns to the start page. Each section
 | Battles | [`#battles`](https://h3pdesign.github.io/MapHistory/#battles) |
 | Ships register | [`#ships`](https://h3pdesign.github.io/MapHistory/#ships) |
 | Civilisations and their technology | [`#civilisations`](https://h3pdesign.github.io/MapHistory/#civilisations) |
+| All models | [`#models`](https://h3pdesign.github.io/MapHistory/#models) |
 | The navies of the World Wars | [`#navies`](https://h3pdesign.github.io/MapHistory/#navies) |
 | The Moon | [`#moon`](https://h3pdesign.github.io/MapHistory/#moon) |
 | Zeppelin flyovers | [`#zeppelins`](https://h3pdesign.github.io/MapHistory/#zeppelins) |

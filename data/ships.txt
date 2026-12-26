@@ -363,6 +363,18 @@ en Most travellers of the early 19th century crossed the sea as passengers in pl
 de Die meisten Reisenden des frühen 19. Jahrhunderts fuhren als Passagiere auf schlichten Handelsschiffen über das Meer. Auf einem solchen Schiff kam Alexander von Humboldt 1804 aus Amerika zurück.
 unsure all
 
+= vasa | sail | sweden | 1628
+built 1627 | Stockholm | Stockholm
+size 47.7 x 11.7
+rig Three masts, ten sails | Drei Masten, zehn Segel
+crew 450 planned, two thirds of them soldiers | 450 vorgesehen, zwei Drittel davon Soldaten
+fate Sank on 10 August 1628 on her first voyage, raised in 1961, kept in the Vasa Museum in Stockholm | Am 10. August 1628 auf der ersten Fahrt gesunken, 1961 gehoben, steht im Vasa-Museum in Stockholm
+en King Gustav Adolf had the Vasa built for his war with Poland. She carried two full decks of heavy guns and more than 700 carvings, but too little ballast. A gust pushed her over after about 1,300 metres, and water ran in through the open ports. In 1961 she was raised almost whole.
+de König Gustav Adolf ließ die Vasa für seinen Krieg mit Polen bauen. Sie trug zwei volle Decks mit schweren Kanonen und mehr als 700 Schnitzereien, aber zu wenig Ballast. Nach etwa 1.300 Metern drückte eine Bö sie auf die Seite, und durch die offenen Pforten lief Wasser ein. 1961 wurde sie fast vollständig gehoben.
+look The model is a general galleon with her length, breadth and colours and shows one row of ports only. Her true form is in the special. | Das Modell ist eine allgemeine Galeone mit ihrer Länge, Breite und Farbe und zeigt nur eine Reihe Pforten. Ihre wahre Form zeigt das Spezial.
+see https://www.vasamuseet.se/en/explore/vasa-history/timeline Vasa Museum, Timeline
+see https://www.vasamuseet.se/en/explore/vasa-history/machine-of-war Vasa Museum, A machine of war
+
 = *oldship | sail | sweden
 rig Three masts with square sails | Drei Masten mit Rahsegeln
 en Scholars of the 18th century travelled with warships, traders and packets. The pupils of Linnaeus and the Danish Arabia expedition with Carsten Niebuhr left home on such ships.

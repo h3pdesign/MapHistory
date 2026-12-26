@@ -4,6 +4,8 @@ import {readFile} from 'node:fs/promises'
 import {Mesh,areas,frame,house,houses,inside,models} from './cityModel.js'
 import {rome3d} from './rome3d.js'
 import {athens3d} from './athens3d.js'
+import {paris3d} from './paris3d.js'
+import {unpackTown} from './cityTown.js'
 const open=file=>readFile(new URL('../public/'+file,import.meta.url))
 const plan=JSON.parse(await open('plans/rome.json'))
 const metre=111195,wide=metre*Math.cos(41.892*Math.PI/180)
@@ -78,4 +80,21 @@ test('the ground of Athens has its hills, its rock and the sea',async()=>{
   assert.ok(Math.abs(at(23.7266,37.9715)-155)<2,'Acropolis')
   assert.ok(at(23.7266,37.9715)-at(23.7230,37.9752)>90,'Acropolis above the Agora')
   assert.ok(far(23.60,37.88)<=0,'the sea');assert.ok(far(23.815,37.945)>800,'Hymettos')
+})
+test('Paris in 3D has its monuments, houses and ground',async()=>{
+  const read=async name=>JSON.parse(await open('plans/'+name+'.json')),town=await read('paris-town'),{ground,models:known,sights,periods,span,housed}=paris3d
+  const names=new Set([...(await read('paris')).items,...town.items].map(i=>i[5]))
+  for(const [name,[kind,height]] of Object.entries(known)){
+    assert.ok(names.has(name),name)
+    assert.ok(kind==='none'||{...models,...paris3d.shapes}[kind],name+': '+kind)
+    assert.ok(height>=0&&height<110,name)
+  }
+  for(const name of Object.keys(housed))assert.ok(names.has(name)&&new RegExp(paris3d.bridges).test(name),name)
+  for(const [name,lon,lat] of sights)assert.ok(lon>ground.west&&lon<ground.east&&lat>ground.south&&lat<ground.north,name[0])
+  for(const [year] of periods)assert.ok(year>=span[0]&&year<=span[1])
+  const n=ground.far.cells+2*ground.far.reach+1
+  assert.equal((await open(ground.file)).length,2*(ground.nx*ground.ny+n*n))
+  const data=await open('plans/paris-town.dem'),{houses,trees}=unpackTown(data.buffer.slice(data.byteOffset,data.byteOffset+data.length)),at=year=>houses.filter(h=>h.first<=year&&h.last>=year).length
+  assert.ok(at(1610)>25000&&at(1700)>at(1610)&&at(1789)>at(1700)&&trees.length>10000)
+  assert.ok(houses.every(h=>h.l>2&&h.w>2&&h.h>2&&h.h<30&&Math.abs(h.x)<5000&&Math.abs(h.z)<5000))
 })
