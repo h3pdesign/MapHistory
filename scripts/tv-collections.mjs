@@ -281,7 +281,7 @@ let shipNames
     ships:(await load('public/ships/index.json')).map(s=>{
       const {id,n,c,k,y,z,p,g,t,m,a}=s,d=ships[id],days=d.days&&hourly(parseInt(d.days[0].split('event=')[1]))
       if(d.days&&!days)throw Error('No event for '+d.days[0])
-      return {id,name:n,country:c,kind:k,from:y,to:z,model:p,guns:g,common:t?true:undefined,men:m,type:d.type,story:d.story,about:d.kind,
+      return {id,name:n,country:c,kind:k,from:y,to:z,model:p,own:d.model.own?true:undefined,guns:g,common:t?true:undefined,men:m,type:d.type,story:d.story,about:d.kind,
         built:d.built&&both(de=>[/^\d+$/.test(d.built[0])?String(d.built[0]):'',d.built[1+de]].filter(Boolean).join(', ')),
         size:d.size&&both(de=>`${metres(d.size[0],de)} m ${de?'lang':'long'}, ${metres(d.size[1],de)} m ${de?'breit':'wide'}`+(d.rough?[' (estimated)',' (geschätzt)'][de]:d.between?[' (length between the perpendiculars)',' (Länge zwischen den Loten)'][de]:'')),
         rig:d.rig,armed:gunsOf(d),dated:d.as==null?undefined:true,crew:d.crew,fate:d.fate,doubts:doubts.map(f=>f(s,d)),themes:a,events:d.events,length:d.size?.[0],unsure:d.unsure&&(d.unsure==='all'?'all':'parts'),history:past.ships[id]?.map(([date,en,de])=>({date:both(de=>dated(date,de)),text:[en,de]})),voyager:d.model.model==='voyage'||undefined,liner:d.model.model==='liner'||undefined,steel:d.steel,link:d.link,
@@ -577,7 +577,8 @@ for(const {id} of battles){
   })
 }
 
-await packSea(out,atSea,null,await load('public/ships/models.json'))
+const afloat=(await load('public/ships/details.json')).ships
+await packSea(out,atSea,null,await load('public/ships/models.json'),Object.fromEntries(Object.entries(afloat).filter(([,d])=>d.model?.own).map(([id,d])=>[id,d.model])))
 await packCities(out)
 
 // Research questions. The web figures are plain SVG, reduced here to shapes the TV can draw.

@@ -83,10 +83,7 @@ struct ShipsTV: View {
                     guard now==nil,let before,let key=wall.pressed?.hasSuffix("/"+before)==true ? wall.pressed:wall.parts.first(where:{ $0.items.contains { $0.id==before } }).map({ TileWall<ShipData.Ship,ShipTile>.key($0.id,before) }) ?? wall.pressed else {return}
                     scroll.scrollTo(key,anchor:.center)
                     // The tile takes the focus once the wall is there again.
-                    Task {
-                        try? await Task.sleep(for:.milliseconds(80))
-                        focused=key
-                    }
+                    TileWall<ShipData.Ship,ShipTile>.focus(key,$focused)
                 }
             }
         }.padding(.horizontal,90).padding(.top,50)
@@ -146,7 +143,7 @@ private struct ShipPage: View {
             #endif
         }
         .task(id:ship.id+(tr.de ? " de":"")) {
-            let next=ShipStand(ship.model)
+            let next=ShipStand(ship.own==true ? "own-"+ship.id:ship.model)
             ready=false
             stand=nil
             await next?.build(title:tr(ship.name),sub:ship.common==true ? ship.years(tr):ship.sort(tr)+" · "+ship.years(tr))
