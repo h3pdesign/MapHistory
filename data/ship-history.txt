@@ -127,6 +127,11 @@
 @chyuga https://www.combinedfleet.com/Hyuga.htm Combined Fleet, Hyūga
 @ckirishima https://www.combinedfleet.com/Kirishima.htm Combined Fleet, Kirishima
 @cmusashi https://www.combinedfleet.com/musashi.htm Combined Fleet, Musashi
+@corb1 https://archive.org/details/navaloperationsvol1revised Julian Corbett, Naval Operations, vol. 1 (official history, revised 1938)
+@corb3 https://archive.org/details/navaloperationsvol3revised Julian Corbett, Naval Operations, vol. 3 (official history, revised 1940)
+@jutdesp https://archive.org/details/battleofjutland300grearich Battle of Jutland, Official Despatches (1920)
+@wil1 https://archive.org/details/ironcladsinacti00wilsgoog Herbert W. Wilson, Ironclads in Action, vol. 1 (1896)
+@nsm3 https://archive.org/details/navalstaffmonographsvol3 Naval Staff Monographs, vol. 3
 
 # Ships of the voyages
 
@@ -2766,3 +2771,278 @@
 1944-10-24 | Sunk by aircraft in the Sibuyan Sea, 1,023 of 2,399 men die | In der Sibuyansee von Flugzeugen versenkt, 1.023 von 2.399 Mann sterben
 1945-08-31 | @struck
 2015-03-02 | Wreck found at a depth of about 910 m | Wrack in etwa 910 m Tiefe gefunden
+
+
+= stettin corb1
+1914-08-28 | Heligoland Bight: first cruiser to meet the British destroyers, reaches the sinking V 187 too late | Helgoländer Bucht: stößt als erster Kreuzer auf die britischen Zerstörer und kommt zu spät zum sinkenden V 187
+1916-05-31..1916-07-20 | Two hits at Jutland, under repair until 20 July | Zwei Treffer am Skagerrak, bis 20. Juli in Reparatur | corb3
+
+= frauenlob corb1
+1914-08-28 | Heligoland Bight: fights the Arethusa, 37 casualties | Helgoländer Bucht: Gefecht mit der Arethusa, 37 Mann Verluste
+1916-05-31 | Sunk at night by a torpedo from the Southampton, 12 officers and 308 men dead | Nachts durch einen Torpedo der Southampton versenkt, 12 Offiziere und 308 Mann tot | corb3
+
+= rostock corb1
+1914-08-21..1914-08-22 | Raid on the fishing fleet of the Dogger Bank with Strassburg and Hamburg | Vorstoß gegen die Fischereiflotte auf der Doggerbank mit Straßburg und Hamburg
+1916-05-31 | Flagship of the commodore of destroyers, torpedoed in the night by the 4th Flotilla | Führerschiff der Torpedoboote, nachts von der 4. Flottille torpediert | corb3
+1916-06-01 | Abandoned and sunk by her crew at 4.25 a.m. | Um 4.25 Uhr von der Besatzung aufgegeben und versenkt | corb3
+
+= hamburg corb1
+1914-08-21..1914-08-22 | Raid on the fishing fleet of the Dogger Bank with Rostock and Strassburg | Vorstoß gegen die Fischereiflotte auf der Doggerbank mit Rostock und Straßburg
+1916-05-31..1916-06-15 | Four hits at Jutland, under repair until 15 June | Vier Treffer am Skagerrak, bis 15. Juni in Reparatur | corb3
+
+= stuttgart corb1
+1914-08-24..1914-08-26 | Raid towards the Tyne with the minelayer Albatross, which lays a minefield there | Vorstoß zum Tyne mit dem Minenleger Albatross, der dort eine Sperre legt
+
+= munchen corb3
+1916-05-31..1916-06-29 | Five hits at Jutland, under repair until 29 June | Fünf Treffer am Skagerrak, bis 29. Juni in Reparatur
+
+= frankfurt corb3
+1916-05-31..1916-07-08 | Three hits at Jutland, under repair until 8 July | Drei Treffer am Skagerrak, bis 8. Juli in Reparatur
+
+= pillau corb3
+1916-05-31..1916-07-17 | One heavy hit at Jutland, under repair until 17 July | Ein schwerer Treffer am Skagerrak, bis 17. Juli in Reparatur
+
+= elbing corb3
+1916-05-31 | Exchanges the first shots of Jutland with the Galatea | Wechselt mit der Galatea die ersten Schüsse der Skagerrakschlacht
+1916-06-01 | Rammed by the Posen in the night, abandoned and sunk about 3.40 a.m. | Nachts von der Posen gerammt, gegen 3.40 Uhr aufgegeben und versenkt
+
+= wiesbaden corb3
+1916-05-31 | Disabled between the fleets, torpedoed by the destroyer Onslow and shelled by British cruisers, lost | Zwischen den Flotten bewegungsunfähig, vom Zerstörer Onslow torpediert und von britischen Kreuzern beschossen, verloren
+
+= regensburg corb3
+1916-05-31 | Puts two boilers of the destroyer Nestor out of action | Setzt zwei Kessel des Zerstörers Nestor außer Gefecht
+
+= pommern-1916 corb3
+1916-06-01 | Blows up at 2.10 a.m. after a torpedo of the 12th Flotilla, all 844 on board die | Explodiert um 2.10 Uhr nach einem Torpedo der 12. Flottille, alle 844 Mann sterben
+
+= schleswig-holstein corb3
+1916-05-31..1916-06-24 | One heavy hit at Jutland, under repair until 24 June | Ein schwerer Treffer am Skagerrak, bis 24. Juni in Reparatur
+
+= v-4 corb3
+1916-06-01 | Sunk about 2.30 a.m., after the British account by a torpedo of the Moresby | Gegen 2.30 Uhr gesunken, nach britischer Darstellung durch einen Torpedo der Moresby
+
+= v-27 corb3
+1916-05-31 | Stopped by two shell hits between the battle cruisers and sunk | Zwischen den Schlachtkreuzern durch zwei Granattreffer gestoppt und gesunken
+
+= v-29 corb3
+1916-05-31 | Sunk between the battle cruisers after a torpedo hit | Zwischen den Schlachtkreuzern nach einem Torpedotreffer gesunken
+
+= v-48 corb3
+1916-05-31 | Hit by the Southampton and Dublin, later sunk by destroyers of the 12th Flotilla | Von Southampton und Dublin getroffen, später von Zerstörern der 12. Flottille versenkt
+
+= s-35 corb3
+1916-05-31 | Sunk in the torpedo attack that covers the German withdrawal | Beim Torpedoangriff gesunken, der den deutschen Rückzug deckt
+
+= birmingham-1916 nsm3
+1914-08-09 | Rams and sinks U 15 off Fair Isle, the first submarine lost to a warship in the war | Rammt und versenkt U 15 bei Fair Isle, das erste U-Boot des Krieges, das ein Kriegsschiff versenkt
+1914-08-28 | Heligoland Bight, with the 1st Light Cruiser Squadron | Helgoländer Bucht, mit dem 1. Leichten Kreuzergeschwader | corb1
+1915-08-09 | Hunt for the minelayer Meteor, which scuttles herself | Jagd auf den Minenleger Meteor, der sich selbst versenkt | corb3
+
+= southampton-1916 corb1
+1914-08-28 | Heligoland Bight, broad pendant of Commodore Goodenough | Helgoländer Bucht, Führerschiff von Commodore Goodenough
+1915-08-09 | Hunt for the minelayer Meteor, which scuttles herself | Jagd auf den Minenleger Meteor, der sich selbst versenkt | corb3
+1916-05-31 | Night fight at close range: sinks the Frauenlob by torpedo, 35 dead and 41 wounded on board | Nachtgefecht auf kurze Entfernung: versenkt die Frauenlob mit einem Torpedo, 35 Tote und 41 Verwundete an Bord | corb3
+
+= nottingham corb1
+1914-08-28 | Heligoland Bight: helps to stop the destroyer V 187 | Helgoländer Bucht: hilft, das Torpedoboot V 187 zu stoppen
+1915-08-09 | Hunt for the minelayer Meteor, which scuttles herself | Jagd auf den Minenleger Meteor, der sich selbst versenkt | corb3
+
+= yarmouth corb1
+1914-09 | Hunts the German cruiser Emden in the Bay of Bengal with the Hampshire | Jagt mit der Hampshire den deutschen Kreuzer Emden im Golf von Bengalen
+1916-05-31 | Fires torpedoes at the leading German battle cruiser with the Falmouth at 6.25 p.m. | Schießt um 18.25 Uhr mit der Falmouth Torpedos auf den vordersten deutschen Schlachtkreuzer | jutdesp
+
+= galatea-1916 corb3
+1915-08-09 | Hunt for the minelayer Meteor, which scuttles herself | Jagd auf den Minenleger Meteor, der sich selbst versenkt
+1916-05-04 | Raid on the airship sheds at Tondern: brings down a Zeppelin by gunfire with the Phaeton | Vorstoß gegen die Luftschiffhallen von Tondern: schießt mit der Phaeton einen Zeppelin ab
+1916-05-31 | Sights the enemy first at 2.20 p.m. and opens fire at 2.28 | Sichtet um 14.20 Uhr als erste den Gegner und eröffnet um 14.28 Uhr das Feuer
+
+= phaeton-1916 corb3
+1915-08-06..1915-08-08 | Patrol off Norway against the minelayer Meteor | Streife vor Norwegen gegen den Minenleger Meteor
+1916-05-04 | Raid on the airship sheds at Tondern: brings down a Zeppelin by gunfire with the Galatea | Vorstoß gegen die Luftschiffhallen von Tondern: schießt mit der Galatea einen Zeppelin ab
+
+= cordelia corb3
+1915-08-09 | Hunt for the minelayer Meteor, which scuttles herself | Jagd auf den Minenleger Meteor, der sich selbst versenkt
+
+= inconstant-1916 corb3
+1915-08-09 | Hunt for the minelayer Meteor, which scuttles herself | Jagd auf den Minenleger Meteor, der sich selbst versenkt
+
+= caroline corb3
+1915-08-09 | Hunt for the minelayer Meteor, which scuttles herself | Jagd auf den Minenleger Meteor, der sich selbst versenkt
+1916-05-31 | Torpedo attack with the Royalist on German battleships at 8.50 p.m. | Torpedoangriff mit der Royalist auf deutsche Linienschiffe um 20.50 Uhr
+
+= calliope corb3
+1915-08-06..1915-08-08 | Patrol off Norway against the minelayer Meteor | Streife vor Norwegen gegen den Minenleger Meteor
+1916-05-31 | Commodore Le Mesurier leads the 4th Light Cruiser Squadron from her, hit amidships | Commodore Le Mesurier führt von ihr aus das 4. Leichte Kreuzergeschwader, mittschiffs getroffen | jutdesp
+
+= comus corb3
+1915 | With the Grand Fleet in the 4th Light Cruiser Squadron | Bei der Grand Fleet im 4. Leichten Kreuzergeschwader
+
+= royalist corb3
+1915 | With the Grand Fleet in the 4th Light Cruiser Squadron | Bei der Grand Fleet im 4. Leichten Kreuzergeschwader
+1916-05-31 | Torpedo attack with the Caroline on German battleships at 8.50 p.m. | Torpedoangriff mit der Caroline auf deutsche Linienschiffe um 20.50 Uhr
+
+= constance jutdesp
+1916-06-02 | Searches for the damaged destroyer Broke after the battle | Sucht nach der Schlacht den beschädigten Zerstörer Broke
+
+= castor-1916 corb3
+1915-11 | Joins the Grand Fleet as a new cruiser | Kommt als neuer Kreuzer zur Grand Fleet
+1916-05-31 | Leads the 11th Flotilla, 12 dead and 22 wounded | Führt die 11. Flottille, 12 Tote und 22 Verwundete | jutdesp
+
+= canterbury corb3
+1916-05-31 | Draws the German cruisers away from the disabled destroyer Shark | Lockt die deutschen Kreuzer vom bewegungsunfähigen Zerstörer Shark weg
+
+= chester corb3
+1916-05-31 | Under fire of German cruisers, 35 dead, among them the boy Jack Cornwell, who receives the Victoria Cross | Im Feuer deutscher Kreuzer, 35 Tote, darunter der Schiffsjunge Jack Cornwell, der das Victoria-Kreuz erhält
+1916-06-01 | Reaches the Humber at 5 p.m. with three guns destroyed | Erreicht um 17 Uhr mit drei zerstörten Geschützen den Humber
+
+= minotaur-1916 jutdesp
+1916-06-02..1916-06-03 | Leads the search for the Warrior and the Broke | Führt die Suche nach der Warrior und der Broke
+
+= shannon-1916 jutdesp
+1916-06-02..1916-06-03 | Search for the Warrior and the Broke with the 2nd Cruiser Squadron | Suche nach der Warrior und der Broke mit dem 2. Kreuzergeschwader
+
+= warrior-1916 jutdesp
+1916-05-31 | Badly damaged, taken in tow by the Engadine at 8 p.m. | Schwer beschädigt, um 20 Uhr von der Engadine in Schlepp genommen
+1916-06-01 | Abandoned at 7.45 a.m., the Engadine takes the crew off | Um 7.45 Uhr aufgegeben, die Engadine übernimmt die Besatzung
+
+= engadine corb3
+1916-05-04 | Carries seaplanes for the raid on the airship sheds at Tondern | Trägt Wasserflugzeuge für den Angriff auf die Luftschiffhallen von Tondern
+1916-05-31 | Takes the damaged Warrior in tow at 8 p.m. | Nimmt um 20 Uhr die beschädigte Warrior in Schlepp | jutdesp
+1916-06-01 | Takes the crew off the sinking Warrior | Übernimmt die Besatzung der sinkenden Warrior | jutdesp
+
+= shark corb3
+1914-12-16 | Shadows the German screen at dawn on the day of the Scarborough raid under Commander Loftus Jones | Verfolgt unter Commander Loftus Jones im Morgengrauen des Angriffs auf Scarborough die deutsche Sicherung
+1916-05-31 | Disabled, refuses to be towed by the Acasta and fights with her last gun until she sinks | Bewegungsunfähig, lehnt das Schleppen durch die Acasta ab und kämpft bis zum Untergang mit dem letzten Geschütz
+
+= acasta-1916 corb3
+1914-12-16 | With the Shark against the German screen on the day of the Scarborough raid | Mit der Shark gegen die deutsche Sicherung am Tag des Angriffs auf Scarborough
+1916-05-31 | Attacks the Lützow, then can neither stop nor steer | Greift die Lützow an und kann danach weder stoppen noch steuern
+1916-06-02 | Brought into Aberdeen about 9 p.m. after a tow by the Nonsuch | Nach Schlepp durch die Nonsuch gegen 21 Uhr in Aberdeen eingebracht
+
+= onslow corb3
+1916-05-31 | Torpedoes the Wiesbaden under Lieutenant-Commander Tovey, then attacks the battleships at ten knots | Torpediert unter Lieutenant-Commander Tovey die Wiesbaden und greift danach mit zehn Knoten die Linienschiffe an
+1916-06-02 | Reaches Aberdeen in tow of the Defender | Erreicht im Schlepp der Defender Aberdeen
+
+= nestor-1916 corb3
+1916-05-31 | Leads the attack of the 13th Flotilla under Commander Bingham, disabled and sunk by battleships, the crew is rescued by a German destroyer | Führt unter Commander Bingham den Angriff der 13. Flottille, wird bewegungsunfähig und von Linienschiffen versenkt, ein deutsches Torpedoboot rettet die Besatzung
+
+= nomad corb3
+1916-05-31 | Hit in the boilers, fires her last torpedoes and is sunk by battleships, a German destroyer rescues the crew | Treffer in die Kessel, schießt die letzten Torpedos und wird von Linienschiffen versenkt, ein deutsches Torpedoboot rettet die Besatzung
+
+= petard corb3
+1916-05-31 | Hits the Seydlitz with a torpedo shortly before 5 p.m. | Trifft kurz vor 17 Uhr die Seydlitz mit einem Torpedo
+1916-06-01 | Meets a German battleship at 600 yards in the night with no torpedo left | Trifft nachts auf 550 m ein deutsches Linienschiff und hat keinen Torpedo mehr
+
+= turbulent corb3
+1916-06-01 | Rammed and sunk in the night by a German battleship | Nachts von einem deutschen Linienschiff gerammt und versenkt
+
+= tipperary corb3
+1916-05-31 | Leads the 4th Flotilla into the head of the German fleet at night, set on fire, Captain Wintour killed | Führt nachts die 4. Flottille auf die Spitze der deutschen Flotte, gerät in Brand, Captain Wintour fällt
+1916-06-01 | Sinks about 2 a.m. | Sinkt gegen 2 Uhr | jutdesp
+
+= broke corb3
+1916-05-31 | Out of control after a salvo, rams the Sparrowhawk, 42 dead | Nach einer Salve steuerlos, rammt die Sparrowhawk, 42 Tote
+1916-06-03 | Reaches the Tyne alone | Erreicht allein den Tyne
+
+= sparrowhawk corb3
+1916-05-31 | Rammed by the Broke, then loses her stern to the Contest | Von der Broke gerammt, verliert dann durch die Contest das Heck
+1916-06-01 | Crew taken off, the wreck is sunk | Besatzung übernommen, das Wrack versenkt | jutdesp
+
+= spitfire corb3
+1916-05-31 | Collides with a German ship at night and carries off part of her plating | Stößt nachts mit einem deutschen Schiff zusammen und reißt einen Teil seiner Außenhaut ab
+1916-06 | Reaches the Tyne without help | Erreicht ohne Hilfe den Tyne
+
+= fortune-1916 corb3
+1916-06-01 | Sunk in the night fight of the 4th Flotilla, still firing, the Maenad and Moresby pick up survivors from rafts | Im Nachtgefecht der 4. Flottille feuernd gesunken, Maenad und Moresby retten Überlebende von Flößen
+
+= faulknor corb3
+1916-06-01 | Leads the 12th Flotilla in the dawn attack that sinks the Pommern | Führt die 12. Flottille beim Angriff in der Morgendämmerung, der die Pommern versenkt
+
+= obedient jutdesp
+1916-05-31 | Sinks a German destroyer at 7.45 p.m. with Mindful, Marvel and Onslaught | Versenkt um 19.45 Uhr mit Mindful, Marvel und Onslaught ein deutsches Torpedoboot
+
+= onslaught jutdesp
+1916-05-31 | Sinks a German destroyer at 7.45 p.m. with Obedient, Mindful and Marvel | Versenkt um 19.45 Uhr mit Obedient, Mindful und Marvel ein deutsches Torpedoboot
+1916-06-01 | Hit on the bridge in the attack that sinks the Pommern, captain and first lieutenant killed | Beim Angriff, der die Pommern versenkt, auf der Brücke getroffen, Kommandant und Erster Offizier tot | corb3
+
+= schwarzenberg wil1
+1864-05-09 | Tegetthoff's flagship off Heligoland: her foresail and foretopmast burn, she withdraws to neutral waters | Tegetthoffs Flaggschiff vor Helgoland: Vorsegel und Vorstenge brennen, sie weicht in neutrales Gewässer aus
+
+= erzherzog-ferdinand-max wil1
+1866-06-26..1866-06-27 | Flagship of Tegetthoff on the advance to Ancona, the Italian fleet does not come out | Flaggschiff Tegetthoffs beim Vorstoß nach Ancona, die italienische Flotte läuft nicht aus
+1866-07-20 | Rams and sinks the Re d'Italia at 11.5 knots off Lissa, 156 shots fired | Rammt und versenkt vor Lissa mit 11,5 Knoten die Re d'Italia, 156 Schüsse abgefeuert
+
+= kaiser-1866 wil1
+1866-07-20 | The wooden ship of the line rams the Re di Portogallo, loses her foremast and burns, 24 dead and 75 wounded | Das hölzerne Linienschiff rammt die Re di Portogallo, verliert den Fockmast und brennt, 24 Tote und 75 Verwundete
+
+= kaiser-max wil1
+1866-07-20 | Attacks the Re d'Italia and rams an Italian ship without much effect, 15 broadsides | Greift die Re d'Italia an und rammt ein italienisches Schiff ohne große Wirkung, 15 Breitseiten
+
+= don-juan-daustria wil1
+1866-07-20 | Surrounded by Italian ships for half an hour, freed by the Kaiser Max | Eine halbe Stunde von italienischen Schiffen umringt, von der Kaiser Max befreit
+
+= prinz-eugen-1866 wil1
+1866-07-20 | Opens fire at 10.40 a.m. and comes between the flagship and an Italian ironclad | Eröffnet um 10.40 Uhr das Feuer und gerät zwischen das Flaggschiff und ein italienisches Panzerschiff
+
+= drache wil1
+1866-07-20 | Sets the Palestro on fire, Captain von Moll is killed on deck, the mainmast falls | Schießt die Palestro in Brand, Kapitän von Moll fällt an Deck, der Großmast stürzt
+
+= salamander wil1
+1866-07-20 | A shell hits the conning tower and wounds the commander | Eine Granate trifft den Kommandoturm und verwundet den Kommandanten
+
+= habsburg wil1
+1866-07 | Completed in haste with temporary rigging and smooth-bore guns | In Eile mit Behelfstakelage und glatten Geschützen fertiggestellt
+
+= kaiserin-elisabeth wil1
+1866-07-20 | Sent to rescue the men of the Re d'Italia, driven off by Italian fire | Soll die Männer der Re d'Italia retten und wird durch italienisches Feuer vertrieben
+
+= erzherzog-friedrich wil1
+1866-07-20 | Attacked by the Re di Portogallo, saved by the Kaiser | Von der Re di Portogallo angegriffen, von der Kaiser gerettet
+
+= re-ditalia wil1
+1866-07-18 | Flagship of Persano, fires 1,300 rounds at the forts of San Giorgio on Lissa | Flaggschiff Persanos, feuert 1.300 Schuss auf die Forts von San Giorgio auf Lissa
+1866-07-20 | Persano changes to the Affondatore, the ship is rammed and sinks, about 400 dead, 166 saved | Persano wechselt auf die Affondatore, das Schiff wird gerammt und sinkt, etwa 400 Tote, 166 Gerettete
+
+= palestro wil1
+1866-07-18 | Bombards the forts of San Giorgio on Lissa | Beschießt die Forts von San Giorgio auf Lissa
+1866-07-20 | Set on fire, blows up about 2.30 p.m., 19 of 230 men survive | In Brand geschossen, explodiert gegen 14.30 Uhr, 19 von 230 Mann überleben
+
+= affondatore wil1
+1866-07-19 | Joins the fleet off Lissa at daybreak | Stößt bei Tagesanbruch vor Lissa zur Flotte
+1866-07-20 | Persano's flagship, twice turns away from ramming the Kaiser, sinks in Ancona harbour some days later | Flaggschiff Persanos, dreht zweimal vor dem Rammstoß gegen die Kaiser ab, sinkt einige Tage später im Hafen von Ancona
+
+= re-di-portogallo wil1
+1866-07-20 | Rammed by the wooden Kaiser, many armour plates loosened, the Kaiser's figurehead stays on board | Vom Holzschiff Kaiser gerammt, viele Panzerplatten gelockert, die Galionsfigur der Kaiser bleibt an Bord
+
+= principe-di-carignano wil1
+1866-07-20 | Leads the Italian line with Admiral Vacca's flag and opens fire, one plate shattered | Führt mit der Flagge von Admiral Vacca die italienische Linie an und eröffnet das Feuer, eine Platte zerschlagen
+
+= castelfidardo wil1
+1866-07-19 | Follows the Formidabile into the harbour of San Giorgio, finds no room to manoeuvre | Folgt der Formidabile in den Hafen von San Giorgio, findet aber keinen Raum zum Manövrieren
+1866-07-20 | A shell sets the captain's cabin on fire | Eine Granate setzt die Kapitänskajüte in Brand
+
+= ancona wil1
+1866-07-20 | Collides with the Varese, one shell bursts in the battery | Stößt mit der Varese zusammen, eine Granate platzt in der Batterie
+
+= varese wil1
+1866-07-19 | Sent against Comisa on Lissa with the Terribile | Mit der Terribile gegen Comisa auf Lissa angesetzt
+1866-07-20 | Reaches the battle and collides with the Ancona | Erreicht die Schlacht und stößt mit der Ancona zusammen
+
+= terribile wil1
+1866-07-19 | Sent against Comisa on Lissa with the Varese | Mit der Varese gegen Comisa auf Lissa angesetzt
+1866-07-20 | Nine miles off when the battle begins, arrives only at its end | Bei Beginn der Schlacht neun Meilen entfernt, trifft erst am Ende ein
+
+= regina-maria-pia wil1
+1866-07-20 | On fire nearly to the magazine, collides with the San Martino | Brennt fast bis zur Pulverkammer, stößt mit der San Martino zusammen
+
+= san-martino wil1
+1866-07-20 | Comes to the help of the Re d'Italia, twice on fire, ram twisted in a collision with the Maria Pia | Kommt der Re d'Italia zu Hilfe, brennt zweimal, Rammsporn beim Zusammenstoß mit der Maria Pia verbogen
+
+= governolo wil1
+1866-07-20 | Takes the burning Palestro in tow | Nimmt die brennende Palestro in Schlepp
+
+= principe-umberto wil1
+1866-07-19 | Brings troops for the landing on Lissa | Bringt Truppen für die Landung auf Lissa
+
+= maria-adelaide wil1
+1866-07-20 | Hit fourteen times, one shell enters the coal bunkers | Vierzehnmal getroffen, eine Granate dringt in die Kohlenbunker
