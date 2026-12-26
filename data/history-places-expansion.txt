@@ -127,3 +127,5 @@ ExpAntioquia -75.9 6.9 Antioquia, first site~Antioquia, erster Ort
 ExpPozo -75.47 5.53 Loma de Pozo, Pácora
 ExpGuaviare -67.75 4.05 Mouth of the Guaviare~Mündung des Guaviare
 ExpMariquita -74.893 5.199 Mariquita
+ExpCoro -69.67 11.41 Coro
+ExpTocuyo -69.793 9.787 El Tocuyo
