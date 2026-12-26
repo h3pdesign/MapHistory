@@ -31,7 +31,7 @@ const middle=v=>Array.isArray(v)?(v[0]+v[1])/2:v
 const lands={germany:id=>id==='1'||id==='2'?'de':'pr',austria:id=>id==='1'?'at':'oe',britain:'uk',france:'fr',russia:id=>id==='2'?'su':'ru',usa:'us',japan:'jp',italy:'it',ottoman:'tr',china:'cn'}
 const armyOf=(war,s)=>s.id==='sx-6'?undefined:typeof lands[s.c]==='function'?lands[s.c](war):lands[s.c]
 /** The tanks, guns and soldiers of the register that belong to a war. */
-export const modelsOf=war=>landModels.filter(s=>s.k==='cannon'?s.a===war.map:s.y>=war.models[0]&&s.y<=war.models[1])
+export const modelsOf=war=>landModels.filter(s=>s.k==='cannon'?s.a.includes(war.map):s.y>=war.models[0]&&s.y<=war.models[1])
 
 export function createArmies(leave){
   const el=make('dialog')
