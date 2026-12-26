@@ -8,6 +8,7 @@ struct WarGoal: Decodable, Sendable, Hashable {
     var route:Destination {
         switch kind {
         case "navies": .navies(.init(war:id ?? "2"))
+        case "armies": .armies(.init(war:id ?? "2"))
         case "raids": .raids(.init(view:id ?? "cities"))
         case "battle": .battle(id ?? "")
         case "zeppelins": .zeppelins(.init(item:id))
@@ -115,6 +116,7 @@ struct WarsTV: View {
                         Text("1914–1945").font(.small).foregroundStyle(Color.quiet)
                         Spacer()
                         NavigationLink(value:Destination.navies(.init())) {Label(tr("The navies compared","Die Flotten im Vergleich"),systemImage:"ferry")}.buttonStyle(.tv).accessibilityIdentifier("warsNavies")
+                        NavigationLink(value:Destination.armies(.init())) {Label(tr("The armies compared","Die Armeen im Vergleich"),systemImage:"shield")}.buttonStyle(.tv).accessibilityIdentifier("warsArmies")
                         MusicButton(tr:tr)
                     }.focusSection()
                     HStack(spacing:14) {

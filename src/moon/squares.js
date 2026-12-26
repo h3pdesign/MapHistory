@@ -5,8 +5,8 @@ const {clamp}=T.MathUtils,rad=Math.PI/180,options={premultiplyAlpha:'none',color
 
 /** Finer square pictures over a globe. A square loads once the coarser picture below it would look soft on the screen.
  * Levels go from coarse to fine: degrees of a square, its pixels, where the count starts, and the squares there are.
- * base is the width in pixels of the picture on the globe itself. */
-export function squares({parent,radius,direction,levels,base,material,wake,limit,anisotropy}){
+ * base is the width in pixels of the picture on the globe itself. picture loads one in place of the browser. */
+export function squares({picture=null,parent,radius,direction,levels,base,material,wake,limit,anisotropy}){
   const all=levels.flatMap((level,k)=>{
     const {size,west,north,pixels,tiles,file}=level,coarser=k?levels[k-1].size/levels[k-1].pixels:360/base
     const ids=tiles?[...tiles]:Array.from({length:Math.round(360/size)*Math.round(180/size)},(_,i)=>`${i%Math.round(360/size)}-${Math.floor(i/Math.round(360/size))}`)
@@ -45,14 +45,18 @@ export function squares({parent,radius,direction,levels,base,material,wake,limit
   async function load(s){
     s.state='loading';loading++
     try{
-      const reply=await fetch(s.file)
-      if(!reply.ok)throw Error(s.file)
-      const blob=await reply.blob(),map=new T.Texture()
-      // Decoded beside the main thread, so that a drag does not stop.
-      const image=await createImageBitmap(blob,options)
-      Object.assign(map,{image,flipY:false,anisotropy,needsUpdate:true})
+      let map=await picture?.(s.file)
+      if(!map){
+        const reply=await fetch(s.file)
+        if(!reply.ok)throw Error(s.file)
+        const blob=await reply.blob()
+        map=new T.Texture()
+        // Decoded beside the main thread, so that a drag does not stop.
+        const image=await createImageBitmap(blob,options)
+        Object.assign(map,{image,flipY:false,anisotropy,needsUpdate:true})
+      }
       if(wanted.includes(s)){s.mesh=build(s,map);s.state='shown'}
-      else{s.state='';image.close?.()}
+      else{s.state='';if(picture)map.dispose();else map.image.close?.()}
     }catch{s.state='missing'}
     loading--
     wake()

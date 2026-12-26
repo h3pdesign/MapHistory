@@ -77,6 +77,7 @@ struct NaviesTV: View {
                 Text(tr("The navies compared","Die Flotten im Vergleich")).font(.story(48))
                 Text(w.years).font(.small).foregroundStyle(Color.quiet)
                 Spacer()
+                NavigationLink(value:Destination.armies(.init(war:w.id))) {Label(tr("The armies compared","Die Armeen im Vergleich"),systemImage:"shield")}.buttonStyle(.tv)
                 NavigationLink(value:Destination.history(area:w.map)) {Label(tr("Map of the war","Karte des Krieges"),systemImage:"mappin.and.ellipse")}.buttonStyle(.tv)
                 MusicButton(tr:tr)
             }.focusSection()
