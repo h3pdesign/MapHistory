@@ -10,6 +10,8 @@
 # e date|English|German            a moment of a life
 # . longitude latitude place~German|date and time|English|German    a stop of a flight. Times are those of the clocks there, days without a
 #   time are known to the day only. A line with the point alone, or with a name, lies on the way and is drawn by hand.
+# m kind metres|English|German    how the ship was held at the stop above: hangar (with "high": a high mast beside it), lake (floating shed),
+#   low or guyed (a mast of so many metres), short (she stops short of the mast), crew (men with ropes), water. "m fire": the ship burns there.
 
 = lz1|LZ 1|early|LZ 1|LZ 1|1900-07-02|1901|128|11.7|11300|2 Daimler, about 15 hp each|2 Daimler, je rund 15 PS|27|5|5|v01a Vissering 1922|Airships.net. The first Zeppelins|https://www.airships.net/zeppelins/
 t The first Zeppelin rises over Lake Constance|Der erste Zeppelin steigt über dem Bodensee auf
@@ -171,15 +173,18 @@ e 2014|The first of three ships for Goodyear flies in Ohio.|In Ohio fährt das e
 t Eighteen minutes over Lake Constance|Achtzehn Minuten über dem Bodensee
 p On a calm summer evening a steamer draws the ship out of her floating shed. Thousands watch from the shore. Five people are on board. The exact way was not recorded and is drawn freely here.|An einem stillen Sommerabend zieht ein Dampfer das Schiff aus seiner schwimmenden Halle. Tausende schauen vom Ufer aus zu. Fünf Menschen sind an Bord. Der genaue Weg wurde nicht festgehalten und ist hier frei gezeichnet.
 . 9.425 47.655 Manzell|1900-07-02 20:03|The ship rises from her raft. Count Zeppelin, 62 years old, stands in the front car himself.|Das Schiff steigt von seinem Floß auf. Graf Zeppelin, 62 Jahre alt, steht selbst in der vorderen Gondel.
+m lake|Her shed floats on the lake and turns with the wind.|Ihre Halle schwimmt auf dem See und dreht sich mit dem Wind.
 . 9.395 47.647
 . 9.372 47.649 Over the lake~Über dem See|1900-07-02 20:12|A crank for the sliding weight breaks. The bow can no longer be trimmed, and one engine fails.|Eine Kurbel für das Laufgewicht bricht. Der Bug lässt sich nicht mehr austarieren, und ein Motor fällt aus.
 . 9.362 47.660
 . 9.355 47.668 Off Immenstaad~Vor Immenstaad|1900-07-02 20:21|She settles gently on the water. The first Zeppelin has flown.|Sanft setzt sie auf dem Wasser auf. Der erste Zeppelin ist gefahren.
+m water|She lies on the water and is towed back to her shed.|Sie liegt auf dem Wasser und wird zu ihrer Halle zurückgeschleppt.
 
 > echterdingen1908|lz4|The long flight of LZ 4|Die große Fahrt von LZ 4|1908|600|lz4a Library of Congress, Bain|Schlösser und Gärten Hessen. Zeppelin monument|https://schloesser-hessen.de/en/zeppelindenkmal
 t Down the Rhine to Mainz, and a fire at Echterdingen|Den Rhein hinab bis Mainz und ein Brand bei Echterdingen
 p The state asks for 24 hours in the air before it pays. Along the Rhine bells ring and guns are fired as the ship passes. The way between the towns is simplified, the length is measured on the map.|Der Staat verlangt 24 Stunden in der Luft, bevor er zahlt. Am Rhein läuten Glocken und donnern Böller, wenn das Schiff vorbeizieht. Der Weg zwischen den Städten ist vereinfacht, die Länge auf der Karte gemessen.
 . 9.44 47.65 Friedrichshafen|1908-08-04 06:22|The ship leaves her floating shed with twelve people on board.|Das Schiff verlässt mit zwölf Menschen an Bord seine schwimmende Halle.
+m lake|Her shed floats on the lake and turns with the wind.|Ihre Halle schwimmt auf dem See und dreht sich mit dem Wind.
 . 9.17 47.66 Konstanz
 . 8.63 47.70 Schaffhausen
 . 7.59 47.56 Basel|1908-08-04|All of Basel is on its feet. From here she follows the Rhine to the north.|Ganz Basel ist auf den Beinen. Von hier folgt sie dem Rhein nach Norden.
@@ -190,11 +195,13 @@ p The state asks for 24 hours in the air before it pays. Along the Rhine bells r
 . 8.46 49.49
 . 8.9 49.0
 . 9.17 48.70 Echterdingen|1908-08-05|An engine has failed again. Mechanics from Daimler repair it on a field near Stuttgart. In the afternoon a gust lifts the ship from her anchor and she burns. Nobody is killed, and the giving begins.|Wieder ist ein Motor ausgefallen. Auf einem Feld bei Stuttgart reparieren ihn Mechaniker von Daimler. Am Nachmittag reißt eine Böe das Schiff vom Anker, und es verbrennt. Niemand kommt um, und das Spenden beginnt.
+m crew|No mast: the bow is tied to an anchor in the ground, and soldiers hold the ropes.|Kein Mast: Der Bug hängt an einem Anker im Boden, Soldaten halten die Seile.
 
 > vienna1913|lz17|With the count to Vienna|Mit dem Grafen nach Wien|1913|690|v33b Vissering 1922|New York Times, 10 June 1913|https://wwidiary.blogspot.com/2013/06/zeppelin-airship-flies-to-vienna.html
 t Eight hours from Baden-Baden to the emperor|In acht Stunden von Baden-Baden zum Kaiser
 p The airship Sachsen carries Count Zeppelin, his companions and a full cabin over southern Germany and along the Danube. The way between the two cities is drawn freely.|Das Luftschiff Sachsen trägt Graf Zeppelin, seine Begleiter und eine volle Kabine über Süddeutschland und die Donau entlang. Der Weg zwischen den beiden Städten ist frei gezeichnet.
 . 8.19 48.78 Baden-Baden|1913-06-09 05:30|The Sachsen starts at dawn with 24 people.|Die Sachsen startet im Morgengrauen mit 24 Menschen.
+m hangar|A shed and a large ground crew, but no mast.|Eine Halle und eine große Haltemannschaft, aber kein Mast.
 . 9.18 48.78 Stuttgart
 . 10.0 48.40 Ulm
 . 11.58 48.35
@@ -204,11 +211,13 @@ p The airship Sachsen carries Count Zeppelin, his companions and a full cabin ov
 . 16.31 48.185 Schönbrunn|1913-06-09 13:00|Franz Joseph waits at his palace and salutes. The ship circles above him for twenty minutes.|Franz Joseph wartet an seinem Schloss und grüßt. Das Schiff kreist zwanzig Minuten lang über ihm.
 . 16.37 48.21 Vienna~Wien
 . 16.48 48.22 Aspern|1913-06-09 13:30|Four hundred soldiers catch the ropes. Two hours later a heavy storm breaks over the field.|Vierhundert Soldaten fangen die Seile. Zwei Stunden später bricht ein schweres Unwetter über das Feld herein.
+m crew|No mast: soldiers hold the ship by her ropes.|Kein Mast: Soldaten halten das Schiff an den Seilen.
 
 > yarmouth1915 war|lz24|The first raid on Britain|Der erste Angriff auf Großbritannien|1915|1100|v08a Vissering 1922|Ian Castle. 19 January 1915|https://www.iancastlezeppelin.co.uk/19-jan-1915
 t L 3 finds Great Yarmouth on a winter night|L 3 findet in einer Winternacht Great Yarmouth
 p Three naval airships set out for the Humber, one turns back with engine trouble. L 3 and L 4 reach the coast of Norfolk in the dark and drop their bombs on small towns. The war has come to people at home. The way over the sea is simplified.|Drei Marineluftschiffe brechen zum Humber auf, eines kehrt mit Motorschaden um. L 3 und L 4 erreichen im Dunkeln die Küste von Norfolk und werfen ihre Bomben auf kleine Städte. Der Krieg hat die Menschen daheim erreicht. Der Weg über See ist vereinfacht.
 . 9.99 53.63 Fuhlsbüttel|1915-01-19 11:00|L 3 leaves Hamburg under Hans Fritz with bombs and fuel for thirty hours.|L 3 verlässt unter Hans Fritz Hamburg, mit Bomben und Treibstoff für dreißig Stunden.
+m hangar|A shed and a large ground crew, but no mast.|Eine Halle und eine große Haltemannschaft, aber kein Mast.
 . 7.9 54.0
 . 4.0 53.4 North Sea~Nordsee|1915-01-19 17:00|Rain and fog over the sea. Ice weighs on the skin.|Regen und Nebel über dem Meer. Eis liegt schwer auf der Hülle.
 . 1.66 52.80 Norfolk coast~Küste von Norfolk
@@ -216,11 +225,13 @@ p Three naval airships set out for the Humber, one turns back with engine troubl
 . 2.6 52.75
 . 5.0 53.6
 . 9.99 53.63 Fuhlsbüttel|1915-01-20|L 3 is home again. Meanwhile L 4 has bombed King’s Lynn, where two more people died.|L 3 ist zurück. Inzwischen hat L 4 King’s Lynn bombardiert, wo zwei weitere Menschen starben.
+m hangar|A shed and a large ground crew, but no mast.|Eine Halle und eine große Haltemannschaft, aber kein Mast.
 
 > london1915 war|lz38|The first Zeppelin over London|Der erste Zeppelin über London|1915|600|v08b Vissering 1922|Ian Castle. 31 May 1915|https://www.iancastlezeppelin.co.uk/31-may-1915
 t Bombs on the East End|Bomben auf das East End
 p Hauptmann Erich Linnarz flies high above a city that is only half darkened. Neither guns nor searchlights find the ship. Seven people die, among them small children, and 35 are hurt. The way over Belgium and the sea is simplified.|Hauptmann Erich Linnarz fährt hoch über einer Stadt, die nur halb verdunkelt ist. Weder Geschütze noch Scheinwerfer finden das Schiff. Sieben Menschen sterben, darunter kleine Kinder, 35 werden verletzt. Der Weg über Belgien und das Meer ist vereinfacht.
 . 4.40 50.87 Evere|1915-05-31|The army’s newest airship leaves her shed near Brussels.|Das neueste Luftschiff des Heeres verlässt seine Halle bei Brüssel.
+m hangar|A shed and a large ground crew, but no mast.|Eine Halle und eine große Haltemannschaft, aber kein Mast.
 . 3.2 51.25
 . 1.42 51.39 Margate|1915-05-31 21:45|She crosses the coast in the dusk.|In der Dämmerung überquert sie die Küste.
 . 0.72 51.54 Southend
@@ -233,11 +244,13 @@ p Hauptmann Erich Linnarz flies high above a city that is only half darkened. Ne
 . 0.9 51.62 Foulness
 . 3.0 51.4
 . 4.40 50.87 Evere|1915-06-01|LZ 38 lands. She has one more week to live.|LZ 38 landet. Ihr bleibt noch eine Woche.
+m hangar|A shed and a large ground crew, but no mast.|Eine Halle und eine große Haltemannschaft, aber kein Mast.
 
 > mathy1915 war|lz45|Mathy’s night over London|Mathys Nacht über London|1915|1300|v09a Vissering 1922|Ian Castle. 8/9 September 1915|https://www.iancastlezeppelin.co.uk/8/9-sep-1915
 t The costliest raid of the war|Der folgenschwerste Angriff des Krieges
 p L 13 comes in over the Wash, finds Cambridge by its lights and then London. Her bombs set the textile warehouses near St Paul’s on fire. 22 people die in London and 87 are hurt. The damage of the night is put at 534,287 pounds. The way over the sea is simplified.|L 13 kommt über den Wash herein, findet Cambridge an seinen Lichtern und dann London. Ihre Bomben setzen die Textillager bei der St.-Pauls-Kathedrale in Brand. In London sterben 22 Menschen, 87 werden verletzt. Der Schaden der Nacht wird mit 534.287 Pfund beziffert. Der Weg über See ist vereinfacht.
 . 7.3 53.61 Hage|1915-09-08|Heinrich Mathy starts from the coast of the North Sea.|Heinrich Mathy startet an der Nordseeküste.
+m hangar|A shed and a large ground crew, but no mast.|Eine Halle und eine große Haltemannschaft, aber kein Mast.
 . 4.0 53.5
 . 0.40 52.95 The Wash~Wash-Bucht
 . 0.40 52.75 King’s Lynn|1915-09-08 20:50|The ship follows river and railway to the south.|Das Schiff folgt Fluss und Eisenbahn nach Süden.
@@ -251,11 +264,13 @@ p L 13 comes in over the Wash, finds Cambridge by its lights and then London. He
 . 1.73 52.65 Caister|1915-09-09 02:00|L 13 leaves England. From now on London gets more guns and fewer lights.|L 13 verlässt England. Von nun an bekommt London mehr Geschütze und weniger Licht.
 . 4.0 53.3
 . 7.3 53.61 Hage|1915-09-09|Mathy is celebrated in Germany. A year later he falls burning from the sky.|In Deutschland wird Mathy gefeiert. Ein Jahr später stürzt er brennend vom Himmel.
+m hangar|A shed and a large ground crew, but no mast.|Eine Halle und eine große Haltemannschaft, aber kein Mast.
 
 > africa1917|lz104|L 59 to Africa and back|L 59 nach Afrika und zurück|1917|6757|v11a Vissering 1922|Vissering, Zeppelin, 1922, with the ship’s own route|https://www.gutenberg.org/ebooks/32570
 t 95 hours over desert and sea|95 Stunden über Wüste und Meer
 p Kapitänleutnant Ludwig Bockholt is to bring 15 tons of supplies to the troops in German East Africa. The way follows the chart that was published from the ship’s records.|Kapitänleutnant Ludwig Bockholt soll 15 Tonnen Nachschub zu den Truppen in Deutsch-Ostafrika bringen. Der Weg folgt der Karte, die nach den Aufzeichnungen des Schiffes veröffentlicht wurde.
 . 26.50 42.48 Yambol~Jambol|1917-11-21 08:30|Two attempts have failed in storms. Now the ship heads south with 22 men.|Zwei Versuche sind an Stürmen gescheitert. Nun fährt das Schiff mit 22 Mann nach Süden.
+m hangar|A shed and a large ground crew, but no mast.|Eine Halle und eine große Haltemannschaft, aber kein Mast.
 . 26.56 41.67 Adrianople~Adrianopel
 . 27.97 40.35 Panderma
 . 27.88 39.65 Balikesir
@@ -276,6 +291,7 @@ p Kapitänleutnant Ludwig Bockholt is to bring 15 tons of supplies to the troops
 . 28.97 41.01 Constantinople~Konstantinopel
 . 27.47 42.50 Burgas
 . 26.50 42.48 Yambol~Jambol|1917-11-25 07:40|After 95 hours and 6,757 km she is back, with fuel for 64 more hours.|Nach 95 Stunden und 6.757 km ist sie zurück, mit Treibstoff für weitere 64 Stunden.
+m hangar|A shed and a large ground crew, but no mast.|Eine Halle und eine große Haltemannschaft, aber kein Mast.
 
 > strasser1918 war|lz112|The last raid|Der letzte Angriff|1918|480|v14 Vissering 1922|Ian Castle. 5/6 August 1918|https://www.iancastlezeppelin.co.uk/5/6-august-1918
 t Peter Strasser does not come home|Peter Strasser kehrt nicht zurück
@@ -289,17 +305,20 @@ p L 70 leads five airships across the North Sea in daylight. A lightship off Nor
 t Six hours with breakfast by the window|Sechs Stunden mit Frühstück am Fenster
 p One day north, the next day south, for a hundred days. By train the journey takes a night and a day. The way is drawn freely.|Einen Tag nach Norden, am nächsten nach Süden, hundert Tage lang. Mit der Bahn dauert die Reise eine Nacht und einen Tag. Der Weg ist frei gezeichnet.
 . 9.48 47.66 Friedrichshafen|1919-09-15|Twenty guests take their wicker chairs. A steward serves hot meals from an electric stove.|Zwanzig Gäste nehmen in Korbsesseln Platz. Ein Steward serviert warme Speisen vom elektrischen Herd.
+m hangar|She rests in her shed at the works. Men lead her out and in by hand; there is no mast.|Sie liegt in ihrer Halle bei der Werft. Männer führen sie von Hand hinaus und hinein; einen Mast gibt es nicht.
 . 10.0 48.40 Ulm
 . 11.08 49.45 Nuremberg~Nürnberg|1919-09-15|Railway lines and rivers show the way. The pilots know every church tower.|Bahnlinien und Flüsse weisen den Weg. Die Führer kennen jeden Kirchturm.
 . 11.92 50.32
 . 12.37 51.34 Leipzig
 . 13.06 52.40 Potsdam|1919-09-15|The palaces of the emperor who has fled lie below.|Unten liegen die Schlösser des Kaisers, der geflohen ist.
 . 13.14 52.53 Staaken|1919-09-15|She lands beside the great sheds west of Berlin. Tomorrow she flies back.|Sie landet neben den großen Hallen westlich von Berlin. Morgen fährt sie zurück.
+m hangar|A shed and a large ground crew, but no mast.|Eine Halle und eine große Haltemannschaft, aber kein Mast.
 
 > america1924|lz126|The gift that flew itself across|Das Geschenk, das selbst über das Meer kam|1924|8050|crew24 Library of Congress, Harris and Ewing|Hugo Eckener’s own account, 1924|https://germanhistorydocs.org/en/weimar-germany-1918-1933/hugo-eckener-account-of-an-airships-atlantic-crossing-october-1924
 t LZ 126 delivers herself to America|LZ 126 liefert sich selbst nach Amerika
 p No insurer wants to cover the flight, so the company stakes everything it owns. Hugo Eckener avoids the headwinds and takes the way over the Azores. The way over the open sea is simplified.|Kein Versicherer will die Fahrt decken, also setzt die Firma alles ein, was sie besitzt. Hugo Eckener weicht den Gegenwinden aus und nimmt den Weg über die Azoren. Der Weg über dem offenen Meer ist vereinfacht.
 . 9.48 47.66 Friedrichshafen|1924-10-12 06:30|Thousands sing as the ship disappears into the mist. Four Americans are on board.|Tausende singen, als das Schiff im Dunst verschwindet. Vier Amerikaner sind an Bord.
+m hangar|She rests in her shed at the works. Men lead her out and in by hand; there is no mast.|Sie liegt in ihrer Halle bei der Werft. Männer führen sie von Hand hinaus und hinein; einen Mast gibt es nicht.
 . 7.59 47.56 Basel
 . 4.8 46.6
 . -1.1 45.55 Gironde|1924-10-12|The Atlantic lies ahead. Off the coast of Spain the wind is good.|Vor ihnen liegt der Atlantik. Vor der spanischen Küste steht der Wind günstig.
@@ -312,11 +331,13 @@ p No insurer wants to cover the flight, so the company stakes everything it owns
 . -71.06 42.36 Boston|1924-10-15 04:00|Ships and factories greet them with their sirens in the night.|Schiffe und Fabriken grüßen sie nachts mit ihren Sirenen.
 . -74.0 40.71 New York|1924-10-15 07:00|Three times around the skyscrapers. Traffic stands still.|Dreimal um die Wolkenkratzer. Der Verkehr steht still.
 . -74.32 40.03 Lakehurst|1924-10-15 09:56|After 81 hours the ropes fall. President Coolidge speaks of an angel of peace.|Nach 81 Stunden fallen die Seile. Präsident Coolidge spricht von einem Engel des Friedens.
+m hangar high|She goes into the great shed of the navy. Its high mast of 49 metres stands beside it, but she does not use it.|Sie kommt in die große Halle der Marine. Daneben steht deren hoher Mast von 49 Metern, den sie nicht benutzt.
 
 > america1928|lz127|The first paying guests across the Atlantic|Die ersten zahlenden Gäste über den Atlantik|1928|9926|cap3 Library of Congress, National Photo Company|Airships.net. LZ 127 Graf Zeppelin|https://www.airships.net/lz127-graf-zeppelin/
 t A torn fin over the ocean|Eine zerrissene Flosse über dem Ozean
 p Three weeks after her first ascent the Graf Zeppelin takes twenty passengers to America, by the southern way because of the storms. The way over the open sea is simplified.|Drei Wochen nach dem ersten Aufstieg bringt der Graf Zeppelin zwanzig Fahrgäste nach Amerika, wegen der Stürme auf dem südlichen Weg. Der Weg über dem offenen Meer ist vereinfacht.
 . 9.48 47.66 Friedrichshafen|1928-10-11 07:54|Sixty people are on board. Lady Grace Drummond-Hay is the only woman.|Sechzig Menschen sind an Bord. Lady Grace Drummond-Hay ist die einzige Frau.
+m hangar|She rests in her shed at the works. Men lead her out and in by hand; there is no mast.|Sie liegt in ihrer Halle bei der Werft. Männer führen sie von Hand hinaus und hinein; einen Mast gibt es nicht.
 . 7.59 47.56
 . 4.8 44.3 Rhône
 . 3.2 42.4
@@ -331,11 +352,13 @@ p Three weeks after her first ascent the Graf Zeppelin takes twenty passengers t
 . -75.16 39.95 Philadelphia|1928-10-15 14:40|Aeroplanes fly beside the ship.|Flugzeuge begleiten das Schiff.
 . -74.0 40.71 New York|1928-10-15 16:00|The torn fin can be seen from the streets of Manhattan.|Von den Straßen Manhattans aus ist die zerrissene Flosse zu sehen.
 . -74.32 40.03 Lakehurst|1928-10-15 17:38|After 111 hours and 44 minutes, the longest flight ever made so far.|Nach 111 Stunden und 44 Minuten, der bis dahin längsten Fahrt überhaupt.
+m low 18|Sailors tow her to a low mast until the wind drops at two in the morning. Then she goes into the shed. The height of the mast is estimated.|Matrosen ziehen sie an einen niedrigen Mast, bis um zwei Uhr nachts der Wind nachlässt. Dann kommt sie in die Halle. Die Höhe des Mastes ist geschätzt.
 
 > orient1929|lz127|To the Holy Land|Ins Heilige Land|1929|8000|jer2 Library of Congress, Matson|Zeppelin Museum Friedrichshafen. The Orient flight|https://blog.zeppelin-museum.de/2019/03/25/eine-vergnuegungsreise-in-licht-und-sonne-die-orientfahrt-25-bis-28-maerz-1929/
 t Four days around the eastern Mediterranean|Vier Tage um das östliche Mittelmeer
 p Members of parliament and ministers are on board, who are to vote for more money. Britain does not allow a flight over Egypt, because its own great airship is not ready yet. The photograph was taken over Jerusalem on a second visit in 1931.|An Bord sind Abgeordnete und Minister, die weiteres Geld bewilligen sollen. Die Fahrt über Ägypten erlaubt Großbritannien nicht, weil sein eigenes großes Luftschiff noch nicht fertig ist. Das Foto entstand bei einem zweiten Besuch 1931 über Jerusalem.
 . 9.48 47.66 Friedrichshafen|1929-03-25 00:52|It is still cold on Lake Constance. The guests want to see the sun.|Am Bodensee ist es noch kalt. Die Gäste wollen die Sonne sehen.
+m hangar|She rests in her shed at the works. Men lead her out and in by hand; there is no mast.|Sie liegt in ihrer Halle bei der Werft. Männer führen sie von Hand hinaus und hinein; einen Mast gibt es nicht.
 . 4.84 45.76 Lyon
 . 5.37 43.30 Marseille
 . 9.41 43.03 Corsica~Korsika
@@ -361,11 +384,13 @@ p Members of parliament and ministers are on board, who are to vote for more mon
 . 16.37 48.21 Vienna~Wien|1929-03-28 03:00|Over the lights of Vienna in the middle of the night.|Mitten in der Nacht über den Lichtern von Wien.
 . 12.1 47.9
 . 9.48 47.66 Friedrichshafen|1929-03-28|After 81 hours they are back in the cold.|Nach 81 Stunden sind sie zurück in der Kälte.
+m hangar|She rests in her shed at the works. Men lead her out and in by hand; there is no mast.|Sie liegt in ihrer Halle bei der Werft. Männer führen sie von Hand hinaus und hinein; einen Mast gibt es nicht.
 
 > world1929|lz127|Around the world|Rund um die Welt|1929|34200|hoover Library of Congress, Harris and Ewing|Airships.net. Round-the-world flight|https://www.airships.net/blog/graf-zeppelin-round-the-world-flight-august-1929/
 t Four hops in three weeks|In drei Wochen und vier Sprüngen
 p The publisher William Randolph Hearst pays much of the flight and lets it begin at the Statue of Liberty. The Germans count from Friedrichshafen, as this view does. The photograph shows Eckener with President Hoover after the flight. The way over sea and taiga is simplified.|Der Verleger William Randolph Hearst zahlt einen großen Teil und lässt die Fahrt an der Freiheitsstatue beginnen. Die Deutschen zählen ab Friedrichshafen, wie diese Ansicht. Das Foto zeigt Eckener nach der Fahrt mit Präsident Hoover. Der Weg über Meer und Taiga ist vereinfacht.
 . 9.48 47.66 Friedrichshafen|1929-08-15 04:35|About sixty people are on board. Grace Drummond-Hay is the only woman again.|Rund sechzig Menschen sind an Bord. Grace Drummond-Hay ist wieder die einzige Frau.
+m hangar|She rests in her shed at the works. Men lead her out and in by hand; there is no mast.|Sie liegt in ihrer Halle bei der Werft. Männer führen sie von Hand hinaus und hinein; einen Mast gibt es nicht.
 . 13.4 52.52 Berlin|1929-08-15|A greeting to the capital in the morning.|Am Morgen ein Gruß an die Hauptstadt.
 . 20.5 54.7 Königsberg
 . 30 58.5
@@ -376,59 +401,75 @@ p The publisher William Randolph Hearst pays much of the flight and lets it begi
 . 137 57.5 Stanovoy Mountains~Stanowoigebirge|1929-08-18|Nobody knows how high these mountains are. The ship clears the pass by about 50 metres.|Niemand weiß, wie hoch diese Berge sind. Das Schiff kommt etwa 50 Meter über dem Pass hinüber.
 . 141.5 47
 . 140.2 36.05 Kasumigaura|1929-08-19|After 102 hours without a stop a quarter of a million people wait near Tokyo.|Nach 102 Stunden ohne Halt wartet bei Tokio eine Viertelmillion Menschen.
+m hangar|The shed came from Jüterbog in Germany and was put up again here after the war.|Die Halle stammt aus Jüterbog und wurde nach dem Krieg hier wieder aufgebaut.
 . 160 42
 . 180 45 Date line~Datumsgrenze|1929-08-24|Nobody has ever flown over the Pacific without a stop. They live through one day twice.|Noch niemand ist ohne Halt über den Pazifik geflogen. Einen Tag erleben sie zweimal.
 . -150 44
 . -122.45 37.8 San Francisco|1929-08-25|Eckener waits off the coast for the evening light and enters through the Golden Gate.|Eckener wartet vor der Küste auf das Abendlicht und fährt durch das Golden Gate ein.
 . -118.33 33.92 Los Angeles|1929-08-26|At the start the heavy ship just clears a power line.|Beim Start kommt das schwere Schiff nur knapp über eine Stromleitung.
+m low 18.3|Sailors and marines walk her to a mast of 60 feet, and winches pull her nose to its top.|Matrosen und Marineinfanteristen führen sie an einen Mast von 18 Metern, Winden ziehen den Bug an die Spitze.
 . -106.5 31.8 El Paso
 . -94.6 39.1 Kansas City
 . -87.62 41.89 Chicago|1929-08-28|The whole city is on the lake shore.|Die ganze Stadt steht am Seeufer.
 . -81.7 41.5
 . -74.0 40.71 New York|1929-08-29|The Americans’ circle is closed after 21 days.|Nach 21 Tagen ist der Kreis der Amerikaner geschlossen.
 . -74.32 40.03 Lakehurst|1929-08-29|Eckener is the president’s guest. Ernst Lehmann flies the ship home.|Eckener ist Gast des Präsidenten. Ernst Lehmann bringt das Schiff nach Hause.
+m hangar high|She goes into the great shed of the navy. Its high mast of 49 metres stands beside it, but she does not use it.|Sie kommt in die große Halle der Marine. Daneben steht deren hoher Mast von 49 Metern, den sie nicht benutzt.
 . -40 43
 . -2 46
 . 9.48 47.66 Friedrichshafen|1929-09-04|Around the world in 20 days and 4 hours, and a little over 12 days of it in the air.|In 20 Tagen und 4 Stunden um die Welt, gut 12 Tage davon in der Luft.
+m hangar|She rests in her shed at the works. Men lead her out and in by hand; there is no mast.|Sie liegt in ihrer Halle bei der Werft. Männer führen sie von Hand hinaus und hinein; einen Mast gibt es nicht.
 
 > brazil1930|lz127|The great triangle to Brazil|Das große Dreieck nach Brasilien|1930|29000|cap Library of Congress, Horydczak|Airships.net. LZ 127 Graf Zeppelin|https://www.airships.net/lz127-graf-zeppelin/
 t Three continents in nineteen days|Drei Kontinente in neunzehn Tagen
 p The flight tests a line to South America, from which the first regular air service across an ocean grows in 1932. Stamps for the letters on board pay part of the costs. The way over the open sea is simplified.|Die Fahrt erprobt eine Linie nach Südamerika, aus der 1932 der erste regelmäßige Luftverkehr über einen Ozean entsteht. Briefmarken für die Post an Bord zahlen einen Teil der Kosten. Der Weg über dem offenen Meer ist vereinfacht.
 . 9.48 47.66 Friedrichshafen|1930-05-18|The first flight to the southern half of the world begins.|Die erste Fahrt auf die Südhalbkugel beginnt.
+m hangar|She rests in her shed at the works. Men lead her out and in by hand; there is no mast.|Sie liegt in ihrer Halle bei der Werft. Männer führen sie von Hand hinaus und hinein; einen Mast gibt es nicht.
 . 4.8 44.3
 . 0.3 39.0
 . -5.98 37.39 Seville~Sevilla|1930-05-19|A stop at the mooring mast to take on passengers.|Halt am Ankermast, neue Fahrgäste kommen an Bord.
+m guyed 18|A mast held by ropes stands on the field of Hernán Cebolla. Its height is estimated.|Auf dem Feld von Hernán Cebolla steht ein abgespannter Mast. Seine Höhe ist geschätzt.
 . -16 28
 . -24 15.5 Cape Verde~Kapverden
 . -30 0 Equator~Äquator|1930-05-21|For the first time an airship crosses the line.|Zum ersten Mal überquert ein Luftschiff die Linie.
 . -34.9 -8.05 Recife|1930-05-22|A simple mast stands among the palms. It will be used for seven years.|Zwischen Palmen steht ein einfacher Mast. Er wird sieben Jahre lang dienen.
+m guyed 16.5|The first mast of Jiquiá, about 16 metres high, stands between ropes and was made to the measure of this ship.|Der erste Mast von Jiquiá, etwa 16 Meter hoch, steht zwischen Seilen und ist nach dem Maß dieses Schiffes gebaut.
 . -38.5 -13
 . -43.2 -22.9 Rio de Janeiro|1930-05-25|In the first light the ship floats between the Sugarloaf and the Corcovado.|Im ersten Licht schwebt das Schiff zwischen Zuckerhut und Corcovado.
+m crew|There is no mast. For two hours men hold the ship by her ropes.|Es gibt keinen Mast. Zwei Stunden lang halten Männer das Schiff an den Seilen.
 . -38.5 -13
 . -34.9 -8.05 Recife|1930-05-28|Now to the north.|Nun nach Norden.
+m guyed 16.5|The first mast of Jiquiá, about 16 metres high, stands between ropes and was made to the measure of this ship.|Der erste Mast von Jiquiá, etwa 16 Meter hoch, steht zwischen Seilen und ist nach dem Maß dieses Schiffes gebaut.
 . -50 5
 . -59.5 13.2 Barbados
 . -70 27
 . -74.32 40.03 Lakehurst|1930-05-31|A storm keeps them away from Cuba, where people wait in vain.|Ein Sturm hält sie von Kuba fern, wo die Menschen vergeblich warten.
+m hangar high|She goes into the great shed of the navy. Its high mast of 49 metres stands beside it, but she does not use it.|Sie kommt in die große Halle der Marine. Daneben steht deren hoher Mast von 49 Metern, den sie nicht benutzt.
 . -40 40
 . -5.98 37.39 Seville~Sevilla|1930-06-05|Back in Spain.|Zurück in Spanien.
+m guyed 18|A mast held by ropes stands on the field of Hernán Cebolla. Its height is estimated.|Auf dem Feld von Hernán Cebolla steht ein abgespannter Mast. Seine Höhe ist geschätzt.
 . 0.3 39.0
 . 4.8 44.3
 . 9.48 47.66 Friedrichshafen|1930-06-06|The great triangle is closed.|Das große Dreieck ist geschlossen.
+m hangar|She rests in her shed at the works. Men lead her out and in by hand; there is no mast.|Sie liegt in ihrer Halle bei der Werft. Männer führen sie von Hand hinaus und hinein; einen Mast gibt es nicht.
 
 > arctic1931|lz127|To the edge of the Arctic|An den Rand der Arktis|1931|13310|-|Lüdecke and others 2013, History of Geo- and Space Sciences|https://hgss.copernicus.org/articles/4/35/2013/
 t A flying laboratory maps unknown islands|Ein fliegendes Labor vermisst unbekannte Inseln
 p Fifteen scientists measure the weather, the magnetic field and the land. In a few days cameras record what dog sledges would need years for. The way between Archangel and Leningrad follows positions measured on board.|Fünfzehn Wissenschaftler messen Wetter, Magnetfeld und Land. In wenigen Tagen halten Kameras fest, wofür Hundeschlitten Jahre bräuchten. Der Weg zwischen Archangelsk und Leningrad folgt Positionen, die an Bord gemessen wurden.
 . 9.48 47.66 Friedrichshafen|1931-07-24|46 people are on board, with tents, sledges and boats in case they have to walk home.|46 Menschen sind an Bord, dazu Zelte, Schlitten und Boote, falls sie zu Fuß nach Hause müssen.
+m hangar|She rests in her shed at the works. Men lead her out and in by hand; there is no mast.|Sie liegt in ihrer Halle bei der Werft. Männer führen sie von Hand hinaus und hinein; einen Mast gibt es nicht.
 . 13.14 52.53 Berlin|1931-07-24|A night in Berlin-Staaken.|Eine Nacht in Berlin-Staaken.
+m crew|Our sources do not say how she was held here. The picture shows a ground crew only.|Unsere Quellen sagen nicht, wie sie hier gehalten wurde. Das Bild zeigt nur eine Haltemannschaft.
 . 24.75 59.44
 . 30.3 59.94 Leningrad|1931-07-25|Rudolf Samoilovich comes on board, the scientific leader. He had saved the crew of the Italia in 1928.|Rudolf Samoilowitsch kommt an Bord, der wissenschaftliche Leiter. Er hatte 1928 die Mannschaft der Italia gerettet.
+m crew|Our sources do not say how she was held here. The picture shows a ground crew only.|Unsere Quellen sagen nicht, wie sie hier gehalten wurde. Das Bild zeigt nur eine Haltemannschaft.
 . 31.1 60.3 Lake Ladoga~Ladogasee|1931-07-26 10:42|Over the lakes to the White Sea.|Über die Seen zum Weißen Meer.
 . 37.1 63.8
 . 40.5 64.54 Archangel~Archangelsk|1931-07-26|The last city.|Die letzte Stadt.
 . 44 70.5
 . 46.1 77.8
 . 52.8 80.33 Hooker Island~Hooker-Insel|1931-07-27|The ship comes down on the calm water and exchanges mail with the icebreaker Malygin. In its boat sits Umberto Nobile.|Das Schiff geht auf dem ruhigen Wasser nieder und tauscht Post mit dem Eisbrecher Malygin. In dessen Boot sitzt Umberto Nobile.
+m water|She lies on the water. A sea anchor holds her, and buckets of water serve as ballast.|Sie liegt auf dem Wasser. Ein Treibanker hält sie, und Eimer voll Wasser dienen als Ballast.
 . 58 81.75 Prince Rudolf Island~Prinz-Rudolf-Insel|1931-07-27|The northernmost point, about 900 km from the Pole. The insurance allows no more.|Der nördlichste Punkt, rund 900 km vom Pol. Mehr erlaubt die Versicherung nicht.
 . 65 81.7
 . 87.5 81.2
@@ -443,29 +484,37 @@ p Fifteen scientists measure the weather, the magnetic field and the land. In a 
 . 33.8 61.6
 . 30.3 59.94 Leningrad|1931-07-30 03:00|Without a landing they go on to Berlin.|Ohne Landung geht es weiter nach Berlin.
 . 13.4 52.47 Tempelhof|1931-07-30|A great crowd cheers in the evening.|Am Abend jubelt eine große Menge.
+m crew|Our sources do not say how she was held here. The picture shows a ground crew only.|Unsere Quellen sagen nicht, wie sie hier gehalten wurde. Das Bild zeigt nur eine Haltemannschaft.
 . 9.48 47.66 Friedrichshafen|1931-07-31|13,310 km in 136 hours.|13.310 km in 136 Stunden.
+m hangar|She rests in her shed at the works. Men lead her out and in by hand; there is no mast.|Sie liegt in ihrer Halle bei der Werft. Männer führen sie von Hand hinaus und hinein; einen Mast gibt es nicht.
 
 > chicago1933|lz127|To the World’s Fair in Chicago|Zur Weltausstellung nach Chicago|1933|30000|-|Airships.net. LZ 127 Graf Zeppelin|https://www.airships.net/lz127-graf-zeppelin/
 t Over Brazil and Florida to Lake Michigan|Über Brasilien und Florida zum Michigansee
 p Nine months after Hitler came to power the left fins carry the swastika, as the new rulers demand. Over Chicago Eckener flies clockwise around the city, it is said so that people would see the other side. This model leaves the sign out. The way over the open sea is simplified.|Neun Monate nach Hitlers Machtantritt tragen die linken Flossen das Hakenkreuz, wie es die neuen Machthaber verlangen. Über Chicago fährt Eckener im Uhrzeigersinn um die Stadt, wie es heißt, damit man die andere Seite sieht. Das Modell hier lässt das Zeichen weg. Der Weg über dem offenen Meer ist vereinfacht.
 . 9.48 47.66 Friedrichshafen|1933-10-14|The way to Chicago leads over the line to Brazil.|Der Weg nach Chicago führt über die Linie nach Brasilien.
+m hangar|She rests in her shed at the works. Men lead her out and in by hand; there is no mast.|Sie liegt in ihrer Halle bei der Werft. Männer führen sie von Hand hinaus und hinein; einen Mast gibt es nicht.
 . 4.8 44.3
 . 0.3 39.0
 . -5.6 35.95 Gibraltar
 . -24 15.5
 . -34.9 -8.05 Recife|1933-10|Mail and passengers change here as on every trip.|Hier wechseln Post und Fahrgäste wie auf jeder Fahrt.
+m guyed 16.5|The first mast of Jiquiá, about 16 metres high, stands between ropes and was made to the measure of this ship.|Der erste Mast von Jiquiá, etwa 16 Meter hoch, steht zwischen Seilen und ist nach dem Maß dieses Schiffes gebaut.
 . -38.5 -13
 . -43.2 -22.9 Rio de Janeiro|1933-10|The end of the regular line.|Das Ende der regelmäßigen Linie.
+m crew|Our sources do not say how she was held here. The picture shows a ground crew only.|Unsere Quellen sagen nicht, wie sie hier gehalten wurde. Das Bild zeigt nur eine Haltemannschaft.
 . -38.5 -13
 . -34.9 -8.05 Recife
 . -50 5
 . -62 17
 . -75 23.5
 . -80.2 25.8 Miami|1933-10-23|The first landing in Florida.|Die erste Landung in Florida.
+m low 23|The navy’s mast at Opa-locka is 23 metres high.|Der Mast der Marine in Opa-locka ist 23 Meter hoch.
 . -86 30.4
 . -86.8 36.2
 . -81.52 41.08 Akron|1933-10-25|The home of the American airships. Goodyear built the Akron and the Macon here.|Die Heimat der amerikanischen Luftschiffe. Hier baute Goodyear die Akron und die Macon.
+m low 23|She is held by the mast of the Goodyear works, a tripod made for larger ships. Its height is estimated.|Sie hängt am Mast der Goodyear-Werke, einem Dreibein für größere Schiffe. Die Höhe ist geschätzt.
 . -87.62 41.89 Chicago|1933-10-26|A short landing at the fair, which celebrates a century of progress. Many of the city’s Germans are divided.|Kurze Landung an der Ausstellung, die hundert Jahre Fortschritt feiert. Die Deutschen der Stadt sind gespalten.
+m crew|Our sources do not say how she was held here. The picture shows a ground crew only.|Unsere Quellen sagen nicht, wie sie hier gehalten wurde. Das Bild zeigt nur eine Haltemannschaft.
 . -81.52 41.08 Akron
 . -80.0 40.44 Pittsburgh|1933-10-28|Homeward over Pittsburgh and Washington.|Heimwärts über Pittsburgh und Washington.
 . -77.04 38.90 Washington
@@ -475,11 +524,13 @@ p Nine months after Hitler came to power the left fins carry the swastika, as th
 . 0.3 39.0
 . 4.8 44.3
 . 9.48 47.66 Friedrichshafen|1933-11-02|After nearly three weeks the ship is home.|Nach fast drei Wochen ist das Schiff daheim.
+m hangar|She rests in her shed at the works. Men lead her out and in by hand; there is no mast.|Sie liegt in ihrer Halle bei der Werft. Männer führen sie von Hand hinaus und hinein; einen Mast gibt es nicht.
 
 > hindenburg1937|lz129|The last flight of the Hindenburg|Die letzte Fahrt der Hindenburg|1937|7400|-|Airships.net. The Hindenburg disaster|https://www.airships.net/hindenburg/disaster/
 t Three days to Lakehurst|Drei Tage nach Lakehurst
-p Only 36 passengers are booked for the first flight of the season, with 61 crew. Strong headwinds make the ship twelve hours late. What lit the leaking gas has never been proved. Most experts think of an electric spark after the thunderstorm. The way over the open sea is simplified.|Nur 36 Fahrgäste sind für die erste Fahrt der Saison gebucht, dazu 61 Mann Besatzung. Starke Gegenwinde bringen zwölf Stunden Verspätung. Was das austretende Gas entzündete, wurde nie bewiesen. Die meisten Fachleute denken an einen elektrischen Funken nach dem Gewitter. Der Weg über dem offenen Meer ist vereinfacht.
+p Only 36 passengers are booked for the first flight of the season, with 61 crew. Strong headwinds make the ship twelve hours late. What lit the leaking gas has never been proved. Most experts think of an electric spark after the thunderstorm. 13 passengers, 22 of the crew and one man on the ground died, and 62 of the 97 on board lived. The scene follows the inquiry of 1937: from the first flame to the ground it took about 34 seconds. The single flames are made up, and no people are shown. The way over the open sea is simplified.|Nur 36 Fahrgäste sind für die erste Fahrt der Saison gebucht, dazu 61 Mann Besatzung. Starke Gegenwinde bringen zwölf Stunden Verspätung. Was das austretende Gas entzündete, wurde nie bewiesen. Die meisten Fachleute denken an einen elektrischen Funken nach dem Gewitter. 13 Fahrgäste, 22 Mann der Besatzung und ein Mann am Boden starben, 62 der 97 Menschen an Bord überlebten. Die Szene folgt der Untersuchung von 1937: Von der ersten Flamme bis zum Boden dauerte es etwa 34 Sekunden. Die einzelnen Flammen sind erfunden, und Menschen sind nicht zu sehen. Der Weg über dem offenen Meer ist vereinfacht.
 . 8.60 50.03 Frankfurt|1937-05-03 19:16|A band plays as the ship rises into the evening. Max Pruss is in command.|Eine Kapelle spielt, als das Schiff in den Abend steigt. Max Pruss hat das Kommando.
+m hangar|She rests in one of the new halls of the airport.|Sie liegt in der Halle des neuen Flughafens.
 . 6.96 50.94 Cologne~Köln|1937-05-03|Mail is dropped over the lights of the city.|Über den Lichtern der Stadt fällt ein Postsack.
 . 4.2 52.0 Dutch coast~Niederländische Küste
 . 1.5 51.0
@@ -493,12 +544,17 @@ p Only 36 passengers are booked for the first flight of the season, with 61 crew
 . -73.97 40.78 Manhattan|1937-05-06 15:00|Low over the city, past the Empire State Building.|Tief über der Stadt, am Empire State Building vorbei.
 . -74.32 40.03 Lakehurst|1937-05-06 16:15|A thunderstorm stands over the field. Pruss waits over the coast.|Über dem Platz steht ein Gewitter. Pruss wartet über der Küste.
 . -74.1 39.7 Along the coast~An der Küste entlang
-. -74.32 40.03 Lakehurst|1937-05-06 19:25|The ropes have been on the ground for four minutes when flames break out in front of the upper fin. 35 people on board and one on the ground die. The age of the great airships is over.|Seit vier Minuten liegen die Seile am Boden, als vor der oberen Flosse Flammen ausbrechen. 35 Menschen an Bord und einer am Boden sterben. Die Zeit der großen Luftschiffe ist zu Ende.
+. -74.32 40.03 Lakehurst|1937-05-06 19:21|The bow ropes fall to the ground crew. The ship hangs still, about 200 metres short of the low mast on rails.|Die Bugseile fallen zur Haltemannschaft. Das Schiff steht still, etwa 200 Meter vor dem niedrigen Mast auf Schienen.
+m short 23|The mast of 23 metres runs on rails. The ship never reached it.|Der Mast von 23 Metern fährt auf Schienen. Das Schiff erreichte ihn nicht mehr.
+. -74.32 40.03 Lakehurst|1937-05-06 19:25|Flames break out in front of the upper fin. The stern sinks first, the bow rises. After little more than half a minute the ship lies on the ground.|Vor der oberen Flosse brechen Flammen aus. Das Heck sinkt zuerst, der Bug steigt auf. Nach gut einer halben Minute liegt das Schiff am Boden.
+m fire
+. -74.32 40.03 Lakehurst|1937-05-06|Of the 97 people on board 62 live. 13 passengers, 22 of the crew and Allen Hagaman of the ground crew die. The age of the great airships is over.|Von den 97 Menschen an Bord überleben 62. 13 Fahrgäste, 22 Mann der Besatzung und Allen Hagaman von der Bodenmannschaft sterben. Die Zeit der großen Luftschiffe ist zu Ende.
 
 > radar1939|lz130|Listening for British radar|Lauschen nach britischem Radar|1939|4200|-|Airships.net. LZ 130 Graf Zeppelin|https://www.airships.net/lz-130-graf-zeppelin/
 t The last great voyage before the war|Die letzte große Fahrt vor dem Krieg
 p Technicians of the air force listen for signals from the tall masts on the British coast. The British radar sees the ship clearly, but nobody tells the Germans. How far north she went is told in different ways. The way is simplified.|Techniker der Luftwaffe suchen nach Signalen der hohen Masten an der britischen Küste. Das britische Radar sieht das Schiff deutlich, doch niemand verrät es den Deutschen. Wie weit es nach Norden kam, wird verschieden erzählt. Der Weg ist vereinfacht.
 . 8.60 50.03 Frankfurt|1939-08-02|In the evening the ship leaves, with radio experts among the crew.|Am Abend bricht das Schiff auf, mit Funkfachleuten in der Besatzung.
+m hangar|She rests in one of the new halls of the airport.|Sie liegt in der Halle des neuen Flughafens.
 . 9.95 52.15 Hildesheim|1939-08-02 23:38|The ship passes in the night, on the way to the sea.|In der Nacht zieht das Schiff vorüber, auf dem Weg zum Meer.
 . 5.5 53.5
 . 2.4 52.4 Off Lowestoft~Vor Lowestoft|1939-08-03|She turns north along the coast, out of sight of land.|Sie biegt nach Norden ab, die Küste entlang, außer Sicht des Landes.
@@ -507,6 +563,7 @@ p Technicians of the air force listen for signals from the tall masts on the Bri
 . -0.5 59.2
 . 4 57.5
 . 8.60 50.03 Frankfurt|1939-08-04|She lands without a result. Four weeks later Germany attacks Poland.|Ohne Ergebnis landet das Schiff. Vier Wochen später überfällt Deutschland Polen.
+m hangar|She rests in one of the new halls of the airport.|Sie liegt in der Halle des neuen Flughafens.
 
 @ zeppelin|Ferdinand von Zeppelin|Ferdinand von Zeppelin|1838–1917|1838–1917|zep Library of Congress, Bain|Airships.net. Count Ferdinand von Zeppelin|https://www.airships.net/airship-people/count-ferdinand-von-zeppelin/
 t The count who would not give up|Der Graf, der nicht aufgab

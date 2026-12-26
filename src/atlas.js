@@ -557,7 +557,7 @@ export function createAtlas(){
     righting=requestAnimationFrame(step)
   }
   let requested=false
-  async function setMode(next){
+  async function setMode(next,event){
     requested=next
     if(next===historical)return
     if(next&&!chronicle){
@@ -589,8 +589,9 @@ export function createAtlas(){
     if(next){
       chartBefore=old.checked
       old.checked=false
-      chronicle.open()
-      regionChart()
+      // An event opens at once in its own theme, without the maps of all themes before.
+      if(event)chronicle.open(...event).then(regionChart)
+      else{chronicle.open();regionChart()}
     }else{
       chronicle.close()
       regionChart()
@@ -1898,9 +1899,9 @@ export function createAtlas(){
     place,
     get visible(){return el.open},
     close:()=>el.close(),
-    openExpedition,openRelief,async openYears(...args){await chronicle.openYears(...args);return regionChart()},openEvent:key=>chronicle.openEvent(key),openGallery:(...args)=>chronicle.openGallery(...args),openHistorians:start=>chronicle.openHistorians(start),
+    openExpedition,openRelief,async openYears(...args){await chronicle.openYears(...args);return regionChart()},find:words=>chronicle.find(words),openGallery:(...args)=>chronicle.openGallery(...args),openHistorians:start=>chronicle.openHistorians(start),
     // surprise: begin with a journey at random, unless the view is already open.
-    async open(historyMode=false,surprise=false){
+    async open(historyMode=false,surprise=false,event){
       surprise&&=!el.open||historical
       if(surprise)loadArchive().catch(()=>{})
       requested=historyMode
@@ -1927,7 +1928,8 @@ export function createAtlas(){
       foot.open=true
       clearTimeout(folding)
       folding=setTimeout(fold,6000)
-      await setMode(historyMode)
+      if(event&&historical){await chronicle.openEvent(...event);regionChart()}
+      else await setMode(historyMode,event)
       draw()
       if(surprise)await offerJourney()
       if(!historical)journeyMusic()

@@ -119,11 +119,11 @@ const openers={
     battle.overview()
   },
   async history(link){
+    if(query(link).has('event'))return openAtlas(true,false,[query(link).get('event'),query(link).get('area')])
     await openAtlas(true)
     const city=cityOf(link)
     if(city)return atlas.openRelief({id:city})
     const area=query(link).get('area'),chart=query(link).get('chart'),words=query(link).get('q')
-    if(query(link).has('event'))return atlas.openEvent(query(link).get('event'))
     const wall=['inventions','inventors','fairs','specials'].find(id=>query(link).has(id))
     if(wall)return atlas.openGallery(wall,query(link).get(wall))
     if(query(link).has('orders')){
@@ -149,7 +149,7 @@ const openers={
     // Years before Christ have a minus, as in -44--31.
     if(query(link).has('years'))return atlas.openYears(area,...query(link).get('years').match(/^(-?\d+)-(-?\d+)$/)?.slice(1).map(Number)||[],query(link).get('at'))
     if(area){
-      $('historySearch').value=words||''
+      atlas.find(words||'')
       pick('historyArea',area)
     }
     if(chart){
@@ -250,12 +250,12 @@ async function openArt(link){
   }
   await art.start(link)
 }
-async function openAtlas(historyMode,surprise){
+async function openAtlas(historyMode,surprise,event){
   if(!atlas){
     atlas=(await import('./atlas.js')).createAtlas()
     adopt(document.querySelector('#atlas'),'.atlasBar')
   }
-  await atlas.open(historyMode,surprise)
+  await atlas.open(historyMode,surprise,event)
 }
 const views=()=>[...document.querySelectorAll('dialog.view')]
 const pick=(id,value)=>{

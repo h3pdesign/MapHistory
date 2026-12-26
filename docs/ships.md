@@ -79,6 +79,8 @@ To add a liner, add an entry to liners.txt, run the two commands under [Adding a
 
 The button **Fire** fires the guns of the side that is seen. Ships under sail fire a broadside from the bow aft. Steel ships train their turrets first, then the heavy guns fire before the lighter ones. The guns come from the drawing itself: `yard.guns` in [shipModel.js](../src/shipModel.js), `steelGuns` in [steelShip.js](../src/steelShip.js), `guns` in [voyageModels.js](../src/voyageModels.js) and [uboats.js](../src/uboats.js). A ship without guns in her drawing has no button. Flash, smoke and sound are shared with the tanks and cannons, see [armies.md](armies.md). Calibres are read from the drawn barrels, so they are rough.
 
+The start page shows some of the firing models. They are listed in [startFiring.js](../src/startFiring.js), and `node scripts/firing-pictures.mjs` draws their pictures into `public/start/firing`. No picture there shows the ensign of the Kriegsmarine.
+
 ## Adding a ship
 
 1. A journey: add the vessel to `vessels` and `lists` in ships.js. The model follows from the drawing. Give its length and beam in `sizes` of voyageModels.js.

@@ -1,4 +1,4 @@
-import {areaGroups,areas,closest,covering,maps,overviewOf,related} from './maps.js'
+import {areaGroups,areas,closest,covering,maps,overviewOf,related,themeFor} from './maps.js'
 import {placeCard} from './placeCard.js'
 import {inventionGallery} from './inventionGallery.js'
 import {platesOf} from './plates.js'
@@ -29,6 +29,7 @@ import {withPro} from './pro.js'
 import {introduction} from './introduction.js'
 import {fold,gatherLinks,layerRow,normalize,shorten,tabs,themeChooser} from './historyPanel.js'
 import {fetch} from './files.js'
+import {read,records} from './records.js'
 import {onScheme,readable,shade} from './scheme.js'
 import {creditOf,loadArt} from './artData.js'
 import {engines} from './engines/list.js'
@@ -49,35 +50,6 @@ const fmt=y=>Math.abs(y)+(y<0?t(' BCE',' v. Chr.'):t(' CE',' n. Chr.'))
 const date=r=>(r[1]?t('c. ','ca. '):'')+fmt(r[0])
 const title=r=>t(r[9],r[10]),place=r=>t(r[7],r[8])
 const make=(tag,label='')=>Object.assign(document.createElement(tag),{textContent:label})
-const cache=new Map()
-// The files keep their names when the data change. Without the check for a newer version, a browser could
-// combine a new page with old events and show a new region empty.
-function read(id){
-  if(!cache.has(id))cache.set(id,fetch('./history/'+id+'.json',{cache:'no-cache'}).then(response=>{
-    if(!response.ok)throw Error(id)
-    return response.json()
-  }).catch(error=>{cache.delete(id);throw error}))
-  return cache.get(id)
-}
-let archive
-function records(){
-  archive??=read('manifest').then(async({pages,notes})=>{
-    const rows=(await Promise.all(pages.map((_,i)=>read('index-'+i)))).flat()
-    for(const [i,row] of rows.entries()){
-      row.note=[Math.floor(i/notes),i%notes]
-      row.text=normalize(row.slice(7).join(' '))
-      // Naval battles carry the mark n beside their regions and get a sign of their own.
-      if(row[2].includes('n'))row[3]='w'
-      // So do ancient shipwrecks and their finds, with the mark z.
-      if(row[2].includes('z'))row[3]='s'
-      // And what only a saga tells, with the mark Þ. The letter þ alone stands for the theme of the sagas.
-      if(row[2].includes('Þ'))row[3]='t'
-    }
-    return rows
-  }).catch(error=>{archive=null;throw error})
-  return archive
-}
-
 export function historyLayer(el,camera,draw,journeys,clear,routes){
   const panel=make('section'),dock=make('section'),map=el.querySelector('.atlasMap')
   panel.className='historyPanel'
@@ -393,8 +365,27 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     text.append(make('small',date(row)+' · '+place(row)))
     b.append(badge,text)
   }
+  // Filters that can keep an event out of the list.
+  const filtered=()=>area.value!=='A'||major.checked||!chosen.has('')
+  function nothing(){
+    if(!search.value.trim()&&!major.checked&&chosen.has(''))return
+    const words=search.value.trim(),box=make('div')
+    box.className='noResults'
+    box.append(make('p',words?t(`Nothing found for “${words}”.`,`Nichts gefunden zu „${words}“.`):t('No events with these filters.','Keine Ereignisse mit diesen Filtern.')))
+    if(filtered()){
+      const b=make('button',words?t('Search all regions and events','In allen Regionen und Ereignissen suchen'):t('Show all events','Alle Ereignisse zeigen'))
+      b.onclick=()=>{leaving();everything();area.value='A';area.dispatchEvent(new Event('change',{bubbles:true}))}
+      box.append(b)
+    }
+    results.append(box)
+  }
+  function everything(){
+    allTopics()
+    major.checked=false
+  }
   function list(){
     results.replaceChildren()
+    if(!rows.length)return nothing()
     const slice=rows.slice(page*24,page*24+24)
     for(const row of slice){
       const b=make('button')
@@ -518,6 +509,9 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       search.value=''
       allTopics(chosen.has(ART)||row[2]===ART)
       major.checked=false
+      await enter()
+    }
+    if(!scope.includes(row)){
       area.value='A'
       await enter()
     }
@@ -959,6 +953,9 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       if(!scope.length&&terms[0])scope=matching(true)
       if(range&&!stages.plan&&(!scope.length||range[1]<extent()[0]||range[0]>extent()[1]))range=null
       slice()
+      // On a phone the list lies below the map, so the first results come into view.
+      if(sought)pages.reveal(results.children[2]||results.lastElementChild)
+      sought=false
     }catch(e){count.textContent=t('Could not load timeline','Zeitleiste nicht verfügbar');console.error(e)}
   }
   // Moves the visible years as a whole, up to the first or last event.
@@ -1437,9 +1434,18 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     if(other)camera(...other.view)
     else if(place?.length===2&&place.every(Number.isFinite))camera(...place,40)
   }
-  async function openEvent(key){
-    const row=(await records()).find(r=>r[0]+' '+r[9]===key)
-    if(row)await visit(row,row[2]===ART?ART:'A')
+  // New words from outside, for which the filters of an earlier search no longer hold.
+  let sought=false
+  function find(words){
+    search.value=words
+    sought=!!words
+    if(words)everything()
+  }
+  // An event with its card, on the map of its own theme if the link names no other.
+  async function openEvent(key,id){
+    const row=(await records().catch(()=>null))?.find(r=>r[0]+' '+r[9]===key)
+    if(row)await visit(row,areas.some(a=>a.id===id)?id:row[2]===ART?ART:themeFor(row))
+    else if(!scope.length)await enter()
   }
   // The theme, years, search and open card for the way back. The map itself is up to src/atlas.js.
   function bookmark(){
@@ -1468,8 +1474,8 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       await wall?.()
     }
   }
-  return {render,bookmark,openYears,openEvent,openGallery,openHistorians,offerDays,setMap,playDays:days.open,
+  return {render,bookmark,find,openYears,openEvent,openGallery,openHistorians,offerDays,setMap,playDays:days.open,
     // The buttons of another map follow, and what this one played ends.
     renewDays(){playable.clear();days.close()},offerStages,limitStages:stages.limit,home,years:span,showRoutes,showRoads,noRoutes:()=>!allRoutes.checked,noRoads:()=>!allRoads.checked,europeRoads:()=>europeRoads.checked,rails:()=>allRails.checked,ice:frost.years,moon,faiths:()=>({protestant:protestants.checked,catholic:catholics.checked}),noSmall:()=>!smallTowns.checked,noSagas,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
-    setYears,only,open(){visible=true;if(scope.length){home();filter()}else enter()},close(){stop();halt();gallery?.close();closeOrders();visible=false;awaited=null;stages.close();days.close();offerStages(null);version++;closeCard()}}
+    setYears,only,open(event,id){visible=true;if(event)return openEvent(event,id);if(scope.length){home();filter()}else enter()},close(){stop();halt();gallery?.close();closeOrders();visible=false;awaited=null;stages.close();days.close();offerStages(null);version++;closeCard()}}
 }

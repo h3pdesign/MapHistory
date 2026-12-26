@@ -4,7 +4,7 @@ The [zeppelin section](https://h3pdesign.github.io/MapHistory/#zeppelins) follow
 
 Links: `#zeppelins?flight=orient1929` for one flight, `&fly` starts it, `?ship=lz129` and `?person=eckener` for the others, `?list=ships` or `?list=people` for a list.
 
-In the history globe the region “Zeppelins and airships” (letter `ž`) shows 28 bases, losses and museums, the routes and the events of 1900 to 1940. Eight long flights are also journeys of [Discovering the World](expeditions.md).
+In the history globe the region “Zeppelins and airships” (letter `ž`) shows 41 bases, losses, museums and mooring masts, the routes and the events of 1900 to 1940. Eight long flights are also journeys of [Discovering the World](expeditions.md).
 
 ## Adding a flight or an airship
 
@@ -15,8 +15,15 @@ In the history globe the region “Zeppelins and airships” (letter `ž`) shows
 
 The course and speed of a flight are made in [flight.js](../src/zeppelins/flight.js), the ground in [ground.js](../src/zeppelins/ground.js), the cameras in [scene.js](../src/zeppelins/scene.js). Heights and bearings are worked out and softened before a flight begins, with [steady.js](../src/steady.js), which the aircraft on the maps and in the sea battles use as well.
 
+## Masts, sheds and the fire at Lakehurst
+
+A line `m` below a stop in zeppelins.txt says how the ship was held there. [berths.js](../src/zeppelins/berths.js) builds the mast, the shed or the ground crew. Zeppelins mostly used sheds and ground crews, and masts only on the long journeys from 1928 on. Where that is so, no mast is shown, and the page of the flight says it.
+
+[fire.js](../src/zeppelins/fire.js) tells the fire of 6 May 1937 by the seconds since the first flame, after the [report of the Commerce Department](https://www.airships.net/hindenburg/disaster/): stern first, bow up, on the ground after about 34 seconds.
+
 ## Sources
 
+- Heights and years of the masts: [Panethos](https://panethos.wordpress.com/2023/08/17/mooring-mast-locations-from-the-golden-age-of-airships/), [Airship Heritage Trust](https://www.airshipsonline.com/sheds/mast-technical-information/) and [Airships.net](https://www.airships.net/blog/zeppelin-mast-recife-brazil-pernambuco/).
 - Harry Vissering, [Zeppelin. The Story of a Great Achievement](https://www.gutenberg.org/ebooks/32570), 1922, public domain: early ships, DELAG, L 59, and photographs.
 - [Library of Congress](https://www.loc.gov/pictures/), collections Bain, National Photo Company, Harris & Ewing, Horydczak and Matson: photographs without known restrictions.
 - [Airships.net](https://www.airships.net/): measures, dates and the flights of 1924 to 1939.
@@ -29,4 +36,6 @@ The course and speed of a flight are made in [flight.js](../src/zeppelins/flight
 - Ships, their height and the mountains are drawn much larger than they were. Clouds and the finest grain of the ground are made up.
 - Day and night follow the time of the place. On journeys of several weeks it stays day.
 - The models follow published measures and photographs but are simple. The ships of 1936 to 1940 carried swastikas on their fins. The models leave them out, and the texts say so.
+- The heights of the masts in Seville and Akron and of the low mast at Lakehurst in 1928 are estimated. For Staaken, Leningrad, Tempelhof, Rio in 1933 and Chicago no source says how the ship was held, so only a ground crew is shown. The shape of every mast and shed is simple.
+- The flames and the smoke at Lakehurst are made up. No people are shown in the fire.
 - What lit the gas of the Hindenburg is not proved.
