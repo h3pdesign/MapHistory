@@ -1,4 +1,4 @@
-import {areaGroups,areas,closest,covering,maps,overviewOf,related} from './maps.js'
+import {areaGroups,areas,closest,covering,maps,overviewOf,related,themeFor} from './maps.js'
 import {placeCard} from './placeCard.js'
 import {inventionGallery} from './inventionGallery.js'
 import {platesOf} from './plates.js'
@@ -509,6 +509,9 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       search.value=''
       allTopics(chosen.has(ART)||row[2]===ART)
       major.checked=false
+      await enter()
+    }
+    if(!scope.includes(row)){
       area.value='A'
       await enter()
     }
@@ -1438,9 +1441,11 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     sought=!!words
     if(words)everything()
   }
-  async function openEvent(key){
-    const row=(await records()).find(r=>r[0]+' '+r[9]===key)
-    if(row)await visit(row,row[2]===ART?ART:'A')
+  // An event with its card, on the map of its own theme if the link names no other.
+  async function openEvent(key,id){
+    const row=(await records().catch(()=>null))?.find(r=>r[0]+' '+r[9]===key)
+    if(row)await visit(row,areas.some(a=>a.id===id)?id:row[2]===ART?ART:themeFor(row))
+    else if(!scope.length)await enter()
   }
   // The theme, years, search and open card for the way back. The map itself is up to src/atlas.js.
   function bookmark(){
@@ -1467,5 +1472,5 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   return {render,bookmark,find,openYears,openEvent,openGallery,openHistorians,offerDays,setMap,playDays:days.open,
     // The buttons of another map follow, and what this one played ends.
     renewDays(){playable.clear();days.close()},offerStages,limitStages:stages.limit,home,years:span,showRoutes,showRoads,noRoutes:()=>!allRoutes.checked,noRoads:()=>!allRoads.checked,europeRoads:()=>europeRoads.checked,rails:()=>allRails.checked,ice:frost.years,moon,faiths:()=>({protestant:protestants.checked,catholic:catholics.checked}),noSmall:()=>!smallTowns.checked,noSagas,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
-    setYears,only,open(){visible=true;if(scope.length){home();filter()}else enter()},close(){stop();halt();gallery?.close();closeOrders();visible=false;awaited=null;stages.close();days.close();offerStages(null);version++;closeCard()}}
+    setYears,only,open(event,id){visible=true;if(event)return openEvent(event,id);if(scope.length){home();filter()}else enter()},close(){stop();halt();gallery?.close();closeOrders();visible=false;awaited=null;stages.close();days.close();offerStages(null);version++;closeCard()}}
 }

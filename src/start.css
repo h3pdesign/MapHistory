@@ -14,7 +14,7 @@
 .hero form button{height:38px;padding:0 18px;background:var(--fill);color:#fff}
 .hero form button:hover{background:var(--accent-deep)}
 /* The window with results lies over the page below the field. */
-.hero form{position:relative}
+.hero form{position:relative;scroll-margin-top:10px}
 .hero .searchResults{position:absolute;z-index:5;top:calc(100% + 8px);left:0;width:min(560px,100vw - 48px);max-height:min(62dvh,560px);overflow:auto;overscroll-behavior:contain;padding:8px 0;background:var(--surface);border-radius:11px;color:var(--text);box-shadow:var(--floating);outline:0}
 .searchResults .resultGroup+.resultGroup{margin-top:4px;padding-top:4px;border-top:1px solid var(--edge)}
 #start .searchResults h2{display:flex;justify-content:space-between;margin:0;padding:8px 16px 4px;font-size:12.5px;font-weight:650;color:var(--muted);letter-spacing:0}

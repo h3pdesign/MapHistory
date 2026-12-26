@@ -25,6 +25,16 @@ export function startSearch(form,go){
   let index,turn=0
   const show=on=>{box.hidden=!on;input.setAttribute('aria-expanded',String(on))}
   show(false)
+  /** The window ends above the keyboard of a phone, or above the tab bar. Without this, its last results could not be reached. */
+  function fit(){
+    if(box.hidden)return
+    const seen=globalThis.visualViewport,tabs=document.querySelector('#start .sections')?.getBoundingClientRect(),end=tabs?.top>innerHeight/2?tabs.top:innerHeight
+    const low=Math.min(seen?seen.offsetTop+seen.height:innerHeight,end)
+    box.style.maxHeight=Math.max(170,Math.min(560,low-form.getBoundingClientRect().bottom-16))+'px'
+  }
+  globalThis.visualViewport?.addEventListener('resize',fit)
+  // On a small screen the field moves up, so that the results have the room above the keyboard.
+  const raise=()=>{if(matchMedia('(pointer:coarse) and ((max-width:760px) or (max-height:500px))').matches)form.scrollIntoView({block:'start'})}
   async function load(){
     try{index??=await import('./searchIndex.js')}catch(error){console.error(error);return fail()}
     for(const {id,load} of index.sources){
@@ -68,7 +78,9 @@ export function startSearch(form,go){
   }
   function open(){
     if(!input.value.trim())return show(false)
+    if(box.hidden)raise()
     show(true)
+    fit()
     fill()
     load()
   }
@@ -96,6 +108,7 @@ export function startSearch(form,go){
     const now=++turn
     if(!input.value.trim())return
     show(true)
+    fit()
     fill()
     await load()
     await loading.get('events')
