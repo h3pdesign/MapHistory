@@ -4,7 +4,7 @@ import simd
 /// What the shaders in City.metal know about the view.
 struct CityLight {
     var view=matrix_identity_float4x4,shadow=matrix_identity_float4x4
-    var eye=SIMD3<Float>.zero
+    var eye=SIMD3<Float>.zero,haze=SIMD3<Float>.zero
     var near=SIMD4<Float>(0,0,1,0)
     var fog=SIMD2<Float>.zero,half=SIMD2<Float>.zero
     var reach:Float=1
@@ -67,14 +67,15 @@ struct CityStage:Sendable {
     /// The plain bodies of all houses, one list for each block.
     let far:[CityBlock.Walls]
     let painter:CityGround
-    let sheet:Data?
+    let sheet,gardens:Data?
     static let width=3072
     static func height(_ g:CityPlan.Ground)->Int {Int((Double(width)*g.z/g.x).rounded())}
 
     static func make(_ plan:CityPlan,_ index:Int)->CityStage {
-        let file="\(plan.id)-\(index)",period=plan.periods[index],land=CityLand(plan.ground,file+".heights"),blocks=CityBlock.all(file),painter=CityGround(plan,period),g=plan.ground
+        let file="\(plan.id)-\(index)",period=plan.periods[index],land=CityLand(plan.ground,file+".heights"),blocks=CityBlock.all(file,plan.grid),painter=CityGround(plan,period,blocks.flatMap(\.homes)),g=plan.ground
         return CityStage(index:index,land:land,ground:land.mesh(far:g.far),blocks:blocks,far:blocks.map { $0.walls(land,period.style,near:false) },painter:painter,
-                         sheet:painter.paint(width:width,height:height(g),x0:-g.x,z0:-g.z,scale:Double(width)/(2*g.x),near:false))
+                         sheet:painter.paint(width:width,height:height(g),x0:-g.x,z0:-g.z,scale:Double(width)/(2*g.x),near:false),
+                         gardens:painter.gardenSheet())
     }
 }
 
@@ -132,6 +133,11 @@ final class CityScene {
         self.id=id;self.plan=plan
         period=plan.periods.firstIndex { $0.year==plan.usual } ?? plan.periods.count-1
         pose=goal(plan.sights[0]);want=pose
+    }
+    /// The colour of the air far away.
+    var haze:SIMD3<Float> {
+        let n=Int(plan.haze.dropFirst(),radix:16) ?? 0
+        return SIMD3(Float(n>>16),Float(n>>8&255),Float(n&255))/255
     }
     var target:SIMD3<Double> {pose.at}
     var distance:Double {pose.distance}
@@ -273,7 +279,7 @@ final class CityScene {
         let near=max(2,pose.distance/60),aspect=max(0.1,size.width/max(1,size.height))
         through=View3D.perspective(38*Double.pi/180,aspect,near,40000)*View3D.look(eye,pose.at)
         light.view=View3D.single(through);light.eye=SIMD3<Float>(eye)
-        light.fog=SIMD2(Float(plan.fog[0]),Float(plan.fog[1]));light.half=SIMD2(Float(plan.ground.x),Float(plan.ground.z))
+        light.haze=haze;light.fog=SIMD2(Float(plan.fog[0]),Float(plan.fog[1]));light.half=SIMD2(Float(plan.ground.x),Float(plan.ground.z))
         frame &+= 1
     }
     /// The view of the sun around the place in view.
@@ -301,16 +307,18 @@ final class CityScene {
     /// Names that may show, the most important first.
     func marks(_ tr:Lang)->[Mark] {
         guard let shown else {return []}
-        let far=pose.distance,eye=pose.eye,reach=[14000.0,4200,1900,900,500,300]
+        let far=pose.distance,eye=pose.eye,light=plan.light==true,reach=[14000.0,light ? 9500:4200,light ? 3200:1900,900,500,300]
         var found:[(Mark,Double)]=[]
         for (r,left) in shown.rows.map({ ($0,false) })+(fading>0 ? gone:[]).map({ ($0,true) }) {
             guard let top=r.top else {continue}
             let item=plan.items[r.item],rank=min(5,item.rank ?? 5),new=fresh.contains(r.item)
             if item.district ? far<900:item.lines && far>1500 {continue}
+            // The river has wide letters of its own on a city with light names.
+            let stream=light && item.main==true
             let away=simd_length(SIMD3(item.spot[0],top,item.spot[1])-eye)
             if !item.district,away>reach[rank],!(new && rank<3 && away<9000),r.item != selected {continue}
             guard let at=screen(SIMD3(item.spot[0],top+(item.district ? 14:3),item.spot[1])) else {continue}
-            found.append((Mark(item:r.item,text:tr(item.name),at:at,up:item.district ? 0:24,look:r.item==selected ? 3:item.district ? 2:new ? 1:0,seen:left ? veil:growth.risen(r.item)),
+            found.append((Mark(item:r.item,text:tr(item.name),at:at,up:item.district || stream ? 0:24,look:r.item==selected ? 3:stream ? 4:item.district ? 2:new ? 1:0,seen:left ? veil:growth.risen(r.item)),
                           Double(rank)*2500+away+(item.district ? 1500:0)-(new ? 9000:0)-(r.item==selected ? 90000:0)))
         }
         return found.sorted { $0.1<$1.1 }.map(\.0)

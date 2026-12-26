@@ -5,15 +5,18 @@ import {deflateRawSync} from 'node:zlib'
 import {createHash} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
 import {build} from 'vite'
+import {startCities} from '../src/startCities.js'
 
 const src=fileURLToPath(new URL('../src/',import.meta.url))
-export const inThree=['rome','athens']
+// The cities of the website's start page, in its order.
+export const inThree=startCities.map(([link])=>link.slice(1).replace('-3d',''))
 
 // The website builds a city in one long function. It stops here before anything goes to the graphics card.
 const turns=[
   ['new T.WebGLRenderer(','new T.NoRenderer('],
   ['dragMoves(controls)\n',''],
   ['trackpad(canvas,','void ('],
+  ['world.add(new T.Mesh(geometry(water),plaster))','city.wet=water'],
   ['new OrbitControls(','new T.NoControls('],
   ['    const swap=(object,made)=>{',`    return city.pack({mesh,list,squares,land,now,town_,style,lift,streams,green,place,wide:wide_,item:i=>items.indexOf(i),clear:clear(),heart})\n    const swap=(object,made)=>{`],
   ["import * as T from 'three'","import * as Three from 'three'\nconst T={...Three,NoRenderer:globalThis.CityRenderer,NoControls:globalThis.CityControls}"]
@@ -28,7 +31,7 @@ async function bundle(){
         if(code.split(a).length!==2)throw Error('src/cityView.js has changed, see scripts/tv-cities.mjs: '+a)
         code=code.replace(a,()=>b)
       }
-      return code+"\nexport {scene,material,ground_,Mesh,unpack,wide_ as wideOf}".replace(',wide_ as wideOf','')
+      return code+"\nexport {scene,material,ground_,Mesh,unpack,readTown,fieldsOf,wide_ as wideOf}".replace(',wide_ as wideOf','')
     }}],
     build:{write:false,target:'esnext',minify:false,cssCodeSplit:false,lib:{entry:src+'cityView.js',formats:['es']},rollupOptions:{output:{codeSplitting:false}}}
   })
@@ -83,7 +86,11 @@ async function wallShader(M,file){
     .replace(/int kind=[^;]+;/,'').replace(/float tall=[^;]+;/,'').replace(/vPattern\.xy/g,'at')
   const left=/vPattern|#include|texture2D|gl_/.exec(metal(pattern))
   if(left||!/int kind=/.test(pattern)||!/float tall=/.test(pattern))throw Error('Shader code not known to the TV app: '+left?.[0])
-  const base=await readFile(new URL('../TV/City.metal.in',import.meta.url),'utf8'),made=base.replace('/* HELPERS */',()=>metal(helpers).trim()).replace('/* PATTERN */',()=>metal(pattern).trim())
+  const base=await readFile(new URL('../TV/City.metal.in',import.meta.url),'utf8'),fields={vertexShader:'',fragmentShader:'#include <map_fragment>',uniforms:{}}
+  M.fieldsOf(fields)
+  const land=metal(fields.fragmentShader.replace('varying vec2 vGround;','').replace('diffuseColor.rgb=fields(vGround,0.);',''))
+  if(/vGround|#include|texture2D|gl_/.test(land))throw Error('Shader code of the fields not known to the TV app')
+  const made=base.replace('/* FIELDS */',()=>land.trim()).replace('/* HELPERS */',()=>metal(helpers).trim()).replace('/* PATTERN */',()=>metal(pattern).trim())
   if(made!==await readFile(file,'utf8').catch(()=>''))await writeFile(file,made)
 }
 
@@ -103,12 +110,13 @@ function weave(m,from,to){
 
 export async function packCities(out,shaders){
   if(out)await mkdir(out+'/cities',{recursive:true})
-  const kept=Object.fromEntries(['document','innerWidth','innerHeight','CityRenderer','CityControls','ResizeObserver','devicePixelRatio','localStorage','matchMedia'].map(k=>[k,Object.getOwnPropertyDescriptor(globalThis,k)]))
+  const kept=Object.fromEntries(['document','innerWidth','innerHeight','CityRenderer','CityControls','ResizeObserver','fetch','devicePixelRatio','localStorage','matchMedia'].map(k=>[k,Object.getOwnPropertyDescriptor(globalThis,k)]))
   const set=(k,v)=>Object.defineProperty(globalThis,k,{value:v,configurable:true,writable:true})
   set('document',{createElement:()=>new Plot(),documentElement:{},addEventListener(){}});set('innerWidth',2000);set('innerHeight',1200);set('devicePixelRatio',1);set('localStorage',{getItem:()=>null,setItem(){}});set('matchMedia',()=>({matches:true}))
   set('CityRenderer',class{domElement=new Plot();shadowMap={};capabilities={getMaxAnisotropy:()=>1};setClearColor(){}setPixelRatio(){}setSize(){}})
   set('CityControls',class{target={x:0,y:0,z:0,copy(v){Object.assign(this,{x:v.x,y:v.y,z:v.z});return this},clone(){return {...this}}};update(){}addEventListener(){}})
   set('ResizeObserver',class{observe(){}})
+  set('fetch',async name=>new Response(await readFile(new URL('../public/'+name,import.meta.url))))
   try{
     const M=await import('data:text/javascript;base64,'+Buffer.from(await bundle()).toString('base64'))
     // Columns belong to their monument too.
@@ -119,11 +127,14 @@ export async function packCities(out,shaders){
     }
     for(const id of out?inThree:[]){
       const city=await M.cityFile(id),plan=JSON.parse(await readFile(new URL(`../public/plans/${id}.json`,import.meta.url)))
-      const file=await readFile(new URL('../public/'+city.ground.file,import.meta.url)),items=M.unpack(plan.items,plan.unit)
+      const file=await readFile(new URL('../public/'+city.ground.file,import.meta.url)),town=city.town&&await M.readTown(id,city)
+      const items=M.unpack(town?town.join(plan.items):plan.items,plan.unit),own={...city,pack:g=>{got=g}}
+      // Steps of a place in one metre. A wide city needs larger ones, its houses lie on quarters of a metre.
+      const grid=town?4:7,light=city.labels==='light'
       const last=city.periods.at(-1)[0],points=(m,a=0,b=m.count)=>weave(m,a,b)
       // The site starts with the last period and goes back in time, so that nothing counts as new here.
       let year=last,got
-      const world=M.scene({city:{...city,pack:g=>{got=g}},items,buffer:file.buffer.slice(file.byteOffset,file.byteOffset+file.length),host:new Plot(),names:new Plot(),year:()=>year,show(){},from:null,turned(){}})
+      const world=M.scene({city:own,items,town,buffer:file.buffer.slice(file.byteOffset,file.byteOffset+file.length),host:new Plot(),names:new Plot(),year:()=>year,show(){},from:null,turned(){}})
       const {ground}=city,known=new Map(),solid=[],used=new Map(),periods=[],sources=[]
       let length=0
       const near=n=>Math.round(n*10)/10,flat=ring=>ring.flatMap(([x,z])=>[near(x),near(z)])
@@ -134,7 +145,7 @@ export async function packCities(out,shaders){
         const {mesh,now,land,list,squares,town_,style,clear,streams,lift}=got,solids=new Map(mesh.parts.map(p=>[p[4],p]))
         const rows=now.map(item=>{
           const i=got.item(item),part=solids.get(item),{kind,height,source}=item.model
-          if(!used.has(i))used.set(i,{name:item.name,kind:item.kind,rank:item.rank,...(item.bridge?{bridge:true}:{}),spot:item.spot.map(near),...(Number.isFinite(item.row[2])?{from:item.row[2]}:{}),parts:item.parts.map(p=>[p.ring,...p.holes].map(flat)),ways:item.ways.map(flat),...(item.about?{dates:item.about.dates,text:item.about.text}:{})})
+          if(!used.has(i))used.set(i,{name:item.name,kind:item.kind,rank:item.rank,...(item.bridge?{bridge:true}:{}),...(item.kind==='h'&&item.name[0]===(city.waterName?.[0]??city.water??'Tiber')?{main:true}:{}),spot:item.spot.map(near),...(Number.isFinite(item.row[2])?{from:item.row[2]}:{}),parts:item.parts.map(p=>[p.ring,...p.holes].map(flat)),ways:item.ways.map(flat),...(item.about?{dates:item.about.dates,text:item.about.text}:{})})
           let block=-1
           if(part){
             const [a,b,c,d]=part,data=Buffer.concat([points(mesh,a,b),points(mesh.posts,c,d)]),key=createHash('md5').update(data).digest('hex')
@@ -142,15 +153,15 @@ export async function packCities(out,shaders){
             block=known.get(key)
           }
           const lines='rwq'.includes(item.kind),district=item.kind==='j'
-          const named=item.name[0]&&item.kind!=='g'&&kind!=='gone'&&!(item.kind==='q'&&kind!=='arcade'&&!streams[item.name[0]])&&(item.top||district||lines||kind!=='none')
+          const named=item.name[0]&&item.kind!=='g'&&kind!=='gone'&&!(item.kind==='q'&&kind!=='arcade'&&!streams[item.name[0]])&&(item.top||district||lines||kind!=='none'||light&&(item.kind==='h'&&item.name===city.waterName||item.kind==='o'&&item.rank<3))
           if(source&&!sources.some(s=>s[1]===source[1]))sources.push(source)
           // Which item, its solid, the height of its name or nothing, what is painted under it, how tall it is and who says so.
-          return {item:i,solid:block,...(named?{top:near(item.top??land.at(...item.spot))}:{}),paved:item.kind==='a'||['temple','baths','bathsDome','court'].includes(kind),...(height?{height}:{}),...(source?{source:sources.findIndex(s=>s[1]===source[1])}:{})}
+          return {item:i,solid:block,...(named?{top:near(item.top??land.at(...item.spot))}:{}),paved:item.kind==='a'&&item.rank!==9||['temple','baths','bathsDome','court'].includes(kind),...(height?{height}:{}),...(source?{source:sources.findIndex(s=>s[1]===source[1])}:{})}
         })
         await pack(`-${n}.heights`,words(Array.from(land.heights,v=>v*20)))
-        await pack(`-${n}.houses`,words(list.flatMap(h=>[h.x*7,h.z*7,h.ux*32000,h.uz*32000,h.l*100,h.w*100,h.h*100,h.tint*32000,h.shape*32000])))
-        await pack(`-${n}.trees`,words([...squares.values()].flatMap(q=>q.trees.flatMap(([x,z,,h,k])=>[x*7,z*7,h*100,k*32000]))))
-        periods.unshift({year:y,name,style:style==='huts'?0:style==='greek'?1:2,rows,town:town_?flat(town_):[],clear:clear.map(([,,ink,ring])=>({ink,ring:flat(ring)}))})
+        await pack(`-${n}.houses`,words(list.flatMap(h=>[h.x*grid,h.z*grid,h.ux*32000,h.uz*32000,h.l*100,h.w*100,h.h*100,h.tint*32000,h.shape*32000])))
+        await pack(`-${n}.trees`,words([...squares.values()].flatMap(q=>q.trees.flatMap(([x,z,,h,k])=>[x*grid,z*grid,h*100,k*32000]))))
+        periods.unshift({year:y,name,style:style==='huts'?0:style==='greek'?1:style==='northern'?3:2,rows,town:town_?flat(town_):[],clear:clear.map(([,,ink,ring])=>({ink,ring:flat(ring)}))})
       }
       const {land,wide,lift}=got
       if(land.far){
@@ -159,19 +170,21 @@ export async function packCities(out,shaders){
         index.forEach((v,i)=>{for(let k=0;k<3;k++){m.at[i*3+k]=position.array[v*3+k];m.normal[i*4+k]=Math.round(normal.array[v*3+k]*127);m.colour[i*4+k]=Math.round(color.array[v*3+k]*255)}})
         await pack('.country',points(m))
       }
+      if(own.wet)await pack('.river',points(own.wet))
       await pack('.solid',Buffer.concat(solid.map(s=>s.data)))
       const order=[...used.keys()],place=new Map(order.map((i,n)=>[i,n]))
       for(const p of periods)for(const r of p.rows)r.item=place.get(r.item)
       const text=html=>[...html.matchAll(/<(h2|p)>(.*?)<\/\1>/gs)].map(m=>m[2].replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim())
       const say=pair=>pair.map(text)
       await writeFile(out+'/cities/'+id+'.json',JSON.stringify({
-        id,name:city.name,usual:city.usual,about:say(city.about),credit:city.sources.map(s=>s[0]),sources,streams:city.streams||{},green:got.green,middle:got.heart.map(near),fog:city.fog||[5500,19000],river:lift,
+        id,name:city.name,usual:city.usual,about:say(city.about),credit:city.sources.map(s=>s[0]),sources,streams:city.streams||{},green:got.green,middle:got.heart.map(near),fog:city.fog||[5500,19000],haze:city.haze||'#d5dfe2',grid,...(town?{town:true}:{}),...(city.fields?{fields:true}:{}),...(light?{light}:{}),river:lift,
         ground:{nx:ground.nx,ny:ground.ny,x:land.x1,z:land.z1,far:!!land.far},
         sights:city.sights.map(([name,lon,lat,far,turn,first,tilt])=>({name,at:got.place(lon,lat).map(near),far,turn,...(Number.isFinite(first)?{first}:{}),...(tilt===undefined?{}:{tilt})})),
         solids:solid.map(s=>s.row),items:order.map(i=>used.get(i)),periods
       }))
       console.log(`City in 3D: ${id}, ${periods.length} periods, ${known.size} monuments`)
     }
+    if(out)await writeFile(out+'/cities.json',JSON.stringify(startCities.map(([,,years,name,text],i)=>({id:inThree[i],name,text,years}))))
     if(shaders)await wallShader(M,shaders)
   }finally{for(const [k,d] of Object.entries(kept))d?Object.defineProperty(globalThis,k,d):delete globalThis[k]}
 }
