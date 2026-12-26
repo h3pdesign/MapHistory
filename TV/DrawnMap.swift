@@ -251,6 +251,8 @@ struct MapPartView: View {
 /// A row of bars for years, each with its value above, as src/uboatsMap.js makes them.
 private struct YearBars: View {
     let part:MapPart
+    /// The remote stops here, or it would jump past all the bars.
+    @FocusState private var focused:Bool
     private struct Bar {let year,value:String;let number:Double;let tone:String}
     private var bars:[Bar] {
         (part.parts?.last?.parts ?? []).compactMap { item in
@@ -271,7 +273,8 @@ private struct YearBars: View {
                     }.monospacedDigit().frame(maxWidth:.infinity).accessibilityElement(children:.combine)
                 }
             }
-        }.padding(.bottom,10).accessibilityElement(children:.contain).accessibilityIdentifier("yearBars")
+        }.padding(12).background(focused ? Color.tint:.clear,in:RoundedRectangle(cornerRadius:12))
+            .focusable().focused($focused).focusEffectDisabled().accessibilityElement(children:.contain).accessibilityIdentifier("yearBars")
     }
 }
 /// The parts within a part. Long lists of buttons or folded groups begin short, as shorten() of src/historyPanel.js does it
