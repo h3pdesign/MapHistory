@@ -584,6 +584,21 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["moonPhase"].firstMatch.waitForExistence(timeout:40))
         snapshot("moon from event")
     }
+    /// The panel of the U-boats ends with the ships hit and the boats lost in each year of both wars, as bars.
+    func testUboats() {
+        let app=launch("history",["-region","ŭ"])
+        let map=app.buttons["Map"]
+        XCTAssertTrue(map.waitForExistence(timeout:30))
+        focus(map,.right,in:app)
+        remote.press(.select)
+        sleep(6)
+        for _ in 0..<36 {remote.press(.down)}
+        let bars=app.otherElements.matching(identifier:"yearBars")
+        for _ in 0..<20 where bars.count<4 || !bars.element(boundBy:3).isHittable {for _ in 0..<2 {remote.press(.down)}}
+        XCTAssertTrue(bars.element(boundBy:3).isHittable)
+        sleep(1)
+        snapshot("U-boats in numbers")
+    }
     func testOrders() {
         let app=launch("orders")
         let card=app.buttons["order armenians"].exists ? app.buttons["order armenians"]:app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'order '")).firstMatch
