@@ -1279,6 +1279,7 @@ export function createAtlas(){
       active=null
       update()
       if(historical){get('atlasLoading').hidden=true;draw();return}
+      journeyMusic()
       overview()
       if(!area&&rows.length<12){
         ;[lon,lat]=point(stops[0])
@@ -1297,7 +1298,7 @@ export function createAtlas(){
     const {rows,records,features,legend,excluded,area}=comparison
     const box=get('comparison'),reset=document.createElement('button')
     reset.textContent=language==='de'?'← Cook und Forster':'← Cook and Forster'
-    reset.onclick=()=>{leaving();comparison=null;active=null;update();overview()}
+    reset.onclick=()=>{leaving();comparison=null;active=null;journeyMusic();update();overview()}
     const heading=document.createElement('strong')
     heading.textContent=(area?area[language==='de'?1:0]+' · ':'')+(rows.length-excluded.size)+' / '+rows.length
     const list=document.createElement('div')
@@ -1457,9 +1458,12 @@ export function createAtlas(){
       for(const row of queue)choice.add(new Option(dates(row.years)+' · '+row[language],row.id))
     }else for(const [id,title] of Object.entries(tourNames))choice.add(new Option(tr(title),id))
   }
-  // The first journeys of the atlas are those of James Cook and Georg Forster.
-  function journeyMusic(year,kind){
-    setScene({area:kind==='polar'?'a':'x',years:year?[year,year]:[1768,1790]})
+  // The music of the journey that plays, or of those on the map. The first ones of the atlas are those of James Cook and Georg Forster.
+  function journeyMusic(){
+    const rows=tour?[tour.row].filter(Boolean):comparison?.rows
+    if(!rows?.length)return setScene({area:'x',years:[1768,1790],first:'grenadiers'})
+    const years=rows.map(row=>row.year)
+    setScene({area:rows.every(row=>row.kind==='polar')?'a':'x',years:[Math.min(...years),Math.max(...years)],places:rows.flatMap(row=>row.terms.split(/[^\p{L}]+/u))})
   }
   function startTrip(id,initial,row=null,record=null){
     request++
@@ -1472,7 +1476,7 @@ export function createAtlas(){
     hideEntry()
     vessel=null
     tour={id,row,record,ink:['polar','air'].includes(row?.kind)?'#006094':row?.kind==='land'?'#8f3c7c':'#bd480e'}
-    journeyMusic(row?.year,row?.kind)
+    journeyMusic()
     if(record)showArchiveRoute()
     else isolate([id])
     tour.at=voyageTrack(lines[0],stops)
@@ -1512,8 +1516,8 @@ export function createAtlas(){
     queue=[]
     if(!tour)return
     pauseTrip()
-    if(!historical)journeyMusic()
     tour=null
+    if(!historical)journeyMusic()
     el.classList.remove('touring')
     player.hidden=pin.hidden=true
     get('tripStart').hidden=false
@@ -1814,7 +1818,7 @@ export function createAtlas(){
       if(routes){
         await showRoutes(routes.rows,routes.area)
         if(comparison?.rows===routes.rows){comparison.excluded=routes.excluded;update()}
-      }else if(comparison){endTrip();comparison=null;update()}
+      }else if(comparison){endTrip();comparison=null;journeyMusic();update()}
       if(!historical){
         endTrip()
         if(!routes){

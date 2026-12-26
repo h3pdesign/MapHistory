@@ -210,8 +210,8 @@ final class AtlasModel {
     }
     /// The music follows the region with its visible years, the open event or the journey.
     private func tune() {
-        if let trip=tour?.route.expedition {Music.shared.set(.init(area:trip.kind=="polar" ? "a":"x",from:trip.year,to:trip.year))}
-        else if discovery {Music.shared.set(.init(area:"x",from:1768,to:1790))}
+        if let trip=tour?.route.expedition {Music.shared.set(.init(area:trip.kind=="polar" ? "a":"x",from:trip.year,to:trip.year,places:Set(trip.terms.split { !$0.isLetter }.map(String.init))))}
+        else if discovery {Music.shared.set(.init(area:"x",from:1768,to:1790,first:"grenadiers"))}
         else if !scope.isEmpty {Music.shared.set(.init(area:area,from:selected?.year ?? span.0,to:selected?.year ?? span.1))}
     }
     /// Move or resize the visible years, measured on the strip that shows them.
