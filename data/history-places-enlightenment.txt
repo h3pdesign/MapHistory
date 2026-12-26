@@ -1,0 +1,120 @@
+EnlCambridge 0.118 52.206 Cambridge
+EnlLondon -0.12 51.508 London
+EnlOxford -1.257 51.753 Oxford
+EnlOates 0.165 51.735 Oates, High Laver
+EnlAmsterdam 4.895 52.372 Amsterdam
+EnlLeipzig 12.375 51.34 Leipzig
+EnlMainz 8.274 49.999 Mainz
+EnlParis 2.337 48.857 Paris
+EnlHanover 9.735 52.372 Hanover~Hannover
+EnlSedan 4.94 49.702 Sedan
+EnlRotterdam 4.48 51.922 Rotterdam
+EnlHalle 11.97 51.483 Halle an der Saale
+EnlBreslau 17.033 51.11 Wrocław~Breslau
+EnlJena 11.586 50.927 Jena
+EnlMarburg 8.77 50.81 Marburg
+EnlKonigsberg 20.51 54.706 Königsberg
+EnlDanzig 18.653 54.349 Gdańsk~Danzig
+EnlHamburg 9.993 53.55 Hamburg
+EnlWittenberg 12.645 51.866 Wittenberg
+EnlWismar 11.465 53.891 Wismar
+EnlMeissen 13.47 51.163 Meissen~Meißen
+EnlBerlin 13.398 52.517 Berlin
+EnlWolfenbuettel 10.531 52.164 Wolfenbüttel
+EnlDessau 12.246 51.838 Dessau
+EnlFrankfurtOder 14.553 52.343 Frankfurt an der Oder
+EnlGoettingen 9.935 51.534 Göttingen
+EnlBiberach 9.79 48.098 Biberach
+EnlZurich 8.541 47.372 Zurich~Zürich
+EnlErfurt 11.029 50.978 Erfurt
+EnlWeimar 11.329 50.98 Weimar
+EnlOssmannstedt 11.43 51.016 Oßmannstedt
+EnlRiga 24.106 56.949 Riga
+EnlStrasbourg 7.75 48.581 Strasbourg~Straßburg
+EnlBueckeburg 9.05 52.261 Bückeburg
+EnlRome 12.483 41.895 Rome~Rom
+EnlEhrenbreitstein 7.613 50.362 Ehrenbreitstein
+EnlSpeyer 8.442 49.317 Speyer
+EnlOffenbach 8.766 50.105 Offenbach
+EnlStendal 11.859 52.606 Stendal
+EnlNoethnitz 13.72 50.998 Nöthnitz
+EnlDresden 13.738 51.051 Dresden
+EnlSoroe 11.557 55.43 Sorø
+EnlAltona 9.935 53.549 Altona
+EnlKassel 9.492 51.313 Kassel
+EnlSiegersdorf 15.53 51.83 Podbrzezie Dolne~Nieder-Siegersdorf
+EnlQuedlinburg 11.142 51.788 Quedlinburg
+EnlVienna 16.367 48.208 Vienna~Wien
+EnlShama -1.63 5.01 Shama, Gold Coast~Shama, Goldküste
+EnlVilnius 25.288 54.683 Vilnius
+EnlNeuhof 8.215 47.44 Neuhof, Birr
+EnlStans 8.366 46.958 Stans
+EnlBurgdorf 7.628 47.056 Burgdorf
+EnlYverdon 6.641 46.779 Yverdon
+EnlRheinsberg 12.89 53.099 Rheinsberg
+EnlPotsdam 13.038 52.404 Potsdam, Sanssouci
+EnlLaBrede -0.53 44.678 La Brède
+EnlCirey 4.947 48.381 Cirey
+EnlGeneva 6.13 46.208 Geneva, Les Délices~Genf, Les Délices
+EnlFerney 6.108 46.256 Ferney
+EnlLangres 5.334 47.862 Langres
+EnlPetersburg 30.305 59.941 St Petersburg~Sankt Petersburg
+EnlChambery 5.922 45.565 Chambéry
+EnlMontmorency 2.322 48.989 Montmorency
+EnlMotiers 6.612 46.91 Môtiers
+EnlWootton -1.872 53.012 Wootton
+EnlMontbard 4.337 47.623 Montbard
+EnlLeiden 4.493 52.157 Leiden
+EnlLimoges 1.262 45.834 Limoges
+EnlMontauban 1.355 44.018 Montauban
+EnlRegensburg 12.1 49.017 Regensburg
+EnlSaintMalo -2.026 48.649 Saint-Malo
+EnlBasel 7.59 47.557 Basel
+EnlTuebingen 9.056 48.52 Tübingen
+EnlBern 7.447 46.948 Bern
+EnlEdinburgh -3.192 55.95 Edinburgh
+EnlLaFleche -0.075 47.699 La Flèche
+EnlGlasgow -4.247 55.86 Glasgow
+EnlToulouse 1.444 43.604 Toulouse
+EnlKirkcaldy -3.158 56.111 Kirkcaldy
+EnlLausanne 6.633 46.52 Lausanne
+EnlLeeds -1.545 53.797 Leeds
+EnlCalne -2.005 51.438 Calne, Bowood
+EnlBirmingham -1.898 52.48 Birmingham
+EnlNorthumberland -76.797 40.892 Northumberland, Pennsylvania
+EnlLichfield -1.831 52.684 Lichfield
+EnlDerby -1.478 52.923 Derby
+EnlIstanbul 28.98 41.03 Istanbul, Pera
+EnlMontserrat -62.215 16.706 Montserrat
+EnlBath -2.362 51.381 Bath
+EnlSlough -0.597 51.509 Datchet and Slough~Datchet und Slough
+EnlUppsala 17.635 59.858 Uppsala
+EnlHaarlem 4.6 52.33 Hartekamp near Haarlem~Hartekamp bei Haarlem
+EnlStockholm 18.07 59.325 Stockholm
+EnlMoscow 37.617 55.756 Moscow~Moskau
+EnlFreiberg 13.343 50.918 Freiberg
+EnlStettin 14.553 53.425 Szczecin~Stettin
+EnlIlimsk 103.87 56.75 Ilimsk
+EnlBergen 5.324 60.395 Bergen
+EnlCopenhagen 12.575 55.679 Copenhagen~Kopenhagen
+EnlMilan 9.19 45.465 Milan~Mailand
+EnlNaples 14.255 40.847 Naples~Neapel
+EnlBologna 11.343 44.494 Bologna
+EnlLisbon -9.137 38.708 Lisbon~Lissabon
+EnlPombal -8.628 39.916 Pombal
+EnlSevilla -5.992 37.386 Seville~Sevilla
+EnlMadrid -3.704 40.417 Madrid
+EnlGijon -5.662 43.545 Gijón
+EnlPalma 2.619 39.564 Bellver, Majorca~Bellver, Mallorca
+EnlBoston -71.057 42.361 Boston
+EnlPhiladelphia -75.15 39.95 Philadelphia
+EnlMonticello -78.452 38.009 Monticello
+EnlWashington -77.036 38.897 Washington
+EnlNewYork -74.006 40.713 New York
+EnlTornio 24.147 65.848 Tornio
+EnlPisa 10.402 43.716 Pisa
+EnlWarsaw 21.012 52.248 Warsaw~Warschau
+EnlIngolstadt 11.426 48.766 Ingolstadt
+EnlTrieste 13.767 45.65 Trieste~Triest
+EnlCoimbra -8.426 40.207 Coimbra
+EnlFrankfurt 8.682 50.111 Frankfurt am Main

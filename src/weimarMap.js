@@ -4,8 +4,8 @@ import {kingdomMap} from './kingdomMap.js'
 import {peoplePanel} from './people.js'
 import {language} from './i18n.js'
 
-// Goethe, Schiller and their circle: who lived where in the visible years, who met whom, and their journeys.
-// scripts/weimar.py builds the data. The lands below are those of German history, which the view of all maps
+// The people of a theme: who lived where in the visible years, who met whom, and their journeys. Goethe, Schiller and
+// their circle, and the Enlightenment. scripts/weimar.py builds the data. The lands below are those of German history, which the view of all maps
 // shows by itself.
 const ink={place:'#33211a',line:'#33211a',halo:'#fbf5e4'}
 const serif='Georgia,"Times New Roman",serif'
@@ -13,14 +13,30 @@ const serif='Georgia,"Times New Roman",serif'
 const lists=[[42,3],[85,6],[190,12]]
 // Pixels per degree from which towns with few people appear.
 const steps=[16,30,60]
-// Times to choose: years, longitude, latitude, zoom and name.
-const stages=[
-  [1770,1776,8.4,50,26,'Storm and Stress','Sturm und Drang'],[1775,1786,11.4,50.9,40,'Weimar under Anna Amalia and Carl August','Weimar unter Anna Amalia und Carl August'],
-  [1794,1805,11.45,50.95,90,'Goethe and Schiller','Goethe und Schiller'],[1796,1801,11.7,51,50,'Romantics in Jena','Romantiker in Jena'],
-  [1804,1808,9,50,32,'Heidelberg and Marburg','Heidelberg und Marburg'],[1810,1831,13.3,52.4,60,'Berlin: university and salons','Berlin: Universität und Salons'],
-  [1806,1832,11.4,50.9,40,'Goethe’s late years','Der alte Goethe']
-]
-const first=['goethe','schiller','herder','awschlegel','fschlegel','schelling','alexander','wilhelm','hegel','caroline','bettina','rahel']
+// Per theme: times to choose with years, longitude, latitude, zoom and name; whom the panel offers first; what a town is called.
+const themes={
+  weimar:{
+    stages:[
+      [1770,1776,8.4,50,26,'Storm and Stress','Sturm und Drang'],[1775,1786,11.4,50.9,40,'Weimar under Anna Amalia and Carl August','Weimar unter Anna Amalia und Carl August'],
+      [1794,1805,11.45,50.95,90,'Goethe and Schiller','Goethe und Schiller'],[1796,1801,11.7,51,50,'Romantics in Jena','Romantiker in Jena'],
+      [1804,1808,9,50,32,'Heidelberg and Marburg','Heidelberg und Marburg'],[1810,1831,13.3,52.4,60,'Berlin: university and salons','Berlin: Universität und Salons'],
+      [1806,1832,11.4,50.9,40,'Goethe’s late years','Der alte Goethe']
+    ],
+    first:['goethe','schiller','herder','awschlegel','fschlegel','schelling','alexander','wilhelm','hegel','caroline','bettina','rahel'],
+    home:['Home of poets and thinkers','Wohnort von Dichtern und Denkern']
+  },
+  enlightenment:{
+    stages:[
+      [1690,1723,11.6,51.6,40,'Halle and Leipzig: Thomasius and Wolff','Halle und Leipzig: Thomasius und Wolff'],[1726,1740,1,50.4,18,'England and France: Newton’s heirs','England und Frankreich: Newtons Erben'],
+      [1747,1756,13.2,52.4,60,'Berlin and Potsdam under Frederick II','Berlin und Potsdam unter Friedrich II.'],[1751,1772,2.6,48.8,60,'Paris: Encyclopédie and salons','Paris: Encyclopédie und Salons'],
+      [1755,1778,6.4,46.6,60,'Voltaire and Rousseau by the lakes','Voltaire und Rousseau an den Seen'],[1761,1767,10,45,26,'Italy: against torture','Italien: gegen die Folter'],
+      [1751,1790,-3,54,26,'Scotland and the Midlands','Schottland und die Midlands'],[1762,1790,24,57.5,14,'The North and Russia','Der Norden und Russland'],
+      [1770,1790,-74.5,40.5,30,'America','Amerika'],[1770,1804,15,52.5,18,'What is Enlightenment? Berlin and Königsberg','Was ist Aufklärung? Berlin und Königsberg']
+    ],
+    first:['kant','lessing','mendelssohn','wolff','thomasius','voltaire','diderot','rousseau','chatelet','hume','wollstonecraft','franklin'],
+    home:['Home of thinkers of the Enlightenment','Wohnort von Denkern der Aufklärung']
+  }
+}
 
 // The way from one home to the next bends a little to its right, so that there and back lie side by side.
 export function bend(stops){
@@ -35,8 +51,8 @@ export function bend(stops){
   return points
 }
 
-export function weimarMap(draw){
-  const at=[0,0,0],campaigns=campaignMap(draw,'weimar')
+export function weimarMap(draw,theme='weimar'){
+  const at=[0,0,0],campaigns=campaignMap(draw,theme),{stages,first,home}=themes[theme]
   let map,data,loading,land,chosen=null
   // The lands only load when this map stands alone.
   function lands(view){
@@ -48,7 +64,7 @@ export function weimarMap(draw){
     return land
   }
   function load(){
-    return loading??=Promise.all([read('weimar/map'),campaigns.load()]).then(([found])=>{
+    return loading??=Promise.all([read(theme+'/map'),campaigns.load()]).then(([found])=>{
       data=found
       // People with many meetings are named first.
       const weight=data.people.map((_,i)=>data.meetings.filter(m=>m[1].includes(i)).length)
@@ -61,7 +77,7 @@ export function weimarMap(draw){
         const people=new Set(p.stays.map(s=>s.i)).size
         p.rank=people>7?0:people>2?1:2
         const text=n=>p.stays.toSorted((a,b)=>a.years[0]-b.years[0]).map(s=>s.full[n]+' '+(s.years[0]===s.years[1]?s.years[0]:s.years.join('–'))).join(', ')+'.'
-        p.record=[...p.points,p.names[0],[],['',0,0,''],['Home of poets and thinkers','Wohnort von Dichtern und Denkern'],
+        p.record=[...p.points,p.names[0],[],['',0,0,''],home,
           ['Lived here: '+text(0),'Hier lebten: '+text(1),'https://www.deutsche-biographie.de/'],[]]
       }
       const paths=data.people.map(person=>{

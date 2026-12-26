@@ -5,6 +5,7 @@ export default {
   // The ground plans of src/plans.js lie all over the Roman, Greek and Byzantine world and in Europe up to Helsinki.
   closeUps:[[-10,22.5,45,64,16000]],
   lead:1,span:[-91,374],box:[-9.5,22.9,43.1,55.1],routes:'rome',
+  lineage:['rome','Consuls and emperors','Konsuln und Kaiser'],
   related:['greece','migrations','byzantium','caliphates','africa','britain'],
   load:()=>import('../romanMap.js').then(m=>m.romanMap)
 }
