@@ -68,7 +68,7 @@ final class SheetDrawing: NSObject, XMLParserDelegate, @unchecked Sendable {
             open.append(group)
         case "clipPath": clip=a["id"]
         case "path":
-            let path=Self.path(a["d"] ?? "")
+            let path=CGPath.svg(a["d"] ?? "")
             if let clip {clips[clip]=moved(path)} else {add(path,a)}
         case "circle":
             let r=number("r")
@@ -162,49 +162,6 @@ final class SheetDrawing: NSObject, XMLParserDelegate, @unchecked Sendable {
         colours[text]=made
         return made
     }
-    /// Lines, quadratic curves and arcs of circles, all with absolute places.
-    private static func path(_ d:String)->CGPath {
-        let path=CGMutablePath(),bytes=Array(d.utf8)
-        var i=0,command:UInt8=0
-        func number()->Double? {
-            while i<bytes.count,bytes[i]==32 || bytes[i]==44 {i+=1}
-            let from=i
-            while i<bytes.count,bytes[i]==45 && i==from || bytes[i]==46 || (48...57).contains(bytes[i]) {i+=1}
-            return i>from ? Double(String(decoding:bytes[from..<i],as:UTF8.self)):nil
-        }
-        func point()->CGPoint? {
-            guard let x=number(),let y=number() else {return nil}
-            return CGPoint(x:x,y:y)
-        }
-        while i<bytes.count {
-            if bytes[i]>=65 {command=bytes[i];i+=1}
-            switch command {
-            case UInt8(ascii:"M"):
-                guard let p=point() else {return path}
-                path.move(to:p);command=UInt8(ascii:"L")
-            case UInt8(ascii:"L"):
-                guard let p=point() else {return path}
-                path.addLine(to:p)
-            case UInt8(ascii:"h"):
-                // A dot is a line without a length.
-                guard let x=number() else {return path}
-                path.addLine(to:CGPoint(x:path.currentPoint.x+x,y:path.currentPoint.y))
-            case UInt8(ascii:"Q"):
-                guard let c=point(),let p=point() else {return path}
-                path.addQuadCurve(to:p,control:c)
-            case UInt8(ascii:"A"):
-                guard let r=number(),number() != nil,number() != nil,let large=number(),let sweep=number(),let p=point() else {return path}
-                let q=path.currentPoint,x=(q.x-p.x)/2,y=(q.y-p.y)/2,half=x*x+y*y
-                guard half>0 else {continue}
-                let k=(large==sweep ? -1.0:1.0)*max(0,r*r/half-1).squareRoot(),c=CGPoint(x:(q.x+p.x)/2+k*y,y:(q.y+p.y)/2-k*x)
-                path.addArc(center:c,radius:max(r,half.squareRoot()),startAngle:atan2(q.y-c.y,q.x-c.x),endAngle:atan2(p.y-c.y,p.x-c.x),clockwise:sweep==0)
-            case UInt8(ascii:"Z"): path.closeSubpath();command=0
-            default: i+=1
-            }
-        }
-        return path
-    }
-
     // MARK: Drawing
     /// The part of the sheet inside `view`. With a part chosen the others step back. `wide` is the width on the screen, which the thin lines of the pen drawing go by.
     func image(_ view:CGRect,_ size:CGSize,part:String?,wide:Double,pen:Bool)->CGImage? {

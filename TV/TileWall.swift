@@ -50,6 +50,8 @@ struct TileWall<Item:Identifiable,Tile:View>: View where Item.ID==String {
     /// All of a group was asked for, so that the button with the focus goes away.
     @State private var opened=false
     private static var top:String {"wallTop"}
+    /// Stands first in the page that scrolls, above anything that the page puts before the tiles.
+    static var start:some View {Color.clear.frame(height:0).id(top)}
     static func key(_ part:String,_ item:String)->String {part+"/"+item}
     /// Gives a tile the focus as soon as it is there. A busy device takes a moment to lay out the wall.
     static func focus(_ key:String,_ focused:FocusState<String?>.Binding) {
@@ -63,8 +65,6 @@ struct TileWall<Item:Identifiable,Tile:View>: View where Item.ID==String {
     }
 
     var body: some View {
-        VStack(spacing:0) {
-        Color.clear.frame(height:0).id(Self.top)
         LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:28,alignment:.top),count:wallColumns),alignment:.leading,spacing:28) {
             ForEach(parts) { part in
                 SwiftUI.Section {
@@ -86,7 +86,6 @@ struct TileWall<Item:Identifiable,Tile:View>: View where Item.ID==String {
                     }
                 }
             }
-        }
         }
         // Another choice of tiles starts at the top.
         .onChange(of:parts.map { $0.id+" \($0.count ?? $0.items.count)" }) {

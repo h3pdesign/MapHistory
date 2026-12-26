@@ -114,5 +114,14 @@ test('the Apple TV bundle lists the regions and draws a map with its buttons',as
     while(jobs.length)atlas.ring(jobs.shift())
   }
   assert.ok(voyage)
+  // The engines at work: a drawing, and a frame that moves it.
+  for(const id of ['watt-engine','benz-engine','diesel-engine']){
+    const given=x=>typeof x==='string'?JSON.parse(x):x
+    assert.ok(given(atlas.engine(JSON.stringify({id,german:false}))).length>200,id)
+    const moved=JSON.stringify(given(atlas.engineFrame(JSON.stringify({by:.1,speed:1}))))
+    assert.ok(given(moved).changes.length,id)
+    assert.ok(!/NaN|undefined/.test(moved),id)
+  }
+  atlas.engineRest()
   assert.deepEqual(errors,[])
 })

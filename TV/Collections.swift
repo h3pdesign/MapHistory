@@ -61,6 +61,7 @@ enum Destination: Hashable {
         if let start=ZeppelinStart(link:link) {self = .zeppelins(start);return}
         if link=="#forster" {self = .expeditions(nil);return}
         if link=="#history?inventions" {self = .inventions();return}
+        if link.hasPrefix("#history?specials="),case let id=String(link.dropFirst(18)),EngineData.of(id) != nil {self = .inventions(.init(kind:"specials",engine:id));return}
         if link.hasPrefix("#history?area="),let area=link.dropFirst(14).split(separator:"&").first {self = .history(area:String(area).removingPercentEncoding ?? String(area));return}
         if link.hasSuffix("-3d"),case let id=String(link.dropFirst().dropLast(3)),CityPlan.all.contains(where:{ $0.id==id }) {self = .city(id);return}
         let second=link.hasSuffix("war=2")
@@ -110,6 +111,8 @@ struct StartData: Decodable, Sendable {
     let wars:[War]
     let journeys:[Journeys]
     struct Tale:Decodable,Sendable {let event:Int;let name:[String]}
+    /// The ships drawn in detail.
+    let details:[Journeys.Row]
     let liners:[Journeys.Row]
     /// What happened to three of the liners, on the map.
     let linerEvents:[Tale]
@@ -140,7 +143,7 @@ struct Section: Identifiable {
     /// The group that is open at the start.
     var first=0
 
-    @MainActor static let all:[Section]=[history,atelier,cities,expeditions,moon,liners,zeppelins,historians]+lineages+[orders,science,civilisations,wars,raids,battles,maps,ships,genealogy,art,music,weimar,inventions,research]
+    @MainActor static let all:[Section]=[history,atelier,engines,cities,expeditions,moon,liners,details,zeppelins,historians]+lineages+[orders,science,civilisations,wars,raids,battles,maps,ships,genealogy,enlightenment,art,music,weimar,inventions,research]
 
     @MainActor private static var history:Section {
         let sheets:[(String,String,String)]=[("spruner500","c. 500 CE","Spruner"),("janvier1762","1762","Janvier"),("europe1812","1812","Andriveau-Goujon"),("sduk1844","1844","SDUK"),("rand1912","1912","Rand McNally")]
@@ -224,6 +227,19 @@ struct Section: Identifiable {
                     + (StartData.shared?.linerEvents ?? []).map { Entry(title:["The loss of the "+$0.name[0],"Der Untergang der "+$0.name[1]],route:.history(area:"ł",event:$0.event)) }
                     + (StartData.shared?.liners ?? []).map { Entry(title:$0.name,years:[$0.years,$0.years],route:.ships(.init(ship:$0.id))) })
     }
+    private static var details:Section {
+        Section(id:"details",title:["Famous ships in full detail","Berühmte Schiffe in allen Einzelheiten"],
+                text:["Ten ships cut open: rigging, every deck, cabins and guns, redrawn from original plans. Choose a part to learn what it was for and how sure it is.","Zehn Schiffe aufgeschnitten: Takelage, jedes Deck, Kammern und Geschütze, neu gezeichnet nach Originalplänen. Wählen Sie ein Teil und erfahren Sie, wozu es diente und wie sicher es belegt ist."],
+                route:.ships(.init(detail:"resolution")),entries:(StartData.shared?.details ?? []).map { Entry(title:$0.name,years:[$0.years,$0.years],route:.ships(.init(detail:$0.id))) }
+                    + [Entry(title:["All ships","Alle Schiffe"],route:.ships(.init()))])
+    }
+    private static var enlightenment:Section {
+        let times:[(Int,Int,[String])]=[(1740,1758,["Voltaire and the king","Voltaire und der König"]),(1751,1772,["Encyclopédie and salons","Encyclopédie und Salons"]),
+                                        (1770,1783,["Reform and revolt","Reform und Aufstand"]),(1784,1804,["What is Enlightenment?","Was ist Aufklärung?"])]
+        return Section(id:"enlightenment",title:["The Enlightenment","Die Aufklärung"],
+                       text:["Kant, Lessing, Voltaire and 76 others: where they lived, met and quarrelled.","Kant, Lessing, Voltaire und 76 andere: wo sie lebten, sich trafen und stritten."],
+                       route:.history(area:"ą"),entries:times.map { time in Entry(title:time.2,years:["\(time.0)–\(time.1)","\(time.0)–\(time.1)"],route:.history(area:"ą",look:.init(from:time.0,to:time.1))) })
+    }
     private static var science:Section {
         let data=ScienceData.shared
         return Section(id:"science",title:["Science and discoveries","Wissenschaft und Entdeckungen"],
@@ -287,7 +303,7 @@ struct Section: Identifiable {
                 text:["The ships of the voyages and sea battles as coloured models to turn, with their stories.","Die Schiffe der Reisen und Seeschlachten als farbige Modelle zum Drehen, mit ihren Geschichten."],
                 route:.ships(.init()),entries:[
                     Entry(title:["All ships","Alle Schiffe"],route:.ships(.init())),Entry(title:["All models of the atlas","Alle Modelle des Atlas"],route:.models(.init())),Entry(title:["Ships of discovery","Schiffe der Entdecker"],route:.ships(.init(period:"discovery",stories:true))),
-                    Entry(title:["Cook’s Resolution in detail","Cooks Resolution im Detail"],route:.ships(.init(detail:"resolution"))),Entry(title:["Nelson’s Victory in detail","Nelsons Victory im Detail"],route:.ships(.init(detail:"victory-1795"))),Entry(title:["The Dannebroge in detail","Die Dannebroge im Detail"],route:.ships(.init(detail:"dannebrog"))),Entry(title:["Bismarck","Bismarck"],route:.ships(.init(ship:"bismarck")))])
+                    Entry(title:["Cook’s Resolution in detail","Cooks Resolution im Detail"],route:.ships(.init(detail:"resolution"))),Entry(title:["Bismarck","Bismarck"],route:.ships(.init(ship:"bismarck")))])
     }
     private static var moon:Section {
         Section(id:"moon",title:["The Moon","Der Mond"],
@@ -316,6 +332,11 @@ struct Section: Identifiable {
         return Section(id:"weimar",title:["Goethe, Schiller and their circle","Goethe, Schiller und ihr Kreis"],
                        text:["Who met whom, where and when: poets, thinkers and scholars, with their stories.","Wer wen wo und wann traf: Dichter, Denker und Gelehrte, mit ihren Geschichten."],
                        route:.history(area:"ŵ"),entries:times.map { time in Entry(title:time.2,years:["\(time.0)–\(time.1)","\(time.0)–\(time.1)"],route:.history(area:"ŵ",look:.init(from:time.0,to:time.1))) })
+    }
+    private static var engines:Section {
+        Section(id:"engines",title:["Engines at work","Maschinen in Bewegung"],
+                text:["Look inside the engines that changed the world. Slow them down, turn them by hand, or follow a tour from part to part.","Schauen Sie in die Maschinen, die die Welt veränderten. Machen Sie sie langsamer, drehen Sie sie von Hand oder folgen Sie einem Rundgang von Teil zu Teil."],
+                route:.inventions(.init(kind:"specials")),entries:(EngineData.shared?.engines ?? []).map { Entry(title:$0.start,years:[String($0.year),String($0.year)],route:.inventions(.init(kind:"specials",engine:$0.id))) })
     }
     private static var cities:Section {
         Section(id:"cities",title:["Cities in 3D","Städte in 3D"],
@@ -364,6 +385,7 @@ struct CollectionHome: View {
         #if DEBUG
         let parts=(UserDefaults.standard.string(forKey:"open") ?? "").split(separator:"/")
         if parts.first=="inventions",UserDefaults.standard.string(forKey:"region")==nil {return [.inventions(.init(kind:parts.count>1 ? String(parts[1]):"inventions",person:UserDefaults.standard.string(forKey:"person")))]}
+        if parts.first=="engines",parts.count>1 {return [.inventions(.init(kind:"specials",engine:String(parts[1])))]}
         if parts.first=="models" {return [.models(.init(group:parts.count>1 && parts[1] != "all" ? String(parts[1]):"",order:parts.count>2 ? String(parts[2]):"group"))]}
         if parts.first=="genealogy" {return [.rulers(.init(person:UserDefaults.standard.string(forKey:"person"),throne:parts.count>1 ? String(parts[1]):nil))]}
         if parts.first=="art" {return [.art(.init(mode:parts.count>1 ? String(parts[1]):"works",work:UserDefaults.standard.string(forKey:"work"),person:UserDefaults.standard.string(forKey:"person"),paint:UserDefaults.standard.string(forKey:"paint")))]}

@@ -824,6 +824,65 @@ final class RemoteTests: XCTestCase {
         sleep(4)
         snapshot("Notre-Dame")
     }
+    func testEngines() {
+        let app=launch("engines/watt-engine")
+        let stage=app.otherElements["engineStage"]
+        XCTAssertTrue(stage.waitForExistence(timeout:30))
+        func shows(_ words:String,_ time:Double=15) {
+            expectation(for:NSPredicate(format:"value BEGINSWITH %@",words),evaluatedWith:stage)
+            waitForExpectations(timeout:time)
+        }
+        shows("runs 0 ",30)
+        // The engine runs by itself, so the phase of its round changes.
+        let phase=stage.value as? String ?? ""
+        expectation(for:NSPredicate(format:"value != %@",phase),evaluatedWith:stage)
+        waitForExpectations(timeout:20)
+        let guide=app.buttons["engineGuide"]
+        XCTAssertTrue(guide.hasFocus)
+        snapshot("Watt's engine")
+        remote.press(.right)
+        remote.press(.select)
+        shows("runs 1 ")
+        // The tour leads on by itself.
+        remote.press(.left)
+        sleep(1)
+        XCTAssertTrue(guide.hasFocus)
+        remote.press(.select)
+        shows("runs 2 ",60)
+        remote.press(.select)
+        focus(app.buttons["engineTab parts"],.up,in:app)
+        remote.press(.select)
+        let part=app.buttons["enginePart fire"]
+        XCTAssertTrue(part.waitForExistence(timeout:10))
+        focus(part,.down,in:app)
+        remote.press(.select)
+        shows("runs 2 fire ")
+        snapshot("One part")
+        // By hand the engine stands still and turns only when asked.
+        focus(app.buttons["enginePlay"],.right,in:app)
+        remote.press(.select)
+        shows("rests 2 ")
+        let load=app.staticTexts["engineLoad"],before=load.label
+        focus(app.buttons["engineMore"],.right,in:app)
+        remote.press(.select)
+        expectation(for:NSPredicate(format:"label != %@",before),evaluatedWith:load)
+        waitForExpectations(timeout:10)
+        focus(app.buttons["engineFull"],.right,in:app)
+        remote.press(.select)
+        sleep(2)
+        remote.press(.select)
+        sleep(2)
+        snapshot("The engine alone")
+        remote.press(.menu)
+        sleep(1)
+        XCTAssertTrue(app.buttons["engineFull"].hasFocus)
+        remote.press(.menu)
+        // Below lies the wall, where the engines stand first.
+        XCTAssertTrue(app.buttons["engine benz-engine"].waitForExistence(timeout:10))
+        sleep(1)
+        XCTAssertTrue(app.buttons["engine watt-engine"].hasFocus)
+        snapshot("The wall with the engines")
+    }
     func testZeppelins() {
         let app=launch("zeppelins")
         let first=app.buttons["zeppelin first1900"]
