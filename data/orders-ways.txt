@@ -1,0 +1,112 @@
+# What sets the Christian orders apart, for the overview that scripts/orders.py builds from data/orders.txt. One line each:
+# id | grew out of | founder | Gründer | end | rule | life | who | habit | habit in words | Kleidung in Worten | source | size | Größe
+# Grew out of: ids of older orders. ~ before one means that it was a model or gave the rule, not that members came from it.
+# End: a year, c18 for a century, ? where the order as such ended but the pages used here give no year, - if it exists today.
+# Rule: B Benedict, A Augustine, F Francis and Clare, C Carmel, S Basil and the desert fathers, O a rule or constitutions of its own.
+# Life, the main task first: c prayer in the cloister, h solitude, p parishes and preaching, k arms, n nursing, t schools,
+# m mission, r freeing captives. Who: m men, w women, mw both.
+# Habit: figure M monk or friar, N nun, C cleric, X knight, then t tunic, r white linen over it, s scapular, c cloak, h hood
+# or veil, b belt, m sign. Colours: W white, K black, B brown, D dark brown, G grey, A ash grey, N dark blue, S blue,
+# R red, U blue grey. Belts: L leather, C white cord, Q black cord, J blue cord, H sash. No habit where no page describes one.
+# Sources of the habit: T Tuker and Malleson, Handbook to Christian and Ecclesiastical Rome III, 1900. M Steele, Monasteries
+# of Great Britain, 1903. V Steele, Convents of Great Britain, 1902. U Currier, History of Religious Orders, 1896.
+# C and a number: volume of the Catholic Encyclopedia, 1907-1912. N: the page named in data/orders.txt.
+cluny | benedictines | William of Aquitaine and Abbot Berno | Wilhelm von Aquitanien und Abt Berno | 1790 | B | c | mw | M tK sK hK bL | Black, like other Benedictines | Schwarz wie andere Benediktiner | T | 1,184 houses in the early 12th century | 1.184 Häuser im frühen 12. Jahrhundert
+camaldolese | benedictines | Romuald of Ravenna | Romuald von Ravenna | - | B | h c | mw | M tW sW hW bW | All white, with a black cloak outside in winter | Ganz weiß, im Winter draußen mit schwarzem Mantel | T | |
+vallombrosans | benedictines | John Gualbert | Johannes Gualbertus | - | B | c | mw | M tG sG hG bL | Coarse grey wool at first, black since the 16th century | Zuerst grobe graue Wolle, seit dem 16. Jahrhundert schwarz | N | |
+grandmont | ~benedictines | Stephen of Muret | Stephan von Muret | 1768 | O | h c | m | M tD sD hD bL | Coarse brown tunic at first, later black | Zuerst eine grobe braune Tunika, später schwarz | C6 | |
+carthusians | ~benedictines | Bruno of Cologne | Bruno von Köln | - | O | h | mw | M tW sW+ hW bL | All white. Two bands join the front and back of the scapular | Ganz weiß. Zwei Stoffbänder verbinden Vorder- und Rückseite des Skapuliers | T | 195 charterhouses in 1521 | 195 Kartausen im Jahr 1521
+savigny | benedictines | Vitalis of Mortain | Vitalis von Mortain | 1147 | B | c | mw | | | | | |
+trappists | cistercians | Armand-Jean de Rancé | Armand-Jean de Rancé | - | B | c | mw | M tW sK hK bL+ | White with a black scapular and the belt worn over it | Weiß mit schwarzem Skapulier, der Gürtel darüber | T | Over 100 houses of men and almost 70 of women in 2000 | Über 100 Männer- und fast 70 Frauenklöster im Jahr 2000
+feuillants | cistercians | Jean de la Barrière | Jean de la Barrière | 1802 | B | c | mw | M tW hW bW | White without the black scapular of Cîteaux | Weiß, ohne das schwarze Skapulier von Cîteaux | U | |
+cistercians | benedictines | Robert of Molesme, Alberic and Stephen Harding | Robert von Molesme, Alberich und Stephan Harding | - | B | c | mw | M tW sK hK bL+ | White or greyish wool with a black scapular: the White Monks | Weiße oder graue Wolle mit schwarzem Skapulier: die Weißen Mönche | N | 742 houses before the Reformation | 742 Häuser vor der Reformation
+celestines | benedictines | Peter of Morrone, Pope Celestine V | Peter von Morrone, Papst Coelestin V. | c18 | B | c | m | M tW sK hK bL mscross-W | White with a black scapular and hood. Their sign was a cross with an S around it | Weiß mit schwarzem Skapulier und schwarzer Kapuze. Ihr Zeichen war ein Kreuz, um das sich ein S windet | N | 150 monasteries in the early 15th century | 150 Klöster im frühen 15. Jahrhundert
+olivetans | benedictines | Bernard Tolomei | Bernardo Tolomei | - | B | c | mw | M tW sW hW bW | All white | Ganz weiß | T | |
+sylvestrines | benedictines | Silvester Guzzolini | Silvester Guzzolini | - | B | c | m | M tN sN hN bL | Cut like that of the Benedictines, but dark blue | Geschnitten wie bei den Benediktinern, aber dunkelblau | T | |
+maurists | benedictines | Monks of the reform of Saint-Vanne in Lorraine | Mönche der Reform von Saint-Vanne in Lothringen | 1818 | B | c t | m | | | | | 178 monasteries in 1675 | 178 Klöster im Jahr 1675
+fontevrault | ~benedictines | Robert of Arbrissel | Robert von Arbrissel | 1790 | B | c | mw | N tW rW hK bK | Nuns: white tunic and linen, with a black belt, veil and cowl | Nonnen: weiße Tunika und Leinen, dazu Gürtel, Schleier und Kukulle in Schwarz | C6 | 59 monasteries in 1790 | 59 Klöster im Jahr 1790
+premonstratensians | canons ~cistercians | Norbert of Xanten | Norbert von Xanten | - | A | c p | mw | M tW sW hW bW | White with a white belt: the White Canons | Weiß mit weißem Gürtel: die Weißen Chorherren | C3 | At least 500 houses around 1250 | Mindestens 500 Häuser um 1250
+gilbertines | ~canons ~cistercians | Gilbert of Sempringham | Gilbert von Sempringham | 1540 | A | c | mw | M tK sK cW hW bL | Canons: black tunic with a white cloak and hood. The nuns wore white | Chorherren: schwarze Tunika mit weißem Mantel und weißer Kapuze. Die Nonnen trugen Weiß | N | About 25 houses in 1538 | Etwa 25 Häuser im Jahr 1538
+crosiers | canons | Theodore of Celles | Theodor von Celles | - | A | c p | m | M tW sK hK bL mlatin-RW | White tunic, black scapular with a cross in red and white, short black cape | Weiße Tunika, schwarzes Skapulier mit rot-weißem Kreuz, kurzer schwarzer Umhang | C4 | |
+holysepulchre | canons | Canons of the church in Jerusalem | Chorherren der Kirche in Jerusalem | - | A | c | mw | N tK rW cK hK bL mdouble-R | Canonesses: black with white linen over it and a red double cross | Chorfrauen: schwarz, darüber weißes Leinen mit rotem Doppelkreuz | V | |
+windesheim | canons ~commonlife | Pupils of Geert Groote | Schüler Geert Grootes | 1802 | A | c | mw | M tW rW sK hK bL | White tunic and linen with a black scapular and hood | Weiße Tunika und Leinen mit schwarzem Skapulier und schwarzer Kapuze | C15 | |
+canonesses | ~canons | Peter Fourier and Alix Le Clerc | Pierre Fourier und Alix Le Clerc | - | A | t c | w | | | | | |
+antonines | ~canons | Gaston of the Dauphiné | Gaston aus der Dauphiné | 1777 | A | n | m | M tK cK hK bL mtau-S | Black with a blue T-shaped cross | Schwarz mit einem blauen Kreuz in Form eines T | U | |
+capuchins | franciscans | Matteo da Bascio and Ludovico da Fossombrone | Matteo da Bascio und Ludovico da Fossombrone | - | F | p m n | m | M tB cB hB^ bC mbeard | Rough brown wool with a long pointed hood, a rope and a beard | Raue braune Wolle mit langer spitzer Kapuze, Strick und Bart | M | |
+capuchinesses | clares ~capuchins | Maria Lorenza Longo | Maria Lorenza Longo | - | F | c | w | N tB hB bC | Brown, cut like that of the Capuchins | Braun, geschnitten wie bei den Kapuzinern | T | |
+clares | franciscans | Clare and Francis of Assisi | Klara und Franz von Assisi | - | F | c | w | N tB cB hK bC | Coarse grey at first, later mostly brown, with a rope and a black veil | Zuerst grobes Grau, später meist Braun, mit Strick und schwarzem Schleier | V | |
+conventuals | franciscans | Convents that kept common property | Klöster mit gemeinsamem Besitz | - | F | p m | m | M tK hK bC | Grey at first, later black, with a white cord | Zuerst grau, später schwarz, mit weißem Strick | C4 | |
+franciscans | | Francis of Assisi | Franz von Assisi | - | F | p m | m | M tB hB bC | Grey in the Middle Ages, hence Grey Friars, later brown, always with a white cord | Im Mittelalter grau, daher in England Graue Brüder, später braun, immer mit weißem Strick | M | 130,000 friars in all branches in 1760 | 130.000 Brüder in allen Zweigen im Jahr 1760
+thirdorder | franciscans | Lay followers of Francis | Laien in der Nachfolge des Franziskus | - | F | n t | mw | M tB cB hB bQ | Brown with a pointed hood and a black cord | Braun mit spitzer Kapuze und schwarzem Strick | M | |
+conceptionists | ~clares ~cistercians | Beatrice of Silva | Beatrix von Silva | - | O | c | w | N tW sW cS hK bC | White habit and scapular with a blue cloak | Weißes Gewand und Skapulier mit blauem Mantel | X | |
+dominicans | ~canons | Dominic of Caleruega | Dominikus von Caleruega | - | A | p t | mw | M tW sW cK hW bL | White, with a black cloak outside: the Black Friars | Weiß, draußen mit schwarzem Mantel, daher in England Schwarze Brüder | T | |
+discalced | carmelites | Teresa of Ávila and John of the Cross | Teresa von Ávila und Johannes vom Kreuz | - | C | c m | mw | N tB sB cW hK bL | Rough brown wool with a white cloak, sandals instead of shoes | Raue braune Wolle mit weißem Mantel, Sandalen statt Schuhe | T | |
+carmelites | | Hermits on Mount Carmel | Einsiedler auf dem Berg Karmel | - | C | p c | mw | M tB sB cW hB bL | Brown with a white cloak. The first cloak was striped, until 1287 | Braun mit weißem Mantel. Der erste Mantel war gestreift, bis 1287 | N | Over 150 houses at the end of the 13th century | Über 150 Häuser am Ende des 13. Jahrhunderts
+recollectsaug | augustinians | Spanish Augustinians | Spanische Augustiner | - | A | m p | mw | | | | | |
+augustinians | | Pope Alexander IV, from groups of hermits | Papst Alexander IV., aus Gruppen von Eremiten | - | A | p t | mw | M tK hK bL | White indoors, outside a black tunic with a leather belt and pointed cape | Im Haus weiß, draußen eine schwarze Tunika mit Ledergürtel und spitzem Schulterkragen | T | About 20,000 members in 1,500 houses in 1753 | Etwa 20.000 Mitglieder in 1.500 Häusern im Jahr 1753
+canons | | Clergy of many churches | Geistliche vieler Kirchen | - | A | c p | mw | M tW rW cK bL | White linen over the tunic, often with a black cloak: the Black Canons | Weißes Leinen über der Tunika, oft mit schwarzem Mantel, daher in England Schwarze Chorherren | T | About 206 houses in England alone by the late 13th century | Allein in England etwa 206 Häuser im späten 13. Jahrhundert
+humiliati | ~benedictines | Wool workers of Lombardy | Wollarbeiter der Lombardei | 1571 | B | p | mw | M tA hA bL | Ash grey at first, later white | Zuerst aschgrau, später weiß | C7 | |
+servites | | Seven merchants of Florence | Sieben Kaufleute aus Florenz | - | A | p | mw | M tK sK cK hK bL | Black, in memory of Mary's sorrow | Schwarz, zur Erinnerung an den Schmerz Marias | T | |
+trinitarians | | John of Matha | Johannes von Matha | - | O | r p | mw | M tW sW cK hW bL mtrinity | White, a cross in red and blue on the scapular, black cloak | Weiß, auf dem Skapulier ein Kreuz in Rot und Blau, schwarzer Mantel | T | |
+mercedarians | | Peter Nolasco | Petrus Nolascus | - | A | r m | mw | M tW sW hW bL maragon | White, with the arms of the order on the breast | Weiß, mit dem Wappen des Ordens auf der Brust | T | |
+minims | ~franciscans | Francis of Paola | Franz von Paola | - | O | p | mw | M tK sK hK bQ | Coarse black wool with a thin black cord | Grobe schwarze Wolle mit dünnem schwarzem Strick | C10 | |
+sack | | Hermits of Provence | Einsiedler der Provence | 1274 | A | p | m | | | | | |
+hieronymites | ~franciscans | Pedro Fernández Pecha | Pedro Fernández Pecha | - | A | c | mw | M tW sB cB hB bL | White tunic, with scapular, hood and cloak in brown | Weiße Tunika, dazu Skapulier, Kapuze und Mantel in Braun | U | |
+paulines | | Eusebius of Esztergom | Eusebius von Esztergom | - | A | h p | m | M tW sW hW bW | All white | Ganz weiß | T | |
+williamites | | Hermits at the grave of William of Malavalle | Einsiedler am Grab Wilhelms von Malavalle | c18 | B | h | m | | | | | |
+brigittines | | Bridget of Sweden | Birgitta von Schweden | - | A | c | mw | N tG cG hK bL mcrown | Nuns: grey, with a white band in the form of a cross on the head | Nonnen: grau, mit einem weißen Band in Kreuzform auf dem Kopf | V | |
+magdalenes | ~cistercians ~dominicans | Rudolf of Worms | Rudolf von Worms | ? | A | c | w | N tW sW hW bW | White, hence their name White Ladies | Weiß, daher der Name Weißfrauen | N | Over 40 convents in Germany in the 13th century | Über 40 Klöster in Deutschland im 13. Jahrhundert
+visitation | | Francis de Sales and Jane de Chantal | Franz von Sales und Johanna Franziska von Chantal | - | A | c t | w | N tK hK bK | Black wool with a white headband and long black veil | Schwarze Wolle mit weißem Stirnband und langem schwarzem Schleier | V | |
+ursulines | | Angela Merici | Angela Merici | - | A | t | w | N tK hK bL | Black serge with wide sleeves | Schwarzer Wollstoff mit weiten Ärmeln | C15 | About 9,000 nuns in 350 convents in France around 1700 | Etwa 9.000 Nonnen in 350 Klöstern in Frankreich um 1700
+wardsisters | ~jesuits | Mary Ward | Mary Ward | - | O | t | w | | | | | |
+knightstemplar | ~cistercians | Hugh of Payns | Hugo von Payns | 1312 | O | k | m | X tW cW mlatin-R | White mantle, under Pope Eugene III (1145–1153) with a red cross | Weißer Mantel, unter Papst Eugen III. (1145–1153) mit rotem Kreuz | N | |
+hospitallers | | Gerard, head of the hospital | Gerhard, Vorsteher des Spitals | - | A | n k | mw | X tK cK mmaltese-W | Black mantle with a white cross of eight points | Schwarzer Mantel mit weißem Kreuz mit acht Spitzen | C7 | |
+teutonic | ~hospitallers ~knightstemplar | Merchants of Lübeck and Bremen | Kaufleute aus Lübeck und Bremen | - | O | k n | mw | X tW cW mlatin-K | White mantle with a black cross | Weißer Mantel mit schwarzem Kreuz | C12 | 12 provinces in the 13th century | 12 Balleien im 13. Jahrhundert
+calatrava | cistercians | Raymond of Fitero | Raimund von Fitero | c19 | B | k | m | X tW cW mfleur-R | White with a red cross | Weiß mit rotem Kreuz | C14 | |
+santiago | | Ferdinand II of León and a group of knights | Ferdinand II. von León und eine Gruppe von Rittern | ? | A | k r n | m | | | | | |
+aviz | ~calatrava | Knights at Évora | Ritter in Évora | ? | B | k | m | X tW cW mfleur-G | White mantle with a green cross ending in lilies | Weißer Mantel mit grünem Kreuz, das in Lilien endet | C2 | |
+redstar | | Agnes of Prague | Agnes von Prag | - | A | n p | m | | | | | |
+holyghosthosp | | Guy of Montpellier | Guido von Montpellier | ? | O | n | mw | | | | | |
+alexians | | Brothers who nursed plague victims | Brüder, die Pestkranke pflegten | - | A | n | m | M tK sK cG hK bL | Black with a grey cloak, which later became black too | Schwarz mit grauem Mantel, der später auch schwarz wurde | M | |
+johnofgod | | John of God | Johannes von Gott | - | A | n | m | M tK sK hK bL | Black with a wide scapular | Schwarz mit breitem Skapulier | T | 300 hospitals in the 18th century | 300 Krankenhäuser im 18. Jahrhundert
+elisabethines | ~thirdorder | Apollonia Radermecher | Apollonia Radermecher | - | F | n | w | | | | | |
+jesuits | | Ignatius of Loyola | Ignatius von Loyola | - | O | t m p | m | C tK bH | No habit of their own, dressed like the priests of the country | Kein eigenes Ordenskleid, gekleidet wie die Priester des Landes | N | 22,589 members and 669 colleges in 1749 | 22.589 Mitglieder und 669 Kollegien im Jahr 1749
+theatines | | Cajetan of Thiene and Gian Pietro Carafa | Cajetan von Thiene und Gian Pietro Carafa | - | O | p | m | C tK bH mwhitehose | Dressed as priests, recognised by their white stockings | Gekleidet wie Priester, erkennbar an weißen Strümpfen | U | |
+barnabites | | Anthony Mary Zaccaria | Antonius Maria Zaccaria | - | O | p t | m | | | | | |
+somaschi | | Jerome Emiliani | Hieronymus Ämiliani | - | A | t | m | | | | | |
+camillians | | Camillus of Lellis | Kamillus von Lellis | - | O | n | m | C tK bL mlatin-R | A red cross on the breast | Ein rotes Kreuz auf der Brust | N | 330 members in 1614 | 330 Mitglieder im Jahr 1614
+piarists | | Joseph Calasanz | Josef von Calasanz | - | O | t | m | C tK cK bH mbuttons | Cassock closed with three leather buttons, short cloak | Talar mit drei Lederknöpfen, kurzer Mantel | C13 | |
+oratorians | | Philip Neri | Philipp Neri | - | O | p | m | | | | | |
+minorclerks | | Francis Caracciolo | Franz Caracciolo | - | O | p | m | | | | | |
+vincentians | | Vincent de Paul | Vinzenz von Paul | - | O | m p | m | | | | | |
+charitydaughters | ~vincentians | Vincent de Paul and Louise de Marillac | Vinzenz von Paul und Louise de Marillac | - | O | n | w | N tU hW* bU | Blue grey with a wide starched white bonnet | Blaugrau mit weiter, gestärkter weißer Haube | C3 | |
+christianschools | | John Baptist de La Salle | Johannes Baptist de La Salle | - | O | t | m | C tK cK | Black cloth | Schwarzes Tuch | M | |
+spiritans | | Claude Poullart des Places | Claude Poullart des Places | - | O | m t | m | | | | | |
+passionists | | Paul of the Cross | Paul vom Kreuz | - | O | p c | mw | M tK cK bL mheart-W | Black with a white heart under a cross | Schwarz mit einem weißen Herzen unter einem Kreuz | T | |
+redemptorists | | Alphonsus Liguori | Alfons von Liguori | - | O | p m | mw | C tK bH mcollar | Black serge with a white collar and a rosary | Schwarzer Wollstoff mit weißem Kragen und Rosenkranz | M | |
+sacredheart | | Madeleine Sophie Barat | Madeleine Sophie Barat | - | O | t | w | N tK hK bK mheart-S | Black with a short cape and a white cap with a frill | Schwarz mit kurzem Umhang und weißer Haube mit Rüschen | V | |
+oblatesmi | | Eugène de Mazenod | Eugen von Mazenod | - | O | m | m | | | | | |
+marianists | | William Joseph Chaminade | Guillaume-Joseph Chaminade | - | O | t | m | | A simple black suit instead of a habit | Ein schlichter schwarzer Anzug statt eines Ordenskleids | N | |
+maristbrothers | | Marcellin Champagnat | Marzellin Champagnat | - | O | t | m | | | | | |
+mercysisters | | Catherine McAuley | Catherine McAuley | - | O | n t | w | N tK hK bL | Black wool that falls in folds and ends in a train | Schwarze Wolle in Falten, die in einer Schleppe endet | U | |
+goodshepherd | | Mary Euphrasia Pelletier | Maria Euphrasia Pelletier | - | O | t | w | N tW sW hK bJ mheart-A | White with a blue cord, black veil and a silver heart | Weiß mit blauem Strick, schwarzem Schleier und silbernem Herzen | V | |
+littlepoor | | Jeanne Jugan | Jeanne Jugan | - | O | n | w | N tK cK hK bK | Black with a wide cloak and hood | Schwarz mit weitem Mantel und Kapuze | T | |
+assumptionists | ~augustinians | Emmanuel d'Alzon | Emmanuel d'Alzon | - | A | t m | m | | | | | |
+claretians | | Anthony Mary Claret | Antonius Maria Claret | - | O | m p | m | | | | | |
+salesians | | John Bosco | Johannes Bosco | - | O | t m | m | | | | | More than 18,000 members in 116 countries in 2001 | Mehr als 18.000 Mitglieder in 116 Ländern im Jahr 2001
+whitefathers | | Cardinal Charles Lavigerie | Kardinal Charles Lavigerie | - | O | m | m | M tW cW hW bN mchechia | North African dress: white robe, white hooded cloak and red cap | Nordafrikanische Kleidung: weißes Gewand, weißer Kapuzenmantel und rote Kappe | N | |
+divineword | | Arnold Janssen | Arnold Janssen | - | O | m | m | | | | | |
+missionariescharity | | Mother Teresa | Mutter Teresa | - | O | n | w | N tW cW hW* bN msari | White cotton sari with blue stripes | Weißer Baumwollsari mit blauen Streifen | N | |
+littlejesus | | Magdeleine Hutin | Magdeleine Hutin | - | O | m | w | | | | | |
+basiliansukr | orthodox | Joseph Rutsky and Josaphat Kuntsevych | Joseph Rutskyj und Josaphat Kunzewytsch | - | S | c m | mw | | | | | |
+mechitarists | armenian ~benedictines | Mekhitar of Sebaste | Mechitar von Sebaste | - | B | c t | m | | | | | |
+maronites | | Monks from Aleppo | Mönche aus Aleppo | - | S | c | mw | M tK cK hK bL | Black tunic with a leather belt, cowl and cloak | Schwarze Tunika mit Ledergürtel, Kapuze und Mantel | C9 | |
+beguines | | Women of the towns of Flanders and Brabant | Frauen der Städte Flanderns und Brabants | ? | O | n c | mw | | | | | |
+commonlife | | Geert Groote and Florens Radewijns | Geert Groote und Florens Radewijns | c16 | O | t | mw | | | | | |
+taize | | Roger Schutz | Roger Schutz | - | O | c | mw | | | | | |
+benedictines | ~coptic | Benedict of Nursia | Benedikt von Nursia | - | B | c t | mw | M tK sK hK bL | Black tunic, scapular and hood: the Black Monks | Schwarze Tunika, Skapulier und Kapuze: die Schwarzen Mönche | T | Some 3,000 monasteries before the Reformation | Rund 3.000 Klöster vor der Reformation
+coptic | | Anthony and Pachomius | Antonius und Pachomius | - | S | h c | mw | M tO cO hO bL | The first monks: linen tunic, belt, goatskin and a small hood | Die ersten Mönche: Leinentunika, Gürtel, Ziegenfell und eine kleine Kapuze | Y | |
+ethiopian | ~coptic | The Nine Saints, by tradition | Nach der Überlieferung die Neun Heiligen | - | S | c h | mw | | | | | |
+armenian | | Not one founder | Kein einzelner Gründer | - | S | c t | mw | M tK cK hK^ bL | Black robe with wide sleeves and a cloak with a pointed hood | Schwarzes Gewand mit weiten Ärmeln und ein Mantel mit spitzer Kapuze | T | |
+syriac | | Not one founder | Kein einzelner Gründer | - | S | c h | mw | | | | | |
+orthodox | ~coptic | Basil the Great | Basilius der Große | - | S | c h | mw | M tK cK hK= bL mbeard | Black, wider than in the West, without a scapular, with a beard | Schwarz, weiter als im Westen, ohne Skapulier, mit Bart | T | |
