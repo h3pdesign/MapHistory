@@ -131,6 +131,13 @@ final class DrawnMap {
     func sheet(_ order:String) async->String? {
         await withCheckedContinuation { done in engine.sheet(order) { done.resume(returning:$0) } }
     }
+    func engine(_ id:String,german:Bool) async->[EngineDrawing.Row]? {
+        await withCheckedContinuation { done in engine.engine("{\"id\":\"\(id)\",\"german\":\(german)}") { done.resume(returning:$0) } }
+    }
+    func engineFrame(_ order:String) async->EngineFrame? {
+        await withCheckedContinuation { done in engine.engineFrame(order) { done.resume(returning:$0) } }
+    }
+    func engineRest() {engine.engineRest()}
     func closeCard() {if card != nil {card=nil;engine.closeCard()}}
     func pick(_ found:@escaping @MainActor @Sendable (Bool)->Void) {
         engine.pick { hit in Task { @MainActor in found(hit) } }

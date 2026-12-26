@@ -204,6 +204,7 @@ export {war} from './wars.js'
 export {technology} from './civilisations.js'
 export {sheet,shipWords} from './sheet.js'
 export {act as moonAct,arrived,frame as moonFrame,moon,moonRest} from './moon.js'
+export {engine,engineFrame,engineRest} from './engines.js'
 export {zeppelins,zeppelinsAct,zeppelinsFrame,zeppelinsRest} from './zeppelins.js'
 
 // The buttons and keys of the maps -----------------------------------------------------------------

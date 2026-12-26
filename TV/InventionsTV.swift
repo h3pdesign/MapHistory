@@ -6,6 +6,8 @@ struct InventionStart: Hashable {
     var person:String?
     /// The event of a machine among the specials.
     var event:Int?
+    /// One of the engines that run.
+    var engine:String?
 }
 /// How an invention works and, for major ones, what followed.
 enum InventionDetails {
@@ -101,12 +103,12 @@ struct DrawingData: Decodable, Sendable {
     struct Subject:Decodable,Sendable,Identifiable {let id:String;let name:[String]}
     struct Period:Decodable,Sendable {let from,to:Int?;let name:[String]}
     struct Item:Identifiable,Sendable {
-        enum What:Sendable {case invention(Event),person(InventorData.Person),fair(InventorData.Fair,Event),machine(DrawingData.Machine,Event,area:String)}
+        enum What:Sendable {case invention(Event),person(InventorData.Person),fair(InventorData.Fair,Event),engine(EngineData.Engine,Event),machine(DrawingData.Machine,Event,area:String)}
         let what:What
         let subject,words:String
-        var id:String {switch what {case .invention(let e): "invention \(e.id)";case .person(let p): "inventor "+p.id;case .fair(_,let e): "fair \(e.id)";case .machine(_,let e,_): "machine \(e.id)"}}
-        var name:[String] {switch what {case .invention(let e): e.title;case .person(let p): p.name;case .fair(let f,_): f.name;case .machine(let m,_,_): m.name}}
-        var event:Event? {switch what {case .invention(let e),.fair(_,let e),.machine(_,let e,_): e;case .person: nil}}
+        var id:String {switch what {case .invention(let e): "invention \(e.id)";case .person(let p): "inventor "+p.id;case .fair(_,let e): "fair \(e.id)";case .engine(let e,_): "engine "+e.id;case .machine(_,let e,_): "machine \(e.id)"}}
+        var name:[String] {switch what {case .invention(let e): e.title;case .person(let p): p.name;case .fair(let f,_): f.name;case .engine(let e,_): e.name;case .machine(let m,_,_): m.name}}
+        var event:Event? {switch what {case .invention(let e),.fair(_,let e),.engine(_,let e),.machine(_,let e,_): e;case .person: nil}}
     }
     /// The walls in their order. A further one needs an entry here, its items in `read` and a page.
     static let kinds:[(id:String,name:[String],count:[String])]=[
@@ -114,6 +116,9 @@ struct DrawingData: Decodable, Sendable {
         ("inventors",["Inventors","Erfinder"],["inventors and industrialists","Erfinder und Industrielle"]),
         ("fairs",["World’s fairs","Weltausstellungen"],["world’s fairs","Weltausstellungen"]),
         ("specials",["Steam, diesel, rockets","Dampf, Diesel, Raketen"],["machines","Maschinen"])]
+    /// Name and introduction above some of the specials. The engines that run come first.
+    struct Head:Sendable {let id:String;let name,text:[String]}
+    private nonisolated static let heads=(EngineData.shared.map { [Head(id:"running",name:$0.name,text:$0.text)] } ?? [])+(DrawingData.shared?.specials ?? []).map { Head(id:$0.id,name:$0.name,text:$0.text) }
     private struct File:Decodable,Sendable {
         struct Row:Decodable,Sendable {let id:Int;let subject,words:String}
         let subjects:[Subject],periods:[Period],items:[Row]
@@ -127,9 +132,9 @@ struct DrawingData: Decodable, Sendable {
     var counts:[String:Int] {wall.counts}
     private(set) var found:[Item]=[]
     /// The specials stand one below the other, each with its name and introduction. Other walls have a single group without one.
-    var groups:[(head:DrawingData.Special?,items:[Item])] {
-        guard kind=="specials",let specials=DrawingData.shared?.specials else {return [(nil,found)]}
-        return specials.map { s in (s,found.filter { $0.subject==s.id }) }.filter { !$0.1.isEmpty }
+    var groups:[(head:Head?,items:[Item])] {
+        guard kind=="specials" else {return [(nil,found)]}
+        return Self.heads.map { s in (s,found.filter { $0.subject==s.id }) }.filter { !$0.1.isEmpty }
     }
     var kind="inventions" {didSet {if kind != oldValue {enter()}}}
     var period:Int? {didSet {filter()}}
@@ -147,7 +152,8 @@ struct DrawingData: Decodable, Sendable {
         kind=start.kind
         enter()
         if let person=start.person {current=wall.items.first { $0.id=="inventor "+person }}
-        if let event=start.event {current=wall.items.first { $0.event?.id==event }}
+        if let event=start.event {current=wall.items.first { $0.event?.id==event && $0.subject != "running" }}
+        if let engine=start.engine {current=wall.items.first { $0.id=="engine "+engine }}
     }
     nonisolated private static func read()->([String:Wall],[Int:Event]) {
         let events=Dictionary(uniqueKeysWithValues:((try? Archive.events()) ?? []).map { ($0.id,$0) })
@@ -172,7 +178,9 @@ struct DrawingData: Decodable, Sendable {
             }))
         }
         if let specials=DrawingData.shared?.specials {
-            add("specials",Wall(subjects:specials.map { Subject(id:$0.id,name:$0.name) },items:specials.flatMap { s in
+            add("specials",Wall(subjects:heads.map { Subject(id:$0.id,name:$0.name) },items:(EngineData.shared?.engines ?? []).compactMap { e in
+                events[e.event].map { Item(what:.engine(e,$0),subject:"running",words:$0.terms+" "+Archive.normalize((e.name+e.kind+[e.words]).joined(separator:" "))) }
+            }+specials.flatMap { s in
                 s.machines.compactMap { m in
                     events[m.event].map { Item(what:.machine(m,$0,area:s.area),subject:s.id,words:$0.terms+" "+Archive.normalize((s.name+m.name+m.text).joined(separator:" "))) }
                 }
@@ -212,6 +220,11 @@ struct DrawingData: Decodable, Sendable {
         current=before?.item
     }
     func event(_ id:Int)->Event? {events[id]}
+    /// The special with the drawing of an engine.
+    func drawing(of engine:EngineData.Engine)->String? {
+        guard let file=engine.drawing else {return nil}
+        return walls["specials"]?.items.first { if case .machine(let m,_,_)=$0.what {m.drawing.file==file} else {false} }?.id
+    }
     func person(_ id:String)->InventorData.Person? {
         for case .person(let p) in (walls["inventors"]?.items ?? []).map(\.what) where p.id==id {return p}
         return nil
@@ -236,7 +249,12 @@ struct InventionsTV: View {
         ZStack {
             // The wall stays below an open item, so that it stands where it was.
             overview.opacity(wall.current==nil ? 1:0).disabled(wall.current != nil).accessibilityHidden(wall.current != nil)
-            if let item=wall.current {InventionPage(item:item,wall:wall,tr:tr,show:show,person:person)}
+            if let item=wall.current {
+                if case .engine(let engine,let event)=item.what {
+                    EngineTV(engine:engine,last:wall.last.map { tr($0.name) } ?? tr("Overview","Übersicht"),back:{ wall.back() },invention:{ if !wall.follow(event) {show(event,nil)} },
+                             drawing:wall.drawing(of:engine).map { id in { _=wall.follow(id) } },map:{ show(event,nil) }).id(engine.id)
+                }else {InventionPage(item:item,wall:wall,tr:tr,show:show,person:person)}
+            }
         }
         .foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
         .onExitCommand(perform:wall.current==nil ? nil:{ wall.back() })
@@ -343,6 +361,9 @@ private struct InventionTile: View {
             case .fair(let fair,let event):
                 Color.tint.aspectRatio(1.4,contentMode:.fit).overlay {if let file=fair.file {DrawingImage(file:file,size:560,ground:.tint)}}.clipShape(RoundedRectangle(cornerRadius:10))
                 words(fair.visits(tr) ?? tr(event.place))
+            case .engine(let engine,let event):
+                DrawingImage(file:engine.picture,size:480).aspectRatio(1.3,contentMode:.fit)
+                words(event.date(tr)+" · "+tr(engine.kind))
             case .machine(let machine,let event,_):
                 DrawingImage(file:machine.drawing.file,size:480).aspectRatio(1.3,contentMode:.fit)
                 words(event.date(tr)+" · "+tr(event.place))
@@ -394,6 +415,7 @@ private struct InventionPage: View {
                         case .invention(let event): about(event)
                         case .person(let person): life(person)
                         case .fair(let fair,let event): about(event,fair)
+                        case .engine: EmptyView()
                         case .machine(let machine,let event,_): explain(machine,event)
                         }
                     }.padding(14)
@@ -450,11 +472,15 @@ private struct InventionPage: View {
                 if let person {Button(tr("About the person","Zur Person")) {_=wall.follow("inventor "+person.id)}.buttonStyle(.tv).accessibilityIdentifier("aboutPerson")}
             }
         }
+        if let engine=EngineData.shared?.engines.first(where:{ $0.drawing==machine.drawing.file }) {run(engine)}
         parts(machine.drawing)
         Text(tr(event.title)).font(.story(34)).padding(.top,16).fixedSize(horizontal:false,vertical:true)
         story(event)
     }
     private func heading(_ text:String)->some View {Text(text).font(.caption24).padding(.top,10)}
+    private func run(_ engine:EngineData.Engine)->some View {
+        Button {_=wall.follow("engine "+engine.id)} label: {Label(tr("See the engine at work","Die Maschine in Bewegung sehen"),systemImage:"play.circle")}.buttonStyle(.tv).accessibilityIdentifier("runEngine")
+    }
     @ViewBuilder private var picture:some View {
         switch item.what {
         case .invention(let event):
@@ -478,6 +504,7 @@ private struct InventionPage: View {
                 large(file,tr("Picture: ","Bild: ")+tr(fair.name))
                 small(credit.credit(tr))
             }
+        case .engine: EmptyView()
         case .machine(let machine,_,_): technical(machine.drawing)
         }
     }
@@ -499,6 +526,7 @@ private struct InventionPage: View {
             Text(tr(text)).font(.system(size:29)).lineSpacing(6).fixedSize(horizontal:false,vertical:true)
         }
         small([event.source,URL(string:event.url)?.host()?.replacing(/^www\./,with:"") ?? ""].filter { !$0.isEmpty }.joined(separator:" · "))
+        if let engine=EngineData.of(event:event.id) {if case .machine=item.what {} else {run(engine)}}
         plates(DrawingData.plates(of:event.id))
         if DrawingData.holds(event),item.id != "machine \(event.id)" {
             Button {_=wall.follow("machine \(event.id)")} label: {Label(tr("Technical drawing","Technische Zeichnung"),systemImage:"compass.drawing")}.buttonStyle(.tv).accessibilityIdentifier("machine")
