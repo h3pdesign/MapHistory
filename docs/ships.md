@@ -2,9 +2,20 @@
 
 The [ships register](https://h3pdesign.github.io/MapHistory/#ships) shows every ship of the expeditions, the sea battles, the hunt for the Bismarck, and the famous ocean liners, as a coloured model on a stand. A page per ship gives its facts, its story, its voyages and battles, its sources and a note on how sure the look is. Links: `#ships?ship=victory-1795` for one ship, `#ships?period=discovery&type=sail&country=spain&stories&q=columbus` for a filtered wall, `#ships?special=<id>` for a special.
 
+The wall shows the ships in groups with one row of the best known ones each. `order` in the link chooses the order: `kind` (the usual one), `country`, `period`, `year`, `name` or `length`. Without a filter for one type or country, the first three show groups. Ships without a known length stand last in the order by length.
+
+## All models
+
+[The overview](https://h3pdesign.github.io/MapHistory/#models) shows everything the atlas has as a model: the ships, the ships in full detail, aircraft, airships, rockets, spacecraft and rovers, the machines of the steam, diesel and rocket pages, the cities and the battles in 3D. Each tile leads to the place where the model is at home. Links: `#models?kind=airships`, `#models?order=year` or `name`, `#models?q=midway`.
+
+- [modelList.js](../src/modelList.js) reads the data of the galleries, so a new ship, airship, mission, machine or battle appears by itself. Rockets, spacecraft, aircraft of the sea battles and cities have their names in [modelsData.js](../src/modelsData.js). `src/models.test.js` fails when one is missing.
+- `node scripts/model-pictures.mjs` draws the pictures no other gallery has, into `public/models`.
+- The year of an aircraft of the sea battles is that of its battle, the year of a rocket or spacecraft that of its first flight in this atlas.
+- The machines are drawings, not models in 3D. Three landers without a model of their own share one, and its tile says so.
+
 ## Contents and limits
 
-- 3,608 entries. 109 of them are types: ships whose name is not known, or that go by their captain or city in the battles, share one page for each type and navy.
+- 3,609 entries. 109 of them are types: ships whose name is not known, or that go by their captain or city in the battles, share one page for each type and navy.
 - A ship that fought in several battles has one page. Same name, same navy and a similar number of guns within 30 years count as the same ship, unless she was lost before. Known exceptions stand in [ships.txt](../data/ships.txt) in the lines with `!`. Other mistakes of this kind are possible, above all in the 17th century.
 - About 150 ships have a story written for the register. The others show what the battle says about them and a text on their type.
 - Launch year, yard and some sizes of 302 ships of the battles come from [Wikidata](https://www.wikidata.org/) (CC0) in [ship-facts.txt](../data/ship-facts.txt). Only ships with one entry that fits name, navy and time were taken. Each page links its entry. The other facts of a battle come from the sources of [that battle](battles.md).
@@ -127,6 +138,15 @@ A ship has a folder there with four files:
 - `sink` gives the depth of a keel that lies deeper aft, `ownRig` replaces single ropes, `deadwood` and `rudder.own` replace those parts, `flat` marks a band that is only paint.
 - Not certain: top of the fore mast (in the fold of the book), colours (from black and white photographs), form of the windmill, places of the small boats, contents of the rooms, flag with or without the mark of the union.
 
+### Vasa
+
+- Measured on the survey drawings of the raised ship printed in a [thesis of 2014](https://www.diva-portal.org/smash/get/diva2:757931/FULLTEXT01.pdf) (pages 62 to 67): lengthwise section, plan of the hold, main section of 1962, twelve sections of the hold. Rig after [Sam Svensson](https://digitaltmuseum.se/011024643967/ritning). They are linked, not copied.
+- Unit is the Swedish foot of 0.2969 m, x runs from the sternpost. The scan is stretched in height by about 4.6 percent, so both directions have a scale of their own.
+- Two states: ready for sea in August 1628, and the brown ship of the museum with lower masts only.
+- [carving.js](../src/shipyard/vasa/carving.js) draws lions, warriors, galleries and the stern, after photographs of the painted model. `round` on a battery gives round ports, `metal` guns of bronze, `tones` the colours of the body plan.
+- She sailed no journey and fought no battle of the atlas, so her entry in ships.txt names the year 1628 itself.
+- Not certain: shape above the hold away from the main section, ports in the middle of the ship, upper masts, shades, use of the rooms in hold and orlop, gratings, flags.
+
 ## The Bismarck
 
 [The special](https://h3pdesign.github.io/MapHistory/#ships?special=bismarck) shows side view (grey or with the Baltic stripes), lengthwise section, a cross-section at any frame, the superstructure deck by deck, the deck from above, the armour and turret Anton with shells, plane, propeller and rudder.
@@ -147,14 +167,20 @@ A ship has a folder there with four files:
 - Left out: the armoured cruiser Cochrane and the cruiser Cassandra, lost after the Armistice; the American Memphis and Milwaukee, lost before the country entered the war; the unfinished Seydlitz, Graf Zeppelin, Petropavlovsk and Ulpio Traiano; fast minelayers. Krivosheev lists the Russian Ryurik as lost, but she was only damaged.
 - Dates are those of the sinking. Sources differ by a day where a ship sank after midnight.
 - Other navies: Italy, Austria-Hungary and Turkey in the First World War, Italy until the armistice of 1943 and the Netherlands in the Second. Losses to partisans, at anchor under German control and of other countries are not listed.
-- Attackers and places that the lists of losses do not give follow common knowledge and were not checked one by one.
+- Attackers and places that the lists of losses do not give follow common knowledge. Checked against a second source: the French large ships of 1914–1918, one by one, and the numbers of British capital ships and cruisers of 1939–1945 sunk by each enemy (both naval-history.net). The others were not checked one by one.
 
 **First World War.** Losses follow Brassey's Naval Annual 1919, the pages of naval-history.net and Krivosheev's table 54. Strength in August 1914 comes from one article of 1914-1918-online for all six navies; its Russian numbers are lower than others. British destroyers lost are the 62 destroyers and 3 leaders named in the Naval Annual, submarines the 54 named there, seven of them blown up at Helsingfors. German destroyers lost are 69 destroyers and 53 torpedo boats.
 
-**Second World War.** Losses follow Roskill (Britain, Germany, Italy), JANAC (Japan), Admiral King (United States), Krivosheev's table 191 (Soviet Union). naval-history.net counts 278 British ships; its 10 carriers include the Nabob and the Thane, damaged beyond repair, and its 34 cruisers two fast minelayers more than the list. German destroyers and torpedo boats are counted from the ship register up to 8 May 1945, with two captured destroyers. Japanese destroyers include 16 old ones. French destroyers and submarines add the ships scuttled at Toulon (NavWeaps) to those lost on other days (uboat.net) and are a minimum.
+**Second World War.** Losses follow Roskill (Britain, Germany, Italy), JANAC (Japan), Admiral King (United States), Krivosheev's table 191 (Soviet Union). naval-history.net counts 278 British ships; its 10 carriers include the Nabob and the Thane, damaged beyond repair, and its 34 cruisers two fast minelayers more than the list. German destroyers and torpedo boats are counted from the ship register up to 8 May 1945, with two captured destroyers. Japanese destroyers include 16 old ones. French destroyers and submarines add the ships scuttled at Toulon (NavWeaps) to those lost on other days (uboat.net), with the Free French Léopard, La Combattante and Narval, and are a minimum: ships captured by the enemy are missing.
 
 **Who sank the U-boats.** Roskill's appendix Y, table IV: ships, aircraft, submarines and bombing raids, British and American counted apart. Boats sunk together, by mines, in accidents or for unknown reasons stand in the last group.
 
-**The dead.** Each number says what it counts. No total that we could cite was found for the French navy in either war, the German navy of 1939–1945 and the Japanese navy of 1914–1918. The page then gives a part and calls it a minimum: seven French ships of the First World War, Mers el-Kébir, the men of the U-boats, and for Japan Tsingtao (295), the Mediterranean (78), the Tsukuba (305) and the Kawachi (500). The Soviet number includes the missing and captured.
+**The dead.** The dead are kept apart from the missing and captured wherever a source does so. Each number says what it counts, and they are not all counted alike.
+
+- France 1914–1918: the navy ministry's count in Huber, Journal de la Société statistique de Paris 1920, in its corrected form of 10,515, of which 5,521 dead and 4,994 missing.
+- Germany 1939–1945: 65,029 dead and 105,256 missing or captured up to 30 April 1945, after Hartmut Nöldeke (Schiff und Zeit 43), as quoted by the Forum Marinearchiv; the months from January 1945 are estimates. Fritz Hahn gives 60,029 dead and 100,256 missing up to the end of 1944. The article itself was not seen.
+- Japan, December 1941 to 1945: 319,077 from the navy's history. The government's statistics have 414,879 for 1942–1948, with the missing and civilian employees.
+- France 1939–1945 is a minimum of three parts that do not overlap: Mers el-Kébir (1,297; other counts 1,247 to 1,300), the Free French navy up to August 1943 (567) and ten ships off Casablanca and Oran in November 1942 (323: Jean Bart 22, Sibylle 41, Sidi Ferruch 69, Conquérant 56, Tonnant 8, Psyché 10, Oréade 5, Amphitrite 3, Argonaute 43, Actéon 66). The source of the last part warns that such counts contradict each other. Dunkirk, Dakar, Syria, the other ships of 1942 and the years after 1943 are missing.
+- Japan 1914–1918 is a minimum: Tsingtao (295), the Mediterranean (78), the Tsukuba (305) and the Kawachi (500). No total for the navy was found, also not in the Japanese government's statistics.
 
 **Battles.** A choice, not a count of all victories. Who won Jutland and the Coral Sea is open, so both have no winner.

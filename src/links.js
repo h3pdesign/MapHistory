@@ -1,12 +1,12 @@
 import {battles} from './battles/index.js'
 
-export const links={start:'#start',history:'#history',expeditions:'#forster',battles:'#battles',maps:'#maps',research:'#research',questions:'#questions',genealogy:'#genealogy',art:'#art',music:'#music',weimar:'#history?area=ŵ',historians:'#history?area=ģ',enlightenment:'#history?area=ą',inventions:'#history?inventions',ships:'#ships',orders:'#history?area=ú',moon:'#moon',zeppelins:'#zeppelins',liners:'#history?area=ł',raids:'#history?area=ĉ',worldwars:'#worldwars',navies:'#navies'}
+export const links={start:'#start',history:'#history',expeditions:'#forster',battles:'#battles',maps:'#maps',research:'#research',questions:'#questions',genealogy:'#genealogy',art:'#art',music:'#music',weimar:'#history?area=ŵ',historians:'#history?area=ģ',enlightenment:'#history?area=ą',inventions:'#history?inventions',ships:'#ships',models:'#models',orders:'#history?area=ú',moon:'#moon',zeppelins:'#zeppelins',liners:'#history?area=ł',raids:'#history?area=ĉ',worldwars:'#worldwars',navies:'#navies'}
 /** Opens a link of the app, also one that is in the address already. src/main.js follows it. */
 export function openLink(hash){
   dispatchEvent(new CustomEvent('openlink',{detail:hash}))
 }
 // Cities of src/plans.js that a link such as #rome-3d opens in 3D.
-const reliefs=['rome','athens']
+const reliefs=['rome','athens','paris']
 export const cityOf=hash=>reliefs.find(id=>hash.slice(1)===id+'-3d')
 /** Section that a link such as #jena-3d or #research?region=aarhus belongs to. */
 export function sectionOf(hash){

@@ -1,0 +1,113 @@
+# What the 3D view of Paris shows beyond its plan (paris.txt), for the years 1610 to 1789. scripts/cityhouses.py reads it.
+# Lines are those of a plan (see scripts/plans.py); rank 9 means painted ground without a body. Three kinds are only used here:
+#   S  streets along which houses stand
+#   Z  ground that filled with houses between its first and last year. The rank counts how dense it is, from 0 to 9;
+#      a German text "roads" means houses only along the roads that led out of the city
+#   T  rows of trees along a line; the English text holds their distances from it in metres, or "grove"
+# Placed by hand after the plans of the time, to about 30 metres, unless the shape names a building of today.
+
+# Where houses stand
+Z|9|1500|1560||intra muros||poly:2.33300,48.86120 2.33552,48.86322 2.34145,48.86585 2.34418,48.86690 2.35247,48.86939 2.35542,48.86905 2.36332,48.86738 2.36733,48.86068 2.36850,48.85583 2.36850,48.85310 2.36225,48.85107 2.36143,48.85083 2.35604,48.84962 2.35271,48.84748 2.35056,48.84594 2.34917,48.84500 2.34537,48.84488 2.34297,48.84611 2.34085,48.84733 2.34051,48.85210 2.33839,48.85366 2.33776,48.85528 2.33680,48.85780
+Z|8|1560|1680||Saint-Honoré, Richelieu||poly:2.33300,48.86120 2.33552,48.86322 2.34145,48.86585 2.34418,48.86690 2.35247,48.86939 2.34791,48.87068 2.34307,48.87120 2.34002,48.87150 2.33100,48.87020 2.32560,48.86890 2.32450,48.86640 2.33000,48.86480
+Z|8|1500|1650||Saint-Germain||poly:2.34085,48.84733 2.34051,48.85210 2.33839,48.85366 2.33776,48.85528 2.33680,48.85780 2.32700,48.86010 2.32500,48.85500 2.32750,48.85120 2.33250,48.84870 2.33800,48.84900
+Z|7|1500|1670||Saint-Marcel, Saint-Victor||poly:2.35604,48.84962 2.35271,48.84748 2.35056,48.84594 2.34917,48.84500 2.34700,48.84300 2.34750,48.84050 2.34900,48.83800 2.35150,48.83650 2.35450,48.83800 2.35400,48.84150 2.35500,48.84350 2.35850,48.84800
+Z|6|1500|1680||Saint-Jacques||poly:2.34537,48.84488 2.34297,48.84611 2.34085,48.84733 2.33950,48.84450 2.34000,48.84050 2.34350,48.84050 2.34700,48.84300
+Z|7|1640|1700||Île Saint-Louis||poly:2.35230,48.85290 2.35550,48.85290 2.36060,48.85080 2.35930,48.85000 2.35300,48.85170
+Z|6|1620|1750||Faubourg Saint-Germain||poly:2.32700,48.86010 2.32500,48.85500 2.32750,48.85120 2.31950,48.85250 2.31550,48.85600 2.31750,48.86100 2.32200,48.86130
+Z|6|1600|1750||Vaugirard, Sèvres||poly:2.32750,48.85120 2.33250,48.84870 2.33800,48.84900 2.33750,48.84730 2.33000,48.84550 2.32150,48.84900 2.31950,48.85250
+Z|6|1600|1770||Faubourgs in the north||poly:2.32560,48.86890 2.33100,48.87060 2.34002,48.87200 2.34791,48.87100 2.35261,48.86968 2.36332,48.86760 2.36900,48.86900 2.36400,48.87250 2.35900,48.87600 2.35350,48.87700 2.34800,48.87600 2.34000,48.87450 2.33000,48.87300 2.32000,48.87050
+Z|5|1750|1800||Chaussée d'Antin||poly:2.32000,48.87050 2.33000,48.87300 2.34000,48.87450 2.33900,48.87800 2.33000,48.87650 2.31500,48.87350 2.30900,48.87150 2.31800,48.86950
+Z|6|1560|1740||Faubourg Saint-Antoine||poly:2.36950,48.85400 2.36950,48.85180 2.37400,48.85000 2.38300,48.84800 2.38900,48.84750 2.38700,48.85100 2.38000,48.85450 2.37500,48.85550
+Z|5|1500|1740||Radial roads|roads|poly:2.29500,48.84000 2.30500,48.87300 2.33500,48.88300 2.35900,48.88300 2.38000,48.87200 2.39200,48.86000 2.39500,48.84700 2.38500,48.84000 2.36500,48.83300 2.34000,48.83000 2.31500,48.83800
+Z|6|1500|1789||Montmartre||poly:2.33950,48.88560 2.34250,48.88540 2.34300,48.88760 2.33950,48.88760
+Z|5|1500|1789||Chaillot||poly:2.29100,48.86600 2.29700,48.86450 2.29850,48.86750 2.29300,48.86950
+Z|5|1500|1789||Passy||poly:2.27600,48.85850 2.28300,48.85700 2.28400,48.85950 2.27700,48.86050
+Z|5|1500|1789||Vaugirard||poly:2.29500,48.83900 2.30300,48.84100 2.30200,48.84350 2.29400,48.84150
+Z|5|1500|1789||Belleville||poly:2.38200,48.87000 2.39300,48.87250 2.39250,48.87450 2.38150,48.87250
+Z|5|1500|1789||La Chapelle||poly:2.35780,48.88500 2.36080,48.88500 2.36100,48.89050 2.35800,48.89050
+Z|5|1500|1789||La Villette||poly:2.37100,48.88500 2.37700,48.88750 2.37600,48.88950 2.37000,48.88700
+Z|5|1500|1789||Charonne||poly:2.39800,48.85500 2.40300,48.85550 2.40300,48.85800 2.39800,48.85750
+Z|4|1500|1789||Bercy||poly:2.37800,48.83900 2.38800,48.83450 2.38950,48.83650 2.38000,48.84100
+Z|5|1500|1789||Gentilly||poly:2.34200,48.81700 2.34700,48.81700 2.34700,48.82100 2.34200,48.82100
+
+# Streets within today's net that are older than the great boulevards of the 19th century
+S||1500|||-||net:2.31300,48.86300 2.32300,48.87000 2.33004,48.87027 2.34002,48.87192 2.34791,48.87068 2.35261,48.86968 2.36332,48.86738 2.36850,48.86000 2.37000,48.85300 2.36800,48.85000 2.36300,48.85000 2.35800,48.84750 2.35600,48.84200 2.35500,48.83750 2.35100,48.83600 2.34600,48.83950 2.33950,48.84000 2.33700,48.84730 2.33000,48.84550 2.32150,48.84900 2.31300,48.85500!Rue de Rivoli;Boulevard Saint-Germain;Rue de Turbigo;Rue Réaumur;Boulevard de Sébastopol;Rue Monge;Rue Rambuteau;Boulevard Saint-Michel;Souterrain Grande Boucle (Voie BCL);Rue des Écoles;Quai François Mitterrand;Boulevard Raspail;Rue Étienne Marcel;Boulevard Henri IV;Rue du Cardinal Lemoine;Rue du Quatre Septembre;Rue Claude Bernard;Rue Berger;Rue du Louvre;Souterrain Sortie Hôtel de Ville (Voie S2);Avenue de l'Opéra;Rue Gay-Lussac;Avenue Victoria;Rue de Rennes;Quai Saint-Bernard;Port Saint-Bernard;Rue Beaubourg;Quai Henri IV;Rue d'Ulm;Boulevard Morland;Rue du Caire;Rue du Pont Neuf;Quai Aimé Césaire;Rue du Mont Thabor;Boulevard de la Bastille;Boulevard Bourdon;Rue Linné;Boulevard de Strasbourg;Rue Madame;Rue Dupetit-Thouars;Rue du Colonel Driant;Port de la Tournelle;Pont de Sully;Rue de l'Abbé de l'Épée;Rue Soufflot;Rue de Valois;Rue Racine;Place de la Bourse;Rue Jussieu;Avenue du Général Lemonnier;Rue Danielle Casanova;Rue Clovis;Rue de Palestro;Rue Daunou;Rue de Lyon;Rue du Renard;Rue Pierre Lescot;Rue Lagrange;Rue des Pyramides;Passage de l'Industrie;Rue Pierre et Marie Curie;Rue du Château d'Eau;Rue Rataud;Rue Perrée;Rue de la Banque;Rue d'Uzès;Rue Pernelle;Rue de la Paix;Rue Crillon;Rue Larrey;Rue de Lobau;Rue Biscornet;Rue de Viarmes;Rue Danton;Rue Vauquelin;Aire Livraison Nord;Rue Bachaumont;Rue des Capucines;Place Edmond Rostand;Quai Saint-Michel;Rue de Gramont;Boulevard Richard-Lenoir;Rue du Pont Louis-Philippe;Rue de l'Abbaye;Rue de Choiseul;Rue des Feuillantines;Rue Royer-Collard;Boulevard du Palais;Rue d'Antin;Rue de la Cité;Rue Dante;Rue Mandar;Rue de Sully;Place André Malraux;Rue Bouchardon;Rue Auguste Comte;Rue de la Michodière;Rue d'Alexandrie;Rue de Schomberg;Rue Malher;Rue Mornay;Rue des Halles;Rue Lacuée;Rue Neuve Saint-Pierre;Rue des Beaux-Arts;Rue Favart;Rue de Médicis;Rue Érasme;Rue de Hanovre;Rue de Lutèce;Rue Eugène Spuller;Rue de Navarre;Rue de Mirbel;Rue Clotilde;Rue Clément;Rue Ortolan;Rue d'Arcole;Rue de Castiglione;Sortie Turbigo (Voie S1);Quai de l'Archevêché;Cité Riverin;Rue de l'Odéon;Rue Lobineau;Rue Chomel;Rue de Mondovi;Rue Coëtlogon;Rue Brantôme;Rue Monsigny;Rue de Metz;Rue Montgolfier;Allée Elsa Triolet;Rue Champollion;Rue Agrippa d'Aubigné;Rue Rameau;Rue Jules César;Rue Henri Barbusse;Rue Conté;Rue Volney;Rue Pierre Nicole;Rue des Arènes;Pont d'Arcole;Avenue des Gobelins;Rue Vaucanson;Rue Pestalozzi;Place Monge;Place de l'Opéra;Rue Guy de la Brosse;Rue Jean Calvin;Rue des Forges;Rue de Bazeilles;Rue d'Alger;Rue Taylor;Rue Louis Thuillier;Rue de Port Mahon;Pont Louis-Philippe;Rue Léon Cladel;Rue Le Goff;Rue Salomon de Caus;Rue du 29 Juillet;Rue Papin;Rue Commines;Rue Marsollier;Rue Dalayrac;Rue des Chantiers;Rue Pascal;Rue Casimir Delavigne;Rue Bailly;Rue Caffarelli;Pont Saint-Louis;Rue Antoine Dubois;Rue de Franche-Comté;Rue Velpeau;Rue Perronet;Rue Cochin;Rue Jacques Callot;Place de la République;Accès Turbigo (Voie A1);Rue Guynemer;Rue Cunin Gridaine;Rue Chérubini;Impasse Royer-Collard;Rue Gabriel Vicaire;Rue Corneille;Rue Paul Dubois;Rue de Mulhouse;Rue Jean du Bellay;Rue Bernard de Clairvaux;Entrée Rue des Halles (Voie A2);Rue du Père Teilhard de Chardin;Rue de Brissac;Rue Crébillon;Rue Bassompierre;Rue Dupuytren;Rue Caroline et William Herschel;Rue Édouard Quénu;Rue des Colonnes;Quai de la Corse - Pasquale Paoli;Rue de Lille
+S||1500|||-||net:2.36950,48.85400 2.36950,48.85180 2.37400,48.85000 2.38300,48.84800 2.38900,48.84750 2.38700,48.85100 2.38000,48.85450 2.37500,48.85550!Avenue Ledru-Rollin;Avenue Daumesnil;Boulevard Diderot;Rue Faidherbe;Rue Chanzy;Rue Crozatier;Boulevard de la Bastille;Rue de Lyon;Boulevard Richard-Lenoir;Rue Abel;Rue Hector Malot;Rue Jules César;Rue Émilio Castelar;Rue Charles Baudelaire;Rue Antoine Vollon;Rue Théophile Roussel;Rue Saint-Bernard;Rue Trousseau;Rue Claude Tillier;Rue Dorian
+# Roads out of the city
+r|3|1500|||-||road:Rue Lecourbe+road:Rue de Clichy+road:Rue Blanche+road:Rue des Martyrs+road:Rue de Belleville+road:Rue de Montreuil+road:Rue de Picpus+road:Rue de Reuilly+road:Rue de Bercy+road:Rue de Ménilmontant+road:Rue Oberkampf+road:Rue de la Roquette+road:Rue de Passy+road:Rue de Chaillot+road:Rue Marx Dormoy+road:Rue de la Chapelle+road:Avenue de Flandre+road:Avenue d'Italie+road:Avenue du Général Leclerc+road:Rue de la Glacière+road:Rue des Poissonniers+road:Rue de la Tombe Issoire+road:Rue du Cherche-Midi+road:Rue d'Alésia@2.3270,48.8290,900
+
+# Water
+h|3|1600|1808|~|-||way:2.36880,48.85240 2.36800,48.84980 2.36620,48.84720,30
+h|3|1500|1843|~|-||way:2.36650,48.84740 2.36225,48.85090,28
+h|3|1500|1773|~|-||way:2.31020,48.86230 2.30300,48.86110 2.29700,48.85960 2.29200,48.85690,26
+
+# Squares
+a|2|1200||~|Place de Grève||rect:2.35100,48.85660,95,60,18
+a|3|1500||~|Parvis||rect:2.34790,48.85352,46,40,26
+a|3|1200||~|Les Halles||rect:2.34640,48.86220,150,60,115
+a|1|1612||~|Place Royale (des Vosges)||rect:2.36549,48.85560,138,138,17
+a|1|1699||~|Place Louis-le-Grand (Vendôme)||rect:2.32944,48.86747,146,136,26
+a|2|1686||~|Place des Victoires||circle:2.34117,48.86574,78
+a|2|1607||~|Place Dauphine||poly:2.34196,48.85676 2.34300,48.85655 2.34283,48.85625
+a|2|1600||~|Place du Carrousel||rect:2.33270,48.86175,120,110,27
+a|1|1763||~|Place Louis XV (de la Concorde)||rect:2.32120,48.86556,250,170,26
+a|3|1500||~|-||rect:2.34850,48.85026,60,40,37
+a|3|1676||~|-||rect:2.31270,48.85870,120,170,0
+b|2|1612||~|Pavilions of the Place Royale|Pavillons der Place Royale|rect:2.36549,48.85560,166,166,17 - rect:2.36549,48.85560,140,140,17
+b|2|1702||~|Hôtels of the Place Vendôme|Hôtels der Place Vendôme|rect:2.32944,48.86747,176,166,26 - rect:2.32944,48.86747,148,138,26 - rect:2.32944,48.86747,230,16,26
+b|3|1607|1874|~|Houses of the Place Dauphine|Häuser der Place Dauphine|way:2.34191,48.85689 2.34310,48.85667,13+way:2.34191,48.85664 2.34292,48.85607,13
+
+# Buildings that the plan leaves out
+x|1|1511|1762|~|Halle of the Foire Saint-Germain|Halle der Foire Saint-Germain|rect:2.33590,48.85205,125,95,97
+b|1|1163|1877|~|Hôtel-Dieu||way:2.34725,48.85345 2.34860,48.85285,24
+b|1|1600||~|Arsenal||way:2.36260,48.85055 2.36420,48.84965 2.36580,48.84850,18+rect:2.36440,48.85060,90,16,140
+b|1|1612|||Hôpital Saint-Louis||rect:2.36790,48.87395,122,122,42 - rect:2.36790,48.87395,98,98,42
+b|2|1658||~|Hospital of the Salpêtrière|Hospital der Salpêtrière|rect:2.36500,48.83850,150,17,154+rect:2.36330,48.83975,120,17,154+rect:2.36560,48.83800,17,70,154+rect:2.36270,48.84010,17,70,154+rect:2.36470,48.83770,130,15,154
+b|2|1650||~|Convent of the Val-de-Grâce|Kloster Val-de-Grâce|rect:2.34230,48.83975,85,72,113 - rect:2.34230,48.83975,59,46,113
+b|1|1627||~|Sorbonne||rect:2.34325,48.84885,110,75,25 - rect:2.34325,48.84885,84,49,25
+t|1|1642|||Chapel of the Sorbonne|Kapelle der Sorbonne|osm:Chapelle Sainte-Ursule
+t|1|1625||~|Port-Royal||rect:2.33860,48.83880,40,18,100
+x|1|1662||~|Gobelins||rect:2.35260,48.83460,90,14,30+rect:2.35190,48.83430,80,14,120
+b|0|1756|||École militaire||at:2.30284,48.85182,9000
+b|2|1500|1789|~|Abbey of Montmartre|Abtei Montmartre|rect:2.34120,48.88530,70,14,95
+b|3|1500|1790|~|Priory of Saint-Martin-des-Champs|Priorat Saint-Martin-des-Champs|rect:2.35560,48.86690,95,80,22 - rect:2.35560,48.86690,69,54,22
+b|3|1500|1792|~|Abbey of Saint-Germain|Abtei Saint-Germain|rect:2.33400,48.85440,80,60,99 - rect:2.33400,48.85440,56,36,99
+b|2|1632|1792|~|Saint-Lazare||rect:2.35510,48.87580,120,60,25 - rect:2.35510,48.87580,94,34,25
+b|2|1645|1789|~|Charterhouse|Kartause|rect:2.33560,48.84270,130,100,5 - rect:2.33560,48.84270,112,82,5
+
+# Gardens
+a|9|1564||~|-||rect:2.32985,48.86325,205,270,116
+o|9|1664||~|-||bed:2.32985,48.86325,170,240,116,3,4
+h|9|1664||~|-||circle:2.32905,48.86345,52
+a|9|1664||~|-||rect:2.32350,48.86520,130,180,116
+h|9|1664||~|-||circle:2.32350,48.86520,62
+T||1564|||grove||rect:2.32660,48.86425,270,220,116 - rect:2.32660,48.86425,290,22,116
+a|9|1625||~|-||rect:2.33725,48.84660,170,110,2
+o|9|1625||~|-||bed:2.33725,48.84660,150,86,2,2,2
+h|9|1625||~|-||circle:2.33725,48.84660,26
+T||1625|||grove||poly:2.33200,48.84750 2.33620,48.84760 2.33620,48.84480 2.33250,48.84560
+T||1625|||grove||poly:2.33830,48.84760 2.33950,48.84740 2.33920,48.84500 2.33830,48.84500
+a|9|1633||~|-||rect:2.33790,48.86500,225,90,26
+o|9|1633||~|-||bed:2.33790,48.86500,200,60,26,2,2
+h|9|1633||~|-||circle:2.33790,48.86500,26
+T||1633|||-38,38||line:2.33735,48.86410 2.33850,48.86590
+o|9|1640||~|-||bed:2.36000,48.84400,420,110,120,6,2
+T||1640|||-70,70||line:2.36300,48.84300 2.35750,48.84490
+o|9|1612||~|-||bed:2.36549,48.85560,96,96,17,2,2
+T||1600|||grove||rect:2.36540,48.84960,150,60,145
+T||1676|||-30,-22,22,30||line:2.31260,48.85500 2.31270,48.85230
+T||1765|||-110,-100,100,110||line:2.30150,48.85320 2.29500,48.85750
+o|9|1500|1789|~|-||bed:2.35750,48.84610,130,90,115,3,2
+o|9|1632|1792|~|-||bed:2.35620,48.87720,260,160,25,4,3
+o|9|1645|1789|~|-||bed:2.33450,48.84180,240,160,5,4,3
+o|9|1667|||-||bed:2.34310,48.83930,150,110,113,3,2
+
+# Rows of trees along the walks. Those of the north were planted from 1670 on, those of the south around 1760
+T||1670|||-13,-6,6,13||road:Boulevard de la Madeleine+road:Boulevard des Capucines+road:Boulevard des Italiens+road:Boulevard Montmartre+road:Boulevard Poissonnière+road:Boulevard de Bonne Nouvelle+road:Boulevard Saint-Martin+road:Boulevard du Temple+road:Boulevard des Filles du Calvaire+road:Boulevard Beaumarchais
+T||1760|||-13,-6,6,13||road:Boulevard du Montparnasse+road:Boulevard des Invalides+road:Boulevard de l'Hôpital
+T||1670|||-30,-18,18,30||line:2.32020,48.86590 2.31010,48.86890
+T||1670|||-14,14||line:2.31900,48.86540 2.31010,48.86890+line:2.31010,48.86890 2.31010,48.86480+line:2.31010,48.86890 2.30550,48.87030
+T||1670|||grove||poly:2.31900,48.86640 2.31100,48.86880 2.31100,48.86960 2.31950,48.86740
+T||1616|||-18,-7,7,18||line:2.32000,48.86440 2.31040,48.86450 2.30180,48.86450
+T||1500|||-6,6||line:2.36820,48.84960 2.36640,48.84760
+T||1706|||-8,8||line:2.30900,48.86200 2.32000,48.86180

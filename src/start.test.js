@@ -5,6 +5,8 @@ import {journeyGroups} from './startJourneys.js'
 import {figures} from '../scripts/orders-figures.mjs'
 import {startFlights} from './startFlights.js'
 import {linerPicture,startLiners} from './startLiners.js'
+import {startCities} from './startCities.js'
+import {cityOf} from './links.js'
 import {startOrders} from './startOrders.js'
 import {startHistorians} from './startHistorians.js'
 import {battles,wars} from './battles/index.js'
@@ -63,5 +65,12 @@ test('the historians of the start page have a portrait and the dates of their pa
     const person=people.find(p=>p[0]===key)
     assert.deepEqual([...person.slice(2,4),...person[11].dates],[en,de,...dates])
     assert(pictures[key],key)
+  }
+})
+test('the 3D cities on the start page open with the years of their view and have a picture',async()=>{
+  for(const [to,image,years,name] of startCities){
+    const id=cityOf(to),city=(await import(`./${id}3d.js`))[id+'3d']
+    assert.deepEqual([years,name],[city.span,city.name],id)
+    await stat(new URL('../public/start/'+image+'.webp',import.meta.url))
   }
 })

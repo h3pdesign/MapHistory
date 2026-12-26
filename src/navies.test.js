@@ -37,7 +37,7 @@ test('fleets, dead, trade and battles are complete and lead to pages that exist'
     assert.deepEqual(war.fleets.map(f=>f.navy),navies)
     assert.deepEqual(war.dead.map(d=>d[0]),navies)
     for(const f of war.fleets)assert.ok(f.strength.length===5&&f.lost.length===5&&[...f.strength,...f.lost].every(Number.isInteger))
-    for(const id of [...war.fleets.flatMap(f=>f.from),...war.dead.map(d=>d[4]),...war.more.map(m=>m[5])])assert.ok(sources[id],id)
+    for(const id of [...war.fleets.flatMap(f=>f.from),...war.dead.flatMap(d=>d[5]),...war.more.map(m=>m[5])])assert.ok(sources[id],id)
     for(const [date,name,winner,losers,text,target] of war.battles){
       assert.ok(name[1]&&text[1],date)
       assert.ok([...navies,'ot',''].includes(winner)&&losers.split(' ').every(id=>[...navies,'ot'].includes(id)),name[0])
