@@ -16,7 +16,7 @@ export function sprites(size=160){
     return {
       picture(kind,name){
         left++
-        const {group,flame}=kind==='rocket'?craft.rocket(name):craft.spacecraft(name)
+        const {group,flame}=kind==='rocket'?craft.rocket(name):kind==='rover'?{group:new T.Group().add(craft.rover(name))}:craft.spacecraft(name)
         if(flame)flame.visible=false
         const box=new T.Box3().setFromObject(group),middle=box.getCenter(new T.Vector3()),long=Math.max(...box.getSize(new T.Vector3()).toArray()),holder=new T.Group()
         group.position.sub(middle)

@@ -1,0 +1,420 @@
+# Data of the page "Civilisations and their technology" (#civilisations). scripts/civilisations.py builds
+# public/civilisations/overview.json from it.
+#
+# civ|id|area of the map|from|to|longitude|latitude|English name|German name|English text|German text
+# place|id|longitude|latitude|English|German          places outside the list from which something came
+# tech|id|icon|English name|German name|English text|German text
+# source|key|name|address                             enc: sci: wh: mt: stand for the start of the address
+# known|technology|earlier civilisation|civilisations  known in the region before this civilisation began
+# civ id|technology|year|origin|English|German|source|event
+#   year     approximate, exact with !; negative is BCE; empty with the origin none
+#   origin   own            arose there, as far as known
+#            from:a,b      came from there
+#            mixed          debated, or a local step built on something from elsewhere
+#            mixed:a,b      the same, with where that came from
+#            none           did without it; the text says what took its place
+#   event    year and the beginning of the English title of an event of the atlas
+# A cell needs a source or an event. What has neither stays out.
+
+civ|mesopotamia|S|-5000|-539|44.4|32.5|Mesopotamia|Mesopotamien|Towns between the Euphrates and the Tigris: Sumer, Akkad, Babylon and Assyria.|Städte zwischen Euphrat und Tigris: Sumer, Akkad, Babylon und Assyrien.
+civ|hittites|u|-1950|-700|34.6|40|Hittites|Hethiter|An empire in Anatolia, ruled from Hattusa, and its successor states.|Ein Reich in Anatolien mit der Hauptstadt Hattusa und seine Nachfolgestaaten.
+civ|phoenicia|H|-1500|-146|35.5|33.6|Phoenicians and Carthage|Phönizier und Karthago|Seafaring towns on the coast of Lebanon, their Canaanite forerunners and their colonies in the west.|Seefahrende Städte an der Küste des Libanon, ihre kanaanäischen Vorläufer und ihre Kolonien im Westen.
+civ|persia|4|-3000|651|52.9|29.9|Persia|Persien|From Elam to the empires of the Achaemenids and Sasanians.|Von Elam bis zu den Reichen der Achämeniden und Sasaniden.
+civ|egypt|E|-5000|-30|31.2|28|Egypt|Ägypten|Farmers on the Nile, the pharaohs and the Ptolemies.|Bauern am Nil, die Pharaonen und die Ptolemäer.
+civ|kush|F|-2500|960|33.7|17|Kush and Aksum|Kusch und Aksum|Kerma, Napata and Meroë on the Nile, and Aksum in the highlands of Ethiopia.|Kerma, Napata und Meroë am Nil und Aksum im Hochland von Äthiopien.
+civ|westafrica|F|-2500|1600|-4|14.5|West Africa|Westafrika|From the stone villages of Dhar Tichitt and the Nok culture to Ghana, Mali and Songhai.|Von den Steindörfern von Dhar Tichitt und der Nok-Kultur bis Ghana, Mali und Songhai.
+civ|minoans|v|-3000|-1100|25.2|35.3|Minoans|Minoer|Palaces and seafarers on Crete and the islands of the Aegean.|Paläste und Seefahrer auf Kreta und den Inseln der Ägäis.
+civ|greece|G|-1600|-30|22.9|38.4|Greece|Griechenland|From Mycenae to the city states and the kingdoms after Alexander.|Von Mykene über die Stadtstaaten bis zu den Reichen nach Alexander.
+civ|rome|R|-753|476|12.5|41.9|Rome|Rom|A town on the Tiber that came to rule the whole Mediterranean.|Eine Stadt am Tiber, die schließlich den ganzen Mittelmeerraum beherrschte.
+civ|europe|D|500|1500|8|50|Medieval Europe|Europa im Mittelalter|The lands north and west of the Alps and Italy, from the end of Rome to the printing press.|Die Länder nördlich und westlich der Alpen und Italien, vom Ende Roms bis zum Buchdruck.
+civ|caliphates|L|622|1258|44.4|34.3|Caliphates|Kalifate|The Islamic world from Spain to Central Asia, with Damascus and then Baghdad as its centre.|Die islamische Welt von Spanien bis Zentralasien mit Damaskus und dann Bagdad als Mittelpunkt.
+civ|india|J|-7000|1700|77|25|India|Indien|From the towns on the Indus to the kingdoms on the Ganges and in the south.|Von den Städten am Indus bis zu den Reichen am Ganges und im Süden.
+civ|china|C|-6000|1839|111|34|China|China|From the villages on the Yellow River and the Yangtze to the emperors.|Von den Dörfern am Gelben Fluss und am Jangtse bis zu den Kaisern.
+civ|korea|o|-3500|1900|127.5|36.5|Korea|Korea|From the first farmers to the kingdoms of Silla, Goryeo and Joseon.|Von den ersten Bauern bis zu den Reichen Silla, Goryeo und Joseon.
+civ|japan|j|-1000|1868|136|35|Japan|Japan|From the first rice fields to the time of the shoguns.|Von den ersten Reisfeldern bis zur Zeit der Shogune.
+civ|khmer|y|-2000|1431|103.9|13.4|Khmer|Khmer|The farmers of the lower Mekong and the empire of Angkor.|Die Bauern am unteren Mekong und das Reich von Angkor.
+civ|mexico|Z|-1600|1521|-98.5|19|Olmecs to Aztecs|Olmeken bis Azteken|The peoples of the Gulf coast and the highlands of Mexico: Olmecs, Zapotecs, Teotihuacan, Aztecs.|Die Völker der Golfküste und des Hochlands von Mexiko: Olmeken, Zapoteken, Teotihuacan, Azteken.
+civ|maya|Y|-2700|1697|-89.6|17.2|Maya|Maya|Kingdoms in the forests of Yucatán, Belize and Guatemala.|Königreiche in den Wäldern von Yucatán, Belize und Guatemala.
+civ|andes|I|-8000|1533|-73|-12.5|Andes|Anden|From Caral and Chavín to the Moche, Wari and the empire of the Inca.|Von Caral und Chavín bis zu den Moche, den Wari und dem Reich der Inka.
+civ|polynesia|ţ|-900|1800|-152|-17|Polynesia|Polynesien|The islands between Tonga, Hawaii, Easter Island and New Zealand.|Die Inseln zwischen Tonga, Hawaii, der Osterinsel und Neuseeland.
+
+place|lydia|28|38.5|Lydia|Lydien
+place|steppe|62|51|The Eurasian steppe|Eurasische Steppe
+place|seasia|121|5|Island South-East Asia|Südostasiatische Inseln
+place|portugal|-9.1|38.7|Portugal|Portugal
+
+tech|farming|Wheat|Farming|Landwirtschaft|People in several parts of the world began to grow plants on their own, each with other crops: wheat and barley, millet and rice, maize, squash, sorghum. From these places farming travelled on with people and seeds.|In mehreren Teilen der Welt begannen Menschen unabhängig voneinander, Pflanzen anzubauen, überall andere: Weizen und Gerste, Hirse und Reis, Mais, Kürbis, Sorghum. Von dort zog die Landwirtschaft mit Menschen und Saatgut weiter.
+tech|bronze|Hammer|Bronze|Bronze|Bronze is copper with a little tin or arsenic, and harder than either. Tin is rare, so bronze needs long trade routes. In the Americas copper and gold came first.|Bronze ist Kupfer mit etwas Zinn oder Arsen und härter als beide. Zinn ist selten, daher braucht Bronze weite Handelswege. In Amerika standen Kupfer und Gold am Anfang.
+tech|iron|Anvil|Iron|Eisen|Iron ore lies almost everywhere, but it takes great heat and much skill to make metal of it. Whether it was smelted independently in India and Africa is still debated.|Eisenerz gibt es fast überall, doch es braucht große Hitze und viel Können, um daraus Metall zu gewinnen. Ob es in Indien und Afrika unabhängig verhüttet wurde, ist noch umstritten.
+tech|writing|PenLine|Writing|Schrift|Writing was invented at least three times from nothing: in Mesopotamia, in China and in Mesoamerica. Egypt may be a fourth. Most other scripts learned from one of these.|Die Schrift wurde mindestens dreimal aus dem Nichts erfunden: in Mesopotamien, in China und in Mesoamerika. Ägypten kommt vielleicht als vierter Ort hinzu. Die meisten anderen Schriften gehen auf eine von diesen zurück.
+tech|numbers|Calculator|Numbers|Zahlen|Our digits come from India, by way of the Islamic world. The Babylonians and the Maya too let the place of a sign decide its value.|Unsere Ziffern stammen aus Indien und kamen über die islamische Welt. Auch bei Babyloniern und Maya entschied die Stelle eines Zeichens über seinen Wert.
+tech|sky|MoonStar|Sky and calendar|Himmel und Kalender|Who sows, sails or holds festivals needs to know the date. Every civilisation here watched the sky, but each made another calendar from it.|Wer sät, segelt oder Feste feiert, muss das Datum kennen. Alle Kulturen hier beobachteten den Himmel, doch jede machte daraus einen eigenen Kalender.
+tech|wheel|CircleDot|Wheel|Rad|The wheel appears almost at the same time in Mesopotamia, on the steppe and in Europe, so its first home is not known. In Mexico people knew it from small figures, but had no animals to pull a cart.|Das Rad taucht fast gleichzeitig in Mesopotamien, in der Steppe und in Europa auf, daher ist sein Ursprung unbekannt. In Mexiko kannte man es von kleinen Figuren, hatte aber keine Zugtiere für einen Wagen.
+tech|building|Landmark|Building|Bauen|The first great buildings of a region. Pyramids and platforms arose in Egypt, Peru and Mexico without any contact, because a heap that narrows towards the top stands best.|Die ersten großen Bauten einer Region. Pyramiden und Plattformen entstanden in Ägypten, Peru und Mexiko ohne Kontakt untereinander, denn ein Bau, der sich nach oben verjüngt, steht am sichersten.
+tech|water|Droplets|Water|Wasser|Canals, dams, wells and drains. Dry lands needed them for their fields, wet ones to hold back the flood and store the rain.|Kanäle, Dämme, Brunnen und Abflüsse. Trockene Länder brauchten sie für die Felder, feuchte gegen das Hochwasser und zum Speichern des Regens.
+tech|seafaring|Ship|Seafaring|Seefahrt|The first boats are older than all these civilisations. The dates here stand for an early find or for a great step such as the sail or the open ocean.|Die ersten Boote sind älter als alle diese Kulturen. Die Daten hier stehen für einen frühen Fund oder einen großen Schritt wie das Segel oder die Fahrt über den offenen Ozean.
+tech|medicine|HeartPulse|Medicine|Medizin|People have always healed. The dates here stand for the first texts, operations or hospitals that we know of.|Geheilt haben Menschen schon immer. Die Daten hier stehen für die ersten Texte, Operationen oder Krankenhäuser, die wir kennen.
+tech|money|Coins|Money|Geld|Weighed silver came long before coins. Coins began in Lydia and Greece, in China and perhaps in India, each in another form. Elsewhere cacao beans, shells or cloth served, or no money at all.|Abgewogenes Silber gab es lange vor den Münzen. Münzen entstanden in Lydien und Griechenland, in China und vielleicht in Indien, jeweils in eigener Form. Anderswo dienten Kakaobohnen, Muscheln oder Stoffe, oder es ging ganz ohne Geld.
+tech|paper|Newspaper|Paper and printing|Papier und Druck|Paper needed more than a thousand years from China to the paper mills of Italy. Printing began in East Asia with carved blocks.|Papier brauchte von China bis zu den Papiermühlen Italiens mehr als tausend Jahre. Der Druck begann in Ostasien mit geschnitzten Holzplatten.
+tech|gunpowder|Bomb|Gunpowder|Schießpulver|Chinese alchemists mixed it first. Within about four hundred years it was known from Korea to England.|Chinesische Alchemisten mischten es zuerst. Nach etwa vierhundert Jahren kannte man es von Korea bis England.
+
+source|early-farming|Gale: Early agriculture and the rise of civilization|enc:science/encyclopedias-almanacs-transcripts-and-maps/early-agriculture-and-rise-civilization
+source|zagros|Starkovich and others: Chogha Golan|sci:the-emergence-of-neolithic-economies-at-chogha-golan-in-the-9lphmxedcyzn
+source|sorghum|Winchell and others: Sorghum in eastern Sudan|sci:integrating-ethnolinguistic-and-archaeobotanical-data-to-9gl3db4w6ako
+source|pearl-millet|Fuller and others: Pearl millet|sci:transition-from-wild-to-domesticated-pearl-millet-pennisetum-51cu3ejmom
+source|plough|Hamerow and others: The spread of the mouldboard plough|sci:the-spread-of-the-mouldboard-plough-draught-cattle-and-o0xsy0m7egj8
+source|watson|Watson: Agricultural innovation in the early Islamic world|sci:agricultural-innovation-in-the-early-islamic-world-the-2exwxzyt0f
+source|china-farming|Stevens and Fuller: The spread of agriculture in eastern Asia|sci:the-spread-of-agriculture-in-eastern-asia-archaeological-4cr8l83so0
+source|rice-korea|Whitman: Northeast Asia and the advent of rice|sci:northeast-asian-linguistic-ecology-and-the-advent-of-rice-tcmflfhrg5
+source|rice|Encyclopedia.com: Rice|enc:plants-and-animals/plants/plants/rice
+source|maize|Piperno and others: Early maize in the Balsas valley|sci:starch-grain-and-phytolith-evidence-for-early-ninth-4bjghsoa19
+source|maize-maya|Kennett and others: Maize as a staple grain|sci:early-isotopic-evidence-for-maize-as-a-staple-grain-in-the-2w9ekl7v9k
+source|squash|Dillehay and others: Peanut, squash and cotton in northern Peru|sci:preceramic-adoption-of-peanut-squash-and-cotton-in-northern-17cdq6zhmd
+source|sweet-potato|Ioannidis and others: Native American gene flow into Polynesia|sci:native-american-gene-flow-into-polynesia-predating-easter-2q7hra4pvf
+source|tonga|Burley and others: First Polynesian settlement|sci:high-precision-u-th-dating-of-first-polynesian-settlement-4v74xp9j36
+source|bronze|World Encyclopedia: Bronze Age|enc:social-sciences-and-law/anthropology-and-archaeology/human-evolution/bronze-age
+source|iran-metal|Pigott: Metal production on the Iranian plateau|sci:the-development-of-metal-production-on-the-iranian-plateau-18lko5nnqa
+source|egypt-metal|Cowell: The composition of Egyptian copper-based metalwork|sci:the-composition-of-egyptian-copper-based-metalwork-4npj1h68tl
+source|kerma|Rademakers and others: Copper at ancient Kerma|sci:copper-at-ancient-kerma-a-diachronic-investigation-of-alloys-3w0h9194
+source|mycenae|World History Encyclopedia: Mycenaean civilization|wh:Mycenaean_Civilization/
+source|indus|World History Encyclopedia: Indus Valley civilization|wh:Indus_Valley_Civilization/
+source|china-bronze|Early bronze technology in China|sci:the-appropriation-of-early-bronze-technology-in-china-8qz17wey5ee0
+source|korea-bronze|The early bronze age around the Yayoi period|sci:lun-wen-chu-qi-qing-tong-qi-mi-sheng-shi-dai-noti-chang-tie-bgptbt203e1d
+source|japan|World History Encyclopedia: Ancient Japan|wh:Ancient_Japan/
+source|higham|Higham and others: Bronze Age of north-eastern Thailand|sci:a-new-chronology-for-the-bronze-age-of-northeastern-thailand-36esw13cdh
+source|hosler|Hosler: Mesoamerican metallurgy|sci:mesoamerican-metallurgy-the-perspective-from-the-west-2bt3uvxswn
+source|mayapan|Metalworking at Mayapan|sci:metalworking-at-mayapan-yucatan-mexico-discoveries-from-the-3b0cnmt9
+source|andes-copper|Burger and Gordon: Mina Perdida|sci:early-central-andean-metalworking-from-mina-perdida-peru-3627d1y4dv
+source|iron|Erb-Satullo: The innovation and adoption of iron in the ancient Near East|https://link.springer.com/article/10.1007/s10814-019-09129-6
+source|meroe|Encyclopedia.com: Meroë|enc:reference/encyclopedias-almanacs-transcripts-and-maps/meroe
+source|african-iron|Alpern: Did they or didn’t they invent it?|sci:did-they-or-didn-t-they-invent-it-iron-in-sub-saharan-africa-2iececpcjd
+source|greek-iron|Iron technology in the early Aegean|sci:shedding-light-on-technological-tradition-and-innovation-of-beohdsgr6z2u
+source|india-iron|Tewari: The origins of iron working in India|sci:the-origins-of-iron-working-in-india-new-evidence-from-the-463e1me9c4
+source|cast-iron|Invention of cast iron smelting in early China|sci:invention-of-cast-iron-smelting-in-early-china-13pmeid3mi
+source|korea-iron|Bae: Early iron culture in north-west Korea|sci:an-aspect-of-the-background-of-the-emergence-of-early-iron-6vm5wtxppnhv
+source|khmer-iron|Hendrickson and others: Industries of Angkor|sci:industries-of-angkor-project-preliminary-investigation-of-2wq5jqsgzf
+source|writing|Metropolitan Museum: The origins of writing|https://www.metmuseum.org/essays/the-origins-of-writing
+source|egypt-writing|Encyclopedia.com: Egyptian writing and language|enc:humanities/culture-magazines/egyptian-writing-and-language
+source|oracle-bones|Liu and others: Radiocarbon dating of oracle bones|sci:radiocarbon-dating-of-oracle-bones-of-late-shang-period-in-4enwk44xog
+source|brahmi|Coningham and others: The early use of the Brahmi script|sci:passage-to-india-anuradhapura-and-the-early-use-of-the-4yttbj97ks
+source|mali-writing|De Moraes Farias: The oldest extant writing of West Africa|sci:the-oldest-extant-writing-of-west-africa-medieval-epigraphs-4rce7kkmtw
+source|minoan|World History Encyclopedia: Minoan civilization|wh:Minoan_Civilization/
+source|khmer-writing|Encyclopedia.com: Khmer Buddhist literature|enc:religion/encyclopedias-almanacs-transcripts-and-maps/khmer-buddhist-literature
+source|zapotec|Encyclopedia.com: Monte Albán|enc:history/latin-america-and-caribbean/mesoamerican-indigenous-peoples/monte-alban
+source|san-bartolo|Saturno and others: Early Maya writing at San Bartolo|sci:early-maya-writing-at-san-bartolo-guatemala-40l2i91r98
+source|khipu|Encyclopedia.com: Quipu|enc:humanities/encyclopedias-almanacs-transcripts-and-maps/quipu
+source|wari-khipu|Urton: From Middle Horizon cord-keeping to Inka khipus|sci:from-middle-horizon-cord-keeping-to-the-rise-of-inka-khipus-4arc1dp6ze
+source|kush|World History Encyclopedia: Kush|wh:Kush/
+source|aksum|World History Encyclopedia: Kingdom of Axum|wh:Kingdom_of_Axum/
+source|meso-maths|Encyclopedia.com: Mathematics and astronomy in Mesopotamia|enc:science/dictionaries-thesauruses-pictures-and-press-releases/mathematics-and-astronomy-mesopotamia
+source|egypt-numbers|MacTutor: Mathematics in Egypt|mt:Egyptian_mathematics/
+source|greek-numbers|MacTutor: Greek number systems|mt:Greek_numbers/
+source|indian-numbers|MacTutor: Indian numerals|mt:Indian_numerals/
+source|chinese-numbers|MacTutor: Chinese numerals|mt:Chinese_numerals/
+source|khmer-zero|Aczel: Khmer stele K-127|sci:revisiting-khmer-stele-k-127-2f8owrtxpu
+source|maya-numbers|MacTutor: Mayan mathematics|mt:Mayan_mathematics/
+source|venus|De Jong and Foertmeyer: The Venus observations of Ammisaduqa|sci:a-new-look-at-the-venus-observations-of-ammisaduqa-traces-of-5qspl6hd1x
+source|egypt-calendar|Encyclopedia.com: Egyptian astronomy and calendar|enc:science/dictionaries-thesauruses-pictures-and-press-releases/egyptian-astronomy-astrology-and-calendrical-reckoning
+source|indian-sky|Encyclopedia.com: Mathematical astronomy in India|enc:science/dictionaries-thesauruses-pictures-and-press-releases/history-mathematical-astronomy-india
+source|maya-calendar|An early Maya calendar record from San Bartolo|sci:an-early-maya-calendar-record-from-san-bartolo-guatemala-1dwhcn2b
+source|chankillo|Ghezzi and Ruggles: Chankillo|sci:chankillo-a-2300-year-old-solar-observatory-in-coastal-peru-2gmi603a2l
+source|star-paths|World History Encyclopedia: Polynesian navigation|wh:article/1586/
+source|wheel|Klimscha: Early wheels in time and space|sci:transforming-technical-know-how-in-time-and-space-using-the-g1z68inpro0f
+source|chariot|World History Encyclopedia: Chariot|wh:chariot/
+source|hyksos|World History Encyclopedia: Egypt’s Second Intermediate Period|wh:article/967/
+source|china-chariot|Rawson and others: Chariotry and prone burials|sci:chariotry-and-prone-burials-reassessing-late-shang-china-s-5oifir5vn4
+source|feline|Princeton University Art Museum: Wheeled feline|https://artmuseum.princeton.edu/art/stories-perspectives/wheeled-feline
+source|tichitt|Encyclopedia of Ancient History: Tichitt-Walata|sci:tichitt-walata-i-dhar-i-mauritania-hujutx3h
+source|marae|Martinsson-Wallin and others: Monumental sites of East Polynesia|sci:chronogeographic-variation-in-initial-east-polynesian-45jukvd24w
+source|aguada-fenix|Inomata and others: Aguada Fénix|sci:landscape-wide-cosmogram-built-by-the-early-community-of-jx4q3ht748a2
+source|mesopotamia|World History Encyclopedia: Mesopotamia|wh:Mesopotamia/
+source|dam|Encyclopedia.com: Dam|enc:science-and-technology/technology/technology-terms-and-concepts/dam
+source|hafir|Berking and others: Water at Naga|sci:runoff-in-two-semi-arid-watersheds-in-a-geoarcheological-2jbpe2fcny
+source|liangzhu|Liu and others: Earliest hydraulic enterprise in China|sci:earliest-hydraulic-enterprise-in-china-5-100-years-ago-3mllvtn8ac
+source|qanat|Iron Age water supply and the first qanats|sci:the-chronology-and-environmental-background-of-iron-age-1k070xhaax
+source|purron|The Purrón dam|sci:new-light-on-the-prehistoric-purron-dam-complex-small-23ol3pydtx
+source|tikal-water|Tankersley and others: Water purification at Tikal|sci:zeolite-water-purification-at-tikal-an-ancient-maya-city-in-20cucqjv8w
+source|zana|Dillehay and others: Irrigation canals in the Peruvian Andes|sci:preceramic-irrigation-canals-in-the-peruvian-andes-11g2g5trva
+source|futuna|The taro ponds of Futuna|sci:les-jardins-enfouis-de-futuna-une-ethno-archeologie-de-l-2il940e1ah
+source|watermills|Watts: Watermills and waterwheels|sci:watermills-and-waterwheels-q0nl40p1mogw
+source|reed-boat|Kuwait and the boat of As-Sabiyah|sci:kuwait-15kse2fw31
+source|ship|Encyclopedia.com: Ship|enc:social-sciences-and-law/political-science-and-government/naval-and-nautical-affairs/ship
+source|trireme|World History Encyclopedia: Trireme|wh:trireme/
+source|bibong|Park and others: Dating the boat of Bibong-ri|sci:dating-the-bibong-ri-neolithic-site-in-korea-excavating-the-90fy9qxjw3
+source|jomon-boat|Tang: Over the water, into and out of Japan|sci:over-the-water-into-and-out-of-the-japanese-archipelago-1w5rfs8v
+source|dufuna|The canoe of Dufuna|sci:le-chaland-sablier-de-bamako-en-bois-de-pays-mali-8000-ans-1xokfda8em
+source|rafts|Dewan and Hosler: Trade on balsa rafts|sci:ancient-maritime-trade-on-balsa-rafts-an-engineering-1znaq8aane
+source|arab-ships|Encyclopedia.com: Cartography and navigation|enc:history/news-wires-white-papers-and-books/cartography-and-navigation
+source|compass|Encyclopedia.com: Compass|enc:science-and-technology/technology/technology-terms-and-concepts/compass
+source|meluhha|Michaux-Colombot: Boats of Magan and Meluhha|sci:bronze-age-reed-boats-of-magan-and-magillum-boats-of-meluhha-ez7bpdjpyi
+source|meso-medicine|World History Encyclopedia: Medicine in Mesopotamia|wh:article/687/
+source|hittite-medicine|Yılmaz: Health among the Hittites|sci:saglik-sosyolojisi-acisindan-hititlerde-saglik-iliskileri-25dqmafg
+source|gundeshapur|Nayernouri: Gondeshapur revisited|sci:gondeshapur-revisited-what-historical-evidence-308f0uia3s
+source|mehrgarh-teeth|Microscopy reveals early Neolithic dentistry|sci:microscopy-reveals-early-neolithic-dentistry-23v7cptdzt
+source|mawangdui|Ancient Chinese anatomy|sci:hiding-in-plain-sight-ancient-chinese-anatomy-1qjyqzjjwr
+source|donguibogam|Song and others: Historical medical value of Donguibogam|sci:historical-medical-value-of-donguibogam-4741inyq25
+source|aztec-herbal|Reyes-Chilpa and others: The Libellus of 1552|sci:sobre-el-primer-libro-de-plantas-medicinales-escrito-en-el-13j1gvsgwb
+source|maya-medicine|Watson and others: Health care at Piedras Negras|sci:health-care-in-the-marketplace-exploring-maya-medicinal-2wgfs7mm
+source|trepanation|Andrushko and Verano: Trepanation in the Cuzco region|sci:prehistoric-trepanation-in-the-cuzco-region-of-peru-a-view-4hrqvu1ono
+source|eyeglasses|Encyclopedia.com: Eyeglasses|enc:medicine/divisions-diagnostics-and-procedures/medicine/eyeglasses
+source|silver|The use of silver in Mesopotamian texts|sci:the-use-of-silver-in-mesopotamian-texts-from-archaic-to-old-cbgx5q761xm3
+source|weights|Bronze Age weight systems|sci:bronze-age-weight-systems-as-a-measure-of-market-integration-2dx9fayb0s
+source|coinage|World History Encyclopedia: Coinage|wh:coinage/
+source|china-coins|Radiocarbon dating an early minting site|sci:radiocarbon-dating-an-early-minting-site-the-emergence-of-52gxt9ci06
+source|india-coins|Punch-marked coins of north India|sci:punchmarked-coins-and-tribal-coins-north-india-3dz074d1
+source|goryeo|World History Encyclopedia: Goryeo|wh:Goryeo/
+source|mali|World History Encyclopedia: Mali Empire|wh:Mali_Empire/
+source|cacao|Baron: Making money in Mesoamerica|sci:making-money-in-mesoamerica-currency-production-and-25m0hlstmb
+source|axe-money|Montalvo Puente and others: Ecuadorian axe-monies|sci:counting-rather-than-weighing-metrological-analysis-and-1pn1dutez1b5
+source|paper-spread|EBSCO: Papermaking spreads to Korea, Japan and Central Asia|https://www.ebsco.com/research-starters/technology/papermaking-spreads-korea-japan-and-central-asia
+source|papermaking|Encyclopedia.com: Papermaking|enc:international/encyclopedias-almanacs-transcripts-and-maps/papermaking
+source|choe|Oh: Gunpowder in late Goryeo and early Joseon|sci:domestic-development-of-gunpowder-and-related-techniques-kob0vs55
+source|japan-guns|Yamamoto: Firearms of the Joseon period|sci:zhao-xian-shi-dai-nohuo-qi-0bztz31n3aj4
+source|india-guns|Khan: Gunpowder warfare in South Asia|sci:gunpowder-warfare-in-south-asia-1400-1800-23wd3vtdo9
+source|europe-powder|Encyclopedia.com: Gunpowder and its introduction to Europe|enc:science/encyclopedias-almanacs-transcripts-and-maps/invention-gunpowder-and-its-introduction-europe
+source|powder|Needham and others: The gunpowder epic|sci:military-technology-the-gunpowder-epic-59k493fef7
+
+known|bronze|greece|rome
+known|bronze|rome|europe
+known|bronze|mesopotamia|caliphates
+known|iron|greece|rome
+known|iron|rome|europe
+known|iron|persia|caliphates
+known|writing|rome|europe
+known|numbers|mesopotamia|hittites
+known|wheel|mesopotamia|persia phoenicia caliphates
+known|wheel|greece|rome
+known|wheel|rome|europe
+known|building|rome|europe
+known|money|rome|europe
+
+mesopotamia|farming|-8500|own|The Fertile Crescent is the oldest home of wheat, barley, sheep and goats that we know.|Der Fruchtbare Halbmond ist die älteste bekannte Heimat von Weizen, Gerste, Schaf und Ziege.|early-farming|-7500 Early farmers at Jarmo
+mesopotamia|bronze|-3200|mixed|Bronze tools came into use. The land between the rivers has no ore, so copper and tin came from the highlands.|Bronzewerkzeuge kamen in Gebrauch. Das Land zwischen den Flüssen hat kein Erz, Kupfer und Zinn kamen aus dem Hochland.|bronze|
+mesopotamia|iron|-750|from:hittites|Iron became common in the Assyrian Empire, long after the first smelting further north.|Eisen wurde im Assyrischen Reich alltäglich, lange nach der ersten Verhüttung weiter nördlich.|iron|
+mesopotamia|writing|-3200|own|Officials in Uruk pressed signs for grain and cattle into clay. Cuneiform grew out of these lists.|Beamte in Uruk drückten Zeichen für Getreide und Vieh in Ton. Aus diesen Listen entstand die Keilschrift.|writing|-3200 Proto-cuneiform
+mesopotamia|numbers|-2000|own|The value of a sign depended on its place, with 60 as the base. Our hour of 60 minutes goes back to this.|Der Wert eines Zeichens hing von seiner Stelle ab, mit der Basis 60. Unsere Stunde mit 60 Minuten geht darauf zurück.|meso-maths|
+mesopotamia|sky|-1640|own|Observers in Babylon noted for 21 years when Venus appeared and vanished.|Beobachter in Babylon hielten 21 Jahre lang fest, wann die Venus erschien und verschwand.|venus|
+mesopotamia|wheel|-3500|mixed|Among the oldest wheels known. Whether they were invented here, on the steppe or in Europe is open.|Hier gab es einige der ältesten bekannten Räder. Ob sie hier, in der Steppe oder in Europa erfunden wurden, ist offen.|wheel|
+mesopotamia|building|-5000|own|Mud-brick temples rose at Eridu, each on the ruins of the last. Later they became stepped towers, the ziggurats.|In Eridu entstanden Tempel aus Lehmziegeln, jeder auf den Resten des vorigen. Später wurden daraus Stufentürme, die Zikkurats.||-5000 Mud-brick temples
+mesopotamia|water|-5000|own|Canals led the water of the rivers to fields where hardly any rain falls.|Kanäle führten das Wasser der Flüsse auf Felder, auf die kaum Regen fällt.|mesopotamia|-690 Aqueduct of Sennacherib
+mesopotamia|seafaring|-5000|own|Boats of reed coated with bitumen sailed the Gulf. Pieces of one were found at As-Sabiyah in Kuwait.|Mit Bitumen abgedichtete Schilfboote befuhren den Golf. Reste davon fand man in As-Sabiyah in Kuwait.|reed-boat|
+mesopotamia|medicine|-1800|own|Medical texts of the Old Babylonian period name illnesses, drugs and the healer’s fee.|Medizinische Texte der altbabylonischen Zeit nennen Krankheiten, Arzneien und das Honorar der Heiler.|meso-medicine|
+mesopotamia|money|-2600|own|Prices were paid in silver by weight. Coins came only with the Persians.|Bezahlt wurde mit abgewogenem Silber. Münzen kamen erst mit den Persern.|silver|
+
+hittites|farming|-7000|own|Çatalhöyük was already a large village of farmers more than 5,000 years before the Hittites.|Çatalhöyük war schon mehr als 5.000 Jahre vor den Hethitern ein großes Bauerndorf.||-7000 Çatalhöyük
+hittites|bronze|-1950|mixed:mesopotamia|Anatolia had copper of its own. Traders from Assur brought tin on donkeys.|Anatolien hatte eigenes Kupfer. Händler aus Assur brachten Zinn auf Eseln.||-1950 Merchants of Assur
+hittites|iron|-1900|own|Some of the oldest smelted iron comes from Anatolia. That the Hittites kept it secret is a legend.|Ein Teil des ältesten verhütteten Eisens stammt aus Anatolien. Dass die Hethiter es geheim hielten, ist eine Legende.|iron|
+hittites|writing|-1650|from:mesopotamia|The Hittites took over cuneiform for their own language. They also carved hieroglyphs of their own into rock.|Die Hethiter übernahmen die Keilschrift für ihre Sprache. In Fels meißelten sie auch eigene Hieroglyphen.||-1900 First Hittite words
+hittites|sky|-1235|mixed|Rows of gods at Yazılıkaya are read by some as a calendar of days and months. This is debated.|Manche deuten die Götterreihen von Yazılıkaya als Kalender für Tage und Monate. Das ist umstritten.||-1235 Rock sanctuary of Yazılıkaya
+hittites|wheel|-1700|from:steppe|Light chariots with spoked wheels. A handbook in Hattusa tells how to train the horses.|Leichte Streitwagen mit Speichenrädern. Ein Handbuch in Hattusa erklärt, wie man die Pferde ausbildet.|chariot|-1345 Kikkuli
+hittites|building|-1650|own|Hattusa became the capital, with walls over the hills and gates of huge stones.|Hattusa wurde Hauptstadt, mit Mauern über die Hügel und Toren aus riesigen Steinen.||-1650 Hattusa becomes
+hittites|water|-1240|own|After a drought the king had dams built. The one at Gölpınar still holds water.|Nach einer Dürre ließ der König Dämme bauen. Der von Gölpınar hält noch heute Wasser.||-1240 Dam of Gölpınar
+hittites|medicine|-1400|mixed:mesopotamia,egypt|Texts from Hattusa join drugs and rituals. Healers also came from Babylon and Egypt.|Texte aus Hattusa verbinden Arzneien und Rituale. Heiler kamen auch aus Babylon und Ägypten.|hittite-medicine|
+
+phoenicia|farming|-8500|own|The Levant is part of the Fertile Crescent, where wheat and barley were first grown.|Die Levante gehört zum Fruchtbaren Halbmond, wo zuerst Weizen und Gerste angebaut wurden.|early-farming|
+phoenicia|bronze|-1320|mixed|The ship of Uluburun, probably Canaanite, carried copper and tin for tons of bronze.|Das Schiff von Uluburun, vermutlich kanaanäisch, trug Kupfer und Zinn für viele Tonnen Bronze.||-1320 Uluburun
+phoenicia|iron|-950|from:hittites|Furnaces for iron are known in the Levant from the 10th and 9th centuries BCE.|Eisenöfen sind in der Levante seit dem 10. und 9. Jahrhundert v. Chr. bekannt.|iron|
+phoenicia|writing|-1050|mixed:egypt|An alphabet of 22 letters. Its forerunners took the idea from Egyptian signs, and most alphabets of today descend from it.|Ein Alphabet mit 22 Buchstaben. Seine Vorläufer übernahmen die Idee von ägyptischen Zeichen, und die meisten heutigen Alphabete stammen von ihm ab.||-1050 Phoenician alphabet
+phoenicia|building|-150|own|Carthage dug two harbours into the land, a long one for trade and a round one for warships.|Karthago grub zwei Häfen ins Land, einen länglichen für den Handel und einen runden für Kriegsschiffe.||-150 The harbours of Carthage
+phoenicia|seafaring|-600|own|Phoenician crews sailed round Africa for the pharaoh, says Herodotus. They probably also built the first triremes.|Phönizische Mannschaften umsegelten im Auftrag des Pharaos Afrika, schreibt Herodot. Sie bauten vermutlich auch die ersten Trieren.|trireme|-600 Phoenician crews
+phoenicia|money|-450|from:greece|For centuries the great traders did without coins. Then Tyre, Sidon and Carthage minted their own.|Jahrhundertelang kamen die großen Händler ohne Münzen aus. Dann prägten Tyros, Sidon und Karthago eigene.|coinage|
+
+persia|farming|-7800|own|At Chogha Golan in the Zagros people turned from wild barley to grown wheat over 2,000 years.|In Chogha Golan im Zagros gingen die Menschen im Lauf von 2.000 Jahren von wilder Gerste zu angebautem Weizen über.|zagros|
+persia|bronze|-3000|own|The highlands are rich in ore and were a great centre of metalworking from early on.|Das Hochland ist reich an Erz und war früh ein großes Zentrum der Metallverarbeitung.|iran-metal|
+persia|iron|-1000|from:hittites|Iron weapons appear at Hasanlu and other towns between the 11th and 9th centuries BCE.|In Hasanlu und anderen Orten tauchen zwischen dem 11. und 9. Jahrhundert v. Chr. Eisenwaffen auf.|iron|
+persia|writing|-520|mixed:mesopotamia|Darius had his deeds carved at Bisitun in three languages. Old Persian got a simple cuneiform of its own.|Dareios ließ seine Taten in Bisitun in drei Sprachen einmeißeln. Altpersisch bekam eine eigene, einfache Keilschrift.||-520 Inscription of Bisitun
+persia|building|-1250|from:mesopotamia|The Elamites built the ziggurat of Chogha Zanbil. Persepolis followed more than 700 years later.|Die Elamer bauten die Zikkurat von Tschogha Zanbil. Persepolis folgte mehr als 700 Jahre später.||-1250 Ziggurat of Chogha
+persia|water|-800|mixed|Qanats, gently sloping tunnels, bring groundwater to the fields. Iran and Arabia are both named as their first home.|Kanate, sanft geneigte Stollen, bringen Grundwasser auf die Felder. Als Ursprung gelten Iran oder Arabien.|qanat|270 Canals and mills
+persia|seafaring|-500|from:phoenicia,egypt|Darius had a canal dug from the Nile to the Red Sea. His fleet was manned by Phoenicians, Egyptians and Greeks.|Dareios ließ einen Kanal vom Nil zum Roten Meer graben. Auf seiner Flotte dienten Phönizier, Ägypter und Griechen.||-500 Darius links
+persia|medicine|550|mixed:greece,india|At Gundeshapur Greek, Syriac and Indian medicine met. How large its hospital was is debated.|In Gundischapur trafen griechische, syrische und indische Medizin zusammen. Wie groß das Krankenhaus dort war, ist umstritten.|gundeshapur|
+persia|money|-540|from:lydia|Cyrus conquered Lydia and its mint. Darius later struck gold coins of his own.|Kyros eroberte Lydien und seine Münzstätte. Dareios prägte später eigene Goldmünzen.|coinage|
+
+egypt|farming|-5200|from:mesopotamia|Wheat, barley, sheep and goats came from the Near East to the Faiyum.|Weizen, Gerste, Schafe und Ziegen kamen aus dem Nahen Osten ins Fayum.||-5200 Early farmers in the Faiyum
+egypt|bronze|-2000|mixed|For a thousand years copper with arsenic was enough. Tin bronze became common only in the Middle Kingdom.|Tausend Jahre lang genügte Kupfer mit Arsen. Zinnbronze wurde erst im Mittleren Reich üblich.|egypt-metal|
+egypt|iron|-650|from:mesopotamia|Beads of meteoric iron are far older, but smelted iron became common late.|Perlen aus Meteoreisen sind viel älter, doch verhüttetes Eisen wurde erst spät üblich.|iron|
+egypt|writing|-3300|own|Small labels from a tomb at Abydos bear the first hieroglyphs. Some think that the idea came from Mesopotamia.|Kleine Etiketten aus einem Grab in Abydos tragen die ersten Hieroglyphen. Manche vermuten, dass die Idee aus Mesopotamien kam.|egypt-writing|
+egypt|numbers|-3000|own|Signs for one, ten, a hundred and up to a million. The Rhind Papyrus shows how scribes reckoned with them.|Zeichen für eins, zehn, hundert bis zu einer Million. Der Papyrus Rhind zeigt, wie Schreiber damit rechneten.|egypt-numbers|-1550 The Rhind
+egypt|sky|-2800|own|A year of 365 days: twelve months of 30 days and five more. Our calendar descends from it.|Ein Jahr mit 365 Tagen: zwölf Monate zu 30 Tagen und fünf weitere. Unser Kalender geht darauf zurück.|egypt-calendar|
+egypt|wheel|-1650|from:phoenicia|The Hyksos from the Levant brought the horse and the chariot. Stones for the pyramids had come on sledges and boats.|Die Hyksos aus der Levante brachten Pferd und Streitwagen. Die Steine der Pyramiden waren auf Schlitten und Booten gekommen.|hyksos|
+egypt|building|-2650|own|The Step Pyramid of Djoser is the first great building of cut stone. Khufu’s pyramid followed within a century.|Die Stufenpyramide des Djoser ist der erste Großbau aus behauenem Stein. Die Cheopspyramide folgte binnen eines Jahrhunderts.||-2650 Djoser
+egypt|water|-2800|own|One of the oldest dams of the world stood south of Cairo. A flood broke it before it was finished.|Südlich von Kairo stand einer der ältesten Dämme der Welt. Eine Flut zerstörte ihn noch vor der Vollendung.|dam|
+egypt|seafaring|-3500|own|Among the first sails known: the wind carries boats up the Nile, the current brings them back.|Hier gab es einige der ersten bekannten Segel: Der Wind treibt Boote den Nil hinauf, die Strömung bringt sie zurück.|ship|-1470 Nehsi
+egypt|medicine|-1600|own|The Edwin Smith Papyrus treats wounds case by case, with examination and verdict. It copies an older text.|Der Papyrus Edwin Smith behandelt Wunden Fall für Fall, mit Untersuchung und Urteil. Er ist die Abschrift eines älteren Textes.|hyksos|
+egypt|money|-300|from:greece|Taxes and wages were long paid in grain, and values counted in weights of copper. Coins became common under the Ptolemies.|Steuern und Löhne zahlte man lange in Getreide und rechnete in Kupfergewichten. Münzen wurden unter den Ptolemäern üblich.|coinage|
+
+kush|farming|-3500|own|Sorghum was first grown in what is now eastern Sudan.|Im heutigen Ostsudan wurde zum ersten Mal Sorghum angebaut.|sorghum|
+kush|bronze|-1900|mixed:egypt|The workshops of Kerma cast bronze on a large scale.|Die Werkstätten von Kerma gossen Bronze in großem Umfang.|kerma|
+kush|iron|-590|mixed|Great heaps of slag at Meroë tell of iron smelting over centuries.|Große Schlackenhalden bei Meroë zeugen von jahrhundertelanger Eisenverhüttung.|meroe|
+kush|writing|-290|mixed:egypt|The Meroitic script can be read aloud, but its language is hardly understood. Aksum later wrote Ge’ez.|Die meroitische Schrift lässt sich laut lesen, aber ihre Sprache ist kaum verstanden. Aksum schrieb später Altäthiopisch.|kush|
+kush|building|-2400|own|Kerma was a town around a great tower of mud brick. The stelae of Aksum came more than 2,500 years later.|Kerma war eine Stadt um einen großen Turm aus Lehmziegeln. Die Stelen von Aksum kamen mehr als 2.500 Jahre später.|kush|300 Giant stelae
+kush|water|1|own|The Great Hafir at Naga stored 45,000 cubic metres of rain in the dry savanna.|Der Große Hafir von Naga speicherte 45.000 Kubikmeter Regenwasser in der trockenen Savanne.|hafir|
+kush|money|270|from:rome|Endubis of Aksum minted gold coins on the Roman standard, among the first in Africa south of the Sahara.|Endubis von Aksum prägte Goldmünzen nach römischem Maß, einige der ersten in Afrika südlich der Sahara.|aksum|270 King Endubis
+
+westafrica|farming|-2500|own|Pearl millet was tamed in the drying south of the Sahara, in today’s Mali.|Perlhirse wurde im austrocknenden Süden der Sahara kultiviert, im heutigen Mali.|pearl-millet|
+westafrica|bronze|950|mixed|The bronzes of Igbo-Ukwu were cast in lost wax with a fineness and forms of their own.|Die Bronzen von Igbo-Ukwu wurden in verlorener Form gegossen, mit großer Feinheit und in eigenen Formen.||950 Bronzes of Igbo-Ukwu
+westafrica|iron|-500|mixed|Furnaces of the Nok culture. Scholars debate whether iron was invented here or came from the north.|Öfen der Nok-Kultur. Ob das Eisen hier erfunden wurde oder aus dem Norden kam, ist umstritten.|african-iron|
+westafrica|writing|1013|from:caliphates|The oldest known texts are Arabic gravestones at Essouk and Gao. Timbuktu later had great libraries.|Die ältesten bekannten Texte sind arabische Grabsteine in Essouk und Gao. Timbuktu besaß später große Bibliotheken.|mali-writing|
+westafrica|building|-1800|own|More than 400 villages of dry stone stood on the cliffs of Dhar Tichitt.|Auf den Felsstufen von Dhar Tichitt standen mehr als 400 Dörfer aus Trockenmauern.|tichitt|
+westafrica|seafaring|-6000|own|The dugout of Dufuna in Nigeria is about 8,000 years old. It is one of the oldest boats of the world.|Der Einbaum von Dufuna in Nigeria ist rund 8.000 Jahre alt und damit eines der ältesten Boote der Welt.|dufuna|
+westafrica|money|1325|mixed|In Mali people paid with gold dust, salt, copper and cowrie shells.|In Mali zahlte man mit Goldstaub, Salz, Kupfer und Kaurimuscheln.|mali|
+
+minoans|farming|-6750|from:mesopotamia|The first farmers of Crete came by sea with grain and animals from the east.|Die ersten Bauern Kretas kamen mit Getreide und Tieren über das Meer aus dem Osten.||-6750 Early farmers on Crete
+minoans|bronze|-3000|mixed|On Kythnos and other islands copper with arsenic was smelted at windy places.|Auf Kythnos und anderen Inseln wurde an windigen Stellen arsenhaltiges Kupfer geschmolzen.||-3000 Arsenical copper
+minoans|writing|-1850|own|Linear A, a script of syllables, still cannot be read.|Linear A, eine Silbenschrift, kann bis heute nicht gelesen werden.|minoan|-1850 Linear A
+minoans|building|-1900|own|Palaces round a central court, with stores, workshops and light wells.|Paläste um einen Mittelhof, mit Lagern, Werkstätten und Lichtschächten.||-1900 Minoan palaces
+minoans|seafaring|-1300|own|Long halls for ships stood in the harbour of Kommos. By then Crete had traded over the sea for centuries.|Im Hafen von Kommos standen lange Schiffshallen. Kreta trieb damals schon seit Jahrhunderten Seehandel.||-1300 Ship sheds
+minoans|money|-1800|mixed:mesopotamia|No coins, but standard weights for wool and metal, a practice that had spread from the Near East.|Keine Münzen, aber genormte Gewichte für Wolle und Metall, ein Brauch, der sich aus dem Nahen Osten verbreitet hatte.|weights|
+
+greece|farming|-6700|from:mesopotamia|Farming begins at Franchthi Cave with wheat and sheep from the Near East.|In der Franchthi-Höhle beginnt die Landwirtschaft mit Weizen und Schafen aus dem Nahen Osten.||-6700 Farming begins
+greece|bronze|-1600|from:minoans|The lords of Mycenae were buried with bronze swords and gold.|Die Herren von Mykene wurden mit Bronzeschwertern und Gold begraben.|mycenae|-1580 Gold in the shaft
+greece|iron|-1050|from:hittites|After the fall of the palaces iron slowly took the place of bronze.|Nach dem Untergang der Paläste löste Eisen langsam die Bronze ab.|greek-iron|
+greece|writing|-1425|mixed:minoans|Linear B wrote Greek with Minoan signs and was forgotten. About 770 BCE the Greeks took the alphabet from the Phoenicians and added vowels.|Linear B schrieb Griechisch mit minoischen Zeichen und geriet in Vergessenheit. Um 770 v. Chr. übernahmen die Griechen das Alphabet der Phönizier und fügten Vokale hinzu.||-770 Greeks adapt
+greece|numbers|-450|mixed:phoenicia|Letters stood for numbers. With them Euclid and Archimedes proved what others had only calculated.|Buchstaben standen für Zahlen. Damit bewiesen Euklid und Archimedes, was andere nur ausgerechnet hatten.|greek-numbers|-250 Archimedes and mechanics
+greece|sky|-432|mixed:mesopotamia|Meton matched 19 years with 235 months, a cycle also used in Babylon.|Meton brachte 19 Jahre mit 235 Monaten in Einklang, ein Zyklus, der auch in Babylon galt.||-432 Meton
+greece|wheel|-1400|from:hittites|Chariots appear on frescoes and in the lists of the Mycenaean palaces.|Streitwagen erscheinen auf Fresken und in den Listen der mykenischen Paläste.|chariot|
+greece|building|-1250|own|Lions guard the gate of Mycenae. From about 600 BCE stone temples with columns followed, partly on Egyptian models.|Löwen bewachen das Tor von Mykene. Ab etwa 600 v. Chr. folgten Steintempel mit Säulen, zum Teil nach ägyptischem Vorbild.||-1250 The Lion Gate
+greece|water|-540|own|Eupalinus had a tunnel dug through a mountain from both ends to bring water to Samos.|Eupalinos ließ von beiden Seiten einen Tunnel durch einen Berg graben, um Samos mit Wasser zu versorgen.||-540 Eupalinus
+greece|seafaring|-700|from:phoenicia|Corinth was the first in Greece to build triremes, warships with three rows of oars.|Korinth baute als erste Stadt Griechenlands Trieren, Kriegsschiffe mit drei Ruderreihen.|trireme|
+greece|medicine|-400|mixed:egypt|The writings of Hippocrates’ school look for natural causes of illness.|Die Schriften der Schule des Hippokrates suchen nach natürlichen Ursachen der Krankheiten.||-400 Hippocratic
+greece|money|-600|from:lydia|The first coins of electrum were struck in Lydia and the Greek towns next to it.|Die ersten Münzen aus Elektron entstanden in Lydien und den griechischen Städten daneben.|coinage|-600 Early electrum
+
+rome|farming|-5900|from:greece|Farmers with wheat and barley settled in southern Italy more than 5,000 years before Rome.|Mehr als 5.000 Jahre vor Rom ließen sich in Süditalien Bauern mit Weizen und Gerste nieder.||-5920 Cereal farmers
+rome|writing|-600|from:greece|The Latin letters came from the Greeks by way of the Etruscans.|Die lateinischen Buchstaben kamen über die Etrusker von den Griechen.||-770 Greeks adapt
+rome|sky|-45!|from:egypt|Caesar gave Rome a year of 365¼ days, worked out by Sosigenes of Alexandria.|Caesar gab Rom ein Jahr mit 365¼ Tagen, das Sosigenes aus Alexandria berechnet hatte.||-45 Julian calendar
+rome|building|125|own|The dome of the Pantheon is cast in concrete and is still the largest without steel.|Die Kuppel des Pantheons ist aus Beton gegossen und bis heute die größte ohne Stahl.||125 The Pantheon
+rome|water|-312!|mixed|Aqua Appia was the first of eleven aqueducts of the capital. Others had led water before, but never so much.|Die Aqua Appia war die erste von elf Wasserleitungen der Hauptstadt. Andere hatten schon Wasser geleitet, aber nie so viel.||-312 Via Appia
+rome|seafaring|-261!|from:phoenicia|Rome built its first great fleet after the model of a stranded Carthaginian ship, writes Polybius.|Rom baute seine erste große Flotte nach dem Vorbild eines gestrandeten karthagischen Schiffs, schreibt Polybios.||-261 Rome builds
+rome|medicine|50|mixed:greece|Dioscorides, a Greek in the Roman Empire, described some 600 plants. The army had hospitals of its own.|Dioskurides, ein Grieche im Römischen Reich, beschrieb rund 600 Pflanzen. Das Heer hatte eigene Lazarette.||50 Dioscorides
+rome|money|-326|from:greece|The first coins of Rome looked Greek and were probably struck in Naples.|Roms erste Münzen sahen griechisch aus und wurden wohl in Neapel geprägt.|coinage|
+
+europe|farming|750|mixed|The heavy plough turns the wet soils of the north. It spread from the 8th century and was common by the 11th.|Der schwere Pflug wendet die nassen Böden des Nordens. Er verbreitete sich seit dem 8. Jahrhundert und war im 11. üblich.|plough|-4000 Continental farmers
+europe|numbers|1202!|from:caliphates|Fibonacci learned the Indian digits in North Africa and explained them to the merchants of Italy.|Fibonacci lernte die indischen Ziffern in Nordafrika kennen und erklärte sie den Kaufleuten Italiens.||1202 Fibonacci
+europe|water|1086!|from:rome|The Domesday Book counts over 6,000 mills in England. Most were turned by water, an invention of antiquity.|Das Domesday Book zählt über 6.000 Mühlen in England. Die meisten trieb Wasser an, eine Erfindung der Antike.|watermills|
+europe|seafaring|1187|mixed:china|A needle that points north is first mentioned in Europe. The way it came is unknown.|Eine Nadel, die nach Norden zeigt, wird in Europa zum ersten Mal erwähnt. Auf welchem Weg sie kam, ist unbekannt.|compass|1380 The Bremen cog
+europe|medicine|1290|own|Glass lenses in frames: spectacles were invented in Italy.|Glaslinsen in einer Fassung: In Italien wurde die Brille erfunden.|eyeglasses|
+europe|paper|1150|from:caliphates|Paper was made in Muslim Spain, then in Italy. Gutenberg’s metal type followed about 1450, without known contact with Korea.|Papier entstand zuerst im muslimischen Spanien, dann in Italien. Um 1450 folgten Gutenbergs Metalllettern, ohne bekannte Verbindung nach Korea.|paper-spread|1450 Gutenberg
+europe|gunpowder|1250|from:china|Roger Bacon knew the powder in the 13th century. By 1346 there were guns at Crécy.|Roger Bacon kannte das Pulver im 13. Jahrhundert. 1346 gab es bei Crécy schon Geschütze.|europe-powder|1346 Battle of Crécy
+
+caliphates|farming|800|from:india,persia|Sugar cane, rice, cotton, lemons and aubergines moved west as far as Spain. How new they were there is debated.|Zuckerrohr, Reis, Baumwolle, Zitronen und Auberginen wanderten bis nach Spanien. Wie neu sie dort waren, ist umstritten.|watson|
+caliphates|writing|698|mixed|Arabic letters descend from Aramaic ones. Coins with words in place of portraits carried them through the empire.|Die arabischen Buchstaben stammen von aramäischen ab. Münzen mit Worten statt Porträts trugen sie durch das Reich.||698 Coins with words
+caliphates|numbers|820|from:india|Al-Khwarizmi explained the Indian digits. Our words algorithm and algebra go back to him and his book.|Al-Chwarizmi erklärte die indischen Ziffern. Unsere Wörter Algorithmus und Algebra gehen auf ihn und sein Buch zurück.||820 Al-Khwarizmi
+caliphates|sky|900|mixed:greece,india|Al-Battani measured the year to within a few minutes. He built on Ptolemy.|Al-Battani bestimmte die Länge des Jahres auf wenige Minuten genau. Er baute auf Ptolemäus auf.||900 Al-Battani
+caliphates|building|691!|mixed:rome|The Dome of the Rock joins a Byzantine plan and mosaics with Arabic script.|Der Felsendom verbindet byzantinischen Grundriss und Mosaiken mit arabischer Schrift.||691 Dome of the Rock
+caliphates|water|965|mixed:persia|The Buyid ruler Adud al-Dawla dammed the river Kur. The dam still stands.|Der Buyide Adud ad-Daula staute den Fluss Kur. Der Damm steht noch heute.||965 Adud al-Dawla
+caliphates|seafaring|787|mixed:persia|Arab and Persian ships sailed as far as Guangzhou in China.|Arabische und persische Schiffe fuhren bis nach Guangzhou in China.|arab-ships|826 An Arab ship
+caliphates|medicine|981!|mixed:greece,persia|The Adudi hospital opened in Baghdad with two dozen doctors. Al-Zahrawi drew surgical tools in Córdoba.|In Bagdad öffnete das Adudi-Krankenhaus mit zwei Dutzend Ärzten. Al-Zahrawi zeichnete in Córdoba chirurgische Geräte.|adudi|1000 Al-Zahrawi
+caliphates|money|698|mixed:rome,persia|First the old Byzantine and Persian coins stayed in use. Then Abd al-Malik struck the dinar and the dirham.|Zuerst blieben die alten byzantinischen und persischen Münzen im Umlauf. Dann prägte Abd al-Malik Dinar und Dirham.||698 Coins with words
+caliphates|paper|795|from:china|Paper came by way of Samarkand to Baghdad, where a whole market sold books and paper.|Papier kam über Samarkand nach Bagdad, wo ein ganzer Markt Bücher und Papier verkaufte.||795 Paper in Baghdad
+caliphates|gunpowder|1240|from:china|Arabic writers called saltpetre the snow of China.|Arabische Autoren nannten den Salpeter Schnee aus China.|powder|
+
+india|farming|-6500|mixed|Farmers at Mehrgarh grew barley and wheat, which probably came from the west, and tamed the zebu themselves.|Bauern in Mehrgarh bauten Gerste und Weizen an, die wohl aus dem Westen kamen, und zähmten selbst das Zebu.||-6500 Farmers settle
+india|bronze|-2600|mixed|The towns on the Indus worked copper and bronze, among them the famous dancing girl.|Die Städte am Indus verarbeiteten Kupfer und Bronze, darunter das berühmte Tanzende Mädchen.|indus|
+india|iron|-1500|mixed|Finds on the Ganges may show that iron was smelted here independently.|Funde am Ganges könnten zeigen, dass Eisen hier unabhängig verhüttet wurde.|india-iron|402 Iron pillar
+india|writing|-2500|own|The short texts on Indus seals cannot be read. Brahmi, the root of the Indian scripts, is known from the 4th century BCE.|Die kurzen Texte auf Indus-Siegeln kann niemand lesen. Brahmi, der Ursprung der indischen Schriften, ist seit dem 4. Jahrhundert v. Chr. bekannt.|brahmi|-257 Rock edicts
+india|numbers|594|own|Nine digits whose value depends on their place. In 628 Brahmagupta gave rules for zero.|Neun Ziffern, deren Wert von der Stelle abhängt. 628 stellte Brahmagupta Regeln für die Null auf.|indian-numbers|628 Brahmagupta
+india|sky|-400|mixed|The Jyotishavedanga set the days of the offerings. Later Aryabhata taught that the Earth turns.|Das Jyotishavedanga legte die Tage der Opfer fest. Später lehrte Aryabhata, dass sich die Erde dreht.|indian-sky|499 Aryabhata
+india|wheel|-2600|mixed|Clay models from the Indus towns show ox carts. The chariot came from the north-west about 1500 BCE.|Tonmodelle aus den Indusstädten zeigen Ochsenkarren. Der Streitwagen kam um 1500 v. Chr. aus dem Nordwesten.|indus|
+india|building|-2600|own|Harappa and Mohenjo-daro had straight streets and baked bricks of one size.|Harappa und Mohenjo-Daro hatten gerade Straßen und gebrannte Ziegel in einheitlicher Größe.|indus|-2600 Harappa
+india|water|-2500|own|Houses had baths and drains under the street. Dholavira stored rain in huge basins.|Häuser hatten Bäder und Abflüsse unter der Straße. Dholavira speicherte Regen in riesigen Becken.||-2500 Reservoirs
+india|seafaring|-2300|own|Ships from Meluhha, probably the Indus, reached Mesopotamia. Whether Lothal had a dock is debated.|Schiffe aus Meluhha, vermutlich vom Indus, erreichten Mesopotamien. Ob Lothal ein Hafenbecken hatte, ist umstritten.|meluhha|-2300 Harbour town of Lothal
+india|medicine|-7000|own|At Mehrgarh teeth were drilled with flint. The surgery of the Sushruta Samhita is much later, but its date is disputed.|In Mehrgarh wurden Zähne mit Feuerstein angebohrt. Die Chirurgie der Sushruta Samhita ist viel jünger, ihr Alter aber umstritten.|mehrgarh-teeth|
+india|money|-450|mixed|Pieces of silver with punched marks. Whether the idea was Indian or Persian is open.|Silberstücke mit eingeschlagenen Zeichen. Ob die Idee aus Indien oder Persien kam, ist offen.|india-coins|
+india|paper|1100|from:china,caliphates|Palm leaves had long served for books. Paper became common with the sultans.|Für Bücher hatten lange Palmblätter gedient. Papier wurde mit den Sultanen üblich.|papermaking|
+india|gunpowder|1450|mixed:china|Rockets and guns appear in the 15th century. Babur’s cannon won at Panipat in 1526.|Raketen und Geschütze erscheinen im 15. Jahrhundert. 1526 siegten Baburs Kanonen bei Panipat.|india-guns|1526 First Battle of Panipat
+
+china|farming|-6000|own|Millet on the Yellow River, rice on the Yangtze: two beginnings, without the Near East.|Hirse am Gelben Fluss, Reis am Jangtse: zwei Anfänge, ohne den Nahen Osten.|china-farming|
+china|bronze|-1700|mixed:steppe|Knowledge of the metal came over the steppe. Casting great vessels in clay moulds was a Chinese step.|Das Wissen um das Metall kam über die Steppe. Große Gefäße in Tonformen zu gießen war ein chinesischer Schritt.|china-bronze|-1700 Bronze vessels
+china|iron|-750|own|Cast iron, melted in hot furnaces. Europe did this only some 2,000 years later. The first forged iron probably came from the west.|Gusseisen, in heißen Öfen geschmolzen. Europa konnte das erst rund 2.000 Jahre später. Das erste geschmiedete Eisen kam wohl aus dem Westen.|cast-iron|
+china|writing|-1250|own|Questions to the ancestors were scratched into bones. The script of today descends from these signs.|Fragen an die Ahnen wurden in Knochen geritzt. Die heutige Schrift stammt von diesen Zeichen ab.|oracle-bones|-1300 Yinxu
+china|numbers|-1250|own|Oracle bones already count in tens. From the 4th century BCE rods on a board stood for digits by place.|Schon die Orakelknochen zählen in Zehnern. Seit dem 4. Jahrhundert v. Chr. standen Stäbchen auf einem Brett für Ziffern nach ihrer Stelle.|chinese-numbers|
+china|sky|132!|own|Zhang Heng built a device that showed distant earthquakes, and a turning model of the sky.|Zhang Heng baute ein Gerät, das ferne Erdbeben anzeigte, und ein drehbares Modell des Himmels.||132 Zhang Heng
+china|wheel|-1200|from:steppe|Chariots with spoked wheels were buried with the Shang kings at Anyang.|Streitwagen mit Speichenrädern wurden in Anyang mit den Königen der Shang begraben.|china-chariot|
+china|building|-220!|own|The First Emperor had older walls of rammed earth joined into one Great Wall.|Der Erste Kaiser ließ ältere Mauern aus Stampflehm zu einer Großen Mauer verbinden.||-220 Older walls
+china|water|-3100|own|At Liangzhu eleven dams held back the mountain water. Dujiangyan has watered the plain of Chengdu since 256 BCE.|In Liangzhu hielten elf Dämme das Wasser der Berge zurück. Dujiangyan bewässert seit 256 v. Chr. die Ebene von Chengdu.|liangzhu|-256 The Dujiangyan
+china|seafaring|1119|own|Sailors steered by a magnetic needle when clouds hid the stars.|Seeleute steuerten nach einer Magnetnadel, wenn Wolken die Sterne verdeckten.|compass|1119 Sailors use
+china|medicine|-168!|own|Silk books in a tomb at Mawangdui describe vessels of the body and hundreds of remedies.|Seidenbücher in einem Grab von Mawangdui beschreiben Bahnen des Körpers und Hunderte Heilmittel.|mawangdui|
+china|money|-600|own|Bronze coins in the shape of small spades were cast at Guanzhuang. Paper money followed about 1120.|In Guanzhuang wurden Bronzemünzen in Form kleiner Spaten gegossen. Um 1120 folgte Papiergeld.|china-coins|
+china|paper|-150|own|The oldest paper is from the 2nd century BCE. Cai Lun improved it about 100, and by 868 whole books were printed.|Das älteste Papier stammt aus dem 2. Jahrhundert v. Chr. Cai Lun verbesserte es um 100, und 868 wurden ganze Bücher gedruckt.|paper-spread|868 The Diamond Sutra
+china|gunpowder|850|own|A book warns of a mixture of sulphur, saltpetre and honey that burned down houses.|Ein Buch warnt vor einer Mischung aus Schwefel, Salpeter und Honig, die Häuser in Brand setzte.|powder|1044 A Song handbook
+
+korea|farming|-3500|from:china|Millet came from the north, rice about 2,000 years later.|Hirse kam aus dem Norden, Reis rund 2.000 Jahre später.|rice-korea|
+korea|bronze|-800|from:china|Slender bronze daggers link Korea with Liaoning.|Schlanke Bronzedolche verbinden Korea mit Liaoning.|korea-bronze|
+korea|iron|-250|from:china|Iron tools came with the state of Yan and with refugees from the wars in China.|Eisengeräte kamen mit dem Staat Yan und mit Flüchtlingen aus den Kriegen in China.|korea-iron|
+korea|writing|1446!|mixed:china|Korea long wrote with Chinese characters. King Sejong gave it Hangul, an alphabet made for its sounds.|Korea schrieb lange mit chinesischen Zeichen. König Sejong gab ihm Hangeul, ein Alphabet für seine Laute.||1446 Hangul
+korea|sky|640|mixed:china|The tower of Cheomseongdae in Gyeongju is taken for one of the oldest observatories still standing.|Der Turm Cheomseongdae in Gyeongju gilt als eine der ältesten erhaltenen Sternwarten.||640 The Cheomseongdae
+korea|water|1441!|own|Rain gauges of one size stood in every district, so that the harvest could be judged.|In jedem Bezirk standen gleich große Regenmesser, damit man die Ernte einschätzen konnte.||1441 The rain gauge
+korea|seafaring|-5700|own|A piece of a pine boat lay under the shell mound of Bibong-ri.|Unter dem Muschelhaufen von Bibong-ri lag der Rest eines Bootes.|bibong|
+korea|medicine|1613!|mixed:china|Heo Jun’s Donguibogam arranged the medicine of East Asia anew and named local herbs.|Heo Juns Donguibogam ordnete die Medizin Ostasiens neu und nannte einheimische Kräuter.|donguibogam|1613 The Donguibogam
+korea|money|996!|from:china|Goryeo cast its first coins, but people went on paying with cloth and rice.|Goryeo goss seine ersten Münzen, doch man zahlte weiter mit Stoff und Reis.|goryeo|
+korea|paper|740|mixed:china|A charm at Bulguksa is one of the oldest printed texts. In 1234 books were printed from movable metal type.|Ein Zaubertext aus Bulguksa ist einer der ältesten Drucke. 1234 wurden Bücher mit beweglichen Metalllettern gedruckt.||1234 Books from movable
+korea|gunpowder|1377|from:china|China kept the recipe to itself. Choe Museon worked it out, for use against pirates.|China behielt das Rezept für sich. Choe Museon fand es heraus, um Piraten abzuwehren.|choe|
+
+japan|farming|-900|from:korea|Rice in flooded fields came from Korea to Kyushu.|Der Reisanbau in gefluteten Feldern kam aus Korea nach Kyushu.|rice-korea|-300 Yoshinogari
+japan|bronze|-300|from:korea|Bronze became bells and ritual weapons. It came almost together with iron.|Aus Bronze wurden Glocken und Waffen für Rituale. Sie kam fast zugleich mit dem Eisen.|japan|
+japan|iron|-300|from:korea|Iron tools came with settlers from the mainland and cleared the land for rice.|Eisengeräte kamen mit Siedlern vom Festland und schufen Platz für Reisfelder.|japan|
+japan|writing|450|from:china,korea|Teachers from Korea brought Chinese characters. Later Japan made two scripts of syllables from them.|Lehrer aus Korea brachten chinesische Zeichen. Später machte Japan daraus zwei Silbenschriften.|japan|712 The Kojiki
+japan|building|607!|mixed:korea,china|Hōryūji has some of the oldest wooden buildings of the world.|Der Hōryūji hat einige der ältesten Holzbauten der Welt.||607 Hōryūji
+japan|seafaring|-3500|own|Dugouts lay in the shell mound of Torihama. People had crossed the sea to Japan more than 30,000 years before.|Im Muschelhaufen von Torihama lagen Einbäume. Schon mehr als 30.000 Jahre zuvor waren Menschen über das Meer nach Japan gekommen.|jomon-boat|
+japan|money|708!|from:china|The first coins of the country followed a Chinese model.|Die ersten Münzen des Landes folgten einem chinesischen Vorbild.|japan|
+japan|paper|610|from:korea|A monk from Korea is said to have brought papermaking.|Ein Mönch aus Korea soll die Papierherstellung gebracht haben.|paper-spread|
+japan|gunpowder|1543|from:portugal|Portuguese sailors sold two guns on Tanegashima. Japanese smiths soon made thousands.|Portugiesische Seeleute verkauften auf Tanegashima zwei Gewehre. Japanische Schmiede bauten bald Tausende.|japan-guns|
+
+khmer|farming|-2000|from:china|Rice farmers spread along the rivers from the north.|Reisbauern breiteten sich aus dem Norden entlang der Flüsse aus.|rice|
+khmer|bronze|-1050|from:china|New dates put the first bronze of the region in the 11th century BCE.|Neue Datierungen setzen die erste Bronze der Region ins 11. Jahrhundert v. Chr.|higham|
+khmer|iron|900|mixed|Iron had been known for a thousand years. Now furnaces at Preah Khan supplied the builders of Angkor.|Eisen war seit tausend Jahren bekannt. Nun versorgten Öfen bei Preah Khan die Bauleute von Angkor.|khmer-iron|
+khmer|writing|612|from:india|The Khmer script comes from southern India.|Die Khmer-Schrift stammt aus Südindien.|khmer-writing|
+khmer|numbers|683!|from:india|A dot for zero stands in the date of a stone inscription, one of the oldest zeros known.|Ein Punkt steht in der Jahreszahl einer Steininschrift für die Null, eine der ältesten bekannten Nullen.|khmer-zero|
+khmer|building|1113|mixed:india|Angkor Wat, a temple mountain for Vishnu, covers more ground than any other temple.|Angkor Wat, ein Tempelberg für Vishnu, bedeckt mehr Fläche als jeder andere Tempel.||1113 Suryavarman
+khmer|water|889|own|Canals and huge reservoirs evened out monsoon and dry season. The West Baray is eight kilometres long.|Kanäle und riesige Speicherbecken glichen Monsun und Trockenzeit aus. Der Westliche Baray ist acht Kilometer lang.|angkor-water|1050 The West Baray
+khmer|medicine|1186!|mixed:india|An inscription at Ta Prohm speaks of 102 hospitals in the empire of Jayavarman VII.|Eine Inschrift in Ta Prohm nennt 102 Krankenhäuser im Reich Jayavarmans VII.||1186 Ta Prohm
+khmer|money||none|No coins of Angkor are known. A Chinese visitor saw people pay with rice, cloth and gold.|Aus Angkor kennt man keine Münzen. Ein chinesischer Besucher sah, wie mit Reis, Stoff und Gold bezahlt wurde.||1296 Zhou Daguan
+
+mexico|farming|-6700|own|Maize was bred from the wild grass teosinte in the valley of the Balsas.|Im Tal des Balsas wurde aus dem Wildgras Teosinte der Mais gezüchtet.|maize|
+mexico|bronze|700|from:andes|Metalworking came by sea from South America to West Mexico: bells, needles and tweezers.|Die Metallverarbeitung kam über das Meer aus Südamerika nach Westmexiko: Glocken, Nadeln und Pinzetten.|hosler|
+mexico|iron||none|No iron was smelted in the Americas. Blades were made of obsidian, sharper than steel.|In Amerika wurde kein Eisen verhüttet. Klingen bestanden aus Obsidian, schärfer als Stahl.|hosler|
+mexico|writing|-600|own|Zapotec signs at Monte Albán name rulers and days. An older Olmec stone from Cascajal is debated.|Zapotekische Zeichen in Monte Albán nennen Herrscher und Tage. Ein älterer Stein der Olmeken aus Cascajal ist umstritten.|zapotec|
+mexico|numbers|-600|own|A dot for one, a bar for five, and counting in twenties.|Ein Punkt für eins, ein Strich für fünf, und gezählt wurde in Zwanzigern.|meso-calendar|
+mexico|sky|-600|own|A ritual year of 260 days ran beside the year of 365. Both met every 52 years.|Neben dem Jahr mit 365 Tagen lief ein Ritualjahr mit 260. Alle 52 Jahre trafen beide zusammen.|meso-calendar|
+mexico|wheel||none|Clay animals ran on wheels, but there were no carts, as there were no animals to pull them.|Tonfiguren von Tieren rollten auf Rädern, aber Wagen gab es nicht, denn es fehlten Zugtiere.|feline|
+mexico|building|-1200|own|San Lorenzo rose on a huge levelled hill, with colossal heads. The pyramids of Teotihuacan came 1,300 years later.|San Lorenzo entstand auf einem riesigen eingeebneten Hügel, mit kolossalen Köpfen. Die Pyramiden von Teotihuacan kamen 1.300 Jahre später.||-1200 Colossal heads
+mexico|water|-650|own|The Purrón dam in the valley of Tehuacán. Later the Aztecs farmed on islands in the lake, the chinampas.|Der Purrón-Damm im Tal von Tehuacán. Später bauten die Azteken auf Inseln im See an, den Chinampas.|purron|
+mexico|medicine|1552!|own|Two Aztec scholars recorded 185 healing plants, a generation after the conquest.|Zwei aztekische Gelehrte zeichneten 185 Heilpflanzen auf, eine Generation nach der Eroberung.|aztec-herbal|
+mexico|money|1400|from:maya|Cacao beans were small change, cotton cloth paid larger sums.|Kakaobohnen waren Kleingeld, größere Beträge zahlte man mit Baumwollstoff.|cacao|
+
+maya|farming|-2700|from:mexico|Bones from Belize show that maize became a daily food.|Knochen aus Belize zeigen, dass Mais zur täglichen Nahrung wurde.|maize-maya|
+maya|bronze|1100|from:mexico|Copper bells were cast at Mayapan. The great Maya cities had been built with stone tools.|In Mayapan wurden Kupferglocken gegossen. Die großen Mayastädte waren mit Steinwerkzeugen gebaut worden.|mayapan|
+maya|iron||none|No iron was smelted. Obsidian and flint served as blades.|Eisen wurde nicht verhüttet. Als Klingen dienten Obsidian und Feuerstein.|mayapan|
+maya|writing|-300|mixed:mexico|Painted signs at San Bartolo. Maya writing could record every spoken word.|Gemalte Zeichen in San Bartolo. Die Mayaschrift konnte jedes gesprochene Wort festhalten.|san-bartolo|
+maya|numbers|292!|mixed:mexico|Dates count the days from 3114 BCE, with a place for each power and a sign for zero.|Datumsangaben zählen die Tage seit 3114 v. Chr., mit einer Stelle für jede Stufe und einem Zeichen für null.|maya-numbers|292 Stela 29
+maya|sky|-250|mixed:mexico|A fragment from San Bartolo names a day of the 260-day calendar. Later tables foretold eclipses and Venus.|Ein Bruchstück aus San Bartolo nennt einen Tag des 260-Tage-Kalenders. Spätere Tafeln sagten Finsternisse und Venus voraus.|maya-calendar|
+maya|wheel||none|Loads went on people’s backs and in canoes, over raised white roads.|Lasten trugen Menschen auf dem Rücken oder Kanus, über erhöhte weiße Straßen.|feline|
+maya|building|-1000|own|The platform of Aguada Fénix is the oldest and the largest building of the Maya area.|Die Plattform von Aguada Fénix ist der älteste und größte Bau im Gebiet der Maya.|aguada-fenix|
+maya|water|-150|own|A reservoir at Tikal was cleaned with quartz and zeolite sand, one of the oldest water filters.|Ein Speicher in Tikal wurde mit Quarz- und Zeolithsand gereinigt, einer der ältesten Wasserfilter.|tikal-water|
+maya|seafaring|1502!|own|Columbus met a trading canoe with 25 paddlers, full of cloth, copper and cacao.|Kolumbus traf ein Handelskanu mit 25 Ruderern, voll mit Stoffen, Kupfer und Kakao.||1502 Columbus meets
+maya|medicine|600|own|At Piedras Negras healing plants were sold in the market beside sweat baths, and teeth were treated.|In Piedras Negras gab es auf dem Markt Heilpflanzen neben Schwitzbädern, und Zähne wurden behandelt.|maya-medicine|
+maya|money|700|own|Cacao beans and cotton cloth turned from gifts for lords into money.|Kakaobohnen und Baumwollstoffe wurden von Geschenken für Herrscher zu Geld.|cacao|
+
+andes|farming|-8000|own|Squash grew in northern Peru. Potatoes, beans, quinoa and cotton followed.|In Nordperu wuchs Kürbis. Kartoffeln, Bohnen, Quinoa und Baumwolle folgten.|squash|
+andes|bronze|-1400|own|Thin sheets of copper and gold at Mina Perdida. Bronze came about 2,000 years later.|Dünne Bleche aus Kupfer und Gold in Mina Perdida. Bronze kam rund 2.000 Jahre später.|andes-copper|
+andes|iron||none|No iron was smelted. Stones for walls were shaped with harder stones.|Eisen wurde nicht verhüttet. Mauersteine formte man mit härteren Steinen.|andes-copper|
+andes|writing||none|Knotted cords, the khipu, took the place of writing. Whether they also held words is still studied.|Knotenschnüre, die Quipus, traten an die Stelle der Schrift. Ob sie auch Worte festhielten, wird noch erforscht.|khipu|
+andes|numbers|800|own|Knots on cords stand for numbers. The Inca used places of ten, and a gap meant zero.|Knoten an Schnüren stehen für Zahlen. Die Inka nutzten Zehnerstellen, und eine Lücke bedeutete null.|wari-khipu|
+andes|sky|-300|own|Thirteen towers on the ridge of Chankillo mark where the sun rises through the year.|Dreizehn Türme auf dem Kamm von Chankillo zeigen, wo die Sonne im Lauf des Jahres aufgeht.|chankillo|
+andes|wheel||none|No carts, but llamas, runners and about 40,000 kilometres of roads with stairs and rope bridges.|Keine Wagen, aber Lamas, Läufer und rund 40.000 Kilometer Straßen mit Treppen und Seilbrücken.|technology-aztec|1530 The Inca road
+andes|building|-3000|own|Caral had platform mounds and round plazas while Egypt built its first pyramids.|Caral hatte Plattformhügel und runde Plätze, als Ägypten seine ersten Pyramiden baute.||-3000 Caral
+andes|water|-4700|own|Small canals in the Zaña valley led water to the fields, the oldest in the Americas.|Kleine Kanäle im Zaña-Tal leiteten Wasser auf die Felder, die ältesten Amerikas.|zana|
+andes|seafaring|-100|own|Rafts of balsa with sails traded along the coast, perhaps as far as Mexico.|Balsaflöße mit Segeln trieben Handel entlang der Küste, vielleicht bis Mexiko.|rafts|
+andes|medicine|1400|own|Healers opened skulls after injuries. In the time of the Inca more than four in five patients survived.|Heiler öffneten nach Verletzungen den Schädel. Zur Zeit der Inka überlebten mehr als vier von fünf Patienten.|trepanation|
+andes|money|500|own|Thin copper axes served as money on the coast of Ecuador. The Inca state ran on labour, not on coins.|Dünne Kupferäxte dienten an der Küste Ecuadors als Geld. Der Staat der Inka lebte von Arbeitsdiensten, nicht von Münzen.|axe-money|
+
+polynesia|farming|-890|from:seasia|Settlers brought taro, yams, breadfruit and pigs in their canoes. The sweet potato came later from South America.|Siedler brachten Taro, Yams, Brotfrucht und Schweine in ihren Kanus mit. Die Süßkartoffel kam später aus Südamerika.|sweet-potato|
+polynesia|bronze||none|The islands have no ore. Tools were made of basalt, shell, bone and wood.|Die Inseln haben kein Erz. Werkzeuge bestanden aus Basalt, Muscheln, Knochen und Holz.|tonga|
+polynesia|sky|1000|own|Navigators knew where on the horizon each star rises and steered by it, without any instrument.|Navigatoren wussten, wo am Horizont jeder Stern aufgeht, und steuerten danach, ganz ohne Instrumente.|star-paths|
+polynesia|building|1350|own|Stone platforms, called ahu or marae. On Easter Island they carried the moai.|Steinplattformen, Ahu oder Marae genannt. Auf der Osterinsel trugen sie die Moai.|marae|1300 Moai
+polynesia|water|900|own|On Futuna ponds for taro were fed by small canals.|Auf Futuna speisten kleine Kanäle Teiche für den Taroanbau.|futuna|
+polynesia|seafaring|-890|mixed:seasia|Outrigger and double canoes reached Tonga. About 1200 they found Hawaii, Easter Island and New Zealand.|Auslegerboote und Doppelkanus erreichten Tonga. Um 1200 fanden sie Hawaii, die Osterinsel und Neuseeland.|tonga|1200 Polynesians settle Easter Island
+
+source|adudi|The Adudi hospital in Baghdad|sci:al-adudi-bimaristan-in-baghdad-371-656-h-981-1258-bc-a-study-230j5guvid
+source|angkor-water|Fletcher and others: The water management network of Angkor|sci:the-water-management-network-of-angkor-cambodia-1fhga739lk
+source|technology-aztec|Encyclopedia.com: Technology of the Incas and Aztecs|enc:science/encyclopedias-almanacs-transcripts-and-maps/technology-incas-and-aztecs
+source|meso-calendar|Encyclopedia.com: Mesoamerican calendars|enc:environment/encyclopedias-almanacs-transcripts-and-maps/calendars-mesoamerican-calendars

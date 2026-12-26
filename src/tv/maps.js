@@ -14,6 +14,7 @@ import {hadriansWall} from '../hadriansWall.js'
 import {greatWall} from '../greatWall.js'
 import {confessions,keys as faithNames,tints} from '../confessions.js'
 import {railways} from '../railways.js'
+import {cityOutlines} from '../cityOutlines.js'
 import {roads} from '../roads.js'
 import {ice,iceSwitch,polar} from '../ice.js'
 import {islands} from '../islands.js'
@@ -48,7 +49,7 @@ export const info=()=>({
 const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
 let quiet=false
 const draw=()=>{if(!quiet)native.redraw()}
-const layers=new Map(),arriving={},ground=plans(draw),waters=aqueducts(draw),wall=hadriansWall(draw),greatwall=greatWall(draw),ways=roads(draw),tracks=railways(draw),churches=confessions(draw),frost=ice(draw),grid=graticule()
+const layers=new Map(),arriving={},ground=plans(draw),waters=aqueducts(draw),wall=hadriansWall(draw),greatwall=greatWall(draw),ways=roads(draw),tracks=railways(draw),outlines=cityOutlines(draw),churches=confessions(draw),frost=ice(draw),grid=graticule()
 let frame={},scene,rivers,chosen=null,controlled=''
 
 function prepare(id){
@@ -170,7 +171,7 @@ export function picture(next){
   frost.base(ctx,view)
   layer.base(ctx,view)
   view.roads(ctx)
-  if(history){waters.base(ctx,view);wall.base(ctx,view);greatwall.base(ctx,view);ground.base(ctx,view)}
+  if(history){outlines.base(ctx,view);waters.base(ctx,view);wall.base(ctx,view);greatwall.base(ctx,view);ground.base(ctx,view)}
   if(chosen&&!chosen.place)highlight(ctx,view,view.marks,chosen)
   const boxes=frame.boxes.map(([a,b,c,d,text])=>Object.assign([a,b,c,d],{text}))
   if(!view.city)frost.places(ctx,view,boxes)
@@ -198,6 +199,7 @@ export function ship(name,wide,left,style){
 }
 
 export {stand} from './stand.js'
+export {war} from './wars.js'
 export {sheet,shipWords} from './sheet.js'
 export {act,arrived,frame as moonFrame,moon,moonRest} from './moon.js'
 

@@ -79,3 +79,11 @@ test('the Kriegsmarine is complete by the lists of data/kriegsmarine.txt',()=>{
   for(const s of list)assert.ok(past[s.id]?.length,s.id)
   assert.ok(ships['u-47'].fate[0].includes('1941')&&ships.bismarck&&ships.tirpitz&&ships['scharnhorst-1936'])
 })
+test('events and themes of the ships exist in the history',()=>{
+  const history=name=>JSON.parse(readFileSync(new URL(`../public/history/${name}.json`,import.meta.url),'utf8'))
+  const keys=new Set(history('manifest').pages.flatMap((_,i)=>history('index-'+i)).map(r=>r[0]+' '+r[9])),{events,onMap}=read('details.json')
+  for(const [year,title] of [...events,...Object.values(onMap)])assert.ok(keys.has(year+' '+title),`${year} ${title}: correct data/ship-atlas.txt and run node scripts/ships.mjs`)
+  for(const s of index)for(const i of ships[s.id].events||[])assert.ok(events[i],s.id)
+  const marks=new Set(readdirSync(new URL('./maps/',import.meta.url)).map(f=>/area:\{id:'(.+?)'/.exec(readFileSync(new URL('./maps/'+f,import.meta.url),'utf8'))?.[1]))
+  for(const s of index)for(const mark of s.a||'')assert.ok(marks.has(mark),`${s.id}: ${mark}`)
+})

@@ -2,9 +2,20 @@
 
 The [ships register](https://h3pdesign.github.io/MapHistory/#ships) shows every ship of the expeditions, the sea battles, the hunt for the Bismarck, and the famous ocean liners, as a coloured model on a stand. A page per ship gives its facts, its story, its voyages and battles, its sources and a note on how sure the look is. Links: `#ships?ship=victory-1795` for one ship, `#ships?period=discovery&type=sail&country=spain&stories&q=columbus` for a filtered wall, `#ships?special=<id>` for a special.
 
+The wall shows the ships in groups with one row of the best known ones each. `order` in the link chooses the order: `kind` (the usual one), `country`, `period`, `year`, `name` or `length`. Without a filter for one type or country, the first three show groups. Ships without a known length stand last in the order by length.
+
+## All models
+
+[The overview](https://h3pdesign.github.io/MapHistory/#models) shows everything the atlas has as a model: the ships, the ships in full detail, aircraft, airships, rockets, spacecraft and rovers, the machines of the steam, diesel and rocket pages, the cities and the battles in 3D. Each tile leads to the place where the model is at home. Links: `#models?kind=airships`, `#models?order=year` or `name`, `#models?q=midway`.
+
+- [modelList.js](../src/modelList.js) reads the data of the galleries, so a new ship, airship, mission, machine or battle appears by itself. Rockets, spacecraft, aircraft of the sea battles and cities have their names in [modelsData.js](../src/modelsData.js). `src/models.test.js` fails when one is missing.
+- `node scripts/model-pictures.mjs` draws the pictures no other gallery has, into `public/models`.
+- The year of an aircraft of the sea battles is that of its battle, the year of a rocket or spacecraft that of its first flight in this atlas.
+- The machines are drawings, not models in 3D. Three landers without a model of their own share one, and its tile says so.
+
 ## Contents and limits
 
-- 3,608 entries. 109 of them are types: ships whose name is not known, or that go by their captain or city in the battles, share one page for each type and navy.
+- 3,609 entries. 109 of them are types: ships whose name is not known, or that go by their captain or city in the battles, share one page for each type and navy.
 - A ship that fought in several battles has one page. Same name, same navy and a similar number of guns within 30 years count as the same ship, unless she was lost before. Known exceptions stand in [ships.txt](../data/ships.txt) in the lines with `!`. Other mistakes of this kind are possible, above all in the 17th century.
 - About 150 ships have a story written for the register. The others show what the battle says about them and a text on their type.
 - Launch year, yard and some sizes of 302 ships of the battles come from [Wikidata](https://www.wikidata.org/) (CC0) in [ship-facts.txt](../data/ship-facts.txt). Only ships with one entry that fits name, navy and time were taken. Each page links its entry. The other facts of a battle come from the sources of [that battle](battles.md).
@@ -127,6 +138,15 @@ A ship has a folder there with four files:
 - `sink` gives the depth of a keel that lies deeper aft, `ownRig` replaces single ropes, `deadwood` and `rudder.own` replace those parts, `flat` marks a band that is only paint.
 - Not certain: top of the fore mast (in the fold of the book), colours (from black and white photographs), form of the windmill, places of the small boats, contents of the rooms, flag with or without the mark of the union.
 
+### Vasa
+
+- Measured on the survey drawings of the raised ship printed in a [thesis of 2014](https://www.diva-portal.org/smash/get/diva2:757931/FULLTEXT01.pdf) (pages 62 to 67): lengthwise section, plan of the hold, main section of 1962, twelve sections of the hold. Rig after [Sam Svensson](https://digitaltmuseum.se/011024643967/ritning). They are linked, not copied.
+- Unit is the Swedish foot of 0.2969 m, x runs from the sternpost. The scan is stretched in height by about 4.6 percent, so both directions have a scale of their own.
+- Two states: ready for sea in August 1628, and the brown ship of the museum with lower masts only.
+- [carving.js](../src/shipyard/vasa/carving.js) draws lions, warriors, galleries and the stern, after photographs of the painted model. `round` on a battery gives round ports, `metal` guns of bronze, `tones` the colours of the body plan.
+- She sailed no journey and fought no battle of the atlas, so her entry in ships.txt names the year 1628 itself.
+- Not certain: shape above the hold away from the main section, ports in the middle of the ship, upper masts, shades, use of the rooms in hold and orlop, gratings, flags.
+
 ## The Bismarck
 
 [The special](https://h3pdesign.github.io/MapHistory/#ships?special=bismarck) shows side view (grey or with the Baltic stripes), lengthwise section, a cross-section at any frame, the superstructure deck by deck, the deck from above, the armour and turret Anton with shells, plane, propeller and rudder.
@@ -164,3 +184,7 @@ A ship has a folder there with four files:
 - Japan 1914–1918 is a minimum: Tsingtao (295), the Mediterranean (78), the Tsukuba (305) and the Kawachi (500). No total for the navy was found, also not in the Japanese government's statistics.
 
 **Battles.** A choice, not a count of all victories. Who won Jutland and the Coral Sea is open, so both have no winner.
+
+## Themes, events and journeys
+
+`data/ship-atlas.txt` says in which events of History of the World a ship takes part: year and English title of the event, then the ids of the ships. A line with `*` gives themes to all ships of a kind, country and time. `scripts/ships.mjs` adds the events of the sea battles and of the journeys by itself, and for the submarines Black May, Regenbogen and Operation Deadlight by the dates of their history. A ship belongs to the themes of all her events. Europe, the Mediterranean, the sagas and the inventions are left out. The build stops when an event or a ship does not exist, for example after an event got a new title. The page of a ship and the specials link to all of these, and `#ships?theme=2` or `#ships?order=theme` shows the register by theme.

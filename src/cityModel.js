@@ -5,7 +5,7 @@ import {ShapeUtils,Vector2} from 'three'
 // a wall or roof comes from the shader in cityView.js, by the third number of `pattern`: the kind, and behind the point a
 // tenth of how much taller than wide one bay is, so that arches stay round.
 export const PLAIN=0,WINDOWS=1,ARCADE=2,TILES=3,OPEN=4,SEATS=5,COLUMNS=6,ORDER=7,ATTIC=8,FLUTES=9,FRIEZE=10,SLABS=11,MERLONS=12,ASHLAR=13,LATTICE=14,SPIRAL=15,HOUSE=16
-export const colours={marble:'#e6dcc6',seat:'#d2c7b0',stone:'#d8c9a9',brick:'#c08a63',plaster:'#e0c79f',tile:'#b0694a',bronze:'#a08a55',lead:'#a9aca5',sand:'#dcc896',paving:'#d9cfb8',dark:'#6b5844',green:'#6d8750',water:'#4b8794',wood:'#8b6b48',gold:'#d9ad45',red:'#a9573c',shade:'#4d3d30',terrace:'#cdb78f',relief:'#cdb896',blue:'#5f7d9c',rock:'#b9ad90'}
+export const colours={marble:'#e6dcc6',seat:'#d2c7b0',stone:'#d8c9a9',brick:'#c08a63',plaster:'#e0c79f',tile:'#b0694a',bronze:'#a08a55',lead:'#a9aca5',sand:'#dcc896',paving:'#d9cfb8',dark:'#6b5844',green:'#6d8750',water:'#4b8794',wood:'#8b6b48',gold:'#d9ad45',red:'#a9573c',shade:'#4d3d30',terrace:'#cdb78f',relief:'#cdb896',blue:'#5f7d9c',rock:'#b9ad90',limestone:'#d9ccac',slate:'#78828c',gilt:'#c9a850',river:'#416567'}
 // Colours of the screen as the amounts of light that the graphics card reckons with, from 0 to 255.
 const light=v=>Math.round(255*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4))
 const rgb=Object.fromEntries(Object.entries(colours).map(([k,v])=>[k,hex(v).map(light)]))
@@ -634,18 +634,19 @@ export function aqueduct(m,line,h,ground){
     m.quad(q(-1,1,a),q(1,1,b),q(1,-1,b),q(-1,-1,a),'stone')
   }
 }
-export function bridge(m,line,river,ground,wood){
+// half: half the width of the roadway.
+export function bridge(m,line,river,ground,wood,half=4.2){
   const [a,b]=[line[0],line.at(-1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]),f={x:(a[0]+b[0])/2,z:(a[1]+b[1])/2,ux:(b[0]-a[0])/l,uz:(b[1]-a[1])/l}
-  const y=Math.max(river+7,Math.min(river+11,(ground(...a)+ground(...b))/2+1)),long=l/2+14,ink=wood?'wood':'stone',p=(e,s,q)=>put(f,e*long,s*4.2,q),n=Math.max(2,Math.round(2*long/22)),wide=2*long/n
+  const y=Math.max(river+7,Math.min(river+11,(ground(...a)+ground(...b))/2+1)),long=l/2+14,ink=wood?'wood':'stone',p=(e,s,q)=>put(f,e*long,s*half,q),n=Math.max(2,Math.round(2*long/22)),wide=2*long/n
   for(const s of [1,-1]){
     const e=-s;m.quad(p(e,s,river-2),p(-e,s,river-2),p(-e,s,y),p(e,s,y),ink,OPEN,n,1)
-    box(m,f,-long,long,s*4.4-.3,s*4.4+.3,y-.5,y+1.3,ink,ink,ASHLAR,2,.9)
+    box(m,f,-long,long,s*(half+.2)-.3,s*(half+.2)+.3,y-.5,y+1.3,ink,ink,ASHLAR,2,.9)
   }
   for(let i=0;i<n;i++)soffit(m,p,-1+(i+.5)*2/n,.36*2/n,river-2,y,long,ink)
   // Piers with a sharp edge against the current.
   for(let i=1;i<n;i++){
     const u=-long+i*wide,t=wide*.12,q=(da,b,h)=>put(f,u+da,b,h),h=river+(y-river)*.45
-    for(const s of [1,-1]){const v=[q(-t,s*4.2,river-3),q(t,s*4.2,river-3),q(0,s*7,river-3)],w=v.map(([x,,z])=>[x,h,z]);for(const [c,d] of s>0?[[0,2],[2,1]]:[[2,0],[1,2]])m.quad(v[c],v[d],w[d],w[c],ink,ASHLAR,2,5);s>0?m.tri(w[0],w[2],w[1],ink):m.tri(w[0],w[1],w[2],ink)}
+    for(const s of [1,-1]){const v=[q(-t,s*half,river-3),q(t,s*half,river-3),q(0,s*(half+2.8),river-3)],w=v.map(([x,,z])=>[x,h,z]);for(const [c,d] of s>0?[[0,2],[2,1]]:[[2,0],[1,2]])m.quad(v[c],v[d],w[d],w[c],ink,ASHLAR,2,5);s>0?m.tri(w[0],w[2],w[1],ink):m.tri(w[0],w[1],w[2],ink)}
   }
   m.quad(p(-1,1,y+.3),p(1,1,y+.3),p(1,-1,y+.3),p(-1,-1,y+.3),'paving')
   return y
@@ -698,13 +699,30 @@ export function houses({box:[x0,z0,x1,z1],free,take,streets,tall,kind,share=1}){
 }
 const limed=['#e9dfc8','#e3d3b3','#dcc8a2','#eee4d0','#d8bd95'].map(hex)
 const walls=['#e3cfa8','#dcc096','#d3ab7c','#e8dabd','#cf9f78','#d9b58c','#c98f68'].map(hex),roofs=['#b26a4a','#a86143','#ba7752','#9d5b41','#b87350','#a96d50'].map(hex),thatch=[hex('#9a8253'),hex('#8a7449')]
+const fronts=['#d9cbaa','#cdbb95','#e0d4b8','#c9b592','#d3c09a','#bfa98a'].map(hex),northern=['#a4583f','#96503a','#b0674a','#8b4b39','#a9614a','#9c6a50','#7f5445','#b57355'].map(hex),slates=['#6f7780','#7d858c','#666c74'].map(hex)
+// A narrow house of a northern city: high roof, its ridge or its gable to the street, chimneys on the walls between neighbours.
+function townhouse(m,f,h,low,y,tint,shape,near){
+  const wall=fronts[Math.floor(tint*97)%fronts.length],roof=shape>.8?slates[Math.floor(tint*31)%3]:northern[Math.floor(tint*61)%northern.length],g=shape<.38&&f.w>f.l?side(f):f,{l,w}=g
+  const rise=Math.min(6.5,w*.46),bays=v=>Math.max(1,Math.round(v/2.6)),floors=h/Math.max(1,Math.round(h/3.1)),kind=near?HOUSE:WINDOWS
+  const p=(a,b,q)=>put(g,a*l/2,b*w/2,q),face=(a,b,c,d,long)=>m.quad(p(a,b,low),p(c,d,low),p(c,d,y+h),p(a,b,y+h),wall,kind,bays(long),h/floors,(low-y)/floors,Math.floor(tint*50)*7)
+  face(-1,1,1,1,l);face(1,-1,-1,-1,l);face(1,1,1,-1,w);face(-1,-1,-1,1,w)
+  gable(m,g,-l/2,l/2,-w/2-(near?.4:0),w/2+(near?.4:0),y+h,rise,roof,wall)
+  if(!near)return
+  for(const s of tint<.5?[-1]:[-1,1])box(m,g,s*(l/2-.45)-.4,s*(l/2-.45)+.4,-w*.12,w*.04,y+h+rise*.5,y+h+rise+1.5,near>1?'brick':wall)
+  // Windows in the roof.
+  if(near>1&&l>5&&g===f)for(const s of [-1,1])for(let i=0,n=l>8?2:1;i<n;i++){
+    const a=(i-(n-1)/2)*l*.42,b=s*w*.33,q=y+h+rise*.2
+    box(m,g,a-.65,a+.65,Math.min(b,b-s*1.6),Math.max(b,b-s*1.6),q,q+1.6,wall,roof);m.quad(...(s>0?[put(g,a-.4,b+.03,q+.3),put(g,a+.4,b+.03,q+.3),put(g,a+.4,b+.03,q+1.35),put(g,a-.4,b+.03,q+1.35)]:[put(g,a+.4,b-.03,q+.3),put(g,a-.4,b-.03,q+.3),put(g,a-.4,b-.03,q+1.35),put(g,a+.4,b-.03,q+1.35)]),'shade')
+  }
+}
 // near: 0 the plain body for the distance, 1 fewer parts for phones, 2 everything.
-// style: 'huts', 'greek' for low houses around a yard with few windows to the street, or 'town' for those of Rome.
+// style: 'huts', 'northern' for narrow houses with high roofs, 'greek' for low houses around a yard with few windows to the street, or 'town' for those of Rome.
 export function house(m,{x,z,ux,uz,l,w,h,tint,shape},ground,style,near=2){
   const huts=style==='huts',greek=style==='greek',bay=greek?5:3.2,skin=greek?WINDOWS:HOUSE
   const simple=near<2
   const f={x,z,ux,uz,l,w},at=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].map(([a,b])=>{const [px,,pz]=put(f,a*l,b*w,0);return ground(px,pz)})
   const y=(Math.max(...at)+Math.min(...at))/2,low=Math.min(...at)-1,ink=greek?limed[Math.floor(tint*97)%limed.length]:walls[Math.floor(tint*97)%walls.length],roof=huts?thatch[Math.floor(tint*31)%2]:roofs[Math.floor(tint*61)%roofs.length]
+  if(style==='northern')return townhouse(m,f,h,low,y,tint,shape,near)
   const rise=huts?h*.5:Math.min(l,w)*.2,floor=h/Math.max(1,Math.round(h/3.4)),over=.6
   const front=(p0,p1,h1,long)=>{const up=v=>[v[0],y+h1,v[2]];m.quad(p0,p1,up(p1),up(p0),ink,skin,Math.max(1,Math.round(long/bay)),h1/floor,(low-y)/floor,Math.floor(tint*50)*7)}
   const block=(a0,a1,b0,b1,h1)=>{const p=(a,b)=>put(f,a,b,low);front(p(a0,b1),p(a1,b1),h1,a1-a0);front(p(a1,b0),p(a0,b0),h1,a1-a0);front(p(a1,b1),p(a1,b0),h1,b1-b0);front(p(a0,b0),p(a0,b1),h1,b1-b0)}

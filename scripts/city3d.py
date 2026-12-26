@@ -1,7 +1,7 @@
-"""Build the ground of the 3D views of ancient cities: python3 scripts/city3d.py rome athens
+"""Build the ground of the 3D views of ancient cities: python3 scripts/city3d.py rome athens paris
 
 Writes public/plans/<city>.dem: heights in decimetres as little-endian 16-bit numbers, row by row from the north-west,
-on the grid of `ground` in src/rome3d.js and src/athens3d.js. Needs numpy, scipy, rasterio and Shapely.
+on the grid of `ground` in src/rome3d.js, src/athens3d.js and src/paris3d.js. Needs numpy, scipy, rasterio and Shapely.
 
 Copernicus GLO-30 (read from https://copernicus-dem-30m.s3.amazonaws.com) measures the surface of today with its houses.
 The lowest heights nearby, spread out again, give the ground between the houses. It still lies too high where modern Rome is
@@ -10,10 +10,18 @@ the Forum Boarium has a published ancient height; the others are estimates, so t
 
 In the file of Athens the hills and the sea around it follow, on a coarse grid that continues the fine one.
 Its hills have the heights given in Pauly-Wissowa. The top of the Acropolis is set from the outline of its walls.
+
+The ground of Paris is the bare surface without buildings that IGN measured (RGE ALTI, https://geoservices.ign.fr, Licence
+Ouverte 2.0). Cuttings, quays and embankments of today are smoothed away; the hills keep their height. The country around it
+follows on a coarse grid, and public/plans/paris-river.json holds the Seine there, from the extract of Overture Maps in the
+folder named by the variable SOURCES (paris-wide_water.parquet: rivers in the box 2.05,48.72,2.63,48.99).
 """
 import json
 import math
+import os
 import sys
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
 import numpy as np
@@ -172,5 +180,75 @@ def athens():
         print(name, round(float(heights[round((A_NORTH - y) / (A_NORTH - A_SOUTH) * (A_NY - 1)), round((x - A_WEST) / (A_EAST - A_WEST) * (A_NX - 1))]), 1))
 
 
+# Paris. The box and the grids are those of `ground` in src/paris3d.js.
+P_WEST, P_SOUTH, P_EAST, P_NORTH = 2.275, 48.815, 2.405, 48.897
+P_NX, P_NY = 394, 377
+P_CELLS, P_REACH, P_RIVER = 72, 110, 26.5
+IGN = 'https://data.geopf.fr/wms-r/wms?'
+
+
+def ign(west, south, east, north, nx, ny):
+    """Heights in metres at the middle of nx by ny cells."""
+    query = dict(SERVICE='WMS', VERSION='1.3.0', REQUEST='GetMap', LAYERS='ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES', STYLES='normal',
+                 CRS='EPSG:4326', BBOX=f'{south},{west},{north},{east}', WIDTH=nx, HEIGHT=ny, FORMAT='image/x-bil;bits=32')
+    with urllib.request.urlopen(IGN + urllib.parse.urlencode(query), timeout=120) as answer:
+        return np.frombuffer(answer.read(), '<f4').reshape(ny, nx).astype(float)
+
+
+def paris():
+    import pyarrow.parquet as pq
+    metre = 111195
+    wide = metre * math.cos(math.radians((P_SOUTH + P_NORTH) / 2))
+
+    def grid(west, south, east, north, nx, ny, finer):
+        """Heights on the points of a grid, whose outer points lie on the edge of the box."""
+        dx, dy = (east - west) / (nx - 1) / finer, (north - south) / (ny - 1) / finer
+        cells = ign(west - dx * finer / 2, south - dy * finer / 2, east + dx * finer / 2, north + dy * finer / 2, nx * finer, ny * finer)
+        cells = np.where(cells < -50, P_RIVER, cells)
+        return cells
+
+    fine = grid(P_WEST, P_SOUTH, P_EAST, P_NORTH, P_NX, P_NY, 3)
+    # Narrow cuttings and embankments go, a hill stays.
+    disc = np.hypot(*np.mgrid[-7:8, -7:8]) <= 7.5
+    fine = ndimage.gaussian_filter(ndimage.median_filter(fine, footprint=disc), 5)
+    heights = fine[1::3, 1::3]
+    lon, lat = np.meshgrid(np.linspace(P_WEST, P_EAST, P_NX), np.linspace(P_NORTH, P_SOUTH, P_NY))
+    items = json.loads((root / 'public/plans/paris.json').read_text())['items']
+    river = shapely.Polygon()
+    for item in items:
+        if item[5] == 'La Seine' or item[0] == 'h' and item[1] == 0 and item[10]:
+            for r in item[10]:
+                river = river.symmetric_difference(shapely.make_valid(shapely.Polygon(np.cumsum(np.reshape(r, (-1, 2)), axis=0) / 1e6)))
+    flat = shapely.transform(river, lambda p: p * [wide, metre])
+    far = shapely.distance(flat, shapely.points(lon * wide, lat * metre))
+    heights = np.where(far < 14, P_RIVER, np.minimum(heights, P_RIVER + 1.5 + far * .12))
+    heights = np.where(far < 14, P_RIVER, np.maximum(heights, P_RIVER + 2.5))
+
+    n = P_CELLS + 2 * P_REACH + 1
+    dx, dy = (P_EAST - P_WEST) / P_CELLS, (P_NORTH - P_SOUTH) / P_CELLS
+    west, east, south, north = P_WEST - P_REACH * dx, P_EAST + P_REACH * dx, P_SOUTH - P_REACH * dy, P_NORTH + P_REACH * dy
+    country = ndimage.gaussian_filter(grid(west, south, east, north, n, n, 3), 2.5)[1::3, 1::3]
+    rows = pq.read_table(Path(os.environ['SOURCES']) / 'paris-wide_water.parquet').to_pylist()
+    shapes = [shapely.make_valid(shapely.from_wkb(r['geometry'])) for r in rows if r['subtype'] == 'river']
+    seine = shapely.union_all([s for s in shapes if 'Polygon' in s.geom_type]).intersection(shapely.box(west, south, east, north))
+    flat = shapely.transform(seine, lambda p: p * [wide, metre])
+    parts = [p for p in shapely.get_parts(flat.buffer(8).buffer(-8).simplify(9)) if p.geom_type == 'Polygon' and p.area > 40000]
+    flat = shapely.MultiPolygon(parts)
+    lon, lat = np.meshgrid(np.linspace(west, east, n), np.linspace(north, south, n))
+    away = shapely.distance(flat, shapely.points(lon * wide, lat * metre))
+    cell = dx * wide * 1.5
+    country = np.where(away < cell, P_RIVER, np.clip(country, P_RIVER + 1, P_RIVER + 2 + (away - cell) * .15))
+    (root / 'public/plans/paris.dem').write_bytes(b''.join(np.round(h * 10).astype('<i2').tobytes() for h in (heights, country)))
+    # The river beyond the fine ground, in metres from its middle.
+    x0, y0 = (P_WEST + P_EAST) / 2 * wide, (P_SOUTH + P_NORTH) / 2 * metre
+    hole = shapely.box(P_WEST * wide, P_SOUTH * metre, P_EAST * wide, P_NORTH * metre)
+    rings = [[np.round(np.array(r.coords)[:-1] * [1, -1] - [x0, -y0]).astype(int).tolist() for r in (p.exterior, *p.interiors)]
+             for p in shapely.get_parts(flat.difference(hole)) if p.geom_type == 'Polygon']
+    (root / 'public/plans/paris-river.json').write_text(json.dumps(rings, separators=(',', ':')))
+    print('Paris', heights.min(), heights.max(), 'country', country.min(), country.max(), len(rings), 'waters')
+    for name, x, y in [('Montmartre', 2.3405, 48.8866), ('Sainte-Geneviève', 2.3465, 48.8462), ('Notre-Dame', 2.3499, 48.8530), ('Louvre', 2.3383, 48.8603), ('Belleville', 2.3890, 48.8720)]:
+        print(name, round(float(heights[round((P_NORTH - y) / (P_NORTH - P_SOUTH) * (P_NY - 1)), round((x - P_WEST) / (P_EAST - P_WEST) * (P_NX - 1))]), 1))
+
+
 for city in sys.argv[1:]:
-    {'rome': rome, 'athens': athens}[city]()
+    {'rome': rome, 'athens': athens, 'paris': paris}[city]()

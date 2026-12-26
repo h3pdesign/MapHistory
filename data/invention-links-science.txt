@@ -8,3 +8,45 @@
 60|Hero’s steam sphere|61|Temple doors that open by themselves|Both show Hero’s play with heat, air and steam.|Beide zeigen Herons Spiel mit Wärme, Luft und Dampf.
 60|Hero’s vending machine|62|A cart that follows a programme|Two machines of Hero that work without a person.|Zwei Maschinen Herons, die ohne Menschen arbeiten.
 -25|A wagon that counts the miles|62|Hero’s surveying instrument|Hero describes both, one for distances and one for angles.|Heron beschreibt beide, eins für Strecken und eins für Winkel.
+-540|Theodorus and the tools of the builders|-515|Cranes take the place of ramps|Tools and machines of the Greek builders in the age of the great temples.|Werkzeuge und Maschinen der griechischen Bauleute zur Zeit der großen Tempel.
+-450|Empedocles shows that air is a body|-269|Ctesibius builds a pump and a water organ|Air is a body, so it can be pressed and made to work.|Luft ist ein Körper, also lässt sie sich pressen und zur Arbeit nutzen.
+-450|Empedocles shows that air is a body|1654|Guericke's vacuum demonstration at Regensburg|From the proof that air is a body to the proof that it can be taken away.|Vom Nachweis, dass Luft ein Körper ist, zum Nachweis, dass man sie entfernen kann.
+-235|Eratosthenes maps the known world|1569|Mercator's world map|Both put the whole known world on one net of lines.|Beide bringen die ganze bekannte Welt auf ein Netz von Linien.
+64|Seneca on earthquakes and comets|1880|Milne's seismograph|From thinking about earthquakes to measuring them.|Vom Nachdenken über Erdbeben zu ihrer Messung.
+300|Zosimus describes the art of distilling|1853|Kerosene lamp|The fuel of the lamp is distilled from petroleum.|Der Brennstoff der Lampe wird aus Erdöl destilliert.
+1662|Boyle’s law of air|1654|Guericke's vacuum demonstration at Regensburg|Boyle reads of Guericke’s pump and has a better one built.|Boyle liest von Guerickes Pumpe und lässt eine bessere bauen.
+1662|Boyle’s law of air|1643|Torricelli's mercury barometer|A tube of mercury shows the pressure of the air.|Ein Rohr mit Quecksilber zeigt den Druck der Luft.
+1655|Huygens finds Titan and the ring of Saturn|1656|Huygens' pendulum clock|Huygens works on telescopes and clocks at the same time.|Huygens arbeitet zugleich an Fernrohren und Uhren.
+1583|Galileo and the swinging pendulum|1656|Huygens' pendulum clock|The even swing of the pendulum becomes a clock.|Aus dem gleichmäßigen Schwingen des Pendels wird eine Uhr.
+1610|Galileo’s Starry Messenger|1608|Telescope patent application in the Netherlands|Galileo builds the new Dutch instrument himself and turns it to the sky.|Galilei baut das neue niederländische Gerät nach und richtet es auf den Himmel.
+1676|Leeuwenhoek reports microorganisms|1590|Compound microscope|The microscope opens a world that nobody knew of.|Das Mikroskop öffnet eine Welt, von der niemand wusste.
+1684|Leibniz publishes the calculus|1673|Leibniz's stepped-drum calculator|Leibniz wants to turn thinking into calculating, on paper and by machine.|Leibniz will Denken in Rechnen verwandeln, auf dem Papier und mit der Maschine.
+1754|Black finds a gas that is not air|1769|Watt patents a separate condenser|Black’s work on heat helps his friend Watt to understand the steam engine.|Blacks Arbeiten über Wärme helfen seinem Freund Watt, die Dampfmaschine zu verstehen.
+1766|Cavendish collects hydrogen|1783|Hydrogen balloon|The light gas lifts the first hydrogen balloon.|Das leichte Gas trägt den ersten Wasserstoffballon.
+1786|Galvani's frog legs|1800|Volta describes the electric battery|Volta doubts Galvani’s explanation and builds the battery.|Volta zweifelt an Galvanis Erklärung und baut die Batterie.
+1807|Davy splits potash with electricity|1800|Volta describes the electric battery|A large battery gives Davy the current to split the salts.|Eine große Batterie liefert Davy den Strom, um die Salze zu zerlegen.
+1807|Davy splits potash with electricity|1886|Hall's aluminium process|Splitting with electricity later makes aluminium cheap.|Das Zerlegen mit Strom macht später Aluminium billig.
+1820|Ørsted links electricity and magnetism|1833|Telegraph of Gauss and Weber|A current moves a needle far away, and that carries messages.|Ein Strom bewegt eine ferne Nadel, und so reisen Nachrichten.
+1824|Carnot asks what steam can do at best|1893|Diesel engine|Diesel wants to come as close as he can to Carnot’s ideal engine.|Diesel will Carnots idealer Maschine so nahe wie möglich kommen.
+1801|Young shows that light is a wave|1947|Holography|Holograms record how waves of light overlap.|Hologramme halten fest, wie sich Lichtwellen überlagern.
+1838|All plants are built of cells|1818|Amici's reflecting microscope|Better microscopes show the cells clearly.|Bessere Mikroskope zeigen die Zellen deutlich.
+1865|Maxwell finds that light is electricity and magnetism|1886|Hertz produces radio waves|Hertz produces the waves that Maxwell had calculated.|Hertz erzeugt die Wellen, die Maxwell berechnet hatte.
+1865|Maxwell finds that light is electricity and magnetism|1861|Colour photograph|Maxwell also shows the first colour photograph.|Maxwell zeigt auch das erste Farbfoto.
+1865|Kekulé dreams of a ring|1868|Synthetic alizarin|Only the ring makes it clear how such dyes are built.|Erst der Ring macht klar, wie solche Farbstoffe aufgebaut sind.
+1876|70,000 rubber seeds leave Brazil|1839|Vulcanised rubber|Vulcanising makes rubber useful, and the demand grows.|Erst das Vulkanisieren macht Gummi brauchbar, und der Bedarf wächst.
+1882|Koch finds the cause of tuberculosis|1921|BCG vaccine against tuberculosis|A vaccine against the disease whose germ Koch found.|Ein Impfstoff gegen die Krankheit, deren Erreger Koch fand.
+1905|Einstein’s remarkable year|1960|Laser|Einstein’s light quanta are the root of the laser.|Einsteins Lichtquanten sind die Wurzel des Lasers.
+1912|Rays from space found in a balloon|1911|Cloud chamber|The cloud chamber makes the tracks of the rays visible.|Die Nebelkammer macht die Spuren der Strahlen sichtbar.
+1915|Einstein’s general theory of relativity|1978|First GPS satellite|The clocks of the satellites are corrected with Einstein’s theory.|Die Uhren der Satelliten werden mit Einsteins Theorie korrigiert.
+1926|Schrödinger publishes his wave equation|1981|Scanning tunnelling microscope|The microscope uses an effect that only quantum mechanics allows.|Das Mikroskop nutzt einen Effekt, den nur die Quantenmechanik erlaubt.
+1932|Chadwick discovers the neutron|1934|Patent on the nuclear chain reaction|Two years later Szilard thinks of a chain reaction with neutrons.|Zwei Jahre später denkt Szilard an eine Kettenreaktion mit Neutronen.
+1933|Radio waves from the Milky Way|1937|Dish radio telescope|Grote Reber follows up Jansky’s discovery with a dish of his own.|Grote Reber geht Janskys Entdeckung mit einer eigenen Schüssel nach.
+1940|Bats see with sound|1917|Active sonar|Bats and sonar find their way by the same principle.|Fledermäuse und Sonar orten nach demselben Prinzip.
+1945|Dorothy Hodgkin sees the shape of penicillin|1912|X-ray crystallography|X-rays show how the atoms lie in the crystal.|Röntgenstrahlen zeigen, wie die Atome im Kristall liegen.
+1945|Dorothy Hodgkin sees the shape of penicillin|1940|Penicillin made into a drug|The new drug is known before its structure.|Das neue Mittel ist früher bekannt als sein Aufbau.
+1953|How old is the Earth?|1919|Mass spectrograph|A mass spectrometer counts the kinds of lead in the meteorite.|Ein Massenspektrometer zählt die Bleiarten im Meteoriten.
+1936|Turing's paper on computable numbers|1931|Gödel finds the limits of proof|Turing carries Gödel’s idea over to machines.|Turing überträgt Gödels Gedanken auf Maschinen.
+2003|The human genome is read|1977|Reading DNA letter by letter|The genome project uses Sanger’s method on a large scale.|Das Genomprojekt nutzt Sangers Verfahren im Großen.
+2015|Space itself trembles|1960|Laser|Laser light measures the tiny change in length.|Laserlicht misst die winzige Längenänderung.
+1928|Raman and the blue of the sea|1960|Laser|Laser light makes the weak Raman effect easy to use.|Laserlicht macht den schwachen Raman-Effekt gut nutzbar.
+1910|A fly with white eyes|1973|Genes moved between species|From the first gene with a place to genes that can be moved.|Vom ersten Gen mit festem Platz zu Genen, die man verpflanzen kann.

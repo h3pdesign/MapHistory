@@ -1,0 +1,615 @@
+# The cities whose built-up area has about a million people or more today, for scripts/outlines.py, which says how to write a line.
+# From the populations of towns in OpenStreetMap (Overture Maps, release 2026-12-16.0), without those that stand for a province or a district.
+# Added by hand: areas whose main town alone has fewer people, such as Lisbon or Boston, and cities without a population there, such as Lima.
+San Francisco||-122.42|37.77|x
+Taipei|Taipeh|121.564|25.0375
+Manila||120.98|14.5904
+Seoul||126.978|37.5667
+Khartoum|Khartum|32.5349|15.5636|x
+Cairo|Kairo|31.2357|30.0444
+Guangzhou||113.259|23.1288
+Pretoria||28.19|-25.75
+Shanghai||121.469|31.2323
+Beijing|Peking|116.391|39.9057||beijing
+Dhaka||90.389|23.7644
+Chengdu||104.063|30.6599
+Shenzhen||114.055|22.5446
+Kinshasa||15.3123|-4.3217
+Delhi||77.217|28.6665
+Istanbul||28.9759|41.0064|x|constantinople
+Karachi|Karatschi|67.0207|24.8547
+Ho Chi Minh City|Ho-Chi-Minh-Stadt|106.717|10.7737
+Tianjin||117.196|39.0844
+Tokyo|Tokio|139.764|35.6769
+Suzhou||120.621|31.3111
+Moscow|Moskau|37.6175|55.7505||moscow
+Zhengzhou||113.619|34.7473
+Wuhan||114.292|30.5789
+Mumbai||72.8692|19.055|x
+Xi'an||108.942|34.261
+São Paulo||-46.6334|-23.5507
+Lahore||74.3142|31.5657
+Bengaluru|Bangalore|77.5901|12.9768
+Jakarta||106.827|-6.1754
+Hangzhou||120.205|30.249
+Chongqing||106.548|29.5657
+Shijiazhuang||114.509|38.043
+Qingdao||120.378|36.0663
+Foshan||113.116|23.024
+Hefei||117.281|31.8666
+Nanjing||118.779|32.0438
+Wenzhou||120.695|27.9964
+Weifang||119.156|36.7075
+Mexico City|Mexiko-Stadt|-99.1332|19.4326||tenochtitlan
+Jinan||117.114|36.652
+Handan||114.486|36.6108
+Shenyang||123.428|41.8026
+Changchun||125.318|43.8845
+Zhoukou||114.642|33.6306
+Quanzhou||118.672|24.8755
+London||-0.1278|51.5074||london
+Xuzhou||117.181|34.2665
+Heze||115.447|35.2477
+Nanning||108.318|22.8158
+Hanoi||105.854|21.0283
+New York||-74.006|40.7127|x|newyork
+Jining||116.585|35.4125
+Fuzhou||119.292|26.0775
+Dongguan||113.745|23.0184
+Fuyang||115.809|32.8927
+Bogotá||-74.0836|4.6534
+Tehran|Teheran|51.3896|35.6893
+Nantong||120.891|31.9828
+Tangshan||118.174|39.6296
+Ningbo||121.55|29.872
+Abidjan||-4.0161|5.3204
+Hong Kong|Hongkong|114.158|22.2818|x
+Wuxi||120.295|31.5777
+Dalian||121.61|38.913
+Yancheng||120.158|33.3496
+Yulin||110.153|22.6348
+Baghdad|Bagdad|44.3872|33.3062
+Cangzhou||116.851|38.3043
+Shaoyang||111.463|27.2432
+Surat||72.8317|21.2095
+Hyderabad||78.4741|17.3606
+Zunyi||106.915|27.6898
+Shangrao||117.938|28.4583
+Ahmedabad||72.5801|23.0215
+Rio de Janeiro||-43.2094|-22.911|x
+Santiago||-70.6511|-33.4377
+Prayagraj||81.8338|25.4381
+Jieyang||116.368|23.5532
+Qujing||103.794|25.4936
+Ankara||32.854|39.9208
+Changde||111.693|29.0346
+Xinxiang||113.92|35.3021
+Saint Petersburg|Sankt Petersburg|30.3162|59.9387||petersburg
+Dezhou||116.353|37.4364
+Singapore|Singapur|103.852|1.2899
+Bangkok||100.493|13.7525
+Xiangyang||112.116|32.011
+Yichun||114.411|27.817
+Shantou||116.678|23.3564
+Dar es Salaam|Daressalam|39.2804|-6.8161
+Qiqihar||123.95|47.3392
+Jinhua||119.649|29.108
+Melbourne||144.963|-37.8142
+Suzhou (Anhui)||116.959|33.6482
+Yuncheng||111.002|35.0276
+Changsha||112.972|28.2001
+Changzhou||119.969|31.8123
+Riyadh|Riad|46.716|24.6389
+Yangon||96.161|16.7967
+Nanchang||115.9|28.6773
+Pingdingshan||113.29|33.7393
+Taiyuan||112.544|37.87
+Guilin||110.291|25.278
+Shaoxing||120.577|29.9992
+Mianyang||104.716|31.4603
+Zhangzhou||117.642|24.5165
+Huai'an||119.02|33.5978
+Jiujiang||115.948|29.6654
+Suqian||118.27|33.9645
+Sydney||151.208|-33.8698||sydney
+Chennai||80.2808|13.0801
+Kaifeng||114.305|34.7991
+Haiphong|Hải Phòng|106.679|20.8831
+Huizhou||114.413|23.1125
+Lucknow||80.9346|26.8381
+Yangzhou||119.408|32.3969
+Alexandria||29.8952|31.1992||alexandria
+Taizhou||119.918|32.458
+Zhongshan||113.387|22.5197
+İzmir|Izmir|27.1285|38.4193
+Kolkata|Kalkutta|88.3639|22.5726
+Jiangmen||113.076|22.5817
+Hengshui||115.668|37.7364
+Johannesburg||28.0497|-26.205
+Lianyungang||119.217|34.5933
+Lu'an||116.514|31.7383
+Zhangjiakou||114.878|40.8171
+Guiyang||106.709|26.5878
+Xuchang||113.846|34.0393
+Dubai||55.2924|25.2647||dubai
+Fuzhou (Jiangxi)||116.353|27.9511
+Anqing||117.052|30.5276
+Liuzhou||109.424|24.3285
+Guigang||109.595|23.1145
+Yichang||111.28|30.6941
+Ürümqi|Urumtschi|87.6139|43.8244
+Los Angeles||-118.243|34.0537
+Zhuzhou||113.128|27.8306
+Amman||35.924|31.9516
+Chuzhou||118.314|32.3027
+New Taipei|Neu-Taipeh|121.466|25.012
+Pyongyang|Pjöngjang|125.753|39.0197
+Linfen||111.508|36.0833
+Yokohama||139.634|35.4503
+Berlin||13.3951|52.5174||berlin
+Binzhou||117.965|37.3821
+Cape Town|Kapstadt|18.4172|-33.9288
+Yulin (Shaanxi)||109.729|38.2851
+Qingyuan||113.051|23.6833
+Lanzhou||103.84|36.0526
+Wuhu||118.428|31.3536
+Puyang||115.023|35.7631
+Kunming||102.717|25.0399
+Jiaxing||120.751|30.7474
+Jiaozuo||113.236|35.2157
+Xiamen||118.085|24.4801
+Caracas||-66.9146|10.5061
+Guayaquil||-79.8869|-2.1901
+Addis Ababa|Addis Abeba|38.7524|9.0358
+Madrid||-3.7035|40.4168||madrid
+Deyang||104.39|31.1244
+Busan||129.075|35.18
+Hohhot||111.66|40.8185
+Durban||31.0099|-29.8618
+Jeddah|Dschidda|39.1742|21.5504
+Algiers|Algier|3.0588|36.7729
+Siping||124.365|43.167
+Shiyan||110.793|32.6315
+Changzhi||113.099|36.183
+Datong||113.295|40.0923
+Bengbu||117.383|32.9176
+Kabul||69.1851|34.527
+Indore||75.8682|22.7204
+Jinzhong||112.738|37.6867
+Bursa||29.0675|40.1826
+Casablanca||-7.62|33.5945
+Zhenjiang||119.42|32.1894
+Faisalabad||73.0923|31.4221
+Harbin||126.628|45.7594
+Nairobi||36.8173|-1.289
+Pune||73.8545|18.5214
+Varanasi||83.0076|25.3356
+Athens|Athen|23.7348|37.9756||athens
+Quezon City||121.049|14.6511
+Jaipur||75.819|26.9155
+Da Nang|Đà Nẵng|108.224|16.0685
+Ibadan||3.8972|7.3784
+Huainan||117.013|32.5867
+Mashhad|Maschhad|59.6059|36.2975
+Qinhuangdao||119.594|39.9368
+Zibo||118.049|36.813
+Tashkent|Taschkent|69.2787|41.3123
+Incheon||126.705|37.456
+Heyuan||114.695|23.7468
+Kyiv|Kiew|30.5241|50.45||kyiv
+Daqing||125.102|46.5969
+Huzhou||120.085|30.8943
+Buenos Aires||-58.3888|-34.6096
+Jingmen||112.193|31.0376
+Tongliao||122.26|43.6152
+Weihai||122.115|37.5121
+Rome|Rom|12.4829|41.8933||rome
+Kaohsiung||120.312|22.6203
+Taichung||120.648|24.1632
+Kanpur||80.3218|26.4609
+Surabaya||112.738|-7.2463
+Xiangtan||112.939|27.8328
+Chicago||-87.6244|41.8756
+Toronto||-79.3839|43.6535
+Antalya||30.703|36.8866
+Linyi||118.351|35.1032
+Baotou||109.945|40.6175
+Jinzhou||121.119|41.1087
+Osaka||135.501|34.6938
+Giza|Giseh|31.2118|29.9871
+Quito||-78.5123|-0.2202
+Mogadishu|Mogadischu|45.3419|2.0349
+Luanda||13.244|-8.8273
+Chattogram|Chittagong|91.8344|22.3338
+Chaozhou||116.62|23.6566
+Medan||98.6742|3.5895
+Visakhapatnam||83.2921|17.6936
+Huangshi||115.033|30.2025
+Daegu||128.602|35.8713
+Guatemala City|Guatemala-Stadt|-90.5133|14.6416
+Medellín||-75.5736|6.2443
+Huludao||120.832|40.7094
+Fortaleza||-38.5218|-3.7305
+Yangjiang||111.978|21.8603
+Salvador||-38.4813|-12.9822
+Nagpur||79.0821|21.1498
+Dakar||-17.4479|14.6934
+Kano||8.522|11.994
+Omdurman||32.4777|15.6446
+Bandung||107.607|-6.9218
+Accra||-0.2012|5.5571
+Bekasi||106.995|-6.235
+Xining||101.776|36.6173
+Almaty||76.9457|43.2364
+Jodhpur||73.0351|26.2968
+Yingkou||122.232|40.6647
+Belo Horizonte||-43.9451|-19.9227
+Houston||-95.3677|29.7589
+Yuxi||102.527|24.3511
+Baku||49.8328|40.3756
+Valencia||-68.0004|10.17
+Brisbane||153.024|-27.469
+Cali||-76.5325|3.452
+Adana||35.3253|36.9864
+Nagoya||136.9|35.1851
+Ludhiana||75.8516|30.909
+Jincheng||112.845|35.4913
+Tangerang||106.638|-6.1762
+Ganzhou||114.929|25.8332
+Gaziantep||37.3793|37.0628
+Konya||32.4924|37.8727
+Ma'anshan||118.505|31.6866
+Jiamusi||130.375|46.8037
+Basra||47.8091|30.4952
+Ulanqab||113.132|40.9903
+Şanlıurfa||38.7919|37.1596
+Haikou||110.196|20.0462
+Paris||2.3484|48.8535||paris
+Aleppo||37.1637|36.1992
+Tripoli|Tripolis|13.1778|32.8967
+Zaozhuang||117.318|34.8109
+Quzhou||118.854|28.9739
+Rawalpindi||73.0537|33.5915
+Nanyang||112.529|33.001
+Izmit||29.9407|40.7654
+Manaus||-59.9825|-3.1316
+Perth||115.861|-31.9559
+Vienna|Wien|16.3725|48.2084||vienna
+Dongying||118.669|37.4335
+Gujranwala||74.1934|32.1525
+Phnom Penh||104.922|11.5683
+Maracaibo||-71.6444|10.6498
+Douala|Duala|9.7062|4.0429
+Minsk||27.5618|53.9025
+Kuala Lumpur||101.694|3.1517
+Sapporo||141.354|43.0619
+Huaibei||116.793|33.9566
+Peshawar|Peschawar|71.5787|34.0124
+Isfahan||51.665|32.6708
+Putian||119.003|25.4557
+Brazzaville||15.2712|-4.2694
+Luoyang||112.448|34.6197
+Ouagadougou||-1.5271|12.3682
+Jilin||126.544|43.835
+Tainan||120.185|22.9912
+Bucharest|Bukarest|26.1027|44.4361
+Multan||71.472|30.1978
+Yantai||121.442|37.4619
+Warsaw|Warschau|21.0067|52.232||warsaw
+Hamburg||10.0013|53.5502||hamburg
+Pingxiang||113.883|27.6603
+Davao City|Davao-Stadt|125.608|7.0648
+Mosul|Mossul|43.1291|36.3416
+Thane||72.9702|19.1943
+Yaoundé|Jaunde|11.5213|3.869
+Tijuana||-117.037|32.5365
+Bamako||-8.0003|12.6493
+Diyarbakır|Diyarbakir|40.2364|37.9162
+Bhopal||77.402|23.2585
+Mersin||34.6298|36.7978
+Curitiba||-49.2713|-25.4296
+Montreal||-73.5698|45.5032
+Havana|Havanna|-82.359|23.1353
+South Tangerang|Tangerang Selatan|106.709|-6.3227
+Kigali||30.114|-1.9534
+Lusaka||28.2818|-15.4163
+Tai'an||117.081|36.2003
+Hyderabad (Sindh)||68.3715|25.3868
+Pimpri-Chinchwad||73.801|18.6279
+Ghaziabad||77.412|28.6712
+Erbil||44.0094|36.1912
+Barcelona||2.1771|41.3826||barcelona
+Caloocan||120.972|14.6513
+Karaj|Karadsch|50.9905|35.8225
+Palembang||104.757|-2.9888
+Semarang||110.423|-6.9904
+Madurai||78.1141|9.9261
+Mbuji-Mayi||23.5998|-6.1259
+Budapest||19.0402|47.4979||aquincum budapest
+Zhuhai||113.572|22.2737
+Ulaanbaatar|Ulan Bator|106.918|47.9185
+Conakry||-13.6998|9.5171
+Cordoba|Córdoba|-64.1834|-31.4167
+Kunshan||120.977|31.3869
+Ecatepec de Morelos||-99.0487|19.5994
+Novosibirsk|Nowosibirsk|82.9227|55.0288
+Jinshui||113.654|34.8016
+Beihai||109.117|21.4845
+Fukuoka||130.402|33.5899
+Zhanjiang||110.355|21.2737
+Santa Cruz de la Sierra||-63.1821|-17.7834
+Phoenix||-112.074|33.4484
+Harare||31.0457|-17.8318
+Philadelphia||-75.1635|39.9527
+Jingdezhen||117.173|29.2713
+Xiaoshan||120.26|30.1862
+León||-101.683|21.122
+Siliguri||88.431|26.7164
+Hebi||114.291|35.7495
+Shiraz|Schiras|52.5378|29.606
+San Salvador||-89.1912|13.6976
+Tabriz||46.2979|38.0739
+Anshan||122.99|41.1076
+Puebla||-98.1982|19.0438
+Kawasaki||139.704|35.5307
+Bozhou||115.773|33.8491
+Shangqiu||115.651|34.4168
+Mecca|Mekka|39.8269|21.4208
+Sana'a|Sanaa|44.2059|15.3539
+Kumasi||-1.6233|6.6986
+Kampala||32.5814|0.3177
+Munich|München|11.5754|48.1371||munich
+Ciudad Juárez||-106.483|31.739
+Agra||78.0098|27.1753
+Luohe||114.029|33.5712
+Xingtai||114.5|37.0617
+Auckland||174.723|-36.8958
+Yekaterinburg|Jekaterinburg|60.6008|56.8382
+Recife||-34.8848|-8.0585
+Nashik|Nasik|73.7902|20.0112
+Kyoto|Kyōto|135.768|35.0116
+Gwangju||126.852|35.1595
+Kharkiv|Charkiw|36.231|49.9923
+Daejeon||127.385|36.3497
+Baoji||107.232|34.361
+Goiânia||-49.2533|-16.6809
+San Antonio||-98.4951|29.4246
+Makassar||119.412|-5.1343
+Maracay||-67.589|10.2375
+Damascus|Damaskus|36.3096|33.5131
+Milan|Mailand|9.1896|45.4642||milan
+Antananarivo||47.5256|-18.91
+Kayseri||35.4873|38.7219
+San Diego||-117.164|32.7157
+Guadalajara||-103.338|20.672
+Port Harcourt||7.0189|4.7677
+Porto Alegre||-51.2304|-30.0325
+Tbilisi|Tiflis|44.8014|41.6935
+Barranquilla||-74.7926|10.9939
+Xianyang||108.713|34.3323
+Fushun||123.924|41.8693
+Bishkek|Bischkek|74.6037|42.8761
+Bhubaneshwar||85.8395|20.2603
+Montevideo||-56.1913|-34.9059
+Doha||51.5264|25.2856
+Taguig||121.075|14.5271
+Meerut||77.7062|28.9963
+Belém||-48.4682|-1.4506
+Mombasa||39.6672|-4.0505
+Yinchuan||106.227|38.4872
+Guarulhos||-46.5278|-23.4676
+Dallas||-96.7969|32.7763
+Rajkot||70.8028|22.3053
+Sofia||23.3217|42.6977
+Prague|Prag|14.4213|50.0875||prague
+Port-au-Prince||-72.3396|18.5473
+Soweto||27.89|-26.2228
+Calgary||-114.058|51.0456
+Fuxin||121.645|42.0152
+Zapopan||-103.391|20.7211
+Kazan|Kasan|49.1115|55.7946
+Beirut||35.4784|33.8959
+Kalyan-Dombivli||73.1293|19.2392
+Adelaide||138.6|-34.9282
+Nizhny Novgorod|Nischni Nowgorod|44.0051|56.3265
+Maputo||32.5675|-25.9662
+Yiwu||120.07|29.3093
+Yueyang||113.123|29.3595
+Xinyang||114.085|32.1462
+Liaocheng||115.964|36.4442
+Shymkent|Schymkent|69.5883|42.3147
+Al-Najaf|Al-Nadschaf|44.33|32.001
+Vasai-Virar||72.8197|19.421
+Maoming||110.921|21.6657
+Mandalay||96.0971|21.9908
+Suwon||127.029|37.2633
+Hiroshima||132.452|34.3917
+Belgrade|Belgrad|20.4569|44.8178||belgrade
+Maiduguri||13.1536|11.8395
+Batam||104.038|1.1031
+Pekanbaru||101.452|0.5262
+Ahwaz|Ahvaz|48.6793|31.3231
+Khartoum North|Bahri|32.5346|15.6478
+Saitama||139.646|35.8616
+Srinagar||74.8204|34.0747
+Dushanbe|Duschanbe|68.7854|38.5767
+Chelyabinsk|Tscheljabinsk|61.4026|55.1598
+Chifeng||118.943|42.2812
+Aurangabad||75.339|19.8773
+Fez|Fès|-5.0162|34.0347
+Ulsan||129.312|35.5392
+Samara||50.1015|53.1956
+Dhanbad||86.431|23.7953
+Baoding||115.491|38.858
+Jingzhou||112.234|30.3376
+Langfang||116.693|39.5302
+Benin City|Benin-Stadt|5.6221|6.3331
+Anyang||114.387|36.0979
+Rizhao||119.521|35.4179
+Lubumbashi||27.4826|-11.6642
+Campinas||-47.0596|-22.9056
+Xinyu||114.912|27.8214
+Hengyang||112.567|26.8971
+Amritsar||74.8787|31.6357
+Tegucigalpa||-87.2047|14.1058
+Navi Mumbai||73.0199|19.0308
+Jianxi||112.389|34.6589
+Rostov-on-Don|Rostow am Don|39.7199|47.2223
+Oslo||10.739|59.9133||oslo
+Omsk||73.3715|54.9914
+Yerevan|Eriwan|44.5126|40.1777
+Mwanza||32.9014|-2.5197
+Medina||39.6111|24.4712
+Sendai||140.869|38.2678
+Krasnoyarsk|Krasnojarsk|92.8726|56.0091
+N'Djamena|N’Djamena|15.0503|12.1192
+Panama City|Panama|-79.5342|8.9714
+Bogor||106.797|-6.5964
+Dnipro||35.0418|48.468
+Onitsha||6.8019|6.1462
+Nezahualcóyotl||-99.0182|19.4079
+Qom|Ghom|50.8801|34.6423
+Ufa||55.9475|54.7261
+Ranchi||85.325|23.3701
+Cologne|Köln|6.96|50.9384||cologne
+Voronezh|Woronesch|39.2006|51.6606
+Coimbatore||76.9628|11.0018
+Vijayawada||80.6238|16.5192
+Kajang||101.79|2.9948
+Goyang||126.832|37.6582
+São Luís||-44.2964|-2.5295
+Birmingham||-1.9027|52.4797
+San Jose||-121.891|37.3362
+Managua||-86.2737|12.1547
+Ashgabat|Aschgabat|58.3823|37.9405
+Rosario||-60.6617|-32.9594
+Santo Domingo||-69.8918|18.4714
+Cartagena||-75.5442|10.4266
+Chandigarh||76.7797|30.7334
+Perm||56.2319|58.0109
+Niamey||2.1098|13.5248
+Aba||7.3651|5.1128
+Shubra al Khayma||31.2422|30.1286
+Monrovia||-10.806|6.3204
+Edmonton||-113.491|53.5462
+Raipur||81.6337|21.2381
+Islamabad||73.0652|33.6938
+Odesa|Odessa|30.7323|46.4843
+Pointe-Noire||11.8503|-4.7975
+Decheng||116.294|37.4501
+Volgograd|Wolgograd|44.5153|48.7082
+Marrakesh|Marrakesch|-7.9892|31.6258||marrakesh
+Kota||75.8574|25.1737
+Quetta||67.0172|30.1958
+Padang||100.363|-0.9248
+Guwahati||91.7539|26.1806
+Zhumadian||114.016|33.0116
+Lima||-77.035|-12.05
+Lagos||3.37|6.52
+Brasília||-47.9|-15.82
+Vitória||-40.31|-20.3
+Santos||-46.33|-23.96
+Natal||-35.21|-5.8
+Maceió||-35.72|-9.64
+João Pessoa||-34.88|-7.13
+Lisbon|Lissabon|-9.14|38.73|x|lisbon
+Porto||-8.62|41.16
+Copenhagen|Kopenhagen|12.57|55.68|x|copenhagen
+Stockholm||18.06|59.33||stockholm
+Amsterdam||4.9|52.37||amsterdam
+Rotterdam||4.48|51.92
+Brussels|Brüssel|4.35|50.85||brussels
+Antwerp|Antwerpen|4.4|51.22||antwerp
+Dublin||-6.26|53.34||dublin
+Manchester||-2.24|53.48
+Leeds||-1.55|53.8
+Glasgow||-4.25|55.86
+Helsinki||24.94|60.17||helsinki
+Naples|Neapel|14.26|40.85||neapolis
+Turin||7.68|45.07
+Lyon||4.84|45.76||lyon
+Marseille||5.38|43.3||marseille
+Lille||3.06|50.63
+Valencia (Spain)|Valencia (Spanien)|-0.376|39.47
+Seville|Sevilla|-5.99|37.39||seville
+Frankfurt|Frankfurt am Main|8.68|50.11||frankfurt
+Stuttgart||9.18|48.78
+Essen and the Ruhr|Essen und das Ruhrgebiet|7.01|51.46
+Katowice|Kattowitz|19.02|50.26
+Boston||-71.06|42.36||boston
+Washington||-77.03|38.9||washington
+Baltimore||-76.61|39.29
+Miami||-80.2|25.78
+Atlanta||-84.39|33.75
+Detroit||-83.05|42.33
+Seattle||-122.33|47.61
+Denver||-104.99|39.74
+Minneapolis||-93.27|44.98
+Tampa||-82.46|27.95
+St. Louis||-90.2|38.63
+Portland||-122.68|45.52
+Las Vegas||-115.14|36.17
+Sacramento||-121.49|38.58
+Orlando||-81.38|28.54
+Cleveland||-81.69|41.5
+Pittsburgh||-80|40.44
+Cincinnati||-84.51|39.1
+Kansas City||-94.58|39.1
+Indianapolis||-86.16|39.77
+Columbus||-83|39.96
+Charlotte||-80.84|35.23
+Milwaukee||-87.91|43.04
+Austin||-97.74|30.27
+Vancouver||-123.12|49.26
+Ottawa||-75.7|45.42
+Monterrey||-100.31|25.67
+Toluca||-99.65|19.29
+Querétaro||-100.39|20.59
+San Juan||-66.07|18.42
+San José||-84.08|9.93
+Asunción||-57.6|-25.29
+La Paz||-68.13|-16.5
+Barquisimeto||-69.32|10.07
+Bucaramanga||-73.12|7.12
+Mendoza||-68.84|-32.89
+Tunis||10.18|36.81
+Rabat||-6.84|34.02
+Tangier|Tanger|-5.81|35.77
+Abuja||7.49|9.06
+Kaduna||7.44|10.52
+Lomé||1.22|6.13
+Cotonou||2.42|6.37
+Freetown||-13.23|8.48
+Nouakchott||-15.98|18.09
+Lilongwe||33.79|-13.98
+Kananga||22.42|-5.9
+Kuwait City|Kuwait-Stadt|47.98|29.37
+Manama||50.58|26.22
+Muscat|Maskat|58.41|23.59
+Abu Dhabi||54.37|24.47||abudhabi
+Dammam||50.1|26.43
+Tel Aviv||34.78|32.08
+Jerusalem||35.21|31.78||jerusalem
+Gaza||34.46|31.51
+Homs||36.72|34.73
+Astana||71.43|51.13
+Krasnodar||38.98|45.04
+Patna||85.14|25.61
+Vadodara||73.19|22.3
+Kochi||76.28|9.97
+Thiruvananthapuram||76.95|8.49
+Mysuru||76.65|12.3
+Jabalpur||79.95|23.17
+Gwalior||78.17|26.21
+Aligarh||78.08|27.89
+Bareilly||79.42|28.36
+Jamshedpur||86.2|22.8
+Tiruchirappalli||78.7|10.8
+Colombo||79.86|6.92
+Kathmandu||85.32|27.71
+Khulna||89.55|22.82
+George Town||100.33|5.41
+Johor Bahru||103.75|1.48
+Cebu||123.89|10.31
+Denpasar||115.22|-8.65
+Kitakyushu||130.87|33.87

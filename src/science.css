@@ -1,0 +1,131 @@
+/* The science section. --tone is the colour of a field, set by science.js. */
+#science{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:light-dark(#f6f8f7,#121918)}
+#science[open]{display:flex;flex-direction:column}
+#science [hidden]{display:none!important}
+#science>header{flex:none}
+#science h1{margin:0;font-size:16px;font-weight:650;letter-spacing:-.3px}
+#science.tabbed>header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#science section{padding:0;border:0}
+#science :is(button,a,input,select):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sciPage{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.sciPage:focus{outline:0}
+.sciHero>div,.sciTime,.sciFilters>div,.sciResults,.sciNotes{width:min(1240px,100% - 48px);margin-inline:auto}
+.sciHero{color:#eef1ea;background:linear-gradient(100deg,#12302b,#1d2b45)}
+.sciHero>div{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:center;padding:34px 0}
+.sciHero small{font-size:13.5px;font-weight:600;color:#b9d6c4;font-variant-numeric:tabular-nums}
+#science .sciHero h2{height:auto;margin:5px 0 10px;font:normal 42px/1.1 var(--serif);letter-spacing:-.8px}
+.sciHero p{max-width:600px;margin:0;font-size:15.5px;line-height:1.55;color:#d2d9d3}
+.sciHero .sciWays{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px}
+.sciWays a{display:flex;align-items:center;gap:7px;min-height:32px;color:#eef1ea;font-size:14px;font-weight:570;text-decoration:none}
+.sciWays a:hover{text-decoration:underline;text-underline-offset:3px}
+.sciWays svg{width:16px;height:16px}
+.sciWall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#science .sciWall button{height:112px;padding:0;border-radius:8px;overflow:hidden;background:#fff}
+.sciWall span,.sciWall img{display:block;width:100%;height:100%}
+.sciWall img{object-fit:cover;transition:transform .25s}
+.sciWall button:hover img{transform:scale(1.04)}
+#science :is(.sciTime,.sciPeriod,.sciNotes,.sciAbout) h2{display:block;height:auto;margin:0;font:normal 28px/1.15 var(--serif);letter-spacing:-.4px}
+.sciTime{padding:28px 0 18px!important}
+.sciTime p{margin:5px 0 14px;font-size:14px;color:var(--muted)}
+.sciChart{position:relative;min-height:200px}
+.sciChart svg{display:block}
+.sciChart .band{fill:light-dark(#eaf0ed,#1a2422)}
+.sciChart .lane{stroke:var(--line)}
+.sciChart text{fill:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.sciChart .name{fill:var(--text);font-size:13px}
+.sciChart text.off{opacity:.45}
+.sciChart .dot{stroke:light-dark(#f6f8f7,#121918);stroke-width:1}
+.sciChart .dot.off{opacity:.14}
+.sciTip{position:absolute;z-index:2;width:220px;padding:8px 11px;border-radius:8px;background:var(--surface);box-shadow:var(--floating);font-size:13px;font-weight:570;line-height:1.35;pointer-events:none}
+.sciTip small{display:block;font-weight:500;color:var(--muted)}
+.sciFilters{position:sticky;top:0;z-index:3;border-block:1px solid var(--line);background:var(--surface)}
+.sciFilters>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:9px 0}
+.sciFields{display:flex;flex-wrap:wrap;gap:4px}
+#science .sciFields button{flex:none;display:flex;align-items:center;gap:6px;height:36px;padding:0 11px;border-radius:9px;font-size:13.5px;white-space:nowrap}
+.sciFields svg{width:16px;height:16px;color:var(--tone)}
+#science .sciFields button[aria-pressed=true]{background:var(--fill);color:#fff}
+.sciFields button[aria-pressed=true] svg{color:inherit}
+.sciTools{display:flex;flex:1 1 auto;align-items:center;gap:10px}
+.sciTools :is(input,select){height:36px;min-width:0;margin:0;padding:0 11px;border:1px solid var(--edge);border-radius:8px;background:var(--surface);font-size:13px}
+.sciTools select{flex:0 1 190px}
+.sciTools input{flex:1 1 200px;max-width:290px}
+.sciCount{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.sciAbout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px 48px;padding-top:30px}
+.sciAbout p{max-width:68ch;margin:8px 0 0;font-size:15px;line-height:1.6}
+.sciMore{display:flex;flex-wrap:wrap;gap:4px 20px}
+.sciMore a{display:inline-flex;align-items:center;min-height:32px;color:var(--accent);font-size:14px;font-weight:570;text-decoration:none}
+.sciMore a:hover,.sciCredit a:hover,.sciSource a:hover{text-decoration:underline;text-underline-offset:3px}
+.sciPeriod{padding-top:34px!important}
+.sciHead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:16px}
+.sciHead small{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sciHead p{flex:1 1 100%;margin:0;font-size:14.5px;line-height:1.5;color:var(--muted)}
+.sciCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(186px,1fr));gap:22px 18px;margin:0;padding:0;list-style:none}
+#science .sciCard{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;width:100%;height:auto;padding:0;border-radius:10px;background:none;color:var(--text);text-align:left;white-space:normal}
+/* Pictures stay on light ground in both settings, because many are drawings in black. */
+.sciPicture{display:grid;place-items:center;width:100%;aspect-ratio:4/3;margin-bottom:9px;border-radius:10px;overflow:hidden;background:#e9eeeb;color:#5a6864}
+.sciPicture img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;transition:transform .25s}
+.sciPicture.drawn img{padding:8px;object-fit:contain;object-position:center}
+.sciCard:hover .sciPicture img{transform:scale(1.03)}
+.sciCard:hover strong{color:var(--accent)}
+.empty svg{width:38px;height:38px;color:#7b8a85}
+.sciWhen{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--tone);font-variant-numeric:tabular-nums}
+.sciWhen svg{flex:none;width:14px;height:14px}
+.sciCard strong{margin:3px 0 2px;font-size:15px;font-weight:620;line-height:1.3}
+.sciWho{font-size:13px;line-height:1.35;color:var(--muted)}
+#science .sciAll{height:40px;margin:18px 0 0;padding:0 16px;border:1px solid var(--edge);border-radius:9px;font-size:14px;font-weight:570}
+.sciNone{padding:40px 0;font-size:15px}
+#science .sciNone button{display:inline-flex;color:var(--accent)}
+.sciNotes{padding:48px 0 56px!important}
+.sciNotes p{max-width:72ch;margin:8px 0 0;font-size:14px;line-height:1.6;color:var(--muted)}
+#science .sciEntry:focus{outline:0}
+#science .sciEntry{width:min(980px,100vw - 32px);max-width:none;max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;border-radius:14px;overflow:auto;background:var(--surface);color:var(--text)}
+.sciEntry::backdrop{background:#0b1512a6}
+.sciBar{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:4px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--surface);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sciBar span{margin-left:8px}
+.sciBar button:last-child{margin-left:auto}
+.sciBar button:disabled{opacity:.35}
+.sciBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:30px;padding:24px 26px 30px}
+.sciLarge{display:grid;place-items:center;min-height:180px;border-radius:10px;overflow:hidden;background:#e9eeeb}
+.sciLarge img{display:block;width:100%;max-height:min(560px,60dvh);object-fit:contain}
+.sciLarge.drawn img{padding:14px}
+.sciCredit{margin:8px 0 0;font-size:12px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+.sciCredit a,.sciSource a{color:inherit}
+.sciDrawing{display:block;width:100%;margin-top:14px;padding:10px;border-radius:10px;background:#e9eeeb}
+.sciText>p{margin:0}
+#science .sciText h2{display:block;height:auto;margin:6px 0 6px;font:normal 28px/1.18 var(--serif);letter-spacing:-.4px}
+.sciPeople{font-size:14.5px;font-weight:570}
+.sciTold{padding-top:10px;font-size:16px;line-height:1.62}
+.sciTags{display:flex;flex-wrap:wrap;gap:6px;padding-top:14px}
+#science .sciTag{height:32px;padding:0 12px;border:1px solid var(--edge);border-radius:8px;font-size:13px}
+.sciOpen{display:inline-flex;align-items:center;gap:8px;height:42px;margin-top:16px;padding:0 17px;border-radius:9px;background:var(--fill);color:#fff;font-size:14px;font-weight:600;text-decoration:none}
+.sciOpen:hover{background:var(--accent-deep)}
+.sciOpen svg{width:17px;height:17px}
+.sciText h3{margin:24px 0 4px;font-size:14px;font-weight:650}
+.sciTies{margin:0 -8px;padding:0;list-style:none}
+#science .sciTies :is(a,button){display:grid;grid-template-columns:84px minmax(0,1fr);justify-content:stretch;gap:0;width:100%;height:auto;min-height:40px;padding:8px;border-radius:8px;color:var(--text);font-size:14px;line-height:1.35;text-align:left;text-decoration:none;white-space:normal}
+#science .sciTies :is(a,button):hover{background:var(--tint)}
+.sciTies small{font-size:12.5px;line-height:19px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sciTies b{display:block;font-weight:600}
+.sciTies span span{color:var(--muted)}
+.sciText .sciSource{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media(max-width:900px){
+  .sciHero>div{grid-template-columns:minmax(0,1fr);gap:22px;padding:26px 0}
+  .sciWall{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+  #science .sciWall button{height:auto;aspect-ratio:1}
+}
+@media(max-width:640px){
+  .sciHero>div,.sciTime,.sciFilters>div,.sciResults,.sciNotes{width:calc(100% - 32px)}
+  #science .sciHero h2{font-size:32px}
+  .sciFields{flex-wrap:nowrap;width:calc(100% + 32px);margin:0 -16px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
+  #science .sciFields button{height:40px}
+  .sciTools{flex-wrap:wrap}
+  .sciTools :is(input,select){height:40px;font-size:16px}
+  .sciTools select{flex:1 1 40%}
+  .sciTools input{flex:1 1 45%;max-width:none}
+  .sciCount{display:none}
+  .sciCards{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+  #science .sciEntry{width:100vw;max-height:100dvh;height:100dvh;margin:0;border-radius:0}
+  .sciBody{grid-template-columns:minmax(0,1fr);gap:18px;padding:16px 16px 32px}
+  .sciLarge img{max-height:46dvh}
+}
+@media(prefers-reduced-motion:reduce){.sciPicture img,.sciWall img{transition:none}}

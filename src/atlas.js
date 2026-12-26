@@ -26,6 +26,7 @@ import {greatWall,visible as greatWallIn} from './greatWall.js'
 import {confessions} from './confessions.js'
 import {roads,visible as roadsIn} from './roads.js'
 import {railways,yearOf as railsIn} from './railways.js'
+import {cityOutlines} from './cityOutlines.js'
 import {ice,iceSwitch} from './ice.js'
 import {hasEmpire,withEmpire} from './empireBorder.js'
 import {trail,writeAlong} from './routeLabels.js'
@@ -306,7 +307,10 @@ export function createAtlas(){
     // The timeline goes to a time that the city has in 3D.
     chronicle.limitStages(city.span)
     const year=ground.yearOf(plan,chronicle.years())
-    if(year===null||year<city.span[0]||year>city.span[1])chronicle.setYears(...city.span)
+    const outside=year===null||year<city.span[0]||year>city.span[1]
+    // Some cities have a usual year of their own in 3D.
+    if(city.usual!==plan.usual&&(outside||ground.yearOf({...plan,usual:city.usual},chronicle.years())===city.usual))chronicle.setYears(city.usual-25,city.usual)
+    else if(outside)chronicle.setYears(...city.span)
     const from=here===true?{lon,lat,scale:mapScale(),turned}:here||null
     solid=openCity({host,id,city,year:ground.yearOf(plan,chronicle.years())??plan.usual,from,
       setYear:year=>chronicle.setYears(Math.max(city.span[0],year-25)||1,year),turned:showTurn,ready:draw})
@@ -348,7 +352,7 @@ export function createAtlas(){
   }
   const chartChoice=get('chartChoice')
   // Code and data of a drawn map arrive with its first use.
-  const drawn={},arriving={},ground=plans(()=>draw()),waters=aqueducts(()=>draw()),wall=hadriansWall(()=>draw()),greatwall=greatWall(()=>draw()),ways=roads(()=>draw()),tracks=railways(()=>draw()),frost=ice(()=>draw()),faiths=confessions(()=>draw())
+  const drawn={},arriving={},ground=plans(()=>draw()),waters=aqueducts(()=>draw()),wall=hadriansWall(()=>draw()),greatwall=greatWall(()=>draw()),ways=roads(()=>draw()),tracks=railways(()=>draw()),frost=ice(()=>draw()),faiths=confessions(()=>draw()),outlines=cityOutlines(()=>draw())
   // The ice of the last year among the journeys shown. The history panel has the same switch for its own years.
   const tripIce=iceSwitch(()=>draw())
   tripIce.label.className='iceSwitch'
@@ -708,7 +712,7 @@ export function createAtlas(){
       if(layer)frost.base(ctx,view)
       else if(!historical)frost.base(ctx,{...view,alpha:1})
       if(layer){withRoads(view);layer.base(ctx,view);view.roads(ctx)}
-      if(historical&&layer){waters.base(ctx,view);wall.base(ctx,view);greatwall.base(ctx,view);ground.base(ctx,view)}
+      if(historical&&layer){outlines.base(ctx,view);waters.base(ctx,view);wall.base(ctx,view);greatwall.base(ctx,view);ground.base(ctx,view)}
     }
     spent-=performance.now()
     if(layer?.credit&&get('credit').textContent!==layer.credit())get('credit').textContent=layer.credit()
@@ -790,7 +794,7 @@ export function createAtlas(){
       const parts=(ctx,view,boxes)=>{
         withRoads(view)
         const {base,places}=layer.parts?.(ctx,view,boxes)||{base:[()=>layer.base(ctx,view)],places:[()=>layer.places(ctx,view,boxes)]}
-        return [()=>below(ctx,view),()=>frost.base(ctx,view),...base,()=>view.roads(ctx),()=>{waters.base(ctx,view);wall.base(ctx,view);greatwall.base(ctx,view);if(marked)highlight(ctx,view,view.marks,marked)},()=>frost.places(ctx,view,boxes),...places,()=>{tracks.places(ctx,view,boxes);ways.places(ctx,view,boxes);wall.places(ctx,view,boxes);greatwall.places(ctx,view,boxes);waters.places(ctx,view,boxes)}]
+        return [()=>below(ctx,view),()=>frost.base(ctx,view),...base,()=>view.roads(ctx),()=>{outlines.base(ctx,view);waters.base(ctx,view);wall.base(ctx,view);greatwall.base(ctx,view);if(marked)highlight(ctx,view,view.marks,marked)},()=>frost.places(ctx,view,boxes),...places,()=>{tracks.places(ctx,view,boxes);ways.places(ctx,view,boxes);wall.places(ctx,view,boxes);greatwall.places(ctx,view,boxes);waters.places(ctx,view,boxes)}]
       }
       if(turning){
         if(turner.update(view,dpr,shows,boxes,parts))again()

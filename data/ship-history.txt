@@ -5,6 +5,7 @@
 # date | @word more [| key]             a common event in both languages, the words stand in scripts/ships.mjs under `common`
 # Voyages and battles of the atlas have a section of their own on the page, so they need no line here.
 
+@vasa-time https://www.vasamuseet.se/en/explore/vasa-history/timeline Vasa Museum, Timeline
 @l1 https://archive.org/details/in.ernet.dli.2015.284368 Halton Stirling Lecky, The King’s Ships, vol. 1 (1913)
 @l2 https://archive.org/details/in.ernet.dli.2015.284369 Halton Stirling Lecky, The King’s Ships, vol. 2 (1913)
 @l3 https://archive.org/details/in.ernet.dli.2015.284370 Halton Stirling Lecky, The King’s Ships, vol. 3 (1914)
@@ -1723,3 +1724,12 @@
 1946-07-01 | Target ship of the first atomic test at Bikini. She stays afloat | Zielschiff beim ersten Atomtest von Bikini. Sie bleibt schwimmfähig
 1946-07-25 | Survives the second test too | Übersteht auch den zweiten Test
 1946-12-22 | Capsizes and sinks at Kwajalein | Kentert und sinkt bei Kwajalein
+= vasa vasa-time
+1625-01 | The king orders new ships from Henrik Hybertsson and Arendt de Groote | Der König bestellt neue Schiffe bei Henrik Hybertsson und Arendt de Groote
+1626 | @laid
+1627 | @launch
+1628-08-10 | Capsizes and sinks off Stockholm on her first voyage | Kentert und sinkt vor Stockholm auf ihrer ersten Fahrt
+1663..1665 | Divers with a bell bring up most of her guns | Taucher mit einer Glocke holen die meisten Geschütze herauf
+1956-08-25 | Anders Franzén finds the wreck | Anders Franzén findet das Wrack
+1961-04-24 | Raised after 333 years | Nach 333 Jahren gehoben
+1990-06-15 | The Vasa Museum opens in Stockholm | In Stockholm öffnet das Vasa-Museum
