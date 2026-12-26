@@ -1,5 +1,6 @@
 import {language} from './i18n.js'
 import {read} from './vectorMap.js'
+import {openLink} from './links.js'
 import {planOf,siteOf} from './plans.js'
 
 // What a click or tap on a town or site of a drawn map opens. While a map draws, it adds a mark for each
@@ -173,7 +174,12 @@ export async function townCard(section,{about},open,{develops,develop,relief,shi
   // Some maps add a figure of their own to the card.
   about.place.show?.(section)
   if(plan)offer(plan,t('Show the ground plan','Grundriss zeigen'))
-  const {ships=[]}=about.place
+  const {ships=[],pages=[]}=about.place
+  if(pages.length){
+    const links=make('div','','tripLinks')
+    links.append(...pages.map(([name,to])=>Object.assign(make('button',name,'followRoute'),{onclick:()=>openLink(to)})))
+    foot.before(links)
+  }
   if(ship&&ships.length){
     const links=make('div','','tripLinks')
     if(ships.length>1)links.append(make('span',t('In the register:','Im Register:')))

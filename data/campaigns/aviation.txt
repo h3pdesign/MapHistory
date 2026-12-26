@@ -1,0 +1,118 @@
+# Great flights of the pioneers and lines of the airlines until 1939. Format in scripts/campaigns.py.
+# Lines join their stops as the timetables and histories named in docs/aviation.md give them. The course in between is approximate,
+# and stops changed from year to year. Long flights of single pilots that are journeys of data/expeditions.txt are not repeated.
+title | Flights and air lines | Flüge und Fluglinien
+side P | #6b4a1f | Pioneers and races | Pioniere und Wettflüge
+side B | #a8372c | British lines | Britische Linien
+side F | #2f5fa5 | French lines | Französische Linien
+side G | #7a6410 | German lines | Deutsche Linien
+side N | #c4621a | Dutch and Belgian lines | Niederländische und belgische Linien
+side I | #2f7a4a | Italian lines | Italienische Linien
+side A | #3d5570 | American lines | Amerikanische Linien
+side S | #7a4a9a | Other lines | Andere Linien
+
+= av-pioneers | 1908-1913 | 5,48,7 | 1908–13 First flights across country | 1908–13 Die ersten Überlandflüge
+P l 1908 | From town to town | Von Ort zu Ort | 30 October 1908 | 30. Oktober 1908 | Bouy 4.35,49.08; Reims 4.03,49.26
+P l 1909 | Blériot crosses the Channel | Blériot überquert den Kanal | 25 July 1909 | 25. Juli 1909 | Les Baraques 1.78,50.95; 1.55,51.1; Dover 1.335,51.132
+P l 1910 | Paulhan to Manchester | Paulhan nach Manchester | 27–28 April 1910 | 27.–28. April 1910 | Hendon -0.24,51.6; Rugby -1.26,52.37; Lichfield -1.8,52.69; Crewe -2.44,53.1; Manchester -2.21,53.43
+P l 1910 | Chávez over the Simplon | Chávez über den Simplon | 23 September 1910 | 23. September 1910 | Brig 7.98,46.31; Simplon Pass 8.03,46.25; Gondo 8.14,46.2; Domodossola 8.29,46.11
+P l 1911 | London to Paris without stop | London–Paris ohne Halt | 12 April 1911 | 12. April 1911 | Hendon -0.24,51.6; 1.2,51.1; Paris 2.27,48.83
+P l 1913 | Garros over the Mediterranean | Garros über das Mittelmeer | 23 September 1913 | 23. September 1913 | Fréjus 6.74,43.42; Corsica 8.6,42.2; Sardinia 8.6,40; Bizerte 9.87,37.27
+
+= av-america1911 | 1911-1914 | -95,35,3.4 | 1911–14 Coast to coast and Tampa | 1911–14 Quer durch Amerika und Tampa
+P l 1911 | Rodgers flies across America | Rodgers fliegt quer durch Amerika | 17 September – 5 November 1911 | 17. September – 5. November 1911 | New York -73.95,40.6; Middletown -74.42,41.45; Elmira -76.8,42.09; Chicago -87.65,41.85; Kansas City -94.58,39.1; Dallas -96.8,32.78; San Antonio -98.49,29.42; El Paso -106.49,31.76; Tucson -110.93,32.22; Pasadena -118.15,34.15
+A l 1914 | The first airline | Die erste Fluglinie | 1 January – 5 May 1914 | 1. Januar – 5. Mai 1914 | St. Petersburg -82.63,27.77; Tampa Bay -82.52,27.84; Tampa -82.46,27.94
+
+= av-europe1919 | 1919-1925 | 8,50,6 | 1919–25 First lines in Europe | 1919–25 Erste Linien in Europa
+G l 1919 | Berlin to Weimar | Berlin–Weimar | from 5 February 1919 | ab 5. Februar 1919 | Johannisthal 13.51,52.44; Leipzig 12.37,51.34; Weimar 11.33,50.98
+G l 1919 | Berlin to Hamburg | Berlin–Hamburg | from March 1919 | ab März 1919 | Johannisthal 13.51,52.44; Hamburg 9.99,53.6
+G l 1919 | Berlin to the Ruhr | Berlin–Ruhrgebiet | from spring 1919 | ab Frühjahr 1919 | Johannisthal 13.51,52.44; Braunschweig 10.52,52.27; Hanover 9.74,52.42; Gelsenkirchen 7.09,51.53
+F l 1919 | Paris to Brussels | Paris–Brüssel | from 22 March 1919 | ab 22. März 1919 | Le Bourget 2.44,48.95; Brussels 4.43,50.89
+B l 1919-1920 | London to Paris | London–Paris | from 25 August 1919 | ab 25. August 1919 | Hounslow -0.41,51.46; 1.1,51.05; Poix 1.98,49.78; Le Bourget 2.44,48.95
+N l 1920-1925 | Amsterdam to London | Amsterdam–London | from 17 May 1920 | ab 17. Mai 1920 | Schiphol 4.76,52.31; Rotterdam 4.4,51.95; 2.5,51.35; Croydon -0.12,51.36
+F l 1920-1925 | Paris to Constantinople | Paris–Konstantinopel | 1920–22 | 1920–22 | Le Bourget 2.44,48.95; Strasbourg 7.63,48.54; Prague 14.54,50.12; Vienna 16.37,48.2; Budapest 19.05,47.5; Belgrade 20.42,44.82; Bucharest 26.08,44.5; Constantinople 28.82,40.98
+F l 1921-1925 | Prague to Warsaw | Prag–Warschau | from 1921 | ab 1921 | Prague 14.54,50.12; Warsaw 21,52.21
+G l 1922-1925 | Königsberg to Moscow | Königsberg–Moskau | from May 1922 | ab Mai 1922 | Königsberg 20.57,54.72; Kaunas 23.9,54.9; Smolensk 32.04,54.78; Moscow 37.53,55.79
+S l 1923-1925 | Prague to Bratislava | Prag–Bratislava | from 29 October 1923 | ab 29. Oktober 1923 | Prague 14.54,50.12; Brno 16.6,49.2; Bratislava 17.2,48.15; Košice 21.24,48.68
+S l 1923-1925 | Moscow to Nizhny Novgorod | Moskau–Nischni Nowgorod | from July 1923 | ab Juli 1923 | Moscow 37.53,55.79; Nizhny Novgorod 43.9,56.3
+
+= av-australia1919 | 1919-1919 | 70,20,1.6 | 1919 The race to Australia | 1919 Wettflug nach Australien
+again
+P l 1919 | Vimy to Australia | Mit der Vimy nach Australien | 12 November – 10 December 1919 | 12. November – 10. Dezember 1919 | Hounslow -0.41,51.46; Lyon 4.9,45.73; Rome 12.5,41.8; Crete 25.1,35.3; Cairo 31.3,30.1; Baghdad 44.4,33.3; Karachi 67,24.9; Delhi 77.2,28.6; Calcutta 88.4,22.6; Rangoon 96.15,16.85; Bangkok 100.6,13.9; Singapore 103.8,1.35; Batavia 106.85,-6.19; Bima 118.7,-8.5; Darwin 130.86,-12.41
+
+= av-latecoere | 1919-1930 | -15,8,1.6 | 1919–30 The line of Latécoère | 1919–30 Die Linie von Latécoère
+F l 1919-1930 | Toulouse to Casablanca | Toulouse–Casablanca | from 1 September 1919 | ab 1. September 1919 | Toulouse 1.48,43.57; Barcelona 2.08,41.3; Alicante -0.5,38.32; Málaga -4.5,36.67; Tangier -5.9,35.73; Rabat -6.75,34.05; Casablanca -7.66,33.56
+F l 1925-1930 | Casablanca to Dakar | Casablanca–Dakar | from June 1925 | ab Juni 1925 | Casablanca -7.66,33.56; Agadir -9.55,30.38; Cape Juby -12.92,27.94; Villa Cisneros -15.93,23.72; Port-Étienne -17.04,20.93; Saint-Louis -16.46,16.05; Dakar -17.49,14.74
+F l 1927-1930 | Natal to Buenos Aires | Natal–Buenos Aires | from November 1927 | ab November 1927 | Natal -35.2,-5.78; Recife -34.92,-8.13; Salvador -38.33,-12.91; Rio de Janeiro -43.3,-22.8; Santos -46.33,-23.96; Florianópolis -48.55,-27.67; Porto Alegre -51.18,-29.99; Montevideo -56.03,-34.84; Buenos Aires -58.45,-34.6
+F l 1929-1930 | Over the Andes to Santiago | Über die Anden nach Santiago | from July 1929 | ab Juli 1929 | Buenos Aires -58.45,-34.6; Mendoza -68.79,-32.83; Andes -70.05,-32.83; Santiago -70.66,-33.45
+F l 1930 | Mermoz over the South Atlantic | Mermoz über den Südatlantik | 12–13 May 1930 | 12.–13. Mai 1930 | Saint-Louis -16.46,16.05; South Atlantic -27,4; Natal -35.2,-5.78
+
+= av-world1924 | 1924-1924 | 180,40,0.9 | 1924 Around the world | 1924 Rund um die Welt
+P l 1924 | Two Douglas around the world | Zwei Douglas um die Welt | 6 April – 28 September 1924 | 6. April – 28. September 1924 | Seattle 237.74,47.68; Sitka 224.67,57.05; Dutch Harbor 193.46,53.9; Attu 173.2,52.9; Tokyo 139.7,35.6; Shanghai 121.5,31.23; Hong Kong 114.17,22.3; Saigon 106.7,10.8; Bangkok 100.5,13.75; Calcutta 88.4,22.6; Karachi 67,24.9; Baghdad 44.4,33.3; Constantinople 28.8,41; Vienna 16.4,48.2; Paris 2.44,48.95; London -0.24,51.6; Brough -0.58,53.72; Kirkwall -2.95,58.98; Hornafjörður -15.2,64.25; Reykjavík -21.9,64.13; Greenland -43.5,60; Labrador -57.5,54.2; Boston -71.06,42.36; New York -73.6,40.75; Chicago -87.65,41.85; Dallas -96.8,32.78; San Diego -117.16,32.7; Seattle -122.26,47.68
+
+= av-airmail | 1924-1939 | -98,39,3 | 1924–39 Mail and passengers across America | 1924–39 Post und Fahrgäste quer durch Amerika
+A l 1924-1934 | Transcontinental airmail | Luftpost von Küste zu Küste | from 1 July 1924 | ab 1. Juli 1924 | New York -74.17,40.69; Bellefonte -77.78,40.91; Cleveland -81.85,41.41; Chicago -87.75,41.79; Iowa City -91.55,41.64; Omaha -95.9,41.3; North Platte -100.7,41.13; Cheyenne -104.82,41.15; Rock Springs -109.07,41.6; Salt Lake City -111.98,40.79; Elko -115.79,40.82; Reno -119.77,39.5; San Francisco -122.4,37.7
+A l 1926-1934 | Lindbergh’s mail to St. Louis | Lindberghs Post nach St. Louis | from 15 April 1926 | ab 15. April 1926 | Chicago -87.75,41.79; Peoria -89.69,40.66; Springfield -89.68,39.84; St. Louis -90.37,38.75
+A l 1926-1934 | Chicago to Dallas | Chicago–Dallas | from May 1926 | ab Mai 1926 | Chicago -87.75,41.79; Kansas City -94.59,39.12; Wichita -97.35,37.65; Oklahoma City -97.6,35.4; Dallas -96.85,32.85
+A l 1926-1934 | Pasco to Elko | Pasco–Elko | from 6 April 1926 | ab 6. April 1926 | Pasco -119.12,46.26; Boise -116.22,43.56; Elko -115.79,40.82
+A l 1926-1934 | Salt Lake City to Los Angeles | Salt Lake City–Los Angeles | from April 1926 | ab April 1926 | Salt Lake City -111.98,40.79; Las Vegas -115.15,36.2; Los Angeles -118.28,34.16
+A l 1930-1939 | TWA from coast to coast | TWA von Küste zu Küste | from 25 October 1930 | ab 25. Oktober 1930 | New York -74.17,40.69; Pittsburgh -79.95,40.35; Columbus -82.89,39.99; Indianapolis -86.28,39.72; St. Louis -90.37,38.75; Kansas City -94.59,39.12; Wichita -97.35,37.65; Amarillo -101.7,35.22; Albuquerque -106.61,35.04; Winslow -110.72,35.02; Los Angeles -118.28,34.16
+
+= av-lufthansa | 1926-1939 | 12,50,4.5 | 1926–39 Lines from Berlin | 1926–39 Linien ab Berlin
+G l 1926-1939 | Berlin to Königsberg by night | Berlin–Königsberg bei Nacht | from 1 May 1926 | ab 1. Mai 1926 | Tempelhof 13.4,52.47; Danzig 18.63,54.38; Königsberg 20.57,54.72
+G l 1926-1936 | Königsberg to Moscow | Königsberg–Moskau | until 1937 | bis 1937 | Königsberg 20.57,54.72; Kaunas 23.9,54.9; Velikiye Luki 30.6,56.38; Moscow 37.53,55.79
+G l 1926-1939 | Berlin to Paris | Berlin–Paris | from May 1926 | ab Mai 1926 | Tempelhof 13.4,52.47; Hanover 9.74,52.42; Cologne 6.92,50.98; Le Bourget 2.44,48.95
+G l 1926-1939 | Berlin to London | Berlin–London | from 1926 | ab 1926 | Tempelhof 13.4,52.47; Hanover 9.74,52.42; Amsterdam 4.76,52.31; Croydon -0.12,51.36
+G l 1926-1939 | Berlin to Vienna | Berlin–Wien | from the 1920s | ab den 1920er Jahren | Tempelhof 13.4,52.47; Dresden 13.76,51.13; Prague 14.54,50.12; Vienna 16.5,48.22
+G l 1931-1939 | Berlin to Rome | Berlin–Rom | from 1931 | ab 1931 | Tempelhof 13.4,52.47; Munich 11.66,48.13; Venice 12.39,45.43; Rome 12.5,41.95
+G l 1926 | Two Junkers to Beijing | Zwei Junkers nach Peking | 24 July – 26 September 1926 | 24. Juli – 26. September 1926 | Tempelhof 13.4,52.47; Königsberg 20.57,54.72; Moscow 37.53,55.79; Kazan 49.1,55.8; Kurgan 65.3,55.45; Omsk 73.37,54.98; Krasnoyarsk 92.87,56.01; Irkutsk 104.3,52.28; Chita 113.5,52.03; Mukden 123.43,41.8; Beijing 116.4,39.9
+
+= av-bremen | 1928-1928 | -30,53,3 | 1928 The Bremen over the Atlantic | 1928 Die Bremen über den Atlantik
+G l 1928 | Baldonnel to Greenly Island | Baldonnel–Greenly Island | 12–13 April 1928 | 12.–13. April 1928 | Baldonnel -6.45,53.3; North Atlantic -30,54.5; Labrador -57.5,53.5; Greenly Island -57.19,51.38
+
+= av-panam | 1921-1939 | -72,0,1.6 | 1921–39 Lines of Latin America | 1921–39 Linien in Lateinamerika
+A l 1927-1939 | First line to Havana | Die erste Linie nach Havanna | from 28 October 1927 | ab 28. Oktober 1927 | Key West -81.76,24.56; Havana -82.41,22.99
+A l 1929-1939 | Miami by Mexico to Panama | Miami über Mexiko nach Panama | from 1929 | ab 1929 | Miami -80.23,25.73; Havana -82.41,22.99; Mérida -89.66,20.94; Belize -88.2,17.5; Tela -87.46,15.77; Managua -86.25,12.13; Cristóbal -79.9,9.35
+A l 1929-1939 | Brownsville to Panama | Brownsville–Panama | from 1929 | ab 1929 | Brownsville -97.43,25.9; Tampico -97.87,22.29; Mexico City -99.07,19.43; Guatemala City -90.53,14.58; San Salvador -89.12,13.7; Managua -86.25,12.13; Panama -79.55,8.97
+A l 1930-1939 | Along the Atlantic to Buenos Aires | Am Atlantik nach Buenos Aires | from 1930 | ab 1930 | Miami -80.23,25.73; Port-au-Prince -72.35,18.55; San Juan -66.1,18.46; Port of Spain -61.52,10.65; Georgetown -58.17,6.8; Belém -48.48,-1.4; Fortaleza -38.5,-3.72; Natal -35.2,-5.78; Recife -34.92,-8.13; Rio de Janeiro -43.17,-22.91; Porto Alegre -51.23,-30.03; Buenos Aires -58.37,-34.58
+A l 1929-1939 | Panagra along the Pacific | Panagra am Pazifik entlang | from 1929 | ab 1929 | Cristóbal -79.9,9.35; Buenaventura -77.04,3.89; Guayaquil -79.88,-2.16; Talara -81.25,-4.57; Lima -77.05,-12.09; Arequipa -71.57,-16.34; Arica -70.33,-18.35; Antofagasta -70.44,-23.44; Santiago -70.66,-33.45; Mendoza -68.79,-32.83; Buenos Aires -58.45,-34.6
+S l 1921-1939 | SCADTA up the Magdalena | SCADTA den Magdalena hinauf | from 19 September 1921 | ab 19. September 1921 | Barranquilla -74.78,10.99; Calamar -74.91,10.25; Barrancabermeja -73.87,7.06; Puerto Berrío -74.4,6.49; Girardot -74.8,4.3; Neiva -75.28,2.93
+
+= av-east | 1929-1939 | 75,18,1.5 | 1929–39 London and Amsterdam to Asia | 1929–39 Von London und Amsterdam nach Asien
+B l 1929-1936 | London to Karachi | London–Karatschi | from 30 March 1929 | ab 30. März 1929 | Croydon -0.12,51.36; Basel 7.53,47.59; Genoa 8.92,44.4; Rome 12.29,41.74; Naples 14.27,40.83; Corfu 19.92,39.62; Athens 23.65,37.94; Alexandria 29.88,31.17; Gaza 34.45,31.5; Rutbah 40.28,33.04; Baghdad 44.38,33.31; Basra 47.8,30.53; Bushehr 50.83,28.95; Jask 57.77,25.65; Gwadar 62.33,25.23; Karachi 67.16,24.9
+B l 1933-1936 | Karachi to Singapore | Karatschi–Singapur | from December 1933 | ab Dezember 1933 | Karachi 67.16,24.9; Jodhpur 73.05,26.25; Delhi 77.2,28.58; Allahabad 81.73,25.44; Calcutta 88.45,22.65; Akyab 92.87,20.13; Rangoon 96.13,16.9; Bangkok 100.6,13.9; Alor Setar 100.4,6.19; Singapore 103.87,1.42
+B l 1934-1937 | Singapore to Brisbane | Singapur–Brisbane | from December 1934 | ab Dezember 1934 | Singapore 103.87,1.42; Batavia 106.85,-6.19; Surabaya 112.72,-7.22; Bima 118.7,-8.5; Kupang 123.67,-10.17; Darwin 130.87,-12.41; Daly Waters 133.38,-16.26; Cloncurry 140.5,-20.67; Longreach 144.27,-23.44; Roma 148.77,-26.55; Brisbane 153.1,-27.42
+B l 1938-1939 | Flying boats to Sydney | Flugboote nach Sydney | from 26 June 1938 | ab 26. Juni 1938 | Southampton -1.39,50.89; Marseille 5.1,43.44; Rome 12.24,42.13; Brindisi 17.95,40.65; Athens 23.65,37.94; Alexandria 29.88,31.17; Tiberias 35.54,32.79; Habbaniyah 43.45,33.3; Basra 47.8,30.53; Bahrain 50.62,26.2; Dubai 55.33,25.25; Jiwani 61.8,25.05; Karachi 66.95,24.8; Raj Samand 73.9,25.07; Gwalior 77.98,26.1; Allahabad 81.9,25.42; Calcutta 88.35,22.65; Akyab 92.9,20.13; Rangoon 96.25,16.73; Bangkok 100.5,13.72; Koh Samui 100,9.53; Penang 100.35,5.42; Singapore 103.88,1.3; Batavia 106.88,-6.1; Surabaya 112.73,-7.19; Bima 118.72,-8.45; Kupang 123.57,-10.15; Darwin 130.85,-12.47; Groote Eylandt 136.4,-13.85; Karumba 140.83,-17.48; Townsville 146.83,-19.25; Gladstone 151.27,-23.83; Brisbane 153.1,-27.42; Sydney 151.26,-33.85
+B l 1936-1939 | Bangkok to Hong Kong | Bangkok–Hongkong | from March 1936 | ab März 1936 | Bangkok 100.6,13.9; Udon Thani 102.79,17.39; Hanoi 105.85,21.03; Fort Bayard 110.4,21.2; Hong Kong 114.2,22.32
+N l 1931-1939 | Amsterdam to Batavia | Amsterdam–Batavia | from 1 October 1931 | ab 1. Oktober 1931 | Schiphol 4.76,52.31; Leipzig 12.24,51.42; Budapest 19.05,47.5; Athens 23.73,37.9; Cairo 31.3,30.1; Gaza 34.45,31.5; Baghdad 44.38,33.31; Bushehr 50.83,28.95; Jask 57.77,25.65; Karachi 67.16,24.9; Jodhpur 73.05,26.25; Allahabad 81.73,25.44; Calcutta 88.45,22.65; Rangoon 96.13,16.9; Bangkok 100.6,13.9; Alor Setar 100.4,6.19; Medan 98.67,3.56; Palembang 104.75,-2.9; Batavia 106.85,-6.19
+F l 1931-1938 | Marseille to Saigon and Hanoi | Marseille–Saigon und Hanoi | from January 1931 | ab Januar 1931 | Marseille 5.1,43.44; Naples 14.27,40.83; Corfu 19.92,39.62; Athens 23.65,37.94; Beirut 35.5,33.9; Damascus 36.23,33.48; Baghdad 44.38,33.31; Bushehr 50.83,28.95; Jask 57.77,25.65; Karachi 67.16,24.9; Jodhpur 73.05,26.25; Allahabad 81.73,25.44; Calcutta 88.45,22.65; Rangoon 96.13,16.9; Bangkok 100.6,13.9; Saigon 106.66,10.82; Hanoi 105.85,21.03
+F l 1938-1939 | Hanoi to Hong Kong | Hanoi–Hongkong | from August 1938 | ab August 1938 | Hanoi 105.85,21.03; Hong Kong 114.2,22.32
+S l 1932-1939 | Tata from Karachi to Madras | Tata von Karatschi nach Madras | from 15 October 1932 | ab 15. Oktober 1932 | Karachi 67.16,24.9; Ahmedabad 72.63,23.07; Bombay 72.83,19.1; Bellary 76.88,15.16; Madras 80.18,12.99
+P l 1934 | The race to Melbourne | Wettflug nach Melbourne | 20–24 October 1934 | 20.–24. Oktober 1934 | Mildenhall 0.48,52.36; Rome 12.5,41.8; Athens 23.73,37.9; Aleppo 37.2,36.2; Baghdad 44.38,33.31; Jask 57.77,25.65; Karachi 67.16,24.9; Allahabad 81.73,25.44; Calcutta 88.45,22.65; Rangoon 96.13,16.9; Alor Setar 100.4,6.19; Singapore 103.87,1.42; Batavia 106.85,-6.19; Kupang 123.67,-10.17; Darwin 130.87,-12.41; Cloncurry 140.5,-20.67; Charleville 146.26,-26.41; Albury 146.95,-36.07; Melbourne 144.9,-37.73
+
+= av-africa | 1925-1939 | 20,5,1.8 | 1925–39 Over Africa | 1925–39 Über Afrika
+N l 1925 | Thieffry to the Congo | Thieffry in den Kongo | 12 February – 3 April 1925 | 12. Februar – 3. April 1925 | Brussels 4.43,50.89; Lyon 4.94,45.73; Alicante -0.5,38.32; Oran -0.6,35.62; Colomb-Béchar -2.2,31.62; Gao -0.04,16.27; Niamey 2.11,13.51; Zinder 8.99,13.8; Fort-Lamy 15.04,12.13; Fort-Archambault 18.38,9.14; Bangui 18.56,4.36; Léopoldville 15.31,-4.32
+B l 1932-1936 | Cairo to Cape Town | Kairo–Kapstadt | from 20 January 1932 | ab 20. Januar 1932 | Cairo 31.3,30.1; Luxor 32.64,25.69; Wadi Halfa 31.35,21.8; Khartoum 32.52,15.6; Malakal 31.65,9.55; Juba 31.6,4.85; Port Bell 32.65,0.29; Kisumu 34.75,-0.09; Nairobi 36.82,-1.32; Dodoma 35.75,-6.17; Mbeya 33.45,-8.92; Broken Hill 28.45,-14.45; Salisbury 31.05,-17.83; Johannesburg 28.15,-26.17; Kimberley 24.77,-28.8; Cape Town 18.5,-33.95
+B l 1937-1939 | Flying boats to Durban | Flugboote nach Durban | from June 1937 | ab Juni 1937 | Alexandria 29.88,31.17; Cairo 31.22,30.05; Luxor 32.63,25.7; Wadi Halfa 31.32,21.8; Khartoum 32.5,15.63; Malakal 31.65,9.53; Port Bell 32.65,0.29; Kisumu 34.75,-0.09; Mombasa 39.65,-4.05; Dar es Salaam 39.29,-6.82; Lindi 39.7,-10; Mozambique 40.73,-15.03; Beira 34.83,-19.83; Lourenço Marques 32.57,-25.97; Durban 31.03,-29.87
+B l 1936-1939 | Khartoum to Lagos | Khartum–Lagos | from February 1936 | ab Februar 1936 | Khartoum 32.52,15.6; El Obeid 30.23,13.15; El Fasher 25.33,13.62; Geneina 22.47,13.48; Fort-Lamy 15.04,12.13; Maiduguri 13.08,11.85; Kano 8.52,12.05; Kaduna 7.45,10.6; Minna 6.46,9.65; Oshogbo 4.5,7.78; Lagos 3.33,6.58
+N l 1935-1939 | Sabena to the Congo | Sabena in den Kongo | from February 1935 | ab Februar 1935 | Brussels 4.43,50.89; Marseille 5.22,43.44; Oran -0.6,35.62; Colomb-Béchar -2.2,31.62; Gao -0.04,16.27; Niamey 2.11,13.51; Zinder 8.99,13.8; Fort-Lamy 15.04,12.13; Bangui 18.56,4.36; Coquilhatville 18.27,0.05; Léopoldville 15.31,-4.32
+I l 1935-1939 | Rome to Mogadishu | Rom–Mogadischu | from November 1935 | ab November 1935 | Rome 12.5,41.95; Syracuse 15.25,37.05; Benghazi 20.07,32.12; Cairo 31.3,30.1; Wadi Halfa 31.35,21.8; Khartoum 32.52,15.6; Kassala 36.4,15.39; Asmara 38.91,15.29; Assab 42.65,13.07; Djibouti 43.15,11.55; Mogadishu 45.3,2.01
+
+= av-southatlantic | 1934-1939 | -15,15,1.7 | 1934–39 Airmail to South America | 1934–39 Luftpost nach Südamerika
+G l 1934-1939 | Luft Hansa to Buenos Aires | Luft Hansa nach Buenos Aires | from 3 February 1934 | ab 3. Februar 1934 | Berlin 13.4,52.47; Stuttgart 9.05,48.68; Marseille 5.22,43.44; Barcelona 2.08,41.3; Seville -5.88,37.42; Las Palmas -15.39,27.93; Bathurst -16.57,13.45; Westfalen in mid-ocean -26,3; Natal -35.2,-5.78; Rio de Janeiro -43.17,-22.91; Buenos Aires -58.37,-34.58
+G l 1935-1939 | On to Santiago de Chile | Weiter nach Santiago de Chile | from 1935 | ab 1935 | Buenos Aires -58.45,-34.6; Mendoza -68.79,-32.83; Santiago -70.66,-33.45
+F l 1934-1939 | Air France to Santiago de Chile | Air France nach Santiago de Chile | 1934–39 | 1934–39 | Le Bourget 2.44,48.95; Toulouse 1.48,43.57; Casablanca -7.66,33.56; Dakar -17.49,14.74; Natal -35.2,-5.78; Rio de Janeiro -43.3,-22.8; Buenos Aires -58.45,-34.6; Mendoza -68.79,-32.83; Santiago -70.66,-33.45
+
+= av-pacific | 1935-1939 | 180,22,1.2 | 1935–39 Clippers over the Pacific | 1935–39 Clipper über den Pazifik
+A l 1935-1939 | San Francisco to Manila | San Francisco–Manila | from 22 November 1935 | ab 22. November 1935 | Alameda 237.7,37.78; Honolulu 202.05,21.37; Midway 182.63,28.21; Wake 166.63,19.3; Guam 144.65,13.44; Manila 120.97,14.55
+A l 1937-1939 | Manila to Hong Kong | Manila–Hongkong | from April 1937 | ab April 1937 | Manila 120.97,14.55; Hong Kong 114.2,22.32
+A l 1937-1938 | Musick to New Zealand | Musick nach Neuseeland | from March 1937 | ab März 1937 | Honolulu 202.05,21.37; Kingman Reef 197.58,6.4; Pago Pago 189.31,-14.28; Auckland 174.77,-36.84
+
+= av-japan | 1929-1939 | 128,37,4 | 1929–39 Lines of Japan and New Guinea | 1929–39 Linien Japans und Neuguineas
+S l 1929-1939 | Tokyo to Dairen | Tokio–Dairen | from 1929 | ab 1929 | Tokyo 139.78,35.55; Osaka 135.43,34.67; Fukuoka 130.4,33.65; Ulsan 129.35,35.55; Seoul 126.93,37.52; Pyongyang 125.75,39.02; Dairen 121.6,38.95
+S l 1931-1939 | Gold dredges to Bulolo | Schwimmbagger nach Bulolo | from 31 March 1931 | ab 31. März 1931 | Lae 147,-6.73; Markham valley 146.8,-6.85; Bulolo 146.63,-7.2
+
+= av-condor | 1938-1939 | -35,48,2.4 | 1938–39 Over the North Atlantic | 1938–39 Über den Nordatlantik
+G l 1938 | Condor from Berlin to New York | Condor von Berlin nach New York | 10–11 August 1938 | 10.–11. August 1938 | Staaken 13.14,52.53; Glasgow -4.3,55.85; North Atlantic -30,54; Newfoundland -55,49; Halifax -63.6,44.65; New York -73.89,40.59
+A l 1939 | Clippers by the Azores | Clipper über die Azoren | from 20 May 1939 | ab 20. Mai 1939 | Port Washington -73.71,40.84; North Atlantic -50,40; Horta -28.63,38.53; Lisbon -9.1,38.77; Marseille 5.1,43.44
+A l 1939 | Clippers by Newfoundland | Clipper über Neufundland | from 24 June 1939 | ab 24. Juni 1939 | Port Washington -73.71,40.84; Shediac -64.55,46.24; Botwood -55.35,49.14; Foynes -9.11,52.61; Southampton -1.39,50.89
