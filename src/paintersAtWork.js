@@ -33,7 +33,7 @@ export function paintersAtWork({first,open}={}){
     const j=Math.floor(Math.random()*(i+1));[painters[i],painters[j]]=[painters[j],painters[i]]
   }
   if(first)painters.unshift(...painters.splice(painters.findIndex(([id])=>id===first),1))
-  let painter=0,finished=false,rowUsed=-1e6,changed=0,pressed,swiped=false
+  let painter=0,finished=false,rowUsed=-1e6,changed=0,pressed,swiped=false,over=false
   el.className='feature studio'
   const atWork=()=>`atelier-${painters[painter][0]}-${finished?2:1}`,paint=id=>links.art+'?paint='+id,every=links.art+'?show=atelier'
   const named=([,artist,title])=>[t(artist[0],artist[1]||artist[0]),t(title[0],title[1]||title[0])]
@@ -43,8 +43,9 @@ export function paintersAtWork({first,open}={}){
     cover.href=paint(painters[painter][0])
     cover.querySelector('span').innerHTML=`<strong>${artist}</strong> ${title}`
     ;[...row.children].forEach((item,i)=>item.classList.toggle('now',i===painter))
-    const item=row.children[painter]
-    if(performance.now()>rowUsed+15000)row.scrollTo({left:item.offsetLeft-row.offsetLeft-20,behavior:still.matches?'auto':'smooth'})
+    // The row moves only when the painter is out of sight, so that nothing slips away under a finger.
+    const item=row.children[painter],left=item.offsetLeft-row.offsetLeft-row.scrollLeft
+    if(performance.now()>rowUsed+15000&&(left<0||left+item.offsetWidth>row.clientWidth))row.scrollTo({left:item.offsetLeft-row.offsetLeft-20,behavior:still.matches?'auto':'smooth'})
   }
   function render(){
     el.innerHTML=`<div class="show"><a class="cover" href="${paint(painters[painter][0])}" draggable="false">${picture(atWork())}<span></span></a>
@@ -67,12 +68,15 @@ export function paintersAtWork({first,open}={}){
   }
   setInterval(async()=>{
     // Without a place on the page the row is hidden.
-    if(!el.offsetParent||document.hidden||still.matches||pressed||performance.now()<changed+3800)return
+    if(!el.offsetParent||document.hidden||still.matches||pressed||over||performance.now()<changed+3800)return
     if(finished)return swipe(1)
     finished=true
     if(await turn(q('.cover'),atWork(),false,1800))changed=performance.now()
     else finished=false
   },1000)
+  // Under the mouse the picture and the row stand still.
+  el.addEventListener('pointerenter',e=>{over=e.pointerType==='mouse'})
+  el.addEventListener('pointerleave',()=>{over=false})
   el.addEventListener('pointerdown',e=>{
     swiped=false
     if(e.target.closest('.cover'))pressed=[e.clientX,e.clientY]
