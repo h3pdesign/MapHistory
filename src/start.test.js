@@ -9,6 +9,8 @@ import {startAviation} from './startAviation.js'
 import {craftOf} from './aviationData.js'
 import {startShipDetails} from './startShipDetails.js'
 import {specials} from './shipSpecials.js'
+import {startFiring} from './startFiring.js'
+import {landModels} from './land/register.js'
 import {startCities} from './startCities.js'
 import {cityOf} from './links.js'
 import {startOrders} from './startOrders.js'
@@ -87,5 +89,12 @@ test('the 3D cities on the start page open with the years of their view and have
     const id=cityOf(to),city=(await import(`./${id}3d.js`))[id+'3d']
     assert.deepEqual([years,name],[city.span,city.name],id)
     await stat(new URL('../public/start/'+image+'.webp',import.meta.url))
+  }
+})
+test('the firing models on the start page are in the register, with their year and a picture',async()=>{
+  const models=new Map([...JSON.parse(await readFile(new URL('../public/ships/index.json',import.meta.url))),...landModels].map(s=>[s.id,s]))
+  for(const [id,,year] of startFiring){
+    assert.equal(models.get(id)?.y,year,id)
+    await stat(new URL('../public/start/firing/'+id+'.webp',import.meta.url))
   }
 })

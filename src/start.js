@@ -20,6 +20,7 @@ import {startFlights} from './startFlights.js'
 import {linerPicture,startLiners} from './startLiners.js'
 import {startAviation} from './startAviation.js'
 import {startRegister} from './startRegister.js'
+import {startFiring} from './startFiring.js'
 import {startShipDetails} from './startShipDetails.js'
 import {ring} from './raidsScale.js'
 import {startSearch} from './startSearch.js'
@@ -200,6 +201,12 @@ export function createStart(go){
         <p>${t('Thousands of ships, 68 aircraft, 20 airships, 52 tanks, 144 guns and engines of war since antiquity and 62 units of soldiers, each a model to turn, with facts and sources.','Tausende Schiffe, 68 Flugzeuge, 20 Luftschiffe, 52 Panzer, 144 Geschütze seit der Antike und 62 Einheiten von Soldaten, alle als Modelle zum Drehen, mit Fakten und Quellen.')}</p>
         <a class="all" href="${links.ships}">${t('Open the register','Register öffnen')}</a><nav aria-label="${t('Parts of the register','Teile des Registers')}">${[['?part=ships','Ships','Schiffe'],['?part=planes','Aircraft','Flugzeuge'],['?part=airships','Airships','Luftschiffe'],['?type=tank','Tanks','Panzer'],['?type=cannon','Cannons','Kanonen'],['?type=greek','Greeks','Griechen'],['?type=roman','Romans','Römer'],['?part=units','All soldiers','Alle Soldaten']].map(([to,en,de])=>`<a href="${links.ships}${to}">${t(en,de)}</a>`).join('')}<a href="${links.models}">${t('All models of the atlas','Alle Modelle des Atlas')}</a></nav></div>
       <ul aria-label="${t('Models','Modelle')}">${startRegister.map(([id,image,name,years])=>`<li><a href="${links.ships}?ship=${id}"><img src="./${image}.webp" alt="" loading="lazy"><strong>${t(name[0],name[1]||name[0])}</strong><small>${years[1]?spanText(years):year(years[0])}</small></a></li>`).join('')}</ul></section>`
+    const gun=id=>links.ships+'?ship='+id
+    const firing=`<section class="feature firing"><a class="cover" href="${gun(startFiring[0][0])}"><img src="./start/firing/cover.webp" alt="" loading="lazy"><span>${t('A broadside of the Victory','Eine Breitseite der Victory')}</span></a>
+      <div class="about">${title({name:t('Fire the guns','Feuer frei'),to:gun(startFiring[0][0])})}
+        <p>${t('Turn a model and press Fire: a broadside rolls from bow to stern, turrets swing round, barrels run back and rockets leave their rails, with flash, smoke and thunder.','Drehen Sie ein Modell und drücken Sie auf Feuern: Eine Breitseite rollt vom Bug zum Heck, Türme schwenken, Rohre laufen zurück und Raketen verlassen ihre Schienen, mit Blitz, Rauch und Donner.')}</p>
+        <a class="all" href="${gun(startFiring[0][0])}">${t('Fire a broadside','Eine Breitseite feuern')}</a><nav aria-label="${t('More guns','Mehr Geschütze')}">${[['?type=cannon','All cannons','Alle Kanonen'],['?type=tank','All tanks','Alle Panzer'],['?part=ships','All ships','Alle Schiffe']].map(([to,en,de])=>`<a href="${links.ships}${to}">${t(en,de)}</a>`).join('')}</nav></div>
+      <ul aria-label="${t('Models that fire','Modelle, die feuern')}">${startFiring.map(([id,name,when])=>`<li><a href="${gun(id)}"><img src="./start/firing/${id}.webp" alt="" loading="lazy"><strong>${t(name[0],name[1]||name[0])}</strong><small>${when}</small></a></li>`).join('')}</ul></section>`
     const drawn=id=>links.ships+'?special='+id
     const shipDetails=`<section class="feature shipDetails"><a class="cover" href="${drawn('resolution')}"><img src="./ships/resolution/feature.webp" alt="" loading="lazy"><span>${t('Cook’s Resolution, drawn after the plans of 1771','Cooks Resolution, gezeichnet nach den Plänen von 1771')}</span></a>
       <div class="about">${title({name:t('Famous ships in full detail','Berühmte Schiffe in allen Einzelheiten'),to:links.ships})}
@@ -252,7 +259,7 @@ export function createStart(go){
       <ol>${people.map(([key,en,de,when,wann])=>`<li><a href="${to(key)}"><img src="./lineages/${file}/${key}-s.webp" alt="" loading="lazy"><strong>${t(en,de||en)}</strong><small>${t(when,wann||when)}</small></a></li>`).join('')}</ol></section>`
     }).join('')
     const [first,...others]=all.filter(s=>s.tabs).map(wide)
-    q('.sectionCards').innerHTML=first+'<section class="studio"></section>'+engines+cities3d+others[0]+moon+flyovers+aviation+register+shipDetails+liners+historians+ruled+monks+science+civilisations+worldwars+raids+others.slice(1).join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
+    q('.sectionCards').innerHTML=first+'<section class="studio"></section>'+engines+cities3d+others[0]+moon+flyovers+aviation+register+firing+shipDetails+liners+historians+ruled+monks+science+civilisations+worldwars+raids+others.slice(1).join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
       .map(row=>`<div class="cards ${row[0].row}${row.length<3?' flat':row.length===4?' four':''}">${row.map(card).join('')}</div>`).join('')
     q('.studio').replaceWith(painters.el)
     painters.render()
