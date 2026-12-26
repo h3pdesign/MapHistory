@@ -68,7 +68,7 @@ const sections=()=>[
     rows:[['england','England'],['france','France','Frankreich'],['empire','Empire and Germany','Reich und Deutschland'],['russia','Russia','Russland']].map(([id,en,de=en])=>[t(en,de),'?throne='+id])},
   {id:'ships',row:'archive',name:t('Ships register','Schiffsregister'),
     text:t('Ships of the voyages and sea battles and famous liners as coloured models to turn, with their stories.','Schiffe der Reisen und Seeschlachten und berühmte Liner als farbige Modelle zum Drehen, mit ihren Geschichten.'),
-    rows:[[t('Cook’s Resolution in detail','Cooks Resolution im Detail'),'?special=resolution'],[t('Ocean liners','Ozeanliner'),'?type=liner'],[t('All ships','Alle Schiffe'),''],[t('Ships of discovery','Schiffe der Entdecker'),'?period=discovery&stories'],['HMS Victory','?ship=victory-1795']]},
+    rows:[[t('Cook’s Resolution in detail','Cooks Resolution im Detail'),'?special=resolution'],[t('All models of the atlas','Alle Modelle des Atlas'),links.models],[t('Ocean liners','Ozeanliner'),'?type=liner'],[t('Ships of discovery','Schiffe der Entdecker'),'?period=discovery&stories']]},
   {id:'enlightenment',row:'archive',name:t('The Enlightenment','Die Aufklärung'),
     text:t('Kant, Lessing, Voltaire and 76 others: where they lived, met and quarrelled.','Kant, Lessing, Voltaire und 76 andere: wo sie lebten, sich trafen und stritten.'),
     rows:[['1740-1758','Voltaire and the king','Voltaire und der König'],['1751-1772','Encyclopédie and salons','Encyclopédie und Salons'],['1770-1783','Reform and revolt','Reform und Aufstand'],['1784-1804','What is Enlightenment?','Was ist Aufklärung?']].map(([years,en,de])=>[t(en,de),links.enlightenment+'&years='+years])},

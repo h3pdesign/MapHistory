@@ -111,6 +111,7 @@ The **Start** tab or the MapHistory logo returns to the start page. Each section
 | Discovering the World | [`#forster`](https://h3pdesign.github.io/MapHistory/#forster) |
 | Battles | [`#battles`](https://h3pdesign.github.io/MapHistory/#battles) |
 | Ships register | [`#ships`](https://h3pdesign.github.io/MapHistory/#ships) |
+| All models | [`#models`](https://h3pdesign.github.io/MapHistory/#models) |
 | The navies of the World Wars | [`#navies`](https://h3pdesign.github.io/MapHistory/#navies) |
 | The Moon | [`#moon`](https://h3pdesign.github.io/MapHistory/#moon) |
 | Zeppelin flyovers | [`#zeppelins`](https://h3pdesign.github.io/MapHistory/#zeppelins) |
