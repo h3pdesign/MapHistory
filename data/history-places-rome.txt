@@ -48,3 +48,12 @@ VestalsRome 12.4866 41.8914 Rome · House of the Vestals~Rom · Haus der Vestali
 BellonaTemple 12.4799 41.8924 Rome · Temple of Bellona~Rom · Bellonatempel
 JanusRome 12.4858 41.8929 Rome · Janus shrine (approximate)~Rom · Janustempel (ungefähr)
 PortusJulius 14.08 40.834 Portus Julius · Lucrine Lake~Portus Julius · Lukriner See
+RoBambotus -16.55 15.95 River Bambotus (uncertain)~Fluss Bambotus (unsicher)
+RoCanaria -15.36 28.1 Canaria · Gran Canaria
+RoStormSea 7.3 54.1 North Sea (approximate)~Nordsee (ungefähr)
+RoHippuros 79.83 8.53 Hippuros · Sri Lanka
+RoSamland 19.95 54.87 Samland · Amber coast~Samland · Bernsteinküste
+RoOrkney -2.8 58.85 Orkney
+RoAgisymba 13.9 14 Agisymba (uncertain)~Agisymba (unsicher)
+RoStoneTower 72.2 39.55 Stone Tower (uncertain)~Steinerner Turm (unsicher)
+RoSebastopolis 41 42.97 Sebastopolis · Sukhumi~Sebastopolis · Suchumi

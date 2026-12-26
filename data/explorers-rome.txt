@@ -1,0 +1,123 @@
+# Roman expeditions. Format in scripts/explorers.py.
+
+roman-polybius|polybius
+The Greek historian Polybius came to Rome as a hostage and became the friend of Scipio Aemilianus. After the fall of Carthage he explored the Atlantic coast of Africa with Roman ships.|Der griechische Historiker Polybios kam als Geisel nach Rom und wurde ein Freund des Scipio Aemilianus. Nach dem Fall Karthagos erkundete er mit römischen Schiffen die Atlantikküste Afrikas.
+- It is the earliest Roman voyage of exploration that we know of in the Atlantic.|Es ist die früheste bekannte römische Erkundungsfahrt im Atlantik.
+- His own report is lost. A few lines in Pliny the Elder remain.|Sein eigener Bericht ist verloren. Geblieben sind wenige Zeilen bei Plinius dem Älteren.
+- How far south the ships came is debated.|Wie weit nach Süden die Schiffe kamen, ist umstritten.
+
+roman-caesar|roman-caesar
+Julius Caesar was the first Roman to cross to Britain with an army. He came twice and left again both times.|Julius Caesar setzte als erster Römer mit einem Heer nach Britannien über. Er kam zweimal und zog beide Male wieder ab.
+- Before the first crossing the officer Gaius Volusenus scouted the coast for five days.|Vor der ersten Überfahrt erkundete der Offizier Gaius Volusenus fünf Tage lang die Küste.
+- Storms cost him many ships in both years, because the Romans did not know the tides of the Channel.|Stürme kosteten ihn in beiden Jahren viele Schiffe, denn die Gezeiten des Kanals waren den Römern fremd.
+- With water clocks he found that summer nights are shorter there than in Gaul.|Mit Wasseruhren stellte er fest, dass die Sommernächte dort kürzer sind als in Gallien.
+
+roman-gallus|marib
+Aelius Gallus, prefect of Egypt, led the only large Roman army that ever marched into southern Arabia. Augustus hoped for the riches of the incense trade.|Aelius Gallus, Präfekt von Ägypten, führte das einzige große römische Heer, das je nach Südarabien zog. Augustus hoffte auf den Reichtum des Weihrauchhandels.
+- The march to Marib took six months, the way back to the sea only 60 days.|Der Marsch bis Marib dauerte sechs Monate, der Rückweg zum Meer nur 60 Tage.
+- Among the troops were 500 Jews and 1,000 Nabataeans.|Zu den Truppen gehörten 500 Juden und 1.000 Nabatäer.
+- Strabo reports seven men killed in battle. Hunger and disease took far more.|Strabon meldet sieben Gefallene. Hunger und Krankheit forderten weit mehr Opfer.
+- Some scholars date the march to 25 and 24 BCE.|Manche Forscher datieren den Zug auf 25 und 24 v. Chr.
+
+roman-petronius|meroehead
+Gaius Petronius followed the Nile far into Nubia when Kush attacked the Roman frontier. He sacked Napata, but Rome did not keep the land.|Gaius Petronius folgte dem Nil weit nach Nubien, als Kusch die römische Grenze angriff. Er zerstörte Napata, doch Rom behielt das Land nicht.
+- Strabo describes the kandake who fought him as a brave woman, blind in one eye.|Strabon beschreibt die Kandake, die gegen ihn kämpfte, als tapfere Frau, die auf einem Auge blind war.
+- A bronze head of Augustus from the raid was found in 1910 under the steps of a temple in Meroë.|Ein Bronzekopf des Augustus aus der Beute wurde 1910 unter der Treppe eines Tempels in Meroe gefunden.
+- The peace of Samos lasted for a long time.|Der Frieden von Samos hielt lange.
+
+roman-balbus|garama
+Lucius Cornelius Balbus came from Gades in Spain. As governor of Africa he led troops across the desert to the towns of the Garamantes.|Lucius Cornelius Balbus stammte aus Gades in Spanien. Als Statthalter von Africa führte er Truppen durch die Wüste zu den Städten der Garamanten.
+- Pliny lists more than 20 names of places, peoples, rivers and mountains from his triumph.|Plinius nennt mehr als 20 Namen von Orten, Völkern, Flüssen und Bergen aus seinem Triumphzug.
+- Most of these places cannot be found today. Claims that he reached the Niger are guesses.|Die meisten Orte sind heute nicht mehr zu bestimmen. Dass er den Niger erreichte, ist nur eine Vermutung.
+- After him no private citizen celebrated a triumph in Rome, only members of the emperor’s family.|Nach ihm feierte in Rom kein Privatmann mehr einen Triumph, nur noch Angehörige des Kaiserhauses.
+
+roman-juba|juba
+Juba II grew up in Rome as a captive prince and became king of Mauretania and a scholar. His men gave the first detailed report on the Canary Islands.|Juba II. wuchs als gefangener Prinz in Rom auf und wurde König von Mauretanien und Gelehrter. Seine Leute lieferten den ersten genaueren Bericht über die Kanarischen Inseln.
+- His wife was Cleopatra Selene, the daughter of Cleopatra and Mark Antony.|Seine Frau war Kleopatra Selene, die Tochter von Kleopatra und Marcus Antonius.
+- The Canary Islands take their name from Canaria, the island of the big dogs.|Die Kanarischen Inseln haben ihren Namen von Canaria, der Insel der großen Hunde.
+- The year of the voyage and the order of the islands are not known for certain.|Das Jahr der Fahrt und die Reihenfolge der Inseln sind nicht sicher bekannt.
+
+roman-jutland|tiberius
+Under Tiberius a Roman fleet explored the North Sea coast beyond the Elbe for the first time. Augustus mentioned it in the account of his deeds.|Unter Tiberius erkundete eine römische Flotte zum ersten Mal die Nordseeküste jenseits der Elbe. Augustus erwähnte sie im Bericht über seine Taten.
+- Ships and army met on the Elbe as planned, a difficult feat at that time.|Schiffe und Heer trafen sich wie geplant an der Elbe, damals eine große Leistung.
+- Pliny writes that the crews saw or heard of a huge sea beyond.|Plinius schreibt, die Besatzungen hätten dahinter ein riesiges Meer gesehen oder davon gehört.
+- Four years later the defeat of Varus ended the plans for a province up to the Elbe.|Vier Jahre später beendete die Niederlage des Varus die Pläne für eine Provinz bis zur Elbe.
+
+roman-germanicus|germanicus
+Germanicus, nephew of Tiberius, took his army into Germania by sea. The way back ended in one of the worst storms of Roman history.|Germanicus, der Neffe des Tiberius, brachte sein Heer über See nach Germanien. Der Rückweg endete in einem der schlimmsten Stürme der römischen Geschichte.
+- The fleet was built for the shallow coast, with flat boats and ships that could go both ways.|Die Flotte war für die flache Küste gebaut, mit flachen Booten und Schiffen, die in beide Richtungen fahren konnten.
+- British kings sent back men who had been driven to their shores.|Britische Könige schickten Männer zurück, die an ihre Küsten getrieben worden waren.
+- Tacitus tells the story in the second book of his Annals.|Tacitus erzählt die Geschichte im zweiten Buch seiner Annalen.
+
+roman-atlas|highatlas
+Gaius Suetonius Paulinus was the first Roman general to cross the Atlas. Twenty years later he defeated Boudica in Britain.|Gaius Suetonius Paulinus überquerte als erster römischer Feldherr den Atlas. Zwanzig Jahre später besiegte er in Britannien Boudicca.
+- He wrote a report that Pliny the Elder used.|Er schrieb einen Bericht, den Plinius der Ältere benutzte.
+- He heard of forests full of elephants and snakes and of a people called Canarii.|Er hörte von Wäldern voller Elefanten und Schlangen und von einem Volk namens Canarii.
+- Pliny mocks other officials who only claimed to have been in the Atlas.|Plinius spottet über andere Amtsträger, die nur behaupteten, im Atlas gewesen zu sein.
+
+roman-taprobane|
+A storm carried the freedman of a Roman tax collector to Sri Lanka. His stay led to the first known embassy from the island to Rome.|Ein Sturm trug den Freigelassenen eines römischen Steuerpächters nach Sri Lanka. Sein Aufenthalt führte zur ersten bekannten Gesandtschaft der Insel nach Rom.
+- His name is not recorded.|Sein Name ist nicht überliefert.
+- An inscription of 6 CE on the road to Berenice names Lysas, a man of a Publius Annius Plocamus. Some therefore date the voyage earlier.|Eine Inschrift von 6 n. Chr. an der Straße nach Berenike nennt Lysas, einen Mann eines Publius Annius Plocamus. Manche datieren die Fahrt deshalb früher.
+- The envoys told of a lake, of 500 towns and of trade with the Seres. Pliny’s report also contains fables.|Die Gesandten erzählten von einem See, von 500 Städten und vom Handel mit den Serern. Der Bericht des Plinius enthält auch Fabeln.
+
+roman-muziris|muziris
+Not one expedition but the yearly voyage of many ships. With the monsoon merchants from Roman Egypt crossed the open ocean to India.|Keine einzelne Expedition, sondern die jährliche Fahrt vieler Schiffe. Mit dem Monsun überquerten Kaufleute aus dem römischen Ägypten den offenen Ozean nach Indien.
+- Under Augustus 120 ships a year left Myos Hormos, writes Strabo.|Unter Augustus fuhren nach Strabon jedes Jahr 120 Schiffe von Myos Hormos ab.
+- Pliny complains that India takes 50 million sesterces a year from the empire.|Plinius klagt, dass Indien dem Reich jedes Jahr 50 Millionen Sesterzen entzieht.
+- Archers sailed along because of pirates.|Wegen der Piraten fuhren Bogenschützen mit.
+- Who Hippalus was and when he lived is uncertain.|Wer Hippalos war und wann er lebte, ist unsicher.
+
+roman-amber|amber
+A Roman knight travelled from the Danube to the Baltic to buy amber for Nero’s games. His journey made the length of the amber road known in Rome.|Ein römischer Ritter reiste von der Donau an die Ostsee, um Bernstein für Neros Spiele zu kaufen. Durch ihn wurde in Rom bekannt, wie lang die Bernsteinstraße ist.
+- He was still alive when Pliny wrote about him.|Er lebte noch, als Plinius über ihn schrieb.
+- Pliny knew that amber is the resin of trees.|Plinius wusste, dass Bernstein das Harz von Bäumen ist.
+- The stops between the Danube and the coast follow finds and later sources, not his own report.|Die Stationen zwischen Donau und Küste folgen Funden und späteren Quellen, nicht seinem Bericht.
+
+roman-nile|nero
+Soldiers of Nero went further up the Nile than any other Romans we know of. The philosopher Seneca heard the story from two of them.|Soldaten Neros kamen weiter den Nil hinauf als alle anderen Römer, von denen wir wissen. Der Philosoph Seneca hörte die Geschichte von zweien von ihnen.
+- Pliny counts 871 Roman miles from Syene to Meroë from their report.|Plinius nennt nach ihrem Bericht 871 römische Meilen von Syene bis Meroe.
+- Seneca and Pliny may describe two different journeys.|Seneca und Plinius beschreiben vielleicht zwei verschiedene Reisen.
+- The source of the White Nile was found by Europeans only in the 19th century.|Die Quellgebiete des Weißen Nils erreichten Europäer erst im 19. Jahrhundert.
+
+roman-agricola|agricola
+Agricola governed Britain for about seven years and fought deep in Scotland. His fleet proved that Britain is an island.|Agricola regierte Britannien etwa sieben Jahre lang und kämpfte tief in Schottland. Seine Flotte bewies, dass Britannien eine Insel ist.
+- His son-in-law, the historian Tacitus, wrote his life.|Sein Schwiegersohn, der Historiker Tacitus, schrieb seine Lebensgeschichte.
+- Shortly before, deserters of the Usipi from Germania had drifted around the island in stolen ships.|Kurz vorher waren Deserteure der Usiper aus Germanien in gestohlenen Schiffen um die Insel getrieben.
+- Agricola thought that one legion would be enough to take Ireland. He never tried.|Agricola meinte, eine Legion genüge, um Irland zu erobern. Er versuchte es nie.
+
+roman-agisymba|garama
+Julius Maternus crossed the Sahara with the king of the Garamantes. He came further into Africa than any other Roman traveller by land in the west.|Julius Maternus durchquerte mit dem König der Garamanten die Sahara. Im Westen kam auf dem Landweg kein anderer römischer Reisender weiter nach Afrika hinein.
+- Only a few lines by the geographer Ptolemy tell of him.|Nur wenige Zeilen des Geografen Ptolemäus erzählen von ihm.
+- Whether he was a merchant or an officer is unknown.|Ob er Kaufmann oder Offizier war, ist unbekannt.
+- A two-horned rhinoceros was shown in Rome under Domitian. Some connect it with this journey.|Unter Domitian wurde in Rom ein Nashorn mit zwei Hörnern gezeigt. Manche bringen es mit dieser Reise in Verbindung.
+
+roman-seres|tashkurgan
+The merchant Maes Titianus sent agents along the Silk Road as far as the Stone Tower and beyond. Their notes gave Ptolemy the distances for his map of Asia.|Der Kaufmann Maes Titianus schickte seine Leute auf der Seidenstraße bis zum Steinernen Turm und darüber hinaus. Aus ihren Angaben nahm Ptolemäus die Entfernungen für seine Karte Asiens.
+- Marinus of Tyre distrusted merchants, because they boast of long distances.|Marinos von Tyros misstraute Kaufleuten, weil sie mit großen Entfernungen prahlen.
+- The report spoke mainly of the length of the journey and hardly of the land.|Der Bericht nannte vor allem die Dauer der Reise und sagte kaum etwas über das Land.
+- The year is debated. Many scholars think of about 100 CE, others of an earlier time.|Das Jahr ist umstritten. Viele denken an die Zeit um 100 n. Chr., andere an eine frühere.
+
+roman-cattigara|ptolemy
+Of the captain Alexander we know only his name and his route. For Ptolemy his port Cattigara lay at the eastern edge of the known world.|Vom Kapitän Alexander kennen wir nur den Namen und den Weg. Für Ptolemäus lag sein Hafen Kattigara am östlichen Rand der bekannten Welt.
+- Columbus and Magellan still looked for Cattigara on their maps.|Noch Kolumbus und Magellan suchten auf ihren Karten nach Kattigara.
+- At Oc Eo in Vietnam medallions of Antoninus Pius and Marcus Aurelius were found.|In Oc Eo in Vietnam fand man Medaillons von Antoninus Pius und Mark Aurel.
+- The line between the stops is a reconstruction.|Die Linie zwischen den Stationen ist eine Rekonstruktion.
+
+roman-arrian|arrian
+Arrian of Nicomedia, governor, general and writer, inspected the forts on the eastern Black Sea. We still read his report to the emperor.|Arrian aus Nikomedia, Statthalter, Feldherr und Schriftsteller, besichtigte die Kastelle am östlichen Schwarzen Meer. Seinen Bericht an den Kaiser können wir noch lesen.
+- He also wrote the best ancient history of Alexander the Great.|Von ihm stammt auch die beste antike Geschichte Alexanders des Großen.
+- The report describes only this part of the coast from his own eyes. He took the rest from other sources.|Nur diesen Teil der Küste beschreibt er aus eigener Anschauung. Den Rest übernahm er aus anderen Quellen.
+- A few years later he stopped the Alans in Cappadocia.|Wenige Jahre später hielt er in Kappadokien die Alanen auf.
+
+roman-china|andun
+In 166 people from the Roman Empire stood before a Chinese emperor for the first time on record. Roman writers do not mention it.|Im Jahr 166 standen nach den Quellen zum ersten Mal Menschen aus dem Römischen Reich vor einem chinesischen Kaiser. Römische Autoren erwähnen es nicht.
+- Andun stands for Antoninus, a name that Antoninus Pius and Marcus Aurelius both bore.|Andun steht für Antoninus, einen Namen, den Antoninus Pius und Mark Aurel beide trugen.
+- The Chinese called the Roman Empire Da Qin, Great Qin.|Die Chinesen nannten das Römische Reich Da Qin, das Große Qin.
+- The emperor Huan ruled at that time. In 97 the envoy Gan Ying had tried to reach Rome from the other side.|Damals regierte Kaiser Huan. Im Jahr 97 hatte der Gesandte Gan Ying versucht, Rom von der anderen Seite zu erreichen.
+
+roman-theophilus|constantius
+Theophilus came from an island in the Indian Ocean and grew up among the Romans. Constantius II sent him to southern Arabia to win allies and allow churches to be built.|Theophilos stammte von einer Insel im Indischen Ozean und wuchs bei den Römern auf. Constantius II. schickte ihn nach Südarabien, um Verbündete zu gewinnen und den Bau von Kirchen zu erreichen.
+- The church historian Philostorgius, who shared his Arian faith, tells the story.|Der Kirchenhistoriker Philostorgios, der seinen arianischen Glauben teilte, erzählt die Geschichte.
+- The three churches were meant for local Christians and for Roman merchants.|Die drei Kirchen waren für einheimische Christen und für römische Kaufleute gedacht.
+- The order of the stops after Himyar is uncertain.|Die Reihenfolge der Stationen nach Himjar ist unsicher.
