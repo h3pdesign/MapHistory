@@ -806,14 +806,14 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
     const dt=Math.min(.1,Math.max(0,(now-last)/1000))
     last=now
     if(!still)clock+=dt
-    draw(still?.05:dt)
-    if(still){if(playing()||mode.fly||goal&&moved&&!mode.follow)request()}
-    else{
-      // A slow device gets a smaller picture rather than a lower frame rate.
+    // A slow device gets a smaller picture rather than a lower frame rate. This empties the canvas, so it comes before the drawing.
+    if(!still){
       slow=slow*.95+dt*.05
       if(slow>.034&&ratio>.9){ratio=Math.max(.9,ratio*.8);slow=.016;renderer.setPixelRatio(ratio);renderer.setSize(w,h,false)}
-      request()
     }
+    draw(still?.05:dt)
+    if(still){if(playing()||mode.fly||goal&&moved&&!mode.follow)request()}
+    else request()
   }
   function request(){if(!frame&&w&&h)frame=requestAnimationFrame(tick)}
   function resize(){

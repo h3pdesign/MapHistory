@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {puff} from './seaSmoke.js'
 import {planeLength} from './aircraft.js'
+import {ease} from './steady.js'
 
 // Aircraft over a sea battle that plays in scenes. Where a plane is depends only on the time, so the picture can be turned back.
 // sea.planes: [from, to, 'kind*number', what they do, their ship, target, {…}] with times in phases. What they do:
@@ -38,8 +39,10 @@ export function airWing(flights,{place:ship,points,seconds}){
     const k=Math.floor(t+1e-9),key=code+k
     let list=tables.get(key)
     if(!list){let last;list=Array.from({length:many+1},(_,i)=>last=ship(code,Math.min(k+i/many,k+.9999))||last||{x:0,z:0,h:0});tables.set(key,list)}
-    const f=clamp((t-k)*many,0,many-.001),i=Math.floor(f),a=list[i],b=list[i+1],q=f-i
-    return {x:mix(a.x,b.x,q),z:mix(a.z,b.z,q),h:a.h+(((b.h-a.h)%360+540)%360-180)*q}
+    const f=clamp((t-k)*many,0,many-.001),i=Math.floor(f),a=list[i],b=list[i+1],q=f-i,before=list[i-1]||a,after=list[i+2]||b
+    // A curve without corners, because planes that circle or stand on deck go with their ship
+    const way=c=>a[c]+q*((b[c]-before[c])/2+q*(before[c]-2.5*a[c]+2*b[c]-after[c]/2+q*(1.5*(a[c]-b[c])+(after[c]-before[c])/2)))
+    return {x:way('x'),z:way('z'),h:a.h+(((b.h-a.h)%360+540)%360-180)*q}
   }
   const made=new Map()
   /** The flights of a scene, worked out when it is first shown. */
@@ -86,10 +89,11 @@ export function airWing(flights,{place:ship,points,seconds}){
         // On deck: two abreast behind the one that goes first, or in the places of `rows`.
         const p=points(home),[fore,aft,deck,wide]=p.flight,size=planeLength(kind),stay=act==='parked',spot=stay&&o.fore?fore-size*.7-Math.floor(k/2)*size*.92:Math.max(aft+size*.6,(o.deck??mix(fore,aft,.52))-Math.floor(k/2)*size*.92),beside=(k%2?1:-1)*Math.min(wide*.24,9)*(o.wide===1?0:1)
         const go=o.at+k*o.every,push=3.4,reach=(fore-spot),off=Math.sqrt(2*reach/push)
-        mark=s=>stay||s<go
+        // On deck she points where the ship does, and turns into her own way as she lifts off.
+        mark=s=>({h:place(home,phase(clamp(s,0,end))).h*rad,free:stay?0:ease((s-go-off*.8)/2.6)})
         way=s=>{
-          const c=place(home,phase(clamp(s,0,end))),run=stay?0:Math.max(0,s-go),fast=push*off,ahead=spot+(run<off?.5*push*run*run:reach+fast*(run-off)+Math.min(run-off,12)**2*.7),air=Math.max(0,run-off),h=c.h*rad,z=beside*(1-clamp(run/off))+(o.turn??1)*Math.max(0,air-7)**2*1.5
-          const y=deck-1.1+(air?-Math.sin(clamp(air/3.4)*Math.PI)*2.4+Math.max(0,air-1.6)**1.25*3.4*Math.min(1,air/5)+1.1:0)
+          const c=place(home,phase(clamp(s,0,end))),run=stay?0:Math.max(0,s-go),fast=push*off,ahead=spot+(run<off?.5*push*run*run:reach+fast*(run-off)+Math.min(run-off,12)**2*.7),air=Math.max(0,run-off),h=c.h*rad,z=beside*(1-ease(run/off))+(o.turn??1)*Math.max(0,air-7)**2*1.5
+          const y=deck-1.1+(air?-Math.sin(clamp(air/3.4)*Math.PI)*2.4+Math.max(0,air-1.6)**1.25*3.4*Math.min(1,air/5)+1.1*ease(air/1.2):0)
           return [c.x+Math.sin(h)*ahead+Math.cos(h)*z,y,c.z-Math.cos(h)*ahead+Math.sin(h)*z]
         }
       }
@@ -114,13 +118,15 @@ export function airWing(flights,{place:ship,points,seconds}){
         const s=(t-w.from)*w.long
         for(const p of w.planes){
           if(s<p.gone){
-            const at=p.way(s),still=p.mark?.(s)
-            if(still){const c=p.way(s-.5),ahead=p.way(s+.5);add(w.kind,at,facing(Math.hypot(ahead[0]-c[0],ahead[2]-c[2])>.2?c:at,ahead))}
-            else{
+            const at=p.way(s),deck=p.mark?.(s)
+            let turned=null
+            if(!deck||deck.free){
               const a=p.way(s-.35),b=p.way(s+.35),c=p.way(s-.7),e=p.way(s+.7),v1=[at[0]-c[0],at[2]-c[2]],v2=[e[0]-at[0],e[2]-at[2]],turn=Math.atan2(v1[0]*v2[1]-v1[1]*v2[0],v1[0]*v2[0]+v1[1]*v2[1])/.7,speed=Math.hypot(...v2)/.7
               const roll=p.lost&&s>p.lost.from?(s-p.lost.from)*(p.seed>4.5?1.1:-1.1):clamp(Math.atan(turn*speed/9.81),-1.2,1.2)
-              add(w.kind,at,facing(a,b,roll))
+              turned=facing(a,b,roll)
             }
+            if(deck&&deck.free<1){const still=facing(at,[at[0]+Math.sin(deck.h),at[1],at[2]-Math.cos(deck.h)]);turned=turned?still.slerp(turned,deck.free):still}
+            add(w.kind,at,turned)
           }
           const l=p.loose
           if(l&&s>=l.from&&s<l.to)add(l.kind,l.at(s),facing(l.at(s-.05),l.at(s+.05)))
