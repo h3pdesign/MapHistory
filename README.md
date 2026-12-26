@@ -164,6 +164,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 
 | Source | Used for | Licence |
 | --- | --- | --- |
+| [ALPAGE](https://alpage.huma-num.fr), plans of Philibert Vasserot 1810–1836, through [Stanford](https://purl.stanford.edu/kk239hv5615) | Streets and houses of old Paris in 3D | ODbL |
 | [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), partly through [Overture Maps](https://docs.overturemaps.org/attribution/) | Monuments, city plans, rivers, sites, modern maps | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), also for the files derived from it |
 | [Ancient World Mapping Center](https://github.com/AWMC/geodata) | Roman provinces, frontiers, canals, aqueducts | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), also for the files derived from it |
 | [Cliopatria](https://doi.org/10.5281/zenodo.24518977), Seshat | Borders of many realms, changed here | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
