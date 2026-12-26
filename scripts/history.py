@@ -34,8 +34,9 @@ INDEX,NOTES = 2048,64
 # ŵ Goethe, Schiller and their circle,
 # œ culture and art, ŝ German inventors and industrialists, ŷ world's fairs,
 # ŧ steam engine, đ diesel engine, ř rockets, ĝ wars between Denmark and Sweden, ā Easter Island, ĥ St Helena,
-# ħ Hawaii, ţ Tahiti and the Society Islands, ð Norse Iceland and Greenland, ď Danish and Brandenburg colonies, ē East India Company.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâýŵœŝŷŧđřāĥħţðďĝēŕ'
+# ħ Hawaii, ţ Tahiti and the Society Islands, ð Norse Iceland and Greenland, ď Danish and Brandenburg colonies, ē East India Company,
+# þ Norse sagas. Þ is no region but marks what only a saga tells.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâýŵœŝŷŧđřāĥħţðďĝēŕþÞ'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -96,7 +97,7 @@ def lines(pattern):
     """All records of the main file and of the regional files beside it, such as chronology-china.txt."""
     return [line for file in sorted((root/'data').glob(pattern)) for line in file.read_text().splitlines()]
 
-places={}
+places,told={},{}
 for line in lines('history-places*.txt'):
     key,x,y,name=line.split(' ',3)
     assert key not in places and -180<=float(x)<=180 and -90<=float(y)<=90
@@ -127,6 +128,7 @@ for line in lines('chronology*.txt'):
     groups=set(regions(*places[key][:2],year,key)).union(*extra)
     assert groups<=set(AREAS) and year and kind[0].lower() in 'bpnicdl' and len(text)==4 and all([*text,credit]) and url.startswith('https://')
     level=2 if kind.endswith('!') else int(kind.isupper())
+    if 'Þ' in groups:told[year,text[0]]=''.join(k for k in AREAS if any(k in e for e in extra))
     events.append((year,int(when.startswith('~')),''.join(k for k in AREAS if k in groups),kind[0].lower(),level,*places[key],*text,url,credit,trip,None))
 # Each expedition starts at its first stop and keeps its route ID for the globe.
 trips=set()
@@ -680,6 +682,18 @@ for w in art['works']+art['pieces']:
     names=w['n'] if w['by'].startswith('anon-') else [f'{a}: {b}' for a,b in zip(by['n'],w['n'])]
     page=next(u for u in (w.get('url'),w.get('g'),museum.get('url'),by.get('g'),'https://artsandculture.google.com/search?q='+quote(by['n'][0])) if u and u.startswith('https:'))
     events.append((w['y'],w.get('ca',0),'œ','c',1+w.get('top',0),*places[w['place']],*names,*w['t'],page,'',None,None))
+# The Norse sagas: what they tell shows only in the themes that their file names, never in those of its place. Real events
+# behind the stories, and the way of the sagas to us, stand beside them.
+beside={(375,'Ermanaric, king of the Greuthungi, dies'),(413,'Burgundians settle around Worms'),(436,'Burgundian kingdom is destroyed'),(453,'Attila dies on his wedding night'),(845,'Ragnar’s fleet takes Paris'),(860,'Hastein plunders Luni'),
+        (867,'The Great Army holds York'),(872,'Battle of Hafrsfjord'),(930,'The Althing is established'),(937,'Battle of Brunanburh'),(954,'End of the Viking kingdom of York'),(961,'Håkon the Good falls at Fitjar'),(985,'Norse settlers reach Greenland'),
+        (986,'Battle of Hjørungavåg'),(987,'Death of Harald Bluetooth'),(1000,'Battle of Svolder'),(1000,'Iceland becomes Christian'),(1014,'Battle of Clontarf'),(1021,'Norse woodcutters in Newfoundland'),(1030,'Olaf Haraldsson falls at Stiklestad'),
+        (1038,'Harald and the Varangians in Sicily'),(1066,'Battle of Stamford Bridge'),(1150,'Norsemen carve runes in Maeshowe'),(1200,'Nibelungenlied written down'),(1241,'Snorri Sturluson is murdered'),(1876,'First Bayreuth Festival')}
+voyages={'vinland','viking-bjarni','viking-erik','viking-karlsefni','viking-harald','viking-hardrada'}
+for i,r in enumerate(events):
+    if (r[0],r[9]) in told:events[i]=(*r[:2],told[r[0],r[9]],*r[3:])
+    elif (r[0],r[9]) in beside or r[15] in voyages:
+        beside.discard((r[0],r[9]));events[i]=(*r[:2],r[2]+'þ',*r[3:])
+assert not beside,beside
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
 assert len({(r[0],r[9]) for r in events})==len(events)
@@ -696,7 +710,7 @@ extra={i:[0,[]] for i,r in enumerate(events) if '9' in r[2]}
 for i,(patent,year) in lines_of('invention-patents.txt'):extra[i][0]=[int(patent),int(year)]
 for i,(name,) in lines_of('invention-drawings*.txt'):extra[i][0]=extra[i][0] or name
 assert all(drawing for drawing,_ in extra.values()),[events[i][:1]+events[i][9:10] for i,(drawing,_) in extra.items() if not drawing]
-for i,(year,name,en,de) in lines_of('invention-links*.txt'):
+for i,(year,name,en,de) in (*lines_of('invention-links*.txt'),*lines_of('saga-links.txt')):
     other=number[int(year),name]
     for a,b in ((i,other),(other,i)):
         ties=extra.setdefault(a,[0,[]])[1]

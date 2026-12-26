@@ -1,0 +1,83 @@
+# Journeys that the Norse sagas tell. Format in scripts/campaigns.py. The sagas name the ends and a few places between them.
+# Everything else is schematic, see docs/historical-maps.md. The voyages to Vinland are expeditions in data/expeditions.txt.
+title | Journeys in the sagas | Fahrten in den Sagas
+told | As a saga tells it. The course between the places it names is drawn freely. | Nach einer Saga. Der Weg zwischen den genannten Orten ist frei gezeichnet.
+side V | #8e2a7e | Völsungs and heroes of old | Völsungen und Helden der Vorzeit
+side R | #b03a2e | Ragnar Lodbrok and his sons | Ragnar Lodbrok und seine Söhne
+side K | #2c4c96 | Kings and Jomsvikings | Könige und Jomswikinger
+side I | #14707a | Icelanders | Isländer
+side O | #7a5c12 | Orkney and Faroes | Orkneys und Färöer
+
+= volsungs | 425-453 | 13,50,13 | The Völsungs | Die Völsungen
+V j | Gunnar and Högni to Atli | Gunnar und Högni zu Atli | c. 437 | um 437 | Worms 8.359,49.63; Danube 12.1,49.02; Passau 13.46,48.57; 16.4,48.2; Esztergom 18.74,47.79; Atli’s hall 20.4,46.4
+V j 425-430 | Sigurd rides to Worms | Sigurd reitet nach Worms | c. 425 | um 425 | Denmark 9.4,55.2; 9.2,53.5; Paderborn 8.75,51.72; Gnita-heath 8.9,50.4; Hindfell 8.457,50.233; Worms 8.359,49.63
+V j 450-453 | The Niflungs in the saga of Thidrek | Die Niflungen in der Thidrekssaga | c. 450 | um 450 | Worms 8.359,49.63; 7.6,50.36; 6.96,50.94; Soest 8.107,51.571
+
+= tyrfing | 350-410 | 24,53,9 | The sword Tyrfing | Das Schwert Tyrfing
+V j 410 | Hlöd leads the Huns to war | Hlöd führt die Hunnen in den Krieg | c. 410 | um 410 | Land of the Huns 42.0,47.6; Dnieper 34.5,48.0; Dúnheiðr 26.0,48.4
+V s 360 | Hjalmar and Örvar-Odd to Samsø | Hjalmar und Örvar-Oddr nach Samsø | c. 360 | um 360 | Sweden 19.1,59.3; 18.4,57.9; 16.9,56.0; 14.5,55.1; 12.65,55.3; 12.74,55.6; 12.74,55.8; 12.655,56.0; 12.5,56.2; 11.45,56.3; Samsø 10.75,55.93
+
+= hrolf | 540-750 | 14.5,57.5,28 | Kings of Lejre and Uppsala | Könige von Lejre und Uppsala
+V j 540 | Hrolf Kraki rides to Uppsala | Hrolf Kraki reitet nach Uppsala | c. 540 | um 540 | Lejre 11.971,55.616; Sound 12.6,56.04; 13.0,56.9; 14.16,57.78; 15.6,58.41; 16.6,59.4; Uppsala 17.65,59.87
+V s 750 | Harald Wartooth to Brávellir | Harald Kampfzahn nach Brávellir | c. 750 | um 750 | Zealand 12.7,55.4; 14.5,55.1; 16.9,56.0; Brávellir 17.2,58.6
+
+= frithiof | 780-790 | 2,60,28 | Frithiof the Bold | Frithiof der Kühne
+V s | Frithiof fetches tribute | Frithiof holt Tribut | c. 780 | um 780 | Sognefjord 4.6,61.1; Orkney -2.6,59.05
+
+= ragnar | 820-867 | 5,52,11 | Ragnar and his sons | Ragnar und seine Söhne
+R j 855-861 | Ragnar’s sons on the way to Rome | Ragnars Söhne auf dem Weg nach Rom | c. 858 | um 858 | Denmark 9.5,55.0; 9.5,53.6; 6.96,50.94; 8.27,50.0; 7.6,47.55; Vífilsborg 7.04,46.88; 7.17,45.87; 9.15,45.19; Luna 10.017,44.064
+R s 820 | Ragnar to Gautland | Ragnar nach Gautland | c. 820 | um 820 | Denmark 10.75,56.0; 11.2,56.8; Gautland 11.6,57.6
+R s 830 | Ragnar to Spangereid | Ragnar nach Spangereid | c. 830 | um 830 | Denmark 10.75,56.0; 11.0,57.4; 10.5,57.95; Spangereid 7.1,57.93
+R s 865 | Ragnar’s last voyage | Ragnars letzte Fahrt | c. 865 | um 865 | Denmark 7.9,56.0; 4,55.5; England 0.4,53.7
+R s 867 | Ragnar’s sons avenge him | Ragnars Söhne rächen ihn | 867 | 867 | Denmark 7.9,56.3; 4,56.6; England 0.0,54.3
+
+= olaf | 967-1026 | 22,62,9 | Olaf Tryggvason and Olaf the Saint | Olaf Tryggvason und Olaf der Heilige
+K s 1026 | Thorir Hund to Bjarmaland | Thorir Hund nach Bjarmaland | 1026 | 1026 | Hålogaland 15.8,69.5; 20,70.7; North Cape 25.8,71.5; 31.8,70.7; 41.5,68.2; 41.6,66.6; Bjarmaland 39.8,64.9
+K s 967 | Estonians capture the boy Olaf | Esten fangen den Jungen Olaf | c. 967 | um 967 | Sweden 19.1,59.5; Estonia 23.2,59.15
+K j 973 | Olaf is brought to Novgorod | Olaf kommt nach Nowgorod | c. 973 | um 973 | Estonia 23.6,58.8; 24.75,59.4; 28.2,59.37; Novgorod 31.27,58.52
+
+= jomsvikings | 985-986 | 9,58.5,15 | The Jomsvikings | Die Jomswikinger
+K s | The Jomsvikings sail to Norway | Die Jomswikinger fahren nach Norwegen | c. 986 | um 986 | Jómsborg 14.25,54.05; 12.65,55.3; 12.74,55.6; 12.74,55.8; 12.655,56.0; 12.5,56.2; 11.45,57.2; 10.5,57.95; Lindesnes 6.8,57.8; 4.7,59.0; 4.4,61.0; Stad 4.9,62.35; Hjørungavåg 5.75,62.5
+
+= egil | 934-953 | -8,59,9 | Egil Skallagrimsson | Egil Skallagrímsson
+I s 948 | Egil is wrecked in England | Egil strandet in England | c. 948 | um 948 | Borg -22.1,64.45; Reykjanes -23.3,63.6; -20.4,63.1; -7.2,60.7; -1.75,59.55; -0.8,57.5; Humber 0.5,53.7
+I s 934 | Egil leaves Norway | Egil verlässt Norwegen | c. 934 | um 934 | Herdla 4.6,60.7; -1,61.3; -7,62.9; Horn -14.3,64.1; -16.5,63.5; -18.8,63.15; -20.4,63.1; Reykjanes -23.3,63.6; Borg -22.1,64.45
+I j 948 | Egil rides to the king | Egil reitet zum König | c. 948 | um 948 | York -1.08,53.962; Lincoln -0.54,53.23; London -0.09,51.51
+I j 953 | Egil to Vermaland | Egil nach Vermaland | c. 953 | um 953 | Viken 10.75,59.91; 12.0,60.19; Vermaland 13.1,59.6
+
+= laxdaela | 940-960 | -6,60,10 | Höskuld and Olaf the Peacock | Höskuld und Olaf Pfau
+I s 940 | Höskuld buys Melkorka | Höskuld kauft Melkorka | c. 940 | um 940 | Breiðafjörður -23.1,65.13; Snæfellsnes -24.3,64.8; Reykjanes -23.3,63.6; -20.4,63.1; -18.8,63.15; Horn -14.3,64.1; Bergen 4.7,60.5; 4.7,59.0; Lindesnes 6.8,57.8; 10.5,57.95; Brännö 11.6,57.62
+I s 956 | Olaf the Peacock to Ireland | Olaf Pfau nach Irland | c. 956 | um 956 | Norway 4.6,60.5; -1.75,59.55; -6.6,59.0; -8.3,57.6; -7.3,55.9; -5.75,55.15; Ireland -5.7,53.6
+
+= gunnlaug | 1001-1008 | 0,58,11 | Gunnlaug Serpent-tongue | Gunnlaug Schlangenzunge
+I s 1001-1002 | Gunnlaug to London | Gunnlaug nach London | c. 1001 | um 1001 | Lade 9.0,63.95; 6.2,63.3; 3.9,61.9; 2.8,57; 2.2,52; London 1.2,51.5
+I s 1002 | Gunnlaug to Dublin | Gunnlaug nach Dublin | c. 1002 | um 1002 | London 1.2,51.5; 1.4,50.95; -3,50.1; Land’s End -6.0,49.9; Dublin -5.9,53.35
+I s 1002-1003 | Gunnlaug to Orkney and Gautland | Gunnlaug nach Orkney und Gautland | c. 1002 | um 1002 | Dublin -5.9,53.35; -5.75,55.15; -7.3,55.9; -8.3,57.6; -6.0,58.8; Orkney -3.5,59.2; -3.3,59.45; -1.75,59.55; Lindesnes 6.8,57.7; 10.5,57.95; Gautland 11.6,57.7
+I j 1003 | Gunnlaug to Uppsala | Gunnlaug nach Uppsala | c. 1003 | um 1003 | Gautland 11.97,57.87; Skara 13.44,58.39; 15.2,59.27; Uppsala 17.6325,59.898
+
+= gudrid | 1012-1030 | -15,58,5 | Gudrid the Far-travelled | Gudrid die Weitgereiste
+I s 1013 | Gudrid from Vinland to Iceland | Gudrid von Vinland nach Island | c. 1013 | um 1013 | Vinland -55.2,51.75; -52,55; Hvarf -43.7,59.0; -30,62.5; -25.3,65.2; -24.2,66.8; -21,66.6; Skagafjörður -19.6,65.98
+I j 1025-1030 | Gudrid’s pilgrimage to Rome | Gudrids Pilgerfahrt nach Rom | c. 1030 | um 1030 | Aalborg 9.92,57.05; Viborg 9.4,56.45; Hedeby 9.566,54.491; Stade 9.47,53.6; Paderborn 8.75,51.72; Mainz 8.27,50.0; Basel 7.6,47.55; Avenches 7.04,46.88; Great St Bernard 7.17,45.87; Pavia 9.15,45.19; Luni 10.017,44.064; Siena 11.33,43.32; Rome 12.48,41.9
+I s 1025-1030 | Gudrid sets out for the south | Gudrid bricht nach Süden auf | c. 1030 | um 1030 | Skagafjörður -19.6,65.98; -19.2,66.35; -17.9,66.32; Langanes -14.2,66.7; -5,64; Bergen 4.7,60.5; 4.7,59.0; Lindesnes 6.8,57.8; 10.5,57.95; 10.95,57.75; 10.85,57.3; Aalborg 10.5,57.0
+
+= njal | 1012-1017 | -4,56,8 | After the burning of Njál | Nach dem Brand von Njáls Hof
+I j 1015-1016 | Flosi’s pilgrimage to Rome | Flosis Pilgerfahrt nach Rom | c. 1015 | um 1015 | 1.6,50.73; Reims 4.03,49.25; Besançon 6.02,47.24; Great St Bernard 7.17,45.87; Pavia 9.15,45.19; Luni 10.017,44.064; Siena 11.33,43.32; Rome 12.48,41.9
+I s 1013-1014 | Flosi to Orkney and Wales | Flosi nach Orkney und Wales | c. 1013 | um 1013 | Hornafjörður -14.8,64.1; -8,60.8; Orkney -3.5,59.2; -6.0,58.8; -8.3,57.6; -7.3,55.9; -5.75,55.15; Wales -5.3,53.1
+I s 1013-1014 | Kári hunts the burners | Kári jagt die Brandstifter | c. 1013 | um 1013 | Eyjafjöll -19.6,63.3; -7.2,60.7; Fair Isle -1.75,59.55; Orkney -3.2,59.45
+
+= grettir | 1033-1034 | 24,53,6.5 | Grettir is avenged | Grettir wird gerächt
+I j | Thorsteinn follows the killer to Constantinople | Thorsteinn folgt dem Mörder nach Konstantinopel | c. 1033 | um 1033 | Novgorod 31.27,58.52; 30.2,55.2; Kyiv 30.52,50.45; 35.1,47.9; 32.0,46.4; 28.6,43.8; Constantinople 28.98,41.01
+I s | Thorsteinn leaves Norway | Thorsteinn verlässt Norwegen | c. 1033 | um 1033 | Tønsberg 10.5,58.95; 11.45,57.2; 12.5,56.2; 12.655,56.0; 12.74,55.8; 12.74,55.6; 12.65,55.3; 14.5,55.1; 16.9,56.0; 18.4,57.9; 21,59.2; Gulf of Finland 28.8,60.0
+
+= faroes | 970-1005 | 0,61.5,20 | Saga of the Faroes | Färöer-Saga
+O s 970 | Sigmund and Thorir sold to Norway | Sigmund und Thorir nach Norwegen verkauft | c. 970 | um 970 | Tórshavn -6.6,62.0; -1,61.3; 4.4,60.0; Lindesnes 6.8,57.8; Tønsberg 10.5,58.95
+O s 999 | Sigmund brings the new faith | Sigmund bringt den neuen Glauben | c. 999 | um 999 | Nidaros 9.0,63.95; 6.2,63.6; Faroes -6.3,62.35
+O s 1005 | Sigmund swims to Suðuroy | Sigmund schwimmt nach Suðuroy | c. 1005 | um 1005 | Skúvoy -6.84,61.765; Suðuroy -6.905,61.65
+
+= rognvald | 1151-1153 | 14,45,4 | Earl Rögnvald’s crusade | Jarl Rögnvalds Kreuzzug
+O s | Earl Rögnvald to the Holy Land | Jarl Rögnvald ins Heilige Land | 1151–1152 | 1151–1152 | Orkney -2.65,58.7; -0.8,57.5; 2.2,52; 1.4,50.95; -5.6,48.9; Galicia -9.6,43.3; -9.9,38.6; Gibraltar -5.6,35.95; -1.0,37.2; Narbonne 3.4,43.1; Sardinia 7.9,38.4; 11.5,37.2; Crete 25.0,34.7; Acre 34.9,32.95
+O s | Rögnvald to Constantinople | Rögnvald nach Konstantinopel | 1152 | 1152 | Acre 34.9,32.95; 31,34.2; 28.6,35.5; 26.0,38.0; 25.9,40.0; Constantinople 28.95,40.95
+O j | Rögnvald rides home by Rome | Rögnvald reitet über Rom heim | 1153 | 1153 | Durazzo 19.45,41.32; Apulia 16.87,41.13; Rome 12.48,41.9; Luni 10.017,44.064; 7.17,45.87; 7.6,47.55; 8.27,50.0; Denmark 9.57,55.3
+
+= svein | 1171 | -5,56.5,30 | Svein Asleifarson | Svein Ásleifarson
+O s | Svein’s last voyage | Sveins letzte Fahrt | 1171 | 1171 | Orkney -3.5,59.2; -6.0,58.8; -8.3,57.6; -7.3,55.9; -5.75,55.15; Dublin -5.9,53.35

@@ -259,3 +259,6 @@
 .lifeList summary::-webkit-details-marker{display:none}
 .lifeList b{flex:none;font-weight:640;color:var(--accent)}
 .lifeList [open]{padding-bottom:6px}
+/* What only a saga tells stands apart from proven events: a dashed ring on the map, a line on the card. */
+#atlas .historyMarkers .saga{border:1.5px dashed #fff}
+.eventCard .sagaNote{margin:0 0 6px;color:light-dark(#8e2a7e,#e3a3d6);font-size:12px;font-weight:600}
