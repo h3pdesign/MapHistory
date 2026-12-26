@@ -13,6 +13,7 @@ import {journeyGroups} from './startJourneys.js'
 import {startOrders} from './startOrders.js'
 import {startHistorians} from './startHistorians.js'
 import {startRaids} from './startRaids.js'
+import {startWars} from './startWars.js'
 import {linerPicture,startLiners} from './startLiners.js'
 import {ring} from './raidsScale.js'
 import {startLineages} from './startLineages.js'
@@ -212,6 +213,12 @@ export function createStart(go){
         <p>${t('49 writers from Hecataeus to Procopius: their lives and works, the journeys they made, and what they say about the events on the map.','49 Autoren von Hekataios bis Prokop: ihr Leben und ihre Werke, ihre Reisen und was sie über die Ereignisse auf der Karte sagen.')}</p></div>
         <nav aria-label="${t('Historians','Historiker')}">${[['journeys','Journeys','Reisen'],['references','Passages','Textstellen'],['time','Timeline','Zeitleiste']].map(([id,en,de])=>`<a href="${historian(id)}">${t(en,de)}</a>`).join('')}<a href="${links.historians}">${t('On the map','Auf der Karte')}</a></nav></div>
       <ol>${startHistorians.map(([id,en,de,years,jahre])=>`<li><a href="${historian(id)}"><img src="./art/people/${id}.webp" alt="" loading="lazy"><strong>${t(en,de)}</strong><small>${t(years,jahre)}</small></a></li>`).join('')}</ol></section>`
+    const warCard=([to,image,years,...name])=>`<li><a href="${to}"><img src="./${image}" alt="" loading="lazy"><strong>${t(...name)}</strong><small>${years}</small></a></li>`
+    const worldwars=`<section class="feature worldwars"><a class="cover" href="${links.worldwars}">${picture('worldwars')}<span>${t('Europe in September 1916 and November 1942','Europa im September 1916 und im November 1942')}</span></a>
+      <div class="about">${title({name:t('The World Wars','Die Weltkriege'),to:links.worldwars})}
+        <p>${t('Both wars on one page: how the fronts moved, what happened when, how many died, and the way to every theme.','Beide Kriege auf einer Seite: wie sich die Fronten verschoben, was wann geschah, wie viele starben und der Weg zu jedem Thema.')}</p>
+        <a class="all" href="${links.worldwars}">${t('Open the overview','Überblick öffnen')}</a><nav aria-label="${t('More on the World Wars','Mehr zu den Weltkriegen')}"><a href="${links.worldwars}?war=1">${t('First World War','Erster Weltkrieg')}</a><a href="${links.worldwars}?war=2">${t('Second World War','Zweiter Weltkrieg')}</a><a href="${links.worldwars}?part=themes">${t('All themes','Alle Themen')}</a></nav></div>
+      <ul aria-label="${t('Themes','Themen')}">${startWars.map(warCard).join('')}</ul></section>`
     const raid=id=>links.raids+'&raids='+encodeURIComponent(id)
     const raids=`<section class="feature raids"><a class="cover" href="${links.raids}">${picture('raids')}<span>${t('Share of the dwellings destroyed in each city by 1945','Anteil der zerstörten Wohnungen je Stadt bis 1945')}</span></a>
       <div class="about">${title({name:t('Germany’s cities in the bombing war','Deutschlands Städte im Bombenkrieg'),to:links.raids})}
@@ -226,7 +233,7 @@ export function createStart(go){
       <ol>${people.map(([key,en,de,when,wann])=>`<li><a href="${to(key)}"><img src="./lineages/${file}/${key}-s.webp" alt="" loading="lazy"><strong>${t(en,de||en)}</strong><small>${t(when,wann||when)}</small></a></li>`).join('')}</ol></section>`
     }).join('')
     const [first,...others]=all.filter(s=>s.tabs).map(wide)
-    q('.sectionCards').innerHTML=first+feature+others[0]+moon+liners+historians+ruled+monks+raids+others.slice(1).join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
+    q('.sectionCards').innerHTML=first+feature+others[0]+moon+liners+historians+ruled+monks+worldwars+raids+others.slice(1).join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
       .map(row=>`<div class="cards ${row[0].row}${row.length<3?' flat':row.length===4?' four':''}">${row.map(card).join('')}</div>`).join('')
     signCover()
     signFlight()
