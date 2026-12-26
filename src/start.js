@@ -10,6 +10,7 @@ import {app,touchApp} from './app.js'
 import {links} from './links.js'
 import {easels} from './ateliers/index.js'
 import {journeyGroups} from './startJourneys.js'
+import {startOrders} from './startOrders.js'
 import './start.css'
 import {fetch} from './files.js'
 
@@ -61,6 +62,9 @@ const sections=()=>[
   {id:'ships',row:'archive',name:t('Ships register','Schiffsregister'),
     text:t('The ships of the voyages and sea battles as coloured models to turn, with their stories.','Die Schiffe der Reisen und Seeschlachten als farbige Modelle zum Drehen, mit ihren Geschichten.'),
     rows:[[t('Cook’s Resolution in detail','Cooks Resolution im Detail'),'?special=resolution'],[t('All ships','Alle Schiffe'),''],[t('Ships of discovery','Schiffe der Entdecker'),'?period=discovery&stories'],['HMS Victory','?ship=victory-1795']]},
+  {id:'moon',row:'archive',name:t('The Moon','Der Mond'),
+    text:t('Every landing on the Moon, the first satellites and Mercury, with rockets that fly in 3D.','Jede Landung auf dem Mond, die ersten Satelliten und Mercury, mit Raketen, die in 3D fliegen.'),
+    rows:[['Apollo 11','?mission=apollo11'],['Artemis II','?mission=artemis2'],[t('All journeys to the Moon','Alle Reisen zum Mond'),'?view=journey'],[t('First satellites and Mercury','Erste Satelliten und Mercury'),'?view=earth&list=early']]},
   {id:'art',row:'culture',name:t('Art','Kunst'),
     text:t('Paintings, sculptures and their artists, from ancient Greece to 1860.','Gemälde, Skulpturen und ihre Künstler, vom antiken Griechenland bis 1860.'),
     rows:[[t('Artworks','Kunstwerke'),''],[t('All artists','Alle Künstler'),'?show=artists'],[t('Works on the map','Werke auf der Karte'),links.history+'?area=œ']]},
@@ -171,8 +175,13 @@ export function createStart(go){
         <p>${t('In the studio the picture grows stroke by stroke. Beside it, chapters with maps tell the story of artist and work.','Im Atelier wächst das Bild Strich für Strich. Daneben erzählen Kapitel mit Karten die Geschichte von Künstler und Werk.')}</p>
         <a class="all" href="${every}">${t(`All ${easels.length} paintings`,`Alle ${easels.length} Gemälde`)}</a></div>
       <ul aria-label="${t('Paintings','Gemälde')}">${painters.map(easel=>`<li><a href="${paint(easel[0])}"><img src="./art/works/${easel[0]}-s.webp" alt="" loading="lazy"><strong>${named(easel)[0]}</strong><small>${named(easel)[1]}</small></a></li>`).join('')}</ul></section>`
+    const order=id=>links.orders+'&orders='+id
+    const monks=`<section class="wide monks"><div class="head"><div>${title({name:t('Monks, nuns and knights','Mönche, Nonnen und Ritter'),to:order('cards')})}
+        <p>${t('99 Christian orders with their habits, rules and ways of life, each in its own colour and with its houses on the map.','99 christliche Orden mit Ordenskleid, Regel und Lebensweise, jeder in eigener Farbe und mit seinen Häusern auf der Karte.')}</p></div>
+        <nav aria-label="${t('Orders','Orden')}">${[['tree','Family tree','Stammbaum'],['ways','Differences','Unterschiede']].map(([id,en,de])=>`<a href="${order(id)}">${t(en,de)}</a>`).join('')}<a href="${links.orders}">${t('On the map','Auf der Karte')}</a></nav></div>
+      <ol>${startOrders.map(([id,year,en,de])=>`<li><a href="${order(id)}"><img src="./start/orders/${id}.svg" alt="" loading="lazy"><strong>${t(en,de)}</strong><small>${year<500?t('c. ','um '):''}${year}</small></a></li>`).join('')}</ol></section>`
     const [first,...others]=all.filter(s=>s.tabs).map(wide)
-    q('.sectionCards').innerHTML=first+feature+others.join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
+    q('.sectionCards').innerHTML=first+feature+others[0]+monks+others.slice(1).join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
       .map(row=>`<div class="cards ${row[0].row}${row.length<3?' flat':row.length===4?' four':''}">${row.map(card).join('')}</div>`).join('')
     signCover()
     el.querySelectorAll('.groupTabs [aria-selected=true]').forEach(reveal)
@@ -188,7 +197,7 @@ export function createStart(go){
     }
     // The apps leave out the beta link, because Apple allows no betas in the App Store.
     q('footer').innerHTML=`<p><strong>© 2026 Hilthart Pedersen</strong> · ${t('Site design, texts and code. Maps, data and pictures from others keep the rights and licences of their','Gestaltung, Texte und Code. Für Karten, Daten und Bilder Dritter gelten die Rechte und Lizenzen ihrer')} <a href="https://github.com/h3pdesign/MapHistory#sources-and-licences" target="_blank" rel="noopener">${t('sources','Quellen')}</a>.</p>
-      <span>${t('Header: Europe in 1812, Andriveau-Goujon, David Rumsey Map Collection. Research: Stonehenge, c. 1890–1900, Library of Congress. Genealogy: portraits in the public domain. Art: Raphael, The School of Athens. Painters at work: portraits and studio pictures of their time, changed, credits in each story; photographs for Watteau (Museo Santa Caterina, Treviso) and Constable (Stephencdickson) CC BY-SA 4.0. Music: portraits of Vivaldi, Bach, Mozart and Beethoven. Inventions: Galerie des Machines, Paris 1889 (CC BY 2.0). All Wikimedia Commons','Titelbild: Europa 1812, Andriveau-Goujon, David Rumsey Map Collection. Forschung: Stonehenge, um 1890–1900, Library of Congress. Genealogie: gemeinfreie Bildnisse. Kunst: Raffael, Die Schule von Athen. Maler bei der Arbeit: historische Bildnisse und Atelierbilder, verändert, Nachweise in jeder Geschichte; Aufnahmen zu Watteau (Museo Santa Caterina, Treviso) und Constable (Stephencdickson) CC BY-SA 4.0. Musik: Bildnisse von Vivaldi, Bach, Mozart und Beethoven. Erfindungen: Galerie des Machines, Paris 1889 (CC BY 2.0). Alle Wikimedia Commons')}</span>
+      <span>${t('Header: Europe in 1812, Andriveau-Goujon, David Rumsey Map Collection. Research: Stonehenge, c. 1890–1900, Library of Congress. Genealogy: portraits in the public domain. Art: Raphael, The School of Athens. Painters at work: portraits and studio pictures of their time, changed, credits in each story; photographs for Watteau (Museo Santa Caterina, Treviso) and Constable (Stephencdickson) CC BY-SA 4.0. Music: portraits of Vivaldi, Bach, Mozart and Beethoven. Inventions: Galerie des Machines, Paris 1889 (CC BY 2.0). All Wikimedia Commons. The Moon: NASA, LROC','Titelbild: Europa 1812, Andriveau-Goujon, David Rumsey Map Collection. Forschung: Stonehenge, um 1890–1900, Library of Congress. Genealogie: gemeinfreie Bildnisse. Kunst: Raffael, Die Schule von Athen. Maler bei der Arbeit: historische Bildnisse und Atelierbilder, verändert, Nachweise in jeder Geschichte; Aufnahmen zu Watteau (Museo Santa Caterina, Treviso) und Constable (Stephencdickson) CC BY-SA 4.0. Musik: Bildnisse von Vivaldi, Bach, Mozart und Beethoven. Erfindungen: Galerie des Machines, Paris 1889 (CC BY 2.0). Alle Wikimedia Commons. Der Mond: NASA, LROC')}</span>
       ${app?'':`<a href="https://testflight.apple.com/join/uv3X4rk4" target="_blank" rel="noopener">${t('Mac and Apple TV beta','Beta für Mac und Apple TV')}</a>`}
       <a href="https://h3pdesign.github.io/MapHistory/privacy.html" target="_blank" rel="noopener">${t('Privacy','Datenschutz')}</a>`
   }

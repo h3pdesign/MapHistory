@@ -1,0 +1,16 @@
+Mntyuratam 63.3422 45.9203 Baikonur, site 1~Baikonur, Startplatz 1
+Mnproton 62.985 46.071 Baikonur, site 81~Baikonur, Startplatz 81
+Mnlc5 -80.5733 28.4394 Cape Canaveral, pad 5~Cape Canaveral, Rampe 5
+Mnlc14 -80.5469 28.4911 Cape Canaveral, pad 14~Cape Canaveral, Rampe 14
+Mnlc26 -80.5714 28.4443 Cape Canaveral, pad 26~Cape Canaveral, Rampe 26
+Mnlc18 -80.5623 28.4495 Cape Canaveral, pad 18~Cape Canaveral, Rampe 18
+Mnlc12 -80.542 28.4806 Cape Canaveral, pad 12~Cape Canaveral, Rampe 12
+Mnlc36 -80.5378 28.4715 Cape Canaveral, pad 36~Cape Canaveral, Rampe 36
+Mnlc39a -80.6041 28.6083 Kennedy Space Center, pad 39A~Kennedy Space Center, Rampe 39A
+Mnlc39b -80.6209 28.6272 Kennedy Space Center, pad 39B~Kennedy Space Center, Rampe 39B
+Mnslc40 -80.5772 28.562 Cape Canaveral, pad 40~Cape Canaveral, Rampe 40
+Mnxichang 102.027 28.246 Xichang~Xichang
+Mnwenchang 110.9511 19.6144 Wenchang~Wenchang
+Mnsriharikota 80.2304 13.7199 Sriharikota~Sriharikota
+Mntanegashima 130.9775 30.4009 Tanegashima~Tanegashima
+Mnvostochny 128.334 51.884 Vostochny~Wostotschny

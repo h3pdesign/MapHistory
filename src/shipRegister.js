@@ -52,7 +52,7 @@ export function createShips(leave){
   musicButton(header)
   languageButton(header)
   q('[data-back]').append(icon(ArrowLeft))
-  let ships=[],byId=new Map,details,found=[],shown=0,period='',current=null,special=null,stage=null,turn=0,top=0,clear=null
+  let ships=[],byId=new Map,details,history,found=[],shown=0,period='',current=null,special=null,stage=null,turn=0,top=0,clear=null
 
   const nameOf=s=>t(...s.n),picture=s=>`./ships/models/${s.p}.webp`
   const typeOf=s=>t(...details.ships[s.id].type||kinds[s.k].slice(2))
@@ -119,22 +119,32 @@ export function createShips(leave){
     return section(t('Guns','Bewaffnung'),arms&&make('ul','shipGuns',...arms.w.map(w=>{const [n,what,where]=gun(w);return make('li','',make('b','',n+(/^\d+$/.test(n)&&w!=='ram'&&!/planes/.test(w)?' ×':'')),make('span','',what,where&&make('small','',where)))})),make('p','',notes.join(' '),arms?.s&&outward(arms.s[0],arms.s[1])))
   }
   const section=(title,...parts)=>make('section','',make('h3','',title),...parts)
+  // A date of the history, such as 1805, 1805-10, 1805-10-21, or two of them with .. between.
+  const dateText=date=>date.split('..').map(part=>{
+    const [y,m,d]=part.split('-')
+    return m?new Intl.DateTimeFormat(language==='de'?'de':'en-GB',{year:'numeric',month:'short',...d&&{day:'numeric'},timeZone:'UTC'}).format(new Date(Date.UTC(y,m-1,d||1))):y
+  }).join(' – ')
+  function historySection(s){
+    const rows=history.ships[s.id]
+    return section(t('History and deployments','Geschichte und Einsätze'),rows?make('ol','shipHistory',...rows.map(([date,en,de])=>make('li','',make('span','year',dateText(date)),make('span','',t(en,de))))):make('p','',t('No dated history of this ship with a source has been added yet. Her part in the battles and voyages of this atlas stands below.','Eine Geschichte dieses Schiffs mit Daten und Quelle fehlt hier noch. Ihr Anteil an den Schlachten und Reisen dieses Atlas steht unten.')))
+  }
   function page(s,d){
     const type=typeOf(s),plain=d.guns&&!d.steel&&d.model.model==='battle'
     const built=d.built&&[/^\d+$/.test(d.built[0])?String(d.built[0]):'',d.built.length>1&&t(d.built[1],d.built[2])].filter(Boolean).join(', ')
     const size=d.size&&t(`${metres(d.size[0])} m long, ${metres(d.size[1])} m wide`,`${metres(d.size[0])} m lang, ${metres(d.size[1])} m breit`)+(d.rough?t(' (estimated)',' (geschätzt)'):'')
     const facts=[[t('Type','Typ'),d.kind?make('details','shipKind',make('summary','',type),make('p','',t(...d.kind))):type],[t('In this atlas','In diesem Atlas'),span(s)],[t('Built','Gebaut'),built],[t('Size','Größe'),size],[d.model.model==='voyage'||!d.guns?t('Rig and engines','Antrieb'):t('Rig','Takelung'),d.rig&&t(...d.rig)],[t('Men on board','Menschen an Bord'),d.men&&!d.crew&&t(`about ${number(d.men)}`,`etwa ${number(d.men)}`)],[t('Crew','Besatzung'),d.crew&&t(...d.crew)],[t('Fate','Verbleib'),d.fate&&t(...d.fate)]].filter(f=>f[1])
-    const doubts=[d.look&&t(...d.look),d.model.model==='battle'&&(d.steel?t('The model is built after the class of this ship: length, beam, turrets, funnels and masts. Small fittings and paint are simplified.','Das Modell ist nach der Klasse dieses Schiffs gebaut: Länge, Breite, Türme, Schornsteine und Masten. Kleine Aufbauten und Anstrich sind vereinfacht.'):s.t?t('The model shows what such ships of this navy looked like at the time. The paint is assumed.','Das Modell zeigt, wie solche Schiffe dieser Marine damals aussahen. Der Anstrich ist angenommen.'):t('This is not yet a model of this very ship. It shows how a ship of her type and time was built and rigged, under the flag of her navy. Her exact hull, her stern, the carvings and the paint are assumed. Models after the ships’ own plans follow, the best-known ships first.','Das ist noch kein Modell genau dieses Schiffs. Es zeigt, wie ein Schiff dieses Typs damals gebaut und getakelt war, unter der Flagge seiner Marine. Die genaue Form des Rumpfs und des Hecks, die Schnitzereien und der Anstrich sind angenommen. Modelle nach den eigenen Plänen der Schiffe folgen, die bekanntesten zuerst.')),
+    const doubts=[d.look&&t(...d.look),d.model.model==='battle'&&(d.steel?t('The model is built after the class of this ship: length, beam, turrets, funnels and masts. Small fittings and paint are simplified.','Das Modell ist nach der Klasse dieses Schiffs gebaut: Länge, Breite, Türme, Schornsteine und Masten. Kleine Aufbauten und Anstrich sind vereinfacht.'):s.t?t('The model shows what such ships of this navy looked like at the time. The paint is assumed.','Das Modell zeigt, wie solche Schiffe dieser Marine damals aussahen. Der Anstrich ist angenommen.'):d.measured?t('The model has the length and beam of this very ship and, where the usual armament for her number of guns is known, the ports on the lowest gun deck that go with it. The form of the hull, the stern, the carvings, the rig and the paint are those of her type and time, not taken from a plan of her own.','Das Modell hat die Länge und Breite genau dieses Schiffs und, wo die übliche Bewaffnung für seine Kanonenzahl bekannt ist, die passenden Stückpforten im untersten Batteriedeck. Form des Rumpfs, Heck, Schnitzereien, Takelung und Anstrich sind die seines Typs und seiner Zeit, nicht nach einem eigenen Plan.'):t('This is not yet a model of this very ship. It shows how a ship of her type and time was built and rigged, under the flag of her navy. Her exact hull, her stern, the carvings and the paint are assumed. Models after the ships’ own plans follow, the best-known ships first.','Das ist noch kein Modell genau dieses Schiffs. Es zeigt, wie ein Schiff dieses Typs damals gebaut und getakelt war, unter der Flagge seiner Marine. Die genaue Form des Rumpfs und des Hecks, die Schnitzereien und der Anstrich sind angenommen. Modelle nach den eigenen Plänen der Schiffe folgen, die bekanntesten zuerst.')),
       d.battles&&d.battles.length>1&&!s.t&&t('Ships with the same name, navy and size in battles less than 30 years apart are taken for the same ship.','Schiffe mit gleichem Namen, gleicher Marine und Größe in Schlachten mit weniger als 30 Jahren Abstand gelten hier als dasselbe Schiff.')].filter(Boolean)
     const arms=details.arms[d.arms]
-    const sources=new Map([...arms?.s?[[arms.s[1],arms.s[0]]]:[],...(d.see||[]).map(([n,u])=>[u,n]),...d.data?[[`https://www.wikidata.org/wiki/${d.data}`,t('Wikidata, for year, yard and size (CC0)','Wikidata, für Jahr, Werft und Größe (CC0)')]]:[],...(d.battles||[]).flatMap(([id])=>details.battles[id]).map(([n,u])=>[u,n]),...(d.voyages||[]).filter(v=>v[6]).map(v=>[v[6],t(v[4],v[5])])])
+    const sources=new Map([...d.measured?[[d.measured[1],d.measured[0]]]:[],...arms?.s?[[arms.s[1],arms.s[0]]]:[],...(history.ships[s.id]||[]).map(row=>history.sources[row[3]]).map(([n,u])=>[u,n]),...(d.see||[]).map(([n,u])=>[u,n]),...d.data?[[`https://www.wikidata.org/wiki/${d.data}`,t('Wikidata, for year, yard and size (CC0)','Wikidata, für Jahr, Werft und Größe (CC0)')]]:[],...(d.battles||[]).flatMap(([id])=>details.battles[id]).map(([n,u])=>[u,n]),...(d.voyages||[]).filter(v=>v[6]).map(v=>[v[6],t(v[4],v[5])])])
     const texts=d.story?[t(...d.story)]:[],host=make('div',`shipStage${d.steel?' low':''}`,Object.assign(image(s),{alt:t(`Model of the ship ${nameOf(s)}`,`Modell des Schiffs ${nameOf(s)}`)}))
     const other=d.link&&byId.get(d.link)
     const box=make('div','shipPage',make('div','shipHead',make('p','kicker',`${type} · ${t(...countries[s.c])}`),make('h2','',nameOf(s))),
       make('figure','',host,make('figcaption','',icon(Rotate3d),make('span','',t('Drag to turn, pinch or scroll to come closer','Ziehen zum Drehen, zwei Finger oder Mausrad für nah und fern')))),
-      make('div','shipText',specials[s.id]&&specialCard(s.id),...texts.map(x=>make('p','',x)),
+      make('div','shipText',specials[s.id]&&specialCard(s.id),...texts.map(x=>make('p','',x)),d.unsure&&make('p','shipUnsure',d.unsure==='all'?t('This text was written from general knowledge and has not been confirmed with a source yet.','Dieser Text beruht auf allgemeinem Wissen und ist noch nicht mit einer Quelle belegt.'):t('Parts of this text have not been confirmed with a source yet.','Teile dieses Textes sind noch nicht mit einer Quelle belegt.')),
         make('dl','',...facts.flatMap(([a,b])=>[make('dt','',a),make('dd','',b)])),
         (arms||plain||d.steel)&&gunSection(arms,plain&&d.guns),
+        !s.t&&historySection(s),
         d.voyages?.length&&section(t('Voyages','Reisen'),make('ul','shipRows',...d.voyages.map(([id,y,years,people,en,de])=>make('li','',make('div','',make('span','year',language==='de'?years.replace('BCE','v. Chr.').replace('c. ','ca. '):years),button('shipTitle',()=>openLink('#forster?route='+id),people)),make('p','',t(en,de)),make('div','shipLinks',inward(t('Follow the voyage','Reise verfolgen'),'#forster?route='+id,Compass)))))),
         d.battles?.length&&section(t('Battles','Schlachten'),make('ul','shipRows',...d.battles.map(b=>battleRow(b,s.t,d)))),
         d.days&&section(t('Day by day','Tag für Tag'),make('div','shipLinks',inward(t(d.days[1],d.days[2]),d.days[0],Compass))),
@@ -235,8 +245,9 @@ export function createShips(leave){
   const bare=name=>normalize(name).replace(/^(hms|uss|sms|css) /,'').replace(/ \((wreck|wrack)\)$/,'')
   const inBattle=query=>query.has('name')&&ships.find(s=>!s.t&&bare(s.n[0])===bare(query.get('name'))&&details.ships[s.id].battles?.some(b=>b[0]===query.get('battle')))
   let loading
-  const load=()=>loading??=Promise.all(['index','details'].map(n=>fetch(`./ships/${n}.json`).then(r=>{if(!r.ok)throw Error(t('The ships could not be loaded.','Die Schiffe konnten nicht geladen werden.'));return r.json()}))).then(([list,more])=>{
+  const load=()=>loading??=Promise.all(['index','details','history'].map(n=>fetch(`./ships/${n}.json`).then(r=>{if(!r.ok)throw Error(t('The ships could not be loaded.','Die Schiffe konnten nicht geladen werden.'));return r.json()}))).then(([list,more,past])=>{
     details=more
+    history=past
     ships=list
     for(const s of ships){
       const d=more.ships[s.id]

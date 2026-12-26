@@ -1,0 +1,1589 @@
+# Dated history of single ships for the ships register. scripts/ships.mjs builds public/ships/history.json from it.
+# @key address title of a source
+# = id key          a ship of the register, and the source of the lines below that name none
+# date | English | Deutsch [| key]      date: 1805, 1805-10, 1805-10-21, or two of them with .. between
+# date | @word more [| key]             a common event in both languages, the words stand in scripts/ships.mjs under `common`
+# Voyages and battles of the atlas have a section of their own on the page, so they need no line here.
+
+@l1 https://archive.org/details/in.ernet.dli.2015.284368 Halton Stirling Lecky, The King’s Ships, vol. 1 (1913)
+@l2 https://archive.org/details/in.ernet.dli.2015.284369 Halton Stirling Lecky, The King’s Ships, vol. 2 (1913)
+@l3 https://archive.org/details/in.ernet.dli.2015.284370 Halton Stirling Lecky, The King’s Ships, vol. 3 (1914)
+@d1 https://archive.org/details/dictionaryofamer01wash US Navy, Dictionary of American Naval Fighting Ships, vol. 1
+@d2 https://archive.org/details/dictionaryofamer02wash US Navy, Dictionary of American Naval Fighting Ships, vol. 2
+@d3 https://archive.org/details/dictionaryofamer03wash US Navy, Dictionary of American Naval Fighting Ships, vol. 3
+@d4 https://archive.org/details/dictionaryofamer04wash US Navy, Dictionary of American Naval Fighting Ships, vol. 4
+@d5 https://archive.org/details/dictionaryofamer05wash US Navy, Dictionary of American Naval Fighting Ships, vol. 5
+@d6 https://archive.org/details/dictionaryofamer06wash US Navy, Dictionary of American Naval Fighting Ships, vol. 6
+@d7 https://archive.org/details/dictionaryofamer07wash US Navy, Dictionary of American Naval Fighting Ships, vol. 7
+@d8 https://archive.org/details/dictionaryofamer08wash US Navy, Dictionary of American Naval Fighting Ships, vol. 8
+@sp73 https://www.south-pole.com/p0000073.htm South-pole.com, Bellingshausen
+@sp79 https://www.south-pole.com/p0000079.htm South-pole.com, Charles Wilkes
+@sp81 https://www.south-pole.com/p0000081.htm South-pole.com, James Clark Ross
+@sp83 https://www.south-pole.com/p0000083.htm South-pole.com, Adrien de Gerlache
+@sp85 https://www.south-pole.com/p0000085.htm South-pole.com, Erich von Drygalski
+@sp87 https://www.south-pole.com/p0000087.htm South-pole.com, Carsten Borchgrevink
+@sp89 https://www.south-pole.com/p0000089.htm South-pole.com, the Discovery expedition
+@sp91 https://www.south-pole.com/p0000091.htm South-pole.com, Otto Nordenskjöld
+@sp93 https://www.south-pole.com/p0000093.htm South-pole.com, William Speirs Bruce
+@sp95 https://www.south-pole.com/p0000095.htm South-pole.com, Jean-Baptiste Charcot 1903-1905
+@sp96 https://www.south-pole.com/p0000096.htm South-pole.com, Jean-Baptiste Charcot 1908-1910
+@sp97 https://www.south-pole.com/p0000097.htm South-pole.com, the Nimrod expedition
+@sp103 https://www.south-pole.com/p0000103.htm South-pole.com, Wilhelm Filchner
+@sp105 https://www.south-pole.com/p0000105.htm South-pole.com, Nobu Shirase
+@fram1 https://frammuseum.no/polar-history/expeditions/the-first-fram-expedition-1893-1896/ Fram Museum, Oslo, the first Fram expedition
+@fram2 https://frammuseum.no/en/polar-history/expeditions/the-second-fram-expedition-1898-1902/ Fram Museum, Oslo, the second Fram expedition
+@gjoa https://frammuseum.no/en/polar-history/expeditions/the-gjoa-expedition-1903-1906/ Fram Museum, Oslo, the Gjøa expedition
+@maud https://frammuseum.no/en/polar-history/expeditions/the-maud-expedition-1918-1925/ Fram Museum, Oslo, the Maud expedition
+@jeannette https://www.history.navy.mil/research/histories/ship-histories/danfs/j/jeannette.html Naval History and Heritage Command, Jeannette
+@parry https://www.biographi.ca/en/bio/parry_william_edward_8E.html Dictionary of Canadian Biography, Sir William Edward Parry
+@ross https://www.biographi.ca/en/bio.php?BioId=38292 Dictionary of Canadian Biography, Sir John Ross
+@vancouver https://www.biographi.ca/en/bio/vancouver_george_4E.html Dictionary of Canadian Biography, George Vancouver
+@mcclure https://www.biographi.ca/en/bio.php?id_nbr=5136 Dictionary of Canadian Biography, Sir Robert McClure
+@parks https://parks.canada.ca/lhn-nhs/nu/epaveswrecks/culture/histoire-history/expedition Parks Canada, the Franklin expedition
+@challenger https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/deep-sea-exploration-hms-challenger-expedition Encyclopedia.com, the HMS Challenger expedition
+@bounty https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/bounty-hms Encyclopedia.com, HMS Bounty
+@novara https://istrianet.org/istria/navigation/sea/ships/navy/novara/1857_0330global-trip.htm Istrianet, the voyage of the Novara
+@tegetthoff https://www.polarresearch.at/the-discovery-of-franz-josef-land-150-years-ago-and-its-impact-on-international-polar-research/ Austrian Polar Research Institute, the discovery of Franz Josef Land
+@nares https://collections.dartmouth.edu/arctica-beta/html/EA15-52.html Dartmouth, Encyclopedia Arctica, George Nares
+@toll https://collections.dartmouth.edu/arctica-beta/html/EA15-75.html Dartmouth, Encyclopedia Arctica, Eduard von Toll
+@karluk https://www.thecanadianencyclopedia.ca/en/article/when-canada-invaded-russia-feature The Canadian Encyclopedia, the Karluk and Wrangel Island
+@nzaht https://nzaht.org/conserve/explorer-bases/scotts-hut-cape-evans/history-of-other-expeditions/ Antarctic Heritage Trust, the Ross Sea Party
+@rmgshack https://www.rmg.co.uk/stories/maritime-history/sir-ernest-shackleton Royal Museums Greenwich, Sir Ernest Shackleton
+@ukaht https://www.ukaht.org/places/endurance-shipwreck UK Antarctic Heritage Trust, the wreck of the Endurance
+@greely https://www.army.mil/article/280652/greely_expedition_to_lady_franklin_bay_history_in_the_cecom_archive US Army, the Greely expedition
+@stroch https://www.thecanadianencyclopedia.ca/en/article/st-roch The Canadian Encyclopedia, St. Roch
+@nautilus https://ussnautilus.org/1014-2/ USS Nautilus and Submarine Force Museum, the way to the pole
+@tigris https://kon-tiki.no/en/heyerdahls-expeditions/tigris-1977-1978 Kon-Tiki Museum, Tigris
+@kontiki https://www.encyclopedia.com/arts/encyclopedias-almanacs-transcripts-and-maps/kon-tiki Encyclopedia.com, Kon-Tiki
+@hokulea https://hokulea.com/polynesian-voyaging-society-honors-the-50th-anniversary-of-hokule%CA%BBas-1976-maiden-voyage-to-tahiti/ Polynesian Voyaging Society, the voyage of 1976
+@endeavour https://www.sea.museum/en/maritime-archaeology/tracing-endeavour Australian National Maritime Museum, tracing the Endeavour
+@victory https://www.nationalhistoricships.org.uk/register/499/hms-victory National Historic Ships UK, HMS Victory
+@titanic https://www.rmg.co.uk/collections/research-guides/research-guide-d1-merchant-navy-rms-titanic-fact-sheet Royal Museums Greenwich, RMS Titanic fact sheet
+@carpathia https://www.encyclopedia-titanica.org/ship/carpathia/ Encyclopedia Titanica, Carpathia
+@bismarck https://www.kbismarck.com/genedata.html KBismarck.com, Bismarck, general data
+@bismarckop https://www.kbismarck.com/bismarck-atlantic-operation.html KBismarck.com, Bismarck, the Atlantic operation
+@pow https://www.kbismarck.com/prince-of-wales.html KBismarck.com, HMS Prince of Wales
+@warspite https://www.historyofwar.org/articles/weapons_HMS_Warspite.html History of War, HMS Warspite
+@arkroyal https://www.historyofwar.org/articles/weapons_HMS_Ark_Royal.html History of War, HMS Ark Royal
+@hood https://www.hmshood.org.uk/history/timeline1.htm HMS Hood Association, timeline
+@u3259 https://uboat.net/allies/warships/ship/3259.html uboat.net, HMS Victorious
+@u4066 https://uboat.net/allies/warships/ship/4066.html uboat.net, HMS Renown
+@u4069 https://uboat.net/allies/warships/ship/4069.html uboat.net, HMS Rodney
+@u4070 https://uboat.net/allies/warships/ship/4070.html uboat.net, HMS King George V
+@u1181 https://uboat.net/allies/warships/ship/1181.html uboat.net, HMS Suffolk
+@u1179 https://uboat.net/allies/warships/ship/1179.html uboat.net, HMS Norfolk
+@u1185 https://uboat.net/allies/warships/ship/1185.html uboat.net, HMS Dorsetshire
+@u4423 https://uboat.net/allies/warships/ship/4423.html uboat.net, HMS Cossack
+@janac https://archive.org/details/JapaneseNavalAndMerchantShippingLossesDuringWorldWarIiByAllCauses JANAC, Japanese Naval and Merchant Shipping Losses during World War II (1947)
+@spee https://nzhistory.govt.nz/page/after-battle NZHistory, after the Battle of the River Plate
+
+# Ships of the voyages
+
+= endeavour endeavour
+1764 | Built at Whitby by Fishburn as the collier Earl of Pembroke | In Whitby bei Fishburn als Kohlenschiff Earl of Pembroke gebaut
+1768-03-29 | Bought by the Navy | Von der Marine gekauft
+1768-04-05 | Named Endeavour | Erhält den Namen Endeavour
+1771 | Sent to the Falkland Islands as a transport after Cook’s voyage | Fährt nach Cooks Reise als Transporter zu den Falklandinseln
+1775-03-07 | Sold for £645 | Für 645 Pfund verkauft
+1776 | Carries troops to America as Lord Sandwich | Bringt als Lord Sandwich Truppen nach Amerika
+1777 | Prison ship at Newport, Rhode Island | Gefängnisschiff in Newport, Rhode Island
+1778 | Scuttled at Newport to block the harbour | In Newport versenkt, um den Hafen zu sperren
+
+= bounty bounty
+1787 | The merchant ship Bethia is bought and fitted out at Deptford as the Bounty | Das Handelsschiff Bethia wird gekauft und in Deptford als Bounty ausgerüstet
+1789-04-28 | Mutiny against William Bligh | Meuterei gegen William Bligh
+1790 | Burnt by the mutineers at Pitcairn | Von den Meuterern vor Pitcairn verbrannt
+
+= discoverer vancouver
+1790-01-01 | Commissioned, a ship of 340 tons | In Dienst gestellt, ein Schiff von 340 Tonnen
+1791-04-01 | Leaves Falmouth | Verlässt Falmouth
+1792-04-17 | Reaches the west coast of North America | Erreicht die Westküste Nordamerikas
+1792-04-29 | Enters the Strait of Juan de Fuca | Läuft in die Juan-de-Fuca-Straße ein
+1792-08-09 | In Queen Charlotte Sound after passing Vancouver Island | Im Queen Charlotte Sound, nach der Fahrt an Vancouver Island vorbei
+1794-08-19 | The survey of the coast is finished | Die Vermessung der Küste ist beendet
+1795-10-20 | Back in the Thames | Zurück in der Themse
+
+= hecla parry
+1819-05-04 | Leaves Deptford with the Griper to look for the Northwest Passage | Verlässt mit der Griper Deptford, um die Nordwestpassage zu suchen
+1820-08-01 | Free after the winter at Melville Island | Frei nach dem Winter an der Melville-Insel
+1820-10-30 | Back at Peterhead | Zurück in Peterhead
+1821-04-29 | Second voyage, now with the Fury | Zweite Reise, nun mit der Fury
+1821-10-08..1822-07-02 | Frozen in at Winter Island | Eingefroren an der Winterinsel
+1823-10 | Back in the Thames after a second winter at Igloolik | Nach einem zweiten Winter in Igloolik zurück in der Themse
+1824-10-01 | Winters at Port Bowen on the third voyage | Überwintert auf der dritten Reise in Port Bowen
+1825-07 | The Fury is lost, the Hecla takes her crew home | Die Fury geht verloren, die Hecla bringt ihre Mannschaft heim
+1827-04-04 | Leaves for Svalbard, from where Parry tries to reach the pole with boats | Fährt nach Spitzbergen, von wo Parry mit Booten den Pol zu erreichen sucht
+
+= victory ross
+1829-05-23 | Leaves London, a small steamer under John Ross | Verlässt London, ein kleiner Dampfer unter John Ross
+1829-08-06 | Enters Lancaster Sound | Läuft in den Lancastersund ein
+1829-09 | Frozen in at Felix Harbour. Four winters follow | In Felix Harbour eingefroren. Vier Winter folgen
+1832 | Abandoned in spring | Im Frühjahr aufgegeben
+1833-08-26 | The whaler Isabella picks up Ross and his men | Der Walfänger Isabella nimmt Ross und seine Leute auf
+
+= vincennes sp79
+1838-08-18 | Leaves with the squadron of the Exploring Expedition | Fährt mit dem Geschwader der Forschungsexpedition ab
+1839-12-26 | Leaves Sydney for the south | Verlässt Sydney nach Süden
+1840-01-19 | Land sighted, which Wilkes takes for a continent | Land in Sicht, das Wilkes für einen Kontinent hält
+1840-02-21 | Turns back after following the ice for weeks | Kehrt um, nach Wochen am Eisrand entlang
+1842 | Wilkes comes home | Wilkes kehrt heim
+
+= erebus sp81
+1839-10-05 | Leaves England with the Terror under James Clark Ross | Verlässt England mit der Terror unter James Clark Ross
+1840-08-16 | At Hobart | In Hobart
+1841-01-09 | Breaks through the pack ice into the Ross Sea | Bricht durch das Packeis ins Rossmeer
+1841-01-28 | Discovers the volcano that is named after her | Entdeckt den Vulkan, der nach ihr benannt wird
+1842-03-12 | Collides with the Terror in the ice at night | Stößt nachts im Eis mit der Terror zusammen
+1842-12-17 | Leaves the Falkland Islands for the third season | Verlässt die Falklandinseln zur dritten Fahrt ins Eis
+1843-09 | Back in England | Zurück in England
+
+= erebus1845 parks
+1845-05-19 | Leaves Greenhithe with the Terror under Sir John Franklin | Verlässt Greenhithe mit der Terror unter Sir John Franklin
+1845..1846 | Winters at Beechey Island | Überwintert an der Beechey-Insel
+1846-09 | Caught in the ice off King William Island | Vor King William Island vom Eis eingeschlossen
+1848-04-22 | Abandoned by her crew | Von der Mannschaft verlassen
+2014-09 | The wreck is found | Das Wrack wird gefunden
+
+= investigator1850 mcclure
+1851-04-21 | McClure writes a record in Prince of Wales Strait, close to the end of the passage | McClure legt in der Prinz-von-Wales-Straße einen Bericht nieder, nahe am Ende der Passage
+1851 | Frozen in at Mercy Bay, never to leave again | In der Mercy Bay eingefroren, die sie nie mehr verlässt
+1853 | Abandoned after a sledge party of the Resolute has arrived | Aufgegeben, nachdem eine Schlittengruppe der Resolute eingetroffen ist
+1854-04 | The crew reaches Beechey Island | Die Mannschaft erreicht die Beechey-Insel
+
+= novara novara
+1850 | @launch
+1857-04-30 | Leaves Trieste | Verlässt Triest
+1857-08-05 | At Rio de Janeiro | In Rio de Janeiro
+1857-10-02 | At Cape Town | In Kapstadt
+1857-11-19..1857-12-06 | At the islands of Saint Paul and Amsterdam | An den Inseln Sankt Paul und Amsterdam
+1858-02-23..1858-03-26 | Among the Nicobar Islands | Bei den Nikobaren
+1858-07-05 | At Hong Kong | In Hongkong
+1858-11-05 | At Sydney | In Sydney
+1858-12-22..1859-01-08 | At Auckland | In Auckland
+1859-04-17 | At Valparaíso | In Valparaíso
+1859-08-26 | Back at Trieste | Zurück in Triest
+
+= challenger challenger
+1872-12-07 | Leaves Sheerness | Verlässt Sheerness
+1876-05-24 | Home after nearly three and a half years | Nach fast dreieinhalb Jahren daheim
+
+= tegetthoff tegetthoff
+1872-07-14 | Leaves Tromsø | Verlässt Tromsø
+1872-08-21 | Shut in by the ice for good | Vom Eis für immer eingeschlossen
+1873-08-30 | The drift brings Franz Josef Land in sight | Die Drift bringt Franz-Josef-Land in Sicht
+1873-11-01 | First landing on an island there | Erste Landung auf einer Insel dort
+1874-05-20 | Abandoned. The crew leaves with sledges and boats | Aufgegeben. Die Mannschaft zieht mit Schlitten und Booten ab
+1874-09-04 | The crew reaches Vardø | Die Mannschaft erreicht Vardø
+
+= alert nares
+1875-05-29 | Leaves Portsmouth with the Discovery | Verlässt Portsmouth mit der Discovery
+1875-07-06 | At Disko, Greenland | In Disko, Grönland
+1875-09 | Winters at Floeberg Beach on the Polar Sea | Überwintert am Floeberg Beach am Polarmeer
+1876-04-03..1876-06-05 | Markham’s sledges go north from the ship and come back with sick men | Markhams Schlitten ziehen vom Schiff nach Norden und kehren mit Kranken zurück
+1876-07-31 | Free of the ice | Frei vom Eis
+1876-11-02 | Back at Portsmouth | Zurück in Portsmouth
+
+= jeannette jeannette
+1878 | The yacht Pandora is bought and renamed | Die Jacht Pandora wird gekauft und umbenannt
+1879-07-08 | Leaves San Francisco | Verlässt San Francisco
+1879-09 | Shut in by the ice near Herald Island | Bei der Herald-Insel vom Eis eingeschlossen
+1881-05 | Discovers two small islands during the drift | Entdeckt auf der Drift zwei kleine Inseln
+1881-06-12 | Crushed by the ice | Vom Eis zerdrückt
+1881-06-13 | Sinks in the early morning | Sinkt am frühen Morgen
+1881-09-12 | A storm parts the three boats of the crew | Ein Sturm trennt die drei Boote der Mannschaft
+
+= proteus greely
+1881 | Takes Greely’s party from St John’s to Ellesmere Island | Bringt Greelys Gruppe von St. John’s zur Ellesmere-Insel
+1883 | Crushed by the ice on the way to fetch them | Auf der Fahrt, sie zu holen, vom Eis zerdrückt
+
+= framdrift fram1
+1893-06-24 | Leaves Kristiania, today Oslo | Verlässt Kristiania, heute Oslo
+1893-07-21 | Leaves Vardø | Verlässt Vardø
+1893-09-22 | Fast in the ice north of Siberia | Fest im Eis nördlich von Sibirien
+1895-03-14 | Nansen and Johansen leave the ship for the pole | Nansen und Johansen verlassen das Schiff in Richtung Pol
+1895-10-16 | Her northernmost point, 85°57′ N | Ihr nördlichster Punkt, 85° 57′ N
+1896-08-13 | Free of the ice off Svalbard | Vor Spitzbergen frei vom Eis
+1896-08-20 | At Skjervøy, Norway | In Skjervøy, Norwegen
+1896-09-09 | Home at Kristiania | Daheim in Kristiania
+
+= fram fram2
+1898-06-24 | Leaves Kristiania under Otto Sverdrup | Verlässt Kristiania unter Otto Sverdrup
+1898-08-18 | First winter quarters at Pim Island | Erstes Winterlager an der Pim-Insel
+1899 | Winters in Harbour Fjord | Überwintert im Harbour Fjord
+1900-08 | Reaches Goose Fjord, where two winters follow | Erreicht den Gänsefjord, wo zwei Winter folgen
+1902-08 | Free again | Wieder frei
+1902-09-18 | Home in Norway | Daheim in Norwegen
+
+= belgica sp83
+1897-08-16 | Leaves Antwerp. She was the Norwegian whaler Patria before | Verlässt Antwerpen. Zuvor war sie der norwegische Walfänger Patria
+1897-12-01 | At Punta Arenas | In Punta Arenas
+1898-01-20 | Reaches Antarctic waters | Erreicht die Gewässer der Antarktis
+1898-02-15 | Crosses the polar circle | Überquert den Polarkreis
+1898-03-02 | Shut in by the ice, the first ship to winter there | Vom Eis eingeschlossen, als erstes Schiff überwintert sie dort
+1899-02-15 | Moves again after a channel has been sawn through the ice | Kommt wieder in Bewegung, nachdem ein Kanal durchs Eis gesägt ist
+1899-03-14 | In open water | Im offenen Wasser
+
+= southerncross sp87
+1898-08-23 | Leaves London. She was the Norwegian whaler Pollux before | Verlässt London. Zuvor war sie der norwegische Walfänger Pollux
+1898-11-28 | At Hobart | In Hobart
+1899-02-17 | At Cape Adare, where ten men stay for the winter | Am Kap Adare, wo zehn Mann überwintern
+1900-01-28 | Comes back to fetch them | Kommt zurück, um sie zu holen
+
+= discovery sp89
+1900-03-16 | Laid down at Dundee | In Dundee auf Kiel gelegt
+1901-03-21 | @launch-at Dundee
+1901-08-06 | Leaves Cowes | Verlässt Cowes
+1901-10-03 | At Cape Town | In Kapstadt
+1901-12-21 | Leaves Lyttelton, New Zealand | Verlässt Lyttelton, Neuseeland
+1902-02 | Winter quarters in McMurdo Sound, for two years | Winterlager im McMurdo-Sund, für zwei Jahre
+1904-02-14 | Freed from the ice | Aus dem Eis befreit
+1904-09-10 | Back at Spithead | Zurück in Spithead
+1904..1905 | Sold to the Hudson’s Bay Company for £10,000 | Für 10.000 Pfund an die Hudson’s Bay Company verkauft
+
+= gauss sp85
+1901-08-11 | Leaves Kiel | Verlässt Kiel
+1902-01-02..1902-01-31 | At the Kerguelen Islands | Bei den Kerguelen
+1902-02-21 | Trapped by the ice off Antarctica | Vor der Antarktis vom Eis eingeschlossen
+1902-03 | The extinct volcano Gaussberg is found and named after the ship | Der erloschene Vulkan Gaußberg wird entdeckt und nach dem Schiff benannt
+1903-02-08 | Free again | Wieder frei
+1903-06-09 | In South Africa | In Südafrika
+1903-11-23 | Back at Kiel | Zurück in Kiel
+
+= antarctic sp91
+1901-10-16 | Leaves Gothenburg | Verlässt Göteborg
+1902-01-11 | At the South Shetland Islands | Bei den Südlichen Shetlandinseln
+1902-11-05 | Leaves the Falkland Islands to fetch the wintering party | Verlässt die Falklandinseln, um die Überwinterer zu holen
+1902-12-29 | Puts three men ashore at Hope Bay | Setzt in der Hope Bay drei Mann an Land
+1903-01-10 | Pressed and damaged by the ice | Vom Eis gepresst und beschädigt
+1903-02-12 | Abandoned and sinks, 25 miles from Paulet Island | Aufgegeben und gesunken, 25 Meilen vor der Paulet-Insel
+
+= scotia sp93
+1902-11-02 | Leaves Troon. She was a Norwegian whaler before | Verlässt Troon. Zuvor war sie ein norwegischer Walfänger
+1903-01-06 | At the Falkland Islands | Bei den Falklandinseln
+1903-02-22 | At 70°25′ S in the Weddell Sea | Auf 70° 25′ S im Weddellmeer
+1903-11-22 | Free after the winter at Laurie Island, South Orkneys | Frei nach dem Winter an der Laurie-Insel, Südorkneys
+1904-03-03 | At 72°18′ S, near the coast that Bruce names Coats Land | Auf 72° 18′ S, nahe der Küste, die Bruce Coatsland nennt
+1904-07-15 | At Kingstown, Ireland, on the way home | In Kingstown, Irland, auf dem Heimweg
+
+= francais sp95
+1903-08-27 | Leaves Le Havre | Verlässt Le Havre
+1904-02-19 | At Port Lockroy, Antarctica | In Port Lockroy, Antarktis
+1904 | Winters at Booth Island | Überwintert an der Booth-Insel
+1905-01-13 | Strikes a rock and is badly damaged | Läuft auf einen Felsen und wird schwer beschädigt
+1905 | Bought by Argentina after her return | Nach der Rückkehr von Argentinien gekauft
+
+= pourquoipas sp96
+1908-05-18 | @launch
+1908-08-15 | Leaves Le Havre | Verlässt Le Havre
+1909-01 | Aground, with damage to the hull | Auf Grund gelaufen, mit Schäden am Rumpf
+1909 | Winters at Petermann Island | Überwintert an der Petermann-Insel
+1910-01-11 | Discovers Charcot Land | Entdeckt das Charcotland
+1910-06-05 | Back at Rouen | Zurück in Rouen
+1936-09-16 | Wrecked off Iceland. Charcot dies, one man of 44 survives | Vor Island gestrandet. Charcot stirbt, einer von 44 überlebt
+
+= nimrod sp97
+1907-08-07 | Leaves Torquay | Verlässt Torquay
+1908-01-01..1908-01-15 | Towed south from Lyttelton by the Koonya, to save coal | Von der Koonya ab Lyttelton nach Süden geschleppt, um Kohle zu sparen
+1908-01-28 | At McMurdo Sound | Am McMurdo-Sund
+1908-02-22 | Leaves Shackleton’s party at Cape Royds | Lässt Shackletons Gruppe am Kap Royds zurück
+1908-03-06 | At Port Chalmers, New Zealand | In Port Chalmers, Neuseeland
+
+= kainan sp105
+1910-12-01 | Leaves Tokyo | Verlässt Tokio
+1911-02-07 | At Wellington | In Wellington
+1911-03-06 | Off Victoria Land, too late in the year to land | Vor Viktorialand, für eine Landung zu spät im Jahr
+1911-05-01 | At Sydney for the winter | Für den Winter in Sydney
+1912-01-16 | At the ice shelf in the Ross Sea | Am Schelfeis im Rossmeer
+1912-06-20 | Back at Yokohama | Zurück in Yokohama
+
+= deutschland sp103
+1911-05-04 | Leaves Bremerhaven | Verlässt Bremerhaven
+1911-10-18..1911-12-11 | At South Georgia | An Südgeorgien
+1912-01-30 | Discovers new land at the head of the Weddell Sea | Entdeckt neues Land am Ende des Weddellmeers
+1912-02-18 | The station breaks off with the ice and drifts away | Die Station bricht mit dem Eis ab und treibt davon
+1912-03-06 | Frozen in | Eingefroren
+1912-08-08 | Captain Richard Vahsel dies on board | Kapitän Richard Vahsel stirbt an Bord
+1912-12-19 | Back at South Georgia | Zurück an Südgeorgien
+
+= gjoa gjoa
+1872 | Built, a sloop of 47 tons | Gebaut, eine Slup von 47 Tonnen
+1901 | Amundsen tries her on a voyage to East Greenland | Amundsen erprobt sie auf einer Fahrt nach Ostgrönland
+1903-06-16 | Leaves Oslo | Verlässt Oslo
+1903-09-09 | At the harbour now called Gjoa Haven, for two winters | Im Hafen, der heute Gjoa Haven heißt, für zwei Winter
+1905-08-17 | At Cape Colborne: the unknown part of the passage is done | Am Kap Colborne: Der unbekannte Teil der Passage ist geschafft
+1905-09-02 | Stopped by ice at King Point, a third winter | Bei King Point vom Eis gestoppt, ein dritter Winter
+1906-08-31 | At Nome, Alaska | In Nome, Alaska
+1909 | Set up in a park in San Francisco | In einem Park in San Francisco aufgestellt
+1972 | Brought back to Norway | Nach Norwegen zurückgebracht
+
+= zarya toll
+1900-06 | Leaves Kronstadt | Verlässt Kronstadt
+1900-10-01 | Frozen in at Taimyr, for eleven months | An der Taimyrhalbinsel eingefroren, für elf Monate
+1901-09-01 | Rounds Cape Chelyuskin | Umrundet Kap Tscheljuskin
+1901-09-11 | Bennett Island in sight, but the ice stops her | Die Bennettinsel in Sicht, doch das Eis hält sie auf
+1901-09-17 | Second winter at Kotelny Island | Zweiter Winter an der Kotelny-Insel
+1902-08 | Cannot reach Toll on Bennett Island | Kann Toll auf der Bennettinsel nicht erreichen
+1902 | Left behind at Tiksi | In Tiksi zurückgelassen
+
+= karluk karluk
+1914-01-11 | Crushed by the ice north of Siberia | Nördlich von Sibirien vom Eis zerdrückt
+1914-09-07 | The survivors are rescued from Wrangel Island. Eleven of 25 have died | Die Überlebenden werden von der Wrangelinsel gerettet. Elf von 25 sind tot
+
+= endurance rmgshack
+1914-08 | Leaves England | Verlässt England
+1915-01-19 | Locked in the ice of the Weddell Sea | Im Eis des Weddellmeers eingeschlossen
+1915-10-27 | Abandoned | Aufgegeben
+1915-11-21 | Sinks | Sinkt | ukaht
+2022-03 | The wreck is found, 3,008 m deep | Das Wrack wird gefunden, 3008 m tief | ukaht
+
+= aurora nzaht
+1914-12-24 | Leaves Hobart | Verlässt Hobart
+1915-01-16 | At McMurdo Sound | Am McMurdo-Sund
+1915-05-06 | Torn from her moorings in a gale. Ten men are left ashore | Von einem Sturm losgerissen. Zehn Mann bleiben an Land zurück
+1917-01-10 | Back at Cape Evans to rescue the survivors | Zurück am Kap Evans, um die Überlebenden zu retten
+
+= maud maud
+1918 | Built at Vollen on the Oslofjord by Christian Jensen | In Vollen am Oslofjord von Christian Jensen gebaut
+1918-07-18 | Leaves Vardø | Verlässt Vardø
+1918-09-09 | Passes Cape Chelyuskin, then frozen in for a year | Passiert Kap Tscheljuskin, dann ein Jahr eingefroren
+1919-09-12 | Free again | Wieder frei
+1920-07-25 | At Nome: the Northeast Passage is done | In Nome: Die Nordostpassage ist geschafft
+1921-08-30 | At Seattle for repairs | Zur Reparatur in Seattle
+1923-05 | First flights with an aircraft over the drift ice | Erste Flüge mit einem Flugzeug über dem Treibeis
+1925-08 | Back in Bering Strait after three years in the ice | Nach drei Jahren im Eis zurück in der Beringstraße
+
+= stroch stroch
+1928-04 | @launch
+1940-06-23 | Leaves Vancouver for the east | Verlässt Vancouver nach Osten
+1942-10-11 | At Halifax, the first ship through the passage from west to east | In Halifax, als erstes Schiff von West nach Ost durch die Passage
+1944-07-22..1944-10-16 | Back to Vancouver in 86 days | In 86 Tagen zurück nach Vancouver
+1950 | The first ship round North America | Als erstes Schiff um Nordamerika
+1954 | Kept as a museum ship in Vancouver | Als Museumsschiff in Vancouver bewahrt
+
+= kontiki kontiki
+1947-04-28 | Leaves Peru | Verlässt Peru
+1947-07-30 | Puka Puka is the first land in sight | Puka Puka ist das erste Land in Sicht
+
+= nautilus nautilus
+1952 | @laid
+1957 | First dives under the Arctic ice | Erste Fahrten unter dem Eis der Arktis
+1958-07-23 | Leaves Pearl Harbor | Verlässt Pearl Harbor
+1958-08-03 | At the North Pole, under the ice | Am Nordpol, unter dem Eis
+1958-08-07 | Off Iceland | Vor Island
+
+= hokulea hokulea
+1976-05-01 | Leaves Maui | Verlässt Maui
+1976-06-01 | At Mataiva | In Mataiva
+1976-06-04 | Reaches Papeete, Tahiti | Erreicht Papeete, Tahiti
+1976-07-26 | Back in Hawaii | Zurück in Hawaii
+
+= tigris tigris
+1977 | Built of reeds in Iraq, 18 m long | Im Irak aus Schilf gebaut, 18 m lang
+1978-04-03 | Burnt at Djibouti as a protest against war, after 143 days and 6,800 km | In Dschibuti aus Protest gegen Krieg verbrannt, nach 143 Tagen und 6800 km
+
+= titanic titanic
+1909-03-31 | Laid down at Belfast | In Belfast auf Kiel gelegt
+1911-05-31 | @launch-at Belfast
+1912-04-02 | Trials at sea | Probefahrt
+1912-04-10 | Leaves Southampton at 12.15, then calls at Cherbourg | Verlässt Southampton um 12.15 Uhr, dann Halt in Cherbourg
+1912-04-11 | Leaves Queenstown, Ireland, at 13.30 | Verlässt Queenstown, Irland, um 13.30 Uhr
+1912-04-14 | Hits an iceberg at 23.40 | Stößt um 23.40 Uhr mit einem Eisberg zusammen
+1912-04-15 | Sinks at 2.20. Of about 2,228 people 1,523 die | Sinkt um 2.20 Uhr. Von etwa 2228 Menschen sterben 1523
+1985-09-01 | The wreck is found | Das Wrack wird gefunden
+
+= carpathia carpathia
+1903 | Finished at Newcastle | In Newcastle fertiggestellt
+1912-04-18 | Lands the survivors of the Titanic at New York | Bringt die Überlebenden der Titanic nach New York | titanic
+1918-07 | Sunk west of Ireland by three torpedoes. Five men are killed | Westlich von Irland von drei Torpedos versenkt. Fünf Mann sterben
+
+# Best-known warships
+
+= victory-1795 victory
+1765 | @launch-at Chatham
+1778 | Flagship of Admiral Keppel in the first battle of Ushant | Flaggschiff von Admiral Keppel in der ersten Schlacht vor Ouessant
+1782 | Lord Howe’s flagship at the relief of Gibraltar | Lord Howes Flaggschiff bei der Entsetzung Gibraltars
+1783 | Back at Portsmouth and paid off | Zurück in Portsmouth und außer Dienst
+1793 | Lord Hood’s flagship at Toulon | Lord Hoods Flaggschiff vor Toulon
+1794 | At the siege of Calvi, where Nelson loses the sight of an eye | Bei der Belagerung von Calvi, wo Nelson das Licht eines Auges verliert
+1798..1800 | Hospital ship for prisoners of war on the Medway | Lazarettschiff für Kriegsgefangene auf dem Medway
+1800..1803 | Rebuilt at Chatham, now with 104 guns instead of 100 | In Chatham umgebaut, nun mit 104 statt 100 Kanonen
+1803-05 | Nelson hoists his flag | Nelson setzt seine Flagge
+1805-10-21 | Trafalgar. Nelson dies on board at 16.30, 57 are killed and 102 wounded | Trafalgar. Nelson stirbt um 16.30 Uhr an Bord, 57 fallen und 102 werden verwundet
+1812 | Moored off Gosport as a depot ship | Vor Gosport als Depotschiff festgemacht
+1922 | In No. 2 dock at Portsmouth, where she still is | Im Dock Nr. 2 in Portsmouth, wo sie noch heute liegt
+1928 | George V opens her to the public | Georg V. eröffnet sie für Besucher
+2005 | Looks nearly as at Trafalgar again | Sieht wieder fast so aus wie bei Trafalgar
+
+= bismarck bismarck
+1936-07-01 | @laid
+1939-02-14 | @launch-at Hamburg
+1940-08-24 | @commission
+1941-05-19 | Puts to sea from the Baltic with the Prinz Eugen | Läuft mit der Prinz Eugen aus der Ostsee aus | bismarckop
+1941-05-21 | In the fjords near Bergen | In den Fjorden bei Bergen | bismarckop
+1941-05-24 | Sinks the Hood in the Denmark Strait | Versenkt in der Dänemarkstraße die Hood | bismarckop
+1941-05-26 | A torpedo of an aircraft from the Ark Royal jams her rudder | Ein Torpedo eines Flugzeugs der Ark Royal lähmt ihr Ruder | bismarckop
+1941-05-27 | Sunk in the Atlantic | Im Atlantik versenkt | bismarckop
+
+= hood hood
+1916-09-01 | @laid John Brown, Clydebank
+1918-08-22 | @launch John Brown, Clydebank
+1920-03-29 | @commission
+1922 | Voyage to Rio de Janeiro | Reise nach Rio de Janeiro
+1923-11-27 | Leaves for a cruise round the world | Bricht zu einer Fahrt um die Welt auf
+1931-03-10 | In service again after a large refit | Nach großem Umbau wieder im Dienst
+1941-05-24 | Blows up in the fight with the Bismarck. Three men survive | Fliegt im Kampf mit der Bismarck in die Luft. Drei Mann überleben
+
+= prince-of-wales pow
+1937-01-01 | @laid Cammell Laird, Birkenhead
+1939-05-03 | @launch Cammell Laird, Birkenhead
+1940-08-31 | Damaged by a bomb in the yard | In der Werft von einer Bombe beschädigt
+1941-01-19 | @commission
+1941-08-09..1941-08-12 | Churchill meets Roosevelt off Newfoundland, to where she has carried him | Churchill trifft vor Neufundland Roosevelt, sie hat ihn dorthin gebracht
+1941-09-26..1941-09-28 | Escorts a convoy to Malta | Begleitet einen Geleitzug nach Malta
+1941-12-02 | At Singapore | In Singapur
+1941-12-10 | Sunk by Japanese aircraft off Malaya | Vor Malaya von japanischen Flugzeugen versenkt
+
+= king-george-v u4070
+1937-01-01 | @laid Vickers-Armstrongs, Newcastle
+1939-02-21 | @launch Vickers-Armstrongs, Newcastle
+1940-12-11 | @commission
+1941-01-15..1941-01-24 | Takes Lord Halifax, the new ambassador, to America | Bringt Lord Halifax, den neuen Botschafter, nach Amerika
+1941-04-02 | Flagship of Admiral Tovey, Home Fleet | Flaggschiff von Admiral Tovey, Home Fleet
+1949-09 | @reserve
+1957 | @sold
+
+= rodney u4069
+1922-12-28 | @laid Cammell Laird, Birkenhead
+1925-12-17 | @launch Cammell Laird, Birkenhead
+1927-11-10 | @commission
+1945-11-30 | @reserve
+1948-03-19 | Sold and broken up at Inverkeithing | Verkauft und in Inverkeithing abgebrochen
+
+= renown u4066
+1915-01-25 | @laid
+1916-03-04 | @launch
+1916-09-20 | @commission
+1939-08-28 | Back in service after a rebuild | Nach einem Umbau wieder im Dienst
+1939-10-12 | At Freetown, to hunt German raiders in the South Atlantic | In Freetown, um im Südatlantik deutsche Handelsstörer zu jagen
+1948-03-19 | Sold and broken up at Faslane | Verkauft und in Faslane abgebrochen
+
+= victorious u3259
+1937-05-04 | @laid
+1939-09-14 | @launch
+1941-05-15 | @commission
+1942-03 | Her aircraft attack the Tirpitz without a hit | Ihre Flugzeuge greifen die Tirpitz an, ohne zu treffen
+1942-08 | Escorts the convoy Pedestal to Malta | Begleitet den Geleitzug Pedestal nach Malta
+1942-11 | At the landings in North Africa | Bei den Landungen in Nordafrika
+1943-05-17 | Joins the American fleet in the Pacific | Stößt im Pazifik zur amerikanischen Flotte
+1945-05-09 | Hit by kamikaze aircraft off the Sakishima Islands | Vor den Sakishima-Inseln von Kamikazefliegern getroffen
+1968-03-13 | @sold
+
+= ark-royal arkroyal
+1937-04-13 | @launch
+1938-11-16 | Completed | Fertiggestellt
+1939-09-14 | Missed by U 39, which her escorts then sink | Von U 39 verfehlt, das ihre Begleiter dann versenken
+1939-09-26 | Her Skuas shoot down a German flying boat | Ihre Skuas schießen ein deutsches Flugboot ab
+1940-04..1940-06 | Off Norway | Vor Norwegen
+1940-09-23 | At the attack on Dakar | Beim Angriff auf Dakar
+1940-11-27 | In the battle off Cape Spartivento | In der Schlacht vor Kap Spartivento
+1941-05-26 | Her aircraft cripple the Bismarck | Ihre Flugzeuge machen die Bismarck manövrierunfähig
+1941-11-13 | Torpedoed by U 81 near Gibraltar | Bei Gibraltar von U 81 torpediert
+1941-11-14 | Sinks under tow | Sinkt im Schlepp
+
+= suffolk u1181
+1924-09-30 | @laid-at Portsmouth
+1926-02-16 | @launch-at Portsmouth
+1928-05-31 | @commission
+1940-04-12 | At the occupation of the Faroe Islands | Bei der Besetzung der Färöer
+1940-04-17 | Shells the airfield of Stavanger and is badly hit by bombers | Beschießt den Flugplatz von Stavanger und wird von Bombern schwer getroffen
+1941-05-23 | Sights the Bismarck in the Denmark Strait | Sichtet in der Dänemarkstraße die Bismarck
+1948-03-25 | @sold
+
+= norfolk u1179
+1927-07-08 | @laid Fairfield, Glasgow
+1928-12-12 | @launch Fairfield, Glasgow
+1930-04-30 | @commission
+1940-03-16 | Hit by a bomb at Scapa Flow | In Scapa Flow von einer Bombe getroffen
+1950-01-03 | @sold
+
+= dorsetshire u1185
+1927-09-21 | @laid
+1929-01-29 | @launch
+1930-09-30 | @commission
+1940-02-13 | Stops the German steamer Wakama off Brazil | Stellt vor Brasilien den deutschen Dampfer Wakama
+1942-04-05 | Sunk by Japanese aircraft south of Ceylon | Südlich von Ceylon von japanischen Flugzeugen versenkt
+
+= cossack u4423
+1936-03-09 | @laid
+1937-06-08 | @launch
+1938-06-07 | @commission
+1940-02-16 | Boards the German ship Altmark in a Norwegian fjord and frees 299 prisoners | Entert in einem norwegischen Fjord das deutsche Schiff Altmark und befreit 299 Gefangene
+1940-04-13 | In the second battle of Narvik | In der zweiten Schlacht bei Narvik
+1941-10-24 | Torpedoed by U 563 west of Gibraltar | Westlich von Gibraltar von U 563 torpediert
+1941-10-27 | Sinks under tow | Sinkt im Schlepp
+
+= warspite-1916 warspite
+1913-11-26 | @launch
+1915-03 | Completed | Fertiggestellt
+1915-12-03 | Collides with the Barham | Stößt mit der Barham zusammen
+1916-08-24 | Collides with the Valiant | Stößt mit der Valiant zusammen
+1934 | A large rebuild begins | Ein großer Umbau beginnt
+1940-04-13 | In the second battle of Narvik, where eight German destroyers are lost | In der zweiten Schlacht bei Narvik, in der acht deutsche Zerstörer verloren gehen
+1941-03-28 | In the battle of Cape Matapan | In der Schlacht vor Kap Matapan
+1941-05-22 | Hit by a bomb off Crete | Vor Kreta von einer Bombe getroffen
+1943-09-16 | Hit by guided bombs off Salerno | Vor Salerno von gelenkten Bomben getroffen
+1944-06 | Shells the coast of Normandy at the landing | Beschießt bei der Landung die Küste der Normandie
+1944-11-01 | Shells Walcheren | Beschießt Walcheren
+1946 | @sold
+
+= admiral-graf-spee spee
+1939-12-14 | Enters Montevideo after the battle | Läuft nach der Schlacht in Montevideo ein
+1939-12-17 | Blown up by her crew off Montevideo | Vor Montevideo von der eigenen Mannschaft gesprengt
+
+= achilles-1939 spee
+1940-02-23 | Welcomed at Auckland by a large crowd | In Auckland von einer großen Menge empfangen
+
+= dreadnought-1588 l2
+1573-11-10 | @launch-at Deptford
+1587 | With Drake at Cádiz under Captain Thomas Fenner | Mit Drake vor Cádiz unter Kapitän Thomas Fenner
+
+= foresight l3
+1570 | @built
+1589-04 | With Drake and Norreys at Corunna | Mit Drake und Norreys in La Coruña
+1591 | With Lord Thomas Howard at the Azores | Mit Lord Thomas Howard bei den Azoren
+1592 | In Raleigh’s squadron under Robert Crosse | Im Geschwader Raleighs unter Robert Crosse
+1595 | On the last voyage of Drake and Hawkins | Auf der letzten Reise von Drake und Hawkins
+1597 | On the voyage to the Azores | Auf der Fahrt zu den Azoren
+
+= bristol l1
+1653 | @launch-at Portsmouth
+1658-11 | Captures the corsair Papachin between Sicily and Sardinia | Fängt zwischen Sizilien und Sardinien den Korsaren Papachin
+1680 | In the Mediterranean under John Wyborn | Im Mittelmeer unter John Wyborn
+1691 | In the West Indies under Lawrence Wright | In Westindien unter Lawrence Wright
+1693 | Rebuilt at Deptford | In Deptford neu gebaut
+
+= essex-1666 l3
+1653 | @launch-at Deptford
+1654 | First commission, as flagship of Rear Admiral James Bourne | Erste Fahrt, als Flaggschiff von Konteradmiral James Bourne
+
+= defiance-1666 l2
+1666 | @launch-at Deptford
+
+= albemarle l1
+1680 | @launch-at Harwich
+
+= edgar-1690 l2
+1668 | @launch-at Bristol
+1673 | At Schooneveld against the Dutch under Sir William Reeves | Bei Schooneveld gegen die Niederländer unter Sir William Reeves
+1689 | In the battle of Bantry Bay under Cloudesley Shovell | In der Schlacht in der Bantry Bay unter Cloudesley Shovell
+1692 | In the battle of Barfleur | In der Schlacht von Barfleur
+1711 | Flagship of Sir Hovenden Walker on the failed attack on Quebec | Flaggschiff von Sir Hovenden Walker beim gescheiterten Angriff auf Québec
+1711-10-15 | Blows up at Spithead with several hundred people on board | Fliegt vor Spithead mit mehreren hundert Menschen an Bord in die Luft
+
+= defiance-1759 l2
+1744 | @launch-at Deptford
+1747-10 | With Hawke in the second battle of Cape Finisterre | Mit Hawke in der zweiten Schlacht vor Kap Finisterre
+1756 | In Byng’s fleet off Minorca | In Byngs Flotte vor Menorca
+1762-05 | At the attack on Havana | Beim Angriff auf Havanna
+
+= hercules-1759 l3
+1759 | @launch-at Deptford
+1759-10-10 | Fights the French Souverain off the Canary Islands | Kämpft vor den Kanaren gegen die französische Souverain
+1784 | Sold for £1,300 | Für 1300 Pfund verkauft
+
+= barfleur l1
+1768 | @launch-at Chatham
+1773-06 | Flagship when George III reviews the fleet at Spithead | Flaggschiff, als Georg III. vor Spithead die Flotte mustert
+1782-01 | Hood’s flagship off Saint Kitts | Hoods Flaggschiff vor Saint Kitts
+
+= bedford l1
+1775 | @launch-at Woolwich
+1780-01 | With Rodney at the relief of Gibraltar | Mit Rodney bei der Entsetzung Gibraltars
+1781-01 | Dismasted in a storm off the American coast | Verliert in einem Sturm vor der amerikanischen Küste alle Masten
+1817 | @scrap
+
+= defence-1794 l2
+1763 | Built at Plymouth | In Plymouth gebaut
+1780-01 | With Rodney at the relief of Gibraltar | Mit Rodney bei der Entsetzung Gibraltars
+1783-06-20 | In the battle off Cuddalore, India | In der Schlacht vor Cuddalore, Indien
+
+= gibraltar l3
+1780 | Taken as the Spanish Fénix by Rodney | Als spanische Fénix von Rodney genommen
+1781 | In Hood’s fleet in the West Indies | In Hoods Flotte in Westindien
+1783 | In the last battle against Suffren, off Cuddalore | In der letzten Schlacht gegen Suffren, vor Cuddalore
+
+= glory l3
+1788 | @launch-at Plymouth
+
+= impregnable l3
+1786 | @launch-at Deptford
+1799-10-19 | Runs ashore on the way to Spithead and is lost | Läuft auf dem Weg nach Spithead auf Grund und geht verloren
+
+= agamemnon l1
+1781 | Launched at Buckler’s Hard, Hampshire | Stapellauf in Buckler’s Hard, Hampshire
+1781-12 | With Kempenfelt when he takes part of a French convoy | Mit Kempenfelt, als er einen Teil eines französischen Geleitzugs nimmt
+1782-04 | In Rodney’s fleet in the West Indies | In Rodneys Flotte in Westindien
+
+= britannia l1
+1762 | @launch-at Portsmouth
+1781-04 | Darby’s flagship at the relief of Gibraltar | Darbys Flaggschiff bei der Entsetzung Gibraltars
+1793 | Vice Admiral Hotham’s flagship at Toulon | Flaggschiff von Vizeadmiral Hotham vor Toulon
+
+= colossus-1795 l2
+1787 | @launch-at Gravesend
+1793 | In Hood’s fleet at Toulon | In Hoods Flotte vor Toulon
+1795-06 | With Bridport off the island of Groix | Mit Bridport vor der Insel Groix
+1798-10 | In the blockade of Malta | Bei der Blockade von Malta
+1798-12-10 | Wrecked off the Isles of Scilly | Vor den Scilly-Inseln gestrandet
+
+= cumberland-1795 l2
+1774 | @launch-at Deptford
+1778 | In Keppel’s fleet off Ushant | In Keppels Flotte vor Ouessant
+1781 | At the relief of Gibraltar | Bei der Entsetzung Gibraltars
+1783 | In the last battle against Suffren, off Cuddalore | In der letzten Schlacht gegen Suffren, vor Cuddalore
+1804 | @scrap
+
+= diadem l2
+1782 | @launch-at Chatham
+1793 | In Hood’s fleet at Toulon | In Hoods Flotte vor Toulon
+1796-04 | With Nelson in the blockade of Genoa | Mit Nelson bei der Blockade Genuas
+1801 | Carries troops to Egypt | Bringt Truppen nach Ägypten
+1806 | With Popham when the Cape of Good Hope is taken | Mit Popham bei der Einnahme des Kaps der Guten Hoffnung
+
+= egmont l2
+1768 | @launch-at Deptford
+1778 | In Keppel’s fleet off Ushant | In Keppels Flotte vor Ouessant
+
+= illustrious l3
+1789 | Launched at Buckler’s Hard, Hampshire | Stapellauf in Buckler’s Hard, Hampshire
+1793 | In Hood’s fleet at Toulon | In Hoods Flotte vor Toulon
+
+= irresistible l3
+1782 | @launch-at Harwich
+1794 | With Jervis in the West Indies | Mit Jervis in Westindien
+1795-06 | With Bridport off the island of Groix | Mit Bridport vor der Insel Groix
+
+= prince-1795 l1
+1788 | @launch-at Woolwich
+1837 | Broken up after service as a receiving ship at Portsmouth | Nach Dienst als Wohnschiff in Portsmouth abgebrochen
+
+= amazon-1797 l1
+1795 | @thames
+1796-04-20 | Helps to chase the French frigate Virginie | Hilft bei der Jagd auf die französische Fregatte Virginie
+1797-01 | Wrecked with the Droits de l’Homme after their fight. Her crew is captured | Nach dem Kampf mit der Droits de l’Homme gestrandet. Die Mannschaft gerät in Gefangenschaft
+
+= ardent-1797 l1
+1796 | @thames
+1797 | In the mutiny at the Nore | Bei der Meuterei an der Nore
+1799 | At the landing in the Dutch Helder | Bei der Landung im niederländischen Den Helder
+1803-11-28 | Drives the French frigate Bayonnaise ashore near Cape Finisterre | Jagt bei Kap Finisterre die französische Fregatte Bayonnaise auf den Strand
+1807 | With Stirling’s squadron in South America | Mit Stirlings Geschwader in Südamerika
+1824 | Broken up at Bermuda | Auf Bermuda abgebrochen
+
+= circe l2
+1785 | @launch-at Dover
+1793-11-30 | Captures the brig Espiègle with the Nymphe | Kapert mit der Nymphe die Brigg Espiègle
+1798 | At the raid on the canal of Ostend | Beim Überfall auf den Kanal von Ostende
+1799-08-28 | Takes over 14 Dutch warships at Nieuwediep | Übernimmt in Nieuwediep 14 niederländische Kriegsschiffe
+
+= excellent-1797 l3
+1787 | @launch-at Harwich
+
+= goliath l3
+1781 | @launch-at Deptford
+1782-09 | With Howe at the relief of Gibraltar | Mit Howe bei der Entsetzung Gibraltars
+1798-08-25 | Her boats take the ketch Torride under the guns of Abukir | Ihre Boote nehmen unter den Kanonen von Abukir die Ketsch Torride
+1803..1805 | In the blockade of Brest | Bei der Blockade von Brest
+1805-08-15 | Captures the sloop Faune | Kapert die Korvette Faune
+1808 | With Saumarez in the Baltic | Mit Saumarez in der Ostsee
+
+= indefatigable-1797 l3
+1784 | Launched at Buckler’s Hard, Hampshire | Stapellauf in Buckler’s Hard, Hampshire
+1794 | Cut down to a frigate of 44 guns at Portsmouth | In Portsmouth zur Fregatte mit 44 Kanonen umgebaut
+
+= isis l3
+1774 | Launched on the Medway | Stapellauf am Medway
+1776 | In the American war under Charles Douglas | Im amerikanischen Krieg unter Charles Douglas
+1778-08-16 | Fights off the French César of 74 guns | Schlägt die französische César mit 74 Kanonen ab
+1780-12-31 | Attacks the Dutch Rotterdam | Greift die niederländische Rotterdam an
+1782 | In Hughes’s fleet against Suffren in the Indian Ocean | In der Flotte von Hughes gegen Suffren im Indischen Ozean
+
+= blanche l1
+1786 | Launched at Bursledon, Hampshire | Stapellauf in Bursledon, Hampshire
+1793-12-30 | Captures several French vessels in the West Indies | Kapert in Westindien mehrere französische Schiffe
+1794 | With Jervis in the West Indies | Mit Jervis in Westindien
+
+= dart l2
+1796 | Launched at Redbridge, Hampshire | Stapellauf in Redbridge, Hampshire
+1798 | At the raid on the canal of Ostend | Beim Überfall auf den Kanal von Ostende
+1799-10 | Her boats take four Dutch gunboats | Ihre Boote nehmen vier niederländische Kanonenboote
+
+= defiance-1801 l2
+1783 | @thames
+1797 | In the mutiny at Spithead | Bei der Meuterei vor Spithead
+1798 | 25 of her men are tried for mutiny | 25 ihrer Leute stehen wegen Meuterei vor Gericht
+1805-07-22 | In Calder’s action off Ferrol | In Calders Gefecht vor Ferrol
+1817 | @scrap
+
+= edgar-1801 l2
+1779 | @launch-at Woolwich
+1780-01 | With Rodney at the relief of Gibraltar | Mit Rodney bei der Entsetzung Gibraltars
+1781-12 | With Kempenfelt when he takes part of a French convoy | Mit Kempenfelt, als er einen Teil eines französischen Geleitzugs nimmt
+
+= ganges-1801 l3
+1779 | Given to the Navy by the East India Company, which built her on the Thames | Der Marine von der Ostindischen Kompanie geschenkt, die sie an der Themse gebaut hat
+1782-09 | With Howe at the relief of Gibraltar | Mit Howe bei der Entsetzung Gibraltars
+1794-10-30 | Captures the Jacobin in the West Indies with the Montagu | Kapert in Westindien mit der Montagu die Jacobin
+1807 | At Copenhagen, then in the blockade of Lisbon | Vor Kopenhagen, danach bei der Blockade von Lissabon
+
+= hannibal-1801 l3
+1786 | @launch-at Harwich
+1795 | Captures a French frigate of 36 guns | Kapert eine französische Fregatte mit 36 Kanonen
+1801-07-06 | Runs aground under the batteries of Algeciras and is taken by the French | Läuft unter den Batterien von Algeciras auf Grund und wird von den Franzosen genommen
+
+= hecla-1801 l3
+1797 | Bought by the Navy | Von der Marine gekauft
+1798 | At the raid on the canal of Ostend | Beim Überfall auf den Kanal von Ostende
+1813 | @scrap
+
+= africa l1
+1781-04 | @launch-at Deptford
+1783-06-20 | In the battle off Cuddalore, India | In der Schlacht vor Cuddalore, Indien
+1796 | On the Jamaica station | Auf der Station Jamaika
+1808-10-20 | Attacked in a calm by 25 Danish gunboats off Amager | Vor Amager bei Windstille von 25 dänischen Kanonenbooten angegriffen
+1810 | Flagship at Halifax for two years | Zwei Jahre Flaggschiff in Halifax
+1812-07 | Chases the USS Constitution for four days without success | Jagt die USS Constitution vier Tage lang ohne Erfolg
+
+= conqueror-1805 l2
+1801 | @launch-at Harwich
+1804 | With Nelson in the blockade of Toulon | Mit Nelson bei der Blockade von Toulon
+1806-07 | Her boats take the corvette César in the Gironde | Ihre Boote nehmen in der Gironde die Korvette César
+1807 | In the blockade of Lisbon | Bei der Blockade von Lissabon
+
+= dragon-1805 l2
+1798 | @thames
+1803-06-18 | Chases the French sloop Colombe off Ushant | Jagt vor Ouessant die französische Korvette Colombe
+1803..1805 | In the blockade of Brest | Bei der Blockade von Brest
+1814-06 | On the American coast in Chesapeake Bay | An der amerikanischen Küste in der Chesapeake Bay
+
+= dreadnought-1805 l2
+1804..1805 | Collingwood’s flagship off Brest and Cádiz | Collingwoods Flaggschiff vor Brest und Cádiz
+
+= euryalus l3
+1803 | Launched at Buckler’s Hard, Hampshire | Stapellauf in Buckler’s Hard, Hampshire
+1808-06-16 | Her boats destroy two Danish transports in the Great Belt | Ihre Boote zerstören im Großen Belt zwei dänische Transporter
+1813-05 | Off the French coast under Charles Napier | Vor der französischen Küste unter Charles Napier
+1814-08 | On the Potomac, where Alexandria surrenders | Auf dem Potomac, wo sich Alexandria ergibt
+1814-09 | At the attack on Baltimore | Beim Angriff auf Baltimore
+1860 | Sold after years as a convict ship at Plymouth and Gibraltar | Verkauft, nach Jahren als Sträflingsschiff in Plymouth und Gibraltar
+
+= canopus l2
+1798-08-01 | Taken by Nelson at the battle of the Nile as the French Franklin | Als französische Franklin von Nelson in der Schlacht bei Abukir genommen
+
+= donegal l2
+1798 | Taken off Ireland as the French Hoche | Vor Irland als französische Hoche genommen
+1803 | With Nelson in the blockade of Toulon | Mit Nelson bei der Blockade von Toulon
+1804-11-25 | Captures the Spanish frigate Amfitrite | Kapert die spanische Fregatte Amfitrite
+1805 | With Nelson to the West Indies and back in search of the French | Mit Nelson auf der Suche nach den Franzosen nach Westindien und zurück
+1805-10-17 | Sent to Gibraltar for casks and so misses Trafalgar | Wird nach Gibraltar geschickt, um Fässer zu holen, und versäumt so Trafalgar
+1808 | In the blockade of Rochefort | Bei der Blockade von Rochefort
+
+= endymion l3
+1797 | @thames
+1803 | Captures the French corvette Bacchante | Kapert die französische Korvette Bacchante
+1807-01-29 | Takes the British ambassador and merchants away from Constantinople | Bringt den britischen Botschafter und die Kaufleute aus Konstantinopel fort
+
+= beagle-1809 l1
+1804 | @thames
+1813-07 | At the siege of San Sebastián | Bei der Belagerung von San Sebastián
+1814 | Sold for £900 | Für 900 Pfund verkauft
+
+= conflict l2
+1801 | @thames
+1803-11-08 | Captures a French gunboat off Calais | Kapert vor Calais ein französisches Kanonenboot
+1810-11-09 | Founders with all hands in the Bay of Biscay | Geht im Golf von Biskaya mit der ganzen Mannschaft unter
+
+= emerald l2
+1795 | @thames
+
+= insolent l3
+1798 | Taken as the French Arrogante | Als französische Arrogante genommen
+1818 | @sold
+
+= iphigenia l3
+1808 | @launch-at Chatham
+1810-04 | In the blockade of Mauritius | Bei der Blockade von Mauritius
+1810-07-07 | Brings troops to Réunion | Bringt Truppen nach Réunion
+1810-08 | Surrenders to the French at Grand Port, Mauritius | Ergibt sich vor Grand Port, Mauritius, den Franzosen
+1810-12-03 | British again with the fall of Mauritius | Mit dem Fall von Mauritius wieder britisch
+1851 | Broken up after years as a training ship off Greenwich | Abgebrochen, nach Jahren als Schulschiff vor Greenwich
+
+= astraea l1
+1810 | Launched at Northam, Hampshire | Stapellauf in Northam, Hampshire
+1814-01-23 | Fights two French frigates off the Cape Verde Islands | Kämpft vor den Kapverden gegen zwei französische Fregatten
+1851 | Broken up after service as a depot ship at Falmouth | Nach Dienst als Depotschiff in Falmouth abgebrochen
+
+= albion l1
+1802 | @thames
+1803-05-28 | Captures the French frigate Franchise with two other ships | Kapert mit zwei anderen Schiffen die französische Fregatte Franchise
+1806 | Takes the privateer Clarisse in the East Indies | Nimmt in Ostindien den Kaper Clarisse
+1814-05 | Cockburn’s flagship on the American coast | Cockburns Flaggschiff an der amerikanischen Küste
+1816 | At the bombardment of Algiers under Lord Exmouth | Bei der Beschießung von Algier unter Lord Exmouth
+1836 | @scrap Deptford
+
+= cambrian l2
+1797 | Launched at Bursledon, Hampshire | Stapellauf in Bursledon, Hampshire
+1805-06-13 | Her boats take a Spanish privateer off Bermuda | Ihre Boote nehmen vor Bermuda einen spanischen Kaper
+1806 | Barred from American ports | In amerikanischen Häfen nicht mehr zugelassen
+1828-01-31 | Wrecked at Grabusa, Crete, in an attack on pirates | Vor Gramvousa auf Kreta beim Angriff auf Piraten gestrandet
+
+= dartmouth l2
+1813 | @launch-at Dartmouth
+1833..1851 | Quarantine ship at Leith | Quarantäneschiff in Leith
+1854 | @scrap Deptford
+
+= glasgow-1827 l3
+1814 | @thames
+
+= carnarvon l1
+1903 | @launch Beardmore, Glasgow
+1911-07 | In the Menai Strait for the investiture of the Prince of Wales at Caernarfon | In der Menaistraße zur Einsetzung des Prinzen von Wales in Caernarfon
+
+= cornwall l2
+1902 | @launch-at Pembroke
+1911-08-06 | Runs aground off Cape Sable while helping the Canadian Niobe | Läuft vor Kap Sable auf Grund, als sie der kanadischen Niobe hilft
+
+= glasgow-1914 l3
+1910 | @launch Fairfield, Glasgow
+
+= good-hope l3
+1902-11-25 | Leaves Portsmouth with Joseph Chamberlain for South Africa | Verlässt Portsmouth mit Joseph Chamberlain in Richtung Südafrika
+
+= inflexible-1914 l3
+1907 | @launch-at Clydebank
+1909-09 | Carries Sir Edward Seymour to New York | Bringt Sir Edward Seymour nach New York
+
+= invincible-1914 l3
+1907 | @launch Armstrong, Elswick
+
+= ardent-1916 l1
+1912 | @launch Denny, Dumbarton
+
+= barham l1
+1912 | Laid down at Clydebank | In Clydebank auf Kiel gelegt
+
+= bellerophon-1916 l1
+1907 | @launch-at Portsmouth
+
+= black-prince l1
+1904 | @launch-at Blackwall
+
+= cochrane l2
+1905 | @launch-at Govan
+1911-11..1912-02 | Escorts George V to India | Begleitet Georg V. nach Indien
+
+= collingwood l2
+1908 | @launch-at Devonport
+
+= colossus-1916 l2
+1910 | @launch Scott, Greenock
+
+= conqueror-1916 l2
+1911 | @launch-at Dalmuir
+
+= defence-1916 l2
+1907 | @launch-at Pembroke
+
+= dublin l2
+1912 | @launch-at Dalmuir
+
+= duke-of-edinburgh l2
+1904 | @launch-at Pembroke
+
+= falmouth l3
+1910 | @launch-at Dalmuir
+
+= gloucester l3
+1914-08 | Exchanges shots with the German cruiser Breslau between Sicily and the Dardanelles | Schusswechsel mit dem deutschen Kreuzer Breslau zwischen Sizilien und den Dardanellen
+
+= hampshire l3
+1903 | @launch Armstrong, Elswick
+
+= hercules-1916 l3
+1910 | @launch Palmers, Jarrow
+
+= indefatigable-1916 l3
+1909 | @launch-at Devonport
+
+= indomitable l3
+1907 | @launch-at Govan
+1908-07-15 | Takes the Prince of Wales, later George V, to Canada | Bringt den Prinzen von Wales, den späteren Georg V., nach Kanada
+1908-08-03 | Back at Cowes | Zurück in Cowes
+
+= iron-duke l3
+1912 | @launch-at Portsmouth
+
+# American ships
+
+= chesapeake d2
+1799-12-02 | @launch Gosport Navy Yard, Norfolk
+1801-01-01 | Takes the French privateer Jeune Créole | Nimmt den französischen Kaper Jeune Créole
+1802-04-27 | Leaves for the Mediterranean as flagship of the blockade of Tripoli | Fährt als Flaggschiff der Blockade von Tripolis ins Mittelmeer
+1807-06-22 | Fired on by HMS Leopard, which takes four of her men by force | Von der HMS Leopard beschossen, die vier ihrer Leute mit Gewalt holt
+1820 | Sold and broken up in England | In England verkauft und abgebrochen
+
+= essex-1814 d2
+1799-09-30 | @launch Enos Briggs, Salem
+1800-03 | The first American warship round the Cape of Good Hope | Als erstes amerikanisches Kriegsschiff um das Kap der Guten Hoffnung
+1801-07-01 | At Gibraltar, to protect trade against Tripoli | In Gibraltar, um den Handel gegen Tripolis zu schützen
+1805-04-27 | At the attack on Derna | Beim Angriff auf Derna
+1812-08-13 | Captures HMS Alert | Nimmt die HMS Alert
+1813-03-14 | At Valparaíso, to hunt British whalers in the Pacific | In Valparaíso, um im Pazifik britische Walfänger zu jagen
+
+= hornet-1815 d3
+1805-07-28 | @launch William Price, Baltimore
+1805-10-18 | @commission
+1806-03-29 | Leaves for the Mediterranean | Fährt ins Mittelmeer
+1810-11..1811-09 | Rebuilt as a ship with three masts at Washington | In Washington zum Dreimaster umgebaut
+1812-07-09 | Takes the privateer Dolphin | Nimmt den Kaper Dolphin
+1813-02-24 | Sinks HMS Peacock off Guiana | Versenkt vor Guayana die HMS Peacock
+1815-03-23 | Takes HMS Penguin off Tristan da Cunha after peace was made | Nimmt vor Tristan da Cunha die HMS Penguin, als schon Frieden ist
+1821-10-29 | Takes the pirate schooner Moscow off Santo Domingo | Nimmt vor Santo Domingo den Piratenschoner Moscow
+1829-03-04 | Leaves Pensacola and is lost | Verlässt Pensacola und geht verloren
+
+= lawrence d4
+1813-05-24 | @launch-at Erie
+1813-08-04 | Lifted over the sandbar of Erie into deep water | Über die Sandbank von Erie ins tiefe Wasser gehoben
+1815-07 | Sunk in Misery Bay to preserve her | Zum Erhalt in der Misery Bay versenkt
+1836 | Raised again | Wieder gehoben
+
+= saratoga d6
+1814-03-07 | Laid down on Lake Champlain | Am Champlainsee auf Kiel gelegt
+1814-04-11 | @launch
+
+= eagle d2
+1814-08-11 | @launch
+
+= ticonderoga d7
+1814-05-12 | @launch
+1825-07-19 | @sold
+
+= roanoke d6
+1855-12-13 | @launch Norfolk Navy Yard
+1857-05-04 | @commission
+1862-03-20 | Taken in hand to become an ironclad with turrets | Beginn des Umbaus zum Panzerschiff mit Türmen
+1865-06-20 | @paid
+
+= cambridge-1862 d2
+1861-08-29 | @commission
+1865-06-20 | Sold at Philadelphia | In Philadelphia verkauft
+
+= albert-w-grant d1
+1943-05-29 | @launch Charleston Navy Yard
+1943-11-24 | @commission
+1945 | @stars 7
+1946-07-16 | @paid
+
+= anderson d1
+1939-02-04 | @launch Federal Shipbuilding, Kearny
+1939-05-19 | @commission
+1945 | @stars 10
+1946-07-01 | Sunk by the atomic bomb of Test Able at Bikini Atoll | Von der Atombombe des Versuchs Able am Bikini-Atoll versenkt
+
+= astoria d1
+1933-12-16 | @launch Puget Sound Navy Yard
+1934-04-28 | @commission
+1942-08-09 | Sinks after the battle off Savo Island: 65 hits, 238 men killed or missing | Sinkt nach der Schlacht vor Savo: 65 Treffer, 238 Tote und Vermisste
+1945 | @stars 3
+
+= atlanta d1
+1941-09-06 | @launch Federal Shipbuilding, Kearny
+1941-12-24 | @commission
+1942-11-13 | Hit by a torpedo and 49 shells in the night battle off Guadalcanal and scuttled: 172 dead | In der Nachtschlacht vor Guadalcanal von einem Torpedo und 49 Granaten getroffen und selbst versenkt: 172 Tote
+1945 | @stars 5
+
+= beale d1
+1942-08-24 | @launch Bethlehem Steel, Staten Island
+1942-12-23 | @commission
+1945 | @stars 6
+1946-04-11 | @paid
+1951-11-01 | Back in service, now against submarines | Wieder im Dienst, nun gegen U-Boote
+
+= benham d1
+1938-04-16 | @launch Federal Shipbuilding, Kearny
+1939-02-02 | @commission
+1942-11-15 | Abandoned after a torpedo hit in the battle off Guadalcanal and sunk by the USS Gwin | Nach einem Torpedotreffer in der Schlacht vor Guadalcanal aufgegeben und von der USS Gwin versenkt
+1945 | @stars 5
+
+= birmingham-1944 d1
+1942-03-20 | @launch Newport News Shipbuilding
+1943-01-29 | @commission
+1945-08-26 | Joins the Fifth Fleet at Okinawa | Stößt vor Okinawa zur Fünften Flotte
+1945 | @stars 9
+1947-01-02 | @paid
+
+= california d2
+1919-11-20 | @launch Mare Island Navy Yard
+1921-08-10 | @commission
+1945 | @stars 7
+1947-02-14 | @paid
+1959-07-10 | @sold
+
+= columbia d2
+1941-12-17 | @launch New York Shipbuilding, Camden
+1942-07-29 | @commission
+1945 | @stars 10
+1946-11-30 | @paid
+1959-02-18 | @sold
+
+= dennis d2
+1943-12-04 | @launch Brown Shipbuilding, Houston
+1944-03-20 | @commission
+1945 | @stars 4
+1946-05-31 | @paid
+
+= denver d2
+1942-04-04 | @launch New York Shipbuilding, Camden
+1942-10-15 | @commission
+1945 | @stars 11
+1947-02-07 | @paid
+1960-02-29 | @sold
+
+= enterprise d2
+1936-10-03 | @launch Newport News Shipbuilding
+1938-05-12 | @commission
+1945 | @stars 20
+1947-02-17 | @paid
+1958-07-01 | @sold
+
+= essex-1944 d2
+1942-07-31 | @launch Newport News Shipbuilding
+1942-12-31 | @commission
+1945 | @stars 13
+
+= fanshaw-bay d2
+1943-11-01 | @launch Kaiser Shipbuilding, Vancouver, Washington
+1943-12-09 | @commission
+1945 | @stars 5
+1946-08-14 | @paid
+1959-09-26 | @sold
+
+= hornet-1942 d3
+1940-12-14 | @launch Newport News Shipbuilding
+1941-10-20 | @commission
+1942-10-27 | Sinks off the Santa Cruz Islands after bombs, torpedoes and shellfire | Sinkt vor den Santa-Cruz-Inseln nach Bomben, Torpedos und Granaten
+1945 | @stars 4
+
+= iowa d3
+1940-06-27 | @laid
+1942-08-27 | @launch
+1943-02-22 | @commission
+1945 | @stars 9
+1958-02-24 | @paid
+
+= john-c-butler d3
+1943-11-12 | @launch Consolidated Steel, Orange
+1944-03-31 | @commission
+1945 | @stars 5
+1946-06-26 | @paid
+
+= johnston d3
+1942-05-06 | @laid
+1943-03-25 | @launch Seattle Tacoma Shipbuilding, Seattle
+1943-10-27 | @commission
+1944-10-25 | Sinks in the battle off Samar after fighting battleships and cruisers | Sinkt in der Schlacht vor Samar nach dem Kampf gegen Schlachtschiffe und Kreuzer
+1945 | @stars 6
+
+= killen d3
+1943-01-10 | @launch Puget Sound Navy Yard, Bremerton
+1944-05-04 | @commission
+1945 | @stars 2
+1946-07-09 | @paid
+1958 | Target in atomic bomb tests | Versuchsschiff bei Atombombentests
+1963-01 | Struck from the list, to be a target for missiles off Puerto Rico | Gestrichen, um vor Puerto Rico als Ziel für Raketen zu dienen
+
+= langley d4
+1943-05-22 | @launch New York Shipbuilding, Camden
+1943-08-31 | @commission
+1945 | @stars 9
+1947-02-11 | @paid
+1951-01-08 | Lent to France, which names her La Fayette | An Frankreich abgegeben, das sie La Fayette nennt
+1963-03-20 | Returned to the United States and sold for scrap | Zurück an die USA und zum Abbruch verkauft
+
+= lexington d4
+1941-07-15 | @laid
+1942-09-26 | @launch Bethlehem Steel, Quincy
+1943-02-17 | @commission
+1945 | @stars 11
+1967-10-17 | The 200,000th landing on her deck | Die 200.000. Landung auf ihrem Deck
+1969-01-01 | Rated as a training carrier | Als Schulträger geführt
+
+= louisville d4
+1930-09-01 | @launch
+1931-01-15 | @commission
+1945 | @stars 13
+1946-06-17 | @paid
+1959-09-14 | @sold
+
+= maryland d4
+1917-04-24 | @laid
+1920-03-20 | @launch Newport News Shipbuilding
+1921-07-21 | @commission
+1941-12-07 | In Pearl Harbor during the Japanese attack | Beim japanischen Angriff in Pearl Harbor
+1945 | @stars 7
+1947-04-03 | @paid
+
+= mcgowan d4
+1943-06-30 | @laid
+1943-11-14 | @launch Federal Shipbuilding, Kearny
+1943-12-20 | @commission
+1945 | @stars 9
+1960-12-01 | Joins the Spanish Navy as Jorge Juan | Kommt als Jorge Juan zur spanischen Marine
+
+= melvin d4
+1943-07-06 | @laid
+1943-10-17 | @launch Federal Shipbuilding, Kearny
+1943-11-24 | @commission
+1945 | @stars 10
+1954-01-13 | @paid
+
+= minneapolis d4
+1921-06-27 | @laid
+1933-09-06 | @launch Philadelphia Navy Yard
+1934-05-19 | @commission
+1945 | @stars 16
+1947-02-10 | @paid
+1959-08-14 | @sold
+
+= mississippi d4
+1917-01-25 | @launch Newport News Shipbuilding
+1917-12-18 | @commission
+1945 | @stars 8
+1953-01-28 | Fires a Terrier missile off Cape Cod in a test | Schießt vor Cape Cod probeweise eine Terrier-Rakete ab
+1956-09-17 | @paid
+1956-11-28 | @sold
+
+= monaghan d4
+1933-11-21 | @laid
+1935-01-09 | @launch Boston Navy Yard
+1935-04-19 | @commission
+1944-12 | Rolls over in the typhoon that struck the Third Fleet. Only six men survive | Kentert in dem Taifun, der die Dritte Flotte traf. Nur sechs Mann überleben
+1945 | @stars 12
+
+= monssen d4
+1943-06-01 | @laid
+1943-10-30 | @launch Bethlehem Steel, Staten Island, New York
+1944-02-14 | @commission
+1945 | @stars 8
+1963-10-21 | @sold
+
+= morris d4
+1939-06-01 | @launch
+1940-03-05 | @commission
+1945-11-09 | @paid
+1945 | @stars 15
+1947-08-02 | @sold
+
+= new-jersey d5
+1942-12-07 | @launch Philadelphia Naval Shipyard
+1943-05-23 | @commission
+1957-08-21 | @paid
+
+= newcomb d5
+1943-03-19 | @laid
+1943-07-04 | @launch Boston Navy Yard
+1943-11-10 | @commission
+1945-11-20 | @paid
+1945 | @stars 8
+1947-10 | @scrap Mare Island
+
+= northampton d5
+1928-04-12 | @laid
+1929-09-05 | @launch Bethlehem Steel, Quincy
+1930-05-17 | @commission
+1942-11-30 | Lost to torpedoes in the battle off Tassafaronga | In der Schlacht vor Tassafaronga durch Torpedos verloren
+1945 | @stars 6
+
+= pennsylvania d5
+1913-10-27 | @laid
+1915-03-16 | @launch Newport News Shipbuilding
+1916-06-12 | @commission
+
+= pensacola d5
+1926-10-27 | @laid
+1929-04-25 | @launch New York Navy Yard
+1930-02-06 | @commission
+1945 | @stars 13
+1946-08-26 | Taken out of service after the atomic tests at Bikini | Nach den Atomversuchen am Bikini-Atoll außer Dienst gestellt
+1948-11-10 | Her hulk is sunk | Der Rumpf wird versenkt
+
+= phelps d5
+1934-01-02 | @laid
+1935-07-18 | @launch Bethlehem Shipbuilding, Quincy
+1936-02-26 | @commission
+1945-11-06 | @paid
+1945 | @stars 12
+1947-01-28 | Struck from the list and scrapped at Philadelphia | Gestrichen und in Philadelphia verschrottet
+
+= princeton d5
+1942-10-18 | @launch New York Shipbuilding, Camden
+1943-02-25 | @commission
+1944-10-24 | Lost off Luzon after one bomb hit | Nach einem Bombentreffer vor Luzon verloren
+1945 | @stars 9
+
+= raymond d6
+1944-01-08 | @launch Consolidated Steel, Orange, Texas
+1944-04-15 | @commission
+1945 | @stars 5
+1958-09-22 | @paid
+1972-07-01 | @struck
+
+= remey d6
+1943-03-22 | @laid
+1943-07-25 | @launch Bath Iron Works, Bath, Maine
+1943-09-30 | @commission
+1945 | @stars 10
+1963-12-30 | @paid
+
+= richard-p-leary d6
+1943-07-04 | @laid
+1943-10-06 | @launch
+1944-02-23 | @commission
+1945 | @stars 6
+1946-12-10 | @paid
+1959-03-10 | Handed to Japan, whose navy calls her Yugure | An Japan übergeben, dessen Marine sie Yūgure nennt
+
+= russell-1942 d6
+1937-12-20 | @laid
+1938-12-08 | @launch Newport News Shipbuilding
+1939-11-03 | @commission
+1945-11-15 | @paid
+1945 | @stars 16
+1947-09 | @sold
+
+= samuel-b-roberts d6
+1943-12-06 | @laid
+1944-01-20 | @launch Brown Shipbuilding, Houston
+1944-04-28 | @commission
+1944-10-25 | Sinks in the battle off Samar. 120 survivors drift on three rafts for 50 hours | Sinkt in der Schlacht vor Samar. 120 Überlebende treiben 50 Stunden an drei Flößen
+1945 | @stars 1
+
+= tennessee d7
+1917-05-14 | @laid
+1919-04-30 | @launch
+1920-06-03 | @commission
+1920-10-30 | A generator blows up at New York | In New York explodiert ein Generator
+
+= vincennes-1942 d8
+1934-01-02 | @laid
+1936-05-21 | @launch Bethlehem Shipbuilding, Quincy
+1937-02-24 | @commission
+1942-08-09 | Sinks off Savo Island at about 2.50 in the night | Sinkt vor Savo gegen 2.50 Uhr in der Nacht
+1945 | @stars 2
+
+# Japanese ships after their battles
+
+= haguro janac
+1945-05-16 | Sunk by British destroyers in the Strait of Malacca | In der Straße von Malakka von britischen Zerstörern versenkt
+
+= haruna janac
+1945-07-28 | Sunk near Kure by American carrier aircraft | Bei Kure von amerikanischen Trägerflugzeugen versenkt
+
+= ise janac
+1945-07-28 | Sunk near Kure by American carrier aircraft | Bei Kure von amerikanischen Trägerflugzeugen versenkt
+
+= oyodo janac
+1945-07-28 | Sunk near Kure by American carrier aircraft | Bei Kure von amerikanischen Trägerflugzeugen versenkt
+
+= tone janac
+1945-07-24 | Sunk near Kure by American carrier aircraft | Bei Kure von amerikanischen Trägerflugzeugen versenkt
+
+= yamato janac
+1945-04-07 | Sunk by American carrier aircraft on the way to Okinawa | Auf dem Weg nach Okinawa von amerikanischen Trägerflugzeugen versenkt
+
+= yahagi janac
+1945-04-07 | Sunk by American carrier aircraft beside the Yamato | Neben der Yamato von amerikanischen Trägerflugzeugen versenkt
+
+= hamakaze janac
+1945-04-07 | Sunk by American carrier aircraft beside the Yamato | Neben der Yamato von amerikanischen Trägerflugzeugen versenkt
+
+= isokaze janac
+1945-04-07 | Lost with the Yamato in the attack of American carrier aircraft | Beim Angriff amerikanischer Trägerflugzeuge mit der Yamato verloren
+
+= kumano janac
+1944-11-25 | Sunk by American carrier aircraft off Luzon | Vor Luzon von amerikanischen Trägerflugzeugen versenkt
+
+= kongo janac
+1944-11-21 | Sunk by an American submarine north of Taiwan | Nördlich von Taiwan von einem amerikanischen U-Boot versenkt
+
+= urakaze janac
+1944-11-21 | Sunk by an American submarine beside the Kongō | Neben der Kongō von einem amerikanischen U-Boot versenkt
+
+= nagara janac
+1944-08-07 | Sunk by an American submarine south of Kyushu | Südlich von Kyūshū von einem amerikanischen U-Boot versenkt
+
+= tanikaze janac
+1944-06-09 | Sunk by an American submarine off Borneo | Vor Borneo von einem amerikanischen U-Boot versenkt
+
+= isuzu janac
+1945-04-07 | Sunk by American submarines among the islands of Indonesia | Von amerikanischen U-Booten zwischen den Inseln Indonesiens versenkt
+
+= maikaze janac
+1944-02-17 | Sunk by American warships off Truk | Vor Truk von amerikanischen Kriegsschiffen versenkt
+
+= arashi janac
+1943-08-06 | Sunk by American destroyers in the Solomon Islands | Bei den Salomonen von amerikanischen Zerstörern versenkt
+
+= hagikaze janac
+1943-08-06 | Sunk by American destroyers in the Solomon Islands | Bei den Salomonen von amerikanischen Zerstörern versenkt
+
+= shimakaze janac
+1944-11-11 | Sunk by American carrier aircraft in Ormoc Bay, Leyte | In der Ormoc-Bucht vor Leyte von amerikanischen Trägerflugzeugen versenkt
+
+= wakatsuki janac
+1944-11-11 | Sunk by American carrier aircraft in Ormoc Bay, Leyte | In der Ormoc-Bucht vor Leyte von amerikanischen Trägerflugzeugen versenkt
+
+= shimotsuki janac
+1944-11-25 | Sunk by an American submarine | Von einem amerikanischen U-Boot versenkt
+
+= kiyoshimo janac
+1944-12-26 | Sunk by American forces off Mindoro | Vor Mindoro von amerikanischen Kräften versenkt
+
+@ch https://archive.org/details/bim_eighteenth-century_an-history-of-marine-arc_charnock-john-author-o_1802_3 John Charnock, An History of Marine Architecture, vol. 3 (1802)
+@c3 https://archive.org/details/royalnavyhistory03clowuoft William Laird Clowes, The Royal Navy, vol. 3 (1898)
+@c4 https://archive.org/details/royalnavyhistory04clowuoft William Laird Clowes, The Royal Navy, vol. 4 (1899)
+@c5 https://archive.org/details/royalnavyhistory05clowuoft William Laird Clowes, The Royal Navy, vol. 5 (1900)
+@j1 https://archive.org/details/navalhistoryofgr01jameuoft William James, The Naval History of Great Britain, vol. 1
+@j2 https://archive.org/details/navalhistoryofgr02jameuoft William James, The Naval History of Great Britain, vol. 2
+@j3 https://archive.org/details/navalhistoryofgr03jameuoft William James, The Naval History of Great Britain, vol. 3
+@j4 https://archive.org/details/navalhistoryofgr04jameuoft William James, The Naval History of Great Britain, vol. 4
+@j5 https://archive.org/details/navalhistoryofgr05jameuoft William James, The Naval History of Great Britain, vol. 5
+
+# British ships under sail, 1757 to 1827
+= burford ch
+1757 | @built-at Chatham
+= chichester ch
+1753 | @built-at Portsmouth
+= dunkirk ch
+1754 | @built-at Woolwich
+= magnanime-1759 j1
+1748 | Taken from the French | Den Franzosen abgenommen
+= montagu-1759 ch
+1757 | @built-at Sheerness
+= namur-1759 ch
+1756 | @built-at Chatham
+= resolution-1759 ch
+1758 | @built-at Northam
+= revenge-1759 ch
+1742 | @built-at Deptford
+= royal-george-1759 ch
+1756 | @built-at Woolwich
+= swiftsure-1759 ch
+1750 | @built-at Deptford
+= ajax-1781 ch
+1767 | @built-at Portsmouth
+= centaur-1781 ch
+1759 | Taken from the French by Boscawen’s fleet | Den Franzosen durch Boscawens Flotte abgenommen
+= invincible-1781 ch
+1765 | @thames
+1801-03-16 | Wrecked on Hammond’s Knoll off Norfolk on the way to the Baltic fleet. About 400 people drown | Strandet auf dem Weg zur Ostseeflotte auf der Sandbank Hammond’s Knoll vor Norfolk. Etwa 400 Menschen ertrinken | c4
+= london ch
+1766 | @built-at Chatham
+= royal-oak-1781 ch
+1769 | @built-at Plymouth
+= shrewsbury ch
+1758 | @thames
+= bellerophon-1794 ch
+1786 | @built-at Rochester
+= brunswick ch
+1790 | @built-at Deptford
+= leviathan ch
+1790 | @built-at Chatham
+= marlborough-1794 c4
+1800-11-04 | Wrecked near Belle Île. The crew is saved | Strandet bei der Belle Île. Die Besatzung wird gerettet
+= queen-charlotte-1794 c4
+1800-03-17 | Burns by accident off Leghorn. Nearly all on board die | Verbrennt durch ein Unglück vor Livorno. Fast alle an Bord sterben
+= royal-george-1794 ch
+1788 | @built-at Chatham
+= royal-sovereign-1794 ch
+1787 | @built-at Plymouth
+= russell-1794 ch
+1764 | @thames
+= valiant-1794 ch
+1759 | @built-at Chatham
+= blenheim ch
+1761 | @built-at Chatham
+1807-02 | Founders in the Indian Ocean with Rear Admiral Troubridge and everyone on board | Geht mit Konteradmiral Troubridge und allen an Bord im Indischen Ozean unter | c5
+= bombay-castle-1795 c4
+1796-12-21 | Wrecked in the mouth of the Tagus | Strandet in der Mündung des Tejo
+= captain-1795 ch
+1787 | @thames
+1813-03-22 | Burns by accident at Plymouth, no longer in service | Verbrennt durch ein Unglück in Plymouth, nicht mehr im Dienst | c5
+= courageux-1795 ch
+1761 | Taken from the French by the Bellona | Den Franzosen durch die Bellona abgenommen
+1796-12-19 | Wrecked below the Moroccan side of the Strait of Gibraltar | Strandet an der marokkanischen Seite der Straße von Gibraltar | c4
+= fortitude ch
+1780 | @thames
+= inconstant-1795 c4
+1796-04-20 | Takes the French corvette Unité in the harbour of Bona | Nimmt die französische Korvette Unité im Hafen von Bona
+= lowestoft c4
+1795-06-24 | Takes the French frigate Minerve together with the Dido | Nimmt mit der Dido die französische Fregatte Minerve
+= nymphe c4
+1793-06-18 | Takes the French frigate Cléopâtre off Start Point | Nimmt die französische Fregatte Cléopâtre vor Start Point
+1797-03-09 | Takes the frigate Résistance and a corvette off Brest, together with the San Fiorenzo | Nimmt mit der San Fiorenzo vor Brest die Fregatte Résistance und eine Korvette
+1810-12-18 | Wrecked at the Firth of Forth in the same night as the Pallas | Strandet am Firth of Forth in derselben Nacht wie die Pallas | c5
+= pallas-1795 c4
+1798-04-04 | Wrecked on Mount Batten Point at Plymouth | Strandet am Mount Batten Point bei Plymouth
+= pallas-1809 c5
+1810-12-18 | Wrecked at the Firth of Forth in the same night as the Nymphe | Strandet am Firth of Forth in derselben Nacht wie die Nymphe
+= phaeton-1794 c4
+1793-11-27 | Takes the French corvette Blonde off Ushant together with the Latona | Nimmt mit der Latona vor Ushant die französische Korvette Blonde
+1796-03-10 | Takes the French corvette Bonne Citoyenne off Cape Finisterre | Nimmt die französische Korvette Bonne Citoyenne vor Kap Finisterre
+= latona c4
+1793-11-27 | Takes the French corvette Blonde off Ushant together with the Phaeton | Nimmt mit der Phaeton vor Ushant die französische Korvette Blonde
+= sans-pareil-1795 c4
+1794-06-01 | Taken from the French by Lord Howe’s fleet | Den Franzosen durch Lord Howes Flotte abgenommen
+= triumph-1795 ch
+1764 | @built-at Woolwich
+= st-george-1795 c5
+1811-12-24 | Wrecked on the coast of Jutland on the way home from the Baltic. Nearly all on board die | Strandet auf der Heimfahrt aus der Ostsee an der Küste Jütlands. Fast alle an Bord sterben
+= adamant ch
+1779 | Built on the Medway | Am Medway gebaut
+= beaulieu c4
+1796-03 | Takes the French storeship Marsouin in the West Indies | Nimmt in Westindien das französische Transportschiff Marsouin
+= bonne-citoyenne c4
+1796-03-10 | Taken from the French by the Phaeton off Cape Finisterre | Den Franzosen durch die Phaeton vor Kap Finisterre abgenommen
+= lancaster ch
+1797 | @thames
+= lively c4
+1795-03-13 | Takes the French corvette Tourterelle off Ushant | Nimmt vor Ushant die französische Korvette Tourterelle
+1798-04-12 | Wrecked near Rota off Cadiz | Strandet bei Rota vor Cádiz
+= minerve-1797 c4
+1795-06-24 | Taken from the French by the Lowestoffe and the Dido | Den Franzosen durch die Lowestoffe und die Dido abgenommen
+1803-07 | Runs aground near Cherbourg and is taken by the French | Läuft bei Cherbourg auf Grund und wird von den Franzosen genommen | c5
+= niger c4
+1796 | Her boats burn the French lugger Écureuil off Penmarch | Ihre Boote verbrennen vor Penmarch den französischen Logger Écureuil
+= venerable ch
+1784 | @built
+1804-11-24 | Wrecked off Roundham Head in Torbay | Strandet vor Roundham Head in der Torbay | c5
+= alexander ch
+1778 | @built-at Deptford
+1794-11-06 | Taken by a French squadron | Von einem französischen Geschwader genommen | c4
+1795-06-23 | Retaken by Lord Bridport’s fleet off Lorient | Durch Lord Bridports Flotte vor Lorient zurückgewonnen | c4
+= amelia c4
+1796-06-13 | Taken from the French as the Proserpine by the Dryad off Cape Clear and renamed | Als Proserpine vor Cape Clear durch die Dryad den Franzosen abgenommen und umbenannt
+= anson c4
+1797-12-30 | Retakes the corvette Daphne in the Bay of Biscay | Gewinnt in der Biskaya die Korvette Daphne zurück
+1798-10-18 | Takes the French frigate Loire together with the Kangaroo | Nimmt mit der Kangaroo die französische Fregatte Loire
+1807-12-29 | Wrecked off Mount’s Bay in Cornwall. Captain Lydiard dies | Strandet vor der Mount’s Bay in Cornwall. Kapitän Lydiard stirbt | c5
+= canada-1798 ch
+1765 | @built-at Woolwich
+= ethalion c4
+1799-10-17 | Takes the Spanish frigate Thetis with a load of silver | Nimmt die spanische Fregatte Thetis mit einer Ladung Silber
+1799-12-25 | Wrecked off Penmarch in Brittany. The crew is saved | Strandet vor Penmarch in der Bretagne. Die Besatzung wird gerettet
+= foudroyant-1798 c4
+1800-03-30 | Takes the Guillaume Tell off Malta together with the Lion and the Penelope | Nimmt vor Malta mit der Lion und der Penelope die Guillaume Tell
+= leander c4
+1798-08-18 | Taken by the French 74-gun ship Généreux | Von dem französischen 74-Kanonen-Schiff Généreux genommen
+1799-03-03 | Retaken at Corfu by Russians and Turks and given back to Britain | Auf Korfu von Russen und Türken zurückgewonnen und an Großbritannien zurückgegeben
+= magnanime-1798 c4
+1798-08-24 | Takes the French frigate Décade off Cape Finisterre together with the Naiad | Nimmt mit der Naiad vor Kap Finisterre die französische Fregatte Décade
+= melampus c4
+1796-11-13 | Takes the French corvette Etna | Nimmt die französische Korvette Etna
+1798-10-13 | Takes the French frigate Résolue off Ireland | Nimmt vor Irland die französische Fregatte Résolue
+= minotaur-1798 ch
+1793 | @built-at Woolwich
+1810-12-22 | Wrecked on the Haak Sand off Texel. About 360 of the crew die | Strandet auf der Haaks-Bank vor Texel. Etwa 360 Mann sterben | c5
+= swiftsure-1798 ch
+1787 | @thames
+1801-06-24 | Taken by Admiral Ganteaume’s squadron off the coast of Africa | Von Admiral Ganteaumes Geschwader vor der Küste Afrikas genommen | c4
+1805-10-21 | Fights on the French side at Trafalgar and is retaken there | Kämpft bei Trafalgar auf französischer Seite und wird dort zurückgewonnen | j3
+= vanguard-1798 ch
+1787 | @built-at Deptford
+= lion-1800 c4
+1798-07-15 | Fights four Spanish frigates off Cartagena and takes the Santa Dorotea | Kämpft vor Cartagena gegen vier spanische Fregatten und nimmt die Santa Dorotea | j2
+1800-03-30 | Takes the Guillaume Tell off Malta together with the Foudroyant and the Penelope | Nimmt vor Malta mit der Foudroyant und der Penelope die Guillaume Tell
+= minorca c4
+1799-06-18 | Taken from the French as the Alerte and renamed | Als Alerte den Franzosen abgenommen und umbenannt
+= northumberland-1800 c4
+1800-08-24 | Takes the frigate Diane off Malta together with the Généreux and the Success | Nimmt mit der Généreux und der Success vor Malta die Fregatte Diane
+1812-05-22 | Destroys the French frigates Arienne and Andromaque off Lorient | Zerstört vor Lorient die französischen Fregatten Arienne und Andromaque | j5
+= penelope c4
+1800-03-30 | Follows the Guillaume Tell through the night off Malta until the ships of the line come up and take her | Verfolgt vor Malta die Guillaume Tell durch die Nacht, bis die Linienschiffe aufschließen und sie nehmen
+1815-05-01 | Wrecked on the coast of Canada while a troopship | Strandet als Truppentransporter an der Küste Kanadas | c5
+= success c4
+1801-02-13 | Taken by Admiral Ganteaume’s squadron in the Mediterranean | Von Admiral Ganteaumes Geschwader im Mittelmeer genommen
+1801-09-02 | Retaken off Vado in Italy | Vor Vado in Italien zurückgewonnen
+= alcmene c4
+1799-10-17 | Takes the Spanish frigate Santa Brígida together with the Naiad and the Triton | Nimmt mit der Naiad und der Triton die spanische Fregatte Santa Brígida
+1809-04-29 | Wrecked off Nantes | Strandet vor Nantes | c5
+= arrow c4
+1805-02-04 | Taken by the French frigates Hortense and Incorruptible in the Mediterranean while guarding a convoy | Beim Schutz eines Geleitzugs im Mittelmeer von den französischen Fregatten Hortense und Incorruptible genommen | c5
+= bellona-1801 ch
+1760 | @built-at Chatham
+1761 | Takes the French ship Courageux | Nimmt das französische Schiff Courageux
+= desiree c4
+1800-07-08 | Taken from the French in the roads of Dunkirk by the sloop Dart | Den Franzosen auf der Reede von Dünkirchen durch die Sloop Dart abgenommen
+= elephant-1801 ch
+1786 | @built-at Bursledon
+= explosion c5
+1807-09-10 | Wrecked near Heligoland | Strandet bei Helgoland
+= pompee c4
+1793-08-29 | Taken over from the French at Toulon by Lord Hood | In Toulon von Lord Hood den Franzosen abgenommen
+= spencer ch
+1800 | Built at Buckler’s Hard | In Buckler’s Hard gebaut
+= thames c4
+1793-10-24 | Taken by French frigates on the way to Gibraltar | Auf dem Weg nach Gibraltar von französischen Fregatten genommen
+1796-06-08 | Retaken by the Santa Margarita off Ireland | Vor Irland durch die Santa Margarita zurückgewonnen
+= warrior-1801 ch
+1781 | @built-at Portsmouth
+= ajax-1805 j4
+1807-02-14 | Burns by accident in the Mediterranean | Verbrennt durch ein Unglück im Mittelmeer | c5
+= belleisle c4
+1795-06-23 | Taken from the French as the Formidable by Lord Bridport’s fleet off Groix and renamed | Als Formidable durch Lord Bridports Flotte vor Groix den Franzosen abgenommen und umbenannt
+= courageux-1805 ch
+1800 | @built-at Deptford
+= egyptienne c4
+1801-09 | Taken over from the French when Alexandria surrendered | Bei der Übergabe von Alexandria den Franzosen abgenommen
+= hero-1805 c5
+1811-12-24 | Wrecked on the Haak Sand off Texel. The crew is lost | Strandet auf der Haaks-Bank vor Texel. Die Besatzung kommt um
+= malta c4
+1800-03-30 | Taken from the French as the Guillaume Tell off Malta and renamed | Als Guillaume Tell vor Malta den Franzosen abgenommen und umbenannt
+= naiad c4
+1798-08-24 | Takes the French frigate Décade off Cape Finisterre together with the Magnanime | Nimmt mit der Magnanime vor Kap Finisterre die französische Fregatte Décade
+1799-10-17 | Takes the Spanish frigate Santa Brígida together with the Alcmene and the Triton | Nimmt mit der Alcmene und der Triton die spanische Fregatte Santa Brígida
+= phoebe c4
+1797-12-22 | Takes the French frigate Néréide off the Isles of Scilly | Nimmt vor den Scilly-Inseln die französische Fregatte Néréide
+1801-02-19 | Takes the French frigate Africaine in the Mediterranean | Nimmt im Mittelmeer die französische Fregatte Africaine
+= revolutionnaire c4
+1794-10-21 | Taken from the French by Pellew’s squadron off Brest | Den Franzosen durch Pellews Geschwader vor Brest abgenommen
+= santa-margarita c4
+1779-11-11 | Taken from the Spaniards by the Tartar off Cape Finisterre | Den Spaniern durch die Tartar vor Kap Finisterre abgenommen
+1796-06-08 | Retakes the Thames off Ireland | Gewinnt vor Irland die Thames zurück
+= sirius c4
+1810-08-25 | Lies aground at Grand Port on Mauritius and is destroyed by her own crew | Liegt bei Grand Port auf Mauritius fest und wird von der eigenen Mannschaft zerstört | c5
+= spartiate-1805 c4
+1798-08-01 | Taken from the French at the Battle of the Nile | In der Seeschlacht bei Abukir den Franzosen abgenommen
+= tonnant-1805 c4
+1798-08-02 | Taken from the French at the Battle of the Nile | In der Seeschlacht bei Abukir den Franzosen abgenommen
+= magicienne c5
+1810-08-24 | Lies aground at Grand Port on Mauritius and is burnt by her own crew | Liegt bei Grand Port auf Mauritius fest und wird von der eigenen Mannschaft verbrannt
+= nereide-1810 c4
+1797-12-22 | Taken from the French by the Phoebe off the Isles of Scilly | Den Franzosen durch die Phoebe vor den Scilly-Inseln abgenommen
+1810-08-23 | Taken by the French at Grand Port on Mauritius | Bei Grand Port auf Mauritius von den Franzosen genommen | c5
+= implacable c5
+1805-11-04 | Taken from the French as the Duguay-Trouin and renamed | Als Duguay-Trouin den Franzosen abgenommen und umbenannt
+1900 | Still afloat at Devonport as part of a training school for boys | Liegt noch als Teil einer Schule für Schiffsjungen in Devonport
+= imperieuse c5
+1804-10-05 | Taken from the Spaniards as the Medea off Cape Santa María and renamed | Als Medea vor dem Kap Santa María den Spaniern abgenommen und umbenannt
+= foxhound c5
+1809-08-31 | Founders in the Atlantic with the whole crew | Geht im Atlantik mit der ganzen Besatzung unter
+= guerriere-1812 j4
+1806-07-19 | Taken from the French by the Blanche off the Faroe Islands | Den Franzosen durch die Blanche vor den Färöern abgenommen
+= java j5
+1811 | Taken from the French as the Renommée off Madagascar and renamed | Als Renommée vor Madagaskar den Franzosen abgenommen und umbenannt
+1812-08-17 | Put into service at Portsmouth to take the new governor to Bombay | In Portsmouth in Dienst gestellt, um den neuen Gouverneur nach Bombay zu bringen
+= southampton-1797 c4
+1796-06-09 | Takes the French corvette Utile from under the guns of Hyères | Holt die französische Korvette Utile unter den Kanonen von Hyères heraus
+1796-12-02 | Takes the Spanish brig Corso off Monaco | Nimmt vor Monaco die spanische Brigg Corso
+1812-11-27 | Wrecked off Conception Island in the Bahamas | Strandet vor Conception Island in den Bahamas | c5

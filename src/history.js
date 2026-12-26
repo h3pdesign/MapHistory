@@ -2,6 +2,7 @@ import {areaGroups,areas,closest,covering,maps,related} from './maps.js'
 import {placeCard} from './placeCard.js'
 import {inventionGallery} from './inventionGallery.js'
 import {platesOf} from './plates.js'
+import {detailsOf} from './details.js'
 import {routeCard,spanText} from './routeCard.js'
 import {withParts,yearShown} from './plans.js'
 import {cityStages} from './cityStages.js'
@@ -10,11 +11,12 @@ import {shipControls} from './shipSize.js'
 import {voyageOf} from './voyages.js'
 import {stagesOf} from './stages.js'
 import {townCard,townLine,townRecord,townUnder} from './townCard.js'
-import {createElement,Swords,Anchor,Amphora,Landmark,Leaf,Lightbulb,LayoutGrid,Star,UserRound,Palette,Compass,Crown,DraftingCompass,Route,ArrowRight,Play,Pause,Rotate3d,ChevronLeft,ChevronRight,TrainTrack,ScrollText,X} from 'lucide'
+import {createElement,Swords,Anchor,Amphora,Landmark,Leaf,Lightbulb,LayoutGrid,Star,UserRound,Palette,Compass,Crown,DraftingCompass,Route,ArrowRight,Play,Pause,Rotate3d,ChevronLeft,ChevronRight,TrainTrack,ScrollText,Rocket,Moon as MoonIcon,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {begin,vectors} from './vectorMap.js'
 import {tints as faithTones,keys as faithNames,yearOf as faithYear} from './confessions.js'
 import {iceSwitch,polar} from './ice.js'
+import {skyMoon} from './skyMoon.js'
 import {download} from './export.js'
 import {battleOf} from './battles/index.js'
 import {openLink} from './links.js'
@@ -137,7 +139,9 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   for(const [id,icon] of [['eraPrev',ChevronLeft],['eraNext',ChevronRight],['clearRoutes',X],['hideEvent',X]])q(id).append(createElement(icon))
   const lanes=q('eraLanes'),overview=q('eraOverview')
   const frost=iceSwitch(()=>draw())
-  q('mapLayers').after(frost.label,frost.key)
+  const moon=skyMoon(map)
+  moon.onchange(()=>draw())
+  q('mapLayers').after(moon.label,moon.note,frost.label,frost.key)
   panel.querySelector('.linkTrips').after(shipControls())
   const pages=tabs(panel,()=>t('Contents of the panel','Inhalt der Leiste'),()=>[['theme',t('Theme','Thema')],['layers',t('Layers','Ebenen')],['places',t('Places','Orte')],['events',t('Events','Ereignisse')]])
   let range=null,preset=false,scope=[],rows=[],ranked=[],labelled=[],placeCount=0,selected=null,listed=null,version=0,playing,visible=false,routeCount=0,group=[],page=0,trail=null,topic='',routed=null,tags=[]
@@ -330,7 +334,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     smallTowns.nextElementSibling.textContent=t('Small towns','Kleine Orte')
     protestants.nextElementSibling.textContent=t('Protestant','Protestantisch')
     catholics.nextElementSibling.textContent=t('Catholic','Katholisch')
-    offerFaiths();offerIce()
+    offerFaiths();offerIce();offerMoon()
     inventions.nextElementSibling.textContent=t('Inventions','Erfindungen')
     arts.nextElementSibling.textContent=t('Art and music','Kunst und Musik')
     sagas.nextElementSibling.textContent=t('Told in sagas','Aus den Sagas')
@@ -608,6 +612,18 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     links.append(open)
     p.before(links)
   }
+  // The flight of a Moon mission, satellite or Mercury capsule in 3D.
+  async function moonFlight(section,p,row){
+    const {missions}=await (await fetch('./moon/missions.json')).json(),m=missions.find(m=>m.e[0]===row[0]&&m.e[1]===row[9])
+    if(!m||!section.isConnected)return
+    const links=Object.assign(make('div'),{className:'battleLinks'})
+    for(const [icon,text,end] of [[Rocket,t('Watch the flight','Flug ansehen'),'&fly'],...m.at?[[MoonIcon,t('Landing site','Landeplatz'),'']]:[]]){
+      const a=Object.assign(make('a'),{href:'#moon?mission='+m.id+end})
+      a.append(createElement(icon),text)
+      links.append(a)
+    }
+    p.before(links)
+  }
   // follow opens an event that belongs to this one.
   async function note(section,row,follow=visit){
     section.innerHTML='<small></small><h2></h2><p></p><div class="tripLinks" hidden><button class="followRoute" hidden></button><a class="openRoute" hidden></a></div><a target="_blank" rel="noopener" hidden></a>'
@@ -647,13 +663,20 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       a.hidden=false
       a.href=url
       a.textContent=(source?source+' · ':'')+new URL(url).hostname.replace(/^www\./,'')+' ↗︎'
-      const plates=picture?await platesOf(row[0],row[9]):[]
+      const [plates,details]=picture?await Promise.all([platesOf(row[0],row[9]),detailsOf(row[0],row[9])]):[[],[]]
       if(!section.isConnected)return
       // The original says more than the simplified drawing. It stands below the text, as it needs an explanation.
       if(plates.length)p.after(...plates)
       else if(picture)p.before(drawing(picture,row))
+      a.before(...details.map((text,i)=>{
+        const box=make('div')
+        box.className='inventionMore'
+        box.append(make('strong',i?t('What followed','Was daraus wurde'):t('How it works','So funktioniert es')),make('p',t(...text)))
+        return box
+      }))
       if(row[2].includes(ART))artworks(section,row)
       if(/[ŧđř]/.test(row[2])&&!section.closest('.specialPage'))original(section,p,row)
+      if(row[2].includes('ŏ'))moonFlight(section,p,row)
       if(row[2].includes('ŝ'))inventors(section,row)
       if(picture||ties||row[2].includes(ART))connections(section,row,ties,follow)
       families(section,row)
@@ -795,7 +818,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   function heading(){
     q('familyTrees').hidden=!rulingYear()
     q('eraReset').disabled=!range
-    offerRails();offerFaiths();offerIce();offerLayers()
+    offerRails();offerFaiths();offerIce();offerMoon();offerLayers()
     introduce()
     dock.querySelector('strong').textContent=scope.length?[...new Set(span())].map(fmt).join(' – '):'—'
     count.textContent=rows.length+t(' events · ',' Ereignisse · ')+placeCount+t(' places',' Orte')
@@ -1204,6 +1227,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     }))
   }
   // The ice of the poles, for the themes that reach so far north or south.
+  const offerMoon=()=>moon.show(scope.length?span():null,area.value==='ŏ')
   const offerIce=()=>frost.show(scope.length&&(area.value==='A'||polar(maps.find(m=>m.area?.id===area.value)))?span():null)
   // The rows of the layers. A key stands there only while its layer is on and has something to show in the visible years.
   let layers=null
@@ -1279,6 +1303,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     step()
   }
   q('familyTrees').onclick=()=>{stop();openLink('#genealogy?year='+rulingYear()+'&area='+encodeURIComponent(area.value))}
+  const closeOrders=()=>el.querySelector('.ordersOverview[open]')?.close()
   let gallery
   // Wall of inventions, inventors, fairs or specials. key opens the page of one inventor or machine, or names a special.
   async function openGallery(id,key){
@@ -1331,9 +1356,10 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   // The theme, years, search and open card for the way back. The map itself is up to src/atlas.js.
   function bookmark(){
     const boxes=[major,inventions,arts,sagas].map(box=>[box,box.checked]),words=search.value,own=topic,years=kept||{range,preset},card={selected,group,listed,routed}
-    const id=entered,plan=stages.plan,stage=stages.stage,wall=gallery?.place()
+    const id=entered,plan=stages.plan,stage=stages.stage,wall=gallery?.place()||el.querySelector('.ordersOverview[open]')?.place()
     return async()=>{
       gallery?.close()
+      closeOrders()
       area.value=id
       search.value=words
       topic=own
@@ -1352,6 +1378,6 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   }
   return {render,bookmark,openYears,openEvent,openGallery,offerDays,setMap,playDays:days.open,
     // The buttons of another map follow, and what this one played ends.
-    renewDays(){playable.clear();days.close()},offerStages,limitStages:stages.limit,home,years:span,showRoutes,showRoads,noRoutes:()=>!allRoutes.checked,noRoads:()=>!allRoads.checked,europeRoads:()=>europeRoads.checked,rails:()=>allRails.checked,ice:frost.years,faiths:()=>({protestant:protestants.checked,catholic:catholics.checked}),noSmall:()=>!smallTowns.checked,noSagas,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
-    setYears,only,open(){visible=true;if(scope.length){home();filter()}else enter()},close(){stop();halt();gallery?.close();visible=false;awaited=null;stages.close();days.close();offerStages(null);version++;closeCard()}}
+    renewDays(){playable.clear();days.close()},offerStages,limitStages:stages.limit,home,years:span,showRoutes,showRoads,noRoutes:()=>!allRoutes.checked,noRoads:()=>!allRoads.checked,europeRoads:()=>europeRoads.checked,rails:()=>allRails.checked,ice:frost.years,moon,faiths:()=>({protestant:protestants.checked,catholic:catholics.checked}),noSmall:()=>!smallTowns.checked,noSagas,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
+    setYears,only,open(){visible=true;if(scope.length){home();filter()}else enter()},close(){stop();halt();gallery?.close();closeOrders();visible=false;awaited=null;stages.close();days.close();offerStages(null);version++;closeCard()}}
 }

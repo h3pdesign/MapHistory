@@ -1,5 +1,5 @@
 // Package the TV viewer's offline layers from the same sources as the web app.
-import {mkdir,readdir,readFile,writeFile,copyFile} from 'node:fs/promises'
+import {mkdir,readdir,readFile,writeFile,copyFile,rename,rm} from 'node:fs/promises'
 import {regions,studyRegions} from '../src/regions.js'
 import {category,colors,period,periods,shapes as pictograms,sitePeriod} from '../src/symbols.js'
 import {readDEM,readDetail} from '../src/geo.js'
@@ -21,7 +21,12 @@ import {specials as shipSpecials} from '../src/shipSpecials.js'
 import * as sheets from '../src/resolution/draw.js'
 import {check,fx,recorded,spars} from '../src/resolution/plan.js'
 import * as resolution from '../src/resolution/texts.js'
+import {ateliers} from '../src/ateliers/index.js'
+import {groups as families} from '../src/ordersMap.js'
+import {orderColours} from '../src/orderColours.js'
+import {habit} from '../src/habits.js'
 
+const run=promisify(execFile)
 const out=process.argv[2]
 if(!out)throw Error('Missing TV resources directory')
 await mkdir(out,{recursive:true})
@@ -218,7 +223,12 @@ const known=new Map(rows.map((r,i)=>[r[0]+r[9],i+1])),browse=await load('public/
 {
   const source=await readFile('src/shipRegister.js','utf8'),names=source.match(/^const periods=\[[\s\S]*?(?=^export const known)/m)
   if(!names)throw Error('Names of the ships register not found as expected')
-  const {periods,kinds,countries}=Function(names[0]+'return {periods,kinds,countries}')(),{ships,battles:sources}=await load('public/ships/details.json')
+  const {periods,kinds,countries}=Function(names[0]+'return {periods,kinds,countries}')(),{ships,battles:sources}=await load('public/ships/details.json'),past=await load('public/ships/history.json')
+  // A date such as 1805, 1805-10, 1805-10-21, or two of them with .. between, as dateText() there writes it.
+  const dated=(date,de)=>date.split('..').map(part=>{
+    const [y,m,d]=part.split('-')
+    return m?new Intl.DateTimeFormat(de?'de':'en-GB',{year:'numeric',month:'short',...d&&{day:'numeric'},timeZone:'UTC'}).format(new Date(Date.UTC(y,m-1,d||1))):y
+  }).join(' – ')
   const both=run=>[0,1].map(run),{voyages}=await load(out+'/atlas.json'),
     // The event whose card plays the days of a ship.
     hourly=year=>{const words=new RegExp(voyages.find(v=>v.year===year)?.words||'^$');return rows.findIndex(r=>r[0]===year&&words.test(r[9]))+1},number=(n,de)=>n.toLocaleString(de?'de':'en'),metres=(n,de)=>number(Math.round(n*10)/10,de),pair=v=>v||undefined
@@ -234,7 +244,7 @@ const known=new Map(rows.map((r,i)=>[r[0]+r[9],i+1])),browse=await load('public/
       return {id,name:n,country:c,kind:k,from:y,to:z,model:p,guns:g,common:t?true:undefined,men:m,type:d.type,story:d.story,about:d.kind,
         built:d.built&&both(de=>[/^\d+$/.test(d.built[0])?String(d.built[0]):'',d.built[1+de]].filter(Boolean).join(', ')),
         size:d.size&&both(de=>`${metres(d.size[0],de)} m ${de?'lang':'long'}, ${metres(d.size[1],de)} m ${de?'breit':'wide'}`+(d.rough?[' (estimated)',' (geschätzt)'][de]:'')),
-        rig:d.rig,crew:d.crew,fate:d.fate,look:d.look,voyager:d.model.model==='voyage'||undefined,steel:d.steel,link:d.link,
+        rig:d.rig,crew:d.crew,fate:d.fate,look:d.look,unsure:d.unsure&&(d.unsure==='all'?'all':'parts'),history:past.ships[id]?.map(([date,en,de])=>({date:both(de=>dated(date,de)),text:[en,de]})),voyager:d.model.model==='voyage'||undefined,steel:d.steel,link:d.link,
         days:days&&{event:days,name:d.days.slice(1)},
         voyages:d.voyages?.map(([route,,years,people,en,de])=>({id:route,years:[years,years.replace('BCE','v. Chr.').replace('c. ','ca. ')],people,text:[en,de]})),
         battles:d.battles?.map(([id,...rest])=>{
@@ -243,9 +253,57 @@ const known=new Map(rows.map((r,i)=>[r[0]+r[9],i+1])),browse=await load('public/
           return {id,leader:pair(leader),guns:pair(guns),fate:pair(fate),losses:split?both(de=>[['killed','Tote'],['wounded','Verwundete']].map((w,i)=>split[i]==null?'':number(split[i],de)+' '+w[de]).filter(Boolean).join(', ')):
             Array.isArray(losses)?losses:losses?both(de=>number(losses,de)+[' casualties',' Verluste'][de]):undefined}
         }),
-        sources:[...new Set([...(d.see||[]).map(s=>s[0]),...d.data?['Wikidata '+d.data+' (CC0)']:[],...(d.battles||[]).flatMap(([id])=>sources[id]).map(s=>s[0])])]}
+        sources:[...new Set([...(past.ships[id]||[]).map(row=>past.sources[row[3]][0]),...(d.see||[]).map(s=>s[0]),...d.data?['Wikidata '+d.data+' (CC0)']:[],...(d.battles||[]).flatMap(([id])=>sources[id]).map(s=>s[0])])]}
     })
   })
+}
+// The Christian orders side by side. TV/OrdersTV.swift shows what src/ordersOverview.js shows on the website.
+{
+  const source=await readFile('src/ordersOverview.js','utf8'),words=source.match(/^const rules=\{[\s\S]*?(?=^let data$)/m)
+  if(!words)throw Error('Texts of the orders not found as expected')
+  const {rules,lives,members,known,main,treeRows}=Function(words[0].replace('export function','function').replace('const families=','const known=').replaceAll('Object.keys(families)','Object.keys(known)')+'return {rules,lives,members,known,main,treeRows}')()
+  const {orders,best,total}=await load('public/orders/map.json'),ways=await load('public/orders/overview.json'),tones=orderColours(orders,families)
+  const lands=['en','de'].map(l=>new Intl.DisplayNames([l],{type:'region'})),land=code=>lands.map(l=>{try{return l.of(code)}catch{return code}})
+  const named=o=>Object.entries(o).map(([id,name])=>({id,name:name.slice(0,2),about:name.length>2?name.slice(2,4):undefined}))
+  await mkdir(out+'/orders',{recursive:true})
+  // The shadow has its opacity apart, because sips reads no colours with four digits.
+  const figure=spec=>habit(spec).replace('fill="#0002"','fill="#000" fill-opacity=".13"'),paint=async(svg,name,wide,high,size)=>{
+    const file=out+'/orders/'+name+'.svg'
+    await writeFile(file,svg.replace('<svg ',`<svg xmlns="http://www.w3.org/2000/svg" width="${wide}" height="${high}" `))
+    await run('/usr/bin/sips',['-s','format','png','-Z',String(size),file,'--out',out+'/orders/'+name+'.png'])
+    await rm(file)
+  }
+  const work=ways.map((way,k)=>[way,k]).filter(([way])=>way[7])
+  await Promise.all(Array.from({length:6},async()=>{for(let next;next=work.pop();)await paint(figure(next[0][7]),next[0][0],520,1110,900)}))
+  const row=['benedictines','clares','knightstemplar','franciscans','teutonic','dominicans','jesuits'].map(id=>figure(ways.find(way=>way[0]===id)[7]))
+  await paint(`<svg viewBox="0 0 800 450"><rect width="800" height="450" fill="#e4ddcd"/>${row.map((svg,i)=>`<g transform="translate(${12+i*109} 62) scale(1.4)"><g transform="translate(-8 4)">${svg.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g></g>`).join('')}</svg>`,'cover',1600,900,1600)
+  // The signs of the families are white. The app lays them on their colours.
+  for(const [id,[,,,path]] of Object.entries(families))await paint(`<svg viewBox="-7.6 -7.6 15.2 15.2"><path fill="#fffaf0" fill-rule="evenodd" d="${path}"/></svg>`,'sign-'+id,160,160,160)
+  await rename(out+'/orders/cover.png',out+'/start-orders.webp')
+  await save('orders/overview',{total,rules:named(rules),lives:named(lives),members:named(members),main,
+    families:Object.entries(known).map(([id,text])=>({id,tone:families[id][0],name:families[id].slice(1,3),text})),
+    rows:treeRows(orders,ways).map(row=>typeof row==='string'?{family:row}:{order:row[0],depth:row[1]}),
+    orders:ways.map(([id,older,founder,[end,sort],rule,ways,who,spec,look,source,size,centuries,places],k)=>{
+      const [family,en,de,year,centre,lon,lat,houses,[text,german,url]]=orders[k]
+      return {id,family,name:[en,de],year,centre:centre||undefined,houses,text:[text,german],tone:tones[k],older:older.map(([order,model])=>({order,model:model===1})),founder,end,sort,rule,ways:[...ways],who,figure:spec?true:undefined,
+        look:look||undefined,sources:[...new Set([source&&source[0],new URL(url).hostname.replace('www.','')].filter(Boolean))],size:size||undefined,centuries,places:places.map(([code,n])=>({name:land(code),n})),
+        best:best.filter(house=>house[0]===k).map(([,first,last,lon,lat,name,german])=>({first,last:last||undefined,at:[lon,lat],name:[name,german].map(n=>n.split(' · ').at(-1))}))}
+    })})
+}
+// Painters at work. TV/EaselPicture.swift and TV/AtelierTV.swift do for the app what src/painting.js, studio.js and atelier.js do.
+{
+  const stories=[],pair=v=>Array.isArray(v)?v:[v,v]
+  for(const [id,read] of Object.entries(ateliers)){
+    const {steps,layers,oval,...story}=await read()
+    if(story.line&&!/^#\w{6}$/.test(story.line))throw Error('Unknown colour of the outline of '+id)
+    stories.push({id,...story,grey:story.grey||30,
+      oval:oval&&Object.fromEntries(Object.entries(oval).map(([name,o])=>[name,Array.isArray(o[0])?o:[o]])),
+      steps:steps.map(({view,year,map,colours,spots,...step})=>({...step,year:pair(year),near:step.near??150,...typeof view==='string'?{place:view}:{cut:view},map:map==='fit'?undefined:map,
+        spots:spots.map(({at,name})=>({at,name})),colours:colours.map(([tone,...name])=>({tone,name:[name[0],name[1]??name[0]]})),
+        layers:layers[step.paint]?.map(([part,look,r,share])=>({part,look,r,share}))||[]})),
+      towns:story.towns?.map(([lon,lat,en,de=en])=>({at:[lon,lat],name:[en,de]}))})
+  }
+  await save('art/ateliers',stories)
 }
 // Cook's Resolution in detail. The app draws the sheets itself, see src/tv/sheet.js, and has the words from here.
 {
@@ -331,7 +389,7 @@ await save('inventions',{subjects:browse.subjects.map(([id,...name])=>({id,name}
 }
 // Technical drawings: the machines of the specials, and the original drawings that belong to other events. As src/specials.js and src/plates.js join them.
 {
-  const run=promisify(execFile),parts=list=>(list||[]).map(([mark,...text])=>({mark,text})),both=credit=>[credit].flat().length>1?credit:[credit,credit].flat()
+  const parts=list=>(list||[]).map(([mark,...text])=>({mark,text})),both=credit=>[credit].flat().length>1?credit:[credit,credit].flat()
   // Apple TV reads no SVG.
   const drawn=async(folder,file)=>{
     const to=folder+'/'+file.replace(/\.svg$/,'.png')
@@ -363,6 +421,7 @@ await save('inventions',{subjects:browse.subjects.map(([id,...name])=>({id,name}
 }
 await save('studies',[...studies,...registers].map(([r,m])=>({id:r.id,title:r.title,register:m.kind==='register'})))
 for(const id of ['header','history','expeditions','battles','maps','research','genealogy','art','music','weimar','inventions','ships'])await copy('start/'+id+'.webp','start-'+id+'.webp')
+await copy('start/atelier-friedrich-3.webp','start-atelier.webp')
 await save('symbols',{
   categories:Object.entries(colors).map(([id,color])=>({id,title:pair(id),color,shape:pictograms[id]})),
   periods:Object.entries(periods).map(([id,[,,color]])=>({id,title:pair(id),color}))

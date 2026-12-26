@@ -1685,6 +1685,30 @@ belalcazar|1533|1533–1539|land|Sebastián de Belalcázar · Juan de Ampudia|Fr
 -74.85 11.13
 -75.6 10.4 Cartagena de Indias|1539|They sail on to Spain. Belalcázar returns in 1541 as governor of Popayán.|Sie segeln weiter nach Spanien. Belalcázar kehrt 1541 als Statthalter von Popayán zurück.
 
+federmann|1536|1536–1539|land|Nikolaus Federmann · Pedro de Limpias · Diego Martínez|From Venezuela over the Andes to the Muisca|Von Venezuela über die Anden zu den Muisca|https://archive.org/details/diehuberseeisc00haebrich
+-69.67 11.41 Coro|1536|Federmann from Ulm serves the Welser, bankers of Augsburg who hold Venezuela. Santa Marta has barred his way to the Magdalena, so he tries the plains.|Federmann aus Ulm dient den Welsern, Augsburger Bankiers, denen Venezuela überlassen ist. Santa Marta hat ihm den Weg zum Magdalena versperrt, also versucht er es durch die Ebenen.
+-69.32 10.07 Barquisimeto|1536|Court files accuse him of laying the land waste and dragging its people away.|Gerichtsakten werfen ihm vor, das Land verwüstet und die Bewohner verschleppt zu haben.
+-69.79 9.79 El Tocuyo|1536|In late summer he joins his vanguard. Some 60 mutineers from the Orinoco have met it by chance. He sets out with 160 men and 70 horses. Other accounts speak of up to 400 men.|Im Spätsommer trifft er seine Vorhut, zu der zufällig rund 60 Meuterer vom Orinoco gestoßen sind. Mit 160 Mann und 70 Pferden bricht er auf. Andere Darstellungen nennen bis zu 400 Mann.
+-69.2 9.56 Acarigua|1536|Floods stop the march. The men wait for the end of the rains near the mountains.|Hochwasser hält den Zug auf. Nahe den Bergen warten die Männer das Ende der Regenzeit ab.
+-70.1 8.4
+-70.7 7.6 Río Apure|1537|His governor Georg Hohermuth is on the way back, worn out. Federmann hears of it and turns aside to avoid him. The place is approximate.|Sein Statthalter Georg Hohermuth ist erschöpft auf dem Rückweg. Federmann erfährt davon und weicht ihm aus. Der Ort ist ungefähr.
+-70.4 6.9 Swamps of the Sarare~Sümpfe des Sarare|1537|The troop passes shallow lakes between Sarare and Casanare. The place is approximate.|Der Zug kommt an flachen Seen zwischen Sarare und Casanare vorbei. Der Ort ist ungefähr.
+-71.3 6
+-71.95 5.6 Río Pauto|1538|A second rainy season in camp. The year and the place are approximate.|Eine zweite Regenzeit im Lager. Jahr und Ort sind ungefähr.
+-72.8 4.6
+-73.7 3.4 Nuestra Señora de la Fragua|1538|People here speak of a rich land beyond the mountains. Pedro de Limpias finds a way up. The place is approximate.|Hier berichten Bewohner von einem reichen Land jenseits der Berge. Pedro de Limpias findet einen Aufstieg. Der Ort ist ungefähr.
+-74.25 4.1 Páramo de Sumapaz|1539|The crossing takes 22 days. The horses are hauled up on ropes, and many people die of cold.|Der Übergang dauert 22 Tage. Die Pferde werden an Seilen hochgezogen, und viele Menschen erfrieren.
+-74.3 4.31 Pasca|1539-02|30 horsemen and 133 men on foot, dressed in animal skins, reach the land of the Muisca. Quesada’s people are already there.|30 Reiter und 133 Mann zu Fuß, in Tierfelle gekleidet, erreichen das Land der Muisca. Quesadas Leute sind schon da.
+-74.08 4.6 Santafé de Bogotá|1539-03-17|Federmann and Quesada agree to let the king decide. Belalcázar comes from Quito. Most of Federmann’s men stay.|Federmann und Quesada vereinbaren, den König entscheiden zu lassen. Aus Quito kommt Belalcázar. Die meisten Leute Federmanns bleiben.
+-74.79 4.52 Guataquí|1539-05-12|All three board boats on the Magdalena.|Alle drei besteigen Schiffe auf dem Magdalena.
+-74.66 5.45
+-73.87 7.06
+-73.97 9
+-74.43 9.24
+-74.9 10.25
+-74.85 11.13
+-75.6 10.4 Cartagena de Indias|1539|They sail on to Spain. The Welser take Federmann to court, and he never comes back.|Sie segeln weiter nach Spanien. Die Welser verklagen Federmann, und er kehrt nie zurück.
+
 robledo|1539|1539–1542|land|Jorge Robledo · Pedro Cieza de León · Jerónimo Luis Tejelo|Down the Cauca to Antioquia|Den Cauca hinab nach Antioquia|https://enciclopedia.banrepcultural.org/index.php/Jorge_Robledo
 -76.53 3.45 Cali|1539|Governor Lorenzo de Aldana sends Robledo to settle the Cauca valley and orders him to treat its people well.|Statthalter Lorenzo de Aldana schickt Robledo zur Besiedlung des Cauca-Tals und befiehlt ihm, die Menschen gut zu behandeln.
 -75.78 5.24 Anserma|1539|Robledo founds Santa Ana de los Caballeros.|Robledo gründet Santa Ana de los Caballeros.

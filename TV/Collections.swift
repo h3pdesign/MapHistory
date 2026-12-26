@@ -46,7 +46,7 @@ enum CollectionFiles {
 
 /// A place in the app that the start page or another view can open directly.
 enum Destination: Hashable {
-    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),expeditions(String?),journey(String),battles,battle(String),city(String),maps(String?),research(String?),questions
+    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),orders(OrdersStart),expeditions(String?),journey(String),battles,battle(String),city(String),maps(String?),research(String?),questions
 
     @MainActor @ViewBuilder var page:some View {
         switch self {
@@ -55,6 +55,7 @@ enum Destination: Hashable {
         case .rulers(let start): FamilyTV(start:start)
         case .art(let start): ArtTV(start:start)
         case .ships(let start): ShipsTV(start:start)
+        case .orders(let start): OrdersTV(start:start)
         case .expeditions(let type): AtlasTV(journeys:type)
         case .journey(let id): AtlasTV(journeys:"",trip:id)
         case .battles: BattlesTV()
@@ -102,7 +103,7 @@ struct Section: Identifiable {
     /// The group that is open at the start.
     var first=0
 
-    @MainActor static let all:[Section]=[history,expeditions,battles,maps,ships,genealogy,art,music,weimar,inventions,research]
+    @MainActor static let all:[Section]=[history,expeditions,battles,maps,orders,ships,genealogy,atelier,art,music,weimar,inventions,research]
 
     @MainActor private static var history:Section {
         let sheets:[(String,String,String)]=[("spruner500","c. 500 CE","Spruner"),("janvier1762","1762","Janvier"),("europe1812","1812","Andriveau-Goujon"),("sduk1844","1844","SDUK"),("rand1912","1912","Rand McNally")]
@@ -148,6 +149,25 @@ struct Section: Identifiable {
         return Section(id:"battles",title:["Battles","Schlachten"],
                 text:["Old plans, real terrain and the open sea, animated phase by phase.","Alte Pläne, echtes Gelände und offene See, Phase für Phase animiert."],
                 route:.battles,entries:[Entry(title:["All battles","Alle Schlachten"],route:.battles)],tabs:groups,first:3)
+    }
+    private static var orders:Section {
+        let data=OrdersData.shared
+        return Section(id:"orders",title:["Monks, nuns and knights","Mönche, Nonnen und Ritter"],
+                text:["\(data?.orders.count ?? 0) Christian orders with their habits, rules and ways of life, each in its own colour and with its houses on the map.","\(data?.orders.count ?? 0) christliche Orden mit Ordenskleid, Regel und Lebensweise, jeder in eigener Farbe und mit seinen Häusern auf der Karte."],
+                route:.orders(.init()),entries:[
+                    Entry(title:["All orders","Alle Orden"],route:.orders(.init())),Entry(title:["Family tree","Stammbaum"],route:.orders(.init(view:"tree"))),
+                    Entry(title:["Differences","Unterschiede"],route:.orders(.init(view:"ways"))),Entry(title:["On the map","Auf der Karte"],route:.history(area:OrdersData.area))]
+                    + ["benedictines","cistercians","knightstemplar","franciscans","jesuits"].compactMap { id in
+                        data?.orders.first { $0.id==id }.map { Entry(title:$0.name,route:.orders(.init(order:id))) }
+                    })
+    }
+    private static var atelier:Section {
+        Section(id:"atelier",title:["Watch artists paint","Künstlern beim Malen zusehen"],
+                text:["In the studio the picture grows stroke by stroke. Beside it, chapters with maps tell the story of artist and work.","Im Atelier wächst das Bild Strich für Strich. Daneben erzählen Kapitel mit Karten die Geschichte von Künstler und Werk."],
+                route:.art(.init(mode:"atelier")),entries:[Entry(title:["All \(Atelier.all.count) paintings","Alle \(Atelier.all.count) Gemälde"],route:.art(.init(mode:"atelier")))]
+                    + ["leonardo-mona-lisa","vermeer-girl-with-a-pearl-earring","rembrandt-the-night-watch","friedrich-wanderer-above-the-sea-of-fog"].compactMap { id in
+                        Atelier.of(id).map { Entry(title:$0.title,route:.art(.init(mode:"atelier",paint:id))) }
+                    })
     }
     private static var art:Section {
         Section(id:"art",title:["Art","Kunst"],
@@ -219,7 +239,8 @@ struct CollectionHome: View {
         let parts=(UserDefaults.standard.string(forKey:"open") ?? "").split(separator:"/")
         if parts.first=="inventions",UserDefaults.standard.string(forKey:"region")==nil {return [.inventions(.init(kind:parts.count>1 ? String(parts[1]):"inventions",person:UserDefaults.standard.string(forKey:"person")))]}
         if parts.first=="genealogy" {return [.rulers(.init(person:UserDefaults.standard.string(forKey:"person"),throne:parts.count>1 ? String(parts[1]):nil))]}
-        if parts.first=="art" {return [.art(.init(mode:parts.count>1 ? String(parts[1]):"works",work:UserDefaults.standard.string(forKey:"work"),person:UserDefaults.standard.string(forKey:"person")))]}
+        if parts.first=="art" {return [.art(.init(mode:parts.count>1 ? String(parts[1]):"works",work:UserDefaults.standard.string(forKey:"work"),person:UserDefaults.standard.string(forKey:"person"),paint:UserDefaults.standard.string(forKey:"paint")))]}
+        if parts.first=="orders" {return [.orders(.init(view:parts.count>1 ? String(parts[1]):"cards",order:UserDefaults.standard.string(forKey:"order")))]}
         if parts.first=="ships" {return [.ships(parts.last=="detail" ? .init(detail:true):.init(ship:parts.count>1 ? String(parts[1]):nil))]}
         if let section=Section.all.first(where:{ $0.id==parts.first ?? "" }) {
             guard parts.count>1 else {return [section.route]}

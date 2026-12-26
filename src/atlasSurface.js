@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {geoNaturalEarth1} from 'd3-geo'
 import {framing} from './turning.js'
-import {fetch} from './files.js'
+import {fetch,locate} from './files.js'
 
 // Match D3's screen coordinates, so the routes remain sharp above either surface.
 function flatMap(){
@@ -46,7 +46,7 @@ export async function createSurface(host,redraw=()=>{}){
     texture.onUpdate=()=>{image.close();texture.onUpdate=null}
   }
   const load=async (file,format)=>{
-    const loaded=await loader.loadAsync('./'+file),texture=beside?new T.Texture():loaded
+    const loaded=await loader.loadAsync(locate('./'+file)),texture=beside?new T.Texture():loaded
     if(beside){
       texture.flipY=false
       fill(texture,loaded)
@@ -93,7 +93,7 @@ export async function createSurface(host,redraw=()=>{}){
     for(const spot of uniforms.spots.value)spot.z=-1
     for(const [texture,file] of files){
       texture.version=0
-      loader.loadAsync('./'+file).then(image=>{
+      loader.loadAsync(locate('./'+file)).then(image=>{
         if(!files.has(texture)){image.close();return}
         fill(texture,image)
         redraw()

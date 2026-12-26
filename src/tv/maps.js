@@ -7,6 +7,7 @@ import {geoDistance,geoNaturalEarth1Raw,geoOrthographic,geoProjection} from 'd3-
 import {areaGroups,areas,groups,maps,related} from '../maps.js'
 import {language,setLanguage} from '../i18n.js'
 import {showInventor} from '../inventorsMap.js'
+import {chooseOrder} from '../ordersMap.js'
 import {cities,plans,yearShown} from '../plans.js'
 import {aqueducts} from '../aqueducts.js'
 import {hadriansWall} from '../hadriansWall.js'
@@ -284,6 +285,7 @@ export function pick(){
   return here.length>0
 }
 // The page of an inventor on the map of the inventors, once its panel is there.
+export function order(name,move){chooseOrder(name,move).catch(error=>console.error(error))}
 export function person(key,work){showInventor(key,work?JSON.parse(work):undefined)}
 export function show(found,current=found?.[0]){
   const before=chosen

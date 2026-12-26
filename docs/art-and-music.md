@@ -79,6 +79,7 @@ The studio pictures come from Wikimedia Commons and are changed. All are in the 
 - Museums, their places and websites, pages about single works and the addresses at [Google Arts & Culture](https://artsandculture.google.com) come from [Wikidata](https://www.wikidata.org) (CC0). Where Wikidata knows none, `g:` in the data line names the page by the path after the domain (`g:asset/NAME/CODE`, `g:entity/m0…`), found by hand. Some of these pages show an old photograph of the work. Without either the link opens a search and says so.
 - Pictures of works are at most 1280 pixels, their previews 800 by 480, portraits 720 and their faces 288. The previews of dark paintings are lifted (`lighter` in `scripts/art.py`), the large pictures stay as they are.
 - Pictures come from [Wikimedia Commons](https://commons.wikimedia.org), only those in the public domain or under CC0, CC BY or CC BY-SA. The author, the licence and a link to the file stand below each picture.
+- The fuller lives, stations and further works of the 72 musicians were written with the page each of them links. Some well-known dates that these pages leave out come from general knowledge. Further works are not events of the globe.
 - The recordings on the pages of musicians are those of the background music, see [Music](music.md).
 
 ## Limits
@@ -102,7 +103,7 @@ The text files are in `data/art`. Lines beginning with `# ` are remarks.
 | `id\|year\|place\|museum\|name\|German name\|text\|German text` | A work of art. `~` before the year means about, `!` after it marks the works to see first. The place is a key of `data/history-places*.txt`, the museum one of `museums.txt` or `street`. |
 | `*year\|place\|name\|German name\|text\|German text` | A piece of music |
 
-`lives.txt` adds `key|born in|died in|teachers|source` for each person.
+`lives.txt` adds `key|born in|died in|teachers|source` for each person. `data/details-musicians.txt` holds the second part of the life, the stations and further works of every musician and describes its own format. `python3 scripts/details.py` builds `public/art/musicians.json` from it.
 
 Further fields can follow: `file:Name.jpg` for another picture on Commons or `file:none`, `face:x y size` for the round portrait, `listen:id` for recordings in `src/pieces.json`, and `=year event title` when History of the World has the event already. `events.txt` lists more events that belong to the theme.
 
