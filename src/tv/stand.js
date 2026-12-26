@@ -62,14 +62,14 @@ function aircraft(made){
   sheets.forEach((s,i)=>c.drawImage(s,0,tops[i]))
   made.group.traverse(part=>{
     if(!part.isMesh)return
-    const {geometry:g,material:m,matrixWorld:{elements:e}}=part,p=g.attributes.position,n=g.attributes.normal,t=g.attributes.uv,at=sheets.indexOf(m.map?.image),first=rows.length/12
+    const {geometry:g,material:m,matrixWorld:{elements:e}}=part,p=g.attributes.position,n=g.attributes.normal,t=g.attributes.uv,own=m.vertexColors&&g.attributes.color,at=sheets.indexOf(m.map?.image),first=rows.length/12
     // Glass and bare metal shine as the metal of a ship does.
     const pattern=at<0&&m.map,kind=pattern?skin(m):at>=0?m.transparent?LETTERS:SIDE:m.metalness>.5||m.transparent?METAL:PAINT,{r,g:green,b}=m.color,grow=Math.hypot(e[0],e[1],e[2])||1
     for(let i=0;i<p.count;i++){
       const [x,y,z,u,v,w]=[p.getX(i),p.getY(i),p.getZ(i),n.getX(i),n.getY(i),n.getZ(i)],place=[0,1,2].map(k=>e[k]*x+e[4+k]*y+e[8+k]*z+e[12+k])
       place.forEach((q,k)=>{box[k]=Math.min(box[k],q);box[3+k]=Math.max(box[3+k],q)})
       const over=pattern?[t.getX(i),t.getY(i)]:at<0?[0,0]:[t.getX(i)*sheets[at].width/paint.width,1-(tops[at]+(1-t.getY(i))*sheets[at].height)/paint.height]
-      rows.push(...place,...[0,1,2].map(k=>(e[k]*u+e[4+k]*v+e[8+k]*w)/grow),...over,...at<0?[r,green,b]:[.3,.3,.3],kind)
+      rows.push(...place,...[0,1,2].map(k=>(e[k]*u+e[4+k]*v+e[8+k]*w)/grow),...over,...at>=0?[.3,.3,.3]:own?[r*own.getX(i),green*own.getY(i),b*own.getZ(i)]:[r,green,b],kind)
     }
     if(g.index)for(let i=0;i<g.index.count;i++)index.push(first+g.index.getX(i))
     else for(let i=0;i<p.count;i++)index.push(first+i)
