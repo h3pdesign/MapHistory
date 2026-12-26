@@ -70,7 +70,8 @@ struct Battle: Decodable {
         let name:[String]
         let units:[Unit]
     }
-    struct Fire:Decodable {let from,to:Double;let unit:Int;let x,y:Double;let target:Int?}
+    /// cal is the calibre of the guns in metres.
+    struct Fire:Decodable {let from,to,cal:Double;let unit:Int;let x,y:Double;let target:Int?}
     /// The printed ships show only at the moment of the plan. Later clean paper covers them, except for the boxes to keep.
     struct Sea:Decodable {
         static let steps=20
@@ -138,7 +139,7 @@ final class BattleModel {
     /// The ships and the water of a sea battle in 3D.
     private(set) var scene:SeaScene?
     /// Sea battles open in 3D. The choice stays from battle to battle.
-    var deep=true {didSet {if deep {original=false};SeaSound.shared.show(sailing)}}
+    var deep=true {didSet {if deep {original=false}}}
     var names=true
     /// The map keeps to the fleets of a wide sea until it is moved.
     @ObservationIgnored private var following=true
@@ -170,8 +171,7 @@ final class BattleModel {
         guard let battle else {return}
         dem=Elevation("battle-"+info.id,battle.grid)
         scene=battle.sea==nil ? nil:SeaScene(info.id)
-        scene?.boom={SeaSound.shared.boom($0,$1)}
-        SeaSound.shared.show(sailing)
+        scene?.boom={GunSound.shared.play($0,$1)}
         camera.open(aspect:1200/battle.height,gain:battle.gain,raised:raised && battle.sea==nil)
         gain=battle.gain
         if let start=first {progress=min(end,max(0,start));first=nil}
@@ -186,12 +186,11 @@ final class BattleModel {
         Music.shared.set(Music.Scene(area:battle.sea==nil ? "w":"n",from:info.year,to:info.year,first:battle.music ? "grenadiers":nil,
                                      sides:battle.sea==nil ? nil:info.sides[0]))
     }
-    func close() {playing=false;SeaSound.shared.show(false)}
+    func close() {playing=false;GunSound.shared.stop()}
     /// Shows the battle in 3D once Pro is unlocked, and on the plan when the trial has run out.
     func unlock(_ on:Bool) {
         if on {original=false;deep=true}
         if battle?.sea==nil {camera.set(raised:on)}
-        SeaSound.shared.show(sailing)
     }
     /// Select a formation or ship. In 3D the camera goes to the ship.
     func select(_ i:Int?) {
@@ -218,15 +217,46 @@ final class BattleModel {
     }
     func tick(_ dt:Double,_ input:PadInput) {
         if input.step != 0 {step(input.step)}
+        let before=time
         if playing {
             progress=min(end,progress+dt*speed/(battle?.sea==nil ? 5.5:sailing ? (scene?.plan.pace ?? 24000)/1000:9))
             if progress>=end {playing=false}
         }
+        GunSound.shared.hear(playing,year:info.year,waves:sailing)
+        if playing,!sailing {gunfire(before)}
         if sailing,let scene {scene.tick(dt,input,time:time,playing:playing)}
         else {
             if input.move != .zero || input.turn != .zero || input.zoom != 0 {following=false}
             watch()
             camera.advance(dt,input)
+        }
+    }
+    /// The guns on the map are heard in step with the shots that leave each battery. Port of gunfire() in src/waterloo.js.
+    private func gunfire(_ from:Double) {
+        let t=time,sound=GunSound.shared
+        guard sound.on,let battle,t>from,t-from<=0.2,info.year>=1300,stage.width>0 else {return}
+        // Where a place is heard: how far, and from which side
+        func ear(_ p:CGPoint)->(Double,Double)? {
+            project(p,in:stage).map { q in
+                let x=(q.x/stage.width-0.5)*2,y=(q.y/stage.height-0.5)*2
+                return (GunSound.distance(x,y,camera.view.zoom),x*0.7)
+            }
+        }
+        func beats(_ rate:Double,_ shift:Double)->Bool {floor(t*rate+shift)>floor(from*rate+shift)}
+        // The dot of a barrage leaves its battery four times in each phase.
+        if beats(4,0) {
+            for (n,fire) in battle.fire.filter({ t>=$0.from && t<$0.to }).shuffled().prefix(4).enumerated() {
+                guard let at=battle.troops[fire.unit].position(t),let (far,pan)=ear(at) else {continue}
+                Task {
+                    if n>0 {try? await Task.sleep(for:.milliseconds(n*140))}
+                    sound.play(.guns(cal:fire.cal,count:3,over:0.9),far,pan:pan)
+                }
+            }
+        }
+        if battle.sea==nil {
+            for (i,clash) in battle.clashes.enumerated() where t>=clash.from && t<clash.to && beats(5,Double(i)*0.37) {
+                if let (far,pan)=ear(CGPoint(x:clash.x,y:clash.y)) {sound.play(.muskets,far,pan:pan)}
+            }
         }
     }
     func nudge(_ dx:Double,_ dy:Double) {
@@ -835,7 +865,6 @@ private struct SeaSettings: View {
             (i,v.name.map { tr($0) } ?? v.ship.flatMap { model.battle?.troops[$0].name }.map { tr($0) } ?? "")
         }+(scene.follows || view>=0 ? []:[(-2,tr("Free view","Freie Ansicht"))]))
         Switch(title:tr("Ship names","Schiffsnamen"),on:$model.names)
-        Switch(title:tr("Sea and guns","See und Geschütze"),on:Binding(get:{SeaSound.shared.on},set:{ _ in SeaSound.shared.toggle() }))
     }
 }
 private struct BattleSettings: View {
@@ -857,6 +886,7 @@ private struct BattleSettings: View {
                     Choice(title:tr("View","Ansicht"),value:$model.deep,options:[(true,tr("3D sea","3D-See")),(false,tr("2D map","2D-Karte"))])
                     if model.deep {SeaSettings(model:model,scene:scene,tr:tr)}
                 }
+                Switch(title:model.battle?.sea==nil ? tr("Sound of the guns","Geschützdonner"):tr("Sea and guns","See und Geschütze"),on:Binding(get:{GunSound.shared.on},set:{ _ in GunSound.shared.toggle() }))
                 if !model.sailing {
                 TonePicker(tr:tr)
                 Choice(title:tr("Markers","Symbole"),value:$model.markers,options:[

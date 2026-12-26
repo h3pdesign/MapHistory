@@ -1,0 +1,240 @@
+import AVFoundation
+import Observation
+import QuartzCore
+
+/// The guns of a battle, with wind and water at sea, made in the app. Port of src/gunSound.js and src/battleSound.js.
+/// The shots are made once for each calibre and distance, and then played.
+@MainActor @Observable
+final class GunSound {
+    static let shared=GunSound()
+    /// What a ship lets hear. The calibre is in metres, the shots come over some seconds.
+    enum Shot {case guns(cal:Double,count:Int,over:Double),muskets,blast}
+    private struct Key:Hashable,Sendable {let cal,far:Int;let black:Bool}
+    private static let key="gunSoundOn"
+    private nonisolated static let rate=44100.0
+    private nonisolated static let calibres=[0.05,0.08,0.12,0.16,0.22,0.32,0.42],reaches=[100.0,300,700,1800]
+    private(set) var on=UserDefaults.standard.object(forKey:key)==nil || UserDefaults.standard.bool(forKey:key)
+    /// The year of the battle. Black powder pushes more than it cracks.
+    @ObservationIgnored private var black=true
+    @ObservationIgnored private var active=false
+    @ObservationIgnored private var waves=false
+    @ObservationIgnored private var engine:AVAudioEngine?
+    @ObservationIgnored private var wash:AVAudioPlayerNode?
+    @ObservationIgnored private var voices:[AVAudioPlayerNode]=[]
+    @ObservationIgnored private var shots:[Key:[AVAudioPCMBuffer]]=[:]
+    @ObservationIgnored private var rattles:[AVAudioPCMBuffer]=[]
+    @ObservationIgnored private var sea:AVAudioPCMBuffer?
+    @ObservationIgnored private var next=0
+    /// When each shot has died away, and when the last was let through.
+    @ObservationIgnored private var ends:[Double]=[]
+    @ObservationIgnored private var recent=0.0
+
+    func toggle() {
+        on.toggle()
+        UserDefaults.standard.set(on,forKey:Self.key)
+        if !on {stop()}
+    }
+    /// Called with every picture: the guns are heard while the battle plays, and the sea where it is seen.
+    func hear(_ playing:Bool,year:Int,waves:Bool) {
+        guard on,playing else {if active {stop()};return}
+        guard !active || waves != self.waves || black != (year<1892) else {return}
+        active=true;self.waves=waves;black=year<1892
+        start()
+    }
+    func stop() {
+        guard active else {return}
+        active=false
+        for voice in voices {voice.stop()}
+        wash?.stop();engine?.pause();ends=[]
+    }
+
+    private static func buffer(_ values:[Float])->AVAudioPCMBuffer? {
+        guard let format=AVAudioFormat(standardFormatWithSampleRate:rate,channels:1),let made=AVAudioPCMBuffer(pcmFormat:format,frameCapacity:AVAudioFrameCount(values.count)),let out=made.floatChannelData?[0] else {return nil}
+        for (i,v) in values.enumerated() {out[i]=v}
+        made.frameLength=AVAudioFrameCount(values.count)
+        return made
+    }
+    private func start() {
+        if engine==nil {
+            guard let format=AVAudioFormat(standardFormatWithSampleRate:Self.rate,channels:1) else {return}
+            let engine=AVAudioEngine(),wash=AVAudioPlayerNode()
+            // Many shots at once stay below the limit.
+            let limit=AVAudioUnitEffect(audioComponentDescription:.init(componentType:kAudioUnitType_Effect,componentSubType:kAudioUnitSubType_PeakLimiter,componentManufacturer:kAudioUnitManufacturer_Apple,componentFlags:0,componentFlagsMask:0)),mix=AVAudioMixerNode()
+            engine.attach(limit);engine.attach(mix);engine.attach(wash)
+            voices=(0..<16).map { _ in
+                let voice=AVAudioPlayerNode()
+                engine.attach(voice);engine.connect(voice,to:mix,format:format)
+                return voice
+            }
+            engine.connect(wash,to:mix,format:format)
+            engine.connect(mix,to:limit,format:nil);engine.connect(limit,to:engine.mainMixerNode,format:nil)
+            engine.mainMixerNode.outputVolume=0.7
+            self.engine=engine;self.wash=wash
+        }
+        guard let engine else {return}
+        if !engine.isRunning {do {try engine.start()} catch {active=false;return}}
+        if waves {surf()} else {wash?.stop()}
+        let black=black
+        guard !shots.keys.contains(where:{ $0.black==black }) else {return}
+        // An empty list marks what is being made.
+        shots[Key(cal:-1,far:-1,black:black)]=[]
+        let missing=rattles.isEmpty
+        Task {
+            let made=await Task.detached(priority:.userInitiated) {Self.make(black)}.value
+            for (key,takes) in made {shots[key]=takes.compactMap(Self.buffer)}
+            if missing {rattles=await Task.detached { (0..<4).map { _ in Self.rattle() } }.value.compactMap(Self.buffer)}
+        }
+    }
+    private func surf() {
+        guard let wash else {return}
+        if let sea {
+            guard !wash.isPlaying else {return}
+            wash.scheduleBuffer(sea,at:nil,options:.loops,completionHandler:nil)
+            wash.play()
+            return
+        }
+        Task {
+            sea=Self.buffer(await Task.detached {Self.surf()}.value)
+            if active,waves,sea != nil,engine?.isRunning==true {surf()}
+        }
+    }
+
+    // Sounds -----------------------------------------------------------------------
+    /// A filter whose edge can move, as the browser has it.
+    private struct Filter {
+        let high:Bool
+        var b0=0.0,b1=0.0,b2=0.0,a1=0.0,a2=0.0,x1=0.0,x2=0.0,y1=0.0,y2=0.0
+        init(high:Bool=false) {self.high=high}
+        mutating func set(_ cut:Double) {
+            let w=2*Double.pi*min(cut,20000)/GunSound.rate,c=cos(w),alpha=sin(w)/(2*1.084),a0=1+alpha
+            b1=(high ? -(1+c):1-c)/a0;b0=abs(b1)/2;b2=b0;a1 = -2*c/a0;a2=(1-alpha)/a0
+        }
+        mutating func pass(_ x:Double)->Double {
+            let y=b0*x+b1*x1+b2*x2-a1*y1-a2*y2
+            x2=x1;x1=x;y2=y1;y1=y
+            return y
+        }
+    }
+    /// One shot, as noise() in src/gunSound.js makes it, with its echo over open land.
+    private nonisolated static func shot(_ cal:Double,_ black:Bool)->[Float] {
+        let size=min(1,sqrt(cal/0.4)),whole=0.5+size*2.6,count=Int((whole+1.3)*rate)
+        var out=[Double](repeating:0,count:count)
+        func burst(brown:Bool,high:Bool,_ from:Double,_ to:Double,_ long:Double,_ level:Double,_ attack:Double=0.002) {
+            var filter=Filter(high:high),low=0.0
+            let steps=min(count,Int(long*rate))
+            var gain=0.0
+            let fall=pow(0.0006/level,1/((long-attack)*rate))
+            for i in 0..<steps {
+                let t=Double(i)/rate
+                if i%32==0 {filter.set(from*pow(to/from,t/long))}
+                var x=Double.random(in:-1...1)
+                if brown {low=(low+0.03*x)/1.03;x=low*5}
+                if t<attack {gain=level*t/attack} else {gain=gain==0 ? level:gain*fall}
+                out[i]+=filter.pass(x)*gain
+            }
+        }
+        burst(brown:false,high:true,black ? 900:1500,500,0.05+size*0.09,black ? 0.35:0.6)
+        burst(brown:false,high:false,black ? 2600:4200,110,0.16+size*0.6,0.75)
+        burst(brown:true,high:false,420-size*230,45,whole,1.3+size*0.7,0.008)
+        // The push of the air
+        let long=0.22+size*0.7,from=150-size*70
+        var turn=0.0
+        for i in 0..<min(count,Int(long*rate)) {
+            let t=Double(i)/rate,level=0.5+size*0.5
+            turn+=2*Double.pi*from*pow(30/from,t/long)/rate
+            out[i]+=sin(turn)*(t<0.006 ? level*t/0.006:level*pow(0.001/level,(t-0.006)/(long-0.006)))
+        }
+        // The echo comes back dull and from several sides.
+        var dull=[Double](repeating:0,count:count),soft=0.0
+        for i in 0..<count {soft+=(out[i]-soft)*0.07;dull[i]=soft}
+        for n in 0..<26 {
+            let late=n<4 ? 0.42+Double.random(in:-0.05...0.05):n<7 ? 0.95+Double.random(in:-0.09...0.09):Double.random(in:0.05...1.3)
+            let gain=(n<7 ? 0.2:0.09)*exp(-late*1.5)*(Bool.random() ? 1:-1),shift=Int(late*rate)
+            for i in stride(from:shift,to:count,by:1) {out[i]+=dull[i-shift]*gain}
+        }
+        return out.map { Float(tanh($0*0.8)) }
+    }
+    /// Distance makes a shot duller.
+    private nonisolated static func dulled(_ shot:[Float],_ far:Double)->[Float] {
+        var filter=Filter()
+        filter.set(max(260,9000/(1+far/110)))
+        return shot.map { Float(filter.pass(Double($0))) }
+    }
+    private nonisolated static func make(_ black:Bool)->[Key:[[Float]]] {
+        let takes=calibres.count*2
+        nonisolated(unsafe) var made=[[[Float]]](repeating:[],count:takes)
+        let lock=NSLock()
+        DispatchQueue.concurrentPerform(iterations:takes) { n in
+            let near=shot(calibres[n/2],black),all=reaches.map { dulled(near,$0) }
+            lock.withLock {made[n]=all}
+        }
+        var list:[Key:[[Float]]]=[:]
+        for n in 0..<takes {for far in reaches.indices {list[Key(cal:n/2,far:far,black:black),default:[]].append(made[n][far])}}
+        return list
+    }
+    /// Muskets of one side: single shots, some near and some far, that swell and fade.
+    private nonisolated static func rattle()->[Float] {
+        let long=Double.random(in:0.9...1.6),count=Int(long*rate)
+        var out=[Double](repeating:0,count:count)
+        for _ in 0..<Int(long*25) {
+            let from=Int.random(in:0..<count),loud=0.12+pow(Double.random(in:0..<1),3)*0.8,fade=rate*Double.random(in:0.012...0.042)
+            for i in 0..<min(Int(fade*5),count-from) {out[from+i]+=Double.random(in:-1...1)*loud*exp(-Double(i)/fade)}
+        }
+        return dulled(out.enumerated().map { i,v in
+            let t=Double(i)/rate
+            return Float(v*min(1,t/0.12,(long-t)/(long*0.5)))
+        },250)
+    }
+    /// Two slow waves fit the loop, so that it repeats without a step.
+    private nonisolated static func surf()->[Float] {
+        var low=0.0,soft=0.0
+        let count=Int(19*rate),join=Int(rate),k=1-exp(-2*Double.pi*700/rate)
+        var out=(0..<count).map { i in
+            low=(low+0.03*Double.random(in:-1...1))/1.03
+            soft+=(low*4-soft)*k
+            return Float(soft*(0.16+0.05*sin(Double(i)/rate*2*Double.pi/9)))
+        }
+        for i in 0..<join {let k=Float(i)/Float(join);out[i]=out[i]*k+out[count-join+i]*(1-k)}
+        out.removeLast(join)
+        return out
+    }
+
+    // What sounds when -------------------------------------------------------------
+    /// Only a few shots sound at a time, so that a battle of a hundred ships stays a rumble with single shots in it.
+    private func room(_ count:Int,_ long:Double)->Bool {
+        let now=CACurrentMediaTime()
+        ends.removeAll { $0<now }
+        guard now-recent>=0.11,ends.count+count<=14 else {return false}
+        recent=now
+        ends+=Array(repeating:now+long,count:count)
+        return true
+    }
+    private func play(_ sound:AVAudioPCMBuffer?,_ metres:Double,_ delay:Double,_ loud:Double,_ pan:Double=0) {
+        guard let sound,!voices.isEmpty,engine?.isRunning==true else {return}
+        let voice=voices[next];next=(next+1)%voices.count
+        voice.stop()
+        voice.volume=Float(loud/(1+metres/420));voice.pan=Float(max(-0.8,min(0.8,pan)))
+        voice.scheduleBuffer(sound,at:nil)
+        // Less late than in nature, so that sound and flash still belong together.
+        voice.play(at:AVAudioTime(hostTime:mach_absolute_time()+AVAudioTime.hostTime(forSeconds:0.02+delay+min(1.1,metres/900))))
+    }
+    private func shot(_ cal:Double,_ metres:Double)->AVAudioPCMBuffer? {
+        func nearest(_ list:[Double],_ v:Double)->Int {list.indices.min { abs(log(list[$0]/v))<abs(log(list[$1]/v)) } ?? 0}
+        return shots[Key(cal:nearest(Self.calibres,max(0.01,cal)),far:nearest(Self.reaches,max(1,metres)),black:black)]?.randomElement()
+    }
+    /// pan is -1 for the left edge of the picture and 1 for the right one.
+    func play(_ what:Shot,_ metres:Double,pan:Double=0) {
+        guard active else {return}
+        switch what {
+        case .guns(let cal,let count,let over):
+            guard room(count,1.2+cal*3) else {return}
+            for k in 0..<count {
+                play(shot(cal*Double.random(in:0.92...1.08),metres),metres,count>1 ? (Double(k)+Double.random(in:0...0.6))/Double(count)*over:0,0.85/sqrt(Double(count)),pan)
+            }
+        case .muskets: if room(1,1.5) {play(rattles.randomElement(),metres*0.6,0,0.3,pan)}
+        case .blast: for (cal,delay,loud) in [(0.42,0.0,1.0),(0.4,0.16,0.8),(0.42,0.5,0.45)] {play(shot(cal,metres),metres,delay,loud)}
+        }
+    }
+    /// How far away a place on a plan sounds: near the middle of a close view it is loud, at the edges and from afar it is soft. x and y run from -1 to 1.
+    static func distance(_ x:Double,_ y:Double,_ zoom:Double)->Double {max(60,min(1400,(130+450*min(1.6,hypot(x,y)))/sqrt(max(0.5,zoom))))}
+}

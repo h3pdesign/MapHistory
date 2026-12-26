@@ -20,6 +20,7 @@ import {packModels} from './tv-models.mjs'
 import {packSea} from './tv-sea.mjs'
 import {packGuns} from './tv-guns.mjs'
 import {gunsOf} from '../src/battles/guns.js'
+import {calibreOf} from '../src/battleSound.js'
 import {packLineages} from './tv-lineages.mjs'
 import {packRaids} from './tv-raids.mjs'
 import {packWars} from './tv-wars.mjs'
@@ -615,7 +616,7 @@ for(const {id} of battles){
     clashes:clashes.map(([from,to,x,y,name])=>({from,to,x,y,name:say(name),
       units:sectors[name].map(unit=>({unit:names.indexOf(unit),from:joins[unit]??0}))})),
     held:(data.held||[]).map(([army,stages])=>({army,stages:stages.map(([at,points])=>({at,points}))})),
-    fire:barrages.map(([from,to,unit,at])=>({from,to,unit:units.indexOf(unit),...sea?{x:0,y:0,target:units.indexOf(at)}:{x:at[0],y:at[1]}})),
+    fire:barrages.map(([from,to,unit,at])=>({from,to,unit:units.indexOf(unit),cal:calibreOf(unit[1],guns.get(units.indexOf(unit)),battles.find(b=>b.id===id).year),...sea?{x:0,y:0,target:units.indexOf(at)}:{x:at[0],y:at[1]}})),
     totals:(data.totals||[]).map(row=>row.map(say)),
     notes:{strength:say(data.strengthNote||'Campaign strength · parent units overlap · — unavailable'),
       loss:say(data.campaign?'Final losses · campaign totals except Prussia (18 June) · — unavailable':'Losses where a source gives them · — unavailable')}

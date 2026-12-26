@@ -211,7 +211,7 @@ final class SeaScene {
     private static let quiver=(0..<4000*8).map { $0%8==3 ? Float(-1e6):0 }
     @ObservationIgnored private(set) var shadowView:simd_float4x4?
     @ObservationIgnored var stage=CGSize(width:1300,height:700)
-    @ObservationIgnored var boom:((Double,Bool)->Void)?
+    @ObservationIgnored var boom:((GunSound.Shot,Double)->Void)?
     @ObservationIgnored private var ships:[Ship?]=[]
     @ObservationIgnored private var pose=Pose()
     @ObservationIgnored private var want=Pose()
@@ -378,7 +378,7 @@ final class SeaScene {
                 for j in 0..<3 {puff(.splash,q,SIMD3(some()-0.5,9+Double(j)*3+some()*2,some()-0.5),late,2.2,0.5,1.7-Double(j)*0.3)}
             }
         }
-        if sound {boom?(far,false)}
+        if sound {boom?(.guns(cal:clamp(p.length/350,0.07,0.17),count:min(4,count),over:1.6),far)}
     }
     /// Ships of oars: arrows and javelins, fire pots where the battle has them, arquebuses, or the guns over the bow of a galley.
     private func missiles(_ g:Int,_ when:Double,_ eye:SIMD3<Double>,_ sound:Bool) {
@@ -394,11 +394,12 @@ final class SeaScene {
                     puff(.flash,out,ahead*7,late,0.2,0.7,3.2);puff(.smoke,out,ahead*(13+some()*7),late,16+some()*12,1.4,9+some()*8)
                 }
                 if gap>60 {for j in 0..<4 {puff(.splash,SIMD3(b.at.x+(some()-0.5)*30,0.3,b.at.z+(some()-0.5)*30),SIMD3(0,8+Double(j)*2.5,0),when+1.1,2.2,0.5,1.6-Double(j)*0.3)}}
-                if sound {boom?(far,false)}
+                if sound {boom?(.guns(cal:0.13,count:min(3,count),over:Double(count)*0.12),far)}
                 if p.arms=="bow",gap>90 {return}
             }else if p.arms=="all" {return}
         }
         guard gap<=170 else {return}
+        if sound,p.arms != "arrows",far<900 {boom?(.muskets,far)}
         let fire=plan.fireArrows && (when/7).truncatingRemainder(dividingBy:1)<0.5
         for k in 0..<(far>900 ? 5:18) {
             let from=a.point([(some()-0.5)*p.length*0.75,p.deck+1.5,(some()-0.5)*p.beam*0.6]),to=b.point([(some()-0.5)*q.length*0.95,q.deck+0.4,(some()-0.5)*q.beam*1.6]),late=when+some()*1.6
@@ -471,7 +472,7 @@ final class SeaScene {
                 for j in 0..<3 {puff(.dark,at,SIMD3(go.x*4,9+Double(j)*4,go.z*4),when+2.35,7+some()*4,4,20*size)}
             }
         }
-        if sound {boom?(far*0.6,false)}
+        if sound {boom?(.guns(cal:clamp(big*0.42,0.05,0.46),count:min(4,max(1,bearing.count)),over:0.35),far*0.6)}
     }
     /// Coal smoke from the funnels.
     private func steam(_ t:Double,_ from:Double,_ to:Double,_ eye:SIMD3<Double>) {
@@ -513,7 +514,7 @@ final class SeaScene {
             puff(k%3==0 ? .smoke:.dark,SIMD3(x+cos(a)*r,6+up*1.6,z+sin(a)*r),SIMD3(cos(a)*16,14+up*0.7,sin(a)*16),when+0.3+some(),30+some()*14,9,34)
         }
         let eye=pose.eye
-        if sound {boom?(hypot(x-eye.x,z-eye.z)*0.3,true)}
+        if sound {boom?(.blast,hypot(x-eye.x,z-eye.z)*0.3)}
     }
     private func fight(_ t:Double,_ from:Double,_ to:Double,_ sound:Bool) {
         let eye=pose.eye
