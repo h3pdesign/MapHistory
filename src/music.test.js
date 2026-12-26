@@ -34,6 +34,17 @@ test('regions outside Europe always have music of their own',async()=>{
     }
   }
 })
+test('every expedition has several pieces of its years and places',async()=>{
+  const folder=new URL('public/expeditions/',root),trips=[]
+  for(const name of await readdir(folder))if(/^index-\d+\.json$/.test(name))trips.push(...JSON.parse(await readFile(new URL(name,folder),'utf8')))
+  const play=({kind,year,terms})=>choosePieces({area:kind==='polar'?'a':'x',years:[year,year],places:terms.split(/[^\p{L}]+/u)}).map(p=>p.id)
+  assert.ok(trips.length)
+  for(const trip of trips)assert.ok(play(trip).length>=(trip.year<1200?2:4),trip.id+' '+play(trip))
+  assert.ok(choosePieces({area:'x',years:[1768,1790]}).length>=15)
+  const words=new Set(trips.flatMap(trip=>trip.terms.split(/[^\p{L}]+/u)))
+  for(const {id,places} of pieces)for(const name of places||[])assert.ok(words.has(name),id+' '+name)
+  assert.ok(!choosePieces({area:'x',years:[1768,1790]}).some(p=>p.places))
+})
 test('the music follows the period',()=>{
   assert.equal(first('R',-91,374),'rome')
   assert.equal(first('E',-3000,-30),'egypt')
@@ -42,7 +53,7 @@ test('the music follows the period',()=>{
   assert.equal(first('2',1939,1945),'ww2')
   assert.equal(first('X',1861,1865),'civilwar')
   assert.equal(first('V',793,1066),'vikings')
-  assert.equal(first('x',1768,1790),'grenadiers')
+  assert.equal(choosePieces({area:'x',years:[1768,1790],first:'grenadiers'})[0].id,'grenadiers')
   assert.equal(choosePieces({area:'w',years:[1815,1815],first:'grenadiers'})[0].id,'grenadiers')
   assert.equal(first('m',-4000,-1700),'stone')
   for(let year=-12000;year<=2026;year+=50)assert.ok(choosePieces({area:'A',years:[year,year]}).length,year)
