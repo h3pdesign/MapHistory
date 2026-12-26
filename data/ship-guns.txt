@@ -7,6 +7,7 @@
 #   place: 4t2 four twin turrets (joined by "+"), c casemates, s single mounts, aa anti-aircraft, tt torpedo tubes, lower middle upper quarter forecastle main ends: decks of a ship under sail.
 #   ~80 planes: aircraft. ram: a ram at the bow.
 
+@vasamuseet https://www.vasamuseet.se/en/explore/vasa-history/machine-of-war Vasa Museum, A machine of war
 @james1716 https://archive.org/details/navalhistoryofgr01jameuoft William James, The Naval History of Great Britain, vol. 1, gun establishment of 1716
 @jamesfr https://archive.org/details/navalhistoryofgr01jameuoft William James, The Naval History of Great Britain, vol. 1, table of the French navy
 @jamesfrig https://archive.org/details/navalhistoryofgr01jameuoft William James, The Naval History of Great Britain, vol. 1, on the armament of frigates
@@ -282,6 +283,7 @@ frederik | Flat-bottomed ship with sails and oars | Flachbodenschiff mit Segeln 
 lineship | Fourth-rate ship of the line, 60 guns | Linienschiff vierten Ranges, 60 Kanonen
 packet | Brig, called a packet boat, 14 guns | Brigg, Paketboot genannt, 14 Kanonen
 endeavour | Bark, a former Whitby collier | Bark, ein früheres Kohlenschiff aus Whitby
+vasa | Two-decked warship (regal ship), 64 guns | Kriegsschiff mit zwei Batteriedecks (Regalschiff), 64 Kanonen | 1628 | vasamuseet | 24x24pdr lower;24x24pdr upper;8x3pdr;2x1pdr
 resolution | Sloop of war, a former Whitby collier, 12 guns | Kriegssloop, ein früheres Kohlenschiff aus Whitby, 12 Kanonen
 frenchship | Storeship of the French navy | Versorgungsschiff der französischen Marine
 etoile | Storeship of the French navy | Versorgungsschiff der französischen Marine

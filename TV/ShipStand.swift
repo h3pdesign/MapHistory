@@ -9,6 +9,8 @@ struct StandParts: @unchecked Sendable {
         /// Smallest and largest x, y and z of the ship.
         let box:[Double]
         let dry:Bool
+        /// An aircraft: she hangs over a small foot, and no water is near.
+        let air:Bool?
         /// Middle, width and height of the name plate.
         let plate:[Double]
     }
@@ -29,6 +31,8 @@ struct StandParts: @unchecked Sendable {
         let box:[Double]?
         let size:[Double]?
         let form:[String:String]?
+        /// An aircraft of the bombing war.
+        var plane:String?
     }
     private static let specs:[String:Spec]=CollectionFiles.read("sea/stands") ?? [:]
     private static let hours=(CollectionFiles.read("sea/kits") as SeaPlan.Kits?)?.hours ?? []
@@ -46,8 +50,12 @@ struct StandParts: @unchecked Sendable {
     @ObservationIgnored private var want=(angle:28.0,height:13.0,zoom:0.9)
     @ObservationIgnored private var time=2.0
 
-    init?(_ model:String) {
+    convenience init?(_ model:String) {
         guard let spec=Self.specs[model] else {return nil}
+        self.init(spec)
+    }
+    convenience init?(plane:String) {self.init(Spec(name:nil,model:nil,steel:nil,row:nil,flags:nil,length:nil,beam:nil,wide:nil,box:nil,size:nil,form:nil,plane:plane))}
+    private init?(_ spec:Spec) {
         self.spec=spec
         // Late morning with few clouds, as the register of the website has it.
         let up=36*Double.pi/180,a=142*Double.pi/180,wind=252*Double.pi/180
@@ -63,12 +71,14 @@ struct StandParts: @unchecked Sendable {
     /// Has the stand made, with the name of the ship on its plate.
     func build(title:String,sub:String) async {
         var order:[String:Any]=["title":title,"sub":sub]
-        if let form=spec.form {order["size"]=spec.size;order["form"]=form}
+        if let plane=spec.plane {order["plane"]=plane}
+        else if let form=spec.form {order["size"]=spec.size;order["form"]=form}
         else if let name=spec.name {order["name"]=name}
         else {order["length"]=spec.length;order["beam"]=spec.beam;order["wide"]=spec.wide;order["box"]=spec.box}
         guard let data=try? JSONSerialization.data(withJSONObject:order),let text=String(data:data,encoding:.utf8),
               let made=await DrawnMap.shared.stand(text),let f=made.facts,!Task.isCancelled else {return}
-        let tall=f.box[4],middle=SIMD3(f.mid,tall*0.42,0),reach=simd_length(SIMD3(f.long/2,tall*0.55,f.wide/2))*1.04
+        let air=f.air==true,tall=f.box[4],middle=SIMD3(f.mid,air ? 0:tall*0.42,0)
+        let reach=(air ? f.length*0.62:simd_length(SIMD3(f.long/2,tall*0.55,f.wide/2)))*1.04
         let sun=SIMD3(Double(light.sun.x),Double(light.sun.y),Double(light.sun.z)),cast=View3D.flat(reach,1,reach*4)*View3D.look(middle+sun*reach*2,middle)
         shadowView=View3D.single(cast)
         light.shadowFrom=View3D.single(simd_double4x4(SIMD4(0.5,0,0,0),SIMD4(0,-0.5,0,0),SIMD4(0,0,1,0),SIMD4(0.5,0.5,0,1))*cast)
@@ -109,12 +119,21 @@ struct StandParts: @unchecked Sendable {
     private func distance(_ f:StandParts.Facts,_ middle:SIMD3<Double>,_ aspect:Double,_ tall:Double)->Double {
         let a=28*Double.pi/180,e=13*Double.pi/180,towards=SIMD3(sin(a)*cos(e),sin(e),cos(a)*cos(e)),right=SIMD3(cos(a),0,-sin(a)),above=simd_cross(towards,right)
         let low = -f.sea-f.high,top=f.box[4],rig=f.beam*1.25,l=f.length,edge=f.lip*2.6
+        func far(_ corners:[SIMD3<Double>])->Double {
+            corners.reduce(l*0.4) { far,p in
+                let q=p-middle,d=simd_dot(q,towards)
+                return max(far,abs(simd_dot(q,right))/(tall*aspect)+d,abs(simd_dot(q,above))/tall+d)
+            }
+        }
+        if f.air==true {
+            let b=f.box,foot=[-1.0,1].flatMap { x in [-1.0,1].map { SIMD3(x*l*0.18,low,$0*l*0.11) } }
+            // The wings are to stay in the picture all the way round.
+            let round=max(l,f.beam)/2*(1+1/pow(tall*aspect,2)).squareRoot()
+            return max(round,far([SIMD3(b[0],0,0),SIMD3(b[3],0,0),SIMD3(b[0],b[4],0)]+foot))
+        }
         var corners=[SIMD3(f.box[0],top*0.35,0),SIMD3(f.box[3],top*0.35,0),SIMD3(-l*0.25,top*0.97,0),SIMD3(l*0.22,top,0)]
         for x in [f.from-edge,f.to+edge] {for z in [f.wide/2+edge,-f.wide/2-edge] {corners.append(SIMD3(x,low,z))}}
         for x in [-l*0.25,l*0.22] {for z in [rig,-rig] {corners.append(SIMD3(x,top*0.55,min(1.6*f.wide,z)))}}
-        return corners.reduce(l*0.4) { far,p in
-            let q=p-middle,d=simd_dot(q,towards)
-            return max(far,abs(simd_dot(q,right))/(tall*aspect)+d,abs(simd_dot(q,above))/tall+d)
-        }
+        return far(corners)
     }
 }

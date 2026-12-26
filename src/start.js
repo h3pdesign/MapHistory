@@ -10,10 +10,12 @@ import {app,touchApp} from './app.js'
 import {links} from './links.js'
 import {paintersAtWork,picture,turn} from './paintersAtWork.js'
 import {journeyGroups} from './startJourneys.js'
+import {startCities} from './startCities.js'
 import {startOrders} from './startOrders.js'
 import {startHistorians} from './startHistorians.js'
 import {startRaids} from './startRaids.js'
 import {startWars} from './startWars.js'
+import {startFlights} from './startFlights.js'
 import {linerPicture,startLiners} from './startLiners.js'
 import {ring} from './raidsScale.js'
 import {startLineages} from './startLineages.js'
@@ -67,7 +69,7 @@ const sections=()=>[
     rows:[['england','England'],['france','France','Frankreich'],['empire','Empire and Germany','Reich und Deutschland'],['russia','Russia','Russland']].map(([id,en,de=en])=>[t(en,de),'?throne='+id])},
   {id:'ships',row:'archive',name:t('Ships register','Schiffsregister'),
     text:t('Ships of the voyages and sea battles and famous liners as coloured models to turn, with their stories.','Schiffe der Reisen und Seeschlachten und berühmte Liner als farbige Modelle zum Drehen, mit ihren Geschichten.'),
-    rows:[[t('Cook’s Resolution in detail','Cooks Resolution im Detail'),'?special=resolution'],[t('Ocean liners','Ozeanliner'),'?type=liner'],[t('All ships','Alle Schiffe'),''],[t('Ships of discovery','Schiffe der Entdecker'),'?period=discovery&stories'],['HMS Victory','?ship=victory-1795']]},
+    rows:[[t('Cook’s Resolution in detail','Cooks Resolution im Detail'),'?special=resolution'],[t('All models of the atlas','Alle Modelle des Atlas'),links.models],[t('Ocean liners','Ozeanliner'),'?type=liner'],[t('Ships of discovery','Schiffe der Entdecker'),'?period=discovery&stories']]},
   {id:'enlightenment',row:'archive',name:t('The Enlightenment','Die Aufklärung'),
     text:t('Kant, Lessing, Voltaire and 76 others: where they lived, met and quarrelled.','Kant, Lessing, Voltaire und 76 andere: wo sie lebten, sich trafen und stritten.'),
     rows:[['1740-1758','Voltaire and the king','Voltaire und der König'],['1751-1772','Encyclopédie and salons','Encyclopédie und Salons'],['1770-1783','Reform and revolt','Reform und Aufstand'],['1784-1804','What is Enlightenment?','Was ist Aufklärung?']].map(([years,en,de])=>[t(en,de),links.enlightenment+'&years='+years])},
@@ -173,6 +175,11 @@ export function createStart(go){
         <p>${t('The places where people and machines landed on the Moon, and the flights there in 3D. With the first satellites and the Mercury programme.','Die Orte, an denen Menschen und Maschinen auf dem Mond landeten, und die Flüge dorthin in 3D. Mit den ersten Satelliten und dem Mercury-Programm.')}</p>
         <a class="all" href="${links.moon}">${t('Open the Moon','Den Mond öffnen')}</a><nav aria-label="${t('More on the Moon','Mehr zum Mond')}"><a href="${links.moon}?view=journey">${t('All journeys','Alle Reisen')}</a><a href="${links.moon}?view=earth&list=early">${t('First satellites and Mercury','Erste Satelliten und Mercury')}</a></nav></div>
       <ul aria-label="${t('Flights','Flüge')}">${missions.map(([id,name,year])=>`<li><a href="${links.moon}?mission=${id}"><img src="./moon/photos/${id}.webp" alt="" loading="lazy"><strong>${name}</strong><small>${year}</small></a></li>`).join('')}</ul></section>`
+    const flyovers=`<section class="feature zeppelins"><a class="cover" href="${links.zeppelins}">${picture('zeppelins')}<span>${t('The Graf Zeppelin over the Dead Sea, 1929','Der Graf Zeppelin über dem Toten Meer, 1929')}</span></a>
+      <div class="about">${title({name:t('Zeppelin flyovers','Zeppelinflüge'),to:links.zeppelins})}
+        <p>${t(`Fly along on ${startFlights.length} great journeys over mountains, seas and cities, by day and night. With 20 airships as models to turn and the lives of the people behind them.`,`Fliegen Sie mit auf ${startFlights.length} großen Fahrten über Berge, Meere und Städte, bei Tag und Nacht. Mit 20 Luftschiffen als Modelle zum Drehen und dem Leben der Menschen dahinter.`)}</p>
+        <a class="all" href="${links.zeppelins}">${t('All flights','Alle Fahrten')}</a><nav aria-label="${t('More on the Zeppelins','Mehr zu den Zeppelinen')}"><a href="${links.zeppelins}?list=ships">${t('Airships','Luftschiffe')}</a><a href="${links.zeppelins}?list=people">${t('People','Menschen')}</a><a href="${links.history}?area=ž">${t('Map and events','Karte und Ereignisse')}</a></nav></div>
+      <ul aria-label="${t('Flights','Fahrten')}">${startFlights.map(([id,year,...name])=>`<li><a href="${links.zeppelins}?flight=${id}"><img src="./start/flyovers/${id}.webp" alt="" loading="lazy"><strong>${t(...name)}</strong><small>${year}</small></a></li>`).join('')}</ul></section>`
     const fleet=links.ships+'?type=liner'
     const liners=`<section class="feature liners"><a class="cover" href="${fleet}">${picture('liners')}<span>${t('To one scale, from 1838 to 2004','In einem Maßstab, von 1838 bis 2004')}</span></a>
       <div class="about">${title({name:t('Famous ocean liners','Berühmte Ozeanliner'),to:links.liners})}
@@ -184,6 +191,9 @@ export function createStart(go){
         <p>${t('99 Christian orders with their habits, rules and ways of life, each in its own colour and with its houses on the map.','99 christliche Orden mit Ordenskleid, Regel und Lebensweise, jeder in eigener Farbe und mit seinen Häusern auf der Karte.')}</p></div>
         <nav aria-label="${t('Orders','Orden')}">${[['tree','Family tree','Stammbaum'],['ways','Differences','Unterschiede']].map(([id,en,de])=>`<a href="${order(id)}">${t(en,de)}</a>`).join('')}<a href="${links.orders}">${t('On the map','Auf der Karte')}</a></nav></div>
       <ol>${startOrders.map(([id,year,en,de])=>`<li><a href="${order(id)}"><img src="./start/orders/${id}.svg" alt="" loading="lazy"><strong>${t(en,de)}</strong><small>${year<500?t('c. ','um '):''}${year}</small></a></li>`).join('')}</ol></section>`
+    const cities3d=`<section class="wide cities3d"><div class="head"><div>${title({name:t('Cities in 3D','Städte in 3D'),to:startCities[0][0]})}
+        <p>${t('Fly over three great cities as they once stood, down to the single house, and watch them grow through the years.','Fliegen Sie über drei große Städte, wie sie einst standen, bis hinab zum einzelnen Haus, und sehen Sie zu, wie sie über die Jahre wachsen.')}</p></div></div>
+      <ol>${startCities.map(([to,image,years,name,text])=>`<li><a href="${to}"><img src="./start/${image}.webp" alt="" loading="lazy"><strong>${t(...name)}</strong><small>${spanText(years)}</small><span>${t(...text)}</span></a></li>`).join('')}</ol></section>`
     const historian=id=>links.historians+'&historians='+id
     const historians=`<section class="wide monks historians"><div class="head"><div>${title({name:t('Greek and Roman historians','Griechische und römische Historiker'),to:historian('cards')})}
         <p>${t('49 writers from Hecataeus to Procopius: their lives and works, the journeys they made, and what they say about the events on the map.','49 Autoren von Hekataios bis Prokop: ihr Leben und ihre Werke, ihre Reisen und was sie über die Ereignisse auf der Karte sagen.')}</p></div>
@@ -209,7 +219,7 @@ export function createStart(go){
       <ol>${people.map(([key,en,de,when,wann])=>`<li><a href="${to(key)}"><img src="./lineages/${file}/${key}-s.webp" alt="" loading="lazy"><strong>${t(en,de||en)}</strong><small>${t(when,wann||when)}</small></a></li>`).join('')}</ol></section>`
     }).join('')
     const [first,...others]=all.filter(s=>s.tabs).map(wide)
-    q('.sectionCards').innerHTML=first+'<section class="studio"></section>'+others[0]+moon+liners+historians+ruled+monks+worldwars+raids+others.slice(1).join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
+    q('.sectionCards').innerHTML=first+'<section class="studio"></section>'+cities3d+others[0]+moon+flyovers+liners+historians+ruled+monks+worldwars+raids+others.slice(1).join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
       .map(row=>`<div class="cards ${row[0].row}${row.length<3?' flat':row.length===4?' four':''}">${row.map(card).join('')}</div>`).join('')
     q('.studio').replaceWith(painters.el)
     painters.render()

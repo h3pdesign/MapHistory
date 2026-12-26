@@ -1,0 +1,41 @@
+# Written by scripts/zeppelins.py from data/zeppelins.txt. Change the flights there.
+side Z | #1c5a9e | Airships | Luftschiffe
+side W | #a8322d | Raids and war flights | Angriffe und Kriegsfahrten
+title | Flights | Fahrten
+
+= zeppelins-pioneers | 1908-1913 | 11,48.5,14 | First long flights 1908–1913 | Erste große Fahrten 1908–1913
+Z l 1908 | The long flight of LZ 4 | Die große Fahrt von LZ 4 | 4–5 Aug 1908 | 4.–5. Aug. 1908 | Friedrichshafen 9.44,47.65; Konstanz 9.17,47.66; Schaffhausen 8.63,47.7; Basel 7.59,47.56; Strasbourg 7.74,48.58; Mannheim 8.46,49.49; Nierstein 8.34,49.87; Mainz 8.27,50; 8.46,49.49; 8.9,49; Echterdingen 9.17,48.7
+Z l 1913 | With the count to Vienna | Mit dem Grafen nach Wien | 9 Jun 1913 | 9. Juni 1913 | Baden-Baden 8.19,48.78; Stuttgart 9.18,48.78; Ulm 10,48.4; 11.58,48.35; Passau 13.46,48.57; Linz 14.29,48.31; 15.4,48.3; Schönbrunn 16.31,48.185; Vienna 16.37,48.21; Aspern 16.48,48.22
+
+= zeppelins-raids | 1915-1918 | 4,52.6,14 | Raids on Britain 1915–1918 | Angriffe auf Großbritannien 1915–1918
+again
+W l 1915 | The first raid on Britain | Der erste Angriff auf Großbritannien | 19–20 Jan 1915 | 19.–20. Jan. 1915 | Fuhlsbüttel 9.99,53.63; 7.9,54; North Sea 4,53.4; Norfolk coast 1.66,52.8; Great Yarmouth 1.73,52.61; 2.6,52.75; 5,53.6; Fuhlsbüttel 9.99,53.63
+W l 1915 | The first Zeppelin over London | Der erste Zeppelin über London | 31 May – 1 Jun 1915 | 31. Mai – 1. Juni 1915 | Evere 4.4,50.87; 3.2,51.25; Margate 1.42,51.39; Southend 0.72,51.54; 0.1,51.62; Stoke Newington -0.075,51.56; Shoreditch -0.078,51.527; Stepney -0.045,51.515; Stratford 0.003,51.541; Leytonstone 0.01,51.565; Foulness 0.9,51.62; 3,51.4; Evere 4.4,50.87
+W l 1915 | Mathy’s night over London | Mathys Nacht über London | 8–9 Sep 1915 | 8.–9. Sept. 1915 | Hage 7.3,53.61; 4,53.5; The Wash 0.4,52.95; King’s Lynn 0.4,52.75; Cambridge 0.12,52.2; Ware -0.03,51.81; Golders Green -0.2,51.58; Bloomsbury -0.122,51.52; Smithfield -0.098,51.518; Liverpool Street -0.082,51.518; 0.3,52.1; Caister 1.73,52.65; 4,53.3; Hage 7.3,53.61
+W l 1918 | The last raid | Der letzte Angriff | 5 Aug 1918 | 5. Aug. 1918 | East Frisian coast 7.23,53.62; 4.5,53.6; Off the Norfolk coast 2.5,53.25; Off Wells-next-the-Sea 0.95,53.05
+
+= zeppelins-africa | 1917-1917 | 27,30,5 | To Africa 1917 | Nach Afrika 1917
+again
+W l 1917 | L 59 to Africa and back | L 59 nach Afrika und zurück | 21–25 Nov 1917 | 21.–25. Nov. 1917 | Yambol 26.5,42.48; Adrianople 26.56,41.67; Panderma 27.97,40.35; Balikesir 27.88,39.65; Smyrna 27.14,38.42; Between Crete and Rhodes 26.7,35.7; African coast 26.6,31.6; Farafra 27.97,27.06; Dakhla 29,25.5; 30.2,20.5; Turning point 30,16.5; 29.4,20.5; Dakhla 29,25.5; 27.97,27.06; Sollum 25.3,31.5; Adalia 30.7,36.88; 30.6,38; 29.2,38.6; Constantinople 28.97,41.01; Burgas 27.47,42.5; Yambol 26.5,42.48
+
+= zeppelins-berlin | 1919-1919 | 11,50,14 | Friedrichshafen to Berlin 1919 | Friedrichshafen–Berlin 1919
+Z l 1919 | The daily airship to Berlin | Das tägliche Luftschiff nach Berlin | 15 Sep 1919 | 15. Sept. 1919 | Friedrichshafen 9.48,47.66; Ulm 10,48.4; Nuremberg 11.08,49.45; 11.92,50.32; Leipzig 12.37,51.34; Potsdam 13.06,52.4; Staaken 13.14,52.53
+
+= zeppelins-ocean | 1924-1937 | -35,40,2.4 | Across the Atlantic 1924–1937 | Über den Atlantik 1924–1937
+again
+Z l 1924 | The gift that flew itself across | Das Geschenk, das selbst über das Meer kam | 12–15 Oct 1924 | 12.–15. Okt. 1924 | Friedrichshafen 9.48,47.66; Basel 7.59,47.56; 4.8,46.6; Gironde -1.1,45.55; Northern Spain -7.5,43.95; -17,40.5; Azores -27.2,38.65; -38,41; Newfoundland Bank -50,45; Sable Island -59.9,43.95; Boston -71.06,42.36; New York -74,40.71; Lakehurst -74.32,40.03
+Z l 1928 | The first paying guests across the Atlantic | Die ersten zahlenden Gäste über den Atlantik | 11–15 Oct 1928 | 11.–15. Okt. 1928 | Friedrichshafen 9.48,47.66; 7.59,47.56; Rhône 4.8,44.3; 3.2,42.4; 0.3,39; Gibraltar -5.4,36.05; Madeira -16.9,32.7; In the squall -38,32.5; Bermuda -64.7,32.6; Cape Charles -75.95,37.12; Washington -77.04,38.9; Baltimore -76.61,39.29; Philadelphia -75.16,39.95; New York -74,40.71; Lakehurst -74.32,40.03
+Z l 1937 | The last flight of the Hindenburg | Die letzte Fahrt der Hindenburg | 3–6 May 1937 | 3.–6. Mai 1937 | Frankfurt 8.6,50.03; Cologne 6.96,50.94; Dutch coast 4.2,52; 1.5,51; Beachy Head 0.25,50.74; -6.5,49.6; -30,54; South of Greenland -44,56.5; Newfoundland -53,47.5; -64,44.2; Boston -71.06,42.36; Manhattan -73.97,40.78; Lakehurst -74.32,40.03; Along the coast -74.1,39.7; Lakehurst -74.32,40.03
+
+= zeppelins-graf | 1929-1931 | 20,40,1.4 | Voyages of the Graf Zeppelin | Reisen des Graf Zeppelin
+again
+Z l 1929 | To the Holy Land | Ins Heilige Land | 25–28 Mar 1929 | 25.–28. März 1929 | Friedrichshafen 9.48,47.66; Lyon 4.84,45.76; Marseille 5.37,43.3; Corsica 9.41,43.03; Elba 10.3,42.78; Rome 12.5,41.9; Naples 14.25,40.83; Catanzaro 16.6,38.9; 22.5,36.3; Crete 25.13,35.45; Cyprus 32.4,34.75; Haifa 35,32.82; Jaffa 34.75,32.05; Jerusalem 35.23,31.78; Dead Sea 35.48,31.6; 34.6,31.9; 29.5,35; Athens 23.73,37.97; Ithaca 20.7,38.4; Olympus 22.35,40.08; 19.4,41.3; Split 16.44,43.51; Lake Balaton 17.7,46.8; Vienna 16.37,48.21; 12.1,47.9; Friedrichshafen 9.48,47.66
+Z l 1929 | Around the world | Rund um die Welt | 15 Aug – 4 Sep 1929 | 15. Aug. – 4. Sept. 1929 | Friedrichshafen -350.52,47.66; Berlin -346.6,52.52; Königsberg -339.5,54.7; -330,58.5; -315,60; Ural -300,60.5; Yenisei -270,62.5; Yakutsk -230.27,62.03; Stanovoy Mountains -223,57.5; -218.5,47; Kasumigaura -219.8,36.05; -200,42; Date line -180,45; -150,44; San Francisco -122.45,37.8; Los Angeles -118.33,33.92; El Paso -106.5,31.8; Kansas City -94.6,39.1; Chicago -87.62,41.89; -81.7,41.5; New York -74,40.71; Lakehurst -74.32,40.03; -40,43; -2,46; Friedrichshafen 9.48,47.66
+Z l 1930 | The great triangle to Brazil | Das große Dreieck nach Brasilien | 18 May – 6 Jun 1930 | 18. Mai – 6. Juni 1930 | Friedrichshafen 9.48,47.66; 4.8,44.3; 0.3,39; Seville -5.98,37.39; -16,28; Cape Verde -24,15.5; Equator -30,0; Recife -34.9,-8.05; -38.5,-13; Rio de Janeiro -43.2,-22.9; -38.5,-13; Recife -34.9,-8.05; -50,5; Barbados -59.5,13.2; -70,27; Lakehurst -74.32,40.03; -40,40; Seville -5.98,37.39; 0.3,39; 4.8,44.3; Friedrichshafen 9.48,47.66
+Z l 1931 | To the edge of the Arctic | An den Rand der Arktis | 24–31 Jul 1931 | 24.–31. Juli 1931 | Friedrichshafen 9.48,47.66; Berlin 13.14,52.53; 24.75,59.44; Leningrad 30.3,59.94; Lake Ladoga 31.1,60.3; 37.1,63.8; Archangel 40.5,64.54; 44,70.5; 46.1,77.8; Hooker Island 52.8,80.33; Prince Rudolf Island 58,81.75; 65,81.7; 87.5,81.2; Severnaya Zemlya 94,79.6; Taimyr 100,76.5; 87.8,74.7; Dikson 80.5,73.5; 72.5,75.8; Novaya Zemlya 63,76; 53,71.5; 44,67.5; 33.8,61.6; Leningrad 30.3,59.94; Tempelhof 13.4,52.47; Friedrichshafen 9.48,47.66
+
+= zeppelins-chicago | 1933-1933 | -40,20,1.6 | To Chicago 1933 | Nach Chicago 1933
+Z l 1933 | To the World’s Fair in Chicago | Zur Weltausstellung nach Chicago | 14 Oct – 2 Nov 1933 | 14. Okt. – 2. Nov. 1933 | Friedrichshafen 9.48,47.66; 4.8,44.3; 0.3,39; Gibraltar -5.6,35.95; -24,15.5; Recife -34.9,-8.05; -38.5,-13; Rio de Janeiro -43.2,-22.9; -38.5,-13; Recife -34.9,-8.05; -50,5; -62,17; -75,23.5; Miami -80.2,25.8; -86,30.4; -86.8,36.2; Akron -81.52,41.08; Chicago -87.62,41.89; Akron -81.52,41.08; Pittsburgh -80,40.44; Washington -77.04,38.9; Cape May -74.9,38.9; -40,39; Seville -5.98,37.39; 0.3,39; 4.8,44.3; Friedrichshafen 9.48,47.66
+
+= zeppelins-radar | 1939-1939 | 3,54.5,9 | The last voyage 1939 | Die letzte Reise 1939
+Z l 1939 | Listening for British radar | Lauschen nach britischem Radar | 2–4 Aug 1939 | 2.–4. Aug. 1939 | Frankfurt 8.6,50.03; Hildesheim 9.95,52.15; 5.5,53.5; Off Lowestoft 2.4,52.4; 1.5,54; Off Aberdeen -0.8,57; -0.5,59.2; 4,57.5; Frankfurt 8.6,50.03

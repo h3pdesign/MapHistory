@@ -1,0 +1,21 @@
+DbvTown 18.1090 42.6409 Dubrovnik (Ragusa)
+DbvCathedral 18.1104 42.6399 Dubrovnik Cathedral~Kathedrale von Dubrovnik
+DbvStradun 18.1092 42.6413 Stradun, Dubrovnik
+DbvFranciscan 18.1077 42.6417 Franciscan monastery, Dubrovnik~Franziskanerkloster, Dubrovnik
+DbvRector 18.1107 42.6403 Rector’s Palace, Dubrovnik~Rektorenpalast, Dubrovnik
+DbvOnofrio 18.1073 42.6416 Great Onofrio Fountain, Dubrovnik~Großer Onofrio-Brunnen, Dubrovnik
+DbvSynagogue 18.1102 42.6416 Synagogue, Dubrovnik~Synagoge, Dubrovnik
+DbvMinceta 18.1084 42.6430 Minčeta, Dubrovnik
+DbvPile 18.1068 42.6418 Pile Gate, Dubrovnik~Pile-Tor, Dubrovnik
+DbvLazareti 18.1146 42.6419 Lazareti, Dubrovnik
+DbvLokrum 18.1208 42.6248 Lokrum
+DbvGruz 18.0855 42.6595 Gruž, Dubrovnik
+DbvCavtat 18.2180 42.5810 Cavtat
+KorLumbarda 17.1700 42.9230 Lumbarda, Korčula
+KorTown 17.1360 42.9615 Korčula (Curzola)
+KorCathedral 17.1362 42.9616 Saint Mark’s, Korčula~Sankt Markus, Korčula
+KorWalls 17.1353 42.9610 Walls of Korčula~Mauern von Korčula
+KorTownHall 17.1356 42.9610 Town Hall, Korčula~Rathaus, Korčula
+KorBadija 17.1622 42.9517 Badija near Korčula~Badija bei Korčula
+KorDominicans 17.1294 42.9627 Dominican monastery, Korčula~Dominikanerkloster, Korčula
+KorFort 17.1307 42.9586 Fortica, Korčula

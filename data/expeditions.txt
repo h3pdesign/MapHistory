@@ -6761,3 +6761,153 @@ roman-theophilus|356|c. 356|sea|Theophilus the Indian|Constantius II sends a bis
 43.33 12.6
 39.68 15.27
 38.72 14.13 Aksum||On the way back he visits the Aksumites and then returns to the empire. In a letter of about the same time Constantius tries to win the kings of Aksum for his side in the church dispute.|Auf dem Rückweg besucht er die Aksumiten und kehrt dann ins Reich zurück. In einem Brief aus derselben Zeit will Constantius die Könige von Aksum im Kirchenstreit auf seine Seite ziehen.
+
+l59-africa|1917|1917|air|Ludwig Bockholt|L 59 · Without landing to Africa and back|L 59 · Ohne Landung nach Afrika und zurück|https://www.gutenberg.org/ebooks/32570
+26.5 42.48 Yambol~Jambol|1917-11-21|Two attempts have failed in storms. Now the ship heads south with 22 men.|Zwei Versuche sind an Stürmen gescheitert. Nun fährt das Schiff mit 22 Mann nach Süden.
+26.56 41.67
+27.97 40.35
+27.88 39.65
+27.14 38.42 Smyrna|1917-11-21|Evening over the Gulf of Smyrna. Behind Crete a thunderstorm waits, and blue flames flicker on the hull.|Abend über dem Golf von Smyrna. Hinter Kreta wartet ein Gewitter, und blaue Flämmchen züngeln an der Hülle.
+26.7 35.7
+26.6 31.6 African coast~Afrikanische Küste|1917-11-22|The ship reaches Africa at dawn. The heat of the desert shakes her so hard that many men are seasick.|Im Morgengrauen erreicht das Schiff Afrika. Die Hitze der Wüste schüttelt es so sehr, dass viele seekrank werden.
+27.97 27.06 Farafra|1917-11-22|The first of the green islands in the sand. People down there have never seen an airship.|Die erste der grünen Inseln im Sand. Dort unten hat noch nie jemand ein Luftschiff gesehen.
+29 25.5 Dakhla|1917-11-22|Second oasis. The forward engine has failed, so the ship can no longer send radio messages, only receive them.|Die zweite Oase. Der vordere Motor ist ausgefallen, und das Schiff kann nicht mehr funken, nur noch empfangen.
+30.2 20.5
+30 16.5 Turning point~Wendepunkt|1917-11-23|West of Khartoum Berlin’s order arrives: turn back, the troops have lost the land where the ship should come down.|Westlich von Khartum trifft der Befehl aus Berlin ein: umkehren, die Truppe hat das Land verloren, in dem das Schiff niedergehen sollte.
+29.4 20.5
+29 25.5 Dakhla|1917-11-23|North again, over the same oases. The nights are icy, the days hot.|Wieder nach Norden, über dieselben Oasen. Die Nächte sind eisig, die Tage heiß.
+27.97 27.06
+25.3 31.5 Sollum|1917-11-24|Out over the Mediterranean once more.|Wieder hinaus über das Mittelmeer.
+30.7 36.88 Adalia|1917-11-24|In the evening Asia Minor lies below. In the cold air at night the ship sinks almost to the ground, and cargo has to go overboard.|Am Abend liegt Kleinasien unter ihnen. In der kalten Nachtluft sinkt das Schiff fast bis zum Boden, und Ladung muss über Bord.
+30.6 38
+29.2 38.6
+28.97 41.01
+27.47 42.5
+26.5 42.48 Yambol~Jambol|1917-11-25|After 95 hours and 6,757 km she is back, with fuel for 64 more hours.|Nach 95 Stunden und 6.757 km ist sie zurück, mit Treibstoff für weitere 64 Stunden.
+
+lz126-atlantic|1924|1924|air|Hugo Eckener · Ernst Lehmann|LZ 126 · An airship as a war debt, across the Atlantic|LZ 126 · Ein Luftschiff als Kriegsschuld über den Atlantik|https://germanhistorydocs.org/en/weimar-germany-1918-1933/hugo-eckener-account-of-an-airships-atlantic-crossing-october-1924
+9.48 47.66 Friedrichshafen|1924-10-12|Thousands sing as the ship disappears into the mist. Four Americans are on board.|Tausende singen, als das Schiff im Dunst verschwindet. Vier Amerikaner sind an Bord.
+7.59 47.56
+4.8 46.6
+-1.1 45.55 Gironde|1924-10-12|The Atlantic lies ahead. Off the coast of Spain the wind is good.|Vor ihnen liegt der Atlantik. Vor der spanischen Küste steht der Wind günstig.
+-7.5 43.95
+-17 40.5
+-27.2 38.65 Azores~Azoren|1924-10-13|They drop mail over the islands. Then a strong south-west wind takes away half of their speed.|Über den Inseln werfen sie Post ab. Dann nimmt ihnen ein starker Südwestwind die halbe Geschwindigkeit.
+-38 41
+-50 45 Newfoundland Bank~Neufundlandbank|1924-10-14|Eckener turns north to get behind the storm. They pass over the fog at 2,000 metres.|Eckener biegt nach Norden ab, um hinter den Sturm zu kommen. In 2.000 Metern Höhe ziehen sie über den Nebel.
+-59.9 43.95 Sable Island|1924-10-14|The first light of America.|Das erste Licht Amerikas.
+-71.06 42.36 Boston|1924-10-15|Ships and factories greet them with their sirens in the night.|Schiffe und Fabriken grüßen sie nachts mit ihren Sirenen.
+-74 40.71 New York|1924-10-15|Three times around the skyscrapers. Traffic stands still.|Dreimal um die Wolkenkratzer. Der Verkehr steht still.
+-74.32 40.03 Lakehurst|1924-10-15|After 81 hours the ropes fall. President Coolidge speaks of an angel of peace.|Nach 81 Stunden fallen die Seile. Präsident Coolidge spricht von einem Engel des Friedens.
+
+graf-america|1928|1928|air|Hugo Eckener · Grace Drummond-Hay|The Graf Zeppelin takes the first guests to America|Der Graf Zeppelin bringt die ersten Fahrgäste nach Amerika|https://www.airships.net/lz127-graf-zeppelin/
+9.48 47.66 Friedrichshafen|1928-10-11|Sixty people are on board. Lady Grace Drummond-Hay is the only woman.|Sechzig Menschen sind an Bord. Lady Grace Drummond-Hay ist die einzige Frau.
+7.59 47.56
+4.8 44.3
+3.2 42.4
+0.3 39
+-5.4 36.05 Gibraltar|1928-10-12|The ship turns out over the ocean.|Das Schiff biegt auf den Ozean hinaus.
+-16.9 32.7 Madeira|1928-10-12|The last land for two days.|Das letzte Land für zwei Tage.
+-38 32.5 In the squall~In der Böe|1928-10-13|At breakfast a squall throws the ship about. Cloth hangs in shreds from the left fin. Eckener’s son Knut and three others climb out and patch it above the waves.|Beim Frühstück wirft eine Böe das Schiff umher. An der linken Flosse hängt der Stoff in Fetzen. Eckeners Sohn Knut und drei andere klettern hinaus und flicken ihn über den Wellen.
+-64.7 32.6
+-75.95 37.12 Cape Charles|1928-10-15|America in sight.|Amerika ist in Sicht.
+-77.04 38.9 Washington|1928-10-15|President Coolidge watches from the White House.|Präsident Coolidge schaut vom Weißen Haus aus zu.
+-76.61 39.29 Baltimore|1928-10-15|Schools and offices empty into the streets.|Aus Schulen und Büros strömen die Menschen auf die Straßen.
+-75.16 39.95 Philadelphia|1928-10-15|Aeroplanes fly beside the ship.|Flugzeuge begleiten das Schiff.
+-74 40.71 New York|1928-10-15|The torn fin can be seen from the streets of Manhattan.|Von den Straßen Manhattans aus ist die zerrissene Flosse zu sehen.
+-74.32 40.03 Lakehurst|1928-10-15|After 111 hours and 44 minutes, the longest flight ever made so far.|Nach 111 Stunden und 44 Minuten, der bis dahin längsten Fahrt überhaupt.
+
+graf-orient|1929|1929|air|Hugo Eckener|The Graf Zeppelin over the Orient|Der Graf Zeppelin über dem Orient|https://blog.zeppelin-museum.de/2019/03/25/eine-vergnuegungsreise-in-licht-und-sonne-die-orientfahrt-25-bis-28-maerz-1929/
+9.48 47.66 Friedrichshafen|1929-03-25|It is still cold on Lake Constance. The guests want to see the sun.|Am Bodensee ist es noch kalt. Die Gäste wollen die Sonne sehen.
+4.84 45.76
+5.37 43.3
+9.41 43.03
+10.3 42.78
+12.5 41.9 Rome~Rom|1929-03-25|Eckener sends greetings to the king and to Mussolini and circles over the city.|Eckener sendet Grüße an den König und an Mussolini und kreist über der Stadt.
+14.25 40.83 Naples~Neapel|1929-03-25|Past Vesuvius and Capri in the evening light.|Am Vesuv und an Capri vorbei im Abendlicht.
+16.6 38.9
+22.5 36.3
+25.13 35.45 Crete~Kreta|1929-03-26|Along the north coast of the island in the morning.|Am Morgen die Nordküste der Insel entlang.
+32.4 34.75 Cyprus~Zypern|1929-03-26|The coast of Asia is near.|Die Küste Asiens ist nah.
+35 32.82 Haifa|1929-03-26|They follow the beach south, over Caesarea and Jaffa.|Sie folgen dem Strand nach Süden, über Caesarea und Jaffa.
+34.75 32.05
+35.23 31.78 Jerusalem|1929-03-26|Dusk lies over the domes of the old city.|Dämmerung liegt über den Kuppeln der Altstadt.
+35.48 31.6 Dead Sea~Totes Meer|1929-03-26|In the dark Eckener sinks to about 100 metres above the water. That is almost 300 metres below the level of the sea.|Im Dunkeln sinkt Eckener bis auf etwa 100 Meter über das Wasser. Das sind fast 300 Meter unter dem Meeresspiegel.
+34.6 31.9
+29.5 35
+23.73 37.97 Athens~Athen|1929-03-27|The sun rises behind the Acropolis.|Hinter der Akropolis geht die Sonne auf.
+20.7 38.4
+22.35 40.08 Olympus~Olymp|1929-03-27|A look at the mountain of the gods, then over the ranges to the Adriatic.|Ein Blick auf den Berg der Götter, dann über die Gebirge zur Adria.
+19.4 41.3
+16.44 43.51 Split|1929-03-27|At sunset they climb over the Dinaric Alps.|Bei Sonnenuntergang steigen sie über die Dinarischen Alpen.
+17.7 46.8
+16.37 48.21 Vienna~Wien|1929-03-28|Over the lights of Vienna in the middle of the night.|Mitten in der Nacht über den Lichtern von Wien.
+12.1 47.9
+9.48 47.66 Friedrichshafen|1929-03-28|After 81 hours they are back in the cold.|Nach 81 Stunden sind sie zurück in der Kälte.
+
+graf-brazil|1930|1930|air|Hugo Eckener|The Graf Zeppelin to Brazil and New York|Der Graf Zeppelin nach Brasilien und New York|https://www.airships.net/lz127-graf-zeppelin/
+9.48 47.66 Friedrichshafen|1930-05-18|The first flight to the southern half of the world begins.|Die erste Fahrt auf die Südhalbkugel beginnt.
+4.8 44.3
+0.3 39
+-5.98 37.39 Seville~Sevilla|1930-05-19|A stop at the mooring mast to take on passengers.|Halt am Ankermast, neue Fahrgäste kommen an Bord.
+-16 28
+-24 15.5
+-30 0 Equator~Äquator|1930-05-21|For the first time an airship crosses the line.|Zum ersten Mal überquert ein Luftschiff die Linie.
+-34.9 -8.05 Recife|1930-05-22|A simple mast stands among the palms. It will be used for seven years.|Zwischen Palmen steht ein einfacher Mast. Er wird sieben Jahre lang dienen.
+-38.5 -13
+-43.2 -22.9 Rio de Janeiro|1930-05-25|In the first light the ship floats between the Sugarloaf and the Corcovado.|Im ersten Licht schwebt das Schiff zwischen Zuckerhut und Corcovado.
+-38.5 -13
+-34.9 -8.05 Recife|1930-05-28|Now to the north.|Nun nach Norden.
+-50 5
+-59.5 13.2
+-70 27
+-74.32 40.03 Lakehurst|1930-05-31|A storm keeps them away from Cuba, where people wait in vain.|Ein Sturm hält sie von Kuba fern, wo die Menschen vergeblich warten.
+-40 40
+-5.98 37.39 Seville~Sevilla|1930-06-05|Back in Spain.|Zurück in Spanien.
+0.3 39
+4.8 44.3
+9.48 47.66 Friedrichshafen|1930-06-06|The great triangle is closed.|Das große Dreieck ist geschlossen.
+
+graf-arctic|1931|1931|air|Hugo Eckener · Rudolf Samoilovich · Lincoln Ellsworth|The Graf Zeppelin explores the Arctic|Der Graf Zeppelin erforscht die Arktis|https://hgss.copernicus.org/articles/4/35/2013/
+9.48 47.66 Friedrichshafen|1931-07-24|46 people are on board, with tents, sledges and boats in case they have to walk home.|46 Menschen sind an Bord, dazu Zelte, Schlitten und Boote, falls sie zu Fuß nach Hause müssen.
+13.14 52.53 Berlin|1931-07-24|A night in Berlin-Staaken.|Eine Nacht in Berlin-Staaken.
+24.75 59.44
+30.3 59.94 Leningrad|1931-07-25|Rudolf Samoilovich comes on board, the scientific leader. He had saved the crew of the Italia in 1928.|Rudolf Samoilowitsch kommt an Bord, der wissenschaftliche Leiter. Er hatte 1928 die Mannschaft der Italia gerettet.
+31.1 60.3 Lake Ladoga~Ladogasee|1931-07-26|Over the lakes to the White Sea.|Über die Seen zum Weißen Meer.
+37.1 63.8
+40.5 64.54 Archangel~Archangelsk|1931-07-26|The last city.|Die letzte Stadt.
+44 70.5
+46.1 77.8
+52.8 80.33 Hooker Island~Hooker-Insel|1931-07-27|The ship comes down on the calm water and exchanges mail with the icebreaker Malygin. In its boat sits Umberto Nobile.|Das Schiff geht auf dem ruhigen Wasser nieder und tauscht Post mit dem Eisbrecher Malygin. In dessen Boot sitzt Umberto Nobile.
+58 81.75 Prince Rudolf Island~Prinz-Rudolf-Insel|1931-07-27|The northernmost point, about 900 km from the Pole. The insurance allows no more.|Der nördlichste Punkt, rund 900 km vom Pol. Mehr erlaubt die Versicherung nicht.
+65 81.7
+87.5 81.2
+94 79.6 Severnaya Zemlya~Sewernaja Semlja|1931-07-28|Here the maps have gaps. The cameras record the coast from the air for the first time.|Hier haben die Karten Lücken. Zum ersten Mal halten Kameras die Küste aus der Luft fest.
+100 76.5 Taimyr|1931-07-28|Tundra and lakes without end. Hardly anybody lives here.|Tundra und Seen ohne Ende. Hier wohnt kaum jemand.
+87.8 74.7
+80.5 73.5 Dikson|1931-07-28|Post and newspapers fall on parachutes to the lonely radio station.|Post und Zeitungen fallen an Fallschirmen zur einsamen Funkstation.
+72.5 75.8
+63 76 Novaya Zemlya~Nowaja Semlja|1931-07-29|Glaciers flow into the sea. The whole length of the island is photographed.|Gletscher fließen ins Meer. Die Insel wird in ganzer Länge fotografiert.
+53 71.5
+44 67.5
+33.8 61.6
+30.3 59.94 Leningrad|1931-07-30|Without a landing they go on to Berlin.|Ohne Landung geht es weiter nach Berlin.
+13.4 52.47 Tempelhof|1931-07-30|A great crowd cheers in the evening.|Am Abend jubelt eine große Menge.
+9.48 47.66 Friedrichshafen|1931-07-31|13,310 km in 136 hours.|13.310 km in 136 Stunden.
+
+hindenburg|1937|1937|air|Max Pruss · Ernst Lehmann|The last flight of the Hindenburg|Die letzte Fahrt der Hindenburg|https://www.airships.net/hindenburg/disaster/
+8.6 50.03 Frankfurt|1937-05-03|A band plays as the ship rises into the evening. Max Pruss is in command.|Eine Kapelle spielt, als das Schiff in den Abend steigt. Max Pruss hat das Kommando.
+6.96 50.94 Cologne~Köln|1937-05-03|Mail is dropped over the lights of the city.|Über den Lichtern der Stadt fällt ein Postsack.
+4.2 52
+1.5 51
+0.25 50.74 Beachy Head|1937-05-04|Out over the Atlantic.|Hinaus über den Atlantik.
+-6.5 49.6
+-30 54
+-44 56.5 South of Greenland~Südlich von Grönland|1937-05-05|Icebergs glide by below the slanting windows. Against the wind the ship makes little headway.|Unter den schrägen Fenstern ziehen Eisberge vorbei. Gegen den Wind kommt das Schiff kaum voran.
+-53 47.5 Newfoundland~Neufundland|1937-05-05|North America at last.|Endlich Nordamerika.
+-64 44.2
+-71.06 42.36 Boston|1937-05-06|Passengers wave from the promenade.|Fahrgäste winken vom Wandelgang.
+-73.97 40.78 Manhattan|1937-05-06|Low over the city, past the Empire State Building.|Tief über der Stadt, am Empire State Building vorbei.
+-74.32 40.03 Lakehurst|1937-05-06|A thunderstorm stands over the field. Pruss waits over the coast.|Über dem Platz steht ein Gewitter. Pruss wartet über der Küste.
+-74.1 39.7
+-74.32 40.03 Lakehurst|1937-05-06|The ropes have been on the ground for four minutes when flames break out in front of the upper fin. 35 people on board and one on the ground die. The age of the great airships is over.|Seit vier Minuten liegen die Seile am Boden, als vor der oberen Flosse Flammen ausbrechen. 35 Menschen an Bord und einer am Boden sterben. Die Zeit der großen Luftschiffe ist zu Ende.
