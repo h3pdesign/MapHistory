@@ -1898,7 +1898,7 @@ export function createAtlas(){
     place,
     get visible(){return el.open},
     close:()=>el.close(),
-    openExpedition,openRelief,async openYears(...args){await chronicle.openYears(...args);return regionChart()},openEvent:key=>chronicle.openEvent(key),openGallery:(...args)=>chronicle.openGallery(...args),openHistorians:start=>chronicle.openHistorians(start),
+    openExpedition,openRelief,async openYears(...args){await chronicle.openYears(...args);return regionChart()},openEvent:key=>chronicle.openEvent(key),find:words=>chronicle.find(words),openGallery:(...args)=>chronicle.openGallery(...args),openHistorians:start=>chronicle.openHistorians(start),
     // surprise: begin with a journey at random, unless the view is already open.
     async open(historyMode=false,surprise=false){
       surprise&&=!el.open||historical
