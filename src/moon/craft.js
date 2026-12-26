@@ -27,7 +27,7 @@ function rod(a,b,r,colour,end=r){
 const ring=(n,make,start=0)=>Array.from({length:n},(_,i)=>make(start+i*2*Math.PI/n,i)).flat()
 const metal=new T.MeshStandardMaterial({vertexColors:true,roughness:.62,metalness:.12,side:T.DoubleSide})
 function solid(name,...parts){
-  const mesh=new T.Mesh(mergeGeometries(parts.flat(3)),metal)
+  const mesh=new T.Mesh(mergeGeometries(parts.flat(Infinity)),metal)
   mesh.name=name
   return mesh
 }
@@ -80,9 +80,20 @@ const legs=(n,r,top,foot,out,colour=GOLD,start=Math.PI/4,pad=.05)=>ring(n,a=>{
 const solar=(w,h,at,turn)=>[box([w,h,.012],at,BLUE,turn),box([w*1.03,h*.02,.02],at,STEEL,turn)]
 const capsule=(y,r=.3)=>[tube(y,y+r*1.5,r,r*.24,GREY),tube(y-.03,y,r*.95,r,BRICK)]
 const lunar=()=>[
-  // Descent stage in gold foil with four legs, ascent stage above.
-  solid('descent',put(tint(new T.CylinderGeometry(.33,.33,.22,8),FOIL),[0,.31,0],[0,Math.PI/8,0]),tube(.1,.2,.12,.07,DARK),legs(4,.3,.4,.02,.62,GOLD,Math.PI/4,.07),rod([.3,.42,.3],[.44,.05,.44],.01,STEEL),box([.12,.02,.09],[.3,.43,.3],STEEL,[0,-Math.PI/4,0])),
-  solid('ascent',put(tint(new T.CylinderGeometry(.19,.19,.36,12),STEEL),[0,.6,0],[Math.PI/2,0,0]),box([.3,.26,.24],[0,.56,-.16],GREY),box([.44,.16,.18],[0,.52,0],GREY),ball(.09,[.24,.55,-.02],GREY,12),ball(.09,[-.24,.55,-.02],GREY,12),box([.08,.06,.01],[.09,.64,.185],BLACK),box([.08,.06,.01],[-.09,.64,.185],BLACK),tube(.79,.84,.1,.1,DARK),rod([.1,.75,-.1],[.16,.94,-.14],.008,STEEL),dish(.07,[.18,.9,-.14],[.9,0,-.5]),ring(4,a=>tube(.55,.63,.03,.03,DARK,[Math.cos(a)*.3,Math.sin(a)*.3],8),Math.PI/4))]
+  // Descent stage in gold foil with four legs, ascent stage above. The hatch and the ladder look toward +z.
+  solid('descent',
+    put(tint(new T.CylinderGeometry(.31,.31,.2,8),FOIL),[0,.32,0],[0,Math.PI/8,0]),put(tint(new T.CylinderGeometry(.315,.315,.03,8),BLACK),[0,.415,0],[0,Math.PI/8,0]),put(tint(new T.CylinderGeometry(.27,.31,.03,8),GOLD),[0,.205,0],[0,Math.PI/8,0]),
+    ring(4,a=>box([.02,.17,.2],[Math.cos(a)*.29,.32,Math.sin(a)*.29],GOLD,[0,-a,0])),ring(4,a=>box([.02,.16,.16],[Math.cos(a)*.292,.32,Math.sin(a)*.292],a>.8&&a<2.3?BLACK:FOIL,[0,-a,0]),Math.PI/4),
+    tube(.07,.2,.1,.05,DARK),legs(4,.3,.4,.02,.62,GOLD,0,.06),
+    ring(4,a=>[[-.13,.13].map(k=>rod([Math.cos(a)*.27-Math.sin(a)*k,.24,Math.sin(a)*.27+Math.cos(a)*k],[Math.cos(a)*.55,.12,Math.sin(a)*.55],.009,GOLD)),box([.012,.05,.1],[Math.cos(a)*.44,.27,Math.sin(a)*.44],BLACK,[0,-a,-.5])]),
+    [-.028,.028].map(x=>rod([x,.42,.33],[x,.1,.56],.005,STEEL)),Array.from({length:8},(_,i)=>rod([-.028,.13+i*.038,.538-i*.0273],[.028,.13+i*.038,.538-i*.0273],.004,STEEL)),box([.1,.012,.12],[0,.435,.3],STEEL),[-.05,.05].map(x=>rod([x,.44,.35],[x,.52,.35],.004,STEEL))),
+  solid('ascent',
+    put(tint(new T.CylinderGeometry(.155,.155,.24,20),STEEL),[0,.62,.06],[Math.PI/2,0,0]),put(tint(new T.CylinderGeometry(.12,.155,.05,20),GREY),[0,.62,.2],[Math.PI/2,0,0]),
+    box([.2,.13,.05],[0,.5,.2],GREY),box([.085,.09,.012],[0,.495,.228],DARK),
+    [-1,1].map(s=>[put(tint(new T.CylinderGeometry(.045,.045,.006,3),BLACK),[s*.066,.655,.228],[Math.PI/2,s*.25,0]),ball(.085,[s*.235,.55,-.01],FOIL,16),box([.12,.2,.2],[s*.15,.53,-.02],GREY),box([.05,.05,.02],[s*.1,.5,.19],WHITE)]),
+    box([.3,.27,.17],[0,.58,-.15],BLACK),box([.26,.22,.06],[0,.58,-.255],GOLD),box([.32,.03,.36],[0,.445,-.02],FOIL),tube(.76,.82,.085,.08,DARK,[0,-.01]),
+    rod([.1,.72,-.08],[.17,.86,-.1],.006,STEEL),dish(.065,[.19,.88,-.08],[1.2,0,-.5]),rod([-.1,.74,-.1],[-.1,.92,-.1],.004,STEEL),put(tint(new T.CylinderGeometry(.05,.05,.02,16),WHITE),[0,.8,.13],[1.2,0,0]),
+    ring(4,a=>{const x=Math.cos(a)*.31,z=Math.sin(a)*.27;return [rod([x*.6,.57,z*.6],[x,.57,z],.007,STEEL),box([.035,.035,.035],[x,.57,z],WHITE),tube(.585,.625,.008,.018,DARK,[x,z],8),tube(.515,.555,.018,.008,DARK,[x,z],8),put(tint(new T.CylinderGeometry(.018,.008,.04,8),DARK),[x+Math.sign(x)*.037,.57,z],[0,0,Math.PI/2*Math.sign(x)])]},Math.PI/4))]
 const command=()=>[solid('cabin',tube(.74,.78,.19,.205,BRICK),tube(.78,1.03,.205,.05,STEEL),tube(1.03,1.07,.05,.05,DARK)),solid('command',tube(.05,.72,.2,.2,STEEL),tube(.72,.75,.2,.2,WHITE),tube(-.18,.05,.13,.05,DARK),ring(4,a=>box([.05,.09,.05],[Math.cos(a)*.22,.55,Math.sin(a)*.22],WHITE)),ring(4,a=>dish(.05,[.3+Math.cos(a)*.05,.02+Math.sin(a)*.05,0],[0,0,-1.6])),rod([.18,.08,0],[.3,.02,0],.01,GREY))]
 const lander=(body,...parts)=>solid('descent',body,...parts)
 const craft={
@@ -127,7 +138,10 @@ function glow(r,h){
   const g=new T.ConeGeometry(r,h,14,1,true).rotateX(Math.PI).translate(0,-h/2,0),colours=[]
   for(let i=0;i<g.attributes.position.count;i++){const k=1+g.attributes.position.getY(i)/h;colours.push(1,.4+.5*k,.1+.6*k*k,k*k*.8)}
   g.setAttribute('color',new T.Float32BufferAttribute(colours,4))
-  return new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide}))
+  const mesh=new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide}))
+  // After the ground of the launch and landing sites, which would cover it
+  mesh.renderOrder=5
+  return mesh
 }
 /** The rocket of a mission, one unit tall, with its stages by name. */
 export function rocket(name){
@@ -140,6 +154,7 @@ export function rocket(name){
   group.add(inner)
   return {group,stages:Object.fromEntries(stages.map(s=>[s.name,s])),flame,height}
 }
+export const rocketHeight=name=>rockets[name]()[0]
 /** The spacecraft and lander, with its parts by name: command, service, capsule, descent, ascent. */
 export function spacecraft(name){
   const group=new T.Group(),parts=Object.fromEntries(craft[name]().map(p=>[p.name,p]))
@@ -147,9 +162,101 @@ export function spacecraft(name){
   return {group,parts}
 }
 /** An astronaut with the backpack, for the walks. */
-const astronaut=()=>solid('rover',[-.07,.07].map(z=>[tube(0,.36,.055,.065,WHITE,[0,z],10),box([.16,.05,.09],[.02,.025,z],GREY)]),tube(.34,.72,.13,.14,WHITE,[0,0],14),box([.14,.42,.26],[-.17,.6,0],WHITE),ball(.12,[0,.84,0],WHITE,16),ball(.1,[.045,.84,0],GOLD,16),[-1,1].map(s=>[rod([0,.68,s*.15],[.08,.46,s*.21],.045,WHITE),rod([.08,.46,s*.21],[.24,.42,s*.17],.04,WHITE)]))
+const astronautParts=()=>[[-.07,.07].map(z=>[tube(0,.36,.055,.065,WHITE,[0,z],10),box([.16,.05,.09],[.02,.025,z],GREY)]),tube(.34,.72,.13,.14,WHITE,[0,0],14),box([.14,.42,.26],[-.17,.6,0],WHITE),ball(.12,[0,.84,0],WHITE,16),ball(.1,[.045,.84,0],GOLD,16),[-1,1].map(s=>[rod([0,.68,s*.15],[.08,.46,s*.21],.045,WHITE),rod([.08,.46,s*.21],[.24,.42,s*.17],.04,WHITE)])]
+const astronaut=()=>solid('rover',...astronautParts())
 /** The launch pad: a slab and the tower beside the rocket, one unit tall. */
 export const pad=()=>solid('pad',tube(-.03,0,.34,.3,GREY,[0,0],8),box([.09,1.02,.09],[-.2,.51,0],RED),[.3,.55,.8].map(y=>box([.16,.02,.03],[-.1,y,0],GREY)))
+
+/* Launch pads in metres, the foot of the rocket at height 0. Towers, tables and masts follow photographs, in simple forms. */
+const CONCRETE='#b3aea3',SOOT='#5b5650'
+/** An open steel tower: corner posts, floors and braces. */
+const lattice=(x,z,w,h,colour,step=w,y=0)=>{
+  const parts=[],n=Math.max(2,Math.round(h/step)),half=w/2,corner=[[-half,-half],[half,-half],[half,half],[-half,half]]
+  for(const [a,b] of corner)parts.push(box([w*.07,h,w*.07],[x+a,y+h/2,z+b],colour))
+  for(let i=0;i<=n;i++)parts.push(box([w,w*.05,w],[x,y+h*i/n,z],colour))
+  for(let i=0;i<n;i++)for(let k=0;k<4;k++){const [a,b]=corner[k],[c,d]=corner[(k+1)%4],up=i%2?[1,0]:[0,1];parts.push(rod([x+a,y+h*(i+up[0])/n,z+b],[x+c,y+h*(i+up[1])/n,z+d],w*.02,colour))}
+  return parts
+}
+const arm=(x0,x1,y,z,colour,t=1.4)=>box([Math.abs(x1-x0),t*1.3,t],[(x0+x1)/2,y,z],colour)
+const masts=(n,r,h,start=Math.PI/4)=>ring(n,a=>[tube(0,h*.86,h*.012,h*.006,WHITE,[Math.cos(a)*r,Math.sin(a)*r],6),tube(h*.86,h,h*.003,h*.002,WHITE,[Math.cos(a)*r,Math.sin(a)*r],5)],start)
+/** Concrete around the rocket with the trench for the flames; the table on which the rocket stands is as high as the given depth. */
+const apron=(r,deep,trench=r*.13)=>[tube(-deep-.6,-deep+.05,r*1.04,r,CONCRETE,[0,0],40),box([trench,.12,r*1.7],[0,-deep+.1,0],SOOT)]
+/** The table with the opening for the flames. */
+const table=(w,d,deep,hole,colour=GREY)=>[[-1,1].map(s=>[box([w,deep*.35,(d-hole)/2],[0,-deep*.175,s*(d+hole)/4],colour),box([(w-hole)/2,deep*.35,hole],[s*(w+hole)/4,-deep*.175,0],colour)]),[-1,1].flatMap(a=>[-1,1].map(b=>box([w*.09,deep,w*.09],[a*w*.42,-deep/2,b*d*.42],DARK)))]
+const saturnPad=(colour,h,arms)=>[
+  // The hill of concrete, the mobile platform and its tower
+  [tube(-19.6,-7.6,125,62,CONCRETE,[0,0],4).rotateY(Math.PI/4),box([18,.3,150],[0,-7.5,0],SOOT)],
+  [-1,1].map(s=>[box([49,7,13],[-8,-3.6,s*14],GREY),box([14,7,16],[s*17.5-8,-3.6,0],GREY)]),[-1,1].flatMap(a=>[-1,1].map(b=>box([3,1.2,3],[a*20-8,-7.2,b*16],DARK))),
+  lattice(-22,0,12,h,colour,8.5),arms.map(y=>arm(-16,-4.6,y,0,colour,2.2)),rod([-22,h,0],[-22,h+18,0],.35,WHITE,.1),box([10,1.5,3],[-14,h+3,0],colour)]
+const sideTower=(gap,w,h,colour,arms,r)=>[lattice(-gap-w/2,0,w,h,colour),arms.map(k=>arm(-gap,-r,h*k,0,colour,w*.16))]
+const r7Pad=h=>[apron(46,6,20),table(19,19,6,12),ring(4,a=>[rod([Math.cos(a)*9.5,0,Math.sin(a)*9.5],[Math.cos(a)*3.1,14.5,Math.sin(a)*3.1],.55,GREEN,.35),rod([Math.cos(a)*9.5,0,Math.sin(a)*9.5],[Math.cos(a)*10.5,7,Math.sin(a)*10.5],.9,GREEN)]),lattice(-8.4,0,3,h*.8,GREEN),arm(-7,-1.4,h*.66,0,GREEN,.7),masts(2,40,h*1.9)]
+const early=(h,r,w=3.4,colour=RED)=>[apron(24,2.4),table(r*4.4,r*4.4,2.4,r*1.7),sideTower(r+2.4,w,h*1.06,colour,[.45,.72,.93],r)]
+const pads={
+  saturnv:()=>saturnPad(RED,116,[12,27,40,52,67,77,86,97,104]),
+  sls:()=>[...saturnPad('#8d9399',107,[14,42,61,72,84,96]),masts(3,95,170,.5)],
+  r7:()=>r7Pad(30),vostok:()=>r7Pad(38),molniya:()=>r7Pad(43),soyuz2:()=>r7Pad(46),
+  redstone:()=>early(25,.89),atlas:()=>early(29,2.2,5),atlasagena:()=>early(36,2.2,5),atlascentaur:()=>early(36,2.2,5.5),juno:()=>early(21,.89),vanguard:()=>early(23,.57,2.6),
+  proton:()=>[apron(60,5),table(16,16,5,8.5),sideTower(6,7,58,GREY,[.3,.62,.86],3.7),masts(2,48,100)],
+  cz3b:()=>[apron(55,5),table(17,17,5,9),sideTower(6.5,9,66,'#4c7d9b',[.25,.5,.72,.88],4),masts(3,50,105)],
+  cz5:()=>[apron(70,7),table(26,22,7,13),sideTower(9,10,68,'#9aa7b3',[.25,.5,.72,.86],6),masts(4,62,115)],
+  falcon9:()=>[apron(55,4),table(14,14,4,6),box([3,58,.5],[-4.4,29,-1.4],WHITE),box([3,58,.5],[-4.4,29,1.4],WHITE),Array.from({length:12},(_,i)=>box([2.6,.4,3],[-4.4,2+i*5,0],WHITE)),arm(-3,-1.8,56,0,WHITE,1),masts(4,48,95)],
+  lvm3:()=>[apron(60,5),table(16,18,5,9),sideTower(7,9,62,'#b5563c',[.3,.55,.8],4),masts(4,55,110)],
+  h2a:()=>[apron(55,5),table(18,18,5,9),[-1,1].map(s=>lattice(-8,s*9,4.5,60,WHITE)),[.4,.75].map(k=>arm(-7,-2,60*k,0,GREY,1)),masts(2,48,90)]
+}
+/** The launch pad of a rocket in its true size beside it: one unit is the height of the rocket. */
+export function launchPad(name){
+  const height=rockets[name]()[0],[ground,...rest]=pads[name](),floor=solid('floor',ground),group=new T.Group().add(solid('pad',rest),floor)
+  for(const mesh of group.children)mesh.geometry.scale(1/height,1/height,1/height)
+  floor.geometry.computeBoundingBox()
+  const deep=-floor.geometry.boundingBox.min.y
+  // The concrete around the table, on which the shadow falls
+  group.userData={deep,top:['saturnv','sls'].includes(name)?7.3/height:deep-.8/height}
+  return group
+}
+
+/* What stands on the Moon. One unit of a model in metres, from the published width or height of the craft. */
+const metres={apollo:7.6,apollorover:7.6,surveyor:3.6,luna9:2,luna13:2,luna16:4,lunokhod:4,change:4.2,changereturn:4.2,vikram:4,slim:4,novac:4.2,blueghost:2.9,smalllander:2.8,luna2:1.7,ranger:4}
+const roverMetres={apollorover:3.3,lunokhod:2.7,change:2.2,vikram:1.6}
+export const metresOf=name=>metres[name]||4
+export const roverMetresOf=name=>roverMetres[name]||1.9
+/** The American flag on its pole, held open by a rod. One unit is a metre. */
+const flag=()=>[rod([0,0,0],[0,2.2,0],.018,STEEL),rod([0,2.17,0],[1.25,2.17,0],.012,STEEL),Array.from({length:13},(_,i)=>box([1.22,.0585,.012],[.62,1.41+i*.0585,.02*Math.sin(i)],i%2?WHITE:RED)),box([.5,.41,.02],[.26,1.965,0],BLUE)]
+const moved=(parts,k,at,turn=0)=>[parts].flat(4).map(g=>g.applyMatrix4(new T.Matrix4().compose(new T.Vector3(...at),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),turn),new T.Vector3(k,k,k))))
+/** What the crew left at the instruments and mirrors. One unit is a metre. */
+const left={
+  station:()=>[box([.7,.35,.6],[0,.25,0],WHITE),rod([0,.4,0],[0,1.3,0],.03,STEEL),tube(1.25,1.4,.09,.09,GOLD),tube(0,.45,.2,.2,DARK,[3,1.2],10),ring(6,a=>box([.02,.42,.22],[3+Math.cos(a)*.3,.25,1.2+Math.sin(a)*.3],GREY,[0,-a,0])),tube(0,.2,.75,.12,STEEL,[-2.6,1.6],18),box([.5,.5,.4],[-1.4,.3,-2],WHITE),box([.3,.4,.3],[2,.25,-2.4],GOLD),rod([0,.05,0],[3,.05,1.2],.02,GOLD),rod([0,.05,0],[-2.6,.05,1.6],.02,GOLD),rod([0,.05,0],[-1.4,.05,-2],.02,GOLD)],
+  mirror:()=>[box([.66,.66,.09],[0,.38,0],STEEL,[-.5,0,0]),Array.from({length:25},(_,i)=>put(tint(new T.CylinderGeometry(.045,.045,.03,8),BLUE),[-.24+i%5*.12,.4+(Math.floor(i/5)-2)*.105,.045+(Math.floor(i/5)-2)*-.058],[Math.PI/2-.5,0,0])),box([.7,.04,.5],[0,.06,0],GREY)],
+  seismometer:()=>[box([.6,.5,.6],[0,.3,0],GOLD),solar(1.2,.75,[-1,.5,0],[-.6,0,0]),solar(1.2,.75,[1,.5,0],[-.6,0,0]),rod([0,.5,0],[0,1.3,0],.03,STEEL)]
+}
+export const thing=name=>solid(name,left[name]())
+/** The flag and one of the crew beside the lander, in the units of the lander. */
+export const company=()=>solid('company',moved(flag(),1/7.6,[-.74,0,.5],.5),moved(astronautParts(),1.9/7.6,[-.36,0,.86],-1.9))
+/** The remains of a craft that struck the ground: a fresh crater with rays, and pieces of the craft. How they lie is made up. */
+export function wreck(name){
+  const group=new T.Group(),body=spacecraft(name),parts=body.parts,pieces=[],points=[],colours=[],dark=new T.Color('#474645'),light=new T.Color('#8f8e8b'),edge=new T.Color('#5f5d5b'),n=48
+  // Bowl, rim and a blanket of bright dust that thins out
+  const rows=[[0,-.16],[.3,-.14],[.55,-.02],[.68,.1],[.85,.05],[1.15,.012],[1.7,.004]]
+  for(let r=0;r<rows.length-1;r++)for(let i=0;i<n;i++){
+    const at=(k,j)=>{const a=j%n/n*2*Math.PI,[d,y]=rows[k],w=1+(k>3?.09:.05)*Math.sin(a*5+k)+(k>4?.07*Math.sin(a*11):0);return [Math.cos(a)*d*w,y*(1+.3*Math.sin(a*3+1)),Math.sin(a)*d*w]}
+    for(const [k,j] of [[r,i],[r,i+1],[r+1,i],[r,i+1],[r+1,i+1],[r+1,i]]){points.push(...at(k,j));const c=dark.clone().lerp(light,k<2?0:k===2?.35:k===3?1:.7);if(k>4)c.lerp(edge,k===5?.45:1);colours.push(c.r,c.g,c.b)}
+  }
+  const ground=new T.BufferGeometry()
+  ground.setAttribute('position',new T.Float32BufferAttribute(points,3));ground.setAttribute('color',new T.Float32BufferAttribute(colours,3));ground.computeVertexNormals()
+  let seed=name.length*7+3
+  const chance=()=>(seed=seed*16807%2147483647)/2147483647
+  for(let i=0;i<22;i++){const a=chance()*6.283,d=.35+chance()*1.05,k=.03+.07*chance();pieces.push(box([k*1.6,k*.4,k],[Math.cos(a)*d,.03+(d<.8?.05:0),Math.sin(a)*d],[STEEL,GOLD,GREY,DARK][i%4],[chance()*2,chance()*6,chance()*2]))}
+  for(const o of Object.values(parts))o.visible=!['cabin'].includes(o.name)
+  body.group.rotation.set(.35,.6,1.95);body.group.position.set(.12,.3,.05);body.group.scale.setScalar(.8)
+  const crater=new T.Mesh(ground,metal)
+  crater.name='floor'
+  const all=new T.Group()
+  all.add(crater,solid('pieces',pieces),body.group)
+  all.scale.setScalar(.42)
+  // The bowl must not lie below the ground of the landing site, which would hide it.
+  all.position.y=.08
+  group.add(all)
+  return group
+}
 export const rover=name=>name==='walk'?astronaut():roverOf[name]?rovers[roverOf[name]]():null
 export function flame(){const f=glow(.09,.5);f.visible=false;return f}
 /** Three round parachutes for the way down to the sea. */
@@ -160,6 +267,24 @@ export function parachutes(n=3){
     for(let i=0;i<8;i++)parts.push(put(tint(new T.SphereGeometry(.42,3,6,i*Math.PI/4,Math.PI/4,0,1.35),i%2?WHITE:ORANGE),[x,1.25,z]),rod([x+Math.cos(i*Math.PI/4)*.4,1.36,z+Math.sin(i*Math.PI/4)*.4],[0,.5,0],.004,WHITE))
     return parts
   })))
+  return group
+}
+/** A mission's craft as it stood or lay on the Moon after its arrival, with its feet at height 0. One unit is metresOf(craft) metres. */
+export function standing(m){
+  if(m.g==='crash'||m.id==='luna2'||m.id==='ranger7')return wreck(m.craft)
+  const group=new T.Group()
+  if(m.craft==='luna9'){
+    // The ball that opened like a flower
+    group.add(solid('descent',ball(.145,[0,.12,0],STEEL),ring(4,a=>[put(box([.2,.012,.17],[.24,.045,0],GREY),[],[0,-a,0]),rod([Math.cos(a+.8)*.1,.2,Math.sin(a+.8)*.1],[Math.cos(a+.8)*.2,.62,Math.sin(a+.8)*.2],.006,STEEL,.003)]),box([.04,.09,.04],[0,.29,0],DARK)))
+    return group
+  }
+  const {parts}=spacecraft(m.craft),body=new T.Group()
+  for(const name of ['descent','ascent','capsule'])if(parts[name]&&!(m.craft==='orion'))body.add(parts[name])
+  // Odysseus leaned on a rock, Athena lay on its side, SLIM stood on its nose.
+  const [tilt,up]={im1:[-.52,.21],im2:[-1.62,.5],slim:[1.5,.24]}[m.id]||[0,0]
+  body.rotation.z=tilt;body.position.y=up
+  group.add(body)
+  if(m.craft.startsWith('apollo'))group.add(company())
   return group
 }
 export const models={rockets:Object.keys(rockets),craft:Object.keys(craft)}
