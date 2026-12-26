@@ -22,7 +22,7 @@ MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joi
 <tr>
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#history?area=R"><img src="docs/images/roman.webp" alt="The Roman Empire with its provinces, roads and events"></a>
-<p><strong>History of the World.</strong> More than 14,000 events and journeys from the Ice Age to today, each with its source, on one timeline and more than 90 drawn maps: from Egypt, Rome and the Norse sagas to the Silk Road, the Hanse and the Cold War.</p>
+<p><strong>History of the World.</strong> More than 15,000 events and journeys from the Ice Age to today, each with its source, on one timeline and more than 90 drawn maps: from Egypt, Rome and the Norse sagas to the Silk Road, the Hanse and the Cold War.</p>
 </td>
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#history?area=R"><img src="docs/images/rome.webp" alt="Plan of ancient Rome with its walls, forums and baths"></a>
@@ -53,7 +53,7 @@ MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joi
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#ships?special=victory-1795"><img src="docs/images/ship.webp" alt="HMS Victory cut open along the middle, with decks, guns and stores"></a>
 <p><strong>Greek and Roman historians.</strong> <a href="https://h3pdesign.github.io/MapHistory/#history?area=ģ&historians=cards">49 writers from Herodotus to Procopius</a> with their lives, works and journeys, and what they say about the events on the map. <a href="docs/historical-maps.md#greek-and-roman-historians">Sources and limits</a>.</p>
-<p><strong>Ships register.</strong> Some 1,800 <a href="https://h3pdesign.github.io/MapHistory/#ships">ships of the voyages and sea battles</a> as coloured 3D models with facts and stories. Cook’s <a href="https://h3pdesign.github.io/MapHistory/#ships?special=resolution">Resolution</a>, Nelson’s <a href="https://h3pdesign.github.io/MapHistory/#ships?special=victory-1795">Victory</a> and the <a href="https://h3pdesign.github.io/MapHistory/#ships?special=dannebrog">Dannebroge</a> are drawn in full detail after original plans.</p>
+<p><strong>Ships register.</strong> More than 3,600 <a href="https://h3pdesign.github.io/MapHistory/#ships">ships of the voyages and sea battles, and the famous ocean liners,</a> as coloured 3D models with facts and stories. Cook’s <a href="https://h3pdesign.github.io/MapHistory/#ships?special=resolution">Resolution</a>, Nelson’s <a href="https://h3pdesign.github.io/MapHistory/#ships?special=victory-1795">Victory</a> and the <a href="https://h3pdesign.github.io/MapHistory/#ships?special=dannebrog">Dannebroge</a> are drawn in full detail after original plans.</p>
 </td>
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#art?show=atelier"><img src="docs/images/artist.webp" alt="Vermeer’s Girl with a Pearl Earring while it is being painted, beside a map of Delft"></a>

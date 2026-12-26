@@ -1,8 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {readFile} from 'node:fs/promises'
+import {readFile,stat} from 'node:fs/promises'
 import {journeyGroups} from './startJourneys.js'
 import {figures} from '../scripts/orders-figures.mjs'
+import {linerPicture,startLiners} from './startLiners.js'
 import {startOrders} from './startOrders.js'
 import {startHistorians} from './startHistorians.js'
 import {battles,wars} from './battles/index.js'
@@ -36,6 +37,13 @@ test('the flights on the start page exist',async()=>{
   for(const [,id,name,year] of rows){
     const m=missions.find(m=>m.id===id)
     assert.ok(m?.pic&&m.n[0]===name&&m.a.startsWith(year),id)
+  }
+})
+test('the liners on the start page are in the ships register, with a picture',async()=>{
+  const ships=new Map(JSON.parse(await readFile(new URL('../public/ships/index.json',import.meta.url))).map(s=>[s.id,s]))
+  for(const [id,name,year] of startLiners){
+    assert.ok(ships.get(id)?.k==='liner'&&ships.get(id).n[0].startsWith(name)&&ships.get(id).y===year,id)
+    await stat(new URL('../public/'+linerPicture(id),import.meta.url))
   }
 })
 

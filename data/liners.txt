@@ -1,0 +1,1472 @@
+# Famous ocean liners for the ships register, built by scripts/ships.mjs. docs/ships.md explains the words of `form`.
+# @key address title of a source
+# = liner:id | liner | country | first year of service | last year
+# name English | German       type, built, size, rig, crew, fate, en, de, look, unsure, days, link, data as in data/ships.txt
+# from key                    the source of the dated lines that name none
+# date | English | Deutsch [| key]      or  date | @word more [| key], as in data/ship-history.txt
+# measure bp                  the length is that between the perpendiculars, not over all
+
+@gibbs https://archive.org/details/passengerlinerso00gibb_0 Passenger Liners of the Western Ocean (1952)
+@riband https://thegreatoceanliners.com/extras/the-blue-riband/ The Great Ocean Liners, The Blue Riband
+@t-gw https://thegreatoceanliners.com/articles/greatwestern/ The Great Ocean Liners, Great Western
+@t-gb https://thegreatoceanliners.com/articles/great-britain/ The Great Ocean Liners, Great Britain
+@t-ge https://thegreatoceanliners.com/articles/great-eastern/ The Great Ocean Liners, Great Eastern
+@t-deu https://thegreatoceanliners.com/articles/deutschland/ The Great Ocean Liners, Deutschland
+@t-cap https://thegreatoceanliners.com/articles/cap-arcona-ii/ The Great Ocean Liners, Cap Arcona
+@t-jap https://thegreatoceanliners.com/articles/empress-of-japan-ii/ The Great Ocean Liners, Empress of Japan
+@t-ori https://thegreatoceanliners.com/articles/oriana/ The Great Ocean Liners, Oriana
+@t-can https://thegreatoceanliners.com/articles/canberra/ The Great Ocean Liners, Canberra
+@t-fra https://thegreatoceanliners.com/articles/france-iii/ The Great Ocean Liners, France
+@t-mic https://thegreatoceanliners.com/articles/michelangelo/ The Great Ocean Liners, Michelangelo
+@t-qe2 https://thegreatoceanliners.com/articles/queen-elizabeth-2/ The Great Ocean Liners, Queen Elizabeth 2
+@t-dor https://thegreatoceanliners.com/articles/andrea-doria/ The Great Ocean Liners, Andrea Doria
+@t-win https://thegreatoceanliners.com/articles/windsor-castle-i/ The Great Ocean Liners, Windsor Castle
+@t-leo https://thegreatoceanliners.com/articles/leonardo-da-vinci/ The Great Ocean Liners, Leonardo da Vinci
+@t-gri https://thegreatoceanliners.com/articles/gripsholm-i/ The Great Ocean Liners, Gripsholm
+@t-qm https://thegreatoceanliners.com/articles/queen-mary/ The Great Ocean Liners, Queen Mary
+@t-us https://thegreatoceanliners.com/articles/united-states/ The Great Ocean Liners, United States
+@t-nor https://thegreatoceanliners.com/articles/normandie-ii/ The Great Ocean Liners, Normandie
+@t-emp https://thegreatoceanliners.com/articles/empress-of-britain-ii/ The Great Ocean Liners, Empress of Britain
+@t-gus https://thegreatoceanliners.com/articles/wilhelm-gustloff/ The Great Ocean Liners, Wilhelm Gustloff
+@t-con https://thegreatoceanliners.com/articles/conte-di-savoia/ The Great Ocean Liners, Conte di Savoia
+@t-rex https://thegreatoceanliners.com/articles/rex/ The Great Ocean Liners, Rex
+@t-eur https://thegreatoceanliners.com/articles/europa/ The Great Ocean Liners, Europa
+@o-cap https://oceanliners.net/ships/ss-cap-arcona Ocean Liner Curator, Cap Arcona
+@o-maf https://oceanliners.net/ships/ss-principessa-mafalda Ocean Liner Curator, Principessa Mafalda
+@o-mor https://oceanliners.net/ships/ss-morro-castle Ocean Liner Curator, Morro Castle
+@o-qm2 https://oceanliners.net/ships/rms-queen-mary-2 Ocean Liner Curator, Queen Mary 2
+@o-asa https://oceanliners.net/ships/asama-maru-1929.html Ocean Liner Curator, Asama Maru
+@o-qe https://oceanliners.net/ships/rms-queen-elizabeth.html Ocean Liner Curator, Queen Elizabeth
+@o-bat https://oceanliners.net/ships/ms-batory.html Ocean Liner Curator, Batory
+@o-ile https://oceanliners.net/ships/ss-ile-de-france.html Ocean Liner Curator, Île de France
+@o-ame https://oceanliners.net/ships/ss-america.html Ocean Liner Curator, America
+@o-aqu https://oceanliners.net/ships/rms-aquitania.html Ocean Liner Curator, Aquitania
+@o-irl https://oceanliners.net/ships/rms-empress-of-ireland.html Ocean Liner Curator, Empress of Ireland
+@o-lan https://oceanliners.net/ships/rms-lancastria.html Ocean Liner Curator, Lancastria
+@o-kwg https://oceanliners.net/ships/ss-kaiser-wilhelm-der-grosse.html Ocean Liner Curator, Kaiser Wilhelm der Große
+@o-nie https://oceanliners.net/ships/ss-nieuw-amsterdam.html Ocean Liner Curator, Nieuw Amsterdam
+@manche https://www.wikimanche.fr/Naufrage_de_L'Atlantique_(1933) Wikimanche, Naufrage de L’Atlantique
+@strath https://www.pandosnco.co.uk/strathnaver.html P&O, the ships and their people, Strathnaver
+@orion https://ssmaritime.com/orion.htm ssMaritime, RMS Orion
+@nyk https://hikawamaru.nyk.com/en/history.html NYK, history of the Hikawa Maru
+@canal https://www.canalzoners.co.uk/Incidents/Empire%20Windrush%20Fire.htm Canal Zoners, report on the loss of the Empire Windrush
+@tandy https://shippingtandy.com/features/the-waratah-an-unlucky-name/ Shipping Today and Yesterday, The Waratah
+@rmg https://www.rmg.co.uk/stories/maritime-history/sinking-lusitania Royal Museums Greenwich, The sinking of the Lusitania
+@mass https://www.massmoments.org/moment-details/the-stockholm-rams-the-andrea-doria.html Mass Moments, The Stockholm rams the Andrea Doria
+@ushmm https://encyclopedia.ushmm.org/content/en/article/voyage-of-the-st-louis United States Holocaust Memorial Museum, Voyage of the St. Louis
+@noble https://noblemaritime.org/andrea-doria-home Noble Maritime Collection, Andrea Doria
+@ssr https://www.stoomschiprotterdam.nl/en/historie/ ss Rotterdam, history of the ship
+
+= liner:sirius-1838 | liner | britain | 1838 | 1838
+name Sirius | Sirius
+type Paddle steamer | Raddampfer
+size 63.4 x 7.8
+data Q2067040
+form bow=clipper free=2.6 sheer=1 funnels=47:7.5:1.7 masts=22f:19,70q:22 wheels=56:3.6 tiers=10-20:1:.5 bridge=none ribbon=#d9cdb0:.72 foot=#6b3a2a
+rig Steam engine and two paddle wheels, two masts with sails | Dampfmaschine und zwei Schaufelräder, zwei Masten mit Segeln
+en This small steamer of the Irish Sea was chartered to be in New York before the Great Western. She came in on 22 April 1838, a few hours ahead of her much larger rival.
+de Der kleine Dampfer der Irischen See wurde gechartert, um vor der Great Western in New York zu sein. Er kam am 22. April 1838 an, wenige Stunden vor dem viel größeren Rivalen.
+from gibbs
+1838-04-04 | Left Cork for New York with 40 passengers and 453 tons of coal | Abfahrt von Cork nach New York mit 40 Fahrgästen und 453 Tonnen Kohle
+1838-04-22 | Arrived off New York in the evening, first in the race of the steamers | Am Abend vor New York angekommen, als Erste im Rennen der Dampfer
+1847-01-16 | Wrecked near Ballycotton in Ireland | Bei Ballycotton in Irland gestrandet
+
+= liner:great-western | liner | britain | 1838 | 1846
+name Great Western | Great Western
+type Paddle steamer | Raddampfer
+size 64.8 x 10.8
+data Q946641
+built 1837 | Bristol, Patterson, design by Brunel | Bristol, Patterson, Entwurf von Brunel
+form bow=clipper free=3.6 sheer=1.2 funnels=50:9:2.4 masts=14f:21,30f:23,66q:26,84f:20 wheels=53:4.4 tiers=6-24:1:.62 bridge=none ribbon=#e4dac0:.7 foot=#6b3a2a
+rig Steam engine and two paddle wheels, four masts, 9 knots | Dampfmaschine und zwei Schaufelräder, vier Masten, 9 Knoten
+crew 148 passengers | 148 Fahrgäste
+fate Broken up on the Thames after 1856 | Nach 1856 an der Themse abgebrochen
+en Isambard Kingdom Brunel wanted to carry his railway from London to Bristol on to New York. The Great Western was the first steamer built for regular service across the Atlantic and made 64 crossings.
+de Isambard Kingdom Brunel wollte seine Eisenbahn von London nach Bristol bis New York verlängern. Die Great Western war der erste Dampfer für den regelmäßigen Dienst über den Atlantik und fuhr 64-mal hinüber oder zurück.
+from t-gw
+1837-07-19 | @launch-at Bristol
+1838-04-08 | First voyage from Bristol to New York, in 14 days and 12 hours | Erste Fahrt von Bristol nach New York, in 14 Tagen und 12 Stunden
+1846 | Laid up after 64 crossings | Nach 64 Überfahrten aufgelegt
+1847 | Sold to the Royal Mail Steam Packet Company | An die Royal Mail Steam Packet Company verkauft
+1855 | Troop transport in the Crimean War | Truppentransporter im Krimkrieg
+1856 | Sold for breaking up at Vauxhall in London | Zum Abbruch in Vauxhall in London verkauft
+
+= liner:britannia-1840 | liner | britain | 1840 | 1849
+name Britannia | Britannia
+type Paddle steamer | Raddampfer
+size 64.7 x 10.4
+data Q205588
+built 1840 | Clyde, Robert Duncan | Clyde, Robert Duncan
+form bow=clipper free=3.4 sheer=1.2 funnels=46:9.5:2.3 livery=cunard masts=16f:22,38q:27,72q:26 wheels=54:4.3 tiers=6-26:1:.6 bridge=none ribbon=#e4dac0:.7 foot=#6b3a2a
+rig Steam engine and two paddle wheels, three masts, 9 knots | Dampfmaschine und zwei Schaufelräder, drei Masten, 9 Knoten
+fate Sold in 1849 and sunk as a target ship in 1880 | 1849 verkauft und 1880 als Zielschiff versenkt
+en With this ship Samuel Cunard opened the mail service from Liverpool to Halifax and Boston in July 1840. Charles Dickens sailed in her in 1842 and compared his cabin with a box.
+de Mit diesem Schiff eröffnete Samuel Cunard im Juli 1840 den Postdienst von Liverpool nach Halifax und Boston. Charles Dickens fuhr 1842 mit ihr und verglich seine Kabine mit einer Kiste.
+unsure some
+from gibbs
+1840-07-04 | First voyage from Liverpool. Halifax was reached in 12 days and 10 hours, Boston in 14 days and 8 hours | Erste Fahrt ab Liverpool. Halifax war nach 12 Tagen und 10 Stunden erreicht, Boston nach 14 Tagen und 8 Stunden
+1849 | Sold to the German navy and renamed Barbarossa | An die deutsche Marine verkauft und in Barbarossa umbenannt
+1880 | Sunk as a target ship | Als Zielschiff versenkt
+
+= liner:great-britain | liner | britain | 1845 | 1886
+name Great Britain | Great Britain
+type Screw steamer of iron | Eiserner Schraubendampfer
+size 98.2 x 15.4
+data Q744086
+built 1843 | Bristol, Patterson, design by Brunel | Bristol, Patterson, Entwurf von Brunel
+form bow=clipper free=5.2 sheer=1.6 funnels=51:9:3 masts=10f:27,23f:28,36f:29,61q:36,76f:28,88f:26 bridge=none tiers=44-46:1:.2 ribbon=#e9e2cf:.72 foot=#7a2c22
+rig Steam engine and one screw, six masts, 9 knots | Dampfmaschine und eine Schraube, sechs Masten, 9 Knoten
+crew 350 passengers | 350 Fahrgäste
+fate Museum ship in the dock at Bristol where she was built | Museumsschiff in dem Dock in Bristol, in dem sie gebaut wurde
+en The first large ship of iron with a screw was the largest ship in the world when she was launched. She carried emigrants to Australia for many years, ended as a hulk in the Falklands and came home in 1970.
+de Das erste große Schiff aus Eisen mit einer Schraube war bei seinem Stapellauf das größte der Welt. Es brachte viele Jahre lang Auswanderer nach Australien, endete als Lagerschiff auf den Falklandinseln und kam 1970 nach Hause.
+from t-gb
+1839-07 | @laid-at Bristol
+1843-07-19 | @launch-at Bristol
+1845-07-26 | First voyage from Liverpool to New York, 15 days | Erste Fahrt von Liverpool nach New York, 15 Tage
+1846-09-22 | Ran aground in Dundrum Bay in Ireland | In der Dundrum Bay in Irland gestrandet
+1847-08-27 | Refloated | Wieder flott
+1852-08-21 | First voyage to Melbourne | Erste Fahrt nach Melbourne
+1855 | Troop transport in the Crimean War | Truppentransporter im Krimkrieg
+1876 | Laid up after 32 voyages to Australia and back | Nach 32 Fahrten nach Australien und zurück aufgelegt
+1882 | Rebuilt as a sailing ship for cargo | Zum Frachtsegler umgebaut
+1886 | Damaged by storms off Cape Horn and sold as a store ship at Port Stanley | Vor Kap Hoorn von Stürmen beschädigt und in Port Stanley als Lagerschiff verkauft
+1937-04-12 | Moved to Sparrow Cove and scuttled | In die Sparrow Cove gebracht und auf Grund gesetzt
+1970-04-12 | Lifted onto a pontoon, about two months later back in Bristol | Auf einen Ponton gehoben, etwa zwei Monate später zurück in Bristol
+
+= liner:persia | liner | britain | 1856 | 1868
+name Persia | Persia
+type Paddle steamer of iron | Eiserner Raddampfer
+size 114.6 x 13.7
+measure bp
+data Q2297978
+built 1855 | Clyde, Napier | Clyde, Napier
+form bow=clipper free=5.4 funnels=60:11:3,42:11:3 livery=cunard masts=24q:33,76q:34 wheels=51:6 tiers=10-30:1:.6,38-64:1:.4 bridge=none foot=#8c2f25 boats=3:1
+rig Steam engine and two paddle wheels, two masts, 13 knots | Dampfmaschine und zwei Schaufelräder, zwei Masten, 13 Knoten
+crew 250 passengers | 250 Fahrgäste
+en The first Atlantic mail steamer of iron won the record for Cunard back from the American Collins Line. On her first voyage in January 1856 she ran into an iceberg, and her bow held.
+de Der erste eiserne Postdampfer auf dem Atlantik holte für Cunard den Rekord von der amerikanischen Collins Line zurück. Auf der ersten Fahrt im Januar 1856 lief er auf einen Eisberg, und der Bug hielt stand.
+from gibbs
+1856-01 | First voyage from Liverpool to New York, collision with an iceberg | Erste Fahrt von Liverpool nach New York, Zusammenstoß mit einem Eisberg
+1856 | Blue Riband westward at 13.11 knots | Blaues Band nach Westen mit 13,11 Knoten | riband
+1868 | Taken out of the Cunard service | Aus dem Dienst von Cunard genommen
+
+= liner:great-eastern | liner | britain | 1860 | 1886
+name Great Eastern | Great Eastern
+type Giant steamer with paddle wheels and screw | Riesendampfer mit Schaufelrädern und Schraube
+size 211 x 25.3
+data Q733293
+built 1858 | Millwall in London, design by Brunel | Millwall in London, Entwurf von Brunel
+form bow=straight stern=cruiser free=9.2 sheer=.4 funnels=70:14:3.6,59:14:3.6,43:14:3.6,32:14:3.6,22:14:3.6 rake=0 oval=1 livery=buff masts=6f:44,16f:47,28q:55,51q:55,76q:52,88f:45 wheels=53:8.6 tiers=47-55:1:.4 bridge=54 boats=10:0:14:86 cowls=0 foot=#7a2c22 ports=3 derricks=0
+rig Two paddle wheels and one screw, six masts, 14 knots | Zwei Schaufelräder und eine Schraube, sechs Masten, 14 Knoten
+crew Room for 4,000 passengers | Platz für 4000 Fahrgäste
+fate Broken up from 1888 | Ab 1888 abgebrochen
+en Brunel’s last ship was planned to reach Australia without taking on coal. No longer ship was built until 1899. She lost money with passengers, but in 1866 she laid the first lasting telegraph cable across the Atlantic.
+de Brunels letztes Schiff sollte Australien erreichen, ohne unterwegs Kohle zu laden. Bis 1899 wurde kein längeres gebaut. Mit Fahrgästen brachte es Verluste, aber 1866 legte es das erste dauerhafte Telegrafenkabel durch den Atlantik.
+from t-ge
+1854-05-01 | @laid-at Millwall | gibbs
+1857-11-07 | First attempt to launch her sideways into the Thames fails | Der erste Versuch, sie seitwärts in die Themse zu bringen, scheitert
+1858-01-30 | Afloat | Schwimmt auf
+1859-09-09 | An explosion on trials kills crew members | Eine Explosion auf der Probefahrt tötet Männer der Besatzung
+1860-06-17 | First voyage to New York | Erste Fahrt nach New York
+1865 | The Atlantic cable breaks | Das Atlantikkabel reißt
+1866 | Lays the first lasting cable to Newfoundland | Legt das erste dauerhafte Kabel nach Neufundland
+1885 | Sold after twelve years laid up at Milford Haven | Nach zwölf Jahren Liegezeit in Milford Haven verkauft
+1888 | Sold for breaking up | Zum Abbruch verkauft
+
+= liner:scotia-1862 | liner | britain | 1862 | 1878
+name Scotia | Scotia
+type Paddle steamer of iron | Eiserner Raddampfer
+size 115.5 x 14.6
+measure bp
+data Q3415262
+built 1861 | Clyde, Napier | Clyde, Napier
+form bow=clipper free=5.8 funnels=60:12:3.1,42:12:3.1 livery=cunard masts=24q:34,77q:35 wheels=51:6.1 tiers=6-30:1:.7,38-66:1:.55 bridge=none boats=3:1
+rig Steam engine and two paddle wheels, two masts, 13.5 knots | Dampfmaschine und zwei Schaufelräder, zwei Masten, 13,5 Knoten
+en The last and strongest paddle steamer of Cunard on the Atlantic held the record westward for nine years. After her the screw had won.
+de Der letzte und stärkste Raddampfer von Cunard auf dem Atlantik hielt neun Jahre lang den Rekord nach Westen. Danach hatte sich die Schraube durchgesetzt.
+from gibbs
+1862 | Service from Liverpool to New York begins | Dienst von Liverpool nach New York beginnt
+1863 | Blue Riband westward at 14.46 knots | Blaues Band nach Westen mit 14,46 Knoten | riband
+1874 | Still makes the second best passage of all Cunard ships in just over 8 days | Schafft noch die zweitbeste Überfahrt aller Schiffe von Cunard in gut 8 Tagen
+1878 | Taken out of the service | Aus dem Dienst genommen
+
+= liner:oceanic-1871 | liner | britain | 1871 | 1896
+name Oceanic (1871) | Oceanic (1871)
+size 128 x 12.5
+data Q1968832
+built 1870 | Belfast, Harland & Wolff | Belfast, Harland & Wolff
+form bow=straight free=5.6 funnels=51:12:3 livery=whitestar masts=13f:33,33y:39,63y:40,83y:36 tiers=38-62:1:.7,46-58:1:.45 boats=4:1 line=#d8ad4a
+rig Steam engine and one screw, four masts, 14 knots | Dampfmaschine und eine Schraube, vier Masten, 14 Knoten
+en The first ship of the White Star Line put the first class amidships, where a ship moves least, and gave it large windows and a saloon over the full width. All later liners followed this plan.
+de Das erste Schiff der White Star Line legte die erste Klasse in die Schiffsmitte, wo sich ein Schiff am wenigsten bewegt, mit großen Fenstern und einem Speisesaal über die ganze Breite. Alle späteren Liner folgten diesem Plan.
+unsure some
+from gibbs
+1871 | Service from Liverpool to New York begins | Dienst von Liverpool nach New York beginnt
+1875 | Leaves the North Atlantic for the Pacific | Wechselt vom Nordatlantik auf den Pazifik
+
+= liner:germanic | liner | britain | 1875 | 1950
+name Germanic, later Gülcemal | Germanic, später Gülcemal
+size 142.6 x 13.8
+data Q1512513
+built 1874 | Belfast, Harland & Wolff | Belfast, Harland & Wolff
+form bow=straight free=6 funnels=58:13:3.3,45:13:3.3 livery=whitestar masts=12f:35,31y:41,70y:42,86y:37 tiers=36-68:1:.72,48-62:1:.45 boats=5:1 line=#d8ad4a
+rig Steam engine and one screw, four masts, 15 knots | Dampfmaschine und eine Schraube, vier Masten, 15 Knoten
+crew 220 passengers in first class and 1,500 emigrants | 220 Fahrgäste in der ersten Klasse und 1500 Auswanderer
+en The Germanic and her sister Britannic were among the most successful liners of their time. The Germanic later served Turkey as the Gülcemal and was at sea for about 75 years.
+de Die Germanic und ihre Schwester Britannic gehörten zu den erfolgreichsten Linern ihrer Zeit. Die Germanic fuhr später als Gülcemal für die Türkei und war etwa 75 Jahre im Dienst.
+unsure some
+from gibbs
+1875 | Service from Liverpool to New York begins | Dienst von Liverpool nach New York beginnt
+1877 | Blue Riband westward at 15.76 knots | Blaues Band nach Westen mit 15,76 Knoten | riband
+1904 | Sold and renamed Ottawa in the following year | Verkauft und im folgenden Jahr in Ottawa umbenannt
+
+= liner:umbria | liner | britain | 1884 | 1910
+name Umbria | Umbria
+size 158.2 x 17.4
+data Q1130868
+built 1884 | Clyde, John Elder | Clyde, John Elder
+form bow=straight free=7.2 funnels=60:15:4.8,45:15:4.8 livery=cunard masts=16f:40,34y:46,77y:46 tiers=26-76:1:.86,34-70:1:.62 boats=6:1 cowls=8
+rig Steam engine and one screw, three masts, 19.5 knots | Dampfmaschine und eine Schraube, drei Masten, 19,5 Knoten
+en The Umbria and her sister Etruria were the strongest ships ever built with a single screw for the Atlantic, and the last express liners of Cunard that carried sails.
+de Die Umbria und ihre Schwester Etruria waren die stärksten Schiffe mit nur einer Schraube, die je für den Atlantik gebaut wurden, und die letzten Schnelldampfer von Cunard mit Segeln.
+from gibbs
+1884 | Service from Liverpool to New York begins | Dienst von Liverpool nach New York beginnt
+1887 | Blue Riband westward at 19.22 knots | Blaues Band nach Westen mit 19,22 Knoten | riband
+1910 | @scrap
+
+= liner:etruria | liner | britain | 1885 | 1909
+name Etruria | Etruria
+size 158.2 x 17.4
+data Q2124417
+built 1884 | Clyde, John Elder | Clyde, John Elder
+form bow=straight free=7.2 funnels=60:15:4.8,45:15:4.8 livery=cunard masts=16f:40,34f:46,77f:46 tiers=26-76:1:.86,34-70:1:.62 boats=6:1 cowls=8
+rig Steam engine and one screw, three masts, 19.5 knots | Dampfmaschine und eine Schraube, drei Masten, 19,5 Knoten
+en The faster of two sisters took the Blue Riband twice and brought the way to New York down to a little over six days.
+de Die schnellere der beiden Schwestern gewann das Blaue Band zweimal und verkürzte den Weg nach New York auf gut sechs Tage.
+from gibbs
+1885 | Blue Riband westward at 18.73 knots | Blaues Band nach Westen mit 18,73 Knoten | riband
+1888 | Blue Riband again at 19.56 knots | Wieder das Blaue Band mit 19,56 Knoten | riband
+
+= liner:city-of-new-york | liner | britain | 1888 | 1922
+name City of New York | City of New York
+size 170.7 x 19.2
+data Q2713927
+built 1888 | Clydebank, Thomson | Clydebank, Thomson
+form bow=clipper free=7.6 funnels=68:15:4.4,54:15:4.4,40:15:4.4 livery=inman masts=15p:43,31p:46,82p:46 tiers=22-78:1:.88,32-74:1:.66 boats=8:1 cowls=10 derricks=0
+rig Steam engines and two screws, 20 knots | Dampfmaschinen und zwei Schrauben, 20 Knoten
+en The City of New York and her sister City of Paris were the first express liners with two screws. A broken shaft no longer left a ship helpless, so liners could give up their sails.
+de Die City of New York und ihre Schwester City of Paris waren die ersten Schnelldampfer mit zwei Schrauben. Eine gebrochene Welle machte ein Schiff nicht mehr hilflos, und die Liner konnten auf Segel verzichten.
+from gibbs
+1888 | Service from Liverpool to New York begins | Dienst von Liverpool nach New York beginnt
+1893 | Sails under the American flag as the New York | Fährt als New York unter amerikanischer Flagge
+1922 | Taken out of service | Außer Dienst gestellt
+
+= liner:city-of-paris | liner | britain | 1889 | 1922
+name City of Paris | City of Paris
+size 170.7 x 19.2
+built 1889 | Clydebank, Thomson | Clydebank, Thomson
+form bow=clipper free=7.6 funnels=68:15:4.4,54:15:4.4,40:15:4.4 livery=inman masts=15p:43,31p:46,82p:46 tiers=22-78:1:.88,32-74:1:.66 boats=8:1 cowls=10 derricks=0
+rig Steam engines and two screws, 20 knots | Dampfmaschinen und zwei Schrauben, 20 Knoten
+en In 1889 she was the first ship to cross the Atlantic at an average of more than 20 knots. From 1893 she sailed for the American Line as the Paris, later as the Philadelphia.
+de Sie überquerte 1889 als erstes Schiff den Atlantik mit durchschnittlich mehr als 20 Knoten. Ab 1893 fuhr sie als Paris und später als Philadelphia für die American Line.
+from gibbs
+1889 | Blue Riband westward at 20.01 knots | Blaues Band nach Westen mit 20,01 Knoten | riband
+1890-03-25 | An engine breaks down at sea | Auf See bricht eine Maschine
+1892 | Blue Riband again at 20.70 knots | Wieder das Blaue Band mit 20,70 Knoten | riband
+1893 | Renamed Paris, under the American flag | In Paris umbenannt, unter amerikanischer Flagge
+1900 | Renamed Philadelphia | In Philadelphia umbenannt
+1922 | Taken out of service | Außer Dienst gestellt
+
+= liner:augusta-victoria | liner | germany | 1889 | 1904
+name Augusta Victoria | Augusta Victoria
+size 140.5 x 17.1
+measure bp
+built 1889 | Stettin, Vulcan | Stettin, Vulcan
+form bow=straight free=7 hull=#efeadd foot=#8c2f25 funnels=66:13:4,52:13:4,38:13:4 livery=buff masts=14p:38,28p:42,84p:42 tiers=20-78:1:.86,30-72:1:.62 boats=7:1 cowls=8 derricks=0 flag=germany
+rig Steam engines and two screws, 18.5 knots | Dampfmaschinen und zwei Schrauben, 18,5 Knoten
+en The first express liner built by a German yard. In the winter of 1891 Albert Ballin sent her on a pleasure voyage to the Mediterranean and the East, one of the first cruises.
+de Der erste Schnelldampfer einer deutschen Werft. Im Winter 1891 schickte Albert Ballin ihn auf eine Vergnügungsreise ins Mittelmeer und in den Orient, eine der ersten Kreuzfahrten.
+unsure some
+from gibbs
+1889 | Service from Hamburg to New York begins. The name is spelt wrongly, as the Empress wrote Auguste | Dienst von Hamburg nach New York beginnt. Der Name ist falsch geschrieben, denn die Kaiserin schrieb sich Auguste
+1897 | Lengthened by Harland & Wolff and renamed Auguste Victoria | Von Harland & Wolff verlängert und in Auguste Victoria umbenannt
+1904 | Leaves the service of the Hamburg-America Line | Verlässt den Dienst der Hamburg-Amerika-Linie
+
+= liner:teutonic | liner | britain | 1889 | 1921
+name Teutonic | Teutonic
+size 177.7 x 17.6
+data Q1375836
+built 1889 | Belfast, Harland & Wolff | Belfast, Harland & Wolff
+form bow=straight free=7.4 funnels=65:15:4.4,42:15:4.4 livery=whitestar masts=16p:43,53p:47,83p:45 tiers=22-80:1:.88,34-74:1:.66 boats=7:1 cowls=8 derricks=0 line=#d8ad4a
+rig Steam engines and two screws, 20 knots | Dampfmaschinen und zwei Schrauben, 20 Knoten
+en The Teutonic and the Majestic were the first liners without yards for sails, with the outline of a modern ship. The British Admiralty had them built so that guns could be put on board in war.
+de Die Teutonic und die Majestic waren die ersten Liner ohne Rahen für Segel, mit dem Umriss eines modernen Schiffs. Die britische Admiralität ließ sie so bauen, dass im Krieg Geschütze an Bord kommen konnten.
+unsure some
+from gibbs
+1889 | Service from Liverpool to New York begins | Dienst von Liverpool nach New York beginnt
+1891 | Blue Riband westward at 20.35 knots | Blaues Band nach Westen mit 20,35 Knoten | riband
+
+= liner:campania | liner | britain | 1893 | 1914
+name Campania | Campania
+size 189.6 x 19.9
+data Q1130932
+built 1893 | Clyde, Fairfield | Clyde, Fairfield
+form bow=straight free=8 funnels=63:19:6.4,43:19:6.4 livery=cunard masts=16p:46,84p:46 tiers=14-84:1:.94,24-76:1:.84,32-72:1:.6 boats=9:2 cowls=12
+rig Steam engines and two screws, 21 knots | Dampfmaschinen und zwei Schrauben, 21 Knoten
+fate Sunk in 1918 as a seaplane carrier after a collision | 1918 als Flugzeugmutterschiff nach einer Kollision gesunken
+en The first ships of Cunard with two screws were the Campania and the Lucania. In the First World War the navy turned the Campania into a carrier for seaplanes.
+de Die ersten Schiffe von Cunard mit zwei Schrauben waren die Campania und die Lucania. Im Ersten Weltkrieg machte die Marine die Campania zum Trägerschiff für Wasserflugzeuge.
+unsure some
+from gibbs
+1893 | Blue Riband westward at 21.44 knots | Blaues Band nach Westen mit 21,44 Knoten | riband
+1914 | Leaves the service of Cunard | Verlässt den Dienst von Cunard
+
+= liner:lucania | liner | britain | 1893 | 1909
+name Lucania | Lucania
+size 189.6 x 19.9
+built 1893 | Clyde, Fairfield | Clyde, Fairfield
+form bow=straight free=8 funnels=63:19:6.4,43:19:6.4 livery=cunard masts=16p:46,84p:46 tiers=14-84:1:.94,24-76:1:.84,32-72:1:.6 boats=9:2 cowls=12
+rig Steam engines and two screws, 22 knots | Dampfmaschinen und zwei Schrauben, 22 Knoten
+fate Burnt at Liverpool in 1909 | 1909 in Liverpool ausgebrannt
+en The better of the two sisters crossed at 22 knots by the end of the century. In 1903 Marconi’s wireless brought news to a daily paper printed on board.
+de Die bessere der beiden Schwestern erreichte gegen Ende des Jahrhunderts 22 Knoten. 1903 brachte Marconis Funk Nachrichten für eine Tageszeitung, die an Bord gedruckt wurde.
+unsure some
+from riband
+1894 | Blue Riband westward at 21.81 knots | Blaues Band nach Westen mit 21,81 Knoten
+1898 | Loses the record to the Kaiser Wilhelm der Große | Verliert den Rekord an die Kaiser Wilhelm der Große
+
+= liner:kaiser-wilhelm-der-grosse | liner | germany | 1897 | 1914
+name Kaiser Wilhelm der Große | Kaiser Wilhelm der Große
+type Express liner with four funnels | Schnelldampfer mit vier Schornsteinen
+size 197.8 x 20.1
+built 1897 | Stettin, Vulcan | Stettin, Vulcan
+form bow=straight free=8.4 funnels=74:17:4.8,65:17:4.8,46:17:4.8,37:17:4.8 livery=yellow masts=15p:46,87p:48 tiers=12-84:1:.95,22-80:1:.86,30-78:1:.6 boats=9:2 cowls=12 flag=germany
+rig Steam engines and two screws, 22 knots | Dampfmaschinen und zwei Schrauben, 22 Knoten
+fate Sunk off Río de Oro in West Africa on 26 August 1914 | Am 26. August 1914 vor Río de Oro in Westafrika gesunken
+en The first liner with four funnels took the Blue Riband away from Britain and began ten years of German express liners. In August 1914 she was armed as a cruiser and met HMS Highflyer after three weeks.
+de Der erste Liner mit vier Schornsteinen nahm Großbritannien das Blaue Band ab und eröffnete zehn Jahre der deutschen Schnelldampfer. Im August 1914 wurde er als Hilfskreuzer bewaffnet und traf nach drei Wochen auf HMS Highflyer.
+from o-kwg
+1897-05-04 | @launch-at Stettin
+1897-09-19 | First voyage from Bremerhaven to New York | Erste Fahrt von Bremerhaven nach New York
+1898-04-05 | Ends the record passage that brings the Blue Riband to Germany | Beendet die Rekordfahrt, die das Blaue Band nach Deutschland bringt
+1900-02 | One of the first liners with a permanent wireless station | Einer der ersten Liner mit fester Funkstation
+1914-08 | Auxiliary cruiser | Hilfskreuzer
+1914-08-26 | Sunk after a fight with HMS Highflyer off Río de Oro | Nach einem Gefecht mit HMS Highflyer vor Río de Oro gesunken
+
+= liner:oceanic-1899 | liner | britain | 1899 | 1914
+name Oceanic (1899) | Oceanic (1899)
+size 214.6 x 20.8
+data Q2302040
+built 1899 | Belfast, Harland & Wolff | Belfast, Harland & Wolff
+form bow=straight free=8.6 funnels=63:20:5,42:20:5 livery=whitestar masts=15p:48,53p:50,85p:49 tiers=18-82:1:.95,28-76:1:.8,34-72:1:.6 boats=9:2 cowls=10 line=#d8ad4a
+rig Steam engines and two screws, 19.5 knots | Dampfmaschinen und zwei Schrauben, 19,5 Knoten
+fate Wrecked on the reefs of Foula, Shetland, on 8 September 1914 | Am 8. September 1914 auf den Riffen von Foula in Shetland gestrandet
+en The first ship longer than the Great Eastern was the most splendid liner of her day. As an armed cruiser she ran onto the reefs of Foula in the second month of the war.
+de Das erste Schiff, das länger war als die Great Eastern, war der prächtigste Liner seiner Zeit. Als Hilfskreuzer lief es im zweiten Kriegsmonat auf die Riffe von Foula.
+from gibbs
+1899 | Service from Liverpool to New York begins | Dienst von Liverpool nach New York beginnt
+1914-09-08 | Wrecked at Foula in Shetland as an armed cruiser | Als Hilfskreuzer bei Foula in Shetland gestrandet
+
+= liner:deutschland-1900 | liner | germany | 1900 | 1925
+name Deutschland | Deutschland
+type Express liner with four funnels | Schnelldampfer mit vier Schornsteinen
+size 208.5 x 20.4
+data Q564462
+built 1900 | Stettin, Vulcan | Stettin, Vulcan
+form bow=straight free=8.8 funnels=74:18:5,65:18:5,45:18:5,36:18:5 livery=yellow masts=14p:48,87p:49 tiers=12-84:1:.95,22-80:1:.88,30-78:1:.62 boats=10:2 cowls=12 flag=germany
+rig Steam engines and two screws, 22 to 23 knots | Dampfmaschinen und zwei Schrauben, 22 bis 23 Knoten
+crew 2,050 passengers | 2050 Fahrgäste
+fate Broken up at Hamburg in 1925 | 1925 in Hamburg abgebrochen
+en The only record ship of the Hamburg-America Line shook so badly at full speed that the company never built another. From 1911 she was the white cruise ship Victoria Luise.
+de Das einzige Rekordschiff der Hamburg-Amerika-Linie zitterte bei voller Fahrt so stark, dass die Reederei kein weiteres baute. Ab 1911 war es das weiße Kreuzfahrtschiff Victoria Luise.
+from t-deu
+1900-07-04 | First voyage from Hamburg to New York | Erste Fahrt von Hamburg nach New York
+1900 | Blue Riband westward at 23.06 knots | Blaues Band nach Westen mit 23,06 Knoten | riband
+1911 | Cruise ship Victoria Luise, with weaker engines | Kreuzfahrtschiff Victoria Luise, mit schwächeren Maschinen
+1921 | Rebuilt with two funnels for emigrants and renamed Hansa | Mit zwei Schornsteinen für Auswanderer umgebaut und in Hansa umbenannt
+1925 | Broken up at Hamburg | In Hamburg abgebrochen
+
+= liner:kronprinz-wilhelm | liner | germany | 1901 | 1914
+name Kronprinz Wilhelm | Kronprinz Wilhelm
+type Express liner with four funnels | Schnelldampfer mit vier Schornsteinen
+size 202.2 x 20.2
+built 1901 | Stettin, Vulcan | Stettin, Vulcan
+form bow=straight free=8.6 funnels=74:17:4.8,65:17:4.8,46:17:4.8,37:17:4.8 livery=yellow masts=15p:47,87p:48 tiers=12-84:1:.95,22-80:1:.88,30-78:1:.62 boats=9:2 cowls=12 flag=germany
+rig Steam engines and two screws, 22.5 knots | Dampfmaschinen und zwei Schrauben, 22,5 Knoten
+crew 593 passengers in first class, 362 in second, 696 in steerage | 593 Fahrgäste in der ersten Klasse, 362 in der zweiten, 696 im Zwischendeck
+en She held the Blue Riband in 1902. In August 1914 she left New York by night, took guns from the cruiser Karlsruhe and sank 26 ships in the Atlantic before she ran out of coal and food.
+de Sie hielt 1902 das Blaue Band. Im August 1914 verließ sie New York bei Nacht, übernahm Geschütze vom Kreuzer Karlsruhe und versenkte 26 Schiffe im Atlantik, bis Kohle und Vorräte zu Ende gingen.
+from gibbs
+1901 | Service from Bremerhaven to New York begins | Dienst von Bremerhaven nach New York beginnt
+1902 | Blue Riband westward at 23.09 knots | Blaues Band nach Westen mit 23,09 Knoten | riband
+1914-08-03 | Leaves New York by night and becomes a commerce raider | Verlässt New York bei Nacht und wird Hilfskreuzer
+1915-04-10 | Enters Chesapeake Bay after sinking 26 ships of 58,000 tons and is interned | Läuft nach der Versenkung von 26 Schiffen mit 58.000 Tonnen in die Chesapeake Bay ein und wird interniert
+
+= liner:kaiser-wilhelm-ii | liner | germany | 1903 | 1914
+name Kaiser Wilhelm II | Kaiser Wilhelm II.
+type Express liner with four funnels | Schnelldampfer mit vier Schornsteinen
+size 215.3 x 22
+data Q205849
+built 1902 | Stettin, Vulcan | Stettin, Vulcan
+form bow=straight free=9 funnels=74:18:5.2,65:18:5.2,46:18:5.2,37:18:5.2 livery=yellow masts=11p:40,22p:49,88p:50 tiers=12-84:1:.96,20-80:1:.9,28-78:1:.72,34-76:1:.5 boats=10:2 cowls=12 flag=germany
+rig Four steam engines and two screws, 22.5 knots | Vier Dampfmaschinen und zwei Schrauben, 22,5 Knoten
+en A larger sister of the Kronprinz Wilhelm. She lay at New York when the war began and carried American troops from 1917 as the Agamemnon. Alfred Stieglitz took his photograph The Steerage on board in 1907.
+de Eine größere Schwester der Kronprinz Wilhelm. Sie lag bei Kriegsbeginn in New York und trug ab 1917 als Agamemnon amerikanische Truppen. Alfred Stieglitz machte 1907 an Bord seine Fotografie The Steerage.
+unsure some
+from gibbs
+1903 | Service from Bremerhaven to New York begins | Dienst von Bremerhaven nach New York beginnt
+1914 | At New York when the war begins | Bei Kriegsbeginn in New York
+
+= liner:republic | liner | britain | 1903 | 1909
+name Republic | Republic
+size 178.3 x 20.7
+data Q1797740
+built 1903 | Belfast, Harland & Wolff | Belfast, Harland & Wolff
+form bow=straight free=8 funnels=52:21:5.4 livery=whitestar masts=13p:44,28p:46,72p:46,87p:44 tiers=30-70:1:.96,34-66:2:.86,40-62:1:.6 boats=6:2 cowls=4 line=#d8ad4a
+rig Steam engines and two screws, 16.5 knots | Dampfmaschinen und zwei Schrauben, 16,5 Knoten
+fate Sank off Nantucket in January 1909 | Im Januar 1909 vor Nantucket gesunken
+en When the Italian steamer Florida rammed her in the fog off Nantucket, her wireless operator Jack Binns called for help. The Baltic took all survivors on board, the first great rescue by wireless.
+de Als der italienische Dampfer Florida sie im Nebel vor Nantucket rammte, rief ihr Funker Jack Binns um Hilfe. Die Baltic nahm alle Überlebenden auf, die erste große Rettung durch Funk.
+from gibbs
+1903 | Built as the Columbus for the Dominion Line and renamed in the same year | Als Columbus für die Dominion Line gebaut und noch im selben Jahr umbenannt
+1909-01-23 | Rammed by the Florida in fog off Nantucket | Im Nebel vor Nantucket von der Florida gerammt
+1909-01-24 | Sinks under tow | Sinkt im Schlepp
+
+= liner:amerika | liner | germany | 1905 | 1957
+name Amerika | Amerika
+size 213.4 x 22.7
+built 1905 | Belfast, Harland & Wolff | Belfast, Harland & Wolff
+form bow=straight free=9 funnels=62:21:5.4,45:21:5.4 livery=yellow masts=13p:47,28p:49,75p:49,88p:47 tiers=22-78:1:.97,26-76:2:.92,32-72:1:.7 boats=9:2 cowls=6 flag=germany
+rig Steam engines and two screws, 17.5 knots | Dampfmaschinen und zwei Schrauben, 17,5 Knoten
+fate Broken up in 1957 | 1957 abgebrochen
+en The Amerika was the largest ship in the world when she was new and offered a lift and a restaurant run by César Ritz. In 1912 she sent an ice warning that the Titanic passed on. Later she carried American troops in two world wars.
+de Die Amerika war neu das größte Schiff der Welt und bot einen Fahrstuhl und ein Restaurant unter der Leitung von César Ritz. 1912 funkte sie eine Eiswarnung, die über die Titanic weiterlief. Später trug sie in zwei Weltkriegen amerikanische Truppen.
+unsure some
+from gibbs
+1905 | Service from Hamburg to New York begins | Dienst von Hamburg nach New York beginnt
+1917 | American troopship America | Amerikanischer Truppentransporter America
+1921 | Sails to Europe for the United States Lines | Fährt für die United States Lines nach Europa
+1931 | Laid up | Aufgelegt
+
+= liner:adriatic | liner | britain | 1907 | 1934
+name Adriatic | Adriatic
+size 221.2 x 23
+built 1906 | Belfast, Harland & Wolff | Belfast, Harland & Wolff
+form bow=straight free=9.2 funnels=60:21:5.2,45:21:5.2 livery=whitestar masts=13p:47,28p:49,74p:49,87p:47 tiers=24-78:1:.97,28-74:2:.9,34-70:1:.66 boats=9:2 cowls=6 line=#d8ad4a
+rig Steam engines and two screws, 17 knots | Dampfmaschinen und zwei Schrauben, 17 Knoten
+fate Broken up after 1934 | Nach 1934 abgebrochen
+en Celtic, Cedric, Baltic and Adriatic were called the Big Four. They gave up speed for space and calm, and many travellers liked it. The Adriatic had the first indoor swimming pool on a liner.
+de Celtic, Cedric, Baltic und Adriatic hießen die Großen Vier. Sie verzichteten auf Geschwindigkeit und boten Platz und Ruhe, was vielen Reisenden gefiel. Die Adriatic hatte das erste Hallenbad auf einem Liner.
+unsure some
+from gibbs
+1907 | Service from Liverpool to New York begins | Dienst von Liverpool nach New York beginnt
+1934 | Leaves the service | Verlässt den Dienst
+
+= liner:empress-of-ireland | liner | britain | 1906 | 1914
+name Empress of Ireland | Empress of Ireland
+size 173.7 x 20
+data Q1339472
+built 1906 | Govan, Fairfield | Govan, Fairfield
+form bow=straight free=8.4 funnels=61:19:5.4,42:19:5.4 livery=buff masts=18p:46,84p:46 tiers=18-80:1:.97,24-74:1:.88,32-68:1:.66 boats=8:2 cowls=8
+rig Steam engines and two screws | Dampfmaschinen und zwei Schrauben
+crew 1,477 people on the last voyage, 1,012 of them died | 1477 Menschen auf der letzten Fahrt, 1012 starben
+fate Sank in the Saint Lawrence on 29 May 1914 | Am 29. Mai 1914 im Sankt-Lorenz-Strom gesunken
+en In the fog of the Saint Lawrence the Norwegian collier Storstad struck her side. She went down in fourteen minutes, the worst disaster of Canadian shipping in peacetime.
+de Im Nebel auf dem Sankt-Lorenz-Strom traf der norwegische Kohlendampfer Storstad ihre Seite. Sie sank in vierzehn Minuten, das schwerste Unglück der kanadischen Schifffahrt in Friedenszeiten.
+from o-irl
+1906-01-27 | @launch-at Govan
+1906-06-29 | First voyage from Liverpool to Quebec | Erste Fahrt von Liverpool nach Quebec
+1914-05-29 | Sunk after the collision with the Storstad off Pointe-au-Père, 1,012 dead | Nach dem Zusammenstoß mit der Storstad vor Pointe-au-Père gesunken, 1012 Tote
+
+= liner:kronprinzessin-cecilie | liner | germany | 1907 | 1914
+name Kronprinzessin Cecilie | Kronprinzessin Cecilie
+type Express liner with four funnels | Schnelldampfer mit vier Schornsteinen
+size 215.3 x 22
+built 1906 | Stettin, Vulcan | Stettin, Vulcan
+form bow=straight free=9 funnels=74:18:5.2,65:18:5.2,46:18:5.2,37:18:5.2 livery=yellow masts=11p:40,22p:49,88p:50 tiers=12-84:1:.96,20-80:1:.9,28-78:1:.72,34-76:1:.5 boats=10:2 cowls=12 flag=germany
+rig Four steam engines and two screws, 22.5 knots, 700 tons of coal a day | Vier Dampfmaschinen und zwei Schrauben, 22,5 Knoten, 700 Tonnen Kohle am Tag
+en At sea with gold and silver worth two million pounds when war was near in 1914, her captain had the funnels painted like those of the British Olympic and ran for Bar Harbor in Maine.
+de Mit Gold und Silber für zwei Millionen Pfund auf See, als 1914 der Krieg nahte, ließ ihr Kapitän die Schornsteine wie die der britischen Olympic streichen und lief nach Bar Harbor in Maine.
+unsure some
+from gibbs
+1907 | Service from Bremerhaven to New York begins | Dienst von Bremerhaven nach New York beginnt
+1914-08 | Turns back at sea and reaches Bar Harbor in Maine | Kehrt auf See um und erreicht Bar Harbor in Maine
+1918-09-05 | Torpedoed as the American troopship Mount Vernon, reaches port | Als amerikanischer Truppentransporter Mount Vernon torpediert, erreicht den Hafen
+
+= liner:lusitania | liner | britain | 1907 | 1915
+name Lusitania | Lusitania
+type Express liner with four funnels | Schnelldampfer mit vier Schornsteinen
+size 239.9 x 26.7
+data Q187425
+built 1906 | Clydebank, John Brown | Clydebank, John Brown
+form bow=straight free=10.6 funnels=72:21:7,60:21:7,48:21:7,36:21:7 livery=cunard masts=13p:50,88p:53 tiers=10-84:1:1,14-82:1:.98,20-80:1:.93,26-78:1:.74 boats=11:3 cowls=18 fore=88
+rig Steam turbines and four screws, 26 knots | Dampfturbinen und vier Schrauben, 26 Knoten
+crew 1,959 people on the last voyage, 1,198 of them died | 1959 Menschen auf der letzten Fahrt, 1198 starben
+fate Torpedoed by U 20 off the Old Head of Kinsale on 7 May 1915 | Am 7. Mai 1915 vor dem Old Head of Kinsale von U 20 torpediert
+en With turbines and four screws she brought the Blue Riband back to Britain in 1907. A single torpedo sank her within 20 minutes off Ireland. Among the dead were 128 Americans, and opinion in the United States turned against Germany.
+de Mit Turbinen und vier Schrauben holte sie 1907 das Blaue Band nach Großbritannien zurück. Ein einziger Torpedo versenkte sie vor Irland in weniger als 20 Minuten. Unter den Toten waren 128 Amerikaner, und die Stimmung in den USA wandte sich gegen Deutschland.
+days #history?event=1915%20Sinking%20of%20the%20Lusitania | The last voyage of the Lusitania by the hour | Die letzte Fahrt der Lusitania nach Stunden
+from rmg
+1906-06-07 | @launch-at Clydebank
+1907 | Blue Riband westward, held until 1909 at up to 25.65 knots | Blaues Band nach Westen, bis 1909 mit bis zu 25,65 Knoten gehalten | riband
+1915-05-01 | Leaves New York with 1,959 people on board | Verlässt New York mit 1959 Menschen an Bord
+1915-05-07 | Torpedoed by U 20 off the Old Head of Kinsale, 1,198 dead | Von U 20 vor dem Old Head of Kinsale torpediert, 1198 Tote
+
+= liner:mauretania | liner | britain | 1907 | 1934
+name Mauretania | Mauretania
+type Express liner with four funnels | Schnelldampfer mit vier Schornsteinen
+size 240.8 x 26.8
+data Q741803
+built 1906 | Wallsend, Swan Hunter | Wallsend, Swan Hunter
+form bow=straight free=10.6 funnels=72:21:7.2,60:21:7.2,48:21:7.2,36:21:7.2 livery=cunard masts=13p:50,88p:53 tiers=10-84:1:1,14-82:1:.98,20-80:1:.93,26-78:1:.74 boats=11:3 cowls=28 fore=88
+rig Steam turbines and four screws, 26 knots | Dampfturbinen und vier Schrauben, 26 Knoten
+fate Broken up at Rosyth from 1935 | Ab 1935 in Rosyth abgebrochen
+en The sister of the Lusitania was the fastest liner on the Atlantic for 22 years. She served as a troopship and hospital ship in the war and crossed the ocean and back 269 times.
+de Die Schwester der Lusitania war 22 Jahre lang der schnellste Liner auf dem Atlantik. Im Krieg war sie Truppentransporter und Lazarettschiff, und sie fuhr 269-mal über den Ozean und zurück.
+from gibbs
+1907-11-16 | First voyage from Liverpool to New York | Erste Fahrt von Liverpool nach New York
+1909 | Blue Riband westward at 26.06 knots, held until 1929 | Blaues Band nach Westen mit 26,06 Knoten, gehalten bis 1929 | riband
+1934-09-26 | Leaves New York for the last time | Verlässt New York zum letzten Mal
+1935 | Broken up at Rosyth | In Rosyth abgebrochen
+
+= liner:rotterdam-1908 | liner | netherlands | 1908 | 1940
+name Rotterdam (1908) | Rotterdam (1908)
+size 203.3 x 23.6
+built 1908 | Belfast, Harland & Wolff | Belfast, Harland & Wolff
+form bow=straight free=8.8 funnels=60:20:5.2,45:20:5.2 livery=hal masts=17p:47,84p:47 tiers=20-80:1:.97,26-76:2:.9,32-70:1:.66 boats=9:2 cowls=6 flag=netherlands
+rig Steam engines and two screws, 17 knots | Dampfmaschinen und zwei Schrauben, 17 Knoten
+crew 505 passengers in first class, 580 in second, 2,500 in third and steerage | 505 Fahrgäste in der ersten Klasse, 580 in der zweiten, 2500 in der dritten und im Zwischendeck
+fate Broken up in 1940 | 1940 abgebrochen
+en The fourth Rotterdam of the Holland America Line was one of the finest ships of her time and a favourite for cruises to the Mediterranean.
+de Die vierte Rotterdam der Holland-Amerika-Linie gehörte zu den schönsten Schiffen ihrer Zeit und war beliebt für Kreuzfahrten ins Mittelmeer.
+from gibbs
+1908 | Service from Rotterdam to New York begins | Dienst von Rotterdam nach New York beginnt
+1916..1918 | Laid up at Rotterdam | In Rotterdam aufgelegt
+1940-01 | Leaves the service | Verlässt den Dienst
+
+= liner:waratah | liner | britain | 1908 | 1909
+name Waratah | Waratah
+size 141.7 x 18
+data Q1286554
+built 1908 | Glasgow, Barclay Curle | Glasgow, Barclay Curle
+form bow=straight free=7.6 funnels=53:17:4 livery=anchor masts=20p:38,82p:38 tiers=26-74:1:.97,32-70:1:.92,36-66:1:.8 boats=7:3 cowls=6
+rig Steam engines and two screws, 13.5 knots | Dampfmaschinen und zwei Schrauben, 13,5 Knoten
+crew 211 people on the last voyage | 211 Menschen auf der letzten Fahrt
+fate Vanished between Durban and Cape Town in July 1909 | Im Juli 1909 zwischen Durban und Kapstadt verschollen
+en On her second voyage home from Australia she left Durban and was seen by the Clan MacIntyre on the next morning. No trace of ship or people has ever been found.
+de Auf der zweiten Heimfahrt von Australien verließ sie Durban und wurde am nächsten Morgen von der Clan MacIntyre gesehen. Von Schiff und Menschen fehlt bis heute jede Spur.
+from tandy
+1908-11-05 | First voyage from London to Adelaide | Erste Fahrt von London nach Adelaide
+1909-07-07 | Leaves Adelaide for the last time | Verlässt Adelaide zum letzten Mal
+1909-07-26 | Leaves Durban in the evening with 211 people | Verlässt Durban am Abend mit 211 Menschen
+1909-07-27 | Last seen for certain near the mouth of the Bashee River | Zuletzt sicher gesehen nahe der Mündung des Bashee
+
+= liner:principessa-mafalda | liner | italy | 1909 | 1927
+name Principessa Mafalda | Principessa Mafalda
+size 141.1 x 17.1
+data Q185966
+built 1908 | Riva Trigoso | Riva Trigoso
+form bow=straight free=7.6 funnels=61:16:4.4,44:16:4.4 livery=buffblack masts=17p:39,84p:39 tiers=20-80:1:.97,26-76:1:.9,32-68:1:.68 boats=7:2 cowls=8 flag=italy1861
+rig Steam engines and two screws, 18 knots | Dampfmaschinen und zwei Schrauben, 18 Knoten
+crew 1,252 people on the last voyage, 314 of them died | 1252 Menschen auf der letzten Fahrt, 314 starben
+fate Sank off Brazil on 25 October 1927 | Am 25. Oktober 1927 vor Brasilien gesunken
+en For years the finest ship from Genoa to Buenos Aires. In 1927 a propeller shaft broke off the coast of Brazil and tore open the hull. She sank after some hours.
+de Jahrelang das schönste Schiff von Genua nach Buenos Aires. 1927 brach vor der Küste Brasiliens eine Schraubenwelle und riss den Rumpf auf. Sie sank nach einigen Stunden.
+look The colours of the funnels are assumed. | Die Farben der Schornsteine sind angenommen.
+from o-maf
+1908-10-22 | @launch-at Riva Trigoso
+1909 | Service from Genoa to Buenos Aires begins | Dienst von Genua nach Buenos Aires beginnt
+1927-10-25 | Sinks off Brazil, 314 dead | Sinkt vor Brasilien, 314 Tote
+
+= liner:george-washington | liner | germany | 1909 | 1931
+name George Washington | George Washington
+size 220.2 x 23.8
+built 1908 | Stettin, Vulcan | Stettin, Vulcan
+form bow=straight free=9 funnels=62:21:5.4,46:21:5.4 livery=yellow masts=13p:47,28p:49,76p:49,88p:47 tiers=18-82:1:.97,24-78:2:.92,30-72:1:.7 boats=9:2 cowls=6 flag=germany
+rig Steam engines and two screws, 18.5 knots | Dampfmaschinen und zwei Schrauben, 18,5 Knoten
+crew 520 passengers in first class, 377 in second, 614 in third, 1,430 in steerage | 520 Fahrgäste in der ersten Klasse, 377 in der zweiten, 614 in der dritten, 1430 im Zwischendeck
+en The North German Lloyd named her after the first American president to please emigrants. As an American ship she took President Wilson to the peace conference at Paris.
+de Der Norddeutsche Lloyd gab ihr den Namen des ersten amerikanischen Präsidenten, um Auswanderer zu gewinnen. Als amerikanisches Schiff brachte sie Präsident Wilson zur Friedenskonferenz nach Paris.
+unsure some
+from gibbs
+1909 | Service from Bremerhaven to New York begins | Dienst von Bremerhaven nach New York beginnt
+1917 | American troopship | Amerikanischer Truppentransporter
+1919 | Carries President Wilson to and from the peace conference | Bringt Präsident Wilson zur Friedenskonferenz und zurück
+1921 | Sails for the United States Lines | Fährt für die United States Lines
+
+= liner:olympic | liner | britain | 1911 | 1935
+name Olympic | Olympic
+type Ocean liner of the Olympic class | Ozeandampfer der Olympic-Klasse
+size 269 x 28.2
+data Q321007
+built 1910 | Belfast, Harland & Wolff | Belfast, Harland & Wolff
+form bow=straight free=10.8 funnels=72:21:7,58.5:21:7,45:21:7,31.5:21:7 livery=whitestar masts=14p:58,88p:60 tiers=20-80:1:1,22-79:1:.99,24-78:1:.95,26-77:1:.9 boats=8:4 fore=88 poop=11 line=#d8ad4a
+rig Steam engines and a turbine, three screws, 21 knots | Dampfmaschinen und eine Turbine, drei Schrauben, 21 Knoten
+fate Broken up from 1935 | Ab 1935 abgebrochen
+en The elder sister of the Titanic served for 24 years. In the war she carried troops and rammed and sank the submarine U 103, which earned her the name Old Reliable.
+de Die ältere Schwester der Titanic fuhr 24 Jahre lang. Im Krieg trug sie Truppen und rammte und versenkte das U-Boot U 103. Man nannte sie Old Reliable, die alte Zuverlässige.
+link titanic
+from gibbs
+1908-12-16 | @laid-at Belfast
+1911-06-14 | First voyage from Southampton to New York | Erste Fahrt von Southampton nach New York
+1911-09-20 | Collision with the cruiser Hawke in the Solent | Zusammenstoß mit dem Kreuzer Hawke im Solent
+1918-05-12 | Rams and sinks U 103 | Rammt und versenkt U 103
+1935 | Taken out of service | Außer Dienst gestellt
+
+= liner:france-1912 | liner | france | 1912 | 1934
+name France (1912) | France (1912)
+type Express liner with four funnels | Schnelldampfer mit vier Schornsteinen
+size 217.8 x 23
+data Q1440748
+built 1910 | Saint-Nazaire, Penhoët | Saint-Nazaire, Penhoët
+form bow=straight free=9.4 funnels=72:19:6,60:19:6,48:19:6,36:19:6 livery=cgt masts=14p:47,87p:49 tiers=12-83:1:.99,18-80:1:.95,26-78:1:.74 boats=10:2 cowls=14 flag=france
+rig Steam turbines and four screws, 23.5 knots | Dampfturbinen und vier Schrauben, 23,5 Knoten
+crew 535 passengers in first class, 440 in second, 950 in third | 535 Fahrgäste in der ersten Klasse, 440 in der zweiten, 950 in der dritten
+fate Broken up in 1935 | 1935 abgebrochen
+en The only French liner with four funnels was called the Versailles of the Atlantic for her saloons in the style of Louis XIV. In the war she was a hospital ship and troopship.
+de Der einzige französische Liner mit vier Schornsteinen hieß wegen der Säle im Stil Ludwigs XIV. das Versailles des Atlantiks. Im Krieg war er Lazarettschiff und Truppentransporter.
+unsure some
+from gibbs
+1910-09-20 | @launch-at Saint-Nazaire
+1912-04 | First voyage from Le Havre to New York | Erste Fahrt von Le Havre nach New York
+1919 | Returns to passenger service | Wieder im Dienst mit Fahrgästen
+1935 | @scrap
+
+= liner:imperator | liner | germany | 1913 | 1938
+name Imperator, later Berengaria | Imperator, später Berengaria
+size 276.8 x 29.9
+data Q647205
+built 1912 | Hamburg, Vulcan | Hamburg, Vulcan
+form bow=straight stern=counter free=12 funnels=68:20:8.4,53:20:8.4,38:20:8.4 livery=yellow masts=17p:56,86p:58 tiers=14-83:1:1,20-81:2:.98,26-79:1:.9,30-77:1:.7 boats=13:3 cowls=8 fore=88 flag=germany
+rig Steam turbines and four screws, 23 knots | Dampfturbinen und vier Schrauben, 23 Knoten
+fate Broken up from 1938 | Ab 1938 abgebrochen
+en Albert Ballin’s giant was the largest ship in the world in 1913 and carried a bronze eagle at the bow. After the war she went to Britain and sailed for Cunard as the Berengaria.
+de Albert Ballins Riese war 1913 das größte Schiff der Welt und trug einen bronzenen Adler am Bug. Nach dem Krieg ging er an Großbritannien und fuhr als Berengaria für Cunard.
+unsure some
+from gibbs
+1912-05 | @launch-at Hamburg
+1913-06 | First voyage from Cuxhaven to New York | Erste Fahrt von Cuxhaven nach New York
+1922-04-16 | Sails for Cunard as the Berengaria | Fährt als Berengaria für Cunard
+1938-03 | Last voyage | Letzte Fahrt
+
+= liner:vaterland | liner | germany | 1914 | 1938
+name Vaterland, later Leviathan | Vaterland, später Leviathan
+size 289.6 x 30.5
+data Q7394499
+built 1913 | Hamburg, Blohm & Voss | Hamburg, Blohm & Voss
+form bow=straight free=12.4 funnels=68:20:8.6,53:20:8.6,38:20:8.6 livery=yellow masts=17p:56,86p:58 tiers=14-83:1:1,20-81:2:.98,26-79:1:.9,30-77:1:.7 boats=13:3 cowls=8 fore=88 flag=germany
+rig Steam turbines and four screws, 23 knots | Dampfturbinen und vier Schrauben, 23 Knoten
+fate Broken up in 1938 | 1938 abgebrochen
+en The Vaterland reached New York only a few times before the war held her there. As the American Leviathan she carried troops to France and was the flagship of the United States Lines in the 1920s.
+de Die Vaterland kam nur wenige Male nach New York, bis der Krieg sie dort festhielt. Als amerikanische Leviathan brachte sie Truppen nach Frankreich und war in den 1920er Jahren das Flaggschiff der United States Lines.
+from gibbs
+1914-05-14 | First voyage from Cuxhaven to New York | Erste Fahrt von Cuxhaven nach New York
+1917-04 | Seized by the United States and renamed Leviathan | Von den USA beschlagnahmt und in Leviathan umbenannt
+1923-07-04 | First voyage for the United States Lines | Erste Fahrt für die United States Lines
+1938 | @scrap
+
+= liner:aquitania | liner | britain | 1914 | 1949
+name Aquitania | Aquitania
+type Express liner with four funnels | Schnelldampfer mit vier Schornsteinen
+size 274.9 x 29.6
+data Q35462
+built 1913 | Clydebank, John Brown | Clydebank, John Brown
+form bow=straight free=11.4 funnels=72:22:7.4,59:22:7.4,46:22:7.4,33:22:7.4 livery=cunard masts=14p:55,88p:58 tiers=12-83:1:1,18-81:2:.98,24-79:1:.92,28-77:1:.72 boats=13:3 cowls=14 fore=88
+rig Steam turbines and four screws, 23 knots | Dampfturbinen und vier Schrauben, 23 Knoten
+fate Broken up at Faslane from 1950 | Ab 1950 in Faslane abgebrochen
+en The last great liner with four funnels was called the Ship Beautiful. She served through both world wars, 35 years in all.
+de Der letzte große Liner mit vier Schornsteinen hieß das schöne Schiff. Er diente durch beide Weltkriege, insgesamt 35 Jahre.
+from o-aqu
+1913-04-21 | @launch-at Clydebank
+1914-05-30 | First voyage from Liverpool to New York | Erste Fahrt von Liverpool nach New York
+1914-08 | Armed cruiser, later troopship and hospital ship | Hilfskreuzer, später Truppentransporter und Lazarettschiff
+1949 | Taken out of service | Außer Dienst gestellt
+1950 | Broken up at Faslane | In Faslane abgebrochen
+
+= liner:britannic | liner | britain | 1915 | 1916
+name Britannic | Britannic
+type Ocean liner of the Olympic class, hospital ship | Ozeandampfer der Olympic-Klasse, Lazarettschiff
+size 269.1 x 28.7
+data Q215692
+built 1914 | Belfast, Harland & Wolff | Belfast, Harland & Wolff
+form bow=straight free=10.8 hull=#f2efe6 foot=#8c2f25 ribbon=#2f7a4a:.62 funnels=72:21:7,58.5:21:7,45:21:7,31.5:21:7 livery=buff masts=14p:58,88p:60 tiers=20-80:1:1,22-79:1:.99,24-78:1:.95,26-77:1:.9 boats=10:4 fore=88 poop=11 flag=blue
+rig Steam engines and a turbine, three screws, 21 knots | Dampfmaschinen und eine Turbine, drei Schrauben, 21 Knoten
+fate Sank off Kea in Greece on 21 November 1916 | Am 21. November 1916 vor Kea in Griechenland gesunken
+en The third sister of the Titanic never carried a paying passenger. As a white hospital ship with a green band she struck a German mine off the island of Kea and sank in under an hour.
+de Die dritte Schwester der Titanic trug nie zahlende Fahrgäste. Als weißes Lazarettschiff mit grünem Band lief sie vor der Insel Kea auf eine deutsche Mine und sank in weniger als einer Stunde.
+unsure some
+link titanic
+from gibbs
+1915 | Completed as a hospital ship | Als Lazarettschiff fertiggestellt
+1916 | Lost in the Aegean | In der Ägäis verloren
+
+= liner:paris | liner | france | 1921 | 1939
+name Paris | Paris
+size 233 x 26
+data Q1577076
+built 1916 | Saint-Nazaire, Penhoët | Saint-Nazaire, Penhoët
+form bow=straight free=10 funnels=68:20:7.4,54:20:7.4,40:20:7.4 livery=cgt masts=15p:50,86p:52 tiers=14-83:1:1,18-81:1:.97,24-78:1:.9,30-76:1:.68 boats=11:3 cowls=6 fore=88 flag=france
+rig Steam turbines and four screws, 22 knots | Dampfturbinen und vier Schrauben, 22 Knoten
+fate Burnt and capsized at Le Havre in April 1939 | Im April 1939 in Le Havre ausgebrannt und gekentert
+en The war delayed her for years, and then she was one of the best loved ships of the 1920s, half palace and half Art Nouveau. A fire at Le Havre destroyed her in 1939.
+de Der Krieg verzögerte sie um Jahre, danach war sie eines der beliebtesten Schiffe der 1920er, halb Palast und halb Jugendstil. Ein Feuer in Le Havre zerstörte sie 1939.
+from gibbs
+1913 | @laid-at Saint-Nazaire
+1916 | Launched only to clear the slip | Stapellauf nur, um den Platz freizumachen
+1921 | Service from Le Havre to New York begins | Dienst von Le Havre nach New York beginnt
+1939-04-19 | Burnt out at Le Havre | In Le Havre ausgebrannt
+
+= liner:majestic-1922 | liner | britain | 1922 | 1939
+name Majestic, built as Bismarck | Majestic, gebaut als Bismarck
+size 291.4 x 30.5
+data Q700344
+built 1914 | Hamburg, Blohm & Voss | Hamburg, Blohm & Voss
+form bow=straight free=12.4 funnels=68:20:8.6,53:20:8.6,38:20:8.6 livery=whitestar masts=17p:56,86p:58 tiers=14-83:1:1,20-81:2:.98,26-79:1:.9,30-77:1:.7 boats=13:3 cowls=6 fore=88 line=#d8ad4a
+rig Steam turbines and four screws, 23.5 knots | Dampfturbinen und vier Schrauben, 23,5 Knoten
+crew 700 passengers in first class, 545 in second, 850 in third | 700 Fahrgäste in der ersten Klasse, 545 in der zweiten, 850 in der dritten
+fate Burnt out at Rosyth on 29 September 1939 | Am 29. September 1939 in Rosyth ausgebrannt
+en The third of Ballin’s giants was launched as the Bismarck six weeks before the war and handed over to Britain after it. The White Star Line ran her as the largest ship in the world until 1935.
+de Der dritte von Ballins Riesen lief sechs Wochen vor dem Krieg als Bismarck vom Stapel und wurde danach an Großbritannien übergeben. Die White Star Line fuhr ihn bis 1935 als größtes Schiff der Welt.
+from gibbs
+1914-06-20 | Launched at Hamburg as the Bismarck | Stapellauf in Hamburg als Bismarck
+1922-05-10 | First voyage from Southampton to New York | Erste Fahrt von Southampton nach New York
+1939-09-29 | Burnt out as the training ship Caledonia | Als Schulschiff Caledonia ausgebrannt
+
+= liner:windsor-castle | liner | britain | 1922 | 1943
+name Windsor Castle | Windsor Castle
+type Mail steamer with four funnels | Postdampfer mit vier Schornsteinen
+size 201.9 x 22.2
+data Q3569184
+built 1921 | Birkenhead, Cammell Laird | Birkenhead, Cammell Laird
+form bow=straight free=8.8 hull=#b9aab4 funnels=69:17:5,59:17:5,49:17:5,39:17:5 livery=unioncastle masts=18p:45,85p:46 tiers=18-82:1:.98,24-79:1:.92,30-77:1:.7 boats=9:2 cowls=6
+rig Steam turbines and two screws, 17 knots, 20 after the rebuilding | Dampfturbinen und zwei Schrauben, 17 Knoten, nach dem Umbau 20
+crew 870 passengers | 870 Fahrgäste
+fate Torpedoed near Algiers on 23 March 1943 | Am 23. März 1943 bei Algier torpediert
+en The mail steamers of the Union-Castle Line left Southampton for the Cape on a fixed day every week. The Windsor Castle and her sister Arundel Castle were the only liners with four funnels outside the North Atlantic.
+de Die Postdampfer der Union-Castle Line verließen Southampton jede Woche am selben Tag nach dem Kap. Die Windsor Castle und ihre Schwester Arundel Castle waren die einzigen Liner mit vier Schornsteinen außerhalb des Nordatlantiks.
+unsure some
+from t-win
+1921-03-09 | Launched in the presence of the Prince of Wales | Stapellauf in Gegenwart des Prince of Wales
+1922-04 | First voyage from Southampton to Cape Town | Erste Fahrt von Southampton nach Kapstadt
+1938-01 | Back in service with two funnels, longer and faster | Mit zwei Schornsteinen, länger und schneller wieder im Dienst
+1940-11-04 | Hit by a bomb off Ireland that does not go off | Vor Irland von einer Bombe getroffen, die nicht explodiert
+1943-03-23 | Torpedoed near Algiers, one man dies | Bei Algier torpediert, ein Mann stirbt
+
+= liner:lancastria | liner | britain | 1922 | 1940
+name Lancastria | Lancastria
+size 176.2 x 21.4
+data Q701654
+built 1920 | Clyde, Beardmore | Clyde, Beardmore
+form bow=straight free=8.6 stern=cruiser funnels=53:19:5.6 livery=cunard masts=20p:44,82p:45 tiers=20-80:1:.98,28-74:1:.94,34-70:1:.76 boats=8:2 cowls=4
+rig Steam turbines and two screws | Dampfturbinen und zwei Schrauben
+fate Bombed and sunk off Saint-Nazaire on 17 June 1940 | Am 17. Juni 1940 vor Saint-Nazaire durch Bomben versenkt
+en During the evacuation from France thousands of soldiers and refugees crowded on board off Saint-Nazaire. German bombs sank her within a short time. It was the heaviest loss of life in a single British ship. More than 3,000 deaths are officially acknowledged, estimates go to 7,000.
+de Bei der Räumung Frankreichs drängten sich vor Saint-Nazaire Tausende Soldaten und Flüchtlinge an Bord. Deutsche Bomben versenkten sie in kurzer Zeit. Kein anderer Untergang eines britischen Schiffs forderte so viele Tote. Amtlich anerkannt sind mehr als 3000, Schätzungen reichen bis 7000.
+from o-lan
+1920-05-31 | Launched on the Clyde as the Tyrrhenia | Stapellauf am Clyde als Tyrrhenia
+1922-06-13 | First voyage from Glasgow to Quebec and Montreal | Erste Fahrt von Glasgow nach Quebec und Montreal
+1924 | Renamed Lancastria | In Lancastria umbenannt
+1940-06-17 | Sunk by bombs off Saint-Nazaire | Vor Saint-Nazaire durch Bomben versenkt
+
+= liner:athenia | liner | britain | 1923 | 1939
+name Athenia | Athenia
+size 160.4 x 20.2
+data Q755356
+built 1922 | Clyde, Fairfield | Clyde, Fairfield
+form bow=straight free=8 stern=cruiser funnels=53:18:5.2 livery=anchor masts=21p:42,81p:43 tiers=24-76:1:.98,30-72:1:.92,36-68:1:.72 boats=7:2 cowls=4
+rig Steam turbines and two screws, 15 knots | Dampfturbinen und zwei Schrauben, 15 Knoten
+fate Torpedoed by U 30 on 3 September 1939 | Am 3. September 1939 von U 30 torpediert
+en Bound for Montreal, she was the first British ship sunk in the Second World War, a few hours after war was declared. The captain of U 30 had gone beyond his orders. 112 people died.
+de Auf der Fahrt nach Montreal war sie das erste britische Schiff, das im Zweiten Weltkrieg versenkt wurde, wenige Stunden nach der Kriegserklärung. Der Kommandant von U 30 hatte seine Befehle überschritten. 112 Menschen starben.
+from gibbs
+1923 | Service from Glasgow to Canada begins | Dienst von Glasgow nach Kanada beginnt
+1939-09-03 | Torpedoed by U 30 northwest of Ireland, 112 dead | Nordwestlich von Irland von U 30 torpediert, 112 Tote
+
+= liner:columbus | liner | germany | 1924 | 1939
+name Columbus | Columbus
+size 236.2 x 25.3
+data Q541904
+built 1922 | Danzig, Schichau | Danzig, Schichau
+form bow=straight free=10 funnels=62:15:7.6,45:15:7.6 livery=yellow masts=17p:50,85p:51 tiers=16-82:1:1,20-80:2:.96,28-76:1:.76 boats=11:2 cowls=6 fore=88 flag=germany
+rig Steam engines, from 1929 turbines, two screws | Dampfmaschinen, ab 1929 Turbinen, zwei Schrauben
+fate Scuttled off Virginia in December 1939 | Im Dezember 1939 vor Virginia selbst versenkt
+en The largest German liner of the first years after the war. When a British destroyer stopped her in December 1939, the crew set her on fire. The American cruiser Tuscaloosa took the people on board.
+de Der größte deutsche Liner der ersten Nachkriegsjahre. Als ihn im Dezember 1939 ein britischer Zerstörer stellte, steckte die Besatzung ihn in Brand. Der amerikanische Kreuzer Tuscaloosa nahm die Menschen auf.
+unsure some
+from gibbs
+1924 | Service from Bremerhaven to New York begins | Dienst von Bremerhaven nach New York beginnt
+1930-05 | Back in service with turbines and shorter funnels | Mit Turbinen und kürzeren Schornsteinen wieder im Dienst
+1939-12 | Intercepted by the British and sunk by her crew | Von den Briten gestellt und von der Besatzung versenkt
+
+= liner:gripsholm | liner | sweden | 1925 | 1966
+name Gripsholm | Gripsholm
+type Motor liner | Motorschiff
+size 175 x 22.6
+data Q1547025
+built 1924 | Newcastle, Armstrong Whitworth | Newcastle, Armstrong Whitworth
+form bow=straight free=8.6 hull=#efeadd foot=#8c2f25 funnels=60:14:5.6,45:14:5.6 livery=swedish masts=18p:43,84p:44 tiers=18-80:1:.98,24-76:1:.94,32-70:1:.76 boats=8:2 cowls=4 flag=sweden
+rig Two diesel engines and two screws, 17 knots | Zwei Dieselmotoren und zwei Schrauben, 17 Knoten
+crew 1,557 passengers | 1557 Fahrgäste
+fate Broken up at La Spezia from 1966 | Ab 1966 in La Spezia abgebrochen
+en The first Atlantic liner with diesel engines. In the Second World War she sailed for the Red Cross, brightly lit, and exchanged 27,712 prisoners, diplomats and civilians between the enemies.
+de Der erste Atlantikliner mit Dieselmotoren. Im Zweiten Weltkrieg fuhr sie hell erleuchtet für das Rote Kreuz und tauschte 27.712 Gefangene, Diplomaten und Zivilisten zwischen den Gegnern aus.
+from t-gri
+1924-11-26 | @launch
+1925-11-21 | First voyage from Gothenburg to New York | Erste Fahrt von Göteborg nach New York
+1942-05 | First exchange voyage for the Red Cross | Erste Austauschfahrt für das Rote Kreuz
+1954 | Sold to the North German Lloyd, soon renamed Berlin | An den Norddeutschen Lloyd verkauft, bald in Berlin umbenannt
+1966-11-26 | Arrives at La Spezia for breaking up | Ankunft in La Spezia zum Abbruch
+
+= liner:ile-de-france | liner | france | 1927 | 1959
+name Île de France | Île de France
+size 241.4 x 28
+data Q1050884
+built 1926 | Saint-Nazaire, Penhoët | Saint-Nazaire, Penhoët
+form bow=straight free=10.4 funnels=68:19:7.6,54:19:7.6,40:19:7.6 livery=cgt masts=15p:51,86p:53 tiers=14-83:1:1,18-81:2:.98,24-78:1:.9,30-76:1:.68 boats=11:3 fore=88 flag=france
+rig Steam turbines and four screws | Dampfturbinen und vier Schrauben
+fate Broken up at Osaka in 1959 | 1959 in Osaka abgebrochen
+en The first great liner furnished throughout in Art Deco set the style for all ships after her. In July 1956 she turned back in the fog and saved 753 people from the Andrea Doria.
+de Der erste große Liner ganz im Stil des Art déco gab allen späteren Schiffen das Vorbild. Im Juli 1956 kehrte er im Nebel um und rettete 753 Menschen von der Andrea Doria.
+from o-ile
+1926-03-14 | @launch-at Saint-Nazaire
+1927-06-22 | First voyage from Le Havre to New York | Erste Fahrt von Le Havre nach New York
+1949 | Back in service with two funnels | Mit zwei Schornsteinen wieder im Dienst
+1956-07-26 | Rescues 753 people from the Andrea Doria | Rettet 753 Menschen von der Andrea Doria
+1959 | Used for the film The Last Voyage and broken up in Japan | Für den Film Die letzte Fahrt benutzt und in Japan abgebrochen
+
+= liner:cap-arcona | liner | germany | 1927 | 1945
+name Cap Arcona | Cap Arcona
+size 205.9 x 25.8
+data Q165142
+built 1927 | Hamburg, Blohm & Voss | Hamburg, Blohm & Voss
+form bow=straight free=8.8 hull=#efeadd foot=#8c2f25 funnels=66:17:6.4,54:17:6.4,42:17:6.4 livery=hamburgsud masts=17p:46,85p:47 tiers=16-82:1:1,20-80:2:.96,28-76:1:.8 boats=11:2 flag=germany
+rig Steam turbines and two screws, 20 knots | Dampfturbinen und zwei Schrauben, 20 Knoten
+crew 1,315 passengers | 1315 Fahrgäste
+fate Bombed in Lübeck Bay on 3 May 1945 | Am 3. Mai 1945 in der Lübecker Bucht bombardiert
+en The queen of the South Atlantic reached Buenos Aires in about two weeks and had a tennis court between the funnels. In April 1945 the SS put thousands of prisoners from Neuengamme on board. British aircraft, whose pilots did not know this, set her on fire, and most of the prisoners died.
+de Die Königin des Südatlantiks erreichte Buenos Aires in etwa zwei Wochen und hatte zwischen den Schornsteinen einen Tennisplatz. Im April 1945 brachte die SS Tausende Häftlinge aus Neuengamme an Bord. Britische Flugzeuge, deren Piloten das nicht wussten, setzten sie in Brand, und die meisten Häftlinge starben.
+unsure some
+from t-cap
+1927-05-14 | @launch-at Hamburg
+1927-11-19 | First voyage from Hamburg to Buenos Aires | Erste Fahrt von Hamburg nach Buenos Aires
+1940 | Quarters for the navy at Gotenhafen (Gdynia) | Wohnschiff der Marine in Gotenhafen (Gdynia)
+1945-04-26 | More than 5,000 prisoners from Neuengamme are put on board by 28 April | Bis zum 28. April werden mehr als 5000 Häftlinge aus Neuengamme an Bord gebracht
+1945-05-03 | Set on fire by British aircraft off Neustadt, capsizes | Vor Neustadt von britischen Flugzeugen in Brand geschossen, kentert
+
+= liner:st-louis | liner | germany | 1929 | 1944
+name St. Louis | St. Louis
+type Motor liner | Motorschiff
+size 174.9 x 22.1
+data Q682495
+built 1928 | Bremen, Bremer Vulkan | Bremen, Bremer Vulkan
+form bow=straight free=8.8 funnels=62:12:6.4,46:12:6.4 livery=hapag masts=20p:43,83p:44 tiers=20-80:1:.99,24-78:2:.94,32-72:1:.74 boats=8:2 cowls=2 flag=germany
+rig Diesel engines and two screws, 16 knots | Dieselmotoren und zwei Schrauben, 16 Knoten
+crew 270 passengers in cabin class, 287 in tourist class, 416 in third | 270 Fahrgäste in der Kabinenklasse, 287 in der Touristenklasse, 416 in der dritten
+fate Burnt out in an air raid on Hamburg in 1944 | 1944 bei einem Luftangriff auf Hamburg ausgebrannt
+en In May 1939 more than 900 Jewish refugees sailed in her from Hamburg to Havana. Cuba, the United States and Canada refused them. Captain Gustav Schröder took them back until four countries in Europe let them land. 254 of them were later murdered.
+de Im Mai 1939 fuhren mehr als 900 jüdische Flüchtlinge mit ihr von Hamburg nach Havanna. Kuba, die USA und Kanada wiesen sie ab. Kapitän Gustav Schröder brachte sie zurück, bis vier Länder Europas sie aufnahmen. 254 von ihnen wurden später ermordet.
+unsure some
+from gibbs
+1929 | Service from Hamburg to New York begins | Dienst von Hamburg nach New York beginnt
+1939-05-13 | Leaves Hamburg with more than 900 Jewish refugees | Verlässt Hamburg mit mehr als 900 jüdischen Flüchtlingen | ushmm
+1939-06-17 | The refugees land at Antwerp | Die Flüchtlinge gehen in Antwerpen an Land | ushmm
+1939 | Reaches Murmansk after the war begins and returns along the coast of Norway | Erreicht nach Kriegsbeginn Murmansk und kehrt entlang der Küste Norwegens zurück
+1944 | Burnt out at Hamburg | In Hamburg ausgebrannt
+
+= liner:bremen-1929 | liner | germany | 1929 | 1941
+name Bremen | Bremen
+type Express liner | Schnelldampfer
+size 286.1 x 31.1
+data Q700339
+built 1928 | Bremen, AG Weser | Bremen, AG Weser
+form bow=raked free=11 funnels=62:14:11,44:14:11 rake=.05 oval=.5 livery=yellow masts=19p:50,84p:52 tiers=12-83:1:1:10,18-81:2:.98:12,24-78:1:.92:12,30-74:1:.74:9 boats=12:3 fore=86 flag=germany
+rig Steam turbines and four screws, 27 knots | Dampfturbinen und vier Schrauben, 27 Knoten
+fate Burnt out at Bremerhaven in March 1941 | Im März 1941 in Bremerhaven ausgebrannt
+en Low, rounded and with a bulb under the bow, she looked like no liner before her. She took the Blue Riband on her first voyage in July 1929 and sent the mail ahead by seaplane from a catapult.
+de Niedrig, gerundet und mit einem Wulst unter dem Bug sah sie anders aus als alle Liner vor ihr. Auf der ersten Fahrt im Juli 1929 gewann sie das Blaue Band und schickte die Post mit einem Wasserflugzeug vom Katapult voraus.
+unsure some
+from gibbs
+1928-08-16 | @launch-at Bremen
+1929-07-16 | First voyage from Bremerhaven, Blue Riband westward at 27.91 knots | Erste Fahrt ab Bremerhaven, Blaues Band nach Westen mit 27,91 Knoten
+1939-09-06 | Reaches Murmansk past the British blockade | Erreicht Murmansk an der britischen Blockade vorbei
+1941-03 | Burnt out at Bremerhaven | In Bremerhaven ausgebrannt
+
+= liner:asama-maru | liner | japan | 1929 | 1944
+name Asama Maru | Asama Maru
+type Motor liner | Motorschiff
+size 178 x 21.9
+data Q4803388
+built 1928 | Nagasaki, Mitsubishi | Nagasaki, Mitsubishi
+form bow=straight free=8.8 stern=cruiser funnels=60:12:6,45:12:6 livery=nyk masts=20p:42,82p:43 tiers=18-80:1:.99,24-77:2:.94,32-72:1:.74 boats=8:2 flag=none
+rig Diesel engines, 19 knots | Dieselmotoren, 19 Knoten
+fate Torpedoed by the submarine Atule on 1 November 1944 | Am 1. November 1944 vom U-Boot Atule torpediert
+en The Queen of the Pacific opened the express service of the NYK from Yokohama by way of Honolulu to San Francisco. In 1942 she exchanged diplomats and civilians with the Gripsholm.
+de Die Königin des Pazifiks eröffnete den Schnelldienst der NYK von Yokohama über Honolulu nach San Francisco. 1942 tauschte sie Diplomaten und Zivilisten mit der Gripsholm aus.
+unsure some
+from o-asa
+1928-10-30 | @launch-at Nagasaki
+1929-10 | First voyage from Yokohama by way of Honolulu to California | Erste Fahrt von Yokohama über Honolulu nach Kalifornien
+1940-01-21 | HMS Liverpool stops her off Japan and takes 21 Germans from board | HMS Liverpool stoppt sie vor Japan und holt 21 Deutsche von Bord
+1944-11-01 | Sunk in the South China Sea by the submarine Atule | Im Südchinesischen Meer vom U-Boot Atule versenkt
+
+= liner:europa | liner | germany | 1930 | 1962
+name Europa, later Liberté | Europa, später Liberté
+type Express liner | Schnelldampfer
+size 285.9 x 31.2
+data Q689442
+built 1928 | Hamburg, Blohm & Voss | Hamburg, Blohm & Voss
+form bow=raked free=11 funnels=62:14:11,44:14:11 rake=.05 oval=.5 livery=yellow masts=19p:50,84p:52 tiers=12-83:1:1:10,18-81:2:.98:12,24-78:1:.92:12,30-74:1:.74:9 boats=12:3 fore=86 flag=germany
+rig Steam turbines and four screws, 27 knots | Dampfturbinen und vier Schrauben, 27 Knoten
+crew 2,024 passengers | 2024 Fahrgäste
+fate Broken up at La Spezia in 1962 | 1962 in La Spezia abgebrochen
+en The sister of the Bremen burnt at the shipyard and still took the record on her first voyage in March 1930. After the war France received her and made her the Liberté.
+de Die Schwester der Bremen brannte in der Werft und gewann den Rekord trotzdem auf der ersten Fahrt im März 1930. Nach dem Krieg erhielt Frankreich das Schiff und machte daraus die Liberté.
+link bremen-1929
+from t-eur
+1929-03-26 | Damaged by fire at the shipyard | In der Werft durch Feuer beschädigt
+1930-03-19 | First voyage from Bremerhaven, Blue Riband westward | Erste Fahrt ab Bremerhaven, Blaues Band nach Westen
+1945-05 | Seized by the United States | Von den USA beschlagnahmt
+1946-03 | Handed to France and renamed Liberté | An Frankreich übergeben und in Liberté umbenannt
+1946-12 | Torn loose by a storm and driven against the wreck of the Paris | Von einem Sturm losgerissen und gegen das Wrack der Paris getrieben
+1950-08-17 | Sails for the French Line | Fährt für die French Line
+1962 | Broken up at La Spezia | In La Spezia abgebrochen
+
+= liner:hikawa-maru | liner | japan | 1930 | 1960
+name Hikawa Maru | Hikawa Maru
+type Motor liner for passengers and cargo | Motorschiff für Fahrgäste und Fracht
+size 163.3 x 20.1
+data Q1186344
+built 1929 | Yokohama Dock Company | Yokohama Dock Company
+form bow=raked free=8 stern=cruiser funnels=54:11:6.4 livery=nyk masts=20p:39,78p:39 tiers=32-70:1:.98,36-68:2:.9,42-64:1:.7 boats=5:2 poop=10 fore=86 flag=none
+rig Two diesel engines and two screws, 18 knots | Zwei Dieselmotoren und zwei Schrauben, 18 Knoten
+crew 286 passengers, 147 crew | 286 Fahrgäste, 147 Mann Besatzung
+fate Museum ship at Yokohama | Museumsschiff in Yokohama
+en She crossed the Pacific between Yokohama and Seattle, survived the war as a hospital ship and is the only large Japanese liner of her time that still exists.
+de Sie fuhr zwischen Yokohama und Seattle über den Pazifik, überstand den Krieg als Lazarettschiff und ist der einzige große japanische Liner ihrer Zeit, der noch erhalten ist.
+from nyk
+1930-04-25 | Completed | Fertiggestellt
+1930-05 | First voyage to Seattle | Erste Fahrt nach Seattle
+1941-12 | Hospital ship of the navy | Lazarettschiff der Marine
+1945-09-15 | Brings soldiers home until August 1946 | Bringt bis August 1946 Soldaten heim
+1953-07 | Back on the line to Seattle | Wieder auf der Linie nach Seattle
+1960-08 | Last voyage | Letzte Fahrt
+1961-06-02 | Opened to visitors at Yamashita Park in Yokohama | Für Besucher am Yamashita-Park in Yokohama geöffnet
+
+= liner:empress-of-japan | liner | britain | 1930 | 1966
+name Empress of Japan | Empress of Japan
+size 203.5 x 25.6
+data Q7277086
+built 1929 | Glasgow, Fairfield | Glasgow, Fairfield
+form bow=raked free=8.8 hull=#efeadd foot=#3f6f9a ribbon=#27406e:.9 funnels=66:17:6,54:17:6,42:17:6 livery=buff masts=17p:46,85p:47 tiers=16-82:1:1,20-80:2:.96,28-76:1:.8 boats=9:2 stern=cruiser
+rig Steam turbines and two screws, 21 knots | Dampfturbinen und zwei Schrauben, 21 Knoten
+crew 1,173 passengers | 1173 Fahrgäste
+fate Burnt at New York in 1966 and broken up at Hamburg | 1966 in New York ausgebrannt und in Hamburg abgebrochen
+en The fastest liner of the Pacific linked Vancouver with Yokohama and Hong Kong for Canadian Pacific. Later she was the Empress of Scotland and from 1958 the German Hanseatic.
+de Der schnellste Liner des Pazifiks verband Vancouver mit Yokohama und Hongkong für die Canadian Pacific. Später war er die Empress of Scotland und ab 1958 die deutsche Hanseatic.
+from t-jap
+1929-12-17 | @launch-at Glasgow
+1930-06-14 | First voyage from Liverpool to Quebec | Erste Fahrt von Liverpool nach Quebec
+1930-08-07 | First crossing of the Pacific from Vancouver to Yokohama | Erste Fahrt über den Pazifik von Vancouver nach Yokohama
+1939-11-26 | Troopship | Truppentransporter
+1942-10-16 | Renamed Empress of Scotland | In Empress of Scotland umbenannt
+1958-07 | German liner Hanseatic, with two funnels | Deutscher Liner Hanseatic, mit zwei Schornsteinen
+1966-09-07 | Fire in the engine room at New York | Feuer im Maschinenraum in New York
+
+= liner:morro-castle | liner | usa | 1930 | 1934
+name Morro Castle | Morro Castle
+size 154.8 x 21.6
+data Q917221
+built 1930 | Newport News | Newport News
+form bow=raked free=7.8 stern=cruiser funnels=61:13:6,45:13:6 livery=anchor masts=19p:40,83p:41 tiers=16-80:1:.99,22-77:2:.94,30-72:1:.74 boats=6:2 flag=usa
+rig Steam turbines with electric drive | Dampfturbinen mit elektrischem Antrieb
+fate Burnt out off New Jersey on 8 September 1934 | Am 8. September 1934 vor New Jersey ausgebrannt
+en The liner from New York to Havana burnt on the way home, hours after her captain had died. The hulk drifted onto the beach of Asbury Park. The numbers of the dead go from 124 to 137. New rules for fire protection followed.
+de Der Liner von New York nach Havanna brannte auf der Heimfahrt aus, Stunden nach dem Tod des Kapitäns. Das Wrack trieb an den Strand von Asbury Park. Die Zahlen der Toten reichen von 124 bis 137. Es folgten neue Regeln für den Brandschutz.
+unsure some
+from o-mor
+1930-03-05 | @launch-at Newport News
+1930-08-23 | First voyage from New York to Havana | Erste Fahrt von New York nach Havanna
+1934-09-08 | Burns off New Jersey and strands at Asbury Park | Brennt vor New Jersey und strandet in Asbury Park
+
+= liner:empire-windrush | liner | britain | 1931 | 1954
+name Empire Windrush, built as Monte Rosa | Empire Windrush, gebaut als Monte Rosa
+type Motor liner, later troopship | Motorschiff, später Truppentransporter
+size 160 x 20
+built 1930 | Hamburg, Blohm & Voss | Hamburg, Blohm & Voss
+form bow=straight free=8.4 hull=#efeadd foot=#8c2f25 ribbon=#27406e:.8 funnels=60:11:5.6,46:11:5.6 livery=buff masts=21p:41,81p:42 tiers=22-78:1:.98,28-74:2:.92,36-68:1:.7 boats=8:2
+rig Four diesel engines and two screws | Vier Dieselmotoren und zwei Schrauben
+fate Burnt in the Mediterranean and sank on 30 March 1954 | Im Mittelmeer ausgebrannt und am 30. März 1954 gesunken
+en Hamburg Süd built her for emigrants and cheap cruises, Britain captured her in 1945. In June 1948 she brought hundreds of people from the Caribbean to Tilbury. Their name became that of a whole generation.
+de Die Hamburg Süd baute sie für Auswanderer und billige Kreuzfahrten, 1945 fiel sie an Großbritannien. Im Juni 1948 brachte sie Hunderte Menschen aus der Karibik nach Tilbury. Eine ganze Generation trägt ihren Namen.
+from canal
+1931 | Handed over to Hamburg Süd as the Monte Rosa | Als Monte Rosa an die Hamburg Süd übergeben
+1942-11 | Takes 46 Norwegian Jews to Denmark on their way to deportation | Bringt 46 norwegische Juden auf dem Weg der Deportation nach Dänemark
+1945-05 | Captured by British forces at Kiel | In Kiel von britischen Truppen übernommen
+1947-01-21 | Renamed Empire Windrush | In Empire Windrush umbenannt
+1954-03-28 | Fire in the engine room off Algeria, four men die, 1,276 passengers are saved | Feuer im Maschinenraum vor Algerien, vier Männer sterben, 1276 Fahrgäste werden gerettet
+1954-03-30 | Sinks | Sinkt
+
+= liner:empress-of-britain | liner | britain | 1931 | 1940
+name Empress of Britain | Empress of Britain
+size 231.8 x 29.8
+data Q1126388
+built 1930 | Clydebank, John Brown | Clydebank, John Brown
+form bow=raked free=10.4 stern=cruiser hull=#efeadd foot=#3f6f9a funnels=67:20:9,52:20:9,37:20:9 livery=buff masts=15p:53,86p:55 tiers=12-83:1:1,16-81:2:.98,24-78:1:.92,30-76:1:.7 boats=10:3 ribbon=#27406e:.93
+rig Steam turbines and four screws, 24 knots | Dampfturbinen und vier Schrauben, 24 Knoten
+crew 1,195 passengers | 1195 Fahrgäste
+fate Sunk northwest of Ireland on 28 October 1940 | Am 28. Oktober 1940 nordwestlich von Irland versenkt
+en In summer she took the short way to Quebec, in winter she sailed round the world with a few hundred rich guests. She was the largest liner sunk in the Second World War.
+de Im Sommer fuhr sie den kurzen Weg nach Quebec, im Winter mit einigen Hundert reichen Gästen um die Welt. Sie war der größte Liner, der im Zweiten Weltkrieg versenkt wurde.
+from t-emp
+1930-06-11 | Named by the Prince of Wales and launched | Vom Prince of Wales getauft und Stapellauf
+1931-05-27 | First voyage from Southampton to Quebec | Erste Fahrt von Southampton nach Quebec
+1931-12-03 | First cruise round the world from New York | Erste Weltreise ab New York
+1939-06 | Brings King George VI and Queen Elizabeth home from Canada | Bringt König Georg VI. und Königin Elisabeth aus Kanada heim
+1940-10-26 | Set on fire by a German bomber | Von einem deutschen Bomber in Brand gesetzt
+1940-10-28 | Sunk by U 32, 49 dead in all | Von U 32 versenkt, insgesamt 49 Tote
+
+= liner:latlantique | liner | france | 1931 | 1933
+name L’Atlantique | L’Atlantique
+size 227.1 x 30
+data Q1324771
+built 1930 | Saint-Nazaire, Penhoët | Saint-Nazaire, Penhoët
+form bow=straight free=10 stern=cruiser funnels=68:13:7.6,54:13:7.6,40:13:7.6 livery=black masts=16p:47,85p:49 tiers=12-83:1:1,16-81:3:.98,26-78:1:.84 boats=10:2 flag=france
+rig Steam turbines and four screws | Dampfturbinen und vier Schrauben
+crew 1,208 passengers | 1208 Fahrgäste
+fate Burnt out in the Channel on 4 January 1933, broken up later | Am 4. Januar 1933 im Ärmelkanal ausgebrannt, später abgebrochen
+en The largest liner between Europe and South America had a street with shops through the whole ship. After little more than a year she burnt on the way to the dock, without passengers. 19 men died.
+de Der größte Liner zwischen Europa und Südamerika hatte eine Straße mit Läden durch das ganze Schiff. Nach gut einem Jahr brannte er auf dem Weg ins Dock aus, ohne Fahrgäste. 19 Männer starben.
+look The funnels are shown at their first, low height. Their colour is assumed. | Die Schornsteine sind in ihrer ersten, niedrigen Höhe gezeigt. Ihre Farbe ist angenommen.
+unsure some
+from manche
+1930-04-15 | @launch-at Saint-Nazaire
+1931-09-26 | Christened at Bordeaux | In Bordeaux getauft
+1933-01-04 | Burnt out in the Channel, 19 dead | Im Ärmelkanal ausgebrannt, 19 Tote
+1933-01-07 | Towed into Cherbourg | Nach Cherbourg geschleppt
+
+= liner:strathnaver | liner | britain | 1931 | 1962
+name Strathnaver | Strathnaver
+size 202.4 x 24.4
+data Q1752071
+built 1931 | Barrow-in-Furness, Vickers-Armstrongs | Barrow-in-Furness, Vickers-Armstrongs
+form bow=raked free=8.8 stern=cruiser hull=#efeadd foot=#8c2f25 funnels=66:16:6,54:16:6,42:16:6 livery=buff masts=18p:46,85p:47 tiers=16-81:1:.99,22-78:2:.94,30-74:1:.76 boats=9:2
+rig Steam turbines with electric drive, two screws | Dampfturbinen mit elektrischem Antrieb, zwei Schrauben
+crew 498 passengers in first class, 670 in tourist class | 498 Fahrgäste in der ersten Klasse, 670 in der Touristenklasse
+fate Broken up at Hong Kong in 1962 | 1962 in Hongkong abgebrochen
+en With her the P&O gave up black paint: the White Sisters sailed white to Bombay, Colombo and Sydney. Only the middle one of the three funnels was real.
+de Mit ihr gab die P&O den schwarzen Anstrich auf: Die weißen Schwestern fuhren nach Bombay, Colombo und Sydney. Nur der mittlere der drei Schornsteine war echt.
+from strath
+1931-02-05 | @launch-at Barrow-in-Furness
+1931-10-02 | First voyage from Tilbury to Australia by way of Marseille, Suez, Bombay and Colombo | Erste Fahrt von Tilbury nach Australien über Marseille, Suez, Bombay und Colombo
+1940-01-07 | Troopship | Truppentransporter
+1949-12 | Rebuilt with one funnel | Mit einem Schornstein umgebaut
+1962-04-03 | Arrives at Hong Kong for breaking up | Ankunft in Hongkong zum Abbruch
+
+= liner:rex | liner | italy | 1932 | 1944
+name Rex | Rex
+type Express liner | Schnelldampfer
+size 268.2 x 29.6
+data Q1739279
+built 1931 | Genoa, Ansaldo | Genua, Ansaldo
+form bow=raked free=11 stern=counter funnels=62:16:9.6,46:16:9.6 rake=.14 livery=italia masts=16p:52,85p:54 tiers=14-82:1:1:6,20-80:2:.97:8,26-77:1:.9:8,32-73:1:.7:7 boats=12:3 fore=87 flag=italy pools=26:8,20:8
+rig Steam turbines and four screws, 28 knots | Dampfturbinen und vier Schrauben, 28 Knoten
+crew 2,358 passengers | 2358 Fahrgäste
+fate Sunk by British aircraft near Trieste on 8 September 1944 | Am 8. September 1944 bei Triest von britischen Flugzeugen versenkt
+en The only Italian ship to win the Blue Riband took the southern way from Gibraltar to New York. Sand and sunshades lay around her open pools, and the company spoke of the Riviera afloat.
+de Das einzige italienische Schiff mit dem Blauen Band nahm den südlichen Weg von Gibraltar nach New York. Um die offenen Schwimmbecken lagen Sand und Sonnenschirme, und die Reederei sprach von der schwimmenden Riviera.
+unsure some
+from gibbs
+1932-09-27 | First voyage from Genoa, held up at Gibraltar for three days by its engines | Erste Fahrt ab Genua, wegen der Maschinen drei Tage in Gibraltar aufgehalten
+1933-08 | Blue Riband from Gibraltar at 28.92 knots | Blaues Band ab Gibraltar mit 28,92 Knoten
+1939-10 | Laid up | Aufgelegt
+1944-09-08 | Sunk by British aircraft off Capodistria (Koper) | Vor Capodistria (Koper) von britischen Flugzeugen versenkt
+
+= liner:conte-di-savoia | liner | italy | 1932 | 1943
+name Conte di Savoia | Conte di Savoia
+type Express liner | Schnelldampfer
+size 248.6 x 29.3
+data Q1128588
+built 1931 | Trieste, San Marco | Triest, San Marco
+form bow=raked free=10.6 stern=cruiser hull=#f0ece1 foot=#8c2f25 funnels=62:16:9,46:16:9 rake=.14 livery=italia masts=17p:51,85p:53 tiers=14-82:1:1:8,20-80:2:.97:10,26-77:1:.9:10,32-73:1:.7:8 boats=11:3 fore=87 flag=italy pools=26:8
+rig Steam turbines and four screws, 27 knots | Dampfturbinen und vier Schrauben, 27 Knoten
+crew 2,200 passengers | 2200 Fahrgäste
+fate Bombed near Venice in 1943, broken up from 1950 | 1943 bei Venedig bombardiert, ab 1950 abgebrochen
+en Three huge gyroscopes in the hull were to keep her from rolling, and the advertisements promised a sea without seasickness.
+de Drei riesige Kreisel im Rumpf sollten das Rollen verhindern, und die Werbung versprach eine See ohne Seekrankheit.
+unsure some
+from t-con
+1931-10 | Christened by the Princess of Piedmont and launched | Von der Prinzessin von Piemont getauft und Stapellauf
+1932-11-30 | First voyage from Genoa to New York | Erste Fahrt von Genua nach New York
+1943-09 | Bombed at Malamocco near Venice, sinks in shallow water | Bei Malamocco nahe Venedig bombardiert, sinkt in flachem Wasser
+1945-10-16 | Raised | Gehoben
+1950 | Sold for breaking up | Zum Abbruch verkauft
+
+= liner:normandie | liner | france | 1935 | 1942
+name Normandie | Normandie
+type Express liner | Schnelldampfer
+size 313.6 x 35.9
+data Q209197
+built 1932 | Saint-Nazaire, Penhoët | Saint-Nazaire, Penhoët
+form bow=sharp free=12 stern=cruiser sheer=4 funnels=66:17:13,51:17:13,36:15:13 rake=.2 oval=.52 livery=cgt masts=24p:46,82p:52 tiers=8-83:1:1:16,14-81:1:1:18,20-79:1:.98:18,26-76:1:.9:16,31-73:1:.68:12 boats=13:3 fore=78 derricks=0 flag=france
+rig Steam turbines with electric drive, four screws, 29 knots | Dampfturbinen mit elektrischem Antrieb, vier Schrauben, 29 Knoten
+crew 1,972 passengers | 1972 Fahrgäste
+fate Burnt at New York in February 1942 and broken up | Im Februar 1942 in New York ausgebrannt und abgebrochen
+en Many hold her for the most beautiful liner ever built. Vladimir Yourkevitch gave her a hull that needed less power, Lalique and Dunand furnished the halls. She burnt at her pier in New York while she was being rebuilt as a troopship.
+de Viele halten sie für den schönsten Liner, der je gebaut wurde. Wladimir Jurkewitsch gab ihr einen Rumpf, der weniger Kraft brauchte, Lalique und Dunand statteten die Säle aus. Sie brannte in New York am Pier aus, als sie zum Truppentransporter umgebaut wurde.
+unsure some
+from t-nor
+1932-10-29 | @launch-at Saint-Nazaire
+1935-05-29 | First voyage from Le Havre, Blue Riband westward at 29.98 knots | Erste Fahrt ab Le Havre, Blaues Band nach Westen mit 29,98 Knoten
+1937-07 | Wins the record back from the Queen Mary at 30.58 knots | Gewinnt den Rekord mit 30,58 Knoten von der Queen Mary zurück
+1941-12 | Seized by the United States | Von den USA beschlagnahmt | gibbs
+1942-02-09 | Fire at pier 88 in New York, she capsizes on the next morning | Feuer am Pier 88 in New York, am nächsten Morgen kentert sie
+1943-10-27 | Righted | Aufgerichtet
+1946-10 | Sold for breaking up | Zum Abbruch verkauft
+
+= liner:orion | liner | britain | 1935 | 1963
+name Orion | Orion
+size 202.7 x 25
+data Q2030879
+built 1934 | Barrow-in-Furness, Vickers-Armstrongs | Barrow-in-Furness, Vickers-Armstrongs
+form bow=raked free=8.8 stern=cruiser hull=#d8b981 foot=#4d7a5a funnels=54:15:7.6 livery=buff masts=74p:50 tiers=18-80:1:.99,24-77:2:.95,32-72:1:.78 boats=9:2
+rig Steam turbines and two screws, 21 knots | Dampfturbinen und zwei Schrauben, 21 Knoten
+crew 708 passengers in cabin class, 700 in tourist class | 708 Fahrgäste in der Kabinenklasse, 700 in der Touristenklasse
+fate Broken up at Antwerp in 1963 | 1963 in Antwerpen abgebrochen
+en The Duke of Gloucester launched her by radio from Brisbane, on the other side of the world. She was the first ship of the Orient Line in the colour of ripe corn.
+de Der Herzog von Gloucester löste ihren Stapellauf per Funk aus Brisbane aus, von der anderen Seite der Erde. Sie war das erste Schiff der Orient Line in der Farbe reifen Korns.
+from orion
+1934-12-07 | Launched at Barrow by a radio signal from Brisbane | Stapellauf in Barrow durch ein Funksignal aus Brisbane
+1935-09-28 | First voyage from Tilbury to Australia | Erste Fahrt von Tilbury nach Australien
+1940-01-06 | Leaves Wellington as a troopship | Verlässt Wellington als Truppentransporter
+1963-02-28 | Last voyage to Australia | Letzte Fahrt nach Australien
+1963-05-23 | Floating hotel for the garden show at Hamburg | Hotelschiff zur Gartenschau in Hamburg
+
+= liner:queen-mary-1936 | liner | britain | 1936 | 1967
+name Queen Mary | Queen Mary
+type Express liner | Schnelldampfer
+size 310.7 x 36.1
+data Q752939
+built 1934 | Clydebank, John Brown | Clydebank, John Brown
+form bow=raked free=12 stern=cruiser sheer=3.4 funnels=69:21:10,54.5:20:10,40:19:10 rake=.12 oval=.7 livery=cunard masts=19p:58,84p:62 tiers=8-83:1:1,14-82:2:.99,20-80:1:.95:5,25-78:1:.84:5 boats=12:4 cowls=14 fore=87
+rig Steam turbines and four screws, 29 knots | Dampfturbinen und vier Schrauben, 29 Knoten
+crew 2,139 passengers | 2139 Fahrgäste
+fate Hotel and museum at Long Beach, California | Hotel und Museum in Long Beach in Kalifornien
+en Work on hull 534 stood still for more than two years in the Depression. Then she raced the Normandie for the Blue Riband and kept it until 1952. As a grey troopship she once carried 16,683 people, more than any ship before.
+de Die Arbeit am Rumpf 534 ruhte in der Weltwirtschaftskrise mehr als zwei Jahre. Dann kämpfte sie mit der Normandie um das Blaue Band und behielt es bis 1952. Als grauer Truppentransporter trug sie einmal 16.683 Menschen, mehr als jedes Schiff zuvor.
+from t-qm
+1930-12-27 | @laid-at Clydebank | gibbs
+1934-04 | Work goes on after a pause of more than two years | Die Arbeit geht nach mehr als zwei Jahren Pause weiter | gibbs
+1934-09-26 | @launch-at Clydebank | gibbs
+1936-05-27 | First voyage from Southampton to New York | Erste Fahrt von Southampton nach New York | gibbs
+1936-08-31 | Ends her record run in 3 days, 23 hours and 57 minutes | Beendet ihre Rekordfahrt in 3 Tagen, 23 Stunden und 57 Minuten
+1938-08 | Blue Riband again at 30.99 knots westward and 31.69 eastward | Wieder das Blaue Band, mit 30,99 Knoten nach Westen und 31,69 nach Osten | riband
+1942 | Cuts the cruiser Curacoa in two, 338 men die | Schneidet den Kreuzer Curacoa entzwei, 338 Männer sterben
+1967-12-09 | Arrives at Long Beach | Ankunft in Long Beach
+
+= liner:batory | liner | poland | 1936 | 1969
+name Batory | Batory
+type Motor liner | Motorschiff
+size 160.4 x 21.6
+data Q1385366
+built 1935 | Monfalcone | Monfalcone
+form bow=raked free=8 stern=cruiser funnels=61:11:6,46:11:6 livery=poland masts=20p:40,82p:41 tiers=18-80:1:.98,24-77:2:.93,32-72:1:.74 boats=7:2 flag=poland
+rig Diesel engines and two screws, 17 knots | Dieselmotoren und zwei Schrauben, 17 Knoten
+fate Broken up at Hong Kong in 1971 | 1971 in Hongkong abgebrochen
+en Italy built the two Polish liners Piłsudski and Batory in exchange for coal. The Batory carried troops, gold, art treasures and British children through the war and was called the Lucky Ship.
+de Italien baute die beiden polnischen Liner Piłsudski und Batory im Tausch gegen Kohle. Die Batory brachte Truppen, Gold, Kunstschätze und britische Kinder durch den Krieg und hieß das glückliche Schiff.
+unsure some
+from o-bat
+1935-07-03 | @launch-at Monfalcone
+1936-05-18 | First voyage from Gdynia to New York | Erste Fahrt von Gdynia nach New York
+1940-08 | Takes British children to Australia | Bringt britische Kinder nach Australien
+1942 | Lands troops near Oran | Landet Truppen bei Oran
+1969-07-01 | Taken out of service | Außer Dienst gestellt
+
+= liner:wilhelm-gustloff | liner | germany | 1938 | 1945
+name Wilhelm Gustloff | Wilhelm Gustloff
+type Cruise ship | Kreuzfahrtschiff
+size 208.9 x 23.5
+data Q155014
+built 1937 | Hamburg, Blohm & Voss | Hamburg, Blohm & Voss
+form bow=raked free=9.4 stern=cruiser hull=#efeadd foot=#3b5f7d funnels=52:12:8.4 livery=yellow masts=22p:46,80p:47 tiers=14-81:1:1:5,18-79:2:.98:6,24-75:1:.86:6 boats=11:2 flag=none
+rig Diesel engines and two screws, 15 knots | Dieselmotoren und zwei Schrauben, 15 Knoten
+crew 1,465 passengers | 1465 Fahrgäste
+fate Torpedoed by the submarine S-13 on 30 January 1945 | Am 30. Januar 1945 vom U-Boot S-13 torpediert
+en The Nazi organisation Kraft durch Freude built her for cruises with a single class as propaganda. In January 1945 thousands of refugees from the east crowded on board. Her sinking cost more lives than that of any other ship. Estimates go from 5,200 to more than 9,000 dead.
+de Die NS-Organisation Kraft durch Freude baute sie zur Propaganda für Kreuzfahrten mit nur einer Klasse. Im Januar 1945 drängten sich Tausende Flüchtlinge aus dem Osten an Bord. Kein anderer Schiffsuntergang kostete so viele Menschen das Leben. Die Schätzungen reichen von 5200 bis mehr als 9000 Toten.
+unsure some
+from t-gus
+1937-05-05 | @launch-at Hamburg
+1938-04-02 | First cruise in the North Sea | Erste Kreuzfahrt in der Nordsee
+1939-05 | Brings the Legion Condor home from Spain | Bringt die Legion Condor aus Spanien heim
+1939-09-22 | Hospital ship | Lazarettschiff
+1940-11 | Quarters for the navy at Gotenhafen (Gdynia) | Wohnschiff der Marine in Gotenhafen (Gdynia)
+1945-01-30 | Sunk by three torpedoes of the submarine S-13 | Von drei Torpedos des U-Boots S-13 versenkt
+
+= liner:nieuw-amsterdam | liner | netherlands | 1938 | 1973
+name Nieuw Amsterdam | Nieuw Amsterdam
+size 231.2 x 26.9
+data Q16878091
+built 1937 | Rotterdam, Rotterdamsche Droogdok Maatschappij | Rotterdam, Rotterdamsche Droogdok Maatschappij
+form bow=raked free=9.6 stern=cruiser hull=#7d858a foot=#8c2f25 funnels=62:15:7.6,47:15:7.6 livery=hal masts=19p:49,84p:51 tiers=12-82:1:1:5,18-80:2:.97:6,26-76:1:.84:6 boats=9:2 flag=netherlands
+rig Steam turbines and two screws, 20 knots | Dampfturbinen und zwei Schrauben, 20 Knoten
+fate Broken up at Kaohsiung in 1974 | 1974 in Kaohsiung abgebrochen
+en The darling of the Dutch was finished without government orders for war use and called a ship of peace. She sailed half a million miles as a troopship all the same and came back to New York for another 25 years.
+de Der Liebling der Niederländer wurde ohne Vorgaben für den Krieg gebaut und hieß Schiff des Friedens. Trotzdem fuhr sie als Truppentransporter eine halbe Million Meilen und kam danach noch 25 Jahre nach New York.
+unsure some
+from o-nie
+1937-04-10 | @launch-at Rotterdam
+1938-05-10 | First voyage from Rotterdam to New York | Erste Fahrt von Rotterdam nach New York
+1947-10-29 | Back in service after the war | Nach dem Krieg wieder im Dienst
+1973 | Taken out of service | Außer Dienst gestellt
+1974 | Broken up at Kaohsiung in Taiwan | In Kaohsiung in Taiwan abgebrochen
+
+= liner:queen-elizabeth | liner | britain | 1940 | 1972
+name Queen Elizabeth | Queen Elizabeth
+type Express liner | Schnelldampfer
+size 314.2 x 36.1
+data Q533218
+built 1938 | Clydebank, John Brown | Clydebank, John Brown
+form bow=raked free=12.2 stern=cruiser sheer=3.6 funnels=62:20:13,45:19:13 rake=.12 oval=.6 livery=cunard masts=20p:58,82p:62 tiers=8-83:1:1:5,14-82:2:.99:6,20-80:1:.95:7,25-78:1:.84:7 boats=13:4 fore=79
+rig Steam turbines and four screws, 29 knots | Dampfturbinen und vier Schrauben, 29 Knoten
+fate Burnt and capsized at Hong Kong in January 1972 | Im Januar 1972 in Hongkong ausgebrannt und gekentert
+en The largest passenger ship in the world for more than fifty years. Unfinished and grey she ran in secret to New York in March 1940. Only in October 1946 did she sail with passengers. With the Queen Mary she kept a weekly service across the Atlantic.
+de Mehr als fünfzig Jahre lang das größte Fahrgastschiff der Welt. Unfertig und grau lief sie im März 1940 heimlich nach New York. Erst im Oktober 1946 fuhr sie mit Fahrgästen. Mit der Queen Mary hielt sie einen wöchentlichen Dienst über den Atlantik.
+link queen-mary-1936
+from o-qe
+1938-09-27 | @launch-at Clydebank
+1940-03 | Secret crossing from the Clyde to New York | Geheime Überfahrt vom Clyde nach New York
+1946-10-16 | First voyage with passengers from Southampton to New York | Erste Fahrt mit Fahrgästen von Southampton nach New York
+1968 | Taken out of service by Cunard | Von Cunard außer Dienst gestellt
+1972-01-09 | Fire at Hong Kong while she is rebuilt as a floating university | Feuer in Hongkong beim Umbau zur schwimmenden Universität
+1972-01-10 | Capsizes | Kentert
+
+= liner:america | liner | usa | 1940 | 1994
+name America | America
+size 220.4 x 28.4
+data Q463091
+built 1939 | Newport News | Newport News
+form bow=raked free=9.8 stern=cruiser funnels=63:16:9,44:16:9 rake=.08 livery=usl masts=66p:50 tiers=12-82:1:1:5,18-80:2:.97:7,26-76:1:.84:7 boats=8:2 flag=usa derricks=0
+rig Steam turbines and two screws, 22.5 knots | Dampfturbinen und zwei Schrauben, 22,5 Knoten
+crew 1,202 passengers | 1202 Fahrgäste
+fate Wrecked on Fuerteventura on 18 January 1994 | Am 18. Januar 1994 auf Fuerteventura gestrandet
+en William Francis Gibbs designed her before the United States. She was the troopship West Point, then the America again, and as the Australis she took emigrants to Australia. Her wreck on Fuerteventura was famous for years.
+de William Francis Gibbs entwarf sie vor der United States. Sie war der Truppentransporter West Point, dann wieder die America, und als Australis brachte sie Auswanderer nach Australien. Ihr Wrack auf Fuerteventura war jahrelang berühmt.
+from o-ame
+1939-08-31 | Launched at Newport News by Eleanor Roosevelt | Stapellauf in Newport News durch Eleanor Roosevelt
+1940-08 | First cruises in American waters | Erste Kreuzfahrten in amerikanischen Gewässern
+1941-06-15 | Troopship West Point | Truppentransporter West Point
+1964 | Sold to Chandris and renamed Australis | An Chandris verkauft und in Australis umbenannt
+1994-01-18 | Breaks from the tow as the American Star and strands on Fuerteventura | Reißt sich als American Star vom Schlepper los und strandet auf Fuerteventura
+
+= liner:stockholm-1948 | liner | sweden | 1948 | 2020
+name Stockholm, later Astoria | Stockholm, später Astoria
+type Motor liner | Motorschiff
+size 160.1 x 21
+data Q1934435
+built 1946 | Gothenburg, Götaverken | Göteborg, Götaverken
+form bow=raked free=8.4 stern=cruiser hull=#efeadd foot=#8c2f25 funnels=47:11:7 livery=swedish masts=26p:38,70p:42 tiers=22-70:1:.98:5,27-67:2:.9:6,34-60:1:.66:5 boats=5:2 fore=74 flag=sweden
+rig Diesel engines and two screws | Dieselmotoren und zwei Schrauben
+en On 25 July 1956 her bow, strengthened against ice, cut into the Andrea Doria. She got a new bow and sailed on under many names for more than sixty years.
+de Am 25. Juli 1956 schnitt ihr gegen Eis verstärkter Bug in die Andrea Doria. Sie bekam einen neuen Bug und fuhr unter vielen Namen noch mehr als sechzig Jahre.
+unsure some
+link andrea-doria
+from gibbs
+1948-02-21 | First voyage from Gothenburg to New York | Erste Fahrt von Göteborg nach New York
+1956-07-25 | Collision with the Andrea Doria off Nantucket, five of her crew die | Zusammenstoß mit der Andrea Doria vor Nantucket, fünf Mann ihrer Besatzung sterben | mass
+
+= liner:united-states-1952 | liner | usa | 1952 | 1969
+name United States | United States
+type Express liner | Schnelldampfer
+size 301.9 x 30.9
+data Q1545509
+built 1951 | Newport News | Newport News
+form bow=raked free=11 stern=cruiser sheer=3.2 funnels=61:17:14,42:17:14 rake=.16 oval=.44 livery=usl masts=69p:52 tiers=10-81:1:1:6,16-80:2:.98:8,22-78:1:.9:9,28-74:1:.66:9 boats=12:3 derricks=0 flag=usa
+rig Steam turbines and four screws, 35 knots | Dampfturbinen und vier Schrauben, 35 Knoten
+crew 1,928 passengers | 1928 Fahrgäste
+fate Sunk off Florida as an artificial reef on 11 November 2026 | Am 11. November 2026 vor Florida als künstliches Riff versenkt
+en The fastest liner ever built. William Francis Gibbs allowed almost no wood on board for fear of fire, and the navy paid a large part so that she could carry 14,000 soldiers. She still holds the record of the liners in both directions.
+de Der schnellste Liner, der je gebaut wurde. William Francis Gibbs ließ aus Angst vor Feuer fast kein Holz an Bord zu, und die Marine zahlte einen großen Teil, damit das Schiff 14.000 Soldaten tragen konnte. Den Rekord der Liner hält es in beide Richtungen bis heute.
+unsure some
+from t-us
+1950-02-08 | @laid-at Newport News
+1951-06-23 | Christened | Getauft
+1952-07-03 | First voyage from New York, record eastward at 35.59 knots | Erste Fahrt ab New York, Rekord nach Osten mit 35,59 Knoten
+1969 | Laid up | Aufgelegt
+1996 | Towed to Philadelphia | Nach Philadelphia geschleppt
+2025-02-19 | Leaves Philadelphia under tow | Verlässt Philadelphia im Schlepp
+2026-11-11 | Sunk off Destin in Florida, the largest artificial reef in the world | Vor Destin in Florida versenkt, das größte künstliche Riff der Welt
+
+= liner:andrea-doria | liner | italy | 1953 | 1956
+name Andrea Doria | Andrea Doria
+size 213.8 x 27.5
+data Q493798
+built 1951 | Genoa, Ansaldo | Genua, Ansaldo
+form bow=raked free=9.8 stern=cruiser funnels=50:14:9 rake=.16 livery=italia masts=66p:48 tiers=16-80:1:1:7,21-78:2:.97:9,27-74:1:.88:9,33-70:1:.64:8 boats=8:3 fore=82 flag=italy pools=29:7,24:7 derricks=0
+rig Steam turbines and two screws, 23 knots | Dampfturbinen und zwei Schrauben, 23 Knoten
+crew 1,706 people on the last voyage, 46 of them died | 1706 Menschen auf der letzten Fahrt, 46 starben
+fate Sank off Nantucket on 26 July 1956 | Am 26. Juli 1956 vor Nantucket gesunken
+en Italy’s pride after the war was full of works by its best artists. In the fog off Nantucket the Stockholm struck her side. She stayed afloat for eleven hours, long enough for the greatest rescue at sea in peacetime.
+de Der Stolz Italiens nach dem Krieg war voller Werke der besten Künstler des Landes. Im Nebel vor Nantucket traf die Stockholm ihre Seite. Sie hielt sich elf Stunden, lange genug für die größte Rettung auf See in Friedenszeiten.
+unsure some
+days #history?event=1956%20The%20Andrea%20Doria%20and%20the%20Stockholm%20collide | The collision off Nantucket by the hour | Der Zusammenstoß vor Nantucket nach Stunden
+from t-dor
+1951-06-16 | @launch-at Genoa
+1953-01-14 | First voyage from Genoa to New York | Erste Fahrt von Genua nach New York
+1956-07-25 | Collision with the Stockholm shortly after 11 p.m. | Zusammenstoß mit der Stockholm kurz nach 23 Uhr | mass
+1956-07-26 | Sinks at 10:09 a.m. | Sinkt um 10.09 Uhr | mass
+
+= liner:rotterdam-1959 | liner | netherlands | 1959 | 2000
+name Rotterdam (1959) | Rotterdam (1959)
+size 228.2 x 28.7
+data Q166127
+built 1958 | Rotterdam, Rotterdamsche Droogdok Maatschappij | Rotterdam, Rotterdamsche Droogdok Maatschappij
+form bow=raked free=9.8 stern=cruiser hull=#6d767c foot=#8c2f25 funnels=27:15:2.6 aside=4 oval=.9 rake=.1 livery=yellow masts=57p:50 tiers=10-80:1:1:6,15-78:2:.98:8,24-74:1:.9:9,40-66:1:.6:8 boats=9:3 flag=netherlands pools=19:7 derricks=0
+rig Steam turbines and two screws | Dampfturbinen und zwei Schrauben
+fate Hotel and museum at Rotterdam | Hotel und Museum in Rotterdam
+en Instead of a funnel she has two slim pipes far aft, side by side, so that the decks amidships stay free. People called it ugly in 1959, and most later passenger ships copied it.
+de Statt eines Schornsteins hat sie zwei schlanke Rohre weit hinten nebeneinander, damit die Decks in der Mitte frei bleiben. 1959 fand man das hässlich, und die meisten späteren Fahrgastschiffe machten es nach.
+unsure some
+from ssr
+1958-09-13 | Christened by Queen Juliana and launched | Von Königin Juliana getauft und Stapellauf
+1959-09-03 | First voyage from Rotterdam to New York | Erste Fahrt von Rotterdam nach New York
+1971 | Last crossing from Rotterdam, then cruises | Letzte Überfahrt ab Rotterdam, danach Kreuzfahrten
+2000-09 | Laid up at Freeport in the Bahamas | In Freeport auf den Bahamas aufgelegt
+2008-08-04 | Returns to Rotterdam | Kehrt nach Rotterdam zurück
+2010-02-15 | Opened as a hotel and museum | Als Hotel und Museum eröffnet
+
+= liner:leonardo-da-vinci | liner | italy | 1960 | 1980
+name Leonardo da Vinci | Leonardo da Vinci
+size 232.6 x 28.1
+data Q1818921
+built 1958 | Genoa, Ansaldo | Genua, Ansaldo
+form bow=raked free=9.8 stern=cruiser hull=#f0ece1 foot=#2f7a4a funnels=47:14:10 rake=.18 livery=italia masts=63p:49 tiers=16-80:1:1:8,21-78:2:.97:10,27-74:1:.88:10,33-70:1:.64:9 boats=8:3 fore=82 flag=italy pools=29:7,24:7,20:6 derricks=0
+rig Steam turbines and two screws, 23 knots | Dampfturbinen und zwei Schrauben, 23 Knoten
+crew 1,326 passengers | 1326 Fahrgäste
+fate Burnt at La Spezia in July 1980 and broken up | Im Juli 1980 in La Spezia ausgebrannt und abgebrochen
+en Italy built her in place of the lost Andrea Doria, with better bulkheads and several pools.
+de Italien baute sie als Ersatz für die verlorene Andrea Doria, mit besseren Schotten und mehreren Schwimmbecken.
+from t-leo
+1958-12-07 | @launch-at Genoa
+1960-07 | First voyage from Genoa to New York | Erste Fahrt von Genua nach New York
+1976-06 | Last crossing | Letzte Überfahrt
+1980-07-04 | Fire while laid up, then broken up | Feuer am Liegeplatz, danach abgebrochen
+
+= liner:oriana | liner | britain | 1960 | 1986
+name Oriana | Oriana
+size 245.6 x 29.7
+data Q7394162
+built 1959 | Barrow-in-Furness, Vickers-Armstrongs | Barrow-in-Furness, Vickers-Armstrongs
+form bow=raked free=10 stern=cruiser hull=#d8b981 foot=#4d7a5a funnels=52:13:9,37:9:8 rake=.1 livery=buff tiers=10-80:1:1:7,15-77:1:1:9,20-74:1:.98:9,30-70:2:.92:10,42-66:2:.7:9 boats=8:3 masts=60p:52 fore=84 pools=24:8 derricks=0
+rig Steam turbines and two screws, 27.5 knots | Dampfturbinen und zwei Schrauben, 27,5 Knoten
+crew 2,134 passengers | 2134 Fahrgäste
+fate Broken up in China from 2005 | Ab 2005 in China abgebrochen
+en The last ship of the Orient Line brought the voyage from Southampton to Sydney down to 21 days. Two thousand emigrants at a time went out with her, until aircraft took over.
+de Das letzte Schiff der Orient Line verkürzte die Fahrt von Southampton nach Sydney auf 21 Tage. Zweitausend Menschen auf einmal wanderten mit ihr aus, bis das Flugzeug sie ablöste.
+from t-ori
+1957-09-18 | @laid-at Barrow-in-Furness
+1959-11-03 | Christened by Princess Alexandra and launched | Von Prinzessin Alexandra getauft und Stapellauf
+1960-12-03 | First voyage from Southampton, at Sydney on 30 December | Erste Fahrt ab Southampton, am 30. Dezember in Sydney
+1973 | Only cruises from now on | Von nun an nur noch Kreuzfahrten
+1986-03-27 | End of the last cruise | Ende der letzten Kreuzfahrt
+1986-08-01 | Hotel ship at Oita in Japan, later in China | Hotelschiff in Oita in Japan, später in China
+2005-05-13 | Towed to be broken up | Zum Abbruch geschleppt
+
+= liner:canberra | liner | britain | 1961 | 1997
+name Canberra | Canberra
+size 249.9 x 31.2
+data Q1032840
+built 1960 | Belfast, Harland & Wolff | Belfast, Harland & Wolff
+form bow=raked free=10 stern=cruiser hull=#f0ece1 foot=#8c2f25 funnels=17:13:5 aside=5.4 oval=.55 rake=.16 livery=yellow tiers=8-80:1:1:10,12-78:1:1:12,17-76:2:.98:14,24-72:1:.86:14,30-68:1:.6:12 boats=10:2 masts=58p:48 pools=36:8,24:8 derricks=0
+rig Steam turbines with electric drive and two screws, 27.5 knots | Dampfturbinen mit elektrischem Antrieb und zwei Schrauben, 27,5 Knoten
+crew 2,272 passengers | 2272 Fahrgäste
+fate Broken up in Pakistan from 1997 | Ab 1997 in Pakistan abgebrochen
+en Her engines and the two narrow funnels stand far aft, the boats hang low in the side. In the Falklands War of 1982 the Great White Whale landed troops in San Carlos Water in sight of enemy aircraft.
+de Maschinen und die beiden schmalen Schornsteine stehen weit hinten, die Boote hängen tief in der Seite. Im Falklandkrieg 1982 landete der große weiße Wal in der San-Carlos-Bucht Truppen, vor den Augen feindlicher Flugzeuge.
+from t-can
+1957-09-23 | @laid-at Belfast
+1960-03-16 | @launch-at Belfast
+1961-06-02 | First voyage from Southampton to Sydney | Erste Fahrt von Southampton nach Sydney
+1982-04-02 | Requisitioned for the Falklands War | Für den Falklandkrieg beschlagnahmt
+1982-05-21 | Lands troops at San Carlos | Landet Truppen in San Carlos
+1982-07-11 | Returns to Southampton | Kehrt nach Southampton zurück
+1997-10-31 | Beached in Pakistan for breaking up | In Pakistan zum Abbruch auf den Strand gesetzt
+
+= liner:france | liner | france | 1962 | 2003
+name France, later Norway | France, später Norway
+type Express liner | Schnelldampfer
+size 315.5 x 33.8
+data Q546607
+built 1960 | Saint-Nazaire, Chantiers de l’Atlantique | Saint-Nazaire, Chantiers de l’Atlantique
+form bow=sharp free=11.4 stern=cruiser sheer=3.6 funnels=62:15:11,38:15:11 rake=.14 oval=.55 cap=fins livery=cgt tiers=8-81:1:1:8,14-80:2:.99:10,20-78:1:.94:10,27-74:1:.72:10 boats=12:3 masts=69p:52 derricks=0 flag=france
+rig Steam turbines and four screws, 31 knots | Dampfturbinen und vier Schrauben, 31 Knoten
+crew 1,944 passengers | 1944 Fahrgäste
+fate Broken up at Alang in India from 2006 | Ab 2006 in Alang in Indien abgebrochen
+en The longest passenger ship ever until 2004. Black wings on the funnels were to lead the smoke away from the decks. When France stopped paying in 1974, the crew occupied her. From 1980 she cruised in the Caribbean as the Norway.
+de Bis 2004 das längste Fahrgastschiff aller Zeiten. Schwarze Flügel an den Schornsteinen sollten den Rauch von den Decks fernhalten. Als Frankreich 1974 nicht mehr zahlte, besetzte die Mannschaft das Schiff. Ab 1980 fuhr es als Norway in der Karibik.
+from t-fra
+1957-09-07 | @laid-at Saint-Nazaire
+1960-05-11 | @launch-at Saint-Nazaire
+1962-02-03 | First voyage from Le Havre to New York | Erste Fahrt von Le Havre nach New York
+1974-09-11 | Occupied by the crew off Le Havre | Von der Mannschaft vor Le Havre besetzt
+1979 | Sold to Norway and rebuilt as a cruise ship | Nach Norwegen verkauft und zum Kreuzfahrtschiff umgebaut
+2003-05-25 | A boiler explodes at Miami | Ein Kessel explodiert in Miami
+2006 | Broken up at Alang | In Alang abgebrochen
+
+= liner:michelangelo | liner | italy | 1965 | 1991
+name Michelangelo | Michelangelo
+size 275.5 x 31.2
+data Q921119
+built 1962 | Genoa, Ansaldo | Genua, Ansaldo
+form bow=sharp free=10.8 stern=cruiser hull=#f0ece1 foot=#2f7a4a funnels=43:17:7,28:17:7 rake=.04 oval=.7 cap=lattice livery=white tiers=10-80:1:1:8,15-79:2:.98:10,24-75:1:.9:10,46-70:1:.66:9 boats=10:3 masts=62p:50 pools=36:8,22:8 derricks=0 flag=italy
+rig Steam turbines and two screws, 26.5 knots | Dampfturbinen und zwei Schrauben, 26,5 Knoten
+crew 1,775 passengers | 1775 Fahrgäste
+fate Broken up in Pakistan in 1991 | 1991 in Pakistan abgebrochen
+en The Michelangelo and her sister Raffaello came when the jets had already won. Her funnels stand in white cages of steel. In April 1966 a giant wave smashed her front wall in a storm.
+de Die Michelangelo und ihre Schwester Raffaello kamen, als die Düsenflugzeuge schon gewonnen hatten. Ihre Schornsteine stehen in weißen Käfigen aus Stahl. Im April 1966 zerschlug eine Riesenwelle im Sturm ihre Vorderwand.
+from t-mic
+1962-09-16 | @launch-at Genoa
+1965-05 | First voyage from Genoa to New York | Erste Fahrt von Genua nach New York
+1966-04-12 | A wave breaks the front of the superstructure | Eine Welle zerschlägt die Front der Aufbauten
+1975-06 | Last crossing | Letzte Überfahrt
+1977-07-21 | Barracks ship at Bandar Abbas in Iran | Kasernenschiff in Bandar Abbas im Iran
+1991 | Broken up in Pakistan | In Pakistan abgebrochen
+
+= liner:queen-elizabeth-2 | liner | britain | 1969 | 2008
+name Queen Elizabeth 2 | Queen Elizabeth 2
+size 293.5 x 32
+data Q1244204
+built 1967 | Clydebank, John Brown | Clydebank, John Brown
+form bow=sharp free=11 stern=cruiser hull=#27313f foot=#8c2f25 funnels=46:18:7 rake=.06 oval=.6 livery=cunard tiers=8-80:1:1:8,13-79:1:1:9,19-78:2:.96:10,26-74:1:.88:10,40-68:1:.6:9 boats=9:4 masts=66p:50 pools=22:8,16:8 derricks=0 fore=83
+rig Steam turbines, from 1987 diesel engines with electric drive, two screws, 28.5 knots | Dampfturbinen, ab 1987 Dieselmotoren mit elektrischem Antrieb, zwei Schrauben, 28,5 Knoten
+crew 1,777 passengers | 1777 Fahrgäste
+fate Hotel at Dubai | Hotel in Dubai
+en The last liner from the Clyde was built for the Atlantic in summer and for cruises in winter. For more than thirty years she was the only ship that kept up the line to New York.
+de Der letzte Liner vom Clyde war im Sommer für den Atlantik und im Winter für Kreuzfahrten gebaut. Mehr als dreißig Jahre lang hielt sie als einziges Schiff die Linie nach New York aufrecht.
+look The model shows her with the wide red funnel that she has carried since 1987. | Das Modell zeigt sie mit dem breiten roten Schornstein, den sie seit 1987 trägt.
+unsure some
+from t-qe2
+1965-06-05 | @laid-at Clydebank
+1967-09-20 | Christened by Queen Elizabeth II and launched | Von Königin Elisabeth II. getauft und Stapellauf
+1969-05-02 | First voyage from Southampton to New York | Erste Fahrt von Southampton nach New York
+1982-05-12 | Takes troops to the Falklands War | Bringt Truppen in den Falklandkrieg
+1987 | Back in service with diesel engines | Mit Dieselmotoren wieder im Dienst
+2008-11-11 | Leaves Southampton for the last time, bound for Dubai | Verlässt Southampton zum letzten Mal, mit Ziel Dubai
+
+= liner:queen-mary-2 | liner | britain | 2004 | 2026
+name Queen Mary 2 | Queen Mary 2
+size 345 x 41
+data Q180865
+built 2003 | Saint-Nazaire, Chantiers de l’Atlantique | Saint-Nazaire, Chantiers de l’Atlantique
+form bow=sharp free=13.5 stern=cruiser hull=#1f2836 foot=#8c2f25 sheer=2.4 funnels=46:14:10 rake=.04 oval=.7 livery=cunard tiers=5-80:2:1:7,9-79:2:1:8,14-78:3:.96:9,22-74:1:.86:9,34-70:1:.6:9 boats=11:2 masts=66p:58 pools=12:10 derricks=0 fore=82
+rig Diesel engines and gas turbines with electric drive, four pods, 30 knots | Dieselmotoren und Gasturbinen mit elektrischem Antrieb, vier Gondeln, 30 Knoten
+crew About 2,700 passengers | Etwa 2700 Fahrgäste
+fate In service | Im Dienst
+en The only ocean liner still in service crosses between Southampton and New York for much of the year, in seven days instead of four.
+de Der einzige Ozeanliner, der noch im Dienst ist, fährt einen großen Teil des Jahres zwischen Southampton und New York, in sieben Tagen statt in vier.
+unsure some
+from o-qm2
+2000-11-06 | Ordered by Cunard | Von Cunard bestellt
+2004-01-08 | Christened by Queen Elizabeth II | Von Königin Elisabeth II. getauft
+2004-01-12 | First voyage from Southampton to Fort Lauderdale | Erste Fahrt von Southampton nach Fort Lauderdale

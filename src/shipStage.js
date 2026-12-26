@@ -7,9 +7,10 @@ import {isOared} from './oaredShip.js'
 import {flagLocker,flagOf} from './seaView.js'
 import {modelKit,tint,WOOD,METAL} from './modelKit.js'
 import {voyageModel} from './voyageModels.js'
+import {linerModel} from './linerModels.js'
 
 // One ship as a model on a wooden stand, for the ships register. Ships of the battles come from the yards of the 3D
-// battles, the vessels of the expeditions from src/voyageModels.js. All of them lie in the same light.
+// battles, the vessels of the expeditions from src/voyageModels.js, the famous liners from src/linerModels.js. All of them lie in the same light.
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rad=Math.PI/180
 const vertexShader=`
 attribute vec3 aColour;
@@ -108,8 +109,8 @@ function plateTexture(text,sub){
 }
 function modelOfSpec(spec,{scene,light}){
   const q=new T.Quaternion(),flat={x:0,y:0,z:0,q}
-  if(spec.model==='voyage'){
-    const v=voyageModel(spec.name),side=new T.CanvasTexture(v.side),cloth=new T.CanvasTexture(v.cloth)
+  if(spec.model!=='battle'){
+    const v=spec.model==='liner'?linerModel(spec.size,spec.form):voyageModel(spec.name),side=new T.CanvasTexture(v.side),cloth=new T.CanvasTexture(v.cloth)
     for(const t of [side,cloth]){t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter}
     const uniforms={...light.uniforms,uSide:{value:side},uCloth:{value:cloth},uScale:{value:clamp(v.length/34,.16,2.4)},uSpan:{value:v.length}}
     const mesh=new T.Mesh(v.mesh,new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,side:T.DoubleSide})),lines=v.lines&&new T.LineSegments(v.lines,new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,defines:{LINES:1}}))
@@ -133,7 +134,7 @@ function modelOfSpec(spec,{scene,light}){
   return {length:p.length,beam:p.beam,wide:p.oars?p.beam*2.9:0,box,flags,casters:()=>[...yard.casters(),...steel?steel.casters():[]],update(view){yard.view.value.copy(view)},shadow(view){yard.shadowView.value.copy(view)},dispose(){yard.dispose();steel&&steel.dispose();flags.dispose()}}
 }
 /**
- * Shows a model. spec: {model:'voyage',name} or {model:'battle',kind,look,old,nation,flag,jack,own}, where own are
+ * Shows a model. spec: {model:'voyage',name}, {model:'liner',size,form} or {model:'battle',kind,look,old,nation,flag,jack,own}, where own are
  * the measurements of a single ship for ownKind in shipModel.js. Gives back
  * {canvas,resize,view(angle,height,zoom),dispose}. still renders single pictures only, for scripts/ship-pictures.mjs.
  */
@@ -167,7 +168,7 @@ export function shipStage(host,spec,{title='',sub='',still=false,label=''}={}){
     Object.assign(camera,{left:-r,right:r,top:r,bottom:-r,near:1,far:r*4});camera.position.copy(centre).addScaledVector(u.uSun.value,r*2);camera.lookAt(centre);camera.updateProjectionMatrix();camera.updateMatrixWorld()
     both.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);ship.shadow?.(both)
     u.uShadowFrom.value.multiplyMatrices(new T.Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1),both)
-    const shades=new T.Scene();for(const m of ship.casters()){const c=spec.model==='voyage'?new T.Mesh(m.geometry,new T.MeshBasicMaterial({side:T.DoubleSide})):m;shades.add(c)}
+    const shades=new T.Scene();for(const m of ship.casters()){const c=spec.model!=='battle'?new T.Mesh(m.geometry,new T.MeshBasicMaterial({side:T.DoubleSide})):m;shades.add(c)}
     renderer.setRenderTarget(shadow);renderer.clear();renderer.render(shades,camera);renderer.setRenderTarget(null)
     u.uShadow.value=shadow.depthTexture;u.uShadowOn.value=1
   }
