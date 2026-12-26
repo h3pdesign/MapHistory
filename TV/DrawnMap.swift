@@ -103,6 +103,12 @@ final class DrawnMap {
         }
         return sizes.lazy.compactMap { self.ships[key($0)] }.first
     }
+    func stand(_ order:String) async->StandParts? {
+        await withCheckedContinuation { done in engine.stand(order) { done.resume(returning:$0) } }
+    }
+    func sheet(_ order:String) async->String? {
+        await withCheckedContinuation { done in engine.sheet(order) { done.resume(returning:$0) } }
+    }
     func closeCard() {if card != nil {card=nil;engine.closeCard()}}
     func pick(_ found:@escaping @MainActor @Sendable (Bool)->Void) {
         engine.pick { hit in Task { @MainActor in found(hit) } }

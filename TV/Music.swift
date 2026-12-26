@@ -12,6 +12,9 @@ final class Music:NSObject {
         /// Regions with this music, by the letters of the regions. x stands for the expeditions, w for the battles of Napoleon.
         let areas:String
         let general:Bool?
+        /// For a sea battle: the piece plays only where one of these names stands among the two sides. Alone keeps music of other countries out.
+        let nations:[String]?
+        let alone:Bool?
         let file:String?
         let gain:Double?
         func shared(_ low:Int,_ high:Int)->Int {min(span[1],high)-max(span[0],low)}
@@ -20,6 +23,8 @@ final class Music:NSObject {
         var area="A",from=1919,to=2026
         /// A battle can name its own piece.
         var first:String?
+        /// Who fights in a sea battle, in English.
+        var sides:String?
         static let start=Scene(),stones=Scene(area:"m",from:-4000,to:-1700)
     }
     static let shared=Music()
@@ -29,6 +34,8 @@ final class Music:NSObject {
     private(set) var on=UserDefaults.standard.bool(forKey:key)
     private(set) var piece:Piece?
     @ObservationIgnored private var scene=Scene.start
+    /// The pieces heard so far, so that one sea battle after another begins with another piece.
+    @ObservationIgnored private var heard:[String]=[]
     @ObservationIgnored private var player:AVAudioPlayer?
     @ObservationIgnored private var change:Task<Void,Never>?
 
@@ -42,10 +49,19 @@ final class Music:NSObject {
         func best(_ list:[Piece])->[Piece] {
             list.filter { $0.shared(scene.from,scene.to)>=0 }.sorted { a,b in a.id==scene.first ? b.id != scene.first:b.id==scene.first ? false:fit(a)>fit(b) }
         }
-        let own=best(pieces.filter { $0.areas.contains(scene.area) })
+        var own=best(pieces.filter { $0.areas.contains(scene.area) })
+        if let sides=scene.sides {
+            let theirs=own.filter { $0.nations?.contains { sides.contains($0) }==true },alone=theirs.filter { $0.alone==true }
+            own=alone.isEmpty ? theirs+own.filter { $0.nations==nil }:alone
+        }else if scene.area=="n" {own.removeAll { $0.alone==true }}
         if !own.isEmpty {return own}
         let wide=best(pieces.filter { $0.general==true })
         return wide.isEmpty ? pieces.filter { $0.id=="modern" }:wide
+    }
+
+    private func opening(_ list:[Piece])->Piece? {
+        guard scene.sides != nil else {return list.first}
+        return list.min { (heard.lastIndex(of:$0.id) ?? -1)<(heard.lastIndex(of:$1.id) ?? -1) }
     }
 
     func toggle() {
@@ -64,7 +80,7 @@ final class Music:NSObject {
             try? await Task.sleep(for:.seconds(1.5))
             guard !Task.isCancelled else {return}
             let list=Self.choose(scene)
-            guard !list.contains(where:{ $0.id==piece?.id }),let first=list.first else {return}
+            guard !list.contains(where:{ $0.id==piece?.id }),let first=opening(list) else {return}
             player?.setVolume(0,fadeDuration:0.7)
             try? await Task.sleep(for:.seconds(0.7))
             if !Task.isCancelled {start(first)}
@@ -77,7 +93,7 @@ final class Music:NSObject {
         if let player,let piece,list.contains(where:{ $0.id==piece.id }) {
             player.volume=Self.volume(piece)
             player.play()
-        }else if let first=list.first {start(first)}
+        }else if let first=opening(list) {start(first)}
     }
     func pause() {player?.pause()}
     func next() {
@@ -91,6 +107,7 @@ final class Music:NSObject {
     private func start(_ next:Piece) {
         player?.stop()
         piece=next
+        heard.append(next.id)
         player=try? AVAudioPlayer(contentsOf:Self.file(next))
         player?.delegate=self
         player?.volume=Self.volume(next)

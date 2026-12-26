@@ -1,0 +1,139 @@
+/* Overview of the Christian orders. --tone is the colour of an order or a family, the same as on the map. */
+#atlas .ordersOverview[open]{width:min(1240px,96vw);height:92dvh;max-width:none;max-height:none;display:flex;flex-direction:column;overflow:hidden;background:var(--surface)}
+.ordersOverview [style*="--tone"]{--clear:color-mix(in srgb,var(--tone),#fff var(--lift))}
+#atlas .ordersOverview [hidden]{display:none}
+#atlas .ordersOverview:focus,.overviewBody:focus{outline:none}
+#atlas .ordersOverview>.overviewHead{display:flex;align-items:center;gap:12px;padding:16px 20px 8px;border:0}
+.ordersOverview>.overviewHead h2{height:auto;margin:0;font:normal 26px/1.15 var(--serif);letter-spacing:-.4px}
+.ordersOverview>.overviewHead h2:empty{display:none}
+.ordersOverview>.overviewHead>span{flex:1;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+#atlas .overviewBack{height:36px;padding:0 12px;background:var(--tint);color:var(--accent)}
+.overviewTabs{display:flex;gap:4px;padding:0 20px;border-bottom:1px solid var(--line)}
+#atlas .overviewTabs button{height:42px;padding:0 12px;margin-bottom:-1px;border-bottom:2px solid transparent;border-radius:0;font-size:14px;color:var(--muted)}
+#atlas .overviewTabs button:hover{background:none;color:var(--accent)}
+#atlas .overviewTabs [aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:650}
+.overviewBody{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 20px 28px}
+.overviewTools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:16px 0 4px}
+#atlas .overviewTools select{width:auto;max-width:260px;height:38px}
+.overviewTools label{display:flex;align-items:center;gap:9px;margin:0 0 0 4px}
+.overviewTools input{margin:0}
+.overviewLead{max-width:720px;margin:16px 0 14px;font-size:14px;line-height:1.55;color:var(--muted)}
+.overviewHeading{margin:26px 0 0;font:normal 21px/1.2 var(--serif)}
+.overviewNone{margin:32px 0;color:var(--muted)}
+.overviewNote{display:block;margin-top:9px;font-size:12px;color:var(--muted)}
+.orderSign{display:inline-grid;flex:none;width:22px;height:22px;border-radius:50%;background:var(--tone);box-shadow:0 0 0 1px light-dark(#fff0,#fff5)}
+#atlas .orderSign svg{width:100%;height:100%;fill:#fffaf0;stroke:none}
+.orderFamily{padding:26px 0 0;border:0}
+#atlas .orderFamily>.familyHead{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:3px 11px;margin-bottom:13px;padding:0;border:0;background:none}
+.orderFamily>.familyHead .orderSign{width:28px;height:28px}
+.orderFamily h3{margin:0;font:normal 21px/1.2 var(--serif);letter-spacing:-.2px}
+.orderFamily>.familyHead>span:last-of-type{font-size:12.5px;color:var(--muted)}
+.orderFamily>.familyHead p{grid-column:2/-1;max-width:680px;margin:0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.orderCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:10px}
+#atlas .orderCard{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:stretch;justify-content:start;gap:0;min-height:134px;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:left;content-visibility:auto;contain-intrinsic-size:auto 134px}
+#atlas .orderCard:hover{border-color:var(--clear);background:none;color:inherit}
+.orderCard>span:last-child{display:grid;align-content:center;gap:4px;padding:11px 13px;font-size:12.5px;font-weight:450;line-height:1.35;color:var(--muted)}
+.orderCard strong{font-size:14.5px;font-weight:650;line-height:1.25;color:var(--text);overflow-wrap:break-word;hyphens:auto}
+.orderCard .years{font-weight:600;color:var(--clear)}
+.habitFigure{display:grid;place-items:center;padding:7px 5px 4px;background:color-mix(in srgb,var(--tone) 30%,light-dark(#fff,#d9dedb))}
+#atlas .habitFigure>svg{width:100%;height:120px;stroke-width:1}
+.habitFigure>.orderSign{width:46px;height:46px}
+/* Family tree. All rows have one height, so that the lines behind them meet the bars. */
+.orderTree{--row:25px;--names:236px}
+.treeAxis{position:sticky;top:0;z-index:2;height:30px;padding-left:var(--names);background:var(--surface);border-bottom:1px solid var(--line)}
+.treeAxis .lane{position:relative;height:100%}
+.treeAxis span{position:absolute;bottom:6px;transform:translateX(-50%);font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.treeRows{position:relative}
+.treeFamily{display:flex;align-items:center;gap:8px;height:var(--row);position:relative;z-index:1}
+.treeFamily .orderSign{width:18px;height:18px}
+.treeFamily h3{margin:0;padding-right:8px;font-size:12.5px;font-weight:680;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--surface)}
+#atlas .treeRow{display:grid;grid-template-columns:var(--names) minmax(0,1fr);justify-content:stretch;align-items:center;gap:0;width:100%;height:var(--row);min-height:0;border-radius:5px;font-size:13px;font-weight:480;text-align:left}
+#atlas .treeRow:hover{background:color-mix(in srgb,var(--tone) 12%,transparent);color:inherit}
+.treeRow>span:first-child{padding:0 10px 0 calc(26px + var(--depth)*13px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.treeRow .lane{position:relative;height:100%}
+.treeBar{position:absolute;top:50%;z-index:1;min-width:4px;border-radius:3px;transform:translateY(-50%);background:var(--clear)}
+.treeBar.about{border-radius:3px 0 0 3px;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 22px),#0000);mask:linear-gradient(90deg,#000 calc(100% - 22px),#0000)}
+.treeBar.fading{-webkit-mask:linear-gradient(90deg,#000 35%,#0000 92%);mask:linear-gradient(90deg,#000 35%,#0000 92%)}
+.treeGrid,#atlas .treeLines{position:absolute;top:0;left:var(--names);width:calc(100% - var(--names));height:calc(var(--rows)*var(--row));pointer-events:none}
+.treeGrid{z-index:-1}
+.treeRows{isolation:isolate}
+.treeGrid i{position:absolute;top:0;bottom:0;border-left:1px solid var(--line)}
+#atlas .treeLines{stroke-width:1.6;overflow:hidden}
+.treeLines path{fill:none;stroke:color-mix(in srgb,var(--tone),#fff var(--lift));opacity:.75}
+.treeLines .model{stroke-dasharray:1.5 4;stroke-linecap:round;opacity:.55}
+.pointed .treeLines path{opacity:.08}
+.pointed .treeLines .kin{opacity:1;stroke-width:2.4}
+.pointed .treeRow:not(.kin){opacity:.32}
+/* Tables of the differences */
+.tableScroll{overflow-x:auto;margin:14px -20px 0;padding:0 20px}
+.tableScroll table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.4}
+.tableScroll :is(th,td){padding:10px 12px 10px 0;border-top:1px solid var(--line);text-align:left;vertical-align:middle;font-weight:450}
+.tableScroll thead th{border:0;padding:6px 12px 8px 0;font-size:12px;font-weight:620;color:var(--muted);vertical-align:bottom}
+.tableScroll tbody th{position:sticky;left:0;z-index:1;background:var(--surface);box-shadow:-20px 0 var(--surface)}
+.mainTable td:nth-child(2){min-width:92px}
+.ruleTable{min-width:980px}
+.ruleTable tbody th{width:200px}
+.ruleTable strong,.ruleTable small{display:block}
+.ruleTable strong{font-size:13.5px;font-weight:650}
+.ruleTable small{font-size:12px;color:var(--muted)}
+#atlas .orderDot{display:inline-flex;width:30px;height:30px;min-width:0;min-height:0;border-radius:50%}
+.orderDot .orderSign{width:24px;height:24px}
+.mainTable{min-width:1000px}
+.habitCell{display:grid;grid-template-columns:46px minmax(150px,1fr);align-items:center;gap:11px}
+.habitCell .habitFigure{padding:3px;border-radius:7px}
+#atlas .habitCell .habitFigure>svg{height:72px}
+.orderChips{display:flex;flex-wrap:wrap;gap:6px}
+#atlas .orderChip{display:inline-flex;align-items:center;justify-content:start;gap:8px;height:auto;min-height:30px;padding:3px 11px 3px 4px;border:1px solid var(--line);border-radius:16px;font-size:13px;font-weight:570;line-height:1.25;color:var(--text);text-align:left}
+#atlas .orderChip:hover{border-color:var(--accent);background:none;text-decoration:none}
+/* The page of one order */
+#atlas .orderPage{grid-template-columns:minmax(180px,290px) minmax(0,1fr);max-width:1040px;padding:20px 0 0}
+.habitLarge .habitFigure{padding:22px 14px 14px;border-radius:12px}
+#atlas .habitLarge svg{height:min(440px,50dvh)}
+.habitLarge .orderSign{width:120px;height:120px;margin:50px 0}
+.orderPage figcaption{margin-top:11px;font-size:13px;line-height:1.5}
+.orderPage figcaption small{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
+.orderPage .personText .kicker{color:var(--clear)}
+.orderPage .personText dl{background:light-dark(#f3f6f4,#243230)}
+.orderPage .personText dt{padding-top:4px}
+.orderPage .personText dd{padding-top:4px}
+#atlas .orderPage .personLinks :is(a,button){background:var(--surface)}
+.landList{margin:0!important}
+.centuryBars{display:flex;align-items:end;gap:5px;max-width:620px;padding-top:4px}
+.centuryBars span{flex:1 1 0;max-width:44px;display:grid;justify-items:center;gap:4px;min-width:0}
+.centuryBars b{font-size:11px;font-weight:600;font-variant-numeric:tabular-nums}
+.centuryBars i{width:100%;border-radius:3px 3px 0 0;background:var(--clear)}
+.centuryBars small{width:100%;padding-top:3px;border-top:1px solid var(--edge);text-align:center;font-size:11px;color:var(--muted)}
+.ordersOverview footer{display:flex;justify-content:space-between;gap:8px;padding:10px 20px;border-top:1px solid var(--line)}
+#atlas .ordersOverview footer button{flex:0 1 auto;min-width:0;min-height:40px;padding:0 13px;border:1px solid var(--edge)}
+.ordersOverview footer span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#atlas .ordersOverview footer .onMap{flex:none;background:var(--fill);border-color:var(--fill);color:#fff}
+@media(max-width:700px){
+  #atlas .ordersOverview[open]{width:100vw;height:100dvh;border-radius:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+  #atlas .ordersOverview>.overviewHead{padding:12px 14px 6px}
+  .ordersOverview>.overviewHead h2{font-size:21px}
+  .ordersOverview>.overviewHead>span{font-size:11.5px;line-height:1.25}
+  .overviewTabs{padding:0 8px}
+  .overviewBody{padding:0 14px 24px}
+  #atlas .overviewTools select{flex:1 1 40%;min-width:0;font-size:16px}
+  .orderCards{grid-template-columns:minmax(0,1fr)}
+  /* The name stands over the bar, which then has the whole width. */
+  .orderTree{--row:36px;--names:0px}
+  #atlas .treeRow{grid-template-columns:minmax(0,1fr);grid-template-rows:20px 16px;font-size:12.5px}
+  .treeRow>span:first-child{padding:0;position:relative;z-index:1;justify-self:start;max-width:100%;line-height:20px;text-shadow:0 0 3px var(--surface),0 0 3px var(--surface),0 0 3px var(--surface)}
+  .treeFamily{align-items:end;padding-bottom:4px}
+  .treeFamily h3{letter-spacing:-.2px}
+  .treeAxis span:nth-child(odd){display:none}
+  .tableScroll{margin-inline:-14px;padding:0 14px}
+  .ruleTable tbody th{width:150px;min-width:150px}
+  .ruleTable tbody small{display:none}
+  .mainTable tbody th{max-width:178px}
+  #atlas .treeLines{transform:translateY(10px)}
+  #atlas .orderPage{grid-template-columns:minmax(0,1fr);gap:18px}
+  .habitLarge .habitFigure{padding:14px 10px 8px}
+  #atlas .habitLarge svg{height:230px}
+  .habitLarge .orderSign{width:84px;height:84px;margin:16px 0}
+  .orderPage .personText dl{grid-template-columns:minmax(0,1fr);gap:0}
+  .orderPage .personText dd{padding:0 0 8px}
+  .ordersOverview footer{padding:9px 12px}
+  .ordersOverview footer span{display:none}
+}

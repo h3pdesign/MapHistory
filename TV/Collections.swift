@@ -46,7 +46,7 @@ enum CollectionFiles {
 
 /// A place in the app that the start page or another view can open directly.
 enum Destination: Hashable {
-    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),expeditions(String?),journey(String),battles,battle(String),city(String),maps(String?),research(String?),questions
+    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),expeditions(String?),journey(String),battles,battle(String),city(String),maps(String?),research(String?),questions
 
     @MainActor @ViewBuilder var page:some View {
         switch self {
@@ -54,6 +54,7 @@ enum Destination: Hashable {
         case .inventions(let start): InventionsPage(start:start)
         case .rulers(let start): FamilyTV(start:start)
         case .art(let start): ArtTV(start:start)
+        case .ships(let start): ShipsTV(start:start)
         case .expeditions(let type): AtlasTV(journeys:type)
         case .journey(let id): AtlasTV(journeys:"",trip:id)
         case .battles: BattlesTV()
@@ -101,7 +102,7 @@ struct Section: Identifiable {
     /// The group that is open at the start.
     var first=0
 
-    @MainActor static let all:[Section]=[history,expeditions,battles,maps,genealogy,art,music,weimar,inventions,research]
+    @MainActor static let all:[Section]=[history,expeditions,battles,maps,ships,genealogy,art,music,weimar,inventions,research]
 
     @MainActor private static var history:Section {
         let sheets:[(String,String,String)]=[("spruner500","c. 500 CE","Spruner"),("janvier1762","1762","Janvier"),("europe1812","1812","Andriveau-Goujon"),("sduk1844","1844","SDUK"),("rand1912","1912","Rand McNally")]
@@ -154,6 +155,13 @@ struct Section: Identifiable {
                 route:.art(.init()),entries:[
                     Entry(title:["Artworks","Kunstwerke"],route:.art(.init())),Entry(title:["All artists","Alle Künstler"],route:.art(.init(mode:"artist"))),
                     Entry(title:["Leonardo da Vinci","Leonardo da Vinci"],route:.art(.init(person:"leonardo"))),Entry(title:["Works on the map","Werke auf der Karte"],route:.history(area:ArtData.mark))])
+    }
+    private static var ships:Section {
+        Section(id:"ships",title:["Ships register","Schiffsregister"],
+                text:["The ships of the voyages and sea battles as coloured models to turn, with their stories.","Die Schiffe der Reisen und Seeschlachten als farbige Modelle zum Drehen, mit ihren Geschichten."],
+                route:.ships(.init()),entries:[
+                    Entry(title:["All ships","Alle Schiffe"],route:.ships(.init())),Entry(title:["Ships of discovery","Schiffe der Entdecker"],route:.ships(.init(period:"discovery",stories:true))),
+                    Entry(title:["Cook’s Resolution in detail","Cooks Resolution im Detail"],route:.ships(.init(detail:true))),Entry(title:["HMS Victory","HMS Victory"],route:.ships(.init(ship:"victory-1795"))),Entry(title:["Bismarck","Bismarck"],route:.ships(.init(ship:"bismarck")))])
     }
     private static var music:Section {
         Section(id:"music",title:["Music","Musik"],
@@ -212,6 +220,7 @@ struct CollectionHome: View {
         if parts.first=="inventions",UserDefaults.standard.string(forKey:"region")==nil {return [.inventions(.init(kind:parts.count>1 ? String(parts[1]):"inventions",person:UserDefaults.standard.string(forKey:"person")))]}
         if parts.first=="genealogy" {return [.rulers(.init(person:UserDefaults.standard.string(forKey:"person"),throne:parts.count>1 ? String(parts[1]):nil))]}
         if parts.first=="art" {return [.art(.init(mode:parts.count>1 ? String(parts[1]):"works",work:UserDefaults.standard.string(forKey:"work"),person:UserDefaults.standard.string(forKey:"person")))]}
+        if parts.first=="ships" {return [.ships(parts.last=="detail" ? .init(detail:true):.init(ship:parts.count>1 ? String(parts[1]):nil))]}
         if let section=Section.all.first(where:{ $0.id==parts.first ?? "" }) {
             guard parts.count>1 else {return [section.route]}
             return [section.id=="battles" ? .battle(String(parts[1])):CityPlan.all.contains(String(parts[1])) ? .city(String(parts[1])):Int(parts[1]).map { section.entries[$0].route } ?? section.route]

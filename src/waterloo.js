@@ -697,8 +697,8 @@ export function createBattle(data,battles,choose){
   get('.battlePanel').prepend(tones.label)
   const stopTone=onTone(()=>{if(layer.style.display)original(false)})
   get('#battleChoice').onchange=e=>choose(e.target.value,!relief.hidden)
-  const {year}=battles.find(b=>b.id===data.id)
-  setScene({area:sea?'n':'w',years:[year,year],first:data.music&&'grenadiers'})
+  const {year,sides}=battles.find(b=>b.id===data.id)
+  setScene({area:sea?'n':'w',years:[year,year],first:data.music&&'grenadiers',sides:sea&&sides[0]})
   const dropMusic=musicButton(get('.battleTop'))
   const stopButton=languageButton(get('.battleTop'))
   const stopLabels=onLanguage(()=>{

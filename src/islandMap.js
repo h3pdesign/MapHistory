@@ -13,6 +13,7 @@ import {campaignMap} from './campaignMap.js'
 //             where the relief of the globe should stay visible
 //   wide      how much earlier the sites show, 1 for a single island, more for a chain seen from farther away
 //   routes    campaign file of data/campaigns whose routes lie under the sites
+//   alone     true for sites that show only in their own theme, because other maps have some of them too
 //   mended    false where the relief of the globe already has the true coast
 //   prepare   makes shapes from further data of the file, once
 //   ground    draws these on the land, beneath the coast and the sites, in every frame. A group without sites is a
@@ -36,7 +37,7 @@ export const islets=({coast})=>coast.filter(ring=>{
   return Math.max(e-w,n-s)<5000
 }).map(ring=>shape(ring,1e5))
 
-export const islandMap=({file,groups,periods,places,note,prepare,ground,closing=1,wide=1,mended=true,routes})=>draw=>{
+export const islandMap=({file,groups,periods,places,note,prepare,ground,closing=1,wide=1,mended=true,alone=false,routes})=>draw=>{
   const ways=routes&&campaignMap(draw,routes)
   const at=[0,0,0],hidden=new Set(),pictures=new Map(),shapes={}
   let map,loading
@@ -68,7 +69,7 @@ export const islandMap=({file,groups,periods,places,note,prepare,ground,closing=
     if(!map)return
     const {place,seen,size,line,ring}=begin(ctx,view),{years,together,w,h}=view,near=reach(size,together)*wide
     for(const item of map.list)item.at=null
-    if(!seen(map.spots)||size*wide<steps[0])return ways?.base(ctx,view)
+    if(!seen(map.spots)||size*wide<steps[0]||alone&&together)return ways?.base(ctx,view)
     ctx.save()
     ctx.globalAlpha=strength(view.alpha)
     // The outlines of the other maps are coarse at this scale.

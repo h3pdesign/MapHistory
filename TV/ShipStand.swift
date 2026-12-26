@@ -1,0 +1,117 @@
+import SwiftUI
+import simd
+
+/// What src/tv/stand.js makes for a ship: corners of the meshes, the painted pictures and her measures.
+struct StandParts: @unchecked Sendable {
+    struct Mesh {let points:Data;let index:Data?}
+    struct Facts:Decodable {
+        let length,beam,mid,from,to,long,wide,sea,high,lip:Double
+        /// Smallest and largest x, y and z of the ship.
+        let box:[Double]
+        let dry:Bool
+        /// Middle, width and height of the name plate.
+        let plate:[Double]
+    }
+    var meshes:[String:Mesh]=[:]
+    var pictures:[String:CGImage]=[:]
+    var facts:Facts?
+}
+
+/// A ship of the register as a model on a stand, which people can turn. Port of src/shipStage.js.
+@MainActor @Observable final class ShipStand {
+    /// Packed by scripts/tv-sea.mjs: a vessel of the expeditions by her name, or a model of the battles with the numbers of her place.
+    struct Spec:Decodable {
+        let name,model:String?
+        let steel:Bool?
+        let row:[Double]?
+        let flags:[[Double]]?
+        let length,beam,wide:Double?
+        let box:[Double]?
+    }
+    private static let specs:[String:Spec]=CollectionFiles.read("sea/stands") ?? [:]
+    private static let hours=(CollectionFiles.read("sea/kits") as SeaPlan.Kits?)?.hours ?? []
+
+    let spec:Spec
+    private(set) var parts:StandParts?
+    private(set) var frame=0
+    @ObservationIgnored private(set) var light=SeaLight()
+    @ObservationIgnored private(set) var shadowView=matrix_identity_float4x4
+    @ObservationIgnored var stage=CGSize(width:900,height:700)
+    @ObservationIgnored private var turning = !UIAccessibility.isReduceMotionEnabled
+    @ObservationIgnored private var angle=28.0
+    @ObservationIgnored private var height=13.0
+    @ObservationIgnored private var zoom=0.9
+    @ObservationIgnored private var want=(angle:28.0,height:13.0,zoom:0.9)
+    @ObservationIgnored private var time=2.0
+
+    init?(_ model:String) {
+        guard let spec=Self.specs[model] else {return nil}
+        self.spec=spec
+        // Late morning with few clouds, as the register of the website has it.
+        let up=36*Double.pi/180,a=142*Double.pi/180,wind=252*Double.pi/180
+        let i=Self.hours.lastIndex { $0.height<=36 } ?? 0
+        guard !Self.hours.isEmpty else {return nil}
+        let low=Self.hours[i],high=Self.hours[min(i+1,Self.hours.count-1)],k=high.height>low.height ? (36-low.height)/(high.height-low.height):0
+        let c=zip(low.colours.flatMap { $0 },high.colours.flatMap { $0 }).map { SIMD2($0,$1) }.map { Float($0.x+($0.y-$0.x)*k) }
+        light.sun=SIMD3(Float(sin(a)*cos(up)),Float(sin(up)),Float(-cos(a)*cos(up)))
+        light.zenith=SIMD3(c[0],c[1],c[2]);light.horizon=SIMD3(c[3],c[4],c[5]);light.sunColour=SIMD3(c[6],c[7],c[8])
+        light.cloud=0.18;light.haze=0;light.swell=0.28;light.exposure=0.92
+        light.wind=SIMD2(Float(-sin(wind)),Float(cos(wind)))
+    }
+    /// Has the stand made, with the name of the ship on its plate.
+    func build(title:String,sub:String) async {
+        var order:[String:Any]=["title":title,"sub":sub]
+        if let name=spec.name {order["name"]=name}
+        else {order["length"]=spec.length;order["beam"]=spec.beam;order["wide"]=spec.wide;order["box"]=spec.box}
+        guard let data=try? JSONSerialization.data(withJSONObject:order),let text=String(data:data,encoding:.utf8),
+              let made=await DrawnMap.shared.stand(text),let f=made.facts,!Task.isCancelled else {return}
+        let tall=f.box[4],middle=SIMD3(f.mid,tall*0.42,0),reach=simd_length(SIMD3(f.long/2,tall*0.55,f.wide/2))*1.04
+        let sun=SIMD3(Double(light.sun.x),Double(light.sun.y),Double(light.sun.z)),cast=View3D.flat(reach,1,reach*4)*View3D.look(middle+sun*reach*2,middle)
+        shadowView=View3D.single(cast)
+        light.shadowFrom=View3D.single(simd_double4x4(SIMD4(0.5,0,0,0),SIMD4(0,-0.5,0,0),SIMD4(0,0,1,0),SIMD4(0.5,0.5,0,1))*cast)
+        light.shadowOn=1
+        parts=made
+    }
+    func turn(_ by:Double,_ up:Double) {
+        turning=false
+        want.angle+=by;want.height=min(83,max(-1.5,want.height+up))
+    }
+    func zoom(by k:Double) {turning=false;want.zoom=min(6,max(0.6,want.zoom*k))}
+    func reset() {
+        want=(angle+remainder(28-angle,360),13,0.9)
+        turning = !UIAccessibility.isReduceMotionEnabled
+    }
+    var closest:Bool {want.zoom>=5.9}
+
+    func tick(_ dt:Double,_ input:PadInput) {
+        guard let f=parts?.facts else {return}
+        let still=UIAccessibility.isReduceMotionEnabled
+        if input.move != .zero || input.turn != .zero || input.zoom != 0 {
+            turn((input.turn.dx+input.move.dx)*dt*70,-(input.turn.dy+input.move.dy)*dt*45)
+            zoom(by:exp(input.zoom*dt*1.6))
+        }
+        if !still {time+=dt}
+        if turning {want.angle+=4.2*dt}
+        let k=still ? 1:1-exp(-dt*6)
+        angle+=(want.angle-angle)*k;height+=(want.height-height)*k;zoom*=pow(want.zoom/zoom,k)
+        let middle=SIMD3(f.mid,(f.box[4]-f.sea-f.high)*0.47,0),aspect=max(0.1,stage.width/max(1,stage.height)),field=27*Double.pi/180
+        let far=distance(f,middle,aspect,tan(field/2)*0.96)/zoom,a=angle*Double.pi/180,e=height*Double.pi/180
+        let eye=middle+SIMD3(sin(a)*cos(e),sin(e),cos(a)*cos(e))*far
+        light.projection=View3D.single(View3D.perspective(field,aspect,f.length*0.01,f.length*30))
+        light.view=View3D.single(View3D.look(eye,middle))
+        light.eye=SIMD3(Float(eye.x),Float(eye.y),Float(eye.z));light.time=Float(time)
+        frame+=1
+    }
+    /// The distance from which the whole model fits into the picture, as she stands at first.
+    private func distance(_ f:StandParts.Facts,_ middle:SIMD3<Double>,_ aspect:Double,_ tall:Double)->Double {
+        let a=28*Double.pi/180,e=13*Double.pi/180,towards=SIMD3(sin(a)*cos(e),sin(e),cos(a)*cos(e)),right=SIMD3(cos(a),0,-sin(a)),above=simd_cross(towards,right)
+        let low = -f.sea-f.high,top=f.box[4],rig=f.beam*1.25,l=f.length,edge=f.lip*2.6
+        var corners=[SIMD3(f.box[0],top*0.35,0),SIMD3(f.box[3],top*0.35,0),SIMD3(-l*0.25,top*0.97,0),SIMD3(l*0.22,top,0)]
+        for x in [f.from-edge,f.to+edge] {for z in [f.wide/2+edge,-f.wide/2-edge] {corners.append(SIMD3(x,low,z))}}
+        for x in [-l*0.25,l*0.22] {for z in [rig,-rig] {corners.append(SIMD3(x,top*0.55,min(1.6*f.wide,z)))}}
+        return corners.reduce(l*0.4) { far,p in
+            let q=p-middle,d=simd_dot(q,towards)
+            return max(far,abs(simd_dot(q,right))/(tall*aspect)+d,abs(simd_dot(q,above))/tall+d)
+        }
+    }
+}

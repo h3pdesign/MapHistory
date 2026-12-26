@@ -35,6 +35,21 @@
 #atlas .stoneKey button:hover{background:var(--soft,rgba(128,128,128,.14))}
 .stoneKey button[aria-pressed=false]{opacity:.45;text-decoration:line-through}
 .stoneKey canvas{flex:none}
+#atlas .ordersOpen{width:100%;height:40px;background:var(--fill);color:#fff}
+#atlas .ordersOpen:hover{background:var(--accent-deep);color:#fff}
+.orderKeyRow{display:flex;align-items:center}
+#atlas .orderKeyRow>button:first-child{flex:1;min-width:0}
+#atlas .orderKeyMore{flex:none;justify-content:center;min-width:44px;color:var(--muted);font-variant-numeric:tabular-nums}
+#atlas .stoneKey .orderKeyMore:after{content:'';width:6px;height:6px;margin-left:-2px;border:solid;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+#atlas .stoneKey .orderKeyMore[aria-expanded=true]:after{transform:translateY(1px) rotate(225deg)}
+.orderKeyList:not([hidden]){display:grid;padding:0 0 6px 18px}
+#atlas .orderKeyList button{text-decoration:none;opacity:1}
+#atlas .orderKeyList [aria-pressed=true]{background:var(--tint);font-weight:650}
+.orderKeyList span{flex:1}
+.orderKeyList small{color:var(--muted);font-variant-numeric:tabular-nums}
+.orderAbout:not([hidden]){display:grid;gap:7px;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:12.5px;line-height:1.5}
+.orderAbout strong{display:flex;align-items:center;gap:8px;font-size:14px}
+.orderAbout p{margin:0}
 .campaignKey{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:11px;color:var(--muted)}
 .campaignKey span:before{content:'';display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle;background:var(--tone)}
 .campaignKey small{flex-basis:100%;white-space:pre-wrap}
@@ -259,3 +274,6 @@
 .lifeList summary::-webkit-details-marker{display:none}
 .lifeList b{flex:none;font-weight:640;color:var(--accent)}
 .lifeList [open]{padding-bottom:6px}
+/* What only a saga tells stands apart from proven events: a dashed ring on the map, a line on the card. */
+#atlas .historyMarkers .saga{border:1.5px dashed #fff}
+.eventCard .sagaNote{margin:0 0 6px;color:light-dark(#8e2a7e,#e3a3d6);font-size:12px;font-weight:600}

@@ -196,6 +196,9 @@ export function ship(name,wide,left,style){
   flush()
 }
 
+export {stand} from './stand.js'
+export {sheet} from './sheet.js'
+
 // The buttons and keys of the maps -----------------------------------------------------------------
 const panel=make('div'),card=make('div'),frozen=make('div')
 panel.rooted=card.rooted=frozen.rooted=true
@@ -228,6 +231,8 @@ const api={
   },
   camera:(lon,lat,zoom)=>say({camera:[lon,lat,zoom]}),
   home:()=>say({home:true}),
+  // The events to keep to, each given as year and English title, or all of them.
+  only:events=>say({only:events||[]}),
   showRoutes:()=>say({routes:true}),
   showRoads:()=>say({roads:true}),
   // A campaign that plays by day and hour. The app has the clock and sends it with each view.

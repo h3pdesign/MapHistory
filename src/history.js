@@ -10,7 +10,7 @@ import {shipControls} from './shipSize.js'
 import {voyageOf} from './voyages.js'
 import {stagesOf} from './stages.js'
 import {townCard,townLine,townRecord,townUnder} from './townCard.js'
-import {createElement,Swords,Anchor,Amphora,Landmark,Leaf,Lightbulb,LayoutGrid,Star,UserRound,Palette,Compass,Crown,DraftingCompass,Route,ArrowRight,Play,Pause,Rotate3d,ChevronLeft,ChevronRight,TrainTrack,X} from 'lucide'
+import {createElement,Swords,Anchor,Amphora,Landmark,Leaf,Lightbulb,LayoutGrid,Star,UserRound,Palette,Compass,Crown,DraftingCompass,Route,ArrowRight,Play,Pause,Rotate3d,ChevronLeft,ChevronRight,TrainTrack,ScrollText,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {begin,vectors} from './vectorMap.js'
 import {tints as faithTones,keys as faithNames,yearOf as faithYear} from './confessions.js'
@@ -33,12 +33,14 @@ import {creditOf,loadArt} from './artData.js'
 const t=(a,b)=>language==='en'?a:b
 // The mark of works of art and music. An event with this mark alone shows in other themes only when the switch is on.
 const ART='œ'
+// The theme of the Norse sagas. Their events and routes can be hidden in all others.
+const SAGAS='þ'
 const categories={
   b:['Battles','Schlachten','#bb3826',Swords],w:['Naval battles','Seeschlachten','#1f3a73',Anchor],s:['Shipwrecks','Schiffswracks','#0a7886',Amphora],
   p:['Politics','Politik','#6f4aaa',Landmark],
   n:['Nature','Natur','#18795c',Leaf],i:['Inventions & science','Erfindungen & Wissen','#1166af',Lightbulb],
   d:['Births','Geburten','#ba5074',Star],l:['Lives','Lebenswege','#994c17',UserRound],c:['Culture','Kultur','#997216',Palette],
-  x:['Expeditions','Expeditionen','#3b5d78',Compass]
+  t:['Sagas','Sagas','#8e2a7e',ScrollText],x:['Expeditions','Expeditionen','#3b5d78',Compass]
 }
 const fmt=y=>Math.abs(y)+(y<0?t(' BCE',' v. Chr.'):t(' CE',' n. Chr.'))
 const date=r=>(r[1]?t('c. ','ca. '):'')+fmt(r[0])
@@ -66,6 +68,8 @@ function records(){
       if(row[2].includes('n'))row[3]='w'
       // So do ancient shipwrecks and their finds, with the mark z.
       if(row[2].includes('z'))row[3]='s'
+      // And what only a saga tells, with the mark Þ. The letter þ alone stands for the theme of the sagas.
+      if(row[2].includes('Þ'))row[3]='t'
     }
     return rows
   }).catch(error=>{archive=null;throw error})
@@ -107,6 +111,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       <label><input id="inventions" type="checkbox" checked><span></span></label>
       <button id="allInventions"></button>
       <label><input id="artEvents" type="checkbox"><span></span></label>
+      <label><input id="sagaEvents" type="checkbox" checked><span></span></label>
       <div id="historyCount" role="status"></div><div id="historyResults"></div>
       <button id="historyDB"></button><small></small>
     </div>`
@@ -127,7 +132,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   card.innerHTML='<button id="hideEvent"></button><div class="placePicker"></div><div class="placeBody"></div><button class="aboutTown" hidden></button>'
   map.append(markers,tip,card)
   const q=id=>el.querySelector('#'+id)
-  const area=q('historyArea'),topics=panel.querySelector('.topics'),search=q('historySearch'),major=q('majorEvents'),inventions=q('inventions'),arts=q('artEvents'),allRoutes=q('allRoutes'),europeRoads=q('europeRoads'),allRoads=q('allRoads'),allRails=q('allRails'),smallTowns=q('smallTowns'),protestants=q('protestantAreas'),catholics=q('catholicAreas')
+  const area=q('historyArea'),topics=panel.querySelector('.topics'),search=q('historySearch'),major=q('majorEvents'),inventions=q('inventions'),arts=q('artEvents'),sagas=q('sagaEvents'),allRoutes=q('allRoutes'),europeRoads=q('europeRoads'),allRoads=q('allRoads'),allRails=q('allRails'),smallTowns=q('smallTowns'),protestants=q('protestantAreas'),catholics=q('catholicAreas')
   const scrub=q('eventScrub'),play=q('eraPlay'),results=q('historyResults'),count=q('historyCount')
   for(const [id,icon] of [['eraPrev',ChevronLeft],['eraNext',ChevronRight],['clearRoutes',X],['hideEvent',X]])q(id).append(createElement(icon))
   const lanes=q('eraLanes'),overview=q('eraOverview')
@@ -224,6 +229,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       offer.hidden=false
     }).catch(()=>{offered=null})
   }
+  const noSagas=()=>!sagas.checked&&area.value!==SAGAS
   const region=()=>areas.find(a=>a.id===area.value)
   const tune=()=>{if(visible)setScene({area:area.value,years:selected?[selected[0],selected[0]]:span()})}
   function home(){
@@ -257,6 +263,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
         major.checked=false
         if(row[2].includes('9'))inventions.checked=true
         if(row[2]===ART)arts.checked=true
+        if(row[3]==='t')sagas.checked=true
         await filter()
       }
       visit(row)
@@ -326,6 +333,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     offerFaiths();offerIce()
     inventions.nextElementSibling.textContent=t('Inventions','Erfindungen')
     arts.nextElementSibling.textContent=t('Art and music','Kunst und Musik')
+    sagas.nextElementSibling.textContent=t('Told in sagas','Aus den Sagas')
     q('allInventions').replaceChildren(createElement(LayoutGrid),t('Inventions, inventors, specials','Erfindungen, Erfinder, Specials'))
     panel.querySelector('[data-pane=events]>small').textContent=t('Selected events · approximate locations. Drag the timeline to move through the years. The lower strip chooses how many are visible.','Auswahl · ungefähre Orte. Ziehen Sie die Zeitleiste, um durch die Jahre zu gehen. Der untere Streifen bestimmt, wie viele sichtbar sind.')
     q('historyDB').textContent=t('Download SQLite','SQLite laden')
@@ -485,6 +493,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       major.checked=false
       if(row[2].includes('9'))inventions.checked=true
       if(row[2]===ART)arts.checked=true
+      if(row[3]==='t')sagas.checked=true
       area.value='A'
       await enter()
     }
@@ -608,6 +617,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     section.querySelector('h2').textContent=title(row)
     const p=section.querySelector('p'),a=section.querySelector('a[target]')
     p.textContent='…'
+    if(row[3]==='t')p.before(Object.assign(make('p',t('A saga tells this. It is not proven to have happened.','Das erzählt eine Saga. Dass es so geschah, ist nicht belegt.')),{className:'sagaNote'}))
     const battle=battleOf(row)
     if(battle){
       const links=Object.assign(make('div'),{className:'battleLinks'})
@@ -690,7 +700,8 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     const view=surface(lanes)
     if(!view)return
     const {ctx,w,h}=view,wide=w>560&&h>100,left=wide?112:0,top=wide?18:0,foot=14
-    const kinds=Object.entries(categories),lane=(h-top-foot)/kinds.length
+    // The lane of the sagas is there only when the visible years have one.
+    const kinds=Object.entries(categories).filter(([id])=>id!=='t'||ranked.some(r=>r[3]==='t')),lane=(h-top-foot)/kinds.length
     const [lo,hi]=span(),x=timeScale(lo,hi,w-left-8),at=y=>left+4+x(y)
     laneView={x,left:left+4,top,lane,kinds}
     ctx.fillStyle=shade('#5a6864','#a3b1ac')
@@ -837,7 +848,8 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       const covered=covering(area.value),shown=inventions.checked||area.value==='9'
       inventions.disabled=area.value==='9'
       arts.disabled=area.value===ART
-      const matching=art=>all.filter(r=>(area.value==='A'||r[2].includes(area.value)||(r[2].includes('9')||r[2]===ART)&&covered(r))&&(shown||!r[2].includes('9'))&&(art||r[2]!==ART)&&(!topic||topic===r[3]||topic==='b'&&r[3]==='w')&&(!major.checked||r[4]===2)&&terms.every(w=>r.text.includes(w)))
+      sagas.disabled=area.value===SAGAS
+      const matching=art=>all.filter(r=>(area.value==='A'||r[2].includes(area.value)||(r[2].includes('9')||r[2]===ART)&&covered(r))&&(shown||!r[2].includes('9'))&&(!noSagas()||r[3]!=='t')&&(art||r[2]!==ART)&&(!topic||topic===r[3]||topic==='b'&&r[3]==='w')&&(!major.checked||r[4]===2)&&terms.every(w=>r.text.includes(w)))
       scope=matching(arts.checked||arts.disabled)
       // A search for a painter or composer finds the works even while the switch is off.
       if(!scope.length&&terms[0])scope=matching(true)
@@ -1096,7 +1108,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       Object.assign(b,{group:items,row:r,chosen,language})
       b.setAttribute('aria-label',date(r)+' · '+title(r)+' · '+place(r)+(items.length>1?' (+'+(items.length-1)+')':''))
       b.style.setProperty('--size',wide+'px')
-      b.className=many?'many':chosen?'chosen':''
+      b.className=(many?'many':chosen?'chosen':'')+(!many&&r[3]==='t'?' saga':'')
       if(many){
         // The ring shows how the group divides into topics.
         group.ring??=mix(items).map(([id,from,to])=>`${categories[id][2]} ${from}turn ${to}turn`).join()
@@ -1169,7 +1181,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     for(const b of topics.children)b.setAttribute('aria-pressed',b.dataset.topic===topic)
     filter()
   }
-  major.onchange=inventions.onchange=arts.onchange=filter
+  major.onchange=inventions.onchange=arts.onchange=sagas.onchange=filter
   // A second switch beside the years, only there once they reach the first railways.
   function offerRails(){
     const button=q('eraRails')
@@ -1318,7 +1330,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   }
   // The theme, years, search and open card for the way back. The map itself is up to src/atlas.js.
   function bookmark(){
-    const boxes=[major,inventions,arts].map(box=>[box,box.checked]),words=search.value,own=topic,years=kept||{range,preset},card={selected,group,listed,routed}
+    const boxes=[major,inventions,arts,sagas].map(box=>[box,box.checked]),words=search.value,own=topic,years=kept||{range,preset},card={selected,group,listed,routed}
     const id=entered,plan=stages.plan,stage=stages.stage,wall=gallery?.place()
     return async()=>{
       gallery?.close()
@@ -1340,6 +1352,6 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   }
   return {render,bookmark,openYears,openEvent,openGallery,offerDays,setMap,playDays:days.open,
     // The buttons of another map follow, and what this one played ends.
-    renewDays(){playable.clear();days.close()},offerStages,limitStages:stages.limit,home,years:span,showRoutes,showRoads,noRoutes:()=>!allRoutes.checked,noRoads:()=>!allRoads.checked,europeRoads:()=>europeRoads.checked,rails:()=>allRails.checked,ice:frost.years,faiths:()=>({protestant:protestants.checked,catholic:catholics.checked}),noSmall:()=>!smallTowns.checked,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
+    renewDays(){playable.clear();days.close()},offerStages,limitStages:stages.limit,home,years:span,showRoutes,showRoads,noRoutes:()=>!allRoutes.checked,noRoads:()=>!allRoads.checked,europeRoads:()=>europeRoads.checked,rails:()=>allRails.checked,ice:frost.years,faiths:()=>({protestant:protestants.checked,catholic:catholics.checked}),noSmall:()=>!smallTowns.checked,noSagas,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
     setYears,only,open(){visible=true;if(scope.length){home();filter()}else enter()},close(){stop();halt();gallery?.close();visible=false;awaited=null;stages.close();days.close();offerStages(null);version++;closeCard()}}
 }

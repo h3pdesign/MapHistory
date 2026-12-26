@@ -167,7 +167,8 @@ final class BattleModel {
         SeaSound.shared.show(sailing)
         camera.open(aspect:1200/battle.height,gain:battle.gain,raised:raised && battle.sea==nil)
         gain=battle.gain
-        Music.shared.set(Music.Scene(area:battle.sea==nil ? "w":"n",from:info.year,to:info.year,first:battle.music ? "grenadiers":nil))
+        Music.shared.set(Music.Scene(area:battle.sea==nil ? "w":"n",from:info.year,to:info.year,first:battle.music ? "grenadiers":nil,
+                                     sides:battle.sea==nil ? nil:info.sides[0]))
     }
     func close() {playing=false;SeaSound.shared.show(false)}
     /// Shows the battle in 3D once Pro is unlocked, and on the plan when the trial has run out.
@@ -913,6 +914,7 @@ private struct UnitCard: View {
     let index:Int
     let tr:Lang
     let interactive:Bool
+    @Environment(Pages.self) private var pages
     var body: some View {
         let unit=battle.troops[index],army=battle.armies[unit.army],color=Color(hex:army.color),t=model.time
         let state=battle.activity(index,t)
@@ -937,6 +939,9 @@ private struct UnitCard: View {
             }.font(.small).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)
             if interactive {
                 HStack {
+                    if battle.sea != nil,let ship=ShipData.shared?.ship(named:unit.name[0],in:model.info.id) {
+                        Button {pages.open(.ships(.init(ship:ship.id)))} label: {Label(tr("About the ship","Zum Schiff"),systemImage:"sailboat")}.buttonStyle(.tv).accessibilityIdentifier("aboutShip")
+                    }
                     Spacer()
                     IconButton(title:tr("Close","Schließen"),icon:"xmark") {model.selected=nil}
                 }

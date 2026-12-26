@@ -9,11 +9,29 @@ struct SeaPicture: UIViewRepresentable {
     func updateUIView(_ view:SeaCanvas,context:Context) {view.show(scene)}
 }
 
+/// A ship of the register on her stand.
+struct StandPicture: UIViewRepresentable {
+    let stand:ShipStand
+    let frame:Int
+    func makeUIView(context:Context)->SeaCanvas {SeaCanvas()}
+    func updateUIView(_ view:SeaCanvas,context:Context) {view.show(stand)}
+}
+
 final class SeaCanvas: MTKView {
     private struct Mesh {let points,index:MTLBuffer;let count:Int}
     private struct Kit {let hull:Mesh;let rope:MTLBuffer?;let ropes:Int;let facts:MTLBuffer}
     private enum Blend {case none,over,light,ready,most}
     private var scene:SeaScene?
+    private var stand:ShipStand?
+    /// What belongs to the stand of a ship: her name plate, the shadow on the table and the meshes and pictures.
+    private struct Booth {
+        var meshes:[String:Mesh]=[:],pictures:[String:MTLTexture]=[:]
+        var rope:MTLBuffer?
+        var ropes=0,shaded=false
+        var plate:[Float]=[],table:[Float]=[]
+    }
+    private var booth:Booth?
+    private var cast:MTLTexture?
     private var stock:[SeaScene.Berth:Kit]=[:]
     /// Steel ships that no battle has shown yet.
     private var plates:[SeaScene.Berth:SeaPlan.Kit]=[:]
@@ -58,6 +76,7 @@ final class SeaCanvas: MTKView {
         guard let data=ahead[file] ?? CollectionFiles.data(file) else {return nil}
         return data.withUnsafeBytes { raw in raw.baseAddress.flatMap { device?.makeBuffer(bytes:$0,length:raw.count) } }
     }
+    private func buffer(data:Data)->MTLBuffer? {data.withUnsafeBytes { raw in raw.baseAddress.flatMap { device?.makeBuffer(bytes:$0,length:raw.count) } }}
     private func buffer<T>(_ values:[T])->MTLBuffer? {
         values.isEmpty ? nil:values.withUnsafeBytes { device?.makeBuffer(bytes:$0.baseAddress!,length:$0.count) }
     }
@@ -161,6 +180,122 @@ final class SeaCanvas: MTKView {
 
     // Drawing ----------------------------------------------------------------------------------
 
+    func show(_ next:ShipStand) {
+        if stand !== next {stand=next;booth=nil}
+        if booth==nil,let parts=next.parts {
+            var made=Booth()
+            for (name,part) in parts.meshes {
+                guard let points=buffer(data:part.points) else {continue}
+                if let index=part.index,let list=buffer(data:index) {made.meshes[name]=Mesh(points:points,index:list,count:index.count/4)}
+                else {made.rope=points;made.ropes=part.points.count/24}
+            }
+            for (name,image) in parts.pictures {made.pictures[name]=texture(image)}
+            // Both pictures of the ground lie flat or upright, with the place in the picture beside each corner.
+            if let f=parts.facts {
+                let p=f.plate,x=Float(p[0]),y=Float(p[1]),z=Float(p[2]),a=Float(p[3]/2),b=Float(p[4]/2)
+                made.plate=[x-a,y-b,z,0,0,x+a,y-b,z,1,0,x+a,y+b,z,1,1,x-a,y-b,z,0,0,x+a,y+b,z,1,1,x-a,y+b,z,0,1]
+                let c=Float(f.long*0.71),d=Float(f.wide),h=Float(-f.sea-f.high)
+                made.table=[x-c,h,d,0,0,x+c,h,d,1,0,x+c,h,-d,1,1,x-c,h,d,0,0,x+c,h,-d,1,1,x-c,h,-d,0,1]
+            }
+            booth=made
+        }
+        next.stage=bounds.size
+        fit()
+        setNeedsDisplay()
+    }
+    /// A picture whose rows run upwards, as the shaders of the web read it.
+    private func texture(_ image:CGImage)->MTLTexture? {
+        let w=image.width,h=image.height
+        guard let space=CGColorSpace(name:CGColorSpace.sRGB),let ctx=CGContext(data:nil,width:w,height:h,bitsPerComponent:8,bytesPerRow:4*w,space:space,bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue) else {return nil}
+        ctx.translateBy(x:0,y:Double(h));ctx.scaleBy(x:1,y:-1)
+        ctx.draw(image,in:CGRect(x:0,y:0,width:w,height:h))
+        return ctx.data.flatMap { texture(Data(bytes:$0,count:4*w*h),w,h,.rgba8Unorm_srgb) }
+    }
+    private func draw(_ stand:ShipStand,_ booth:Booth,_ facts:StandParts.Facts) {
+        guard let pass=currentRenderPassDescriptor,let drawable=currentDrawable,let command=queue?.makeCommandBuffer() else {return}
+        var light=stand.light
+        func set(_ e:MTLRenderCommandEncoder,_ view:simd_float4x4,scale:Double=1) {
+            var view=view
+            light.scale=Float(scale);light.span=Float(facts.length)
+            light.hull=SIMD4(Float(facts.length),Float(facts.beam),0,facts.dry ? 0:1)
+            let length=MemoryLayout<SeaLight>.stride
+            e.setVertexBytes(&light,length:length,index:2);e.setFragmentBytes(&light,length:length,index:2)
+            e.setVertexBytes(&view,length:64,index:4)
+        }
+        let spec=stand.spec,berth=spec.model.map { SeaScene.Berth(name:$0,detail:2,steel:spec.steel==true) },kit=berth.flatMap { kit($0) }
+        let hull=booth.meshes["ship"] ?? kit?.hull,name=kit==nil ? "stand":spec.steel==true ? "steel":"hull",row=(spec.row ?? []).map(Float.init)
+        func ship(_ e:MTLRenderCommandEncoder) {
+            guard let hull else {return}
+            e.setVertexBuffer(hull.points,offset:0,index:0)
+            if let kit {
+                e.setVertexBytes(row,length:4*row.count,index:1)
+                e.setVertexBuffer(kit.facts,offset:0,index:3)
+            }
+            e.drawIndexedPrimitives(type:.triangle,indexCount:hull.count,indexType:.uint32,indexBuffer:hull.index,indexBufferOffset:0,instanceCount:1)
+        }
+        // She stands still, so her shadow is drawn once.
+        if self.booth?.shaded != true {
+            if cast==nil {cast=target(4096,.depth32Float)}
+            let below=MTLRenderPassDescriptor()
+            below.depthAttachment.texture=cast
+            below.depthAttachment.loadAction = .clear
+            below.depthAttachment.storeAction = .store
+            if let p=pipeline(name,ink:false,samples:1),let e=command.makeRenderCommandEncoder(descriptor:below) {
+                e.setDepthStencilState(near)
+                e.setRenderPipelineState(p)
+                set(e,stand.shadowView)
+                ship(e)
+                e.endEncoding()
+                self.booth?.shaded=true
+            }
+        }
+        guard let e=command.makeRenderCommandEncoder(descriptor:pass) else {return}
+        let view=light.projection*light.view,scale=min(2.4,max(0.16,facts.length/34))
+        e.setFrontFacing(.counterClockwise)
+        set(e,view,scale:scale)
+        for (i,t) in [noise,cast,marks,blank,sheet,booth.pictures["side"] ?? blank,booth.pictures["cloth"] ?? blank].enumerated() {e.setFragmentTexture(t,index:i)}
+        func flat(_ name:String,_ corners:[Float],_ size:Int,_ blend:Blend = .none) {
+            guard !corners.isEmpty,let p=pipeline(name,blend) else {return}
+            e.setRenderPipelineState(p)
+            e.setVertexBytes(corners,length:4*corners.count,index:0)
+            e.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:corners.count/size)
+        }
+        e.setDepthStencilState(free)
+        flat("ground",Self.corners,3)
+        flat("shadow",booth.table,5,.over)
+        e.setDepthStencilState(near)
+        if let p=pipeline(name) {
+            e.setRenderPipelineState(p)
+            if let kit {e.setFragmentBuffer(kit.facts,offset:0,index:3)}
+            ship(e)
+        }
+        if let rope=booth.rope ?? kit?.rope,let p=pipeline(kit==nil ? "line":spec.steel==true ? "stay":"rope") {
+            e.setRenderPipelineState(p)
+            e.setVertexBuffer(rope,offset:0,index:0)
+            e.drawPrimitives(type:.line,vertexStart:0,vertexCount:kit?.ropes ?? booth.ropes)
+        }
+        let flags=(spec.flags ?? []).flatMap { $0.map(Float.init) }
+        if let cloth,!flags.isEmpty,let p=pipeline("flag") {
+            e.setRenderPipelineState(p)
+            e.setVertexBuffer(cloth.points,offset:0,index:0)
+            e.setVertexBytes(flags,length:4*flags.count,index:1)
+            e.drawIndexedPrimitives(type:.triangle,indexCount:cloth.count,indexType:.uint32,indexBuffer:cloth.index,indexBufferOffset:0,instanceCount:flags.count/6)
+        }
+        set(e,view,scale:facts.length/22)
+        for part in ["stand","water"] {
+            guard let mesh=booth.meshes[part],let p=pipeline(part=="water" ? "resin":part) else {continue}
+            e.setRenderPipelineState(p)
+            e.setVertexBuffer(mesh.points,offset:0,index:0)
+            e.drawIndexedPrimitives(type:.triangle,indexCount:mesh.count,indexType:.uint32,indexBuffer:mesh.index,indexBufferOffset:0)
+        }
+        e.setFragmentTexture(booth.pictures["plate"] ?? blank,index:5)
+        flat("card",booth.plate,5)
+        e.endEncoding()
+        command.commit()
+        command.waitUntilScheduled()
+        drawable.present()
+    }
+
     func show(_ next:SeaScene) {
         if scene !== next {
             scene=next
@@ -168,14 +303,18 @@ final class SeaCanvas: MTKView {
             coast=next.plan.coast ? mesh(file+".coast",file+".coastindex"):nil
             shoal=next.plan.shoal.count==2 ? picture(file+".shoal",next.plan.shoal[0],next.plan.shoal[1]):nil
         }
+        next.stage=bounds.size
+        fit()
+        setNeedsDisplay()
+    }
+    /// Sets the size of the picture by the pace of the last ones.
+    private func fit() {
         let now=CACurrentMediaTime()
         if last>0 {slow=slow*0.95+min(0.1,now-last)*0.05}
         last=now
         if slow>0.034,ratio>0.9 {ratio=max(0.9,ratio*0.8);slow=1.0/60}
-        next.stage=bounds.size
         let k=min(ratio,Double(contentScaleFactor)),size=CGSize(width:(bounds.width*k).rounded(),height:(bounds.height*k).rounded())
         if size.width>0,size.height>0,drawableSize != size {drawableSize=size}
-        setNeedsDisplay()
     }
 
     private static let corners:[Float]=[-1,-1,0,1,-1,0,1,1,0,-1,-1,0,1,1,0,-1,1,0]
@@ -194,6 +333,10 @@ final class SeaCanvas: MTKView {
     }
 
     override func draw(_ rect:CGRect) {
+        if let stand {
+            if let booth,let facts=stand.parts?.facts,bounds.width>0,drawableSize.width>0 {draw(stand,booth,facts)}
+            return
+        }
         guard let scene,let water,let cloth,let marks,let shade,bounds.width>0,drawableSize.width>0,
               let pass=currentRenderPassDescriptor,let drawable=currentDrawable,let command=queue?.makeCommandBuffer() else {return}
         var light=scene.light
