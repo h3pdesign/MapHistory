@@ -11,6 +11,9 @@ import {links} from './links.js'
 import {easels} from './ateliers/index.js'
 import {journeyGroups} from './startJourneys.js'
 import {startOrders} from './startOrders.js'
+import {startHistorians} from './startHistorians.js'
+import {startRaids} from './startRaids.js'
+import {ring} from './raidsScale.js'
 import {startLineages} from './startLineages.js'
 import './start.css'
 import {fetch} from './files.js'
@@ -37,7 +40,7 @@ const warTabs=()=>{
 // {name,tone,rows} with rows of [name, years, address], where tone colours it. first is the tab open at the start, by its
 // number or as a mark on the tab, and
 // more holds links beside the title. The others are small cards of equal height with at most four links, [name, address],
-// and one short sentence. Cards of the same row stand side by side: 'archive' or 'culture' (art, music, people, inventions), at most four.
+// and one short sentence. Cards of the same row stand side by side: 'archive' (which also holds the Enlightenment) or 'culture' (art, music, people, inventions), at most four.
 // Their covers in public/start measure 1000 x 500 pixels.
 const sections=()=>[
   {id:'history',name:t('History of the World','Weltgeschichte'),
@@ -63,6 +66,9 @@ const sections=()=>[
   {id:'ships',row:'archive',name:t('Ships register','Schiffsregister'),
     text:t('The ships of the voyages and sea battles as coloured models to turn, with their stories.','Die Schiffe der Reisen und Seeschlachten als farbige Modelle zum Drehen, mit ihren Geschichten.'),
     rows:[[t('Cook’s Resolution in detail','Cooks Resolution im Detail'),'?special=resolution'],[t('All ships','Alle Schiffe'),''],[t('Ships of discovery','Schiffe der Entdecker'),'?period=discovery&stories'],['HMS Victory','?ship=victory-1795']]},
+  {id:'enlightenment',row:'archive',name:t('The Enlightenment','Die Aufklärung'),
+    text:t('Kant, Lessing, Voltaire and 76 others: where they lived, met and quarrelled.','Kant, Lessing, Voltaire und 76 andere: wo sie lebten, sich trafen und stritten.'),
+    rows:[['1740-1758','Voltaire and the king','Voltaire und der König'],['1751-1772','Encyclopédie and salons','Encyclopédie und Salons'],['1770-1783','Reform and revolt','Reform und Aufstand'],['1784-1804','What is Enlightenment?','Was ist Aufklärung?']].map(([years,en,de])=>[t(en,de),links.enlightenment+'&years='+years])},
   {id:'art',row:'culture',name:t('Art','Kunst'),
     text:t('Paintings, sculptures and their artists, from ancient Greece to 1860.','Gemälde, Skulpturen und ihre Künstler, vom antiken Griechenland bis 1860.'),
     rows:[[t('Artworks','Kunstwerke'),''],[t('All artists','Alle Künstler'),'?show=artists'],[t('Works on the map','Werke auf der Karte'),links.history+'?area=œ']]},
@@ -194,6 +200,17 @@ export function createStart(go){
         <p>${t('99 Christian orders with their habits, rules and ways of life, each in its own colour and with its houses on the map.','99 christliche Orden mit Ordenskleid, Regel und Lebensweise, jeder in eigener Farbe und mit seinen Häusern auf der Karte.')}</p></div>
         <nav aria-label="${t('Orders','Orden')}">${[['tree','Family tree','Stammbaum'],['ways','Differences','Unterschiede']].map(([id,en,de])=>`<a href="${order(id)}">${t(en,de)}</a>`).join('')}<a href="${links.orders}">${t('On the map','Auf der Karte')}</a></nav></div>
       <ol>${startOrders.map(([id,year,en,de])=>`<li><a href="${order(id)}"><img src="./start/orders/${id}.svg" alt="" loading="lazy"><strong>${t(en,de)}</strong><small>${year<500?t('c. ','um '):''}${year}</small></a></li>`).join('')}</ol></section>`
+    const historian=id=>links.historians+'&historians='+id
+    const historians=`<section class="wide monks historians"><div class="head"><div>${title({name:t('Greek and Roman historians','Griechische und römische Historiker'),to:historian('cards')})}
+        <p>${t('49 writers from Hecataeus to Procopius: their lives and works, the journeys they made, and what they say about the events on the map.','49 Autoren von Hekataios bis Prokop: ihr Leben und ihre Werke, ihre Reisen und was sie über die Ereignisse auf der Karte sagen.')}</p></div>
+        <nav aria-label="${t('Historians','Historiker')}">${[['journeys','Journeys','Reisen'],['references','Passages','Textstellen'],['time','Timeline','Zeitleiste']].map(([id,en,de])=>`<a href="${historian(id)}">${t(en,de)}</a>`).join('')}<a href="${links.historians}">${t('On the map','Auf der Karte')}</a></nav></div>
+      <ol>${startHistorians.map(([id,en,de,years,jahre])=>`<li><a href="${historian(id)}"><img src="./art/people/${id}.webp" alt="" loading="lazy"><strong>${t(en,de)}</strong><small>${t(years,jahre)}</small></a></li>`).join('')}</ol></section>`
+    const raid=id=>links.raids+'&raids='+encodeURIComponent(id)
+    const raids=`<section class="feature raids"><a class="cover" href="${links.raids}">${picture('raids')}<span>${t('Share of the dwellings destroyed in each city by 1945','Anteil der zerstörten Wohnungen je Stadt bis 1945')}</span></a>
+      <div class="about">${title({name:t('Germany’s cities in the bombing war','Deutschlands Städte im Bombenkrieg'),to:links.raids})}
+        <p>${t('The great raids of 1940 to 1945 on the map, and how much of each city lay in ruins at the end.','Die großen Angriffe von 1940 bis 1945 auf der Karte, und wie viel von jeder Stadt am Ende in Trümmern lag.')}</p>
+        <a class="all" href="${links.raids}">${t('Open the map','Karte öffnen')}</a><nav aria-label="${t('More on the bombing war','Mehr zum Bombenkrieg')}"><a href="${raid('cities')}">${t('All cities','Alle Städte')}</a><a href="${raid('months')}">${t('Month by month','Monat für Monat')}</a><a href="${raid('raids')}">${t('Great raids','Große Angriffe')}</a></nav></div>
+      <ul aria-label="${t('Cities','Städte')}">${startRaids.map(([en,de,share,exact])=>`<li><a href="${raid(de)}">${ring(share,exact)}<strong>${t(en,de)}</strong></a></li>`).join('')}</ul></section>`
     const ruled=startLineages.map(({area,file,name,text,views,people})=>{
       const to=id=>`${links.history}?area=${area}&lineage=${id}`
       return `<section class="wide monks rulers"><div class="head"><div>${title({name:t(...name),to:to('cards')})}
@@ -202,7 +219,7 @@ export function createStart(go){
       <ol>${people.map(([key,en,de,when,wann])=>`<li><a href="${to(key)}"><img src="./lineages/${file}/${key}-s.webp" alt="" loading="lazy"><strong>${t(en,de||en)}</strong><small>${t(when,wann||when)}</small></a></li>`).join('')}</ol></section>`
     }).join('')
     const [first,...others]=all.filter(s=>s.tabs).map(wide)
-    q('.sectionCards').innerHTML=first+feature+others[0]+moon+ruled+monks+others.slice(1).join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
+    q('.sectionCards').innerHTML=first+feature+others[0]+moon+historians+ruled+monks+raids+others.slice(1).join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
       .map(row=>`<div class="cards ${row[0].row}${row.length<3?' flat':row.length===4?' four':''}">${row.map(card).join('')}</div>`).join('')
     signCover()
     signFlight()
@@ -219,7 +236,7 @@ export function createStart(go){
     }
     // The apps leave out the beta link, because Apple allows no betas in the App Store.
     q('footer').innerHTML=`<p><strong>© 2026 Hilthart Pedersen</strong> · ${t('Site design, texts and code. Maps, data and pictures from others keep the rights and licences of their','Gestaltung, Texte und Code. Für Karten, Daten und Bilder Dritter gelten die Rechte und Lizenzen ihrer')} <a href="https://github.com/h3pdesign/MapHistory#sources-and-licences" target="_blank" rel="noopener">${t('sources','Quellen')}</a>.</p>
-      <span>${t('Header: Europe in 1812, Andriveau-Goujon, David Rumsey Map Collection. Research: Stonehenge, c. 1890–1900, Library of Congress. Genealogy: portraits in the public domain. Art: Raphael, The School of Athens. Painters at work: portraits and studio pictures of their time, changed, credits in each story; photographs for Watteau (Museo Santa Caterina, Treviso) and Constable (Stephencdickson) CC BY-SA 4.0. Music: portraits of Vivaldi, Bach, Mozart and Beethoven. Inventions: Galerie des Machines, Paris 1889 (CC BY 2.0). All Wikimedia Commons. The Moon: NASA, LROC','Titelbild: Europa 1812, Andriveau-Goujon, David Rumsey Map Collection. Forschung: Stonehenge, um 1890–1900, Library of Congress. Genealogie: gemeinfreie Bildnisse. Kunst: Raffael, Die Schule von Athen. Maler bei der Arbeit: historische Bildnisse und Atelierbilder, verändert, Nachweise in jeder Geschichte; Aufnahmen zu Watteau (Museo Santa Caterina, Treviso) und Constable (Stephencdickson) CC BY-SA 4.0. Musik: Bildnisse von Vivaldi, Bach, Mozart und Beethoven. Erfindungen: Galerie des Machines, Paris 1889 (CC BY 2.0). Alle Wikimedia Commons. Der Mond: NASA, LROC')}</span>
+      <span>${t('Header: Europe in 1812, Andriveau-Goujon, David Rumsey Map Collection. Research: Stonehenge, c. 1890–1900, Library of Congress. Genealogy: portraits in the public domain. Art: Raphael, The School of Athens. Painters at work: portraits and studio pictures of their time, changed, credits in each story; photographs for Watteau (Museo Santa Caterina, Treviso) and Constable (Stephencdickson) CC BY-SA 4.0. Historians: portraits, credits on each page. Music: portraits of Vivaldi, Bach, Mozart and Beethoven. Inventions: Galerie des Machines, Paris 1889 (CC BY 2.0). All Wikimedia Commons. The Moon: NASA, LROC','Titelbild: Europa 1812, Andriveau-Goujon, David Rumsey Map Collection. Forschung: Stonehenge, um 1890–1900, Library of Congress. Genealogie: gemeinfreie Bildnisse. Kunst: Raffael, Die Schule von Athen. Maler bei der Arbeit: historische Bildnisse und Atelierbilder, verändert, Nachweise in jeder Geschichte; Aufnahmen zu Watteau (Museo Santa Caterina, Treviso) und Constable (Stephencdickson) CC BY-SA 4.0. Historiker: Bildnisse, Nachweise auf jeder Seite. Musik: Bildnisse von Vivaldi, Bach, Mozart und Beethoven. Erfindungen: Galerie des Machines, Paris 1889 (CC BY 2.0). Alle Wikimedia Commons. Der Mond: NASA, LROC')}</span>
       ${app?'':`<a href="https://testflight.apple.com/join/uv3X4rk4" target="_blank" rel="noopener">${t('Mac and Apple TV beta','Beta für Mac und Apple TV')}</a>`}
       <a href="https://h3pdesign.github.io/MapHistory/privacy.html" target="_blank" rel="noopener">${t('Privacy','Datenschutz')}</a>`
   }

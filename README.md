@@ -52,6 +52,7 @@ MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joi
 <tr>
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#ships?special=victory-1795"><img src="docs/images/ship.webp" alt="HMS Victory cut open along the middle, with decks, guns and stores"></a>
+<p><strong>Greek and Roman historians.</strong> <a href="https://h3pdesign.github.io/MapHistory/#history?area=ģ&historians=cards">49 writers from Herodotus to Procopius</a> with their lives, works and journeys, and what they say about the events on the map. <a href="docs/historical-maps.md#greek-and-roman-historians">Sources and limits</a>.</p>
 <p><strong>Ships register.</strong> Some 1,800 <a href="https://h3pdesign.github.io/MapHistory/#ships">ships of the voyages and sea battles</a> as coloured 3D models with facts and stories. Cook’s <a href="https://h3pdesign.github.io/MapHistory/#ships?special=resolution">Resolution</a>, Nelson’s <a href="https://h3pdesign.github.io/MapHistory/#ships?special=victory-1795">Victory</a> and the <a href="https://h3pdesign.github.io/MapHistory/#ships?special=dannebrog">Dannebroge</a> are drawn in full detail after original plans.</p>
 </td>
 <td width="50%" valign="top">

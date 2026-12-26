@@ -1,0 +1,95 @@
+herodotus|herodotus
+The first inquiry into the world as people told it. Herodotus travelled from the Black Sea to the first cataract of the Nile and set down what he saw apart from what he was told.|Die erste Erkundung der Welt aus dem, was Menschen erzählten. Herodot reiste vom Schwarzen Meer bis zum ersten Nilkatarakt und trennte, was er sah, von dem, was man ihm sagte.
+- He understood no foreign language and depended on interpreters and priests.|Er verstand keine fremde Sprache und war auf Dolmetscher und Priester angewiesen.
+- Whether he ever saw Babylon is disputed. He describes the city, but some of it does not fit the excavations.|Ob er Babylon je sah, ist umstritten. Er beschreibt die Stadt, doch manches passt nicht zu den Ausgrabungen.
+- Some scholars doubt other travels too. The journey here follows what he says himself.|Manche Forscher bezweifeln auch andere Reisen. Die Reise hier folgt seinen eigenen Angaben.
+
+thucydides|thucydides
+A lost town made a historian. Thucydides came too late to save Amphipolis, and Athens banished him for twenty years, which he spent asking questions.|Eine verlorene Stadt machte ihn zum Historiker. Thukydides kam zu spät, um Amphipolis zu retten, und Athen verbannte ihn für zwanzig Jahre. Er nutzte sie zum Fragen.
+- He began to write as soon as the war broke out, because he expected it to be greater than all before (1.1).|Er begann mit dem Krieg zu schreiben, weil er ihn für größer hielt als alle früheren (1,1).
+- He tells his own failure in a few dry sentences and in the third person.|Sein eigenes Scheitern erzählt er in wenigen trockenen Sätzen und in der dritten Person.
+- Places and dates of the exile are not recorded, apart from the two sides.|Orte und Zeiten der Verbannung sind nicht überliefert, nur dass er beide Seiten kennenlernte.
+
+xenophon|xenophon
+A young Athenian joined a prince’s army without being a soldier and led it home when all its generals were dead. His Anabasis is the first war memoir we have.|Ein junger Athener schloss sich ohne Soldat zu sein dem Heer eines Prinzen an und führte es heim, als alle Feldherren tot waren. Seine Anabasis ist der erste erhaltene Bericht eines Kriegsteilnehmers.
+- More than 10,000 Greeks marched inland, about 8,600 were counted at the Black Sea.|Mehr als 10.000 Griechen zogen ins Land, am Schwarzen Meer zählte man rund 8.600.
+- He writes of himself in the third person and mentions the book as the work of another man.|Er schreibt von sich in der dritten Person und erwähnt das Buch als Werk eines anderen.
+- The line between the known places is approximate, above all in the mountains of Armenia.|Zwischen den bekannten Orten ist die Linie ungefähr, vor allem im Bergland Armeniens.
+
+ctesias|
+Ctesias knew the Persian court from inside. What he made of it were tales of poison, revenge and eunuchs, and Greeks believed them for centuries.|Ktesias kannte den persischen Hof von innen. Er machte daraus Geschichten von Gift, Rache und Eunuchen, und die Griechen glaubten sie jahrhundertelang.
+- Diodorus gives him seventeen years at court. Many scholars think that seven or eight are more likely.|Diodor gibt ihm siebzehn Jahre am Hof. Viele Forscher halten sieben oder acht für wahrscheinlicher.
+- His book on India brought the unicorn to Europe, a wild ass with one horn.|Sein Buch über Indien brachte das Einhorn nach Europa, einen wilden Esel mit einem Horn.
+- The roads are drawn along the known royal road. His own route is not recorded.|Gezeichnet ist die bekannte Königsstraße. Sein eigener Weg ist nicht überliefert.
+
+megasthenes|
+King Seleucus made peace with Chandragupta in return for 500 elephants, and Megasthenes went as his envoy. What the West knew of the Ganges came from him for centuries.|König Seleukos schloss gegen 500 Elefanten Frieden mit Chandragupta, und Megasthenes ging als sein Gesandter. Jahrhundertelang wusste der Westen vom Ganges vor allem durch ihn.
+- He divided the Indians into seven classes and wrote that there were no slaves among them.|Er teilte die Inder in sieben Stände ein und schrieb, dass es bei ihnen keine Sklaven gebe.
+- He passed on fables too, of people without mouths and of ants that dig gold. Strabo called him a liar for it.|Auch Fabeln gab er weiter, von Menschen ohne Mund und Ameisen, die Gold graben. Strabon nannte ihn deshalb einen Lügner.
+- Remains of the wooden wall have been excavated in Patna.|Reste der hölzernen Mauer wurden in Patna ausgegraben.
+
+polybius|polybius
+A historian must travel, ask and have seen war, Polybius said. As a hostage who became the friend of the most powerful Roman, he could.|Ein Historiker müsse reisen, fragen und den Krieg kennen, sagte Polybios. Als Geisel und Freund des mächtigsten Römers konnte er das.
+- He mocked Timaeus, who had written fifty years in a library without seeing the places.|Er verspottete Timaios, der fünfzig Jahre in einer Bibliothek geschrieben hatte, ohne die Orte zu sehen.
+- He found a bronze tablet at Lacinium on which Hannibal had listed his troops (3.33).|Bei Lakinion fand er eine Bronzetafel, auf der Hannibal seine Truppen aufgelistet hatte (3,33).
+- The order of the journeys around 150 is inferred from what he mentions.|Die Reihenfolge der Reisen um 150 ist aus seinen Erwähnungen erschlossen.
+
+posidonius|posidonius
+A philosopher wanted to see the ocean for himself. Posidonius went to Gades to measure the tides and described the Celts before Caesar conquered them.|Ein Philosoph wollte den Ozean mit eigenen Augen sehen. Poseidonios fuhr nach Gades, um die Gezeiten zu messen, und beschrieb die Kelten, bevor Caesar sie unterwarf.
+- All his books are lost. We know the journey from Strabo, who used and corrected him.|Alle seine Bücher sind verloren. Die Reise kennen wir durch Strabon, der ihn benutzte und verbesserte.
+- He calculated the size of the Earth from the height of the star Canopus over Rhodes and Alexandria.|Er berechnete die Größe der Erde aus der Höhe des Sterns Canopus über Rhodos und Alexandria.
+- Order and years of the western journey are not known.|Reihenfolge und Jahre der Westreise sind nicht bekannt.
+
+strabo|strabo
+Nobody who wrote about geography had seen more of the world, Strabo claimed: from Armenia to the coast opposite Sardinia, and from the Black Sea to the borders of Ethiopia.|Niemand, der über Geographie schrieb, habe mehr von der Welt gesehen, behauptete Strabon: von Armenien bis zur Küste gegenüber Sardinien und vom Schwarzen Meer bis an die Grenze Äthiopiens.
+- His history in 43 books, the continuation of Polybius, is lost. The Geography was meant to go with it.|Sein Geschichtswerk in 43 Büchern, die Fortsetzung des Polybios, ist verloren. Die Geographie sollte es ergänzen.
+- He knew most countries only from books, and said so.|Die meisten Länder kannte er nur aus Büchern, und er sagte es auch.
+- When he went home is not known. He was still writing under Tiberius.|Wann er heimkehrte, ist nicht bekannt. Unter Tiberius schrieb er noch.
+
+josephus|josephus
+The first time he came to Rome as a rescuer, the second time in the victor’s ship. In between lay the destruction of his city.|Beim ersten Mal kam er als Helfer nach Rom, beim zweiten Mal auf dem Schiff des Siegers. Dazwischen lag die Zerstörung seiner Stadt.
+- Without him we would know very little of the siege of Jerusalem and nothing of the end of Masada.|Ohne ihn wüssten wir sehr wenig von der Belagerung Jerusalems und nichts vom Ende Masadas.
+- His own people called him a traitor. He defended himself in one of the oldest autobiographies that survive.|Sein eigenes Volk nannte ihn einen Verräter. Er verteidigte sich in einer der ältesten erhaltenen Autobiographien.
+- All stops come from his own books, where he is the only witness.|Alle Stationen stammen aus seinen eigenen Büchern, in denen er der einzige Zeuge ist.
+
+pausanias|pausanias
+Pausanias wrote the first travel guide that survives. He wanted to tell of all that is Greek, and he saw much that is gone today.|Pausanias schrieb den ersten erhaltenen Reiseführer. Er wollte von allem Griechischen erzählen und sah vieles, das heute verschwunden ist.
+- The order here is that of the ten books. He travelled for some twenty years, surely in several journeys.|Die Reihenfolge ist die der zehn Bücher. Er reiste rund zwanzig Jahre lang, sicher in mehreren Etappen.
+- He cares for old things and hardly mentions what the Romans built.|Ihn interessiert das Alte, was die Römer bauten, erwähnt er kaum.
+- For two hundred years scholars doubted him, then the excavations proved him right again and again.|Lange zweifelten Gelehrte an ihm, dann gaben ihm die Ausgrabungen immer wieder recht.
+
+arrian|
+The man who told Alexander’s campaign best had commanded an army himself. His letter to Hadrian about the Black Sea still survives.|Wer Alexanders Feldzug am besten erzählte, hatte selbst ein Heer geführt. Sein Brief an Hadrian über das Schwarze Meer ist erhalten.
+- In 135 he stopped the Alans, horsemen from the steppe, and wrote down his order of battle.|135 hielt er die Alanen auf, Reiter aus der Steppe, und schrieb seine Schlachtordnung nieder.
+- An inscription makes it likely that he also governed southern Spain. It is not on the map.|Eine Inschrift macht wahrscheinlich, dass er auch Südspanien verwaltete. Auf der Karte fehlt es.
+- Where he went ashore between the towns is known only from the letter.|Wo er zwischen den Städten an Land ging, wissen wir nur aus dem Brief.
+
+dio|dio
+Cassius Dio knew the empire as its official, from Africa to the Danube. In the last books of his history he tells what he saw himself.|Cassius Dio kannte das Reich als sein Beamter, von Afrika bis zur Donau. In den letzten Büchern erzählt er, was er selbst sah.
+- He collected for ten years and wrote for twelve (73.23).|Zehn Jahre sammelte er, zwölf Jahre schrieb er (73,23).
+- Most of what we know about Commodus, Severus and Caracalla comes from him.|Das meiste, was wir über Commodus, Severus und Caracalla wissen, stammt von ihm.
+- Towns stand for provinces here: Carthage, Salona and Carnuntum were the seats of the governors.|Städte stehen hier für Provinzen: In Karthago, Salona und Carnuntum saßen die Statthalter.
+
+ammianus|ammianus
+The last great historian in Latin was a Greek soldier. He tells sieges and murders as someone who was there.|Der letzte große Historiker lateinischer Sprache war ein griechischer Soldat. Er erzählt Belagerungen und Morde als einer, der dabei war.
+- He mentions a journey to Egypt too, without a date. It is not drawn.|Er erwähnt auch eine Reise nach Ägypten, ohne Datum. Sie ist nicht gezeichnet.
+- His escape from Amida is one of the few personal adventure stories of antiquity.|Seine Flucht aus Amida ist eine der wenigen persönlichen Abenteuergeschichten der Antike.
+- The roads between the places follow the main Roman roads. He rarely describes the way.|Zwischen den Orten folgen die Linien den großen römischen Straßen. Den Weg beschreibt er selten.
+
+orosius|orosius
+A refugee crossed the Mediterranean three times with questions and letters. The history that came of it was read all through the Middle Ages.|Ein Flüchtling fuhr mit Fragen und Briefen mehrmals übers Mittelmeer. Das Geschichtswerk, das daraus entstand, las man das ganze Mittelalter hindurch.
+- In 418 the bishop of Minorca used the relics to press the Jews of the island to be baptised.|418 nutzte der Bischof von Menorca die Reliquien, um die Juden der Insel zur Taufe zu drängen.
+- After 418 nothing more is heard of him.|Nach 418 hört man nichts mehr von ihm.
+- The sea routes are not recorded. In winter ships did not sail, so he travelled in summer.|Die Seewege sind nicht überliefert. Im Winter fuhren kaum Schiffe, also reiste er wohl im Sommer.
+
+priscus|priscus
+The only eyewitness who described Attila at home. Priscus went as the friend of an envoy and had ears for everything, from the songs to the seating at table.|Der einzige Augenzeuge, der Attila zu Hause beschrieb. Priskos kam als Freund eines Gesandten mit und achtete auf alles, von den Liedern bis zur Sitzordnung.
+- Attila knew of the plot from the start and let the envoys travel all the same.|Attila wusste von Anfang an von dem Mordplan und ließ die Gesandten trotzdem reisen.
+- His book is lost. A Byzantine emperor of the 10th century had the parts on embassies copied out.|Sein Buch ist verloren. Ein byzantinischer Kaiser des 10. Jahrhunderts ließ die Teile über Gesandtschaften abschreiben.
+- The years after 450 rest on short fragments.|Die Jahre nach 450 beruhen auf kurzen Bruchstücken.
+
+procopius|
+Procopius was the general’s secretary, spy and quartermaster, and the best witness of Justinian’s wars.|Prokop war Sekretär, Kundschafter und Versorger des Generals und der beste Zeuge der Kriege Justinians.
+- In the Secret History he later took back the praise for Belisarius, Justinian and Theodora.|In der Geheimgeschichte nahm er später das Lob auf Belisar, Justinian und Theodora zurück.
+- The book was found only in the 17th century, in the Vatican Library.|Das Buch wurde erst im 17. Jahrhundert in der Vatikanischen Bibliothek gefunden.
+- Whether he stood at Ravenna and Callinicum is inferred from his telling.|Ob er bei Ravenna und Callinicum dabei war, ist aus seiner Erzählung erschlossen.

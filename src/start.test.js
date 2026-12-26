@@ -4,6 +4,7 @@ import {readFile} from 'node:fs/promises'
 import {journeyGroups} from './startJourneys.js'
 import {figures} from '../scripts/orders-figures.mjs'
 import {startOrders} from './startOrders.js'
+import {startHistorians} from './startHistorians.js'
 import {battles,wars} from './battles/index.js'
 
 test('the journeys of the start page exist with the same years',async()=>{
@@ -35,5 +36,15 @@ test('the flights on the start page exist',async()=>{
   for(const [,id,name,year] of rows){
     const m=missions.find(m=>m.id===id)
     assert.ok(m?.pic&&m.n[0]===name&&m.a.startsWith(year),id)
+  }
+})
+
+test('the historians of the start page have a portrait and the dates of their page',async()=>{
+  const {people,pictures}=JSON.parse(await readFile(new URL('../public/historians/map.json',import.meta.url),'utf8'))
+  assert.equal(people.length,49)
+  for(const [key,en,de,...dates] of startHistorians){
+    const person=people.find(p=>p[0]===key)
+    assert.deepEqual([...person.slice(2,4),...person[11].dates],[en,de,...dates])
+    assert(pictures[key],key)
   }
 })
