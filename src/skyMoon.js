@@ -71,7 +71,7 @@ export function skyMoon(host){
   // Beside the globe if there is room, else in the corner.
   function settle(){
     const {w,h}=view,small=Math.min(w,h)
-    const slender=w<700,r=Math.round(Math.max(30,Math.min(92,small*(slender?.085:.105)))),x=w-r-(slender?12:34)-(beside()?338:0),y=(slender?12:86)+r
+    const slender=w<700,r=Math.round(Math.max(30,Math.min(92,small*(slender?.085:.105)))),x=w-r-(slender?12:34)-(beside()?372:0),y=(slender?12:86)+r
     moon={x,y,r}
     disc.style.cssText=`left:${x-r}px;top:${y-r}px;width:${2*r}px;height:${2*r}px`
     tag.style.cssText=`left:${x}px;top:${y+r+5}px`
