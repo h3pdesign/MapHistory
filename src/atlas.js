@@ -41,6 +41,7 @@ import {app,macApp} from './app.js'
 import {withPro} from './pro.js'
 import {leaving} from './trail.js'
 import {fetch,onTheWay} from './files.js'
+import {travellers} from './travellers.js'
 
 const journeys={
   endeavour:['1. Reise · Endeavour','1768–1771','#0063cd',165,-18,1],
@@ -1327,7 +1328,7 @@ export function createAtlas(){
         update()
         get('comparison').querySelectorAll('input')[i].focus({preventScroll:true})
       }
-      name.textContent=title+' · '+row.people
+      name.textContent=title+' · '+travellers(row,language)
       label.append(check,name)
       list.append(label)
     }
@@ -1422,7 +1423,7 @@ export function createAtlas(){
       const title=formatDate(p.date)+' · '+p.name
       get('tripTitle').textContent=title
       get('tripExpedition').textContent=tour.row?dates(tour.row.years)+' · '+tour.row[language]:''
-      const leader=tour.record?tour.row.people:expeditionLeader(tour.id,p.date),ship=vessel&&vesselName(vessel,language)
+      const leader=tour.record?travellers(tour.row,language):expeditionLeader(tour.id,p.date),ship=vessel&&vesselName(vessel,language)
       get('tripLeader').textContent=ship&&!leader.includes(ship)?ship+' · '+leader:leader
       get('tripText').textContent=p.description
       const shipLink=get('tripShip')

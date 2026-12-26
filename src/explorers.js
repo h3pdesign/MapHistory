@@ -46,7 +46,7 @@ export function explorer(id){
     if(pictures[key]){
       const [,,,en,de]=pictures[key],picture=image(key)
       picture.alt=t(en,de)
-      picture.onload=()=>section.classList.toggle('wide',picture.naturalWidth>picture.naturalHeight*1.1)
+      picture.onload=()=>section.classList.toggle('broad',picture.naturalWidth>picture.naturalHeight*1.1)
       section.prepend(picture)
       section.append(credit(pictures[key],licences))
     }

@@ -26,6 +26,8 @@
 #atlas.tabbed[open].historical:not(.immersive){grid-template-rows:var(--head) minmax(0,1fr) 220px}
 #atlas.tabbed[open].touring:not(.immersive){grid-template-rows:var(--head) minmax(0,1fr) 208px}
 }
+/* An upright iPad has room for the whole text of a stop. */
+@media(min-width:761px) and (min-height:1000px) and (orientation:portrait){#atlas.tabbed[open].touring:not(.immersive){grid-template-rows:var(--head) minmax(0,1fr) 300px}}
 @media(min-width:851px){#battle.tabbed[open]{grid-template-rows:var(--head) minmax(0,1fr) auto}}
 @media(max-width:760px){#questions.tabbed[open]{grid-template-rows:var(--head) auto auto minmax(0,1fr)}}
 .studyHead{padding:12px 14px}
