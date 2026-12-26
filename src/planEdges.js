@@ -112,11 +112,11 @@ export function curved(points,{closed=false,limit=CURVE,free=false,shared,keep}=
 
 // The same for all lines and areas of a plan at once: items with a kind, a certainty, areas and lines, each a flat list
 // of points. straight: the walls run straight from corner to corner. Streets known from surveys, buildings and squares
-// stay as they are.
-export function soften(items,straight=false){
+// stay as they are. plain: so do grounds in many parts, which are measured and thin out at their edges anyway.
+export function soften(items,straight=false,plain=false){
   const shared=new Map(),uses=new Map()
   const each=(kinds,part,how)=>{
-    for(const item of items)if(kinds.includes(item.kind))item[part]=item[part].map(points=>{
+    for(const item of items)if(kinds.includes(item.kind)&&!(plain&&item.kind==='g'&&item.areas.length>4))item[part]=item[part].map(points=>{
       const choice=how(item,points),out=curved(points,choice)
       // A line around a place ends where it starts.
       return part==='lines'&&choice.closed&&out!==points?[...out,out[0],out[1]]:out

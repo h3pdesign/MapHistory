@@ -12,7 +12,8 @@ CC BY 4.0) of Overture Maps release 2026-12-16.0 around each city, about 1.2 GB,
 A measured outline is kept in SOURCES/measured.pkl. Delete it after a change of the rules or of the list.
 
 The older outlines come from the plans in public/plans: the ground (kind g) of each stage before 1950. Stages that the border of the
-plan cuts off are left out. So run this again after a change of the ground in the plan of one of these cities.
+plan cuts off are left out. Where a plan holds the wide country around a city (`wide` in src/plans.js), villages and parks smaller than
+a tenth of the city or more than 3 km away are left out. So run this again after a change of the ground in the plan of one of these cities.
 
 public/outlines/map.json          all cities, in steps of about 350 metres
 public/outlines/LON_LAT.json      ten by ten degrees, in steps of about 60 metres
@@ -149,6 +150,7 @@ def ground(id):
     """The stages of a plan before 1950 as [first year, last year, area]. A year in which its border cuts the ground has none."""
     data=json.load(open(root/f'public/plans/{id}.json'));unit=data.get('unit',1e6)
     row=re.search(r"\{id:'"+id+r"'.*?\bbox:\[(.*?)\],span:\[.*?,(.*?)\]",(root/'src/plans.js').read_text())
+    wide='wide:true' in row[0]
     (w,s,e,n),end=map(float,row[1].split(',')),int(row[2])
     pieces=[]
     for kind,rank,first,last,*_,areas,lines in [r[:12] for r in data['items']]:
@@ -170,7 +172,10 @@ def ground(id):
         if before[1]-before[0]<1 and stage[0]-before[1]<=2:stage[0]=before[0];before[2]=None
     # The last outline stays until the measured one follows, unless the plan ends earlier.
     if found and end>=1950:found[-1][1]=SINCE-1
-    return [f for f in found if f[2] is not None]
+    def town(area):
+        parts=getattr(area,'geoms',[area]);main=max(parts,key=lambda p:p.area);least=main.area/10
+        return unary_union([Polygon(p.exterior,[r for r in p.interiors if Polygon(r).area>=least]) for p in parts if p.area>=least and p.distance(main)<.03])
+    return [[first,last,town(area) if wide else area] for first,last,area in found if area is not None]
 
 def rings(area,unit,tolerance):
     """The outlines in steps of 1/unit degree. The width of a degree of longitude does not matter at this scale."""

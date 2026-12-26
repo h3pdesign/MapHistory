@@ -39,4 +39,5 @@ test('a city gets a paler ground and a clearer edge as it grows on the screen, t
   assert.equal(left(1000,true),1)
   assert.equal(left(2600,true),0)
   assert.equal(left(2600,false),1)
+  assert.equal(left(1300,false,true),0)
 })
