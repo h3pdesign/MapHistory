@@ -257,7 +257,7 @@ g|9|-3500||~|-||poly:32.7777,25.0984 32.7800,25.0988 32.7812,25.0980 32.7808,25.
 t|0|-3100||?|Temple of Horus, find place of the Narmer Palette|Horus-Tempel, Fundort der Narmer-Palette|rect:32.7783,25.0968,48,30,45
 f|0|-2680||?|Enclosure of Khasekhemwy, the “Fort”|Umfassung des Chasechemui, das „Fort“|court:32.7722,25.0925,74,65,40,5
 @Gebel el-Silsila|Gebel es-Silsila|32.9320,24.6410,8000|u
-t|0|-1310||?|Rock temple of Horemheb|Felstempel des Haremhab|rect:32.9300,24.6428,21,12,95
+t|0|-1310||?|Rock temple of Horemheb|Felstempel des Haremhab|rect:32.9285,24.6428,21,12,95
 x|0|-1550||~|Sandstone quarries|Sandsteinbrüche|rect:32.9346,24.6440,350,60,10+rect:32.9335,24.6395,250,50,15
 
 @Kalabsha|Kalabscha|32.8670,23.5540,18000|n
