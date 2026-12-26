@@ -192,6 +192,7 @@ export function createZeppelins(leave){
       if(!ready){ready=true;for(const c of p.captions.slice(1)){const i=make('i');i.style.left=`calc(8px + (100% - 16px) * ${c.start/p.total})`;marks.append(i)}}
       if(!play.matches(`[data-going="${going}"]`)){play.dataset.going=going;play.replaceChildren(icon(going?Pause:Play));play.title=going?t('Pause','Anhalten'):t('Play','Abspielen');play.setAttribute('aria-label',play.title)}
       if(document.activeElement!==range||going)range.value=time/p.total*1000
+      range.style.setProperty('--pct',time/p.total*100+'%')
       far.textContent=t(`${number(Math.round(p.along(time)/p.long*f.km))} of ${number(f.km)} km`,`${number(Math.round(p.along(time)/p.long*f.km))} von ${number(f.km)} km`)
       const now=p.captions.findLast(c=>time>=c.start)
       if(now===shown)return
