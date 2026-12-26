@@ -9,7 +9,10 @@ export const gunSound={
   /** Has to be called from the press of a button, or the browser stays silent. */
   ready(){
     if(!this.on)return false
-    if(!audio){const Audio=globalThis.AudioContext||globalThis.webkitAudioContext;if(!Audio)return false;audio=new Audio();wire(audio)}
+    if(!audio){const Audio=globalThis.AudioContext||globalThis.webkitAudioContext;if(!Audio)return false;audio=new Audio();wire(audio)
+      // Battles stand still while the page is hidden, so the sea and the last shots stop with them.
+      document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.suspend();else audio.resume()})
+    }
     if(audio.state!=='running')audio.resume()
     // As loud as the music is set, for the page has one volume.
     master.gain.cancelScheduledValues(audio.currentTime);master.gain.setValueAtTime(Math.sqrt(music.volume)*.55,audio.currentTime)
