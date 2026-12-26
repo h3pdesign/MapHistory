@@ -28,3 +28,12 @@ test('the orders of the start page have their year and the picture of today’s 
   for(const [key,year] of startOrders)assert.equal(orders[ways.findIndex(way=>way[0]===key)][3],year,key)
   for(const [key,svg] of await figures())assert.equal(await read('start/orders/'+key+'.svg'),svg,key)
 })
+test('the flights on the start page exist',async()=>{
+  const source=await readFile(new URL('./start.js',import.meta.url),'utf8'),{missions}=JSON.parse(await readFile(new URL('../public/moon/missions.json',import.meta.url)))
+  const rows=[...source.match(/const missions=\[([^]*?)\n(?:const|\/\/)/)[1].matchAll(/\['(\w+)','([^']+)',(\d+)\]/g)]
+  assert.ok(rows.length>9)
+  for(const [,id,name,year] of rows){
+    const m=missions.find(m=>m.id===id)
+    assert.ok(m?.pic&&m.n[0]===name&&m.a.startsWith(year),id)
+  }
+})
