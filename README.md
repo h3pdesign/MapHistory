@@ -25,6 +25,7 @@ MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joi
 <p><strong>History of the World.</strong> More than 9,000 events and journeys from the Ice Age to today, each with its source, on one timeline and more than 40 drawn maps. <a href="https://h3pdesign.github.io/MapHistory/#genealogy">Family trees</a> join the kings and queens of Europe and lead to their events.</p>
 <p><strong>Art and music.</strong> 227 <a href="https://h3pdesign.github.io/MapHistory/#art">paintings, sculptures and buildings</a> with their artists, from ancient Greece to 1860, and 72 <a href="https://h3pdesign.github.io/MapHistory/#music">musicians</a> to 1870, each with a picture, a short text and the place on the map. <a href="docs/art-and-music.md">Sources and format</a>.</p>
 <p><strong>Ships register.</strong> The <a href="https://h3pdesign.github.io/MapHistory/#ships">ships of the voyages and sea battles</a> as coloured 3D models on a stand, with facts, stories and sources. <a href="docs/ships.md">Sources and format</a>.</p>
+<p><strong>The Moon.</strong> <a href="https://h3pdesign.github.io/MapHistory/#moon">Every landing on the Moon</a> from Luna 2 to Artemis II, the first satellites and the Mercury flights, on a globe of the Moon, at the landing sites and as flights in 3D. <a href="docs/moon.md">Sources and limits</a>.</p>
 </td>
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#history?area=R"><img src="docs/images/rome.webp" alt="Plan of ancient Rome with its walls, forums and baths"></a>
@@ -120,6 +121,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Discovering the World](docs/expeditions.md) | The expedition archive, its charts, and the voyages of Cook and Forster |
 | [Battles](docs/battles.md) | Plans, terrain, sources, and how to add a battle |
 | [Ships register](docs/ships.md) | Models, facts and stories of all ships, and how to add one |
+| [The Moon](docs/moon.md) | Flights, landing sites, pictures and heights, and how to add a mission |
 | [Regional maps](docs/regional-maps.md) | Using the terrain viewer, archaeological records, import, export, and sheet sources |
 | [Research](docs/research.md) | Study regions, data, methods and research questions |
 | [Apps for Apple devices](docs/apps.md) | Building, features and controls |
