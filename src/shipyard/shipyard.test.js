@@ -10,7 +10,8 @@ const ships={victory:{deck:[186,.5],breadth:[50.5,1],plan:[50.5,1.5],hold:[21.5,
   fram:{length:[128,.5],water:[119,1],breadth:[36,1],nest:[100,1]},
   bounty:{deck:[84.5,.5],breadth:[24.25,1],plan:[24.25,2],hold:[11.33,2.5]},constitution:{deck:[174.875,.5],breadth:[43.5,1],mast:[172,1.5]},
   vasa:{length:[47.7,1],breadth:[11.7,1],stern:[19.3,2],mast:[52.4,.5]},
-  beagle:{deck:[90,.6],breadth:[24,.5],hold:[11,2]}}
+  beagle:{deck:[90,.6],breadth:[24,.5],hold:[11,2]},
+  jylland:{deck:[204.33,.5],breadth:[42,3.5],truck:[172.06,1],over:[302.7,1]}}
 for(const [id,sizes] of Object.entries(ships)){
   const {ship,enlarged}=await import(`./${id}/ship.js`),plan=await import(`./${id}/plan.js`),texts=await import(`./${id}/texts.js`),every=everySheet(ship,enlarged)
   test(`${id}: the drawings have the dimensions written on the plans`,()=>{
