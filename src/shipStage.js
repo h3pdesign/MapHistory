@@ -133,7 +133,7 @@ function modelOfSpec(spec,{scene,light}){
   }flags.end()
   const masts=Math.max(...p.masts.map(m=>m[1]),p.height||0),out=!steel&&!p.oars?.2:steel?.03:.08
   const box=new T.Box3(new T.Vector3(-p.length*.54,-2,-p.beam*.6),new T.Vector3(p.length*(.5+out),Math.max(masts,p.length*.12)*1.03,p.beam*.6))
-  return {length:p.length,beam:p.beam,wide:p.oars?p.beam*2.9:0,box,flags,casters:()=>[...yard.casters(),...steel?steel.casters():[]],update(view){yard.view.value.copy(view)},shadow(view){yard.shadowView.value.copy(view)},dispose(){yard.dispose();steel&&steel.dispose();flags.dispose()}}
+  return {length:p.length,beam:p.beam,keel:p.keel,wide:p.oars?p.beam*2.9:0,box,flags,casters:()=>[...yard.casters(),...steel?steel.casters():[]],update(view){yard.view.value.copy(view)},shadow(view){yard.shadowView.value.copy(view)},dispose(){yard.dispose();steel&&steel.dispose();flags.dispose()}}
 }
 /**
  * Shows a model. spec: {model:'voyage',name}, {model:'liner',size,form} or {model:'battle',kind,look,hull,nation,flag,jack,own}, where own are
@@ -149,7 +149,7 @@ export function shipStage(host,spec,{title='',sub='',still=false,label=''}={}){
   const scene=new T.Scene(),light=seaLight({wind:252,swell:250,sky:[[0,36,142,.18,.28,0]]}),u=light.uniforms;light.at(0);u.uHaze.value=0
   const ship=modelOfSpec(spec,{scene,light}),{length:L,beam:B,box}=ship
   // The stand
-  const from=Math.min(box.min.x,-L/2)-L*.07,to=Math.max(box.max.x,L/2)+L*.05,mid=(from+to)/2,long=to-from,wide=Math.max(B*1.75,L*.2,(ship.wide||0)*1.04),sea=L*.016,high=L*.062,lip=L*.012
+  const from=Math.min(box.min.x,-L/2)-L*.07,to=Math.max(box.max.x,L/2)+L*.05,mid=(from+to)/2,long=to-from,wide=Math.max(B*1.75,L*.2,(ship.wide||0)*1.04),sea=L*.016,high=Math.max(L*.062,(ship.keel||0)*1.03-sea),lip=L*.012
   const kit=modelKit(),step=(l,w,y0,y1)=>kit.box(mid,y0,0,l,y1-y0,w,{cut:lip*.5})
   kit.using({kind:WOOD,colour:tint('#4a2817')},()=>{step(long+lip*3,wide+lip*3,-sea-high*.14,-sea);step(long+lip*1.6,wide+lip*1.6,-sea-high*.8,-sea-high*.14);step(long+lip*3.4,wide+lip*3.4,-sea-high,-sea-high*.8)})
   kit.using({kind:METAL,colour:tint('#b98f38')},()=>{for(const s of [1,-1]){kit.spar([mid-long/2-lip,-sea+lip*.05,s*(wide/2+lip*.8)],[mid+long/2+lip,-sea+lip*.05,s*(wide/2+lip*.8)],lip*.09);kit.spar([mid+s*(long/2+lip*.8),-sea+lip*.05,-wide/2-lip],[mid+s*(long/2+lip*.8),-sea+lip*.05,wide/2+lip],lip*.09)}})
