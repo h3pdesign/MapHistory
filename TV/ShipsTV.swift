@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The register of ships, vehicles and armies: a wall of all models, and a page for each with her model on a stand.
+/// The register of ships, aircraft and armies: a wall of all models, and a page for each with her model on a stand.
 struct ShipsTV: View {
     let start:ShipStart
     @State private var wall=ShipWall()
@@ -29,7 +29,7 @@ struct ShipsTV: View {
     private var overview:some View {
         VStack(alignment:.leading,spacing:18) {
             HStack(alignment:.firstTextBaseline,spacing:24) {
-                Text(tr("Ships, vehicles and armies","Schiffe, Fahrzeuge und Armeen")).font(.story(42)).lineLimit(1).fixedSize()
+                Text(tr("Ships, aircraft and armies","Schiffe, Flugzeuge und Armeen")).font(.story(42)).lineLimit(1).fixedSize()
                 Text(tr("\(tr.number(wall.found.count)) models","\(tr.number(wall.found.count)) Modelle")).font(.small).foregroundStyle(Color.quiet).monospacedDigit()
                 Spacer(minLength:0)
                 Button(tr("Everything","Alles")) {wall.part=""}.buttonStyle(.tv(on:wall.part.isEmpty)).accessibilityIdentifier("part all")
@@ -39,7 +39,7 @@ struct ShipsTV: View {
                 MusicButton(tr:tr)
             }.focusSection()
             HStack(spacing:14) {
-                SearchField(prompt:tr("Ship, tank, unit, battle","Schiff, Panzer, Einheit"),text:$wall.query).frame(width:370)
+                SearchField(prompt:tr("Ship, aircraft, tank, unit","Schiff, Flugzeug, Panzer"),text:$wall.query).frame(width:370)
                 Choice(title:tr("Type","Typ"),value:$wall.kind,options:[("",tr("All types","Alle Typen"))]+(ShipData.shared?.kinds ?? []).filter { wall.kinds?.contains($0.id) != false }.map { ($0.id,tr($0.name)) }).frame(width:330)
                 Choice(title:tr("Country","Land"),value:$wall.country,options:[("",tr("All countries","Alle Länder"))]+(ShipData.shared?.countries ?? []).map { ($0.id,tr($0.name)) }.sorted { $0.1.localizedCompare($1.1) == .orderedAscending }).frame(width:330)
                 Choice(title:tr("Theme","Thema"),value:$wall.theme,options:[("",tr("All themes","Alle Themen"))]+Self.themes.map { ($0.id,tr($0.name)) }.sorted { $0.1.localizedCompare($1.1) == .orderedAscending }).frame(width:330)

@@ -225,7 +225,7 @@ export function createAtlas(){
   const alpha=get('oldAlpha'),old=get('oldSheet')
   el.querySelector('.sheetControl').prepend(tonePicker().label)
   onTone(()=>draw())
-  let paint,preview,pinned=false,blend=0
+  let keyWidth=0,paint,preview,pinned=false,blend=0
   function sheet(){
     get('tiltValue').textContent=angle.value+'°'
     angle.style.setProperty('--pct',Number(angle.value)/55*100+'%')
@@ -488,6 +488,7 @@ export function createAtlas(){
   })
   function modeLabels(){
     screenLabel()
+    keyWidth=0
     get('routeKey').textContent=language==='de'?'━━ See   ┅┅ Land / Eis   ··· Hafen / Luft   ┅· Fluss':'━━ Sea   ┅┅ Land / ice   ··· Port / air   ┅· River'
     get('atlasTitle').textContent=historical?(language==='de'?'Weltgeschichte':'History of the World'):'Discovering the World'
     get('switchAtlas').replaceChildren(historical?'Discovering the World':language==='de'?'Weltgeschichte':'History of the World',createElement(ArrowRight))
@@ -858,6 +859,7 @@ export function createAtlas(){
     // Reserve room for controls and fit each label around earlier place names.
     const boxes=[[w-66,h-180,w,h],[0,h-31,w,h],...moored]
     boxes.push([0,0,83,98])
+    if(!key.hidden)boxes.push([0,h-76,keyWidth||=key.offsetWidth+16,h])
     let beside=[]
     if(!tour)boxes.push([w-340,0,w,100])
     else if(!pin.hidden){
@@ -1277,6 +1279,7 @@ export function createAtlas(){
       active=null
       update()
       if(historical){get('atlasLoading').hidden=true;draw();return}
+      journeyMusic()
       overview()
       if(!area&&rows.length<12){
         ;[lon,lat]=point(stops[0])
@@ -1295,7 +1298,7 @@ export function createAtlas(){
     const {rows,records,features,legend,excluded,area}=comparison
     const box=get('comparison'),reset=document.createElement('button')
     reset.textContent=language==='de'?'← Cook und Forster':'← Cook and Forster'
-    reset.onclick=()=>{leaving();comparison=null;active=null;update();overview()}
+    reset.onclick=()=>{leaving();comparison=null;active=null;journeyMusic();update();overview()}
     const heading=document.createElement('strong')
     heading.textContent=(area?area[language==='de'?1:0]+' · ':'')+(rows.length-excluded.size)+' / '+rows.length
     const list=document.createElement('div')
@@ -1455,9 +1458,12 @@ export function createAtlas(){
       for(const row of queue)choice.add(new Option(dates(row.years)+' · '+row[language],row.id))
     }else for(const [id,title] of Object.entries(tourNames))choice.add(new Option(tr(title),id))
   }
-  // The first journeys of the atlas are those of James Cook and Georg Forster.
-  function journeyMusic(year,kind){
-    setScene({area:kind==='polar'?'a':'x',years:year?[year,year]:[1768,1790]})
+  // The music of the journey that plays, or of those on the map. The first ones of the atlas are those of James Cook and Georg Forster.
+  function journeyMusic(){
+    const rows=tour?[tour.row].filter(Boolean):comparison?.rows
+    if(!rows?.length)return setScene({area:'x',years:[1768,1790],first:'grenadiers'})
+    const years=rows.map(row=>row.year)
+    setScene({area:rows.every(row=>row.kind==='polar')?'a':'x',years:[Math.min(...years),Math.max(...years)],places:rows.flatMap(row=>row.terms.split(/[^\p{L}]+/u))})
   }
   function startTrip(id,initial,row=null,record=null){
     request++
@@ -1470,7 +1476,7 @@ export function createAtlas(){
     hideEntry()
     vessel=null
     tour={id,row,record,ink:['polar','air'].includes(row?.kind)?'#006094':row?.kind==='land'?'#8f3c7c':'#bd480e'}
-    journeyMusic(row?.year,row?.kind)
+    journeyMusic()
     if(record)showArchiveRoute()
     else isolate([id])
     tour.at=voyageTrack(lines[0],stops)
@@ -1510,8 +1516,8 @@ export function createAtlas(){
     queue=[]
     if(!tour)return
     pauseTrip()
-    if(!historical)journeyMusic()
     tour=null
+    if(!historical)journeyMusic()
     el.classList.remove('touring')
     player.hidden=pin.hidden=true
     get('tripStart').hidden=false
@@ -1812,7 +1818,7 @@ export function createAtlas(){
       if(routes){
         await showRoutes(routes.rows,routes.area)
         if(comparison?.rows===routes.rows){comparison.excluded=routes.excluded;update()}
-      }else if(comparison){endTrip();comparison=null;update()}
+      }else if(comparison){endTrip();comparison=null;journeyMusic();update()}
       if(!historical){
         endTrip()
         if(!routes){
