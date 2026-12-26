@@ -316,10 +316,11 @@ struct Section: Identifiable {
                     Entry(title:["Leonardo da Vinci","Leonardo da Vinci"],route:.art(.init(person:"leonardo"))),Entry(title:["Works on the map","Werke auf der Karte"],route:.history(area:ArtData.mark))])
     }
     private static var register:Section {
-        Section(id:"register",title:["Ships, vehicles and armies","Schiffe, Fahrzeuge und Armeen"],
-                text:["Thousands of ships, 30 tanks, 56 cannons since 1288 and 62 units of soldiers, each a model to turn, with facts and sources.","Tausende Schiffe, 30 Panzer, 56 Kanonen seit 1288 und 62 Einheiten von Soldaten, alle als Modelle zum Drehen, mit Fakten und Quellen."],
+        Section(id:"register",title:["Ships, aircraft and armies","Schiffe, Flugzeuge und Armeen"],
+                text:["Thousands of ships, 67 aircraft, 20 airships, 52 tanks, 56 cannons since 1288 and 62 units of soldiers, each a model to turn, with facts and sources.","Tausende Schiffe, 67 Flugzeuge, 20 Luftschiffe, 52 Panzer, 56 Kanonen seit 1288 und 62 Einheiten von Soldaten, alle als Modelle zum Drehen, mit Fakten und Quellen."],
                 route:.ships(.init()),entries:[
                     Entry(title:["Whole register","Ganzes Register"],route:.ships(.init())),Entry(title:["Ships","Schiffe"],route:.ships(.init(part:"ships"))),
+                    Entry(title:["Aircraft","Flugzeuge"],route:.ships(.init(part:"planes"))),Entry(title:["Airships","Luftschiffe"],route:.ships(.init(part:"airships"))),
                     Entry(title:["Tanks","Panzer"],route:.ships(.init(kind:"tank"))),Entry(title:["Cannons","Kanonen"],route:.ships(.init(kind:"cannon"))),
                     Entry(title:["Greeks","Griechen"],route:.ships(.init(kind:"greek"))),Entry(title:["Romans","Römer"],route:.ships(.init(kind:"roman"))),
                     Entry(title:["All soldiers","Alle Soldaten"],route:.ships(.init(part:"units"))),Entry(title:["All models of the atlas","Alle Modelle des Atlas"],route:.models(.init()))]

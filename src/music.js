@@ -6,12 +6,13 @@
 //   general  true for a piece that also suits Europe and the whole world in its years
 //   nations  for a sea battle, the piece plays only where one of these names stands among the two sides
 //   alone    true where the pieces of these nations do not mix with music of other countries
+//   places   on an expedition, the piece plays only where the journey names one of these places
 //   gain     below 1 for a file that is louder than the others
 import pieces from './pieces.json' with {type:'json'}
 import {fetch} from './files.js'
 
-/** Pieces for a region and its visible years, the best first. A battle can name its own piece. A sea battle tells who fights, and their music comes first. */
-export function choosePieces({area='A',years:[lo,hi],first,sides}){
+/** Pieces for a region and its visible years, the best first. A battle can name its own piece. A sea battle tells who fights, an expedition the words of its places, and their music comes first. */
+export function choosePieces({area='A',years:[lo,hi],first,sides,places=[]}){
   const shared=({span:[a,b]})=>Math.min(b,hi)-Math.max(a,lo)
   // A piece fits well when its years and the visible ones cover much of each other.
   const fit=p=>(shared(p)+1)/(Math.max(p.span[1],hi)-Math.min(p.span[0],lo)+1)
@@ -21,6 +22,10 @@ export function choosePieces({area='A',years:[lo,hi],first,sides}){
     const theirs=own.filter(p=>p.nations?.some(name=>sides.includes(name)))
     own=theirs.some(p=>p.alone)?theirs.filter(p=>p.alone):[...theirs,...own.filter(p=>!p.nations)]
   }else if(area==='n')own=own.filter(p=>!p.alone)
+  if(area==='x'){
+    const there=own.filter(p=>p.places?.some(name=>places.includes(name)))
+    own=[...there,...own.filter(p=>!p.places)]
+  }
   if(own.length)return own
   const wide=best(pieces.filter(p=>p.general))
   return wide.length?wide:pieces.filter(p=>p.id==='modern')
@@ -32,9 +37,9 @@ const keep=(key,value)=>{try{localStorage.setItem('maphistory.'+key,value)}catch
 export const music={on:false,piece:null,failed:false,volume:.4,adjustable:true}
 // Without sound. A phone that plays it with the click also allows the music that arrives later.
 const silence='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='
-// The pieces heard so far, so that one sea battle after another begins with another piece.
+// The pieces heard so far, so that one sea battle or expedition after another begins with another piece.
 const heard=[]
-const opening=()=>scene.sides?[...list].sort((a,b)=>heard.lastIndexOf(a.id)-heard.lastIndexOf(b.id))[0]:list[0]
+const opening=()=>scene.sides||scene.area==='x'?[...list].sort((a,b)=>heard.lastIndexOf(a.id)-heard.lastIndexOf(b.id))[0]:list[0]
 let song,loaded=null,list=[],scene={area:'A',years:[1919,2026]},timer,fading,turn=0,address,waiting=false
 const tell=()=>{for(const fn of listeners)fn()}
 

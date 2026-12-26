@@ -2,7 +2,7 @@
 
 The **Music** button stands at the top of every view. The first click starts the music and shows the title, its origin, the next piece and the volume. Music is off by default. A visitor who turned it on hears it again on the next visit, after the first click on the page.
 
-The music follows the region and the visible years in **History of the World**, the departure year of a journey and the current battle. A piece that still fits goes on, so the timeline can move without a new start. **Next piece** goes through all pieces that fit.
+The music follows the region and the visible years in **History of the World**, the departure year and places of a journey and the current battle. A piece that still fits goes on, so the timeline can move without a new start. **Next piece** goes through all pieces that fit.
 
 ## Three kinds of pieces
 
@@ -105,6 +105,28 @@ The music follows the region and the visible years in **History of the World**, 
 | Medley of sea songs | 1838 to 1945 | Recording | Songs of the 19th century, among them Sailing and A Life on the Ocean Wave. Victor Mixed Chorus, 1913. Library of Congress. [Source](https://www.loc.gov/item/jukebox-133664/) |
 | Jack Tar March | 1890 to 1945 | Recording | John Philip Sousa, 1903, with the Sailor’s Hornpipe in it. Sousa’s Band, 1905. Library of Congress. [Source](https://www.loc.gov/item/jukebox-117899/) |
 | Japanese naval march | 1890 to 1922 | Recording | The disc names no composer. Victor Military Band, 1923. Library of Congress. [Source](https://www.loc.gov/item/jukebox-67552/) |
+| Caravan | 600 BCE to 1900 | New piece | New piece for this atlas in the manner of the period, played by computer. |
+| Chavalcando con un giovine | 1250 to 1500 | Old notes | Song for two voices about a ride with a young man, by the Italian Piero, 14th century. Played by computer from the notes. |
+| Night watch | 1400 to 2026 | New piece | New piece for this atlas in the manner of the period, played by computer. |
+| Allor che ignuda | 1480 to 1640 | Old notes | Vicente Lusitano from Portugal, 16th century. Played by computer from the notes. |
+| Anima mia, perdona | 1580 to 1700 | Old notes | Claudio Monteverdi, from the fourth book of madrigals, 1603, here for strings. Played by computer from the notes. |
+| A Spanish March | 1650 to 1830 | Old notes | From Aird’s Airs, Glasgow, late 18th century. Transcribed by Jack Campin. Played by computer from the notes. [Source](http://www.campin.me.uk/) |
+| Russian March | 1700 to 1850 | Old notes | From Aird’s Airs, Glasgow, late 18th century. Transcribed by Jack Campin. Played by computer from the notes. [Source](http://www.campin.me.uk/) |
+| Minuet in C | 1760 to 1830 | Old notes | Joseph Haydn, string quartet opus 74 no. 1, third movement, 1793. Played by computer from the notes. |
+| The Girl I Left Behind Me | 1750 to 1918 | Old notes | Traditional tune of farewell for soldiers and sailors, from Ryan’s Mammoth Collection, 1883. Played by computer from the notes. |
+| The Rambling Sailor | 1750 to 2026 | Old notes | Irish reel from the collection of Francis O’Neill, 1907. Played by computer from the notes. |
+| The Ships Are Sailing | 1780 to 2026 | Old notes | Reel from Ryan’s Mammoth Collection, 1883. Played by computer from the notes. |
+| Concertino for clarinet | 1805 to 1880 | Old notes | Carl Maria von Weber, opus 26, 1811, here with piano. Played by computer from the notes. |
+| Off to California | 1840 to 2026 | Old notes | Hornpipe from the collection of Francis O’Neill, 1907. Played by computer from the notes. |
+| Aloha ʻOe | 1878 to 2026 | Old notes | Song of farewell by Liliʻuokalani, later Queen of Hawaii, 1878. Played by computer from the notes. |
+| Sledges on the ice | 1800 to 2026 | New piece | New piece for this atlas, played by computer. |
+| Longship | 750 to 1200 | New piece | New piece for this atlas, played by computer. No melody of the time survives, only the instruments and scales follow the period. |
+| From cape to cape | 3000 BCE to 600 | New piece | New piece for this atlas, played by computer. No melody of the time survives, only the instruments and scales follow the period. |
+| Horizon | 1919 to 2026 | New piece | New piece for this atlas, played by computer. |
+
+## Discovering the World
+
+The region letter `x` stands for all journeys except the polar ones, which use `a`. A piece without `places` suits every journey of its years. A piece with `places` plays only where the texts or stops of the journey name one of these places, and then it comes first: Chinese music on the way to Beijing, Russian music from Saint Petersburg. The names are written without accents, as in the search of the journeys. Each journey begins with a piece that was not heard yet or longest ago. Without a chosen journey the view starts with The British Grenadiers, for the voyages of James Cook.
 
 ## Sea battles
 
@@ -112,4 +134,4 @@ The region letter `n` stands for sea battles and the naval theme. `nations` in a
 
 ## Adding a piece
 
-Add it to `src/pieces.json` and to `scripts/music.py`, then run `python3 scripts/music.py FOLDER ID`. `areas` holds the letters of the regions from `src/maps`, x for journeys and w for the battles of Napoleon. `general` marks pieces that suit every region of Europe and the whole world. `npm test` checks the files and that every region has music.
+Add it to `src/pieces.json` and to `scripts/music.py`, then run `python3 scripts/music.py FOLDER ID`. `areas` holds the letters of the regions from `src/maps`, x for journeys, a for polar journeys and w for the battles of Napoleon. `general` marks pieces that suit every region of Europe and the whole world. `npm test` checks the files and that every region has music.

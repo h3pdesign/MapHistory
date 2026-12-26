@@ -1,6 +1,6 @@
 # Ships in the register
 
-The register [Ships, vehicles and armies](https://h3pdesign.github.io/MapHistory/#ships) also holds [tanks, guns and soldiers](armies.md). It shows every ship of the expeditions, the sea battles, the hunt for the Bismarck, and the famous ocean liners, as a coloured model on a stand. A page per ship gives its facts, its story, its voyages and battles, its sources and a note on how sure the look is. Links: `#ships?ship=victory-1795` for one ship, `#ships?period=discovery&type=sail&country=spain&stories&q=columbus` for a filtered wall, `#ships?special=<id>` for a special.
+The register [Ships, aircraft and armies](https://h3pdesign.github.io/MapHistory/#ships) also holds [aircraft and airships](#aircraft-and-airships) and [tanks, guns and soldiers](armies.md). It shows every ship of the expeditions, the sea battles, the hunt for the Bismarck, and the famous ocean liners, as a coloured model on a stand. A page per ship gives its facts, its story, its voyages and battles, its sources and a note on how sure the look is. Links: `#ships?ship=victory-1795` for one ship, `#ships?period=discovery&type=sail&country=spain&stories&q=columbus` for a filtered wall, `#ships?special=<id>` for a special.
 
 The wall shows the ships in groups with one row of the best known ones each. `order` in the link chooses the order: `kind` (the usual one), `country`, `period`, `year`, `name` or `length`. Without a filter for one type or country, the first three show groups. Ships without a known length stand last in the order by length.
 
@@ -12,6 +12,15 @@ The wall shows the ships in groups with one row of the best known ones each. `or
 - `node scripts/model-pictures.mjs` draws the pictures no other gallery has, into `public/models`.
 - The year of an aircraft of the sea battles is that of its battle, the year of a rocket or spacecraft that of its first flight in this atlas.
 - The machines are drawings, not models in 3D. Three landers without a model of their own share one, and its tile says so.
+
+## Aircraft and airships
+
+`#ships?part=planes` shows 67 aircraft, `#ships?part=airships` 20 airships. [airRegister.js](../src/airRegister.js) gathers them, so a new one of these themes appears by itself. Only its country may be missing there; `src/land/register.test.js` says so. The address of one is `#ships?ship=air-` and its id, such as `#ships?ship=air-spirit`.
+
+- Texts, figures and sources are those of [early aviation](aviation.md), the [bombing of Germany](historical-maps.md#bombing-of-germany) and the [Zeppelins](zeppelins.md).
+- The 15 aircraft of the sea battles have theirs in [navalPlaneData.js](../src/navalPlaneData.js), mostly after History of War. They are the small models of the battles, with fewer details than the others. Figures of the Avenger's size and speed were not found there and are left out, as are some of the early Zero.
+- The first years of the Bf 109 G, Ju 88 and He 111 and that of the A6M5 are general knowledge.
+- Well-known aircraft without a model yet: the fighters of the First World War, the Spitfire, the Hurricane, the Ju 87 and the aircraft of the Soviet Union.
 
 ## Contents and limits
 
