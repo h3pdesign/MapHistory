@@ -86,6 +86,14 @@
 .feature li strong{margin-top:7px}
 .feature li small{font-size:12px;font-weight:450;color:#bcae9a}
 #start .feature a:focus-visible{outline-color:#e9b45f}
+.sectionCards .moon{background:#0b1019;border-color:light-dark(#0b1019,#2c3647);color:#e6ebf3}
+.moon .cover{background:#05070c}
+.moon .cover span{background:linear-gradient(#05070c00,#05070cd9);color:#cfd7e3}
+.moon p{color:#bcc6d4}
+.moon nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13.5px}
+#start .moon nav a{color:#e6ebf3}
+.moon ul{scrollbar-color:#48556b transparent}
+.moon li small{color:#a3afbf}
 /* Small cards, three or four in a row. One or two of them lie flat with the picture at the side. */
 .cards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:20px}
 .cards .cover{height:130px}
