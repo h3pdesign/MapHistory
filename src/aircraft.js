@@ -19,6 +19,8 @@ const planes={
   judy:{L:10.2,look:green,body:[[0,.12,.12,2],[.4,.48,.55,2],[1.8,.55,.68,2],[3.4,.52,.85,2.05],[6.4,.4,.65,2.15],[10.2,.05,.16,2.3]],wing:[2.7,2.7,1.2,11.5,1.55,.6],tail:[8.5,1.5,.8,4.3,2.35],fin:[8.2,1.9,.9,3.7],glass:[3,6.6,.38,3.3],bomb:[3.3,1.05,.2,1.6]},
   b26:{L:17.8,look:{top:[.12,.14,.09],under:[.42,.43,.42],mark:'star'},pods:3,body:[[0,.3,.3,2.4],[.5,.75,.8,2.4],[2.5,1,1.1,2.5],[7,1.05,1.15,2.5],[11.5,.8,.95,2.6],[15.5,.45,.6,2.75],[17.8,.1,.25,2.8]],wing:[5.4,3.7,1.8,19.8,3,.2],tail:[14.8,2,1.1,7.6,3],fin:[14.2,2.8,1.4,6],glass:[3,5,.7,4.1],torpedo:[4.5,.9]},
   seafox:{L:10.8,look:{top:[.3,.31,.3],under:[.42,.43,.42],mark:'roundel'},floats:1,body:[[0,.15,.15,3.2],[.4,.45,.5,3.2],[2,.5,.7,3.2],[4,.5,.75,3.2],[7,.32,.5,3.25],[10.8,.05,.16,3.4]],wing:[2,1.9,1.7,12.2,2.8,.25],upper:[1.5,1.9,1.7,12.2,4.9,.25],tail:[9,1.5,1,4,3.5],fin:[8.9,1.8,1,4.9],glass:[4.4,6,.4,4.2]},
+  jake:{L:11.3,look:green,floats:1,body:[[0,.2,.2,3.1],[.3,.66,.66,3.1],[1.5,.7,.72,3.1],[3,.55,.78,3.15],[6.5,.4,.62,3.2],[11,.05,.2,3.4]],wing:[2.5,2.5,1.9,14.5,2.75,.35],tail:[9,1.6,1.1,4.6,3.6],fin:[8.7,2,1.2,4.9],glass:[2.8,6.4,.42,4.35]},
+  ar196:{L:11,look:{top:[.13,.16,.13],side:[.16,.2,.2],under:[.36,.42,.45],mark:'cross'},floats:1,body:[[0,.2,.2,3.1],[.3,.66,.66,3.1],[1.5,.7,.72,3.1],[3,.55,.78,3.15],[6.5,.4,.62,3.2],[11,.05,.2,3.4]],wing:[2.5,2.5,1.9,12.4,2.75,.35],tail:[9,1.6,1.1,4.6,3.6],fin:[8.7,2,1.2,4.9],glass:[2.8,6.4,.42,4.35]},
   bomb:{L:2,arm:1},torpedo:{L:5.5,arm:1}
 }
 export const isPlane=kind=>kind in planes
@@ -78,6 +80,7 @@ export function buildPlane(name,detail){
   const blue=[.02,.035,.1],red=[.5,.03,.025]
   const sign=(x,y,z,r,flat,s,lift)=>{
     if(mark==='sun')return disc(x,y,z,r,flat,s,red,lift)
+    if(mark==='cross'){for(const [k,colour] of [[1,[.8,.8,.78]],[.72,[.02,.02,.02]]])for(const turned of [0,1]){const a=turned?r*k:r*.36*k,b=turned?r*.36*k:r*k,q=lift+(k<1?.02:0),at=(i,j)=>flat?[x+i*a,y+s*q+slope*j*b,z+j*b]:[x+i*a,y+j*b,z+s*q];face([at(-1,-1),at(1,-1),at(1,1),at(-1,1)],colour,flat?[x,y-s*9,z]:[x,y,z-s*9])}return}
     if(mark==='roundel'){disc(x,y,z,r,flat,s,blue,lift);disc(x,y,z,r*.42,flat,s,red,lift+.02);return}
     if(mark==='bar')bar(x,y,z,r,flat,s,lift-.01)
     disc(x,y,z,r,flat,s,blue,lift);star(x,y,z,r*.95,flat,s,lift+.02)

@@ -97,6 +97,11 @@ rig Diesel engines, 28 knots | Dieselmotoren, 28 Knoten
 arms 6x28cm 2t3;8x15cm s;6x10.5cm aa;8x3.7cm aa;8x53.3cm tt;2 planes
 ? Ships within the limits of the Treaty of Versailles: stronger than almost any faster ship and faster than almost any stronger one, with diesel engines for raids across the oceans. The British called them pocket battleships. | Schiffe in den Grenzen des Versailler Vertrags: stärker als fast jedes schnellere und schneller als fast jedes stärkere Schiff, mit Dieselmotoren für Fahrten über die Ozeane. Die Briten nannten sie Westentaschen-Schlachtschiffe.
 Deutschland (Lützow) | dwk | 1931-05-19 | 1933-04-01 | scut 1945-05-04, ussr 1946, target 1947-07
+
+= cruiser | scheer34 | Deutschland-class armoured ship | Panzerschiff der Deutschland-Klasse | 186.0 x 21.3 | about 1,150 / etwa 1150 | gnp
+rig Diesel engines, 28 knots | Dieselmotoren, 28 Knoten
+arms 6x28cm 2t3;8x15cm s;6x10.5cm aa;8x3.7cm aa;8x53.3cm tt;2 planes
+? Ships within the limits of the Treaty of Versailles: stronger than almost any faster ship and faster than almost any stronger one, with diesel engines for raids across the oceans. The British called them pocket battleships. | Schiffe in den Grenzen des Versailler Vertrags: stärker als fast jedes schnellere und schneller als fast jedes stärkere Schiff, mit Dieselmotoren für Fahrten über die Ozeane. Die Briten nannten sie Westentaschen-Schlachtschiffe.
 Admiral Scheer | wil | 1933-04-01 | 1934-11-12 | air 1945-04-09
 
 = cruiser | hipper39 | Admiral Hipper-class heavy cruiser | Schwerer Kreuzer der Admiral-Hipper-Klasse | 205.9 x 21.3 | about 1,600 / etwa 1600 | gnh

@@ -1,17 +1,31 @@
 // Ships of the hunt for the Bismarck, May 1941, for the ships register. Fields as in steelClasses.js. Lengths, beams and the
 // order of turrets, funnels and masts follow published dimensions; the superstructures are simplified and all paint is plain grey.
 import * as bis from './shipyard/bismarck/yard.js'
+import {deckHalf,waterHalf} from './shipyard/bismarck/plan.js'
 const at=(base,more)=>({...base,...more})
 const pairs=(list,z,h,type)=>list.flatMap(f=>[[f,z,h,90,type],[f,-z,h,-90,type]])
 const home={grey:[.15,.17,.18],hull:[.125,.145,.155],deck:[.27,.2,.125],flight:[.17,.19,.2]},light={grey:[.22,.245,.255],hull:[.2,.225,.235],deck:[.27,.2,.125]},baltic={grey:[.23,.25,.26],hull:[.15,.165,.175],deck:[.3,.22,.14]}
 
 // The Bismarck follows the general plans of her yard, see src/shipyard/bismarck/yard.js. There heights count from the keel and frames from the stern.
 const yard=x=>(247.75-x)/251.05,above=z=>z-9.33,rise=[2.9,1.3],plain=x=>rise[0]*Math.max(0,1-yard(x)/.35)**2+rise[1]*Math.max(0,(yard(x)-.7)/.3)**2,look=s=>s>0?0:180
-const bismarck41={L:251.05,B:36,german:1,paint:baltic,deck:[[0,5.9]],rise,clipper:6.2,
-  guns:[...bis.main.map(([,x,z,s])=>[yard(x),0,above(z)-plain(x),look(s),'k38b']),...[[bis.second,'k15b'],[bis.heavy,'k10']].flatMap(([list,type])=>list.flatMap(({x,y,z,s})=>[y,-y].map(q=>[yard(x),q,above(z)-plain(x),look(s),type])))],
-  funnels:[[yard(121.2),10,5.3,24.8]],masts:[[yard(136.2),42,'p',0],[yard(102),47.2,'t',0]],boats:[yard(124),yard(101),8.8],cranes:[[yard(116.4),1],[yard(116.4),-1]],
-  forms:[...bis.houses.map(([,z,z2,edge])=>[above(z)-(z<16?.6:0),z2-z+(z<16?.6:0),edge.map(([x,h])=>[yard(x),h])]),[above(17.85),5,[[yard(126),2.6],[yard(131.6),2.6],[yard(133.7),2.6]]]],
-  balls:bis.directors.flatMap(([x,y,,z])=>(y?[y,-y]:[0]).map(q=>[yard(x),q,above(z),2.1])),finders:bis.finders.map(([x,z,z2,arm])=>[yard(x),above(z),z2-z,arm]),lamps:bis.lamps.flatMap(([x,y,z])=>(y?[y,-y]:[0]).map(q=>[yard(x),q,above(z)])),catapult:[yard(112.4),above(17.95)]}
+// Hull: half breadths at the deck and at the water, from the plan. Forward the outline is given where the raking stem has moved it.
+const hullLines=Array.from({length:41},(_,i)=>{const f=i/40,x=247.75-251.05*f,d=deckHalf(x),w=waterHalf(x-6.2*Math.max(0,1-f/.06)+(f>.94?(f-.94)/.06*9.8:0));return [f,Math.max(.12,d),Math.max(.1,w)]})
+const sides=(list,z,make)=>list.flatMap(([x,y,...rest])=>(y?[y,-y]:[0]).map(q=>make(x,q,z,...rest))),slab=(z,edge)=>[above(z)-.2,.2,edge.map(([x,h])=>[yard(x),h]),'slab'],bulwark=(z,edge)=>[above(z),1.05,edge.map(([x,h])=>[yard(x),h]),'open']
+const windows={admiralBridge:'glass',foretop:'glass'},lampTubs=bis.lamps.filter(([,y])=>y)
+// The boats and the hook of the cranes stand as on the upper view of the Tirpitz (archive.org yn128bogp1939). On the plans of the Bismarck the boats are missing.
+const boatsAt=[[100.7,6.9,23.3,11],[105.7,1.9,23.1,7.4],[131,9.5,23.3,11.5],[129.5,6.9,23.3,7.6],[141.5,14.2,18,8.7]]
+const crane=(x,y)=>[[[yard(115.2),12.2,above(16.3)],[yard(117.7),12.2,above(21)],.22],[[yard(118.1),12.2,above(16.3)],[yard(117.7),12.2,above(21)],.22],[[yard(116.3),12.2,above(17.8)],[yard(x),y,above(29.4)],.42,.24],[[yard(117.7),12.2,above(21)],[yard(x),y,above(29.6)],.06],[[yard(x),y,above(29.4)],[yard(x),y,above(25)],.05]]
+const bismarck41={L:251.05,B:36,german:1,paint:{...baltic,roof:[.17,.18,.185]},lines:hullLines,deck:[[0,5.9]],rise,clipper:6.2,
+  guns:[...bis.main.map(([,x,z,s])=>[yard(x),0,above(z)-plain(x),look(s),'k38b']),...[[bis.second,'k15b'],[bis.heavy,'k10'],[bis.medium,'k37'],[bis.light,'k20s']].flatMap(([list,type])=>list.flatMap(({x,y,z,s=x>110?1:-1})=>[y,-y].map(q=>[yard(x),q,above(z)-plain(x),look(s),type])))],
+  funnels:[[yard(121.2),9.7,5.5,23.6]],masts:[[yard(136.2),42,'p',0],[yard(102),47.2,'t',0]],
+  forms:[...bis.houses.map(([part,z,z2,edge])=>[above(z)-(z<16?.6:0),z2-z+(z<16?.6:0),edge.map(([x,h])=>[yard(x),h]),windows[part]]),[above(17.85),5.05,[[yard(126),2.6],[yard(133.7),2.6]]],[above(22.9),1.6,[[yard(126),2.6],[yard(131.4),2.6]]],[above(24.5),2.7,[[yard(126),2.6],[yard(128.4),2.6]]],
+    ...bis.roofs.flatMap(([part,z,edge])=>[slab(z,edge),...(part==='foretop'?[]:[bulwark(z,edge)])]),...bis.lamps.filter(([,y])=>!y).map(([x,,z])=>slab(z-1,[[x-1.5,1.3],[x+1.5,1.3]]))],
+  balls:bis.directors.flatMap(([x,y,,z])=>(y?[y,-y]:[0]).map(q=>[yard(x),q,above(z),2.1])),finders:bis.finders.map(([x,z,z2,arm,r])=>[yard(x),above(z),z2-z,arm,0,r]),lamps:bis.lamps.flatMap(([x,y,z])=>(y?[y,-y]:[0]).map(q=>[yard(x),q,above(z)])),
+  drums:[[yard(121.2),0,23.4,25.2,5.15,3,'dark'],[yard(121),0,18.4,19.4,5.5,3.7,'open'],...bis.directors.map(([x,y,z,ball])=>[yard(x),y,above(z),above(ball)-1.6,1.15,1.15]),...lampTubs.map(([x,y,z])=>[yard(x),y,above(z)-1,above(z)+.1,1.7,1.7,'open']),[yard(116.4),12.2,above(15.3),above(16.3),1.5,1.5],[yard(112.4),0,above(15.3),above(17.95),1.4,1.4]],
+  struts:[...crane(100.8,12.2),...lampTubs.map(([x,y,z])=>[[yard(x),2.2,above(z)-3.4],[yard(x),y+1,above(z)-1],.12]),[[yard(136.2),0,above(44)],[yard(136.2),6.5,above(44)],.12,.07],[[yard(102),0,above(44)],[yard(102),5.5,above(44)],.12,.07]],
+  craft:boatsAt.flatMap(([x,y,z,l])=>[[yard(x),y,above(z),l],[yard(x),-y,above(z),l]]),catapult:[yard(112.4),above(17.95)],plane:['ar196',yard(112.4),above(19.2),90]}
+// The Tirpitz has the same measures on her own plans of 1939. Her crane booms rest inwards at the mainmast.
+export const tirpitzCranes=crane(101.8,4.5).concat(bismarck41.struts.slice(5))
 const eugen41={L:207.7,B:21.7,german:1,paint:baltic,deck:[[0,9],[.83,7]],guns:[[.18,0,10,0,'k20'],[.245,0,12.8,0,'k20'],[.745,0,12.2,180,'k20'],[.808,0,9.4,180,'k20'],...pairs([.4,.49,.61],8.4,11.8,'k10')],
   funnels:[[.485,6.6,5.4,26]],masts:[[.4,42,'p',0],[.565,40,'p',0]],houses:[[.3,.7,14,9,2.8],[.31,.41,10.6,11.8,2.8],[.325,.4,8.4,14.6,5.6],[.345,.385,6.4,20.2,6],[.34,.39,8.2,26.2,2.2],[.59,.68,8.6,11.8,3],[.61,.65,6,14.8,4]],boats:[.42,.56,13.4],cranes:[[.52,1],[.52,-1]]}
 const hood41={L:262.3,B:31.8,paint:home,deck:[[0,9.6],[.68,6.6]],guns:[[.2,0,10.6,0,'b15'],[.268,0,13.8,0,'b15'],[.735,0,10.8,180,'b15'],[.808,0,7.8,180,'b15'],...pairs([.42,.55,.64],10.4,13,'b4t')],
