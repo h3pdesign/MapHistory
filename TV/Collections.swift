@@ -46,11 +46,15 @@ enum CollectionFiles {
 
 /// A place in the app that the start page or another view can open directly.
 enum Destination: Hashable {
-    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),wars(WarsStart),navies(NaviesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String),city(String),maps(String?),research(String?),questions
+    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),models(ModelsStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),wars(WarsStart),navies(NaviesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String),city(String),maps(String?),research(String?),questions
 
     /// A page that a link of the website names, such as #moon?mission=apollo11 or #worldwars?war=2.
     init?(link:String) {
         if let start=MoonStart(link:link) {self = .moon(start);return}
+        if let start=ShipStart(link:link) {self = .ships(start);return}
+        if let start=ModelsStart(link:link) {self = .models(start);return}
+        if link.hasPrefix("#history?area=ĉ&raids="),case let plane=String(link.dropFirst("#history?area=ĉ&raids=".count)),RaidsData.shared?.planes.contains(where:{ $0.id==plane })==true {self = .raids(.init(view:"aircraft",plane:plane));return}
+        if link.hasSuffix("-3d"),case let id=String(link.dropFirst().dropLast(3)),BattleInfo.all.contains(where:{ $0.id==id }) {self = .battle(id);return}
         if let start=HistoriansStart(link:link) {self = .historians(start);return}
         if let start=CivStart(link:link) {self = .civilisations(start);return}
         if let start=ScienceStart(link:link) {self = .science(start);return}
@@ -72,6 +76,7 @@ enum Destination: Hashable {
         case .rulers(let start): FamilyTV(start:start)
         case .art(let start): ArtTV(start:start)
         case .ships(let start): ShipsTV(start:start)
+        case .models(let start): ModelsTV(start:start)
         case .moon(let start): MoonTV(start:start)
         case .orders(let start): OrdersTV(start:start)
         case .lineage(let start): LineageTV(start:start)
@@ -281,7 +286,7 @@ struct Section: Identifiable {
         Section(id:"ships",title:["Ships register","Schiffsregister"],
                 text:["The ships of the voyages and sea battles as coloured models to turn, with their stories.","Die Schiffe der Reisen und Seeschlachten als farbige Modelle zum Drehen, mit ihren Geschichten."],
                 route:.ships(.init()),entries:[
-                    Entry(title:["All ships","Alle Schiffe"],route:.ships(.init())),Entry(title:["Ships of discovery","Schiffe der Entdecker"],route:.ships(.init(period:"discovery",stories:true))),
+                    Entry(title:["All ships","Alle Schiffe"],route:.ships(.init())),Entry(title:["All models of the atlas","Alle Modelle des Atlas"],route:.models(.init())),Entry(title:["Ships of discovery","Schiffe der Entdecker"],route:.ships(.init(period:"discovery",stories:true))),
                     Entry(title:["Cook’s Resolution in detail","Cooks Resolution im Detail"],route:.ships(.init(detail:"resolution"))),Entry(title:["Nelson’s Victory in detail","Nelsons Victory im Detail"],route:.ships(.init(detail:"victory-1795"))),Entry(title:["The Dannebroge in detail","Die Dannebroge im Detail"],route:.ships(.init(detail:"dannebrog"))),Entry(title:["Bismarck","Bismarck"],route:.ships(.init(ship:"bismarck")))])
     }
     private static var moon:Section {
@@ -347,11 +352,19 @@ struct Section: Identifiable {
 }
 
 struct CollectionHome: View {
+    #if DEBUG
+    private static func ordered(_ order:String)->ShipStart {
+        var start=ShipStart()
+        start.order=order
+        return start
+    }
+    #endif
     /// Debug builds can open an entry directly, for example with -open maps/3 or -open battles/nile.
     private static var start:[Destination] {
         #if DEBUG
         let parts=(UserDefaults.standard.string(forKey:"open") ?? "").split(separator:"/")
         if parts.first=="inventions",UserDefaults.standard.string(forKey:"region")==nil {return [.inventions(.init(kind:parts.count>1 ? String(parts[1]):"inventions",person:UserDefaults.standard.string(forKey:"person")))]}
+        if parts.first=="models" {return [.models(.init(group:parts.count>1 && parts[1] != "all" ? String(parts[1]):"",order:parts.count>2 ? String(parts[2]):"group"))]}
         if parts.first=="genealogy" {return [.rulers(.init(person:UserDefaults.standard.string(forKey:"person"),throne:parts.count>1 ? String(parts[1]):nil))]}
         if parts.first=="art" {return [.art(.init(mode:parts.count>1 ? String(parts[1]):"works",work:UserDefaults.standard.string(forKey:"work"),person:UserDefaults.standard.string(forKey:"person"),paint:UserDefaults.standard.string(forKey:"paint")))]}
         if parts.first=="moon" {return [.moon(.init(mission:UserDefaults.standard.string(forKey:"mission"),fly:UserDefaults.standard.bool(forKey:"fly"),view:parts.count>1 ? String(parts[1]):"moon",list:UserDefaults.standard.string(forKey:"list") ?? "moon"))]}
@@ -367,7 +380,7 @@ struct CollectionHome: View {
         }
         if parts.first=="science" {return [.science(.init(field:parts.count>1 && parts[1] != "all" ? String(parts[1]):"",culture:parts.count>2 ? String(parts[2]):"",entry:UserDefaults.standard.string(forKey:"entry")))]}
         if parts.first=="civilisations" {return [.civilisations(.init(view:parts.count>1 ? String(parts[1]):"table",tech:parts.count>2 ? String(parts[2]):nil))]}
-        if parts.first=="ships" {return [.ships(parts.last=="detail" ? .init(detail:parts.count>2 ? String(parts[1]):"resolution"):.init(ship:parts.count>1 ? String(parts[1]):nil))]}
+        if parts.first=="ships" {return [.ships(parts.last=="detail" ? .init(detail:parts.count>2 ? String(parts[1]):"resolution"):parts.count>2 && parts[1]=="order" ? Self.ordered(String(parts[2])):.init(ship:parts.count>1 ? String(parts[1]):nil))]}
         if let section=Section.all.first(where:{ $0.id==parts.first ?? "" }) {
             guard parts.count>1 else {return [section.route]}
             return [section.id=="battles" ? .battle(String(parts[1])):CityPlan.all.contains(where:{ $0.id==parts[1] }) ? .city(String(parts[1])):Int(parts[1]).map { section.entries[$0].route } ?? section.route]
