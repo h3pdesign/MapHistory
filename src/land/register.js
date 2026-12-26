@@ -15,7 +15,7 @@ export function landFacts({facts:f},t,number){
   const say=(v,unit='')=>v===undefined?undefined:Array.isArray(v)?t(...v).replace(/\d(?:[\d.,]*\d)?(?![\d°]|[.,]\d| to | bis )/g,n=>n+unit):(typeof v==='number'?number(v):v.replace('.',t('.',',')))+unit
   return [
     [t('Strength','Stärke'),say(f.strength)],[t('Arms','Bewaffnung'),say(f.arms||f.guns)],[t('Load','Gepäck'),say(f.load)],[t('Rate of fire','Feuergeschwindigkeit'),say(f.rate)],
-    [t('Shot','Geschoss'),say(f.shot)],[t('Calibre','Kaliber'),say(f.mm,' mm')],[t('Barrel','Rohr'),f.barrel&&[t(`${number(f.barrel)} m long`,`${number(f.barrel)} m lang`),f.kg&&say(f.kg,' kg')].filter(Boolean).join(', ')||say(f.kg,' kg')],[t('Wheels','Räder'),f.wheel&&t(`${number(f.wheel)} m high`,`${number(f.wheel)} m hoch`)],
+    [t('Shot','Geschoss'),say(f.shot)],[t('Calibre','Kaliber'),say(f.mm,' mm')],[t('Barrel','Rohr'),f.barrel&&[Array.isArray(f.barrel)?say(f.barrel,' m'):t(`${number(f.barrel)} m long`,`${number(f.barrel)} m lang`),f.kg&&say(f.kg,' kg')].filter(Boolean).join(', ')||say(f.kg,' kg')],[t('Wheels','Räder'),f.wheel&&t(`${number(f.wheel)} m high`,`${number(f.wheel)} m hoch`)],
     [t('Size','Größe'),f.size&&t(`${number(f.size[0])} m long, ${number(f.size[1])} m wide, ${number(f.size[2])} m high`,`${number(f.size[0])} m lang, ${number(f.size[1])} m breit, ${number(f.size[2])} m hoch`)],[t('Weight','Gewicht'),say(f.t,' t')],[t('Crew','Besatzung'),say(f.crew)],[t('Horses','Pferde'),say(f.horses)],
     [t('Armour','Panzerung'),say(f.armour,' mm')],[t('Engine','Motor'),say(f.hp,t(' hp',' PS'))],[t('Top speed','Höchstgeschwindigkeit'),say(f.kmh,' km/h')],[t('Range','Reichweite'),say(f.range,f.guns?' km':' m')],[t('Built','Gebaut'),say(f.built)]
   ].filter(row=>row[1])

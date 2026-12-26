@@ -1,7 +1,7 @@
 import {landKit} from './kit.js'
 
 // Steel guns from the end of the 19th century on, drawn from their measures in metres: cal is the calibre, barrel the whole tube, wheel the height of the wheels, high the place of the barrel above the ground.
-// back is the part of the barrel behind the trunnions, recoil where its cylinders lie, shield [width, height, lower edge, slope], trail its length, mount its kind, brake the kind of muzzle brake.
+// axles is the distance of a pair of axles from the middle. back is the part of the barrel behind the trunnions, recoil where its cylinders lie, shield [width, height, lower edge, slope], trail its length, mount its kind, brake the kind of muzzle brake.
 const dark=['#26282a','iron'],steel=['#7b8085','metal'],rubber=['#23231f','rubber']
 export const guns={
   'de-c36':{cal:.15,barrel:7.2,high:2.2,back:.3,paint:['#7d8078'],tilt:.12,mount:'pedestal',recoil:'below',thick:1.5},
@@ -16,7 +16,41 @@ export const guns={
   'gb-25':{cal:.0876,barrel:2.47,wheel:1.25,high:1.05,back:.3,paint:['#6a6b4a'],tilt:.3,mount:'box',trail:2.5,recoil:'below',shield:[1.65,.85,.5,.2],tyre:'rubber',track:1.75,brake:'double',disc:true},
   'us-105':{cal:.105,barrel:2.58,wheel:1.1,high:1.05,back:.3,paint:['#5d6242'],tilt:.35,mount:'split',trail:3,recoil:'both',shield:[1.75,.95,.4,.16],tyre:'rubber',track:1.8},
   'ru-zis3':{cal:.0762,barrel:3.246,wheel:.95,high:.95,back:.28,paint:['#5c6a44'],tilt:.12,mount:'split',trail:2.5,recoil:'both',shield:[1.45,.85,.35,.16],tyre:'rubber',track:1.45,brake:'double'},
-  'jp-92':{cal:.07,barrel:.72,wheel:.7,high:.6,back:.35,paint:['#77704a'],tilt:.35,mount:'split',trail:1.35,recoil:'below',shield:[.9,.55,.25,.12],tyre:'steel',track:.8}
+  'jp-92':{cal:.07,barrel:.72,wheel:.7,high:.6,back:.35,paint:['#77704a'],tilt:.35,mount:'split',trail:1.35,recoil:'below',shield:[.9,.55,.25,.12],tyre:'steel',track:.8},
+  // More guns of the First World War
+  'de-lefh16':{cal:.105,barrel:2.31,wheel:1.36,high:1.05,back:.32,paint:['#6f7a70','#7a6238'],tilt:.3,mount:'box',trail:2.4,recoil:'below',shield:[1.45,.95,.5,.12],tyre:'wood',track:1.53},
+  'de-sfh13':{cal:.1497,barrel:2.09,wheel:1.3,high:1.15,back:.36,paint:['#6f7a70'],tilt:.4,mount:'box',trail:2.6,recoil:'below',shield:[1.45,.95,.55,.12],tyre:'wood',track:1.53},
+  'de-k17':{cal:.105,barrel:4.725,wheel:1.5,high:1.35,back:.28,paint:['#6f7a70','#5b4a33'],tilt:.25,mount:'box',trail:3.3,recoil:'below',shield:[1.6,1.05,.65,.12],tyre:'wood',track:1.53},
+  'de-morser10':{cal:.211,barrel:2.53,wheel:1.6,high:1.45,back:.36,paint:['#6f7a70'],tilt:.7,mount:'box',trail:3.1,recoil:'above',tyre:'wood',track:1.65},
+  'gb-60':{cal:.127,barrel:4.268,wheel:1.52,high:1.35,back:.3,paint:['#6d7050'],tilt:.22,mount:'box',trail:3.3,recoil:'above',tyre:'wood',track:1.6},
+  'gb-45how':{cal:.1143,barrel:1.778,wheel:1.42,high:1.05,back:.36,paint:['#6d7050'],tilt:.4,mount:'box',trail:2.4,recoil:'below',shield:[1.5,.9,.55,.12],tyre:'wood',track:1.58},
+  'gb-6inhow':{cal:.1524,barrel:2.22,wheel:1.52,high:1.2,back:.34,paint:['#6d7050'],tilt:.5,mount:'box',trail:2.9,recoil:'below',tyre:'wood',track:1.6},
+  'gb-37mountain':{cal:.094,barrel:1.18,wheel:.92,high:.78,back:.36,paint:['#6d7050'],tilt:.4,mount:'split',trail:1.8,recoil:'below',shield:[1.2,.75,.3,.12],tyre:'wood',track:1.05},
+  'fr-155c':{cal:.155,barrel:2.176,wheel:1.35,high:1.15,back:.36,paint:['#7f8a6a','#7a5f42'],tilt:.4,mount:'box',trail:2.8,recoil:'below',shield:[1.45,.95,.5,.12],tyre:'wood',track:1.6},
+  'it-65':{cal:.065,barrel:1.105,wheel:.9,high:.76,back:.34,paint:['#7c8166'],tilt:.15,mount:'box',trail:1.9,recoil:'below',shield:[1.05,.7,.3,.1],tyre:'wood',track:.95},
+  'at-10cm':{cal:.1,barrel:1.93,wheel:1.3,high:1.05,back:.34,paint:['#8a8f7a'],tilt:.35,mount:'box',trail:2.5,recoil:'below',shield:[1.45,1,.45,.1],tyre:'wood',track:1.53},
+  'at-15cm':{cal:.1491,barrel:2.087,wheel:1.3,high:1.15,back:.36,paint:['#8a8f7a'],tilt:.45,mount:'box',trail:2.8,recoil:'below',shield:[1.5,1,.5,.1],tyre:'wood',track:1.53},
+  'ru-122':{cal:.1219,barrel:1.56,wheel:1.33,high:1.05,back:.38,paint:['#5f6b4a'],tilt:.4,mount:'box',trail:2.5,recoil:'below',shield:[1.45,.9,.5,.1],tyre:'wood',track:1.53},
+  'ru-152':{cal:.1524,barrel:1.83,wheel:1.4,high:1.15,back:.38,paint:['#5f6b4a'],tilt:.42,mount:'box',trail:2.7,recoil:'below',shield:[1.45,.9,.55,.1],tyre:'wood',track:1.53},
+  // More guns of the Second World War
+  'de-pak36':{cal:.037,barrel:1.665,wheel:.95,high:.72,back:.26,paint:['#6b7075'],tilt:.02,mount:'split',trail:1.9,recoil:'below',shield:[1.5,.62,.32,.3],tyre:'rubber',track:1.2,thick:1.3},
+  'de-sfh18':{cal:.149,barrel:4.44,wheel:1.35,high:1.35,back:.3,paint:['#6b7075'],tilt:.35,mount:'split',trail:3.7,recoil:'both',tyre:'steel',track:1.9},
+  'de-k18':{cal:.1725,barrel:8.529,wheel:1.6,high:1.75,back:.27,paint:['#b39a66','#6e6a43'],tilt:.35,mount:'box',trail:4.8,recoil:'both',tyre:'steel',track:2.2},
+  'gb-6pdr':{cal:.057,barrel:2.565,wheel:.95,high:.78,back:.27,paint:['#6a6b4a'],tilt:.02,mount:'split',trail:2.3,recoil:'below',shield:[1.65,.62,.35,.26],tyre:'rubber',track:1.45},
+  'gb-17pdr':{cal:.0762,barrel:4.19,wheel:1.05,high:.95,back:.28,paint:['#6a6b4a'],tilt:.02,mount:'split',trail:3.1,recoil:'below',shield:[1.9,.8,.42,.3],tyre:'rubber',track:1.75,brake:'double'},
+  'us-37':{cal:.037,barrel:2.095,wheel:.88,high:.7,back:.26,paint:['#5d6242'],tilt:.02,mount:'split',trail:2,recoil:'below',shield:[1.35,.55,.35,.24],tyre:'rubber',track:1.3,thick:1.2},
+  'us-pack75':{cal:.075,barrel:1.195,wheel:.76,high:.72,back:.34,paint:['#5d6242'],tilt:.35,mount:'box',trail:2,recoil:'both',tyre:'rubber',track:1},
+  'us-longtom':{cal:.155,barrel:7.366,wheel:1.05,high:1.9,back:.26,paint:['#5d6242'],tilt:.35,mount:'split',trail:5,recoil:'both',tyre:'twin',axles:.6,track:1.9},
+  'us-8in':{cal:.2032,barrel:5.234,wheel:1.05,high:1.9,back:.3,paint:['#5d6242'],tilt:.5,mount:'split',trail:5,recoil:'both',tyre:'twin',axles:.6,track:1.9},
+  'ru-45':{cal:.045,barrel:2.07,wheel:.95,high:.74,back:.26,paint:['#5c6a44'],tilt:.02,mount:'split',trail:2,recoil:'below',shield:[1.45,.72,.28,.2],tyre:'rubber',track:1.3,thick:1.1},
+  'ru-ml20':{cal:.1524,barrel:4.24,wheel:1.25,high:1.4,back:.3,paint:['#5c6a44'],tilt:.35,mount:'split',trail:3.7,recoil:'both',shield:[1.8,1.05,.6,.16],tyre:'twin',track:1.75,brake:'double'},
+  'it-47':{cal:.047,barrel:1.504,wheel:.62,high:.55,back:.32,paint:['#8a8456'],tilt:.04,mount:'split',trail:1.6,recoil:'below',tyre:'rubber',track:.95},
+  // Guns after 1945
+  'ru-m46':{cal:.13,barrel:7.6,wheel:1.25,high:1.4,back:.25,paint:['#59663f'],tilt:.25,mount:'split',trail:4.6,recoil:'both',shield:[1.9,.8,.75,.3],tyre:'twin',track:1.9,brake:'double'},
+  'us-m198':{cal:.155,barrel:6.096,wheel:1.2,high:1.55,back:.27,paint:['#57634a','#6a5a3d'],tilt:.4,mount:'split',trail:4.6,recoil:'both',tyre:'rubber',track:2.2,brake:'double'},
+  'de-fh70':{cal:.155,barrel:6.022,wheel:1.3,high:1.5,back:.27,paint:['#57634a'],tilt:.35,mount:'split',trail:4.9,recoil:'both',tyre:'rubber',track:2.1,brake:'double'},
+  'gb-light':{cal:.105,barrel:3.885,wheel:.9,high:1.05,back:.28,paint:['#5a6347'],tilt:.35,mount:'box',trail:3.1,recoil:'both',tyre:'rubber',track:1.45,brake:'double',disc:true},
+  'us-m777':{cal:.155,barrel:6.1,wheel:1,high:1.05,back:.25,paint:['#7c7657'],tilt:.35,mount:'split',trail:3.2,recoil:'both',tyre:'rubber',track:2.2,brake:'double'}
 }
 export function buildGun(id,fine=1){
   const g=guns[id],k=landKit(fine),{at,add,loft,box,bar,tube,ball,turned,ring,made}=k,P=[g.paint.length>1&&fine===1?g.paint:g.paint[0],'paint'],R=(g.wheel||0)/2,half=(g.track||1.5)/2,H=g.high,cal=g.cal,L=g.barrel
@@ -72,8 +106,9 @@ export function buildGun(id,fine=1){
     return made(1)
   }
   const T=g.trail
-  bar([0,R,-half-.12],[0,R,half+.12],.05,dark)
-  for(const s of [-1,1]){wheel(0,s*half,R,g.tyre==='twin'?'rubber':g.tyre,s);if(g.tyre==='twin')wheel(0,s*(half+.2),R,'rubber',s)}
+  // One axle, or two at the same distance before and behind
+  for(const x of g.axles?[-g.axles,g.axles]:[0]){bar([x,R,-half-.12],[x,R,half+.12],.05,dark);for(const s of [-1,1]){wheel(x,s*half,R,g.tyre==='twin'?'rubber':g.tyre,s);if(g.tyre==='twin')wheel(x,s*(half+.2),R,'rubber',s)}}
+  if(g.axles)box([0,R,0],[g.axles*2+.3,.22,half*1.5],P)
   // Cheeks that carry the barrel, on the axle
   for(const s of [-1,1])loft([-.022,.022].map(z=>[[-.35,R-.05],[.25,R-.05],[.16,H-cal*.2],[-.14,H-cal*.2]].map(([x,y])=>[x,y,s*side+z])),P)
   box([-.05,R,0],[.5,.16,side*2+.1],P)
