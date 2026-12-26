@@ -1,6 +1,7 @@
 // Packs the overview of all models for Apple TV, from the list of src/modelList.js. The ships come from the packed register.
 import {existsSync} from 'node:fs'
 import {mkdir,readFile} from 'node:fs/promises'
+import {engines} from '../src/engines/list.js'
 import {modelList} from '../src/modelList.js'
 import {startCities} from '../src/startCities.js'
 
@@ -10,8 +11,7 @@ export async function packModels({out,save,copy,known,names}){
   const tables=source.match(/^const groups=\{[\s\S]*?(?=^export function createModels)/m)
   if(!tables)throw Error('Groups of the models not found as expected')
   const {groups,orders}=Function(tables[0]+'return {groups,orders}')()
-  const running=(await readFile('src/specials.js','utf8')).match(/^const running=\{event:'([^']+)'/m)?.[1]
-  const machines=await load('specials/specials'),events=new Map([['watt-engine',known.get(running)],...machines.flatMap(s=>s[6].map(row=>[row[2],known.get(row[0]+row[1])]))])
+  const machines=await load('specials/specials'),events=new Map([...engines.map(({id,event})=>[id,known.get(event)]),...machines.flatMap(s=>s[6].map(row=>[row[2],known.get(row[0]+row[1])]))])
   const {list}=modelList({ships:[],airships:(await load('zeppelins/zeppelins')).ships,missions:(await load('moon/missions')).missions,machines,known:names})
   // A city of the start page that the list does not have yet stands there with its picture from that page.
   for(const [link,picture,,name,about] of startCities)if(!list.some(m=>m.link===link))list.push({group:'cities',name,about,picture:`./start/${picture}.webp`,link})
