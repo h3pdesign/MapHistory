@@ -124,6 +124,7 @@ A ship has a folder there with four files:
 - Two states: Trafalgar 1805, and 1765 as built. Hull, decks and ports are the same for both.
 - Masts and yards follow Steel's rules, because no list of this ship was found.
 - Not certain: the use of single rooms on the orlop, the carvings of 1765, the shades of 1805, furniture and contents.
+- The turning model, [victoryModel.js](../src/victoryModel.js), shows her at Trafalgar and takes hull, decks, ports, masts and yards from the same [plan.js](../src/shipyard/victory/plan.js). It carries 104 guns; those of the side that fires run in. One port of the middle deck is shut, because no source found says which one had no gun. Stern, figurehead and boats follow descriptions and what was usual. `model` in data/ships.txt puts it on her page, `fine` in [voyageModels.js](../src/voyageModels.js) names its builder. The battles keep their light model.
 
 ### Dannebroge
 
