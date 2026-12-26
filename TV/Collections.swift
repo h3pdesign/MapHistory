@@ -182,7 +182,7 @@ struct Section: Identifiable {
                 text:["The ships of the voyages and sea battles as coloured models to turn, with their stories.","Die Schiffe der Reisen und Seeschlachten als farbige Modelle zum Drehen, mit ihren Geschichten."],
                 route:.ships(.init()),entries:[
                     Entry(title:["All ships","Alle Schiffe"],route:.ships(.init())),Entry(title:["Ships of discovery","Schiffe der Entdecker"],route:.ships(.init(period:"discovery",stories:true))),
-                    Entry(title:["Cook’s Resolution in detail","Cooks Resolution im Detail"],route:.ships(.init(detail:"resolution"))),Entry(title:["Nelson’s Victory in detail","Nelsons Victory im Detail"],route:.ships(.init(detail:"victory-1795"))),Entry(title:["Bismarck","Bismarck"],route:.ships(.init(ship:"bismarck")))])
+                    Entry(title:["Cook’s Resolution in detail","Cooks Resolution im Detail"],route:.ships(.init(detail:"resolution"))),Entry(title:["Nelson’s Victory in detail","Nelsons Victory im Detail"],route:.ships(.init(detail:"victory-1795"))),Entry(title:["The Dannebroge in detail","Die Dannebroge im Detail"],route:.ships(.init(detail:"dannebrog"))),Entry(title:["Bismarck","Bismarck"],route:.ships(.init(ship:"bismarck")))])
     }
     private static var moon:Section {
         Section(id:"moon",title:["The Moon","Der Mond"],

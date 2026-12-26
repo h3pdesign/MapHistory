@@ -27,6 +27,8 @@ struct ShipDetail: Decodable, Sendable, Identifiable {
     let title,text,kicker,intro,checked,written,rights:[String]
     /// What the feet of the cross-section are counted from.
     let from:[String]
+    /// Length of the foot in metres.
+    let foot:Double
     /// Two states of the ship, such as before and after a rebuilding.
     let states:[[String]]
     let facts:[Fact]
@@ -242,7 +244,7 @@ struct ShipDetailPage: View {
     /// Name of the place where the cross-section cuts.
     private var placeName:String {
         let at=model.order.at,name=data.places.first { at<$0.to }?.name ?? [""]
-        return tr(name)+" · "+tr("\(tr.number(at,digits:at==at.rounded() ? 0:1)) feet from \(data.from[0])","\(tr.number(at*0.3048,digits:1)) m \(data.from[1])")
+        return tr(name)+" · "+tr("\(tr.number(at,digits:at==at.rounded() ? 0:1)) feet from \(data.from[0])","\(tr.number(at*data.foot,digits:1)) m \(data.from[1])")
     }
     private var paper:some View {
         GeometryReader { room in

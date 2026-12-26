@@ -48,18 +48,18 @@ struct ShipsTV: View {
                         Text(tr("No ship matches. Try fewer filters.","Kein Schiff passt dazu. Versuchen Sie es mit weniger Filtern.")).font(.copy).foregroundStyle(Color.quiet).padding(.top,40)
                     }
                     if wall.query.isEmpty,wall.kind.isEmpty,wall.country.isEmpty {
-                        HStack(alignment:.top,spacing:28) {
+                        LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:28,alignment:.top),count:3),alignment:.leading,spacing:28) {
                             ForEach(ShipDetail.all) { special in
                                 Button {wall.detail=special.id} label: {
-                                    HStack(spacing:24) {
-                                        Color.tint.frame(width:280,height:220).overlay {DrawingImage(file:special.cover,size:960,ground:.clear).scaleEffect(1.1)}.clipped()
+                                    HStack(spacing:20) {
+                                        Color.tint.frame(width:190,height:230).overlay {DrawingImage(file:special.cover,size:960,ground:.clear).scaleEffect(1.1)}.clipped()
                                         VStack(alignment:.leading,spacing:8) {
                                             Text(tr("Special","Spezial")).font(.caption24).foregroundStyle(Color.accent)
-                                            Text(tr(special.title)).font(.story(32)).lineLimit(2)
-                                            Text(tr(special.text)).font(.small).foregroundStyle(Color.quiet).multilineTextAlignment(.leading)
-                                        }.padding(.vertical,10)
+                                            Text(tr(special.title)).font(.story(28)).lineLimit(2)
+                                            Text(tr(special.text)).font(.system(size:20)).foregroundStyle(Color.quiet).multilineTextAlignment(.leading)
+                                        }.padding(.vertical,8)
                                         Spacer(minLength:0)
-                                    }.frame(height:220)
+                                    }.frame(height:230)
                                 }.buttonStyle(CoverButton()).accessibilityIdentifier("shipSpecial "+special.id)
                             }
                         }.padding(.horizontal,90).padding(.top,14)

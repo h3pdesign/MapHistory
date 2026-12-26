@@ -3,8 +3,16 @@ import {copyFile,mkdir,writeFile} from 'node:fs/promises'
 import {fileURLToPath} from 'node:url'
 import vm from 'node:vm'
 import {build} from 'vite'
+import {specials} from '../src/shipSpecials.js'
 
 const src=fileURLToPath(new URL('../src/',import.meta.url))
+// The pages of the ships drawn in detail. The app has one file, so they are imported at once and not when they are opened.
+const shipPages=Object.entries(specials).map(([id,{load}],i)=>{
+  const page=String(load).match(/import\((['"`])(\.\/[\w./-]+)\1\)/)?.[2]
+  if(!page)throw Error('No page found for the special '+id)
+  return {id,line:`import {createSpecial as s${i}} from ${JSON.stringify(src+page.slice(2))}`,name:'s'+i}
+})
+const shipModule=shipPages.map(p=>p.line).join('\n')+'\nexport default {'+shipPages.map(p=>JSON.stringify(p.id)+':'+p.name).join(',')+'}'
 export async function packMaps(out){
   const made=await build({
     configFile:false,logLevel:'warn',root:src,publicDir:false,
@@ -12,9 +20,10 @@ export async function packMaps(out){
       resolveId(id){
         if(id.endsWith('/cityView.js'))return '\0none'
         if(id.endsWith('/shipDrawing.js'))return '\0ship'
+        if(id==='ship-pages')return '\0pages'
       },
       // The drawings of a ship come without the page around them, see src/tv/sheet.js.
-      load:id=>id==='\0none'?'export const openCity=()=>{}':id==='\0ship'?'export const createDrawing=(host,ship)=>ship':null
+      load:id=>id==='\0none'?'export const openCity=()=>{}':id==='\0ship'?'export const createDrawing=(host,ship)=>ship':id==='\0pages'?shipModule:null
     }],
     build:{write:false,target:'safari18',minify:true,lib:{entry:src+'tv/maps.js',formats:['iife'],name:'atlas'}}
   })
