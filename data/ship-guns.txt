@@ -18,6 +18,8 @@
 @an14 https://archive.org/details/navalannual1914 The Naval Annual 1914
 @an15 https://archive.org/details/brasseysnavala1915brasuoft Brassey’s Naval Annual 1915
 @janerussia https://archive.org/details/cu31924079598227 Fred T. Jane, The Imperial Russian Navy, 1899
+@cfyamato http://www.combinedfleet.com/yamato.htm Combined Fleet, record of the Yamato
+@cfmusashi http://www.combinedfleet.com/musashi.htm Combined Fleet, record of the Musashi
 @corbett1 https://archive.org/details/navaloperations01corb Julian S. Corbett, Naval Operations, vol. 1, 1920
 @corbett3 https://archive.org/details/navaloperations03corb Julian S. Corbett, Naval Operations, vol. 3, 1923
 @kbismarck https://www.kbismarck.com/genedata.html José M. Rico, Bismarck and Tirpitz, general data
@@ -209,7 +211,8 @@ shigure | Shiratsuyu-class destroyer | Zerstörer der Shiratsuyu-Klasse | 1942 |
 ~fuso | Fuso-class battleship | Schlachtschiff der Fusō-Klasse | 1944 | oni41 | 12x14in 6t2;14x6in c;8x12.7cm aa
 ~ise | Ise-class battleship with a flight deck aft | Schlachtschiff der Ise-Klasse mit Flugdeck am Heck | 1944 | oni222 | 8x14in 4t2;16x12.7cm aa
 nagato | Nagato-class battleship | Schlachtschiff der Nagato-Klasse | 1944 | oni222 | 8x16in 4t2;8x12.7cm aa
-~yamato | Yamato-class battleship | Schlachtschiff der Yamato-Klasse | 1941 | kbismarck | 9x46cm 3t3;12x15.5cm 4t3
+~yamato | Yamato-class battleship | Schlachtschiff der Yamato-Klasse | 1944 | cfyamato | 9x46cm 3t3;6x15.5cm 2t3;24x12.7cm aa
+~musashi | Yamato-class battleship | Schlachtschiff der Yamato-Klasse | 1944 | cfmusashi | 9x46cm 3t3;6x15.5cm 2t3;12x12.7cm aa;130x25mm aa
 chokai | Takao-class heavy cruiser | Schwerer Kreuzer der Takao-Klasse | 1944 | oni41 | 10x20.3cm 5t2
 ~myoko | Myoko-class heavy cruiser | Schwerer Kreuzer der Myōkō-Klasse | 1944 | oni41 | 10x20.3cm 5t2;8x12.7cm 4t2
 ~mogami | Mogami-class heavy cruiser | Schwerer Kreuzer der Mogami-Klasse | 1944 | oni222 | 10x20.3cm 5t2;8x12.7cm 4t2;12x61cm tt
