@@ -1441,6 +1441,8 @@ final class RemoteTests: XCTestCase {
         remote.press(.select)
         XCTAssertTrue(app.buttons["Full screen"].waitForExistence(timeout:25))
         sleep(6)
+        // On the map of its own theme, not on the one of all times.
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH '1937'")).firstMatch.exists)
         snapshot("An event of the ship on the map")
         remote.press(.menu)
         XCTAssertTrue(event.waitForExistence(timeout:15))
