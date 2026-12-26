@@ -432,7 +432,7 @@ await save('inventions',{subjects:browse.subjects.map(([id,...name])=>({id,name}
 }
 await save('studies',[...studies,...registers].map(([r,m])=>({id:r.id,title:r.title,register:m.kind==='register'})))
 for(const id of ['header','history','expeditions','battles','maps','research','genealogy','art','music','weimar','inventions','ships','moon'])await copy('start/'+id+'.webp','start-'+id+'.webp')
-await copy('start/atelier-friedrich-3.webp','start-atelier.webp')
+await copy('start/atelier-friedrich-wanderer-above-the-sea-of-fog-2.webp','start-atelier.webp')
 await save('symbols',{
   categories:Object.entries(colors).map(([id,color])=>({id,title:pair(id),color,shape:pictograms[id]})),
   periods:Object.entries(periods).map(([id,[,,color]])=>({id,title:pair(id),color}))
