@@ -1,3 +1,5 @@
+import {hullOf} from '../sailHulls.js'
+
 // The battles with a page of their own. Each entry loads its own module on demand.
 // `sea` marks battles between ships, which have no terrain.
 // `at` is the battlefield, which ties events of History of the World to the battle.
@@ -238,6 +240,8 @@ export const yearText=(year,german)=>year<0?-year+(german?' v. Chr.':' BC'):Stri
 export const battleOf=([year,,,kind,,lon,lat])=>kind==='b'||kind==='w'?battles.find(b=>b.year===year&&[b.at,...b.near||[]].some(([x,y])=>Math.hypot((x-lon)*.65,y-lat)<.06)):undefined
 
 export async function loadBattle(id){
-  const {default:data}=await import(`./${id}.js`)
+  const {default:data}=await import(`./${id}.js`),{sea}=data,{year}=battles.find(b=>b.id===id)
+  // Warships under sail get the hull of their navy and time.
+  if(sea)for(const s of sea.ships){const hull=hullOf(year,sea.banners?.[s.code]??(sea.ensigns??['white','french','spanish'])[s.army]);if(hull)s.hull=hull}
   return data
 }

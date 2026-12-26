@@ -301,6 +301,8 @@ struct TerrainModel: UIViewRepresentable {
     var layers=TerrainLayers()
     /// Draws the sharp relief of the research map once it is loaded.
     var relief:Relief?
+    /// Guns above the terrain of a land battle.
+    var guns:[GunMark]=[]
 
     func makeUIView(context:Context)->MeshView {MeshView()}
     func updateUIView(_ view:MeshView,context:Context) {
@@ -309,7 +311,7 @@ struct TerrainModel: UIViewRepresentable {
         let spread=max(1,(l.tint.last ?? grid.max)-(l.tint.first ?? grid.min)),stress=6*min(1.6,max(0.7,pow(250/spread,0.4)))
         let mips=shape.map { floor(log2(Double(max($0.nx,$0.ny))))+1 } ?? 1
         let cover=l.paper == .research ? (l.tint.first ?? 0,l.tint.last ?? 0):(image==nil ? 0:l.opacity,modern==nil ? 0:l.modern)
-        view.show(MeshScene(pipeline:relief==nil ? "terrain":"research",images:[image,modern,nil],relief:relief,dem:dem,columns:min(grid.nx-1,720),rows:min(grid.ny-1,720)) { size,cols,rows in
+        view.show(MeshScene(pipeline:relief==nil ? "terrain":"research",images:[image,modern,nil],relief:relief,dem:dem,columns:min(grid.nx-1,720),rows:min(grid.ny-1,720),uniforms:{ size,cols,rows in
             let k=c.scale(size),rise=dem.relief*c.gain
             return [SIMD4(cols,rows,Float(2*k/size.width),Float(2*k/size.height)),
                     SIMD4(Float(c.center.x),Float(c.center.y),Float(c.aspect),c.pitch==0 ? 0:Float(rise)),
@@ -320,7 +322,7 @@ struct TerrainModel: UIViewRepresentable {
                     SIMD4(l.tone.paper*(l.paper == .plate && l.tone.share>=0 ? 1.12:1),l.tone.share),SIMD4(l.tone.ink,l.tone.land),
                     SIMD4(Float(grid.depth*c.aspect),Float(grid.depth),Float((shape?.unit ?? 0)*32767),pen),
                     SIMD4(Float(stress),Float(c.gain),Float(grid.max),Float(mips))]
-        })
+        },guns:guns.map { gun in (gun.model,{ c.place(gun,in:$0,on:dem) }) }))
     }
 }
 
@@ -334,6 +336,8 @@ struct MeshScene {
     let dem:Elevation
     let columns,rows:Int
     let uniforms:(CGSize,Float,Float)->[SIMD4<Float>]
+    /// The guns above the terrain: the model and its place on a screen of a size.
+    var guns:[(model:String,place:(CGSize)->GunPlace)]=[]
 }
 
 /// Draws one scene when something changes. Nothing runs between updates.
@@ -345,6 +349,7 @@ final class MeshView: MTKView {
     private var pipelines:[String:MTLRenderPipelineState]=[:]
     private let queue:MTLCommandQueue?
     private var depth:MTLDepthStencilState?
+    private lazy var models=GunModels()
     private lazy var blank:MTLTexture? = {
         let desc=MTLTextureDescriptor.texture2DDescriptor(pixelFormat:.rgba8Unorm,width:1,height:1,mipmapped:false)
         let texture=device?.makeTexture(descriptor:desc)
@@ -458,6 +463,11 @@ final class MeshView: MTKView {
               let command=queue?.makeCommandBuffer(),let encoder=command.makeRenderCommandEncoder(descriptor:pass) else {return}
         let uniforms=scene.uniforms(size,Float(scene.columns),Float(scene.rows))
         let length=MemoryLayout<SIMD4<Float>>.stride*uniforms.count
+        // The guns get the nearest tenth of the depth, so that the terrain never covers them.
+        let port=MTLViewport(originX:0,originY:0,width:Double(drawable.texture.width),height:Double(drawable.texture.height),znear:0,zfar:1)
+        var back=port,front=port
+        back.znear=0.1;front.zfar=0.1
+        encoder.setViewport(back)
         encoder.setRenderPipelineState(pipeline)
         encoder.setDepthStencilState(depth)
         encoder.setVertexBytes(uniforms,length:length,index:0)
@@ -469,6 +479,18 @@ final class MeshView: MTKView {
         for (i,texture) in scene.textures.enumerated() {encoder.setFragmentTexture(texture,index:4+i)}
         if !scene.spots.isEmpty {encoder.setFragmentBytes(scene.spots,length:MemoryLayout<SIMD4<Float>>.stride*scene.spots.count,index:1)}
         encoder.drawPrimitives(type:.triangleStrip,vertexStart:0,vertexCount:scene.rows*(2*scene.columns+4))
+        if !scene.guns.isEmpty,let ink=self.pipeline("gun") {
+            encoder.setRenderPipelineState(ink)
+            encoder.setViewport(front)
+            for gun in scene.guns {
+                guard let corners=models.buffer(gun.model,device) else {continue}
+                var place=gun.place(size)
+                encoder.setVertexBytes(&place,length:MemoryLayout<GunPlace>.stride,index:0)
+                encoder.setFragmentBytes(&place,length:MemoryLayout<GunPlace>.stride,index:0)
+                encoder.setVertexBuffer(corners,offset:0,index:1)
+                encoder.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:corners.length/16)
+            }
+        }
         encoder.endEncoding()
         command.commit()
         command.waitUntilScheduled()

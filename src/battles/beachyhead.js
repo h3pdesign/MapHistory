@@ -183,7 +183,7 @@ red.forEach((s,k)=>fight((k<7?2.8:3.1+k%5*.05).toFixed(2),(k<7?5.6:k<14?4.9:5.6)
 blue.forEach((s,k)=>{fight((2.1+k%4*.05).toFixed(2),5.5,s,french[54+k]);if(k<8)pairs.push(`${2.6+k%3*.1} 5.4 ${french[46+k]} ${s}`)})
 
 export default seaBattle({
-  course,old:true,up:67,
+  course,up:67,
   id:'beachyhead',title:['Battle of Beachy Head','Seeschlacht von Beachy Head'],colours:['#a81f2d','#2459a8','#b86a08'],
   commands:['Torrington','Tourville','Evertsen'],
   plan:{height:900,drawn:true},

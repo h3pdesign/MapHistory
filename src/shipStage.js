@@ -119,7 +119,7 @@ function modelOfSpec(spec,{scene,light}){
     return {length:v.length,beam:v.beam,wide:v.wide,box,dry:v.dry,casters:()=>[mesh],update(){},dispose(){v.mesh.dispose();v.lines?.dispose();mesh.material.dispose();lines&&lines.material.dispose();side.dispose();cloth.dispose()}}
   }
   const yard=shipYard(scene,light,1),flags=flagLocker(scene,light,6),steel=isSteel(spec.kind)&&steelYard(scene,light,1,yard.view,yard.shadowView)
-  const ship=spec.own?{kind:ownKind(formOf(spec),spec.own)}:{kind:spec.kind,old:spec.old},p=steel?steelPoints(spec.kind):pointsOf(formOf(ship)),cell=flagOf[spec.flag],jack=flagOf[spec.jack]
+  const ship=spec.own?{kind:ownKind(formOf(spec),spec.own)}:{kind:spec.kind,hull:spec.hull},p=steel?steelPoints(spec.kind):pointsOf(formOf(ship)),cell=flagOf[spec.flag],jack=flagOf[spec.jack]
   if(steel)steel.add(spec.kind,2,{...flat,aim:0,trained:0})
   else if(isOared(spec.kind))yard.add(spec.kind,2,{...flat,nation:spec.nation||0,trim:[.3,.8,lookOf[spec.look]??0,0],fall:[0,0,0,0],top:[0,0,0,1],set:p.sails?[1,1,0,p.oars?.3:0]:[1,0,0,p.oars?.3:0]})
   else yard.add(formOf(ship),2,{...flat,nation:spec.nation||0,trim:[.32,.85,lookOf[spec.look]??0,0],fall:[0,0,0,0],top:[0,0,0,.9],set:[1,1,1,0]})
@@ -134,7 +134,7 @@ function modelOfSpec(spec,{scene,light}){
   return {length:p.length,beam:p.beam,wide:p.oars?p.beam*2.9:0,box,flags,casters:()=>[...yard.casters(),...steel?steel.casters():[]],update(view){yard.view.value.copy(view)},shadow(view){yard.shadowView.value.copy(view)},dispose(){yard.dispose();steel&&steel.dispose();flags.dispose()}}
 }
 /**
- * Shows a model. spec: {model:'voyage',name}, {model:'liner',size,form} or {model:'battle',kind,look,old,nation,flag,jack,own}, where own are
+ * Shows a model. spec: {model:'voyage',name}, {model:'liner',size,form} or {model:'battle',kind,look,hull,nation,flag,jack,own}, where own are
  * the measurements of a single ship for ownKind in shipModel.js. Gives back
  * {canvas,resize,view(angle,height,zoom),dispose}. still renders single pictures only, for scripts/ship-pictures.mjs.
  */

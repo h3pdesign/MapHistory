@@ -217,7 +217,9 @@ export async function packSea(out,battles,shaders,models={},measured={}){
     const steps=a=>{let last=0;return Buffer.from(Int32Array.from(a,v=>{const by=v-last;last=v;return by}).buffer)}
     const f3='float3',hull=[[f3,'position'],[f3,'normal'],['float2','uv'],[f3,'aHome'],['float','aBillow'],['colour','aColour'],['bytes','aId']],rope=[[f3,'position'],['colour','aColour'],['bytes','aId']]
     const berth=['iPlace','iTurn','iTrim','iFall','iTop','iSet'].map(n=>['float4',n]),yard=M.shipYard(scene,light,1)
-    const kinds=Object.fromEntries(Object.entries(M.classes).map(([name])=>[name,Object.entries(M.modelOf).find(([,[n]])=>n===name)[0]]))
+    // Of the hulls by navy and time only those that a battle or the register shows.
+    const shown=new Set([...battles.flatMap(b=>b.sea.ships),...Object.values(models),...Object.values(measured)].map(s=>M.modelOf[M.formOf(s)]?.[0]))
+    const kinds=Object.fromEntries(Object.entries(M.classes).filter(([name,c])=>!c.form||shown.has(name)).map(([name])=>[name,Object.entries(M.modelOf).find(([,[n]])=>n===name)[0]]))
     const kits=[]
     let model
     for(const [name,kind] of Object.entries(kinds))for(const detail of [0,1,2]){
@@ -385,7 +387,7 @@ export async function packSea(out,battles,shaders,models={},measured={}){
 function standOf(M,spec,flagName,single){
   if(spec.model==='voyage')return {name:spec.name}
   if(spec.model==='liner')return {name:spec.name,size:spec.size,form:spec.form}
-  const ship=single?{kind:single.kind}:{kind:spec.kind,old:spec.old},steel=M.isSteel(spec.kind),oared=M.isOared(spec.kind),p=steel?M.steelPoints(spec.kind):M.pointsOf(M.formOf(ship)),look=M.lookOf[spec.look]??0,flags=[]
+  const ship=single?{kind:single.kind}:{kind:spec.kind,hull:spec.hull},steel=M.isSteel(spec.kind),oared=M.isOared(spec.kind),p=steel?M.steelPoints(spec.kind):M.pointsOf(M.formOf(ship)),look=M.lookOf[spec.look]??0,flags=[]
   const three=v=>[v[0],v[1],v[2]||0],size=steel?(p.small?2.4:4.6):p.length*.1
   if(spec.flag){
     const cell=flagName(spec.flag)
