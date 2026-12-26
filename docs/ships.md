@@ -89,6 +89,13 @@ A ship has a folder there with four files:
 - Breadth is 24 ft 10 in on the draught and 24 ft 3 in in Bligh's book. The lines give the smaller figure.
 - Not on the draughts used: the stern from behind, places of the four guns, colours. Most spars follow Steel's rules.
 
+### USS Constitution
+
+- Measured on the draught of 1794 (tracing No. 14925) and on plans of the Boston Navy Yard of 1927 to 1931: inboard profile 27772, spar deck 24422, gun deck 24423, orlop 22673, spars and rigging 21227. The [USS Constitution Museum](https://ussconstitutionmuseum.org/discover-learn/modeler-resources/) publishes them. They are linked, not copied.
+- Deck heights follow the figures written on the draught, not the plan of 1931, where the decks lie about a foot higher.
+- Two states: the war of 1812 and the first cruise of 1798 with Hercules, yellow streak and netting.
+- Not certain: rooms as they were in 1812 (the plans are of 1931, none was found for the berth deck), carvings, which spar deck ports had guns.
+
 ## The Bismarck
 
 [The special](https://h3pdesign.github.io/MapHistory/#ships?special=bismarck) shows side view (grey or with the Baltic stripes), lengthwise section, a cross-section at any frame, the deck, the armour and turret Anton with shells, plane, propeller and rudder.
