@@ -21,7 +21,7 @@
 #start .searchResults h2 span{font-weight:500}
 .searchResults ul{margin:0;padding:0;list-style:none}
 .searchResults a{display:block;padding:7px 16px;color:var(--text);text-decoration:none}
-.searchResults a:is(:hover,:focus-visible){background:var(--sunken);outline:0}
+.hero .searchResults a:is(:hover,:focus-visible){background:var(--tint);outline:0;box-shadow:none}
 .searchResults strong{display:block;font-size:14px;font-weight:600}
 .searchResults small{display:block;margin-top:1px;font-size:12.5px;color:var(--muted)}
 .searchResults .allResults{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--accent)}
