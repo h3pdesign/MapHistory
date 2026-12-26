@@ -12,7 +12,7 @@ const read=name=>JSON.parse(readFileSync(new URL(`../../public/${name}.json`,imp
 test('every aircraft and airship has a picture, a kind, sources and texts in both languages',()=>{
   const taken=new Set([...ships,...landModels].map(s=>s.id)),names=new Map(read('history/manifest').pages.flatMap((_,i)=>read('history/index-'+i)).map(r=>[r[0]+' '+r[9],r[10]]))
   assert.equal(new Set(air.map(s=>s.id)).size,air.length)
-  assert.equal(air.length,88,'the start page and docs/ships.md name their number')
+  assert.equal(air.length,89,'the start page and docs/ships.md name their number')
   for(const s of air){
     assert.ok(!taken.has(s.id)&&s.c&&s.k&&Number.isFinite(s.y)&&(!s.z||s.z>=s.y),s.id)
     assert.ok(existsSync(new URL('../../public/'+s.picture,import.meta.url)),s.picture)
