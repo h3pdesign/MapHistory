@@ -1829,6 +1829,18 @@ void paint(){
   else if(kind==9){float f=fwidth(q.x)*8.;c*=mix(mix(.4,1.15,1.-abs(fract(q.x*8.)-.5)*2.),.78,ramp(.35,1.1,f));gloss=.7;}
   else if(kind==10){float2 f=fwidth(q),g=.5-abs(fract(q)-.5),e=float2(1.-ramp(.008+f.x*.4,.02+f.x*1.2,g.x),1.-ramp(.008+f.y*.4,.02+f.y*1.2,g.y));c*=1.-.35*max(e.x,e.y)*(1.-ramp(.1,.4,max(f.x,f.y)));gloss=1.;}
   else if(kind==11){float4 s=uSide.sample(edged,q);if(s.a<.5){discard_fragment();gone_=true;return;}c=s.rgb;gloss=.2;}
+  else if(kind>=12){
+    // The fine sheets of the soldiers, see sheets() in src/tv/stand.js: cloth, leather, fur, mail, scales and tartan shade the colour and stand in relief.
+    int k=kind-12;float2 qx=dfdx(q),qy=dfdy(q),size=float2(.875/6.,.875);
+    float relief=k==0?.7:k==1?.5:k==2?1.4:k==3?2.:k==4?2.2:.4;
+    float2 tx=clamp(qx*size,-size/28.,size/28.),ty=clamp(qy*size,-size/28.,size/28.),cell=float2(float(k)/6.+.0625/6.,.0625);
+    float3 s=uCloth.sample(edged,cell+fract(q)*size,gradient2d(tx,ty)).rgb;
+    float3 way=float3(.3,.6,.1);float at=dot(s,way),far=1.-ramp(.1,.5,max(length(qx),length(qy)));
+    float2 rise=float2(dot(uCloth.sample(edged,cell+fract(q+qx)*size,gradient2d(tx,ty)).rgb,way)-at,dot(uCloth.sample(edged,cell+fract(q+qy)*size,gradient2d(tx,ty)).rgb,way)-at)*relief*far;
+    float3 sx=normalize(dfdx(vWorld)),sy=normalize(dfdy(vWorld)),r1=cross(sy,n),r2=cross(n,sx);float det=dot(sx,r1);
+    n=normalize(abs(det)*n-sign(det)*(rise.x*r1+rise.y*r2));
+    c*=s*(.95+.1*grain.z);gloss=k==3||k==4?.9:k==1?.25:.05;
+  }
   else c*=.9+.2*grain.z;
   float lit=sunlit(vWorld+n*.0035*light_.uSpan),d=dot(n,light_.uSun);
   float3 ambient=mix(light_.uHorizon*float3(.26,.28,.28),light_.uZenith*.45+light_.uHorizon*.5,n.y*.5+.5);
@@ -1951,6 +1963,18 @@ void paint(){
   else if(kind==9){float f=fwidth(q.x)*8.;c*=mix(mix(.4,1.15,1.-abs(fract(q.x*8.)-.5)*2.),.78,ramp(.35,1.1,f));gloss=.7;}
   else if(kind==10){float2 f=fwidth(q),g=.5-abs(fract(q)-.5),e=float2(1.-ramp(.008+f.x*.4,.02+f.x*1.2,g.x),1.-ramp(.008+f.y*.4,.02+f.y*1.2,g.y));c*=1.-.35*max(e.x,e.y)*(1.-ramp(.1,.4,max(f.x,f.y)));gloss=1.;}
   else if(kind==11){float4 s=uSide.sample(edged,q);if(s.a<.5){discard_fragment();gone_=true;return;}c=s.rgb;gloss=.2;}
+  else if(kind>=12){
+    // The fine sheets of the soldiers, see sheets() in src/tv/stand.js: cloth, leather, fur, mail, scales and tartan shade the colour and stand in relief.
+    int k=kind-12;float2 qx=dfdx(q),qy=dfdy(q),size=float2(.875/6.,.875);
+    float relief=k==0?.7:k==1?.5:k==2?1.4:k==3?2.:k==4?2.2:.4;
+    float2 tx=clamp(qx*size,-size/28.,size/28.),ty=clamp(qy*size,-size/28.,size/28.),cell=float2(float(k)/6.+.0625/6.,.0625);
+    float3 s=uCloth.sample(edged,cell+fract(q)*size,gradient2d(tx,ty)).rgb;
+    float3 way=float3(.3,.6,.1);float at=dot(s,way),far=1.-ramp(.1,.5,max(length(qx),length(qy)));
+    float2 rise=float2(dot(uCloth.sample(edged,cell+fract(q+qx)*size,gradient2d(tx,ty)).rgb,way)-at,dot(uCloth.sample(edged,cell+fract(q+qy)*size,gradient2d(tx,ty)).rgb,way)-at)*relief*far;
+    float3 sx=normalize(dfdx(vWorld)),sy=normalize(dfdy(vWorld)),r1=cross(sy,n),r2=cross(n,sx);float det=dot(sx,r1);
+    n=normalize(abs(det)*n-sign(det)*(rise.x*r1+rise.y*r2));
+    c*=s*(.95+.1*grain.z);gloss=k==3||k==4?.9:k==1?.25:.05;
+  }
   else c*=.9+.2*grain.z;
   float lit=sunlit(vWorld+n*.0035*light_.uSpan),d=dot(n,light_.uSun);
   float3 ambient=mix(light_.uHorizon*float3(.26,.28,.28),light_.uZenith*.45+light_.uHorizon*.5,n.y*.5+.5);

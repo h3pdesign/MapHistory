@@ -93,6 +93,24 @@ function hangar({plane,early,airship,land,title,sub}){
   const tall=high*.72,broad=tall*1024/192
   return {length:size,beam:span,box,dry:true,air:true,from:-long/2,to:long/2,mid:0,long,wide:deep,sea:-floor,high:floor-low,lip:0,plate:[0,floor-high*.5,deep/2+.004*size,broad,tall]}
 }
+// The fine sheets of src/land/kit.js for cloth, leather, fur, mail, scales and tartan, told apart by their relief. All of them lie side by side
+// on the picture 'cloth', each with a border of its own repeat, and the shader that scripts/tv-sea.mjs makes lays them over the colour.
+const reliefs=[.7,.5,1.4,2,2.2,.4],FINE=12,CELL=256,EDGE=16
+function sheets(parts){
+  const strip=document.createElement('canvas'),c=strip.getContext('2d'),laid=new Set
+  strip.width=CELL*reliefs.length;strip.height=CELL
+  for(const {material:m} of parts)if(m.bumpMap&&!laid.has(m.map.image)){
+    const i=reliefs.indexOf(m.bumpScale),size=CELL-EDGE*2
+    if(i<0)throw Error('Unknown sheet of a soldier')
+    laid.add(m.map.image)
+    c.save();c.beginPath();c.rect(i*CELL,0,CELL,CELL);c.clip()
+    for(const x of [-1,0,1])for(const y of [-1,0,1])c.drawImage(m.map.image,i*CELL+EDGE+x*size,EDGE+y*size,size,size)
+    c.restore()
+  }
+  if(!laid.size)return
+  flush()
+  native.paint('cloth',c.canvas.id)
+}
 /** Trodden earth with a little grass, as src/planeStage.js has it. */
 function earth(c,x,y,w,h){
   let s=11
@@ -107,7 +125,8 @@ function ground({land,title,sub}){
   const soil=size*.018,long=made.foot.max.x-made.foot.min.x+size*.12,deep=made.foot.max.z-made.foot.min.z+size*.12,high=size*.055
   // Its camouflage repeats. Each paint lies on the picture as often as the model needs it, and the earth below them all.
   const W=1536,bands=new Map(),rows=[],index=[]
-  for(const {material:{map},geometry} of made.group.children)if(map){
+  sheets(made.group.children)
+  for(const {material:{map,bumpMap},geometry} of made.group.children)if(map&&!bumpMap){
     const uv=geometry.attributes.uv,b=bands.get(map.image)||[Infinity,Infinity,-Infinity,-Infinity]
     for(let i=0;i<uv.count;i++){const u=uv.getX(i),v=uv.getY(i);b[0]=Math.min(b[0],u);b[1]=Math.min(b[1],v);b[2]=Math.max(b[2],u);b[3]=Math.max(b[3],v)}
     bands.set(map.image,b)
@@ -124,9 +143,9 @@ function ground({land,title,sub}){
   earth(c,0,Math.ceil(tall),W,floor)
   const {elements:e}=made.group.matrixWorld,grow=Math.hypot(e[0],e[1],e[2])
   for(const {material:m,geometry:g} of made.group.children){
-    const p=g.attributes.position,n=g.attributes.normal,t=g.attributes.uv,b=m.map&&bands.get(m.map.image),first=rows.length/12,kind=b?SIDE:m.metalness>.7?METAL:PAINT,{r,g:green,b:blue}=m.color
+    const p=g.attributes.position,n=g.attributes.normal,t=g.attributes.uv,fine=m.bumpMap&&m.map.repeat.x,b=!fine&&m.map&&bands.get(m.map.image),first=rows.length/12,kind=fine?FINE+reliefs.indexOf(m.bumpScale):b?SIDE:m.metalness>.7?METAL:PAINT,{r,g:green,b:blue}=m.color
     for(let i=0;i<p.count;i++){
-      const over=b?[(t.getX(i)-b.left)*b.side/W,1-(b.top+(b.up-(t.getY(i)-b.low))*b.side)/paint.height]:[0,0]
+      const over=b?[(t.getX(i)-b.left)*b.side/W,1-(b.top+(b.up-(t.getY(i)-b.low))*b.side)/paint.height]:fine?[t.getX(i)*fine,t.getY(i)*fine]:[0,0]
       rows.push(p.getX(i)*grow-x0,p.getY(i)*grow-y0,p.getZ(i)*grow-z0,n.getX(i),n.getY(i),n.getZ(i),...over,...b?[.12,.12,.1]:[r,green,blue],kind)
     }
     if(g.index)for(let i=0;i<g.index.count;i++)index.push(first+g.index.getX(i))

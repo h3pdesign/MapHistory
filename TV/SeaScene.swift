@@ -28,6 +28,8 @@ struct SeaPlan: Decodable {
         /// A steel ship has funnels (place, height, width) and trains her main guns: place, bearing, reach, length in front of the centre and size.
         let steel,small,german,stands,low:Bool?
         let funnels,barrels:[[Double]]?
+        /// The height of her flag.
+        let flagSize:Double?
         /// The flight deck of a carrier: its fore and aft end, height and width.
         let flight:[Double]?
         /// A ship of oars or a galleon. She fights with arrows, with arquebuses (shot), with guns over the bow, or with these and broadsides (all).
@@ -711,9 +713,9 @@ final class SeaScene {
         flags.removeAll(keepingCapacity:true);lanterns.removeAll(keepingCapacity:true);beams.removeAll(keepingCapacity:true);wakes.removeAll(keepingCapacity:true)
         light.marksAt=SIMD4(Float(target.x),Float(target.z),Float(1/clamp(far*2.6,420,5200)),0)
         let planes=Self.planes(through),gale=plan.gale
-        func flag(_ s:Ship,_ p:[Double],_ size:Double,_ cell:Int,_ seed:Double) {
+        func flag(_ s:Ship,_ p:[Double],_ size:Double,_ cell:Int,_ seed:Double,_ turn:Double?=nil) {
             let q=s.point(p)
-            flags+=[Float(q.x),Float(q.y),Float(q.z),Float(size),Float(cell),Float(seed)]
+            flags+=[Float(q.x),Float(q.y),Float(q.z),Float(size),Float(Double(cell)+(turn.map { 0.02+0.45*$0 } ?? 0)),Float(seed)]
         }
         let order=ships.compactMap { $0 }.map { (s:$0,d:simd_distance($0.at+SIMD3(0,15,0),eye)) }.sorted { $0.d<$1.d }
         var fine=7
@@ -735,10 +737,13 @@ final class SeaScene {
                 if detail==0,d<2600 {detail=1}
                 berths[Berth(name:model,detail:detail,steel:true),default:[]]+=[s.at.x,s.at.y,s.at.z,0,q.x,q.y,q.z,q.w,aim,k,min(1,harm(i,t)*1.6),0].map(Float.init)
                 guard d<4200 else {continue}
-                let colours=plan.ensigns[ship.army],seed=Double(i)*1.7,small=ship.small==true,german=ship.german==true,size=small ? 2.4:4.6
-                flag(s,ship.ensign,size,colours,seed)
-                if d<1500,!small,!german {flag(s,ship.jacks[0],size*0.6,plan.jack,seed+1)}
-                if let m=ship.lead {flag(s,[ship.tops[m][0],ship.tops[m][1]+0.6],size*0.7,german ? colours:ship.colours,seed+3)}
+                let colours=plan.ensigns[ship.army],seed=Double(i)*1.7,small=ship.small==true,german=ship.german==true,size=ship.flagSize ?? (small ? 2.4:4.6)
+                // A ship under steam makes her own wind, so her flags stream aft unless she lies still. As streaming() in src/seaView.js, the fraction holds the direction.
+                let go=1.8*going,x=Double(light.wind.x)-sin(s.heading*rad)*go,z=Double(light.wind.y)+cos(s.heading*rad)*go
+                var turn=atan2(z,x)/Double.pi/2;turn-=floor(turn)
+                flag(s,ship.ensign,size,colours,seed,turn)
+                if d<1500,!small,!german {flag(s,ship.jacks[0],size*0.6,plan.jack,seed+1,turn)}
+                if let m=ship.lead {flag(s,[ship.tops[m][0],ship.tops[m][1]+0.6],size*0.7,german ? colours:ship.colours,seed+3,turn)}
                 continue
             }
             if ship.oared==true,let model=ship.model {
