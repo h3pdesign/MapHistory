@@ -1,14 +1,14 @@
 import {createElement,ChevronLeft,ChevronRight,Maximize,Minus,Pause,Play,Plus} from 'lucide'
 import {readingTime} from '../readingTime.js'
 import {TAU,clamp} from './kit.js'
+import {loadEngine} from './list.js'
 import './page.css'
 
 const shape=960/565,speeds=[[1/64,'1/64'],[1/32,'1/32'],[1/16,'1/16'],[1/8,'1/8'],[1/4,'1/4'],[1/2,'1/2'],[1,'1']]
-const machines={'watt-engine':()=>import('./steam/index.js'),'diesel-engine':()=>import('./diesel/index.js'),'benz-engine':()=>import('./benz/index.js')}
 
 /** The page of a running engine: a section that moves, with a guided tour, all parts, gauges and an indicator diagram. machines names them. */
 export async function enginePage(section,id,tools){
-  const {machine}=await machines[id]()
+  const {machine}=await loadEngine(id)
   if(section.isConnected)show(section,machine,tools)
 }
 function show(section,machine,{t,make,drawing,name}){
