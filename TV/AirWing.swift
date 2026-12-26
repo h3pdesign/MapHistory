@@ -238,7 +238,7 @@ final class AirWing {
         return first<=last ? first..<last+1:0..<0
     }
     /// Smoke, splashes and fire between two times. clock turns a time into that of the smoke.
-    func effects(_ from:Double,_ to:Double,clock:(Double)->Double,eye:SIMD3<Double>,boom:((Double,Bool)->Void)?,_ puff:Puffer) {
+    func effects(_ from:Double,_ to:Double,clock:(Double)->Double,eye:SIMD3<Double>,boom:((GunSound.Shot,Double)->Void)?,_ puff:Puffer) {
         for w in scene(to) where to>=w.from && from<w.to {
             let a=(max(from,w.from)-w.from)*w.long,b=(min(to,w.to)-w.from)*w.long
             func when(_ s:Double)->Double {clock(w.from+s/w.long)}
@@ -254,7 +254,7 @@ final class AirWing {
                     if k.right==torpedo {
                         for j in 0..<16 {let j=Double(j);puff(.splash,SIMD3(m.x+r()*9*size,0.5,m.z+r()*9*size),SIMD3(r()*5,(12+j*2)*sqrt(size),r()*5),c,5,5*size,(15-j*0.6)*size)}
                     }
-                    if !torpedo || k.right {boom?(hypot(m.x-eye.x,m.z-eye.z)*0.4,k.right)}
+                    if !torpedo || k.right {boom?(k.right ? .blast:.guns(cal:0.2,count:1,over:0),hypot(m.x-eye.x,m.z-eye.z)*0.4)}
                 }
                 if let run=p.strike?.run {
                     for i in Self.steps(max(0,a-run.from)*3,min(run.until,b-run.from)*3) {let s=Double(i)/3;puff(.smoke,run.at+run.go*s,.zero,when(run.from+s),9,1.4,3.6)}
