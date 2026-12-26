@@ -29,7 +29,13 @@ export const sources={
   hansard:['House of Commons, 3 August 1961','https://api.parliament.uk/historic-hansard/written-answers/1961/aug/03/allied-casualties-in-second-world-war'],
   ijn:['Senshi Sōsho vol. 88, after rikukaigun.org','https://rikukaigun.org/IJN/Data%20on%20IJN%20personnel%201937-1945.html'],
   lisahally:['Wartime NI, U-boats surrender at Lisahally','https://archives.wartimeni.com/article/german-uboats-surrender-at-lisahally/'],
-  osprey:['Osprey, The fleet that survived','https://www.ospreypublishing.com/ca/osprey-blog/2026/the-fleet-that-survived-and-destroyed-itself']
+  huber:['Huber, Journal de la Société statistique de Paris 1920','https://www.numdam.org/item/JSFS_1920__61__42_0.pdf'],
+  noeldeke:['Nöldeke, Schiff und Zeit 43, after Forum Marinearchiv','https://www.forum-marinearchiv.de/smf/index.php/topic,24890.0.html'],
+  mers:['WW2 Naval Matters, Mers el-Kébir','http://ww2navalmatters.blogspot.com/2012/01/french-navy-during-world-war-ii.html'],
+  ffldead:['The Northern Mariner 2015, after Auphan and Mordal','https://www.cnrs-scrn.org/northern_mariner/vol25/tnm_25_375-398.pdf'],
+  torch:['Aux Marins, November 1942','https://www.amedenosmarins.fr/article-novembre-1942-operation-torch-drame-pour-la-marine-113131686.html'],
+  uboatffl:['uboat.net, Free French losses','https://uboat.net/allies/warships/war_losses.html?navy=FFL'],
+  teikoku:['Teikoku Shoin, after the Japanese government’s long-term statistics','https://www.teikokushoin.co.jp/statistics/history/detail/4/']
 }
 export const navies=['de','uk','fr','ru','us','jp']
 export const names={de:['Germany','Deutschland'],uk:['Britain','Großbritannien'],fr:['France','Frankreich'],ru:[['Russia','Russland'],['Soviet Union','Sowjetunion']],us:['United States','USA'],jp:['Japan','Japan'],ot:['Other navies','Andere Marinen'],'-':['Accident or own crew','Unfall oder eigene Hand']}
@@ -48,14 +54,14 @@ export const wars=[
       fleet(0,'jp',[13,0,33,50,12],2,0,['online','nhjp'])
     ],
     fleetNote:['Strength in August 1914. The American ships count from April 1917, when the country entered the war. Destroyers include torpedo boats for Germany. Three British seaplane carriers were lost too.','Stärke im August 1914. Die amerikanischen Verluste zählen ab April 1917, dem Kriegseintritt des Landes. Bei Deutschland sind Torpedoboote unter den Zerstörern. Auch drei britische Flugzeugmutterschiffe gingen verloren.'],
-    // Dead, whether the number is only part of them, what it counts, source.
+    // Dead, missing or captured, whether the numbers are only part of them, what they count, sources.
     dead:[
-      ['de',34836,false,['Killed or died of wounds','Gefallen oder an Wunden gestorben'],'online2'],
-      ['uk',33361,false,['Killed or died, with Royal Marines; the Royal Naval Division on land is not included','Gefallen oder gestorben, mit Royal Marines; ohne die an Land kämpfende Royal Naval Division'],'annual'],
-      ['fr',2648,true,['Only the men lost with seven large ships. We found no reliable total','Nur die Toten von sieben großen Schiffen. Eine verlässliche Gesamtzahl fanden wir nicht'],'nhfr'],
-      ['ru',3331,false,['Killed, drowned, died of wounds or disease; 610 more were missing or captured','Gefallen, ertrunken, an Wunden oder Krankheit gestorben; weitere 610 vermisst oder gefangen'],'kriv1'],
-      ['us',7287,false,['431 in battle and 6,856 from other causes, mostly disease; without Marines','431 im Kampf und 6.856 aus anderen Gründen, meist Krankheit; ohne Marines'],'crs'],
-      ['jp',1178,true,['Only Tsingtao, the Mediterranean and two ships that exploded. We found no reliable total','Nur Tsingtau, Mittelmeer und zwei explodierte Schiffe. Eine verlässliche Gesamtzahl fanden wir nicht'],'nids']
+      ['de',34836,0,false,['Killed or died of wounds','Gefallen oder an Wunden gestorben'],['online2']],
+      ['uk',33361,0,false,['Killed or died, with Royal Marines; the Royal Naval Division on land is not included','Gefallen oder gestorben, mit Royal Marines; ohne die an Land kämpfende Royal Naval Division'],['annual']],
+      ['fr',5521,4994,false,['Count of the navy ministry. 432 of the dead and missing were officers','Zählung des Marineministeriums. 432 der Toten und Vermissten waren Offiziere'],['huber']],
+      ['ru',3331,610,false,['Killed, drowned, died of wounds or disease','Gefallen, ertrunken, an Wunden oder Krankheit gestorben'],['kriv1']],
+      ['us',7287,0,false,['431 in battle and 6,856 from other causes, mostly disease; without Marines','431 im Kampf und 6.856 aus anderen Gründen, meist Krankheit; ohne Marines'],['crs']],
+      ['jp',1178,0,true,['Only Tsingtao, the Mediterranean and two ships that exploded. We found no reliable total','Nur Tsingtau, Mittelmeer und zwei explodierte Schiffe. Eine verlässliche Gesamtzahl fanden wir nicht'],['nids']]
     ],
     // Other ships sunk: navy or null for several, what, number of ships, tonnage, text, source.
     more:[
@@ -75,19 +81,19 @@ export const wars=[
     fleets:[
       fleet(1,'de',[7,0,7,32,57],58,785,['register','roskill']),
       fleet(1,'uk',[15,7,64,181,65],153,76,['fleets','nhuk']),
-      fleet(1,'fr',[7,2,19,78,81],54,44,['fleets','uboatfr','toulon']),
+      fleet(1,'fr',[7,2,19,78,81],56,45,['fleets','uboatfr','uboatffl','toulon']),
       fleet(1,'ru',[3,0,7,61,218],34,102,['achkasov','kriv2']),
       fleet(1,'us',[17,8,37,171,112],82,52,['force','king']),
       fleet(1,'jp',[10,10,36,113,63],144,129,['roskillJp','janac'])
     ],
     fleetNote:['Strength when each country entered the war: Germany, Britain and France in September 1939, the Soviet Union in June 1941, the United States and Japan in December 1941. Destroyers include German torpedo boats and American destroyer escorts. The 785 U-boats were sunk; another 221 were scuttled at the end. The French numbers are the least we could prove.','Stärke beim Kriegseintritt: Deutschland, Großbritannien und Frankreich im September 1939, Sowjetunion im Juni 1941, USA und Japan im Dezember 1941. Unter den Zerstörern sind deutsche Torpedoboote und amerikanische Geleitzerstörer. Die 785 U-Boote wurden versenkt; weitere 221 versenkten ihre Besatzungen am Ende selbst. Die französischen Zahlen sind das, was wir mindestens belegen konnten.'],
     dead:[
-      ['de',28000,true,['Only the men of the U-boats, more than 28,000 of about 40,000. We found no reliable total for the whole navy','Nur die Männer der U-Boote, mehr als 28.000 von rund 40.000. Eine verlässliche Zahl für die ganze Marine fanden wir nicht'],'lisahally'],
-      ['uk',51578,false,['50,758 killed and 820 missing. The Merchant Navy lost 34,902 more','50.758 gefallen und 820 vermisst. Die Handelsmarine verlor weitere 34.902'],'hansard'],
-      ['fr',1300,true,['Only the dead of Mers el-Kébir in July 1940. We found no reliable total','Nur die Toten von Mers el-Kébir im Juli 1940. Eine verlässliche Gesamtzahl fanden wir nicht'],'osprey'],
-      ['ru',154771,false,['47,699 killed, 11,807 died of disease or accidents, 95,265 missing or captured. Many fought on land','47.699 gefallen, 11.807 durch Krankheit oder Unfall gestorben, 95.265 vermisst oder gefangen. Viele kämpften an Land'],'kriv2'],
-      ['us',62614,false,['36,950 in battle and 25,664 from other causes; without Marines','36.950 im Kampf und 25.664 aus anderen Gründen; ohne Marines'],'crs'],
-      ['jp',319077,false,['December 1941 to 1945. Other counts are higher','Dezember 1941 bis 1945. Andere Zählungen liegen höher'],'ijn']
+      ['de',65029,105256,false,['Up to 30 April 1945, the last four months estimated. More than 28,000 of the dead and missing served in U-boats','Bis zum 30. April 1945, die letzten vier Monate geschätzt. Mehr als 28.000 der Toten und Vermissten dienten auf U-Booten'],['noeldeke','lisahally']],
+      ['uk',50758,820,false,['The Merchant Navy lost 34,902 more','Die Handelsmarine verlor weitere 34.902'],['hansard']],
+      ['fr',2187,0,true,['Only Mers el-Kébir (1,297), the Free French up to August 1943 (567) and ten ships in North Africa in 1942 (323). We found no reliable total','Nur Mers el-Kébir (1.297), die Freien Franzosen bis August 1943 (567) und zehn Schiffe in Nordafrika 1942 (323). Eine verlässliche Gesamtzahl fanden wir nicht'],['mers','ffldead','torch']],
+      ['ru',59506,95265,false,['47,699 killed, 11,807 died of disease or accidents. Many fought on land','47.699 gefallen, 11.807 durch Krankheit oder Unfall gestorben. Viele kämpften an Land'],['kriv2']],
+      ['us',62614,0,false,['36,950 in battle and 25,664 from other causes; without Marines','36.950 im Kampf und 25.664 aus anderen Gründen; ohne Marines'],['crs']],
+      ['jp',319077,0,false,['December 1941 to 1945. A government count with the missing and civilian employees gives 414,879 for 1942 to 1948','Dezember 1941 bis 1945. Eine Zählung der Regierung mit Vermissten und Zivilangestellten nennt 414.879 für 1942 bis 1948'],['ijn','teikoku']]
     ],
     more:[
       [null,['Allied merchant ships sunk by Germany, Italy and Japan','Handelsschiffe der Alliierten, von Deutschland, Italien und Japan versenkt'],5150,21570720,['Submarines sank 2,828 of them.','2.828 davon versenkten U-Boote.'],'roskill'],
