@@ -7,6 +7,7 @@ import {buildPlane} from '../planeModel.js'
 import {buildEarlyPlane} from '../earlyPlaneModel.js'
 import {buildAirship} from '../airships.js'
 import {buildLand} from '../land/build.js'
+import {buildAir} from '../airModel.js'
 import {flush} from './canvas.js'
 
 const native=globalThis.native
@@ -81,8 +82,8 @@ function aircraft(made){
   return {length,span,belly,box}
 }
 /** An aircraft on a brass rod over a wooden foot, as src/planeStage.js sets it. */
-function hangar({plane,early,airship,title,sub}){
-  const {length,span,belly,box}=aircraft(plane?buildPlane(plane,{sharp:.75}):early?buildEarlyPlane(early):buildAirship(airship)),size=Math.max(span,length),floor=belly-size*.13,long=size*.34,deep=size*.19,high=size*.036,low=floor-high*1.31,kit=modelKit()
+function hangar({plane,early,airship,land,title,sub}){
+  const {length,span,belly,box}=aircraft(land?buildAir(land,false):plane?buildPlane(plane,{sharp:.75}):early?buildEarlyPlane(early):buildAirship(airship)),size=Math.max(span,length),floor=belly-size*.13,long=size*.34,deep=size*.19,high=size*.036,low=floor-high*1.31,kit=modelKit()
   kit.using({kind:WOOD,colour:tint('#4a2a18')},()=>{kit.box(0,floor-high,0,long,high,deep,{cut:high*.25});kit.box(0,low,0,long*1.07,high*.42,deep*1.13,{cut:high*.15})})
   kit.using({kind:METAL,colour:tint('#b98f38')},()=>{kit.spar([0,floor,0],[0,belly+.25,0],size*.0085,size*.0065,16);kit.spar([0,floor,0],[0,floor+size*.008,0],size*.028,size*.024,24)})
   give('stand',kit.made().mesh)
@@ -151,12 +152,12 @@ function ground({land,title,sub}){
   made.dispose()
   return {length:size,beam:made.span,box:[min.x-x0,0,min.z-z0,max.x-x0,max.y-y0,max.z-z0],dry:true,land:true,from:-long/2,to:long/2,mid:0,long,wide:deep,sea:soil,high:high*1.31,lip:0,plate:[0,-soil-high*.5,deep/2+.004*size,broad,broad*192/1024]}
 }
-/** text holds {plane} of the bombing war, {early} for an aircraft before 1940, {airship}, {land} of a tank, gun or unit, {name} of a vessel of the expeditions, {size,form} of an ocean liner, or the measures of a ship of the battles, with title and sub of the plate. */
+/** text holds {plane} of the bombing war, {early} for an aircraft before 1940, {airship}, {land} of a tank, gun or unit or, with air- before it, of an aircraft or airship of the register, {name} of a vessel of the expeditions, {size,form} of an ocean liner, or the measures of a ship of the battles, with title and sub of the plate. */
 export function stand(text){
   const {title,sub,...given}=JSON.parse(text),make=document.createElement,made=[]
   document.createElement=tag=>{const e=make(tag);if(tag==='canvas')made.push(e);return e}
   try{
-    if(given.plane||given.early||given.airship)return JSON.stringify(hangar({title,sub,...given}))
+    if(given.plane||given.early||given.airship||given.land?.startsWith('air-'))return JSON.stringify(hangar({title,sub,...given}))
     if(given.land)return JSON.stringify(ground({title,sub,...given}))
     let ship=given
     if(given.name||given.form){
