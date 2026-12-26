@@ -106,7 +106,7 @@ The music follows the region and the visible years in **History of the World**, 
 | Jack Tar March | 1890 to 1945 | Recording | John Philip Sousa, 1903, with the Sailor’s Hornpipe in it. Sousa’s Band, 1905. Library of Congress. [Source](https://www.loc.gov/item/jukebox-117899/) |
 | Japanese naval march | 1890 to 1922 | Recording | The disc names no composer. Victor Military Band, 1923. Library of Congress. [Source](https://www.loc.gov/item/jukebox-67552/) |
 | Caravan | 600 BCE to 1900 | New piece | New piece for this atlas in the manner of the period, played by computer. |
-| Chavalcando con un giovine | 1250 to 1460 | Old notes | Song for two voices about a ride with a young man, by the Italian Piero, 14th century. Played by computer from the notes. |
+| Chavalcando con un giovine | 1250 to 1500 | Old notes | Song for two voices about a ride with a young man, by the Italian Piero, 14th century. Played by computer from the notes. |
 | Night watch | 1400 to 2026 | New piece | New piece for this atlas in the manner of the period, played by computer. |
 | Allor che ignuda | 1480 to 1640 | Old notes | Vicente Lusitano from Portugal, 16th century. Played by computer from the notes. |
 | Anima mia, perdona | 1580 to 1700 | Old notes | Claudio Monteverdi, from the fourth book of madrigals, 1603, here for strings. Played by computer from the notes. |
