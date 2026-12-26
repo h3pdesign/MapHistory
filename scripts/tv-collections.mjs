@@ -21,6 +21,7 @@ import {specials as shipSpecials} from '../src/shipSpecials.js'
 import * as sheets from '../src/resolution/draw.js'
 import {check,fx,recorded,spars} from '../src/resolution/plan.js'
 import * as resolution from '../src/resolution/texts.js'
+import {ateliers} from '../src/ateliers/index.js'
 
 const out=process.argv[2]
 if(!out)throw Error('Missing TV resources directory')
@@ -247,6 +248,21 @@ const known=new Map(rows.map((r,i)=>[r[0]+r[9],i+1])),browse=await load('public/
     })
   })
 }
+// Painters at work. TV/EaselPicture.swift and TV/AtelierTV.swift do for the app what src/painting.js, studio.js and atelier.js do.
+{
+  const stories=[],pair=v=>Array.isArray(v)?v:[v,v]
+  for(const [id,read] of Object.entries(ateliers)){
+    const {steps,layers,oval,...story}=await read()
+    if(story.line&&!/^#\w{6}$/.test(story.line))throw Error('Unknown colour of the outline of '+id)
+    stories.push({id,...story,grey:story.grey||30,
+      oval:oval&&Object.fromEntries(Object.entries(oval).map(([name,o])=>[name,Array.isArray(o[0])?o:[o]])),
+      steps:steps.map(({view,year,map,colours,spots,...step})=>({...step,year:pair(year),near:step.near??150,...typeof view==='string'?{place:view}:{cut:view},map:map==='fit'?undefined:map,
+        spots:spots.map(({at,name})=>({at,name})),colours:colours.map(([tone,...name])=>({tone,name:[name[0],name[1]??name[0]]})),
+        layers:layers[step.paint]?.map(([part,look,r,share])=>({part,look,r,share}))||[]})),
+      towns:story.towns?.map(([lon,lat,en,de=en])=>({at:[lon,lat],name:[en,de]}))})
+  }
+  await save('art/ateliers',stories)
+}
 // Cook's Resolution in detail. The app draws the sheets itself, see src/tv/sheet.js, and has the words from here.
 {
   const {parts,proofs,sources,notes,story,doubts,nameYards}=resolution,{cross,crossReach}=sheets,source=await readFile('src/resolution.js','utf8')
@@ -363,6 +379,7 @@ await save('inventions',{subjects:browse.subjects.map(([id,...name])=>({id,name}
 }
 await save('studies',[...studies,...registers].map(([r,m])=>({id:r.id,title:r.title,register:m.kind==='register'})))
 for(const id of ['header','history','expeditions','battles','maps','research','genealogy','art','music','weimar','inventions','ships'])await copy('start/'+id+'.webp','start-'+id+'.webp')
+await copy('start/atelier-friedrich-3.webp','start-atelier.webp')
 await save('symbols',{
   categories:Object.entries(colors).map(([id,color])=>({id,title:pair(id),color,shape:pictograms[id]})),
   periods:Object.entries(periods).map(([id,[,,color]])=>({id,title:pair(id),color}))

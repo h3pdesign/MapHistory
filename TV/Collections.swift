@@ -102,7 +102,7 @@ struct Section: Identifiable {
     /// The group that is open at the start.
     var first=0
 
-    @MainActor static let all:[Section]=[history,expeditions,battles,maps,ships,genealogy,art,music,weimar,inventions,research]
+    @MainActor static let all:[Section]=[history,expeditions,battles,maps,ships,genealogy,atelier,art,music,weimar,inventions,research]
 
     @MainActor private static var history:Section {
         let sheets:[(String,String,String)]=[("spruner500","c. 500 CE","Spruner"),("janvier1762","1762","Janvier"),("europe1812","1812","Andriveau-Goujon"),("sduk1844","1844","SDUK"),("rand1912","1912","Rand McNally")]
@@ -148,6 +148,14 @@ struct Section: Identifiable {
         return Section(id:"battles",title:["Battles","Schlachten"],
                 text:["Old plans, real terrain and the open sea, animated phase by phase.","Alte Pläne, echtes Gelände und offene See, Phase für Phase animiert."],
                 route:.battles,entries:[Entry(title:["All battles","Alle Schlachten"],route:.battles)],tabs:groups,first:3)
+    }
+    private static var atelier:Section {
+        Section(id:"atelier",title:["Watch artists paint","Künstlern beim Malen zusehen"],
+                text:["In the studio the picture grows stroke by stroke. Beside it, chapters with maps tell the story of artist and work.","Im Atelier wächst das Bild Strich für Strich. Daneben erzählen Kapitel mit Karten die Geschichte von Künstler und Werk."],
+                route:.art(.init(mode:"atelier")),entries:[Entry(title:["All \(Atelier.all.count) paintings","Alle \(Atelier.all.count) Gemälde"],route:.art(.init(mode:"atelier")))]
+                    + ["leonardo-mona-lisa","vermeer-girl-with-a-pearl-earring","rembrandt-the-night-watch","friedrich-wanderer-above-the-sea-of-fog"].compactMap { id in
+                        Atelier.of(id).map { Entry(title:$0.title,route:.art(.init(mode:"atelier",paint:id))) }
+                    })
     }
     private static var art:Section {
         Section(id:"art",title:["Art","Kunst"],
@@ -219,7 +227,7 @@ struct CollectionHome: View {
         let parts=(UserDefaults.standard.string(forKey:"open") ?? "").split(separator:"/")
         if parts.first=="inventions",UserDefaults.standard.string(forKey:"region")==nil {return [.inventions(.init(kind:parts.count>1 ? String(parts[1]):"inventions",person:UserDefaults.standard.string(forKey:"person")))]}
         if parts.first=="genealogy" {return [.rulers(.init(person:UserDefaults.standard.string(forKey:"person"),throne:parts.count>1 ? String(parts[1]):nil))]}
-        if parts.first=="art" {return [.art(.init(mode:parts.count>1 ? String(parts[1]):"works",work:UserDefaults.standard.string(forKey:"work"),person:UserDefaults.standard.string(forKey:"person")))]}
+        if parts.first=="art" {return [.art(.init(mode:parts.count>1 ? String(parts[1]):"works",work:UserDefaults.standard.string(forKey:"work"),person:UserDefaults.standard.string(forKey:"person"),paint:UserDefaults.standard.string(forKey:"paint")))]}
         if parts.first=="ships" {return [.ships(parts.last=="detail" ? .init(detail:true):.init(ship:parts.count>1 ? String(parts[1]):nil))]}
         if let section=Section.all.first(where:{ $0.id==parts.first ?? "" }) {
             guard parts.count>1 else {return [section.route]}
