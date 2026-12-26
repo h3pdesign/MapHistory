@@ -2,6 +2,7 @@ import {createElement as icon,ChevronLeft,ChevronRight,Pause,Play,X} from 'lucid
 import {language,onLanguage,languageButton} from './i18n.js'
 import {readingTime} from './readingTime.js'
 import {createPainting} from './painting.js'
+import {createStudio} from './studio.js'
 import './atelier.css'
 
 const t=(en,de)=>language==='de'?de:en
@@ -82,11 +83,11 @@ function drawMap(ctx,w,h,[lon,lat,scale],step,{towns=[],maps=[]},images,share){
 }
 
 // The middle and scale that show all places of a step, or the given ones on a panel of 350 pixels.
-function placeOf({map,spots},w,h){
+function placeOf({map,spots,near=150,note},w,h){
   if(map!=='fit')return [map[0],map[1],map[2]*clamp(Math.min(w,h*1.3)/350,.75,1.6)]
   const xs=spots.map(s=>s.at[0]),ys=spots.map(s=>mercator(s.at[1])),[a,b,c,d]=[Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)]
-  const [low,high]=[mercator(-49),mercator(75)],scale=Math.max(w/255,h/(high-low),Math.min((w-110)/(b-a),(h-110)/(d-c),150))
-  return [clamp((a+b)/2,w/2/scale-130,130-w/2/scale),latitude(clamp((c+d)/2+8/scale,low+h/2/scale,high-h/2/scale)),scale]
+  const [low,high]=[mercator(-49),mercator(75)],scale=Math.max(w/255,h/(high-low),Math.min(Math.max(w*.5,w-110)/(b-a),Math.max(h*.42,h-(note&&near<150?160:110))/(d-c),near))
+  return [clamp((a+b)/2,w/2/scale-130,130-w/2/scale),latitude(clamp((c+d)/2+(note&&near<150&&h>200?-22:8)/scale,low+h/2/scale,high-h/2/scale)),scale]
 }
 
 /** The artist at work: a studio where the picture grows, and beside it the story with a map. */
@@ -101,8 +102,9 @@ export function createAtelier(data,close){
   const ends=[languageButton(q('header'))]
   q('header').append(q('[data-close]'))
   q('[data-close]').onclick=()=>close()
-  const {canvas:frame,hand,sleeve,size}=data.scene
-  let images,painting,k=0,time=0,playing=false,last=0,view=[...data.steps[0].view],place=null,from,spot={x:hand.grip[0]+38,y:hand.grip[1]-62},running=0,near=1
+  // A studio of its own kind has a canvas in perspective. Vermeer's is put together from pieces.
+  const {canvas:frame,hand,sleeve,size,quad}=data.scene
+  let images,painting,studio,k=0,time=0,playing=false,last=0,view=data.steps[0].view,place=null,from,spot=hand&&{x:hand.grip[0]+38,y:hand.grip[1]-62},running=0,near=1,ahead=0
 
   const words=i=>{const s=data.steps[i];return t(...s.title)+t(...s.text)+t(...s.easel)}
   const length=i=>readingTime(words(i),9000)
@@ -139,6 +141,7 @@ export function createAtelier(data,close){
   function go(i,at=0){
     k=clamp(i,0,data.steps.length-1)
     from={view:[...view],place:place&&[...place],at:performance.now()}
+    studio?.leave()
     // Someone who only leafs through sees each finished state at once.
     time=playing?at:length(k)
     q('.taleText').scrollTop=0
@@ -150,7 +153,7 @@ export function createAtelier(data,close){
     if(on&&time>=length(k))time=0
     write();wake()
   }
-  function stop(){playing=false;cancelAnimationFrame(running);running=0;window.removeEventListener('resize',wake)}
+  function stop(){playing=false;cancelAnimationFrame(running);clearTimeout(ahead);running=0;window.removeEventListener('resize',wake)}
   function wake(){if(!running&&images){last=performance.now();running=requestAnimationFrame(tick)}}
 
   function fit(canvas){
@@ -160,9 +163,10 @@ export function createAtelier(data,close){
     ctx.setTransform(dpr,0,0,dpr,0,0)
     return [ctx,w,h]
   }
-  function draw(tip,now){
+  function draw(tip,now,f){
     const [ctx,w,h]=fit(stage)
-    if(!w||!h)return
+    if(!w||!h)return true
+    if(studio)return studio.draw(ctx,w,h,stage.width/w,data.steps[k].view,f,tip,now,still())
     // The view keeps its middle and never leaves the studio.
     const [cx,cy,wide]=view,scale=Math.max(Math.min(w,h*1.02)/wide,w/size[0],h/size[1]),vw=w/scale,vh=h/scale
     const left=clamp(cx-vw/2,0,size[0]-vw),top=clamp(cy-vh/2,0,size[1]-vh)
@@ -240,6 +244,13 @@ export function createAtelier(data,close){
       ctx.drawImage(images.painter,0,0,...size)
       ctx.restore()
     }
+    const [ix,iy]=k?hand.down:hand.grip
+    return (near===0||near===1)&&Math.hypot(spot.x-ix-30,spot.y-iy+52)<1
+  }
+  // While someone reads, the pictures of the next chapters are worked out.
+  function plan(){
+    clearTimeout(ahead)
+    ahead=setTimeout(()=>{if(painting?.prepare())plan()},400)
   }
   function tick(now){
     running=0
@@ -249,7 +260,7 @@ export function createAtelier(data,close){
     if(playing&&time>=whole&&k<data.steps.length-1)return go(k+1)
     if(playing&&time>=whole){time=whole;playing=false;write()}
     const f=from&&!still()?ease(clamp((now-from.at)/2200,0,1)):1
-    if(from){
+    if(from&&!studio){
       view=step.view.map((v,i)=>mix(from.view[i],v,f))
     }
     const [mapping,w,h]=fit(map),aim=placeOf(step,w,h)
@@ -260,11 +271,10 @@ export function createAtelier(data,close){
     }else place=aim
     if(f===1)from=null
     const share=still()&&!playing?1:clamp((time/whole-.07)/.8,0,1),tip=painting.to(k,still()?1:share)
-    draw(tip,now)
+    const rest=draw(tip,now,f)
     if(w&&h)drawMap(mapping,w,h,place,step,data,images,still()?1:clamp(time/whole*4-.6,0,1))
     ;[...bar.children].forEach((b,i)=>b.firstChild.style.setProperty('--part',i<k?1:i>k?0:time/whole))
-    const [ix,iy]=k?hand.down:hand.grip,settled=!tip&&(near===0||near===1)&&Math.hypot(spot.x-ix-30,spot.y-iy+52)<1
-    if(playing||from||!settled&&(!still()||near>0&&near<1))wake()
+    if(playing||from||!(rest&&!tip)&&(!still()||near>0&&near<1))wake()
   }
   q('[data-play]').onclick=()=>play(!playing)
   for(const b of el.querySelectorAll('[data-by]'))b.onclick=()=>go(k+Number(b.dataset.by))
@@ -276,21 +286,23 @@ export function createAtelier(data,close){
   el.start=async()=>{
     write()
     el.classList.add('loading')
-    const own=['work','fresh','room','painter','hand','parts'],shared=['world','europe',...data.maps||[]]
-    const all=await Promise.all([...own.map(n=>load('./'+data.folder+n+(n==='parts'?'.png':'.webp'))),...shared.map(n=>load('./art/atelier/'+n+'.webp'))])
+    const own=quad?['room','front','parts']:['work','fresh','room','painter','hand','parts'],shared=['world','europe',...data.maps||[]]
+    const all=await Promise.all([...quad?[load('./art/works/'+data.work+'.webp')]:[],...own.map(n=>load('./'+data.folder+n+(n==='parts'?'.png':'.webp'))),...shared.map(n=>load('./art/atelier/'+n+'.webp'))])
     // It may be closed again before all is there.
     if(!el.isConnected)return
-    images=Object.fromEntries([...own,...shared].map((n,i)=>[n,all[i]]))
+    images=Object.fromEntries([...quad?['work']:[],...own,...shared].map((n,i)=>[n,all[i]]))
     // Phones hold a smaller picture.
     painting=createPainting(data,images,Math.min(1320,Math.max(820,Math.round(Math.min(innerWidth,innerHeight)*Math.min(2,devicePixelRatio)*.9))))
+    if(quad)studio=createStudio({...data.scene,chalk:data.chalk},images,painting)
+    plan()
     el.classList.remove('loading')
     window.addEventListener('resize',wake)
     el.focus({preventScroll:true})
     playing=!still()
     go(0)
   }
-  el.stop=()=>{stop();images=painting=null;for(const end of ends)end()}
+  el.stop=()=>{stop();studio?.end();images=painting=studio=null;for(const end of ends)end()}
   // For tests and pictures: one state without waiting.
-  el.show=(i,share)=>{stop();k=i;time=length(i)*(share*.8+.07);view=[...data.steps[i].view];from=null;place=null;write();for(let n=0;n<30;n++){last=performance.now();tick(last)}cancelAnimationFrame(running);running=0}
+  el.show=(i,share)=>{stop();k=i;time=length(i)*(share*.8+.07);view=data.steps[i].view;from=null;place=null;write();for(let n=0;n<30;n++){last=performance.now();tick(last)}cancelAnimationFrame(running);running=0}
   return el
 }

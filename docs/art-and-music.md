@@ -12,6 +12,42 @@ Under "At the easel" an artist paints one of the works, layer by layer, while th
 - **Vermeer, Girl with a Pearl Earring.** The studio is that of his Art of Painting. Order of work, layers and pigments follow Vandivere, Wadum and Leonhardt, [The Girl in the Spotlight](https://doi.org/10.1186/s40494-020-0359-6), Heritage Science 8 (2020). Life and history of the picture: [Mauritshuis](https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring), [Essential Vermeer](https://www.essentialvermeer.com/chronology.html), Encyclopedia.com. The look of the green curtain is a guess.
 - The pictures are made by `scripts/ateliers/*.py`, the maps by `scripts/atelier_maps.py`.
 
+### Add a painting
+
+1. Choose a picture of the painter at work in the public domain, best a self-portrait. No photographs of real people.
+2. Describe the cutout, the arm and the canvas in `data/art/ateliers/studios.json` and the layers in `regions.json`, then run `scripts/ateliers/studio.py` and `parts.py`. They write `public/art/atelier/ID`, `src/ateliers/rooms.json` and `src/ateliers/outlines`.
+3. Write the chapters in `src/ateliers/NAME.js` with `story()` and add the work to `src/ateliers/index.js`, also to `easels` for the start page.
+4. `node --test src/atelier.test.js` finds missing layers, pictures and texts. Look at every chapter, above all at the arm.
+
+### Studios and sources of the other paintings
+
+All studio pictures are in the public domain, from Wikimedia Commons, and changed. Nineteen painters have eight chapters each.
+
+| Painter | Studio picture | Sources of the text, besides Encyclopedia.com |
+| --- | --- | --- |
+| Leonardo | Cesare Maccari, Leonardo paints the Mona Lisa, 1863 | Louvre (Focus), Physics World on the C2RMF study |
+| Raphael | Ingres, Raphael and the Fornarina, 1814 | Vatican Museums, ColourLex |
+| Titian | Joseph Nicolas Robert-Fleury, Titian painting his last work | El arte del poder (Acción Cultural Española), German History in Documents, Artble |
+| Anguissola | Self-Portrait at the Easel, Łańcut | World History Encyclopedia, EBSCO, Smarthistory |
+| Artemisia Gentileschi | The painting itself | Royal Collection Trust |
+| Rembrandt | The Artist in his Studio, 1628, panel turned | Rijksmuseum (Operation Night Watch), University of Amsterdam |
+| Leyster | The painting itself | National Gallery of Art |
+| Zurbarán | Saint Luke before the Crucified | Museo del Prado |
+| Poussin | Self-portrait, 1650 | Smarthistory, Fitzwilliam Museum, Utpictura18 |
+| Velázquez | The painting itself | ColourLex |
+| Hogarth | Self-portrait at the easel | National Gallery |
+| Carriera | Self-portrait with the portrait of her sister | Dictionary of Pastellists, National Museum of Women in the Arts |
+| Vigée Le Brun | Self-portrait, 1790, Uffizi | Fashion History Timeline (FIT), Metropolitan Museum |
+| Ingres | Ingres as a Young Man | Fondation Napoléon |
+| Goya | Self-portrait in the Studio | Museo del Prado |
+| Friedrich | Kersting, Friedrich in his Studio, 1811 | National Gallery, Staatliche Museen zu Berlin, Hamburger Kunsthalle |
+| Courbet | The Painter's Studio, cropped | Fondation Napoléon |
+| Bonheur | Georges Achille-Fould, Rosa Bonheur in her studio, 1893 | Metropolitan Museum, National Gallery, Royal Collection Trust |
+| Ivanov | The Studio of Alexander Ivanov in Rome, 1830s | UCL Discovery (Davidson), Arthive, The Moscow Times |
+
+- The order of work is a reconstruction. Pigments not proven for a painting are those usual at the time. The last chapter says so.
+- Some well-known details, such as quotations, come from general knowledge without a page that was read for them.
+
 ## Sources
 
 - Which works and people appear was chosen for this atlas, and every text was written for it. On 25 December 2026 the dates, places, museums and statements were compared with the sources below, not with Wikipedia:

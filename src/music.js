@@ -4,17 +4,23 @@
 //   areas    regions with this music, by the letters of the history panel. x stands for the expeditions,
 //            w for the battles of Napoleon
 //   general  true for a piece that also suits Europe and the whole world in its years
+//   nations  for a sea battle, the piece plays only where one of these names stands among the two sides
+//   alone    true where the pieces of these nations do not mix with music of other countries
 //   gain     below 1 for a file that is louder than the others
 import pieces from './pieces.json' with {type:'json'}
 import {fetch} from './files.js'
 
-/** Pieces for a region and its visible years, the best first. A battle can name its own piece. */
-export function choosePieces({area='A',years:[lo,hi],first}){
+/** Pieces for a region and its visible years, the best first. A battle can name its own piece. A sea battle tells who fights, and their music comes first. */
+export function choosePieces({area='A',years:[lo,hi],first,sides}){
   const shared=({span:[a,b]})=>Math.min(b,hi)-Math.max(a,lo)
   // A piece fits well when its years and the visible ones cover much of each other.
   const fit=p=>(shared(p)+1)/(Math.max(p.span[1],hi)-Math.min(p.span[0],lo)+1)
   const best=list=>list.filter(p=>shared(p)>=0).sort((a,b)=>(b.id===first)-(a.id===first)||fit(b)-fit(a))
-  const own=best(pieces.filter(p=>p.areas.includes(area)))
+  let own=best(pieces.filter(p=>p.areas.includes(area)))
+  if(sides){
+    const theirs=own.filter(p=>p.nations?.some(name=>sides.includes(name)))
+    own=theirs.some(p=>p.alone)?theirs.filter(p=>p.alone):[...theirs,...own.filter(p=>!p.nations)]
+  }else if(area==='n')own=own.filter(p=>!p.alone)
   if(own.length)return own
   const wide=best(pieces.filter(p=>p.general))
   return wide.length?wide:pieces.filter(p=>p.id==='modern')
@@ -26,6 +32,9 @@ const keep=(key,value)=>{try{localStorage.setItem('maphistory.'+key,value)}catch
 export const music={on:false,piece:null,failed:false,volume:.4,adjustable:true}
 // Without sound. A phone that plays it with the click also allows the music that arrives later.
 const silence='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='
+// The pieces heard so far, so that one sea battle after another begins with another piece.
+const heard=[]
+const opening=()=>scene.sides?[...list].sort((a,b)=>heard.lastIndexOf(a.id)-heard.lastIndexOf(b.id))[0]:list[0]
 let song,loaded=null,list=[],scene={area:'A',years:[1919,2026]},timer,fading,turn=0,address,waiting=false
 const tell=()=>{for(const fn of listeners)fn()}
 
@@ -62,6 +71,7 @@ async function start(piece){
   const mine=++turn
   waiting=true
   music.piece=piece
+  heard.push(piece.id)
   music.failed=false
   tell()
   try{
@@ -92,7 +102,10 @@ function onFirstTouch(){
     for(const kind of kinds)removeEventListener(kind,begin,true)
     if(!music.on)return
     if(loaded&&!waiting)song.play().catch(()=>{})
-    else start(music.piece||(list=choosePieces(scene))[0])
+    else{
+      list=choosePieces(scene)
+      start(music.piece||opening())
+    }
   }
   for(const kind of kinds)addEventListener(kind,begin,true)
 }
@@ -110,7 +123,7 @@ export function setMusic(on){
       song.play().catch(()=>{})
     }else{
       if(!loaded){song.src=silence;song.play().catch(()=>{})}
-      start(list.includes(music.piece)?music.piece:list[0])
+      start(list.includes(music.piece)?music.piece:opening())
     }
   }else{
     turn++
@@ -140,7 +153,7 @@ export function setScene(next){
   if(!music.on)return
   timer=setTimeout(()=>{
     list=choosePieces(scene)
-    if(!list.includes(music.piece))start(list[0])
+    if(!list.includes(music.piece))start(opening())
   },1500)
 }
 export function onMusic(fn){
