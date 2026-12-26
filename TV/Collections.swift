@@ -46,7 +46,7 @@ enum CollectionFiles {
 
 /// A place in the app that the start page or another view can open directly.
 enum Destination: Hashable {
-    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),expeditions(String?),journey(String),battles,battle(String),city(String),maps(String?),research(String?),questions
+    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),expeditions(String?),journey(String),battles,battle(String),city(String),maps(String?),research(String?),questions
 
     @MainActor @ViewBuilder var page:some View {
         switch self {
@@ -58,6 +58,7 @@ enum Destination: Hashable {
         case .moon(let start): MoonTV(start:start)
         case .orders(let start): OrdersTV(start:start)
         case .lineage(let start): LineageTV(start:start)
+        case .raids(let start): RaidsTV(start:start)
         case .expeditions(let type): AtlasTV(journeys:type)
         case .journey(let id): AtlasTV(journeys:"",trip:id)
         case .battles: BattlesTV()
@@ -107,7 +108,7 @@ struct Section: Identifiable {
     /// The group that is open at the start.
     var first=0
 
-    @MainActor static let all:[Section]=[history,expeditions,battles,maps,orders]+lineages+[ships,moon,genealogy,atelier,art,music,weimar,inventions,research]
+    @MainActor static let all:[Section]=[history,expeditions,battles,maps,orders]+lineages+[raids,ships,moon,genealogy,atelier,art,music,weimar,inventions,research]
 
     @MainActor private static var history:Section {
         let sheets:[(String,String,String)]=[("spruner500","c. 500 CE","Spruner"),("janvier1762","1762","Janvier"),("europe1812","1812","Andriveau-Goujon"),("sduk1844","1844","SDUK"),("rand1912","1912","Rand McNally")]
@@ -175,6 +176,16 @@ struct Section: Identifiable {
                         faces:start.people.prefix(6).map { "lineages/"+line.file+"/"+$0.key+"-s.webp" })
             }
         }
+    }
+    private static var raids:Section {
+        let data=RaidsData.shared
+        return Section(id:"raids",title:["Germany’s cities in the bombing war","Deutschlands Städte im Bombenkrieg"],
+                text:["The great raids of 1940 to 1945 on the map, and how much of each city lay in ruins at the end.","Die großen Angriffe von 1940 bis 1945 auf der Karte, und wie viel von jeder Stadt am Ende in Trümmern lag."],
+                route:.raids(.init()),entries:RaidsData.views.map { Entry(title:$0.id=="cities" ? ["All cities","Alle Städte"]:$0.name,route:.raids(.init(view:$0.id))) }
+                    + [Entry(title:["On the map","Auf der Karte"],route:.history(area:RaidsData.area))]
+                    + (data?.start ?? []).compactMap { key in
+                        data?.cities.first { $0.key==key }.map { Entry(title:$0.name,years:$0.homes,route:.raids(.init(view:"cities",city:key))) }
+                    })
     }
     private static var atelier:Section {
         Section(id:"atelier",title:["Watch artists paint","Künstlern beim Malen zusehen"],
@@ -266,6 +277,7 @@ struct CollectionHome: View {
         if parts.first=="moon" {return [.moon(.init(mission:UserDefaults.standard.string(forKey:"mission"),fly:UserDefaults.standard.bool(forKey:"fly"),view:parts.count>1 ? String(parts[1]):"moon",list:UserDefaults.standard.string(forKey:"list") ?? "moon"))]}
         if parts.first=="orders" {return [.orders(.init(view:parts.count>1 ? String(parts[1]):"cards",order:UserDefaults.standard.string(forKey:"order")))]}
         if parts.first=="lineage" {return [.lineage(.init(file:parts.count>1 ? String(parts[1]):"rome",view:parts.count>2 ? String(parts[2]):"cards",person:UserDefaults.standard.string(forKey:"person")))]}
+        if parts.first=="raids" {return [.raids(.init(view:parts.count>1 ? String(parts[1]):"cities",city:UserDefaults.standard.string(forKey:"city"),plane:UserDefaults.standard.string(forKey:"plane")))]}
         if parts.first=="ships" {return [.ships(parts.last=="detail" ? .init(detail:parts.count>2 ? String(parts[1]):"resolution"):.init(ship:parts.count>1 ? String(parts[1]):nil))]}
         if let section=Section.all.first(where:{ $0.id==parts.first ?? "" }) {
             guard parts.count>1 else {return [section.route]}

@@ -70,6 +70,8 @@ struct Voyage: Decodable, Sendable {
     let count:Int
     let name:[String]
     let clock:[String]?
+    /// Whether only the days are known, not the hours.
+    let byDay:Bool?
     let moments:[Moment]
 }
 

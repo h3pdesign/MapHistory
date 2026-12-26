@@ -118,7 +118,7 @@ struct AtlasTV: View {
             } hunt: {model.play($0)} close: {model.closeEvent()}
         }else if full,let sail=model.sail {
             Card(tone:.night) {
-                Text(SailPlayer.date(sail.time,tr)).font(.caption24).monospacedDigit()
+                Text(SailPlayer.date(sail.time,sail.voyage,tr)).font(.caption24).monospacedDigit()
                 Text(tr(sail.moment.name)).font(.story(36)).fixedSize(horizontal:false,vertical:true)
                 Text(tr(sail.moment.text)).font(.copy).lineSpacing(4).fixedSize(horizontal:false,vertical:true)
             }.frame(width:560)
@@ -535,6 +535,10 @@ private struct MapSettings: View {
                     }
                     if model.area==OrdersData.area {
                         NavigationLink(value:Destination.orders(.init())) {Label(tr("Overview of all orders","Übersicht aller Orden"),systemImage:"square.grid.2x2")}.buttonStyle(.tv(.prominent)).accessibilityIdentifier("allOrders")
+                    }
+                    if model.area==RaidsData.area {
+                        NavigationLink(value:Destination.raids(.init())) {Label(tr("All cities and their destruction","Alle Städte und ihre Zerstörung"),systemImage:"square.grid.2x2")}.buttonStyle(.tv(.prominent)).accessibilityIdentifier("allRaids")
+                        NavigationLink(value:Destination.raids(.init(view:"aircraft"))) {Label(tr("The aircraft as models","Die Flugzeuge als Modelle"),systemImage:"airplane")}.buttonStyle(.tv).accessibilityIdentifier("aircraft")
                     }
                     if let line=LineageIndex.all.first(where:{ $0.area==model.area }) {
                         NavigationLink(value:Destination.lineage(.init(file:line.file))) {Label(tr(line.button),systemImage:"person.3")}.buttonStyle(.tv(.prominent)).accessibilityIdentifier("lineage")
@@ -1045,7 +1049,7 @@ private struct SailMoments: View {
                             let moment=sail.voyage.moments[i]
                             Button {model.seekMoment(i)} label: {
                                 VStack(alignment:.leading,spacing:2) {
-                                    Text(SailPlayer.date(moment.at,tr,short:true)).font(.small).opacity(0.75)
+                                    Text(SailPlayer.date(moment.at,sail.voyage,tr,short:true)).font(.small).opacity(0.75)
                                     Text(tr(moment.name))
                                 }.frame(maxWidth:.infinity,alignment:.leading)
                             }.buttonStyle(.tv(.row,on:i==sail.at)).id(i)
@@ -1063,9 +1067,10 @@ private struct SailPlayer: View {
     @Bindable var model:AtlasModel
     let tr:Lang
     /// The clock of the campaign itself, so no time zone may change it.
-    static func date(_ minutes:Double,_ tr:Lang,short:Bool=false)->String {
+    static func date(_ minutes:Double,_ voyage:Voyage,_ tr:Lang,short:Bool=false)->String {
         let day=Date.FormatStyle(locale:tr.locale,timeZone:.gmt).day().month(short ? .abbreviated:.wide),hour=Date.FormatStyle(locale:tr.locale,timeZone:.gmt).hour(.twoDigits(amPM:.omitted)).minute(.twoDigits)
         let date=Date(timeIntervalSince1970:minutes*60)
+        if voyage.byDay==true {return date.formatted(day.year())}
         return date.formatted(short ? day:day.year())+", "+date.formatted(hour)
     }
     var body: some View {
@@ -1083,7 +1088,7 @@ private struct SailPlayer: View {
                         Text(tr(sail.moment.text)).font(.copy).lineLimit(4).minimumScaleFactor(0.8)
                     }.frame(maxWidth:.infinity,alignment:.leading)
                     VStack(alignment:.leading,spacing:8) {
-                        Text(Self.date(sail.time,tr)).font(.label).foregroundStyle(Color.ink).monospacedDigit()
+                        Text(Self.date(sail.time,sail.voyage,tr)).font(.label).foregroundStyle(Color.ink).monospacedDigit()
                         Text("\(sail.at+1) / \(sail.voyage.moments.count)")
                     }.font(.small).foregroundStyle(Color.quiet).frame(width:360,alignment:.leading)
                 }.frame(height:170,alignment:.top)
