@@ -43,7 +43,7 @@ const shots={
   roman:['#history?area=R',desk],
   rome:['#history?area=R',desk,plan('Rome')],
   'second-world-war':['#history?area=2',desk],
-  expeditions:['#forster',desk],
+  expeditions:['#forster',desk,page=>page.click('#comparison>button')],
   austerlitz:['#austerlitz-3d',desk,phase('The centre is broken')],
   moon:['#moon?mission=apollo17',desk],
   artist:['#art?paint=vermeer-girl-with-a-pearl-earring',desk,chapter(9)],

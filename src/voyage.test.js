@@ -29,7 +29,7 @@ test('third voyage continues under two successors',()=>{
   }
 })
 
-import {localRoute,searchRoutes} from './catalogue.js'
+import {byPeriod,localRoute,searchRoutes} from './catalogue.js'
 const read=async name=>JSON.parse(await readFile(new URL('../public/expeditions/'+name+'.json',import.meta.url)))
 const manifest=await read('manifest')
 const rows=(await Promise.all(Array.from({length:manifest.pages},(_,i)=>read('index-'+i)))).flat()
@@ -112,4 +112,9 @@ test('voyages bend at their corners',async()=>{
       assert.ok(turn<35,id+' turns '+turn+' at '+b)
     }
   }
+})
+
+test('The menu of journeys lists every journey once, by period',()=>{
+  assert.deepEqual(byPeriod(rows).flatMap(p=>p.rows.map(r=>r.id)).sort(),rows.map(r=>r.id).sort())
+  assert.deepEqual(byPeriod([{id:'cook',year:1772}]).map(p=>p.names[0]),['1700–1799'])
 })

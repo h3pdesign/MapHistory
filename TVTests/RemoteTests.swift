@@ -448,7 +448,7 @@ final class RemoteTests: XCTestCase {
 
     /// The ice of both poles has one switch with a key, in the history and over the journeys, there also on an old map.
     func testIce() {
-        for (page,arguments) in [("history",["-years","1950,2020","-at","10,80,2"]),("expeditions",["-at","10,78,2"])] {
+        for (page,arguments) in [("history",["-years","1950,2020","-at","10,80,2"]),("expeditions/0",["-at","10,78,2"])] {
             let app=launch(page,arguments)
             let map=app.buttons["Map"]
             XCTAssertTrue(map.waitForExistence(timeout:15))
