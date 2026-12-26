@@ -30,6 +30,7 @@ export const airEvents={
   '1938 Flying boats from Southampton to Sydney':'Flugboote von Southampton nach Sydney',
   '1938 The Samoan Clipper is lost':'Der Samoan Clipper geht verloren',
   '1939 Clippers across the North Atlantic':'Clipper über den Nordatlantik',
+  '1940 Attack on Taranto':'Angriff auf Tarent',
   '1941 Attack on Pearl Harbor':'Angriff auf Pearl Harbor',
   '1942 Battle of the Coral Sea':'Schlacht im Korallenmeer',
   '1944 Battle of the Philippine Sea':'Schlacht in der Philippinensee'
