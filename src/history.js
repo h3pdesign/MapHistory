@@ -18,6 +18,7 @@ import {iceSwitch,polar} from './ice.js'
 import {download} from './export.js'
 import {battleOf} from './battles/index.js'
 import {openLink} from './links.js'
+import {leaving} from './trail.js'
 import {byRank,cluster,mix,spread,firstFrom,pickLabels,ticks,timeScale,zoomStep,chapterAt} from './historyIndex.js'
 import {setScene} from './music.js'
 import {readingTime} from './readingTime.js'
@@ -181,6 +182,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     run(id)
   }
   function playVoyage(voyage){
+    if(area.value!==voyage.area)leaving()
     stop()
     closeCard()
     if(area.value===voyage.area&&playable.has(voyage.file))return playable.get(voyage.file)(voyage.id)
@@ -195,14 +197,14 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     return divided.get(plan.id)
   }
   const develop=plan=>withPro(()=>showStages(plan))
-  async function showStages(plan){
+  async function showStages(plan,stage){
     const parts=await withParts(plan)
     if(!visible)return
     stop()
     closeCard()
     days.close()
     camera(...plan.view)
-    stages.open(parts)
+    stages.open(parts,stage)
   }
   // The button on the map for the plan in view.
   const offer=make('button')
@@ -470,6 +472,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   }
   // Leads from the card of an event to another one, or to the same one on the map of another theme.
   async function visit(row,id=area.value){
+    leaving()
     stop()
     gallery?.close()
     if(id!==area.value){
@@ -547,6 +550,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   }
   // The life of an inventor, or one of the works, on the map of the inventors.
   async function showPerson(key,work){
+    leaving()
     stop()
     closeCard()
     gallery?.close()
@@ -1137,8 +1141,9 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     ctx.textBaseline='alphabetic'
     return boxes
   }
-  let quiet=false,routesBefore=true
+  let quiet=false,routesBefore=true,entered='A'
   function enter(){
+    entered=area.value
     if(search.value.trim())pages.open('events')
     stages.close()
     days.close()
@@ -1156,7 +1161,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     home()
     return filter()
   }
-  area.onchange=enter
+  area.onchange=()=>{leaving();return enter()}
   topics.onclick=e=>{
     const button=e.target.closest('button')
     if(!button)return
@@ -1270,7 +1275,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       person:showPerson})
     try{await gallery.open(language,id,key)}catch(e){count.textContent=t('Could not load inventions','Erfindungen nicht verfügbar');console.error(e)}
   }
-  q('allInventions').onclick=()=>openGallery()
+  q('allInventions').onclick=()=>{leaving();openGallery()}
   q('historyRoutes').onclick=()=>{stop();journeys()}
   q('clearRoutes').onclick=clear
   q('historyDB').onclick=async()=>{
@@ -1311,8 +1316,30 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     const row=(await records()).find(r=>r[0]+' '+r[9]===key)
     if(row)await visit(row,row[2]===ART?ART:'A')
   }
-  return {render,openYears,openEvent,openGallery,offerDays,setMap,playDays:days.open,
+  // The theme, years, search and open card for the way back. The map itself is up to src/atlas.js.
+  function bookmark(){
+    const boxes=[major,inventions,arts].map(box=>[box,box.checked]),words=search.value,own=topic,years=kept||{range,preset},card={selected,group,listed,routed}
+    const id=entered,plan=stages.plan,stage=stages.stage,wall=gallery?.place()
+    return async()=>{
+      gallery?.close()
+      area.value=id
+      search.value=words
+      topic=own
+      for(const b of topics.children)b.setAttribute('aria-pressed',b.dataset.topic===topic)
+      for(const [box,on] of boxes)box.checked=on
+      await enter()
+      if(!visible||entered!==id)return
+      ;({range,preset}=years)
+      slice()
+      if(plan)await showStages(plan,stage)
+      if(rows.includes(card.selected))choose(card.selected,card.group,false)
+      else if(card.listed){listed=card.listed;showCard(listed)}
+      else if(card.routed)openRoutes(card.routed.found,card.routed.current)
+      await wall?.()
+    }
+  }
+  return {render,bookmark,openYears,openEvent,openGallery,offerDays,setMap,playDays:days.open,
     // The buttons of another map follow, and what this one played ends.
     renewDays(){playable.clear();days.close()},offerStages,limitStages:stages.limit,home,years:span,showRoutes,showRoads,noRoutes:()=>!allRoutes.checked,noRoads:()=>!allRoads.checked,europeRoads:()=>europeRoads.checked,rails:()=>allRails.checked,ice:frost.years,faiths:()=>({protestant:protestants.checked,catholic:catholics.checked}),noSmall:()=>!smallTowns.checked,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
-    setYears,only,open(){visible=true;if(scope.length){home();filter()}else enter()},close(){stop();halt();visible=false;awaited=null;stages.close();days.close();offerStages(null);version++;closeCard()}}
+    setYears,only,open(){visible=true;if(scope.length){home();filter()}else enter()},close(){stop();halt();gallery?.close();visible=false;awaited=null;stages.close();days.close();offerStages(null);version++;closeCard()}}
 }

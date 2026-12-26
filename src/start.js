@@ -6,8 +6,9 @@ import './battles/tones.js'
 import {regions,studyRegions} from './regions.js'
 import german from './research.de.json'
 import {areaGroups} from './maps.js'
-import {app,macApp,touchApp} from './app.js'
-import {links,sectionOf} from './links.js'
+import {app,touchApp} from './app.js'
+import {links} from './links.js'
+import {easels} from './ateliers/index.js'
 import {journeyGroups} from './startJourneys.js'
 import './start.css'
 import {fetch} from './files.js'
@@ -62,7 +63,7 @@ const sections=()=>[
     rows:[[t('All ships','Alle Schiffe'),''],[t('Ships of discovery','Schiffe der Entdecker'),'?period=discovery&stories'],['HMS Victory','?ship=victory-1795'],['Bismarck','?ship=bismarck']]},
   {id:'art',row:'culture',name:t('Art','Kunst'),
     text:t('Paintings, sculptures and their artists, from ancient Greece to 1860.','Gemälde, Skulpturen und ihre Künstler, vom antiken Griechenland bis 1860.'),
-    rows:[[t('Artworks','Kunstwerke'),''],[t('All artists','Alle Künstler'),'?show=artists'],[t('Watch artists paint','Künstlern beim Malen zusehen'),'?show=atelier'],[t('Works on the map','Werke auf der Karte'),links.history+'?area=œ']]},
+    rows:[[t('Artworks','Kunstwerke'),''],[t('All artists','Alle Künstler'),'?show=artists'],[t('Works on the map','Werke auf der Karte'),links.history+'?area=œ']]},
   {id:'music',row:'culture',name:t('Music','Musik'),
     text:t('Composers and musicians with portraits, main works and music to hear.','Komponisten und Musiker mit Bildnissen, Hauptwerken und Hörproben.'),
     rows:[[t('All musicians','Alle Musiker'),''],['Johann Sebastian Bach','?person=bach'],['Wolfgang Amadeus Mozart','?person=mozart'],['Ludwig van Beethoven','?person=beethoven']]},
@@ -78,6 +79,9 @@ const sections=()=>[
     rows:[[t('Questions and findings','Fragen und Befunde'),links.questions],[t('Map of dated sites','Karte datierter Fundorte'),''],
       ...['SJA','WES'].filter(id=>studyRegions[id]).map(id=>[t(studyRegions[id],german[studyRegions[id]]||studyRegions[id]),'?region='+id])]}
 ]
+// The painters of the row 'Watch artists paint', each at work in three stages, public/start/atelier-NAME-1 to -3.
+const stages=[['vigee','vigee-marie-antoinette-with-a-rose'],['friedrich','friedrich-wanderer-above-the-sea-of-fog'],['leonardo','leonardo-mona-lisa'],['goya','goya-the-third-of-may-1808']]
+  .flatMap(([name,id])=>[1,2,3].map(i=>({name:'atelier-'+name+'-'+i,id})))
 const cardRows=['archive','culture','research']
 
 // Pictures of the history card, which change slowly. Each has a cut for phones and a -wide one for large screens.
@@ -109,13 +113,19 @@ export function createStart(go){
   languageButton(el.querySelector('header'))
   const q=s=>el.querySelector(s),input=q('input')
   const year=y=>number(Math.abs(y)).replace(/[.,]/g,'')+(y<0?t(' BCE',' v. Chr.'):t(' CE',' n. Chr.'))
-  let archive,shown=0
+  let archive,shown=0,stage=0
   // The open tab of each section, which stays when the language changes.
   const opened={}
   // On phones the bars of tabs scroll sideways. The open tab stays in view.
   const reveal=tab=>{
     const bar=tab.parentElement
     bar.scrollLeft=tab.offsetLeft-bar.offsetLeft-(bar.clientWidth-tab.offsetWidth)/2
+  }
+  // The picture of the painters says who is at work and opens that painting.
+  function signCover(){
+    const [id,artist,title]=easels.find(([id])=>id===stages[stage].id),cover=q('.feature .cover')
+    cover.href=links.art+'?paint='+id
+    cover.querySelector('span').innerHTML=`<strong>${t(artist[0],artist[1]||artist[0])}</strong> ${t(title[0],title[1]||title[0])}`
   }
   function render(){
     el.setAttribute('aria-label',t('Start page','Startseite'))
@@ -130,7 +140,7 @@ export function createStart(go){
       [battles.length,t('animated battles','animierte Schlachten')],[sheets,t('regional map sheets','regionale Kartenblätter')]
     ].map(([value,name])=>`<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')
     const all=sections(),address=(id,to)=>to.startsWith('#')?to:links[id]+to
-    const title=({id,name})=>`<h2><a href="${links[id]}">${name.replace(/\S+$/,word=>`<span>${word}${createElement(ArrowRight).outerHTML}</span>`)}</a></h2>`
+    const title=({id,name,to=links[id]})=>`<h2><a href="${to}">${name.replace(/\S+$/,word=>`<span>${word}${createElement(ArrowRight).outerHTML}</span>`)}</a></h2>`
     const cover=id=>`<a class="cover" href="${links[id]}" tabindex="-1" aria-hidden="true">${id==='history'?picture(covers[shown],true):picture(id)}</a>`
     const wide=section=>{
       const {id,name,text,more,tabs}=section,open=Math.min(opened[id]??=section.first??Math.max(0,tabs.findIndex(tab=>tab.first)),tabs.length-1)
@@ -145,8 +155,17 @@ export function createStart(go){
         <div class="about">${kicker?`<div class="kicker">${kicker}</div>`:''}${title(section)}${lead?`<p class="question">${lead}</p>`:''}<p>${text}</p>
         <ul>${rows.map(([text,to])=>`<li><a href="${address(id,to)}">${text}</a></li>`).join('')}</ul></div></section>`
     }
-    q('.sectionCards').innerHTML=all.filter(s=>s.tabs).map(wide).join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
+    const named=([,artist,title])=>[t(artist[0],artist[1]||artist[0]),t(title[0],title[1]||title[0])]
+    const paint=id=>links.art+'?paint='+id,every=links.art+'?show=atelier'
+    const feature=`<section class="feature"><a class="cover" href="${paint(stages[stage].id)}">${picture(stages[stage].name)}<span></span></a>
+      <div class="about">${title({name:t('Watch artists paint','Künstlern beim Malen zusehen'),to:every})}
+        <p>${t('In the studio the picture grows stroke by stroke. Beside it, chapters with maps tell the story of artist and work.','Im Atelier wächst das Bild Strich für Strich. Daneben erzählen Kapitel mit Karten die Geschichte von Künstler und Werk.')}</p>
+        <a class="all" href="${every}">${t(`All ${easels.length} paintings`,`Alle ${easels.length} Gemälde`)}</a></div>
+      <ul aria-label="${t('Paintings','Gemälde')}">${easels.map(easel=>`<li><a href="${paint(easel[0])}"><img src="./art/works/${easel[0]}-s.webp" alt="" loading="lazy"><strong>${named(easel)[0]}</strong><small>${named(easel)[1]}</small></a></li>`).join('')}</ul></section>`
+    const [first,...others]=all.filter(s=>s.tabs).map(wide)
+    q('.sectionCards').innerHTML=first+feature+others.join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
       .map(row=>`<div class="cards ${row[0].row}${row.length<3?' flat':row.length===4?' four':''}">${row.map(card).join('')}</div>`).join('')
+    signCover()
     el.querySelectorAll('.groupTabs [aria-selected=true]').forEach(reveal)
     if(donations.length)q('.support').innerHTML=`<div><h2>${t('Support MapHistory','MapHistory unterstützen')}</h2>
       <p>${t('The website is free and has no ads. If you enjoy it, you can help pay for further work on it.','Die Website ist kostenlos und werbefrei. Wenn sie Ihnen gefällt, können Sie die weitere Arbeit daran unterstützen.')}</p></div>
@@ -160,7 +179,7 @@ export function createStart(go){
     }
     // The apps leave out the beta link, because Apple allows no betas in the App Store.
     q('footer').innerHTML=`<p><strong>© 2026 Hilthart Pedersen</strong> · ${t('Site design, texts and code. Maps, data and pictures from others keep the rights and licences of their','Gestaltung, Texte und Code. Für Karten, Daten und Bilder Dritter gelten die Rechte und Lizenzen ihrer')} <a href="https://github.com/h3pdesign/MapHistory#sources-and-licences" target="_blank" rel="noopener">${t('sources','Quellen')}</a>.</p>
-      <span>${t('Header: Europe in 1812, Andriveau-Goujon, David Rumsey Map Collection. Research: Stonehenge, c. 1890–1900, Library of Congress. Genealogy: portraits in the public domain. Art: Raphael, The School of Athens. Music: portraits of Vivaldi, Bach, Mozart and Beethoven. Inventions: Galerie des Machines, Paris 1889 (CC BY 2.0). All Wikimedia Commons','Titelbild: Europa 1812, Andriveau-Goujon, David Rumsey Map Collection. Forschung: Stonehenge, um 1890–1900, Library of Congress. Genealogie: gemeinfreie Bildnisse. Kunst: Raffael, Die Schule von Athen. Musik: Bildnisse von Vivaldi, Bach, Mozart und Beethoven. Erfindungen: Galerie des Machines, Paris 1889 (CC BY 2.0). Alle Wikimedia Commons')}</span>
+      <span>${t('Header: Europe in 1812, Andriveau-Goujon, David Rumsey Map Collection. Research: Stonehenge, c. 1890–1900, Library of Congress. Genealogy: portraits in the public domain. Art: Raphael, The School of Athens. Painters at work: studio pictures by Vigée Le Brun, Kersting, Maccari and Goya, changed. Music: portraits of Vivaldi, Bach, Mozart and Beethoven. Inventions: Galerie des Machines, Paris 1889 (CC BY 2.0). All Wikimedia Commons','Titelbild: Europa 1812, Andriveau-Goujon, David Rumsey Map Collection. Forschung: Stonehenge, um 1890–1900, Library of Congress. Genealogie: gemeinfreie Bildnisse. Kunst: Raffael, Die Schule von Athen. Maler bei der Arbeit: Atelierbilder von Vigée Le Brun, Kersting, Maccari und Goya, verändert. Musik: Bildnisse von Vivaldi, Bach, Mozart und Beethoven. Erfindungen: Galerie des Machines, Paris 1889 (CC BY 2.0). Alle Wikimedia Commons')}</span>
       ${app?'':`<a href="https://testflight.apple.com/join/uv3X4rk4" target="_blank" rel="noopener">${t('Mac and Apple TV beta','Beta für Mac und Apple TV')}</a>`}
       <a href="https://h3pdesign.github.io/MapHistory/privacy.html" target="_blank" rel="noopener">${t('Privacy','Datenschutz')}</a>`
   }
@@ -168,19 +187,27 @@ export function createStart(go){
   fetch('./history/manifest.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{archive=data;render()}).catch(()=>{})
   const still=matchMedia('(prefers-reduced-motion: reduce)')
   // The next picture loads only when its turn comes, and fades in once it is ready.
-  setInterval(async()=>{
-    if(!el.open||document.hidden||still.matches)return
-    const next=(shown+1)%covers.length,box=q('.history .cover'),old=box.lastElementChild
-    if(box.childElementCount>1)return
-    box.insertAdjacentHTML('beforeend',picture(covers[next],true))
-    const added=box.lastElementChild
-    try{await added.lastElementChild.decode()}catch{return added.remove()}
+  async function turn(cover,next,wide,duration){
+    const box=q(cover),old=box.querySelector('picture')
+    if(box.querySelectorAll('picture').length>1)return
+    old.insertAdjacentHTML('afterend',picture(next,wide))
+    const added=old.nextElementSibling
+    try{await added.lastElementChild.decode()}catch{return void added.remove()}
     // A change of language draws the cards again.
     if(!added.isConnected)return
-    shown=next
-    await added.animate({opacity:[0,1]},{duration:2500,easing:'ease-in-out'}).finished.catch(()=>{})
-    old.remove()
+    added.animate({opacity:[0,1]},{duration,easing:'ease-in-out'}).finished.catch(()=>{}).then(()=>old.remove())
+    return true
+  }
+  const resting=()=>!el.open||document.hidden||still.matches
+  setInterval(async()=>{
+    const next=(shown+1)%covers.length
+    if(!resting()&&await turn('.history .cover',covers[next],true,2500))shown=next
   },9000)
+  // The painting grows in three stages, then the next painter follows.
+  setInterval(async()=>{
+    const next=(stage+1)%stages.length
+    if(!resting()&&await turn('.feature .cover',stages[next].name,false,1800)){stage=next;signCover()}
+  },4200)
   function choose(tab){
     const bar=tab.parentElement
     opened[bar.dataset.section]=[...bar.children].indexOf(tab)
@@ -209,14 +236,6 @@ export function createStart(go){
     e.preventDefault()
     go('history','#history?area=A&q='+encodeURIComponent(input.value.trim()))
   }
-  // The Mac app keeps no address, so its links open the view themselves.
-  el.addEventListener('click',e=>{
-    const link=e.target.closest('a[href^="#"]')
-    if(!link||!macApp)return
-    e.preventDefault()
-    const hash=link.getAttribute('href')
-    go(sectionOf(hash),hash)
-  })
   // There is nothing behind the start page to return to.
   el.addEventListener('cancel',e=>e.preventDefault())
   return el

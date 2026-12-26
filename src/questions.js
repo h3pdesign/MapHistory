@@ -73,10 +73,8 @@ export function createQuestions() {
     if('back' in b.dataset)el.close()
     if(b.dataset.go)article.querySelector('#q-'+b.dataset.go).scrollIntoView()
     if(b.dataset.svg)download(chart(b.dataset.svg,results,lang()),`MapHistory-${b.dataset.svg}.svg`,'image/svg+xml')
-    // The same region can be opened twice in a row.
-    if(b.matches('.action[href]')&&location.hash===b.getAttribute('href'))history.replaceState(null,'','#questions')
   }
-  el.addEventListener('close',()=>{if(location.hash==='#questions')history.replaceState(null,'',location.pathname+location.search)})
+  el.addEventListener('close',()=>{if(location.hash==='#questions')history.replaceState(history.state,'',location.pathname+location.search)})
   onLanguage(render)
   el.start=()=>{
     if(!el.open)el.showModal()
