@@ -1,0 +1,34 @@
+BremenMarket 8.8074 53.0760 Bremen, Market Square~Bremen, Marktplatz
+BremenCathedral 8.8090 53.0754 Bremen Cathedral~Bremer Dom
+BremenSchlachte 8.8020 53.0757 Bremen, the Schlachte~Bremen, Schlachte
+BremenRamparts 8.8060 53.0800 Bremen, ramparts~Bremen, Wallanlagen
+BremenNewTown 8.7990 53.0700 Bremen, New Town~Bremen, Neustadt
+BremenVegesack 8.6230 53.1695 Vegesack harbour, Bremen~Hafen Vegesack, Bremen
+BremenHabenhausen 8.8420 53.0420 Habenhausen, Bremen
+BremenStation 8.8138 53.0831 Bremen station~Bremen, Hauptbahnhof
+BremenEuropahafen 8.7810 53.0905 Europahafen, Bremen
+BremenOverseas 8.7680 53.0965 Überseehafen, Bremen
+BremenIndustry 8.7250 53.1250 Industrial harbours, Bremen~Industriehäfen, Bremen
+BremenWeserYard 8.7480 53.1130 A.G. Weser, Bremen
+BremenBoettcher 8.8060 53.0748 Böttcherstraße, Bremen
+BremenNewPort 8.7350 53.0880 Neustädter Hafen, Bremen
+BremenUniversity 8.8535 53.1060 University of Bremen~Universität Bremen
+BhvCarlsburg 8.5800 53.5405 Carlsburg, Bremerhaven
+BhvOldHarbour 8.5775 53.5415 Old Harbour, Bremerhaven~Alter Hafen, Bremerhaven
+BhvNewHarbour 8.5715 53.5480 New Harbour, Bremerhaven~Neuer Hafen, Bremerhaven
+BhvCentre 8.5815 53.5445 Bremerhaven, town centre~Bremerhaven, Stadtmitte
+BhvTecklenborg 8.5870 53.5452 Tecklenborg shipyard, Bremerhaven~Tecklenborg-Werft, Bremerhaven
+BhvImperial 8.5590 53.5575 Imperial Lock, Bremerhaven~Kaiserschleuse, Bremerhaven
+BhvFish 8.5768 53.5272 Fishing harbour, Bremerhaven~Fischereihafen, Bremerhaven
+BhvQuay 8.5535 53.5600 Columbus Quay, Bremerhaven~Columbuskaje, Bremerhaven
+BhvNorthLock 8.5530 53.5665 North Lock, Bremerhaven~Nordschleuse, Bremerhaven
+BhvContainer 8.5300 53.5900 Container quay, Bremerhaven~Containerkaje, Bremerhaven
+CuxCastle 8.6935 53.8600 Ritzebüttel Castle, Cuxhaven~Schloss Ritzebüttel, Cuxhaven
+CuxTown 8.6990 53.8655 Cuxhaven
+CuxAlteLiebe 8.7112 53.8738 Alte Liebe, Cuxhaven
+CuxKugelbake 8.6898 53.8912 Kugelbake, Cuxhaven
+CuxQuarantine 8.7145 53.8665 Quarantine station, Cuxhaven~Quarantänestation, Cuxhaven
+CuxStation 8.7035 53.8615 Cuxhaven station~Bahnhof Cuxhaven
+CuxHapag 8.7142 53.8690 Hapag halls, Cuxhaven~Hapag-Hallen, Cuxhaven
+CuxFish 8.7110 53.8585 Fishing harbour, Cuxhaven~Fischereihafen, Cuxhaven
+CuxEuropa 8.7300 53.8580 Europakai, Cuxhaven
