@@ -596,6 +596,10 @@ final class RemoteTests: XCTestCase {
         waitForExpectations(timeout:20)
         sleep(3)
         snapshot("moon site")
+        focus(app.buttons["craftNear"],.down,in:app)
+        remote.press(.select)
+        sleep(5)
+        snapshot("moon craft close up")
         focus(app.buttons["fly"],.down,in:app)
         remote.press(.select)
         let phase=app.staticTexts["moonPhase"].firstMatch
@@ -803,6 +807,26 @@ final class RemoteTests: XCTestCase {
         let ship=app.staticTexts["lostShip"]
         XCTAssertTrue(ship.waitForExistence(timeout:5))
         snapshot("German ships sunk by Britain")
+    }
+    /// The armies: from a general to the battles in which he led, and the strength of another war.
+    func testArmiesCompared() {
+        let app=launch("armies/generals/napoleon")
+        let general=app.buttons["general davout"]
+        XCTAssertTrue(general.waitForExistence(timeout:30))
+        focus(general,.down,in:app)
+        snapshot("Generals of Napoleon")
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["allLandBattles"].waitForExistence(timeout:10))
+        XCTAssertTrue(app.buttons["land wagram"].exists || app.buttons["land austerlitz"].exists)
+        snapshot("Battles of a general")
+        let war=app.buttons["armyWar 1"]
+        focus(war,.up,in:app)
+        remote.press(.select)
+        sleep(1)
+        focus(app.buttons["armies strength"],.down,in:app)
+        remote.press(.select)
+        sleep(1)
+        snapshot("Armies of the First World War")
     }
     /// The panel of the raids leads to these pages, and the air war plays there.
     func testCities() {

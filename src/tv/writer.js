@@ -4,8 +4,8 @@ import {Vector3,Color} from 'three'
 
 const native=globalThis.native,RECORD=32,FIRST=24
 /** What a record is: a model in the light, a plain or glowing shape, the globes, the ground of a landing site, a line, the stars. For the flyovers of
- * the airships: a model with a covering, the relief of the Earth, clouds and the sky. */
-const SOLID=0,PLAIN=1,MOON=2,SEA=3,AIR=4,SITE=5,LINE=6,STARS=7,COAT=8,EARTH=9,VEIL=10,SKY=11
+ * the airships: a model with a covering, the relief of the Earth, clouds and the sky. Last a finer piece of the Moon. */
+const SOLID=0,PLAIN=1,MOON=2,SEA=3,AIR=4,SITE=5,LINE=6,STARS=7,COAT=8,EARTH=9,VEIL=10,SKY=11,SQUARE=12
 const ids=new WeakMap()
 let count=0,numbers=new Float32Array(FIRST+RECORD*64)
 function known(geometry){
@@ -29,7 +29,7 @@ function kindOf(o){
   if(m.isMeshStandardMaterial)return SOLID
   if(m.isShaderMaterial)return AIR
   const own=m.userData.uniforms
-  return !own?PLAIN:own.cut?MOON:own.hole?SITE:SEA
+  return !own?PLAIN:own.middle?SQUARE:own.cut?MOON:own.hole?SITE:SEA
 }
 /** Takes the place of the WebGL renderer: writes the picture down in the order in which three.js draws.
  * more(camera) gives numbers that follow the records. */
@@ -70,8 +70,8 @@ export function writer(more){
         tone.copy(m.color??tone.set(1,1,1)).toArray(d,n+20)
         d[n+23]=m.opacity
         d.fill(0,n+24,n+RECORD)
-        if(kind===MOON)own.cut.value.toArray(d,n+24)
-        else if(kind===SITE){own.hole.value.toArray(d,n+24);d[n+27]=own.wide.value;d[n+28]=own.soft.value;d[n+29]=-m.polygonOffsetUnits}
+        if(kind===MOON||kind===SQUARE){own.cut.value.toArray(d,n+24);own.middle?.value.toArray(d,n+28)}
+        else if(kind===SITE){own.hole.value.toArray(d,n+24);d[n+27]=own.wide.value;d[n+28]=own.soft.value;d[n+29]=-m.polygonOffsetUnits;d[n+30]=Number(!!o.userData.flat)}
         else if(kind===LINE){d[n+24]=m.linewidth;d[n+25]=m.dashed?m.dashSize:0;d[n+26]=m.gapSize;d[n+27]=Math.min(o.geometry.instanceCount,o.geometry.attributes.instanceStart.count)}
         else if(kind===STARS)d[n+24]=m.size
         else if(kind===COAT)d[n+24]=m.roughness

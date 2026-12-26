@@ -117,7 +117,7 @@ const english=await load('src/atlas.en.json')
 const life=(await load('public/forster.geojson')).features.filter(f=>f.properties.journey_id==='leben')
 // The Moon: pictures and heights of the globes and landing sites, and words from src/moon.js.
 for(const file of ['moon.webp','earth.webp'])await copy('moon/'+file)
-for(const folder of ['sites','photos']){
+for(const folder of ['sites','photos','starts','tiles']){
   await mkdir(out+'/moon/'+folder,{recursive:true})
   for(const file of await readdir('public/moon/'+folder))await copy('moon/'+folder+'/'+file)
 }
@@ -477,7 +477,7 @@ await save('inventions',{subjects:browse.subjects.map(([id,...name])=>({id,name}
     linerEvents:[['1912Sinking of the Titanic','Titanic'],['1915Sinking of the Lusitania','Lusitania'],['1956The Andrea Doria and the Stockholm collide','Andrea Doria']].map(([key,name])=>{if(!known.has(key))throw Error('Unknown event of a liner: '+key);return {event:known.get(key),name:[name,name]}})})
 }
 await save('studies',[...studies,...registers].map(([r,m])=>({id:r.id,title:r.title,register:m.kind==='register'})))
-for(const id of ['header','history','expeditions','battles','maps','research','genealogy','art','music','weimar','inventions','register','moon','raids','worldwars','navies','liners','historians','civilisations','science','zeppelins','aviation','enlightenment'])await copy('start/'+id+'.webp','start-'+id+'.webp')
+for(const id of ['header','history','expeditions','battles','maps','research','genealogy','art','music','weimar','inventions','register','moon','raids','worldwars','navies','armies','liners','historians','civilisations','science','zeppelins','aviation','enlightenment'])await copy('start/'+id+'.webp','start-'+id+'.webp')
 await copy('start/city-paris.webp','start-cities.webp')
 await copy('models/machine-watt-engine.webp','start-engines.webp')
 await copy('ships/resolution/feature.webp','start-details.webp')

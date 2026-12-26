@@ -127,6 +127,9 @@ struct MoonData: Decodable, Sendable {
         if let m=current {
             if start.fly {fly(m)} else {settle(m)}
         }else {act("view",[start.view,NSNull()])}
+        #if DEBUG
+        if let view=UserDefaults.standard.string(forKey:"near"),let m=current {near(view,m)}
+        #endif
     }
     private var shown:[String] {
         var ids=found.map(\.id)
@@ -166,6 +169,13 @@ struct MoonData: Decodable, Sendable {
     }
     func look(_ m:MoonData.Mission,_ spot:[MoonData.Mixed]) {
         act("view",["site",m.id,["look":[spot[0].number,spot[1].number],"siteD":m.id=="apollo17" ? 0.0022:0.0028]] as [Any])
+    }
+    /// Goes to where the craft or the rocket stands in its true size.
+    func near(_ view:String,_ m:MoonData.Mission) {act("near",[view,m.id])}
+    /// The relief of the Earth has changed, or is there for the first time.
+    func redraw(again:Bool=false) {
+        if again {act("again")}
+        frame+=1
     }
     func fly(_ m:MoonData.Mission) {act("play",[m.id,0,true] as [Any]);act("pace",pace)}
     func land(_ m:MoonData.Mission) {go(m.orbit != nil ? "earth":m.at != nil ? "site":"moon")}
@@ -240,6 +250,9 @@ struct MoonTV: View {
                 #endif
                 if start.fly {full=true}
             }
+            .task {await GlobeRelief.shared.load()}
+            .onChange(of:GlobeRelief.shared.ready) {model.redraw(again:true)}
+            .onChange(of:GlobeRelief.shared.version) {model.redraw()}
             .onChange(of:model.state.going) {UIApplication.shared.isIdleTimerDisabled=model.state.going}
             .onDisappear {
                 UIApplication.shared.isIdleTimerDisabled=false
@@ -410,12 +423,12 @@ struct MoonTV: View {
         }
     }
     private static let exact=[
-        ["The landing sites come from pictures of the Lunar Reconnaissance Orbiter, on which most landers can be seen. Exceptions are Luna 9, Luna 13 and some crash sites, known to a few kilometres. The drives of Apollo 17 follow a survey of 2019. The ways of the other landings join measured stations and are drawn by hand in between; they are dashed.",
-         "Die Landeplätze stammen aus Aufnahmen des Lunar Reconnaissance Orbiter, auf denen die meisten Lander zu sehen sind. Ausnahmen sind Luna 9, Luna 13 und einige Absturzstellen, die nur auf wenige Kilometer genau bekannt sind. Die Fahrten von Apollo 17 folgen einer Vermessung von 2019. Die Wege der übrigen Landungen verbinden gemessene Stationen und sind dazwischen von Hand gezeichnet; sie sind gestrichelt."],
-        ["In the flights both globes have their true sizes, but the way between them is about seven times too short, and rockets, craft and heights are enlarged. The course is a simplified drawing, not a calculation. The finest grain of the ground up close is made up, as are the clouds.",
-         "In den Flügen haben beide Kugeln ihre wahre Größe, doch der Weg dazwischen ist etwa siebenmal zu kurz, und Raketen, Raumschiffe und Höhen sind vergrößert. Die Bahn ist eine vereinfachte Zeichnung, keine Berechnung. Die feinste Körnung des Bodens ganz nah ist erfunden, ebenso die Wolken."],
-        ["Pictures of the Moon: NASA, GSFC, Arizona State University, USGS. Heights: LOLA, NASA. Valley of Apollo 17: Haase and others 2019. Photographs: NASA.",
-         "Bilder des Mondes: NASA, GSFC, Arizona State University, USGS. Höhen: LOLA, NASA. Tal von Apollo 17: Haase und andere 2019. Fotos: NASA."]]
+        ["The landing sites come from pictures of the Lunar Reconnaissance Orbiter, on which most landers can be seen. Exceptions are Luna 9, Luna 13 and some crash sites, known to a few kilometres. The drives of Apollo 17 follow a survey of 2019. The walks of Apollo 12 and 14 follow the footpaths where the pictures show them. The other ways join measured stations and are drawn by hand in between. All of these are dashed.",
+         "Die Landeplätze stammen aus Aufnahmen des Lunar Reconnaissance Orbiter, auf denen die meisten Lander zu sehen sind. Ausnahmen sind Luna 9, Luna 13 und einige Absturzstellen, die nur auf wenige Kilometer genau bekannt sind. Die Fahrten von Apollo 17 folgen einer Vermessung von 2019. Die Wege von Apollo 12 und 14 folgen den Fußspuren, wo die Aufnahmen sie zeigen. Die übrigen Wege verbinden gemessene Stationen und sind dazwischen von Hand gezeichnet. Sie alle sind gestrichelt."],
+        ["In the flights both globes have their true sizes, but the way between them is about seven times too short, and rockets, craft and heights are enlarged. Only close to the ground do craft, rockets and launch pads have their true size. The course is a simplified drawing, not a calculation. The finest grain and the small craters of the ground up close are made up, as is the way in which the pieces lie at the places of impact. Craft and pads are simplified models. Where they stand on the sharp pictures of Apollo 11 to 17, the real craft and its shadow have been painted over.",
+         "In den Flügen haben beide Kugeln ihre wahre Größe, doch der Weg dazwischen ist etwa siebenmal zu kurz, und Raketen, Raumschiffe und Höhen sind vergrößert. Nur ganz nah am Boden haben Raumschiffe, Raketen und Startrampen ihre wahre Größe. Die Bahn ist eine vereinfachte Zeichnung, keine Berechnung. Die feinste Körnung und die kleinen Krater des Bodens ganz nah sind erfunden, ebenso die Lage der Trümmer an den Aufschlagstellen. Raumschiffe und Rampen sind vereinfachte Modelle. Wo sie auf den scharfen Aufnahmen von Apollo 11 bis 17 stehen, sind das echte Raumschiff und sein Schatten übermalt."],
+        ["Pictures of the Moon: NASA, GSFC, Arizona State University, USGS. Heights: LOLA and LROC, NASA. Valley of Apollo 17: Haase and others 2019. Ground around the launch sites: contains modified Copernicus Sentinel data 2023 and 2024. Photographs: NASA.",
+         "Bilder des Mondes: NASA, GSFC, Arizona State University, USGS. Höhen: LOLA und LROC, NASA. Tal von Apollo 17: Haase und andere 2019. Boden um die Startplätze: enthält veränderte Copernicus-Sentinel-Daten 2023 und 2024. Fotos: NASA."]]
 
     // One flight -----------------------------------------------------------------
     private func page(_ model:MoonModel,_ m:MoonData.Mission)->some View {
@@ -433,6 +446,11 @@ struct MoonTV: View {
                     Text(tr(m.t)).font(.copy).fixedSize(horizontal:false,vertical:true)
                     Button {fly(model,m)} label: {Label(tr("Watch the flight","Flug ansehen"),systemImage:"play.fill")}
                         .buttonStyle(.tv(.prominent)).focused($focused,equals:"fly").accessibilityIdentifier("fly")
+                    if m.at != nil {
+                        Button {model.near("site",m)} label: {
+                            Label(m.g=="crash" || ["luna2","ranger7"].contains(m.id) ? tr("The wreck close up","Das Wrack ganz nah"):tr("The craft close up","Das Raumschiff ganz nah"),systemImage:"cube")
+                        }.buttonStyle(.tv).accessibilityIdentifier("craftNear")
+                    }
                     if m.pic != nil {
                         VStack(alignment:.leading,spacing:6) {
                             MoonPhoto(id:m.id).accessibilityLabel(tr("Photograph of ","Foto zu ")+tr(m.n))
@@ -461,6 +479,7 @@ struct MoonTV: View {
                         Heading(text:tr("Launch site","Startplatz"))
                         Reading {Text(tr(pad.p))}
                         Button {model.go("earth")} label: {Label(tr("Show on the Earth","Auf der Erde zeigen"),systemImage:"globe.europe.africa.fill")}.buttonStyle(.tv)
+                        Button {model.near("earth",m)} label: {Label(tr("The launch pad close up","Die Startrampe ganz nah"),systemImage:"flag")}.buttonStyle(.tv).accessibilityIdentifier("padNear")
                         Button {pages.open(.history(area:MoonData.area))} label: {Label(tr("In the history globe","Im Geschichtsglobus"),systemImage:"clock.arrow.circlepath")}.buttonStyle(.tv)
                     }
                     Reading {Text(tr("Source: ","Quelle: ")+m.src.joined(separator:" · ")).font(.system(size:21)).foregroundStyle(Color.quiet)}

@@ -182,6 +182,51 @@ fragment float4 veil(Land in [[stage_in]],constant Earth &w [[buffer(7)]]) {
     return float4(hazed(lit(c,day),in.local,w),thick*.82f);
 }
 
+/// The whole Earth of the Moon section, seen from far away. Port of src/moon/earthLook.js.
+fragment float4 world(Out in [[stage_in]],constant Item &m [[buffer(1)]],constant float4 *spots [[buffer(8)]],texture2d<float> cover [[texture(1)]],texture2d<float> shadeMap [[texture(2)]],
+                      texture2d<float> shoreMap [[texture(3)]],texture2d<float> seaMap [[texture(4)]],texture2d_array<float> atlas [[texture(5)]]) {
+    float3 n=normalize(in.at);
+    float2 uv=onMap(n),p=float2(uv.x*360-180,90-uv.y*180);
+    // Degrees per pixel on the screen
+    float step_=max(1e-7f,max(length(dfdx(n)),length(dfdy(n)))*57.29578f);
+    float4 best=float4(0,0,1e3f,1),under=best;
+    int slot=-1,lower=-1;
+    for(int i=0;i<tileSlots;i++) {
+        float4 s=spots[i];
+        if(s.z<=0 || s.z/side<=step_*.45f || p.x<s.x || p.x>=s.x+s.z || p.y>s.y || p.y<=s.y-s.z)continue;
+        if(s.z<best.z) {under=best;lower=slot;best=s;slot=i;}
+        else if(s.z<under.z) {under=s;lower=i;}
+    }
+    float2 dx=dfdx(uv),dy=dfdy(uv);
+    dx.x-=floor(dx.x+.5f);dy.x-=floor(dy.x+.5f);
+    float cell=360.f/5400,light,coast,overview=smoothMap(shadeMap,uv).r;
+    if(step_<cell*.6f) {light=overview;coast=smoothMap(shoreMap,uv).r;}
+    else {light=shadeMap.sample(fine,uv,gradient2d(dx,dy)).r;coast=shoreMap.sample(fine,uv,gradient2d(dx,dy)).r;}
+    // Degrees to the shore, the same for all pictures.
+    float away=(coast-.5f)*16*cell;
+    for(int k=0;k<2;k++) {
+        int i=k==0 ? lower:slot;
+        float4 s=k==0 ? under:best;
+        if(i<0 || (k==0 && best.w>=1))continue;
+        float c=s.z/side;
+        float2 at=float2(p.x-s.x,s.y-p.y)/c+2;
+        light=mix(light,smoothTile(atlas,at,uint(i),0),s.w);
+        away=mix(away,(smoothTile(atlas,at,uint(i),full)-.5f)*16*c,s.w);
+        cell=c;
+    }
+    float shoreline=away/cell/clamp(step_/cell,.02f,1.6f),ocean=clamp(.5f-shoreline,0.f,1.f),relief=1+(light*1.1f-.6f)*.88f;
+    float3 land=pow(max(cover.sample(fine,uv,gradient2d(dx,dy)).rgb,0.f),float3(1.65f))*float3(.91f,.90f,.87f);
+    land=mix(land,float3(.83f,.865f,.885f),smoothstep(60.f,61.f,-p.y));
+    float deep=smoothMap(seaMap,uv).r,floorLight=1+overview*1.1f-.6f;
+    float3 water=mix(float3(.045f,.20f,.25f),float3(.22f,.55f,.57f),mix(.3f,.78f,deep))*mix(1.f,floorLight,.4f);
+    water*=1+.10f*(1-smoothstep(0.f,min(7.f,7.5f/clamp(step_/cell,.02f,1.6f)),-shoreline));
+    float3 c=mix(land,water,ocean);
+    c*=1-.2f*(1-smoothstep(0.f,1.6f,abs(shoreline)));
+    c*=mix(relief,1.f,ocean);
+    float3 facing=normalize((m.place*float4(n,0)).xyz);
+    return float4(saturate(c+float3(.23f,.41f,.42f)*pow(1-saturate(facing.z),3.f)*.8f),1);
+}
+
 struct Air {float4 position [[position]];float2 at;};
 vertex Air dome(uint id [[vertex_id]]) {
     float2 p=float2(id==1 ? 3:-1,id==2 ? 3:-1);

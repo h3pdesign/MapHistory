@@ -109,7 +109,7 @@ struct MoonView: UIViewRepresentable {
 
 /// Draws the list that src/tv/writer.js writes.
 final class MoonCanvas: MTKView {
-    private enum Kind:Int {case solid,plain,moon,sea,air,site,line,stars,coat,earth,veil,sky}
+    private enum Kind:Int {case solid,plain,moon,sea,air,site,line,stars,coat,earth,veil,sky,square}
     private static let first=24,record=32
     var shot:MoonShot?
     var shown = -1
@@ -244,14 +244,15 @@ final class MoonCanvas: MTKView {
             case .solid: names=("body","paint")
             case .plain: names=("body","plain")
             case .moon: names=("body","moon")
-            case .sea: names=("body","sea")
+            case .sea: names=("body",GlobeRelief.shared.ready ? "world":"sea")
+            case .square: names=("body","square")
             case .air: names=("body","air")
             case .site: names=("body","site")
             case .line: names=("stroke","ink")
             case .stars: names=("star","shine")
             default: names=("body","coat")
             }
-            if [.moon,.sea,.site].contains(kind) {
+            if [.moon,.sea,.site,.square].contains(kind) {
                 guard let picture=shot.pictures[Int(item[2])] else {continue}
                 e.setFragmentTexture(picture,index:0)
             }
@@ -259,6 +260,12 @@ final class MoonCanvas: MTKView {
                 if item[2]>0,shot.pictures[Int(item[2])]==nil {item[2]=0}
                 e.setFragmentTexture(shot.pictures[Int(item[2])] ?? blank,index:0)
                 earth(shot,e)
+            }
+            if names.1=="world" {
+                // The Earth of the history globe, from the same pictures.
+                let relief=GlobeRelief.shared
+                for (i,t) in relief.textures.enumerated() {e.setFragmentTexture(t,index:i+1)}
+                e.setFragmentBytes(relief.spots,length:16*relief.spots.count,index:8)
             }
             guard let p=pipeline(names.0,names.1,flags&1) else {continue}
             e.setRenderPipelineState(p)
