@@ -1160,11 +1160,15 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     const scale=projection.scale(),size=zoomStep(scale,44)
     if(!levels.has(size))levels.set(size,cluster(ranked,size))
     const shown=[]
+    // Where the towns of the map tell the events themselves, only the chosen one lies over them.
+    const [west,south,east,north]=region().clear||[]
     let i=0
     // The ships of a campaign that plays stay free of events.
     for(const group of days.on()?[]:levels.get(size)){
       const {point,items}=group
-      const chosen=!!selected&&items.includes(selected),spot=chosen?{points:[selected[5],selected[6]]}:group
+      const chosen=!!selected&&items.includes(selected)
+      if(!chosen&&point[0]>west&&point[0]<east&&point[1]>south&&point[1]<north)continue
+      const spot=chosen?{points:[selected[5],selected[6]]}:group
       group.points??=point
       locate(vectors(spot,globe),0,at)
       const [x,y,front]=at

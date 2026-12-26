@@ -285,6 +285,12 @@
 /* What only a saga tells stands apart from proven events: a dashed ring on the map, a line on the card. */
 #atlas .historyMarkers .saga{border:1.5px dashed #fff}
 .eventCard .sagaNote{margin:0 0 6px;color:light-dark(#8e2a7e,#e3a3d6);font-size:12px;font-weight:600}
+/* Map of the bombing of Germany: the scale of destruction, and the figure on the card of a town. */
+.raidKey{display:flex;margin:4px 0 9px}
+.raidKey span{flex:1;font-size:10.5px;line-height:1.2;color:var(--muted)}
+.raidKey span:before{content:'';display:block;height:14px;margin:0 1px 4px 0;background:var(--tone)}
+.raidKey span:first-child:before{border-radius:4px 0 0 4px}.raidKey span:last-child:before{border-radius:0 4px 4px 0}
+#atlas .campaigns .raidPlay{background:var(--fill);border-color:var(--fill);color:#fff}
 .uboatYears{--uboat-ships:light-dark(#a8322a,#e07a6e);--uboat-lost:light-dark(#1f5f6b,#62b1c0);margin:6px 0 12px}
 .uboatYears figcaption{font-size:12px}
 .uboatYears ol{display:flex;gap:3px;margin:4px 0 0;padding:0;list-style:none}

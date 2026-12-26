@@ -134,6 +134,10 @@ const openers={
       pick('historyArea','ģ')
       return atlas.openHistorians(query(link).get('historians')||'cards')
     }
+    if(query(link).has('raids')){
+      pick('historyArea','ĉ')
+      return (await import('./raidsMap.js')).openRaids(query(link).get('raids')||'cities')
+    }
     if(query(link).has('lineage')){
       pick('historyArea',area)
       return (await import('./lineage.js')).openLineage($('atlas'),area,query(link).get('lineage')||'cards')

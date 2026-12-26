@@ -199,6 +199,7 @@ struct MapPartView: View {
                 if let title=parts.first {MapPartView(part:title,interactive:interactive,open:part.on==true)}
                 if parts.count>1 {VStack(alignment:.leading,spacing:10) {MapPartList(parts:Array(parts.dropFirst()),interactive:interactive)}.padding(.leading,24)}
             }
+        case "figure" where part.kind=="uboatYears": YearBars(part:part)
         case "canvas": picture
         case "img": if let file=part.file {FaceImage(file:file,size:part.kind=="large" ? 200:48)}
         case "select": if interactive {chooser}
@@ -246,6 +247,35 @@ struct MapPartView: View {
         }
     }
     private var plain:String {part.plain}
+}
+/// A row of bars for years, each with its value above, as src/uboatsMap.js makes them.
+private struct YearBars: View {
+    let part:MapPart
+    /// The remote stops here, or it would jump past all the bars.
+    @FocusState private var focused:Bool
+    private struct Bar {let year,value:String;let number:Double;let tone:String}
+    private var bars:[Bar] {
+        (part.parts?.last?.parts ?? []).compactMap { item in
+            guard let p=item.parts,p.count==3 else {return nil}
+            return Bar(year:p[2].plain,value:p[0].plain,number:Double(p[0].plain.filter(\.isNumber)) ?? 0,tone:p[1].tone?.contains("ships")==true ? "#a8322a":"#1f5f6b")
+        }
+    }
+    var body: some View {
+        let bars=bars,most=max(1,bars.map(\.number).max() ?? 1)
+        VStack(alignment:.leading,spacing:6) {
+            Text(part.parts?.first?.plain ?? "").font(.small)
+            HStack(alignment:.bottom,spacing:6) {
+                ForEach(bars,id:\.year) { bar in
+                    VStack(spacing:3) {
+                        Text(bar.value).font(.system(size:17,weight:.semibold))
+                        UnevenRoundedRectangle(topLeadingRadius:4,topTrailingRadius:4).fill(Color(hex:bar.tone)).frame(maxWidth:36).frame(height:max(3,bar.number/most*74))
+                        Text(bar.year).font(.system(size:17)).foregroundStyle(Color.quiet)
+                    }.monospacedDigit().frame(maxWidth:.infinity).accessibilityElement(children:.combine)
+                }
+            }
+        }.padding(12).background(focused ? Color.tint:.clear,in:RoundedRectangle(cornerRadius:12))
+            .focusable().focused($focused).focusEffectDisabled().accessibilityElement(children:.contain).accessibilityIdentifier("yearBars")
+    }
 }
 /// The parts within a part. Long lists of buttons or folded groups begin short, as shorten() of src/historyPanel.js does it
 /// on the website, so that the remote soon reaches what comes after them.
