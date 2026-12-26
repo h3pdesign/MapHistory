@@ -64,3 +64,10 @@ A ship has a folder there with four files:
 - Unit is the Danish foot of 0.31385 m. The five sheets are tied to each other at the three masts.
 - Two states: fitted out in 1774 and stripped as a blockship in 1801. `stripped` in ship.js holds what changes.
 - Not certain: single words of the room names, calibres, colours, and how far she was cut down for 1801.
+
+### HMS Endeavour
+
+- Measured on four draughts at Greenwich: ZAZ7844 (profile with decks), ZAZ6588 (frames and waterlines), ZAZ6593 (decks of July 1768) and ZAZ6594 (decks and table of spars of October 1771).
+- Rooms carry `when`: false for 1768, true for 1771.
+- She has open rails. `over` draws them, `open` on a battery draws a gun without a port.
+- Not on any draught: the stern from behind, places of the ten carriage guns, colours.
