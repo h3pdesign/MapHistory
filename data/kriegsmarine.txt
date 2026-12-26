@@ -1,0 +1,2077 @@
+# The Kriegsmarine, 1935 to 1945, in the ships register: classes and every ship of them. Read by scripts/ships.mjs.
+# @key address title                a source
+# % key | English | Deutsch         a yard
+# = kind | model of src/steelShip.js | type in English | type in German | length x beam in metres | crew | source
+# rig English | German              engines and speed
+# arms weapons                      as in data/ship-guns.txt
+# ? English | German                a few words on the class
+# name | yard | launched | commissioned | what became of her, words of `ends` in scripts/ships.mjs with their dates
+# A last cell names an older page of the register for the same ship, and the year from which this one tells.
+# Dates are 1939, 1939-05 or 1939-05-12, empty where they are not known. The losses of U-boats at sea stand in data/kriegsmarine-uboats-lost.txt.
+# Dated history of single ships stands in data/ship-history.txt, without the dates given here.
+
+@gnb https://www.german-navy.de/kriegsmarine/ships/battleships/index.html German Naval History, battleships
+@gnp https://www.german-navy.de/kriegsmarine/ships/panzerschiffe/index.html German Naval History, armoured ships
+@gnl https://www.german-navy.de/kriegsmarine/ships/linienschiffe/index.html German Naval History, old battleships
+@gnh https://www.german-navy.de/kriegsmarine/ships/heavycruiser/index.html German Naval History, heavy cruisers
+@gnc https://www.german-navy.de/kriegsmarine/ships/lightcruiser/index.html German Naval History, light cruisers
+@gna https://www.german-navy.de/kriegsmarine/ships/carrier/index.html German Naval History, aircraft carriers
+@gnd https://www.german-navy.de/kriegsmarine/ships/destroyer/index.html German Naval History, destroyers
+@gnt https://www.german-navy.de/kriegsmarine/ships/torpedoboats/index.html German Naval History, torpedo boats
+@gne https://www.german-navy.de/kriegsmarine/ships/escorts/index.html German Naval History, fleet escorts
+@gns https://www.german-navy.de/kriegsmarine/ships/fastattack/index.html German Naval History, motor torpedo boats
+@gnm https://www.german-navy.de/kriegsmarine/ships/minehunter/index.html German Naval History, minesweepers
+@gnx https://www.german-navy.de/kriegsmarine/ships/auxcruiser/index.html German Naval History, auxiliary cruisers
+@np https://navypedia.org/ Navypedia, warships of Germany
+@ub https://uboat.net/types/ Gudmundur Helgason, uboat.net, U-boat types
+@fates1939 https://uboat.net/fates/losses/1939.htm Gudmundur Helgason, uboat.net, U-boat losses 1939
+@fates1940 https://uboat.net/fates/losses/1940.htm Gudmundur Helgason, uboat.net, U-boat losses 1940
+@fates1941 https://uboat.net/fates/losses/1941.htm Gudmundur Helgason, uboat.net, U-boat losses 1941
+@fates1942 https://uboat.net/fates/losses/1942.htm Gudmundur Helgason, uboat.net, U-boat losses 1942
+@fates1943 https://uboat.net/fates/losses/1943.htm Gudmundur Helgason, uboat.net, U-boat losses 1943
+@fates1944 https://uboat.net/fates/losses/1944.htm Gudmundur Helgason, uboat.net, U-boat losses 1944
+@fates1945 https://uboat.net/fates/losses/1945.htm Gudmundur Helgason, uboat.net, U-boat losses 1945
+@surr https://uboat.net/fates/surrendered.htm Gudmundur Helgason, uboat.net, surrendered U-boats
+@hw https://www.ibiblio.org/hyperwar/USN/SubLosses/SS_losses-german.html US Navy, United States Submarine Losses, 1963, German U-boat casualties (HyperWar)
+
+% dwk | Kiel, Deutsche Werke | Kiel, Deutsche Werke
+% gk | Kiel, Germaniawerft | Kiel, Germaniawerft
+% howk | Kiel, Howaldtswerke | Kiel, Howaldtswerke
+% weser | Bremen, AG Weser (Deschimag) | Bremen, AG Weser (Deschimag)
+% seeb | Wesermünde, Seebeck (Deschimag) | Wesermünde, Seebeck (Deschimag)
+% atlas | Bremen, Atlas-Werke | Bremen, Atlas-Werke
+% vul | Bremen-Vegesack, Bremer Vulkan | Bremen-Vegesack, Bremer Vulkan
+% lur | Bremen-Vegesack, Lürssen | Bremen-Vegesack, Lürssen
+% bv | Hamburg, Blohm & Voss | Hamburg, Blohm & Voss
+% dwh | Hamburg, Deutsche Werft | Hamburg, Deutsche Werft
+% howh | Hamburg, Howaldtswerke | Hamburg, Howaldtswerke
+% stu | Hamburg, Stülcken | Hamburg, Stülcken
+% wil | Wilhelmshaven, naval yard | Wilhelmshaven, Marinewerft
+% kmw | Wilhelmshaven, Kriegsmarinewerft | Wilhelmshaven, Kriegsmarinewerft
+% schi | Elbing, Schichau | Elbing, Schichau
+% schd | Danzig, Schichau | Danzig, Schichau
+% schk | Königsberg, Schichau | Königsberg, Schichau
+% danz | Danzig, Danziger Werft | Danzig, Danziger Werft
+% danw | Danzig, Danziger Waggonfabrik | Danzig, Danziger Waggonfabrik
+% oder | Stettin, Oderwerke | Stettin, Oderwerke
+% stm | Stettin, Stettiner Maschinenbau | Stettin, Stettiner Maschinenbau
+% nept | Rostock, Neptun | Rostock, Neptun
+% flen | Lübeck, Flender-Werke | Lübeck, Flender-Werke
+% lmg | Lübeck, Lübecker Maschinenbau | Lübeck, Lübecker Maschinenbau
+% schl | Lübeck-Travemünde, Schlichting | Lübeck-Travemünde, Schlichting
+% fsg | Flensburg, Flensburger Schiffbau | Flensburg, Flensburger Schiffbau
+% nsw | Emden, Nordseewerke | Emden, Nordseewerke
+% rick | Wesermünde, Rickmers | Wesermünde, Rickmers
+% unter | Wesermünde-Lehe, Unterweser | Wesermünde-Lehe, Unterweser
+% els | Elsfleth, Elsflether Werft | Elsfleth, Elsflether Werft
+% lind | Memel, Lindenau | Memel, Lindenau
+% rdm | Rotterdam, Droogdok | Rotterdam, Droogdok
+% smit | Rotterdam, P. Smit | Rotterdam, P. Smit
+% sch | Flushing, De Schelde | Vlissingen, De Schelde
+% wil2 | Schiedam, Wilton-Fijenoord | Schiedam, Wilton-Fijenoord
+% gusto | Schiedam, Gusto | Schiedam, Gusto
+% nsm | Amsterdam, Nederlandsche Scheepsbouw | Amsterdam, Nederlandsche Scheepsbouw
+% ndm | Amsterdam, Nederlandsche Dok | Amsterdam, Nederlandsche Dok
+% versch | Amsterdam, Verschure | Amsterdam, Verschure
+% gies | Krimpen, Van der Giessen | Krimpen, Van der Giessen
+% jksm | Kinderdijk, J. & K. Smit | Kinderdijk, J. & K. Smit
+% lsmit | Kinderdijk, L. Smit | Kinderdijk, L. Smit
+% boele | Bolnes, Boele | Bolnes, Boele
+% pot | Bolnes, Pot | Bolnes, Pot
+
+= armour | tirpitz41 | Bismarck-class battleship | Schlachtschiff der Bismarck-Klasse | 251.0 x 36.0 | about 2,600 / etwa 2600 | gnb
+rig Steam turbines, 138,000 hp, 30 knots | Dampfturbinen, 138.000 PS, 30 Knoten
+arms 8x38cm 4t2;12x15cm 6t2;16x10.5cm aa;16x3.7cm aa;4 planes
+? The sister of the Bismarck. She lay in the fjords of Norway for most of the war, and the mere chance that she might come out tied down a British fleet. | Die Schwester der Bismarck. Sie lag den größten Teil des Kriegs in den Fjorden Norwegens, und die bloße Möglichkeit, dass sie auslief, band eine britische Flotte.
+Tirpitz | kmw | 1939-04-01 | 1941-02-25 | air 1944-11-12, scrap 1957
+
+= armour | scharnhorst39 | Scharnhorst-class battleship | Schlachtschiff der Scharnhorst-Klasse | 234.9 x 30.0 | 1,669 to 1,840 / 1669 bis 1840 | gnb
+rig Steam turbines, 160,000 hp, 31 knots | Dampfturbinen, 160.000 PS, 31 Knoten
+arms 9x28cm 3t3;12x15cm c;14x10.5cm aa;16x3.7cm aa;3 planes
+? Fast, well armoured battleships with guns that were light for their size. The two sisters mostly sailed together until the dash through the Channel in 1942. | Schnelle, gut gepanzerte Schlachtschiffe mit Geschützen, die für ihre Größe leicht waren. Die beiden Schwestern fuhren meist zusammen, bis zum Kanaldurchbruch 1942.
+Scharnhorst | kmw | 1936-10-03 | 1939-01-07 | ships 1943-12-26
+Gneisenau | dwk | 1936-12-08 | 1938-05-21 | block 1945-03-27, scrap 1951
+
+= cruiser | deutschland33 | Deutschland-class armoured ship | Panzerschiff der Deutschland-Klasse | 186.0 x 20.7 | about 1,150 / etwa 1150 | gnp
+rig Diesel engines, 28 knots | Dieselmotoren, 28 Knoten
+arms 6x28cm 2t3;8x15cm s;6x10.5cm aa;8x3.7cm aa;8x53.3cm tt;2 planes
+? Ships within the limits of the Treaty of Versailles: stronger than almost any faster ship and faster than almost any stronger one, with diesel engines for raids across the oceans. The British called them pocket battleships. | Schiffe in den Grenzen des Versailler Vertrags: stärker als fast jedes schnellere und schneller als fast jedes stärkere Schiff, mit Dieselmotoren für Fahrten über die Ozeane. Die Briten nannten sie Westentaschen-Schlachtschiffe.
+Deutschland (Lützow) | dwk | 1931-05-19 | 1933-04-01 | scut 1945-05-04, ussr 1946, target 1947-07
+Admiral Scheer | wil | 1933-04-01 | 1934-11-12 | air 1945-04-09
+
+= cruiser | hipper39 | Admiral Hipper-class heavy cruiser | Schwerer Kreuzer der Admiral-Hipper-Klasse | 205.9 x 21.3 | about 1,600 / etwa 1600 | gnh
+rig Steam turbines, 132,000 hp, 32 knots | Dampfturbinen, 132.000 PS, 32 Knoten
+arms 8x20.3cm 4t2;12x10.5cm aa;12x3.7cm aa;8x2cm aa;12x53.3cm tt;3 planes
+? Large heavy cruisers with thirsty and delicate engines, badly suited for raids in the Atlantic. Of five ships only three were finished. | Große Schwere Kreuzer mit durstigen und empfindlichen Maschinen, für Fahrten im Atlantik schlecht geeignet. Von fünf Schiffen wurden nur drei fertig.
+Admiral Hipper | bv | 1937-02-06 | 1939-04-29 | scut 1945-05-03, scrap 1949
+Blücher | dwk | 1937-06-08 | 1939-09-20 | coast 1940-04-09
+Seydlitz | weser | 1939-01-19 | | never, scut 1945-01-29, scrap 1958
+Lützow | weser | 1939-07-01 | | ussr 1940-05, scrap 1960
+
+= cruiser | emden25 | Light cruiser, single ship | Leichter Kreuzer, Einzelschiff | 155.1 x 14.3 | 483 to 683 / 483 bis 683 | gnc
+rig Steam turbines, 29 knots | Dampfturbinen, 29 Knoten
+arms 8x15cm s;3x8.8cm aa;4x50cm tt
+? The first new cruiser after the First World War, with guns in the old manner behind shields. She carried cadets around the world and showed the flag of the republic. | Der erste neue Kreuzer nach dem Ersten Weltkrieg, mit Geschützen nach alter Art hinter Schilden. Er trug Kadetten um die Welt und zeigte die Flagge der Republik.
+Emden | wil | 1925-01-07 | 1925-10-15 | blown 1945-05-03
+
+= cruiser | koenigsberg29 | Königsberg-class light cruiser | Leichter Kreuzer der Königsberg-Klasse | 174.0 x 15.2 | 514 to 850 / 514 bis 850 | gnc
+rig Steam turbines and diesel engines, 32 knots | Dampfturbinen und Dieselmotoren, 32 Knoten
+arms 9x15cm 3t3;2x8.8cm aa;8x3.7cm aa;12x50cm tt
+? The K cruisers, with nine guns in three turrets on a very light hull, which soon cracked in heavy seas. The two after turrets stand off the centre line, one to each side. | Die K-Kreuzer mit neun Geschützen in drei Türmen auf einem sehr leichten Rumpf, der bei schwerer See bald Risse bekam. Die beiden hinteren Türme stehen seitlich versetzt.
+Königsberg | wil | 1927-03-26 | 1929-04-17 | air 1940-04-10
+Karlsruhe | dwk | 1927-08-20 | 1929-11-06 | sub 1940-04-09
+Köln | wil | 1928-05-25 | 1930-01-15 | air 1945-03-31
+
+= cruiser | leipzig31 | Leipzig-class light cruiser | Leichter Kreuzer der Leipzig-Klasse | 177.1 x 16.2 | 524 to 850 / 524 bis 850 | gnc
+rig Steam turbines and diesel engines, 32 knots | Dampfturbinen und Dieselmotoren, 32 Knoten
+arms 9x15cm 3t3;2x8.8cm aa;8x3.7cm aa;12x50cm tt
+? A K cruiser with all turrets on the centre line and a single funnel. | Ein K-Kreuzer mit allen Türmen auf der Mittellinie und nur einem Schornstein.
+Leipzig | wil | 1929-10-18 | 1931-10-08 | scut 1946-12-16
+
+= cruiser | nuernberg35 | Leipzig-class light cruiser | Leichter Kreuzer der Leipzig-Klasse | 181.3 x 16.4 | about 670 / etwa 670 | gnc
+rig Steam turbines and diesel engines, 32 knots | Dampfturbinen und Dieselmotoren, 32 Knoten
+arms 9x15cm 3t3;8x8.8cm aa;8x3.7cm aa;12x53.3cm tt
+? The last German light cruiser, a slightly longer Leipzig with a larger bridge. She was the only one of the six to sail on after the war, as the Soviet Admiral Makarov. | Der letzte deutsche Leichte Kreuzer, eine etwas längere Leipzig mit größerer Brücke. Er fuhr als einziger der sechs nach dem Krieg weiter, als sowjetische Admiral Makarow.
+Nürnberg | dwk | 1934-12-08 | 1935-11-02 | ussr 1946, scrap 1960
+
+= armour | schlesien36 | Deutschland-class pre-dreadnought battleship | Linienschiff der Deutschland-Klasse | 127.6 x 22.2 | 742 to 802 / 742 bis 802 | gnl
+rig Steam engines, 18 knots | Dampfmaschinen, 18 Knoten
+arms 4x28cm 2t2;10x15cm c;4x8.8cm aa;4x3.7cm aa
+? Battleships from the time of the Kaiser that Germany was allowed to keep after 1919. They had fought at Jutland and trained cadets between the wars. | Linienschiffe aus der Kaiserzeit, die Deutschland nach 1919 behalten durfte. Sie hatten vor dem Skagerrak gekämpft und bildeten zwischen den Kriegen Kadetten aus.
+Schlesien | schd | 1906-05-28 | 1908-05-05 | mine 1945-05-03, blown 1945-05-04, scrap 1956 | schlesien 1936
+Schleswig-Holstein | gk | 1906-12-07 | 1908-07-06 | air 1944-12-18, ussr 1946, target 1948 | schleswig-holstein 1936
+
+= carrier | zeppelin38 | Aircraft carrier, never finished | Flugzeugträger, nie fertiggestellt | 262.5 x 27.0 | | gna
+rig Steam turbines, 200,000 hp, 34 knots planned | Dampfturbinen, 200.000 PS, 34 Knoten geplant
+arms 16x15cm c;12x10.5cm aa;22x3.7cm aa;28x2cm aa;~40 planes
+? The only German aircraft carrier that was launched. Navy and air force quarrelled over the planes, the work stopped several times, and she never went to sea. The model shows her as planned. | Der einzige deutsche Flugzeugträger, der vom Stapel lief. Marine und Luftwaffe stritten um die Flugzeuge, die Arbeit ruhte mehrmals, und sie fuhr nie zur See. Das Modell zeigt sie wie geplant.
+Graf Zeppelin | dwk | 1938-12-08 | | never, scut 1945-04-25, ussr 1947, target 1947-08-16
+
+= auxiliary | freighter | Auxiliary cruiser | Hilfskreuzer | | about 350 / etwa 350 | gnx
+rig Merchant ship with diesel engines or steam turbines, 14 to 18 knots | Handelsschiff mit Dieselmotoren oder Dampfturbinen, 14 bis 18 Knoten
+arms 6x15cm s;2x3.7cm aa;4x2cm aa;4x53.3cm tt
+? Freighters with hidden guns behind flaps, which changed name, flag and paint at sea and hunted merchant ships on all oceans. Nine of them sank or took about 140 ships. The model shows the kind of ship, not each one exactly. | Frachter mit verborgenen Geschützen hinter Klappen, die auf See Namen, Flagge und Anstrich wechselten und auf allen Ozeanen Handelsschiffe jagten. Neun von ihnen versenkten oder kaperten etwa 140 Schiffe. Das Modell zeigt die Art des Schiffs, nicht jedes einzelne genau.
+Orion | | | 1939-12-09 | air 1945-05-04
+Atlantis | | | 1939-12-19 | ships 1941-11-22
+Widder | | | 1939-11-30 | uk 1945, storm 1955-10-03
+Thor | | 1938-03-16 | 1940-03-15 | fire 1942-11-30
+Pinguin | | | 1940-02-06 | ships 1941-05-08
+Stier | gk | 1936-10-07 | 1941-11-09 | ships 1942-09-27
+Komet | | 1937-01-16 | 1940-06-02 | mtb 1942-10-14
+Kormoran | | 1938-09-15 | 1940-10-09 | ships 1941-11-19
+Michel | | 1939-04 | 1941-09-07 | sub 1943-10-17
+
+
+= destroyer | z1934 | Destroyer, Type 1934 | Zerstörer, Typ 1934 | 119.0 x 11.3 | about 325 / etwa 325 | gnd
+rig Two steam turbines, about 70,000 hp, 36 to 38 knots | Zwei Dampfturbinen, etwa 70.000 PS, 36 bis 38 Knoten
+arms 5x12.7cm s;4x3.7cm aa;6x2cm aa;8x53.3cm tt
+? The first destroyers of the new navy, large and heavily armed, but with troublesome high-pressure boilers and wet in a head sea. | Die ersten Zerstörer der neuen Marine, groß und stark bewaffnet, aber mit anfälligen Hochdruckkesseln und nass bei See von vorn.
+Z 1 Leberecht Maass | dwk | 1935-08-18 | 1937-01-14 | air 1940-02-22
+Z 2 Georg Thiele | dwk | 1935-08-18 | 1937-02-27 | narvik 1940-04-13
+Z 3 Max Schulz | dwk | 1935-11-30 | 1937-04-08 | mine 1940-02-22
+Z 4 Richard Beitzen | dwk | 1935-11-30 | 1937-05-13 | scrap 1947
+
+= destroyer | z1934 | Destroyer, Type 1934A | Zerstörer, Typ 1934A | 121.0 x 11.3 | about 325 / etwa 325 | gnd
+rig Two steam turbines, about 70,000 hp, 36 to 38 knots | Zwei Dampfturbinen, etwa 70.000 PS, 36 bis 38 Knoten
+arms 5x12.7cm s;4x3.7cm aa;6x2cm aa;8x53.3cm tt
+? The Type 1934 with a few changes. Four of the twelve were lost at Narvik in April 1940. | Der Typ 1934 mit wenigen Änderungen. Vier der zwölf gingen im April 1940 bei Narvik verloren.
+Z 5 Paul Jacobi | weser | 1936-03-24 | 1937-06-29 | fr 1946, scrap 1958
+Z 6 Theodor Riedel | weser | 1936-04-22 | 1937-07-02 | fr 1946, scrap 1958
+Z 7 Hermann Schoemann | weser | 1936-07-16 | 1937-09-09 | ships 1942-05-02
+Z 8 Bruno Heinemann | weser | 1936-09-15 | 1938-01-08 | mine 1942-01-25
+Z 9 Wolfgang Zenker | gk | 1936-03-27 | 1938-07-02 | scutn 1940-04-13
+Z 10 Hans Lody | gk | 1936-05-14 | 1938-09-13 | uk 1945, scrap 1949
+Z 11 Bernd von Arnim | gk | 1936-07-08 | 1938-12-06 | scutn 1940-04-13
+Z 12 Erich Giese | gk | 1937-03-12 | 1939-03-04 | narvik 1940-04-13
+Z 13 Erich Koellner | gk | 1937-03-18 | 1939-03-28 | narvik 1940-04-13
+Z 14 Friedrich Ihn | bv | 1935-11-05 | 1938-04-06 | ussr 1945, scrap 1952
+Z 15 Erich Steinbrinck | bv | 1936-09-24 | 1938-05-31 | ussr 1945, scrap 1958
+Z 16 Friedrich Eckoldt | bv | 1937-03-21 | 1938-07-28 | ships 1942-12-31
+
+= destroyer | z1936 | Destroyer, Type 1936 | Zerstörer, Typ 1936 | 125.1 x 11.8 | about 325 / etwa 325 | gnd
+rig Two steam turbines, about 70,000 hp, 36 to 38 knots | Zwei Dampfturbinen, etwa 70.000 PS, 36 bis 38 Knoten
+arms 5x12.7cm s;4x3.7cm aa;7x2cm aa;8x53.3cm tt
+? A longer hull with a better bow. Five of the six were lost at Narvik in April 1940; only the Karl Galster came through the war. | Ein längerer Rumpf mit besserem Bug. Fünf der sechs gingen im April 1940 bei Narvik verloren; nur die Karl Galster überstand den Krieg.
+Z 17 Diether von Roeder | weser | 1937-08-19 | 1938-08-29 | scutn 1940-04-13
+Z 18 Hans Lüdemann | weser | 1937-12-01 | 1938-10-08 | scutn 1940-04-13
+Z 19 Hermann Künne | weser | 1937-12-22 | 1939-01-12 | scutn 1940-04-13
+Z 20 Karl Galster | weser | 1938-06-15 | 1939-03-21 | ussr 1945, scrap 1956
+Z 21 Wilhelm Heidkamp | weser | 1938-08-20 | 1939-06-10 | narvik 1940-04-11
+Z 22 Anton Schmitt | weser | 1938-09-20 | 1939-09-24 | narvik 1940-04-10
+
+= destroyer | z1936a | Destroyer, Type 1936A | Zerstörer, Typ 1936A | 127.0 x 12.0 | about 330 / etwa 330 | gnd
+rig Two steam turbines, about 70,000 hp, 36 to 38 knots | Zwei Dampfturbinen, etwa 70.000 PS, 36 bis 38 Knoten
+arms 2x15cm 1t2;3x15cm s;4x3.7cm aa;5x2cm aa;8x53.3cm tt
+? Destroyers with the 15 cm guns of a light cruiser, from 1942 with a twin turret forward. The heavy bow made them poor sea boats. They had numbers instead of names. The British called the class Narvik. | Zerstörer mit den 15-cm-Geschützen eines Leichten Kreuzers, ab 1942 mit einem Doppelturm vorn. Der schwere Bug machte sie zu schlechten Seeschiffen. Sie trugen Nummern statt Namen. Die Briten nannten die Klasse Narvik.
+Z 23 | weser | 1939-12-15 | 1940-09-15 | fr 1945, scrap 1951
+Z 24 | weser | 1940-03-07 | 1940-10-26 | air 1944-08-25
+Z 25 | weser | 1940-03-16 | 1940-11-30 | fr 1945, scrap 1958
+Z 26 | weser | 1940-04-02 | 1941-01-11 | ships 1942-03-29
+Z 27 | weser | 1940-08-01 | 1941-02-26 | ships 1943-12-28
+Z 28 | weser | 1940-08-20 | 1941-08-09 | air 1945-03-06
+Z 29 | weser | 1940-10-15 | 1941-06-25 | usa 1945, scut 1946-12-16
+Z 30 | weser | 1940-12-08 | 1941-11-15 | uk 1945, scrap 1949
+
+= destroyer | z1936a | Destroyer, Type 1936A (Mob) | Zerstörer, Typ 1936A (Mob) | 127.0 x 12.0 | about 330 / etwa 330 | gnd
+rig Two steam turbines, about 70,000 hp, 36 to 38 knots | Zwei Dampfturbinen, etwa 70.000 PS, 36 bis 38 Knoten
+arms 2x15cm 1t2;3x15cm s;4x3.7cm aa;5x2cm aa;8x53.3cm tt
+? The Type 1936A in a simpler form for quicker building in the war. | Der Typ 1936A in einfacherer Form, damit er im Krieg schneller gebaut werden konnte.
+Z 31 | weser | 1941-04-15 | 1942-04-11 | fr 1945, scrap 1958
+Z 32 | weser | 1941-08-15 | 1942-09-15 | ships 1944-06-09
+Z 33 | weser | 1941-09-15 | 1943-02-06 | ussr 1945, scrap 1961
+Z 34 | weser | 1942-05-05 | 1943-06-05 | usa 1945, scut 1946-03-26
+Z 37 | gk | 1941-02-24 | 1942-07-16 | scrap 1949
+Z 38 | gk | 1941-08-05 | 1943-03-20 | uk 1945, scrap 1949
+Z 39 | gk | 1941-08-05 | 1943-08-21 | usa 1945, fr 1948, scrap 1964
+
+= destroyer | z1936b | Destroyer, Type 1936B | Zerstörer, Typ 1936B | 127.0 x 12.0 | about 320 / etwa 320 | gnd
+rig Two steam turbines, about 70,000 hp, 36 to 38 knots | Zwei Dampfturbinen, etwa 70.000 PS, 36 bis 38 Knoten
+arms 5x12.7cm s;4x3.7cm aa;15x2cm aa;8x53.3cm tt
+? A return to the lighter 12.7 cm guns with more anti-aircraft guns. Z 35 and Z 36 were lost together in a German minefield. | Rückkehr zu den leichteren 12,7-cm-Geschützen mit mehr Flugabwehr. Z 35 und Z 36 gingen zusammen in einer deutschen Minensperre verloren.
+Z 35 | weser | 1942-10-02 | 1943-09-22 | mine 1944-12-12
+Z 36 | weser | 1943-05-15 | 1944-02-19 | mine 1944-12-12
+Z 43 | weser | 1943-09-22 | 1944-03-24 | scut 1945-05-03
+Z 44 | weser | 1944-01-20 |  | never, scrap 1949
+Z 45 | weser | 1944-04-15 |  | never, scrap 1946
+
+= destroyer | t1923 | Torpedo boat, Type 1923 | Torpedoboot, Typ 1923 | 87.7 x 8.3 | about 120 / etwa 120 | gnt
+rig Steam turbines, 32 to 34 knots | Dampfturbinen, 32 bis 34 Knoten
+arms 3x10.5cm s;2x2cm aa;6x53.3cm tt
+? The first torpedo boats after the First World War, named after birds of prey. Their hulls were welded to save weight. | Die ersten Torpedoboote nach dem Ersten Weltkrieg, nach Raubvögeln benannt. Ihre Rümpfe wurden geschweißt, um Gewicht zu sparen.
+Möwe | wil | 1926-03-24 | 1926-10-01 | air 1944-06-15
+Seeadler | wil | 1926-07-15 | 1927-05-01 | mtb 1942-05-13
+Albatros | wil | 1926-07-15 | 1927-05-05 | beach 1940
+Greif | wil | 1926-07-15 | 1927-03-15 | air 1944-05-23
+Kondor | wil | 1926-09-22 | 1927-07-15 | air 1944-07-31
+Falke | wil | 1926-09-22 | 1927-08-15 | air 1944-06-15
+
+= destroyer | t1924 | Torpedo boat, Type 1924 | Torpedoboot, Typ 1924 | 92.6 x 8.7 | about 120 / etwa 120 | gnt
+rig Steam turbines, 32 to 34 knots | Dampfturbinen, 32 bis 34 Knoten
+arms 3x10.5cm s;2x2cm aa;6x53.3cm tt
+? A slightly larger Type 1923, named after beasts of prey. | Ein etwas größerer Typ 1923, nach Raubtieren benannt.
+Wolf | wil | 1927-10-12 | 1928-11-15 | mine 1941-01-08
+Iltis | wil | 1927-10-12 | 1928-10-01 | mtb 1942-05-13
+Luchs | wil | 1928-03-15 | 1929-04-15 | sunk 1940-07-26
+Tiger | wil | 1928-03-15 | 1929-01-15 | coll 1939-08-25
+Jaguar | wil | 1928-03-15 | 1929-06-01 | air 1944-06-15
+Leopard | wil | 1928-03-15 | 1929 | coll 1940-04-30
+
+= destroyer | t1935 | Torpedo boat, Type 1935 | Torpedoboot, Typ 1935 | 84.3 x 8.6 | 119 | gnt
+rig Steam turbines, 35 knots | Dampfturbinen, 35 Knoten
+arms 1x10.5cm s;1x3.7cm aa;1x2cm aa;6x53.3cm tt
+? Small, fast boats for torpedo attacks, with weak guns and engines that gave much trouble. | Kleine, schnelle Boote für Torpedoangriffe, mit schwacher Artillerie und störanfälligen Maschinen.
+T 1 | schi | 1938-02-19 | 1939-12-02 | air 1945-04-09
+T 2 | schi | 1938-04-07 | 1939-12-09 | scrap 1946
+T 3 | schi | 1938-06-23 | 1940-04-03 | mine 1945-03-14
+T 4 | schi | 1938-04-15 | 1940-05-27 | scrap 1952
+T 5 | weser | 1937-11-22 | 1940-01-23 | mine 1945-03-14
+T 6 | weser | 1937-12-16 | 1940-04-30 | mine 1940-11-07
+T 7 | weser | 1938-06-18 | 1939-12-20 | scrap 1949
+T 8 | weser | 1938-08-10 | 1939-10-08 | scut 1945-05-03
+T 9 | schi | 1938-11-03 | 1940-07-04 | scut 1945-05-03
+T 10 | schi |  | 1940-08-06 | air 1944-12-18
+T 11 | weser | 1939-03-01 | 1940-05-07 | scrap 1951
+T 12 | weser | 1939-04-12 | 1940-07-03 | ussr 1945
+
+= destroyer | t1937 | Torpedo boat, Type 1937 | Torpedoboot, Typ 1937 | 85.2 x 8.9 | 119 | gnt
+rig Steam turbines, 35 knots | Dampfturbinen, 35 Knoten
+arms 1x10.5cm s;1x3.7cm aa;1x2cm aa;6x53.3cm tt
+? The Type 1935 with a little more range. | Der Typ 1935 mit etwas mehr Reichweite.
+T 13 | schi | 1939-06-15 | 1941-05-31 | air 1945-04-10
+T 14 | schi | 1939-07-20 | 1941-06-14 | scrap 1951
+T 15 | schi | 1939-09-16 | 1941-06-26 | air 1943-12-13
+T 16 | schi | 1939-11-23 | 1941-07-24 | hit 1945-04-10, paid 1945-04-13
+T 17 | schi | 1940-03-13 | 1941-08-28 | ussr 1945, scrap 1960
+T 18 | schi | 1940-06-01 | 1941-11-22 | air 1944-09-17
+T 19 | schi | 1940-07-20 | 1941-12-18 | scrap 1952
+T 20 | schi | 1940-09-12 | 1942-06-05 | scrap 1951
+T 21 | schi | 1940-11-21 | 1942-07-11 | scut 1946-06-10
+
+= destroyer | t1939 | Fleet torpedo boat, Type 1939 | Flottentorpedoboot, Typ 1939 | 102.5 x 10.0 | 206 | np
+rig Steam turbines, 32.5 knots | Dampfturbinen, 32,5 Knoten
+arms 4x10.5cm s;4x3.7cm aa;6x2cm aa;6x53.3cm tt
+? Really small destroyers, balanced and good at sea. The British called them the Elbing class after their yard. | Eigentlich kleine Zerstörer, ausgewogen und seetüchtig. Die Briten nannten sie nach ihrer Werft Elbing-Klasse.
+T 22 | schi | 1941 | 1942-02-28 | mine 1944-08-18
+T 23 | schi | 1941-06-14 | 1942-06-14 | scrap 1955
+T 24 | schi | 1941-09-13 | 1942-10-17 | air 1944-08-24
+T 25 | schi | 1941-12-01 | 1942-12-12 | ships 1943-12-28
+T 26 | schi | 1942-02-18 | 1943-02-27 | ships 1943-12-28
+T 27 | schi | 1942-08-20 | 1943-04-17 | ships 1944-05-04
+T 28 | schi | 1942-06-24 | 1943-06-19 | scrap 1959
+T 29 | schi | 1943-01-16 | 1943-08-21 | ships 1944-04-26
+T 30 | schi | 1943-03-13 | 1943-10-24 | mine 1944-08-18
+T 31 | schi | 1943-05-22 | 1944-02-05 | smtb 1944-06-20
+T 32 | schi | 1943-07-17 | 1944-05-08 | mine 1944-08-18
+T 33 | schi | 1943-09-04 | 1944-06-15 | ussr 1946, scrap 1958
+T 34 | schi | 1943-10-23 | 1944-08-12 | mine 1944-11-20
+T 35 | schi | 1943-12-11 | 1944-10-07 | scrap 1952-10-03
+T 36 | schi | 1944-02-05 | 1944-12-09 | air 1945-05-05
+
+= coast | f1935 | Fleet escort | Flottenbegleiter | 75.9 x 8.8 | about 120 / etwa 120 | gne
+rig Steam turbines, 28 knots | Dampfturbinen, 28 Knoten
+arms 2x10.5cm s;4x3.7cm aa;4x2cm aa
+? Fast escorts, minesweepers and submarine hunters in one. The engines were a failure, and several boats became tenders. | Schnelle Geleitboote, Minensucher und U-Boot-Jäger in einem. Die Maschinen bewährten sich nicht, und mehrere Boote wurden Tender.
+F 1 | gk | 1935-03-01 | 1935-12-15 | fr 1945, scrap 1947
+F 2 | gk | 1935-04-02 | 1936-02-27 | sunk 1946-12-30
+F 3 | gk | 1935-06-01 | 1936-03-07 | sunk 1945-05-03
+F 4 | gk | 1935-07-02 | 1936-04-05 | scrap 1949
+F 5 | gk | 1935-08-15 | 1936-05-01 | sunk 1945-01-29
+F 6 | gk | 1935-10-01 | 1936-05-25 | sunk 1945-03-30
+F 7 | bv | 1935-05-25 | 1937-02-15 | scrap 1958
+F 8 | bv | 1935-07-27 | 1937-04-08 | scrap 1950
+F 9 | wil | 1936-05-11 | 1937-08-21 | sunk 1939-12-14
+F 10 | wil | 1936-05-11 | 1938-08-12 | scrap 1950
+
+= coast | m1935 | Minesweeper, Type 1935 | Minensuchboot, Typ 1935 | 68.1 x 8.7 | 84 | gnm
+rig Steam engines with oil firing, 18 knots | Dampfmaschinen mit Ölfeuerung, 18 Knoten
+arms 2x10.5cm s;2x3.7cm aa;2x2cm aa
+? Good but costly minesweepers that also escorted convoys, laid mines and hunted submarines. | Gute, aber teure Minensucher, die auch Geleitzüge sicherten, Minen legten und U-Boote jagten.
+M 1 | stu | 1937-03-05 | 1938-09-01 | air 1945-01-12
+M 2 | stu | 1937-05-20 | 1939-03-25 | air 1945-03-11
+M 3 | stu | 1937-09-28 | 1938-12-10 | ussr 1945, struck 1959
+M 4 | oder | 1937-10-16 | 1938-11-10 | fr 1945
+M 5 | oder | 1937-10-16 | 1939-01-14 | mine 1940-06-18
+M 6 | oder | 1938-01-08 | 1939-06-06 | mine 1941-10-23
+M 7 | flen | 1937-09-29 | 1938-10-31 | ussr 1945, sunk 1958
+M 8 | flen | 1937-09-29 | 1939-01-11 | mtb 1943-05-14
+M 9 | flen | 1937-11-16 | 1939-05-05 | fr 1945, scrap 1966
+M 10 | stu | 1938-08-09 | 1939-05-30 | coast 1945-03-13
+M 11 | oder | 1938-08-23 | 1939-08-07 | mine 1940-06-06
+M 12 | flen | 1938-08-06 | 1939-08-21 | fr 1947
+M 13 | stu | 1939-02-28 | 1939-09-07 | mine 1944-05-31
+M 14 | stu | 1939-04-24 | 1939-12-01 | mine 1945-05-03
+M 15 | stu | 1939-09-04 | 1940-02-22 | air 1945-03-20
+M 16 | stu | 1939-11-15 | 1940-06-01 | air 1945-03-20
+M 17 | oder | 1939-07-29 | 1940-01-17 | ussr 1945
+M 18 | oder | 1939-09-16 | 1940-03-19 | blown 1945-05
+M 19 | oder | 1939-10-28 | 1940-05-08 | air 1945-04-09
+M 20 | flen |  | 1939-12-11 | air 1944-07-21
+M 21 | flen | 1939-09-06 | 1940-04-18 | fr 1945
+M 22 | flen | 1940-03-20 | 1940-07-30 | scut 1945-04-07
+M 23 | flen | 1940-07-11 | 1940-10-26 | mine 1941-07-11, raised, uk 1945
+M 24 | flen | 1940-10-12 | 1941-02-22 | mine 1944-01-28, raised, brd, target 1973
+M 25 | stu | 1940-03-19 | 1940-11-16 | sunk 1944-09
+M 26 | stu | 1940-05-21 | 1940-12-23 | air 1942-05-15
+M 27 | stu |  | 1941-02-10 | mine 1944-08-11
+M 28 | stu | 1940-07-29 | 1941-05-22 | uk 1945, fr
+M 29 | oder | 1940-05-18 | 1940-09-04 | ussr 1945, scrap 1956
+M 30 | oder | 1940-06-01 | 1940-10-31 | ussr 1945, scrap 1958
+M 31 | oder |  | 1940-12-19 | smtb 1944-10-21
+M 32 | oder | 1940-08-24 | 1941 | usa 1945, scrap 1950
+M 33 | lmg | 1942-04-01 | 1942-12-18 | uk 1945, scrap 1948
+M 34 | lmg | 1942-08-07 | 1943-06-26 | ussr 1945, scrap 1957
+M 35 | schi | 1940-11-09 | 1941-09-06 | usa 1945, fr 1947, scrap 1952
+M 36 | schi | 1940-12-21 | 1942-01-02 | air 1945-05-04
+M 37 | atlas | 1940-10-12 | 1941-06-16 | smtb 1944-06-04
+M 38 | atlas |  | 1941-12-13 | fr 1945, scrap 1958
+M 39 | atlas |  | 1942-05-05 | mtb 1944-05-24
+M 81 | lmg | 1940-12-20 | 1941-07-17 | usa 1945, fr 1947, brd 1957, scrap 1976
+M 82 | lmg | 1941-03-23 | 1941-11-17 | uk 1945, scrap 1948
+M 83 | lmg | 1941-06-05 | 1942-03-09 | mtb 1944-06-14
+M 84 | lmg | 1941-09-03 | 1942-06-09 | blown 1944-08-11
+M 85 | lmg | 1941-12-06 | 1942-09-18 | uk 1945, fr 1947, brd 1957, scrap 1974
+M 101 | rick | 1941-03-15 | 1941-09-22 | coll 1942-11-25
+M 102 | rick | 1941-08-01 | 1942-04-28 | uk 1945, scrap 1948
+M 103 | rick | 1941-12-03 | 1942-08-06 | air 1944-06-15
+M 104 | rick | 1942-04-01 | 1942-11-07 | uk 1945, scrap 1948
+M 131 | lind | 1941-12-20 | 1942-08-21 | uk 1945, scrap 1948
+M 132 | lind | 1941-04-07 | 1942-01-20 | sub 1944-09-20
+M 151 | oder | 1940-10-19 | 1941-05-05 | ussr 1945, scrap 1964
+M 152 | oder | 1940-11-16 | 1941-06-30 | mine 1943-07-23
+M 153 | oder | 1941-01-04 | 1941-09-01 | ships 1943-07-10
+M 154 | oder | 1941-05-03 | 1941-11-01 | ussr 1946, scrap 1958
+M 155 | oder | 1941-07-19 | 1942-01-27 | ussr 1945, struck 1979
+M 156 | oder | 1941-10-04 | 1942-04-28 | air 1944-02-06
+M 201 | nept | 1940-05-18 | 1940-12-20 | uk 1945, scrap 1948
+M 202 | nept | 1940-09-29 | 1941-04-03 | usa 1945, fr 1947, scrap 1951
+M 203 | nept | 1940-09-29 | 1941-06-03 | ussr 1945, scrap 1961
+M 204 | nept | 1940-12-21 | 1941-08-24 | ussr 1945, scrap 1956
+M 205 | nept | 1941-05-03 | 1941-11-04 | usa 1945, fr 1947, brd 1957, scrap 1974
+M 206 | nept | 1941-05-05 | 1941-12-21 | air 1944-08-06
+M 251 | dwh | 1940-07-12 | 1940-12-10 | usa 1945, fr 1947, scrap 1951
+M 252 | dwh | 1940-09-27 | 1941-02-15 | usa 1945, fr 1947, paid 1960
+M 253 | dwh | 1940-11-23 | 1941-04-21 | usa 1945, fr 1947, brd 1957, scrap 1976
+M 254 | dwh | 1941-02-17 | 1941-06-16 | ussr 1945, scrap 1958
+M 255 | dwh | 1941-04-01 | 1941-10-11 | ussr 1945, struck 1958
+M 256 | dwh | 1941-05-31 | 1942-01-19 | ussr 1945, scrap 1959
+
+= coast | m1940 | Minesweeper, Type 1940 | Minensuchboot, Typ 1940 | 62.3 x 8.9 | 54 to 75 / 54 bis 75 | gnm
+rig Two steam engines with coal firing, 17 knots | Zwei Dampfmaschinen mit Kohlefeuerung, 17 Knoten
+arms 1x10.5cm s;1x3.7cm aa;3x2cm aa
+? A simpler boat for building in great numbers. She burned coal, because oil was scarce. Many were built in the occupied Netherlands. | Ein einfacheres Boot für den Bau in großer Zahl. Es fuhr mit Kohle, weil Öl knapp war. Viele entstanden in den besetzten Niederlanden.
+M 261 | atlas | 1942-04-10 | 1942-09-10 | uk 1945, no, scrap 1950
+M 262 | atlas | 1942-06-25 | 1942-12-30 | sunk 1944-08-25
+M 263 | atlas | 1942-12-17 | 1943-05-18 | ships 1944-08-06
+M 264 | atlas | 1943-05-19 | 1943-09-21 | air 1944-07-08
+M 265 | atlas | 1943-09-21 | 1944-08-15 | ussr 1945, struck 1964
+M 266 | atlas | 1944-03-18 | 1944-08-15 | air 1944-08-26, raised, sunk 1945-03-11
+M 267 | atlas | 1944-06-16 | 1945-03-08 | ussr 1945, scrap 1960
+M 271 | rick | 1942 | 1943-01-30 | air 1944-08-05
+M 272 | rick | 1942 | 1943-03-26 | air 1944-08-22, raised, no 1947, scrap 1949
+M 273 | rick | 1943 | 1943-05-15 | ships 1945-01-12
+M 274 | rick | 1943 | 1943-06-12 | sunk 1944-09-04
+M 275 | rick | 1943-05-25 | 1943-09-04 | paid 1944-09-14, fr 1947
+M 276 | rick | 1943 | 1943-10-30 | sunk 1944-09-04
+M 277 | rick | 1943-11-25 | 1944-02-05 | uk 1945, fr 1947, scrap 1967
+M 278 | rick | 1944-01-25 | 1944-04-20 | usa 1945, brd 1956
+M 279 | rick | 1944-07-04 | 1944-10-21 | ussr 1945, struck 1965
+M 291 | lind | 1943-03-27 | 1943-08-05 | ussr 1945, struck 1969
+M 292 | lind | 1943-06-19 | 1943-11-24 | air 1944-08-21
+M 293 | lind | 1943 | 1944-04-26 | air 1945-05-02
+M 294 | lind | 1944-03-04 | 1944-08-28 | usa 1945, brd 1956
+M 301 | unter | 1941-04-09 | 1941-10-11 | air 1945-05-04
+M 302 | unter | 1941-07-28 | 1942-04-18 | uk 1945, no, scrap 1949
+M 303 | unter | 1941-12-29 | 1942-09-05 | smtb 1944-10-11
+M 304 | unter | 1942-04-30 | 1942-11-17 | uk 1945, fr, paid 1957
+M 305 | unter | 1942-10-20 | 1943-02-15 | storm 1945-01-17
+M 306 | unter | 1942-12-09 | 1943-05-04 | uk 1945, no, scrap 1950
+M 307 | unter | 1943-06-16 | 1943-10-11 | air 1944-07-21
+M 321 | oder | 1941-03-29 | 1941-09-19 | uk 1945, no, scrap 1953
+M 322 | oder | 1941-05-31 | 1941-12-06 | beach 1945-01-10, scrap 1953
+M 323 | oder | 1941-08-09 | 1942-06-11 | uk 1945, no, scrap 1950
+M 324 | oder | 1941-09-20 | 1942-11-28 | ussr 1945, struck 1960
+M 325 | oder | 1942-10-31 | 1943-06-18 | air 1944-08-05
+M 326 | oder | 1943-01-30 | 1943-10-23 | uk 1945, no, scrap 1949
+M 327 | oder | 1943-06-12 | 1944-03-04 | uk 1945, ussr 1949, unk
+M 328 | oder | 1943-06-12 | 1944-08-18 | usa 1945, it 1949, scrap 1959
+M 329 | lmg | 1943-05-27 | 1944-03-24 | air 1945-03-30
+M 330 | lmg | 1944-02-07 | 1944-10-21 | ussr 1945, struck 1959
+M 341 | nept | 1941-06-10 | 1942-04-19 | ussr 1945, struck 1960
+M 342 | nept | 1941-06-11 | 1942-06-07 | ussr 1945
+M 343 | nept | 1941-12-06 | 1942-09-20 | ships 1944-06-14
+M 344 | nept | 1941-12-13 | 1942-12-14 | sunk 1944-08-23
+M 345 | nept | 1942-06-27 | 1943-01-24 | air 1943-05-18
+M 346 | nept | 1942-06-27 | 1943-04-18 | sub 1943-07-17
+M 347 | nept | 1942-11-07 | 1943-07-04 | air 1944-08-25
+M 348 | nept | 1942-11-07 | 1943-09-19 | ussr 1945, struck 1964
+M 361 | schi | 1941-03-05 | 1942-07-25 | uk 1945, no, scrap 1950
+M 362 | schi | 1941-04-01 | 1942-10-26 | uk 1945, no, scrap 1953
+M 363 | schi | 1941-05-31 | 1943-01-05 | blown 1944-08-25
+M 364 | schi | 1941-08-09 | 1943-03-04 | uk 1945, no, scrap 1953
+M 365 | schi | 1942-07-25 | 1943-04-20 | uk 1945, no, scrap 1953
+M 366 | schi | 1942-09-05 | 1943-06-11 | air 1944-08-08
+M 367 | schi | 1942-12-23 | 1943-07-05 | air 1944-08-08
+M 368 | schi | 1943-02-15 | 1943-08-14 | mine 1945-04-15
+M 369 | schi | 1943-06-18 | 1943-09-21 | ussr 1945, struck 1964
+M 370 | schi | 1943-07-17 | 1943-11-03 | air 1944-08-12
+M 371 | schi | 1943-07-31 | 1943-12-15 | usa 1945, unk
+M 372 | schi | 1943-09-25 | 1944-02-02 | mine 1944-05-13
+M 373 | schi | 1943-11-30 | 1944-05-15 | usa 1945, unk
+M 374 | schi | 1943-12-18 | 1944-06-27 | usa 1945, scrap 1950
+M 375 | schi | 1944-03-10 | 1944-07-25 | usa 1945, unk
+M 376 | schi | 1944-04-19 | 1944-08-23 | air 1945-04-11
+M 377 | schi | 1944-06-27 | 1944-10-27 | ussr 1945, scrap 1960
+M 381 | els | 1941-02-15 | 1941-08-09 | mtb 1945-02-12
+M 382 | els | 1941-06-28 | 1941-12-20 | mtb 1945-02
+M 383 | els | 1941-11-22 | 1942-06-20 | air 1944-08-13
+M 384 | els |  | 1942-12-19 | sunk 1944-08-11
+M 385 | els | 1943 | 1943-05-17 | ships 1944-08-15
+M 386 | els | 1943-07-01 | 1943-10-09 | mine 1944-03-08, raised, ussr, scrap 1963
+M 387 | els | 1943 | 1944-02-11 | sunk 1945-05-02
+M 388 | els | 1944-04-22 | 1944-07-22 | usa 1945, brd 1956, scrap 1975
+M 389 | els | 1944-07-22 | 1944-12-20 | usa 1945, unk
+M 401 | rdm | 1942-04-04 | 1942-11-30 | ussr 1945, scrap 1960
+M 402 | rdm | 1942-04-04 | 1943-01-03 | air 1944-06-15
+M 403 | rdm | 1942-09-15 | 1943-02-27 | coast 1945-04-19
+M 404 | rdm | 1942-10-14 | 1943-03-26 | uk 1945, fr 1947, scrap 1972
+M 405 | rdm | 1942-11-14 | 1943-04-29 | ussr 1945, scrap 1958
+M 406 | rdm | 1942-12-30 | 1943-06-02 | ussr 1945, struck 1960
+M 407 | rdm | 1943-02-15 | 1943-06-19 | ussr 1945, struck 1964
+M 408 | rdm | 1943-03-25 | 1943-07-03 | uk 1945, fr 1947, scrap 1948
+M 411 | sch | 1942-08-22 | 1942-10-29 | ussr 1945, scrap 1959
+M 412 | sch | 1942-09-05 | 1942-12-09 | beach 1945-03-09, scrap 1951
+M 413 | sch | 1942-10-26 | 1943-01-13 | air 1944-07-21
+M 414 | sch | 1942-11-09 | 1943-02-07 | air 1943-05-17
+M 415 | sch | 1943-01-16 | 1943-03-15 | ussr 1945, struck 1961
+M 416 | sch | 1943-02-13 | 1943-04-07 | ships 1944-11-12
+M 421 | wil2 | 1941-11-29 | 1942-09-10 | mine 1945-02-13
+M 422 | wil2 | 1942-08-06 | 1942-10-28 | air 1944-08-04
+M 423 | wil2 | 1942-10-18 | 1942-11-29 | ussr 1945, struck 1959
+M 424 | wil2 | 1942-10-18 | 1942-12-22 | air 1944-08-04
+M 425 | wil2 | 1942-10-18 | 1943-01-31 | ussr 1945, struck 1959
+M 426 | wil2 | 1942-10-18 | 1943-03-05 | air 1944-09-12
+M 427 | wil2 | 1942-10-18 | 1943-04-14 | sunk 1944-11-13
+M 428 | wil2 | 1942-10-18 | 1943-05-29 | air 1944-08-08
+M 431 | nsm | 1942-03-07 | 1942-09-29 | ussr 1945, struck 1959
+M 432 | nsm | 1942-03-07 | 1942-10-27 | uk 1945, fr 1947, scrap 1953
+M 433 | nsm | 1942-04-11 | 1942-11-24 | air 1944-10-26
+M 434 | nsm | 1942-04-11 | 1942-12-23 | uk 1945, fr 1947, scrap 1948
+M 435 | nsm | 1942-06-27 | 1943-02-08 | air 1944-05-14
+M 436 | nsm | 1942-06-27 | 1943-03-06 | uk 1945, no, scrap 1950
+M 437 | nsm | 1942-06-27 | 1943-04-28 | ussr 1945, struck 1961
+M 438 | nsm | 1942-06-27 | 1943-06-10 | air 1944-08-08
+M 441 | smit | 1942-06-19 | 1942-11-26 | usa 1945, brd 1956, scrap 1970
+M 442 | smit | 1942-08-17 | 1942-12-31 | uk 1945, fr 1947
+M 443 | smit | 1942-09-14 | 1943-02-01 | ussr 1945, struck 1964
+M 444 | smit | 1942-11-30 | 1943-04-04 | air 1944-07-04
+M 445 | smit | 1942-12-12 | 1943-05-08 | air 1944-12-31
+M 446 | smit | 1943-02-03 | 1943-06-08 | ussr 1945
+M 451 | gusto | 1941-12-24 | 1943-01-04 | beach 1944-01-30
+M 452 | gusto | 1942-12-19 | 1943-02-07 | uk 1945, fr 1947
+M 453 | gusto | 1942-12-15 | 1943-03-20 | usa 1945, scrap 1949
+M 454 | gusto | 1943 | 1943-05-10 | uk 1945, fr 1947, scrap 1948
+M 455 | gusto | 1942-12-07 | 1943-06-11 | air 1944-07-30, raised, sunk 1945-04
+M 456 | gusto | 1943-03-03 | 1943-07-02 | ussr 1945, struck 1960
+M 459 | ndm | 1942-07-31 | 1942-12-07 | air 1944-04-10
+M 460 | ndm | 1942-07-27 | 1943-02-06 | usa 1945, brd 1956, scrap 1984
+M 461 | ndm | 1942-10-24 | 1943-03-25 | ussr 1945, struck 1959
+M 462 | ndm | 1943-01-27 | 1943-05-07 | air 1944-09-11
+M 463 | ndm | 1943-02-17 | 1943-07-03 | sunk 1944-08-25
+M 467 | gies | 1942-01-09 | 1942-10-31 | ussr 1945, struck 1964
+M 468 | gies | 1942-07-09 | 1942-12-03 | mine 1944-08-12
+M 469 | gies | 1942-07-09 | 1943-01-06 | mtb 1944-07-04
+M 470 | gies | 1942-10-29 | 1943-02-27 | ussr 1945, struck 1966
+M 471 | gies | 1942-10-29 | 1943-04-12 | air 1944-09-25
+M 475 | jksm | 1942-08-29 | 1942-12-23 | uk 1945, fr 1948
+M 476 | jksm | 1942-10-03 | 1943-03-20 | uk 1945, fr 1948, scrap 1956
+M 483 | boele | 1942-05-16 | 1942-12-01 | air 1943-06-15
+M 484 | boele | 1942-08-25 | 1943-01-20 | ussr 1945, struck 1960
+M 486 | versch | 1942-05-16 | 1942-12-03 | ships 1944-08-06
+M 489 | lsmit | 1942-08-28 | 1943-05-15 | mtb 1944-12-23
+M 495 | pot | 1942-09-04 | 1943-03-11 | usa 1945, fr
+M 496 | pot | 1943-01-12 | 1943-06-07 | ussr 1945, struck 1970
+
+= coast | m1943 | Minesweeper, Type 1943 | Minensuchboot, Typ 1943 | 67.8 x 9.0 | 107 | gnm
+rig Two steam engines with coal firing, 17 knots | Zwei Dampfmaschinen mit Kohlefeuerung, 17 Knoten
+arms 2x10.5cm s;2x3.7cm aa;8x2cm aa
+? The last type of minesweeper, built in sections. A few remained in use long after the war, two of them as ferries. | Der letzte Typ der Minensucher, in Teilen gebaut. Einige fuhren noch lange nach dem Krieg, zwei davon als Fähren.
+M 601 | nept | 1944-08-31 | 1944-11-22 | uk 1945, scrap 1948
+M 602 | nept | 1944-10-21 | 1944-12-14 | uk 1945, scrap 1948
+M 603 | nept | 1944-11-02 | 1944-12-31 | uk 1945, scrap 1948
+M 604 | nept | 1944-11-10 | 1945-01-18 | uk 1945, scrap 1948
+M 605 | nept | 1944-12-13 | 1945-02-03 | uk 1945, scrap 1948
+M 606 | nept | 1944-12-20 | 1945-03-16 | usa 1947, scrap 1950
+M 607 | nept | 1944-12-30 | 1945-03-16 | usa 1945, ferry 1949, it 1962
+M 608 | nept | 1945-01-20 | 1945-03-20 | usa 1945, ferry 1949, gr 1962, scrap 1982
+M 609 | nept | 1945-01-29 | 1945-03-27 | uk 1945, scrap 1948
+M 610 | nept | 1945-02-27 | 1945-10-05 | uk 1945, scrap 1950
+M 611 | nept | 1945-03-12 | 1945 | usa 1945, ferry 1948, brd 1956, target 1967
+M 612 | nept | 1945-03-23 | 1945-04-01 | mutiny 1945-05-05, uk 1945, scrap 1948
+M 801 | schk | 1944-09-09 | 1944-12-03 | usa 1945, it 1949, scrap 1967
+M 802 | schk | 1944-09-29 | 1945-01-04 | air 1945-04-03
+M 803 | schk | 1944-10-19 | 1945-01-17 | usa 1945, it 1949, scrap 1966
+M 804 | schk | 1944-11-01 | 1945-01-23 | air 1945-03-11
+M 805 | schk | 1944-11-09 | 1945-01-26 | air 1945-03-11
+
+= coast | s1931 | Motor torpedo boat, Type 1931 | Schnellboot, Typ 1931 | 28.0 x 4.3 | 12 to 13 / 12 bis 13 | gns
+rig Three diesel engines, 33.8 knots | Drei Dieselmotoren, 33,8 Knoten
+arms 1x2cm aa;2x53.3cm tt
+? The first motor torpedo boats after the First World War. Germany sold them to Franco in 1936. | Die ersten Schnellboote nach dem Ersten Weltkrieg. Deutschland verkaufte sie 1936 an Franco.
+S 2 | lur | 1931-12-01 | 1932-04-22 | es 1936, fire 1937-06-18
+S 3 | lur | 1931-12-10 | 1932-05-27 | es 1936
+S 4 | lur | 1932-06-11 | 1932-06-20 | es 1936, scrap 1946
+S 5 | lur | 1932 | 1932-07-14 | es 1936, scrap 1946
+
+= coast | s1933 | Motor torpedo boat, Type 1933 | Schnellboot, Typ 1933 | 32.4 x 5.1 | 18 to 23 / 18 bis 23 | gns
+rig Three diesel engines, 36 knots | Drei Dieselmotoren, 36 Knoten
+arms 1x2cm aa;2x53.3cm tt
+? Larger boats with a round hull, which ran better in the waves of the North Sea than flat-bottomed ones. | Größere Boote mit rundem Rumpf, der in den Wellen der Nordsee besser lief als flache Böden.
+S 7 | lur | 1934-02-24 | 1934-10-10 | uk 1945, scut 1946-05-02
+S 8 | lur | 1934-01-23 | 1934-09-06 | uk 1945, scrap 1947
+S 9 | lur | 1934-02-24 | 1935-06-12 | no 1945, sunk 1946-01-18
+S 10 | lur | 1934-08-26 | 1935-03-07 | no 1945, scrap 1950
+S 11 | lur | 1934-10-24 | 1935-08-03 | ussr 1945
+S 12 | lur | 1935-02-18 | 1935-08-31 | no 1945, sunk 1946-01-18
+S 13 | lur | 1935-03-29 | 1935-12-07 | uk 1945
+
+= coast | s1940 | Motor torpedo boat, Types 1934 and 1937 | Schnellboot, Typen 1934 und 1937 | 34.6 x 5.3 | 18 to 23 / 18 bis 23 | gns
+rig Three diesel engines, 37 knots | Drei Dieselmotoren, 37 Knoten
+arms 2x2cm aa;2x53.3cm tt
+? The boat of 1933 made a little larger. The engines from MAN failed often, so the later boats got engines from Daimler-Benz. | Das Boot von 1933, etwas vergrößert. Die Motoren von MAN fielen oft aus, deshalb bekamen die späteren Boote Motoren von Daimler-Benz.
+S 14 | lur | 1936-01-23 | 1936-06-12 | sunk 1944
+S 15 | lur | 1936-02-15 | 1937-02-27 | usa 1945, dk 1947
+S 16 | lur | 1937-04-07 | 1937-12-22 | ussr 1945, scrap 1950
+S 17 | lur | 1937-07-29 | 1938-03-18 | paid 1939-09-08
+S 18 | lur | 1938-01-13 | 1938-07-14 | air 1945-05-05
+S 19 | lur | 1938-05-10 | 1938-10-06 | uk 1945, target 1950
+S 20 | lur | 1938-10-01 | 1939-03-21 | uk 1945, scrap 1948
+S 21 | lur | 1938-08-01 | 1938-12-19 | no 1945, scrap 1950
+S 22 | lur | 1939-01-31 | 1939-05-16 | unk
+S 23 | lur | 1939-04-23 | 1939-07-15 | mine 1940-07-12
+S 24 | lur | 1939-07-04 | 1939-09-18 | ussr 1945, scrap 1950
+S 25 | lur | 1939-09-19 | 1939-12-09 | uk 1945, scrap 1948
+
+= coast | s1939 | Motor torpedo boat, Type 1939 | Schnellboot, Typ 1939 | 32.8 x 5.1 | 24 to 30 / 24 bis 30 | np
+rig Three diesel engines, 36 knots | Drei Dieselmotoren, 36 Knoten
+arms 1x2cm aa;2x53.3cm tt
+? Shorter boats with smaller engines. In 1941 they went to the Mediterranean by the Rhine and the Rhône, and most were lost there. | Kürzere Boote mit kleineren Motoren. 1941 gelangten sie über Rhein und Rhône ins Mittelmeer, und die meisten gingen dort verloren.
+S 30 | lur | 1939-09-10 | 1939-11 | scut 1945-05-03
+S 31 | lur | 1939-10-21 | 1939-12 | mine 1942-05-10
+S 32 | lur | 1939-11-22 | 1940-03 | mine 1940-06
+S 33 | lur | 1939-12-27 | 1940-03 | beach 1945-01-10
+S 34 | lur | 1940-02-29 | 1940-04 | coast 1942-05-17
+S 35 | lur | 1940-03-19 | 1940-05 | mine 1943-02-28
+S 36 | lur | 1940-04-20 | 1940-06 | scut 1945-05-03
+S 37 | lur | 1940-05-15 | 1940-07 | mine 1940-10-12
+S 54 | lur | 1940 | 1940-08 | mine 1944-04-23, scut 1944-10-31
+S 55 | lur | 1940 | 1940-08 | air 1944-01-10
+S 56 | lur | 1940 | 1940-09 | air 1943-02-28, raised, air 1943-11-24
+S 57 | lur | 1940-08-10 | 1940-09 | mtb 1944-08-19
+S 58 | lur | 1940 | 1940-11 | beach 1945-01-10
+S 59 | lur | 1940 | 1940-11 | air 1943-07-06
+S 60 | lur | 1940 | 1940-12 | beach 1945-01-10
+S 61 | lur | 1940-12 | 1941-02 | scut 1945-05-03
+
+= coast | s1940 | Motor torpedo boat, Type 1940 | Schnellboot, Typ 1940 | 34.9 x 5.3 | 24 to 30 / 24 bis 30 | gns
+rig Three diesel engines, 39 knots | Drei Dieselmotoren, 39 Knoten
+arms 2x2cm aa;1x3.7cm aa;2x53.3cm tt
+? The standard boat of the war, from 1943 with an armoured bridge. They attacked at night in the Channel, on the English east coast, in the Baltic, the Black Sea and the Mediterranean. S 130 is the last one left. | Das Standardboot des Kriegs, ab 1943 mit gepanzerter Brücke. Sie griffen nachts im Ärmelkanal, an der englischen Ostküste, in der Ostsee, im Schwarzen Meer und im Mittelmeer an. S 130 ist das letzte erhaltene.
+S 26 | lur | 1940-03-07 | 1940-05-21 | air 1944-08-19
+S 27 | lur | 1940-04-15 | 1940-07-05 | own 1942-09-05
+S 28 | lur | 1940-07-04 | 1940-09-01 | const 1944-08-25
+S 29 | lur | 1940-10-14 | 1940-11-28 | mtb 1943-03-29
+S 38 | lur | 1940 | 1940-11-08 | ships 1940-11-20
+S 39 | lur | 1940 | 1941-01-16 | air 1944-08-02
+S 40 | lur | 1940-12-14 | 1941-04-22 | air 1944-08-19
+S 41 | lur | 1941-01-09 | 1941-02-27 | coll 1941-11-19
+S 42 | lur | 1940 | 1941-03-16 | air 1944-08-20
+S 43 | lur | 1941-02-15 | 1941-03-28 | mine 1941-06-27
+S 44 | lur | 1941-03-08 | 1941-04-19 | air 1943-07-25
+S 45 | lur | 1941-03-23 | 1941-04-26 | const 1944-08-20
+S 46 | lur | 1941-04-07 | 1941-05-22 | air 1943-09-10
+S 47 | lur | 1941-04-25 | 1941-06-13 | const 1944-08-29
+S 48 | lur | 1941-04-28 | 1941-06-20 | no 1945, unk
+S 49 | lur | 1941-05 | 1941-07-11 | const 1944-08-29
+S 50 | lur | 1941-06-18 | 1941-07-25 | ussr 1945
+S 51 | lur | 1941-07-01 | 1941-08-08 | const 1944-08-29
+S 52 | lur | 1941-07-11 | 1941-08-22 | air 1944-08-20
+S 53 | lur | 1941-07-30 | 1941-09-06 | coll 1942-02-20
+S 62 | lur | 1941-08 | 1941-09-19 | uk 1945, scrap 1947
+S 63 | lur | 1941-08-27 | 1941-10-02 | ram 1943-10-25
+S 64 | lur | 1941-09 | 1941-11-02 | usa 1945, no, dk, scrap 1965
+S 65 | lur | 1941-09-20 | 1942-06-16 | ussr 1945
+S 66 | lur | 1941-10-06 | 1942-06-21 | havre 1944-06-15
+S 67 | lur | 1941-10-23 | 1942-03-19 | uk 1945, it 1952, scrap 1966
+S 68 | lur | 1941-11-06 | 1942-07-01 | usa 1945, dk 1947, scrap 1966
+S 69 | lur | 1941-11-24 | 1941-12-21 | uk 1945, scrap 1947
+S 70 | lur | 1941-11-15 | 1941-12-11 | mine 1943
+S 71 | lur | 1941-12-04 | 1942-01-11 | ships 1943-02-17
+S 72 | lur | 1941-12-18 | 1942-02-03 | air 1944-08-23
+S 73 | lur | 1942-01-06 | 1942-02-19 | es 1943, scrap 1956
+S 74 | lur | 1942-02-12 | 1942-03-27 | air 1943-11-05
+S 75 | lur | 1942 | 1942-04-09 | air 1943-03-05
+S 76 | lur | 1942-03 | 1942-05-01 | usa 1945, no 1947, scrap 1950
+S 77 | lur | 1942-03-31 | 1942-05-09 | mtb 1943-07-25
+S 78 | lur | 1942-04-08 | 1942-06-03 | es 1943, scrap 1955
+S 79 | lur | 1942-04-22 | 1942-06-27 | no 1945, dk 1947, scrap 1955
+S 80 | lur | 1942 | 1942-07-10 | mine 1944-09-01
+S 81 | lur | 1942 | 1942-07-28 | ussr 1945
+S 82 | lur | 1942 | 1942-08-21 | ussr 1945
+S 83 | lur | 1942 | 1942-09-07 | uk 1945, unk
+S 84 | lur | 1942 | 1942-09-19 | havre 1944-06-15
+S 85 | lur | 1942 | 1942-12-07 | usa 1945, no, dk, sunk 1963-06-27
+S 86 | lur | 1942 | 1942-10-15 | ussr 1945
+S 87 | lur | 1942 | 1942-11-04 | air 1944-05-20
+S 88 | lur | 1942-10-06 | 1942-11-20 | mtb 1943-10-25
+S 89 | lur | 1942 | 1942-11-28 | uk 1946
+S 90 | lur | 1942 | 1942-12-10 | beach 1945-07-17
+S 91 | lur | 1942 | 1942-12-22 | ships 1944-08-25
+S 92 | lur | 1942 | 1943-01-14 | uk 1945, sold 1947
+S 93 | lur | 1942-12-17 | 1943-02-04 | air 1944-03-26
+S 94 | lur | 1942-12-31 | 1943-02-18 | coll 1944-02-23
+S 95 | lur | 1942 | 1943-02-28 | uk 1945, sold 1949
+S 96 | lur | 1943-01-21 | 1943-03-11 | ram 1943-09-25
+S 97 | lur | 1943 | 1943-03-25 | usa 1945, dk 1947, scrap 1963
+S 98 | lur | 1943 | 1943-04-10 | usa 1945, no 1948, scrap 1950
+S 99 | lur | 1943 | 1943-04-17 | ussr 1945
+S 100 | lur | 1943 | 1943-05-05 | havre 1944-06-15
+S 101 | schl | 1940-09-25 | 1940-11-30 | ussr 1945
+S 102 | schl | 1940-11-06 | 1940-12-31 | mine 1943-07-08
+S 103 | schl | 1940-12-21 | 1941-02-09 | air 1945-05-04
+S 104 | schl | 1941-02-18 | 1941-03-27 | mine 1943-01-09
+S 105 | schl | 1941-03-22 | 1941-05-04 | uk 1945, sold 1947
+S 106 | schl | 1941-04-26 | 1941-06-06 | mine 1941-06-27
+S 107 | schl | 1941-05-31 | 1941-07-06 | usa 1945, dk 1947, scrap 1960
+S 108 | schl | 1941-06-28 | 1941-08-14 | scrap 1946
+S 109 | schl | 1941-08-14 | 1941-09-14 | ussr 1945
+S 110 | schl | 1941-09-13 | 1941-10-19 | ussr 1945
+S 111 | schl | 1941-10-18 | 1941-12-11 | mtb 1942-03-15
+S 112 | schl | 1941-12-02 | 1942-01-28 | fr 1945, scrap 1951
+S 113 | schl | 1942-02-07 | 1942-03-14 | ussr 1945
+S 114 | schl | 1942-03-14 | 1942-04-23 | air 1944-08-02
+S 115 | schl | 1942-04-10 | 1942-05-30 | uk 1945, unk
+S 116 | schl | 1942-05-07 | 1942-07-04 | dk, brd, fire 1965
+S 117 | schl | 1942-06-13 | 1942-08-08 | usa 1945, no, dk, scrap 1965
+S 118 | schl | 1942-07-30 | 1942-09-14 | ussr 1945
+S 119 | schl | 1942-08-27 | 1942-10-22 | ships 1943-03-08
+S 120 | schl | 1942-10-13 | 1942-12-05 | uk 1945, scrap 1947
+S 121 | schl | 1942-11-28 | 1943-01-14 | air 1943-08-11
+S 122 | schl | 1942-12-30 | 1943-02-21 | usa 1945, dk 1947, scrap 1950
+S 123 | schl | 1943-02-06 | 1943-03-19 | ussr 1945
+S 124 | schl | 1943-03-06 | 1943-04-15 | es 1943, scrap 1956
+S 125 | schl | 1943-04-03 | 1943-05-16 | es 1943, scrap 1955
+S 126 | schl | 1943-05-08 | 1943-06-12 | es 1943, scrap 1957
+S 127 | schl | 1943-06-05 | 1943-07-10 | usa 1945, dk 1947, scrap 1955
+S 128 | schl | 1943-07-08 | 1943-08-27 | coll 1944-02-23
+S 129 | schl | 1943-08-12 | 1943-09-24 | air 1944-03-26
+S 130 | schl | 1943-09-18 | 1943-10-21 | uk 1945, brd, kept
+S 131 | schl | 1943-10-16 | 1944-01-05 | air 1944-08-20
+S 132 | schl | 1943-11-13 | 1943-12-10 | ussr 1945, struck 1956
+S 133 | schl | 1943 | 1943-12-31 | usa 1945, dk 1947, scrap 1955
+S 134 | schl | 1943 | 1943-05-29 | es 1943, scrap 1957
+S 135 | schl | 1943 | 1943-05-29 | ussr 1945, struck 1952
+S 136 | schl | 1943 | 1943-06-10 | ships 1944-06-11
+S 137 | schl | 1943 | 1943-07-06 | air 1943-07-29
+S 138 | schl | 1943 | 1943-07-20 | havre 1944-06-15
+S 139 | lur | 1943 | 1943-08-01 | mine 1944-06-07
+S 140 | lur | 1943 | 1943-08-07 | mine 1944-06-07
+S 141 | lur | 1943 | 1943-08-20 | ships 1944-05-13
+S 142 | lur | 1943 | 1943-09-03 | havre 1944-06-15
+S 143 | lur | 1943 | 1943-09-17 | havre 1944-06-15
+S 144 | lur | 1943 | 1943-10-01 | havre 1944-07-30
+S 145 | lur | 1943 | 1943-10-08 | air 1944-09-18
+S 146 | lur | 1943 | 1943-10-22 | havre 1944-06-15
+S 147 | lur | 1943 | 1943-11-05 | ships 1944-04-25
+S 148 | lur | 1943 | 1944-01-05 | mine 1944-08-22
+S 149 | lur | 1943 | 1944-01-05 | air 1944-08-25
+S 150 | lur | 1943 | 1943-12-04 | havre 1944-06-15
+S 167 | lur | 1943 | 1943-12-17 | coll 1945-02-22
+S 168 | lur | 1943 | 1943-12-23 | uk 1945, scrap 1947
+S 169 | lur | 1943 | 1944-01-08 | havre 1944-06-15
+S 170 | lur | 1943 | 1944-02-11 | blown 1945-05-05
+S 171 | lur | 1943 | 1944-01-22 | havre 1944-06-15
+S 172 | lur | 1943 | 1944-02-18 | havre 1944-06-15
+S 173 | lur | 1943 | 1944-02-25 | havre 1944-06-15
+S 174 | lur | 1943 | 1944-03-03 | usa 1945, no 1947, scrap 1950
+S 175 | lur | 1944 | 1944-03-11 | ussr 1945, struck 1952
+S 176 | lur | 1944 | 1944-03-17 | mtb 1945-04-07
+S 177 | lur | 1944 | 1944-03-30 | mtb 1945-04-07
+S 178 | lur | 1944 | 1944-04-06 | air 1944-06-13
+S 179 | lur | 1944 | 1944-04-19 | air 1944-06-13
+S 180 | lur | 1944 | 1944-04-28 | mine 1945-01-14
+S 181 | lur | 1944 | 1944-05-05 | air 1945-03-21
+S 182 | lur | 1944 | 1944-05-12 | ram 1944-07-27
+S 183 | lur | 1944 | 1944-05-19 | ships 1944-09-19
+S 184 | lur | 1944 | 1944-05-26 | coast 1944-09-05
+S 185 | lur | 1944 | 1944-06-03 | ships 1944-12-23
+S 186 | lur | 1944 | 1944-06-23 | air 1945-03-30
+S 187 | schl | 1943-12-31 | 1944-02-10 | havre 1944-06-15
+S 188 | schl | 1944-02-06 | 1944-03-01 | havre 1944-06-15
+S 189 | schl | 1944-03-06 | 1944-03-31 | air 1944-06-13
+S 190 | schl | 1944-03-30 | 1944-04-22 | ships 1944-06-23
+S 191 | schl | 1944-04-22 | 1944-05-18 | coll 1945-05-07
+S 192 | schl | 1944-05-13 | 1944-06-07 | ships 1944-12-23
+S 193 | schl | 1944-06-06 | 1944-06-28 | ships 1945-02-22
+S 194 | schl | 1944-06-23 | 1944-07-19 | air 1945-03-30
+S 195 | lur | 1944 | 1944-06-28 | usa 1945, no 1945, scrap 1950
+S 196 | lur | 1944 | 1944-07-03 | uk 1945, dk 1947, scrap 1958
+S 197 | lur | 1944 | 1944-07-10 | usa 1945, dk 1947, scrap 1972
+S 198 | lur | 1944 | 1944-07-15 | air 1944-12-15
+S 199 | lur | 1944-03 | 1944-07-21 | coll 1945-01-23
+S 200 | lur | 1944 | 1944-08-03 | ships 1944-09-19
+S 201 | lur | 1944 | 1944-07-28 | sunk 1945-05-03
+S 202 | lur | 1944 | 1944-08-08 | coll 1945-04-08
+S 203 | lur | 1944 | 1944-08-13 | air 1945-03-21
+S 204 | lur | 1944 | 1944-08-19 | ussr 1945, scrap 1954
+S 205 | lur | 1944 | 1944-08-28 | uk 1945, scrap 1946
+S 206 | lur | 1944 | 1944-08-31 | usa 1945, dk 1947, coll 1957
+S 207 | lur | 1944 | 1944-09-19 | uk 1945, dk 1947, scrap 1960
+S 208 | lur | 1944 | 1944-09-28 | uk 1945, brd 1957, scrap 1967
+S 209 | lur | 1944 | 1944-10-21 | ussr 1945, struck 1954
+S 210 | lur | 1944 | 1944-09-27 | usa 1945, no 1947, scrap 1950
+S 211 | lur | 1944 | 1944-10-01 | ussr 1945, struck 1954
+S 212 | lur | 1944 | 1944-10-11 | uk 1945, scrap 1957
+S 213 | lur | 1944 | 1945-01-07 | uk 1945, scrap 1945
+S 214 | lur | 1944 | 1944-12-08 | ussr 1945, struck 1954
+S 215 | lur | 1944 | 1944-12-01 | uk 1945, scrap 1948
+S 216 | lur | 1944 | 1944-12-27 | usa 1945, dk 1947, scrap 1957
+S 217 | lur | 1944 | 1945-01-30 | uk 1945, scrap 1948
+S 218 | lur | 1944 | 1945-01-18 | usa 1945, unk
+S 219 | schl | 1944-07-11 | 1944-08-09 | ussr 1945, scrap 1957
+S 220 | schl | 1944-08-09 | 1944-08-27 | ships 1945-03-01
+S 221 | schl | 1944-08-16 | 1944-09-10 | uk 1945, scrap 1948
+S 222 | schl | 1944-08-31 | 1944-09-23 | ussr 1945, struck 1953
+S 223 | schl | 1944-09-14 | 1944-10-29 | mine 1945-04-08
+S 224 | schl | 1944 | 1944-11-17 | air 1945-03-30
+S 225 | schl | 1944 | 1944-12-01 | usa 1945, unk
+S 226 | schl | 1944 | 1945-02-27 | air 1945-05-06
+S 227 | schl | 1944 | 1944 | ussr 1945
+S 228 | schl | 1944 | 1945-04-19 | uk 1945, scrap 1946
+S 229 | schl |  | 1945-04 | unk
+S 230 | schl |  | 1945-04 | unk
+S 231 | schl |  | 1945-04 | unk
+S 232 | schl |  | 1945-04 | unk
+S 301 | lur | 1944 | 1945-01-31 | coll 1945-05-07
+S 302 | lur | 1944 | 1945-02-12 | usa 1945, no 1948, dk 1951, scrap 1972
+S 303 | lur | 1944 | 1945-02-24 | usa 1945, no 1948, dk 1950, scrap 1972
+S 304 | lur | 1944 | 1945-03-09 | scrap 1946
+S 305 | lur | 1944 | 1945-03-29 | usa 1945, dk 1947, unk
+S 306 | lur | 1945 | 1945-04 | usa 1945, dk 1947, scrap 1960
+S 307 | lur | 1945 | 1945-04 | uk 1945
+S 701 | danw | 1944 | 1944-07-03 | usa 1945, nl 1951, unk
+S 702 | danw | 1944 | 1944-07-30 | ships 1944-09-19
+S 703 | danw | 1944 | 1944-08-30 | coll 1945-04-08
+S 704 | danw | 1944 | 1944-10-02 | ussr 1945
+S 705 | danw | 1944 | 1944-10-22 | uk 1945, scrap 1947
+S 706 | danw | 1944 | 1944-10-31 | usa 1945, unk
+S 707 | danw | 1944 | 1944-12-04 | ussr 1945
+S 708 | danw | 1944 | 1945-02-19 | ussr 1945, struck 1954
+S 709 | danw | 1944 | 1945 | ussr 1945
+
+= submarine | uia | Type IA submarine | U-Boot, Typ IA | 72.4 x 6.2 | 44 to 46 / 44 bis 46 | ub
+rig Diesel engines and electric motors, 18.6 knots on the surface, 8.3 under water; 862 / 983 t | Diesel- und Elektromotoren, 18,6 Knoten über Wasser, 8,3 getaucht; 862 / 983 t
+arms 6x53.3cm tt;1x10.5cm s;1x2cm aa
+? Two trial boats of 1936 for long voyages. They dived badly and stayed a small class, but the later Type IX grew out of them. | Zwei Versuchsboote von 1936 für weite Fahrten. Sie tauchten schlecht und blieben ein kleiner Typ, doch aus ihnen entstand der spätere Typ IX.
+U 25 | weser | 1936-02-14 | 1936-04
+U 26 | weser | 1936-03-14 | 1936-05
+
+= submarine | uii | Type IIA submarine | U-Boot, Typ IIA | 40.9 x 4.1 | 22 to 24 / 22 bis 24 | ub
+rig Diesel engines and electric motors, 13 knots on the surface, 6.9 under water; 254 / 303 t | Diesel- und Elektromotoren, 13 Knoten über Wasser, 6,9 getaucht; 254 / 303 t
+arms 3x53.3cm tt;1x2cm aa
+? Small coastal boats, the first U-boats of the new navy in 1935. They were nicknamed canoes and served mostly for training. | Kleine Küstenboote, die ersten U-Boote der neuen Marine von 1935. Sie hießen Einbäume und dienten meist der Ausbildung.
+U 1 | dwk | 1935-06-15 | 1935-06
+U 2 | dwk | 1935-07-01 | 1935-08
+U 3 | dwk | 1935-07-19 | 1935-08
+U 4 | dwk | 1935-07-31 | 1935-08
+U 5 | dwk | 1935-08-14 | 1935-09
+U 6 | dwk | 1935-08-21 | 1935-09
+
+= submarine | uiib | Type IIB submarine | U-Boot, Typ IIB | 42.7 x 4.1 | 22 to 24 / 22 bis 24 | ub
+rig Diesel engines and electric motors, 13 knots on the surface, 7 under water; 279 / 328 t | Diesel- und Elektromotoren, 13 Knoten über Wasser, 7 getaucht; 279 / 328 t
+arms 3x53.3cm tt;1x2cm aa
+? The coastal boat of Type II made longer for more fuel. Six of them went by river and road to the Black Sea in 1942. | Das Küstenboot vom Typ II, verlängert für mehr Treibstoff. Sechs von ihnen kamen 1942 über Flüsse und Straßen ins Schwarze Meer.
+U 7 | gk | 1935-06-29 | 1935-07
+U 8 | gk | 1935-07-16 | 1935-08
+U 9 | gk | 1935-07-30 | 1935-08
+U 10 | gk | 1935-07-30 | 1935-09
+U 11 | gk | 1935-08-27 | 1935-09
+U 12 | gk | 1935-09-11 | 1935-09
+U 13 | dwk | 1935-11-09 | 1935-11
+U 14 | dwk | 1935-12-28 | 1936-01
+U 15 | dwk | 1936-02-15 | 1936-03
+U 16 | dwk | 1936-02-15 | 1936-05
+U 17 | gk | 1935-11-15 | 1935-12
+U 18 | gk | 1935-12-06 | 1936-01
+U 19 | gk | 1935-12-21 | 1936-01
+U 20 | gk | 1936-01-14 | 1936-02
+U 21 | gk | 1936-07-13 | 1936-08
+U 22 | gk | 1936-07-28 | 1936-08
+U 23 | gk | 1936-08-28 | 1936-09
+U 24 | gk | 1936-09-24 | 1936-10
+U 120 | flen | 1940-03-16 | 1940-04
+U 121 | flen | 1940-04-20 | 1940-05
+
+= submarine | uiic | Type IIC submarine | U-Boot, Typ IIC | 43.9 x 4.1 | 22 to 24 / 22 bis 24 | ub
+rig Diesel engines and electric motors, 12 knots on the surface, 7 under water; 291 / 341 t | Diesel- und Elektromotoren, 12 Knoten über Wasser, 7 getaucht; 291 / 341 t
+arms 3x53.3cm tt;1x2cm aa
+? A coastal boat with room for a second periscope and more fuel, used in the North Sea at the beginning of the war and then for training. | Ein Küstenboot mit Platz für ein zweites Sehrohr und mehr Treibstoff, am Anfang des Kriegs in der Nordsee, danach für die Ausbildung.
+U 56 | dwk | 1938-09-03 | 1938-11
+U 57 | dwk | 1938-09-03 | 1938-12
+U 58 | dwk | 1938-10-14 | 1939-02
+U 59 | dwk | 1938-10-12 | 1939-03
+U 60 | dwk | 1939-06-01 | 1939-07
+U 61 | dwk | 1939-06-15 | 1939-08
+U 62 | dwk | 1939-11-16 | 1939-12
+U 63 | dwk | 1939-12-06 | 1940-01
+
+= submarine | uiid | Type IID submarine | U-Boot, Typ IID | 44.0 x 4.9 | 22 to 24 / 22 bis 24 | ub
+rig Diesel engines and electric motors, 12.7 knots on the surface, 7.4 under water; 314 / 364 t | Diesel- und Elektromotoren, 12,7 Knoten über Wasser, 7,4 getaucht; 314 / 364 t
+arms 3x53.3cm tt;1x2cm aa
+? The last coastal type, with saddle tanks at the sides that nearly doubled the range. | Der letzte Küstentyp, mit Satteltanks an den Seiten, die die Reichweite fast verdoppelten.
+U 137 | dwk | 1940-05-18 | 1940-06
+U 138 | dwk | 1940-05-18 | 1940-06
+U 139 | dwk | 1940-06-28 | 1940-07
+U 140 | dwk | 1940-06-28 | 1940-08
+U 141 | dwk | 1940-07-27 | 1940-08
+U 142 | dwk | 1940-07-27 | 1940-09
+U 143 | dwk | 1940-08-10 | 1940-09
+U 144 | dwk | 1940-08-24 | 1940-10
+U 145 | dwk | 1940-09-21 | 1940-10
+U 146 | dwk | 1940-09-21 | 1940-10
+U 147 | dwk | 1940-11-16 | 1940-12
+U 148 | dwk | 1940-11-16 | 1940-12
+U 149 | dwk | 1940-10-19 | 1940-11
+U 150 | dwk | 1940-10-19 | 1940-11
+U 151 | dwk | 1940-12-14 | 1941-01
+U 152 | dwk | 1940-12-14 | 1941-01
+
+= submarine | uviia | Type VIIA submarine | U-Boot, Typ VIIA | 64.5 x 5.9 | 42 to 46 / 42 bis 46 | ub
+rig Diesel engines and electric motors, 17 knots on the surface, 8 under water; 626 / 745 t | Diesel- und Elektromotoren, 17 Knoten über Wasser, 8 getaucht; 626 / 745 t
+arms 5x53.3cm tt;1x8.8cm s;1x2cm aa
+? The first medium boats for the Atlantic: small, quick to dive and cheap. All later Type VII boats grew out of them. | Die ersten mittleren Boote für den Atlantik: klein, schnell im Tauchen und billig. Alle späteren Boote vom Typ VII entstanden aus ihnen.
+U 27 | weser | 1936-06-24 | 1936-08
+U 28 | weser | 1936-07-14 | 1936-09
+U 29 | weser | 1936-08-29 | 1936-11
+U 30 | weser | 1936-08-04 | 1936-10
+U 31 | weser | 1936-09-25 | 1936-12
+U 32 | weser | 1936-09-25 | 1936-12
+U 33 | gk | 1936-06-11 | 1936-07
+U 34 | gk | 1936-07-17 | 1936-09
+U 35 | gk | 1936-09-29 | 1936-11
+U 36 | gk | 1936-11-04 | 1936-12
+
+= submarine | uviib | Type VIIB submarine | U-Boot, Typ VIIB | 66.5 x 6.2 | 44 to 48 / 44 bis 48 | ub
+rig Diesel engines and electric motors, 17.9 knots on the surface, 8 under water; 753 / 857 t | Diesel- und Elektromotoren, 17,9 Knoten über Wasser, 8 getaucht; 753 / 857 t
+arms 5x53.3cm tt;1x8.8cm s;1x2cm aa
+? More fuel in saddle tanks, stronger engines and two rudders for tighter turns. The best-known boats of the first war years, U 47, U 48, U 99 and U 100, belonged to this type. | Mehr Treibstoff in Satteltanks, stärkere Motoren und zwei Ruder für engere Kreise. Die bekanntesten Boote der ersten Kriegsjahre, U 47, U 48, U 99 und U 100, gehörten zu diesem Typ.
+U 45 | gk | 1938-04-27 | 1938-06
+U 46 | gk | 1938-09-10 | 1938-11
+U 47 | gk | 1938-10-29 | 1938-12
+U 48 | gk | 1939-03-08 | 1939-04
+U 49 | gk | 1939-06-24 | 1939-08
+U 50 | gk | 1939-11-01 | 1939-12
+U 51 | gk | 1938-06-11 | 1938-08
+U 52 | gk | 1938-12-21 | 1939-02
+U 53 | gk | 1939-05-06 | 1939-06
+U 54 | gk | 1939-08-15 | 1939-09
+U 55 | gk | 1939-10-11 | 1939-11
+U 73 | vul | 1940-07-27 | 1940-09
+U 74 | vul | 1940-08-31 | 1940-10
+U 75 | vul | 1940-10-18 | 1940-12
+U 76 | vul | 1940-10-03 | 1940-12
+U 83 | flen | 1940-12-09 | 1941-02
+U 84 | flen | 1941-02-27 | 1941-04
+U 85 | flen | 1941-04-10 | 1941-06
+U 86 | flen | 1941-05-10 | 1941-07
+U 87 | flen | 1941-06-21 | 1941-08
+U 99 | gk | 1940-03-12 | 1940-04
+U 100 | gk | 1940-04-10 | 1940-05
+U 101 | gk | 1940-01-13 | 1940-03
+U 102 | gk | 1940-03-21 | 1940-04
+
+= submarine | uviic | Type VIIC submarine | U-Boot, Typ VIIC | 67.1 x 6.2 | 44 to 52 / 44 bis 52 | ub
+rig Diesel engines and electric motors, 17.7 knots on the surface, 7.6 under water; 769 / 871 t | Diesel- und Elektromotoren, 17,7 Knoten über Wasser, 7,6 getaucht; 769 / 871 t
+arms 5x53.3cm tt;1x8.8cm s;1x2cm aa
+? The most common U-boat of all and the main weapon in the Battle of the Atlantic. She was a boat that could dive, not a true submarine: under water her batteries lasted only for a day at walking pace. From 1943 the deck gun gave way to more anti-aircraft guns, and from 1944 many boats got a snorkel. | Das häufigste U-Boot überhaupt und die wichtigste Waffe in der Atlantikschlacht. Es war ein Boot, das tauchen konnte, kein echtes Unterseeboot: Unter Wasser reichten die Batterien nur einen Tag im Schritttempo. Ab 1943 wich die Bordkanone mehr Flugabwehr, und ab 1944 bekamen viele Boote einen Schnorchel.
+U 69 | gk | 1940-03-12 | 1940-04
+U 70 | gk | 1940-01-13 | 1940-03
+U 71 | gk | 1940-04-10 | 1940-05
+U 72 | gk | 1940-03-20 | 1940-04
+U 77 | vul | 1940-11-23 | 1941-01
+U 78 | vul | 1940-12-07 | 1941-02
+U 79 | vul | 1941-01-25 | 1941-03
+U 80 | vul | 1941-02-11 | 1941-04
+U 81 | vul | 1941-02-22 | 1941-04
+U 82 | vul | 1941-03-15 | 1941-05
+U 88 | flen | 1941-08-16 | 1941-10
+U 89 | flen | 1941-09-20 | 1941-11
+U 90 | flen | 1941-10-25 | 1941-12
+U 91 | flen | 1941-11-30 | 1942-01
+U 92 | flen | 1942-01-10 | 1942-03
+U 93 | gk | 1940-06-08 | 1940-07
+U 94 | gk | 1940-06-12 | 1940-08
+U 95 | gk | 1940-07-18 | 1940-08
+U 96 | gk | 1940-08-01 | 1940-09
+U 97 | gk | 1940-08-15 | 1940-09
+U 98 | gk | 1940-08-31 | 1940-10
+U 132 | vul | 1941-04-10 | 1941-05
+U 133 | vul | 1941-04-28 | 1941-07
+U 134 | vul | 1941-05-17 | 1941-07
+U 135 | vul | 1941-06-12 | 1941-08
+U 136 | vul | 1941-07-05 | 1941-08
+U 201 | gk | 1940-12-07 | 1941-01
+U 202 | gk | 1941-02-10 | 1941-03
+U 203 | gk | 1941-01-04 | 1941-02
+U 204 | gk | 1941-01-23 | 1941-03
+U 205 | gk | 1941-03-20 | 1941-05
+U 206 | gk | 1941-04-04 | 1941-05
+U 207 | gk | 1941-04-24 | 1941-06
+U 208 | gk | 1941-05-21 | 1941-07
+U 209 | gk | 1941-08-28 | 1941-10
+U 210 | gk | 1941-12-23 | 1942-02
+U 211 | gk | 1942-01-15 | 1942-03
+U 212 | gk | 1942-03-11 | 1942-04
+U 221 | gk | 1942-03-14 | 1942-05
+U 222 | gk | 1942-03-28 | 1942-05
+U 223 | gk | 1942-04-16 | 1942-06
+U 224 | gk | 1942-05-07 | 1942-06
+U 225 | gk | 1942-05-28 | 1942-07
+U 226 | gk | 1942-06-18 | 1942-08
+U 227 | gk | 1942-07-09 | 1942-08
+U 228 | gk | 1942-07-30 | 1942-09
+U 229 | gk | 1942-08-20 | 1942-10
+U 230 | gk | 1942-09-10 | 1942-10
+U 231 | gk | 1942-10-01 | 1942-11
+U 232 | gk | 1942-10-15 | 1942-11
+U 235 | gk | 1942-11-04 | 1942-12
+U 236 | gk | 1942-11-24 | 1943-01
+U 237 | gk | 1942-12-17 | 1943-01
+U 238 | gk | 1943-01-07 | 1943-02
+U 239 | gk | 1943-01-28 | 1943-03
+U 240 | gk | 1943-02-18 | 1943-04
+U 241 | gk | 1943-06-25 | 1943-07
+U 242 | gk | 1943-07-20 | 1943-08
+U 243 | gk | 1943-09-02 | 1943-10
+U 244 | gk | 1943-09-02 | 1943-10
+U 245 | gk | 1943-11-25 | 1943-12
+U 246 | gk | 1943-12-07 | 1944-01
+U 247 | gk | 1943-09-23 | 1943-10
+U 248 | gk | 1943-10-07 | 1943-11
+U 249 | gk | 1943-10-23 | 1943-11
+U 250 | gk | 1943-11-11 | 1943-12
+U 251 | vul | 1941-07-26 | 1941-09
+U 252 | vul | 1941-08-14 | 1941-10
+U 253 | vul | 1941-08-30 | 1941-10
+U 254 | vul | 1941-09-20 | 1941-11
+U 255 | vul | 1941-10-08 | 1941-11
+U 256 | vul | 1941-10-28 | 1941-12
+U 257 | vul | 1941-11-19 | 1942-01
+U 258 | vul | 1941-12-13 | 1942-02
+U 259 | vul | 1941-12-30 | 1942-02
+U 260 | vul | 1942-02-09 | 1942-03
+U 261 | vul | 1942-02-16 | 1942-03
+U 262 | vul | 1942-03-10 | 1942-04
+U 263 | vul | 1942-03-18 | 1942-05
+U 264 | vul | 1942-04-02 | 1942-05
+U 265 | vul | 1942-04-23 | 1942-06
+U 266 | vul | 1942-05-11 | 1942-06
+U 267 | vul | 1942-05-23 | 1942-07
+U 268 | vul | 1942-06-09 | 1942-07
+U 269 | vul | 1942-06-24 | 1942-08
+U 270 | vul | 1942-07-11 | 1942-09
+U 271 | vul | 1942-07-27 | 1942-09
+U 272 | vul | 1942-08-15 | 1942-10
+U 273 | vul | 1942-09-02 | 1942-10
+U 274 | vul | 1942-09-19 | 1942-11
+U 275 | vul | 1942-10-08 | 1942-11
+U 276 | vul | 1942-10-24 | 1942-12
+U 277 | vul | 1942-11-05 | 1942-12
+U 278 | vul | 1942-12-02 | 1943-01
+U 279 | vul | 1942-12-16 | 1943-02
+U 280 | vul | 1943-01-04 | 1943-02
+U 281 | vul | 1943-01-16 | 1943-02
+U 282 | vul | 1943-02-08 | 1943-03
+U 283 | vul | 1943-02-17 | 1943-03
+U 284 | vul | 1943-03-06 | 1943-04
+U 285 | vul | 1943-04-03 | 1943-05
+U 286 | vul | 1943-04-21 | 1943-06
+U 287 | vul | 1943-08-13 | 1943-09
+U 288 | vul | 1943-04-15 | 1943-06
+U 289 | vul | 1943-05-29 | 1943-07
+U 290 | vul | 1943-06-16 | 1943-07
+U 291 | vul | 1943-06-30 | 1943-08
+U 301 | flen | 1942-03-25 | 1942-05
+U 302 | flen | 1942-04-25 | 1942-06
+U 303 | flen | 1942-05-16 | 1942-07
+U 304 | flen | 1942-06-13 | 1942-08
+U 305 | flen | 1942-07-25 | 1942-09
+U 306 | flen | 1942-08-29 | 1942-10
+U 307 | flen | 1942-09-30 | 1942-11
+U 308 | flen | 1942-10-30 | 1942-12
+U 309 | flen | 1942-12-14 | 1943-01
+U 310 | flen | 1942-12-31 | 1943-02
+U 311 | flen | 1943-02-01 | 1943-03
+U 312 | flen | 1943-02-27 | 1943-04
+U 313 | flen | 1943-03-27 | 1943-05
+U 314 | flen | 1943-04-17 | 1943-06
+U 315 | flen | 1943-05-29 | 1943-07
+U 316 | flen | 1943-06-19 | 1943-08
+U 331 | nsw | 1940-12-20 | 1941-03
+U 332 | nsw | 1941-03-20 | 1941-06
+U 333 | nsw | 1941-06-14 | 1941-08
+U 334 | nsw | 1941-08-15 | 1941-10
+U 335 | nsw | 1941-10-15 | 1941-12
+U 336 | nsw | 1941-12-01 | 1942-02
+U 337 | nsw | 1942-03-25 | 1942-05
+U 338 | nsw | 1942-04-20 | 1942-06
+U 339 | nsw | 1942-06-30 | 1942-08
+U 340 | nsw | 1942-08-20 | 1942-10
+U 341 | nsw | 1942-10-10 | 1942-11
+U 342 | nsw | 1942-11-10 | 1943-01
+U 343 | nsw | 1942-12-21 | 1943-02
+U 344 | nsw | 1943-01-29 | 1943-03
+U 345 | nsw | 1943-03-11 | 1943-05
+U 346 | nsw | 1943-04-13 | 1943-06
+U 347 | nsw | 1943-05-24 | 1943-07
+U 348 | nsw | 1943-06-25 | 1943-08
+U 349 | nsw | 1943-07-22 | 1943-09
+U 350 | nsw | 1943-08-17 | 1943-10
+U 351 | fsg | 1941-03-27 | 1941-06
+U 352 | fsg | 1941-05-07 | 1941-08
+U 353 | fsg | 1941-11-11 | 1942-03
+U 354 | fsg | 1942-01-06 | 1942-04
+U 355 | fsg | 1941-07-05 | 1941-10
+U 356 | fsg | 1941-09-16 | 1941-12
+U 357 | fsg | 1942-03-31 | 1942-06
+U 358 | fsg | 1942-04-30 | 1942-08
+U 359 | fsg | 1942-06-11 | 1942-10
+U 360 | fsg | 1942-07-28 | 1942-11
+U 361 | fsg | 1942-09-09 | 1942-12
+U 362 | fsg | 1942-10-21 | 1943-02
+U 363 | fsg | 1942-12-17 | 1943-03
+U 364 | fsg | 1943-01-21 | 1943-05
+U 365 | fsg | 1943-03-09 | 1943-06
+U 366 | fsg | 1943-04-16 | 1943-07
+U 367 | fsg | 1943-06-11 | 1943-08
+U 368 | fsg | 1943-11-16 | 1944-01
+U 369 | fsg | 1943-08-17 | 1943-10
+U 370 | fsg | 1943-09-24 | 1943-11
+U 371 | howk | 1941-01-27 | 1941-03
+U 372 | howk | 1941-03-08 | 1941-04
+U 373 | howk | 1941-04-05 | 1941-05
+U 374 | howk | 1941-05-10 | 1941-06
+U 375 | howk | 1941-06-07 | 1941-07
+U 376 | howk | 1941-07-10 | 1941-08
+U 377 | howk | 1941-08-12 | 1941-10
+U 378 | howk | 1941-09-13 | 1941-10
+U 379 | howk | 1941-10-16 | 1941-11
+U 380 | howk | 1941-11-15 | 1941-12
+U 381 | howk | 1942-01-14 | 1942-02
+U 382 | howk | 1942-03-21 | 1942-04
+U 383 | howk | 1942-04-22 | 1942-06
+U 384 | howk | 1942-05-28 | 1942-07
+U 385 | howk | 1942-07-08 | 1942-08
+U 386 | howk | 1942-08-19 | 1942-10
+U 387 | howk | 1942-10-01 | 1942-11
+U 388 | howk | 1942-11-12 | 1942-12
+U 389 | howk | 1942-12-11 | 1943-02
+U 390 | howk | 1943-01-23 | 1943-03
+U 391 | howk | 1943-03-05 | 1943-04
+U 392 | howk | 1943-04-10 | 1943-05
+U 393 | howk | 1943-05-15 | 1943-07
+U 394 | howk | 1943-06-19 | 1943-08
+U 396 | howk | 1943-08-27 | 1943-10
+U 397 | howk | 1943-10-06 | 1943-11
+U 398 | howk | 1943-11-06 | 1943-12
+U 399 | howk | 1943-12-04 | 1944-01
+U 400 | howk | 1944-01-08 | 1944-03
+U 401 | danz | 1940-12-16 | 1941-04
+U 402 | danz | 1940-12-28 | 1941-05
+U 403 | danz | 1941-02-26 | 1941-06
+U 404 | danz | 1941-04-06 | 1941-08
+U 405 | danz | 1941-06-04 | 1941-09
+U 406 | danz | 1941-06-16 | 1941-10
+U 407 | danz | 1941-08-16 | 1941-12
+U 408 | danz | 1941-07-16 | 1941-11
+U 409 | danz | 1941-09-23 | 1942-01
+U 410 | danz | 1941-10-14 | 1942-02
+U 411 | danz | 1941-11-15 | 1942-03
+U 412 | danz | 1941-12-15 | 1942-04
+U 413 | danz | 1942-01-15 | 1942-06
+U 414 | danz | 1942-03-25 | 1942-07
+U 415 | danz | 1942-05-09 | 1942-08
+U 416 | danz | 1942-05-09 | 1942-11
+U 417 | danz | 1942-06-06 | 1942-09
+U 418 | danz | 1942-07-11 | 1942-10
+U 419 | danz | 1942-08-22 | 1942-11
+U 420 | danz | 1942-08-12 | 1942-12
+U 421 | danz | 1942-09-24 | 1943-01
+U 422 | danz | 1942-10-10 | 1943-02
+U 423 | danz | 1942-11-07 | 1943-03
+U 424 | danz | 1942-11-28 | 1943-04
+U 425 | danz | 1942-12-19 | 1943-04
+U 426 | danz | 1943-02-06 | 1943-05
+U 427 | danz | 1943-02-06 | 1943-06
+U 428 | danz | 1943-03-11 | 1943-06
+U 429 | danz | 1943-03-30 | 1943-07
+U 430 | danz | 1943-04-22 | 1943-08
+U 431 | schd | 1941-02-02 | 1941-04
+U 432 | schd | 1941-02-03 | 1941-04
+U 433 | schd | 1941-03-15 | 1941-05
+U 434 | schd | 1941-04-01 | 1941-06
+U 435 | schd | 1941-05-31 | 1941-08
+U 436 | schd | 1941-06-21 | 1941-09
+U 437 | schd | 1941-06-15 | 1941-10
+U 438 | schd | 1941-09-06 | 1941-11
+U 439 | schd | 1941-10-11 | 1941-12
+U 440 | schd | 1941-11-08 | 1942-01
+U 441 | schd | 1941-12-13 | 1942-02
+U 442 | schd | 1942-01-12 | 1942-03
+U 443 | schd | 1942-01-31 | 1942-04
+U 444 | schd | 1942-01-01 | 1942-05
+U 445 | schd | 1942-02-01 | 1942-05
+U 446 | schd | 1942-04-11 | 1942-06
+U 447 | schd | 1942-04-30 | 1942-07
+U 448 | schd | 1942-05-23 | 1942-08
+U 449 | schd | 1942-06-13 | 1942-08
+U 450 | schd | 1942-07-04 | 1942-09
+U 451 | dwk | 1941-03-05 | 1941-05
+U 452 | dwk | 1941-03-29 | 1941-05
+U 453 | dwk | 1941-04-30 | 1941-06
+U 454 | dwk | 1941-04-30 | 1941-07
+U 455 | dwk | 1941-06-21 | 1941-08
+U 456 | dwk | 1941-06-21 | 1941-09
+U 457 | dwk | 1941-10-04 | 1941-11
+U 458 | dwk | 1941-10-04 | 1941-12
+U 465 | dwk | 1942-03-30 | 1942-05
+U 466 | dwk | 1942-03-30 | 1942-06
+U 467 | dwk | 1942-05-16 | 1942-07
+U 468 | dwk | 1942-05-16 | 1942-08
+U 469 | dwk | 1942-08-08 | 1942-10
+U 470 | dwk | 1942-08-08 | 1943-01
+U 471 | dwk | 1943-03-06 | 1943-05
+U 472 | dwk | 1943-03-06 | 1943-05
+U 473 | dwk | 1943-04-17 | 1943-06
+U 475 | dwk | 1943-05-28 | 1943-07
+U 476 | dwk | 1943-06-05 | 1943-07
+U 477 | dwk | 1943-07-03 | 1943-08
+U 478 | dwk | 1943-07-17 | 1943-09
+U 479 | dwk | 1943-08-14 | 1943-10
+U 480 | dwk | 1943-08-14 | 1943-10
+U 481 | dwk | 1943-09-25 | 1943-11
+U 482 | dwk | 1943-09-25 | 1943-12
+U 483 | dwk | 1943-10-30 | 1943-12
+U 484 | dwk | 1943-11-20 | 1944-01
+U 485 | dwk | 1944-01-15 | 1944-02
+U 486 | dwk | 1944-02-12 | 1944-03
+U 551 | bv | 1940-09-14 | 1940-11
+U 552 | bv | 1940-09-14 | 1940-12
+U 553 | bv | 1940-11-07 | 1940-12
+U 554 | bv | 1940-11-07 | 1941-01
+U 555 | bv | 1940-12-07 | 1941-01
+U 556 | bv | 1940-12-07 | 1941-02
+U 557 | bv | 1940-12-22 | 1941-02
+U 558 | bv | 1940-12-23 | 1941-02
+U 559 | bv | 1941-01-08 | 1941-02
+U 560 | bv | 1941-01-10 | 1941-03
+U 561 | bv | 1941-01-23 | 1941-03
+U 562 | bv | 1941-01-24 | 1941-03
+U 563 | bv | 1941-02-05 | 1941-03
+U 564 | bv | 1941-02-07 | 1941-04
+U 565 | bv | 1941-02-20 | 1941-04
+U 566 | bv | 1941-02-20 | 1941-04
+U 567 | bv | 1941-03-06 | 1941-04
+U 568 | bv | 1941-03-06 | 1941-05
+U 569 | bv | 1941-03-20 | 1941-05
+U 570 | bv | 1941-03-20 | 1941-05
+U 571 | bv | 1941-04-04 | 1941-05
+U 572 | bv | 1941-04-05 | 1941-05
+U 573 | bv | 1941-04-17 | 1941-06
+U 574 | bv | 1941-04-18 | 1941-06
+U 575 | bv | 1941-04-30 | 1941-06
+U 576 | bv | 1941-04-30 | 1941-06
+U 577 | bv | 1941-05-15 | 1941-07
+U 578 | bv | 1941-05-15 | 1941-07
+U 579 | bv | 1941-05-28 | 1941-07
+U 580 | bv | 1941-05-28 | 1941-07
+U 581 | bv | 1941-06-12 | 1941-07
+U 582 | bv | 1941-06-12 | 1941-08
+U 583 | bv | 1941-06-26 | 1941-08
+U 584 | bv | 1941-06-26 | 1941-08
+U 585 | bv | 1941-07-09 | 1941-08
+U 586 | bv | 1941-07-10 | 1941-09
+U 587 | bv | 1941-07-23 | 1941-09
+U 588 | bv | 1941-07-23 | 1941-09
+U 589 | bv | 1941-08-06 | 1941-09
+U 590 | bv | 1941-08-06 | 1941-10
+U 591 | bv | 1941-08-20 | 1941-10
+U 592 | bv | 1941-08-20 | 1941-10
+U 593 | bv | 1941-09-03 | 1941-10
+U 594 | bv | 1941-09-03 | 1941-10
+U 595 | bv | 1941-09-17 | 1941-11
+U 596 | bv | 1941-09-17 | 1941-11
+U 597 | bv | 1941-10-11 | 1941-11
+U 598 | bv | 1941-10-12 | 1941-11
+U 599 | bv | 1941-10-15 | 1941-12
+U 600 | bv | 1941-10-16 | 1941-12
+U 601 | bv | 1941-10-29 | 1941-12
+U 602 | bv | 1941-10-30 | 1941-12
+U 603 | bv | 1941-11-16 | 1942-01
+U 604 | bv | 1941-11-16 | 1942-01
+U 605 | bv | 1941-11-27 | 1942-01
+U 606 | bv | 1941-11-27 | 1942-01
+U 607 | bv | 1941-12-11 | 1942-01
+U 608 | bv | 1941-12-11 | 1942-02
+U 609 | bv | 1941-12-23 | 1942-02
+U 610 | bv | 1941-12-24 | 1942-02
+U 611 | bv | 1942-01-08 | 1942-02
+U 612 | bv | 1942-01-09 | 1942-03
+U 613 | bv | 1942-01-29 | 1942-03
+U 614 | bv | 1942-01-29 | 1942-03
+U 615 | bv | 1942-02-08 | 1942-03
+U 616 | bv | 1942-02-08 | 1942-04
+U 617 | bv | 1942-02-19 | 1942-04
+U 618 | bv | 1942-02-20 | 1942-04
+U 619 | bv | 1942-03-09 | 1942-04
+U 620 | bv | 1942-03-09 | 1942-04
+U 621 | bv | 1942-03-29 | 1942-05
+U 622 | bv | 1942-03-29 | 1942-05
+U 623 | bv | 1942-03-31 | 1942-05
+U 624 | bv | 1942-03-31 | 1942-05
+U 625 | bv | 1942-04-15 | 1942-06
+U 626 | bv | 1942-04-15 | 1942-06
+U 627 | bv | 1942-04-29 | 1942-06
+U 628 | bv | 1942-04-29 | 1942-06
+U 629 | bv | 1942-05-12 | 1942-07
+U 630 | bv | 1942-05-12 | 1942-07
+U 631 | bv | 1942-05-27 | 1942-07
+U 632 | bv | 1942-05-27 | 1942-07
+U 633 | bv | 1942-06-10 | 1942-07
+U 634 | bv | 1942-06-10 | 1942-08
+U 635 | bv | 1942-06-24 | 1942-08
+U 636 | bv | 1942-06-25 | 1942-08
+U 637 | bv | 1942-07-07 | 1942-08
+U 638 | bv | 1942-07-08 | 1942-09
+U 639 | bv | 1942-07-22 | 1942-09
+U 640 | bv | 1942-07-23 | 1942-09
+U 641 | bv | 1942-08-06 | 1942-09
+U 642 | bv | 1942-08-06 | 1942-10
+U 643 | bv | 1942-08-20 | 1942-10
+U 644 | bv | 1942-08-20 | 1942-10
+U 645 | bv | 1942-09-03 | 1942-10
+U 646 | bv | 1942-09-03 | 1942-10
+U 647 | bv | 1942-09-16 | 1942-11
+U 648 | bv | 1942-09-17 | 1942-11
+U 649 | bv | 1942-09-30 | 1942-11
+U 650 | bv | 1942-10-11 | 1942-11
+U 651 | howh | 1940-12-21 | 1941-02
+U 652 | howh | 1941-02-07 | 1941-04
+U 653 | howh | 1941-03-31 | 1941-05
+U 654 | howh | 1941-05-03 | 1941-07
+U 655 | howh | 1941-06-05 | 1941-08
+U 656 | howh | 1941-07-08 | 1941-09
+U 657 | howh | 1941-08-12 | 1941-10
+U 658 | howh | 1941-09-11 | 1941-11
+U 659 | howh | 1941-10-14 | 1941-12
+U 660 | howh | 1941-11-17 | 1942-01
+U 661 | howh | 1941-12-11 | 1942-02
+U 662 | howh | 1942-01-22 | 1942-04
+U 663 | howh | 1942-03-26 | 1942-05
+U 664 | howh | 1942-04-22 | 1942-06
+U 665 | howh | 1942-06-09 | 1942-07
+U 666 | howh | 1942-07-18 | 1942-08
+U 667 | howh | 1942-08-29 | 1942-10
+U 668 | howh | 1942-10-05 | 1942-11
+U 669 | howh |  | 1942-12
+U 670 | howh | 1942-12-15 | 1943-01
+U 671 | howh | 1943-02-27 | 1943-03
+U 672 | howh | 1943-02-27 | 1943-04
+U 673 | howh | 1943-03-08 | 1943-05
+U 674 | howh | 1943-05-08 | 1943-06
+U 675 | howh | 1943-07-06 | 1943-07
+U 676 | howh | 1943-07-06 | 1943-08
+U 677 | howh | 1943-09-18 | 1943-09
+U 678 | howh | 1943-09-18 | 1943-10
+U 679 | howh |  | 1943-11
+U 680 | howh | 1943-11-20 | 1943-12
+U 681 | howh | 1943-11-20 | 1944-02
+U 682 | howh | 1944-03-07 | 1944-04
+U 683 | howh | 1944-03-07 | 1944-05
+U 701 | stu | 1941-04-16 | 1941-07
+U 702 | stu | 1941-05-24 | 1941-09
+U 703 | stu | 1941-07-16 | 1941-10
+U 704 | stu | 1941-08-29 | 1941-11
+U 705 | stu | 1941-10-01 | 1941-12
+U 706 | stu | 1941-11-15 | 1942-03
+U 707 | stu | 1941-12-18 | 1942-07
+U 708 | stu | 1942-03-24 | 1942-07
+U 709 | stu | 1942-04-14 | 1942-08
+U 710 | stu | 1942-05-11 | 1942-09
+U 711 | stu | 1942-06-25 | 1942-09
+U 712 | stu | 1942-08-10 | 1942-11
+U 713 | stu | 1942-09-23 | 1942-12
+U 714 | stu | 1942-11-12 | 1943-02
+U 715 | stu | 1942-12-14 | 1943-03
+U 716 | stu | 1943-01-15 | 1943-04
+U 717 | stu | 1943-02-19 | 1943-05
+U 718 | stu | 1943-03-26 | 1943-06
+U 719 | stu | 1943-04-24 | 1943-07
+U 720 | stu | 1943-06-05 | 1943-09
+U 721 | stu | 1943-07-22 | 1943-11
+U 722 | stu | 1943-09-18 | 1943-12
+U 731 | schd | 1942-07-25 | 1942-10
+U 732 | schd | 1942-08-25 | 1942-10
+U 733 | schd | 1942-09-05 | 1942-11
+U 734 | schd | 1942-09-19 | 1942-12
+U 735 | schd | 1942-10-10 | 1942-12
+U 736 | schd | 1942-10-31 | 1943-01
+U 737 | schd | 1942-11-21 | 1943-01
+U 738 | schd | 1942-12-12 | 1943-02
+U 739 | schd | 1942-12-23 | 1943-03
+U 740 | schd | 1942-12-23 | 1943-03
+U 741 | schd | 1943-02-04 | 1943-04
+U 742 | schd | 1943-02-04 | 1943-05
+U 743 | schd | 1943-03-11 | 1943-05
+U 744 | schd | 1943-03-11 | 1943-06
+U 745 | schd | 1943-04-16 | 1943-06
+U 746 | schd | 1943-04-16 | 1943-07
+U 747 | schd | 1943-05-13 | 1943-07
+U 748 | schd | 1943-05-13 | 1943-07
+U 749 | schd | 1943-06-10 | 1943-08
+U 750 | schd | 1943-06-10 | 1943-08
+U 751 | kmw | 1940-11-16 | 1941-01
+U 752 | kmw | 1941-03-29 | 1941-05
+U 753 | kmw | 1941-04-26 | 1941-06
+U 754 | kmw | 1941-07-05 | 1941-08
+U 755 | kmw | 1941-08-23 | 1941-11
+U 756 | kmw | 1941-10-18 | 1941-12
+U 757 | kmw | 1941-12-14 | 1942-02
+U 758 | kmw | 1942-03-01 | 1942-05
+U 759 | kmw | 1942-05-30 | 1942-08
+U 760 | kmw | 1942-06-21 | 1942-10
+U 761 | kmw | 1942-09-26 | 1942-12
+U 762 | kmw | 1942-11-21 | 1943-01
+U 763 | kmw | 1943-01-16 | 1943-03
+U 764 | kmw | 1943-03-13 | 1943-05
+U 765 | kmw | 1943-04-22 | 1943-06
+U 766 | kmw | 1943-05-29 | 1943-07
+U 767 | kmw | 1943-07-20 | 1943-09
+U 768 | kmw | 1943-08-22 | 1943-10
+U 771 | kmw | 1943-09-26 | 1943-11
+U 772 | kmw | 1943-10-31 | 1943-12
+U 773 | kmw | 1943-12-08 | 1944-01
+U 774 | kmw | 1943-12-23 | 1944-02
+U 775 | kmw | 1944-02-11 | 1944-03
+U 776 | kmw | 1944-03-04 | 1944-04
+U 777 | kmw | 1944-03-25 | 1944-05
+U 778 | kmw | 1944-05-06 | 1944-07
+U 779 | kmw | 1944-06-17 | 1944-08
+U 821 | oder | 1943-06-26 | 1943-10
+U 822 | oder | 1944-02-20 | 1944-07
+U 825 | schd | 1944-02-27 | 1944-05
+U 826 | schd | 1944-03-09 | 1944-05
+U 901 | stm | 1943-10-09 | 1944-04
+U 903 | flen | 1943-07-17 | 1943-09
+U 904 | flen | 1943-08-07 | 1943-09
+U 905 | stu | 1943-11-20 | 1944-03
+U 907 | stu | 1944-03-01 | 1944-05
+U 921 | nept | 1943-04-03 | 1943-05
+U 922 | nept | 1943-06-01 | 1943-08
+U 923 | nept | 1943-08-07 | 1943-10
+U 924 | nept | 1943-09-25 | 1943-11
+U 925 | nept | 1943-11-06 | 1943-12
+U 926 | nept | 1943-12-28 | 1944-02
+U 927 | nept | 1944-05-03 | 1944-06
+U 928 | nept | 1944-04-15 | 1944-07
+U 951 | bv | 1942-10-14 | 1942-12
+U 952 | bv | 1942-10-14 | 1942-12
+U 953 | bv | 1942-10-28 | 1942-12
+U 954 | bv | 1942-10-28 | 1942-12
+U 955 | bv | 1942-11-13 | 1942-12
+U 956 | bv | 1942-11-14 | 1943-01
+U 957 | bv | 1942-11-21 | 1943-01
+U 958 | bv | 1942-11-21 | 1943-01
+U 959 | bv | 1942-12-03 | 1943-01
+U 960 | bv | 1942-12-03 | 1943-01
+U 961 | bv | 1942-12-17 | 1943-02
+U 962 | bv | 1942-12-17 | 1943-02
+U 963 | bv | 1942-12-30 | 1943-02
+U 964 | bv | 1942-12-30 | 1943-02
+U 965 | bv | 1943-01-14 | 1943-02
+U 966 | bv | 1943-01-14 | 1943-03
+U 967 | bv | 1943-01-28 | 1943-03
+U 968 | bv | 1943-01-28 | 1943-03
+U 969 | bv | 1943-02-11 | 1943-03
+U 970 | bv | 1943-02-11 | 1943-03
+U 971 | bv | 1943-02-22 | 1943-04
+U 972 | bv | 1943-02-22 | 1943-04
+U 973 | bv | 1943-03-10 | 1943-04
+U 974 | bv | 1943-03-11 | 1943-04
+U 975 | bv | 1943-03-24 | 1943-04
+U 976 | bv | 1943-03-25 | 1943-05
+U 977 | bv | 1943-03-31 | 1943-05
+U 978 | bv | 1943-04-01 | 1943-05
+U 979 | bv | 1943-04-15 | 1943-05
+U 980 | bv | 1943-04-15 | 1943-05
+U 981 | bv | 1943-04-29 | 1943-06
+U 982 | bv | 1943-04-29 | 1943-06
+U 983 | bv | 1943-05-12 | 1943-06
+U 984 | bv | 1943-05-12 | 1943-06
+U 985 | bv | 1943-05-20 | 1943-07
+U 986 | bv | 1943-05-20 | 1943-06
+U 987 | bv | 1943-06-02 | 1943-07
+U 988 | bv | 1943-06-03 | 1943-07
+U 989 | bv | 1943-06-16 | 1943-07
+U 990 | bv | 1943-06-16 | 1943-07
+U 991 | bv | 1943-06-24 | 1943-07
+U 992 | bv | 1943-06-24 | 1943-08
+U 993 | bv | 1943-07-05 | 1943-08
+U 994 | bv | 1943-07-06 | 1943-09
+U 1051 | gk | 1944-02-03 | 1944-03
+U 1052 | gk | 1943-12-16 | 1944-01
+U 1053 | gk | 1944-01-17 | 1944-02
+U 1054 | gk | 1944-02-24 | 1944-03
+U 1055 | gk | 1944-03-09 | 1944-04
+U 1056 | gk | 1944-03-30 | 1944-04
+U 1057 | gk | 1944-04-20 | 1944-05
+U 1058 | gk | 1944-04-11 | 1944-06
+U 1101 | nsw | 1943-09-15 | 1943-11
+U 1102 | nsw | 1944-01-15 | 1944-02
+U 1131 | howk | 1944-04-03 | 1944-05
+U 1132 | howk | 1944-04-29 | 1944-06
+U 1161 | danz | 1943-05-08 | 1943-08
+U 1162 | danz | 1943-05-29 | 1943-09
+U 1191 | schd | 1943-07-06 | 1943-09
+U 1192 | schd | 1943-07-16 | 1943-09
+U 1193 | schd | 1943-08-05 | 1943-10
+U 1194 | schd | 1943-08-05 | 1943-10
+U 1195 | schd | 1943-09-02 | 1943-11
+U 1196 | schd | 1943-09-02 | 1943-11
+U 1197 | schd | 1943-09-30 | 1943-12
+U 1198 | schd | 1943-09-30 | 1943-12
+U 1199 | schd | 1943-10-12 | 1943-12
+U 1200 | schd | 1943-11-04 | 1944-01
+U 1201 | schd | 1943-11-04 | 1944-01
+U 1202 | schd | 1943-11-11 | 1944-01
+U 1203 | schd | 1943-12-09 | 1944-02
+U 1204 | schd | 1943-12-09 | 1944-02
+U 1205 | schd | 1943-12-30 | 1944-03
+U 1206 | schd | 1943-12-30 | 1944-03
+U 1207 | schd | 1944-01-06 | 1944-03
+U 1208 | schd | 1944-01-31 | 1944-04
+U 1209 | schd | 1944-02-09 | 1944-04
+U 1210 | schd | 1944-02-09 | 1944-04
+
+= submarine | uviic41 | Type VIIC/41 submarine | U-Boot, Typ VIIC/41 | 67.2 x 6.2 | 44 to 52 / 44 bis 52 | ub
+rig Diesel engines and electric motors, 17 knots on the surface, 7.6 under water; 759 / 860 t | Diesel- und Elektromotoren, 17 Knoten über Wasser, 7,6 getaucht; 759 / 860 t
+arms 5x53.3cm tt;2x3.7cm aa;4x2cm aa
+? A Type VIIC with a thicker pressure hull, which could go deeper. U 995 of this type stands on the beach at Laboe near Kiel. | Ein Typ VIIC mit dickerem Druckkörper, der tiefer tauchen konnte. U 995 von diesem Typ steht am Strand von Laboe bei Kiel.
+U 292 | vul |  | 1943-08
+U 293 | vul |  | 1943-09
+U 294 | vul |  | 1943-10
+U 295 | vul |  | 1943-10
+U 296 | vul |  | 1943-11
+U 297 | vul |  | 1943-11
+U 298 | vul |  | 1943-12
+U 299 | vul |  | 1943-12
+U 300 | vul |  | 1943-12
+U 317 | flen |  | 1943-10
+U 318 | flen |  | 1943-11
+U 319 | flen |  | 1943-12
+U 320 | flen |  | 1943-12
+U 321 | flen |  | 1944-01
+U 322 | flen |  | 1944-02
+U 323 | flen |  | 1944-03
+U 324 | flen |  | 1944-04
+U 325 | flen |  | 1944-05
+U 326 | flen |  | 1944-06
+U 327 | flen |  | 1944-07
+U 328 | flen |  | 1944-09
+U 827 | schd |  | 1944-05
+U 828 | schd |  | 1944-06
+U 929 | nept |  | 1944-09
+U 930 | nept |  | 1944-12
+U 995 | bv |  | 1943-09
+U 997 | bv |  | 1943-09
+U 998 | bv |  | 1943-10
+U 999 | bv |  | 1943-10
+U 1000 | bv |  | 1943-11
+U 1001 | bv |  | 1943-11
+U 1002 | bv |  | 1943-11
+U 1003 | bv |  | 1943-12
+U 1004 | bv |  | 1943-12
+U 1005 | bv |  | 1943-12
+U 1006 | bv |  | 1944-01
+U 1007 | bv |  | 1944-01
+U 1008 | bv |  | 1944-02
+U 1009 | bv |  | 1944-02
+U 1010 | bv |  | 1944-02
+U 1013 | bv |  | 1944-03
+U 1014 | bv |  | 1944-03
+U 1015 | bv |  | 1944-03
+U 1016 | bv |  | 1944-04
+U 1017 | bv |  | 1944-04
+U 1018 | bv |  | 1944-04
+U 1019 | bv |  | 1944-05
+U 1020 | bv |  | 1944-05
+U 1021 | bv |  | 1944-05
+U 1022 | bv |  | 1944-06
+U 1023 | bv |  | 1944-06
+U 1024 | bv |  | 1944-06
+U 1025 | bv |  | 1945-04
+U 1063 | gk |  | 1944-07
+U 1064 | gk |  | 1944-07
+U 1065 | gk |  | 1944-09
+U 1103 | nsw |  | 1944-01
+U 1104 | nsw |  | 1944-03
+U 1105 | nsw |  | 1944-06
+U 1106 | nsw |  | 1944-07
+U 1107 | nsw |  | 1944-08
+U 1108 | nsw |  | 1944-11
+U 1109 | nsw |  | 1944-08
+U 1110 | nsw |  | 1944-09
+U 1163 | danz |  | 1943-10
+U 1164 | danz |  | 1943-10
+U 1165 | danz |  | 1943-11
+U 1166 | danz |  | 1943-12
+U 1167 | danz |  | 1943-12
+U 1168 | danz |  | 1944-01
+U 1169 | danz |  | 1944-02
+U 1170 | danz |  | 1944-03
+U 1171 | danz |  | 1944-03
+U 1172 | danz |  | 1944-04
+U 1271 | vul |  | 1944-01
+U 1272 | vul |  | 1944-01
+U 1273 | vul |  | 1944-02
+U 1274 | vul |  | 1944-03
+U 1275 | vul |  | 1944-03
+U 1276 | vul |  | 1944-04
+U 1277 | vul |  | 1944-05
+U 1278 | vul |  | 1944-05
+U 1279 | vul |  | 1944-07
+U 1301 | fsg |  | 1944-02
+U 1302 | fsg |  | 1944-05
+U 1303 | fsg |  | 1944-04
+U 1304 | fsg |  | 1944-09
+U 1305 | fsg |  | 1944-09
+U 1306 | fsg |  | 1944-12
+U 1307 | fsg |  | 1944-11
+U 1308 | fsg |  | 1945-01
+
+= submarine | uviid | Type VIID submarine | U-Boot, Typ VIID | 76.9 x 6.4 | 46 to 52 / 46 bis 52 | ub
+rig Diesel engines and electric motors, 16.7 knots on the surface, 7.3 under water; 965 / 1,080 t | Diesel- und Elektromotoren, 16,7 Knoten über Wasser, 7,3 getaucht; 965 / 1.080 t
+arms 5x53.3cm tt;1x8.8cm s;1x2cm aa
+? A Type VII lengthened behind the tower for five shafts with fifteen mines. | Ein Typ VII, hinter dem Turm verlängert für fünf Schächte mit fünfzehn Minen.
+U 213 | gk | 1941-07-24 | 1941-08
+U 214 | gk | 1941-09-12 | 1941-11
+U 215 | gk | 1941-10-09 | 1941-11
+U 216 | gk | 1941-10-23 | 1941-12
+U 217 | gk | 1941-11-15 | 1942-01
+U 218 | gk | 1941-12-05 | 1942-01
+
+= submarine | uviif | Type VIIF submarine | U-Boot, Typ VIIF | 77.6 x 7.3 | 46 to 52 / 46 bis 52 | ub
+rig Diesel engines and electric motors, 17.6 knots on the surface, 7.9 under water; 1,084 / 1,181 t | Diesel- und Elektromotoren, 17,6 Knoten über Wasser, 7,9 getaucht; 1.084 / 1.181 t
+arms 5x53.3cm tt;1x3.7cm aa;2x2cm aa
+? Lengthened boats that carried torpedoes to other U-boats at sea. | Verlängerte Boote, die anderen U-Booten Torpedos auf See brachten.
+U 1059 | gk | 1943-03-12 | 1943-05
+U 1060 | gk | 1943-04-08 | 1943-05
+U 1061 | gk | 1943-04-22 | 1943-08
+U 1062 | gk | 1943-05-08 | 1943-06
+
+= submarine | uix | Type IX submarine | U-Boot, Typ IX | 76.6 x 6.5 | 48 to 56 / 48 bis 56 | ub
+rig Diesel engines and electric motors, 18.2 knots on the surface, 7.7 under water; 1,032 / 1,152 t | Diesel- und Elektromotoren, 18,2 Knoten über Wasser, 7,7 getaucht; 1.032 / 1.152 t
+arms 6x53.3cm tt;1x10.5cm s;1x3.7cm aa;1x2cm aa
+? The large ocean boats, with a double hull and a broad deck, for long voyages into the open Atlantic. | Die großen Hochseeboote mit Doppelhülle und breitem Deck für weite Fahrten in den offenen Atlantik.
+U 37 | weser | 1938-05-14 | 1938-08
+U 38 | weser | 1938-08-09 | 1938-10
+U 39 | weser | 1938-09-22 | 1938-12
+U 40 | weser | 1938-11-09 | 1939-02
+U 41 | weser | 1939-01-20 | 1939-04
+U 42 | weser | 1939-02-16 | 1939-07
+U 43 | weser | 1939-05-23 | 1939-08
+U 44 | weser | 1939-08-05 | 1939-11
+
+= submarine | uixb | Type IXB submarine | U-Boot, Typ IXB | 76.5 x 6.8 | 48 to 56 / 48 bis 56 | ub
+rig Diesel engines and electric motors, 18.2 knots on the surface, 7.3 under water; 1,051 / 1,178 t | Diesel- und Elektromotoren, 18,2 Knoten über Wasser, 7,3 getaucht; 1.051 / 1.178 t
+arms 6x53.3cm tt;1x10.5cm s;1x3.7cm aa;1x2cm aa
+? An ocean boat with more fuel. For the number of boats it was the most successful type; many sailed off West Africa and North America. | Ein Hochseeboot mit mehr Treibstoff. Gemessen an der Zahl der Boote war es der erfolgreichste Typ; viele fuhren vor Westafrika und Nordamerika.
+U 64 | weser | 1939-09-20 | 1939-12
+U 65 | weser | 1939-11-06 | 1940-02
+U 103 | weser | 1940-04-12 | 1940-07
+U 104 | weser | 1940-05-25 | 1940-08
+U 105 | weser | 1940-06-15 | 1940-09
+U 106 | weser | 1940-06-17 | 1940-09
+U 107 | weser | 1940-07-02 | 1940-10
+U 108 | weser | 1940-07-15 | 1940-10
+U 109 | weser | 1940-09-14 | 1940-12
+U 110 | weser | 1940-08-25 | 1940-11
+U 111 | weser | 1940-09-06 | 1940-12
+U 122 | weser | 1939-12-20 | 1940-03
+U 123 | weser | 1940-03-02 | 1940-05
+U 124 | weser | 1940-03-09 | 1940-06
+
+= submarine | uixc | Type IXC submarine | U-Boot, Typ IXC | 76.8 x 6.8 | 48 to 56 / 48 bis 56 | ub
+rig Diesel engines and electric motors, 18.3 knots on the surface, 7.3 under water; 1,120 / 1,232 t | Diesel- und Elektromotoren, 18,3 Knoten über Wasser, 7,3 getaucht; 1.120 / 1.232 t
+arms 6x53.3cm tt;1x10.5cm s;1x3.7cm aa;1x2cm aa
+? An ocean boat with still more fuel, about 13,000 nautical miles. The first boats off the American coast in January 1942 were of Type IX. | Ein Hochseeboot mit noch mehr Treibstoff, etwa 13.000 Seemeilen. Die ersten Boote vor der amerikanischen Küste im Januar 1942 waren vom Typ IX.
+U 66 | weser | 1940-10-10 | 1941-01
+U 67 | weser | 1940-10-30 | 1941-01
+U 68 | weser | 1940-10-22 | 1941-02
+U 125 | weser | 1940-12-10 | 1941-03
+U 126 | weser | 1940-12-31 | 1941-03
+U 127 | weser | 1941-02-04 | 1941-04
+U 128 | weser | 1941-02-20 | 1941-05
+U 129 | weser | 1941-02-28 | 1941-05
+U 130 | weser | 1941-03-14 | 1941-06
+U 131 | weser | 1941-04-01 | 1941-07
+U 153 | weser | 1941-04-05 | 1941-07
+U 154 | weser | 1941-04-21 | 1941-08
+U 155 | weser | 1941-05-12 | 1941-08
+U 156 | weser | 1941-05-21 | 1941-09
+U 157 | weser | 1941-06-05 | 1941-09
+U 158 | weser | 1941-06-21 | 1941-09
+U 159 | weser | 1941-07-01 | 1941-10
+U 160 | weser | 1941-07-12 | 1941-10
+U 161 | seeb | 1941-03-01 | 1941-07
+U 162 | seeb | 1941-03-01 | 1941-09
+U 163 | seeb | 1941-05-01 | 1941-10
+U 164 | seeb | 1941-05-01 | 1941-11
+U 165 | seeb | 1941-08-15 | 1942-02
+U 166 | seeb | 1941-11-01 | 1942-03
+U 171 | weser | 1941-07-22 | 1941-10
+U 172 | weser | 1941-08-05 | 1941-11
+U 173 | weser | 1941-08-11 | 1941-11
+U 174 | weser | 1941-08-21 | 1941-11
+U 175 | weser | 1941-09-02 | 1941-12
+U 176 | weser | 1941-09-12 | 1941-12
+U 501 | dwh | 1941-01-25 | 1941-04
+U 502 | dwh | 1941-02-18 | 1941-05
+U 503 | dwh | 1941-04-05 | 1941-07
+U 504 | dwh | 1941-04-24 | 1941-07
+U 505 | dwh | 1941-05-24 | 1941-08
+U 506 | dwh | 1941-06-20 | 1941-09
+U 507 | dwh | 1941-07-15 | 1941-10
+U 508 | dwh | 1941-07-30 | 1941-10
+U 509 | dwh | 1941-08-19 | 1941-11
+U 510 | dwh | 1941-09-04 | 1941-11
+U 511 | dwh | 1941-09-22 | 1941-12
+U 512 | dwh | 1941-10-09 | 1941-12
+U 513 | dwh | 1941-10-29 | 1942-01
+U 514 | dwh | 1941-11-18 | 1942-01
+U 515 | dwh | 1941-12-02 | 1942-02
+U 516 | dwh | 1941-12-16 | 1942-03
+U 517 | dwh | 1941-12-30 | 1942-03
+U 518 | dwh | 1942-02-11 | 1942-04
+U 519 | dwh | 1942-02-12 | 1942-05
+U 520 | dwh | 1942-03-02 | 1942-05
+U 521 | dwh | 1942-03-17 | 1942-06
+U 522 | dwh | 1942-04-01 | 1942-06
+U 523 | dwh | 1942-04-15 | 1942-06
+U 524 | dwh | 1942-04-30 | 1942-07
+
+= submarine | uixc40 | Type IXC/40 submarine | U-Boot, Typ IXC/40 | 76.8 x 6.9 | 48 to 56 / 48 bis 56 | ub
+rig Diesel engines and electric motors, 19 knots on the surface, 7.3 under water; 1,144 / 1,257 t | Diesel- und Elektromotoren, 19 Knoten über Wasser, 7,3 getaucht; 1.144 / 1.257 t
+arms 6x53.3cm tt;1x10.5cm s;1x3.7cm aa;1x2cm aa
+? The Type IXC with a little more fuel and a slightly wider hull. U 534, raised in 1993, is kept at Birkenhead. | Der Typ IXC mit etwas mehr Treibstoff und etwas breiterem Rumpf. U 534, 1993 gehoben, liegt in Birkenhead.
+U 167 | seeb | 1942-03-05 | 1942-07
+U 168 | seeb | 1942-03-05 | 1942-09
+U 169 | seeb | 1942-06-06 | 1942-11
+U 170 | seeb | 1942-06-06 | 1943-01
+U 183 | weser | 1942-01-09 | 1942-04
+U 184 | weser | 1942-02-21 | 1942-05
+U 185 | weser | 1942-03-02 | 1942-06
+U 186 | weser | 1942-03-11 | 1942-07
+U 187 | weser | 1942-03-16 | 1942-07
+U 188 | weser | 1942-03-31 | 1942-08
+U 189 | weser | 1942-05-01 | 1942-08
+U 190 | weser | 1942-06-08 | 1942-09
+U 191 | weser | 1942-07-03 | 1942-10
+U 192 | weser | 1942-07-31 | 1942-11
+U 193 | weser | 1942-08-24 | 1942-12
+U 194 | weser | 1942-09-22 | 1943-01
+U 525 | dwh | 1942-05-20 | 1942-07
+U 526 | dwh | 1942-06-03 | 1942-08
+U 527 | dwh | 1942-06-03 | 1942-09
+U 528 | dwh | 1942-07-01 | 1942-09
+U 529 | dwh | 1942-07-15 | 1942-09
+U 530 | dwh | 1942-07-28 | 1942-10
+U 531 | dwh | 1942-08-12 | 1942-10
+U 532 | dwh | 1942-08-26 | 1942-11
+U 533 | dwh | 1942-09-11 | 1942-11
+U 534 | dwh | 1942-09-23 | 1942-12
+U 535 | dwh | 1942-10-08 | 1942-12
+U 536 | dwh | 1942-10-21 | 1943-01
+U 537 | dwh | 1942-11-07 | 1943-01
+U 538 | dwh | 1942-11-20 | 1943-02
+U 539 | dwh | 1942-12-04 | 1943-02
+U 540 | dwh | 1942-12-18 | 1943-03
+U 541 | dwh | 1943-01-05 | 1943-03
+U 542 | dwh | 1943-01-19 | 1943-04
+U 543 | dwh | 1943-02-03 | 1943-04
+U 544 | dwh | 1943-02-17 | 1943-05
+U 545 | dwh | 1943-03-03 | 1943-05
+U 546 | dwh | 1943-03-17 | 1943-06
+U 547 | dwh | 1943-04-03 | 1943-06
+U 548 | dwh | 1943-04-14 | 1943-06
+U 549 | dwh | 1943-04-28 | 1943-07
+U 550 | dwh | 1943-05-12 | 1943-07
+U 801 | seeb | 1942-10-31 | 1943-03
+U 802 | seeb | 1942-10-31 | 1943-06
+U 803 | seeb | 1943-04-01 | 1943-09
+U 804 | seeb | 1943-04-01 | 1943-12
+U 805 | seeb |  | 1944-02-12
+U 806 | seeb |  | 1944-04-29
+U 841 | weser | 1942-10-21 | 1943-02
+U 842 | weser | 1942-11-14 | 1943-03
+U 843 | weser | 1942-12-15 | 1943-03
+U 844 | weser | 1942-12-30 | 1943-04
+U 845 | weser | 1943-01-18 | 1943-05
+U 846 | weser | 1943-02-17 | 1943-05
+U 853 | weser | 1943-03-11 | 1943-06
+U 854 | weser | 1943-04-05 | 1943-07
+U 855 | weser | 1943-04-17 | 1943-08
+U 856 | weser | 1943-05-11 | 1943-08
+U 857 | weser | 1943-05-25 | 1943-09
+U 858 | weser | 1943-06-17 | 1943-09
+U 865 | weser | 1943-07-11 | 1943-10
+U 866 | weser | 1943-07-29 | 1943-11
+U 867 | weser | 1943-08-24 | 1943-12
+U 868 | weser | 1943-09-18 | 1943-12
+U 869 | weser | 1943-10-05 | 1944-01
+U 870 | weser | 1943-10-29 | 1944-02
+U 877 | weser | 1943-12-10 | 1944-03
+U 878 | weser | 1944-01-06 | 1944-04
+U 879 | weser | 1944-01-11 | 1944-04
+U 880 | weser | 1944-02-10 | 1944-05
+U 881 | weser | 1944-03-04 | 1944-05
+U 889 | weser | 1944-04-05 | 1944-08
+U 1221 | dwh | 1943-05-02 | 1943-08
+U 1222 | dwh | 1943-06-09 | 1943-09
+U 1223 | dwh | 1943-06-16 | 1943-10
+U 1224 | dwh | 1943-07-07 | 1943-10
+U 1225 | dwh | 1943-07-21 | 1943-11
+U 1226 | dwh | 1943-08-21 | 1943-11
+U 1227 | dwh | 1943-09-18 | 1943-12
+U 1228 | dwh | 1943-10-02 | 1943-12
+U 1229 | dwh | 1943-10-22 | 1944-01
+U 1230 | dwh | 1943-11-08 | 1944-01
+U 1231 | dwh | 1943-11-18 | 1944-02
+U 1232 | dwh | 1943-11-20 | 1944-03
+U 1233 | dwh | 1943-12-23 | 1944-03
+U 1234 | dwh | 1944-01-07 | 1944-04
+U 1235 | dwh | 1944-01-25 | 1944-05
+
+= submarine | uixd | Type IXD1 submarine | U-Boot, Typ IXD1 | 87.6 x 7.5 | 55 to 63 / 55 bis 63 | ub
+rig Diesel engines and electric motors, 15.8 knots on the surface, 6.9 under water; 1,610 / 1,799 t | Diesel- und Elektromotoren, 15,8 Knoten über Wasser, 6,9 getaucht; 1.610 / 1.799 t
+arms 6x53.3cm tt;1x10.5cm s;1x3.7cm aa;1x2cm aa
+? Two long boats with fast engines that failed. They were rebuilt to carry cargo to the Far East. | Zwei lange Boote mit schnellen Motoren, die versagten. Sie wurden zu Transportern für Ostasien umgebaut.
+U 180 | weser | 1941-12-10 | 1942-05
+U 195 | weser | 1942-04-08 | 1942-09
+
+= submarine | uixd | Type IXD2 submarine | U-Boot, Typ IXD2 | 87.6 x 7.5 | 55 to 63 / 55 bis 63 | ub
+rig Diesel engines and electric motors, 19.2 knots on the surface, 6.9 under water; 1,616 / 1,804 t | Diesel- und Elektromotoren, 19,2 Knoten über Wasser, 6,9 getaucht; 1.616 / 1.804 t
+arms 6x53.3cm tt;1x10.5cm s;1x3.7cm aa;1x2cm aa
+? Very long-ranged boats that went as far as the Indian Ocean and to the bases at Penang and Jakarta. | Boote mit sehr großer Reichweite, die bis in den Indischen Ozean und zu den Stützpunkten Penang und Jakarta fuhren.
+U 177 | weser | 1941-10-01 | 1942-03
+U 178 | weser | 1941-10-28 | 1942-02
+U 179 | weser | 1941-11-18 | 1942-03
+U 181 | weser | 1941-12-30 | 1942-05
+U 182 | weser | 1942-03-03 | 1942-06
+U 196 | weser | 1942-04-24 | 1942-09
+U 197 | weser | 1942-05-21 | 1942-10
+U 198 | weser | 1942-06-15 | 1942-11
+U 199 | weser | 1942-07-12 | 1942-11
+U 200 | weser | 1942-08-20 | 1942-12
+U 847 | weser | 1942-09-05 | 1943-01
+U 848 | weser | 1942-10-06 | 1943-02
+U 849 | weser | 1942-10-31 | 1943-03
+U 850 | weser | 1942-12-07 | 1943-04
+U 851 | weser | 1943-01-15 | 1943-05
+U 852 | weser | 1943-01-28 | 1943-06
+U 859 | weser | 1943-03-02 | 1943-07
+U 860 | weser | 1943-03-23 | 1943-08
+U 861 | weser | 1943-04-29 | 1943-09
+U 862 | weser | 1943-06-08 | 1943-10
+U 863 | weser | 1943-06-29 | 1943-11
+U 864 | weser | 1943-08-12 | 1943-12
+U 871 | weser | 1943-09-07 | 1944-01
+U 872 | weser | 1943-10-20 | 1944-02
+U 873 | weser | 1943-11-16 | 1944-03
+U 874 | weser | 1943-12-21 | 1944-04
+U 875 | weser | 1944-02-16 | 1944-04
+U 876 | weser | 1944-02-29 | 1944-05
+U 883 | weser | 1944-04-28 | 1945-03
+
+= submarine | uxb | Type XB submarine | U-Boot, Typ XB | 89.8 x 9.2 | 48 to 60 / 48 bis 60 | ub
+rig Diesel engines and electric motors, 17 knots on the surface, 7 under water; 1,763 / 2,177 t | Diesel- und Elektromotoren, 17 Knoten über Wasser, 7 getaucht; 1.763 / 2.177 t
+arms 2x53.3cm tt;1x10.5cm s;1x3.7cm aa;1x2cm aa
+? The largest German U-boats, built to lay up to 66 mines and often used to carry fuel for others. | Die größten deutschen U-Boote, gebaut für bis zu 66 Minen und oft als Tanker für andere eingesetzt.
+U 116 | gk | 1941-05-03 | 1941-07
+U 117 | gk | 1941-07-26 | 1941-10
+U 118 | gk | 1941-09-23 | 1941-12
+U 119 | gk | 1942-01-06 | 1942-04
+U 219 | gk | 1942-10-06 | 1942-12
+U 220 | gk | 1943-01-16 | 1943-03
+U 233 | gk | 1943-05-08 | 1943-09
+U 234 | gk | 1943-12-23 | 1944-03
+
+= submarine | uxiv | Type XIV submarine | U-Boot, Typ XIV | 67.1 x 9.4 | 53 to 60 / 53 bis 60 | ub
+rig Diesel engines and electric motors, 14.9 knots on the surface, 6.2 under water; 1,668 / 1,932 t | Diesel- und Elektromotoren, 14,9 Knoten über Wasser, 6,2 getaucht; 1.668 / 1.932 t
+arms 2x3.7cm aa;1x2cm aa
+? The milch cows: short, wide supply boats without torpedo tubes that refuelled others in mid-ocean. All ten were lost by June 1944. | Die Milchkühe: kurze, breite Versorger ohne Torpedorohre, die andere mitten im Ozean betankten. Alle zehn gingen bis Juni 1944 verloren.
+U 459 | dwk | 1941-09-13 | 1941-11
+U 460 | dwk | 1941-09-13 | 1941-12
+U 461 | dwk | 1941-11-08 | 1942-01
+U 462 | dwk | 1941-11-29 | 1942-03
+U 463 | dwk | 1941-12-20 | 1942-04
+U 464 | dwk | 1941-12-20 | 1942-04
+U 487 | gk | 1942-10-17 | 1942-12
+U 488 | gk | 1942-10-17 | 1943-02
+U 489 | gk | 1942-12-24 | 1943-03
+U 490 | gk | 1942-12-24 | 1943-03
+
+= submarine | uxvii | Type XVIIA submarine | U-Boot, Typ XVIIA | 39.0 x 4.5 | 12 | ub
+rig Diesel engines and electric motors, 9 knots on the surface, 26 under water; 277 / 309 t | Diesel- und Elektromotoren, 9 Knoten über Wasser, 26 getaucht; 277 / 309 t
+arms 2x53.3cm tt
+? Trial boats with the turbine of Hellmuth Walter, driven by hydrogen peroxide. They ran at more than 20 knots under water. | Versuchsboote mit der Turbine von Hellmuth Walter, angetrieben mit Wasserstoffperoxid. Sie liefen unter Wasser mehr als 20 Knoten.
+U 792 | bv | 1943-09-28 | 1943-11
+U 793 | bv | 1944-03-04 | 1944-04
+U 794 | gk | 1943-10-07 | 1943-11-14
+U 795 | gk | 1944-03-21 | 1944-04-22
+
+= submarine | uxviib | Type XVIIB submarine | U-Boot, Typ XVIIB | 41.5 x 4.5 | 19 | ub
+rig Diesel engines and electric motors, 8.8 knots on the surface, 25 under water; 312 / 337 t | Diesel- und Elektromotoren, 8,8 Knoten über Wasser, 25 getaucht; 312 / 337 t
+arms 2x53.3cm tt
+? The small Walter boats meant for service. None saw action. The British navy tried U 1407 as HMS Meteorite. | Die kleinen Walter-Boote für den Einsatz. Keines kam dazu. Die britische Marine erprobte U 1407 als HMS Meteorite.
+U 1405 | bv | 1944-12-01 | 1944-12
+U 1406 | bv | 1945-01-02 | 1945-02
+U 1407 | bv | 1945-02 | 1945-03
+
+= submarine | uxxi | Type XXI submarine | U-Boot, Typ XXI | 76.7 x 8.0 | 57 to 60 / 57 bis 60 | ub
+rig Diesel engines and electric motors, 15.6 knots on the surface, 17.2 under water; 1,621 / 1,819 t | Diesel- und Elektromotoren, 15,6 Knoten über Wasser, 17,2 getaucht; 1.621 / 1.819 t
+arms 6x53.3cm tt;4x2cm aa
+? The electric boat: a smooth hull and three times the batteries made her faster under water than on the surface. She was built from eight sections in different yards. Only two boats left for war patrols before the end, but after 1945 all navies learned from her. The Wilhelm Bauer at Bremerhaven is the former U 2540. | Das Elektroboot: Glatter Rumpf und dreimal so viele Batterien machten es unter Wasser schneller als oben. Es entstand aus acht Teilen verschiedener Werften. Nur zwei Boote liefen vor dem Ende noch zu Feindfahrten aus, doch nach 1945 lernten alle Marinen daraus. Die Wilhelm Bauer in Bremerhaven ist das frühere U 2540.
+U 2501 | bv | 1944-05-12 | 1944-06
+U 2502 | bv | 1944-06-15 | 1944-07
+U 2503 | bv | 1944-06-29 | 1944-08
+U 2504 | bv | 1944-07-18 | 1944-08
+U 2505 | bv | 1944-07-27 | 1944-11
+U 2506 | bv | 1944-08-05 | 1944-08
+U 2507 | bv | 1944-08-14 | 1944-09
+U 2508 | bv | 1944-08-19 | 1944-08
+U 2509 | bv | 1944-08-27 | 1944-09
+U 2510 | bv | 1944-08-29 | 1944-09
+U 2511 | bv | 1944-09-02 | 1944-09
+U 2512 | bv | 1944-09-07 | 1944-10
+U 2513 | bv | 1944-09-14 | 1944-10
+U 2514 | bv | 1944-09-17 | 1944-10
+U 2515 | bv | 1944-09-22 | 1944-10
+U 2516 | bv | 1944-09-27 | 1944-10
+U 2517 | bv | 1944-10-04 | 1944-10
+U 2518 | bv | 1944-10-04 | 1944-11
+U 2519 | bv | 1944-10-13 | 1944-11
+U 2520 | bv | 1944-10-16 | 1944-11
+U 2521 | bv | 1944-10-18 | 1944-11
+U 2522 | bv | 1944-10-22 | 1944-11
+U 2523 | bv | 1944-10-25 | 1944-12
+U 2524 | bv | 1944-10-30 | 1945-01
+U 2525 | bv | 1944-10-30 | 1944-12
+U 2526 | bv | 1944-11-07 | 1944-12
+U 2527 | bv | 1944-11-07 | 1944-12
+U 2528 | bv | 1944-11-13 | 1944-12
+U 2529 | bv | 1944-11-13 | 1945-02
+U 2530 | bv | 1944-11-25 | 1944-12
+U 2531 | bv | 1944-12-05 | 1945-01
+U 2533 | bv | 1944-12-07 | 1945-01
+U 2534 | bv | 1944-12-11 | 1945-01
+U 2535 | bv | 1944-12-16 | 1945-01
+U 2536 | bv | 1944-12-16 | 1945-02
+U 2538 | bv | 1945-01-06 | 1945-02
+U 2539 | bv | 1945-01-06 | 1945-02
+U 2540 | bv | 1945-01-13 | 1945-02
+U 2541 | bv | 1945-01-13 | 1945-03
+U 2542 | bv | 1945-01-22 | 1945-03
+U 2543 | bv | 1945-02-09 | 1945-03
+U 2544 | bv | 1945-02-09 | 1945-03
+U 2545 | bv | 1945-02-22 | 1945-04
+U 2546 | bv | 1945-02-19 | 1945-03
+U 2548 | bv | 1945-03-09 | 1945-04
+U 2551 | bv | 1945-03-31 | 1945-04
+U 2552 | bv | 1945-03-31 | 1945-04
+U 3001 | weser | 1944-05-30 | 1944-07
+U 3002 | weser | 1944-07-09 | 1944-08
+U 3003 | weser | 1944-07-18 | 1944-08
+U 3004 | weser | 1944-07-26 | 1944-08
+U 3005 | weser | 1944-08-19 | 1944-09
+U 3006 | weser | 1944-08-25 | 1944-10
+U 3007 | weser | 1944-09-04 | 1944-10
+U 3008 | weser | 1944-09-14 | 1944-10
+U 3009 | weser | 1944-09-29 | 1944-11
+U 3010 | weser | 1944-10-10 | 1944-11
+U 3011 | weser | 1944-10-20 | 1944-12
+U 3012 | weser | 1944-10-18 | 1944-12
+U 3013 | weser | 1944-10-19 | 1944-11
+U 3014 | weser | 1944-10-25 | 1944-12
+U 3015 | weser | 1944-10-27 | 1944-12
+U 3016 | weser | 1944-11-02 | 1945-01
+U 3017 | weser | 1944-11-05 | 1945-01
+U 3018 | weser | 1944-11-09 | 1945-01
+U 3019 | weser | 1944-11-07 | 1944-12
+U 3020 | weser | 1944-11-16 | 1944-12
+U 3021 | weser | 1944-11-27 | 1945-01
+U 3022 | weser | 1944-11-30 | 1945-01
+U 3023 | weser | 1944-12-02 | 1945-01
+U 3024 | weser | 1944-12-06 | 1945-01
+U 3025 | weser | 1944-12-09 | 1945-01
+U 3026 | weser | 1944-12-14 | 1945-01
+U 3027 | weser | 1944-12-18 | 1945-01
+U 3028 | weser | 1944-12-22 | 1945-01
+U 3029 | weser | 1944-12-28 | 1945-02
+U 3030 | weser | 1944-12-31 | 1945-02
+U 3031 | weser | 1945-01-06 | 1945-02
+U 3032 | weser | 1945-01-10 | 1945-02
+U 3033 | weser | 1945-01-20 | 1945-02
+U 3034 | weser | 1945-01-21 | 1945-03
+U 3035 | weser | 1945-01-24 | 1945-03
+U 3037 | weser | 1945-01-31 | 1945-03
+U 3038 | weser | 1945-02-07 | 1945-03
+U 3039 | weser | 1945-02-14 | 1945-03
+U 3040 | weser | 1945-02-10 | 1945-03
+U 3041 | weser | 1945-02-13 | 1945-03
+U 3044 | weser | 1945-03-01 | 1945-03
+U 3501 | schd | 1944-04-19 | 1944-07
+U 3502 | schd | 1944-07-06 | 1944-08
+U 3503 | schd | 1944-07-27 | 1944-09
+U 3504 | schd | 1944-08-15 | 1944-09
+U 3505 | schd | 1944-08-25 | 1944-10
+U 3506 | schd | 1944-08-28 | 1944-10
+U 3507 | schd | 1944-09-16 | 1944-10
+U 3508 | schd | 1944-09-22 | 1944-11
+U 3509 | schd | 1944-09-27 | 1945-01
+U 3510 | schd | 1944-10-04 | 1944-11
+U 3511 | schd | 1944-10-11 | 1944-11
+U 3512 | schd | 1944-10-11 | 1944-11
+U 3513 | schd | 1944-10-21 | 1944-12
+U 3514 | schd | 1944-10-21 | 1944-12
+U 3515 | schd | 1944-11-04 | 1944-12
+U 3516 | schd | 1944-11-04 | 1944-12
+U 3517 | schd | 1944-11-11 | 1944-12
+U 3518 | schd | 1944-11-11 | 1944-12
+U 3519 | schd | 1944-11-23 | 1945-01
+U 3520 | schd | 1944-11-23 | 1945-01
+U 3521 | schd | 1944-12-03 | 1945-01
+U 3522 | schd | 1944-12-03 | 1945-01
+U 3523 | schd | 1944-12-14 | 1945-01
+U 3524 | schd | 1944-12-14 | 1945-01
+U 3525 | schd | 1944-12-23 | 1945-01
+U 3526 | schd | 1944-12-23 | 1945-03
+U 3527 | schd | 1945-01-10 | 1945-03
+U 3528 | schd | 1945-01-10 | 1945-03
+U 3529 | schd | 1945-01-26 | 1945-03
+U 3530 | schd | 1945-01-26 | 1945-03
+
+= submarine | uxxiii | Type XXIII submarine | U-Boot, Typ XXIII | 34.7 x 3.0 | 14 to 18 / 14 bis 18 | ub
+rig Diesel engines and electric motors, 9.7 knots on the surface, 12.5 under water; 234 / 258 t | Diesel- und Elektromotoren, 9,7 Knoten über Wasser, 12,5 getaucht; 234 / 258 t
+arms 2x53.3cm tt
+? The small electric boat for the coasts, with only two torpedoes. None of the boats that went on patrol was lost there. | Das kleine Elektroboot für die Küste mit nur zwei Torpedos. Keines der Boote auf Feindfahrt ging dort verloren.
+U 2321 | dwh |  | 1944-06
+U 2322 | dwh |  | 1944-07
+U 2323 | dwh |  | 1944-07
+U 2324 | dwh |  | 1944-07
+U 2325 | dwh |  | 1944-08
+U 2326 | dwh |  | 1944-08
+U 2327 | dwh |  | 1944-08
+U 2328 | dwh |  | 1944-08
+U 2329 | dwh |  | 1944-09
+U 2330 | dwh |  | 1944-09
+U 2331 | dwh |  | 1944-09
+U 2332 | gk |  | 1944-11
+U 2333 | gk |  | 1944-12
+U 2334 | dwh |  | 1944-09
+U 2335 | dwh |  | 1944-09
+U 2336 | dwh |  | 1944-09
+U 2337 | dwh |  | 1944-10
+U 2338 | dwh |  | 1944-10
+U 2339 | dwh |  | 1944-11
+U 2340 | dwh |  | 1944-10
+U 2341 | dwh |  | 1944-10
+U 2342 | dwh |  | 1944-11
+U 2343 | dwh |  | 1944-11
+U 2344 | dwh |  | 1944-11
+U 2345 | dwh |  | 1944-11
+U 2346 | dwh |  | 1944-11
+U 2347 | dwh |  | 1944-12
+U 2348 | dwh |  | 1944-12
+U 2349 | dwh |  | 1944-12
+U 2350 | dwh |  | 1944-12
+U 2351 | dwh |  | 1944-12
+U 2352 | dwh |  | 1945-01
+U 2353 | dwh |  | 1945-01
+U 2354 | dwh |  | 1945-01
+U 2355 | dwh |  | 1945-01
+U 2356 | dwh |  | 1945-01
+U 2357 | dwh |  | 1945-01
+U 2358 | dwh |  | 1945-01
+U 2359 | dwh |  | 1945-01
+U 2360 | dwh |  | 1945-01
+U 2361 | dwh |  | 1945-02
+U 2362 | dwh |  | 1945-02
+U 2363 | dwh |  | 1945-02
+U 2364 | dwh |  | 1945-02
+U 2365 | dwh |  | 1945-03
+U 2366 | dwh |  | 1945-03
+U 2367 | dwh |  | 1945-03
+U 2368 | dwh |  | 1945-04
+U 2369 | dwh |  | 1945-04
+U 2371 | dwh |  | 1945-04
+U 4701 | gk |  | 1945-01
+U 4702 | gk |  | 1945-01
+U 4703 | gk |  | 1945-01
+U 4704 | gk |  | 1945-03
+U 4705 | gk |  | 1945-02
+U 4706 | gk |  | 1945-02
+U 4707 | gk |  | 1945-02
+U 4709 | gk |  | 1945-03
+U 4710 | gk |  | 1945-05
+U 4711 | gk |  | 1945-03
+U 4712 | gk |  | 1945-04

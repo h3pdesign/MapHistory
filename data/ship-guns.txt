@@ -243,6 +243,8 @@ pennsylvania | Pennsylvania-class battleship | Schlachtschiff der Pennsylvania-K
 # Ships of the journeys
 egyptian | Seagoing ship of ancient Egypt | Seeschiff des alten Ägypten
 trader | Greek merchant sailing ship | Griechisches Handelsschiff
+corbita | Roman merchant sailing ship | Römisches Handelsschiff
+liburnian | Roman war galley with two banks of oars | Römische Kriegsgaleere mit zwei Ruderreihen
 phoenician | Phoenician ship with two banks of oars | Phönizisches Schiff mit zwei Ruderreihen
 trireme | Trireme, a Greek warship | Triere, ein griechisches Kriegsschiff
 sewn | Sewn merchant ship of the Indian Ocean | Genähtes Handelsschiff des Indischen Ozeans
