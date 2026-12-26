@@ -4,9 +4,12 @@
 const hw=(title,path)=>['History of War. '+title,`https://www.historyofwar.org/articles/${path}.html`]
 const zero=[hw('Mitsubishi A6M Zero','weapons_zero'),['World History Encyclopedia. Mitsubishi A6M Zero','https://www.worldhistory.org/Mitsubishi_A6M_Zero/']]
 const pearl='1941 Attack on Pearl Harbor',philippines='1944 Battle of the Philippine Sea',coral='1942 Battle of the Coral Sea',taranto='1940 Attack on Taranto'
+/** Types whose drawing shows another version: the Marauder one with longer wings, the late Zero the early one. */
+export const otherVersion=['b26','zero44']
 /** Drawings from which the fine models of src/navalPlaneForms.js are measured. A type with null has none that shows it from all sides. */
-const poster=(name,number,what='Recognition Poster')=>[`U.S. Navy, Naval Aviation Training Division. ${name}, ${what}`,'https://archive.org/details/ARP-'+number]
-export const drawings={sbd:poster('Douglas Dauntless','028'),tbf:poster('Grumman Avenger','024'),sb2c:poster('Curtiss Helldiver','023'),tbd:null}
+const poster=(name,number)=>[`U.S. Navy, Naval Aviation Training Division. ${name}, Recognition Poster`,'https://archive.org/details/ARP-'+number]
+export const drawings={sbd:poster('Douglas Dauntless','028'),tbf:poster('Grumman Avenger','024'),sb2c:poster('Curtiss Helldiver','023'),tbd:null,
+  f4f:poster('Grumman Wildcat','021'),f6f:poster('Grumman Hellcat','018'),zero:poster('Mitsubishi Zeke','101'),zero44:poster('Mitsubishi Zeke','101'),b26:poster('Martin Marauder','006')}
 export const navalFacts={
   f4f:{since:1941,crew:1,span:11.58,length:8.76,speed:512,range:2050,engine:['one Pratt & Whitney, 1,200 hp','ein Pratt & Whitney, 1.200 PS'],arms:['6 heavy machine guns','6 schwere Maschinengewehre'],built:['7,885 of all versions','7.885 aller Ausführungen'],battles:['midway'],
     text:['The F4F-4 was the standard fighter of the American carriers in 1942, at Midway and over Guadalcanal. Its folding wings let far more aircraft fit on a deck, but made it heavier and slower than the version before.','Die F4F-4 war 1942 der Standardjäger der amerikanischen Träger, bei Midway und über Guadalcanal. Mit ihren Klappflügeln fanden viel mehr Flugzeuge auf einem Deck Platz, doch sie war schwerer und langsamer als ihre Vorgängerin.'],
