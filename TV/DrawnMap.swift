@@ -108,6 +108,16 @@ final class DrawnMap {
     func stand(_ order:String) async->StandParts? {
         await withCheckedContinuation { done in engine.stand(order) { done.resume(returning:$0) } }
     }
+    /// The map of a World War, "ww1" or "ww2", on one of its days.
+    func war(_ war:String,at:Int,world:Bool,german:Bool,size:CGSize) async->CGImage? {
+        // The map has its labels in the sizes of a computer screen, so it is drawn smaller and denser.
+        let order="{\"war\":\"\(war)\",\"at\":\(at),\"frame\":\"\(world ? "world":"europe")\",\"german\":\(german),\"wide\":\(size.width/1.4),\"high\":\(size.height/1.4),\"dense\":2.8}"
+        for _ in 0..<5 {
+            if Task.isCancelled {return nil}
+            if let made=await withCheckedContinuation({ done in engine.war(order) { done.resume(returning:$0) } }) {return made}
+        }
+        return nil
+    }
     func moon(_ order:String) {engine.moon(order)}
     func moonAct(_ order:String) {engine.moonAct(order)}
     func moonRest() {engine.moonRest()}
