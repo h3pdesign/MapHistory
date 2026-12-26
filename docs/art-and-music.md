@@ -21,7 +21,7 @@ Under "At the easel" an artist paints one of the works, layer by layer, while th
 
 ### Studios and sources of the other paintings
 
-The studio pictures come from Wikimedia Commons and are changed. All are in the public domain or CC0, except the photographs of the portraits of Watteau and Constable (CC BY-SA 4.0). Thirty-nine painters have eight chapters each.
+The studio pictures come from Wikimedia Commons and are changed. All are in the public domain or CC0, except the photographs of the portraits of Watteau and Constable (CC BY-SA 4.0). All paintings but the Vermeer have eight chapters.
 
 | Painter | Studio picture | Sources of the text, besides Encyclopedia.com |
 | --- | --- | --- |
@@ -40,7 +40,9 @@ The studio pictures come from Wikimedia Commons and are changed. All are in the 
 | Vigée Le Brun | Self-portrait, 1790, Uffizi | Fashion History Timeline (FIT), Metropolitan Museum |
 | Ingres | Ingres as a Young Man | Fondation Napoléon |
 | Goya | Self-portrait in the Studio | Museo del Prado |
-| Friedrich | Kersting, Friedrich in his Studio, 1811 | National Gallery, Staatliche Museen zu Berlin, Hamburger Kunsthalle |
+| Friedrich, Wanderer | Kersting, Friedrich in his Studio, 1811 | National Gallery, Staatliche Museen zu Berlin, Hamburger Kunsthalle |
+| Friedrich, Monk by the Sea | Self-portrait in chalk, 1800, Statens Museum for Kunst | Staatliche Museen zu Berlin (restoration 2013 to 2016, room texts 2024) |
+| Friedrich, Chalk Cliffs | Kersting, Friedrich in his Studio, 1811 | Kunst Museum Winterthur, German History in Documents, The History of Art, The Eclectic Light Company |
 | Courbet | The Painter's Studio, cropped | Fondation Napoléon |
 | Bonheur | Georges Achille-Fould, Rosa Bonheur in her studio, 1893 | Metropolitan Museum, National Gallery, Royal Collection Trust |
 | Ivanov | The Studio of Alexander Ivanov in Rome, 1830s | UCL Discovery (Davidson), Arthive, The Moscow Times |
