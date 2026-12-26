@@ -128,6 +128,12 @@ export function createZeppelins(leave){
   const top=text=>button('zepAll',()=>back(),icon(ArrowLeft),text),source=x=>make('p','zepSource',t('Source: ','Quelle: '),outward(x.src[0],x.src[1]))
   const life=x=>[make('h3','',t('Life story','Lebenslauf')),make('ul','zepLife',...x.life.map(([d,en,de])=>make('li','',make('b','',brief(d)),make('span','',t(en,de)))))]
   const link=(x,sign,extra)=>make('li','',button('',()=>show(x),icon(sign),make('span','',of(x.n)),extra&&make('small','',extra)))
+  /** How the ship was held at her stops, each place once. */
+  function moorings(x){
+    const seen=new Map()
+    for(const s of x.way)if(s[7]?.t)seen.set(s[2]+s[7].t[0],[of(s.slice(2,4)),of(s[7].t)])
+    return seen.size?[make('h3','',t('How she was held','So wurde sie gehalten')),...[...seen.values()].map(([name,text])=>{const p=make('p');p.append(make('strong','',name+'. '),text);return p})]:[]
+  }
   function story(x){
     if(x.way){
       const ship=shipOf(x),first=x.way.find(s=>s.length>4),last=x.way.findLast(s=>s.length>4)
@@ -135,7 +141,7 @@ export function createZeppelins(leave){
         make('div','zepActions',button('main',()=>fly(x),icon(Play),t('Follow the flight','Mitfliegen')),journeys[x.id]&&button('',()=>openLink('#'+journeys[x.id]),icon(Globe),t('As an expedition','Als Expedition'))),
         picture(photo(x)||model3(x.ship),t(`Picture of ${x.n[0]}`,`Bild zu ${x.n[1]}`),x.pic?.[1]),make('p','',of(x.p)),
         facts([[t('Start','Start'),`${t(first[2],first[3])}, ${moment(first[4])}`],[t('End','Ende'),`${t(last[2],last[3])}, ${moment(last[4])}`],[t('Distance','Strecke'),t('about ','etwa ')+number(x.km)+' km']]),
-        make('h3','',t('The ship','Das Schiff')),make('ul','zepLinks',link(ship,Plane,number(ship.size[0],1)+' m')),source(x),steps(x))
+        make('h3','',t('The ship','Das Schiff')),make('ul','zepLinks',link(ship,Plane,number(ship.size[0],1)+' m')),...moorings(x),source(x),steps(x))
     }
     if(x.size){
       const [long,wide,gas]=x.size,flights=data.flights.filter(f=>f.ship===x.id),bar=(text,m)=>{const s=make('span');s.style.width=m/245*100+'%';return [make('em','',`${text}, ${number(m,1)} m`),s]}

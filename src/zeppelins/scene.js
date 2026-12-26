@@ -2,21 +2,21 @@ import * as T from 'three'
 import {Line2} from 'three/addons/lines/Line2.js'
 import {LineGeometry} from 'three/addons/lines/LineGeometry.js'
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js'
-import {buildAirship} from '../airships.js'
+import {airships,buildAirship} from '../airships.js'
 import {createGround} from './ground.js'
-import {R,apart,place,plan,sunAt,unit} from './flight.js'
+import {buildBerth,rests} from './berths.js'
+import {createFire,pose} from './fire.js'
+import {CALM,R,apart,place,plan,sunAt,unit} from './flight.js'
 import {above,read,soften,unwound} from '../steady.js'
 
 // The flyovers: an airship, drawn many times too large, follows its way over the relief of the Earth. Space moves with
 // the point in the middle of the view, see src/zeppelins/ground.js. Paths and ship hang in a group that carries the whole globe.
 const V=T.Vector3,{clamp,lerp,smoothstep}=T.MathUtils,rad=Math.PI/180,LONG=.36
-// How fast a flight goes by at the usual pace. Below 1 it leaves more time to look around.
-const CALM=.75
 export const colours={early:'#ffd24a',airline:'#7fd6a4',war:'#ff7f6b',ocean:'#8cc8ff',today:'#d9b8ff'}
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a))
 
 // The Apple TV app has a renderer, a ground and ships of its own, see src/tv/zeppelins.js.
-export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>'en',still=false,renderer:given,makeGround=createGround,build=buildAirship}={}){
+export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>'en',still=false,renderer:given,makeGround=createGround,build=buildAirship,dress=m=>m}={}){
   const fine=!matchMedia('(max-width:900px),(pointer:coarse)').matches,renderer=given||new T.WebGLRenderer({antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:still}),canvas=renderer.domElement
   const paper=Object.assign(document.createElement('canvas'),{className:'zepLabels'}),pen=paper.getContext('2d')
   paper.setAttribute('aria-hidden','true');canvas.tabIndex=0;host.append(canvas,paper)
@@ -82,8 +82,13 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
   const soft=(v,most)=>most*Math.tanh(v/most)
   /** Height of the ship in kilometres: over the smoothed ground, low at the start and the end. */
   function height(p,t){
-    const q=course(p),lift=Math.min(smoothstep(t,900,5200),1-smoothstep(t,p.total-4200,p.total-300))
-    return read(q.low,t/q.step)+p.reach(t)*(.045+.13*lift)
+    const q=course(p),[long,thick]=airships[p.f.ship].hull,first=p.berths[0],last=p.berths.at(-1)
+    let lift=1,rest=.045
+    if(first?.from!==0)lift=smoothstep(t,900,5200)
+    if(last?.to!==Infinity)lift=Math.min(lift,1-smoothstep(t,p.total-4200,p.total-300))
+    // Down to where she is held, and up again
+    for(const b of p.berths){const k=t<b.from?1-smoothstep(t,b.from-4800,b.from-200):b.to<Infinity?smoothstep(t,b.to-1200,b.to+3800):0;if(k<lift){lift=k;rest=LONG*rests(b,thick)/long}}
+    return read(q.low,t/q.step)+p.reach(t)*lerp(rest,.175,lift)
   }
   function lay(f){
     if(way?.f===f)return
@@ -93,15 +98,33 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
     const p=planOf(f),points=[],heights=[]
     let h=0,was=0
     // Where the ship only rises or sinks the line would stand upright.
-    for(let i=0;i<=PARTS;i++){const t=i/PARTS*p.total,s=p.along(t);if(s-was>p.reach(t)*.0025)h=height(p,t);was=s;heights.push(h);points.push(p.at(s))}
+    for(let i=0;i<=PARTS;i++){const t=i/PARTS*p.total,s=p.along(t);if(s-was>Math.min(p.reach(t)*.0025,p.long*.0006))h=height(p,t);was=s;heights.push(h);points.push(p.at(s))}
     const first=heights.find(Boolean),line=points.flatMap((at,i)=>at.map(v=>v*(R+(heights[i]||=first))))
     // The last piece reaches to the ship: a line of length 1 that its matrix stretches.
     way={f,points,heights,whole:strip(line,'#ffffff',1.6,.55),flown:strip(line,f.colour,3.4),tip:strip([0,0,0,1,0,0],f.colour,3.4)}
     way.tip.matrixAutoUpdate=false
     globe.add(way.whole,way.flown,way.tip)
   }
+  /* What holds the ship at her stops, and the fire at the end of the Hindenburg */
+  let berths=[],fire=null
+  function moor(f){
+    for(const b of berths)drop(b.mesh)
+    fire?.dispose();fire=null;berths=[]
+    if(!f)return
+    const p=planOf(f),[long,thick]=airships[f.ship].hull
+    berths=p.berths.filter(b=>b.k!=='water').map(b=>{
+      const t=b.from||0,at=p.at(b.s),[E,U1,Z]=frame(at),a=bearing(p,t,'ship'),nose=E.multiplyScalar(Math.sin(a)).addScaledVector(Z,-Math.cos(a)),k=p.reach(t)*LONG/long,mesh=dress(buildBerth(b,long,thick,b.from>0))
+      mesh.matrixAutoUpdate=false
+      mesh.matrix.makeBasis(nose,U1,new V().crossVectors(nose,U1)).scale(new V().setScalar(k)).setPosition(U1.clone().multiplyScalar(R+read(course(p).low,t/course(p).step)).addScaledVector(nose,k*long/2))
+      globe.add(mesh);return {...b,mesh}
+    })
+    if(p.fire!==null){fire=createFire(ship,fine);dress(fire.bones);scene.add(fire.air)}
+  }
+  /** From 0 in the air to 1 where the ship is held. */
+  const held=(p,t,mast)=>p.berths.reduce((most,b)=>mast&&b.k!=='low'&&b.k!=='guyed'?most:Math.max(most,Math.min(b.from?smoothstep(t,b.from-5000,b.from-200):1,b.to<Infinity?1-smoothstep(t,b.to-1500,b.to+4500):1)),0)
   function board(id){
     if(shipId===id)return
+    moor(null)
     if(ship){ship.dispose();ship.group.removeFromParent()}
     ship=id?build(id,fine):null;shipId=id
     if(ship){ship.group.matrixAutoUpdate=false;ship.group.traverse(o=>{o.castShadow=o.receiveShadow=false});globe.add(ship.group)}
@@ -123,9 +146,11 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
   function wanted(){
     if(mode==='flight'&&playing){
       const {p,t}=playing,s=p.along(t),reach=p.reach(t),c=p.at(s),h=height(p,t),b=bearing(p,t,'eye')
-      if(view==='cabin')return {c,h:h-reach*LONG*.05,yaw:b,pitch:.2,d:reach*.012,cabin:true,reach}
+      // Nobody looks at the fire from inside
+      const near=held(p,t),mast=held(p,t,true),last=p.fire===null?0:smoothstep(t,p.fire-9000,p.fire-1000)
+      if(view==='cabin'&&!last)return {c,h:h-reach*LONG*.05,yaw:b,pitch:.2,d:reach*.012,cabin:true,reach}
       if(view==='map')return {...fit(playing.f),reach}
-      const [yaw,pitch,far]=looks[view],narrow=Math.max(1,1.25/(W/H))
+      const [yaw,pitch,far]=(look=>view==='follow'||view==='cabin'?look.map((v,i)=>lerp(lerp(lerp(v,[-58,13,1.02][i],near),[-72,10,.52][i],mast),[-104,7,1.02][i],last)):look)(looks[view]||looks.follow),narrow=Math.max(1,1.25/(W/H))
       return {c,h:h*.86,yaw:b+yaw*rad,pitch:pitch*rad,d:reach*far*Math.sqrt(narrow),reach}
     }
     if(mode==='route'&&chosen)return fit(chosen)
@@ -164,6 +189,8 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
     let up=.72,round=3.5,day=1
     if(p&&space<1){const clock=p.clock(playing.t);if(clock!==null){const [a,b]=sunAt(clock,place(c)[1]);day=smoothstep(a,-.2,.03);up=Math.max(a,.09);round=b;if(day<.5){up=.6;round=b+Math.PI}}}
     day=lerp(day,1,space);up=lerp(up,.95,space)
+    // The evening of 6 May 1937, a quarter past seven
+    if(p&&p.fire!==null){const late=smoothstep(playing.t,p.fire-30000,p.fire-8000)*(1-space);up=lerp(up,.13,late);round=lerp(round,4.6,late);day=lerp(day,1,late)}
     const sun=U.sun.value.set(Math.cos(up)*Math.sin(round),Math.sin(up),-Math.cos(up)*Math.cos(round))
     U.day.value=day
     const dusk=day*(1-smoothstep(up,.1,.5))
@@ -187,17 +214,26 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
       let size=reach*LONG
       if(view==='map')size=Math.max(size,d*.045)
       const {ship:turns,step}=course(p),bank=soft((read(turns,(t+300)/step)-read(turns,(t-300)/step))*.52,.16);top.applyAxisAngle(nose,bank);side.applyAxisAngle(nose,bank)
-      ship.group.matrix.makeBasis(nose,top,side).scale(new V().setScalar(size/ship.length)).setPosition(U1.clone().multiplyScalar(R+h));ship.group.matrixWorldNeedsUpdate=true
+      ship.group.matrix.makeBasis(nose,top,side).scale(new V().setScalar(size/ship.length)).setPosition(U1.clone().multiplyScalar(R+h))
+      let sunk=null
+      if(fire){
+        const s=(t-p.fire)/1000/CALM,k=size/ship.length,low=read(course(p).low,t/course(p).step),flat=new T.Matrix4().makeBasis(fwd,U1,new V().crossVectors(fwd,U1)).scale(new V().setScalar(k)).setPosition(U1.clone().multiplyScalar(R+low))
+        if(s>0){const q=pose(s);sunk=q.high*k;ship.group.matrix.copy(flat).multiply(new T.Matrix4().makeTranslation(0,q.high*lerp(1,.55,smoothstep(s,31,40)),0)).multiply(new T.Matrix4().makeRotationZ(q.pitch)).multiply(new T.Matrix4().makeRotationX(q.roll))}
+        fire.settle(s);fire.show(s,flat.premultiply(globe.matrix),k,camera.quaternion)
+      }
+      ship.group.matrixWorldNeedsUpdate=true
       ship.group.visible=!w.cabin
-      const alt=h-ground.height(at),x=new V(...at).multiplyScalar(R).applyMatrix4(globe.matrix),off=Math.min(1.1,1/Math.tan(up))*alt
+      const alt=sunk??h-ground.height(at),x=new V(...at).multiplyScalar(R).applyMatrix4(globe.matrix),off=Math.min(1.1,1/Math.tan(up))*alt
       const lh=wrap(b);U.ship.value.set(x.x-Math.sin(round)*off,x.z+Math.cos(round)*off,Math.sin(lh),-Math.cos(lh))
       U.shipSize.value.set(size/2,size/2*(ship.box.max.y*2/ship.length))
     }else if(ship)ship.group.visible=false
+    if(fire&&!p)fire.air.visible=false
+    for(const b of berths)b.mesh.visible=!!p&&view!=='map'&&Math.abs(p.along(playing.t)-b.s)<1200&&playing.t>=b.from-20000&&playing.t<=b.to+20000
     // Lines
     all.visible=mode==='all'
     for(const l of all.children)l.material.linewidth=over===l.userData.f?4.5:2.4,l.material.opacity=over&&over!==l.userData.f?.4:.9
     if(way){
-      way.whole.visible=mode!=='all'&&(show.line||mode==='route')&&!w.cabin;way.flown.visible=way.whole.visible
+      way.whole.visible=mode!=='all'&&(show.line||mode==='route')&&!w.cabin&&!(p&&p.fire!==null&&mode!=='route'&&view!=='map'&&playing.t>p.fire-6000);way.flown.visible=way.whole.visible
       const i=mode==='route'||!p?PARTS:Math.max(0,Math.floor(playing.t/p.total*PARTS))
       way.flown.geometry.instanceCount=i;way.tip.visible=way.whole.visible&&i<PARTS
       if(way.tip.visible){
@@ -334,7 +370,7 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
     play(f,at=0,going=true){
       const p=planOf(f),first=mode!=='flight'||playing?.f!==f
       playing={f,p,t:clamp(at,0,p.total),going,pace:playing?.pace||1,speed:0}
-      mode='flight';chosen=f;board(f.ship);lay(f);move(first?1700:0);changed(playing)
+      mode='flight';chosen=f;board(f.ship);lay(f);if(first||!berths.length)moor(f);move(first?1700:0);changed(playing)
     },
     pause(off=!!playing?.going){if(!playing)return;if(!off&&playing.t>=playing.p.total)playing.t=0;playing.going=!off;changed(playing);redraw()},
     seek(t){if(!playing)return;playing.t=clamp(t,0,playing.p.total);if(!playing.going)playing.speed=0;floor=null;changed(playing);redraw()},

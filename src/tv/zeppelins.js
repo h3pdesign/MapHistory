@@ -107,6 +107,13 @@ function build(id,fine){
   return {...made,group,props,dispose(){for(const m of parts)m.geometry.dispose();native.unprint(number)}}
 }
 
+/** Masts, sheds and the burnt frame stand in the light of the Earth too. */
+function dress(mesh){
+  const g=mesh.geometry
+  g.setAttribute('uv',new T.Float32BufferAttribute(new Float32Array(g.attributes.position.count*2),2));mesh.userData.kind=kinds.COAT
+  return mesh
+}
+
 let scene=null,opening,still=false,german=false,data,frame=null
 const browser=browserOf(()=>still),host=Object.assign(document.createElement('div'),{rooted:true,offsetParent:{}})
 /** Opens the scene, or takes a new size or language. */
@@ -123,7 +130,7 @@ export async function zeppelins(text){
     data=await (await fetch('./zeppelins/zeppelins.json')).json()
     const surface=writer(()=>numbers(frame)),draw=surface.render
     surface.render=(s,camera)=>{frame=s;draw(s,camera)}
-    const made=await createScene(host,{language:()=>german?'de':'en',renderer:surface,makeGround,build})
+    const made=await createScene(host,{language:()=>german?'de':'en',renderer:surface,makeGround,build,dress})
     made.setFlights(data.flights,f=>data.ships.find(s=>s.id===f.ship).g)
     scene=made
     scene.surface=surface

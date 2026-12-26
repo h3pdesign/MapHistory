@@ -149,7 +149,7 @@ const openers={
     // Years before Christ have a minus, as in -44--31.
     if(query(link).has('years'))return atlas.openYears(area,...query(link).get('years').match(/^(-?\d+)-(-?\d+)$/)?.slice(1).map(Number)||[],query(link).get('at'))
     if(area){
-      $('historySearch').value=words||''
+      atlas.find(words||'')
       pick('historyArea',area)
     }
     if(chart){
