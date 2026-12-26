@@ -35,8 +35,8 @@ export const riband=[
 ]
 const flags={B:['British','britisch'],G:['German','deutsch'],F:['French','französisch'],I:['Italian','italienisch'],A:['American','amerikanisch']}
 const map=islandMap({file:'liners/map',groups,periods,places,wide:60,mended:false,alone:true,routes:'liners',note:count=>[
-  `${count} places. The card of a place leads to its ships in the ships register. Courses at sea are approximate, and so are some of the places where ships sank, as their cards say.`,
-  `${count} Orte. Die Karte eines Ortes führt zu seinen Schiffen im Schiffsregister. Die Kurse auf See sind ungefähr, ebenso manche Untergangsorte, wie ihre Karten sagen.`]})
+  `${count} places. The card of a place leads to its ships in the register of models. Courses at sea are approximate, and so are some of the places where ships sank, as their cards say.`,
+  `${count} Orte. Die Karte eines Ortes führt zu seinen Schiffen im Modellregister. Die Kurse auf See sind ungefähr, ebenso manche Untergangsorte, wie ihre Karten sagen.`]})
 export const linersMap=draw=>{
   const own=map(draw)
   return {...own,
