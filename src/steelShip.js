@@ -8,15 +8,16 @@ import {kriegsmarine,kriegsmarineGuns} from './kriegsmarineClasses.js'
 import {germanTurrets} from './panzerschiffe.js'
 import {japaneseTurrets} from './yamato.js'
 import {hipperTurrets,hipperGuns} from './hipper.js'
+import {usTurrets,usGuns} from './iowa.js'
 import {isPlane,buildPlane,planeLength,enlarged} from './aircraft.js'
 
 // Steel warships, built from the lists in steelClasses.js. The bow points to +x, starboard is +z, the water lies at y 0.
-const rad=Math.PI/180,steel={...modern,...ironclads,...pacific,...atlantic,...kriegsmarine},gunTypes={...modernGuns,...ironGuns,...pacificGuns,...atlanticGuns,...kriegsmarineGuns,...hipperGuns}
+const rad=Math.PI/180,steel={...modern,...ironclads,...pacific,...atlantic,...kriegsmarine},gunTypes={...modernGuns,...ironGuns,...pacificGuns,...atlanticGuns,...kriegsmarineGuns,...hipperGuns,...usGuns}
 const smooth=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)}
 const mix=(a,b,k)=>a+(b-a)*k
 const along=(list,f)=>{const i=Math.max(1,list.findIndex(p=>p[0]>=f)),[a,u]=list[i-1],[b,v]=list[i];return mix(u,v,Math.max(0,Math.min(1,(f-a)/(b-a))))}
 export const isSteel=kind=>kind in steel
-const turretForms={...germanTurrets,...japaneseTurrets,...hipperTurrets}
+const turretForms={...germanTurrets,...japaneseTurrets,...hipperTurrets,...usTurrets}
 /** Every mounting that trains: x, height, z, bearing and type. Guns of a battery stand in both sides. */
 function mounts(c){
   if(c.mounts)return c.mounts
@@ -88,11 +89,11 @@ function build(c,detail){
   const ring=(x,z,a,b,n)=>Array.from({length:n},(_,i)=>[x+a*Math.cos(i/n*2*Math.PI),z+b*Math.sin(i/n*2*Math.PI)])
   const round=[8,14,24][detail]
   // An upright tube with smooth sides: half length a, half width b.
-  function tube(x,z,a,b,y0,y1,{lid=true,taper=1,n=round,lean=0}={}){
+  function tube(x,z,a,b,y0,y1,{lid=true,taper=1,n=round,lean=0,slope=0}={}){
     const first=pos.length/3
-    for(let i=0;i<=n;i++){const w=i/n*2*Math.PI,s=Math.cos(w),t=Math.sin(w),q=unit([s*b,0,t*a]);vertex([x+a*s,y0,z+b*t],q,[w*a,0]);vertex([x+a*s*taper+lean,y1,z+b*t*taper],q,[w*a,y1-y0])}
+    for(let i=0;i<=n;i++){const w=i/n*2*Math.PI,s=Math.cos(w),t=Math.sin(w),q=unit([s*b,0,t*a]);vertex([x+a*s,y0,z+b*t],q,[w*a,0]);vertex([x+a*s*taper+lean,y1+slope*s,z+b*t*taper],q,[w*a,y1-y0])}
     for(let i=0;i<n;i++){const k=first+i*2;index.push(k,k+1,k+2,k+1,k+3,k+2)}
-    if(lid)face(ring(x+lean,z,a*taper,b*taper,n).map(([u,v])=>[u,y1,v]),null,[0,1,0])
+    if(lid)face(ring(x+lean,z,a*taper,b*taper,n).map(([u,v],i)=>[u,y1+slope*Math.cos(i/n*2*Math.PI),v]),null,[0,1,0])
   }
   function spar(a,b,r0,r1=r0,sides=[3,5,8][detail]){
     const axis=unit(sub(b,a)),s=unit(cross(axis,Math.abs(axis[1])>.9?[1,0,0]:[0,1,0])),t=cross(axis,s),first=pos.length/3
@@ -142,7 +143,8 @@ function build(c,detail){
       for(const z of [1.5,-1.5])if(!c.small){tube(X(.085),z,.75,.75,deckAt(.085),deckAt(.085)+1,{n:10});spar([X(.082),deckAt(.082)+.2,z],[X(.02),deckAt(.02)+.2,z*.55],.16)}
       for(const side of [1,-1]){const p=point(.028,top(.028)-1.8,side);spar(p,[p[0]-2.6,p[1]-1.2,p[2]+side*.5],.24);spar([p[0]-2.9,p[1]-.3,p[2]+side*.5],[p[0]-2,p[1]-2,p[2]+side*.35],.2)}
     })
-    if(!c.small)for(const side of [1,-1])face([[X(.135),deckAt(.135),side*half(.135,8)*.92],[X(.118),deckAt(.118),0],[X(.118),deckAt(.118)+.9,0],[X(.135),deckAt(.135)+.9,side*half(.135,8)*.92]],null,[1,0,0])
+    const [tip,end]=c.breakwater||[.118,.135]
+    if(!c.small)for(const side of [1,-1])face([[X(end),deckAt(end),side*half(end,8)*.92],[X(tip),deckAt(tip),0],[X(tip),deckAt(tip)+.9,0],[X(end),deckAt(end)+.9,side*half(end,8)*.92]],null,[1,0,0])
     using({colour:[.3,.29,.26]},()=>{for(const f of [.1,.15,.89,.925])if(!c.small)box(X(f),deckAt(f),0,1.8,.4,1.4)})
   }
   // Guard rails and boat booms with the rolled torpedo nets
@@ -250,6 +252,11 @@ function build(c,detail){
       for(const s of [1,-1])spar([x+rake+s*(l/2+.35),casing,0],[x+s*(l/2+.35),high+(c.german?-1:1.2),0],.2)
       if(detail>1){if(!rake)for(const y of [.35,.7])tube(x,0,l/2+.09,w/2+.09,mix(casing,high,y),mix(casing,high,y)+.2,{lid:false,n:round+4});if(!c.flight)for(const s of [1,-1])for(const z of [1,-1])line([x+s*l*.35,high-2.4,z*w*.45],[x+s*(l*.5+3),top(f)+.3,z*(w*.5+4)])}
     }
+  }
+  // Caps with a slanting mouth: place, half length, half breadth, foot, middle of the mouth, how much its fore edge stands above that
+  for(const [f,a,b,y0,y1,slope] of c.caps||[]){
+    tube(X(f),0,a,b,y0,y0+1.1,{lid:false});tube(X(f),0,a,b,y0+1.1,y1,{lid:false,taper:.8,lean:-.3,slope})
+    using({colour:dark},()=>{tube(X(f)-.3,0,a*.8,b*.8,y1-.1,y1+.25,{lid:false,slope});tube(X(f)-.3,0,a*.76,b*.76,y1-.5,y1+.1,{slope})})
   }
   pen={...pen,over:c.island||0,colour:paint.grey}
   // Ventilators between the funnels
