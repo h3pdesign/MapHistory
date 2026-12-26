@@ -47,3 +47,16 @@ test('every ship names her type in both languages, and guns can be read',()=>{
   assert.deepEqual(ships['victory-1795'].type,['First-rate ship of the line, 100 guns','Linienschiff ersten Ranges, 100 Kanonen'])
   assert.equal(ships.bismarck.type[0],'Bismarck-class battleship')
 })
+
+test('the dated history is in order, in both languages and names its sources',()=>{
+  const {ships:past,sources:books}=read('history.json')
+  for(const [id,rows] of Object.entries(past)){
+    assert.ok(ships[id]&&rows.length,id)
+    for(const [date,en,de,book] of rows){
+      assert.match(date,/^\d{4}(-\d\d){0,2}(\.\.\d{4}(-\d\d){0,2})?$/,id)
+      assert.ok(en&&de&&/^https:/.test(books[book]?.[1]),`${id} ${date}`)
+    }
+    assert.deepEqual(rows.map(r=>r[0].slice(0,4)),rows.map(r=>r[0].slice(0,4)).sort(),id)
+  }
+  assert.ok(past['victory-1795'].some(r=>r[0]==='1805-10-21'))
+})
