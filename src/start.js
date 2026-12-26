@@ -19,6 +19,7 @@ import {startScience} from './startScience.js'
 import {startFlights} from './startFlights.js'
 import {linerPicture,startLiners} from './startLiners.js'
 import {startAviation} from './startAviation.js'
+import {startRegister} from './startRegister.js'
 import {startShipDetails} from './startShipDetails.js'
 import {ring} from './raidsScale.js'
 import {startLineages} from './startLineages.js'
@@ -71,9 +72,6 @@ const sections=()=>[
   {id:'genealogy',row:'archive',name:t('Rulers and family trees','Herrscher und Stammbäume'),
     text:t('Who ruled Europe from 324 to today, with parents, marriages and children.','Wer Europa von 324 bis heute regierte, mit Eltern, Ehen und Kindern.'),
     rows:[['england','England'],['france','France','Frankreich'],['empire','Empire and Germany','Reich und Deutschland'],['russia','Russia','Russland']].map(([id,en,de=en])=>[t(en,de),'?throne='+id])},
-  {id:'ships',row:'archive',name:t('Ships register','Schiffsregister'),
-    text:t('Ships of the voyages and sea battles and famous liners as coloured models to turn, with their stories.','Schiffe der Reisen und Seeschlachten und berühmte Liner als farbige Modelle zum Drehen, mit ihren Geschichten.'),
-    rows:[[t('Cook’s Resolution in detail','Cooks Resolution im Detail'),'?special=resolution'],[t('All models of the atlas','Alle Modelle des Atlas'),links.models],[t('Ocean liners','Ozeanliner'),'?type=liner'],[t('Ships of discovery','Schiffe der Entdecker'),'?period=discovery&stories']]},
   {id:'enlightenment',row:'archive',name:t('The Enlightenment','Die Aufklärung'),
     text:t('Kant, Lessing, Voltaire and 76 others: where they lived, met and quarrelled.','Kant, Lessing, Voltaire und 76 andere: wo sie lebten, sich trafen und stritten.'),
     rows:[['1740-1758','Voltaire and the king','Voltaire und der König'],['1751-1772','Encyclopédie and salons','Encyclopédie und Salons'],['1770-1783','Reform and revolt','Reform und Aufstand'],['1784-1804','What is Enlightenment?','Was ist Aufklärung?']].map(([years,en,de])=>[t(en,de),links.enlightenment+'&years='+years])},
@@ -196,6 +194,11 @@ export function createStart(go){
         <p>${t('From the first gliding flights to armchairs over the ocean in 1939: 31 aircraft as models to turn, 35 makers and airlines, and their lines on the map.','Von den ersten Gleitflügen bis zum Lehnsessel über dem Ozean 1939: 31 Flugzeuge als Modelle zum Drehen, 35 Hersteller und Fluglinien und ihre Linien auf der Karte.')}</p>
         <a class="all" href="${links.aviation}">${t('Open the map','Karte öffnen')}</a><nav aria-label="${t('More on early aviation','Mehr zur frühen Luftfahrt')}"><a href="${plane('aircraft')}">${t('All aircraft','Alle Flugzeuge')}</a><a href="${plane('airlines')}">${t('Airlines','Fluglinien')}</a><a href="${plane('makers')}">${t('Makers','Hersteller')}</a><a href="${links.history}?event=${encodeURIComponent('1914 The first airline with aeroplanes')}">${t('The first airline','Die erste Fluglinie')}</a></nav></div>
       <ul aria-label="${t('Aircraft','Flugzeuge')}">${startAviation.map(([id,en,de,year])=>`<li><a href="${plane(id)}"><img src="./aviation/planes/${id}.webp" alt="" loading="lazy"><strong>${t(en,de)}</strong><small>${year}</small></a></li>`).join('')}</ul></section>`
+    const register=`<section class="feature register"><a class="cover" href="${links.ships}">${picture('register')}<span>${t('From the Spartan phalanx to the tank','Von der Phalanx Spartas bis zum Panzer')}</span></a>
+      <div class="about">${title({name:t('Ships, vehicles and armies','Schiffe, Fahrzeuge und Armeen'),to:links.ships})}
+        <p>${t('Thousands of ships, 30 tanks, 15 guns of the Napoleonic Wars and 62 units of soldiers, each a model to turn, with facts and sources.','Tausende Schiffe, 30 Panzer, 15 Geschütze der Napoleonischen Kriege und 62 Einheiten von Soldaten, alle als Modelle zum Drehen, mit Fakten und Quellen.')}</p>
+        <a class="all" href="${links.ships}">${t('Open the register','Register öffnen')}</a><nav aria-label="${t('Parts of the register','Teile des Registers')}">${[['?part=ships','Ships','Schiffe'],['?type=tank','Tanks','Panzer'],['?type=cannon','Cannons','Kanonen'],['?type=greek','Greeks','Griechen'],['?type=roman','Romans','Römer'],['?part=units','All soldiers','Alle Soldaten']].map(([to,en,de])=>`<a href="${links.ships}${to}">${t(en,de)}</a>`).join('')}<a href="${links.models}">${t('All models of the atlas','Alle Modelle des Atlas')}</a></nav></div>
+      <ul aria-label="${t('Models','Modelle')}">${startRegister.map(([id,image,name,years])=>`<li><a href="${links.ships}?ship=${id}"><img src="./${image}.webp" alt="" loading="lazy"><strong>${t(name[0],name[1]||name[0])}</strong><small>${years[1]?spanText(years):year(years[0])}</small></a></li>`).join('')}</ul></section>`
     const drawn=id=>links.ships+'?special='+id
     const shipDetails=`<section class="feature shipDetails"><a class="cover" href="${drawn('resolution')}"><img src="./ships/resolution/feature.webp" alt="" loading="lazy"><span>${t('Cook’s Resolution, drawn after the plans of 1771','Cooks Resolution, gezeichnet nach den Plänen von 1771')}</span></a>
       <div class="about">${title({name:t('Famous ships in full detail','Berühmte Schiffe in allen Einzelheiten'),to:links.ships})}
@@ -248,7 +251,7 @@ export function createStart(go){
       <ol>${people.map(([key,en,de,when,wann])=>`<li><a href="${to(key)}"><img src="./lineages/${file}/${key}-s.webp" alt="" loading="lazy"><strong>${t(en,de||en)}</strong><small>${t(when,wann||when)}</small></a></li>`).join('')}</ol></section>`
     }).join('')
     const [first,...others]=all.filter(s=>s.tabs).map(wide)
-    q('.sectionCards').innerHTML=first+'<section class="studio"></section>'+engines+cities3d+others[0]+moon+flyovers+aviation+shipDetails+liners+historians+ruled+monks+science+civilisations+worldwars+raids+others.slice(1).join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
+    q('.sectionCards').innerHTML=first+'<section class="studio"></section>'+engines+cities3d+others[0]+moon+flyovers+aviation+register+shipDetails+liners+historians+ruled+monks+science+civilisations+worldwars+raids+others.slice(1).join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
       .map(row=>`<div class="cards ${row[0].row}${row.length<3?' flat':row.length===4?' four':''}">${row.map(card).join('')}</div>`).join('')
     q('.studio').replaceWith(painters.el)
     painters.render()

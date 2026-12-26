@@ -64,7 +64,7 @@ test('the liners on the start page are in the ships register, with a picture',as
 
 test('the aircraft on the start page are in the overview, with a picture',async()=>{
   for(const [id,en,de,year] of startAviation){
-    assert.ok(craftOf(id)?.since===year&&en&&de,id)
+    assert.ok(craftOf(id)?.year===year&&en&&de,id)
     await stat(new URL('../public/aviation/planes/'+id+'.webp',import.meta.url))
   }
 })

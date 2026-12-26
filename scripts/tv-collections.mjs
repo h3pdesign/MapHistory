@@ -273,15 +273,17 @@ let shipNames
     hourly=year=>{const words=new RegExp(voyages.find(v=>v.year===year)?.words||'^$');return rows.findIndex(r=>r[0]===year&&words.test(r[9]))+1},number=(n,de)=>n.toLocaleString(de?'de':'en'),metres=(n,de)=>number(Math.round(n*10)/10,de),pair=v=>v||undefined
   await mkdir(out+'/ships',{recursive:true})
   for(const file of await readdir('public/ships/models'))await copy('ships/models/'+file,'ships/'+file)
+  const used=new Set((await load('public/ships/index.json')).flatMap(s=>[s.k,s.c]))
   await save('ships/register',{
     periods:periods.map(([id,from,to,name])=>({id,from,to,name})),
-    kinds:Object.entries(kinds).map(([id,n])=>({id,name:n.slice(0,2),one:n.slice(2)})),
-    countries:Object.entries(countries).map(([id,name])=>({id,name})),
+    // The words also name tanks, guns and units, which are only on the website.
+    kinds:Object.entries(kinds).filter(([id])=>used.has(id)).map(([id,n])=>({id,name:n.slice(0,2),one:n.slice(2)})),
+    countries:Object.entries(countries).filter(([id])=>used.has(id)).map(([id,name])=>({id,name})),
     events,orders:Object.entries(orders).map(([id,name])=>({id,name})),
     ships:(await load('public/ships/index.json')).map(s=>{
       const {id,n,c,k,y,z,p,g,t,m,a}=s,d=ships[id],days=d.days&&hourly(parseInt(d.days[0].split('event=')[1]))
       if(d.days&&!days)throw Error('No event for '+d.days[0])
-      return {id,name:n,country:c,kind:k,from:y,to:z,model:p,guns:g,common:t?true:undefined,men:m,type:d.type,story:d.story,about:d.kind,
+      return {id,name:n,country:c,kind:k,from:y,to:z,model:p,own:d.model.own?true:undefined,guns:g,common:t?true:undefined,men:m,type:d.type,story:d.story,about:d.kind,
         built:d.built&&both(de=>[/^\d+$/.test(d.built[0])?String(d.built[0]):'',d.built[1+de]].filter(Boolean).join(', ')),
         size:d.size&&both(de=>`${metres(d.size[0],de)} m ${de?'lang':'long'}, ${metres(d.size[1],de)} m ${de?'breit':'wide'}`+(d.rough?[' (estimated)',' (geschätzt)'][de]:d.between?[' (length between the perpendiculars)',' (Länge zwischen den Loten)'][de]:'')),
         rig:d.rig,armed:gunsOf(d),dated:d.as==null?undefined:true,crew:d.crew,fate:d.fate,doubts:doubts.map(f=>f(s,d)),themes:a,events:d.events,length:d.size?.[0],unsure:d.unsure&&(d.unsure==='all'?'all':'parts'),history:past.ships[id]?.map(([date,en,de])=>({date:both(de=>dated(date,de)),text:[en,de]})),voyager:d.model.model==='voyage'||undefined,liner:d.model.model==='liner'||undefined,steel:d.steel,link:d.link,
@@ -577,7 +579,8 @@ for(const {id} of battles){
   })
 }
 
-await packSea(out,atSea,null,await load('public/ships/models.json'))
+const afloat=(await load('public/ships/details.json')).ships
+await packSea(out,atSea,null,await load('public/ships/models.json'),Object.fromEntries(Object.entries(afloat).filter(([,d])=>d.model?.own).map(([id,d])=>[id,d.model])))
 await packCities(out)
 
 // Research questions. The web figures are plain SVG, reduced here to shapes the TV can draw.

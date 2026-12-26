@@ -51,6 +51,16 @@ struct TileWall<Item:Identifiable,Tile:View>: View where Item.ID==String {
     @State private var opened=false
     private static var top:String {"wallTop"}
     static func key(_ part:String,_ item:String)->String {part+"/"+item}
+    /// Gives a tile the focus as soon as it is there. A busy device takes a moment to lay out the wall.
+    static func focus(_ key:String,_ focused:FocusState<String?>.Binding) {
+        Task {
+            for _ in 0..<10 {
+                try? await Task.sleep(for:.milliseconds(100))
+                if focused.wrappedValue==key {return}
+                focused.wrappedValue=key
+            }
+        }
+    }
 
     var body: some View {
         VStack(spacing:0) {
@@ -83,10 +93,7 @@ struct TileWall<Item:Identifiable,Tile:View>: View where Item.ID==String {
             scroll.scrollTo(Self.top,anchor:.top)
             guard opened,let part=parts.first,let item=part.items.first else {return}
             opened=false
-            Task {
-                try? await Task.sleep(for:.milliseconds(150))
-                focused.wrappedValue=Self.key(part.id,item.id)
-            }
+            Self.focus(Self.key(part.id,item.id),focused)
         }
     }
 }

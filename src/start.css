@@ -131,6 +131,15 @@
 .zeppelins ul{scrollbar-color:#76788a transparent}
 .zeppelins li img{height:86px;object-position:50%}
 .zeppelins li small{color:#bdbbc2}
+#start .register{background:#2f3428;border-color:light-dark(#2f3428,#525a45);color:#f1eee2}
+.register .cover{background:#cfd6c8}
+.register .cover span{background:linear-gradient(#20251a00,#20251ae6);color:#e4e3d3}
+.register p{color:#cfd0bf}
+.register nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13.5px}
+#start .register nav a{color:#f1eee2}
+.register ul{scrollbar-color:#767d66 transparent}
+.register li img{height:84px;background:linear-gradient(#e9ebe2,#c2c9b8);object-position:50%}
+.register li small{color:#b9bca8}
 .shipDetails .cover img{object-position:50% 78%}
 .shipDetails .cover span{background:linear-gradient(#17130f00,#17130fe6 55%)}
 .shipDetails nav{margin-top:14px;font-size:13.5px}

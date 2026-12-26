@@ -73,8 +73,31 @@ final class SeaCanvas: MTKView {
     /// Files that load() has read ahead.
     private var ahead:[String:Data]=[:]
     private func buffer(_ file:String)->MTLBuffer? {
-        guard let data=ahead[file] ?? CollectionFiles.data(file) else {return nil}
+        guard var data=ahead[file] ?? CollectionFiles.data(file) else {return nil}
+        if file.hasSuffix(".hull") {data=Self.hull(data)}
+        if file.hasSuffix(".index") {data=Self.steps(data)}
         return data.withUnsafeBytes { raw in raw.baseAddress.flatMap { device?.makeBuffer(bytes:$0,length:raw.count) } }
+    }
+    /// The corners of a hull, which scripts/tv-sea.mjs packs byte by byte: the first bytes of all corners, then the second ones.
+    private static func hull(_ data:Data)->Data {
+        let each=56,n=data.count/each
+        var made=Data(count:data.count)
+        made.withUnsafeMutableBytes { (to:UnsafeMutableRawBufferPointer) in
+            data.withUnsafeBytes { from in
+                for k in 0..<each {for i in 0..<n {to[i*each+k]=from[k*n+i]}}
+            }
+        }
+        return made
+    }
+    /// An index, packed as the distance from the one before.
+    private static func steps(_ data:Data)->Data {
+        var made=data
+        made.withUnsafeMutableBytes { (raw:UnsafeMutableRawBufferPointer) in
+            let list=raw.bindMemory(to:Int32.self)
+            var last:Int32=0
+            for i in list.indices {last&+=list[i];list[i]=last}
+        }
+        return made
     }
     private func buffer(data:Data)->MTLBuffer? {data.withUnsafeBytes { raw in raw.baseAddress.flatMap { device?.makeBuffer(bytes:$0,length:raw.count) } }}
     private func buffer<T>(_ values:[T])->MTLBuffer? {
@@ -115,17 +138,12 @@ final class SeaCanvas: MTKView {
     private func load() {
         guard let kits:SeaPlan.Kits=CollectionFiles.read("sea/kits") else {return}
         var files=["water.mesh","water.index","flag.mesh","flag.index","noise.rgba","flags.rgba"]
-        for k in kits.kits where k.steel != true {files+=[".hull",".index",".rope"].map { k.name+String(k.detail)+$0 }}
+        for k in kits.kits where k.steel != true && k.own != true {files+=[".hull",".index",".rope"].map { k.name+String(k.detail)+$0 }}
         ahead=CollectionFiles.data(files.map { "sea/"+$0 })
         defer {ahead=[:]}
         for k in kits.kits {
-            if k.steel==true {plates[SeaScene.Berth(name:k.name,detail:k.detail,steel:true)]=k;continue}
-            let file="sea/"+k.name+String(k.detail),rope=buffer(file+".rope")
-            var facts:[Float]=[]
-            for i in 0..<5 {facts+=k.pivots[3*i..<3*i+3].map(Float.init)+[0]}
-            facts+=k.ports.map(Float.init)+[k.length,k.waist,k.upper,0].map(Float.init)
-            guard let hull=mesh(file+".hull",file+".index"),let made=buffer(facts+Self.room) else {continue}
-            stock[SeaScene.Berth(name:k.name,detail:k.detail)]=Kit(hull:hull,rope:rope,ropes:(rope?.length ?? 0)/20,facts:made)
+            let berth=SeaScene.Berth(name:k.name,detail:k.detail,steel:k.steel==true)
+            if k.steel==true || k.own==true {plates[berth]=k} else {stock[berth]=made(k)}
         }
         water=mesh("sea/water.mesh","sea/water.index")
         cloth=mesh("sea/flag.mesh","sea/flag.index")
@@ -140,19 +158,26 @@ final class SeaCanvas: MTKView {
             return p+[0]+p+[1]
         })
     }
-    /// Fills the facts of a kit up to their size in the shader.
-    private static let room=[Float](repeating:0,count:3)
-    /// The model of a ship. Those of steel are many, so each is read when it first sails.
+    private func made(_ k:SeaPlan.Kit)->Kit? {
+        let file="sea/"+k.name+String(k.detail),rope=buffer(file+".rope"),steel=k.steel==true
+        var facts:[Float]=steel ? [Float](repeating:0,count:25)+[Float(k.length),0,0,Float(k.top ?? 0)]:[]
+        if !steel {
+            for i in 0..<5 {facts+=k.pivots[3*i..<3*i+3].map(Float.init)+[0]}
+            facts+=k.ports.map(Float.init)+[k.length,k.waist,k.upper,0].map(Float.init)
+        }
+        // Metres from port to port, and the rest up to the size in the shader.
+        facts+=[Float(k.pitch ?? 3.5),0,0]
+        guard let hull=mesh(file+".hull",file+".index"),let list=buffer(facts) else {return nil}
+        return Kit(hull:hull,rope:rope,ropes:(rope?.length ?? 0)/(steel ? 16:20),facts:list)
+    }
+    /// The model of a ship. Those of steel and those with their own measurements are many, so each is read when it is first seen.
     private func kit(_ berth:SeaScene.Berth)->Kit? {
         var whole=berth
         whole.half=false
         if let ready=stock[whole] {return ready}
-        guard let k=plates.removeValue(forKey:whole) else {return nil}
-        let file="sea/"+k.name+String(k.detail),rope=buffer(file+".rope")
-        guard let hull=mesh(file+".hull",file+".index"),let facts=buffer([Float](repeating:0,count:25)+[Float(k.length),0,0,Float(k.top ?? 0)]+Self.room) else {return nil}
-        let made=Kit(hull:hull,rope:rope,ropes:(rope?.length ?? 0)/16,facts:facts)
-        stock[whole]=made
-        return made
+        guard let k=plates.removeValue(forKey:whole),let ready=made(k) else {return nil}
+        stock[whole]=ready
+        return ready
     }
     private func pipeline(_ name:String,_ blend:Blend = .none,_ colour:MTLPixelFormat = .bgra8Unorm,ink:Bool=true,depth:Bool=true,samples:Int=4)->MTLRenderPipelineState? {
         let key=name+(ink ? "":"-shadow")

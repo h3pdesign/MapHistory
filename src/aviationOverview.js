@@ -55,23 +55,23 @@ export function openAviationOverview(root,{visit},start='aircraft'){
   function hangar(){
     total.textContent=t(`${craft.length} aircraft`,`${craft.length} Flugzeuge`)
     return [make('p','overviewLead',t('From the glider on which Otto Lilienthal learned to fly to the clippers that crossed the oceans in 1939. Choose one to turn its model.','Vom Gleiter, auf dem Otto Lilienthal fliegen lernte, bis zu den Clippern, die 1939 die Ozeane überquerten. Wähle ein Flugzeug, um sein Modell zu drehen.')),
-      ...groups.flatMap(([group,...names])=>[make('h3','overviewHeading',t(...names)),make('div','planeTiles',...craft.filter(p=>p.group===group).sort((a,b)=>a.since-b.since).map(p=>tile(p)))]),
+      ...groups.flatMap(([group,...names])=>[make('h3','overviewHeading',t(...names)),make('div','planeTiles',...craft.filter(p=>p.group===group).sort((a,b)=>a.year-b.year).map(p=>tile(p)))]),
       make('small','overviewNote',t('The shapes are simplified. Length and span follow the sources, other measures were read from drawings and photographs by eye. Paint and letters show a typical aircraft. The swastikas that German aircraft carried from 1935 are left out.','Die Formen sind vereinfacht. Länge und Spannweite folgen den Quellen, andere Maße sind nach Zeichnungen und Fotos geschätzt. Anstrich und Buchstaben zeigen ein typisches Flugzeug. Die Hakenkreuze, die deutsche Flugzeuge ab 1935 trugen, fehlen.'))]
   }
-  const tile=p=>press('planeTile',()=>visitPage(p),image(p),make('strong','',nameOf(p)),make('small','',`${p.since} · ${t(...p.role)}`))
+  const tile=p=>press('planeTile',()=>visitPage(p),image(p),make('strong','',nameOf(p)),make('small','',`${p.year} · ${t(...p.role)}`))
   function wall(kind){
     const list=firms.filter(f=>f.kind===kind)
     total.textContent=kind==='A'?t(`${list.length} airlines`,`${list.length} Fluglinien`):t(`${list.length} makers`,`${list.length} Hersteller`)
     return [make('p','overviewLead',kind==='A'?t('Who sold the first tickets, in the order of their founding. Below each are its aircraft.','Wer die ersten Flugscheine verkaufte, in der Reihenfolge der Gründung. Darunter stehen die Flugzeuge.'):t('Bicycle makers, professors and a timber merchant: who built the first working aircraft.','Fahrradbauer, Professoren und ein Holzhändler: wer die ersten brauchbaren Flugzeuge baute.')),
       make('div','firmTiles',...list.map(f=>{
         const own=craftBy(f.id)
-        return press('firmTile',()=>visitPage(f),make('span','firmYears',yearsOf(f)),make('strong','',nameOf(f)),make('small','',t(...f.land)),own.length&&make('span','firmCraft',...own.slice(0,4).map(p=>image(p))))
+        return press('firmTile',()=>visitPage(f),make('span','firmYears',yearsOf(f)),make('strong','',nameOf(f)),make('small','',t(...f.land)),own.length>0&&make('span','firmCraft',...own.slice(0,4).map(p=>image(p))))
       }))]
   }
   function quiet(){stage?.dispose();stage=null;turn++}
   const visitPage=what=>{leaving();page(what)}
   const page=what=>(craftOf(what.id)?planePage:firmPage)(what)
-  const order=()=>craftOf(open.id)?groups.flatMap(([g])=>craft.filter(p=>p.group===g).sort((a,b)=>a.since-b.since)):firms.filter(f=>f.kind===open.kind)
+  const order=()=>craftOf(open.id)?groups.flatMap(([g])=>craft.filter(p=>p.group===g).sort((a,b)=>a.year-b.year)):firms.filter(f=>f.kind===open.kind)
   function show(what,about){
     quiet()
     if(!open)scrolled=body.scrollTop
@@ -100,7 +100,7 @@ export function openAviationOverview(root,{visit},start='aircraft'){
     const host=make('div','planeStage',image(p,t(`Model of the ${p.name}`,`Modell: ${nameOf(p)}`))),hint=make('figcaption','',createElement(Rotate3d),t('Drag to turn, scroll or pinch to come closer.','Ziehen zum Drehen, scrollen oder zwei Finger zum Heranholen.'))
     const about=make('div','personPage orderPage planePage'),makers=p.firms.map(firmOf)
     hint.hidden=true
-    about.append(...personPage({portrait:[host,hint],dates:`${p.since} · ${t(...p.role)}`,name:nameOf(p),text:t(...p.text),
+    about.append(...personPage({portrait:[host,hint],dates:`${p.year} · ${t(...p.role)}`,name:nameOf(p),text:t(...p.text),
       facts:[p.seats&&[t('Passengers','Fahrgäste'),(p.seats>1?t('up to ','bis '):'')+p.seats],p.span&&[t('Wing span','Spannweite'),metres(p.span)],p.length&&[t('Length','Länge'),metres(p.length)],p.engine&&[t('Engines','Motoren'),t(...p.engine)],
         p.speed&&[t('Speed','Geschwindigkeit'),t('about ','etwa ')+number(p.speed)+' km/h'],Number(p.range)>0&&[t('Range','Reichweite'),t('about ','etwa ')+number(p.range)+' km'],p.built&&[t('Built','Gebaut'),t(...p.built)]].filter(Boolean),
       extra:[(p.event||p.trip)&&make('section','momentRow',...[moment(p),journey(p)].filter(Boolean)),
@@ -110,7 +110,7 @@ export function openAviationOverview(root,{visit},start='aircraft'){
     const own=turn
     Promise.all([import('./planeStage.js'),import('./earlyPlaneModel.js')]).then(([{planeStage},{buildEarlyPlane}])=>{
       if(own!==turn||!host.isConnected)return
-      stage=planeStage(host,buildEarlyPlane(p.id),{title:nameOf(p),sub:[p.since,p.span&&metres(p.span)].filter(Boolean).join(' · '),label:t(`Model of the ${p.name}. Turn it with the arrow keys, plus and minus bring it closer.`,`Modell: ${nameOf(p)}. Mit den Pfeiltasten drehen, mit Plus und Minus heranholen.`)})
+      stage=planeStage(host,buildEarlyPlane(p.id),{title:nameOf(p),sub:[p.year,p.span&&metres(p.span)].filter(Boolean).join(' · '),label:t(`Model of the ${p.name}. Turn it with the arrow keys, plus and minus bring it closer.`,`Modell: ${nameOf(p)}. Mit den Pfeiltasten drehen, mit Plus und Minus heranholen.`)})
       host.classList.add('ready');hint.hidden=false
     }).catch(error=>console.warn('The picture stays, the model cannot be shown.',error))
   }

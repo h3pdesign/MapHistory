@@ -68,7 +68,11 @@ struct SeaPlan: Decodable {
         let pivots,ports:[Double]
         let length,waist,upper:Double
         let steel:Bool?
+        /// A single ship with her own measurements.
+        let own:Bool?
         let top:Double?
+        /// Metres from port to port, where they are not those of the types.
+        let pitch:Double?
     }
     struct Kits:Decodable {
         let kits:[Kit]

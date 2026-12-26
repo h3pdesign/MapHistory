@@ -55,7 +55,7 @@ MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joi
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#ships?special=victory-1795"><img src="docs/images/ship.webp" alt="HMS Victory cut open along the middle, with decks, guns and stores"></a>
 <p><strong>Greek and Roman historians.</strong> <a href="https://h3pdesign.github.io/MapHistory/#history?area=ģ&historians=cards">49 writers from Herodotus to Procopius</a> with their lives, works and journeys, and what they say about the events on the map. <a href="docs/historical-maps.md#greek-and-roman-historians">Sources and limits</a>.</p>
-<p><strong>Ships register.</strong> More than 3,600 <a href="https://h3pdesign.github.io/MapHistory/#ships">ships of the voyages and sea battles, and the famous ocean liners,</a> as coloured 3D models with facts and stories. Cook’s <a href="https://h3pdesign.github.io/MapHistory/#ships?special=resolution">Resolution</a>, Nelson’s <a href="https://h3pdesign.github.io/MapHistory/#ships?special=victory-1795">Victory</a> and the <a href="https://h3pdesign.github.io/MapHistory/#ships?special=dannebrog">Dannebroge</a> are drawn in full detail after original plans.</p>
+<p><strong>Ships, vehicles and armies.</strong> 30 tanks of the World Wars, 15 guns of the Napoleonic Wars, 62 units of soldiers from Sparta to 1945 and more than 3,600 <a href="https://h3pdesign.github.io/MapHistory/#ships">ships of the voyages and sea battles, and the famous ocean liners,</a> as coloured 3D models with facts and stories. Cook’s <a href="https://h3pdesign.github.io/MapHistory/#ships?special=resolution">Resolution</a>, Nelson’s <a href="https://h3pdesign.github.io/MapHistory/#ships?special=victory-1795">Victory</a> and the <a href="https://h3pdesign.github.io/MapHistory/#ships?special=dannebrog">Dannebroge</a> are drawn in full detail after original plans.</p>
 </td>
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#art?show=atelier"><img src="docs/images/artist.webp" alt="Vermeer’s Girl with a Pearl Earring while it is being painted, beside a map of Delft"></a>
@@ -111,7 +111,7 @@ The **Start** tab or the MapHistory logo returns to the start page. Each section
 | History of the World | [`#history`](https://h3pdesign.github.io/MapHistory/#history) |
 | Discovering the World | [`#forster`](https://h3pdesign.github.io/MapHistory/#forster) |
 | Battles | [`#battles`](https://h3pdesign.github.io/MapHistory/#battles) |
-| Ships register | [`#ships`](https://h3pdesign.github.io/MapHistory/#ships) |
+| Ships, vehicles and armies | [`#ships`](https://h3pdesign.github.io/MapHistory/#ships) |
 | Civilisations and their technology | [`#civilisations`](https://h3pdesign.github.io/MapHistory/#civilisations) |
 | Science and discoveries | [`#science`](https://h3pdesign.github.io/MapHistory/#science) |
 | All models | [`#models`](https://h3pdesign.github.io/MapHistory/#models) |
@@ -153,7 +153,8 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Event database and maps](docs/event-database.md) | File formats, and how to add events, regions, maps and campaigns |
 | [Discovering the World](docs/expeditions.md) | The expedition archive, its charts, and the voyages of Cook and Forster |
 | [Battles](docs/battles.md) | Plans, terrain, sources, and how to add a battle |
-| [Ships register](docs/ships.md) | Models, facts and stories of all ships, and how to add one |
+| [Ships in the register](docs/ships.md) | Models, facts and stories of all ships, and how to add one |
+| [Tanks, guns and soldiers](docs/armies.md) | Models of land forces in the register, their facts, sources and limits |
 | [The Moon](docs/moon.md) | Flights, landing sites, pictures and heights, and how to add a mission |
 | [Zeppelins](docs/zeppelins.md) | Flyovers, airships, sources, and how to add a flight |
 | [Early aviation](docs/aviation.md) | Aircraft, airlines, places, sources and limits |
