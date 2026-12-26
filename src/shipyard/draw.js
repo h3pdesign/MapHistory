@@ -62,6 +62,8 @@ export function shipyard(S){
   const gunsOf=(b,o)=>b.ports.filter(x=>!(b.empty??[]).includes(x))
   function portSide(b,x,o){
     const v=portZ(b,x),paint=S.colours(o),lid=paint.lid??RED,k=b.gun?.k??1,armed=gunsOf(b,o).includes(x)
+    // A gun behind an open rail: carriage and muzzle, no port.
+    if(b.open)return [box(x+b.w/2-.75*k,v-b.sill+.3,x+b.w/2+.75*k,v+b.h*.45,'#8c5a2b',{w:.7}),ring(x+b.w/2,v+b.h*.45,.36*k,{f:IRON}),ring(x+b.w/2,v+b.h*.45,.17*k,{f:'#111'})]
     if(!armed&&b.lid!==false)return [box(x,v,x+b.w,v+b.h,paint.shut??'#cfae76',{w:1.2}),many([[[x+.6,v+b.h],[x+.6,v+b.h*.5]],[[x+b.w-.6,v+b.h],[x+b.w-.6,v+b.h*.5]]],{w:1.6,c:IRON})]
     return [box(x,v,x+b.w,v+b.h,'#1d1713',{w:1.1}),b.lid===false?areas([square(x-.12,v-.15,x+b.w+.12,v)],OAK,{w:.5}):[area([[x-.05,v+b.h],[x+b.w+.05,v+b.h],[x+b.w-.05,v+b.h*1.62],[x+.05,v+b.h*1.62]],lid,{w:.8}),areas([.22,.78].map(q=>square(x+b.w*q-.11,v+b.h,x+b.w*q+.11,v+b.h*1.55)),IRON,{w:.35}),dots([.22,.78].flatMap(q=>[.1,.28,.46].map(h=>[x+b.w*q,v+b.h*(1+h)])),{w:.8,c:'#d8d4c8'}),many([.22,.78].map(q=>[[x+b.w*q,v+b.h*1.5],[x+b.w*q+(q-.5)*.4,v+b.h*1.9]]),{w:.55,c:ROPE}),areas([square(x-.14,v-.16,x+b.w+.14,v)],OAK,{w:.4})],
       armed&&b.gun?[ring(x+b.w/2,v+b.h*.45,.36*k,{f:IRON}),ring(x+b.w/2,v+b.h*.45,.27*k,{w:.4,c:'#9aa0a3'}),ring(x+b.w/2,v+b.h*.45,.17*k,{f:'#111'})]:'']
@@ -166,7 +168,7 @@ export function shipyard(S){
     const holes=id=>hatchesOf(id,o).map(h=>[h.x0,h.x1]).sort((a,b)=>a[0]-b[0])
     const pieces=q=>{const out=[];let a=q.from;for(const [s,e] of holes(q.id)){if(s>a)out.push([a,s]);a=Math.max(a,e)}if(a<q.to)out.push([a,q.to]);return out}
     const rooms=S.rooms.filter(r=>seen(r,o)&&(r.y1??99)>.5)
-    const guns=S.batteries.filter(b=>seen(b,o)&&b.gun).map(b=>part(b.id,b.ports.map(x=>box(x,portZ(b,x),x+b.w,portZ(b,x)+b.h,'#dce9ee',{w:.8})),gunsOf(b,o).filter(x=>b.gun.carronade||!rooms.some(r=>r.deck===b.deck&&r.hides&&x>r.x0-1&&x<r.x1-1)).map(x=>b.gun.carronade?carronadeBack(x+b.w/2,z(b.deck,x),b.gun.k):cannonBack(x+b.w/2,z(b.deck,x+1),b.gun.k)),b.racks===false?'':b.ports.slice(1,-1).filter((_,i)=>i%2).map(x=>fine.shotRack(x-3.6,z(b.deck,x-2),7))))
+    const guns=S.batteries.filter(b=>seen(b,o)&&b.gun).map(b=>part(b.id,b.open?'':b.ports.map(x=>box(x,portZ(b,x),x+b.w,portZ(b,x)+b.h,'#dce9ee',{w:.8})),gunsOf(b,o).filter(x=>b.gun.carronade||!rooms.some(r=>r.deck===b.deck&&r.hides&&x>r.x0-1&&x<r.x1-1)).map(x=>b.gun.carronade?carronadeBack(x+b.w/2,z(b.deck,x),b.gun.k):cannonBack(x+b.w/2,z(b.deck,x+1),b.gun.k)),b.racks===false?'':b.ports.slice(1,-1).filter((_,i)=>i%2).map(x=>fine.shotRack(x-3.6,z(b.deck,x-2),7))))
     const inside=clip(key+'in',hull,[
       area([[X0,-3],[X1,-3],[X1,far.top],[X0,far.top]],'#f6ecd4',{w:0}),fine.ceiling(x=>lineAt(S.decks[0].line,x),x=>lineAt(S.floor,x),9,2,L-3),
       decks.filter(q=>!q.roof).map(q=>{const up=decks.filter(p=>p!==q&&lineAt(p.line,(q.from+q.to)/2)>lineAt(q.line,(q.from+q.to)/2)+3)[0];if(!up||q.open)return '';const xs=span(q.from,q.to,2);return part(q.id,area([...xs.map(x=>[x,z(q.id,x)]),...[...xs].reverse().map(x=>[x,topOf({deck:q.id},x)])],q.f??'#f3e3c2',{w:0,o:.8}))}),
@@ -248,7 +250,7 @@ export function shipyard(S){
     batteries.forEach(b=>{
       const port=b.ports.find(v=>near(x,v+b.w/2,b.w/2+.3))
       if(port==null)return
-      out.push(part(b.id,both(s=>{const v=portZ(b,port),w=halfAt(whole,v+1),i=wide(v+1),g=v+b.h*.45;return [area([[s*(i-.35),v],[s*(w+.3),v],[s*(w+.3),v+b.h],[s*(i-.35),v+b.h]],'#fbf7ec',{w:.9}),b.lid===false?'':[line([[s*w,v+b.h],[s*(w+b.h*.85),v+b.h*1.42]],{w:3.4,c:S.colours(o).lid??RED}),rope([s*(w+b.h*.75),v+b.h*1.4],[s*(w+.15),v+b.h*1.95],.6)],b.gun&&gunsOf(b,o).includes(port)?cannonCross(s,i,w,z(b.deck,x),g,b.gun):'']})))
+      out.push(part(b.id,both(s=>{const v=portZ(b,port),w=halfAt(whole,v+1),i=wide(v+1),g=v+b.h*.45;return [b.open?'':area([[s*(i-.35),v],[s*(w+.3),v],[s*(w+.3),v+b.h],[s*(i-.35),v+b.h]],'#fbf7ec',{w:.9}),b.lid===false?'':[line([[s*w,v+b.h],[s*(w+b.h*.85),v+b.h*1.42]],{w:3.4,c:S.colours(o).lid??RED}),rope([s*(w+b.h*.75),v+b.h*1.4],[s*(w+.15),v+b.h*1.95],.6)],b.gun&&gunsOf(b,o).includes(port)?cannonCross(s,i,w,z(b.deck,x),g,b.gun):'']})))
     })
     // Channels where the shrouds of a mast come down.
     const held=Object.entries(S.rig).find(([,m])=>m.shrouds?.some(v=>near(x,v,.6)))
@@ -311,7 +313,7 @@ export function shipyard(S){
     bread(x0,x1,y0,y1,s,p){return span(x0+.8,x1-.6,1.85).flatMap(x=>span(0,14,1).map(i=>i*1.75+.9).filter(y=>y>Math.abs(y0)&&y+1<Math.min(Math.abs(y1),lineAt(p,x)-1.3)&&y>2).map(y=>ring(x,s*y,.72,{f:'#d8c7a0',w:.6})))},
     powder(x0,x1,y0,y1,s,p){return span(x0+.7,x1-.6,1.3).flatMap(x=>span(0,14,1).map(i=>i*1.3+.7).filter(y=>y>Math.abs(y0)&&y+.6<Math.min(Math.abs(y1),lineAt(p,x)-1.3)&&y>1.6).map(y=>[ring(x,s*y,.56,{f:'#b98f58',w:.6}),ring(x,s*y,.42,{w:.35})]))},
     shot(x0,x1,y0,y1,s,p){return span(x0+.4,x1-.3,.55).flatMap(x=>span(Math.abs(y0)+.4,Math.min(Math.abs(y1),lineAt(p,x)-1.4)-.2,.55).filter(y=>y>1.4).map(y=>ring(x,s*y,.24,{f:'#33373a',w:.35})))},
-    coal(x0,x1,y0,y1,s,p){return span(0,Math.round((x1-x0)*8),1).map(i=>{const x=x0+.4+noise(i)*(x1-x0-.8);return ring(x,s*noise(i+31)*Math.max(.6,Math.min(y1-.3,lineAt(p,x)-1.6)),.32,{f:'#3a3836',w:.3})})},
+    coal(x0,x1,y0,y1,s,p){const a=Math.abs(y0),b=Math.min(Math.abs(y1)-.3,lineAt(p,(x0+x1)/2)-1.6);return span(0,Math.round((x1-x0)*8),1).map(i=>ring(x0+.4+noise(i)*(x1-x0-.8),s*(a+.3+noise(i+31)*Math.max(.3,b-a-.3)),.32,{f:'#3a3836',w:.3}))},
     cables(x0,x1,y0,y1,s,p){const m=(x0+x1)/2,w=Math.min((x1-x0)/2-.4,(Math.min(Math.abs(y1),lineAt(p,m)-1.3)-Math.abs(y0))/2-.3),y=s*(Math.abs(y0)+w+.3);return w<1?'':span(w*.35,w,.5).map(r=>ring(m,y,r,{w:3.6,c:'#a58a5c'})).concat(span(w*.35,w,.5).map(r=>ring(m,y,r+.24,{w:.5,c:'#5c4a33'})))},
     sails(x0,x1,y0,y1,s,p){const w=Math.min(Math.abs(y1),lineAt(p,(x0+x1)/2)-1.4);return span(Math.abs(y0)+.8,w-.6,1.1).filter(y=>y>1.6).map(y=>box(x0+.4,s*y-.4,x1-.4,s*y+.4,'#efe6d0',{w:.6}))},
     great(x0,x1,y0,y1,s,p,r){const m=r.table??(x0+x1)/2;return s<0?'':[box(m-3.5,-2,m+3.5,2,ELM,{w:.8}),box(m-2,-1.1,m+1.6,1,'#fff',{w:.5}),[-2.6,0,2.6].flatMap(k=>[1,-1].map(q=>box(m+k-.6,q*2.6,m+k+.6,q*3.7,'#b98d5d',{w:.6})))]},

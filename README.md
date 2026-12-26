@@ -36,7 +36,7 @@ MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joi
 </td>
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#austerlitz-3d"><img src="docs/images/austerlitz.webp" alt="The battle of Austerlitz on 3D terrain with French and Allied units"></a>
-<p><strong>Battles.</strong> 104 battles from Salamis in 480 BC to D-Day in 1944, played phase by phase on plans, sea charts and in 3D. Seventy-one are sea battles, among them <a href="https://h3pdesign.github.io/MapHistory/#lepanto-3d">Lepanto</a>, <a href="https://h3pdesign.github.io/MapHistory/#trafalgar-3d">Trafalgar</a> and <a href="https://h3pdesign.github.io/MapHistory/#hamptonroads-3d">Hampton Roads</a>.</p>
+<p><strong>Battles.</strong> More than 100 battles from Salamis in 480 BC to D-Day in 1944, played phase by phase on plans, sea charts and in 3D. Some 70 are sea battles, among them <a href="https://h3pdesign.github.io/MapHistory/#lepanto-3d">Lepanto</a>, <a href="https://h3pdesign.github.io/MapHistory/#trafalgar-3d">Trafalgar</a> and <a href="https://h3pdesign.github.io/MapHistory/#hamptonroads-3d">Hampton Roads</a>.</p>
 </td>
 </tr>
 <tr>
@@ -46,7 +46,7 @@ MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joi
 </td>
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#moon?mission=apollo17"><img src="docs/images/moon.webp" alt="The landing site of Apollo 17 with the drives of the rover"></a>
-<p><strong>The Moon.</strong> Fly along on 54 missions from Sputnik to Artemis II, see the landing sites up close and follow the <a href="https://h3pdesign.github.io/MapHistory/#moon?view=earth&amp;list=early">first satellites and the Mercury flights</a>.</p>
+<p><strong>The Moon.</strong> Fly along on more than 50 missions from Sputnik to Artemis II, see the landing sites up close and follow the <a href="https://h3pdesign.github.io/MapHistory/#moon?view=earth&amp;list=early">first satellites and the Mercury flights</a>.</p>
 </td>
 </tr>
 <tr>
@@ -56,13 +56,13 @@ MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joi
 </td>
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#art?show=atelier"><img src="docs/images/artist.webp" alt="Vermeer’s Girl with a Pearl Earring while it is being painted, beside a map of Delft"></a>
-<p><strong>Artists at work.</strong> Watch 42 paintings grow stroke by stroke, from van Eyck to Turner, with the story of artist and work beside them. More rooms hold 227 <a href="https://h3pdesign.github.io/MapHistory/#art">works of art</a> and 72 <a href="https://h3pdesign.github.io/MapHistory/#music">musicians</a> with music to hear.</p>
+<p><strong>Artists at work.</strong> Watch more than 40 paintings grow stroke by stroke, from van Eyck to Turner, with the story of artist and work beside them. More rooms hold more than 220 <a href="https://h3pdesign.github.io/MapHistory/#art">works of art</a> and some 70 <a href="https://h3pdesign.github.io/MapHistory/#music">musicians</a> with music to hear.</p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#history?area=ú&amp;orders=cards"><img src="docs/images/orders.webp" alt="Overview of the Christian orders with their habits and founding years"></a>
-<p><strong>Monks, nuns and knights.</strong> 99 Christian orders with their habits, rules and <a href="https://h3pdesign.github.io/MapHistory/#history?area=ú&amp;orders=tree">family tree</a>, and their houses on the map.</p>
+<p><strong>Monks, nuns and knights.</strong> Nearly 100 Christian orders with their habits, rules and <a href="https://h3pdesign.github.io/MapHistory/#history?area=ú&amp;orders=tree">family tree</a>, and their houses on the map.</p>
 </td>
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#maps"><img src="docs/images/aarhus.webp" alt="A map of Aarhus from around 1900 laid over 3D terrain"></a>
@@ -76,7 +76,7 @@ MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joi
 </td>
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/"><img src="docs/images/start.webp" alt="The start page with search and a list of all sections"></a>
-<p><strong>One start page.</strong> Search the whole history, or choose a theme, battle, journey or study. From here also open the <a href="https://h3pdesign.github.io/MapHistory/#genealogy">family trees</a> of Europe’s rulers and 1,249 <a href="https://h3pdesign.github.io/MapHistory/#history?inventions">inventions</a> with their <a href="https://h3pdesign.github.io/MapHistory/#history?inventors">inventors</a>.</p>
+<p><strong>One start page.</strong> Search the whole history, or choose a theme, battle, journey or study. From here also open the <a href="https://h3pdesign.github.io/MapHistory/#genealogy">family trees</a> of Europe’s rulers and more than 1,200 <a href="https://h3pdesign.github.io/MapHistory/#history?inventions">inventions</a> with their <a href="https://h3pdesign.github.io/MapHistory/#history?inventors">inventors</a>.</p>
 </td>
 </tr>
 </table>
