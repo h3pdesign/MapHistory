@@ -854,12 +854,12 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
   return {
     canvas,resize,zoom,look,request,
     reset:()=>look('follow'),
-    /** Where a ship's name goes: x, y and the distance in metres. */
+    /** Where a ship's name goes: x, y, the distance over the water and from the eye, in metres. */
     label(i){
       const s=state[i]
       if(!s)return null
       const at=screen([s.x,s.y+parts[i].height*1.06,s.z])
-      return at&&[...at,Math.hypot(s.x-camera.position.x,s.z-camera.position.z)]
+      return at&&[...at,Math.hypot(s.x-camera.position.x,s.z-camera.position.z),camera.position.distanceTo(v.set(s.x,s.y,s.z))]
     },
     pick(x,y){
       let best=-1,least=Infinity
