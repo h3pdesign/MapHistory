@@ -147,6 +147,13 @@ A ship has a folder there with four files:
 - She sailed no journey and fought no battle of the atlas, so her entry in ships.txt names the year 1628 itself.
 - Not certain: shape above the hold away from the main section, ports in the middle of the ship, upper masts, shades, use of the rooms in hold and orlop, gratings, flags.
 
+### HMS Beagle
+
+- No plan of the Beagle herself is known. Measured on plans of her class at Royal Museums Greenwich: ZAZ5135 (inboard profile and decks), ZAZ5138 (sheer, waterlines, stern), ZAZ5140 (body), with the room names of ZAZ4855, used at Woolwich in 1817. The poop cabin follows its own plan with Darwin's notes in Cambridge University Library. Spars from [Edye, 1832, page 111](https://archive.org/details/calculationsrel00edyegoog/page/111/mode/1up). They are linked, not copied.
+- Two states: a bark on the voyage of 1831 to 1836, after [FitzRoy's Narrative](https://archive.org/details/b33288136_0002) and P. G. King's section, and the brig as built in 1820 with a flush deck.
+- `stripped.dressed` keeps sails and yards in the second state and gives it a rig of its own, `gaff.on` names the mast with the gaff, `gaff.boom` draws a boom, `metal` can differ from battery to battery, `waist` and `boats` can be functions of the state.
+- Not certain: size of mizzen mast and spanker, height of poop and forecastle, lower deck on the voyage, place of galley and chronometers, figurehead, colours. King drew from memory, so only the order of his rooms is used.
+
 ## The Bismarck
 
 [The special](https://h3pdesign.github.io/MapHistory/#ships?special=bismarck) shows side view (grey or with the Baltic stripes), lengthwise section, a cross-section at any frame, the superstructure deck by deck, the deck from above, the armour and turret Anton with shells, plane, propeller and rudder.
