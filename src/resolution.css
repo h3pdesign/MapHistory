@@ -29,6 +29,14 @@
 .resPaper.near:active{cursor:grabbing}
 .resPaper:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .resPaper .resSheet{display:block;width:100%;height:100%;stroke-width:1}
+.resPaper.pen{background:#fff}
+.resPaper:not(.close) .dot{display:none}
+/* Pen drawing: lines keep their width at every zoom, and the white core of a thick line leaves two thin edges. */
+.resSheet :is(.p1,.p2,.p3){vector-effect:non-scaling-stroke}
+.resSheet .p1{stroke-width:.4px}
+.resSheet .p2{stroke-width:.6px}
+.resSheet .p3{stroke-width:.85px}
+.resSheet .core{stroke-width:max(0px,calc((var(--w) - var(--pen)*1.3/var(--k,1))*1px))}
 .resSheet [data-part]{cursor:pointer;transition:opacity .2s}
 .resSheet.pick [data-part]:not(.on){opacity:.28}
 .resLabel{position:absolute;left:12px;bottom:12px;padding:5px 10px;border-radius:8px;background:#2b241ce6;color:#fff;font-size:12.5px;font-weight:570;pointer-events:none}
@@ -73,5 +81,8 @@
   .resInfo{position:static;box-shadow:none}
   .resZoom{top:auto;bottom:8px;right:8px;grid-auto-flow:column}
   .resPaper{height:min(58dvh,96vw)}
+  .resSheet .p1{stroke-width:.25px}
+  .resSheet .p2{stroke-width:.4px}
+  .resSheet .p3{stroke-width:.6px}
   #ships .resolution .resSwitch button{height:auto;min-height:34px;padding:6px 12px;flex:1 1 0;white-space:normal;line-height:1.25}
 }

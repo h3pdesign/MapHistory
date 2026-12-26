@@ -1,12 +1,12 @@
 import {createElement,Maximize,ZoomIn,ZoomOut} from 'lucide'
 import {language,onLanguage} from './i18n.js'
-import {side,long,cross,crossReach,deckUpper,deckGun,deckLower,deckHold,ends} from './resolution/draw.js'
+import {side,long,cross,crossReach,deckUpper,deckGun,deckLower,deckHold,ends,fittings,ink} from './resolution/draw.js'
 import {check,recorded,spars,fx} from './resolution/plan.js'
 import {proofs,sources,sheets,notes,parts,nameYards,story,doubts} from './resolution/texts.js'
 import './resolution.css'
 
 const t=([en,de])=>language==='de'?de:en
-const draw={side,long,cross:o=>cross(o.at,o),upper:deckUpper,gun:deckGun,lower:deckLower,hold:deckHold,ends}
+const draw={side,long,cross:o=>cross(o.at,o),upper:deckUpper,gun:deckGun,lower:deckLower,hold:deckHold,ends,fittings}
 /** Sheets that look different with Banks's works, and those that stay the same. */
 const changing=new Set(['side','long','cross','upper','ends'])
 const idsIn=svg=>new Set([...svg.matchAll(/data-part="(\w+)"/g)].map(m=>m[1]))
@@ -21,7 +21,9 @@ export function createSpecial(host){
     return e
   }
   const button=(name,act,...inside)=>Object.assign(make('button',name,...inside),{type:'button',onclick:act})
-  const state={sheet:'side',banks:false,sail:true,at:62,part:null},stage=make('div','resPaper'),label=make('span','resLabel'),key=make('div','resKey'),info=make('aside','resInfo'),chips=make('div','resChips'),bar=make('div','resBar'),options=make('div','resOptions'),note=make('p','resNote')
+  // The browser may refuse storage. The drawing then starts in colour.
+  const kept=v=>{try{if(v!=null)localStorage.setItem('resolutionPen',v);return localStorage.getItem('resolutionPen')==='1'}catch{return false}}
+  const state={sheet:'side',banks:false,sail:true,at:62,part:null,pen:kept()},stage=make('div','resPaper'),label=make('span','resLabel'),key=make('div','resKey'),info=make('aside','resInfo'),chips=make('div','resChips'),bar=make('div','resBar'),options=make('div','resOptions'),note=make('p','resNote')
   const root=make('article','resolution')
   let svg,whole,view,where
   info.setAttribute('aria-live','polite')
@@ -43,10 +45,14 @@ export function createSpecial(host){
   const show=()=>{
     svg.setAttribute('viewBox',view.join(' '))
     stage.classList.toggle('near',view[2]<whole[2]*.98)
+    // Nails and other dots only once they can be told apart. The pen keeps its width at every size.
+    const unit=view[2]/stage.clientWidth
+    stage.classList.toggle('close',unit<1.5)
+    svg.style.setProperty('--pen',unit)
   }
   function look(next){
     // Never farther out than the whole sheet, and always some of it in sight.
-    const w=Math.min(whole[2],Math.max(whole[2]/14,next[2])),h=w*whole[3]/whole[2],keep=(v,a,l,s)=>Math.min(a+l-s,Math.max(a,v))
+    const w=Math.min(whole[2],Math.max(whole[2]/24,next[2])),h=w*whole[3]/whole[2],keep=(v,a,l,s)=>Math.min(a+l-s,Math.max(a,v))
     view=[keep(next[0],whole[0],whole[2],w),keep(next[1],whole[1],whole[3],h),w,h]
     show()
   }
@@ -54,7 +60,9 @@ export function createSpecial(host){
   function paint(keep=false){
     stage.querySelector('svg.resSheet')?.remove()
     const holder=make('div')
-    holder.innerHTML=draw[state.sheet]({banks:state.banks,sail:state.sail,at:state.at,key:'r'})
+    const sheet=draw[state.sheet]({banks:state.banks,sail:state.sail,at:state.at,key:'r'})
+    holder.innerHTML=state.pen?ink(sheet):sheet
+    stage.classList.toggle('pen',state.pen)
     svg=holder.firstChild
     svg.classList.add('resSheet')
     svg.setAttribute('aria-label',t(sheets[state.sheet]))
@@ -120,7 +128,8 @@ export function createSpecial(host){
     const turn=banks=>()=>{state.banks=banks;tools();paint(true);explain()}
     options.replaceChildren(
       changing.has(state.sheet)?make('div','resSwitch',pick(!state.banks,t(['As she sailed, July 1772','Bei der Abfahrt, Juli 1772']),turn(false)),pick(state.banks,t(['Spring 1772, built up for Banks','Frühjahr 1772, für Banks aufgestockt']),turn(true))):'',
-      state.sheet==='side'?pick(state.sail,t(['Sails','Segel']),()=>{state.sail=!state.sail;tools();paint(true)}):'')
+      state.sheet==='side'?pick(state.sail,t(['Sails','Segel']),()=>{state.sail=!state.sail;tools();paint(true)}):'',
+      pick(state.pen,t(['Black and white line drawing','Strichzeichnung in Schwarzweiß']),()=>{state.pen=!state.pen;kept(state.pen?'1':'0');tools();paint(true)}))
     note.textContent=t(notes[state.sheet])
     key.hidden=state.sheet!=='cross'
     if(!key.hidden)cutKey()
