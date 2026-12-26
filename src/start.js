@@ -85,7 +85,7 @@ const sections=()=>[
     rows:[['1775-1788','The court of the Muses','Der Musenhof'],['1789-1795','Goethe finds Schiller','Goethe findet Schiller'],['1796-1805','Romantics in Jena','Romantiker in Jena'],['1816-1832','Visitors for old Goethe','Besuch beim alten Goethe']].map(([years,en,de])=>[t(en,de),links.weimar+'&years='+years])},
   {id:'inventions',row:'culture',name:t('Inventions and inventors','Erfindungen und Erfinder'),
     text:t('Drawings of inventions, the people behind them and the fairs that showed them.','Erfindungen in Zeichnungen, ihre Köpfe und die Ausstellungen, die sie zeigten.'),
-    rows:[[t('Inventions','Erfindungen'),'#history?inventions'],[t('German inventors','Deutsche Erfinder'),'#history?inventors'],[t('World’s fairs','Weltausstellungen'),'#history?fairs'],[t('Works on the map','Werke auf der Karte'),'#history?area=ŝ']]},
+    rows:[[t('Inventions','Erfindungen'),'#history?inventions'],[t('German inventors','Deutsche Erfinder'),'#history?inventors'],[t('World’s fairs','Weltausstellungen'),'#history?fairs'],[t('Steam engine at work','Dampfmaschine in Bewegung'),'#history?specials=watt-engine']]},
   {id:'research',row:'research',name:t('Social Spaces and Structures','Soziale Räume und Strukturen'),kicker:t('Research · PhD project','Forschung · Promotionsprojekt'),
     lead:t('How did social hierarchy become established in the Neolithic?','Wie etablierte sich soziale Hierarchie in der Jungsteinzeit?'),
     text:t('The dissertation follows social differences between 4000 and 1701 BCE. Dated sites and test questions examine it with open data.','Die Dissertation verfolgt soziale Unterschiede zwischen 4000 und 1701 v. Chr. Datierte Fundorte und Prüffragen untersuchen sie mit offenen Daten.'),

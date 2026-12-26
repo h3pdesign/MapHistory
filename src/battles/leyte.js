@@ -105,7 +105,7 @@ const plan=[
 // CODE|army|class|Name~German|commander|main guns|killed|wounded|killed and wounded together|||look|fate
 const ships=`
 YAM|0|yamato|Yamato|Vice Admiral Kurita · Vice Admiral Ugaki|9|||||||yamato
-MUS|0|yamato|Musashi|Rear Admiral Inoguchi Toshihira|9|1023||||||musashi
+MUS|0|musashi|Musashi|Rear Admiral Inoguchi Toshihira|9|1023||||||musashi
 NAG|0|nagato|Nagato||8|||||||
 KON|0|kirishima|Kongō|Vice Admiral Suzuki Yoshio|8|||||||
 HAR|0|kirishima|Haruna||8|||||||
@@ -259,7 +259,7 @@ export default steamBattle({
     ['39:22',['Outcome','Ausgang'],['The Zuihō sinks at 15:27, the Chiyoda in the late afternoon. Japan has lost four carriers, three battleships and most of its heavy cruisers. Without fuel and planes its fleet never fights as a whole again. From now on Japan sends its pilots to their death. The Americans keep their hold on the Philippines.','Um 15:27 sinkt die Zuihō, am späten Nachmittag die Chiyoda. Japan hat vier Träger, drei Schlachtschiffe und die meisten seiner Schweren Kreuzer verloren. Ohne Treibstoff und Flugzeuge kämpft seine Flotte nie wieder als Ganzes. Von nun an schickt Japan seine Piloten in den Tod. Die Amerikaner behaupten sich auf den Philippinen.']]
   ],
   ships,fates,
-  types:{'Aircraft carrier':'zuikaku zuiho chitose2 essex independence casablanca',Battleship:'yamato nagato kirishima fuso ise iowa colorado tennessee pennsylvania',Cruiser:'myoko takao mogami mogami44 tone agano nagara cleveland northampton portland astoria','Destroyer or torpedo boat':'kagero fubuki akizuki fletcher butler ptboat'},
+  types:{'Aircraft carrier':'zuikaku zuiho chitose2 essex independence casablanca',Battleship:'yamato musashi nagato kirishima fuso ise iowa colorado tennessee pennsylvania',Cruiser:'myoko takao mogami mogami44 tone agano nagara cleveland northampton portland astoria','Destroyer or torpedo boat':'kagero fubuki akizuki fletcher butler ptboat'},
   burning:{PRI:[.53,'17:50'],MUS:[1.35,2.6],PTB:['26:07',3.99],FUS:[4.5,'27:50'],YMS:['27:56','28:19'],MOG:['28:02','37:00'],ASA:['27:20','31:20'],MIC:['27:20','27:58'],KUM:[9.55,'34:00'],GAM:['32:12','33:07'],HOE:['31:55','32:55'],JOH:[9.75,12.99],ROB:['32:52',12.99],CTS:['32:38','33:37'],CYD:['33:00',16],AKI:[11.4,11.55],ZUH:['33:05','34:20'],CHO:['32:58',16],CHI:['33:08',16],STL:[13.52,13.99],KAL:[13.75,13.99],ZUI:[14.5,'38:14'],SUZ:['36:00','37:22']},
   sinking:{MUS:[2.42,2.95,-85,9],YMS:[7.45,7.96,-88,3],ZUI:[15.42,15.95,-80,-8],AKI:[11.52,11.9,14,-16]},
   blast:{YMG:5.5},

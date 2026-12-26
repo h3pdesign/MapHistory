@@ -1,7 +1,6 @@
 // Ships of the German navy, 1935 to 1945, for the ships register. Fields as in steelClasses.js. Lengths and beams are those in data/kriegsmarine.txt;
 // the order of guns, funnels and masts follows published layouts. The superstructures are simplified and all paint is plain grey.
-import {atlantic} from './atlanticClasses.js'
-import {steel2} from './steelClasses2.js'
+import {tirpitzCranes,atlantic} from './atlanticClasses.js'
 const at=(base,more)=>({...base,...more})
 const pairs=(list,z,h,type)=>list.flatMap(f=>[[f,z,h,90,type],[f,-z,h,-90,type]])
 const mix=(a,b,k)=>a+(b-a)*k
@@ -10,8 +9,7 @@ const fleet={grey:[.15,.163,.17],hull:[.1,.112,.12],deck:[.27,.2,.125]},light={g
 // Battleships and cruisers
 const scharnhorst39={L:234.9,B:30,german:1,paint:fleet,deck:[[0,9.4],[.84,7]],guns:[[.205,0,10.4,0,'k28'],[.285,0,13.8,0,'k28'],[.785,0,10.2,180,'k28'],...pairs([.4,.6],11.6,10.4,'k15t'),...pairs([.36,.46,.66],10.6,12.8,'k10')],
   funnels:[[.485,7.6,6.4,30]],masts:[[.405,45,'p',0],[.6,44,'p',0]],houses:[[.33,.71,20,9.4,3],[.335,.44,14,12.4,3],[.35,.43,11,15.4,3],[.365,.42,8.6,18.4,6],[.375,.41,7.2,24.4,5.4],[.37,.415,9.2,29.8,2.4],[.545,.7,12,12.4,3],[.63,.69,8.4,15.4,3.6]],boats:[.44,.57,15.6],cranes:[[.52,1],[.52,-1]]}
-const tirpitz41=at(atlantic.bismarck41,{paint:light}),hipper39=at(atlantic.eugen41,{L:205.9,B:21.3,paint:light})
-const deutschland33=at(steel2.spee,{L:186,B:20.7,paint:fleet,houses:[[.29,.68,12.6,8.2,2.8],[.3,.44,9.6,11,2.8],[.35,.42,7.4,13.8,3],[.365,.41,6,16.8,3],[.6,.66,8,11,3.2],[.61,.645,4.4,14.2,4]],masts:[[.4,40,'p',25],[.575,34,'p',0]]})
+const tirpitz41=at(atlantic.bismarck41,{paint:{...light,roof:[.17,.18,.185]},struts:tirpitzCranes}),hipper39=at(atlantic.eugen41,{L:205.9,B:21.3,paint:light})
 const schlesien36={L:127.6,B:22.2,german:1,ram:1,paint:light,deck:[[0,8.4],[.76,6]],guns:[[.205,0,9.6,0,'k28d'],[.79,0,7.4,180,'k28d']],funnels:[[.42,8,4.4,23],[.56,4.2,3.8,22]],masts:[[.315,40,'h',24],[.68,36,'p',20]],
   houses:[[.28,.72,14,8.4,2.6],[.29,.36,10,11,2.8],[.62,.7,9,11,2.6]],bridge:[.31,13.8,1],battery:[[.36,.64,5,5,'c6']],boats:[.42,.6,12],cranes:[[.52,1],[.52,-1]]}
 const koenigsberg29={L:174,B:15.3,german:1,paint:fleet,deck:[[0,8.4],[.72,5.8]],guns:[[.215,0,9.4,0,'k15r'],[.7,1.2,9.6,180,'k15r'],[.79,-1.2,7,180,'k15r'],...pairs([.6],5.6,9.4,'k10')],funnels:[[.43,4.6,3.4,21],[.545,4.6,3.4,21]],masts:[[.345,37,'p',22],[.61,32,'p',0]],
@@ -135,5 +133,5 @@ const boats={
   uxvii:boat(39,4.5,4.3,.9,[.42,3.6,1.5,2.1],{sleek:1,one:1}),uxviib:boat(41.5,4.5,4.3,.9,[.42,3.6,1.5,2.1],{sleek:1,one:1}),
   uxxi:boat(76.7,8,6.3,1.4,[.44,13.4,2.7,3.2],{sleek:1,flak:1}),uxxiii:boat(34.7,3,3.7,.7,[.42,4.2,1.3,2],{sleek:1,one:1})
 }
-export const kriegsmarine={scharnhorst39,tirpitz41,hipper39,deutschland33,schlesien36,koenigsberg29,leipzig31,nuernberg35,emden25,zeppelin38,z1934,z1936,z1936a,z1936b,t1923,t1924,t1935,t1937,t1939,f1935,m1935,m1940,m1943,s1940,s1939,s1933,s1931,freighter,tanker,tender,yacht,gunship,...boats}
+export const kriegsmarine={scharnhorst39,tirpitz41,hipper39,schlesien36,koenigsberg29,leipzig31,nuernberg35,emden25,zeppelin38,z1934,z1936,z1936a,z1936b,t1923,t1924,t1935,t1937,t1939,f1935,m1935,m1940,m1943,s1940,s1939,s1933,s1931,freighter,tanker,tender,yacht,gunship,...boats}
 export const kriegsmarineGuns={k28:[12,10.8,3.4,3,12,.36,145],k28d:[9.6,8,3,2,7.6,.36,140],k15r:[7.4,6.6,2.7,3,6.6,.19,145],k15s:[2.6,2.6,2.4,1,5.6,.2,120],z12:[3.4,3,2.3,1,4.4,.14,150],z15:[3.8,3.2,2.4,1,5.4,.17,150],z15t:[6,5,2.6,2,5.6,.17,140],t10:[2.6,2.4,2.1,1,3.6,.12,150],f37:[1.2,1.2,1,2,1.8,.05,150],f2:[.8,.8,.8,1,1.3,.04,150]}

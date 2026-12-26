@@ -1021,6 +1021,13 @@ Three specials under **Inventions** follow one kind of machine from its beginnin
 - 8 were drawn for MapHistory because no original with a free licence was found: fire arrow, injection pump, Flying Hamburger, Sputnik, Vostok, Ariane 1, common rail and Falcon 9. They are marked **Redrawn**. Main dimensions of the rockets are to scale. The injection pump and common rail show only the principle, and no drawing of the fire arrow of 1232 survives.
 - Some engravings show a later or typical machine of the kind. The line below each says so.
 
+**Watt's engine at work** is the first tile of the steam engine. It shows the engine of 1788 in section, running, with its boiler, four valves, condenser, three pumps, parallel motion, sun and planet wheels, flywheel and governor. A tour of ten steps leads through it, a tap names each of 23 parts, and the wheel turns by hand. A slider changes how many of the 43 polishing machines it drives, and the governor answers. The page opens with `#history?specials=watt-engine`.
+
+- Arrangement: engraving of a Boulton & Watt engine of 1784 in Thurston. The sun and planet wheels and the governor follow the [engine of 1788](https://collection.sciencemuseumgroup.org.uk/objects/co50948/rotative-steam-engine-by-boulton-and-watt-1788) in the Science Museum, London.
+- Bore of 18¾ inches and stroke of 4 feet are the figures commonly given for that engine. The museum's page does not state them. **All other sizes are estimated**, and some parts are moved side by side so that they can be seen.
+- `src/steamEngine/motion.js` calculates the linkage exactly and the pressures, speed and governor with a simple model: boiler at 1.2 bar, condenser at 0.12 bar. Its figures are not measurements. With all machines on, the steam does about 10 kilowatts of work at 24 double strokes a minute.
+- `src/steamEngine/drawing.js` holds the drawing, `src/steamEngine/texts.js` the words of parts and tour.
+
 `data/specials.txt` holds the machines, parts and further events, `data/chronology-specials.txt` 14 events of its own. `python3 scripts/history.py`, then `python3 scripts/specials.py`, build `public/specials`. The address `#history?specials=diesel` opens one of them.
 
 ## Prussia

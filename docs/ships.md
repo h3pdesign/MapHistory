@@ -160,8 +160,17 @@ A ship has a folder there with four files:
 
 - Measured on the general plans of the yard, [Blohm & Voss ship 509, 1:200, 16 sheets](https://archive.org/details/yn509bogp193x) from the Bundesarchiv (RM 25). They are linked, not copied. They are stamped "Vorläufige Zeichnung" and "Unberichtigt", so the finished ship may differ in details.
 - [plan.js](../src/shipyard/bismarck/plan.js) holds the hull (twelve cross-sections, deck edge, stem, stern, limits of the 22 sections), [yard.js](../src/shipyard/bismarck/yard.js) the superstructure, guns, rooms and the plans of its decks. Metres: x is the frame, counted from the after end of the waterline, z the height above the keel. [A test](../src/shipyard/bismarck/bismarck.test.js) compares the hull with the figures of José M. Rico's pages at [kbismarck.com](https://www.kbismarck.com/), which also give the armour. The area of the waterline comes out 2.4 percent smaller than published.
-- Not on the plans: radar, the two mounts with four 2 cm barrels, boats, paint. Windows, doors, furniture and machines are placed freely, and marked so.
+- Not on the plans: radar, the two mounts with four 2 cm barrels, boats, paint. In the special the places of the boats are assumed. Windows, doors, furniture and machines are placed freely, and marked so.
 - [page.js](../src/shipyard/bismarck/page.js) sets `foot: 1`, so that [shipDrawing.js](../src/shipDrawing.js) gives metres only.
+
+## Models after plans and photographs
+
+- Admiral Graf Spee, Deutschland and Admiral Scheer: [panzerschiffe.js](../src/panzerschiffe.js), measured on the general plans 1:200 of [ship 124, Wilhelmshaven](https://archive.org/details/yn124bogp1934) and [ship 219, Deutsche Werke Kiel](https://archive.org/details/yn219bogp193x). No plan of the Scheer was found.
+- Bismarck and Tirpitz: [atlanticClasses.js](../src/atlanticClasses.js) takes hull and superstructure from the files of the special above. Boats, and the cranes of the Tirpitz, follow [the plans of the Tirpitz](https://archive.org/details/yn128bogp1939).
+- Yamato and Musashi: [yamato.js](../src/yamato.js), measured on photographs of the US Navy (trials 1941, fitting out, Musashi 1944, view from the air), since no free plan was found. Breadths and light guns are estimated. State of 1944, guns after [combinedfleet.com](http://www.combinedfleet.com/yamato.htm).
+- A class in [steelShip.js](../src/steelShip.js) can carry outlines from a plan: `lines` (half breadth at the deck and at the water), `forms` (houses; `glass`, `slab`, `open`), `drums` (upright round parts), `struts`, `finders`, `craft` (boats), `plane` or `aircraft`, `tubes4`, `sheer` (line of the deck). Turret outlines come from `germanTurrets` and `japaneseTurrets`. Places count from the bow as a share of the length.
+- What the look of a model rests on stands in `measuredModels` in [shipRegister.js](../src/shipRegister.js).
+- When a model changes, delete its picture in public/ships/models and run `node scripts/ship-pictures.mjs`.
 
 ## The navies compared
 
