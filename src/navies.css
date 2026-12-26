@@ -2,6 +2,8 @@
 #navies{--uk:light-dark(#257de0,#338ced);--de:light-dark(#f47230,#e76624);--fr:light-dark(#00b894,#00a888);--ru:light-dark(#f2a600,#d28e05);--us:light-dark(#ee7fac,#e24d8b);--jp:light-dark(#008a17,#0aac23);--ot:light-dark(#6d5a8f,#a08cc4);--none:light-dark(#9aa5a6,#76827f);
   --war:light-dark(#8a6a3a,#d0aa72);inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:light-dark(#f6f8f7,#121918)}
 #navies.second{--war:light-dark(#4f6472,#9db6c6)}
+/* The sea stays dark in both settings, so its marks keep the colours for dark. */
+#navies :is(.navyHero,.navyRows){--uk:#4a9cf5;--de:#f0762f;--fr:#12b897;--ru:#dc9a14;--us:#ec6aa0;--jp:#24bd3b;--ot:#ab98d0;--none:#8d9a97;--text:#eef3f2}
 #navies[open]{display:flex;flex-direction:column}
 #navies [hidden]{display:none!important}
 #navies>header{flex:none}
@@ -12,12 +14,27 @@
 .navyPage{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
 .navyPage:focus{outline:0}
 .navyPage>section,.navyHero>div,.navyNav>div{width:min(1240px,100% - 48px);margin-inline:auto}
-.navyHero{padding:24px 0 30px;color:#f1ede4;background:linear-gradient(100deg,#17303b,#0f2027)}
+.navyHero{padding-top:24px;color:#f1ede4;background:linear-gradient(#0f2027,#2b4c5a 60%,#6d8a90)}
+/* Ships on the horizon, below them the water with the count of each navy */
+.navyScene{display:flex;align-items:end;justify-content:space-around;width:min(1240px,100% - 48px);margin:26px auto -4px}
+.navyScene svg{display:block;width:auto;height:clamp(16px,2.6vw,32px);fill:color-mix(in srgb,var(--navy) 82%,#0f2027);stroke:none}
+.navyScene i:nth-child(odd) svg{transform:scaleX(-1)}
+#navies .navyDeep{width:100%;padding:20px 0 28px;border-top:2px solid #8fc0cf;background:linear-gradient(#235467,#0d2733)}
+.navyDeep>div{color:var(--text);width:min(1240px,100% - 48px);margin:auto}
+#navies .navyDeep p{margin:0 0 10px;font-size:13.5px;font-weight:600;color:#d5e3e8}
+.navyScore{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.navyScore>div{padding:11px 13px 13px;border:1px solid #ffffff21;border-radius:12px;background:#07181f73}
+#navies .navyScore h3{white-space:nowrap}
+.navyScore>div>div{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:0 6px;margin-top:6px}
+.navyScore b{min-width:30px;font:normal 25px/1.15 var(--serif);font-variant-numeric:lining-nums}
+.navyScore span{font-size:12.5px;color:#c3d3d9}
+.navyScore div>i:not(.navyMark){grid-column:1/-1;width:var(--share);height:6px;border-radius:0 3px 3px 0;background:var(--navy)}
+.navyScore .gone>i:not(.navyMark){background:repeating-linear-gradient(135deg,var(--navy) 0 4px,color-mix(in srgb,var(--navy) 50%,#0d2630) 4px 6px)}
 .navyUp{display:inline-flex;align-items:center;gap:6px;min-height:32px;font-size:13.5px;font-weight:600;color:#b9d0da;text-decoration:none}
 .navyUp svg,.navyLinks svg,.navyBattles svg,.navyClear svg{width:15px;height:15px}
 #navies .navyHero h2{height:auto;margin:5px 0 10px;font:normal 42px/1.1 var(--serif);letter-spacing:-.8px}
 .navyHero p{max-width:640px;margin:0 0 20px;font-size:15.5px;line-height:1.55;color:#d3dadb}
-.navyWars{display:flex;flex-wrap:wrap;gap:8px}
+.navyWars{display:flex;gap:8px}
 #navies .navyWars button{display:grid;justify-items:start;gap:1px;height:auto;min-height:52px;padding:8px 16px;border:1px solid #ffffff3d;border-radius:10px;color:#e6ebeb;background:none;line-height:1.3}
 #navies .navyWars button:hover{background:#ffffff1a}
 #navies .navyWars button[aria-pressed=true]{background:#f1ede4;color:#17303b}
@@ -41,52 +58,59 @@
 #navies table{border-collapse:collapse;font-size:13px}
 #navies details :is(th,td){padding:8px 16px 8px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top;white-space:nowrap;font-variant-numeric:tabular-nums}
 #navies details td:last-child{min-width:240px;white-space:normal}
-/* Fleets above and below the waterline */
-.navyFleets{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
-.navyFleet h3{padding:14px 10px 6px;text-align:center}
-.navyFleet{display:flex;flex-direction:column}
-.navyPlot{position:relative;flex:1;display:flex;min-height:var(--deep);justify-content:center;gap:2px;padding:0 8px;background:linear-gradient(light-dark(#8fbccb,#2f5a6b),light-dark(#c3dbe2,#16303b)) 0 var(--water)/100% calc(100% - var(--water)) no-repeat}
+/* Fleets above and below the waterline, one panel for each class */
+.navyTabs{display:none}
+.navyFleets{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.navyFleet+.navyFleet{border-left:1px solid var(--line)}
+.navyFleet h3{display:flex;align-items:center;gap:9px;padding:14px 16px 4px}
+.navyShape svg{display:block;height:15px;width:auto;fill:var(--muted);stroke:none}
+.navyPlot{position:relative;display:flex;justify-content:center;gap:2px;height:340px;padding:0 10px;background:linear-gradient(light-dark(#7fb2c4,#2f6073),light-dark(#c9e0e6,#122a34)) 0 var(--water)/100% calc(100% - var(--water)) no-repeat}
 .navyPlot:before{content:'';position:absolute;inset:calc(var(--water) - 1px) 0 auto;height:2px;background:light-dark(#39798f,#7db4c7)}
-#navies .navyBar{position:relative;flex:1;max-width:32px;height:auto;padding:0;border-radius:4px;background:none}
+#navies .navyBar{position:relative;flex:1;max-width:58px;height:auto;padding:0;border-radius:6px;background:none}
 #navies .navyBar:hover{background:light-dark(#0000000a,#ffffff12)}
-.navyBar span{position:absolute;left:50%;width:min(20px,86%);transform:translateX(-50%);background:var(--navy)}
+.navyBar span{position:absolute;left:50%;width:min(30px,72%);transform:translateX(-50%);background:var(--navy)}
 .navyBar .above{top:calc(var(--water) - var(--up) - 1px);height:var(--up);border-radius:4px 4px 0 0}
-.navyBar .below{top:calc(var(--water) + 1px);height:var(--down);border-radius:0 0 4px 4px;opacity:.99;background:repeating-linear-gradient(135deg,var(--navy) 0 5px,color-mix(in srgb,var(--navy) 68%,#0d2630) 5px 7px)}
-.navyBar b{position:absolute;left:50%;transform:translateX(-50%);font-size:12px;font-weight:650;line-height:16px;color:var(--text);font-variant-numeric:tabular-nums}
+.navyBar .below{top:calc(var(--water) + 1px);height:var(--down);border-radius:0 0 4px 4px;background:repeating-linear-gradient(135deg,var(--navy) 0 5px,color-mix(in srgb,var(--navy) 68%,#0d2630) 5px 7px)}
+.navyBar b{position:absolute;left:50%;transform:translateX(-50%);font-size:12.5px;font-weight:650;line-height:17px;color:var(--text);font-variant-numeric:tabular-nums}
 .navyBar .above b{bottom:100%}
 .navyBar .below b{top:100%}
-.navyClasses{display:flex;justify-content:center;gap:2px;padding:7px 8px 12px}
-.navyClasses span{flex:1;max-width:32px;font-size:11px;color:var(--muted);writing-mode:vertical-rl;height:88px;display:flex;align-items:center;justify-content:start}
+.navyBar small{position:absolute;inset:auto 0 9px;font-size:11px;font-weight:620;line-height:1.2;text-align:center;color:var(--text)}
 /* One shape for each large warship */
-.navyRows{border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-.navyRow{display:grid;grid-template-columns:172px minmax(0,1fr);gap:20px;padding:18px 20px;border-top:1px solid var(--line)}
+.navyRows{border-radius:16px;color:var(--text);background:linear-gradient(#235467,#123441 22%,#0a1d26)}
+.navyRow{display:grid;grid-template-columns:172px minmax(0,1fr);gap:20px;padding:18px 20px;border-top:1px solid #ffffff1f}
 .navyRow:first-child{border-top:0}
 .navyRow>div:first-child>strong{display:block;font:normal 30px/1.2 var(--serif)}
-.navyRow>div:first-child>span{font-size:12.5px;line-height:1.45;color:var(--muted)}
+.navyRow>div:first-child>span{font-size:12.5px;line-height:1.45;color:#b4c8d0}
 .navyHarbour{display:flex;flex-wrap:wrap;gap:12px 26px}
-.navyGroup small{display:block;margin-bottom:3px;font-size:12px;font-weight:600;color:var(--muted)}
+.navyGroup small{display:block;margin-bottom:3px;font-size:12px;font-weight:600;color:#cddbe0}
 .navyGroup>div{display:flex;flex-wrap:wrap;gap:2px 4px}
 #navies .navyShip{height:30px;padding:0 1px;border-radius:5px;background:none}
-#navies .navyShip:is(:hover,:focus-visible){background:var(--tint)}
+#navies .navyShip:is(:hover,:focus-visible){background:#ffffff2b}
 .navyShip svg{display:block;width:auto;height:19px;fill:var(--navy);stroke:none}
 #navies .navyClear{display:inline-flex;align-items:center;gap:7px;height:auto;min-height:38px;margin-bottom:12px;padding:6px 14px;border:1px solid var(--edge);border-radius:9px;font-size:13.5px;text-align:left}
 .navyTip{position:fixed;z-index:9;display:grid;gap:2px;max-width:280px;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:var(--surface);box-shadow:var(--floating);font-size:12.5px;line-height:1.4;color:var(--muted);pointer-events:none}
 .navyTip strong{font-size:14px;font-weight:650;color:var(--text)}
 /* Who sank whom */
-.navyMatrix{width:100%;min-width:760px;border:1px solid var(--line);background:var(--surface)}
+.navyMatrix{width:100%;border:1px solid var(--line);background:var(--surface)}
 .navyMatrix :is(th,td){height:58px;padding:4px 8px;border:1px solid var(--line);text-align:center}
 .navyMatrix th{font-size:12.5px;font-weight:600;line-height:1.3}
 .navyMatrix :is(tbody th,thead th:first-child){text-align:left;padding-left:14px}
-#navies .navyMatrix .navyDot{display:grid;place-items:center;width:44px;height:44px;margin:auto;padding:0;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--navy) 34%,var(--surface)) calc(var(--size)/2 - 2px),var(--navy) calc(var(--size)/2 - 1.5px) calc(var(--size)/2 - .5px),transparent calc(var(--size)/2));width:max(44px,var(--size));height:max(44px,var(--size));font-size:14px;font-weight:680;color:var(--text)}
+#navies .navyMatrix .navyDot{display:grid;place-items:center;width:44px;height:44px;margin:auto;padding:0;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--navy) 34%,var(--surface)) calc(var(--size)/2 - 2px),var(--navy) calc(var(--size)/2 - 1.5px) calc(var(--size)/2 - .5px),transparent calc(var(--size)/2));--size:var(--big);width:max(44px,var(--size));height:max(44px,var(--size));font-size:14px;font-weight:680;color:var(--text)}
 #navies .navyDot:hover{text-decoration:underline;text-underline-offset:3px}
 .navySums :is(th,td){font-weight:680;background:light-dark(#f3f6f4,#243230)}
+.navyMatrix .short{display:none}
 /* Battles, trade, the dead */
 .navyBattles{margin:0;padding:0;list-style:none}
-.navyBattles li{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:4px 18px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
-.navyBattles time{padding-left:11px;border-left:4px solid var(--war);font-size:13px;font-weight:600;line-height:1.5}
-.navyBattles strong{display:block;font:normal 18px/1.25 var(--serif)}
+.navyBattles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:12px}
+.navyBattles li{display:flex;overflow:hidden;border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:12px;background:var(--surface)}
+.navyBattles li>div{flex:1;min-width:0;padding:13px 16px 14px}
+.navyBattles time{font-size:12.5px;color:var(--muted)}
+.navyBattles strong{display:block;margin:1px 0 2px;font:normal 20px/1.25 var(--serif)}
 .navyWinner{font-size:13px;font-weight:600}
-.navyBattles p{max-width:640px;margin:4px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.navyBattles p{margin:5px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+#navies .navyBattles a{display:block;position:relative;flex:0 0 172px;min-height:118px;color:#fff}
+.navyBattles img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.navyBattles a span{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:5px;padding:22px 10px 8px;font-size:12.5px;background:linear-gradient(transparent,#08171dd9)}
 .navyBattles a,.navyLinks a{display:inline-flex;align-items:center;gap:6px;min-height:36px;font-size:13.5px;font-weight:600;color:var(--accent);text-decoration:none}
 .navyLinks{display:flex;flex-wrap:wrap;gap:4px 24px}
 .navyTrade{display:grid;gap:22px;margin-bottom:26px}
@@ -100,18 +124,43 @@
 .navyDead>div{padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .navyDead>div>strong{display:block;margin:3px 0 9px;font:normal 26px/1.2 var(--serif)}
 .navyDead p{margin:10px 0 3px;font-size:13px;line-height:1.5;color:var(--muted)}
+.navyMissing{display:block;margin:-6px 0 9px;font-size:13.5px;font-weight:600}
 .navyDots{display:flex;flex-wrap:wrap;gap:4px}
 .navyDots i{width:9px;height:9px;border-radius:50%;background:var(--navy)}
-.navyDots.part i{background:none;box-shadow:inset 0 0 0 2px var(--navy)}
+.navyDots .missing{background:none;box-shadow:inset 0 0 0 2px var(--navy)}
 #navies .navyMethod{padding-bottom:60px}
-@media(max-width:900px){
-  .navyFleets{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1000px){
+  .navyScore{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .navyFleets{display:block}
+  .navyFleet{display:none;border:0!important}
+  .navyFleet.chosen{display:block}
+  .navyTabs{display:flex;gap:6px;margin:0 0 12px;overflow-x:auto;scrollbar-width:none}
+  #navies .navyTabs button{flex:none;height:38px;padding:0 14px;border:1px solid var(--edge);border-radius:19px;font-size:13.5px;background:var(--surface)}
+  #navies .navyTabs button[aria-pressed=true]{border-color:var(--accent);color:light-dark(#fff,#10201c);background:var(--accent)}
 }
 @media(max-width:700px){
-  .navyPage>section,.navyHero>div,.navyNav>div{width:calc(100% - 32px)}
-  #navies .navyHero h2{font-size:33px}
-  .navyFleets{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .navyRow{grid-template-columns:minmax(0,1fr);gap:10px;padding:16px 14px}
-  .navyBattles li{grid-template-columns:minmax(0,1fr)}
-  .navyBattles time{width:fit-content}
+  .navyPage>section,.navyHero>div:first-child,.navyNav>div,.navyScene,.navyDeep>div{width:calc(100% - 32px)}
+  #navies .navyHero h2{font-size:34px}
+  .navyScore{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .navyScore>div{padding:10px 11px 12px}
+  #navies .navyWars button{flex:1}
+  .navyScene i:nth-child(n+5){display:none}
+  .navyScene svg{height:20px}
+  .navyRow{grid-template-columns:minmax(0,1fr);gap:9px;padding:14px}
+  .navyRow>div:first-child{display:grid;grid-template-columns:1fr auto;align-items:baseline}
+  .navyRow>div:first-child>span{grid-row:2;grid-column:1/-1}
+  .navyHarbour{gap:9px 20px}
+  .navyGroup>div{gap:0 1px}
+  #navies .navyShip{height:25px}
+  .navyShip svg{height:13px}
+  /* The whole table fits a phone. */
+  .navyMatrix{table-layout:fixed}
+  .navyMatrix :is(th,td){height:42px;padding:0}
+  .navyMatrix th{font-size:10.5px}
+  .navyMatrix tbody th,.navyMatrix thead th:first-child{width:21%;padding:0 4px 0 8px;font-size:11px;overflow-wrap:anywhere;hyphens:auto}
+  .navyMatrix thead .navyMark{display:block;margin:0 auto 3px}
+  .navyMatrix .long{display:none}
+  .navyMatrix .short{display:inline}
+  #navies .navyMatrix .navyDot{--size:var(--small);width:100%;height:42px;font-size:12px}
+  #navies .navyBattles a{flex-basis:104px}
 }

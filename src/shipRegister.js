@@ -7,6 +7,7 @@ import {battles} from './battles/index.js'
 import {yearText} from './artData.js'
 import {fetch} from './files.js'
 import {specials} from './shipSpecials.js'
+import {century,grouped,tileWall} from './tileWall.js'
 import './shipRegister.css'
 
 const t=(en,de)=>language==='de'?de:en
@@ -38,56 +39,74 @@ const countries={
   usa:['United States','Vereinigte Staaten'],confederate:['Confederate States','Konföderierte Staaten'],canada:['Canada','Kanada'],newfoundland:['Newfoundland','Neufundland'],firstnations:['First Nations','First Nations'],argentina:['Argentina','Argentinien'],hawaii:['Hawaii','Hawaii'],australia:['Australia','Australien'],many:['Many peoples','Viele Völker']
 }
 export const known={periods,kinds,countries}
-const STEP=90
+// Type, country and period put the ships into groups, the others into one row.
+const orders={kind:['By type','Nach Typ'],country:['By country','Nach Land'],period:['By period','Nach Zeit'],year:['By year','Nach Jahr'],name:['By name','Nach Namen'],length:['By length','Nach Länge']}
 
 /** The ships register: a wall of all ships of the journeys and sea battles, and a page for each with its model on a stand. */
 export function createShips(leave){
   const el=make('dialog')
   el.id='ships'
   el.innerHTML=`<header><button class="icon" data-back></button><h1></h1><div class="spacer"></div></header>
-    <div class="shipTools"><input type="search"><select data-kind></select><select data-country></select><button type="button" data-story aria-pressed="false"></button><span role="status"></span><div class="shipPeriods" role="group"></div></div>
+    <div class="shipTools"><input type="search"><select data-kind></select><select data-country></select><select data-order></select><button type="button" data-story aria-pressed="false"></button><span role="status"></span><div class="shipPeriods" role="group"></div></div>
     <div class="shipWall"><p class="shipLead"></p><div class="shipSpecials"></div><div class="shipTiles"></div><button class="shipMore"></button></div>
     <article class="shipOne" tabindex="-1" hidden></article>`
   document.body.append(el)
-  const q=s=>el.querySelector(s),header=q('header'),wall=q('.shipWall'),tiles=q('.shipTiles'),one=q('.shipOne'),search=q('[type=search]'),kind=q('[data-kind]'),country=q('[data-country]'),story=q('[data-story]'),more=q('.shipMore'),chips=q('.shipPeriods')
+  const q=s=>el.querySelector(s),header=q('header'),wall=q('.shipWall'),tiles=q('.shipTiles'),one=q('.shipOne'),search=q('[type=search]'),kind=q('[data-kind]'),country=q('[data-country]'),order=q('[data-order]'),story=q('[data-story]'),more=q('.shipMore'),chips=q('.shipPeriods')
   musicButton(header)
   languageButton(header)
   q('[data-back]').append(icon(ArrowLeft))
-  let ships=[],byId=new Map,details,history,found=[],shown=0,period='',current=null,special=null,stage=null,turn=0,top=0,clear=null
+  let ships=[],byId=new Map,details,history,found=[],period='',current=null,special=null,stage=null,turn=0,top=0,clear=null
 
   const nameOf=s=>t(...s.n),picture=s=>`./ships/models/${s.p}.webp`
   const typeOf=s=>t(...details.ships[s.id].type||kinds[s.k].slice(2))
   const span=s=>s.z&&s.z!==s.y?s.y<0&&s.z<0?`${-s.y}–${yearText({y:s.z})}`:`${yearText({y:s.y})} – ${yearText({y:s.z})}`:yearText({y:s.y})
   const image=(s,lazy)=>Object.assign(new Image(432,288),{src:picture(s),alt:'',decoding:'async',...lazy&&{loading:'lazy'}})
   function tile(s){
-    const b=button('shipTile',()=>show(s),image(s,true),make('strong','',nameOf(s)),make('small','',`${span(s)} · ${t(...countries[s.c])}`),make('small','',typeOf(s)),s.m&&make('small','',t(`about ${s.m} men`,`etwa ${s.m} Mann`)))
+    const b=button('shipTile',()=>show(s),image(s,true),make('strong','',nameOf(s)),make('small','',`${span(s)} · ${t(...countries[s.c])}`),make('small','',typeOf(s)),order.value==='length'&&s.l&&make('small','',t(`${metres(s.l)} m long`,`${metres(s.l)} m lang`)),s.m&&make('small','',t(`about ${s.m} men`,`etwa ${s.m} Mann`)))
     b.dataset.ship=s.id
     return b
   }
-  function draw(){
-    const next=found.slice(shown,shown+STEP)
-    shown+=next.length
-    tiles.append(...next.map(tile))
-    more.hidden=shown>=found.length
-    more.textContent=t('Show more ships','Weitere Schiffe zeigen')
+  const rows=tileWall({host:tiles,root:wall,more,tile})
+  const within=(s,p)=>s.y<=p[2]&&(s.z||s.y)>=p[1]
+  // The best known ships stand for their group.
+  const fame=s=>(specials[s.id]?1000:0)+(s.s?100:0)+(details.ships[s.id].battles?.length||0)*10+Math.min(9,history.ships[s.id]?.length||0)-(s.t?500:0)
+  function arrange(){
+    const groups={
+      kind:()=>[kind,grouped(found,s=>s.k,Object.keys(kinds)),id=>t(...kinds[id])],
+      country:()=>{
+        const list=grouped(found,s=>s.c,Object.keys(countries))
+        // Countries with a few ships share the last group.
+        const large=list.filter(([,ships])=>ships.length>4).sort((a,b)=>b[1].length-a[1].length),rest=list.filter(([,ships])=>ships.length<5)
+        return [country,large.length&&rest.length>1?[...large,['',rest.flatMap(([,ships])=>ships)]]:list,id=>id?t(...countries[id]):t('Other countries','Andere Länder')]
+      },
+      period:()=>[null,grouped(found,s=>periods.filter(p=>within(s,p)).map(p=>p[0]),periods.map(p=>p[0]).filter(id=>!period||id===period)),id=>t(...periods.find(p=>p[0]===id)[3])]
+    }[order.value]?.()
+    if(groups?.[1].length>1){
+      const [field,list,title]=groups
+      return rows.groups(list.map(([id,items])=>({title:title(id),items:items.toSorted((a,b)=>fame(b)-fame(a)),open:id?()=>{
+        leaving()
+        field?field.value=id:period=id
+        filter()
+      }:null})))
+    }
+    if(order.value==='name')return rows.list(found.toSorted((a,b)=>nameOf(a).localeCompare(nameOf(b),language,{numeric:true})),s=>normalize(nameOf(s)).match(/[a-z]/)?.[0].toUpperCase())
+    if(order.value==='length')return rows.list(found.toSorted((a,b)=>(b.l||0)-(a.l||0)))
+    rows.list(found,order.value==='year'?s=>century(s.y):null)
   }
   function filter(){
-    const terms=normalize(search.value.trim()).split(/\s+/),within=periods.find(p=>p[0]===period)
-    found=ships.filter(s=>(!kind.value||s.k===kind.value)&&(!country.value||s.c===country.value)&&(story.getAttribute('aria-pressed')!=='true'||s.s)&&(!within||s.y<=within[2]&&(s.z||s.y)>=within[1])&&terms.every(w=>s.words.includes(w)))
+    const terms=normalize(search.value.trim()).split(/\s+/),time=periods.find(p=>p[0]===period)
+    found=ships.filter(s=>(!kind.value||s.k===kind.value)&&(!country.value||s.c===country.value)&&(story.getAttribute('aria-pressed')!=='true'||s.s)&&(!time||within(s,time))&&terms.every(w=>s.words.includes(w)))
     // The ships found stand at the top.
-    q('.shipSpecials').hidden=!!(terms[0]||kind.value||country.value||within||story.getAttribute('aria-pressed')==='true')
-    shown=0
-    tiles.replaceChildren()
-    wall.scrollTop=0
-    draw()
+    q('.shipSpecials').hidden=!!(order.value!=='kind'||terms[0]||kind.value||country.value||time||story.getAttribute('aria-pressed')==='true')
+    arrange()
     if(!found.length)tiles.append(make('p','nothing',t('No ship matches. Try fewer filters.','Kein Schiff passt dazu. Versuchen Sie es mit weniger Filtern.')))
     q('[role=status]').textContent=t(`${number(found.length)} ships`,`${number(found.length)} Schiffe`)
     for(const b of chips.children)b.setAttribute('aria-pressed',String(b.dataset.period===period))
   }
   function options(select,all,list){
-    const before=select.value
-    select.replaceChildren(new Option(all,''),...list.map(([id,name])=>new Option(name,id)))
-    select.value=before
+    const chosen=select.value,before=chosen||list[0][0]
+    select.replaceChildren(...all?[new Option(all,'')]:[],...list.map(([id,name])=>new Option(name,id)))
+    select.value=all&&!chosen?'':before
   }
 
   const outward=(text,href)=>Object.assign(make('a','',text,icon(ArrowUpRight)),{href,target:'_blank',rel:'noopener'})
@@ -236,10 +255,13 @@ export function createShips(leave){
     story.textContent=t('With a story','Mit Geschichte')
     chips.setAttribute('aria-label',t('Period','Zeit'))
     const has=field=>new Set(ships.map(s=>s[field]))
+    order.setAttribute('aria-label',t('Order','Sortierung'))
+    more.textContent=t('Show more ships','Weitere Schiffe zeigen')
+    options(order,null,Object.entries(orders).map(([id,n])=>[id,t(...n)]))
     options(kind,t('All types','Alle Typen'),Object.entries(kinds).filter(([id])=>has('k').has(id)).map(([id,n])=>[id,t(...n)]))
     options(country,t('All countries','Alle Länder'),Object.entries(countries).filter(([id])=>has('c').has(id)).map(([id,n])=>[id,t(...n)]).sort((a,b)=>a[1].localeCompare(b[1],language)))
     chips.replaceChildren(...[['','','',['All periods','Alle Zeiten']],...periods].map(([id,,,n])=>{const b=button('',()=>{period=id;filter()},t(...n));b.dataset.period=id;return b}))
-    q('.shipLead').replaceChildren(t('Every ship of the expeditions, sea battles and voyages in this atlas, the famous ocean liners and the Kriegsmarine, each as a model on a stand. Choose one to turn it and read its story.','Alle Schiffe der Expeditionen, Seeschlachten und Fahrten dieses Atlas, die berühmten Ozeanliner und die Kriegsmarine, jedes als Modell auf einem Sockel. Wählen Sie eines, um es zu drehen und seine Geschichte zu lesen.'),' ',button('',()=>openLink('#zeppelins?list=ships'),t('The airships have their own gallery.','Die Luftschiffe haben eine eigene Galerie.')),' ',
+    q('.shipLead').replaceChildren(t('Every ship of the expeditions, sea battles and voyages in this atlas, the famous ocean liners and the Kriegsmarine, each as a model on a stand. Choose one to turn it and read its story.','Alle Schiffe der Expeditionen, Seeschlachten und Fahrten dieses Atlas, die berühmten Ozeanliner und die Kriegsmarine, jedes als Modell auf einem Sockel. Wählen Sie eines, um es zu drehen und seine Geschichte zu lesen.'),' ',button('',()=>tiles.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),t('Go to the ships by type','Zu den Schiffen nach Typ')),' ',button('',()=>openLink('#models'),t('All models of the atlas, also aircraft, airships and rockets','Alle Modelle des Atlas, auch Flugzeuge, Luftschiffe und Raketen')),' ',
       button('',()=>{search.value='Kriegsmarine';kind.value=country.value=period='';story.setAttribute('aria-pressed','false');filter()},t('Show the Kriegsmarine','Kriegsmarine zeigen')))
     q('.shipSpecials').replaceChildren(...Object.keys(specials).map(id=>specials[id].feature?featureCard(id):specialCard(id)))
     filter()
@@ -257,26 +279,24 @@ export function createShips(leave){
       // The ships of the Kriegsmarine have the facts of their class in common.
       const d=Object.assign(more.ships[s.id],more.classes[more.ships[s.id].as])
       s.s=!!d.story
+      s.l=d.size?.[0]
       byId.set(s.id,s)
       s.words=normalize([...s.n,...kinds[s.k],...countries[s.c],...s.c==='germany'&&s.y>1919&&d.steel?['Kriegsmarine']:[],...d.type||[],s.y,s.z||'',...(d.built||[]).slice(1),...(d.voyages||[]).flatMap(v=>v.slice(3,6)),...(d.battles||[]).flatMap(b=>[...battles.find(x=>x.id===b[0])?.name||[],b[1]&&b[1].length?b[1][0]:''])].join(' '))
     }
     onLanguage(render)
   }).catch(e=>{loading=null;throw e})
-  search.oninput=kind.onchange=country.onchange=filter
+  search.oninput=kind.onchange=country.onchange=order.onchange=filter
   story.onclick=()=>{story.setAttribute('aria-pressed',String(story.getAttribute('aria-pressed')!=='true'));filter()}
-  more.onclick=draw
-  // More tiles follow before the end of the wall is in view.
-  new IntersectionObserver(([e])=>{if(e.isIntersecting&&shown&&!more.hidden)draw()},{root:wall,rootMargin:'600px'}).observe(more)
   q('[data-back]').onclick=()=>back()||leave()
   el.addEventListener('close',quiet)
   el.place=()=>{
-    const ship=current,page=special,above=top,count=shown,chosen=[search,kind,country].map(field=>field.value),was=period,told=story.getAttribute('aria-pressed')
+    const ship=current,page=special,above=top,count=rows.shown,chosen=[search,kind,country,order].map(field=>field.value),was=period,told=story.getAttribute('aria-pressed')
     return ()=>{
-      ;[search,kind,country].forEach((field,i)=>{field.value=chosen[i]})
+      ;[search,kind,country,order].forEach((field,i)=>{field.value=chosen[i]})
       period=was
       story.setAttribute('aria-pressed',told)
       filter()
-      while(shown<count&&!more.hidden)draw()
+      while(rows.shown<count&&!more.hidden)rows.draw()
       if(ship)show(ship)
       else if(page)showSpecial(page)
       top=above
@@ -290,7 +310,7 @@ export function createShips(leave){
     if(s)return show(s)
     back()
     if(link.includes('?')){
-      search.value=query.get('q')||battles.find(b=>b.id===query.get('battle'))?.name[language==='de'?1:0]||'';kind.value=query.get('type')||'';country.value=query.get('country')||'';period=query.get('period')||'';story.setAttribute('aria-pressed',String(query.has('stories')))
+      search.value=query.get('q')||battles.find(b=>b.id===query.get('battle'))?.name[language==='de'?1:0]||'';kind.value=query.get('type')||'';country.value=query.get('country')||'';order.value=Object.hasOwn(orders,query.get('order')||'')?query.get('order'):'kind';period=query.get('period')||'';story.setAttribute('aria-pressed',String(query.has('stories')))
       filter()
     }
   }

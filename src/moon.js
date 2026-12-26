@@ -4,6 +4,7 @@ import {musicButton} from './musicSwitch.js'
 import {openLink} from './links.js'
 import {leaving} from './trail.js'
 import {fetch} from './files.js'
+import {rocketNames} from './modelsData.js'
 import './moon.css'
 
 const t=(en,de)=>language==='de'?de:en,of=pair=>t(...pair)
@@ -27,7 +28,6 @@ const sets={
   now:[['Since 2013','Seit 2013'],m=>+m.a.slice(0,4)>2012],
   all:[['All','Alle'],()=>true]
 }
-const rocketNames={saturnv:'Saturn V',sls:'SLS',r7:['R-7 Sputnik','R-7 Sputnik'],vostok:['Vostok','Wostok'],molniya:['Molniya','Molnija'],soyuz2:['Soyuz-2','Sojus-2'],redstone:'Redstone',atlas:'Atlas LV-3B',atlasagena:'Atlas-Agena',atlascentaur:'Atlas-Centaur',juno:'Juno I',vanguard:'Vanguard',proton:'Proton-K',cz3b:['Long March 3B','Langer Marsch 3B'],cz5:['Long March 5','Langer Marsch 5'],falcon9:'Falcon 9',lvm3:'LVM3',h2a:'H-IIA'}
 const both=n=>Array.isArray(n)?of(n):n
 const year=m=>m.a.slice(0,4)
 const moment=s=>{
