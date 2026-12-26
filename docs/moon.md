@@ -6,11 +6,18 @@ Links: `#moon?mission=apollo11` for one flight, `&fly` starts it, `#moon?view=ea
 
 In the history globe the region “Moon missions and first satellites” (letter `ŏ`) shows the launch sites, the ground below the first flights around the Earth and the landings on the Earth. The switch “Moon with flights” under Layers puts the Moon beside the globe for any years from 1959. In this region it is on from the start.
 
+## Close up
+
+- `public/moon/tiles` holds the Moon in squares: `a`, four times as fine as `moon.webp`, for the whole globe, and `b`, sixteen times as fine, around the landing places. [squares.js](../src/moon/squares.js) loads what the view needs.
+- The Earth is drawn with the relief, land cover and coasts of the history globe ([earthLook.js](../src/moon/earthLook.js)). `public/moon/starts` holds satellite pictures around the launch pads. While a launch site is looked at from near, everything on the Earth that does not belong to it is hidden.
+- `standing()` in [craft.js](../src/moon/craft.js) builds what stands at a landing place, `launchPad()` the pad of a rocket. Enlarged from afar, all have their true size from near.
+- The Apple TV app uses the same scene without the squares, satellite pictures and true-size launches (`fine: false`).
+
 ## Adding a mission
 
 1. Add it to [moon.txt](../data/moon.txt), whose first lines explain the format. Rockets and spacecraft are modelled in [craft.js](../src/moon/craft.js), the way of a flight is made in [flight.js](../src/moon/flight.js).
 2. Run `python3 scripts/moon.py`. It writes `public/moon/missions.json`, and [chronology-moon.txt](../data/chronology-moon.txt) and [history-places-moon.txt](../data/history-places-moon.txt) with the events. Then run `python3 scripts/history.py`.
-3. A landing needs its ground: `python3 scripts/moon.py pictures <folder> <id>`. A photograph comes with `python3 scripts/moon.py photos`.
+3. A landing needs its ground: `python3 scripts/moon.py pictures <folder> <id>`. For the squares around it run the same with `tiles` in place of the id. A new launch pad needs `python3 scripts/moon.py starts <pad>`, and a new rocket its pad in `craft.js`. A photograph comes with `python3 scripts/moon.py photos`.
 
 ## Sources
 
@@ -19,16 +26,19 @@ All pictures and heights are in the public domain.
 - Picture of the Moon and of the landing sites: Lunar Reconnaissance Orbiter, wide angle camera mosaic, 100 m a pixel, NASA / GSFC / Arizona State University, from [USGS Astrogeology](https://astrogeology.usgs.gov/search/map/moon_lro_lroc_wac_global_morphology_mosaic_100m). `wac8k.npy` is the same picture, reduced to 16,384 by 4,096 points or less. Near the poles the brightness comes from the heights instead.
 - Heights: [LOLA global elevation model, 118 m](https://astrogeology.usgs.gov/search/map/moon_lro_lola_dem_118m), NASA / GSFC, `ldem.tif`.
 - Valley of Apollo 17: picture (`a17o.tif`), heights (`a17d.tif`) and surveyed drives (`a17x/`) by Haase and others, [Mapping the Apollo 17 Astronauts’ Positions Based on LROC Data and Apollo Surface Photography](https://doi.org/10.1029/2018EA000408), 2019, from the archive of the Planetary Data System.
+- Ground around the launch sites: contains modified Copernicus Sentinel data 2023 and 2024, from the [open archive of Sentinel-2 pictures](https://registry.opendata.aws/sentinel-2-l2a-cogs/), 10 m a pixel. The days are listed in `SCENES` in [moon.py](../scripts/moon.py).
 - Landing sites: coordinates measured on pictures of the Lunar Reconnaissance Orbiter, see the source of each flight.
 - Photographs: [NASA Image and Video Library](https://images.nasa.gov/).
 - Each flight names its source, mostly NASA.
 
 ## Limits
 
-- Both globes have their true sizes in the flights. The way between them is about seven times too short, and rockets, craft and heights are enlarged. Courses are simplified drawings.
+- Both globes have their true sizes in the flights. The way between them is about seven times too short, and rockets, craft and heights are enlarged, except close to the ground. Courses are simplified drawings.
 - The drives of Apollo 17 follow the survey. The ways of Apollo 11 to 16 join the known stations and are drawn by hand in between, so they are dashed.
-- Outside the valley of Apollo 17 the ground is not sharper than 100 m a pixel. The finest grain close up is made up, as are the clouds of the Earth.
+- Outside the valley of Apollo 17 the ground is not sharper than 100 m a pixel. The grain and small craters close up are made up. Sharper pictures of Apollo 11 to 16 exist in the archive of the orbiter's narrow angle camera but are not used yet.
 - Luna 9, Luna 13 and some crash sites are known to a few kilometres only.
 - The models of rockets and craft follow published sizes and photographs, but are simple. Soviet and Chinese ones are less certain in their details.
+- At places of impact the crater and the pieces are made up; only the place is known. Flag and astronaut beside the lunar modules stand roughly where the photographs show them. Landers all face south, so that they catch the light.
+- Launch pads are simple forms after photographs. The satellite pictures show today's ground, not that of the launch year. The ground there is flat, also in the hills of Xichang.
 - The ground below a flight around the Earth is worked out in [track.js](../src/moon/track.js) from height and tilt of the orbit. Long flights show their first three turns.
 - The short texts were written from general knowledge and point to a source for further reading. Times are in UTC.

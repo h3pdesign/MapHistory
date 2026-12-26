@@ -5,6 +5,7 @@
   python3 scripts/moon.py pictures <folder>   also the pictures; needs rasterio, scipy, pillow, pyshp, and in the folder
                                               ldem.tif, a17o.tif, a17d.tif, a17x/ and wac8k.npy (docs/moon.md says from where)
   python3 scripts/moon.py earth               the picture of the Earth from public/earth; needs numpy and pillow
+  python3 scripts/moon.py starts [names]      the ground around the launch sites from Sentinel-2; needs rasterio and pillow
   python3 scripts/moon.py photos              the photographs from images.nasa.gov
 """
 import json,math,re,sys
@@ -136,6 +137,32 @@ def pictures(folder):
         tone(picture).save(OUT/'moon.webp',quality=62,method=6)
         tone(picture).resize((1024,512),Image.LANCZOS).save(OUT/'moon-small.webp',quality=70,method=6)
 
+    def tile(name,across,x,y):
+        """A square of the globe, with the given number of squares around the equator, for a closer look."""
+        n,edge=1024,8; span=360/across
+        lo=-180+(x+(np.arange(-edge,n+edge)+.5)/n)*span; la=np.clip(90-(y+(np.arange(-edge,n+edge)+.5)/n)*span,-90,90)
+        lo,la=np.meshgrid(lo,la); k=soft(la)
+        with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR'),rasterio.open(WAC,**({'overview_level':1} if across<32 else {})) as sharp,rasterio.open(folder/'ldem.tif') as dem:
+            picture=sheet(sharp,lo,la,180) if k.min()<1 else 0
+            if k.max()>0:
+                h=gaussian_filter(sheet(dem,lo,la,0,max(1,round(dem.width/across/n)))*.5,.6); gy,gx=np.gradient(h,math.pi*2*R/across/n)
+                light=(-gx/np.maximum(np.cos(np.radians(la)),.05)*-.62+gy*.35+.7); light/=np.sqrt(gx*gx+gy*gy+1)*.7
+                b=map_coordinates(broad,[(.5-la/180)*2048-.5,(lo+180)/360*4096-.5],order=1,mode='nearest')
+                picture=picture*(1-k)+np.clip(light,0,2)**1.7*b*k
+        # A little more edge, which the reduction took away
+        picture=picture+.25*(picture-gaussian_filter(picture,1.1))
+        tone(picture).crop((edge,edge,n+edge,n+edge)).save(OUT/f'tiles/{name}-{x}-{y}.webp',quality=42,method=6)
+    def tiles(missions):
+        """The whole Moon four times as fine as moon.webp, and sixteen times around the landing places."""
+        (OUT/'tiles').mkdir(exist_ok=True)
+        near=set()
+        for lon,lat in (m['at'] for m in missions if 'at' in m):
+            wide=1.7/max(.2,math.cos(math.radians(lat)))
+            near|={(int((lon+dx+180)%360//5.625),int((90-lat-dy)//5.625)) for dx in (-wide,0,wide) for dy in (-1.7,0,1.7)}
+        jobs=[('a',16,x,y) for x in range(16) for y in range(8)]+[('b',64,*t) for t in sorted(near)]
+        with ThreadPoolExecutor(4) as pool: list(pool.map(lambda j:tile(*j),jobs))
+        (OUT/'tiles/index.json').write_text(json.dumps([{'name':'a','across':16},{'name':'b','across':64,'tiles':[f'{x}-{y}' for x,y in sorted(near)]}],separators=(',',':')))
+
     def places(lon,lat,half,size):
         """Longitude and latitude of a square of ground, north up, true distances from its middle."""
         d=(np.arange(size)/(size-1)*2-1)*half
@@ -177,11 +204,55 @@ def pictures(folder):
     survey(folder); _,missions,_=read()
     only=sys.argv[3:]
     if not only or 'globe' in only: globe()
+    if not only or 'tiles' in only: tiles(missions)
     last=next(m for m in missions if m['id']=='apollo17')
     if not only or 'valley' in only:
         valley('apollo17-valley',unproject(150,611650),5800,2048,68); valley('apollo17-camp',last['at'],450,1024,72)
     grounds=[m for m in missions if 'at' in m and (not only or m['id'] in only)]
     with ThreadPoolExecutor(6) as pool: print(*pool.map(site,grounds))
+
+# Clear views of the launch sites: Sentinel-2 pictures of one day each, 10 m a pixel
+SCENES={
+    'cape':['S2B_17RNM_20240414_0_L2A'],
+    'sriharikota':['S2B_44PMA_20230306_0_L2A','S2B_44PMV_20230306_0_L2A','S2B_44PLA_20230306_0_L2A','S2B_44PLV_20230306_0_L2A'],
+    'tanegashima':['S2B_52RFU_20240316_0_L2A','S2B_52RGU_20240316_0_L2A'],
+    'tyuratam':['S2A_41TNL_20230927_0_L2A','S2A_41TNM_20230927_0_L2A','S2A_41TML_20230927_0_L2A','S2A_41TMM_20230927_0_L2A'],
+    'vostochny':['S2A_52UDC_20240820_0_L2A'],
+    'wenchang':['S2A_49QDB_20240401_1_L2A','S2A_49QEB_20240401_0_L2A'],
+    'xichang':['S2B_48RTS_20240218_0_L2A','S2B_48RTR_20240218_0_L2A','S2B_47RQM_20240218_0_L2A','S2B_47RQL_20240218_0_L2A'],
+}
+def starts(pads):
+    """The ground around the launch sites: 60 km across once for each region, and 8 km around each pad."""
+    import numpy as np,rasterio
+    from concurrent.futures import ThreadPoolExecutor
+    from PIL import Image
+    from rasterio.vrt import WarpedVRT
+    from rasterio.transform import from_bounds
+    from scipy.ndimage import distance_transform_edt
+    from scipy.ndimage import distance_transform_edt
+    from scipy.ndimage import distance_transform_edt
+    (OUT/'starts').mkdir(exist_ok=True)
+    def ground(job):
+        name,scenes,(lon,lat),half,size=job; whole=np.zeros((3,size,size),'uint8')
+        with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR'):
+            for scene in SCENES[scenes]:
+                _,square,day,*_=scene.split('_')
+                with rasterio.open(f'/vsicurl/https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/{int(square[:-3])}/{square[-3]}/{square[-2:]}/{day[:4]}/{int(day[4:6])}/{scene}/TCI.tif') as f, \
+                     WarpedVRT(f,crs=f'+proj=aeqd +lat_0={lat} +lon_0={lon} +R=6371000 +units=m',transform=from_bounds(-half,-half,half,half,size,size),width=size,height=size,resampling=rasterio.enums.Resampling.average if half>9000 else rasterio.enums.Resampling.cubic,nodata=0) as v:
+                    part=v.read(); empty=whole.max(0)<3; whole[:,empty]=part[:,empty]
+        p=whole.astype('float32'); seen=p.max(0)>2
+        print(name,'without picture',round(float((~seen).mean()),3))
+        grey=p.mean(0); gain=min(1.3,175/np.percentile(grey,97)); p=255*np.clip(p*gain/255,0,1)**.92
+        picture=Image.fromarray(p.astype('uint8').transpose(1,2,0))
+        # Where the satellite saw nothing, the picture fades into the map below.
+        if not seen.all(): picture.putalpha(Image.fromarray((255*np.clip(distance_transform_edt(seen)/70,0,1)).astype('uint8')))
+        picture.save(OUT/f'starts/{name}.webp',quality=66 if half<9000 else 60,method=6)
+    region=lambda id:id if id in SCENES else 'tyuratam' if id=='proton' else 'cape'
+    jobs=[(k+'-wide',k,[-80.575,28.53] if k=='cape' else pads[k]['at'],30000,1024) for k in SCENES]+[(k,region(k),p['at'],4000,900) for k,p in pads.items()]
+    jobs=[j for j in jobs if not sys.argv[2:] or j[0] in sys.argv[2:]]
+    jobs=[j for j in jobs if not sys.argv[2:] or j[0] in sys.argv[2:]]
+    jobs=[j for j in jobs if not sys.argv[2:] or j[0] in sys.argv[2:]]
+    with ThreadPoolExecutor(4) as pool: list(pool.map(ground,jobs))
 
 def earth():
     """A small picture of the Earth from the globe of the other sections."""
@@ -214,6 +285,7 @@ if __name__=='__main__':
     if step=='pictures': pictures(Path(sys.argv[2]))
     pads,missions,names=read()
     if step=='earth': earth()
+    if step=='starts': starts(pads)
     if step=='photos': photos(missions)
     events(pads,missions); ways(missions)
     for m in missions:

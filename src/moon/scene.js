@@ -4,8 +4,12 @@ import {LineGeometry} from 'three/addons/lines/LineGeometry.js'
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js'
 import {fetch} from '../files.js'
 import {EARTH,EARTH_R,GAP,MOON,flight,kindOf,moonPlace,onEarth,onMoon,route} from './flight.js'
-import {flame as makeFlame,pad as makePad,parachutes,rocket,rover,spacecraft} from './craft.js'
+import {flame as makeFlame,launchPad,metresOf,pad as makePad,parachutes,rocket,rover,rocketHeight,roverMetresOf,spacecraft,standing,thing} from './craft.js'
+import {squares} from './squares.js'
+import {earthLook,earthTiles} from './earthLook.js'
 
+/** One metre in the units of the scene. */
+const METRE=.001/MOON
 const V=T.Vector3,{clamp,lerp,smoothstep}=T.MathUtils,rad=Math.PI/180,Y=new V(0,1,0),GRID=129
 export const colours={walk:'#ffc24a',round:'#ff9d5c',rover:'#6fd3a5',sample:'#7db8ff',lander:'#c3a6ff',probe:'#d5dae0',crash:'#ff7a6b',satellite:'#ffe27a',vostok:'#ff8f7a',mercury:'#8fd0ff'}
 /** The pictures of the ground at a landing site, each sharper than the last: file, middle, metres from the middle to the edge. */
@@ -46,8 +50,8 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
     material.userData.uniforms=uniforms
     material.onBeforeCompile=shader=>{
       Object.assign(shader.uniforms,uniforms)
-      shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vAt;varying vec2 vPlace;').replace('#include <begin_vertex>','#include <begin_vertex>\nvAt=position;vPlace=uv;')
-      shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vAt;varying vec2 vPlace;'+declare).replace('#include <map_fragment>','#include <map_fragment>\n'+paint)
+      shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vAt;varying vec2 vPlace,vOff;').replace('#include <begin_vertex>','#include <begin_vertex>\nvAt=position;vPlace=uv;vOff=uv-.5;')
+      shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vAt;varying vec2 vPlace,vOff;'+declare).replace('#include <map_fragment>','#include <map_fragment>\n'+paint)
     }
     material.customProgramCacheKey=()=>declare+paint
     return material
@@ -85,6 +89,27 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
     scene.add(stars)
   }
 
+  /* Finer pictures of both globes, which load as the camera comes closer. The app for Apple TV does without them. */
+  let moonSquares=null,earthSquares=null,earthAsked=null
+  if(fine)fetch('./moon/tiles/index.json').then(r=>r.json()).then(levels=>{
+    moonSquares=squares({parent:scene,radius:1,wake:()=>wake(),base:4096,direction:onMoon,limit:H*ratio>1300?40:28,anisotropy:Math.min(8,renderer.capabilities.getMaxAnisotropy()),
+      levels:levels.map(({name,across,tiles})=>({size:360/across,west:-180,north:90,pixels:1024,tiles:tiles||null,file:id=>`./moon/tiles/${name}-${id}.webp`})),
+      material:map=>{map.colorSpace=T.SRGBColorSpace;return ground(map,{cut},'uniform vec4 cut;','if(dot(normalize(vAt),cut.xyz)>cut.w)discard;')}})
+    moon.scale.setScalar(1-6e-5)
+    wake()
+  }).catch(e=>console.warn(e))
+  /** The Earth as the history globe shows it, once somebody looks at it from near. */
+  function detailedEarth(){
+    earthAsked??=earthTiles(renderer).then(({world,levels})=>{
+      if(disposed)return
+      sea.material.dispose()
+      sea.material=earthLook(world)
+      sea.scale.setScalar(1-2e-4)
+      earthSquares=squares({parent:earth,radius:EARTH_R,wake:()=>wake(),base:5400,direction:onEarth,limit:18,anisotropy:1,levels,material:map=>earthLook(world,map)})
+      wake()
+    }).catch(e=>console.warn(e))
+  }
+
   /* The ground of a landing site. */
   const sites=new Map()
   let site=null
@@ -94,39 +119,7 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
       const [map,heights]=await Promise.all([picture(`sites/${file}.webp`),fetch(`./moon/sites/${file}.bin`).then(r=>{if(!r.ok)throw Error(file);return r.arrayBuffer()})])
       return {at,half,map,heights:new Int16Array(heights)}
     }))
-    const group=new T.Group()
-    group.visible=false
-    parts.forEach((p,i)=>{
-      const middle=onMoon(...p.at),north=new V().crossVectors(new V().crossVectors(Y,middle),middle).negate().normalize(),east=new V().crossVectors(north,middle).normalize()
-      Object.assign(p,{middle,north,east})
-      const at=new Float32Array(GRID*GRID*3),uv=new Float32Array(GRID*GRID*2),index=[]
-      for(let r=0;r<GRID;r++)for(let c=0;c<GRID;c++){
-        const k=r*GRID+c,x=(c/(GRID-1)*2-1),y=1-r/(GRID-1)*2
-        const q=place(p,x*p.half,y*p.half),edge=i?1:1-smoothstep(Math.max(Math.abs(x),Math.abs(y)),.78,.9)
-        q.multiplyScalar(1+p.heights[k]*edge/1000/MOON).sub(middle)
-        at.set([q.x,q.y,q.z],k*3)
-        uv.set([c/(GRID-1),1-r/(GRID-1)],k*2)
-        if(r<GRID-1&&c<GRID-1)index.push(k,k+GRID,k+1,k+1,k+GRID,k+GRID+1)
-      }
-      const g=new T.BufferGeometry()
-      g.setAttribute('position',new T.BufferAttribute(at,3))
-      g.setAttribute('uv',new T.BufferAttribute(uv,2))
-      g.setIndex(index)
-      const inner=parts[i+1],hole=new V(0,0,0)
-      if(inner){const [x,y]=spread(p,inner.at);hole.set(x/p.half,y/p.half,inner.half/p.half*.9)}
-      const material=ground(p.map,{hole:{value:hole},wide:{value:p.half*2},soft:{value:i?.93:.88}},'uniform vec3 hole;uniform float wide,soft;'+noise,`
-        vec2 q=vPlace*2.-1.,far=abs(q-hole.xy);
-        if(max(far.x,far.y)<hole.z)discard;
-        diffuseColor.a*=1.-smoothstep(soft,.99,max(abs(q.x),abs(q.y)));
-        // Grain finer than the picture, only where the camera is near. It is made up.
-        vec2 m=vPlace*wide;float step=max(length(dFdx(m)),length(dFdy(m))),grain=0.,size=wide/700.;
-        for(int k=0;k<4;k++){grain+=(noise(m/size)-.5)*(1.-smoothstep(size*.25,size*.6,step));size*=.41;}
-        diffuseColor.rgb*=1.+grain*.2;`,{transparent:true,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1-i,polygonOffsetUnits:-1-i})
-      const mesh=new T.Mesh(g,material)
-      mesh.position.copy(middle)
-      mesh.renderOrder=1+i
-      group.add(mesh)
-    })
+    const group=lay(parts)
     scene.add(group)
     const made={m,parts,group,lines:[]}
     for(const w of m.w||[]){
@@ -145,15 +138,105 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
     sites.set(m.id,made)
     return made
   }
-  const place=(p,x,y)=>{const r=Math.hypot(x,y),c=r/MOON/1000;return r?p.middle.clone().multiplyScalar(Math.cos(c)).addScaledVector(p.east,x/r*Math.sin(c)).addScaledVector(p.north,y/r*Math.sin(c)):p.middle.clone()}
-  const spread=(p,at)=>{const q=onMoon(...at),z=q.dot(p.middle),x=q.dot(p.east),y=q.dot(p.north),l=Math.hypot(x,y),c=Math.atan2(l,z)*MOON*1000;return l?[x/l*c,y/l*c]:[0,0]}
+  /** Lays square pictures of the ground on a globe, each finer one inside the one before. */
+  function lay(parts,direction=onMoon,radius=1){
+    const group=new T.Group()
+    group.visible=false
+    parts.forEach((p,i)=>{
+      p.radius=radius
+      const middle=direction(...p.at),north=new V().crossVectors(new V().crossVectors(Y,middle),middle).negate().normalize(),east=new V().crossVectors(north,middle).normalize()
+      Object.assign(p,{middle,north,east})
+      const GRID=p.heights?129:65,at=new Float32Array(GRID*GRID*3),uv=new Float32Array(GRID*GRID*2),index=[],origin=middle.clone().multiplyScalar(radius)
+      for(let r=0;r<GRID;r++)for(let c=0;c<GRID;c++){
+        const k=r*GRID+c,x=(c/(GRID-1)*2-1),y=1-r/(GRID-1)*2
+        const q=place(p,x*p.half,y*p.half),edge=i?1:1-smoothstep(Math.max(Math.abs(x),Math.abs(y)),.78,.9)
+        q.multiplyScalar(p.heights?radius+p.heights[k]*edge*METRE:radius*(1-(parts.length-1-i)*8e-7)).sub(origin)
+        at.set([q.x,q.y,q.z],k*3)
+        uv.set([c/(GRID-1),1-r/(GRID-1)],k*2)
+        if(r<GRID-1&&c<GRID-1)index.push(k,k+GRID,k+1,k+1,k+GRID,k+GRID+1)
+      }
+      const g=new T.BufferGeometry()
+      g.setAttribute('position',new T.BufferAttribute(at,3))
+      g.setAttribute('uv',new T.BufferAttribute(uv,2))
+      g.setIndex(index)
+      const inner=parts[i+1],hole=new V(0,0,0)
+      if(inner){const [x,y]=spread(p,inner.at);hole.set(x/p.half,y/p.half,inner.half/p.half*.9)}
+      const material=ground(p.map,{hole:{value:hole},wide:{value:p.half*2},soft:{value:p.heights?i?.93:.88:i?.72:.45}},'uniform vec3 hole;uniform float wide,soft;'+noise,`
+        vec2 q=vPlace*2.-1.,far=abs(q-hole.xy);
+        if(max(far.x,far.y)<hole.z)discard;
+        diffuseColor.a*=1.-smoothstep(soft,.99,max(abs(q.x),abs(q.y)));
+        ${p.heights?'':'diffuseColor.rgb/=1.+.4*diffuseColor.rgb;'}
+        // Grain finer than the picture, only where the camera is near. It is made up.
+        vec2 m=vOff*wide;float step=max(length(dFdx(m)),length(dFdy(m))),grain=0.,size=wide/700.;
+        for(int k=0;k<${p.heights?1:6};k++){grain+=(noise(m/size)-.5)*(1.-smoothstep(size*.25,size*.6,step));size*=.41;}
+        // Close to a lander: clods and small hollows, lit from the upper left like the pictures.
+        ${p.heights?`for(int k=0;k<10;k++){
+          if(size<step*1.7||size<.02)break;
+          float show=(1.-smoothstep(size*.25,size*.6,step))*(1.-smoothstep(1.5,9.,step));
+          vec2 n=mat2(.8,.6,-.6,.8)*m/size+float(k)*17.3;
+          grain+=show*1.5*(noise(n)-noise(n+vec2(-.16,.34)));
+          vec2 cell=floor(n*.3),off=fract(n*.3)-.5-(vec2(hash(cell),hash(cell+7.7))-.5)*.5;
+          float r=.1+.14*hash(cell+3.1),d=length(off)/r;
+          if(hash(cell+1.9)>.45)grain+=show*2.1*dot(off/r,vec2(.35,-.8))*(1.-smoothstep(.75,1.05,d))*smoothstep(0.,.5,d);
+          size*=.41;}`:''}
+        diffuseColor.rgb*=1.+grain*${p.heights?'.2':'.3'};`,{transparent:true,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1-i,polygonOffsetUnits:-1-i})
+      const mesh=new T.Mesh(g,material)
+      mesh.position.copy(origin)
+      mesh.renderOrder=1+i
+      group.add(mesh)
+    })
+    return group
+  }
+  /* The ground of a launch site from the satellite: the region, and the surroundings of the pad. */
+  const starts=new Map()
+  let start=null
+  const regionOf=id=>/^(lc|slc)/.test(id)?'cape':id==='proton'?'tyuratam':id
+  function useStart(id){
+    if(!fine||start?.id===id)return
+    if(!starts.has(id)){
+      const region=regionOf(id),at=region==='cape'?[-80.575,28.53]:data.pads[region].at,made={id,group:null,pad:data.pads[id].at}
+      starts.set(id,made)
+      Promise.all([picture(`starts/${region}-wide.webp`),picture(`starts/${id}.webp`)]).then(([wide,near])=>{
+        if(disposed)return
+        made.group=lay([{at,half:30000,map:wide},{at:data.pads[id].at,half:4000,map:near}],onEarth,EARTH_R)
+        earth.add(made.group)
+        wake()
+      }).catch(e=>console.warn(e))
+    }
+    if(start?.group)start.group.visible=false
+    start=starts.get(id)
+  }
+  /** The launch site that is looked at from near. Everything on the Earth that does not belong to it is hidden then. */
+  function alone(){
+    const e=camera.position.distanceTo(EARTH)-EARTH_R,chosen=state.mission?.pad||state.pad
+    if(playing)return playing.now.phase.id==='launch'&&e<.9?chosen:null
+    return state.mode!=='earth'?null:chosen&&e<.9&&start?.id===chosen?chosen:e<.06&&start?.group?.visible?start.id:null
+  }
+  /** Which launch site lies in the middle of the picture, seen from near. */
+  function nearStart(){
+    if(!fine||!data)return
+    const e=camera.position.distanceTo(EARTH)-EARTH_R
+    if(e<.6){
+      let best=null
+      if(playing)best=playing.now.rocket?state.mission.pad:null
+      else if(state.mode==='earth'){
+        const q=onEarth(state.earthLon,state.earthLat),chosen=state.mission?.pad||state.pad
+        let near=Math.max(.02,e/EARTH_R*1.2)
+        for(const [id,p] of Object.entries(data.pads)){const a=q.angleTo(onEarth(...p.at))*(id===chosen?.3:1);if(a<near)near=a,best=id}
+      }
+      if(best)useStart(best)
+    }
+    if(start?.group)start.group.visible=e<.6
+  }
+  const place=(p,x,y)=>{const r=Math.hypot(x,y),c=r/MOON/1000/p.radius;return r?p.middle.clone().multiplyScalar(Math.cos(c)).addScaledVector(p.east,x/r*Math.sin(c)).addScaledVector(p.north,y/r*Math.sin(c)):p.middle.clone()}
+  const spread=(p,at)=>{const q=onMoon(...at),z=q.dot(p.middle),x=q.dot(p.east),y=q.dot(p.north),l=Math.hypot(x,y),c=Math.atan2(l,z)*MOON*1000*(p.radius||1);return l?[x/l*c,y/l*c]:[0,0]}
   /** Distance of the ground from the middle of the Moon, from the finest heights there are. */
   function height(s,at){
     for(const p of [...s.parts].reverse()){
       const [x,y]=spread(p,at).map(v=>v/p.half)
       if(Math.max(Math.abs(x),Math.abs(y))>(p===s.parts[0]?.78:.9))continue
       const c=(x+1)/2*(GRID-1),r=(1-y)/2*(GRID-1),i=Math.min(GRID-2,Math.floor(c)),j=Math.min(GRID-2,Math.floor(r)),h=(a,b)=>p.heights[(j+b)*GRID+i+a],u=c-i,v=r-j
-      return 1+lerp(lerp(h(0,0),h(1,0),u),lerp(h(0,1),h(1,1),u),v)/1000/MOON
+      return 1+lerp(lerp(h(0,0),h(1,0),u),lerp(h(0,1),h(1,1),u),v)*METRE
     }
     return 1
   }
@@ -173,17 +256,24 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
   let state={mode:'moon',mission:null,lon:-6,lat:8,d:3.4,earthLon:-60,earthLat:22,earthD:11},show={craft:true,names:true,routes:true},data=null,shown=[]
   let base=null,from=null,since=0,playing=null
   const free=()=>['moon','earth'].includes(state.mode)
+  /** Looks down on a point of a globe at an angle, from the south. */
+  function slant(up,angle){
+    const south=Y.clone().multiplyScalar(-1).projectOnPlane(up)
+    return south.lengthSq()<1e-6?up:up.clone().multiplyScalar(Math.cos(angle)).addScaledVector(south.normalize(),Math.sin(angle))
+  }
+  /** Height of the rocket that stands at the launch site in view. */
+  const tallest=()=>(stood?.rocket.height||40)*METRE
   function wanted(){
     if(playing)return playing.now.camera
     if(state.mode==='moon'){
-      const up=onMoon(state.lon,state.lat);return {F:up.clone(),up:Y,dir:up,d:state.d-1,body:'moon'}
+      const up=onMoon(state.lon,state.lat),d=state.d-1;return {F:up.clone(),up:Y,dir:slant(up,smoothstep(-Math.log(d),.2,2)*.72),d,body:'moon'}
     }
     if(state.mode==='earth'){
-      const up=onEarth(state.earthLon,state.earthLat,turnNow());return {F:up.clone().multiplyScalar(EARTH_R).add(EARTH),up:Y,dir:up,d:state.earthD-EARTH_R,body:'earth'}
+      const up=onEarth(state.earthLon,state.earthLat,turnNow()),d=state.earthD-EARTH_R,near=smoothstep(-Math.log(d),4,8.2);return {F:up.clone().multiplyScalar(EARTH_R+near*tallest()*.45).add(EARTH),up:Y,dir:slant(up,near*1.33),d,body:'earth'}
     }
     if(state.mode==='site'&&site){
       const m=site.m,up=onMoon(...m.at),p=site.parts[0],F=onMoon(...(state.look||m.at),height(site,state.look||m.at))
-      return {F,up,dir:up.clone().multiplyScalar(.95).addScaledVector(p.north,-.8).normalize(),d:state.siteD||siteDistance(m)}
+      const d=state.siteD||siteDistance(m),near=1-smoothstep(d,4e-5,4e-4);return {F:F.addScaledVector(up,near*metresOf(m.craft)*METRE*.35),up,dir:up.clone().multiplyScalar(lerp(.95,.42,near)).addScaledVector(p.north,-.8).addScaledVector(p.east,-near*.45).normalize(),d}
     }
     return {F:new V(-GAP/2,0,0),up:Y,dir:new V(.06,.8,.62).normalize(),d:37*Math.max(1,1.75/(W/H))}
   }
@@ -221,12 +311,17 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
     // Never below the ground
     const c=camera.position.length()
     if(c<1.02){const g=site?height(site,moonPlace(camera.position)):1;if(c<g+D*.06)camera.position.setLength(g+D*.06)}
+    else{ray.copy(camera.position).sub(EARTH);const g=EARTH_R+D*.03;if(ray.length()<g)camera.position.copy(ray.setLength(g)).add(EARTH)}
     camera.lookAt(at)
-    camera.near=Math.max(1e-6,D*.01)
+    camera.near=Math.max(fine?2e-8:1e-6,D*.01)
     camera.updateProjectionMatrix()
     camera.updateMatrixWorld()
     stars.position.copy(camera.position)
-    sun.position.copy(camera.position).addScaledVector(right,-D*.9).addScaledVector(up,D*.8)
+    // Down here it is day.
+    stars.visible=ray.copy(camera.position).sub(EARTH).length()-EARTH_R>.02
+    // At a landing site the light comes from the north-west, as on the pictures of the ground.
+    if(state.mode==='site'&&site&&!playing)sun.position.copy(at).addScaledVector(site.parts[0].east,-D*.75).addScaledVector(site.parts[0].north,D*.3).addScaledVector(up,D*.62)
+    else sun.position.copy(camera.position).addScaledVector(right,-D*.9).addScaledVector(up,D*.8)
     sun.target.position.copy(at)
     sun.target.updateMatrixWorld()
     camera.D=D
@@ -253,7 +348,7 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
   }
   function build(m){
     clearFlight()
-    const root=new T.Group(),r=rocket(m.rocket),c=spacecraft(m.craft),fire=makeFlame(),chutes=parachutes(m.g==='mercury'||m.g==='sample'||m.craft==='vostok'?1:3),drive=rover(m.craft)||null,person=rover('walk'),slab=makePad()
+    const root=new T.Group(),r=rocket(m.rocket),c=spacecraft(m.craft),fire=makeFlame(),chutes=parachutes(m.g==='mercury'||m.g==='sample'||m.craft==='vostok'?1:3),drive=rover(m.craft)||null,person=rover('walk'),slab=fine?launchPad(m.rocket):makePad()
     const lander=['apollo','apollorover'].includes(m.craft)
     // The command module sits on the lunar module's roof, nose to nose.
     if(lander)for(const o of [c.parts.command,c.parts.cabin]){o.rotation.x=Math.PI;o.position.y=1.92}
@@ -265,14 +360,15 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
     const dust=new T.Mesh(new T.RingGeometry(.2,1,40,3).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:'#d8d2c6',transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide}))
     const boom=new T.Mesh(new T.SphereGeometry(1,24,16),new T.MeshBasicMaterial({color:'#ffd9a0',transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending}))
     c.group.add(fire,heat,chutes)
+    for(const o of [heat,dust,boom])o.renderOrder=5
     for(const o of [r.group,c.group,ship,rest,drive,person,slab,dust,boom])if(o){root.add(o);o.visible=false}
     scene.add(root)
     actors={m,root,rocket:r,craft:c,ship,rest,rover:drive,person,pad:slab,fire,chutes,heat,dust,boom,free:[fire,heat,dust,boom,r.flame]}
   }
   const aim=new T.Quaternion()
-  /** Sets a model at a point, as large as the given share of the view, its nose along a direction. */
-  function set(o,p,ahead,share,lift=0,side){
-    const s=share*camera.position.distanceTo(p)
+  /** Sets a model at a point, as large as the given share of the view and at least in its real size, its nose along a direction. */
+  function set(o,p,ahead,share,lift=0,side,real=0){
+    const s=Math.max(share*camera.position.distanceTo(p),real)
     o.scale.setScalar(s)
     if(side){const x=ahead.clone().sub(p).projectOnPlane(side).normalize();o.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(x,side,new V().crossVectors(x,side)))}
     else o.quaternion.copy(aim.setFromUnitVectors(Y,ahead))
@@ -288,17 +384,7 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
     if(!on)return
     a.fire.visible=a.heat.visible=a.chutes.visible=false
     const flick=.86+.14*Math.sin(now*.05)*Math.sin(now*.083)
-    if(!n){
-      // While nothing flies, the craft stands at its landing place or beside its globe.
-      if(state.mode==='site'&&site&&a.m===site.m&&a.m.g!=='crash'&&a.m.id!=='luna2'&&a.m.id!=='ranger7'){
-        const p=onMoon(...a.m.at,height(site,a.m.at)),up=onMoon(...a.m.at)
-        parts('landed')
-        if(a.m.id==='im1'||a.m.id==='im2'||a.m.id==='slim')up.addScaledVector(site.parts[0].east,a.m.id==='im1'?.6:1.4).normalize()
-        set(a.craft.group,p,up,.085,a.m.id==='im2'||a.m.id==='slim'?.18:0)
-        if(a.rover){const q=a.m.s?.find(s=>/today|Yutu/.test(s[2]))||[a.m.at[0]+(a.m.at[1]>30?.0014:.001),a.m.at[1]],at=q.slice(0,2),g=onMoon(...at,height(site,at));if(g.distanceTo(p)<camera.D*.05)g.addScaledVector(site.parts[0].east,camera.D*.06);set(a.rover,g,g.clone().addScaledVector(site.parts[0].east,1),.045,0,g.clone().normalize())}
-      }
-      return
-    }
+    if(!n)return
     function parts(only){
       const c=a.craft.parts,has=name=>name in c
       const want={landed:['descent','ascent','capsule'],lander:has('descent')?['descent','ascent','capsule']:null,ship:has('command')?['command','cabin','capsule']:null,ascent:has('ascent')?['ascent','capsule']:null,capsule:has('capsule')?['capsule']:has('cabin')?['cabin']:null}[only]
@@ -306,7 +392,13 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
     }
     if(n.rocket){
       const {p,ahead,u,coast}=n.rocket,to=ahead.clone().sub(p).normalize(),{stages,flame}=a.rocket,launch=n.phase.id!=='park'
-      const s=set(a.rocket.group,p,to,launch?lerp(.27,.2,smoothstep(u,.2,1)):.16,launch?lerp(.5,0,smoothstep(u,.1,.6)):0)
+      const s=set(a.rocket.group,p,to,launch?lerp(.27,.2,smoothstep(u,.2,1)):.16,launch?lerp(.5,0,smoothstep(u,.1,.6)):0,undefined,fine?a.rocket.height*METRE:0)
+      if(fine&&launch&&padSpot){
+        // The rocket keeps its side toward the tower.
+        const south=Y.clone().negate().projectOnPlane(to).normalize()
+        a.rocket.group.quaternion.setFromRotationMatrix(flatten.makeBasis(new V().crossVectors(to,south),to,south))
+        a.rocket.group.position.addScaledVector(to,(deeps.get(a.rocket.height)||0)*a.rocket.height*METRE*(1-smoothstep(u,.1,.5)))
+      }
       const drops={boosters:.36,first:'boosters' in stages?.56:.46,second:.66,third:9},names=Object.keys(stages)
       for(const name of names){
         const at=drops[name]??9,k=launch?u-at:name==='third'||name==='top'?-1:1,o=stages[name]
@@ -319,7 +411,8 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
       flame.visible=!coast
       flame.position.y=stages[burning].geometry.boundingBox.min.y+1
       flame.scale.set(1,flick,1)
-      if(launch&&u<.3&&padSpot){const q=onEarth(...padSpot,turnNow()).multiplyScalar(EARTH_R).add(EARTH);const up=q.clone().sub(EARTH).normalize(),right=new V().crossVectors(up,camera.position.clone().sub(q)).normalize();set(a.pad,q,q.clone().addScaledVector(right,1).add(camera.position.clone().sub(q).normalize().multiplyScalar(.5)),.27*(1-smoothstep(u,.2,.3)),0,up)}
+      if(launch&&padSpot&&fine&&u<.7)padAt(a.pad,padSpot,a.rocket.height)
+      else if(launch&&!fine&&u<.3&&padSpot){const q=onEarth(...padSpot,turnNow()).multiplyScalar(EARTH_R).add(EARTH);const up=q.clone().sub(EARTH).normalize(),right=new V().crossVectors(up,camera.position.clone().sub(q)).normalize();set(a.pad,q,q.clone().addScaledVector(right,1).add(camera.position.clone().sub(q).normalize().multiplyScalar(.5)),.27*(1-smoothstep(u,.2,.3)),0,up)}
       return s
     }
     if(n.craft){
@@ -332,7 +425,7 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
       }
       if(a.m.craft==='changereturn')a.craft.parts.cabin.position.y=only==='capsule'?-1.3:0
       const share=n.floats||chutes?.12:only==='lander'||only==='ascent'?.1:n.orbiting?.075:.095
-      set(a.craft.group,p,ahead,share,n.floats?.25:0)
+      set(a.craft.group,p,ahead,share,n.floats?.25:0,undefined,only==='lander'?metresOf(a.m.craft)*METRE:0)
       a.fire.visible=!!(burn||n.burn&&!stack)
       a.fire.scale.set(1,flick,1)
       a.fire.position.y=only==='ascent'?.42:a.craft.parts.command&&!only?.0:.14
@@ -349,6 +442,118 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
     if(n.ship&&a.ship)set(a.ship,n.ship.p,n.ship.ahead,.07)
     if(n.rover){const o=n.phase.id==='walk'?a.person:a.rover||a.person;set(o,n.rover.p,n.rover.ahead,n.phase.id==='walk'?.075:.075,0,n.rover.up)}
     if(n.boom){const k=(playing.t-n.phase.from)/(n.phase.to-n.phase.from);const up=n.boom.p.clone().normalize();set(a.boom,n.boom.p,up,.012+.03*Math.sqrt(k));a.boom.material.opacity=.95*(1-k)**2;set(a.dust,n.boom.p,up,.02+.09*Math.sqrt(k),.02);a.dust.material.opacity=.7*(1-k)}
+  }
+
+  /* What stands still: the craft at their landing places, and the rocket at its launch site. */
+  const erected=new Map(),dark=new T.MeshBasicMaterial({color:'#191817',side:T.DoubleSide}),flatten=new T.Matrix4()
+  /** A model with its shadow and a ring in the colour of its kind. */
+  function erect(key,make){
+    if(!erected.has(key)){
+      const model=make(),shadow=model.clone(),root=new T.Group()
+      shadow.traverse(o=>{if(o.isMesh)o.material=dark;if(o.name==='floor')o.visible=false})
+      shadow.matrixAutoUpdate=false
+      root.add(model,shadow)
+      root.visible=false
+      scene.add(root)
+      erected.set(key,{root,model,shadow,ring:null})
+    }
+    return erected.get(key)
+  }
+  /** Throws the shadow of a model on the plane through p with the given upward direction. */
+  function cast(e,p,up,above){
+    const L=ray.copy(sun.position).sub(sun.target.position).normalize(),k=1/Math.max(.25,L.dot(up)),c=p.dot(up)+above,[x,y,z]=[up.x*k,up.y*k,up.z*k]
+    flatten.set(1-L.x*x,-L.x*y,-L.x*z,L.x*k*c, -L.y*x,1-L.y*y,-L.y*z,L.y*k*c, -L.z*x,-L.z*y,1-L.z*z,L.z*k*c, 0,0,0,1)
+    e.model.updateMatrix()
+    e.shadow.matrix.multiplyMatrices(flatten,e.model.matrix)
+    e.shadow.matrixWorldNeedsUpdate=true
+  }
+  const stationOf=name=>/ALSEP/.test(name)?['station',.013,1]:/reflector/.test(name)?['mirror',.03,1]:/Seismometer/.test(name)?['seismometer',.02,1]:/Surveyor 3/.test(name)?['surveyor3',.045,metresOf('surveyor')]:null
+  let onGlobe=[],stood=null,seats=new Map()
+  function stand(){
+    for(const e of erected.values())e.root.visible=false
+    onGlobe=[];stood=null;seats=new Map()
+    if(playing||!data)return
+    if(state.mode==='earth'){
+      const rest=start?.group?.visible&&camera.D<.12&&(state.mission?.pad===start.id?state.mission:shown.find(m=>m.pad===start.id)||data.missions.find(m=>m.pad===start.id))
+      if(!rest)return
+      const r=erect('rocket '+rest.rocket,()=>{const {group,flame,height}=rocket(rest.rocket);flame.visible=false;group.position.y=.5;const all=new T.Group().add(group);all.userData.height=height;return all}),slab=erect('pad '+rest.rocket,()=>launchPad(rest.rocket))
+      const height=r.model.userData.height,up=onEarth(...start.pad,turnNow())
+      padAt(slab.model,start.pad,height)
+      padAt(r.model,start.pad,height)
+      stood={m:rest,rocket:{height},p:slab.model.position.clone()}
+      const floor=slab.model.position.clone().addScaledVector(up,-slab.model.userData.top*height*METRE)
+      for(const e of [r,slab]){e.root.visible=show.craft;cast(e,floor,up,.002*height*METRE)}
+      return
+    }
+    if(!show.craft)return
+    if(state.mode==='site'&&site){
+      const m=site.m,middle=site.parts[0],up=middle.middle,p=onMoon(...m.at,height(site,m.at)),beside=p.clone().add(middle.east),placed=[]
+      const put=(key,make,at,share,real,turn=0,wide=.7,name)=>{
+        const e=erect(key,make),g=at.clone(),s=Math.max(share*camera.position.distanceTo(g),real*METRE)
+        // Enlarged models would stand in each other, so they move apart.
+        for(const o of placed){const need=(o.s*o.wide+s*wide)*1.05,way=g.clone().sub(o.g);if(way.length()<need){if(way.lengthSq()<1e-16)way.copy(middle.east);g.copy(o.g).addScaledVector(way.projectOnPlane(up).normalize(),need);const [lon,lat]=moonPlace(g);g.copy(onMoon(lon,lat,height(site,[lon,lat])))}}
+        placed.push({g,s,wide})
+        // The slope of the ground below it
+        const spotAt=(e,n)=>{const q=g.clone().addScaledVector(middle.east,e*s).addScaledVector(middle.north,n*s),at=moonPlace(q);return onMoon(...at,height(site,at))}
+        const around=[spotAt(1,0),spotAt(-1,0),spotAt(0,1),spotAt(0,-1)],flat=new V().crossVectors(around[0].clone().sub(around[1]),around[2].clone().sub(around[3])).normalize()
+        const bump=Math.max(0,...around.map(q=>q.clone().sub(g).dot(flat)))
+        if(name)seats.set(name,g)
+        set(e.model,g,g.clone().add(middle.east).addScaledVector(middle.north,turn),share,0,flat,real*METRE)
+        e.root.visible=true
+        cast(e,g,flat,s*.006+bump*1.3)
+      }
+      put(m.id,()=>standing(m),p,.085,metresOf(m.craft))
+      for(const s of (m.s||[]).slice(1)){
+        const [lon,lat,name]=s
+        const g=onMoon(lon,lat,height(site,[lon,lat]))
+        if(/today|Yutu/.test(name))put('rover '+m.craft,()=>rover(m.craft),g,.045,roverMetresOf(m.craft),.4,.7,s)
+        else{const k=stationOf(name);if(k)put(k[0],()=>k[0]==='surveyor3'?standing({craft:'surveyor'}):thing(k[0]),g,k[1],k[2],0,k[0]==='station'?3:.7,s)}
+      }
+      if(!m.s?.some(s=>/today|Yutu/.test(s[2]))&&m.g==='rover')put('rover '+m.craft,()=>rover(m.craft),p.clone().addScaledVector(middle.east,14*METRE).addScaledVector(middle.north,-6*METRE),.045,roverMetresOf(m.craft),.4)
+      return
+    }
+    if(state.mode!=='moon'||camera.position.length()>9)return
+    const screenUp=new V(0,1,0).applyQuaternion(camera.quaternion),right=new V(1,0,0).applyQuaternion(camera.quaternion),small=lerp(.06,.03,smoothstep(camera.D,.15,2.2))
+    for(const m of [...shown].sort((a,b)=>(b===state.mission)-(a===state.mission)||order.indexOf(a.g)-order.indexOf(b.g)))if(m.at){
+      const p=onMoon(...m.at);if(hidden(p.clone().multiplyScalar(1.001),origin,.998))continue
+      onGlobe.push({m,p,s:small*(m===state.mission?1.45:m.g==='walk'?1.25:1)*camera.position.distanceTo(p)})
+    }
+    // Neighbours move apart until they come free, the more important one less. Dots mark the true places.
+    for(let round=0;round<8;round++)for(let i=0;i<onGlobe.length;i++)for(let j=i+1;j<onGlobe.length;j++){
+      const a=onGlobe[i],b=onGlobe[j],need=(a.s+b.s)*.62,way=seen.copy(b.p).sub(a.p),far=way.length()
+      if(far>=need)continue
+      if(far<1e-5)way.copy(right).addScaledVector(screenUp,-.4)
+      way.normalize().multiplyScalar(need-far)
+      a.p.addScaledVector(way,-.25).normalize();b.p.addScaledVector(way,.75).normalize()
+    }
+    for(const o of onGlobe){
+      const {m,p,s}=o,toward=camera.position.clone().sub(p).normalize(),up=p.clone().normalize(),angle=up.angleTo(toward),least=.95
+      // Seen from straight above, a lander would not be recognised, so it leans until it shows its side.
+      if(angle<least){
+        const side=up.clone().addScaledVector(toward,-up.dot(toward)).addScaledVector(screenUp,.9*(1-angle/least));side.addScaledVector(toward,-side.dot(toward)).normalize()
+        up.copy(toward).multiplyScalar(Math.cos(least)).addScaledVector(side,Math.sin(least))
+      }
+      const e=erect(m.id,()=>standing(m)),foot=p.clone().addScaledVector(toward,s*.8)
+      set(e.model,foot,foot.clone().add(right).addScaledVector(toward,.35),s/camera.position.distanceTo(foot),0,up)
+      if(!e.ring){e.ring=new T.Mesh(new T.RingGeometry(.8,.9,44).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:colours[m.g],side:T.DoubleSide}));e.root.add(e.ring)}
+      e.ring.visible=true
+      e.ring.position.copy(foot);e.ring.quaternion.copy(e.model.quaternion);e.ring.scale.setScalar(s)
+      e.root.visible=true
+      cast(e,foot,up,s*.012)
+      o.q=foot.addScaledVector(up,s*.4)
+    }
+  }
+  /** Puts a launch pad or rocket in its true size on the ground of the launch site. Returns how high the table is, in rockets. */
+  const deeps=new Map()
+  function padAt(o,at,height){
+    const up=onEarth(...at,turnNow()),south=Y.clone().negate().projectOnPlane(up).normalize()
+    if(o.userData.deep)deeps.set(height,o.userData.deep)
+    const deep=deeps.get(height)||0
+    o.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(new V().crossVectors(up,south),up,south))
+    o.scale.setScalar(height*METRE)
+    o.position.copy(up).multiplyScalar(EARTH_R+deep*height*METRE).add(EARTH)
+    o.visible=true
+    return deep
   }
 
   /* All flights to the Moon together. */
@@ -436,8 +641,10 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
         marks.push([m,q])
       }
       marks.sort((a,b)=>(b[0]===state.mission)-(a[0]===state.mission)||order.indexOf(a[0].g)-order.indexOf(b[0].g))
-      if(!playing||near<5)for(const [m,[x,y]] of [...marks].reverse()){dot(x,y,colours[m.g],m.g==='walk'?5.5:4,m===state.mission);hits.push({m,x,y});taken.push([x-5,y-5,x+5,y+5])}
-      if(show.names&&!playing)for(const [m,[x,y]] of marks)write(t(m.n).split(',')[0],x,y,{weight:m.g==='walk'||m===state.mission?660:520,colour:m.g==='walk'?'#ffe1a6':'#f1f3f6',size:m.g==='walk'?13.5:12})
+      const models=new Map(onGlobe.map(o=>[o.m,o]))
+      for(const [m,at] of marks){const o=models.get(m),q=o&&spot(o.q);if(!q)continue;const at0=at.slice(0,2);at[0]=q[0];at[1]=q[1];const w=o.s/camera.position.distanceTo(o.q)*H/Math.tan(19*rad)/2;if(Math.hypot(at0[0]-q[0],at0[1]-q[1])>w*.75){ctx.beginPath();ctx.moveTo(...at0);ctx.lineTo(...q);ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=1;ctx.stroke();dot(...at0,colours[m.g],2.6)}at.gap=w*.75;hits.push({m,x:q[0],y:q[1],r:w*.7});taken.push([q[0]-w*.5,q[1]-w*.5,q[0]+w*.5,q[1]+w*.5])}
+      if(!playing||near<5)for(const [m,[x,y]] of [...marks].reverse())if(!models.has(m)){dot(x,y,colours[m.g],m.g==='walk'?5.5:4,m===state.mission);hits.push({m,x,y});taken.push([x-5,y-5,x+5,y+5])}
+      if(show.names&&!playing)for(const [m,at] of marks)write(t(m.n).split(',')[0],at[0],at[1],{gap:at.gap||9,weight:m.g==='walk'||m===state.mission?660:520,must:m.g==='walk'&&models.has(m),colour:m.g==='walk'?'#ffe1a6':'#f1f3f6',size:m.g==='walk'?13.5:12})
       if(show.names)for(const [lon,lat,size,...name] of data.names){
         const px=size/MOON/2*H/Math.tan(19*rad)/Math.max(.05,near-1)/2
         if(px<26||px>1500)continue
@@ -449,9 +656,9 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
     }
     const e=camera.position.distanceTo(EARTH)
     if(e<26&&(!playing||playing.now.rocket||playing.now.orbiting||e<9)){
-      const turn=turnNow(),used=new Map()
+      const turn=turnNow(),used=new Map(),only=alone()
       for(const m of shown)used.set(m.pad,[...used.get(m.pad)||[],m])
-      const pads=Object.entries(data.pads).filter(([id])=>!playing||id===state.mission?.pad).filter(([id])=>used.has(id)||playing)
+      const pads=Object.entries(data.pads).filter(([id])=>!playing||id===state.mission?.pad).filter(([id])=>only?id===only:used.has(id)||playing)
       const here=[]
       for(const [id,pad] of pads){
         const p=onEarth(...pad.at,turn).multiplyScalar(EARTH_R*1.001).add(EARTH);if(hidden(p,EARTH,EARTH_R*.998))continue
@@ -459,11 +666,11 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
       }
       here.sort((a,b)=>(b[0]===state.mission?.pad)-(a[0]===state.mission?.pad))
       for(const [id,pad,[x,y]] of here){
-        const small=playing&&playing.now.phase.id==='launch'
+        const small=playing&&playing.now.phase.id==='launch'||stood?.m.pad===id&&camera.D<.02
         if(!small){ctx.beginPath();ctx.moveTo(x,y-7);ctx.lineTo(x+6,y+5);ctx.lineTo(x-6,y+5);ctx.closePath();ctx.fillStyle=id===state.mission?.pad?'#ffc24a':'#fff';ctx.fill();ctx.lineWidth=1.4;ctx.strokeStyle='rgba(5,8,14,.85)';ctx.stroke()}
         hits.push({pad:id,x,y});if(show.names)write(t(pad.n),x,y+(small?14:0),{size:12.5,weight:600,colour:'#fff'})
       }
-      for(const m of shown)if(m.down&&(m===state.mission||state.mode==='earth'&&!playing)){
+      for(const m of shown)if(!only&&m.down&&(m===state.mission||state.mode==='earth'&&!playing)){
         const p=onEarth(...m.down,turn).multiplyScalar(EARTH_R*1.001).add(EARTH);if(hidden(p,EARTH,EARTH_R*.998))continue
         const q=spot(p);if(!q)continue
         dot(q[0],q[1],colours[m.g],m===state.mission?5:3.5,m===state.mission);hits.push({m,x:q[0],y:q[1]})
@@ -484,10 +691,10 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
   }
   const origin=new V(),order=['walk','rover','sample','lander','round','probe','crash']
   function siteLabels(){
-    const m=site.m,at=p=>{const q=onMoon(...p,height(site,p)+2e-6);return spot(q)}
+    const m=site.m,at=p=>{const q=onMoon(...p,height(site,p)+Math.min(2e-6,camera.D*.002));return spot(q)}
     for(const [lon,lat,size,...name] of m.rim||[]){
       const middle=onMoon(lon,lat),north=new V().crossVectors(new V().crossVectors(Y,middle),middle).negate().normalize(),east=new V().crossVectors(north,middle).normalize(),r=size/2/MOON,points=[]
-      for(let i=0;i<=40;i++){const a=i/40*2*Math.PI,q=middle.clone().addScaledVector(east,Math.cos(a)*r).addScaledVector(north,Math.sin(a)*r).normalize(),h=height(site,moonPlace(q));points.push(spot(q.multiplyScalar(h+2e-6)))}
+      for(let i=0;i<=40;i++){const a=i/40*2*Math.PI,q=middle.clone().addScaledVector(east,Math.cos(a)*r).addScaledVector(north,Math.sin(a)*r).normalize(),h=height(site,moonPlace(q));points.push(spot(q.multiplyScalar(h+Math.min(2e-6,camera.D*.002))))}
       if(points.some(p=>!p))continue
       const wide=Math.max(...points.map(p=>p[0]))-Math.min(...points.map(p=>p[0]))
       if(wide<9)continue
@@ -496,13 +703,13 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
     }
     const list=m.s||[[...m.at,...m.n]]
     list.forEach((s,i)=>{
-      const q=at(s.slice(0,2));if(!q)return
-      const craft=!i&&show.craft
+      const q=seats.has(s)?spot(seats.get(s)):at(s.slice(0,2));if(!q)return
+      const craft=show.craft&&(!i||/today|Yutu/.test(s[2])||stationOf(s[2]))
       if(!craft)dot(q[0],q[1],i&&/^\d/.test(s[2])?'#ffd36a':'#fff',4)
-      if(show.names)write(t(s.slice(2)),q[0],q[1]+(craft?14:0),{size:12.5,weight:600,must:!i,colour:i?'#fff':'#ffe1a6',side:craft?'middle':'right'})
+      if(show.names)write(t(s.slice(2)),q[0],q[1]+(craft&&!i?Math.max(14,metresOf(m.craft)*METRE/camera.D*H*.62):0),{size:12.5,weight:600,must:!i,colour:i?'#fff':'#ffe1a6',side:craft&&!i?'middle':'right'})
     })
     // A bar for the scale, measured at the middle of the view
-    const km=2*camera.D*Math.tan(19*rad)*MOON/H*120,step=[.02,.05,.1,.2,.5,1,2,5,10,20,50,100].find(s=>s>=km*.6)||100,px=step/km*120
+    const km=2*camera.D*Math.tan(19*rad)*MOON/H*120,step=[.002,.005,.01,.02,.05,.1,.2,.5,1,2,5,10,20,50,100].find(s=>s>=km*.6)||100,px=step/km*120
     ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.beginPath();ctx.moveTo(18,H-22);ctx.lineTo(18,H-17);ctx.lineTo(18+px,H-17);ctx.lineTo(18+px,H-22);ctx.stroke()
     write(step<1?step*1000+' m':step+' km',18+px/2,H-31,{side:'middle',must:true,size:12})
   }
@@ -527,7 +734,15 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
       l.visible=show.routes&&camera.D<.2&&(done||now)
       l.geometry.instanceCount=now?Math.ceil(l.geometry.attributes.instanceStart.count*(playing.t-flying.from)/(flying.to-flying.from)):l.geometry.attributes.instanceStart.count
     }
+    if(fine){
+      const e=camera.position.distanceTo(EARTH)-EARTH_R
+      if(e<11&&(state.mode==='earth'||playing))detailedEarth()
+      nearStart()
+      moonSquares?.(camera,H*ratio,camera.position.length()<4)
+      earthSquares?.(camera,H*ratio,e<EARTH_R*3)
+    }
     pose(now)
+    stand()
     moveCrowd(now)
     path.forEach(l=>{
       l.visible=show.routes
@@ -536,7 +751,11 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
       l.geometry.instanceCount=!playing?n:clamp(Math.ceil((playing.t-l.userData.from)/(l.userData.to-l.userData.from)*n),0,n)
       if(l.userData.close)l.visible&&=camera.D>.05
     })
+    // Depth is kept as the logarithm of 1 + distance, too coarse for metres. So near the ground all is drawn enlarged.
+    const large=fine&&camera.D<.02?1/camera.D:1,eye=camera.position.clone(),{near,far}=camera
+    if(large>1){scene.scale.setScalar(large);camera.position.multiplyScalar(large);camera.near*=large;camera.far*=large;camera.updateProjectionMatrix()}
     renderer.render(scene,camera)
+    if(large>1){scene.scale.setScalar(1);camera.position.copy(eye);Object.assign(camera,{near,far});camera.updateProjectionMatrix();camera.updateMatrixWorld();scene.updateMatrixWorld()}
     labels()
     dirty=false
     if(from||playing?.going||crowd.length&&show.craft&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&host.offsetParent)wake()
@@ -556,7 +775,7 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
   /* Mouse, touch and keys */
   const pointers=new Map(),surface=renderer.domElement
   let moved=0,gap=0
-  const speed=()=>free()&&!playing?clamp((state.mode==='moon'?state.d-1:(state.earthD-EARTH_R)/EARTH_R)*.0032,.00006,.006):.005
+  const speed=()=>free()&&!playing?clamp((state.mode==='moon'?state.d-1:(state.earthD-EARTH_R)/EARTH_R)*.0032,1e-9,.006):.005
   function turn(dx,dy){
     if(free()&&!playing){
       const k=speed()/rad,moonMode=state.mode==='moon',lat=moonMode?'lat':'earthLat',lon=moonMode?'lon':'earthLon'
@@ -568,9 +787,9 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
   }
   function zoom(by){
     if(free()&&!playing){
-      if(state.mode==='moon')state.d=clamp(1+(state.d-1)/by,1.09,9)
-      else state.earthD=clamp(EARTH_R+(state.earthD-EARTH_R)/by,EARTH_R*1.15,26)
-    }else hand.zoom=clamp(hand.zoom/by,state.mode==='site'?.08:.25,state.mode==='site'?12:4)
+      if(state.mode==='moon')state.d=clamp(1+(state.d-1)/by,1.06,9)
+      else state.earthD=clamp(EARTH_R+(state.earthD-EARTH_R)/by,fine?EARTH_R+tallest()*2.2:EARTH_R*1.15,26)
+    }else hand.zoom=clamp(hand.zoom/by,state.mode==='site'?fine?14*METRE/(state.siteD||siteDistance(site.m)):.08:.25,state.mode==='site'?fine?12*Math.max(1,.003/(state.siteD||1)):12:4)
     wake()
   }
   const shift=(dx,dy)=>{if(free()&&!playing)return turn(dx,dy);const k=2*Math.tan(19*rad)/H*hand.zoom,limit=state.mode==='site'?1.6:.8;hand.x=clamp(hand.x-dx*k,-limit,limit);hand.y=clamp(hand.y-dy*k,-limit,limit);wake()}
@@ -602,7 +821,7 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
     else return
     e.preventDefault()
   }
-  const find=(x,y)=>hits.map(h=>[Math.hypot(h.x-x,h.y-y),h]).filter(h=>h[0]<16).sort((a,b)=>a[0]-b[0])[0]?.[1]
+  const find=(x,y)=>hits.map(h=>[Math.hypot(h.x-x,h.y-y),h]).filter(h=>h[0]<(h[1].r||16)).sort((a,b)=>a[0]-b[0])[0]?.[1]
 
   let turnId=0
   async function useSite(m){
@@ -638,9 +857,11 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
     async view(mode,m=null){
       api.stop(false)
       state.mission=m
+      state.look=state.siteD=null
       if(mode==='site'&&!await useSite(m))return
       if(mode==='moon'&&m?.at)Object.assign(state,{lon:m.at[0],lat:clamp(m.at[1],-75,75),d:Math.min(state.d,3)})
-      if(mode==='earth'&&m)Object.assign(state,{earthLon:data.pads[m.pad].at[0],earthLat:clamp(data.pads[m.pad].at[1],-60,60)})
+      state.pad=null
+      if(mode==='earth'&&m)Object.assign(state,{earthD:Math.max(state.earthD,7),earthLon:data.pads[m.pad].at[0],earthLat:clamp(data.pads[m.pad].at[1],-60,60)})
       if(actors?.m!==m){clearFlight();if(m&&mode==='site')build(m)}
       state.mode=mode
       gather()
@@ -655,7 +876,7 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
       padSpot=data.pads[m.pad].at
       state.mode='flight'
       const s=site
-      playing={flight:flight(m,data.pads,m.at?p=>height(s,p):undefined),t:at,speed:playing?.speed||1,going,last:performance.now()}
+      playing={flight:flight(m,data.pads,m.at?p=>height(s,p):undefined,fine?rocketHeight(m.rocket)*METRE:0),t:at,speed:playing?.speed||1,going,last:performance.now()}
       playing.now=playing.flight.at(at)
       gather()
       trace()
@@ -666,6 +887,16 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
     pace(x){if(playing)playing.speed=x},
     stop(redraw=true){if(!playing)return;playing=null;path.forEach(drop);path=[];if(redraw)wake()},
     zoom,turn,home(){glide(700)},
+    /** Goes close to the craft at its landing place or to the rocket on its pad, where both have their true size. */
+    near(id=null){
+      if(state.mode==='site'&&site){state.look=null;state.siteD=metresOf(site.m.craft)*METRE*(site.m.craft.startsWith('apollo')?3.2:3.8)}
+      else if(state.mode==='earth'){
+        state.pad=id
+        const pad=id||state.mission?.pad,rocketOf=(state.mission||data.missions.find(m=>m.pad===pad)).rocket
+        Object.assign(state,{earthLon:data.pads[pad].at[0],earthLat:data.pads[pad].at[1],earthD:EARTH_R+rocketHeight(rocketOf)*METRE*4})
+      }
+      glide(2600)
+    },
     place(){return {state:{...state},t:playing?.t,going:playing?.going}},
     redraw:wake,
     /** Draws one picture at once, for tests and screenshots. */
