@@ -1,0 +1,10 @@
+-515|Cranes take the place of ramps|-240|Archimedes moves a ship with one hand|More pulleys in one block give one man the strength of many.|Mehr Rollen in einer Flasche geben einem Mann die Kraft von vielen.
+-399|Catapults are developed at Syracuse|-225|A catapult that loads itself|A chain and a magazine make the slow weapon shoot bolt after bolt.|Kette und Magazin lassen die langsame Waffe Bolzen um Bolzen schießen.
+-269|Ctesibius builds a pump and a water organ|-255|The water clock that keeps even time|Ctesibius uses the pressure and flow of water in both.|Ctesibius nutzt in beiden Druck und Fluss des Wassers.
+-65|A water mill at the palace of Cabira|120|Sixteen mills on one slope|From one mill at a palace to sixteen wheels on one slope.|Von einer Mühle am Palast zu sechzehn Rädern an einem Hang.
+-50|Glass is blown for the first time|64|Window panes of glass|Once glass is cheap, it also closes windows.|Als Glas billig wird, schließt es auch Fenster.
+-50|Glass is blown for the first time|320|A cup that changes its colour|The Roman glassmakers reach the height of their art.|Die römischen Glasmacher erreichen den Gipfel ihrer Kunst.
+-180|Pergamon writes on parchment|85|The book with pages|Sturdy parchment can be folded and sewn.|Festes Pergament lässt sich falten und heften.
+60|Hero’s steam sphere|61|Temple doors that open by themselves|Both show Hero’s play with heat, air and steam.|Beide zeigen Herons Spiel mit Wärme, Luft und Dampf.
+60|Hero’s vending machine|62|A cart that follows a programme|Two machines of Hero that work without a person.|Zwei Maschinen Herons, die ohne Menschen arbeiten.
+-25|A wagon that counts the miles|62|Hero’s surveying instrument|Hero describes both, one for distances and one for angles.|Heron beschreibt beide, eins für Strecken und eins für Winkel.

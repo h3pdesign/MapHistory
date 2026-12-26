@@ -35,10 +35,10 @@ INDEX,NOTES = 2048,64
 # œ culture and art, ŝ German inventors and industrialists, ŷ world's fairs,
 # ŧ steam engine, đ diesel engine, ř rockets, ĝ wars between Denmark and Sweden, ā Easter Island, ĥ St Helena,
 # ħ Hawaii, ţ Tahiti and the Society Islands, ð Norse Iceland and Greenland, ď Danish and Brandenburg colonies, ē East India Company,
-# ŏ Moon missions and early space flight, ģ Greek and Roman historians.
+# ŏ Moon missions and early space flight, ģ Greek and Roman historians, ś science and discoveries.
 # ŭ U-boats in both World Wars, ł famous ocean liners, ĉ bombing of Germany, ž Zeppelins and airships.
 # þ Norse sagas. Þ is no region but marks what only a saga tells.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâýŵœŝŷŧđřāĥħţðďĝēŕþÞŏŭąģĉłž'
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâýŵœŝŷŧđřāĥħţðďĝēŕþÞŏŭąģĉłžś'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -690,6 +690,13 @@ for part in (root/'data/specials.txt').read_text().split('\n= ')[1:]:
             beside.discard((r[0],r[9]))
             if letter not in r[2]:events[i]=(*r[:2],r[2]+letter,*r[3:])
     assert not beside,beside
+# Science: every discovery and invention that data/science.txt names.
+beside={(int(l.split('|')[0]),l.split('|')[1]) for l in (root/'data/science.txt').read_text().splitlines() if l and l[0]!='#'}
+for i,r in enumerate(events):
+    if (r[0],r[9]) in beside:
+        beside.discard((r[0],r[9]))
+        if 'ś' not in r[2]:events[i]=(*r[:2],r[2]+'ś',*r[3:])
+assert not beside,beside
 # Culture and art: works and pieces of music from scripts/art.py, and events of other themes that data/art names. New ones
 # carry this mark alone, because every other theme shows them only with the switch for art and music.
 art=json.loads((root/'public/art/art.json').read_text())
