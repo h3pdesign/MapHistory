@@ -1,0 +1,34 @@
+# Early aviation
+
+The region “Early aviation” (letter `ă`) of the [history globe](https://h3pdesign.github.io/MapHistory/#history?area=ă) tells how people learned to fly, who built the first working aircraft, and how the airlines spread until September 1939. It shows 71 places (flying fields, airports, harbours of flying boats, works), the flights of the pioneers and the lines of the airlines, with events and chapters.
+
+Its overview has 31 aircraft as models to turn, and 35 makers and airlines.
+
+Links: `#history?area=ă&aviation=aircraft`, `airlines` or `makers` for a list, `&aviation=dc3` or `&aviation=klm` for one page. The ids stand in [aviationData.js](../src/aviationData.js).
+
+## Changing it
+
+1. Texts and figures of aircraft, makers and airlines: [aviationData.js](../src/aviationData.js). An aircraft also needs its shape in [earlyPlaneForms.js](../src/earlyPlaneForms.js) under the same id. `node scripts/early-plane-pictures.mjs id` draws its picture, with `cover` the one of the start page.
+2. Places: [aviation-places.txt](../data/aviation-places.txt), then `python3 -I scripts/aviation.py`.
+3. Flights and lines: [campaigns/aviation.txt](../data/campaigns/aviation.txt), then `python3 scripts/campaigns.py`.
+4. Events: [chronology-aviation.txt](../data/chronology-aviation.txt) and [history-places-aviation.txt](../data/history-places-aviation.txt), then `python3 scripts/history.py` and `python3 scripts/introductions.py`. Events of other files, such as the first flight of the Wrights or the founding of KLM, carry the mark `ă` there.
+
+Long flights such as those of Lindbergh, Earhart or Kingsford Smith are journeys of [Discovering the World](expeditions.md).
+
+## Sources
+
+Every place, event, aircraft, maker and airline names its own source. The main ones are:
+
+- [Smithsonian National Air and Space Museum](https://airandspace.si.edu/), [RAF Museum](https://www.rafmuseum.org.uk/research/research-enquiries/history-of-aviation-timeline/) and the [Centennial of Flight](https://www.centennialofflight.net/) essays: first flights, days and the airlines of each country.
+- [Lufthansa Group](https://www.lufthansagroup.com/en/chronicle), [Air France](https://corporate.airfrance.com/en/beginnings-1909-1932), [Boeing](https://www.boeing.com/resources/boeingdotcom/history/pdf/Boeing-Chronology.pdf), [Pan Am Historical Foundation](https://www.panam.org/about-pahf/paa-a-brief-history) and [Fokker History](https://www.fokker-history.com/en-gb/fokker-geografie): companies.
+- [Wonders of World Aviation](https://www.wondersofworldaviation.com/imperial-airways.html) and the [New Zealand Stamp Society of Great Britain](https://www.nzsgb.org.uk/air-external-eastern-easternroute/): stops of Imperial Airways.
+- [All-Aero](https://all-aero.com/), [This Day in Aviation](https://www.thisdayinaviation.com/) and museum pages: measures and engines.
+
+## Limits
+
+- Lines join their stops. The way in between is approximate, and stops changed from year to year. The stops of Imperial Airways follow lists of its route. Those of other airlines are the usual ones of the time and were not all checked against a timetable.
+- Dates of companies describe their own beginnings, which each company counts in its own way.
+- The Westfalen, the ship in mid-ocean that lifted the mail aircraft of Luft Hansa, stands at an assumed place.
+- The shapes of the models are simplified. Length and span follow the sources. Where the page names none, as for the Dornier Wal, the Benoist and the 14-bis, they were estimated, as were all other measures, from drawings and photographs by eye. Registration letters show a typical aircraft and were not all checked.
+- The swastikas that German aircraft carried from 1935 are left out on purpose.
+- Speeds of different aircraft cannot be compared exactly: some sources give top speed, others cruising speed.

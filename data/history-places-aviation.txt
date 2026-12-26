@@ -1,0 +1,65 @@
+AvQuantico -77.3 38.53 Quantico, on the Potomac~Quantico am Potomac
+AvHuffman -84.09 39.8 Huffman Prairie, Dayton
+AvIssy 2.27 48.83 Issy-les-Moulineaux
+AvLeMans 0.2 47.95 Hunaudières, Le Mans
+AvFortMyer -77.08 38.88 Fort Myer
+AvBouy 4.35 49.08 Bouy, near Reims~Bouy bei Reims
+AvReims 4.03 49.31 Bétheny, Reims
+AvLeysdown 0.92 51.4 Leysdown, Isle of Sheppey
+AvMourmelon 4.37 49.13 Mourmelon
+AvLichfield -1.8 52.69 London to Manchester~London–Manchester
+AvSimplon 8.03 46.25 Simplon Pass~Simplonpass
+AvHampton -76.3 36.98 Hampton Roads
+AvAllahabad 81.85 25.43 Allahabad
+AvJohannisthal 13.51 52.44 Johannisthal, Berlin
+AvPasadena -118.15 34.15 Pasadena
+AvAinZara 13.28 32.8 Ain Zara, near Tripoli~Ain Zara bei Tripolis
+AvHardelot 1.6 50.63 Hardelot
+AvBizerte 9.87 37.27 Bizerte
+AvStPetersburg -82.63 27.77 St. Petersburg, Florida
+AvGoliathHaren 4.42 50.89 Haren, Brussels~Haren, Brüssel
+AvLeBourget 2.44 48.95 Le Bourget, Paris
+AvHounslow -0.41 51.475 Hounslow Heath, London
+AvHague 4.31 52.08 The Hague~Den Haag
+AvCasablanca -7.6 33.56 Casablanca
+AvParis 2.34 48.86 Paris
+AvAmsterdamN 4.93 52.39 Amsterdam-Noord
+AvCroydon -0.117 51.356 Croydon
+AvBarranquilla -74.78 10.99 Barranquilla
+AvKoenigsberg 20.56 54.72 Devau, Königsberg
+AvPoix 1.98 49.78 Thieuloy-Saint-Antoine, near Poix~Thieuloy-Saint-Antoine bei Poix
+AvMoscow 37.53 55.79 Khodynka, Moscow~Chodynka, Moskau
+AvTempelhof 13.4 52.475 Tempelhof, Berlin
+AvKbely 14.54 50.12 Kbely, Prague~Kbely, Prag
+AvCheyenne -104.82 41.15 Cheyenne
+AvSandPoint -122.26 47.68 Sand Point, Seattle
+AvLeopoldville 15.31 -4.32 Léopoldville (Kinshasa)
+AvWashington -77.04 38.9 Washington
+AvBeijing 116.4 39.9 Beijing~Peking
+AvKeyWest -81.76 24.56 Key West
+AvNatal -35.2 -5.79 Natal, Brazil~Natal, Brasilien
+AvGreenly -57.19 51.38 Greenly Island
+AvKarachi 67.16 24.9 Drigh Road, Karachi~Drigh Road, Karatschi
+AvTokyo 139.78 35.55 Tokyo~Tokio
+AvSanFrancisco -122.22 37.72 Oakland
+AvSantiago -70.66 -33.45 Santiago de Chile
+AvLae 147 -6.73 Lae
+AvBatavia 106.85 -6.19 Batavia (Jakarta)
+AvBazaar -96.58 38.24 Bazaar, Kansas
+AvCapeTown 18.5 -33.95 Cape Town~Kapstadt
+AvJuhu 72.83 19.1 Juhu, Bombay
+AvDessau 12.19 51.83 Dessau
+AvBoeingField -122.3 47.53 Boeing Field, Seattle
+AvBathurst -16.57 13.45 Bathurst (Banjul)
+AvTuttlingen 8.77 47.93 Wurmlingen, near Tuttlingen~Wurmlingen bei Tuttlingen
+AvAlbury 146.92 -36.08 Albury
+AvBrisbane 153.03 -27.43 Brisbane
+AvOstia 12.29 41.74 Ostia, Rome~Ostia, Rom
+AvAlameda -122.3 37.78 Alameda
+AvSouthampton -1.39 50.89 Southampton
+AvPamir 73.5 37.2 Wakhan and the Pamir~Wachan und der Pamir
+AvPagoPago -170.69 -14.2 Pago Pago
+AvHongKong 114.2 22.32 Kai Tak, Hong Kong~Kai Tak, Hongkong
+AvFloydBennett -73.89 40.59 Floyd Bennett Field, New York
+AvPortWashington -73.71 40.84 Port Washington, New York
+AvLosAngeles -118.28 34.16 Glendale, Los Angeles

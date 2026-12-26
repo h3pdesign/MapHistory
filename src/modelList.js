@@ -1,5 +1,6 @@
 import {battles} from './battles/index.js'
 import {planes} from './planeData.js'
+import {craft as early,craftPicture} from './aviationData.js'
 import {engines} from './engines/list.js'
 import {specials} from './shipSpecials.js'
 import {cities,craft,navalPlanes,rockets} from './modelsData.js'
@@ -19,6 +20,7 @@ export function modelList({ships,airships,missions,machines,known}){
     ...ships.map(s=>({group:'ships',name:s.n,year:s.y,picture:`./ships/models/${s.p}.webp`,link:'#ships?ship='+s.id,about:known.kinds[s.k].slice(2),land:known.countries[s.c]})),
     ...Object.entries(specials).map(([id,s])=>({group:'detail',name:s.title,year:ships.find(x=>x.id===id)?.y,picture:s.cover||s.feature.picture,link:'#ships?special='+id})),
     ...planes.map(p=>({group:'planes',name:[p.name],year:p.since,picture:`./bombing/planes/${p.id}.webp`,link:'#history?area=ĉ&raids='+p.id,about:p.role,land:airNations[p.side]})),
+    ...early.map(p=>({group:'planes',name:p.german?[p.name,p.german]:[p.name],year:p.since,picture:craftPicture(p.id),link:'#history?area=ă&aviation='+p.id,about:p.role})),
     ...navalPlanes.map(([id,name,about,land,battle])=>{
       const b=battles.find(b=>b.id===battle)
       return {group:'planes',name,year:b.year,picture:`./models/plane-${id}.webp`,link:`#${battle}-3d`,about,land:known.countries[land],where:b.name}
