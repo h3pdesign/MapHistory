@@ -68,7 +68,7 @@ export function buildPlane(id,{sharp=1}={}){
       const [a,b,c]=index.slice(i,i+3),up=(n.getY(a)+n.getY(b)+n.getY(c))/3,out=(n.getZ(a)+n.getZ(b)+n.getZ(c))/3
       // A wing goes by the way its own triangle faces, so that no colour runs around its edge. The fine bodies take the side sheets nearly to the top.
       const over=flat?(p.getZ(b)-p.getZ(a))*(p.getX(c)-p.getX(a))-(p.getX(b)-p.getX(a))*(p.getZ(c)-p.getZ(a)):up
-      const key=flat||Math.abs(up)>(form.draw?.93:.66)?over>0?'top':'under':(out>0?'right':'left')+(bare?'Bare':'')
+      const key=flat||Math.abs(up)>(form.draw?.93:.66)?(over>0?'top':'under')+(flat&&bare&&form.second?'Bare':''):(out>0?'right':'left')+(bare?'Bare':'')
       const bucket=buckets[key]??={pos:[],nor:[],uv:[]}
       let parts=[[a,b,c].map(v=>[middle-p.getX(v),p.getY(v),p.getZ(v),...rear.has(v+(over>0?'t':'u'))?rear.get(v+(over>0?'t':'u')).clone().normalize().toArray():[n.getX(v),n.getY(v),n.getZ(v)]])]
       if(!bare)for(const hole of form.holes||[])parts=parts.flatMap(t=>outside(t,hole))
@@ -325,6 +325,8 @@ function drawSheets(form,sharp){
     if(signs.tail)signs.tail(c,{X,Y,scale,s})
   }
   side('leftBare',-1);side('rightBare',1);side('left',-1,true);side('right',1,true)
+  // The second wing of a biplane has sheets of its own, without the signs and with its own lines.
+  const second=form.second&&['top','under'].map(name=>{const c=sheet(name+'Bare',deep);c.drawImage(canvases[name],0,0);return c})
   if(signs.wing)for(const s of [1,-1])for(const over of [true,false]){
     const [z,k,r]=signs.wing,row=mixed(form.wing,z)
     if(signs.kind==='usa'&&(over?s>0:s<0)||signs.kind==='raf'&&!over&&!signs.day)continue
@@ -332,7 +334,8 @@ function drawSheets(form,sharp){
   }
   for(const {z,w,colours} of signs.wingBands||[])for(const s of [1,-1])for(const c of [top,below])colours.forEach((k,i)=>{c.fillStyle=k;c.fillRect(X(mixed(form.wing,z)[1]-.4),Z(s*(z+i*w))-(s<0?w*scale:0),(mixed(form.wing,z)[2]+.8)*scale,w*scale+1)})
   form.draw?.({top,below,left:canvases.left.getContext('2d'),right:canvases.right.getContext('2d'),X,Y,Z,scale,wide,deep,high,random,line,form})
-  const heights={top:deep,under:deep}
+  if(second){const [spare,other]=[1,2].map(()=>document.createElement('canvas').getContext('2d'));form.draw?.({top:second[0],below:second[1],left:spare,right:other,X,Y,Z,scale,wide,deep,high,random,line,form:{...form,...form.second,paint:{},soot:[],profile:{}}})}
+  const heights={top:deep,under:deep,topBare:deep,underBare:deep}
   return {canvases,uv:(key,x,y,z)=>heights[key]?[X(x)/wide,1-Z(z)/deep]:[X(x)/wide,1-Y(y)/high]}
 }
 /** Signs of the air forces. The nose of the aircraft points to the left of every sheet. */

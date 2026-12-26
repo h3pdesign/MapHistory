@@ -12,7 +12,7 @@ const manual=['U.S. Technical Air Intelligence Center. Japanese Aircraft Perform
 export const drawings={sbd:poster('Douglas Dauntless','028'),tbf:poster('Grumman Avenger','024'),sb2c:poster('Curtiss Helldiver','023'),tbd:null,
   f4f:poster('Grumman Wildcat','021'),f6f:poster('Grumman Hellcat','018'),zero:poster('Mitsubishi Zeke','101'),zero44:poster('Mitsubishi Zeke','101'),b26:poster('Martin Marauder','006'),
   val:poster('Aichi Val','107'),kate:poster('Nakajima Kate','105'),judy:manual,
-  kingfisher:poster('Vought Kingfisher','037'),ar196:poster('Arado 196','091'),jake:manual,seafox:null}
+  kingfisher:poster('Vought Kingfisher','037'),ar196:poster('Arado 196','091'),jake:manual,seafox:null,swordfish:poster('Fairey Swordfish','050')}
 export const navalFacts={
   f4f:{since:1941,crew:1,span:11.58,length:8.76,speed:512,range:2050,engine:['one Pratt & Whitney, 1,200 hp','ein Pratt & Whitney, 1.200 PS'],arms:['6 heavy machine guns','6 schwere Maschinengewehre'],built:['7,885 of all versions','7.885 aller Ausführungen'],battles:['midway'],
     text:['The F4F-4 was the standard fighter of the American carriers in 1942, at Midway and over Guadalcanal. Its folding wings let far more aircraft fit on a deck, but made it heavier and slower than the version before.','Die F4F-4 war 1942 der Standardjäger der amerikanischen Träger, bei Midway und über Guadalcanal. Mit ihren Klappflügeln fanden viel mehr Flugzeuge auf einem Deck Platz, doch sie war schwerer und langsamer als ihre Vorgängerin.'],
