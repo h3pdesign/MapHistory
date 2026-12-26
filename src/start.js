@@ -20,6 +20,7 @@ import {startFlights} from './startFlights.js'
 import {linerPicture,startLiners} from './startLiners.js'
 import {ring} from './raidsScale.js'
 import {startLineages} from './startLineages.js'
+import {runEngines,startEngines} from './startEngines.js'
 import './start.css'
 import {fetch} from './files.js'
 
@@ -195,6 +196,10 @@ export function createStart(go){
     const cities3d=`<section class="wide cities3d"><div class="head"><div>${title({name:t('Cities in 3D','Städte in 3D'),to:startCities[0][0]})}
         <p>${t('Fly over three great cities as they once stood, down to the single house, and watch them grow through the years.','Fliegen Sie über drei große Städte, wie sie einst standen, bis hinab zum einzelnen Haus, und sehen Sie zu, wie sie über die Jahre wachsen.')}</p></div></div>
       <ol>${startCities.map(([to,image,years,name,text])=>`<li><a href="${to}"><img src="./start/${image}.webp" alt="" loading="lazy"><strong>${t(...name)}</strong><small>${spanText(years)}</small><span>${t(...text)}</span></a></li>`).join('')}</ol></section>`
+    const engine=id=>links.history+'?specials='+id
+    const engines=`<section class="wide cities3d engines"><div class="head"><div>${title({name:t('Engines at work','Maschinen in Bewegung'),to:engine('running')})}
+        <p>${t('Look inside the engines that changed the world. Slow them down, turn them by hand, or follow a tour from part to part.','Schauen Sie in die Maschinen, die die Welt veränderten. Machen Sie sie langsamer, drehen Sie sie von Hand oder folgen Sie einem Rundgang von Teil zu Teil.')}</p></div></div>
+      <ol>${startEngines.map(({id,year,picture,name,text})=>`<li><a href="${engine(id)}"><img src="${picture}" alt="" loading="lazy" data-engine="${id}"><strong>${t(...name)}</strong><small>${year}</small><span>${t(...text)}</span></a></li>`).join('')}</ol></section>`
     const historian=id=>links.historians+'&historians='+id
     const historians=`<section class="wide monks historians"><div class="head"><div>${title({name:t('Greek and Roman historians','Griechische und römische Historiker'),to:historian('cards')})}
         <p>${t('49 writers from Hecataeus to Procopius: their lives and works, the journeys they made, and what they say about the events on the map.','49 Autoren von Hekataios bis Prokop: ihr Leben und ihre Werke, ihre Reisen und was sie über die Ereignisse auf der Karte sagen.')}</p></div>
@@ -229,10 +234,11 @@ export function createStart(go){
       <ol>${people.map(([key,en,de,when,wann])=>`<li><a href="${to(key)}"><img src="./lineages/${file}/${key}-s.webp" alt="" loading="lazy"><strong>${t(en,de||en)}</strong><small>${t(when,wann||when)}</small></a></li>`).join('')}</ol></section>`
     }).join('')
     const [first,...others]=all.filter(s=>s.tabs).map(wide)
-    q('.sectionCards').innerHTML=first+'<section class="studio"></section>'+cities3d+others[0]+moon+flyovers+liners+historians+ruled+monks+science+civilisations+worldwars+raids+others.slice(1).join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
+    q('.sectionCards').innerHTML=first+'<section class="studio"></section>'+engines+cities3d+others[0]+moon+flyovers+liners+historians+ruled+monks+science+civilisations+worldwars+raids+others.slice(1).join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
       .map(row=>`<div class="cards ${row[0].row}${row.length<3?' flat':row.length===4?' four':''}">${row.map(card).join('')}</div>`).join('')
     q('.studio').replaceWith(painters.el)
     painters.render()
+    runEngines(q('.engines'))
     signFlight()
     el.querySelectorAll('.groupTabs [aria-selected=true]').forEach(reveal)
     if(donations.length)q('.support').innerHTML=`<div><h2>${t('Support MapHistory','MapHistory unterstützen')}</h2>
