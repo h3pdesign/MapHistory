@@ -242,8 +242,14 @@ nile=unary_union([Polygon(p.exterior,[i for i in p.interiors if Polygon(i).area>
 # Below Lake Nasser the old bed follows the line of OpenStreetMap. Its breadth of 600 m is an estimate.
 bed=[l for r in features('water') if r['class']=='river' and r['shape'].geom_type=='LineString' and r['shape'].length>3 and 31<r['shape'].bounds[0]<31.3 for l in [r['shape']]]
 if len(bed)!=1:sys.exit('the bed below Lake Nasser was not found')
-# At Faras it runs a little further east, or its temples on the west bank would stand in it.
-bed=LineString(smooth([(x+.0065*math.exp(-((y-22.2)/.03)**2),y) for x,y in bed[0].simplify(.002).coords])).buffer(.0029).intersection(box(W,S,E,24.0)).difference(isles)
+# Where it would run through a site known on its west (-1) or east bank (1) it gives way.
+course=np.array(LineString(smooth(list(bed[0].simplify(.002).coords))).segmentize(.002).coords)
+for x,y,bank in((31.483,22.2,-1),(31.5667,22.2667,-1),(31.3533,21.9739,-1),(32.767,23.183,1),(32.5797,22.791,0),(32.0909,22.7201,0)):
+    away=course-(x,y);far=np.hypot(*away.T);k=far.argmin();side=away[k]/far[k]
+    if bank*side[0]>0:side=-side;need=.0045+far[k]
+    else:need=.0045-far[k]
+    if need>0:course=course+side*need*np.exp(-(np.hypot(*(course-course[k]).T)/.02)**2)[:,None]
+bed=LineString(course).buffer(.0029).intersection(box(W,S,E,24.0)).difference(isles)
 nile=unary_union([nile,bed.difference(nile.buffer(.001)),bed]).buffer(.0002).buffer(-.0002)
 lakes=unary_union([r['shape'] for r in water if r['class'] in('lake','lagoon') and r['shape'].area>1.5e-3 and not re.search('Toshka|Ra[iy]',r['name'])])
 
