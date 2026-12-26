@@ -119,7 +119,8 @@ struct OrdersTV: View {
         ZStack {
             if let book {
                 let open=book.open != nil
-                overview(book).opacity(open ? 0:1).disabled(open).accessibilityHidden(open)
+                // Invisible, it takes no focus. Disabled, its buttons would not take it again afterwards.
+                overview(book).opacity(open ? 0:1).accessibilityHidden(open)
                 if let k=book.open {OrderPage(k:k,book:book,tr:tr)}
             }else {ContentUnavailableView(tr("Overview not available","Übersicht nicht verfügbar"),systemImage:"exclamationmark.triangle")}
         }

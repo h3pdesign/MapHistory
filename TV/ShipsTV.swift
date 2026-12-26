@@ -13,7 +13,7 @@ struct ShipsTV: View {
         let open=wall.current != nil || wall.detail != nil
         ZStack {
             // The wall stays below an open page, so that it stands where it was.
-            overview.opacity(open ? 0:1).disabled(open).accessibilityHidden(open)
+            overview.opacity(open ? 0:1).accessibilityHidden(open)
             if let data=wall.detail.flatMap(ShipDetail.of) {ShipDetailPage(data:data,tr:tr) {wall.detail=nil}}
             else if let ship=wall.current {ShipPage(ship:ship,wall:wall,tr:tr) {pages.open($0)}}
         }

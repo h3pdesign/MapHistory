@@ -14,11 +14,12 @@ export async function packLineages({out,save,known}){
   const files=(await readdir('src/maps')).filter(f=>f.endsWith('.js')),themes=(await Promise.all(files.map(f=>import('../src/maps/'+f)))).map(m=>m.default).filter(map=>map?.lineage).sort((a,b)=>a.year-b.year)
   await mkdir(out+'/lineages',{recursive:true})
   await save('lineages/index',themes.map(({area,lineage:[file,...button]})=>{
-    const start=startLineages.find(s=>s.file===file)
+    const start=startLineages.find(s=>s.file===file&&s.area===area.id)
     return {file,area:area.id,button,start:start&&{name:start.name,text:start.text,views:start.views.map(([id,...name])=>({id,name})),
       people:start.people.map(([key,en,de,when,wann])=>({key,name:[en,de||en],years:[when,wann||when]}))}}
   }))
-  for(const {lineage:[file]} of themes)await save('lineages/'+file,await lineage(file,out,known))
+  // More than one theme can lead to the same people.
+  for(const file of new Set(themes.map(map=>map.lineage[0])))await save('lineages/'+file,await lineage(file,out,known))
 }
 async function lineage(file,out,known){
   const data=await load(file)

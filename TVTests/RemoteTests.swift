@@ -26,7 +26,7 @@ final class RemoteTests: XCTestCase {
             guard element.exists else {remote.press(direction);continue}
             if element.hasFocus {return}
             // While a page scrolls, nothing may have the focus for a moment.
-            guard current.waitForExistence(timeout:5) else {continue}
+            guard current.waitForExistence(timeout:3) else {remote.press(direction);usleep(400_000);continue}
             let from=current.frame,to=element.frame
             // The focus of a menu lies on a part of its button.
             if to.contains(CGPoint(x:from.midX,y:from.midY)) {return}
@@ -605,8 +605,9 @@ final class RemoteTests: XCTestCase {
         sleep(2)
         XCTAssertTrue(nero.hasFocus)
         snapshot("Back at the family tree")
-        focus(tree,.up,in:app)
-        focus(app.buttons["lineage consuls"],.left,in:app)
+        // Up from a page's own box to the buttons above, where the focus was lost once.
+        for _ in 0..<5 {remote.press(.up);usleep(500_000)}
+        snapshot("At the buttons above")
         remote.press(.select)
         let first=app.buttons["century 1"]
         XCTAssertTrue(first.waitForExistence(timeout:10))

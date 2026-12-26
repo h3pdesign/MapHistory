@@ -59,7 +59,7 @@ struct LineageIndex: Decodable, Sendable, Identifiable {
     let file,area:String
     let button:[String]
     let start:Start?
-    var id:String {file}
+    var id:String {area}
     static let all:[LineageIndex]=CollectionFiles.read("lineages/index") ?? []
 }
 
@@ -142,7 +142,8 @@ struct LineageTV: View {
         ZStack {
             if let book {
                 let open=book.open != nil
-                overview(book).opacity(open ? 0:1).disabled(open).accessibilityHidden(open)
+                // Invisible, it takes no focus. Disabled, its buttons would not take it again afterwards.
+                overview(book).opacity(open ? 0:1).accessibilityHidden(open)
                 if let p=book.open.flatMap({ book.people[$0] }) {LineagePage(p:p,book:book,tr:tr)}
             }else if missing {ContentUnavailableView(tr("Overview not available","Übersicht nicht verfügbar"),systemImage:"exclamationmark.triangle")}
             else {ProgressView().frame(maxWidth:.infinity,maxHeight:.infinity)}
@@ -486,8 +487,8 @@ private struct LineagePage: View {
                     else {LineageFace(p:p,tr:tr,size:480).clipShape(RoundedRectangle(cornerRadius:20))}
                     Text(tr(p.credit)).font(.system(size:19)).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)
                 }.frame(width:480)
-                ScrollView {VStack(alignment:.leading,spacing:16) {text}.padding(14).frame(maxWidth:.infinity,alignment:.leading)}.focusSection().id(p.key)
-            }
+                ScrollView {VStack(alignment:.leading,spacing:16) {text}.padding(14).frame(maxWidth:.infinity,alignment:.leading)}.id(p.key)
+            }.focusSection()
         }.padding(.horizontal,90).padding(.vertical,50).background(.white)
         .onAppear {first=true}
     }

@@ -427,9 +427,9 @@ private struct SectionRow: View {
                 Color.tint.frame(width:480,height:270).overlay {
                     if let cover {Image(uiImage:cover).resizable().scaledToFill().battleToned(section.id=="battles")}
                     else if !section.faces.isEmpty {
-                        LazyVGrid(columns:Array(repeating:GridItem(.fixed(160),spacing:0),count:3),spacing:0) {
-                            ForEach(section.faces,id:\.self) { file in Color.clear.frame(width:160,height:135).overlay(alignment:.top) {DrawingImage(file:file,size:220,ground:.clear).frame(width:160,height:160)}.clipped() }
-                        }
+                        VStack(spacing:0) {ForEach([0,3],id:\.self) { from in HStack(spacing:0) {
+                            ForEach(section.faces.dropFirst(from).prefix(3),id:\.self) { file in Color.clear.frame(width:160,height:135).overlay(alignment:.top) {DrawingImage(file:file,size:220,ground:.clear).frame(width:160,height:160)}.clipped() }
+                        }}}
                     }
                 }.clipped()
             }.buttonStyle(CoverButton()).accessibilityLabel(tr(section.title)).accessibilityIdentifier(section.id)
