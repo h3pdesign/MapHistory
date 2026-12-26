@@ -247,7 +247,7 @@ const api={
   // A campaign that plays by day and hour. The app has the clock and sends it with each view.
   playDays(next){
     sailing=next
-    say({voyage:{count:++voyageCount,name:next.name,clock:next.clock,byDay:next.byDay,moments:next.moments.map(([at,en,de,text,german,view])=>({at,name:[en,de],text:[text,german],view}))}})
+    say({voyage:{count:++voyageCount,name:next.name,clock:next.clock,byDay:next.byDay,moments:next.moments.map(([at,en,de,text,german,view,scene])=>({at,name:[en,de],text:[text,german],view,scene}))}})
   },
   playable(file,run){
     playable.set(file,run)

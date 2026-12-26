@@ -108,7 +108,11 @@ struct SeaPlan: Decodable {
     let planes:[AirWing.Flight]
     /// Ships that burn oil make little smoke.
     let oil:Bool
-    private enum CodingKeys:CodingKey {case planes,oil,scenes,pace,beams,rams,fireArrows,step,start,gale,wind,winds,approach,flight,size,anchored,lanterns,coast,shoal,nations,ensigns,jack,waves,sky,guns,moon,ships,shots,views}
+    /// How much of its scene a ship that has blown up takes to sink.
+    let founder:Double
+    /// Star shells: from, to and the ship behind which they hang.
+    let stars:[[Double]]
+    private enum CodingKeys:CodingKey {case planes,oil,founder,stars,scenes,pace,beams,rams,fireArrows,step,start,gale,wind,winds,approach,flight,size,anchored,lanterns,coast,shoal,nations,ensigns,jack,waves,sky,guns,moon,ships,shots,views}
     init(from decoder:Decoder) throws {
         let c=try decoder.container(keyedBy:CodingKeys.self)
         step=try c.decode(Double.self,forKey:.step);start=try c.decode(Double.self,forKey:.start)
@@ -121,6 +125,7 @@ struct SeaPlan: Decodable {
         waves=try c.decode([[Double]].self,forKey:.waves);sky=try c.decode([[Double]].self,forKey:.sky);guns=try c.decode([[Double]].self,forKey:.guns)
         scenes=try c.decodeIfPresent([Scene].self,forKey:.scenes) ?? [];pace=try c.decodeIfPresent(Double.self,forKey:.pace) ?? 24000
         planes=try c.decodeIfPresent([AirWing.Flight].self,forKey:.planes) ?? [];oil=try c.decodeIfPresent(Bool.self,forKey:.oil) ?? false
+        founder=try c.decodeIfPresent(Double.self,forKey:.founder) ?? 0.32;stars=try c.decodeIfPresent([[Double]].self,forKey:.stars) ?? []
         beams=try c.decodeIfPresent([[Double]].self,forKey:.beams) ?? []
         rams=try c.decodeIfPresent([[Double]].self,forKey:.rams) ?? [];fireArrows=try c.decodeIfPresent(Bool.self,forKey:.fireArrows) ?? false
         moonless=(try? c.decode(Bool.self,forKey:.moon))==false
@@ -654,11 +659,12 @@ final class SeaScene {
             let long=plan.scenes[scene(t)].long
             air.effects(jumped ? max(floor(t),t-45/long):lastT,t,clock:{ self.clock-(t-$0)*long },eye:eye,boom:jumped ? nil:boom,puff)
         }
+        stars(t,clock-(jumped ? 1:still ? 0:dt),clock,eye)
         light.flash=0
         for (i,ship) in plan.ships.enumerated() {
             guard let blast=ship.blast,t>=blast,let at=place(i,blast-0.002) else {continue}
             if !jumped,lastT<blast {booms[i]=clock;explode(at.x,at.y,clock,true)}
-            else if jumped {booms[i]=nil;if t<blast+0.35 {explode(at.x,at.y,clock-9,false)}}
+            else if jumped {booms[i]=nil;if t<blast+plan.founder+0.03 {explode(at.x,at.y,clock-9,false)}}
             let glare=1.2*exp(-(clock-(booms[i] ?? -1e6))*2.2)
             if glare>0.001 {light.flash=Float(glare);light.flashAt=SIMD3(Float(at.x),Float(at.y),6000)}
         }
@@ -669,6 +675,10 @@ final class SeaScene {
                 light.flash=Float(dark*(plan.scenes.isEmpty ? 0.9:0.45)*ease((t-fire[0])/(fire[1]-fire[0])*1.6)*(0.85+0.15*sin(clock*9)*sin(clock*5.3)))
                 light.flashAt=SIMD3(Float(s.at.x),Float(s.at.z),85)
             }
+        }
+        for star in plan.stars where dark>0 && t>=star[0] && t<star[1] && light.flash<0.05 {
+            guard let s=ships[Int(star[2])] else {continue}
+            light.flash=Float(dark*(0.06+0.01*sin(clock*7)*sin(clock*4.3)));light.flashAt=SIMD3(Float(s.at.x),Float(s.at.z),260)
         }
         lastT=t
         for i in plan.ships.indices where plan.ships[i].steel==true {train(i,t,dt,jumped)}
@@ -798,14 +808,30 @@ final class SeaScene {
     /// Steel ships that blew up break in two and go down. Some stand on the bottom with bow and stern out of the water.
     private func wrecks(_ t:Double) {
         for (i,ship) in plan.ships.enumerated() {
-            guard ship.steel==true,let model=ship.model,let blast=ship.blast,t>=blast,t<=(ship.stands==true ? floor(blast)+1:blast+0.32),let p=place(i,blast-0.002),
+            guard ship.steel==true,let model=ship.model,let blast=ship.blast,t>=blast,t<=(ship.stands==true ? floor(blast)+1:blast+plan.founder),let p=place(i,blast-0.002),
                   plan.scenes.isEmpty || scene(t)==scene(blast) else {continue}
-            let stands=ship.stands==true,k=ease((t-blast)/(stands ? 0.2:0.3)),s=sin(p.z*rad),c=cos(p.z*rad)
+            let stands=ship.stands==true,k=ease((t-blast)/(stands ? 0.2:plan.founder-0.02)),s=sin(p.z*rad),c=cos(p.z*rad)
             for half in [1.0,-1] {
                 let up=half*k*(stands ? 66:48)*rad,arm=ship.length*0.25*half
                 let turn=simd_quatd(angle:(90-p.z)*rad,axis:SIMD3(0,1,0))*simd_quatd(angle:up,axis:SIMD3(0,0,1))*simd_quatd(angle:k*0.3*half,axis:SIMD3(1,0,0))
                 let deep=stands ? ship.length*0.02*k:-ship.length*0.62*k*k,side=arm*(1-0.25*k),v=turn.act(SIMD3(arm,0,0)),q=turn.vector
                 berths[Berth(name:model,detail:1,steel:true,half:true),default:[]]+=[p.x+s*side-v.x,deep-v.y,p.y-c*side-v.z,half,q.x,q.y,q.z,q.w,0,0,1,0].map(Float.init)
+            }
+        }
+    }
+    /// Star shells hang on parachutes behind the ship they light up, a new one every nine seconds.
+    private func stars(_ t:Double,_ from:Double,_ to:Double,_ eye:SIMD3<Double>) {
+        for star in plan.stars where t>=star[0] && t<star[1] {
+            guard let s=ships[Int(star[2])] else {continue}
+            let x=s.at.x-eye.x,z=s.at.z-eye.z,l=max(1e-6,hypot(x,z)),dx=x/l,dz=z/l
+            for k in stride(from:Int(floor(from*10))+1,through:Int(floor(to*10)),by:1) {
+                let now=Double(k)/10
+                for n in Int(floor(now/9))-3...Int(floor(now/9)) {
+                    let age=now-Double(n)*9,side=sin(Double(n)*2.4)*520,far=620+sin(Double(n)*4.1)*180
+                    let at=SIMD3(s.at.x+dx*far-dz*side,330-age*5.2,s.at.z+dz*far+dx*side)
+                    puff(.flash,at,.zero,now,0.24,15,11)
+                    if k%4==0 {puff(.smoke,at,SIMD3(0,2,0),now,9,3,12)}
+                }
             }
         }
     }
