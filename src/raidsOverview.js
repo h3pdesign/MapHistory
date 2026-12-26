@@ -1,13 +1,14 @@
-import {createElement,ChevronLeft,ChevronRight,LayoutGrid,MapPin,Play,X} from 'lucide'
+import {createElement,ChevronLeft,ChevronRight,LayoutGrid,MapPin,Play,Rotate3d,X} from 'lucide'
 import {language} from './i18n.js'
 import {personPage} from './personPage.js'
 import {backButton,goBack,leaving} from './trail.js'
 import {dayText,forces} from './raidsMap.js'
+import {planeOf,planePicture,planes} from './planeData.js'
 import {className,classes,middle,ring,shareText,toneOf} from './raidsScale.js'
 import './ordersOverview.css'
 import './raidsOverview.css'
 
-// The towns of Germany in the bombing war side by side, the bombs month by month, the great raids, and a page for each town.
+// The towns of Germany in the bombing war side by side, the bombs month by month, the great raids, the aircraft as models, and a page for each town and aircraft.
 const t=(en,de)=>language==='de'?de:en
 const make=(tag,name='',...parts)=>{
   const el=document.createElement(tag)
@@ -22,7 +23,7 @@ const number=n=>n.toLocaleString(language==='de'?'de':'en')
 const round=n=>{const step=10**Math.max(0,Math.floor(Math.log10(n||1))-1);return number(Math.round(n/step)*step)}
 const tons=n=>t(`${round(n)} tonnes`,`${round(n)} Tonnen`)
 const count=text=>text.replace(/\d+/g,n=>number(+n))
-const nameOf=c=>c.names[language==='de'?1:0]
+const nameOf=c=>c.name||c.names[language==='de'?1:0]
 const figure=c=>{const el=make('span','raidFigure');el.innerHTML=c.share===null?'':ring(c.share,c.exact);return el}
 const monthName=(m,options)=>new Intl.DateTimeFormat(language==='de'?'de':'en-GB',{timeZone:'UTC',...options}).format(Date.UTC(1940,m,1))
 
@@ -63,12 +64,12 @@ const sorts={
   name:['By name','Nach Namen',(a,b)=>nameOf(a).localeCompare(nameOf(b),language)]
 }
 const sizes={100:['Over 100,000 people','Über 100.000 Einwohner'],20:['Over 20,000 people','Über 20.000 Einwohner'],0:['All towns','Alle Städte']}
-/** Opens the overview. start is a view, the German name of a town, or what place() kept. */
+/** Opens the overview. start is a view, the German name of a town, the id of an aircraft, or what place() kept. */
 export async function openRaidsOverview(root,data,options,start='cities'){
   const {cities,raids,months}=data,{visit,play}=options,rated=cities.filter(c=>c.share!==null)
   const el=make('dialog','ordersOverview raidsOverview'),tabs=make('div','overviewTabs'),body=make('div','overviewBody'),foot=make('footer'),heading=make('h2'),total=make('span')
-  const back=press('overviewBack',()=>{leaving();choose(view)},createElement(LayoutGrid),t('All cities','Alle Städte')),close=press('icon',()=>{leaving();el.close()},createElement(X))
-  let view='cities',open=null,sort='share',size='100',scrolled=0
+  const backText=make('span'),back=press('overviewBack',()=>{leaving();choose(view)},createElement(LayoutGrid),backText),close=press('icon',()=>{leaving();el.close()},createElement(X))
+  let view='cities',open=null,stage=null,turn=0,sort='share',size='100',scrolled=0
   el.tabIndex=body.tabIndex=-1
   heading.id='raidsTitle'
   el.setAttribute('aria-labelledby',heading.id)
@@ -76,7 +77,7 @@ export async function openRaidsOverview(root,data,options,start='cities'){
   tabs.setAttribute('role','group')
   tabs.setAttribute('aria-label',t('View','Ansicht'))
   total.setAttribute('role','status')
-  const views={cities:['Cities','Städte',grid],months:['Month by month','Monat für Monat',overTime],raids:['Great raids','Große Angriffe',()=>list()]}
+  const views={cities:['Cities','Städte',grid],months:['Month by month','Monat für Monat',overTime],raids:['Great raids','Große Angriffe',()=>list()],aircraft:['Aircraft','Flugzeuge',()=>hangar()]}
   for(const [id,[en,de]] of Object.entries(views))tabs.append(Object.assign(press('',()=>{leaving();scrolled=0;choose(id)},t(en,de)),{value:id}))
   const steps=[press('',()=>step(-1),createElement(ChevronLeft),make('span')),press('onMap',()=>{leaving();el.close();visit(open)},createElement(MapPin),t('Show on the map','Auf der Karte zeigen')),press('',()=>step(1),make('span'),createElement(ChevronRight))]
   foot.append(...steps)
@@ -84,6 +85,7 @@ export async function openRaidsOverview(root,data,options,start='cities'){
   const listed=()=>rated.filter(c=>c.people>=+size).sort(sorts[sort][2])
   function choose(id){
     if(!open&&id===view)scrolled=body.scrollTop
+    quiet()
     open=null;view=id
     back.hidden=foot.hidden=true
     tabs.hidden=false
@@ -134,18 +136,64 @@ export async function openRaidsOverview(root,data,options,start='cities'){
   const sources=()=>make('div','personLinks',link('Hohn, Erdkunde 1990','https://www.erdkunde.uni-bonn.de/article/download/2216/2205/2219'),link(t('National Atlas, volume 5','Nationalatlas, Band 5'),'https://archiv.nationalatlas.de/wp-content/art_pdf/Band5_88-91_archiv.pdf'),
     link('Bode, Europa Regional 1995','https://nbn-resolving.org/urn:nbn:de:0168-ssoar-48554-2'),link('US Strategic Bombing Survey','https://www.anesi.com/ussbs02.htm'),link(t('bpb: end of the bombing war','bpb: Das Ende des Bombenkriegs'),'https://www.bpb.de/shop/zeitschriften/apuz/archiv/537322/das-ende-des-bombenkriegs-ein-militaergeschichtlicher-rueckblick/'),
     link(t('Method and data','Methode und Daten'),'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#bombing-of-germany'))
+  const craftOf=r=>[...r.craft.bombers,...r.craft.escorts].map(planeOf)
+  const image=(p,alt='')=>Object.assign(make('img'),{src:planePicture(p.id),alt,loading:'lazy',width:528,height:352})
   const raidRow=(r,named=true)=>{
     const about=[r.tons&&tons(r.tons)+t(' of bombs',' Bomben'),r.planes&&t(`about ${round(r.planes)} aircraft`,`etwa ${round(r.planes)} Flugzeuge`),r.dead&&t(`about ${count(r.dead)} dead`,`etwa ${count(r.dead)} Tote`)].filter(Boolean).join(' · ')
-    const row=make('li','raidRow',make('time','',dayText(r.day)),make('div','',named?press('raidTown',()=>visitPage(r.town),nameOf(r.town)):'',make('strong','',t(...r.names)),make('p','',t(...r.text)),make('small','',about+(about?' · ':''),link(r.book,r.url))))
+    const row=make('li','raidRow',make('time','',dayText(r.day)),make('div','',named?press('raidTown',()=>visitPage(r.town),nameOf(r.town)):'',make('strong','',t(...r.names)),make('p','',t(...r.text)),make('small','',about+(about?' · ':''),link(r.book,r.url)),
+      make('div','raidCraft',...craftOf(r).map(p=>press('',()=>visitPlane(p),image(p),make('span','',p.name))))))
     row.style.setProperty('--tone',forces[r.force][0])
     return row
   }
-  const list=()=>[make('p','overviewLead',t('Raids that destroyed a city or changed the course of the air war. The colour tells who came.','Angriffe, die eine Stadt zerstörten oder den Luftkrieg veränderten. Die Farbe zeigt, wer kam.')),
+  const list=()=>[make('p','overviewLead',t('Raids that destroyed a city or changed the course of the air war. The colour tells who came. Below each are the types of aircraft of that time.','Angriffe, die eine Stadt zerstörten oder den Luftkrieg veränderten. Die Farbe zeigt, wer kam. Darunter stehen die Flugzeugtypen dieser Zeit.')),
     make('div','raidSides',...Object.values(forces).map(([colour,...names])=>{const s=make('span','',t(...names));s.style.setProperty('--tone',colour);return s})),make('ol','raidList',...raids.map(r=>raidRow(r)))]
+  const hangar=()=>[make('p','overviewLead',t('The bombers that came, the fighters that escorted them and those that met them. Choose one to turn its model.','Die Bomber, die kamen, die Jäger, die sie begleiteten, und jene, die ihnen entgegenflogen. Wähle ein Flugzeug, um sein Modell zu drehen.')),
+    ...[['B','British bombers','Britische Bomber'],['A','American bombers and escorts','Amerikanische Bomber und Begleitjäger'],['D','German fighters and a bomber of the first years','Deutsche Jäger und ein Bomber der ersten Jahre']].flatMap(([side,...names])=>[make('h3','overviewHeading',t(...names)),
+      make('div','planeTiles',...planes.filter(p=>p.side===side).map(p=>press('planeTile',()=>visitPlane(p),image(p),make('strong','',p.name),make('small','',t(...p.role)),make('small','',wingspan(p)))))]),
+    make('small','overviewNote',t('The shapes are simplified and follow the measures of each type. Paint and letters show a typical aircraft. The swastikas on German tails are left out.','Die Formen sind vereinfacht und folgen den Maßen jedes Typs. Anstrich und Buchstaben zeigen ein typisches Flugzeug. Die Hakenkreuze an deutschen Leitwerken fehlen.'))]
+  const metres=n=>n.toLocaleString(language==='de'?'de':'en')+' m',wingspan=p=>t(`${metres(p.span)} span`,`${metres(p.span)} Spannweite`)
+  const visitPlane=p=>{leaving();planePage(p)}
+  function quiet(){stage?.dispose();stage=null;turn++}
+  // What pages of towns and aircraft share. all is the row that the buttons at the foot leaf through.
+  function show(what,about){
+    quiet()
+    if(!open)scrolled=body.scrollTop
+    open=what
+    body.replaceChildren(about)
+    body.scrollTop=0
+    tabs.hidden=true
+    back.hidden=foot.hidden=false
+    backText.textContent=view==='aircraft'?t('All aircraft','Alle Flugzeuge'):view==='raids'?t('Great raids','Große Angriffe'):t('All cities','Alle Städte')
+    steps[1].hidden=Boolean(what.id)
+    heading.textContent='';total.textContent=t('Bombing of Germany','Bombenkrieg über Deutschland')
+    const all=order(),place=all.indexOf(what)
+    for(const [b,by] of [[steps[0],-1],[steps[2],1]]){
+      b.disabled=!all[place+by]
+      b.querySelector('span').textContent=all[place+by]?nameOf(all[place+by]):''
+    }
+    body.focus({preventScroll:true})
+  }
+  function planePage(p){
+    const flown=raids.filter(r=>craftOf(r).includes(p)),host=make('div','planeStage',image(p,t(`Model of the ${p.name}`,`Modell der ${p.name}`)))
+    const hint=make('figcaption','',createElement(Rotate3d),t('Drag to turn, scroll or pinch to come closer.','Ziehen zum Drehen, scrollen oder zwei Finger zum Heranholen.'))
+    const about=make('div','personPage orderPage planePage')
+    hint.hidden=true
+    about.append(...personPage({portrait:[host,hint],dates:t(...p.role)+(p.since?t(' · in service from ',' · im Einsatz ab ')+p.since:''),name:p.name,text:t(...p.text),
+      facts:[[t('Crew','Besatzung'),String(p.crew)],[t('Wing span','Spannweite'),metres(p.span)],[t('Length','Länge'),metres(p.length)],[t('Engines','Motoren'),t(...p.engine)],p.arms&&[t('Guns','Bewaffnung'),t(...p.arms)],
+        p.bombs&&[t('Bombs','Bomben'),t('up to ','bis ')+number(p.bombs)+' kg'],p.speed&&[t('Top speed','Höchstgeschwindigkeit'),t('about ','etwa ')+number(p.speed)+' km/h'],p.range&&[t('Range','Reichweite'),t('about ','etwa ')+number(p.range)+' km'],p.built&&[t('Built','Gebaut'),t(...p.built)]].filter(Boolean),
+      extra:[flown.length&&make('section','',make('h3','',t('Great raids of its time','Große Angriffe seiner Zeit')),make('div','planeRaids',...flown.map(r=>press('',()=>visitPage(r.town),make('strong','',nameOf(r.town)),make('small','',dayText(r.day,{month:'short',year:'numeric'}))))),
+        p.side==='B'&&make('small','planeNote',t('The lists of missions do not tell the British types apart. This shows the raids of the months in which it flew with the heavy bombers.','Die Einsatzlisten unterscheiden die britischen Typen nicht. Gezeigt sind die Angriffe der Monate, in denen das Flugzeug dabei war.')))].filter(Boolean),
+      links:p.links.map(([name,url])=>link(Array.isArray(name)?t(...name):name,url))}))
+    show(p,about)
+    const own=turn
+    Promise.all([import('./planeStage.js'),import('./planeModel.js')]).then(([{planeStage},{buildPlane}])=>{
+      if(own!==turn||!host.isConnected)return
+      stage=planeStage(host,buildPlane(p.id),{title:p.name,sub:`${t(...p.role)} · ${metres(p.span)}`,label:t(`Model of the ${p.name}. Turn it with the arrow keys, plus and minus bring it closer.`,`Modell der ${p.name}. Mit den Pfeiltasten drehen, mit Plus und Minus heranholen.`)})
+      host.classList.add('ready');hint.hidden=false
+    }).catch(error=>console.warn('The picture stays, the model cannot be shown.',error))
+  }
   const visitPage=c=>{leaving();page(c)}
   function page(c){
-    if(!open)scrolled=body.scrollTop
-    open=c
     const own=raids.filter(r=>r.town===c),share=c.share===null?null:shareText(c.share,c.exact)
     const about=make('div','personPage orderPage raidPage')
     about.style.setProperty('--tone',c.share===null?'#6d6a66':toneOf(c.exact||c.share))
@@ -157,30 +205,20 @@ export async function openRaidsOverview(root,data,options,start='cities'){
       extra:[c.months.length&&make('section','',make('h3','',t('Bombs in each month','Bomben in jedem Monat')),monthChart(c.months,t('Bombs in each month','Bomben in jedem Monat'))),
         own.length&&make('section','',make('h3','',t('Great raids','Große Angriffe')),make('ol','raidList',...own.map(r=>raidRow(r,false))))].filter(Boolean),
       links:[...sources().children]}))
-    body.replaceChildren(about)
-    body.scrollTop=0
-    tabs.hidden=true
-    back.hidden=foot.hidden=false
-    heading.textContent='';total.textContent=t('Bombing of Germany','Bombenkrieg über Deutschland')
-    const all=order(),place=all.indexOf(c)
-    for(const [b,by] of [[steps[0],-1],[steps[2],1]]){
-      b.disabled=!all[place+by]
-      b.querySelector('span').textContent=all[place+by]?nameOf(all[place+by]):''
-    }
-    body.focus({preventScroll:true})
+    show(c,about)
   }
   // Leafing follows the list of the cards. A town that is not on it opens the list of all.
-  const order=()=>{const own=listed();return own.includes(open)?own:[...cities].sort(sorts.name[2])}
-  const step=by=>{const all=order(),next=all[all.indexOf(open)+by];if(next)page(next)}
+  const order=()=>{if(open?.id)return planes;const own=listed();return own.includes(open)?own:[...cities].sort(sorts.name[2])}
+  const step=by=>{const all=order(),next=all[all.indexOf(open)+by];if(next)(next.id?planePage:page)(next)}
   el.onkeydown=e=>{
     if(e.key==='Escape'){e.preventDefault();e.stopPropagation();goBack()}
     else if(open&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
   }
   el.addEventListener('cancel',e=>{e.preventDefault();goBack()})
-  el.addEventListener('close',()=>el.remove())
+  el.addEventListener('close',()=>{quiet();el.remove()})
   // What the way back shows again.
   el.place=()=>{
-    const was={view,open:open?.names[1],sort,size,scrolled:open?scrolled:body.scrollTop,top:body.scrollTop}
+    const was={view,open:open?.id||open?.names?.[1],sort,size,scrolled:open?scrolled:body.scrollTop,top:body.scrollTop}
     return ()=>openRaidsOverview(root,data,options,was)
   }
   if(root.tagName==='DIALOG'&&!root.open)return
@@ -188,11 +226,13 @@ export async function openRaidsOverview(root,data,options,start='cities'){
   root.append(el)
   if(start.view)({view,sort,size,scrolled}=start)
   else if(views[start])view=start
+  else if(planeOf(start))view='aircraft'
   choose(view)
   el.showModal()
-  const first=cities.find(c=>c.names[1]===(start.view?start.open:start))
+  const wanted=start.view?start.open:start,craft=planeOf(wanted),first=cities.find(c=>c.names[1]===wanted)
   body.scrollTop=scrolled
-  if(first)page(first)
+  if(craft)planePage(craft)
+  else if(first)page(first)
   else el.focus()
   if(start.view)body.scrollTop=start.top
 }
