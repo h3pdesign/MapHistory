@@ -5,11 +5,11 @@ const three=(gap,...changes)=>rank(3,gap).map(([x,z],i)=>[x+(i===1?.25:0),z,chan
 const rider=(o,n=2,gap=1.5)=>({mounted:true,dress:{skirt:.86,flare:.05,high:true,...o},figures:n===1?[[0,0]]:[[.35,-gap/2],[-.5,gap/2,{pace:o.pace==='gallop'?'gallop':'trot',...o.second}]]})
 const linen='#e6dfcb',crimson='#8f2a2a'
 const greek={legs:'bare',sleeves:'bare',sandals:true,coat:crimson,skirt:.66,flare:.05},roman={legs:'bare',half:true,sandals:true,coat:'#96352a',skirt:.6,flare:.05,scabbard:'right',scabbardLong:.55,belt:'brown'}
-const bronze=['#b98a43','metal'],steel=['#aeb4b8','metal'],mail=['#81878b','iron'],scales=['#b9914f','metal']
+const bronze=['#b98a43','metal'],steel=['#aeb4b8','metal'],mail=['#a9aeb2','mail'],scales=['#c9a25c','scale']
 const musket={arms:'musket',cartridge:true,belts:['#e9e5da'],scabbard:true,skirt:.62,flare:.07}
 const century18={...musket,head:'tricorne',high:false,gaiters:'#1d1c1e',buttons:'brass',collar:null,stock:'#1b1b1d'}
 const napoleonic={...musket,skirt:.76,flare:.03,belts:['#e9e5da','#e9e5da'],pack:'fur',buttons:'brass',scales:true}
-const modern={skirt:.8,flare:.03,legs:'#555',arms:'rifle',boots:['#3c2718','leather']}
+const modern={modern:true,skirt:.8,flare:.03,legs:'#555',arms:'rifle',boots:['#3c2718','leather']}
 
 export const unitForms={
   // The Greek world
@@ -32,7 +32,7 @@ export const unitForms={
   auxiliary:{dress:{...roman,armour:mail,mail:true,coat:'#4d6b52',head:'galea',helmet:bronze,shield:'oval',shieldColour:'#2f5a48',mark:'#e0c878',arms:'spear',hold:'overhead',pose:'charge'},figures:three(1)},
   ala:rider({...roman,high:false,legs:'#7a5a3c',skirt:.88,armour:mail,mail:true,coat:'#4d5f7a',head:'galea',plume:'#a3231f',shield:'oval',shieldColour:'#35557a',arms:'lance',hold:'raise',scabbardLong:.8,cloth:'#8f2a2a',clothTrim:'#d9b04a',pace:'gallop',horse:'#8a5a33',horseSocks:true},2,1.9),
   praetorian:{dress:{...roman,armour:bronze,muscle:true,pteruges:[linen,'cloth'],coat:'#7b2236',head:'galea',helmet:['#c4a052','metal'],plume:'#e9e5da',shield:'ovalscutum',shieldColour:'#25324f',mark:'#e0c878',arms:'pilum',hold:'upright',cloak:'#7b2236'},figures:three(1)},
-  cataphract:rider({coat:'#7a2c3c',armour:scales,mail:true,sleeves:'#8d9296',legs:'#8d9296',boots:mail,head:'mask',plume:'#a3231f',arms:'pike',hold:'pike',gloves:'#8d9296',horseArmour:['#a57f42','metal'],pace:'trot',horse:'#3b2417'},1),
+  cataphract:rider({coat:'#7a2c3c',armour:scales,mail:true,sleeves:mail,legs:mail,boots:mail,head:'mask',plume:'#a3231f',arms:'pike',hold:'pike',gloves:'#8d9296',horseArmour:['#bd9450','scale'],pace:'trot',horse:'#3b2417'},1),
   // The Seven Years' War
   'pr-musketeer':{dress:{...century18,coat:'#24345e',cuffs:'#b3282d',lapels:'#b3282d',turnback:'#b3282d',waistcoat:'#ece7da',legs:'#ece7da',belts:['#e9e5da'],pompon:'#b3282d'},figures:[[.4,-.75,step],[.4,0,step],[.4,.75,step],[-.6,-.75,step],[-.6,0,step],[-.6,.75,step]]},
   'pr-grenadier':{dress:{...century18,coat:'#24345e',cuffs:'#b3282d',lapels:'#b3282d',turnback:'#b3282d',waistcoat:'#ece7da',legs:'#ece7da',belts:['#e9e5da','#e9e5da'],head:'mitre',plate:['#c9cdd0','metal'],bag:'#b3282d',band:'#24345e',moustache:true},figures:three(.85,charge,charge,charge)},

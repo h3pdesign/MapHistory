@@ -1,8 +1,9 @@
 import * as T from 'three'
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 
 // Tools for the models of soldiers, tanks and cannons. x points forward, y up, z to the right hand, all in metres.
-const finishes={cloth:{roughness:.94},leather:{roughness:.6},metal:{metalness:.82,roughness:.34},iron:{metalness:.6,roughness:.55},paint:{roughness:.72,metalness:.08},wood:{roughness:.62},skin:{roughness:.68},fur:{roughness:1},rubber:{roughness:.88}}
+const finishes={cloth:{roughness:.94},leather:{roughness:.6},metal:{metalness:.82,roughness:.34},iron:{metalness:.6,roughness:.55},paint:{roughness:.72,metalness:.08},wood:{roughness:.62},skin:{roughness:.68},fur:{roughness:1},rubber:{roughness:.88},mail:{metalness:.55,roughness:.5},scale:{metalness:.7,roughness:.4},tartan:{roughness:.94}}
 const v=p=>p.isVector3?p.clone():new T.Vector3(...p)
 /** A seeded row of numbers, so that a model looks the same each time. */
 export const dice=seed=>{let s=seed;return ()=>(s=(s*16807)%2147483647)/2147483647}
@@ -23,6 +24,23 @@ function camouflage([base,...patches],seed=7){
   return map
 }
 
+/** Fine surfaces: folds of cloth, hair, rings of mail, scales. Each is a grey sheet that shades the colour, [width in metres, relief, drawing]. */
+const S=256,sheets={
+  cloth:[.34,.7,(c,roll)=>{c.filter='blur(5px)';for(let i=0;i<70;i++){c.globalAlpha=.1+roll()*.12;c.strokeStyle=i%2?'#6b6b6b':'#ffffff';c.lineWidth=4+roll()*9;const x=roll()*S,y=roll()*S,a=roll()*Math.PI,l=30+roll()*70;for(const ox of [-S,0,S])for(const oy of [-S,0,S]){c.beginPath();c.moveTo(x+ox-Math.cos(a)*l,y+oy-Math.sin(a)*l);c.quadraticCurveTo(x+ox+12,y+oy-12,x+ox+Math.cos(a)*l,y+oy+Math.sin(a)*l);c.stroke()}}c.filter='none';c.globalAlpha=.1;c.fillStyle='#555';for(let i=0;i<S;i+=2){c.fillRect(i,0,1,S);c.fillRect(0,i,S,1)}}],
+  leather:[.2,.5,(c,roll)=>{for(let i=0;i<2600;i++){c.globalAlpha=.06+roll()*.12;c.fillStyle=roll()>.5?'#ffffff':'#4a4a4a';c.fillRect(roll()*S,roll()*S,1+roll()*5,1+roll()*3)}}],
+  fur:[.2,1.4,(c,roll)=>{for(let i=0;i<2600;i++){const x=roll()*S,y=roll()*S,l=12+roll()*34,b=(roll()-.5)*12;c.globalAlpha=.16+roll()*.3;c.strokeStyle=roll()>.5?'#ffffff':'#5d5d5d';c.lineWidth=.7+roll()*1.3;for(const oy of [-S,0,S]){c.beginPath();c.moveTo(x,y+oy);c.quadraticCurveTo(x+b,y+oy+l/2,x+b/2,y+oy+l);c.stroke()}}}],
+  mail:[.15,2,c=>{c.fillStyle='#4b4b4b';c.fillRect(0,0,S,S);c.lineWidth=3.4;const n=16,d=S/n;for(let j=-1;j<=n*1.34;j++)for(let i=-1;i<=n;i++){const x=(i+(j%2?.5:0))*d+d/2,y=j*d*.75;c.strokeStyle='#8d8d8d';c.beginPath();c.arc(x,y,d*.52,0,7);c.stroke();c.strokeStyle='#ffffff';c.beginPath();c.arc(x,y,d*.52,3.6,5.8);c.stroke()}}],
+  scale:[.16,2.2,c=>{const n=6,d=S/n,h=S/8;for(let j=8;j>=-1;j--)for(let i=-1;i<=n;i++){const x=(i+(j&1?.5:0))*d,y=S-(j+1)*h,g=c.createLinearGradient(0,y,0,y+h*1.5);g.addColorStop(0,'#777');g.addColorStop(.6,'#ddd');g.addColorStop(1,'#fff');c.fillStyle=g;c.strokeStyle='#3c3c3c';c.lineWidth=2.5;c.beginPath();c.moveTo(x+1,y);c.lineTo(x+1,y+h*.9);c.quadraticCurveTo(x+d/2,y+h*1.9,x+d-1,y+h*.9);c.lineTo(x+d-1,y);c.closePath();c.fill();c.stroke()}}],
+  // The dark sett of the Highland regiments: blue, black and green
+  tartan:[.15,.4,c=>{const lay=(at,w,colour,a)=>{c.globalAlpha=a;c.fillStyle=colour;c.fillRect(at,0,w,S);c.fillRect(0,at,S,w)};c.fillStyle='#2a4470';c.fillRect(0,0,S,S);lay(0,70,'#15181c',.55);lay(128,86,'#2f6d45',.62);for(const at of [80,96,112,122,216,232])lay(at,6,'#0e1013',.65);c.globalAlpha=.12;c.fillStyle='#000';for(let i=0;i<S;i+=3)c.fillRect(i,0,1,S)}]
+}
+function sheet(finish){
+  const [wide,relief,draw]=sheets[finish],canvas=Object.assign(document.createElement('canvas'),{width:S,height:S}),c=canvas.getContext('2d')
+  c.fillStyle='#fff';c.fillRect(0,0,S,S);draw(c,dice(31))
+  const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;map.wrapS=map.wrapT=T.RepeatWrapping;map.anisotropy=8;map.repeat.set(4/wide,4/wide)
+  return {map,relief}
+}
+
 /** fine below 1 draws round shapes with fewer sides, for models that are only seen small. */
 export function landKit(fine=1){
   const sides=n=>fine<1?Math.max(6,Math.round(n*fine)):n
@@ -35,15 +53,24 @@ export function landKit(fine=1){
     draw()
     place=before
   }
+  /** Draws with another origin and axes: x points along one direction, y as far as possible along the other. */
+  function frame(origin,x,y,draw){
+    const before=place,X=v(x).normalize();let Z=new T.Vector3().crossVectors(X,v(y))
+    if(Z.lengthSq()<1e-6)Z=new T.Vector3().crossVectors(X,new T.Vector3(X.y,X.z,X.x))
+    Z.normalize();place=before.clone().multiply(new T.Matrix4().makeBasis(X,new T.Vector3().crossVectors(Z,X),Z).setPosition(v(origin)))
+    draw()
+    place=before
+  }
   /** look is [colour, finish]; a list of colours is camouflage paint. */
   function add(geometry,[colour,finish='cloth']){
     let g=geometry.index?geometry.toNonIndexed():geometry
     if(g!==geometry)geometry.dispose()
     g.applyMatrix4(place)
     const p=g.attributes.position,n=g.attributes.normal,uv=new Float32Array(p.count*2)
-    for(let i=0;i<p.count;i++){
-      const x=Math.abs(n.getX(i)),y=Math.abs(n.getY(i)),z=Math.abs(n.getZ(i))
-      uv[i*2]=(x>y&&x>z?p.getZ(i):p.getX(i))/4;uv[i*2+1]=(y>x&&y>z?p.getZ(i):p.getY(i))/4
+    // The sheet lies on each triangle from the side that it faces most.
+    for(let i=0;i<p.count;i+=3){
+      const [x,y,z]=['getX','getY','getZ'].map(get=>Math.abs(n[get](i)+n[get](i+1)+n[get](i+2)))
+      for(let j=i;j<i+3;j++){uv[j*2]=(x>y&&x>z?p.getZ(j):p.getX(j))/4;uv[j*2+1]=(y>x&&y>z?p.getZ(j):p.getY(j))/4}
     }
     g.setAttribute('uv',new T.BufferAttribute(uv,2))
     for(const name of Object.keys(g.attributes))if(!['position','normal','uv'].includes(name))g.deleteAttribute(name)
@@ -85,13 +112,13 @@ export function landKit(fine=1){
     g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),d.normalize()));g.translate(...a.add(b).multiplyScalar(.5).toArray())
     add(g,look)
   }
-  /** A soft tube along places. radii: one for each place, a number or [across, deep]. */
-  function tube(places,radii,look,{n=12,steps=4,across=[0,0,1]}={}){
+  /** A soft tube along places. radii: one for each place, a number or [across, deep]. relief: metres to add at a part of the length (0 to 1) and an angle. */
+  function tube(places,radii,look,{n=12,steps=4,across=[0,0,1],relief}={}){
     const curve=new T.CatmullRomCurve3(places.map(v),false,'centripetal'),many=(places.length-1)*steps,rings=[]
     for(let i=0;i<=many;i++){
       const u=i/many,k=u*(places.length-1),j=Math.min(places.length-2,Math.floor(k)),f=k-j,e=f*f*(3-2*f),r=[0,1].map(m=>{const of=q=>Array.isArray(q)?q[m]:q;return of(radii[j])*(1-e)+of(radii[j+1])*e})
       const p=curve.getPoint(u),d=curve.getTangent(u),s=v(across).addScaledVector(d,-v(across).dot(d)).normalize(),q=new T.Vector3().crossVectors(d,s)
-      rings.push(Array.from({length:n},(_,m)=>{const w=m/n*Math.PI*2;return p.clone().addScaledVector(s,Math.cos(w)*r[0]).addScaledVector(q,Math.sin(w)*r[1]).toArray()}))
+      rings.push(Array.from({length:n},(_,m)=>{const w=m/n*Math.PI*2,d=relief?relief(u,w):0;return p.clone().addScaledVector(s,Math.cos(w)*(r[0]+d)).addScaledVector(q,Math.sin(w)*(r[1]+d)).toArray()}))
     }
     loft(rings,look,{smooth:true})
   }
@@ -100,22 +127,25 @@ export function landKit(fine=1){
   function turned(rows,look,{n=28,centre=[0,0,0],turn=[]}={}){
     at(centre,turn,()=>{const g=new T.LatheGeometry(rows.map(([x,r])=>new T.Vector2(Math.max(r,.0001),x)),sides(n));g.rotateZ(-Math.PI/2);add(g,look)})
   }
+  /** A block with round edges. */
+  const pad=(centre,size,look,turn=[],r=.02)=>at(centre,turn,()=>add(new RoundedBoxGeometry(...size,2,Math.min(r,...size.map(q=>q*.45))),look))
   const ring=(centre,r,thick,look,turn=[],n=32)=>at(centre,turn,()=>add(new T.TorusGeometry(r,thick,fine<1?4:8,sides(n)),look))
   function made(scale=1){
-    const group=new T.Group()
+    const group=new T.Group(),surfaces={}
     for(const [key,list] of bins){
-      const [colour,finish]=JSON.parse(key),map=Array.isArray(colour)?camouflage(colour):null
+      const [colour,finish]=JSON.parse(key),camo=Array.isArray(colour),fineOnes=!camo&&fine===1&&sheets[finish]?surfaces[finish]||=sheet(finish):null,map=camo?camouflage(colour):fineOnes?.map||null
       // The stage is bright. Cloth and paint are toned down for it, so that they keep their colour.
-      const material=new T.MeshStandardMaterial({color:new T.Color(map?'#ffffff':colour).multiplyScalar(['cloth','paint'].includes(finish)?.62:1),map,side:T.DoubleSide,...finishes[finish]}),geometry=mergeGeometries(list)
+      const material=new T.MeshStandardMaterial({color:new T.Color(camo||finish==='tartan'?'#ffffff':colour).multiplyScalar(['cloth','paint'].includes(finish)?.62:1),map,...fineOnes?{bumpMap:map,bumpScale:fineOnes.relief}:{},side:T.DoubleSide,...finishes[finish]}),geometry=mergeGeometries(list)
       list.forEach(g=>g.dispose())
       const mesh=new T.Mesh(geometry,material);mesh.castShadow=mesh.receiveShadow=true
-      group.add(mesh);trash.push(geometry,material);if(map)trash.push(map)
+      group.add(mesh);trash.push(geometry,material);if(camo)trash.push(map)
     }
+    for(const {map} of Object.values(surfaces))trash.push(map)
     group.scale.setScalar(scale);group.updateMatrixWorld(true)
     const box=new T.Box3().setFromObject(group),foot=new T.Box3(),p=new T.Vector3(),low=box.min.y+(box.max.y-box.min.y)*.25
     // The base carries what stands on the ground. Lances and gun barrels reach beyond it.
     for(const mesh of group.children){const all=mesh.geometry.attributes.position;for(let i=0;i<all.count;i++){p.fromBufferAttribute(all,i).multiplyScalar(scale);if(p.y<low)foot.expandByPoint(p)}}
     return {group,props:[],box,foot,length:box.max.x-box.min.x,span:box.max.z-box.min.z,belly:0,footed:true,dispose(){for(const t of trash)t.dispose()}}
   }
-  return {at,add,loft,rect,wedge,oval,box,bar,tube,ball,turned,ring,made}
+  return {at,frame,pad,add,loft,rect,wedge,oval,box,bar,tube,ball,turned,ring,made}
 }
