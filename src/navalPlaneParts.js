@@ -205,8 +205,8 @@ export function torpedo(kit,{x,y,z=0,l,r,wood=false,nose}){
   for(const [px,w] of [[t+.02,1],[t+.12,-1]]){for(let k=0;k<4;k++){const q=k*Math.PI/2+w*.4,d=(m,o)=>[y+Math.cos(q)*m-Math.sin(q)*o,z+Math.sin(q)*m+Math.cos(q)*o];sheet(kit,[[px-.03*w,...d(.03,-.05)],[px-.03*w,...d(r*.85,-.05)],[px+.03*w,...d(r*.85,.06)],[px+.03*w,...d(.03,.05)]],.008,c.brass)}}
   if(wood)for(const s of [1,-1]){const m=c.leather;box(kit,t-.18,y,z+s*r*1.25,[.5,.02,r*.7],m);for(const e of [1,-1])box(kit,t-.18,y+e*r*.55,z+s*r*1.1,[.5,r*.9,.02],m)}
 }
-/** A float with a keel and a step. s: rows of [x, half width, height of the deck, height of the chine, height of the keel]. */
-export function float(kit,{s,z=0,material,both=true}){
+/** A float with a keel and a step. s: rows of [x, half width, height of the deck, height of the chine, height of the keel]. over: another paint for all above the chine. */
+export function float(kit,{s,z=0,material,over,both=true}){
   const m=material||palette(kit).under,rows=[]
   s.forEach((a,i)=>{const b=s[i+1];if(!b||b[0]-a[0]<.05)return rows.push(a);for(let k=0;k<6;k++)rows.push(a.map((v,j)=>{const q=k/6,p=s[i-1]||a,n=s[i+2]||b;if(!j)return lerp(v,b[0],q);const w=b[0]-a[0],m0=i&&a[0]-p[0]>.05?(b[j]-p[j])/(b[0]-p[0])*w:b[j]-v,m1=s[i+2]&&n[0]-b[0]>.05?(n[j]-v)/(n[0]-a[0])*w:b[j]-v;return (2*q**3-3*q*q+1)*v+(q**3-2*q*q+q)*m0+(-2*q**3+3*q*q)*b[j]+(q**3-q*q)*m1}))})
   const shape=([x,w,top,chine,keel])=>[[0,top],[.45,top-(top-chine)*.06],[.8,top-(top-chine)*.3],[.97,top-(top-chine)*.65],[1,chine],[.55,lerp(chine,keel,.55)],[0,keel],[-.55,lerp(chine,keel,.55)],[-1,chine],[-.97,top-(top-chine)*.65],[-.8,top-(top-chine)*.3],[-.45,top-(top-chine)*.06]].map(([u,y])=>[x,y,u*w])
@@ -215,7 +215,12 @@ export function float(kit,{s,z=0,material,both=true}){
   const e=(rows.length-1)*n;for(let i=1;i<n-1;i++)index.push(0,i+1,i,e,e+i,e+i+1)
   for(const side of z&&both?[1,-1]:[1]){
     const g=kit.solid(points.map(([x,y,u])=>[x,y,u+side*z]),index)
-    kit.add(crease(g),m)
+    const all=crease(g)
+    if(!over){kit.add(all,m);continue}
+    const parts=[[],[]],strips=(rows.length-1)*n*2
+    for(let t=0;t<all.attributes.position.count/3;t++){const i=(t>>1)%n;parts[t<strips&&(i<4||i>7)?1:0].push(t*3,t*3+1,t*3+2)}
+    parts.forEach((list,k)=>{const part=all.clone();part.setIndex(list);kit.add(part.toNonIndexed(),k?over:m);part.dispose()})
+    all.dispose()
   }
 }
 /** Shades edges that turn by more than about 35 degrees as edges, all others round. */
