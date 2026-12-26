@@ -603,12 +603,12 @@ private struct JourneyFinder: View {
                     HStack(spacing:8) {
                         Button {if picked {model.picked.remove(trip.id)} else {model.picked.insert(trip.id)}} label: {
                             Image(systemName:picked ? "checkmark.square.fill":"square").font(.system(size:28))
-                        }.buttonStyle(.tv(.row,on:picked)).accessibilityLabel(tr("Select","Auswählen")+" "+trip.people+", "+tr(trip.title))
+                        }.buttonStyle(.tv(.row,on:picked)).accessibilityLabel(tr("Select","Auswählen")+" "+tr(trip.people)+", "+tr(trip.title))
                         Button {model.play([trip])} label: {
                             HStack(spacing:14) {
                                 if let about=trip.about,!about.picture.isEmpty {TravellerFace(picture:about.picture)}
                                 VStack(alignment:.leading,spacing:3) {
-                                    Text(trip.people)
+                                    Text(tr(trip.people))
                                     Text(tr.date(trip.dates)+" · "+tr(trip.title)).font(.small).opacity(0.75)
                                 }
                                 Spacer(minLength:0)
@@ -699,7 +699,7 @@ private struct TourChapters: View {
                     LazyVStack(alignment:.leading,spacing:8) {
                         if tour.queue.count>1 {Text("\(tr("Expedition","Expedition")) \(tour.index+1) / \(tour.queue.count)").font(.small).foregroundStyle(Color.quiet)}
                         Text(tr(tour.route.expedition.title)).font(.story(32)).fixedSize(horizontal:false,vertical:true)
-                        Text(tour.route.expedition.people).font(.small).foregroundStyle(Color.quiet)
+                        Text(tr(tour.route.expedition.people)).font(.small).foregroundStyle(Color.quiet)
                         if let about=tour.route.expedition.about {TravellerText(about:about,tr:tr)}
                         ForEach(Array(tour.route.stops.enumerated()),id:\.element.id) { i,stop in
                             Button {model.seek(Double(i))} label: {

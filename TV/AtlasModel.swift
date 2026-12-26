@@ -397,7 +397,7 @@ final class AtlasModel {
     }
     private func filterExpeditions() {
         let p=Self.periods[period]
-        found=expeditions.filter { $0.year>=p.from && $0.year<p.to && (tripArea<0 || $0.areas.contains(tripArea)) && (tripKind.isEmpty || $0.kind==tripKind) && Archive.matches($0.terms,tripQuery) }
+        found=expeditions.filter { $0.year>=p.from && $0.year<p.to && (tripArea<0 || $0.areas.contains(tripArea)) && (tripKind.isEmpty || $0.kind==tripKind) && Archive.matches($0.sought,tripQuery) }
     }
     func show(_ list:[Expedition]) {
         endTour()
