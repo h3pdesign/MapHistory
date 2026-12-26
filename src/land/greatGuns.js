@@ -2,8 +2,9 @@ import {landKit} from './kit.js'
 
 // Guns that need a form of their own: the first ones, bombards, ship guns, mortars, the heaviest guns, anti-aircraft guns and rockets. All measures in metres, the calibre is the first number of each barrel.
 const iron=['#2b2b2c','iron'],steel=['#7b8085','metal'],bronze=['#a97b3c','metal'],old=['#80704a','iron'],black=['#14130f','iron'],rubber=['#23231f','rubber'],oak=['#8a6540','wood'],dark=['#5b4128','wood'],stone=['#a9a498','paint'],rope=['#c4ad7c','fur'],earth=['#8b8b84','paint']
+export const looks={iron,steel,bronze,old,black,rubber,oak,dark,stone,rope,earth}
 /** The parts that several of these guns share. */
-function parts(k){
+export function parts(k){
   const {at,bar,box,ball,ring,turned,loft}=k
   return {
     /** A smooth or stepped barrel along x with an open mouth. rows run from the breech to the muzzle at x. */
@@ -244,4 +245,5 @@ export const greatGuns={
   }
 }
 function loftWedge(k,x){k.loft([[x-.25,.02],[x+.35,.13]].map(([q,h])=>[[q,.66,-.13],[q,.66+h,-.13],[q,.66+h,.13],[q,.66,.13]]),oak)}
-export function buildGreatGun(id){const k=landKit();return k.made(greatGuns[id]({k,p:parts(k)}))}
+/** form draws a gun or engine with a form of its own. */
+export function buildGreatGun(form){const k=landKit();return k.made(form({k,p:parts(k)}))}

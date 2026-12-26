@@ -1,12 +1,12 @@
 # Tanks, guns and soldiers
 
-The register [Ships, aircraft and armies](https://h3pdesign.github.io/MapHistory/#ships) holds, besides the [ships](ships.md), 52 tanks of the World Wars, 56 cannons from a Chinese hand cannon of 1288 to the Second World War and 62 units of soldiers: the Greek world, Rome, and the armies from the Seven Years' War to the Second World War. Each has a model on a base, facts, a short text, links to battles and events, and its sources. The addresses are those of the ships: `#ships?ship=tiger1`, `#ships?type=tank`, `#ships?part=units`. The kinds are `tank`, `cannon`, `greek`, `roman`, `foot` and `horse`, the parts `ships`, `arms` and `units`.
+The register [Ships, aircraft and armies](https://h3pdesign.github.io/MapHistory/#ships) holds, besides the [ships](ships.md), 52 tanks of the World Wars, 68 guns and engines of war since antiquity and 62 units of soldiers: the Greek world, Rome, and the armies from the Seven Years' War to the Second World War. Each has a model on a base, facts, a short text, links to battles and events, and its sources. The addresses are those of the ships: `#ships?ship=tiger1`, `#ships?type=tank`, `#ships?part=units`. The kinds are `tank`, `cannon`, `greek`, `roman`, `foot` and `horse`, the parts `ships`, `arms` and `units`.
 
 ## Files
 
 | File in `src/land` | What it holds |
 | --- | --- |
-| `units.js`, `arms.js` | Facts and texts in both languages, keys of the sources, events and battles |
+| `units.js`, `arms.js`, `moreGuns.js` | Facts and texts in both languages, keys of the sources, events and battles |
 | `sources.js` | The sources with their addresses |
 | `unitForms.js` | Dress, arms and formation of each unit, in the words of `soldiers.js` |
 | `soldiers.js` | Draws figures, horses, headgear, weapons and shields |
@@ -15,6 +15,7 @@ The register [Ships, aircraft and armies](https://h3pdesign.github.io/MapHistory
 | `cannons.js` | Guns on wooden carriages from calibre, length of barrel and height of wheels |
 | `guns.js` | Steel guns with recoil cylinders and shields |
 | `greatGuns.js` | Guns with a form of their own: bombards, ship guns, mortars, the heaviest guns, anti-aircraft guns, rockets |
+| `engines.js` | Engines before the cannon: bolt-throwers, stone-throwers, trebuchets |
 | `kit.js` | Shapes, materials and camouflage, and the weave of cloth, leather, fur, mail and scales, painted in the browser |
 | `register.js` | Puts everything into the shape of the register |
 | `eventNames.js` | German titles of the events that are linked |
@@ -31,6 +32,7 @@ In the 3D view of a land battle each battery stands on the terrain as a small gu
 - **Guns** follow calibre, length of barrel and height of wheels where a source gives them. The carriages show the common form of each army. The measures of the Prussian 6-pounder are those of the pattern of 1816.
 - **Later guns.** The length of the Prussian C/64 and of the coastal gun C/36 is estimated, as are most wheels and carriages of the 17th and 19th century. So are the barrels of the Armstrong gun, the mitrailleuse, Big Bertha (one source gives the length of the older Gamma howitzer), the 13-inch mortar and the Type 92, and wheels, trails and shields of nearly all guns of the World Wars.
 - **The first guns.** The pole and rests of the hand cannon, the block of the Loshult gun, the bed of the bombard and the beams below the Dardanelles gun are added after the usual form. The date of the hand cannon and its measures come from one handbook. The weight of Mons Meg and of the Swedish 3-pounder differs between sources.
+- **Engines before gunpowder.** No large one survives whole. Lithobolos, scorpio and ballista follow the rules of Vitruvius (X 10 and 11) for a stone of 40 pounds, a bolt of three spans and a stone of 80 pounds: the hole for the cords gives the size of posts, arms, case and stand. The size of the gastraphetes, the polybolos, the carroballista, the onager, the trebuchets, the springald, the Chinese triple bow and the hwacha is estimated. The range of the trebuchet is that of a rebuilt one at Castelnaud, not of the Warwolf. For the springald the source is a blog that sums up a book of the Royal Armouries.
 - **Ship guns** stand on a piece of deck, cut open towards the viewer. Their figures come from the panels on HMS Victory, as copied by a visitor.
 - **Units** show the usual dress and arms. Shades, small details and part of the arms named come from general knowledge and were not checked one by one. The Don Cossacks had no uniform, and the yellow facings of the British redcoat stand for no certain regiment. Faces are invented, the eagles on plates are simplified, and the tartan shows the colours of the regiment, not its exact sett.
 - **Strength** is given only where a source gives it. It is missing for the Thessalian cavalry, the cataphracts, the Prussian, French and British infantry of the Seven Years' War, the 95th Rifles, the Ottoman infantry of 1915 and some others.

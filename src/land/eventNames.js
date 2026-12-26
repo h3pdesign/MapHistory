@@ -76,5 +76,19 @@ export const eventNames={
   '1940 Peace ends the Winter War':'Friede beendet den Winterkrieg',
   '1943 Axis surrender in Tunisia':'Kapitulation in Tunesien',
   '1944 Falaise pocket':'Kessel von Falaise',
-  '1944 Landing at Anzio':'Landung bei Anzio'
+  '1944 Landing at Anzio':'Landung bei Anzio',
+  '-399 Catapults are developed at Syracuse':'In Syrakus entstehen Katapulte',
+  '-332 Siege of Tyre':'Belagerung von Tyros',
+  '-332 Siege of Gaza':'Belagerung von Gaza',
+  '-304 Rhodes survives Demetrius’ siege':'Rhodos hält der Belagerung stand',
+  '-225 A catapult that loads itself':'Ein Katapult, das sich selbst lädt',
+  '-52 Siege of Alesia':'Belagerung von Alesia',
+  '626 Avars and Persians besiege Constantinople':'Awaren und Perser belagern Konstantinopel',
+  '1044 A Song handbook records recipes for gunpowder':'Ein Handbuch der Song nennt Rezepte für Schießpulver',
+  '1273 Xiangyang falls':'Xiangyang fällt',
+  '1291 The fall of Acre':'Der Fall von Akkon',
+  '1340 Siege of Tournai':'Belagerung von Tournai',
+  '1593 Battle of Haengju':'Schlacht von Haengju',
+  '70 Destruction of the Second Temple':'Zerstörung des Zweiten Tempels',
+  '363 Julian captures Pirisabora':'Julian erobert Pirisabora'
 }
