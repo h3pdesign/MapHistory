@@ -27,6 +27,8 @@ import {relatedTo} from './related.js'
 //             maps leaves it out
 //   related   ids of maps or regions that belong to it, such as the next war. One of the two files is enough:
 //             the history panel links both ways. Ids of files still to come are left out until they exist
+//   lineage   [file, English and German name of the button] for the people who ruled here: file names
+//             public/lineages/<file>.json, see lineage.js and scripts/lineages.py
 //   empire    maps of 962 to 1805 with Central Europe show the border of the Holy Roman Empire by themselves, see
 //             empireBorder.js. 'line' draws it without the name, false leaves it out
 //   load      gives a function (draw)=>({load,base,places}), see siteMap.js and romanMap.js.

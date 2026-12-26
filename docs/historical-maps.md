@@ -210,6 +210,17 @@ Province borders are reconstructions, and those in deserts and mountains are the
 
 The extent of client states and all campaign routes are generalised by hand from standard accounts and ancient authors, so read them as an overview. Years of annexation are often debated. Uncertain above all are the years in which Thessaly and Epirus left Achaia (shown as 150 and 103) and Marmarica came to Egypt (150), the division of Britain (216) and all borders of its four late provinces, the Hejaz as part of Arabia, and the exact year of Diocletian’s reform, which took place in steps. Divisions made after about 325, such as the two Phrygias, are mostly missing. `scripts/romephases.py` holds the table of provinces and rulers, and `data/campaigns/rome.txt` the routes.
 
+### Consuls and emperors of Rome
+
+**Consuls and emperors** on the Roman map, the start page and the link `#history?area=R&lineage=cards` open three views. *Emperors* has a card for each of 155 emperors, co-emperors and rivals from Augustus to Justinian, sorted by dynasty. *Consuls* lists every year from 509 BCE to 541 CE with its consuls, with a search, a choice of the family and a slider for the year. *Family trees* shows who was a child, was adopted or married into the family. Each person has a page with dates, family, picture and, for the emperors, events on the map.
+
+- The two consuls who gave each year its name are complete as far as they are known. Of those who took over during a year, above all under the emperors, only people whose year stands in Wikidata or in Liebenam are listed, so many are missing. The lists of the first two centuries are partly legend. Consular tribunes and dictators are only mentioned.
+- Names, families, dates and fathers come from [Wikidata](https://www.wikidata.org) (CC0), corrected by hand. The years from 30 BCE to 284 CE were compared with [W. Liebenam, Fasti consulares imperii Romani, 1909](https://archive.org/details/LiebenamFasti1909) (public domain). Dates in Wikidata that contradict the year of office are left out. Approximate years of birth are marked with "c.".
+- Texts on the emperors and about 140 consuls were written for MapHistory from general knowledge. The other consuls have only names, dates and families.
+- Portraits come from Wikimedia Commons, with author and licence on each page: coins and busts for 210 emperors and relatives, and 63 consuls. The names of many busts are uncertain, and the captions say so. Consuls rarely stand on coins, so some have a coin struck in their name instead. For the rest no certain portrait that is free to use was found.
+
+Data: `data/lineages/rome.txt` and `data/consuls`. After a change run `python3 scripts/lineages.py FOLDER rome`, then `python3 scripts/consuls.py FOLDER`. FOLDER keeps the downloads. `src/lineage.js` is the view, `src/consuls.js` adds the consuls, `src/startLineages.js` holds the section of the start page.
+
 ## Persia and Alexander
 
 **550–30 BCE · Persia, Alexander and his successors** appears by itself when you choose **Persia and Alexander**. It shows the realms between Greece and India in 21 stages, from the kingdoms before Cyrus to the last Ptolemies. The borders follow the last visible year, so the timeline and playback move them too. With all years visible, the map shows Alexander's march and his empire in 323 BCE. Sixteen phases in the panel show 70 routes of armies and fleets, among them Cyrus, Xerxes, the Ten Thousand, Alexander as far as the Hyphasis, Seleucus, Antiochus III and the Parthians. A dashed line marks the Royal Road from Sardis to Susa. Towns appear from the time of their foundation.
@@ -623,7 +634,7 @@ The colour of a realm tells how its rulers treated Christians, not how many peop
 
 ## Christian monastic orders
 
-**270 to today · Christian monastic orders** appears by itself when you choose **Christian monastic orders**. It shows about 13,000 houses of monks, nuns, canons, friars, knights and later congregations worldwide, from the first desert monks to the present. Each of 15 families of orders has its own sign and each order its own colour, the same on the map, in the legend and in the overview. The legend switches families on and off and opens the orders of each. A house appears with its foundation and vanishes when it closed, if these years are known. From afar only the 87 best known houses and a few others show, and more appear as you zoom in, up close with their names. A tap on one of about 100 orders shows only its houses: the map moves to the place and year of its beginning, tells what the order is, and joins mother and daughter houses with lines where the data name them. The buttons lead through eight periods and 18 journeys, such as Benedict to Monte Cassino, the daughters of Cîteaux, the first friars, Francis Xavier to Japan and the flight of the Trappists. The region has 91 events of its own and takes over about 150 from other maps.
+**270 to today · Christian monastic orders** appears by itself when you choose **Christian monastic orders**. It shows about 13,000 houses of monks, nuns, canons, friars, knights and later congregations worldwide, from the first desert monks to the present. Each of 15 families of orders has its own sign and each order its own colour, the same on the map, in the legend and in the overview. The legend switches families on and off and opens the orders of each. A house appears with its foundation and vanishes when it closed, if these years are known. From afar only the 87 best known houses and a few others show, and more appear as you zoom in, up close with their names. A tap on one of about 100 orders shows only its houses: the map moves to the place and year of its beginning, tells what the order is, and joins mother and daughter houses with lines where the data name them. The buttons lead through eight periods and 18 journeys, such as Benedict to Monte Cassino, the daughters of Cîteaux, the first friars, Francis Xavier to Japan and the flight of the Trappists. The region has 90 events of its own and takes over about 150 from other maps.
 
 **Overview of all orders** puts them side by side in three views: cards with habit, years, rule and way of life; a family tree through time, in which lines lead from an older order to those that grew from it or took it as a model; and tables of the differences. Each order has a page with its founder, rule, members, origin, foundations per century and best known houses.
 
@@ -921,7 +932,22 @@ The region has 109 events of its own and further ones of other themes.
 
 Years of homes are rounded to calendar years, and short stays are left out. The lines between homes and between the stations of journeys are schematic. Some stories rest on one later account, such as Heine's own of his visit to Goethe.
 
-Build: `python3 scripts/weimar.py` (with a folder for downloads also the portraits), then `scripts/campaigns.py`, `scripts/history.py` and `scripts/introductions.py`. `src/people.js` draws the panel for any theme with data in the same form.
+Build: `python3 scripts/weimar.py weimar` (with a folder for downloads also the portraits), then `scripts/campaigns.py`, `scripts/history.py` and `scripts/introductions.py`. `src/people.js` draws the panel for any theme with data in the same form.
+
+## The Enlightenment
+
+**1687–1804 · The Enlightenment** shows 79 people of the Aufklärung in Germany and of the Enlightenment from Naples to Petersburg and Philadelphia, on the lands of [German history](#german-history). It works like [Goethe, Schiller and their circle](#goethe-schiller-and-their-circle): below each town stand the people who lived there in the visible years, in the colour of their group, and a chosen person shows portrait, life, homes, meetings and the way between the homes. The groups are forerunners, the German Aufklärung, French philosophes and salons, Britain, scholars and reformers of Italy, Iberia, the North and Russia, and America.
+
+**Times and places** leads to Halle and Leipzig, Berlin and Potsdam, the salons of Paris, Ferney and Geneva, Milan, Scotland, Russia and America. 13 buttons show journeys, from Voltaire's to England in 1726 to Franklin's to Paris in 1776. The panel tells 39 stories, each with its source; stories that were only told say so. The region has 90 events of its own, and those of other themes that name its people. Six chapters lead through the period.
+
+- German people: the articles of the [Deutsche Biographie](https://www.deutsche-biographie.de) (NDB and ADB).
+- Philosophers: the [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu). Mathematicians and astronomers: [MacTutor](https://mathshistory.st-andrews.ac.uk). Italians: [Treccani](https://www.treccani.it). Further lives: the scholarly reference works at [Encyclopedia.com](https://www.encyclopedia.com).
+- Memoirs, letters and older biographies at [Project Gutenberg](https://www.gutenberg.org), among them Franklin, Rousseau, Gibbon, Maimon, Equiano, Lady Montagu and Caroline Herschel in their own words. `data/enlightenment-stories.txt` names them all.
+- Portraits: [Wikimedia Commons](https://commons.wikimedia.org), in the public domain or under CC0, with their files named below each. No portrait of Anton Wilhelm Amo is known.
+
+Years of homes are rounded to calendar years, and short stays are left out. The years of birth and death of Amo and the birth of Equiano are uncertain. The lines between homes and between the stations of journeys are schematic. Some dates of homes and stations are generally known and were not checked one by one, above all for people outside Germany.
+
+Build: `python3 scripts/weimar.py enlightenment` (with a folder for downloads also the portraits) after `python3 scripts/weimar.py weimar`, then `scripts/campaigns.py`, `scripts/history.py` and `scripts/introductions.py`. The view is `src/weimarMap.js`, which serves both themes.
 
 ## German inventors
 
