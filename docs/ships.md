@@ -4,7 +4,7 @@ The [ships register](https://h3pdesign.github.io/MapHistory/#ships) shows every 
 
 ## Contents and limits
 
-- 1,800 entries. 107 of them are types: ships whose name is not known, or that go by their captain or city in the battles, share one page for each type and navy.
+- 1,802 entries. 109 of them are types: ships whose name is not known, or that go by their captain or city in the battles, share one page for each type and navy.
 - A ship that fought in several battles has one page. Same name, same navy and a similar number of guns within 30 years count as the same ship, unless she was lost before. Known exceptions stand in [ships.txt](../data/ships.txt) in the lines with `!`. Other mistakes of this kind are possible, above all in the 17th century.
 - About 150 ships have a story written for the register. The others show what the battle says about them and a text on their type.
 - Launch year, yard and some sizes of 302 ships of the battles come from [Wikidata](https://www.wikidata.org/) (CC0) in [ship-facts.txt](../data/ship-facts.txt). Only ships with one entry that fits name, navy and time were taken. Each page links its entry. The other facts of a battle come from the sources of [that battle](battles.md).
@@ -57,3 +57,10 @@ A ship has a folder there with four files:
 - Two states: Trafalgar 1805, and 1765 as built. Hull, decks and ports are the same for both.
 - Masts and yards follow Steel's rules, because no list of this ship was found.
 - Not certain: the use of single rooms on the orlop, the carvings of 1765, the shades of 1805, furniture and contents.
+
+### Dannebroge
+
+- Measured on five drawings of Rigsarkivet of 1770 to 1772, shown at [Trap Danmark](https://trap.lex.dk/Dannebroge_(1772)): lines, section with lower deck, hold with orlop, sails with the table of spars, ornaments. Their use is restricted, so they are only linked.
+- Unit is the Danish foot of 0.31385 m. The five sheets are tied to each other at the three masts.
+- Two states: fitted out in 1774 and stripped as a blockship in 1801. `stripped` in ship.js holds what changes.
+- Not certain: single words of the room names, calibres, colours, and how far she was cut down for 1801.
