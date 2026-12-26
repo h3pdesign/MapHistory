@@ -2,6 +2,7 @@ import {areaGroups,areas,closest,covering,maps,related} from './maps.js'
 import {placeCard} from './placeCard.js'
 import {inventionGallery} from './inventionGallery.js'
 import {platesOf} from './plates.js'
+import {detailsOf} from './details.js'
 import {routeCard,spanText} from './routeCard.js'
 import {withParts,yearShown} from './plans.js'
 import {cityStages} from './cityStages.js'
@@ -662,11 +663,17 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       a.hidden=false
       a.href=url
       a.textContent=(source?source+' · ':'')+new URL(url).hostname.replace(/^www\./,'')+' ↗︎'
-      const plates=picture?await platesOf(row[0],row[9]):[]
+      const [plates,details]=picture?await Promise.all([platesOf(row[0],row[9]),detailsOf(row[0],row[9])]):[[],[]]
       if(!section.isConnected)return
       // The original says more than the simplified drawing. It stands below the text, as it needs an explanation.
       if(plates.length)p.after(...plates)
       else if(picture)p.before(drawing(picture,row))
+      a.before(...details.map((text,i)=>{
+        const box=make('div')
+        box.className='inventionMore'
+        box.append(make('strong',i?t('What followed','Was daraus wurde'):t('How it works','So funktioniert es')),make('p',t(...text)))
+        return box
+      }))
       if(row[2].includes(ART))artworks(section,row)
       if(/[ŧđř]/.test(row[2])&&!section.closest('.specialPage'))original(section,p,row)
       if(row[2].includes('ŏ'))moonFlight(section,p,row)
