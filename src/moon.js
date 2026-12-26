@@ -158,6 +158,7 @@ export function createMoon(leave){
     mode='flight';phase=null
     mark()
     controls(m)
+    if(innerWidth<=900)q('.moonStage').scrollIntoView({block:'start'})
     const mine=++asked
     try{await scene.play(m,at,going)}catch(e){console.warn(e);if(mine===asked)go(m.orbit?'earth':'moon',m,false)}
   }
