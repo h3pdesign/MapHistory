@@ -3,7 +3,7 @@ export default {
   author:'Overture Maps · OpenStreetMap · Wikidata',credit:'Overture Maps / © OpenStreetMap / MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#japan-and-the-shoguns',
   area:{id:'t',name:['Shoguns of Japan','Shōgune Japans'],view:[136,35.4,17],years:[1185,1869]},
   closeUps:[[129,30.9,146,45.6,16000]],
-  span:[1185,1869],joined:true,box:[129,30.9,142.2,41.6],routes:'shogun',related:['japan','korea','mongols','expansion'],
+  span:[1185,1869],joined:true,box:[129,30.9,142.2,41.6],routes:'shogun',lineage:['shoguns','All shoguns and their families','Alle Shōgune und ihre Familien'],related:['japan','korea','mongols','expansion'],
   // The map of Japan shows the same campaigns, so the view of all maps leaves this one out. The close views are those of the map of Japan.
   load:()=>import('../kingdomMap.js').then(m=>draw=>m.kingdomMap(draw,'shogun','japan'))
 }
