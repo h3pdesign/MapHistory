@@ -35,6 +35,18 @@ en Round, roomy ships carried grain, wine and oil across the ancient Mediterrane
 de Runde, geräumige Schiffe trugen Getreide, Wein und Öl über das antike Mittelmeer. Sie segelten und ruderten kaum. Gesteuert wurde mit zwei breiten Rudern am Heck.
 unsure all
 
+= *corbita | sail | rome
+rig One large square sail, a small sloping one at the bow | Ein großes Rahsegel, ein kleines schräges am Bug
+en Merchant ships like this carried grain, wine and oil through the Roman Empire. From the ports of the Red Sea they sailed to Arabia and India with the monsoon. No ship of these expeditions has been found, so the model shows the type.
+de Handelsschiffe dieser Art trugen Getreide, Wein und Öl durch das Römische Reich. Von den Häfen am Roten Meer fuhren sie mit dem Monsun nach Arabien und Indien. Kein Schiff dieser Expeditionen wurde gefunden, das Modell zeigt daher den Typ.
+unsure all
+
+= *liburnian | galley | rome
+rig Two banks of oars and a square sail | Zwei Reihen Riemen und ein Rahsegel
+en Light war galleys served in the Roman fleets on the seas and rivers of the empire. They were fast and could work close to the shore. Fleets with such ships explored the North Sea and sailed around Britain.
+de Leichte Kriegsgaleeren dienten in den römischen Flotten auf den Meeren und Flüssen des Reichs. Sie waren schnell und kamen nah an die Küste. Flotten mit solchen Schiffen erkundeten die Nordsee und umrundeten Britannien.
+unsure all
+
 = *phoenician | galley | phoenicia
 rig Square sail and two banks of oars | Rahsegel und zwei Reihen Riemen
 en Phoenician and Carthaginian seafarers worked their way along unknown coasts in long rowed ships. A horse’s head often crowned the bow. Such ships belong to the reported voyages round Africa and down its Atlantic coast.

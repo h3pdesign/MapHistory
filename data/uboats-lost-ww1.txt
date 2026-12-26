@@ -1,0 +1,218 @@
+# U-boats lost in the First World War, by hand. scripts/uboats.py builds the points of the map from this file and data/uboats-lost-ww2.txt.
+# Boat | date, or year and month | place | how | by what, or nothing
+# The place is longitude,latitude, or a bearing as the British reports give it: nautical miles, direction, point below.
+# How: R rammed, G gunfire, D depth charges, T torpedo of a submarine, N nets, M mine, O own mines, A aircraft,
+# B ships and aircraft, C captured, S stranded, X accident, Q scuttled by the crew, U unknown.
+# ~ before the place: only roughly known or assumed. Compiled from Albert Close, The fate of 212 U boats (after the lists of the
+# British Admiralty and prize court) and compared with the places in Wikidata and the fates at uboat.net.
+@ Aberdeen -2.07,57.15
+@ FairIsle -1.63,59.53
+@ KinnairdHead -2.0,57.70
+@ Zeebrugge 3.19,51.33
+@ Orfordness 1.58,52.08
+@ SmithsKnoll 2.30,52.72
+@ BishopRock -6.45,49.87
+@ Valentia -10.35,51.92
+@ PortlandBill -2.46,50.51
+@ Flamborough -0.08,54.12
+@ StartPoint -3.64,50.22
+@ Scarborough -0.39,54.28
+@ Lizard -5.20,49.96
+@ Southwold 1.68,52.33
+@ Sumburgh -1.27,59.85
+@ Londonderry -7.33,55.20
+@ Harwich 1.29,51.95
+@ Greenore -6.13,52.24
+@ BeachyHead 0.24,50.74
+@ SelseyBill -0.79,50.72
+@ Haaks 4.30,53.00
+@ Heligoland 7.89,54.18
+@ Fishguard -4.98,52.00
+@ FifeNess -2.59,56.28
+@ Dungeness 0.98,50.91
+@ LaHague -1.94,49.73
+@ Cromer 1.30,52.93
+@ Carnsore -6.36,52.17
+@ Cherbourg -1.62,49.65
+@ Hartlepool -1.18,54.70
+@ Whitby -0.61,54.49
+@ Wick -3.08,58.44
+@ CapeClear -9.50,51.43
+@ Tynemouth -1.42,55.02
+@ Barfleur -1.26,49.70
+@ Utsira 4.87,59.31
+@ NorthHinder 2.60,51.65
+@ Bardsey -4.80,52.76
+
+U 15|1914-08-09|0.967,58.367|R|HMS Birmingham
+U 13|1914-08-12|~7.6,54.3|M|
+U 18|1914-11-23|-2.917,58.683|R|Dorothy Gray, HMS Garry
+U 11|1914-12-09|~1.483,51.100|M|
+U 5|1914-12-18|3.183,51.383|M|
+U 31|1915-01-13|~2.6,52.5|U|
+U 7|1915-01-21|6.033,53.430|T|U 22
+U 8|1915-03-04|1.256,50.934|D|HMS Gurkha, HMS Maori
+U 12|1915-03-10|-1.933,56.250|R|HMS Ariel
+U 29|1915-03-18|0.950,58.333|R|HMS Dreadnought
+U 37|1915-04-30|~1.700,51.067|M|
+UB 3|1915-05-23|~26.0,38.2|U|
+U 14|1915-06-05|1.267,57.267|R|Hawk
+U 40|1915-06-23|60 SExS Aberdeen|T|HMS C24, Taranaki
+UC 2|1915-07-02|~1.75,52.47|R|SS Cottingham
+U 23|1915-07-20|0.233,58.917|T|HMS C27, Princess Marie José
+U 36|1915-07-24|10 ENE -5.82,59.12|G|HMS Prince Charles
+UB 4|1915-08-15|2.300,52.717|G|Inverlyon
+U 27|1915-08-19|-7.367,50.717|G|HMS Baralong
+U 26|1915-08-30|~25.833,59.667|M|
+U 6|1915-09-15|5.167,58.917|T|HMS E16
+U 41|1915-09-24|-7.333,49.167|G|HMS Wyandra
+UC 9|1915-10-21|1.617,51.783|O|
+UB 6|1916-03-12|3.967,51.883|S|
+UC 12|1916-03-16|~17.2,40.45|O|
+U 68|1916-03-22|-10.883,51.900|D|HMS Farnborough
+UB 26|1916-04-05|0.033,49.467|N|Endurance, Comrades, Stately
+UC 5|1916-04-27|1.633,51.983|S|
+U 74|1916-05-27|112 ExS Aberdeen|G|Sea Ranger, Oku, Rodino
+U 10|1916-06-01|~21.500,59.500|U|
+UC 7|1916-07-05|~2.6,51.6|M|
+U 51|1916-07-14|7.917,53.933|T|HMS H5
+UB 44|1916-08-04|~19.2,40.2|U|
+UC 10|1916-08-21|3.900,52.033|T|HMS E54
+UB 7|1916-09-27|~33.250,44.500|M|
+U 20|1916-11-05|8.133,56.550|S|
+UB 45|1916-11-06|28.150,43.200|M|
+UB 19|1916-11-30|39 SWxS PortlandBill|G|HMS Penshurst
+UC 19|1916-12-06|~-6.6,49.7|D|
+UB 46|1916-12-07|~28.9,41.3|M|
+UB 29|1916-12-13|1.767,51.150|M|
+UB 37|1917-01-14|25 NNE LaHague|G|HMS Penshurst
+U 76|1917-01-22|~23.0,71.0|X|
+UC 46|1917-02-08|~1.62,51.12|R|HMS Liberty
+UC 39|1917-02-08|10 SE Flamborough|D|HMS Thrasher
+U 83|1917-02-17|-11.383,51.567|G|HMS Farnborough
+UC 18|1917-02-19|~-2.6,49.2|G|HMS Lady Olive
+UC 32|1917-02-23|~-1.32,54.93|O|
+UC 43|1917-03-10|~-1.1,60.95|T|HMS G13
+U 85|1917-03-12|~26 SxE StartPoint|G|HMS Privet
+UC 68|1917-03-13|~-3.65,50.17|U|
+UC 30|1917-04-21|~7.2,55.4|M|
+U 81|1917-05-01|-13.633,51.550|T|HMS E54
+UB 39|1917-05-07|~2.1,51.25|M|
+UC 26|1917-05-09|~1.67,51.05|R|HMS Milne
+UB 36|1917-05-09|~2.9,51.45|M|
+U 59|1917-05-14|7.250,55.550|M|
+UC 36|1917-05-21|~-5.4,48.7|R|Molière
+UC 24|1917-05-24|~18.35,42.35|T|Circé
+UC 66|1917-05-27|~-6.2,49.8|A|RNAS 8656
+UC 29|1917-06-07|50 WxN Valentia|G|HMS Pargust
+U 99|1917-07-07|~3.083,58.000|U|
+U 69|1917-07-11|~1.533,60.417|U|
+UC 1|1917-07-19|~2.7,51.35|M|
+UC 61|1917-07-26|1.662,50.892|S|
+UB 20|1917-07-28|~2.9,51.4|M|
+UB 27|1917-07-29|~2.4,52.75|R|HMS Halcyon
+UC 44|1917-08-04|-6.983,52.117|O|
+U 44|1917-08-12|4.333,58.833|R|HMS Oracle
+UC 41|1917-08-21|~-2.6,56.42|D|Jacinth, Thomas Young, Chikara
+UC 72|1917-08-24|~1.4,51.0|M|
+U 50|1917-08-31|~4.167,55.250|M|
+U 28|1917-09-02|27.933,72.567|X|
+U 66|1917-09-03|~2.7,54.9|U|
+U 88|1917-09-05|4.917,53.950|M|
+UC 42|1917-09-10|~-8.2,51.73|O|
+U 49|1917-09-11|-14.700,46.283|R|SS British Transport
+U 45|1917-09-12|38 NxE Londonderry|T|HMS D7
+UB 32|1917-09-22|~2.083,51.750|A|RNAS 8695
+UC 33|1917-09-26|25 SSW Greenore|R|HMS PC61
+UC 6|1917-09-28|~1.55,51.5|M|
+UC 55|1917-09-29|~-1.0,60.03|G|HMS Sylvia, HMS Tirade
+UC 21|1917-09-30|~1.567,51.500|U|
+UC 14|1917-10-03|2.717,51.317|M|
+UC 16|1917-10-04|~2.9,51.55|M|
+UB 41|1917-10-05|~-0.33,54.3|M|
+U 106|1917-10-07|~4.9,54.0|M|
+UC 62|1917-10-14|~2.9,51.45|M|
+UC 63|1917-11-01|~1.95,51.38|T|HMS E52
+UC 65|1917-11-03|20 SxW BeachyHead|T|HMS C15
+UC 51|1917-11-17|~-3.6,50.13|M|
+U 58|1917-11-17|-8.200,51.617|D|USS Fanning, USS Nicholson
+UC 47|1917-11-18|24 SExE Flamborough|R|HMS P57
+UC 57|1917-11-18|~23.0,59.0|M|
+U 48|1917-11-24|1.517,51.183|S|
+UB 61|1917-11-29|~38 NE Haaks|M|
+UB 81|1917-12-02|-0.883,50.450|M|
+UC 69|1917-12-06|~-1.18,49.8|X|U 96
+UB 18|1917-12-09|-5.783,49.283|R|Ben Lawer
+UB 75|1917-12-10|~0.1,54.1|M|
+U 75|1917-12-13|~75 NNE Haaks|M|
+UC 38|1917-12-14|~20.6,38.25|D|Lansquenet, Mameluk
+UB 56|1917-12-19|1.350,50.967|M|
+U 87|1917-12-25|-5.117,52.933|R|HMS P56, HMS Buttercup
+UB 69|1918-01-09|12 NW 11.05,37.08|D|HMS Cyclamen
+UB 63|1918-01-14|~10 ESE FifeNess|U|
+U 84|1918-01-15|~-4.6,47.6|U|
+U 95|1918-01-16|~-5.200,49.983|U|
+U 93|1918-01-17|~-5.2,49.98|X|
+UB 66|1918-01-18|~11.7,36.9|U|
+UB 22|1918-01-19|45 NW Heligoland|M|
+UB 35|1918-01-26|~1.45,51.05|D|HMS Leven
+U 109|1918-01-26|1.517,50.883|M|
+UC 50|1918-02-04|~19 SxW Dungeness|D|HMS Zubian
+UB 38|1918-02-08|1.23,50.96|M|
+U 89|1918-02-12|~30 N Londonderry|R|HMS Roxburgh
+UB 54|1918-03-01|~40 NExE Cromer|U|
+UB 58|1918-03-10|1.233,50.967|M|
+UB 17|1918-03-15|~27 NNW LaHague|U|
+U 110|1918-03-15|-8.10,55.80|D|HMS Michael, HMS Moresby
+U 61|1918-03-26|~42 WxS Fishguard|U|
+UB 33|1918-04-11|1.283,50.933|M|
+UB 82|1918-04-17|~-6.0,55.2|D|Pilot Me, Young Fred
+UB 78|1918-04-19|~1.28,51.02|M|
+UB 71|1918-04-21|~-5.3,35.95|D|HMS ML 413
+UB 55|1918-04-22|1.333,51.017|M|
+U 104|1918-04-25|~-6.433,51.983|D|HMS Jessamine
+UB 85|1918-04-30|13 ExN -5.93,54.60|G|Coreopsis
+UB 31|1918-05-02|~1.27,51.02|M|
+UB 70|1918-05-05|~4.0,38.0|U|
+UB 119|1918-05-05|~-5.8,55.3|U|
+U 32|1918-05-08|13.280,36.070|D|HMS Wallflower
+UC 78|1918-05-09|~-1.5,49.8|R|SS Queen Alexandra
+UB 16|1918-05-10|15 E Orfordness|T|HMS E34
+U 154|1918-05-11|-11.85,36.85|T|HMS E35
+UB 72|1918-05-12|30 SSW PortlandBill|T|HMS D4
+U 103|1918-05-12|-4.850,49.267|R|HMT Olympic
+UC 35|1918-05-16|~8.2,39.6|G|Ailly
+UB 52|1918-05-23|~18.7,41.6|T|HMS H4
+UB 74|1918-05-26|5 W PortlandBill|D|HMS Lorna
+UC 75|1918-05-31|~0.2,53.9|R|HMS Fairy
+U 64|1918-06-17|10.450,38.117|G|HMS Lychnis, HMS Partridge II
+UC 64|1918-06-20|1.383,50.967|M|
+UC 11|1918-06-26|~15 ESE Harwich|M|
+UB 108|1918-07-02|~2.4,51.4|M|
+UC 77|1918-07-11|~3.0,51.4|M|
+UB 65|1918-07-14|-5.005,50.611|X|
+UB 110|1918-07-19|-0.917,54.650|R|HMS Garry
+UB 124|1918-07-20|~40 N Londonderry|D|HMS Marne
+UB 53|1918-08-03|19.017,39.967|N|
+UB 107|1918-08-04|~-0.1,54.35|U|
+UB 30|1918-08-13|~6 NxE Whitby|D|John Gillman
+UB 57|1918-08-14|~2 N Zeebrugge|M|
+UC 49|1918-08-14|~2.9,51.4|M|
+UB 103|1918-08-14|~2.95,51.42|M|
+UB 12|1918-08-19|~2.9,51.5|M|
+UC 70|1918-08-28|-0.669,54.527|B|HMS Ouse, Blackburn Kangaroo
+UB 109|1918-08-29|~1.23,51.06|M|
+U 92|1918-09-09|-1.500,59.000|M|
+UB 83|1918-09-10|42 ExS Wick|D|HMS Ophelia
+UB 113|1918-09-14|~-2.0,47.3|U|
+UB 104|1918-09-21|~-2.9,50.55|U|
+U 156|1918-09-25|~130 ExS Sumburgh|M|
+UB 115|1918-09-29|~-1.4,55.23|B|HMS Ouse, HMS Star, R 29
+U 102|1918-09-30|~-1.8,59.0|M|
+UB 127|1918-09-30|~-6.0,58.8|M|
+UB 68|1918-10-04|16.333,33.933|G|HMS Snapdragon, Cradosin
+UB 90|1918-10-16|~10.0,57.9|T|HMS L12
+U 34|1918-10-18|~-5.4,35.93|U|
+UB 123|1918-10-19|~20 SSW FairIsle|M|
+U 78|1918-10-27|~5.133,56.033|T|HMS G2
+UB 116|1918-10-28|-3.067,58.833|M|

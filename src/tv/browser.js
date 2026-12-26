@@ -139,6 +139,9 @@ Object.assign(globalThis,{
   document:{createElement:make,createElementNS:(_,tag)=>make(tag),documentElement:make('html'),body:make('body')},
   navigator:{language:'en'},location:{hash:'',search:''},
   addEventListener(){},removeEventListener(){},
+  // Links to other sections of the website, see src/links.js.
+  CustomEvent:class{constructor(type,{detail}={}){this.type=type;this.detail=detail}},
+  dispatchEvent(event){if(event.type==='openlink')native.post(JSON.stringify({link:event.detail}))},
   matchMedia:()=>({matches:false,addEventListener(){}})
 })
 globalThis.URL??=class{
@@ -163,6 +166,11 @@ export function ring(id){
 }
 // Every file is in the app.
 globalThis.fetch=file=>{
-  const text=native.read(String(file).replace(/^\.\//,''))
+  const name=String(file).replace(/^\.\//,'')
+  if(name.endsWith('.bin')){
+    const bytes=native.bytes(name)
+    return Promise.resolve({ok:!!bytes,status:bytes?200:404,arrayBuffer:async()=>bytes})
+  }
+  const text=native.read(name)
   return Promise.resolve({ok:text!=null,status:text==null?404:200,json:async()=>JSON.parse(text),text:async()=>text})
 }

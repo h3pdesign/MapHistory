@@ -11,6 +11,15 @@ struct ArtData: Decodable, Sendable {
         }
     }
     struct Museum:Decodable,Hashable,Sendable {let name,city:[String]}
+    struct Dated:Decodable,Hashable,Sendable {
+        let year:Int
+        let about:Bool?
+        let name:[String]
+        let text:[String]?
+        var event:Int?
+        var only:Bool?
+    }
+    struct More:Decodable,Hashable,Sendable {let text:[String];let stations,works:[Dated]}
     struct Person:Decodable,Hashable,Sendable,Identifiable {
         let id,kind,period:String
         let name,born,died,text:[String]
@@ -19,6 +28,8 @@ struct ArtData: Decodable, Sendable {
         let listen:[String]?
         /// Where they were born and died, and the people they learned from.
         let from,to,teachers:[String]?
+        /// For musicians: more about the life, its stations, and works without an event.
+        let more:More?
         /// Works of unknown masters belong to entries of this kind, which are no persons.
         var known:Bool {!id.hasPrefix("anon-")}
         func dates(_ tr:Lang)->String {born[0].isEmpty ? "":tr(born)+" – "+tr(died)}

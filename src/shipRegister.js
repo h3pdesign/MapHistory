@@ -28,7 +28,8 @@ const periods=[
 ]
 const kinds={
   galley:['Rowed warships','Ruderschiffe','Rowed warship','Ruderschiff'],sail:['Sailing ships','Segelschiffe','Sailing ship','Segelschiff'],line:['Ships of the line','Linienschiffe','Ship of the line','Linienschiff'],frigate:['Frigates and corvettes','Fregatten und Korvetten','Frigate or corvette','Fregatte oder Korvette'],small:['Brigs, schooners, yachts','Briggs, Schoner, Jachten','Small sailing vessel','Kleines Segelschiff'],
-  steam:['Steamers and polar ships','Dampfer und Polarschiffe','Steamer','Dampfschiff'],armour:['Ironclads and battleships','Panzerschiffe und Schlachtschiffe','Battleship','Schlachtschiff'],cruiser:['Cruisers','Kreuzer','Cruiser','Kreuzer'],destroyer:['Destroyers and torpedo boats','Zerstörer und Torpedoboote','Destroyer','Zerstörer'],carrier:['Aircraft carriers','Flugzeugträger','Aircraft carrier','Flugzeugträger'],boat:['Boats, canoes, rafts','Boote, Kanus, Flöße','Boat or raft','Boot oder Floß']
+  steam:['Steamers and polar ships','Dampfer und Polarschiffe','Steamer','Dampfschiff'],armour:['Ironclads and battleships','Panzerschiffe und Schlachtschiffe','Battleship','Schlachtschiff'],cruiser:['Cruisers','Kreuzer','Cruiser','Kreuzer'],destroyer:['Destroyers and torpedo boats','Zerstörer und Torpedoboote','Destroyer','Zerstörer'],carrier:['Aircraft carriers','Flugzeugträger','Aircraft carrier','Flugzeugträger'],boat:['Boats, canoes, rafts','Boote, Kanus, Flöße','Boat or raft','Boot oder Floß'],
+  submarine:['Submarines','U-Boote','Submarine','U-Boot'],coast:['Minesweepers, escorts, fast attack boats','Minensucher, Geleitboote, Schnellboote','Small warship','Kleines Kriegsschiff'],auxiliary:['Auxiliary cruisers and support ships','Hilfskreuzer und Hilfsschiffe','Auxiliary ship','Hilfsschiff']
 }
 const countries={
   egypt:['Egypt','Ägypten'],greece:['Greeks','Griechen'],phoenicia:['Phoenicians','Phönizier'],persia:['Persian Empire','Perserreich'],carthage:['Carthage','Karthago'],rome:['Rome','Rom'],india:['India','Indien'],arabia:['Arabia','Arabien'],china:['China','China'],japan:['Japan','Japan'],korea:['Korea','Korea'],norse:['Norse','Nordleute'],rus:['Rus','Rus'],
@@ -73,6 +74,8 @@ export function createShips(leave){
   function filter(){
     const terms=normalize(search.value.trim()).split(/\s+/),within=periods.find(p=>p[0]===period)
     found=ships.filter(s=>(!kind.value||s.k===kind.value)&&(!country.value||s.c===country.value)&&(story.getAttribute('aria-pressed')!=='true'||s.s)&&(!within||s.y<=within[2]&&(s.z||s.y)>=within[1])&&terms.every(w=>s.words.includes(w)))
+    // The ships found stand at the top.
+    q('.shipSpecials').hidden=!!(terms[0]||kind.value||country.value||within||story.getAttribute('aria-pressed')==='true')
     shown=0
     tiles.replaceChildren()
     wall.scrollTop=0
@@ -132,7 +135,7 @@ export function createShips(leave){
     const type=typeOf(s),plain=d.guns&&!d.steel&&d.model.model==='battle'
     const built=d.built&&[/^\d+$/.test(d.built[0])?String(d.built[0]):'',d.built.length>1&&t(d.built[1],d.built[2])].filter(Boolean).join(', ')
     const size=d.size&&t(`${metres(d.size[0])} m long, ${metres(d.size[1])} m wide`,`${metres(d.size[0])} m lang, ${metres(d.size[1])} m breit`)+(d.rough?t(' (estimated)',' (geschätzt)'):'')
-    const facts=[[t('Type','Typ'),d.kind?make('details','shipKind',make('summary','',type),make('p','',t(...d.kind))):type],[t('In this atlas','In diesem Atlas'),span(s)],[t('Built','Gebaut'),built],[t('Size','Größe'),size],[d.model.model==='voyage'||!d.guns?t('Rig and engines','Antrieb'):t('Rig','Takelung'),d.rig&&t(...d.rig)],[t('Men on board','Menschen an Bord'),d.men&&!d.crew&&t(`about ${number(d.men)}`,`etwa ${number(d.men)}`)],[t('Crew','Besatzung'),d.crew&&t(...d.crew)],[t('Fate','Verbleib'),d.fate&&t(...d.fate)]].filter(f=>f[1])
+    const facts=[[t('Type','Typ'),d.kind?make('details','shipKind',make('summary','',type),make('p','',t(...d.kind))):type],[d.as==null?t('In this atlas','In diesem Atlas'):t('Years','Jahre'),span(s)],[t('Built','Gebaut'),built],[t('Size','Größe'),size],[d.model.model==='voyage'||!d.guns?t('Rig and engines','Antrieb'):t('Rig','Takelung'),d.rig&&t(...d.rig)],[t('Men on board','Menschen an Bord'),d.men&&!d.crew&&t(`about ${number(d.men)}`,`etwa ${number(d.men)}`)],[t('Crew','Besatzung'),d.crew&&t(...d.crew)],[t('Fate','Verbleib'),d.fate&&t(...d.fate)]].filter(f=>f[1])
     const doubts=[d.look&&t(...d.look),d.model.model==='battle'&&(d.steel?t('The model is built after the class of this ship: length, beam, turrets, funnels and masts. Small fittings and paint are simplified.','Das Modell ist nach der Klasse dieses Schiffs gebaut: Länge, Breite, Türme, Schornsteine und Masten. Kleine Aufbauten und Anstrich sind vereinfacht.'):s.t?t('The model shows what such ships of this navy looked like at the time. The paint is assumed.','Das Modell zeigt, wie solche Schiffe dieser Marine damals aussahen. Der Anstrich ist angenommen.'):d.measured?t('The model has the length and beam of this very ship and, where the usual armament for her number of guns is known, the ports on the lowest gun deck that go with it. The form of the hull, the stern, the carvings, the rig and the paint are those of her type and time, not taken from a plan of her own.','Das Modell hat die Länge und Breite genau dieses Schiffs und, wo die übliche Bewaffnung für seine Kanonenzahl bekannt ist, die passenden Stückpforten im untersten Batteriedeck. Form des Rumpfs, Heck, Schnitzereien, Takelung und Anstrich sind die seines Typs und seiner Zeit, nicht nach einem eigenen Plan.'):t('This is not yet a model of this very ship. It shows how a ship of her type and time was built and rigged, under the flag of her navy. Her exact hull, her stern, the carvings and the paint are assumed. Models after the ships’ own plans follow, the best-known ships first.','Das ist noch kein Modell genau dieses Schiffs. Es zeigt, wie ein Schiff dieses Typs damals gebaut und getakelt war, unter der Flagge seiner Marine. Die genaue Form des Rumpfs und des Hecks, die Schnitzereien und der Anstrich sind angenommen. Modelle nach den eigenen Plänen der Schiffe folgen, die bekanntesten zuerst.')),
       d.battles&&d.battles.length>1&&!s.t&&t('Ships with the same name, navy and size in battles less than 30 years apart are taken for the same ship.','Schiffe mit gleichem Namen, gleicher Marine und Größe in Schlachten mit weniger als 30 Jahren Abstand gelten hier als dasselbe Schiff.')].filter(Boolean)
     const arms=details.arms[d.arms]
@@ -236,7 +239,8 @@ export function createShips(leave){
     options(kind,t('All types','Alle Typen'),Object.entries(kinds).filter(([id])=>has('k').has(id)).map(([id,n])=>[id,t(...n)]))
     options(country,t('All countries','Alle Länder'),Object.entries(countries).filter(([id])=>has('c').has(id)).map(([id,n])=>[id,t(...n)]).sort((a,b)=>a[1].localeCompare(b[1],language)))
     chips.replaceChildren(...[['','','',['All periods','Alle Zeiten']],...periods].map(([id,,,n])=>{const b=button('',()=>{period=id;filter()},t(...n));b.dataset.period=id;return b}))
-    q('.shipLead').textContent=t('Every ship of the expeditions, sea battles and voyages in this atlas as a model on a stand. Choose one to turn it and read its story.','Alle Schiffe der Expeditionen, Seeschlachten und Fahrten dieses Atlas als Modell auf einem Sockel. Wählen Sie eines, um es zu drehen und seine Geschichte zu lesen.')
+    q('.shipLead').replaceChildren(t('Every ship of the expeditions, sea battles and voyages in this atlas and of the Kriegsmarine as a model on a stand. Choose one to turn it and read its story.','Alle Schiffe der Expeditionen, Seeschlachten und Fahrten dieses Atlas und die der Kriegsmarine als Modell auf einem Sockel. Wählen Sie eines, um es zu drehen und seine Geschichte zu lesen.'),' ',
+      button('',()=>{search.value='Kriegsmarine';kind.value=country.value=period='';story.setAttribute('aria-pressed','false');filter()},t('Show the Kriegsmarine','Kriegsmarine zeigen')))
     q('.shipSpecials').replaceChildren(...Object.keys(specials).map(id=>specials[id].feature?featureCard(id):specialCard(id)))
     filter()
     if(current)show(current)
@@ -250,10 +254,11 @@ export function createShips(leave){
     history=past
     ships=list
     for(const s of ships){
-      const d=more.ships[s.id]
+      // The ships of the Kriegsmarine have the facts of their class in common.
+      const d=Object.assign(more.ships[s.id],more.classes[more.ships[s.id].as])
       s.s=!!d.story
       byId.set(s.id,s)
-      s.words=normalize([...s.n,...kinds[s.k],...countries[s.c],...d.type||[],s.y,s.z||'',...(d.built||[]).slice(1),...(d.voyages||[]).flatMap(v=>v.slice(3,6)),...(d.battles||[]).flatMap(b=>[...battles.find(x=>x.id===b[0])?.name||[],b[1]&&b[1].length?b[1][0]:''])].join(' '))
+      s.words=normalize([...s.n,...kinds[s.k],...countries[s.c],...s.c==='germany'&&s.y>1919&&d.steel?['Kriegsmarine']:[],...d.type||[],s.y,s.z||'',...(d.built||[]).slice(1),...(d.voyages||[]).flatMap(v=>v.slice(3,6)),...(d.battles||[]).flatMap(b=>[...battles.find(x=>x.id===b[0])?.name||[],b[1]&&b[1].length?b[1][0]:''])].join(' '))
     }
     onLanguage(render)
   }).catch(e=>{loading=null;throw e})

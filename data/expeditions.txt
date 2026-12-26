@@ -6299,3 +6299,277 @@ transglobe|1979|1979–1982|polar|Ranulph Fiennes · Charles Burton · Virginia 
 5 62
 2.5 52.5
 0.05 51.485 Greenwich|1982-08-29|After three years they have gone round the Earth along its axis.|Nach drei Jahren haben sie die Erde entlang ihrer Achse umrundet.
+
+roman-polybius|-146|146 BCE|sea|Polybius|Down Africa’s Atlantic coast after the fall of Carthage|Nach dem Fall Karthagos an Afrikas Atlantikküste|https://www.gutenberg.org/ebooks/57493
+10.34 36.84 Carthage~Karthago|146 BCE|Scipio Aemilianus has taken the city. He gives his friend, the historian Polybius, ships to explore the coast in the west.|Scipio Aemilianus hat die Stadt erobert. Er gibt seinem Freund, dem Historiker Polybios, Schiffe, um die Küste im Westen zu erkunden.
+-5.6 35.95 Pillars of Heracles~Säulen des Herakles||The ships leave the Mediterranean. Until now Carthage had kept others away from these waters.|Die Schiffe verlassen das Mittelmeer. Bisher hatte Karthago andere von diesen Gewässern ferngehalten.
+-6.13 35.2 Lixus||The report gives distances from this old Phoenician port.|Der Bericht gibt Entfernungen von diesem alten phönizischen Hafen an.
+-8.36 33.32 River Anatis~Fluss Anatis||Forests full of wild animals line the coast. The river is usually taken for the Oum er-Rbia in Morocco.|Wälder voller wilder Tiere säumen die Küste. Der Fluss gilt meist als der Oum er-Rbia in Marokko.
+-11.13 28.69 River Darat~Fluss Darat||The report names crocodiles here. The river was probably the Draa.|Der Bericht nennt hier Krokodile. Der Fluss war wahrscheinlich der Draa.
+-16.55 15.95 River Bambotus~Fluss Bambotus||Pliny mentions crocodiles and hippopotamuses. Some scholars see the Senegal here, others a river far to the north. Where the ships turned back is unknown.|Plinius erwähnt Krokodile und Flusspferde. Manche Forscher denken an den Senegal, andere an einen Fluss weit im Norden. Wo die Schiffe umkehrten, ist unbekannt.
+
+roman-caesar|-55|55–54 BCE|sea|Julius Caesar · Gaius Volusenus|Caesar crosses to Britain|Caesar setzt nach Britannien über|https://www.gutenberg.org/ebooks/10657
+1.58 50.73 Portus Itius|August 55 BCE|Merchants can tell Caesar little about the island. He sends the officer Volusenus ahead with a warship, who returns on the fifth day without having landed.|Händler können Caesar wenig über die Insel sagen. Er schickt den Offizier Volusenus mit einem Kriegsschiff voraus, der am fünften Tag zurückkommt, ohne gelandet zu sein.
+1.42 51.21 Coast near Deal~Küste bei Deal|August 55 BCE|Two legions wade ashore under attack. Days later a storm at full moon wrecks many of the ships, because the Romans do not know the tides.|Zwei Legionen waten unter Angriffen an Land. Tage später zerstört ein Sturm bei Vollmond viele Schiffe, denn die Römer kennen die Gezeiten nicht.
+1.58 50.73 Portus Itius|July 54 BCE|Caesar returns to Gaul after a few weeks. The next summer he sails again with five legions and more than 800 ships.|Nach wenigen Wochen kehrt Caesar nach Gallien zurück. Im nächsten Sommer fährt er mit fünf Legionen und mehr als 800 Schiffen wieder los.
+1.42 51.24 East coast of Kent~Ostküste von Kent|July 54 BCE|No one opposes the landing. Again a storm damages the fleet, and the ships are pulled up on land.|Niemand stellt sich der Landung entgegen. Wieder beschädigt ein Sturm die Flotte, und die Schiffe werden an Land gezogen.
+-.3 51.48 Thames~Themse|54 BCE|The army fords the river between sharpened stakes. The exact place is unknown.|Das Heer durchquert den Fluss zwischen angespitzten Pfählen. Die genaue Stelle ist unbekannt.
+-.28 51.81 Stronghold of Cassivellaunus~Festung des Cassivellaunus|54 BCE|The British leader gives up after his fortified place in the woods has fallen. It is often sought near Wheathampstead.|Der britische Anführer gibt nach, als sein befestigter Platz in den Wäldern gefallen ist. Er wird oft bei Wheathampstead gesucht.
+.5 51.38
+1.42 51.24
+1.58 50.73 Portus Itius|September 54 BCE|Caesar leaves before the autumn storms, with hostages and the promise of tribute. Rome stays away for almost a century.|Caesar fährt vor den Herbststürmen ab, mit Geiseln und dem Versprechen von Tribut. Rom bleibt fast ein Jahrhundert lang fern.
+
+roman-gallus|-26|c. 26–25 BCE|land|Aelius Gallus · Syllaeus|To Arabia, the land of incense|Nach Arabien ins Land des Weihrauchs|https://www.gutenberg.org/ebooks/44886
+32.55 29.97 Cleopatris~Kleopatris||Augustus wants to win or subdue the rich Arabs. The prefect of Egypt first builds warships he does not need, then 130 transports for 10,000 men.|Augustus will die reichen Araber gewinnen oder unterwerfen. Der Präfekt von Ägypten baut erst Kriegsschiffe, die er nicht braucht, dann 130 Transporter für 10.000 Mann.
+36.42 26.24 Leuke Kome||After 14 days and many wrecks they reach the Nabataean port. Disease of mouth and legs, perhaps scurvy, keeps them for a summer and a winter. The port is often sought at al-Wajh.|Nach 14 Tagen und vielen Schiffbrüchen erreichen sie den nabatäischen Hafen. Eine Krankheit an Mund und Beinen, vielleicht Skorbut, hält sie einen Sommer und einen Winter fest. Der Hafen wird oft bei al-Wadschh gesucht.
+38 25.4
+39.8 24.2
+41.6 21.3
+44.2 17.5 Negrana · Najran~Negrana · Nadschran||After weeks in the desert, with water carried by camels, they take the abandoned oasis town.|Nach Wochen in der Wüste, mit Wasser auf Kamelen, nehmen sie die verlassene Oasenstadt ein.
+44.82 16.02 Athrula · Baraqish~Athrula · Baraqisch||They win a battle on the way and leave a garrison in this walled town, the old Yathill.|Unterwegs gewinnen sie eine Schlacht. In der ummauerten Stadt, dem alten Yathill, lassen sie eine Besatzung zurück.
+45.335 15.4 Marsiaba · Marib||They besiege the city for six days and give up for lack of water. Most scholars identify it as Marib. Prisoners say the land of incense is two days away.|Sechs Tage belagern sie die Stadt und geben dann aus Wassermangel auf. Meist gilt sie als Marib. Gefangene sagen, das Weihrauchland sei zwei Tage entfernt.
+44.2 17.5
+41.6 21.3
+39.8 24.2
+37.95 26.79 Egra||The way back takes 60 days instead of six months. Strabo blames the Nabataean guide Syllaeus for the detours. Whether Egra was Hegra or a port nearby is debated.|Der Rückweg dauert 60 Tage statt sechs Monate. Strabon gibt dem nabatäischen Führer Syllaios die Schuld an den Umwegen. Ob Egra Hegra war oder ein Hafen in der Nähe, ist umstritten.
+36.42 26.24
+34.24 26.16 Myos Hormos||The survivors cross the Red Sea.|Die Überlebenden überqueren das Rote Meer.
+32.82 25.99 Coptus~Koptos||From here boats go down the Nile to Alexandria. Strabo counts only seven men killed in battle. Hunger, disease and bad roads took the others.|Von hier fahren Boote den Nil hinab nach Alexandria. Strabon zählt nur sieben Gefallene. Die übrigen Toten forderten Hunger, Krankheit und schlechte Wege.
+31.7 26.55
+30.8 28.1
+31.2 30
+29.9 31.2 Alexandria|c. 25 BCE|Gallus brings back news of the Sabaeans and their incense. His friend, the geographer Strabo, records the journey.|Gallus bringt Nachrichten über die Sabäer und ihren Weihrauch mit. Sein Freund, der Geograf Strabon, hält die Reise fest.
+
+roman-petronius|-24|c. 24–22 BCE|land|Gaius Petronius|Up the Nile to Napata|Den Nil hinauf nach Napata|https://www.gutenberg.org/ebooks/44886
+32.9 24.09 Syene · Aswan~Syene · Assuan||Kushites have raided the frontier and carried off statues of Augustus. The prefect Petronius drives them back with fewer than 10,000 foot soldiers and 800 horsemen.|Kuschiten haben die Grenze überfallen und Statuen des Augustus verschleppt. Der Präfekt Petronius drängt sie mit weniger als 10.000 Fußsoldaten und 800 Reitern zurück.
+32.75 23.18 Pselchis||After three days of talks he attacks and takes the town. Commanders who flee to an island in the Nile are caught on rafts and boats.|Nach drei Tagen Verhandlung greift er an und nimmt die Stadt. Feldherren, die auf eine Nilinsel fliehen, fängt er mit Flößen und Booten.
+31.99 22.65 Primis · Qasr Ibrim||The fortress on its rock falls to the first assault.|Die Festung auf dem Felsen fällt beim ersten Angriff.
+31.25 21.8
+30.4 19.6
+30.6 18.2
+31.4 18.1
+31.83 18.53 Napata||The Romans destroy the old royal city. The kandake, the ruling queen, offers peace from a nearby fortress. Petronius thinks the roads beyond are too hard and turns back.|Die Römer zerstören die alte Königsstadt. Die Kandake, die herrschende Königin, bietet aus einer nahen Festung Frieden an. Petronius hält die Wege dahinter für zu beschwerlich und kehrt um.
+31.4 18.1
+30.6 18.2
+30.4 19.6
+31.25 21.8
+31.99 22.65 Primis · Qasr Ibrim||He leaves 400 men with food for two years. When the queen attacks, he comes back in time. Her envoys then meet Augustus on Samos, who cancels the tribute.|Er lässt 400 Mann mit Vorräten für zwei Jahre zurück. Als die Königin angreift, kommt er rechtzeitig wieder. Ihre Gesandten treffen dann Augustus auf Samos, der den Tribut erlässt.
+
+roman-balbus|-20|c. 20 BCE|land|Lucius Cornelius Balbus|Across the desert to the Garamantes|Durch die Wüste zu den Garamanten|https://www.gutenberg.org/ebooks/57493
+12.48 32.8 Sabratha||The governor of Africa marches inland. Pliny does not name his starting point. Sabratha is likely, because he places Cydamus opposite it.|Der Statthalter von Africa zieht ins Landesinnere. Plinius nennt den Ausgangspunkt nicht. Sabratha ist wahrscheinlich, weil Cydamus nach ihm gegenüber liegt.
+9.5 30.13 Cydamus · Ghadames~Cydamus · Ghadamis||The oasis falls to the Romans. It later had a Roman garrison.|Die Oase fällt an die Römer. Später lag hier eine römische Besatzung.
+11.3 28.6
+13.05 27.45 Debris · Edri||A dark range of mountains and a desert lie behind them. Pliny tells of a spring that boils until midnight and then freezes.|Ein dunkler Gebirgszug und eine Wüste liegen hinter ihnen. Plinius erzählt von einer Quelle, die bis Mitternacht kocht und dann gefriert.
+13.067 26.533 Garama · Germa||Balbus reaches the capital of the Garamantes, who farm the Fezzan with underground channels.|Balbus erreicht die Hauptstadt der Garamanten, die im Fessan mit unterirdischen Kanälen Felder bewässern.
+13.6 29.5
+13.18 32.9 Oea · Tripoli~Oea · Tripolis||The way back is not recorded. A shorter road to the Garamantes was found only about 70 CE.|Der Rückweg ist nicht überliefert. Einen kürzeren Weg zu den Garamanten fand man erst um 70 n. Chr.
+12.24 41.74
+12.49 41.89 Rome~Rom|27 March 19 BCE|Balbus celebrates a triumph, the first man not born a Roman citizen to do so. Signs with the names of all the towns and peoples are carried past.|Balbus feiert einen Triumph, als Erster, der nicht als römischer Bürger geboren wurde. Tafeln mit den Namen aller Städte und Völker werden vorbeigetragen.
+
+roman-juba|-20|c. 25 BCE–23 CE|sea|Men sent by King Juba II|To the Canary Islands|Zu den Kanarischen Inseln|https://www.gutenberg.org/ebooks/60230
+-9.79 31.5 Purple Islands · Mogador~Purpurinseln · Mogador||Juba, king of Mauretania by the grace of Augustus, has purple dye made here. In his reign, in an unknown year, his men sail out to explore the Fortunate Islands.|Juba, König von Mauretanien von Augustus’ Gnaden, lässt hier Purpur herstellen. In seiner Regierungszeit, in einem unbekannten Jahr, erkunden seine Leute die Inseln der Seligen.
+-13.82 28.75 Eastern islands~Östliche Inseln||Pliny names Ombrios, Junonia and Capraria, an island full of large lizards. Which islands they were is debated. The stop marks Lobos beside Fuerteventura, where a purple workshop with Roman pottery was found.|Plinius nennt Ombrios, Junonia und Capraria, eine Insel voll großer Eidechsen. Welche Inseln das waren, ist umstritten. Der Punkt steht bei Lobos neben Fuerteventura, wo eine Purpurwerkstatt mit römischer Keramik gefunden wurde.
+-15.36 28.1 Canaria · Gran Canaria||Big dogs live here, and two of them are brought to Juba. The men also see traces of buildings, but no people are mentioned.|Hier leben große Hunde, zwei davon bringt man Juba mit. Die Männer sehen auch Spuren von Gebäuden, Menschen werden nicht erwähnt.
+-16.2 28.45 Ninguaria · Tenerife~Ninguaria · Teneriffa||The name means the snowy island. Mist and snow cover its high mountain.|Der Name bedeutet die Verschneite. Nebel und Schnee bedecken ihren hohen Berg.
+-9.79 31.5 Purple Islands · Mogador~Purpurinseln · Mogador||Juba writes about the islands. His book is lost, but Pliny used it, and the name Canaria has stayed.|Juba schreibt über die Inseln. Sein Buch ist verloren, aber Plinius hat es benutzt, und der Name Canaria ist geblieben.
+
+roman-jutland|5|5|sea|Fleet of Tiberius|Along the North Sea to the land of the Cimbri|Durch die Nordsee ins Land der Kimbern|https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Augustus/Res_Gestae/5*.html
+4.35 52.17 Mouth of the Rhine~Rheinmündung|5|A Roman fleet sails east along the coast while Tiberius marches through Germania.|Eine römische Flotte fährt an der Küste nach Osten, während Tiberius durch Germanien zieht.
+8.6 53.98 Mouth of the Elbe~Elbmündung|5|No Roman has been here by sea before.|Zur See war noch kein Römer hier.
+10.65 57.76 Land of the Cimbri · Skagen?~Land der Kimbern · Skagen?|5|Augustus later boasts that no Roman had come this far by land or sea. Pliny speaks of the cape of the Cimbri, usually taken for the north of Jutland. How far the ships really came is uncertain.|Augustus rühmt sich später, dass kein Römer zu Land oder zu Wasser so weit gekommen sei. Plinius spricht vom Kap der Kimbern, das meist im Norden Jütlands gesucht wird. Wie weit die Schiffe wirklich kamen, ist unsicher.
+8.6 53.98
+9.4 53.75
+10 53.53
+10.5 53.37 Lower Elbe~Untere Elbe|5|The ships go up the river with supplies and meet the army of Tiberius. The Cimbri and Semnones send envoys to Rome.|Die Schiffe fahren mit Vorräten den Fluss hinauf und treffen das Heer des Tiberius. Kimbern und Semnonen schicken Gesandte nach Rom.
+
+roman-germanicus|16|16|sea|Germanicus|A thousand ships and a storm on the North Sea|Tausend Schiffe und ein Sturm auf der Nordsee|https://www.gutenberg.org/ebooks/7959
+5.9 51.87 Island of the Batavi~Insel der Bataver|16|A thousand ships gather on the Rhine. Some are flat, others have a rudder at both ends.|Tausend Schiffe sammeln sich am Rhein. Einige sind flach, andere haben an beiden Enden ein Ruder.
+6.05 52.1
+5.75 52.6
+5.2 52.9
+6.98 53.45 Mouth of the Ems~Emsmündung|16|Through the canal of his father Drusus and the lakes they reach the sea and the Ems. The army marches on from here.|Durch den Kanal seines Vaters Drusus und die Seen erreichen sie das Meer und die Ems. Von hier marschiert das Heer weiter.
+7.4 52.7
+9.1 52.2 Idistaviso|16|Germanicus defeats Arminius by the Weser. The place is approximate.|Germanicus besiegt Arminius an der Weser. Der Ort ist ungefähr.
+7.4 52.7
+6.98 53.45
+7.3 54.1 Storm on the North Sea~Sturm auf der Nordsee|Summer 16|Hail and wind scatter the ships on the way home. Horses, baggage and weapons go overboard. Some men are thrown on distant islands, others as far as Britain. The point is approximate.|Hagel und Wind zerstreuen die Schiffe auf dem Heimweg. Pferde, Gepäck und Waffen gehen über Bord. Manche Männer verschlägt es auf ferne Inseln, andere bis nach Britannien. Der Punkt ist ungefähr.
+8.35 53.75 Coast of the Chauci~Küste der Chauken|Summer 16|Only the ship of Germanicus lands here. He has the islands searched for survivors, who tell of whirlwinds and sea monsters.|Nur das Schiff des Germanicus landet hier. Er lässt die Inseln nach Überlebenden absuchen, die von Wirbelstürmen und Seeungeheuern erzählen.
+
+roman-atlas|41|41–42|land|Gaius Suetonius Paulinus|Over the High Atlas|Über den Hohen Atlas|https://www.gutenberg.org/ebooks/57493
+-5.55 34.07 Volubilis||After the murder of King Ptolemy, Rome fights for Mauretania. The start of the march is not recorded. Volubilis stands for it here.|Nach der Ermordung des Königs Ptolemaios kämpft Rom um Mauretanien. Der Beginn des Marsches ist nicht überliefert. Volubilis steht hier dafür.
+-5 33.2
+-4.8 32.5 Atlas||After ten days the Romans reach the mountains. Thick forests of unknown trees grow at their foot, and Paulinus reports snow on the summits even in summer.|Nach zehn Tagen erreichen die Römer das Gebirge. An seinem Fuß wachsen dichte Wälder unbekannter Bäume. Paulinus berichtet von Schnee auf den Gipfeln, selbst im Sommer.
+-4.4 31.5 River Ger~Fluss Ger||They cross deserts of black dust with rocks that look burned. It is unbearably hot although it is winter. The river may be the Guir or the Ziz.|Sie durchqueren Wüsten aus schwarzem Staub mit Felsen, die wie verbrannt aussehen. Es ist unerträglich heiß, obwohl Winter ist. Der Fluss ist vielleicht der Guir oder der Ziz.
+
+roman-taprobane|45|c. 45|sea|A freedman of Annius Plocamus · Rachias|Blown to Sri Lanka|Nach Sri Lanka verweht|https://www.gutenberg.org/ebooks/60230
+35.48 23.91 Berenice~Berenike||Annius Plocamus collects the taxes of the Red Sea. A man he had freed sails around Arabia for him. The port of departure is not recorded.|Annius Plocamus treibt die Steuern am Roten Meer ein. Ein von ihm Freigelassener segelt für ihn um Arabien. Der Abfahrtshafen ist nicht überliefert.
+43.33 12.6
+52 14.5
+58 22.5 Off Arabia~Vor Arabien||A north wind carries the ship past Carmania, today’s southern Iran, and out to sea.|Nordwind treibt das Schiff an Karmanien vorbei, dem heutigen Südiran, und hinaus aufs Meer.
+79.83 8.53 Hippuros||On the fifteenth day he lands on Taprobane, today’s Sri Lanka. The port is often placed at Kudiramalai.|Am fünfzehnten Tag landet er auf Taprobane, dem heutigen Sri Lanka. Der Hafen wird oft bei Kudiramalai gesucht.
+80.4 8.35 Court of the king~Hof des Königs||In six months he learns the language and tells the king about Rome. The king admires that all denarii weigh the same. Anuradhapura was the capital at that time.|In sechs Monaten lernt er die Sprache und erzählt dem König von Rom. Den König beeindruckt, dass alle Denare gleich viel wiegen. Hauptstadt war damals Anuradhapura.
+79.83 8.53
+52 13.6
+43.33 12.6
+35.48 23.91
+32.82 25.99
+31.7 26.55
+30.8 28.1
+31.2 30
+29.9 31.2
+12.24 41.74
+12.49 41.89 Rome~Rom|Under Claudius, 41–54|Four envoys led by Rachias visit the emperor. They wonder at stars they have never seen and at shadows that fall to the north. Their way is not recorded.|Vier Gesandte unter Rachias besuchen den Kaiser. Sie staunen über Sterne, die sie nie gesehen haben, und über Schatten, die nach Norden fallen. Ihr Weg ist nicht überliefert.
+
+roman-muziris|50|c. 50|sea|Merchants of Roman Egypt · Hippalus|With the monsoon to the pepper coast|Mit dem Monsun an die Pfefferküste|https://sourcebooks.web.fordham.edu/ancient/periplus.asp
+29.9 31.2 Alexandria||Every year ships leave Egypt for India. A merchant’s handbook, the Periplus of the Erythraean Sea, and Pliny describe the way.|Jedes Jahr fahren Schiffe von Ägypten nach Indien. Das Handbuch eines Kaufmanns, der Periplus des Erythräischen Meeres, und Plinius beschreiben den Weg.
+31.2 30
+30.8 28.1
+31.7 26.55
+32.82 25.99 Coptus~Koptos||After twelve days on the Nile the goods are loaded on camels.|Nach zwölf Tagen auf dem Nil werden die Waren auf Kamele geladen.
+35.48 23.91 Berenice~Berenike|July|The caravan travels by night because of the heat and needs twelve days. The ships leave in the middle of summer.|Wegen der Hitze reist die Karawane nachts und braucht zwölf Tage. Die Schiffe legen mitten im Sommer ab.
+43.3 12.7 Ocelis~Okelis||They reach the strait after about thirty days and take on water.|Nach etwa dreißig Tagen erreichen sie die Meerenge und nehmen Wasser auf.
+48.33 13.98 Kane||The harbour of the incense land. From here ships cross the open sea with the south-west wind. The pilot Hippalus was said to have found this course.|Der Hafen des Weihrauchlandes. Von hier fahren Schiffe mit dem Südwestwind über das offene Meer. Der Steuermann Hippalos soll diesen Kurs gefunden haben.
+76.15 10.15 Muziris||Pliny counts forty days from Ocelis. Gold and silver coins, wine and coral are exchanged for pepper, pearls and silk. Finds at Pattanam probably belong to the port.|Plinius rechnet vierzig Tage ab Okelis. Gold- und Silbermünzen, Wein und Korallen werden gegen Pfeffer, Perlen und Seide getauscht. Die Funde von Pattanam gehören wahrscheinlich zu dem Hafen.
+51.8 12.6
+43.3 12.7
+35.48 23.91 Berenice~Berenike||Ships that leave India in December or early January are back within a year.|Wer im Dezember oder Anfang Januar in Indien ablegt, ist innerhalb eines Jahres zurück.
+
+roman-amber|60|c. 60|land|A Roman knight · Julianus|To the Baltic for amber|Wegen Bernstein an die Ostsee|https://www.gutenberg.org/ebooks/62704
+12.49 41.89 Rome~Rom||Julianus prepares games for Nero and wants amber. He sends a knight whose name Pliny does not tell.|Julianus richtet Spiele für Nero aus und will Bernstein. Er schickt einen Ritter, dessen Namen Plinius nicht nennt.
+12.4 44
+12.2 45.5
+13.37 45.77 Aquileia||Craftsmen in this city turn amber into jewellery.|Handwerker dieser Stadt machen aus Bernstein Schmuck.
+14.5 46.05
+15.87 46.42
+16.6 47.68
+16.866 48.113 Carnuntum||Here the knight leaves the empire. It is about 600 Roman miles to the amber coast.|Hier verlässt der Ritter das Reich. Bis zur Bernsteinküste sind es rund 600 römische Meilen.
+17.8 49.55 Moravian Gate~Mährische Pforte||The low pass between the Sudetes and the Carpathians is the natural way north. The road is reconstructed from finds.|Der niedrige Pass zwischen Sudeten und Karpaten ist der natürliche Weg nach Norden. Die Straße ist aus Funden erschlossen.
+17.95 50.7
+18.09 51.76 Calisia · Kalisz?||Ptolemy later names a place Calisia. It is often identified with Kalisz on the amber road.|Ptolemäus nennt später einen Ort Calisia. Oft wird er mit Kalisz an der Bernsteinstraße gleichgesetzt.
+18.6 53
+19.1 54.15
+19.95 54.87 Amber coast · Samland~Bernsteinküste · Samland||He visits the trading places and shores and buys huge amounts. One piece weighs 13 Roman pounds.|Er besucht Handelsplätze und Strände und kauft riesige Mengen. Ein Stück wiegt 13 römische Pfund.
+19.1 54.15
+18.6 53
+18.09 51.76
+17.95 50.7
+17.8 49.55
+16.866 48.113
+16.6 47.68
+15.87 46.42
+14.5 46.05
+13.37 45.77
+12.2 45.5
+12.4 44
+12.49 41.89 Rome~Rom||At the games even the nets against the wild animals are knotted with amber. Weapons and biers are decorated with it too.|Bei den Spielen sind sogar die Netze gegen die wilden Tiere mit Bernstein geknüpft. Auch Waffen und Bahren sind damit geschmückt.
+
+roman-nile|61|c. 61|land|Two centurions of Nero|In search of the source of the Nile|Auf der Suche nach der Quelle des Nils|https://dcc.dickinson.edu/node/30215
+32.9 24.09 Syene · Aswan~Syene · Assuan||Nero sends soldiers of his guard up the Nile. Seneca says they were to find its source, Pliny that a war was being planned.|Nero schickt Soldaten seiner Garde den Nil hinauf. Nach Seneca sollen sie die Quelle finden, nach Plinius wird ein Krieg vorbereitet.
+32.67 23.05 Hiera Sycaminos||Beyond the last Roman post they measure the distances. Most of the towns further on are deserted.|Hinter dem letzten römischen Posten messen sie die Entfernungen. Die meisten Orte weiter oben sind verlassen.
+31.99 22.65
+31.25 21.8
+30.4 19.6
+30.6 18.2
+31.4 18.1
+31.83 18.53 Napata||Only a small town is left here. On an island on the way they have seen parrots for the first time.|Hier steht nur noch eine kleine Stadt. Auf einer Insel unterwegs haben sie zum ersten Mal Papageien gesehen.
+33.75 16.94 Meroë~Meroe||They report greener grass, tracks of elephants and rhinoceroses, and a queen with the title Kandake. The king gives them help and letters to his neighbours, says Seneca.|Sie berichten von grünerem Gras, Spuren von Elefanten und Nashörnern und einer Königin mit dem Titel Kandake. Der König gibt ihnen nach Seneca Hilfe und Briefe an seine Nachbarn mit.
+32.5 15.6
+32.75 13
+31.65 9.53
+30.6 9.2 Great swamp · Sudd?~Großer Sumpf · Sudd?||Plants and mud block the way, and only a tiny boat for one person can pass. The centurions also tell of two rocks from which a mighty river falls. Most scholars think of the Sudd.|Pflanzen und Schlamm versperren den Weg, nur ein winziges Boot für eine Person kommt durch. Die Centurionen erzählen auch von zwei Felsen, aus denen ein gewaltiger Strom stürzt. Meist denkt man an den Sudd.
+
+roman-agricola|83|c. 83|sea|Fleet of Gnaeus Julius Agricola|Around Britain|Rund um Britannien|https://www.gutenberg.org/ebooks/7524
+-2.75 56.45 Firth of Tay||After the battle of Mons Graupius the governor Agricola orders his fleet to sail around the island. The harbour it left is not recorded.|Nach der Schlacht am Mons Graupius lässt der Statthalter Agricola seine Flotte um die Insel fahren. Der Abfahrtshafen ist nicht überliefert.
+-1.6 57.6
+-2.8 58.85 Orkney||The Romans discover the islands and claim them.|Die Römer entdecken die Inseln und nehmen sie in Anspruch.
+-2 59.6 Thule comes into sight~Thule in Sicht||In the distance they see land that they call Thule, probably Shetland. The sea seems thick and heavy to the rowers.|In der Ferne sehen sie Land, das sie Thule nennen, wahrscheinlich Shetland. Den Ruderern kommt das Meer zäh und schwer vor.
+-5.3 58.75
+-7.9 57.2 West of Scotland~Westlich von Schottland||Tacitus does not describe the rest of the way. The line around the island is a reconstruction.|Den Rest des Weges beschreibt Tacitus nicht. Die Linie um die Insel ist eine Rekonstruktion.
+-5.5 53.8
+-6.2 50
+1.4 51.28 South-east coast~Südostküste||The voyage proves that Britain is an island. The port of Trutulum that Tacitus names has never been found.|Die Fahrt beweist, dass Britannien eine Insel ist. Der Hafen Trutulum, den Tacitus nennt, wurde nie gefunden.
+2 52.7
+-2.75 56.45 Firth of Tay||The fleet returns without loss to where it started.|Die Flotte kehrt ohne Verluste an ihren Ausgangspunkt zurück.
+
+roman-agisymba|90|c. 90|land|Julius Maternus · Septimius Flaccus|Across the Sahara to Agisymba|Durch die Sahara nach Agisymba|https://www.livius.org/sources/content/ptolemy-of-alexandria/transsaharan-trade/
+14.29 32.64 Leptis Magna||Before Maternus, Septimius Flaccus had marched to the Ethiopians, three months beyond the Garamantes. Maternus sets out from this port. Both journeys are known only from Ptolemy.|Vor Maternus war Septimius Flaccus zu den Äthiopiern gezogen, drei Monate über die Garamanten hinaus. Maternus bricht von dieser Hafenstadt auf. Beide Reisen kennen wir nur durch Ptolemäus.
+13.9 29.5
+13.067 26.533 Garama · Germa||The king of the Garamantes takes Maternus along on a campaign to the south.|Der König der Garamanten nimmt Maternus auf einen Feldzug nach Süden mit.
+14.1 24
+13.2 21.3
+12.95 18.7 Oases of Kawar~Oasen von Kawar||This old caravan route is the likely way. Ptolemy names no places on it.|Dieser alte Karawanenweg ist die wahrscheinliche Strecke. Ptolemäus nennt keine Orte.
+13.9 14 Agisymba · Lake Chad?~Agisymba · Tschadsee?||After four months they reach a land where rhinoceroses gather. It is often placed near Lake Chad, but the location is unknown.|Nach vier Monaten erreichen sie ein Land, in dem sich Nashörner sammeln. Oft wird es am Tschadsee gesucht, doch die Lage ist unbekannt.
+
+roman-seres|100|c. 100|land|Agents of Maes Titianus|To the Stone Tower and the land of silk|Zum Steinernen Turm und ins Land der Seide|https://dsr.nii.ac.jp/toyobunko/III-2-F-b-2/V-1/page/0164.html.en
+37.95 36.53 Hierapolis||Maes, a Macedonian merchant, stays at home and sends his agents to the Seres, the silk people. They cross the Euphrates near here. The year is uncertain.|Der makedonische Kaufmann Maes bleibt zu Hause und schickt seine Leute zu den Serern, den Seidenleuten. Bei dieser Stadt überqueren sie den Euphrat. Das Jahr ist unsicher.
+43.1 36.3
+45.3 34.4
+48.516 34.798 Ecbatana~Ekbatana||The road leads through Mesopotamia and Assyria into the Parthian Empire.|Der Weg führt durch Mesopotamien und Assyrien ins Partherreich.
+52.2 35.25
+54.04 35.96 Hecatompylos~Hekatompylos||They have passed the Caspian Gates.|Die Kaspischen Tore liegen hinter ihnen.
+59.6 36.3
+62.17 37.663 Antiochia Margiana · Merv~Antiochia Margiana · Merw||Oasis city on the edge of the desert.|Oasenstadt am Rand der Wüste.
+66.897 36.759 Bactra · Balkh~Baktra · Balch||From here the road turns north into the mountains of the Komedoi.|Von hier führt der Weg nach Norden in die Berge der Komeder.
+68.8 38.5
+70.5 39.1
+72.2 39.55 Stone Tower~Steinerner Turm||Merchants from west and east meet here. The place has long been sought. Daraut-Kurgan in the Alai valley, marked here, and Tashkurgan are two of the proposals.|Hier treffen sich Händler aus West und Ost. Der Ort wird seit Langem gesucht. Daraut-Kurgan im Alaital, das hier markiert ist, und Taschkurgan sind zwei Vorschläge.
+73.9 39.7
+75.99 39.47
+80.3 41.1
+82.95 41.7
+86.1 41.7
+89.9 40.5
+94.66 40.14
+98.5 39.75
+102.6 37.93
+108.9 34.3
+112.62 34.73 Sera||The agents speak of seven months from the Stone Tower. Ptolemy thinks this is too much. Sera may be the capital Luoyang or a city further west, and how far they really came is uncertain.|Die Leute sprechen von sieben Monaten ab dem Steinernen Turm. Ptolemäus hält das für übertrieben. Sera ist vielleicht die Hauptstadt Luoyang oder eine Stadt weiter westlich. Wie weit sie wirklich kamen, ist unsicher.
+
+roman-cattigara|100|c. 100|sea|Alexander, a sea captain|Beyond the Golden Chersonese to Cattigara|Über die Goldene Chersones hinaus nach Kattigara|https://dsr.nii.ac.jp/toyobunko/III-2-F-b-2/V-1/page/0166.html.en
+79.83 11.9 South-east India~Südostindien||Sailors from the Roman Empire go beyond India. Ptolemy names Alexander, whose report Marinus of Tyre used. Where he set out is unknown. Roman goods were found at Arikamedu, marked here.|Seefahrer aus dem Römischen Reich fahren über Indien hinaus. Ptolemäus nennt Alexander, dessen Bericht Marinos von Tyros benutzte. Wo er aufbrach, ist unbekannt. Hier steht Arikamedu, wo man römische Waren fand.
+93.2 10.4
+98.2 8.3 Golden Chersonese~Goldene Chersones||So the Greeks called the Malay Peninsula. The coast then runs south, says the report.|So nannten die Griechen die Malaiische Halbinsel. Nach dem Bericht verläuft die Küste danach südwärts.
+100.6 3
+103.6 1.15
+104.6 1.6
+104.9 8.2
+105.15 10.05 Cattigara · Oc Eo?~Kattigara · Oc Eo?||Twenty days to the town of Zabae and some days more bring him to the port of Cattigara. Its place is unknown. Many think of Oc Eo in the Mekong delta, where Roman medallions were found.|Zwanzig Tage bis zur Stadt Zabai und noch einige Tage bringen ihn zum Hafen Kattigara. Seine Lage ist unbekannt. Viele denken an Oc Eo im Mekongdelta, wo römische Medaillons gefunden wurden.
+
+roman-arrian|131|c. 131|sea|Arrian|Along the eastern Black Sea for Hadrian|Für Hadrian an der Ostküste des Schwarzen Meers|https://topostext.org/work/203
+39.73 41.01 Trapezus||The new governor of Cappadocia looks down to the sea where Xenophon once stood. He finds the statue of Hadrian a poor likeness and asks for a better one.|Der neue Statthalter von Kappadokien blickt auf das Meer, wo einst Xenophon stand. Die Statue Hadrians findet er unähnlich und bittet um eine bessere.
+40.07 40.96 Hyssus~Hyssos||He makes the garrison drill. At sea a sudden storm fills the ship with water.|Er lässt die Besatzung exerzieren. Auf See füllt ein plötzlicher Sturm das Schiff mit Wasser.
+40.88 41.2 Athenae~Athenai||The storm lasts two days. One warship is wrecked, but everyone is saved.|Der Sturm dauert zwei Tage. Ein Kriegsschiff zerschellt, doch alle werden gerettet.
+41.54 41.58 Apsarus~Apsaros||He pays five cohorts and inspects weapons, walls and the sick.|Er zahlt fünf Kohorten ihren Sold und prüft Waffen, Mauern und Kranke.
+41.6 42.15 Phasis||He sees an anchor said to be from the Argo and does not believe it. He has a ditch dug to protect the harbour.|Man zeigt ihm einen Anker, der von der Argo stammen soll. Er glaubt es nicht. Zum Schutz des Hafens lässt er einen Graben ziehen.
+41 42.97 Sebastopolis · Sukhumi~Sebastopolis · Suchumi||The last Roman fort on this coast. From here he can see the Caucasus. His report to Hadrian has survived.|Das letzte römische Kastell an dieser Küste. Von hier sieht er den Kaukasus. Sein Bericht an Hadrian ist erhalten.
+
+roman-china|166|166|sea|Envoys of “Andun”|A Roman embassy to the Chinese court|Eine römische Gesandtschaft am chinesischen Hof|https://depts.washington.edu/silkroad/texts/hhshu/hou_han_shu.html
+35.48 23.91 Berenice~Berenike||Only Chinese sources tell of this journey. The way from the Roman Empire is a reconstruction along the sea route of the merchants.|Nur chinesische Quellen erzählen von dieser Reise. Der Weg vom Römischen Reich ist entlang der Seeroute der Kaufleute rekonstruiert.
+43.33 12.6
+51.8 13
+76.15 10.15 Muziris||Roman merchants had sailed to southern India for generations.|Römische Kaufleute fuhren seit Generationen nach Südindien.
+80.3 5.6
+94.5 6.3
+98 6.5
+100.6 3
+103.6 1.15
+104.6 1.6
+105.2 8.2
+109.6 12
+107.3 16.85 Rinan||The envoys arrive in the south of the Han Empire, today’s central Vietnam, with ivory, rhinoceros horn and tortoiseshell.|Die Gesandten erreichen den Süden des Han-Reichs im heutigen Mittelvietnam, mit Elfenbein, Rhinozeroshorn und Schildpatt.
+105.97 21.05
+110.3 25.3
+112.6 28.2
+112.2 30.35
+112.62 34.73 Luoyang|166|They say that Andun, king of Da Qin, has sent them. That is probably Marcus Aurelius. The court finds the gifts ordinary. They may have been merchants who called themselves envoys.|Sie sagen, Andun, der König von Da Qin, habe sie geschickt. Das ist wahrscheinlich Mark Aurel. Der Hof findet die Geschenke gewöhnlich. Vielleicht waren es Kaufleute, die sich als Gesandte ausgaben.
+
+roman-theophilus|356|c. 356|sea|Theophilus the Indian|Constantius II sends a bishop to Himyar and Aksum|Constantius II. schickt einen Bischof nach Himjar und Aksum|https://facultystaff.richmond.edu/~wstevens/history331texts/constanmissio.html
+32.55 29.97 Clysma~Klysma||The emperor sends envoys with 200 Cappadocian horses. Theophilus had come to Rome as a hostage from an island in the Indian Ocean when he was young. Year and port are uncertain.|Der Kaiser schickt Gesandte mit 200 Pferden aus Kappadokien. Theophilos war jung als Geisel von einer Insel im Indischen Ozean zu den Römern gekommen. Jahr und Hafen sind unsicher.
+43.2 13.35
+44.403 14.214 Zafar||The king of Himyar is won over and pays for three churches himself. One is built in this capital.|Der König von Himjar lässt sich gewinnen und bezahlt selbst drei Kirchen. Eine entsteht hier in der Hauptstadt.
+45 12.85 Aden||The second church stands in the port where the Roman merchants land.|Die zweite Kirche steht im Hafen, in dem die römischen Kaufleute anlegen.
+56.75 24.4 Persian market~Persischer Markt||The third church is built at the mouth of the Persian Gulf. The place is unknown. Sohar is marked here.|Die dritte Kirche entsteht am Ausgang des Persischen Golfs. Der Ort ist unbekannt. Hier ist Sohar markiert.
+54 12.75 Home island · Socotra?~Heimatinsel · Sokotra?||Theophilus visits his home, the island of Diva. Socotra and the Maldives are among the proposals.|Theophilos besucht seine Heimat, die Insel Diva. Zu den Vorschlägen gehören Sokotra und die Malediven.
+43.33 12.6
+39.68 15.27
+38.72 14.13 Aksum||On the way back he visits the Aksumites and then returns to the empire. In a letter of about the same time Constantius tries to win the kings of Aksum for his side in the church dispute.|Auf dem Rückweg besucht er die Aksumiten und kehrt dann ins Reich zurück. In einem Brief aus derselben Zeit will Constantius die Könige von Aksum im Kirchenstreit auf seine Seite ziehen.
