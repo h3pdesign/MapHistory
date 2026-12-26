@@ -191,7 +191,7 @@ struct LineageTV: View {
                     SearchField(prompt:tr("Search a name or year","Name oder Jahr suchen"),text:$book.yearSearch).frame(width:460)
                     Choice(title:tr("Family","Familie"),value:$book.family,options:[("",tr("All families","Alle Familien"))]+consuls.families.map { ($0.name,"\($0.name) (\($0.keys.count))") }).frame(width:480)
                 }
-            }.focusSection()
+            }.frame(maxWidth:.infinity,alignment:.leading).focusSection()
             switch book.view {
             case "tree": LineageTrees(book:book,tr:tr,focused:$focused)
             case "consuls": ConsulYears(book:book,tr:tr,focused:$focused)

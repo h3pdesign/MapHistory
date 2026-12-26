@@ -33,16 +33,19 @@ function about(names,{seen,area}){
   const text=german=>area?['Built-up area','Bebaute Fläche'][german]+` · ${area.toLocaleString(german?'de':'en')} km²`:['Extent of the city, from its plan','Ausdehnung der Stadt nach ihrem Stadtplan'][german]
   return {names,dates:[0,1].map(german=>['around ','um '][german]+era(seen,german)),text:[text(0),text(1)],colour:ink.edge,theme}
 }
+function drawn(stage,rings,unit){
+  const shapes=rings.map(ring=>shape(ring,unit))
+  const span=axis=>{let low=Infinity,high=-Infinity;for(const {points} of shapes)for(let i=axis;i<points.length;i+=2){low=Math.min(low,points[i]);high=Math.max(high,points[i])}return high-low}
+  return Object.assign(stage,{rings:shapes,wide:shapes.length?Math.max(span(0)*Math.cos(stage.lat*Math.PI/180),span(1)):0})
+}
 export function unpack({unit,cities}){
   return cities.map(([en,de,,lat,cell,stages])=>({
     cell,whole:whole.has(en),
-    stages:stages.map(([from,to,seen,area,rings])=>{
-      const shapes=rings.map(ring=>shape(ring,unit))
-      const span=axis=>{let low=Infinity,high=-Infinity;for(const {points} of shapes)for(let i=axis;i<points.length;i+=2){low=Math.min(low,points[i]);high=Math.max(high,points[i])}return high-low}
-      return {from,to,plan:!area,rings:shapes,wide:Math.max(span(0)*Math.cos(lat*Math.PI/180),span(1)),about:about([en,de],{seen,area})}
-    })
+    stages:stages.map(([from,to,seen,area,rings])=>drawn({from,to,lat,plan:!area,about:about([en,de],{seen,area})},rings,unit))
   }))
 }
+// The measured outlines before the last one come in a file of their own. Until then those stages have no rings.
+export function addPast(cities,{unit,cities:past}){for(const [number,stage,rings] of past)drawn(cities[number].stages[stage],rings,unit)}
 
 export function cityOutlines(draw){
   let cities=null
@@ -57,6 +60,7 @@ export function cityOutlines(draw){
     if(year===null||size>OPEN[1])return
     fetch('map',data=>{cities=unpack(data)})
     if(!cities)return
+    if(year>=1972&&year<2020)fetch('past',data=>addPast(cities,data))
     const {seen,ring}=begin(ctx,view),solid=strength(view.alpha)
     ctx.save()
     ctx.lineJoin='round'

@@ -11,25 +11,32 @@ CC BY 4.0) of Overture Maps release 2026-12-16.0 around each city, about 1.2 GB,
             whose centre lies within the outline of an earlier one is part of that one.
 A measured outline is kept in SOURCES/measured.pkl. Delete it after a change of the rules or of the list.
 
-The older outlines come from the plans in public/plans: the ground (kind g) of each stage before 1950. Stages that the border of the
+The outlines of 1972 to 2010 are the part of today's outline that lies within the boundaries of that year in the global urban
+settlement boundary vector (GUSV, Li and others, https://doi.org/10.5281/zenodo.14523232, CC BY 4.0), about 1.3 GB, kept in
+SOURCES/past.pkl. A city never shrinks: each outline lies within the next. Two that hardly differ become one. Where the boundaries of
+a year miss a city, or leave less than a tenth of the next outline, it has none for that year and those before, but from 1990 on every city has one.
+
+Still older outlines come from the plans in public/plans: the ground (kind g) of each stage before 1950. Stages that the border of the
 plan cuts off are left out. Where a plan holds the wide country around a city (`wide` in src/plans.js), villages and parks smaller than
 a tenth of the city or more than 3 km away are left out. So run this again after a change of the ground in the plan of one of these cities.
 
-public/outlines/map.json          all cities, in steps of about 350 metres
+public/outlines/map.json          all cities, in steps of about 350 metres, without the rings of 1972 to 2010
+public/outlines/past.json         those rings, in steps of about 450 metres
 public/outlines/LON_LAT.json      ten by ten degrees, in steps of about 60 metres
   unit    steps per degree
   cities  map.json: [English, German, longitude, latitude, file with the finer outline, stages], a stage being
-          [first year, last year, year of the outline, square kilometres or 0 where it comes from a plan, rings]
+          [first year, last year or 9999, year of the outline, square kilometres or 0 where it comes from a plan, rings]
+          past.json: [number of the city in map.json, number of the stage, rings]
           LON_LAT.json: [number of the city in map.json, rings of each stage]
-Needs numpy, scipy, scikit-image, rasterio, pyarrow and Shapely.
+Needs numpy, scipy, scikit-image, rasterio, pyarrow, pyogrio and Shapely.
 """
-import json,os,pickle,re,sys,time
+import json,os,pickle,re,sys,time,urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from multiprocessing import Pool
 from pathlib import Path
 import numpy as np
 import pyarrow as pa,pyarrow.compute as pc,pyarrow.fs as fs,pyarrow.parquet as pq
-import shapely
+import pyogrio,shapely
 from rasterio.features import rasterize
 from rasterio.transform import from_origin
 from scipy import ndimage as nd
@@ -43,9 +50,10 @@ RELEASE='overturemaps-us-west-2/release/2026-12-16.0/theme=base/type=land_cover/
 HALF=.75            # degrees of latitude from a city to the edge of what is fetched
 CELL=.1/111.195     # 100 metres
 REACH=600           # cells
-SEEN,SINCE,END=2020,1990,9999
+SEEN,END=2020,9999
+PAST=(1972,1985,1990,2000,2010)  # GUSV has 1972, 1978 and every year from 1985 to 2021
 LEAST=35            # square kilometres of the smallest city
-FAR,NEAR=(1000,.0032),(4000,.0006)
+FAR,OLD,NEAR=(1000,.0032),(1000,.004),(4000,.0006)
 
 def listed():
     for line in (root/'data/million-cities.txt').read_text().splitlines():
@@ -146,7 +154,31 @@ def joined(rings):
         area=area.difference(p) if area.contains(p.representative_point()) else area.union(p)
     return area
 parts=lambda area:[p for p in getattr(area,'geoms',[area]) if p.geom_type=='Polygon' and not p.is_empty]
-def ground(id):
+def bygone(job):
+    """The boundaries of a year within the outline of each city."""
+    folder,year,areas=job
+    path=folder/f'GUSV{year}.zip'
+    if not path.exists():
+        part=path.with_suffix('.part')
+        urllib.request.urlretrieve(f'https://zenodo.org/api/records/14523232/files/GUSV{year}.zip/content',part)
+        part.rename(path)
+    shapes=shapely.from_wkb(pyogrio.raw.read(f'/vsizip/{path}/GUSV{year}.shp',columns=[])[2]);tree=shapely.STRtree(shapes)
+    return {name:unary_union([shapely.make_valid(shapes[i]).intersection(area) for i in tree.query(area.envelope)]).simplify(.0006).buffer(0) for name,area in areas.items()}
+def older(c,area,past):
+    """The stages of 1972 to 2010 within the outline of today as [first year, year of the outline, area], the latest first."""
+    k=np.cos(np.radians(c['lat']))*111.195**2;at=Point(c['lon'],c['lat'])
+    found=[[SEEN,SEEN,area]]
+    for year in reversed(PAST):
+        later=found[-1][2]
+        now=past[year][c['en']].buffer(.003,2).buffer(-.003,2).intersection(later)
+        whole=max((p.area for p in parts(now)),default=0)
+        now=unary_union([Polygon(p.exterior,[h for h in p.interiors if Polygon(h).area*k>10]) for p in parts(now) if p.area>.08*whole]).intersection(later)
+        if now.area*k<5 or now.area<.1*later.area or now.distance(at)>.06:break
+        if now.area>.93*later.area:found[-1][0]=year
+        else:found.append([year,year,now])
+    found[-1][0]=min(found[-1][0],1990)
+    return found
+def ground(id,since):
     """The stages of a plan before 1950 as [first year, last year, area]. A year in which its border cuts the ground has none."""
     data=json.load(open(root/f'public/plans/{id}.json'));unit=data.get('unit',1e6)
     row=re.search(r"\{id:'"+id+r"'.*?\bbox:\[(.*?)\],span:\[.*?,(.*?)\]",(root/'src/plans.js').read_text())
@@ -171,7 +203,7 @@ def ground(id):
     for before,stage in zip(found,found[1:]):
         if before[1]-before[0]<1 and stage[0]-before[1]<=2:stage[0]=before[0];before[2]=None
     # The last outline stays until the measured one follows, unless the plan ends earlier.
-    if found and end>=1950:found[-1][1]=SINCE-1
+    if found and end>=1950:found[-1][1]=since-1
     def town(area):
         parts=getattr(area,'geoms',[area]);main=max(parts,key=lambda p:p.area);least=main.area/10
         return unary_union([Polygon(p.exterior,[r for r in p.interiors if Polygon(r).area>=least]) for p in parts if p.area>=least and p.distance(main)<.03])
@@ -198,7 +230,13 @@ if __name__=='__main__':
         near=lambda c:[f[0] for f in files if hit(f[1:],box(c))]
         with Pool() as pool:measured=dict(zip([c['en'] for c in cities],pool.imap(measure,[(c,near(c)) for c in cities])))
         pickle.dump(measured,open(store,'wb'))
-    taken,overview,cells=[],[],{}
+    store=folder/'past.pkl'
+    if store.exists():past=pickle.load(open(store,'rb'))
+    else:
+        areas={name:joined(rings).simplify(NEAR[1]/2).buffer(0) for name,rings in measured.items() if rings}
+        with Pool(min(4,os.cpu_count())) as pool:past=dict(zip(PAST,pool.map(bygone,[(folder,year,areas) for year in PAST],1)))
+        pickle.dump(past,open(store,'wb'))
+    taken,overview,bygones,cells=[],[],[],{}
     for c in cities:
         # Within the plan of an earlier city, or no larger town: left out, with a word.
         at=Point(c['lon'],c['lat']);k=np.cos(np.radians(c['lat']))*111.195**2
@@ -211,16 +249,20 @@ if __name__=='__main__':
         area=unary_union([p for p in parts(area) if p.area>.04*whole and (c['parts'] or p.area==whole)])
         if area.area*k<LEAST:print('too small:',c['en'],round(area.area*k));continue
         taken.append(area)
-        stages=sorted([s for id in c['plans'] for s in ground(id)],key=lambda s:s[0])
+        measures=older(c,area,past)[::-1];since=measures[0][0]
+        stages=sorted([s for id in c['plans'] for s in ground(id,since)],key=lambda s:s[0])
         rows=[[first,last,first,0,g] for first,last,g in stages]
-        rows.append([SINCE,END,SEEN,round(area.area*k),area])
+        rows+=[[first,after-1 if after<END else END,seen,round(g.area*k),g] for (first,seen,g),after in zip(measures,[m[0] for m in measures[1:]]+[END])]
         name=f"{int(c['lon']//10*10)}_{int(c['lat']//10*10)}"
         cells.setdefault(name,[]).append([len(overview),[rings(r[4],*NEAR) for r in rows]])
         # An old town is small, so its outline needs smaller steps.
-        overview.append([c['en'],c['de'],round(c['lon'],3),round(c['lat'],3),name,[[*r[:4],rings(r[4],FAR[0],min(FAR[1],max(.0008,r[4].area**.5/40)))] for r in rows]])
+        between=lambda r:r[3] and r[2]<SEEN
+        bygones+=[[len(overview),i,rings(r[4],*OLD)] for i,r in enumerate(rows) if between(r)]
+        overview.append([c['en'],c['de'],round(c['lon'],3),round(c['lat'],3),name,[[*r[:4],[] if between(r) else rings(r[4],FAR[0],min(FAR[1],max(.0008,r[4].area**.5/40)))] for r in rows]])
     out=root/'public/outlines';out.mkdir(exist_ok=True)
     for old in out.glob('*.json'):old.unlink()
     save=lambda name,data:(out/f'{name}.json').write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n')
     save('map',dict(unit=FAR[0],cities=overview))
+    save('past',dict(unit=OLD[0],cities=bygones))
     for name,found in cells.items():save(name,dict(unit=NEAR[0],cities=found))
     print(len(overview),'cities',sum(f.stat().st_size for f in out.glob('*.json'))//1024,'KB')
