@@ -112,7 +112,7 @@ CTS 0 8 5 1000 300 160; 6.4 1050 370 165; 7.3 1074 490 175; 7.7 1080 514 170; 8 
 for(const code of (swedes+' '+danes).split(' ')){const [t,x,y,h]=paths[code].at(-1),[dx,dy]=swedes.includes(code)?[55,32]:[45,25];if(t<8)paths[code].push([8,x+dx,y+dy,h])}
 
 export default seaBattle({
-  old:true,paths,gone:{MER:7.6,KAL:7.6,HIE:7.6},since:{CTS:6},
+  paths,gone:{MER:7.6,KAL:7.6,HIE:7.6},since:{CTS:6},
   id:'kogebay',title:['Battle of Køge Bay, 1677','Seeschlacht in der Køgebucht 1677'],colours:['#a81f2d','#2459a8'],
   commands:['Niels Juel','Horn'],
   plan:{height:1000,drawn:true},

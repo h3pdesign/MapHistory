@@ -70,7 +70,7 @@ SCE 2.2 5.9 2.6 590 760 250; 3 520 780 270; 3.6 410 740 320; 4.1 345 655 5; 4.6 
 KAT 3.5 6 3.6 490 714 285; 4 474 694 292; 4.3 463 679 298; 4.45 434 652 317; 4.6 410 620 331; 4.9 380 545 0; 5.3 400 440 25; 5.7 425 370 50; 6 400 385 225`)
 
 export default seaBattle({
-  old:true,paths,
+  paths,
   id:'kolbergerheide',title:['Battle of Kolberger Heide','Seeschlacht auf der Kolberger Heide'],colours:['#a81f2d','#2459a8'],
   commands:['Christian IV','Fleming'],
   plan:{height:900,drawn:true},

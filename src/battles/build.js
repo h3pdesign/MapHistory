@@ -60,7 +60,7 @@ const paint={hulk:'yellow1',wreck:'black',bare:'yellow1'}
 // paths gives the ways of all ships by code, types the kind shown on the map for classes of steel ships, gone the phase in which a ship has sunk, since the phase in which she arrives, stands the ships whose halves stay upright.
 // old gives all ships the shape of the 17th century.
 // up is the compass bearing that points to the top of the plan. course completes the path of a ship where the plan gives none.
-export function seaBattle({id,title,plan,phases,armies,ships,course,up=0,fates,rigs={},grapples,guns,old,fire={},blast={},sinking={},gone={},since={},stands=[],paths,types,strengthNote,fights,places,sea,totals,notes,...rest}){
+export function seaBattle({id,title,plan,phases,armies,ships,course,up=0,fates,rigs={},grapples,guns,fire={},blast={},sinking={},gone={},since={},stands=[],paths,types,strengthNote,fights,places,sea,totals,notes,...rest}){
   const de={},records={},sectors={},codes={},end=phases.length-1
   const text=pair=>{
     if(!Array.isArray(pair))return pair
@@ -87,7 +87,7 @@ export function seaBattle({id,title,plan,phases,armies,ships,course,up=0,fates,r
     const mast={}
     for(const m of masts?masts.split(' '):[]){const [,part,at]=m.match(/^([bfmz]t?)([\d.]+)$/);mast[part]=+at}
     list.push({code,kind,look:paint[look]||look,army:+army,name,label,hulk:look==='hulk'||look==='wreck',wreck:look==='wreck',bare:look==='bare',flag:leader.match(/(?:Vice-|Rear-)?Admiral/g)?.at(-1),masts:mast,struck:struck?+struck:undefined,
-      fire:fire[code],blast:blast[code],sinking:sinking[code],...stands.includes(code)&&{stands:true},...old&&{old:true},...code in since&&{since:since[code]}})
+      fire:fire[code],blast:blast[code],sinking:sinking[code],...stands.includes(code)&&{stands:true},...code in since&&{since:since[code]}})
     return codes[code]=[+army,type,name,path,undefined,blast[code]??until??end]
   })
   const clashes=fights.map(([from,to,x,y,name,sides])=>{

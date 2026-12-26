@@ -41,6 +41,8 @@ struct Battle: Decodable {
         let track:[Double]?
         let struck,since,weight:Double?
         let label,fate:[String]?
+        /// The model that stands for a battery in 3D.
+        let gun:String?
         func course(_ t:Double)->(at:CGPoint,heading:Double)? {
             guard let track,t>=(since ?? 0),t<=until else {return nil}
             let n=track.count/3,k=t*Double(Sea.steps),i=min(n-1,Int(k)),j=min(n-1,i+1),u=min(1,k-Double(i))
@@ -167,6 +169,14 @@ final class BattleModel {
         SeaSound.shared.show(sailing)
         camera.open(aspect:1200/battle.height,gain:battle.gain,raised:raised && battle.sea==nil)
         gain=battle.gain
+        #if DEBUG
+        // A moment and a closer view for a look from the command line.
+        progress=min(end,UserDefaults.standard.double(forKey:"moment"))
+        if UserDefaults.standard.object(forKey:"closer") != nil {
+            let at=(UserDefaults.standard.string(forKey:"at") ?? "").split(separator:",").compactMap { Double($0) }
+            camera.fly(0.1) { if at.count==2 {$0.center=CGPoint(x:at[0]/1200,y:at[1]/battle.height)};$0.zoom=UserDefaults.standard.double(forKey:"closer") }
+        }
+        #endif
         Music.shared.set(Music.Scene(area:battle.sea==nil ? "w":"n",from:info.year,to:info.year,first:battle.music ? "grenadiers":nil,
                                      sides:battle.sea==nil ? nil:info.sides[0]))
     }
@@ -397,19 +407,19 @@ private struct Battlefield: View {
                     if crosshair {drawCrosshair(&ctx,size)}
                 }.accessibilityHidden(true)
             }else if let battle=model.battle,let dem=model.dem {
-                let view=model.camera.view
+                let view=model.camera.view,guns=model.original ? [:]:battle.guns(model.time,view)
                 TerrainModel(image:image,dem:dem,camera:view,layers:TerrainLayers(
-                    shade:view.pitch>0,contours:model.contours ? max(1,niceStep(dem.grid.max-dem.grid.min,12)):0,coastal:false,paper:model.original ? .plain:battle.campaign ? .battle:.plate,tone:colours))
+                    shade:view.pitch>0,contours:model.contours ? max(1,niceStep(dem.grid.max-dem.grid.min,12)):0,coastal:false,paper:model.original ? .plain:battle.campaign ? .battle:.plate,tone:colours),guns:guns.sorted { $0.key<$1.key }.map(\.value))
                 Canvas { ctx,size in
                     func point(_ x:Double,_ y:Double)->CGPoint {view.project(x/1200,y/battle.height,in:size,on:dem)}
-                    if !model.original {draw(&ctx,size,battle,point)}
+                    if !model.original {draw(&ctx,size,battle,guns,point)}
                     if crosshair {drawCrosshair(&ctx,size)}
                 }.accessibilityHidden(true)
             }
             if image==nil,!model.sailing {ProgressView()}
         }
     }
-    private func draw(_ ctx:inout GraphicsContext,_ size:CGSize,_ battle:Battle,_ point:(Double,Double)->CGPoint) {
+    private func draw(_ ctx:inout GraphicsContext,_ size:CGSize,_ battle:Battle,_ guns:[Int:GunMark],_ point:(Double,Double)->CGPoint) {
         let t=model.time,colors=battle.armies.map { Color(hex:$0.color) }
         if let sea=battle.sea {
             var paper=Path()
@@ -455,8 +465,16 @@ private struct Battlefield: View {
                 ctx.stroke(swords,with:.color(Color(hex:"#8f1d00")),style:StrokeStyle(lineWidth:3.5,lineCap:.round))
             }
         }
-        let signs=battle.sea==nil ? badges(ctx,battle,t,point):[:]
-        var taken=signs.values.map { $0.box.insetBy(dx:-4,dy:-3) }
+        // The room of each gun, and the place of its sign above it.
+        var stands:[CGRect]=[],lifted:[Int:CGPoint]=[:]
+        for (i,gun) in guns {
+            guard let raw=battle.troops[i].position(t) else {continue}
+            let at=point(raw.x,raw.y),l=gun.length
+            stands.append(CGRect(x:at.x-l*0.52,y:at.y-l*0.5,width:l*1.04,height:l*0.84))
+            lifted[i]=CGPoint(x:at.x,y:at.y-l*0.5-Self.badge.height/2-2)
+        }
+        let signs=battle.sea==nil ? badges(ctx,battle,t,stands,lifted,point):[:]
+        var taken=signs.values.map { $0.box.insetBy(dx:-4,dy:-3) }+stands
         for (i,place) in battle.places.enumerated() {
             let p=point(place.x,place.y)
             let label=ctx.resolve(Text(tr(place.name)).font(.system(size:19,weight:.semibold)).foregroundStyle(Color.ink)),s=label.measure(in:size)
@@ -478,7 +496,7 @@ private struct Battlefield: View {
             ctx.draw(label,at:CGPoint(x:box.midX,y:box.midY))
         }
         if battle.campaign {directions(&ctx,t,colors,point)}
-        if battle.sea != nil {ships(&ctx,size,battle,t,colors,point)} else {units(&ctx,battle,t,colors,signs,point)}
+        if battle.sea != nil {ships(&ctx,size,battle,t,colors,point)} else {units(&ctx,battle,t,colors,signs,lifted,point)}
     }
     private static let bows:[String:(Double,Double)]=["Three-decker":(11,3.2),"Two-decker":(9.6,2.8),"Frigate or brig":(7.4,2.1),"Gunboat or boat":(4.6,1.5),"Hulk or battery":(7.6,2.7),"Fort":(7,5),"Battleship":(12,2.7),"Battlecruiser":(13,2.4),"Aircraft carrier":(13,2.6),"Cruiser":(9,1.5),"Destroyer or torpedo boat":(6,0.95),"Ironclad":(9,2.6),"Steamer":(7,1.8),
         "Trireme":(6.6,1.1),"Great galley":(8,1.7),"Light galley":(5.4,1),"Galley":(7.4,1.1),"Flagship galley":(8.8,1.5),"Galleass":(9.2,2.2),"Galleon":(9,2.7),"Merchant ship":(7,2.4),"Light vessel":(5,1.6),"Panokseon":(6.8,2.4),"Atakebune":(7,2.2),"Sekibune":(5.6,1.4)]
@@ -603,12 +621,12 @@ private struct Battlefield: View {
     private static let nudges=around(3,6,18,9),near=around(2,4,32,16).filter { hypot($0.dx,$0.dy)<68 }
     /// In 3D every unit has a small mark at its place. It grows to the full sign where that covers no other unit, the
     /// strongest units first, so zooming in names more and more of them. As placeSigns() in src/waterloo.js.
-    private func crowd(_ battle:Battle,_ t:Double,_ at:[Int:CGPoint],_ wide:[Int:Double])->[Int:Sign] {
+    private func crowd(_ battle:Battle,_ t:Double,_ at:[Int:CGPoint],_ wide:[Int:Double],_ stands:[CGRect])->[Int:Sign] {
         var signs:[Int:Sign]=[:]
         func box(_ i:Int,_ by:CGVector,_ size:CGSize)->CGRect {CGRect(x:at[i]!.x+by.dx-size.width/2,y:at[i]!.y+by.dy-size.height/2,width:size.width,height:size.height)}
         func hit(_ box:CGRect,_ gap:Double,_ own:Int)->Bool {
             let more=box.insetBy(dx:-gap,dy:-gap)
-            return signs.contains { $0.key != own && $0.value.box.intersects(more) }
+            return stands.contains { $0.intersects(more) } || signs.contains { $0.key != own && $0.value.box.intersects(more) }
         }
         let order=at.keys.sorted()
         for i in order {
@@ -632,7 +650,7 @@ private struct Battlefield: View {
         return signs
     }
     /// Where the signs of the units stand.
-    private func badges(_ ctx:GraphicsContext,_ battle:Battle,_ t:Double,_ point:(Double,Double)->CGPoint)->[Int:Sign] {
+    private func badges(_ ctx:GraphicsContext,_ battle:Battle,_ t:Double,_ stands:[CGRect],_ lifted:[Int:CGPoint],_ point:(Double,Double)->CGPoint)->[Int:Sign] {
         var boxes:[CGRect]=[],placed:[Int:Sign]=[:],spread:[Int:CGPoint]=[:],wide:[Int:Double]=[:]
         let flags=model.markers == .activity
         for (i,unit) in battle.troops.enumerated() {
@@ -640,7 +658,7 @@ private struct Battlefield: View {
             let at=point(raw.x,raw.y),label=ctx.resolve(Text(caption(unit)).font(.system(size:18,weight:.bold)))
             let glyph=flags && (unit.type != "Infantry" || unit.inSquare(t))
             let w=max(Self.badge.width,label.measure(in:CGSize(width:400,height:50)).width+(glyph ? 42:20)),h=Self.badge.height
-            if model.camera.raised {spread[i]=at;wide[i]=w;continue}
+            if model.camera.raised {spread[i]=lifted[i] ?? at;wide[i]=w;continue}
             // Keep the unit anchored. Move only overlapping badges and draw a leader back to the position.
             var box=CGRect(x:at.x-w/2,y:at.y-h/2,width:w,height:h)
             search: for n in 0..<battle.troops.count*2 {
@@ -652,15 +670,15 @@ private struct Battlefield: View {
             }
             boxes.append(box);placed[i]=Sign(box:box)
         }
-        return model.camera.raised ? crowd(battle,t,spread,wide):placed
+        return model.camera.raised ? crowd(battle,t,spread,wide,stands):placed
     }
-    private func units(_ ctx:inout GraphicsContext,_ battle:Battle,_ t:Double,_ colors:[Color],_ signs:[Int:Sign],_ point:(Double,Double)->CGPoint) {
+    private func units(_ ctx:inout GraphicsContext,_ battle:Battle,_ t:Double,_ colors:[Color],_ signs:[Int:Sign],_ lifted:[Int:CGPoint],_ point:(Double,Double)->CGPoint) {
         let flags=model.markers == .activity
         // The lines back to the positions go below all signs.
         for (i,sign) in signs.sorted(by:{ $0.key<$1.key }) {
             let box=sign.box
             guard let raw=battle.troops[i].position(t) else {continue}
-            let at=point(raw.x,raw.y),color=colors[battle.troops[i].army]
+            let at=lifted[i] ?? point(raw.x,raw.y),color=colors[battle.troops[i].army]
             if box.midX != at.x || box.midY != at.y {
                 var line=Path()
                 line.move(to:at);line.addLine(to:CGPoint(x:box.midX,y:box.midY))

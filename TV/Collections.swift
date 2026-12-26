@@ -274,9 +274,10 @@ struct Section: Identifiable {
     private static var aviation:Section {
         let data=AviationData.shared
         return Section(id:"aviation",title:["Early aviation","Frühe Luftfahrt"],
-                text:["From the first gliding flights to armchairs over the ocean in 1939: 31 aircraft as models to turn, 35 makers and airlines, and their lines on the map.","Von den ersten Gleitflügen bis zum Lehnsessel über dem Ozean 1939: 31 Flugzeuge als Modelle zum Drehen, 35 Hersteller und Fluglinien und ihre Linien auf der Karte."],
+                text:["From the first gliding flights to armchairs over the ocean in 1939: 36 aircraft as models to turn, pioneers such as Lindbergh and Amelia Earhart, 35 makers and airlines, and their flights on the map.","Von den ersten Gleitflügen bis zum Lehnsessel über dem Ozean 1939: 36 Flugzeuge als Modelle zum Drehen, Pioniere wie Lindbergh und Amelia Earhart, 35 Hersteller und Fluglinien und ihre Flüge auf der Karte."],
                 route:.aviation(.init()),entries:[
                     Entry(title:["On the map","Auf der Karte"],route:.history(area:AviationData.area)),Entry(title:["All aircraft","Alle Flugzeuge"],route:.aviation(.init())),
+                    Entry(title:["Pioneers","Pioniere"],route:.aviation(.init(view:"pioneers"))),Entry(title:["Lindbergh","Lindbergh"],route:.aviation(.init(item:"lindbergh"))),
                     Entry(title:["Airlines","Fluglinien"],route:.aviation(.init(view:"airlines"))),Entry(title:["Makers","Hersteller"],route:.aviation(.init(view:"makers")))]
                     + (data?.start ?? []).map { Entry(title:$0.name,years:[String($0.year),String($0.year)],route:.aviation(.init(item:$0.id))) })
     }

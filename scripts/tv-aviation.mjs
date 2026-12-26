@@ -1,7 +1,7 @@
-// Early aviation for the TV app: the aircraft, makers and airlines of src/aviationData.js as src/aviationOverview.js puts them together
+// Early aviation for the TV app: the aircraft, pioneers, makers and airlines of src/aviationData.js as src/aviationOverview.js puts them together
 // for the website. TV/AviationTV.swift shows them, src/tv/stand.js builds the models.
 import {mkdir,readFile} from 'node:fs/promises'
-import {craft,craftBy,craftOf,craftPicture,firms} from '../src/aviationData.js'
+import {craft,craftBy,craftOf,craftPicture,firms,people} from '../src/aviationData.js'
 import {startAviation} from '../src/startAviation.js'
 
 const both=run=>[run(false),run(true)]
@@ -10,6 +10,9 @@ export async function packAviation({save,copy,out,known}){
   if(!table)throw Error('Groups of the aircraft not found as expected')
   const {kinds,sites}=JSON.parse(await readFile('public/aviation/map.json','utf8'))
   await mkdir(out+'/aviation/planes',{recursive:true})
+  const {pictures,licences}=JSON.parse(await readFile('public/expeditions/explorers.json','utf8'))
+  // As credit() of src/explorers.js writes it.
+  const credit=([,author,licence,en,de])=>both(german=>(german?'Bild: ':'Picture: ')+(german?de:en).replace(/\.$/,'')+'. '+(author?author+' · ':'')+(german&&{'Public domain':'Gemeinfrei','No restrictions':'Ohne Einschränkung'}[licences[licence][0]]||licences[licence][0])+' · Wikimedia Commons')
   for(const p of craft)await copy(craftPicture(p.id).slice(2))
   const event=(what,id)=>{
     if(!what)return undefined
@@ -34,8 +37,13 @@ export async function packAviation({save,copy,out,known}){
     firms:firms.map(f=>{
       const place=home(f)
       return {id:f.id,kind:f.kind,name:name(f),years:[f.years,f.jahre||f.years],land:f.land,home:f.home,text:f.text,event:event(f.event,f.id),craft:craftBy(f.id).map(p=>p.id),sources:sources(f),place:place&&[place[5],place[6]],span:span(f)}
+    }),
+    // The pioneers stand in the order of their great flights. Their picture is that of their journey.
+    people:people.map(p=>{
+      for(const id of p.craft)if(!craftOf(id))throw Error('Unknown aircraft of '+p.id+': '+id)
+      return {id:p.id,kind:p.kind,name:name(p),years:[p.year+'',p.year+''],lives:p.lives,land:p.land,text:p.text,event:event(p.event,p.id),trip:p.trip||undefined,picture:p.trip&&'portraits/'+p.trip+'.webp',credit:p.trip&&credit(pictures[p.trip]),craft:p.craft,sources:sources(p),span:[p.year,p.year]}
     })
   })
   for(const [id] of startAviation)if(!craftOf(id))throw Error('Unknown aircraft on the start page: '+id)
-  console.log(`Early aviation: ${craft.length} aircraft, ${firms.length} makers and airlines`)
+  console.log(`Early aviation: ${craft.length} aircraft, ${people.length} pioneers, ${firms.length} makers and airlines`)
 }

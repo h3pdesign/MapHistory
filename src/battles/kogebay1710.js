@@ -90,7 +90,7 @@ TRE 0 8 0 272 620 124; 8 272 621 124
 TRF 0 8 0 262 690 124; 8 262 691 124`)
 
 export default seaBattle({
-  old:true,paths,
+  paths,
   id:'kogebay1710',title:['Battle of Køge Bay, 1710','Seeschlacht in der Køgebucht 1710'],colours:['#a81f2d','#2459a8'],
   commands:['Gyldenløve','Wachtmeister'],
   plan:{height:1050,drawn:true},
