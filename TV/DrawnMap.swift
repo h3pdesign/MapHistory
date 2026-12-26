@@ -108,6 +108,12 @@ final class DrawnMap {
     func stand(_ order:String) async->StandParts? {
         await withCheckedContinuation { done in engine.stand(order) { done.resume(returning:$0) } }
     }
+    func moon(_ order:String) {engine.moon(order)}
+    func moonAct(_ order:String) {engine.moonAct(order)}
+    func moonRest() {engine.moonRest()}
+    func moonFrame(_ dx:Double,_ dy:Double,_ zoom:Double) async->MoonShot? {
+        await withCheckedContinuation { done in engine.moonFrame(dx,dy,zoom) { done.resume(returning:$0) } }
+    }
     func sheet(_ order:String) async->String? {
         await withCheckedContinuation { done in engine.sheet(order) { done.resume(returning:$0) } }
     }

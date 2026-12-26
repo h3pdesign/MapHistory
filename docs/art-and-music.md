@@ -8,20 +8,20 @@ The same works are events of History of the World. The theme **Culture and art**
 
 Under "At the easel" an artist paints one of the works, layer by layer, while the story, the pigments and a map stand beside it. `src/ateliers/index.js` lists these works by their id, and a file each holds chapters, layers and the studio. `src/atelier.js` shows the scene and `src/painting.js` paints: it works out how each layer looks from the finished picture and uncovers it with computed brush strokes. The link is `#art?paint=ID`.
 
-- The studio comes from pictures in the public domain and is changed for the scene, which the first chapter says.
+- The studio comes from historical pictures and is changed for the scene, which the first chapter says.
 - **Vermeer, Girl with a Pearl Earring.** The studio is that of his Art of Painting. Order of work, layers and pigments follow Vandivere, Wadum and Leonhardt, [The Girl in the Spotlight](https://doi.org/10.1186/s40494-020-0359-6), Heritage Science 8 (2020). Life and history of the picture: [Mauritshuis](https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring), [Essential Vermeer](https://www.essentialvermeer.com/chronology.html), Encyclopedia.com. The look of the green curtain is a guess.
 - The pictures are made by `scripts/ateliers/*.py`, the maps by `scripts/atelier_maps.py`.
 
 ### Add a painting
 
-1. Choose a picture of the painter at work in the public domain, best a self-portrait. No photographs of real people.
+1. Choose a picture of the painter at work in the public domain, best a self-portrait. No photographs of real people. If there is none, use the portrait of the Art section: `left` or `right` in `studios.json` adds a wall beside it, `stand` a wooden easel, `fade` blends the edge into the wall and `oval` fills the corners of an oval portrait.
 2. Describe the cutout, the arm and the canvas in `data/art/ateliers/studios.json` and the layers in `regions.json`, then run `scripts/ateliers/studio.py` and `parts.py`. They write `public/art/atelier/ID`, `src/ateliers/rooms.json` and `src/ateliers/outlines`.
-3. Write the chapters in `src/ateliers/NAME.js` with `story()` and add the work to `src/ateliers/index.js`, also to `easels` for the start page.
+3. Write the chapters in `src/ateliers/NAME.js` with `story()` and add the work to `src/ateliers/index.js`, also to `easels` for the start page. Then make its two covers there with `scripts/ateliers/covers.mjs` and look at them, some studios need a view of their own.
 4. `node --test src/atelier.test.js` finds missing layers, pictures and texts. Look at every chapter, above all at the arm.
 
 ### Studios and sources of the other paintings
 
-All studio pictures are in the public domain, from Wikimedia Commons, and changed. Nineteen painters have eight chapters each.
+The studio pictures come from Wikimedia Commons and are changed. All are in the public domain or CC0, except the photographs of the portraits of Watteau and Constable (CC BY-SA 4.0). Thirty-nine painters have eight chapters each.
 
 | Painter | Studio picture | Sources of the text, besides Encyclopedia.com |
 | --- | --- | --- |
@@ -44,6 +44,26 @@ All studio pictures are in the public domain, from Wikimedia Commons, and change
 | Courbet | The Painter's Studio, cropped | Fondation Napoléon |
 | Bonheur | Georges Achille-Fould, Rosa Bonheur in her studio, 1893 | Metropolitan Museum, National Gallery, Royal Collection Trust |
 | Ivanov | The Studio of Alexander Ivanov in Rome, 1830s | UCL Discovery (Davidson), Arthive, The Moscow Times |
+| van Eyck | Portrait of a Man, 1433, probably a self-portrait | National Gallery |
+| Botticelli | Himself in the Adoration of the Magi, c. 1475 | Finestre sull'Arte |
+| Dürer | Self-portrait, 1500 | Web Gallery of Art, Lutheran Reformation |
+| Holbein | Self-portrait, drawing | National Gallery |
+| Bruegel | The Painter and the Buyer, c. 1566, without the buyer | Kunsthistorisches Museum (bruegel2018.at) |
+| El Greco | Portrait of an Old Man, perhaps himself | The History of Art, Bangalore Review |
+| Caravaggio | Portrait drawing by Ottavio Leoni | National Gallery |
+| Rubens | Self-portrait, 1623 | Smarthistory |
+| Hals | Copy after a self-portrait | The History of Art, Studio International |
+| Ruysch | Portrait by Godfried Schalcken | National Museum of Women in the Arts, The Art Story |
+| Watteau | Pastel by Rosalba Carriera, 1721, Musei Civici Treviso, photograph CC BY-SA 4.0 | Metropolitan Museum, Rodama |
+| Stubbs | Self-portrait | National Gallery |
+| Wright of Derby | Self-portrait, c. 1765 | National Gallery |
+| David | Self-portrait, 1794 | Fondation Napoléon, University of Utah Pressbooks |
+| Turner | Self-portrait, c. 1799 | National Gallery |
+| Constable | Portrait by Daniel Gardner, 1796, photograph by Stephencdickson, CC BY-SA 4.0 | National Gallery |
+| Géricault | Portrait by Horace Vernet, c. 1822 | Paris Atlas |
+| Delacroix | Self-portrait, c. 1837 | The History of Art, Smithsonian Magazine |
+| Spitzweg | Self-portrait, c. 1842 | Bavarian State Painting Collections, Berliner Zeitung |
+| Millais | Self-portrait | Tate |
 
 - The order of work is a reconstruction. Pigments not proven for a painting are those usual at the time. The last chapter says so.
 - Some well-known details, such as quotations, come from general knowledge without a page that was read for them.

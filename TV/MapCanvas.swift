@@ -1,6 +1,7 @@
 import CoreGraphics
 import CoreText
 import Foundation
+import Metal
 
 // Draws what src/tv/canvas.js recorded. Keep the two in step.
 
@@ -107,6 +108,18 @@ final class MapCanvas {
     }
     func trim(_ id:Int,_ far:Double) {if let lines=surfaces[id]?.dots {fit.trim(lines,far:far)}}
     func image(_ id:Int)->CGImage? {surfaces[id]?.ctx.makeImage()}
+    /// Copies a canvas into a picture for Metal, which is made anew when its size does not fit.
+    func copy(_ id:Int,_ old:MTLTexture?,_ device:MTLDevice)->MTLTexture? {
+        guard let s=surfaces[id],let data=s.ctx.data else {return nil}
+        var made=old
+        if old?.width != s.width || old?.height != s.height {
+            let d=MTLTextureDescriptor.texture2DDescriptor(pixelFormat:.bgra8Unorm,width:s.width,height:s.height,mipmapped:false)
+            d.storageMode = .shared
+            made=device.makeTexture(descriptor:d)
+        }
+        made?.replace(region:MTLRegionMake2D(0,0,s.width,s.height),mipmapLevel:0,withBytes:data,bytesPerRow:s.ctx.bytesPerRow)
+        return made
+    }
     func add(_ outline:MapOutline,id:Int) {outlines[id]=outline}
     /// The map code no longer needs a shape. This can come from another thread.
     func forget(_ id:Int) {guarded.withLock {gone.append(id)}}

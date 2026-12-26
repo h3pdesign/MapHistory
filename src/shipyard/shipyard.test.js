@@ -1,0 +1,34 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {ink} from '../resolution/pen.js'
+import {drawnIn,everySheet} from './words.js'
+
+/** Allowed difference in percent between the drawing and the figures written on the plans. */
+const ships={victory:{deck:[186,.5],breadth:[50.5,1],plan:[50.5,1.5],hold:[21.5,2]}}
+for(const [id,sizes] of Object.entries(ships)){
+  const {ship,enlarged}=await import(`./${id}/ship.js`),plan=await import(`./${id}/plan.js`),texts=await import(`./${id}/texts.js`),every=everySheet(ship,enlarged)
+  test(`${id}: the drawings have the dimensions written on the plans`,()=>{
+    const got=plan.check()
+    for(const [k,[wanted,percent]] of Object.entries(sizes))assert.ok(Math.abs(got[k]-wanted)<=wanted*percent/100,`${k}: ${got[k]} instead of ${wanted}`)
+  })
+  test(`${id}: every part of every sheet can be explained, in two languages and with its source`,()=>{
+    for(const svg of every)assert.doesNotMatch(svg,/NaN|undefined/)
+    const drawn=drawnIn(every),parts=texts.partsOf(drawn,ship.cuts({}))
+    assert.deepEqual(drawn.filter(k=>!parts[k]),[],'parts without words')
+    for(const [k,{proof,name,text,from}] of Object.entries(parts)){
+      assert.ok(texts.proofs[proof],k)
+      assert.ok([...name,...text].every(Boolean)&&name.length===2&&text.length===2,k)
+      assert.ok(from.every(s=>texts.sources[s]),k)
+      if(proof!=='typical')assert.ok(from.length,k+' needs a source')
+    }
+    assert.deepEqual(Object.keys(texts.notes),Object.keys(texts.sheets))
+    assert.deepEqual(texts.unused?.(drawn)??[],[],'words without a part')
+  })
+  test(`${id}: the line drawing holds every part and no colour`,()=>{
+    for(const svg of [ship.side({}),ship.long({alt:true}),ship.cross(68,{}),ship.ends({}),enlarged()]){
+      const pen=ink(svg),count=s=>[...s.matchAll(/data-part=/g)].length
+      assert.equal(count(pen),count(svg))
+      assert.deepEqual([...new Set([...pen.matchAll(/(?:fill|stroke)="(#\w+)"/g)].map(m=>m[1]))].filter(c=>!['#111','#fff'].includes(c)),[])
+    }
+  })
+}
