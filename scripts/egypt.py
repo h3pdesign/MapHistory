@@ -234,15 +234,17 @@ nile+=[r['shape'] for r in water if r['subtype']=='reservoir' and r['shape'].wit
 nile=unary_union([p.buffer(3e-5) for r in nile for p in polygons(r) if p.area>1e-7])
 # Without quays, the mouths of canals and other modern spikes up to about 35 m wide.
 nile=unary_union([p.buffer(-1.6e-4).buffer(1.9e-4) for p in polygons(nile) if p.area>4e-6]).intersection(nile)
-# Barrages and bridges do not part it.
-for x,y in((32.557,25.317),(32.879,24.034)):nile=nile.union(nile.intersection(Point(x,y).buffer(.02)).buffer(.0022).buffer(-.0022))
+# Barrages and bridges do not part it, and islands stay.
+isles=unary_union([Polygon(i) for p in polygons(nile) for i in p.interiors])
+for x,y in((32.557,25.317),(32.879,24.034)):nile=nile.union(nile.intersection(Point(x,y).buffer(.006)).buffer(.0022).buffer(-.0022).difference(isles))
 nile=unary_union([p for p in polygons(nile) if p.area>3e-3])
-nile=unary_union([Polygon(p.exterior,[i for i in p.interiors if Polygon(i).area>2e-6]) for p in polygons(nile)])
+nile=unary_union([Polygon(p.exterior,[i for i in p.interiors if Polygon(i).area>4e-7]) for p in polygons(nile)])
 # Below Lake Nasser the old bed follows the line of OpenStreetMap. Its breadth of 600 m is an estimate.
 bed=[l for r in features('water') if r['class']=='river' and r['shape'].geom_type=='LineString' and r['shape'].length>3 and 31<r['shape'].bounds[0]<31.3 for l in [r['shape']]]
 if len(bed)!=1:sys.exit('the bed below Lake Nasser was not found')
-bed=LineString(smooth(list(bed[0].simplify(.002).coords))).buffer(.0029)
-nile=unary_union([nile,bed.difference(nile.buffer(.001)),bed]).buffer(.0006).buffer(-.0006)
+# At Faras it runs a little further east, or its temples on the west bank would stand in it.
+bed=LineString(smooth([(x+.0065*math.exp(-((y-22.2)/.03)**2),y) for x,y in bed[0].simplify(.002).coords])).buffer(.0029).intersection(box(W,S,E,24.0)).difference(isles)
+nile=unary_union([nile,bed.difference(nile.buffer(.001)),bed]).buffer(.0002).buffer(-.0002)
 lakes=unary_union([r['shape'] for r in water if r['class'] in('lake','lagoon') and r['shape'].area>1.5e-3 and not re.search('Toshka|Ra[iy]',r['name'])])
 
 # The flood plain: flat land at most a few metres above the river nearby.
@@ -324,7 +326,7 @@ def save(name,data):
     text=json.dumps(data,ensure_ascii=False,separators=(',',':'))
     (out/f'{name}.json').write_text(text);print(name,len(text)//1024,'KB')
 land={'map':{'flood':rings(flood,.0035,1000,3e-4),'river':rings(nile,.0012,2000,1.2e-5),'lakes':rings(lakes,.002,1000,1e-4)},
-      'detail':{'flood':rings(flood,.0002,10000,1e-4),'river':rings(nile,.00006,20000,1e-6),'lakes':rings(lakes,.0003,10000,2e-5)}}
+      'detail':{'flood':rings(flood,.0002,10000,1e-4),'river':rings(nile,.00006,20000,4e-7),'lakes':rings(lakes,.0003,10000,2e-5)}}
 if str(pleiades)=='water':
     for name,data in land.items():save(name,json.loads((out/f'{name}.json').read_text())|data)
     sys.exit()
