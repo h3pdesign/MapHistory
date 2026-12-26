@@ -1,0 +1,31 @@
+ZpFriedrichshafen 9.482 47.660 Friedrichshafen
+ZpLucerne 8.31 47.05 Lucerne~Luzern
+ZpFrankfurt 8.65 50.12 Frankfurt
+ZpRheinMain 8.59 50.03 Frankfurt, Rhein-Main airport~Frankfurt, Flughafen Rhein-Main
+ZpTeutoburg 8.05 52.18 Teutoburg Forest~Teutoburger Wald
+ZpBadenOos 8.18 48.77 Baden-Baden
+ZpCopenhagen 12.57 55.68 Copenhagen~Kopenhagen
+ZpVienna 16.31 48.185 Vienna, Schönbrunn~Wien, Schönbrunn
+ZpHeligoland 7.7 54.2 Off Heligoland~Vor Helgoland
+ZpJohannisthal 13.51 52.44 Berlin-Johannisthal
+ZpFano 8.45 55.38 Fanø
+ZpEvere 4.40 50.87 Evere near Brussels~Evere bei Brüssel
+ZpSmithfield -0.098 51.518 London, Smithfield
+ZpCuffley -0.11 51.71 Cuffley
+ZpWigborough 0.85 51.81 Little Wigborough
+ZpPottersBar -0.19 51.70 Potters Bar
+ZpBerlin 13.40 52.52 Berlin
+ZpBourbonne 5.75 47.95 Bourbonne-les-Bains
+ZpAhlhorn 8.23 52.89 Ahlhorn
+ZpOtranto 18.9 40.3 Strait of Otranto~Straße von Otranto
+ZpTondern 8.86 54.94 Tondern, today Tønder~Tondern, heute Tønder
+ZpWells 0.95 53.05 Off Wells-next-the-Sea~Vor Wells-next-the-Sea
+ZpNordholz 8.65 53.77 Nordholz
+ZpStaaken 13.14 52.53 Berlin-Staaken
+ZpWashington -77.04 38.90 Washington
+ZpRecife -34.93 -8.08 Recife
+ZpChicago -87.62 41.89 Chicago
+ZpLakehurst -74.326 40.03 Lakehurst
+ZpOlympia 13.24 52.515 Berlin, Olympic Stadium~Berlin, Olympiastadion
+ZpNorthSea 2.4 52.4 North Sea off Lowestoft~Nordsee vor Lowestoft
+ZpMuseum 9.4793 47.6503 Friedrichshafen, harbour~Friedrichshafen, Hafen

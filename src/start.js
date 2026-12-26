@@ -14,6 +14,7 @@ import {startOrders} from './startOrders.js'
 import {startHistorians} from './startHistorians.js'
 import {startRaids} from './startRaids.js'
 import {startWars} from './startWars.js'
+import {startFlights} from './startFlights.js'
 import {linerPicture,startLiners} from './startLiners.js'
 import {ring} from './raidsScale.js'
 import {startLineages} from './startLineages.js'
@@ -173,6 +174,11 @@ export function createStart(go){
         <p>${t('The places where people and machines landed on the Moon, and the flights there in 3D. With the first satellites and the Mercury programme.','Die Orte, an denen Menschen und Maschinen auf dem Mond landeten, und die Flüge dorthin in 3D. Mit den ersten Satelliten und dem Mercury-Programm.')}</p>
         <a class="all" href="${links.moon}">${t('Open the Moon','Den Mond öffnen')}</a><nav aria-label="${t('More on the Moon','Mehr zum Mond')}"><a href="${links.moon}?view=journey">${t('All journeys','Alle Reisen')}</a><a href="${links.moon}?view=earth&list=early">${t('First satellites and Mercury','Erste Satelliten und Mercury')}</a></nav></div>
       <ul aria-label="${t('Flights','Flüge')}">${missions.map(([id,name,year])=>`<li><a href="${links.moon}?mission=${id}"><img src="./moon/photos/${id}.webp" alt="" loading="lazy"><strong>${name}</strong><small>${year}</small></a></li>`).join('')}</ul></section>`
+    const flyovers=`<section class="feature zeppelins"><a class="cover" href="${links.zeppelins}">${picture('zeppelins')}<span>${t('The Graf Zeppelin over the Dead Sea, 1929','Der Graf Zeppelin über dem Toten Meer, 1929')}</span></a>
+      <div class="about">${title({name:t('Zeppelin flyovers','Zeppelinflüge'),to:links.zeppelins})}
+        <p>${t(`Fly along on ${startFlights.length} great journeys over mountains, seas and cities, by day and night. With 20 airships as models to turn and the lives of the people behind them.`,`Fliegen Sie mit auf ${startFlights.length} großen Fahrten über Berge, Meere und Städte, bei Tag und Nacht. Mit 20 Luftschiffen als Modelle zum Drehen und dem Leben der Menschen dahinter.`)}</p>
+        <a class="all" href="${links.zeppelins}">${t('All flights','Alle Fahrten')}</a><nav aria-label="${t('More on the Zeppelins','Mehr zu den Zeppelinen')}"><a href="${links.zeppelins}?list=ships">${t('Airships','Luftschiffe')}</a><a href="${links.zeppelins}?list=people">${t('People','Menschen')}</a><a href="${links.history}?area=ž">${t('Map and events','Karte und Ereignisse')}</a></nav></div>
+      <ul aria-label="${t('Flights','Fahrten')}">${startFlights.map(([id,year,...name])=>`<li><a href="${links.zeppelins}?flight=${id}"><img src="./start/flyovers/${id}.webp" alt="" loading="lazy"><strong>${t(...name)}</strong><small>${year}</small></a></li>`).join('')}</ul></section>`
     const fleet=links.ships+'?type=liner'
     const liners=`<section class="feature liners"><a class="cover" href="${fleet}">${picture('liners')}<span>${t('To one scale, from 1838 to 2004','In einem Maßstab, von 1838 bis 2004')}</span></a>
       <div class="about">${title({name:t('Famous ocean liners','Berühmte Ozeanliner'),to:links.liners})}
@@ -209,7 +215,7 @@ export function createStart(go){
       <ol>${people.map(([key,en,de,when,wann])=>`<li><a href="${to(key)}"><img src="./lineages/${file}/${key}-s.webp" alt="" loading="lazy"><strong>${t(en,de||en)}</strong><small>${t(when,wann||when)}</small></a></li>`).join('')}</ol></section>`
     }).join('')
     const [first,...others]=all.filter(s=>s.tabs).map(wide)
-    q('.sectionCards').innerHTML=first+'<section class="studio"></section>'+others[0]+moon+liners+historians+ruled+monks+worldwars+raids+others.slice(1).join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
+    q('.sectionCards').innerHTML=first+'<section class="studio"></section>'+others[0]+moon+flyovers+liners+historians+ruled+monks+worldwars+raids+others.slice(1).join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
       .map(row=>`<div class="cards ${row[0].row}${row.length<3?' flat':row.length===4?' four':''}">${row.map(card).join('')}</div>`).join('')
     q('.studio').replaceWith(painters.el)
     painters.render()

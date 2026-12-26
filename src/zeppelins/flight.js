@@ -1,0 +1,106 @@
+import {readingTime} from '../readingTime.js'
+
+// The way of a flight over the globe and what is told when. Places are unit vectors: y points to the North Pole,
+// x to 0° of longitude at the equator, z to 90° west. Lengths are kilometres.
+export const R=6371
+const rad=Math.PI/180
+export const unit=(lon,lat)=>[Math.cos(lat*rad)*Math.cos(lon*rad),Math.sin(lat*rad),-Math.cos(lat*rad)*Math.sin(lon*rad)]
+export const place=([x,y,z])=>[Math.atan2(-z,x)/rad,Math.asin(Math.max(-1,Math.min(1,y)))/rad]
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],norm=a=>{const l=Math.hypot(...a);return a.map(v=>v/l)}
+const mix=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k)
+export const apart=(a,b)=>2*Math.asin(Math.min(1,Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])/2))*R
+/** Minutes since 1900 of a date such as 1917-11-21 08:30. Without a time it is noon. */
+export function minutes(text){
+  if(!text)return null
+  const [day,time]=text.split(' '),[y,m=1,d=1]=day.split('-').map(Number),[h,min]=(time||'12:00').split(':').map(Number)
+  return (Date.UTC(y,m-1,d)-Date.UTC(1900,0,1))/6e4+h*60+min
+}
+
+/** Bends the way softly through all its points. A straight line of two points becomes the shortest way over the globe. */
+function bend(points){
+  const out=[],marks=[0],n=points.length
+  for(let i=0;i<n-1;i++){
+    const p1=points[i],p2=points[i+1],p0=points[i-1]||mix(p2,p1,2),p3=points[i+2]||mix(p1,p2,2)
+    const root=(a,b)=>Math.sqrt(Math.max(1e-7,Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]))),t1=root(p0,p1),t2=t1+root(p1,p2),t3=t2+root(p2,p3)
+    const steps=Math.max(6,Math.min(90,Math.ceil(apart(p1,p2)/12)))
+    for(let k=i?1:0;k<=steps;k++){
+      const t=t1+(t2-t1)*k/steps,a1=mix(p0,p1,t/t1),a2=mix(p1,p2,(t-t1)/(t2-t1)),a3=mix(p2,p3,(t-t2)/(t3-t2)),b1=mix(a1,a2,t/t2),b2=mix(a2,a3,(t-t1)/(t3-t1))
+      out.push(norm(mix(b1,b2,(t-t1)/(t2-t1))))
+    }
+    marks.push(out.length-1)
+  }
+  return {out,marks}
+}
+
+/** Everything the player needs of a flight: line, lengths, times, captions. */
+export function plan(f){
+  const points=f.way.map(s=>unit(s[0],s[1])),{out:line,marks}=bend(points),far=[0]
+  for(let i=1;i<line.length;i++)far.push(far[i-1]+apart(line[i-1],line[i]))
+  const long=far.at(-1),told=f.way.map((s,i)=>({i,s,at:far[marks[i]]})).filter(x=>x.s.length>4),knots=[]
+  if(told[0].at>0)told[0].at=0
+  let t=1500
+  const captions=told.map((x,k)=>{
+    const next=told[k+1],text=x.s[5].length>x.s[6].length?x.s[5]:x.s[6],way=next?next.at-x.at:0
+    knots.push([t,x.at])
+    const start=t
+    t+=readingTime(text,5000)+(next?1500*Math.sqrt(way/100):0)
+    return {name:x.s.slice(2,4),when:x.s[4],text:x.s.slice(5,7),start:k?start-500:0,at:x.at,clock:minutes(x.s[4])}
+  })
+  // After the last stop the ship finishes what is left of the way.
+  if(told.at(-1).at<long-1){t+=1500*Math.sqrt((long-told.at(-1).at)/100);knots.push([t,long])}
+  const total=t
+  captions.forEach((c,i)=>c.end=(captions[i+1]?.start)??total)
+  // A monotone cubic through the knots: the speed changes without a jerk and the ship never turns back.
+  const slope=knots.slice(1).map((k,i)=>(k[1]-knots[i][1])/(k[0]-knots[i][0])),m=knots.map((_,i)=>i===0?0:i===knots.length-1?0:slope[i-1]*slope[i]<=0?0:2/(1/slope[i-1]+1/slope[i]))
+  function along(time){
+    if(time<=knots[0][0])return 0
+    const i=knots.findIndex((k,j)=>j&&time<=k[0])
+    if(i<0)return knots.at(-1)[1]
+    const [t0,s0]=knots[i-1],[t1,s1]=knots[i],h=t1-t0,u=(time-t0)/h,u2=u*u,u3=u2*u
+    return s0*(2*u3-3*u2+1)+h*m[i-1]*(u3-2*u2+u)+s1*(3*u2-2*u3)+h*m[i]*(u3-u2)
+  }
+  /** Index into the line, with a fraction, for a length in kilometres. */
+  function index(s){
+    let lo=0,hi=far.length-1
+    if(s<=0)return 0
+    if(s>=long)return hi
+    while(hi-lo>1){const mid=lo+hi>>1;if(far[mid]<=s)lo=mid;else hi=mid}
+    return lo+(s-far[lo])/Math.max(1e-9,far[hi]-far[lo])
+  }
+  function at(s){
+    const i=index(s),k=Math.min(line.length-2,Math.floor(i))
+    return norm(mix(line[k],line[k+1],i-k))
+  }
+  /** Direction of flight, as a unit vector along the ground, seen over a stretch of the way. */
+  function ahead(s,reach){
+    const a=at(Math.max(0,s-reach)),b=at(Math.min(long,s+reach)),p=at(s),d=b.map((v,i)=>v-a[i]),up=dot(d,p),flat=d.map((v,i)=>v-up*p[i]),l=Math.hypot(...flat)
+    return l>1e-9?flat.map(v=>v/l):null
+  }
+  // How far the eye stays away: farther where the ship covers more ground in a second.
+  const least=Math.min(60,Math.max(17,long*.7)),legs=slope.map(v=>Math.min(620,Math.max(least,v*1000*1.7)))
+  function reach(time){
+    const i=knots.findIndex((k,j)=>j&&time<=k[0])
+    if(i<0)return least*1.1
+    const [t0]=knots[i-1],[t1]=knots[i],before=legs[i-2]??least*1.1,after=legs[i]??least*1.1,u=Math.max(0,(time-t0)/(t1-t0)),s=v=>v*v*(3-2*v)
+    const start=Math.sqrt(before*legs[i-1]),end=Math.sqrt(after*legs[i-1])
+    return u<.5?start*(legs[i-1]/start)**s(u*2):legs[i-1]*(end/legs[i-1])**s(u*2-1)
+  }
+  const clocks=captions.filter(c=>c.clock!==null),days=clocks.length>1?(clocks.at(-1).clock-clocks[0].clock)/1440:0
+  // Day and night follow the clock only where a day takes long enough to be seen.
+  const bright=days>1&&total/days<16000
+  function clock(time){
+    if(bright||!clocks.length)return null
+    const s=along(time),i=clocks.findIndex(c=>c.at>s)
+    if(i<0)return clocks.at(-1).clock
+    if(!i)return clocks[0].clock
+    const a=clocks[i-1],b=clocks[i]
+    return a.clock+(b.clock-a.clock)*(s-a.at)/Math.max(1e-6,b.at-a.at)
+  }
+  return {f,line,far,long,total,captions,along,index,at,ahead,reach,clock,least}
+}
+/** The height of the sun above the horizon and its bearing from north, both in radians, from the time of the place. */
+export function sunAt(clock,lat){
+  const day=((clock/1440)%365.25+365.25)%365.25,hour=(clock/60%24+24)%24,d=-23.44*rad*Math.cos((day+10)/365.25*2*Math.PI),h=(hour-12)*15*rad,p=lat*rad
+  const high=Math.asin(Math.sin(p)*Math.sin(d)+Math.cos(p)*Math.cos(d)*Math.cos(h))
+  return [high,Math.atan2(-Math.cos(d)*Math.sin(h),Math.sin(d)*Math.cos(p)-Math.cos(d)*Math.sin(p)*Math.cos(h))]
+}

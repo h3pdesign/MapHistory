@@ -106,6 +106,16 @@
 #start .moon nav a{color:#e6ebf3}
 .moon ul{scrollbar-color:#48556b transparent}
 .moon li small{color:#a3afbf}
+/* Zeppelin flyovers, in the colour of an evening sky. */
+.sectionCards .zeppelins{background:linear-gradient(100deg,#2c3f58,#4a3f4d);border-color:light-dark(#2c3f58,#5a6076);color:#f3eee9}
+.zeppelins .cover{background:#a58c62}
+.zeppelins .cover span{background:linear-gradient(#1b273800,#1b2738e6);color:#e6dfd6}
+.zeppelins p{color:#d3d2d4}
+.zeppelins nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13.5px}
+#start .zeppelins nav a{color:#f3eee9}
+.zeppelins ul{scrollbar-color:#76788a transparent}
+.zeppelins li img{height:86px;object-position:50%}
+.zeppelins li small{color:#bdbbc2}
 .sectionCards .liners{background:#10263a;border-color:light-dark(#10263a,#2f4a62);color:#e8eff5}
 .liners .cover{background:#1d3a52}
 .liners .cover img{object-position:100% 50%}
