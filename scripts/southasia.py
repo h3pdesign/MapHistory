@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the states of South Asia from 1764 to today in public/southasia. Needs NumPy, pyshp and Shapely 2.1, takes about a minute.
+"""Build the states of South Asia from 1600 to today in public/southasia. Needs NumPy, pyshp and Shapely 2.1, takes about a minute.
 
 Usage: python3 scripts/southasia.py SOURCES   (optional years after SOURCES rebuild only those stages)
 
@@ -11,10 +11,13 @@ SOURCES holds
                         Natural Earth (public domain), the stages from 1858
 
 The stages before 1858 hold for the same years as the lands of the East India Company in scripts/empire.py, so that both maps agree.
+The stages before 1764 are shown by the map of the East India Company, src/eastIndiaMap.js. There the source draws the harbours of the
+Europeans as large as provinces, so that land goes to its neighbours, and only Ceylon and Goa stay with them. The land of Shivaji is missing
+in the source, so its extent of 1724 stands for it.
 From 1858 to 1946 that map leads in British India, and this one only draws its neighbours beside it. Land that is held by one state and
 claimed by another is pale in the colour of the holder. Writes public/southasia, described in src/realmsMap.js.
 """
-import json, sys
+import json, re, sys
 from multiprocessing import get_context
 from pathlib import Path
 import shapefile
@@ -39,6 +42,15 @@ key = [[BRITISH, 'East India Company, Britain and the states under them', 'Ostin
 
 # Year of the borders, first and last year of the stage and its name.
 stages = [
+    (1605, 1600, 1635, 'The first ships of the Company', 'Die ersten Schiffe der Kompanie'),
+    (1640, 1636, 1664, 'Fort St George in Madras', 'Fort St. George in Madras'),
+    (1665, 1665, 1673, 'Bombay comes to the Company', 'Bombay kommt zur Kompanie'),
+    (1675, 1674, 1686, 'Kingdom of Shivaji', 'Reich Shivajis'),
+    (1690, 1687, 1699, 'Aurangzeb takes the Deccan', 'Aurangzeb nimmt den Dekkan'),
+    (1700, 1700, 1723, 'Mughal Empire at its largest', 'Größte Ausdehnung des Mogulreichs'),
+    (1728, 1724, 1739, 'Bengal, Awadh and Hyderabad', 'Bengalen, Awadh und Hyderabad'),
+    (1740, 1740, 1754, 'Wars in the Carnatic', 'Kriege im Karnatik'),
+    (1757, 1755, 1763, 'Plassey', 'Plassey'),
     (1763, 1764, 1774, 'Marathas and Durranis', 'Marathen und Durrani'),
     (1775, 1775, 1782, 'War of the Company with the Marathas', 'Krieg der Kompanie mit den Marathen'),
     (1783, 1783, 1791, 'Mysore under Tipu Sultan', 'Mysore unter Tipu Sultan'),
@@ -82,9 +94,18 @@ Kashmir and Jammu|Jammu and Kashmir|Jammu und Kaschmir|4
 Gorkha Kingdom|Gorkha and its neighbours|Gorkha und seine Nachbarn|6
 Kingdom of Nepal|Nepal|Nepal|6
 Kingdom of Bhutan|Bhutan|Bhutan|3
+Bijapur Sultanate|Bijapur|Bijapur|5
+Ahmadnagar Sultanate|Ahmadnagar|Ahmadnagar|7
+Bidar Sultanate|Bidar|Bidar|8
+Golconda Sultanate|Golconda|Golkonda|4
+Nayaks of Madurai|Madurai|Madurai|7
+Nayaks of Thanjavur|Thanjavur|Thanjavur|6
+Nawabs of Bengal|Bengal|Bengalen|8
+Kingdom of Mrauk U|Arakan|Arakan|2
 British|||0
 Dutch|Ceylon (Dutch)|Ceylon (niederländisch)|9
 Portuguese Colonies|||9
+Portuguese Ceylon|Ceylon (Portuguese)|Ceylon (portugiesisch)|9
 French|||9
 Afghanistan|Afghanistan|Afghanistan|2
 Nepal|Nepal|Nepal|6
@@ -120,25 +141,34 @@ lands = [row.split('|') for row in '''1949 2026|Jammu and Kashmir · (held by In
 1764 2026|Assam|Assam|93,26.4'''.split('\n')]
 
 # Rank, English name, German name if different, position, first and last year.
-towns = [row.split('|') for row in '''0|Delhi||77.23,28.65|1764 2026
-0|Pune||73.856,18.519|1764 1819
-1|Hyderabad||78.474,17.362|1764 2026
-1|Srirangapatna||76.679,12.424|1764 1799
-1|Lucknow||80.916,26.87|1764 2026
+towns = [row.split('|') for row in '''0|Agra||78.021,27.18|1600 1763
+1|Bijapur||75.72,16.83|1600 1686
+1|Golconda|Golkonda|78.401,17.383|1600 1687
+1|Burhanpur||76.23,21.31|1600 1763
+1|Ahmedabad||72.585,23.026|1600 1763
+1|Patna||85.14,25.61|1600 1763
+1|Murshidabad||88.27,24.18|1704 1793
+2|Rajmahal||87.83,25.05|1600 1706
+2|Raigad||73.44,18.235|1674 1689
+0|Delhi||77.23,28.65|1600 2026
+0|Pune||73.856,18.519|1720 1819
+1|Hyderabad||78.474,17.362|1600 2026
+1|Srirangapatna||76.679,12.424|1610 1799
+1|Lucknow||80.916,26.87|1600 2026
 1|Nagpur||79.09,21.146|1764 2026
 1|Gwalior||78.169,26.23|1764 1947
 1|Indore||75.858,22.72|1764 1947
 1|Baroda (Vadodara)||73.2,22.307|1764 1947
-1|Jaipur||75.823,26.925|1764 2026
-2|Jodhpur||73.018,26.298|1764 2026
-2|Udaipur||73.683,24.576|1764 2026
-2|Arcot||79.319,12.905|1764 1801
-2|Thanjavur||79.132,10.783|1764 1855
-0|Lahore||74.315,31.588|1764 2026
-1|Amritsar||74.877,31.62|1764 2026
-1|Srinagar||74.81,34.09|1764 2026
+1|Jaipur||75.823,26.925|1727 2026
+2|Jodhpur||73.018,26.298|1600 2026
+2|Udaipur||73.683,24.576|1600 2026
+2|Arcot||79.319,12.905|1692 1801
+2|Thanjavur||79.132,10.783|1600 1855
+0|Lahore||74.315,31.588|1600 2026
+1|Amritsar||74.877,31.62|1600 2026
+1|Srinagar||74.81,34.09|1600 2026
 1|Peshawar||71.573,34.01|1764 2026
-0|Kabul||69.18,34.52|1764 2026
+0|Kabul||69.18,34.52|1600 2026
 1|Kandahar||65.71,31.62|1764 2026
 1|Herat||62.2,34.345|1764 2026
 2|Kalat||66.59,29.026|1764 1948
@@ -151,13 +181,13 @@ towns = [row.split('|') for row in '''0|Delhi||77.23,28.65|1764 2026
 0|Calcutta (Kolkata)|Kalkutta (Kolkata)|88.363,22.565|1764 2026
 0|Bombay (Mumbai)||72.835,18.94|1764 2026
 0|Madras (Chennai)||80.287,13.08|1764 2026
-1|Colombo||79.848,6.935|1764 2026
-2|Kandy||80.641,7.294|1764 2026
-1|Goa||73.91,15.502|1764 2026
+1|Colombo||79.848,6.935|1600 2026
+2|Kandy||80.641,7.294|1600 2026
+1|Goa||73.91,15.502|1600 2026
 2|Pondicherry (Puducherry)||79.835,11.934|1764 2026
 0|Karachi|Karatschi|67.01,24.86|1839 2026
 0|Islamabad||73.06,33.707|1963 2026
-0|Dhaka||90.4,23.715|1764 2026
+0|Dhaka||90.4,23.715|1610 2026
 2|Chittagong (Chattogram)||91.82,22.34|1764 2026
 2|Leh||77.585,34.165|1764 2026
 2|Gilgit||74.31,35.92|1846 2026
@@ -197,6 +227,31 @@ def cliopatria(year):
         if year == 1842: rows['Talpur Dynasty'] = sindh
         else: rows['British'] = join(rows['British'], sindh)
     return [(n, 0, a) for n, a in rows.items()]
+
+def early(year):
+    """The realms before the Company held land, see the head of this file."""
+    found = lambda when: {f['properties']['Name']: solid(shape(f['geometry'])) & window for f in features('cliopatria') if f['properties']['FromYear'] <= when <= f['properties']['ToYear']}
+    held, ceylon, inland = found(year), countries['Sri Lanka'].buffer(.2), unary_union([countries[n] for n in ('India', 'Pakistan', 'Bangladesh')]).buffer(.2) & box(60, 5, 97.5, 37)
+    rows = {n: a for n, a in held.items() if n in names and names[n][2] != 9}
+    # Bijapur took much of the south by 1675, which the source leaves without a ruler in that year.
+    if year == 1675:
+        shivaji = found(1724)['Maratha Empire'] & box(72, 15, 78, 21.5)
+        rows['Bijapur Sultanate'] = found(1665)['Bijapur Sultanate']
+        rows = {n: solid(a - shivaji) for n, a in rows.items()} | {'Maratha Empire': shivaji}
+    # Ahmadnagar was divided in 1636.
+    if year == 1640: rows['Mughal Empire'] = join(rows['Mughal Empire'], rows.pop('Ahmadnagar Sultanate'))
+    if year == 1757: rows['British'] = held['British East India Company'] & box(87, 21, 90, 24.5)
+    goa = solid(provinces['Goa'])
+    rows = {n: solid(a - goa) for n, a in rows.items()}
+    europe = unary_union([a for n, a in held.items() if re.search('Dutch|Portug|Spanish|English|British|French|Danish', n) and n[0] != '('])
+    # Each harbour goes to the realm with which it shares most of its border.
+    for piece in parts(solid((europe & inland) - unary_union([goa, ceylon, *rows.values()]))):
+        near = max(rows, key=lambda n: rows[n].intersection(piece.buffer(.03)).area if n != 'British' else 0)
+        rows[near] = join(rows[near], piece)
+    rows['Portuguese Colonies'] = goa
+    rows['Portuguese Ceylon' if year < 1658 else 'Dutch'] = solid(europe & ceylon)
+    # The joined pieces leave slivers, so they go to a coarser grid.
+    return [(n, 0, shapely.set_precision(unary_union(parts(a)).buffer(1e-4).buffer(-1e-4), 1e-4)) for n, a in rows.items()]
 
 def modern(year):
     """The states from 1858 on, put together from today's lands."""
@@ -245,7 +300,7 @@ def middle(area):
 
 def build(stage):
     year, first, last = stage[:3]
-    rows = (cliopatria if year < 1858 else modern)(year)
+    rows = (early if year < 1763 else cliopatria if year < 1858 else modern)(year)
     # The smaller area keeps what two of them share.
     used, cells = Polygon(), []
     for name, pale, area in sorted(rows, key=lambda r: r[2].area):

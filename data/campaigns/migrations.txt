@@ -92,6 +92,7 @@ F a 529-531 | Conquest of Thuringia | Eroberung Thüringens | c. 531 | um 531 | 
 F a 532-534 | Conquest of Burgundy | Eroberung Burgunds | 532–534 | 532–534 | Orléans 1.91,47.9; Autun 4.3,46.95; Lyon 4.83,45.76; Vienne 4.87,45.52
 
 = gothicwar | 535-554 | 13,42.4,10 | The Gothic War 535–554 | Der Gotenkrieg 535–554
+again
 R s 535 | Belisarius takes Sicily | Belisar nimmt Sizilien | 535 | 535 | Constantinople 28.98,41; - 26.2,40; - 24.2,37.4; - 22.6,36.2; - 18.5,36.8; Catania 15.1,37.5; Syracuse 15.29,37.06; - 14.6,36.5; - 12.3,37.3; Palermo 13.36,38.12
 R a 536 | Belisarius to Rome | Belisar nach Rom | June–December 536 | Juni–Dezember 536 | Messina 15.55,38.19; Rhegium 15.65,38.11; - 16.1,39.4; - 15.3,40.2; Naples 14.25,40.85; Cumae 14.05,40.85; Rome 12.49,41.89
 O a 537-538 | Witigis besieges Rome | Witigis belagert Rom | 537–538 | 537–538 | Ravenna 12.2,44.42; - 12.9,43.6; - 12.6,42.7; Rome 12.49,41.89
