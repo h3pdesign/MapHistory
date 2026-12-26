@@ -1,0 +1,420 @@
+# Exact type and guns of ships in the ships register. Read by scripts/ships.mjs.
+# @key address title        a source
+# < country kinds | first year | last year | guns | source | weapons      the usual guns of a class under sail, taken for a ship with this number of guns
+# ids or ~model of src/battles | type in English | type in German | year the guns are given for | source | weapons
+#   weapons, separated by ";": number x calibre place. Calibre: 15in, 38cm, 75mm, 32pdr, 36livre, swivel. 9pdrc is a carronade.
+#   An empty source: written from general reference knowledge, not yet compared with a source; the page says so.
+#   place: 4t2 four twin turrets (joined by "+"), c casemates, s single mounts, aa anti-aircraft, tt torpedo tubes, lower middle upper quarter forecastle main ends: decks of a ship under sail.
+#   ~80 planes: aircraft. ram: a ram at the bow.
+
+@james1716 https://archive.org/details/navalhistoryofgr01jameuoft William James, The Naval History of Great Britain, vol. 1, gun establishment of 1716
+@jamesfr https://archive.org/details/navalhistoryofgr01jameuoft William James, The Naval History of Great Britain, vol. 1, table of the French navy
+@jamesfrig https://archive.org/details/navalhistoryofgr01jameuoft William James, The Naval History of Great Britain, vol. 1, on the armament of frigates
+@clowes3 https://archive.org/details/royalnavyhistory03clowuoft William Laird Clowes, The Royal Navy, vol. 3, p. 334, gun establishments of 1762 and 1792
+@janejapan https://archive.org/details/cu31924030895795 Fred T. Jane, The Imperial Japanese Navy, 1904
+@an02 https://archive.org/details/brasseysnavala1902brasuoft Brassey’s Naval Annual 1902
+@an07 https://archive.org/details/brassey-s-naval-annual-1907 Brassey’s Naval Annual 1907
+@an14 https://archive.org/details/navalannual1914 The Naval Annual 1914
+@an15 https://archive.org/details/brasseysnavala1915brasuoft Brassey’s Naval Annual 1915
+@janerussia https://archive.org/details/cu31924079598227 Fred T. Jane, The Imperial Russian Navy, 1899
+@corbett1 https://archive.org/details/navaloperations01corb Julian S. Corbett, Naval Operations, vol. 1, 1920
+@corbett3 https://archive.org/details/navaloperations03corb Julian S. Corbett, Naval Operations, vol. 3, 1923
+@kbismarck https://www.kbismarck.com/genedata.html José M. Rico, Bismarck and Tirpitz, general data
+@pow https://www.kbismarck.com/prince-of-wales.html José M. Rico, The battleship Prince of Wales
+@renown https://uboat.net/allies/warships/class.html?ID=196&navy=HMS uboat.net, Renown class battlecruisers
+@ark https://www.historyofwar.org/articles/weapons_HMS_Ark_Royal.html History of War, HMS Ark Royal
+@tiger https://www.historyofwar.org/articles/weapons_HMS_Tiger.html History of War, HMS Tiger
+@spee https://www.german-navy.de/kriegsmarine/ships/panzerschiffe/admiralgrafspee/ German Navy, Admiral Graf Spee
+@riverplate https://irp-cdn.multiscreensite.com/bd57ec23/files/uploaded/FAQ.pdf The Battle of the River Plate, questions and answers
+@soryu https://combinedfleet.com/ships/soryu Combined Fleet, Soryu class
+@akagi https://asisbiz.com/ijn/IJN-Akagi.html Asisbiz, the aircraft carrier Akagi
+@jane14 https://archive.org/details/india.history.resource.94473 Jane’s Fighting Ships 1914
+@oni222 https://archive.org/details/ONI222JTheJapaneseNavy US Office of Naval Intelligence, ONI 222-J, The Japanese Navy, 1945
+@oni41 https://archive.org/details/oni-4142 US Office of Naval Intelligence, ONI 41-42, Japanese Naval Vessels, 1942
+@danfs https://archive.org/details/dictionaryofamer01wash Dictionary of American Naval Fighting Ships, US Navy
+@wilson https://archive.org/details/ironcladsinactio0001wils H. W. Wilson, Ironclads in Action, vol. 1, 1896
+
+< england,britain line | 1700 | 1755 | 100 | james1716 | 28x42pdr lower;28x24pdr middle;28x12pdr upper;16x6pdr ends
+< england,britain line | 1700 | 1755 | 90 | james1716 | 26x32pdr lower;26x18pdr middle;26x9pdr upper;12x6pdr ends
+< england,britain line | 1700 | 1755 | 80 | james1716 | 26x32pdr lower;26x12pdr middle;24x6pdr upper;4x6pdr ends
+< england,britain line | 1700 | 1755 | 70 | james1716 | 26x24pdr lower;26x12pdr upper;18x6pdr ends
+< england,britain line | 1700 | 1755 | 60 | james1716 | 24x24pdr lower;26x9pdr upper;10x6pdr ends
+< england,britain line | 1700 | 1755 | 50 | james1716 | 22x18pdr lower;22x9pdr upper;6x6pdr ends
+< britain line | 1756 | 1819 | 100 | clowes3 | 30x32pdr lower;28x24pdr middle;30x18pdr upper;12x12pdr ends
+< britain line | 1756 | 1819 | 74 | clowes3 | 28x32pdr lower;28x18pdr upper;18x9pdr ends
+< britain line | 1756 | 1819 | 64 | clowes3 | 26x24pdr lower;26x18pdr upper;12x9pdr ends
+< britain line | 1756 | 1819 | 50 | clowes3 | 22x24pdr lower;22x12pdr upper;6x6pdr ends
+< britain frigate | 1778 | 1819 | 38 | jamesfrig | 28x18pdr main;10x9pdr ends
+< britain frigate | 1778 | 1819 | 36 | jamesfrig | 26x18pdr main;10x9pdr ends
+< britain frigate | 1756 | 1819 | 32 | jamesfrig | 26x12pdr main;6x6pdr ends
+< france line | 1779 | 1819 | 110 | jamesfr | 30x36livre lower;32x24livre middle;32x12livre upper;16x8livre ends
+< france line | 1779 | 1819 | 80 | jamesfr | 30x36livre lower;32x24livre upper;18x12livre ends
+< france line | 1779 | 1819 | 74 | jamesfr | 28x36livre lower;30x18livre upper;16x8livre ends
+< france frigate | 1779 | 1819 | 40 | jamesfr | 28x18livre main;12x8livre ends
+< france frigate | 1779 | 1819 | 36 | jamesfr | 26x12livre main;10x6livre ends
+
+virginia-merrimack | Casemate ironclad with a ram | Kasematt-Panzerschiff mit Rammsporn | 1862 | wilson | 6x9in c;2x7in ends;2x6.4in c;ram
+monitor | Monitor with one turret | Monitor mit einem Drehturm | 1862 | danfs | 2x11in 1t2
+affondatore | Turret ram | Turmschiff mit Rammsporn | 1866 | wilson | 2x300pdr 2t1;ram
+adria donau radetzky schwarzenberg novara-1866 gaeta maria-adelaide principe-umberto vittorio-emanuele jylland-1864 niels-juel minnesota roanoke | Screw frigate, a sailing frigate with a steam engine | Schraubenfregatte, eine Segelfregatte mit Dampfmaschine
+erzherzog-friedrich hejmdal | Screw corvette | Schraubenkorvette
+governolo | Paddle corvette | Radkorvette
+andreas-hofer greif kaiserin-elisabeth preussischer-adler | Dispatch vessel with steam engine | Dampf-Aviso
+dalmat hum vellebich reka seehund basilisk blitz | Steam gunboat | Dampfkanonenboot
+geiser hekla | Armed paddle steamer | Bewaffneter Raddampfer
+salamander drache | Drache-class armoured frigate | Panzerfregatte der Drache-Klasse
+kaiser-max don-juan-daustria prinz-eugen-1866 | Kaiser Max-class armoured frigate | Panzerfregatte der Kaiser-Max-Klasse
+erzherzog-ferdinand-max habsburg | Erzherzog Ferdinand Max-class armoured frigate | Panzerfregatte der Erzherzog-Ferdinand-Max-Klasse
+re-ditalia re-di-portogallo | Re d’Italia-class armoured frigate | Panzerfregatte der Re-d’Italia-Klasse
+ancona castelfidardo san-martino regina-maria-pia | Regina Maria Pia-class armoured frigate | Panzerfregatte der Regina-Maria-Pia-Klasse
+principe-di-carignano | Principe di Carignano-class armoured frigate | Panzerfregatte der Principe-di-Carignano-Klasse
+palestro varese | Palestro-class armoured gunboat | Panzerkanonenboot der Palestro-Klasse
+terribile | Formidabile-class armoured corvette | Panzerkorvette der Formidabile-Klasse
+kamchatka | Repair ship | Werkstattschiff
+ural | Auxiliary cruiser, a former liner | Hilfskreuzer, ein früherer Passagierdampfer
+
+mikasa | Battleship, single ship | Linienschiff, Einzelschiff | 1905 | janejapan | 4x12in 2t2;14x6in c;20x3in s;4x18in tt
+asahi | Battleship, single ship | Linienschiff, Einzelschiff | 1905 | janejapan | 4x12in 2t2;14x6in c;20x3in s;4x18in tt
+shikishima | Shikishima-class battleship | Linienschiff der Shikishima-Klasse | 1905 | janejapan | 4x12in 2t2;14x6in c;20x3in s;5x18in tt
+fuji | Fuji-class battleship | Linienschiff der Fuji-Klasse | 1905 | janejapan | 4x12in 2t2;10x6in c;5x18in tt
+asama tokiwa | Asama-class armoured cruiser | Panzerkreuzer der Asama-Klasse | 1905 | janejapan | 4x8in 2t2;14x6in c;12x3in s;5x18in tt
+yakumo | Armoured cruiser, single ship | Panzerkreuzer, Einzelschiff | 1905 | janejapan | 4x8in 2t2;12x6in c;12x3in s;5x18in tt
+azuma | Armoured cruiser, single ship | Panzerkreuzer, Einzelschiff | 1905 | janejapan | 4x8in 2t2;12x6in c;12x3in s;5x18in tt
+izumo iwate | Izumo-class armoured cruiser | Panzerkreuzer der Izumo-Klasse | 1905 | janejapan | 4x8in 2t2;14x6in c;12x3in s;4x18in tt
+kasuga | Kasuga-class armoured cruiser | Panzerkreuzer der Kasuga-Klasse | 1905 | janejapan | 1x10in 1t1;2x8in 1t2;14x6in c;10x3in s;4x18in tt
+nisshin | Kasuga-class armoured cruiser | Panzerkreuzer der Kasuga-Klasse | 1905 | janejapan | 4x8in 2t2;14x6in c;10x3in s;4x18in tt
+kasagi chitose-1905 | Kasagi-class protected cruiser | Geschützter Kreuzer der Kasagi-Klasse | 1905 | janejapan | 2x8in s;10x4.7in s;12x3in s
+niitaka tsushima | Niitaka-class protected cruiser | Geschützter Kreuzer der Niitaka-Klasse | 1905 | janejapan | 6x6in s;10x3in s
+akashi | Suma-class protected cruiser | Geschützter Kreuzer der Suma-Klasse | 1905 | janejapan | 2x6in s;6x4.7in s
+otowa | Protected cruiser, single ship | Geschützter Kreuzer, Einzelschiff | 1905 |  | 2x6in s;6x4.7in s
+naniwa takachiho | Naniwa-class protected cruiser | Geschützter Kreuzer der Naniwa-Klasse |  |  |
+murakumo shiranui yugiri kagero | Murakumo-class destroyer | Zerstörer der Murakumo-Klasse | 1905 | jane14 | 2x18in tt
+shirakumo asashio | Shirakumo-class destroyer | Zerstörer der Shirakumo-Klasse | 1905 |  | 2x18in tt
+asagiri murasame | Harusame-class destroyer | Zerstörer der Harusame-Klasse | 1905 |  | 2x18in tt
+borodino imperator-aleksandr-iii knyaz-suvorov oryol | Borodino-class battleship | Linienschiff der Borodino-Klasse | 1905 | an02 | 4x12in 2t2;12x6in 6t2;20x3in s
+oslyabya | Peresvet-class battleship | Linienschiff der Pereswet-Klasse | 1905 | janerussia | 4x10in 2t2;11x6in c;20x75mm c;5x15in tt
+sisoi-veliky | Battleship, single ship | Linienschiff, Einzelschiff | 1905 | janerussia | 4x12in 2t2;6x6in c;6x18in tt
+navarin | Battleship, single ship | Linienschiff, Einzelschiff | 1905 | janerussia | 4x12in 2t2;8x6in c;6x15in tt
+admiral-nakhimov | Armoured cruiser, single ship | Panzerkreuzer, Einzelschiff | 1905 |  | 8x8in 4t2;10x6in c;3x15in tt
+imperator-nikolai-i | Imperator Aleksandr II-class battleship | Linienschiff der Imperator-Alexander-II.-Klasse | 1905 | janerussia | 2x12in 1t2;4x9in c;8x6in c;6x15in tt
+admiral-ushakov admiral-senyavin | Admiral Ushakov-class coastal battleship | Küstenpanzerschiff der Admiral-Uschakow-Klasse | 1905 |  | 4x10in 2t2;4x4.7in c;4x15in tt
+general-admiral-apraksin | Admiral Ushakov-class coastal battleship | Küstenpanzerschiff der Admiral-Uschakow-Klasse | 1905 | janerussia | 3x10in 1t2+1t1;4x4.7in c;4x15in tt
+dmitri-donskoi | Dmitri Donskoi-class armoured cruiser | Panzerkreuzer der Dmitri-Donskoi-Klasse | 1905 | janerussia | 6x6in s;10x4.7in s
+vladimir-monomakh | Armoured cruiser, single ship | Panzerkreuzer, Einzelschiff | 1905 |  | 5x6in s;6x4.7in s
+oleg | Bogatyr-class protected cruiser | Geschützter Kreuzer der Bogatyr-Klasse | 1905 | janerussia | 4x6in 2t2;8x6in c;12x75mm s
+aurora-1905 | Pallada-class protected cruiser | Geschützter Kreuzer der Pallada-Klasse | 1905 |  | 8x6in s;24x75mm s;3x15in tt
+svetlana | Protected cruiser, single ship | Geschützter Kreuzer, Einzelschiff | 1905 |  | 6x6in s
+izumrud zhemchug | Izumrud-class light cruiser | Kleiner Kreuzer der Isumrud-Klasse |  |  |
+
+scharnhorst gneisenau | Scharnhorst-class armoured cruiser | Großer Kreuzer der Scharnhorst-Klasse | 1914 | an14 | 4x21cm 2t2;4x21cm c;6x15cm c;18x8.8cm s;4x45cm tt
+nurnberg stettin stuttgart | Königsberg-class light cruiser | Kleiner Kreuzer der Königsberg-Klasse | 1914 | an14 | 10x10.5cm s;2x45cm tt
+dresden | Dresden-class light cruiser | Kleiner Kreuzer der Dresden-Klasse | 1914 | an14 | 10x10.5cm s;2x45cm tt
+leipzig hamburg munchen | Bremen-class light cruiser | Kleiner Kreuzer der Bremen-Klasse | 1914 | an14 | 10x10.5cm s;2x45cm tt
+good-hope | Drake-class armoured cruiser | Panzerkreuzer der Drake-Klasse | 1914 | an02 | 2x9.2in 2t1;16x6in c;2x18in tt
+monmouth-1914 kent cornwall | Monmouth-class armoured cruiser | Panzerkreuzer der Monmouth-Klasse | 1914 | an02 | 4x6in 2t2;10x6in c;2x18in tt
+glasgow-1914 gloucester | Bristol-class light cruiser of the Town type | Leichter Kreuzer der Bristol-Klasse, Town-Typ | 1914 | an02 | 2x6in s;10x4in s;2x18in tt
+otranto | Armed merchant cruiser, a former liner | Hilfskreuzer, ein früherer Passagierdampfer | 1914 | corbett1 | 4x4.7in s
+invincible-1914 inflexible-1914 indomitable | Invincible-class battlecruiser | Schlachtkreuzer der Invincible-Klasse | 1914 | an07 | 8x12in 4t2;16x4in s;5x18in tt
+carnarvon hampshire | Devonshire-class armoured cruiser | Panzerkreuzer der Devonshire-Klasse | 1914 | corbett1 | 4x7.5in 4t1;6x6in c;2x18in tt
+
+~elizabeth | Queen Elizabeth-class battleship | Schlachtschiff der Queen-Elizabeth-Klasse | 1916 | an14 | 8x15in 4t2;14x6in c;2x3in aa;4x21in tt
+~revenge | Revenge-class battleship | Schlachtschiff der Revenge-Klasse | 1916 |  | 8x15in 4t2;14x6in c;2x3in aa;4x21in tt
+agincourt-1916 | Battleship, single ship | Schlachtschiff, Einzelschiff | 1916 | an15 | 14x12in 7t2;20x6in c;10x3in s;3x21in tt
+~kgv | King George V-class battleship of 1911 | Schlachtschiff der King-George-V-Klasse von 1911 | 1914 | corbett1 | 10x13.5in 5t2;16x4in c;3x21in tt
+~orion | Orion-class battleship | Schlachtschiff der Orion-Klasse | 1914 | corbett1 | 10x13.5in 5t2;16x4in c;3x21in tt
+~duke | Iron Duke-class battleship | Schlachtschiff der Iron-Duke-Klasse | 1914 | corbett1 | 10x13.5in 5t2;12x6in c;4x21in tt
+~belle | Bellerophon-class battleship | Schlachtschiff der Bellerophon-Klasse | 1914 | an14 | 10x12in 5t2;16x4in s;3x18in tt
+~vincent | St Vincent-class battleship | Schlachtschiff der St.-Vincent-Klasse | 1914 | an14 | 10x12in 5t2;18x4in s;3x18in tt
+colossus-1916 hercules-1916 | Colossus-class battleship | Schlachtschiff der Colossus-Klasse | 1914 | an14 | 10x12in 5t2;16x4in s;3x21in tt
+neptune-1916 | Battleship, single ship | Schlachtschiff, Einzelschiff | 1914 | an14 | 10x12in 5t2;16x4in s;3x18in tt
+canada-1916 | Battleship, begun for Chile | Schlachtschiff, für Chile begonnen | 1916 | an15 | 10x14in 5t2;16x6in c;4x21in tt
+erin | Battleship, begun for the Ottoman Empire | Schlachtschiff, für das Osmanische Reich begonnen | 1916 | an15 | 10x13.5in 5t2;16x6in c;4x21in tt
+~lion | Lion-class battlecruiser | Schlachtkreuzer der Lion-Klasse | 1914 | corbett1 | 8x13.5in 4t2;16x4in c;2x21in tt
+queen-mary | Battlecruiser, single ship | Schlachtkreuzer, Einzelschiff | 1914 | corbett1 | 8x13.5in 4t2;16x4in c;2x21in tt
+tiger-1916 | Battlecruiser, single ship | Schlachtkreuzer, Einzelschiff | 1914 | tiger | 8x13.5in 4t2;12x6in c;4x21in tt
+~indefatigable | Indefatigable-class battlecruiser | Schlachtkreuzer der Indefatigable-Klasse | 1914 | corbett1 | 8x12in 4t2;16x4in s;2x18in tt
+~minotaur | Minotaur-class armoured cruiser | Panzerkreuzer der Minotaur-Klasse | 1914 | an07 | 4x9.2in 2t2;10x7.5in 10t1;5x18in tt
+~warrior | Warrior-class armoured cruiser | Panzerkreuzer der Warrior-Klasse | 1914 | an07 | 6x9.2in 6t1;4x7.5in 4t1;3x18in tt
+~edinburgh | Duke of Edinburgh-class armoured cruiser | Panzerkreuzer der Duke-of-Edinburgh-Klasse | 1914 | an07 | 6x9.2in 6t1;10x6in c;3x18in tt
+birmingham-1916 nottingham | Birmingham-class light cruiser of the Town type | Leichter Kreuzer der Birmingham-Klasse, Town-Typ | 1914 | corbett1 | 9x6in s;2x21in tt
+southampton-1916 dublin | Chatham-class light cruiser of the Town type | Leichter Kreuzer der Chatham-Klasse, Town-Typ | 1914 | corbett1 | 8x6in s;2x21in tt
+falmouth yarmouth | Weymouth-class light cruiser of the Town type | Leichter Kreuzer der Weymouth-Klasse, Town-Typ | 1914 | corbett1 | 8x6in s;2x21in tt
+birkenhead chester | Birkenhead-class light cruiser of the Town type | Leichter Kreuzer der Birkenhead-Klasse, Town-Typ |  |  |
+calliope | Calliope-class light cruiser | Leichter Kreuzer der Calliope-Klasse |  |  |
+canterbury castor-1916 constance | Cambrian-class light cruiser | Leichter Kreuzer der Cambrian-Klasse |  |  |
+~caroline | Caroline-class light cruiser | Leichter Kreuzer der Caroline-Klasse | 1914 | an14 | 2x6in s;8x4in s;4x21in tt
+~arethusa | Arethusa-class light cruiser | Leichter Kreuzer der Arethusa-Klasse | 1914 | an14 | 2x6in s;6x4in s;4x21in tt
+~leader | Faulknor-class flotilla leader | Flottillenführer der Faulknor-Klasse | 1914 | an15 | 6x4in s;4x21in tt
+~acasta | Acasta-class destroyer | Zerstörer der Acasta-Klasse | 1914 | an14 | 3x4in s;2x21in tt
+nestor-1916 nomad obedient onslaught onslow petard | Admiralty M-class destroyer | Zerstörer der Admiralty-M-Klasse | 1914 |  | 3x4in s;4x21in tt
+turbulent | Talisman-class destroyer | Zerstörer der Talisman-Klasse |  |  |
+engadine | Seaplane carrier, a former ferry | Flugzeugmutterschiff, eine frühere Fähre | 1916 |  | 4 planes
+
+~nassau | Nassau-class battleship | Großlinienschiff der Nassau-Klasse | 1914 | an14 | 12x28cm 6t2;12x15cm c;6x45cm tt
+~helgoland | Helgoland-class battleship | Großlinienschiff der Helgoland-Klasse | 1914 | corbett3 | 12x30.5cm 6t2;14x15cm c;6x50cm tt
+~kaiser | Kaiser-class battleship | Großlinienschiff der Kaiser-Klasse | 1914 | an14 | 10x30.5cm 5t2;14x15cm c;5x50cm tt
+~konig | König-class battleship | Großlinienschiff der König-Klasse | 1914 | an14 | 10x30.5cm 5t2;14x15cm c;5x50cm tt
+~deutschland | Deutschland-class pre-dreadnought battleship | Linienschiff der Deutschland-Klasse | 1914 | an14 | 4x28cm 2t2;14x17cm c;6x45cm tt
+hessen | Braunschweig-class pre-dreadnought battleship | Linienschiff der Braunschweig-Klasse | 1914 | an14 | 4x28cm 2t2;14x17cm c;6x45cm tt
+derfflinger | Derfflinger-class battlecruiser | Großer Kreuzer der Derfflinger-Klasse | 1914 | an14 | 8x30.5cm 4t2;12x15cm c;4x50cm tt
+lutzow | Derfflinger-class battlecruiser | Großer Kreuzer der Derfflinger-Klasse | 1916 | an14 | 8x30.5cm 4t2;14x15cm c;4x60cm tt
+seydlitz | Battlecruiser, single ship | Großer Kreuzer, Einzelschiff | 1914 | an14 | 10x28cm 5t2;12x15cm c;4x50cm tt
+moltke | Moltke-class battlecruiser | Großer Kreuzer der Moltke-Klasse | 1914 | an14 | 10x28cm 5t2;12x15cm c;4x50cm tt
+von-der-tann | Battlecruiser, single ship | Großer Kreuzer, Einzelschiff | 1914 | jane14 | 8x28cm 4t2;10x15cm c;4x45cm tt
+~pillau | Pillau-class light cruiser | Kleiner Kreuzer der Pillau-Klasse |  |  |
+~wiesbaden | Wiesbaden-class light cruiser | Kleiner Kreuzer der Wiesbaden-Klasse |  |  |
+frauenlob | Gazelle-class light cruiser | Kleiner Kreuzer der Gazelle-Klasse | 1914 | an14 | 10x10.5cm s;2x45cm tt
+regensburg | Graudenz-class light cruiser | Kleiner Kreuzer der Graudenz-Klasse | 1914 | an14 | 12x10.5cm s
+rostock | Karlsruhe-class light cruiser | Kleiner Kreuzer der Karlsruhe-Klasse | 1914 | an14 | 12x10.5cm s;2x50cm tt
+g-39 | G 37-class large torpedo boat | Großes Torpedoboot der G-37-Klasse |  |  |
+s-35 | S 31-class large torpedo boat | Großes Torpedoboot der S-31-Klasse |  |  |
+v-27 v-29 | V 25-class large torpedo boat | Großes Torpedoboot der V-25-Klasse |  |  |
+v-48 | V 43-class large torpedo boat | Großes Torpedoboot der V-43-Klasse |  |  |
+v-4 | V 1-class large torpedo boat | Großes Torpedoboot der V-1-Klasse |  |  |
+
+ajax-1939 achilles-1939 | Leander-class light cruiser | Leichter Kreuzer der Leander-Klasse | 1939 | riverplate | 8x6in 4t2;8x21in tt
+exeter-1939 | York-class heavy cruiser | Schwerer Kreuzer der York-Klasse | 1939 | riverplate | 6x8in 3t2;6x21in tt
+admiral-graf-spee | Deutschland-class armoured ship, called a pocket battleship | Panzerschiff der Deutschland-Klasse, oft Westentaschen-Schlachtschiff genannt | 1939 | spee | 6x28cm 2t3;8x15cm s;8x53.3cm tt;2 planes
+bismarck | Bismarck-class battleship | Schlachtschiff der Bismarck-Klasse | 1941 | kbismarck | 8x38cm 4t2;12x15cm 6t2;16x10.5cm aa;16x3.7cm aa;4 planes
+prinz-eugen | Admiral Hipper-class heavy cruiser | Schwerer Kreuzer der Admiral-Hipper-Klasse | 1941 | danfs | 8x20.3cm 4t2;12x10.5cm aa;12x53.3cm tt
+hood | Admiral-class battlecruiser, single ship | Schlachtkreuzer der Admiral-Klasse, Einzelschiff | 1941 | kbismarck | 8x15in 4t2
+renown | Renown-class battlecruiser | Schlachtkreuzer der Renown-Klasse | 1941 | renown | 6x15in 3t2;20x4.5in 10t2;8x21in tt;~4 planes
+king-george-v prince-of-wales | King George V-class battleship of 1939 | Schlachtschiff der King-George-V-Klasse von 1939 | 1941 | pow | 10x14in 2t4+1t2;16x5.25in 8t2
+rodney | Nelson-class battleship | Schlachtschiff der Nelson-Klasse | 1941 | kbismarck | 9x16in 3t3;12x6in 6t2
+norfolk dorsetshire | Norfolk-class heavy cruiser | Schwerer Kreuzer der Norfolk-Klasse | 1941 |  | 8x8in 4t2;8x4in aa;8x21in tt
+suffolk | Kent-class heavy cruiser of the County type | Schwerer Kreuzer der Kent-Klasse, County-Typ | 1941 |  | 8x8in 4t2;8x4in aa
+ark-royal | Aircraft carrier, single ship | Flugzeugträger, Einzelschiff | 1941 | ark | 16x4.5in 8t2;~60 planes
+victorious | Illustrious-class aircraft carrier | Flugzeugträger der Illustrious-Klasse | 1941 |  | 16x4.5in 8t2;~36 planes
+cossack | Tribal-class destroyer | Zerstörer der Tribal-Klasse | 1939 |  | 8x4.7in 4t2;4x21in tt
+
+akagi | Aircraft carrier, single ship, begun as a battlecruiser | Flugzeugträger, Einzelschiff, als Schlachtkreuzer begonnen | 1942 | akagi | 6x20cm c;12x12cm aa;~63 planes
+kaga | Aircraft carrier, single ship, begun as a battleship | Flugzeugträger, Einzelschiff, als Schlachtschiff begonnen | 1942 |  | 10x20cm c;16x12.7cm aa;~72 planes
+soryu | Aircraft carrier, single ship | Flugzeugträger, Einzelschiff | 1942 | soryu | 12x12.7cm aa;~71 planes
+hiryu | Aircraft carrier, single ship | Flugzeugträger, Einzelschiff | 1942 | soryu | 12x12.7cm aa;~73 planes
+zuikaku | Shokaku-class aircraft carrier | Flugzeugträger der Shōkaku-Klasse | 1944 | oni222 | 16x12.7cm 8t2;~72 planes
+zuiho | Zuiho-class light aircraft carrier | Leichter Flugzeugträger der Zuihō-Klasse | 1944 | oni222 | 8x12.7cm 4t2;~30 planes
+~chitose2 | Chitose-class light aircraft carrier, a former seaplane tender | Leichter Flugzeugträger der Chitose-Klasse, früher Seeflugzeugträger | 1944 |  | 8x12.7cm 4t2;~30 planes
+~kirishima | Kongo-class fast battleship | Schnelles Schlachtschiff der Kongō-Klasse | 1942 | oni41 | 8x14in 4t2;8x12.7cm aa
+~tone | Tone-class heavy cruiser | Schwerer Kreuzer der Tone-Klasse | 1942 | oni222 | 8x20.3cm 4t2;8x12.7cm 4t2;12x61cm tt
+nagara | Nagara-class light cruiser | Leichter Kreuzer der Nagara-Klasse | 1942 |  | 7x14cm s;8x61cm tt
+isuzu | Nagara-class light cruiser, rebuilt against aircraft | Leichter Kreuzer der Nagara-Klasse, zur Flugabwehr umgebaut | 1944 |  | 6x12.7cm aa;8x61cm tt
+tama | Kuma-class light cruiser | Leichter Kreuzer der Kuma-Klasse |  |  |
+arashi hagikaze hamakaze isokaze maikaze nowaki tanikaze urakaze yukikaze | Kagero-class destroyer | Zerstörer der Kagerō-Klasse | 1942 | oni222 | 6x12.7cm 3t2;8x61cm tt
+kazagumo makigumo yugumo fujinami kiyoshimo | Yugumo-class destroyer | Zerstörer der Yūgumo-Klasse | 1942 | oni222 | 6x12.7cm 3t2;8x61cm tt
+asagumo michishio yamagumo | Asashio-class destroyer | Zerstörer der Asashio-Klasse | 1942 | oni222 | 6x12.7cm 3t2;8x61cm tt
+shimakaze | Destroyer, single ship | Zerstörer, Einzelschiff | 1944 | oni222 | 6x12.7cm 3t2;15x61cm tt
+~akizuki | Akizuki-class destroyer against aircraft | Flugabwehrzerstörer der Akizuki-Klasse | 1944 | oni222 | 8x10cm 4t2;4x61cm tt
+shigure | Shiratsuyu-class destroyer | Zerstörer der Shiratsuyu-Klasse | 1942 | oni41 | 5x12.7cm 2t2+1t1;8x61cm tt
+~fuso | Fuso-class battleship | Schlachtschiff der Fusō-Klasse | 1944 | oni41 | 12x14in 6t2;14x6in c;8x12.7cm aa
+~ise | Ise-class battleship with a flight deck aft | Schlachtschiff der Ise-Klasse mit Flugdeck am Heck | 1944 | oni222 | 8x14in 4t2;16x12.7cm aa
+nagato | Nagato-class battleship | Schlachtschiff der Nagato-Klasse | 1944 | oni222 | 8x16in 4t2;8x12.7cm aa
+~yamato | Yamato-class battleship | Schlachtschiff der Yamato-Klasse | 1941 | kbismarck | 9x46cm 3t3;12x15.5cm 4t3
+chokai | Takao-class heavy cruiser | Schwerer Kreuzer der Takao-Klasse | 1944 | oni41 | 10x20.3cm 5t2
+~myoko | Myoko-class heavy cruiser | Schwerer Kreuzer der Myōkō-Klasse | 1944 | oni41 | 10x20.3cm 5t2;8x12.7cm 4t2
+~mogami | Mogami-class heavy cruiser | Schwerer Kreuzer der Mogami-Klasse | 1944 | oni222 | 10x20.3cm 5t2;8x12.7cm 4t2;12x61cm tt
+mogami | Mogami-class cruiser with a deck for seaplanes | Kreuzer der Mogami-Klasse mit Deck für Seeflugzeuge | 1944 | oni222 | 6x20.3cm 3t2;8x12.7cm 4t2;12x61cm tt;~11 planes
+noshiro yahagi | Agano-class light cruiser | Leichter Kreuzer der Agano-Klasse | 1944 | oni222 | 6x15.2cm 3t2;4x8cm aa;8x61cm tt
+oyodo | Light cruiser, single ship | Leichter Kreuzer, Einzelschiff | 1944 | oni222 | 6x15.5cm 2t3;8x10cm 4t2
+
+~astoria | New Orleans-class heavy cruiser | Schwerer Kreuzer der New-Orleans-Klasse | 1942 | danfs | 9x8in 3t3;8x5in aa
+atlanta | Atlanta-class light cruiser | Leichter Kreuzer der Atlanta-Klasse | 1942 | danfs | 16x5in 8t2;8x21in tt
+~northampton | Northampton-class heavy cruiser | Schwerer Kreuzer der Northampton-Klasse | 1942 | danfs | 9x8in 3t3;8x5in aa
+pensacola | Pensacola-class heavy cruiser | Schwerer Kreuzer der Pensacola-Klasse | 1942 | danfs | 10x8in 2t3+2t2;8x5in aa
+portland | Portland-class heavy cruiser | Schwerer Kreuzer der Portland-Klasse | 1942 | danfs | 9x8in 3t3;8x5in aa
+~yorktown | Yorktown-class aircraft carrier | Flugzeugträger der Yorktown-Klasse | 1942 | danfs | 8x5in aa;~75 planes
+~sims | Sims-class destroyer | Zerstörer der Sims-Klasse | 1942 | danfs | 5x5in s;8x21in tt
+balch phelps | Porter-class destroyer | Zerstörer der Porter-Klasse | 1942 | danfs | 8x5in 4t2;8x21in tt
+benham | Benham-class destroyer | Zerstörer der Benham-Klasse |  |  |
+monaghan | Farragut-class destroyer | Zerstörer der Farragut-Klasse | 1942 | danfs | 5x5in s;8x21in tt
+monssen | Fletcher-class destroyer | Zerstörer der Fletcher-Klasse | 1944 | danfs | 5x5in s;10x21in tt
+~fletcher | Fletcher-class destroyer | Zerstörer der Fletcher-Klasse | 1944 | danfs | 5x5in s;10x21in tt
+~cleveland | Cleveland-class light cruiser | Leichter Kreuzer der Cleveland-Klasse | 1944 | danfs | 12x6in 4t3;12x5in 6t2
+california tennessee | Tennessee-class battleship | Schlachtschiff der Tennessee-Klasse | 1944 | danfs | 12x14in 4t3;16x5in 8t2
+mississippi | New Mexico-class battleship | Schlachtschiff der New-Mexico-Klasse | 1944 | danfs | 12x14in 4t3
+pennsylvania | Pennsylvania-class battleship | Schlachtschiff der Pennsylvania-Klasse | 1944 | danfs | 12x14in 4t3;16x5in 8t2
+~colorado | Colorado-class battleship | Schlachtschiff der Colorado-Klasse | 1944 | danfs | 8x16in 4t2
+~iowa | Iowa-class battleship | Schlachtschiff der Iowa-Klasse | 1944 | danfs | 9x16in 3t3;20x5in 10t2
+~essex | Essex-class aircraft carrier | Flugzeugträger der Essex-Klasse | 1944 | danfs | 12x5in aa;~90 planes
+~independence | Independence-class light aircraft carrier | Leichter Flugzeugträger der Independence-Klasse | 1944 | danfs | 26x40mm aa;~33 planes
+~casablanca | Casablanca-class escort carrier | Geleitträger der Casablanca-Klasse | 1944 | danfs | 1x5in s;~28 planes
+~butler | John C. Butler-class destroyer escort | Geleitzerstörer der John-C.-Butler-Klasse | 1944 | danfs | 2x5in s;3x21in tt
+~ptboat | Patrol torpedo boat | Schnellboot vom Typ PT |  |  |
+
+# Ships of the journeys
+egyptian | Seagoing ship of ancient Egypt | Seeschiff des alten Ägypten
+trader | Greek merchant sailing ship | Griechisches Handelsschiff
+phoenician | Phoenician ship with two banks of oars | Phönizisches Schiff mit zwei Ruderreihen
+trireme | Trireme, a Greek warship | Triere, ein griechisches Kriegsschiff
+sewn | Sewn merchant ship of the Indian Ocean | Genähtes Handelsschiff des Indischen Ozeans
+dhow | Dhow, an Arab merchant ship | Dau, ein arabisches Handelsschiff
+embassy | Japanese embassy ship | Japanisches Gesandtschaftsschiff
+bezaisen | Bezaisen, a Japanese coaster | Bezaisen, ein japanischer Küstensegler
+junk | Junk, a Chinese merchant ship | Dschunke, ein chinesisches Handelsschiff
+treasure | Treasure ship, a very large junk | Schatzschiff, eine sehr große Dschunke
+longship | Longship, a Norse warship | Langschiff, ein Kriegsschiff der Nordleute
+knarr | Knarr, a Norse cargo ship | Knorr, ein Frachtschiff der Nordleute
+rusboat | River boat of the Rus | Flussboot der Rus
+round | Round ship, a Mediterranean merchantman | Rundschiff, ein Handelsschiff des Mittelmeers
+caravel | Lateen-rigged caravel | Karavelle mit Lateinersegeln
+roundcaravel | Caravel with square sails | Karavelle mit Rahsegeln
+nina | Caravel | Karavelle
+santamaria | Nao, a small carrack | Nao, eine kleine Karacke
+carrack | Carrack | Karacke
+nau | Nau, a large Portuguese carrack | Nau, eine große portugiesische Karacke
+saogabriel | Nau, a carrack built for the voyage | Nau, eine für die Reise gebaute Karacke
+matthew | Small three-masted merchant ship | Kleines dreimastiges Handelsschiff
+victoria | Nao, a small carrack | Nao, eine kleine Karacke
+dauphine | Three-masted ship of the French navy | Dreimaster der französischen Flotte
+englishcarrack | English three-masted ship | Englischer Dreimaster
+galleon | Galleon | Galeone
+goldenhind | Small galleon | Kleine Galeone
+bautista | Galleon built in Japan | In Japan gebaute Galeone
+gabriel | Small bark of about 25 tons | Kleine Bark von etwa 25 Tonnen
+halvemaen | Dutch jacht of about 80 tons | Niederländische Jacht von etwa 80 Tonnen
+dutchship | Dutch three-masted merchant ship | Niederländisches dreimastiges Handelsschiff
+indiaman | East Indiaman, an armed merchant ship | Ostindienfahrer, ein bewaffnetes Handelsschiff
+englishship | English three-masted merchant ship | Englisches dreimastiges Handelsschiff
+koch | Koch, a Russian ship for the ice | Kotsche, ein russisches Schiff für das Eis
+strug | Strug, a Russian river boat | Strug, ein russisches Flussboot
+frederik | Flat-bottomed ship with sails and oars | Flachbodenschiff mit Segeln und Riemen
+lineship | Fourth-rate ship of the line, 60 guns | Linienschiff vierten Ranges, 60 Kanonen
+packet | Brig, called a packet boat, 14 guns | Brigg, Paketboot genannt, 14 Kanonen
+endeavour | Bark, a former Whitby collier | Bark, ein früheres Kohlenschiff aus Whitby
+resolution | Sloop of war, a former Whitby collier, 12 guns | Kriegssloop, ein früheres Kohlenschiff aus Whitby, 12 Kanonen
+frenchship | Storeship of the French navy | Versorgungsschiff der französischen Marine
+etoile | Storeship of the French navy | Versorgungsschiff der französischen Marine
+corvette | Corvette | Korvette
+spanishship | Corvette of the Spanish navy | Korvette der spanischen Marine
+bounty | Armed transport, a former merchant ship | Bewaffnetes Transportschiff, ein früheres Handelsschiff
+investigator | Sloop of war, a former collier | Kriegssloop, ein früheres Kohlenschiff
+discoverer | Sloop of war, 20 guns | Kriegssloop, 20 Kanonen
+ship | Three-masted merchant ship | Dreimastiges Handelsschiff
+oldship | Three-masted merchant ship | Dreimastiges Handelsschiff
+russianship | Sloop of war | Kriegssloop
+rurik | Brig, 8 guns | Brigg, 8 Kanonen
+brig | Brig | Brigg
+hecla | Bomb vessel | Bombenschiff
+victory | Paddle steamer | Raddampfer
+beagle | Brig-sloop rigged as a bark | Brigg-Sloop, als Bark getakelt
+vincennes | Sloop of war, 18 guns | Kriegssloop, 18 Kanonen
+erebus | Bomb vessel, strengthened for the ice | Bombenschiff, für das Eis verstärkt
+erebus1845 | Bomb vessel with a steam engine | Bombenschiff mit Dampfmaschine
+investigator1850 | Former merchant ship, strengthened for the ice | Früheres Handelsschiff, für das Eis verstärkt
+whaler | Whaling ship | Walfangschiff
+novara | Sailing frigate, 42 guns | Segelfregatte, 42 Kanonen
+tegetthoff | Auxiliary steamer for polar voyages | Segler mit Hilfsdampfmaschine für Polarfahrten
+challenger | Steam corvette | Dampfkorvette
+alert | Steam sloop | Dampfsloop
+vega | Steam whaler | Walfangdampfer
+jeannette | Former gunboat, strengthened for the ice | Früheres Kanonenboot, für das Eis verstärkt
+proteus | Steam sealer | Robbenfangdampfer
+fram framdrift | Polar ship, a three-masted schooner | Polarschiff, ein dreimastiger Schoner
+belgica | Polar ship, a former whaler | Polarschiff, ein früherer Walfänger
+southerncross | Polar ship, a former whaler | Polarschiff, ein früherer Walfänger
+zarya | Polar ship with sails and steam | Polarschiff mit Segeln und Dampf
+discovery | Research ship with sails and steam, a bark | Forschungsschiff mit Segeln und Dampf, eine Bark
+gauss | Research ship with sails and steam | Forschungsschiff mit Segeln und Dampf
+antarctic | Polar ship, a former whaler | Polarschiff, ein früherer Walfänger
+argentine | Corvette with steam engine | Korvette mit Dampfmaschine
+scotia | Polar ship, a former whaler | Polarschiff, ein früherer Walfänger
+francais | Polar ship, a three-masted schooner | Polarschiff, ein dreimastiger Schoner
+pourquoipas | Research ship with sails and steam, a bark | Forschungsschiff mit Segeln und Dampf, eine Bark
+nimrod | Polar ship, a former sealer | Polarschiff, ein früherer Robbenfänger
+kainan | Polar ship, a former fishing schooner | Polarschiff, ein früherer Fischereischoner
+deutschland | Polar ship, a former whaler | Polarschiff, ein früherer Walfänger
+karluk | Steam whaler, a brigantine | Walfangdampfer, eine Brigantine
+endurance | Polar ship, a barquentine with steam engine | Polarschiff, eine Schonerbark mit Dampfmaschine
+aurora | Polar ship, a former whaler | Polarschiff, ein früherer Walfänger
+maud | Polar ship with sails and a motor | Polarschiff mit Segeln und Motor
+gjoa | Sloop with a small motor | Einmaster mit kleinem Motor
+spray | Yawl, a one-man boat | Yawl, von einem Mann gesegelt
+stroch | Police schooner, strengthened for the ice | Polizeischoner, für das Eis verstärkt
+schooner | Schooner | Schoner
+gypsymoth | Ketch, a yacht for one man | Ketsch, eine Jacht für einen Mann
+suhaili | Ketch, a wooden yacht | Ketsch, eine hölzerne Jacht
+mazurek | Sailing yacht with one mast | Segeljacht mit einem Mast
+steamer | Cargo and passenger steamer | Fracht- und Passagierdampfer
+sailsteamer | Steamer with full sails | Dampfer mit voller Besegelung
+paddler | Paddle steamer | Raddampfer
+nilesteamer | Paddle steamer for the river | Raddampfer für den Fluss
+dahabeah | Dahabeah, a sailing boat of the Nile | Dahabije, ein Segelboot des Nils
+liner | Ocean liner | Ozeandampfer
+icebreaker | Icebreaker | Eisbrecher
+bowring | Motor ship, strengthened for the ice | Motorschiff, für das Eis verstärkt
+polarstern | Research icebreaker | Forschungseisbrecher
+nautilus | Nuclear submarine | Atom-U-Boot
+trieste | Bathyscaphe | Bathyscaph
+kontiki | Balsa raft | Balsafloß
+ra | Papyrus boat | Papyrusboot
+tigris | Reed boat | Schilfboot
+hokulea | Double canoe | Doppelkanu
+brendan | Currach, a boat of hides | Currach, ein Boot aus Häuten
+heretique | Rubber boat | Schlauchboot
+birch | Birch bark canoe | Kanu aus Birkenrinde
+dugout | Dugout canoe | Einbaum
+rowboat | Rowing boat | Ruderboot
+whaleboat | Whaleboat | Walboot
+launch | Ship’s launch | Barkasse, ein Beiboot
+caird | Ship’s boat, a whaler with a deck of canvas | Beiboot, ein Walboot mit einem Deck aus Segeltuch
+powell | River boat for rowing | Flussboot zum Rudern
+brigantine | River brigantine, rowed and sailed | Flussbrigantine, gerudert und gesegelt
+ladyalice | Rowing boat in five sections | Ruderboot in fünf Teilen
+titanic | Olympic-class ocean liner | Ozeandampfer der Olympic-Klasse
+carpathia | Passenger steamer | Passagierdampfer
+
+# ? words of the English type | explanation in English | in German. The first line that fits is taken.
+? first-rate | The British navy sorted her ships by guns into six rates. A first-rate had three gun decks and 100 guns or more. | Die britische Marine teilte ihre Schiffe nach Kanonen in sechs Ränge ein. Ein Schiff ersten Ranges hatte drei Kanonendecks und mindestens 100 Kanonen.
+? second-rate | A second-rate had three gun decks like the largest ships but fewer guns, mostly 90 to 98. | Ein Schiff zweiten Ranges hatte drei Kanonendecks wie die größten Schiffe, aber weniger Kanonen, meist 90 bis 98.
+? third-rate | A third-rate had 64 to 84 guns, mostly on two decks. The ship of 74 guns was the backbone of the battle fleets. | Ein Schiff dritten Ranges hatte 64 bis 84 Kanonen, meist auf zwei Decks. Das Schiff mit 74 Kanonen war das Rückgrat der Schlachtflotten.
+? fourth-rate | A fourth-rate had two gun decks and about 40 to 60 guns. After 1750 she was thought too weak for the line of battle. | Ein Schiff vierten Ranges hatte zwei Kanonendecks und etwa 40 bis 60 Kanonen. Nach 1750 galt es als zu schwach für die Schlachtlinie.
+? fifth-rate | Frigates of the fifth rate carried 30 to 44 guns. They scouted for the fleet, hunted merchant ships and guarded convoys. | Fregatten fünften Ranges trugen 30 bis 44 Kanonen. Sie klärten für die Flotte auf, jagten Handelsschiffe und schützten Geleitzüge.
+? sixth-rate | The sixth rate, with 20 to 28 guns, was the smallest that a captain of full rank commanded. | Der sechste Rang mit 20 bis 28 Kanonen war der kleinste, den ein Kapitän vollen Ranges führte.
+? ship of the line | A ship of the line was strong enough to stand in the line of battle, where fleets sailed one ship behind the other and fired their broadsides. | Ein Linienschiff war stark genug für die Schlachtlinie, in der die Schiffe einer Flotte hintereinander fuhren und ihre Breitseiten abfeuerten.
+? battlecruiser | A battlecruiser had the guns of a battleship but thinner armour, so that she could be faster. | Ein Schlachtkreuzer hatte die Geschütze eines Schlachtschiffs, aber dünnere Panzerung, damit er schneller fuhr.
+? pre-dreadnought | Before HMS Dreadnought of 1906 a battleship had only four of the heaviest guns and many of middle size. | Vor der HMS Dreadnought von 1906 hatte ein Linienschiff nur vier schwerste Geschütze und viele mittlere.
+? paddle corvette | A warship with steam engine and paddle wheels, a little smaller than a frigate. | Ein Kriegsschiff mit Dampfmaschine und Schaufelrädern, etwas kleiner als eine Fregatte.
+? repair ship | A ship with workshops that repaired the fleet on its way. | Ein Schiff mit Werkstätten, das die Flotte unterwegs reparierte.
+? coastal battleship | A small armoured ship with heavy guns, built to defend the coast and not for the open sea. | Ein kleines Panzerschiff mit schweren Geschützen, gebaut für die Küste und nicht für die hohe See.
+? battleship | The battleship was the strongest ship of the fleet, with the heaviest guns and the thickest armour. | Das Schlachtschiff war das stärkste Schiff der Flotte, mit den schwersten Geschützen und der dicksten Panzerung.
+? armoured ship | A fast ship with heavy guns and light armour, made for long voyages against merchant ships. | Ein schnelles Schiff mit schweren Geschützen und leichter Panzerung, gedacht für lange Fahrten gegen Handelsschiffe.
+? armoured cruiser | An armoured cruiser had a belt of armour on her sides. Fast and strong, she scouted and fought beside the battleships before 1914. | Ein Panzerkreuzer trug einen Panzergürtel an den Seiten. Schnell und stark klärte er auf und kämpfte vor 1914 neben den Linienschiffen.
+? protected cruiser | A protected cruiser had no armour on her sides, only a curved armoured deck above the engines. | Ein Geschützter Kreuzer hatte keinen Panzer an den Seiten, nur ein gewölbtes Panzerdeck über den Maschinen.
+? heavy cruiser | Heavy cruisers carried guns of 20.3 cm (8 inches), the most that the naval treaties of 1922 and 1930 allowed. | Schwere Kreuzer trugen Geschütze von 20,3 cm (8 Zoll), das Höchste, was die Flottenverträge von 1922 und 1930 erlaubten.
+? light cruiser | Light cruisers were fast ships with guns of about 10 to 15 cm. They scouted, led destroyers and guarded larger ships. | Leichte Kreuzer waren schnelle Schiffe mit Geschützen von etwa 10 bis 15 cm. Sie klärten auf, führten Zerstörer und schützten größere Schiffe.
+? auxiliary cruiser | In war navies put guns on fast liners to watch the sea lanes. | Im Krieg bewaffneten Marinen schnelle Passagierschiffe, um die Seewege zu überwachen.
+? merchant cruiser | In war navies put guns on fast liners to watch the sea lanes. | Im Krieg bewaffneten Marinen schnelle Passagierschiffe, um die Seewege zu überwachen.
+? cruiser | Cruisers were faster than battleships. They scouted, guarded trade and hunted enemy merchant ships. | Kreuzer waren schneller als Schlachtschiffe. Sie klärten auf, schützten den Handel und jagten feindliche Handelsschiffe.
+? flotilla leader | A larger destroyer that led a flotilla and carried its commander. | Ein größerer Zerstörer, der eine Flottille anführte und ihren Befehlshaber trug.
+? escort | Small and cheap to build, these ships guarded convoys and landings. | Kleine, billig zu bauende Schiffe, die Geleitzüge und Landungen schützten.
+? destroyer | Destroyers were small and very fast. They guarded large ships and attacked with torpedoes. | Zerstörer waren klein und sehr schnell. Sie schützten große Schiffe und griffen mit Torpedos an.
+? torpedo boat | Small and very fast, the torpedo boat could sink a battleship with a torpedo. | Klein und sehr schnell konnte das Torpedoboot mit einem Torpedo ein Schlachtschiff versenken.
+? seaplane carrier | Seaplanes were lifted onto the water by crane and took off from there. | Wasserflugzeuge wurden mit dem Kran aufs Wasser gesetzt und starteten von dort.
+? aircraft carrier | Her planes were her weapon. They found and struck the enemy far beyond the range of any gun. | Die Flugzeuge waren ihre Waffe. Sie fanden und trafen den Gegner weit jenseits der Reichweite aller Geschütze.
+? turret ram | An armoured steamer with a few heavy guns in turrets and a ram at the bow. | Ein gepanzerter Dampfer mit wenigen schweren Geschützen in Türmen und einem Rammsporn am Bug.
+? casemate ironclad | Her guns stood in a sloping house of iron on a very low hull. | Die Geschütze standen in einem schrägen Haus aus Eisen auf einem sehr niedrigen Rumpf.
+? monitor | A very low armoured ship with one or two heavy guns in a turning turret. | Ein sehr niedriges Panzerschiff mit einem oder zwei schweren Geschützen in einem Drehturm.
+? trireme | Three banks of oars and about 170 rowers gave the trireme her speed. Her weapon was the ram. | Drei Ruderreihen und etwa 170 Ruderer gaben der Triere ihre Geschwindigkeit. Ihre Waffe war der Rammsporn.
+? junk | Junks have sails stiffened with battens, which one can take in quickly, and a hull divided by bulkheads. | Dschunken haben Segel mit Latten, die sich schnell bergen lassen, und einen durch Schotten geteilten Rumpf.
+? caravel | The caravel was light, shallow and good at sailing towards the wind. The Portuguese explored the coast of Africa with it. | Die Karavelle war leicht, hatte wenig Tiefgang und segelte gut gegen den Wind. Die Portugiesen erkundeten mit ihr die Küste Afrikas.
+? carrack | The carrack was a round, roomy ship with high castles and three masts, made for long voyages with much cargo. | Die Karacke war ein rundes, geräumiges Schiff mit hohen Aufbauten und drei Masten, gebaut für lange Reisen mit viel Fracht.
+? galleon | The galleon was longer and lower than the carrack and carried guns along her sides. | Die Galeone war länger und niedriger als die Karacke und trug Kanonen an den Seiten.
+? indiaman | East Indiamen were the large merchant ships of the trading companies. They carried guns against pirates and enemies. | Ostindienfahrer waren die großen Handelsschiffe der Kompanien. Sie trugen Kanonen gegen Seeräuber und Feinde.
+? collier | Colliers carried coal along the English coast. They were strong and roomy, and their flat bottom could take the ground. | Diese Kohlenschiffe fuhren an der englischen Küste. Sie waren stark und geräumig und konnten mit ihrem flachen Boden trockenfallen.
+? bomb vessel | Bomb vessels were built very strongly to carry mortars. That made them good ships for the ice. | Bombenschiffe waren sehr stark gebaut, um Mörser zu tragen. Das machte sie zu guten Schiffen für das Eis.
+? sloop of war | A sloop of war was smaller than a frigate and had her guns on one deck. The word tells the size of the command, not the rig. | Eine Kriegssloop war kleiner als eine Fregatte und hatte ihre Kanonen auf einem Deck. Das Wort nennt den Rang des Schiffs, nicht die Takelung.
+? steam sloop | A small warship with sails and a steam engine, used on distant stations. | Ein kleines Kriegsschiff mit Segeln und Dampfmaschine, eingesetzt auf fernen Stationen.
+? corvette | A corvette was a warship a little smaller than a frigate, with her guns on one deck. | Eine Korvette war ein Kriegsschiff, etwas kleiner als eine Fregatte, mit den Kanonen auf einem Deck.
+? sailing frigate | A frigate was a fast warship with her main guns on one covered deck. | Eine Fregatte war ein schnelles Kriegsschiff mit der Hauptbewaffnung auf einem gedeckten Deck.
+? brig | A brig has two masts, both with square sails. | Eine Brigg hat zwei Masten, beide mit Rahsegeln.
+? barquentine | A barquentine has three masts or more, with square sails on the first only. She needs fewer hands than a full-rigged ship. | Eine Schonerbark hat drei oder mehr Masten und nur am ersten Rahsegel. Sie braucht weniger Leute als ein Vollschiff.
+? bark | A bark has three masts, with square sails on the first two and a fore-and-aft sail on the last. | Eine Bark hat drei Masten, Rahsegel an den ersten beiden und ein Schratsegel am letzten.
+? whaler | Whalers for the northern ice were built of thick wood and had room for boats and oil. | Walfänger für das Nordmeer waren aus dickem Holz gebaut und hatten Platz für Boote und Tran.
+? sealer | Sealers from Newfoundland and Norway were built to push through drift ice. | Robbenfänger aus Neufundland und Norwegen waren dafür gebaut, durch Treibeis zu fahren.
+? polar ship | Polar ships had a very thick hull, a strong bow and room for stores for years. | Polarschiffe hatten einen sehr dicken Rumpf, einen starken Bug und Platz für Vorräte über Jahre.
+? schooner | A schooner has two masts or more with fore-and-aft sails and needs only a small crew. | Ein Schoner hat zwei oder mehr Masten mit Schratsegeln und braucht nur wenige Leute.
+? ketch | A ketch has two masts, the after one shorter and standing before the rudder. | Eine Ketsch hat zwei Masten, der hintere ist kürzer und steht vor dem Ruder.
+? yawl | A yawl has a small second mast right at the stern, behind the rudder post. | Eine Yawl hat einen kleinen zweiten Mast ganz am Heck, hinter dem Ruder.
+? paddle steamer | Two wheels at the sides drove her. They worked well in calm and shallow water but suffered in high seas. | Zwei Räder an den Seiten trieben sie an. In ruhigem, flachem Wasser liefen sie gut, bei hoher See litten sie.
+? ocean liner | Ocean liners carried passengers and mail on fixed days between the continents. | Ozeandampfer brachten Passagiere und Post an festen Tagen zwischen den Kontinenten.
+? bathyscaphe | A steel sphere for the crew hangs below a float of petrol, which is lighter than water. | Eine Stahlkugel für die Besatzung hängt unter einem Auftriebskörper mit Benzin, das leichter ist als Wasser.
+? whaleboat | A light boat, pointed at both ends, that could be rowed ahead and astern. | Ein leichtes, an beiden Enden spitzes Boot, das vorwärts und rückwärts gerudert werden konnte.
