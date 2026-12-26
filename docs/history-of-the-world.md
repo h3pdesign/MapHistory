@@ -77,9 +77,10 @@ Athens opens in the same way as Rome, also with the link `#athens-3d`. It shows 
 
 Paris opens with the link `#paris-3d` and shows the years 1610 to 1789, first 1700. The view is made to be seen from high above: every house along its street, gardens, rows of trees and the striped fields around the city.
 
-- **From the plan:** outlines, names and years of buildings, squares, gardens and bridges, and the streets of today that already existed. `data/plans/paris-town.txt` adds what only the 3D view needs, such as quarters with their years, streets that are gone, rows of trees and courts.
-- **Estimated:** all heights without a source on the card, towers and roofs of most churches, how densely each quarter was built and when.
-- **Invented:** single houses, trees and fields. Many old streets that Haussmann replaced are missing, so houses there follow made-up lanes.
+- **From the plan:** outlines, names and years of buildings, squares, gardens and bridges. `data/plans/paris-town.txt` adds what only the 3D view needs, such as quarters with their years, streets that are gone, rows of trees and courts.
+- **From the survey of 1810 to 1836:** streets and about 28,000 houses of the old city and most quarters around it, after the plans that Philibert Vasserot drew of every block, digitised by [ALPAGE](https://alpage.huma-num.fr) (ODbL), from Stanford: [buildings](https://purl.stanford.edu/kk239hv5615) and [streets](https://purl.stanford.edu/db591kz1574). Each house is simplified to rectangles.
+- **Estimated:** all heights without a source on the card, towers and roofs of most churches, how densely each quarter was built and when, and which of the surveyed houses stood in 1700.
+- **Invented:** the houses of the outer quarters along their streets, trees and fields.
 - **Ground:** [IGN RGE ALTI](https://geoservices.ign.fr/rgealti), Licence Ouverte 2.0, with the river at 26.5 metres. The hills are those of today.
 
 `src/paris3d.js` describes the city, `src/europeanModels.js` holds churches, palaces and forts, and `src/cityTown.js` reads the houses and draws the fields. `scripts/city3d.py paris` makes the ground and `scripts/cityhouses.py` the houses and trees (`paris-town.json` and `paris-town.dem`). Another European city can use all of it with `town`, `fields` and `labels:'light'`.
