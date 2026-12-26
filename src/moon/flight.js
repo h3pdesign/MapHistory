@@ -141,7 +141,7 @@ export function flight(m,pads,ground=()=>1,tall=0){
     const travel=(id,seconds,curve,look0,look1,extra)=>phase(id,seconds,u=>{
       const v=u*.8+ease(u)*.2,p=curve.getPoint(v),way=curve.getTangent(v),w=smoothstep(u,.03,.3)*(1-smoothstep(u,.62,.92))
       const near=u<.5?look0:look1
-      return {craft:{p,ahead:id==='back'?turned(way,p,smoothstep(u,.82,1)):way,...extra?.(u)},burn:id==='out'&&u<.1,camera:{F:p.clone().lerp(new V(-GAP/2,0,0),w*.6),up:near.up.clone().lerp(Y,w).normalize(),dir:near.dir.clone().lerp(new V(.12,.86,.5),w).normalize(),d:lerp(near.d,33,w)}}
+      return {craft:{p,ahead:id==='back'?turned(way,p,smoothstep(u,.82,1)):way,...extra?.(u)},burn:id==='out'&&u<.1,camera:{F:p.clone().lerp(new V(-GAP/2,0,0),w*.3),up:near.up.clone().lerp(Y,w).normalize(),dir:near.dir.clone().lerp(new V(.12,.86,.5),w).normalize(),d:lerp(near.d,33,w)}}
     },{curve})
     // The heat shield has to come first in the end.
     const turned=(way,p,k)=>way.clone().multiplyScalar(1-2*k).addScaledVector(p.clone().sub(EARTH).normalize(),Math.sin(Math.PI*k)).normalize()

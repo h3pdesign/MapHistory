@@ -244,7 +244,7 @@ export function createMoon(leave){
   }).catch(e=>{loading=null;throw e})
   let making
   const stand=()=>making??=import('./moon/scene.js').then(async ({createScene})=>{
-    scene=await createScene(stage,{language:()=>language,changed:p=>player.update?.(p),pick:hit=>{
+    scene=await createScene(stage,{language:()=>language,changed:p=>player.update?.(p),left:()=>{leaving();mode='moon';asked++;mark()},pick:hit=>{
       if(hit.m)return show(hit.m)
       // A launch site shows everything that started there.
       leaving();current=null;search.value=data.pads[hit.pad].n[language==='de'?1:0].toLowerCase();list();padPage(hit.pad)
