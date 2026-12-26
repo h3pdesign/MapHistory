@@ -402,7 +402,7 @@ father: q1236548
 [q1215548] Marcus Papirius Crassus | Marcus Papirius Crassus
 wd: Q1215548
 gens: Papirii
-[q745715] Caius Furius Pacilus Fusus | Gaius Furius Pacilus Fusus
+[q745715] Gaius Furius Pacilus Fusus | Gaius Furius Pacilus Fusus
 wd: Q745715
 gens: Furii
 [q1227230] Proculus Geganius Macerinus | Proculus Geganius Macerinus
@@ -523,7 +523,7 @@ father: q616864
 wd: Q435392
 gens: Manlii
 died: -384 | Rome | Rom
-[q1623851] Lucius Aemilius L.f. Mamercinus | Lucius Aemilius Mamercinus
+[q1623851] Lucius Aemilius Mamercinus | Lucius Aemilius Mamercinus
 wd: Q1623851
 gens: Aemilii
 [q957585] Lucius Sextius Lateranus | Lucius Sextius Lateranus
@@ -550,7 +550,7 @@ gens: Genucii
 wd: Q762148
 gens: Licinii
 born: ~-400 | Ancient Rome | Römisches Reich
-[q1223522] Caius Poetelius Libo Visolus | Caius Poetelius Libo Visolus
+[q1223522] Gaius Poetelius Libo Visolus | Caius Poetelius Libo Visolus
 wd: Q1223522
 gens: Poetelii
 [q709224] Marcus Fabius Ambustus | Marcus Fabius Ambustus
@@ -1256,7 +1256,7 @@ father: q318718
 wd: Q318879
 gens: Flaminii
 born: ~-275 | Rome | Rom
-died: -217-06-22 | province of Perugia | Provinz Perugia
+died: -217-06-21 | province of Perugia | Provinz Perugia
 [q581419] Publius Furius Philus | Publius Furius Philus
 wd: Q581419
 gens: Furii
@@ -1842,7 +1842,7 @@ born: ~-196 | Ancient Rome | Römisches Reich
 wd: Q1275931
 gens: Postumii
 born: ~-191 | Ancient Rome | Römisches Reich
-[q334915] Lucius Calpurnius Piso Cesoninus | Lucius Calpurnius Piso Caesoninus
+[q334915] Lucius Calpurnius Piso Caesoninus | Lucius Calpurnius Piso Caesoninus
 wd: Q334915
 gens: Calpurnii
 father: q776877
@@ -2058,7 +2058,7 @@ gens: Sextii
 wd: Q3656496
 gens: Cassii
 father: q714622
-[q1983920] Titus Quintius Flamininus | Titus Quintius Flamininus
+[q1983920] Titus Quinctius Flamininus | Titus Quinctius Flamininus
 wd: Q1983920
 gens: Quinctii
 born: ~-166 | Ancient Rome | Römisches Reich
@@ -2500,7 +2500,7 @@ father: q943702
 wd: Q366203
 gens: Cornelii
 born: ~-114 | Ancient Rome | Römisches Reich
-died: -63-12-07 | Rome | Rom
+died: -63-12-05 | Rome | Rom
 [q5881568] Gnaeus Aufidius Orestes | Gnaeus Aufidius Orestes
 wd: Q5881568
 gens: Aufidii
@@ -2715,7 +2715,7 @@ gens: Aemilii
 born: ~-90 | Ancient Rome | Römisches Reich
 died: -13 | Circeii | Circeii
 father: q435329
-[q1283535] Quintus Fabius Maximus Sanga | Quintus Fabius Maximus
+[q1283535] Quintus Fabius Maximus | Quintus Fabius Maximus
 wd: Q1283535
 gens: Fabii
 died: -45 | Rome | Rom
@@ -3223,7 +3223,6 @@ wd: Q716731
 gens: Cornelii
 born: ~-34
 died: 2
-father: q729415
 [q666605] Lucius Aelius Lamia | Lucius Aelius Lamia
 wd: Q666605
 gens: Aelii
@@ -3333,7 +3332,6 @@ wd: Q1226456
 gens: Cornelii
 born: ~-30
 died: 23
-father: q729415
 [q761736] Junius Blaesus | Quintus Iunius Blaesus
 wd: Q761736
 gens: Junii
@@ -3409,7 +3407,7 @@ died: 36
 [q1238473] Lucius Norbanus Balbus | Lucius Norbanus Balbus
 wd: Q1238473
 gens: Norbani
-died: 41-01-23 | Rome | Rom
+died: 41-01-24 | Rome | Rom
 father: q662621
 [q715494] Publius Petronius | Publius Petronius
 wd: Q715494
@@ -3550,9 +3548,8 @@ gens: Naevii
 [q120015] Sejanus | Lucius Aelius Seianus
 wd: Q120015
 gens: Aelii, Seii
-born: -20-06-03 | Volsinii | Volsinii
-died: 31-10-16 | Rome | Rom
-father: q778051
+born: ~-20 | Volsinii | Volsinii
+died: 31-10-18 | Rome | Rom
 [q1365457] Faustus Cornelius Sulla | Faustus Cornelius Sulla
 wd: Q1365457
 gens: Cornelii
@@ -3742,7 +3739,7 @@ gens: Volasenni
 wd: Q537235
 gens: Flavii
 born: ~8 | Rieti | Rieti
-died: 69-12-23 | Capitoline Hill | Kapitol
+died: 69-12-20 | Capitoline Hill | Kapitol
 [q643829] Gaius Calpetanus Rantius Sedatus | Gaius Calpetanus Rantius Sedatus
 wd: Q643829
 gens: Calpetani
@@ -3752,8 +3749,7 @@ gens: Vipstani
 [q1235522] Lucius Vitellius | Lucius Vitellius
 wd: Q1235522
 gens: Vitellii
-born: 15-09-24 | Nuceria | Nuceria
-died: 69-07-13 | Terracina | Terracina
+died: 69-12 | Terracina | Terracina
 father: q351491
 [q17417188] Quintus Veranius | Quintus Veranius
 wd: Q17417188
@@ -3878,7 +3874,6 @@ father: q1216093
 [q1237478] Gaius Vipstanus Apronianus | Gaius Vipstanus Apronianus
 wd: Q1237478
 died: 86
-father: q535097
 [q673460] Gaius Fonteius Capito | Gaius Fonteius Capito
 wd: Q673460
 gens: Fonteii
@@ -3976,7 +3971,7 @@ died: 66 | Rome | Rom
 [q469118] Gaius Calpurnius Piso | Gaius Calpurnius Piso
 wd: Q469118
 gens: Calpurnii
-died: 65-04-21 | Rome | Rom
+died: 65-04 | Rome | Rom
 father: q311545
 [q12275999] Gaius Luccius Telesinus | Gaius Luccius Telesinus
 wd: Q12275999
@@ -4034,9 +4029,6 @@ wd: Q1032689
 gens: Flavii
 born: ~30 | Rome | Rom
 father: q537235
-[q11263725] Roscius Regulus | Roscius Regulus
-wd: Q11263725
-gens: Roscii
 [q1225299] Gnaeus Arrius Antoninus | Gnaeus Arrius Antoninus
 wd: Q1225299
 gens: Arrii
@@ -4050,7 +4042,6 @@ gens: Flavii
 [q344278] Gnaeus Arulenus Caelius Sabinus | Gnaeus Arulenus Caelius Sabinus
 wd: Q344278
 gens: Aruleni, Caelii, Flavii
-father: q537235
 [q611287] Lucius Pompeius Vopiscus | Lucius Pompeius Vopiscus
 wd: Q611287
 gens: Pompeii
@@ -4060,7 +4051,6 @@ gens: Roscii, Rosii
 [q767961] Gnaeus Caecilius Simplex | Gnaeus Caecilius Simplex
 wd: Q767961
 gens: Caecilii
-died: 69-12-23 | Rome | Rom
 [q953748] Fabius Valens | Fabius Valens
 wd: Q953748
 gens: Fabii
@@ -4152,7 +4142,7 @@ gens: Arruntii
 wd: Q272082
 gens: Julii
 born: 40-06-13 | Forum Iulii | Forum Iulii
-died: 93-08-25 | Rome | Rom
+died: 93-08-23 | Rome | Rom
 [q41597651] Lucius Luscius Ocrea | Lucius Luscius Ocrea
 wd: Q41597651
 gens: Luscii
@@ -7040,7 +7030,6 @@ wd: Q3745066
 gens: Flavii
 [q1439380] Varanes | Varanes
 wd: Q1439380
-died: 451-07-02 | Vaspurakan | Vaspurakan
 [q3655931] Tertullus | Tertullus
 wd: Q3655931
 died: 411
@@ -7105,7 +7094,7 @@ wd: Q3618741
 [q185476] Aëtius | Flavius Aëtius
 wd: Q185476
 born: ~395 | Silistra | Silistra
-died: 454-09-20 | Ravenna | Ravenna
+died: 454-09-21 | Ravenna | Ravenna
 [q2329031] Valerius | Valerius
 wd: Q2329031
 gens: Valerii
@@ -7200,7 +7189,7 @@ gens: Flavii
 [q309845] Ricimer | Ricimer
 wd: Q309845
 born: ~405
-died: 472-08-17 | Rome | Rom
+died: 472-08-18 | Rome | Rom
 [q888538] Patricius | Patricius
 wd: Q888538
 died: 471 | Constantinople | Konstantinopel
@@ -7237,7 +7226,6 @@ wd: Q3981690
 wd: Q1136565
 gens: Flavii
 [johannes467] Johannes | Johannes
-[marcianus469] Marcianus | Marcianus
 [q927711] Messius Phoebus Severus | Messius Phoebus Severus
 wd: Q927711
 gens: Flavii
@@ -7250,7 +7238,7 @@ wd: Q1147557
 wd: Q24935234
 gens: Rufii
 father: q3942350
-[q882941] Marcian | Markian der Jüngere
+[q882941] Marcianus | Marcianus
 wd: Q882941
 died: 484
 father: anthemius
@@ -7276,8 +7264,8 @@ gens: Marii
 father: q921632
 [q105105] Theodoric the Great | Theoderich der Große
 wd: Q105105
-born: 454-05-11 | Carnuntum | Carnuntum
-died: 526-08-28 | Ravenna | Ravenna
+born: ~454 | Pannonia | Pannonien
+died: 526-08-30 | Ravenna | Ravenna
 [q631833] Quintus Aurelius Memmius Symmachus | Quintus Aurelius Memmius Symmachus
 wd: Q631833
 gens: Memmii
@@ -7347,7 +7335,7 @@ gens: Avieni
 father: q3617461
 [q960953] Pompeius | Flavius Pompeius
 wd: Q960953
-died: 532-01-17 | Constantinople | Konstantinopel
+died: 532-01-19 | Constantinople | Konstantinopel
 father: q1118217
 [avienus502] Avienus the Younger | Avienus der Jüngere
 [q3656025] Probus | Probus
@@ -7382,7 +7370,7 @@ gens: Flavii
 [q102851] Boethius | Boethius
 wd: Q102851
 born: ~480 | Rome | Rom
-died: 524-10-25 | Pavia | Pavia
+died: ~524 | Pavia | Pavia
 father: q579432
 [felix511] Arcadius Placidus Magnus Felix | Arcadius Placidus Magnus Felix
 [q1118217] Flavius Secundinus | Flavius Secundinus

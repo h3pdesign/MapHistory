@@ -56,7 +56,6 @@ wd: Q1409
 term: emperor 37-03-18 to 41-01-24
 father: germanicus
 mother: agrippinamaior
-adopted: tiberius
 text: The son of the popular Germanicus grew up in army camps, where he got his nickname, “little boot”. After less than four years officers of the Praetorian Guard murdered him. | Der Sohn des beliebten Germanicus wuchs in Heerlagern auf, wo er seinen Beinamen „Stiefelchen“ bekam. Nach nicht einmal vier Jahren ermordeten ihn Offiziere der Prätorianergarde.
 born: 12-08-31 | Antium | Antium
 died: 41-01-24 | Palatine Hill | Palatin
@@ -115,7 +114,7 @@ picture: Stockholm - Antikengalerie 4 - Büste Kaiser Galba.jpg | Ancient portra
 [otho] Otho | Otho
 wd: Q1416
 term: emperor 69-01-15 to 69-04-16
-text: Once a friend of Nero and the first husband of Poppaea, he ruled for three months. After losing the battle of Bedriacum he took his own life. | Der frühere Freund Neros und erste kaiserliche Ehemann Poppaeas regierte drei Monate. Nach der verlorenen Schlacht von Bedriacum nahm er sich das Leben.
+text: Once a friend of Nero and the husband of Poppaea before him, he ruled for three months. After losing the battle of Bedriacum he took his own life. | Der frühere Freund Neros, der vor ihm mit Poppaea verheiratet war, regierte drei Monate. Nach der verlorenen Schlacht von Bedriacum nahm er sich das Leben.
 born: 32-04-28 | Ferentium | Ferentium
 died: 69-04-16 | Brixellum | Brixellum
 picture: Oth001.jpg | Ancient portrait | Antikes Bildnis
@@ -174,7 +173,7 @@ text: Five emperors in a row adopted their successor, mostly because they had no
 [nerva] Nerva | Nerva
 wd: Q1424
 term: emperor 96-09-18 to 98-01-27
-text: The Senate chose the elderly lawyer after Domitian’s murder. Under pressure from the Guard he adopted the general Trajan. | Der Senat wählte den alten Juristen nach dem Mord an Domitian. Unter dem Druck der Garde adoptierte er den Feldherrn Trajan.
+text: The Senate chose the elderly senator after Domitian’s murder. Under pressure from the Guard he adopted the general Trajan. | Der Senat wählte den alten Senator nach dem Mord an Domitian. Unter dem Druck der Garde adoptierte er den Feldherrn Trajan.
 born: 30-11-08 | Narni | Narni
 died: 98-01-27 | Gardens of Sallust | Horti Sallustiani
 picture: Head of Marcus Cocceius Nerva in Museo Nazionale Romano.jpg | Ancient portrait | Antikes Bildnis
@@ -370,7 +369,7 @@ term: emperor 218-05 to 218-06
 father: macrinus
 text: Macrinus named his son, about nine years old, junior emperor and in the end co-emperor. He was caught and killed while fleeing to the Parthians. | Macrinus ernannte seinen etwa neunjährigen Sohn zum Unterkaiser und zuletzt zum Mitkaiser. Auf der Flucht zu den Parthern wurde er gefasst und getötet.
 born: 208-09-14
-died: 218-06-08 | Antioch | Antiochia am Orontes
+died: 218-06 | Zeugma | Zeugma
 picture: Aureus Diadumenianus (obverse).jpg | Coin with this portrait | Münze mit diesem Bildnis
 face: .5 0.468 0.917
 [elagabalus] Elagabalus | Elagabal
@@ -613,7 +612,6 @@ term: emperor 260 to 260
 father: gallienus
 mother: salonina
 text: Gallienus’ younger son represented his father in Cologne, where Postumus besieged him and had him killed. | Gallienus’ jüngerer Sohn vertrat den Vater in Köln, wo Postumus ihn belagerte und töten ließ.
-born: ~242 | Colonia Claudia Ara Agrippinensium | Colonia Claudia Ara Agrippinensium
 died: 260 | Colonia Claudia Ara Agrippinensium | Colonia Claudia Ara Agrippinensium
 picture: Aureus Saloninus Caesar (obverse).jpg | Coin with this portrait | Münze mit diesem Bildnis
 face: .5 0.464 0.909
@@ -770,7 +768,7 @@ term: caesar 282 to 283
 term: emperor 283 to 284-11
 father: carus
 text: Carus’ younger son led the army home from Persia and was found dead in his litter. | Carus’ jüngerer Sohn führte das Heer aus Persien zurück und wurde tot in seiner Sänfte gefunden.
-born: ~254 | Nicomedia | Nikomedien
+born: ~254
 died: 284 | Nicomedia | Nikomedien
 picture: NumerianusAntoninianus.jpg | Coin with this portrait | Münze mit diesem Bildnis
 face: .5 0.48 0.941
@@ -933,7 +931,7 @@ partner: valeria
 adopted: diocletian
 text: He beat the Persians in 298 and built his palace in Thessaloniki. The persecution of the Christians, which he had urged on, he ended himself by an edict shortly before his death. | Er schlug 298 die Perser und baute seinen Palast in Thessaloniki. Die Christenverfolgung, die er vorangetrieben hatte, beendete er kurz vor seinem Tod selbst durch ein Edikt.
 born: ~250 | Dacia | Dakien
-died: 311-05-04 | Serdica | Serdica
+died: 311-05 | Serdica | Serdica
 picture: Romuliana Galerius head.jpg | Ancient portrait | Antikes Bildnis
 event: 311 Galerius ends the persecution
 [severus2] Severus II | Severus II.
@@ -1035,7 +1033,7 @@ term: caesar 317-03-01 to 326
 father: constantine
 mother: minervina
 text: Constantine’s eldest son commanded the victorious fleet against Licinius. His father had him executed in 326, for reasons that remain unclear. | Konstantins ältester Sohn befehligte die siegreiche Flotte gegen Licinius. 326 ließ ihn der Vater aus ungeklärten Gründen hinrichten.
-born: ~303 | Pula | Pula
+born: ~303
 died: 326 | Pula | Pula
 picture: Crispus.jpg | Coin with this portrait | Münze mit diesem Bildnis
 face: .5 0.506 0.98
@@ -1068,7 +1066,7 @@ term: emperor 337-09-09 to 361-11-03
 father: constantine
 mother: fausta
 text: He defended the East against Persia, defeated Magnentius and from 353 ruled the whole Empire. He died on the march against his cousin Julian. | Er verteidigte den Osten gegen Persien, besiegte Magnentius und regierte ab 353 das ganze Reich. Er starb auf dem Marsch gegen seinen Vetter Julian.
-born: 317-08-06 | Sirmium | Sirmium
+born: 317-08-07 | Sirmium | Sirmium
 died: 361-11-03 | Cilicia | Kilikien
 picture: Bust of Constantius II (Mary Harrsch).jpg | Ancient portrait | Antikes Bildnis
 event: 358 Constantius defeats the Limigantes
@@ -1421,10 +1419,10 @@ face: .25 0.244 .49
 event: 456 Emperor Avitus is deposed
 [majorian] Majorian | Majorian
 wd: Q191956
-term: emperor 457-04-01 to 461-08-02
+term: emperor 457-04-01 to 461-08-03
 text: The last emperor who tried to win back the West by force regained Gaul and Spain. When his fleet against the Vandals was lost, Ricimer had him killed. | Der letzte Kaiser, der den Westen mit Waffen zurückgewinnen wollte, brachte Gallien und Spanien wieder unter seine Herrschaft. Als seine Flotte gegen die Vandalen verloren ging, ließ Ricimer ihn töten.
 born: ~420 | Roman Gaul | Römisch-Gallien
-died: 461-08-06 | Tortona | Tortona
+died: 461-08-07 | Tortona | Tortona
 picture: As Majorian-RIC 2646v.jpg | Coin with this portrait | Münze mit diesem Bildnis
 credit: Classical Numismatic Group, www.cngcoins.com
 face: .25 0.246 .49
@@ -1499,12 +1497,13 @@ picture: Leo I Louvre Ma1012 n2.jpg | Ancient portrait | Antikes Bildnis
 credit: Marie-Lan Nguyen
 [leo2] Leo II | Leo II.
 wd: Q191707
-term: emperor 473-11 to 474-11
+term: caesar 473-10 to 474-01
+term: emperor 474-01 to 474-11
 father: zeno
 mother: ariadne
 text: Leo’s grandson was emperor at the age of about seven and crowned his father Zeno. He died in the same year. | Leos Enkel war mit etwa sieben Jahren Kaiser und krönte seinen Vater Zenon. Er starb im selben Jahr.
 born: ~467 | Byzantine Empire | Byzantinisches Reich
-died: 474-11-16 | Constantinople | Konstantinopel
+died: 474-11 | Constantinople | Konstantinopel
 picture: Leo (474)-coin.jpg | Coin with this portrait | Münze mit diesem Bildnis
 face: .5 0.498 0.976
 [zeno] Zeno | Zenon
@@ -1550,7 +1549,7 @@ term: emperor 491-04-11 to 518-07-09
 partner: ariadne
 text: He abolished a hated tax, reformed the copper coins and left a full treasury. Zeno’s widow Ariadne had chosen and married him. | Er schaffte eine verhasste Steuer ab, ordnete das Kupfergeld neu und hinterließ eine volle Staatskasse. Zenons Witwe Ariadne hatte ihn ausgewählt und geheiratet.
 born: ~430 | Durrës | Durrës
-died: 518-07-07 | Constantinople | Konstantinopel
+died: 518-07-09 | Constantinople | Konstantinopel
 picture: Semissis-Anastasius I-sb0007.jpg | Coin with this portrait | Münze mit diesem Bildnis
 credit: Classical Numismatic Group, www.cngcoins.com
 face: .25 0.256 .49
@@ -1603,7 +1602,7 @@ wd: Q229483
 father: octavius
 mother: atia
 partner: antony
-born: ~-66 | Nola | Nola
+born: ~-69 | Nola | Nola
 died: -11 | Rome | Rom
 picture: Octavia - Münzkabinett, Berlin - 18202297.jpg | Coin with this portrait | Münze mit diesem Bildnis
 face: .5 0.486 0.953
@@ -1636,7 +1635,7 @@ died: 14 | Reggio Calabria | Reggio Calabria
 picture: -0020 Altes Museum Mädchenkopf anagoria.JPG | Ancient portrait | Antikes Bildnis
 [agrippa] Agrippa | Agrippa
 wd: Q48174
-born: ~-64 | Istria | Istrien
+born: ~-63
 died: -12 | Campania | Kampanien
 picture: Agrippa Gabii Louvre Ma1208.jpg | Ancient portrait | Antikes Bildnis
 credit: Marie-Lan Nguyen
@@ -1659,8 +1658,8 @@ wd: Q313735
 father: agrippa
 mother: julia
 adopted: augustus
-born: -17-01-29 | Ancient Rome | Römisches Reich
-died: 2-08-22 | Marseille | Marseille
+born: -17 | Ancient Rome | Römisches Reich
+died: 2-08-20 | Marseille | Marseille
 picture: Statue of Lucius Caesar (CAM S-1065, 1-10-2020).jpg | Ancient statue | Antike Statue
 face: 0.42 0.4 0.6
 [agrippinamaior] Agrippina the Elder | Agrippina die Ältere
@@ -1668,7 +1667,7 @@ wd: Q229413
 father: agrippa
 mother: julia
 partner: germanicus
-born: -14-10-23 | Athens | Athen
+born: -14-10 | Athens | Athen
 died: 33-10-18 | Ventotene | Ventotene
 picture: (Venice) Portrait of Agrippine Major in National archeologic museum.jpg | Ancient portrait | Antikes Bildnis
 [drususmaior] Drusus | Drusus
@@ -1676,8 +1675,8 @@ wd: Q156778
 father: tibclaudiusnero
 mother: livia
 partner: antoniaminor
-born: -38-01-16 | Rome | Rom
-died: -9-09-16 | Germania | Germania magna
+born: -38 | Rome | Rom
+died: -9-09-14 | Germania | Germania magna
 picture: Drusus the elder bust.jpg | Ancient portrait | Antikes Bildnis
 credit: uploaded by Saperaud
 [antoniaminor] Antonia the Younger | Antonia die Jüngere
@@ -1685,15 +1684,15 @@ wd: Q229836
 father: antony
 mother: octaviaminor
 born: -36-01-31 | Athens | Athen
-died: 37-05-03 | Rome | Rom
+died: 37-05-01 | Rome | Rom
 picture: Sculpture romaine, Musée national des antiquités et des arts islamiques.jpg | Ancient portrait | Antikes Bildnis
 face: 0.42 0.13 0.24
 [drususminor] Drusus the Younger | Drusus der Jüngere
 wd: Q313737
 father: tiberius
 mother: vipsania
-born: -13-10-09 | Rome | Rom
-died: 23-09-16 | Rome | Rom
+born: ~-14 | Rome | Rom
+died: 23-09-14 | Rome | Rom
 picture: Drusus minor (M.A.N. Madrid) 01.jpg | Ancient portrait | Antikes Bildnis
 [germanicus] Germanicus | Germanicus
 wd: Q191039
@@ -1701,15 +1700,15 @@ father: drususmaior
 mother: antoniaminor
 adopted: tiberius
 born: -15-05-24 | Rome | Rom
-died: 19-10-09 | Antioch | Antiochia am Orontes
+died: 19-10-10 | Antioch | Antiochia am Orontes
 picture: (Toulouse) Portrait de Germanicus - Musée Saint-Raymond Ra 342 c.jpg | Ancient portrait | Antikes Bildnis
 [agrippinaminor] Agrippina the Younger | Agrippina die Jüngere
 wd: Q154732
 father: germanicus
 mother: agrippinamaior
 partner: ahenobarbus
-born: 16-11-04 | Cologne | Köln
-died: 59-03-21 | Miseno | Miseno
+born: 15-11-06 | Cologne | Köln
+died: 59-03 | Miseno | Miseno
 picture: Rome Agrippina Minor.jpg | Ancient portrait | Antikes Bildnis
 [ahenobarbus] Gnaeus Domitius Ahenobarbus | Gnaeus Domitius Ahenobarbus
 wd: Q351503
@@ -1776,7 +1775,7 @@ credit: Marie-Lan Nguyen
 [matidia] Salonia Matidia | Salonia Matidia
 wd: Q262368
 mother: marciana
-born: 68-07-06 | Rome | Rom
+born: 68-07-04 | Rome | Rom
 died: 119-12-23
 picture: P1150155 Louvre Matidie Ma1196 rwk.jpg | Ancient portrait | Antikes Bildnis
 credit: Mbzt
@@ -1797,14 +1796,14 @@ picture: Portrait Lucius Aelius Louvre Ma1167.jpg | Ancient portrait | Antikes B
 credit: Marie-Lan Nguyen
 [faustinamaior] Faustina the Elder | Faustina die Ältere
 wd: Q234734
-born: 105-02-17 | Ancient Rome | Römisches Reich
+born: ~100 | Ancient Rome | Römisches Reich
 died: 140
 picture: Colossal portrait of Faustina the Elder, from the Pantanello at Hadrian's Villa, 138-140 AD, Vatican Museums, Rome (9459345263).jpg | Ancient portrait | Antikes Bildnis
 [faustinaminor] Faustina the Younger | Faustina die Jüngere
 wd: Q236936
 father: antoninus
 mother: faustinamaior
-born: 125-02-17 | Rome | Rom
+born: ~130 | Rome | Rom
 died: 175 | Faustinopolis | Faustinopolis
 picture: Faustine la Jeune 02.JPG | Ancient portrait | Antikes Bildnis
 credit: Clio20
@@ -1993,7 +1992,6 @@ died: 388 | Thessaloniki | Thessaloniki
 wd: Q236999
 father: valentinian1
 mother: justina
-born: ~375 | Constantinople | Konstantinopel
 died: 394 | Constantinople | Konstantinopel
 [theodosiuspater] Theodosius the Elder | Theodosius der Ältere
 wd: Q537126
@@ -2009,7 +2007,7 @@ face: .25 0.254 .49
 wd: Q237907
 father: theodosius1
 mother: galla
-born: ~386 | Constantinople | Konstantinopel
+born: ~390 | Constantinople | Konstantinopel
 died: 450-11-27 | Rome | Rom
 picture: As Galla Placidia RIC 2113.jpg | Coin with this portrait | Münze mit diesem Bildnis
 credit: Classical Numismatic Group, www.cngcoins.com
@@ -2074,7 +2072,7 @@ face: .5 0.498 0.976
 [orestes] Orestes | Orestes
 wd: Q311149
 born: ~420 | Pannonia Savia | Pannonia Savia
-died: 476-08-27 | Piacenza | Piacenza
+died: 476-08-28 | Piacenza | Piacenza
 [verina] Verina | Verina
 wd: Q258150
 died: 484 | Isauria | Isaurien
@@ -2090,7 +2088,7 @@ picture: Tesoretto di sovana 129 solido di ariadne (476-491), zecca di costantin
 face: .5 0.51 0.98
 [zenonis] Zenonis | Zenonis
 wd: Q2316077
-died: ~470 | Cappadocia | Kappadokien
+died: 476 | Cappadocia | Kappadokien
 picture: Empress Zenonis coin (cropped).png | Coin with this portrait | Münze mit diesem Bildnis
 face: .5 0.48 0.941
 [euphemia] Euphemia | Euphemia
