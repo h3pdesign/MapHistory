@@ -1,0 +1,135 @@
+# The ways by which technologies came from one civilisation to another, for the page #civilisations and its theme on the globe.
+# From where to where, and by when, stands with its sources in data/civilisations.txt (from: and mixed:). The courses between are
+# schematic: they follow known roads and sea lanes of the time and are not evidence of a single journey. Format in scripts/campaigns.py.
+title | Ways of the technologies | Wege der Technik
+side farming | #4f7a2a | Farming | Landwirtschaft
+side bronze | #a8672a | Bronze | Bronze
+side iron | #4d5560 | Iron | Eisen
+side writing | #7a2f6b | Writing | Schrift
+side numbers | #2b5fa8 | Numbers | Zahlen
+side sky | #2a3f86 | Sky and calendar | Himmel und Kalender
+side wheel | #8a4a1f | Wheel and chariot | Rad und Wagen
+side building | #9a3b2f | Building | Bauen
+side water | #1f7f98 | Water | Wasser
+side seafaring | #176a63 | Seafaring | Seefahrt
+side medicine | #b03a5b | Medicine | Medizin
+side money | #8f7411 | Money | Geld
+side paper | #64509c | Paper | Papier
+side gunpowder | #c2401c | Gunpowder | Schießpulver
+
+= farming | -6900-800 | 60,28,1.4 | Farming | Landwirtschaft
+farming s -6900--6750 | Farming to Crete | Ackerbau nach Kreta | by c. 6750 BCE | bis etwa 6750 v. Chr. | Levant 35.2,33.6; Cyprus 32.4,34.6; Crete 25.6,35.4
+farming s -6850--6700 | Farming to Greece | Ackerbau nach Griechenland | by c. 6700 BCE | bis etwa 6700 v. Chr. | Levant 35.6,35.6; Rhodes 28.2,36.2; Franchthi 23.13,37.42
+farming s -6050--5900 | Farming to Italy | Ackerbau nach Italien | by c. 5900 BCE | bis etwa 5900 v. Chr. | Greece 20.7,38.6; Corfu 19.8,39.8; Apulia 17.9,40.2
+farming j -5350--5200 | Farming to Egypt | Ackerbau nach Ägypten | by c. 5200 BCE | bis etwa 5200 v. Chr. | Levant 35.3,32.2; Gaza 34.4,31.5; 32.5,31; Faiyum 30.9,29.5
+farming j -3650--3500 | Farming to Korea | Ackerbau nach Korea | by c. 3500 BCE | bis etwa 3500 v. Chr. | Northern China 116,40.2; Liaodong 122.5,41; Korea 127,37.6
+farming j -2850--2700 | Farming to the Maya | Ackerbau zu den Maya | by c. 2700 BCE | bis etwa 2700 v. Chr. | Balsas -99.6,18.3; Oaxaca -96.7,17; -92.8,16.6; Belize -88.8,16.6
+farming j -2150--2000 | Farming to the Khmer | Ackerbau zu den Khmer | by c. 2000 BCE | bis etwa 2000 v. Chr. | Yangtze 112,29; 107.5,24.5; 104.5,19; Mekong 105,12.2
+farming j -1050--900 | Farming to Japan | Ackerbau nach Japan | by c. 900 BCE | bis etwa 900 v. Chr. | Korea 128.4,35.6; Kyushu 130.3,33.5
+farming s -1040--890 | Farming to Tonga | Ackerbau nach Tonga | by c. 890 BCE | bis etwa 890 v. Chr. | Island South-East Asia 122,3; Bismarck Archipelago 150.3,-3.2; 160,-10.5; Fiji 177.2,-17.6; Tonga 184.6,-21
+farming j 740-800 | Farming to the caliphs | Ackerbau zu den Kalifen | by c. 800 CE | bis etwa 800 n. Chr. | India 70,27; 62,29; Persia 52.5,30.5; Baghdad 44.6,33.2
+
+= bronze | -2100-1100 | 70,30,1.4 | Bronze | Bronze
+bronze j -2100--1950 | Bronze to Anatolia | Bronze nach Anatolien | by c. 1950 BCE, in part or debated | bis etwa 1950 v. Chr., teilweise oder umstritten | Assur 43.26,35.46; 39,37.2; Anatolia 35.6,38.8
+bronze j -2050--1900 | Bronze to Kush | Bronze nach Kusch | by c. 1900 BCE, in part or debated | bis etwa 1900 v. Chr., teilweise oder umstritten | Egypt 32.9,24.2; 31.2,21.8; Kerma 30.41,19.7
+bronze j -1850--1700 | Bronze to China | Bronze nach China | by c. 1700 BCE, in part or debated | bis etwa 1700 v. Chr., teilweise oder umstritten | Steppe 62,51; 82,48; 95,43; Yellow River 111,35
+bronze s -1750--1600 | Bronze to Greece | Bronze nach Griechenland | by c. 1600 BCE | bis etwa 1600 v. Chr. | Crete 25.1,35.45; Cyclades 24.4,36.8; Argolid 22.9,37.5
+bronze j -1200--1050 | Bronze to the Khmer | Bronze zu den Khmer | by c. 1050 BCE | bis etwa 1050 v. Chr. | Yangtze 111,29; 106,24; Khorat 102.4,15.5
+bronze j -950--800 | Bronze to Korea | Bronze nach Korea | by c. 800 BCE | bis etwa 800 v. Chr. | Liaoning 122,41.4; 125.5,39.8; Korea 127,36.5
+bronze j -450--300 | Bronze to Japan | Bronze nach Japan | by c. 300 BCE | bis etwa 300 v. Chr. | Korea 128.7,35.5; Kyushu 130.5,33.6
+bronze s 640-700 | Bronze to Mexico | Bronze nach Mexiko | by c. 700 CE | bis etwa 700 n. Chr. | Ecuador -81.2,-1.6; -86,5; -95,12.5; West Mexico -103.9,18.6
+bronze j 1040-1100 | Bronze to the Maya | Bronze zu den Maya | by c. 1100 | bis etwa 1100 | West Mexico -102.6,19; -96,18; -91.8,18.4; Mayapan -89.5,20.5
+
+= iron | -1200--250 | 38,36,4 | Iron | Eisen
+iron s -1200--1050 | Iron to Greece | Eisen nach Griechenland | by c. 1050 BCE | bis etwa 1050 v. Chr. | Anatolia 36.2,36.7; Cyprus 32.4,34.6; Euboea 23.9,38.35
+iron j -1150--1000 | Iron to Persia | Eisen nach Persien | by c. 1000 BCE | bis etwa 1000 v. Chr. | Anatolia 35.6,39.2; 41,38.6; Hasanlu 45.3,37.1
+iron j -1100--950 | Iron to the Levant | Eisen in die Levante | by c. 950 BCE | bis etwa 950 v. Chr. | Anatolia 34.8,38.8; 36.6,37; Levant 35.8,32.6
+iron j -900--750 | Iron to Mesopotamia | Eisen nach Mesopotamien | by c. 750 BCE | bis etwa 750 v. Chr. | Anatolia 35.8,39; 39,37.4; Assyria 43.2,36.2
+iron j -800--650 | Iron to Egypt | Eisen nach Ägypten | by c. 650 BCE | bis etwa 650 v. Chr. | Assyria 42.8,36; 38,35.3; 35,32; Nile Delta 31.2,30.7
+iron j -450--300 | Iron to Japan | Eisen nach Japan | by c. 300 BCE | bis etwa 300 v. Chr. | Korea 128.5,35.3; Kyushu 130.2,33.7
+iron j -400--250 | Iron to Korea | Eisen nach Korea | by c. 250 BCE | bis etwa 250 v. Chr. | Yan 116.4,39.8; 122,40.8; Korea 125.7,39.5
+
+= writing | -1800-1446 | 60,28,1.4 | Writing | Schrift
+writing j -1800--1650 | Writing to Anatolia | Schrift nach Anatolien | by c. 1650 BCE | bis etwa 1650 v. Chr. | Mesopotamia 44,32.8; Syria 37.2,36.1; Hattusa 34.7,39.9
+writing s -1575--1425 | Writing to Greece | Schrift nach Griechenland | by c. 1425 BCE, in part or debated | bis etwa 1425 v. Chr., teilweise oder umstritten | Crete 25.15,35.45; Pylos 21.8,36.85
+writing j -1200--1050 | Writing to the Levant | Schrift in die Levante | by c. 1050 BCE, in part or debated | bis etwa 1050 v. Chr., teilweise oder umstritten | Egypt 31.4,30.2; Sinai 33.4,29.1; Byblos 35.6,34.1
+writing j -750--600 | Writing to Italy | Schrift nach Italien | by c. 600 BCE | bis etwa 600 v. Chr. | Cumae 14.05,40.85; Etruria 11.8,42.3; Rome 12.45,41.95
+writing j -670--520 | Writing to Persia | Schrift nach Persien | by c. 520 BCE, in part or debated | bis etwa 520 v. Chr., teilweise oder umstritten | Babylon 44.5,32.6; Bisitun 47.4,34.35
+writing j -450--300 | Writing to the Maya | Schrift zu den Maya | by c. 300 BCE, in part or debated | bis etwa 300 v. Chr., teilweise oder umstritten | Oaxaca -96.7,17.1; -93.5,17.4; San Bartolo -89.5,17.5
+writing j -440--290 | Writing to Kush | Schrift nach Kusch | by c. 290 BCE, in part or debated | bis etwa 290 v. Chr., teilweise oder umstritten | Aswan 32.9,24.1; 31.5,21; Napata 31.8,18.5; Meroë 33.7,17
+writing j 300-450 | Writing to Japan | Schrift nach Japan | by c. 450 CE | bis etwa 450 n. Chr. | China 117,34.5; 121.5,40.5; Korea 127,36.5; Kyushu 130.4,33.6; Yamato 135.7,34.6
+writing s 552-612 | Writing to the Khmer | Schrift zu den Khmer | by c. 612 CE | bis etwa 612 n. Chr. | Southern India 79.9,11.9; Strait of Malacca 98.2,7.8; 103.9,1.2; Oc Eo 104.9,10
+writing j 953-1013 | Writing to West Africa | Schrift nach Westafrika | by c. 1013 | bis etwa 1013 | Kairouan 10.1,35.7; Ouargla 5.3,31.9; 2.5,25; Essouk 1.18,18.9
+writing j 1386-1446 | Writing to Korea | Schrift nach Korea | by 1446, in part or debated | bis 1446, teilweise oder umstritten | China 116.4,39.9; 122.5,41; Seoul 126.95,37.65
+
+= numbers | -600-1202 | 50,27,1.6 | Numbers | Zahlen
+numbers s -600--450 | Numbers to Greece | Ziffern nach Griechenland | by c. 450 BCE, in part or debated | bis etwa 450 v. Chr., teilweise oder umstritten | Phoenicia 35.1,33.4; Cyprus 32.4,34.6; Athens 23.7,37.9
+numbers j 142-292 | Numbers to the Maya | Ziffern zu den Maya | by 292 CE, in part or debated | bis 292 n. Chr., teilweise oder umstritten | Mexico -96,17.4; -92.8,17; Tikal -89.7,17.1
+numbers s 623-683 | Numbers to the Khmer | Ziffern zu den Khmer | by 683 CE | bis 683 n. Chr. | India 80.3,13.1; Strait of Malacca 98.1,7.6; 104,1.2; Mekong 106.6,10
+numbers j 760-820 | Numbers to the caliphs | Ziffern zu den Kalifen | by c. 820 CE | bis etwa 820 n. Chr. | India 72.5,28; 64,31; 52,33.5; Baghdad 44.5,33.4
+numbers s 1142-1202 | Numbers to Europe | Ziffern nach Europa | by 1202 | bis 1202 | Béjaïa 5.1,36.8; Pisa 10.2,43.65
+
+= sky | -582-900 | 60,33,1.6 | Sky and calendar | Himmel und Kalender
+sky s -582--432 | Astronomy to Greece | Himmelskunde nach Griechenland | by c. 432 BCE, in part or debated | bis etwa 432 v. Chr., teilweise oder umstritten | Antioch 35.9,36.1; Athens 23.8,37.8
+sky j -400--250 | Astronomy to the Maya | Himmelskunde zu den Maya | by c. 250 BCE, in part or debated | bis etwa 250 v. Chr., teilweise oder umstritten | Monte Albán -96.7,17.1; -93,17.3; San Bartolo -89.5,17.6
+sky s -195--45 | Astronomy to Italy | Himmelskunde nach Italien | by 45 BCE | bis 45 v. Chr. | Alexandria 29.9,31.25; Crete 24,34.6; Rome 12.2,41.7
+sky j 580-640 | Astronomy to Korea | Himmelskunde nach Korea | by c. 640 CE, in part or debated | bis etwa 640 n. Chr., teilweise oder umstritten | Chang’an 109,34.3; 117,38.5; 122.5,41; Gyeongju 129.1,35.9
+sky j 840-900 | Astronomy to the caliphs | Himmelskunde zu den Kalifen | by c. 900 CE, in part or debated | bis etwa 900 n. Chr., teilweise oder umstritten | India 73,28; 62,31.5; 51,34; Raqqa 39.1,35.95
+
+= wheel | -1850--1200 | 68,42,2 | Wheel and chariot | Rad und Wagen
+wheel j -1850--1700 | Chariots to Anatolia | Streitwagen nach Anatolien | by c. 1700 BCE | bis etwa 1700 v. Chr. | Steppe 58,51; 47,47; Caucasus 44.5,42.5; Hattusa 34.8,40.1
+wheel j -1800--1650 | Chariots to Egypt | Streitwagen nach Ägypten | by c. 1650 BCE | bis etwa 1650 v. Chr. | Levant 35.5,33; Gaza 34.4,31.4; Avaris 31.9,30.8
+wheel s -1550--1400 | Chariots to Greece | Streitwagen nach Griechenland | by c. 1400 BCE | bis etwa 1400 v. Chr. | Anatolia 27.2,37.8; Mycenae 22.95,37.55
+wheel j -1350--1200 | Chariots to China | Streitwagen nach China | by c. 1200 BCE | bis etwa 1200 v. Chr. | Steppe 63,51.5; 84,48.5; 98,44; Anyang 114.2,36.2
+
+= building | -1400-1113 | 85,30,1.8 | Building | Bauen
+building j -1400--1250 | Architecture to Persia | Baukunst nach Persien | by c. 1250 BCE | bis etwa 1250 v. Chr. | Babylonia 45.8,31.3; Chogha Zanbil 48.4,32
+building j 547-607 | Architecture to Japan | Baukunst nach Japan | by 607 CE, in part or debated | bis 607 n. Chr., teilweise oder umstritten | China 114.5,35.5; 121.5,40.3; Korea 127,36.4; 130.4,33.7; Hōryū-ji 135.7,34.6
+building j 631-691 | Architecture to the caliphs | Baukunst zu den Kalifen | by 691 CE, in part or debated | bis 691 n. Chr., teilweise oder umstritten | Constantinople 29,41; 32.9,39.2; Antioch 36.2,36.3; Jerusalem 35.24,31.85
+building s 1053-1113 | Architecture to the Khmer | Baukunst zu den Khmer | by c. 1113, in part or debated | bis etwa 1113, teilweise oder umstritten | India 80.2,12.6; Strait of Malacca 98.1,7.4; 104.1,1.2; Angkor 104.9,10.2
+
+= water | 905-1086 | 28,42,3.4 | Water | Wasser
+water j 905-965 | Dams of Persia | Dämme aus Persien | by c. 965 CE, in part or debated | bis etwa 965 n. Chr., teilweise oder umstritten | Shushtar 48.85,32.05; Kur 52.8,29.85
+water j 1026-1086 | Water mills to England | Wassermühlen nach England | by 1086 | bis 1086 | Rome 12.5,42; 7.5,45.2; Gaul 4.8,46; 1.9,50.8; England -1,51.3
+
+= seafaring | -850-787 | 30,36,4 | Seafaring | Seefahrt
+seafaring s -850--700 | Shipbuilding to Greece | Schiffbau nach Griechenland | by c. 700 BCE | bis etwa 700 v. Chr. | Phoenicia 35.1,33.4; Rhodes 28.2,36.1; Corinth 23.05,37.85
+seafaring s -650--500 | Shipbuilding to Persia | Schiffbau nach Persien | by c. 500 BCE | bis etwa 500 v. Chr. | Tyre 35.1,33.3; Nile Delta 32.3,31.4
+seafaring s -411--261 | Shipbuilding to Italy | Schiffbau nach Italien | by 261 BCE | bis 261 v. Chr. | Carthage 10.4,36.9; Sicily 12.3,38; Ostia 12.2,41.7
+seafaring s 727-787 | Shipbuilding to the caliphs | Schiffbau zu den Kalifen | by c. 787 CE, in part or debated | bis etwa 787 n. Chr., teilweise oder umstritten | Siraf 52.3,27.6; Basra 48.5,29.8
+
+= medicine | -1550-1613 | 50,32,2.4 | Medicine | Medizin
+medicine j -1550--1400 | Medicine to Anatolia | Medizin nach Anatolien | by c. 1400 BCE, in part or debated | bis etwa 1400 v. Chr., teilweise oder umstritten | Babylon 44.3,32.7; 38,36.3; Hattusa 34.7,39.9
+medicine s -550--400 | Medicine to Greece | Medizin nach Griechenland | by c. 400 BCE, in part or debated | bis etwa 400 v. Chr., teilweise oder umstritten | Egypt 30,31.4; Kos 27.2,36.8
+medicine s -100-50 | Medicine to Italy | Medizin nach Italien | by c. 50 CE, in part or debated | bis etwa 50 n. Chr., teilweise oder umstritten | Athens 23.6,37.9; 21,37; Rome 12.2,41.7
+medicine j 490-550 | Medicine to Persia | Medizin nach Persien | by c. 550 CE, in part or debated | bis etwa 550 n. Chr., teilweise oder umstritten | Antioch 36.2,36.3; 40.5,36.6; 45,34; Gundeshapur 48.4,32.4
+medicine j 921-981 | Medicine to the caliphs | Medizin zu den Kalifen | by 981 CE, in part or debated | bis 981 n. Chr., teilweise oder umstritten | Gundeshapur 48.4,32.4; Baghdad 44.5,33.3
+medicine s 1126-1186 | Medicine to the Khmer | Medizin zu den Khmer | by 1186, in part or debated | bis 1186, teilweise oder umstritten | India 80.3,13; Strait of Malacca 98.2,7.7; 104,1.1; Angkor 105,10.1
+medicine j 1553-1613 | Medicine to Korea | Medizin nach Korea | by 1613, in part or debated | bis 1613, teilweise oder umstritten | China 116.5,39.8; 122.4,40.8; Seoul 126.9,37.6
+
+= money | -1950-1400 | 38,34,2.6 | Money | Geld
+money s -1950--1800 | Weights reach Crete | Gewichte kommen nach Kreta | by c. 1800 BCE, in part or debated | bis etwa 1800 v. Chr., teilweise oder umstritten | Levant 35.6,35.6; Cyprus 32.4,34.5; Crete 25.7,35.3
+money s -750--600 | Coins to Greece | Münzen nach Griechenland | by c. 600 BCE | bis etwa 600 v. Chr. | Sardis 27.1,38.4; Aegina 23.5,37.7
+money j -690--540 | Coins to Persia | Münzen nach Persien | by c. 540 BCE | bis etwa 540 v. Chr. | Sardis 28.1,38.5; 35,38.6; 43,36.3; Susa 48.2,32.2
+money s -600--450 | Coins to the Levant | Münzen in die Levante | by c. 450 BCE | bis etwa 450 v. Chr. | Athens 23.6,37.9; 28,36; Tyre 35.1,33.3
+money j -476--326 | Coins to Italy | Münzen nach Italien | by c. 326 BCE | bis etwa 326 v. Chr. | Naples 14.2,40.9; Rome 12.55,41.85
+money s -450--300 | Coins to Egypt | Münzen nach Ägypten | by c. 300 BCE | bis etwa 300 v. Chr. | Greece 23.6,37.8; 27,35.6; Alexandria 29.9,31.25
+money j 120-270 | Coins to Kush | Münzen nach Kusch | by c. 270 CE | bis etwa 270 n. Chr. | Alexandria 30,31.1; 32.7,26; Berenice 35.4,23.9; Adulis 39.6,15.4; Aksum 38.75,14.15
+money j 638-698 | Coins to the caliphs | Münzen zu den Kalifen | by c. 698 CE, in part or debated | bis etwa 698 n. Chr., teilweise oder umstritten | Constantinople 29.1,41; 33,39; Damascus 36.3,33.6
+money j 648-708 | Coins to Japan | Münzen nach Japan | by 708 CE | bis 708 n. Chr. | Chang’an 109,34.3; 118,36.8; Korea 127,36.4; 130.4,33.7; Fujiwara 135.75,34.5
+money j 936-996 | Coins to Korea | Münzen nach Korea | by 996 CE | bis 996 n. Chr. | Kaifeng 114.3,34.9; 117,39.8; 122.4,41; Kaesong 126.5,38
+money j 1340-1400 | Cacao money to Mexico | Kakaogeld nach Mexiko | by c. 1400 | bis etwa 1400 | Maya lowlands -90,17.8; -94,17.8; Tenochtitlan -99,19.4
+
+= paper | 550-1150 | 66,38,1.7 | Paper | Papier
+paper j 550-610 | Paper to Japan | Papier nach Japan | by c. 610 CE | bis etwa 610 n. Chr. | Korea 126.1,38.9; 128.6,35.7; 130.5,33.7; Asuka 135.7,34.5
+paper j 680-740 | Paper to Korea | Papier nach Korea | by c. 740 CE, in part or debated | bis etwa 740 n. Chr., teilweise oder umstritten | Luoyang 112.5,34.7; 117,39; 122.4,41; Korea 127,37.4
+paper j 735-795 | Paper to the caliphs | Papier zu den Kalifen | by c. 795 CE | bis etwa 795 n. Chr. | Chang’an 108.9,34.3; Dunhuang 94.7,40.1; Kashgar 76,39.5; Samarkand 67,39.65; Merv 62,37.6; Baghdad 44.5,33.35
+paper j 1040-1100 | Paper to India | Papier nach Indien | by c. 1100 | bis etwa 1100 | Samarkand 66.9,39.5; Kabul 69,34.6; Delhi 77,28.7
+paper j 1090-1150 | Paper to Europe | Papier nach Europa | by c. 1150 | bis etwa 1150 | Baghdad 44.2,33.4; Damascus 36.3,33.5; Cairo 31.2,30.1; Kairouan 10.1,35.6; Fez -5,34.1; Xàtiva -0.6,38.95
+
+= gunpowder | 1180-1543 | 68,30,1.4 | Gunpowder | Schießpulver
+gunpowder j 1180-1240 | Gunpowder to the caliphs | Schießpulver zu den Kalifen | by c. 1240 | bis etwa 1240 | Northern China 113.5,35; Dunhuang 94.8,40.2; 76.2,41.5; Samarkand 66.9,39.8; Baghdad 44.4,33.5; Damascus 36.4,33.6
+gunpowder j 1190-1250 | Gunpowder to Europe | Schießpulver nach Europa | by c. 1250 | bis etwa 1250 | Northern China 113.6,35.4; 95,44.5; 75,47; Lower Volga 47,47.5; 32,50; Central Europe 14,50.3
+gunpowder j 1317-1377 | Gunpowder to Korea | Schießpulver nach Korea | by c. 1377 | bis etwa 1377 | China 114.5,35.5; 122.3,41; Gaeseong 126.5,38
+gunpowder j 1390-1450 | Gunpowder to India | Schießpulver nach Indien | by c. 1450, in part or debated | bis etwa 1450, teilweise oder umstritten | China 110,34.5; 94.5,40; 77,39.3; 69,34.7; Delhi 77,28.8
+gunpowder s 1483-1543 | Gunpowder to Japan | Schießpulver nach Japan | by c. 1543 | bis etwa 1543 | Lisbon -9.2,38.6; Cape of Good Hope 18,-34.9; Goa 73.7,15.4; Malacca 102.1,2.2; Tanegashima 131,30.6
