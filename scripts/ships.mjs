@@ -171,7 +171,7 @@ for(const h of hand.filter(h=>h.key.startsWith('liner:'))){
   add(id,{n:h.name,c:h.country,k:h.kind,y:h.year,z:h.last!==h.year&&h.last,p:pictureOf(model)},{...facts(h),type:h.type||['Ocean liner','Ozeandampfer'],between:h.measure==='bp',model})
 }
 for(const s of ships){
-  const e=hand.find(h=>h.key==='battle:'+s.id),f=known.get(s.id),type=types.get(s.form)||words[s.word],model={model:'battle',...s.model}
+  const e=hand.find(h=>h.key==='battle:'+s.id),f=known.get(s.id),type=types.get(s.form)||words[s.word],model=e?.model?{model:'fine',kind:e.model[0]}:{model:'battle',...s.model}
   if(e)e.done=true
   if(!type)fail(`No type for ${s.form} (${s.word})`)
   const named=sailType(s,type),same=named[0]===type[0],own=usual.find(u=>!s.steel&&s.power===u.guns&&u.lands.includes(s.country)&&u.kinds.includes(s.kind)&&s.year>=u.from&&s.year<=u.to)
