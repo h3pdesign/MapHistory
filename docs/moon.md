@@ -26,6 +26,8 @@ All pictures and heights are in the public domain.
 - Picture of the Moon and of the landing sites: Lunar Reconnaissance Orbiter, wide angle camera mosaic, 100 m a pixel, NASA / GSFC / Arizona State University, from [USGS Astrogeology](https://astrogeology.usgs.gov/search/map/moon_lro_lroc_wac_global_morphology_mosaic_100m). `wac8k.npy` is the same picture, reduced to 16,384 by 4,096 points or less. Near the poles the brightness comes from the heights instead.
 - Heights: [LOLA global elevation model, 118 m](https://astrogeology.usgs.gov/search/map/moon_lro_lola_dem_118m), NASA / GSFC, `ldem.tif`.
 - Valley of Apollo 17: picture (`a17o.tif`), heights (`a17d.tif`) and surveyed drives (`a17x/`) by Haase and others, [Mapping the Apollo 17 Astronauts’ Positions Based on LROC Data and Apollo Surface Photography](https://doi.org/10.1029/2018EA000408), 2019, from the archive of the Planetary Data System.
+- Landing sites of Apollo 11 to 16: heights every 2 m (`NAC_DTM_APOLLO11.TIF` and so on) and pictures of 50 cm a pixel (`…_50CM.IMG`, listed in `SHARP` in [moon.py](../scripts/moon.py)) from the orbiter's narrow angle camera, NASA / GSFC / Arizona State University, from the [Planetary Data System](https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11). Around them the 60 km mosaics of [NASA's Moon Trek](https://trek.nasa.gov/moon/), which the script loads itself. `python3 scripts/moon.py pictures <folder> near` makes the close views, `… apollo11` the wide one.
+- The real craft, its shadow and the parked rovers are taken out of the close pictures and heights, because the 3D models stand there. Contrast is raised.
 - Ground around the launch sites: contains modified Copernicus Sentinel data 2023 and 2024, from the [open archive of Sentinel-2 pictures](https://registry.opendata.aws/sentinel-2-l2a-cogs/), 10 m a pixel. The days are listed in `SCENES` in [moon.py](../scripts/moon.py).
 - Landing sites: coordinates measured on pictures of the Lunar Reconnaissance Orbiter, see the source of each flight.
 - Photographs: [NASA Image and Video Library](https://images.nasa.gov/).
@@ -34,8 +36,8 @@ All pictures and heights are in the public domain.
 ## Limits
 
 - Both globes have their true sizes in the flights. The way between them is about seven times too short, and rockets, craft and heights are enlarged, except close to the ground. Courses are simplified drawings.
-- The drives of Apollo 17 follow the survey. The ways of Apollo 11 to 16 join the known stations and are drawn by hand in between, so they are dashed.
-- Outside the valley of Apollo 17 the ground is not sharper than 100 m a pixel. The grain and small craters close up are made up. Sharper pictures of Apollo 11 to 16 exist in the archive of the orbiter's narrow angle camera but are not used yet.
+- The drives of Apollo 17 follow the survey. The walks of Apollo 12 and 14 follow the footpaths on the pictures where these show. The other ways of Apollo 11 to 16 join the known stations and are drawn by hand in between. All ways but those of Apollo 17 are dashed.
+- At the landing sites of Apollo 11 to 17 the ground is as sharp as 60 cm to 1 m a pixel around the craft, 2 to 6 m along the ways and 20 m farther out. At all other sites it is 100 m. Finer grain and small craters close up are made up.
 - Luna 9, Luna 13 and some crash sites are known to a few kilometres only.
 - The models of rockets and craft follow published sizes and photographs, but are simple. Soviet and Chinese ones are less certain in their details.
 - At places of impact the crater and the pieces are made up; only the place is known. Flag and astronaut beside the lunar modules stand roughly where the photographs show them. Landers all face south, so that they catch the light.

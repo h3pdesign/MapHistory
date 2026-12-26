@@ -10,10 +10,11 @@ import {earthLook,earthTiles} from './earthLook.js'
 
 /** One metre in the units of the scene. */
 const METRE=.001/MOON
-const V=T.Vector3,{clamp,lerp,smoothstep}=T.MathUtils,rad=Math.PI/180,Y=new V(0,1,0),GRID=129
+const V=T.Vector3,{clamp,lerp,smoothstep}=T.MathUtils,rad=Math.PI/180,Y=new V(0,1,0)
 export const colours={walk:'#ffc24a',round:'#ff9d5c',rover:'#6fd3a5',sample:'#7db8ff',lander:'#c3a6ff',probe:'#d5dae0',crash:'#ff7a6b',satellite:'#ffe27a',vostok:'#ff8f7a',mercury:'#8fd0ff'}
 /** The pictures of the ground at a landing site, each sharper than the last: file, middle, metres from the middle to the edge. */
-const layers=m=>[[m.id,m.at,20000],...m.id==='apollo17'?[['apollo17-valley',[30.70528,20.17075],5800],['apollo17-camp',m.at,450]]:[]]
+const VALLEY={apollo11:[[23.47314,.67416],2400],apollo12:[[-23.4219,-3.0128],2400],apollo14:[[-17.46,-3.64],2400],apollo15:[[3.6283,26.0598],3500],apollo16:[[15.4838,-8.9602],5000],apollo17:[[30.70528,20.17075],5800]}
+const layers=m=>[[m.id,m.at,20000],...VALLEY[m.id]?[[`${m.id}-valley`,...VALLEY[m.id]],[`${m.id}-camp`,m.at,450]]:[]]
 
 /** Both globes, the ground of the landing sites, the flights and the labels, drawn into the given box. */
 /* The Apple TV app has no WebGL. src/tv/moon.js gives a renderer and pictures of its own, and the app draws fine globes itself. */
@@ -94,7 +95,8 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
   if(fine)fetch('./moon/tiles/index.json').then(r=>r.json()).then(levels=>{
     moonSquares=squares({parent:scene,radius:1,wake:()=>wake(),base:4096,direction:onMoon,limit:H*ratio>1300?40:28,anisotropy:Math.min(8,renderer.capabilities.getMaxAnisotropy()),
       levels:levels.map(({name,across,tiles})=>({size:360/across,west:-180,north:90,pixels:1024,tiles:tiles||null,file:id=>`./moon/tiles/${name}-${id}.webp`})),
-      material:map=>{map.colorSpace=T.SRGBColorSpace;return ground(map,{cut},'uniform vec4 cut;','if(dot(normalize(vAt),cut.xyz)>cut.w)discard;')}})
+      // The points of a square count from its own middle.
+      material:map=>{map.colorSpace=T.SRGBColorSpace;const middle={value:new V()},m=ground(map,{cut,middle},'uniform vec4 cut;uniform vec3 middle;','if(dot(normalize(vAt+middle),cut.xyz)>cut.w)discard;');m.userData.middle=middle;return m}})
     moon.scale.setScalar(1-6e-5)
     wake()
   }).catch(e=>console.warn(e))
@@ -117,7 +119,9 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
     if(sites.has(m.id))return sites.get(m.id)
     const parts=await Promise.all(layers(m).map(async ([file,at,half])=>{
       const [map,heights]=await Promise.all([picture(`sites/${file}.webp`),fetch(`./moon/sites/${file}.bin`).then(r=>{if(!r.ok)throw Error(file);return r.arrayBuffer()})])
-      return {at,half,map,heights:new Int16Array(heights)}
+      // The sharp heights have twice as many points and count in tenths of a metre.
+      const raw=new Int16Array(heights),size=Math.sqrt(raw.length)
+      return {at,half,map,size,heights:size>129?Float32Array.from(raw,v=>v/10):raw}
     }))
     const group=lay(parts)
     scene.add(group)
@@ -146,10 +150,13 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
       p.radius=radius
       const middle=direction(...p.at),north=new V().crossVectors(new V().crossVectors(Y,middle),middle).negate().normalize(),east=new V().crossVectors(north,middle).normalize()
       Object.assign(p,{middle,north,east})
-      const GRID=p.heights?129:65,at=new Float32Array(GRID*GRID*3),uv=new Float32Array(GRID*GRID*2),index=[],origin=middle.clone().multiplyScalar(radius)
+      const GRID=p.heights?p.size:65,at=new Float32Array(GRID*GRID*3),uv=new Float32Array(GRID*GRID*2),index=[],origin=middle.clone().multiplyScalar(radius)
       for(let r=0;r<GRID;r++)for(let c=0;c<GRID;c++){
         const k=r*GRID+c,x=(c/(GRID-1)*2-1),y=1-r/(GRID-1)*2
-        const q=place(p,x*p.half,y*p.half),edge=i?1:1-smoothstep(Math.max(Math.abs(x),Math.abs(y)),.78,.9)
+        const q=place(p,x*p.half,y*p.half),rim=i&&p.heights?smoothstep(Math.max(Math.abs(x),Math.abs(y)),.7,.88):0
+        // Towards its edge finer ground runs into the coarser one, just above it.
+        if(rim)p.heights[k]=lerp(p.heights[k],sample(parts[i-1],across(parts[i-1],q))+1.5/i,rim)
+        const edge=i?1:1-smoothstep(Math.max(Math.abs(x),Math.abs(y)),.78,.9)
         q.multiplyScalar(p.heights?radius+p.heights[k]*edge*METRE:radius*(1-(parts.length-1-i)*8e-7)).sub(origin)
         at.set([q.x,q.y,q.z],k*3)
         uv.set([c/(GRID-1),1-r/(GRID-1)],k*2)
@@ -229,16 +236,22 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
     if(start?.group)start.group.visible=e<.6
   }
   const place=(p,x,y)=>{const r=Math.hypot(x,y),c=r/MOON/1000/p.radius;return r?p.middle.clone().multiplyScalar(Math.cos(c)).addScaledVector(p.east,x/r*Math.sin(c)).addScaledVector(p.north,y/r*Math.sin(c)):p.middle.clone()}
-  const spread=(p,at)=>{const q=onMoon(...at),z=q.dot(p.middle),x=q.dot(p.east),y=q.dot(p.north),l=Math.hypot(x,y),c=Math.atan2(l,z)*MOON*1000*(p.radius||1);return l?[x/l*c,y/l*c]:[0,0]}
+  const spread=(p,at)=>across(p,onMoon(...at))
+  /** Metres to the east and north of the middle of a picture. */
+  const across=(p,q)=>{const z=q.dot(p.middle),x=q.dot(p.east),y=q.dot(p.north),l=Math.hypot(x,y),c=Math.atan2(l,z)*MOON*1000*(p.radius||1);return l?[x/l*c,y/l*c]:[0,0]}
   /** Distance of the ground from the middle of the Moon, from the finest heights there are. */
   function height(s,at){
     for(const p of [...s.parts].reverse()){
-      const [x,y]=spread(p,at).map(v=>v/p.half)
-      if(Math.max(Math.abs(x),Math.abs(y))>(p===s.parts[0]?.78:.9))continue
-      const c=(x+1)/2*(GRID-1),r=(1-y)/2*(GRID-1),i=Math.min(GRID-2,Math.floor(c)),j=Math.min(GRID-2,Math.floor(r)),h=(a,b)=>p.heights[(j+b)*GRID+i+a],u=c-i,v=r-j
-      return 1+lerp(lerp(h(0,0),h(1,0),u),lerp(h(0,1),h(1,1),u),v)*METRE
+      const q=spread(p,at)
+      if(Math.max(...q.map(Math.abs))/p.half>(p===s.parts[0]?.78:.9))continue
+      return 1+sample(p,q)*METRE
     }
     return 1
+  }
+  /** Height in metres on the triangles of a picture's ground, at metres from its middle. */
+  function sample(p,at){
+    const [x,y]=at.map(v=>v/p.half),n=p.size,c=(x+1)/2*(n-1),r=(1-y)/2*(n-1),i=clamp(Math.floor(c),0,n-2),j=clamp(Math.floor(r),0,n-2),h=(a,b)=>p.heights[(j+b)*n+i+a],u=c-i,v=r-j
+    return u+v<=1?h(0,0)+u*(h(1,0)-h(0,0))+v*(h(0,1)-h(0,0)):h(1,1)+(1-u)*(h(0,1)-h(1,1))+(1-v)*(h(1,0)-h(1,1))
   }
   function line(points,colour,width,dashed=false,opacity=1){
     const g=new LineGeometry().setPositions(points.flatMap(p=>[p.x,p.y,p.z])),material=new LineMaterial({color:colour,linewidth:width,transparent:true,opacity,depthWrite:false})
@@ -277,7 +290,7 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
     }
     return {F:new V(-GAP/2,0,0),up:Y,dir:new V(.06,.8,.62).normalize(),d:37*Math.max(1,1.75/(W/H))}
   }
-  const siteDistance=m=>m.w?({apollo11:.0016,apollo12:.0022,apollo17:.0085}[m.id]||.0095):.03
+  const siteDistance=m=>m.w?({apollo11:.0016,apollo12:.0022,apollo14:.005,apollo17:.0085}[m.id]||.0095):.03
   const wide=()=>Math.max(1,1.15/(W/H)) // a tall screen needs more distance
   function look(now){
     const w=wanted(),k=from?clamp((now-since)/from.time,0,1):1,e=k*k*(3-2*k)
