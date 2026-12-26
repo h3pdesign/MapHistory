@@ -216,7 +216,7 @@ export function createMoon(leave){
     q('h1').textContent=t('The Moon','Der Mond')
     q('[data-back]').title=t('Back','Zurück')
     q('[data-back]').setAttribute('aria-label',t('Back','Zurück'))
-    search.placeholder=t('Mission, crew or rocket','Mission, Besatzung oder Rakete')
+    search.placeholder=t('Mission, crew or rocket','Mission oder Person')
     search.setAttribute('aria-label',t('Search the flights','Flüge durchsuchen'))
     chips.setAttribute('aria-label',t('Selection','Auswahl'))
     chips.replaceChildren(...Object.entries(sets).map(([id,[name]])=>{const b=button('',()=>{leaving();set=id;search.value='';list();if(!current&&mode!=='flight')go(id==='early'&&mode==='moon'?'earth':id==='moon'&&mode==='earth'?'moon':mode,null,false)},of(name));b.dataset.set=id;return b}))
