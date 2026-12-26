@@ -19,6 +19,7 @@ export const navalPlanes=[
   ['tbd',['Douglas TBD Devastator'],torpedo,'usa','midway'],['tbf',['Grumman TBF Avenger'],torpedo,'usa','midway'],['b26',['Martin B-26 Marauder'],['Medium bomber','Mittlerer Bomber'],'usa','midway'],
   ['zero',['Mitsubishi A6M2 Zero'],fighter,'japan','midway'],['zero44',['Mitsubishi A6M5 Zero'],fighter,'japan','leyte'],['val',['Aichi D3A (Val)'],dive,'japan','midway'],['judy',['Yokosuka D4Y (Judy)'],dive,'japan','leyte'],['kate',['Nakajima B5N (Kate)'],torpedo,'japan','midway'],
   ['seafox',['Fairey Seafox'],['Seaplane of a cruiser','Wasserflugzeug eines Kreuzers'],'britain','riverplate'],['ar196',['Arado Ar 196'],['Seaplane of battleships and cruisers','Wasserflugzeug der Schlachtschiffe und Kreuzer'],'germany','riverplate'],
+  ['kingfisher',['Vought OS2U Kingfisher'],['Seaplane of battleships and cruisers','Wasserflugzeug der Schlachtschiffe und Kreuzer'],'usa','leyte'],
   ['jake',['Aichi E13A (Jake)'],['Seaplane of battleships and cruisers','Wasserflugzeug der Schlachtschiffe und Kreuzer'],'japan','leyte']
 ]
 /** The cities of src/cityView.js. */

@@ -103,6 +103,12 @@
 #zeppelins .zepTabs button{height:34px;padding:0 4px;border-radius:0;font-size:12.5px;font-weight:600}
 #zeppelins .zepTabs button+button{border-left:1px solid var(--edge)}
 #zeppelins .zepTabs [aria-pressed=true]{background:var(--fill);color:#fff}
+/* Full screen: only the picture with its controls, clear of the notch and the bar of a phone. */
+#zeppelins[open].immersive{display:block;overflow:hidden}
+#zeppelins.immersive>:not(.zepStage){display:none}
+#zeppelins.immersive .zepStage{height:100%;min-height:0;scroll-margin:0}
+#zeppelins.immersive :is(.zepModes,.zepSwitches,.zepZoom,.zepTold,.zepPlayer){margin:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#zeppelins.immersive .zepPlayer{margin-inline:auto;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right))}
 /* What is told at a place of the flight */
 .zepTold{position:absolute;left:14px;bottom:92px;width:min(400px,calc(100% - 28px));padding:14px 16px 15px;border:1px solid #ffffff2e;border-radius:14px;background:#10151de6;font-size:14.5px;line-height:1.5}
 .zepTold small{display:block;font-size:12.5px;color:#ffc24a;font-variant-numeric:tabular-nums}
@@ -153,9 +159,11 @@
   .zepList nav{overflow:visible}
   #zeppelins :is(.zepModes) button{height:34px;padding:0 10px;font-size:12.5px}
   .zepModes{left:10px;top:10px}
-  .zepSwitches{top:52px;right:10px;flex-direction:column}
+  .zepSwitches{top:52px;right:10px;flex-direction:column;gap:4px}
+  /* On top, where a long text cannot cover it */
+  .zepFull{order:-1}
   .zepSwitches span{display:none}
-  #zeppelins .zepSwitches button{width:36px;padding:0;justify-content:center}
+  #zeppelins .zepSwitches button{width:34px;height:34px;padding:0;justify-content:center}
   .zepZoom{display:none}
   .zepTold{bottom:84px;left:8px;width:calc(100% - 16px);padding:9px 12px 10px;font-size:13px;line-height:1.42}
   .zepTold strong{font-size:17px;margin:0 0 2px}
@@ -173,6 +181,8 @@
   /* The text below stays in reach: a swipe on the picture only turns the globe. */
   .zepStage:has(.zepPlayer[hidden]){height:calc(100dvh - var(--head) - var(--tabs) - 72px)}
   .zepPlayer{flex-wrap:nowrap}
+  .zepSwitches{top:10px;flex-direction:row}
+  .zepFull{order:0}
   .zepPhase{flex:0 0 170px}
   .zepTrack{order:0;flex:1}
   .zepTold{bottom:72px;width:min(400px,60%)}
