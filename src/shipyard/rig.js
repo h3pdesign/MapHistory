@@ -44,15 +44,15 @@ export function rigging(S){
     if(m.gallant)out.push(pole([m.x+step+.7,m.topTree-.5],[m.x+step+.7,m.truck],m.gallant.thick,3))
     else if(m.pole)out.push(pole([m.x+step+(m.top?.4:0),m.topTree],[m.x+step+(m.top?.4:0),m.truck],(m.top??m.low).thick*.66,2.5))
     const end=step+(m.gallant?.7:.4)
-    if(m.top)out.push(box(m.x-t,m.cap-.9*t-.3,m.x+step*1.6,m.cap,'#5a4632'))
-    if(m.gallant)out.push(box(m.x+step-.7,m.topCap-.7,m.x+step+1.3,m.topCap,'#5a4632'))
+    if(m.top)out.push(box(m.x-t,m.cap-.9*t-.3,m.x+step*1.6,m.cap,S.paint?.cap??'#5a4632'))
+    if(m.gallant)out.push(box(m.x+step-.7,m.topCap-.7,m.x+step+1.3,m.topCap,S.paint?.cap??'#5a4632'))
     out.push(ring(m.x+end,m.truck+.3,.4,{f:'#c9a24a'}))
     return m.top?[...out,mastWork(m)]:out
   }
   function top(m){
     if(!m.top||m.noTop)return ''
     const w=m.wide
-    return [area([[m.x-w,m.tree+.45],[m.x+w,m.tree+.45],[m.x+w*.86,m.tree-.15],[m.x-w*.86,m.tree-.15]],'#8a6a42'),line([[m.x-w,m.tree+.45],[m.x-w,m.tree+3.6],[m.x+1,m.tree+3.6]],{w:.7}),
+    return [area([[m.x-w,m.tree+.45],[m.x+w,m.tree+.45],[m.x+w*.86,m.tree-.15],[m.x-w*.86,m.tree-.15]],S.paint?.top??'#8a6a42'),line([[m.x-w,m.tree+.45],[m.x-w,m.tree+3.6],[m.x+1,m.tree+3.6]],{w:.7}),
       [-.85,-.6,-.35,-.1].map(k=>[rope([m.x+w*k,m.tree],[m.x-.2,m.tree-w*.6],.8),rope([m.x+w*k,m.tree+1.1],[m.x+.95,m.topTree],1),ring(m.x+w*k,m.tree+.95,.27,{f:'#4a3828'})]),
       many(span(m.tree+2.6,m.topTree-1.6,1.25).map(h=>{const t=(h-m.tree-1.1)/(m.topTree-m.tree-1.1),e=k=>m.x+w*k+(.95-w*k)*t;return [[e(-.85),h],[e(-.1),h]]}),{w:.5,c:ROPE}),
       m.gallant?area([[m.x-2.4,m.topTree+.2],[m.x+3.6,m.topTree+.2],[m.x+2.8,m.topTree-.3],[m.x-1.6,m.topTree-.3]],'#8a6a42',{w:.7}):'',topWork(m,w)]
@@ -115,12 +115,12 @@ export function rigging(S){
     const foot=rail(driver.x-4,o)+(S.gaff.clear??7),end=[Math.max(gaffEnd[0]-2,S.taff-4),rail(S.taff+4,o)+(S.gaff.clear??7)-1]
     return [cloth(key+'mizzen',[[gaffEnd[0]+.8,gaffEnd[1]-.9],[gaffAt[0],gaffAt[1]-.6],[gaffAt[0],foot],end],{bulge:1.2}),many(span(foot+2,gaffAt[1]-1.5,1.8).map(z=>[[driver.x-1.3,z],[driver.x+.5,z+.1]]),{w:.8,c:ROPE}),many(span(.05,.95,.06).map(t=>{const p=between(gaffAt,gaffEnd,t);return [[p[0]-.1,p[1]+.4],[p[0]+.15,p[1]-.8]]}),{w:.5,c:'#efe6cf'}),[.4,.65,.9].map((q,i)=>rope(between(gaffAt,gaffEnd,q),[driver.x-(18-i*4),foot+7+i*8],.45))]
   }
-  const gaff=o=>[S.gaff.boom?(z=>pole([driver.x-1,z],[driver.x-1-S.gaff.boom.feet,z+(S.gaff.boom.rise??1.5)],S.gaff.boom.thick,S.gaff.boom.thick*.7,'#6b4a2b'))(rail(driver.x-4,o)+(S.gaff.clear??7)-1):'',S.gaff.tail?pole([gaffAt[0]+S.gaff.tail*Math.cos(S.gaff.up),gaffAt[1]-S.gaff.tail*Math.sin(S.gaff.up)],gaffAt,S.gaff.thick*.8,S.gaff.thick,'#6b4a2b'):'',pole(gaffAt,gaffEnd,S.gaff.thick,S.gaff.thick*.6,'#6b4a2b'),rope(gaffEnd,[driver.x,driver.cap],.8),rope(between(gaffEnd,gaffAt,.45),[driver.x,driver.cap-1],.8)]
+  const gaff=o=>[S.gaff.boom&&!(o.alt&&S.gaff.boom.later)?(z=>pole([driver.x-1,z],[driver.x-1-S.gaff.boom.feet,z+(S.gaff.boom.rise??1.5)],S.gaff.boom.thick,S.gaff.boom.thick*.7,S.paint?.gaff??'#6b4a2b'))(rail(driver.x-4,o)+(S.gaff.clear??7)-1):'',S.gaff.tail?pole([gaffAt[0]+S.gaff.tail*Math.cos(S.gaff.up),gaffAt[1]-S.gaff.tail*Math.sin(S.gaff.up)],gaffAt,S.gaff.thick*.8,S.gaff.thick,S.paint?.gaff??'#6b4a2b'):'',pole(gaffAt,gaffEnd,S.gaff.thick,S.gaff.thick*.6,S.paint?.gaff??'#6b4a2b'),rope(gaffEnd,[driver.x,driver.cap],.8),rope(between(gaffEnd,gaffAt,.45),[driver.x,driver.cap-1],.8)]
   const jib=(key,o)=>{const a=[fore.x+5,fore.topTree-8],b=[boomEnd[0]-4,boomEnd[1]+1.4],c=[fore.x+15,rail(S.length-6,o)+14];return [triangle(key+'jib',a,b,c),many(span(.03,.97,.04).map(t=>{const p=between(a,b,t);return [[p[0]-.1,p[1]-.25],[p[0]+.4,p[1]+.25]]}),{w:.6,c:ROPE}),tackle(c,[fore.x+6,rail(fore.x+6,o)+1],2,.3)]}
   const staysail=(key,o)=>{const a=[fore.x+4,fore.tree+(fore.topTree-fore.tree)*.55],b=[onSprit(s.low.feet*.9)[0],onSprit(s.low.feet*.9)[1]+3],c=[fore.x+9,rail(S.length-6,o)+9];return [triangle(key+'stay',a,b,c),many(span(.03,.97,.05).map(t=>{const p=between(a,b,t);return [[p[0]-.1,p[1]-.25],[p[0]+.4,p[1]+.25]]}),{w:.6,c:ROPE}),tackle(c,[fore.x+3,rail(fore.x+3,o)+1],2,.3)]}
   const sprit=()=>{
     const t=s.low.thick/24,cross=(f,a=1.15)=>[onSprit(f,t*a),onSprit(f,-t*a)]
-    return [pole(onSprit(s.from??0),onSprit(s.low.feet),s.low.thick,s.low.thick*.66),many(span((s.from??0)+4,s.low.feet-4,5).flatMap(f=>[cross(f),cross(f+.24)]),{w:.7,c:IRON}),
+    return [pole(onSprit(s.from??0),onSprit(s.low.feet),s.low.thick,s.low.thick*.66,S.paint?.sprit),many(span((s.from??0)+4,s.low.feet-4,5).flatMap(f=>[cross(f),cross(f+.24)]),{w:.7,c:S.paint?.band??IRON}),
       s.gammon?many(s.gammon.f.flatMap(f=>span(0,7,1).map(i=>[onSprit(f+i*.32,t*1.2),[s.gammon.x+i*.12+(f-s.gammon.f[0])*.9,s.gammon.z]])),{w:1,c:ROPE}):'',
       s.boom?[pole(onSprit(s.boomFrom,t+s.boom.thick/24+.2),boomEnd,s.boom.thick,s.boom.thick*.6),areas([[onSprit(s.low.feet-1.3,-t),onSprit(s.low.feet+.3,-t),onSprit(s.low.feet+.3,t+s.boom.thick/12+.9),onSprit(s.low.feet-1.3,t+s.boom.thick/12+.9)]],'#5a4632',{w:.8}),many([0,.3,.6,.9].map(k=>[onSprit(s.boomFrom+4+k,-t*1.1),onSprit(s.boomFrom+4+k,t*3.2)]),{w:.9,c:ROPE}),
         rope(onSprit(s.low.feet,t),onSprit(s.low.feet+s.boom.feet*.55,t),.5,2.4),many([.15,.3,.45].map(q=>[onSprit(s.low.feet+s.boom.feet*q,t+.6),onSprit(s.low.feet+s.boom.feet*q,-1)]),{w:.45,c:ROPE})]:'',
@@ -128,7 +128,7 @@ export function rigging(S){
       // Dolphin striker: a spar that spreads the stays below the jib-boom.
       s.striker?[pole(onSprit(s.low.feet,-t),[onSprit(s.low.feet)[0]+.6,onSprit(s.low.feet)[1]-s.striker],8,5),rope([onSprit(s.low.feet)[0]+.6,onSprit(s.low.feet)[1]-s.striker],boomEnd,.8),rope([onSprit(s.low.feet)[0]+.6,onSprit(s.low.feet)[1]-s.striker],s.strikerTo,.8)]:'']
   }
-  const spritsail=()=>{const p=onSprit(s.low.feet*.78),r=s.yard.thick/24;return [pole([p[0]-4,p[1]-r-t0],[p[0]+4,p[1]-r-t0],s.yard.thick,s.yard.thick,'#6b4a2b'),ring(p[0],p[1]-r-t0,r*1.1,{f:'#6b4a2b',w:.8}),ring(p[0],p[1]-r-t0,r*.7,{w:.4,c:'#c9a56b'})]},t0=s.low.thick/24
+  const spritsail=()=>{const p=onSprit(s.low.feet*.78),r=s.yard.thick/24;return [pole([p[0]-4,p[1]-r-t0],[p[0]+4,p[1]-r-t0],s.yard.thick,s.yard.thick,S.paint?.gaff??'#6b4a2b'),ring(p[0],p[1]-r-t0,r*1.1,{f:S.paint?.gaff??'#6b4a2b',w:.8}),ring(p[0],p[1]-r-t0,r*.7,{w:.4,c:'#c9a56b'})]},t0=s.low.thick/24
   /** Lifts, foot ropes, jeers, halyards, braces, sheets, clewlines, buntlines and bowlines. */
   function running(set,o){
     const out=[]
