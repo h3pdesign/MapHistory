@@ -42,6 +42,8 @@ export const vessels={
   egyptian:['Egyptian seagoing ship','Ägyptisches Seeschiff',egyptian],
   trader:['Ancient merchant ship','Antikes Handelsschiff',sailing({build:'round',hull:{colour:'#8b5a2c',bands:[[3,4,'#c79a4a']]},sprit:null,masts:[{x:94,top:18,wide:92,square:1,belly:13,pole:12},{x:152,top:62,wide:28,square:1,pole:8,rake:-12}]})],
   phoenician:['Phoenician ship','Phönizisches Schiff',galley({colour:'#6d3f20',horse:true,eye:true,sail:'#f0e0c0',mark:marks.stripes('#7b2d5b')})],
+  corbita:['Roman merchant ship','Römisches Handelsschiff',sailing({build:'round',hull:{colour:'#7a4522',bands:[[3,4,'#a02a1f'],[11,3,'#d9b765']]},sprit:null,masts:[{x:92,top:14,wide:98,square:1,belly:14,pole:14},{x:156,top:58,wide:32,square:1,pole:8,rake:-14}]})],
+  liburnian:['Roman war galley','Römische Kriegsgaleere',galley({colour:'#6a3a20',stripe:'#d9b765',eye:true,sail:'#c65a45'})],
   trireme:['Greek war galley','Griechische Kriegsgaleere',galley({colour:'#5c371d',eye:true,banks:3})],
   sewn:['Sewn ship of the Indian Ocean','Genähtes Schiff des Indischen Ozeans',dhow({masts:[[100,18,120]],colour:'#8a5b32'})],
   dhow:['Arab dhow','Arabische Dau',dhow()],
@@ -190,7 +192,8 @@ export const vessels={
 // Which vessel each journey sails or flies in. @n: from its stop n on. river= and ice= are for those stretches alone,
 // ice= for a ship that drifts with the ice. Journeys on foot or by sledge between voyages keep their own sign.
 const lists={
-  punt:'egyptian',colaeus:'trader',necho:'phoenician',hanno:'phoenician',pytheas:'trader',nearchus:'trireme',eudoxus:'trader',faxian:'sewn',yijing:'sewn',jianzhen:'embassy',ennin:'embassy',
+  punt:'egyptian',colaeus:'trader',necho:'phoenician',hanno:'phoenician',pytheas:'trader',nearchus:'trireme',eudoxus:'trader','roman-polybius':'liburnian','roman-caesar':'liburnian','roman-gallus':'corbita river=rowboat','roman-balbus':'corbita','roman-juba':'corbita','roman-jutland':'liburnian','roman-germanicus':'liburnian','roman-taprobane':'corbita river=rowboat','roman-muziris':'corbita river=rowboat','roman-agricola':'liburnian','roman-cattigara':'corbita','roman-arrian':'liburnian','roman-china':'corbita','roman-theophilus':'corbita',
+  faxian:'sewn',yijing:'sewn',jianzhen:'embassy',ennin:'embassy',
   'viking-isles':'longship','viking-iceland':'knarr','viking-seville':'longship','viking-seine':'longship','viking-med':'longship','viking-ottar':'knarr','viking-wulfstan':'knarr','viking-volga':'rusboat','viking-caspian':'rusboat','viking-greeks':'rusboat','viking-erik':'knarr','viking-bjarni':'knarr',vinland:'knarr','viking-karlsefni':'knarr','viking-svein':'longship','viking-cnut':'longship','viking-harald':'longship river=rusboat','viking-ingvar':'rusboat','viking-hardrada':'longship',
   khusraw:'dhow',tudela:'round',jubayr:'round',rubruck:'round',polo:'round',sauma:'round','polo-return':'junk round@5',odoric:'round dhow@5 junk@7','battuta-steppe':'round','battuta-china':'dhow junk@7',schiltberger:'round',clavijo:'carrack',zheng:'treasure','zheng-7':'treasure',conti:'dhow',
   cadamosto:'caravel',nikitin:'dhow river=strug',cao:'caravel',dias:'roundcaravel',covilha:'round dhow@8',columbus:'santamaria nina@5','columbus-2':'carrack nina@6',gama:'saogabriel',cabot:'matthew','columbus-3':'carrack',vespucci:'carrack',bastidas:'caravel',cabral:'nau','vespucci-2':'roundcaravel','columbus-4':'carrack',varthema:'round dhow@3 nau@13',ponce:'carrack',alvares:'junk',magellan:'carrack victoria@6',cortes:'carrack',verrazzano:'dauphine','bastidas-1525':'caravel','cortes-honduras':'carrack','pizarro-1524':'carrack','pizarro-1526':'carrack',pizarro:'carrack',heredia:'carrack',belalcazar:'brigantine',cartier:'dauphine','cartier-2':'dauphine','cortes-california':'carrack',

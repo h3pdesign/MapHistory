@@ -53,6 +53,8 @@ struct MapMessage: Decodable, Sendable {
     let camera:[Double]?
     let home,routes,roads:Bool?
     let follow,area:String?
+    /// Another section of the website that a button leads to, such as "#moon?view=journey".
+    let link:String?
     /// The events that a map keeps to, by year and English title. An empty list stands for all.
     let only:[String]?
     let voyage:Voyage?
@@ -88,6 +90,7 @@ final class MapEngine: @unchecked Sendable {
     private var last:MapFrame?
     private var kept:CGImage?
     private var parts=StandParts()
+    private var luna=MoonStock()
 
     init(folder:URL,show:@escaping @Sendable (MapPicture)->Void,hear:@escaping @Sendable (MapMessage,[Int:CGImage])->Void) {
         self.folder=folder;self.show=show;self.hear=hear
@@ -133,6 +136,17 @@ final class MapEngine: @unchecked Sendable {
             $0.parts.facts=try? JSONDecoder().decode(StandParts.Facts.self,from:Data(facts.utf8))
             done($0.parts.facts==nil ? nil:$0.parts)
             $0.parts=StandParts()
+        }
+    }
+    /// Opens the globes of the Moon and the Earth, or gives them another size or language. See src/tv/moon.js.
+    func moon(_ order:String) {add { _=$0.code?.invokeMethod("moon",withArguments:[order]) }}
+    func moonAct(_ order:String) {add { _=$0.code?.invokeMethod("act",withArguments:[order]) }}
+    func moonRest() {add { _=$0.code?.invokeMethod("moonRest",withArguments:[]) }}
+    /// The next picture of the globes, or nothing while they stand still.
+    func moonFrame(_ dx:Double,_ dy:Double,_ zoom:Double,done:@escaping @Sendable (MoonShot?)->Void) {
+        add {
+            let said=$0.code?.invokeMethod("moonFrame",withArguments:[dx,dy,zoom])
+            done(said?.isObject==true ? $0.luna.shot(said?.toDictionary() ?? [:],$0.canvas):nil)
         }
     }
     /// A sheet of a ship drawn in detail as SVG text, from src/tv/sheet.js.
@@ -228,6 +242,31 @@ final class MapEngine: @unchecked Sendable {
             self?.parts.meshes[name]=bytes(points).map { .init(points:$0,index:bytes(index)) }
         }
         let paint:@convention(block) (String,Int)->Void={ [weak self] name,id in self?.parts.pictures[name]=canvas.image(id) }
+        let raw:@convention(block) (String)->JSValue?={ [unowned js] file in
+            guard let data=CollectionFiles.data(file),let room=malloc(max(1,data.count)) else {return nil}
+            data.copyBytes(to:room.assumingMemoryBound(to:UInt8.self),count:data.count)
+            let made=JSObjectMakeArrayBufferWithBytesNoCopy(js.jsGlobalContextRef,room,data.count,{ bytes,_ in free(bytes) },nil,nil)
+            return JSValue(jsValueRef:made,in:js)
+        }
+        let solid:@convention(block) (Int,JSValue,JSValue,JSValue,JSValue,JSValue)->Void={ [weak self] id,points,normals,colours,places,index in
+            guard let points=bytes(points) else {return}
+            self?.luna.add(id,points,bytes(normals),bytes(colours),bytes(places),bytes(index))
+        }
+        let forget:@convention(block) (Int)->Void={ [weak self] in self?.luna.forget($0) }
+        let scene:@convention(block) (JSValue,Int)->Void={ [weak self] list,count in
+            guard let data=bytes(list) else {return}
+            self?.luna.numbers=data.withUnsafeBytes { Array($0.bindMemory(to:Float.self).prefix(count)) }
+        }
+        let picture:@convention(block) (Int,String)->Void={ [weak self] id,file in
+            DispatchQueue.global(qos:.userInitiated).async {
+                let made=MoonStock.texture(file)
+                self?.add {
+                    $0.luna.pictures[id]=made
+                    _=$0.code?.invokeMethod("arrived",withArguments:[id])
+                }
+            }
+        }
+        set("bytes",raw);set("solid",solid);set("forget",forget);set("scene",scene);set("picture",picture)
         set("mesh",mesh);set("paint",paint)
         set("buffer",keep);set("run",run);set("shape",shape);set("font",font);set("word",word);set("measure",measure);set("close",close);set("trim",trim)
         set("read",read);set("after",after);set("redraw",redraw);set("post",post);set("log",log)

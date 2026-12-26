@@ -4,7 +4,7 @@ The [ships register](https://h3pdesign.github.io/MapHistory/#ships) shows every 
 
 ## Contents and limits
 
-- 1,800 entries. 107 of them are types: ships whose name is not known, or that go by their captain or city in the battles, share one page for each type and navy.
+- 1,802 entries. 109 of them are types: ships whose name is not known, or that go by their captain or city in the battles, share one page for each type and navy.
 - A ship that fought in several battles has one page. Same name, same navy and a similar number of guns within 30 years count as the same ship, unless she was lost before. Known exceptions stand in [ships.txt](../data/ships.txt) in the lines with `!`. Other mistakes of this kind are possible, above all in the 17th century.
 - About 150 ships have a story written for the register. The others show what the battle says about them and a text on their type.
 - Launch year, yard and some sizes of 302 ships of the battles come from [Wikidata](https://www.wikidata.org/) (CC0) in [ship-facts.txt](../data/ship-facts.txt). Only ships with one entry that fits name, navy and time were taken. Each page links its entry. The other facts of a battle come from the sources of [that battle](battles.md).
@@ -37,3 +37,30 @@ A special with drawings of its own for one ship is added in [shipSpecials.js](..
 - `feature` in [shipSpecials.js](../src/shipSpecials.js) gives the ship the large place above all others in the register. After a change of the side view, take its picture `public/ships/resolution/feature.webp` anew: left half in colour, right half as line drawing.
 - [texts.js](../src/resolution/texts.js) explains each part, says whether it is on the plan, named in the records, worked out or only usual for the time, and gives the source.
 - Not certain: some digits in the table of masts and yards, the exact look after the alterations at Sheerness, the gun deck (no plan known), which ports had no gun, and all colours and contents.
+
+## Other ships in full detail
+
+The page itself is [shipDrawing.js](../src/shipDrawing.js) and the same for every ship. All ships but the Resolution are drawn by the tools in [src/shipyard](../src/shipyard).
+
+A ship has a folder there with four files:
+
+1. `plan.js` holds every measured number: deck lines, outlines, waterlines or frames, ports, masts, and the figures written on the plans. `check()` measures the finished drawing. The unit is a foot, x runs from the after end of the gun deck forward, z from the top of the keel upward.
+2. `ship.js` puts rooms, hatches, guns and fittings in place and draws what only this ship has, such as stern and figurehead. `shipyard(spec)` from [draw.js](../src/shipyard/draw.js) makes all sheets from it. `o.alt` is a second state of the ship. `enlarged` is the sheet with the fittings.
+3. `texts.js` has the sources, how sure each part is, and what is known of this ship only. General words for common parts are in [words.js](../src/shipyard/words.js).
+4. `page.js` has the head of the page and the table that compares the drawing with the plans.
+
+[rig.js](../src/shipyard/rig.js) draws masts, yards, ropes and sails and knows the rules printed by David Steel in 1794 for ships without a list of their own. [ornament.js](../src/shipyard/ornament.js) has windows, balusters, carvings and flags. Then add the ship to [shipSpecials.js](../src/shipSpecials.js) with a cover, and to [the test](../src/shipyard/shipyard.test.js). Pictures of plans under copyright are only measured and linked, never added to the repository.
+
+### HMS Victory
+
+- Measured on seven plans in Royal Museums Greenwich, ZAZ0120 to ZAZ0126, at 1:48. They are linked on the page.
+- Two states: Trafalgar 1805, and 1765 as built. Hull, decks and ports are the same for both.
+- Masts and yards follow Steel's rules, because no list of this ship was found.
+- Not certain: the use of single rooms on the orlop, the carvings of 1765, the shades of 1805, furniture and contents.
+
+### Dannebroge
+
+- Measured on five drawings of Rigsarkivet of 1770 to 1772, shown at [Trap Danmark](https://trap.lex.dk/Dannebroge_(1772)): lines, section with lower deck, hold with orlop, sails with the table of spars, ornaments. Their use is restricted, so they are only linked.
+- Unit is the Danish foot of 0.31385 m. The five sheets are tied to each other at the three masts.
+- Two states: fitted out in 1774 and stripped as a blockship in 1801. `stripped` in ship.js holds what changes.
+- Not certain: single words of the room names, calibres, colours, and how far she was cut down for 1801.

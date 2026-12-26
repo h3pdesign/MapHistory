@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct AtlasTV: View {
+    @Environment(Pages.self) private var pages
     @State private var model:AtlasModel
     @State private var full=false
     @State private var tab=0
@@ -65,6 +66,12 @@ struct AtlasTV: View {
             #endif
         }
         .onDisappear {model.playing=false;DrawnMap.shared.closeCard()}
+        // A button of a map leads to another section.
+        .onChange(of:model.linked) { _,page in
+            guard let page else {return}
+            model.linked=nil
+            pages.open(page)
+        }
         .onPlayPauseCommand {model.toggle()}
         .onExitCommand(perform:full || model.visiting ? nil:model.tour != nil ? { model.endTour() }:model.sail != nil ? { model.endSail() }:nil)
         .onChange(of:model.discovery) {tab=0}
@@ -764,6 +771,10 @@ private struct EventCard: View {
             }
             if interactive,let battle=BattleInfo.of(event) {
                 NavigationLink(value:Destination.battle(battle.id)) {Label(tr("Open the animated battle","Animierte Schlacht öffnen"),systemImage:"flag.2.crossed.fill")}.buttonStyle(.tv(.prominent)).padding(.top,6)
+            }
+            if interactive,event.groups.contains(MoonData.area),let flight=MoonData.shared?.mission(year:event.year,title:event.title[0]) {
+                NavigationLink(value:Destination.moon(.init(mission:flight.id,fly:true))) {Label(tr("Watch the flight","Flug ansehen"),systemImage:"play.fill")}.buttonStyle(.tv(.prominent)).padding(.top,6).accessibilityIdentifier("moonFlight")
+                if flight.lands {NavigationLink(value:Destination.moon(.init(mission:flight.id))) {Label(tr("Landing site","Landeplatz"),systemImage:"moon.fill")}.buttonStyle(.tv)}
             }
             if interactive,DrawingData.holds(event) {
                 NavigationLink(value:Destination.inventions(.init(kind:"specials",event:event.id))) {Label(tr("Technical drawing","Technische Zeichnung"),systemImage:"compass.drawing")}.buttonStyle(.tv).padding(.top,6).accessibilityIdentifier("machine")
