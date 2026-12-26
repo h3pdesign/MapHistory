@@ -19,7 +19,7 @@ struct StandParts: @unchecked Sendable {
 
 /// A ship of the register as a model on a stand, which people can turn. Port of src/shipStage.js.
 @MainActor @Observable final class ShipStand {
-    /// Packed by scripts/tv-sea.mjs: a vessel of the expeditions by her name, or a model of the battles with the numbers of her place.
+    /// Packed by scripts/tv-sea.mjs: a vessel of the expeditions by her name, an ocean liner by her size and form, or a model of the battles with the numbers of her place.
     struct Spec:Decodable {
         let name,model:String?
         let steel:Bool?
@@ -27,6 +27,8 @@ struct StandParts: @unchecked Sendable {
         let flags:[[Double]]?
         let length,beam,wide:Double?
         let box:[Double]?
+        let size:[Double]?
+        let form:[String:String]?
     }
     private static let specs:[String:Spec]=CollectionFiles.read("sea/stands") ?? [:]
     private static let hours=(CollectionFiles.read("sea/kits") as SeaPlan.Kits?)?.hours ?? []
@@ -61,7 +63,8 @@ struct StandParts: @unchecked Sendable {
     /// Has the stand made, with the name of the ship on its plate.
     func build(title:String,sub:String) async {
         var order:[String:Any]=["title":title,"sub":sub]
-        if let name=spec.name {order["name"]=name}
+        if let form=spec.form {order["size"]=spec.size;order["form"]=form}
+        else if let name=spec.name {order["name"]=name}
         else {order["length"]=spec.length;order["beam"]=spec.beam;order["wide"]=spec.wide;order["box"]=spec.box}
         guard let data=try? JSONSerialization.data(withJSONObject:order),let text=String(data:data,encoding:.utf8),
               let made=await DrawnMap.shared.stand(text),let f=made.facts,!Task.isCancelled else {return}

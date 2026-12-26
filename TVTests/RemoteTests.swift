@@ -25,6 +25,8 @@ final class RemoteTests: XCTestCase {
         for _ in 0..<35 {
             guard element.exists else {remote.press(direction);continue}
             if element.hasFocus {return}
+            // While a page scrolls, nothing may have the focus for a moment.
+            guard current.waitForExistence(timeout:3) else {remote.press(direction);usleep(400_000);continue}
             let from=current.frame,to=element.frame
             // The focus of a menu lies on a part of its button.
             if to.contains(CGPoint(x:from.midX,y:from.midY)) {return}
@@ -39,7 +41,7 @@ final class RemoteTests: XCTestCase {
     func testStartPage() {
         let app=launch()
         focus(app.buttons["history"],.down,in:app)
-        for section in ["expeditions","battles","maps","orders","ships","moon","genealogy","atelier","art","weimar","inventions","research"] {focus(app.buttons[section],.down,in:app)}
+        for section in ["expeditions","battles","maps","orders","lineage-rome","lineage-shoguns","ships","moon","genealogy","atelier","art","weimar","inventions","research"] {focus(app.buttons[section],.down,in:app)}
         focus(app.buttons["genealogy"],.up,in:app)
         snapshot("Start page")
         remote.press(.select)
@@ -583,6 +585,53 @@ final class RemoteTests: XCTestCase {
         remote.press(.select)
         XCTAssertTrue(app.staticTexts["moonPhase"].firstMatch.waitForExistence(timeout:40))
         snapshot("moon from event")
+    }
+    /// The emperors of Rome: a family tree, a page and back to the same box, then the consuls of a century and their map.
+    func testLineage() {
+        let app=launch("lineage/rome")
+        let tree=app.buttons["lineage tree"]
+        XCTAssertTrue(tree.waitForExistence(timeout:30))
+        focus(tree,.right,in:app)
+        remote.press(.select)
+        let nero=app.buttons["tree0 nero"]
+        XCTAssertTrue(nero.waitForExistence(timeout:10))
+        focus(nero,.down,in:app)
+        remote.press(.select)
+        let name=app.staticTexts["lineageName"]
+        XCTAssertTrue(name.waitForExistence(timeout:10))
+        XCTAssertEqual(name.label,"Nero")
+        snapshot("An emperor")
+        remote.press(.menu)
+        sleep(2)
+        XCTAssertTrue(nero.hasFocus)
+        snapshot("Back at the family tree")
+        // Up from a page's own box to the buttons above, where the focus was lost once.
+        // The test does not always hear of the focus there, though the page shows it, so it goes by the box below.
+        focus(app.buttons["tree0 augustus"],.up,in:app)
+        remote.press(.up)
+        sleep(1)
+        snapshot("At the buttons above")
+        remote.press(.select)
+        let first=app.buttons["century 1"]
+        XCTAssertTrue(first.waitForExistence(timeout:10))
+        remote.press(.down)
+        focus(first,.right,in:app)
+        remote.press(.select)
+        sleep(2)
+        remote.press(.down)
+        sleep(1)
+        snapshot("Consuls of the first century")
+        remote.press(.select)
+        XCTAssertTrue(name.waitForExistence(timeout:10))
+        snapshot("A consul")
+        let map=app.buttons["lineageMap"]
+        focus(map,.right,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Map"].waitForExistence(timeout:20))
+        focus(app.buttons["Map"],.right,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["lineage"].waitForExistence(timeout:10))
+        snapshot("The map of the consul's years")
     }
     /// The panel of the U-boats ends with the ships hit and the boats lost in each year of both wars, as bars.
     func testUboats() {

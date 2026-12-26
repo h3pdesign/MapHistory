@@ -16,6 +16,7 @@ import {chart,fill,pValue} from '../src/questionCharts.js'
 import {packMaps} from './tv-maps.mjs'
 import {packCities} from './tv-cities.mjs'
 import {packSea} from './tv-sea.mjs'
+import {packLineages} from './tv-lineages.mjs'
 import {KEEL,SHIP,keel,vesselFor,vessels} from '../src/ships.js'
 import {ateliers} from '../src/ateliers/index.js'
 import {groups as families} from '../src/ordersMap.js'
@@ -265,8 +266,8 @@ const known=new Map(rows.map((r,i)=>[r[0]+r[9],i+1])),browse=await load('public/
       if(d.days&&!days)throw Error('No event for '+d.days[0])
       return {id,name:n,country:c,kind:k,from:y,to:z,model:p,guns:g,common:t?true:undefined,men:m,type:d.type,story:d.story,about:d.kind,
         built:d.built&&both(de=>[/^\d+$/.test(d.built[0])?String(d.built[0]):'',d.built[1+de]].filter(Boolean).join(', ')),
-        size:d.size&&both(de=>`${metres(d.size[0],de)} m ${de?'lang':'long'}, ${metres(d.size[1],de)} m ${de?'breit':'wide'}`+(d.rough?[' (estimated)',' (geschätzt)'][de]:'')),
-        rig:d.rig,armed:gunsOf(d),dated:d.as==null?undefined:true,crew:d.crew,fate:d.fate,look:d.look,unsure:d.unsure&&(d.unsure==='all'?'all':'parts'),history:past.ships[id]?.map(([date,en,de])=>({date:both(de=>dated(date,de)),text:[en,de]})),voyager:d.model.model==='voyage'||undefined,steel:d.steel,link:d.link,
+        size:d.size&&both(de=>`${metres(d.size[0],de)} m ${de?'lang':'long'}, ${metres(d.size[1],de)} m ${de?'breit':'wide'}`+(d.rough?[' (estimated)',' (geschätzt)'][de]:d.between?[' (length between the perpendiculars)',' (Länge zwischen den Loten)'][de]:'')),
+        rig:d.rig,armed:gunsOf(d),dated:d.as==null?undefined:true,crew:d.crew,fate:d.fate,look:d.look,unsure:d.unsure&&(d.unsure==='all'?'all':'parts'),history:past.ships[id]?.map(([date,en,de])=>({date:both(de=>dated(date,de)),text:[en,de]})),voyager:d.model.model==='voyage'||undefined,liner:d.model.model==='liner'||undefined,steel:d.steel,link:d.link,
         days:days&&{event:days,name:d.days.slice(1)},
         voyages:d.voyages?.map(([route,,years,people,en,de])=>({id:route,years:[years,years.replace('BCE','v. Chr.').replace('c. ','ca. ')],people,text:[en,de]})),
         battles:d.battles?.map(([id,...rest])=>{
@@ -280,6 +281,7 @@ const known=new Map(rows.map((r,i)=>[r[0]+r[9],i+1])),browse=await load('public/
     arms:lists
   })
 }
+await packLineages({out,save,known})
 // The Christian orders side by side. TV/OrdersTV.swift shows what src/ordersOverview.js shows on the website.
 {
   const source=await readFile('src/ordersOverview.js','utf8'),words=source.match(/^const rules=\{[\s\S]*?(?=^let data$)/m)
