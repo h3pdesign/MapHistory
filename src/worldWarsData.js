@@ -10,7 +10,7 @@ export const themes=[
     ['#omaha','battles/omaha-thumb.webp',[2],'1944',['Omaha Beach','Omaha Beach'],['The beach with the heaviest losses, phase by phase.','Der Strand mit den schwersten Verlusten, Phase für Phase.']]
   ]},
   {id:'sea',name:['At sea','Auf See'],cards:[
-    ['#navies','start/ships.webp',[1,2],'1914–1945',['The navies compared','Die Flotten im Vergleich'],['Ships, losses and victories of six navies side by side.','Schiffe, Verluste und Siege von sechs Marinen nebeneinander.']],
+    ['#navies','start/navies.webp',[1,2],'1914–1945',['The navies compared','Die Flotten im Vergleich'],['Ships, losses, victories and the dead of six navies side by side.','Schiffe, Verluste, Siege und Tote von sechs Marinen nebeneinander.']],
     ['#history?area=ŭ','uboats.webp',[1,2],'1914–1945',['U-boats','U-Boote'],['Bases, convoys and the places where 951 boats were lost.','Stützpunkte, Geleitzüge und die Orte, an denen 951 Boote verloren gingen.']],
     ['#coronel','battles/coronel-thumb.webp',[1],'1914',['Coronel','Coronel'],['Spee defeats a British squadron off Chile.','Spee schlägt ein britisches Geschwader vor Chile.']],
     ['#falklands','battles/falklands-thumb.webp',[1],'1914',['Falkland Islands','Falklandinseln'],['Five weeks later the British hunt him down.','Fünf Wochen später stellen ihn die Briten.']],
