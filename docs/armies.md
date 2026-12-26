@@ -25,3 +25,21 @@ The register [Ships, vehicles and armies](https://h3pdesign.github.io/MapHistory
 - **Units** show the usual dress and arms. Shades, small details and part of the arms named come from general knowledge and were not checked one by one. The Don Cossacks had no uniform, and the yellow facings of the British redcoat stand for no certain regiment.
 - **Strength** is given only where a source gives it. It is missing for the Thessalian cavalry, the cataphracts, the Prussian, French and British infantry of the Seven Years' War, the 95th Rifles, the Ottoman infantry of 1915 and some others.
 - No Wikipedia article was used. German vehicles show the cross, but no swastika.
+
+## The armies compared
+
+[`#armies`](https://h3pdesign.github.io/MapHistory/#armies) sets the armies of four wars side by side, like the [navies](ships.md#the-navies-compared): strength, soldiers and weapons from the register, 59 land battles, 87 generals and the dead. `?war=1`, `2`, `seven` or `napoleon` opens a war.
+
+| File in `src` | What it holds |
+| --- | --- |
+| `armiesData.js` | Numbers of the armies, the battles and their sources, kept by hand |
+| `armiesGenerals.js` | Generals of each army, their texts and battles, kept by hand |
+| `armiesPortraits.js` | File, author and licence of each portrait, written by `scripts/generals.py` from `data/generals.txt` |
+| `armies.js`, `armies.css` | The page. Its general look comes from `navies.css` |
+
+- **Strength** does not mean the same in each war: men in the field at the start (Seven Years' War), field armies at different dates (Napoleonic Wars, no source counts all six in one year), all men called up (First World War), all armed forces with navy and air force at each year (Second World War). The page says so beside the numbers.
+- **Battles** are a choice. Strength and losses come from the source named on each, most of them from the free data set CDB90 and from Bodart; ranges show where sources differ. Losses hold the dead, wounded, missing and captured. A battle of several days stands at the last day that the source counts, but Gorlice, the Brusilov offensive, Caporetto and the landing in Normandy at their first.
+- **Missing numbers** are not filled with a guess. Without a full pair of numbers are, among others, the Marne, Gallipoli, Kut, Verdun, Poland, France 1940, Kyiv, Stalingrad, Kursk and Berlin. There is no reliable count for the army of China and no total for the French dead of 1939 to 1945. The Japanese number starts in 1942.
+- **Weak sources.** All the dead of the Seven Years' War come from one witness, Frederick II. Those of the Napoleonic Wars are estimates taken from one modern overview.
+- **Generals.** The choice is ours and no ranking. Years of life come from Wikidata, where the birth of Kutuzov and Rokossovsky is disputed. The short texts come from general knowledge and were not checked one by one.
+- **Colours.** Armies that never stand in one war together share one. Not all can be told apart by colour-blind readers, so every mark also has the name of its army.
