@@ -88,7 +88,7 @@ export function describe(node){
   if(typeof node==='string')return {tag:'text',text:node}
   if(node.hidden||node.tagName==='svg')return null
   const {tagName:tag,className,attributes}=node,run=node.onclick||tag==='summary'
-  const out={tag,kind:className||undefined,on:attributes['aria-pressed']==='true'||undefined,tone:node.style['--tone']}
+  const out={tag,kind:className||undefined,on:attributes['aria-pressed']==='true'||undefined,tone:node.style['--tone']??(tag==='i'&&/^var/.test(node.style.background)?node.style.background:undefined)}
   if(run){out.press=node.key;pressable.set(node.key,node)}
   if(node.canvas)return {...out,image:node.canvas.id}
   if(tag==='img')return {...out,file:String(node.src).replace(/^\.\//,'')}

@@ -87,7 +87,7 @@ U 82 | 1942-02-06 | ship | HMS Rochester and Tamarisk / HMS Rochester und Tamari
 U 83 | 1943-03-04 | air | RAF squadron 500 / RAF-Staffel 500 | 37°10′ N, 0°05′ E / 37°10′ N, 0°05′ O | 50 | Wörishoffer
 U 84 | 1943-08-07 | air |  |  | 46 | Uphoff
 U 85 | 1942-04-14 | ship | USS Roper | 35°55′ N, 75°13′ W | 46 | Greger
-U 86 | 1943-11-29 | ship | US Navy VC-19 from USS Bogue / US-Navy-Staffel VC-19 von USS Bogue | 39°33′ N, 19°01′ W | 50 | Schug
+U 86 | 1943-11-29 | ship | HMS Tumult and Rocket / HMS Tumult und Rocket |  | 50 | Schug
 U 87 | 1943-03-04 | ship | HMCS Shediac and St. Croix / HMCS Shediac und St. Croix | 41°36′ N, 13°31′ W | 49 | Berger
 U 88 | 1942-09-12 | ship | HMS Onslow | 75°40′ N, 20°32′ E / 75°40′ N, 20°32′ O | 46 | Bohmann
 U 89 | 1943-05-12 | both | aircraft of HMS Biter (811), HMS Broadway and Lagan / Flugzeuge der HMS Biter (811), HMS Broadway und Lagan | 46°30′ N, 25°40′ W | 48 | Lohmann
@@ -127,7 +127,7 @@ U 126 | 1943-07-03 | air | RAF squadron 172 / RAF-Staffel 172 | 46°02′ N, 11�
 U 127 | 1941-12-15 | ship | HMAS Nestor | 36°28′ N, 9°12′ W | 51 | Hansmann
 U 128 | 1943-05-17 | both | US Navy VP-74, Moffett and Jouett / US-Navy-Staffel VP-74, Moffett und Jouett | 10°00′ S, 35°35′ W | 7 | Steinert
 U 129 | 1944-08-18 | paid |  | Lorient | 0 | von Harpe
-U 130 | 1943-03-13 | unk |  |  | 53 | Keller
+U 130 | 1943-03-13 | ship | USS Hobby | 37°12′ N, 40°32′ W | 53 | Keller
 U 131 | 1941-12-17 | both | HMS Exmoor, Blankney, Stanley, Stork, Pentstemon and Audacity / HMS Exmoor, Blankney, Stanley, Stork, Pentstemon und Audacity | 34°12′ N, 13°35′ W | 0 | Baumann
 U 132 | 1942-11-04 | unk |  |  | 47 | Vogelsang
 U 133 | 1942-03-14 | mine |  | 38°00′ N, 24°00′ E / 38°00′ N, 24°00′ O | 45 | Mohr
@@ -160,9 +160,9 @@ U 159 | 1943-07-28 | air |  |  | 53 | Beckmann
 U 160 | 1943-07-14 | air | US Navy VC-29 from USS Santee / US-Navy-Staffel VC-29 von USS Santee | 33°54′ N, 27°13′ W | 57 | von Pommer-Esche
 U 161 | 1943-09-27 | air | US Navy VP-74 / US-Navy-Staffel VP-74 | 12°30′ S, 35°35′ W | 53 | Achilles
 U 162 | 1942-09-03 | ship | HMS Vimy, Pathfinder and Quentin / HMS Vimy, Pathfinder und Quentin | 12°21′ N, 59°29′ W | 2 | Wattenberg
-U 163 | 1943-03-13 | sub |  |  | 57 | Engelmann
+U 163 | 1943-03-13 | ship | HMCS Prescott |  | 57 | Engelmann
 U 164 | 1943-01-06 | air | US Navy VP-83 / US-Navy-Staffel VP-83 | 1°58′ S, 39°23′ W | 54 | Fechner
-U 165 | 1942-09-27 | air |  | 47°50′ N, 3°22′ W | 51 | Hoffmann
+U 165 | 1942-09-27 | air | Czechoslovak squadron 311 / tschechoslowakische Staffel 311 | 47°00′ N, 5°30′ W | 51 | Hoffmann
 U 166 | 1942-07-30 | ship | US Coast Guard squadron 212 / US-Coast-Guard-Staffel 212 | 28°37′ N, 90°45′ W | 52 | Kuhlmann
 U 167 | 1943-04-06 | air | RAF squadron 233 / RAF-Staffel 233 | 27°47′ N, 15°00′ W | 0 | Sturm
 U 168 | 1944-10-06 | sub | Dutch submarine Zwaardvisch / niederländisches U-Boot Zwaardvisch | 6°20′ S, 111°28′ E / 6°20′ S, 111°28′ O | 23 | Pich
@@ -233,7 +233,7 @@ U 232 | 1943-07-09 | air | US Army squadron 2 / US-Army-Staffel 2 | 40°37′ N,
 U 233 | 1944-07-05 | ship | aircraft of USS Card, Baker and Thomas / Flugzeuge der USS Card, Baker und Thomas | 42°16′ N, 59°49′ W | 32 | Steen
 U 234 | 1945-05-19 | surr |  | Portsmouth, New Hampshire
 U 235 | 1945-04-14 | acc |  | 57°44′ N, 10°39′ E / 57°44′ N, 10°39′ O | 46 | Huisken
-U 236 | 1943-05-14 | air |  |  | 0 | Mumm
+U 236 | 1945-05-05 | scut | after attacks by Typhoons / nach Angriffen von Typhoons | off Schleimünde / vor Schleimünde | 0
 U 237 | 1945-04-04 | air | American bombers / amerikanische Bomber | Kiel | 1 | Menard
 U 238 | 1944-02-09 | ship | HMS Kite, Magpie and Starling / HMS Kite, Magpie und Starling | 49°44′ N, 16°07′ W | 50 | Hepp
 U 239 | 1944-08-05 | air |  |  | 1 | Vöge
@@ -247,7 +247,7 @@ U 246 | 1945-03-17 | ship |  |  | 48 | Raabe
 U 247 | 1944-09-01 | ship | HMCS St. John and Swansea / HMCS St. John und Swansea | 49°54′ N, 5°49′ W | 52 | Matschulat
 U 248 | 1945-01-16 | ship | USS Hayter, Otter, Varian and Harry E. Hubbard / USS Hayter, Otter, Varian und Harry E. Hubbard | 47°43′ N, 26°37′ W | 47 | Loos
 U 249 | 1945-05-10 | surr |  | Portland, Dorset
-U 250 | 1944-07-30 | sub | Soviet submarine M-103 / sowjetisches U-Boot M-103 | Gulf of Finland / Finnischer Meerbusen | 46 | Schmidt
+U 250 | 1944-07-30 | ship | Soviet submarine chaser MO-103 / sowjetischer U-Jäger MO-103 | Gulf of Finland / Finnischer Meerbusen | 46 | Schmidt
 U 251 | 1945-04-19 | air | RAF squadrons 235, 143, 248 and Norwegian squadron 333 / RAF-Staffeln 235, 143, 248 und norwegische Staffel 333 | 56°37′ N, 11°51′ E / 56°37′ N, 11°51′ O | 39 | Säck
 U 252 | 1942-04-14 | ship | HMS Stork and Vetch / HMS Stork und Vetch | 47°00′ N, 18°14′ W | 44 | Lerchen
 U 253 | 1942-09-25 | mine |  | 68°19′ N, 13°50′ W | 45 | Friedrichs
@@ -338,7 +338,7 @@ U 339 | 1945-05 | scut
 U 340 | 1943-11-02 | both | HMS Fleetwood, Active, Witherington and RAF squadron 179 / HMS Fleetwood, Active, Witherington und RAF-Staffel 179 | 35°33′ N, 6°37′ W | 1 | Klaus
 U 341 | 1943-09-19 | air | RCAF squadron 10 / RCAF-Staffel 10 | 58°40′ N, 25°30′ W | 50 | Epp
 U 342 | 1944-04-17 | air | RCAF squadron 162 / RCAF-Staffel 162 | 60°23′ N, 29°20′ W | 51 | Hossenfelder
-U 343 | 1944-03-10 | mine |  | 38°07′ N, 9°41′ E / 38°07′ N, 9°41′ O | 51 | Rahn
+U 343 | 1944-03-10 | ship | HMS Mull | 38°07′ N, 9°41′ E / 38°07′ N, 9°41′ O | 51 | Rahn
 U 344 | 1944-08-22 | air | aircraft of HMS Vindex (825) / Flugzeuge der HMS Vindex (825) | 72°49′ N, 30°41′ E / 72°49′ N, 30°41′ O | 50 | Pietsch
 U 345 | 1944-02-02 | paid |  |  | 0 | Knackfuss
 U 346 | 1943-09-20 | acc |  | 54°25′ N, 19°50′ E / 54°25′ N, 19°50′ O | 37 | Leisten
@@ -362,7 +362,7 @@ U 363 | 1945-05-09 | surr |  | Narvik |  |  | deadlight
 U 364 | 1944-01-29 | air | RAF squadron 172 / RAF-Staffel 172 | 45°25′ N, 5°15′ W | 49 | Sass
 U 365 | 1944-12-13 | air | aircraft of HMS Campania (813) / Flugzeuge der HMS Campania (813) | 70°43′ N, 8°07′ E / 70°43′ N, 8°07′ O | 50 | Todenhagen
 U 366 | 1944-03-05 | air | aircraft of HMS Chaser (816) / Flugzeuge der HMS Chaser (816) | 72°10′ N, 14°45′ E / 72°10′ N, 14°45′ O | 50 | Langenberg
-U 367 | 1945-03-15 | both |  | 54°25′ N, 19°50′ E / 54°25′ N, 19°50′ O | 43 | Stegemann
+U 367 | 1945-03-15 | mine | of the Soviet submarine L-21 / des sowjetischen U-Boots L-21 | 54°25′ N, 19°50′ E / 54°25′ N, 19°50′ O | 43 | Stegemann
 U 368 | 1945-05-05 | surr |  | Heligoland / Helgoland |  |  | deadlight
 U 369 | 1945-05-09 | surr |  | Kristiansand |  |  | deadlight
 U 370 | 1945-05 | scut
@@ -380,7 +380,7 @@ U 381 | 1943-05-10 | unk |  |  | 47 | von Pückler u. Limpurg
 U 382 | 1945-03-20 | coll |  |  | 0 | Wilke
 U 383 | 1943-08-01 | air | RAF squadron 228 / RAF-Staffel 228 | 47°24′ N, 12°10′ W | 52 | Kremser
 U 384 | 1943-03-19 | air | RAF squadron 201 / RAF-Staffel 201 | 54°18′ N, 26°15′ W | 47 | von Rosenberg-Gruszcynski
-U 385 | 1944-08-11 | both | USS RAAF squadron 461 and HMS Starling / USS RAAF-Staffel 461 und HMS Starling | 46°16′ N, 2°45′ W | 1 | Valentiner
+U 385 | 1944-08-11 | both | RAAF squadron 461 and HMS Starling / RAAF-Staffel 461 und HMS Starling | 46°16′ N, 2°45′ W | 1 | Valentiner
 U 386 | 1944-02-19 | ship | HMS Spey | 48°51′ N, 22°41′ W | 33 | Albrecht
 U 387 | 1944-12-09 | ship | HMS Bamborough Castle | 69°41′ N, 33°12′ E / 69°41′ N, 33°12′ O | 51 | Büchler
 U 388 | 1943-06-20 | air | US Navy VP-84 / US-Navy-Staffel VP-84 | 57°36′ N, 31°20′ W | 47 | Sues
@@ -540,7 +540,7 @@ U 553 | 1943-01-20 | unk |  |  | 47 | Thurmann
 U 554 | 1945-05 | scut
 U 555 | 1945-03-01 | paid |  |  | 0
 U 556 | 1941-06-27 | ship | HMS Nasturtium, Celandine and Gladiolus / HMS Nasturtium, Celandine und Gladiolus | 60°24′ N, 29°00′ W | 5 | Wohlfahrt
-U 557 | 1941-12-16 | unk |  |  | 43 | Paulssen
+U 557 | 1941-12-16 | ram | Italian torpedo boat Orione / italienisches Torpedoboot Orione |  | 43 | Paulssen
 U 558 | 1943-07-20 | air | US Army squadron 19 / US-Army-Staffel 19 | 45°10′ N, 9°42′ W | 45 | Krech
 U 559 | 1942-10-30 | both | HMS Pakenham, Petard, Hero, Dulverton, Hurworth and British aircraft / HMS Pakenham, Petard, Hero, Dulverton, Hurworth und britische Flugzeuge | 32°30′ N, 33°00′ E / 32°30′ N, 33°00′ O | 7 | Heidtmann
 U 560 | 1945-05 | scut
@@ -551,7 +551,7 @@ U 564 | 1943-06-14 | air | RAF squadron 10 / RAF-Staffel 10 | 44°17′ N, 10°2
 U 565 | 1944-09-24 | air | American bombers / amerikanische Bomber | Salamis | 5 | Henning
 U 566 | 1943-10-24 | air | RAF squadron 179 / RAF-Staffel 179 | 41°12′ N, 9°31′ W | 0 | Hornkohl
 U 567 | 1941-12-21 | ship | HMS Deptford and Samphire / HMS Deptford und Samphire | 44°02′ N, 20°10′ W | 47 | Endrass
-U 568 | 1942-05-28 | both | HMS Bridge, Hero and Hurworth / HMS Bridge, Hero und Hurworth | 32°42′ N, 24°53′ E / 32°42′ N, 24°53′ O | 0 | Preuss
+U 568 | 1942-05-28 | ship | HMS Eridge, Hero and Hurworth / HMS Eridge, Hero und Hurworth | 32°42′ N, 24°53′ E / 32°42′ N, 24°53′ O | 0 | Preuss
 U 569 | 1943-05-22 | air | US Navy VC-9 from USS Bogue / US-Navy-Staffel VC-9 von USS Bogue | 50°40′ N, 35°21′ W | 21 | Johannsen
 U 570 | 1941-08-27 | capt | RAF squadron 269 / RAF-Staffel 269 | 62°15′ N, 18°35′ W | 0 | Rahmlow
 U 571 | 1944-01-28 | air | RAAF squadron 461 / RAAF-Staffel 461 | 152°41′ N, 14°27′ W | 52 | Lüssow
@@ -695,7 +695,7 @@ U 733 | 1945-05-05 | air | British aircraft / britische Flugzeuge | 54°47′ N,
 U 734 | 1944-02-09 | ship | HMS Wild Goose and Starling / HMS Wild Goose und Starling | 49°43′ N, 16°23′ W | 49 | Blauert
 U 735 | 1944-12-28 | air | British aircraft / britische Flugzeuge | 59°24′ N, 10°29′ E / 59°24′ N, 10°29′ O | 39 | Börner
 U 736 | 1944-08-06 | ship | HMS Loch Killin and Starling / HMS Loch Killin und Starling | 47°19′ N, 4°16′ W | 28 | Reff
-U 737 | 1944-12-19 | mine |  | 60°00′ N, 5°00′ E / 60°00′ N, 5°00′ O | 31 | Gréus
+U 737 | 1944-12-19 | coll | MRS 25 | 68°10′ N, 15°28′ E / 68°10′ N, 15°28′ O | 31 | Gréus
 U 738 | 1944-02-14 | acc |  | 54°31′ N, 18°33′ E / 54°31′ N, 18°33′ O | 22 | Hoffmann
 U 739 | 1945-05-13 | surr |  | Emden |  |  | deadlight
 U 740 | 1944-06-08 | air | RAF squadron 120 / RAF-Staffel 120 | 49°09′ N, 8°37′ W | 51 | Stark
@@ -718,7 +718,7 @@ U 756 | 1942-09-01 | ship | British aircraft / britische Flugzeuge | 57°30′ N
 U 757 | 1944-01-08 | ship | HMS Bayntun and HMCS Camrose / HMS Bayntun und HMCS Camrose | 50°33′ N, 18°03′ W | 49 | Deetz
 U 758 | 1945-03-16 | paid |  |  | 0
 U 759 | 1943-07-15 | air |  |  | 47 | Friedrich
-U 760 | 1943-09-08 | air | Damaged by aircraft of HMS Wellington (179) / Damaged by Flugzeuge der HMS Wellington (179) |  | 0 | Blum
+U 760 | 1943-09-08 | intern | damaged by RAF squadron 179 / beschädigt durch die RAF-Staffel 179 |  | 0 | Blum
 U 761 | 1944-02-24 | both | US Navy VP-63, US Navy VB-127, RAF squadron 202, HMS Anthony and Wishart / US-Navy-Staffel VP-63, US-Navy-Staffel VB-127, RAF-Staffel 202, HMS Anthony und Wishart | 35°55′ N, 5°45′ W | 9 | Geider
 U 762 | 1944-02-08 | ship | HMS Woodpecker | 49°02′ N, 16°58′ W | 51 | Pietschmann
 U 763 | 1945-01-24 | air | Soviet aircraft / sowjetische Flugzeuge | Königsberg |  | Schröter
@@ -813,7 +813,7 @@ U 930 | 1945-05-09 | surr |  | Bergen |  |  | deadlight
 U 951 | 1943-07-07 | air | US Army squadron 1 / US-Army-Staffel 1 | 37°40′ N, 15°30′ W | 46 | Pressel
 U 952 | 1944-07-05 | air |  |  | 0 | Curio
 U 953 | 1945-05-09 | surr |  | Trondheim
-U 954 | 1943-05-19 | ship | RAF squadron 120 / RAF-Staffel 120 | 55°09′ N, 35°18′ W | 47 | Löwe
+U 954 | 1943-05-19 | ship | HMS Jed and Sennen / HMS Jed und Sennen | 54°54′ N, 34°19′ W | 47 | Löwe
 U 955 | 1944-06-07 | air | RAF squadron 201 / RAF-Staffel 201 | 45°13′ N, 8°30′ W | 50 | Baden
 U 956 | 1945-05-13 | surr |  | Loch Eriboll |  |  | deadlight
 U 957 | 1944-10-21 | coll |  |  | 0 | Schaar
@@ -1040,7 +1040,7 @@ U 2511 | 1945-05-09 | surr |  | Bergen
 U 2512 | 1945-05 | scut
 U 2513 | 1945-05-09 | surr |  | Horten
 U 2514 | 1945-04-08 | air | British aircraft / britische Flugzeuge | Hamburg | 0 | Wahlen
-U 2515 | 1945-01-17 | both | USS American bombers / USS amerikanische Bomber | Hamburg | 0 | Borchers
+U 2515 | 1945-01-17 | air | American bombers / amerikanische Bomber | Hamburg | 0 | Borchers
 U 2516 | 1945-04-09 | air |  |  | 0 | Kallipke
 U 2517 | 1945-05 | scut
 U 2518 | 1945-05-09 | surr |  | Horten

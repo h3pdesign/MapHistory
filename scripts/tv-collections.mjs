@@ -233,6 +233,19 @@ const known=new Map(rows.map((r,i)=>[r[0]+r[9],i+1])),browse=await load('public/
   if(!names)throw Error('Names of the ships register not found as expected')
   const {periods,kinds,countries}=Function(names[0]+'return {periods,kinds,countries}')(),{ships,classes,battles:sources}=await load('public/ships/details.json'),past=await load('public/ships/history.json')
   for(const d of Object.values(ships))Object.assign(d,classes[d.as])
+  // The guns as gunSection() there lists them: number, kind and place of each, and where that comes from. Ships of a class share one list.
+  const guns=source.match(/^  const countWords=\[[\s\S]*?(?=^  const section=)/m)
+  if(!guns)throw Error('Guns of the ships register not found as expected')
+  const lists=[],listed=new Map,{arms:weapons}=await load('public/ships/details.json')
+  const armed=['en','de'].map(l=>Function('t','number','make','section','outward',guns[0]+'return gunSection')((en,de)=>l==='de'?de:en,n=>n.toLocaleString(l),
+    (tag,name,...inside)=>({tag,inside}),(title,list,note)=>({lines:(list?.inside||[]).map(({inside:[n,text]})=>[n.inside[0],text.inside[0],text.inside[1]?.inside?.[0]||'']),note:note.inside.filter(Boolean).join('')}),text=>text))
+  const gunsOf=d=>{
+    const own=weapons[d.arms],plain=d.guns&&!d.steel&&d.model.model==='battle'
+    if(!own&&!plain&&!d.steel)return
+    const [en,de]=armed.map(f=>f(own,plain&&d.guns)),list={lines:en.lines.map((line,i)=>({count:line[0],what:[line[1],de.lines[i][1]],place:line[2]?[line[2],de.lines[i][2]]:undefined})),note:[en.note,de.note]},key=JSON.stringify(list)
+    if(!listed.has(key))listed.set(key,lists.push(list)-1)
+    return listed.get(key)
+  }
   // A date such as 1805, 1805-10, 1805-10-21, or two of them with .. between, as dateText() there writes it.
   const dated=(date,de)=>date.split('..').map(part=>{
     const [y,m,d]=part.split('-')
@@ -253,7 +266,7 @@ const known=new Map(rows.map((r,i)=>[r[0]+r[9],i+1])),browse=await load('public/
       return {id,name:n,country:c,kind:k,from:y,to:z,model:p,guns:g,common:t?true:undefined,men:m,type:d.type,story:d.story,about:d.kind,
         built:d.built&&both(de=>[/^\d+$/.test(d.built[0])?String(d.built[0]):'',d.built[1+de]].filter(Boolean).join(', ')),
         size:d.size&&both(de=>`${metres(d.size[0],de)} m ${de?'lang':'long'}, ${metres(d.size[1],de)} m ${de?'breit':'wide'}`+(d.rough?[' (estimated)',' (geschätzt)'][de]:'')),
-        rig:d.rig,crew:d.crew,fate:d.fate,look:d.look,unsure:d.unsure&&(d.unsure==='all'?'all':'parts'),history:past.ships[id]?.map(([date,en,de])=>({date:both(de=>dated(date,de)),text:[en,de]})),voyager:d.model.model==='voyage'||undefined,steel:d.steel,link:d.link,
+        rig:d.rig,armed:gunsOf(d),dated:d.as==null?undefined:true,crew:d.crew,fate:d.fate,look:d.look,unsure:d.unsure&&(d.unsure==='all'?'all':'parts'),history:past.ships[id]?.map(([date,en,de])=>({date:both(de=>dated(date,de)),text:[en,de]})),voyager:d.model.model==='voyage'||undefined,steel:d.steel,link:d.link,
         days:days&&{event:days,name:d.days.slice(1)},
         voyages:d.voyages?.map(([route,,years,people,en,de])=>({id:route,years:[years,years.replace('BCE','v. Chr.').replace('c. ','ca. ')],people,text:[en,de]})),
         battles:d.battles?.map(([id,...rest])=>{
@@ -262,8 +275,9 @@ const known=new Map(rows.map((r,i)=>[r[0]+r[9],i+1])),browse=await load('public/
           return {id,leader:pair(leader),guns:pair(guns),fate:pair(fate),losses:split?both(de=>[['killed','Tote'],['wounded','Verwundete']].map((w,i)=>split[i]==null?'':number(split[i],de)+' '+w[de]).filter(Boolean).join(', ')):
             Array.isArray(losses)?losses:losses?both(de=>number(losses,de)+[' casualties',' Verluste'][de]):undefined}
         }),
-        sources:[...new Set([...(past.ships[id]||[]).map(row=>past.sources[row[3]][0]),...(d.see||[]).map(s=>s[0]),...d.data?['Wikidata '+d.data+' (CC0)']:[],...(d.battles||[]).flatMap(([id])=>sources[id]).map(s=>s[0])])]}
-    })
+        sources:[...new Set([...(past.ships[id]||[]).map(row=>past.sources[row[3]][0]),...(d.see||[]).map(s=>s[0]),...d.data?['Wikidata '+d.data+' (CC0)']:[],...weapons[d.arms]?.s?[weapons[d.arms].s[0]]:[],...(d.battles||[]).flatMap(([id])=>sources[id]).map(s=>s[0])])]}
+    }),
+    arms:lists
   })
 }
 // The Christian orders side by side. TV/OrdersTV.swift shows what src/ordersOverview.js shows on the website.

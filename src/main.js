@@ -130,6 +130,10 @@ const openers={
       pick('historyArea','ú')
       return (await import('./ordersMap.js')).openOverview(query(link).get('orders')||'cards')
     }
+    if(query(link).has('historians')){
+      pick('historyArea','ģ')
+      return atlas.openHistorians(query(link).get('historians')||'cards')
+    }
     if(query(link).has('raids')){
       pick('historyArea','ĉ')
       return (await import('./raidsMap.js')).openRaids(query(link).get('raids')||'cities')

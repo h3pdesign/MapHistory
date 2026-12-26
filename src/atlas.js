@@ -249,7 +249,7 @@ export function createAtlas(){
     controlled=key
     chronicle?.renewDays()
     if(!key)return chronicle?.setMap(null)
-    const api={setYears:chronicle.setYears,only:chronicle.only,years:chronicle.years,camera:historyCamera,home:chronicle.home,showRoutes:chronicle.showRoutes,showRoads:chronicle.showRoads,playDays:chronicle.playDays,playable:chronicle.offerDays,openRelief}
+    const api={setYears:chronicle.setYears,only:chronicle.only,years:chronicle.years,camera:historyCamera,home:chronicle.home,showRoutes:chronicle.showRoutes,showRoads:chronicle.showRoads,playDays:chronicle.playDays,playable:chronicle.offerDays,openRelief,openHistorians:chronicle.openHistorians}
     const chart=charts[selectedChart],part=(source,...more)=>{
       const box=Object.assign(document.createElement('div'),{className:'mapControls'})
       if(source)source.controls?.(box,api,...more)
@@ -1829,7 +1829,7 @@ export function createAtlas(){
     place,
     get visible(){return el.open},
     close:()=>el.close(),
-    openExpedition,openRelief,async openYears(...args){await chronicle.openYears(...args);return regionChart()},openEvent:key=>chronicle.openEvent(key),openGallery:(...args)=>chronicle.openGallery(...args),
+    openExpedition,openRelief,async openYears(...args){await chronicle.openYears(...args);return regionChart()},openEvent:key=>chronicle.openEvent(key),openGallery:(...args)=>chronicle.openGallery(...args),openHistorians:start=>chronicle.openHistorians(start),
     async open(historyMode=false){
       requested=historyMode
       el.showModal()
