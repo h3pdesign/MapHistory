@@ -1,0 +1,97 @@
+UbKielYard 10.158 54.318 Kiel, Germaniawerft
+UbKielBay 10.25 54.42 Kiel Bay~Kieler Bucht
+UbStAbbs -2.15 56.12 Off St Abb’s Head~Vor St. Abb’s Head
+UbSkudenes 5.0 58.9 Off southern Norway~Vor Südnorwegen
+UbStartPoint -3.1 50.2 Western Channel~Westlicher Ärmelkanal
+UbBritishWaters -11.5 50.0 Waters around Britain~Gewässer um Großbritannien
+UbBruges 3.224 51.225 Bruges~Brügge
+UbPentland -1.55 58.35 Off the Pentland Firth~Vor dem Pentland Firth
+UbGallipoli 26.26 40.06 Off Gallipoli~Vor Gallipoli
+UbConstantinople 28.98 41.03 Constantinople~Konstantinopel
+UbBaralong -8.4 50.4 South-west of the Isles of Scilly~Südwestlich der Scilly-Inseln
+UbCattaro 18.70 42.44 Cattaro (Kotor)
+UbSussex 0.9 50.65 English Channel~Ärmelkanal
+UbMediterraneanWest 6.0 39.5 Western Mediterranean~Westliches Mittelmeer
+UbGallia 8.4 39.2 West of Sardinia~Westlich von Sardinien
+UbNewport -71.33 41.48 Newport, Rhode Island
+UbNantucket -69.4 40.65 Off Nantucket~Vor Nantucket
+UbVrist 8.12 56.55 Vrist, Jutland~Vrist, Jütland
+UbLiverpoolBay -3.3 53.45 Off Liverpool~Vor Liverpool
+UbWesternApproaches -9.0 49.3 Western Approaches~Westlich des Ärmelkanals
+UbGibraltarConvoy -5.6 35.95 Gibraltar
+UbAzores -25.67 37.73 Ponta Delgada, Azores~Ponta Delgada, Azoren
+UbUshant -7.5 48.6 West of Ushant~Westlich von Ouessant
+UbFastnet -12.6 51.4 West of Fastnet~Westlich von Fastnet
+UbNorthernBarrage 0.7 59.0 North Sea between Scotland and Norway~Nordsee zwischen Schottland und Norwegen
+UbNewJersey -73.6 39.5 Off New Jersey~Vor New Jersey
+UbFireIsland -73.02 40.55 Off Fire Island, New York~Vor Fire Island, New York
+UbOrleans -69.93 41.78 Orleans, Cape Cod
+UbSicily 16.5 36.2 East of Malta~Östlich von Malta
+UbLeinster -5.78 53.32 Off Dublin~Vor Dublin
+UbHoxa -3.03 58.82 Hoxa Sound, Scapa Flow
+UbHarwich 1.29 51.95 Harwich
+UbHastings 0.58 50.852 Hastings
+UbLeipzig 12.369 51.333 Leipzig, Reichsgericht
+UbVersailles 2.1207 48.8046 Versailles
+UbLondon35 -0.1277 51.5031 London, Foreign Office
+UbKielDeutsche 10.175 54.325 Kiel, Deutsche Werke
+UbLaboe 10.2305 54.4122 Laboe
+UbMoeltenort 10.1855 54.3785 Möltenort
+UbAthenia -14.083 56.733 West of Ireland~Westlich von Irland
+UbCourageous -14.75 50.167 South-west of Ireland~Südwestlich von Irland
+UbNorwayFjords 15.5 68.3 Vestfjord, Norway~Vestfjord, Norwegen
+UbLorient -3.372 47.729 Lorient
+UbKernevel -3.373 47.709 Kernével, Lorient
+UbArandora -10.55 55.33 North-west of Ireland~Nordwestlich von Irland
+UbBenares -21.25 56.717 North Atlantic~Nordatlantik
+UbSC7 -11.5 57.3 Near Rockall Bank~Bei der Rockall-Bank
+UbHX112 -12.0 61.0 South of Iceland~Südlich von Island
+UbU110 -33.0 60.5 South of Greenland~Südlich von Grönland
+UbU570 -18.83 62.25 South of Iceland~Südlich von Island
+UbSC42 -40.5 61.8 Off Greenland~Vor Grönland
+UbReubenJames -27.08 51.98 North Atlantic~Nordatlantik
+UbArkRoyal -4.75 36.05 East of Gibraltar~Östlich von Gibraltar
+UbBarham 26.4 32.567 Off Sidi Barrani~Vor Sidi Barrani
+UbHG76 -20.0 38.0 West of Portugal~Westlich von Portugal
+UbNewYorkSea -70.85 40.45 Off Long Island~Vor Long Island
+UbAruba -70.05 12.45 San Nicolas, Aruba
+UbBletchley -0.741 51.997 Bletchley Park
+UbHatteras -75.22 35.92 Off Cape Hatteras~Vor Kap Hatteras
+UbStLawrence -64.8 49.3 Gulf of St Lawrence~Sankt-Lorenz-Golf
+UbAmagansett -72.12 40.965 Amagansett, Long Island
+UbMississippi -88.5 28.62 Gulf of Mexico~Golf von Mexiko
+UbAracaju -37.0 -11.833 Off Aracaju, Brazil~Vor Aracaju, Brasilien
+UbBellIsland -52.97 47.6 Bell Island, Newfoundland~Bell Island, Neufundland
+UbLaconia -11.633 -5.083 North-east of Ascension~Nordöstlich von Ascension
+UbCapeTown 18.1 -33.85 Off Cape Town~Vor Kapstadt
+UbPetard 32.8 32.4 North of Port Said~Nördlich von Port Said
+UbNovaScotia 33.0 -28.5 Off South Africa~Vor Südafrika
+UbCeramic -40.333 40.5 West of the Azores~Westlich der Azoren
+UbDorchester -48.70 59.367 Off Greenland~Vor Grönland
+UbTM1 -32.0 28.0 South of the Azores~Südlich der Azoren
+UbDoenitzBerlin 13.33 52.505 Berlin
+UbHX229 -34.0 51.5 North Atlantic, the air gap~Nordatlantik, das Luftloch
+UbSierraLeone -13.5 7.8 Off Sierra Leone~Vor Sierra Leone
+UbMadagascar 50.5 -27.0 South-east of Madagascar~Südöstlich von Madagaskar
+UbBiscay -9.8 45.5 Bay of Biscay~Golf von Biskaya
+UbON202 -29.0 57.0 North Atlantic~Nordatlantik
+UbPenang 100.345 5.415 Penang
+UbLabrador -64.40 60.08 Martin Bay, Labrador
+UbKilian 10.166 54.338 Kiel, bunker Kilian~Kiel, Bunker Kilian
+UbFarge 8.504 53.2166 Bunker Valentin, Farge
+UbPeleus -10.0 -2.0 South Atlantic~Südatlantik
+UbU505 -19.2 21.5 Off West Africa~Vor Westafrika
+UbLeopoldville -1.567 49.75 Off Cherbourg~Vor Cherbourg
+UbFedje 4.64 60.77 Off Fedje, Norway~Vor Fedje, Norwegen
+UbPeterhead -1.617 57.4 Off Peterhead, Scotland~Vor Peterhead, Schottland
+UbBlockIsland -71.45 41.22 Block Island, Rhode Island
+UbFlensburgFjord 9.75 54.84 Geltinger Bucht, Flensburg Fjord~Geltinger Bucht, Flensburger Förde
+UbMayIsland -2.533 56.083 Off the Isle of May~Vor der Isle of May
+UbLisahally -7.26 55.045 Lisahally, Londonderry
+UbPortsmouthNH -70.74 43.08 Portsmouth, New Hampshire
+UbMarDelPlata -57.53 -38.04 Mar del Plata
+UbDeadlight -8.0 55.9 North-west of Ireland~Nordwestlich von Irland
+UbHamburgTrial 9.99 53.558 Hamburg
+UbChicago -87.583 41.7905 Chicago
+UbBremerhaven 8.5775 53.541 Bremerhaven
+UbAnholt 11.80 56.75 Kattegat east of Anholt~Kattegat östlich von Anholt

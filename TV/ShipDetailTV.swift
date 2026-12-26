@@ -1,47 +1,66 @@
 import SwiftUI
 
-/// The words of the page on Cook's Resolution, packed by scripts/tv-collections.mjs from src/resolution.
-struct ResolutionData: Decodable, Sendable {
+/// The words of a page on a ship drawn in detail, packed by scripts/tv-maps.mjs with src/tv/sheet.js.
+struct ShipDetail: Decodable, Sendable, Identifiable {
     struct Fact:Decodable,Sendable {let name,value:[String]}
-    struct Sheet:Decodable,Sendable,Identifiable {let id:String;let name,note:[String]}
+    struct Sheet:Decodable,Sendable,Identifiable {
+        let id:String
+        let name,note:[String]
+        /// Whether it looks different in the two states of the ship.
+        let changes:Bool
+    }
     struct Proof:Decodable,Sendable {let id:String;let name:[String]}
     struct Part:Decodable,Sendable,Identifiable {
         let id:String
         let name,text:[String]
         let proof:String
-        /// Where the cross-section shows it, in feet from the after end of the lower deck.
+        /// Where the cross-section shows it, in feet.
         let cut:Double?
         let sources:[[String]]
-        /// Sheets that show it as she sailed and with the works for Banks.
-        let sailing,spring:[String]
+        /// Sheets that show it in the first and in the second state.
+        let first,second:[String]
     }
     struct Place:Decodable,Sendable {let to:Double;let name:[String]}
     struct Row:Decodable,Sendable {let name,written,drawn,off:[String]}
     struct Chapter:Decodable,Sendable {let year:String;let name,text:[String]}
-    let title,text,kicker,intro,checked,plans:[String]
+    let id:String
+    let title,text,kicker,intro,checked,written,rights:[String]
+    /// What the feet of the cross-section are counted from.
+    let from:[String]
+    /// Length of the foot in metres.
+    let foot:Double
+    /// Two states of the ship, such as before and after a rebuilding.
+    let states:[[String]]
     let facts:[Fact]
     let sheets:[Sheet]
     let proofs:[Proof]
     let parts:[Part]
+    /// First and last place of the cross-section, where it starts, and left end, width, top and height of the small lengthwise section.
     let reach:[Double]
+    let at:Double
+    let mini:[Double]
     let places:[Place]
     let rows:[Row]
     let doubts,sources:[[String]]
     let story:[Chapter]
-    static let shared:ResolutionData?=CollectionFiles.read("ships/resolution")
+    var cover:String {"ships/"+id+"-cover.webp"}
+    static let all:[ShipDetail]=CollectionFiles.read("ships/details") ?? []
+    static func of(_ ship:String)->ShipDetail? {all.first { $0.id==ship }}
     func part(_ id:String?)->Part? {parts.first { $0.id==id }}
 }
 
 /// One sheet of the drawings: what it shows and where one looks.
 @MainActor @Observable final class SheetModel {
     struct Order:Encodable,Equatable {
+        var ship:String
         var sheet="side"
-        var banks=false,sail=true
-        var at=62.0
+        /// `banks` is the second state of the ship, `pen` the black and white line drawing.
+        var banks=false,sail=true,pen=false
+        var at:Double
         var key="r"
     }
     private struct Shown:Equatable {var order:Order;var view:CGRect;var size:CGSize;var part:String?}
-    var order=Order() {
+    var order:Order {
         didSet {
             guard order != oldValue else {return}
             if order.sheet != oldValue.sheet {playing=false}
@@ -64,7 +83,10 @@ struct ResolutionData: Decodable, Sendable {
     @ObservationIgnored private let reach:[Double]
     @ObservationIgnored private var way=1.0
 
-    init(_ data:ResolutionData) {reach=data.reach}
+    init(_ data:ShipDetail) {
+        reach=data.reach
+        order=Order(ship:data.id,pen:UserDefaults.standard.bool(forKey:"penDrawing"),at:data.at)
+    }
 
     /// The whole sheet with room to fill the stage.
     private func fit() {
@@ -129,7 +151,8 @@ struct ResolutionData: Decodable, Sendable {
                 let k=(moving ? 1:UIScreen.main.scale)*(area.width/view.width),size=CGSize(width:(stage.width*k).rounded(),height:(stage.height*k).rounded())
                 let next=Shown(order:order,view:area,size:size,part:part),part=part
                 guard next != shown else {return}
-                let image=await Task.detached { drawing.image(area,size,part:part) }.value
+                let wide=stage.width*area.width/view.width,pen=order.pen
+                let image=await Task.detached { drawing.image(area,size,part:part,wide:wide,pen:pen) }.value
                 picture=image;frame=area
                 shown=next
             }
@@ -137,16 +160,16 @@ struct ResolutionData: Decodable, Sendable {
     }
 }
 
-/// Cook's Resolution in detail: eight sheets drawn from the Admiralty plans, with every part explained.
-struct ResolutionPage: View {
-    let data:ResolutionData
+/// A ship in detail, such as Cook's Resolution: sheets drawn from the plans of her time, with every part explained.
+struct ShipDetailPage: View {
+    let data:ShipDetail
     let tr:Lang
     let close:()->Void
     @State private var model:SheetModel
     @State private var full=false
     @State private var tab=0
     @FocusState private var focused:String?
-    init(data:ResolutionData,tr:Lang,close:@escaping ()->Void) {
+    init(data:ShipDetail,tr:Lang,close:@escaping ()->Void) {
         self.data=data;self.tr=tr;self.close=close
         _model=State(initialValue:SheetModel(data))
     }
@@ -199,26 +222,35 @@ struct ResolutionPage: View {
                 IconButton(title:tr("Cut farther aft","Schnitt weiter hinten"),icon:"chevron.left") {model.playing=false;model.cut(by:-2)}
                 Button {model.playing.toggle()} label: {Image(systemName:model.playing ? "pause.fill":"play.fill").frame(width:44)}.buttonStyle(.tv(.prominent)).accessibilityLabel(model.playing ? "Pause":tr("Move the cut along the ship","Schnitt durch das Schiff führen"))
                 IconButton(title:tr("Cut farther forward","Schnitt weiter vorn"),icon:"chevron.right") {model.playing=false;model.cut(by:2)}
-                CutStrip(at:model.order.at,reach:data.reach)
+                CutStrip(ship:data,at:model.order.at)
             }
-            if !["gun","lower","hold"].contains(sheet) {
-                Button(tr("July 1772","Juli 1772")) {model.order.banks=false}.buttonStyle(.tv(on:!model.order.banks)).accessibilityHint(tr("As she sailed","Bei der Abfahrt"))
-                Button(tr("Spring 1772, for Banks","Frühjahr 1772, für Banks")) {model.order.banks=true}.buttonStyle(.tv(on:model.order.banks)).accessibilityIdentifier("banks")
+            if data.sheets.first(where:{ $0.id==sheet })?.changes==true {
+                Button(state(0)) {model.order.banks=false}.buttonStyle(.tv(on:!model.order.banks)).accessibilityLabel(tr(data.states[0]))
+                Button(state(1)) {model.order.banks=true}.buttonStyle(.tv(on:model.order.banks)).accessibilityLabel(tr(data.states[1])).accessibilityIdentifier("banks")
             }
             if sheet=="side" {Button(tr("Sails","Segel")) {model.order.sail.toggle()}.buttonStyle(.tv(on:model.order.sail)).accessibilityIdentifier("sails")}
+            Button(tr("Pen drawing","Strichzeichnung")) {
+                model.order.pen.toggle()
+                UserDefaults.standard.set(model.order.pen,forKey:"penDrawing")
+            }.buttonStyle(.tv(on:model.order.pen)).accessibilityIdentifier("pen")
         }.focusSection()
         if sheet=="cross" {Text(placeName).font(.small).foregroundStyle(Color.quiet).monospacedDigit()}
+    }
+    /// The date of a state, without what happened then: the name says that to those who listen.
+    private func state(_ i:Int)->String {
+        let words=tr(data.states[i]).components(separatedBy:", "),dated=words.filter { $0.contains(/\d/) }
+        return dated.first ?? words[0]
     }
     /// Name of the place where the cross-section cuts.
     private var placeName:String {
         let at=model.order.at,name=data.places.first { at<$0.to }?.name ?? [""]
-        return tr(name)+" · "+tr("\(tr.number(at,digits:at==at.rounded() ? 0:1)) feet from the after end of the lower deck","\(tr.number(at*0.3048,digits:1)) m vom hinteren Ende des unteren Decks")
+        return tr(name)+" · "+tr("\(tr.number(at,digits:at==at.rounded() ? 0:1)) feet from \(data.from[0])","\(tr.number(at*data.foot,digits:1)) m \(data.from[1])")
     }
     private var paper:some View {
         GeometryReader { room in
             let v=model.view,f=model.frame,k=v.width>0 ? room.size.width/v.width:1
             ZStack(alignment:.topLeading) {
-                Color(hex:"#fbf7ec")
+                Color(hex:model.order.pen ? "#ffffff":"#fbf7ec")
                 if let picture=model.picture {
                     Image(decorative:picture,scale:1).resizable().frame(width:f.width*k,height:f.height*k).offset(x:(f.minX-v.minX)*k,y:(f.minY-v.minY)*k)
                 }
@@ -271,7 +303,7 @@ struct ResolutionPage: View {
             }.focusSection().id(tab)
         }
     }
-    @ViewBuilder private func explanation(_ part:ResolutionData.Part)->some View {
+    @ViewBuilder private func explanation(_ part:ShipDetail.Part)->some View {
         Text(tr(part.name)).font(.story(34)).fixedSize(horizontal:false,vertical:true).accessibilityIdentifier("partName")
         proof(part.proof)
         Text(tr(part.text)).font(.system(size:24)).lineSpacing(3).fixedSize(horizontal:false,vertical:true)
@@ -280,7 +312,7 @@ struct ResolutionPage: View {
     @ViewBuilder private var list:some View {
         if let part=data.part(model.part) {
             Card {explanation(part)}
-            let other=(model.order.banks ? part.spring:part.sailing).filter { $0 != model.order.sheet }
+            let other=(model.order.banks ? part.second:part.first).filter { $0 != model.order.sheet }
             if !other.isEmpty {
                 Text(tr("Also on","Auch auf")).font(.small).foregroundStyle(Color.quiet)
                 Flow {
@@ -341,7 +373,7 @@ struct ResolutionPage: View {
             let row=data.rows[i]
             Reading {
                 Text(tr(row.name)).fontWeight(.semibold)
-                Text(tr("Written in 1771 and 1772: ","1771 und 1772 notiert: ")+tr(row.written))
+                Text(tr(data.written)+": "+tr(row.written))
                 Text(tr("Measured on the drawing: ","In der Zeichnung gemessen: ")+tr(row.drawn))
                 Text(tr("Difference: ","Abweichung: ")+tr(row.off))
             }
@@ -349,16 +381,16 @@ struct ResolutionPage: View {
         Heading(text:tr("What stays uncertain","Was unsicher bleibt"))
         ForEach(data.doubts,id:\.self) { doubt in Reading {Text(tr(doubt))} }
         Heading(text:tr("Sources","Quellen"))
-        Reading {ForEach(data.sources,id:\.self) { source in Text(tr(source)) };Text(tr(data.plans)).foregroundStyle(Color.quiet)}
+        Reading {ForEach(data.sources,id:\.self) { source in Text(tr(source)) };Text(tr(data.rights)).foregroundStyle(Color.quiet)}
     }
 }
 
 /// Where the cross-section cuts, on a small lengthwise section.
 private struct CutStrip: View {
+    let ship:ShipDetail
     let at:Double
-    let reach:[Double]
     @State private var picture:CGImage?
-    private let box=CGRect(x:-190,y:-505,width:1500,height:565)
+    private var box:CGRect {CGRect(x:ship.mini[0],y:ship.mini[2],width:ship.mini[1],height:ship.mini[3])}
     var body: some View {
         GeometryReader { room in
             ZStack(alignment:.topLeading) {
@@ -367,12 +399,12 @@ private struct CutStrip: View {
                 Rectangle().fill(Color(hex:"#c2321f")).frame(width:3).offset(x:(at*10-box.minX)/box.width*room.size.width-1.5)
             }
         }
-        .frame(width:212,height:80).clipShape(RoundedRectangle(cornerRadius:8)).overlay {RoundedRectangle(cornerRadius:8).strokeBorder(Color.hairline,lineWidth:1.5)}
+        .frame(width:212,height:212*box.height/box.width).clipShape(RoundedRectangle(cornerRadius:8)).overlay {RoundedRectangle(cornerRadius:8).strokeBorder(Color.hairline,lineWidth:1.5)}
         .accessibilityHidden(true)
         .task {
-            guard let text=await DrawnMap.shared.sheet("{\"sheet\":\"long\",\"key\":\"m\"}") else {return}
+            guard let text=await DrawnMap.shared.sheet("{\"ship\":\"\(ship.id)\",\"sheet\":\"long\",\"key\":\"m\"}") else {return}
             let box=box
-            picture=await Task.detached { SheetDrawing(text)?.image(box,CGSize(width:848,height:320),part:nil) }.value
+            picture=await Task.detached { SheetDrawing(text)?.image(box,CGSize(width:848,height:848*box.height/box.width),part:nil,wide:212,pen:false) }.value
         }
     }
 }

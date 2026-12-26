@@ -16,6 +16,16 @@ const plan=name=>async page=>{
   await button.click()
 }
 const phase=name=>page=>page.click(`.phaseList button:has-text("${name}")`)
+// A chapter of a painting, once its brush strokes are done.
+const chapter=number=>async page=>{
+  await page.locator('[aria-label="Chapters"] button').nth(number-1).click()
+  await page.waitForTimeout(12000)
+}
+// The ship cut open, with the drawing at the top of the window.
+const section=async page=>{
+  await page.click('button:text-is("Lengthwise section")')
+  await page.locator('.resPaper').evaluate(el=>el.scrollIntoView({block:'center'}))
+}
 // Marks a span on the strip below the timeline, as fractions of its width.
 const years=(from,to)=>async page=>{
   const all=page.locator('#eraReset')
@@ -35,6 +45,10 @@ const shots={
   'second-world-war':['#history?area=2',desk],
   expeditions:['#forster',desk],
   austerlitz:['#austerlitz-3d',desk,phase('The centre is broken')],
+  moon:['#moon?mission=apollo17',desk],
+  artist:['#art?paint=vermeer-girl-with-a-pearl-earring',desk,chapter(9)],
+  ship:['#ships?special=victory-1795',desk,section],
+  orders:['#history?area=ú&orders=cards',desk,page=>page.click('button:text-is("Overview of all orders")')],
   aarhus:['#maps',desk],
   research:['#research',desk],
   'phone-start':['',phone],
@@ -55,10 +69,10 @@ try{
     const page=await browser.newPage({viewport,deviceScaleFactor:2,locale:'en-GB'})
     page.on('pageerror',e=>console.error(name,e.message))
     const settle=async()=>{
-      await page.waitForLoadState('networkidle')
+      await page.waitForLoadState('networkidle',{timeout:120000})
       await page.waitForTimeout(4000)
     }
-    await page.goto(server.resolvedUrls.local[0]+hash)
+    await page.goto(server.resolvedUrls.local[0]+hash,{timeout:120000})
     await settle()
     if(act){
       await act(page)

@@ -334,14 +334,25 @@ private struct ArtPage: View {
         grid(author?.known==true ? tr("More by ","Mehr von ")+tr(author?.name ?? ["",""]):tr("More from this time","Mehr aus dieser Zeit"),Array(others.prefix(author?.known==true ? 9:6)))
     }
     @ViewBuilder private func about(_ person:ArtData.Person)->some View {
-        let pieces=ArtData.shared?.pieces(by:person.id) ?? []
+        let known=(ArtData.shared?.pieces(by:person.id) ?? []).map { ArtData.Dated(year:$0.year,about:$0.about,name:$0.name,text:$0.text,event:$0.event,only:$0.only) }
+        let pieces=(known+(person.more?.works ?? [])).sorted { $0.year<$1.year }
         let teachers=(person.teachers ?? []).compactMap { ArtData.shared?.person($0) },pupils=ArtData.shared?.pupils(of:person.id) ?? []
         head(person.dates(tr))
         words
+        if let more=person.more {Text(tr(more.text)).font(.copy).lineSpacing(4).fixedSize(horizontal:false,vertical:true)}
         fact(tr("Born","Geboren"),person.born,person.from)
         fact(tr("Died","Gestorben"),person.died,person.to)
         names(tr("Learned from","Lernte bei"),teachers)
         names(tr("Taught","Unterrichtete"),pupils)
+        if let stations=person.more?.stations,!stations.isEmpty {
+            Text(tr("Stations","Stationen")).font(.caption24).padding(.top,10)
+            ForEach(stations,id:\.self) { stop in
+                HStack(alignment:.firstTextBaseline,spacing:16) {
+                    Text(ArtData.year(stop.year,stop.about,tr)).foregroundStyle(Color.quiet).monospacedDigit().frame(width:130,alignment:.leading)
+                    Text(tr(stop.name)).fixedSize(horizontal:false,vertical:true)
+                }.font(.small).accessibilityElement(children:.combine)
+            }
+        }
         if let ids=person.listen {
             Text(tr("Listen","Anhören")).font(.caption24).padding(.top,10)
             ForEach(ids.compactMap(Music.named)) { piece in
@@ -363,8 +374,8 @@ private struct ArtPage: View {
             ForEach(pieces,id:\.self) { piece in
                 VStack(alignment:.leading,spacing:6) {
                     Text(ArtData.year(piece.year,piece.about,tr)+" · "+tr(piece.name)).font(.label)
-                    Text(tr(piece.text)).font(.copy).fixedSize(horizontal:false,vertical:true)
-                    onMap(piece.event,piece.only)
+                    if let text=piece.text {Text(tr(text)).font(.copy).fixedSize(horizontal:false,vertical:true)}
+                    if let event=piece.event {onMap(event,piece.only)}
                 }.padding(.bottom,10)
             }
         }
