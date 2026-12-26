@@ -6,6 +6,7 @@ export const themes=[
   {id:'land',name:['On land','Zu Lande'],cards:[
     ['#history?area=1','ww1.webp',[1],'1914–1918',['Map of the First World War','Karte des Ersten Weltkriegs'],['Fronts on 16 dates, 22 campaigns and all events.','Fronten an 16 Tagen, 22 Feldzüge und alle Ereignisse.']],
     ['#history?area=2','ww2.webp',[2],'1937–1945',['Map of the Second World War','Karte des Zweiten Weltkriegs'],['Who held which land on 17 dates, from Nanjing to Hiroshima.','Wer an 17 Tagen welches Land hielt, von Nanking bis Hiroshima.']],
+    ['#armies','start/armies.webp',[1,2],'1914–1945',['The armies compared','Die Armeen im Vergleich'],['Strength, land battles, generals and the dead of the great armies, with tanks and soldiers as models.','Stärke, Landschlachten, Generale und Tote der großen Armeen, mit Panzern und Soldaten als Modellen.']],
     ['#dday','battles/dday-thumb.webp',[2],'1944',['D-Day, Normandy','D-Day, Normandie'],['The landing on five beaches, phase by phase and in 3D.','Die Landung an fünf Stränden, Phase für Phase und in 3D.']],
     ['#omaha','battles/omaha-thumb.webp',[2],'1944',['Omaha Beach','Omaha Beach'],['The beach with the heaviest losses, phase by phase.','Der Strand mit den schwersten Verlusten, Phase für Phase.']]
   ]},

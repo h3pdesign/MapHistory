@@ -9,6 +9,8 @@ const load=async file=>JSON.parse(await readFile('public/'+file,'utf8'))
 /** Where an address of the website leads in the app: a kind, an id and the number of an event. */
 function goal(href,known,area='A'){
   const [name,query]=href.slice(1).split('?'),asked=new URLSearchParams(query)
+  // The app has no page of the armies yet.
+  if(name==='armies')return
   if(name==='navies')return {kind:'navies',id:asked.get('war')||undefined}
   if(name==='zeppelins')return {kind:'zeppelins',id:asked.get('flight')||asked.get('ship')||undefined}
   if(name!=='history')return {kind:'battle',id:name}

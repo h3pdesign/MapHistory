@@ -115,6 +115,7 @@ The **Start** tab or the MapHistory logo returns to the start page. Each section
 | Science and discoveries | [`#science`](https://h3pdesign.github.io/MapHistory/#science) |
 | All models | [`#models`](https://h3pdesign.github.io/MapHistory/#models) |
 | Navies compared, from the Seven Years' War to 1945 | [`#navies`](https://h3pdesign.github.io/MapHistory/#navies) |
+| Armies, land battles and generals compared | [`#armies`](https://h3pdesign.github.io/MapHistory/#armies) |
 | The Moon | [`#moon`](https://h3pdesign.github.io/MapHistory/#moon) |
 | Zeppelin flyovers | [`#zeppelins`](https://h3pdesign.github.io/MapHistory/#zeppelins) |
 | Art, artists at work and music | [`#art`](https://h3pdesign.github.io/MapHistory/#art), [`#art?show=atelier`](https://h3pdesign.github.io/MapHistory/#art?show=atelier), [`#music`](https://h3pdesign.github.io/MapHistory/#music) |
@@ -152,7 +153,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Discovering the World](docs/expeditions.md) | The expedition archive, its charts, and the voyages of Cook and Forster |
 | [Battles](docs/battles.md) | Plans, terrain, sources, and how to add a battle |
 | [Ships in the register](docs/ships.md) | Models, facts and stories of all ships, and how to add one |
-| [Tanks, guns and soldiers](docs/armies.md) | Models of land forces in the register, their facts, sources and limits |
+| [Tanks, guns and soldiers](docs/armies.md) | Models of land forces in the register, and the comparison of the armies, with sources and limits |
 | [The Moon](docs/moon.md) | Flights, landing sites, pictures and heights, and how to add a mission |
 | [Zeppelins](docs/zeppelins.md) | Flyovers, airships, sources, and how to add a flight |
 | [Regional maps](docs/regional-maps.md) | Using the terrain viewer, archaeological records, import, export, and sheet sources |

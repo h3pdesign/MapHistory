@@ -5,6 +5,7 @@ export default {
   span:[1914,1918],box:[-180,-60,180,84],routes:'ww1',
   overview:['#worldwars?war=1','Overview of the World Wars','Überblick über die Weltkriege'],
   navies:['#navies?war=1','The navies compared','Die Flotten im Vergleich'],
+  armies:['#armies?war=1','The armies compared','Die Armeen im Vergleich'],
   related:['ww2','britain','prussia','russia'],
   load:()=>import('../worldWarMap.js').then(m=>draw=>m.worldWarMap(draw,'ww1',1914,true))
 }
