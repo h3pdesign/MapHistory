@@ -5,6 +5,7 @@ import {music,setMusic} from './music.js'
 import {openLink} from './links.js'
 import {goBack,leaving} from './trail.js'
 import {creditOf,loadArt,yearText} from './artData.js'
+import {moreOnMusicians} from './details.js'
 import {ateliers} from './ateliers/index.js'
 import {personPage} from './personPage.js'
 import recordings from './pieces.json'
@@ -204,14 +205,15 @@ export function createArt(leave){
     const life=(label,date,place)=>date[0]&&[label,t(...date)+(place?', '+t(...place):'')]
     return [...personPage({
       portrait:[src?image(src,nameOf(p)):initials(p),shown&&creditOf(shown,data.licences),!p.p&&make('small','artCredit',src?t('This picture shows a work, not the person.','Das Bild zeigt ein Werk, nicht die Person.'):t('No portrait in this collection.','Kein Bildnis in dieser Sammlung.'))],
-      dates:dates(p),name:nameOf(p),text:t(...p.t),
+      dates:dates(p),name:nameOf(p),text:[p.t,p.more?.t].filter(Boolean).map(text=>t(...text)),
       facts:[life(t('Born','Geboren'),p.b,p.from),life(t('Died','Gestorben'),p.d,p.to),
         p.by&&[t('Learned from','Lernte bei'),...names(p.by.map(key=>data.people[key]))],
-        pupils.length&&[t('Taught','Unterrichtete'),...names(pupils)]].filter(Boolean),
+        pupils.length&&[t('Taught','Unterrichtete'),...names(pupils)],
+        p.more&&[t('Stations','Stationen'),...p.more.stations.map(s=>make('div','',yearText(s)+' · '+t(...s.n)))]].filter(Boolean),
       works:[...[...p.works].sort((a,b)=>a.y-b.y).map(w=>{
         const museum=data.museums[w.m]
         return {year:yearText(w),title:nameOf(w),text:t(...w.t),image:image('works/'+w.id+'-s','',true),open:()=>show(w),note:museum&&t(...museum.n)+', '+t(...museum.c),links:[toMap(w)]}
-      }),...p.pieces.map(x=>({year:yearText(x),title:nameOf(x),text:t(...x.t),links:[toMap(x)]}))],
+      }),...[...p.pieces,...p.more?.works||[]].sort((a,b)=>a.y-b.y).map(x=>({year:yearText(x),title:nameOf(x),text:t(...x.t),links:p.pieces.includes(x)?[toMap(x)]:[]}))],
       extra:[p.listen&&make('section','',make('h3','',t('Listen','Anhören')),...p.listen.map(listen))],
       links:[google(p),p.src&&outward(t('Source: ','Quelle: ')+new URL(p.src).hostname.replace('www.',''),p.src)].filter(Boolean)
     }),near.length&&make('section','more',make('h3','',t('From the same time','Aus derselben Zeit')),make('div','faces',...near.map(x=>tile({x}))))]
@@ -339,7 +341,9 @@ export function createArt(leave){
   /** Opens #art, #music, #art?paint=ID for the artist at work, #art?work=ID and #art?person=KEY, also with #music. */
   el.start=async link=>{
     if(!data){
-      data=await loadArt()
+      const [art,details]=await Promise.all([loadArt(),moreOnMusicians()])
+      data=art
+      for(const [key,more] of Object.entries(details))if(data.people[key])data.people[key].more=more
       collect()
     }
     const query=new URLSearchParams(link.split('?')[1]),person=data.people[query.get('person')],work=data.works.find(w=>w.id===query.get('work'))
