@@ -18,6 +18,7 @@ const planes={
   kate:{L:10.3,look:green,cowl:[.02,.022,.025],body:[[0,.18,.18,2.2],[.2,.6,.6,2.2],[1.3,.64,.68,2.2],[3,.6,.9,2.2],[6.4,.44,.7,2.3],[10.3,.05,.16,2.4]],wing:[2.3,3.2,1.5,15.5,1.75,.75],tail:[8.5,1.6,.9,5.6,2.45],fin:[8.2,2,1,3.9],glass:[2.6,7,.42,3.5],torpedo:[2.6,1.15]},
   judy:{L:10.2,look:green,body:[[0,.12,.12,2],[.4,.48,.55,2],[1.8,.55,.68,2],[3.4,.52,.85,2.05],[6.4,.4,.65,2.15],[10.2,.05,.16,2.3]],wing:[2.7,2.7,1.2,11.5,1.55,.6],tail:[8.5,1.5,.8,4.3,2.35],fin:[8.2,1.9,.9,3.7],glass:[3,6.6,.38,3.3],bomb:[3.3,1.05,.2,1.6]},
   b26:{L:17.8,look:{top:[.12,.14,.09],under:[.42,.43,.42],mark:'star'},pods:3,body:[[0,.3,.3,2.4],[.5,.75,.8,2.4],[2.5,1,1.1,2.5],[7,1.05,1.15,2.5],[11.5,.8,.95,2.6],[15.5,.45,.6,2.75],[17.8,.1,.25,2.8]],wing:[5.4,3.7,1.8,19.8,3,.2],tail:[14.8,2,1.1,7.6,3],fin:[14.2,2.8,1.4,6],glass:[3,5,.7,4.1],torpedo:[4.5,.9]},
+  swordfish:{L:11,look:{top:[.14,.17,.17],side:[.37,.4,.4],under:[.4,.43,.43],mark:'roundel'},cowl:[.09,.095,.095],gear:1,body:[[0,.16,.16,2.15],[.14,.6,.6,2.15],[.85,.66,.66,2.15],[1.36,.48,.62,2.12],[2.6,.5,.78,2.1],[5.8,.48,.72,2.12],[8.6,.24,.42,2.2],[11,.05,.18,2.3]],wing:[2.35,1.9,1.75,13,1.4,.3],upper:[2,1.95,1.75,13.9,3.5,.3],tail:[9,1.5,1,4.6,2.4],fin:[8.7,2.1,1.1,3.95],cockpits:[[3.95,.5],[5.1,.42],[6.1,.42]]},
   seafox:{L:10.8,look:{top:[.3,.31,.3],under:[.42,.43,.42],mark:'roundel'},floats:1,body:[[0,.15,.15,3.2],[.4,.45,.5,3.2],[2,.5,.7,3.2],[4,.5,.75,3.2],[7,.32,.5,3.25],[10.8,.05,.16,3.4]],wing:[2,1.9,1.7,12.2,2.8,.25],upper:[1.5,1.9,1.7,12.2,4.9,.25],tail:[9,1.5,1,4,3.5],fin:[8.9,1.8,1,4.9],glass:[4.4,6,.4,4.2]},
   kingfisher:{L:10.2,look:usa44,float:1,body:[[0,.2,.2,3.2],[.2,.56,.56,3.2],[1.1,.6,.62,3.2],[2.6,.52,.78,3.2],[6,.38,.62,3.25],[10.2,.05,.2,3.45]],wing:[2.3,2.5,2,10.9,2.75,.35],tail:[8.3,1.6,1.1,4,3.45],fin:[8,2,1.1,5],glass:[2.5,6.6,.4,4.45]},
   jake:{L:11.3,look:green,floats:1,body:[[0,.2,.2,3.1],[.3,.66,.66,3.1],[1.5,.7,.72,3.1],[3,.55,.78,3.15],[6.5,.4,.62,3.2],[11,.05,.2,3.4]],wing:[2.5,2.5,1.9,14.5,2.75,.35],tail:[9,1.6,1.1,4.6,3.6],fin:[8.7,2,1.2,4.9],glass:[2.8,6.4,.42,4.35]},
@@ -64,7 +65,7 @@ export function buildPlane(name,detail){
   // The fin
   {const [x,low,high,y]=c.fin,base=c.tail[4];for(const s of [1,-1])face([[x,base,0],[x+low*.55,y,0],[x+low*.55+high,y,0],[x+low+.35,base+.3,0],[x+low+.2,base-.1,0]],side,[x,base,-s*9])}
   // Canopy
-  {const [a,b,w,y]=c.glass,low=y-.62;round([[a,.05,.05,low+.1],[a+.6,w,y-low,low],[b-.8,w,(y-low)*.95,low],[b,.06,.08,low]],(x,s)=>s>.2?[.05,.075,.085]:side)}
+  if(c.glass){const [a,b,w,y]=c.glass,low=y-.62;round([[a,.05,.05,low+.1],[a+.6,w,y-low,low],[b-.8,w,(y-low)*.95,low],[b,.06,.08,low]],(x,s)=>s>.2?[.05,.075,.085]:side)}
   // Propeller
   if(detail)for(let k=0;k<3;k++){const q=k/3*2*Math.PI+.4,r=1.55,y=c.body[0][3],d=[Math.sin(q),Math.cos(q)],e=[Math.cos(q)*.11,-Math.sin(q)*.11];face([[-.12,y+e[0],e[1]],[-.12,y+d[0]*r+e[0],d[1]*r+e[1]],[-.12,y+d[0]*r-e[0],d[1]*r-e[1]],[-.12,y-e[0],-e[1]]],[.03,.03,.03],[9,y,0])}
   // Engines on the wings
@@ -78,6 +79,21 @@ export function buildPlane(name,detail){
   // Marks on wings and sides, two centimetres above the skin
   let slope=0
   const disc=(x,y,z,r,flat,s,colour,lift,many=14)=>face(Array.from({length:many},(_,i)=>{const q=i/many*2*Math.PI;return flat?[x+r*Math.cos(q),y+s*lift+slope*r*Math.sin(q),z+r*Math.sin(q)]:[x+r*Math.cos(q),y+r*Math.sin(q),z+s*lift]}),colour,flat?[x,y-s*9,z]:[x,y,z-s*9])
+  // A biplane on fixed wheels: legs, struts between the wings, open cockpits with the heads of the crew
+  if(c.gear){
+    const rubber=[.03,.03,.03],[,,,,low]=c.wing,[,,,,high]=c.upper
+    for(const s of [1,-1]){
+      for(const side of [1,-1])disc(2.5,.46,s*1.35,.46,false,side,rubber,.12)
+      box(2.5,.46,s*1.35,.62,.62,.2,rubber);box(2.5,1.05,s*1.2,.2,1.1,.1,under);box(3.3,1.02,s*.85,.12,.9,.08,under)
+      for(const [z,up] of [[2.7,.08],[5.7,.26]])for(const x of [2.55,3.55])box(x,(low+high)/2+up,s*z,.13,high-low,.06,side)
+      for(const x of [2.3,3.3])box(x,3.15,s*.55,.1,.75,.06,side)
+    }
+  }
+  for(const [x,r] of c.cockpits||[]){
+    disc(x,2.86,0,r,true,1,[.03,.03,.03],.03)
+    face([[x-r-.1,2.8,-.32],[x-r+.08,3.2,-.26],[x-r+.08,3.2,.26],[x-r-.1,2.8,.32]],[.2,.24,.25],[9,0,0])
+    round([[x-.02,.02,.02,3.08],[x+.05,.14,.15,3.08],[x+.2,.14,.15,3.08],[x+.28,.02,.02,3.08]],()=>[.1,.055,.03])
+  }
   const star=(x,y,z,r,flat,s,lift)=>{const p=Array.from({length:10},(_,i)=>{const q=i/10*2*Math.PI,k=i%2?r*.4:r;return flat?[x-k*Math.cos(q),y+s*lift+slope*k*Math.sin(q),z+k*Math.sin(q)]:[x+k*Math.sin(q),y+k*Math.cos(q),z+s*lift]}),mid=flat?[x,y+s*lift,z]:[x,y,z+s*lift];for(let i=0;i<10;i++)face([mid,p[i],p[(i+1)%10]],[.8,.8,.78],flat?[x,y-s*9,z]:[x,y,z-s*9])}
   const bar=(x,y,z,r,flat,s,lift)=>{const at=(i,j)=>flat?[x+j*r*.3,y+s*lift+slope*i*r*1.9,z+i*r*1.9]:[x+i*r*1.9,y+j*r*.3,z+s*lift];face([at(-1,-1),at(1,-1),at(1,1),at(-1,1)],[.8,.8,.78],flat?[x,y-s*9,z]:[x,y,z-s*9])}
   const blue=[.02,.035,.1],red=[.5,.03,.025]

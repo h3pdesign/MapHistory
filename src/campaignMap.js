@@ -304,7 +304,7 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
         draw()
         // Its times arrive a moment later. By then the person may have chosen something else.
         if(campaign?.days&&api.playDays)owner.voyage(campaign).then(entry=>{
-          if(owner.focused(campaign))api.playDays({name:campaign.name,...entry,show:owner.tick,leave:()=>owner.tick(null)})
+          if(owner.focused(campaign))api.playDays({name:campaign.name,days:campaign.days,...entry,show:owner.tick,leave:()=>owner.tick(null)})
         }).catch(error=>console.error(error))
       }
       return b

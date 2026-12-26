@@ -17,7 +17,8 @@ export const themes=[
     ['#falklands','battles/falklands-thumb.webp',[1],'1914',['Falkland Islands','Falklandinseln'],['Five weeks later the British hunt him down.','Fünf Wochen später stellen ihn die Briten.']],
     ['#jutland','battles/jutland-thumb.webp',[1],'1916',['Jutland','Skagerrak'],['The largest naval battle of the war, on the map and in 3D.','Die größte Seeschlacht des Krieges, auf der Karte und in 3D.']],
     ['#riverplate','battles/riverplate-thumb.webp',[2],'1939',['River Plate','Río de la Plata'],['Three cruisers against the Admiral Graf Spee.','Drei Kreuzer gegen die Admiral Graf Spee.']],
-    ['#history?event=1941 Sinking of the Bismarck','ships/bismarck/feature.webp',[2],'1941',['Hunt for the Bismarck','Jagd auf die Bismarck'],['Two weeks in May, by day and hour.','Zwei Wochen im Mai, Tag für Tag und Stunde für Stunde.']],
+    ['#bismarck','battles/bismarck-thumb.webp',[2],'1941',['Hunt for the Bismarck','Jagd auf die Bismarck'],['Denmark Strait, Swordfish and the last battle, on the map and in 3D.','Dänemarkstraße, Swordfish und das letzte Gefecht, auf der Karte und in 3D.']],
+    ['#history?event=1941 Sinking of the Bismarck','ships/bismarck/feature.webp',[2],'1941',['The hunt by day and hour','Die Jagd Tag für Tag'],['Two weeks in May on the map of the Atlantic.','Zwei Wochen im Mai auf der Karte des Atlantiks.']],
     ['#midway','battles/midway-thumb.webp',[2],'1942',['Midway','Midway'],['Japan loses four carriers in one day.','Japan verliert vier Träger an einem Tag.']],
     ['#leyte','battles/leyte-thumb.webp',[2],'1944',['Leyte Gulf','Golf von Leyte'],['Four battles in two days in the Philippines.','Vier Schlachten in zwei Tagen vor den Philippinen.']]
   ]},

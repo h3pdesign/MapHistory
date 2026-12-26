@@ -1,5 +1,6 @@
-import {createElement,Play,Pause,ChevronLeft,ChevronRight,X} from 'lucide'
+import {createElement,Play,Pause,ChevronLeft,ChevronRight,Rotate3d,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
+import {openLink} from './links.js'
 import {readingTime} from './readingTime.js'
 import {ease} from './steady.js'
 
@@ -18,7 +19,7 @@ export function dayPlayer(dock,{camera}){
   el.innerHTML='<div class="eraRow"><strong></strong><div class="spacer"></div><button data-prev></button><button data-play></button><button data-next></button><button data-close></button></div><input type="range" step="1"><div class="stageStrip" role="group"></div><div class="stageText" aria-live="polite"></div>'
   dock.append(el)
   const q=s=>el.querySelector(s),strip=q('.stageStrip'),story=q('.stageText'),play=q('[data-play]'),scrub=q('input')
-  let voyage=null,now=0,at=-1,playing=0
+  let voyage=null,now=0,at=-1,playing=0,back=null
   for(const [name,icon] of [['prev',ChevronLeft],['next',ChevronRight],['close',X]])q(`[data-${name}]`).append(createElement(icon))
   const last=()=>voyage.moments.length-1
   function pause(){
@@ -75,6 +76,13 @@ export function dayPlayer(dock,{camera}){
     const p=make('p')
     p.append(make('b',moment[1+german]),moment[3+german])
     story.replaceChildren(p)
+    // Moments with a scene of a sea battle open it in 3D.
+    if(moment[6]){
+      const b=make('button',t('See it in 3D','In 3D ansehen'),'proSign daySee')
+      b.prepend(createElement(Rotate3d))
+      b.onclick=()=>{pause();openLink(moment[6])}
+      story.prepend(b)
+    }
     if(voyage.clock)story.append(make('small',voyage.clock[german]))
     story.scrollTop=0
   }
@@ -115,7 +123,10 @@ export function dayPlayer(dock,{camera}){
   return {
     pause,close,
     on:()=>!!voyage,
-    // next has the name of the campaign, its clock and moments, byDay where no hours are known, show(minutes) and leave(). It plays at once,
+    // Where a campaign stands, for the way back from a scene in 3D: its file and id, and the clock. return(place) keeps it for the next open().
+    place:()=>voyage?.days?{file:voyage.days[0],id:voyage.days[1],now}:null,
+    return(place){back=place},
+    // next has the name of the campaign, its file and id as days, its clock and moments, byDay where no hours are known, a link to a scene in 3D as the last of a moment, show(minutes) and leave(). It plays at once,
     // unless the person prefers less motion.
     open(next){
       close()
@@ -126,6 +137,9 @@ export function dayPlayer(dock,{camera}){
       el.hidden=false
       dock.classList.add('developing')
       labels()
+      const place=back?.id===next.days?.[1]?back:null
+      back=null
+      if(place){at=-1;return show(place.now)}
       go(0)
       if(!matchMedia('(prefers-reduced-motion: reduce)').matches)start()
     }

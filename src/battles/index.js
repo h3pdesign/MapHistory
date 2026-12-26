@@ -204,6 +204,8 @@ export const battles=[
     sides:['Britain against Germany','Großbritannien gegen Deutschland'],outcome:['250 ships meet in the largest naval battle of the First World War. Britain loses more ships and men, but the blockade of Germany holds.','250 Schiffe treffen in der größten Seeschlacht des Ersten Weltkriegs aufeinander. Die Briten verlieren mehr Schiffe und Männer, doch die Blockade Deutschlands bleibt.']},
   {id:'riverplate',sea:true,year:1939,at:[-51,-34.9],name:['River Plate','Río de la Plata'],date:['13 to 17 December 1939','13. bis 17. Dezember 1939'],place:['South Atlantic, off Uruguay','Südatlantik, vor Uruguay'],
     sides:['Britain and New Zealand against Germany','Großbritannien und Neuseeland gegen Deutschland'],outcome:['Three smaller cruisers fight the Admiral Graf Spee and follow her to Montevideo. Four days later her captain blows her up.','Drei kleinere Kreuzer stellen die Admiral Graf Spee und folgen ihr bis Montevideo. Vier Tage später sprengt ihr Kapitän sie.']},
+  {id:'bismarck',sea:true,year:1941,at:[-16.2,48.17],near:[[-31.85,63.33,1],[-36.7,57.25,6],[-15.9,47.8,8],[-16.2,48.17,10]],name:['Hunt for the Bismarck','Jagd auf die Bismarck'],date:['24 to 27 May 1941','24. bis 27. Mai 1941'],place:['North Atlantic','Nordatlantik'],
+    sides:['Britain against Germany','Großbritannien gegen Deutschland'],outcome:['The Bismarck sinks the Hood. Three days later a torpedo jams her rudders, and the British fleet sinks her. 115 of more than 2,200 men live.','Die Bismarck versenkt die Hood. Drei Tage später blockiert ein Torpedo ihre Ruder, und die britische Flotte versenkt sie. 115 von mehr als 2200 Mann überleben.']},
   {id:'midway',sea:true,year:1942,at:[-178.5,28.8],name:['Midway','Midway'],date:['4 to 7 June 1942','4. bis 7. Juni 1942'],place:['Pacific Ocean, north of Midway','Pazifik, nördlich von Midway'],
     sides:['Japan against the United States','Japan gegen die Vereinigten Staaten'],outcome:['In a few minutes dive bombers set three Japanese carriers on fire, in the evening the fourth. Japan loses the lead at sea in the Pacific.','In wenigen Minuten setzen Sturzkampfbomber drei japanische Träger in Brand, am Abend den vierten. Japan verliert die Führung zur See im Pazifik.']},
   {id:'leyte',sea:true,year:1944,at:[125.5,10.8],near:[[125.35,10.25],[126.3,11.4]],name:['Leyte Gulf','Golf von Leyte'],date:['24 and 25 October 1944','24. und 25. Oktober 1944'],place:['Philippines','Philippinen'],
@@ -235,9 +237,11 @@ export const wars=[
 /** The year of a battle as text: 1805, 480 BC. */
 export const yearText=(year,german)=>year<0?-year+(german?' v. Chr.':' BC'):String(year)
 
-// near lists more places of the same battle whose events open it.
+// near lists more places of the same battle whose events open it, with the phase to begin with.
 // Naval battles have the kind w. The battle that an event of History of the World describes, if it has its own page.
-export const battleOf=([year,,,kind,,lon,lat])=>kind==='b'||kind==='w'?battles.find(b=>b.year===year&&[b.at,...b.near||[]].some(([x,y])=>Math.hypot((x-lon)*.65,y-lat)<.06)):undefined
+const here=(lon,lat)=>([x,y])=>Math.hypot((x-lon)*.65,y-lat)<.06
+export const battleOf=([year,,,kind,,lon,lat])=>kind==='b'||kind==='w'?battles.find(b=>b.year===year&&[b.at,...b.near||[]].some(here(lon,lat))):undefined
+export const phaseOf=(battle,[,,,,,lon,lat])=>battle.near?.find(here(lon,lat))?.[2]
 
 export async function loadBattle(id){
   const {default:data}=await import(`./${id}.js`),{sea}=data,{year}=battles.find(b=>b.id===id)

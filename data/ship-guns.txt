@@ -202,7 +202,7 @@ norfolk dorsetshire | Norfolk-class heavy cruiser | Schwerer Kreuzer der Norfolk
 suffolk | Kent-class heavy cruiser of the County type | Schwerer Kreuzer der Kent-Klasse, County-Typ | 1941 |  | 8x8in 4t2;8x4in aa
 ark-royal | Aircraft carrier, single ship | Flugzeugträger, Einzelschiff | 1941 | ark | 16x4.5in 8t2;~60 planes
 victorious | Illustrious-class aircraft carrier | Flugzeugträger der Illustrious-Klasse | 1941 |  | 16x4.5in 8t2;~36 planes
-cossack | Tribal-class destroyer | Zerstörer der Tribal-Klasse | 1939 |  | 8x4.7in 4t2;4x21in tt
+cossack maori zulu sikh | Tribal-class destroyer | Zerstörer der Tribal-Klasse | 1939 |  | 8x4.7in 4t2;4x21in tt
 
 akagi | Aircraft carrier, single ship, begun as a battlecruiser | Flugzeugträger, Einzelschiff, als Schlachtkreuzer begonnen | 1942 | akagi | 6x20cm c;12x12cm aa;~63 planes
 kaga | Aircraft carrier, single ship, begun as a battleship | Flugzeugträger, Einzelschiff, als Schlachtschiff begonnen | 1942 |  | 10x20cm c;16x12.7cm aa;~72 planes
