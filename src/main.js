@@ -157,8 +157,8 @@ const openers={
       pick('chartChoice',chart)
     }
   },
-  async expeditions(link){
-    await openAtlas(false)
+  async expeditions(link,back){
+    await openAtlas(false,!back&&!query(link).has('route'))
     if(query(link).has('route'))await atlas.openExpedition(query(link).get('route'))
     if(query(link).has('list')){
       $('expeditions').querySelector('input[type=search]').value=query(link).get('q')||''
@@ -250,12 +250,12 @@ async function openArt(link){
   }
   await art.start(link)
 }
-async function openAtlas(historyMode){
+async function openAtlas(historyMode,surprise){
   if(!atlas){
     atlas=(await import('./atlas.js')).createAtlas()
     adopt(document.querySelector('#atlas'),'.atlasBar')
   }
-  await atlas.open(historyMode)
+  await atlas.open(historyMode,surprise)
 }
 const views=()=>[...document.querySelectorAll('dialog.view')]
 const pick=(id,value)=>{
@@ -321,15 +321,15 @@ let request=0,opening=0
 const dialogs={start:['start'],history:['atlas'],expeditions:['atlas'],battles:['battles','battle'],research:['research'],questions:['questions'],genealogy:['genealogy'],art:['art'],music:['art'],ships:['ships'],models:['models'],moon:['moon'],zeppelins:['zeppelins'],worldwars:['worldwars'],navies:['navies'],armies:['armies'],civilisations:['civilisations'],science:['science'],maps:[]}
 // Views where the tab that is open already changes nothing.
 const steady=['start','history','expeditions','maps','research','questions','genealogy']
-// then() completes a view on the way back, which is no new step.
-async function go(id,link=links[id],then){
+// then() completes a view on the way back, which is no new step. back: it brings an earlier state of the view.
+async function go(id,link=links[id],then,back=false){
   if(!then&&!(id===section&&link===links[id]&&steady.includes(id)))trail.leaving(true)
   const turn=++request,previous=section
   enter(id)
   setLink(link)
   opening++
   try{
-    await openers[id]?.(link)
+    await openers[id]?.(link,back)
     if(turn===request)await then?.()
   }
   catch(e){
@@ -358,7 +358,7 @@ async function restore(place,address){
   const id=place?.id||sectionOf(address)||'start'
   if(!place)return go(id,address||links.start,()=>{})
   const turn=request+1
-  await go(id,links[id],place.restore)
+  await go(id,links[id],place.restore,true)
   if(turn===request)setLink(address||links.start)
 }
 const showBack=()=>document.documentElement.classList.toggle('atStart',!trail.at&&section==='start')

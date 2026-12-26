@@ -50,7 +50,7 @@ final class AtlasModel {
     var gain=3.0
     private(set) var failed=false
 
-    /// Journeys to show first: nil for Cook and Forster, otherwise a type or an empty text for all.
+    /// Journeys to show first: nil for any one of them, "cook" for Cook and Forster, otherwise a type or an empty text for all.
     @ObservationIgnored private var journeys:String?
 
     /// An event that opens at the start, by its number.
@@ -77,7 +77,7 @@ final class AtlasModel {
         self.trip=trip
         chart = .named("roberts1784")
         self.journeys=journeys
-        tripKind=journeys ?? ""
+        tripKind=journeys=="cook" ? "":journeys ?? ""
     }
 
     /// A section that a button of a map leads to.
@@ -101,7 +101,7 @@ final class AtlasModel {
         filterEvents()
         filterExpeditions()
         tune()
-        if discovery {if journeys==nil {showCook()} else {show(found)}} else {home(jump:true)}
+        if discovery {if journeys=="cook" {showCook()} else {show(journeys==nil ? expeditions.randomElement().map { [$0] } ?? []:found)}} else {home(jump:true)}
         if let event=events.first(where:{ $0.id==first }) {visit(event)}
         if let journey=expeditions.first(where:{ $0.id==trip }) {play([journey])}
         Task.detached(priority:.utility) {_=ArtData.shared;_=InventorData.shared}
@@ -403,7 +403,7 @@ final class AtlasModel {
         endTour()
         shown=list.compactMap { try? Archive.route($0) }
         life=false;trail=false;station=nil;excluded=[]
-        if discovery {overview();tune()}
+        if discovery {tune();overview()}
     }
     func showCook() {
         show(expeditions.filter { Self.inks[$0.id] != nil })

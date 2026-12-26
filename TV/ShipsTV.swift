@@ -32,11 +32,16 @@ struct ShipsTV: View {
                 Text(tr("Ships, aircraft and armies","Schiffe, Flugzeuge und Armeen")).font(.story(42)).lineLimit(1).fixedSize()
                 Text(tr("\(tr.number(wall.found.count)) models","\(tr.number(wall.found.count)) Modelle")).font(.small).foregroundStyle(Color.quiet).monospacedDigit()
                 Spacer(minLength:0)
+                MusicButton(tr:tr)
+            }.focusSection()
+            HStack(spacing:12) {
                 Button(tr("Everything","Alles")) {wall.part=""}.buttonStyle(.tv(on:wall.part.isEmpty)).accessibilityIdentifier("part all")
                 ForEach(ShipData.shared?.parts ?? []) { part in
                     Button(tr(part.name)) {wall.part=part.id}.buttonStyle(.tv(on:wall.part==part.id)).accessibilityIdentifier("part "+part.id)
                 }
-                MusicButton(tr:tr)
+                Spacer(minLength:0)
+                if wall.part.isEmpty || wall.part=="ships" {Button("Kriegsmarine") {wall.query=navy ? "":"Kriegsmarine"}.buttonStyle(.tv(on:navy)).accessibilityIdentifier("kriegsmarine")}
+                Button(tr("With a story","Mit Geschichte")) {wall.stories.toggle()}.buttonStyle(.tv(on:wall.stories)).accessibilityIdentifier("ship stories")
             }.focusSection()
             HStack(spacing:14) {
                 SearchField(prompt:tr("Ship, aircraft, tank, unit","Schiff, Flugzeug, Panzer"),text:$wall.query).frame(width:370)
@@ -51,8 +56,6 @@ struct ShipsTV: View {
                 ForEach(ShipData.shared?.periods ?? []) { period in
                     Button(tr(period.name)) {wall.period=period.id}.buttonStyle(.tv(on:wall.period==period.id)).accessibilityIdentifier("ships "+period.id)
                 }
-                Button(tr("With a story","Mit Geschichte")) {wall.stories.toggle()}.buttonStyle(.tv(on:wall.stories)).accessibilityIdentifier("ship stories").padding(.leading,24)
-                if wall.part.isEmpty || wall.part=="ships" {Button("Kriegsmarine") {wall.query=navy ? "":"Kriegsmarine"}.buttonStyle(.tv(on:navy)).accessibilityIdentifier("kriegsmarine")}
             }.padding(.horizontal,90).padding(.vertical,8)}.scrollClipDisabled().padding(.horizontal,-90).padding(.vertical,-8).focusSection()
             ScrollViewReader { scroll in
                 ScrollView {

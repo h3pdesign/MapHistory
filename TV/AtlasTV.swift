@@ -13,7 +13,7 @@ struct AtlasTV: View {
     private var tr:Lang {Lang(de:de)}
 
     init(area:String,chart:String,query:String,event:Int?=nil,look:AtlasModel.Look?=nil) {_model=State(initialValue:AtlasModel(area:area,chart:chart,query:query,event:event,look:look))}
-    /// With a type of journey, or an empty text for all of them, the archive opens in place of Cook and Forster.
+    /// Opens with any one journey. "cook" shows Cook and Forster, a type or an empty text the journeys of the archive.
     init(journeys:String?,trip:String?=nil) {_model=State(initialValue:AtlasModel(journeys:journeys,trip:trip))}
 
     var body: some View {
