@@ -116,6 +116,7 @@
 @hnassau-19 https://www.german-navy.de/hochseeflotte/ships/battleships/nassau/index.html German Naval History, Nassau
 @hwestfalen https://www.german-navy.de/hochseeflotte/ships/battleships/westfalen/index.html German Naval History, Westfalen
 @ctama https://www.combinedfleet.com/tama_t.htm Combined Fleet, Tama
+@nsm1 https://archive.org/details/navalstaffmonographsvol1 Naval Staff Monographs, vol. 1 (1920), Coronel and the German Cruiser Squadron in the Pacific
 
 # Ships of the voyages
 
@@ -2468,3 +2469,59 @@
 1943-10-21 | Damaged by near misses off Cape St. George | Vor Kap St. George durch Nahtreffer beschädigt
 1944-10-25 | Torpedoed by the submarine Jallao, breaks in two and sinks with all hands | Vom U-Boot Jallao torpediert, bricht auseinander und sinkt mit der ganzen Besatzung
 1944-12-20 | @struck
+
+= scharnhorst nsm1
+1914-08-06 | Leaves Ponape in the Carolines, where the war surprised the squadron | Verlässt Ponape auf den Karolinen, wo der Krieg das Geschwader überraschte
+1914-08-11 | Meets the other ships and their coal steamers at Pagan in the Marianas | Trifft bei Pagan auf den Marianen die übrigen Schiffe und die Kohlendampfer
+1914-09-14 | Appears off Samoa, which New Zealand has taken | Erscheint vor Samoa, das Neuseeland besetzt hat
+1914-09-22 | Shells Papeete on Tahiti and sinks the gunboat Zélée | Beschießt Papeete auf Tahiti und versenkt das Kanonenboot Zélée
+1914-09-26..1914-10-02 | Rests in the Marquesas | Liegt bei den Marquesas
+1914-10-12..1914-10-18 | The squadron gathers at Easter Island | Das Geschwader sammelt sich bei der Osterinsel
+1914-11-03 | Enters Valparaiso after the victory at Coronel | Läuft nach dem Sieg bei Coronel in Valparaíso ein
+
+= gneisenau nsm1
+1914-08-06 | Leaves Ponape in the Carolines, where the war surprised the squadron | Verlässt Ponape auf den Karolinen, wo der Krieg das Geschwader überraschte
+1914-08-11 | Meets the other ships and their coal steamers at Pagan in the Marianas | Trifft bei Pagan auf den Marianen die übrigen Schiffe und die Kohlendampfer
+1914-09-14 | Appears off Samoa, which New Zealand has taken | Erscheint vor Samoa, das Neuseeland besetzt hat
+1914-09-22 | Shells Papeete on Tahiti and sinks the gunboat Zélée | Beschießt Papeete auf Tahiti und versenkt das Kanonenboot Zélée
+1914-09-26..1914-10-02 | Rests in the Marquesas | Liegt bei den Marquesas
+1914-10-12..1914-10-18 | The squadron gathers at Easter Island | Das Geschwader sammelt sich bei der Osterinsel
+1914-11-03 | Enters Valparaiso after the victory at Coronel | Läuft nach dem Sieg bei Coronel in Valparaíso ein
+
+= nurnberg nsm1
+1914-07-27 | Leaves Honolulu to join the squadron | Verlässt Honolulu, um zum Geschwader zu stoßen
+1914-08-11 | Meets the other ships and their coal steamers at Pagan in the Marianas | Trifft bei Pagan auf den Marianen die übrigen Schiffe und die Kohlendampfer
+1914-09-01 | Calls at Honolulu for news and coal | Läuft für Nachrichten und Kohle Honolulu an
+1914-09-07 | Cuts the British cable at Fanning Island | Zerstört auf der Fanninginsel das britische Kabel
+1914-10-12..1914-10-18 | The squadron gathers at Easter Island | Das Geschwader sammelt sich bei der Osterinsel
+1914-11-03 | Enters Valparaiso after the victory at Coronel | Läuft nach dem Sieg bei Coronel in Valparaíso ein
+
+= leipzig nsm1
+1914-08-02 | Leaves Mazatlán in Mexico | Verlässt Mazatlán in Mexiko
+1914-08-05 | Takes coal in Magdalena Bay in Lower California | Nimmt in der Magdalenenbucht in Niederkalifornien Kohle
+1914-09-11 | Takes the British steamer Elsinore off Mexico | Bringt vor Mexiko den britischen Dampfer Elsinore auf
+1914-09-20 | Lands the crew of the Elsinore on the Galápagos Islands | Setzt die Besatzung der Elsinore auf den Galápagosinseln ab
+1914-10-14 | Joins Admiral Spee at Easter Island with three supply ships | Stößt mit drei Versorgungsschiffen bei der Osterinsel zu Admiral Spee
+1914-11-13 | Calls at Valparaiso with the Dresden | Läuft mit der Dresden Valparaíso an
+
+= dresden nsm1
+1914-08-09 | Takes coal at Jericoacoara in Brazil | Nimmt bei Jericoacoara in Brasilien Kohle
+1914-08-16 | Sinks the British steamer Hyades east of Pernambuco | Versenkt östlich von Pernambuco den britischen Dampfer Hyades
+1914-08-20 | Takes coal at the island of Trindade | Nimmt bei der Insel Trindade Kohle
+1914-10-12 | Joins Admiral Spee at Easter Island | Stößt bei der Osterinsel zu Admiral Spee
+1914-11-13 | Calls at Valparaiso with the Leipzig | Läuft mit der Leipzig Valparaíso an
+
+= monmouth-1914 nsm1
+1914-08-13 | Joins Admiral Stoddart at Las Palmas and is sent to South America | Stößt in Las Palmas zu Admiral Stoddart und wird nach Südamerika geschickt
+1914-09-08 | Reaches Montevideo with the Glasgow and the Otranto, searching for the Dresden | Erreicht mit Glasgow und Otranto auf der Suche nach der Dresden Montevideo
+
+= otranto nsm1
+1914-08-23 | A liner turned warship, leaves São Vicente in the Cape Verde Islands for Brazil | Ein zum Kriegsschiff gewordener Passagierdampfer, läuft von São Vicente auf den Kapverden nach Brasilien aus
+1914-09-08 | Reaches Montevideo with the Glasgow and the Monmouth | Erreicht mit Glasgow und Monmouth Montevideo
+1914-10-29 | Sent to search Puerto Montt before the Battle of Coronel | Sucht vor der Schlacht bei Coronel Puerto Montt ab
+1914-11-23 | Reaches Sierra Leone for the cleaning of her boilers | Erreicht zur Kesselreinigung Sierra Leone
+
+= kent nsm1
+1914-10-03 | Commissioned at Portsmouth after a long refit | Nach langer Überholung in Portsmouth in Dienst gestellt
+1914-10-12 | Leaves Portsmouth | Läuft aus Portsmouth aus
+1914-11-05 | Leaves Sierra Leone to join the hunt for Admiral Spee | Verlässt Sierra Leone zur Jagd auf Admiral Spee
