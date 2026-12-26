@@ -627,7 +627,7 @@ The colour of a realm tells how its rulers treated Christians, not how many peop
 
 **Overview of all orders** puts them side by side in three views: cards with habit, years, rule and way of life; a family tree through time, in which lines lead from an older order to those that grew from it or took it as a model; and tables of the differences. Each order has a page with its founder, rule, members, origin, foundations per century and best known houses.
 
-- Origins, rules, ways of life, habits and sizes: `data/orders-ways.txt`, with a source for each habit, mostly the New Catholic Encyclopedia and the Catholic Encyclopedia. The habits are drawn by `src/habits.js` after these descriptions.
+- Origins, rules, ways of life, habits and sizes: `data/orders-ways.txt`, with a source for each habit, mostly the New Catholic Encyclopedia and the Catholic Encyclopedia. The habits are drawn by `src/habits.js` after these descriptions. After a change run `node scripts/orders-figures.mjs`, which draws the sixteen of the start page (`src/startOrders.js`).
 - Houses, their orders, years and points: [Wikidata](https://www.wikidata.org), [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Each card links to its entry.
 - Orders and their texts: `data/orders.txt`, mostly from the New Catholic Encyclopedia, with the page beside each text.
 - Best known houses and events: `data/orders-places.txt` and `data/chronology-orders.txt`. Every event has its own source.
