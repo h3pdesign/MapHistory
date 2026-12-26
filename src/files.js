@@ -35,9 +35,16 @@ export async function unpacked(response){
   // A file from the cache of an older version is still plain.
   return new Response(a===0x1f&&b===0x8b?await aside(bytes)??await open(bytes):bytes)
 }
-export const fetch=typeof __PACKED__==='undefined'
+const load=typeof __PACKED__==='undefined'
   ?(...request)=>globalThis.fetch(...request)
   :async(url,options)=>{
     const response=await globalThis.fetch(locate(url),options)
     return response.ok&&packable.test(url)?unpacked(response):response
   }
+let pending=0,last=-1e9
+export async function fetch(...request){
+  pending++
+  try{return await load(...request)}finally{pending--;last=performance.now()}
+}
+// Whether files are on their way or have just arrived, so that more of a map may follow at once.
+export const onTheWay=()=>pending>0||performance.now()-last<300
