@@ -64,6 +64,7 @@
 .monks :is(strong,small){display:block;line-height:1.35}
 .monks strong{margin-top:8px;font-size:12.5px;font-weight:620;overflow-wrap:break-word;hyphens:auto}
 .monks.wide small{color:var(--muted)}
+.historians img{aspect-ratio:4/5;object-fit:cover;object-position:50% 15%}
 /* Artists at work. The row is dark in both modes, as the gallery it opens. */
 .sectionCards .feature{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);background:#17130f;border-color:light-dark(#17130f,#3a3128);color:#f3ebdd}
 .feature .show{position:relative}
