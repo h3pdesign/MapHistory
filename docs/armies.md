@@ -1,6 +1,6 @@
 # Tanks, guns and soldiers
 
-The register [Ships, vehicles and armies](https://h3pdesign.github.io/MapHistory/#ships) holds, besides the [ships](ships.md), 52 tanks of the World Wars, 56 cannons from a Chinese hand cannon of 1288 to the Second World War and 62 units of soldiers: the Greek world, Rome, and the armies from the Seven Years' War to the Second World War. Each has a model on a base, facts, a short text, links to battles and events, and its sources. The addresses are those of the ships: `#ships?ship=tiger1`, `#ships?type=tank`, `#ships?part=units`. The kinds are `tank`, `cannon`, `greek`, `roman`, `foot` and `horse`, the parts `ships`, `arms` and `units`.
+The register [Ships, aircraft and armies](https://h3pdesign.github.io/MapHistory/#ships) holds, besides the [ships](ships.md), 52 tanks of the World Wars, 56 cannons from a Chinese hand cannon of 1288 to the Second World War and 62 units of soldiers: the Greek world, Rome, and the armies from the Seven Years' War to the Second World War. Each has a model on a base, facts, a short text, links to battles and events, and its sources. The addresses are those of the ships: `#ships?ship=tiger1`, `#ships?type=tank`, `#ships?part=units`. The kinds are `tank`, `cannon`, `greek`, `roman`, `foot` and `horse`, the parts `ships`, `arms` and `units`.
 
 ## Files
 

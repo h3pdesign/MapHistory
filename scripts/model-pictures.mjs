@@ -26,15 +26,7 @@ for(const [kind,id] of left)await save(kind+'-'+id,await page.evaluate(async ([k
   c.imageSmoothingQuality='high'
   // Drawn three times as large and made smaller, so that lines stay fine.
   if(kind==='plane'){
-    const T=await import('/node_modules/three/build/three.module.js'),{planeStage}=await import('/src/planeStage.js'),{buildPlane}=await import('/src/aircraft.js')
-    const {mesh:shape}=buildPlane(id,2),paint=new T.MeshStandardMaterial({vertexColors:true,roughness:.6,side:T.DoubleSide}),body=new T.Mesh(shape,paint),group=new T.Group()
-    shape.setAttribute('color',shape.getAttribute('aColour'))
-    body.castShadow=body.receiveShadow=true
-    group.add(body)
-    const box=new T.Box3().setFromObject(group),middle=box.getCenter(new T.Vector3())
-    shape.translate(-middle.x,-middle.y,-middle.z)
-    box.setFromObject(group)
-    const size=box.getSize(new T.Vector3()),stage=planeStage(host,{group,props:[],length:size.x,span:size.z,belly:box.min.y*.55,box,dispose(){shape.dispose();paint.dispose()}},{still:true})
+    const {planeStage}=await import('/src/planeStage.js'),{navalPlane}=await import('/src/airModel.js'),stage=planeStage(host,navalPlane(id),{still:true})
     stage.view(36,17,.95)
     c.drawImage(stage.canvas,0,0,432,288)
     stage.dispose()

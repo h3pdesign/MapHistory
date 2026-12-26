@@ -5,9 +5,24 @@ import {battles} from '../battles/index.js'
 import {battleGuns,gunsOf} from '../battles/guns.js'
 import {startRegister} from '../startRegister.js'
 import {forms} from './build.js'
+import {airFacts,airshipModels,planeModels} from '../airRegister.js'
 import {landFacts,landModels,landPicture} from './register.js'
 
-const read=name=>JSON.parse(readFileSync(new URL(`../../public/${name}.json`,import.meta.url),'utf8')),ships=read('ships/index')
+const read=name=>JSON.parse(readFileSync(new URL(`../../public/${name}.json`,import.meta.url),'utf8')),ships=read('ships/index'),air=[...planeModels,...airshipModels(read('zeppelins/zeppelins'))]
+test('every aircraft and airship has a picture, a kind, sources and texts in both languages',()=>{
+  const taken=new Set([...ships,...landModels].map(s=>s.id)),names=new Map(read('history/manifest').pages.flatMap((_,i)=>read('history/index-'+i)).map(r=>[r[0]+' '+r[9],r[10]]))
+  assert.equal(new Set(air.map(s=>s.id)).size,air.length)
+  assert.equal(air.length,87,'the start page and docs/ships.md name their number')
+  for(const s of air){
+    assert.ok(!taken.has(s.id)&&s.c&&s.k&&Number.isFinite(s.y)&&(!s.z||s.z>=s.y),s.id)
+    assert.ok(existsSync(new URL('../../public/'+s.picture,import.meta.url)),s.picture)
+    for(const pair of [s.n,s.type,s.land.text,s.land.look,...s.land.links.map(l=>l[0])])assert.ok(pair.length===2&&pair.every(Boolean),`${s.id}: ${pair}`)
+    assert.ok(s.land.sources.length&&s.land.sources.every(([,url])=>/^https?:/.test(url)),s.id)
+    for(const b of s.land.battles||[])assert.ok(battles.some(x=>x.id===b),`${s.id}: ${b}`)
+    for(const e of s.land.events||[])assert.equal(s.land.german[e],names.get(e),`${s.id}: ${e}`)
+    for(const de of [false,true]){const rows=airFacts(s.land,(en,d)=>de?d:en,String);assert.ok(rows.length&&!/undefined|NaN/.test(rows.join()),`${s.id}: ${rows.join()}`)}
+  }
+})
 test('every tank, gun and unit has a form, a picture, sources and texts in both languages',()=>{
   const ids=landModels.map(s=>s.id),taken=new Set(ships.map(s=>s.id))
   assert.equal(new Set(ids).size,ids.length)
@@ -45,7 +60,7 @@ test('battles and events of the units exist',()=>{
   }
 })
 test('the models on the start page are in the register, with their picture',()=>{
-  const all=new Map([...ships.map(s=>[s.id,`./ships/models/${s.p}.webp`]),...landModels.map(s=>[s.id,landPicture(s.id)])])
+  const all=new Map([...ships.map(s=>[s.id,`./ships/models/${s.p}.webp`]),...landModels.map(s=>[s.id,landPicture(s.id)]),...air.map(s=>[s.id,s.picture])])
   for(const [id,image] of startRegister){
     assert.equal(all.get(id),`./${image}.webp`,id)
     assert.ok(existsSync(new URL(`../../public/${image}.webp`,import.meta.url)),id)
