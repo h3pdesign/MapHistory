@@ -144,12 +144,14 @@ struct ArtTV: View {
                 Button {wall.startSlides()} label: {Label(tr("Slide show","Präsentation"),systemImage:"play.fill")}
                     .buttonStyle(.tv(.prominent)).disabled(wall.found.isEmpty).accessibilityIdentifier("slides")
             }.focusSection()
+            // Made anew after a page. Kept out of sight, these buttons would no longer report their focus to VoiceOver.
+            .id(wall.current==nil)
             HStack(spacing:12) {
                 Button(tr("All periods","Alle Epochen")) {wall.period=""}.buttonStyle(.tv(on:wall.period.isEmpty))
                 ForEach(wall.periods,id:\.id) { period in
                     Button(tr(period.name)) {wall.period=period.id}.buttonStyle(.tv(on:wall.period==period.id))
                 }
-            }.focusSection()
+            }.focusSection().id(wall.current==nil)
             ScrollViewReader { scroll in
                 ScrollView {
                     if wall.ready,wall.found.isEmpty {
