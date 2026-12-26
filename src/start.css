@@ -157,8 +157,8 @@
 .firing .cover,.firing li img{background:linear-gradient(#2b3547,#8a6a5c 70%,#c98f5a)}
 .firing .cover span{background:linear-gradient(#17130f00,#17130fe6)}
 .firing li img{object-position:50%}
-.firing nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13.5px}
-#start .firing nav a{color:#f3ebdd}
+:is(.firing,.seaBattles) nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13.5px}
+#start :is(.firing,.seaBattles) nav a{color:#f3ebdd}
 .shipDetails .cover img{object-position:50% 78%}
 .shipDetails .cover span{background:linear-gradient(#17130f00,#17130fe6 55%)}
 .shipDetails nav{margin-top:14px;font-size:13.5px}

@@ -21,6 +21,7 @@ import {linerPicture,startLiners} from './startLiners.js'
 import {startAviation} from './startAviation.js'
 import {startRegister} from './startRegister.js'
 import {startFiring} from './startFiring.js'
+import {startSeaBattles} from './startSeaBattles.js'
 import {startShipDetails} from './startShipDetails.js'
 import {ring} from './raidsScale.js'
 import {startSearch} from './startSearch.js'
@@ -207,6 +208,11 @@ export function createStart(go){
         <p>${t('Turn a model and press Fire: a broadside rolls from bow to stern, turrets swing round, barrels run back and rockets leave their rails, with flash, smoke and thunder.','Drehen Sie ein Modell und drücken Sie auf Feuern: Eine Breitseite rollt vom Bug zum Heck, Türme schwenken, Rohre laufen zurück und Raketen verlassen ihre Schienen, mit Blitz, Rauch und Donner.')}</p>
         <a class="all" href="${gun(startFiring[0][0])}">${t('Fire a broadside','Eine Breitseite feuern')}</a><nav aria-label="${t('More guns','Mehr Geschütze')}">${[['?type=cannon','All cannons','Alle Kanonen'],['?type=tank','All tanks','Alle Panzer'],['?part=ships','All ships','Alle Schiffe']].map(([to,en,de])=>`<a href="${links.ships}${to}">${t(en,de)}</a>`).join('')}</nav></div>
       <ul aria-label="${t('Models that fire','Modelle, die feuern')}">${startFiring.map(([id,name,when])=>`<li><a href="${gun(id)}"><img src="./start/firing/${id}.webp" alt="" loading="lazy"><strong>${t(name[0],name[1]||name[0])}</strong><small>${when}</small></a></li>`).join('')}</ul></section>`
+    const seaBattles=`<section class="feature seaBattles"><a class="cover" href="#bismarck-3d"><img src="./start/seabattles.webp" alt="" loading="lazy"><span>${t('The Hood opens fire on the Bismarck, 24 May 1941','Die Hood eröffnet das Feuer auf die Bismarck, 24. Mai 1941')}</span></a>
+      <div class="about">${title({name:t('Sea battles in 3D','Seeschlachten in 3D'),to:'#bismarck-3d'})}
+        <p>${t('New: the hunt for the Bismarck, from the Denmark Strait and the Swordfish in the gale to the last battle. Sail along in the greatest battles at sea since Salamis, with the thunder of the guns.','Neu: die Jagd auf die Bismarck, von der Dänemarkstraße über die Swordfish im Sturm bis zum letzten Gefecht. Fahren Sie mit in den größten Seeschlachten seit Salamis, mit dem Donner der Geschütze.')}</p>
+        <a class="all" href="#bismarck-3d">${t('Follow the hunt in 3D','Die Jagd in 3D verfolgen')}</a><nav aria-label="${t('More sea battles','Mehr Seeschlachten')}"><a href="${links.battles}">${t('All battles','Alle Schlachten')}</a><a href="${links.navies}">${t('The navies compared','Die Flotten im Vergleich')}</a></nav></div>
+      <ul aria-label="${t('Sea battles','Seeschlachten')}">${startSeaBattles.map(id=>battles.find(b=>b.id===id)).map(b=>`<li><a href="#${b.id}-3d"><img src="./battles/${b.id}-thumb.webp" alt="" loading="lazy"><strong>${t(...b.name)}</strong><small>${yearText(b.year,language==='de')}</small></a></li>`).join('')}</ul></section>`
     const drawn=id=>links.ships+'?special='+id
     const shipDetails=`<section class="feature shipDetails"><a class="cover" href="${drawn('resolution')}"><img src="./ships/resolution/feature.webp" alt="" loading="lazy"><span>${t('Cook’s Resolution, drawn after the plans of 1771','Cooks Resolution, gezeichnet nach den Plänen von 1771')}</span></a>
       <div class="about">${title({name:t('Famous ships in full detail','Berühmte Schiffe in allen Einzelheiten'),to:links.ships})}
@@ -259,7 +265,7 @@ export function createStart(go){
       <ol>${people.map(([key,en,de,when,wann])=>`<li><a href="${to(key)}"><img src="./lineages/${file}/${key}-s.webp" alt="" loading="lazy"><strong>${t(en,de||en)}</strong><small>${t(when,wann||when)}</small></a></li>`).join('')}</ol></section>`
     }).join('')
     const [first,...others]=all.filter(s=>s.tabs).map(wide)
-    q('.sectionCards').innerHTML=first+'<section class="studio"></section>'+engines+cities3d+others[0]+moon+flyovers+aviation+register+firing+shipDetails+liners+historians+ruled+monks+science+civilisations+worldwars+raids+others.slice(1).join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
+    q('.sectionCards').innerHTML=first+'<section class="studio"></section>'+engines+cities3d+others[0]+moon+flyovers+aviation+register+firing+seaBattles+shipDetails+liners+historians+ruled+monks+science+civilisations+worldwars+raids+others.slice(1).join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
       .map(row=>`<div class="cards ${row[0].row}${row.length<3?' flat':row.length===4?' four':''}">${row.map(card).join('')}</div>`).join('')
     q('.studio').replaceWith(painters.el)
     painters.render()
