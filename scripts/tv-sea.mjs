@@ -8,9 +8,9 @@ import {sceneFleet} from '../src/seaScenes.js'
 
 const src=fileURLToPath(new URL('../src/',import.meta.url))
 // What the website keeps to itself in these files.
-const inner={'shipModel.js':'export {classes}','seaLight.js':'export {hours}','shipStage.js':'export const standShaders={stand:[vertexShader,fragmentShader],resin:[seaVertex,seaFragment]}','seaView.js':`export {standShaders} from './shipStage.js'
+const inner={'shipModel.js':'export {classes,row,pitch}','seaLight.js':'export {hours}','shipStage.js':'export const standShaders={stand:[vertexShader,fragmentShader],resin:[seaVertex,seaFragment]}','seaView.js':`export {standShaders} from './shipStage.js'
 export {T,seaMaterial,skyMaterial,seaMesh,wakes,rainfall,lanterns,seaLight,shipYard,pointsOf,seaSmoke,seaLand,shoalsOf}
-export {classes,modelOf,lookOf,formOf} from './shipModel.js'
+export {classes,modelOf,lookOf,formOf,ownKind,row,pitch} from './shipModel.js'
 export {hours,waves} from './seaLight.js'
 export {isSteel,steelYard,steelPoints} from './steelShip.js'
 export {planeLength} from './aircraft.js'
@@ -77,7 +77,7 @@ async function sources(){
 // Metal ---------------------------------------------------------------------------
 const lightFields=[['float4x4','projectionMatrix'],['float4x4','viewMatrix'],['float4x4','uShadowFrom'],...['uSun','uSunColour','uZenith','uHorizon','uEye','uFlashAt'].map(n=>['float3',n]),
   ['float4','uWave',6],['float4','uMarksAt'],['float4','uShoalAt'],['float4','uHull'],['float2','uWind'],...['uTime','uCloud','uHaze','uSwell','uFlash','uShadowOn','uRain','uScale','uSpan','uExposure'].map(n=>['float',n])]
-const kitFields=[['float3','uPivot',5],['float','uPorts',5],['float','uLength'],['float','uWaist'],['float','uUpper'],['float','uTop']]
+const kitFields=[['float3','uPivot',5],['float','uPorts',5],['float','uLength'],['float','uWaist'],['float','uUpper'],['float','uTop'],['float','uPitch']]
 const textures={uNoise:['texture2d<float>',0,'tiled'],uShadow:['depth2d<float>',1,'nearby'],uMarks:['texture2d<float>',2,'edged'],uShoal:['texture2d<float>',3,'edged'],uSheet:['texture2d<float>',4,'edged'],uSide:['texture2d<float>',5,'edged'],uCloth:['texture2d<float>',6,'edged']}
 const types={float:'float',vec2:'float2',vec3:'float3',vec4:'float4',int:'int',mat4:'float4x4'}
 const list=(source,word)=>[...source.matchAll(new RegExp('(flat )?'+word+' (\\w+) ([^;]+);','g'))].flatMap(([,flat,type,names])=>names.split(',').map(n=>({flat:!!flat,type:types[type],name:n.trim()})))
@@ -185,7 +185,7 @@ static float3 filmic(float3 c) {
 `
 
 /** out is the folder of the packed files, shaders the file for the Metal code. Either can be left out. */
-export async function packSea(out,battles,shaders,models={}){
+export async function packSea(out,battles,shaders,models={},measured={}){
   const writeFile=(file,data)=>out||file===shaders?write(file,data):undefined
   const M=await import('data:text/javascript;base64,'+Buffer.from(await sources()).toString('base64')),{T}=M
   const before=globalThis.document
@@ -197,15 +197,24 @@ export async function packSea(out,battles,shaders,models={}){
     const light=M.seaLight({wind:0,swell:0,sky:[[0,30,0,0,1,0]]})
     if(out)await mkdir(out+'/sea',{recursive:true})
     const floats=a=>Buffer.from(Float32Array.from(a).buffer),words=a=>Buffer.from(Uint32Array.from(a).buffer)
-    /** Interleaves attributes. */
-    const weave=(g,given)=>{
+    /** Interleaves attributes. short: rounds to a millimetre. */
+    const weave=(g,given,short)=>{
       const n=g.attributes.position.count,parts=given.map(([t,k])=>[t,g.attributes[k],{float:1,float2:2,float3:3,float4:4}[t]]),size=parts.reduce((s,[t,,c])=>s+(c?c*4:4),0),data=Buffer.alloc(n*size)
       for(let i=0,o=0;i<n;i++)for(const [,a,c] of parts){
-        if(c)for(let j=0;j<c;j++,o+=4)data.writeFloatLE(a.array[i*a.itemSize+j]??0,o)
+        if(c)for(let j=0;j<c;j++,o+=4){const v=a.array[i*a.itemSize+j]??0;data.writeFloatLE(short?Math.round(v*1024)/1024:v,o)}
         else for(let j=0;j<4;j++,o++)data[o]=j<a.itemSize?a.array[i*a.itemSize+j]:0
       }
       return data
     }
+    // Both pack into a third of the room, and hull() and steps() in TV/SeaView.swift put them back: the corners of a hull
+    // stand byte by byte, first the first byte of all of them, and an index as the distance from the one before.
+    const columns=(g,given,short)=>{
+      const data=weave(g,given,short),n=g.attributes.position.count,each=data.length/n,turned=Buffer.alloc(data.length)
+      if(each!==56)throw Error('A corner of a hull no longer has 56 bytes')
+      for(let k=0;k<each;k++)for(let i=0;i<n;i++)turned[k*n+i]=data[i*each+k]
+      return turned
+    }
+    const steps=a=>{let last=0;return Buffer.from(Int32Array.from(a,v=>{const by=v-last;last=v;return by}).buffer)}
     const f3='float3',hull=[[f3,'position'],[f3,'normal'],['float2','uv'],[f3,'aHome'],['float','aBillow'],['colour','aColour'],['bytes','aId']],rope=[[f3,'position'],['colour','aColour'],['bytes','aId']]
     const berth=['iPlace','iTurn','iTrim','iFall','iTop','iSet'].map(n=>['float4',n]),yard=M.shipYard(scene,light,1)
     const kinds=Object.fromEntries(Object.entries(M.classes).map(([name])=>[name,Object.entries(M.modelOf).find(([,[n]])=>n===name)[0]]))
@@ -217,10 +226,24 @@ export async function packSea(out,battles,shaders,models={}){
       yard.add(kind,detail,{x:0,y:0,z:0,q:{x:0,y:0,z:0,w:1},nation:0,trim:[0,0,0,0],fall:[0,0,0,0],top:[0,0,0,0],set:[0,0,0,0]})
       const [body,lines]=added,u=body.material.uniforms,file=name+detail
       model??={hull:body.material};if(lines)model.rope??=lines.material
-      await writeFile(out+'/sea/'+file+'.hull',weave(body.geometry,hull))
-      await writeFile(out+'/sea/'+file+'.index',words(body.geometry.index.array))
+      await writeFile(out+'/sea/'+file+'.hull',columns(body.geometry,hull))
+      await writeFile(out+'/sea/'+file+'.index',steps(body.geometry.index.array))
       if(lines)await writeFile(out+'/sea/'+file+'.rope',weave(lines.geometry,rope))
       kits.push({name,detail,pivots:u.uPivot.value.flatMap(p=>[p.x,p.y,p.z]),ports:u.uPorts.value,length:u.uLength.value,waist:u.uWaist.value,upper:u.uUpper.value})
+    }
+    // Ships with their own length, beam and ports, see ownKind() in src/shipModel.js. They only stand in the register, so the finest model is enough.
+    const single={}
+    for(const [id,spec] of Object.entries(out?measured:{})){
+      const kind=M.ownKind(M.formOf(spec),spec.own),same=Object.values(single).find(s=>s.kind===kind),file=same?.file||'own-'+id
+      single[id]={kind,file}
+      if(same)continue
+      added.length=0
+      yard.add(kind,2,{x:0,y:0,z:0,q:{x:0,y:0,z:0,w:1},nation:0,trim:[0,0,0,0],fall:[0,0,0,0],top:[0,0,0,0],set:[0,0,0,0]})
+      const [body,lines]=added,u=body.material.uniforms
+      await writeFile(out+'/sea/'+file+'2.hull',columns(body.geometry,hull,true))
+      await writeFile(out+'/sea/'+file+'2.index',steps(body.geometry.index.array))
+      await writeFile(out+'/sea/'+file+'2.rope',weave(lines.geometry,rope,true))
+      kits.push({name:file,detail:2,own:true,pivots:u.uPivot.value.flatMap(p=>[p.x,p.y,p.z]),ports:u.uPorts.value,length:u.uLength.value,waist:u.uWaist.value,upper:u.uUpper.value,pitch:M.classes[kind].pitch})
     }
     // Steel ships: one model for each class that sails in a battle.
     const steelHull=[[f3,'position'],[f3,'normal'],['float2','uv'],['colour','aColour'],['float','aKind'],['float4','aMount']],steelRope=[[f3,'position'],['colour','aColour']]
@@ -235,25 +258,28 @@ export async function packSea(out,battles,shaders,models={}){
       steel.add(name,detail,{x:0,y:0,z:0,q:{x:0,y:0,z:0,w:1}})
       const [body,lines]=added,file=name+detail
       plates.hull??=body.material;if(lines)plates.rope??={vertexShader:'#define LINES\n'+lines.material.vertexShader,fragmentShader:lines.material.fragmentShader}
-      await writeFile(out+'/sea/'+file+'.hull',weave(body.geometry,steelHull))
-      await writeFile(out+'/sea/'+file+'.index',words(body.geometry.index.array))
+      await writeFile(out+'/sea/'+file+'.hull',columns(body.geometry,steelHull))
+      await writeFile(out+'/sea/'+file+'.index',steps(body.geometry.index.array))
       if(lines)await writeFile(out+'/sea/'+file+'.rope',weave(lines.geometry,steelRope))
       kits.push({name,detail,steel:true,pivots:[],ports:[],length:body.material.uniforms.uLength.value,waist:0,upper:0,top:body.material.uniforms.uTop.value})
     }
     const grid=M.seaMesh(150,170)
-    await writeFile(out+'/sea/water.mesh',floats(grid.attributes.position.array));await writeFile(out+'/sea/water.index',words(grid.index.array))
+    await writeFile(out+'/sea/water.mesh',floats(grid.attributes.position.array));await writeFile(out+'/sea/water.index',steps(grid.index.array))
     const noise=light.uniforms.uNoise.value.image
     await writeFile(out+'/sea/noise.rgba',Buffer.from(noise.data))
     M.flagLocker(scene,light,1)
     const flag=last(),sheet=flag.material.uniforms.uSheet.value.image
     await writeFile(out+'/sea/flags.rgba',Buffer.from(sheet.data))
     const cloth=flag.geometry
-    await writeFile(out+'/sea/flag.mesh',weave(cloth,[[f3,'position'],['float2','uv']]));await writeFile(out+'/sea/flag.index',words(cloth.index.array))
+    await writeFile(out+'/sea/flag.mesh',weave(cloth,[[f3,'position'],['float2','uv']]));await writeFile(out+'/sea/flag.index',steps(cloth.index.array))
     if(shaders){
       const marks={uMarksAt:{value:null}},corner=[[f3,'position']],puff=['iFrom','iMove','iForm'].map(n=>['float4',n])
       let code=head
       code+=metal('water',M.seaMaterial(light,marks,{uShoal:{},uShoalAt:{}}),corner)+metal('sky',M.skyMaterial(light),corner)
-      code+=metal('hull',model.hull,hull,berth,{ship:true})+metal('rope',model.rope,rope,berth,{ship:true})
+      // The distance of the ports is written into the shader of the website. Here each ship brings hers along.
+      const ports=M.row(M.pitch),spaced={...model.hull,vertexShader:model.hull.vertexShader,fragmentShader:'uniform float uPitch;\n'+model.hull.fragmentShader.replaceAll(ports,'abs(fract(q.x/uPitch-shift)-.5)*uPitch')}
+      if(!model.hull.fragmentShader.includes(ports))throw Error('Ports not found in the shader of the ships')
+      code+=metal('hull',spaced,hull,berth,{ship:true})+metal('rope',model.rope,rope,berth,{ship:true})
       code+=metal('flag',flag.material,[[f3,'position'],['float2','uv']],[['float4','iAt'],['float2','iWhat']])
       const berthed=['iPlace','iTurn','iState'].map(n=>['float4',n])
       code+=metal('steel',plates.hull,steelHull,berthed,{ship:true})+metal('stay',plates.rope,steelRope,berthed,{ship:true})
@@ -342,16 +368,16 @@ export async function packSea(out,battles,shaders,models={}){
         views:sea.views.map(([p,...rest])=>typeof p==='string'&&!rest.length?{...at(p),name:null}:{...at(rest[0]),name:data.say(p),view:rest.slice(1)})
       }))
     }
-    if(out)await writeFile(out+'/sea/stands.json',JSON.stringify(Object.fromEntries(Object.entries(models).map(([key,spec])=>[key,standOf(M,spec,flagName)]))))
+    if(out)await writeFile(out+'/sea/stands.json',JSON.stringify(Object.fromEntries([...Object.entries(models).map(([key,spec])=>[key,standOf(M,spec,flagName)]),...Object.entries(measured).map(([id,spec])=>['own-'+id,standOf(M,spec,flagName,single[id])])])))
     await writeFile(out+'/sea/kits.json',JSON.stringify({kits,hours:M.hours,flags:[sheet.width,sheet.height],noise:noise.width}))
     T.Object3D.prototype.add=add
   }finally{globalThis.document=before}
 }
 /** How a ship of the register stands: a vessel of the expeditions by her name, an ocean liner by her size and form, or the model of a battle as modelOfSpec() of src/shipStage.js sets it. */
-function standOf(M,spec,flagName){
+function standOf(M,spec,flagName,single){
   if(spec.model==='voyage')return {name:spec.name}
   if(spec.model==='liner')return {name:spec.name,size:spec.size,form:spec.form}
-  const ship={kind:spec.kind,old:spec.old},steel=M.isSteel(spec.kind),oared=M.isOared(spec.kind),p=steel?M.steelPoints(spec.kind):M.pointsOf(M.formOf(ship)),look=M.lookOf[spec.look]??0,flags=[]
+  const ship=single?{kind:single.kind}:{kind:spec.kind,old:spec.old},steel=M.isSteel(spec.kind),oared=M.isOared(spec.kind),p=steel?M.steelPoints(spec.kind):M.pointsOf(M.formOf(ship)),look=M.lookOf[spec.look]??0,flags=[]
   const three=v=>[v[0],v[1],v[2]||0],size=steel?(p.small?2.4:4.6):p.length*.1
   if(spec.flag){
     const cell=flagName(spec.flag)
@@ -363,7 +389,7 @@ function standOf(M,spec,flagName){
   const row=steel?[...at,0,...straight,0,0,0,0]:[...at,(spec.nation||0)+scale/2,...straight,
     ...oared?[.3,.8,look,0]:[.32,.85,look,0],0,0,0,0,0,0,0,oared?1:.9,...!oared?[1,1,1,0]:p.sails?[1,1,0,p.oars?.3:0]:[1,0,0,p.oars?.3:0]]
   const masts=Math.max(...p.masts.map(m=>m[1]),p.height||0),fore=!steel&&!p.oars?.2:steel?.03:.08
-  return {model,steel,row,flags,length:p.length,beam:p.beam,wide:p.oars?p.beam*2.9:0,box:[-p.length*.54,-2,-p.beam*.6,p.length*(.5+fore),Math.max(masts,p.length*.12)*1.03,p.beam*.6]}
+  return {model:single?.file||model,steel,row,flags,length:p.length,beam:p.beam,wide:p.oars?p.beam*2.9:0,box:[-p.length*.54,-2,-p.beam*.6,p.length*(.5+fore),Math.max(masts,p.length*.12)*1.03,p.beam*.6]}
 }
 // Alone, it only brings the shaders up to date before the app is compiled.
 if(process.argv[1]===fileURLToPath(import.meta.url))await packSea(null,[await loadBattle('nile')],process.argv[2])

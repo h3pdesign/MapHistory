@@ -56,6 +56,8 @@ struct ShipData: Decodable, Sendable {
         /// In metres.
         let length:Double?
         let voyager,liner,steel:Bool?
+        /// Her model has her own length and beam.
+        let own:Bool?
         /// The place of its guns in the list of all.
         let armed:Int?
         /// Its years are those from the commissioning to the end, not only those of this atlas.
