@@ -58,14 +58,19 @@ export function buildPlane(id,{sharp=1}={}){
   // Every triangle takes the sheet that it faces. `bare` leaves the signs and letters of the body off, for engines and booms.
   const buckets={}
   function skin(points,index,bare,flat){
-    const g=solid(points,index),p=g.attributes.position,n=g.attributes.normal
+    const g=solid(points,index),p=g.attributes.position,n=g.attributes.normal,rear=new Map()
+    // The trailing edge of a wing belongs to its upper and its lower side. Each keeps its own light there.
+    if(flat)for(let i=0;i<index.length;i+=3){
+      const [a,b,c]=index.slice(i,i+3).map(v=>new T.Vector3().fromBufferAttribute(p,v)),way=b.sub(a).cross(c.sub(a))
+      for(const v of index.slice(i,i+3))if(n.getX(v)<0){const key=v+(way.y>0?'t':'u');rear.set(key,(rear.get(key)||new T.Vector3()).add(way))}
+    }
     for(let i=0;i<index.length;i+=3){
       const [a,b,c]=index.slice(i,i+3),up=(n.getY(a)+n.getY(b)+n.getY(c))/3,out=(n.getZ(a)+n.getZ(b)+n.getZ(c))/3
       // A wing goes by the way its own triangle faces, so that no colour runs around its edge. The fine bodies take the side sheets nearly to the top.
       const over=flat?(p.getZ(b)-p.getZ(a))*(p.getX(c)-p.getX(a))-(p.getX(b)-p.getX(a))*(p.getZ(c)-p.getZ(a)):up
       const key=flat||Math.abs(up)>(form.draw?.93:.66)?over>0?'top':'under':(out>0?'right':'left')+(bare?'Bare':'')
       const bucket=buckets[key]??={pos:[],nor:[],uv:[]}
-      let parts=[[a,b,c].map(v=>[middle-p.getX(v),p.getY(v),p.getZ(v),n.getX(v),n.getY(v),n.getZ(v)])]
+      let parts=[[a,b,c].map(v=>[middle-p.getX(v),p.getY(v),p.getZ(v),...rear.has(v+(over>0?'t':'u'))?rear.get(v+(over>0?'t':'u')).clone().normalize().toArray():[n.getX(v),n.getY(v),n.getZ(v)]])]
       if(!bare)for(const hole of form.holes||[])parts=parts.flatMap(t=>outside(t,hole))
       for(const [x,y,z,...way] of parts.flat()){bucket.pos.push(middle-x,y,z);bucket.nor.push(...way);bucket.uv.push(...sheets.uv(key,x,y,z))}
     }

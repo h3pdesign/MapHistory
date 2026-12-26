@@ -313,7 +313,8 @@ export async function packSea(out,battles,shaders,models={},measured={}){
     c*=s*(.95+.1*grain.z);gloss=k==3||k==4?.9:k==1?.25:.05;
   }
 `+plain)
-      const shaded=([vertexShader,fragmentShader],lines='')=>({vertexShader:lines+vertexShader,fragmentShader})
+      // The recoil of the models built from plans is left out, as the app does not fire them.
+      const shaded=([vertexShader,fragmentShader],lines='')=>({vertexShader:lines+vertexShader.replace(/#ifdef GUNS[^]*?#endif\n/g,''),fragmentShader})
       code+=metal('stand',shaded(stand),corners)+metal('line',shaded(stand,'#define LINES\n'),[[f3,'position'],[f3,'aColour']])
       code+=metal('resin',{vertexShader:resin[0].replaceAll('uv.x','aLift'),fragmentShader:resin[1]},[[f3,'position'],[f3,'normal'],['float','aLift']])
       code+=metal('card',card,[[f3,'position'],['float2','uv']])+metal('shadow',shadow,[[f3,'position'],['float2','uv']])+metal('ground',ground,corner)
@@ -399,6 +400,7 @@ export async function packSea(out,battles,shaders,models={},measured={}){
 /** How a ship of the register stands: a vessel of the expeditions by her name, an ocean liner by her size and form, or the model of a battle as modelOfSpec() of src/shipStage.js sets it. */
 function standOf(M,spec,flagName,single){
   if(spec.model==='voyage')return {name:spec.name}
+  if(spec.model==='fine')return {name:spec.kind}
   if(spec.model==='liner')return {name:spec.name,size:spec.size,form:spec.form}
   const ship=single?{kind:single.kind}:{kind:spec.kind,hull:spec.hull},steel=M.isSteel(spec.kind),oared=M.isOared(spec.kind),p=steel?M.steelPoints(spec.kind):M.pointsOf(M.formOf(ship)),look=M.lookOf[spec.look]??0,flags=[]
   const three=v=>[v[0],v[1],v[2]||0],size=steel?p.flag:p.length*.1

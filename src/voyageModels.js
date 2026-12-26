@@ -2,6 +2,7 @@ import * as T from 'three'
 import {vessels} from './ships.js'
 import {edges} from './shipArt.js'
 import {modelKit,mix,smooth,tint,PAINT,SIDE,DECK,WINDOWS,CLOTH,WOOD,METAL,REED} from './modelKit.js'
+import {victoryModel} from './victoryModel.js'
 
 // Models of the ships of the expeditions for the ships register. They are built from what the drawings in src/ships.js
 // say (hull, bands, ports, masts, sails, funnels, flags), so a new vessel there gets its model by itself. `sizes` holds
@@ -611,9 +612,12 @@ const without={egyptian:'egyptian',kontiki:'raft',hokulea:'doubleCanoe',heretiqu
 const usual={sailing:[30,8],longship:[20,4.5],galley:[30,4.6],junk:[30,8],dhow:[22,6],boat:[8,2],canoe:[7,1.2],reed:[12,5],steamer:[70,10]}
 const plates=new Set(['steamer'])
 const norway=[['#c8202f','#c8202f','#c8202f'],{cross:'#28407c'}],stars=[['#b22234','#fff','#b22234','#fff','#b22234'],{}]
+// Single ships that are built from plans of their own, not from a drawing in ships.js.
+const fine={victory1805:victoryModel}
 export const hasModel=name=>!!(vessels[name]&&(without[name]||builders[vessels[name][2].look?.kind]))
 /** The model of a vessel: a mesh and its lines, the painted side and the cloth, and its measures in metres. */
 export function voyageModel(name){
+  if(fine[name])return fine[name]()
   const look=vessels[name][2].look||{},kind=without[name]||look.kind,size=sizes[name]||usual[kind],kit=modelKit()
   const {hull,...made}=builders[kind](kit,look,name,size)
   if(name==='framdrift')windmill(kit,hull);if(name==='victory')paddles(kit,hull);if(name==='stroch')wheelhouse(kit,hull)

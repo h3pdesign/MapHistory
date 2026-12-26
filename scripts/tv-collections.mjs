@@ -272,7 +272,7 @@ let shipNames
   // The colour of a ship's guns: 6 for the most or heaviest to 1, see src/shipGuns.js.
   const badgeOf=(count,list)=>{const b=gunBadge(count,list);return b&&{level:b.level,steel:b.scale==='steel'||undefined,text:b.words,rank:b.scale==='sail'?1e6+b.value*100:b.value*100+parseInt(b.words[0])}}
   const gunsOf=d=>{
-    const own=weapons[d.arms],plain=d.guns&&!d.steel&&d.model.model==='battle'
+    const own=weapons[d.arms],plain=d.guns&&!d.steel&&/battle|fine/.test(d.model.model)
     if(!own&&!plain&&!d.steel)return
     const [en,de]=armed.map(f=>f(own,plain&&d.guns)),list={lines:en.lines.map((line,i)=>({count:line[0],what:[line[1],de.lines[i][1]],place:line[2]?[line[2],de.lines[i][2]]:undefined,level:own?gunBand(own.w[i])?.level:undefined,
       each:own&&gunBand(own.w[i])?.n||undefined,mixed:own?.w[i].includes('/')||undefined})),scale:own?.w.map(gunBand).find(Boolean)?.scale,note:[en.note,de.note]},key=JSON.stringify(list)
