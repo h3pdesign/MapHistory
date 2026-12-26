@@ -1,6 +1,6 @@
 import {battles} from './battles/index.js'
 
-export const links={start:'#start',history:'#history',expeditions:'#forster',battles:'#battles',maps:'#maps',research:'#research',questions:'#questions',genealogy:'#genealogy',art:'#art',music:'#music',weimar:'#history?area=ŵ',historians:'#history?area=ģ',enlightenment:'#history?area=ą',inventions:'#history?inventions',ships:'#ships',orders:'#history?area=ú',moon:'#moon',zeppelins:'#zeppelins',liners:'#history?area=ł',raids:'#history?area=ĉ',worldwars:'#worldwars',navies:'#navies'}
+export const links={start:'#start',history:'#history',expeditions:'#forster',battles:'#battles',maps:'#maps',research:'#research',questions:'#questions',genealogy:'#genealogy',art:'#art',music:'#music',weimar:'#history?area=ŵ',historians:'#history?area=ģ',enlightenment:'#history?area=ą',inventions:'#history?inventions',ships:'#ships',orders:'#history?area=ú',moon:'#moon',zeppelins:'#zeppelins',liners:'#history?area=ł',raids:'#history?area=ĉ',worldwars:'#worldwars',navies:'#navies',civilisations:'#civilisations'}
 /** Opens a link of the app, also one that is in the address already. src/main.js follows it. */
 export function openLink(hash){
   dispatchEvent(new CustomEvent('openlink',{detail:hash}))

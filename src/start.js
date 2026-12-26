@@ -201,6 +201,10 @@ export function createStart(go){
         <p>${t('Both wars on one page: how the fronts moved, what happened when, how many died, and the way to every theme.','Beide Kriege auf einer Seite: wie sich die Fronten verschoben, was wann geschah, wie viele starben und der Weg zu jedem Thema.')}</p>
         <a class="all" href="${links.worldwars}">${t('Open the overview','Überblick öffnen')}</a><nav aria-label="${t('More on the World Wars','Mehr zu den Weltkriegen')}"><a href="${links.worldwars}?war=1">${t('First World War','Erster Weltkrieg')}</a><a href="${links.worldwars}?war=2">${t('Second World War','Zweiter Weltkrieg')}</a><a href="${links.worldwars}?part=themes">${t('All themes','Alle Themen')}</a></nav></div>
       <ul aria-label="${t('Themes','Themen')}">${startWars.map(warCard).join('')}</ul></section>`
+    const civilisations=`<section class="feature civilisations"><a class="cover" href="${links.civilisations}">${picture('civilisations')}<span>${t('The ways of writing, from its first homes','Die Wege der Schrift von ihren ersten Orten aus')}</span></a>
+      <div class="about">${title({name:t('Civilisations and their technology','Kulturen und ihre Technik'),to:links.civilisations})}
+        <p>${t('Who could write, sail or cast iron, and since when? 21 civilisations side by side: what arose on the spot and what came from elsewhere.','Wer konnte schreiben, segeln oder Eisen gießen, und seit wann? 21 Kulturen nebeneinander: was vor Ort entstand und was von anderswo kam.')}</p>
+        <a class="all" href="${links.civilisations}">${t('Open the comparison','Vergleich öffnen')}</a><nav aria-label="${t('Technologies','Technologien')}">${[['writing','Writing','Schrift'],['numbers','Numbers','Zahlen'],['wheel','Wheel','Rad'],['iron','Iron','Eisen'],['paper','Paper','Papier']].map(([id,en,de])=>`<a href="${links.civilisations}?tech=${id}">${t(en,de)}</a>`).join('')}</nav></div></section>`
     const raid=id=>links.raids+'&raids='+encodeURIComponent(id)
     const raids=`<section class="feature raids"><a class="cover" href="${links.raids}">${picture('raids')}<span>${t('Share of the dwellings destroyed in each city by 1945','Anteil der zerstörten Wohnungen je Stadt bis 1945')}</span></a>
       <div class="about">${title({name:t('Germany’s cities in the bombing war','Deutschlands Städte im Bombenkrieg'),to:links.raids})}
@@ -215,7 +219,7 @@ export function createStart(go){
       <ol>${people.map(([key,en,de,when,wann])=>`<li><a href="${to(key)}"><img src="./lineages/${file}/${key}-s.webp" alt="" loading="lazy"><strong>${t(en,de||en)}</strong><small>${t(when,wann||when)}</small></a></li>`).join('')}</ol></section>`
     }).join('')
     const [first,...others]=all.filter(s=>s.tabs).map(wide)
-    q('.sectionCards').innerHTML=first+'<section class="studio"></section>'+others[0]+moon+flyovers+liners+historians+ruled+monks+worldwars+raids+others.slice(1).join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
+    q('.sectionCards').innerHTML=first+'<section class="studio"></section>'+others[0]+moon+flyovers+liners+historians+ruled+monks+civilisations+worldwars+raids+others.slice(1).join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
       .map(row=>`<div class="cards ${row[0].row}${row.length<3?' flat':row.length===4?' four':''}">${row.map(card).join('')}</div>`).join('')
     q('.studio').replaceWith(painters.el)
     painters.render()

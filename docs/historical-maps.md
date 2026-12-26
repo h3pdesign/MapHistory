@@ -1645,3 +1645,16 @@ Choose **Famous ocean liners** as the region for the great passenger ships from 
 - Catalogue: [Ship wrecks](https://emodnet.ec.europa.eu/geonetwork/emodnet/api/records/e965088b-a265-4517-84df-c49b156af8a7), EMODnet Human Activities, version of 9 April 2025, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), only the entries from the [Oxford Roman Economy Project](https://oxrep.classics.ox.ac.uk/databases/shipwrecks_database/). `scripts/wrecks.py` turns them into events. Changes: medieval and undated wrecks and those among the 84 are left out, the wording is new and in two languages.
 
 **Limits.** The year is the middle of the span that a source gives, often of a century or more. The catalogue covers finds mostly from France, Italy and Croatia that were added after A. J. Parker's list of 1992, so some 1,000 older finds, and Spain, Greece, Türkiye and North Africa, are thin. Its authors warn that the positions are not accurate, so some points stand on land. Of the 84, the places marked approximate are only in the right waters. The date of the wreck off Kumluca is not certain.
+
+## Civilisations compared
+
+The page [Civilisations and their technology](https://h3pdesign.github.io/MapHistory/#civilisations) puts 21 civilisations beside 14 technologies. It is linked from the start page and from the panels of the maps of these civilisations. `?civ=maya` opens at one civilisation, `?tech=paper` at one technology on the map of the world, and both together open one date of the table.
+
+- **What a date means.** It is the first proof that we found in a source, or the time when something became common. Most dates are rounded. A text can also name a later step.
+- **Origin.** A date is marked as arisen on the spot, as debated or built on older foundations, or as brought from elsewhere. Where a civilisation began long after its region had a technology, the table says "known" and names the earlier one. The page has no scores and no ranking.
+- **Empty fields** mean that no date with a source was found. They do not say that something was unknown.
+- **Sources.** Each date has a study, an encyclopedia article or an event of the atlas with its own source. Many studies were read only in their summary. Smaller details in the texts, such as the length of the Inca roads, come from general knowledge and were not checked one by one.
+- **Debated.** The first home of the wheel, iron in West Africa and India, the origin of the qanats, the oldest writing in Mexico, the date of the Sushruta Samhita, the dock of Lothal, the hospital of Gundeshapur and the calendar of Yazılıkaya. The texts say so.
+- **Arrows** link two points of the page. They show the direction, not the road. The land comes from `public/land.json`, simplified.
+
+The data stands in [civilisations.txt](../data/civilisations.txt), whose head explains the format. [civilisations.py](../scripts/civilisations.py) builds `public/civilisations/overview.json` from it and takes titles and inventions from the event database, so run it after `scripts/history.py`.
