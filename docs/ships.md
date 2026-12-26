@@ -120,6 +120,13 @@ A ship has a folder there with four files:
 - Two states: the war of 1812 and the first cruise of 1798 with Hercules, yellow streak and netting.
 - Not certain: rooms as they were in 1812 (the plans are of 1931, none was found for the berth deck), carvings, which spar deck ports had guns.
 
+### Fram
+
+- Measured on the three plates in Colin Archer's paper of 1900, [The Norwegian North Polar Expedition, vol. 1](https://archive.org/details/norwegiannorthpo01framuoft): lines, sections with deck plan, sails. The copy of Cornell University (cu31924012205765) shows plate II whole. Texts from there and from Nansen's [Farthest North](https://www.gutenberg.org/ebooks/30197).
+- Two states: under sail in 1893, and frozen in the ice in 1894 with the funnel lowered, the rudder hoisted and the windmill set up.
+- `sink` gives the depth of a keel that lies deeper aft, `ownRig` replaces single ropes, `deadwood` and `rudder.own` replace those parts, `flat` marks a band that is only paint.
+- Not certain: top of the fore mast (in the fold of the book), colours (from black and white photographs), form of the windmill, places of the small boats, contents of the rooms, flag with or without the mark of the union.
+
 ## The Bismarck
 
 [The special](https://h3pdesign.github.io/MapHistory/#ships?special=bismarck) shows side view (grey or with the Baltic stripes), lengthwise section, a cross-section at any frame, the deck, the armour and turret Anton with shells, plane, propeller and rudder.
