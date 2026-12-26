@@ -5,6 +5,7 @@ import {journeyGroups} from './startJourneys.js'
 import {figures} from '../scripts/orders-figures.mjs'
 import {linerPicture,startLiners} from './startLiners.js'
 import {startOrders} from './startOrders.js'
+import {startHistorians} from './startHistorians.js'
 import {battles,wars} from './battles/index.js'
 
 test('the journeys of the start page exist with the same years',async()=>{
@@ -43,5 +44,15 @@ test('the liners on the start page are in the ships register, with a picture',as
   for(const [id,name,year] of startLiners){
     assert.ok(ships.get(id)?.k==='liner'&&ships.get(id).n[0].startsWith(name)&&ships.get(id).y===year,id)
     await stat(new URL('../public/'+linerPicture(id),import.meta.url))
+  }
+})
+
+test('the historians of the start page have a portrait and the dates of their page',async()=>{
+  const {people,pictures}=JSON.parse(await readFile(new URL('../public/historians/map.json',import.meta.url),'utf8'))
+  assert.equal(people.length,49)
+  for(const [key,en,de,...dates] of startHistorians){
+    const person=people.find(p=>p[0]===key)
+    assert.deepEqual([...person.slice(2,4),...person[11].dates],[en,de,...dates])
+    assert(pictures[key],key)
   }
 })

@@ -11,7 +11,8 @@ const idsIn=svg=>new Set([...svg.matchAll(/data-part="(\w+)"/g)].map(m=>m[1]))
  * draw: a function for each sheet, cross with the place of the cut in at. sheets, notes, parts, proofs, sources, story, doubts: words, see texts.js of a ship.
  * reach: first and last place of the cut in feet, at: where it starts, place(x): name of the place, from: what the feet are counted from.
  * mini: left end and width of the lengthwise section, its top and its height, in drawing units.
- * foot: length of the foot in metres, if it is not the English one.
+ * foot: length of the foot in metres, if it is not the English one. 1 for a ship measured in metres.
+ * shown: name of the switch for state.sail on the side view, if it is not the sails.
  * states: names of two states of the ship, changing: the sheets that show them. head, checked, rights: words and figures of the page.
  */
 export function createDrawing(host,ship){
@@ -128,7 +129,7 @@ export function createDrawing(host,ship){
     const turn=banks=>()=>{state.banks=banks;tools();paint(true);explain()}
     options.replaceChildren(
       changing.has(state.sheet)?make('div','resSwitch',pick(!state.banks,t(ship.states[0]),turn(false)),pick(state.banks,t(ship.states[1]),turn(true))):'',
-      state.sheet==='side'?pick(state.sail,t(['Sails','Segel']),()=>{state.sail=!state.sail;tools();paint(true)}):'',
+      state.sheet==='side'?pick(state.sail,t(ship.shown||['Sails','Segel']),()=>{state.sail=!state.sail;tools();paint(true)}):'',
       pick(state.pen,t(['Black and white line drawing','Strichzeichnung in Schwarzweiß']),()=>{state.pen=!state.pen;kept(state.pen?'1':'0');tools();paint(true)}))
     note.textContent=t(notes[state.sheet])
     key.hidden=state.sheet!=='cross'
@@ -147,7 +148,7 @@ export function createDrawing(host,ship){
       cut.setAttribute('x1',state.at*10)
       cut.setAttribute('x2',state.at*10)
       const metres=(state.at*foot).toLocaleString(language,{maximumFractionDigits:1})
-      out.textContent=t(ship.place(state.at))+' · '+t([`${state.at} feet from ${ship.from[0]}`,`${metres} m ${ship.from[1]}`])
+      out.textContent=t(ship.place(state.at))+' · '+t([`${foot===1?metres+' m':state.at+' feet'} from ${ship.from[0]}`,`${metres} m ${ship.from[1]}`])
       slider.setAttribute('aria-valuetext',out.textContent)
     }
     const move=x=>{
@@ -230,7 +231,7 @@ export function createDrawing(host,ship){
     const inches=v=>language==='de'?v.replace('ft','Fuß').replace('in','Zoll'):v
     // Every row: name, the figure as written, the same in feet, the drawing in feet. A plain number such as the tonnage has no unit.
     return make('div','resTable',make('table','',make('thead','',row('th',t(['Measure','Maß']),t(ship.checked.written),t(['Measured on this page’s drawing','In der Zeichnung dieser Seite gemessen']),t(['Difference','Abweichung']))),
-      make('tbody','',...ship.checked.rows.map(([name,old,was,is,plain])=>row('td',t(name),inches(old),plain?n(is,0):`${n(is)} ${t(['ft','Fuß'])} (${n(is*foot,2)} m)`,off(is,was))))))
+      make('tbody','',...ship.checked.rows.map(([name,old,was,is,plain])=>row('td',t(name),inches(old),plain?n(is,0):foot===1?`${n(is)} m`:`${n(is)} ${t(['ft','Fuß'])} (${n(is*foot,2)} m)`,off(is,was))))))
   }
   const words=()=>{
     root.replaceChildren(
@@ -238,7 +239,7 @@ export function createDrawing(host,ship){
         make('dl','resFacts',...ship.head.facts.map(([a,b])=>make('div','',make('dt','',t(a)),make('dd','',t(b)))))),
       bar,make('div','resDraw',make('div','resLeft',options,key,stage,note),info),
       make('details','resAll',make('summary','',t(['All parts on this sheet','Alle Teile auf diesem Blatt'])),chips),
-      make('section','',make('h3','',t(['Checked against the original','Am Original geprüft'])),make('p','',t(ship.checked.text)),checked(),make('h4','',t(['What stays uncertain','Was unsicher bleibt'])),make('ul','',...doubts.map(d=>make('li','',t(d))))),
+      make('section','',make('h3','',t(ship.checked.title||['Checked against the original','Am Original geprüft'])),make('p','',t(ship.checked.text)),checked(),make('h4','',t(['What stays uncertain','Was unsicher bleibt'])),make('ul','',...doubts.map(d=>make('li','',t(d))))),
       make('section','',make('h3','',t(['The life of the ship','Das Leben des Schiffes'])),make('ol','resStory',...story.map(([year,name,text])=>make('li','',make('time','',year),make('div','',make('strong','',t(name)),make('p','',t(text))))))),
       make('section','',make('h3','',t(['Sources','Quellen'])),make('ul','',...Object.keys(sources).map(k=>make('li','',link(k)))),make('p','resFine',t(ship.rights))))
     stage.setAttribute('aria-label',t(['Drawing. Arrow keys move, plus and minus zoom.','Zeichnung. Pfeiltasten verschieben, Plus und Minus vergrößern und verkleinern.']))

@@ -35,10 +35,10 @@ INDEX,NOTES = 2048,64
 # œ culture and art, ŝ German inventors and industrialists, ŷ world's fairs,
 # ŧ steam engine, đ diesel engine, ř rockets, ĝ wars between Denmark and Sweden, ā Easter Island, ĥ St Helena,
 # ħ Hawaii, ţ Tahiti and the Society Islands, ð Norse Iceland and Greenland, ď Danish and Brandenburg colonies, ē East India Company,
-# ŏ Moon missions and early space flight.
+# ŏ Moon missions and early space flight, ģ Greek and Roman historians.
 # ŭ U-boats in both World Wars, ł famous ocean liners, ĉ bombing of Germany.
 # þ Norse sagas. Þ is no region but marks what only a saga tells.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâýŵœŝŷŧđřāĥħţðďĝēŕþÞŏŭąĉł'
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâýŵœŝŷŧđřāĥħţðďĝēŕþÞŏŭąģĉł'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -671,6 +671,15 @@ for letter,beside in (('ŝ',{(int(e[:4]),e[5:]) for p in inventors for e in p[2]
 for i,r in enumerate(events):
     if '9' in r[2] and 'd' in r[2] and 'ŝ' not in r[2] and 1800<=r[0]<=1945:
         events[i]=(*r[:2],r[2]+'ŝ',*r[3:])
+# Greek and Roman historians: the events behind the passages of scripts/historians.py, those of their lives, and their journeys.
+historians=json.loads((root/'public/historians/map.json').read_text())
+beside={(r[0],r[1]) for r in historians['passages']}|{(r[0],r[4]) for r in historians['meetings']}
+travellers={p[0] for p in historians['people'] if p[11].get('journey')}
+for i,r in enumerate(events):
+    if (r[0],r[9]) in beside or r[15] in travellers:
+        beside.discard((r[0],r[9]))
+        if 'ģ' not in r[2]:events[i]=(*r[:2],r[2]+'ģ',*r[3:])
+assert not beside,beside
 # Specials on the steam engine, the diesel engine and rockets: the events data/specials.txt names.
 for part in (root/'data/specials.txt').read_text().split('\n= ')[1:]:
     letter=part.split('|')[1]

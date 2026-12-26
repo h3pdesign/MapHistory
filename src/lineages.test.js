@@ -80,7 +80,7 @@ test('trees joined by marriages hold everybody once, below somebody named before
       seen.add(key)
     }
     assert.ok(rulers.every(key=>seen.has(key)),name)
-    if(name==='rome')assert.ok(trees[0].some(([key,parent,kind])=>key==='livia'&&parent==='augustus'&&kind===3))
+    if(name==='rome')assert.ok(trees[0].some(([key,parent,kind])=>key==='claudius'&&parent==='agrippinaminor'&&kind===3))
   }
 })
 test('the start page shows people and pictures that exist',async()=>{

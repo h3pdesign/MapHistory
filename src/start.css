@@ -64,6 +64,7 @@
 .monks :is(strong,small){display:block;line-height:1.35}
 .monks strong{margin-top:8px;font-size:12.5px;font-weight:620;overflow-wrap:break-word;hyphens:auto}
 .monks.wide small{color:var(--muted)}
+.historians img{aspect-ratio:4/5;object-fit:cover;object-position:50% 15%}
 /* Emperors, consuls and shoguns: portraits in squares. */
 .rulers li{flex-basis:118px}
 .rulers img{aspect-ratio:1;background:var(--sunken);object-fit:cover}
