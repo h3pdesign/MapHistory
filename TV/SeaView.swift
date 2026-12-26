@@ -248,18 +248,31 @@ final class SeaCanvas: MTKView {
             e.setVertexBytes(&view,length:64,index:4)
         }
         let spec=stand.spec,berth=spec.model.map { SeaScene.Berth(name:$0,detail:2,steel:spec.steel==true) },kit=berth.flatMap { kit($0) }
-        let hull=booth.meshes["ship"] ?? kit?.hull,name=kit==nil ? "stand":spec.steel==true ? "steel":"hull",row=(spec.row ?? []).map(Float.init)
-        func ship(_ e:MTLRenderCommandEncoder) {
+        let hull=booth.meshes["ship"] ?? kit?.hull,name=kit==nil ? "stand":spec.steel==true ? "steel":"hull",guns=stand.guns,ranges=guns?.ranges ?? []
+        var row=(spec.row ?? []).map(Float.init)
+        if spec.steel==true,let guns,row.count>9 {row[8]=Float(guns.aim);row[9]=Float(guns.trained)}
+        func ship(_ e:MTLRenderCommandEncoder,_ view:simd_float4x4) {
             guard let hull else {return}
             e.setVertexBuffer(hull.points,offset:0,index:0)
             if let kit {
                 e.setVertexBytes(row,length:4*row.count,index:1)
                 e.setVertexBuffer(kit.facts,offset:0,index:3)
             }
-            e.drawIndexedPrimitives(type:.triangle,indexCount:hull.count,indexType:.uint32,indexBuffer:hull.index,indexBufferOffset:0,instanceCount:1)
+            if ranges.isEmpty {
+                e.drawIndexedPrimitives(type:.triangle,indexCount:hull.count,indexType:.uint32,indexBuffer:hull.index,indexBufferOffset:0,instanceCount:1)
+                return
+            }
+            // Barrels, wheels and rockets have places of their own.
+            for part in ranges where part.count>0 {
+                var place=view*part.place
+                e.setVertexBytes(&place,length:64,index:4)
+                e.drawIndexedPrimitives(type:.triangle,indexCount:part.count,indexType:.uint32,indexBuffer:hull.index,indexBufferOffset:4*part.from,instanceCount:1)
+            }
+            var view=view
+            e.setVertexBytes(&view,length:64,index:4)
         }
-        // She stands still, so her shadow is drawn once.
-        if self.booth?.shaded != true {
+        // While she stands still, her shadow is drawn once.
+        if self.booth?.shaded != true || guns?.moved==true {
             if cast==nil {cast=target(4096,.depth32Float)}
             let below=MTLRenderPassDescriptor()
             below.depthAttachment.texture=cast
@@ -269,9 +282,9 @@ final class SeaCanvas: MTKView {
                 e.setDepthStencilState(near)
                 e.setRenderPipelineState(p)
                 set(e,stand.shadowView)
-                ship(e)
+                ship(e,stand.shadowView)
                 e.endEncoding()
-                self.booth?.shaded=true
+                self.booth?.shaded=guns?.moved != true
             }
         }
         guard let e=command.makeRenderCommandEncoder(descriptor:pass) else {return}
@@ -292,7 +305,7 @@ final class SeaCanvas: MTKView {
         if let p=pipeline(name) {
             e.setRenderPipelineState(p)
             if let kit {e.setFragmentBuffer(kit.facts,offset:0,index:3)}
-            ship(e)
+            ship(e,view)
         }
         if let rope=booth.rope ?? kit?.rope,let p=pipeline(kit==nil ? "line":spec.steel==true ? "stay":"rope") {
             e.setRenderPipelineState(p)
@@ -315,6 +328,13 @@ final class SeaCanvas: MTKView {
         }
         e.setFragmentTexture(booth.pictures["plate"] ?? blank,index:5)
         flat("card",booth.plate,5)
+        if let guns,guns.busy,let each=buffer(guns.smoke),let p=pipeline("cloud",.ready) {
+            e.setDepthStencilState(far)
+            e.setRenderPipelineState(p)
+            e.setVertexBytes(Self.corners,length:4*Self.corners.count,index:0)
+            e.setVertexBuffer(each,offset:0,index:1)
+            e.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:6,instanceCount:StandGuns.puffs)
+        }
         e.endEncoding()
         command.commit()
         command.waitUntilScheduled()

@@ -146,6 +146,8 @@ private struct ShipPage: View {
             stand?.tick(dt,input)
         }
         .defaultFocus($turning,true)
+        .onPlayPauseCommand {stand?.fire()}
+        .onDisappear {GunSound.shared.stop()}
         .onAppear {
             turning=true
             #if DEBUG
@@ -156,10 +158,14 @@ private struct ShipPage: View {
             let next=ship.land==true ? ShipStand(land:ship.id):ShipStand(ship.own==true ? "own-"+ship.id:ship.model)
             ready=false
             stand=nil
-            await next?.build(title:tr(ship.name),sub:ship.common==true ? ship.years(tr):ship.sort(tr)+" · "+ship.years(tr))
+            await next?.build(title:tr(ship.name),sub:ship.common==true ? ship.years(tr):ship.sort(tr)+" · "+ship.years(tr),year:ship.from)
             guard !Task.isCancelled else {return}
             stand=next
             ready=next?.parts != nil
+            #if DEBUG
+            let wait=UserDefaults.standard.double(forKey:"fire")
+            if wait>0 {next?.rehearse(wait)}
+            #endif
         }
     }
     private var bar:some View {
@@ -170,6 +176,12 @@ private struct ShipPage: View {
             if let i=wall.place {
                 Button {wall.step(-1)} label: {Label(tr("Previous model","Voriges Modell"),systemImage:"chevron.left")}.buttonStyle(.tv).disabled(i==0)
                 Button {wall.step(1)} label: {Label(tr("Next model","Nächstes Modell"),systemImage:"chevron.right")}.buttonStyle(.tv).disabled(i+1>=wall.found.count).accessibilityIdentifier("nextShip")
+            }
+            if let stand,ready,stand.guns != nil {
+                Button {GunSound.shared.toggle()} label: {Label(tr("Sound of the guns","Ton der Geschütze"),systemImage:GunSound.shared.on ? "speaker.wave.2":"speaker.slash").labelStyle(.iconOnly)}
+                    .buttonStyle(.tv).accessibilityValue(GunSound.shared.on ? "1":"0").accessibilityIdentifier("gunSound")
+                Button {stand.fire()} label: {Label(tr("Fire","Feuern"),systemImage:"flame").opacity(stand.loading ? 0.45:1)}
+                    .buttonStyle(.tv).accessibilityValue(stand.loading ? "1":"0").accessibilityIdentifier("fireGuns")
             }
             Button {full=true} label: {Label(tr("Turn the model","Modell drehen"),systemImage:"rotate.3d")}
                 .buttonStyle(.tv(.prominent)).focused($turning).accessibilityIdentifier("turnShip")
@@ -185,8 +197,8 @@ private struct ShipPage: View {
         .clipShape(RoundedRectangle(cornerRadius:full ? 0:20))
         .overlay(alignment:.bottom) {
             if full {
-                Hint(text:GamePads.shared.connected ? tr("Sticks turn · Triggers zoom · Y closes","Sticks drehen · Trigger zoomen · Y schließt"):
-                    tr("Arrows turn · Select goes closer · Hold goes back · Back closes","Pfeile drehen · Auswählen geht näher heran · Halten geht zurück · Zurück schließt"))
+                Hint(text:(stand?.guns==nil ? "":tr("Play fires · ","Wiedergabe feuert · "))+(GamePads.shared.connected ? tr("Sticks turn · Triggers zoom · Y closes","Sticks drehen · Trigger zoomen · Y schließt"):
+                    tr("Arrows turn · Select goes closer · Hold goes back · Back closes","Pfeile drehen · Auswählen geht näher heran · Halten geht zurück · Zurück schließt")))
             }
         }
         .mapRemote(full) { stand?.turn(-$0*20,$1 * -9) } select: {

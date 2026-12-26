@@ -41,7 +41,7 @@ final class RemoteTests: XCTestCase {
     func testStartPage() {
         let app=launch()
         focus(app.buttons["history"],.down,in:app)
-        for section in ["atelier","expeditions","moon","register","seabattles","liners","aviation","historians","lineage-rome","lineage-shoguns","orders","science","civilisations","worldwars","raids","battles","maps","genealogy","art","weimar","inventions","research"] {focus(app.buttons[section],.down,in:app)}
+        for section in ["atelier","expeditions","moon","register","firing","seabattles","liners","aviation","historians","lineage-rome","lineage-shoguns","orders","science","civilisations","worldwars","raids","battles","maps","genealogy","art","weimar","inventions","research"] {focus(app.buttons[section],.down,in:app)}
         focus(app.buttons["seabattles"],.up,in:app)
         sleep(1)
         snapshot("Sea battles on the start page")
@@ -51,6 +51,42 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Rulers of France"].waitForExistence(timeout:30))
         remote.press(.menu)
         XCTAssertTrue(app.buttons["genealogy"].waitForExistence(timeout:15))
+    }
+
+    private func reaches(_ element:XCUIElement,_ value:String,_ seconds:Double)->Bool {
+        XCTWaiter.wait(for:[expectation(for:NSPredicate(format:"value == %@",value),evaluatedWith:element)],timeout:seconds) == .completed
+    }
+    /// The page of a flight tells how the airship was held at its stops.
+    func testMoorings() {
+        let app=launch("zeppelins/flights/chicago1933")
+        let ship=app.buttons["shipOfFlight"]
+        XCTAssertTrue(ship.waitForExistence(timeout:30))
+        focus(ship,.down,in:app)
+        XCTAssertTrue(app.staticTexts["How she was held"].exists)
+        for _ in 0..<3 {remote.press(.down);usleep(500_000)}
+        snapshot("How she was held")
+    }
+    /// The start page leads to the models that fire. The Fire button and Play fire them, and the guns are loaded again.
+    func testFiring() {
+        var app=launch()
+        focus(app.buttons["firing"],.down,in:app)
+        sleep(1)
+        snapshot("Fire the guns on the start page")
+        for model in ["victory-1795","ru-katyusha","iowa","gb-32"] {
+            app.terminate()
+            app=launch("ships/"+model)
+            let fire=app.buttons["fireGuns"]
+            XCTAssertTrue(fire.waitForExistence(timeout:60),model)
+            focus(fire,.left,in:app)
+            XCTAssertEqual(fire.value as? String,"0",model)
+            remote.press(.select)
+            XCTAssertTrue(reaches(fire,"1",5),model+" does not fire")
+            sleep(1)
+            snapshot("Fire "+model)
+            XCTAssertTrue(reaches(fire,"0",40),model+" is not loaded again")
+        }
+        remote.press(.playPause)
+        XCTAssertTrue(reaches(app.buttons["fireGuns"],"1",5))
     }
 
     func testCivilisations() {

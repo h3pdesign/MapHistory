@@ -50,6 +50,30 @@ function water(mid,long,wide,sea,L){
 // How the skins of src/earlyPlaneModel.js look, in the shader that scripts/tv-sea.mjs makes for the stand. Their pattern repeats, so the shader draws it.
 const LINEN=8,RIDGED=9,SHEETS=10,LETTERS=11,repeats=1000
 const skin=m=>m.bumpMap?RIDGED:m.metalness>.5?SHEETS:LINEN
+// What fires on a stand. The parts of a model that move lie one after the other at the end of its index, so that the app can draw each in its own place.
+const inOrder=meshes=>[...meshes].sort((a,b)=>(a.userData.part??-1)-(b.userData.part??-1))
+/** Muzzles and parts of landKit or src/planeModel.js in the places of the stand. ranges holds the part, the first index and how many there are. */
+function battery({muzzles=[],parts=[],footed},{elements:e},grow,[x0,y0,z0],ranges){
+  if(!muzzles.length)return {}
+  const spot=([x,y,z])=>[0,1,2].map(k=>e[k]*x+e[4+k]*y+e[8+k]*z+e[12+k]-[x0,y0,z0][k]),way=([x,y,z])=>[0,1,2].map(k=>(e[k]*x+e[4+k]*y+e[8+k]*z)/grow)
+  return {battery:{grow,footed:!!footed,origin:spot([0,0,0]),ranges,muzzles:muzzles.map(m=>({at:spot(m.at),way:way(m.way),cal:m.cal,kind:m.kind,part:m.part??null})),
+    parts:parts.map(p=>({kind:p.kind,run:(p.run||0)*grow,r:(p.r||1)*grow,way:p.way?way(p.way):[1,0,0],at:p.at?spot(p.at):[0,0,0]}))}}
+}
+/** The guns of a ship built from plans that run in: the triangles of each gun come together at the end of the index. */
+function broadside(guns,{attributes:{aHome:h},index}){
+  if(!guns?.length)return {}
+  if(!h)return {side:guns}
+  const still=[],each=new Map()
+  for(let i=0;i<index.count;i+=3){
+    const v=index.array[i],home=[h.array[v*3],h.array[v*3+1],h.array[v*3+2]],key=home.join()
+    if(!home[2])still.push(index.array[i],index.array[i+1],index.array[i+2])
+    else{if(!each.has(key))each.set(key,{home,list:[]});each.get(key).list.push(index.array[i],index.array[i+1],index.array[i+2])}
+  }
+  let at=still.length
+  index.array.set(still)
+  const runs=[...each.values()].map(({home,list})=>{index.array.set(list,at);at+=list.length;return {home,from:at-list.length,count:list.length}})
+  return {side:guns,runs,still:still.length}
+}
 /** An aircraft of src/planeModel.js or src/earlyPlaneModel.js, or an airship of src/airships.js in one mesh. Its sheets of paint lie one below the other on a single picture. */
 function aircraft(made){
   const sheets=[],rows=[],index=[],box=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity]
@@ -58,10 +82,11 @@ function aircraft(made){
   made.group.traverse(({material})=>{const canvas=material?.map?.wrapS!==repeats&&material?.map?.image;if(canvas&&!sheets.includes(canvas))sheets.push(canvas)})
   const paint=document.createElement('canvas'),tops=[]
   paint.width=Math.max(8,...sheets.map(s=>s.width));paint.height=Math.max(8,sheets.reduce((sum,s)=>{tops.push(sum);return sum+s.height},0))
-  const c=paint.getContext('2d')
+  const c=paint.getContext('2d'),all=[],ranges=[]
   sheets.forEach((s,i)=>c.drawImage(s,0,tops[i]))
-  made.group.traverse(part=>{
-    if(!part.isMesh)return
+  made.group.traverse(part=>{if(part.isMesh)all.push(part)})
+  inOrder(all).forEach(part=>{
+    const of=part.userData.part??null,start=index.length
     const {geometry:g,material:m,matrixWorld:{elements:e}}=part,p=g.attributes.position,n=g.attributes.normal,t=g.attributes.uv,own=m.vertexColors&&g.attributes.color,at=sheets.indexOf(m.map?.image),first=rows.length/12
     // Glass and bare metal shine as the metal of a ship does.
     const pattern=at<0&&m.map,kind=pattern?skin(m):at>=0?m.transparent?LETTERS:SIDE:m.metalness>.5||m.transparent?METAL:PAINT,{r,g:green,b}=m.color,grow=Math.hypot(e[0],e[1],e[2])||1
@@ -73,17 +98,19 @@ function aircraft(made){
     }
     if(g.index)for(let i=0;i<g.index.count;i++)index.push(first+g.index.getX(i))
     else for(let i=0;i<p.count;i++)index.push(first+i)
+    if(ranges.at(-1)?.[0]===of)ranges.at(-1)[2]+=index.length-start
+    else ranges.push([of,start,index.length-start])
   })
   native.mesh('ship',Float32Array.from(rows),Uint32Array.from(index))
   flush()
   native.paint('side',c.canvas.id)
-  const {length,span,belly}=made
+  const {length,span,belly}=made,arms=battery(made,made.group.matrixWorld,made.group.scale.x,[0,0,0],ranges)
   made.dispose()
-  return {length,span,belly,box}
+  return {length,span,belly,box,arms}
 }
 /** An aircraft on a brass rod over a wooden foot, as src/planeStage.js sets it. */
 function hangar({plane,early,airship,land,title,sub}){
-  const {length,span,belly,box}=aircraft(land?buildAir(land,false):plane?buildPlane(plane,{sharp:.75}):early?buildEarlyPlane(early):buildAirship(airship)),size=Math.max(span,length),floor=belly-size*.13,long=size*.34,deep=size*.19,high=size*.036,low=floor-high*1.31,kit=modelKit()
+  const {length,span,belly,box,arms}=aircraft(land?buildAir(land,false):plane?buildPlane(plane,{sharp:.75}):early?buildEarlyPlane(early):buildAirship(airship)),size=Math.max(span,length),floor=belly-size*.13,long=size*.34,deep=size*.19,high=size*.036,low=floor-high*1.31,kit=modelKit()
   kit.using({kind:WOOD,colour:tint('#4a2a18')},()=>{kit.box(0,floor-high,0,long,high,deep,{cut:high*.25});kit.box(0,low,0,long*1.07,high*.42,deep*1.13,{cut:high*.15})})
   kit.using({kind:METAL,colour:tint('#b98f38')},()=>{kit.spar([0,floor,0],[0,belly+.25,0],size*.0085,size*.0065,16);kit.spar([0,floor,0],[0,floor+size*.008,0],size*.028,size*.024,24)})
   give('stand',kit.made().mesh)
@@ -91,7 +118,7 @@ function hangar({plane,early,airship,land,title,sub}){
   flush()
   native.paint('plate',name.canvas.id)
   const tall=high*.72,broad=tall*1024/192
-  return {length:size,beam:span,box,dry:true,air:true,from:-long/2,to:long/2,mid:0,long,wide:deep,sea:-floor,high:floor-low,lip:0,plate:[0,floor-high*.5,deep/2+.004*size,broad,tall]}
+  return {...arms,length:size,beam:span,box,dry:true,air:true,from:-long/2,to:long/2,mid:0,long,wide:deep,sea:-floor,high:floor-low,lip:0,plate:[0,floor-high*.5,deep/2+.004*size,broad,tall]}
 }
 // The fine sheets of src/land/kit.js for cloth, leather, fur, mail, scales and tartan, told apart by their relief. All of them lie side by side
 // on the picture 'cloth', each with a border of its own repeat, and the shader that scripts/tv-sea.mjs makes lays them over the colour.
@@ -145,7 +172,9 @@ function ground({land,title,sub}){
   // The four sides and the top of the slab come last.
   const rows=new Float32Array((all.reduce((sum,g)=>sum+g.attributes.position.count,0)+20)*12),index=new Uint32Array(all.reduce((sum,g)=>sum+(g.index||g.attributes.position).count,0)+30)
   let at=0,to=0
-  for(const {material:m,geometry:g} of made.group.children){
+  const ranges=[]
+  for(const {material:m,geometry:g,userData} of inOrder(made.group.children)){
+    const of=userData.part??null,start=to
     const p=g.attributes.position.array,n=g.attributes.normal.array,t=g.attributes.uv.array,count=p.length/3,fine=m.bumpMap&&m.map.repeat.x,b=!fine&&m.map&&bands.get(m.map.image),first=at/12,kind=fine?FINE+reliefs.indexOf(m.bumpScale):b?SIDE:m.metalness>.7?METAL:PAINT,{r,g:green,b:blue}=m.color
     for(let i=0;i<count;i++){
       let u=0,v=0
@@ -160,7 +189,10 @@ function ground({land,title,sub}){
     }
     if(g.index)for(const i of g.index.array)index[to++]=first+i
     else for(let i=0;i<count;i++)index[to++]=first+i
+    if(ranges.at(-1)?.[0]===of)ranges.at(-1)[2]+=to-start
+    else ranges.push([of,start,to-start])
   }
+  ranges.push([-1,to,30])
   // The slab of earth: its top and four sides.
   const a=long*.4825,b=(deep*.965-size*.012)/2,v=y=>1-(Math.ceil(tall)+4+y*(floor-8))/paint.height
   for(const [corners,normal,cut] of [[[[-a,0,b],[a,0,b],[a,0,-b],[-a,0,-b]],[0,1,0],1],[[[-a,-soil,b],[a,-soil,b],[a,0,b],[-a,0,b]],[0,0,1],.05],[[[a,-soil,-b],[-a,-soil,-b],[-a,0,-b],[a,0,-b]],[0,0,-1],.05],
@@ -169,6 +201,7 @@ function ground({land,title,sub}){
     corners.forEach((q,i)=>{rows.set([...q,...normal,i===1||i===2?1:0,v(i<2?cut:0),.3,.25,.17,SIDE],at);at+=12})
     index.set([first,first+1,first+2,first,first+2,first+3],to);to+=6
   }
+  const arms=battery(made,made.group.matrixWorld,grow,[x0,y0,z0],ranges)
   native.mesh('ship',rows,index)
   flush()
   native.paint('side',c.canvas.id)
@@ -179,7 +212,7 @@ function ground({land,title,sub}){
   flush()
   native.paint('plate',name.canvas.id)
   made.dispose()
-  return {length:size,beam:made.span,box:[min.x-x0,0,min.z-z0,max.x-x0,max.y-y0,max.z-z0],dry:true,land:true,from:-long/2,to:long/2,mid:0,long,wide:deep,sea:soil,high:high*1.31,lip:0,plate:[0,-soil-high*.5,deep/2+.004*size,broad,broad*192/1024]}
+  return {...arms,length:size,beam:made.span,box:[min.x-x0,0,min.z-z0,max.x-x0,max.y-y0,max.z-z0],dry:true,land:true,from:-long/2,to:long/2,mid:0,long,wide:deep,sea:soil,high:high*1.31,lip:0,plate:[0,-soil-high*.5,deep/2+.004*size,broad,broad*192/1024]}
 }
 /** text holds {plane} of the bombing war, {early} for an aircraft before 1940, {airship}, {land} of a tank, gun or unit or, with air- before it, of an aircraft or airship of the register, {name} of a vessel of the expeditions, {size,form} of an ocean liner, or the measures of a ship of the battles, with title and sub of the plate. */
 export function stand(text){
@@ -192,7 +225,8 @@ export function stand(text){
     if(given.name||given.form){
       const v=given.form?linerModel(given.size,given.form):voyageModel(given.name),p=v.mesh.attributes.position.array,box=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity]
       for(let i=0;i<p.length;i++){box[i%3]=Math.min(box[i%3],p[i]);box[3+i%3]=Math.max(box[3+i%3],p[i])}
-      ship={length:v.length,beam:v.beam,wide:v.wide||0,dry:!!v.dry,box}
+      const arms=broadside(v.guns,v.mesh)
+      ship={arms,length:v.length,beam:v.beam,wide:v.wide||0,dry:!!v.dry,box}
       give('ship',v.mesh)
       if(v.lines){
         const {position:q,aColour:c}=v.lines.attributes,out=new Float32Array(q.count*6)
@@ -213,7 +247,7 @@ export function stand(text){
     flush()
     native.paint('plate',name.canvas.id)
     const broad=Math.min(Math.min(long*.5,high*.54*1024/192),high*.54*1024/192),tall=broad*192/1024
-    return JSON.stringify({length:L,beam:B,box,dry:!!ship.dry,from,to,mid,long,wide,sea,high,lip,plate:[mid,-sea-high*.47,wide/2+lip*.8+.002*L,broad,tall]})
+    return JSON.stringify({...ship.arms,length:L,beam:B,box,dry:!!ship.dry,from,to,mid,long,wide,sea,high,lip,plate:[mid,-sea-high*.47,wide/2+lip*.8+.002*L,broad,tall]})
   }finally{
     document.createElement=make
     for(const e of made)e.width=0

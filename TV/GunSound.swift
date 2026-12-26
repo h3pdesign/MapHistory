@@ -12,7 +12,7 @@ final class GunSound {
     private struct Key:Hashable,Sendable {let cal,far:Int;let black:Bool}
     private static let key="gunSoundOn"
     private nonisolated static let rate=44100.0
-    private nonisolated static let calibres=[0.05,0.08,0.12,0.16,0.22,0.32,0.42],reaches=[100.0,300,700,1800]
+    private nonisolated static let calibres=[0.015,0.05,0.08,0.12,0.16,0.22,0.32,0.42],reaches=[100.0,300,700,1800]
     private(set) var on=UserDefaults.standard.object(forKey:key)==nil || UserDefaults.standard.bool(forKey:key)
     /// The year of the battle. Black powder pushes more than it cracks.
     @ObservationIgnored private var black=true
@@ -23,6 +23,7 @@ final class GunSound {
     @ObservationIgnored private var voices:[AVAudioPlayerNode]=[]
     @ObservationIgnored private var shots:[Key:[AVAudioPCMBuffer]]=[:]
     @ObservationIgnored private var rattles:[AVAudioPCMBuffer]=[]
+    @ObservationIgnored private var howls:[AVAudioPCMBuffer]=[]
     @ObservationIgnored private var sea:AVAudioPCMBuffer?
     @ObservationIgnored private var next=0
     /// When each shot has died away, and when the last was let through.
@@ -40,6 +41,20 @@ final class GunSound {
         guard !active || waves != self.waves || black != (year<1892) else {return}
         active=true;self.waves=waves;black=year<1892
         start()
+    }
+    /// For the guns of a single model, which fire when someone presses the button.
+    func ready(black:Bool) {
+        guard on else {return}
+        if active,!waves,black==self.black,engine?.isRunning==true {return}
+        active=true;waves=false;self.black=black
+        start()
+        guard howls.isEmpty else {return}
+        Task {howls=await Task.detached { (0..<3).map { _ in Self.howl() } }.value.compactMap(Self.buffer)}
+    }
+    /// One shot now, close at hand. loud runs from 0 to 1.
+    func single(_ cal:Double,_ loud:Double,rocket:Bool) {
+        guard on,active else {return}
+        play(rocket ? howls.randomElement():shot(cal * .random(in:0.96...1.04),1),0,0,loud)
     }
     func stop() {
         guard active else {return}
@@ -102,12 +117,15 @@ final class GunSound {
     // Sounds -----------------------------------------------------------------------
     /// A filter whose edge can move, as the browser has it.
     private struct Filter {
+        /// Lets only the tones around its edge pass.
+        var band=0.0
         let high:Bool
         var b0=0.0,b1=0.0,b2=0.0,a1=0.0,a2=0.0,x1=0.0,x2=0.0,y1=0.0,y2=0.0
         init(high:Bool=false) {self.high=high}
         mutating func set(_ cut:Double) {
-            let w=2*Double.pi*min(cut,20000)/GunSound.rate,c=cos(w),alpha=sin(w)/(2*1.084),a0=1+alpha
+            let w=2*Double.pi*min(cut,20000)/GunSound.rate,c=cos(w),alpha=sin(w)/(2*(band>0 ? band:1.084)),a0=1+alpha
             b1=(high ? -(1+c):1-c)/a0;b0=abs(b1)/2;b2=b0;a1 = -2*c/a0;a2=(1-alpha)/a0
+            if band>0 {b0=alpha/a0;b1=0;b2 = -b0}
         }
         mutating func pass(_ x:Double)->Double {
             let y=b0*x+b1*x1+b2*x2-a1*y1-a2*y2
@@ -136,10 +154,10 @@ final class GunSound {
         burst(brown:false,high:true,black ? 900:1500,500,0.05+size*0.09,black ? 0.35:0.6)
         burst(brown:false,high:false,black ? 2600:4200,110,0.16+size*0.6,0.75)
         burst(brown:true,high:false,420-size*230,45,whole,1.3+size*0.7,0.008)
-        // The push of the air
+        // The push of the air. Machine guns have none.
         let long=0.22+size*0.7,from=150-size*70
         var turn=0.0
-        for i in 0..<min(count,Int(long*rate)) {
+        for i in 0..<(cal<0.02 ? 0:min(count,Int(long*rate))) {
             let t=Double(i)/rate,level=0.5+size*0.5
             turn+=2*Double.pi*from*pow(30/from,t/long)/rate
             out[i]+=sin(turn)*(t<0.006 ? level*t/0.006:level*pow(0.001/level,(t-0.006)/(long-0.006)))
@@ -184,6 +202,23 @@ final class GunSound {
             let t=Double(i)/rate
             return Float(v*min(1,t/0.12,(long-t)/(long*0.5)))
         },250)
+    }
+    /// A rocket leaves its rail: a howl in place of a bang.
+    private nonisolated static func howl()->[Float] {
+        let count=Int(1.95*rate)
+        var out=[Double](repeating:0,count:count),low=0.0
+        for (brown,from,to,long,level,attack) in [(false,420.0,1500.0,1.5,0.5,0.12),(true,900,140,1.9,0.9,0.05)] {
+            var filter=Filter(high:false)
+            if !brown {filter.band=2.2}
+            for i in 0..<Int(long*rate) {
+                let t=Double(i)/rate
+                if i%32==0 {filter.set(from*pow(to/from,t/long))}
+                var x=Double.random(in:-1...1)
+                if brown {low=(low+0.03*x)/1.03;x=low*5}
+                out[i]+=filter.pass(x)*(t<attack ? level*t/attack:level*pow(0.0006/level,(t-attack)/(long-attack)))
+            }
+        }
+        return out.map { Float(tanh($0*0.8)) }
     }
     /// Two slow waves fit the loop, so that it repeats without a step.
     private nonisolated static func surf()->[Float] {

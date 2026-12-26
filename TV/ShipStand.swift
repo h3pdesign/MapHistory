@@ -15,6 +15,11 @@ struct StandParts: @unchecked Sendable {
         let land:Bool?
         /// Middle, width and height of the name plate.
         let plate:[Double]
+        /// The guns of a tank, a gun or an aircraft, or those of a ship built from plans with the corners that run in.
+        let battery:StandGuns.Battery?
+        let side:[StandGuns.Side]?
+        let runs:[StandGuns.Run]?
+        let still:Int?
     }
     var meshes:[String:Mesh]=[:]
     var pictures:[String:CGImage]=[:]
@@ -33,6 +38,8 @@ struct StandParts: @unchecked Sendable {
         let box:[Double]?
         let size:[Double]?
         let form:[String:String]?
+        /// The file with her guns.
+        var arms:String?
         /// An aircraft of the bombing war.
         var plane:String?
         /// A Zeppelin of src/airships.js.
@@ -46,6 +53,11 @@ struct StandParts: @unchecked Sendable {
     private static let hours=(CollectionFiles.read("sea/kits") as SeaPlan.Kits?)?.hours ?? []
 
     let spec:Spec
+    /// The guns, if she has any that can fire.
+    private(set) var guns:StandGuns?
+    /// Until when the guns are being loaded again.
+    private(set) var loading=false
+    @ObservationIgnored private var loaded=0.0
     private(set) var parts:StandParts?
     private(set) var frame=0
     @ObservationIgnored private(set) var light=SeaLight()
@@ -80,7 +92,7 @@ struct StandParts: @unchecked Sendable {
         light.wind=SIMD2(Float(-sin(wind)),Float(cos(wind)))
     }
     /// Has the stand made, with the name of the ship on its plate.
-    func build(title:String,sub:String) async {
+    func build(title:String,sub:String,year:Int?=nil) async {
         var order:[String:Any]=["title":title,"sub":sub]
         if let plane=spec.plane {order["plane"]=plane}
         else if let airship=spec.airship {order["airship"]=airship}
@@ -97,7 +109,18 @@ struct StandParts: @unchecked Sendable {
         shadowView=View3D.single(cast)
         light.shadowFrom=View3D.single(simd_double4x4(SIMD4(0.5,0,0,0),SIMD4(0,-0.5,0,0),SIMD4(0,0,1,0),SIMD4(0.5,0.5,0,1))*cast)
         light.shadowOn=1
+        if let year {
+            guns=StandGuns(f,arms:spec.arms.flatMap { CollectionFiles.read("sea/"+$0) },year:year)
+            // Smoke drifts slowly past a model on the ground, however large it is.
+            if f.battery != nil {light.wind=SIMD2(Float(-f.length*0.012),Float(f.length*0.004))}
+        }
         parts=made
+    }
+    /// Fires the guns, those of a ship on the side that is seen.
+    func fire() {
+        guard let guns,!loading else {return}
+        loaded=time+guns.fire(time,seen:light.eye.z<0 ? -1:1)
+        loading=true
     }
     func turn(_ by:Double,_ up:Double) {
         turning=false
@@ -108,6 +131,15 @@ struct StandParts: @unchecked Sendable {
         want=(angle+remainder(28-angle,360),13,0.9)
         turning = !UIAccessibility.isReduceMotionEnabled
     }
+    #if DEBUG
+    @ObservationIgnored private var frozen=false
+    /// Fires and stops the time so many seconds later, for a photograph.
+    func rehearse(_ seconds:Double) {
+        fire()
+        for _ in 0..<Int(seconds*60) {time+=1.0/60;guns?.tick(time)}
+        frozen=true
+    }
+    #endif
     var closest:Bool {want.zoom>=5.9}
 
     func tick(_ dt:Double,_ input:PadInput) {
@@ -117,7 +149,15 @@ struct StandParts: @unchecked Sendable {
             turn((input.turn.dx+input.move.dx)*dt*70,-(input.turn.dy+input.move.dy)*dt*45)
             zoom(by:exp(input.zoom*dt*1.6))
         }
-        if !still {time+=dt}
+        #if DEBUG
+        let dt=frozen ? 0:dt
+        #endif
+        if !still || guns?.busy==true || loading {time+=min(0.05,dt)}
+        if loading,time>=loaded {loading=false}
+        if let guns {
+            guns.tick(time)
+            light.shot=guns.shot;light.flash=guns.flash;light.flashAt=guns.flashAt
+        }
         if turning {want.angle+=4.2*dt}
         let k=still ? 1:1-exp(-dt*6)
         angle+=(want.angle-angle)*k;height+=(want.height-height)*k;zoom*=pow(want.zoom/zoom,k)

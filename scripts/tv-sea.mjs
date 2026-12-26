@@ -12,7 +12,7 @@ const inner={'shipModel.js':'export {classes,row,pitch}','seaLight.js':'export {
 export {T,seaMaterial,skyMaterial,seaMesh,wakes,rainfall,lanterns,seaLight,shipYard,pointsOf,seaSmoke,seaLand,shoalsOf}
 export {classes,modelOf,lookOf,formOf,ownKind,row,pitch} from './shipModel.js'
 export {hours,waves} from './seaLight.js'
-export {isSteel,steelYard,steelPoints} from './steelShip.js'
+export {isSteel,steelYard,steelPoints,steelGuns} from './steelShip.js'
 export {planeLength} from './aircraft.js'
 export {isOared,armsOf} from './oaredShip.js'
 export {seaArrows} from './seaArrows.js'`}
@@ -76,7 +76,7 @@ async function sources(){
 
 // Metal ---------------------------------------------------------------------------
 const lightFields=[['float4x4','projectionMatrix'],['float4x4','viewMatrix'],['float4x4','uShadowFrom'],...['uSun','uSunColour','uZenith','uHorizon','uEye','uFlashAt'].map(n=>['float3',n]),
-  ['float4','uWave',6],['float4','uMarksAt'],['float4','uShoalAt'],['float4','uHull'],['float2','uWind'],...['uTime','uCloud','uHaze','uSwell','uFlash','uShadowOn','uRain','uScale','uSpan','uExposure'].map(n=>['float',n])]
+  ['float4','uWave',6],['float4','uMarksAt'],['float4','uShoalAt'],['float4','uHull'],['float4','uShot'],['float2','uWind'],...['uTime','uCloud','uHaze','uSwell','uFlash','uShadowOn','uRain','uScale','uSpan','uExposure'].map(n=>['float',n])]
 const kitFields=[['float3','uPivot',5],['float','uPorts',5],['float','uLength'],['float','uWaist'],['float','uUpper'],['float','uTop'],['float','uPitch']]
 const textures={uNoise:['texture2d<float>',0,'tiled'],uShadow:['depth2d<float>',1,'nearby'],uMarks:['texture2d<float>',2,'edged'],uShoal:['texture2d<float>',3,'edged'],uSheet:['texture2d<float>',4,'edged'],uSide:['texture2d<float>',5,'edged'],uCloth:['texture2d<float>',6,'edged']}
 const types={float:'float',vec2:'float2',vec3:'float3',vec4:'float4',int:'int',mat4:'float4x4'}
@@ -217,7 +217,7 @@ export async function packSea(out,battles,shaders,models={},measured={}){
     }
     const steps=a=>{let last=0;return Buffer.from(Int32Array.from(a,v=>{const by=v-last;last=v;return by}).buffer)}
     const f3='float3',hull=[[f3,'position'],[f3,'normal'],['float2','uv'],[f3,'aHome'],['float','aBillow'],['colour','aColour'],['bytes','aId']],rope=[[f3,'position'],['colour','aColour'],['bytes','aId']]
-    const berth=['iPlace','iTurn','iTrim','iFall','iTop','iSet'].map(n=>['float4',n]),yard=M.shipYard(scene,light,1)
+    const berth=['iPlace','iTurn','iTrim','iFall','iTop','iSet'].map(n=>['float4',n]),shot={value:new T.Vector4(-1,0,0,0)},yard=M.shipYard(scene,light,1,shot)
     // Of the hulls by navy and time only those that a battle or the register shows.
     const shown=new Set([...battles.flatMap(b=>b.sea.ships),...Object.values(models),...Object.values(measured)].map(s=>M.modelOf[M.formOf(s)]?.[0]))
     const kinds=Object.fromEntries(Object.entries(M.classes).filter(([name,c])=>!c.form||shown.has(name)).map(([name])=>[name,Object.entries(M.modelOf).find(([,[n]])=>n===name)[0]]))
@@ -250,7 +250,7 @@ export async function packSea(out,battles,shaders,models={},measured={}){
     }
     // Steel ships: one model for each class that sails in a battle.
     const steelHull=[[f3,'position'],[f3,'normal'],['float2','uv'],['colour','aColour'],['float','aKind'],['float4','aMount']],steelRope=[[f3,'position'],['colour','aColour']]
-    const own={value:null},steel=M.steelYard(scene,light,1,own,own),classes=new Set(battles.flatMap(b=>b.sea.ships.map(s=>s.kind)).filter(M.isSteel)),plates={}
+    const own={value:null},steel=M.steelYard(scene,light,1,own,own,shot),classes=new Set(battles.flatMap(b=>b.sea.ships.map(s=>s.kind)).filter(M.isSteel)),plates={}
     // The register shows more of them than the battles.
     for(const {kind} of Object.values(models))if(kind&&M.isSteel(kind))classes.add(kind)
     // The planes over a battle come from the same yard, with their bombs and torpedoes.
@@ -291,6 +291,8 @@ export async function packSea(out,battles,shaders,models={},measured={}){
       M.rainfall(scene,light);code+=metal('rain',last().material,[[f3,'position'],['float','aEnd']])
       M.lanterns(scene,light,1);code+=metal('lantern',last().material,[['float4','position']],[],{points:true})
       M.seaSmoke(scene,light,1);code+=metal('smoke',last().material,corner,puff)
+      // The guns of a stand fire before a light page, on which their clouds are thicker.
+      M.seaSmoke(scene,light,1,true);code+=metal('cloud',last().material,corner,puff)
       M.seaArrows(scene,light,1);code+=metal('arrow',last().material,[['float','aTail']],[['float4','aFrom'],['float4','aGo']])
       const corners=[[f3,'position'],[f3,'normal'],['float2','uv'],[f3,'aColour'],['float','aKind']],{stand,resin}=M.standShaders
       // The skins of the early aircraft on their stands, as sheet() of src/earlyPlaneModel.js paints them: linen over ribs, corrugated metal, sheets of metal, and letters without a ground.
@@ -392,6 +394,21 @@ export async function packSea(out,battles,shaders,models={},measured={}){
         views:sea.views.map(([p,...rest])=>typeof p==='string'&&!rest.length?{...at(p),name:null}:{...at(rest[0]),name:data.say(p),view:rest.slice(1)})
       }))
     }
+    // The guns of a stand, one file for each kind of ship.
+    const armed=new Map(),arms=async(spec,own)=>{
+      if(spec.model!=='battle')return
+      const steely=M.isSteel(spec.kind),kind=steely||M.isOared(spec.kind)?spec.kind:own||M.formOf({kind:spec.kind,hull:spec.hull}),r=v=>+v.toFixed(3)
+      if(!armed.has(kind)){
+        if(!steely){yard.begin();yard.add(kind,2,{x:0,y:0,z:0,q:{x:0,y:0,z:0,w:1},nation:0,trim:[0,0,0,0],fall:[0,0,0,0],top:[0,0,0,0],set:[0,0,0,0]})}
+        const guns=steely?M.steelGuns(kind):yard.guns(kind,2),name='guns-'+kind
+        armed.set(kind,guns.length?name:undefined)
+        if(guns.length)await writeFile(out+'/sea/'+name+'.json',JSON.stringify(steely?{turrets:guns.map(g=>({x:r(g.x),z:r(g.z),dir:r(g.dir),reach:r(g.reach),cal:r(g.cal),light:!!g.light,mouths:g.mouths.map(m=>m.map(r))}))}
+          :{side:guns.map(g=>({at:g.at.map(r),way:g.way.map(r),cal:r(g.cal),home:g.home.map(r)}))}))
+      }
+      return armed.get(kind)
+    }
+    if(out)for(const spec of Object.values(models))spec.arms=await arms(spec)
+    if(out)for(const [id,spec] of Object.entries(measured))spec.arms=await arms(spec,single[id].kind)
     if(out)await writeFile(out+'/sea/stands.json',JSON.stringify(Object.fromEntries([...Object.entries(models).map(([key,spec])=>[key,standOf(M,spec,flagName)]),...Object.entries(measured).map(([id,spec])=>['own-'+id,standOf(M,spec,flagName,single[id])])])))
     await writeFile(out+'/sea/kits.json',JSON.stringify({kits,hours:M.hours,flags:[sheet.width,sheet.height],noise:noise.width}))
     T.Object3D.prototype.add=add
@@ -414,7 +431,7 @@ function standOf(M,spec,flagName,single){
   const row=steel?[...at,0,...straight,0,0,0,0]:[...at,(spec.nation||0)+scale/2,...straight,
     ...oared?[.3,.8,look,0]:[.32,.85,look,0],0,0,0,0,0,0,0,oared?1:.9,...!oared?[1,1,1,0]:p.sails?[1,1,0,p.oars?.3:0]:[1,0,0,p.oars?.3:0]]
   const masts=Math.max(...p.masts.map(m=>m[1]),p.height||0),fore=!steel&&!p.oars?.2:steel?.03:.08
-  return {model:single?.file||model,steel,row,flags,length:p.length,beam:p.beam,wide:p.oars?p.beam*2.9:0,box:[-p.length*.54,-2,-p.beam*.6,p.length*(.5+fore),Math.max(masts,p.length*.12)*1.03,p.beam*.6]}
+  return {model:single?.file||model,arms:spec.arms,steel,row,flags,length:p.length,beam:p.beam,wide:p.oars?p.beam*2.9:0,box:[-p.length*.54,-2,-p.beam*.6,p.length*(.5+fore),Math.max(masts,p.length*.12)*1.03,p.beam*.6]}
 }
 // Alone, it only brings the shaders up to date before the app is compiled.
 if(process.argv[1]===fileURLToPath(import.meta.url))await packSea(null,[await loadBattle('nile')],process.argv[2])

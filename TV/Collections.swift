@@ -134,6 +134,8 @@ struct StartData: Decodable, Sendable {
     /// The ships drawn in detail.
     let details:[Journeys.Row]
     let liners:[Journeys.Row]
+    /// Models that fire.
+    let firing:[Journeys.Row]
     /// Battles by their ids.
     let seaBattles:[String]
     /// Models of the register, by their place there.
@@ -168,7 +170,7 @@ struct Section: Identifiable {
     /// The group that is open at the start.
     var first=0
 
-    @MainActor static let all:[Section]=[history,atelier,engines,cities,expeditions,moon,register,seaBattles,liners,details,zeppelins,aviation,historians]+lineages+[orders,science,civilisations,wars,raids,battles,maps,genealogy,enlightenment,art,music,weimar,inventions,research]
+    @MainActor static let all:[Section]=[history,atelier,engines,cities,expeditions,moon,register,firing,seaBattles,liners,details,zeppelins,aviation,historians]+lineages+[orders,science,civilisations,wars,raids,battles,maps,genealogy,enlightenment,art,music,weimar,inventions,research]
 
     @MainActor private static var history:Section {
         let sheets:[(String,String,String)]=[("spruner500","c. 500 CE","Spruner"),("janvier1762","1762","Janvier"),("europe1812","1812","Andriveau-Goujon"),("sduk1844","1844","SDUK"),("rand1912","1912","Rand McNally")]
@@ -251,6 +253,13 @@ struct Section: Identifiable {
                 route:.history(area:"ł"),entries:[Entry(title:["On the map","Auf der Karte"],route:.history(area:"ł"))]
                     + (StartData.shared?.linerEvents ?? []).map { Entry(title:["The loss of the "+$0.name[0],"Der Untergang der "+$0.name[1]],route:.history(area:"ł",event:$0.event)) }
                     + (StartData.shared?.liners ?? []).map { Entry(title:$0.name,years:[$0.years,$0.years],route:.ships(.init(ship:$0.id))) })
+    }
+    private static var firing:Section {
+        let models=StartData.shared?.firing ?? []
+        return Section(id:"firing",title:["Fire the guns","Feuer frei"],
+                text:["Turn a model and press Fire: a broadside rolls from bow to stern, turrets swing round, barrels run back and rockets leave their rails, with flash, smoke and thunder.","Drehen Sie ein Modell und drücken Sie auf Feuern: Eine Breitseite rollt vom Bug zum Heck, Türme schwenken, Rohre laufen zurück und Raketen verlassen ihre Schienen, mit Blitz, Rauch und Donner."],
+                route:.ships(.init(ship:models.first?.id)),entries:models.map { Entry(title:$0.name,years:[$0.years,$0.years],route:.ships(.init(ship:$0.id))) }
+                    + [Entry(title:["All cannons","Alle Kanonen"],route:.ships(.init(kind:"cannon"))),Entry(title:["All tanks","Alle Panzer"],route:.ships(.init(kind:"tank"))),Entry(title:["All ships","Alle Schiffe"],route:.ships(.init(part:"ships")))])
     }
     private static var seaBattles:Section {
         let battle=Dictionary(uniqueKeysWithValues:BattleInfo.all.map { ($0.id,$0) })
