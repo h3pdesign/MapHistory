@@ -231,7 +231,8 @@ const known=new Map(rows.map((r,i)=>[r[0]+r[9],i+1])),browse=await load('public/
 {
   const source=await readFile('src/shipRegister.js','utf8'),names=source.match(/^const periods=\[[\s\S]*?(?=^export const known)/m)
   if(!names)throw Error('Names of the ships register not found as expected')
-  const {periods,kinds,countries}=Function(names[0]+'return {periods,kinds,countries}')(),{ships,battles:sources}=await load('public/ships/details.json'),past=await load('public/ships/history.json')
+  const {periods,kinds,countries}=Function(names[0]+'return {periods,kinds,countries}')(),{ships,classes,battles:sources}=await load('public/ships/details.json'),past=await load('public/ships/history.json')
+  for(const d of Object.values(ships))Object.assign(d,classes[d.as])
   // A date such as 1805, 1805-10, 1805-10-21, or two of them with .. between, as dateText() there writes it.
   const dated=(date,de)=>date.split('..').map(part=>{
     const [y,m,d]=part.split('-')
