@@ -31,6 +31,8 @@
 .planResults:not([hidden]){display:grid;gap:6px;padding:4px 0}
 .layerFold>summary{padding:3px 0}
 .layerFold[open]{display:grid;gap:8px}
+#atlas .noResults{display:grid;gap:10px;justify-items:start}
+#atlas .noResults p{margin:0;font-size:13px;color:var(--muted)}
 #atlas .historyPanel input[type=search]{border:1px solid var(--edge);border-radius:8px;padding:0 10px;background:var(--surface)}
 .mapControls:not([hidden]){display:grid;gap:8px}
 .introduction{font-size:13px;line-height:1.5}
