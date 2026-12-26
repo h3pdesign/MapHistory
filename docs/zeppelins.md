@@ -13,7 +13,7 @@ In the history globe the region “Zeppelins and airships” (letter `ž`) shows
 3. Events go to [chronology-zeppelins.txt](../data/chronology-zeppelins.txt). Then run `python3 scripts/history.py`.
 4. `node scripts/airship-pictures.mjs` draws the pictures of the gallery. Each flight needs its tile in `public/start/flyovers` and its line in [startFlights.js](../src/startFlights.js).
 
-The course and speed of a flight are made in [flight.js](../src/zeppelins/flight.js), the ground in [ground.js](../src/zeppelins/ground.js), the cameras in [scene.js](../src/zeppelins/scene.js).
+The course and speed of a flight are made in [flight.js](../src/zeppelins/flight.js), the ground in [ground.js](../src/zeppelins/ground.js), the cameras in [scene.js](../src/zeppelins/scene.js). Heights and bearings are worked out and softened before a flight begins, with [steady.js](../src/steady.js), which the aircraft on the maps and in the sea battles use as well.
 
 ## Sources
 
