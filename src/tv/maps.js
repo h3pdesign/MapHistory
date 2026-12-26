@@ -8,6 +8,7 @@ import {areaGroups,areas,groups,maps,related} from '../maps.js'
 import {language,setLanguage} from '../i18n.js'
 import {showInventor} from '../inventorsMap.js'
 import {chooseOrder} from '../ordersMap.js'
+import {showHistorian} from '../historiansMap.js'
 import {cities,plans,yearShown} from '../plans.js'
 import {aqueducts} from '../aqueducts.js'
 import {hadriansWall} from '../hadriansWall.js'
@@ -239,6 +240,7 @@ const api={
   only:events=>say({only:events||[]}),
   showRoutes:()=>say({routes:true}),
   showRoads:()=>say({roads:true}),
+  openHistorians:start=>say({link:'#historians='+start}),
   // A campaign that plays by day and hour. The app has the clock and sends it with each view.
   playDays(next){
     sailing=next
@@ -289,6 +291,8 @@ export function pick(){
 }
 // The page of an inventor on the map of the inventors, once its panel is there.
 export function order(name,move){chooseOrder(name,move).catch(error=>console.error(error))}
+// A historian on the map of the historians.
+export function historian(key){showHistorian(key)}
 export function person(key,work){showInventor(key,work?JSON.parse(work):undefined)}
 export function show(found,current=found?.[0]){
   const before=chosen
