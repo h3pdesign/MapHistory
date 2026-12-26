@@ -7,7 +7,7 @@ struct WarGoal: Decodable, Sendable, Hashable {
     let event:Int?
     var route:Destination {
         switch kind {
-        case "navies": .navies(.init())
+        case "navies": .navies(.init(war:id ?? "2"))
         case "raids": .raids(.init(view:id ?? "cities"))
         case "battle": .battle(id ?? "")
         case "event": .history(area:id ?? "A",event:event)

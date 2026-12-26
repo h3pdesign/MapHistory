@@ -2,14 +2,14 @@
 // TV/WarsTV.swift and TV/NaviesTV.swift show them. The app draws the maps of the overview with src/tv/wars.js.
 import {copyFile,mkdir,readFile} from 'node:fs/promises'
 import {sources as warSources,themes,toll} from '../src/worldWarsData.js'
-import {between,classes,lost,names,navies,sources,wars} from '../src/naviesData.js'
+import {between,lost,names,sources,wars} from '../src/naviesData.js'
 import {startWars} from '../src/startWars.js'
 
 const load=async file=>JSON.parse(await readFile('public/'+file,'utf8'))
 /** Where an address of the website leads in the app: a kind, an id and the number of an event. Nothing for what the app lacks. */
 function goal(href,known,area='A'){
   const [name,query]=href.slice(1).split('?'),asked=new URLSearchParams(query)
-  if(name==='navies')return {kind:'navies'}
+  if(name==='navies')return {kind:'navies',id:asked.get('war')||undefined}
   if(name==='zeppelins')return null
   if(name!=='history')return {kind:'battle',id:name}
   if(asked.get('raids'))return {kind:'raids',id:asked.get('raids')}
@@ -38,35 +38,45 @@ export async function packWars({out,save,known}){
     start:startWars.map(([href,,years,...name])=>({goal:goal(href,known),years,name})).filter(s=>s.goal)
   })
   const page=await readFile('src/navies.js','utf8'),css=await readFile('src/navies.css','utf8')
-  const part=(name,end)=>Function('return '+page.match(new RegExp(`^const ${name}=(\\{[\\s\\S]*?\\})\\n(?=${end})`,'m'))[1])()
-  const kinds=part('kinds','const causes'),causes=part('causes','//'),hulls=part('hulls','const shipShape')
+  // The outlines of the ships, also those that the page builds for the age of sail.
+  const hulls=Function(page.match(/^const hulls=\{[\s\S]*?(?=^const shipShape)/m)[0]+';return hulls')()
   const codes=Function('return '+page.match(/^  const codes=(\{.*\})$/m)[1])()
   const tone=id=>css.match(new RegExp(`--${id==='-'?'none':id}:light-dark\\((#\\w{6})`))[1]
-  // The outlines have only straight lines, each with its goal in full.
-  const outline=d=>{
-    const points=[];let at=[0,0]
-    for(const [,letter,rest] of d.matchAll(/([A-Z])([^A-Z]*)/g)){
-      const n=rest.trim()?rest.trim().split(/\s+/).map(Number):[]
-      if(letter==='H')for(const x of n)points.push(at=[x,at[1]])
-      else if(letter==='V')for(const y of n)points.push(at=[at[0],y])
-      else if('ML'.includes(letter))for(let i=0;i<n.length;i+=2)points.push(at=[n[i],n[i+1]])
+  // An outline is a list of rings of points. Curves become short lines.
+  const outline=([wide,d,high=19])=>{
+    const rings=[],round=n=>+n.toFixed(2);let at=[0,0],ring
+    const go=to=>ring.push((at=to).map(round))
+    for(const [,letter,rest] of d.matchAll(/([A-Za-z])([^A-Za-z]*)/g)){
+      const n=(rest.match(/-?\d*\.?\d+/g)||[]).map(Number)
+      if(letter==='M'){rings.push(ring=[]);go([n[0],n[1]]);for(let i=2;i<n.length;i+=2)go([n[i],n[i+1]])}
+      else if(letter==='L')for(let i=0;i<n.length;i+=2)go([n[i],n[i+1]])
+      else if(letter==='H')for(const x of n)go([x,at[1]])
+      else if(letter==='V')for(const y of n)go([at[0],y])
+      else if(letter==='h')for(const x of n)go([at[0]+x,at[1]])
+      else if(letter==='v')for(const y of n)go([at[0],at[1]+y])
+      else if(letter==='Q'){const from=at,[a,b,x,y]=n;for(const t of [.25,.5,.75,1])go([(1-t)**2*from[0]+2*t*(1-t)*a+t*t*x,(1-t)**2*from[1]+2*t*(1-t)*b+t*t*y])}
       else if(letter!=='Z')throw Error('Unknown outline of a ship: '+letter)
     }
-    return points
+    return {wide,high,rings}
   }
   const cite=ids=>ids.map(id=>sources[id][0]).join(' · ')
-  await save('worldwars/navies',{
-    navies:[...navies,'ot','-'].map(id=>({id,tone:tone(id),codes:Array.isArray(codes[id][0])?codes[id]:[codes[id],codes[id]],names:Array.isArray(names[id][0])?names[id]:[names[id],names[id]]})),
-    kinds:Object.entries(kinds).map(([id,name])=>({id,name,wide:hulls[id][0],points:outline(hulls[id][1])})),
-    causes:Object.entries(causes).map(([id,name])=>({id,name})),classes:classes.map((c,i)=>{const [wide,d]=hulls['bcrdu'[i]];return {name:c[1],wide,points:outline(d)}}),
-    wars:wars.map((w,i)=>({years:w.years,name:w.name,fleetNote:w.fleetNote,
+  const order=wars.map((w,i)=>i).sort((a,b)=>wars[a].years.localeCompare(wars[b].years))
+  await save('worldwars/navies',{wars:order.map(i=>{
+    // Under sail most ships were taken and not sunk. The two World Wars have the places 0 and 1.
+    const w=wars[i],sail=i>1,others=lost[i].some(s=>s.navy==='ot'||s.by==='ot')?['ot']:[],hull=kind=>outline(hulls[sail?kind+'Sail':kind]),second=i===1?1:0
+    const pick=list=>Array.isArray(list[0])?list[second]:list
+    // The rows of the table add up to the ships of the list.
+    if([...w.navies,...others].flatMap(a=>[...w.navies,...others,'-'].map(b=>between(i,a,b).length)).reduce((a,b)=>a+b)!==lost[i].length)throw Error('A ship of the navies is missing')
+    return {id:w.id,sail,map:w.map,years:w.years,name:w.name,text:w.hero,
+      navies:[...w.navies,...others,'-'].map(id=>({id,tone:tone(id),code:id==='-'&&sail?['Sea','See']:pick(codes[id]),name:id==='-'&&sail?['Storm, wreck or fire','Sturm, Strandung, Feuer']:pick(names[id])})),
+      kinds:Object.entries(w.kinds).map(([id,name])=>({id,name,...hull(id)})),causes:Object.entries(w.causes).map(([id,name])=>({id,name})),
+      classes:w.classes.map(([,name,,shape])=>({name,...hull(shape)})),groups:w.groups.map(([kinds,one,many])=>({kinds,name:[one,many]})),
+      fleetNote:w.fleetNote,counts:w.counts,source:cite(w.from),unknown:w.unknown,
       fleets:w.fleets.map(f=>({navy:f.navy,strength:f.strength,lost:f.lost,source:cite(f.from)})),
       ships:lost[i],
-      battles:w.battles.map(([date,name,winner,losers,text,target])=>({date,name,winner,losers:losers.split(' '),text,goal:target?goal('#'+target,known):undefined})),
-      more:w.more.map(([navy,name,ships,tons,text,source])=>({navy:navy||'-',name,ships,tons,text,source:cite([source])})),
+      battles:w.battles.map(([date,name,winner,losers,text,target,other])=>({date,name,winner,losers:losers.split(' '),text,goal:target?goal('#'+target,known):undefined,other:other||undefined})),
+      more:w.more.map(([navy,name,ships,tons,text,source])=>({navy:navy||'-',name,ships,tons:tons||undefined,text,source:cite([source])})),
       uboats:w.uboats?.map(([navy,count])=>({navy,count})),
-      dead:w.dead.map(([navy,count,missing,part,text,from])=>({navy,count,missing,part,text,source:cite(from)}))}))
-  })
-  // The rows of the table add up to the ships of the list.
-  for(const i of [0,1])if([...navies,'ot'].flatMap(a=>[...navies,'ot','-'].map(b=>between(i,a,b).length)).reduce((a,b)=>a+b)!==lost[i].length)throw Error('A ship of the navies is missing')
+      dead:w.dead.map(([navy,count,missing,part,text,from,label])=>({navy,count,missing,part,text,source:cite(from),label}))}
+  })})
 }

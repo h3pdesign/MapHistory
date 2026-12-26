@@ -59,7 +59,7 @@ enum Destination: Hashable {
         if link.hasPrefix("#history?area="),let area=link.dropFirst(14).split(separator:"&").first {self = .history(area:String(area).removingPercentEncoding ?? String(area));return}
         let second=link.hasSuffix("war=2")
         if link.hasPrefix("#worldwars") {self = .wars(.init(view:second ? "2":"1"));return}
-        if link.hasPrefix("#navies") {self = .navies(.init(war:link.hasSuffix("war=1") ? 0:1));return}
+        if link.hasPrefix("#navies") {self = .navies(.init(war:link.components(separatedBy:"war=").dropFirst().first ?? "2"));return}
         return nil
     }
 
@@ -342,7 +342,7 @@ struct CollectionHome: View {
         if parts.first=="lineage" {return [.lineage(.init(file:parts.count>1 ? String(parts[1]):"rome",view:parts.count>2 ? String(parts[2]):"cards",person:UserDefaults.standard.string(forKey:"person")))]}
         if parts.first=="raids" {return [.raids(.init(view:parts.count>1 ? String(parts[1]):"cities",city:UserDefaults.standard.string(forKey:"city"),plane:UserDefaults.standard.string(forKey:"plane")))]}
         if parts.first=="worldwars" {return [.wars(.init(view:parts.count>1 ? String(parts[1]):"1"))]}
-        if parts.first=="navies" {return [.navies(.init(war:parts.count>2 ? Int(parts[2]) ?? 1:1,view:parts.count>1 ? String(parts[1]):"fleets"))]}
+        if parts.first=="navies" {return [.navies(.init(war:parts.count>2 ? String(parts[2]):"2",view:parts.count>1 ? String(parts[1]):"fleets"))]}
         if parts.first=="historians" {
             let word=parts.count>1 ? String(parts[1]):"cards"
             return [.historians(HistoriansStart(link:"#historians="+word) ?? .init())]
