@@ -1,4 +1,4 @@
-import {relatedTo} from './related.js'
+import {closestTheme,relatedTo} from './related.js'
 
 // Every file in src/maps describes one drawn map. Its drawing code and data load when it is chosen.
 //   id        also names the preview public/<id>.webp
@@ -73,6 +73,8 @@ export const covering=id=>{
   return ([year,,,,,lon,lat])=>!!box&&!!span&&year>=span[0]&&year<=span[1]&&lon>=box[0]&&lat>=box[1]&&lon<=box[2]&&lat<=box[3]
 }
 const dated=entries.filter(m=>m.area)
+/** The theme that opens with an event of the database. */
+export const themeFor=row=>closestTheme(dated,row)
 export const areaGroups=[
   {name:['Overview','Überblick'],areas:[
     {id:'A',name:['All regions','Alle Regionen'],view:[20,36,2],years:[100,200]},
