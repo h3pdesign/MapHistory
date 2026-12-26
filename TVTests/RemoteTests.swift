@@ -606,7 +606,10 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(nero.hasFocus)
         snapshot("Back at the family tree")
         // Up from a page's own box to the buttons above, where the focus was lost once.
-        for _ in 0..<5 {remote.press(.up);usleep(500_000)}
+        // The test does not always hear of the focus there, though the page shows it, so it goes by the box below.
+        focus(app.buttons["tree0 augustus"],.up,in:app)
+        remote.press(.up)
+        sleep(1)
         snapshot("At the buttons above")
         remote.press(.select)
         let first=app.buttons["century 1"]
