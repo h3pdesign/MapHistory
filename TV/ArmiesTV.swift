@@ -15,7 +15,7 @@ struct ArmiesData: Decodable, Sendable {
     struct Forces:Decodable,Sendable {let army:String;let list:[Int?]}
     struct Count:Decodable,Sendable {let army:String;let count:Int}
     struct Weapon:Decodable,Sendable {let name:[String];let list:[Count]}
-    struct Model:Decodable,Sendable {let id:String;let army:String?;let name,type:[String];let weapon:Bool}
+    struct Model:Decodable,Sendable {let id:String;let army:String?;let name,type:[String];let weapon:String?}
     /// Strength and losses are one number, or the lowest and the highest where sources differ.
     struct Side:Decodable,Sendable {let army:String;let name:[String];let strength,losses:[Int]?}
     struct Battle:Decodable,Sendable {let id,date:String;let name,text:[String];let winner:Int?;let source:String?;let goal:WarGoal?;let sides:[Side]}
@@ -229,10 +229,11 @@ private struct ArmyModels: View {
     let w:ArmiesData.War
     let tr:Lang
     var body: some View {
-        let men=w.models.filter { !$0.weapon },arms=w.models.filter(\.weapon)
+        let men=w.models.filter { $0.weapon==nil }
         ArmyPage(lead:tr("Every picture opens a model that you can turn, with strength, equipment and sources.","Jedes Bild öffnet ein Modell zum Drehen, mit Stärke, Ausrüstung und Quellen.")) {
             row(tr("Soldiers","Soldaten"),men)
-            row(["napoleon","seven"].contains(w.id) ? tr("Field guns","Feldgeschütze"):tr("Tanks and guns","Panzer und Geschütze"),arms)
+            row(tr("Tanks","Panzer"),w.models.filter { $0.weapon=="tank" })
+            row(tr("Cannons","Kanonen"),w.models.filter { $0.weapon=="cannon" })
         }
     }
     @ViewBuilder private func row(_ name:String,_ list:[ArmiesData.Model])->some View {

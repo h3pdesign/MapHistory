@@ -10,7 +10,8 @@ export const landModels=[...tanks,...[...cannons].sort((a,b)=>a.y-b.y),...units]
 
 /** The facts as rows of a name and a text. t picks the language, number writes a number in it. */
 export function landFacts({facts:f},t,number){
-  const say=(v,unit='')=>v===undefined?undefined:(Array.isArray(v)?t(...v):typeof v==='number'?number(v):v.replace('.',t('.',',')))+unit
+  // In a text the unit stands after each number, but only once in a span and not after degrees.
+  const say=(v,unit='')=>v===undefined?undefined:Array.isArray(v)?t(...v).replace(/\d(?:[\d.,]*\d)?(?![\d°]|[.,]\d| to | bis )/g,n=>n+unit):(typeof v==='number'?number(v):v.replace('.',t('.',',')))+unit
   return [
     [t('Strength','Stärke'),say(f.strength)],[t('Arms','Bewaffnung'),say(f.arms||f.guns)],[t('Load','Gepäck'),say(f.load)],[t('Rate of fire','Feuergeschwindigkeit'),say(f.rate)],
     [t('Calibre','Kaliber'),say(f.mm,' mm')],[t('Barrel','Rohr'),f.barrel&&[t(`${number(f.barrel)} m long`,`${number(f.barrel)} m lang`),f.kg&&say(f.kg,' kg')].filter(Boolean).join(', ')||say(f.kg,' kg')],[t('Wheels','Räder'),f.wheel&&t(`${number(f.wheel)} m high`,`${number(f.wheel)} m hoch`)],

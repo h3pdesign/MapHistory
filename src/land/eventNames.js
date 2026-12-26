@@ -67,5 +67,14 @@ export const eventNames={
   '1917 Third Battle of Ypres (Passchendaele)':'Dritte Flandernschlacht (Passchendaele)',
   '1918 The Paris Gun shells the capital':'Das Paris-Geschütz beschießt die Hauptstadt',
   '1940 Battle of Britain':'Luftschlacht um England',
-  '1942 Guadalcanal campaign':'Schlacht um Guadalcanal'
+  '1942 Guadalcanal campaign':'Schlacht um Guadalcanal',
+  '1932 Japan attacks Shanghai':'Japan greift Shanghai an',
+  '1936 Military uprising starts the Spanish Civil War':'Beginn des Spanischen Bürgerkriegs',
+  '1937 Battle of Shanghai':'Schlacht um Shanghai',
+  '1939 Germany invades Poland':'Deutscher Überfall auf Polen',
+  '1940 Battle of Narvik':'Schlacht um Narvik',
+  '1940 Peace ends the Winter War':'Friede beendet den Winterkrieg',
+  '1943 Axis surrender in Tunisia':'Kapitulation in Tunesien',
+  '1944 Falaise pocket':'Kessel von Falaise',
+  '1944 Landing at Anzio':'Landung bei Anzio'
 }

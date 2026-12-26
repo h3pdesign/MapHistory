@@ -1346,6 +1346,30 @@ final class RemoteTests: XCTestCase {
         remote.press(.select)
         XCTAssertTrue(app.buttons["firm klm"].waitForExistence(timeout:15),"The map does not open the airlines")
     }
+    /// A pioneer leads to the aircraft, and that leads to the flight on the globe.
+    func testPioneers() {
+        let app=launch("aviation/pioneers")
+        let wrights=app.buttons["firm wrights"]
+        XCTAssertTrue(wrights.waitForExistence(timeout:30))
+        snapshot("Pioneers")
+        focus(app.buttons["firm lilienthal-otto"],.down,in:app)
+        focus(wrights,.right,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["aviationName"].waitForExistence(timeout:10))
+        focus(app.buttons["own wright"],.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["to wrights"].waitForExistence(timeout:10),"The aircraft does not name its pilots")
+        app.terminate()
+        let page=launch("aviation/pioneers/lindbergh")
+        XCTAssertTrue(page.buttons["craftTrip"].waitForExistence(timeout:30))
+        sleep(1)
+        snapshot("Lindbergh")
+        focus(page.buttons["craftTrip"],.down,in:page)
+        remote.press(.select)
+        XCTAssertTrue(page.staticTexts.matching(NSPredicate(format:"label CONTAINS 'Lindbergh'")).firstMatch.waitForExistence(timeout:30))
+        sleep(4)
+        snapshot("The flight to Paris")
+    }
     /// All models: the aircraft from their group, a model on its own page and the way back to all kinds.
     func testModels() {
         let app=launch("models")

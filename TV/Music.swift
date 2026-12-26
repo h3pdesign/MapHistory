@@ -15,6 +15,8 @@ final class Music:NSObject {
         /// For a sea battle: the piece plays only where one of these names stands among the two sides. Alone keeps music of other countries out.
         let nations:[String]?
         let alone:Bool?
+        /// On an expedition the piece plays only where the journey names one of these places.
+        let places:[String]?
         let file:String?
         let gain:Double?
         func shared(_ low:Int,_ high:Int)->Int {min(span[1],high)-max(span[0],low)}
@@ -25,6 +27,8 @@ final class Music:NSObject {
         var first:String?
         /// Who fights in a sea battle, in English.
         var sides:String?
+        /// The words of an expedition, among them its places.
+        var places:Set<String>=[]
         static let start=Scene(),stones=Scene(area:"m",from:-4000,to:-1700)
     }
     static let shared=Music()
@@ -34,7 +38,7 @@ final class Music:NSObject {
     private(set) var on=UserDefaults.standard.bool(forKey:key)
     private(set) var piece:Piece?
     @ObservationIgnored private var scene=Scene.start
-    /// The pieces heard so far, so that one sea battle after another begins with another piece.
+    /// The pieces heard so far, so that one sea battle or expedition after another begins with another piece.
     @ObservationIgnored private var heard:[String]=[]
     @ObservationIgnored private var player:AVAudioPlayer?
     @ObservationIgnored private var change:Task<Void,Never>?
@@ -54,13 +58,16 @@ final class Music:NSObject {
             let theirs=own.filter { $0.nations?.contains { sides.contains($0) }==true },alone=theirs.filter { $0.alone==true }
             own=alone.isEmpty ? theirs+own.filter { $0.nations==nil }:alone
         }else if scene.area=="n" {own.removeAll { $0.alone==true }}
+        if scene.area=="x" {
+            own=own.filter { $0.places?.contains { scene.places.contains($0) }==true }+own.filter { $0.places==nil }
+        }
         if !own.isEmpty {return own}
         let wide=best(pieces.filter { $0.general==true })
         return wide.isEmpty ? pieces.filter { $0.id=="modern" }:wide
     }
 
     private func opening(_ list:[Piece])->Piece? {
-        guard scene.sides != nil else {return list.first}
+        guard scene.sides != nil || scene.area=="x" else {return list.first}
         return list.min { (heard.lastIndex(of:$0.id) ?? -1)<(heard.lastIndex(of:$1.id) ?? -1) }
     }
 

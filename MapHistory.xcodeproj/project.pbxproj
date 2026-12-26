@@ -18,6 +18,7 @@
 		1C0F39A5E661211A3706F583 /* QuestionsTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB8DC45E3F340AE13EB12451 /* QuestionsTV.swift */; };
 		1D2C374F8D234D7A08C2B2FA /* CityGround.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00EA2F31D0EA27EFDE6FFB72 /* CityGround.swift */; };
 		1D44033E37DB9EA9B9DB559F /* MoonTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41FA5656A26F20AA3FE6E039 /* MoonTV.swift */; };
+		21DB153222259460016FE7C9 /* BattleGuns.swift in Sources */ = {isa = PBXBuildFile; fileRef = C78649C6FB1EC363B660165C /* BattleGuns.swift */; };
 		25788068445134C5888FE6CE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 44A5AA7827FF572F9AA83618 /* Assets.xcassets */; };
 		2CC6AC8AE12FCD67EE31095E /* OrdersTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 926C5DB1BE463B66AFCD41C3 /* OrdersTV.swift */; };
 		32C92CC2BB10F7BCA29A3261 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 9FDAAA8AA292E65E8C7AFD26 /* PrivacyInfo.xcprivacy */; };
@@ -222,6 +223,7 @@
 		BF00EED5434A8AAF8A0815C6 /* MapCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapCanvas.swift; sourceTree = "<group>"; };
 		C26F6171DBE62CAEF8409F5C /* Zeppelin.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Zeppelin.metal; sourceTree = "<group>"; };
 		C4415427DA2AABA1977A4237 /* EngineDrawing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EngineDrawing.swift; sourceTree = "<group>"; };
+		C78649C6FB1EC363B660165C /* BattleGuns.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BattleGuns.swift; sourceTree = "<group>"; };
 		C872EB302AB42F27F4888CCD /* SeaScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeaScene.swift; sourceTree = "<group>"; };
 		C9063E70AD7DE1BAB46C5ADC /* CityTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityTV.swift; sourceTree = "<group>"; };
 		CB858E4143C26F96BEFC0B94 /* MapHistory.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MapHistory.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -357,6 +359,7 @@
 				032374E566C6058ADDAEBDC9 /* AtlasModel.swift */,
 				8CB2B8F1F95BD1C831868D93 /* AtlasTV.swift */,
 				162CA1D4D0527D40F33A2E43 /* AviationTV.swift */,
+				C78649C6FB1EC363B660165C /* BattleGuns.swift */,
 				E8DD84B3CF5DBB7C4ABAFE18 /* BattleTV.swift */,
 				E33B79809BD099D50C614B18 /* City.metal */,
 				00EA2F31D0EA27EFDE6FFB72 /* CityGround.swift */,
@@ -859,6 +862,7 @@
 				9574F71211FBAAAAA31AB529 /* AtlasModel.swift in Sources */,
 				FCC1338724ABD5175B49B7F6 /* AtlasTV.swift in Sources */,
 				135588598E4385DC7EF7B5BA /* AviationTV.swift in Sources */,
+				21DB153222259460016FE7C9 /* BattleGuns.swift in Sources */,
 				FA1D7874157153C143BD4D1B /* BattleTV.swift in Sources */,
 				A11B66009BFC4B941EBFB03B /* City.metal in Sources */,
 				1D2C374F8D234D7A08C2B2FA /* CityGround.swift in Sources */,

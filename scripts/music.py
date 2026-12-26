@@ -405,6 +405,112 @@ def strait():
     return p
 
 
+def caravan():
+    # Lute and flute over the slow step of the camels.
+    p = Piece(84, 41)
+    lute, flute, low, drum, bells = p.part(GUITAR, 96, 48), p.part(BREATHY, 76, 78, 110), p.part(CELLO, 46, 64, 100), p.part(TOM, 66), p.part(DRUMS, 34, 86)
+    s = [62, 63, 66, 67, 69, 70, 72]
+    p.hum(low, 0, 168, [38, 45], 42, 8)
+    p.beat(drum, 8, 160, [(0, 40, 66), (1.5, 47, 36), (2, 40, 48), (3, 47, 42), (3.5, 47, 30)], 4)
+    p.beat(bells, 0, 164, [(0, 81, 34), (2, 81, 24)], 4)
+    a = '0:1 1:.5 2:.5 ~3:2 | 4:1 3:.5 2:.5 ~3:2 | 2:.5 3:.5 2:.5 1:.5 2:1 1:1 | ~0:4'
+    b = '4:1.5 5:.5 ~4:2 | 7:1 6:.5 5:.5 ~4:2 | 5:.5 4:.5 3:.5 2:.5 3:1 1:1 | ~0:4'
+    for at, t, who in ((8, a, lute), (24, a, lute), (40, b, lute), (56, a, flute), (72, b, flute), (88, a, lute), (104, b, lute), (120, b, flute), (136, a, flute)): p.line(who, at, s, t, 80)
+    for i in range(12): p.line(lute, 56 + i * 4 + (32 if i > 7 else 0), s, ['0:1 4:.5 7:.5 4:1 7:1', '0:1 3:.5 7:.5 3:1 7:1'][i % 2], 52, -12, 1.4)
+    p.line(lute, 152, s, '4:1 3:1 2:1 1:1 | 0:6', 70, 0, 2)
+    return p
+
+
+def openocean():
+    # A squeezebox and a guitar on a calm night watch.
+    p = Piece(108, 42)
+    box, guitar, bass, whistle, surf = p.part(REEDS, 62, 74, 90), p.part(GUITAR, 88, 46), p.part(BASS, 72), p.part(RECORDER, 70, 60, 110), p.part(SURF, 52, 64, 100)
+    s = [62, 64, 65, 67, 69, 71, 72]
+    p.hum(surf, 0, 228, [60], 60, 12)
+    # Three beats to the bar in the old Dorian scale. Lowest note of the chord by its step.
+    ground = [0, 0, -1, -1, 0, 0, 4, 0]
+    for i in range(72):
+        r, at = ground[i % 8], 3 + i * 3
+        p.line(bass, at, s, '%d:3' % r, 62, -24)
+        p.line(guitar, at, s, '%d:1 %d:1 %d:1' % (r, r + 2, r + 4), 54, 0, 2)
+    a = '0:2 2:1 | 4:2 5:1 | 6:2 5:1 | 3:3 | 4:2 2:1 | 0:1 1:1 2:1 | 1:3 | 0:3'
+    b = '7:2 6:1 | 4:2 2:1 | 3:2 5:1 | 6:3 | 7:1 6:1 4:1 | 2:2 4:1 | 1:2 -1:1 | 0:3'
+    for at, t, who in ((27, a, box), (51, a, whistle), (75, b, whistle), (99, a, box), (123, b, box), (147, a, whistle), (171, b, whistle), (195, a, box)): p.line(who, at, s, t, 74, 12 if who == whistle else 0)
+    return p
+
+
+def sledges():
+    # Runners on the snow, a low sun and the way back.
+    p = Piece(96, 43)
+    strings, harp, glow, horn, bells, wind = p.part(STRINGS, 66, 64, 120), p.part(HARP, 84, 44, 110), p.part(GLOW, 42, 84, 120), p.part(HORN, 60, 74, 120), p.part(DRUMS, 34, 88), p.part(PAD, 32, 64, 110)
+    s = [57, 59, 60, 62, 64, 65, 67]
+    p.beat(bells, 8, 196, [(0, 70, 34), (1, 70, 20), (2, 70, 28), (3, 70, 20)], 4)
+    # Chords of A minor, F, C and G, the fifth of each doubled in the wind.
+    ground = [(45, 60, 64), (41, 57, 60), (48, 55, 64), (43, 59, 62)]
+    for i in range(25):
+        low, mid, high = ground[i % 4]
+        at = i * 8
+        for q in (low, mid, high): p.note(strings, at, 8.1, q, 52)
+        p.note(wind, at, 8.1, low + 12, 40)
+        for j, q in enumerate((low + 12, mid, high, mid + 12, high, mid, high, mid)): p.note(harp, at + j, 2, q, 50 if j else 60)
+    a = '7:3 9:1 11:4 | 10:3 9:1 7:4 | 9:3 8:1 9:4 | 8:3 6:1 8:4'
+    b = '11:2 12:2 11:4 | 9:2 10:2 7:4 | 11:3 9:1 8:1 9:3 | 8:4 6:4'
+    for at, t, who, up in ((32, a, glow, 0), (64, a, horn, -12), (96, b, horn, -12), (128, a, glow, 0), (160, b, horn, -12)): p.line(who, at, s, t, 66, up, 1)
+    p.note(strings, 200, 8, 45, 48); p.note(strings, 200, 8, 57, 48); p.note(glow, 200, 8, 69, 50)
+    return p
+
+
+def longship():
+    # Lyre and bone flute over the oars, the coast out of sight.
+    p = Piece(88, 44)
+    lyre, flute, low, oars, surf = p.part(HARP, 94, 46), p.part(RECORDER, 72, 76, 110), p.part(FIDDLE, 34, 64, 100), p.part(TAIKO, 86), p.part(SURF, 54, 64, 100)
+    s = [57, 59, 60, 62, 64, 67]
+    p.hum(surf, 0, 172, [60], 62, 12); p.hum(low, 16, 164, [45, 52], 40, 8)
+    p.beat(oars, 8, 164, [(0, 36, 80), (2, 41, 44)], 4)
+    for i in range(38): p.line(lyre, 12 + i * 4, s, ['0:1 4:1 6:1 4:1', '0:1 3:1 6:1 3:1', '-1:1 3:1 5:1 3:1', '0:1 2:1 4:1 6:1'][i % 4], 52, -12, 2)
+    a = '4:2 3:1 2:1 | 3:2 2:1 0:1 | 1:2 3:1 1:1 | 0:4'
+    b = '6:2 7:1 6:1 | 5:2 4:1 3:1 | 3:1 4:1 5:1 3:1 | 4:4'
+    for at, t, who in ((28, a, lyre), (44, a, flute), (60, b, flute), (76, a, lyre), (92, b, lyre), (108, b, flute), (124, a, flute), (140, a, lyre)): p.line(who, at, s, t, 80, 12 if who == flute else 0, 1.5 if who == lyre else .97)
+    p.line(lyre, 164, s, '4:1 2:1 0:6', 66, 0, 2)
+    return p
+
+
+def coasting():
+    # From cape to cape in sight of land, for the first voyages and caravans.
+    p = Piece(80, 45)
+    lyre, bass, pipe, drum, surf = p.part(HARP, 94, 48), p.part(HARP, 74, 76), p.part(OBOE, 52, 72, 110), p.part(TOM, 62), p.part(SURF, 44, 64, 100)
+    s = [64, 65, 67, 69, 71, 72, 74]
+    p.hum(surf, 0, 156, [60], 60, 12)
+    p.beat(drum, 24, 150, [(0, 43, 58), (1, 50, 32), (1.5, 50, 38), (2, 43, 44)], 3)
+    for i in range(49): p.line(bass, 3 + i * 3, s, ['0:1 4:1 7:1', '0:1 3:1 5:1', '1:1 3:1 5:1', '0:1 4:1 7:1'][i % 4], 56, -12, 2)
+    a = '4:2 5:1 | 3:2 2:1 | 3:1 2:1 1:1 | 0:3'
+    b = '7:2 6:1 | 5:1 6:1 5:1 | 3:1 2:1 1:1 | 0:3'
+    for at, t, who in ((15, a, lyre), (27, b, lyre), (39, a, pipe), (51, b, pipe), (63, a, lyre), (75, b, pipe), (87, a, pipe), (99, a, lyre), (111, b, lyre), (123, b, pipe), (135, a, lyre)): p.line(who, at, s, t, 78, 0, 1.5 if who == lyre else .97)
+    p.line(lyre, 150, s, '4:1 2:1 0:4', 66, 0, 2)
+    return p
+
+
+def horizon():
+    # Alone at sea, on a summit or on the way round the world in the present day.
+    p = Piece(92, 46)
+    piano, strings, glow, bass, tick = p.part(PIANO, 88, 54, 100), p.part(STRINGS, 54, 70, 120), p.part(GLOW, 40, 84, 120), p.part(BASS, 70), p.part(DRUMS, 28, 78)
+    s = [62, 64, 66, 67, 69, 71, 73]
+    # B minor, G, D and A.
+    ground = [(47, 62, 66, 71), (43, 62, 67, 71), (50, 62, 66, 69), (45, 61, 64, 69)]
+    for i in range(24):
+        low, *up = ground[i % 4]
+        at = i * 8
+        p.note(bass, at, 7.6, low - (12 if low > 47 else 0), 62)
+        for q in up: p.note(strings, at, 8.1, q, 46)
+        for j in range(16): p.note(piano, at + j / 2, 1.2, up[(0, 1, 2, 1)[j % 4]], 48 if j % 8 else 58)
+    p.beat(tick, 32, 176, [(1, 42, 30), (3, 42, 34), (3.5, 42, 22)], 4)
+    a = '9:3 8:1 5:4 | 7:3 5:1 3:4 | 4:3 7:1 9:4 | 8:4 4:4'
+    b = '12:3 11:1 9:4 | 10:3 9:1 5:4 | 11:3 9:1 7:4 | 8:2 9:2 4:4'
+    for at, t, who in ((32, a, piano), (64, b, piano), (96, a, glow), (128, b, piano)): p.line(who, at, s, t, 72, 0, 1.1)
+    for q in (35, 47, 62, 66, 71): p.note(strings if q > 50 else bass, 192, 7, q, 46)
+    return p
+
+
 # ---- Old notes ----
 
 def greece():
@@ -449,18 +555,24 @@ def medieval():
     return p
 
 
-def played(source, bpm, programs, seconds=LONGEST, up=0, drum=None, loud=76, volume=84, echo=70, hold=.96):
-    """A score with one instrument for each part."""
+def played(source, bpm, programs, seconds=LONGEST, up=0, drum=None, loud=76, volume=84, echo=70, hold=.96, plain=False):
+    """A score with one instrument for each part. Plain leaves out the repeats, where the parts would drift apart."""
     import music21
     score = music21.converter.parse(source, format='abc') if source.startswith('X:') else music21.corpus.parse(source)
     if isinstance(score, music21.stream.Opus):
         whole = music21.stream.Score()
         for one in score.scores: whole.insert(0, one.parts[0])
         score = whole
+    if plain:
+        score = score.toSoundingPitch()
+        # A bar with a wrong length in one part must not shift the rest of that part.
+        for bar in zip(*(list(part.getElementsByClass('Measure')) for part in score.parts)):
+            start = sorted(float(m.offset) for m in bar)[len(bar) // 2]
+            for part, m in zip(score.parts, bar): part.setElementOffset(m, start)
     p = Piece(bpm, 20)
     end = 0
     for i, part in enumerate(score.parts):
-        try: part = part.expandRepeats()
+        try: part = part if plain else part.expandRepeats()
         except Exception: pass
         program = programs[i % len(programs)]
         channel = p.part(program, volume, 44 + 40 * i // max(1, len(score.parts) - 1), echo)
@@ -545,6 +657,41 @@ K:G
 ''' * 2
 
 
+GIRL = '''X:1
+T:The Girl I Left Behind Me
+M:2/4
+L:1/16
+K:G
+''' + '''e2|d2B2cBAG|A2G2E3D|G2G2GABc|d4B2e2|d2B2cBAG|A2G2E3G|F2A2D2EF|G2z2G2|
+''' * 2 + '''G2|B2d2e2f2|gfedcBAG|B2d2e2f2|g4f2g2|e2d2cBAG|A2G2E3G|F2A2D2EF|G2z2G2|
+''' * 2
+CALIFORNIA = '''X:1
+T:Off to California
+M:2/4
+L:1/16
+K:G
+''' + '''(3DEF|G>FG>BA>GE>D|G>Bd>ge2(3def|g>fg>de>dB>G|A>BA>GE2(3DEF|G>FG>BA>GE>D|G>Bd>ge2(3def|g>fg>de>dB>G|A>BA>FG2|
+''' * 2 + '''(3def|g>fe>gf>ed>f|e>de>fe>dB>d|g>fg>de>dB>G|A>BA>GE2D2|(3GAGB>GA>GE>D|G>Bd>ge2(3def|g>fg>de>dB>G|A>BA>FG2|
+''' * 2
+RAMBLING = '''X:1
+T:The Rambling Sailor
+M:C|
+L:1/8
+K:D
+Ac|dB(3BBBcBcA|dcdAFDFA|(3dddBdcBAF|AGFDEFAc|dcBdcBcA|dcdAGFEF|(3DDDFEDFAF|GABcdcBc|
+dcdefefg|a2abagfe|dcdefegf|efedcABc|d2defefg|a2abagfe|dB(3BBBcBcA|dAFDGABc|
+defedcdA|BdAFGABc|(3dddfedefg|agabagfe|defedcdA|BdAFGFEF|(3DDDFEDFAF|GABcd2|
+'''
+SHIPS = '''X:1
+T:The Ships Are Sailing
+M:C|
+L:1/8
+K:Edor
+BA|BeedBcdB|A2FDADFD|E^DEFGFGA|Beefgfed|BeedBcdB|A2FDADFD|E^DEFGFGA|Bee^de2|
+ef|gfgabgeg|fefgafdf|gfgabgeg|afdfe2ef|gfgabgeg|fefgafdf|ggbgffaf|egfagfed|
+'''
+
+
 def corpus(file, number):
     """One tune out of a collection in the corpus, as text."""
     import music21
@@ -564,6 +711,15 @@ def chords(text, start, step, bass=BASS, high=STRINGS, every=0, loud=54):
             tones = [48 + (root + n) % 12 + (12 if (root + n) % 12 < 4 else 0) for n in (0, third, 7)]
             for b in ([every / 2 + every * n for n in range(int(step / every))] if every else [0]):
                 for q in tones: p.note(up, at + b, every * .4 if every else step * .97, q, loud)
+    return add
+
+
+def drone(*pitches, beat=4, start=1):
+    # Pipes that hold one note and a soft drum, for tunes that need no chords.
+    def add(p, end):
+        pipes, drum = p.part(REEDS, 46, 84, 80), p.part(TOM, 58, 50)
+        p.hum(pipes, 0, end, pitches, 46, 8)
+        p.beat(drum, start, end, [(0, 43, 60), (beat * .375, 48, 32), (beat / 2, 43, 46), (beat * .75, 48, 36)], beat)
     return add
 
 
@@ -637,6 +793,18 @@ SCORES = {
     'drunkensailor': lambda: played(again(SAILOR, 2), 112, [VIOLIN], drum=chords('G G D D G G D G ' * 2 + 'G D C G C G D G ' * 2 + 'C C G G C D G D ' * 2, .5, 2, BASS, REEDS, 1), echo=60),
     'kongchristian': lambda: played(again(KONG_CHRISTIAN, 2), 88, [HORN], drum=anthem, echo=100, hold=.98),
     'sweden': lambda: played(corpus('airdsAirs/book3.abc', '0434'), 152, [FLUTE], drum=chords('D D G G D D A A D D G D A A D D ' * 4 + 'D A D A D A A A D A D A D D A D ' * 2 + 'D D G G D D A A D D G D A A D D ' * 8, 0, 2, CELLO, HARPSICHORD, 2, 50), echo=80),
+    'cavalcando': lambda: played('trecento/PMFC_06_Piero_2-Chavalcando', 88, [RECORDER, VIOLA], echo=100),
+    'lusitano': lambda: played('lusitano/allor_che_ignuda', 92, [CHOIR, VIOLA, CELLO], echo=110, hold=1, plain=True),
+    'monteverdi': lambda: played('monteverdi/madrigal.4.6', 112, [VIOLIN, VIOLIN, VIOLA, VIOLA, CELLO], echo=110, hold=1, plain=True),
+    'haydn': lambda: played('haydn/opus74no1/movement3', 150, [VIOLIN, VIOLIN, VIOLA, CELLO], echo=80, plain=True),
+    'weber': lambda: played('weber/concertino_clarinet', 76, [71, PIANO, PIANO], echo=80, plain=True),
+    'aloha': lambda: played('liliuokalani/aloha_oe', 76, [CHOIR, CHOIR, CHOIR, CHOIR, FLUTE, GUITAR, GUITAR], echo=100, plain=True),
+    'behindme': lambda: played(again(GIRL, 2), 104, [PICCOLO], up=-12, drum=both(fifes, chords('G C G G G C D G ' * 2 + 'G G G G C C D G ' * 2, .5, 2, BASS, GUITAR, 1)), echo=60),
+    'offtocalifornia': lambda: played(again(CALIFORNIA, 2), 80, [FIDDLE], drum=chords('G G G D G G G D G G G D G G G D Em Em G D G G G D Em Em G D G G G D ', .5, 2, BASS, REEDS, 1), echo=60),
+    'ramblingsailor': lambda: played(again(RAMBLING, 2), 176, [WHISTLE], drum=drone(38, 45, 50), echo=70),
+    'shipsaresailing': lambda: played(again(SHIPS, 4), 184, [FIDDLE], drum=drone(40, 47, 52), echo=60),
+    'spanishmarch': lambda: played(again(corpus('airdsAirs/book1.abc', '0186'), 2), 88, [OBOE], drum=drone(38, 45, 50, beat=2, start=0), echo=80),
+    'russianmarch': lambda: played(again(corpus('airdsAirs/book4.abc', '0689'), 2), 126, [HORN], drum=both(fifes, chords('D A D D D G A A G D A A D A D D ' * 2 + 'A A A A G D A A D D A A D A D D ', 1, 2, TUBA, BRASS)), echo=90),
     'bolivar': lambda: played(again(SPANISH, 3), 100, [GUITAR], up=-12, drum=strum, echo=70),
 }
 
@@ -696,7 +864,8 @@ RECORDINGS = {name: (place.format(id), start, end, place is DISC) for name, plac
 )}
 NEW = dict(stone=stone, mesopotamia=mesopotamia, egypt=egypt, rome=rome, china=china, india=india, caliphates=caliphates, ottoman=ottoman, byzantium=byzantium,
            crusades=crusades, vikings=vikings, mongols=mongols, africa=africa, andes=andes, mesoamerica=mesoamerica, polar=polar, modern=modern, greece=greece, medieval=medieval,
-           triremes=triremes, galleys=galleys, turtleships=turtleships, strait=strait)
+           triremes=triremes, galleys=galleys, turtleships=turtleships, strait=strait,
+           caravan=caravan, openocean=openocean, sledges=sledges, longship=longship, coasting=coasting, horizon=horizon)
 
 
 def download(address, file):

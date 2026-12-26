@@ -1,11 +1,20 @@
 import {tankKit} from './tankKit.js'
+import {fit} from './tankFit.js'
 
 // The tanks, each after its own length, width, height, gun, turret and wheels. Small fittings are simplified, no unit marks are shown.
-const row=(from,to,n)=>Array.from({length:n},(_,i)=>from+(to-from)*i/(n-1)),mirror=[-1,1]
-const olive='#5a5f3a',american='#59603c',british='#6a6a3f',sand='#b59a63',german=['#b39a5e','#5f6b42','#6e4b34'],grey='#5a6064',soviet='#4c5a35',japanese=['#7b6c3d','#5a5f36','#6e4f32']
+export const row=(from,to,n)=>Array.from({length:n},(_,i)=>from+(to-from)*i/(n-1)),mirror=[-1,1]
+export const american='#59603c',british='#6a6a3f',sand='#b59a63',german=['#b39a5e','#5f6b42','#6e4b34'],grey='#5a6064',soviet='#4c5a35',japanese=['#7b6c3d','#5a5f36','#6e4f32']
+
+/** Wheels and tracks that several tanks share. */
+export const gear={
+  panther:{z:1.3,wide:.66,ends:[[2.85,.88,.36],[-2.9,.75,.32]],road:row(-2.1,2.0,8),r:.43,y:.5,overlap:true,link:.15,style:'bolts'},
+  t34:{z:1.22,wide:.5,ends:[[-2.6,.72,.34],[2.62,.76,.26]],road:row(-1.9,1.95,5),r:.415,y:.48,style:'holes',link:.17},
+  sherman:{z:1.13,wide:.42,ends:[[2.4,.85,.34],[-2.4,.65,.3]],road:[-1.75,-1.3,-.25,.2,1.2,1.65],r:.25,y:.31,rollers:[-1.5,0,1.45],rollerY:1.0,rollerR:.11,link:.14,style:'spoke'},
+  m13:{z:.96,wide:.27,ends:[[2.1,.78,.34],[-2.1,.6,.28]],road:row(-1.45,1.35,8),r:.18,y:.25,rollers:[-1.1,0,1.1],rollerY:.93,rollerR:.09,link:.11,style:'steel'}
+}
 
 /** The rhomboid of the British heavy tanks, with the track all around the hull. */
-function rhomboid(k,{male,tail}){
+export function rhomboid(k,{male,tail,cab}){
   const {body,track,box,bar,gun,mg,slit,rivets,wheel,P,iron,lamp,tower,at,exhaust}=k
   const line=[[-3.9,.62],[-3.55,.18],[-2.6,.03],[1.7,.03],[2.6,.2],[3.75,1.35],[4.0,1.75],[3.9,2.1],[3.5,2.25],[1.9,2.27],[-1.2,2.1],[-3.4,1.35],[-3.95,.95]],inner=line.map(([x,y])=>[x*.985,1.13+(y-1.13)*.95])
   for(const s of mirror){body(inner,.3,P,s*1.3);for(let i=0;i<13;i++){const x=-3.2+i*.5;rivets([x,.35,s*1.605],[x,x>2.6?1.5:x<-2.6?1.0:1.9,s*1.605],5)}}
@@ -16,13 +25,26 @@ function rhomboid(k,{male,tail}){
   for(const s of mirror){
     if(male){tower([[1.35,.02],[1.1,.55],[-.3,.62],[-1.0,.02]],.72,1.62,P,{top:1,z:s*1.6});at([1.0,1.2,s*1.92],[0,-s*.12,0],()=>{k.turned([[-.3,.32],[.05,.32],[.12,.24],[.12,0]],P);gun([.05,0,0],1.35,.055,{look:iron,tilt:0})});mg([-.55,1.3,s*2.1],.6,0,-s*1.3)}
   }
+  // The unditching beam on its rails, and the second cab of the Mark V
+  if(!tail){for(const s of mirror){bar([-3.5,2.0,s*.85],[-1.3,2.62,s*.85],.03,iron);bar([-1.3,2.62,s*.85],[2.9,2.62,s*.85],.03,iron);for(const x of [-1.3,0,1.3,2.8])bar([x,2.1,s*.85],[x,2.62,s*.85],.025,iron)}box([-2.2,2.5,0],[.32,.2,3.1],k.wood,[0,0,.28]);for(const s of mirror){box([-2.2,2.5,s*1.2],[.36,.24,.06],iron,[0,0,.28]);box([-2.2,2.5,s*.6],[.36,.24,.06],iron,[0,0,.28])}}
+  if(cab){body([[-1.75,1.9],[-.75,1.9],[-.85,2.42],[-1.65,2.42]],.62);for(const s of mirror){slit(-.8,2.2,s*.3,.3);slit(-1.71,2.2,s*.3,.3)}}
   if(tail)for(const s of mirror){wheel(-5.2,.68,s*.62,.68,.09,'spoke');bar([-5.2,.68,s*.72],[-3.4,.75,s*.3],.05,iron);bar([-5.2,.68,-.72],[-5.2,.68,.72],.05,iron)}
 }
-const heavySoviet=(k,{turret,hull=[[-3.3,1.0],[-3.05,.5],[2.7,.45],[3.2,.85],[2.95,1.12],[2.35,1.3],[2.0,1.82],[-2.6,1.82],[-3.2,1.4]]})=>{
+export const heavySoviet=(k,{turret,hull=[[-3.3,1.0],[-3.05,.5],[2.7,.45],[3.2,.85],[2.95,1.12],[2.35,1.3],[2.0,1.82],[-2.6,1.82],[-3.2,1.4]]})=>{
   k.running({z:1.31,wide:.62,ends:[[-2.95,.78,.36],[2.95,.8,.33]],road:row(-2.25,2.25,6),r:.3,y:.37,style:'steel',rollers:[-1.6,0,1.6],rollerY:1.06,thick:.05})
   k.body(hull,1.0);k.fender(-3.2,3.15,1.22,1.32,.66);for(const s of mirror){k.box([.9,1.33,s*1.4],[1.0,.2,.4],k.P);k.box([-1.4,1.33,s*1.4],[.9,.2,.4],k.P)}
   turret()
   k.grille(-2.5,-1.7,1.84,-.7,.7,6);k.lamp(2.5,1.45,-.55);k.mg([2.35,1.5,.5],.35)
+}
+
+/** The Sherman, or the Firefly with the long British gun. */
+export function sherman(k,firefly=false){
+  const {body,box,P,running,cast,round}=k
+  running(gear.sherman)
+  body([[-2.85,1.3],[-2.6,.55],[2.1,.45],[2.72,.7],[2.8,1.0],[2.35,1.25],[1.45,1.78],[-1.0,1.85],[-2.85,1.62]],[[.5,.92],[1.09,.92],[1.11,1.31],[1.85,1.31]])
+  cast(round(-.05,1.0,1.2,.98,14,2.4),[[1.84,.86],[2.0,1],[2.3,.96],[2.52,.8],[2.58,.55]]);box([.98,2.18,0],[.3,.5,1.0],P);if(firefly){k.gun([1.1,2.18,0],3.95,.06,{brake:true,collar:.1});box([-1.4,2.2,0],[.55,.42,.95],P)}else k.gun([1.1,2.18,0],1.75,.056,{collar:.14});k.cupola(-.3,2.54,.38,.32,.1);k.hatch(-.15,2.55,-.4,.24)
+  k.bar([-.6,2.55,.0],[-.6,2.9,.0],.02,k.iron);k.mg([-.95,2.92,0],1.3);if(firefly)box([1.88,1.52,.55],[.12,.3,.36],P,[0,0,.9]);else{k.ball([1.85,1.55,.55],.13,P);k.mg([1.95,1.55,.55],.3)}
+  for(const s of mirror){k.star([-.35,1.45,s*1.32],.23,'#e6e2d6');for(const x of [-1.52,-.03,1.42])box([x,.62,s*.98],[.22,.55,.2],P);k.lamp(2.2,1.45,s*.95,.08)}k.star([-1.75,1.82,0],.32,'#e6e2d6',[Math.PI/2-.0,0,.12]);k.tools(-1.6,1.76,.95);k.hatch(1.25,1.83,-.5,.24)
 }
 
 export const tanks={
@@ -95,7 +117,7 @@ export const tanks={
   }},
   panther:{paint:german,draw(k){
     const {body,box,P,running,tower}=k
-    running({z:1.3,wide:.66,ends:[[2.85,.88,.36],[-2.9,.75,.32]],road:row(-2.1,2.0,8),r:.43,y:.5,overlap:true,link:.15,style:'bolts'})
+    running(gear.panther)
     body([[-3.3,1.75],[-3.0,.55],[2.6,.55],[3.35,1.05],[2.05,1.95],[-3.25,1.95]],[[.5,.92],[1.17,.95],[1.19,1.62],[1.95,1.2]])
     tower([[1.0,.72],[.6,1.0],[-1.35,.92],[-1.35,.01]],1.95,2.7,P,{top:.8,shift:-.04});k.at([1.08,2.3,0],[Math.PI/2,0,0],()=>k.turned([[-.78,.3],[-.75,.34],[.75,.34],[.78,.3]],P,{turn:[0,Math.PI/2,Math.PI/2]}));k.at([1.05,2.3,0],[0,Math.PI/2,0],()=>k.turned([[-.75,0],[-.75,.31],[.75,.31],[.75,0]],P));k.gun([1.3,2.3,0],3.85,.062,{brake:true,collar:.14})
     k.cupola(-.6,2.68,.35,.32,.24);k.hatch(-.2,2.7,-.45,.2);k.ball([2.6,1.55,.55],.17,P);k.mg([2.7,1.6,.55],.35);k.grille(-2.9,-1.7,1.97,-.85,-.3,7);k.grille(-2.9,-1.7,1.97,.3,.85,7);k.hatch(-2.3,1.97,0,.3)
@@ -117,7 +139,7 @@ export const tanks={
   }},
   t34:{paint:[soviet,'#465231'],draw(k){
     const {body,box,P,running,tower,star}=k
-    running({z:1.22,wide:.5,ends:[[-2.6,.72,.34],[2.62,.76,.26]],road:row(-1.9,1.95,5),r:.415,y:.48,style:'holes',link:.17})
+    running(gear.t34)
     body([[-3.0,1.25],[-2.75,.45],[2.45,.42],[3.0,1.0],[1.75,1.62],[-1.6,1.62],[-2.95,1.32]],[[.4,.95],[1.0,.98],[1.02,1.42],[1.62,.98]]);k.fender(-3.0,3.0,1.06,1.22,.54)
     tower([[.95,.32],[.45,.78],[-.45,.82],[-1.2,.5]],1.62,2.25,P,{top:.8,shift:-.04});box([.92,1.93,0],[.4,.36,.36],P);k.gun([1.1,1.93,0],2.35,.055,{collar:.12});k.hatch(-.25,2.26,0,.42,.05)
     k.ball([2.25,1.35,.45],.14,P);k.mg([2.35,1.38,.45],.3);box([2.15,1.42,-.4],[.05,.5,.6],P,[0,0,-.42]);for(const s of mirror){star([-.15,1.93,s*.75],.17,'#b3282d',[-s*.24,0,0]);k.bar([-2.3,1.32,s*1.32],[-.9,1.32,s*1.32],.14,P,.14,16);k.exhaust(-2.95,1.15,s*.45,.28,.09)}k.lamp(2.2,1.62,-.85,.08);k.grille(-2.5,-1.7,1.56,-.5,.5,6)
@@ -150,14 +172,7 @@ export const tanks={
     cast(round(-.1,.7,.8,.68,12,2.4),[[2.13,.95],[2.3,1],[2.55,.94],[2.68,.75]]);box([.62,2.4,0],[.2,.32,.4],P);k.gun([.68,2.4,0],1.1,.035,{collar:.2});k.turned([[0,.36],[.24,.34],[.28,0]],P,{centre:[-.25,2.66,0],turn:[0,0,Math.PI/2]});k.mg([.05,2.8,0],.45)
     for(const s of mirror){k.star([-.45,1.7,s*1.29],.2,'#e6e2d6',[-s*.15,0,0]);for(const x of [-1.52,-.03,1.42])box([x,.62,s*1.0],[.22,.55,.2],P);k.lamp(2.35,1.3,s*.85,.08)}k.grille(-2.6,-1.6,1.62,-.7,.7,7)
   }},
-  sherman:{paint:american,draw(k){
-    const {body,box,P,running,cast,round}=k
-    running({z:1.13,wide:.42,ends:[[2.4,.85,.34],[-2.4,.65,.3]],road:[-1.75,-1.3,-.25,.2,1.2,1.65],r:.25,y:.31,rollers:[-1.5,0,1.45],rollerY:1.0,rollerR:.11,link:.14,style:'spoke'})
-    body([[-2.85,1.3],[-2.6,.55],[2.1,.45],[2.72,.7],[2.8,1.0],[2.35,1.25],[1.45,1.78],[-1.0,1.85],[-2.85,1.62]],[[.5,.92],[1.09,.92],[1.11,1.31],[1.85,1.31]])
-    cast(round(-.05,1.0,1.2,.98,14,2.4),[[1.84,.86],[2.0,1],[2.3,.96],[2.52,.8],[2.58,.55]]);box([.98,2.18,0],[.3,.5,1.0],P);k.gun([1.1,2.18,0],1.75,.056,{collar:.14});k.cupola(-.3,2.54,.38,.32,.1);k.hatch(-.15,2.55,-.4,.24)
-    k.bar([-.6,2.55,.0],[-.6,2.9,.0],.02,k.iron);k.mg([-.95,2.92,0],1.3);k.ball([1.85,1.55,.55],.13,P);k.mg([1.95,1.55,.55],.3)
-    for(const s of mirror){k.star([-.35,1.45,s*1.32],.23,'#e6e2d6');for(const x of [-1.52,-.03,1.42])box([x,.62,s*.98],[.22,.55,.2],P);k.lamp(2.2,1.45,s*.95,.08)}k.star([-1.75,1.82,0],.32,'#e6e2d6',[Math.PI/2-.0,0,.12]);k.tools(-1.6,1.76,.95);k.hatch(1.25,1.83,-.5,.24)
-  }},
+  sherman:{paint:american,draw:k=>sherman(k)},
   pershing:{paint:american,draw(k){
     const {body,box,P,running,cast,round}=k
     running({z:1.4,wide:.6,ends:[[-2.75,.78,.34],[2.75,.8,.3]],road:row(-2.0,2.05,6),r:.33,y:.4,rollers:row(-1.9,1.9,5),rollerY:1.04,rollerR:.1,link:.15,style:'spoke'})
@@ -183,7 +198,7 @@ export const tanks={
   }},
   churchill:{paint:british,draw(k){
     const {body,box,P,running,tower,track,wheel}=k,line=[[-3.55,.75],[-3.3,.4],[-2.4,.04],[2.0,.04],[2.8,.3],[3.6,1.0],[3.65,1.3],[3.35,1.55],[2.8,1.6],[-2.9,1.5],[-3.5,1.15]]
-    track(line,1.35,.52,{link:.19,thick:.05});for(const s of mirror){for(const x of row(-2.4,1.95,11))wheel(x,.2,s*1.35,.13,.26,'steel');body([[-3.0,.45],[2.3,.42],[3.0,1.0],[2.9,1.4],[-3.0,1.35]],.05,P,s*1.35);wheel(3.2,1.2,s*1.35,.32,.26,'spoke');wheel(-3.15,.95,s*1.35,.33,.26,'sprocket')
+    track(line,1.35,.52,{link:.19,thick:.05});for(const s of mirror){for(const x of row(-2.4,1.95,11))wheel(x,.17,s*1.35,.13,.46,'steel');body(line.map(([x,y])=>[x*.975,.8+(y-.8)*.9]),.2,P,s*1.35);wheel(3.2,1.2,s*1.35,.32,.46,'spoke');wheel(-3.15,.95,s*1.35,.33,.46,'sprocket')
       box([-.3,1.2,s*1.62],[.8,.65,.02],P);k.fender(-3.5,2.4,1.66,1.35,.56)}
     body([[-3.5,1.3],[-3.0,.4],[2.4,.4],[3.0,.75],[2.95,1.0],[2.25,1.1],[2.2,1.72],[-3.3,1.72]],1.08);k.at([0,0,0],[],()=>body([[-1.2,1.0],[2.25,1.0],[2.2,1.72],[-1.2,1.72]],1.12))
     tower([[1.1,.62],[.75,.9],[-1.0,.9],[-1.3,.6]],1.73,2.4,P,{top:.94});box([1.1,2.08,0],[.12,.45,.7],P);k.gun([1.12,2.08,0],1.95,.05,{collar:.08});k.cupola(-.35,2.39,-.35,.3,.12);k.hatch(-.25,2.41,.4,.22);k.ball([2.25,1.42,-.55],.13,P);k.mg([2.3,1.42,-.55],.35);box([2.27,1.45,.5],[.06,.32,.4],P);k.slit(2.31,1.48,.5,.22)
@@ -227,11 +242,11 @@ export const tanks={
   }},
   m13:{paint:[sand,'#a88e58'],draw(k){
     const {body,box,P,running,cast,round,rivets,tower}=k
-    running({z:.96,wide:.27,ends:[[2.1,.78,.34],[-2.1,.6,.28]],road:row(-1.45,1.35,8),r:.18,y:.25,rollers:[-1.1,0,1.1],rollerY:.93,rollerR:.09,link:.11,style:'steel'})
+    running(gear.m13)
     body([[-2.4,1.05],[-2.2,.42],[1.9,.4],[2.45,.8],[2.0,1.02],[1.15,1.08],[1.05,1.62],[-.75,1.62],[-.85,1.35],[-2.4,1.25]],[[.4,.75],[1.03,.77],[1.05,1.08],[1.62,.98]]);k.fender(-2.35,2.4,1.03,.98,.3)
     tower([[.62,.4],[.35,.72],[-.45,.72],[-.85,.42]],1.62,2.22,P,{top:.9});k.at([.6,1.92,0],[0,Math.PI/2,0],()=>k.turned([[-.3,0],[-.3,.2],[.3,.2],[.3,0]],P));k.gun([.72,1.92,0],1.1,.036,{collar:.16});k.hatch(-.15,2.23,0,.3)
     for(const y of [1.2,1.52])for(const s of mirror)rivets([-.6,y,s*1.05],[.95,y,s*1.05],9);k.turned([[-.1,.22],[.06,.2],[.1,0]],P,{centre:[1.1,1.35,.4]});for(const z of [.34,.46])k.mg([1.15,1.35,z],.38);k.slit(1.12,1.42,-.4,.36);for(const s of mirror){k.lamp(1.8,1.2,s*.85,.08);k.exhaust(-1.6,1.18,s*1.0,.8,.08)}k.grille(-2.2,-1.1,1.32,-.6,.6,7)
   }}
 }
 
-export function buildTank(id){const {paint,draw}=tanks[id],k=tankKit(paint);draw(k);return k.made()}
+export function buildTank(id,{paint,draw}){const k=tankKit(paint);draw(k);if(fit[id])k.equip(fit[id]);return k.made()}
