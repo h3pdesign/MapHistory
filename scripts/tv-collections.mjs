@@ -24,7 +24,9 @@ import {packHistorians} from './tv-historians.mjs'
 import {packCivilisations} from './tv-civilisations.mjs'
 import {packScience} from './tv-science.mjs'
 import {packZeppelins} from './tv-zeppelins.mjs'
+import {packEngines} from './tv-engines.mjs'
 import {startLiners} from '../src/startLiners.js'
+import {startShipDetails} from '../src/startShipDetails.js'
 import {rocketNames} from '../src/modelsData.js'
 import {KEEL,SHIP,keel,vesselFor,vessels} from '../src/ships.js'
 import {ateliers} from '../src/ateliers/index.js'
@@ -307,6 +309,7 @@ await packHistorians({out,save,known})
 await packCivilisations({out,save,known})
 await packScience({out,save,copy,known})
 await packZeppelins({out,save,copy})
+await packEngines({save,copy:async file=>{await mkdir(out+'/models',{recursive:true});await copy(file)},known})
 // The hills of the Danish islands, which the map draws as pictures.
 await mkdir(out+'/danishcolonies',{recursive:true})
 for(const name of ['stcroix','stthomas'])await copy(`danishcolonies/${name}.webp`)
@@ -450,12 +453,15 @@ await save('inventions',{subjects:browse.subjects.map(([id,...name])=>({id,name}
   const all=wars.map(({name,short,tone,fits})=>({name:pair(name),short:short||pair(name),tone,ids:battles.filter(fits).map(b=>b.id)})).filter(w=>w.ids.length)
   await save('start',{entries:(await load('public/history/manifest.json')).count,wars:all,
     journeys:journeyGroups.map(({name,tone,rows})=>({name,tone,rows:rows.map(([id,years,en,de=en])=>({id,years,name:[en,de]}))})),
+    details:startShipDetails.map(([id,name,year])=>({id,years:String(year),name:[name,name]})),
     liners:startLiners.map(([id,name,year])=>({id,years:String(year),name:[name,name]})),
     linerEvents:[['1912Sinking of the Titanic','Titanic'],['1915Sinking of the Lusitania','Lusitania'],['1956The Andrea Doria and the Stockholm collide','Andrea Doria']].map(([key,name])=>{if(!known.has(key))throw Error('Unknown event of a liner: '+key);return {event:known.get(key),name:[name,name]}})})
 }
 await save('studies',[...studies,...registers].map(([r,m])=>({id:r.id,title:r.title,register:m.kind==='register'})))
-for(const id of ['header','history','expeditions','battles','maps','research','genealogy','art','music','weimar','inventions','ships','moon','raids','worldwars','navies','liners','historians','civilisations','science','zeppelins'])await copy('start/'+id+'.webp','start-'+id+'.webp')
+for(const id of ['header','history','expeditions','battles','maps','research','genealogy','art','music','weimar','inventions','ships','moon','raids','worldwars','navies','liners','historians','civilisations','science','zeppelins','enlightenment'])await copy('start/'+id+'.webp','start-'+id+'.webp')
 await copy('start/city-paris.webp','start-cities.webp')
+await copy('models/machine-watt-engine.webp','start-engines.webp')
+await copy('ships/resolution/feature.webp','start-details.webp')
 await copy('start/atelier-friedrich-wanderer-above-the-sea-of-fog-2.webp','start-atelier.webp')
 await save('symbols',{
   categories:Object.entries(colors).map(([id,color])=>({id,title:pair(id),color,shape:pictograms[id]})),

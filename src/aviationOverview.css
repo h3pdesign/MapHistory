@@ -1,0 +1,15 @@
+/* Makers and airlines in the overview of early aviation. The rest builds on ordersOverview.css and raidsOverview.css. */
+.firmTiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:16px 0 22px}
+#atlas .firmTile{display:grid;align-content:start;justify-content:stretch;gap:3px;height:auto;min-height:104px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-align:left;line-height:1.35;white-space:normal}
+#atlas .firmTile:hover{border-color:var(--accent);background:var(--surface);color:inherit}
+.firmTile strong{font:normal 18px/1.25 var(--serif);color:var(--text);overflow-wrap:anywhere}
+.firmTile :is(small,.firmYears){font-size:12px;font-weight:450;color:var(--muted)}
+.firmYears{font-variant-numeric:tabular-nums}
+.firmCraft{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:8px}
+.firmCraft img{display:block;width:100%;height:auto;aspect-ratio:3/2;border-radius:6px;object-fit:cover;background:radial-gradient(120% 90% at 50% 30%,light-dark(#f8faf9,#33403f),light-dark(#dfe8e8,#1b2424))}
+#atlas .firmCover{display:block;width:100%;height:auto;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,light-dark(#f8faf9,#33403f),light-dark(#dfe8e8,#1b2424))}
+.firmCover img{display:block;width:100%;height:auto}
+.firmSign{display:grid;place-items:center;aspect-ratio:3/2;padding:20px;border-radius:14px;background:var(--sunken);font:normal 26px/1.25 var(--serif);text-align:center}
+.momentRow{display:flex;flex-wrap:wrap;gap:8px}
+.momentLink{display:inline-block;padding:9px 13px;border:1px solid var(--edge);border-radius:9px;font-size:13px;font-weight:600;color:var(--accent);text-decoration:none}
+.momentLink:hover{border-color:var(--accent)}

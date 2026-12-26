@@ -5,6 +5,8 @@ import {journeyGroups} from './startJourneys.js'
 import {figures} from '../scripts/orders-figures.mjs'
 import {startFlights} from './startFlights.js'
 import {linerPicture,startLiners} from './startLiners.js'
+import {startAviation} from './startAviation.js'
+import {craftOf} from './aviationData.js'
 import {startShipDetails} from './startShipDetails.js'
 import {specials} from './shipSpecials.js'
 import {startCities} from './startCities.js'
@@ -60,6 +62,12 @@ test('the liners on the start page are in the ships register, with a picture',as
   }
 })
 
+test('the aircraft on the start page are in the overview, with a picture',async()=>{
+  for(const [id,en,de,year] of startAviation){
+    assert.ok(craftOf(id)?.year===year&&en&&de,id)
+    await stat(new URL('../public/aviation/planes/'+id+'.webp',import.meta.url))
+  }
+})
 test('the start page shows every ship drawn in full detail',async()=>{
   assert.deepEqual(startShipDetails.map(s=>s[0]).sort(),Object.keys(specials).sort())
   for(const [id] of startShipDetails)await stat(new URL('../public/ships/'+id+'/cover.webp',import.meta.url))

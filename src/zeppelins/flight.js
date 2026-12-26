@@ -1,4 +1,5 @@
 import {readingTime} from '../readingTime.js'
+import {ease,pass} from '../steady.js'
 
 // The way of a flight over the globe and what is told when. Places are unit vectors: y points to the North Pole,
 // x to 0° of longitude at the equator, z to 90° west. Lengths are kilometres.
@@ -41,7 +42,9 @@ export function plan(f){
   let t=1500
   const captions=told.map((x,k)=>{
     const next=told[k+1],text=x.s[5].length>x.s[6].length?x.s[5]:x.s[6],way=next?next.at-x.at:0
-    knots.push([t,x.at])
+    // Where the way turns back sharply the ship comes to a halt first.
+    const a=points[x.i-1],b=points[x.i],c=points[x.i+1],back=!!a&&!!c&&dot(norm(b.map((v,i)=>v-a[i])),norm(c.map((v,i)=>v-b[i])))<-.3
+    knots.push([t,x.at,back])
     const start=t
     t+=readingTime(text,5000)+(next?1500*Math.sqrt(way/100):0)
     return {name:x.s.slice(2,4),when:x.s[4],text:x.s.slice(5,7),start:k?start-500:0,at:x.at,clock:minutes(x.s[4])}
@@ -50,15 +53,8 @@ export function plan(f){
   if(told.at(-1).at<long-1){t+=1500*Math.sqrt((long-told.at(-1).at)/100);knots.push([t,long])}
   const total=t
   captions.forEach((c,i)=>c.end=(captions[i+1]?.start)??total)
-  // A monotone cubic through the knots: the speed changes without a jerk and the ship never turns back.
-  const slope=knots.slice(1).map((k,i)=>(k[1]-knots[i][1])/(k[0]-knots[i][0])),m=knots.map((_,i)=>i===0?0:i===knots.length-1?0:slope[i-1]*slope[i]<=0?0:2/(1/slope[i-1]+1/slope[i]))
-  function along(time){
-    if(time<=knots[0][0])return 0
-    const i=knots.findIndex((k,j)=>j&&time<=k[0])
-    if(i<0)return knots.at(-1)[1]
-    const [t0,s0]=knots[i-1],[t1,s1]=knots[i],h=t1-t0,u=(time-t0)/h,u2=u*u,u3=u2*u
-    return s0*(2*u3-3*u2+1)+h*m[i-1]*(u3-2*u2+u)+s1*(3*u2-2*u3)+h*m[i]*(u3-u2)
-  }
+  // The speed changes without a jerk and the ship never turns back.
+  const slope=knots.slice(1).map((k,i)=>(k[1]-knots[i][1])/(k[0]-knots[i][0])),along=pass(knots)
   /** Index into the line, with a fraction, for a length in kilometres. */
   function index(s){
     let lo=0,hi=far.length-1
@@ -67,9 +63,11 @@ export function plan(f){
     while(hi-lo>1){const mid=lo+hi>>1;if(far[mid]<=s)lo=mid;else hi=mid}
     return lo+(s-far[lo])/Math.max(1e-9,far[hi]-far[lo])
   }
+  // A curve through the points of the line, so that a ship close up does not turn at each of them.
+  const tangent=k=>{const a=Math.max(0,k-1),b=Math.min(line.length-1,k+1),l=Math.max(1e-9,far[b]-far[a]);return line[b].map((v,i)=>(v-line[a][i])/l)}
   function at(s){
-    const i=index(s),k=Math.min(line.length-2,Math.floor(i))
-    return norm(mix(line[k],line[k+1],i-k))
+    const i=index(s),k=Math.min(line.length-2,Math.floor(i)),u=i-k,u2=u*u,u3=u2*u,h=far[k+1]-far[k],a=line[k],b=line[k+1],m=tangent(k),n=tangent(k+1)
+    return norm(a.map((v,j)=>v*(2*u3-3*u2+1)+b[j]*(3*u2-2*u3)+h*(m[j]*(u3-2*u2+u)+n[j]*(u3-u2))))
   }
   /** Direction of flight, as a unit vector along the ground, seen over a stretch of the way. */
   function ahead(s,reach){
@@ -80,8 +78,9 @@ export function plan(f){
   const least=Math.min(60,Math.max(17,long*.7)),legs=slope.map(v=>Math.min(620,Math.max(least,v*1000*1.7)))
   function reach(time){
     const i=knots.findIndex((k,j)=>j&&time<=k[0])
-    if(i<0)return least*1.1
-    const [t0]=knots[i-1],[t1]=knots[i],before=legs[i-2]??least*1.1,after=legs[i]??least*1.1,u=Math.max(0,(time-t0)/(t1-t0)),s=v=>v*v*(3-2*v)
+    // After the last stop the eye comes closer.
+    if(i<0){const near=least*1.1,end=Math.sqrt(near*legs.at(-1));return end*(near/end)**ease((time-knots.at(-1)[0])/Math.max(1,total-knots.at(-1)[0]))}
+    const [t0]=knots[i-1],[t1]=knots[i],before=legs[i-2]??least*1.1,after=legs[i]??least*1.1,u=Math.max(0,(time-t0)/(t1-t0)),s=ease
     const start=Math.sqrt(before*legs[i-1]),end=Math.sqrt(after*legs[i-1])
     return u<.5?start*(legs[i-1]/start)**s(u*2):legs[i-1]*(end/legs[i-1])**s(u*2-1)
   }

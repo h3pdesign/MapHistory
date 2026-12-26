@@ -138,6 +138,10 @@ const openers={
       pick('historyArea','ĉ')
       return (await import('./raidsMap.js')).openRaids(query(link).get('raids')||'cities')
     }
+    if(query(link).has('aviation')){
+      pick('historyArea','ă')
+      return (await import('./aviationMap.js')).openAviation(query(link).get('aviation')||'aircraft')
+    }
     if(query(link).has('lineage')){
       pick('historyArea',area)
       return (await import('./lineage.js')).openLineage($('atlas'),area,query(link).get('lineage')||'cards')
