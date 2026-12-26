@@ -22,11 +22,25 @@ export function through(times,values){
 }
 /** Heading in degrees from the way a ship makes. A ship that has stopped keeps her last one. */
 export function headingOf(way,t){
-  for(const least of [.06,.008])for(let back=0;back<60;back+=1){
+  let slow
+  for(let back=0;back<60;back+=1){
     const a=way(t-back-.4),b=way(t-back+.4),d=Math.hypot(b[0]-a[0],b[1]-a[1])
-    if(d>least)return Math.atan2(b[0]-a[0],a[1]-b[1])/rad
+    if(d>.06)return Math.atan2(b[0]-a[0],a[1]-b[1])/rad
+    if(d>.008)slow??=[a,b]
   }
-  return 0
+  return slow?Math.atan2(slow[1][0]-slow[0][0],slow[0][1]-slow[1][1])/rad:0
+}
+// Many ships keep their place beside the same one and ask for its heading at the same times, so it is remembered.
+const headings=new WeakMap()
+function leading(way,t){
+  if(!headings.has(way))headings.set(way,new Map())
+  const known=headings.get(way)
+  let h=known.get(t)
+  if(h===undefined){
+    if(known.size>40000)known.clear()
+    known.set(t,h=headingOf(way,t))
+  }
+  return h
 }
 
 const blend=(a,b,from,to)=>t=>{const k=smooth(from,to,t);if(!k)return a(t);if(k===1)return b(t);const p=a(t),q=b(t);return [p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k]}
@@ -90,7 +104,7 @@ export function sailing(lat,lon,last){
     all(codes,text,mix=1){const t=text.trim().split(' ')[0],m=clock(t),w=log(text,[0,0]);for(const c of list(codes)){const [x,y]=ways[c](m);change(c,q=>{const p=w(q);return [p[0]+x,p[1]+y]},m,mix)}},
     /** Ships that keep their place beside another one: kilometres ahead and to starboard. */
     beside(code,other,ahead,right,from,mix=20){
-      const lead=ways[other],way=t=>{const [x,y]=lead(t),h=headingOf(lead,t)*rad;return [x+Math.sin(h)*ahead+Math.cos(h)*right,y-Math.cos(h)*ahead+Math.sin(h)*right]}
+      const lead=ways[other],way=t=>{const [x,y]=lead(t),h=leading(lead,t)*rad;return [x+Math.sin(h)*ahead+Math.cos(h)*right,y-Math.cos(h)*ahead+Math.sin(h)*right]}
       change(code,way,from?clock(from):0,mix)
     },
     /** She keeps a bearing and distance from another, whatever that one steers. */
