@@ -19,7 +19,7 @@ const layers=m=>[[m.id,m.at,20000],...VALLEY[m.id]?[[`${m.id}-valley`,...VALLEY[
 /** Both globes, the ground of the landing sites, the flights and the labels, drawn into the given box. */
 /* The Apple TV app has no WebGL. src/tv/moon.js gives a renderer and pictures of its own, and the app draws fine globes and the
    detailed Earth itself, with depth that is sharp enough for metres. */
-export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>'en',renderer=new T.WebGLRenderer({antialias:true,logarithmicDepthBuffer:true,powerPreference:'high-performance'}),picture=null,fine=true}){
+export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},language=()=>'en',renderer=new T.WebGLRenderer({antialias:true,logarithmicDepthBuffer:true,powerPreference:'high-performance'}),picture=null,fine=true}){
   const paper=document.createElement('canvas'),ctx=paper.getContext('2d'),scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1,.01,3000)
   scene.background=new T.Color('#05070c')
   paper.className='moonLabels'
@@ -494,7 +494,7 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
   let onGlobe=[],stood=null,seats=new Map(),unsettled=false
   const moving=new Map()
   function stand(){
-    for(const e of erected.values())e.root.visible=false
+    for(const e of erected.values()){e.root.visible=false;if(e.ring)e.ring.visible=false}
     onGlobe=[];stood=null;seats=new Map()
     if(playing||!data)return
     if(state.mode==='earth'){
@@ -511,7 +511,7 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
     }
     if(!show.craft)return
     if(state.mode==='site'&&site){
-      const m=site.m,middle=site.parts[0],up=middle.middle,p=onMoon(...m.at,height(site,m.at)),less=fit(.085,metresOf(m.craft)*METRE,camera.position.distanceTo(p),.35),beside=p.clone().add(middle.east),placed=[]
+      const m=site.m,middle=site.parts[0],up=middle.middle,p=onMoon(...m.at,height(site,m.at)),less=fit(.085,metresOf(m.craft)*METRE,camera.position.distanceTo(p),.3)*Math.min(1,(.03/camera.position.distanceTo(p))**.35),beside=p.clone().add(middle.east),placed=[]
       const put=(key,make,at,share,real,turn=0,wide=.7,name)=>{
         share*=less
         const e=erect(key,make),g=at.clone(),s=Math.max(share*camera.position.distanceTo(g),real*METRE)
@@ -539,7 +539,7 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
       return
     }
     if(state.mode!=='moon'||camera.position.length()>9)return
-    const screenUp=new V(0,1,0).applyQuaternion(camera.quaternion),right=new V(1,0,0).applyQuaternion(camera.quaternion),small=clamp(.013*(2.4/camera.D)**.35,6.2/H,.045)
+    const screenUp=new V(0,1,0).applyQuaternion(camera.quaternion),right=new V(1,0,0).applyQuaternion(camera.quaternion),small=clamp(.013*(2.4/camera.D)**.35,6.2/H,.02)
     for(const m of [...shown].sort((a,b)=>(b===state.mission)-(a===state.mission)||order.indexOf(a.g)-order.indexOf(b.g)))if(m.at){
       const p=onMoon(...m.at);if(hidden(p.clone().multiplyScalar(1.001),origin,.998))continue
       onGlobe.push({m,p,home:p.clone(),s:small*(m===state.mission?1.45:m.g==='walk'?1.25:1)*camera.position.distanceTo(p)})
@@ -834,11 +834,23 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
     wake()
   }
   function zoom(by){if(calm())approach(by);else{closer=clamp(closer+Math.log(by),-3,3);wake()}}
+  /** Far enough from a landing site the whole Moon takes over, at the same place and distance. */
+  const LEAVE=.12
+  function leave(d){
+    const m=site.m
+    state.d=1+d
+    api.view('moon',m)
+    left(m)
+  }
   function approach(by){
     if(free()&&!playing){
       if(state.mode==='moon')state.d=clamp(1+(state.d-1)/by,1.06,9)
       else state.earthD=clamp(EARTH_R+(state.earthD-EARTH_R)/by,EARTH_R+tallest()*2.2,26)
-    }else hand.zoom=clamp(hand.zoom/by,state.mode==='site'?14*METRE/(state.siteD||siteDistance(site.m)):.25,state.mode==='site'?12*Math.max(1,.003/(state.siteD||1)):4)
+    }else if(state.mode==='site'&&!playing){
+      const usual=(state.siteD||siteDistance(site.m))*wide()
+      hand.zoom=Math.max(hand.zoom/by,14*METRE/usual)
+      if(usual*hand.zoom>LEAVE)return leave(usual*hand.zoom)
+    }else hand.zoom=clamp(hand.zoom/by,.25,4)
     wake()
   }
   const shift=(dx,dy)=>{if(free()&&!playing)return turn(dx,dy);const k=2*Math.tan(19*rad)/H*hand.zoom,limit=state.mode==='site'?1.6:.8;hand.x=clamp(hand.x-dx*k,-limit,limit);hand.y=clamp(hand.y-dy*k,-limit,limit);wake()}
