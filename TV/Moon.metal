@@ -59,13 +59,8 @@ fragment float4 square(Out in [[stage_in]],constant Item &m [[buffer(1)]],textur
     if(dot(normalize(in.at+m.b.xyz),m.a.xyz)>m.a.w) discard_fragment();
     return shown(picture.sample(sheet,in.uv).rgb,1);
 }
-fragment float4 sea(Out in [[stage_in]],texture2d<float> picture [[texture(0)]]) {
-    float3 tone=picture.sample(ground,float2(in.uv.x,1-in.uv.y)).rgb;
-    float3 q=normalize(in.at)+4;
-    float c=smoothstep(0.5,0.78,cloud(q*3.4+cube(q*6)*0.5)),fine=cloud(q*46)-0.5;
-    tone*=1+fine*0.16;
-    return shown(mix(tone,float3(0.93,0.95,0.97)*(1+fine*0.3),c*0.6),1);
-}
+/// The Earth until the pictures of the history globe are there. Then `world` in Zeppelin.metal draws it.
+fragment float4 sea(Out in [[stage_in]]) {return float4(0.173,0.353,0.384,1);}
 fragment float4 air(Out in [[stage_in]]) {
     float k=dot(normalize(in.normal),normalize(in.eye));
     return float4(0.32,0.6,1,pow(saturate(k*2.6),2.0)*0.85);
