@@ -3,24 +3,29 @@ import SwiftUI
 /// What the register of ships opens with: a ship, or a choice of them.
 struct ShipStart: Hashable {
     var ship:String?
+    /// "ships", "arms" for tanks and guns, or "units" for soldiers.
+    var part=""
     var period="",kind="",order="kind",query=""
     var stories=false
     /// A ship drawn in detail, such as "resolution".
     var detail:String?
-    init(ship:String?=nil,period:String="",kind:String="",stories:Bool=false,detail:String?=nil) {self.ship=ship;self.period=period;self.kind=kind;self.stories=stories;self.detail=detail}
+    init(ship:String?=nil,period:String="",kind:String="",part:String="",stories:Bool=false,detail:String?=nil) {self.part=part;self.ship=ship;self.period=period;self.kind=kind;self.stories=stories;self.detail=detail}
     /// Links such as #ships?ship=bismarck, #ships?type=liner or #ships?special=resolution.
     init?(link:String) {
         guard link.hasPrefix("#ships") else {return nil}
         let asked=URLComponents(string:"?"+(link.split(separator:"?").dropFirst().first ?? ""))?.queryItems ?? []
         func value(_ name:String)->String? {asked.first { $0.name==name }?.value}
-        self.init(ship:value("ship"),period:value("period") ?? "",kind:value("type") ?? "",stories:asked.contains { $0.name=="stories" },detail:value("special"))
+        self.init(ship:value("ship"),period:value("period") ?? "",kind:value("type") ?? "",part:value("part") ?? "",stories:asked.contains { $0.name=="stories" },detail:value("special"))
         order=value("order") ?? order;query=value("q") ?? ""
     }
 }
 
-/// Every ship of the expeditions and sea battles, packed by scripts/tv-collections.mjs from public/ships.
+/// Every ship of the expeditions and sea battles, the tanks, guns and units of soldiers, packed by scripts/tv-collections.mjs from public/ships and src/land.
 struct ShipData: Decodable, Sendable {
     struct Named:Decodable,Sendable,Identifiable {let id:String;let name:[String];let one:[String]?}
+    /// A part of the register with the kinds that belong to it.
+    struct Part:Decodable,Sendable,Identifiable {let id:String;let name,kinds:[String]}
+    struct Fact:Decodable,Sendable {let name,text:[String]}
     struct Period:Decodable,Sendable,Identifiable {let id:String;let from,to:Int;let name:[String]}
     struct Voyage:Decodable,Sendable,Identifiable {let id:String;let years:[String];let people:String;let text:[String]}
     struct Fight:Decodable,Sendable,Identifiable {
@@ -70,6 +75,13 @@ struct ShipData: Decodable, Sendable {
         let unsure:String?
         let history:[Entry]?
         let sources:[String]
+        /// A tank, a gun or a unit of soldiers, with its facts, its events and the models of the same time.
+        let land:Bool?
+        /// Its group in the overview of all models.
+        let group:String?
+        let facts:[Fact]?
+        let happened:[Moment]?
+        let near:[String]?
         static func ==(a:Ship,b:Ship)->Bool {a.id==b.id}
         var file:String {"ships/"+model+".webp"}
 
@@ -80,10 +92,12 @@ struct ShipData: Decodable, Sendable {
         }
         func sort(_ tr:Lang)->String {type.map { tr($0) } ?? ShipData.shared?.kind(kind)?.one.map { tr($0) } ?? ""}
         func strength(_ tr:Lang)->String {
-            men.map { tr("about \(tr.number($0)) men","etwa \(tr.number($0)) Mann") } ?? guns.map { tr("\(tr.number($0)) guns","\(tr.number($0)) Kanonen") } ?? ShipData.shared?.kind(kind)?.one.map { tr($0) } ?? ""
+            if land==true {return sort(tr)}
+            return men.map { tr("about \(tr.number($0)) men","etwa \(tr.number($0)) Mann") } ?? guns.map { tr("\(tr.number($0)) guns","\(tr.number($0)) Kanonen") } ?? ShipData.shared?.kind(kind)?.one.map { tr($0) } ?? ""
         }
     }
     let periods:[Period]
+    let parts:[Part]
     let kinds,countries:[Named]
     let ships:[Ship]
     let arms:[Arms]
@@ -121,6 +135,13 @@ struct ShipData: Decodable, Sendable {
     private(set) var ready=false
     var period="" {didSet {filter()}}
     var kind="" {didSet {filter()}}
+    /// Ships, tanks and guns, or soldiers. Without a choice all of them show.
+    var part="" {didSet {
+        if !kind.isEmpty,let kinds=kinds,!kinds.contains(kind) {kind=""}
+        filter()
+    }}
+    /// The kinds of the chosen part.
+    var kinds:[String]? {ShipData.shared?.parts.first { $0.id==part }?.kinds}
     var country="" {didSet {filter()}}
     var theme="" {didSet {filter()}}
     var order="kind" {didSet {arrange()}}
@@ -137,7 +158,7 @@ struct ShipData: Decodable, Sendable {
         guard !ready else {return}
         let (ships,words)=await Task.detached { Self.read() }.value
         all=ships;self.words=words
-        period=start.period;stories=start.stories;kind=start.kind;order=start.order;query=start.query
+        part=start.part;period=start.period;stories=start.stories;kind=start.kind;order=start.order;query=start.query
         ready=true
         filter()
         current=start.ship.flatMap { ShipData.shared?.ship($0) }
@@ -151,6 +172,7 @@ struct ShipData: Decodable, Sendable {
             for mark in s.themes ?? "" {words+=AtlasData.area(String(mark))?.name ?? []}
             if s.country=="germany",s.from>1919,s.steel==true {words.append("Kriegsmarine")}
             for v in s.voyages ?? [] {words+=[v.people]+v.text}
+            for e in s.happened ?? [] {words+=e.name}
             for b in s.battles ?? [] {words+=(battles[b.id] ?? [])+(b.leader ?? [])}
             return (s.id,ShipData.plain(words.joined(separator:" ")))
         }
@@ -159,20 +181,22 @@ struct ShipData: Decodable, Sendable {
     private func filter() {
         guard ready else {return}
         let wanted=ShipData.plain(query),within=ShipData.shared?.periods.first { $0.id==period }
+        let kinds=kinds
         found=all.filter { s in
-            (kind.isEmpty || s.kind==kind) && (country.isEmpty || s.country==country) && (theme.isEmpty || s.themes?.contains(theme)==true) && (!stories || s.story != nil)
+            (kinds?.contains(s.kind) != false) && (kind.isEmpty || s.kind==kind) && (country.isEmpty || s.country==country) && (theme.isEmpty || s.themes?.contains(theme)==true) && (!stories || s.story != nil)
                 && (within.map { s.from<=$0.to && (s.to ?? s.from)>=$0.from } ?? true) && Archive.matches(words[s.id] ?? "",wanted)
         }
         arrange()
     }
     /// Whether nothing is chosen, so that the ships drawn in detail stand above the wall.
-    var plain:Bool {order=="kind" && query.isEmpty && kind.isEmpty && country.isEmpty && theme.isEmpty && period.isEmpty && !stories}
+    var plain:Bool {(part.isEmpty || part=="ships") && order=="kind" && query.isEmpty && kind.isEmpty && country.isEmpty && theme.isEmpty && period.isEmpty && !stories}
     /// Leads from a chosen group back to all of them.
     var widen:(()->Void)? {
         if order=="kind",!kind.isEmpty {return { self.kind="" }}
         if order=="country",!country.isEmpty {return { self.country="" }}
         if order=="theme",!theme.isEmpty {return { self.theme="" }}
-        return order=="period" && !period.isEmpty ? { self.period="" }:nil
+        if order=="period",!period.isEmpty {return { self.period="" }}
+        return part.isEmpty ? nil:{ self.part="" }
     }
     /// The best known ships stand for their group.
     private static func fame(_ s:ShipData.Ship)->Int {
@@ -209,7 +233,7 @@ struct ShipData: Decodable, Sendable {
             let sorted=found.map { ($0,tr($0.name)) }.sorted { $0.1.localizedStandardCompare($1.1) == .orderedAscending }
             let heads=Dictionary(sorted.map { ($0.0.id,String(ShipData.plain($0.1).first { $0.isLetter } ?? "#").uppercased()) },uniquingKeysWith:{ a,_ in a })
             parts=Part.headed(sorted.map(\.0)) { heads[$0.id] ?? "" };return
-        case "length": parts=[Part(id:"length",items:found.sorted { ($0.length ?? 0)>($1.length ?? 0) })];return
+        case "length": parts=[Part(id:"length",items:found.filter { $0.length != nil }.sorted { ($0.length ?? 0)>($1.length ?? 0) })];return
         default: break
         }
         guard groups.count>1 else {parts=[Part(id:"all",items:found)];return}

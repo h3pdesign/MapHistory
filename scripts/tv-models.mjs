@@ -3,6 +3,7 @@ import {existsSync} from 'node:fs'
 import {mkdir,readFile} from 'node:fs/promises'
 import {engines} from '../src/engines/list.js'
 import {modelList} from '../src/modelList.js'
+import {landModels} from '../src/land/register.js'
 import {startCities} from '../src/startCities.js'
 
 /** names: the kinds and countries of the ships register. known: the events by year and title. */
@@ -12,7 +13,9 @@ export async function packModels({out,save,copy,known,names}){
   if(!tables)throw Error('Groups of the models not found as expected')
   const {groups,orders}=Function(tables[0]+'return {groups,orders}')()
   const machines=await load('specials/specials'),events=new Map(machines.flatMap(s=>s[6].map(row=>[row[2],known.get(row[0]+row[1])])))
-  const {list}=modelList({ships:[],airships:(await load('zeppelins/zeppelins')).ships,missions:(await load('moon/missions')).missions,machines,known:names})
+  const {list:all}=modelList({ships:[],airships:(await load('zeppelins/zeppelins')).ships,missions:(await load('moon/missions')).missions,machines,known:names,land:landModels})
+  // Tanks, guns and units come from the register, as the ships do. Each names its group there.
+  const own=m=>m.link.startsWith('#ships?ship='),registered=all.filter(own),list=all.filter(m=>!own(m))
   // A city of the start page that the list does not have yet stands there with its picture from that page.
   for(const [link,picture,,name,about] of startCities)if(!list.some(m=>m.link===link))list.push({group:'cities',name,about,picture:`./start/${picture}.webp`,link})
   await mkdir(out+'/models',{recursive:true})
@@ -33,6 +36,6 @@ export async function packModels({out,save,copy,known,names}){
     if(special&&!machine&&!engines.some(e=>e.id===special))throw Error('No event for the model '+link)
     rows.push({group,name:[name[0],name[1]??name[0]],year:Number.isFinite(year)?year:undefined,picture:await place(picture),link,event:machine,about,land,where})
   }
-  await save('models',{groups:Object.entries(groups).filter(([id])=>id==='ships'||rows.some(m=>m.group===id)).map(([id,[name,,look]])=>({id,name,look})),orders:Object.entries(orders).map(([id,name])=>({id,name})),models:rows})
+  await save('models',{groups:Object.entries(groups).filter(([id])=>id==='ships'||rows.some(m=>m.group===id)||registered.some(m=>m.group===id)).map(([id,[name,,look]])=>({id,name,look})),orders:Object.entries(orders).map(([id,name])=>({id,name})),models:rows})
   console.log(`Models: ${rows.length} besides the ships`)
 }
