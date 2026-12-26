@@ -13,6 +13,21 @@ const size=m=>m.box?extent(m.box):Infinity
 const short=m=>m.span?Math.min(1,(m.span[1]-m.span[0])/300):1
 const late=(m,last)=>m.span?.[1]<last?1:0
 const regions=new Map(),areas=new WeakMap()
+// The bounds of a ring, so that most names need no look at its points.
+const bounds=new WeakMap()
+function boundsOf(ring){
+  if(!bounds.has(ring)){
+    const p=ring.points,box=[1/0,1/0,-1/0,-1/0]
+    for(let i=0;i<p.length;i+=2){
+      if(p[i]<box[0])box[0]=p[i]
+      if(p[i]>box[2])box[2]=p[i]
+      if(p[i+1]<box[1])box[1]=p[i+1]
+      if(p[i+1]>box[3])box[3]=p[i+1]
+    }
+    bounds.set(ring,box)
+  }
+  return bounds.get(ring)
+}
 // Rings with a test whether the point of a name lies within them.
 export function area(rings){
   const known=new WeakMap()
@@ -20,8 +35,12 @@ export function area(rings){
     if(!known.has(item)){
       const [x,y]=item.points||item.at
       let inside=false
-      for(const {points:p} of rings)for(let i=0,j=p.length-2;i<p.length;j=i,i+=2)
-        if(p[i+1]>y!==p[j+1]>y&&x<(p[j]-p[i])*(y-p[i+1])/(p[j+1]-p[i+1])+p[i])inside=!inside
+      for(const ring of rings){
+        const p=ring.points,[w,s,e,n]=boundsOf(ring)
+        if(!(x>=w&&x<=e&&y>=s&&y<=n))continue
+        for(let i=0,j=p.length-2;i<p.length;j=i,i+=2)
+          if(p[i+1]>y!==p[j+1]>y&&x<(p[j]-p[i])*(y-p[i+1])/(p[j+1]-p[i+1])+p[i])inside=!inside
+      }
       known.set(item,inside)
     }
     return known.get(item)

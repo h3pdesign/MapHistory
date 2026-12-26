@@ -40,7 +40,7 @@ import './atlas.css'
 import {app,macApp} from './app.js'
 import {withPro} from './pro.js'
 import {leaving} from './trail.js'
-import {fetch} from './files.js'
+import {fetch,onTheWay} from './files.js'
 
 const journeys={
   endeavour:['1. Reise · Endeavour','1768–1771','#0063cd',165,-18,1],
@@ -379,9 +379,9 @@ export function createAtlas(){
   }
   function prepareMap(id){
     return arriving[id]??=charts[id].load().then(async create=>{
-      const map=create(()=>draw(),{maps,prepare:prepareMap,release})
+      const map=create(arrived,{maps,prepare:prepareMap,release})
       await map.load()
-      return drawn[id]=hasEmpire(charts[id])?withEmpire(map,()=>draw(),charts[id]):map
+      return drawn[id]=hasEmpire(charts[id])?withEmpire(map,arrived,charts[id]):map
     }).catch(error=>{delete arriving[id];throw error})
   }
   function release(id){
@@ -669,7 +669,8 @@ export function createAtlas(){
     // Something that arrives during a drag, such as another map, does not count as rest.
     if(view.moving||turning&&passing)pause()
     else if(!turning){clearTimeout(rest);rest=0}
-    if(!turning)turner.drop()
+    const resting=afar&&slow&&!view.moving&&!turning
+    if(!turning&&!resting)turner.drop()
     scene=view
     if(historical&&!view.city)chronicle.moon.follow(view)
     else chronicle?.moon.leave()
@@ -805,7 +806,9 @@ export function createAtlas(){
       if(layer&&!view.city)frost.places(ctx,view,boxes)
       if(layer&&(!ground.places(ctx,view,boxes)||layer.ownNames))layer.places(ctx,view,boxes)
       if(layer){tracks.places(ctx,view,boxes);ways.places(ctx,view,boxes);wall.places(ctx,view,boxes);greatwall.places(ctx,view,boxes);waters.places(ctx,view,boxes)}
-      slow=performance.now()-spent>4
+      cost=performance.now()-spent
+      settled=performance.now()
+      slow=cost>4
       if(afar&&slow&&!view.moving)turner.prepare(view,dpr,shows,free,parts)
       chronicle.aboutTown()
       if(comparison&&!view.noRoutes){boxes.push(...fleet(ctx,boxes));named(boxes)}
@@ -936,10 +939,17 @@ export function createAtlas(){
     ctx.globalAlpha=1
   }
   // slow tells whether drawing the maps last took more than 4 ms.
-  let stood='',passed='',rest,slow=false
+  let stood='',passed='',rest,slow=false,cost=0,settled=0,arrival=0
   const turner=turningPicture()
   function again(){if(!frame)frame=requestAnimationFrame(render)}
-  function draw(){changing.touch();again()}
+  function draw(){clearTimeout(arrival);arrival=0;changing.touch();again()}
+  // Many maps arrive one after another. When drawing all of them takes long, those that arrive meanwhile share a picture.
+  function arrived(){
+    if(arrival)return
+    const wait=rest||cost<20||!onTheWay()?0:settled+Math.min(500,cost)-performance.now()
+    if(wait>0)arrival=setTimeout(draw,wait)
+    else draw()
+  }
   // The full picture follows when the map rests. The time counts from the end of the last picture. A finger or mouse button that
   // holds the map often stops for a moment, and the graphics card may be behind, so the full picture then waits longer.
   function pause(){

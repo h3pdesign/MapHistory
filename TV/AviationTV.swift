@@ -222,6 +222,8 @@ struct AviationTV: View {
                     }.frame(width:720).focusSection().id(page.id)
                 }
             }
+            // From every button above, the way down leads into the text.
+            .focusSection()
         }
         .padding(.horizontal,full ? 0:90).padding(.vertical,full ? 0:50).background(.white)
         .onFrame(full:full,turns:true) { dt,input in
