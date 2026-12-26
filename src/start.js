@@ -12,6 +12,7 @@ import {easels} from './ateliers/index.js'
 import {journeyGroups} from './startJourneys.js'
 import {startOrders} from './startOrders.js'
 import {startRaids} from './startRaids.js'
+import {linerPicture,startLiners} from './startLiners.js'
 import {ring} from './raidsScale.js'
 import {startLineages} from './startLineages.js'
 import './start.css'
@@ -63,8 +64,8 @@ const sections=()=>[
     text:t('Who ruled Europe from 324 to today, with parents, marriages and children.','Wer Europa von 324 bis heute regierte, mit Eltern, Ehen und Kindern.'),
     rows:[['england','England'],['france','France','Frankreich'],['empire','Empire and Germany','Reich und Deutschland'],['russia','Russia','Russland']].map(([id,en,de=en])=>[t(en,de),'?throne='+id])},
   {id:'ships',row:'archive',name:t('Ships register','Schiffsregister'),
-    text:t('The ships of the voyages and sea battles as coloured models to turn, with their stories.','Die Schiffe der Reisen und Seeschlachten als farbige Modelle zum Drehen, mit ihren Geschichten.'),
-    rows:[[t('Cook’s Resolution in detail','Cooks Resolution im Detail'),'?special=resolution'],[t('All ships','Alle Schiffe'),''],[t('Ships of discovery','Schiffe der Entdecker'),'?period=discovery&stories'],['HMS Victory','?ship=victory-1795']]},
+    text:t('Ships of the voyages and sea battles and famous liners as coloured models to turn, with their stories.','Schiffe der Reisen und Seeschlachten und berühmte Liner als farbige Modelle zum Drehen, mit ihren Geschichten.'),
+    rows:[[t('Cook’s Resolution in detail','Cooks Resolution im Detail'),'?special=resolution'],[t('Ocean liners','Ozeanliner'),'?type=liner'],[t('All ships','Alle Schiffe'),''],[t('Ships of discovery','Schiffe der Entdecker'),'?period=discovery&stories'],['HMS Victory','?ship=victory-1795']]},
   {id:'enlightenment',row:'archive',name:t('The Enlightenment','Die Aufklärung'),
     text:t('Kant, Lessing, Voltaire and 76 others: where they lived, met and quarrelled.','Kant, Lessing, Voltaire und 76 andere: wo sie lebten, sich trafen und stritten.'),
     rows:[['1740-1758','Voltaire and the king','Voltaire und der König'],['1751-1772','Encyclopédie and salons','Encyclopédie und Salons'],['1770-1783','Reform and revolt','Reform und Aufstand'],['1784-1804','What is Enlightenment?','Was ist Aufklärung?']].map(([years,en,de])=>[t(en,de),links.enlightenment+'&years='+years])},
@@ -194,6 +195,12 @@ export function createStart(go){
         <p>${t('The places where people and machines landed on the Moon, and the flights there in 3D. With the first satellites and the Mercury programme.','Die Orte, an denen Menschen und Maschinen auf dem Mond landeten, und die Flüge dorthin in 3D. Mit den ersten Satelliten und dem Mercury-Programm.')}</p>
         <a class="all" href="${links.moon}">${t('Open the Moon','Den Mond öffnen')}</a><nav aria-label="${t('More on the Moon','Mehr zum Mond')}"><a href="${links.moon}?view=journey">${t('All journeys','Alle Reisen')}</a><a href="${links.moon}?view=earth&list=early">${t('First satellites and Mercury','Erste Satelliten und Mercury')}</a></nav></div>
       <ul aria-label="${t('Flights','Flüge')}">${missions.map(([id,name,year])=>`<li><a href="${links.moon}?mission=${id}"><img src="./moon/photos/${id}.webp" alt="" loading="lazy"><strong>${name}</strong><small>${year}</small></a></li>`).join('')}</ul></section>`
+    const fleet=links.ships+'?type=liner'
+    const liners=`<section class="feature liners"><a class="cover" href="${fleet}">${picture('liners')}<span>${t('To one scale, from 1838 to 2004','In einem Maßstab, von 1838 bis 2004')}</span></a>
+      <div class="about">${title({name:t('Famous ocean liners','Berühmte Ozeanliner'),to:links.liners})}
+        <p>${t('From the first steamers of 1838 to the Queen Mary 2: their lines, ports and wrecks on the map, and 82 ships as models to turn.','Von den ersten Dampfern von 1838 bis zur Queen Mary 2: ihre Linien, Häfen und Wracks auf der Karte und 82 Schiffe als Modelle zum Drehen.')}</p>
+        <a class="all" href="${links.liners}">${t('Open the map','Karte öffnen')}</a><nav aria-label="${t('More on the liners','Mehr zu den Linern')}"><a href="${fleet}">${t('All models','Alle Modelle')}</a>${[['1912 Sinking of the Titanic','Titanic'],['1915 Sinking of the Lusitania','Lusitania'],['1956 The Andrea Doria and the Stockholm collide','Andrea Doria']].map(([event,name])=>`<a href="${links.history}?event=${encodeURIComponent(event)}">${name}</a>`).join('')}</nav></div>
+      <ul aria-label="${t('Liners','Liner')}">${startLiners.map(([id,name,year])=>`<li><a href="${links.ships}?ship=${id}"><img src="./${linerPicture(id)}" alt="" loading="lazy"><strong>${name}</strong><small>${year}</small></a></li>`).join('')}</ul></section>`
     const order=id=>links.orders+'&orders='+id
     const monks=`<section class="wide monks"><div class="head"><div>${title({name:t('Monks, nuns and knights','Mönche, Nonnen und Ritter'),to:order('cards')})}
         <p>${t('99 Christian orders with their habits, rules and ways of life, each in its own colour and with its houses on the map.','99 christliche Orden mit Ordenskleid, Regel und Lebensweise, jeder in eigener Farbe und mit seinen Häusern auf der Karte.')}</p></div>
@@ -213,7 +220,7 @@ export function createStart(go){
       <ol>${people.map(([key,en,de,when,wann])=>`<li><a href="${to(key)}"><img src="./lineages/${file}/${key}-s.webp" alt="" loading="lazy"><strong>${t(en,de||en)}</strong><small>${t(when,wann||when)}</small></a></li>`).join('')}</ol></section>`
     }).join('')
     const [first,...others]=all.filter(s=>s.tabs).map(wide)
-    q('.sectionCards').innerHTML=first+feature+others[0]+moon+ruled+monks+raids+others.slice(1).join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
+    q('.sectionCards').innerHTML=first+feature+others[0]+moon+liners+ruled+monks+raids+others.slice(1).join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
       .map(row=>`<div class="cards ${row[0].row}${row.length<3?' flat':row.length===4?' four':''}">${row.map(card).join('')}</div>`).join('')
     signCover()
     signFlight()

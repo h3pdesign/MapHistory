@@ -1,0 +1,118 @@
+# Voyages and lines of the famous ocean liners. Format in scripts/campaigns.py.
+# The regular lines join the ports of the timetables. Their courses at sea are approximate: ships kept farther south in the
+# months of ice, and every company had its own tracks. The voyage of the Titanic is in empire.txt, the St. Louis in ideologies.txt.
+title | Voyages and lines | Fahrten und Linien
+side B | #a8372c | British ships | Britische Schiffe
+side G | #8a6510 | German ships | Deutsche Schiffe
+side F | #2f5fa5 | French ships | Französische Schiffe
+side I | #2f7a4a | Italian ships | Italienische Schiffe
+side N | #7a4a9a | Dutch, Swedish and Polish ships | Niederländische, schwedische und polnische Schiffe
+side A | #3d5570 | American ships | Amerikanische Schiffe
+side J | #b0447c | Japanese ships | Japanische Schiffe
+
+= steam1838 | 1838-1843 | -38,47,3 | 1838–43 The first steamers to America | 1838–43 Die ersten Dampfer nach Amerika
+B s 1838 | Sirius | Sirius | 4–22 April 1838 | 4.–22. April 1838 | Cork -8.25,51.76; off Fastnet -9.6,51.3; North Atlantic -35,46.5; Nantucket Shoals -69.5,40.5; Ambrose Channel -73.82,40.45; New York -74.02,40.7
+B s 1838 | Great Western | Great Western | 8–23 April 1838 | 8.–23. April 1838 | Bristol -2.75,51.5; off Fastnet -9.6,51.2; North Atlantic -33,48.3; Grand Banks -50,43.5; Nantucket Shoals -69.5,40.6; Ambrose Channel -73.82,40.45; New York -74.02,40.7
+B s 1840-1843 | Britannia opens Cunard’s mail service | Britannia eröffnet Cunards Postdienst | from 4 July 1840 | ab 4. Juli 1840 | Liverpool -3.02,53.42; off Holyhead -4.8,53.45; off Fastnet -9.6,51.2; North Atlantic -30,49.6; off Cape Race -53,46.2; Halifax -63.55,44.6; Boston -71.0,42.34
+
+= greatbritain | 1852-1876 | 60,-12,1 | 1852–76 The Great Britain to Australia | 1852–76 Die Great Britain nach Australien
+B s | The Great Britain to Melbourne | Die Great Britain nach Melbourne | 32 voyages, 1852–76 | 32 Reisen, 1852–76 | Liverpool -3.02,53.42; off Ushant -6.5,48.6; off Cape Verde -21,15; South Atlantic -25,-20; off the Cape of Good Hope 18,-40; southern Indian Ocean 80,-44; off Cape Otway 143.5,-39.2; Melbourne 144.9,-37.95
+B s | The Great Britain home by Cape Horn | Die Great Britain über Kap Hoorn zurück | 1852–76 | 1852–76 | Melbourne 144.9,-37.95; south of New Zealand 168,-50; South Pacific 230,-56; Cape Horn 292.5,-57; east of the Falklands 306,-50; South Atlantic 330,-15; off the Azores 328,38; off Fastnet 350.4,51.2; Liverpool 356.98,53.42
+
+= greateastern | 1860-1866 | -38,47,3 | 1860–66 Great Eastern | 1860–66 Great Eastern
+B s 1860 | The Great Eastern to New York | Die Great Eastern nach New York | June 1860 | Juni 1860 | Southampton -1.395,50.89; off the Lizard -5.2,49.75; North Atlantic -35,47; Nantucket Shoals -69.5,40.5; Ambrose Channel -73.82,40.45; New York -74.02,40.7
+B s 1866 | The Great Eastern lays the Atlantic cable | Die Great Eastern verlegt das Atlantikkabel | July 1866 | Juli 1866 | Valentia Island -10.4,51.9; North Atlantic -30,52.2; Heart’s Content -53.37,47.88
+
+= express | 1889-1914 | -36,46,2.8 | 1889–1914 Express steamers to New York | 1889–1914 Schnelldampfer nach New York
+B s | Cunard and White Star from Liverpool | Cunard und White Star ab Liverpool | 1889–1914 | 1889–1914 | Liverpool -3.02,53.42; off Holyhead -4.8,53.45; Queenstown -8.25,51.76; off Fastnet -9.6,51.2; North Atlantic -30,48.5; -49,42.5; Nantucket Shoals -69.5,40.5; Ambrose Channel -73.82,40.45; New York -74.02,40.7
+B s 1907-1914 | White Star from Southampton | White Star ab Southampton | 1907–14 | 1907–14 | Southampton -1.395,50.89; Cherbourg -1.62,49.67; off the Lizard -5.2,49.75; Queenstown -8.25,51.76; North Atlantic -28,49.3; -47,42; Nantucket Shoals -69.5,40.4; Ambrose Channel -73.82,40.45; New York -74.02,40.7
+G s | North German Lloyd from Bremerhaven | Norddeutscher Lloyd ab Bremerhaven | 1889–1914 | 1889–1914 | Bremerhaven 8.54,53.56; off Dover 1.5,51.05; Southampton -1.395,50.89; Cherbourg -1.62,49.67; off Bishop Rock -6.6,49.6; North Atlantic -30,46.9; -47,41.5; Nantucket Shoals -69.5,40.3; Ambrose Channel -73.82,40.45; Hoboken -74.03,40.74
+G s | Hamburg America Line from Cuxhaven | Hamburg-Amerika-Linie ab Cuxhaven | 1889–1914 | 1889–1914 | Hamburg 9.95,53.54; Cuxhaven 8.72,53.89; off Dover 1.55,51.1; Southampton -1.395,50.89; Cherbourg -1.62,49.67; off Bishop Rock -6.6,49.5; North Atlantic -30,46.2; -47,41; Nantucket Shoals -69.5,40.2; Ambrose Channel -73.82,40.45; Hoboken -74.03,40.74
+F s | French Line from Le Havre | Compagnie Générale Transatlantique ab Le Havre | 1889–1914 | 1889–1914 | Le Havre .1,49.48; off Ushant -6,48.9; North Atlantic -30,45.3; -47,40.7; Nantucket Shoals -69.5,40.1; Ambrose Channel -73.82,40.45; New York -74.02,40.7
+N s | Holland America Line from Rotterdam | Holland-Amerika-Linie ab Rotterdam | 1889–1914 | 1889–1914 | Rotterdam 4.48,51.9; Hook of Holland 4.05,52; Boulogne 1.55,50.73; off Bishop Rock -6.6,49.4; North Atlantic -30,44.6; -47,40.4; Nantucket Shoals -69.5,40; Ambrose Channel -73.82,40.45; Hoboken -74.03,40.74
+B s 1906-1914 | Canadian Pacific to Quebec | Canadian Pacific nach Québec | 1906–14 | 1906–14 | Liverpool -3.02,53.42; off Malin Head -7.4,55.6; North Atlantic -30,54.5; Belle Isle -55.2,51.95; Gulf of St Lawrence -61.5,49.2; Pointe-au-Père -68.4,48.6; Quebec -71.2,46.82
+
+= waratah | 1909 | 80,-37,1.8 | 1909 The Waratah | 1909 Die Waratah
+B s | Last voyage of the Waratah | Letzte Fahrt der Waratah | 7–27 July 1909 | 7.–27. Juli 1909 | Adelaide 138.45,-34.8; off Cape Leeuwin 114.5,-35.6; Indian Ocean 75,-34; Durban 31.08,-29.87; off the Bashee River 29.05,-32.4
+
+# Hours of the Lusitania and of U 20 in Greenwich time, from the statements of Captain Turner at the inquiry of June 1915
+# (titanicinquiry.org), Royal Museums Greenwich and the account at gwpda.org. The places of 7 May are reckoned back from the wreck
+# with the speeds and courses that he gave. The places of 2 to 6 May and the way of U 20 between its attacks are assumed.
+# She left New York just after 12:30 by the clock there.
+= lusitania | 1915 | -36,45,2.8 | 1915 Last voyage of the Lusitania | 1915 Letzte Fahrt der Lusitania
+clock | Greenwich Time | Greenwich-Zeit
+B s | Lusitania | Lusitania | 1–7 May 1915 | 1.–7. Mai 1915 | New York -74.012,40.742 @1915-05-01T17:30; -74.04,40.62; Ambrose Channel -73.817,40.45; Nantucket Shoals -69.5,40.2; North Atlantic -49,40.167; North Atlantic -30,46.4; South-west of Ireland -11.15,50.77 @1915-05-07T08:00; Off Brow Head -9.34,51.113 @1915-05-07T12:10; Off Galley Head -9.11,51.157 @1915-05-07T12:40; Old Head of Kinsale in sight -8.78,51.377 @1915-05-07T13:40; Torpedoed -8.55,51.42 @1915-05-07T14:10; Wreck of the Lusitania -8.531,51.417 @1915-05-07T14:28x
+G s | U 20 | U 20 | 5–7 May 1915 | 5.–7. Mai 1915 | Off the Old Head of Kinsale -8.5,51.5 @1915-05-05T18:00; Candidate -6.4,51.9 @1915-05-06T07:40; Centurion -6.65,51.75 @1915-05-06T14:30; -7.6,51.3; Off the Old Head of Kinsale -8.45,51.36 @1915-05-07T13:20; Off the Old Head of Kinsale -8.545,51.41 @1915-05-07T14:10; -8.6,51.35 @1915-05-07T15:30
+! 1915-05-01T17:30 -70,41,9 | The Lusitania leaves New York | Die Lusitania verlässt New York | At half past twelve in New York she casts off with 1,959 people on board. That morning a German notice in the newspapers has warned of travel into the war zone. | Um halb eins in New York legt sie mit 1959 Menschen an Bord ab. Am selben Morgen hat eine deutsche Anzeige in den Zeitungen vor Reisen ins Kriegsgebiet gewarnt.
+! 1915-05-05T18:00 -8.2,51.5,60 | U 20 before the Irish coast | U 20 vor der irischen Küste | Off the Old Head of Kinsale Walther Schwieger’s boat stops the schooner Earl of Lathom and sinks her. | Vor dem Old Head of Kinsale stoppt das Boot von Walther Schwieger den Schoner Earl of Lathom und versenkt ihn.
+! 1915-05-06T07:40 -7,51.7,60 | The Candidate is sunk | Die Candidate wird versenkt | U 20 sinks the steamer near the Coningbeg lightship. In the afternoon the Centurion follows. | U 20 versenkt den Dampfer nahe dem Feuerschiff Coningbeg. Am Nachmittag folgt die Centurion.
+! 1915-05-06T19:52 -9.5,51.2,22 | Warning by wireless | Warnung über Funk | “Submarines active off south coast of Ireland.” Captain Turner has boats swung out and lights covered. | „U-Boote vor der Südküste Irlands.“ Kapitän Turner lässt Boote ausschwenken und Lichter abdecken.
+! 1915-05-07T08:00 -10.2,51.1,40 | Fog | Nebel | The ship slows down and sounds her horn. One of the four boiler rooms has been cold all the way to save coal. | Das Schiff fährt langsamer und gibt Nebelsignale. Um Kohle zu sparen, ist einer der vier Kesselräume auf der ganzen Reise kalt geblieben.
+! 1915-05-07T11:52 -9.3,51.25,80 | Another warning | Eine weitere Warnung | Submarines were last heard of 20 miles south of the Coningbeg lightship, straight ahead. | U-Boote wurden zuletzt 20 Seemeilen südlich des Feuerschiffs Coningbeg gemeldet, genau voraus.
+! 1915-05-07T12:40 -8.9,51.35,130 | Galley Head in sight | Galley Head in Sicht | Turner turns towards the land to find his position. The speed is 18 knots, so as to reach the bar of Liverpool with the tide. | Turner dreht auf das Land zu, um seinen Ort zu bestimmen. Er fährt 18 Knoten, um mit der Flut vor Liverpool zu sein.
+! 1915-05-07T13:20 -8.7,51.4,180 | U 20 sees four funnels | U 20 sieht vier Schornsteine | Schwieger submerges and runs ahead. | Schwieger taucht und läuft voraus.
+! 1915-05-07T13:40 -8.7,51.45,180 | Back on the old course | Zurück auf altem Kurs | With the Old Head of Kinsale in sight the liner turns east again and into the path of the submarine. | Das Old Head of Kinsale ist in Sicht. Der Dampfer dreht wieder nach Osten und dem U-Boot vor das Rohr.
+! 1915-05-07T14:10 -8.6,51.47,260 | Torpedo | Torpedotreffer | One torpedo hits the starboard side behind the bridge. A second, heavier explosion follows, whose cause is still disputed. The ship lists so far that few boats get away. | Ein Torpedo trifft die Steuerbordseite hinter der Brücke. Eine zweite, schwerere Explosion folgt, deren Ursache bis heute umstritten ist. Das Schiff legt sich so stark auf die Seite, dass nur wenige Boote freikommen.
+! 1915-05-07T14:28 -8.6,51.47,260 | The Lusitania sinks | Die Lusitania sinkt | 18 minutes after the hit she is gone. 1,198 people die, 128 of them Americans. Boats from Queenstown and Kinsale save 761. | 18 Minuten nach dem Treffer ist sie verschwunden. 1198 Menschen sterben, unter ihnen 128 Amerikaner. Boote aus Queenstown und Kinsale retten 761.
+
++ empire/titanic | T=B K=B
+
+= rivals | 1929-1939 | -34,45,2.6 | 1929–39 Rivals for the Blue Riband | 1929–39 Rivalen um das Blaue Band
+G s | Bremen and Europa | Bremen und Europa | 1929–39 | 1929–39 | Bremerhaven 8.54,53.56; off Dover 1.5,51.05; Southampton -1.395,50.89; Cherbourg -1.62,49.67; off Bishop Rock -6.6,49.7; North Atlantic -30,47.4; -47,42; Nantucket Shoals -69.5,40.5; Ambrose Channel -73.82,40.45; New York -74.02,40.7
+B s 1936-1939 | Queen Mary | Queen Mary | 1936–39 | 1936–39 | Southampton -1.395,50.89; Cherbourg -1.62,49.67; off Bishop Rock -6.6,49.6; North Atlantic -30,46.7; -47,41.6; Nantucket Shoals -69.5,40.4; Ambrose Channel -73.82,40.45; New York -74.02,40.7
+F s 1935-1939 | Normandie | Normandie | 1935–39 | 1935–39 | Le Havre .1,49.48; Southampton -1.3,50.75; off Bishop Rock -6.6,49.4; North Atlantic -30,45.9; -47,41.2; Nantucket Shoals -69.5,40.3; Ambrose Channel -73.82,40.45; New York -74.02,40.7
+I s 1932-1939 | Rex and Conte di Savoia | Rex und Conte di Savoia | 1932–39 | 1932–39 | Genoa 8.92,44.38; Villefranche 7.32,43.68; Naples 14.26,40.82; Gibraltar -5.4,36.08; off the Azores -27,36.6; North Atlantic -50,38.8; Ambrose Channel -73.82,40.45; New York -74.02,40.7
+N s 1929-1939 | Gripsholm from Gothenburg | Gripsholm ab Göteborg | 1929–39 | 1929–39 | Gothenburg 11.8,57.68; the Skaw 10.7,57.9; north of Scotland -4,59.4; North Atlantic -30,55; off Cape Race -52,45.8; Nantucket Shoals -69.5,40.7; Ambrose Channel -73.82,40.45; New York -74.02,40.7
+N s 1936-1939 | Batory from Gdynia | Batory ab Gdynia | 1936–39 | 1936–39 | Gdynia 18.57,54.53; Copenhagen 12.65,55.72; the Skaw 10.7,57.9; north of Scotland -4,59.2; North Atlantic -32,53.5; Halifax -63.5,44.5; Nantucket Shoals -69.5,40.8; New York -74.02,40.7
+N s 1938-1939 | Nieuw Amsterdam | Nieuw Amsterdam | 1938–39 | 1938–39 | Rotterdam 4.48,51.9; Hook of Holland 4.05,52; Boulogne 1.55,50.73; Southampton -1.3,50.75; off Bishop Rock -6.6,49.3; North Atlantic -30,45.1; -47,40.8; Nantucket Shoals -69.5,40.2; Ambrose Channel -73.82,40.45; Hoboken -74.03,40.74
+B s 1931-1939 | Empress of Britain to Quebec | Empress of Britain nach Québec | 1931–39 | 1931–39 | Southampton -1.395,50.89; Cherbourg -1.62,49.67; off Bishop Rock -6.6,49.8; North Atlantic -30,52.5; Belle Isle -55.2,51.95; Gulf of St Lawrence -61.5,49.2; Pointe-au-Père -68.4,48.6; Quebec -71.2,46.82
+
+= south | 1909-1939 | 30,5,.95 | 1909–39 Liners to the south and east | 1909–39 Linien nach Süden und Osten
+B s 1931-1939 | P&O and Orient Line to Australia | P&O und Orient Line nach Australien | 1931–39 | 1931–39 | Tilbury .36,51.455; Gibraltar -5.4,36.08; Marseille 5.33,43.27; Port Said 32.35,31.35; Suez 32.55,29.85; Aden 45,12.6; Bombay 72.82,18.92; Colombo 79.8,6.95; Fremantle 115.7,-32.05; Adelaide 138.45,-34.8; Melbourne 144.9,-37.95; Sydney 151.25,-33.85
+B s 1922-1939 | Union-Castle to the Cape | Union-Castle zum Kap | 1922–39 | 1922–39 | Southampton -1.395,50.89; Madeira -16.9,32.62; Cape Town 18.42,-33.88; Port Elizabeth 25.67,-33.95; East London 27.95,-33.05; Durban 31.08,-29.87
+G s 1927-1939 | Cap Arcona to the River Plate | Cap Arcona zum Río de la Plata | 1927–39 | 1927–39 | Hamburg 9.95,53.54; Boulogne 1.55,50.73; Vigo -8.8,42.22; Lisbon -9.2,38.67; Madeira -16.9,32.62; Rio de Janeiro -43.12,-23; Santos -46.3,-24.05; Montevideo -56.2,-34.95; Buenos Aires -58.35,-34.6
+F s 1931-1933 | L’Atlantique to the River Plate | L’Atlantique zum Río de la Plata | 1931–33 | 1931–33 | Pauillac, port of Bordeaux -.74,45.2; Vigo -8.8,42.22; Lisbon -9.2,38.67; off Cape Verde -21,15; Rio de Janeiro -43.12,-23; Santos -46.3,-24.05; Montevideo -56.2,-34.95; Buenos Aires -58.35,-34.6
+I s 1909-1927 | Principessa Mafalda to Buenos Aires | Principessa Mafalda nach Buenos Aires | 1909–27 | 1909–27 | Genoa 8.92,44.38; Barcelona 2.2,41.35; Gibraltar -5.4,36.05; off Cape Verde -25.5,16; off the Abrolhos Islands -37.8,-17; Rio de Janeiro -43.12,-23; Santos -46.3,-24.05; Montevideo -56.2,-34.95; Buenos Aires -58.35,-34.6
+A s 1930-1934 | Morro Castle to Havana | Morro Castle nach Havanna | 1930–34 | 1930–34 | New York -74.02,40.7; off Cape Hatteras -74.9,35; off Miami -79.7,25.8; Havana -82.36,23.16
+
+= pacific | 1929-1941 | 187,30,1.4 | 1929–41 Liners of the Pacific | 1929–41 Liner auf dem Pazifik
+J s | Asama Maru to San Francisco | Asama Maru nach San Francisco | 1929–41 | 1929–41 | Hong Kong 114.17,22.28; Shanghai 121.9,31.3; Kobe 135.2,34.66; Yokohama 139.7,35.4; Honolulu 202.13,21.27; San Francisco 237.55,37.8; Los Angeles 241.75,33.7
+J s 1930-1941 | Hikawa Maru to Seattle | Hikawa Maru nach Seattle | 1930–41 | 1930–41 | Yokohama 139.7,35.4; North Pacific 170,46.5; North Pacific 195,50.5; North Pacific 215,51; Vancouver 236.75,49.3; Seattle 237.6,47.6
+B s 1930-1939 | Empress of Japan from Vancouver | Empress of Japan ab Vancouver | 1930–39 | 1930–39 | Vancouver 236.75,49.3; Victoria 236.6,48.4; Honolulu 202.13,21.27; Yokohama 139.7,35.4; Kobe 135.2,34.66; Shanghai 121.9,31.3; Hong Kong 114.17,22.28; Manila 120.9,14.55
+
++ ideologies/refugees1933:3,4 | 1939 | -38,42,2.6 | 1939 Refugees on the St. Louis | 1939 Flüchtlinge auf der St. Louis
+
+= war | 1939-1946 | 0,5,.9 | 1939–46 Liners in the war | 1939–46 Liner im Krieg
+G s 1939 | The Bremen escapes home | Die Bremen entkommt | August–December 1939 | August–Dezember 1939 | New York -74.02,40.7; off Newfoundland -48,46; Denmark Strait -28,66.3; north of Norway 20,72.5; Murmansk 33.4,69.1; off the North Cape 25,71.8; off Bergen 3.5,60.5; Bremerhaven 8.54,53.56
+B s 1940 | Secret voyage of the Queen Elizabeth | Geheime Fahrt der Queen Elizabeth | March 1940 | März 1940 | Clydebank -4.41,55.9; off Malin Head -7.4,55.7; North Atlantic -30,51; Nantucket Shoals -69.5,40.6; Ambrose Channel -73.82,40.45; New York -74.02,40.7
+B s 1940 | The Queen Mary to Sydney | Die Queen Mary nach Sydney | March–April 1940 | März–April 1940 | New York -74.02,40.7; Trinidad -61.6,10.8; Cape Town 18.42,-33.88; Fremantle 115.7,-32.05; Sydney 151.25,-33.85
+B s 1942-1945 | The two Queens as troopships | Die beiden Queens als Truppentransporter | 1942–45 | 1942–45 | New York -74.02,40.7; Nantucket Shoals -69.5,40.3; North Atlantic -35,49.5; off Malin Head -7.4,55.6; Gourock -4.83,55.97
+N s 1942-1943 | The Gripsholm exchanges civilians | Die Gripsholm tauscht Zivilisten aus | June–July 1942 | Juni–Juli 1942 | New York -74.02,40.7; Rio de Janeiro -43.12,-23; off the Cape of Good Hope 18,-36; Lourenço Marques 32.7,-26
+B s 1940 | The Lancastria is lost | Die Lancastria geht verloren | June 1940 | Juni 1940 | Liverpool -3.02,53.42; Plymouth -4.14,50.33; off Ushant -6,48.4; off Saint-Nazaire -2.35,47.15
+
++ empire/windrush
+
+# Hours after S. Halpern, An objective forensic analysis of the collision (titanicology.com), and Mass Moments. The Andrea Doria
+# called at Cannes, Naples and Gibraltar on days that are not timed here, and her hour of leaving Genoa is rounded.
+= andreadoria | 1956 | -48,40.5,3 | 1956 Andrea Doria and Stockholm | 1956 Andrea Doria und Stockholm
+clock | Ship’s time near New York | Bordzeit vor New York
+I s | Andrea Doria | Andrea Doria | 17–26 July 1956 | 17.–26. Juli 1956 | Genoa 8.92,44.38 @1956-07-17T11:00; Cannes 7.02,43.52; Naples 14.26,40.82; Gibraltar -5.4,36.08; off the Azores -25.5,36.6; North Atlantic -45,39.6; North Atlantic -67,40.6 @1956-07-25T17:10; Nantucket lightship -69.47,40.52 @1956-07-25T22:20; Collision -69.88,40.5 @1956-07-25T23:11; Wreck of the Andrea Doria -69.85,40.492 @1956-07-26T10:09x
+N s | Stockholm | Stockholm | 25–27 July 1956 | 25.–27. Juli 1956 | New York -74.02,40.7 @1956-07-25T11:31; Staten Island -74.05,40.6 @1956-07-25T13:32; Ambrose Channel -73.82,40.45; -71.2,40.5 @1956-07-25T20:00; Collision -69.88,40.5 @1956-07-25T23:11; Collision -69.88,40.5 @1956-07-26T10:15; -71.2,40.4; Ambrose Channel -73.82,40.45; New York -74.02,40.7 @1956-07-27T12:00
+F s | Île de France | Île de France | 25–26 July 1956 | 25.–26. Juli 1956 | New York -74.02,40.7 @1956-07-25T11:30; Ambrose Channel -73.82,40.45; -69,40.2 @1956-07-25T23:35; Rescue -69.93,40.51 @1956-07-26T02:00; Rescue -69.93,40.51 @1956-07-26T06:00; Ambrose Channel -73.82,40.45; New York -74.02,40.7 @1956-07-26T18:00
+! 1956-07-25T11:31 -72.5,40.8,40 | The Stockholm leaves New York | Die Stockholm verlässt New York | She is bound for Gothenburg. The Île de France sails for Le Havre at almost the same time. | Ihr Ziel ist Göteborg. Fast gleichzeitig läuft die Île de France nach Le Havre aus.
+! 1956-07-25T22:20 -69.9,40.6,170 | Past the lightship | Am Feuerschiff vorbei | In thick fog the Andrea Doria passes the lightship at Nantucket at 21.8 knots, only a little slower than in clear weather. | In dichtem Nebel passiert die Andrea Doria das Feuerschiff von Nantucket mit 21,8 Knoten, nur wenig langsamer als bei klarer Sicht.
+! 1956-07-25T22:45 -69.9,40.6,170 | An echo on the radar | Ein Echo auf dem Radar | The Andrea Doria finds the other ship 17 miles ahead. Eight minutes later the Stockholm finds her too. Each expects to pass on a different side. | Die Andrea Doria erkennt das andere Schiff 17 Seemeilen voraus. Acht Minuten später sieht auch die Stockholm sie. Jede glaubt, auf einer anderen Seite vorbeizufahren.
+! 1956-07-25T23:11 -69.9,40.6,250 | Collision | Zusammenstoß | The Andrea Doria turns left, the Stockholm right. The bow of the Swedish ship, built for ice, cuts deep into the side of the Italian. | Die Andrea Doria dreht nach links, die Stockholm nach rechts. Der für Eis gebaute Bug des schwedischen Schiffs dringt tief in die Seite des italienischen.
+! 1956-07-25T23:22 -69.9,40.6,250 | Call for help | Notruf | The ship leans so far that half of her lifeboats cannot be used. | Das Schiff neigt sich so stark, dass die Hälfte der Rettungsboote nutzlos ist.
+! 1956-07-26T02:00 -69.9,40.6,250 | The Île de France arrives | Die Île de France ist da | She has turned back at full speed and lights up the scene. She takes 753 people on board, the Stockholm 545. | Sie ist mit voller Kraft umgekehrt und taucht die Unglücksstelle in Licht. 753 Menschen nimmt sie an Bord, die Stockholm 545.
+! 1956-07-26T05:30 -69.9,40.6,250 | The captain leaves his ship | Der Kapitän geht von Bord | Piero Calamai is among the last. Almost all who survived the blow itself have been saved. | Piero Calamai gehört zu den Letzten. Fast alle, die den Stoß selbst überlebten, sind gerettet.
+! 1956-07-26T10:09 -69.9,40.6,250 | The Andrea Doria sinks | Die Andrea Doria sinkt | 46 people from the Andrea Doria and five of the crew of the Stockholm have died. More than 1,600 are saved. | 46 Menschen von der Andrea Doria und fünf der Besatzung der Stockholm sind tot. Mehr als 1600 sind gerettet.
+! 1956-07-27T12:00 -72.5,40.8,40 | Without a bow | Ohne Bug | The Stockholm reaches New York under her own power. She gets a new bow and sails until 2020. | Die Stockholm erreicht New York aus eigener Kraft. Sie bekommt einen neuen Bug und fährt bis 2020.
+
+= last | 1952-2026 | 0,25,.9 | 1952–2026 The last liners | 1952–2026 Die letzten Liner
+A s 1952-1969 | United States | United States | 1952–69 | 1952–69 | New York -74.02,40.7; Ambrose Channel -73.82,40.45; Nantucket Shoals -69.5,40.4; -47,41.8; North Atlantic -30,46.9; off Bishop Rock -6.6,49.7; Le Havre .1,49.48; Southampton -1.395,50.89; Bremerhaven 8.54,53.56
+F s 1962-1974 | France | France | 1962–74 | 1962–74 | Le Havre .1,49.48; Southampton -1.3,50.75; off Bishop Rock -6.6,49.4; North Atlantic -30,45.8; -47,41.2; Nantucket Shoals -69.5,40.3; Ambrose Channel -73.82,40.45; New York -74.02,40.7
+I s 1960-1976 | Leonardo da Vinci and Michelangelo | Leonardo da Vinci und Michelangelo | 1960–76 | 1960–76 | Genoa 8.92,44.38; Cannes 7.02,43.52; Naples 14.26,40.82; Gibraltar -5.4,36.08; off the Azores -27,36.6; North Atlantic -50,38.8; Ambrose Channel -73.82,40.45; New York -74.02,40.7
+B s 1960-1973 | Oriana and Canberra to Sydney | Oriana und Canberra nach Sydney | 1960–73 | 1960–73 | Southampton -1.395,50.89; Gibraltar -5.4,36.08; Naples 14.26,40.82; Port Said 32.35,31.35; Suez 32.55,29.85; Aden 45,12.6; Colombo 79.8,6.95; Fremantle 115.7,-32.05; Melbourne 144.9,-37.95; Sydney 151.25,-33.85; Auckland 174.8,-36.8; Honolulu 202.13,21.27; Vancouver 236.75,49.3; San Francisco 237.55,37.8
+B s 1969-2008 | Queen Elizabeth 2 | Queen Elizabeth 2 | 1969–2008 | 1969–2008 | Southampton -1.395,50.89; off Bishop Rock -6.6,49.6; North Atlantic -30,46.5; -47,41.5; Nantucket Shoals -69.5,40.4; Ambrose Channel -73.82,40.45; New York -74.02,40.7
+B s 2004-2026 | Queen Mary 2 | Queen Mary 2 | since 2004 | seit 2004 | Southampton -1.395,50.89; off Bishop Rock -6.6,49.8; North Atlantic -30,47.6; -47,42.2; Nantucket Shoals -69.5,40.5; Ambrose Channel -73.82,40.45; New York -74.02,40.7

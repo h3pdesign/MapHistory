@@ -294,3 +294,10 @@
 .uboatYears b{font-weight:600}
 .uboatYears i{width:70%;max-width:24px;border-radius:3px 3px 0 0}
 .uboatYears span{width:100%;border-top:1px solid var(--line);color:var(--muted);text-align:center}
+.ribandList{--riband-B:light-dark(#a8372c,#d9695c);--riband-G:light-dark(#a37a1c,#d3a944);--riband-F:light-dark(#2f5fa5,#6c9ae0);--riband-I:light-dark(#2f7a4a,#5cb47c);--riband-A:light-dark(#3d5570,#8ba6c4);margin:6px 0;padding:0;list-style:none}
+#atlas .ribandList button{display:grid;grid-template-columns:36px 1fr auto;gap:0 6px;width:100%;min-height:32px;padding:4px 6px;border:0;border-radius:6px;background:none;font-size:12.5px;text-align:left}
+#atlas .ribandList button:hover{background:var(--soft,#8883)}
+.ribandList span,.ribandList small{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.ribandList strong{overflow:hidden;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
+.ribandList i{grid-column:2/-1;height:3px;margin-top:3px;border-radius:2px;background:linear-gradient(var(--tone),var(--tone)) 0/var(--part) 100% no-repeat}
+.ribandList [data-side=B]{--tone:var(--riband-B)}.ribandList [data-side=G]{--tone:var(--riband-G)}.ribandList [data-side=F]{--tone:var(--riband-F)}.ribandList [data-side=I]{--tone:var(--riband-I)}.ribandList [data-side=A]{--tone:var(--riband-A)}

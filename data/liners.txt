@@ -506,7 +506,7 @@ crew 1,959 people on the last voyage, 1,198 of them died | 1959 Menschen auf der
 fate Torpedoed by U 20 off the Old Head of Kinsale on 7 May 1915 | Am 7. Mai 1915 vor dem Old Head of Kinsale von U 20 torpediert
 en With turbines and four screws she brought the Blue Riband back to Britain in 1907. A single torpedo sank her within 20 minutes off Ireland. Among the dead were 128 Americans, and opinion in the United States turned against Germany.
 de Mit Turbinen und vier Schrauben holte sie 1907 das Blaue Band nach Großbritannien zurück. Ein einziger Torpedo versenkte sie vor Irland in weniger als 20 Minuten. Unter den Toten waren 128 Amerikaner, und die Stimmung in den USA wandte sich gegen Deutschland.
-days #history?event=1915%20Lusitania | The last voyage of the Lusitania by the hour | Die letzte Fahrt der Lusitania nach Stunden
+days #history?event=1915%20Sinking%20of%20the%20Lusitania | The last voyage of the Lusitania by the hour | Die letzte Fahrt der Lusitania nach Stunden
 from rmg
 1906-06-07 | @launch-at Clydebank
 1907 | Blue Riband westward, held until 1909 at up to 25.65 knots | Blaues Band nach Westen, bis 1909 mit bis zu 25,65 Knoten gehalten | riband
@@ -1310,7 +1310,7 @@ fate Sank off Nantucket on 26 July 1956 | Am 26. Juli 1956 vor Nantucket gesunke
 en Italy’s pride after the war was full of works by its best artists. In the fog off Nantucket the Stockholm struck her side. She stayed afloat for eleven hours, long enough for the greatest rescue at sea in peacetime.
 de Der Stolz Italiens nach dem Krieg war voller Werke der besten Künstler des Landes. Im Nebel vor Nantucket traf die Stockholm ihre Seite. Sie hielt sich elf Stunden, lange genug für die größte Rettung auf See in Friedenszeiten.
 unsure some
-days #history?event=1956%20Doria | The collision off Nantucket by the hour | Der Zusammenstoß vor Nantucket nach Stunden
+days #history?event=1956%20The%20Andrea%20Doria%20and%20the%20Stockholm%20collide | The collision off Nantucket by the hour | Der Zusammenstoß vor Nantucket nach Stunden
 from t-dor
 1951-06-16 | @launch-at Genoa
 1953-01-14 | First voyage from Genoa to New York | Erste Fahrt von Genua nach New York

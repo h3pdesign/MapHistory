@@ -914,7 +914,7 @@ crew About 2,200 people on board, 1,500 of them died | Etwa 2200 Menschen an Bor
 fate Struck an iceberg and sank on 15 April 1912. Wreck found in 1985 | Nach Zusammenstoß mit einem Eisberg am 15. April 1912 gesunken. Wrack 1985 gefunden
 en The largest ship of her day sank on her first voyage from Southampton to New York. She had boats for only about half of the people on board. The disaster led to the first international treaty on safety at sea.
 de Das größte Schiff seiner Zeit sank auf der ersten Fahrt von Southampton nach New York. Die Boote reichten nur für etwa die Hälfte der Menschen an Bord. Das Unglück führte zum ersten internationalen Vertrag über die Sicherheit auf See.
-days #history?event=1912%20EmTitanic | The voyage of the Titanic by the hour | Die Fahrt der Titanic nach Stunden
+days #history?event=1912%20Sinking%20of%20the%20Titanic | The voyage of the Titanic by the hour | Die Fahrt der Titanic nach Stunden
 
 = carpathia | liner | britain | 1912
 data Q504096
@@ -924,12 +924,12 @@ rig Steam engines, two screws, one tall funnel | Dampfmaschinen, zwei Schrauben,
 fate Sunk by the German submarine U 55 on 17 July 1918 | Am 17. Juli 1918 vom deutschen U-Boot U 55 versenkt
 en Captain Arthur Rostron turned at once when he heard the Titanic call for help and drove his ship through the ice at more than her usual speed. The Carpathia took more than 700 survivors on board.
 de Kapitän Arthur Rostron wendete sofort, als er den Notruf der Titanic hörte, und fuhr schneller als je zuvor durch das Eis. Die Carpathia nahm mehr als 700 Überlebende an Bord.
-days #history?event=1912%20EmTitanic | The voyage of the Titanic by the hour | Die Fahrt der Titanic nach Stunden
+days #history?event=1912%20Sinking%20of%20the%20Titanic | The voyage of the Titanic by the hour | Die Fahrt der Titanic nach Stunden
 
 = hunt:Bismarck | armour | germany | 1941
 data Q150857
 model bismarck41 german1938
-days #history?event=1941%20WWBismarckSighted | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
+days #history?event=1941%20Suffolk%20sights%20the%20Bismarck | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
 built 1939 | Hamburg, Blohm & Voss | Hamburg, Blohm & Voss
 rig Turbines of about 150,000 hp, 30 knots. Eight 38 cm guns | Turbinen mit etwa 150.000 PS, 30 Knoten. Acht 38-cm-Geschütze
 crew More than 2,200, about 115 were saved | Mehr als 2200, etwa 115 wurden gerettet
@@ -940,7 +940,7 @@ de Auf ihrer einzigen Fahrt in den Atlantik versenkte die Bismarck am 24. Mai 19
 = hunt:Prinz Eugen | cruiser | germany | 1941
 data Q155430
 model eugen41 german1938
-days #history?event=1941%20WWBismarckSighted | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
+days #history?event=1941%20Suffolk%20sights%20the%20Bismarck | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
 built 1938 | Kiel, Germaniawerft | Kiel, Germaniawerft
 rig Turbines, 32 knots. Eight 20.3 cm guns | Turbinen, 32 Knoten. Acht 20,3-cm-Geschütze
 fate Capsized at Kwajalein in December 1946 after two atomic tests | Im Dezember 1946 nach zwei Atomtests vor Kwajalein gekentert
@@ -951,7 +951,7 @@ look The striped camouflage is not shown. | Der gestreifte Tarnanstrich fehlt.
 = hunt:Hood | armour | britain | 1941
 data Q220239
 model hood41 white
-days #history?event=1941%20WWBismarckSighted | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
+days #history?event=1941%20Suffolk%20sights%20the%20Bismarck | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
 built 1918 | Clydebank, John Brown | Clydebank, John Brown
 rig Turbines of 144,000 hp, 31 knots. Eight 15 inch guns | Turbinen mit 144.000 PS, 31 Knoten. Acht 38,1-cm-Geschütze
 crew 1,418, three survived | 1418, drei überlebten
@@ -962,7 +962,7 @@ de Die Hood war zwanzig Jahre lang das größte Kriegsschiff der Welt und der St
 = hunt:Prince of Wales | armour | britain | 1941
 data Q724919
 model kgv41 white
-days #history?event=1941%20WWBismarckSighted | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
+days #history?event=1941%20Suffolk%20sights%20the%20Bismarck | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
 built 1939 | Birkenhead, Cammell Laird | Birkenhead, Cammell Laird
 rig Turbines, 28 knots. Ten 14 inch guns | Turbinen, 28 Knoten. Zehn 35,6-cm-Geschütze
 fate Sunk by Japanese aircraft off Malaya on 10 December 1941 | Am 10. Dezember 1941 vor Malaya von japanischen Flugzeugen versenkt
@@ -973,7 +973,7 @@ look The camouflage of 1941 is not shown. | Der Tarnanstrich von 1941 fehlt.
 = hunt:King George V | armour | britain | 1941
 data Q1139653
 model kgv41 white
-days #history?event=1941%20WWBismarckSighted | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
+days #history?event=1941%20Suffolk%20sights%20the%20Bismarck | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
 built 1939 | Newcastle, Vickers-Armstrongs | Newcastle, Vickers-Armstrongs
 rig Turbines, 28 knots. Ten 14 inch guns | Turbinen, 28 Knoten. Zehn 35,6-cm-Geschütze
 fate Scrapped from 1957 | Ab 1957 abgewrackt
@@ -984,7 +984,7 @@ unsure part
 = hunt:Rodney | armour | britain | 1941
 data Q855635
 model rodney41 white
-days #history?event=1941%20WWBismarckSighted | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
+days #history?event=1941%20Suffolk%20sights%20the%20Bismarck | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
 built 1925 | Birkenhead, Cammell Laird | Birkenhead, Cammell Laird
 rig Turbines, 23 knots. Nine 16 inch guns, all before the bridge | Turbinen, 23 Knoten. Neun 40,6-cm-Geschütze, alle vor der Brücke
 fate Scrapped in 1948 | 1948 abgewrackt
@@ -995,7 +995,7 @@ unsure part
 = hunt:Suffolk | cruiser | britain | 1941
 data Q518329
 model suffolk41 white
-days #history?event=1941%20WWBismarckSighted | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
+days #history?event=1941%20Suffolk%20sights%20the%20Bismarck | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
 built 1926 | Portsmouth Dockyard | Werft Portsmouth
 rig Turbines, 31 knots. Eight 8 inch guns | Turbinen, 31 Knoten. Acht 20,3-cm-Geschütze
 fate Scrapped in 1948 | 1948 abgewrackt
@@ -1007,7 +1007,7 @@ unsure part
 = hunt:Norfolk | cruiser | britain | 1941
 data Q238986
 model norfolk41 white
-days #history?event=1941%20WWBismarckSighted | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
+days #history?event=1941%20Suffolk%20sights%20the%20Bismarck | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
 built 1928 | Govan, Fairfield | Govan, Fairfield
 rig Turbines, 32 knots. Eight 8 inch guns | Turbinen, 32 Knoten. Acht 20,3-cm-Geschütze
 fate Scrapped in 1950 | 1950 abgewrackt
@@ -1018,7 +1018,7 @@ unsure part
 = hunt:Dorsetshire | cruiser | britain | 1941
 data Q967341
 model dorsetshire41 white
-days #history?event=1941%20WWBismarckSighted | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
+days #history?event=1941%20Suffolk%20sights%20the%20Bismarck | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
 built 1929 | Portsmouth Dockyard | Werft Portsmouth
 rig Turbines, 32 knots. Eight 8 inch guns | Turbinen, 32 Knoten. Acht 20,3-cm-Geschütze
 fate Sunk by Japanese aircraft off Ceylon on 5 April 1942 | Am 5. April 1942 vor Ceylon von japanischen Flugzeugen versenkt
@@ -1028,7 +1028,7 @@ de Die Dorsetshire schoss die letzten Torpedos auf die Bismarck und nahm die mei
 = hunt:Victorious | carrier | britain | 1941
 data Q1565666
 model victorious41 white
-days #history?event=1941%20WWBismarckSighted | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
+days #history?event=1941%20Suffolk%20sights%20the%20Bismarck | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
 built 1939 | Newcastle, Vickers-Armstrongs | Newcastle, Vickers-Armstrongs
 rig Turbines, 30 knots. About 36 aircraft | Turbinen, 30 Knoten. Etwa 36 Flugzeuge
 fate Scrapped in 1969 | 1969 abgewrackt
@@ -1038,7 +1038,7 @@ de Der neue Träger schickte in der Nacht des 24. Mai 1941 neun Doppeldecker vom
 = hunt:Ark Royal | carrier | britain | 1941
 data Q1333909
 model ark41 white
-days #history?event=1941%20WWBismarckSighted | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
+days #history?event=1941%20Suffolk%20sights%20the%20Bismarck | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
 built 1937 | Birkenhead, Cammell Laird | Birkenhead, Cammell Laird
 rig Turbines, 31 knots. About 54 aircraft | Turbinen, 31 Knoten. Etwa 54 Flugzeuge
 fate Torpedoed by U 81, sank off Gibraltar on 14 November 1941 | Von U 81 torpediert, am 14. November 1941 vor Gibraltar gesunken
@@ -1048,7 +1048,7 @@ de Im Sturm des 26. Mai 1941 trafen Flugzeuge der Ark Royal vom Typ Swordfish da
 = hunt:Renown | armour | britain | 1941
 data Q1324124
 model renown41 white
-days #history?event=1941%20WWBismarckSighted | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
+days #history?event=1941%20Suffolk%20sights%20the%20Bismarck | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
 built 1916 | Govan, Fairfield | Govan, Fairfield
 rig Turbines, 30 knots. Six 15 inch guns | Turbinen, 30 Knoten. Sechs 38,1-cm-Geschütze
 fate Scrapped in 1948 | 1948 abgewrackt
@@ -1059,7 +1059,7 @@ unsure part
 = hunt:Cossack | destroyer | britain | 1941
 data Q258537
 model cossack41 white
-days #history?event=1941%20WWBismarckSighted | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
+days #history?event=1941%20Suffolk%20sights%20the%20Bismarck | The hunt for the Bismarck by the hour | Die Jagd auf die Bismarck nach Stunden
 built 1937 | Newcastle, Vickers-Armstrongs | Newcastle, Vickers-Armstrongs
 rig Turbines, 36 knots. Eight 4.7 inch guns, four torpedo tubes | Turbinen, 36 Knoten. Acht 12-cm-Geschütze, vier Torpedorohre
 fate Torpedoed by U 563, sank west of Gibraltar on 27 October 1941 | Von U 563 torpediert, am 27. Oktober 1941 westlich von Gibraltar gesunken

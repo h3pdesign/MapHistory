@@ -105,6 +105,16 @@
 #start .moon nav a{color:#e6ebf3}
 .moon ul{scrollbar-color:#48556b transparent}
 .moon li small{color:#a3afbf}
+.sectionCards .liners{background:#10263a;border-color:light-dark(#10263a,#2f4a62);color:#e8eff5}
+.liners .cover{background:#1d3a52}
+.liners .cover img{object-position:100% 50%}
+.liners .cover span{background:linear-gradient(#0c1f3000,#0c1f30e6);color:#d3dfe9}
+.liners p{color:#bccbd8}
+.liners nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13.5px}
+#start .liners nav a{color:#e8eff5}
+.liners ul{scrollbar-color:#4a647c transparent}
+.liners li img{height:84px;background:linear-gradient(#dfe7ec,#b9c8d2);object-position:50%}
+.liners li small{color:#a4b6c5}
 /* The bombing of Germany: rings show the share of dwellings destroyed. */
 .sectionCards .raids{background:#1f1719;border-color:light-dark(#1f1719,#43322f);color:#f5e9e2}
 .raids .cover{background:#1f6068}
