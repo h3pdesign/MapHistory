@@ -34,6 +34,7 @@ import {startShipDetails} from '../src/startShipDetails.js'
 import {modelList} from '../src/modelList.js'
 import {startRegister} from '../src/startRegister.js'
 import {landFacts,landModels,landPicture} from '../src/land/register.js'
+import {airFacts,airshipModels,planeModels} from '../src/airRegister.js'
 import {rocketNames} from '../src/modelsData.js'
 import {KEEL,SHIP,keel,vesselFor,vessels} from '../src/ships.js'
 import {ateliers} from '../src/ateliers/index.js'
@@ -285,19 +286,20 @@ let shipNames
     hourly=year=>{const words=new RegExp(voyages.find(v=>v.year===year)?.words||'^$');return rows.findIndex(r=>r[0]===year&&words.test(r[9]))+1},number=(n,de)=>n.toLocaleString(de?'de':'en'),metres=(n,de)=>number(Math.round(n*10)/10,de),pair=v=>v||undefined
   await mkdir(out+'/ships',{recursive:true})
   for(const file of await readdir('public/ships/models'))await copy('ships/models/'+file,'ships/'+file)
-  for(const s of landModels)await copy(landPicture(s.id).slice(2),'ships/land-'+s.id+'.webp')
+  const others=[...planeModels,...airshipModels(await load('public/zeppelins/zeppelins.json')),...landModels]
+  for(const s of others)await copy((s.picture||landPicture(s.id)).slice(2),'ships/land-'+s.id+'.webp')
   // The parts of the register and the words on the look of tanks, guns and units, as landPage() there has them.
-  const shares=source.match(/^const parts=(\{ships:.*\})$/m),sure=source.match(/section\(t\('How sure is the look\?'.*?make\('p','',(s\.k==='tank'\?.*)\)\),$/m)
+  const shares=source.match(/^const parts=(\{ships:.*\})$/m),sure=source.match(/section\(t\('How sure is the look\?'.*?make\('p','',(d\.look\?.*)\)\),$/m)
   if(!shares||!sure)throw Error('Parts of the register not found as expected')
-  const sections=Function('kinds','return '+shares[1])(kinds),seen=['en','de'].map(l=>Function('s','t','return '+sure[1]).bind(null)).map((f,i)=>s=>f(s,(en,de)=>i?de:en))
+  const sections=Function('kinds','return '+shares[1])(kinds),seen=['en','de'].map(l=>Function('s','t','const d=s.land;return '+sure[1]).bind(null)).map((f,i)=>s=>f(s,(en,de)=>i?de:en))
   // Models of the same time stand together, those of the same country first.
-  const near=s=>landModels.filter(o=>o!==s&&o.a[0]===s.a[0]&&sections.arms[1].includes(o.k)===sections.arms[1].includes(s.k)).sort((a,b)=>(b.c===s.c)-(a.c===s.c)||Math.abs(a.y-s.y)-Math.abs(b.y-s.y)).slice(0,6).map(o=>o.id)
+  const partOf=s=>Object.keys(sections).find(id=>sections[id][1].includes(s.k)),near=s=>others.filter(o=>o!==s&&o.a[0]===s.a[0]&&partOf(o)===partOf(s)).sort((a,b)=>(b.c===s.c)-(a.c===s.c)||Math.abs(a.y-s.y)-Math.abs(b.y-s.y)).slice(0,6).map(o=>o.id)
   const grouped=new Map(modelList({ships:[],airships:[],missions:(await load('public/moon/missions.json')).missions,machines:(await load('public/specials/specials.json')),known:{kinds,countries},land:landModels}).list.filter(m=>m.link.startsWith('#ships?ship=')).map(m=>[m.link.slice(12),m.group]))
-  const soldiers=landModels.map(s=>{
-    const d=s.land,facts=[0,1].map(de=>landFacts(d,(en,german)=>de?german:en,n=>number(n,de)))
+  const soldiers=others.map(s=>{
+    const d=s.land,facts=[0,1].map(de=>(d.air?airFacts:landFacts)(d,(en,german)=>de?german:en,n=>number(n,de)))
     return {id:s.id,name:s.n,country:s.c,kind:s.k,from:s.y,to:s.z,model:'land-'+s.id,land:true,group:grouped.get(s.id),type:s.type,story:d.text,facts:facts[0].map(([name,text],i)=>({name:[name,facts[1][i][0]],text:[text,facts[1][i][1]]})),doubts:seen.map(f=>f(s)),themes:s.a,length:s.l,near:near(s),
       happened:d.events?.map(e=>{const [year,...name]=e.split(' '),event=known.get(year+name.join(' '));if(!event||!d.german[e])throw Error('Unknown event of '+s.id+': '+e);return {event,year:+year,name:[name.join(' '),d.german[e]]}}),
-      battles:d.battles?.map(id=>({id})),sources:d.sources.map(([name])=>name)}
+      battles:d.battles?.map(id=>({id})),sources:d.sources.map(([name])=>Array.isArray(name)?name[0]:name)}
   })
   await save('ships/register',{
     periods:periods.map(([id,from,to,name])=>({id,from,to,name})),
