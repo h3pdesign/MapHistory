@@ -78,6 +78,37 @@
 @janac https://archive.org/details/JapaneseNavalAndMerchantShippingLossesDuringWorldWarIiByAllCauses JANAC, Japanese Naval and Merchant Shipping Losses during World War II (1947)
 @spee https://nzhistory.govt.nz/page/after-battle NZHistory, after the Battle of the River Plate
 
+@hseydlitz https://www.german-navy.de/hochseeflotte/ships/battlecruiser/seydlitz/index.html German Naval History, Seydlitz
+@hvondertan https://www.german-navy.de/hochseeflotte/ships/battlecruiser/vondertann/index.html German Naval History, Von der Tann
+@hmoltke https://www.german-navy.de/hochseeflotte/ships/battlecruiser/moltke/index.html German Naval History, Moltke
+@hderffling https://www.german-navy.de/hochseeflotte/ships/battlecruiser/derfflinger/index.html German Naval History, Derfflinger
+@hlutzow https://www.german-navy.de/hochseeflotte/ships/battlecruiser/lutzow/index.html German Naval History, Lützow
+@hkonig https://www.german-navy.de/hochseeflotte/ships/battleships/konig/index.html German Naval History, König
+@hgrosserku https://www.german-navy.de/hochseeflotte/ships/battleships/grosserkurfurst/index.html German Naval History, Großer Kurfürst
+@hmarkgraf https://www.german-navy.de/hochseeflotte/ships/battleships/markgraf/index.html German Naval History, Markgraf
+@hkronprinz https://www.german-navy.de/hochseeflotte/ships/battleships/kronprinzwilhlem/index.html German Naval History, Kronprinz
+@hkaiser https://www.german-navy.de/hochseeflotte/ships/battleships/kaiser/index.html German Naval History, Kaiser
+@hkaiserin https://www.german-navy.de/hochseeflotte/ships/battleships/kaiserin/index.html German Naval History, Kaiserin
+@hprinzrege https://www.german-navy.de/hochseeflotte/ships/battleships/prinzregentluitpold/index.html German Naval History, Prinzregent Luitpold
+@hfriedrich https://www.german-navy.de/hochseeflotte/ships/battleships/friedrichdergrosse/index.html German Naval History, Friedrich der Große
+@hhelgoland https://www.german-navy.de/hochseeflotte/ships/battleships/helgoland/index.html German Naval History, Helgoland
+@hostfriesla https://www.german-navy.de/hochseeflotte/ships/battleships/ostfriesland/index.html German Naval History, Ostfriesland
+@cfuso https://www.combinedfleet.com/Fuso.htm Combined Fleet, Fusō
+@cyamashiro https://www.combinedfleet.com/Yamashiro.htm Combined Fleet, Yamashiro
+@cakagi https://www.combinedfleet.com/Akagi.htm Combined Fleet, Akagi
+@ckaga https://www.combinedfleet.com/kaga.htm Combined Fleet, Kaga
+@csoryu https://www.combinedfleet.com/soryu.htm Combined Fleet, Sōryū
+@chiryu https://www.combinedfleet.com/hiryu.htm Combined Fleet, Hiryū
+@czuikaku https://www.combinedfleet.com/Zuikak.htm Combined Fleet, Zuikaku
+@czuiho https://www.combinedfleet.com/Zuiho.htm Combined Fleet, Zuihō
+@cchitose https://www.combinedfleet.com/ChitoseCV_t.htm Combined Fleet, Chitose
+@cchiyoda https://www.combinedfleet.com/Chiyoda.htm Combined Fleet, Chiyoda
+@cchikuma https://www.combinedfleet.com/chikuma_t.htm Combined Fleet, Chikuma
+@cmogami https://www.combinedfleet.com/mogami_t.htm Combined Fleet, Mogami
+@cchokai https://www.combinedfleet.com/chokai_t.htm Combined Fleet, Chōkai
+@csuzuya https://www.combinedfleet.com/suzuya_t.htm Combined Fleet, Suzuya
+@cmyoko https://www.combinedfleet.com/myoko_t.htm Combined Fleet, Myōkō
+
 # Ships of the voyages
 
 = endeavour endeavour
@@ -1733,3 +1764,545 @@
 1956-08-25 | Anders Franzén finds the wreck | Anders Franzén findet das Wrack
 1961-04-24 | Raised after 333 years | Nach 333 Jahren gehoben
 1990-06-15 | The Vasa Museum opens in Stockholm | In Stockholm öffnet das Vasa-Museum
+
+= constellation d2
+1797-09-07 | @launch Sterrett Shipyard, Baltimore
+1798-06..1798-08 | First cruise, guarding merchant ships | Erste Fahrt zum Schutz von Handelsschiffen
+1799-02-09 | Takes the French frigate L’Insurgente off Nevis | Nimmt vor Nevis die französische Fregatte L’Insurgente
+1802-05 | Blockades Tripoli | Blockiert Tripolis
+1815-06-17 | Helps to take the Algerian frigate Mashuda | Hilft bei der Einnahme der algerischen Fregatte Mashuda
+1845..1853 | Laid up at Norfolk, later replaced by a sloop of the same name | Liegt in Norfolk auf, später durch eine Korvette gleichen Namens ersetzt
+
+= intrepid-ketch d3
+1798 | Built in France for the expedition to Egypt, later sold to Tripoli as the Mastico | In Frankreich für den Feldzug nach Ägypten gebaut, später als Mastico an Tripolis verkauft
+1803-12-23 | Taken by the American schooner Enterprise | Vom amerikanischen Schoner Enterprise genommen
+1804-02-16 | Carries Stephen Decatur into Tripoli, where his men burn the captured frigate Philadelphia | Bringt Stephen Decatur nach Tripolis, wo seine Leute die erbeutete Fregatte Philadelphia verbrennen
+1804-09-04 | Blows up in the harbour of Tripoli with all her crew | Explodiert im Hafen von Tripolis mit der ganzen Besatzung
+
+= siren d6
+1803-08-06 | @launch Philadelphia
+1804-02 | Goes with the Intrepid to Tripoli and waits outside the harbour | Begleitet die Intrepid nach Tripolis und wartet vor dem Hafen
+1814-07-12 | Taken by HMS Medway after a chase of eleven hours | Nach elf Stunden Jagd von HMS Medway genommen
+
+= constitution d2
+1797-10-21 | @launch Hartt’s Shipyard, Boston
+1812-08-19 | Beats the British frigate Guerriere | Besiegt die britische Fregatte Guerriere
+1812-12-29 | Beats the British frigate Java off Brazil | Besiegt vor Brasilien die britische Fregatte Java
+1839..1841 | Flagship in the South Pacific | Flaggschiff im Südpazifik
+1844-03 | Begins a voyage round the world of thirty months | Beginnt eine Weltumsegelung von dreißig Monaten
+1897 | Comes home to Boston for her hundredth birthday | Kehrt zu ihrem hundertsten Geburtstag nach Boston zurück
+1905 | Saved from being broken up and partly restored as a museum | Vor dem Abbruch gerettet und teilweise als Museum hergerichtet
+
+= united-states d7
+1798 | Fitted out at Philadelphia, puts to sea in July | In Philadelphia ausgerüstet, läuft im Juli aus
+1812-10-25 | Takes the British frigate Macedonian south of the Azores | Nimmt südlich der Azoren die britische Fregatte Macedonian
+1842-01 | Becomes flagship of the Pacific Squadron | Wird Flaggschiff des Pazifikgeschwaders
+1843-08-17 | Herman Melville joins her at Honolulu as a seaman | Herman Melville heuert in Honolulu als Matrose an
+1865-12-18 | Ordered to be broken up at Norfolk | In Norfolk zum Abbruch bestimmt
+
+= ariel d1
+1813-04 | @launch Presque Isle (Erie)
+1813-10-05 | Takes part in the Battle of the Thames | Nimmt an der Schlacht an der Thames teil
+1813-12-29 | Runs aground at Black Rock and is burnt by the British | Läuft bei Black Rock auf Grund und wird von den Briten verbrannt
+
+= caledonia-1813 d2
+1812-10-08 | A British brig, taken by American boats off Fort Erie | Eine britische Brigg, vor Fort Erie von amerikanischen Booten genommen
+1813-02-06 | Bought by the American navy | Von der amerikanischen Marine gekauft
+1814-07..1814-09 | Sails with the expedition to Lakes Huron and Superior | Fährt mit der Expedition auf den Huron- und den Oberen See
+1815-05 | @sold
+
+= niagara d5
+1813 | @launch Presque Isle (Erie)
+1820 | Sunk in Misery Bay to preserve her | In der Misery Bay zur Erhaltung versenkt
+1913-03-06 | Raised for the hundredth anniversary of the battle and towed round the Great Lakes | Zum hundertsten Jahrestag der Schlacht gehoben und über die Großen Seen geschleppt
+1929 | Restoration begins at Erie | In Erie beginnt die Wiederherstellung
+
+= porcupine d5
+1813 | Built at Presque Isle (Erie) and commissioned | In Presque Isle (Erie) gebaut und in Dienst gestellt
+1814-08-12 | Escapes a British boat attack that takes the Somers and the Ohio | Entkommt einem britischen Bootsangriff, bei dem Somers und Ohio genommen werden
+1819..1821 | Serves the customs at Detroit | Dient dem Zoll in Detroit
+1825-08-08 | @sold
+1873 | Beached as unseaworthy near Grand Haven after years as a cargo ship | Nach Jahren als Frachtschiff bei Grand Haven als seeuntüchtig auf Strand gesetzt
+
+= scorpion d6
+1813 | @launch Presque Isle (Erie)
+1813-09-10 | Fires the first and the last shot of the Battle of Lake Erie | Gibt den ersten und den letzten Schuss der Schlacht auf dem Eriesee ab
+1814-09-06 | Taken on Lake Huron by the Tigress, which the British had captured three days before | Auf dem Huronsee von der Tigress genommen, die die Briten drei Tage zuvor erbeutet hatten
+
+= somers d6
+1812 | Bought by the American navy as the Catherine | Von der amerikanischen Marine als Catherine gekauft
+1813-08-05 | Covers the Lawrence while she crosses the bar of Presque Isle | Deckt die Lawrence beim Überqueren der Barre von Presque Isle
+1814-08-12 | Taken by British boats at the mouth of the Niagara River | An der Mündung des Niagara von britischen Booten genommen
+
+= tigress d7
+1813 | Built at Presque Isle (Erie) as the Amelia | In Presque Isle (Erie) als Amelia gebaut
+1813-10-02 | Goes up the Thames River to support General Harrison | Fährt zur Unterstützung von General Harrison die Thames hinauf
+1814-09-03 | Boarded and taken by the British on Lake Huron | Auf dem Huronsee von den Briten geentert und genommen
+
+= trippe d7
+1812 | Bought by the navy as the sloop Contractor and armed | Als Slup Contractor von der Marine gekauft und bewaffnet
+1813 | After the battle set on fire by the British while aground near Buffalo | Nach der Schlacht bei Buffalo auf Grund geraten und von den Briten angezündet
+
+= preble d5
+1813-08-06 | Bought on Lake Champlain and commissioned | Auf dem Champlainsee gekauft und in Dienst gestellt
+1815-07 | @sold
+
+= tender-alligator d1
+1813 | Bought at New Orleans | In New Orleans gekauft
+1814-12-14 | Taken by the British on Lake Borgne | Auf dem Lake Borgne von den Briten genommen
+
+= beaufort d2
+1854 | Built at Wilmington, Delaware, as the Caledonia | In Wilmington, Delaware, als Caledonia gebaut
+1861-07-09 | Commissioned at Norfolk for the navy of North Carolina | In Norfolk für die Marine von North Carolina in Dienst gestellt
+1862-02-07..1862-02-08 | Fights at Roanoke Island | Kämpft bei Roanoke Island
+1865-04-03 | Falls into Union hands at the evacuation of Richmond | Fällt bei der Räumung von Richmond in die Hände der Union
+1865-09-15 | @sold
+
+= congress d2
+1841-08-16 | @launch Navy Yard, Portsmouth, New Hampshire
+1842-05-07 | @commission
+1844-09-29 | Seizes the squadron of Buenos Aires that blockades Montevideo | Nimmt das Geschwader von Buenos Aires, das Montevideo blockiert
+1846..1847 | Fights on the west coast in the war with Mexico, at Los Angeles and Guaymas | Kämpft im Krieg gegen Mexiko an der Westküste, bei Los Angeles und Guaymas
+1862-03-08 | Set on fire by the ironclad Virginia, 120 dead | Vom Panzerschiff Virginia in Brand geschossen, 120 Tote
+1865-09 | Wreck raised and taken to Norfolk | Wrack gehoben und nach Norfolk gebracht
+
+= cumberland-1862 d2
+1842-05-24 | @launch Boston Navy Yard
+1843..1845 | Flagship in the Mediterranean | Flaggschiff im Mittelmeer
+1846 | Serves in the Gulf of Mexico during the war with Mexico | Dient im Krieg gegen Mexiko im Golf von Mexiko
+1857..1859 | Flagship off Africa against the slave trade | Flaggschiff vor Afrika gegen den Sklavenhandel
+1861-04-20 | Towed out of Norfolk before the yard is burnt | Aus Norfolk geschleppt, bevor die Werft brennt
+1862-03-08 | Rammed and sunk by the ironclad Virginia, 121 dead | Vom Panzerschiff Virginia gerammt und versenkt, 121 Tote
+
+= dragon-1862 d2
+1861-12 | Bought at New York | In New York gekauft
+1862-03-09 | Hit in the boiler while she tries to free the Minnesota | Kesseltreffer beim Versuch, die Minnesota freizuschleppen
+1862-08..1865-04 | Patrols the Potomac and the Rappahannock | Patrouilliert auf Potomac und Rappahannock
+1865-07-20 | @sold
+
+= jamestown d2
+1853 | Built at New York as a passenger steamer | In New York als Passagierdampfer gebaut
+1861 | Seized at Richmond and commissioned by the Confederate navy in July | In Richmond beschlagnahmt und im Juli von der konföderierten Marine in Dienst gestellt
+1862-05-15 | Sunk at Drewry’s Bluff to block the James River | Bei Drewry’s Bluff versenkt, um den James River zu sperren
+
+= minnesota d4
+1854-05 | @laid Washington Navy Yard
+1855-12-01 | @launch Washington Navy Yard
+1857-05-21 | @commission
+1857-07-01 | Leaves Norfolk for China with the American envoy | Läuft mit dem amerikanischen Gesandten von Norfolk nach China aus
+1861-05-02 | Back in service, flagship of the Atlantic blockade | Wieder im Dienst, Flaggschiff der Atlantikblockade
+1875-06-12 | Becomes a training ship at New York | Wird Schulschiff in New York
+1901-08 | @sold
+
+= monitor d4
+1861-10-04 | Contract given to John Ericsson | Auftrag an John Ericsson vergeben
+1862-01-30 | @launch Continental Iron Works, Greenpoint, New York
+1862-02-25 | @commission
+1862-12-31 | Sinks in a storm off Cape Hatteras, 16 dead | Sinkt im Sturm vor Kap Hatteras, 16 Tote
+
+= patrick-henry d2
+1859 | Built at New York as the passenger steamer Yorktown | In New York als Passagierdampfer Yorktown gebaut
+1861-04 | Seized by Virginia and rebuilt as a warship | Von Virginia beschlagnahmt und zum Kriegsschiff umgebaut
+1863-10 | Houses the naval academy of the Confederacy at Drewry’s Bluff | Beherbergt bei Drewry’s Bluff die Marineakademie der Konföderation
+1865-04-03 | Burnt by her own side at the evacuation of Richmond | Bei der Räumung von Richmond von der eigenen Seite verbrannt
+
+= raleigh d2
+1861-05 | A canal tug, taken over by North Carolina | Ein Kanalschlepper, von North Carolina übernommen
+1862-02-07..1862-02-08 | Fights at Roanoke Island and escapes through the Dismal Swamp Canal | Kämpft bei Roanoke Island und entkommt durch den Dismal-Swamp-Kanal
+1865-04-04 | Destroyed by the Confederates at the evacuation of Richmond | Bei der Räumung von Richmond von den Konföderierten zerstört
+
+= st-lawrence d6
+1826 | @laid Norfolk Navy Yard
+1848-08-17 | @commission
+1853 | Becomes flagship of the Pacific Squadron | Wird Flaggschiff des Pazifikgeschwaders
+1861 | Sinks the Confederate privateer Petrel | Versenkt das konföderierte Kaperschiff Petrel
+1867..1875 | Barracks for marines at Norfolk | Kaserne für Seesoldaten in Norfolk
+1875-12-31 | @sold
+
+= teaser d2
+1861 | A tug from Georgetown, bought by Virginia at Richmond | Ein Schlepper aus Georgetown, in Richmond von Virginia gekauft
+1862-06-17 | Lays mines in the James River and later carries a balloon | Legt Minen im James River und trägt später einen Ballon
+1862-07-04 | Taken by the Union ship Maratanza after a hit in the boiler | Nach einem Kesseltreffer vom Unionsschiff Maratanza genommen
+1865-06-24 | @sold
+
+= virginia-merrimack d2
+1856-02-20 | Commissioned at Boston as the steam frigate Merrimack | In Boston als Dampffregatte Merrimack in Dienst gestellt
+1857-10 | Sails as flagship of the Pacific Squadron | Läuft als Flaggschiff des Pazifikgeschwaders aus
+1861-04-20 | Burnt and sunk by the Union at Norfolk, later raised | Von der Union in Norfolk verbrannt und versenkt, später gehoben
+1862-02-17 | Commissioned as the ironclad Virginia | Als Panzerschiff Virginia in Dienst gestellt
+1862-05-11 | Run aground and burnt by her crew near Craney Island | Bei Craney Island von der Besatzung auf Grund gesetzt und verbrannt
+
+= zouave d8
+1861 | Built at Albany, New York, and bought in December | In Albany, New York, gebaut und im Dezember gekauft
+1862-02-01 | @commission
+1865-07-12 | @sold
+
+= balch d1
+1936-03-24 | @launch Bethlehem Shipbuilding, Quincy
+1936-10-20 | @commission
+1942-02-24 | Takes part in the raid on Wake Island | Nimmt am Angriff auf Wake teil
+1942-06 | Rescues 545 men of the Yorktown at Midway | Rettet bei Midway 545 Mann der Yorktown
+1942-08-07..1942-08-30 | Supports the landing on Guadalcanal | Unterstützt die Landung auf Guadalcanal
+1943-05..1943-06 | Supports the landing on Attu | Unterstützt die Landung auf Attu
+1944-08..1945-05 | Escorts five convoys to North Africa | Sichert fünf Geleitzüge nach Nordafrika
+1945-10-19 | @paid
+1946 | @scrap
+
+= hammann d3
+1939-02-04 | @launch Federal Shipbuilding, Kearny
+1939-08-11 | @commission
+1942-05 | Screens the carriers in the Battle of the Coral Sea | Sichert die Träger in der Schlacht im Korallenmeer
+1942-06-06 | Torpedoed by a Japanese submarine alongside the damaged Yorktown, more than 80 dead | Längsseits der beschädigten Yorktown von einem japanischen U-Boot torpediert, mehr als 80 Tote
+
+= hughes d3
+1937-09-15 | @laid Bath Iron Works, Bath, Maine
+1939-06-17 | @launch Bath Iron Works, Bath, Maine
+1939-09-21 | @commission
+1942-06-04 | Guards the damaged Yorktown through the night after the battle | Bewacht in der Nacht nach der Schlacht die beschädigte Yorktown
+1945-06 | Shells Japanese bases from the Aleutians | Beschießt von den Aleuten aus japanische Stützpunkte
+1945 | @stars 14
+1946-08-28 | @paid
+1948-11-26 | @struck
+
+= portland d5
+1930-02-17 | @laid Bethlehem Shipbuilding, Quincy
+1932-05-21 | @launch Bethlehem Shipbuilding, Quincy
+1933-02-23 | @commission
+1945-09 | The Japanese surrender of Truk is signed on board | An Bord wird die japanische Kapitulation von Truk unterzeichnet
+1945 | @stars 16
+1946-07-12 | @paid
+1959-10-06 | @sold
+
+= yorktown d8
+1934-05-21 | @laid Newport News Shipbuilding
+1936-04-04 | @launch Newport News Shipbuilding
+1937-09-30 | @commission
+1941-12-16 | Leaves Norfolk for the Pacific | Läuft von Norfolk in den Pazifik aus
+1942-03-10 | Her aircraft attack Lae and Salamaua in New Guinea | Ihre Flugzeuge greifen Lae und Salamaua in Neuguinea an
+1942-05-08 | Damaged in the Battle of the Coral Sea | In der Schlacht im Korallenmeer beschädigt
+1942-06-07 | Sinks after the Battle of Midway | Sinkt nach der Schlacht bei Midway
+1942 | @stars 3
+
+= gambier-bay d3
+1943-11-22 | @launch Kaiser, Vancouver, Washington
+1943-12-28 | @commission
+1944-06 | Supports the landing on Saipan | Unterstützt die Landung auf Saipan
+1944-10-25 | Capsizes after hits by Japanese cruisers in the battle off Samar | Kentert in der Schlacht vor Samar nach Treffern japanischer Kreuzer
+1944 | @stars 4
+
+= heermann d3
+1942-12-05 | @launch Bethlehem Shipbuilding, San Francisco
+1943-07-06 | @commission
+1943-11-20 | Supports the landing on Tarawa | Unterstützt die Landung auf Tarawa
+1945 | @stars 9
+1946-06-12..1951-09 | In reserve at San Diego | In San Diego in Reserve
+1957-12-20 | @paid
+1961-08-14 | Lent to Argentina as the Brown | Als Brown an Argentinien verliehen
+
+= hoel d3
+1942-12-19 | @launch Bethlehem Steel, San Francisco
+1943-07-29 | @commission
+1944-10-25 | Sinks in the battle off Samar, 253 dead, 86 survivors | Sinkt in der Schlacht vor Samar, 253 Tote, 86 Überlebende
+1944 | @stars 5
+
+= kalinin-bay d3
+1943-04-26 | @laid Kaiser, Vancouver, Washington
+1943-10-15 | @launch Kaiser, Vancouver, Washington
+1943-11-27 | @commission
+1945 | @stars 5
+1946-05-15 | @paid
+1946-12-08 | @sold
+
+= kitkun-bay d3
+1943-05-03 | @laid Kaiser, Vancouver, Washington
+1943-11-08 | @launch Kaiser, Vancouver, Washington
+1943-12-15 | @commission
+1945 | @stars 6
+1945-10..1946-01 | Brings soldiers home | Bringt Soldaten nach Hause
+1946-04-19 | @paid
+1946-11-18 | @sold
+
+= mcdermut d4
+1943-06-14 | @laid Federal Shipbuilding, Kearny
+1943-10-17 | @launch Federal Shipbuilding, Kearny
+1943-11-19 | @commission
+1945 | @stars 10
+1947-01-15 | @reserve
+1950-12-29 | Back in service for the Korean War | Für den Koreakrieg wieder im Dienst
+1963-12-16 | @paid
+1966-01-04 | @sold
+
+= st-lo d4
+1943-01-23 | Laid down at Vancouver, Washington, as Chapin Bay, soon renamed Midway | Kiellegung in Vancouver, Washington, als Chapin Bay, bald in Midway umbenannt
+1943-08-17 | @launch Kaiser, Vancouver, Washington
+1943-10-23 | @commission
+1944-06-15 | Her aircraft support the landing on Saipan | Ihre Flugzeuge unterstützen die Landung auf Saipan
+1944-10-10 | Renamed St. Lo | In St. Lo umbenannt
+1944-10-25 | Sunk by a suicide aircraft after the battle off Samar | Nach der Schlacht vor Samar von einem Selbstmordflugzeug versenkt
+1944 | @stars 4
+
+= west-virginia d8
+1920-04-12 | @laid Newport News Shipbuilding
+1921-11-17 | @launch Newport News Shipbuilding
+1923-12-01 | @commission
+1941-12-07 | Sunk at Pearl Harbor after seven torpedo hits | In Pearl Harbor nach sieben Torpedotreffern gesunken
+1942-05-17 | Refloated | Wieder flott
+1945-09-02 | Lies in Tokyo Bay at the Japanese surrender | Liegt bei der japanischen Kapitulation in der Bucht von Tokio
+1945 | @stars 5
+1947-01-09 | @reserve
+1959-08-24 | @sold
+
+= white-plains d8
+1943-02-11 | @laid Kaiser, Vancouver, Washington
+1943-09-27 | @launch Kaiser, Vancouver, Washington
+1943-11-15 | @commission
+1945 | @stars 5
+1946-07-10 | @reserve
+1958-07-29 | @sold
+
+= trieste d7
+1953-08 | First put into the water near Naples | Bei Neapel erstmals zu Wasser gelassen
+1953-08-11 | First dive with Auguste and Jacques Piccard | Erster Tauchgang mit Auguste und Jacques Piccard
+1958 | Goes to the American navy at San Diego | Kommt zur amerikanischen Marine nach San Diego
+1960-01-23 | Jacques Piccard and Don Walsh reach the bottom of the Challenger Deep in the Pacific | Jacques Piccard und Don Walsh erreichen den Grund des Challengertiefs im Pazifik
+1963-08 | Finds wreckage of the submarine Thresher in the Atlantic | Findet im Atlantik Trümmer des U-Boots Thresher
+
+= seydlitz hseydlitz
+1911-02-04 | @laid Blohm & Voss, Hamburg
+1912-03-30 | @launch Blohm & Voss, Hamburg
+1913-05-22 | @commission
+1919-06-21 | Scuttled by her crew at Scapa Flow | In Scapa Flow von der Besatzung versenkt
+1928 | Wreck raised and later broken up | Wrack gehoben und später abgebrochen
+
+= von-der-tann hvondertan
+1908-03-25 | @laid Blohm & Voss, Hamburg
+1909-09-20 | @launch Blohm & Voss, Hamburg
+1910-09-01 | @commission
+1919-06-21 | Scuttled by her crew at Scapa Flow | In Scapa Flow von der Besatzung versenkt
+1930 | Wreck raised and later broken up | Wrack gehoben und später abgebrochen
+
+= moltke hmoltke
+1908-12-07 | @laid Blohm & Voss, Hamburg
+1910-04-07 | @launch Blohm & Voss, Hamburg
+1911-09 | @commission
+1919-06-21 | Scuttled by her crew at Scapa Flow | In Scapa Flow von der Besatzung versenkt
+1927 | Wreck raised and later broken up | Wrack gehoben und später abgebrochen
+
+= derfflinger hderffling
+1912-03-30 | @laid Blohm & Voss, Hamburg
+1913-07-12 | @launch Blohm & Voss, Hamburg
+1914-09-01 | @commission
+1919-06-21 | Scuttled by her crew at Scapa Flow | In Scapa Flow von der Besatzung versenkt
+1939 | Wreck raised, broken up after 1946 | Wrack gehoben, nach 1946 abgebrochen
+
+= lutzow hlutzow
+1912-07 | @laid Schichau, Danzig
+1913-11-29 | @launch Schichau, Danzig
+1915-08-08 | @commission
+
+= konig hkonig
+1911-10 | @laid Kaiserliche Werft, Wilhelmshaven
+1913-03-01 | @launch Kaiserliche Werft, Wilhelmshaven
+1914-08-09 | @commission
+1919-06-21 | Scuttled by her crew at Scapa Flow | In Scapa Flow von der Besatzung versenkt
+1962 | Wreck sold | Wrack verkauft
+
+= grosser-kurfurst hgrosserku
+1911-10 | @laid AG Vulcan, Hamburg
+1913-05-05 | @launch AG Vulcan, Hamburg
+1914-07-30 | @commission
+1919-06-21 | Scuttled by her crew at Scapa Flow | In Scapa Flow von der Besatzung versenkt
+1936 | Wreck raised and later broken up | Wrack gehoben und später abgebrochen
+
+= markgraf hmarkgraf
+1911-11 | @laid AG Weser, Bremen
+1913-06-04 | @launch AG Weser, Bremen
+1914-10-01 | @commission
+1919-06-21 | Scuttled by her crew at Scapa Flow | In Scapa Flow von der Besatzung versenkt
+1962 | Wreck sold | Wrack verkauft
+
+= kronprinz hkronprinz
+1911-11 | @laid Germaniawerft, Kiel
+1914-02-21 | @launch Germaniawerft, Kiel
+1914-11-08 | @commission
+1919-06-21 | Scuttled by her crew at Scapa Flow | In Scapa Flow von der Besatzung versenkt
+1962 | Wreck sold | Wrack verkauft
+
+= kaiser-1916 hkaiser
+1909-10 | @laid Kaiserliche Werft, Kiel
+1911-03-22 | @launch Kaiserliche Werft, Kiel
+1912-08-01 | @commission
+1919-06-21 | Scuttled by her crew at Scapa Flow | In Scapa Flow von der Besatzung versenkt
+
+= kaiserin hkaiserin
+1910-07 | @laid Howaldtswerke, Kiel
+1911-11-11 | @launch Howaldtswerke, Kiel
+1913-05-14 | @commission
+1919-06-21 | Scuttled by her crew at Scapa Flow | In Scapa Flow von der Besatzung versenkt
+1936 | Wreck raised and later broken up | Wrack gehoben und später abgebrochen
+
+= prinzregent-luitpold hprinzrege
+1910-10 | @laid Germaniawerft, Kiel
+1919-06-21 | Scuttled by her crew at Scapa Flow | In Scapa Flow von der Besatzung versenkt
+
+= friedrich-der-grosse hfriedrich
+1910-01-26 | @laid AG Vulcan, Hamburg
+1911-06-10 | @launch AG Vulcan, Hamburg
+1912-10-15 | @commission
+1919-06-21 | Scuttled by her crew at Scapa Flow | In Scapa Flow von der Besatzung versenkt
+1936 | Wreck raised and later broken up | Wrack gehoben und später abgebrochen
+
+= helgoland hhelgoland
+1908-10-19 | @laid Howaldtswerke, Kiel
+1909-09-25 | @launch Howaldtswerke, Kiel
+1911-08-23 | @commission
+1924 | @scrap
+
+= ostfriesland hostfriesla
+1908-12-24 | @laid Kaiserliche Werft, Wilhelmshaven
+1911-08-01 | @commission
+1921-07-21 | Sunk as a target ship | Als Zielschiff versenkt
+
+= fuso cfuso
+1912-03-11 | @laid Kure
+1914-03-28 | @launch Kure
+1915-11-08 | @commission
+1923-09 | Brings help after the great earthquake of Tokyo | Bringt Hilfe nach dem großen Erdbeben von Tokio
+1930-04-19..1933-05-12 | First rebuilding, with new engines and the high tower | Erster Umbau mit neuen Maschinen und dem hohen Turm
+1934-09-16..1935-03-31 | Second rebuilding, the hull is lengthened | Zweiter Umbau, der Rumpf wird verlängert
+1943-06-08 | Rescues survivors of the battleship Mutsu after her explosion | Rettet nach der Explosion des Schlachtschiffs Mutsu Überlebende
+1944-10-24 | Bomb hit in the Sulu Sea, 10 dead | Bombentreffer in der Sulusee, 10 Tote
+1944-10-25 | Sinks in the Surigao Strait, about 10 of some 1,630 men survive | Sinkt in der Surigaostraße, etwa 10 von rund 1.630 Mann überleben
+2017-11-25 | Wreck found upside down at a depth of about 200 m | Wrack kieloben in etwa 200 m Tiefe gefunden
+
+= yamashiro cyamashiro
+1913-11-20 | @laid Yokosuka
+1915-11-03 | @launch Yokosuka
+1917-03-31 | @commission
+1923-09 | Brings help after the great earthquake of Tokyo | Bringt Hilfe nach dem großen Erdbeben von Tokio
+1943-11-05 | Hit by a torpedo that does not explode | Von einem Torpedo getroffen, der nicht explodiert
+1944-10-24 | Air attack in the Sulu Sea, 20 dead | Luftangriff in der Sulusee, 20 Tote
+1944-10-25 | Capsizes in the Surigao Strait with about 1,636 men, ten return to Japan | Kentert in der Surigaostraße mit etwa 1.636 Mann, zehn kehren nach Japan zurück
+2017-11-25 | Wreck found upside down at a depth of about 200 m | Wrack kieloben in etwa 200 m Tiefe gefunden
+
+= akagi cakagi
+1920-12-06 | Laid down at Kure as a battlecruiser | Kiellegung in Kure als Schlachtkreuzer
+1925-04-22 | @launch Kure
+1927-03-25 | @commission
+1938-08-31 | Rebuilding finished, one long flight deck instead of three | Umbau beendet, ein langes Flugdeck statt drei
+1941-12-07 | Flagship of the attack on Pearl Harbor, loses five aircraft | Flaggschiff des Angriffs auf Pearl Harbor, verliert fünf Flugzeuge
+1942-04-05..1942-04-09 | Raid into the Indian Ocean, takes part in sinking the Cornwall, Dorsetshire and Hermes | Vorstoß in den Indischen Ozean, beteiligt an der Versenkung von Cornwall, Dorsetshire und Hermes
+1942-06-05 | Sunk by her own destroyers after the Battle of Midway, 263 dead | Nach der Schlacht bei Midway von eigenen Zerstörern versenkt, 263 Tote
+1942-09-25 | @struck
+2019-10-20 | Wreck found | Wrack gefunden
+
+= kaga ckaga
+1920-07-19 | Laid down at Kobe as a battleship | Kiellegung in Kobe als Schlachtschiff
+1921-11-17 | @launch Kobe
+1928-03-31 | Finished as an aircraft carrier | Als Flugzeugträger fertiggestellt
+1932-02-03 | Her aircraft attack at Shanghai | Ihre Flugzeuge greifen bei Shanghai an
+1935-06-25 | Rebuilding finished, with a longer flight deck | Umbau mit längerem Flugdeck beendet
+1941-12-07 | Attacks Pearl Harbor and loses 15 aircraft | Greift Pearl Harbor an und verliert 15 Flugzeuge
+1942-02-09 | Strikes a reef at Palau | Läuft bei Palau auf ein Riff
+1942-06-04 | Sinks at Midway, 814 dead | Sinkt bei Midway, 814 Tote
+
+= soryu csoryu
+1941-12-07 | Attacks Pearl Harbor and loses five aircraft | Greift Pearl Harbor an und verliert fünf Flugzeuge
+1941-12-21..1941-12-23 | Attacks Wake Island | Greift Wake an
+1942-02-19 | Attacks Darwin in Australia | Greift Darwin in Australien an
+1942-04-05 | Attacks Ceylon | Greift Ceylon an
+1942-06-04 | Sinks at Midway with Captain Yanagimoto and 713 men | Sinkt bei Midway mit Kapitän Yanagimoto und 713 Mann
+1942-08-10 | @struck
+
+= hiryu chiryu
+1941-12-07 | Attacks Pearl Harbor | Greift Pearl Harbor an
+1941-12-21..1941-12-23 | Attacks Wake Island | Greift Wake an
+1942-02-19 | Attacks Darwin in Australia | Greift Darwin in Australien an
+1942-04-05..1942-04-09 | Attacks Ceylon, takes part in sinking the carrier Hermes | Greift Ceylon an, beteiligt an der Versenkung des Trägers Hermes
+1942-06-05 | Sinks the morning after the Battle of Midway, about 380 dead | Sinkt am Morgen nach der Schlacht bei Midway, etwa 380 Tote
+1942-09-25 | @struck
+
+= zuikaku czuikaku
+1938-05-25 | @laid Kawasaki, Kobe
+1939-11-27 | @launch Kawasaki, Kobe
+1941-09-25 | @commission
+1941-12-07 | Attacks Pearl Harbor | Greift Pearl Harbor an
+1942-05-08 | Fights in the Coral Sea against the Yorktown | Kämpft im Korallenmeer gegen die Yorktown
+1942-08-24 | Battle of the Eastern Solomons | Schlacht bei den Ost-Salomonen
+1942-10-26 | Her aircraft hit the carrier Hornet off Santa Cruz | Ihre Flugzeuge treffen bei Santa Cruz den Träger Hornet
+1944-06-20 | Bomb hit in the Philippine Sea | Bombentreffer in der Philippinensee
+1944-10-25 | Sinks off Cape Engaño, 843 dead, 862 rescued | Sinkt vor Kap Engaño, 843 Tote, 862 Gerettete
+1945-08-26 | @struck
+
+= zuiho czuiho
+1940-12-27 | Finished as a carrier, begun as a submarine tender | Als Träger fertiggestellt, als U-Boot-Tender begonnen
+1942-10-26 | Two bomb hits off Santa Cruz | Zwei Bombentreffer bei Santa Cruz
+1944-06-20 | Attacked in the Philippine Sea without damage | In der Philippinensee ohne Schaden angegriffen
+1944-10-25 | Sinks off Cape Engaño, 215 dead, 759 rescued | Sinkt vor Kap Engaño, 215 Tote, 759 Gerettete
+1944-12-20 | @struck
+
+= chitose-1944 cchitose
+1943-01-26 | A tender for seaplanes, rebuilt as a carrier at Sasebo from now on | Ein Mutterschiff für Wasserflugzeuge, wird ab jetzt in Sasebo zum Träger umgebaut
+1944-01-01 | Rebuilding finished | Umbau beendet
+1944-06-19..1944-06-20 | Fights in the Philippine Sea | Kämpft in der Philippinensee
+1944-10-25 | Sinks off Cape Engaño with 904 men, 601 rescued | Sinkt vor Kap Engaño mit 904 Mann, 601 Gerettete
+1944-12-20 | @struck
+
+= chiyoda cchiyoda
+1943-01-16 | A tender for seaplanes, rebuilt as a carrier from now on | Ein Mutterschiff für Wasserflugzeuge, wird ab jetzt zum Träger umgebaut
+1943-12-21 | Rebuilding finished at Yokosuka | Umbau in Yokosuka beendet
+1944-06-20 | Bomb hit in the Philippine Sea, 20 dead | Bombentreffer in der Philippinensee, 20 Tote
+1944-10-25 | Sunk off Cape Engaño by American cruisers with about 970 men, nobody is rescued | Vor Kap Engaño von amerikanischen Kreuzern mit etwa 970 Mann versenkt, niemand wird gerettet
+1944-12-20 | @struck
+
+= chikuma cchikuma
+1935-10-01 | @laid Mitsubishi, Nagasaki
+1938-03-19 | @launch Mitsubishi, Nagasaki
+1939-05-20 | @commission
+1941-12-07 | Her seaplane scouts Pearl Harbor before the attack | Ihr Wasserflugzeug erkundet Pearl Harbor vor dem Angriff
+1942-03-01 | Takes part in sinking the American destroyer Edsall | Beteiligt an der Versenkung des amerikanischen Zerstörers Edsall
+1942-10-26 | Bombed off Santa Cruz, 190 dead | Bei Santa Cruz bombardiert, 190 Tote
+1944-10-25 | Sinks off Samar after a torpedo hit | Sinkt vor Samar nach einem Torpedotreffer
+1945-04-20 | @struck
+
+= mogami cmogami
+1931-10-27 | @laid Kure
+1934-03-14 | @launch Kure
+1935-07-28 | @commission
+1942-02-28 | Fights in the Sunda Strait against the Houston and the Perth | Kämpft in der Sundastraße gegen Houston und Perth
+1942-06-06 | Bombed after a collision with the Mikuma at Midway, 91 dead | Nach dem Zusammenstoß mit der Mikuma bei Midway bombardiert, 91 Tote
+1942-09-01 | Rebuilding begins at Sasebo, seaplanes instead of the two after turrets | Umbau in Sasebo beginnt, Wasserflugzeuge statt der beiden achteren Türme
+1943-11-05 | Bomb hit at Rabaul, 19 dead | Bombentreffer bei Rabaul, 19 Tote
+1944-10-25 | Sunk after the battle in the Surigao Strait, 192 dead | Nach der Schlacht in der Surigaostraße versenkt, 192 Tote
+
+= chokai cchokai
+1928-03-26 | @laid Mitsubishi, Nagasaki
+1931-04-05 | @launch Mitsubishi, Nagasaki
+1932-06-30 | @commission
+1942-04 | Raid into the Bay of Bengal against merchant ships | Vorstoß in den Golf von Bengalen gegen Handelsschiffe
+1942-08-09 | Admiral Mikawa’s flagship off Savo Island, 34 dead | Admiral Mikawas Flaggschiff vor der Insel Savo, 34 Tote
+1944-10-25 | Crippled off Samar and sunk by the Fujinami | Vor Samar bewegungsunfähig und von der Fujinami versenkt
+1944-10-27 | Her rescued crew dies when the Fujinami is sunk | Die gerettete Besatzung stirbt beim Untergang der Fujinami
+1944-12-20 | @struck
+
+= suzuya csuzuya
+1933-12-11 | @laid Yokosuka
+1934-11-20 | @launch Yokosuka
+1937-10-31 | @commission
+1941-12-08 | Covers the landing in Malaya | Deckt die Landung in Malaya
+1942-04-06 | Sinks merchant ships in the Bay of Bengal | Versenkt Handelsschiffe im Golf von Bengalen
+1942-11-14 | Shells the airfield on Guadalcanal | Beschießt den Flugplatz auf Guadalcanal
+1944-10-25 | Sinks off Samar, 247 dead, 402 rescued | Sinkt vor Samar, 247 Tote, 402 Gerettete
+1944-12-20 | @struck
+
+= myoko cmyoko
+1924-10-25 | @laid Yokosuka
+1927-04-16 | @launch Yokosuka
+1929-07-31 | @commission
+1936-06-29 | First rebuilding finished at Sasebo | Erster Umbau in Sasebo beendet
+1941-04-28 | Second rebuilding finished at Kure | Zweiter Umbau in Kure beendet
+1942-01-04 | Bomb hit near Davao | Bombentreffer bei Davao
+1943-11-02 | Collides with the Hatsukaze in Empress Augusta Bay | Stößt in der Kaiserin-Augusta-Bucht mit der Hatsukaze zusammen
+1944-10-24 | Torpedoed in the Sibuyan Sea | In der Sibuyansee torpediert
+1944-12-13 | Torpedoed by the submarine Bergall and towed to Singapore, never repaired | Vom U-Boot Bergall torpediert und nach Singapur geschleppt, nie mehr repariert
+1946-07-08 | Scuttled off Port Swettenham in Malaya | Vor Port Swettenham in Malaya versenkt
