@@ -614,6 +614,28 @@ final class RemoteTests: XCTestCase {
         snapshot("moon list")
     }
     /// An event of the history section leads to its flight, which starts at once.
+    func testMoonZoomOut() {
+        let app=launch("moon")
+        let stage=app.descendants(matching:.any)["moonStage"].firstMatch
+        XCTAssertTrue(stage.waitForExistence(timeout:30))
+        expectation(for:NSPredicate(format:"value == 'moon'"),evaluatedWith:stage)
+        waitForExpectations(timeout:40)
+        focus(app.buttons["flight apollo17"],.down,in:app)
+        remote.press(.select)
+        expectation(for:NSPredicate(format:"value == 'site'"),evaluatedWith:stage)
+        waitForExpectations(timeout:20)
+        sleep(3)
+        focus(app.buttons["Turn"],.right,in:app)
+        remote.press(.select)
+        sleep(1)
+        for _ in 0..<3 {remote.press(.select,forDuration:1);usleep(500_000)}
+        sleep(1)
+        snapshot("Landing site from far away")
+        for _ in 0..<12 where stage.value as? String=="site" {remote.press(.select,forDuration:1);usleep(700_000)}
+        sleep(2)
+        XCTAssertEqual(stage.value as? String,"moon")
+        snapshot("The whole Moon from a landing site")
+    }
     func testMoonFromHistory() {
         let app=launch("history",["-region","ŏ","-event","1969 Apollo 11 lands on the Moon"])
         let link=app.buttons["moonFlight"]
