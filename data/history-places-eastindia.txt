@@ -1,0 +1,44 @@
+EiAceh 95.318 5.556 Banda Aceh
+EiSurat 72.812 21.196 Surat
+EiDeptford -0.026 51.486 Deptford
+EiMasulipatam 81.137 16.178 Masulipatam
+EiHirado 129.555 33.371 Hirado
+EiBogue 113.63 22.8 Bocca Tigris below Canton~Bocca Tigris unterhalb von Kanton
+EiHouse -0.0822 51.5131 London · East India House
+EiBombay 72.837 18.934 Bombay · Mumbai
+EiBencoolen 102.252 -3.787 Fort Marlborough, Bencoolen~Fort Marlborough, Benkulen
+EiDelhi 77.241 28.656 Delhi
+EiSpitalfields -0.074 51.519 Spitalfields, London
+EiArcot 79.332 12.905 Arcot
+EiBuxar 83.977 25.565 Buxar
+EiAllahabad 81.879 25.429 Allahabad
+EiMadras 80.287 13.08 Madras · Fort St George
+EiMurshidabad 88.268 24.186 Murshidabad
+EiWestminster -0.1246 51.4995 Westminster
+EiPatna 85.158 25.62 Patna · opium godowns~Patna · Opiumlager
+EiCalcutta 88.346 22.568 Calcutta · Kolkata~Kalkutta · Kolkata
+EiPollilur 79.70 12.96 Pollilur
+EiPortoNovo 79.756 11.49 Porto Novo
+EiBenares 83.018 25.282 Benares · Varanasi
+EiGrosvenor 29.905 -31.375 Lambasi Bay, Pondoland~Lambasi-Bucht, Pondoland
+EiMangalore 74.835 12.86 Mangalore
+EiCanton 113.253 23.111 Canton · Thirteen Factories~Kanton · Dreizehn Faktoreien
+EiSeringapatam 76.68 12.424 Seringapatam
+EiChengde 117.938 40.987 Chengde
+EiAssaye 75.888 20.238 Assaye
+EiWeymouth -2.391 50.582 Off Weymouth~Vor Weymouth
+EiVellore 79.129 12.921 Vellore
+EiBlackwall -0.002 51.509 East India Docks, Blackwall
+EiHindoostane -0.1577 51.5166 George Street, London
+EiBatavia 106.866 -6.217 Meester Cornelis, Batavia
+EiSagauli 84.743 26.77 Sagauli
+EiPeking 116.26 39.999 Summer Palace, Peking~Sommerpalast, Peking
+EiBarrackpore 88.365 22.764 Barrackpore
+EiMalacca 102.249 2.192 Malacca~Malakka
+EiGandamak 70.02 34.30 Gandamak
+EiMiani 68.40 25.44 Miani
+EiSatara 73.998 17.68 Satara
+EiThana 72.976 19.186 Thana · Thane
+EiBhognadih 87.67 24.98 Bhognadih
+EiLucknow 80.913 26.87 Lucknow
+EiGwalior 78.17 26.22 Gwalior

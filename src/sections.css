@@ -82,7 +82,7 @@
 #battle.tabbed #battleChoice{max-width:100%}
 @media(max-width:1560px){#battle.tabbed .battleTop>span{display:none}}
 @media(max-width:560px){
-  #battle.tabbed :is(.brand,.spacer,.languageChoice){display:none}
+  #battle.tabbed :is(.brand,.spacer,.languageChoice,#backBattle){display:none}
   #battle.tabbed .battleTop{padding:0 6px!important;gap:5px}
   #battle.tabbed .battleTop h1{flex:1;min-width:0}
   #battle.tabbed #battleChoice{width:100%;font-size:14px;padding-left:8px}
@@ -92,3 +92,12 @@
 .tabbed .brand:not(#_){color:var(--text);text-decoration:none}
 /* Eight tabs leave no room for the words beside the two globe buttons. */
 @media(min-width:901px) and (max-width:1300px){#atlas.tabbed .projections span{display:none}}
+
+/* The way back stands first in every header, and not at all on a start page with nothing before it. */
+.goBack.icon:not(#_#_){display:grid;place-items:center;flex:none;width:36px;height:36px;min-width:0;padding:0;border:1px solid var(--edge);border-radius:9px;background:none;color:var(--accent)}
+.goBack.icon:not(#_#_):hover{background:var(--tint)}
+.goBack.icon:not(#_#_) svg{display:block;width:19px;height:19px}
+.goBack.icon:not(#_#_):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.atStart .goBack.icon:not(#_#_),.tabbed#genealogy [data-trail]{display:none}
+/* No room for the sign here. It leads to the start page as the first tab does. */
+@media(max-width:560px),(min-width:901px) and (max-width:1100px){.sectioned>header .brand:not(#_),#research.tabbed .brand:not(#_){display:none}}

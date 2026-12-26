@@ -1,8 +1,9 @@
 import {withPro} from './pro.js'
+import {leaving} from './trail.js'
 import {language,t as tr,extraTexts,onLanguage,languageButton,translateTemplate} from './i18n.js'
 import {setScene} from './music.js'
 import {musicButton} from './musicSwitch.js'
-import {createElement,Volume2,ArrowLeft,ChevronLeft,ChevronDown,ChevronRight,Play,Pause,RotateCcw,Swords,Hand,X,Plus,Minus,Scan} from 'lucide'
+import {createElement,Volume2,LayoutGrid,ChevronLeft,ChevronDown,ChevronRight,Play,Pause,RotateCcw,Swords,Hand,X,Plus,Minus,Scan} from 'lucide'
 import {mapDetail} from './mapDetail.js'
 import {tonePicker,onTone} from './battles/tones.js'
 import {demCredit} from './export.js'
@@ -130,7 +131,7 @@ export function createBattle(data,battles,choose){
         </feComponentTransfer>
       </filter>
     </svg>
-    <div class="battleTop"><button aria-label="All battles" title="All battles" id="backBattle">${icon(ArrowLeft)}</button>
+    <div class="battleTop"><button aria-label="All battles" title="All battles" id="backBattle">${icon(LayoutGrid)}</button>
       <h1><select id="battleChoice" aria-label="Battle">${battles.map(b=>`<option value="${b.id}"${b.id===data.id?' selected':''}>${yearText(b.year)} · ${b.name[0]}</option>`).join('')}</select></h1><span>${date[0]}</span><div class="spacer"></div>
       <button id="battleMode" class="proSign" aria-pressed="false">${sea?'3D sea view':'3D terrain'}</button>
       <button id="plateOnly" ${data.plan.drawn?'hidden':''} aria-pressed="false">Original map</button></div>
@@ -684,7 +685,7 @@ export function createBattle(data,battles,choose){
   get('#nextPhase').onclick=()=>seek(Math.floor(t-start)+1)
   range.oninput=()=>seek(+range.value)
   list.forEach((b,i)=>b.onclick=()=>seek(i,true))
-  get('#backBattle').onclick=()=>el.close()
+  get('#backBattle').onclick=()=>{leaving();el.close()}
   el.onclose=()=>{
     select(-1)
     if(sound?.toggle(false)===false)get('#seaSound').setAttribute('aria-pressed',false)
@@ -713,6 +714,11 @@ export function createBattle(data,battles,choose){
     draw(t-start)
     if(terrain)syncHand()
   })
+  el.place=()=>({time:t-start,relief:!relief.hidden})
+  el.restore=({time,relief:solid})=>{
+    seek(time)
+    if(solid===relief.hidden)mode.click()
+  }
   el.destroy=()=>{
     dropMusic()
     pause()

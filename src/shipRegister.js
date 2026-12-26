@@ -2,6 +2,7 @@ import {createElement,ArrowLeft,ArrowUpRight,Box,ChevronLeft,ChevronRight,Compas
 import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {openLink} from './links.js'
+import {leaving} from './trail.js'
 import {battles} from './battles/index.js'
 import {yearText} from './artData.js'
 import {fetch} from './files.js'
@@ -51,7 +52,7 @@ export function createShips(leave){
   musicButton(header)
   languageButton(header)
   q('[data-back]').append(icon(ArrowLeft))
-  let ships=[],byId=new Map,details,found=[],shown=0,period='',current=null,stage=null,turn=0,top=0,clear=null
+  let ships=[],byId=new Map,details,found=[],shown=0,period='',current=null,special=null,stage=null,turn=0,top=0,clear=null
 
   const nameOf=s=>t(...s.n),picture=s=>`./ships/models/${s.p}.webp`
   const span=s=>s.z&&s.z!==s.y?s.y<0&&s.z<0?`${-s.y}–${yearText({y:s.z})}`:`${yearText({y:s.y})} – ${yearText({y:s.z})}`:yearText({y:s.y})
@@ -118,17 +119,19 @@ export function createShips(leave){
     return [box,host,type]
   }
   function bar(s){
-    const list=found.includes(s)?found:ships,i=list.indexOf(s),step=by=>{const n=list[i+by];return Object.assign(button('',()=>show(n),by<0&&icon(ChevronLeft),make('span','',n?nameOf(n):''),by>0&&icon(ChevronRight)),{disabled:!n,title:by<0?t('Previous ship','Voriges Schiff'):t('Next ship','Nächstes Schiff')})}
+    const list=found.includes(s)?found:ships,i=list.indexOf(s),step=by=>{const n=list[i+by];return Object.assign(button('',()=>show(n,false),by<0&&icon(ChevronLeft),make('span','',n?nameOf(n):''),by>0&&icon(ChevronRight)),{disabled:!n,title:by<0?t('Previous ship','Voriges Schiff'):t('Next ship','Nächstes Schiff')})}
     return make('div','shipBar',button('all',()=>back(),icon(ArrowLeft),t('All ships','Alle Schiffe')),make('div','spacer'),step(-1),step(1))
   }
   const specialCard=id=>{const {title,text,cover}=specials[id];return button('shipSpecial',()=>showSpecial(id),cover&&Object.assign(new Image(960,640),{src:cover,alt:''}),make('span','',make('small','',t('Special','Spezial')),make('strong','',t(...title)),make('span','',t(...text))))}
   function quiet(){stage?.dispose();stage=null;clear?.();clear=null;turn++}
   /** Opens the page of a special, from src/shipSpecials.js. */
   async function showSpecial(id){
+    leaving()
     quiet()
     const mine=turn,s=byId.get(id),host=make('div','shipSpecialPage')
     if(one.hidden)top=wall.scrollTop
     current=null
+    special=id
     one.replaceChildren(make('div','shipBar',button('all',()=>back(),icon(ArrowLeft),t('All ships','Alle Schiffe')),make('div','spacer'),button('',()=>show(s),make('span','',nameOf(s)),icon(ChevronRight))),host)
     one.hidden=false
     wall.hidden=q('.shipTools').hidden=true
@@ -137,11 +140,14 @@ export function createShips(leave){
     const {createSpecial}=await specials[id].load()
     if(mine===turn)clear=createSpecial(host)
   }
-  async function show(s){
+  // The ships beside one are leafed through, which is no step of its own.
+  async function show(s,step=s!==current){
+    if(step)leaving()
     quiet()
     const mine=turn
     if(one.hidden)top=wall.scrollTop
     current=s
+    special=null
     const d=details.ships[s.id],[box,host,type]=page(s,d)
     one.replaceChildren(bar(s),box)
     one.hidden=false
@@ -163,9 +169,10 @@ export function createShips(leave){
   /** Leads from a ship back to the wall. */
   function back(){
     if(one.hidden)return false
+    leaving()
     quiet()
     const id=current?.id
-    current=null
+    current=special=null
     one.hidden=true
     wall.hidden=q('.shipTools').hidden=false
     wall.scrollTop=top
@@ -213,8 +220,20 @@ export function createShips(leave){
   // More tiles follow before the end of the wall is in view.
   new IntersectionObserver(([e])=>{if(e.isIntersecting&&shown&&!more.hidden)draw()},{root:wall,rootMargin:'600px'}).observe(more)
   q('[data-back]').onclick=()=>back()||leave()
-  el.addEventListener('cancel',e=>{if(back())e.preventDefault()})
   el.addEventListener('close',quiet)
+  el.place=()=>{
+    const ship=current,page=special,above=top,count=shown,chosen=[search,kind,country].map(field=>field.value),was=period,told=story.getAttribute('aria-pressed')
+    return ()=>{
+      ;[search,kind,country].forEach((field,i)=>{field.value=chosen[i]})
+      period=was
+      story.setAttribute('aria-pressed',told)
+      filter()
+      while(shown<count&&!more.hidden)draw()
+      if(ship)show(ship)
+      else if(page)showSpecial(page)
+      top=above
+    }
+  }
   el.start=async link=>{
     await load()
     if(!el.open)el.showModal()

@@ -236,7 +236,7 @@ nile=unary_union([p.buffer(3e-5) for r in nile for p in polygons(r) if p.area>1e
 nile=unary_union([p.buffer(-1.6e-4).buffer(1.9e-4) for p in polygons(nile) if p.area>4e-6]).intersection(nile)
 # Barrages and bridges do not part it, and islands stay.
 isles=unary_union([Polygon(i) for p in polygons(nile) for i in p.interiors])
-for x,y in((32.557,25.317),(32.879,24.034)):nile=nile.union(nile.intersection(Point(x,y).buffer(.006)).buffer(.0022).buffer(-.0022).difference(isles))
+for x,y in((32.557,25.317),(32.879,24.034)):nile=nile.union(nile.intersection(Point(x,y).buffer(.012)).buffer(.0022).buffer(-.0022).difference(isles))
 nile=unary_union([p for p in polygons(nile) if p.area>3e-3])
 nile=unary_union([Polygon(p.exterior,[i for i in p.interiors if Polygon(i).area>4e-7]) for p in polygons(nile)])
 # Below Lake Nasser the old bed follows the line of OpenStreetMap. Its breadth of 600 m is an estimate.
