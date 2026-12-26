@@ -3,7 +3,7 @@ import {worldWarMap} from './worldWarMap.js'
 import {begin,course,free,spots,strength,vectors,write} from './vectorMap.js'
 import {language} from './i18n.js'
 
-// The U-boats of both World Wars: bases, shipyards, ships that they sank, convoy battles and the places where 938 boats were lost,
+// The U-boats of both World Wars: bases, shipyards, ships that they sank, convoy battles and the places where 951 boats were lost,
 // over the lands of the war that is in view. scripts/uboats.py builds the data. A drawing lies within 5 units around the middle.
 export const groups={
   B:['#1f5f6b','Bases','Stützpunkte','M-.8-1.9A1.9 1.9 0 1 1 .8-1.9V2.9Q2.8 2.5 3.4 .9L2.3 1.2 4.2-.9 5 1.7 4.3 1.3Q3.2 4.6 0 4.9Q-3.2 4.6-4.3 1.3L-5 1.7-4.2-.9-2.3 1.2-3.4 .9Q-2.8 2.5-.8 2.9ZM0-4.2A.7 .7 0 1 0 .1-2.8A.7 .7 0 0 0 0-4.2Z'],
@@ -53,13 +53,17 @@ export const by=(text,german)=>text.split(', ').map(name=>{
   if(/^V[A-Z]+-\d/.test(name))return german?'Staffel '+name.replace(/^\S+/,'$& der US-Marine'):'US Navy squadron '+name
   return air[force]?german?`Staffel ${number} ${air[force][1]}`:`No. ${number} Squadron ${air[force][0]}`:german&&name==='RAF aircraft'?'Flugzeug der RAF':german&&/ aircraft$/.test(name)?name.replace('Soviet','sowjetisches').replace('Brazilian','brasilianisches').replace(/(.*) aircraft/,(_,own)=>/isches$/.test(own)?own+' Flugzeug':'Flugzeug der '+own):name
 }).join(', ')
+// Boats bombed before they entered service.
+const unfinished=new Set(['U 329','U 884','U 886','U 906','U 2532','U 2537','U 4708'])
 // The card of a place where boats were lost.
 export function wreck([lon,lat,rough,boats],shown=boats){
   const many=shown.length>1
   const text=german=>shown.map(([name,date,cause,who])=>`${many?name+': ':''}${day(date,german)}, ${how[cause][german]}${who?` (${by(who,german)})`:''}.`).join(' ')
     +(rough?german?' Der Ort ist nur ungefähr bekannt.':' The place is only roughly known.':'')
   const title=shown.map(b=>b[0]).join(', ')
-  return {names:[title,title],points:[lon,lat],record:[lon,lat,title,'',['',0,0,''],many?['U-boats lost here','Hier verlorene U-Boote']:['U-boat lost here','Hier verlorenes U-Boot'],[text(0),text(1)],
+  // The ships register has the boats that served from 1935 to 1945 only.
+  const ships=shown.filter(([name,date])=>date>'1939'&&!unfinished.has(name)).map(([name])=>[name,name.toLowerCase().replace(' ','-')])
+  return {names:[title,title],points:[lon,lat],ships,record:[lon,lat,title,'',['',0,0,''],many?['U-boats lost here','Hier verlorene U-Boote']:['U-boat lost here','Hier verlorenes U-Boot'],[text(0),text(1)],
     [...new Set(shown.map(([name,date])=>date<'1939'?'https://uboat.net/wwi/fates/losses/':`https://uboat.net/boats/${name.replace(/\W/g,'').toLowerCase()}.htm`))].slice(0,3)]}
 }
 // Ships hit in each year after uboat.net, and boats lost in each year after the data of the map.
@@ -100,8 +104,8 @@ function ground(ctx,view,{lost,line,paths},{size,hidden}){
   ctx.restore()
 }
 const map=islandMap({file:'uboats/map',groups,periods,places,wide,mended:false,alone:true,routes:'uboats',prepare,ground,note:count=>[
-  `${count} places and 938 lost boats, 172 of the First and 766 of the Second World War. Boats that surrendered or were scuttled at the end are not shown. Positions follow the navies’ lists and later research. Many are only estimates, as their cards say.`,
-  `${count} Orte und 938 verlorene Boote, 172 des Ersten und 766 des Zweiten Weltkriegs. Boote, die am Ende übergeben oder selbst versenkt wurden, sind nicht eingezeichnet. Die Positionen folgen den Listen der Marinen und späterer Forschung. Viele sind nur geschätzt, wie ihre Karten sagen.`]})
+  `${count} places and 951 lost boats, 172 of the First and 779 of the Second World War. Boats that surrendered or were scuttled at the end are not shown. Positions follow the navies’ lists and later research. Many are only estimates, as their cards say.`,
+  `${count} Orte und 951 verlorene Boote, 172 des Ersten und 779 des Zweiten Weltkriegs. Boote, die am Ende übergeben oder selbst versenkt wurden, sind nicht eingezeichnet. Die Positionen folgen den Listen der Marinen und späterer Forschung. Viele sind nur geschätzt, wie ihre Karten sagen.`]})
 // One row of bars, with the value above each.
 function bars(title,values,war,colour){
   const box=document.createElement('figure'),most=Math.max(...war.map(year=>values[year]||0)),number=n=>n.toLocaleString(language==='de'?'de':'en')
