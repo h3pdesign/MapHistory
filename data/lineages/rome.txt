@@ -1,0 +1,1139 @@
+# Emperors of Rome from Augustus to Justinian and their families. Consuls stand in rome-consuls.txt.
+# Built by scripts/lineages.py. wd = Wikidata entry (CC0), from which places, dates and the picture come
+# where this file does not say otherwise. Dates: minus = BCE, ~ = about.
+area: R
+title: Emperors and consuls of Rome | Kaiser und Konsuln Roms
+lead: Every known consul from 509 BCE to 541 CE and every emperor from Augustus to Justinian, with coins and busts where they survive. | Alle bekannten Konsuln von 509 v. Chr. bis 541 n. Chr. und alle Kaiser von Augustus bis Justinian, mit Münzen und Büsten, wo es sie gibt.
+office: emperor | Emperor | Kaiser
+office: caesar | Caesar (junior emperor) | Caesar (Unterkaiser)
+office: rival | Rival emperor | Gegenkaiser
+office: consul | Consul | Konsul
+office: suffect | Suffect consul | Suffektkonsul
+
+== julio | Julio-Claudian dynasty, 27 BCE to 68 CE | Julisch-claudische Dynastie, 27 v. Chr. bis 68 n. Chr. | #9b2d30
+text: The family of Caesar and Augustus ruled the first century of the Empire. Power passed by adoption more often than from father to son. | Die Familie Caesars und Augustus’ regierte das erste Jahrhundert des Kaiserreichs. Die Macht ging öfter durch Adoption als vom Vater auf den Sohn über.
+[augustus] Augustus | Augustus
+wd: Q1405
+term: emperor -27-01-16 to 14-08-19
+father: octavius
+mother: atia
+adopted: caesar
+partner: scribonia
+partner: livia
+text: Caesar’s great-nephew and heir ended the civil wars at Actium and Alexandria. He kept the forms of the Republic but held its powers himself, and so became the first emperor. | Caesars Großneffe und Erbe beendete bei Actium und Alexandria die Bürgerkriege. Er behielt die Formen der Republik bei, vereinte ihre Vollmachten aber in seiner Hand und wurde so der erste Kaiser.
+[tiberius] Tiberius | Tiberius
+wd: Q1407
+term: emperor 14-09-18 to 37-03-16
+father: tibclaudiusnero
+mother: livia
+adopted: augustus
+partner: vipsania
+partner: julia
+text: An experienced general on the Rhine and Danube, adopted by Augustus at the age of 44. He left a full treasury, and spent his last ten years on Capri while Sejanus grew powerful in Rome. | Der erfahrene Feldherr an Rhein und Donau wurde mit 44 Jahren von Augustus adoptiert. Er hinterließ eine volle Staatskasse und verbrachte seine letzten zehn Jahre auf Capri, während in Rom Sejan mächtig wurde.
+[caligula] Caligula | Caligula
+wd: Q1409
+term: emperor 37-03-18 to 41-01-24
+father: germanicus
+mother: agrippinamaior
+adopted: tiberius
+text: The son of the popular Germanicus grew up in army camps, where he got his nickname, “little boot”. After less than four years officers of the Praetorian Guard murdered him. | Der Sohn des beliebten Germanicus wuchs in Heerlagern auf, wo er seinen Beinamen „Stiefelchen“ bekam. Nach nicht einmal vier Jahren ermordeten ihn Offiziere der Prätorianergarde.
+[claudius] Claudius | Claudius
+wd: Q1411
+term: emperor 41-01-24 to 54-10-13
+father: drususmaior
+mother: antoniaminor
+partner: messalina
+partner: agrippinaminor
+text: The Praetorians made Caligula’s uncle emperor. He began the conquest of Britain in 43, built the harbour near Ostia and two great aqueducts, and was said to have been poisoned by his wife Agrippina. | Die Prätorianer erhoben Caligulas Onkel zum Kaiser. Er begann 43 die Eroberung Britanniens, baute den Hafen bei Ostia und zwei große Aquädukte und soll von seiner Frau Agrippina vergiftet worden sein.
+[nero] Nero | Nero
+wd: Q1413
+term: emperor 54-10-13 to 68-06-09
+father: ahenobarbus
+mother: agrippinaminor
+adopted: claudius
+partner: octaviaclaudia
+partner: poppaea
+text: He came to power at 16 and ruled well at first, guided by Seneca and Burrus. After the great fire of 64, the murders in his family and the revolts in Gaul and Spain, the Senate outlawed him and he killed himself. | Er kam mit 16 Jahren an die Macht und regierte zuerst gut, beraten von Seneca und Burrus. Nach dem großen Brand von 64, den Morden in seiner Familie und den Aufständen in Gallien und Spanien ächtete ihn der Senat, und er tötete sich.
+
+== four | Year of the Four Emperors, 68 to 69 | Vierkaiserjahr, 68 bis 69 | #7a6a53
+text: After Nero’s death the armies found out that they could make emperors outside Rome. | Nach Neros Tod entdeckten die Heere, dass sie auch außerhalb Roms Kaiser machen konnten.
+[galba] Galba | Galba
+wd: Q1414
+term: emperor 68-06-08 to 69-01-15
+text: The governor of Spain was over 70 when he took power. He refused the soldiers the money they had been promised, and the Praetorians killed him in the Forum. | Der Statthalter in Spanien war über 70, als er die Macht übernahm. Er verweigerte den Soldaten das versprochene Geld, und die Prätorianer töteten ihn auf dem Forum.
+[otho] Otho | Otho
+wd: Q1416
+term: emperor 69-01-15 to 69-04-16
+text: Once a friend of Nero and the first husband of Poppaea, he ruled for three months. After losing the battle of Bedriacum he took his own life. | Der frühere Freund Neros und erste kaiserliche Ehemann Poppaeas regierte drei Monate. Nach der verlorenen Schlacht von Bedriacum nahm er sich das Leben.
+[vitellius] Vitellius | Vitellius
+wd: Q1417
+term: emperor 69-04-19 to 69-12-20
+text: The legions on the Rhine made their commander emperor. When Vespasian’s troops took Rome in December they dragged him through the city and killed him. | Die Legionen am Rhein machten ihren Befehlshaber zum Kaiser. Als Vespasians Truppen im Dezember Rom einnahmen, schleiften sie ihn durch die Stadt und töteten ihn.
+
+== flavian | Flavian dynasty, 69 to 96 | Flavische Dynastie, 69 bis 96 | #a8641f
+text: A family of tax officials from the Sabine country restored order and built the Colosseum. | Eine Familie von Steuerpächtern aus dem Sabinerland stellte die Ordnung wieder her und baute das Kolosseum.
+[vespasian] Vespasian | Vespasian
+wd: Q1419
+term: emperor 69-07-01 to 79-06-23
+partner: domitilla
+text: He was fighting the Jewish revolt when the legions of the East made him emperor. He put the state’s money in order and began the Colosseum on the site of Nero’s lake. | Er kämpfte gegen den Jüdischen Aufstand, als ihn die Legionen des Ostens zum Kaiser machten. Er ordnete die Staatsfinanzen und begann das Kolosseum an der Stelle von Neros See.
+[titus] Titus | Titus
+wd: Q1421
+term: emperor 79-06-24 to 81-09-13
+father: vespasian
+mother: domitilla
+text: As a general he took and destroyed Jerusalem in 70. His two years as emperor saw the eruption of Vesuvius, a fire in Rome and the opening of the Colosseum. | Als Feldherr eroberte und zerstörte er 70 Jerusalem. In seine zwei Jahre als Kaiser fallen der Ausbruch des Vesuv, ein Brand in Rom und die Eröffnung des Kolosseums.
+[domitian] Domitian | Domitian
+wd: Q1423
+term: emperor 81-09-14 to 96-09-18
+father: vespasian
+mother: domitilla
+partner: domitialongina
+text: He strengthened the frontier on the Rhine and Danube and built the palace on the Palatine. He ruled openly as a master, had senators executed, and was murdered in his palace. | Er befestigte die Grenze an Rhein und Donau und baute den Palast auf dem Palatin. Er herrschte offen als Herr, ließ Senatoren hinrichten und wurde in seinem Palast ermordet.
+
+== adoptive | Nerva to Commodus, 96 to 192 | Nerva bis Commodus, 96 bis 192 | #2f6b4f
+text: Five emperors in a row adopted their successor, mostly because they had no son of their own. Under Trajan the Empire reached its greatest extent. | Mehrere Kaiser nacheinander adoptierten ihren Nachfolger, meist weil sie keinen eigenen Sohn hatten. Unter Trajan erreichte das Reich seine größte Ausdehnung.
+[nerva] Nerva | Nerva
+wd: Q1424
+term: emperor 96-09-18 to 98-01-27
+text: The Senate chose the elderly lawyer after Domitian’s murder. Under pressure from the Guard he adopted the general Trajan. | Der Senat wählte den alten Juristen nach dem Mord an Domitian. Unter dem Druck der Garde adoptierte er den Feldherrn Trajan.
+[trajan] Trajan | Trajan
+wd: Q1425
+term: emperor 98-01-28 to 117-08-08
+father: trajanpater
+adopted: nerva
+partner: plotina
+text: The first emperor from a province came from Italica in Spain. He conquered Dacia and marched to the Persian Gulf, and his column in Rome tells of the Dacian wars. | Der erste Kaiser aus einer Provinz stammte aus Italica in Spanien. Er eroberte Dakien und zog bis zum Persischen Golf; seine Säule in Rom erzählt von den Dakerkriegen.
+[hadrian] Hadrian | Hadrian
+wd: Q1427
+term: emperor 117-08-11 to 138-07-10
+adopted: trajan
+partner: sabina
+text: He gave up Trajan’s last conquests and secured the frontiers, with the Wall in Britain among other works. He spent about half of his reign travelling through the provinces. | Er gab Trajans letzte Eroberungen auf und sicherte die Grenzen, unter anderem mit dem Wall in Britannien. Etwa die Hälfte seiner Regierungszeit reiste er durch die Provinzen.
+[antoninus] Antoninus Pius | Antoninus Pius
+wd: Q1429
+term: emperor 138-07-10 to 161-03-07
+adopted: hadrian
+partner: faustinamaior
+text: His 23 years were the quietest of the Empire. He never left Italy as emperor, while his governor pushed the frontier in Britain north to the Antonine Wall. | Seine 23 Jahre waren die ruhigsten des Kaiserreichs. Er verließ Italien als Kaiser nie, während sein Statthalter die Grenze in Britannien bis zum Antoninuswall nach Norden schob.
+[marcus] Marcus Aurelius | Mark Aurel
+wd: Q1430
+term: emperor 161-03-07 to 180-03-17
+father: anniusverus
+mother: domitialucilla
+adopted: antoninus
+partner: faustinaminor
+text: The philosopher on the throne spent much of his reign at war with the Marcomanni and Quadi on the Danube, where he wrote his Meditations. A plague brought back from the East killed large numbers of people. | Der Philosoph auf dem Thron stand lange im Krieg gegen Markomannen und Quaden an der Donau, wo er seine Selbstbetrachtungen schrieb. Eine aus dem Osten eingeschleppte Seuche tötete sehr viele Menschen.
+[verus] Lucius Verus | Lucius Verus
+wd: Q1433
+term: emperor 161-03-07 to 169-01
+father: aeliuscaesar
+adopted: antoninus
+partner: lucilla
+text: Marcus Aurelius made his adoptive brother co-emperor, the first time that two emperors ruled together. He held the command in the war against the Parthians. | Mark Aurel machte seinen Adoptivbruder zum Mitkaiser, erstmals regierten zwei Kaiser gemeinsam. Er führte den Oberbefehl im Krieg gegen die Parther.
+[avidius] Avidius Cassius | Avidius Cassius
+wd: Q299291
+term: rival 175-04 to 175-07
+text: The victor over the Parthians was proclaimed emperor in Syria and Egypt on a false report that Marcus Aurelius had died. His own officers killed him after three months. | Der Sieger über die Parther wurde in Syrien und Ägypten zum Kaiser ausgerufen, weil Mark Aurel irrtümlich für tot galt. Nach drei Monaten töteten ihn seine eigenen Offiziere.
+[commodus] Commodus | Commodus
+wd: Q1434
+term: emperor 177 to 192-12-31
+father: marcus
+mother: faustinaminor
+partner: crispina
+text: The first emperor born to a reigning emperor made peace on the Danube. He fought as a gladiator, had himself shown as Hercules, and was strangled on the last day of 192. | Der erste Kaiser, der als Sohn eines regierenden Kaisers geboren wurde, schloss Frieden an der Donau. Er trat als Gladiator auf, ließ sich als Herkules darstellen und wurde am letzten Tag des Jahres 192 erwürgt.
+
+== severan | Year of the Five Emperors and Severan dynasty, 193 to 235 | Fünfkaiserjahr und Severer, 193 bis 235 | #5a4a8a
+text: Septimius Severus from Africa won the civil war. The women of his wife’s Syrian family held much of the power after him. | Septimius Severus aus Afrika gewann den Bürgerkrieg. Nach ihm hatten die Frauen aus der syrischen Familie seiner Gattin viel Macht.
+[pertinax] Pertinax | Pertinax
+wd: Q1436
+term: emperor 193-01-01 to 193-03-28
+text: The son of a freed slave rose to be general and city prefect. He tried to bring back discipline, and the Praetorians killed him after 87 days. | Der Sohn eines Freigelassenen stieg zum Feldherrn und Stadtpräfekten auf. Er wollte die Disziplin wiederherstellen, und die Prätorianer töteten ihn nach 87 Tagen.
+[didius] Didius Julianus | Didius Iulianus
+wd: Q1440
+term: emperor 193-03-28 to 193-06-01
+text: He won the throne when the Praetorians sold it to the highest bidder. The Senate had him executed as Septimius Severus came near Rome. | Er gewann den Thron, als die Prätorianer ihn an den Meistbietenden verkauften. Der Senat ließ ihn hinrichten, als Septimius Severus sich Rom näherte.
+[niger] Pescennius Niger | Pescennius Niger
+wd: Q201053
+term: rival 193-04 to 194
+text: The governor of Syria was proclaimed emperor in Antioch. Septimius Severus beat him at Issus, and he was killed on his flight. | Der Statthalter Syriens wurde in Antiochia zum Kaiser ausgerufen. Septimius Severus schlug ihn bei Issos, und er wurde auf der Flucht getötet.
+[albinus] Clodius Albinus | Clodius Albinus
+wd: Q237960
+term: caesar 193 to 195
+term: rival 196 to 197-02-19
+text: Severus first made the governor of Britain his junior emperor, then dropped him. Albinus crossed to Gaul and lost the great battle of Lugdunum. | Severus machte den Statthalter Britanniens zuerst zum Unterkaiser und ließ ihn dann fallen. Albinus setzte nach Gallien über und verlor die große Schlacht bei Lugdunum.
+[severus] Septimius Severus | Septimius Severus
+wd: Q1442
+term: emperor 193-04-09 to 211-02-04
+partner: juliadomna
+text: Born in Lepcis Magna in Africa, he beat all his rivals, took northern Mesopotamia from the Parthians and raised the pay of the army. He died in York during a war against the peoples of Caledonia. | Der in Lepcis Magna in Afrika Geborene schlug alle Rivalen, nahm den Parthern Nordmesopotamien ab und erhöhte den Sold des Heeres. Er starb in York während eines Krieges gegen die Völker Kaledoniens.
+[caracalla] Caracalla | Caracalla
+wd: Q1446
+term: emperor 198-01-28 to 217-04-08
+father: severus
+mother: juliadomna
+partner: plautilla
+text: He had his brother Geta killed in 211. In 212 he gave Roman citizenship to nearly all free people of the Empire, and he built the great baths in Rome that bear his name. | Er ließ 211 seinen Bruder Geta töten. 212 verlieh er fast allen freien Bewohnern des Reiches das römische Bürgerrecht, und er baute in Rom die großen Thermen, die seinen Namen tragen.
+[geta] Geta | Geta
+wd: Q183089
+term: emperor 209 to 211-12
+father: severus
+mother: juliadomna
+text: He was to rule jointly with his brother Caracalla, who had him murdered in their mother’s arms. His name and pictures were then erased all over the Empire. | Er sollte gemeinsam mit seinem Bruder Caracalla regieren, der ihn in den Armen der Mutter ermorden ließ. Sein Name und seine Bilder wurden danach im ganzen Reich getilgt.
+[macrinus] Macrinus | Macrinus
+wd: Q1752
+term: emperor 217-04-11 to 218-06-08
+text: The Praetorian prefect from Mauretania followed the murdered Caracalla, the first emperor who was not a senator. | Der Prätorianerpräfekt aus Mauretanien folgte auf den ermordeten Caracalla, als erster Kaiser, der kein Senator war.
+[diadumenian] Diadumenian | Diadumenianus
+wd: Q46840
+term: caesar 217 to 218
+term: emperor 218-05 to 218-06
+father: macrinus
+text: Macrinus named his son, about nine years old, junior emperor and in the end co-emperor. He was caught and killed while fleeing to the Parthians. | Macrinus ernannte seinen etwa neunjährigen Sohn zum Unterkaiser und zuletzt zum Mitkaiser. Auf der Flucht zu den Parthern wurde er gefasst und getötet.
+[elagabalus] Elagabalus | Elagabal
+wd: Q1762
+term: emperor 218-05-16 to 222-03
+father: marcellusvarius
+mother: soaemias
+text: The young priest of the sun god of Emesa came to the throne at 14 through his grandmother Julia Maesa. He brought his god to Rome and was murdered at 18. | Der junge Priester des Sonnengottes von Emesa kam mit 14 Jahren durch seine Großmutter Julia Maesa auf den Thron. Er brachte seinen Gott nach Rom und wurde mit 18 ermordet.
+[alexander] Severus Alexander | Severus Alexander
+wd: Q1769
+term: emperor 222-03-13 to 235-03
+mother: mamaea
+adopted: elagabalus
+text: He ruled from the age of 13 under the guidance of his mother Julia Mamaea. Soldiers on the Rhine killed both when he tried to buy peace from the Germans. | Er regierte ab 13 Jahren unter Anleitung seiner Mutter Julia Mamaea. Soldaten am Rhein töteten beide, als er von den Germanen den Frieden erkaufen wollte.
+
+== soldier | Soldier emperors, 235 to 284 | Soldatenkaiser, 235 bis 284 | #6b5b45
+text: In fifty years more than twenty emperors and many rivals followed each other, while Goths, Germans and Persians broke through the frontiers. Many are known mainly from their coins. | In fünfzig Jahren folgten mehr als zwanzig Kaiser und viele Gegenkaiser aufeinander, während Goten, Germanen und Perser die Grenzen durchbrachen. Viele kennt man vor allem durch ihre Münzen.
+[maximinus] Maximinus Thrax | Maximinus Thrax
+wd: Q1777
+term: emperor 235-03 to 238-05
+text: The first emperor who had risen from the ranks fought successfully in Germany and never came to Rome as emperor. His own soldiers killed him during the siege of Aquileia. | Der erste Kaiser, der aus dem Mannschaftsstand aufgestiegen war, kämpfte erfolgreich in Germanien und kam als Kaiser nie nach Rom. Bei der Belagerung von Aquileia töteten ihn seine eigenen Soldaten.
+[maximus] Maximus Caesar | Maximus Caesar
+wd: Q518890
+term: caesar 236 to 238-05
+father: maximinus
+text: The son of Maximinus Thrax was named junior emperor and killed together with his father near Aquileia. | Der Sohn des Maximinus Thrax wurde zum Unterkaiser ernannt und zusammen mit seinem Vater bei Aquileia getötet.
+[gordian1] Gordian I | Gordian I.
+wd: Q1782
+term: emperor 238-01 to 238-01
+text: Rich landowners in Africa rose against taxes and made their aged governor emperor. He killed himself after about three weeks, when his son had fallen. | Reiche Grundbesitzer in Afrika erhoben sich gegen die Steuern und machten ihren betagten Statthalter zum Kaiser. Nach etwa drei Wochen tötete er sich, als sein Sohn gefallen war.
+[gordian2] Gordian II | Gordian II.
+wd: Q1803
+term: emperor 238-01 to 238-01
+father: gordian1
+text: He ruled with his father and fell at Carthage against the troops of the governor of Numidia. | Er regierte mit seinem Vater und fiel bei Karthago gegen die Truppen des Statthalters von Numidien.
+[pupienus] Pupienus | Pupienus
+wd: Q1797
+term: emperor 238-02 to 238-05
+text: The Senate chose him and Balbinus as joint emperors against Maximinus. The Praetorians murdered both after 99 days. | Der Senat wählte ihn und Balbinus als gemeinsame Kaiser gegen Maximinus. Die Prätorianer ermordeten beide nach 99 Tagen.
+[balbinus] Balbinus | Balbinus
+wd: Q1805
+term: emperor 238-02 to 238-05
+text: He looked after affairs in Rome while his colleague Pupienus raised troops. His marble sarcophagus with his portrait survives. | Er führte die Geschäfte in Rom, während sein Kollege Pupienus Truppen aushob. Sein Marmorsarkophag mit seinem Bildnis ist erhalten.
+[gordian3] Gordian III | Gordian III.
+wd: Q1812
+term: emperor 238-05 to 244-02
+mother: gordiana
+partner: tranquillina
+text: He became emperor at 13. His father-in-law Timesitheus led the government and a successful war against the Persians, in which Gordian himself died on the Euphrates. | Er wurde mit 13 Jahren Kaiser. Sein Schwiegervater Timesitheus führte die Regierung und einen erfolgreichen Krieg gegen die Perser, in dem Gordian selbst am Euphrat starb.
+[sabinianus] Sabinianus | Sabinianus
+wd: Q453041
+term: rival 240 to 240
+text: He was proclaimed emperor in Africa and defeated by the governor of Mauretania. | Er wurde in Afrika zum Kaiser ausgerufen und vom Statthalter Mauretaniens besiegt.
+nopicture: No portrait and no coin of him is known. | Von ihm ist weder ein Bildnis noch eine Münze bekannt.
+[philip] Philip the Arab | Philippus Arabs
+wd: Q1817
+term: emperor 244-02 to 249-09
+partner: otacilia
+text: The Praetorian prefect came from the south of Syria. He made peace with Persia, and in 248 he celebrated the thousandth birthday of Rome. | Der Prätorianerpräfekt stammte aus dem Süden Syriens. Er schloss Frieden mit Persien und feierte 248 das tausendjährige Bestehen Roms.
+[philip2] Philip II | Philippus II.
+wd: Q318865
+term: caesar 244 to 247
+term: emperor 247 to 249
+father: philip
+mother: otacilia
+text: Philip’s son became co-emperor at about ten and was killed after his father’s defeat. | Philipps Sohn wurde mit etwa zehn Jahren Mitkaiser und nach der Niederlage seines Vaters getötet.
+[pacatian] Pacatian | Pacatianus
+wd: Q263444
+term: rival 248 to 249
+text: Troops on the Danube proclaimed him against Philip and soon killed him. He is known almost only from his coins. | Truppen an der Donau erhoben ihn gegen Philippus und töteten ihn bald darauf. Man kennt ihn fast nur durch seine Münzen.
+[jotapian] Jotapian | Iotapianus
+wd: Q176536
+term: rival ~249 to ~249
+text: He led a revolt in the East against high taxes. A small number of coins with his portrait survive. | Er führte im Osten einen Aufstand gegen hohe Steuern an. Wenige Münzen mit seinem Bildnis sind erhalten.
+[silbannacus] Silbannacus | Silbannacus
+wd: Q442570
+term: rival ~249 to ~253
+text: No ancient writer mentions him. Two coins are the only proof that he existed. | Kein antiker Autor nennt ihn. Nur zwei Münzen belegen, dass es ihn gab.
+[decius] Decius | Decius
+wd: Q1830
+term: emperor 249-09 to 251-06
+partner: etruscilla
+text: He ordered everyone in the Empire to sacrifice to the gods, which led to the first persecution of Christians everywhere. He fell at Abrittus against the Goths, the first emperor to die in battle with a foreign enemy. | Er befahl allen Bewohnern des Reiches, den Göttern zu opfern; so kam es zur ersten reichsweiten Christenverfolgung. Er fiel bei Abrittus gegen die Goten, als erster Kaiser im Kampf gegen einen äußeren Feind.
+[etruscus] Herennius Etruscus | Herennius Etruscus
+wd: Q273253
+term: caesar 250 to 251
+term: emperor 251 to 251-06
+father: decius
+mother: etruscilla
+text: Decius made his elder son co-emperor. Both fell in the marshes at Abrittus in 251. | Decius machte seinen älteren Sohn zum Mitkaiser. Beide fielen 251 in den Sümpfen bei Abrittus.
+[hostilian] Hostilian | Hostilian
+wd: Q46837
+term: caesar 250 to 251
+term: emperor 251-06 to 251-11
+father: decius
+mother: etruscilla
+adopted: gallus
+text: Decius’ younger son survived in Rome, was recognised by Trebonianus Gallus and died a few months later, probably of the plague. | Decius’ jüngerer Sohn überlebte in Rom, wurde von Trebonianus Gallus anerkannt und starb wenige Monate später, wahrscheinlich an der Seuche.
+[gallus] Trebonianus Gallus | Trebonianus Gallus
+wd: Q171023
+term: emperor 251-06 to 253-08
+text: The army proclaimed him after the defeat at Abrittus. He let the Goths withdraw with their booty and paid them, and his soldiers killed him when Aemilian marched on Italy. | Das Heer erhob ihn nach der Niederlage von Abrittus. Er ließ die Goten mit ihrer Beute abziehen und zahlte ihnen Gelder; seine Soldaten töteten ihn, als Aemilianus gegen Italien zog.
+[volusian] Volusian | Volusianus
+wd: Q202222
+term: caesar 251 to 251
+term: emperor 251-11 to 253-08
+father: gallus
+text: The son and co-emperor of Trebonianus Gallus died together with his father. | Der Sohn und Mitkaiser des Trebonianus Gallus starb zusammen mit seinem Vater.
+[aemilian] Aemilian | Aemilianus
+wd: Q177980
+term: emperor 253-08 to 253-10
+text: He beat the Goths on the Danube and was made emperor for it. After about three months his troops killed him as Valerian came closer. | Er schlug die Goten an der Donau und wurde dafür zum Kaiser erhoben. Nach etwa drei Monaten töteten ihn seine Truppen, als Valerian heranrückte.
+[uranius] Uranius Antoninus | Uranius Antoninus
+wd: Q259150
+term: rival 253 to 254
+text: A priest of Emesa who organised the defence against the Persians and struck his own coins. | Ein Priester aus Emesa, der die Abwehr gegen die Perser leitete und eigene Münzen prägte.
+[valerian] Valerian | Valerian
+wd: Q46750
+term: emperor 253-10 to 260-06
+partner: mariniana
+text: He gave the West to his son and marched east himself. The Persian king Shapur I took him prisoner near Edessa in 260, and he died in captivity. | Er überließ seinem Sohn den Westen und zog selbst nach Osten. Der Perserkönig Schapur I. nahm ihn 260 bei Edessa gefangen, und er starb in Gefangenschaft.
+[gallienus] Gallienus | Gallienus
+wd: Q104475
+term: emperor 253-10 to 268-09
+father: valerian
+mother: mariniana
+partner: salonina
+text: He ruled alone after his father’s capture, while Gaul and Palmyra went their own way. He created a strong mobile cavalry and ended the persecution of the Christians. | Nach der Gefangennahme seines Vaters regierte er allein, während Gallien und Palmyra eigene Wege gingen. Er schuf eine starke bewegliche Reiterei und beendete die Christenverfolgung.
+[valerian2] Valerian II | Valerian II.
+wd: Q552224
+term: caesar 256 to 258
+father: gallienus
+mother: salonina
+text: Gallienus’ elder son was junior emperor on the Danube and died young. | Gallienus’ älterer Sohn war Unterkaiser an der Donau und starb jung.
+[saloninus] Saloninus | Saloninus
+wd: Q297494
+term: caesar 258 to 260
+term: emperor 260 to 260
+father: gallienus
+mother: salonina
+text: Gallienus’ younger son represented his father in Cologne, where Postumus besieged him and had him killed. | Gallienus’ jüngerer Sohn vertrat den Vater in Köln, wo Postumus ihn belagerte und töten ließ.
+[ingenuus] Ingenuus | Ingenuus
+wd: Q114072
+term: rival 260 to 260
+text: The governor of Pannonia was proclaimed emperor after Valerian’s capture and beaten at Mursa. | Der Statthalter Pannoniens wurde nach Valerians Gefangennahme zum Kaiser erhoben und bei Mursa geschlagen.
+nopicture: No genuine portrait or coin of him is known. | Von ihm ist kein echtes Bildnis und keine echte Münze bekannt.
+[regalian] Regalian | Regalianus
+wd: Q333799
+term: rival 260 to 260
+text: He seized power at Carnuntum and had older coins struck over with his portrait and that of his wife Dryantilla. | Er übernahm in Carnuntum die Macht und ließ ältere Münzen mit seinem Bildnis und dem seiner Frau Dryantilla überprägen.
+[macrianus] Macrianus | Macrianus
+wd: Q378624
+term: rival 260 to 261
+father: macrianusmaior
+text: After Valerian’s capture his father, the head of the war treasury, had him and his brother Quietus proclaimed. He fell on the march to the west. | Nach Valerians Gefangennahme ließ ihn sein Vater, der Verwalter der Kriegskasse, mit seinem Bruder Quietus ausrufen. Er fiel auf dem Marsch nach Westen.
+[quietus] Quietus | Quietus
+wd: Q378700
+term: rival 260 to 261
+father: macrianusmaior
+text: He held the East for his brother and was killed at Emesa, which Odaenathus of Palmyra besieged. | Er hielt für seinen Bruder den Osten und wurde in Emesa getötet, das Odaenathus von Palmyra belagerte.
+[mussius] Mussius Aemilianus | Mussius Aemilianus
+wd: Q455884
+term: rival 261 to 262
+text: The prefect of Egypt first supported Macrianus and was then said to have been emperor himself, until Gallienus’ general Theodotus captured him. | Der Präfekt Ägyptens unterstützte zuerst Macrianus und soll dann selbst Kaiser gewesen sein, bis Gallienus’ Feldherr Theodotus ihn gefangen nahm.
+nopicture: No portrait and no coin of him is known. | Von ihm ist weder ein Bildnis noch eine Münze bekannt.
+[aureolus] Aureolus | Aureolus
+wd: Q312910
+term: rival 268 to 268
+text: The commander of the cavalry rebelled in Milan. During the siege Gallienus was murdered, and soon afterwards Aureolus too. | Der Befehlshaber der Reiterei erhob sich in Mailand. Während der Belagerung wurde Gallienus ermordet und bald darauf auch Aureolus.
+nopicture: His coins show the portrait of Postumus, not his own. | Seine Münzen zeigen das Bildnis des Postumus, nicht sein eigenes.
+[claudius2] Claudius Gothicus | Claudius Gothicus
+wd: Q46762
+term: emperor 268-09 to 270
+text: He won a great victory over the Goths at Naissus and died of the plague at Sirmium. | Er errang bei Naissus einen großen Sieg über die Goten und starb in Sirmium an der Seuche.
+[quintillus] Quintillus | Quintillus
+wd: Q185844
+term: emperor 270 to 270
+text: The brother of Claudius Gothicus ruled for a few weeks or months, until the army chose Aurelian. | Der Bruder des Claudius Gothicus regierte einige Wochen oder Monate, bis das Heer Aurelian wählte.
+[aurelian] Aurelian | Aurelian
+wd: Q46780
+term: emperor 270 to 275
+text: In five years he won back Palmyra and the Gallic Empire, gave up Dacia north of the Danube and built the walls that still surround Rome. | In fünf Jahren gewann er Palmyra und das Gallische Sonderreich zurück, gab Dakien nördlich der Donau auf und baute die Mauer, die Rom noch heute umgibt.
+[septimius] Septimius | Septimius
+wd: Q887042
+term: rival 271 to 271
+text: He was proclaimed emperor in Dalmatia and soon killed by his own men. | Er wurde in Dalmatien zum Kaiser ausgerufen und bald von den eigenen Leuten getötet.
+nopicture: No portrait and no coin of him is known. | Von ihm ist weder ein Bildnis noch eine Münze bekannt.
+[tacitus] Tacitus | Tacitus
+wd: Q177988
+term: emperor 275 to 276
+text: The elderly senator followed Aurelian, fought the Goths in Asia Minor and died in Tyana. | Der betagte Senator folgte auf Aurelian, kämpfte in Kleinasien gegen die Goten und starb in Tyana.
+[florian] Florian | Florianus
+wd: Q199946
+term: emperor 276 to 276
+text: A relative of Tacitus who ruled for less than three months. His troops killed him at Tarsus as Probus stood against him. | Ein Verwandter des Tacitus, der weniger als drei Monate regierte. Seine Truppen töteten ihn bei Tarsus, als Probus gegen ihn stand.
+[probus] Probus | Probus
+wd: Q187068
+term: emperor 276 to 282
+text: He drove Franks and Alamanni out of Gaul and had soldiers drain land and plant vines, until they rebelled and killed him near Sirmium. | Er vertrieb Franken und Alamannen aus Gallien und ließ Soldaten Land entwässern und Reben pflanzen, bis sie sich erhoben und ihn bei Sirmium töteten.
+[saturninus] Julius Saturninus | Iulius Saturninus
+wd: Q437604
+term: rival ~280 to ~281
+text: A friend of Probus whom the people of Alexandria made emperor against his will. Only a few gold coins bear his portrait. | Ein Freund des Probus, den die Alexandriner gegen seinen Willen zum Kaiser machten. Nur wenige Goldmünzen tragen sein Bildnis.
+[proculus] Proculus | Proculus
+wd: Q508175
+term: rival ~280 to ~281
+text: He was proclaimed emperor at Lyon and defeated by Probus. Two coins of him are known, one of them found in England in 2012. | Er wurde in Lyon zum Kaiser erhoben und von Probus besiegt. Zwei Münzen von ihm sind bekannt, eine davon wurde 2012 in England gefunden.
+[bonosus] Bonosus | Bonosus
+wd: Q437760
+term: rival ~280 to ~281
+text: The commander on the Rhine rebelled at Cologne after the Germans had burned his fleet. Probus defeated him. | Der Befehlshaber am Rhein erhob sich in Köln, nachdem die Germanen seine Flotte verbrannt hatten. Probus besiegte ihn.
+nopicture: No genuine portrait of him is known. | Von ihm ist kein echtes Bildnis bekannt.
+[carus] Carus | Carus
+wd: Q187004
+term: emperor 282 to 283
+text: He marched into Persia as far as Ctesiphon and died there. Ancient writers say that lightning struck his tent. | Er zog in Persien bis Ktesiphon und starb dort. Antike Autoren berichten, ein Blitz habe sein Zelt getroffen.
+[carinus] Carinus | Carinus
+wd: Q190097
+term: caesar 282 to 283
+term: emperor 283 to 285
+father: carus
+text: Carus’ elder son ruled the West. He was close to victory over Diocletian on the river Margus when one of his officers killed him. | Carus’ älterer Sohn regierte den Westen. Am Fluss Margus stand er kurz vor dem Sieg über Diokletian, als ihn einer seiner Offiziere tötete.
+[numerian] Numerian | Numerian
+wd: Q46821
+term: caesar 282 to 283
+term: emperor 283 to 284-11
+father: carus
+text: Carus’ younger son led the army home from Persia and was found dead in his litter. | Carus’ jüngerer Sohn führte das Heer aus Persien zurück und wurde tot in seiner Sänfte gefunden.
+[julianus] Julian of Pannonia | Iulianus von Pannonien
+wd: Q631423
+term: rival 284 to 285
+text: He seized power in Pannonia after Carus’ death and had coins struck at Siscia. Carinus beat him near Verona. | Er ergriff nach Carus’ Tod in Pannonien die Macht und ließ in Siscia Münzen prägen. Carinus schlug ihn bei Verona.
+
+== gallic | Gallic Empire, 260 to 274 | Gallisches Sonderreich, 260 bis 274 | #3a6ea5
+text: Gaul, Britain and for a time Spain had their own emperors in Cologne and Trier, who defended the Rhine and struck good coins. | Gallien, Britannien und zeitweise Spanien hatten eigene Kaiser in Köln und Trier, die den Rhein verteidigten und gute Münzen prägten.
+[postumus] Postumus | Postumus
+wd: Q312603
+term: rival 260 to 269
+text: The founder of the Gallic Empire kept the Rhine frontier for nine years. His soldiers killed him when he would not let them plunder Mainz. | Der Gründer des Gallischen Sonderreichs hielt neun Jahre die Rheingrenze. Seine Soldaten töteten ihn, als er ihnen verbot, Mainz zu plündern.
+[laelian] Laelian | Laelianus
+wd: Q326560
+term: rival 269 to 269
+text: He rose against Postumus in Mainz and was beaten after about two months. | Er erhob sich in Mainz gegen Postumus und wurde nach etwa zwei Monaten geschlagen.
+[marius] Marius | Marius
+wd: Q310442
+term: rival 269 to 269
+text: He is said to have been a blacksmith. His many coins show that he ruled for months, not for two days as ancient writers say. | Er soll Schmied gewesen sein. Seine vielen Münzen zeigen, dass er Monate regierte und nicht nur zwei Tage, wie antike Autoren schreiben.
+[victorinus] Victorinus | Victorinus
+wd: Q333770
+term: rival 269 to 271
+text: An able officer who won back Autun after a siege of seven months. He was murdered in Cologne. | Ein fähiger Offizier, der Autun nach sieben Monaten Belagerung zurückgewann. Er wurde in Köln ermordet.
+[domitian2] Domitian II | Domitianus II.
+wd: Q265083
+term: rival 271 to 271
+text: Only two coins show his portrait. The second, found in Oxfordshire in 2003, proved that the first was genuine. | Nur zwei Münzen zeigen sein Bildnis. Die zweite, 2003 in Oxfordshire gefunden, bewies die Echtheit der ersten.
+[tetricus] Tetricus I | Tetricus I.
+wd: Q312672
+term: rival 271 to 274
+text: The last Gallic emperor lost to Aurelian near Châlons. He was led through Rome in the triumph, then pardoned and given an office in Italy. | Der letzte gallische Kaiser unterlag Aurelian bei Châlons. Er wurde im Triumph durch Rom geführt, dann begnadigt und erhielt ein Amt in Italien.
+[tetricus2] Tetricus II | Tetricus II.
+wd: Q326589
+term: caesar 273 to 274
+father: tetricus
+text: The son of Tetricus was junior emperor and was pardoned together with his father. | Der Sohn des Tetricus war Unterkaiser und wurde zusammen mit seinem Vater begnadigt.
+
+== palmyra | Palmyra, 270 to 273 | Palmyra, 270 bis 273 | #b0762c
+text: The rulers of the oasis city of Palmyra held the East against Persia and then took Egypt and Asia Minor for themselves. | Die Herrscher der Oasenstadt Palmyra hielten den Osten gegen Persien und nahmen sich dann Ägypten und Kleinasien.
+[vaballathus] Vaballathus | Vaballathus
+wd: Q507623
+term: rival 271 to 272
+father: odaenathus
+mother: zenobia
+text: The young son of Zenobia first appeared on coins together with Aurelian, then in 272 alone as emperor. | Zenobias junger Sohn erschien auf Münzen zuerst zusammen mit Aurelian, dann 272 allein als Kaiser.
+[zenobia] Zenobia | Zenobia
+wd: Q189705
+term: rival 272 to 272
+partner: odaenathus
+text: The queen of Palmyra ruled for her son and conquered Egypt in 270. Aurelian beat her at Antioch and Emesa and took her prisoner on the Euphrates. | Die Königin von Palmyra regierte für ihren Sohn und eroberte 270 Ägypten. Aurelian schlug sie bei Antiochia und Emesa und nahm sie am Euphrat gefangen.
+
+== tetrarchy | Tetrarchy, 284 to 324 | Tetrarchie, 284 bis 324 | #8a3f6b
+text: Diocletian divided the rule among two emperors and two junior emperors. After he stepped down in 305 the system broke up in civil war. | Diokletian teilte die Herrschaft unter zwei Kaisern und zwei Unterkaisern auf. Nach seinem Rücktritt 305 zerbrach die Ordnung im Bürgerkrieg.
+[diocletian] Diocletian | Diokletian
+wd: Q43107
+term: emperor 284-11-20 to 305-05-01
+partner: prisca
+text: He ended the time of the soldier emperors and rebuilt the army, provinces and taxes. In 303 he began the last great persecution of Christians, and in 305 he retired to his palace in Split. | Er beendete die Zeit der Soldatenkaiser und ordnete Heer, Provinzen und Steuern neu. 303 begann er die letzte große Christenverfolgung, und 305 zog er sich in seinen Palast in Split zurück.
+[maximian] Maximian | Maximian
+wd: Q46768
+term: caesar 285 to 286
+term: emperor 286 to 305-05-01
+term: rival 306 to 308
+partner: eutropia
+text: Diocletian’s fellow soldier ruled the West from Milan. He took back power twice after his retirement and died at Marseille after rising against Constantine. | Diokletians Kampfgefährte regierte von Mailand aus den Westen. Nach dem Rücktritt griff er noch zweimal nach der Macht und starb in Marseille nach einer Erhebung gegen Konstantin.
+[carausius] Carausius | Carausius
+wd: Q317232
+term: rival 286 to 293
+text: The commander of the Channel fleet made himself emperor of Britain and northern Gaul. His finance minister Allectus murdered him. | Der Befehlshaber der Kanalflotte machte sich zum Kaiser in Britannien und Nordgallien. Sein Finanzminister Allectus ermordete ihn.
+[allectus] Allectus | Allectus
+wd: Q311556
+term: rival 293 to 296
+text: He held Britain for three years, until the troops of Constantius landed and beat him near Silchester. | Er hielt Britannien drei Jahre, bis die Truppen des Constantius landeten und ihn bei Silchester schlugen.
+[domitius] Domitius Domitianus | Domitius Domitianus
+wd: Q709713
+term: rival 297 to 297
+text: He led a revolt in Egypt and had coins struck in Alexandria, which Diocletian took after a long siege. | Er führte einen Aufstand in Ägypten und ließ in Alexandria prägen, das Diokletian nach langer Belagerung einnahm.
+[constantius1] Constantius I | Constantius I.
+wd: Q131195
+term: caesar 293-03-01 to 305-05-01
+term: emperor 305-05-01 to 306-07-25
+partner: helena
+partner: theodorafl
+adopted: maximian
+text: The junior emperor in Trier won back Britain. He died in York, where the army proclaimed his son Constantine. | Der Unterkaiser in Trier gewann Britannien zurück. Er starb in York, wo das Heer seinen Sohn Konstantin ausrief.
+[galerius] Galerius | Galerius
+wd: Q172168
+term: caesar 293 to 305-05-01
+term: emperor 305-05-01 to 311-05
+partner: valeria
+adopted: diocletian
+text: He beat the Persians in 298 and built his palace in Thessaloniki. The persecution of the Christians, which he had urged on, he ended himself by an edict shortly before his death. | Er schlug 298 die Perser und baute seinen Palast in Thessaloniki. Die Christenverfolgung, die er vorangetrieben hatte, beendete er kurz vor seinem Tod selbst durch ein Edikt.
+[severus2] Severus II | Severus II.
+wd: Q46814
+term: caesar 305-05-01 to 306-07
+term: emperor 306-08 to 307
+text: He was to win Rome back from Maxentius, but his troops went over to the enemy. | Er sollte Rom von Maxentius zurückgewinnen, doch seine Truppen liefen zum Gegner über.
+[daza] Maximinus Daza | Maximinus Daia
+wd: Q189095
+term: caesar 305-05-01 to 310
+term: emperor 310 to 313
+text: Galerius’ nephew ruled Egypt and Syria and went on persecuting the Christians. Licinius beat him in 313 near Adrianople. | Galerius’ Neffe regierte Ägypten und Syrien und verfolgte die Christen weiter. Licinius schlug ihn 313 bei Adrianopel.
+[maxentius] Maxentius | Maxentius
+wd: Q182070
+term: rival 306-10-28 to 312-10-28
+father: maximian
+mother: eutropia
+text: Rome and the Guard made the son of Maximian emperor. He built the great basilica in the Forum and drowned in the Tiber in the battle of the Milvian Bridge. | Rom und die Garde machten den Sohn Maximians zum Kaiser. Er baute die große Basilika am Forum und ertrank in der Schlacht an der Milvischen Brücke im Tiber.
+[domalexander] Domitius Alexander | Domitius Alexander
+wd: Q366394
+term: rival 308 to ~310
+text: The deputy prefect in Carthage was proclaimed emperor and cut off Rome’s grain. Maxentius’ troops defeated him. | Der Vikar in Karthago wurde zum Kaiser ausgerufen und schnitt Rom vom Getreide ab. Maxentius’ Truppen besiegten ihn.
+[licinius] Licinius | Licinius
+wd: Q184549
+term: emperor 308-11-11 to 324-09-19
+partner: constantiafl
+text: He agreed with Constantine in Milan in 313 that everyone might follow their own faith. The two fell out, and Constantine defeated him at Adrianople and Chrysopolis in 324. | Mit Konstantin vereinbarte er 313 in Mailand, dass jeder seinem Glauben folgen durfte. Die beiden zerstritten sich, und 324 besiegte ihn Konstantin bei Adrianopel und Chrysopolis.
+[licinius2] Licinius II | Licinius II.
+wd: Q166731
+term: caesar 317-03-01 to 324
+father: licinius
+mother: constantiafl
+text: The son of Licinius and Constantine’s half-sister became junior emperor as a small child. Constantine had him killed after his father’s fall. | Der Sohn des Licinius und der Halbschwester Konstantins wurde als Kleinkind Unterkaiser. Konstantin ließ ihn nach dem Sturz des Vaters töten.
+[valens1] Valerius Valens | Valerius Valens
+wd: Q311274
+term: rival 316 to 317
+text: Licinius raised him to co-emperor during the war with Constantine and had him executed in the peace that followed. | Licinius erhob ihn während des Krieges mit Konstantin zum Mitkaiser und ließ ihn beim folgenden Frieden hinrichten.
+[martinian] Martinian | Martinianus
+wd: Q268744
+term: rival 324-07 to 324-09
+text: A court official whom Licinius made co-emperor in his last weeks. | Ein Hofbeamter, den Licinius in seinen letzten Wochen zum Mitkaiser machte.
+
+== constantine | Constantinian dynasty, 306 to 363 | Konstantinische Dynastie, 306 bis 363 | #7d5a9c
+text: Constantine favoured the Christians and founded a new capital on the Bosporus. After his death many of his relatives were murdered, and his sons fought each other. | Konstantin förderte die Christen und gründete eine neue Hauptstadt am Bosporus. Nach seinem Tod wurden viele Verwandte ermordet, und seine Söhne bekämpften sich.
+[constantine] Constantine the Great | Konstantin der Große
+wd: Q8413
+term: emperor 306-07-25 to 337-05-22
+father: constantius1
+mother: helena
+partner: minervina
+partner: fausta
+text: He won Rome at the Milvian Bridge in 312 and became sole ruler in 324. He called the Council of Nicaea and in 330 dedicated Constantinople. | Er gewann 312 an der Milvischen Brücke Rom und wurde 324 Alleinherrscher. Er berief das Konzil von Nicäa ein und weihte 330 Konstantinopel.
+[crispus] Crispus | Crispus
+wd: Q311646
+term: caesar 317-03-01 to 326
+father: constantine
+mother: minervina
+text: Constantine’s eldest son commanded the victorious fleet against Licinius. His father had him executed in 326, for reasons that remain unclear. | Konstantins ältester Sohn befehligte die siegreiche Flotte gegen Licinius. 326 ließ ihn der Vater aus ungeklärten Gründen hinrichten.
+[constantine2] Constantine II | Konstantin II.
+wd: Q46734
+term: caesar 317-03-01 to 337
+term: emperor 337-09-09 to 340
+father: constantine
+mother: fausta
+text: He received Gaul, Britain and Spain, attacked his brother Constans in Italy and fell near Aquileia. | Er erhielt Gallien, Britannien und Spanien, griff seinen Bruder Constans in Italien an und fiel bei Aquileia.
+[constans] Constans | Constans
+wd: Q185538
+term: caesar 333-12-25 to 337
+term: emperor 337-09-09 to 350
+father: constantine
+mother: fausta
+text: From 340 he ruled the whole West. Magnentius overthrew him, and he was killed at the foot of the Pyrenees. | Ab 340 regierte er den ganzen Westen. Magnentius stürzte ihn, und er wurde am Fuß der Pyrenäen getötet.
+[constantius2] Constantius II | Constantius II.
+wd: Q46418
+term: caesar 324-11-08 to 337
+term: emperor 337-09-09 to 361-11-03
+father: constantine
+mother: fausta
+text: He defended the East against Persia, defeated Magnentius and from 353 ruled the whole Empire. He died on the march against his cousin Julian. | Er verteidigte den Osten gegen Persien, besiegte Magnentius und regierte ab 353 das ganze Reich. Er starb auf dem Marsch gegen seinen Vetter Julian.
+[dalmatius] Dalmatius | Dalmatius
+wd: Q354415
+term: caesar 335-09-18 to 337
+father: dalmatiuspater
+text: Constantine’s nephew was to rule the Balkans. Soldiers killed him in the massacre of the family in 337. | Konstantins Neffe sollte den Balkan regieren. Soldaten töteten ihn 337 beim Massaker an der Familie.
+[magnentius] Magnentius | Magnentius
+wd: Q212876
+term: rival 350-01-18 to 353-08
+text: The officer took power at Autun. He lost the bloody battle of Mursa against Constantius II and killed himself at Lyon. | Der Offizier übernahm in Autun die Macht. Er verlor gegen Constantius II. die blutige Schlacht von Mursa und tötete sich in Lyon.
+[decentius] Decentius | Decentius
+wd: Q459845
+term: caesar 350 to 353-08
+text: The brother of Magnentius was his junior emperor in Gaul and killed himself a few days after him. | Der Bruder des Magnentius war dessen Unterkaiser in Gallien und tötete sich wenige Tage nach ihm.
+[vetranio] Vetranio | Vetranio
+wd: Q314828
+term: rival 350-03-01 to 350-12-25
+text: The troops on the Danube made the old general emperor. He handed his power to Constantius II and lived on in peace for six years. | Die Truppen an der Donau machten den alten General zum Kaiser. Er übergab die Macht an Constantius II. und lebte noch sechs Jahre in Ruhe.
+[nepotianus] Nepotianus | Nepotianus
+wd: Q367598
+term: rival 350-06-03 to 350-06-30
+mother: eutropiafl
+text: Constantine’s nephew held Rome for 28 days with a band of gladiators, until the general of Magnentius killed him. | Konstantins Neffe hielt Rom 28 Tage lang mit einer Schar von Gladiatoren, bis ihn der General des Magnentius tötete.
+[constgallus] Constantius Gallus | Constantius Gallus
+wd: Q352506
+term: caesar 351-03-15 to 354
+father: juliusconstantius
+partner: constantina
+text: Julian’s half-brother ruled the East from Antioch, so harshly that Constantius II had him recalled and executed. | Julians Halbbruder regierte von Antiochia aus den Osten so hart, dass Constantius II. ihn abberufen und hinrichten ließ.
+[silvanus] Silvanus | Silvanus
+wd: Q187489
+term: rival 355-08 to 355-09
+text: Slandered at court, the general in Cologne saw no way out but to declare himself emperor. He was murdered after 28 days. | Der bei Hof verleumdete General in Köln sah keinen Ausweg, als sich zum Kaiser zu erklären. Nach 28 Tagen wurde er ermordet.
+nopicture: No portrait and no coin of him is known. | Von ihm ist weder ein Bildnis noch eine Münze bekannt.
+[julian] Julian | Julian
+wd: Q33941
+term: caesar 355-11-06 to 360
+term: emperor 360-02 to 363-06-26
+father: juliusconstantius
+mother: basilina
+partner: helenafl
+text: He beat the Alamanni at Strasbourg. As emperor he tried to bring back the old gods, and he died of a wound on his campaign in Persia. | Er schlug die Alamannen bei Straßburg. Als Kaiser wollte er die alten Götter zurückbringen, und er starb auf seinem Feldzug in Persien an einer Wunde.
+[jovian] Jovian | Jovian
+wd: Q34074
+term: emperor 363-06-27 to 364-02-17
+text: The army chose him in the middle of Persia. He bought its retreat by giving up Nisibis and lands on the Tigris. | Das Heer wählte ihn mitten in Persien. Er erkaufte den Rückzug, indem er Nisibis und Gebiete am Tigris abtrat.
+
+== valentinian | Valentinian and Theodosian dynasty, 364 to 457 | Valentinianische und theodosianische Dynastie, 364 bis 457 | #2c7a7b
+text: Two related families ruled for almost a hundred years. After Theodosius died in 395, East and West were never again under one emperor. | Zwei verwandte Familien regierten fast hundert Jahre. Nach dem Tod des Theodosius 395 standen Ost und West nie wieder unter einem Kaiser.
+[valentinian1] Valentinian I | Valentinian I.
+wd: Q46720
+term: emperor 364-02-26 to 375-11-17
+father: gratianpater
+partner: marinasevera
+partner: justina
+text: He kept the West and gave the East to his brother Valens. He strengthened the Rhine and Danube with forts and died of a stroke in a fit of rage at envoys of the Quadi. | Er behielt den Westen und gab seinem Bruder Valens den Osten. Er befestigte Rhein und Donau und starb an einem Schlaganfall, als er vor Gesandten der Quaden in Wut geriet.
+[valens] Valens | Valens
+wd: Q172471
+term: emperor 364-03-28 to 378-08-09
+father: gratianpater
+text: He let the Goths cross the Danube in 376. Badly treated, they rebelled, and he fell with two thirds of his army at Adrianople. | Er ließ 376 die Goten über die Donau. Schlecht behandelt, erhoben sie sich, und er fiel bei Adrianopel mit zwei Dritteln seines Heeres.
+[procopius] Procopius | Procopius
+wd: Q316284
+term: rival 365-09-28 to 366-05-27
+text: A relative of Julian who seized Constantinople. His generals deserted him, and Valens had him beheaded. | Ein Verwandter Julians, der Konstantinopel an sich riss. Seine Generäle verließen ihn, und Valens ließ ihn enthaupten.
+[marcellus] Marcellus | Marcellus
+wd: Q1283853
+term: rival 366 to 366
+text: A relative of Procopius who carried on the revolt in Nicaea for a short time after his death. | Ein Verwandter des Procopius, der den Aufstand nach dessen Tod in Nicäa kurz fortsetzte.
+nopicture: No portrait and no coin of him is known. | Von ihm ist weder ein Bildnis noch eine Münze bekannt.
+[gratian] Gratian | Gratian
+wd: Q189108
+term: emperor 367-08-24 to 383-08-25
+father: valentinian1
+mother: marinasevera
+partner: constantiapostuma
+text: He called Theodosius to the throne of the East after Adrianople and gave up the title of chief priest. Magnus Maximus overthrew him. | Er berief nach Adrianopel Theodosius auf den Thron des Ostens und legte den Titel des obersten Priesters ab. Magnus Maximus stürzte ihn.
+[valentinian2] Valentinian II | Valentinian II.
+wd: Q46846
+term: emperor 375-11-22 to 392-05-15
+father: valentinian1
+mother: justina
+text: He was made emperor at the age of four and stood in the shadow of others all his life. He was found hanged at Vienne. | Er wurde mit vier Jahren Kaiser und stand sein Leben lang im Schatten anderer. In Vienne fand man ihn erhängt.
+[theodosius1] Theodosius I | Theodosius I.
+wd: Q46696
+term: emperor 379-01-19 to 395-01-17
+father: theodosiuspater
+partner: flaccilla
+partner: galla
+text: He made a treaty with the Goths and made Nicene Christianity the faith of the state. After his victory on the Frigidus he ruled the whole Empire for a few months, as the last to do so. | Er schloss mit den Goten einen Vertrag und machte das nicänische Christentum zur Staatsreligion. Nach seinem Sieg am Frigidus regierte er für einige Monate als Letzter das ganze Reich.
+[magnusmaximus] Magnus Maximus | Magnus Maximus
+wd: Q211396
+term: rival 383 to 388-08-28
+text: The army of Britain proclaimed him. He ruled Gaul from Trier for five years and is remembered in Welsh legend as Macsen Wledig. | Das Heer Britanniens rief ihn aus. Er regierte fünf Jahre von Trier aus Gallien und lebt in walisischen Sagen als Macsen Wledig fort.
+[victor] Flavius Victor | Flavius Victor
+wd: Q507675
+term: rival 384 to 388
+father: magnusmaximus
+text: Magnus Maximus made his small son co-emperor. Arbogast killed him after his father’s defeat. | Magnus Maximus machte seinen kleinen Sohn zum Mitkaiser. Arbogast tötete ihn nach der Niederlage des Vaters.
+[eugenius] Eugenius | Eugenius
+wd: Q313058
+term: rival 392-08-22 to 394-09-06
+text: The teacher of rhetoric was raised by the general Arbogast. He tolerated the old cults and was executed after the battle on the Frigidus. | Der Lehrer der Rhetorik wurde vom Heermeister Arbogast erhoben. Er duldete die alten Kulte und wurde nach der Schlacht am Frigidus hingerichtet.
+[arcadius] Arcadius | Arcadius
+wd: Q159369
+term: emperor 383-01-19 to 408-05-01
+father: theodosius1
+mother: flaccilla
+partner: eudoxiaaelia
+text: The elder son of Theodosius received the East. Ministers and his wife Eudoxia governed for him. | Der ältere Sohn des Theodosius erhielt den Osten. Minister und seine Frau Eudoxia regierten für ihn.
+[honorius] Honorius | Honorius
+wd: Q159798
+term: emperor 393-01-23 to 423-08-15
+father: theodosius1
+mother: flaccilla
+partner: maria
+text: He ruled the West from the safety of Ravenna. In his time Germanic peoples crossed the Rhine, Britain was given up and Alaric plundered Rome. | Er regierte den Westen aus dem sicheren Ravenna. In seiner Zeit überschritten germanische Völker den Rhein, Britannien wurde aufgegeben und Alarich plünderte Rom.
+[marcus3] Marcus | Marcus
+wd: Q255453
+term: rival 406 to 407
+text: The army of Britain chose him and killed him soon afterwards. | Das Heer Britanniens wählte ihn und tötete ihn bald darauf.
+nopicture: No portrait and no coin of him is known. | Von ihm ist weder ein Bildnis noch eine Münze bekannt.
+[gratian2] Gratian of Britain | Gratian von Britannien
+wd: Q255143
+term: rival 407 to 407
+text: A citizen of a British town who followed Marcus and was killed after four months. | Ein Bürger einer britannischen Stadt, der auf Marcus folgte und nach vier Monaten getötet wurde.
+nopicture: No portrait and no coin of him is known. | Von ihm ist weder ein Bildnis noch eine Münze bekannt.
+[constantine3] Constantine III | Konstantin III.
+wd: Q209793
+term: rival 407 to 411
+text: He led the last field army out of Britain and ruled Gaul from Arles. He gave himself up there and was executed. | Er führte das letzte Feldheer aus Britannien und regierte Gallien von Arles aus. Dort ergab er sich und wurde hingerichtet.
+[constans2] Constans II (son of Constantine III) | Constans II. (Sohn Konstantins III.)
+wd: Q560559
+term: caesar 408 to 409
+term: rival 409 to 411
+father: constantine3
+text: His father fetched him from a monastery and made him co-emperor. He was killed at Vienne. | Sein Vater holte ihn aus dem Kloster und machte ihn zum Mitkaiser. Er wurde in Vienne getötet.
+[attalus] Priscus Attalus | Priscus Attalus
+wd: Q316286
+term: rival 409 to 410
+term: rival 414 to 415
+text: Alaric made the city prefect of Rome his emperor and dropped him again. The Goths raised him a second time in Gaul. | Alarich machte den Stadtpräfekten Roms zu seinem Kaiser und setzte ihn wieder ab. In Gallien erhoben ihn die Goten ein zweites Mal.
+[maximus3] Maximus of Hispania | Maximus von Hispanien
+wd: Q550622
+term: rival 409 to 411
+text: The general Gerontius set him up in Tarragona against Constantine III. | Der General Gerontius setzte ihn in Tarragona gegen Konstantin III. ein.
+[jovinus] Jovinus | Jovinus
+wd: Q364171
+term: rival 411 to 413
+text: Burgundians and Alans proclaimed the noble Gaul in Mainz or its region. The Goths delivered him to Honorius. | Burgunden und Alanen erhoben den vornehmen Gallier in oder bei Mainz. Die Goten lieferten ihn an Honorius aus.
+[sebastianus] Sebastianus | Sebastianus
+wd: Q562376
+term: rival 412 to 413
+text: The brother and co-emperor of Jovinus was beaten by the Goths under Athaulf. | Der Bruder und Mitkaiser des Jovinus wurde von den Goten unter Athaulf besiegt.
+[constantius3] Constantius III | Constantius III.
+wd: Q201905
+term: emperor 421-02-08 to 421-09-02
+partner: placidia
+text: The general restored order in Gaul and married the sister of Honorius. He was co-emperor for seven months. | Der Heermeister stellte in Gallien die Ordnung wieder her und heiratete die Schwester des Honorius. Er war sieben Monate Mitkaiser.
+[theodosius2] Theodosius II | Theodosius II.
+wd: Q160353
+term: emperor 402-01-10 to 450-07-28
+father: arcadius
+mother: eudoxiaaelia
+partner: eudocia
+text: He was emperor for 48 years. The great land walls of Constantinople and the first official collection of imperial laws date from his time. | Er war 48 Jahre Kaiser. Aus seiner Zeit stammen die großen Landmauern Konstantinopels und die erste amtliche Sammlung der Kaisergesetze.
+[john] Joannes | Johannes
+wd: Q309847
+term: rival 423-11-20 to 425
+text: The head of the chancery took power in Ravenna after Honorius’ death. An army from the East captured and executed him. | Der Leiter der Kanzlei übernahm nach Honorius’ Tod in Ravenna die Macht. Ein Heer aus dem Osten nahm ihn gefangen und ließ ihn hinrichten.
+[valentinian3] Valentinian III | Valentinian III.
+wd: Q170026
+term: emperor 425-10-23 to 455-03-16
+father: constantius3
+mother: placidia
+partner: licinia
+text: He became emperor at six. The general Aetius held the West together and stopped Attila, until Valentinian killed him with his own hand and was murdered in turn. | Er wurde mit sechs Jahren Kaiser. Der Heermeister Aëtius hielt den Westen zusammen und stoppte Attila, bis Valentinian ihn eigenhändig tötete und dafür selbst ermordet wurde.
+[marcian] Marcian | Markian
+wd: Q178004
+term: emperor 450-08-25 to 457-01-27
+partner: pulcheria
+text: The officer married the sister of Theodosius II. He stopped the payments to Attila and called the Council of Chalcedon. | Der Offizier heiratete die Schwester Theodosius’ II. Er stellte die Zahlungen an Attila ein und berief das Konzil von Chalcedon.
+
+== west | Last emperors of the West, 455 to 480 | Letzte Kaiser des Westens, 455 bis 480 | #94552f
+text: Nine emperors in twenty years, mostly made and removed by generals such as Ricimer. | Neun Kaiser in zwanzig Jahren, meist von Heermeistern wie Ricimer ein- und abgesetzt.
+[petronius] Petronius Maximus | Petronius Maximus
+wd: Q191940
+term: emperor 455-03-17 to 455-05-31
+partner: licinia
+text: The rich senator bought the throne and forced the widow of Valentinian to marry him. The crowd killed him as the Vandals approached Rome. | Der reiche Senator kaufte sich den Thron und zwang Valentinians Witwe zur Ehe. Die Menge tötete ihn, als die Vandalen auf Rom zukamen.
+[avitus] Avitus | Avitus
+wd: Q203198
+term: emperor 455-07-09 to 456-10-17
+text: The noble from the Auvergne was proclaimed with the help of the Visigoths. Ricimer and Majorian defeated him and made him a bishop. | Der Adlige aus der Auvergne wurde mit Hilfe der Westgoten erhoben. Ricimer und Majorian besiegten ihn und machten ihn zum Bischof.
+[majorian] Majorian | Majorian
+wd: Q191956
+term: emperor 457-04-01 to 461-08-02
+text: The last emperor who tried to win back the West by force regained Gaul and Spain. When his fleet against the Vandals was lost, Ricimer had him killed. | Der letzte Kaiser, der den Westen mit Waffen zurückgewinnen wollte, brachte Gallien und Spanien wieder unter seine Herrschaft. Als seine Flotte gegen die Vandalen verloren ging, ließ Ricimer ihn töten.
+[libius] Libius Severus | Libius Severus
+wd: Q207121
+term: emperor 461-11-19 to 465-08
+text: A senator from Lucania who ruled in Ricimer’s name. The East never recognised him. | Ein Senator aus Lukanien, der im Namen Ricimers regierte. Der Osten erkannte ihn nie an.
+[anthemius] Anthemius | Anthemius
+wd: Q211772
+term: emperor 467-04-12 to 472-07-11
+partner: euphemiamarciana
+text: He was sent from Constantinople to win Africa back from the Vandals, but the great fleet of 468 burned. Ricimer took Rome and had him killed. | Er kam aus Konstantinopel, um den Vandalen Afrika abzunehmen, doch die große Flotte von 468 verbrannte. Ricimer nahm Rom ein und ließ ihn töten.
+[olybrius] Olybrius | Olybrius
+wd: Q193678
+term: emperor 472-04 to 472-11-02
+partner: placidiaminor
+text: The husband of Valentinian III’s daughter was raised by Ricimer and died after about half a year. | Der Mann der Tochter Valentinians III. wurde von Ricimer erhoben und starb nach etwa einem halben Jahr.
+[glycerius] Glycerius | Glycerius
+wd: Q202543
+term: emperor 473-03-03 to 474-06
+text: The Burgundian prince Gundobad made him emperor. Julius Nepos sent him to Salona as bishop. | Der Burgunde Gundobad machte ihn zum Kaiser. Julius Nepos schickte ihn als Bischof nach Salona.
+[nepos] Julius Nepos | Julius Nepos
+wd: Q103860
+term: emperor 474-06 to 480
+text: Orestes drove him from Italy in 475. He lived on in Dalmatia as the last emperor whom the East recognised. | Orestes vertrieb ihn 475 aus Italien. Er lebte als letzter vom Osten anerkannter Kaiser in Dalmatien weiter.
+[romulus] Romulus Augustulus | Romulus Augustulus
+wd: Q130601
+term: emperor 475-10-31 to 476-09-04
+father: orestes
+text: The general Orestes put his young son on the throne. Odoacer deposed him in 476 and gave him an estate in Campania; the year is often taken as the end of the Western Empire. | Der Heermeister Orestes setzte seinen jungen Sohn auf den Thron. Odoaker setzte ihn 476 ab und gab ihm ein Landgut in Kampanien; das Jahr gilt oft als Ende des Weströmischen Reiches.
+
+== east | Emperors of the East, 457 to 565 | Kaiser des Ostens, 457 bis 565 | #35588f
+text: In Constantinople the line of emperors went on. The office of consul ended here in 541 under Justinian. | In Konstantinopel ging die Reihe der Kaiser weiter. Hier endete 541 unter Justinian das Amt des Konsuls.
+[leo1] Leo I | Leo I.
+wd: Q183776
+term: emperor 457-02-07 to 474-01-18
+partner: verina
+text: The general Aspar chose him as a tool, but Leo freed himself from him with the help of Isaurian troops. | Der Heermeister Aspar wählte ihn als Werkzeug, doch Leo befreite sich mit Hilfe isaurischer Truppen von ihm.
+[leo2] Leo II | Leo II.
+wd: Q191707
+term: emperor 473-11 to 474-11
+father: zeno
+mother: ariadne
+text: Leo’s grandson was emperor at the age of about seven and crowned his father Zeno. He died in the same year. | Leos Enkel war mit etwa sieben Jahren Kaiser und krönte seinen Vater Zenon. Er starb im selben Jahr.
+[zeno] Zeno | Zenon
+wd: Q183452
+term: emperor 474-02-09 to 491-04-09
+partner: ariadne
+text: The Isaurian chief lost his throne to Basiliscus for twenty months and won it back. In 488 he sent Theodoric and the Ostrogoths to Italy. | Der isaurische Anführer verlor den Thron für zwanzig Monate an Basiliskos und gewann ihn zurück. 488 schickte er Theoderich mit den Ostgoten nach Italien.
+[basiliscus] Basiliscus | Basiliskos
+wd: Q193056
+term: rival 475-01-09 to 476-08
+partner: zenonis
+text: The brother of the empress Verina had lost the fleet against the Vandals in 468. He seized the throne and starved to death in exile after his fall. | Der Bruder der Kaiserin Verina hatte 468 die Flotte gegen die Vandalen verloren. Er riss den Thron an sich und verhungerte nach seinem Sturz in der Verbannung.
+[marcus4] Marcus | Markus
+wd: Q118186
+term: caesar 475 to 475
+term: rival 475 to 476-08
+father: basiliscus
+mother: zenonis
+text: The son and co-emperor of Basiliscus died together with his parents. | Der Sohn und Mitkaiser des Basiliskos starb zusammen mit seinen Eltern.
+[leontius] Leontius | Leontios
+wd: Q772412
+term: rival 484 to 488
+text: The empress Verina crowned him at Tarsus against Zeno. He was besieged in an Isaurian fortress for four years and executed. | Die Kaiserin Verina krönte ihn in Tarsos gegen Zenon. Er wurde vier Jahre in einer isaurischen Festung belagert und hingerichtet.
+[anastasius] Anastasius I | Anastasios I.
+wd: Q173470
+term: emperor 491-04-11 to 518-07-09
+partner: ariadne
+text: He abolished a hated tax, reformed the copper coins and left a full treasury. Zeno’s widow Ariadne had chosen and married him. | Er schaffte eine verhasste Steuer ab, ordnete das Kupfergeld neu und hinterließ eine volle Staatskasse. Zenons Witwe Ariadne hatte ihn ausgewählt und geheiratet.
+[justin1] Justin I | Justin I.
+wd: Q183445
+term: emperor 518-07-10 to 527-08-01
+partner: euphemia
+text: The peasant’s son from the Balkans rose to command the palace guard and became emperor at nearly 70. His nephew Justinian directed much of the policy. | Der Bauernsohn vom Balkan stieg zum Befehlshaber der Palastwache auf und wurde mit fast 70 Kaiser. Sein Neffe Justinian lenkte einen großen Teil der Politik.
+[justinian] Justinian I | Justinian I.
+wd: Q41866
+term: emperor 527-04-01 to 565-11-14
+mother: vigilantia
+adopted: justin1
+partner: theodora
+text: He won back Africa and Italy, had Roman law collected and built Hagia Sophia. He was the last emperor to rule both Rome and Constantinople for long, and let the office of consul lapse. | Er gewann Afrika und Italien zurück, ließ das römische Recht sammeln und baute die Hagia Sophia. Er herrschte als Letzter lange über Rom und Konstantinopel und ließ das Konsulat auslaufen.
+
+== - | Relatives | Verwandte | #888888
+[caesar] Julius Caesar | Julius Caesar
+wd: Q1048
+[octavius] Gaius Octavius | Gaius Octavius
+wd: Q363084
+partner: atia
+[atia] Atia | Atia
+wd: Q231696
+mother: juliaminor
+[juliaminor] Julia, sister of Caesar | Julia, Schwester Caesars
+wd: Q241143
+[octaviaminor] Octavia | Octavia
+wd: Q229483
+father: octavius
+mother: atia
+partner: antony
+[antony] Mark Antony | Marcus Antonius
+wd: Q51673
+[scribonia] Scribonia | Scribonia
+wd: Q233444
+[livia] Livia | Livia
+wd: Q469701
+partner: tibclaudiusnero
+[tibclaudiusnero] Tiberius Claudius Nero | Tiberius Claudius Nero
+wd: Q342512
+[julia] Julia, daughter of Augustus | Julia, Tochter des Augustus
+wd: Q2259
+father: augustus
+mother: scribonia
+partner: agrippa
+[agrippa] Agrippa | Agrippa
+wd: Q48174
+[vipsania] Vipsania Agrippina | Vipsania Agrippina
+wd: Q232090
+father: agrippa
+[gaiuscaesar] Gaius Caesar | Gaius Caesar
+wd: Q298162
+father: agrippa
+mother: julia
+adopted: augustus
+[luciuscaesar] Lucius Caesar | Lucius Caesar
+wd: Q313735
+father: agrippa
+mother: julia
+adopted: augustus
+[agrippinamaior] Agrippina the Elder | Agrippina die Ältere
+wd: Q229413
+father: agrippa
+mother: julia
+partner: germanicus
+[drususmaior] Drusus | Drusus
+wd: Q156778
+father: tibclaudiusnero
+mother: livia
+partner: antoniaminor
+[antoniaminor] Antonia the Younger | Antonia die Jüngere
+wd: Q229836
+father: antony
+mother: octaviaminor
+[drususminor] Drusus the Younger | Drusus der Jüngere
+wd: Q313737
+father: tiberius
+mother: vipsania
+[germanicus] Germanicus | Germanicus
+wd: Q191039
+father: drususmaior
+mother: antoniaminor
+adopted: tiberius
+[agrippinaminor] Agrippina the Younger | Agrippina die Jüngere
+wd: Q154732
+father: germanicus
+mother: agrippinamaior
+partner: ahenobarbus
+[ahenobarbus] Gnaeus Domitius Ahenobarbus | Gnaeus Domitius Ahenobarbus
+wd: Q351503
+[messalina] Messalina | Messalina
+wd: Q229871
+[britannicus] Britannicus | Britannicus
+wd: Q313115
+father: claudius
+mother: messalina
+[octaviaclaudia] Claudia Octavia | Claudia Octavia
+wd: Q231262
+father: claudius
+mother: messalina
+[poppaea] Poppaea Sabina | Poppaea Sabina
+wd: Q230716
+[domitilla] Domitilla the Elder | Domitilla die Ältere
+wd: Q241102
+[juliatiti] Julia, daughter of Titus | Julia, Tochter des Titus
+wd: Q239314
+father: titus
+[domitialongina] Domitia Longina | Domitia Longina
+wd: Q239010
+[trajanpater] Marcus Ulpius Traianus | Marcus Ulpius Traianus
+wd: Q714856
+[plotina] Plotina | Plotina
+wd: Q239448
+[marciana] Ulpia Marciana | Ulpia Marciana
+wd: Q237622
+father: trajanpater
+[matidia] Salonia Matidia | Salonia Matidia
+wd: Q262368
+mother: marciana
+[sabina] Vibia Sabina | Vibia Sabina
+wd: Q232716
+mother: matidia
+[aeliuscaesar] Aelius Caesar | Aelius Caesar
+wd: Q455034
+term: caesar 136 to 138-01-01
+adopted: hadrian
+[faustinamaior] Faustina the Elder | Faustina die Ältere
+wd: Q234734
+[faustinaminor] Faustina the Younger | Faustina die Jüngere
+wd: Q236936
+father: antoninus
+mother: faustinamaior
+[anniusverus] Marcus Annius Verus | Marcus Annius Verus
+wd: Q1292169
+[domitialucilla] Domitia Lucilla | Domitia Lucilla
+wd: Q1815905
+[lucilla] Lucilla | Lucilla
+wd: Q242466
+father: marcus
+mother: faustinaminor
+[crispina] Bruttia Crispina | Bruttia Crispina
+wd: Q233578
+[juliadomna] Julia Domna | Julia Domna
+wd: Q229246
+father: bassianus
+[bassianus] Julius Bassianus | Julius Bassianus
+wd: Q1163372
+[maesa] Julia Maesa | Julia Maesa
+wd: Q231258
+father: bassianus
+[soaemias] Julia Soaemias | Julia Soaemias
+wd: Q232380
+mother: maesa
+[marcellusvarius] Sextus Varius Marcellus | Sextus Varius Marcellus
+wd: Q276309
+partner: soaemias
+[mamaea] Julia Mamaea | Julia Mamaea
+wd: Q235090
+mother: maesa
+[plautilla] Plautilla | Plautilla
+wd: Q238151
+[gordiana] Antonia Gordiana | Antonia Gordiana
+wd: Q443278
+father: gordian1
+[tranquillina] Tranquillina | Tranquillina
+wd: Q2293889
+[otacilia] Otacilia Severa | Otacilia Severa
+wd: Q241474
+[etruscilla] Herennia Etruscilla | Herennia Etruscilla
+wd: Q236466
+[mariniana] Mariniana | Mariniana
+wd: Q1248608
+[salonina] Cornelia Salonina | Cornelia Salonina
+wd: Q239015
+[macrianusmaior] Macrianus the Elder | Macrianus der Ältere
+wd: Q378675
+[odaenathus] Odaenathus | Odaenathus
+wd: Q348583
+[prisca] Prisca | Prisca
+wd: Q164210
+[valeria] Galeria Valeria | Galeria Valeria
+wd: Q234562
+father: diocletian
+mother: prisca
+[eutropia] Eutropia | Eutropia
+wd: Q45530
+[helena] Helena | Helena
+wd: Q170164
+[theodorafl] Theodora | Theodora
+wd: Q232094
+mother: eutropia
+adopted: maximian
+[minervina] Minervina | Minervina
+wd: Q45522
+[fausta] Fausta | Fausta
+wd: Q231063
+father: maximian
+mother: eutropia
+[constantiafl] Constantia | Constantia
+wd: Q238023
+father: constantius1
+mother: theodorafl
+[dalmatiuspater] Flavius Dalmatius | Flavius Dalmatius
+wd: Q504556
+father: constantius1
+mother: theodorafl
+[juliusconstantius] Julius Constantius | Julius Constantius
+wd: Q450702
+father: constantius1
+mother: theodorafl
+partner: basilina
+[eutropiafl] Eutropia, sister of Constantine | Eutropia, Schwester Konstantins
+wd: Q291738
+father: constantius1
+mother: theodorafl
+[basilina] Basilina | Basilina
+wd: Q260258
+[constantina] Constantina | Constantina
+wd: Q464452
+father: constantine
+mother: fausta
+[helenafl] Helena, wife of Julian | Helena, Frau Julians
+wd: Q1001933
+father: constantine
+mother: fausta
+[constantiapostuma] Constantia, wife of Gratian | Constantia, Frau Gratians
+wd: Q437472
+father: constantius2
+[gratianpater] Gratian the Elder | Gratian der Ältere
+wd: Q1254885
+[marinasevera] Marina Severa | Marina Severa
+wd: Q1233341
+[justina] Justina | Justina
+wd: Q254471
+[galla] Galla | Galla
+wd: Q236999
+father: valentinian1
+mother: justina
+[theodosiuspater] Theodosius the Elder | Theodosius der Ältere
+wd: Q537126
+[flaccilla] Aelia Flaccilla | Aelia Flaccilla
+wd: Q235603
+[placidia] Galla Placidia | Galla Placidia
+wd: Q237907
+father: theodosius1
+mother: galla
+[eudoxiaaelia] Aelia Eudoxia | Aelia Eudoxia
+wd: Q232981
+[serena] Serena | Serena
+wd: Q257819
+[stilicho] Stilicho | Stilicho
+wd: Q203636
+partner: serena
+[maria] Maria | Maria
+wd: Q1291385
+father: stilicho
+mother: serena
+[pulcheria] Pulcheria | Pulcheria
+wd: Q231919
+father: arcadius
+mother: eudoxiaaelia
+[eudocia] Aelia Eudocia | Aelia Eudocia
+wd: Q229307
+[licinia] Licinia Eudoxia | Licinia Eudoxia
+wd: Q232329
+father: theodosius2
+mother: eudocia
+[placidiaminor] Placidia | Placidia
+wd: Q174323
+father: valentinian3
+mother: licinia
+[euphemiamarciana] Euphemia, daughter of Marcian | Euphemia, Tochter Markians
+wd: Q380773
+father: marcian
+[orestes] Orestes | Orestes
+wd: Q311149
+[verina] Verina | Verina
+wd: Q258150
+[ariadne] Ariadne | Ariadne
+wd: Q291756
+father: leo1
+mother: verina
+[zenonis] Zenonis | Zenonis
+wd: Q2316077
+[euphemia] Euphemia | Euphemia
+wd: Q508645
+[vigilantia] Vigilantia, sister of Justin I | Vigilantia, Schwester Justins I.
+wd: Q107437998
+[theodora] Theodora | Theodora
+wd: Q204843
