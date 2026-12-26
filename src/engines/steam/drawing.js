@@ -1,28 +1,12 @@
+import {TAU,box,brass,brick,clamp,cloud,cut,defs,degrees,fillRoom,flow,gear,handles,mix,part,pin,pipe,rod} from '../kit.js'
 import {boiler,bottom,condenser,falling,joints,lever,size,top,valves} from './motion.js'
 
 // The section through the engine, as SVG. One unit is one centimetre; the axle of the beam lies at 0,0.
-const TAU=2*Math.PI,[sunX,sunY]=size.sun,degrees=a=>a*180/Math.PI,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v))
-const mix=(a,b,f)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-f)+parseInt(b.slice(i,i+2),16)*f).toString(16).padStart(2,'0')).join('')
+const [sunX,sunY]=size.sun
 export const colours={steam:'#ee8650',spent:'#cfdde6',cold:'#79b4d8',warm:'#c3a3c4'}
 /** Steam under pressure is orange, thin steam pale blue. */
 const tint=p=>mix(colours.spent,colours.steam,clamp((p-condenser)/(boiler-condenser)))
 
-function gear(radius,teeth){
-  const points=[]
-  for(let i=0;i<teeth;i++)for(const [at,r] of [[-.27,-2.6],[-.13,2.4],[.13,2.4],[.27,-2.6]]){
-    const a=(i+at)*TAU/teeth
-    points.push(((radius+r)*Math.cos(a)).toFixed(2)+' '+((radius+r)*Math.sin(a)).toFixed(2))
-  }
-  return 'M'+points.join('L')+'Z'
-}
-const part=(id,inside,more='')=>`<g class="part" data-part="${id}"${more}>${inside}</g>`
-const pipe=(d,wide,fill,name='')=>`<path d="${d}" fill="none" stroke="#39454c" stroke-width="${wide+3.4}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${fill}" stroke-width="${wide}" stroke-linejoin="round"${name&&` data-at="${name}"`}/>`
-const flow=(name,d,kind,gap=9)=>`<path class="flow ${kind}" data-flow="${name}" data-gap="${gap}" d="${d}" stroke-dasharray="0 ${gap}"/>`
-const box=(x,y,w,h,style='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" ${style}/>`
-const rod=(name,wide,look='steel')=>`<line data-at="${name}" class="${look}" stroke-width="${wide}"/>`
-const pin=(name,r=3.4)=>`<circle data-at="${name}" class="pin" r="${r}"/>`
-// Even points for the steam in the cylinder, with the same spread in both directions.
-const cloud=Array.from({length:44},(_,i)=>[(i*.7548776662+.5)%1,(i*.5698402910+.5)%1])
 const drops=name=>cloud.map(()=>`<circle class="drop" r="1.5" data-cloud="${name}"/>`).join('')
 
 // Where the steam and water run.
@@ -33,22 +17,13 @@ const ways={
   exhaust:'M116 176V338Q116 350 128 354Q148 360 148 376',
   toPump:'M140 450H104',toWell:'M100 374H74',feed:'M70 346V316H28V486H308V106H344V256',cold:'M-60 505V330H47V349',gas:'M350 304Q374 289 400 290H508V326H538V-290'
 }
-const brick='fill="url(#seBrick)" stroke="#a48d78" stroke-width="1"',cut='fill="url(#seCut)" stroke="#39454c" stroke-width="1.2"',brass='fill="#cfa650" stroke="#6d5320" stroke-width=".9"'
 const valve=(name,y)=>`<g data-at="${name}"><path d="M143.5 ${y-2.2}H156.5L154.5 ${y+1.6}H145.5Z" ${brass}/>`
 
 export function engineDrawing(name){
   const chest=(y,h)=>box(136,y,30,h,cut),room=(y,h,at,fill)=>box(139,y,24,h,`fill="${fill}"${at?` data-at="${at}"`:''}`)
   const arms=n=>Array.from({length:6},(_,i)=>`<path d="M-5 -14L-3.6 -151H3.6L5 -14Z" transform="rotate(${i*60+n})"/>`).join('')
   return `<svg class="engineDrawing" viewBox="-385 -70.500 960 565" role="img" aria-label="${name}">
-<defs>
-<pattern id="seBrick" width="24" height="16" patternUnits="userSpaceOnUse"><path d="M0 0H24V16H0Z" fill="#e3d2bf"/><path d="M0 .5H24M0 8.5H24M6 0V8M18 8V16" stroke="#c8b19b" stroke-width="1"/></pattern>
-<pattern id="seCut" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H4V4H0Z" fill="#8f9ca4"/><path d="M0 0V4" stroke="#66757e" stroke-width="1.6"/></pattern>
-<linearGradient id="seIron" x2="0" y2="1"><stop stop-color="#7d8a92"/><stop offset="1" stop-color="#55626a"/></linearGradient>
-<linearGradient id="seWood" x2="0" y2="1"><stop stop-color="#c49a66"/><stop offset=".5" stop-color="#b38755"/><stop offset="1" stop-color="#96693c"/></linearGradient>
-<linearGradient id="seSteel"><stop stop-color="#8d999f"/><stop offset=".45" stop-color="#f1f4f5"/><stop offset="1" stop-color="#7d8a92"/></linearGradient>
-<radialGradient id="seBall" cx=".35" cy=".3"><stop stop-color="#f3d58a"/><stop offset="1" stop-color="#9a7226"/></radialGradient>
-<linearGradient id="seFire" x2="0" y2="1"><stop stop-color="#ffb347" stop-opacity=".25"/><stop offset=".6" stop-color="#ff8a2a"/><stop offset="1" stop-color="#e2401b"/></linearGradient>
-</defs>
+${defs}
 <rect x="-1200" y="-900" width="2600" height="2300" fill="#f8f4ea"/>
 <g class="house">
 <path d="M-385 320H-18V-300H-385Z" fill="#f1eadb"/><path d="M-18 320H284V-300H-18ZM298 368H1400V-900H298Z" fill="#f4eee1"/>
@@ -111,12 +86,7 @@ ${part('beam',`<g data-at="beam"><path d="M-208 -10L-60 -20H60L208 -10V10L60 20H
 
 /** Joins the drawing to the engine: draw(state) moves all parts. */
 export function animate(svg){
-  const all={},flows=[...svg.querySelectorAll('[data-flow]')],clouds={above:[...svg.querySelectorAll('[data-cloud=above]')],below:[...svg.querySelectorAll('[data-cloud=below]')]}
-  for(const el of svg.querySelectorAll('[data-at]'))all[el.dataset.at]=el
-  const set=(name,attributes)=>{for(const [k,v] of Object.entries(attributes))all[name].setAttribute(k,v)}
-  const n=v=>v.toFixed(2),move=(name,x,y,turn=0)=>set(name,{transform:`translate(${n(x)} ${n(y)})`+(turn?` rotate(${n(turn)})`:'')})
-  const line=(name,[x1,y1],[x2,y2])=>set(name,{x1:n(x1),y1:n(y1),x2:n(x2),y2:n(y2)})
-  const dot=(name,[x,y])=>set(name,{cx:n(x),cy:n(y)})
+  const {all,set,n,move,line,dot,stream}=handles(svg),clouds={above:[...svg.querySelectorAll('[data-cloud=above]')],below:[...svg.querySelectorAll('[data-cloud=below]')]}
   const flames=[...all.flames.children],bubbles=[...all.bubbles.children],fill=(names,colour)=>{for(const name of names)all[name].setAttribute('fill',colour)}
   all.arms.innerHTML='<line class="steel" stroke-width="3"/><line class="steel" stroke-width="3"/><line class="steel" stroke-width="2.200"/><line class="steel" stroke-width="2.200"/><circle r="6.500" fill="url(#seBall)" stroke="#6d5320"/><circle r="6.500" fill="url(#seBall)" stroke="#6d5320"/><circle cx="36" cy="112" r="2.600" class="pin"/>'
   const arms=[...all.arms.children],line2=(el,x1,y1,x2,y2)=>{el.setAttribute('x1',n(x1));el.setAttribute('y1',n(y1));el.setAttribute('x2',n(x2));el.setAttribute('y2',n(y2))}
@@ -140,11 +110,7 @@ export function animate(svg){
     const high=j.piston-9,low=j.piston+9
     set('above',{d:`M176.200 151H223.800V${n(high)}H176.200Z`,fill:tint(s.above)});set('below',{d:`M176.200 ${n(low)}H223.800V307H176.200Z`,fill:tint(s.below)})
     for(const [name,a,b,p] of [['above',151,high,s.above],['below',low,307,s.below]]){
-      const shown=clamp((p-6)/100)*cloud.length
-      clouds[name].forEach((el,i)=>{
-        const [u,w]=cloud[i],x=179+42*clamp(u+.03*Math.sin(time*3+i)),y=a+2+(b-a-4)*clamp(w+.03*Math.cos(time*2.6+i*2))
-        el.setAttribute('cx',n(x));el.setAttribute('cy',n(y));el.setAttribute('opacity',n(clamp(shown-i,.12)*.8))
-      })
+      fillRoom(clouds[name],[179,a+2,221,b-2],clamp((p-6)/100),time,n)
     }
     fill(['midTop','portTop','portTop2'],tint(s.above));fill(['midBottom','portBottom','portBottom2'],tint(s.below))
     fill(['seat143'],down?tint(s.above):'#66757e');fill(['seat164'],up?tint(s.above):'#66757e');fill(['seat291'],up?tint(s.below):'#66757e');fill(['seat312'],down?tint(s.below):'#66757e')
@@ -193,11 +159,7 @@ export function animate(svg){
     bubbles.forEach((el,i)=>{const [u,w]=cloud[i],f=(w+time*(.35+.25*u))%1;el.setAttribute('cx',n(334+160*u+2*Math.sin(time*4+i)));el.setAttribute('cy',n(280-60*f));el.setAttribute('r',n(.8+1.3*f))})
     const f=s.flow,run={main:f.steam*.5,duct:f.below*.6,inTop:f.above*.6,inBottom:f.below*.6,outTop:f.outAbove*.6,outBottom:f.outBelow*.6,exhaust:f.out*.6,toPump:f.water*.5,feed:f.water*.25,cold:f.water*.7,gas:time*22,spray:f.water*1.5}
     const seen={inTop:down,inBottom:up,duct:.3+up,outTop:up,outBottom:down}
-    for(const el of flows){
-      const gap=+el.dataset.gap
-      el.setAttribute('stroke-dashoffset',n(-(run[el.dataset.flow]%gap)))
-      el.setAttribute('opacity',n(clamp(seen[el.dataset.flow]??1)))
-    }
+    stream(run,seen)
     return j
   }
 }

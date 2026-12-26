@@ -11,7 +11,7 @@ import {onShipSize,shipChoice,shipControls} from './shipSize.js'
 import {voyageOf} from './voyages.js'
 import {stagesOf} from './stages.js'
 import {townCard,townLine,townRecord,townUnder} from './townCard.js'
-import {createElement,Swords,Anchor,Amphora,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Brush,Compass,Crown,DraftingCompass,Route,ArrowRight,Play,Pause,Rotate3d,ChevronLeft,ChevronRight,TrainTrack,ScrollText,Rocket,FlaskConical,Moon as MoonIcon,X} from 'lucide'
+import {createElement,Swords,Anchor,Amphora,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Brush,Compass,Crown,Cog,DraftingCompass,Route,ArrowRight,Play,Pause,Rotate3d,ChevronLeft,ChevronRight,TrainTrack,ScrollText,Rocket,FlaskConical,Moon as MoonIcon,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {begin,vectors} from './vectorMap.js'
 import {tints as faithTones,keys as faithNames,yearOf as faithYear} from './confessions.js'
@@ -31,6 +31,7 @@ import {fold,gatherLinks,layerRow,normalize,shorten,tabs,themeChooser} from './h
 import {fetch} from './files.js'
 import {onScheme,readable,shade} from './scheme.js'
 import {creditOf,loadArt} from './artData.js'
+import {engines} from './engines/list.js'
 
 const t=(a,b)=>language==='en'?a:b
 // The mark of works of art and music. An event with this mark alone shows in other themes only when the switch is on.
@@ -670,15 +671,19 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     }
     if(box.childElementCount)section.querySelector(':scope>a[target]').before(box)
   }
-  // The page with the technical drawing, for the machines among the events on steam engine, diesel engine and rockets.
+  // Leads from an event to its page in the gallery of specials: the technical drawing of a machine, or the engine that runs.
+  function special(p,key,Icon,...words){
+    const links=Object.assign(make('div'),{className:'battleLinks'}),open=make('button',t(...words))
+    open.prepend(createElement(Icon))
+    open.onclick=()=>openGallery('specials',key)
+    links.append(open)
+    p.before(links)
+  }
+  // The machines among the events on steam engine, diesel engine and rockets.
   async function original(section,p,row){
     const machines=(await (await fetch('./specials/specials.json',{cache:'no-cache'})).json()).flatMap(s=>s.at(-1))
     if(!section.isConnected||!machines.some(m=>m[0]===row[0]&&m[1]===row[9]))return
-    const links=Object.assign(make('div'),{className:'battleLinks'}),open=make('button',t('Technical drawing','Technische Zeichnung'))
-    open.prepend(createElement(DraftingCompass))
-    open.onclick=()=>openGallery('specials',row)
-    links.append(open)
-    p.before(links)
+    special(p,row,DraftingCompass,'Technical drawing','Technische Zeichnung')
   }
   // The flight of a Moon mission, satellite or Mercury capsule in 3D.
   async function moonFlight(section,p,row){
@@ -743,6 +748,8 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
         return box
       }))
       if(row[2].includes(ART))artworks(section,row)
+      const engine=engines.find(({event})=>event===row[0]+row[9])
+      if(engine&&!section.closest('.specialPage'))special(p,engine.id,Cog,'Engine at work','Maschine in Bewegung')
       if(/[ŧđř]/.test(row[2])&&!section.closest('.specialPage'))original(section,p,row)
       if(row[2].includes('ŏ'))moonFlight(section,p,row)
       if(row[2].includes('ś')){

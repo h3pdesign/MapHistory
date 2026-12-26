@@ -1,5 +1,6 @@
 import {battles} from './battles/index.js'
 import {planes} from './planeData.js'
+import {engines} from './engines/list.js'
 import {specials} from './shipSpecials.js'
 import {cities,craft,navalPlanes,rockets} from './modelsData.js'
 
@@ -25,7 +26,7 @@ export function modelList({ships,airships,missions,machines,known}){
     ...airships.map(s=>({group:'airships',name:s.n[0]===s.no?s.n:s.n.map(n=>`${n} (${s.no})`),year:+s.a.slice(0,4),picture:`./zeppelins/ships/${s.id}.webp`,link:'#zeppelins?ship='+s.id,about:airGroups[s.g]})),
     ...rockets.map(([id,name,about])=>({group:'rockets',name,about,picture:`./models/rocket-${id}.webp`,...flown(first(m=>m.rocket===id))})),
     ...craft.map(([id,name,about])=>({group:'craft',name,about,picture:`./models/craft-${id}.webp`,...flown(first(m=>m.craft===id.replace(/^rover-/,'')))})),
-    {group:'machines',name:['Watt’s engine at work','Watts Maschine in Bewegung'],year:1788,picture:'./models/machine-watt-engine.webp',link:'#history?specials=watt-engine',about:['Steam engine','Dampfmaschine']},
+    ...engines.map(({id,names,year,picture,kind})=>({group:'machines',name:names,year,picture,link:'#history?specials='+id,about:kind})),
     ...machines.flatMap(([id,,en,de,,,rows])=>rows.map(([year,,file,,...names])=>({group:'machines',name:names.slice(0,2),year,picture:'./specials/'+file,link:'#history?specials='+file,about:[en,de]}))),
     ...cities.map(([id,name,about])=>({group:'cities',name,about,picture:`./models/city-${id}.webp`,link:`#${id}-3d`})),
     ...battles.map(b=>({group:'battles',name:b.name,year:b.year,picture:`./battles/${b.id}-thumb.webp`,link:`#${b.id}-3d`,about:b.sea?['Sea battle','Seeschlacht']:['Battlefield','Schlachtfeld'],land:b.place}))
