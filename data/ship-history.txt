@@ -108,6 +108,14 @@
 @cchokai https://www.combinedfleet.com/chokai_t.htm Combined Fleet, Chōkai
 @csuzuya https://www.combinedfleet.com/suzuya_t.htm Combined Fleet, Suzuya
 @cmyoko https://www.combinedfleet.com/myoko_t.htm Combined Fleet, Myōkō
+@mq https://www.maritimequest.com/warship_directory/20th_century_battleship_overview.htm MaritimeQuest, 20th Century Battleship & Battlecruiser Overview
+@mqorion https://www.maritimequest.com/warship_directory/great_britain/pages/battleships/orion_class_overview.htm MaritimeQuest, Orion Class Battleships
+@mqmarl https://www.maritimequest.com/warship_directory/great_britain/battleships/marlborough/hms_marlborough_data.htm MaritimeQuest, HMS Marlborough
+@hthuringen https://www.german-navy.de/hochseeflotte/ships/battleships/thuringen/index.html German Naval History, Thüringen
+@holdenburg https://www.german-navy.de/hochseeflotte/ships/battleships/oldenburg/index.html German Naval History, Oldenburg
+@hnassau-19 https://www.german-navy.de/hochseeflotte/ships/battleships/nassau/index.html German Naval History, Nassau
+@hwestfalen https://www.german-navy.de/hochseeflotte/ships/battleships/westfalen/index.html German Naval History, Westfalen
+@ctama https://www.combinedfleet.com/tama_t.htm Combined Fleet, Tama
 
 # Ships of the voyages
 
@@ -2076,7 +2084,7 @@
 
 = von-der-tann hvondertan
 1908-03-25 | @laid Blohm & Voss, Hamburg
-1909-09-20 | @launch Blohm & Voss, Hamburg
+1909-03-20 | @launch Blohm & Voss, Hamburg | mq
 1910-09-01 | @commission
 1919-06-21 | Scuttled by her crew at Scapa Flow | In Scapa Flow von der Besatzung versenkt
 1930 | Wreck raised and later broken up | Wrack gehoben und später abgebrochen
@@ -2306,3 +2314,157 @@
 1944-10-24 | Torpedoed in the Sibuyan Sea | In der Sibuyansee torpediert
 1944-12-13 | Torpedoed by the submarine Bergall and towed to Singapore, never repaired | Vom U-Boot Bergall torpediert und nach Singapur geschleppt, nie mehr repariert
 1946-07-08 | Scuttled off Port Swettenham in Malaya | Vor Port Swettenham in Malaya versenkt
+
+= st-vincent mq
+1908-09-10 | @launch
+1922 | @scrap
+
+= superb-1916 mq
+1907-11-07 | @launch
+1923 | @scrap
+
+= temeraire-1916 mq
+1907-08-24 | @launch
+1921 | @scrap
+
+= neptune-1916 mq
+1909-09-30 | @launch
+1922 | @scrap
+
+= lion-1916 mq
+1910-08-06 | @launch
+1924 | @scrap
+
+= princess-royal-1916 mq
+1911-04-24 | @launch
+1922 | @scrap
+
+= new-zealand mq
+1911-07-01 | @launch
+1922 | @scrap
+
+= king-george-v-1916 mq
+1911-10-09 | @launch
+1926 | @scrap
+
+= ajax-1916 mq
+1912-03-21 | @launch
+1926 | @scrap
+
+= erin mq
+1913-09-03 | @launch
+1923 | @scrap
+
+= benbow mq
+1913-11-12 | @launch
+1931 | @scrap
+
+= canada-1916 mq
+1913-11-27 | @launch
+1959 | @scrap
+
+= tiger-1916 mq
+1913-12-15 | @launch
+1932 | @scrap
+
+= valiant-1916 mq
+1914-11-04 | @launch
+1950 | @scrap
+
+= malaya mq
+1915-03-18 | @launch
+1948 | @scrap
+
+= revenge-1916 mq
+1915-05-29 | @launch
+1948 | @scrap
+
+= agincourt-1916 mq
+1913-01-22 | @launch
+1924 | @scrap
+
+= queen-mary mq
+1912-03-20 | @launch
+
+= vanguard-1916 mq
+1909-02-22 | @launch
+1917-07-09 | Destroyed by an explosion on board | Durch eine Explosion an Bord zerstört
+
+= centurion-1916 mq
+1911-11-18 | @launch
+1944-06 | Sunk as a breakwater for the landing in Normandy | Als Wellenbrecher für die Landung in der Normandie versenkt
+
+= royal-oak-1916 mq
+1914-11-17 | @launch
+1939-10-14 | Sunk by a German submarine at Scapa Flow | In Scapa Flow von einem deutschen U-Boot versenkt
+
+= imperator-aleksandr-iii mq
+1901-08-03 | @launch
+
+= borodino mq
+1901-09-08 | @launch
+
+= knyaz-suvorov mq
+1902-09-25 | @launch
+
+= oryol mq
+1902-07-19 | @launch
+1924 | Sunk by the Japanese as a target ship | Von den Japanern als Zielschiff versenkt
+
+= orion-1916 mqorion
+1910-08-20 | @launch Portsmouth Dockyard
+1912-01-02 | @commission
+1922-12-19 | @sold
+
+= thunderer-1916 mqorion
+1911-02 | @launch Thames Iron Works, Blackwall
+1912-06-15 | @commission
+1926-12 | @sold
+
+= monarch-1916 mqorion
+1911-03-30 | @launch Armstrong Whitworth, Newcastle
+1912-04-06 | @commission
+1925-01-20 | Sunk as a target ship south-west of the Lizard | Südwestlich von Kap Lizard als Zielschiff versenkt
+
+= marlborough-1916 mqmarl
+1912-01-25 | @laid
+1912-10-24 | @launch
+1914-06-02 | @commission
+1919..1926 | Serves in the Mediterranean | Dient im Mittelmeer
+1926..1929 | Serves in the Atlantic Fleet | Dient in der Atlantikflotte
+1930 | Becomes a gunnery training ship | Wird Artillerieschulschiff
+1931-05 | @sold
+
+= thuringen hthuringen
+1908-11-02 | @laid AG Weser, Bremen
+1909-11-27 | @launch AG Weser, Bremen
+1911-07-01 | @commission
+1923 | @scrap
+
+= oldenburg holdenburg
+1909-03-01 | @laid Schichau, Danzig
+1910-06-30 | @launch Schichau, Danzig
+1912-05-01 | @commission
+1921 | @scrap
+
+= nassau-1916 hnassau-19
+1907-07-22 | @laid Howaldtswerke, Kiel
+1908-03-07 | @launch Howaldtswerke, Kiel
+1909-10-01 | @commission
+1920 | @scrap
+
+= westfalen hwestfalen
+1907-08-12 | @laid AG Weser, Bremen
+1908-07-01 | @launch AG Weser, Bremen
+1909-11-16 | @commission
+1924 | @scrap
+
+= tama ctama
+1918-08-10 | @laid Mitsubishi, Nagasaki
+1920-02-10 | @launch Mitsubishi, Nagasaki
+1921-01-29 | @commission
+1938-05-10 | Supports the landing at Amoy in China | Unterstützt die Landung bei Amoy in China
+1943-03-26 | Hit twice in the battle off the Komandorski Islands | In der Schlacht bei den Kommandeurinseln zweimal getroffen
+1943-10-21 | Damaged by near misses off Cape St. George | Vor Kap St. George durch Nahtreffer beschädigt
+1944-10-25 | Torpedoed by the submarine Jallao, breaks in two and sinks with all hands | Vom U-Boot Jallao torpediert, bricht auseinander und sinkt mit der ganzen Besatzung
+1944-12-20 | @struck
