@@ -6,7 +6,7 @@ constexpr sampler tiled(filter::linear,mip_filter::linear,address::repeat);
 constexpr sampler edged(filter::linear,mip_filter::linear,address::clamp_to_edge);
 constexpr sampler nearby(filter::nearest,address::clamp_to_edge);
 struct Light {float4x4 projectionMatrix; float4x4 viewMatrix; float4x4 uShadowFrom; float3 uSun; float3 uSunColour; float3 uZenith; float3 uHorizon; float3 uEye; float3 uFlashAt; float4 uWave[6]; float4 uMarksAt; float4 uShoalAt; float4 uHull; float2 uWind; float uTime; float uCloud; float uHaze; float uSwell; float uFlash; float uShadowOn; float uRain; float uScale; float uSpan; float uExposure;};
-struct Kit {float3 uPivot[5]; float uPorts[5]; float uLength; float uWaist; float uUpper; float uTop;};
+struct Kit {float3 uPivot[5]; float uPorts[5]; float uLength; float uWaist; float uUpper; float uTop; float uPitch;};
 
 static float3x3 turnOf(float4x4 m) {return float3x3(m[0].xyz,m[1].xyz,m[2].xyz);}
 static float glmod(float a,float b) {return a-b*floor(a/b);}
@@ -371,6 +371,7 @@ float3 vWorld; float3 vNormal2; float3 vColour; float2 vUv2; float4 vKind; float
 
 
 
+
 float3 skyColour(float3 d){
   float h=max(d.y,0.),s=max(dot(normalize(d),light_.uSun),0.);
   float3 c=mix(light_.uHorizon,light_.uZenith,1.-exp(-h*4.2));
@@ -422,7 +423,7 @@ float3 coat(int look,int part){
 }
 float portsAt(float2 q,float y,float shift,float from,float to,float2 w){
   if(y<=0.)return 0.;
-  float x=abs(fract(q.x/3.5-shift)-.5)*3.5;
+  float x=abs(fract(q.x/kit_.uPitch-shift)-.5)*kit_.uPitch;
   float inX=clamp((.5-x)/w.x+.5,0.,1.)*step(from*kit_.uLength,q.x)*step(q.x,to*kit_.uLength);
   inX=mix(inX,.28*step(from*kit_.uLength,q.x)*step(q.x,to*kit_.uLength),ramp(1.2,3.,w.x));
   return inX*band(y-.5,y+.46,q.y,w.y);
