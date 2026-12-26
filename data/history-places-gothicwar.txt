@@ -1,0 +1,20 @@
+GotSalona 16.483 43.539 Salona · Solin
+GotRhegium 15.647 38.111 Rhegium · Reggio di Calabria
+GotRegeta 13.1 41.4 Regeta · Pontine marshes (approximate)~Regeta · Pontinische Sümpfe (ungefähr)
+GotFlaminia 12.55 42.75 Via Flaminia (site unknown)~Via Flaminia (Ort unbekannt)
+GotArles 4.628 43.678 Arelate · Arles
+GotHadrian 12.4663 41.9031 Rome · Hadrian’s tomb~Rom · Hadrians Grabmal
+GotRimini 12.568 44.061 Ariminum · Rimini
+GotPicenum 13.5 43.2 Picenum (approximate)~Picenum (ungefähr)
+GotOsimo 13.482 43.486 Auximum · Osimo
+GotCentumcellae 11.79 42.093 Centumcellae · Civitavecchia
+GotRossano 16.635 39.576 Ruscianum · Rossano
+GotPerugia 12.388 43.112 Perusia · Perugia
+GotSerdica 23.322 42.697 Serdica · Sofia
+GotCorfu 19.92 39.62 Corcyra · Corfu~Kerkyra · Korfu
+GotCagliari 9.113 39.217 Caralis · Cagliari
+GotVenetia 12.4 45.35 Coast of Venetia (approximate)~Küste Venetiens (ungefähr)
+GotCumae 14.054 40.848 Cumae
+GotLucca 10.503 43.843 Luca · Lucca
+GotCeneta 12.297 45.98 Ceneta · Vittorio Veneto
+GotCompsa 15.331 40.872 Compsa · Conza della Campania
