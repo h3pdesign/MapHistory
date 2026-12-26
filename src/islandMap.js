@@ -25,9 +25,10 @@ export const steps=[300,1400,3200,5200,9000,42000]
 export const reach=(size,together)=>together?size/4:size
 // A site shows once its time has begun, among other maps only in its time.
 export const alive=([,,first,last],years,together)=>!years||first<=years[1]&&(!together||last>=years[0])
-export function site({kinds},[kind,,,,dates,lon,lat,[en,de=en],text,source]){
+// A site may end with its ships, as name and id in the ships register.
+export function site({kinds},[kind,,,,dates,lon,lat,[en,de=en],text,source,ships]){
   const [,name,german]=kinds[kind]
-  return {names:[en,de],points:[lon,lat],record:[lon,lat,en,dates,['',0,0,''],[name,german],text||null,typeof source==='string'?['https://www.wikidata.org/wiki/'+source]:source]}
+  return {names:[en,de],points:[lon,lat],...ships&&{ships},record:[lon,lat,en,dates,['',0,0,''],[name,german],text||null,typeof source==='string'?['https://www.wikidata.org/wiki/'+source]:source]}
 }
 
 // Islands of less than about five kilometres, which the relief of the globe can miss. A map can fill them in `ground`.

@@ -179,6 +179,9 @@ export const vessels={
   vostok:['Vostok 1','Wostok 1',capsule],
   // Ships of the voyages that play by day and hour.
   titanic:['Titanic','Titanic',steamer({colour:'#17181a',stripe:'#d9b45a',decks:[[36,106,130,12],[46,95,108,10]],low:.74,funnels:[56,82,108,134].map((x,i)=>({x,y:96,h:44,w:12,colour:'#d8963e',rake:4,fume:i<3?.8:0})),masts:[26,172]})],
+  lusitania:['Lusitania','Lusitania',steamer({colour:'#17181a',stripe:'#e9e2d0',decks:[[34,106,130,12],[44,95,112,10]],low:.74,funnels:[56,80,104,128].map((x,i)=>({x,y:96,h:42,w:12,colour:'#c8402a',band:'#17181a',rake:4,fume:i<3?.8:.5})),masts:[24,168]})],
+  andreadoria:['Andrea Doria','Andrea Doria',steamer({colour:'#17181a',stripe:'#e9e2d0',decks:[[38,106,118,12],[48,96,98,10],[60,87,74,9]],low:.74,funnels:[{x:98,y:88,h:30,w:18,colour:'#f1ede2',band:'#b8372c',rake:5}],masts:[122],bow:[184,136]})],
+  stockholm:['Stockholm','Stockholm',steamer({colour:'#eeece2',decks:[[56,106,88,12],[70,96,58,10]],low:.72,funnels:[{x:98,y:97,h:26,w:15,colour:'#e2b33c',rake:4}],masts:[48,152],bow:[186,132]})],
   carpathia:['Carpathia','Carpathia',steamer({low:.76,colour:'#17181a',decks:[[58,102,76,14]],funnels:[{x:96,y:103,h:52,w:11,colour:'#c8402a',band:'#17181a'}],masts:[34,60,136,164]})],
   bismarck:['Bismarck','Bismarck',bismarck],
   battleship:['Battleship','Schlachtschiff',warship({colour:'#75818b'})],
@@ -291,5 +294,5 @@ export function moorings(geometry,stops,id,year){
   return found.sort((a,b)=>b.rank-a.rank).slice(0,12)
 }
 // Ships of the campaigns that play by day and hour, by their English names.
-const fleet={Bismarck:'bismarck','Prinz Eugen':'prinzeugen',Hood:'battleship','Prince of Wales':'battleship',Suffolk:'cruiser',Norfolk:'cruiser','King George V':'battleship',Victorious:'carrier',Rodney:'battleship','Ark Royal and Renown (Force H)':'carrier','Cossack and Vian’s destroyers':'destroyer',Dorsetshire:'cruiser','Catalina flying boat':'catalina',Titanic:'titanic',Carpathia:'carpathia'}
+const fleet={Bismarck:'bismarck','Prinz Eugen':'prinzeugen',Hood:'battleship','Prince of Wales':'battleship',Suffolk:'cruiser',Norfolk:'cruiser','King George V':'battleship',Victorious:'carrier',Rodney:'battleship','Ark Royal and Renown (Force H)':'carrier','Cossack and Vian’s destroyers':'destroyer',Dorsetshire:'cruiser','Catalina flying boat':'catalina',Titanic:'titanic',Carpathia:'carpathia',Lusitania:'lusitania','Andrea Doria':'andreadoria',Stockholm:'stockholm','Île de France':'liner'}
 export const sailingIn=name=>Object.hasOwn(fleet,name)?fleet[name]:null

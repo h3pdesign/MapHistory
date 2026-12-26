@@ -1,10 +1,10 @@
 # Ships register
 
-The [ships register](https://h3pdesign.github.io/MapHistory/#ships) shows every ship of the expeditions, the sea battles, the hunt for the Bismarck and the voyage of the Titanic as a coloured model on a stand. A page per ship gives its facts, its story, its voyages and battles, its sources and a note on how sure the look is. Links: `#ships?ship=victory-1795` for one ship, `#ships?period=discovery&type=sail&country=spain&stories&q=columbus` for a filtered wall, `#ships?special=<id>` for a special.
+The [ships register](https://h3pdesign.github.io/MapHistory/#ships) shows every ship of the expeditions, the sea battles, the hunt for the Bismarck, and the famous ocean liners, as a coloured model on a stand. A page per ship gives its facts, its story, its voyages and battles, its sources and a note on how sure the look is. Links: `#ships?ship=victory-1795` for one ship, `#ships?period=discovery&type=sail&country=spain&stories&q=columbus` for a filtered wall, `#ships?special=<id>` for a special.
 
 ## Contents and limits
 
-- 3,528 entries. 109 of them are types: ships whose name is not known, or that go by their captain or city in the battles, share one page for each type and navy.
+- 3,608 entries. 109 of them are types: ships whose name is not known, or that go by their captain or city in the battles, share one page for each type and navy.
 - A ship that fought in several battles has one page. Same name, same navy and a similar number of guns within 30 years count as the same ship, unless she was lost before. Known exceptions stand in [ships.txt](../data/ships.txt) in the lines with `!`. Other mistakes of this kind are possible, above all in the 17th century.
 - About 150 ships have a story written for the register. The others show what the battle says about them and a text on their type.
 - Launch year, yard and some sizes of 302 ships of the battles come from [Wikidata](https://www.wikidata.org/) (CC0) in [ship-facts.txt](../data/ship-facts.txt). Only ships with one entry that fits name, navy and time were taken. Each page links its entry. The other facts of a battle come from the sources of [that battle](battles.md).
@@ -22,6 +22,30 @@ The [ships register](https://h3pdesign.github.io/MapHistory/#ships) shows every 
 - The models show the class. Differences between sisters, rebuildings and camouflage are not shown. The auxiliary cruisers share one freighter.
 - Missing: S 1, S 6, S 159 to S 166 and other boats never finished or with unclear dates, R-boats, minelayers, tenders, supply ships, training ships, captured ships and boats, flak ships, barrage breakers, patrol boats, landing craft and midget submarines.
 - `classes` in details.json holds what the ships of a class share. `as` of a ship is the number of its class.
+
+## Ocean liners
+
+82 famous liners from the Sirius and the Great Western of 1838 to the Queen Mary 2 stand in the register, `#ships?type=liner` shows them. The Titanic and the Carpathia came with their voyage; the other 80 are in [liners.txt](../data/liners.txt), each with facts, a story, dated history and sources.
+
+- Every model is built from the length, beam, funnels, masts and houses of her own ship by [linerModels.js](../src/linerModels.js). Places and heights were set by hand after descriptions and photographs, so they are approximate. Windows, boats and small fittings are simplified, and a ship shows one state of her career only.
+- The word `form` in liners.txt describes the ship. Places along the ship count from 0 at the stern to 100 at the bow, sizes are metres. Several values are separated by commas, parts of a value by colons.
+
+| Word | Meaning |
+| --- | --- |
+| `bow`, `stern` | `straight`, `clipper`, `raked` or `sharp`; `counter` or `cruiser` |
+| `free`, `sheer` | height of the hull over the water, rise of its ends |
+| `hull`, `foot`, `white`, `line`, `belt`, `ribbon` | colour of hull and waterline, height of a white upper strake, coloured lines |
+| `fore`, `poop`, `rise`, `ends` | where forecastle and poop begin and end, their height and colour |
+| `tiers` | houses as from-to : storeys : width in parts of the beam : roundness in front |
+| `front`, `house`, `bridge` | usual roundness, colour of the houses, place of the bridge or `none` |
+| `funnels`, `tall`, `thick`, `rake`, `oval`, `aside`, `cap` | place : height : length, usual size, slope, shape, twin funnels side by side, `fins` or `lattice` |
+| `livery` | company colours of the funnels, listed in `funnelsOf` |
+| `masts` | place with rig (`p` pole, `y` furled yards, `q` square sails, `f` fore-and-aft sail) : height; `mast` and `spars` for usual height and colour, `derricks=0` for none |
+| `boats`, `boat` | number on each side : house they stand on : from : to; their colour |
+| `wheels`, `box` | paddle wheels as place : radius, colour of their boxes |
+| `cowls`, `ports`, `pools`, `flag` | ventilators, rows of portholes, pools, ensign from `flags` |
+
+To add a liner, add an entry to liners.txt, run the two commands under [Adding a ship](#adding-a-ship), and look at her page. Her places on the map are in [liner-places.txt](../data/liner-places.txt), see [Famous ocean liners](historical-maps.md#famous-ocean-liners).
 
 ## Models
 
@@ -88,6 +112,13 @@ A ship has a folder there with four files:
 - The garden is a fixture with its own `long`, `cross` and `plan` drawings, once with plants (April 1789) and once with empty pots.
 - Breadth is 24 ft 10 in on the draught and 24 ft 3 in in Bligh's book. The lines give the smaller figure.
 - Not on the draughts used: the stern from behind, places of the four guns, colours. Most spars follow Steel's rules.
+
+### USS Constitution
+
+- Measured on the draught of 1794 (tracing No. 14925) and on plans of the Boston Navy Yard of 1927 to 1931: inboard profile 27772, spar deck 24422, gun deck 24423, orlop 22673, spars and rigging 21227. The [USS Constitution Museum](https://ussconstitutionmuseum.org/discover-learn/modeler-resources/) publishes them. They are linked, not copied.
+- Deck heights follow the figures written on the draught, not the plan of 1931, where the decks lie about a foot higher.
+- Two states: the war of 1812 and the first cruise of 1798 with Hercules, yellow streak and netting.
+- Not certain: rooms as they were in 1812 (the plans are of 1931, none was found for the berth deck), carvings, which spar deck ports had guns.
 
 ## The Bismarck
 

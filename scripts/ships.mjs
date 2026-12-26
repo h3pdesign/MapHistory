@@ -1,4 +1,4 @@
-// Builds the ships register in public/ships from data/ships.txt, data/ship-types.txt, data/ship-guns.txt, data/ship-facts.txt, data/ship-history.txt, data/kriegsmarine.txt, src/ships.js and the sea battles.
+// Builds the ships register in public/ships from data/ships.txt, data/liners.txt, data/ship-types.txt, data/ship-guns.txt, data/ship-facts.txt, data/ship-history.txt, data/kriegsmarine.txt, src/ships.js and the sea battles.
 // Run it after adding a ship, a journey or a sea battle: node scripts/ships.mjs, then node scripts/ship-pictures.mjs. docs/ships.md explains the files.
 import fs from 'node:fs'
 import {battles,loadBattle} from '../src/battles/index.js'
@@ -14,19 +14,26 @@ const plain=text=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/
 const slug=text=>plain(text).replace(/[ʻ’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
 const fail=text=>{throw Error(text)}
 
+// The famous liners bring their dated history along: `from` opens it, lines with a date and the sources go there.
+const liners=[],past=lines('data/ship-history.txt')
+for(const line of lines('data/liners.txt')){
+  if(line[0]==='@'||/^\d{4}/.test(line))past.push(line)
+  else if(line.startsWith('from '))past.push(`= ${liners.findLast(l=>l[0]==='=').slice(8).split(' ')[0]} ${line.slice(5)}`)
+  else liners.push(line)
+}
 // Hand-written entries
 const hand=[],newShip=new Set
-for(const line of lines('data/ships.txt')){
+for(const line of [...lines('data/ships.txt'),...liners]){
   if(line.startsWith('! ')){const [battle,...names]=line.slice(2).split(' ');names.forEach(n=>newShip.add(battle+' '+n));continue}
   if(line.startsWith('= ')){
-    const [key,kind,country,year]=cells(line.slice(2))
+    const [key,kind,country,year,last]=cells(line.slice(2))
     if(key.startsWith('battle:')&&kind)fail('A ship of a battle takes kind and country from there: '+key)
-    hand.push({key:key.replace(/^\*/,''),type:key.startsWith('*'),kind,country,year:year&&Number(year),see:[]})
+    hand.push({key:key.replace(/^\*/,''),type:key.startsWith('*'),kind,country,year:year&&Number(year),last:last&&Number(last),see:[]})
     continue
   }
   const [,field,rest]=/^(\S+) (.*)$/.exec(line)||fail('Cannot read: '+line),e=hand.at(-1)
   if(field==='see'){const [url,...title]=rest.split(' ');e.see.push([title.join(' '),url])}
-  else if(field==='en'||field==='de'||field==='link'||field==='data'||field==='unsure')e[field]=rest
+  else if(field==='en'||field==='de'||field==='link'||field==='data'||field==='unsure'||field==='measure')e[field]=rest
   else if(field==='model'||field==='size')e[field]=rest.split(field==='size'?' x ':' ')
   else e[field]=cells(rest)
 }
@@ -59,7 +66,7 @@ function sailType(s,[en,de]){
 const known=new Map(lines('data/ship-facts.txt').map(l=>{const [id,...rest]=cells(l);return [id,rest]}))
 
 // Own measurements of single ships, see the first lines of data/ship-measures.txt
-const books=new Map(lines('data/ship-history.txt').filter(l=>l[0]==='@').map(l=>{const [key,url,...title]=l.slice(1).split(' ');return [key,[title.join(' '),url]]}))
+const books=new Map(past.filter(l=>l[0]==='@').map(l=>{const [key,url,...title]=l.slice(1).split(' ');return [key,[title.join(' '),url]]}))
 const measured=new Map(lines('data/ship-measures.txt').map(l=>{const [id,size,book]=cells(l);return [id,{size:size.split(' x ').map(feet=>Math.round(feet*30.48)/100),book}]}))
 
 // Ships of the battles
@@ -115,7 +122,7 @@ for(const id of listed)for(const name of new Set(shipsOf(id).map(s=>s.name).filt
 }
 
 const exactUsed=new Set,index=[],details={},pictures=new Map(),used=new Set
-const pictureOf=({own,...m})=>{const key=m.model==='voyage'?m.name:[m.old?'old':'',m.kind,m.look,m.nation||'',m.flag].filter(Boolean).join('-').toLowerCase();pictures.set(key,m);return key}
+const pictureOf=({own,...m})=>{const key=m.model==='voyage'?m.name:m.model==='liner'?'liner-'+m.name:[m.old?'old':'',m.kind,m.look,m.nation||'',m.flag].filter(Boolean).join('-').toLowerCase();pictures.set(key,m);return key}
 function add(id,row,more){
   if(used.has(id))fail('Two ships with the id '+id)
   used.add(id)
@@ -150,6 +157,11 @@ for(const h of hand.filter(h=>h.key.startsWith('hunt:'))){
   h.done=true
   const name=h.key.slice(5),[kind,flag]=h.model,model={model:'battle',kind,flag,...(flag==='white'&&{jack:'jack'})}
   add(slug(name),{n:[name,name],c:h.country,k:h.kind,y:h.year,p:pictureOf(model)},{...facts(h),type:/^(hood|renown)/.test(kind)?words.Battlecruiser:h.kind==='armour'?words.Battleship:null,steel:true,size:steelSize(kind),model,...typeOf(slug(name),kind)})
+}
+for(const h of hand.filter(h=>h.key.startsWith('liner:'))){
+  h.done=true
+  const id=h.key.slice(6),size=h.size.map(Number),model={model:'liner',name:id,size,form:Object.fromEntries(h.form[0].split(' ').map(w=>w.split(/=(.*)/).slice(0,2)))}
+  add(id,{n:h.name,c:h.country,k:h.kind,y:h.year,z:h.last!==h.year&&h.last,p:pictureOf(model)},{...facts(h),type:h.type||['Ocean liner','Ozeandampfer'],between:h.measure==='bp',model})
 }
 for(const s of ships){
   const e=hand.find(h=>h.key==='battle:'+s.id),f=known.get(s.id),type=types.get(s.form)||words[s.word],model={model:'battle',...s.model}
@@ -233,7 +245,7 @@ for(const [id,d] of Object.entries(details))if(d.link){const [kind,to]=d.link.sp
 const cited=[]
 const told=new Map
 let ship
-for(const line of lines('data/ship-history.txt')){
+for(const line of past){
   if(line[0]==='@')continue
   if(line.startsWith('= ')){const [id,book]=line.slice(2).split(' ');if(!used.has(id)||told.has(id)||!books.has(book))fail('Check the history of '+line);told.set(id,ship={book,rows:[]});continue}
   const c=cells(line),[,word,more]=/^@(\S+) ?(.*)$/.exec(c[1])||[],text=word?(common[word]||fail('No such word: '+line)).map(w=>w+(more?(/-at$/.test(word)||w.endsWith(':')?' ':', ')+more:'')):c.slice(1,3),book=c[word?2:3]||ship.book
