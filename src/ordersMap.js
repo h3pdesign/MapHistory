@@ -2,6 +2,7 @@ import {begin,crowded,course,free,read,slim,spots,strength,town,vectors,write} f
 import {campaignMap} from './campaignMap.js'
 import {unpack} from './megalithMap.js'
 import {language} from './i18n.js'
+import {leaving} from './trail.js'
 import {orderColours} from './orderColours.js'
 
 // Houses of the Christian orders, each with the sign of its family in the colour of its order. scripts/orders.py builds map.json with the orders and
@@ -48,6 +49,14 @@ export function house({orders,list,chunks},id,i){
     record:[lon,lat,first,dates(span(list.date[n])),['',0,0,list.lands[list.land[n]]],[en,de],text,['https://www.wikidata.org/wiki/Q'+list.ref[n]]]}
 }
 
+// The buttons of the map, once they are there. The overview opens over them and answers to them.
+let desk,arrive
+const arrived=new Promise(done=>{arrive=done})
+/** Opens the overview once the map has loaded: 'cards', 'tree', 'ways' or the key of an order. */
+export async function openOverview(start){
+  await Promise.race([arrived,new Promise(done=>setTimeout(done,20000))])
+  return desk?.overview(start)
+}
 export function ordersMap(draw){
   const at=[0,0,0],from=[0,0,0],hidden=new Set(),pictures=new Map(),shapes={},routes=campaignMap(draw,'orders',4)
   let map,colours,loading,chosen=-1
@@ -203,7 +212,7 @@ export function ordersMap(draw){
       if(k>=0){
         const [family,,,year,place,lon,lat,,[en,de]]=map.orders[k],row=make('div','campaigns'),{sheet,wide}=picture(family,9,true,colours[k]),title=make('strong','',map.orders[k][1+german])
         title.prepend(drawn(sheet,wide))
-        if(pages)button(row,german?'Mehr zu diesem Orden':'More on this order',()=>overview(k))
+        if(pages)button(row,german?'Mehr zu diesem Orden':'More on this order',()=>{leaving();overview(map.orders[k][1])})
         button(row,german?'Alle Orden zeigen':'Show all orders',()=>choose(-1))
         about.replaceChildren(title,make('p','',`${year>400||place?year+(place?', '+place:'')+'. ':''}${german?de:en}`),row)
         if(move&&place){api.setYears(year,2026);api.camera(lon,lat,5)}
@@ -212,11 +221,11 @@ export function ordersMap(draw){
     }
     const overview=async start=>{
       try{
-        await (await import('./ordersOverview.js')).openOrders(host.closest('dialog')||document.body,{map,groups,colours,start,
-          show(k){choose(k);setTimeout(()=>about.scrollIntoView({block:'center'}),400)},visit(item){choose(item.kind,false);api.setYears(item.first,item.last||2026);api.camera(...item.place.points,400)}})
+        await (await import('./ordersOverview.js')).openOrders(host.closest('dialog')||document.body,{map,groups,colours,
+          show(k){desk.choose(k);setTimeout(()=>desk.about.scrollIntoView({block:'center'}),400)},visit(item){desk.choose(item.kind,false);api.setYears(item.first,item.last||2026);api.camera(...item.place.points,400)}},start)
       }catch(error){console.error(error);all.textContent=german?'Übersicht nicht verfügbar':'Overview not available'}
     }
-    const all=button(make('div'),german?'Übersicht aller Orden':'Overview of all orders',()=>overview(-1))
+    const all=button(make('div'),german?'Übersicht aller Orden':'Overview of all orders',()=>{leaving();overview('cards')})
     all.className='ordersOpen'
     for(const [id,[,en,de]] of Object.entries(groups)){
       const own=known.filter(([order])=>order[0]===id&&order[7]).sort(([a],[b])=>b[7]-a[7]),row=make('div','orderKeyRow'),b=button(row,'',()=>{
@@ -250,6 +259,8 @@ export function ordersMap(draw){
         :`Each order has a colour of its own, each family a sign. ${count(map.total)} houses. More appear as you zoom in. For ${count(map.dated)} the year of foundation is known. The others have a pale sign and show once their order exists.`),
       journeys,make('div','atlasHeading',german?'Gebiete':'Areas'),views)
     choose(chosen,false)
+    desk={choose,about,overview}
+    arrive()
     routes.controls(journeys,api)
   }
   return {load,base,places:names,controls,settle:routes.settle,pick:routes.pick,voyage:routes.voyage}

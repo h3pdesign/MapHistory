@@ -3,6 +3,7 @@ import {language} from './i18n.js'
 import {read} from './vectorMap.js'
 import {habit} from './habits.js'
 import {personPage} from './personPage.js'
+import {backButton,goBack,leaving} from './trail.js'
 import './ordersOverview.css'
 
 // All Christian orders side by side: as cards with their habits, as a family tree through time, by rule and way of life,
@@ -63,8 +64,9 @@ export function treeRows(orders,ways){
   return rows
 }
 let data
-/** Opens the overview, or the page of one order. show(k) shows the houses of an order on the map, visit(house) one house. */
-export async function openOrders(root,{map,groups,colours,show,visit,start=-1}){
+/** Opens the overview. start is a view, the key or English name of an order, or what place() kept. show(k) shows the houses of an order on the map, visit(house) one house. */
+export async function openOrders(root,options,start='cards'){
+  const {map,groups,colours,show,visit}=options
   const ways=await (data??=read('orders/overview').catch(error=>{data=null;throw error}))
   const {orders}=map,name=k=>orders[k][language==='de'?2:1],number=n=>n.toLocaleString(language)
   const lands=new Intl.DisplayNames([language],{type:'region'}),land=code=>{try{return lands.of(code)}catch{return code}}
@@ -92,8 +94,8 @@ export async function openOrders(root,{map,groups,colours,show,visit,start=-1}){
     return el
   }
   const el=make('dialog','ordersOverview'),tabs=make('div','overviewTabs'),body=make('div','overviewBody'),foot=make('footer'),heading=make('h2'),count=make('span')
-  const back=press('overviewBack',()=>choose(view),createElement(LayoutGrid),t('All orders','Alle Orden'))
-  const close=press('icon',()=>el.close(),createElement(X))
+  const back=press('overviewBack',()=>{leaving();choose(view)},createElement(LayoutGrid),t('All orders','Alle Orden'))
+  const close=press('icon',()=>{leaving();el.close()},createElement(X))
   let view='cards',open=-1,rule='',life='',alive=false,scrolled=0
   el.tabIndex=-1
   body.tabIndex=-1
@@ -104,10 +106,10 @@ export async function openOrders(root,{map,groups,colours,show,visit,start=-1}){
   tabs.setAttribute('aria-label',t('View','Ansicht'))
   count.setAttribute('role','status')
   const views={cards:['Orders','Orden',cards],tree:['Family tree','Stammbaum',tree],ways:['Differences','Unterschiede',differences]}
-  for(const [id,[en,de]] of Object.entries(views))tabs.append(Object.assign(press('',()=>{scrolled=0;choose(id)},t(en,de)),{value:id}))
-  const steps=[press('',()=>step(-1),createElement(ChevronLeft),make('span')),press('onMap',()=>{el.close();show(open)},createElement(MapPin),t('Show on the map','Auf der Karte zeigen')),press('',()=>step(1),make('span'),createElement(ChevronRight))]
+  for(const [id,[en,de]] of Object.entries(views))tabs.append(Object.assign(press('',()=>{leaving();scrolled=0;choose(id)},t(en,de)),{value:id}))
+  const steps=[press('',()=>step(-1),createElement(ChevronLeft),make('span')),press('onMap',()=>{leaving();el.close();show(open)},createElement(MapPin),t('Show on the map','Auf der Karte zeigen')),press('',()=>step(1),make('span'),createElement(ChevronRight))]
   foot.append(...steps)
-  el.append(make('div','overviewHead',back,heading,count,close),tabs,body,foot)
+  el.append(make('div','overviewHead',backButton(),back,heading,count,close),tabs,body,foot)
 
   const fits=k=>(!rule||ways[k][4]===rule)&&(!life||ways[k][5].includes(life))&&(!alive||!ways[k][3][1])
   const listed=treeRows(orders,ways).filter(row=>typeof row!=='string').map(([k])=>k)
@@ -142,7 +144,7 @@ export async function openOrders(root,{map,groups,colours,show,visit,start=-1}){
         if(!own.length)return null
         const wall=make('div','orderCards',...own.map(k=>{
           const words=make('span','',make('strong','',name(k)),make('span','years',span(k)),make('span','',t('Rule: ','Regel: ')+t(...rules[ways[k][4]])),make('span','',doing(k)))
-          return tone(press('orderCard',()=>page(k),figure(k),words),k)
+          return tone(press('orderCard',()=>visitPage(k),figure(k),words),k)
         }))
         const title=t(...groups[family].slice(1,3)),head=make('div','familyHead',sign(family),make('h3','',title),make('span','',t(`${number(all.reduce((sum,o)=>sum+o[7],0))} houses`,`${number(all.reduce((sum,o)=>sum+o[7],0))} Häuser`)),make('p','',t(...families[family])))
         const part=tone(make('section','orderFamily',head,wall),family)
@@ -161,7 +163,7 @@ export async function openOrders(root,{map,groups,colours,show,visit,start=-1}){
     const most=Math.log(1+Math.max(...ways.map((_,k)=>orders[k][7])))
     for(const row of rows){
       if(typeof row==='string'){lanes.append(tone(make('div','treeFamily',sign(row),make('h3','',t(...groups[row].slice(1,3)))),row));continue}
-      const [k,depth]=row,[end,sort]=ways[k][3],bar=make('i','treeBar '+(sort===3?'fading':sort===2?'about':'')),b=tone(press('treeRow',()=>page(k),make('span','',name(k)),make('span','lane',bar)),k)
+      const [k,depth]=row,[end,sort]=ways[k][3],bar=make('i','treeBar '+(sort===3?'fading':sort===2?'about':'')),b=tone(press('treeRow',()=>visitPage(k),make('span','',name(k)),make('span','lane',bar)),k)
       const from=at(orders[k][3])
       bar.style.cssText=`left:${from}%;width:${at(end||last)-from}%;height:${(4+9*Math.log(1+orders[k][7])/most).toFixed(1)}px`
       b.style.setProperty('--depth',Math.min(depth,3))
@@ -202,7 +204,7 @@ export async function openOrders(root,{map,groups,colours,show,visit,start=-1}){
     return [make('p','overviewLead',t('Each bar runs from the foundation of an order to its end. The more houses on the map, the thicker it is. A line leads down from an older order to one that grew from it, a dotted line to one that took it as a model.','Jeder Balken reicht von der Gründung eines Ordens bis zu seinem Ende. Je mehr Häuser die Karte zeigt, desto dicker ist er. Eine Linie führt von einem älteren Orden hinab zu dem, der aus ihm hervorging, eine gepunktete zu einem, der ihn zum Vorbild nahm.')),
       make('div','orderTree',axis,lanes)]
   }
-  const chip=k=>{const b=press('orderChip',()=>page(k),sign(k),name(k));return b}
+  const chip=k=>{const b=press('orderChip',()=>visitPage(k),sign(k),name(k));return b}
   function table(name,head,rows){
     const el=make('table',name,make('thead','',make('tr','',...head.map(cell=>Object.assign(make('th','',cell),{scope:'col'})))),make('tbody','',...rows.map(([head,...cells])=>make('tr','',Object.assign(make('th','',...head),{scope:'row'}),...cells.map(cell=>make('td','',...[cell].flat()))))))
     return Object.assign(make('div','tableScroll',el),{tabIndex:0})
@@ -210,7 +212,7 @@ export async function openOrders(root,{map,groups,colours,show,visit,start=-1}){
   // All orders by rule and main task, then the best known ones in a table.
   function differences(){
     const field=(r,l)=>listed.filter(k=>ways[k][4]===r&&ways[k][5][0]===l).map(k=>{
-      const b=press('orderDot',()=>page(k),sign(k))
+      const b=press('orderDot',()=>visitPage(k),sign(k))
       b.title=name(k)
       b.setAttribute('aria-label',name(k))
       return b
@@ -222,6 +224,7 @@ export async function openOrders(root,{map,groups,colours,show,visit,start=-1}){
     return [make('h3','overviewHeading',t('Rule and main task','Regel und wichtigste Aufgabe')),make('p','overviewLead',t('Every order stands once, by the rule it follows and the task that comes first. Tap a sign for its name and history.','Jeder Orden steht einmal, nach seiner Regel und der Aufgabe, die an erster Stelle steht. Ein Zeichen antippen zeigt Namen und Geschichte.')),grid,
       make('h3','overviewHeading',t('The best known orders compared','Die bekanntesten Orden im Vergleich')),compare]
   }
+  const visitPage=k=>{leaving();page(k)}
   function page(k){
     if(open<0)scrolled=body.scrollTop
     open=k
@@ -252,7 +255,7 @@ export async function openOrders(root,{map,groups,colours,show,visit,start=-1}){
     }
     if(places.length>1)extra.push(make('section','',make('h3','',t('Where its houses stand on the map','Wo die Häuser auf der Karte stehen')),make('p','landList',places.map(([code,n])=>`${land(code)} ${number(n)}`).join(' · '))))
     const best=map.best.filter(item=>item.kind===k)
-    if(best.length)extra.push(make('section','',make('h3','',t('Best known houses','Bekannteste Häuser')),make('div','personLinks',...best.map(item=>press('',()=>{el.close();visit(item)},createElement(MapPin),`${item.place.names[language==='de'?1:0].split(' · ').at(-1)}, ${item.first}`)))))
+    if(best.length)extra.push(make('section','',make('h3','',t('Best known houses','Bekannteste Häuser')),make('div','personLinks',...best.map(item=>press('',()=>{leaving();el.close();visit(item)},createElement(MapPin),`${item.place.names[language==='de'?1:0].split(' · ').at(-1)}, ${item.first}`)))))
     const about=tone(make('div','personPage orderPage'),k)
     about.append(...personPage({portrait:[picture,credit],dates:span(k),name:name(k),text:t(en,de),facts,extra,links:[link(t('Source of the history','Quelle der Geschichte'),url)]}))
     body.replaceChildren(about)
@@ -270,18 +273,31 @@ export async function openOrders(root,{map,groups,colours,show,visit,start=-1}){
   }
   const step=by=>{const next=listed[listed.indexOf(open)+by];if(next!==undefined)page(next)}
   el.onkeydown=e=>{
-    // Escape leads back first. Left to the browser, it can close the map behind as well.
+    // Escape leads back. Left to the browser, it can close the map behind as well.
     if(e.key==='Escape'){
       e.preventDefault();e.stopPropagation()
-      if(open>=0)choose(view)
-      else el.close()
+      goBack()
     }else if(open>=0&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
   }
-  el.addEventListener('cancel',e=>{if(open>=0){e.preventDefault();choose(view)}})
+  el.addEventListener('cancel',e=>{e.preventDefault();goBack()})
   el.addEventListener('close',()=>el.remove())
+  // What the way back shows again.
+  el.place=()=>{
+    const was={view,open,rule,life,alive,scrolled:open<0?body.scrollTop:scrolled,top:body.scrollTop}
+    return ()=>openOrders(root,options,was)
+  }
+  // A view that closed while the data loaded must not lie over the next one.
+  if(root.tagName==='DIALOG'&&!root.open)return
+  root.querySelector('.ordersOverview')?.remove()
   root.append(el)
-  choose('cards')
+  if(start.view)({view,rule,life,alive,scrolled}=start)
+  else if(views[start])view=start
+  open=0
+  choose(view)
   el.showModal()
-  if(start>=0)page(start)
+  const first=start.view?start.open:ways.findIndex((way,k)=>way[0]===start||orders[k][1]===start)
+  body.scrollTop=scrolled
+  if(first>=0)page(first)
   else el.focus()
+  if(start.view)body.scrollTop=start.top
 }
