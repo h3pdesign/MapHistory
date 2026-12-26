@@ -64,6 +64,8 @@ const themes={
   sea:[['Seafaring','Seefahrt'],'#0b7285']
 }
 const era=({theme,group,year})=>theme||(group==='modern'||!group&&year>=1500?year<1789?'early':'modern':group||(year<500?'ancient':'medieval'))
+/** Link to the overview page of a region that has no map of its own. The panel of a drawn map shows its link itself. */
+export const overviewOf=id=>entries.find(m=>m.area?.id===id&&!m.load)?.overview
 export const related=id=>relatedTo(entries,id)
 // Whether a drawn region covers an event by place and year, for the inventions that lie over every map.
 export const covering=id=>{

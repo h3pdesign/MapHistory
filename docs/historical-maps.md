@@ -1670,3 +1670,15 @@ The page [Civilisations and their technology](https://h3pdesign.github.io/MapHis
 - **Arrows** link two points of the page. They show the direction, not the road. The land comes from `public/land.json`, simplified.
 
 The data stands in [civilisations.txt](../data/civilisations.txt), whose head explains the format. [civilisations.py](../scripts/civilisations.py) builds `public/civilisations/overview.json` from it and takes titles and inventions from the event database, so run it after `scripts/history.py`.
+
+## Science and discoveries
+
+The page [Science and discoveries](https://h3pdesign.github.io/MapHistory/#science) shows 387 entries in nine fields: plants, animals, medicine, astronomy, mathematics, physics, chemistry, the Earth and technology. 107 of them are Greek or Roman. The same entries form a [theme of the globe](https://h3pdesign.github.io/MapHistory/#history?area=ś). `?field=plants`, `?culture=greek` and `?entry=` with year and English title open a part of the page.
+
+- **Entries.** 257 events are new, 130 were in the atlas before and only joined. [science.txt](../data/science.txt) names each with field, culture and people. An invention stays one event and appears in the gallery of inventions too. Later technology is only there.
+- **Sources.** Every event links to its source, mostly encyclopedias, universities, museums and ancient authors. The sources of the new events were opened and compared with the year and the main fact. Smaller details in the texts can come from general knowledge.
+- **Links** from discoveries to inventions stand with a reason in both languages in [invention-links-science.txt](../data/invention-links-science.txt). The reasons come from general knowledge.
+- **Pictures.** 354 files from Wikimedia Commons in the public domain or under CC0, CC BY or CC BY-SA, chosen in [science-pictures.txt](../data/science-pictures.txt). Author and licence stand below each large picture and in `public/science/pictures.json`. Portraits of ancient and medieval people are later inventions. Some pictures show the thing in general, such as a meteorite, and not the one of the event. Ten entries have neither picture nor drawing.
+- **Culture** is the language and world in which someone worked. Greek authors of the Roman period, such as Hero and Ptolemy, count as Greek.
+
+[science.py](../scripts/science.py) builds `public/science/science.json` after `scripts/history.py`. With a folder as argument it also fetches the pictures. The Apple TV app has no such page.

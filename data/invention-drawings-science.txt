@@ -1,0 +1,32 @@
+-600|The Diolkos, a track for ships|track-stone
+-560|Columns that roll to the building site|column-roller
+-540|Theodorus and the tools of the builders|builder-tools
+-515|Cranes take the place of ramps|crane-greek
+-450|Hippodamus lays out a town in a grid|town-grid
+-380|The flying dove of Archytas|wooden-dove
+-255|The water clock that keeps even time|water-clock
+-240|Archimedes moves a ship with one hand|pulley-block
+-225|A catapult that loads itself|catapult-chain
+-180|Pergamon writes on parchment|parchment-frame
+-95|Floors warmed from below|hypocaust
+-65|A water mill at the palace of Cabira|water-mill
+-63|Tiro’s shorthand|shorthand
+-59|Rome gets a daily news sheet|news-board
+-50|Glass is blown for the first time|glass-blowing
+-50|The Tower of the Winds|tower-winds
+-25|Concrete that sets under water|harbour-mole
+-25|A wagon that counts the miles|odometer
+40|Ball bearings on the ships of Nemi|ball-bearing
+50|The screw press squeezes wine and oil|screw-press
+60|Hero’s vending machine|coin-machine
+61|Temple doors that open by themselves|temple-doors
+62|A cart that follows a programme|hero-cart
+62|Hero’s surveying instrument|dioptra
+64|Window panes of glass|glass-sheet
+70|The Gauls harvest with a machine|gallic-reaper
+71|A plough on wheels in Raetia|plough
+75|Mountains brought down for gold|mine-hushing
+85|The book with pages|codex
+100|Water wheels keep a mine dry|scoop-wheel
+120|Sixteen mills on one slope|mill-stairs
+320|A cup that changes its colour|lycurgus-cup

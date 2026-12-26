@@ -1,4 +1,4 @@
-import {areaGroups,areas,closest,covering,maps,related} from './maps.js'
+import {areaGroups,areas,closest,covering,maps,overviewOf,related} from './maps.js'
 import {placeCard} from './placeCard.js'
 import {inventionGallery} from './inventionGallery.js'
 import {platesOf} from './plates.js'
@@ -11,7 +11,7 @@ import {onShipSize,shipChoice,shipControls} from './shipSize.js'
 import {voyageOf} from './voyages.js'
 import {stagesOf} from './stages.js'
 import {townCard,townLine,townRecord,townUnder} from './townCard.js'
-import {createElement,Swords,Anchor,Amphora,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Brush,Compass,Crown,DraftingCompass,Route,ArrowRight,Play,Pause,Rotate3d,ChevronLeft,ChevronRight,TrainTrack,ScrollText,Rocket,Moon as MoonIcon,X} from 'lucide'
+import {createElement,Swords,Anchor,Amphora,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Brush,Compass,Crown,DraftingCompass,Route,ArrowRight,Play,Pause,Rotate3d,ChevronLeft,ChevronRight,TrainTrack,ScrollText,Rocket,FlaskConical,Moon as MoonIcon,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {begin,vectors} from './vectorMap.js'
 import {tints as faithTones,keys as faithNames,yearOf as faithYear} from './confessions.js'
@@ -87,7 +87,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     <div class="historyTabs"></div>
     <div data-pane="theme">
       <details class="introduction" hidden></details>
-      <div class="moreLinks"><div class="atlasHeading"></div><div id="mapLinks"></div><button id="familyTrees" hidden></button><button id="allInventions"></button></div>
+      <div class="moreLinks"><div class="atlasHeading"></div><a class="overviewLink" hidden></a><div id="mapLinks"></div><button id="familyTrees" hidden></button><button id="allInventions"></button></div>
       <div class="mapControls" hidden></div>
       <details class="relatedThemes" hidden></details>
     </div>
@@ -305,6 +305,10 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   // Buttons to the themes before, beside and after this one.
   function relatives(){
     themes.sync()
+    area.style.setProperty('--tone',areaGroups.find(g=>g.areas.some(({id})=>id===area.value))?.tone||'transparent')
+    const more=panel.querySelector('.overviewLink'),page=overviewOf(area.value)
+    more.hidden=!page
+    if(page)Object.assign(more,{href:page[0],textContent:t(...page.slice(1))})
     const box=panel.querySelector('.relatedThemes'),found=related(area.value),list=make('div')
     box.hidden=!found.length
     list.className='campaigns'
@@ -741,6 +745,12 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       if(row[2].includes(ART))artworks(section,row)
       if(/[ŧđř]/.test(row[2])&&!section.closest('.specialPage'))original(section,p,row)
       if(row[2].includes('ŏ'))moonFlight(section,p,row)
+      if(row[2].includes('ś')){
+        const links=Object.assign(make('div'),{className:'battleLinks'}),a=Object.assign(make('a'),{href:'#science?entry='+encodeURIComponent(row[0]+' '+row[9])})
+        a.append(createElement(FlaskConical),t('In the science section','Im Bereich Wissenschaft'))
+        links.append(a)
+        section.querySelector(':scope>a[target]').before(links)
+      }
       if(row[2].includes('ŝ'))inventors(section,row)
       if(row[2].includes('ģ'))told(section,row)
       if(picture||ties||row[2].includes(ART))connections(section,row,ties,follow)
