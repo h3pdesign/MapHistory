@@ -1,9 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile,readdir,access} from 'node:fs/promises'
+import {Box3,Vector3} from 'three'
 import {flight,kindOf,moonPlace,onMoon} from './moon/flight.js'
 import {groundTrack} from './moon/track.js'
-import {models} from './moon/craft.js'
+import {launchPad,metresOf,models,rocketHeight,rover,standing} from './moon/craft.js'
 import {flightsOf,onDisc} from './skyMoon.js'
 const file=name=>new URL('../public/moon/'+name,import.meta.url),{missions,pads}=JSON.parse(await readFile(file('missions.json')))
 
@@ -16,6 +17,24 @@ test('every flight has its texts, launch site, models and pictures',async()=>{
     if(m.pic)await access(file('photos/'+m.id+'.webp'))
   }
 })
+test('every landing place has a craft that stands on the ground, and every launch site its pad and pictures',async()=>{
+  for(const m of missions.filter(m=>m.at)){
+    const box=new Box3().setFromObject(standing(m)),size=box.getSize(new Vector3())
+    assert.ok(box.min.y>-.2&&box.min.y<.08&&size.y>.1&&metresOf(m.craft)>=1.5,m.id+' '+box.min.y)
+  }
+  for(const [id] of Object.entries(pads))await access(file('starts/'+id+'.webp'))
+  for(const name of new Set(missions.map(m=>m.rocket))){
+    const pad=launchPad(name)
+    assert.ok(pad.userData.deep>0&&pad.userData.top<=pad.userData.deep&&rocketHeight(name)>15,name)
+  }
+  assert.ok(rover('apollorover'))
+})
+test('the fine squares of the Moon cover the globe and every landing place',async()=>{
+  const [whole,near]=JSON.parse(await readFile(file('tiles/index.json'))),there=new Set(await readdir(file('tiles')))
+  for(let x=0;x<whole.across;x++)for(let y=0;y<whole.across/2;y++)assert.ok(there.has(`a-${x}-${y}.webp`))
+  for(const id of near.tiles)assert.ok(there.has(`b-${id}.webp`))
+  for(const m of missions.filter(m=>m.at)){const step=360/near.across;assert.ok(near.tiles.includes(`${Math.floor((m.at[0]+180)/step)}-${Math.floor((90-m.at[1])/step)}`),m.id)}
+})
 test('every flight has its event in the history globe',async()=>{
   const folder=new URL('../data/',import.meta.url),files=(await readdir(folder)).filter(f=>/^chronology.*\.txt$/.test(f))
   const events=new Set((await Promise.all(files.map(f=>readFile(new URL(f,folder),'utf8')))).join('\n').split('\n').filter(l=>l.split('|')[0].includes('ŏ')).map(l=>parseInt(l)+'|'+l.split('|')[1]))
@@ -23,6 +42,7 @@ test('every flight has its event in the history globe',async()=>{
 })
 test('a flight is complete from start to end and lands where it should',()=>{
   for(const m of missions){
+    for(const tall of [0,rocketHeight(m.rocket)/1737400])for(let f=flight(m,pads,()=>1,tall),i=0;i<=60;i++){const n=f.at(f.total*i/60);assert.ok([n.rocket,n.craft].every(o=>!o||Number.isFinite(o.p.x+o.ahead.x))&&f.total<120,m.id)}
     const f=flight(m,pads),land=f.phases.find(p=>p.id==='surface')
     assert.ok(f.total>5&&f.total<120,m.id)
     for(let i=0;i<=40;i++){

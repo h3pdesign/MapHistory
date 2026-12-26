@@ -40,8 +40,10 @@ function lunar(m){
 }
 const bezier=(a,va,la,b,vb,lb)=>new CubicBezierCurve3(a,a.clone().addScaledVector(va,la),b.clone().addScaledVector(vb,-lb),b)
 
+/** With the height of the rocket the launch is seen from near, in true sizes. */
+const climb=u=>Math.exp(-12.4*(1-u)**2)-Math.exp(-12.4)*(1-u)
 /** The timeline of one mission. at(t) tells where everything is after t seconds of the show, and where to look from. */
-export function flight(m,pads,ground=()=>1){
+export function flight(m,pads,ground=()=>1,tall=0){
   const kind=kindOf(m),pad=pads[m.pad].at,phases=[]
   let total=0
   const phase=(id,seconds,step,extra={})=>{phases.push({id,from:total,to:total+=seconds,name:names[id],step,...extra});return phases.at(-1)}
@@ -61,9 +63,10 @@ export function flight(m,pads,ground=()=>1){
   }
 
   const RISE=.62
-  const rise=(u,top=low)=>{const w=u**2.6;return above(turnAbout(a,plane,RISE*w),EARTH_R+(top-EARTH_R)*(1-(1-u)**2.2)*smoothstep(u,0,.12)**.4)}
+  const rise=(u,top=low)=>{if(tall)return above(turnAbout(a,plane,RISE*climb(u)*u*u),EARTH_R+(top-EARTH_R)*climb(u));const w=u**2.6;return above(turnAbout(a,plane,RISE*w),EARTH_R+(top-EARTH_R)*(1-(1-u)**2.2)*smoothstep(u,0,.12)**.4)}
   const ascentCamera=(p,u,far=1.75)=>{
-    const up=p.clone().sub(EARTH).normalize(),side=cross(up,plane.clone().negate()),d=lerp(.62,far,ease(u))
+    const up=p.clone().sub(EARTH).normalize(),side=cross(up,plane.clone().negate()),d=tall?tall*3.4*(1-u)+far*climb(u)**.93:lerp(.62,far,ease(u))
+    if(tall)return {F:p.clone().addScaledVector(up,tall*.55*(1-smoothstep(u,.1,.6))),up,dir:up.clone().multiplyScalar(lerp(.12,.75,ease(u))).addScaledVector(plane,-1).addScaledVector(side,-.35).normalize(),d}
     return {F:p.clone().addScaledVector(up,d*.12*(1-smoothstep(u,.1,.6))),up,dir:up.clone().multiplyScalar(lerp(.16,.75,ease(u))).addScaledVector(plane,-1).addScaledVector(side,-.35).normalize(),d}
   }
   // Upright at first, then along the path
@@ -72,7 +75,7 @@ export function flight(m,pads,ground=()=>1){
     const p=EARTH_R+.05+m.orbit[0]/MOON,q=EARTH_R+.05+m.orbit[1]/MOON,e=(q-p)/(q+p)
     return p*(1+e)/(1+e*Math.cos(v))
   }
-  phase('launch',7,u=>{
+  phase('launch',tall?11:7,u=>{
     const p=rise(u,kind==='earth'?orbitR(0):low)
     return {rocket:{p,ahead:lean(p,u<.99?rise(u+.01,kind==='earth'?orbitR(0):low):p.clone().multiplyScalar(2).sub(rise(u-.01,kind==='earth'?orbitR(0):low)),u),u},camera:ascentCamera(p,u)}
   })
@@ -95,13 +98,19 @@ export function flight(m,pads,ground=()=>1){
     phases.length=0;total=0
     const end=onEarth(...m.down,first),n=cross(a,end),far=a.angleTo(end),top=m.orbit[1]/MOON*2.4
     const path=u=>above(turnAbout(a,n,far*(u*u*(1.5-.5*u)*.5+u*.5)),EARTH_R+top*Math.max(0,4*u*(1-u))**.9)
-    phase('arc',13,u=>{
-      const v=u<.1?u*u*5+u*.05:u-.045*(1-u)/.9,p=path(v),up=p.clone().sub(EARTH).normalize()
-      const camera={F:p.clone().addScaledVector(up,lerp(.08,-.05,smoothstep(u,.05,.3))),up,dir:up.clone().multiplyScalar(.42).add(n.clone().negate()).normalize(),d:lerp(.62,1.15,smoothstep(u,0,.4))}
-      const way=path(Math.min(1,v+.01)).sub(path(Math.max(0,v-.01))).normalize()
-      return u<.34?{rocket:{p,ahead:p.clone().add(way),u:u/.34*.95},camera}:{craft:{p,ahead:way.clone().lerp(up,smoothstep(u,.34,.5)).normalize(),only:u>.62?'capsule':null,heat:smoothstep(u,.7,.76)*(1-smoothstep(u,.83,.88)),chutes:smoothstep(u,.87,.92)},camera}
+    // The first piece in true size, slow and straight up
+    const begun=tall?.1:0
+    if(tall)phase('launch',7,u=>{
+      const v=begun*climb(u),p=path(v),up=p.clone().sub(EARTH).normalize(),k=climb(u)**.93
+      return {rocket:{p,ahead:p.clone().add(up.clone().lerp(path(v+.01).sub(path(v)).normalize(),smoothstep(u,.2,1))),u:u*.2},camera:{F:p.clone().addScaledVector(up,lerp(tall*.55,-.05,k)),up,dir:up.clone().multiplyScalar(lerp(.12,.42,k)).add(n.clone().negate()).normalize(),d:tall*3.4*(1-u)+lerp(.62,.72,k)*k}}
     })
-    phase('down',2.5,()=>({...phases[0].step(1),floats:true}))
+    phase('arc',13,u=>{
+      const v=tall?begun+(1-begun)*(u*u*.35+u*.65):u<.1?u*u*5+u*.05:u-.045*(1-u)/.9,p=path(v),up=p.clone().sub(EARTH).normalize()
+      const camera={F:p.clone().addScaledVector(up,tall?-.05:lerp(.08,-.05,smoothstep(u,.05,.3))),up,dir:up.clone().multiplyScalar(.42).add(n.clone().negate()).normalize(),d:lerp(tall?.72:.62,1.15,smoothstep(u,0,.4))}
+      const way=path(Math.min(1,v+.01)).sub(path(Math.max(0,v-.01))).normalize()
+      return u<.34?{rocket:{p,ahead:p.clone().add(way),u:tall?.2+u/.34*.75:u/.34*.95},camera}:{craft:{p,ahead:way.clone().lerp(up,smoothstep(u,.34,.5)).normalize(),only:u>.62?'capsule':null,heat:smoothstep(u,.7,.76)*(1-smoothstep(u,.83,.88)),chutes:smoothstep(u,.87,.92)},camera}
+    })
+    phase('down',2.5,()=>({...phases.find(p=>p.id==='arc').step(1),floats:true}))
   }else if(kind==='earth'){
     const start=turnAbout(a,plane,RISE),turns=Math.min(3,m.orbit[3]),angle=turns*2*Math.PI-(m.down?1.2:0)
     const path=v=>above(turnAbout(start,plane,v),orbitR(v))

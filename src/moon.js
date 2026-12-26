@@ -90,12 +90,12 @@ export function createMoon(leave){
       make('p','',t(`Twelve people walked on the Moon between 1969 and 1972. This globe shows where they were, and ${count} places where people or machines came down. In April 2026 Artemis II carried people around the Moon again.`,`Zwölf Menschen gingen zwischen 1969 und 1972 über den Mond. Dieser Globus zeigt, wo sie waren, und ${count} Orte, an denen Menschen oder Maschinen ankamen. Im April 2026 flogen mit Artemis II wieder Menschen um den Mond.`)),
       make('div','moonTiles',...['apollo11','apollo17','artemis2','apollo8','friendship7','explorer1'].map(id=>byId.get(id)).map(m=>button('',()=>show(m),m.pic&&Object.assign(new Image(),{src:`./moon/photos/${m.id}.webp`,alt:'',loading:'lazy'}),make('strong','',of(m.n)),make('small','',of(m.t))))),
       make('details','',make('summary','',t('How exact is this?','Wie genau ist das?')),
-        make('p','',t('The landing sites come from pictures of the Lunar Reconnaissance Orbiter, on which most landers can be seen. Exceptions are Luna 9, Luna 13 and some crash sites, known to a few kilometres. The drives of Apollo 17 follow a survey of 2019. The ways of the other landings join measured stations and are drawn by hand in between; they are dashed.','Die Landeplätze stammen aus Aufnahmen des Lunar Reconnaissance Orbiter, auf denen die meisten Lander zu sehen sind. Ausnahmen sind Luna 9, Luna 13 und einige Absturzstellen, die nur auf wenige Kilometer genau bekannt sind. Die Fahrten von Apollo 17 folgen einer Vermessung von 2019. Die Wege der übrigen Landungen verbinden gemessene Stationen und sind dazwischen von Hand gezeichnet; sie sind gestrichelt.')),
-        make('p','',t('In the flights both globes have their true sizes, but the way between them is about seven times too short, and rockets, craft and heights are enlarged. The course is a simplified drawing, not a calculation. The finest grain of the ground up close is made up, as are the clouds.','In den Flügen haben beide Kugeln ihre wahre Größe, doch der Weg dazwischen ist etwa siebenmal zu kurz, und Raketen, Raumschiffe und Höhen sind vergrößert. Die Bahn ist eine vereinfachte Zeichnung, keine Berechnung. Die feinste Körnung des Bodens ganz nah ist erfunden, ebenso die Wolken.')),
-        make('p','',t('Pictures of the Moon: NASA, GSFC, Arizona State University, USGS. Heights: LOLA, NASA. Valley of Apollo 17: Haase and others 2019. Photographs: NASA.','Bilder des Mondes: NASA, GSFC, Arizona State University, USGS. Höhen: LOLA, NASA. Tal von Apollo 17: Haase und andere 2019. Fotos: NASA.'))))
+        make('p','',t('The landing sites come from pictures of the Lunar Reconnaissance Orbiter, on which most landers can be seen. Exceptions are Luna 9, Luna 13 and some crash sites, known to a few kilometres. The drives of Apollo 17 follow a survey of 2019. The walks of Apollo 12 and 14 follow the footpaths where the pictures show them. The other ways join measured stations and are drawn by hand in between. All of these are dashed.','Die Landeplätze stammen aus Aufnahmen des Lunar Reconnaissance Orbiter, auf denen die meisten Lander zu sehen sind. Ausnahmen sind Luna 9, Luna 13 und einige Absturzstellen, die nur auf wenige Kilometer genau bekannt sind. Die Fahrten von Apollo 17 folgen einer Vermessung von 2019. Die Wege von Apollo 12 und 14 folgen den Fußspuren, wo die Aufnahmen sie zeigen. Die übrigen Wege verbinden gemessene Stationen und sind dazwischen von Hand gezeichnet. Sie alle sind gestrichelt.')),
+        make('p','',t('In the flights both globes have their true sizes, but the way between them is about seven times too short, and rockets, craft and heights are enlarged. Only close to the ground do craft, rockets and launch pads have their true size. The course is a simplified drawing, not a calculation. The finest grain and the small craters of the ground up close are made up, as is the way in which the pieces lie at the places of impact. Craft and pads are simplified models. Where they stand on the sharp pictures of Apollo 11 to 17, the real craft and its shadow have been painted over.','In den Flügen haben beide Kugeln ihre wahre Größe, doch der Weg dazwischen ist etwa siebenmal zu kurz, und Raketen, Raumschiffe und Höhen sind vergrößert. Nur ganz nah am Boden haben Raumschiffe, Raketen und Startrampen ihre wahre Größe. Die Bahn ist eine vereinfachte Zeichnung, keine Berechnung. Die feinste Körnung und die kleinen Krater des Bodens ganz nah sind erfunden, ebenso die Lage der Trümmer an den Aufschlagstellen. Raumschiffe und Rampen sind vereinfachte Modelle. Wo sie auf den scharfen Aufnahmen von Apollo 11 bis 17 stehen, sind das echte Raumschiff und sein Schatten übermalt.')),
+        make('p','',t('Pictures of the Moon: NASA, GSFC, Arizona State University, USGS. Heights: LOLA and LROC, NASA. Valley of Apollo 17: Haase and others 2019. Ground around the launch sites: contains modified Copernicus Sentinel data 2023 and 2024. Photographs: NASA.','Bilder des Mondes: NASA, GSFC, Arizona State University, USGS. Höhen: LOLA und LROC, NASA. Tal von Apollo 17: Haase und andere 2019. Boden um die Startplätze: enthält veränderte Copernicus-Sentinel-Daten 2023 und 2024. Fotos: NASA.'))))
   }
   function story(m){
-    const pad=data.pads[m.pad],lands=m.at&&m.g!=='crash'
+    const pad=data.pads[m.pad]
     const rows=[
       [t('Launch','Start'),moment(m.a)],[pad&&t('From','Von'),of(pad.n)],[t('Rocket','Rakete'),both(rocketNames[m.rocket])],
       [m.at?m.g==='crash'||m.id==='luna2'||m.id==='ranger7'?t('Impact','Aufschlag'):t('Landing','Landung'):['round','probe'].includes(m.g)?t('At the Moon','Am Mond'):'',!m.at&&!['round','probe'].includes(m.g)?'':moment(m.b)],
@@ -109,12 +109,12 @@ export function createMoon(leave){
     fill(
       button('moonAll',()=>back(),icon(ArrowLeft),t('All flights','Alle Flüge')),
       make('p','moonKicker '+m.g,of(groups.find(g=>g[0]===m.g)[1])),make('h2','',of(m.n)),make('p','moonLead',of(m.t)),
-      make('div','moonActions',button('main',()=>fly(m),icon(Rocket),t('Watch the flight','Flug ansehen')),lands&&button('',()=>go('site',m),icon(Moon),t('Landing site','Landeplatz'))),
+      make('div','moonActions',button('main',()=>fly(m),icon(Rocket),t('Watch the flight','Flug ansehen')),m.at&&button('',()=>go('site',m),icon(Moon),t('Landing site','Landeplatz')),m.at&&button('',()=>near('site',m),icon(Box),m.g==='crash'||m.id==='luna2'||m.id==='ranger7'?t('The wreck close up','Das Wrack ganz nah'):t('The craft close up','Das Raumschiff ganz nah'))),
       m.pic&&make('figure','',Object.assign(new Image(),{src:`./moon/photos/${m.id}.webp`,alt:t(`Photograph of ${m.n[0]}`,`Foto zu ${m.n[1]}`)}),make('figcaption','','NASA')),
       make('p','',of(m.p)),
       m.crew&&make('p','moonCrew',make('b','',m.crew.length>1?t('Crew: ','Besatzung: '):t('On board: ','An Bord: ')),m.crew.join(', ')),
       facts(rows),stations,
-      pad&&make('div','moonPad',make('h3','',t('Launch site','Startplatz')),make('p','',of(pad.p)),button('',()=>go('earth',m),icon(Globe),t('Show on the Earth','Auf der Erde zeigen'))),
+      pad&&make('div','moonPad',make('h3','',t('Launch site','Startplatz')),make('p','',of(pad.p)),button('',()=>go('earth',m),icon(Globe),t('Show on the Earth','Auf der Erde zeigen')),button('',()=>near('earth',m),icon(Rocket),t('The launch pad close up','Die Startrampe ganz nah'))),
       make('p','moonSource',t('Source: ','Quelle: '),outward(m.src[0],m.src[1])),
       make('div','moonSteps',i>0&&step(-1),i>=0&&step(1)))
   }
@@ -137,6 +137,14 @@ export function createMoon(leave){
     mark()
     const mine=++asked
     try{await scene?.view(next,m)}catch(e){if(mine===asked){console.warn(e);scene?.view('moon',m);mode='moon';mark()}}
+  }
+  /** Goes to where the craft or the rocket stands in its true size. */
+  async function near(where,m,pad){
+    if(mode!==where||current!==m)await go(where,m)
+    if(mode!==where||!scene)return
+    scene.near(pad)
+    note.textContent=where==='earth'?t('Rocket and pad in their true size. Drag to move, scroll to go farther away.','Rakete und Rampe in wahrer Größe. Ziehen verschiebt, das Mausrad führt weiter weg.'):t('In true size. Drag to turn, scroll to go farther away.','In wahrer Größe. Ziehen zum Drehen, das Mausrad führt weiter weg.')
+    if(innerWidth<=900)q('.moonStage').scrollIntoView({block:'start'})
   }
   async function lookAt(m,s){
     if(mode!=='site')await go('site',m)
@@ -248,7 +256,7 @@ export function createMoon(leave){
     const pad=data.pads[id]
     fill(button('moonAll',()=>{search.value='';back()||(welcome(),list())},icon(ArrowLeft),t('All flights','Alle Flüge')),make('p','moonKicker',t('Launch site','Startplatz')),make('h2','',of(pad.n)),make('p','moonLead',pad.y.replace('today',t('today','heute'))),make('p','',of(pad.p)),facts([[t('Place','Ort'),degrees(pad.at)]]),
       make('ul','moonStarts',...data.missions.filter(m=>m.pad===id).map(m=>make('li','',button('',()=>show(m),make('span','',year(m)),of(m.n))))),
-      make('div','moonActions',button('',()=>openLink('#history?area=ŏ'),icon(Globe),t('In the history globe','Im Geschichtsglobus'))))
+      make('div','moonActions',button('',()=>near('earth',null,id),icon(Rocket),t('The launch pad close up','Die Startrampe ganz nah')),button('',()=>openLink('#history?area=ŏ'),icon(Globe),t('In the history globe','Im Geschichtsglobus'))))
     page.scrollTop=0
   }
   search.oninput=list
