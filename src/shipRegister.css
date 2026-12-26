@@ -115,6 +115,28 @@
 .shipGuns li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:0 10px;padding:7px 0;border-top:1px solid var(--line)}
 .shipGuns b{font-weight:650;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .shipGuns small{display:block;font-size:12.5px;color:var(--muted)}
+.gun6{--gun:#b3262e;--on-gun:#fff}
+.gun5{--gun:#bf520c;--on-gun:#fff}
+.gun4{--gun:#e0b02a;--on-gun:#231a00}
+.gun3{--gun:#33783e;--on-gun:#fff}
+.gun2{--gun:#2a6fb0;--on-gun:#fff}
+.gun1{--gun:#5f6c75;--on-gun:#fff}
+:is(#ships,#models) .gunBadge{height:auto;min-height:0;padding:3px 9px;border:0;border-radius:7px;background:var(--gun);color:var(--on-gun);font-size:12.5px;font-weight:700;line-height:1.35;font-variant-numeric:tabular-nums;white-space:nowrap}
+:is(#ships,#models) .shipTile{position:relative}
+.shipTile .gunBadge{position:absolute;top:9px;right:9px}
+.gunLegend{display:grid;gap:8px;margin:0 0 18px}
+.gunBands{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.gunBands>span:first-child{flex:0 0 auto;margin-right:4px;font-size:12.5px;color:var(--muted)}
+.gunLegend .gunBands>span:first-child{min-width:190px}
+#ships .gunLegend .gunBadge[aria-pressed=true]{outline:2px solid var(--text);outline-offset:2px}
+.gunDots.mixed i{background:none;box-shadow:inset 0 0 0 2px var(--gun)}
+.shipText section>.gunTotal{display:flex;align-items:baseline;gap:9px;margin:0 0 10px;color:var(--text)}
+.gunTotal strong{padding:2px 14px;border-radius:10px;background:var(--gun);color:var(--on-gun);font-size:32px;font-weight:750;line-height:1.25;font-variant-numeric:tabular-nums}
+.gunTotal span{font-size:16px;font-weight:600}
+.shipText .gunBands{margin:2px 0 12px}
+.shipGuns li[class*=gun]{box-shadow:inset 5px 0 var(--gun)}
+.gunDots{grid-column:2;display:flex;flex-wrap:wrap;gap:4px;padding-top:5px}
+.gunDots i{width:10px;height:10px;border-radius:50%;background:var(--gun);box-shadow:inset 0 0 0 1px #0003}
 .shipText section>p a{color:var(--accent)}
 .shipText section>p svg{width:13px;height:13px;margin-left:4px;vertical-align:-2px}
 .shipText section>p{font-size:14px;color:var(--muted)}
@@ -128,6 +150,7 @@
   .shipTools input[type=search]{flex:1 1 100%;font-size:16px}
   .shipTools select{flex:1 1 40%;font-size:16px}
   .shipWall{padding:12px 14px 28px}
+  .gunLegend .gunBands>span:first-child{flex-basis:100%}
   .shipTiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
   .shipTile :is(strong,small){padding:0 9px}
   .shipBar{padding:8px 14px}

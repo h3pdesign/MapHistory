@@ -42,8 +42,7 @@ function sidePaint(spec,{plates,paint}){
   for(let row=0,down=-34;down<80;down+=step,row++)for(let x=first[0]-10+(row*37%23);x<last[0]+10;x+=plates?14:21){
     const u=(x-first[0]+20)/(last[0]-first[0]+40),y=(1-u)**2*a+2*u*(1-u)*(2*b-(a+d)/2)+u*u*d+down;c.fillRect(x,y,.16,step)
   }
-  if(ports){
-    const {down,n,colour:style='#120d0a',size=5,from=.16,to=.84}=ports
+  for(const {down,n,colour:style='#120d0a',size=5,from=.16,to=.84} of ports?[ports].flat():[]){
     for(let i=0;i<n;i++){
       const u=from+(to-from)*i/(n-1),x=first[0]-20+(last[0]-first[0]+40)*u,y=(1-u)**2*a+2*u*(1-u)*(2*b-(a+d)/2)+u*u*d+down,s=size*.62
       c.fillStyle='#00000073';c.fillRect(x-s/2-.4,y-s/2-.4,s+.8,s+.8);c.fillStyle=style;c.fillRect(x-s/2,y-s/2,s,s)
@@ -195,7 +194,7 @@ function shipsBoat(kit,x,y,z,l,w,colour='#e9e2d0',cover){
 
 /** Sailing ships of every kind, from the words of `sailing` in shipArt.js. */
 function sailing(kit,look,id,size){
-  const {build='bark',hull:own={},masts,jibs=2,sprit=[194,96],colour:canvas='#e6d8b4',mark,funnels=[],flag,top}=look,spec={colour:'#8a5a30',...edges[build],...own},form={...byBuild[build],...forms[id]}
+  const {build='bark',hull:own={},masts,jibs=2,sprit=[194,96],colour:canvas='#e6d8b4',mark,funnels=[],flag,top}=look,spec={colour:'#8a5a30',...edges[build],...own},form={...byBuild[build],...own.body,...forms[id]}
   const hull=hullOf(kit,spec,size,{...form,open:form.open,rail:look.rail||undefined}),{L,B,k,at,deckAt,v}=hull,deckPx=x=>150-(hull.top(hull.s(at(x))))/v
   const up=k*(form.up||1.12),Y=(x,py)=>hull.top(hull.s(at(x)))+(deckPx(x)-py)*up,thick=L*.0062+.05,shade=tint(canvas),lead=masts.at(-1),bow=hull.place(1,hull.h1,0)
   const wide=w=>Math.min(w*k*1.42,B*(form.yards||2.5))

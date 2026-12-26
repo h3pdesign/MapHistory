@@ -111,7 +111,7 @@ DRK 4 7 4.3 590 520 40; 5 640 560 120; 6 660 590 90; 7 670 595 90
 EKO 3.6 7 3.8 580 505 60; 4.6 630 470 50; 5.3 660 450 60; 7 690 440 60`)
 
 export default seaBattle({
-  old:true,paths,gone:{HER:5.95,WIS:6.55,FEN:6.35,HOE:5.4},
+  paths,gone:{HER:5.95,WIS:6.55,FEN:6.35,HOE:5.4},
   id:'oland',title:['Battle of Öland','Seeschlacht vor Öland'],colours:['#a81f2d','#2459a8','#b86a08'],
   commands:['Tromp and Juel','Creutz','Almonde'],
   plan:{height:900,drawn:true},

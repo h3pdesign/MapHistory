@@ -7,6 +7,7 @@ import {fromGrid} from '../src/relief.js'
 import {promisify} from 'node:util'
 import {execFile} from 'node:child_process'
 import {deflateRaw,deflateRawSync} from 'node:zlib'
+import {gunBadge,gunBand} from '../src/shipGuns.js'
 import {battles,loadBattle,wars} from '../src/battles/index.js'
 import {journeyGroups} from '../src/startJourneys.js'
 import {fleetOf} from '../src/fleet.js'
@@ -262,10 +263,12 @@ let shipNames
   const lists=[],listed=new Map,{arms:weapons}=await load('public/ships/details.json')
   const armed=['en','de'].map(l=>Function('t','number','make','section','outward',guns[0]+'return gunSection')((en,de)=>l==='de'?de:en,n=>n.toLocaleString(l),
     (tag,name,...inside)=>({tag,inside}),(title,list,note)=>({lines:(list?.inside||[]).map(({inside:[n,text]})=>[n.inside[0],text.inside[0],text.inside[1]?.inside?.[0]||'']),note:note.inside.filter(Boolean).join('')}),text=>text))
+  // The colour of a ship's guns: 6 for the most or heaviest to 1, see src/shipGuns.js.
+  const badgeOf=(count,list)=>{const b=gunBadge(count,list);return b&&{level:b.level,steel:b.scale==='steel'||undefined,text:b.words}}
   const gunsOf=d=>{
     const own=weapons[d.arms],plain=d.guns&&!d.steel&&d.model.model==='battle'
     if(!own&&!plain&&!d.steel)return
-    const [en,de]=armed.map(f=>f(own,plain&&d.guns)),list={lines:en.lines.map((line,i)=>({count:line[0],what:[line[1],de.lines[i][1]],place:line[2]?[line[2],de.lines[i][2]]:undefined})),note:[en.note,de.note]},key=JSON.stringify(list)
+    const [en,de]=armed.map(f=>f(own,plain&&d.guns)),list={lines:en.lines.map((line,i)=>({count:line[0],what:[line[1],de.lines[i][1]],place:line[2]?[line[2],de.lines[i][2]]:undefined,level:own?gunBand(own.w[i])?.level:undefined})),note:[en.note,de.note]},key=JSON.stringify(list)
     if(!listed.has(key))listed.set(key,lists.push(list)-1)
     return listed.get(key)
   }
@@ -305,7 +308,7 @@ let shipNames
       return {id,name:n,country:c,kind:k,from:y,to:z,model:p,own:d.model.own?true:undefined,guns:g,common:t?true:undefined,men:m,type:d.type,story:d.story,about:d.kind,
         built:d.built&&both(de=>[/^\d+$/.test(d.built[0])?String(d.built[0]):'',d.built[1+de]].filter(Boolean).join(', ')),
         size:d.size&&both(de=>`${metres(d.size[0],de)} m ${de?'lang':'long'}, ${metres(d.size[1],de)} m ${de?'breit':'wide'}`+(d.rough?[' (estimated)',' (geschätzt)'][de]:d.between?[' (length between the perpendiculars)',' (Länge zwischen den Loten)'][de]:'')),
-        rig:d.rig,armed:gunsOf(d),dated:d.as==null?undefined:true,crew:d.crew,fate:d.fate,doubts:doubts.map(f=>f(s,d)),themes:a,events:d.events,length:d.size?.[0],unsure:d.unsure&&(d.unsure==='all'?'all':'parts'),history:past.ships[id]?.map(([date,en,de])=>({date:both(de=>dated(date,de)),text:[en,de]})),voyager:d.model.model==='voyage'||undefined,liner:d.model.model==='liner'||undefined,steel:d.steel,link:d.link,
+        rig:d.rig,armed:gunsOf(d),badge:m?undefined:badgeOf(g,weapons[d.arms]?.w),dated:d.as==null?undefined:true,crew:d.crew,fate:d.fate,doubts:doubts.map(f=>f(s,d)),themes:a,events:d.events,length:d.size?.[0],unsure:d.unsure&&(d.unsure==='all'?'all':'parts'),history:past.ships[id]?.map(([date,en,de])=>({date:both(de=>dated(date,de)),text:[en,de]})),voyager:d.model.model==='voyage'||undefined,liner:d.model.model==='liner'||undefined,steel:d.steel,link:d.link,
         days:days&&{event:days,name:d.days.slice(1)},
         voyages:d.voyages?.map(([route,,years,people,en,de])=>({id:route,years:[years,years.replace('BCE','v. Chr.').replace('c. ','ca. ')],people,text:[en,de]})),
         battles:d.battles?.map(([id,...rest])=>{
