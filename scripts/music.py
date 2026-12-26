@@ -10,7 +10,7 @@ Three kinds of pieces:
              follow what is known of the period, the melodies are invented.
 Titles, years and credits are in src/music.js.
 """
-import os, random, subprocess, sys, tempfile, urllib.request
+import os, random, re, subprocess, sys, tempfile, urllib.request
 import mido
 
 FONT = '/usr/share/sounds/sf3/MuseScore_General_Full.sf3'
@@ -21,7 +21,7 @@ LONGEST = 135
 # General MIDI programs, counted from 0.
 PIANO, HARPSICHORD, DULCIMER, ORGAN, REEDS, GUITAR, VIOLIN, VIOLA, CELLO, BASS, STRINGS, HARP = 0, 6, 15, 19, 21, 24, 40, 41, 42, 43, 48, 46
 CHOIR, VOICES, TUBA, HORN, BRASS, OBOE, PICCOLO, FLUTE, RECORDER, PAN, BREATHY, WHISTLE, OCARINA = 52, 53, 58, 60, 61, 68, 72, 73, 74, 75, 77, 78, 79
-PAD, GLOW, SITAR, KOTO, KALIMBA, FIDDLE, SHAWM, TAIKO, TOM = 89, 94, 104, 107, 108, 110, 111, 116, 117
+PAD, GLOW, SITAR, KOTO, KALIMBA, FIDDLE, SHAWM, TAIKO, TOM, SURF = 89, 94, 104, 107, 108, 110, 111, 116, 117, 122
 DRUMS = -1
 
 
@@ -340,6 +340,71 @@ def modern():
     return p
 
 
+def triremes():
+    # The piper gives the stroke to the oars, as on Greek and Roman warships.
+    p = Piece(84, 31)
+    pipe, drone, lyre, oars, wood, surf = p.part(OBOE, 88, 54, 80), p.part(OBOE, 44, 76, 90), p.part(HARP, 84, 40), p.part(TAIKO, 100), p.part(TOM, 58, 90), p.part(SURF, 46, 64, 100)
+    s = [64, 65, 67, 69, 71, 72, 74]
+    p.hum(surf, 0, 148, [60], 60, 12)
+    p.beat(oars, 4, 144, [(0, 36, 92), (2, 41, 54)], 4)
+    p.beat(wood, 20, 144, [(1, 52, 40), (3, 52, 44), (3.5, 52, 30)], 4)
+    p.hum(drone, 20, 132, [52], 46, 8)
+    a = '0:1.5 1:.5 2:1 3:1 | ~4:3 3:1 | 2:1 3:.5 2:.5 1:1 2:1 | ~0:4'
+    b = '4:1.5 5:.5 6:1 4:1 | ~7:3 6:1 | 5:.5 6:.5 5:.5 4:.5 3:1 1:1 | ~0:4'
+    for at, t in ((20, a), (36, a), (52, b), (84, a), (100, b), (116, a)): p.line(pipe, at, s, t, 82)
+    for at, t in ((68, a), (100, a), (116, b)): p.line(lyre, at, s, t, 80, -12, 2)
+    p.line(lyre, 132, s, '4:1 3:1 1:1 0:5', 74, -12, 2)
+    return p
+
+
+def galleys():
+    # Drum and trumpets of a war galley, between the shores of the Mediterranean.
+    p = Piece(92, 32)
+    shawm, brass, lute, oars, side, surf = p.part(SHAWM, 58, 50, 100), p.part(BRASS, 72, 80, 100), p.part(GUITAR, 92, 44), p.part(TAIKO, 104), p.part(TOM, 60, 84), p.part(SURF, 42, 64, 100)
+    s = [62, 64, 65, 67, 69, 70, 72]
+    p.hum(surf, 0, 164, [60], 60, 12)
+    p.beat(oars, 0, 160, [(0, 36, 92), (2, 36, 60), (3, 43, 40)], 4)
+    p.beat(side, 32, 160, [(1, 50, 42), (1.5, 50, 34), (2.5, 50, 38), (3.5, 50, 40)], 4)
+    for i in range(38): p.line(lute, 8 + i * 4, s, ['0:.5 4:.5 7:.5 4:.5 0:.5 4:.5 7:1', '0:.5 3:.5 5:.5 3:.5 0:.5 3:.5 5:1', '-1:.5 3:.5 6:.5 3:.5 -1:.5 3:.5 6:1', '0:.5 4:.5 7:.5 4:.5 0:.5 4:.5 7:1'][i % 4], 60, -12, 1.5)
+    a = '0:1.5 1:.5 2:1 4:1 | 5:1 4:.5 3:.5 4:2 | 3:1 2:.5 1:.5 2:1 -1:1 | 0:4'
+    b = '4:1.5 5:.5 7:2 | 8:.5 7:.5 6:.5 5:.5 7:2 | 6:1 5:.5 4:.5 3:1 1:1 | 0:4'
+    for at, t, who in ((24, a, lute), (40, a, shawm), (56, b, shawm), (72, a, brass), (88, b, brass), (120, a, shawm), (136, b, shawm)): p.line(who, at, s, t, 80)
+    p.line(brass, 136, s, a, 66, -12); p.hum(brass, 152, 160, [50, 57, 62], 66, 8)
+    return p
+
+
+def turtleships():
+    p = Piece(138, 33)
+    pipe, flute, zither, drum, stick, gong, surf = p.part(SHAWM, 60, 56, 90), p.part(BREATHY, 84, 76, 110), p.part(KOTO, 96, 44), p.part(TAIKO, 104), p.part(TOM, 60, 86), p.part(14, 46, 64, 110), p.part(SURF, 40, 64, 100)
+    s = [62, 64, 67, 69, 71]
+    p.hum(surf, 0, 228, [60], 58, 12)
+    # Four groups of three beats, the common measure of Korean drums.
+    p.beat(drum, 12, 216, [(0, 38, 92), (3, 38, 48), (6, 38, 72), (8, 45, 42), (9, 38, 54)], 12)
+    p.beat(stick, 24, 216, [(2, 55, 40), (4, 55, 48), (5, 55, 34), (7, 55, 46), (10, 55, 50), (11, 55, 34)], 12)
+    p.beat(gong, 0, 217, [(0, 43, 58)], 24)
+    a = '2:3 ~3:2 4:1 | 3:3 2:3 | 1:2 2:1 ~3:3 | 2:6'
+    b = '5:3 ~6:2 5:1 | 4:2 3:1 4:3 | 3:2 2:1 1:2 0:1 | ~2:6'
+    for at, t, who in ((24, a, zither), (48, b, zither), (72, a, flute), (96, b, flute), (120, a, pipe), (144, b, pipe), (168, a, pipe), (192, b, pipe)): p.line(who, at, s, t, 82, 0, 1.6 if who == zither else .97)
+    for i in range(12): p.line(zither, 72 + i * 12, s, '0:3 2:2 4:1 5:3 4:2 2:1', 58, -12, 2)
+    p.line(zither, 216, s, '4:2 2:2 0:6', 74, 0, 2)
+    return p
+
+
+def strait():
+    # The quiet before the tide turns.
+    p = Piece(63, 34)
+    flute, zither, low, drum, surf = p.part(BREATHY, 92, 60, 120), p.part(KOTO, 92, 44, 90), p.part(CELLO, 50, 80, 100), p.part(TAIKO, 70), p.part(SURF, 50, 64, 100)
+    s = [57, 60, 62, 64, 67]
+    p.hum(surf, 0, 104, [60], 60, 12); p.hum(low, 8, 96, [45], 44, 8)
+    p.beat(drum, 12, 96, [(0, 38, 66), (4, 38, 36), (5, 43, 40)], 6)
+    a = '3:2 ~4:1 5:3 | 4:1 3:1 2:1 3:3 | ~2:2 1:1 0:3 | 1:1 2:1 1:1 0:3'
+    b = '5:2 6:1 ~7:3 | 6:1 5:1 4:1 5:3 | ~3:2 2:1 3:3 | 2:1 1:1 -1:1 0:3'
+    for at, t, who in ((0, a, zither), (24, a, flute), (48, b, flute), (72, a, flute)): p.line(who, at, s, t, 78, 12 if who == flute else 0, 1.5 if who == zither else 1)
+    for i in range(12): p.line(zither, 24 + i * 6, s, ['0:1 3:1 5:1 7:1 5:1 3:1', '0:1 2:1 4:1 5:3'][i % 2], 56, 0, 2)
+    p.line(zither, 96, s, '3:1 2:1 0:6', 70, 0, 2)
+    return p
+
+
 # ---- Old notes ----
 
 def greece():
@@ -446,6 +511,78 @@ d'2d'd'd'2d'2|d'2c'2c'4|b2bbb2b2|b2a2a4|g2bggbgb|f2afafaf|b2g2e2c2|d2d2d2|
 '''
 
 
+KONG_CHRISTIAN = '''X:1
+T:Kong Christian stod ved højen mast
+M:4/4
+L:1/4
+K:C
+G|cCEG|c>def|e2d2|c2ze|e/d/c/B/ d/c/B/A/|B>cdd|gdBG|d>DDg|g^f/e/de|ed/c/Bc|B2A2|G2zG|cCEG|A>_BAA|f>ed>c|BAGG|c2d2|e>fgf|e2d2|c2z|
+'''
+NELSON = '''X:1
+T:Nelson's Victory
+M:C|
+L:1/8
+K:G
+''' + '''D2GFGABc|d2fdgdBG|E2cBAGFA|GFGEDCB,A,|G,2GFGABc|dgfagdBG|EcecBAGF|G2G2G2z2|
+''' * 2 + '''BdgdcBcd|ecBcA^GAB|cfafdcBc|dFGEDCB,A,|BdgdcBcd|egfagdBG|EcecBAGF|G2G2G2z2|
+''' * 2
+HULL = '''X:1
+T:Hull's Victory
+M:C|
+L:1/8
+K:D
+''' + '''A2|dAdfdAdf|fedcd2FG|A2ABA2G2|FGEFD2A2|dAdfdAdf|e2e2e3d|dcBAGAB^G|A2A2A2|
+''' * 2 + '''A2|dcdefedc|B2G2G2cd|e^defgfed|c2A2A2Bc|dAdfdAdf|eAegeAeg|fedfedce|d2d2d2|
+''' * 2
+SAILOR = '''X:1
+T:The Drunken Sailor
+M:2/4
+L:1/8
+K:G
+''' + '''D|GG/G/GG/G/|BdBG|AA/A/AA/A/|FAFD|GG/G/GG/G/|BdBG|egf/g/a/f/|g2z|
+''' * 2 + '''d|g>aba/g/|fafd|e>fgf/e/|dgdB|c/B/c/d/ed/c/|Bdgd|egf/g/a/f/|g2z|
+''' * 2 + '''z|ee/e/ee/e/|eGce|dd/d/dd/d/|dGcd|ee/e/ee/e/|efga|gedB|A2A|
+''' * 2
+
+
+def corpus(file, number):
+    """One tune out of a collection in the corpus, as text."""
+    import music21
+    text = open(os.path.join(os.path.dirname(music21.__file__), 'corpus', file), encoding='utf-8', errors='replace').read()
+    return next(t for t in re.split(r'\n(?=X:)', text) if re.match(r'\s*X:\s*%s\s' % number, t))
+
+
+def chords(text, start, step, bass=BASS, high=STRINGS, every=0, loud=54):
+    """Accompanies a tune. One chord for each step, held, or struck again after every so many beats."""
+    steps = dict(C=36, D=38, E=40, F=41, G=43, A=45, B=47)
+    def add(p, end):
+        low, up = p.part(bass, 80, 72), p.part(high, 62, 56, 90)
+        for i in range(int((end - start) // step) + 1):
+            name = text.split()[i % len(text.split())]
+            root, at, third = steps[name[0]], start + i * step, 3 if name.endswith('m') else 4
+            p.note(low, at, step * .9, root, loud + 14)
+            tones = [48 + (root + n) % 12 + (12 if (root + n) % 12 < 4 else 0) for n in (0, third, 7)]
+            for b in ([every / 2 + every * n for n in range(int(step / every))] if every else [0]):
+                for q in tones: p.note(up, at + b, every * .4 if every else step * .97, q, loud)
+    return add
+
+
+def anthem(p, end):
+    # Horns alone first, then the whole band. The melody is all there is so far.
+    half = end / 2
+    trumpet, drum = p.part(BRASS, 74, 78, 100), p.part(DRUMS, 60)
+    for at, long, pitch, loud, part in list(p.notes):
+        if at > half - .5: p.note(trumpet, at, long, pitch, 84)
+    p.beat(drum, half + 1, end, [(0, 35, 70), (2, 35, 58), (3, 38, 40), (3.5, 38, 34)], 4)
+    chords('C C C C C G C C C D G G G G D D G G C G G D G G C C F F Dm D G G C G C C C G C C', 1, 2, TUBA, HORN)(p, end)
+
+
+def both(*parts):
+    def add(p, end):
+        for part in parts: part(p, end)
+    return add
+
+
 def again(text, times):
     """The tune several times in one text."""
     head, tune = text.split('K:', 1)
@@ -494,6 +631,12 @@ SCORES = {
     'revolution': lambda: played(again(WHITE_COCKADE, 2), 176, [PICCOLO], drum=fifes, echo=60),
     'sea': lambda: played(again(HORNPIPE, 4), 168, [VIOLIN], drum=deck, echo=60),
     'britain': lambda: played(again(HIGHLAND, 3), 76, [RECORDER], drum=hills, echo=110, hold=1),
+    'heartofoak': lambda: played(again(corpus('airdsAirs/book4.abc', '0686'), 3), 116, [HORN], drum=both(fifes, chords('D D D A G D D D D D D A D A E A A A D D A G D D G D A D', .5, 2, TUBA, BRASS)), echo=90),
+    'nelsonsvictory': lambda: played(again(NELSON, 2), 176, [FIDDLE], drum=chords('G G G G C D G D G G D G C D G G ' * 2 + 'G G C A D G D D G G C G C D G G ' * 2, 0, 2, BASS, REEDS, 2), echo=60),
+    'hullsvictory': lambda: played(again(HULL, 2), 176, [PICCOLO], up=-12, drum=both(fifes, chords('D D D D D A D D D D A A G E A A ' * 2 + 'D D G G A A A A D D A A D A D D ' * 2, 1, 2, BASS, GUITAR, 2)), echo=60),
+    'drunkensailor': lambda: played(again(SAILOR, 2), 112, [VIOLIN], drum=chords('G G D D G G D G ' * 2 + 'G D C G C G D G ' * 2 + 'C C G G C D G D ' * 2, .5, 2, BASS, REEDS, 1), echo=60),
+    'kongchristian': lambda: played(again(KONG_CHRISTIAN, 2), 88, [HORN], drum=anthem, echo=100, hold=.98),
+    'sweden': lambda: played(corpus('airdsAirs/book3.abc', '0434'), 152, [FLUTE], drum=chords('D D G G D D A A D D G D A A D D ' * 4 + 'D A D A D A A A D A D A D D A D ' * 2 + 'D D G G D D A A D D G D A A D D ' * 8, 0, 2, CELLO, HARPSICHORD, 2, 50), echo=80),
     'bolivar': lambda: played(again(SPANISH, 3), 100, [GUITAR], up=-12, drum=strum, echo=70),
 }
 
@@ -535,9 +678,25 @@ RECORDINGS = {name: (place.format(id), start, end, place is DISC) for name, plac
     ('moses', DISC, 'dlc_victor_17688_01_b15167_01', 0.3, None),
     ('banjo', DISC, 'ucsb_victor_16127_01_b6504_01', 1.2, 134.7),
     ('tipperary', DISC, 'dlc_victor_896_01_b15415_01', 0.2, None),
+    ('chanties', DISC, 'ucsb_col_a1559_01_39173_04', 0, None),
+    ('seasongs', DISC, 'ucsb_victor_35351_01_c13723_04', 0.6, 111.2),
+    ('nelson', DISC, 'dlc_victor_31706_01_c6128_02', 0, None),
+    ('biscay', DISC, 'dlc_victor_16033_02_b6144_02', 0.6, None),
+    ('hailcolumbia', DISC, 'dlc_victor_17581_01_b13711_02', 0, None),
+    ('columbia', DISC, 'dlc_victor_17580_01_b13712_03', 0, None),
+    ('jacktar', DISC, 'dlc_victor_2419_01_b240_12', 0, None),
+    ('piethein', DISC, 'jvm_victor_69772_01_b20556_01', 1.1, None),
+    ('holland', DISC, 'dlc_victor_4200_01_b1833_01', 0, 119),
+    ('landsoldat', DISC, 'ucsb_victor_69493_01_b19995_01', 0.7, None),
+    ('garibaldi', DISC, 'ucsb_victor_72357_01_b22853_01', 0.8, 140),
+    ('santalucia', DISC, 'ucsb_col_a2009_01_46718_02', 0.6, None),
+    ('radetzky', DISC, 'ucsb_victor_5300_01_e4801_01', 0, None),
+    ('japanesenavy', DISC, 'ucsb_victor_73986_01_b28263_02', 0.9, None),
+    ('accordion', DISC, 'ucsb_col_a3566_01_79831_02', 1, None),
 )}
 NEW = dict(stone=stone, mesopotamia=mesopotamia, egypt=egypt, rome=rome, china=china, india=india, caliphates=caliphates, ottoman=ottoman, byzantium=byzantium,
-           crusades=crusades, vikings=vikings, mongols=mongols, africa=africa, andes=andes, mesoamerica=mesoamerica, polar=polar, modern=modern, greece=greece, medieval=medieval)
+           crusades=crusades, vikings=vikings, mongols=mongols, africa=africa, andes=andes, mesoamerica=mesoamerica, polar=polar, modern=modern, greece=greece, medieval=medieval,
+           triremes=triremes, galleys=galleys, turtleships=turtleships, strait=strait)
 
 
 def download(address, file):
@@ -552,7 +711,8 @@ def encode(source, target, start=0, end=None, old=False):
     quiet = 'highpass=f=90,lowpass=f=5200,afftdn=nr=14:nf=-32,' if old else ''
     fade = 'afade=t=in:d=0.4,afade=t=out:st=%.2f:d=4' % (end - start - 4)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(start), '-t', str(end - start), '-i', source, '-af', quiet + 'loudnorm=I=-20:TP=-2:LRA=9,' + fade,
-                    '-ar', '44100', '-ac', '1' if old else '2', '-map_metadata', '-1', '-codec:a', 'libmp3lame', '-b:a', '64k' if old else '96k', target], check=True)
+                    # Old discs hold nothing above 5 kHz, so half the samples are enough.
+                    '-ar', '22050' if old else '44100', '-ac', '1' if old else '2', '-map_metadata', '-1', '-codec:a', 'libmp3lame', '-b:a', '48k' if old else '96k', target], check=True)
 
 
 def make(name, folder):
