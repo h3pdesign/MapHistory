@@ -246,20 +246,20 @@ private struct Toll: View {
         }.font(.copy).accessibilityElement(children:.combine)
     }
 }
-/// Points in rows. Hollow ones stand for a part only.
+/// Points in rows, the full ones first.
 struct Dots: View {
     let count,row:Int
     let size,gap:Double
     let tone:Color
-    var hollow=false
+    var hollow=0
     var body: some View {
-        let step=size+gap,rows=(count+row-1)/row
+        let step=size+gap,all=count+hollow,rows=(all+row-1)/row
         Canvas { ctx,_ in
-            for i in 0..<count {
+            for i in 0..<all {
                 let box=CGRect(x:Double(i%row)*step,y:Double(i/row)*step,width:size,height:size)
-                if hollow {ctx.stroke(Path(ellipseIn:box.insetBy(dx:1.5,dy:1.5)),with:.color(tone),lineWidth:3)} else {ctx.fill(Path(ellipseIn:box),with:.color(tone))}
+                if i>=count {ctx.stroke(Path(ellipseIn:box.insetBy(dx:1.25,dy:1.25)),with:.color(tone),lineWidth:2.5)} else {ctx.fill(Path(ellipseIn:box),with:.color(tone))}
             }
-        }.frame(width:Double(min(count,row))*step,height:Double(rows)*step-gap).accessibilityHidden(true)
+        }.frame(width:Double(min(all,row))*step,height:Double(rows)*step-gap).accessibilityHidden(true)
     }
 }
 

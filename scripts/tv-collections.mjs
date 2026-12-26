@@ -20,6 +20,7 @@ import {packLineages} from './tv-lineages.mjs'
 import {packRaids} from './tv-raids.mjs'
 import {packWars} from './tv-wars.mjs'
 import {startLiners} from '../src/startLiners.js'
+import {rocketNames} from '../src/modelsData.js'
 import {KEEL,SHIP,keel,vesselFor,vessels} from '../src/ships.js'
 import {ateliers} from '../src/ateliers/index.js'
 import {groups as families} from '../src/ordersMap.js'
@@ -110,8 +111,7 @@ for(const folder of ['sites','photos']){
   for(const file of await readdir('public/moon/'+folder))await copy('moon/'+folder+'/'+file)
 }
 {
-  const source=await readFile('src/moon.js','utf8'),parts=source.match(/^const groups=\[[\s\S]*?^\]$/m)?.[0]+'\n'+source.match(/^const rocketNames=\{.*\}$/m)?.[0]
-  const {groups,rocketNames}=Function(parts+'\nreturn {groups,rocketNames}')()
+  const groups=Function((await readFile('src/moon.js','utf8')).match(/^const groups=\[[\s\S]*?^\]$/m)?.[0]+'\nreturn groups')()
   await save('moon/words',{groups:groups.map(([id,name])=>({id,name})),rockets:Object.fromEntries(Object.entries(rocketNames).map(([id,name])=>[id,Array.isArray(name)?name:[name,name]]))})
 }
 // Pictures of the travellers. Their texts, authors and licences are in the database of the journeys.

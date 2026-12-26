@@ -8,9 +8,10 @@ struct NaviesStart: Hashable {
 
 /// Six navies in both World Wars, packed by scripts/tv-wars.mjs from src/naviesData.js.
 struct NaviesData: Decodable, Sendable {
-    struct Navy:Decodable,Sendable {let id,tone:String;/** The names in each war. */let names:[[String]]}
+    struct Navy:Decodable,Sendable {let id,tone:String;/** The names in each war, long and short. */let names,codes:[[String]]}
     /// The outline of a kind of ship, bow to the right, on a waterline at 18.
     struct Kind:Decodable,Sendable {let id:String;let name:[String];let wide:Double;let points:[[Double]]}
+    struct Class:Decodable,Sendable {let name:[String];let wide:Double;let points:[[Double]]}
     struct Cause:Decodable,Sendable {let id:String;let name:[String]}
     struct Fleet:Decodable,Sendable {let navy,source:String;let strength,lost:[Int]}
     struct Ship:Decodable,Sendable {
@@ -21,7 +22,7 @@ struct NaviesData: Decodable, Sendable {
     struct Battle:Decodable,Sendable {let date,winner:String;let name,losers,text:[String];let goal:WarGoal?}
     struct Trade:Decodable,Sendable {let navy,source:String;let name,text:[String];let ships,tons:Int}
     struct Count:Decodable,Sendable {let navy:String;let count:Int}
-    struct Dead:Decodable,Sendable {let navy,source:String;let count:Int;let part:Bool;let text:[String]}
+    struct Dead:Decodable,Sendable {let navy,source:String;let count,missing:Int;let part:Bool;let text:[String]}
     struct War:Decodable,Sendable {
         let years:String
         let name,fleetNote:[String]
@@ -35,7 +36,7 @@ struct NaviesData: Decodable, Sendable {
     let navies:[Navy]
     let kinds:[Kind]
     let causes:[Cause]
-    let classes:[[String]]
+    let classes:[Class]
     let wars:[War]
     static let shared:NaviesData?=CollectionFiles.read("worldwars/navies")
     func tone(_ id:String)->Color {Color(hex:navies.first { $0.id==id }?.tone ?? "#9aa5a6")}
@@ -106,16 +107,20 @@ private struct Mark: View {
     var body: some View {HStack(spacing:10) {RoundedRectangle(cornerRadius:5).fill(tone).frame(width:20,height:20);Text(text)}}
 }
 
-/// The strength at the start stands above the water, the losses of the whole war hang below it, all to one scale.
+/// A panel for each class with all six navies side by side: the strength at the start stands above the water,
+/// the losses of the whole war hang below it. Each panel has its own scale.
 private struct FleetsPage: View {
     let data:NaviesData
     let war:Int
     let tr:Lang
     var body: some View {
-        let w=data.wars[war],up=Double(w.fleets.flatMap(\.strength).max() ?? 1),down=Double(w.fleets.flatMap(\.lost).max() ?? 1),scale=430/(up+down),water=34+up*scale
-        NavyPage(lead:tr("Above the water: the ships at the start. Below it: the ships lost in the whole war. A fleet could lose more than it started with, because new ships joined it.","Über dem Wasser: die Schiffe zu Beginn. Darunter: die Verluste im ganzen Krieg. Eine Flotte konnte mehr verlieren, als sie anfangs hatte, weil neue Schiffe hinzukamen.")) {
-            HStack(alignment:.top,spacing:8) {
-                ForEach(w.fleets,id:\.navy) {Fleet(fleet:$0,data:data,war:war,scale:scale,water:water,high:water+down*scale+34,tr:tr)}
+        let w=data.wars[war]
+        // No navy of the first war had real carriers.
+        let shown=data.classes.indices.filter { war==1 || $0 != 1 }
+        NavyPage(lead:tr("Above the water: the ships at the start. Below it: the ships lost in the whole war. New ships joined every fleet, so it could lose more than it started with. Each class has its own scale.","Über dem Wasser: die Schiffe zu Beginn. Darunter: die Verluste im ganzen Krieg. Neue Schiffe kamen hinzu, daher konnte eine Flotte mehr verlieren, als sie anfangs hatte. Jede Klasse hat ihren eigenen Maßstab.")) {
+            HStack(spacing:30) {ForEach(w.fleets,id:\.navy) {Mark(tone:data.tone($0.navy),text:data.name($0.navy,war,tr))}}.font(.system(size:22)).foregroundStyle(Color.quiet)
+            HStack(alignment:.top,spacing:14) {
+                ForEach(shown,id:\.self) {ClassPanel(at:$0,data:data,war:war,tr:tr)}
             }
             Reading {
                 Text(tr(w.fleetNote)).foregroundStyle(Color.quiet)
@@ -124,38 +129,45 @@ private struct FleetsPage: View {
         }
     }
 }
-private struct Fleet: View {
-    let fleet:NaviesData.Fleet
+private struct ClassPanel: View {
+    let at:Int
     let data:NaviesData
     let war:Int
-    let scale,water,high:Double
     let tr:Lang
     @FocusState private var focused:Bool
     var body: some View {
-        // No navy of the first war had real carriers.
-        let shown=data.classes.indices.filter { war==1 || $0 != 1 },tone=data.tone(fleet.navy)
-        VStack(alignment:.leading,spacing:10) {
-            Mark(tone:tone,text:data.name(fleet.navy,war,tr)).font(.system(size:25,weight:.semibold)).lineLimit(1).minimumScaleFactor(0.7)
+        let kind=data.classes[at],fleets=data.wars[war].fleets
+        let up=Double(fleets.map { $0.strength[at] }.max() ?? 1),down=Double(fleets.map { $0.lost[at] }.max() ?? 1),scale=370/(up+down),water=34+up*scale
+        VStack(alignment:.leading,spacing:12) {
+            HStack(spacing:14) {
+                Hull(points:kind.points,scale:1.3).fill(Color.quiet).frame(width:kind.wide*1.3,height:25)
+                Text(tr(kind.name)).font(.system(size:25,weight:.semibold)).lineLimit(1).minimumScaleFactor(0.7)
+            }
             Canvas { ctx,size in
                 ctx.fill(Path(CGRect(x:0,y:water,width:size.width,height:size.height-water)),with:.linearGradient(Gradient(colors:[Color(hex:"#8fbccb"),Color(hex:"#c3dbe2")]),startPoint:CGPoint(x:0,y:water),endPoint:CGPoint(x:0,y:size.height)))
-                let step=size.width/Double(shown.count),wide=min(34,step*0.7)
-                for (n,i) in shown.enumerated() {
-                    let x=(Double(n)+0.5)*step,over=Double(fleet.strength[i])*scale,under=Double(fleet.lost[i])*scale
+                let step=size.width/Double(fleets.count),wide=min(38,step*0.7)
+                for (n,f) in fleets.enumerated() {
+                    let x=(Double(n)+0.5)*step,over=Double(f.strength[at])*scale,under=Double(f.lost[at])*scale,tone=data.tone(f.navy)
                     ctx.fill(Path(CGRect(x:x-wide/2,y:water-over,width:wide,height:over)),with:.color(tone))
                     ctx.fill(Path(CGRect(x:x-wide/2,y:water,width:wide,height:under)),with:.color(tone))
                     ctx.fill(Path(CGRect(x:x-wide/2,y:water,width:wide,height:under)),with:.color(Color(hex:"#0d2630").opacity(0.28)))
-                    ctx.draw(Text(tr.number(fleet.strength[i])).font(.system(size:19,weight:.semibold)).foregroundStyle(Color.ink),at:CGPoint(x:x,y:water-over-14))
-                    ctx.draw(Text(tr.number(fleet.lost[i])).font(.system(size:19,weight:.semibold)).foregroundStyle(Color.ink),at:CGPoint(x:x,y:water+under+14))
+                    ctx.draw(Text(tr.number(f.strength[at])).font(.system(size:20,weight:.semibold)).foregroundStyle(Color.ink),at:CGPoint(x:x,y:water-over-15))
+                    ctx.draw(Text(tr.number(f.lost[at])).font(.system(size:20,weight:.semibold)).foregroundStyle(Color.ink),at:CGPoint(x:x,y:water+under+15))
                 }
                 ctx.fill(Path(CGRect(x:0,y:water-1.5,width:size.width,height:3)),with:.color(Color(hex:"#39798f")))
-            }.frame(height:high).clipShape(RoundedRectangle(cornerRadius:8))
-            HStack(alignment:.top,spacing:0) {
-                ForEach(shown,id:\.self) {Text(tr(data.classes[$0])).font(.system(size:19)).foregroundStyle(Color.quiet).fixedSize().frame(width:130,alignment:.trailing).rotationEffect(.degrees(-90)).frame(width:24,height:130).frame(maxWidth:.infinity)}
+            }.frame(height:438).clipShape(RoundedRectangle(cornerRadius:8))
+            HStack(spacing:0) {
+                ForEach(fleets,id:\.navy) { f in Text(data.navies.first { $0.id==f.navy }.map { tr($0.codes[war]) } ?? "").font(.system(size:19)).foregroundStyle(Color.quiet).lineLimit(1).minimumScaleFactor(0.7).frame(maxWidth:.infinity) }
             }
-        }.padding(10).frame(maxWidth:.infinity).background(focused ? Color.tint:.clear,in:RoundedRectangle(cornerRadius:14))
+        }.padding(12).frame(maxWidth:.infinity).background(focused ? Color.tint:.clear,in:RoundedRectangle(cornerRadius:14))
             .focusable().focused($focused).focusEffectDisabled().accessibilityElement(children:.ignore)
-            .accessibilityLabel(data.name(fleet.navy,war,tr)+": "+shown.map { tr(data.classes[$0])+" "+tr("\(fleet.strength[$0]) at the start, \(fleet.lost[$0]) lost","\(fleet.strength[$0]) zu Beginn, \(fleet.lost[$0]) verloren") }.joined(separator:"; ")).accessibilityIdentifier("fleet "+fleet.navy)
+            .accessibilityLabel(tr(kind.name)+": "+fleets.map { data.name($0.navy,war,tr)+" "+tr("\($0.strength[at]) at the start, \($0.lost[at]) lost","\($0.strength[at]) zu Beginn, \($0.lost[at]) verloren") }.joined(separator:"; ")).accessibilityIdentifier("class \(at)")
     }
+}
+private struct Hull: Shape {
+    let points:[[Double]]
+    let scale:Double
+    func path(in _:CGRect)->Path {Path { $0.addLines(points.map { CGPoint(x:$0[0]*scale,y:$0[1]*scale) });$0.closeSubpath() }}
 }
 
 /// Each shape is one large ship, in the colour of the navy that sank it. The one in focus is named above.
@@ -226,7 +238,7 @@ private struct ShipsLost: View {
     @ViewBuilder private func ship(_ s:NaviesData.Ship)->some View {
         if let kind=data.kinds.first(where:{ $0.id==s.kind }) {
             let on=focused==s.key
-            Path { $0.addLines(kind.points.map { CGPoint(x:$0[0]*1.35,y:$0[1]*1.35) });$0.closeSubpath() }.fill(data.tone(s.by))
+            Hull(points:kind.points,scale:1.35).fill(data.tone(s.by))
                 .frame(width:kind.wide*1.35,height:26).padding(8)
                 .background(on ? Color.white:.clear,in:RoundedRectangle(cornerRadius:9))
                 .overlay {if on {RoundedRectangle(cornerRadius:9).strokeBorder(Color.accent,lineWidth:3)}}
@@ -369,13 +381,17 @@ private struct SailorsDead: View {
     let war:Int
     let tr:Lang
     var body: some View {
-        NavyPage(lead:tr("Each point stands for 1,000 sailors. Hollow points mark a part of the dead, where we found no reliable total for the navy.","Jeder Punkt steht für 1.000 Seeleute. Hohle Punkte zeigen nur einen Teil der Toten, wo wir keine verlässliche Gesamtzahl fanden.")) {
+        NavyPage(lead:tr("Each full point stands for 1,000 dead sailors, each hollow one for 1,000 missing or captured.","Jeder volle Punkt steht für 1.000 tote Seeleute, jeder hohle für 1.000 Vermisste oder Gefangene.")) {
             LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:26,alignment:.top),count:3),alignment:.leading,spacing:26) {
                 ForEach(data.wars[war].dead,id:\.navy) { d in
                     Reading {
                         Mark(tone:data.tone(d.navy),text:data.name(d.navy,war,tr)).font(.system(size:25,weight:.semibold))
                         Text((d.part ? tr("at least ","mindestens "):"")+tr.number(d.count)).font(.system(size:36,weight:.semibold))
-                        Dots(count:max(1,Int((Double(d.count)/1000).rounded())),row:25,size:14,gap:6,tone:data.tone(d.navy),hollow:d.part)
+                        if d.missing>0 {
+                            let captured=d.navy != "uk" && d.navy != "fr"
+                            Text(tr("and \(tr.number(d.missing)) missing","und \(tr.number(d.missing)) Vermisste")+(captured ? tr(" or captured"," oder Gefangene"):""))
+                        }
+                        Dots(count:max(1,Int((Double(d.count)/1000).rounded())),row:25,size:14,gap:6,tone:data.tone(d.navy),hollow:Int((Double(d.missing)/1000).rounded()))
                         Text(tr(d.text)+".")
                         Text(tr("Source: ","Quelle: ")+d.source).font(.system(size:19)).foregroundStyle(Color.quiet)
                     }

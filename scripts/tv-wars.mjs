@@ -40,6 +40,7 @@ export async function packWars({out,save,known}){
   const page=await readFile('src/navies.js','utf8'),css=await readFile('src/navies.css','utf8')
   const part=(name,end)=>Function('return '+page.match(new RegExp(`^const ${name}=(\\{[\\s\\S]*?\\})\\n(?=${end})`,'m'))[1])()
   const kinds=part('kinds','const causes'),causes=part('causes','//'),hulls=part('hulls','const shipShape')
+  const codes=Function('return '+page.match(/^  const codes=(\{.*\})$/m)[1])()
   const tone=id=>css.match(new RegExp(`--${id==='-'?'none':id}:light-dark\\((#\\w{6})`))[1]
   // The outlines have only straight lines, each with its goal in full.
   const outline=d=>{
@@ -55,16 +56,16 @@ export async function packWars({out,save,known}){
   }
   const cite=ids=>ids.map(id=>sources[id][0]).join(' · ')
   await save('worldwars/navies',{
-    navies:[...navies,'ot','-'].map(id=>({id,tone:tone(id),names:Array.isArray(names[id][0])?names[id]:[names[id],names[id]]})),
+    navies:[...navies,'ot','-'].map(id=>({id,tone:tone(id),codes:Array.isArray(codes[id][0])?codes[id]:[codes[id],codes[id]],names:Array.isArray(names[id][0])?names[id]:[names[id],names[id]]})),
     kinds:Object.entries(kinds).map(([id,name])=>({id,name,wide:hulls[id][0],points:outline(hulls[id][1])})),
-    causes:Object.entries(causes).map(([id,name])=>({id,name})),classes:classes.map(c=>c[1]),
+    causes:Object.entries(causes).map(([id,name])=>({id,name})),classes:classes.map((c,i)=>{const [wide,d]=hulls['bcrdu'[i]];return {name:c[1],wide,points:outline(d)}}),
     wars:wars.map((w,i)=>({years:w.years,name:w.name,fleetNote:w.fleetNote,
       fleets:w.fleets.map(f=>({navy:f.navy,strength:f.strength,lost:f.lost,source:cite(f.from)})),
       ships:lost[i],
       battles:w.battles.map(([date,name,winner,losers,text,target])=>({date,name,winner,losers:losers.split(' '),text,goal:target?goal('#'+target,known):undefined})),
       more:w.more.map(([navy,name,ships,tons,text,source])=>({navy:navy||'-',name,ships,tons,text,source:cite([source])})),
       uboats:w.uboats?.map(([navy,count])=>({navy,count})),
-      dead:w.dead.map(([navy,count,part,text,source])=>({navy,count,part,text,source:cite([source])}))}))
+      dead:w.dead.map(([navy,count,missing,part,text,from])=>({navy,count,missing,part,text,source:cite(from)}))}))
   })
   // The rows of the table add up to the ships of the list.
   for(const i of [0,1])if([...navies,'ot'].flatMap(a=>[...navies,'ot','-'].map(b=>between(i,a,b).length)).reduce((a,b)=>a+b)!==lost[i].length)throw Error('A ship of the navies is missing')
