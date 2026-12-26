@@ -12,8 +12,8 @@ export const colours={walk:'#ffc24a',round:'#ff9d5c',rover:'#6fd3a5',sample:'#7d
 const layers=m=>[[m.id,m.at,20000],...m.id==='apollo17'?[['apollo17-valley',[30.70528,20.17075],5800],['apollo17-camp',m.at,450]]:[]]
 
 /** Both globes, the ground of the landing sites, the flights and the labels, drawn into the given box. */
-export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>'en'}){
-  const renderer=new T.WebGLRenderer({antialias:true,logarithmicDepthBuffer:true,powerPreference:'high-performance'})
+/* The Apple TV app has no WebGL. src/tv/moon.js gives a renderer and pictures of its own, and the app draws fine globes itself. */
+export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>'en',renderer=new T.WebGLRenderer({antialias:true,logarithmicDepthBuffer:true,powerPreference:'high-performance'}),picture=null,fine=true}){
   const paper=document.createElement('canvas'),ctx=paper.getContext('2d'),scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1,.01,3000)
   scene.background=new T.Color('#05070c')
   paper.className='moonLabels'
@@ -26,7 +26,7 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
   let W=1,H=1,ratio=1,dirty=true,frame=0,disposed=false
 
   const loader=new T.TextureLoader()
-  const picture=async file=>{
+  picture??=async file=>{
     const t=await loader.loadAsync('./moon/'+file)
     t.colorSpace=T.SRGBColorSpace
     t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy())
@@ -43,6 +43,7 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
   /** A lit picture without lamps, with own lines in the shader for holes and grain. */
   function ground(map,uniforms,declare,paint,options={}){
     const material=new T.MeshBasicMaterial({map,...options})
+    material.userData.uniforms=uniforms
     material.onBeforeCompile=shader=>{
       Object.assign(shader.uniforms,uniforms)
       shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vAt;varying vec2 vPlace;').replace('#include <begin_vertex>','#include <begin_vertex>\nvAt=position;vPlace=uv;')
@@ -52,7 +53,7 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
     return material
   }
   // The middle of the picture shows longitude 0. SphereGeometry starts at -x and turns toward +z.
-  const globe=(r,material,wide=384)=>new T.Mesh(new T.SphereGeometry(r,wide,wide/2),material)
+  const globe=(r,material,wide=384)=>new T.Mesh(new T.SphereGeometry(r,fine?wide:8,fine?wide/2:4),material)
   const cut={value:new T.Vector4(0,1,0,2)}
   const moon=globe(1,ground(moonMap,{cut},'uniform vec4 cut;','if(dot(normalize(vAt),cut.xyz)>cut.w)discard;'))
   // A sphere's picture runs from -x over +z to +x; the Moon's from the far side over the west. Turned by half they agree.

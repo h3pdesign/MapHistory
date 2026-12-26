@@ -103,6 +103,17 @@ const {pages,regions:areas}=await load('public/expeditions/manifest.json')
 const index=(await Promise.all(Array.from({length:pages},(_,i)=>load('public/expeditions/index-'+i+'.json')))).flat()
 const english=await load('src/atlas.en.json')
 const life=(await load('public/forster.geojson')).features.filter(f=>f.properties.journey_id==='leben')
+// The Moon: pictures and heights of the globes and landing sites, and words from src/moon.js.
+for(const file of ['moon.webp','earth.webp'])await copy('moon/'+file)
+for(const folder of ['sites','photos']){
+  await mkdir(out+'/moon/'+folder,{recursive:true})
+  for(const file of await readdir('public/moon/'+folder))await copy('moon/'+folder+'/'+file)
+}
+{
+  const source=await readFile('src/moon.js','utf8'),parts=source.match(/^const groups=\[[\s\S]*?^\]$/m)?.[0]+'\n'+source.match(/^const rocketNames=\{.*\}$/m)?.[0]
+  const {groups,rocketNames}=Function(parts+'\nreturn {groups,rocketNames}')()
+  await save('moon/words',{groups:groups.map(([id,name])=>({id,name})),rockets:Object.fromEntries(Object.entries(rocketNames).map(([id,name])=>[id,Array.isArray(name)?name:[name,name]]))})
+}
 // Pictures of the travellers. Their texts, authors and licences are in the database of the journeys.
 await mkdir(out+'/portraits',{recursive:true})
 for(const file of await readdir('public/expeditions/portraits'))await copy('expeditions/portraits/'+file,'portraits/'+file)
@@ -420,7 +431,7 @@ await save('inventions',{subjects:browse.subjects.map(([id,...name])=>({id,name}
     journeys:journeyGroups.map(({name,tone,rows})=>({name,tone,rows:rows.map(([id,years,en,de=en])=>({id,years,name:[en,de]}))}))})
 }
 await save('studies',[...studies,...registers].map(([r,m])=>({id:r.id,title:r.title,register:m.kind==='register'})))
-for(const id of ['header','history','expeditions','battles','maps','research','genealogy','art','music','weimar','inventions','ships'])await copy('start/'+id+'.webp','start-'+id+'.webp')
+for(const id of ['header','history','expeditions','battles','maps','research','genealogy','art','music','weimar','inventions','ships','moon'])await copy('start/'+id+'.webp','start-'+id+'.webp')
 await copy('start/atelier-friedrich-3.webp','start-atelier.webp')
 await save('symbols',{
   categories:Object.entries(colors).map(([id,color])=>({id,title:pair(id),color,shape:pictograms[id]})),

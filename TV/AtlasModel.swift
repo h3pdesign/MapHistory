@@ -80,6 +80,9 @@ final class AtlasModel {
         tripKind=journeys ?? ""
     }
 
+    /// A section that a button of a map leads to.
+    var linked:Destination?
+
     func start() {
         DrawnMap.shared.act={ [weak self] in self?.act($0) }
         if events.isEmpty,let name=look?.order {DrawnMap.shared.order(name,move:look?.at==nil)}
@@ -266,6 +269,7 @@ final class AtlasModel {
             #endif
         }
         if let id=m.area,!discovery {area=id}
+        if let link=m.link,let start=MoonStart(link:link) {linked = .moon(start)}
         if let id=m.follow,let trip=expeditions.first(where:{ $0.id==id }) {play([trip])}
     }
 

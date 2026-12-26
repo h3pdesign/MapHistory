@@ -46,7 +46,7 @@ enum CollectionFiles {
 
 /// A place in the app that the start page or another view can open directly.
 enum Destination: Hashable {
-    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),orders(OrdersStart),expeditions(String?),journey(String),battles,battle(String),city(String),maps(String?),research(String?),questions
+    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),moon(MoonStart),orders(OrdersStart),expeditions(String?),journey(String),battles,battle(String),city(String),maps(String?),research(String?),questions
 
     @MainActor @ViewBuilder var page:some View {
         switch self {
@@ -55,6 +55,7 @@ enum Destination: Hashable {
         case .rulers(let start): FamilyTV(start:start)
         case .art(let start): ArtTV(start:start)
         case .ships(let start): ShipsTV(start:start)
+        case .moon(let start): MoonTV(start:start)
         case .orders(let start): OrdersTV(start:start)
         case .expeditions(let type): AtlasTV(journeys:type)
         case .journey(let id): AtlasTV(journeys:"",trip:id)
@@ -103,7 +104,7 @@ struct Section: Identifiable {
     /// The group that is open at the start.
     var first=0
 
-    @MainActor static let all:[Section]=[history,expeditions,battles,maps,orders,ships,genealogy,atelier,art,music,weimar,inventions,research]
+    @MainActor static let all:[Section]=[history,expeditions,battles,maps,orders,ships,moon,genealogy,atelier,art,music,weimar,inventions,research]
 
     @MainActor private static var history:Section {
         let sheets:[(String,String,String)]=[("spruner500","c. 500 CE","Spruner"),("janvier1762","1762","Janvier"),("europe1812","1812","Andriveau-Goujon"),("sduk1844","1844","SDUK"),("rand1912","1912","Rand McNally")]
@@ -183,6 +184,14 @@ struct Section: Identifiable {
                     Entry(title:["All ships","Alle Schiffe"],route:.ships(.init())),Entry(title:["Ships of discovery","Schiffe der Entdecker"],route:.ships(.init(period:"discovery",stories:true))),
                     Entry(title:["Cook’s Resolution in detail","Cooks Resolution im Detail"],route:.ships(.init(detail:true))),Entry(title:["HMS Victory","HMS Victory"],route:.ships(.init(ship:"victory-1795"))),Entry(title:["Bismarck","Bismarck"],route:.ships(.init(ship:"bismarck")))])
     }
+    private static var moon:Section {
+        Section(id:"moon",title:["The Moon","Der Mond"],
+                text:["Every landing on the Moon, the first satellites and Mercury, with rockets that fly in 3D.","Jede Landung auf dem Mond, die ersten Satelliten und Mercury, mit Raketen, die in 3D fliegen."],
+                route:.moon(.init()),entries:[
+                    Entry(title:["Apollo 11","Apollo 11"],route:.moon(.init(mission:"apollo11"))),Entry(title:["Artemis II","Artemis II"],route:.moon(.init(mission:"artemis2"))),
+                    Entry(title:["All journeys to the Moon","Alle Reisen zum Mond"],route:.moon(.init(view:"journey"))),Entry(title:["First satellites and Mercury","Erste Satelliten und Mercury"],route:.moon(.init(view:"earth",list:"early"))),
+                    Entry(title:["Launch sites on the globe","Startplätze auf dem Globus"],route:.history(area:MoonData.area))])
+    }
     private static var music:Section {
         Section(id:"music",title:["Music","Musik"],
                 text:["Composers and musicians with portraits, main works and music to hear.","Komponisten und Musiker mit Bildnissen, Hauptwerken und Hörproben."],
@@ -240,6 +249,7 @@ struct CollectionHome: View {
         if parts.first=="inventions",UserDefaults.standard.string(forKey:"region")==nil {return [.inventions(.init(kind:parts.count>1 ? String(parts[1]):"inventions",person:UserDefaults.standard.string(forKey:"person")))]}
         if parts.first=="genealogy" {return [.rulers(.init(person:UserDefaults.standard.string(forKey:"person"),throne:parts.count>1 ? String(parts[1]):nil))]}
         if parts.first=="art" {return [.art(.init(mode:parts.count>1 ? String(parts[1]):"works",work:UserDefaults.standard.string(forKey:"work"),person:UserDefaults.standard.string(forKey:"person"),paint:UserDefaults.standard.string(forKey:"paint")))]}
+        if parts.first=="moon" {return [.moon(.init(mission:UserDefaults.standard.string(forKey:"mission"),fly:UserDefaults.standard.bool(forKey:"fly"),view:parts.count>1 ? String(parts[1]):"moon",list:UserDefaults.standard.string(forKey:"list") ?? "moon"))]}
         if parts.first=="orders" {return [.orders(.init(view:parts.count>1 ? String(parts[1]):"cards",order:UserDefaults.standard.string(forKey:"order")))]}
         if parts.first=="ships" {return [.ships(parts.last=="detail" ? .init(detail:true):.init(ship:parts.count>1 ? String(parts[1]):nil))]}
         if let section=Section.all.first(where:{ $0.id==parts.first ?? "" }) {
@@ -280,6 +290,7 @@ struct CollectionHome: View {
         "Rulers and family trees · Wikidata, CC0. Portraits: Wikimedia Commons, with author and licence beside each picture. Cover: portraits in the public domain.",
         "Art and music · Wikidata, CC0. Pictures: Wikimedia Commons, with author and licence below each picture.",
         "Goethe, Schiller and their circle · Wikidata, CC0. Deutsche Biographie. Portraits: Wikimedia Commons, with author and licence at each person.",
+        "The Moon · pictures and heights: Lunar Reconnaissance Orbiter, NASA, GSFC, Arizona State University, USGS. Valley of Apollo 17: Haase and others, 2019. Photographs: NASA.",
         "Music · The British Grenadiers: US Army Strings. US Marine Band and discs of 1910 to 1923 from the National Jukebox, Library of Congress. Old notes from the music21 corpus, sounds from MuseScore General, MIT licence. New pieces: MapHistory. Their melodies are invented and are no evidence of how a period sounded."
     ]
     var body: some View {
