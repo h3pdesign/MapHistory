@@ -131,7 +131,17 @@
 /* On a phone held sideways the picture fills the room between the header and the tabs. */
 @media(max-width:900px) and (max-height:480px){
   .moonStage{height:calc(100dvh - var(--head) - var(--tabs));min-height:0}
+  /* The text below stays in reach: a swipe on the picture only turns the globe. */
+  .moonStage:has(.moonPlayer[hidden]){height:calc(100dvh - var(--head) - var(--tabs) - 72px)}
   .moonPlayer{flex-wrap:nowrap}
   .moonPhase{flex:0 0 170px}
   #moon .moonPlayer input{order:0;flex:1}
+}
+/* Beside the lists of an upright iPad the slider gets a row of its own. */
+@media(min-width:901px){
+  @container (max-width:600px){
+    .moonPlayer{flex-wrap:wrap}
+    .moonPhase{flex:1 1 120px}
+    #moon .moonPlayer input{order:9;flex:1 0 100%}
+  }
 }
