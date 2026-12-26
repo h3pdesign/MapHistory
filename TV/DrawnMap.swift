@@ -14,6 +14,8 @@ enum AtlasData {
         let map:String?
         let box:[Double]?
         let span:[Int]?
+        /// Pages on the theme: their links on the website, and what the buttons say.
+        let pages:[[String]]
         /// Whether the region reaches far enough north or south for the ice of the poles.
         let ice:Bool?
         let related:[Link]
@@ -109,6 +111,7 @@ final class DrawnMap {
     func stand(_ order:String) async->StandParts? {
         await withCheckedContinuation { done in engine.stand(order) { done.resume(returning:$0) } }
     }
+    func technology(_ order:String) async->CGImage? {await withCheckedContinuation { done in engine.technology(order) { done.resume(returning:$0) } }}
     /// The map of a World War, "ww1" or "ww2", on one of its days.
     func war(_ war:String,at:Int,world:Bool,german:Bool,size:CGSize) async->CGImage? {
         // The map has its labels in the sizes of a computer screen, so it is drawn smaller and denser.

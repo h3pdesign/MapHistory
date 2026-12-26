@@ -158,7 +158,7 @@ struct OrdersTV: View {
                     Choice(title:tr("Way of life","Lebensweise"),value:$book.life,options:[("",tr("Every way","Alle"))]+data.lives.map { ($0.id,tr($0.name)) }).frame(width:480)
                     Button(tr("Still exist","Bestehen noch")) {book.alive.toggle()}.buttonStyle(.tv(on:book.alive)).accessibilityIdentifier("orders today")
                 }
-            }.focusSection()
+            }.frame(maxWidth:.infinity,alignment:.leading).focusSection()
             switch book.view {
             case "tree": OrderTree(book:book,tr:tr,focused:$focused)
             case "ways": OrderWays(book:book,tr:tr,focused:$focused)

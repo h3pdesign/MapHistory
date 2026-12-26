@@ -271,8 +271,7 @@ final class AtlasModel {
             #endif
         }
         if let id=m.area,!discovery {area=id}
-        if let link=m.link,let start=MoonStart(link:link) {linked = .moon(start)}
-        if let link=m.link,let start=HistoriansStart(link:link) {linked = .historians(start)}
+        if let link=m.link,let page=Destination(link:link) {linked=page}
         if let id=m.follow,let trip=expeditions.first(where:{ $0.id==id }) {play([trip])}
     }
 

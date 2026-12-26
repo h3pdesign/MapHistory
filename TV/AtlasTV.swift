@@ -543,6 +543,11 @@ private struct MapSettings: View {
                     if let line=LineageIndex.all.first(where:{ $0.area==model.area }) {
                         NavigationLink(value:Destination.lineage(.init(file:line.file))) {Label(tr(line.button),systemImage:"person.3")}.buttonStyle(.tv(.prominent)).accessibilityIdentifier("lineage")
                     }
+                    ForEach(AtlasData.area(model.area)?.pages ?? [],id:\.self) { page in
+                        if page.count==3,let to=Destination(link:page[0]) {
+                            NavigationLink(value:to) {Label(tr([page[1],page[2]]),systemImage:"square.grid.2x2")}.buttonStyle(.tv(.prominent)).accessibilityIdentifier("themePage")
+                        }
+                    }
                     if let panel=DrawnMap.shared.panel {MapPartView(part:panel)}
                 }
                 if !model.discovery {

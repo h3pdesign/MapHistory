@@ -126,7 +126,7 @@ struct HistoriansTV: View {
                 ForEach([("cards",tr("Historians","Historiker")),("time",tr("Timeline","Zeitleiste")),("journeys",tr("Journeys","Reisen")),("references",tr("Passages","Textstellen"))],id:\.0) { id,name in
                     Button(name) {book.view=id}.buttonStyle(.tv(on:book.view==id)).accessibilityIdentifier("historians "+id)
                 }
-            }.focusSection()
+            }.frame(maxWidth:.infinity,alignment:.leading).focusSection()
             switch book.view {
             case "time": Lifetimes(book:book,tr:tr,focused:$focused)
             case "journeys": Journeys(book:book,tr:tr,focused:$focused)
@@ -376,7 +376,7 @@ private struct Passages: View {
                 Choice(title:tr("Historian","Historiker"),value:$book.who,options:[("",tr("Every historian","Alle Historiker"))]+tellers.map { (data.people[$0.0].id,tr(data.people[$0.0].short)+" (\($0.1))") }).frame(width:560)
                 let n=found.reduce(0) { $0+$1.1.count }
                 Text(tr("\(n) passages on \(found.count) events","\(n) Textstellen zu \(found.count) Ereignissen")).font(.small).foregroundStyle(Color.quiet).accessibilityIdentifier("passageCount")
-            }.focusSection()
+            }.frame(maxWidth:.infinity,alignment:.leading).focusSection()
             ScrollView {
                 LazyVStack(alignment:.leading,spacing:0) {
                     if found.isEmpty {Text(tr("No passage fits.","Keine Textstelle passt dazu.")).font(.copy).foregroundStyle(Color.quiet).padding(.top,30)}
