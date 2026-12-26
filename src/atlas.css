@@ -188,7 +188,7 @@
 #atlas .explorer{padding:0;border:0}
 #comparison .explorer{margin-top:14px}
 .explorer:not([hidden]){display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px 12px;align-items:start;margin:0 0 18px;font-size:13px;line-height:1.5}
-.explorer>:not(img):not(p),.explorer.wide>*,.explorer>p:first-child{grid-column:1/-1}
+.explorer>:not(img):not(p),.explorer.broad>*,.explorer>p:first-child{grid-column:1/-1}
 .explorer img{display:block;width:100%;max-height:220px;object-fit:cover;object-position:50% 20%;border-radius:10px;background:light-dark(#e9edeb,var(--sunken))}
 #atlas .explorer p{margin:0;font-size:13px;line-height:1.5;color:var(--text)}
 .explorer ul{margin:0;padding:0 0 0 17px}
