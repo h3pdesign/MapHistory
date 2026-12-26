@@ -1,7 +1,7 @@
 import {craft,craftPicture,crewOf} from './aviationData.js'
 import {planePicture,planes} from './planeData.js'
 import {navalPlanes} from './modelsData.js'
-import {navalFacts} from './navalPlaneData.js'
+import {drawings,navalFacts} from './navalPlaneData.js'
 import {airEvents} from './airEvents.js'
 
 // Aircraft and airships for the register (src/shipRegister.js), in the shape of landModels in src/land/register.js. Texts and figures stay where their
@@ -15,6 +15,8 @@ const plain=['The shape is simplified. Paint and marks show a typical aircraft o
 const early=['Length and span follow the sources where they give them, other measures were read from drawings and photographs by eye. '+plain[0],'Länge und Spannweite folgen den Quellen, soweit sie Angaben machen, andere Maße sind nach Zeichnungen und Fotos geschätzt. '+plain[1]]
 const crosses=[' The swastikas that German aircraft carried from 1935 are left out.',' Die Hakenkreuze, die deutsche Flugzeuge ab 1935 trugen, fehlen.']
 const naval=['This is the small model that flies in the sea battle, with length and span of the type and few details. '+plain[0],'Das ist das kleine Modell, das in der Seeschlacht fliegt, mit Länge und Spannweite des Musters und wenigen Einzelheiten. '+plain[1]]
+const measured=[['The outline is measured on a drawing of the U.S. Navy from the war (see the sources), which shows the type from three sides. Cockpit, engine and small parts are added after general knowledge of the type and simplified. Paint, letters and numbers show a typical aircraft, not a certain one.','Der Umriss ist nach einer Zeichnung der US-Marine aus dem Krieg gemessen (siehe Quellen), die das Muster von drei Seiten zeigt. Cockpit, Motor und kleine Teile sind nach allgemeiner Kenntnis des Musters ergänzt und vereinfacht. Anstrich, Buchstaben und Nummern zeigen ein typisches Flugzeug, kein bestimmtes.'],
+  ['Length and span follow the sources. No free drawing of the type from all sides was found, so its outline follows general knowledge of the type. Paint, letters and numbers show a typical aircraft, not a certain one.','Länge und Spannweite folgen den Quellen. Eine freie Zeichnung des Musters von allen Seiten fand sich nicht, der Umriss folgt daher allgemeiner Kenntnis des Musters. Anstrich, Buchstaben und Nummern zeigen ein typisches Flugzeug, kein bestimmtes.']]
 const ships=['The model follows the published length and diameter and photographs. Small parts are simplified.','Das Modell folgt der veröffentlichten Länge, dem Durchmesser und Fotos. Kleine Teile sind vereinfacht.']
 const german=(look,c,year)=>c==='germany'&&year>1934?look.map((s,i)=>s+crosses[i]):look
 const known=events=>({events,german:Object.fromEntries((events||[]).map(e=>[e,airEvents[e]]))})
@@ -28,7 +30,7 @@ export const planeModels=[
   ...planes.map(p=>({id:'air-'+p.id,n:[p.name,p.name],c:sides[p.side],k:/ighter|Jet/.test(p.role[0])?'fighter':'bomber',y:p.since||since[p.id],a:'ĉ2',type:p.role,picture:planePicture(p.id),
     land:{air:true,facts:p,text:p.text,sources:named(p.links),look:german(plain,sides[p.side],p.since||since[p.id]),links:[[['In the bombing of Germany','Im Bombenkrieg über Deutschland'],'#history?area=ĉ&raids='+p.id]]}})),
   ...navalPlanes.map(([id,name,type,c])=>{const f=navalFacts[id];return {id:'air-'+id,n:[name[0],name[0]],c,k:type[0]==='Fighter'?'fighter':'naval',y:f.since,a:'2n',type,picture:`./models/plane-${id}.webp`,
-    land:{air:true,facts:f,text:f.text,battles:f.battles,...known(f.events),sources:named(f.see),look:german(naval,c,f.since),links:[]}}})
+    land:{air:true,facts:f,text:f.text,battles:f.battles,...known(f.events),sources:named(drawings[id]?[...f.see,drawings[id]]:f.see),look:german(id in drawings?measured[drawings[id]?0:1]:naval,c,f.since),links:[]}}})
 ].map(p=>({...p,s:true,l:p.land.facts.length}))
 /** The airships of public/zeppelins/zeppelins.json. */
 export const airshipModels=({ships:list,flights})=>list.map(s=>({id:'air-'+s.id,n:s.n[0]===s.no?s.n:s.n.map(n=>`${n} (${s.no})`),c:'germany',k:'airship',y:+s.a.slice(0,4),z:+(s.z||'').slice(0,4)||undefined,a:s.g==='war'?'ž1':'ž',s:true,l:s.size[0],type:s.t,picture:`./zeppelins/ships/${s.id}.webp`,
