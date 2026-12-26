@@ -75,7 +75,7 @@ export function turningPicture(){
     // Zooming quickly leaves every picture before the next is drawn, so then one may grow further.
     const scale=view.projection.scale(),most=Math.abs(Math.log(scale/before))>.03||performance.now()-picture.made<250?3:1.25
     before=scale
-    if(!job&&(picture.key!==key||leaves(picture,view,most)))job=start(view,dpr,key,boxes,steps)
+    if(!job&&(picture.old||picture.key!==key||leaves(picture,view,most)))job=start(view,dpr,key,boxes,steps)
     if(!job)return
     const begun=performance.now()
     while(job.steps.length&&performance.now()-begun<BUDGET)job.steps.shift()()
@@ -83,14 +83,20 @@ export function turningPicture(){
     // A quick swipe may have left the new picture before it was finished.
     return !!job||leaves(picture,view,most)
   }
-  // Makes the picture for the next movement once nothing has been drawn for a moment, with a pause after each part.
+  // Makes the picture for the next movement once nothing has been drawn for a moment, with pauses in between.
+  // Until then the last picture serves, if it shows the same place and years.
   function prepare(view,dpr,key,boxes,steps){
     clearTimeout(waiting)
+    release()
+    if(picture&&(picture.key!==key||leaves(picture,view)))drop()
+    if(picture)picture.old=true
     waiting=setTimeout(()=>{
       job=start(view,dpr,key,boxes,steps)
       const next=()=>{
-        job.steps.shift()()
-        if(job.steps.length)waiting=setTimeout(next,16)
+        const begun=performance.now()
+        do job.steps.shift()()
+        while(job.steps.length&&performance.now()-begun<BUDGET)
+        if(job.steps.length)waiting=setTimeout(next,BUDGET)
         else finish()
       }
       next()
