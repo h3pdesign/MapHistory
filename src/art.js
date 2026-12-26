@@ -83,11 +83,14 @@ export function createArt(leave){
       return {x,period:(x.kind?x:x.person).period,words:normalize(words.join(' '))}
     })
   }
+  // Pictures of paintings that can be watched at the easel carry a brush.
+  const easelMark=()=>make('i','easelMark',icon(Paintbrush)),watch=(x,name)=>ateliers[x.id]&&button(name,()=>paint(x),icon(Paintbrush),t('Watch it being painted','Beim Malen zusehen'))
   function tile({x}){
     const src=picture(x),person=x.kind
     const b=button(person?'faceTile':'workTile',()=>mode==='atelier'&&!current?paint(x):show(x),
       src?image(src+'-s',person?'':nameOf(x),true):initials(x),
       make('span','',make('strong','',nameOf(x)),make('small','',person?dates(x):[x.known&&nameOf(x.person),yearText(x)].filter(Boolean).join(' · '))))
+    if(ateliers[x.id]&&(mode!=='atelier'||current))b.append(easelMark())
     if(!person&&x.s){
       const ratio=x.s[0]/x.s[1]
       b.style.setProperty('--ratio',Math.min(2.6,Math.max(.6,ratio)).toFixed(3))
@@ -181,12 +184,12 @@ export function createArt(leave){
     const museum=data.museums[x.m],frame=button('frame',()=>startSlides(x),image('works/'+x.id,nameOf(x)))
     frame.setAttribute('aria-label',t('Large view','Große Ansicht'))
     const others=x.person.works.filter(w=>w!==x)
-    return [make('figure','',frame,creditOf(x.p,data.licences)),make('div','artText',
+    return [make('figure','',frame,watch(x,'primary watch'),creditOf(x.p,data.licences)),make('div','artText',
       make('p','kicker',yearText(x)),make('h2','',nameOf(x)),
       x.known&&button('byLine',()=>show(x.person),facePath(x.person)&&image(facePath(x.person)+'-s'),make('span','',make('strong','',nameOf(x.person)),make('small','',dates(x.person)))),
       make('p','',t(...x.t)),
       museum&&make('div','museum',icon(Landmark),make('div','',make('small','',t('Today','Heute')),make('strong','',t(...museum.n)),make('span','',t(...museum.c)))),
-      make('div','artLinks',ateliers[x.id]&&button('mapLink',()=>paint(x),icon(Paintbrush),t('Watch it being painted','Beim Malen zusehen')),toMap(x),museum&&(x.url||museum.url)&&outward(x.url?t('Page of the museum','Seite des Museums'):t('Museum website','Website des Museums'),x.url||museum.url),google(x))),
+      make('div','artLinks',toMap(x),museum&&(x.url||museum.url)&&outward(x.url?t('Page of the museum','Seite des Museums'):t('Museum website','Website des Museums'),x.url||museum.url),google(x))),
       strip(x.known?t('More by ','Mehr von ')+nameOf(x.person):t('More from this time','Mehr aus dieser Zeit'),others.slice(0,x.known?9:6))]
   }
   function listen(id){
@@ -219,7 +222,7 @@ export function createArt(leave){
         p.more&&[t('Stations','Stationen'),...p.more.stations.map(s=>make('div','',yearText(s)+' · '+t(...s.n)))]].filter(Boolean),
       works:[...[...p.works].sort((a,b)=>a.y-b.y).map(w=>{
         const museum=data.museums[w.m]
-        return {year:yearText(w),title:nameOf(w),text:t(...w.t),image:image('works/'+w.id+'-s','',true),open:()=>show(w),note:museum&&t(...museum.n)+', '+t(...museum.c),links:[toMap(w)]}
+        return {year:yearText(w),title:nameOf(w),text:t(...w.t),image:image('works/'+w.id+'-s','',true),open:()=>show(w),watch:ateliers[w.id]&&(()=>paint(w)),mark:ateliers[w.id]&&easelMark(),note:museum&&t(...museum.n)+', '+t(...museum.c),links:[watch(w,'mapLink'),toMap(w)].filter(Boolean)}
       }),...[...p.pieces,...p.more?.works||[]].sort((a,b)=>a.y-b.y).map(x=>({year:yearText(x),title:nameOf(x),text:t(...x.t),links:p.pieces.includes(x)?[toMap(x)]:[]}))],
       extra:[p.listen&&make('section','',make('h3','',t('Listen','Anhören')),...p.listen.map(listen))],
       links:[google(p),p.src&&outward(t('Source: ','Quelle: ')+new URL(p.src).hostname.replace('www.',''),p.src)].filter(Boolean)
@@ -248,7 +251,11 @@ export function createArt(leave){
   let atelier
   async function paint(x,leave=goBack){
     leaving()
-    const [{createAtelier},data]=await Promise.all([import('./atelier.js'),ateliers[x.id]()])
+    const [{createAtelier},data]=await Promise.all([import('./atelier.js'),ateliers[x.id]()]).catch(e=>{
+      // After an update of the website src/main.js loads the page again, which then opens this painting.
+      history.replaceState(history.state,'','#art?paint='+x.id)
+      throw e
+    })
     if(!el.open||atelier)return
     atelier=createAtelier(data,leave)
     atelier.leave=leave

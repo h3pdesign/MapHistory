@@ -369,6 +369,12 @@ const openLink=hash=>{
   if(id)go(id,hash)
   return id
 }
+// Each update of the website replaces its files. A page that was open before cannot load further parts and starts again.
+addEventListener('vite:preloadError',async()=>{
+  const own=document.querySelector('script[type=module][src]')?.src.split('/').pop()
+  const page=await fetch(location.pathname,{cache:'no-store'}).then(r=>r.ok?r.text():'').catch(()=>'')
+  if(own&&page.includes('type="module"')&&!page.includes(own))location.reload()
+})
 addEventListener('openlink',e=>openLink(e.detail))
 // An address typed by the person. Back and forward arrive as popstate.
 addEventListener('hashchange',()=>{if(history.state?.step===undefined)openLink(location.hash)})
