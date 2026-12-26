@@ -18,7 +18,7 @@ export async function packArmies({out,save,goal,outline}){
   for(const g of Object.values(generals).flatMap(Object.values).flat())await copyFile('public/army/generals/'+g.id+'.webp',out+'/armies/'+g.id+'.webp')
   await save('worldwars/armies',{wars:wars.map(w=>{
     const order=[...w.armies,undefined],at=s=>{const i=order.indexOf(armyOf(w.id,s));return i<0?order.length:i}
-    const models=modelsOf(w).sort((a,b)=>at(a)-at(b)||a.y-b.y).map(s=>({id:s.id,name:s.n,type:s.type,army:names[armyOf(w.id,s)]&&armyOf(w.id,s),weapon:s.k==='tank'||s.k==='cannon'}))
+    const models=modelsOf(w).sort((a,b)=>at(a)-at(b)||a.y-b.y).map(s=>({id:s.id,name:s.n,type:s.type,army:names[armyOf(w.id,s)]&&armyOf(w.id,s),weapon:s.k==='tank'||s.k==='cannon'?s.k:undefined}))
     const used=new Set([...w.armies,...models.map(m=>m.army).filter(Boolean),...w.dead.map(([id])=>id),...w.battles.flatMap(b=>b.sides.flatMap(s=>s.who)),...(w.years7||w.strength).map(([id])=>id)])
     used.delete('ot')
     return {id:w.id,map:w.map,years:w.years,name:w.name,text:w.hero,armies:[...used].map(id=>({id,tone:tone(id),name:names[id]})),none:tone('-'),
