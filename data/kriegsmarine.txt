@@ -7,7 +7,7 @@
 # ? English | German                a few words on the class
 # name | yard | launched | commissioned | what became of her, words of `ends` in scripts/ships.mjs with their dates
 # A last cell names an older page of the register for the same ship, and the year from which this one tells.
-# Dates are 1939, 1939-05 or 1939-05-12, empty where they are not known. The losses of U-boats at sea stand in data/kriegsmarine-uboats-lost.txt.
+# Dates are 1939, 1939-05 or 1939-05-12, empty where they are not known. `took` stands for the day a foreign ship was seized. The losses of U-boats at sea stand in data/kriegsmarine-uboats-lost.txt.
 # Dated history of single ships stands in data/ship-history.txt, without the dates given here.
 
 @gnb https://www.german-navy.de/kriegsmarine/ships/battleships/index.html German Naval History, battleships
@@ -33,6 +33,18 @@
 @fates1945 https://uboat.net/fates/losses/1945.htm Gudmundur Helgason, uboat.net, U-boat losses 1945
 @surr https://uboat.net/fates/surrendered.htm Gudmundur Helgason, uboat.net, surrendered U-boats
 @hw https://www.ibiblio.org/hyperwar/USN/SubLosses/SS_losses-german.html US Navy, United States Submarine Losses, 1963, German U-boat casualties (HyperWar)
+@gnk https://www.german-navy.de/kriegsmarine/ships/minelayer/index.html German Naval History, minelayers
+@gnf https://www.german-navy.de/kriegsmarine/ships/fleettender/index.html German Naval History, fleet tenders
+@gny https://www.german-navy.de/kriegsmarine/ships/auxships/index.html German Naval History, fleet supply ships
+@gnq https://www.german-navy.de/kriegsmarine/ships/training/index.html German Naval History, training ships
+@gnv https://www.german-navy.de/kriegsmarine/ships/misc/index.html German Naval History, other ships
+@gcd https://www.german-navy.de/kriegsmarine/captured/destroyer/index.html German Naval History, captured destroyers
+@gct https://www.german-navy.de/kriegsmarine/captured/torpedoboats/index.html German Naval History, captured torpedo boats
+@gca https://www.german-navy.de/kriegsmarine/captured/torpedoboats/ta/index.html German Naval History, torpedo boats of foreign navies, TA 1 to TA 49
+@gce https://www.german-navy.de/kriegsmarine/captured/escorts/index.html German Naval History, captured escorts
+@gcg https://www.german-navy.de/kriegsmarine/captured/gunboats/index.html German Naval History, captured gunboats and corvettes
+@gcc https://www.german-navy.de/kriegsmarine/captured/cruiser/index.html German Naval History, captured cruisers
+@npr https://navypedia.org/ships/germany/ger_mine_r2.htm Navypedia, motor minesweepers of Germany
 
 % dwk | Kiel, Deutsche Werke | Kiel, Deutsche Werke
 % gk | Kiel, Germaniawerft | Kiel, Germaniawerft
@@ -78,6 +90,37 @@
 % lsmit | Kinderdijk, L. Smit | Kinderdijk, L. Smit
 % boele | Bolnes, Boele | Bolnes, Boele
 % pot | Bolnes, Pot | Bolnes, Pot
+% ar | Lemwerder, Abeking & Rasmussen | Lemwerder, Abeking & Rasmussen
+% horten | Horten, naval yard | Horten, Marinewerft
+% nyl | Oslo, Nylands | Oslo, Nylands
+% fcm | La Seyne, Forges et Chantiers de la Méditerranée | La Seyne, Forges et Chantiers de la Méditerranée
+% fcmh | Le Havre, Forges et Chantiers de la Méditerranée | Le Havre, Forges et Chantiers de la Méditerranée
+% bw | Copenhagen, Burmeister & Wain | Kopenhagen, Burmeister & Wain
+% tirr | Riva Trigoso, Cantieri del Tirreno | Riva Trigoso, Cantieri del Tirreno
+% yar | Glasgow, Yarrow | Glasgow, Yarrow
+% bret | Nantes, Ateliers et Chantiers de Bretagne | Nantes, Ateliers et Chantiers de Bretagne
+% loire | Nantes, Ateliers et Chantiers de la Loire | Nantes, Ateliers et Chantiers de la Loire
+% loirz | Saint-Nazaire, Ateliers et Chantiers de la Loire | Saint-Nazaire, Ateliers et Chantiers de la Loire
+% penh | Saint-Nazaire, Penhoët | Saint-Nazaire, Penhoët
+% acf | Dunkirk, Ateliers et Chantiers de France | Dünkirchen, Ateliers et Chantiers de France
+% bord | Bordeaux, Chantiers maritimes du Sud-Ouest | Bordeaux, Chantiers maritimes du Sud-Ouest
+% prov | Port-de-Bouc, Chantiers de Provence | Port-de-Bouc, Chantiers de Provence
+% ciot | La Ciotat, Provençale de Constructions Navales | La Ciotat, Provençale de Constructions Navales
+% lor | Lorient, naval yard | Lorient, Marinewerft
+% bre | Brest, naval yard | Brest, Marinewerft
+% odero | Genoa-Sestri Ponente, Odero | Genua-Sestri Ponente, Odero
+% ansal | Genoa-Sestri Ponente, Ansaldo | Genua-Sestri Ponente, Ansaldo
+% patt | Naples, Pattison | Neapel, Pattison
+% orl | Livorno, Orlando | Livorno, Orlando
+% quar | Fiume, Cantieri Navali del Quarnaro | Fiume, Cantieri Navali del Quarnaro
+% gd | Fiume, Ganz-Danubius | Fiume, Ganz-Danubius
+% crda | Trieste, Cantieri Riuniti dell’Adriatico | Triest, Cantieri Riuniti dell’Adriatico
+% stt | Trieste, Stabilimento Tecnico | Triest, Stabilimento Tecnico
+% nak | Nakskov, Skibsværft | Nakskov, Skibsværft
+% fred | Fredrikstad, Mekaniske Verksted | Fredrikstad, Mekaniske Verksted
+% swan | Newcastle, Swan Hunter | Newcastle, Swan Hunter
+% laird | Birkenhead, Laird | Birkenhead, Laird
+% cock | Antwerp, Cockerill | Antwerpen, Cockerill
 
 = armour | tirpitz41 | Bismarck-class battleship | Schlachtschiff der Bismarck-Klasse | 251.0 x 36.0 | about 2,600 / etwa 2600 | gnb
 rig Steam turbines, 138,000 hp, 30 knots | Dampfturbinen, 138.000 PS, 30 Knoten
@@ -2080,3 +2123,624 @@ U 4709 | gk |  | 1945-03
 U 4710 | gk |  | 1945-05
 U 4711 | gk |  | 1945-03
 U 4712 | gk |  | 1945-04
+
+= coast | r2 | Motor minesweeper, R 2 to R 16 | Räumboot, R 2 bis R 16 | 27.8 x 4.4 | 15 to 18 / 15 bis 18 | npr
+rig Two diesel engines, 750 hp | Zwei Dieselmotoren, 750 PS
+arms 1x2cm aa
+? Räumboote were small fast boats that swept mines in shallow water, laid mines and escorted ships. About 300 were built. The model shows the type and not every detail of the class. | Räumboote waren kleine, schnelle Boote, die in flachem Wasser Minen räumten, Minen legten und Schiffe sicherten. Etwa 300 wurden gebaut. Das Modell zeigt den Typ und nicht jede Einzelheit der Klasse.
+R 2 | ar | | 1933 | paid 1945-02
+R 3 | ar | | 1932 | sunk 1943-11-24
+R 4 | ar | | 1932 | sunk 1945-02-22
+R 5 | ar | | 1932 | sunk 1940-01-03
+R 6 | ar | | 1933 | sunk 1943-08-13
+R 7 | ar | | 1933 | sunk 1943-09-09
+R 9 | ar | | 1934 | sunk 1942-08-02
+R 10 | ar | | 1934 | sunk 1945-05-02
+R 11 | ar | | 1934 | sunk 1942-08-02
+R 12 | ar | | 1934 | sunk 1944-09-05
+R 13 | ar | | 1934 | sunk 1943-09-09
+R 14 | ar | | 1934 | sunk 1945-03-16
+R 15 | schl | | 1934 | sunk 1945-04-16
+R 16 | schl | | 1934 | sunk 1945-05-02
+
+= coast | r17 | Motor minesweeper, R 17 to R 24 | Räumboot, R 17 bis R 24 | 37.0 x 5.8 | 21 to 27 / 21 bis 27 | npr
+rig Two diesel engines, 1,800 hp, 21 knots | Zwei Dieselmotoren, 1.800 PS, 21 Knoten
+arms 2x2cm aa
+? Räumboote were small fast boats that swept mines in shallow water, laid mines and escorted ships. About 300 were built. The model shows the type and not every detail of the class. | Räumboote waren kleine, schnelle Boote, die in flachem Wasser Minen räumten, Minen legten und Schiffe sicherten. Etwa 300 wurden gebaut. Das Modell zeigt den Typ und nicht jede Einzelheit der Klasse.
+R 17 | schl | | 1935-10 | ship 1940-04-10
+R 18 | ar | | 1935-08 | surr 1945-05, dk 1945-12
+R 19 | ar | | 1935-10 | air 1943-09-16
+R 20 | ar | | 1935-12 | mine 1944-08-16
+R 21 | ar | | 1937-11 | surr 1945-05, uk 1947-12
+R 22 | ar | | 1937-10 | surr 1945-05, usa 1947-10
+R 23 | ar | | 1938-01 | surr 1945-05, ussr 1945-10
+R 24 | schl | | 1937-12 | surr 1945-05, sunk 1949-05-16
+
+= coast | r41 | Motor minesweeper, R 41 to R 129 | Räumboot, R 41 bis R 129 | 37.8 x 5.8 | 30 to 38 / 30 bis 38 | npr
+rig Two diesel engines, 1,800 hp, 20 knots | Zwei Dieselmotoren, 1.800 PS, 20 Knoten
+arms 2x2cm aa
+? Räumboote were small fast boats that swept mines in shallow water, laid mines and escorted ships. About 300 were built. The model shows the type and not every detail of the class. | Räumboote waren kleine, schnelle Boote, die in flachem Wasser Minen räumten, Minen legten und Schiffe sicherten. Etwa 300 wurden gebaut. Das Modell zeigt den Typ und nicht jede Einzelheit der Klasse.
+R 41 | schl | | 1940-04 | sunk 1943-06-19
+R 42 | schl | | 1940-05 | coll 1942-02-11
+R 43 | schl | | 1940-06 | surr 1945-05, usa 1949-09
+R 44 | ar | | 1940-03 | sunk 1943-01-23
+R 45 | ar | | 1940-03 | coll 1942-05-09
+R 46 | ar | | 1940-04 | acc 1944-06-26
+R 47 | ar | | 1940-04 | surr 1945-05, uk 1947-12, scrap
+R 48 | ar | | 1940-04 | surr 1945-05, uk 1947-12, scrap
+R 49 | ar | | 1940-06 | surr 1945-05, uk 1947-11, scrap
+R 50 | ar | | 1940-06 | sunk 1944-06-13
+R 51 | ar | | 1940-07 | sunk 1944-08-22
+R 52 | ar | | 1940-08 | usa 1947
+R 53 | ar | | 1940-08 | surr 1945-05, ussr 1945-12
+R 54 | ar | | 1940-08 | sunk 1943-12-16
+R 55 | ar | | 1940-09 | surr 1945-05, usa 1947, sold
+R 56 | ar | | 1940-09 | sunk 1944-12-08
+R 57 | ar | | 1940-10 | coll 1945-01-28
+R 58 | ar | | 1940-10 | surr 1945-05, ussr 1945-12
+R 59 | ar | | 1940-11 | sunk 1945-04-03
+R 60 | ar | | 1940-11 | sabot 1941-09-14
+R 61 | ar | | 1940-12 | sabot 1941-09-14
+R 62 | ar | | 1940-12 | sabot 1941-09-14
+R 63 | ar | | 1941-01 | surr 1945-05, ussr 1945-12
+R 64 | ar | | 1941-01 | sunk 1943-12-28
+R 65 | ar | | 1941-02 | surr 1945-05, ussr 1945-10
+R 66 | ar | | 1941-02 | mine 1942-09-15
+R 67 | ar | | 1941-03 | surr 1945-05, usa 1947-12, brd 1956-10
+R 68 | ar | | 1941-03 | surr 1945-05, usa 1947-12, brd 1956-11
+R 69 | ar | | 1941-03 | sunk 1945-04-10
+R 70 | ar | | 1941-04 | mine 1944-08-11
+R 71 | ar | | 1941-04 | surr 1945-05, usa 1947-12, sold
+R 72 | ar | | 1941-05 | sunk 1945-04-03
+R 73 | ar | | 1941-05 | sunk 1944-06-14
+R 74 | ar | | 1941-06 | sunk 1943-03-12
+R 75 | ar | | 1941-06 | coll 1944-01-22
+R 76 | ar | | 1941-06 | surr 1945-05, usa 1947-12, brd 1956-10
+R 77 | ar | | 1941-07 | mine 1942-10-08
+R 78 | ar | | 1941-07 | mine 1942-10-08
+R 79 | ar | | 1941-08 | sunk 1944-06-23
+R 80 | ar | | 1941-08 | sunk 1944-09-11
+R 81 | ar | | 1941-09 | sunk 1944-06-16
+R 82 | ar | | 1941-09 | mine 1942-10-08
+R 83 | ar | | 1941-09 | surr 1945-05, uk 1947-11, scrap
+R 84 | ar | | 1941-10 | sunk 1943-08-20
+R 85 | ar | | 1941-10 | surr 1945-05, acc 1945-06-17
+R 86 | ar | | 1941-11 | mine 1942-10-08
+R 87 | ar | | 1941-11 | surr 1945-05, ussr 1945-11
+R 88 | ar | | 1941-11 | scut 1945-05-08
+R 89 | ar | | 1941-12 | sunk 1944-08-10
+R 90 | ar | | 1941-12 | surr 1945-05, ussr 1946-01
+R 91 | ar | | 1941-12 | surr 1945-05, usa 1947-11, brd 1956-11
+R 92 | ar | | 1942-01 | sunk 1944-06-15
+R 93 | ar | | 1942-01 | mine 1943-09-23
+R 94 | ar | | 1942-03 | mine 1943-09-06
+R 95 | ar | | 1942-02 | mine 1944-06-12
+R 96 | ar | | 1942-03 | surr 1945-05, usa 1947-11, sold
+R 97 | ar | | 1942-03 | sunk 1944-06-13
+R 98 | ar | | 1942-03 | surr 1945-05, usa 1947-11, sold
+R 99 | ar | | 1942-04 | surr 1945-05, usa 1947-11, brd 1956-10
+R 100 | ar | | 1942-04 | surr 1945-05, usa 1947-11, sold
+R 101 | ar | | 1942-05 | surr 1945-05, usa 1947-11, brd 1956-12
+R 102 | ar | | 1942-05 | surr 1945-05, usa 1947-11, sold
+R 103 | ar | | 1942-06 | surr 1945-05, ussr 1945-11
+R 104 | ar | | 1942-06 | scut 1945-05-04
+R 105 | ar | | 1942-06 | surr 1945-05, ussr 1945-11
+R 106 | ar | | 1942-07 | air 1942-08-15
+R 107 | ar | | 1942-08 | surr 1945-05, ussr 1945-11
+R 108 | ar | | 1942-08 | coll 1944-04-16
+R 109 | ar | | 1942-08 | mine 1942-11-26
+R 110 | ar | | 1942-09 | mine 1944-06-10
+R 111 | ar | | 1942-09 | sunk 1944-07-05
+R 112 | ar | | 1942-10 | surr 1945-05, coll 1945-06-02
+R 113 | ar | | 1942-10 | surr 1945-05, ussr 1945-12
+R 114 | ar | | 1942-11 | sunk 1943-04-27
+R 115 | ar | | 1942-11 | surr 1945-05, uk 1947-12
+R 116 | ar | | 1942-12 | mine 1944-05-29
+R 117 | ar | | 1942-12 | surr 1945-05, usa 1947-11, sold
+R 118 | ar | | 1943-01 | surr 1945-05, sunk 1947-01-21
+R 119 | ar | | 1943-01 | sunk 1945-04-03
+R 120 | ar | | 1943-02 | surr 1945-05, usa 1947-12, brd 1956-11
+R 121 | ar | | 1943-03 | surr 1945-05, scrap
+R 122 | ar | | 1943-03 | surr 1945-05, ussr 1945-12
+R 123 | ar | | 1943-05 | sunk 1944-05-29
+R 124 | ar | | 1943-05 | surr 1945-05, ussr 1945-12
+R 125 | ar | | 1943-05 | sunk 1944-06-15
+R 126 | ar | | 1943-06 | mine 1945-04-14
+R 127 | ar | | 1943-07 | surr 1945-05, usa 1947-12, brd 1956-11
+R 128 | ar | | 1943-07 | surr 1945-05, usa 1947-12, brd 1956-11
+R 129 | ar | | 1943-08 | sunk 1944-06-15
+
+= coast | r130 | Motor minesweeper, R 130 to R 150 | Räumboot, R 130 bis R 150 | 41.1 x 5.8 | 41 | npr
+rig Two diesel engines, 1,800 hp, 19 knots | Zwei Dieselmotoren, 1.800 PS, 19 Knoten
+arms 1x3.7cm aa;2x2cm aa
+? Räumboote were small fast boats that swept mines in shallow water, laid mines and escorted ships. About 300 were built. The model shows the type and not every detail of the class. | Räumboote waren kleine, schnelle Boote, die in flachem Wasser Minen räumten, Minen legten und Schiffe sicherten. Etwa 300 wurden gebaut. Das Modell zeigt den Typ und nicht jede Einzelheit der Klasse.
+R 130 | ar | | 1943-11 | surr 1945-05, usa 1947-11, sold
+R 131 | ar | | 1943-11 | air 1944-02-21
+R 132 | ar | | 1944-01 | surr 1945-05, usa 1947-11, brd 1956-06
+R 133 | ar | | 1944-01 | surr 1945-05, usa 1947-11, brd 1956-06
+R 134 | ar | | 1944-01 | surr 1945-05, usa 1947-11, brd 1956-06, sold 1970-08
+R 135 | ar | | 1944-02 | surr 1945-05, usa 1947-11, brd 1956-06
+R 136 | ar | | 1944-02 | surr 1945-05, usa 1947-11, brd 1956-06
+R 137 | ar | | 1944-03 | surr 1945-05, usa 1947-11, brd 1956-07
+R 138 | ar | | 1944-04 | surr 1945-05, usa 1947-11, brd 1956-06
+R 139 | ar | | 1944-04 | air 1944-07-18
+R 140 | ar | | 1944-05 | surr 1945-05, usa 1947-11, brd 1956-06
+R 141 | ar | | 1944-06 | air 1944-06-24
+R 142 | ar | | 1944-06 | surr 1945-05, usa 1947-11, brd 1956-07
+R 143 | ar | | 1944-06 | surr 1945-05, scrap
+R 144 | ar | | 1944-07 | surr 1945-05, usa 1947-11, brd 1956-06
+R 145 | ar | | 1944-07 | air 1945-03-26
+R 146 | ar | | 1944-08 | surr 1945-05, usa 1947-11, brd 1956-07
+R 147 | ar | | 1944-09 | surr 1945-05, usa 1947-11, brd 1956-07
+R 148 | ar | | 1944-10 | surr 1945-05, scrap
+R 149 | ar | | 1944-11 | surr 1945-05, ussr 1945-11
+R 150 | ar | | 1945-01 | surr 1945-05, usa 1947-12, brd 1956-12
+
+= coast | r218 | Motor minesweeper, R 218 to R 290 | Räumboot, R 218 bis R 290 | 39.4 x 5.7 | 29 to 40 / 29 bis 40 | npr
+rig Two diesel engines, 2,500 hp, 21 knots | Zwei Dieselmotoren, 2.500 PS, 21 Knoten
+arms 1x3.7cm aa;6x2cm aa
+? Räumboote were small fast boats that swept mines in shallow water, laid mines and escorted ships. About 300 were built. The model shows the type and not every detail of the class. | Räumboote waren kleine, schnelle Boote, die in flachem Wasser Minen räumten, Minen legten und Schiffe sicherten. Etwa 300 wurden gebaut. Das Modell zeigt den Typ und nicht jede Einzelheit der Klasse.
+R 218 |  | | 1943-07 | mtb 1944-08-19
+R 219 |  | | 1943-08 | both 1944-08-24
+R 220 |  | | 1943-10 | surr 1945-05, nl 1947-11
+R 221 |  | | 1943-09 | air 1944-06-06
+R 222 |  | | 1943-10 | mine 1944-02-21
+R 223 |  | | 1943-10 | surr 1945-05, scrap
+R 224 |  | | 1943-12 | air 1945-04
+R 225 |  | | 1944-01 | surr 1945-05, dk 1945-09
+R 226 |  | | 1944-01 | surr 1945-05, dk 1945-09
+R 227 |  | | 1944-02 | air 1945-03-18
+R 228 |  | | 1944-02 | surr 1945-05, acc 1945-08-09
+R 229 |  | | 1944-02 | surr 1945-05, dk 1945-09
+R 230 |  | | 1944-03 | surr 1945-05, dk 1945-09
+R 231 |  | | 1944-03 | 
+R 232 |  | | 1944-04 | air 1944-06-15
+R 233 |  | | 1944-04 | surr 1945-05, dk 1945-09
+R 234 |  | | 1943-10 | surr 1945-05, ussr 1945-10
+R 235 |  | | 1943-12 | scut 1944-09-08
+R 236 |  | | 1944-02 | surr 1945-05, dk 1945-09
+R 237 |  | | 1944-03 | air 1944-06-15
+R 238 |  | | 1944-05 | surr 1945-05, ussr 1945-09
+R 239 |  | | 1944-06 | air 1945-03-22
+R 240 |  | | 1944-06 | surr 1945-05, nl 1947-11
+R 241 |  | | 1944-06 | surr 1945-05, usa 1947-11, sold
+R 242 |  | | 1944-07 | surr 1945-05, dk 1945-09
+R 243 |  | | 1944-07 | air 1945-03-12
+R 244 |  | | 1944-07 | surr 1945-05, nl 1947-11
+R 245 |  | | 1944-08 | surr 1945-05, ussr 1945-11
+R 246 |  | | 1944-09 | surr 1945-05, nl 1947-11
+R 247 |  | | 1944-09 | scut 1945-05-04
+R 248 |  | | 1944-06 | scut 1944-08-30
+R 249 |  | | 1944-05 | surr 1945-05, usa 1947-11, sold
+R 250 |  | | 1944-06 | air 1944-10-25
+R 251 |  | | 1944-07 | surr 1945-05, nl 1947-11
+R 252 |  | | 1944-12 | surr 1945-05, nl 1947-11
+R 253 |  | | 1944-08 | surr 1945-05, usa 1947-11, sold
+R 254 |  | | 1944-09 | surr 1945-05, ussr 1945-10
+R 255 |  | | 1944-10 | surr 1945-05, nl 1947-11
+R 256 |  | | 1944-10 | air 1945-04-02
+R 257 |  | | 1944-10 | surr 1945-05, ussr 1945-11
+R 258 |  | | 1944-10 | surr 1945-05, ussr 1945-10
+R 259 |  | | 1944-11 | surr 1945-05, dk 1945-09
+R 260 |  | | 1944-12 | air 1945-03-26
+R 261 |  | | 1945-01 | air 1945-04-03
+R 262 |  | | 1945-01 | surr 1945-05, ussr 1946-01
+R 263 |  | | 1945-03 | surr 1945-05, dk 1945-09
+R 264 |  | | 1944-10 | surr 1945-05, usa 1947-11, sold
+R 265 |  | | 1944-10 | surr 1945-05, ussr 1945-12
+R 266 |  | | 1944-11 | surr 1945-05, usa 1947-11, brd 1957-01
+R 267 |  | | 1945-01 | surr 1945-05, usa 1947-11, sold
+R 268 |  | | 1944-12 | surr 1945-05, nl 1947-11
+R 269 |  | | 1945-03 | surr 1945-05, ussr 1945-12
+R 270 |  | | 1945-02 | surr 1945-05, ussr 1945-11
+R 288 |  | | 1945-02 | surr 1945-05, ussr 1945-11
+R 289 |  | | 1945-03 | surr 1945-05, ussr 1945-11
+R 290 |  | | 1945-03 | surr 1945-05, nl 1947-11
+
+= auxiliary | minelayer | Minelayer | Minenschiff | 106.7 x 13.2 |  | gnk
+rig Engines, 4,800 hp, 15 knots | Maschinen, 4.800 PS, 15 Knoten
+arms 3x10.5cm s;3x3.7cm aa;18x2cm aa
+? A French merchant ship, the Kita, seized in 1942. She carried 225 to 260 mines and was torpedoed by the British submarine Unseen. The model shows this kind of ship in her size, not this one exactly. | Ein französisches Handelsschiff, die Kita, 1942 beschlagnahmt. Sie trug 225 bis 260 Minen und wurde vom britischen U-Boot Unseen torpediert. Das Modell zeigt diese Art Schiff in ihrer Größe, nicht genau dieses.
+Brandenburg (Kita) | fcm | 1936 | 1943-05-01 | took 1942-12, sub 1943-09-21
+
+= auxiliary | olav34 | Minelayer | Minenschiff | 97.3 x 11.5 |  | gnk
+rig Engines, 6,000 hp, 22 knots | Maschinen, 6.000 PS, 22 Knoten
+arms 4x12.7cm s;2x3.7cm aa;4x2cm aa
+? The Norwegian minelayer Olav Tryggvason, which sank the R 17 at Horten on 10 April 1940. She served first as Albatros and from May 1940 as Brummer, with up to 280 mines. The model shows this kind of ship in her size, not this one exactly. | Der norwegische Minenleger Olav Tryggvason, der am 10. April 1940 vor Horten R 17 versenkte. Er diente zuerst als Albatros, ab Mai 1940 als Brummer, mit bis zu 280 Minen. Das Modell zeigt diese Art Schiff in ihrer Größe, nicht genau dieses.
+Brummer (Olav Tryggvason) | horten | 1934 | 1940-04-11 | took 1940-04-09, hit 1945-04-03, scrap
+
+= auxiliary | tender87 | Minelayer | Minenschiff | 76.5 x 13.7 |  | gnk
+rig Engines, 3,260 hp, 15 knots | Maschinen, 3.260 PS, 15 Knoten
+arms 2x8.8cm s;5x3.7cm aa;13x2cm aa
+? The Yugoslav aircraft tender Zmaj, taken at Split. As a minelayer in the Aegean she carried 120 mines, and early in 1943 a helicopter flew from her deck in trials. The model shows this kind of ship in her size, not this one exactly. | Das jugoslawische Flugzeugmutterschiff Zmaj, in Split erbeutet. Als Minenschiff in der Ägäis trug es 120 Minen, und Anfang 1943 flog von seinem Deck bei Versuchen ein Hubschrauber. Das Modell zeigt diese Art Schiff in ihrer Größe, nicht genau dieses.
+Drache (Zmaj) | dwh | 1929-06-22 | 1942-11 | took 1941-04-17, air 1944-09-22
+
+= auxiliary | coaster | Minelayer, Norwegian Otra class | Minenschiff, norwegische Otra-Klasse | 52.1 x 7.1 |  | gnk
+rig Steam engines, 900 hp, 12 knots | Dampfmaschinen, 900 PS, 12 Knoten
+arms 2x7.6cm s;2x2cm aa
+? Two small Norwegian minesweepers of 1939, used by Germany to lay mines and returned after the war. The model shows the type and not every detail of the class. | Zwei kleine norwegische Minensucher von 1939, von Deutschland als Minenleger benutzt und nach dem Krieg zurückgegeben. Das Modell zeigt den Typ und nicht jede Einzelheit der Klasse.
+Kamerun (Rauma) | nyl | 1939 | 1940-04-18 | took 1940-04, no 1945, scrap
+Togo (Otra) | nyl | 1939-08-05 | 1940-04-10 | took 1940-04-09, no, scrap 1963
+
+= auxiliary | minelayer | Minelayer | Minenschiff | 86.7 x 12.6 |  | gnk
+rig Engines, 2,100 hp, 13 knots | Maschinen, 2.100 PS, 13 Knoten
+arms 2x10.5cm s;2x6.9cm s;12x2cm aa
+? A French merchant ship, the Guyane. She carried 260 mines and was torpedoed near Toulon by the British submarine Upstart. The model shows this kind of ship in her size, not this one exactly. | Ein französisches Handelsschiff, die Guyane. Sie trug 260 Minen und wurde nahe Toulon vom britischen U-Boot Upstart torpediert. Das Modell zeigt diese Art Schiff in ihrer Größe, nicht genau dieses.
+Niedersachsen (Guyane) | bw | 1934 | 1943-12-20 | sub 1944-02
+
+= auxiliary | coaster | Minelayer | Minenschiff | 66.1 x 10.1 |  | gnk
+rig Engines, 600 hp, 7 knots | Maschinen, 600 PS, 7 Knoten
+arms 2x3.7cm aa;14x2cm aa
+? The small Italian ship Garigliano, seized in September 1943. She carried about 140 mines. The model shows this kind of ship in her size, not this one exactly. | Das kleine italienische Schiff Garigliano, im September 1943 beschlagnahmt. Es trug etwa 140 Minen. Das Modell zeigt diese Art Schiff in ihrer Größe, nicht genau dieses.
+Oldenburg (Garigliano) | tirr | 1934-05-08 | 1944-02 | took 1943-09-13, hit 1944-05-12, scrap 1952
+
+= auxiliary | liner30 | Minelayer | Minenschiff | 94.5 x 12.1 |  | gnk
+rig Engines, 22,000 hp, 24 knots | Maschinen, 22.000 PS, 24 Knoten
+arms 2x8.8cm s;2x3.7cm aa;3x2cm aa
+? The French Channel ferry Londres, taken unfinished at Le Havre. She carried 200 mines and sailed as a ferry again after the war. The model shows this kind of ship in her size, not this one exactly. | Die französische Kanalfähre Londres, unfertig in Le Havre erbeutet. Sie trug 200 Minen und fuhr nach dem Krieg wieder als Fähre. Das Modell zeigt diese Art Schiff in ihrer Größe, nicht genau dieses.
+Lothringen (Londres) | fcmh | 1941-12-19 | 1942 | took 1940-07, fr 1945, fire 1966-04-14
+
+= auxiliary | liner30 | Minelayer | Minenschiff | 129.6 x 15.5 |  | gnk
+rig Engines, 12,000 hp, 20 knots | Maschinen, 12.000 PS, 20 Knoten
+arms 3x15cm s;4x3.7cm aa;6x2cm aa
+? A passenger ship of the East Prussia service, with 383 to 460 mines. On 9 July 1941 she ran into a Swedish minefield off Öland and sank. The model shows this kind of ship in her size, not this one exactly. | Ein Passagierschiff des Seedienstes Ostpreußen, mit 383 bis 460 Minen. Am 9. Juli 1941 geriet es vor Öland in eine schwedische Minensperre und sank. Das Modell zeigt diese Art Schiff in ihrer Größe, nicht genau dieses.
+Tannenberg | oder | 1935-03-16 | 1939-09-02 | mine 1941-07-09, scrap 1952
+
+= auxiliary | bremse32 | Artillery training ship | Artillerieschulschiff | 103.6 x 9.5 | 285 | gnq
+rig Diesel engines, 28,400 hp, 29.1 knots | Dieselmotoren, 28.400 PS, 29,1 Knoten
+arms 4x12.7cm s;4x3.7cm aa
+? She trained gunners and tried the diesel engines meant for the armoured ships. In 1941 she guarded troop ships off northern Norway until the cruisers Nigeria and Aurora sank her; 160 men died. The model shows this kind of ship in her size, not this one exactly. | Sie bildete Geschützbedienungen aus und erprobte Dieselmotoren für die Panzerschiffe. 1941 sicherte sie Truppentransporter vor Nordnorwegen, bis die Kreuzer Nigeria und Aurora sie versenkten; 160 Mann starben. Das Modell zeigt diese Art Schiff in ihrer Größe, nicht genau dieses.
+Bremse | wil | | 1932-07-14 | ships 1941-09-07
+
+= auxiliary | brummer35 | Artillery training ship and minelayer | Artillerieschulschiff und Minenleger | 112.9 x 13.5 | 215 | gnq
+rig Engines, 10,150 hp, 23.1 knots | Maschinen, 10.150 PS, 23,1 Knoten
+arms 8x10.5cm aa;2x8.8cm aa
+? She trained anti-aircraft gunners and could carry 450 mines. After bringing troops to Norway she was torpedoed by the British submarine Sterlet. The model shows this kind of ship in her size, not this one exactly. | Sie bildete Flakbedienungen aus und konnte 450 Minen tragen. Nachdem sie Truppen nach Norwegen gebracht hatte, wurde sie vom britischen U-Boot Sterlet torpediert. Das Modell zeigt diese Art Schiff in ihrer Größe, nicht genau dieses.
+Brummer | weser | 1935-05-29 | 1936-02-08 | sub 1940-04-14
+
+= auxiliary | depot | Torpedo training ship | Torpedoschulschiff | 146.0 x 16.0 | 187 | gnq
+rig Engines, 9,000 hp, 18 knots | Maschinen, 9.000 PS, 18 Knoten
+arms 8x53.3cm tt;4x3.7cm aa;14x2cm aa
+? She trained torpedo crews in the Baltic and struck a mine off Fehmarn. The model shows this kind of ship in her size, not this one exactly. | Sie bildete Torpedobedienungen in der Ostsee aus und lief vor Fehmarn auf eine Mine. Das Modell zeigt diese Art Schiff in ihrer Größe, nicht genau dieses.
+Hugo Zeye | nept | 1940-09-14 | 1942-07-19 | mine 1945-03-14
+
+= auxiliary | tender | Tender for motor torpedo boats | Begleitschiff für Schnellboote | 114.0 x 14.5 | 225 | gnf
+rig Diesel engines, 12,400 hp, 23 knots | Dieselmotoren, 12.400 PS, 23 Knoten
+arms 2x10.5cm s;1x4cm aa;6x3.7cm aa;8x2cm aa
+? Floating bases with workshops, fuel, torpedoes and berths for the crews of the fast boats. The Carl Peters had four 10.5 cm guns. The model shows the type and not every detail of the class. | Schwimmende Stützpunkte mit Werkstätten, Treibstoff, Torpedos und Kojen für die Besatzungen der Schnellboote. Die Carl Peters hatte vier 10,5-cm-Geschütze. Das Modell zeigt den Typ und nicht jede Einzelheit der Klasse.
+Adolf Lüderitz | nept | 1939-02-20 | 1940-06-11 | ussr 1946
+Carl Peters | nept | 1939-04-13 | 1940-01-06 | mine 1945-05
+
+= auxiliary | tender87 | Tender for motor torpedo boats | Begleitschiff für Schnellboote | 87.5 x 13.5 | 149 | gnf
+rig Engines, 4,100 hp, 17.5 knots | Maschinen, 4.100 PS, 17,5 Knoten
+arms 2x8.8cm s;8x2cm aa
+? The base ship of the first fast boat flotillas. The model shows this kind of ship in her size, not this one exactly. | Das Begleitschiff der ersten Schnellbootflottillen. Das Modell zeigt diese Art Schiff in ihrer Größe, nicht genau dieses.
+Tsingtau | bv | 1934-06-06 | 1934-09-24 | uk 1945-05, scrap 1950-02
+
+= auxiliary | tender100 | Fleet tender | Flottentender | 99.8 x 12.1 |  | gnf
+rig Engines, 4,720 hp, 21 knots | Maschinen, 4.720 PS, 21 Knoten
+arms 2x10.5cm s;2x3.7cm aa;1x2cm aa
+? Tender and staff ship of the fleet command. As the Angara she served the Soviet Black Sea Fleet for decades. The model shows this kind of ship in her size, not this one exactly. | Tender und Stabsschiff des Flottenkommandos. Als Angara diente sie Jahrzehnte in der sowjetischen Schwarzmeerflotte. Das Modell zeigt diese Art Schiff in ihrer Größe, nicht genau dieses.
+Hela | stu | 1938-12-29 | 1940-10-16 | ussr 1945-12-25, fire 1995-02-26
+
+= auxiliary | depot | Tender for submarines | Begleitschiff für U-Boote | 132.7 x 16.0 | 289 | gnf
+rig Diesel engines, 12,400 to 13,800 hp, about 21 knots | Dieselmotoren, 12.400 bis 13.800 PS, etwa 21 Knoten
+arms 4x10.5cm s;2x3.7cm aa;4x2cm aa
+? Bases for U-boat flotillas in the Baltic, with workshops, torpedoes and berths. The Otto Wünsche was 139.4 m long. The model shows the type and not every detail of the class. | Stützpunkte für U-Boot-Flottillen in der Ostsee, mit Werkstätten, Torpedos und Kojen. Die Otto Wünsche war 139,4 m lang. Das Modell zeigt den Typ und nicht jede Einzelheit der Klasse.
+Wilhelm Bauer | howk | 1938-12-20 | 1940-04-30 | air 1945-04-08
+Waldemar Kophamel | howk | 1939-05-15 | 1940-10-21 | air 1944-12-18, raised 1950, scrap 1978
+Otto Wünsche | howk | 1940-05-23 | 1943-11-06 | ussr 1945-11-05, scrap
+
+= auxiliary | tanker | Fleet supply ship, Dithmarschen class | Trossschiff der Dithmarschen-Klasse | 178.3 x 22.0 | 94 to 208 / 94 bis 208 | gny
+rig Steam turbines, 22,000 hp, 21 knots | Dampfturbinen, 22.000 PS, 21 Knoten
+arms 3x15cm s;2x3.7cm aa;4x2cm aa
+? Fast tankers that also carried ammunition, food and spare parts for warships far from home. The Altmark supplied the Admiral Graf Spee; on 16 February 1940 sailors of HMS Cossack boarded her in a Norwegian fjord and freed about 300 prisoners. Renamed Uckermark, she exploded at Yokohama in 1942; 53 of her men died. The model shows the type and not every detail of the class. | Schnelle Tanker, die auch Munition, Proviant und Ersatzteile für Kriegsschiffe fern der Heimat trugen. Die Altmark versorgte die Admiral Graf Spee; am 16. Februar 1940 enterten Seeleute der HMS Cossack sie in einem norwegischen Fjord und befreiten etwa 300 Gefangene. In Uckermark umbenannt, explodierte sie 1942 in Yokohama; 53 ihrer Leute starben. Das Modell zeigt den Typ und nicht jede Einzelheit der Klasse.
+Dithmarschen | schd | 1937-06-12 | 1939-07-20 | surr 1945-05-09, usa 1946, scrap
+Nordmark (Westerwald) | schd | 1937-10-05 | 1939-01-16 | uk 1945-06-06, scrap 1955-10
+Uckermark (Altmark) | howk | 1937-11-13 | 1939-08-14 | acc 1942-11-30
+Franken | dwk | 1939-03-08 | 1943-03-17 | air 1945-04-08
+Ermland | schd | 1939 | 1940-09-02 | hit 1943-09-23, block 1944-08-11
+
+= auxiliary | yacht | Aviso and state yacht | Aviso und Staatsyacht | 135.1 x 13.5 | 248 to 257 / 248 bis 257 | gnv
+rig Steam turbines, 26,400 hp, 26 knots | Dampfturbinen, 26.400 PS, 26 Knoten
+arms 3x12.7cm s
+? Hitler’s state yacht, which also tried high-pressure steam. In the war she laid mines, trained gunners and was a staff ship in Norway. The model shows this kind of ship in her size, not this one exactly. | Hitlers Staatsyacht, die auch Hochdruck-Heißdampf erprobte. Im Krieg legte sie Minen, bildete Geschützbedienungen aus und war Stabsschiff in Norwegen. Das Modell zeigt diese Art Schiff in ihrer Größe, nicht genau dieses.
+Grille | bv | 1934-12-15 | 1935-05-20 | uk 1945, sold 1946, scrap 1951
+
+= auxiliary | catapultship | Catapult ship for flying boats | Katapultschiff für Flugboote | 98.3 x 14.0 | 54 | gnv
+rig Engines, 1,800 hp, 12 knots | Maschinen, 1.800 PS, 12 Knoten
+arms 3x2cm aa
+? She lifted flying boats on board and shot them off with a catapult, from 1943 mostly at Bergen. The model shows this kind of ship in her size, not this one exactly. | Sie nahm Flugboote an Bord und schoss sie mit einem Katapult ab, ab 1943 meist in Bergen. Das Modell zeigt diese Art Schiff in ihrer Größe, nicht genau dieses.
+Falke | | | 1942-11-22 | ussr 1946
+
+= auxiliary | catapultship | Aircraft support ship | Flugsicherungsschiff | 83.8 x 10.8 | 66 | gnv
+rig Engines, 8,800 hp, 21.5 knots | Maschinen, 8.800 PS, 21,5 Knoten
+arms 1x3cm aa;2x2cm aa
+? She recovered seaplanes and their crews. Attacked by HMS Mauritius and HMCS Iroquois in August 1943, she was interned in Pasajes in 1944. The model shows this kind of ship in her size, not this one exactly. | Sie barg Seeflugzeuge und ihre Besatzungen. Im August 1943 von HMS Mauritius und HMCS Iroquois angegriffen, wurde sie 1944 in Pasajes interniert. Das Modell zeigt diese Art Schiff in ihrer Größe, nicht genau dieses.
+Richthofen | | | 1943-05 | intern 1944-04-20, uk 1945-12, ussr 1946-03-16
+
+= armour | target37 | Radio-controlled target ship, former battleship | Fernlenk-Zielschiff, früheres Linienschiff | 137.7 x 21.5 | 80 | gnv
+rig Engines, 25,000 hp, 20.3 knots | Maschinen, 25.000 PS, 20,3 Knoten
+? A battleship of 1905, rebuilt from 1935 to 1937 without guns. As a target she was steered by radio with nobody on board. The model shows this kind of ship in her size, not this one exactly. | Ein Linienschiff von 1905, von 1935 bis 1937 ohne Geschütze umgebaut. Als Ziel wurde sie über Funk gesteuert, ohne Menschen an Bord. Das Modell zeigt diese Art Schiff in ihrer Größe, nicht genau dieses.
+Hessen | gk | 1903-09-18 | 1905-05-19 | ussr 1946, scrap | hessen 1937
+
+= destroyer | callenburg | Destroyer, Dutch Callenburg class | Zerstörer, niederländische Callenburg-Klasse | 106.7 x 10.3 |  | gcd
+rig 37.5 knots | 37,5 Knoten
+arms 5x12cm s;4x3.7cm aa;4x2cm aa;8x53.3cm tt
+? Two unfinished Dutch destroyers, scuttled in Rotterdam in May 1940 and raised. Only the ZH 1 was completed. She fought the Allied destroyers off the Île de Batz three days after the landing in Normandy. The model shows this kind of ship in the size of the class. | Zwei unfertige niederländische Zerstörer, im Mai 1940 in Rotterdam selbst versenkt und gehoben. Nur ZH 1 wurde fertig. Er kämpfte drei Tage nach der Landung in der Normandie vor der Île de Batz gegen alliierte Zerstörer. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+ZH 1 (Gerard Callenburg) | rdm | 1939-10-12 | 1942-10 | took 1940, ships 1944-06-09
+ZH 2 (Tjerk Hiddes) | rdm | 1939-10-12 | | took 1940-05, never, scrap 1942
+
+= destroyer | galen | Destroyer, Dutch Van Galen class | Zerstörer, niederländische Van-Galen-Klasse | 98.1 x 9.5 |  | gcd
+rig 32 knots | 32 Knoten
+arms 4x12cm s;1x7.5cm aa;4x4cm aa;6x53.3cm tt
+? Sunk in Rotterdam by a near miss on 10 May 1940 and raised in October. The plan to use her as ZH 3 was given up in August 1941. The model shows this kind of ship in the size of the class. | Am 10. Mai 1940 in Rotterdam durch einen Nahtreffer gesunken und im Oktober gehoben. Der Plan, ihn als ZH 3 zu nutzen, wurde im August 1941 aufgegeben. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+ZH 3 (Van Galen) | wil2 | 1928-06-28 | | took 1940-10, never, scrap 1941-10
+
+= destroyer | bourrasque | Destroyer, French Bourrasque class | Zerstörer, französische Bourrasque-Klasse | 105.8 x 9.6 |  | gcd
+rig 33 knots | 33 Knoten
+arms 4x13cm s;2x3.7cm aa;6x55cm tt
+? Taken in dock at Brest. Her repair as ZF 4 began in October 1940 and was stopped in August 1941. The model shows this kind of ship in the size of the class. | Im Dock in Brest erbeutet. Die Reparatur als ZF 4 begann im Oktober 1940 und wurde im August 1941 eingestellt. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+ZF 4 (Cyclone) | fcmh | 1925-01-24 | | took 1940-06, never, scrap
+
+= destroyer | hermes | Destroyer, Greek Vasilefs Georgios class | Zerstörer, griechische Vasilefs-Georgios-Klasse | 101.6 x 10.0 |  | gcd
+rig 32 knots | 32 Knoten
+arms 4x12.7cm s;4x3.7cm aa;4x2cm aa;8x53.3cm tt
+? The only large German warship in the Mediterranean. She escorted convoys in the Aegean and to North Africa, and is credited with the British submarine Splendid on 21 April 1943. The model shows this kind of ship in the size of the class. | Das einzige große deutsche Kriegsschiff im Mittelmeer. Er sicherte Geleitzüge in der Ägäis und nach Nordafrika; ihm wird die Versenkung des britischen U-Boots Splendid am 21. April 1943 zugeschrieben. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+Hermes (Vasilefs Georgios) | yar | 1938-03-03 | 1942-03-21 | took 1941-05, hit 1943-04-30, scut 1943-05-07
+
+= destroyer | storjager | Destroyer, improved Norwegian Sleipner class | Zerstörer, verbesserte norwegische Sleipner-Klasse | 100.0 x 10.6 |  | gcd
+rig 32 knots | 32 Knoten
+arms 3x10.5cm s;2x3.7cm aa;6x2cm aa;4x53.3cm tt
+? Two destroyers on the stocks at Horten in April 1940. Work went on slowly under German control, and neither was finished. First called ZN 4 and ZN 5. The model shows this kind of ship in the size of the class. | Zwei Zerstörer, die im April 1940 in Horten im Bau lagen. Unter deutscher Leitung ging die Arbeit langsam weiter, keiner wurde fertig. Sie hießen zuerst ZN 4 und ZN 5. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+TA 7 | horten | 1941-05-29 | | took 1940-04, never, sabot 1944-04-27, scrap 1945
+TA 8 | horten | 1943-06-30 | | took 1940-04, never, no 1945, scrap 1956
+
+= destroyer | sleipner | Torpedo boat, Norwegian Sleipner class | Torpedoboot, norwegische Sleipner-Klasse | 74.1 x 7.8 |  | gct
+rig 30 knots | 30 Knoten
+arms 1x10.5cm s;1x4cm aa;4x2cm aa;2x53.3cm tt
+? Modern Norwegian boats, used from 1942 to fetch practice torpedoes and to train U-boats in the Baltic. Norway got all four back. The model shows this kind of ship in the size of the class. | Moderne norwegische Boote, die ab 1942 Übungstorpedos bargen und bei der U-Boot-Ausbildung in der Ostsee dienten. Norwegen erhielt alle vier zurück. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+Löwe (Gyller) | horten | 1938-07-07 | 1940-04-20 | took 1940-04-11, no 1945, scrap 1959
+Panther (Odin) | horten | 1939-01-24 | 1940-04-20 | took 1940-04-11, no 1945, scrap 1959
+Leopard (Balder) | horten | 1939-10-11 | 1940-07-26 | took 1940-04-09, no, scrap 1962
+Tiger (Tor) | horten | 1939-09-07 | 1940-06-13 | took 1940-04, no, scrap 1959
+
+= destroyer | draug | Torpedo boat, Norwegian Draug class | Torpedoboot, norwegische Draug-Klasse | 69.2 x 7.2 |  | gct
+rig 27 knots | 27 Knoten
+arms 6x7.6cm s;3x45cm tt
+? An old Norwegian destroyer. She soon left active service and supplied a shipyard near Bergen with steam and fresh water. The model shows this kind of ship in the size of the class. | Ein alter norwegischer Zerstörer. Er schied bald aus dem aktiven Dienst und versorgte eine Werft bei Bergen mit Dampf und Frischwasser. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+Troll | horten | 1910-07-07 | 1940-05-18 | took 1940-05-04, no 1945, struck 1947, scrap 1949
+
+= destroyer | trygg | Torpedo boat, Norwegian Trygg class | Torpedoboot, norwegische Trygg-Klasse | 53.0 x 5.5 |  | gct
+rig 25 knots | 25 Knoten
+arms 1x7.6cm s;2x2cm aa;4x45cm tt
+? Norwegian boats that served as patrol boats on the west coast under several names: Zick as V 5503, V 5501, NB 20 and V 5506, Zack as V 5504 and V 5502. The model shows this kind of ship in the size of the class. | Norwegische Boote, die unter mehreren Namen als Vorpostenboote an der Westküste dienten: Zick als V 5503, V 5501, NB 20 und V 5506, Zack als V 5504 und V 5502. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+Zick (Trygg) | horten | 1919-05-31 | 1940-08-01 | took 1940-05, air 1944-10-23
+Zack (Snøgg) | horten | 1920-09-02 | 1940-05-18 | took 1940-05-04, beach 1943-09-01
+
+= coast | kjell | Patrol boat, Norwegian torpedo boat of the 2nd class | Wachboot, norwegisches Torpedoboot 2. Klasse | 41.1 x 4.5 |  | gct
+rig 25 knots | 25 Knoten
+arms 1x7.6cm s;1x3.7cm aa;2x45.7cm tt
+? Small Norwegian boats of the years before the First World War. The Kjell was first called Tiger, then KT 1, and was sunk by six British Mosquito aircraft near Kristiansand. The model shows this kind of ship in the size of the class. | Kleine norwegische Boote aus den Jahren vor dem Ersten Weltkrieg. Die Kjell hieß zuerst Tiger, dann KT 1, und wurde bei Kristiansand von sechs britischen Mosquito-Flugzeugen versenkt. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+KT 1 (Kjell) | horten | 1912-03-12 | 1940-04-19 | took 1940-04-09, air 1944-09-28
+Gazelle (Skarv) | horten | 1906-12-14 | 1940-04-11 | took 1940-04-09, coll 1942-09-27
+
+= coast | kjell | Patrol boat, old Norwegian torpedo boat | Wachboot, altes norwegisches Torpedoboot | 40.0 x 4.9 |  | gct
+rig 21 knots | 21 Knoten
+arms 2x3.7cm aa
+? Norwegian torpedo boats built around 1900, used as harbour and patrol boats. The Admiral Deinhard only made compressed air for torpedoes at Trondheim. The model shows this kind of ship in the size of the class. | Norwegische Torpedoboote aus der Zeit um 1900, als Hafen- und Wachboote benutzt. Die Admiral Deinhard erzeugte in Trondheim nur Druckluft für Torpedos. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+Kürassier (Delfin) | schi | 1895 | 1940 | no 1945, scrap 1947
+Tarantel (Brand) | horten | 1898-09-22 | 1940-09-21 | scrap 1946
+Balte (Silid) | horten | 1900-07-30 | 1940-08 | took 1940-05, paid 1944-07, scrap 1945
+Admiral Deinhard (Laks) | horten | 1900-07-12 | 1940 | scrap 1945
+
+= coast | hvas | Patrol boat, small Norwegian torpedo boat | Wachboot, kleines norwegisches Torpedoboot | 34.9 x 4.4 |  | gct
+rig 19 knots | 19 Knoten
+arms 2x3.7cm aa
+? Small Norwegian torpedo boats without their tubes, used for harbour duties. Schlange and Eidechse were 36.2 m long and made 15 knots. The crew of the Schlange took her to Sweden shortly before the end of the war. The model shows this kind of ship in the size of the class. | Kleine norwegische Torpedoboote ohne ihre Rohre, im Hafendienst benutzt. Schlange und Eidechse waren 36,2 m lang und liefen 15 Knoten. Die Besatzung der Schlange brachte sie kurz vor Kriegsende nach Schweden. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+Schlange (Ørn) | horten | 1903-12-08 | 1940-04-19 | fled 1945-04-16, scrap 1946
+Eidechse (Lom) | horten | 1905-09-14 | 1940-06 | scrap 1946
+Schildkröte | horten | 1900 | 1940 | sold
+Seestern (Hvas) | horten | 1900 | 1940-05 | no 1945, sold
+Qualle (Falk) | horten | 1902-06-26 | 1940-04 | no 1945, sold
+Krokodil (Hauk) | horten | 1902-06-03 | 1940 | no 1945, scrap 1947
+
+= destroyer | fier | Torpedo boat, French Le Fier class | Torpedoboot, französische Le-Fier-Klasse | 93.2 x 9.3 |  | gca
+rig 34 knots | 34 Knoten
+arms 3x10.5cm s;2x3.7cm aa;9x2cm aa;6x53.3cm tt
+? Six French boats taken unfinished in June 1940 and towed to Nantes. None was completed. TA 3 to TA 6 were never launched as far as the source says, so they have no page here. The model shows this kind of ship in the size of the class. | Sechs französische Boote, im Juni 1940 unfertig erbeutet und nach Nantes geschleppt. Keines wurde fertig. Für TA 3 bis TA 6 nennt die Quelle keinen Stapellauf, sie haben hier deshalb keine eigene Seite. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+TA 1 | bret | 1940-03-12 | | took 1940-06, never, scut 1944-08-11, raised 1946-04-03, scrap 1952
+TA 2 | bret | 1940-05-23 | | took 1940-06, never, scut 1943-09-16, air 1944-08-11, scrap 1951
+
+= destroyer | pomone | Torpedo boat, French La Melpomène class | Torpedoboot, französische La-Melpomène-Klasse | 80.7 x 8.0 |  | gca
+rig 35.5 knots | 35,5 Knoten
+arms 2x10.5cm s;2x3.7cm aa;9x2cm aa;2x55cm tt
+? French boats that Italy had seized as FR 41 to FR 45 and handed over in April 1943. The first three escorted ships in the Tyrrhenian and Aegean Seas; TA 10 was hit by HMS Eclipse off Rhodes and scuttled. The model shows this kind of ship in the size of the class. | Französische Boote, die Italien als FR 41 bis FR 45 übernommen hatte und im April 1943 abgab. Die ersten drei sicherten Schiffe im Tyrrhenischen Meer und in der Ägäis; TA 10 wurde vor Rhodos von HMS Eclipse getroffen und selbst versenkt. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+TA 9 (Bombarde) | loire | 1936-03-23 | 1943-04-05 | air 1944-08-23
+TA 10 (La Pomone) | loire | 1935-01-25 | 1943-04-05 | scut 1943-09
+TA 11 (L’Iphigénie) | loire | 1935-04-18 | 1943-04-05 | sunk 1943-09-11
+TA 12 (Baliste) | acf | 1937-03-17 | | took 1943-04, never, air 1943-11-24
+TA 13 (La Bayonnaise) | bord | 1936-01-28 | | took 1943-04, scut 1944-08-25
+
+= destroyer | turbine | Destroyer, Italian Turbine and Sella classes | Zerstörer, italienische Turbine- und Sella-Klasse | 94.1 x 9.2 |  | gca
+rig 36 knots | 36 Knoten
+arms 4x12cm s;3x3.7cm aa;18x2cm aa;3x53.3cm tt
+? Italian destroyers seized in Greece in September 1943. They escorted ships to the islands of the Aegean. The Francesco Crispi was smaller, 84.9 by 8.6 m. The model shows this kind of ship in the size of the class. | Italienische Zerstörer, im September 1943 in Griechenland beschlagnahmt. Sie sicherten Schiffe zu den Inseln der Ägäis. Die Francesco Crispi war kleiner, 84,9 mal 8,6 m. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+TA 14 (Turbine) | odero | 1927-07-21 | 1943-10-28 | took 1943-09, air 1944-09
+TA 15 (Francesco Crispi) | patt | 1925-09-12 | 1943-10-30 | took 1943-09, air 1944-03-08
+
+= destroyer | orlando | Torpedo boat, Italian Palestro and Curtatone classes | Torpedoboot, italienische Palestro- und Curtatone-Klasse | 84.9 x 8.0 |  | gca
+rig 32 knots | 32 Knoten
+arms 4x10.2cm s;9x2cm aa;3x45cm tt
+? Old Italian destroyers rated as torpedo boats, seized in the Aegean in September 1943. TA 17 and TA 18 were 81.2 m long. The guns are those of TA 16. The model shows this kind of ship in the size of the class. | Alte italienische Zerstörer, zuletzt als Torpedoboote geführt, im September 1943 in der Ägäis beschlagnahmt. TA 17 und TA 18 waren 81,2 m lang. Die Bewaffnung gilt für TA 16. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+TA 16 (Castelfidardo) | orl | 1922-06-04 | 1943-10-14 | took 1943-09-09, air 1944-06-02
+TA 17 (San Martino) | orl | 1920-09-08 | 1943-10-28 | took 1943-09-09, air 1944-10-12
+TA 18 (Solferino) | orl | 1920-04-28 | 1944-07-25 | took 1943-09-09, ships 1944-10-19
+TA 19 (Calatafimi) | orl | 1923-03-17 | 1943-09-19 | took 1943-09-09, sub 1944-08-09
+
+= destroyer | orlando | Torpedo boat, single ship | Torpedoboot, Einzelschiff | 87.6 x 8.4 |  | gca
+rig 31 knots | 31 Knoten
+arms 2x10.2cm s;2x3.7cm aa;6x2cm aa
+? Laid down in Glasgow as the Japanese Kawakaze and sold to Italy in 1916. As the Audace she was the first Italian ship to reach Trieste in November 1918. Sunk in a fight with HMS Avon Vale and HMS Wheatland. The model shows this kind of ship in the size of the class. | In Glasgow als japanische Kawakaze begonnen und 1916 an Italien verkauft. Als Audace lief sie im November 1918 als erstes italienisches Schiff in Triest ein. Im Gefecht mit HMS Avon Vale und HMS Wheatland versenkt. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+TA 20 (Audace) | yar | 1915 | 1943-10-21 | took 1943-09-12, ships 1944-11-01
+
+= destroyer | pilo | Torpedo boat, Italian Pilo and Indomito classes | Torpedoboot, italienische Pilo- und Indomito-Klasse | 73.0 x 7.3 |  | gca
+rig 35 knots | 35 Knoten
+arms 2x10.2cm s;10x2cm aa
+? Italian boats from the First World War. TA 21 reached only 24 knots. The model shows this kind of ship in the size of the class. | Italienische Boote aus dem Ersten Weltkrieg. TA 21 lief nur noch 24 Knoten. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+TA 21 (Insidioso) | patt | 1913-09-30 | 1943-11-08 | took 1943-09-10, air 1944-11-05
+TA 22 (Giuseppe Missori) | odero | 1915-12-20 | 1943-12-03 | took 1943-09, hit 1944-06-25, paid 1944-08-11, blown 1945-05-03, scrap 1949
+TA 35 (Giuseppe Dezza) | odero | 1915-10-26 | 1944-06-09 | took 1943-09, mine 1944-08-17
+
+= destroyer | ciclone | Torpedo boat, Italian Ciclone class | Torpedoboot, italienische Ciclone-Klasse | 87.8 x 9.9 |  | gca
+rig 25 knots | 25 Knoten
+arms 3x10.2cm s;2x3.7cm aa;10x2cm aa;4x45cm tt
+? Italian escort boats, taken at Portoferraio and elsewhere in September 1943. TA 23 struck a mine and was sunk by TA 29; TA 26 fell to American motor torpedo boats. The model shows this kind of ship in the size of the class. | Italienische Geleitboote, im September 1943 in Portoferraio und an anderen Orten erbeutet. TA 23 lief auf eine Mine und wurde von TA 29 versenkt; TA 26 fiel amerikanischen Schnellbooten zum Opfer. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+TA 23 (Impavido) | tirr | | 1943-10-17 | took 1943-09, mine 1944-04-25
+TA 25 (Ardito) | ansal | 1942-03-16 | 1944-01-16 | took 1943-09, sunk 1944-07-06
+TA 26 (Intrepido) | tirr | 1943-09-08 | 1943-12-18 | took 1943-09, mtb 1944-07-15
+
+= destroyer | ariete | Torpedo boat, Italian Ariete class | Torpedoboot, italienische Ariete-Klasse | 83.2 x 8.6 |  | gca
+rig 31.5 knots | 31,5 Knoten
+arms 2x10cm s;3x3.7cm aa;14x2cm aa;6x45cm tt
+? The most modern Italian torpedo boats. Germany finished thirteen for service in the Tyrrhenian, Adriatic and Aegean Seas. TA 24 and TA 29 fought the last battle of destroyers in the Mediterranean on 18 March 1945 against HMS Meteor and HMS Lookout. Light guns differed from boat to boat. The model shows this kind of ship in the size of the class. | Die modernsten italienischen Torpedoboote. Deutschland stellte dreizehn für den Dienst im Tyrrhenischen Meer, in der Adria und in der Ägäis fertig. TA 24 und TA 29 lieferten sich am 18. März 1945 das letzte Zerstörergefecht im Mittelmeer mit HMS Meteor und HMS Lookout. Die leichten Geschütze waren je Boot verschieden. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+TA 24 (Arturo) | ansal | 1943-03-27 | 1943-10-04 | took 1943-09, ships 1945-03-18
+TA 27 (Auriga) | ansal | 1943-04-15 | 1943-12-28 | took 1943-09, sunk 1944
+TA 28 (Rigel) | ansal | 1943-05-22 | 1944-01-23 | took 1943-09, air 1944-09-04
+TA 29 (Eridano) | ansal | 1943-06-12 | 1944-03-06 | took 1943-09, ships 1945-03-18
+TA 30 (Dragone) | ansal | 1943-08-14 | 1944 | took 1943-09, mtb 1944-06-15
+TA 36 (Stella Polare) | quar | 1943-07-11 | 1944-01-15 | took 1943-09, mine 1944-03-18
+TA 37 (Gladio) | crda | 1943-06-15 | 1944-01-08 | took 1943-09, ships 1944-10-07
+TA 38 | crda | 1943-07-01 | 1944-02-12 | took 1943-09, scut 1944-10-13
+TA 39 (Daga) | crda | 1943-07-15 | 1944-03-27 | took 1943-09, scut 1944-10-16
+TA 40 (Pugnale) | crda | 1943-08-01 | 1944-10-17 | took 1943-09, blown 1945-05-04
+TA 41 (Lancia) | crda | 1944-05-07 | 1944-09-07 | took 1943-09, air 1945-02-17, blown 1945-05-01
+TA 42 (Alabarda) | crda | 1944-05-07 | 1944-09-27 | took 1943-09, air 1945-03-21
+TA 45 (Spica) | quar | 1944-01-30 | 1944-09-08 | took 1943-09, sunk 1945-04-13
+TA 46 (Fionda) | quar | 1944-01-31 | | took 1943-09, never, air 1945-02-20
+TA 47 (Balestra) | quar | | | took 1943-09, never, hit 1945-02-20, yug 1949, scrap 1971
+
+= destroyer | ariete | Torpedo boat, Italian Spica class | Torpedoboot, italienische Spica-Klasse | 81.4 x 7.9 |  | gca
+rig 34 knots | 34 Knoten
+arms 2x10cm s;1x3.7cm aa;9x2cm aa;4x45cm tt
+? Scuttled at La Spezia in September 1943 and raised in 1944. She was still under repair when aircraft sank her. The model shows this kind of ship in the size of the class. | Im September 1943 in La Spezia selbst versenkt und 1944 gehoben. Sie lag noch in Reparatur, als Flugzeuge sie versenkten. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+TA 49 (Lira) | quar | 1937 | | raised 1944, never, air 1944-11-04
+
+= destroyer | dardo | Destroyer, Italian Dardo class | Zerstörer, italienische Dardo-Klasse | 96.2 x 9.8 |  | gca
+rig 38 knots | 38 Knoten
+arms 4x12cm 2t2;4x3.7cm aa;11x2cm aa;3x53.3cm tt
+? An Italian destroyer seized at Genoa. She hardly went to sea and was destroyed in the harbour at the end of the war. The model shows this kind of ship in the size of the class. | Ein italienischer Zerstörer, in Genua beschlagnahmt. Er fuhr kaum zur See und wurde bei Kriegsende im Hafen zerstört. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+TA 31 (Dardo) | odero | 1930-09-06 | 1944-06-17 | took 1943-09-09, lost 1945-04-24
+
+= destroyer | dubrovnik | Destroyer, Yugoslav Dubrovnik | Zerstörer, jugoslawische Dubrovnik | 113.2 x 10.7 |  | gca
+rig 37 knots | 37 Knoten
+arms 4x10.5cm s;28x2cm aa;3x53.3cm tt
+? Built in Glasgow for Yugoslavia, taken by Italy in 1941 as the Premuda and by Germany at Genoa in 1943. She escaped the battle of 18 March 1945 as the only one of three ships. The model shows this kind of ship in the size of the class. | In Glasgow für Jugoslawien gebaut, 1941 von Italien als Premuda und 1943 in Genua von Deutschland übernommen. Aus dem Gefecht vom 18. März 1945 entkam sie als einziges von drei Schiffen. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+TA 32 (Dubrovnik) | yar | 1931-10-11 | 1944-08-18 | took 1943-09-09, blown 1945-04-24
+
+= destroyer | beograd | Destroyer, Yugoslav Beograd class | Zerstörer, jugoslawische Beograd-Klasse | 98.0 x 9.4 |  | gca
+rig 38 knots | 38 Knoten
+arms 4x10.5cm s;4x4cm aa;24x2cm aa;6x55cm tt
+? A Yugoslav destroyer, taken by Italy at Kotor in April 1941 as the Sebenico and later by Germany. The model shows this kind of ship in the size of the class. | Ein jugoslawischer Zerstörer, im April 1941 in Kotor von Italien als Sebenico und später von Deutschland übernommen. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+TA 43 (Beograd) | loirz | 1937-12-23 | 1944-01-17 | scut 1945-05-01
+
+= destroyer | soldati | Destroyer, Italian Soldati class | Zerstörer, italienische Soldati-Klasse | 106.7 x 10.2 |  | gca
+rig 38.5 knots | 38,5 Knoten
+arms 3x10.5cm s;4x3.7cm aa;8x2cm aa;6x53.3cm tt
+? An unfinished Italian destroyer. Three bombs hit her before she was ready. The model shows this kind of ship in the size of the class. | Ein unfertiger italienischer Zerstörer. Drei Bomben trafen ihn, bevor er fertig war. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+TA 33 (Squadrista) | orl | 1942-09-12 | | took 1943-09, never, air 1944-09-04
+
+= destroyer | usodimare | Destroyer, Italian Navigatori class | Zerstörer, italienische Navigatori-Klasse | 110.4 x 11.2 |  | gca
+rig 28 knots | 28 Knoten
+arms 6x12cm 3t2;5x3.7cm aa;14x2cm aa;6x53.3cm tt
+? A large Italian destroyer seized at Fiume and sunk by bombs at Trieste. The model shows this kind of ship in the size of the class. | Ein großer italienischer Zerstörer, in Fiume beschlagnahmt und in Triest durch Bomben versenkt. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+TA 44 (Antonio Pigafetta) | quar | 1929-11-10 | 1944-10-14 | took 1943-09-10, air 1945-02-17
+
+= coast | yugo | Torpedo boat, former Austro-Hungarian 250-ton boat | Torpedoboot, früheres österreichisch-ungarisches 250-t-Boot | 58.8 x 5.8 |  | gca
+rig 28 knots | 28 Knoten
+arms 2x6.6cm s;4x45cm tt
+? Boats of the Austro-Hungarian navy that passed to Yugoslavia, Italy and Germany. The model shows this kind of ship in the size of the class. | Boote der österreichisch-ungarischen Marine, die an Jugoslawien, Italien und Deutschland übergingen. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+TA 34 (T 7) | gd | 1916-07-08 | 1944-06-17 | mtb 1944-06
+TA 48 (T 3) | stt | 1914-03-04 | 1943-10-16 | air 1945-02-20
+
+= coast | banana | Fast escort vessel | Schnelles Geleitschiff | 95.0 x 13.9 |  | gce
+rig 16.7 knots | 16,7 Knoten
+arms 2x10.5cm s;4x3.7cm aa;10x2cm aa
+? Four fast French fruit carriers taken on the stocks at Saint-Nazaire and armed as escorts. SG 3 and SG 4 had three 10.5 cm guns and sixteen of 2 cm. The model shows this kind of ship in the size of the class. | Vier schnelle französische Fruchtschiffe, in Saint-Nazaire im Bau erbeutet und als Geleitschiffe bewaffnet. SG 3 und SG 4 hatten drei 10,5-cm- und sechzehn 2-cm-Geschütze. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+SG 1 | penh | 1940-10-02 | 1942-08-09 | took 1940, scrap 1973
+SG 2 | penh | 1940-10-30 | 1942-09-07 | took 1940, air 1943-09-23
+SG 3 | loirz | 1940-11-28 | 1942-11-22 | took 1940, air 1944-08-06
+SG 4 | loirz | 1940 | 1943-09-02 | took 1940
+
+= coast | banana | Fast escort vessel, former French merchant ship | Schnelles Geleitschiff, früheres französisches Handelsschiff | 95.0 x 14.6 |  | gce
+rig 13 knots | 13 Knoten
+arms 3x10.5cm s;4x3.7cm aa;16x2cm aa
+? French fruit and passenger ships taken at Marseille after the occupation of southern France. SG 10 was torpedoed by the British submarine Sickle near Corsica, SG 11 by the Ultor off Port-Vendres. Lengths run from 91.5 to 102.5 m; the numbers are those of SG 11. The model shows this kind of ship in the size of the class. | Französische Frucht- und Passagierschiffe, nach der Besetzung Südfrankreichs in Marseille beschlagnahmt. SG 10 wurde bei Korsika vom britischen U-Boot Sickle torpediert, SG 11 vor Port-Vendres von der Ultor. Die Längen reichen von 91,5 bis 102,5 m; die Zahlen gelten für SG 11. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+SG 10 (Félix Henri) | fred | 1933 | 1943-05-01 | took 1942-12-14, sub 1943-08-28
+SG 11 (Alice Robert) | nak | 1934 | 1943-05-01 | took 1942-12-14, sub 1944-06-02
+SG 12 (Djebel Dira) | swan | 1930-02-13 | 1944-06-21 | took 1942-12-11, lost 1944-08-28, scrap 1947
+SG 13 (Cyrnos) | weser | 1929-03-21 | 1943-05-01 | took 1943-01-07, sunk 1944-08, raised, scrap 1966
+SG 19 (Kilissi) | prov | 1934-06-29 | | took 1942-11, air 1944-09-12
+SG 24 (Ampère) | ciot | 1930 | | took 1942-11, never, lost 1944-08-03
+
+= coast | aviso | Fast escort vessel, French Élan and Chamois classes | Schnelles Geleitschiff, französische Élan- und Chamois-Klasse | 78.3 x 8.7 |  | gce
+rig 20 knots | 20 Knoten
+arms 2x10.5cm s;3x3.7cm aa;10x2cm aa
+? French sloops and minesweepers seized in November 1942. SG 15 was torpedoed by the British submarine Universal; SG 21 was sunk by Allied warships at the landing near Saint-Tropez. The model shows this kind of ship in the size of the class. | Französische Avisos und Minensucher, im November 1942 beschlagnahmt. SG 15 wurde vom britischen U-Boot Universal torpediert; SG 21 versenkten alliierte Kriegsschiffe bei der Landung nahe Saint-Tropez. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+SG 14 | prov | 1942-07-10 | 1943-05-06 | took 1942-11, air 1943-08-24
+SG 15 | prov | 1942-09-02 | 1943-10-03 | took 1942-11, sub 1944-05-26
+SG 16 (La Curieuse) | lor | 1939-11-11 | 1944-05 | took 1942-11, scut 1944-08-22
+SG 17 (L’Impétueuse) | acf | 1939-08-17 | | took 1942-11, scut 1944-08-07
+SG 21 | prov | | 1944-03-28 | took 1942-11, ships 1944-08-15
+SG 22 | prov | | | took 1942-11, never, lost 1944-08-20
+
+= coast | gladiateur | Fast escort vessel, former French net layer | Schnelles Geleitschiff, früherer französischer Netzleger | 113.0 x 12.7 |  | gce
+rig 21 knots | 21 Knoten
+arms 4x10.5cm s;6x2cm aa
+? Scuttled with the French fleet at Toulon and raised by Germany in March 1943. She capsized after an air attack. The model shows this kind of ship in the size of the class. | Mit der französischen Flotte in Toulon selbst versenkt und im März 1943 von Deutschland gehoben. Sie kenterte nach einem Luftangriff. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+SG 18 (Gladiateur) | lor | 1933-04-10 | 1944-01 | raised 1943-03, air 1944-02-04
+
+= coast | pilo | Fast escort vessel, Italian Generali class | Schnelles Geleitschiff, italienische Generali-Klasse | 72.7 x 7.3 |  | gce
+rig 13.5 knots | 13,5 Knoten
+arms 3x10.2cm s;2x3.7cm aa;16x2cm aa;2x45cm tt
+? An Italian torpedo boat seized at Genoa, where she sank in January 1944. The model shows this kind of ship in the size of the class. | Ein italienisches Torpedoboot, in Genua beschlagnahmt, wo es im Januar 1944 sank. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+SG 20 (Generale Achille Papa) | odero | 1921-12-08 | 1943-10-17 | took 1943-09-09, sunk 1944-01
+
+= coast | yacht98 | Fast escort vessel, former research yacht | Schnelles Geleitschiff, frühere Forschungsyacht | 83.1 x 10.7 |  | gce
+rig 13 knots | 13 Knoten
+arms 1x8.8cm s;2x3.7cm aa;12x2cm aa
+? Built as the yacht with which Prince Albert I of Monaco explored the sea. Later British, then a training ship of the Italian air force, seized in September 1943. The model shows this kind of ship in the size of the class. | Als Yacht gebaut, mit der Fürst Albert I. von Monaco das Meer erforschte. Später britisch, dann Schulschiff der italienischen Luftwaffe, im September 1943 beschlagnahmt. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+SG 23 | laird | 1898 | 1944-07 | took 1943-09-08, sunk 1944-08-27, scrap 1946
+
+= coast | aviso | Fast escort vessel, French sloop of 1919 | Schnelles Geleitschiff, französischer Aviso von 1919 | 75.9 x 8.7 |  | gce
+rig 19 knots | 19 Knoten
+? Scuttled at Toulon on 27 November 1942 and raised a month later. The model shows this kind of ship in the size of the class. | Am 27. November 1942 in Toulon selbst versenkt und einen Monat später gehoben. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+SG 25 (Les Éparges) | bre | 1919-09 | 1943-05-05 | raised 1942-12, lost 1944-08-03
+
+= coast | kboat | Gunboat, Dutch design | Kanonenboot, niederländischer Entwurf | 78.0 x 10.2 |  | gcg
+rig 14.5 knots | 14,5 Knoten
+arms 4x12cm s;4x3.7cm aa;12x2cm aa
+? Three Dutch gunboats finished under German control. They could carry 200 mines. K 1 was bombed near Aarhus on 5 May 1945. The model shows this kind of ship in the size of the class. | Drei niederländische Kanonenboote, unter deutscher Leitung fertig gebaut. Sie konnten 200 Minen tragen. K 1 wurde am 5. Mai 1945 bei Aarhus durch Bomben versenkt. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+K 1 | smit | 1940-11-23 | 1941-10-02 | took 1940-05, air 1945-05-05
+K 2 | smit | 1941-06-28 | 1942-11-14 | took 1940-05, nl 1945, scrap 1947
+K 3 | smit | 1941-03-22 | 1942-01-24 | took 1940-05, nl 1945, scrap 1960
+
+= coast | lorelei | Gunboat, Belgian fishery protection ship | Kanonenboot, belgisches Fischereischutzschiff | 98.5 x 10.5 |  | gcg
+rig 30 knots | 30 Knoten
+arms 3x10.5cm s;3x3.7cm aa;10x2cm aa
+? Begun for Belgium as the Artevelde and finished under German control. First called Lorelei. The model shows this kind of ship in the size of the class. | Für Belgien als Artevelde begonnen und unter deutscher Leitung fertig gebaut. Zuerst Lorelei genannt. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+K 4 (Artevelde) | cock | 1940-08 | 1943 | took 1940, scrap 1954
+
+= coast | flower | Patrol ship, British Flower-class corvette | Wachschiff, britische Korvette der Flower-Klasse | 62.0 x 10.0 |  | gcg
+rig 16 knots | 16 Knoten
+arms 1x10.5cm s;2x3.7cm aa;10x2cm aa
+? Four corvettes of the British Flower class, under construction at Saint-Nazaire for France in 1940. Three were sunk in the British air raid on Le Havre. PA 2 was to be the Hallebarde. The model shows this kind of ship in the size of the class. | Vier Korvetten der britischen Flower-Klasse, die 1940 in Saint-Nazaire für Frankreich im Bau waren. Drei wurden beim britischen Luftangriff auf Le Havre versenkt. PA 2 sollte Hallebarde heißen. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+PA 1 | penh | 1940-10-16 | 1944-04-15 | took 1940-06, havre 1944-06-15
+PA 2 (Hallebarde) | penh | 1940-11-22 | 1943-11-10 | took 1940-06, havre 1944-06-15
+PA 3 | penh | 1940-11-29 | 1943 | took 1940-06, havre 1944-06-15
+PA 4 | penh | 1940-11-29 | | took 1940-06, never, sunk 1944-08
+
+= cruiser | gazelle99 | Light cruiser, former Gazelle class | Kleiner Kreuzer, frühere Gazelle-Klasse | 105.0 x 12.2 |  | gcc
+rig 22.1 knots | 22,1 Knoten
+? Launched for the Imperial German Navy in 1899, sold to Yugoslavia as the Dalmacija, captured by Italy as the Cattaro and by Germany at Pola. After less than two weeks under her first name she ran aground on the island of Silba, where British motor torpedo boats destroyed her. The model shows this kind of ship in the size of the class. | 1899 für die Kaiserliche Marine vom Stapel gelaufen, als Dalmacija an Jugoslawien verkauft, von Italien als Cattaro und in Pola von Deutschland erbeutet. Nach weniger als zwei Wochen unter ihrem ersten Namen strandete sie an der Insel Silba, wo britische Schnellboote sie zerstörten. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
+Niobe | weser | 1899-07-18 | 1943-12-06 | took 1943-09-11, beach 1943-12-19, mtb 1943-12-22
