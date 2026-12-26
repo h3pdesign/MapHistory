@@ -306,7 +306,10 @@ export function createAtlas(){
     // The timeline goes to a time that the city has in 3D.
     chronicle.limitStages(city.span)
     const year=ground.yearOf(plan,chronicle.years())
-    if(year===null||year<city.span[0]||year>city.span[1])chronicle.setYears(...city.span)
+    const outside=year===null||year<city.span[0]||year>city.span[1]
+    // Some cities have a usual year of their own in 3D.
+    if(city.usual!==plan.usual&&(outside||ground.yearOf({...plan,usual:city.usual},chronicle.years())===city.usual))chronicle.setYears(city.usual-25,city.usual)
+    else if(outside)chronicle.setYears(...city.span)
     const from=here===true?{lon,lat,scale:mapScale(),turned}:here||null
     solid=openCity({host,id,city,year:ground.yearOf(plan,chronicle.years())??plan.usual,from,
       setYear:year=>chronicle.setYears(Math.max(city.span[0],year-25)||1,year),turned:showTurn,ready:draw})
