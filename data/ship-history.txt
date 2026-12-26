@@ -1348,3 +1348,242 @@
 
 = kiyoshimo janac
 1944-12-26 | Sunk by American forces off Mindoro | Vor Mindoro von amerikanischen Kräften versenkt
+
+@ch https://archive.org/details/bim_eighteenth-century_an-history-of-marine-arc_charnock-john-author-o_1802_3 John Charnock, An History of Marine Architecture, vol. 3 (1802)
+@c3 https://archive.org/details/royalnavyhistory03clowuoft William Laird Clowes, The Royal Navy, vol. 3 (1898)
+@c4 https://archive.org/details/royalnavyhistory04clowuoft William Laird Clowes, The Royal Navy, vol. 4 (1899)
+@c5 https://archive.org/details/royalnavyhistory05clowuoft William Laird Clowes, The Royal Navy, vol. 5 (1900)
+@j1 https://archive.org/details/navalhistoryofgr01jameuoft William James, The Naval History of Great Britain, vol. 1
+@j2 https://archive.org/details/navalhistoryofgr02jameuoft William James, The Naval History of Great Britain, vol. 2
+@j3 https://archive.org/details/navalhistoryofgr03jameuoft William James, The Naval History of Great Britain, vol. 3
+@j4 https://archive.org/details/navalhistoryofgr04jameuoft William James, The Naval History of Great Britain, vol. 4
+@j5 https://archive.org/details/navalhistoryofgr05jameuoft William James, The Naval History of Great Britain, vol. 5
+
+# British ships under sail, 1757 to 1827
+= burford ch
+1757 | @built-at Chatham
+= chichester ch
+1753 | @built-at Portsmouth
+= dunkirk ch
+1754 | @built-at Woolwich
+= magnanime-1759 j1
+1748 | Taken from the French | Den Franzosen abgenommen
+= montagu-1759 ch
+1757 | @built-at Sheerness
+= namur-1759 ch
+1756 | @built-at Chatham
+= resolution-1759 ch
+1758 | @built-at Northam
+= revenge-1759 ch
+1742 | @built-at Deptford
+= royal-george-1759 ch
+1756 | @built-at Woolwich
+= swiftsure-1759 ch
+1750 | @built-at Deptford
+= ajax-1781 ch
+1767 | @built-at Portsmouth
+= centaur-1781 ch
+1759 | Taken from the French by Boscawen’s fleet | Den Franzosen durch Boscawens Flotte abgenommen
+= invincible-1781 ch
+1765 | @thames
+1801-03-16 | Wrecked on Hammond’s Knoll off Norfolk on the way to the Baltic fleet. About 400 people drown | Strandet auf dem Weg zur Ostseeflotte auf der Sandbank Hammond’s Knoll vor Norfolk. Etwa 400 Menschen ertrinken | c4
+= london ch
+1766 | @built-at Chatham
+= royal-oak-1781 ch
+1769 | @built-at Plymouth
+= shrewsbury ch
+1758 | @thames
+= bellerophon-1794 ch
+1786 | @built-at Rochester
+= brunswick ch
+1790 | @built-at Deptford
+= leviathan ch
+1790 | @built-at Chatham
+= marlborough-1794 c4
+1800-11-04 | Wrecked near Belle Île. The crew is saved | Strandet bei der Belle Île. Die Besatzung wird gerettet
+= queen-charlotte-1794 c4
+1800-03-17 | Burns by accident off Leghorn. Nearly all on board die | Verbrennt durch ein Unglück vor Livorno. Fast alle an Bord sterben
+= royal-george-1794 ch
+1788 | @built-at Chatham
+= royal-sovereign-1794 ch
+1787 | @built-at Plymouth
+= russell-1794 ch
+1764 | @thames
+= valiant-1794 ch
+1759 | @built-at Chatham
+= blenheim ch
+1761 | @built-at Chatham
+1807-02 | Founders in the Indian Ocean with Rear Admiral Troubridge and everyone on board | Geht mit Konteradmiral Troubridge und allen an Bord im Indischen Ozean unter | c5
+= bombay-castle-1795 c4
+1796-12-21 | Wrecked in the mouth of the Tagus | Strandet in der Mündung des Tejo
+= captain-1795 ch
+1787 | @thames
+1813-03-22 | Burns by accident at Plymouth, no longer in service | Verbrennt durch ein Unglück in Plymouth, nicht mehr im Dienst | c5
+= courageux-1795 ch
+1761 | Taken from the French by the Bellona | Den Franzosen durch die Bellona abgenommen
+1796-12-19 | Wrecked below the Moroccan side of the Strait of Gibraltar | Strandet an der marokkanischen Seite der Straße von Gibraltar | c4
+= fortitude ch
+1780 | @thames
+= inconstant-1795 c4
+1796-04-20 | Takes the French corvette Unité in the harbour of Bona | Nimmt die französische Korvette Unité im Hafen von Bona
+= lowestoft c4
+1795-06-24 | Takes the French frigate Minerve together with the Dido | Nimmt mit der Dido die französische Fregatte Minerve
+= nymphe c4
+1793-06-18 | Takes the French frigate Cléopâtre off Start Point | Nimmt die französische Fregatte Cléopâtre vor Start Point
+1797-03-09 | Takes the frigate Résistance and a corvette off Brest, together with the San Fiorenzo | Nimmt mit der San Fiorenzo vor Brest die Fregatte Résistance und eine Korvette
+1810-12-18 | Wrecked at the Firth of Forth in the same night as the Pallas | Strandet am Firth of Forth in derselben Nacht wie die Pallas | c5
+= pallas-1795 c4
+1798-04-04 | Wrecked on Mount Batten Point at Plymouth | Strandet am Mount Batten Point bei Plymouth
+= pallas-1809 c5
+1810-12-18 | Wrecked at the Firth of Forth in the same night as the Nymphe | Strandet am Firth of Forth in derselben Nacht wie die Nymphe
+= phaeton-1794 c4
+1793-11-27 | Takes the French corvette Blonde off Ushant together with the Latona | Nimmt mit der Latona vor Ushant die französische Korvette Blonde
+1796-03-10 | Takes the French corvette Bonne Citoyenne off Cape Finisterre | Nimmt die französische Korvette Bonne Citoyenne vor Kap Finisterre
+= latona c4
+1793-11-27 | Takes the French corvette Blonde off Ushant together with the Phaeton | Nimmt mit der Phaeton vor Ushant die französische Korvette Blonde
+= sans-pareil-1795 c4
+1794-06-01 | Taken from the French by Lord Howe’s fleet | Den Franzosen durch Lord Howes Flotte abgenommen
+= triumph-1795 ch
+1764 | @built-at Woolwich
+= st-george-1795 c5
+1811-12-24 | Wrecked on the coast of Jutland on the way home from the Baltic. Nearly all on board die | Strandet auf der Heimfahrt aus der Ostsee an der Küste Jütlands. Fast alle an Bord sterben
+= adamant ch
+1779 | Built on the Medway | Am Medway gebaut
+= beaulieu c4
+1796-03 | Takes the French storeship Marsouin in the West Indies | Nimmt in Westindien das französische Transportschiff Marsouin
+= bonne-citoyenne c4
+1796-03-10 | Taken from the French by the Phaeton off Cape Finisterre | Den Franzosen durch die Phaeton vor Kap Finisterre abgenommen
+= lancaster ch
+1797 | @thames
+= lively c4
+1795-03-13 | Takes the French corvette Tourterelle off Ushant | Nimmt vor Ushant die französische Korvette Tourterelle
+1798-04-12 | Wrecked near Rota off Cadiz | Strandet bei Rota vor Cádiz
+= minerve-1797 c4
+1795-06-24 | Taken from the French by the Lowestoffe and the Dido | Den Franzosen durch die Lowestoffe und die Dido abgenommen
+1803-07 | Runs aground near Cherbourg and is taken by the French | Läuft bei Cherbourg auf Grund und wird von den Franzosen genommen | c5
+= niger c4
+1796 | Her boats burn the French lugger Écureuil off Penmarch | Ihre Boote verbrennen vor Penmarch den französischen Logger Écureuil
+= venerable ch
+1784 | @built
+1804-11-24 | Wrecked off Roundham Head in Torbay | Strandet vor Roundham Head in der Torbay | c5
+= alexander ch
+1778 | @built-at Deptford
+1794-11-06 | Taken by a French squadron | Von einem französischen Geschwader genommen | c4
+1795-06-23 | Retaken by Lord Bridport’s fleet off Lorient | Durch Lord Bridports Flotte vor Lorient zurückgewonnen | c4
+= amelia c4
+1796-06-13 | Taken from the French as the Proserpine by the Dryad off Cape Clear and renamed | Als Proserpine vor Cape Clear durch die Dryad den Franzosen abgenommen und umbenannt
+= anson c4
+1797-12-30 | Retakes the corvette Daphne in the Bay of Biscay | Gewinnt in der Biskaya die Korvette Daphne zurück
+1798-10-18 | Takes the French frigate Loire together with the Kangaroo | Nimmt mit der Kangaroo die französische Fregatte Loire
+1807-12-29 | Wrecked off Mount’s Bay in Cornwall. Captain Lydiard dies | Strandet vor der Mount’s Bay in Cornwall. Kapitän Lydiard stirbt | c5
+= canada-1798 ch
+1765 | @built-at Woolwich
+= ethalion c4
+1799-10-17 | Takes the Spanish frigate Thetis with a load of silver | Nimmt die spanische Fregatte Thetis mit einer Ladung Silber
+1799-12-25 | Wrecked off Penmarch in Brittany. The crew is saved | Strandet vor Penmarch in der Bretagne. Die Besatzung wird gerettet
+= foudroyant-1798 c4
+1800-03-30 | Takes the Guillaume Tell off Malta together with the Lion and the Penelope | Nimmt vor Malta mit der Lion und der Penelope die Guillaume Tell
+= leander c4
+1798-08-18 | Taken by the French 74-gun ship Généreux | Von dem französischen 74-Kanonen-Schiff Généreux genommen
+1799-03-03 | Retaken at Corfu by Russians and Turks and given back to Britain | Auf Korfu von Russen und Türken zurückgewonnen und an Großbritannien zurückgegeben
+= magnanime-1798 c4
+1798-08-24 | Takes the French frigate Décade off Cape Finisterre together with the Naiad | Nimmt mit der Naiad vor Kap Finisterre die französische Fregatte Décade
+= melampus c4
+1796-11-13 | Takes the French corvette Etna | Nimmt die französische Korvette Etna
+1798-10-13 | Takes the French frigate Résolue off Ireland | Nimmt vor Irland die französische Fregatte Résolue
+= minotaur-1798 ch
+1793 | @built-at Woolwich
+1810-12-22 | Wrecked on the Haak Sand off Texel. About 360 of the crew die | Strandet auf der Haaks-Bank vor Texel. Etwa 360 Mann sterben | c5
+= swiftsure-1798 ch
+1787 | @thames
+1801-06-24 | Taken by Admiral Ganteaume’s squadron off the coast of Africa | Von Admiral Ganteaumes Geschwader vor der Küste Afrikas genommen | c4
+1805-10-21 | Fights on the French side at Trafalgar and is retaken there | Kämpft bei Trafalgar auf französischer Seite und wird dort zurückgewonnen | j3
+= vanguard-1798 ch
+1787 | @built-at Deptford
+= lion-1800 c4
+1798-07-15 | Fights four Spanish frigates off Cartagena and takes the Santa Dorotea | Kämpft vor Cartagena gegen vier spanische Fregatten und nimmt die Santa Dorotea | j2
+1800-03-30 | Takes the Guillaume Tell off Malta together with the Foudroyant and the Penelope | Nimmt vor Malta mit der Foudroyant und der Penelope die Guillaume Tell
+= minorca c4
+1799-06-18 | Taken from the French as the Alerte and renamed | Als Alerte den Franzosen abgenommen und umbenannt
+= northumberland-1800 c4
+1800-08-24 | Takes the frigate Diane off Malta together with the Généreux and the Success | Nimmt mit der Généreux und der Success vor Malta die Fregatte Diane
+1812-05-22 | Destroys the French frigates Arienne and Andromaque off Lorient | Zerstört vor Lorient die französischen Fregatten Arienne und Andromaque | j5
+= penelope c4
+1800-03-30 | Follows the Guillaume Tell through the night off Malta until the ships of the line come up and take her | Verfolgt vor Malta die Guillaume Tell durch die Nacht, bis die Linienschiffe aufschließen und sie nehmen
+1815-05-01 | Wrecked on the coast of Canada while a troopship | Strandet als Truppentransporter an der Küste Kanadas | c5
+= success c4
+1801-02-13 | Taken by Admiral Ganteaume’s squadron in the Mediterranean | Von Admiral Ganteaumes Geschwader im Mittelmeer genommen
+1801-09-02 | Retaken off Vado in Italy | Vor Vado in Italien zurückgewonnen
+= alcmene c4
+1799-10-17 | Takes the Spanish frigate Santa Brígida together with the Naiad and the Triton | Nimmt mit der Naiad und der Triton die spanische Fregatte Santa Brígida
+1809-04-29 | Wrecked off Nantes | Strandet vor Nantes | c5
+= arrow c4
+1805-02-04 | Taken by the French frigates Hortense and Incorruptible in the Mediterranean while guarding a convoy | Beim Schutz eines Geleitzugs im Mittelmeer von den französischen Fregatten Hortense und Incorruptible genommen | c5
+= bellona-1801 ch
+1760 | @built-at Chatham
+1761 | Takes the French ship Courageux | Nimmt das französische Schiff Courageux
+= desiree c4
+1800-07-08 | Taken from the French in the roads of Dunkirk by the sloop Dart | Den Franzosen auf der Reede von Dünkirchen durch die Sloop Dart abgenommen
+= elephant-1801 ch
+1786 | @built-at Bursledon
+= explosion c5
+1807-09-10 | Wrecked near Heligoland | Strandet bei Helgoland
+= pompee c4
+1793-08-29 | Taken over from the French at Toulon by Lord Hood | In Toulon von Lord Hood den Franzosen abgenommen
+= spencer ch
+1800 | Built at Buckler’s Hard | In Buckler’s Hard gebaut
+= thames c4
+1793-10-24 | Taken by French frigates on the way to Gibraltar | Auf dem Weg nach Gibraltar von französischen Fregatten genommen
+1796-06-08 | Retaken by the Santa Margarita off Ireland | Vor Irland durch die Santa Margarita zurückgewonnen
+= warrior-1801 ch
+1781 | @built-at Portsmouth
+= ajax-1805 j4
+1807-02-14 | Burns by accident in the Mediterranean | Verbrennt durch ein Unglück im Mittelmeer | c5
+= belleisle c4
+1795-06-23 | Taken from the French as the Formidable by Lord Bridport’s fleet off Groix and renamed | Als Formidable durch Lord Bridports Flotte vor Groix den Franzosen abgenommen und umbenannt
+= courageux-1805 ch
+1800 | @built-at Deptford
+= egyptienne c4
+1801-09 | Taken over from the French when Alexandria surrendered | Bei der Übergabe von Alexandria den Franzosen abgenommen
+= hero-1805 c5
+1811-12-24 | Wrecked on the Haak Sand off Texel. The crew is lost | Strandet auf der Haaks-Bank vor Texel. Die Besatzung kommt um
+= malta c4
+1800-03-30 | Taken from the French as the Guillaume Tell off Malta and renamed | Als Guillaume Tell vor Malta den Franzosen abgenommen und umbenannt
+= naiad c4
+1798-08-24 | Takes the French frigate Décade off Cape Finisterre together with the Magnanime | Nimmt mit der Magnanime vor Kap Finisterre die französische Fregatte Décade
+1799-10-17 | Takes the Spanish frigate Santa Brígida together with the Alcmene and the Triton | Nimmt mit der Alcmene und der Triton die spanische Fregatte Santa Brígida
+= phoebe c4
+1797-12-22 | Takes the French frigate Néréide off the Isles of Scilly | Nimmt vor den Scilly-Inseln die französische Fregatte Néréide
+1801-02-19 | Takes the French frigate Africaine in the Mediterranean | Nimmt im Mittelmeer die französische Fregatte Africaine
+= revolutionnaire c4
+1794-10-21 | Taken from the French by Pellew’s squadron off Brest | Den Franzosen durch Pellews Geschwader vor Brest abgenommen
+= santa-margarita c4
+1779-11-11 | Taken from the Spaniards by the Tartar off Cape Finisterre | Den Spaniern durch die Tartar vor Kap Finisterre abgenommen
+1796-06-08 | Retakes the Thames off Ireland | Gewinnt vor Irland die Thames zurück
+= sirius c4
+1810-08-25 | Lies aground at Grand Port on Mauritius and is destroyed by her own crew | Liegt bei Grand Port auf Mauritius fest und wird von der eigenen Mannschaft zerstört | c5
+= spartiate-1805 c4
+1798-08-01 | Taken from the French at the Battle of the Nile | In der Seeschlacht bei Abukir den Franzosen abgenommen
+= tonnant-1805 c4
+1798-08-02 | Taken from the French at the Battle of the Nile | In der Seeschlacht bei Abukir den Franzosen abgenommen
+= magicienne c5
+1810-08-24 | Lies aground at Grand Port on Mauritius and is burnt by her own crew | Liegt bei Grand Port auf Mauritius fest und wird von der eigenen Mannschaft verbrannt
+= nereide-1810 c4
+1797-12-22 | Taken from the French by the Phoebe off the Isles of Scilly | Den Franzosen durch die Phoebe vor den Scilly-Inseln abgenommen
+1810-08-23 | Taken by the French at Grand Port on Mauritius | Bei Grand Port auf Mauritius von den Franzosen genommen | c5
+= implacable c5
+1805-11-04 | Taken from the French as the Duguay-Trouin and renamed | Als Duguay-Trouin den Franzosen abgenommen und umbenannt
+1900 | Still afloat at Devonport as part of a training school for boys | Liegt noch als Teil einer Schule für Schiffsjungen in Devonport
+= imperieuse c5
+1804-10-05 | Taken from the Spaniards as the Medea off Cape Santa María and renamed | Als Medea vor dem Kap Santa María den Spaniern abgenommen und umbenannt
+= foxhound c5
+1809-08-31 | Founders in the Atlantic with the whole crew | Geht im Atlantik mit der ganzen Besatzung unter
+= guerriere-1812 j4
+1806-07-19 | Taken from the French by the Blanche off the Faroe Islands | Den Franzosen durch die Blanche vor den Färöern abgenommen
+= java j5
+1811 | Taken from the French as the Renommée off Madagascar and renamed | Als Renommée vor Madagaskar den Franzosen abgenommen und umbenannt
+1812-08-17 | Put into service at Portsmouth to take the new governor to Bombay | In Portsmouth in Dienst gestellt, um den neuen Gouverneur nach Bombay zu bringen
+= southampton-1797 c4
+1796-06-09 | Takes the French corvette Utile from under the guns of Hyères | Holt die französische Korvette Utile unter den Kanonen von Hyères heraus
+1796-12-02 | Takes the Spanish brig Corso off Monaco | Nimmt vor Monaco die spanische Brigg Corso
+1812-11-27 | Wrecked off Conception Island in the Bahamas | Strandet vor Conception Island in den Bahamas | c5

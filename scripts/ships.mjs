@@ -181,7 +181,7 @@ if(lostFacts.length)console.warn('Facts without a ship:',lostFacts.join(' '))
 for(const [id,d] of Object.entries(details))if(d.link){const [kind,to]=d.link.split(/:/);if(kind==='vessel')d.link=to;if(!used.has(d.link))fail(`${id}: no ship ${d.link}`)}
 // Dated history, see the first lines of data/ship-history.txt
 const common={built:['Built','Gebaut'],laid:['Laid down','Kiellegung'],launch:['Launched','Stapellauf'],commission:['Commissioned','In Dienst gestellt'],paid:['Taken out of service','Außer Dienst gestellt'],reserve:['Placed in reserve','In die Reserve versetzt'],sold:['Sold','Verkauft'],struck:['Struck from the list','Aus der Liste gestrichen'],scrap:['Broken up','Abgebrochen'],
-  thames:['Launched on the Thames','Stapellauf an der Themse'],'laid-at':['Laid down at','Kiellegung in'],'launch-at':['Launched at','Stapellauf in'],stars:['Battle stars for the Second World War:','Kampfsterne für den Zweiten Weltkrieg:']}
+  thames:['Launched on the Thames','Stapellauf an der Themse'],'built-at':['Built at','Gebaut in'],'laid-at':['Laid down at','Kiellegung in'],'launch-at':['Launched at','Stapellauf in'],stars:['Battle stars for the Second World War:','Kampfsterne für den Zweiten Weltkrieg:']}
 const cited=[],history={}
 let ship
 for(const line of lines('data/ship-history.txt')){
