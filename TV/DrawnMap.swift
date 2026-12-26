@@ -49,6 +49,11 @@ enum AtlasData {
     static var hunts:[Hunt] {file.voyages}
     static let areas=groups.flatMap(\.areas)
     static func area(_ id:String)->Area? {areas.first { $0.id==id }}
+    /// The theme that tells most closely of an event, as closestTheme() of src/related.js: of those it belongs to, the one with the shortest time.
+    static func theme(of event:Event)->String {
+        areas.compactMap { a in (a.span ?? a.years).map { (a.id,$0) } }.filter { event.groups.contains($0.0) && event.year>=$0.1[0] && event.year<=$0.1[1] }
+            .min { $0.1[1]-$0.1[0]<$1.1[1]-$1.1[0] }?.0 ?? "A"
+    }
     static let charts=file.maps.map { group in (name:group.name,charts:group.maps.map { Chart(id:$0.id,credit:$0.credit,name:$0.label,vector:true) }) }
     /// Closest zoom at a place. The boxes hold west, south, east and north.
     static func closest(_ lon:Double,_ lat:Double)->Double {

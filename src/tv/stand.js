@@ -62,14 +62,14 @@ function aircraft(made){
   sheets.forEach((s,i)=>c.drawImage(s,0,tops[i]))
   made.group.traverse(part=>{
     if(!part.isMesh)return
-    const {geometry:g,material:m,matrixWorld:{elements:e}}=part,p=g.attributes.position,n=g.attributes.normal,t=g.attributes.uv,at=sheets.indexOf(m.map?.image),first=rows.length/12
+    const {geometry:g,material:m,matrixWorld:{elements:e}}=part,p=g.attributes.position,n=g.attributes.normal,t=g.attributes.uv,own=m.vertexColors&&g.attributes.color,at=sheets.indexOf(m.map?.image),first=rows.length/12
     // Glass and bare metal shine as the metal of a ship does.
     const pattern=at<0&&m.map,kind=pattern?skin(m):at>=0?m.transparent?LETTERS:SIDE:m.metalness>.5||m.transparent?METAL:PAINT,{r,g:green,b}=m.color,grow=Math.hypot(e[0],e[1],e[2])||1
     for(let i=0;i<p.count;i++){
       const [x,y,z,u,v,w]=[p.getX(i),p.getY(i),p.getZ(i),n.getX(i),n.getY(i),n.getZ(i)],place=[0,1,2].map(k=>e[k]*x+e[4+k]*y+e[8+k]*z+e[12+k])
       place.forEach((q,k)=>{box[k]=Math.min(box[k],q);box[3+k]=Math.max(box[3+k],q)})
       const over=pattern?[t.getX(i),t.getY(i)]:at<0?[0,0]:[t.getX(i)*sheets[at].width/paint.width,1-(tops[at]+(1-t.getY(i))*sheets[at].height)/paint.height]
-      rows.push(...place,...[0,1,2].map(k=>(e[k]*u+e[4+k]*v+e[8+k]*w)/grow),...over,...at<0?[r,green,b]:[.3,.3,.3],kind)
+      rows.push(...place,...[0,1,2].map(k=>(e[k]*u+e[4+k]*v+e[8+k]*w)/grow),...over,...at>=0?[.3,.3,.3]:own?[r*own.getX(i),green*own.getY(i),b*own.getZ(i)]:[r,green,b],kind)
     }
     if(g.index)for(let i=0;i<g.index.count;i++)index.push(first+g.index.getX(i))
     else for(let i=0;i<p.count;i++)index.push(first+i)
@@ -124,7 +124,7 @@ function ground({land,title,sub}){
   const made=buildLand(land),{min,max}=made.box,size=Math.max(made.span,made.length,max.y),x0=(made.foot.min.x+made.foot.max.x)/2,z0=(made.foot.min.z+made.foot.max.z)/2,y0=min.y
   const soil=size*.018,long=made.foot.max.x-made.foot.min.x+size*.12,deep=made.foot.max.z-made.foot.min.z+size*.12,high=size*.055
   // Its camouflage repeats. Each paint lies on the picture as often as the model needs it, and the earth below them all.
-  const W=1536,bands=new Map(),rows=[],index=[]
+  const W=1536,bands=new Map()
   sheets(made.group.children)
   for(const {material:{map,bumpMap},geometry} of made.group.children)if(map&&!bumpMap){
     const uv=geometry.attributes.uv,b=bands.get(map.image)||[Infinity,Infinity,-Infinity,-Infinity]
@@ -141,25 +141,35 @@ function ground({land,title,sub}){
   const c=paint.getContext('2d')
   for(const [image,b] of bands)for(let i=0;i<b.across;i++)for(let j=0;j<b.up;j++)c.drawImage(image,i*b.side,b.top+j*b.side,b.side,b.side)
   earth(c,0,Math.ceil(tall),W,floor)
-  const {elements:e}=made.group.matrixWorld,grow=Math.hypot(e[0],e[1],e[2])
+  const {elements:e}=made.group.matrixWorld,grow=Math.hypot(e[0],e[1],e[2]),all=made.group.children.map(m=>m.geometry)
+  // The four sides and the top of the slab come last.
+  const rows=new Float32Array((all.reduce((sum,g)=>sum+g.attributes.position.count,0)+20)*12),index=new Uint32Array(all.reduce((sum,g)=>sum+(g.index||g.attributes.position).count,0)+30)
+  let at=0,to=0
   for(const {material:m,geometry:g} of made.group.children){
-    const p=g.attributes.position,n=g.attributes.normal,t=g.attributes.uv,fine=m.bumpMap&&m.map.repeat.x,b=!fine&&m.map&&bands.get(m.map.image),first=rows.length/12,kind=fine?FINE+reliefs.indexOf(m.bumpScale):b?SIDE:m.metalness>.7?METAL:PAINT,{r,g:green,b:blue}=m.color
-    for(let i=0;i<p.count;i++){
-      const over=b?[(t.getX(i)-b.left)*b.side/W,1-(b.top+(b.up-(t.getY(i)-b.low))*b.side)/paint.height]:fine?[t.getX(i)*fine,t.getY(i)*fine]:[0,0]
-      rows.push(p.getX(i)*grow-x0,p.getY(i)*grow-y0,p.getZ(i)*grow-z0,n.getX(i),n.getY(i),n.getZ(i),...over,...b?[.12,.12,.1]:[r,green,blue],kind)
+    const p=g.attributes.position.array,n=g.attributes.normal.array,t=g.attributes.uv.array,count=p.length/3,fine=m.bumpMap&&m.map.repeat.x,b=!fine&&m.map&&bands.get(m.map.image),first=at/12,kind=fine?FINE+reliefs.indexOf(m.bumpScale):b?SIDE:m.metalness>.7?METAL:PAINT,{r,g:green,b:blue}=m.color
+    for(let i=0;i<count;i++){
+      let u=0,v=0
+      if(b){u=(t[i*2]-b.left)*b.side/W;v=1-(b.top+(b.up-(t[i*2+1]-b.low))*b.side)/paint.height}
+      else if(fine){u=t[i*2]*fine;v=t[i*2+1]*fine}
+      const j=i*3
+      rows[at++]=p[j]*grow-x0;rows[at++]=p[j+1]*grow-y0;rows[at++]=p[j+2]*grow-z0
+      rows[at++]=n[j];rows[at++]=n[j+1];rows[at++]=n[j+2]
+      rows[at++]=u;rows[at++]=v
+      rows[at++]=b?.12:r;rows[at++]=b?.12:green;rows[at++]=b?.1:blue
+      rows[at++]=kind
     }
-    if(g.index)for(let i=0;i<g.index.count;i++)index.push(first+g.index.getX(i))
-    else for(let i=0;i<p.count;i++)index.push(first+i)
+    if(g.index)for(const i of g.index.array)index[to++]=first+i
+    else for(let i=0;i<count;i++)index[to++]=first+i
   }
   // The slab of earth: its top and four sides.
   const a=long*.4825,b=(deep*.965-size*.012)/2,v=y=>1-(Math.ceil(tall)+4+y*(floor-8))/paint.height
   for(const [corners,normal,cut] of [[[[-a,0,b],[a,0,b],[a,0,-b],[-a,0,-b]],[0,1,0],1],[[[-a,-soil,b],[a,-soil,b],[a,0,b],[-a,0,b]],[0,0,1],.05],[[[a,-soil,-b],[-a,-soil,-b],[-a,0,-b],[a,0,-b]],[0,0,-1],.05],
     [[[a,-soil,b],[a,-soil,-b],[a,0,-b],[a,0,b]],[1,0,0],.05],[[[-a,-soil,-b],[-a,-soil,b],[-a,0,b],[-a,0,-b]],[-1,0,0],.05]]){
-    const first=rows.length/12
-    corners.forEach((q,i)=>rows.push(...q,...normal,i===1||i===2?1:0,v(i<2?cut:0),.3,.25,.17,SIDE))
-    index.push(first,first+1,first+2,first,first+2,first+3)
+    const first=at/12
+    corners.forEach((q,i)=>{rows.set([...q,...normal,i===1||i===2?1:0,v(i<2?cut:0),.3,.25,.17,SIDE],at);at+=12})
+    index.set([first,first+1,first+2,first,first+2,first+3],to);to+=6
   }
-  native.mesh('ship',Float32Array.from(rows),Uint32Array.from(index))
+  native.mesh('ship',rows,index)
   flush()
   native.paint('side',c.canvas.id)
   const kit=modelKit()

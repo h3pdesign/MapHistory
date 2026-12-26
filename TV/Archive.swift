@@ -69,8 +69,8 @@ struct Leg: Sendable {
 }
 
 struct Expedition: Identifiable, Sendable {
-    let id,dates,people,source,kind,terms: String
-    let title: [String]
+    let id,dates,source,kind,terms: String
+    let title,people: [String]
     let year: Int
     let areas: [Int]
     let count: Int
@@ -92,6 +92,8 @@ struct Expedition: Identifiable, Sendable {
     }
     /// The words by which it is found, among them the places it calls at.
     var words:Set<String> {Set(terms.split { !$0.isLetter }.map(String.init))}
+    /// What a search looks through: the terms of the website, and the German names of the travellers.
+    var sought:String {people.count>1 && people[1] != people[0] ? terms+" "+Archive.normalize(people[1]):terms}
     /// The numbers in its dates, such as 1768 and 1771.
     var years: [Int] {dates.matches(of:/\d+/).compactMap { Int($0.output) }}
 }
@@ -151,7 +153,7 @@ enum Archive {
     }
 
     private struct Extras:Decodable {
-        struct Row:Decodable {let id:String;let areas:[Int];let year:Int;let kind:String;let count:Int;let terms:String;let ships:[Expedition.Berth]}
+        struct Row:Decodable {let id:String;let areas:[Int];let year:Int;let kind:String;let count:Int;let terms:String;let people:[String];let ships:[Expedition.Berth]}
         struct Life:Decodable {let x,y:Double;let date,source:String;let name,note:[String]}
         let areas:[[String]],rows:[Row],life:[Life]
         let flying:[String]
@@ -179,8 +181,8 @@ enum Archive {
         }
         try query("expeditions","SELECT id,dates,people,source,title_en,title_de,start_year,mode FROM expeditions ORDER BY start_year,rowid") { s in
             let id=text(s,0),row=rows[id]
-            items.append(Expedition(id:id,dates:text(s,1),people:text(s,2),source:text(s,3),kind:row?.kind ?? text(s,7),terms:row?.terms ?? "",
-                title:[text(s,4),text(s,5)],year:Int(sqlite3_column_int(s,6)),areas:row?.areas ?? [],count:row?.count ?? 0,about:about[id],ships:row?.ships ?? []))
+            items.append(Expedition(id:id,dates:text(s,1),source:text(s,3),kind:row?.kind ?? text(s,7),terms:row?.terms ?? "",
+                title:[text(s,4),text(s,5)],people:row?.people ?? [text(s,2)],year:Int(sqlite3_column_int(s,6)),areas:row?.areas ?? [],count:row?.count ?? 0,about:about[id],ships:row?.ships ?? []))
         }
         return items
     }

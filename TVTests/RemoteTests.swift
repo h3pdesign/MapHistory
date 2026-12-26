@@ -237,6 +237,15 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(app.buttons["Shown"].waitForExistence(timeout:10))
     }
 
+    /// The travellers have German names in German, in the list and in the panel of the journey.
+    func testGermanTravellers() {
+        let app=launch("expeditions/0",["-languageDE","YES"])
+        let row=app.buttons.matching(NSPredicate(format:"label CONTAINS 'Eudoxos von Kyzikos'")).firstMatch
+        focus(row,.down,in:app)
+        snapshot("German travellers")
+        XCTAssertFalse(app.buttons.matching(NSPredicate(format:"label CONTAINS 'Eudoxus of Cyzicus'")).firstMatch.exists)
+    }
+
     /// Each journey has the music of its time and its places, also when it only stands on the map.
     func testJourneyMusic() {
         func one(of names:[String],in app:XCUIApplication)->XCUIElement {app.staticTexts.matching(NSPredicate(format:"label IN %@",names)).firstMatch}
@@ -1432,6 +1441,8 @@ final class RemoteTests: XCTestCase {
         remote.press(.select)
         XCTAssertTrue(app.buttons["Full screen"].waitForExistence(timeout:25))
         sleep(6)
+        // On the map of its own theme, not on the one of all times.
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH '1937'")).firstMatch.exists)
         snapshot("An event of the ship on the map")
         remote.press(.menu)
         XCTAssertTrue(event.waitForExistence(timeout:15))

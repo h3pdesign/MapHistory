@@ -98,11 +98,14 @@ final class AtlasModel {
         #if DEBUG
         eventQuery=UserDefaults.standard.string(forKey:"find") ?? eventQuery
         #endif
+        let event=events.first { $0.id==first }
+        // An event opens on the map of its own theme, if the link names no other.
+        if let event,area=="A",look==nil {area=event.groups==ArtData.mark ? ArtData.mark:AtlasData.theme(of:event)}
         filterEvents()
         filterExpeditions()
         tune()
         if discovery {if journeys=="cook" {showCook()} else {show(journeys==nil ? expeditions.randomElement().map { [$0] } ?? []:found)}} else {home(jump:true)}
-        if let event=events.first(where:{ $0.id==first }) {visit(event)}
+        if let event {visit(event)}
         if let journey=expeditions.first(where:{ $0.id==trip }) {play([journey])}
         Task.detached(priority:.utility) {_=ArtData.shared;_=InventorData.shared}
         if let at=look?.at {camera.jump(lon:at[0],lat:at[1],zoom:40)}
@@ -397,7 +400,7 @@ final class AtlasModel {
     }
     private func filterExpeditions() {
         let p=Self.periods[period]
-        found=expeditions.filter { $0.year>=p.from && $0.year<p.to && (tripArea<0 || $0.areas.contains(tripArea)) && (tripKind.isEmpty || $0.kind==tripKind) && Archive.matches($0.terms,tripQuery) }
+        found=expeditions.filter { $0.year>=p.from && $0.year<p.to && (tripArea<0 || $0.areas.contains(tripArea)) && (tripKind.isEmpty || $0.kind==tripKind) && Archive.matches($0.sought,tripQuery) }
     }
     func show(_ list:[Expedition]) {
         endTour()

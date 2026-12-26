@@ -41,6 +41,7 @@ import {ateliers} from '../src/ateliers/index.js'
 import {groups as families} from '../src/ordersMap.js'
 import {orderColours} from '../src/orderColours.js'
 import {habit} from '../src/habits.js'
+import {travellers} from '../src/travellers.js'
 
 const run=promisify(execFile)
 const out=process.argv[2]
@@ -144,7 +145,7 @@ const vesselsOf=({id,year,count})=>['sea','river','air','polar','port'].flatMap(
 await save('expeditions',{
   flying:Object.keys(vessels).filter(name=>keel(name)[1]===.5),keel:KEEL[1],shape:SHIP,
   areas:areas.map(a=>a.slice(0,2)),
-  rows:index.map(({id,areas,year,kind,count,terms})=>({id,areas,year,kind,count,terms,ships:vesselsOf({id,year,count})})),
+  rows:index.map(({id,areas,year,kind,count,terms,people})=>({id,areas,year,kind,count,terms,people:[people,travellers({id,people},'de')],ships:vesselsOf({id,year,count})})),
   life:life.map(({geometry:{coordinates:[x,y]},properties:p})=>({x,y,date:p.date,source:p.source||'',name:pair(p.name),note:[english[p.id]?.description||p.description,p.description]}))
 })
 

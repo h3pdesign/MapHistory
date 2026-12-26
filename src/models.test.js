@@ -5,6 +5,8 @@ import {isPlane} from './aircraft.js'
 import {modelList} from './modelList.js'
 import {craft,navalPlanes,rockets} from './modelsData.js'
 import {models} from './moon/craft.js'
+import {drawings,navalFacts} from './navalPlaneData.js'
+import {navalPlaneForms} from './navalPlaneForms.js'
 import {sectionOf} from './links.js'
 import {landModels} from './land/register.js'
 
@@ -30,4 +32,16 @@ test('the overview knows every rocket, spacecraft and aircraft that is modelled'
   const planes=[...readFileSync(new URL('./aircraft.js',import.meta.url),'utf8').matchAll(/^  (\w+):\{L:[\d.]+,look/gm)].map(m=>m[1])
   assert.deepEqual(navalPlanes.map(([id])=>id).sort(),planes.sort())
   assert.ok(planes.every(isPlane))
+})
+test('every fine model of a naval aircraft has its drawing and keeps the measures of its type',()=>{
+  for(const [id,form] of Object.entries(navalPlaneForms)){
+    const f=navalFacts[id],list=[...form.body,...form.wing,...form.tail,...form.fins.flatMap(q=>q.s)]
+    assert.ok(id in drawings,id)
+    assert.ok(list.flat().every(Number.isFinite),id)
+    assert.ok(form.body.every((r,i,a)=>!i||r[0]>a[i-1][0])&&form.wing.every((r,i,a)=>!i||r[0]>a[i-1][0]),id)
+    assert.ok(Math.abs(form.wing.at(-1)[0]*2-form.span)<.12,id)
+    if(f.span)assert.ok(Math.abs(f.span-form.span)<.15,id)
+    if(f.length)assert.ok(Math.abs(f.length-form.L)<.45,id)
+  }
+  assert.deepEqual(Object.keys(drawings).sort(),Object.keys(navalPlaneForms).sort())
 })
