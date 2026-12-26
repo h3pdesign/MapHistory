@@ -1,0 +1,31 @@
+# What the pictures of the historians really show: key|English|German|left top right bottom of the part shown, optional, in parts of the picture.
+# No portrait made from life is certain, apart from Caesar's and Ptolemy's.
+herodotus|Roman bust of the 2nd century with his name, from Egypt|Römische Büste des 2. Jahrhunderts mit seinem Namen, aus Ägypten
+thucydides|Cast of a Roman bust that goes back to a Greek portrait|Abguss einer römischen Büste nach einem griechischen Bildnis
+xenophon|Roman bust with his name, about 120, Alexandria|Römische Büste mit seinem Namen, um 120, Alexandria
+philistus|Invented portrait of 1819|Erfundenes Bildnis von 1819
+ptolemy|Marble head of his time or soon after, Louvre|Marmorkopf aus seiner Zeit oder kurz danach, Louvre
+timaeus|Invented portrait of the early 19th century|Erfundenes Bildnis des frühen 19. Jahrhunderts
+polybius|Model for a statue in Vienna by Alois Düll, 19th century|Modell für eine Wiener Statue von Alois Düll, 19. Jahrhundert|.4 .2 .98 .72
+posidonius|Bust of the time of Augustus after a portrait from his lifetime, Naples|Büste der Zeit des Augustus nach einem Bildnis aus seiner Lebenszeit, Neapel
+cato|Engraving after a gem, later invention|Stich nach einer Gemme, spätere Erfindung|.1 .1 .92 .76
+caesar|Ancient marble head, taken to be Caesar|Antiker Marmorkopf, der als Caesar gilt
+sallust|Engraving of about 1800, invented|Stich um 1800, erfunden|.05 .15 .95 .75
+nepos|Later engraving, invented|Späterer Stich, erfunden|.06 .04 .94 .75
+livy|Later engraving, invented|Späterer Stich, erfunden
+plinyelder|Engraving of 1859, invented|Stich von 1859, erfunden
+tacitus|Later engraving, invented|Späterer Stich, erfunden
+suetonius|Engraving of the 19th century, invented|Stich des 19. Jahrhunderts, erfunden
+diodorus|Invented portrait of the early 19th century|Erfundenes Bildnis des frühen 19. Jahrhunderts
+dionysius|Engraving of 1823 after a manuscript in Milan|Stich von 1823 nach einer Handschrift in Mailand|.2 .3 .85 .95
+strabo|Woodcut by André Thevet, 1584, invented|Holzschnitt bei André Thevet, 1584, erfunden
+josephus|Dutch engraving, invented|Niederländischer Stich, erfunden|.08 .02 .92 .72
+plutarch|Modern bust in Chaeronea|Moderne Büste in Chaironeia|.1 .05 .9 .8
+appian|Initial in a manuscript of 1488–1490, Florence|Initiale in einer Handschrift von 1488–1490, Florenz
+pausanias|Miniature in a manuscript of 1485, Florence|Miniatur in einer Handschrift von 1485, Florenz|.01 .02 .47 .52
+dio|Engraving of the 17th century, invented|Stich des 17. Jahrhunderts, erfunden
+eusebius|Gospel book of Rabbula, Syria, 6th century|Rabbula-Evangeliar, Syrien, 6. Jahrhundert|.1 .08 .95 .48
+ammianus|Bust in Thessaloniki, thought by some to be Ammianus|Büste in Thessaloniki, die manche für Ammianus halten
+eutropius|Manuscript of the 10th century, Florence|Handschrift des 10. Jahrhunderts, Florenz
+orosius|Miniature of the 11th century|Miniatur des 11. Jahrhunderts
+priscus|Detail of Attila’s Feast by Mór Than, 1870|Ausschnitt aus dem Gastmahl Attilas von Mór Than, 1870
