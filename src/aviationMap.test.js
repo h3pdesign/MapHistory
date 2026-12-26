@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFile,stat} from 'node:fs/promises'
 import {steps} from './islandMap.js'
 import {groups,periods} from './aviationMap.js'
-import {craft,craftBy,craftOf,firmOf,firms} from './aviationData.js'
+import {craft,craftBy,craftOf,crewOf,firmOf,firms,people} from './aviationData.js'
 import {earlyPlaneForms} from './earlyPlaneForms.js'
 const json=async file=>JSON.parse(await readFile(new URL('../public/'+file+'.json',import.meta.url),'utf8'))
 const events=async()=>{
@@ -30,7 +30,7 @@ test('every aircraft has a model, a picture, both languages, a source and an eve
     if(p.span)assert.ok(Math.abs(p.span-form.span)<.35,p.id+' span')
     if(p.length)assert.ok(Math.abs(p.length-form.L)<.5,p.id+' length')
     for(const pair of [p.role,p.text,p.engine,p.built].filter(Boolean))assert.ok(pair.length===2&&pair.every(Boolean),p.id)
-    assert.ok(p.links.length&&'PLS'.includes(p.group)&&p.firms.every(firmOf),p.id)
+    assert.ok(p.links.length&&'PRLS'.includes(p.group)&&p.firms.every(firmOf),p.id)
     if(p.event)assert.ok(list.get(p.event)?.includes('ă'),p.event)
     await stat(new URL('../public/aviation/planes/'+p.id+'.webp',import.meta.url))
   }
@@ -46,5 +46,17 @@ test('makers and airlines stand in the order of their founding, with sources and
     assert.ok(list.get(f.event)?.includes('ă'),f.event)
   }
   assert.ok(craftBy('junkers').length>2)
+})
+test('the pioneers stand in the order of their flights, with sources, an event or a journey, and their aircraft',async()=>{
+  const list=await events(),trips=await readFile(new URL('../data/expeditions.txt',import.meta.url),'utf8'),years=people.map(p=>p.year)
+  assert.deepEqual(years,years.toSorted((a,b)=>a-b))
+  for(const p of people){
+    assert.ok(p.text.length===2&&p.land.length===2&&p.links.length&&(p.event||p.trip)&&p.craft.every(craftOf)&&!craftOf(p.id)&&!firmOf(p.id),p.id)
+    if(p.event)assert.ok(list.get(p.event)?.includes('ă'),p.event)
+  }
+  const {pictures}=await json('expeditions/explorers')
+  for(const {id,trip} of [...people,...craft])if(trip)assert.ok(trips.includes(`\n${trip}|`)&&pictures[trip],id)
+  assert.equal(new Set(people.map(p=>p.id)).size,people.length)
+  assert.equal(crewOf('spirit')[0].id,'lindbergh')
 })
 test('the periods follow each other',()=>periods.forEach(([first,last],i)=>assert.ok(first<=last&&(!i||first===periods[i-1][1]+1))))
