@@ -80,6 +80,35 @@ The music follows the region and the visible years in **History of the World**, 
 | Symphony no. 5, first movement | 1937 to 1945 | Recording | Ludwig van Beethoven, 1808. Its opening was the V for victory on the BBC. Victor Concert Orchestra, 1916. Library of Congress. [Source](https://www.loc.gov/item/jukebox-17764/) |
 | Ice | 12000 BCE to 2026 | New piece | New piece for this atlas, played by computer. |
 | Present day | 1919 to 2026 | New piece | New piece for this atlas, played by computer. |
+| Stroke of the oars | 1200 BCE to 600 | New piece | New piece for this atlas, played by computer. No melody of the time survives, only the instruments and scales follow the period. |
+| War galleys | 900 to 1650 | New piece | New piece for this atlas in the manner of the period, played by computer. |
+| Turtle ships | 918 to 1900 | New piece | New piece for this atlas in the manner of the period, played by computer. |
+| The roaring strait | 918 to 1900 | New piece | New piece for this atlas in the manner of the period, played by computer. |
+| Heart of Oak | 1740 to 1945 | Old notes | William Boyce, 1759, march of the Royal Navy, from Aird’s Airs. Transcribed by Jack Campin. Played by computer from the notes. [Source](http://www.campin.me.uk/) |
+| Kong Christian | 1640 to 1864 | Old notes | Danish royal anthem, 18th century, on Christian IV at Kolberger Heide, Niels Juel and Tordenskiold. Played by computer from the notes. |
+| King of Sweden’s March | 1640 to 1809 | Old notes | With variations, from Aird’s Airs, Glasgow, late 18th century. Transcribed by Jack Campin. Played by computer from the notes. [Source](http://www.campin.me.uk/) |
+| Nelson’s Victory | 1793 to 1850 | Old notes | Hornpipe on Nelson’s victories, from the collection of Francis O’Neill. Played by computer from the notes. |
+| Hull’s Victory | 1799 to 1865 | Old notes | Hornpipe on Isaac Hull, whose Constitution beat the Guerriere in 1812. From the collection of Francis O’Neill. Played by computer from the notes. |
+| Drunken Sailor | 1790 to 1914 | Old notes | Traditional shanty, here as a tune for fife. Transcribed by Jack Campin. Played by computer from the notes. [Source](http://www.campin.me.uk/) |
+| Medley of sea chanties | 1793 to 1945 | Recording | Sally Brown, Blow the Man Down, Whiskey for My Johnny and Away from Rio. Peerless Quartet, 1914. Library of Congress. [Source](https://www.loc.gov/item/jukebox-649564/) |
+| The Bay of Biscay | 1759 to 1850 | Recording | John Davy, 1805, a song of shipwreck and rescue. Harold Jarvis, 1908. Library of Congress. [Source](https://www.loc.gov/item/jukebox-126354/) |
+| The Death of Nelson | 1793 to 1850 | Recording | John Braham, 1811, on Trafalgar. Harold Jarvis with orchestra, 1908. Library of Congress. [Source](https://www.loc.gov/item/jukebox-126340/) |
+| Hail Columbia | 1789 to 1865 | Recording | Philip Phile, about 1789, long the anthem of the United States. Victor Military Band, 1913. Library of Congress. [Source](https://www.loc.gov/item/jukebox-133645/) |
+| Columbia, the Gem of the Ocean | 1812 to 1945 | Recording | David T. Shaw, 1843. Victor Military Band, 1913. Library of Congress. [Source](https://www.loc.gov/item/jukebox-133646/) |
+| Piet Hein | 1628 to 1830 | Recording | Jan Pieter Heije and Joannes Josephus Viotta, 19th century, on the capture of the Spanish silver fleet in 1628. Cjer Düberta with orchestra, 1917. Library of Congress. [Source](https://www.loc.gov/item/jukebox-25320/) |
+| Wien Neêrlands bloed | 1568 to 1932 | Recording | Dutch anthem of the 19th century by Johann Wilhelm Wilms, from a disc with national songs of Holland. Victor Band, 1904. Library of Congress. [Source](https://www.loc.gov/item/jukebox-120647/) |
+| Dengang jeg drog afsted | 1807 to 1864 | Recording | Emil Horneman, 1848, song of the Danish soldier in the war of 1848 to 1851. Inga Örner with orchestra, 1917. Library of Congress. [Source](https://www.loc.gov/item/jukebox-23918/) |
+| Garibaldi’s Hymn | 1848 to 1918 | Recording | Alessio Olivieri, 1858. Victor Military Band, 1919. Library of Congress. [Source](https://www.loc.gov/item/jukebox-32428/) |
+| Santa Lucia | 1795 to 1918 | Recording | Boat song from Naples, arranged by Teodoro Cottrau, 1849. Prince’s Orchestra, 1916. Library of Congress. [Source](https://www.loc.gov/item/jukebox-653890/) |
+| Radetzky March | 1848 to 1918 | Recording | Johann Strauss the Elder, 1848. Arthur Pryor’s Band, 1907. Library of Congress. [Source](https://www.loc.gov/item/jukebox-125486/) |
+| Sailor’s Hornpipe | 1750 to 1945 | Recording | Traditional sailors’ dance. Frank Quinn, accordion, with John Muller, piano, 1921. Library of Congress. [Source](https://www.loc.gov/item/jukebox-666076/) |
+| Medley of sea songs | 1838 to 1945 | Recording | Songs of the 19th century, among them Sailing and A Life on the Ocean Wave. Victor Mixed Chorus, 1913. Library of Congress. [Source](https://www.loc.gov/item/jukebox-133664/) |
+| Jack Tar March | 1890 to 1945 | Recording | John Philip Sousa, 1903, with the Sailor’s Hornpipe in it. Sousa’s Band, 1905. Library of Congress. [Source](https://www.loc.gov/item/jukebox-117899/) |
+| Japanese naval march | 1890 to 1922 | Recording | The disc names no composer. Victor Military Band, 1923. Library of Congress. [Source](https://www.loc.gov/item/jukebox-67552/) |
+
+## Sea battles
+
+The region letter `n` stands for sea battles and the naval theme. `nations` in a piece holds names such as `Britain`. In a sea battle such a piece only plays if one of the names stands among the two sides of `src/battles/index.js`, and then it comes first. Pieces without nations suit every sea battle of their years. `alone` keeps the Korean pieces apart from European music. Each battle begins with a piece that was not heard yet or longest ago. The Japanese naval march ends in 1922 on purpose, and the battles of the World Wars have no song of the Nazi regime.
 
 ## Adding a piece
 
