@@ -52,3 +52,38 @@
   .raidPage .portrait .raidFigure{max-width:180px}
   .raidBars{gap:1px}
 }
+/* The aircraft: their wall, their page with the model, and the small pictures at each raid */
+.planeTiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(206px,1fr));gap:14px;margin:10px 0 22px}
+#atlas .planeTile{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;justify-content:stretch;gap:2px;height:auto;padding:0 0 11px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);text-align:left;line-height:1.35}
+#atlas .planeTile:hover{border-color:var(--accent);color:inherit}
+.planeTile img,.planeStage,.raidCraft img{background:radial-gradient(120% 90% at 50% 30%,light-dark(#f8faf9,#33403f),light-dark(#dfe8e8,#1b2424))}
+.planeTile img{display:block;width:100%;height:auto;margin-bottom:7px}
+.planeTile :is(strong,small){padding:0 12px;overflow-wrap:anywhere}
+.planeTile strong{font-size:14px;font-weight:620;color:var(--text)}
+.planeTile small{font-size:12px;font-weight:450;color:var(--muted)}
+#atlas .planePage.personPage{grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);max-width:1420px;padding-top:4px}
+.planePage .portrait{position:sticky;top:18px;align-self:start}
+.planeStage{position:relative;height:clamp(230px,46vw,min(620px,calc(100dvh - 230px)));border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.planeStage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.planeStage.ready>img{display:none}
+.planeStage canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.planeStage canvas:active{cursor:grabbing}
+.planeStage canvas:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;border-radius:12px}
+.planePage figcaption{display:flex;align-items:center;gap:7px;margin-top:9px;font-size:12px;color:var(--muted)}
+.planePage figcaption[hidden]{display:none}
+.planePage figcaption svg{width:15px;height:15px}
+.planeRaids{display:flex;flex-wrap:wrap;gap:7px}
+#atlas .planeRaids button{display:grid;justify-items:start;gap:1px;height:auto;min-height:44px;padding:6px 11px;border:1px solid var(--edge);border-radius:9px;line-height:1.25}
+.planeRaids strong{font-size:13px;font-weight:600}
+.planeRaids small{font-size:11.5px;color:var(--muted)}
+.planeNote{display:block;margin-top:10px;font-size:12px;line-height:1.45;color:var(--muted)}
+.raidCraft{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#atlas .raidCraft button{display:flex;align-items:center;gap:8px;height:44px;padding:0 11px 0 0;border:1px solid var(--line);border-radius:9px;overflow:hidden;font-size:12px;font-weight:550}
+#atlas .raidCraft button:hover{border-color:var(--accent)}
+.raidCraft img{width:63px;height:42px;object-fit:cover}
+@media(max-width:900px){
+  #atlas .planePage.personPage{grid-template-columns:minmax(0,1fr)}
+  .planePage .portrait{position:static}
+  .planeTiles{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
+  .planeStage{height:clamp(210px,62vw,56dvh)}
+}

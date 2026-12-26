@@ -3,6 +3,7 @@ import {worldWarMap} from './worldWarMap.js'
 import {language} from './i18n.js'
 import {leaving} from './trail.js'
 import {classes,middle,shareText,toneOf} from './raidsScale.js'
+import {planesOf} from './planeData.js'
 
 // The bombing war over Germany. Each town is a disc as large as its people of 1939. The part of its dwellings that lies in
 // ruins fills it like the hand of a clock. Lines show the great raids. scripts/bombing.py builds the data.
@@ -39,6 +40,33 @@ function flight([x,y],[u,v]){
   return course(Array.from({length:33},(_,i)=>{const a=i/32,b=1-a;return [b*b*x+2*a*b*cx+a*a*u,b*b*y+2*a*b*cy+a*a*v]}))
 }
 
+// The bombers fly as a wedge, the escorts smaller beside them. Places are counted in wing spans, forwards and to the side.
+const wedge=[[.5,0],[-.15,-.72],[-.15,.72],[-.8,-1.44],[-.8,1.44]],guard=[[.75,-.95],[.75,.95]]
+const sprites={}
+function sprite(id,done){
+  const image=new Image
+  image.onload=()=>{
+    // A light edge, so that a green aircraft stands out from a green land.
+    const sheet=Object.assign(document.createElement('canvas'),{width:128,height:128}),c=sheet.getContext('2d')
+    for(let a=0;a<12;a++)c.drawImage(image,Math.cos(a*Math.PI/6)*2.6,Math.sin(a*Math.PI/6)*2.6)
+    c.globalCompositeOperation='source-in';c.fillStyle=paper;c.fillRect(0,0,128,128)
+    c.globalCompositeOperation='source-over';c.drawImage(image,0,0)
+    sprites[id]=sheet;done()
+  }
+  image.src=`./bombing/planes/${id}-top.webp`
+}
+function formation(ctx,{bombers,escorts},x,y,angle,wide,single){
+  ctx.save()
+  ctx.translate(x,y);ctx.rotate(angle)
+  const put=(id,[far,side],k)=>{
+    if(!sprites[id])return
+    ctx.save();ctx.translate(far*wide,side*wide);ctx.rotate(Math.PI/2);ctx.drawImage(sprites[id],-wide*k/2,-wide*k/2,wide*k,wide*k);ctx.restore()
+  }
+  if(!single){wedge.forEach((spot,i)=>i&&put(bombers[i%bombers.length],spot,1));guard.forEach((spot,i)=>escorts.length&&put(escorts[i%escorts.length],spot,.5))}
+  put(bombers[0],single?[0,0]:wedge[0],1)
+  ctx.restore()
+}
+
 const story=({raf,us,raids})=>{
   const tons=raf+us,step=10**Math.max(0,Math.floor(Math.log10(tons||1))-1),round=Math.round(tons/step)*step
   return raids?[`The lists of missions name ${raids} ${raids===1?'day':'days'} with larger raids and about ${round.toLocaleString('en')} tonnes of bombs.`,`Die Einsatzlisten nennen ${raids} ${raids===1?'Tag':'Tage'} mit größeren Angriffen und etwa ${round.toLocaleString('de')} Tonnen Bomben.`]:
@@ -47,14 +75,14 @@ const story=({raf,us,raids})=>{
 
 let desk,arrive
 const arrived=new Promise(done=>{arrive=done})
-/** Opens the overview once the map has loaded: 'cities', 'months', 'raids' or the German name of a town. */
+/** Opens the overview once the map has loaded: 'cities', 'months', 'raids', 'aircraft', the German name of a town or the id of an aircraft. */
 export async function openRaids(start){
   await Promise.race([arrived,new Promise(done=>setTimeout(done,20000))])
   return desk?.overview(start)
 }
 export function raidsMap(draw){
   const at=[0,0,0],ground=worldWarMap(draw,'ww2',1939,true)
-  let data,loading,clock=null,chosen=null
+  let data,loading,clock=null,chosen=null,left=0,flying=[]
   // What the person shows: a disc for each town, and the zones of destruction around them.
   const layers={marks:true,zones:true}
   function load(){
@@ -68,9 +96,11 @@ export function raidsMap(draw){
       }
       for(const r of raids){
         const c=cities[r.city],year=dateOf(r.day).getUTCFullYear()
-        r.line=flight(r.from,[c.lon,c.lat]);r.town=c;r.year=year
+        r.craft=planesOf(r.force,dateOf(r.day).toISOString().slice(0,10));r.line=flight(r.from,[c.lon,c.lat]);r.town=c;r.year=year
         r.about={names:r.names,years:[year,year],get dates(){const text=dayText(r.day);return [text,text]},colour:forces[r.force][0],side:forces[r.force].slice(1),kind:'l',points:[...r.line.points],text:r.text}
       }
+      // An app without pictures keeps the dots.
+      if(typeof Image==='function')for(const id of new Set(raids.flatMap(r=>[...r.craft.bombers,...r.craft.escorts])))sprite(id,draw)
       // Great towns come first and keep their place, small ones fill the gaps.
       const order=[...cities].sort((a,b)=>b.people*(1+b.share/40)-a.people*(1+a.share/40)||b.raf+b.us-a.raf-a.us)
       data={cities,raids,months:found.months,order}
@@ -90,6 +120,16 @@ export function raidsMap(draw){
     if(clock===null||r.day<=clock)return 1
     const before=data.raids.findLast(o=>o.day<=clock)?.day??r.day-30
     return Math.max(0,Math.min(1,(clock-before)/(r.day-before)))
+  }
+  // The aircraft of a chosen raid fly to its town once and stay before it.
+  const near=.62,trip=6500
+  const reached=()=>{const k=left?Math.min(1,(performance.now()-left)/trip):1;return .06+(near-.06)*k*(2-k)}
+  function depart(){
+    if(typeof requestAnimationFrame!=='function'||typeof matchMedia!=='function'||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+    const own=chosen
+    left=performance.now()
+    const go=()=>{if(chosen!==own)return;if(performance.now()-left>=trip)left=0;else requestAnimationFrame(go);draw()}
+    requestAnimationFrame(go)
   }
   const radius=(c,size)=>Math.max(size<14?2.6:3.4,Math.sqrt(c.people)*.36*Math.min(2.2,Math.max(.55,(size/42)**.45)))
   // Zones of destruction like the steps of a height map: one for each class that a town reached, the inner city in the middle.
@@ -119,20 +159,24 @@ export function raidsMap(draw){
     ctx.restore()
   }
   function base(ctx,view){
+    flying=[]
     if(!data)return
     if(!view.together)ground.base(ctx,{...view,alpha:view.alpha*.7,noRoutes:true,marks:undefined,towns:undefined})
     if(layers.zones&&!view.together)zones(ctx,view)
     if(view.noRoutes)return
     const {place,size,seen}=begin(ctx,view),own=data.raids.filter(r=>shown(r,view)),many=own.length>12&&clock===null
-    const wide=(many?1.9:2)*slim(size,2)
+    const wide=(many?1.9:2)*slim(size,2),plane=Math.min(56,Math.max(24,size*1.15))
     ctx.save()
     ctx.lineCap=ctx.lineJoin='round'
     for(const r of own){
       const part=progress(r)
       if(!part||!seen(r.line))continue
-      const v=vectors(r.line,view.globe),last=Math.max(1,Math.round(part*32)),trace=[]
-      for(let i=0;i<=last;i++){place(v,i*3,at);if(at[2]>.05)trace.push([at[0],at[1]])}
-      if(trace.length<2)continue
+      const v=vectors(r.line,view.globe),way=[]
+      for(let i=0;i<=32;i++){place(v,i*3,at);if(at[2]>.05)way.push([at[0],at[1]])}
+      if(way.length<2)continue
+      // The point of the way at a share of its length, with the direction there.
+      const along=share=>{const k=share*(way.length-1),i=Math.min(way.length-2,Math.floor(k)),[x,y]=way[i],[u,v]=way[i+1];return {i,spot:[x+(u-x)*(k-i),y+(v-y)*(k-i)],angle:Math.atan2(v-y,u-x)}}
+      const tip=along(part),trace=part<1?[...way.slice(0,tip.i+1),tip.spot]:way
       const past=clock!==null&&r.day<clock-45,colour=forces[r.force][0]
       ctx.beginPath()
       trace.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y))
@@ -140,7 +184,13 @@ export function raidsMap(draw){
       if(!past&&!many){ctx.strokeStyle=paper;ctx.lineWidth=wide+1.6;ctx.stroke()}
       ctx.strokeStyle=colour;ctx.lineWidth=wide;ctx.stroke()
       if(part===1)tappable(view,r.about,{trace})
-      if(part<1){
+      // Where the aircraft are on the line: under way in the player, before the town of a chosen raid, else one alone near the middle.
+      const on=part<1?part:r===chosen?reached():clock===null&&!view.together?.42+r.i%4*.09:0
+      if(on&&sprites[r.craft.bombers[0]]){
+        const single=part===1&&r!==chosen,span=single?plane*.85:plane,{spot,angle}=along(on)
+        if(!single||flying.every(f=>Math.hypot(f.spot[0]-spot[0],f.spot[1]-spot[1])>span*1.25))flying.push({craft:r.craft,spot,span,single,angle})
+      }
+      else if(part<1){
         const [x,y]=trace.at(-1)
         ctx.beginPath();ctx.arc(x,y,4,0,7);ctx.fillStyle=colour;ctx.fill();ctx.strokeStyle=paper;ctx.lineWidth=1.5;ctx.stroke()
       }
@@ -148,7 +198,20 @@ export function raidsMap(draw){
     ctx.restore()
   }
   function places(ctx,view,boxes=[]){
-    if(!data||!layers.marks)return
+    if(!data)return
+    // Single aircraft lie below the discs, a formation above them. Names keep clear of it.
+    const fly=alone=>{
+      ctx.save()
+      ctx.globalAlpha=strength(view.alpha);ctx.shadowColor='#10151880';ctx.shadowBlur=5;ctx.shadowOffsetY=5
+      for(const {craft,spot:[x,y],span,single,angle} of flying)if(single===alone)formation(ctx,craft,x,y,angle,span,single)
+      ctx.restore()
+    }
+    for(const {spot:[x,y],span,single,angle} of flying)if(!single)for(const [far,side] of wedge){
+      const u=x+(Math.cos(angle)*far-Math.sin(angle)*side)*span,v=y+(Math.sin(angle)*far+Math.cos(angle)*side)*span
+      boxes.push([u-span*.35,v-span*.35,u+span*.35,v+span*.35])
+    }
+    fly(true)
+    if(!layers.marks){fly(false);return}
     const {place,size}=begin(ctx,view),{globe,w,h,together}=view,german=Number(language==='de'),month=until(view),drawn=[],named=[]
     // Among the maps of the time only the great cities stay from afar.
     const least=together?size<30?400:120:0
@@ -208,6 +271,7 @@ export function raidsMap(draw){
         ctx.beginPath();ctx.arc(spot.x,spot.y,far,0,7);ctx.arc(spot.x,spot.y,spot.r+5,0,7,true);ctx.fill('evenodd')
       }
     }
+    fly(false)
     ctx.globalAlpha=solid
     for(const d of drawn)if(!d.done)label(d)
     for(const {text,type,left,mid} of named){
@@ -235,13 +299,15 @@ export function raidsMap(draw){
     }
     const all=button(make('div'),t('All cities and their destruction','Alle Städte und ihre Zerstörung'),()=>{leaving();overview('cities').catch(error=>{console.error(error);all.textContent=t('Overview not available','Übersicht nicht verfügbar')})})
     all.className='ordersOpen';all.hidden=!pages
+    const wall=button(make('div'),t('The aircraft as models','Die Flugzeuge als Modelle'),()=>{leaving();overview('aircraft').catch(error=>{console.error(error);wall.textContent=t('Models not available','Modelle nicht verfügbar')})})
+    wall.className='ordersOpen';wall.hidden=!pages
     if(api.playDays){const b=button(times,t('▶ Play the air war','▶ Luftkrieg abspielen'),play);b.className='raidPlay'}
     for(const [from,to,...names] of periods)button(times,names[german],()=>{chosen=null;mark();api.setYears(from,to);api.home();draw()})
     for(const r of data.raids){
       const b=button(raids,r.town.names[german]+', '+dayText(r.day,{day:'numeric',month:'short',year:'numeric'}),()=>{
         chosen=chosen===r?null:r
         mark()
-        if(chosen){api.setYears(r.year,r.year);api.showRoutes();api.camera((r.from[0]+r.town.lon)/2,(r.from[1]+r.town.lat)/2-.3,5.2)}
+        if(chosen){depart();api.setYears(r.year,r.year);api.showRoutes();api.camera((r.from[0]+r.town.lon)/2,(r.from[1]+r.town.lat)/2-.3,Math.min(13,150/(r.town.lon-r.from[0]))*(matchMedia('(max-width:700px)').matches?.6:1))}
         else{api.setYears(1940,1945);api.home()}
         draw()
       })
@@ -257,9 +323,9 @@ export function raidsMap(draw){
     const sides=make('div','campaignKey routeKey')
     for(const [colour,...names] of Object.values(forces)){const s=make('span','',names[german]);s.style.setProperty('--tone',colour);sides.append(s)}
     desk={host,play,overview,visit(c){chosen=null;mark();api.setYears(1940,1945);api.camera(c.lon,c.lat,24);draw()}}
-    host.append(all,make('div','atlasHeading',t('Periods','Zeitabschnitte')),times,
+    host.append(all,wall,make('div','atlasHeading',t('Periods','Zeitabschnitte')),times,
       make('div','atlasHeading',t('Dwellings destroyed, in percent','Zerstörte Wohnungen in Prozent')),key,shows,
-      make('small','stoneNote',t('Each disc is a town, as large as its people of 1939. The part of its dwellings destroyed by the end of the war fills it. The zones around it grow and darken with the destruction, and their core stands for the inner city. They are no exact outlines. Before 1945 the fill is estimated from the bombs dropped so far. More towns appear as you zoom in. The timeline and the tab Events tell what happened.','Jede Scheibe ist eine Stadt, so groß wie ihre Bevölkerung von 1939. Der bis Kriegsende zerstörte Anteil der Wohnungen füllt sie. Die Zonen darum wachsen und dunkeln mit der Zerstörung, ihr Kern steht für die Innenstadt. Genaue Umrisse sind sie nicht. Vor 1945 ist die Füllung aus den bis dahin gefallenen Bomben geschätzt. Näher heran erscheinen mehr Städte. Zeitleiste und Reiter „Ereignisse“ erzählen, was geschah.')),
+      make('small','stoneNote',t('Each disc is a town, as large as its people of 1939. The part of its dwellings destroyed by the end of the war fills it. The zones around it grow and darken with the destruction, and their core stands for the inner city. They are no exact outlines. Before 1945 the fill is estimated from the bombs dropped so far. More towns appear as you zoom in. The aircraft on the lines are the types of that time. The timeline and the tab Events tell what happened.','Jede Scheibe ist eine Stadt, so groß wie ihre Bevölkerung von 1939. Der bis Kriegsende zerstörte Anteil der Wohnungen füllt sie. Die Zonen darum wachsen und dunkeln mit der Zerstörung, ihr Kern steht für die Innenstadt. Genaue Umrisse sind sie nicht. Vor 1945 ist die Füllung aus den bis dahin gefallenen Bomben geschätzt. Näher heran erscheinen mehr Städte. Die Flugzeuge auf den Linien sind die Typen dieser Zeit. Zeitleiste und Reiter „Ereignisse“ erzählen, was geschah.')),
       make('div','atlasHeading',t('Great raids','Große Angriffe')),sides,raids,make('div','atlasHeading',t('Areas','Gebiete')),views)
     arrive()
   }

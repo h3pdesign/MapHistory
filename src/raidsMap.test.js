@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict'
+import {existsSync} from 'node:fs'
 import {readFile} from 'node:fs/promises'
 import test from 'node:test'
+import {planeForms} from './planeForms.js'
+import {planeOf,planes,planesOf} from './planeData.js'
 import {startRaids} from './startRaids.js'
 import {classes,middle,shareText,toneOf} from './raidsScale.js'
 
@@ -39,4 +42,20 @@ test('the colour follows the class',()=>{
   assert.equal(middle(80),90)
   assert.equal(shareText(70),'70–80 %')
   assert.equal(shareText(40,44),'44 %')
+})
+test('every aircraft has its model with the measures of its page, its pictures, both languages and a source',()=>{
+  assert.deepEqual(planes.map(p=>p.id).sort(),Object.keys(planeForms).sort())
+  for(const p of planes){
+    const {L,span,wing}=planeForms[p.id]
+    assert.ok(Math.abs(L-p.length)<.1&&span===p.span&&Math.abs(wing.at(-1)[0]*2-span)<.06,p.id)
+    assert.ok([p.role,p.engine,p.arms,p.built,p.text].every(pair=>!pair||pair.length===2&&pair.every(Boolean))&&p.links.length&&p.links.every(([,url])=>url.startsWith('https://')),p.id)
+    for(const end of ['','-top'])assert.ok(existsSync(new URL(`../public/bombing/planes/${p.id}${end}.webp`,import.meta.url)),p.id+end)
+  }
+})
+test('each great raid has bombers of its side and time',()=>{
+  for(const [day,,force] of raids){
+    const date=new Date(Date.UTC(1940,0,1+day)).toISOString().slice(0,10),{bombers,escorts}=planesOf(force,date),sides=new Set(bombers.map(id=>planeOf(id).side))
+    assert.deepEqual([...sides].sort().join(''),force==='J'?'AB':force,date)
+    for(const id of [...bombers,...escorts])assert.ok((planeOf(id).since||0)<=+date.slice(0,4),id+' '+date)
+  }
 })
