@@ -148,6 +148,11 @@ function typeOf(id,model){
   const kind=e.type[0]&&explained(e.type[0])
   return {...e.type[0]&&{type:e.type},...kind&&{kind},...e.arms!=null&&{arms:e.arms}}
 }
+// The ships of the hunt for the Bismarck have entries of their own, which take their part in the battle.
+for(const h of hand.filter(h=>h.key.startsWith('hunt:'))){
+  const at=ships.findIndex(s=>s.name[0]===h.key.slice(5)&&s.model.kind===h.model[0])
+  if(at>=0)h.seen=ships.splice(at,1)[0].seen
+}
 const pages=new Map
 ships.forEach(s=>{
   const id=used.has(slug(s.name[0]))||ships.some(o=>o!==s&&slug(o.name[0])===slug(s.name[0]))||hand.some(h=>h.key.startsWith('hunt:')&&slug(h.key.slice(5))===slug(s.name[0]))?slug(s.name[0])+'-'+s.year:slug(s.name[0])
@@ -158,7 +163,7 @@ ships.forEach(s=>{
 for(const h of hand.filter(h=>h.key.startsWith('hunt:'))){
   h.done=true
   const name=h.key.slice(5),[kind,flag]=h.model,model={model:'battle',kind,flag,...(flag==='white'&&{jack:'jack'})}
-  add(slug(name),{n:[name,name],c:h.country,k:h.kind,y:h.year,p:pictureOf(model)},{...facts(h),type:/^(hood|renown)/.test(kind)?words.Battlecruiser:h.kind==='armour'?words.Battleship:null,steel:true,size:steelSize(kind),model,...typeOf(slug(name),kind)})
+  add(slug(name),{n:[name,name],c:h.country,k:h.kind,y:h.year,p:pictureOf(model)},{...facts(h),type:/^(hood|renown)/.test(kind)?words.Battlecruiser:h.kind==='armour'?words.Battleship:null,steel:true,size:steelSize(kind),model,battles:h.seen,...typeOf(slug(name),kind)})
 }
 for(const h of hand.filter(h=>h.key.startsWith('liner:'))){
   h.done=true

@@ -216,6 +216,8 @@
 .stageText b{margin-right:8px;font-weight:650}
 .stageText .fresh b:before{content:'';display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:3px;border:2px solid #ffb000;vertical-align:-1px}
 #atlas .stageText button{display:inline;min-height:0;margin-right:14px;padding:2px 0;font-size:13px;font-weight:450;text-align:left;color:var(--accent)}
+#atlas .stageText .daySee{float:right;margin:0 0 4px 12px;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:8px;background:var(--fill);color:#fff;font-weight:600}
+.daySee svg{width:15px;height:15px}
 .dayPlayer input[type=range]{display:block;flex:none;width:100%;margin:8px 0 0}
 .dayPlayer .stageStrip{margin-top:2px}
 #atlas .dayPlayer .stageStrip button{min-width:96px}

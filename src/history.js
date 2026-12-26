@@ -18,7 +18,7 @@ import {tints as faithTones,keys as faithNames,yearOf as faithYear} from './conf
 import {iceSwitch,polar} from './ice.js'
 import {skyMoon} from './skyMoon.js'
 import {download} from './export.js'
-import {battleOf} from './battles/index.js'
+import {battleOf,phaseOf} from './battles/index.js'
 import {openLink} from './links.js'
 import {leaving} from './trail.js'
 import {byRank,cluster,mix,spread,firstFrom,pickLabels,ticks,timeScale,zoomStep,chapterAt} from './historyIndex.js'
@@ -709,14 +709,14 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     if(row[3]==='t')p.before(Object.assign(make('p',t('A saga tells this. It is not proven to have happened.','Das erzählt eine Saga. Dass es so geschah, ist nicht belegt.')),{className:'sagaNote'}))
     const battle=battleOf(row)
     if(battle){
-      const links=Object.assign(make('div'),{className:'battleLinks'})
+      const links=Object.assign(make('div'),{className:'battleLinks'}),from=phaseOf(battle,row),phase=from?'?phase='+from:''
       const button=(icon,text,href,className='')=>{
         const a=Object.assign(make('a'),{href,className})
         a.append(createElement(icon),text)
         links.append(a)
       }
-      button(battle.sea?Anchor:Swords,t('View the battle','Schlacht ansehen'),'#'+battle.id)
-      button(Rotate3d,'3D','#'+battle.id+'-3d','proSign')
+      button(battle.sea?Anchor:Swords,t('View the battle','Schlacht ansehen'),'#'+battle.id+phase)
+      button(Rotate3d,'3D','#'+battle.id+'-3d'+phase,'proSign')
       // Above the text, where a small phone card shows it without scrolling.
       p.before(links)
     }
@@ -1444,7 +1444,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   // The theme, years, search and open card for the way back. The map itself is up to src/atlas.js.
   function bookmark(){
     const highlights=major.checked,words=search.value,own=new Set(chosen),years=kept||{range,preset},card={selected,group,listed,routed}
-    const id=entered,plan=stages.plan,stage=stages.stage,wall=gallery?.place()||el.querySelector('.ordersOverview[open]')?.place()
+    const id=entered,plan=stages.plan,stage=stages.stage,voyage=days.place(),wall=gallery?.place()||el.querySelector('.ordersOverview[open]')?.place()
     return async()=>{
       gallery?.close()
       closeOrders()
@@ -1457,6 +1457,11 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       ;({range,preset}=years)
       slice()
       if(plan)await showStages(plan,stage)
+      if(voyage){
+        days.return(voyage)
+        if(playable.has(voyage.file))playable.get(voyage.file)(voyage.id)
+        else awaited={...voyage,area:id}
+      }
       if(rows.includes(card.selected))choose(card.selected,card.group,false)
       else if(card.listed){listed=card.listed;showCard(listed)}
       else if(card.routed)openRoutes(card.routed.found,card.routed.current)

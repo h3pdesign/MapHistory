@@ -258,6 +258,14 @@ Open [Kolberger Heide](https://h3pdesign.github.io/MapHistory/#kolbergerheide) (
 - **Sources.** Corbett, [Naval Operations](https://archive.org/details/navaloperations01corb), vol. 1, for 1914. Harwood's [despatch](https://www.ibiblio.org/hyperwar/UN/UK/LondonGazette/37989.pdf), [NZHistory](https://nzhistory.govt.nz/war/battle-of-river-plate/the-battle) and [NavWeaps](https://www.navweaps.com/index_oob/OOB_WWII_Atlantic/OOB_WWII_River-Plate.php) for 1939.
 - **Weak points.** Positions are worked out from courses, speeds and ranges. Corbett calls the order of the ships off the Falklands uncertain from 15:30 to 16:17. The way of the Admiral Graf Spee is reconstructed from bearings and ranges, the British patrol off the river mouth is a sketch. Bristol, Macedonia, Canopus and Cumberland are not shown.
 
+### Hunt for the Bismarck 1941
+
+[Hunt for the Bismarck](https://h3pdesign.github.io/MapHistory/#bismarck) shows 16 ships in 15 phases from 24 to 27 May 1941: the Denmark Strait, the Swordfish of the Victorious and the Ark Royal, the destroyers in the night and the last battle. The player of the hunt on the map of the Second World War and the events of these days open the scene that belongs to them, with an address such as `#bismarck-3d?phase=8`. In `src/battles/index.js` a place in `near` can name the phase of its event as a third number, in `data/campaigns/ww2.txt` a moment names its scene in a sixth field.
+
+- **Sources.** Tovey's [despatch](https://www.hmshood.org.uk/reference/official/adm234/adm234-509tovey.htm), Somerville's [despatch](https://www.kbismarck.com/somerville-dispatch.html), [KBismarck.com](https://www.kbismarck.com/bismarck-last-battle.html), the [H.M.S. Hood Association](https://www.hmshood.org.uk/history/denmarkstrait/ranges.htm) for ranges and courses in the Denmark Strait, [NavWeaps](https://www.navweaps.com/index_inro/INRO_Bismarck.php) for hits and the end.
+- **Added for it.** `sea.stars` hangs star shells behind a ship at night, `sea.founder` gives the two halves of a ship that blew up more time to sink, `along` says where on the hull a torpedo hits, `since` takes a clock. The `swordfish` of `src/aircraft.js` carries its torpedo in sight until it is dropped.
+- **Weak points.** The chart is an ocean on one scale (true at 56° north), so ways near Iceland look longer from west to east than they were. The turns of the Bismarck under attack, the ways of the destroyers and all planes are reconstructed. The attack of 26 May is shortened from half an hour to three minutes. Not shown are Sheffield, the other light cruisers, the Piorun and the submarines. The striped camouflage of the German ships is left out.
+
 ### Midway 1942
 
 [Midway](https://h3pdesign.github.io/MapHistory/#midway) shows 41 ships in 13 phases from 4 to 7 June 1942, with the attacks of the carrier planes in 3D.

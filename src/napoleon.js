@@ -37,7 +37,7 @@ export function createNapoleon(notice,adopt){
     if(!el.open)el.showModal()
     setHash('#battles')
   }
-  async function show(id,relief=false){
+  async function show(id,relief=false,phase){
     leaving()
     const turn=++request
     if(!el.open)overview()
@@ -54,7 +54,8 @@ export function createNapoleon(notice,adopt){
       const {view}=current
       if(!view.open)view.showModal()
       setHash('#'+id)
-      if(relief&&view.querySelector('.reliefField').hidden)view.querySelector('#battleMode').click()
+      if(phase>=0)view.restore({time:phase,relief})
+      else if(relief&&view.querySelector('.reliefField').hidden)view.querySelector('#battleMode').click()
     }catch(error){
       console.error(error)
       if(current)current.view.querySelector('#battleChoice').value=current.id

@@ -99,9 +99,9 @@ export function sailing(lat,lon,last){
 
 /**
  * A battle that plays in scenes. plan: rows of [start of the phase, moment of the scene, its place in the phase, minutes shown, ship in the middle, nearest enemy, metres to her, ships left out, ships the map shows].
- * chart: {metres, height, west, north} of the drawn chart. fire: [from, to, "AAA-BBB CCC-DDD"] by the clock; gone, burning, blast and sinking take clocks too, or phases as numbers: a sinking takes minutes, the best part of a scene.
+ * chart: {metres, height, west, north} of the drawn chart. fire: [from, to, "AAA-BBB CCC-DDD"] by the clock; gone, since, burning, blast and sinking take clocks too, or phases as numbers: a sinking takes minutes, the best part of a scene.
  */
-export function steamBattle({plan,chart,sail,fire,gone={},blast={},burning={},sinking={},fights,types={},sea,...rest}){
+export function steamBattle({plan,chart,sail,fire,gone={},blast={},burning={},sinking={},since={},fights,types={},sea,...rest}){
   const min=clock,knots=plan.flatMap(([from,moment,part],k)=>part?[[k,min(from)],[k+part,min(moment)]]:[[k,min(from)]]),minute=through(knots.map(k=>k[0]),knots.map(k=>k[1])),end=plan.length-1
   // A clock, or a phase as it is
   const at=text=>{if(typeof text==='number')return text;const want=min(text);let a=0,b=end;for(let i=0;i<40;i++){const m=(a+b)/2;minute(m)<want?a=m:b=m}return Math.round(b*1e4)/1e4}
@@ -113,7 +113,7 @@ export function steamBattle({plan,chart,sail,fire,gone={},blast={},burning={},si
   }))
   const times=all=>Object.fromEntries(Object.entries(all).map(([code,v])=>[code,Array.isArray(v)?[at(v[0]),at(v[1]),...v.slice(2)]:at(v)]))
   const beams=sea.beams?.flatMap(([from,to,pairs])=>pairs.split(' ').map(p=>[at(from),at(to),...p.split('-')]))
-  return seaBattle({...rest,paths,gone:times(gone),blast:times(blast),fire:times(burning),sinking:times(sinking),types:Object.fromEntries(Object.entries(types).flatMap(([type,kinds])=>kinds.split(' ').map(k=>[k,type]))),
+  return seaBattle({...rest,paths,gone:times(gone),since:times(since),blast:times(blast),fire:times(burning),sinking:times(sinking),types:Object.fromEntries(Object.entries(types).flatMap(([type,kinds])=>kinds.split(' ').map(k=>[k,type]))),
     plan:{height,drawn:true,chart:true,...rest.plan},grapples:[],
     guns:fire.flatMap(([from,to,pairs])=>pairs.split(' ').map(p=>[at(from),at(to),...p.split('-')].join(' '))).join(';'),
     fights:fights.map(([from,to,spot,...more])=>[at(from),at(to),...onChart(place(...spot)),...more]),

@@ -27,6 +27,7 @@ lets it wait. An x after the last time marks it as lost there. Lines below the c
 of their own or without, and may name the clock:
 ! 1941-05-24T06:00 -31.8,63.3,45 | Hood blows up | Die Hood explodiert | A sentence. | Ein Satz.
 clock | Ship's time | Bordzeit
+A sixth field links a moment to its scene in 3D: | #bismarck-3d?phase=3
 The times go to public/days, which loads when someone plays the campaign.
 Longitudes beyond 180 continue a route across the date line. Lines with # are comments.
 """
@@ -95,8 +96,9 @@ for file in sorted((root/'data/campaigns').glob('*.txt')):
                 when,*view = head[2:].split()
                 view = [float(v) for v in view[0].split(',')] if view else None
                 moments = days[campaigns[-1]['id']]['moments']
+                scene = [rest.pop()] if len(rest)==5 and rest[4].startswith('#') else []
                 assert len(rest)==4 and (not view or len(view)==3) and (not moments or moments[-1][0]<=minutes(when))
-                moments.append([minutes(when),*rest,view])
+                moments.append([minutes(when),*rest,view,*scene])
             elif head.startswith('+ '):
                 name,_,part = head[2:].partition(':')
                 own = None

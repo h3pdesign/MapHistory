@@ -375,7 +375,7 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
   // Aircraft, in battles that play in scenes
   const air=sea.planes&&airWing(sea.planes,{points:code=>parts[fleet.index[code]],seconds:k=>scenes[k][2]*60,place:(code,t)=>{const at=fleet.at(t)[fleet.index[code]];if(!at)return null;const [x,z]=world(at.x,at.y);return {x,z,h:at.h}}})
   // What the fleets fly, and what happens when: phases, or never.
-  const {approach=[0,0],flight=[99,99],gale:storming=99,ensigns=['white','french','spanish'],jack='jack',nations=[0,1,2],flags:own={},banners={},sailing={}}=sea
+  const {approach=[0,0],flight=[99,99],gale:storming=99,ensigns=['white','french','spanish'],jack='jack',nations=[0,1,2],flags:own={},banners={},sailing={},founder=.32}=sea
   const lights=lanterns(scene,light,ships.length)
   // Shadows of the ships near the point in view
   const cast=new T.WebGLRenderTarget(phone?1024:2048,phone?1024:2048)
@@ -586,8 +586,22 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
     for(let k=0;k<46;k++){const a=Math.random()*6.28,r=Math.random()*20;smoke.puff(k%3?puff.dark:puff.smoke,[at[0]+Math.cos(a)*r,6+k*1.6,at[2]+Math.sin(a)*r],[Math.cos(a)*16,14+k*.7,Math.sin(a)*16],when+.3+Math.random(),30+Math.random()*14,9,34)}
     if(sound)boom?.(Math.hypot(s.x-camera.position.x,s.z-camera.position.z)*.3,true)
   }
+  // Star shells hang on parachutes behind the ship they light up, a new one every nine seconds.
+  function stars(t,from,to){
+    for(const [start,end,code] of sea.stars||[]){
+      const s=state[fleet.index[code]]
+      if(!s||t<start||t>=end)continue
+      const eye=camera.position,dx=s.x-eye.x,dz=s.z-eye.z,l=Math.hypot(dx,dz)||1
+      for(let k=Math.floor(Math.max(from,to-1)*10)+1;k<=Math.floor(to*10);k++)for(let n=Math.floor(k/90)-3;n<=Math.floor(k/90);n++){
+        const age=k/10-n*9,side=Math.sin(n*2.4)*520,far=620+Math.sin(n*4.1)*180,at=[s.x+dx/l*far-dz/l*side,330-age*5.2,s.z+dz/l*far+dx/l*side]
+        smoke.puff(puff.flash,at,[0,0,0],k/10,.24,15,11)
+        if(k%4===0)smoke.puff(puff.smoke,at,[0,2,0],k/10,9,3,12)
+      }
+    }
+  }
   function fight(t,from,to,sound){
     const eye=camera.position
+    stars(t,from,to)
     for(const g of guns){
       if(t<g.from||t>=g.to)continue
       for(let k=Math.floor((from+g.shift)/g.period)+1;k<=Math.floor((to+g.shift)/g.period);k++)(metal[g.a]?salvo:broadside)(g,k*g.period-g.shift,t,eye,sound)
@@ -688,7 +702,7 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
       const at=fleet.at(ship.blast-.002)[i],[x,z]=world(at.x,at.y)
       if(!jumped&&lastT<ship.blast)ship.boom=clock
       if(!jumped&&lastT<ship.blast)explode({i,x,z},clock,true)
-      else if(jumped){ship.boom=-1e6;if(t<ship.blast+.35)explode({i,x,z},clock-9,false)}
+      else if(jumped){ship.boom=-1e6;if(t<ship.blast+founder+.03)explode({i,x,z},clock-9,false)}
       const glare=1.2*Math.exp(-(clock-(ship.boom??-1e6))*2.2)
       if(glare>.001){u.uFlash.value=glare;u.uFlashAt.value.set(x,z,6000)}
       seen=fleet.at(t)
@@ -701,6 +715,7 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
         u.uFlashAt.value.set(s.x,s.z,85)
       }
     })
+    if(dark)for(const [start,end,code] of sea.stars||[]){const s=state[fleet.index[code]];if(s&&t>=start&&t<end&&u.uFlash.value<.05){u.uFlash.value=dark*(.06+.01*Math.sin(clock*7)*Math.sin(clock*4.3));u.uFlashAt.value.set(s.x,s.z,260)}}
     smoke.flush();if(arrows)arrows.flush()
     lastT=t
 
@@ -770,8 +785,8 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
     if(air)air.draw(t,(kind,[x,y,z],q)=>{const d=Math.hypot(x-camera.position.x,y-camera.position.y,z-camera.position.z);if(d<9000)steel.add(kind,d<240?2:d<900?1:0,{x,y,z,q})})
     // Ships that blew up break in two and go down. Some stand on the bottom with bow and stern out of the water.
     if(steel)ships.forEach((ship,i)=>{
-      if(!metal[i]||!ship.blast||t<ship.blast||t>(ship.stands?Math.floor(ship.blast)+1:ship.blast+.32))return
-      const {x,y,h}=fleet.at(ship.blast-.002)[i],[wx,wz]=world(x,y),p=parts[i],k=ease((t-ship.blast)/(ship.stands?.2:.3)),s=Math.sin(h*rad),c=Math.cos(h*rad)
+      if(!metal[i]||!ship.blast||t<ship.blast||t>(ship.stands?Math.floor(ship.blast)+1:ship.blast+founder))return
+      const {x,y,h}=fleet.at(ship.blast-.002)[i],[wx,wz]=world(x,y),p=parts[i],k=ease((t-ship.blast)/(ship.stands?.2:founder-.02)),s=Math.sin(h*rad),c=Math.cos(h*rad)
       for(const half of [1,-1]){
         const up=half*k*(ship.stands?66:48)*rad,arm=p.length*.25*half
         yaw.setFromAxisAngle(v.set(0,1,0),(90-h)*rad);tilt.setFromEuler(euler.set(k*.3*half,0,up,'YZX'))

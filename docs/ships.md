@@ -15,10 +15,10 @@ The wall shows the ships in groups with one row of the best known ones each. `or
 
 ## Aircraft and airships
 
-`#ships?part=planes` shows 68 aircraft, `#ships?part=airships` 20 airships. [airRegister.js](../src/airRegister.js) gathers them, so a new one of these themes appears by itself. Only its country may be missing there; `src/land/register.test.js` says so. The address of one is `#ships?ship=air-` and its id, such as `#ships?ship=air-spirit`.
+`#ships?part=planes` shows 69 aircraft, `#ships?part=airships` 20 airships. [airRegister.js](../src/airRegister.js) gathers them, so a new one of these themes appears by itself. Only its country may be missing there; `src/land/register.test.js` says so. The address of one is `#ships?ship=air-` and its id, such as `#ships?ship=air-spirit`.
 
 - Texts, figures and sources are those of [early aviation](aviation.md), the [bombing of Germany](historical-maps.md#bombing-of-germany) and the [Zeppelins](zeppelins.md).
-- The 15 aircraft of the sea battles have theirs in [navalPlaneData.js](../src/navalPlaneData.js), mostly after History of War. They are the small models of the battles, with fewer details than the others. Figures of the Avenger's size and speed were not found there and are left out, as are some of the early Zero.
+- The 16 aircraft of the sea battles have theirs in [navalPlaneData.js](../src/navalPlaneData.js), mostly after History of War. They are the small models of the battles, with fewer details than the others. Figures of the Avenger's size and speed were not found there and are left out, as are some of the early Zero.
 - The first years of the Bf 109 G, Ju 88 and He 111 and that of the A6M5 are general knowledge.
 - Well-known aircraft without a model yet: the fighters of the First World War, the Spitfire, the Hurricane, the Ju 87 and the aircraft of the Soviet Union.
 

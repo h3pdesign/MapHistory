@@ -113,8 +113,8 @@ const openers={
       battle=(await import('./napoleon.js')).createNapoleon(notice,el=>adopt(el,'.battleTop'))
       adopt(document.querySelector('#battles'),'.battleTop')
     }
-    const [id,relief]=link.slice(1).split('-')
-    if(id&&id!=='battles')return battle.show(id,!!relief)
+    const [id,relief]=link.slice(1).split('?')[0].split('-'),phase=query(link).get('phase')
+    if(id&&id!=='battles')return battle.show(id,!!relief,phase===null?undefined:+phase)
     document.querySelector('#battle[open]')?.close()
     battle.overview()
   },
