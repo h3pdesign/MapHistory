@@ -3,6 +3,7 @@ import {language,onLanguage} from './i18n.js'
 import {download} from './export.js'
 import {explorers,face,summary} from './explorers.js'
 import {fetch} from './files.js'
+import {travellers} from './travellers.js'
 
 const text=(en,de)=>language==='de'?de:en
 export const dates=years=>language==='de'?years.replace('BCE','v. Chr.').replace('c. ','ca. '):years
@@ -83,14 +84,14 @@ export function catalogue(openRoute,showRoutes){
       if(known)button.querySelector('span').append(Object.assign(document.createElement('p'),{textContent:summary(known)}))
       button.prepend(known&&about.pictures[known[0]]?face(known[0]):document.createElement('i'))
       button.querySelector('time').textContent=dates(row.years)
-      button.querySelector('strong').textContent=row.people
+      button.querySelector('strong').textContent=travellers(row,language)
       button.querySelector('small').textContent=row[language]+' · '+row.count+text(' stops',' Stationen')
       button.onclick=()=>{dialog.close();openRoute([row])}
       const item=document.createElement('div'),check=document.createElement('input')
       item.className='archiveItem'
       check.type='checkbox'
       check.checked=picked.has(row.id)
-      check.setAttribute('aria-label',dates(row.years)+' · '+row[language]+' · '+row.people)
+      check.setAttribute('aria-label',dates(row.years)+' · '+row[language]+' · '+travellers(row,language))
       check.onchange=()=>{
         if(check.checked)picked.add(row.id)
         else picked.delete(row.id)
