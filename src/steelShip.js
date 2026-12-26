@@ -4,10 +4,11 @@ import {steel as modern,gunTypes as modernGuns} from './steelClasses.js'
 import {ironclads,ironGuns} from './ironclads.js'
 import {pacific,pacificGuns} from './pacificClasses.js'
 import {atlantic,atlanticGuns} from './atlanticClasses.js'
+import {kriegsmarine,kriegsmarineGuns} from './kriegsmarineClasses.js'
 import {isPlane,buildPlane,planeLength} from './aircraft.js'
 
 // Steel warships, built from the lists in steelClasses.js. The bow points to +x, starboard is +z, the water lies at y 0.
-const rad=Math.PI/180,steel={...modern,...ironclads,...pacific,...atlantic},gunTypes={...modernGuns,...ironGuns,...pacificGuns,...atlanticGuns}
+const rad=Math.PI/180,steel={...modern,...ironclads,...pacific,...atlantic,...kriegsmarine},gunTypes={...modernGuns,...ironGuns,...pacificGuns,...atlanticGuns,...kriegsmarineGuns}
 const smooth=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)}
 const mix=(a,b,k)=>a+(b-a)*k
 export const isSteel=kind=>kind in steel
