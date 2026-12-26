@@ -497,10 +497,11 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
         const spotAt=(e,n)=>{const q=g.clone().addScaledVector(middle.east,e*s).addScaledVector(middle.north,n*s),at=moonPlace(q);return onMoon(...at,height(site,at))}
         const around=[spotAt(1,0),spotAt(-1,0),spotAt(0,1),spotAt(0,-1)],flat=new V().crossVectors(around[0].clone().sub(around[1]),around[2].clone().sub(around[3])).normalize()
         const bump=Math.max(0,...around.map(q=>q.clone().sub(g).dot(flat)))
+        g.addScaledVector(flat,bump)
         if(name)seats.set(name,g)
         set(e.model,g,g.clone().add(middle.east).addScaledVector(middle.north,turn),share,0,flat,real*METRE)
         e.root.visible=true
-        cast(e,g,flat,s*.006+bump*1.3)
+        cast(e,g,flat,s*.006)
       }
       put(m.id,()=>standing(m),p,.085,metresOf(m.craft))
       for(const s of (m.s||[]).slice(1)){
