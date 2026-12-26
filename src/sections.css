@@ -91,7 +91,13 @@
 .tabbed .brand:focus-visible,.sectioned .brand:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
 .tabbed .brand:not(#_){color:var(--text);text-decoration:none}
 /* Eight tabs leave no room for the words beside the two globe buttons. */
-@media(min-width:901px) and (max-width:1300px){#atlas.tabbed .projections span{display:none}}
+@media(min-width:901px) and (max-width:1380px){#atlas.tabbed .projections span{display:none}}
+/* Nor for the logo beside the list of battles. */
+@media(min-width:901px) and (max-width:1100px){
+  #battle.tabbed :is(.brand,.musicChoice span){display:none}
+  #battle.tabbed .musicChoice{padding:0}
+  #battle.tabbed #battleChoice{font-size:14px}
+}
 
 /* The way back stands first in every header, and not at all on a start page with nothing before it. */
 .goBack.icon:not(#_#_){display:grid;place-items:center;flex:none;width:36px;height:36px;min-width:0;padding:0;border:1px solid var(--edge);border-radius:9px;background:none;color:var(--accent)}

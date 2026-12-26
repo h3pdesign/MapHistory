@@ -5,6 +5,7 @@ import {battleOf,battles,loadBattle} from '../src/battles/index.js'
 import {vessels,shipsOf,listed} from '../src/ships.js'
 import {steelSize} from '../src/steelShip.js'
 import {approximate} from '../src/kriegsmarineClasses.js'
+import {modelOf} from '../src/shipModel.js'
 import {isOared} from '../src/oaredShip.js'
 import {sizes} from '../src/voyageModels.js'
 
@@ -39,7 +40,7 @@ for(const line of [...lines('data/ships.txt'),...liners]){
   else e[field]=cells(rest)
 }
 const types=new Map(lines('data/ship-types.txt').flatMap(l=>{const [kinds,...rest]=cells(l);return kinds.split(' ').map(k=>[k,rest])}))
-const weapons=(text,line)=>text.split(';').map(w=>/^(ram|~?\d+( planes|x\S+( \S+)?))$/.test(w.trim())?w.trim():fail('Not a weapon: '+w+' in '+line))
+const weapons=(text,line)=>text.split(';').map(w=>/^(ram|(~?\d+|\?)( planes|x\S+( \S+)?))$/.test(w.trim())?w.trim():fail('Not a weapon: '+w+' in '+line))
 // Exact types and guns, see the first lines of data/ship-guns.txt
 const gunSource=new Map,usual=[],exact=new Map,glossary=[],arms=[]
 for(const line of lines('data/ship-guns.txt')){
@@ -90,7 +91,7 @@ for(const b of battles.filter(b=>b.sea).sort((a,b)=>a.year-b.year)){
     const [army,word,unit]=d.units[i],flag=banners[s.code]??ensigns[army]??null,record=d.records?.[unit]||[]
     const country=flag?countryOf[flag]||fail('No country for the flag '+flag):ancient[d.armies[army]]||fail('No country for '+d.armies[army])
     const steel=steelSize(s.kind),british=['white','blueEnsign','red'].includes(flag)
-    const model=steel?{kind:s.kind}:{kind:s.kind,look:s.look||'',...(s.old&&{old:true}),...(nations[army]&&{nation:nations[army]})}
+    const model=steel?{kind:s.kind}:{kind:s.kind,look:s.look||'',...(modelOf[s.hull+' '+s.kind]&&{hull:s.hull}),...(nations[army]&&{nation:nations[army]})}
     if(flag)model.flag=flag
     if(!steel&&british)model.jack=jack
     const [,leader,guns,losses,split,fate]=record
@@ -98,7 +99,7 @@ for(const b of battles.filter(b=>b.sea).sort((a,b)=>a.year-b.year)){
     const men=!!d.sea.men,kind=kindOf(s.kind,word),power=typeof guns==='number'?guns:0
     // The Greeks at Salamis go by their cities, not by ships.
     if((numbered.test(s.name)||b.id==='salamis')&&word!=='Destroyer or torpedo boat'){
-      const key=[country,s.kind,s.look||'',s.old?1:0].join(' ')
+      const key=[country,s.kind,s.look||'',modelOf[s.hull+' '+s.kind]?s.hull:''].join(' ')
       if(!unnamed.has(key))unnamed.set(key,{country,kind,model,form:s.kind,word,all:new Map(),year:b.year,last:b.year})
       const t=unnamed.get(key);t.last=b.year;t.all.set(b.id,(t.all.get(b.id)||0)+1);return
     }
@@ -123,7 +124,7 @@ for(const id of listed)for(const name of new Set(shipsOf(id).map(s=>s.name).filt
 }
 
 const exactUsed=new Set,index=[],details={},pictures=new Map(),used=new Set
-const pictureOf=({own,...m})=>{const key=m.model==='voyage'?m.name:m.model==='liner'?'liner-'+m.name:[m.old?'old':'',m.kind,m.look,m.nation||'',m.flag].filter(Boolean).join('-').toLowerCase();pictures.set(key,m);return key}
+const pictureOf=({own,...m})=>{const key=m.model==='voyage'?m.name:m.model==='liner'?'liner-'+m.name:[m.hull,m.kind,m.look,m.nation||'',m.flag].filter(Boolean).join('-').toLowerCase();pictures.set(key,m);return key}
 function add(id,row,more){
   if(used.has(id))fail('Two ships with the id '+id)
   used.add(id)
@@ -144,8 +145,8 @@ function typeOf(id,model){
   const e=exact.get(id)||exact.get('~'+model)
   if(!e)return {}
   exactUsed.add(e)
-  const kind=explained(e.type[0])
-  return {type:e.type,...kind&&{kind},...e.arms!=null&&{arms:e.arms}}
+  const kind=e.type[0]&&explained(e.type[0])
+  return {...e.type[0]&&{type:e.type},...kind&&{kind},...e.arms!=null&&{arms:e.arms}}
 }
 const pages=new Map
 ships.forEach(s=>{

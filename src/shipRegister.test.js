@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync,readdirSync} from 'node:fs'
 import {battles,loadBattle} from './battles/index.js'
+import {gunBadge,gunBand} from './shipGuns.js'
 import {listed,shipsOf,vessels,flies} from './ships.js'
 import {sectionOf} from './links.js'
 
@@ -44,7 +45,7 @@ test('every ship names her type in both languages, and guns can be read',()=>{
     assert.ok(d.type?.length===2&&d.type.every(Boolean),`${id} has no type`)
     if(d.arms!=null)assert.ok(arms[d.arms],id)
   }
-  for(const {w} of arms)for(const text of w)assert.match(text,/^(ram|~?\d+ planes|\d+x[\d.]+(in|cm|mm|pdr|livre)( (c|s|aa|tt|lower|middle|upper|main|ends|\d+t[1-4](\+\d+t[1-4])*))?)$/)
+  for(const {w} of arms)for(const text of w)assert.match(text,/^(ram|~?\d+ planes|(\d+|\?)x[\d./]+(in|cm|mm|pdr|livre|libra)( (c|s|aa|tt|lower|middle|upper|spar|main|ends|\d+t[1-4](\+\d+t[1-4])*))?)$/)
   assert.deepEqual(ships['victory-1795'].type,['First-rate ship of the line, 100 guns','Linienschiff ersten Ranges, 100 Kanonen'])
   assert.equal(ships.bismarck.type[0],'Bismarck-class battleship')
 })
@@ -86,4 +87,12 @@ test('events and themes of the ships exist in the history',()=>{
   for(const s of index)for(const i of ships[s.id].events||[])assert.ok(events[i],s.id)
   const marks=new Set(readdirSync(new URL('./maps/',import.meta.url)).map(f=>/area:\{id:'(.+?)'/.exec(readFileSync(new URL('./maps/'+f,import.meta.url),'utf8'))?.[1]))
   for(const s of index)for(const mark of s.a||'')assert.ok(marks.has(mark),`${s.id}: ${mark}`)
+})
+
+test('guns have one scale of colours',()=>{
+  assert.deepEqual(['30x36livre lower','28x18pdr upper','18x9pdr ends','2x6pdr ends'].map(w=>gunBand(w).level),[6,4,2,1])
+  assert.deepEqual(['8x38cm 4t2','8x8in 4t2','105x2cm aa'].map(w=>gunBand(w).level),[6,4,1])
+  assert.equal(gunBand('8x53.3cm tt'),undefined)
+  assert.deepEqual([120,98,74,50,32,18].map(n=>gunBadge(n).level),[6,5,4,3,2,1])
+  assert.equal(gunBadge(0,['12x15cm 6t2','8x38cm 4t2']).words[0],'8 × 38 cm')
 })

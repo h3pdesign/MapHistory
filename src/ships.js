@@ -1,5 +1,5 @@
 import {geoDistance,geoInterpolate} from 'd3-geo'
-import {SHEET,SEA,airship,balloon,bathyscaphe,bismarck,boat,britishShip,canoe,capsule,dhow,dinghy,doubleCanoe,egyptian,galley,junk,longship,marks,near,plane,raft,reed,sailing,solid,steamer,submarine,warship} from './shipArt.js'
+import {edges,SHEET,SEA,airship,balloon,bathyscaphe,bismarck,boat,britishShip,canoe,capsule,dhow,dinghy,doubleCanoe,egyptian,galley,junk,longship,marks,near,plane,raft,reed,sailing,solid,steamer,submarine,warship} from './shipArt.js'
 import {shipStyle} from './shipSize.js'
 
 // The vessels of the expeditions, drawn like the real ones where their look is known, otherwise like the type of their
@@ -19,7 +19,7 @@ const flags={
 const lateens=(...tops)=>tops.map(([x,top,wide])=>({x,top,wide,lateen:true}))
 const carrack=({mark=null,colour='#7a4a26',sign=flags.castile,bands=[[4,3,'#2a1a10'],[14,3,'#2a1a10']],tall=8,top=true,tint}={})=>sailing({build:'carrack',hull:{colour,bands},mark,colour:tint,jibs:0,sprit:[196,70],top:sign,
   masts:[{x:44,top:44,wide:44,lateen:true,mark:null},{x:94,top:tall,wide:66,square:top?2:1,nest:24,pole:12,belly:11},{x:146,top:34,wide:44,square:1,pole:10}]})
-const galleon=({mark=null,colour='#80502a',bands=[[3,4,'#c8a23c'],[11,3,'#8f2a20']],sign,ports=7,build='galleon',tint}={})=>sailing({build,hull:{colour,bands,ports:ports&&{down:20,n:ports,size:4.6}},mark,colour:tint,jibs:0,sprit:[198,84],flag:sign,top:sign,
+const galleon=({mark=null,colour='#80502a',bands=[[3,4,'#c8a23c'],[11,3,'#8f2a20']],sign,ports=7,hull={},build='galleon',tint}={})=>sailing({build,hull:{colour,bands,ports:ports&&{down:20,n:ports,size:4.6},...hull},mark,colour:tint,jibs:0,sprit:[198,84],flag:sign,top:sign,
   masts:[{x:36,top:34,wide:40,lateen:true,mark:null},{x:84,top:4,wide:62,square:3,nest:44},{x:138,top:16,wide:50,square:2,nest:36}]})
 // Ships of the 18th and 19th centuries with three masts. The last mast of a bark has no square sails.
 const full=({colour='#9a6a35',bands=[[1,5,'#2a1d14']],ports,sign,build='bark',mizzen=2,clear=44,n=3,funnels,top,hull={},tall=0,tint,jibs=3,mast})=>sailing({build,hull:{colour,bands,ports,...hull},funnels,colour:tint,jibs,flag:sign,top,masts:[
@@ -69,17 +69,17 @@ export const vessels={
   englishcarrack:['English ship of the 16th century','Englisches Schiff des 16. Jahrhunderts',carrack({sign:flags.england,colour:'#77491f',bands:[[4,3,'#1f5a3a'],[10,3,'#f0ead8']]})],
   galleon:['Spanish galleon','Spanische Galeone',galleon({mark:spain,sign:flags.burgundy,colour:'#6d4222'})],
   goldenhind:['Golden Hind','Golden Hind',galleon({sign:flags.england,colour:'#8a5a30',bands:[[2,5,'#c8302a'],[7,5,'#e8bf45'],[14,2,'#2a1a10']]})],
-  vasa:['Vasa','Vasa',galleon({sign:flags.sweden,colour:'#7a4526',bands:[[2,7,'#b5322c'],[9,2,'#e0b545'],[12,3,'#b5322c']],ports:11})],
+  vasa:['Vasa','Vasa',galleon({hull:{...edges.vasa,ports:[{down:10.5,n:12,size:4},{down:18.5,n:12,size:4}]},sign:flags.sweden,colour:'#7a4526',bands:[[2,7,'#b5322c'],[9,2,'#e0b545'],[12,3,'#b5322c']]})],
   bautista:['San Juan Bautista','San Juan Bautista',galleon({sign:flags.burgundy,colour:'#5f3a20',bands:[[2,4,'#d6a03a'],[8,4,'#8f2a20']]})],
   gabriel:['Gabriel','Gabriel',small('#7a4a26',[{x:78,top:34,wide:50,lateen:true},{x:122,top:24,wide:52,square:2}],flags.england,{jibs:0})],
-  halvemaen:['Halve Maen','Halve Maen',galleon({sign:flags.dutch,colour:'#a8743a',bands:[[2,5,'#2f7a4a'],[7,4,'#e8bf45'],[12,4,'#c8302a']],ports:4})],
-  dutchship:['Dutch sailing ship','Niederländisches Segelschiff',galleon({sign:flags.holland,colour:'#96652f',bands:[[2,5,'#2f6a45'],[8,3,'#e0b545']],ports:5})],
-  indiaman:['Dutch East Indiaman','Niederländischer Ostindienfahrer',galleon({sign:flags.holland,colour:'#8a5a2c',bands:[[2,6,'#2f6a45'],[8,3,'#e8c45a'],[24,4,'#22180f']],ports:9})],
-  englishship:['English sailing ship','Englisches Segelschiff',galleon({sign:flags.england,colour:'#7f5128',bands:[[2,5,'#23211f'],[8,3,'#e0b545']],ports:5})],
+  halvemaen:['Halve Maen','Halve Maen',galleon({hull:edges.dutch,sign:flags.dutch,colour:'#a8743a',bands:[[2,5,'#2f7a4a'],[7,4,'#e8bf45'],[12,4,'#c8302a']],ports:4})],
+  dutchship:['Dutch sailing ship','Niederländisches Segelschiff',galleon({hull:edges.dutch,sign:flags.holland,colour:'#96652f',bands:[[2,5,'#2f6a45'],[8,3,'#e0b545']],ports:5})],
+  indiaman:['Dutch East Indiaman','Niederländischer Ostindienfahrer',galleon({hull:edges.indiaman,sign:flags.holland,colour:'#8a5a2c',bands:[[2,6,'#2f6a45'],[8,3,'#e8c45a'],[24,4,'#22180f']],ports:9})],
+  englishship:['English sailing ship','Englisches Segelschiff',galleon({hull:edges.english,sign:flags.england,colour:'#7f5128',bands:[[2,5,'#23211f'],[8,3,'#e0b545']],ports:5})],
   koch:['Russian koch','Russische Kotsche',small('#8d6236',[{x:98,top:26,wide:70,square:1,belly:11}],null,{sprit:null,jibs:0,hull:{edge:[[40,112],[70,128],[130,128],[164,110]],bands:[[3,4,'#5f3f20']]}})],
   strug:['Russian river boat','Russisches Flussboot',boat({sail:'#e8dcc0',mast:1,colour:'#8d6236',band:'#5f3f20',crew:6})],
   frederik:['Holstein ship on the Volga','Holsteinisches Schiff auf der Wolga',boat({sail:'#efe3c6',mast:2,colour:'#94652f',band:'#2b4b9b',crew:6})],
-  lineship:['HMS Centurion','HMS Centurion',full({build:'galleon',colour:'#b07a35',bands:[[2,5,'#23211f'],[13,2,'#23211f'],[27,4,'#23211f']],ports:{down:19,n:11,size:5},sign:flags.navy,clear:16,tall:-2})],
+  lineship:['HMS Centurion','HMS Centurion',full({build:'galleon',hull:edges.twodecker,colour:'#b07a35',bands:[[2,5,'#23211f'],[13,2,'#23211f'],[27,4,'#23211f']],ports:[{down:10,n:10,size:4.2},{down:19,n:11,size:5}],sign:flags.navy,clear:16,tall:-2})],
   packet:['St Peter','St. Peter',twoMasts({colour:'#8a5a30',bands:[[2,5,'#23211f']],sign:flags.russia})],
   endeavour:['HMS Endeavour','HMS Endeavour',britishShip('endeavour')],
   resolution:['HMS Resolution','HMS Resolution',britishShip('resolution')],

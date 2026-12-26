@@ -216,8 +216,7 @@ export function hull(c,{edge,colour=WOOD,bow=[178,142],stern=[-4,140],feet=[34,1
     const plank=(down,tint,width)=>{c.beginPath();c.moveTo(first[0]-20,a+down);c.quadraticCurveTo((first[0]+last[0])/2,2*b-(a+d)/2+down,last[0]+20,d+down);c.strokeStyle=tint;c.lineWidth=width;c.stroke()}
     for(let down=5;down<60;down+=6)plank(down,'#00000024',1)
     for(const [down,width,tint] of bands)plank(down+width/2,tint,width)
-    if(ports){
-      const {down,n,colour:tint='#1c1613',size=5,from=.16,to=.84}=ports
+    for(const {down,n,colour:tint='#1c1613',size=5,from=.16,to=.84} of ports?[ports].flat():[]){
       for(let i=0;i<n;i++){
         const u=from+(to-from)*i/(n-1),x=first[0]-20+(last[0]-first[0]+40)*u,y=(1-u)**2*a+2*u*(1-u)*(2*b-(a+d)/2)+u*u*d+down
         block(c,x-size/2,y-size/2,size,size,tint)
@@ -260,6 +259,12 @@ export const edges={
   caravel:{edge:[[22,98],[58,106],[60,116],[118,121],[170,107]],bow:[176,138]},
   carrack:{edge:[[18,82],[56,90],[57,104],[76,106],[77,119],[124,121],[130,101],[176,92],[172,104],[160,112]],sheer:[96,121,104],bow:[166,138]},
   galleon:{edge:[[16,78],[48,88],[49,99],[78,104],[79,115],[128,117],[131,107],[160,107],[161,114],[188,109],[186,115],[164,124]],sheer:[90,118,108],bow:[164,142]},
+  // Seventeenth century by country, laid over the galleon. body holds the measures of byBuild in voyageModels.js that differ.
+  dutch:{edge:[[17,66],[44,80],[45,92],[72,103],[73,113],[134,119],[139,110],[164,107],[186,105],[184,112],[164,124]],sheer:[80,125,104],bow:[166,142],body:{entry:.26,full:2.6,transom:.42,home:.3}},
+  indiaman:{edge:[[14,74],[36,84],[37,93],[82,103],[83,112],[134,116],[135,106],[164,103],[165,110],[187,106],[185,113],[166,124]],sheer:[88,121,104],bow:[167,142],body:{entry:.22,full:2.8,transom:.62,home:.12}},
+  vasa:{edge:[[12,54],[30,62],[31,72],[52,80],[53,91],[84,101],[85,111],[130,115],[131,103],[158,103],[159,111],[194,108],[191,114],[162,124]],sheer:[82,122,106],bow:[163,142],body:{entry:.32,full:2.1,transom:.44,home:.36,vh:.54}},
+  english:{edge:[[18,84],[52,92],[53,101],[86,107],[87,116],[122,118],[123,109],[162,107],[163,113],[188,101],[186,110],[165,124]],sheer:[92,119,106],bow:[164,142],body:{entry:.34,full:2.2,transom:.64,home:.3}},
+  twodecker:{edge:[[16,90],[60,96],[61,102],[94,105],[95,111],[122,111],[123,104],[166,102],[167,107],[186,99],[184,108],[167,122]],sheer:[96,112,103],bow:[168,140],body:{entry:.24,full:2.6,transom:.66,home:.2}},
   round:{edge:[[20,96],[54,106],[104,117],[150,108],[172,92]],curve:true,bow:[176,140]},
   liner:{edge:[[20,112],[60,118],[120,119],[172,108]],curve:true,bow:[168,136],stern:[4,146]},
   small:{edge:[[46,122],[80,128],[120,128],[156,117]],curve:true,bow:[158,146],feet:[56,146],stern:[0,146]}

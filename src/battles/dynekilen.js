@@ -84,7 +84,7 @@ for(const [code,k] of Object.entries(start)){
 }
 
 export default seaBattle({
-  old:true,paths,
+  paths,
   id:'dynekilen',title:['Battle of Dynekilen','Gefecht im Dynekilen'],colours:['#a81f2d','#2459a8'],
   commands:['Tordenskiold','Strömstierna'],
   plan:{height:900,drawn:true,coast:true},

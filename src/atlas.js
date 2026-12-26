@@ -225,7 +225,7 @@ export function createAtlas(){
   const alpha=get('oldAlpha'),old=get('oldSheet')
   el.querySelector('.sheetControl').prepend(tonePicker().label)
   onTone(()=>draw())
-  let paint,preview,pinned=false,blend=0
+  let keyWidth=0,paint,preview,pinned=false,blend=0
   function sheet(){
     get('tiltValue').textContent=angle.value+'°'
     angle.style.setProperty('--pct',Number(angle.value)/55*100+'%')
@@ -488,6 +488,7 @@ export function createAtlas(){
   })
   function modeLabels(){
     screenLabel()
+    keyWidth=0
     get('routeKey').textContent=language==='de'?'━━ See   ┅┅ Land / Eis   ··· Hafen / Luft   ┅· Fluss':'━━ Sea   ┅┅ Land / ice   ··· Port / air   ┅· River'
     get('atlasTitle').textContent=historical?(language==='de'?'Weltgeschichte':'History of the World'):'Discovering the World'
     get('switchAtlas').replaceChildren(historical?'Discovering the World':language==='de'?'Weltgeschichte':'History of the World',createElement(ArrowRight))
@@ -858,6 +859,7 @@ export function createAtlas(){
     // Reserve room for controls and fit each label around earlier place names.
     const boxes=[[w-66,h-180,w,h],[0,h-31,w,h],...moored]
     boxes.push([0,0,83,98])
+    if(!key.hidden)boxes.push([0,h-76,keyWidth||=key.offsetWidth+16,h])
     let beside=[]
     if(!tour)boxes.push([w-340,0,w,100])
     else if(!pin.hidden){

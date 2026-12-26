@@ -406,3 +406,26 @@ static half4 drawnInk(float2 place,float2 size,texture2d<half> picture) {
     float a=phi*phi,b=a*a,wide=.8707f-.131979f*a+b*(-.013791f+b*(.003971f*a-.001529f*b));
     return drawnInk(float2((p.x/radii.x+middle.z*wide)*radii.y,-(rise+middle.y)*radii.y*radii.w),size.zw,picture);
 }
+
+// The guns of the land battles, see TV/BattleGuns.swift. The light follows src/battleGuns.js.
+struct GunPlace {float4 x,y,z,eye,sun,army;};
+struct GunCorner {packed_short3 at;short pad;packed_char3 normal;char metal;uchar4 colour;};
+struct GunPoint {float4 position [[position]];float3 normal,colour;float metal;};
+
+vertex GunPoint gunVertex(uint id [[vertex_id]],constant GunPlace &g [[buffer(0)]],const device GunCorner *corners [[buffer(1)]]) {
+    GunCorner c=corners[id];
+    float4 p=float4(float3(short3(c.at))/16383,1);
+    float4 paint=float4(c.colour)/255;
+    // A corner without a colour of its own takes that of the army.
+    return {float4(dot(p,g.x),dot(p,g.y),dot(p,g.z),1),float3(char3(c.normal))/127,paint.a>.5f ? paint.rgb:g.army.rgb,float(c.metal)/127};
+}
+fragment float4 gunInk(GunPoint p [[stage_in]],constant GunPlace &g [[buffer(0)]]) {
+    if(length_squared(p.normal)<.01f)return float4(p.colour,1);
+    float3 n=normalize(p.normal);
+    // Thin parts show both sides.
+    if(dot(n,g.eye.xyz)<0)n=-n;
+    float3 base=pow(p.colour,2.2f),sky=mix(float3(.46,.42,.31),float3(1,.96,.83),n.y*.5f+.5f);
+    float light=saturate(dot(n,g.sun.xyz)),shine=pow(saturate(dot(n,normalize(g.eye.xyz+g.sun.xyz))),24);
+    float3 lit=base*(1-.55f*p.metal)*(sky*1.46f+float3(1,.9,.72)*light*1.9f)+mix(float3(.04),base,p.metal)*shine*2.4f;
+    return float4(pow(saturate(lit),1/2.2f),1);
+}

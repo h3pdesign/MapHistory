@@ -1,10 +1,11 @@
 # Exact type and guns of ships in the ships register. Read by scripts/ships.mjs.
 # @key address title        a source
 # < country kinds | first year | last year | guns | source | weapons      the usual guns of a class under sail, taken for a ship with this number of guns
+# An empty type leaves the one that follows from navy and guns.
 # ids or ~model of src/battles | type in English | type in German | year the guns are given for | source | weapons
-#   weapons, separated by ";": number x calibre place. Calibre: 15in, 38cm, 75mm, 32pdr, 36livre, swivel. 9pdrc is a carronade.
+#   weapons, separated by ";": number x calibre place. Calibre: 15in, 38cm, 75mm, 32pdr, 36livre (French), 36libra (Spanish), 36/30/24pdr for mixed ones. ?x24pdr: number not known.
 #   An empty source: written from general reference knowledge, not yet compared with a source; the page says so.
-#   place: 4t2 four twin turrets (joined by "+"), c casemates, s single mounts, aa anti-aircraft, tt torpedo tubes, lower middle upper quarter forecastle main ends: decks of a ship under sail.
+#   place: 4t2 four twin turrets (joined by "+"), c casemates, s single mounts, aa anti-aircraft, tt torpedo tubes, lower middle upper spar main ends: decks of a ship under sail.
 #   ~80 planes: aircraft. ram: a ram at the bow.
 
 @vasamuseet https://www.vasamuseet.se/en/explore/vasa-history/machine-of-war Vasa Museum, A machine of war
@@ -37,6 +38,12 @@
 @danfs https://archive.org/details/dictionaryofamer01wash Dictionary of American Naval Fighting Ships, US Navy
 @wilson https://archive.org/details/ironcladsinactio0001wils H. W. Wilson, Ironclads in Action, vol. 1, 1896
 
+@clowes2 https://archive.org/details/royalnavyhistory02clowuoft William Laird Clowes, The Royal Navy, vol. 2, gun establishment of 1677
+@james2 https://archive.org/details/navalhistoryofgr02jameuoft William James, The Naval History of Great Britain, vol. 2, p. 51, guns of the Spanish ships taken at Cape St Vincent
+@tuxen https://archive.org/details/dendanskeognorsk00tuxe J. C. Tuxen, Den danske og norske Sømagt, 1875
+< england line | 1660 | 1699 | 100 | clowes2 | 26x42pdr lower;28x18pdr middle;44x6pdr upper;2x3pdr ends
+< england line | 1660 | 1699 | 90 | clowes2 | 26x32pdr lower;26x18pdr middle;36x6pdr upper;2x3pdr ends
+< england line | 1660 | 1699 | 70 | clowes2 | 26x32pdr lower;26x12pdr upper;14x6pdr ends;4x3pdr ends
 < england,britain line | 1700 | 1755 | 100 | james1716 | 28x42pdr lower;28x24pdr middle;28x12pdr upper;16x6pdr ends
 < england,britain line | 1700 | 1755 | 90 | james1716 | 26x32pdr lower;26x18pdr middle;26x9pdr upper;12x6pdr ends
 < england,britain line | 1700 | 1755 | 80 | james1716 | 26x32pdr lower;26x12pdr middle;24x6pdr upper;4x6pdr ends
@@ -44,6 +51,13 @@
 < england,britain line | 1700 | 1755 | 60 | james1716 | 24x24pdr lower;26x9pdr upper;10x6pdr ends
 < england,britain line | 1700 | 1755 | 50 | james1716 | 22x18pdr lower;22x9pdr upper;6x6pdr ends
 < britain line | 1756 | 1819 | 100 | clowes3 | 30x32pdr lower;28x24pdr middle;30x18pdr upper;12x12pdr ends
+< britain line | 1756 | 1819 | 90 | clowes3 | 26x32pdr lower;26x18pdr middle;26x12pdr upper;12x12pdr ends
+< britain line | 1779 | 1819 | 98 |  | 28x32pdr lower;30x18pdr middle;30x12pdr upper;10x12pdr ends
+< britain line | 1780 | 1819 | 80 | clowes3 | 30x32pdr lower;32x24pdr upper;18x12pdr ends
+< britain line,frigate | 1756 | 1819 | 44 | clowes3 | 20x18pdr lower;22x12pdr upper;2x6pdr ends
+< spain line | 1779 | 1819 | 112 | james2 | 30x36libra lower;32x18libra middle;32x12libra upper;18x8libra ends
+< spain line | 1779 | 1819 | 80 | james2 | 30x36libra lower;32x18libra upper;18x8libra ends
+< spain line | 1779 | 1819 | 74 | james2 | 28x24libra lower;30x18libra upper;16x8libra ends
 < britain line | 1756 | 1819 | 74 | clowes3 | 28x32pdr lower;28x18pdr upper;18x9pdr ends
 < britain line | 1756 | 1819 | 64 | clowes3 | 26x24pdr lower;26x18pdr upper;12x9pdr ends
 < britain line | 1756 | 1819 | 50 | clowes3 | 22x24pdr lower;22x12pdr upper;6x6pdr ends
@@ -425,3 +439,8 @@ carpathia | Passenger steamer | Passagierdampfer
 ? ocean liner | Ocean liners carried passengers and mail on fixed days between the continents. | Ozeandampfer brachten Passagiere und Post an festen Tagen zwischen den Kontinenten.
 ? bathyscaphe | A steel sphere for the crew hangs below a float of petrol, which is lighter than water. | Eine Stahlkugel für die Besatzung hängt unter einem Auftriebskörper mit Benzin, das leichter ist als Wasser.
 ? whaleboat | A light boat, pointed at both ends, that could be rowed ahead and astern. | Ein leichtes, an beiden Enden spitzes Boot, das vorwärts und rückwärts gerudert werden konnte.
+
+krona-1676 | | | 1676 | tuxen | 34x36/30/24/12pdr lower;36x24pdr middle;36x12pdr upper;20x6pdr ends
+fredericus-iv elephant-1710 | | | 1709 | tuxen | ?x36pdr lower
+dannebroge justitia tre-lover-1710 prinds-christian-1710 sophia-hedevig wenden dronning-louisa haffru beskjermer ebenetzer | | | 1709 | tuxen | ?x24pdr lower
+santisima-trinidad-1797 | Four-decked ship of the line, 136 guns | Vierdecker-Linienschiff, 136 Kanonen | 1797 | james2 | 30x36libra lower;32x18libra middle;32x12libra upper;32x8libra spar

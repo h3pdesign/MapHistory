@@ -111,7 +111,7 @@ HAV 2 6 2.6 560 340 30; 3.4 650 260 60; 4.2 740 200 70; 4.8 760 190 75; 6 770 18
 HOJ 2 6 2.6 545 300 10; 3.4 530 150 355; 4.2 530 50 0; 4.6 530 31 0; 6 530 30 0`)
 
 export default seaBattle({
-  old:true,paths,gone:{MEE:3.4,ARE:3,LIN:4.6,PEL:4.99,LAM:4.99},
+  paths,gone:{MEE:3.4,ARE:3,LIN:4.6,PEL:4.99,LAM:4.99},
   id:'fehmarn',title:['Battle of Fehmarn','Seeschlacht bei Fehmarn'],colours:['#a81f2d','#2459a8','#b86a08'],
   commands:['Mund','Wrangel','Thijssen'],
   plan:{height:900,drawn:true},
