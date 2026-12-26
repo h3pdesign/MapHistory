@@ -1,0 +1,104 @@
+import {european} from './europeanModels.js'
+
+// Paris from above between Henri IV and the Revolution, first of all around 1700. See src/rome3d.js for what each entry means.
+// The outlines and years come from data/plans/paris.txt, what the plan leaves out from data/plans/paris-town.txt, the ground
+// from scripts/city3d.py. A city drawn in this way also has:
+//   town    its houses and trees come from scripts/cityhouses.py, each house on a street
+//   fields  the country is drawn as striped fields, see fields() in src/cityView.js
+//   labels  'light' writes the names in white with a dark edge
+//   models  as in Rome; more: axis  direction of the choir, clockwise from north
+//                             towers [along, across, width, height, top]: along and across as parts of the length and width
+//                             dome   [longitude, latitude, radius, height]     tint  colour of the walls     roof  'slate' or 'tile'
+const known={
+  notredame:['Ville de Paris','https://www.paris.fr/pages/a-chacun-sa-tour-notre-dame-de-paris-33196'],
+  invalides:['Musée de l’Armée','https://www.musee-armee.fr/fileadmin/user_upload/Documents/Support-Visite-Fiches-Objets/Fiches-periode-louis-XIV/dome-presentation-GB.pdf'],
+  jacques:['Ville de Paris','https://www.paris.fr/pages/sept-choses-a-savoir-sur-la-tour-saint-jacques-23432'],
+  bastille:['Ville de Paris','https://www.paris.fr/pages/petites-et-grandes-histoires-de-la-bastille-15995']
+}
+const tile={roof:'tile'},parish=(axis,towers=[],more)=>({axis,towers,...more})
+export const paris3d={
+  id:'paris',name:['Paris','Paris'],span:[1610,1789],usual:1700,shapes:european,town:true,fields:true,labels:'light',
+  ground:{file:'plans/paris.dem',west:2.275,south:48.815,east:2.405,north:48.897,nx:394,ny:377,far:{cells:72,reach:110}},
+  river:26.5,water:'',waterName:['Seine','Seine'],waterAt:[2.3735,48.8437],beyond:'plans/paris-river',heart:[2.3470,48.8580],country:'#a9ad6c',haze:'#d3d8c8',fog:[9000,30000],
+  streams:{'Bièvre':5},
+  bridges:'^(Pont |Petit Pont)',
+  // Bridges that carried houses, and the year when the last were gone.
+  housed:{'Pont Notre-Dame':1786,'Pont au Change':1788,'Pont Saint-Michel':1809,'Pont Marie':1788,'Petit Pont':1718},
+  gates:/^Porte /,squareGates:true,
+  houses:()=>({kind:'northern'}),clear:[],
+  walls:{default:[8,null,'limestone',70],'Wall of the Farmers-General':[3.3,null,'limestone',0]},
+  sights:[
+    [['Whole city','Ganze Stadt'],2.3415,48.8570,6900,-3,,.82],
+    [['Île de la Cité','Île de la Cité'],2.3470,48.8553,900,40],
+    [['Notre-Dame','Notre-Dame'],2.3497,48.8530,420,75],
+    [['Louvre and Tuileries','Louvre und Tuilerien'],2.3335,48.8617,1250,20],
+    [['Pont Neuf','Pont Neuf'],2.3415,48.8572,480,110],
+    [['Place Vendôme','Place Vendôme'],2.32944,48.86747,520,20,1702],
+    [['Champs-Élysées','Champs-Élysées'],2.3165,48.8665,1500,-70,1670],
+    [['Invalides','Invalides'],2.3127,48.8558,900,15,1676],
+    [['Luxembourg','Luxembourg'],2.3370,48.8472,800,0,1625],
+    [['Val-de-Grâce','Val-de-Grâce'],2.3420,48.8404,480,60,1667],
+    [['Place Royale (des Vosges)','Place Royale (des Vosges)'],2.36549,48.8556,520,20,1612],
+    [['Bastille','Bastille'],2.3692,48.8531,480,-50],
+    [['Les Halles','Les Halles'],2.3465,48.8622,560,30],
+    [['Salpêtrière','Salpêtrière'],2.3643,48.8389,700,-20,1656],
+    [['Montmartre','Montmartre'],2.3412,48.8862,900,170]
+  ],
+  periods:[[1615,['Henri IV and Marie de Médicis','Heinrich IV. und Maria von Medici']],[1650,['Mazarin','Mazarin']],[1700,['Louis XIV','Ludwig XIV.']],[1750,['Louis XV','Ludwig XV.']],[1789,['Revolution','Revolution']]],
+  models:{
+    'Notre-Dame':['church',69,known.notredame,parish(116,[[-.44,-.27,.26,1,'flat'],[-.44,.27,.26,1,'flat']],{ridge:43,buttress:true,spire:[.08,78]})],
+    'Sainte-Chapelle':['church',42,null,parish(119,[],{ridge:42,plain:true,spire:[.1,70]})],
+    'Palais de la Cité':['palace',22],
+    'Saint-Germain-des-Prés':['church',44,null,parish(99,[[-.42,0,.3,1,'spire']],{ridge:24})],
+    'Saint-Pierre de Montmartre':['church',22,null,parish(95,[[-.4,.3,.25,1,'spire']],{ridge:16})],
+    'Saint-Martin-des-Champs':['church',28,null,parish(112,[[.1,.4,.2,1,'spire']],{ridge:21})],
+    'Saint-Julien-le-Pauvre':['church',15,null,parish(121,[],{ridge:15})],
+    'Saint-Séverin':['church',52,null,parish(110,[[-.4,-.34,.2,1,'spire']],{ridge:26})],
+    'Saint-Germain-l’Auxerrois':['church',40,null,parish(103,[[.05,.36,.18,1,'flat']],{ridge:24})],
+    'Collège des Bernardins':['palace',17,null,tile],
+    'Saint-Merri':['church',34,null,parish(116,[[-.42,-.36,.18,1,'flat']],{ridge:25})],
+    'Saint-Gervais':['church',53,null,parish(124,[[.08,.36,.18,1,'flat']],{ridge:32})],
+    'Saint-Nicolas-des-Champs':['church',36,null,parish(112,[[-.42,.34,.18,1,'flat']],{ridge:25})],
+    'Saint-Médard':['church',30,null,parish(68,[[-.4,.36,.2,1,'spire']],{ridge:20})],
+    'Saint-Laurent':['church',32,null,parish(95,[[-.1,.38,.18,1,'flat']],{ridge:24})],
+    'Saint-Eustache':['church',48,null,parish(98,[],{ridge:42,buttress:true,spire:[.1,58]})],
+    'Saint-Étienne-du-Mont':['church',50,null,parish(104,[[-.36,-.36,.17,1,'dome']],{ridge:30})],
+    'Tour Saint-Jacques':['tower',54,known.jacques],
+    'Hôtel de Cluny and Roman baths':['palace',17],'Hôtel de Sens':['palace',18],'Hôtel Carnavalet':['palace',15],'Hôtel de Sully':['palace',17],'Hôtel de Soubise':['palace',18],
+    'Cordeliers':['palace',19,null,tile],'Luxembourg Palace':['palace',26],'Palais-Royal':['palace',20],'Louvre':['palace',28],'Tuileries Palace':['tuileries',36],
+    'Saint-Paul-Saint-Louis':['church',55,null,parish(23,[],{ridge:30,dome:[2.36127,48.85455,7.5,55]})],
+    'Carmes':['church',38,null,parish(173,[],{ridge:20,dome:[2.33272,48.84858,6,38]})],
+    'Saint-Sulpice':['church',70,null,parish(83,[[-.46,-.38,.24,.94,'flat'],[-.46,.38,.24,1,'flat']],{ridge:38,until:1745})],
+    'Saint-Roch':['church',30,null,parish(36,[],{ridge:28})],'Saint-Thomas-d’Aquin':['church',24,null,parish(34,[],{ridge:24})],
+    'Val-de-Grâce':['church',60,null,parish(113,[],{ridge:28,dome:[2.34196,48.84057,10.5,60]})],
+    'Salpêtrière':['domed',45,null,{dome:[2.36414,48.83894,12,45]}],
+    'Collège des Quatre-Nations (Institut)':['palace',44,null,{ridge:18,dome:[2.33707,48.85735,9,44]}],
+    'Observatory':['block',27],'Gallows of Montfaucon':['block',11],
+    'Invalides':['palace',101,known.invalides,{ridge:20,dome:[2.31257,48.85506,14,101]}],
+    'Abbey of Sainte-Geneviève':['church',45,null,parish(115,[[-.1,.42,.25,1,'spire']],{ridge:22})],
+    'Abbey of Saint-Victor':['church',40,null,parish(115,[[-.4,0,.3,1,'spire']],{ridge:22})],
+    'Jacobins (Saint-Jacques)':['church',24,null,parish(115,[],{ridge:20,spire:[0,34]})],
+    'Hôtel de Ville':['palace',28],
+    'Bastille':['bastille',24,known.bastille],'Temple':['keep',48],'Grand Châtelet':['chatelet',26],'Petit Châtelet':['block',20],
+    'Abbaye prison':['palace',16],'La Force prison':['palace',14],
+    'Porte Saint-Denis':['arch',24],'Porte Saint-Martin':['arch3',17],
+    'Halle au Blé':['rotunda',30],'Mint':['palace',24],'Hôtel de la Marine':['palace',24],'Rotonde de la Villette':['rotunda',22],
+    'Jacobin Club':['palace',12],'Salle du Manège (National Assembly)':['palace',12],
+    'Palais Bourbon (National Assembly)':['palace',17],'Élysée':['palace',17],'Hôtel de Salm':['palace',16],'Odéon':['palace',22],
+    'Pavilions of the Place Royale':['palace',18],'Hôtels of the Place Vendôme':['palace',20],'Houses of the Place Dauphine':['palace',17],
+    'Halle of the Foire Saint-Germain':['palace',18,null,tile],'Hôtel-Dieu':['palace',19,null,tile],'Arsenal':['palace',14],
+    'Hôpital Saint-Louis':['palace',17],'Hospital of the Salpêtrière':['palace',19],'Convent of the Val-de-Grâce':['palace',19],'Sorbonne':['palace',18],
+    'Chapel of the Sorbonne':['church',42,null,parish(115,[],{ridge:22,dome:[2.34322,48.84842,6.5,42]})],
+    'Port-Royal':['church',22,null,parish(100,[],{ridge:20,spire:[0,28]})],'Gobelins':['palace',14],'École militaire':['palace',22],
+    'Abbey of Montmartre':['palace',14],'Priory of Saint-Martin-des-Champs':['palace',16],'Abbey of Saint-Germain':['palace',16],'Saint-Lazare':['palace',16],'Charterhouse':['palace',9]
+  },
+  about:[`<h2>What is known, what is rebuilt</h2>
+    <p><b>Streets, river and landmarks</b> stand on the lines of the city plan. The streets are those of today that are older than the 19th century, without most of the small streets that Haussmann’s boulevards replaced. Walls, squares and buildings that are gone were placed after old plans, to about 30 metres. Landmarks have simplified shapes; some later additions show too early, because their outline is that of today. A card names the source of a height; heights without one are estimates.</p>
+    <p><b>Houses, trees and fields are invented.</b> Each house stands on a street, as narrow and as high as was usual there. They show how densely the city was built and how far it reached, not single buildings.</p>
+    <p><b>Ground:</b> today’s surface without buildings, with cuttings and quays smoothed away.</p>`,
+    `<h2>Was bekannt ist, was ergänzt ist</h2>
+    <p><b>Straßen, Fluss und Wahrzeichen</b> stehen auf den Linien des Stadtplans. Die Straßen sind die heutigen, soweit sie älter als das 19. Jahrhundert sind. Es fehlen die meisten kleinen Straßen, die Haussmanns Boulevards weichen mussten. Verschwundene Mauern, Plätze und Gebäude sind nach alten Plänen auf etwa 30 Meter genau platziert. Die Wahrzeichen sind vereinfacht; manche späteren Anbauten erscheinen zu früh, weil ihr Umriss der heutige ist. Die Karte eines Bauwerks nennt die Quelle seiner Höhe; Höhen ohne Quelle sind geschätzt.</p>
+    <p><b>Häuser, Bäume und Felder sind erfunden.</b> Jedes Haus steht an einer Straße, so schmal und so hoch, wie es dort üblich war. Sie zeigen, wie dicht die Stadt bebaut war und wie weit sie reichte, nicht einzelne Gebäude.</p>
+    <p><b>Gelände:</b> die heutige Oberfläche ohne Gebäude, Einschnitte und Uferdämme sind geglättet.</p>`],
+  sources:[['IGN, RGE ALTI (Licence Ouverte 2.0)','https://www.data.gouv.fr/datasets/rge-alti']]
+}
