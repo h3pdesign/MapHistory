@@ -7,15 +7,16 @@ import {atlantic,atlanticGuns} from './atlanticClasses.js'
 import {kriegsmarine,kriegsmarineGuns} from './kriegsmarineClasses.js'
 import {germanTurrets} from './panzerschiffe.js'
 import {japaneseTurrets} from './yamato.js'
+import {hipperTurrets,hipperGuns} from './hipper.js'
 import {isPlane,buildPlane,planeLength,enlarged} from './aircraft.js'
 
 // Steel warships, built from the lists in steelClasses.js. The bow points to +x, starboard is +z, the water lies at y 0.
-const rad=Math.PI/180,steel={...modern,...ironclads,...pacific,...atlantic,...kriegsmarine},gunTypes={...modernGuns,...ironGuns,...pacificGuns,...atlanticGuns,...kriegsmarineGuns}
+const rad=Math.PI/180,steel={...modern,...ironclads,...pacific,...atlantic,...kriegsmarine},gunTypes={...modernGuns,...ironGuns,...pacificGuns,...atlanticGuns,...kriegsmarineGuns,...hipperGuns}
 const smooth=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)}
 const mix=(a,b,k)=>a+(b-a)*k
 const along=(list,f)=>{const i=Math.max(1,list.findIndex(p=>p[0]>=f)),[a,u]=list[i-1],[b,v]=list[i];return mix(u,v,Math.max(0,Math.min(1,(f-a)/(b-a))))}
 export const isSteel=kind=>kind in steel
-const turretForms={...germanTurrets,...japaneseTurrets}
+const turretForms={...germanTurrets,...japaneseTurrets,...hipperTurrets}
 /** Every mounting that trains: x, height, z, bearing and type. Guns of a battery stand in both sides. */
 function mounts(c){
   if(c.mounts)return c.mounts
@@ -377,8 +378,8 @@ function build(c,detail){
     if(c.german){const z=side*B*.3,base=top(f);let was=[x,base,z];tube(x,z,.7,.7,base,base+5);for(let k=1;k<=6;k++){const w=k/6*Math.PI*.62,p=[x-9*Math.sin(w)*.75,base+5+8.5*Math.sin(w*.8),z+side*(1-Math.cos(w))*4.5];spar(k===1?[x,base+5,z]:was,p,.42-.03*k);was=p}line(was,[was[0],was[1]-4,was[2]])}
     else{spar([x,top(f)+3,0],[x-15,top(f)+13,0],.32,.18);line([x-15,top(f)+13,0],[X(c.masts[0][0]),c.masts[0][3]-3,0])}
   }
-  // Quadruple torpedo tubes on both sides of the quarterdeck: place, off the centre line, angle
-  for(const [f,z,turn] of c.tubes4||[])for(const s of [1,-1]){const y=deckAt(f),a=turn*rad;using({colour:[.24,.25,.25]},()=>{tube(X(f),s*z,1.1,1.1,y,y+.6,{n:10});if(detail)for(const q of [-1.05,-.35,.35,1.05])spar([X(f)-4.4,y+1,s*(z-4.4*Math.sin(a))+q],[X(f)+4.4,y+1,s*(z+4.4*Math.sin(a))+q],.29,.29,8)})}
+  // Torpedo tubes on both sides of the deck: place, off the centre line, angle, how many (four if not told)
+  for(const [f,z,turn,many=4] of c.tubes4||[])for(const s of [1,-1]){const y=deckAt(f),a=turn*rad;using({colour:[.24,.25,.25]},()=>{tube(X(f),s*z,1.1,1.1,y,y+.6,{n:10});if(detail)for(const q of many===3?[-.7,0,.7]:[-1.05,-.35,.35,1.05])spar([X(f)-4.4,y+1,s*(z-4.4*Math.sin(a))+q],[X(f)+4.4,y+1,s*(z+4.4*Math.sin(a))+q],.29,.29,8)})}
   if(c.tubes)for(const f of c.tubes){const y=deckAt(f)+.5;using({colour:[.24,.25,.25]},()=>{tube(X(f),0,.9,.9,deckAt(f),y,{n:10});for(const z of [-.45,.45])spar([X(f)+3.1,y+.4,z],[X(f)-3.1,y+.4,z],.33,.33)})}
   // Paddle boxes at the sides
   if(c.paddles){const [f,l,high]=c.paddles,x=X(f);for(const s of [1,-1]){const z=s*(half(f,3)+1.6),arc=Array.from({length:13},(_,i)=>[x+l/2*Math.cos(i/12*Math.PI),1+(high-1)*Math.sin(i/12*Math.PI)])

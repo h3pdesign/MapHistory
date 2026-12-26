@@ -2,6 +2,7 @@
 // order of turrets, funnels and masts follow published dimensions; the superstructures are simplified and all paint is plain grey.
 import * as bis from './shipyard/bismarck/yard.js'
 import {deckHalf,waterHalf} from './shipyard/bismarck/plan.js'
+import {eugen} from './hipper.js'
 const at=(base,more)=>({...base,...more})
 const pairs=(list,z,h,type)=>list.flatMap(f=>[[f,z,h,90,type],[f,-z,h,-90,type]])
 const home={grey:[.15,.17,.18],hull:[.125,.145,.155],deck:[.27,.2,.125],flight:[.17,.19,.2]},light={grey:[.22,.245,.255],hull:[.2,.225,.235],deck:[.27,.2,.125]},baltic={grey:[.23,.25,.26],hull:[.15,.165,.175],deck:[.3,.22,.14]}
@@ -26,8 +27,7 @@ const bismarck41={L:251.05,B:36,german:1,paint:{...baltic,roof:[.17,.18,.185]},l
   craft:boatsAt.flatMap(([x,y,z,l])=>[[yard(x),y,above(z),l],[yard(x),-y,above(z),l]]),catapult:[yard(112.4),above(17.95)],plane:['ar196',yard(112.4),above(19.2),90]}
 // The Tirpitz has the same measures on her own plans of 1939. Her crane booms rest inwards at the mainmast.
 export const tirpitzCranes=crane(101.8,4.5).concat(bismarck41.struts.slice(5))
-const eugen41={L:207.7,B:21.7,german:1,paint:baltic,deck:[[0,9],[.83,7]],guns:[[.18,0,10,0,'k20'],[.245,0,12.8,0,'k20'],[.745,0,12.2,180,'k20'],[.808,0,9.4,180,'k20'],...pairs([.4,.49,.61],8.4,11.8,'k10')],
-  funnels:[[.485,6.6,5.4,26]],masts:[[.4,42,'p',0],[.565,40,'p',0]],houses:[[.3,.7,14,9,2.8],[.31,.41,10.6,11.8,2.8],[.325,.4,8.4,14.6,5.6],[.345,.385,6.4,20.2,6],[.34,.39,8.2,26.2,2.2],[.59,.68,8.6,11.8,3],[.61,.65,6,14.8,4]],boats:[.42,.56,13.4],cranes:[[.52,1],[.52,-1]]}
+const eugen41={...eugen,paint:{...baltic,roof:eugen.paint.roof}}
 const hood41={L:262.3,B:31.8,paint:home,deck:[[0,9.6],[.68,6.6]],guns:[[.2,0,10.6,0,'b15'],[.268,0,13.8,0,'b15'],[.735,0,10.8,180,'b15'],[.808,0,7.8,180,'b15'],...pairs([.42,.55,.64],10.4,13,'b4t')],
   funnels:[[.455,8.6,6,30],[.53,8.6,6,30]],masts:[[.375,54,'t',36],[.6,48,'t',0]],houses:[[.31,.67,17,9.6,3.2],[.33,.42,13,12.8,3.2],[.335,.37,11,16,4.6],[.34,.366,9,20.6,3.4],[.58,.665,11,12.8,3.2],[.61,.65,7,16,3.4]],bridge:[.352,24,1],boats:[.47,.59,13.4],nets:0}
 const kgv41={L:227.1,B:31.4,paint:home,deck:[[0,8.8]],guns:[[.215,0,9.8,0,'b14q'],[.283,0,13,0,'b15'],[.78,0,9.8,180,'b14q'],...pairs([.4,.445],11.6,12.4,'b52'),...pairs([.6,.645],11.6,12.4,'b52')],
