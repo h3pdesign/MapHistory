@@ -46,7 +46,7 @@ enum CollectionFiles {
 
 /// A place in the app that the start page or another view can open directly.
 enum Destination: Hashable {
-    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),models(ModelsStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),aviation(AviationStart),wars(WarsStart),navies(NaviesStart),armies(ArmiesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String,phase:Double?=nil),city(String),maps(String?),research(String?),questions
+    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),models(ModelsStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),aviation(AviationStart),wars(WarsStart),navies(NaviesStart),armies(ArmiesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String,phase:Double?=nil),city(String),maps(String?),research(String?),questions,search(String)
 
     /// A page that a link of the website names, such as #moon?mission=apollo11 or #worldwars?war=2.
     init?(link:String) {
@@ -65,6 +65,17 @@ enum Destination: Hashable {
         if let start=ZeppelinStart(link:link) {self = .zeppelins(start);return}
         if let start=AviationStart(link:link) {self = .aviation(start);return}
         if link=="#forster" {self = .expeditions(nil);return}
+        if link.hasPrefix("#forster?route=") {self = .journey(String(link.dropFirst(15)));return}
+        if let id=parts.first,BattleInfo.all.contains(where:{ $0.id==id }) {self = .battle(id);return}
+        switch link {
+        case "#battles": self = .battles;return
+        case "#maps": self = .maps(nil);return
+        case "#research": self = .research(nil);return
+        case "#genealogy": self = .rulers(.init());return
+        case "#art": self = .art(.init());return
+        case "#music": self = .art(.init(mode:"musician"));return
+        default: break
+        }
         if link=="#history?inventions" {self = .inventions();return}
         if link.hasPrefix("#history?specials="),case let id=String(link.dropFirst(18)),EngineData.of(id) != nil {self = .inventions(.init(kind:"specials",engine:id));return}
         if link.hasPrefix("#history?area="),let area=link.dropFirst(14).split(separator:"&").first {self = .history(area:String(area).removingPercentEncoding ?? String(area));return}
@@ -104,6 +115,7 @@ enum Destination: Hashable {
         case .maps(let id): RegionalTV(start:id)
         case .research(let id): if let id {ResearchTV(start:id)} else {ResearchTV()}
         case .questions: QuestionsTV()
+        case .search(let query): SearchTV(query)
         }
     }
 }
@@ -122,6 +134,8 @@ struct StartData: Decodable, Sendable {
     /// The ships drawn in detail.
     let details:[Journeys.Row]
     let liners:[Journeys.Row]
+    /// Battles by their ids.
+    let seaBattles:[String]
     /// Models of the register, by their place there.
     struct Model:Decodable,Sendable {let id:String;let years,name:[String]}
     let register:[Model]
@@ -154,7 +168,7 @@ struct Section: Identifiable {
     /// The group that is open at the start.
     var first=0
 
-    @MainActor static let all:[Section]=[history,atelier,engines,cities,expeditions,moon,register,liners,details,zeppelins,aviation,historians]+lineages+[orders,science,civilisations,wars,raids,battles,maps,genealogy,enlightenment,art,music,weimar,inventions,research]
+    @MainActor static let all:[Section]=[history,atelier,engines,cities,expeditions,moon,register,seaBattles,liners,details,zeppelins,aviation,historians]+lineages+[orders,science,civilisations,wars,raids,battles,maps,genealogy,enlightenment,art,music,weimar,inventions,research]
 
     @MainActor private static var history:Section {
         let sheets:[(String,String,String)]=[("spruner500","c. 500 CE","Spruner"),("janvier1762","1762","Janvier"),("europe1812","1812","Andriveau-Goujon"),("sduk1844","1844","SDUK"),("rand1912","1912","Rand McNally")]
@@ -237,6 +251,13 @@ struct Section: Identifiable {
                 route:.history(area:"ł"),entries:[Entry(title:["On the map","Auf der Karte"],route:.history(area:"ł"))]
                     + (StartData.shared?.linerEvents ?? []).map { Entry(title:["The loss of the "+$0.name[0],"Der Untergang der "+$0.name[1]],route:.history(area:"ł",event:$0.event)) }
                     + (StartData.shared?.liners ?? []).map { Entry(title:$0.name,years:[$0.years,$0.years],route:.ships(.init(ship:$0.id))) })
+    }
+    private static var seaBattles:Section {
+        let battle=Dictionary(uniqueKeysWithValues:BattleInfo.all.map { ($0.id,$0) })
+        return Section(id:"seabattles",title:["Sea battles in 3D","Seeschlachten in 3D"],
+                text:["New: the hunt for the Bismarck, from the Denmark Strait and the Swordfish in the gale to the last battle. Sail along in the greatest battles at sea since Salamis, with the thunder of the guns.","Neu: die Jagd auf die Bismarck, von der Dänemarkstraße über die Swordfish im Sturm bis zum letzten Gefecht. Fahren Sie mit in den größten Seeschlachten seit Salamis, mit dem Donner der Geschütze."],
+                route:.battle("bismarck"),entries:(StartData.shared?.seaBattles ?? []).compactMap { battle[$0] }.map { Entry(title:$0.name,years:[$0.yearText(Lang(de:false)),$0.yearText(Lang(de:true))],route:.battle($0.id)) }
+                    + [Entry(title:["All battles","Alle Schlachten"],route:.battles),Entry(title:["The navies compared","Die Flotten im Vergleich"],route:.navies(.init()))])
     }
     private static var details:Section {
         Section(id:"details",title:["Famous ships in full detail","Berühmte Schiffe in allen Einzelheiten"],
@@ -414,6 +435,7 @@ struct CollectionHome: View {
         if parts.first=="models" {return [.models(.init(group:parts.count>1 && parts[1] != "all" ? String(parts[1]):"",order:parts.count>2 ? String(parts[2]):"group"))]}
         if parts.first=="genealogy" {return [.rulers(.init(person:UserDefaults.standard.string(forKey:"person"),throne:parts.count>1 ? String(parts[1]):nil))]}
         if parts.first=="art" {return [.art(.init(mode:parts.count>1 ? String(parts[1]):"works",work:UserDefaults.standard.string(forKey:"work"),person:UserDefaults.standard.string(forKey:"person"),paint:UserDefaults.standard.string(forKey:"paint")))]}
+        if parts.first=="search" {return [.search(parts.count>1 ? String(parts[1]):"")]}
         if parts.first=="moon" {return [.moon(.init(mission:UserDefaults.standard.string(forKey:"mission"),fly:UserDefaults.standard.bool(forKey:"fly"),view:parts.count>1 ? String(parts[1]):"moon",list:UserDefaults.standard.string(forKey:"list") ?? "moon"))]}
         if parts.first=="orders" {return [.orders(.init(view:parts.count>1 ? String(parts[1]):"cards",order:UserDefaults.standard.string(forKey:"order")))]}
         if parts.first=="lineage" {return [.lineage(.init(file:parts.count>1 ? String(parts[1]):"rome",view:parts.count>2 ? String(parts[2]):"cards",person:UserDefaults.standard.string(forKey:"person")))]}
@@ -475,7 +497,7 @@ struct CollectionHome: View {
         NavigationStack(path:$pages.path) {
             ScrollView {
                 VStack(alignment:.leading,spacing:44) {
-                    StartHeader(tr:tr,credits:$credits,pro:$pro) {pages.open(.history(area:"A",query:$0))}
+                    StartHeader(tr:tr,credits:$credits,pro:$pro) {pages.open(.search($0))}
                     ForEach(Section.all) { SectionRow(section:$0,tr:tr) }.padding(.horizontal,90)
                     HStack(spacing:30) {
                         Button(tr("Privacy policy","Datenschutz")) {privacy=true}.buttonStyle(.tv).accessibilityIdentifier("privacy")
@@ -552,7 +574,7 @@ private struct StartHeader: View {
             Text(tr("The history of the world, on maps","Die Geschichte der Welt auf Karten")).font(.story(60)).padding(.top,24)
             Text(tr("Follow events, expeditions and battles across globes, historical maps and real terrain.","Ereignisse, Expeditionen und Schlachten auf Globen, historischen Karten und echtem Gelände verfolgen.")).font(.copy).foregroundStyle(Color.quiet)
             HStack(alignment:.center,spacing:56) {
-                SearchField(prompt:tr("Event, person or place","Ereignis, Person oder Ort"),text:$query)
+                SearchField(prompt:tr("Event, ship, battle, person","Ereignis, Schiff, Schlacht"),text:$query)
                     .onSubmit {
                         let text=query.trimmingCharacters(in:.whitespaces)
                         if !text.isEmpty {search(text)}

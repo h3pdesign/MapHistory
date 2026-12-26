@@ -29,7 +29,9 @@ import {packScience} from './tv-science.mjs'
 import {packZeppelins} from './tv-zeppelins.mjs'
 import {packAviation} from './tv-aviation.mjs'
 import {packEngines} from './tv-engines.mjs'
+import {packSearch} from './tv-search.mjs'
 import {startLiners} from '../src/startLiners.js'
+import {startSeaBattles} from '../src/startSeaBattles.js'
 import {startShipDetails} from '../src/startShipDetails.js'
 import {modelList} from '../src/modelList.js'
 import {startRegister} from '../src/startRegister.js'
@@ -484,11 +486,13 @@ await save('inventions',{subjects:browse.subjects.map(([id,...name])=>({id,name}
     journeys:journeyGroups.map(({name,tone,rows})=>({name,tone,rows:rows.map(([id,years,en,de=en])=>({id,years,name:[en,de]}))})),
     register:startRegister.map(([id,,name,[from,to]])=>({id,years:['BCE','v. Chr.'].map(bc=>from<0?`${-from}${to?'–'+-to:''} ${bc}`:to?`${from}–${to}`:String(from)),name:[name[0],name[1]||name[0]]})),
     details:startShipDetails.map(([id,name,year])=>({id,years:String(year),name:[name,name]})),
+    seaBattles:startSeaBattles,
     liners:startLiners.map(([id,name,year])=>({id,years:String(year),name:[name,name]})),
     linerEvents:[['1912Sinking of the Titanic','Titanic'],['1915Sinking of the Lusitania','Lusitania'],['1956The Andrea Doria and the Stockholm collide','Andrea Doria']].map(([key,name])=>{if(!known.has(key))throw Error('Unknown event of a liner: '+key);return {event:known.get(key),name:[name,name]}})})
 }
+await packSearch(save)
 await save('studies',[...studies,...registers].map(([r,m])=>({id:r.id,title:r.title,register:m.kind==='register'})))
-for(const id of ['header','history','expeditions','battles','maps','research','genealogy','art','music','weimar','inventions','register','moon','raids','worldwars','navies','armies','liners','historians','civilisations','science','zeppelins','aviation','enlightenment'])await copy('start/'+id+'.webp','start-'+id+'.webp')
+for(const id of ['header','history','expeditions','battles','maps','research','genealogy','art','music','weimar','inventions','register','moon','raids','worldwars','seabattles','navies','armies','liners','historians','civilisations','science','zeppelins','aviation','enlightenment'])await copy('start/'+id+'.webp','start-'+id+'.webp')
 await copy('start/city-paris.webp','start-cities.webp')
 await copy('models/machine-watt-engine.webp','start-engines.webp')
 await copy('ships/resolution/feature.webp','start-details.webp')

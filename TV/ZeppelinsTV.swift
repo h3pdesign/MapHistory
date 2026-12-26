@@ -11,7 +11,7 @@ struct ZeppelinStart: Hashable {
         guard link.hasPrefix("#zeppelins") else {return nil}
         let asked=URLComponents(string:"?"+(link.split(separator:"?").dropFirst().first ?? ""))?.queryItems ?? []
         func value(_ name:String)->String? {asked.first { $0.name==name }?.value}
-        self.init(list:value("list") ?? "flights",item:value("flight") ?? value("ship") ?? value("person"),fly:asked.contains { $0.name=="fly" })
+        self.init(list:value("list") ?? (value("ship") != nil ? "ships":value("person") != nil ? "people":"flights"),item:value("flight") ?? value("ship") ?? value("person"),fly:asked.contains { $0.name=="fly" })
     }
 }
 
