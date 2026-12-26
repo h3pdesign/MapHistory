@@ -148,6 +148,13 @@ export function createShips(leave){
     return make('div','shipBar',button('all',()=>back(),icon(ArrowLeft),t('All ships','Alle Schiffe')),make('div','spacer'),step(-1),step(1))
   }
   const specialCard=id=>{const {title,text,cover}=specials[id];return button('shipSpecial',()=>showSpecial(id),cover&&Object.assign(new Image(960,640),{src:cover,alt:''}),make('span','',make('small','',t('Special','Spezial')),make('strong','',t(...title)),make('span','',t(...text))))}
+  /** The large place above all ships, for a special with feature. */
+  function featureCard(id){
+    const {title,feature}=specials[id],open=()=>showSpecial(id),s=byId.get(id)
+    const image=Object.assign(button('',open,Object.assign(new Image(1500,1160),{src:feature.picture,alt:''})),{tabIndex:-1})
+    image.setAttribute('aria-hidden','true')
+    return make('div','shipFeature',image,make('div','',make('small','',t('The ship in focus','Das Schiff im Mittelpunkt')),make('h2','',t(...title)),make('p','',t(...feature.text)),make('div','shipLinks',button('main',open,t('Explore the drawings','Zeichnungen erkunden')),s&&button('',()=>show(s),icon(Rotate3d),t('Turn the model','Modell drehen')))))
+  }
   function quiet(){stage?.dispose();stage=null;clear?.();clear=null;turn++}
   /** Opens the page of a special, from src/shipSpecials.js. */
   async function showSpecial(id){
@@ -220,7 +227,7 @@ export function createShips(leave){
     options(country,t('All countries','Alle Länder'),Object.entries(countries).filter(([id])=>has('c').has(id)).map(([id,n])=>[id,t(...n)]).sort((a,b)=>a[1].localeCompare(b[1],language)))
     chips.replaceChildren(...[['','','',['All periods','Alle Zeiten']],...periods].map(([id,,,n])=>{const b=button('',()=>{period=id;filter()},t(...n));b.dataset.period=id;return b}))
     q('.shipLead').textContent=t('Every ship of the expeditions, sea battles and voyages in this atlas as a model on a stand. Choose one to turn it and read its story.','Alle Schiffe der Expeditionen, Seeschlachten und Fahrten dieses Atlas als Modell auf einem Sockel. Wählen Sie eines, um es zu drehen und seine Geschichte zu lesen.')
-    q('.shipSpecials').replaceChildren(...Object.keys(specials).map(specialCard))
+    q('.shipSpecials').replaceChildren(...Object.keys(specials).map(id=>specials[id].feature?featureCard(id):specialCard(id)))
     filter()
     if(current)show(current)
   }

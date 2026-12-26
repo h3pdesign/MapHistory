@@ -1,0 +1,82 @@
+SgXanten 6.45 51.66 Land of the Huns in the saga · here Xanten~Hunenland der Saga · hier Xanten
+SgSigmund 8.4 55.0 Coast near Denmark (place unknown)~Küste bei Dänemark (Ort unbekannt)
+SgGnita 8.9 50.4 Gnita-heath (after an old itinerary)~Gnitaheide (nach einem alten Reisebuch)
+SgHindfell 8.457 50.233 Hindfell · here the Great Feldberg~Hindarfjall · hier der Große Feldberg
+SgWorms 8.359 49.63 Hall of King Gjuki · here Worms~Halle König Gjukis · hier Worms
+SgAtli 20.4 46.4 Atli’s hall (approximate)~Atlis Halle (ungefähr)
+SgGoths 34.5 48.0 Land of the Goths (approximate)~Land der Goten (ungefähr)
+SgSoest 8.107 51.571 Soest
+SgRamsund 16.55 59.4 Ramsund, near Eskilstuna~Ramsund bei Eskilstuna
+SgAndreas -4.44 54.365 Andreas, Isle of Man~Andreas, Isle of Man
+SgHylestad 7.45 59.13 Hylestad, Setesdal
+SgGardar 31.3 58.5 Garðaríki · here Novgorod~Garðaríki · hier Nowgorod
+SgSamso 10.6 55.9 Munarvágr on Samsø (approximate)~Munarvágr auf Samsø (ungefähr)
+SgReidgota 9.6 56.3 Reiðgotaland · Jutland~Reiðgotaland · Jütland
+SgDunheath 26.0 48.4 Dúnheiðr (place unknown)~Dúnheiðr (Ort unbekannt)
+SgUppsala 17.6325 59.898 Old Uppsala~Alt-Uppsala
+SgFyris 17.65 59.87 Fyris meads, Uppsala~Fyriswiesen, Uppsala
+SgLejre 11.971 55.616 Lejre
+SgBravellir 16.4 58.66 Brávellir (approximate)~Brávellir (ungefähr)
+SgFramnes 6.64 61.175 Sognefjord, Framnes
+SgHoy -3.35 58.86 Hoy, Orkney
+SgGautland 13.2 58.35 Gautland (approximate)~Gautland (ungefähr)
+SgSpangereid 7.14 58.05 Spangarheiðr · Spangereid
+SgWiflisburg 7.04 46.88 Vífilsborg · Avenches
+SgLuna 10.017 44.064 Luna · Luni
+SgYork -1.08 53.962 York
+SgLondon -0.09 51.51 London
+SgRands 10.45 60.42 Randsfjord
+SgValdres 8.6 61.1 Valdres
+SgEkkja -4.09 57.885 Ekkjalsbakki · Cyderhall, Dornoch
+SgOrphir -3.154 58.921 Orphir, Orkney
+SgEgilsay -2.935 59.157 Egilsay, Orkney
+SgNarbonne 3.004 43.185 Verbon · Narbonne
+SgSardinia 8.0 38.3 Off Sardinia (approximate)~Vor Sardinien (ungefähr)
+SgDublin -6.27 53.344 Dublin
+SgHerdla 4.95 60.57 Herdla, near Bergen~Herdla bei Bergen
+SgVinheath -3.05 53.35 Vínheiðr · Brunanburh?
+SgBorg -21.915 64.5615 Borg á Mýrum
+SgVermland 13.1 59.6 Vermaland · Värmland
+SgMosfell -21.632 64.1865 Mosfell
+SgAdalbol -15.5672 65.0214 Aðalból, Hrafnkelsdalur
+SgOrnolfsdal -21.35 64.73 Örnólfsdalur (approximate)~Örnólfsdalur (ungefähr)
+SgHaukadal -23.63 65.88 Haukadalur, Dýrafjörður
+SgGeirthjof -23.38 65.77 Geirþjófsfjörður
+SgBerserk -22.96 64.975 Berserkjahraun
+SgFroda -23.62 64.888 Fróðá (approximate)~Fróðá (ungefähr)
+SgBrenno 11.78 57.65 Brännö, off Gothenburg~Brännö vor Göteborg
+SgHjardarholt -21.7004 65.1233 Hjarðarholt
+SgSvinadal -21.87 65.3 Svínadalur (approximate)~Svínadalur (ungefähr)
+SgHelgafell -22.731 65.041 Helgafell
+SgGilsbakki -20.97 64.71 Gilsbakki
+SgDingnes 11.9 63.7 Dinganes, near Levanger (approximate)~Dinganes bei Levanger (ungefähr)
+SgHlidarendi -19.946 63.7261 Hlíðarendi
+SgBergthorshvoll -20.33 63.636 Bergþórshvoll
+SgThing -21.12 64.257 Þingvellir
+SgCaithness -3.5 58.5 Caithness
+SgVatnsdal -20.17 65.3 Þórhallsstaðir, Forsæludalur (approximate)~Þórhallsstaðir, Forsæludalur (ungefähr)
+SgBardardal -17.45 65.45 Sandhaugar, Bárðardalur (approximate)~Sandhaugar, Bárðardalur (ungefähr)
+SgDrangey -19.688 65.951 Drangey
+SgConstantinople 28.98 41.005 Constantinople~Konstantinopel
+SgHerjolfsnes -44.7245 59.9955 Herjólfsnes
+SgLysufjord -50.18 64.24 Lýsufjörður, Western Settlement~Lýsufjörður, Westsiedlung
+SgVinland -55.533 51.596 Vinland · here L’Anse aux Meadows~Vinland · hier L’Anse aux Meadows
+SgGlaumbaer -19.504 65.611 Glaumbær
+SgJomsborg 14.617 53.843 Jómsborg · Wolin?~Jomsburg · Wollin?
+SgHjorunga 6.1 62.35 Hjørungavåg
+SgEstonia 23.6 58.8 Coast of Estonia (approximate)~Küste Estlands (ungefähr)
+SgKungahalla 11.93 57.87 Konungahella · Kungahälla
+SgMelhus 10.28 63.28 Rimul, Melhus
+SgMaere 11.389 63.934 Mære
+SgLade 10.44 63.447 Lade, near Nidaros~Lade bei Nidaros
+SgBjarmaland 40.4 64.6 Bjarmaland · mouth of the Dvina~Bjarmaland · Mündung der Dwina
+SgHundorp 9.99 61.556 Hundorp, Gudbrandsdal
+SgSicily 14.3 37.6 Sicily (place unknown)~Sizilien (Ort unbekannt)
+SgGata -6.738 62.199 Gata · Norðragøta
+SgSkuvoy -6.805 61.771 Skúvoy
+SgSandvik -6.92 61.637 Sandvík, Suðuroy
+SgReykholt -21.2914 64.6642 Reykholt
+SgBergen 5.324 60.4 Bergen
+SgCopenhagen 12.575 55.68 Copenhagen~Kopenhagen
+SgReykjavik -21.95 64.14 Reykjavík
+SgSvinafell -16.87 63.977 Svínafell

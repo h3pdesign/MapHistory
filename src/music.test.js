@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile,readdir,stat} from 'node:fs/promises'
 import {choosePieces} from './music.js'
+import {battles} from './battles/index.js'
 import pieces from './pieces.json' with {type:'json'}
 
 const root=new URL('../',import.meta.url)
@@ -45,4 +46,19 @@ test('the music follows the period',()=>{
   assert.equal(choosePieces({area:'w',years:[1815,1815],first:'grenadiers'})[0].id,'grenadiers')
   assert.equal(first('m',-4000,-1700),'stone')
   for(let year=-12000;year<=2026;year+=50)assert.ok(choosePieces({area:'A',years:[year,year]}).length,year)
+})
+test('every sea battle has music of its time and of those who fight',()=>{
+  const play=id=>{
+    const {year,sides}=battles.find(b=>b.id===id)
+    return choosePieces({area:'n',years:[year,year],sides:sides[0]}).map(p=>p.id)
+  }
+  for(const {id,sea} of battles)if(sea)assert.ok(play(id).length>1,id)
+  assert.ok(play('salamis').includes('triremes'))
+  assert.deepEqual(play('myeongnyang').sort(),['strait','turtleships'])
+  assert.ok(play('kogebay').includes('kongchristian')&&!play('kogebay').includes('heartofoak'))
+  assert.ok(play('quiberon').includes('heartofoak'))
+  assert.equal(play('tsushima')[0],'japanesenavy')
+  assert.ok(!play('midway').includes('japanesenavy'))
+  // Every name must occur among the battles, or its pieces would never play there.
+  for(const {id,nations} of pieces)for(const name of nations||[])assert.ok(battles.some(b=>b.sea&&b.sides[0].includes(name)),id+' '+name)
 })

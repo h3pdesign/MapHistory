@@ -19,6 +19,7 @@ A line "again" below a campaign tells that another file has the same war in deta
 A line "title | English | German" replaces the heading Campaigns above the buttons.
 Routes by sea need only their stops. sealanes.py leads them around land. It needs NumPy and Shapely.
 Labels along the lines have at most three words, see scripts/shorten.py and data/short-names.txt.
+A line "told | English | German" says that these routes come from stories. They get a line style and the words on their card.
 A line "unit | 100000" keeps points to 1/100000 of a degree, for the ground plan of a siege. Otherwise it is 1/1000.
 A place may end with a time, "Lodi 9.5,45.31 @1796-05-10T09:00". A campaign with times plays by day and hour, see
 src/voyages.js. The ship moves evenly between two times, places without one lie on its way, and the same place twice
@@ -65,7 +66,7 @@ minutes = lambda text:timegm(strptime(text,'%Y-%m-%dT%H:%M'))//60
 
 files,stops = {},defaultdict(list)
 for file in sorted((root/'data/campaigns').glob('*.txt')):
-    sides,campaigns,title,unit,days = {},[],[],1000,defaultdict(lambda:dict(routes={},moments=[]))
+    sides,campaigns,title,told,unit,days = {},[],[],[],1000,defaultdict(lambda:dict(routes={},moments=[]))
     for number,line in enumerate(file.read_text().splitlines(),1):
         if not line.strip() or line.startswith('#'):continue
         try:
@@ -77,7 +78,10 @@ for file in sorted((root/'data/campaigns').glob('*.txt')):
             if head=='unit':
                 unit = int(rest[0])
                 continue
-            if head=='title':
+            if head=='told':
+                told = rest
+                assert len(told)==2
+            elif head=='title':
                 title = rest
                 assert len(title)==2
             elif head.startswith('side '):
@@ -146,7 +150,7 @@ for file in sorted((root/'data/campaigns').glob('*.txt')):
             # Where to find the times. Shared campaigns keep this address.
             next(c for c in campaigns if c.get('id')==ident)['days'] = [file.stem,ident]
         (timed/(file.stem+'.json')).write_text(json.dumps(days,ensure_ascii=False,separators=(',',':'))+'\n')
-    files[file.stem] = dict(sides=sides,campaigns=campaigns,**(dict(title=title) if title else {}),**(dict(unit=unit) if unit!=1000 else {}))
+    files[file.stem] = dict(sides=sides,campaigns=campaigns,**(dict(title=title) if title else {}),**(dict(told=told) if told else {}),**(dict(unit=unit) if unit!=1000 else {}))
 
 # Which routes of the other campaign a shared one has, by its list of routes.
 parts = {}
