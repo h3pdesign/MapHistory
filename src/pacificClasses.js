@@ -1,5 +1,6 @@
 // Ships of the Pacific war, 1942 and 1944. Fields as in steelClasses.js; flight is the flight deck of a carrier, island how far its island stands to starboard.
 import {musashi,yamato} from './yamato.js'
+import {iowa} from './iowa.js'
 const at=(base,more)=>({...base,...more})
 const navy={grey:[.075,.1,.135],hull:[.055,.08,.115],deck:[.05,.07,.09],flight:[.075,.1,.125]},sea={...navy,grey:[.13,.165,.2],hull:[.07,.1,.14]}
 const kure={grey:[.17,.185,.19],hull:[.155,.17,.175],deck:[.25,.185,.115],flight:[.34,.27,.17]},iron={...kure,deck:[.17,.12,.09]}
@@ -36,8 +37,6 @@ const sumner=at(fletcher,{B:12.5,single:[[.13,7,0,'u52'],[.2,9.4,0,'u52'],[.8,5.
 const butler=at(fletcher,{L:93.3,B:11.2,deck:[[0,5.8],[.24,4.4]],single:[[.15,6.4,0,'u5'],[.85,4.8,180,'u5']],funnels:[[.45,3.8,2.4,14]],masts:[[.35,26,'p',0]],houses:[[.2,.74,5.4,4.4,2.4],[.25,.34,5.4,6.8,2.6]],bridge:[.28,9.4,1],tubes:[.55]})
 const ptboat={small:1,L:24.4,B:6.3,paint:navy,deck:[[0,2.4],[.3,1.9]],guns:[],single:[[.86,2,180,'q3']],funnels:[[.8,.3,.3,1]],masts:[[.5,8,'p',0]],houses:[[.3,.58,3.4,1.9,1.5]],battery:[[.42,.7,2,2.2,'pt']]}
 // Battleships
-const iowa={L:270.4,B:33,paint:navy,deck:[[0,9.4],[.22,7.6]],guns:[[.265,0,9.6,0,'u16'],[.345,0,12.8,0,'u16'],[.79,0,9.2,180,'u16'],...pairs([.43,.49,.55],12.6,10.4,'u52'),...pairs([.46,.52],10.8,13.4,'u52'),...pairs([.38,.62,.68],8,13,'q40')],
-  funnels:[[.485,8,6.4,33],[.575,8,6.4,33]],masts:[[.505,50,'p',0],[.6,44,'p',0]],houses:[[.39,.69,18,7.6,5],[.4,.66,11,12.6,3.4],[.405,.46,9.4,16,6],[.42,.45,7,22,10],[.425,.445,8.4,32,2.6],[.6,.64,6,16,8]],bridge:[.414,19,1],boats:undefined}
 const colorado={L:190.2,B:29.7,paint:navy,deck:[[0,9.4],[.72,6.6]],guns:[[.18,0,10.4,0,'u162'],[.255,0,13.4,0,'u162'],[.755,0,10.4,180,'u162'],[.835,0,7.6,180,'u162'],...pairs([.41,.62],11.4,10,'u5'),...pairs([.47,.54],11.4,12.6,'q40')],
   funnels:[[.435,5,4.4,27],[.535,5,4.4,27]],masts:[[.36,48,'t',34],[.62,38,'p',24]],houses:[[.31,.68,15,9.4,3],[.32,.5,11,12.4,3],[.325,.38,10,15.4,3]],bridge:[.345,18.4,2],battery:[[.36,.64,4,9.8,'u5o']]}
 const tennessee=at(colorado,{L:190.3,B:34.8,guns:[[.18,0,10.4,0,'u14'],[.255,0,13.4,0,'u14'],[.755,0,10.4,180,'u14'],[.835,0,7.6,180,'u14'],...pairs([.41,.5,.59],14,10.4,'u52'),...pairs([.36,.66],11,13,'q40')],
@@ -87,5 +86,5 @@ const akizuki=at(kagero,{L:134.2,B:11.6,single:[[.13,7.2,0,'j5'],[.185,9.4,0,'j5
 export const pacific={yorktown,essex,independence,casablanca,northampton,portland,astoria,pensacola,atlanta,cleveland,sims,benham,porter,fletcher,sumner,butler,ptboat,iowa,colorado,tennessee,pennsylvania,
   akagi,kaga,soryu,hiryu,zuikaku,zuiho,chitose2,kirishima,nagato,fuso,ise,yamato,musashi,tone,mogami,mogami44,takao,myoko,nagara,agano,kagero,fubuki,akizuki}
 export const pacificGuns={u5:[4.2,3,3,1,3.8,.15,150],u5o:[1.6,1.8,1.8,1,3,.14,110],u52:[4.6,4.2,3,2,3.6,.15,150],q28:[2.4,2.4,1.6,2,1.4,.08,150],q40:[2.4,2.4,1.8,2,1.8,.09,150],pt:[1,1,.8,1,4.4,.3,10],u6:[8,6.8,2.8,3,5.4,.2,140],u8:[8.8,7.4,2.8,3,8.4,.26,140],u82:[8,6.4,2.8,2,8.4,.26,140],
-  u14:[13.4,11,3.4,3,12.4,.46,140],u16:[15.6,12,3.8,3,15,.52,140],u162:[12.6,9.6,3.4,2,12.8,.5,140],
+  u14:[13.4,11,3.4,3,12.4,.46,140],u162:[12.6,9.6,3.4,2,12.8,.5,140],
   j18:[16.6,14.4,4.4,3,15.6,.62,140],j16:[13.4,11,3.8,2,13.4,.54,140],j14:[12,9.6,3.4,2,11.6,.46,140],j8:[7.4,6,2.6,2,7.2,.26,140],j8s:[2.4,2.6,2.2,1,6,.24,60],j61:[8,7,2.8,2,6.8,.22,140],j55:[2.6,2.8,2.2,1,4.8,.16,130],j5:[4.8,4,2.8,2,4,.16,150],j5a:[2.4,3,2,2,3.4,.13,120],a25:[1.5,1.7,1.5,3,1.7,.045,85]}
