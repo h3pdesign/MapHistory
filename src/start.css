@@ -53,6 +53,28 @@
 .wide li a{display:flex;flex-direction:column;justify-content:center;gap:3px;height:100%;min-height:52px;padding:8px 10px 8px 12px;border-left:3px solid var(--shade);border-radius:3px 8px 8px 3px;background:color-mix(in srgb,var(--shade) 6%,var(--surface));font-size:13.5px;font-weight:570;line-height:1.25;color:var(--text);text-decoration:none;overflow-wrap:anywhere;transition:background .15s}
 .wide li a:hover{background:color-mix(in srgb,var(--shade) 14%,var(--surface))}
 .wide small{font-size:12px;font-weight:500;color:var(--shade);font-variant-numeric:tabular-nums}
+/* Artists at work. The row is dark in both modes, as the gallery it opens. */
+.sectionCards .feature{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);background:#17130f;border-color:light-dark(#17130f,#3a3128);color:#f3ebdd}
+.feature .cover{position:relative;height:300px;background:#17130f}
+.feature .cover img{position:absolute;inset:0}
+.feature .cover span{position:absolute;left:0;right:0;bottom:0;padding:34px 20px 13px;background:linear-gradient(#17130f00,#17130fd9);font-size:13px;color:#e4d8c4}
+.feature .cover strong{margin-right:6px;font-weight:620;color:#fff}
+.feature .about{align-self:center;padding:20px 30px}
+#start .feature h2{font:normal 29px/1.2 var(--serif)}
+#start .feature h2 a{color:#fff}
+#start .feature h2 a:hover,#start .feature h2 svg{color:#e9b45f}
+.feature p{margin-top:11px;font-size:14.5px;line-height:1.55;color:#d2c6b4}
+.feature .all{display:inline-block;margin-top:18px;padding:11px 18px;border-radius:9px;background:#e9b45f;font-size:14px;font-weight:620;color:#17130f;text-decoration:none}
+.feature .all:hover{background:#f3c67d}
+.feature ul{grid-column:1/-1;display:flex;gap:12px;margin:0;padding:16px 20px 14px;list-style:none;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#6b5c49 transparent;scroll-padding:20px;scroll-snap-type:x proximity}
+.feature li{flex:0 0 138px;min-width:0;scroll-snap-align:start}
+.feature li a{display:block;color:inherit;text-decoration:none}
+.feature li img{display:block;width:100%;height:96px;border-radius:7px;object-fit:cover;object-position:50% 25%;transition:filter .15s}
+.feature li a:hover img{filter:brightness(1.16)}
+.feature li strong,.feature li small{display:block;overflow:hidden;font-size:12.5px;font-weight:600;line-height:1.35;text-overflow:ellipsis;white-space:nowrap}
+.feature li strong{margin-top:7px}
+.feature li small{font-size:12px;font-weight:450;color:#bcae9a}
+#start .feature a:focus-visible{outline-color:#e9b45f}
 /* Small cards, three or four in a row. One or two of them lie flat with the picture at the side. */
 .cards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:20px}
 .cards .cover{height:130px}
@@ -108,6 +130,12 @@
   .sectionCards{padding-top:18px}
   .cards{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}
   .flat section{flex-direction:column}
+  .sectionCards .feature{grid-template-columns:minmax(0,1fr)}
+  .feature .cover{height:200px}
+  .feature .about{padding:16px 16px 4px}
+  #start .feature h2{font-size:24px}
+  .feature .all{display:block;margin-top:14px;text-align:center}
+  .feature ul{padding:14px 16px 12px;scroll-padding:16px}
   .cards .cover,.flat .cover{flex:none;height:104px}
   .genealogy .cover img{object-position:50% 12%}
   .wide .cover{grid-column:1/-1;width:auto;height:96px;margin:0;border-radius:0}

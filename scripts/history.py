@@ -29,12 +29,13 @@ INDEX,NOTES = 2048,64
 # û Hanseatic League, ß Peasants' War, á British civil wars, õ Wars of the Roses,
 # ò Normans in southern Italy and Sicily, í Reformation, à Malta, ù Normandy, è Republic of Venice, ï Gothic cathedrals, ì history of Switzerland, ã castles and palaces,
 # æ history of Australia, â Vietnam War with Laos and Cambodia,
+# ŕ Gothic War in Italy with Felix Dahn's novel Ein Kampf um Rom,
 # ý National Socialism and Communism,
 # ŵ Goethe, Schiller and their circle,
 # œ culture and art, ŝ German inventors and industrialists, ŷ world's fairs,
 # ŧ steam engine, đ diesel engine, ř rockets, ĝ wars between Denmark and Sweden, ā Easter Island, ĥ St Helena,
 # ħ Hawaii, ţ Tahiti and the Society Islands, ð Norse Iceland and Greenland, ď Danish and Brandenburg colonies, ē East India Company.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâýŵœŝŷŧđřāĥħţðďĝē'
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâýŵœŝŷŧđřāĥħţðďĝēŕ'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -238,6 +239,11 @@ for i,r in enumerate(events):
 for i,r in enumerate(events):
     if 'g' in r[2] and 'á' not in r[2] and 1637<=r[0]<=1660 and r[3] not in 'xid' and not set('n9')&set(r[2]):
         events[i]=(*r[:2],r[2]+'á',*r[3:])
+# The Gothic War: older events of 526 to 562 that name its people. Its own file adds the rest.
+gothic=re.compile(r"\bGoths?\b|\bGothic\b|Ostrogoth|Theoderic|Amalasuntha|Witigis|Totila|Narses|Belisarius (?:takes|enters|captures)|Vivarium")
+for i,r in enumerate(events):
+    if 526<=r[0]<=562 and 'ŕ' not in r[2] and r[3]!='x' and 6<=r[5]<=20 and 36<=r[6]<=47 and (gothic.search(r[9]+' '+r[11]) or r[7] in ('Milan','Pavia','Casilinum · Capua')):
+        events[i]=(*r[:2],r[2]+'ŕ',*r[3:])
 # British expansion overseas: the American War of Independence, events outside Europe that name Britain, and later ones on colonial rule and its end.
 british=re.compile(r"\bBritish\b(?! Museum)|\bBritain|\bEngland\b|\bEnglish\b|East India Company|Scottish colony|\bRoyal Navy")
 colonial=re.compile(r"British (?:rule|colon|Empire|India|mandate|occup|forces|troops|protect|control)|Commonwealth|Windrush")
