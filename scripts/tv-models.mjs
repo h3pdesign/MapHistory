@@ -33,6 +33,6 @@ export async function packModels({out,save,copy,known,names}){
     if(special&&!machine&&!engines.some(e=>e.id===special))throw Error('No event for the model '+link)
     rows.push({group,name:[name[0],name[1]??name[0]],year:Number.isFinite(year)?year:undefined,picture:await place(picture),link,event:machine,about,land,where})
   }
-  await save('models',{groups:Object.entries(groups).map(([id,[name,,look]])=>({id,name,look})),orders:Object.entries(orders).map(([id,name])=>({id,name})),models:rows})
+  await save('models',{groups:Object.entries(groups).filter(([id])=>id==='ships'||rows.some(m=>m.group===id)).map(([id,[name,,look]])=>({id,name,look})),orders:Object.entries(orders).map(([id,name])=>({id,name})),models:rows})
   console.log(`Models: ${rows.length} besides the ships`)
 }

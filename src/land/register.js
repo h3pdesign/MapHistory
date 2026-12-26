@@ -1,0 +1,20 @@
+import {units} from './units.js'
+import {tanks,cannons} from './arms.js'
+import {sources} from './sources.js'
+import {eventNames} from './eventNames.js'
+
+export const landPicture=id=>`./army/models/${id}.webp`
+/** Tanks, field guns and units in the shape of public/ships/index.json, for the register and the overview of all models. land holds the rest of their page. */
+export const landModels=[...tanks,...cannons,...units].map(x=>({id:x.id,n:x.n,c:x.c,k:x.k,y:x.y,z:x.z,a:x.a,s:true,l:x.k==='tank'?x.facts.size?.[0]:undefined,type:x.type||x.facts.role||['Field gun','Feldgeschütz'],
+  land:{facts:x.facts,text:x.text,events:x.events,battles:x.battles,sources:x.see.map(key=>sources[key]),german:Object.fromEntries((x.events||[]).map(e=>[e,eventNames[e]]))}}))
+
+/** The facts as rows of a name and a text. t picks the language, number writes a number in it. */
+export function landFacts({facts:f},t,number){
+  const say=(v,unit='')=>v===undefined?undefined:(Array.isArray(v)?t(...v):typeof v==='number'?number(v):v.replace('.',t('.',',')))+unit
+  return [
+    [t('Strength','Stärke'),say(f.strength)],[t('Arms','Bewaffnung'),say(f.arms||f.guns)],[t('Load','Gepäck'),say(f.load)],[t('Rate of fire','Feuergeschwindigkeit'),say(f.rate)],
+    [t('Calibre','Kaliber'),say(f.mm,' mm')],[t('Barrel','Rohr'),f.barrel&&[t(`${number(f.barrel)} m long`,`${number(f.barrel)} m lang`),f.kg&&say(f.kg,' kg')].filter(Boolean).join(', ')||say(f.kg,' kg')],[t('Wheels','Räder'),f.wheel&&t(`${number(f.wheel)} m high`,`${number(f.wheel)} m hoch`)],
+    [t('Size','Größe'),f.size&&t(`${number(f.size[0])} m long, ${number(f.size[1])} m wide, ${number(f.size[2])} m high`,`${number(f.size[0])} m lang, ${number(f.size[1])} m breit, ${number(f.size[2])} m hoch`)],[t('Weight','Gewicht'),say(f.t,' t')],[t('Crew','Besatzung'),say(f.crew)],[t('Horses','Pferde'),say(f.horses)],
+    [t('Armour','Panzerung'),say(f.armour,' mm')],[t('Engine','Motor'),say(f.hp,t(' hp',' PS'))],[t('Top speed','Höchstgeschwindigkeit'),say(f.kmh,' km/h')],[t('Range','Reichweite'),say(f.range,f.mm?' m':' km')],[t('Built','Gebaut'),say(f.built)]
+  ].filter(row=>row[1])
+}

@@ -5,6 +5,7 @@ import {LineMaterial} from 'three/addons/lines/LineMaterial.js'
 import {buildAirship} from '../airships.js'
 import {createGround} from './ground.js'
 import {R,apart,place,plan,sunAt,unit} from './flight.js'
+import {above,read,soften,unwound} from '../steady.js'
 
 // The flyovers: an airship, drawn many times too large, follows its way over the relief of the Earth. Space moves with
 // the point in the middle of the view, see src/zeppelins/ground.js. Paths and ship hang in a group that carries the whole globe.
@@ -48,26 +49,54 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
   /* One way in the air, drawn in steps of time so that the flown part is a share of it */
   let way=null
   const PARTS=900
+  /** Heights and bearings of a whole flight in steps of about a tenth of a second, softened before it begins. */
+  const eased=new Map()
+  function course(p){
+    if(eased.has(p))return eased.get(p)
+    const n=Math.ceil(p.total/100),step=p.total/n,low=[],right=[],ref=[]
+    let was=null,last=0
+    for(let i=0;i<=n;i++){
+      const t=i*step,s=p.along(t),reach=p.reach(t),c=new V(...p.at(s))
+      let sum=0
+      for(const k of [-1,-.5,0,.5,1])sum+=ground.height(p.at(clamp(s+k*reach*.35,0,p.long)))
+      low.push(Math.max(sum/5,ground.height(c.toArray())))
+      // The bearing counts from a direction carried along, because north turns around at the Pole.
+      const d=p.ahead(s,reach*.28)
+      const carried=was?.clone()||new V(...(d||p.ahead(s,p.long/2)||frame(c.toArray())[0].toArray()))
+      was=carried.addScaledVector(c,-c.dot(carried)).normalize()
+      ref.push(was)
+      if(d){const v=new V(...d);last=Math.atan2(v.dot(new V().crossVectors(was,c)),v.dot(was))}
+      right.push(last)
+    }
+    const turns=unwound(right),table={step,low:above(low,4),ship:soften(turns,5),eye:soften(turns,12),ref}
+    eased.set(p,table);return table
+  }
+  /** Bearing of the ship ('ship') or, slower to turn, of the view ('eye') at a time. */
+  function bearing(p,t,of){
+    const q=course(p),x=t/q.step,c=p.at(p.along(t)),[e,u,z]=frame(c),i=Math.min(q.ref.length-2,Math.floor(x)),r=q.ref[i].clone().lerp(q.ref[i+1],x-i);r.addScaledVector(u,-r.dot(u)).normalize()
+    const a=read(q[of],x),d=new V().crossVectors(r,u).multiplyScalar(Math.sin(a)).addScaledVector(r,Math.cos(a))
+    return Math.atan2(d.dot(e),-d.dot(z))
+  }
+  const soft=(v,most)=>most*Math.tanh(v/most)
   /** Height of the ship in kilometres: over the smoothed ground, low at the start and the end. */
   function height(p,t){
-    const s=p.along(t),d=p.reach(t),reach=d*.35
-    let sum=0
-    for(const k of [-1,-.5,0,.5,1])sum+=ground.height(p.at(clamp(s+k*reach,0,p.long)))
-    const lift=Math.min(smoothstep(t,900,5200),1-smoothstep(t,p.total-4200,p.total-300))
-    return Math.max(sum/5,ground.height(p.at(s)))+d*(.045+.13*lift)
+    const q=course(p),lift=Math.min(smoothstep(t,900,5200),1-smoothstep(t,p.total-4200,p.total-300))
+    return read(q.low,t/q.step)+p.reach(t)*(.045+.13*lift)
   }
   function lay(f){
     if(way?.f===f)return
-    if(way){drop(way.whole);drop(way.flown)}
+    if(way){drop(way.whole);drop(way.flown);drop(way.tip)}
     way=null
     if(!f)return
     const p=planOf(f),points=[],heights=[]
     let h=0,was=0
     // Where the ship only rises or sinks the line would stand upright.
     for(let i=0;i<=PARTS;i++){const t=i/PARTS*p.total,s=p.along(t);if(s-was>p.reach(t)*.0025)h=height(p,t);was=s;heights.push(h);points.push(p.at(s))}
-    const first=heights.find(Boolean),line=points.flatMap((at,i)=>at.map(v=>v*(R+(heights[i]||first))))
-    way={f,whole:strip(line,'#ffffff',1.6,.55),flown:strip(line,f.colour,3.4)}
-    globe.add(way.whole,way.flown)
+    const first=heights.find(Boolean),line=points.flatMap((at,i)=>at.map(v=>v*(R+(heights[i]||=first))))
+    // The last piece reaches to the ship: a line of length 1 that its matrix stretches.
+    way={f,points,heights,whole:strip(line,'#ffffff',1.6,.55),flown:strip(line,f.colour,3.4),tip:strip([0,0,0,1,0,0],f.colour,3.4)}
+    way.tip.matrixAutoUpdate=false
+    globe.add(way.whole,way.flown,way.tip)
   }
   function board(id){
     if(shipId===id)return
@@ -77,11 +106,7 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
   }
 
   /* The camera: a point of the globe in the middle, a height, a bearing, an angle downwards and a distance. */
-  let base=null,from=null,since=0,turn=null
-  const heading=(p,s,reach)=>{
-    const d=p.ahead(s,reach);if(!d)return null
-    const c=p.at(s),[e,u,z]=frame(c);return Math.atan2(d[0]*e.x+d[1]*e.y+d[2]*e.z,-(d[0]*z.x+d[1]*z.y+d[2]*z.z))
-  }
+  let base=null,from=null,since=0,looked=0,floor=null
   /** East, up and south at a place. */
   function frame(c){const u=new V(...c),e=new V(c[2],0,-c[0]);if(e.lengthSq()<1e-9)e.set(1,0,0);e.normalize();return [e,u,new V().crossVectors(e,u)]}
   function fit(f){
@@ -95,7 +120,7 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
   const looks={follow:[-24,21,1],side:[-90,9,.92],front:[205,11,.86],high:[-8,52,1.7]}
   function wanted(){
     if(mode==='flight'&&playing){
-      const {p,t}=playing,s=p.along(t),reach=p.reach(t),c=p.at(s),h=height(p,t),b=playing.bearing
+      const {p,t}=playing,s=p.along(t),reach=p.reach(t),c=p.at(s),h=height(p,t),b=bearing(p,t,'eye')
       if(view==='cabin')return {c,h:h-reach*LONG*.05,yaw:b,pitch:.2,d:reach*.012,cabin:true,reach}
       if(view==='map')return {...fit(playing.f),reach}
       const [yaw,pitch,far]=looks[view],narrow=Math.max(1,1.25/(W/H))
@@ -118,9 +143,12 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
     camera.up.copy(flat).multiplyScalar(Math.sin(pitch)).add(new V(0,Math.cos(pitch),0))
     // Never below the ground
     const eye=camera.position,out=eye.clone();out.y+=R
-    const E=out.clone().normalize(),spot=[0,1,2].map(i=>e.getComponent(i)*E.x+u.getComponent(i)*E.y+z.getComponent(i)*E.z),low=ground.height(spot)+Math.max(.2,(w.reach||d)*.02)
-    let high=out.length()-R
-    if(high<low){eye.addScaledVector(E,low-high);high=low}
+    const E=out.clone().normalize(),spot=[0,1,2].map(i=>e.getComponent(i)*E.x+u.getComponent(i)*E.y+z.getComponent(i)*E.z),margin=Math.max(.2,(w.reach||d)*.02),low=ground.height(spot)+margin,past=now-looked
+    looked=now
+    // In flight the eye rises and sinks softly with the hills below it
+    floor=floor===null||!playing?.speed||past>300?low:Math.max(low-margin*.7,floor+(low-floor)*(1-Math.exp(-past/350)))
+    const above=out.length()-R,high=(above+floor+Math.hypot(above-floor,margin*.5))/2
+    eye.addScaledVector(E,high-above)
     if(w.cabin)camera.lookAt(eye.clone().addScaledVector(flat,Math.cos(pitch)).add(new V(0,-Math.sin(pitch),0)))
     else camera.lookAt(F)
     const horizon=Math.acos(R/(R+high)),scale=w.reach||d
@@ -151,12 +179,12 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
     // Ship
     U.shipSize.value.set(0,1)
     if(ship&&p){
-      const {t}=playing,s=p.along(t),reach=p.reach(t),at=p.at(s),h=height(p,t),[E1,U1,Z1]=frame(at),b=playing.bearing
-      const fwd=E1.clone().multiplyScalar(Math.sin(b)).addScaledVector(Z1,-Math.cos(b)),climb=clamp((height(p,Math.min(p.total,t+500))-h)/reach*1.6,-.2,.2)
+      const {t}=playing,s=p.along(t),reach=p.reach(t),at=p.at(s),h=height(p,t),[E1,U1,Z1]=frame(at),b=bearing(p,t,'ship')
+      const fwd=E1.clone().multiplyScalar(Math.sin(b)).addScaledVector(Z1,-Math.cos(b)),climb=soft((height(p,Math.min(p.total,t+250))-height(p,Math.max(0,t-250)))/reach*1.6,.2)
       const nose=fwd.clone().multiplyScalar(Math.cos(climb)).addScaledVector(U1,Math.sin(climb)),top=new V().crossVectors(new V().crossVectors(nose,U1),nose).normalize(),side=new V().crossVectors(nose,top)
       let size=reach*LONG
       if(view==='map')size=Math.max(size,d*.045)
-      const bank=clamp(playing.turning*.5,-.16,.16);top.applyAxisAngle(nose,bank);side.applyAxisAngle(nose,bank)
+      const {ship:turns,step}=course(p),bank=soft((read(turns,(t+300)/step)-read(turns,(t-300)/step))*.52,.16);top.applyAxisAngle(nose,bank);side.applyAxisAngle(nose,bank)
       ship.group.matrix.makeBasis(nose,top,side).scale(new V().setScalar(size/ship.length)).setPosition(U1.clone().multiplyScalar(R+h));ship.group.matrixWorldNeedsUpdate=true
       ship.group.visible=!w.cabin
       const alt=h-ground.height(at),x=new V(...at).multiplyScalar(R).applyMatrix4(globe.matrix),off=Math.min(1.1,1/Math.tan(up))*alt
@@ -168,7 +196,12 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
     for(const l of all.children)l.material.linewidth=over===l.userData.f?4.5:2.4,l.material.opacity=over&&over!==l.userData.f?.4:.9
     if(way){
       way.whole.visible=mode!=='all'&&(show.line||mode==='route')&&!w.cabin;way.flown.visible=way.whole.visible
-      way.flown.geometry.instanceCount=mode==='route'||!p?PARTS:Math.max(0,Math.floor(playing.t/p.total*PARTS))
+      const i=mode==='route'||!p?PARTS:Math.max(0,Math.floor(playing.t/p.total*PARTS))
+      way.flown.geometry.instanceCount=i;way.tip.visible=way.whole.visible&&i<PARTS
+      if(way.tip.visible){
+        const {t}=playing,s=p.along(t),low=way.heights[i],a=new V(...way.points[i]).multiplyScalar(R+low),b=new V(...p.at(s)).multiplyScalar(R+lerp(low,height(p,t),clamp((s-p.along(i/PARTS*p.total))/(p.reach(t)*.0025),0,1))).sub(a)
+        way.tip.matrix.set(b.x,0,0,a.x,b.y,0,0,a.y,b.z,0,0,a.z,0,0,0,1);way.tip.matrixWorldNeedsUpdate=true
+      }
     }
     // The relief: at the ship, below the eye and along the view
     const px=2*Math.tan(camera.fov/2*rad)/Math.max(1,H*sharp),points=[]
@@ -227,7 +260,7 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
     const d=still?1:Math.min(devicePixelRatio||1,fine?1.6:1.5)*sharp
     renderer.setPixelRatio(d);renderer.setSize(W,H,false);camera.aspect=W/H
     const q=Math.min(2,devicePixelRatio||1);paper.width=Math.round(W*q);paper.height=Math.round(H*q)
-    for(const l of [...all.children,...way?[way.whole,way.flown]:[]])l.material.resolution.set(W,H)
+    for(const l of [...all.children,...way?[way.whole,way.flown,way.tip]:[]])l.material.resolution.set(W,H)
     dirty=true
   }
   function draw(now=performance.now()){look(now);renderer.render(scene,camera);names()}
@@ -238,30 +271,24 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
     const past=Math.min(100,now-last);last=now
     let moving=!!from
     if(playing&&mode==='flight'){
-      if(playing.going){
-        playing.t=Math.min(playing.p.total,playing.t+past*playing.pace);moving=true
-        if(playing.t>=playing.p.total)playing.going=false
-        for(const w of ship?.props||[])w.rotation.x+=past*.02
+      // The flight starts, halts and changes its pace softly.
+      const goal=playing.going?playing.pace:0
+      playing.speed+=(goal-playing.speed)*(1-Math.exp(-past/170))
+      if(!goal&&playing.speed<.01)playing.speed=0
+      if(playing.speed){
+        playing.t=Math.min(playing.p.total,playing.t+past*playing.speed);moving=true
+        if(playing.t>=playing.p.total){playing.going=false;playing.speed=0}
+        for(const w of ship?.props||[])w.rotation.x+=past*.02*Math.min(1,playing.speed)
+        changed(playing)
       }
-      moving=steer(past)||moving
-      if(moving)changed(playing)
     }else if(mode==='all'&&spin&&!calm){state.lon-=past*.0022;moving=true}
     if(!moving&&!dirty)return
-    dirty=false;draw(now)
-    // Fewer dots where the device is too slow
+    // Fewer dots where the device is too slow. This empties the picture, so it comes before the drawing.
     if(moving&&past<99){past>42?slow++:quick++;if(slow+quick>50){if(slow>32&&sharp>.5){sharp*=.78;size()}slow=quick=0}}
+    dirty=false;draw(now)
   }
   const calm=matchMedia('(prefers-reduced-motion:reduce)').matches
   let spin=true
-  /** Turns the ship and the view softly into the way ahead. */
-  function steer(past){
-    const {p,t}=playing,b=heading(p,p.along(t),p.reach(t)*.28)
-    if(b===null)return false
-    const gap=wrap(b-playing.bearing);playing.turning=lerp(playing.turning,gap,Math.min(1,past/500))
-    if(Math.abs(gap)<.0005)return false
-    playing.bearing+=gap*(1-Math.exp(-past/620));return true
-  }
-  function snap(){const b=heading(playing.p,playing.p.along(playing.t),playing.p.reach(playing.t)*.28);if(b!==null)playing.bearing=b;playing.turning=0}
   const move=time=>{if(base&&time&&!calm)from={...base,d:base.cabin?base.d*8:base.d*hand.zoom,yaw:base.yaw+hand.yaw,pitch:clamp(base.pitch+hand.pitch,.03,Math.PI/2),time},since=performance.now();else from=null;Object.assign(hand,{yaw:0,pitch:0,zoom:1});dirty=true}
 
   /* Hands */
@@ -304,11 +331,11 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
     },
     play(f,at=0,going=true){
       const p=planOf(f),first=mode!=='flight'||playing?.f!==f
-      playing={f,p,t:clamp(at,0,p.total),going,pace:playing?.pace||1,bearing:0,turning:0}
-      mode='flight';chosen=f;board(f.ship);lay(f);snap();move(first?1700:0);changed(playing)
+      playing={f,p,t:clamp(at,0,p.total),going,pace:playing?.pace||1,speed:0}
+      mode='flight';chosen=f;board(f.ship);lay(f);move(first?1700:0);changed(playing)
     },
-    pause(off=!!playing?.going){if(!playing)return;if(!off&&playing.t>=playing.p.total){playing.t=0;snap()}playing.going=!off;changed(playing);redraw()},
-    seek(t){if(!playing)return;playing.t=clamp(t,0,playing.p.total);snap();changed(playing);redraw()},
+    pause(off=!!playing?.going){if(!playing)return;if(!off&&playing.t>=playing.p.total)playing.t=0;playing.going=!off;changed(playing);redraw()},
+    seek(t){if(!playing)return;playing.t=clamp(t,0,playing.p.total);if(!playing.going)playing.speed=0;floor=null;changed(playing);redraw()},
     pace(v){if(playing)playing.pace=v},
     camera(name){view=name;move(900)},
     zoom,home:()=>move(600),redraw,

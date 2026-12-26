@@ -176,8 +176,8 @@ export async function townCard(section,{about},open,{develops,develop,relief,shi
   const {ships=[]}=about.place
   if(ship&&ships.length){
     const links=make('div','','tripLinks')
-    if(ships.length>1)links.append(make('span',t('In the ships register:','Im Schiffsregister:')))
-    links.append(...ships.map(([name,id])=>Object.assign(make('button',ships.length>1?name:t('Show in the ships register','Im Schiffsregister zeigen'),'followRoute'),{onclick:()=>ship(id)})))
+    if(ships.length>1)links.append(make('span',t('In the register:','Im Register:')))
+    links.append(...ships.map(([name,id])=>Object.assign(make('button',ships.length>1?name:t('Show the ship as a model','Schiff als Modell zeigen'),'followRoute'),{onclick:()=>ship(id)})))
     foot.before(links)
   }
   facts.textContent='…'

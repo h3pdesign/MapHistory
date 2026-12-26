@@ -6,6 +6,7 @@ import {modelList} from './modelList.js'
 import {craft,navalPlanes,rockets} from './modelsData.js'
 import {models} from './moon/craft.js'
 import {sectionOf} from './links.js'
+import {landModels} from './land/register.js'
 
 const read=name=>JSON.parse(readFileSync(new URL(`../public/${name}.json`,import.meta.url),'utf8'))
 // The words of the register stand in a module with a style sheet, which node cannot load.
@@ -13,7 +14,7 @@ const source=readFileSync(new URL('./shipRegister.js',import.meta.url),'utf8').m
 const known=new Function(source+'return {periods,kinds,countries}')()
 
 test('every model of the overview has a picture, a name and an address',()=>{
-  const {kinds,list}=modelList({ships:read('ships/index'),airships:read('zeppelins/zeppelins').ships,missions:read('moon/missions').missions,machines:read('specials/specials'),known})
+  const {kinds,list}=modelList({ships:read('ships/index'),airships:read('zeppelins/zeppelins').ships,missions:read('moon/missions').missions,machines:read('specials/specials'),known,land:landModels})
   assert.ok(kinds.length>10&&list.length>3800)
   for(const m of [...kinds,...list]){
     assert.ok(existsSync(new URL('../public/'+m.picture,import.meta.url)),`${m.picture}: run node scripts/model-pictures.mjs`)
