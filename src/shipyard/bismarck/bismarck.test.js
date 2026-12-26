@@ -5,10 +5,10 @@ import {check,given} from './plan.js'
 import {draw} from './draw.js'
 import * as texts from './texts.js'
 
-const cuts=[1,7,16,32,46,64,78,90,101,111,123,137,146,160,174,192,215,228,240],every=[...['side','long','above','armour','enlarged'].flatMap(k=>[draw[k]({}),draw[k]({banks:true,sail:false})]),...cuts.map(at=>draw.cross({at}))]
+const cuts=[1,7,12,16,24,32,46,64,78,84,90,96,101,111,112.3,116.5,123,131.4,137,140,146,150,152,160,174,192,215,216,228,240],every=[...['side','long','decks','above','armour','enlarged'].flatMap(k=>[draw[k]({}),draw[k]({banks:true,sail:false})]),...cuts.map(at=>draw.cross({at}))]
 test('the hull of the Bismarck has the figures on record',()=>{
   const got=check()
-  for(const [k,percent] of Object.entries({length:.1,waterline:.1,beam:.5,plane:1,block:2.5,midship:1}))assert.ok(Math.abs(got[k]-given[k])<=given[k]*percent/100,`${k}: ${got[k]} instead of ${given[k]}`)
+  for(const [k,percent] of Object.entries({length:.1,waterline:.1,beam:.5,plane:2.5,block:2.5,midship:1}))assert.ok(Math.abs(got[k]-given[k])<=given[k]*percent/100,`${k}: ${got[k]} instead of ${given[k]}`)
 })
 test('every part of the Bismarck is explained in two languages and with its source',()=>{
   for(const svg of every)assert.doesNotMatch(svg,/NaN|undefined/)

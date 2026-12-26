@@ -1,11 +1,17 @@
 // Ships of the hunt for the Bismarck, May 1941, for the ships register. Fields as in steelClasses.js. Lengths, beams and the
 // order of turrets, funnels and masts follow published dimensions; the superstructures are simplified and all paint is plain grey.
+import * as bis from './shipyard/bismarck/yard.js'
 const at=(base,more)=>({...base,...more})
 const pairs=(list,z,h,type)=>list.flatMap(f=>[[f,z,h,90,type],[f,-z,h,-90,type]])
 const home={grey:[.15,.17,.18],hull:[.125,.145,.155],deck:[.27,.2,.125],flight:[.17,.19,.2]},light={grey:[.22,.245,.255],hull:[.2,.225,.235],deck:[.27,.2,.125]},baltic={grey:[.23,.25,.26],hull:[.15,.165,.175],deck:[.3,.22,.14]}
 
-const bismarck41={L:251,B:36,german:1,paint:baltic,deck:[[0,9.4],[.86,8.2]],guns:[[.205,0,10.6,0,'k38'],[.277,0,14.2,0,'k38'],[.705,0,14,180,'k38'],[.777,0,10.4,180,'k38'],...pairs([.365,.455,.575],14.6,10.2,'k15t'),...pairs([.42,.5,.61,.655],10.6,13.4,'k10')],
-  funnels:[[.482,8.4,7.4,31]],masts:[[.41,47,'p',0],[.55,46,'p',0]],houses:[[.325,.68,23,9.4,3],[.335,.44,15,12.4,3],[.345,.43,12,15.4,3],[.36,.425,9,18.4,7],[.372,.412,7.6,25.4,6],[.366,.418,9.6,31.4,2.4],[.535,.66,15,12.4,3],[.6,.655,9,15.4,4],[.615,.645,7,19.4,3]],boats:[.44,.56,15.6],cranes:[[.5,1],[.5,-1]]}
+// The Bismarck follows the general plans of her yard, see src/shipyard/bismarck/yard.js. There heights count from the keel and frames from the stern.
+const yard=x=>(247.75-x)/251.05,above=z=>z-9.33,rise=[2.9,1.3],plain=x=>rise[0]*Math.max(0,1-yard(x)/.35)**2+rise[1]*Math.max(0,(yard(x)-.7)/.3)**2,look=s=>s>0?0:180
+const bismarck41={L:251.05,B:36,german:1,paint:baltic,deck:[[0,5.9]],rise,clipper:6.2,
+  guns:[...bis.main.map(([,x,z,s])=>[yard(x),0,above(z)-plain(x),look(s),'k38b']),...[[bis.second,'k15b'],[bis.heavy,'k10']].flatMap(([list,type])=>list.flatMap(({x,y,z,s})=>[y,-y].map(q=>[yard(x),q,above(z)-plain(x),look(s),type])))],
+  funnels:[[yard(121.2),10,5.3,24.8]],masts:[[yard(136.2),42,'p',0],[yard(102),47.2,'t',0]],boats:[yard(124),yard(101),8.8],cranes:[[yard(116.4),1],[yard(116.4),-1]],
+  forms:[...bis.houses.map(([,z,z2,edge])=>[above(z)-(z<16?.6:0),z2-z+(z<16?.6:0),edge.map(([x,h])=>[yard(x),h])]),[above(17.85),5,[[yard(126),2.6],[yard(131.6),2.6],[yard(133.7),2.6]]]],
+  balls:bis.directors.flatMap(([x,y,,z])=>(y?[y,-y]:[0]).map(q=>[yard(x),q,above(z),2.1])),finders:bis.finders.map(([x,z,z2,arm])=>[yard(x),above(z),z2-z,arm]),lamps:bis.lamps.flatMap(([x,y,z])=>(y?[y,-y]:[0]).map(q=>[yard(x),q,above(z)])),catapult:[yard(112.4),above(17.95)]}
 const eugen41={L:207.7,B:21.7,german:1,paint:baltic,deck:[[0,9],[.83,7]],guns:[[.18,0,10,0,'k20'],[.245,0,12.8,0,'k20'],[.745,0,12.2,180,'k20'],[.808,0,9.4,180,'k20'],...pairs([.4,.49,.61],8.4,11.8,'k10')],
   funnels:[[.485,6.6,5.4,26]],masts:[[.4,42,'p',0],[.565,40,'p',0]],houses:[[.3,.7,14,9,2.8],[.31,.41,10.6,11.8,2.8],[.325,.4,8.4,14.6,5.6],[.345,.385,6.4,20.2,6],[.34,.39,8.2,26.2,2.2],[.59,.68,8.6,11.8,3],[.61,.65,6,14.8,4]],boats:[.42,.56,13.4],cranes:[[.52,1],[.52,-1]]}
 const hood41={L:262.3,B:31.8,paint:home,deck:[[0,9.6],[.68,6.6]],guns:[[.2,0,10.6,0,'b15'],[.268,0,13.8,0,'b15'],[.735,0,10.8,180,'b15'],[.808,0,7.8,180,'b15'],...pairs([.42,.55,.64],10.4,13,'b4t')],
@@ -28,5 +34,5 @@ const cossack41={small:1,L:115.1,B:11.1,paint:light,deck:[[0,7],[.3,4.6]],guns:[
   funnels:[[.41,3.8,2.6,16.5],[.51,3,2.4,15]],masts:[[.335,30,'t',0],[.6,22,'p',0]],houses:[[.18,.33,6.4,7,2.4],[.25,.315,6,9.4,2.6],[.36,.56,4.6,4.6,2.2],[.6,.79,5.6,4.6,2.4]],bridge:[.28,12,1],boats:[.37,.44,7.2],tubes:[.57]}
 
 export const atlantic={bismarck41,eugen41,hood41,kgv41,rodney41,renown41,suffolk41,norfolk41,dorsetshire41,victorious41,ark41,cossack41}
-export const atlanticGuns={k38:[13,10.6,3.6,2,13,.46,145],k15t:[7,6.4,2.8,2,6.4,.2,130],k10:[3.4,3.6,2.4,2,5,.13,85],k20:[9.4,7.6,3,2,9.4,.28,145],b14q:[13.6,12.4,3.6,4,11.4,.4,140],b16t:[13.6,12.4,3.8,3,14,.48,140],
+export const atlanticGuns={k38b:[14,8.4,3.4,2,12.8,.33,145],k15b:[6.6,4.6,2.4,2,4.6,.17,85],k38:[13,10.6,3.6,2,13,.46,145],k15t:[7,6.4,2.8,2,6.4,.2,130],k10:[3.4,3.6,2.4,2,5,.13,85],k20:[9.4,7.6,3,2,9.4,.28,145],b14q:[13.6,12.4,3.6,4,11.4,.4,140],b16t:[13.6,12.4,3.8,3,14,.48,140],
   b52:[6.4,5.6,2.8,2,5,.16,110],b45:[4.8,4.8,2.6,2,4,.14,110],b4t:[3,3.6,2.4,2,4,.12,110],b62:[6.6,5.4,2.8,2,5.8,.18,120],b47:[3.6,3.6,2.4,2,4.4,.13,140]}
