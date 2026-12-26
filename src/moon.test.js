@@ -65,3 +65,16 @@ test('the disc beside the globe shows the near side',()=>{
   assert.ok(onDisc([0,0])[2]>.99&&onDisc([90,0])[0]>.99&&onDisc([0,90])[1]<-.99&&onDisc([180,0])[2]<0)
   assert.deepEqual(flightsOf(missions,[1969,1969]).map(m=>m.id),['apollo10','apollo11','apollo12'])
 })
+
+test('the camera never jumps on any flight',()=>{
+  const step=1/60
+  for(const m of missions){
+    const f=flight(m,pads,m.at?()=>1:undefined),cameras=[]
+    for(let t=0;t<f.total;t+=step){const c=f.at(t).camera;cameras.push([c.dir.clone().normalize(),c.up.clone().normalize(),c.d])}
+    for(let i=2;i<cameras.length;i++){
+      const [a,b,c]=cameras.slice(i-2,i+1),change=j=>c[j].clone().sub(b[j]).sub(b[j].clone().sub(a[j])).length()/step
+      const jump=Math.max(change(0),change(1),Math.abs(Math.log(c[2]*a[2]/b[2]**2))/step)
+      assert.ok(jump<1.5,`${m.id} at ${(i*step).toFixed(1)} s: ${jump}`)
+    }
+  }
+})

@@ -10,7 +10,8 @@ In the history globe the region “Moon missions and first satellites” (letter
 
 - `public/moon/tiles` holds the Moon in squares: `a`, four times as fine as `moon.webp`, for the whole globe, and `b`, sixteen times as fine, around the landing places. [squares.js](../src/moon/squares.js) loads what the view needs.
 - The Earth is drawn with the relief, land cover and coasts of the history globe ([earthLook.js](../src/moon/earthLook.js)). `public/moon/starts` holds satellite pictures around the launch pads. While a launch site is looked at from near, everything on the Earth that does not belong to it is hidden.
-- `standing()` in [craft.js](../src/moon/craft.js) builds what stands at a landing place, `launchPad()` the pad of a rocket. Enlarged from afar, all have their true size from near.
+- `standing()` in [craft.js](../src/moon/craft.js) builds what stands at a landing place, `launchPad()` the pad of a rocket. Enlarged from afar, all have their true size from near. How much is enlarged follows the zoom: `small` in `gather()` for the globe, `fit()` for landing places and flights.
+- `steady()` in [flight.js](../src/moon/flight.js) rounds off the way of the camera and craft over the borders of the parts of a flight.
 - The Apple TV app uses the same scene with `fine: false`: it draws the globes itself and takes the detailed Earth from its history globe (`TV/Moon.metal`, `world` in `TV/Zeppelin.metal`).
 
 ## Adding a mission

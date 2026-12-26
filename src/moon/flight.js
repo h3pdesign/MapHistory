@@ -1,4 +1,5 @@
 import {Vector3 as V,MathUtils,CubicBezierCurve3} from 'three'
+import {read,soften} from '../steady.js'
 
 /* The paths of the flights. The Moon has the radius 1 and stands in the middle, its near side toward the Earth at -x.
    Both globes keep their true sizes; the way between them is about seven times shorter than in reality, and heights
@@ -179,7 +180,7 @@ export function flight(m,pads,ground=()=>1,tall=0){
         phase('orbit',m.down?9:12,u=>({craft:track(angle*u),camera:follow(angle*u)}))
         if(m.down)home(angle);else phases.at(-1).name=names.orbit
       }else{
-        const DROP=1.45,crash=kind==='crash',begin=(L.site-DROP<.9?2*Math.PI:0)+L.site-DROP,close=m.id==='apollo17'?.0024:.0062
+        const DROP=1.45,crash=kind==='crash',begin=(L.site-DROP<.9?2*Math.PI:0)+L.site-DROP,close=m.g==='walk'?.0006:.003
         phase('orbit',Math.max(3,begin*1.15),u=>({craft:track(begin*(u*.7+ease(u)*.3)),camera:follow(begin*(u*.7+ease(u)*.3))}))
         const floor=ground(m.at),lands=begin+DROP
         // Falls quickly at first and hovers over the ground at the end: the way that is left shrinks by the same share each second.
@@ -202,8 +203,8 @@ export function flight(m,pads,ground=()=>1,tall=0){
         for(const w of m.w||[]){
           const T=total,seconds=wayTime(w),path=along(w[2])
           phase(w[0].startsWith('Drive')?'drive':'walk',seconds,u=>{
-            const here=path(ease(u)*.3+u*.7),q=onMoon(...here.at,ground(here.at)),next=onMoon(...here.next,ground(here.next)),k=smoothstep(u,0,.12)*(1-smoothstep(u,.88,1)),c=local(1,close)
-            return {craft:stand,ship:ship(T+seconds*u),rover:{p:q,ahead:next,up:q.clone().normalize()},camera:{...c,F:S.clone().lerp(q,k),d:lerp(close,Math.min(close,path.long/MOON*1.1+.0008),k)}}
+            const here=path(ease(u)),q=onMoon(...here.at,ground(here.at)),next=onMoon(...here.next,ground(here.next)),k=smoothstep(u,0,.12)*(1-smoothstep(u,.88,1)),c=local(1,close)
+            return {craft:stand,ship:ship(T+seconds*u),rover:{p:q,ahead:next,up:q.clone().normalize()},camera:{...c,F:S.clone().lerp(q,k),d:lerp(close,clamp(path.long/MOON*1.1+.0008,close,.0024),k)}}
           },{way:w})
         }
         if(CREW||m.g==='sample'&&m.down){
@@ -223,17 +224,62 @@ export function flight(m,pads,ground=()=>1,tall=0){
   return finish()
 
   function finish(){
-    const at=t=>{
+    const plain=t=>{
       t=clamp(t,0,total-1e-6)
       const p=phases.find(p=>t<p.to)
       return {phase:p,turn:turnAt(t),...p.step((t-p.from)/(p.to-p.from))}
     }
+    const smooth=steady(plain,total),at=t=>smooth(clamp(t,0,total-1e-6))
     /** The line of the flight, as points for each phase, for drawing. */
     const line=()=>phases.filter(p=>!['down','end','crash','surface','walk','drive'].includes(p.id)).map(p=>{
       const n=p.id==='turns'?260:p.id==='descent'||p.id==='ascent'?120:90
-      return {from:p.from,to:p.to,points:Array.from({length:n+1},(_,i)=>{const s=p.step(Math.min(.99999,i/n));return (s.craft||s.rocket).p})}
+      return {from:p.from,to:p.to,points:Array.from({length:n+1},(_,i)=>{const s=at(p.from+(p.to-p.from)*Math.min(.99999,i/n));return (s.craft||s.rocket).p})}
     })
     return {m,kind,phases,total,at,line,turnAt}
+  }
+}
+/** Takes the corners between the phases out of a flight: the camera turns, moves and comes closer without a jerk, and far
+ * from the ground the craft changes its speed and turns its nose gently. Worked out ahead, so a jump in time shows the same picture. */
+function steady(plain,total){
+  const STEP=.05,REACH=8,n=Math.ceil(total/STEP)+1
+  const main=s=>(s.craft||s.rocket||s.boom)?.p||s.camera.F,nose=s=>s.craft?s.craft.ahead:s.rocket?s.rocket.ahead.clone().sub(s.rocket.p):null
+  let tracks=null
+  function prepare(){
+    const rows=[],booms=[]
+    let ahead=new V(0,1,0)
+    for(let i=0;i<n;i++){
+      const s=plain(i*STEP),{F,up,dir,d}=s.camera,p=main(s)
+      booms.push(!!s.boom)
+      ahead=(nose(s)||ahead).clone().normalize()
+      const body=p.distanceTo(EARTH)/EARTH_R<p.length()?EARTH:new V(),rel=p.clone().sub(body),R=body===EARTH?EARTH_R:1
+      rows.push([...F.clone().sub(p).divideScalar(d).toArray(),...dir.clone().normalize().toArray(),...up.clone().normalize().toArray(),Math.log(d),...ahead.toArray(),...p.toArray(),rel.length(),rel.length()/R,body===EARTH?1:0])
+    }
+    // Where the picture would turn upside down at once, it rolls over in two seconds.
+    const upAt=i=>new V(rows[i][6],rows[i][7],rows[i][8])
+    for(let i=1;i<n;i++)if(upAt(i-1).angleTo(upAt(i))>1.5){
+      const a=upAt(i-1),b=upAt(i),axis=new V(rows[i][3],rows[i][4],rows[i][5]),angle=Math.atan2(new V().crossVectors(a.clone().projectOnPlane(axis),b.clone().projectOnPlane(axis)).dot(axis),a.clone().projectOnPlane(axis).dot(b.clone().projectOnPlane(axis)))
+      const from=Math.max(0,i-20),to=Math.min(n-1,i+19)
+      for(let j=from;j<=to;j++)a.clone().applyAxisAngle(axis,angle*smoothstep(j,from,to)).toArray().forEach((v,k)=>{rows[j][6+k]=v})
+      i=to
+    }
+    const column=k=>rows.map(r=>r[k]),soft=Array.from({length:17},(_,k)=>soften(column(k),REACH))
+    // Near the ground a craft keeps its exact place.
+    const free=soften(rows.map((_,i)=>{let least=9;for(let k=Math.max(0,i-3*REACH);k<=Math.min(n-1,i+3*REACH);k++)least=Math.min(least,booms[k]?-9:rows[k][9]);return smoothstep(least,-1.2,0)}),3)
+    const shift=[[],[],[]]
+    rows.forEach((r,i)=>{
+      const p=new V(soft[13][i],soft[14][i],soft[15][i]),body=r[18]?EARTH:new V(),rel=p.clone().sub(body)
+      // Averages cut across a bend, so in an orbit the height is kept apart.
+      p.lerp(rel.setLength(soft[16][i]).add(body),1-smoothstep(r[17],2,4))
+      p.toArray().forEach((v,k)=>shift[k].push((v-r[13+k])*free[i]))
+    })
+    return {soft,shift}
+  }
+  return t=>{
+    tracks??=prepare()
+    const s=plain(t),x=t/STEP,v=k=>read(tracks.soft[k],x),three=k=>new V(v(k),v(k+1),v(k+2)),old=main(s),move=new V(...tracks.shift.map(l=>read(l,x))),p=old.clone().add(move),d=Math.exp(v(9)),ahead=three(10).normalize()
+    if(s.craft)s.craft={...s.craft,p,ahead}
+    else if(s.rocket)s.rocket={...s.rocket,p,ahead:p.clone().add(ahead)}
+    return {...s,camera:{F:p.clone().addScaledVector(three(0),d),dir:three(3).normalize(),up:three(6).normalize(),d}}
   }
 }
 const metres=([a,b],[c,d])=>Math.hypot((c-a)*Math.cos(b*rad),d-b)*rad*MOON*1000
@@ -248,7 +294,9 @@ function along(points){
     const i=Math.max(1,sums.findIndex((s,i)=>i&&s>=x)),k=(x-sums[i-1])/(sums[i]-sums[i-1]||1)
     return points[i-1].map((v,j)=>lerp(v,points[i][j],k))
   }
-  return Object.assign(u=>({at:spot(u*all),next:spot(u*all+Math.max(2,all*.004))}),{long:all/1000/3})
+  // The mean of some places before and after rounds the corners off.
+  const round=x=>{const w=Math.min(all*.02,x,all-x),five=[-1,-.5,0,.5,1].map(k=>spot(x+k*w));return [0,1].map(j=>five.reduce((n,p)=>n+p[j]/5,0))}
+  return Object.assign(u=>{const x=clamp(u,0,1)*all,on=Math.max(2,all*.004);return {at:round(x),next:x+on<all?round(x+on):spot(x).map((v,j)=>2*v-round(all-on)[j]+(spot(all)[j]-v))}},{long:all/1000/3})
 }
 /** One way to the Moon and back without the launch, for the picture of all flights together. */
 export function route(m,index=0){
