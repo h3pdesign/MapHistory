@@ -30,11 +30,11 @@ export function startSearch(form,go){
     if(box.hidden)return
     const seen=globalThis.visualViewport,tabs=document.querySelector('#start .sections')?.getBoundingClientRect(),end=tabs?.top>innerHeight/2?tabs.top:innerHeight
     const room=()=>Math.min(seen?seen.offsetTop+seen.height:innerHeight,end)-form.getBoundingClientRect().bottom-16
-    // On a touch screen with little room the field moves up. On a phone held sideways start.css hides the header, too.
-    if(room()<360&&matchMedia('(pointer:coarse)').matches)form.scrollIntoView({block:'start'})
+    // On a touch screen with little room the field moves up, to the top of what is seen: iOS shifts that part down for the keyboard. On a phone held sideways start.css hides the header, too.
+    if(room()<360&&matchMedia('(pointer:coarse)').matches)form.closest('.page').scrollTop+=form.getBoundingClientRect().top-Math.max(seen?.offsetTop||0,form.closest('.page').getBoundingClientRect().top)-10
     box.style.maxHeight=Math.max(90,Math.min(560,room()))+'px'
   }
-  globalThis.visualViewport?.addEventListener('resize',fit)
+  for(const change of ['resize','scroll'])globalThis.visualViewport?.addEventListener(change,fit)
   async function load(){
     try{index??=await import('./searchIndex.js')}catch(error){console.error(error);return fail()}
     for(const {id,load} of index.sources){
