@@ -170,6 +170,6 @@ struct PageTitle: View {
             }.font(.small).foregroundStyle(Color.quiet)
             Spacer(minLength:0)
             MusicButton(tr:tr)
-        }.foregroundStyle(Color.ink)
+        }.foregroundStyle(Color.ink).focusSection()
     }
 }

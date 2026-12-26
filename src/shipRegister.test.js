@@ -102,3 +102,11 @@ test('guns have one scale of colours',()=>{
   assert.deepEqual([120,98,74,50,32,18].map(n=>gunBadge(n).level),[6,5,4,3,2,1])
   assert.equal(gunBadge(0,['12x15cm 6t2','8x38cm 4t2']).words[0],'8 × 38 cm')
 })
+
+test('every steel ship has a place and a height for her flag',async()=>{
+  const {isSteel,steelPoints}=await import('./steelShip.js')
+  for(const kind of new Set(Object.values(ships).map(s=>s.model?.kind).filter(k=>k&&isSteel(k)))){
+    const {flag,ensign}=steelPoints(kind)
+    assert.ok(flag>0&&ensign.every(Number.isFinite),kind)
+  }
+})
