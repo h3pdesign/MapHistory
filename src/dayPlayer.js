@@ -1,6 +1,7 @@
 import {createElement,Play,Pause,ChevronLeft,ChevronRight,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {readingTime} from './readingTime.js'
+import {ease} from './steady.js'
 
 // Plays a voyage or a hunt at sea by day and hour. Like the stages of a city, it takes the place of the timeline.
 const t=(en,de)=>language==='de'?de:en
@@ -9,7 +10,7 @@ const make=(tag,text='',name='')=>Object.assign(document.createElement(tag),{tex
 const stamp=(minutes,options)=>new Intl.DateTimeFormat(language==='de'?'de':'en-GB',{timeZone:'UTC',...options}).format(minutes*6e4)
 const hour={hour:'2-digit',minute:'2-digit',hourCycle:'h23'}
 // Milliseconds on the way from one moment to the next, and to read it.
-const SAIL=4200,READ=4300,FRAME=45
+const SAIL=4200,READ=4300
 
 export function dayPlayer(dock,{camera}){
   const el=make('div','','cityStages dayPlayer')
@@ -46,14 +47,13 @@ export function dayPlayer(dock,{camera}){
     if(at===last())go(0)
     play.replaceChildren(createElement(Pause),'Pause')
     // From where the clock stands. A moment just reached stays for as long as it takes to read.
-    let from=now,since=performance.now()+(now===voyage.moments[at][0]?readingTime(story.textContent,READ):0),drawn=0
+    let from=now,since=performance.now()+(now===voyage.moments[at][0]?readingTime(story.textContent,READ):0)
     const step=time=>{
       playing=requestAnimationFrame(step)
       const target=voyage.moments[at+1]?.[0]
-      if(time<since||time-drawn<FRAME)return
-      drawn=time
+      if(time<since)return
       const part=Math.min(1,(time-since)/SAIL)
-      show(from+(target-from)*part)
+      show(from+(target-from)*ease(part))
       if(part<1)return
       from=target
       since=time+readingTime(story.textContent,READ)
