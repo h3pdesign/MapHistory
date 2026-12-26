@@ -41,6 +41,10 @@ def read():
                     assert len(rest)==4 and re.fullmatch(r'\d{4}(-\d\d(-\d\d( \d\d:\d\d)?)?)?',rest[1]),rest[1]
                     stop+=rest[1:]
                 item['way'].append(stop)
+            elif kind=='m':
+                how,*notes=rest; form,*more=how.split(); stop=item['way'][-1]
+                assert form in ('hangar','lake','low','guyed','short','crew','water','fire') and len(stop)==7 and len(notes)==(0 if form=='fire' else 2)
+                stop.append({'k':form,**({'high':1} if more==['high'] else {'h':float(more[0])} if more else {}),**({'t':notes} if notes else {})})
             else: raise ValueError('unknown line')
         except Exception as error: raise SystemExit(f'{FROM}, line {number}: {error!r}')
     return ships,flights,people
@@ -78,6 +82,8 @@ def routes(flights):
             points,last=[],None
             for s in f['way']:
                 lon,lat=s[:2]
+                if points and s[:2]==before: continue
+                before=s[:2]
                 # Beyond the date line the longitudes go on.
                 while last is not None and lon-last>180: lon-=360
                 while last is not None and lon-last<-180: lon+=360
@@ -91,7 +97,7 @@ def routes(flights):
         out.append('')
     (ROOT/'data/campaigns/zeppelins.txt').write_text('\n'.join(out))
 
-KINDS={'S':('Airship base','Luftschiffhafen'),'W':('Place where an airship was lost','Ort, an dem ein Luftschiff verloren ging'),'M':('Museum or flights today','Museum oder Fahrten heute')}
+KINDS={'S':('Airship base','Luftschiffhafen'),'W':('Place where an airship was lost','Ort, an dem ein Luftschiff verloren ging'),'M':('Museum or flights today','Museum oder Fahrten heute'),'T':('Mooring mast for airships','Ankermast für Luftschiffe')}
 def places():
     """The places in the form of src/islandMap.js."""
     sites=[]

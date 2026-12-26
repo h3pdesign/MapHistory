@@ -22,6 +22,7 @@ import {startAviation} from './startAviation.js'
 import {startRegister} from './startRegister.js'
 import {startShipDetails} from './startShipDetails.js'
 import {ring} from './raidsScale.js'
+import {startSearch} from './startSearch.js'
 import {startLineages} from './startLineages.js'
 import {runEngines,startEngines} from './startEngines.js'
 import './start.css'
@@ -309,10 +310,7 @@ export function createStart(go){
     choose(next)
     next.focus()
   })
-  q('form').onsubmit=e=>{
-    e.preventDefault()
-    go('history','#history?area=A&q='+encodeURIComponent(input.value.trim()))
-  }
+  startSearch(q('form'),go)
   // There is nothing behind the start page to return to.
   el.addEventListener('cancel',e=>e.preventDefault())
   return el

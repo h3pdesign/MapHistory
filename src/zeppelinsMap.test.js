@@ -4,6 +4,7 @@ import {readFile,stat} from 'node:fs/promises'
 import {steps} from './islandMap.js'
 import {groups,periods} from './zeppelinsMap.js'
 import {airships} from './airships.js'
+import {pose} from './zeppelins/fire.js'
 import {plan} from './zeppelins/flight.js'
 const json=async file=>JSON.parse(await readFile(new URL('../public/'+file+'.json',import.meta.url),'utf8'))
 const there=file=>stat(new URL('../public/'+file,import.meta.url))
@@ -26,6 +27,13 @@ test('every flight has a ship and runs forward from its first to its last place'
     assert.ok(ships.some(s=>s.id===f.ship)&&f.n.every(Boolean)&&f.src[1].startsWith('https://'),f.id)
     const p=plan(f)
     assert.ok(p.long>0&&p.total>5000&&p.along(0)===0&&Math.abs(p.along(p.total)-p.long)<1,f.id)
+    for(const b of p.berths){assert.ok(b.t.every(Boolean),f.id);if(b.from&&b.to<Infinity)assert.equal(p.along(b.from),p.along(b.to),f.id)}
     for(let i=1;i<p.captions.length;i++)assert.ok(p.captions[i].start>p.captions[i-1].start,f.id)
   }
+})
+test('the Hindenburg sinks from the air to the ground in 34 seconds, without a leap',()=>{
+  let last=pose(0)
+  assert.ok(last.high>60&&Math.abs(last.pitch)<.001)
+  for(let s=.1;s<45;s+=.1){const now=pose(s);assert.ok(Math.abs(now.high-last.high)<2&&Math.abs(now.pitch-last.pitch)<.03&&now.high>0,String(s));last=now}
+  assert.ok(pose(34).pitch<.01&&pose(34).high<airships.lz129.hull[1]/2)
 })
