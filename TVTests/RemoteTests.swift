@@ -41,7 +41,7 @@ final class RemoteTests: XCTestCase {
     func testStartPage() {
         let app=launch()
         focus(app.buttons["history"],.down,in:app)
-        for section in ["expeditions","battles","maps","orders","lineage-rome","lineage-shoguns","ships","moon","genealogy","atelier","art","weimar","inventions","research"] {focus(app.buttons[section],.down,in:app)}
+        for section in ["expeditions","battles","maps","orders","lineage-rome","lineage-shoguns","raids","ships","moon","genealogy","atelier","art","weimar","inventions","research"] {focus(app.buttons[section],.down,in:app)}
         focus(app.buttons["genealogy"],.up,in:app)
         snapshot("Start page")
         remote.press(.select)
@@ -632,6 +632,63 @@ final class RemoteTests: XCTestCase {
         remote.press(.select)
         XCTAssertTrue(app.buttons["lineage"].waitForExistence(timeout:10))
         snapshot("The map of the consul's years")
+    }
+    /// The bombing of Germany: from the cards to a town, to an aircraft whose model turns, back, and to the map with its film.
+    func testRaids() {
+        let app=launch("raids")
+        let dessau=app.buttons["city Dessau"]
+        XCTAssertTrue(dessau.waitForExistence(timeout:30))
+        for _ in 0..<3 where !dessau.hasFocus {remote.press(.down)}
+        focus(dessau,.right,in:app)
+        remote.press(.select)
+        let name=app.staticTexts["raidsName"]
+        XCTAssertTrue(name.waitForExistence(timeout:10))
+        XCTAssertEqual(name.label,"Dessau")
+        remote.press(.menu)
+        sleep(2)
+        XCTAssertTrue(dessau.hasFocus)
+        remote.press(.up)
+        let aircraft=app.buttons["raids aircraft"]
+        for _ in 0..<4 {remote.press(.left)}
+        for _ in 0..<3 {remote.press(.right)}
+        remote.press(.select)
+        snapshot("At the aircraft")
+        XCTAssertTrue(aircraft.exists)
+        let plane=app.buttons["plane lancaster"]
+        XCTAssertTrue(plane.waitForExistence(timeout:10))
+        remote.press(.down)
+        sleep(1)
+        remote.press(.select)
+        let model=app.otherElements["planeModel"]
+        XCTAssertTrue(model.waitForExistence(timeout:10))
+        expectation(for:NSPredicate(format:"value == '1'"),evaluatedWith:model)
+        waitForExpectations(timeout:30)
+        remote.press(.select)
+        sleep(2)
+        remote.press(.right)
+        sleep(2)
+        snapshot("The model alone")
+        remote.press(.menu)
+        sleep(1)
+        remote.press(.menu)
+        sleep(2)
+        snapshot("Back at the aircraft")
+        XCTAssertFalse(name.exists)
+    }
+    /// The panel of the raids leads to these pages, and the air war plays there.
+    func testRaidsMap() {
+        let app=launch("history",["-region","ĉ"])
+        let map=app.buttons["Map"]
+        XCTAssertTrue(map.waitForExistence(timeout:30))
+        focus(map,.right,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["allRaids"].waitForExistence(timeout:20))
+        let play=app.buttons["▶ Play the air war"]
+        focus(play,.down,in:app)
+        snapshot("The panel of the raids")
+        remote.press(.select)
+        sleep(12)
+        snapshot("The air war plays")
     }
     /// The panel of the U-boats ends with the ships hit and the boats lost in each year of both wars, as bars.
     func testUboats() {
