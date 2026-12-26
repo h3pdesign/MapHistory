@@ -347,9 +347,10 @@ export async function packSea(out,battles,shaders,models={}){
     T.Object3D.prototype.add=add
   }finally{globalThis.document=before}
 }
-/** How a ship of the register stands: a vessel of the expeditions by her name, or the model of a battle as modelOfSpec() of src/shipStage.js sets it. */
+/** How a ship of the register stands: a vessel of the expeditions by her name, an ocean liner by her size and form, or the model of a battle as modelOfSpec() of src/shipStage.js sets it. */
 function standOf(M,spec,flagName){
   if(spec.model==='voyage')return {name:spec.name}
+  if(spec.model==='liner')return {name:spec.name,size:spec.size,form:spec.form}
   const ship={kind:spec.kind,old:spec.old},steel=M.isSteel(spec.kind),oared=M.isOared(spec.kind),p=steel?M.steelPoints(spec.kind):M.pointsOf(M.formOf(ship)),look=M.lookOf[spec.look]??0,flags=[]
   const three=v=>[v[0],v[1],v[2]||0],size=steel?(p.small?2.4:4.6):p.length*.1
   if(spec.flag){

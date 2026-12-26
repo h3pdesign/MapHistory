@@ -197,10 +197,10 @@ private struct ShipPage: View {
                 tr("Parts of this text have not been confirmed with a source yet.","Teile dieses Textes sind noch nicht mit einer Quelle belegt.")).font(.system(size:22)).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)
         }
         Reading {
-            fact(ship.dated==true ? tr("Years","Jahre"):tr("In this atlas","In diesem Atlas"),ship.years(tr))
+            fact(ship.liner==true ? tr("In service","Im Dienst"):ship.dated==true ? tr("Years","Jahre"):tr("In this atlas","In diesem Atlas"),ship.years(tr))
             fact(tr("Built","Gebaut"),ship.built.map { tr($0) })
             fact(tr("Size","Größe"),ship.size.map { tr($0) })
-            fact(ship.voyager==true || ship.guns==nil ? tr("Rig and engines","Antrieb"):tr("Rig","Takelung"),ship.rig.map { tr($0) })
+            fact(ship.voyager==true || ship.liner==true || ship.guns==nil ? tr("Rig and engines","Antrieb"):tr("Rig","Takelung"),ship.rig.map { tr($0) })
             fact(tr("Men on board","Menschen an Bord"),ship.crew==nil ? ship.men.map { tr("about ","etwa ")+tr.number($0) }:nil)
             fact(tr("Crew","Besatzung"),ship.crew.map { tr($0) })
             fact(tr("Fate","Verbleib"),ship.fate.map { tr($0) })
@@ -292,7 +292,9 @@ private struct ShipPage: View {
     private var doubts:String {
         var parts:[String]=[]
         if let look=ship.look {parts.append(tr(look))}
-        if ship.voyager != true {
+        if ship.liner==true {
+            parts.append(tr("The model has the length and beam of this ship, and her own number and place of funnels, masts, decks and boats. It is a simplified model, not one after the yard’s plans. Windows, small fittings and exact shades are approximate.","Das Modell hat Länge und Breite dieses Schiffs und zeigt Zahl und Lage seiner Schornsteine, Masten, Decks und Boote. Es ist vereinfacht und nicht nach den Plänen der Werft gebaut. Fenster, kleine Aufbauten und genaue Farbtöne sind angenähert."))
+        }else if ship.voyager != true {
             parts.append(ship.steel==true ? tr("The model follows the class of the ship. Small fittings and paint are simplified.","Das Modell folgt der Klasse des Schiffs. Kleine Aufbauten und Anstrich sind vereinfacht."):
                 tr("The model shows the type of the time with the flag of this navy. No plan of this very ship was used, and the paint is assumed.","Das Modell zeigt den Typ der Zeit mit der Flagge dieser Marine. Ein Plan genau dieses Schiffs lag nicht zugrunde, der Anstrich ist angenommen."))
         }else if ship.look==nil {parts.append(tr("The model follows the drawing of the ship on the map. Its colours may differ from those of the time.","Das Modell folgt der Zeichnung des Schiffs auf der Karte. Seine Farben können von denen der Zeit abweichen."))}
