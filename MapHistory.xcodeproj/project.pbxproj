@@ -76,6 +76,7 @@
 		A7AE41A129368C805C1E363A /* DrawnMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC7037CE0F3E3D38B28C3B9D /* DrawnMap.swift */; };
 		AAEC047A00BF7585CE33E290 /* EngineDrawing.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4415427DA2AABA1977A4237 /* EngineDrawing.swift */; };
 		AC1469655AB4CF7494957894 /* RegionalTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66909B0A23B7027246626B5B /* RegionalTV.swift */; };
+		AC1C73A83344137E11D2CDE3 /* StandGuns.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAA298C0375816C15E4EAA6C /* StandGuns.swift */; };
 		AF88987DDF9FC85B285C83A8 /* ScienceTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = F118D1914B4279BB0E65BA86 /* ScienceTV.swift */; };
 		B1242398A03F8642C73DFCDB /* ProMacTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09DA511DC6816B59FC31B82A /* ProMacTests.swift */; };
 		B68F9D4C74A2617449B275CB /* EaselPicture.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBE9B1C677A90FCF8CE54890 /* EaselPicture.swift */; };
@@ -242,6 +243,7 @@
 		E37D6AE8F444A71F038E58BE /* RaidsTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RaidsTV.swift; sourceTree = "<group>"; };
 		E4E4237C366EB860B6C6EB72 /* events.sqlite */ = {isa = PBXFileReference; lastKnownFileType = file; path = events.sqlite; sourceTree = "<group>"; };
 		E8DD84B3CF5DBB7C4ABAFE18 /* BattleTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BattleTV.swift; sourceTree = "<group>"; };
+		EAA298C0375816C15E4EAA6C /* StandGuns.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StandGuns.swift; sourceTree = "<group>"; };
 		EBE9B1C677A90FCF8CE54890 /* EaselPicture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EaselPicture.swift; sourceTree = "<group>"; };
 		ED207CBBC4D12781C12DDE8A /* ArmiesTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArmiesTV.swift; sourceTree = "<group>"; };
 		F118D1914B4279BB0E65BA86 /* ScienceTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScienceTV.swift; sourceTree = "<group>"; };
@@ -413,6 +415,7 @@
 				FA3518D8CE804DB8E3D1BD38 /* ShipGuns.swift */,
 				75A7E2D47715B3D14965D929 /* ShipStand.swift */,
 				9128B9FE0EFAC79ECEB3B420 /* ShipsTV.swift */,
+				EAA298C0375816C15E4EAA6C /* StandGuns.swift */,
 				B332C9E058E8BF495553EED6 /* Studio.metal */,
 				492E5C61D64F1A8A3BB0E762 /* StudioView.swift */,
 				4914EEB424B89BB65DE87F52 /* SVGPath.swift */,
@@ -918,6 +921,7 @@
 				94AE7B188D063CADA12E5EA2 /* ShipGuns.swift in Sources */,
 				E2F2828FE376C50301AFFE59 /* ShipStand.swift in Sources */,
 				F97922F06CC7E972D5FB9F5E /* ShipsTV.swift in Sources */,
+				AC1C73A83344137E11D2CDE3 /* StandGuns.swift in Sources */,
 				C9AE87ABFF0F2A2FA34BD5BA /* Studio.metal in Sources */,
 				51DAE3475BC070B50231AA56 /* StudioView.swift in Sources */,
 				ED5859D4246190E6F4410BBE /* TerrainModel.swift in Sources */,

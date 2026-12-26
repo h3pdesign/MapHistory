@@ -5,7 +5,7 @@ namespace sea {
 constexpr sampler tiled(filter::linear,mip_filter::linear,address::repeat);
 constexpr sampler edged(filter::linear,mip_filter::linear,address::clamp_to_edge);
 constexpr sampler nearby(filter::nearest,address::clamp_to_edge);
-struct Light {float4x4 projectionMatrix; float4x4 viewMatrix; float4x4 uShadowFrom; float3 uSun; float3 uSunColour; float3 uZenith; float3 uHorizon; float3 uEye; float3 uFlashAt; float4 uWave[6]; float4 uMarksAt; float4 uShoalAt; float4 uHull; float2 uWind; float uTime; float uCloud; float uHaze; float uSwell; float uFlash; float uShadowOn; float uRain; float uScale; float uSpan; float uExposure;};
+struct Light {float4x4 projectionMatrix; float4x4 viewMatrix; float4x4 uShadowFrom; float3 uSun; float3 uSunColour; float3 uZenith; float3 uHorizon; float3 uEye; float3 uFlashAt; float4 uWave[6]; float4 uMarksAt; float4 uShoalAt; float4 uHull; float4 uShot; float2 uWind; float uTime; float uCloud; float uHaze; float uSwell; float uFlash; float uShadowOn; float uRain; float uScale; float uSpan; float uExposure;};
 struct Kit {float3 uPivot[5]; float uPorts[5]; float uLength; float uWaist; float uUpper; float uTop; float uPitch;};
 
 static float3x3 turnOf(float4x4 m) {return float3x3(m[0].xyz,m[1].xyz,m[2].xyz);}
@@ -279,7 +279,7 @@ float3 inHaze(float3 c,float3 world){
   return mix(c,skyColour(float3(d.x,abs(d.y)*.2,d.z)/max(far,1.)),k);
 }
 
-
+float shotDelay(float3 g,float4 shot){return max(0.,(shot.z-g.x)*shot.w)+fract(sin(g.x*3.7+g.y*5.3)*43.7)*.25;}
 float3 spin(float3 v,float4 q){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}
 void paint(){
   float3 p=position;
@@ -289,6 +289,10 @@ void paint(){
   float3 n=normal;
   #endif
   int mast=int(aId.y+.5),role=int(aId.z+.5),slot=int(aId.w+.5);
+  if(role==14||role==15){
+    float s=light_.uShot.x-shotDelay(aHome,light_.uShot),in1=ramp(0.,.1,s)*(1.-ramp(2.4,3.7,s))*1.25;
+    if(role==15)p.x-=in1;else if(aHome.z*light_.uShot.y>0.)p.z-=sign(aHome.z)*in1;
+  }
   vCloth=1.;
   #ifndef LINES
   if(slot>0){
@@ -631,7 +635,7 @@ float3 inHaze(float3 c,float3 world){
   return mix(c,skyColour(float3(d.x,abs(d.y)*.2,d.z)/max(far,1.)),k);
 }
 
-
+float shotDelay(float3 g,float4 shot){return max(0.,(shot.z-g.x)*shot.w)+fract(sin(g.x*3.7+g.y*5.3)*43.7)*.25;}
 float3 spin(float3 v,float4 q){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}
 void paint(){
   float3 p=position;
@@ -1076,7 +1080,7 @@ float3 inHaze(float3 c,float3 world){
   return mix(c,skyColour(float3(d.x,abs(d.y)*.2,d.z)/max(far,1.)),k);
 }
 
-
+float shotDelay(float3 g,float4 shot){return max(0.,(shot.z-g.x)*shot.w)+fract(sin(g.x*3.7+g.y*5.3)*43.7)*.25;}
 float3 spin(float3 v,float4 q){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}
 void paint(){
   float3 p=position;
@@ -1085,6 +1089,11 @@ void paint(){
   #else
   float3 n=normal;float kind=aKind;vUv2=uv;
   if(aMount.z<8.){
+    int kick=int(aMount.w*.1);
+    if(kick>0){
+      float s=light_.uShot.x-shotDelay(float3(aMount.x,0.,0.),light_.uShot)-(kick>=500?light_.uShot.y:0.);
+      p.x-=float(kick>=500?kick-500:kick)*.01*ramp(0.,.08,s)*(1.-ramp(.16,1.5,s));
+    }
     float want=glmod(iState.x-aMount.z+9.42478,6.28319)-3.14159,reach=glmod(aMount.w,10.); // the tens hold how far the barrel can run back
     float a=aMount.z+clamp(want,-reach,reach)*(1.-ramp(reach+.1,reach+.5,abs(want)))*iState.y;
     float c=cos(a),s=sin(a);
@@ -1254,7 +1263,7 @@ float3 inHaze(float3 c,float3 world){
   return mix(c,skyColour(float3(d.x,abs(d.y)*.2,d.z)/max(far,1.)),k);
 }
 
-
+float shotDelay(float3 g,float4 shot){return max(0.,(shot.z-g.x)*shot.w)+fract(sin(g.x*3.7+g.y*5.3)*43.7)*.25;}
 float3 spin(float3 v,float4 q){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}
 void paint(){
   float3 p=position;
@@ -1659,6 +1668,135 @@ vertex Out smokeVertex(uint id [[vertex_id]],uint nth [[instance_id]],const devi
   return o;
 }
 fragment float4 smokeInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]],texture2d<float> uNoise [[texture(0)]]) {
+  Fragment m{light_,uNoise};
+  m.vAt=in.vAt;m.vWorld=in.vWorld;m.vAge=in.vAge;m.vSeed=in.vSeed;m.vFade=in.vFade;m.vKind=in.vKind;m.gl_FrontFacing=front;
+  m.paint();
+  return m.gl_FragColor;
+}
+}
+
+namespace cloud {
+struct Point {packed_float3 position;};
+struct Each {packed_float4 iFrom; packed_float4 iMove; packed_float4 iForm;};
+struct Out {float4 place [[position]]; float2 vAt; float3 vWorld; float vAge; float vSeed; float vFade; int vKind [[flat]];};
+struct Vertex {
+constant Light &light_; constant float4x4 &view_;
+float3 position; float4 iFrom; float4 iMove; float4 iForm; float2 vAt; float3 vWorld; float vAge; float vSeed; float vFade; int vKind; float4 gl_Position; float gl_PointSize;
+
+
+
+
+
+
+
+
+
+float3 skyColour(float3 d){
+  float h=max(d.y,0.),s=max(dot(normalize(d),light_.uSun),0.);
+  float3 c=mix(light_.uHorizon,light_.uZenith,1.-exp(-h*4.2));
+  float clear=1.-.85*ramp(.45,1.,light_.uCloud);
+  return c+light_.uSunColour*(pow(s,6.)*.07+pow(s,48.)*.16)*clear;
+}
+// Light of a burning or exploding ship, weaker with the distance.
+float flashAt(float3 world){float d=length(world.xz-light_.uFlashAt.xy)/light_.uFlashAt.z;return light_.uFlash/(1.+d*d);}
+float3 inHaze(float3 c,float3 world){
+  float3 d=world-light_.uEye;float far=length(d);
+  float k=1.-exp(-pow(far*(.000035+.00013*light_.uHaze)/(1.+light_.uEye.y/700.),1.25));
+  return mix(c,skyColour(float3(d.x,abs(d.y)*.2,d.z)/max(far,1.)),k);
+}
+
+void paint(){
+  float s=light_.uTime-iFrom.w,age=s/max(iMove.w,.001);
+  vKind=int(iForm.x+.5);vSeed=iForm.w;vAge=age;
+  if(age<0.||age>=1.){gl_Position=float4(2.,2.,2.,1.);return;}
+  bool falls=vKind==2||vKind==5;
+  float3 p=iFrom.xyz+(falls?iMove.xyz*s-float3(0.,4.9*s*s,0.):iMove.xyz*(1.-exp(-1.9*s))/1.9);
+  float drift=falls||vKind==1?.0:1.;
+  p.xz+=light_.uWind*s*(1.5+.7*fract(vSeed*7.3))*drift;
+  if(vKind==0)p.y+=s*.16;
+  if(vKind==4)p.y+=s*2.6;
+  if(vKind==3)p.y+=s*4.;
+  float size=mix(iForm.y,iForm.z,vKind==1?sqrt(age):mix(1.-exp(-3.2*s),age,.3));
+  if(vKind==0||vKind==4)p.y=max(p.y,size*.5);
+  if(vKind==2&&p.y<-1.){gl_Position=float4(2.,2.,2.,1.);return;}
+  float a=vSeed*6.283+(vKind==0?s*.03*(fract(vSeed*3.7)-.5):0.),c=cos(a),d=sin(a);
+  if(vKind==2){c=1.;d=0.;}
+  vAt=position.xy;
+  float2 q=float2(c*vAt.x-d*vAt.y,d*vAt.x+c*vAt.y)*size;
+  float4 mv=light_.viewMatrix*float4(p,1.);
+  vFade=clamp((-mv.z-size*.35)/(size*.9+4.),0.,1.);
+  mv.xy+=q;
+  vWorld=p;
+  gl_Position=light_.projectionMatrix*mv;
+}
+};
+struct Fragment {
+constant Light &light_; texture2d<float> uNoise;
+float2 vAt; float3 vWorld; float vAge; float vSeed; float vFade; int vKind; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+
+
+
+
+
+
+
+
+float3 skyColour(float3 d){
+  float h=max(d.y,0.),s=max(dot(normalize(d),light_.uSun),0.);
+  float3 c=mix(light_.uHorizon,light_.uZenith,1.-exp(-h*4.2));
+  float clear=1.-.85*ramp(.45,1.,light_.uCloud);
+  return c+light_.uSunColour*(pow(s,6.)*.07+pow(s,48.)*.16)*clear;
+}
+// Light of a burning or exploding ship, weaker with the distance.
+float flashAt(float3 world){float d=length(world.xz-light_.uFlashAt.xy)/light_.uFlashAt.z;return light_.uFlash/(1.+d*d);}
+float3 inHaze(float3 c,float3 world){
+  float3 d=world-light_.uEye;float far=length(d);
+  float k=1.-exp(-pow(far*(.000035+.00013*light_.uHaze)/(1.+light_.uEye.y/700.),1.25));
+  return mix(c,skyColour(float3(d.x,abs(d.y)*.2,d.z)/max(far,1.)),k);
+}
+
+void paint(){
+  float r=length(vAt);
+  if(r>1.){discard_fragment();gone_=true;return;}
+  float4 n=uNoise.sample(tiled,vAt*.11+float2(vSeed,vSeed*1.7)+vAge*.02);
+  float4 m=uNoise.sample(tiled,vAt*.27+float2(vSeed*2.3,vSeed*.6)-vAge*.03);
+  float body=ramp(1.,.3,r+(n.z-.5)*.75+(m.w-.5)*.35)*ramp(1.,.72,r);
+  // cover hides what lies behind; fire hides less than it shines.
+  float3 c;float a,cover=1.;
+  if(vKind==1){
+    a=pow(1.-vAge,1.5)*ramp(1.,0.,r+(m.w-.5)*.6)*vFade;
+    c=mix(float3(1.5,.24,.015),float3(4.2,1.9,.36),ramp(.05,.8,a));cover=1.;
+  }else if(vKind==3){
+    float f=body*(1.-vAge)*ramp(0.,.12,vAge);
+    a=f;cover=.92;c=mix(float3(2.6,.5,.06),float3(3.4,1.9,.5),ramp(.25,.8,f+n.w*.3));
+  }else if(vKind==5){
+    a=ramp(1.,.3,r);
+    c=float3(1.6,.55,.12)*(1.-vAge)+.02;
+  }else{
+    // A round, lumpy shape gives the puff a sunlit and a shaded side.
+    float seed=vSeed*6.283;
+    float2 e=float2(cos(seed)*vAt.x-sin(seed)*vAt.y,sin(seed)*vAt.x+cos(seed)*vAt.y)*(vKind==2?0.:1.)+(m.xy-.5)*.9+(n.xy-.5)*.9;
+    float3 sun=normalize((light_.viewMatrix*float4(light_.uSun,0.)).xyz);
+    float lit=.5+.5*dot(normalize(float3(e,.75)),sun);
+    c=(vKind==4?float3(.07,.06,.055):vKind==2?float3(.85):float3(.6,.585,.55))*(light_.uSunColour*(.12+.42*lit*lit)+light_.uZenith*.35+light_.uHorizon*.42);
+    c+=flashAt(vWorld)*float3(1.,.42,.12)*.6;
+    a=body*(vKind==2?ramp(1.,.5,vAge)*.8:ramp(0.,.03,vAge)*pow(1.-vAge,.8)*(vKind==4?.9:.95))*vFade;
+    c=inHaze(c,vWorld);
+  }
+  gl_FragColor=float4(c,1.);
+  gl_FragColor.rgb=filmic(gl_FragColor.rgb*light_.uExposure);
+  gl_FragColor.rgb=display(gl_FragColor.rgb);
+  gl_FragColor=float4(gl_FragColor.rgb*a,a*cover);
+}
+};
+vertex Out cloudVertex(uint id [[vertex_id]],uint nth [[instance_id]],const device Point *points [[buffer(0)]],const device Each *all [[buffer(1)]],constant Light &light_ [[buffer(2)]],constant float4x4 &view_ [[buffer(4)]]) {
+  Vertex m{light_,view_};
+  m.position=points[id].position;m.iFrom=all[nth].iFrom;m.iMove=all[nth].iMove;m.iForm=all[nth].iForm;
+  m.paint();
+  Out o;o.place=m.gl_Position;o.vAt=m.vAt;o.vWorld=m.vWorld;o.vAge=m.vAge;o.vSeed=m.vSeed;o.vFade=m.vFade;o.vKind=m.vKind;
+  return o;
+}
+fragment float4 cloudInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]],texture2d<float> uNoise [[texture(0)]]) {
   Fragment m{light_,uNoise};
   m.vAt=in.vAt;m.vWorld=in.vWorld;m.vAge=in.vAge;m.vSeed=in.vSeed;m.vFade=in.vFade;m.vKind=in.vKind;m.gl_FrontFacing=front;
   m.paint();

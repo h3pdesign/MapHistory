@@ -30,6 +30,9 @@ struct ZeppelinData: Decodable, Sendable {
         let picture,credit,group,ship,year,journey:String?
         let km,long:Double?
         let told:[Stop]?
+        struct Mooring:Decodable,Sendable {let name,text:[String]}
+        /// How the airship was held at the stops of a flight.
+        let held:[Mooring]?
         let life:[Moment]?
         let facts:[Fact]
         var small:[String] {years ?? year.map { [$0,$0] } ?? ["",""]}
@@ -474,6 +477,12 @@ struct ZeppelinsTV: View {
                     if let ship=item.ship,let s=model.data.ships.first(where:{ $0.id==ship }) {
                         Heading(text:tr("The ship","Das Schiff"))
                         Button {open(model,s)} label: {HStack {Text(tr(s.name));Spacer();Text(tr(s.length ?? ["",""])).font(.small).opacity(0.8)}}.buttonStyle(.tv(.row)).accessibilityIdentifier("shipOfFlight")
+                    }
+                    if let held=item.held,!held.isEmpty {
+                        Heading(text:tr("How she was held","So wurde sie gehalten"))
+                        ForEach(held,id:\.text) { stop in
+                            Reading {Text("\(Text(tr(stop.name)+".").fontWeight(.semibold)) \(tr(stop.text))").fixedSize(horizontal:false,vertical:true)}
+                        }
                     }
                     let own=model.data.flights.filter { $0.ship==item.id }
                     if !own.isEmpty {
