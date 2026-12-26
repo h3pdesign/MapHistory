@@ -1,6 +1,6 @@
 # Great flights of the pioneers and lines of the airlines until 1939. Format in scripts/campaigns.py.
 # Lines join their stops as the timetables and histories named in docs/aviation.md give them. The course in between is approximate,
-# and stops changed from year to year. Long flights of single pilots that are journeys of data/expeditions.txt are not repeated.
+# and stops changed from year to year. The famous flights that are also journeys of data/expeditions.txt stand here as single lines.
 title | Flights and air lines | Flüge und Fluglinien
 side P | #6b4a1f | Pioneers and races | Pioniere und Wettflüge
 side B | #a8372c | British lines | Britische Linien
@@ -116,3 +116,29 @@ S l 1931-1939 | Gold dredges to Bulolo | Schwimmbagger nach Bulolo | from 31 Mar
 G l 1938 | Condor from Berlin to New York | Condor von Berlin nach New York | 10–11 August 1938 | 10.–11. August 1938 | Staaken 13.14,52.53; Glasgow -4.3,55.85; North Atlantic -30,54; Newfoundland -55,49; Halifax -63.6,44.65; New York -73.89,40.59
 A l 1939 | Clippers by the Azores | Clipper über die Azoren | from 20 May 1939 | ab 20. Mai 1939 | Port Washington -73.71,40.84; North Atlantic -50,40; Horta -28.63,38.53; Lisbon -9.1,38.77; Marseille 5.1,43.44
 A l 1939 | Clippers by Newfoundland | Clipper über Neufundland | from 24 June 1939 | ab 24. Juni 1939 | Port Washington -73.71,40.84; Shediac -64.55,46.24; Botwood -55.35,49.14; Foynes -9.11,52.61; Southampton -1.39,50.89
+
+= av-lindbergh | 1927-1927 | -38,49,2.2 | 1927 Lindbergh, New York to Paris | 1927 Lindbergh, New York–Paris
+P l 1927 | Lindbergh alone to Paris | Lindbergh allein nach Paris | 20–21 May 1927 | 20.–21. Mai 1927 | New York -73.61,40.745; Nova Scotia -65,44.2; St. John’s -52.71,47.56; North Atlantic -32,52.2; Dingle Bay -10.3,52.1; Cherbourg -1.6,49.65; Paris 2.44,48.95
+
+= av-atlantic | 1919-1936 | -35,50,2 | 1919–36 Over the North Atlantic | 1919–36 Über den Nordatlantik
+P l 1919 | Alcock and Brown | Alcock und Brown | 14–15 June 1919 | 14.–15. Juni 1919 | St. John’s -52.71,47.56; North Atlantic -32,51; Clifden -10.02,53.44
+P l 1930 | Costes and Bellonte | Costes und Bellonte | 1–2 September 1930 | 1.–2. September 1930 | Paris 2.44,48.95; North Atlantic -30,52; Nova Scotia -62,45.3; New York -73.7,40.67
+P l 1932 | Amelia Earhart alone | Amelia Earhart allein | 20–21 May 1932 | 20.–21. Mai 1932 | Harbour Grace -53.22,47.69; North Atlantic -30,53; Culmore -7.26,55.05
+I l 1933 | Balbo to Chicago | Balbo nach Chicago | 1–16 July 1933 | 1.–16. Juli 1933 | Orbetello 11.22,42.44; Amsterdam 4.9,52.37; Londonderry -7.32,55; Reykjavík -21.9,64.15; Cartwright -57.02,53.7; Shediac -64.54,46.22; Montreal -73.55,45.5; Chicago -87.6,41.88
+P l 1936 | Beryl Markham alone | Beryl Markham allein | 4–5 September 1936 | 4.–5. September 1936 | Abingdon -1.32,51.69; North Atlantic -30,51.5; Cape Breton -59.83,45.95
+
+= av-southatlantic1922 | 1922-1926 | -30,5,1.7 | 1922–26 Over the South Atlantic | 1922–26 Über den Südatlantik
+P l 1922 | Coutinho and Cabral | Coutinho und Cabral | 30 March – 17 June 1922 | 30. März – 17. Juni 1922 | Lisbon -9.2,38.7; Las Palmas -15.42,28.14; São Vicente -25,16.88; Praia -23.5,14.92; St. Peter and St. Paul -29.35,0.92; Fernando de Noronha -32.42,-3.85; Recife -34.87,-8.06; Salvador -38.51,-12.97; Porto Seguro -39.06,-16.45; Vitória -40.3,-20.32; Rio de Janeiro -43.17,-22.9
+P l 1926 | The Plus Ultra | Die Plus Ultra | 22 January – 10 February 1926 | 22. Januar – 10. Februar 1926 | Palos -6.89,37.23; Las Palmas -15.42,28.14; Praia -23.5,14.92; Fernando de Noronha -32.42,-3.85; Recife -34.87,-8.06; Rio de Janeiro -43.17,-22.9; Montevideo -56.2,-34.9; Buenos Aires -58.36,-34.6
+
+= av-pacificflights | 1928-1931 | 190,20,1.2 | 1928–31 Over the Pacific | 1928–31 Über den Pazifik
+P l 1928 | The Southern Cross | Die Southern Cross | 31 May – 9 June 1928 | 31. Mai – 9. Juni 1928 | Oakland 237.77,37.72; Hawaii 201.96,21.48; Suva 178.44,-18.14; Brisbane 153.07,-27.42
+P l 1931 | Pangborn and Herndon | Pangborn und Herndon | 4–5 October 1931 | 4.–5. Oktober 1931 | Misawa 141.4,40.74; North Pacific 185,51; Wenatchee 239.8,47.4
+
+= av-alone | 1928-1936 | 85,15,1.4 | 1928–36 Alone to Australia and New Zealand | 1928–36 Allein nach Australien und Neuseeland
+P l 1936 | Jean Batten | Jean Batten | 5–16 October 1936 | 5.–16. Oktober 1936 | Lympne 1.02,51.08; Marseille 5.2,43.44; Brindisi 17.95,40.66; Cyprus 33.6,34.9; Karachi 67,24.9; Allahabad 81.73,25.44; Penang 100.28,5.3; Singapore 103.85,1.35; Rambang 116.5,-8.7; Darwin 130.85,-12.43; Sydney 151.17,-33.93; Auckland 174.78,-36.97
+P l 1930 | Amy Johnson | Amy Johnson | 5–24 May 1930 | 5.–24. Mai 1930 | Croydon -0.12,51.36; Vienna 16.37,48.21; Constantinople 28.82,40.98; Aleppo 37.16,36.2; Baghdad 44.4,33.34; Bandar Abbas 56.28,27.18; Karachi 67.01,24.86; Jhansi 78.57,25.45; Calcutta 88.36,22.57; Rangoon 96.16,16.8; Bangkok 100.5,13.75; Singapore 103.85,1.4; Surabaya 112.7,-7.25; Kupang 123.6,-10.17; Darwin 130.85,-12.43
+
+= av-worldflights | 1933-1938 | 60,55,0.9 | 1933–38 Around the world and over the pole | 1933–38 Um die Welt und über den Pol
+P l 1938 | Howard Hughes | Howard Hughes | 10–14 July 1938 | 10.–14. Juli 1938 | New York -73.89,40.59; Paris 2.44,48.95; Moscow 37.53,55.79; Omsk 73.37,54.98; Yakutsk 129.7,62.03; Fairbanks 212.3,64.84; Minneapolis 266.8,44.95; New York 286.11,40.59
+P l 1937 | Chkalov over the pole | Tschkalow über den Pol | 18–20 June 1937 | 18.–20. Juni 1937 | Moscow 37.53,55.79; Kola 38,68; Franz Josef Land 50,80.5; North Pole -100,89.5; Arctic Canada -122,75; Mackenzie -122,63; Pearson Field -122.66,45.62

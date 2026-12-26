@@ -2,18 +2,18 @@
 
 The region “Early aviation” (letter `ă`) of the [history globe](https://h3pdesign.github.io/MapHistory/#history?area=ă) tells how people learned to fly, who built the first working aircraft, and how the airlines spread until September 1939. It shows 71 places (flying fields, airports, harbours of flying boats, works), the flights of the pioneers and the lines of the airlines, with events and chapters.
 
-Its overview has 31 aircraft as models to turn, and 35 makers and airlines.
+Its overview has 36 aircraft as models to turn, 31 pages on pioneers and their record flights, and 35 makers and airlines.
 
-Links: `#history?area=ă&aviation=aircraft`, `airlines` or `makers` for a list, `&aviation=dc3` or `&aviation=klm` for one page. The ids stand in [aviationData.js](../src/aviationData.js).
+Links: `#history?area=ă&aviation=aircraft`, `pioneers`, `airlines` or `makers` for a list, `&aviation=dc3`, `&aviation=lindbergh` or `&aviation=klm` for one page. The ids stand in [aviationData.js](../src/aviationData.js).
 
 ## Changing it
 
-1. Texts and figures of aircraft, makers and airlines: [aviationData.js](../src/aviationData.js). An aircraft also needs its shape in [earlyPlaneForms.js](../src/earlyPlaneForms.js) under the same id. `node scripts/early-plane-pictures.mjs id` draws its picture, with `cover` the one of the start page.
+1. Texts and figures of aircraft, pioneers, makers and airlines: [aviationData.js](../src/aviationData.js). An aircraft also needs its shape in [earlyPlaneForms.js](../src/earlyPlaneForms.js) under the same id. `node scripts/early-plane-pictures.mjs id` draws its picture, with `cover` the one of the start page.
 2. Places: [aviation-places.txt](../data/aviation-places.txt), then `python3 -I scripts/aviation.py`.
 3. Flights and lines: [campaigns/aviation.txt](../data/campaigns/aviation.txt), then `python3 scripts/campaigns.py`.
 4. Events: [chronology-aviation.txt](../data/chronology-aviation.txt) and [history-places-aviation.txt](../data/history-places-aviation.txt), then `python3 scripts/history.py` and `python3 scripts/introductions.py`. Events of other files, such as the first flight of the Wrights or the founding of KLM, carry the mark `ă` there.
 
-Long flights such as those of Lindbergh, Earhart or Kingsford Smith are journeys of [Discovering the World](expeditions.md).
+The flights of Lindbergh, Alcock and Brown, Kingsford Smith, Amy Johnson, Elly Beinhorn and Amelia Earhart are journeys of [Discovering the World](expeditions.md) with all their stops. The pages of the pioneers lead there.
 
 ## Sources
 
@@ -26,6 +26,8 @@ Every place, event, aircraft, maker and airline names its own source. The main o
 
 ## Limits
 
+- Record flights over the poles by Byrd, Wilkins or Ellsworth stand in the maps of the Arctic and Antarctica. Many others, such as Corrigan’s “wrong way” to Ireland in 1938 or the first flight across the United States without a stop in 1923, are not told.
+- Some facts about the lives of the pioneers, such as years of birth and death, are general knowledge and not in the linked sources.
 - Lines join their stops. The way in between is approximate, and stops changed from year to year. The stops of Imperial Airways follow lists of its route. Those of other airlines are the usual ones of the time and were not all checked against a timetable.
 - Dates of companies describe their own beginnings, which each company counts in its own way.
 - The Westfalen, the ship in mid-ocean that lifted the mail aircraft of Luft Hansa, stands at an assumed place.
