@@ -1,9 +1,10 @@
-"""Build the town around a castle in 3D: python3 scripts/castle_town.py ID folder [--reach 1100] [--floors 4.5] [--skip "x,z,r x,z,r"]
+"""Build the town around a castle in 3D: python3 scripts/castle_town.py ID folder [--reach 1100] [--floors 4.5] [--skip "x,z,r x,z,r"] [--high "x,z,h x,z,h"]
 
 Writes src/castles/towns/ID.js, which src/castles/town.js draws: quays and shores, parks, streets, trees and the outlines of
 the houses with their heights. The folder holds extracts of Overture Maps as ID_building.parquet, ID_water, ID_segment,
 ID_land_use and ID_land (columns id, class, subtype, geometry, height, num_floors). The place is the `spot` of the castle's own file.
 Houses whose middle lies in a circle x,z,r of --skip are left out, because the castle's file draws them by hand.
+--high gives the house whose middle lies within 3 m of x,z another height, where the map names only that of its highest part.
 Needs numpy, pyarrow and shapely.
 """
 import argparse
@@ -29,6 +30,7 @@ ap.add_argument('folder', type=Path)
 ap.add_argument('--reach', type=float, default=1100, help='metres of town around the castle')
 ap.add_argument('--floors', type=float, default=4.5, help='usual number of floors, where the map has none')
 ap.add_argument('--skip', default='')
+ap.add_argument('--high', default='')
 a = ap.parse_args()
 lon, lat = map(float, re.search(r'spot:\[([-\d.]+),([-\d.]+)\]', (root / f'src/castles/{a.id}.js').read_text()).groups())
 east = 111320 * math.cos(math.radians(lat))
@@ -109,6 +111,7 @@ def inset(p, d):
 
 
 skip = [tuple(map(float, s.split(','))) for s in a.skip.split()]
+given = [tuple(map(float, s.split(','))) for s in a.high.split()]
 houses, corners = [], 0
 for r in rows('building'):
     for p in polygons(r['g']):
@@ -125,7 +128,7 @@ for r in rows('building'):
             coords = coords[::-1]
         box = p.minimum_rotated_rectangle.exterior.coords
         wide = min(math.dist(box[0], box[1]), math.dist(box[1], box[2]))
-        high = r.get('height') or (r['num_floors'] * 3.3 + 3 if r.get('num_floors') else 0)
+        high = next((h for x, z, h in given if math.hypot(c.x - x, c.y - z) < 3), 0) or r.get('height') or (r['num_floors'] * 3.3 + 3 if r.get('num_floors') else 0)
         seed = abs(hash((round(c.x), round(c.y)))) % 100 / 100
         if not high:
             high = min((a.floors + seed * 1.4 - .7) * 3.3 + 2, 4 + wide * 1.7)

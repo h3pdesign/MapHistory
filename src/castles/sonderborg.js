@@ -2,6 +2,8 @@ import {arc,ASHLAR,BRICK,frame,GLASS,grow,IRON,LEAVES,PAVING,PLAIN,RUBBLE,TILES,
 import {drum,face,mason,side} from './facade.js'
 import {nordic} from './nordic.js'
 import {props} from './props.js'
+import {drawTown,townOf} from './town.js'
+import around from './towns/sonderborg.js'
 
 // Sønderborg. Outlines from OpenStreetMap in metres around 9.7838 E, 54.9069 N. Heights fitted to four photographs with the corners of the
 // plan, windows from photographs of the fronts. Level 0 is the ground at the gate, about 3 m above the sound.
@@ -12,6 +14,7 @@ const west=[[-700,-700],[-700,629.4],[-545.9,510.7],[-422.5,405.4],[-352.9,352.5
 const inner=[[92,-46],[90,-38],[92,-12],[94,14],[95.5,40],[96,66]],opposite=[[114,-54],[107,-38],[104.5,-12],[103.5,14],[105,40],[106,66]],moat=[...inner,...[...opposite].reverse()]
 const far=(path,x,z,closed)=>{let d=1e9;for(let i=0;i<path.length-(closed?0:1);i++){const [ax,az]=path[i],[bx,bz]=path[(i+1)%path.length],ex=bx-ax,ez=bz-az,t=Math.max(0,Math.min(1,((x-ax)*ex+(z-az)*ez)/(ex*ex+ez*ez)));d=Math.min(d,Math.hypot(ax+ex*t-x,az+ez*t-z))}return d}
 const soft=(v,a,b)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t)}
+const town=townOf(around)
 export function land(x,z,natural){
   const d=Math.hypot(x,z)
   if(d>640)return natural<.6+SEA?-6+Math.min(0,natural-SEA):natural
@@ -143,7 +146,6 @@ export function build(k,ground){
   grounds(k,ground,{m,n,p,story,E,N,cN,nb,outer,court})
 }
 
-const TOWN=[[152,-77,14,13,55,8],[183,-12,25,17,91,8],[153,-130,18,5,122,5],[204,-56,24,16,39,9],[146,-153,32,10,37,7],[192,-112,15,14,104,8],[188,-143,12,8,118,6],[199,-129,16,10,28,8],[-242,-79,11,7,100,5],[256,25,15,10,99,7],[250,60,10,10,147,6],[243,-86,13,9,29,5],[262,-61,17,12,113,7],[265,54,20,10,11,8],[148,-228,9,8,1,6],[264,-72,24,9,131,7],[-257,-95,8,8,104,5],[282,27,18,13,95,8],[-273,-82,14,9,102,5],[166,-232,16,12,1,7],[283,-35,21,17,99,8],[-265,-109,21,9,105,6],[-284,-39,14,11,16,6],[-281,-64,21,13,17,5],[-290,24,16,10,84,6],[280,-77,42,13,134,9],[-287,52,16,10,92,6],[-294,-1,33,17,8,4],[-280,96,17,15,0,6],[227,208,17,10,131,6],[170,-259,19,12,95,4],[255,181,15,12,109,7],[306,71,14,9,8,7],[200,-244,20,8,112,5]]
 function grounds(k,ground,{m,n,p,story,E,N,cN,nb,outer,court}){
   const {loose,block}=m,{person,tree,banner,boat}=p,{roll}=k,flat=(ring,ink,y,kind=PAVING)=>loose(ink,kind,()=>k.lid(ring,y)),u=(ink,kind,draw)=>k.using({ink,kind},draw)
   const road=(path,w,ink='#b3a994',up=.1)=>{for(let i=0;i<path.length-1;i++){const f=face(path[i],path[i+1]),c=Math.max(1,Math.round(f.long/3));loose(ink,PAVING,()=>{for(let j=0;j<c;j++){const a=f.long*j/c-(j?0:w*.2),b=f.long*(j+1)/c+(j===c-1?w*.2:0),q=[[a,w/2],[b,w/2],[b,-w/2],[a,-w/2]].map(([s,o])=>{const [x,z]=f.at(s,o);return [x,ground(x,z)+up+i*.004,z]});k.quad(...q)}})}}
@@ -178,16 +180,15 @@ function grounds(k,ground,{m,n,p,story,E,N,cN,nb,outer,court}){
   n.house([-10.2,79.7],[-3.6,82.6],9.4,-1.2,2.2,4.8,{ink:'#cfc5b3',roof:TILE,kind:PLAIN,hip:0,front:[[.2,[1.8,5.2],{n:1,w:1,h:1.2,kind:'rect',over:false,sill:false,frame:[FRAME,.1],bars:[2,2,FRAME]}]]})
   const gardenWall=[[-12.2,82.1],[-5.5,69.2],[42,85.5],[41.2,87.7],[70.3,96.5]];u(RED,BRICK,()=>k.band(gardenWall,0,1e3,-.4,0,-1.6,1.3,{closed:false}));loose(TILE,TILES,()=>k.band(gardenWall,0,1e3,-.5,.1,1.3,1.45,{closed:false}))
   for(const [x,z,h,kind] of [[-44,11.5,8],[-41,2,7],[-39,18,7.5],[-52,20,5],[-33,41,8.5],[-28,54,11],[-12,56,12],[2,52,13],[16,57,12],[30,51,13],[44,55,14],[58,50,12],[68,60,13],[22,72,11],[50,74,12],[60,86,11],[10,96,11],[30,104,12],[52,112,12],[70,124,11],[78,96,12],[84,56,10],[62,42,9],[84.4,-92.2,10],[112,-84,11],[124,-34,11],[132,-2,12],[126,34,12],[121,58,13],[116,88,12],[108,122,11],[130,-60,10]])tree(x,z,{h,kind:kind||'round',ink:['#55703a','#4c6234','#64793e'][Math.floor(roll()*3)]})
-  for(let i=0;i<330;i++){const e=roll()<.45,x=e?130+roll()*470:-230-roll()*380,z=-480+roll()*1000;if(ground(x,z)>-1&&!TOWN.some(([a,b,l])=>Math.hypot(a-x,b-z)<l*.8+3))tree(x,z,{h:7+roll()*6,kind:'crown'})}
-  // Houses of the town at their places, simplified.
-  for(const [x,z,l,w,t,h] of TOWN){const y=ground(x,z),f=frame(x,z,t),i=Math.floor(roll()*5);k.using({loose:true,ink:['#e4dccb','#c08a72','#e8d9a6','#efece4','#b77d68'][i],kind:PLAIN},()=>k.box(f,l,w,y-2,y+h*.62));k.using({loose:true,ink:i===3?'#7d7a78':TILE,kind:TILES},()=>k.roof(f,l,w,y+h*.62,Math.min(5,w*.42),{gable:{ink:'#d6c8b2',kind:PLAIN}}))}
+  // The town on both sides of the sound.
+  drawTown(k,town,{y:(x,z)=>ground(x,z),sea:SEA,clear:(x,z)=>Math.hypot(x-20,z-30)<135,tree})
   const coats=['#7d2f2a','#39506b','#5a6a4a','#8a7a66','#40404a','#a88a3e'];for(const [x,z,t] of [[56,2,280],[57,3.4,270],[62,-8,240],[60,16,300],[72,14,265],[86,13,270],[87.5,14.6,270],[52,-12,330],[12,-2,60],[13,-1,250],[2,8,280],[20,8,20],[17,-10,340],[-71,10,180],[-70,11,185],[-50,-44,60],[-10,-36,90],[20,-36,270],[-60,-20,200],[-20,-60,30],[30,-70,100]])person(x,z,t,{coat:coats[Math.floor(roll()*6)]})
   for(const [x,z,t,l] of [[-120,-120,200,9],[-140,60,170,10],[-80,150,140,8],[20,-190,15,11],[-160,240,150,9]])boat(x,z,SEA,t,{long:l,sail:'#f1ede2'})
 }
 
 export const castle={
   id:'sonderborg',name:['Sønderborg Castle','Schloss Sonderburg'],place:['Denmark','Dänemark'],spot:[9.7838,54.9069],zero:3,dem:'sonderborg',usual:2025,seed:31,reach:170,sea:{y:SEA,ink:'#46687c'},
-  soil:{uGrass:'#647f3c',uDry:'#87914f',uSoil:'#8a7d60',uRock:'#8b8468',uTree:'#435a2c'},sun:[228,40],air:['#86acd2','#dbe4e6'],haze:.00014,
+  soil:{uGrass:'#647f3c',uDry:'#87914f',uSoil:'#8a7d60',uRock:'#8b8468',uTree:'#435a2c'},sun:[228,40],air:['#86acd2','#dbe4e6'],haze:.00014,fade:[600,1050],fields:0,farthest:600,
   stages:[[2025,['Today','Heute'],['The baroque castle of 1720, which holds the walls of the older ones, as restored from 1964 to 1973.','Das Barockschloss von 1720, in dem die älteren Mauern stecken, nach der Restaurierung von 1964 bis 1973.']]],
   home:[[8,5,2],292,17,150],cover:[[8,6,0],296,14,128],mini:{view:[[9,8,2],300,28,130],foot:0},
   sights:[
@@ -201,6 +202,6 @@ export const castle={
   ],
   themes:[],
   sources:[['lex.dk: Sønderborg Slot','https://lex.dk/S%C3%B8nderborg_Slot'],['OpenStreetMap','https://www.openstreetmap.org/copyright']],
-  about:['Walls, court, shore and ways follow OpenStreetMap; heights were worked out from four photographs and the windows drawn after photographs of all four fronts and the court. Expected error of the heights: about one metre. The last windows of the south front, which stand behind trees, and the court front of the south wing beside its tower are filled in after the rest. The moat is simplified. Inside there are no rooms.','Mauern, Hof, Ufer und Wege folgen OpenStreetMap; die Höhen sind aus vier Fotos errechnet, die Fenster nach Fotos aller vier Seiten und des Hofes gezeichnet. Erwarteter Fehler der Höhen: rund ein Meter. Die letzten Fenster der Südseite, die hinter Bäumen liegen, und die Hoffront des Südflügels neben seinem Turm sind nach dem Übrigen ergänzt. Der Graben ist vereinfacht. Innen gibt es keine Räume.'],
+  about:['Walls, court, shore and ways follow OpenStreetMap; heights were worked out from four photographs and the windows drawn after photographs of all four fronts and the court. Expected error of the heights: about one metre. The last windows of the south front, which stand behind trees, and the court front of the south wing beside its tower are filled in after the rest. The moat is simplified. The houses of the town stand on their real outlines, their heights are partly recorded and partly estimated, and their windows and colours are only a likeness. Inside there are no rooms.','Mauern, Hof, Ufer und Wege folgen OpenStreetMap; die Höhen sind aus vier Fotos errechnet, die Fenster nach Fotos aller vier Seiten und des Hofes gezeichnet. Erwarteter Fehler der Höhen: rund ein Meter. Die letzten Fenster der Südseite, die hinter Bäumen liegen, und die Hoffront des Südflügels neben seinem Turm sind nach dem Übrigen ergänzt. Der Graben ist vereinfacht. Die Häuser der Stadt stehen auf ihren wirklichen Umrissen, ihre Höhen sind teils verzeichnet, teils geschätzt, ihre Fenster und Farben nur sinngemäß. Innen gibt es keine Räume.'],
   land,build
 }
