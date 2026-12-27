@@ -52,9 +52,9 @@ def main(names):
     found = {}
     for file in (root / 'src/castles').glob('*.js'):
         text = file.read_text()
-        spot = re.search(r"dem:'(\w+)'", text), re.search(r'spot:\[([-\d.]+),([-\d.]+)\]', text)
-        if all(spot):
-            found[spot[0][1]] = tuple(float(v) for v in spot[1].groups())
+        spot = re.search(r'spot:\[([-\d.]+),([-\d.]+)\]', text)
+        if spot:
+            found[file.stem] = tuple(float(v) for v in spot.groups())
     for name in names or found:
         lon, lat = found[name]
         near = ndimage.gaussian_filter(grid(lon, lat, FINE, STEP), .6)
