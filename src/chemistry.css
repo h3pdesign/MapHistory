@@ -42,7 +42,7 @@
 #chemistry .chemCell::after{content:'';position:absolute;top:0;left:0;right:0;height:66%;pointer-events:none;background:linear-gradient(112deg,#ffffff2e,#fff0 32% 62%,#ffffff17 78%,#fff0)}
 #chemistry .chemCell.off{filter:grayscale(1) brightness(.42)}
 .chemCell small{justify-self:start;padding-left:2px;font-size:10.5px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px #000a}
-.chemSmall{align-self:end;width:88%;aspect-ratio:1;margin-top:-6px;background:url(/chemistry/case.webp) 0 0/1400% 900%;filter:drop-shadow(0 2px 2px #0008)}
+.chemSmall{align-self:end;width:78%;aspect-ratio:1;margin-top:-6px;background:url(/chemistry/case.webp) 0 0/1400% 900%;filter:drop-shadow(0 2px 2px #0008)}
 .chemCell strong{font-size:15px;font-weight:680;line-height:1.1}
 .chemCell span{max-width:100%;overflow:hidden;font-size:9.5px;font-weight:500;line-height:1.25;text-overflow:ellipsis;white-space:nowrap;color:#d3dcdf}
 @media(hover:hover){#chemistry .chemCell:hover{box-shadow:0 0 0 2px #ffd166,0 5px 12px #0009;z-index:1}}
