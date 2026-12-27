@@ -1322,6 +1322,48 @@ final class RemoteTests: XCTestCase {
         snapshot("moon from event")
     }
     /// The emperors of Rome: a family tree, a page and back to the same box, then the consuls of a century and their map.
+    /// The figures, the ratings and the comparison on the page of an emperor.
+    func testRulerPage() {
+        let app=launch("lineage/rome",["-person","augustus"])
+        XCTAssertTrue(app.staticTexts["lineageName"].waitForExistence(timeout:30))
+        let result=app.staticTexts["rulerResult"],war=app.buttons["weight 1"]
+        XCTAssertTrue(result.waitForExistence(timeout:20))
+        remote.press(.down)
+        focus(war,.down,in:app)
+        snapshot("The rating")
+        let before=result.label
+        remote.press(.select)
+        sleep(1)
+        XCTAssertNotEqual(result.label,before)
+        focus(app.buttons["battle 0"],.down,in:app)
+        snapshot("Life and battles")
+        let faces=app.buttons["rated"]
+        focus(faces,.down,in:app)
+        let first=faces.label
+        for _ in 0..<40 where faces.label != "Trajan" {remote.press(.right);usleep(250_000)}
+        XCTAssertNotEqual(first,"Trajan")
+        XCTAssertEqual(faces.label,"Trajan")
+        snapshot("The comparison")
+        focus(app.buttons["openRival"],.down,in:app)
+        snapshot("The table of the comparison")
+        remote.press(.select)
+        sleep(2)
+        XCTAssertEqual(app.staticTexts["lineageName"].label,"Trajan")
+        snapshot("The page of the other")
+    }
+    /// A shogun with those before and after, a consul with a career and places, and one without marks.
+    func testShogunAndConsulPages() {
+        for (file,person,stop) in [("shoguns","yoshitane","heir "),("rome","q297783","career 0"),("rome","q2253","place 0 0")] {
+            let app=launch("lineage/"+file,["-person",person,"-languageDE",stop=="place 0 0" ? "YES":"NO"])
+            XCTAssertTrue(app.staticTexts["lineageName"].waitForExistence(timeout:30))
+            sleep(3)
+            remote.press(.down)
+            let target=app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH %@",stop)).firstMatch
+            focus(target,.down,in:app)
+            sleep(1)
+            snapshot(person+" "+stop)
+        }
+    }
     func testLineage() {
         let app=launch("lineage/rome")
         let tree=app.buttons["lineage tree"]

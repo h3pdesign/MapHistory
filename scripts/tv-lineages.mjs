@@ -4,6 +4,7 @@ import {copyFile,mkdir,readdir,readFile} from 'node:fs/promises'
 import {startLineages} from '../src/startLineages.js'
 import {add as addConsuls} from '../src/consuls.js'
 import {throneTree} from '../src/familyTree.js'
+import {rulerPages} from './tv-rulers.mjs'
 import {dateText,forest,joined,spanText,yearOf} from '../src/lineageData.js'
 
 const extras={rome:addConsuls},languages=['en','de']
@@ -19,7 +20,11 @@ export async function packLineages({out,save,known}){
       people:start.people.map(([key,en,de,when,wann])=>({key,name:[en,de||en],years:[when,wann||when]}))}}
   }))
   // More than one theme can lead to the same people.
-  for(const file of new Set(themes.map(map=>map.lineage[0])))await save('lineages/'+file,await lineage(file,out,known))
+  for(const file of new Set(themes.map(map=>map.lineage[0]))){
+    const {ratings,...data}=await lineage(file,out,known)
+    await save('lineages/'+file,data)
+    await save('lineages/'+file+'-pages',ratings)
+  }
 }
 async function lineage(file,out,known){
   const data=await load(file)
@@ -87,7 +92,7 @@ async function lineage(file,out,known){
     if(!lead)throw Error('Words of the consuls not found as expected')
     consuls.lead=lead.slice(1)
   }
-  return {area:data.area,title:data.title,lead:data.lead,
+  return {ratings:await rulerPages({...data,name:file},extra,known),area:data.area,title:data.title,lead:data.lead,
     offices:Object.entries(offices).filter(([id])=>holders.some(p=>p.terms.some(term=>term[0]===id))).map(([id,name])=>({id,name})),
     groups:groups.map(g=>({id:g.id,name:g.name,text:g.text,tone:g.color})),people:packed,order:holders.map(p=>p.key),
     kinds:[[0,'child',['child','Kind']],[1,'mother',['through the mother','über die Mutter']],[2,'adopted',['adopted','adoptiert']],[3,'partner',['married','verheiratet']]].filter(([kind])=>used.has(kind)).map(([,id,name])=>({id,name})),
