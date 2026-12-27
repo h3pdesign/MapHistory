@@ -31,24 +31,24 @@ export function i8080(){
   // Registers B C D E H L, memory through HL, A
   const pair=n=>n===3?p.sp:r[n*2]<<8|r[n*2+1],write=(n,v)=>{v&=65535;if(n===3)p.sp=v;else{r[n*2]=v>>8;r[n*2+1]=v&255}},hl=()=>pair(2)
   const light=(at,long)=>{for(let i=0;i<16;i++)if(at>>i&1)p.seen[i]+=long;p.time+=long},load=at=>{light(at,3);return p.data=mem[at]},save=(at,v)=>{light(at,3);p.data=mem[at]=v}
-  const fetch=()=>{const v=load(p.pc);p.pc=p.pc+1&65535;return v},word=()=>fetch()|fetch()<<8,get=n=>n===6?load(hl()):r[n],put=(n,v)=>{if(n===6)save(hl(),v);else r[n]=v}
+  const take=()=>{const v=load(p.pc);p.pc=p.pc+1&65535;return v},word=()=>take()|take()<<8,get=n=>n===6?load(hl()):r[n],put=(n,v)=>{if(n===6)save(hl(),v);else r[n]=v}
   const flags=v=>{p.zero=+(v===0);p.sign=v>>7;let n=v;n^=n>>4;n^=n>>2;n^=n>>1;p.even=1-(n&1);return v},when=n=>[!p.zero,p.zero,!p.carry,p.carry,!p.even,p.even,!p.sign,p.sign][n]
   const reckon=(how,v)=>{const a=r[7];let n;if(how===0||how===1)n=a+v+(how?p.carry:0);else if(how===2||how===3||how===7)n=a-v-(how===3?p.carry:0);else n=how===4?a&v:how===5?a^v:a|v;p.carry=+(n<0||n>255);n=flags(n&255);if(how!==7)r[7]=n}
   p.next=()=>{
     if(p.halted){light(p.pc,4);return}
-    const o=fetch(),n=o>>3&7,q=o>>4&3;light(p.pc-1&65535,1)
+    const o=take(),n=o>>3&7,q=o>>4&3;light(p.pc-1&65535,1)
     if(o===0x76)p.halted=true
     else if(o>>6===1)put(n,get(o&7))
     else if(o>>6===2)reckon(n,get(o&7))
-    else if((o&0xc7)===0xc6)reckon(n,fetch())
+    else if((o&0xc7)===0xc6)reckon(n,take())
     else if((o&0xcf)===1)write(q,word())
     else if((o&0xcf)===9){const v=hl()+pair(q);p.carry=v>>16;write(2,v);light(p.pc,6)}
     else if((o&0xcf)===3)write(q,pair(q)+1);else if((o&0xcf)===0xb)write(q,pair(q)-1)
-    else if((o&0xc7)===4)put(n,flags(get(n)+1&255));else if((o&0xc7)===5)put(n,flags(get(n)-1&255));else if((o&0xc7)===6)put(n,fetch())
+    else if((o&0xc7)===4)put(n,flags(get(n)+1&255));else if((o&0xc7)===5)put(n,flags(get(n)-1&255));else if((o&0xc7)===6)put(n,take())
     else if(o===2||o===0x12)save(pair(q),r[7]);else if(o===0xa||o===0x1a)r[7]=load(pair(q));else if(o===0x32)save(word(),r[7]);else if(o===0x3a)r[7]=load(word())
     else if(o===7){p.carry=r[7]>>7;r[7]=r[7]<<1|p.carry}else if(o===0xf){p.carry=r[7]&1;r[7]=r[7]>>1|p.carry<<7}else if(o===0x2f)r[7]=~r[7]
     else if(o===0xc3)p.pc=word();else if((o&0xc7)===0xc2){const at=word();if(when(n))p.pc=at}
-    else if(o===0xdb){const at=fetch();light(at<<8|at,3);r[7]=p.data=p.input()}else if(o===0xd3)fetch()
+    else if(o===0xdb){const at=take();light(at<<8|at,3);r[7]=p.data=p.input()}else if(o===0xd3)take()
   }
   return p
 }
