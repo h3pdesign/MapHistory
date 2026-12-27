@@ -1,0 +1,166 @@
+# Chicago from Fort Dearborn to today.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+# Built-up ground, water and streets
+g|9|1833|1910|~|-||poly:-87.636228,41.888544 -87.623545,41.889443 -87.621129,41.886295 -87.623545,41.879101 -87.636228,41.878201
+g|9|1848|1910|~|-||poly:-87.646495,41.894389 -87.632000,41.903382 -87.621129,41.900684 -87.618713,41.888993 -87.621733,41.880000 -87.622941,41.860215 -87.635624,41.860215 -87.647702,41.866510 -87.652534,41.880000
+g|9|1870|1910|~|-||poly:-87.683939,41.893490 -87.670652,41.915074 -87.625961,41.915074 -87.624753,41.904282 -87.619921,41.897986 -87.617505,41.888094 -87.621733,41.880000 -87.622337,41.863812 -87.616298,41.844926 -87.683939,41.844926
+g|9|1910|||-||built:chicago_today,30
+h|0|||~|-||waters:9000
+r|3|1833||~|-||net:-87.636228,41.888544 -87.623545,41.889443 -87.621129,41.886295 -87.623545,41.879101 -87.636228,41.878201
+r|3|1850||~|-||net:-87.646495,41.894389 -87.632000,41.903382 -87.621129,41.900684 -87.618713,41.888993 -87.621733,41.880000 -87.622941,41.860215 -87.635624,41.860215 -87.647702,41.866510 -87.652534,41.880000 - poly:-87.636228,41.888544 -87.623545,41.889443 -87.621129,41.886295 -87.623545,41.879101 -87.636228,41.878201
+r|3|1875||~|-||net:-87.683939,41.893490 -87.670652,41.915074 -87.625961,41.915074 -87.624753,41.904282 -87.619921,41.897986 -87.617505,41.888094 -87.621733,41.880000 -87.622337,41.863812 -87.616298,41.844926 -87.683939,41.844926 - poly:-87.636228,41.888544 -87.623545,41.889443 -87.621129,41.886295 -87.623545,41.879101 -87.636228,41.878201 - poly:-87.646495,41.894389 -87.632000,41.903382 -87.621129,41.900684 -87.618713,41.888993 -87.621733,41.880000 -87.622941,41.860215 -87.635624,41.860215 -87.647702,41.866510 -87.652534,41.880000
+r|2|1850|||-||net:main
+e|3|1848|||-||net:rail
+h|0||||Lake Michigan|Michigansee|l:-87.600595,41.875503
+h|1||||Chicago River||l:-87.637435,41.885396
+h|0||1910|~|-||poly:-87.621491,41.888094 -87.616901,41.887644 -87.613882,41.887644 -87.613882,41.884497 -87.617143,41.882248 -87.617264,41.870107 -87.611466,41.868309 -87.605427,41.864712 -87.605427,41.844027 -87.611466,41.844027 -87.614486,41.853020 -87.618109,41.862014 -87.621129,41.869208 -87.622095,41.876403|Grant Park, the Museum Campus and Northerly Island stand on ground filled in after the fire of 1871, up to about 1930. The old shore is simplified.|Der Grant Park, der Museum Campus und Northerly Island stehen auf Land, das nach dem Brand von 1871 bis etwa 1930 aufgeschüttet wurde. Das alte Ufer ist vereinfacht.
+x|1|1930|||Merchandise Mart||l:-87.635382,41.886565
+x|1|1916|||Navy Pier||l:-87.607842,41.891961
+x|1|1875|||Palmer House||l:-87.628014,41.879191
+x|2|1911|||City Hall|Rathaus|l:-87.632000,41.882698
+x|1|1930|||Shedd Aquarium||l:-87.615694,41.867859
+x|1|1915|||Eastland disaster|Untergang der Eastland|l:-87.635020,41.887285
+v|0|1871|1880||Great Chicago Fire|Großer Brand von Chicago|poly:-87.644683,41.867859 -87.640455,41.877302 -87.638643,41.886295 -87.644683,41.893490 -87.640455,41.903382 -87.634416,41.915074 -87.627168,41.915074 -87.624149,41.904282 -87.620525,41.897087 -87.619921,41.888993 -87.621975,41.886295 -87.622095,41.875054 -87.628376,41.874154 -87.633208,41.871906 -87.638039,41.867859|8 to 10 October 1871, about 8.5 square kilometres. The outline is simplified.|8. bis 10. Oktober 1871, etwa 8,5 Quadratkilometer. Umriss vereinfacht.
+f|0|1803|1812||Fort Dearborn||rect:-87.6245,41.8882,80,70,0
+f|0|1816|1857||Fort Dearborn||rect:-87.6245,41.8882,90,80,0
+j|0|1833|||The Loop||l:-87.629584,41.882248
+j|1|1833|||Near North Side||l:-87.630188,41.897986
+j|1|1850|||Near West Side||l:-87.658573,41.877302
+j|1|1850|||Pilsen||l:-87.658573,41.855718
+j|1|1870|||Gold Coast||l:-87.628376,41.908778
+j|1|1912|||Chinatown||l:-87.631396,41.851671
+r|0|1833|||State Street||road:North State Street@-87.628,41.885,900+road:South State Street@-87.6275,41.875,1700
+r|1|1833|||Michigan Avenue||road:North Michigan Avenue@-87.6244,41.892,1900+road:South Michigan Avenue@-87.6244,41.875,1700
+a|1|1886|||Haymarket Square||l:-87.644683,41.884856|The bomb of 4 May 1886 fell on Desplaines Street just north of here.|Die Bombe vom 4. Mai 1886 explodierte gleich nördlich davon in der Desplaines Street.
+o|0|1893|||Grant Park||l:-87.620525,41.875953
+# Dated buildings, squares and parks: years from Wikidata, outlines from OpenStreetMap
+x|0|1973|||Willis Tower (Sears Tower)||at:-87.635961,41.878738,10212
+x|1|1893|||Art Institute of Chicago||at:-87.623072,41.879605,25179
+s|0|1994|||United Center||at:-87.674185,41.880683,18142
+x|0|1973|||Aon Center||at:-87.621549,41.885286,3239
+x|1|1969|||875 North Michigan Avenue (John Hancock Center)||at:-87.623096,41.898881,4190
+s|1|1924|||Soldier Field||at:-87.617648,41.862336,21229
+o|1|2004|||Millennium Park|Millennium-Park|at:-87.622536,41.882575,96251
+x|0|1885|1931||Home Insurance Building, first skyscraper|Home Insurance Building, erster Wolkenkratzer|l:-87.63200,41.87960
+x|1|1921|||Field Museum of Natural History||at:-87.616891,41.866221,22521
+x|1|1925|||Chicago Union Station||at:-87.640408,41.878701,10396
+x|0|2009|||Aqua||at:-87.619906,41.886336,8717
+x|0|1930|||Adler Planetarium|Adler-Planetarium|at:-87.606626,41.866366,5113
+x|1|1925|||Tribune Tower||at:-87.623205,41.890584,5611
+x|1|2020|||St. Regis Chicago|Vista Tower|at:-87.617259,41.887233,3179
+x|1|1869|||Water Tower, survived the fire|Wasserturm, überstand den Brand|at:-87.624437,41.897176,179
+b|1|1856|||Hull House||l:-87.64725,41.87203
+x|1|1964|||Marina City||at:-87.628578,41.887916,990
+x|1|1930|||Chicago Board of Trade Building||at:-87.631785,41.87745,12383
+x|1|1977|||Water Tower Place||at:-87.622931,41.89811,10157
+s|1|1921|||Chicago Theatre||at:-87.627766,41.885226,138
+x|1|1968|||Lake Point Tower||at:-87.613249,41.891527,9914
+x|1|1891|||Monadnock Building||at:-87.629552,41.877539,2383
+s|1|1929|1995||Chicago Stadium||l:-87.67283,41.88170
+x|1|1889|||Auditorium Building||at:-87.625198,41.876081,5577
+t|1|1875|||Holy Name Cathedral||at:-87.627553,41.896022,2153
+x|1|1924|||Wrigley Building||at:-87.62482,41.889912,2883
+x|1|2004|||BP Pedestrian Bridge||l:-87.62060,41.88280
+x|1|1965|||Richard J. Daley Center||at:-87.630205,41.884087,3456
+s|1|1929|||Civic Opera House||at:-87.637472,41.882711,6818
+x|1|1991|||Harold Washington Library||at:-87.628212,41.876283,6429
+o|1|1868|||Lincoln Park Zoo||at:-87.633766,41.921256,129904
+t|1|1924|||Chicago Temple Building|Chicago Temple|at:-87.630615,41.882928,1372
+x|1|1929|||Palmolive Building||at:-87.62351,41.899773,2127
+x|1|1895|||Reliance Building||at:-87.628538,41.882864,3429
+x|1|1897|||Chicago Cultural Center||at:-87.624802,41.883863,4676
+x|1|1927|||Pittsfield Building||at:-87.625737,41.883031,1754
+x|1|1989|||Leo Burnett Building||at:-87.629092,41.886338,3848
+x|1|2002|||One North Wacker||at:-87.636144,41.882319,3748
+x|1|1987|||Accenture Tower||at:-87.640486,41.882335,7017
+t|1|1960|||McCormick Place||at:-87.612412,41.853451,72982
+x|1|1888|||Rookery Building||at:-87.631831,41.879106,2690
+t|1|1903|||Holy Trinity Cathedral||at:-87.681793,41.902022,378
+s|2|2003|||Harris Theater||at:-87.621901,41.883888,2207
+x|2|1997|||Blue Cross Blue Shield Tower|Blue Cross Shield Tower|at:-87.619911,41.884811,3898
+x|2|2019|||451 E. Grand|One Bennett Park|at:-87.615485,41.891389,2409
+x|2|2004|||55 East Erie Street||at:-87.626083,41.893892,2229
+x|2|1956|||S. R. Crown Hall|Crown Hall|at:-87.627273,41.833199,2429
+x|2|1852|||LaSalle Street Station|Chicago LaSalle Street Station|at:-87.632188,41.875598,2342
+x|2|1891|||Manhattan Building|Manhattan Building (Illinois)|at:-87.62898,41.876056,884
+s|2|1904|||Symphony Center||at:-87.625093,41.878984,3217
+x|2|1984|||Crain Communications Building||at:-87.624986,41.885504,1084
+x|2|1927|||35 East Wacker||at:-87.626793,41.886483,2155
+s|2|1914|||Biograph Theater||at:-87.649768,41.926451,1561
+x|2|1974|||Kluczynski Federal Building||at:-87.629899,41.878458,2321
+x|2|1991|||Chicago Place||at:-87.624942,41.895336,4365
+x|2|1885|||Dearborn Station||l:-87.62830,41.87216
+t|2|1881|||St. Stanislaus Kostka Church||at:-87.662152,41.90597,1441
+t|2|1913|||St. Nicholas Cathedral||at:-87.683871,41.896985,1142
+t|2|1853|||Shimer College||at:-87.625882,41.832048,678
+s|2|1910|||Merle Reskin Theatre||at:-87.625317,41.873421,891
+x|2|2005|||One South Dearborn||at:-87.628731,41.881559,2405
+x|2|1983|||333 Wacker Drive||at:-87.635861,41.886173,2516
+x|2|1930|||LaSalle-Wacker Building||at:-87.632003,41.886491,1843
+x|2|2017|||200 North Riverside Plaza|River Point|at:-87.639454,41.886171,2258
+x|2|1972|||Mid-Continental Plaza||at:-87.625646,41.880153,5254
+x|2|1920|||Michigan Avenue Bridge|DuSable Bridge|l:-87.62436,41.88886
+x|2|1892|1939||Masonic Temple||l:-87.62760,41.88480
+x|2|1891|||Second Leiter Building||at:-87.627195,41.876074,5247
+x|2|1992|||Heller International Building||at:-87.640409,41.880797,5068
+x|2|1982|||Madison Plaza||at:-87.634359,41.882282,2348
+t|2|1925|||Moody Church||at:-87.632678,41.911969,4792
+t|2|1901|||St. Hedwig's||at:-87.680662,41.921826,1580
+x|2|1890|||Grand Central Station||l:-87.63420,41.87330
+x|2|1892|||Ludington Building||at:-87.626375,41.869056,1768
+x|2|1950|||Inland Steel Building||at:-87.628596,41.881175,1477
+s|2|1926|||Nederlander Theatre||at:-87.628869,41.884953,2316
+x|2|1986|||Onterie Center||at:-87.616452,41.893862,3527
+s|1|1900|1982||Chicago Coliseum||l:-87.62500,41.85944
+s|2|1885|||West Side Park||at:-87.661112,41.874789,2961
+s|2|1926|||Congress Theater||at:-87.692347,41.920228,4747
+t|2|1902|||St. Josaphat's||at:-87.662824,41.923665,1454
+x|2|1985|||425 South Financial Place||at:-87.632229,41.875934,2498
+x|2|1933|1934||Sky Ride||l:-87.61150,41.86090
+t|2|1874|||Second Presbyterian Church||at:-87.624384,41.855769,1437
+x|2|1985|||James R. Thompson Center||at:-87.631676,41.885125,9558
+s|2|1925|||Goodman Theatre||at:-87.629888,41.885112,4625
+x|2|1908|||Kinzie Street railroad bridge||l:-87.63920,41.88850
+o|2|2004|||Lurie Garden||at:-87.622536,41.882575,96251
+s|2|1871|1871||Union Base-Ball Grounds||l:-87.62417,41.88361
+x|2|2009|||Nichols Bridgeway||l:-87.62250,41.88060
+x|2|1928|||333 North Michigan||at:-87.624209,41.887679,1059
+x|2|1893|||Courthouse Place||at:-87.630135,41.890231,1396
+s|2|1970|2015||Bijou Theater||l:-87.63432,41.90717
+t|2|1898|||St. John Cantius|St. John Cantius Church|at:-87.65303,41.896855,1644
+s|2|1974|||Steppenwolf Theatre Company||at:-87.64868,41.91261,1247
+x|2|1909|||Brooks Building||at:-87.634793,41.877884,1358
+x|2|1879|||First Leiter Building||at:-87.634296,41.880968,2622
+x|2|1889|||Rand McNally Building||at:-87.633023,41.879065,4657
+x|2|1885|1950||Palmer Mansion||l:-87.62662,41.90732
+x|2|1893|||Chicago Harbor Light||l:-87.59056,41.88944
+t|3|1971|||Sts. Volodymyr and Olha Ukrainian Catholic Church||at:-87.683782,41.895137,813
+t|3|1857|||Holy Family Catholic Church||at:-87.654713,41.86755,2079
+x|3|1902|||Cortland Street Drawbridge||l:-87.66400,41.91700
+x|3|1893|||Central Station||l:-87.62190,41.86810
+t|3|1889|||St. Mary of Perpetual Help's Church||at:-87.652417,41.835797,1327
+x|3|1975|||30 North LaSalle||at:-87.632914,41.882846,2171
+x|3|1894|||New York Life Insurance Building||l:-87.63230,41.88140
+x|3|1870|||Delaware Building||at:-87.629232,41.884683,388
+x|3|1930|||Century Tower||at:-87.63366,41.886056,1076
+x|3|1920|||Franklin Street Bridge||l:-87.63580,41.88720
+x|3|1928|||La Salle Street Bridge||l:-87.63250,41.88750
+x|3|1922|||Wells Street Bridge||l:-87.63390,41.88750
+x|3|1896|||Van Buren Street||l:-87.62284,41.87733
+a|3|2004|||Grainger Plaza||at:-87.623294,41.882612,2155
+x|3|1911|||Peoples Gas Building||at:-87.624947,41.879922,3053
+o|3|2012|||Maggie Daley Park||at:-87.61873,41.882727,112540
+x|3|1909|||Kinzie Street Bridge||l:-87.63940,41.88907
+x|3|1853|||Wells Street Station|Chicago Wells Street Station|at:-87.635381,41.888543,19186
+x|3|1929|||Clark Street Bridge||l:-87.63100,41.88750
+x|3|1930|||Wabash Avenue Bridge||l:-87.62680,41.88790
+x|3|1914|||Three Arts Club of Chicago||at:-87.630492,41.906006,1274
+t|3|1918|||Saint Clement Catholic Church||at:-87.646124,41.928277,883
+x|3|1981|||200 South Wacker Drive||l:-87.63768,41.87889
+x|3|1905|||Chicago Federal Building||at:-87.628965,41.878838,3730
+x|3|2004|||The Pinnacle||at:-87.627147,41.894504,2295
+t|3|1875|||St. James Cathedral||at:-87.626377,41.894597,1458
+o|3|1877|||Lincoln Park Conservatory||l:-87.63530,41.92400
+s|3|1918|||Chopin Theatre||at:-87.666581,41.903095,392
+x|3|1905|||Western Avenue||l:-87.68530,41.85780
+t|3|1885|||Church of the Epiphany||at:-87.666218,41.87858,292

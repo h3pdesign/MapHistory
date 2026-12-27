@@ -22,7 +22,7 @@ test('an outline follows the year',()=>{
   assert.ok(wide('Dubai',1980)>0&&wide('Dubai',2005)>wide('Dubai',1980)*2)
   for(const {stages} of cities)assert.ok(stageOf({stages},1990))
   assert.equal(wide('London',-500),0)
-  assert.equal(wide('Tokyo',1600),0)
+  assert.equal(wide('Osaka',1600),0)
   assert.equal(yearOf([1200,1300]),1300)
   assert.equal(yearOf([1200,2026],{span:[843,1500]}),1500)
   assert.equal(yearOf(null,{year:117}),117)
