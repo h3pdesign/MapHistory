@@ -82,6 +82,7 @@ The mapping agency IGN gives heights of the ground and of every surface by laser
 
 - Trees higher than about 110 pixels are copies of a model with trunk, limbs and painted leaves, at most 150 at once (60 on phones). All others are flat pictures of the same model, two triangles each, that turn to the eye. The pictures are taken when the castle opens; no file is loaded.
 - The trees are not in the triangles that `raise` counts for the website; for the tests and for Apple TV `raise` still builds the simple forms. If their drawing uses more or fewer random numbers, change the number given to `plant` too, or everything drawn after them moves. `src/trees.test.js` checks this.
+- The 3D cities plant the same trees through `src/cityTrees.js`, in the light of `src/cityLight.js`. Only trees inside a model, such as those of a courtyard or on a mausoleum, and those of Apple TV still come from `tree` in `src/cityModel.js`.
 
 ## Apple TV
 

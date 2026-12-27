@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {cityTree} from './cityTrees.js'
 import {castleKit} from './castles/kit.js'
 import {props} from './castles/props.js'
 import {southern} from './castles/southern.js'
@@ -25,4 +26,11 @@ test('models of the trees are whole, light and 1 high',()=>{
     assert.ok(Math.max(...up)>.85&&Math.max(...up)<1.18&&Math.min(...up)>-.18,`${kind}: ${Math.min(...up)} to ${Math.max(...up)}`)
   }
   assert.equal(kindOf('round',10,20,12),kindOf('round',10,20,12))
+})
+
+test('trees of the cities keep their place, height and sort',()=>{
+  for(const [luck,kinds] of [[.1,['cypress']],[.5,['pine']],[.8,['oak','linden','beech']]]){
+    const t=cityTree([10,20,3,12,luck])
+    assert.ok(kinds.includes(t.kind)&&t.x===10&&t.z===20&&t.y===3&&t.h===12&&t.ink)
+  }
 })

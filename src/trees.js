@@ -3,7 +3,7 @@ import * as T from 'three'
 // Standard trees for the views in 3D. Each kind is built once, when the view opens, from a trunk, limbs and cards with painted leaves; no file is
 // loaded. Trees near the eye are copies of that model. The others are flat pictures of the same model, taken from four heights, that turn
 // to the eye: two triangles each. Between them one form dissolves into the other. src/castles/view.js uses it.
-const tau=Math.PI*2,{sin,cos,sqrt,abs,min,max,floor,hypot}=Math
+const tau=Math.PI*2,{sin,cos,sqrt,abs,min,max,floor,ceil,hypot}=Math
 const dice=seed=>()=>(seed=(seed*16807)%2147483647)/2147483647
 const mix=(a,b,t)=>a+(b-a)*t,unit=v=>{const l=hypot(...v)||1;return v.map(c=>c/l)},cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
 /** A number from 0 to 1 that belongs to a place, so that a tree looks the same each time. */
@@ -90,6 +90,19 @@ function pine(seed){
   m.crown(heads,TUFT,{each:10,flat:.6,size:1})
   return m.made()
 }
+/** A slim flame: leaves lie upright around the trunk, widest in the lower third. */
+function cypress(seed){
+  const m=model(seed),{roll}=m,rings=12
+  m.limb([0,-.03,0],[0,.12,0],.022,.018,5,.6)
+  for(let j=0;j<rings;j++){
+    const t=j/(rings-1),y=mix(.09,.93,t),r=.112*min(1,.62+t*1.7)*(1-t*.97)**.62+.008,n=t>.8?4:6
+    for(let i=0;i<n;i++){
+      const a=(i+j*.5+(roll()-.5)*.4)/n*tau,x=cos(a),z=sin(a),w=r*(.8+roll()*.25)+.006,o=r*.5,h=.075*(.9+roll()*.3)
+      m.card([x*o,y,z*o],[-z*w+x*w*.35,0,x*w+z*w*.35],[-x*r*.3,h,-z*r*.3],SMALL,p=>{const d=hypot(p[0],p[2]);return [unit([p[0]/(d+.01),.28,p[2]/(d+.01)]),min(1,.38+.42*min(1,d/r)+.16*p[1])]})
+    }
+  }
+  return m.made()
+}
 const kinds={
   oak:()=>broad(11,{foot:.2,wide:.43,trunk:.034,rows:[5,6,4,1],head:.17,shape:t=>[.86,1,.72,0][floor(t*4)],each:8}),
   linden:()=>broad(23,{foot:.13,wide:.33,rows:[4,5,4,3,1],head:.15,shape:t=>[.95,1,.86,.6,0][floor(t*5)],kind:SMALL,each:8}),
@@ -98,7 +111,7 @@ const kinds={
   bush:()=>broad(53,{foot:.15,wide:.52,trunk:0,rows:[5,3,1],head:.26,shape:t=>[1,.66,0][floor(t*3)],kind:SMALL,each:8}),
   fir:()=>conifer(61,{foot:.13,wide:.23,rings:15,boughs:7,droop:.42,thick:.56}),
   spruce:()=>conifer(71,{foot:.08,wide:.2,rings:14,boughs:6,droop:.8,thick:.6}),
-  cypress:()=>broad(83,{foot:.02,wide:.125,trunk:.02,rows:[2,3,3,3,2,2,1],head:.085,shape:t=>1-t*.55,kind:SMALL,each:7,limbs:false}),
+  cypress:()=>cypress(83),
   pine:()=>pine(97)
 }
 export const treeKinds=Object.keys(kinds)
@@ -153,10 +166,11 @@ face=normalize(vRight*lean_.x+vUp*lean_.y+face*sqrt(max(.02,1.-dot(lean_,lean_))
 
 /**
  * All trees of a view. list: [{x, y, z, h, kind, ink, span}]. uniforms: those of the view, with uSun, the way to the sun. material(form, more): makes
- * the material from treePaint.near or .far. update(camera, high) before each picture, high: its height in pixels.
+ * the material from treePaint.near or .far. update(camera, high) before each picture, high: its height in pixels. set(list) plants other trees;
+ * kinds: those it may use, if not only those of the first list.
  */
-export function forest(renderer,list,uniforms,{small=false,material}){
-  const keep=[],own=x=>{keep.push(x);return x},group=new T.Group(),most=small?60:150,used=treeKinds.filter(k=>list.some(t=>t.kind===k))
+export function forest(renderer,list,uniforms,{small=false,material,kinds:able}){
+  const keep=[],own=x=>{keep.push(x);return x},group=new T.Group(),most=small?60:150,used=treeKinds.filter(k=>able?able.includes(k):list.some(t=>t.kind===k))
   const picture=own(leaves(small?128:256)),cell=small?128:256,atlas=own(new T.WebGLRenderTarget(cell*COLS,cell*ROWS,{depthBuffer:true,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}))
   picture.anisotropy=small?2:4
   Object.assign(uniforms,{uLeaves:{value:picture},uTrees:{value:atlas.texture},uEye:{value:new T.Vector3()},uNear:{value:0}})
@@ -185,23 +199,28 @@ export function forest(renderer,list,uniforms,{small=false,material}){
   }
   take()
 
-  const trees=list.map(t=>{const luck=chance(t.x,t.z),c=new T.Color(t.ink);return {...t,data:[t.x,t.y,t.z,t.h,.92+chance(t.z,t.x)*.2,chance(t.x*1.7,t.z*.6),treeKinds.indexOf(t.kind),luck,c.r,c.g,c.b]}})
+  const ready=list=>list.map(t=>{const luck=chance(t.x,t.z),c=new T.Color(t.ink);return {...t,data:[t.x,t.y,t.z,t.h,.92+chance(t.z,t.x)*.2,chance(t.x*1.7,t.z*.6),treeKinds.indexOf(t.kind),luck,c.r,c.g,c.b]}})
   const buffers=(g,n)=>{const all=[['iAt',4],['iLook',4],['iInk',3]].map(([name,w])=>{const a=new T.InstancedBufferAttribute(new Float32Array(n*w),w);a.setUsage(T.DynamicDrawUsage);g.setAttribute(name,a);return a});return {put(i,d){all[0].array.set(d.slice(0,4),i*4);all[1].array.set(d.slice(4,8),i*4);all[2].array.set(d.slice(8),i*3)},done(n){g.instanceCount=n;for(const a of all){a.clearUpdateRanges();a.addUpdateRange(0,n*a.itemSize);a.needsUpdate=true}}}}
   const instanced=(from,n)=>{const g=own(new T.InstancedBufferGeometry());for(const k in from.attributes)g.setAttribute(k,from.attributes[k]);g.setIndex(from.index);return [g,buffers(g,n)]}
   const nearLook=own(material(treePaint.near)),farLook=own(material(treePaint.far))
-  const near=new Map(used.map(k=>{const [g,b]=instanced(shapes.get(k),min(most,trees.filter(t=>t.kind===k).length)),mesh=new T.Mesh(g,nearLook);mesh.frustumCulled=false;mesh.receiveShadow=true;group.add(mesh);return [k,{mesh,b,n:0}]}))
-  const plate=own(new T.PlaneGeometry(1,1)),[g,all]=instanced(plate,trees.length),far=new T.Mesh(g,farLook);far.frustumCulled=false;far.receiveShadow=true;group.add(far)
+  const near=new Map(used.map(k=>{const [g,b]=instanced(shapes.get(k),able?most:min(most,list.filter(t=>t.kind===k).length)),mesh=new T.Mesh(g,nearLook);mesh.frustumCulled=false;mesh.receiveShadow=true;group.add(mesh);return [k,{mesh,b,n:0}]}))
+  const plate=own(new T.PlaneGeometry(1,1));let room=max(1,list.length),[g,all]=instanced(plate,room)
+  const far=new T.Mesh(g,farLook);far.frustumCulled=false;far.receiveShadow=true;group.add(far)
   // The shadow of every tree is that of its flat picture turned to the sun, drawn only when the light changes. This mesh shows nothing itself.
   const dark=own(new T.ShaderMaterial({clipping:true,side:T.DoubleSide,uniforms,vertexShader:`${placed}\n#include <clipping_planes_pars_vertex>\nvoid main(){${facing}vLeaf=vec4(position.xy+.5,iLook.z,${rowOf});vTree=vec4(0.);vec4 mvPosition=viewMatrix*vec4(stands_,1.);gl_Position=projectionMatrix*mvPosition;\n#include <clipping_planes_vertex>\n}`,
     fragmentShader:`varying vec4 vLeaf;uniform sampler2D uTrees;${pictures}\n#include <clipping_planes_pars_fragment>\nvoid main(){\n#include <clipping_planes_fragment>\nif(taken(vLeaf).a<.5)discard;gl_FragColor=vec4(1.);}`}))
   const hidden=own(new T.ShaderMaterial({side:T.DoubleSide,vertexShader:'void main(){gl_Position=vec4(2.,2.,2.,1.);}',fragmentShader:'void main(){gl_FragColor=vec4(0.);}'}))
   const caster=new T.Mesh(g,hidden);caster.customDepthMaterial=dark;caster.castShadow=true;caster.frustumCulled=false;group.add(caster)
 
-  let shown=trees
+  let trees=ready(list),shown=trees
   const seen=new T.Frustum(),m=new T.Matrix4(),ball=new T.Sphere(),eye=uniforms.uEye.value
   /** Only trees of this year; clear(x, z) leaves some out. */
   function year(y){shown=trees.filter(t=>t.span[0]<=y&&y<=t.span[1]);shown.forEach((t,i)=>all.put(i,t.data));all.done(shown.length)}
   year(1e9)
+  function set(list){
+    if(list.length>room){g.dispose();room=ceil(list.length*1.2);[g,all]=instanced(plate,room);far.geometry=caster.geometry=g}
+    trees=ready(list);year(1e9)
+  }
   function update(camera,high){
     eye.setFromMatrixPosition(camera.matrixWorld)
     // A tree gets its full form as soon as it is higher than about 110 pixels, but only the nearest ones.
@@ -215,7 +234,9 @@ export function forest(renderer,list,uniforms,{small=false,material}){
     for(const [,t] of close){ball.center.set(t.x,t.y+t.h*.5,t.z);ball.radius=t.h*.75;if(!seen.intersectsSphere(ball))continue;const n=near.get(t.kind);n.b.put(n.n++,t.data)}
     for(const n of near.values()){n.mesh.visible=n.n>0;if(n.n)n.b.done(n.n)}
   }
-  return {group,materials:[nearLook,farLook,hidden],year,update,
+  return {group,materials:[nearLook,farLook,hidden],year,update,set,
+    /** Takes the pictures again after the graphics card was lost. */
+    renew:take,
     /** Draws only the flat pictures, for the mirror in water. */
     plain(on){for(const n of near.values())n.mesh.visible=!on&&n.n>0;if(on){group.userData.near=uniforms.uNear.value;uniforms.uNear.value=0}else uniforms.uNear.value=group.userData.near},
     dispose(){for(const x of keep)x.dispose()}}
