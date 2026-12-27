@@ -52,8 +52,8 @@ function chimney(m,f,a,b,long,y0,y1,near){
   const n=Math.max(2,Math.round(long/.6));for(let i=0;i<n;i++){const [x,,z]=put(f,a,b+((i+.5)/n-.5)*long*.86,0);drum(m,x,z,.13,.1,y1,y1+.55,pots,4)}
 }
 
-/** Draws a house. near: 0 for the distance, 1 for phones, 2 for everything; edges: a list for the parts only seen from close up. */
-export function parisHouse(m,house,ground,style,near=2,edges){
+/** Draws a house. near: 0 for the distance, 1 for phones, 2 for everything; edges: a list for the parts only seen from close up; mark: one colour for all. */
+export function parisHouse(m,house,ground,style,near=2,edges,mark){
   if(edges)m=nowhere
   const {x,z,ux,uz,l,w,h,tint,shape,kind=2,street=1,corner,rise:known}=house,whole={x,z,ux,uz,l,w},f=street<0?back(whole):whole
   const at=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].map(([a,b])=>{const [px,,pz]=put(f,a*l,b*w,0);return ground(px,pz)})
@@ -61,7 +61,7 @@ export function parisHouse(m,house,ground,style,near=2,edges){
   // Windows are tall in houses of stone, low in the old ones.
   const floors=n=>h/Math.max(1,Math.round(h/n))
   if(kind===6){
-    const ink=pick(plaster,tint),roof=shape>.85?pick(slate,luck):pick(tiles,luck),long=l>=w,g=long?whole:side(whole),d=g.w/2,a=g.l/2,over=near?.25:0
+    const ink=mark||pick(plaster,tint),roof=mark||(shape>.85?pick(slate,luck):pick(tiles,luck)),long=l>=w,g=long?whole:side(whole),d=g.w/2,a=g.l/2,over=near?.25:0
     if(edges)return
     if(g.w<6.5){
       // One slope, down to the yard.
@@ -78,7 +78,7 @@ export function parisHouse(m,house,ground,style,near=2,edges){
     return
   }
   if(kind===3||kind===4||kind===5){
-    const ink=pick(stone,tint),roof=kind===3&&shape>.75?pick(tiles,luck):pick(slate,luck),storey=floors(kind===3?3.5:4.3),over=near?.35:0
+    const ink=mark||pick(stone,tint),roof=mark||(kind===3&&shape>.75?pick(tiles,luck):pick(slate,luck)),storey=floors(kind===3?3.5:4.3),over=near?.35:0
     const steep=kind===5?0:Math.min(3.1,w*.3),flat=Math.min(2.4,w*.17),rise=known||w*.42
     if(edges){
       m=edges;box(m,f,-l/2-.05,l/2+.05,-w/2-.4,w/2+.4,top-.45,top+.02,trim);box(m,f,-l/2,l/2,w/2,w/2+.12,y+storey-.12,y+storey+.12,trim,null);box(m,f,-l/2,l/2,w/2,w/2+.1,low,y+.6,trim,null)
@@ -106,7 +106,7 @@ export function parisHouse(m,house,ground,style,near=2,edges){
     for(const s of luck<.4?[-1]:[-1,1])chimney(m,f,s*(l/2-(kind===4?2.4:.34)),-w*.12,Math.min(3,w*.3),top,top+steep+flat+1.4,near)
     return
   }
-  const low_=kind===7,brick=!kind,ink=pick(brick?bricks:low_?chalk:plaster,tint),roof=brick||!low_&&shape>.86?pick(slate,luck):pick(tiles,luck),storey=floors(low_?2.8:3.05),over=near?.38:0
+  const low_=kind===7,brick=!kind,ink=mark||pick(brick?bricks:low_?chalk:plaster,tint),roof=mark||(brick||!low_&&shape>.86?pick(slate,luck):pick(tiles,luck)),storey=floors(low_?2.8:3.05),over=near?.38:0
   if(kind===1){
     // The ridge runs away from the street.
     const g=side(f),rise=Math.min(7.5,l*.88),half=l/2,p=(a,b,q)=>put(f,a,b,q)

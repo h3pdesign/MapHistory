@@ -1,20 +1,16 @@
 # What the 3D view of Dresden shows beyond its plan (dresden.txt), for the years 1750 to 1944. scripts/cityhouses.py reads it.
-# Lines are those of a plan (see scripts/plans.py); rank 9 means painted ground without a body. Five kinds are only used here:
+# Lines are those of a plan (see scripts/plans.py); rank 9 means painted ground without a body. Four kinds are only used here:
 #   B  ground that was built on around 1781, traced from the Saxon survey (Meilenblatt): houses stand along its edges. The rank
 #      counts how full its yards are, from 0 to 9; the English text is the usual height of the walls in metres
-#   Z  quarters of the 19th century that are gone: houses stand along the streets of the plan between the first and last year.
-#      Rank and English text as above; the German text "villas" stands for single houses with gardens
-#   H  ground where the buildings of today show the houses of before 1945. They appear when the plan says that the city reached them
+#   C  ground inside the old walls: the blocks of 1938 stand there from the first year on; the English text as above
 #   T  rows of trees along a line; the English text holds their distances from it in metres, or "grove" and the metres between trees
 # Placed by hand after old plans, to about 30 metres, unless the shape names a building of today.
 
-# Quarters destroyed in 1945
-Z|8|1845|1880||17||poly:13.7225,51.0540 13.7332,51.0545 13.7332,51.0480 13.7352,51.0468 13.7400,51.0468 13.7452,51.0492 13.7475,51.0520 13.7520,51.0535 13.7560,51.0540 13.7580,51.0470 13.7480,51.0435 13.7400,51.0405 13.7300,51.0415 13.7230,51.0450
-Z|8|1870|1902||18||poly:13.7560,51.0545 13.7800,51.0560 13.7800,51.0475 13.7690,51.0455 13.7580,51.0470
-Z|6|1865|1900||14|villas|poly:13.7230,51.0405 13.7310,51.0398 13.7400,51.0398 13.7480,51.0430 13.7520,51.0400 13.7440,51.0350 13.7330,51.0335 13.7230,51.0345
-Z|7|1875|1905||16||poly:13.7080,51.0500 13.7225,51.0540 13.7230,51.0450 13.7120,51.0440 13.7060,51.0460
-# Quarters that stand in part
-H|||||||poly:13.6960,51.0290 13.7840,51.0290 13.7840,51.0770 13.6960,51.0770 - poly:13.7338,51.0560 13.7405,51.0545 13.7405,51.0536 13.7392,51.0535 13.7362,51.0531 13.7350,51.0537 13.7330,51.0545
+
+# The official map of 1938 and the measured houses that stand on it, from scripts/oldmap.py
+x|||||||sheet
+C||1700||~|16.5||poly:13.7336,51.0537 13.7331,51.0500 13.7346,51.0478 13.7368,51.0474 13.7392,51.0474 13.7414,51.0484 13.7443,51.0502 13.7462,51.0514 13.7452,51.0532 13.7400,51.0537
+C||1732||~|13.5||poly:13.7350,51.0615 13.7355,51.0590 13.7400,51.0572 13.7480,51.0572 13.7485,51.0600 13.7452,51.0629 13.7400,51.0632
 
 # Buildings that the plan only names, or leaves out
 x|0|1894|||Dresden Academy of Fine Arts|Hochschule für Bildende Künste Dresden|at:13.74348,51.05282,3000

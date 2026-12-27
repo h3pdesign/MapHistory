@@ -131,14 +131,16 @@ Paris opens with the link `#paris-3d` and shows the years 1610 to 1789, first 17
 Dresden opens with the link `#dresden-city-3d`, because `#dresden-3d` belongs to the battle of 1813. It shows the years 1750 to 1944, first 1930, so the city before its destruction in February 1945. Unlike Paris it changes much within its years: ramparts fall, Semper builds two theatres, suburbs and railways grow.
 
 - **From the plan:** outlines, names and years of buildings, ramparts, moats, streets, railways and bridges. `data/plans/dresden-town.txt` adds what only the 3D view needs: buildings that the plan only names, gardens, meadows, rows of trees, and 1,070 blocks of houses.
-- **From the survey of about 1781:** the ground that was built on, taken from the red areas of the [Meilenblätter](https://kosm.geoinformation.htw-dresden.de/). Houses stand along its edges; how the ground was divided is a guess.
-- **From OpenStreetMap through Overture:** the houses outside the destroyed quarters, as they stand today, without large halls and slabs. Some are younger than 1944.
+- **From the official map of 1938** (Messtischblatt 4948, 1:25,000, survey of Saxony): 539 blocks of closed fronts and about 6,100 single houses, read by `scripts/oldmap.py` from the strokes and solid black of the map. It is fitted to the measured houses, to about 3 to 5 metres. Along the blocks of quarters that burned, the usual width of a house divides the front.
+- **From the 3D model LoD2 of the survey:** outline, eaves and slope of about 9,900 houses that still stand and that the map shows.
+- **From the survey of about 1781:** the ground of the suburbs before the blocks of 1938 were built, from the red areas of the [Meilenblätter](https://kosm.geoinformation.htw-dresden.de/). Houses stand along its edges; how the ground was divided is a guess.
+- **Shares in 1930**, counted in bodies: about a quarter measured, 40 % drawn one by one, 30 % on known blocks, 2 % after the survey of 1781. A button in the view colours the houses by this.
 - **Heights with a source:** Frauenkirche ([Frauenkirche Dresden](https://www.frauenkirche-dresden.de/statistical-data)), Hofkirche ([Structurae](https://structurae.net/en/structures/holy-trinity-cathedral)), tower of the palace, Kreuzkirche and Dreikönigskirche ([city of Dresden](https://www.dresden.de/de/tourismus/sehen/sehenswuerdigkeiten/aussichtspunkte.php)), New Town Hall ([city of Dresden](https://www.dresden.de/media/pdf/presseamt/rathausturm_dt.pdf)). Others are estimates, many near the heights in OpenStreetMap.
-- **Invented:** houses in the quarters that burned in 1945, along the streets, and in which year each house came; trees, fields, and the soot on the sandstone from 1850 on.
-- **Weak points:** shapes before a rebuilding are mostly those of after it (palace before 1889, Albertinum, Japanese Palace); the bridges have the same arches in all years, though the Augustus Bridge of 1731 had 17 and that of 1910 has nine; churches of the 19th century follow a common pattern.
+- **Invented:** the division of closed blocks into houses, most heights of houses that are gone, and in which year each house came; trees, fields, and the soot on the sandstone from 1850 on.
+- **Weak points:** the blocks inside the old walls are those of 1938 in all years; shapes before a rebuilding are mostly those of after it (palace before 1889, Albertinum, Japanese Palace); the bridges have the same arches in all years, though the Augustus Bridge of 1731 had 17 and that of 1910 has nine; churches of the 19th century follow a common pattern.
 - **Ground:** Copernicus GLO-30 without the buildings of today, with the river at 104.5 metres.
 
-`src/dresden3d.js` describes the city and `src/saxonModels.js` draws its great buildings. `scripts/city3d.py dresden` makes the ground and `scripts/cityhouses.py` the houses; a city with `timed` clears and frees the ground of its houses as buildings come and go.
+`src/dresden3d.js` describes the city and `src/saxonModels.js` draws its great buildings. `scripts/city3d.py dresden` makes the ground and `scripts/cityhouses.py` the houses, after `scripts/oldmap.py` has read the old map; a city with `timed` clears and frees the ground of its houses as buildings come and go.
 
 More cities of Europe, from their beginnings to today:
 

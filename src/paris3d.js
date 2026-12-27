@@ -31,6 +31,11 @@ export const paris3d={
   refuges:/^Pont Neuf$/,riders:{'Pont Neuf':[1614,2.34083,48.85722,11,105]},
   gates:/^Porte /,squareGates:true,
   houses:()=>({kind:'northern'}),house:parisHouse,
+  known:[
+    ['#2f7d6b','still stands: ground plan surveyed 1810–1836, height measured today','steht noch: Grundriss 1810–1836 aufgenommen, Höhe heute vermessen'],
+    ['#3f74b5','ground plan surveyed 1810–1836; year, height and look derived','Grundriss 1810–1836 aufgenommen; Jahr, Höhe und Aussehen abgeleitet'],
+    ['#b5543c','invented along a known street','an einer bekannten Straße erfunden']
+  ],
   // The western tip of the island beyond the Pont Neuf, with the place around the king.
   clear:[[1607,null,'#c9ba96',[[2.3394,48.8573],[2.3398,48.8578],[2.3414,48.8575],[2.34145,48.8571],[2.3411,48.85665],[2.3402,48.8566]]]],
   // Paved streets and trodden yards take the place of grass where the houses stand close.
