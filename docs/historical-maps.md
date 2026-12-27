@@ -1021,7 +1021,7 @@ Three specials under **Inventions** follow one kind of machine from its beginnin
 - 8 were drawn for MapHistory because no original with a free licence was found: fire arrow, injection pump, Flying Hamburger, Sputnik, Vostok, Ariane 1, common rail and Falcon 9. They are marked **Redrawn**. Main dimensions of the rockets are to scale. The injection pump and common rail show only the principle, and no drawing of the fire arrow of 1232 survives.
 - Some engravings show a later or typical machine of the kind. The line below each says so.
 
-**Engines at work** come first on the wall, at `#history?specials=running`: Watt's steam engine of 1788, Benz's petrol engine of 1886 and Diesel's engine of 1897, cut open and running. Each has a tour, a slowed clock, a wheel to turn by hand, a slider for the load, gauges and the pressure diagram of its cylinder. The cards of their three events lead there with **Engine at work**, and the start page shows all three running (`src/startEngines.js`).
+**Machines at work** come first on the wall, at `#history?specials=running`: Watt's steam engine of 1788, Stephenson's Rocket of 1829, Bessemer's steel converter of 1856, Siemens's dynamo of 1866, Parsons's steam turbine of 1884, Benz's petrol engine of 1886 and Diesel's engine of 1897, cut open and running. Each has a tour, a clock that can be slowed, a slider to turn it by hand, another for its load, gauges and a diagram. The cards of their events lead there with **See it at work**. The start page shows them in one row, and only those in view are loaded and run (`src/startEngines.js`).
 
 **Watt's engine** shows the engine of 1788 in section, running, with its boiler, four valves, condenser, three pumps, parallel motion, sun and planet wheels, flywheel and governor. A tour of ten steps leads through it, a tap names each of 23 parts, and the wheel turns by hand. A slider changes how many of the 43 polishing machines it drives, and the governor answers. The page opens with `#history?specials=watt-engine`.
 
@@ -1039,7 +1039,27 @@ Three specials under **Inventions** follow one kind of machine from its beginnin
 - Bore of 250 and stroke of 400 millimetres, flywheel of 2.5 metres, 172 turns a minute, 14.7 kilowatts and 26.2 per cent efficiency: [Deutsches Museum](https://digital.deutsches-museum.de/en/digital-catalogue/collection-object/3096/), where the engine stands.
 - **Other sizes, the form of the governor and the place of bottle and tank are estimated or assumed.** The pressure of about 33 bar and the heat of about 510 °C after compression are calculated for a ratio of 13, not taken from a source.
 
-Code: `src/engines/page.js` is the page that all three share and `kit.js` their drawing tools. Each engine has a folder with `motion.js`, `drawing.js`, `texts.js` and `index.js`, which describes it to the page. `fourStroke.js` calculates gas, heat and speed of the two engines with four strokes. Its figures are not measurements: it leaves out friction and part of the losses, so the gas does more work than the engine gave at its shaft. To add an engine, make such a folder and add it to `list.js` and to the top of `page.js`.
+**Stephenson's Rocket** (`#history?specials=rocket-engine`) runs on its track with its tender. The slider adds up to 40 tonnes of wagons.
+
+- Cylinders of 8 by 17 inches, sloping at about 35 degrees, wheels of 4 feet 8½ inches, 25 copper tubes of 3 inches, 50 pounds per square inch, copper firebox and loose eccentrics: [Science and Industry Museum](https://blog.scienceandindustrymuseum.org.uk/rocket-engineering-excellence/) and [North Wales Miniature and Experimental Society](https://nwmes.org.uk/rail-stephensons-rocket/).
+- **Other sizes are estimated.** Speed and power are calculated. With 13 tonnes, the load of the trials at Rainhill, the model runs at about 27 kilometres an hour, somewhat faster than the average there of about 20 with its stops and turns.
+
+**Bessemer's converter** (`#history?specials=bessemer-engine`) shows one charge of 28 minutes: filling, blowing, lowering, spiegeleisen, pouring. The slider sets the carbon of the steel.
+
+- Charge of 5 to 6 tonnes, size, lining of ganister, tuyeres, blast of about 25 pounds per square inch, blow of 15 to 20 minutes, stages of the flame and spiegeleisen: [American Cyclopaedia, Steel](https://chestofbooks.com/reference/American-Cyclopaedia-11/Steel.html). The tilting vessel came a few years after the patent of 1856.
+- Runner, ladle and moulds stand closer together than they did. **The curves of carbon, silicon and heat are typical values**, not one measured charge.
+
+**Siemens's dynamo** (`#history?specials=dynamo-engine`) is cut across its shaft, with the commutator drawn larger and a view from the side. Below about 400 turns a minute the model cannot excite itself.
+
+- Double-T armature, two-part commutator, 1,000 turns a minute, 20 volts and 8 amperes: the [dynamo of 1868](https://digital.deutsches-museum.de/en/digital-catalogue/collection-object/3566/) in the Deutsches Museum.
+- **Sizes inside, number of wires, resistances, magnetisation curve and the time of the build-up are assumed.** The glow wire stands for any user of the current. The water cooling is left out.
+
+**Parsons's turbine** (`#history?specials=turbine-engine`) is cut along its shaft, with six rows of blades unrolled and enlarged below.
+
+- 18,000 turns a minute and 1.73 metres long: [Science Museum](https://collection.sciencemuseumgroup.org.uk/objects/co51109). Inlet in the middle, blades cut at about 45 degrees, bearings of loose washers, fan and leather diaphragm: [Grace's Guide](https://www.gracesguide.co.uk/Parsons_Turbines:_Early_Examples).
+- **Steam pressure, number of rows, length of the blades and other sizes are estimated**, and the real machine had more and finer rows. The governor settles faster than it did.
+
+Code: `src/engines/page.js` is the page that all share and `kit.js` their drawing tools. Watt's, Benz's and Diesel's engine each have a folder with `motion.js`, `drawing.js`, `texts.js` and `index.js`, which describes it to the page. The other four are one file each. `fourStroke.js` calculates gas, heat and speed of the two engines with four strokes. Its figures are not measurements: it leaves out friction and part of the losses, so the gas does more work than the engine gave at its shaft. To add a machine, write such a file and add it to `list.js`, with a picture of 720 by 480 pixels in `public/models`.
 
 `data/specials.txt` holds the machines, parts and further events, `data/chronology-specials.txt` 14 events of its own. `python3 scripts/history.py`, then `python3 scripts/specials.py`, build `public/specials`. The address `#history?specials=diesel` opens one of them.
 

@@ -743,7 +743,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       }))
       if(row[2].includes(ART))artworks(section,row)
       const engine=engines.find(({event})=>event===row[0]+row[9])
-      if(engine&&!section.closest('.specialPage'))special(p,engine.id,Cog,'Engine at work','Maschine in Bewegung')
+      if(engine&&!section.closest('.specialPage'))special(p,engine.id,Cog,'See it at work','Maschine in Bewegung')
       if(/[ŧđř]/.test(row[2])&&!section.closest('.specialPage'))original(section,p,row)
       if(row[2].includes('ŏ'))moonFlight(section,p,row)
       if(row[2].includes('ś')){

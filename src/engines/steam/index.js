@@ -5,7 +5,7 @@ import {TAU} from '../kit.js'
 
 /** Watt's engine of 1788, for page.js. */
 export const machine={
-  drawing:engineDrawing,animate,create:createEngine,parts,tour,start:topTurn,speed:.5,slowest:1/16,pulse:speed=>Math.max(.35,speed),
+  drawing:engineDrawing,animate,create:createEngine,parts,tour,cut:'-385 -108 960 640',start:topTurn,speed:.5,slowest:1/16,pulse:speed=>Math.max(.35,speed),
   load:{key:'machines',max:43,label:['Polishing machines driven','Angetriebene Poliermaschinen']},
   key:[[colours.steam,'Fresh steam','Frischer Dampf'],[colours.spent,'Spent steam','Verbrauchter Dampf'],[colours.cold,'Cold water','Kaltes Wasser'],[colours.warm,'Warm water','Warmes Wasser']],
   phrase(s){

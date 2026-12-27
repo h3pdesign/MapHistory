@@ -31,7 +31,7 @@ function ground([soil,grass]=['#6d5b40','#5d6a38']){
  * Lets the guns of a model fire: muzzles and parts come from landKit of src/land/kit.js or from src/planeModel.js. The barrel runs back, or a gun
  * without cylinders rolls back on its wheels, and rockets fly off. Gives back {fire(),step(seconds since the last picture),busy(),dispose()}.
  */
-function battery(scene,{group,muzzles,parts=[],footed},size,year){
+function battery(scene,{group,muzzles,parts=[],footed},size,year,{speed,mg,burst}={}){
   const light=seaLight({wind:250,swell:250,sky:[[0,36,142,.1,.2,0]]}),u=light.uniforms,smoke=firing(scene,light,{limit:size*.42}),flash=new T.PointLight('#ffb25e',0,0,1.6),black=year<1888
   light.at(0);u.uHaze.value=0;u.uWind.value.set(-size*.012,size*.004);scene.add(flash)
   const grow=group.scale.x,tilt=group.rotation.z,rolling=parts.some(p=>p.kind==='wheel')&&!parts.some(p=>p.kind==='slide'),roll=size*.05/grow
@@ -46,14 +46,14 @@ function battery(scene,{group,muzzles,parts=[],footed},size,year){
     group.updateMatrixWorld(true)
     for(const m of order){
       const at=new T.Vector3(...m.at).applyMatrix4(group.matrixWorld).toArray(),way=new T.Vector3(...m.way).transformDirection(group.matrixWorld).toArray(),cal=m.cal*grow
-      const rounds=m.kind==='mg'?9:m.kind==='burst'?m.cal<.02?16:8:1,pause=m.kind==='mg'?.085:m.cal<.02?.07:m.cal<.03?.09:.17
+      const rounds=m.kind==='mg'?9:m.kind==='burst'?m.cal<.02?16:8:1,pause=m.kind==='mg'?mg?60/mg:.085:m.kind==='burst'&&burst?60/burst:m.cal<.02?.07:m.cal<.03?.09:.17
       // Barrels of one kind fire together when they fire fast. Others take turns.
       const from=m.kind==='burst'||m.kind==='mg'?t+(list.length%4)*.03:t
       for(let i=0;i<rounds;i++){
         const when=from+i*pause+(i?Math.random()*.012:0);list.push({part:m.part,when,cal:m.cal,rocket:m.kind==='rocket'})
         if(m.kind==='rocket')smoke.rocket({at,way,cal},when,flies)
         else smoke.shot({at,way,cal,black:black&&m.kind!=='burst',small:rounds>1},when)
-        if(heard++<48)gunSound.play({cal:m.cal,black,delay:when-now,rocket:m.kind==='rocket',loud:rounds>1?m.kind==='mg'?.28:.5:rockets?.6:1})
+        if(heard++<48)gunSound.play({cal:m.cal,black,delay:when-now,rocket:m.kind==='rocket',speed:m.kind==='gun'?speed:0,loud:rounds>1?m.kind==='mg'?.28:.5:rockets?.6:1})
       }
       if(m.kind==='rocket')t+=Math.max(.14,Math.min(.7,5/rockets))
       else if(m.kind==='gun')t+=guns>4?.13:.75
@@ -89,9 +89,9 @@ function battery(scene,{group,muzzles,parts=[],footed},size,year){
 /**
  * Shows a model on a stand that can be turned. plane comes from buildPlane of src/planeModel.js, or is another {group,props,length,span,belly,box,dispose}
  * with its nose towards +x. A model with footed stands on the base with a floor of earth, others are held by a rod. still draws single pictures, for scripts/plane-pictures.mjs.
- * year tells which powder its guns burn. Gives back {canvas,view(angle,height,zoom),above(),armed,fire(),dispose}.
+ * year tells which powder its guns burn, arms how fast they fire (motorOf of src/motors.js). Gives back {canvas,view(angle,height,zoom),above(),armed,fire(),dispose}.
  */
-export function planeStage(host,plane,{title='',sub='',label='',still=false,year=1940}={}){
+export function planeStage(host,plane,{title='',sub='',label='',still=false,year=1940,arms}={}){
   const calm=still||matchMedia('(prefers-reduced-motion:reduce)').matches
   const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:still}),canvas=renderer.domElement
   renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap
@@ -114,8 +114,8 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
   Object.assign(sun.shadow.camera,{left:-size*.72,right:size*.72,top:size*.72,bottom:-size*.72,near:1,far:size*3});scene.add(sun,new T.HemisphereLight('#dbe9f4','#6b5d49',.55))
   const camera=new T.PerspectiveCamera(26,1.5,size*.02,size*20),controls=new OrbitControls(camera,canvas),centre=footed?new T.Vector3(mid.x,(floor-high+plane.box.max.y)/2,mid.z):new T.Vector3(0,(floor-high+plane.box.max.y)*.36,0)
   Object.assign(controls,{enablePan:false,enableDamping:!calm,maxPolarAngle:2,minPolarAngle:.05,autoRotate:!calm,autoRotateSpeed:-.55,minDistance:size*.35,maxDistance:size*4});controls.target.copy(centre)
-  const guns=!still&&plane.muzzles?.length?battery(scene,plane,size,year):null
-  let w=0,h=0,frame=0,last=0,shown=true,placed=null
+  const guns=!still&&plane.muzzles?.length?battery(scene,plane,size,year,arms):null
+  let w=0,h=0,frame=0,last=0,shown=true,placed=null,spin=0,driven=false
   function view(angle,height,zoom=1){
     placed=[angle,height,zoom]
     const a=angle*rad,e=height*rad,dir=new T.Vector3(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e)),right=new T.Vector3(Math.cos(a),0,-Math.sin(a)),up=new T.Vector3().crossVectors(dir,right),v=Math.tan(camera.fov/2*rad)*.95,k=v*camera.aspect
@@ -135,7 +135,8 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
     frame=requestAnimationFrame(loop)
     const past=Math.min(.05,(now-last)/1000);last=now
     if(!shown||document.hidden)return
-    if(!calm)for(const wheel of plane.props)wheel.rotation.x+=past*1.4
+    spin+=((driven?1:0)-spin)*Math.min(1,past*.9)
+    if(!calm)for(const wheel of plane.props)wheel.rotation.x+=past*(1.4+22*spin)
     if(guns&&(!calm||guns.busy()))guns.step(past)
     controls.update();draw()
   }
@@ -150,6 +151,8 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
   resize();view(38,16,.94);if(!still)frame=requestAnimationFrame(loop)
   return {
     canvas,view,armed:!!guns,
+    /** Lets the propellers run fast while the engine is heard. */
+    drive(on){driven=on},
     /** Fires all guns once. Gives back the seconds until they can fire again. */
     fire(){gunSound.ready();return guns.fire()},
     // From above without the stand, the nose upwards, for the aircraft on the map. The picture is as wide as the wings are.
