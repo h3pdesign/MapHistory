@@ -1,9 +1,14 @@
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {earlyPlaneForms} from './earlyPlaneForms.js'
+import {buildPlane} from './planeModel.js'
+import {liners} from './planes/index.js'
+import {earlyPlaneDetails} from './earlyPlaneDetails.js'
+import {airscrew,person,pit,star,stay,wheel} from './earlyPlaneParts.js'
 
 // Aircraft from the first gliders to the airliners of 1939 as models: cloth and corrugated metal, struts, wires, floats and wheels.
 // src/earlyPlaneForms.js holds the measures of each in metres. x counts from the nose to the tail, y up, z to starboard.
+// Engines, wheels, cockpits and people are in src/earlyPlaneParts.js, what only one aircraft has in src/earlyPlaneDetails.js.
 // The fighters and bombers of the Second World War come from src/planeModel.js.
 const lerp=(a,b,k)=>a+(b-a)*k
 const along=(rows,k)=>{
@@ -12,16 +17,34 @@ const along=(rows,k)=>{
 }
 // How a skin looks: `cloth` shows its ribs, `ridged` the corrugated metal of Junkers and Ford, `metal` its sheets.
 function sheet(kind){
-  const c=Object.assign(document.createElement('canvas'),{width:128,height:128}),x=c.getContext('2d')
+  const c=Object.assign(document.createElement('canvas'),{width:256,height:256}),x=c.getContext('2d')
+  x.scale(2,2)
   x.fillStyle='#fff';x.fillRect(0,0,128,128)
-  if(kind==='cloth')for(const at of [0,43,86]){const g=x.createLinearGradient(at-5,0,at+5,0);g.addColorStop(0,'rgba(70,45,10,0)');g.addColorStop(.5,'rgba(70,45,10,.26)');g.addColorStop(1,'rgba(70,45,10,0)');x.fillStyle=g;x.fillRect(at-5,0,10,128)}
-  if(kind==='metal'){x.strokeStyle='rgba(20,28,34,.3)';x.lineWidth=1.4;x.strokeRect(0,0,128,128)}
+  // Cloth: a taped rib every third of a metre, the hollow between two ribs, and the threads
+  if(kind==='cloth'||kind==='linen'){
+    if(kind==='cloth')for(const at of [21,64,107]){
+      const g=x.createLinearGradient(at-21,0,at+21,0);for(const [k,a] of [[0,.3],[.25,.1],[.5,0],[.75,.14],[1,.36]])g.addColorStop(k,`rgba(62,42,14,${a})`);x.fillStyle=g;x.fillRect(at-21,0,43,128)
+      x.fillStyle='rgba(255,252,240,.5)';x.fillRect(at-3,0,6,128);x.fillStyle='rgba(60,38,10,.34)';x.fillRect(at-4,0,1.2,128);x.fillRect(at+3,0,1.2,128);for(let i=0;i<128;i+=8)x.fillRect(at-.6,i,1.2,4)
+    }
+    x.fillStyle='rgba(70,50,20,.045)';for(let i=0;i<128;i+=2){x.fillRect(i,0,1,128);x.fillRect(0,i,128,1)}
+  }
+  if(kind==='metal'){x.strokeStyle='rgba(20,28,34,.34)';x.lineWidth=1.4;x.strokeRect(0,0,128,128);x.fillStyle='rgba(20,28,34,.3)';for(let i=4;i<128;i+=5)for(const e of [4,123]){x.fillRect(i,e,1.1,1.1);x.fillRect(e,i,1.1,1.1)}}
+  // Sheet metal polished in rows of small discs
+  if(kind==='turned')for(let i=0;i<18;i++)for(let j=0;j<18;j++){const a=i*8-4,b=j*8-4,g=x.createConicGradient(0,a,b);for(let q=0;q<=4;q++)g.addColorStop(q/4,q%2?'#fff':'#77797c');x.fillStyle=g;x.beginPath();x.arc(a,b,5.6,0,7);x.fill()}
   if(kind==='ridged')for(let i=0;i<8;i++){const g=x.createLinearGradient(i*16,0,i*16+16,0);g.addColorStop(0,'#3a3a3a');g.addColorStop(.5,'#fff');g.addColorStop(1,'#3a3a3a');x.fillStyle=g;x.fillRect(i*16,0,16,128)}
   const map=new T.CanvasTexture(c);map.wrapS=map.wrapT=T.RepeatWrapping;map.anisotropy=8
   return map
 }
+/** The front of a radiator, as a fine net. */
+function honeycomb(){
+  const c=Object.assign(document.createElement('canvas'),{width:32,height:32}),x=c.getContext('2d')
+  x.fillStyle='#1c1a17';x.fillRect(0,0,32,32);x.strokeStyle='#fff';x.lineWidth=5;x.strokeRect(0,0,32,32)
+  const map=new T.CanvasTexture(c);map.wrapS=map.wrapT=T.RepeatWrapping;map.repeat.set(16,22);map.anisotropy=8
+  return map
+}
 /** Builds the model with its nose towards +x. Gives back {group,props,length,span,belly,box,dispose} for src/planeStage.js. */
-export function buildEarlyPlane(id){
+export function buildEarlyPlane(id,{sharp=1}={}){
+  if(Object.hasOwn(liners,id))return buildPlane(liners[id],{sharp})
   const form=earlyPlaneForms[id],{L,span}=form,middle=form.middle??L*.44,group=new T.Group(),props=[],trash=[],heaps=new Map(),maps={}
   const own=thing=>{trash.push(thing);return thing},at=([x,y,z])=>new T.Vector3(middle-x,y,z)
   const plain=(color,more={})=>own(new T.MeshStandardMaterial({color,roughness:.6,metalness:.05,side:T.DoubleSide,...more}))
@@ -29,20 +52,25 @@ export function buildEarlyPlane(id){
   for(const [key,[colour,kind='paint']] of Object.entries(form.skins)){
     const map=kind==='paint'||kind==='wood'?null:maps[kind]??=own(sheet(kind))
     skins[key]=plain(colour,{
-      cloth:{map,roughness:.82},wood:{roughness:.5},paint:{roughness:.42},metal:{map,metalness:.75,roughness:.34},
-      ridged:{bumpMap:map,bumpScale:2.2,map,metalness:.6,roughness:.42}
+      cloth:{map,roughness:.82},linen:{map,roughness:.85},wood:{roughness:.5},paint:{roughness:.42},metal:{map,metalness:.75,roughness:.34},
+      turned:{map,metalness:.85,roughness:.3},ridged:{bumpMap:map,bumpScale:2.2,map,metalness:.6,roughness:.42}
     }[kind])
   }
   const basic={
     wood:plain('#8a6238'),steel:plain('#8d9499',{metalness:.7,roughness:.35}),wire:plain('#565b5e',{metalness:.5}),dark:plain('#17191a'),rubber:plain('#26272a',{roughness:.9}),
     engine:plain('#3c4042',{metalness:.6,roughness:.42}),brass:plain('#c9a24a',{metalness:.9,roughness:.28}),glass:plain('#1b2c33',{roughness:.08,metalness:.35}),
-    cloth:plain('#3b3d46',{roughness:.9}),skin:plain('#c99a78',{roughness:.8}),prop:plain('#6e4524',{roughness:.35}),blade:plain('#b9bec1',{metalness:.8,roughness:.3})
+    skin:plain('#c99a78',{roughness:.8}),alloy:plain('#a3a9ab',{metalness:.55,roughness:.42}),copper:plain('#a06a45',{metalness:.75,roughness:.34}),rust:plain('#5a4538',{metalness:.35,roughness:.6}),comb:plain('#6e6250',{metalness:.5,roughness:.55,map:own(honeycomb())}),green:plain('#1f8a52',{roughness:.25}),
+    leather:plain('#4c2f1b',{roughness:.62}),coat:plain('#5d4327',{roughness:.7}),suit:plain('#3a3a40',{roughness:.92}),trousers:plain('#54514a',{roughness:.92}),scarf:plain('#d8d2c0',{roughness:.9}),hair:plain('#33231a',{roughness:.9}),wicker:plain('#a88149',{roughness:.8}),
+    white:plain('#dcdad0',{roughness:.5}),canvas:plain('#8f8468',{roughness:.95}),red:plain('#9c2a22',{roughness:.45}),inside:plain('#6b5a3e',{roughness:.9}),floor:plain('#5a4128',{roughness:.75}),pane:plain('#c4d6da',{roughness:.06,metalness:.1,transparent:true,opacity:.34,depthWrite:false})
   }
   const stuff=name=>typeof name==='object'?name:skins[name]||basic[name]
   const add=(geometry,name)=>{
     const material=stuff(name)
     if(!material)throw Error(id+': no skin '+name)
     if(!heaps.has(material))heaps.set(material,[])
+    const {uv,position:{count}}=geometry.attributes
+    if(!uv)geometry.setAttribute('uv',new T.Float32BufferAttribute(new Float32Array(count*2),2))
+    if(!geometry.index)geometry.setIndex(Array.from({length:count},(_,i)=>i))
     heaps.get(material).push(geometry)
   }
   const mirrored=(z,run)=>{for(const s of z?[1,-1]:[1])run(s)}
@@ -77,18 +105,22 @@ export function buildEarlyPlane(id){
     })
     return rows
   }
-  function body({s,z=0,square=2,skin,smooth=4,parts=[],shift=0}){
-    const rows=smoothed(s,smooth),around=36
+  // holes: [x, z, length, breadth] of openings on top.
+  function body({s,z=0,square=2,skin,smooth=4,parts=[],shift=0,around=36,holes=[]}){
+    let rows=smoothed(s,smooth)
+    if(holes.length){const cuts=holes.flatMap(([x,,long])=>Array.from({length:17},(_,i)=>x+long*(i/16-.5)*1.1)).filter(x=>x>rows[0][0]&&x<rows.at(-1)[0]&&!rows.some(r=>Math.abs(r[0]-x)<.004)),old=rows;rows=[...old,...cuts.map(x=>along(old,x))].sort((a,b)=>a[0]-b[0]);around=72}
+    // The seams run along the body, so that they come together at its ends.
+    const turns=Math.max(1,Math.round(Math.max(...rows.map(r=>r[1]+r[2]))*3.6))
     mirrored(z,side=>{
       const points=[],uv=[],index=[],n=around+1
-      for(const row of rows)for(let i=0;i<=around;i++){points.push(edge(row,i/around,square,side*z+shift));uv.push([i/around*(row[1]+row[2])*3.6,row[0]])}
+      for(const row of rows)for(let i=0;i<=around;i++){points.push(edge(row,i/around,square,side*z+shift));uv.push([i/around*turns,row[0]])}
       for(let r=0;r<rows.length-1;r++)for(let i=0;i<around;i++){const a=r*n+i;index.push(a,a+1,a+n+1,a,a+n+1,a+n)}
       for(const r of [0,rows.length-1]){
         const [x,,,y]=rows[r],m=points.push([x,y,side*z+shift])-1;uv.push([0,x])
         for(let i=0;i<around;i++){const a=r*n+i;index.push(...r?[a,a+1,m]:[a+1,a,m])}
       }
       const g=solid(points,index,uv)
-      if(!parts.length)return add(g,skin)
+      if(!parts.length&&!holes.length)return add(g,skin)
       const flat=g.toNonIndexed(),{position,uv:maps,normal}=flat.attributes
       let faces=[]
       for(let i=0;i<position.count;i+=3)faces.push([0,1,2].map(k=>[position,maps,normal].flatMap(a=>[...a.array.slice((i+k)*a.itemSize,(i+k+1)*a.itemSize)])))
@@ -98,17 +130,19 @@ export function buildEarlyPlane(id){
         for(const [key,from,size] of [['position',0,3],['uv',3,2],['normal',5,3]])p.setAttribute(key,new T.Float32BufferAttribute(all.flatMap(v=>v.slice(from,from+size)),size))
         p.setIndex(all.map((_,i)=>i));add(p,name)
       }
-      for(const [name,inside] of parts){
+      const open=holes.map(([x,across,long,wide])=>[null,(X,Y,Z)=>Y<along(rows,X)[3]?-1:1-((X-x)/long*2)**2-((Z-across)/wide*2)**2])
+      for(const [name,inside] of [...open,...parts]){
         const kept=[],taken=[]
         for(const face of faces){
-          const far=face.map(v=>inside(middle-v[0],v[1]))
+          const far=face.map(v=>inside(middle-v[0],v[1],v[2]))
           for(const [side,list] of [[1,taken],[-1,kept]]){
             const cut=[]
             face.forEach((v,i)=>{const w=face[(i+1)%3],a=far[i]*side,b=far[(i+1)%3]*side;if(a>=0)cut.push(v);if(a>0!==b>0&&a!==b)cut.push(v.map((n,j)=>lerp(n,w[j],a/(a-b))))})
             for(let i=1;i<cut.length-1;i++)list.push([cut[0],cut[i],cut[i+1]])
           }
         }
-        paint(taken,name);faces=kept
+        if(name)paint(taken,name)
+        faces=kept
       }
       paint(faces,skin);flat.dispose()
       g.dispose()
@@ -116,14 +150,17 @@ export function buildEarlyPlane(id){
   }
   // Wings and tails: rows of [out, front edge, depth, height]. upright: rows of [height, front edge, depth] for fins.
   const profile=[[0,0],[.012,.32],[.05,.6],[.13,.86],[.3,1],[.5,.86],[.75,.45],[1,.02]],outline=[...profile,...profile.slice(1,-1).reverse().map(([x,y])=>[x,-y*.72])]
-  function blade({r,thick=.05,camber=.045,round=.4,skin},{upright,z=0,side=1}={}){
+  // scallop: how far the thread at the rear edge sags in between two ribs, and their distance.
+  function blade({r,thick=.05,camber=.045,round=.4,skin,scallop},{upright,z=0,side=1}={}){
     const first=r[0][0],last=r.at(-1)[0],cuts=[],points=[],uv=[],index=[],n=outline.length
-    for(let i=0;i<=24;i++)cuts.push(lerp(first,last-round,i/24))
+    for(let i=0;i<=24;i++)if(!scallop||i%24===0)cuts.push(lerp(first,last-round,i/24))
     for(let i=1;i<=8;i++)cuts.push(last-round+round*Math.sin(i/8*Math.PI/2))
     for(const row of r.slice(1,-1))if(row[0]<last-round)cuts.push(row[0])
+    if(scallop)for(let k=(Math.floor(first/scallop[1]*5)+1)*scallop[1]/5;k<last-round;k+=scallop[1]/5)cuts.push(k)
     cuts.sort((a,b)=>a-b)
+    for(let i=cuts.length-2;i>0;i--)if(cuts[i+1]-cuts[i]<.012)cuts.splice(i,1)
     for(const k of cuts){
-      const row=along(r,k),over=round&&k>last-round?(k-last+round)/round:0,kept=Math.sqrt(Math.max(.003,1-over*over)),deep=row[2]*kept,front=row[1]+row[2]*(1-kept)*.42,half=(row[4]??thick)*row[2]/2*kept
+      const row=along(r,k),over=round&&k>last-round?(k-last+round)/round:0,kept=Math.sqrt(Math.max(.003,1-over*over)),deep=row[2]*kept-(scallop&&!over?scallop[0]*Math.abs(Math.cos(k/scallop[1]*Math.PI)):0),front=row[1]+row[2]*(1-kept)*.42,half=(row[4]??thick)*row[2]/2*kept
       for(const [u,v] of outline){
         points.push(upright?[front+deep*u,k,z+v*half]:[front+deep*u,row[3]+v*half+camber*4*u*(1-u)*deep,side*k])
         uv.push([k,front+deep*u])
@@ -134,73 +171,30 @@ export function buildEarlyPlane(id){
     add(solid(points,index,uv),skin)
   }
   const bar=(a,b,r,name,sides=6,flat=1)=>{
-    const from=at(a),to=at(b),way=to.clone().sub(from),g=new T.CylinderGeometry(r,r,way.length(),sides)
+    const from=at(a),to=at(b),way=to.clone().sub(from),g=new T.CylinderGeometry(r,r,way.length(),sides,1,r<.01)
     if(flat!==1)g.scale(flat,1,1)
     g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),way.normalize())).translate(...from.add(to).multiplyScalar(.5).toArray())
     add(g,name)
   }
-  const ball=(p,r,name,scale=[1,1,1])=>add(new T.SphereGeometry(r,18,12).scale(...scale).translate(...at(p).toArray()),name)
-  function propeller({x,y,z,r,blades=2,name='prop',hub=.13}){
-    const wheel=new T.Group(),piece=(g,m)=>{const mesh=new T.Mesh(own(g),stuff(m));mesh.castShadow=true;wheel.add(mesh)}
-    piece(new T.CylinderGeometry(hub,hub*1.1,hub*2.2,14).rotateZ(Math.PI/2),name==='prop'?'brass':'steel')
-    for(let i=0;i<blades;i++){
-      const points=[],index=[],cuts=10
-      for(let k=0;k<=cuts;k++){
-        const u=lerp(.03,1,k/cuts),half=r*.075*Math.min(1,.4+u*2.2)*Math.sqrt(Math.max(.03,1-Math.max(0,(u-.82)/.18)**2)),twist=1-u*.7,cx=Math.sin(twist)*half,cz=Math.cos(twist)*half
-        points.push([cx,u*r,cz],[-cx,u*r,-cz],[cx*.1+.02*(1.2-u),u*r,cz*.1])
-        if(k)for(const [a,b] of [[0,1],[1,2],[2,0]]){const p=(k-1)*3;index.push(p+a,p+b,p+3+b,p+a,p+3+b,p+3+a)}
-      }
-      const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(points.flat(),3));g.setIndex(index);g.computeVertexNormals();g.rotateX(i/blades*2*Math.PI+.45);piece(g,name)
-    }
-    wheel.position.copy(at([x,y,z]));group.add(wheel);props.push(wheel)
-  }
+  const ball=(p,r,name,scale=[1,1,1],fine=18)=>add(new T.SphereGeometry(r,fine,Math.ceil(fine*.66)).scale(...scale).translate(...at(p).toArray()),name)
+  const propeller=({name='prop',hub,...rest})=>airscrew(kit,{...rest,wood:name==='prop',hub:Math.min(.13,hub??.1)})
   // kind R: cylinders in a star, open, in a ring or under a hood (`cowl`). I: in line under a hood. V: an open block with its cylinders.
   // l is the length of the housing behind it, 0 for none. push turns the engine round, so that it pushes from behind.
-  function engine({x,y=0,z=0,kind='R',r=.6,l=2,prop,blades,name,push,cowl,skin,high=1,ring}){
+  function engine({x,y=0,z=0,kind='R',r=.6,l=2,prop,blades,name,push,cowl,skin,high=1,ring,fine,collect,n=9,fan}){
     const d=push?-1:1
     mirrored(z,s=>{
       const Z=s*z,rows=list=>push?list.map(([a,...rest])=>[x-a,...rest]).reverse():list.map(([a,...rest])=>[x+a,...rest])
       if(kind==='R'){
-        for(let i=0;i<9;i++){
-          const q=i/9*2*Math.PI,c=Math.cos(q),v=Math.sin(q),X=x+d*.28
-          bar([X,y+v*r*.3,Z+c*r*.3],[X,y+v*r*.95,Z+c*r*.95],r*.12,'engine',10)
-          for(const k of [.55,.68,.81])bar([X,y+v*r*k,Z+c*r*k],[X,y+v*r*(k+.04),Z+c*r*(k+.04)],r*.155,'steel',10)
-        }
-        body({s:rows([[0,r*.12,r*.12,y],[.12,r*.34,r*.34,y],[.45,r*.36,r*.36,y]]),skin:'engine',shift:Z})
+        if(s>0||!z)star(kit,{x,y,z,r,d,fine:fine??!cowl,fins:(fine??!cowl)?8:4,ring:cowl?null:collect,n,out:!cowl,fan})
         if(cowl||ring){const long=cowl?Math.max(.8,r*1.15):.42;add(new T.LatheGeometry([[r*.9,-.02],[r*1.02,-.05],[r*1.1,.05],[r*1.12,long*.5],[r*1.06,long],[r*1.03,long],[r*1.03,.05],[r*.9,-.02]].map(p=>new T.Vector2(...p)),32).rotateZ(push?-Math.PI/2:Math.PI/2).translate(...at([x,y,Z]).toArray()),skin)}
-        if(l)body({s:rows([[.42,r*.55,r*.55,y],[.75,r*.82,r*.82*high,y],[l*.6,r*.7,r*.75*high,y],[l,r*.12,r*.16,y]]),skin,square:2,shift:Z})
+        if(l)body({s:rows([[.5,r*.55,r*.55,y],[.75,r*.82,r*.82*high,y],[l*.6,r*.7,r*.75*high,y],[l,r*.12,r*.16,y]]),skin,square:2,shift:Z})
       }
       if(kind==='I'){
         body({s:rows([[0,r*.42,r*.5,y],[.15,r*.62,r*.8*high,y],[l*.35,r*.72,r*high,y],[l*.7,r*.6,r*.8*high,y],[l,r*.1,r*.2,y]]),skin,square:3.4,shift:Z})
         for(const out of [1,-1])for(let i=0;i<6;i++)bar([x+d*(.45+i*.2),y+r*.45*high,Z+out*r*.6],[x+d*(.55+i*.2),y+r*.5*high,Z+out*(r*.7+.1)],.035,'engine')
       }
-      if(kind==='V'){
-        add(new T.BoxGeometry(l,r*.7,r*.55).translate(...at([x+d*(l/2+.1),y-r*.1,Z]).toArray()),'engine')
-        for(let i=0;i<4;i++)for(const out of high===1?[0]:[1,-1])bar([x+d*(.25+(i+.5)*(l-.2)/4),y+r*.2,Z+out*r*.12],[x+d*(.25+(i+.5)*(l-.2)/4),y+r*.85,Z+out*r*.55],r*.16,'steel',10)
-      }
       if(prop)propeller({x:x-d*.12,y,z:Z,r:prop,blades,name,hub:Math.max(.06,r*.2)})
     })
-  }
-  function wheel([x,y,z,r,wide=.12,disc]){
-    mirrored(z,s=>{
-      add(new T.TorusGeometry(r-wide/2,wide/2,10,30).translate(...at([x,y,s*z]).toArray()),'rubber')
-      if(disc)add(new T.CylinderGeometry(r-wide*.7,r-wide*.7,wide*.5,24).rotateX(Math.PI/2).translate(...at([x,y,s*z]).toArray()),disc)
-      else for(let i=0;i<8;i++){const q=i/8*Math.PI;bar([x-Math.cos(q)*(r-wide),y-Math.sin(q)*(r-wide),s*z],[x+Math.cos(q)*(r-wide),y+Math.sin(q)*(r-wide),s*z],.008,'steel',4)}
-      bar([x,y,s*z-.08],[x,y,s*z+.08],.035,'steel')
-    })
-  }
-  // People for scale, 1.75 m tall: hanging in the wing, lying, sitting or standing. x and y are those of the hips.
-  function person([x,y,z=0,pose='sit']){
-    const p=(a,b,c=0)=>[x+a,y+b,z+c],limb=(a,b,r,name='cloth')=>{bar(a,b,r,name,8);ball(b,r,name)}
-    if(pose==='lie'){limb(p(0,.12),p(-.55,.16),.16);ball(p(-.82,.3),.12,'skin');for(const s of [.12,-.12]){limb(p(0,.1,s),p(.85,.08,s),.075);limb(p(-.5,.16,s*1.5),p(-.85,.08,s*2.4),.05)}return}
-    const lean=pose==='hang'?.12:0
-    limb(p(0,.05),p(-lean,.5),.17);ball(p(-lean-.03,.83),.125,'skin',[1,1.2,1]);ball(p(-lean-.02,.9),.13,'dark',[1.05,.75,1.05])
-    for(const s of [.13,-.13]){
-      if(pose==='sit'){limb(p(0,.02,s),p(-.45,.05,s),.085);limb(p(-.45,.05,s),p(-.6,-.4,s),.065)}
-      else{limb(p(0,0,s),p(pose==='hang'?-.12:0,-.45,s),.085);limb(p(pose==='hang'?-.12:0,-.45,s),p(pose==='hang'?.15:0,-.88,s),.065)}
-      if(pose==='hang'){limb(p(-lean,.5,s*1.7),p(-.1,.32,s*3.4),.05);limb(p(-.1,.32,s*3.4),p(-.42,.38,s*2.6),.045)}
-      else{limb(p(0,.48,s*1.6),p(-.15,.2,s*2),.055);limb(p(-.15,.2,s*2),p(-.45,.28,s*1.3),.045)}
-    }
   }
   // What lies on the side of a body follows its curve: half width at x and y of body number `of`.
   const shells=(form.bodies||[]).map(b=>smoothed(b.s,b.smooth??4))
@@ -212,6 +206,10 @@ export function buildEarlyPlane(id){
       g.setIndex(side>0?index.toReversed():index);g.computeVertexNormals();add(g,name)
     }
   }
+  // Height of the top of body number `of` at x and z, and points on a wing: z outwards, u as a share of the depth.
+  const crown=(of,X,Z)=>{const {square=2}=form.bodies[of],[,W,H,mid]=along(shells[of],X);return mid+H*(1-Math.min(.999,Math.abs(Z)/W)**square)**(1/square)}
+  const floorOf=(of,X)=>{const [,,H,mid]=along(shells[of],X);return mid-H}
+  const onWing=(number,z,u,over=true,off=0,s=1)=>{const {r,thick=.05,camber=.045}=form.wings[number],row=along(r,z),i=Math.max(1,profile.findIndex(p=>p[0]>=u)),[a,b]=[profile[i-1],profile[i]],v=lerp(a[1],b[1],(u-a[0])/(b[0]-a[0]))*(row[4]??thick)*row[2]/2;return [row[1]+row[2]*u,row[3]+camber*4*u*(1-u)*row[2]+(over?v+off:-v*.72-off),s*z]}
   const field=(many,high,place)=>{
     const points=[],index=[]
     for(let i=0;i<=many;i++)for(let j=0;j<=high;j++){points.push(place(i/many,j/high));if(i&&j){const a=(i-1)*(high+1)+j-1,b=a+high+1;index.push(a,b,b+1,a,b+1,a+1)}}
@@ -226,8 +224,9 @@ export function buildEarlyPlane(id){
   }
   // A painted line along the body from x to `to`: {x, to, y, h, skin}.
   const line=({of=0,x,to,y,h,skin})=>patch(of,...field(60,2,(u,v)=>[lerp(x,to,u),(typeof y==='function'?y(lerp(x,to,u)):y)+(v-.5)*h]),.01,skin)
+  // side: only that wing, 1 for starboard. under: below it.
   // Letters on the side of the body, or with `wing` on the wing from above and below, read from behind the aircraft.
-  function letters({text,x,y=0,h,z=0,of=0,wing,colour='#17191a',fin}){
+  function letters({text,x,y=0,h,z=0,of=0,wing,colour='#17191a',fin,side,under}){
     const c=document.createElement('canvas'),d=c.getContext('2d'),font='700 160px "Arial Narrow",Arial,sans-serif'
     d.font=font;c.width=Math.ceil(d.measureText(text).width)+16;c.height=176;d.font=font;d.fillStyle=colour;d.textBaseline='middle';d.textAlign='center';d.fillText(text,c.width/2,92)
     const map=own(new T.CanvasTexture(c));map.colorSpace=T.SRGBColorSpace;map.anisotropy=8
@@ -235,7 +234,7 @@ export function buildEarlyPlane(id){
     const put=(g,p)=>{const mesh=new T.Mesh(own(g),material);mesh.position.copy(at(p));group.add(mesh)}
     if(wing!==undefined){
       const {r,thick=.05,camber=.045}=form.wings[wing],row=along(r,z),mid=row[1]+row[2]*.5
-      mirrored(z,s=>put(new T.PlaneGeometry(long,h).rotateX(-Math.PI/2).rotateY(-Math.PI/2),[mid,row[3]+(row[4]??thick)*row[2]/2+camber*row[2]+.03,s*z]))
+      for(const s of side?[side]:[1,-1])put(new T.PlaneGeometry(long,h).rotateX(under?Math.PI/2:-Math.PI/2).rotateY(under?Math.PI/2:-Math.PI/2),[mid,under?row[3]-(row[4]??thick)*row[2]*.36-.02:row[3]+(row[4]??thick)*row[2]/2+camber*row[2]+.03,s*z])
       return
     }
     for(const side of [1,-1]){
@@ -252,9 +251,9 @@ export function buildEarlyPlane(id){
       for(const k of [front,rear]){
         bar(turn(point(a,z,k),s),turn(point(b,z,k),s),r,name,8,1.7)
         const next=bays[i+1]
-        if(wires&&next!==undefined){bar(turn(point(a,z,k),s),turn(point(b,next,k),s),.007,'wire',4);bar(turn(point(b,z,k),s),turn(point(a,next,k),s),.007,'wire',4)}
+        if(wires&&next!==undefined){stay(kit,turn(point(a,z,k),s),turn(point(b,next,k),s));stay(kit,turn(point(b,z,k),s),turn(point(a,next,k),s))}
       }
-      if(wires)bar(turn(point(a,z,front),s),turn(point(b,z,rear),s),.007,'wire',4)
+      if(wires){stay(kit,turn(point(a,z,front),s),turn(point(b,z,rear),s));stay(kit,turn(point(b,z,front),s),turn(point(a,z,rear),s))}
     }))
   }
   // An open frame of four bars with frames between them, from [x, half width, half height, height] to another.
@@ -263,7 +262,9 @@ export function buildEarlyPlane(id){
     for(let i=0;i<4;i++)bar(corner(0,i),corner(1,i),r,name)
     for(let k=1;k<=n;k++)for(let i=0;i<4;i++){bar(corner(k/n,i),corner(k/n,(i+1)%4),r*.8,name);bar(corner((k-1)/n,i),corner(k/n,(i+1)%4),.006,'wire',4)}
   }
-  for(const b of form.bodies||[])body(b)
+  const kit={form,middle,at,add,own,plain,solid,body,blade,bar,ball,patch,field,flank,crown,floorOf,onWing,truss,windows,letters,group,props}
+  const pits=(form.cockpits||[]).map(c=>Array.isArray(c)?{x:c[0],z:c[2],long:c[3],wide:c[4],screen:c[5]??.22}:c)
+  ;(form.bodies||[]).forEach((b,i)=>body({...b,holes:pits.filter(p=>(p.of||0)===i).map(p=>[p.x,p.z||0,p.long,p.wide])}))
   for(const w of form.wings||[])for(const side of [1,-1])blade(w,{side})
   for(const f of form.fins||[])mirrored(f.z,s=>blade({camber:0,thick:.07,...f,r:f.s},{upright:true,z:s*(f.z||0)}))
   for(const e of form.engines||[])engine(e)
@@ -273,18 +274,14 @@ export function buildEarlyPlane(id){
   for(const c of form.trusses||[])truss(c)
   // Struts and wires: [x, y, z, x, y, z, radius, material], on both sides unless both ends lie in the middle.
   for(const [a,b,c,d,e,f,r=.03,name='steel'] of form.struts||[])mirrored(c||f,s=>bar([a,b,s*c],[d,e,s*f],r,name,8,r>.02?1.6:1))
-  for(const [a,b,c,d,e,f] of form.wires||[])mirrored(c||f,s=>bar([a,b,s*c],[d,e,s*f],.007,'wire',4))
+  for(const [a,b,c,d,e,f] of form.wires||[])mirrored(c||f,s=>stay(kit,[a,b,s*c],[d,e,s*f]))
   for(const {p,z=0,r=.03,name='wood'} of form.tubes||[])mirrored(z,s=>add(new T.TubeGeometry(new T.CatmullRomCurve3(p.map(([x,y])=>at([x,y,s*z]))),40,r,8),name))
-  for(const w of form.wheels||[])wheel(w)
-  for(const p of form.people||[])person(p)
+  for(const w of form.wheels||[])wheel(kit,w)
+  for(const p of form.people||[])person(kit,p)
   for(const l of form.lines||[])line(l)
   for(const w of form.windows||[])windows(w)
-  // Open cockpits: a dark hollow with a padded rim and a small screen.
-  for(const [x,y,z,long,wide,screen=.22] of form.cockpits||[]){
-    add(new T.CylinderGeometry(1,1,.02,28).scale(long/2,1,wide/2).translate(...at([x,y,z]).toArray()),'dark')
-    add(new T.TorusGeometry(1,.09,8,32).rotateX(Math.PI/2).scale(long/2,.5,wide/2).translate(...at([x,y,z]).toArray()),'cloth')
-    if(screen)add(new T.CylinderGeometry(wide*.42,wide*.5,screen,16,1,true,Math.PI*.25-Math.PI/4+.4,Math.PI-.8).translate(...at([x-long*.35,y+screen/2,z]).toArray()),'glass')
-  }
+  for(const p of pits)pit(kit,p)
+  earlyPlaneDetails[id]?.(kit)
   for(const l of form.letters||[])letters(l)
   for(const [material,list] of heaps){
     const g=own(mergeGeometries(list));for(const part of list)part.dispose()

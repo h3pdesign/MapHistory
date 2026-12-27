@@ -21,8 +21,8 @@ export const gunSound={
   play(sound){if(audio&&this.on)noise(audio,audio.currentTime+.02+sound.delay,sound)},
   /** Muskets from one side of a field, for src/battleSound.js. */
   rattle(sound){if(audio&&this.on)muskets(audio,audio.currentTime+.02,sound)},
-  /** What src/battleSound.js needs for the sound of the sea, once ready() was called. */
-  out:()=>({audio,master}),rumble:()=>brown,
+  /** What the sea in src/battleSound.js and the engines of src/motorSound.js are led to, once ready() was called. */
+  out:()=>({audio,master,to:wire.to[0]}),rumble:()=>brown,
   hush(){if(audio){const now=audio.currentTime;master.gain.cancelScheduledValues(now);master.gain.setTargetAtTime(0,now,.08)}}
 }
 /** The way from the guns to the ear. Given apart, so that a script can listen to it without a loudspeaker. */
@@ -57,8 +57,8 @@ function muskets(context,at,{far=0,pan=0,loud=1}){
   const swell=context.createGain();swell.gain.setValueAtTime(0,t);swell.gain.linearRampToValueAtTime(1,t+.12);swell.gain.setValueAtTime(1,t+long*.5);swell.gain.linearRampToValueAtTime(0,t+long)
   s.connect(swell).connect(g);s.start(t,Math.random()*2.5);s.stop(t+long+.02);s.onended=()=>g.disconnect()
 }
-/** One shot. cal: calibre in metres, black: old powder, which pushes more than it cracks, loud: 0 to 1, rocket: a howl in place of a bang, far: distance in metres, pan: -1 left to 1 right. */
-export function noise(context,at,{cal,black=false,loud=1,rocket=false,far=0,pan=0}){
+/** One shot. cal: calibre in metres, black: old powder, which pushes more than it cracks, loud: 0 to 1, rocket: a howl in place of a bang, speed: that of the shell in m/s, a fast one cracks sharper, far: distance in metres, pan: -1 left to 1 right. */
+export function noise(context,at,{cal,black=false,loud=1,rocket=false,speed=0,far=0,pan=0}){
   const t=Math.max(context.currentTime,at)+lag(far),size=Math.min(1,Math.sqrt(cal/.4)),out=place(context,loud,far,pan)
   const burst=(buffer,type,from,to,long,level,attack=.002,q=.7)=>{
     const s=context.createBufferSource(),f=context.createBiquadFilter(),g=context.createGain()
@@ -68,8 +68,10 @@ export function noise(context,at,{cal,black=false,loud=1,rocket=false,far=0,pan=
     s.connect(f).connect(g).connect(out);s.start(t,Math.random()*1.5);s.stop(t+long+.02);return s
   }
   if(rocket){burst(white,'bandpass',420,1500,1.5,.5,.12,2.2);burst(brown,'lowpass',900,140,1.9,.9,.05).onended=()=>out.disconnect();return}
-  burst(white,'highpass',black?900:1500,500,.05+size*.09,black?.35:.6)
-  burst(white,'lowpass',black?2600:4200,110,.16+size*.6,.75)
+  // 1 for about 700 m/s, and for guns whose shell has no speed given
+  const snap=speed?Math.min(1.5,Math.max(.35,speed/700)):1
+  burst(white,'highpass',(black?900:1500)*snap,500,.05+size*.09,(black?.35:.6)*snap)
+  burst(white,'lowpass',(black?2600:4200)*snap,110,.16+size*.6,.75)
   burst(brown,'lowpass',420-size*230,45,.5+size*2.6,1.3+size*.7,.008).onended=()=>out.disconnect()
   if(cal<.02)return
   const push=context.createOscillator(),g=context.createGain(),long=.22+size*.7

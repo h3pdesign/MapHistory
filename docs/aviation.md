@@ -8,7 +8,7 @@ Links: `#history?area=ă&aviation=aircraft`, `pioneers`, `airlines` or `makers` 
 
 ## Changing it
 
-1. Texts and figures of aircraft, pioneers, makers and airlines: [aviationData.js](../src/aviationData.js). An aircraft also needs its shape in [earlyPlaneForms.js](../src/earlyPlaneForms.js) under the same id. `node scripts/early-plane-pictures.mjs id` draws its picture, with `cover` the one of the start page.
+1. Texts and figures of aircraft, pioneers, makers and airlines: [aviationData.js](../src/aviationData.js). An aircraft also needs its shape in [earlyPlaneForms.js](../src/earlyPlaneForms.js) under the same id. What only it has, such as its engine, controls, tanks and seams, stands in [earlyPlaneDetails.js](../src/earlyPlaneDetails.js), built from the shared parts of [earlyPlaneParts.js](../src/earlyPlaneParts.js) (cylinders in line, in a V or in a star, airscrews, spoked wheels, cockpits, people, radiators, doors, panes, ailerons). `node scripts/early-plane-pictures.mjs id` draws its picture, with `cover` the one of the start page.
 2. Places: [aviation-places.txt](../data/aviation-places.txt), then `python3 -I scripts/aviation.py`.
 3. Flights and lines: [campaigns/aviation.txt](../data/campaigns/aviation.txt), then `python3 scripts/campaigns.py`.
 4. Events: [chronology-aviation.txt](../data/chronology-aviation.txt) and [history-places-aviation.txt](../data/history-places-aviation.txt), then `python3 scripts/history.py` and `python3 scripts/introductions.py`. Events of other files, such as the first flight of the Wrights or the founding of KLM, carry the mark `ă` there.
@@ -31,6 +31,8 @@ Every place, event, aircraft, maker and airline names its own source. The main o
 - Lines join their stops. The way in between is approximate, and stops changed from year to year. The stops of Imperial Airways follow lists of its route. Those of other airlines are the usual ones of the time and were not all checked against a timetable.
 - Dates of companies describe their own beginnings, which each company counts in its own way.
 - The Westfalen, the ship in mid-ocean that lifted the mail aircraft of Luft Hansa, stands at an assumed place.
+- The airliners from 1930 on have fine models in `src/planes`, see [Aircraft and airships](ships.md#aircraft-and-airships). The next two points are about the others.
+- Engines, cockpits, fittings and the people in the 24 aircraft up to 1929 follow general knowledge of each type, not drawings, and their places were set by eye. All parts of one material are one mesh and each airscrew is one more, so that a model needs 20 to 35 drawing steps and, apart from the Do X, fewer than 80,000 triangles.
 - The shapes of the models are simplified. Length and span follow the sources. Where the page names none, as for the Dornier Wal, the Benoist and the 14-bis, they were estimated, as were all other measures, from drawings and photographs by eye. Registration letters show a typical aircraft and were not all checked.
 - The swastikas that German aircraft carried from 1935 are left out on purpose.
 - Speeds of different aircraft cannot be compared exactly: some sources give top speed, others cruising speed.
