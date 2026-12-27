@@ -18,6 +18,9 @@ const smooth=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3
 const mix=(a,b,k)=>a+(b-a)*k
 const along=(list,f)=>{const i=Math.max(1,list.findIndex(p=>p[0]>=f)),[a,u]=list[i-1],[b,v]=list[i];return mix(u,v,Math.max(0,Math.min(1,(f-a)/(b-a))))}
 export const isSteel=kind=>kind in steel
+/** Builders of vessels that a class names in `draw`. Their files add themselves here and are loaded only where such a vessel is shown, see src/shipStage.js. */
+export const craft={}
+const late=new Set([pacific,atlantic,kriegsmarine].flatMap(list=>Object.values(list))) // ships of the Second World War
 // Where the barrels of a turret lie beside each other, by their number
 const abreast=[[0],[-1,1],[-1,0,1],[-1.15,-.38,.38,1.15]]
 // How far a barrel runs back in centimetres. From 500 on it is one of the lighter guns, which fire after the heavy ones.
@@ -53,11 +56,12 @@ function hull(c){
   }
   // The stem of the time ran forward under water.
   const stem=y=>c.clipper?-c.clipper*Math.max(0,Math.min(1,1-y/c.deck[0][1])):c.small?-.02*L*smooth(5,0,y)*.4:y<3?(c.ram>1?c.ram*2:c.ram?1.9:.9)*smooth(3,-3,y):0
-  const point=(f,y,side)=>[(.5-f)*L+(f<.06?stem(y)*(1-f/.06):0)+(f>.94&&y<1?(f-.94)/.06*Math.min(1,(1-y)/7)*L*.045:0),y+(y>1?sheer(f)*Math.min(1,(y-1)/5):0),side*half(f,y)]
+  const point=(f,y,side)=>[(.5-f)*L+(f<.06?stem(y)*(1-f/.06):0)+(f>.94&&y<1?(f-.94)/.06*Math.min(1,(1-y)/7)*L*.045:0),y+(y>1?sheer(f)*Math.min(1,(y-1)/(Math.max(1.6,Math.min(6,top(f)))-1)):0),side*half(f,y)]
   return {top,sheer,half,point}
 }
 
-function build(c,detail){
+// detail: 0 far, 1 middle, 2 near, 3 the model on its stand, with the parts of src/steelFittings.js that shipStage.js hands over as fittings.
+function build(c,detail,fittings,name){
   const {L,B}=c,{top,sheer,half,point}=hull(c),X=f=>(.5-f)*L,deckAt=f=>top(f)+sheer(f)
   const pos=[],nor=[],uv=[],col=[],kind=[],turn=[],index=[],rope=[],ropeCol=[]
   // kind: 0 paint, 1 side, 2 deck, 3 windows, 4 bare metal, 5 the colour given
@@ -92,7 +96,7 @@ function build(c,detail){
   const rect=(x,z,l,w,cut=0)=>cut?[[x+l/2-cut,z-w/2],[x+l/2,z-w/2+cut],[x+l/2,z+w/2-cut],[x+l/2-cut,z+w/2],[x-l/2+cut,z+w/2],[x-l/2,z+w/2-cut],[x-l/2,z-w/2+cut],[x-l/2+cut,z-w/2]]:[[x+l/2,z-w/2],[x+l/2,z+w/2],[x-l/2,z+w/2],[x-l/2,z-w/2]]
   const box=(x,y,z,l,h,w,cut=0,more)=>prism(rect(x,z,l,w,cut),rect(x,z,l,w,cut),y,y+h,more)
   const ring=(x,z,a,b,n)=>Array.from({length:n},(_,i)=>[x+a*Math.cos(i/n*2*Math.PI),z+b*Math.sin(i/n*2*Math.PI)])
-  const round=[8,14,24][detail]
+  const round=[8,14,24,32][Math.floor(detail)]
   // An upright tube with smooth sides: half length a, half width b.
   function tube(x,z,a,b,y0,y1,{lid=true,taper=1,n=round,lean=0,slope=0}={}){
     const first=pos.length/3
@@ -100,17 +104,26 @@ function build(c,detail){
     for(let i=0;i<n;i++){const k=first+i*2;index.push(k,k+1,k+2,k+1,k+3,k+2)}
     if(lid)face(ring(x+lean,z,a*taper,b*taper,n).map(([u,v],i)=>[u,y1+slope*Math.cos(i/n*2*Math.PI),v]),null,[0,1,0])
   }
-  function spar(a,b,r0,r1=r0,sides=[3,5,8][detail]){
+  function spar(a,b,r0,r1=r0,sides=[3,5,8,10][Math.floor(detail)]){
     const axis=unit(sub(b,a)),s=unit(cross(axis,Math.abs(axis[1])>.9?[1,0,0]:[0,1,0])),t=cross(axis,s),first=pos.length/3
     for(const [p,r] of [[a,r0],[b,r1]])for(let i=0;i<=sides;i++){const w=i/sides*Math.PI*2,n=s.map((v,k)=>v*Math.cos(w)+t[k]*Math.sin(w));vertex(p.map((v,k)=>v+n[k]*r),n)}
     for(let i=0;i<sides;i++){const k=first+i,m=k+sides+1;index.push(k,m,k+1,k+1,m,m+1)}
   }
   const line=(a,b,colour=dark)=>{rope.push(a[0],a[1],a[2]+pen.over,b[0],b[1],b[2]+pen.over);ropeCol.push(...colour,...colour)}
   // Ships of the 1860s have forms of their own, see src/ironclads.js.
-  if(c.draw){c.draw({using,vertex,index,face,prism,box,ring,tube,spar,line},c,detail);return made()}
+  if(c.draw){(craft[c.draw]||c.draw)({using,tint:colour=>{pen.colour=colour},vertex,index,face,prism,box,ring,tube,spar,line},c,detail);return made()}
+
+  const fit=detail>2.5&&fittings({using,vertex,index,face,prism,box,ring,tube,spar,line,count:()=>pos.length/3,reach:t=>gunTypes[t][0]*.62},c,{L,B,top,deckAt,half,point,X,paint,dark,late:late.has(c)})
+  // Destroyers and smaller craft have a finer model for the stand and a medium one for level 2.5, see src/smallCraft.js.
+  if(detail>2&&craft.fine?.[name]){
+    const kinds=mounts(c).filter(m=>m.type!=='pt'),heavy=Math.max(...kinds.map(m=>gunTypes[m.type][5]))*.6
+    craft.fine[name]({using,tint:colour=>{pen.colour=colour},vertex,index,face,prism,box,ring,tube,spar,line,count:()=>pos.length/3,reach:t=>gunTypes[t][0]*.62},c,{L,B,top,deckAt,half,point,X,paint,dark,late:late.has(c)},
+      kinds.map(m=>{const dims=gunTypes[m.type];return {...m,y:m.y+sheer(.5-m.x/L),dims,kick:kickOf(dims[5],m.battery||dims[5]<heavy)}}),detail>2.5)
+    return made()
+  }
 
   // Hull and decks
-  const stations=[],n=[18,34,64][detail]
+  const stations=[],n=[18,34,64,80][detail]
   for(let i=0;i<=n;i++){const k=i/n;stations.push(k<.5?k*k*.6+k*.7:1-((1-k)**2*.6+(1-k)*.7))}
   for(const [from] of c.deck)if(from)stations.push(from-.0004,from+.0004)
   stations.sort((a,b)=>a-b)
@@ -144,16 +157,16 @@ function build(c,detail){
   // Capstans, anchors, chains, breakwater and hatches
   const fore=deckAt(.08)
   if(detail){
-    using({colour:dark},()=>{
+    if(!fit)using({colour:dark},()=>{
       for(const z of [1.5,-1.5])if(!c.small){tube(X(.085),z,.75,.75,deckAt(.085),deckAt(.085)+1,{n:10});spar([X(.082),deckAt(.082)+.2,z],[X(.02),deckAt(.02)+.2,z*.55],.16)}
       for(const side of [1,-1]){const p=point(.028,top(.028)-1.8,side);spar(p,[p[0]-2.6,p[1]-1.2,p[2]+side*.5],.24);spar([p[0]-2.9,p[1]-.3,p[2]+side*.5],[p[0]-2,p[1]-2,p[2]+side*.35],.2)}
     })
     const [tip,end]=c.breakwater||[.118,.135]
     if(!c.small)for(const side of [1,-1])face([[X(end),deckAt(end),side*half(end,8)*.92],[X(tip),deckAt(tip),0],[X(tip),deckAt(tip)+.9,0],[X(end),deckAt(end)+.9,side*half(end,8)*.92]],null,[1,0,0])
-    using({colour:[.3,.29,.26]},()=>{for(const f of [.1,.15,.89,.925])if(!c.small)box(X(f),deckAt(f),0,1.8,.4,1.4)})
+    if(!fit)using({colour:[.3,.29,.26]},()=>{for(const f of [.1,.15,.89,.925])if(!c.small)box(X(f),deckAt(f),0,1.8,.4,1.4)})
   }
   // Guard rails and boat booms with the rolled torpedo nets
-  if(detail>1){
+  if(fit)fit.deck(stations);else if(detail>1){
     const edge=stations.filter(f=>f>.004&&f<.996)
     for(const side of [1,-1])for(let i=0;i<edge.length-1;i++){
       const f=edge[i],g=edge[i+1],a=point(f,top(f),side),b=point(g,top(g),side)
@@ -209,6 +222,7 @@ function build(c,detail){
   // Struts, booms and yards between two points [place, off the centre line, height], on both sides if they stand off the middle
   if(detail)for(const [a,b,r0,r1=r0] of c.struts||[])for(const s of a[1]||b[1]?[1,-1]:[1])spar([X(a[0]),a[2],s*a[1]],[X(b[0]),b[2],s*b[1]],r0,r1)
   if(detail)for(const [f,z,y,l,w=l*.14] of c.craft||[]){
+    if(fit){fit.boat(X(f),y,z,l,w*2,l>8.5?'motor':l>7?'launch':'cutter');fit.chocks(X(f),y,z,l,w*2);continue}
     const x=X(f),shape=(k,m,q)=>[[x+l*.48*k,z],[x+l*.2,z+w*m],[x-l*.44*k,z+w*q],[x-l*.44*k,z-w*q],[x+l*.2,z-w*m]]
     using({colour:[.2,.21,.215]},()=>prism(shape(.8,.55,.45),shape(1,1,.8),y,y+l*.13,{lidKind:5}))
     if(l>8.5)using({colour:[.27,.2,.11]},()=>box(x-l*.05,y+l*.13,z,l*.4,.75,w*1.1,.3))
@@ -222,25 +236,27 @@ function build(c,detail){
     mesh.dispose()
     using({colour:dark},()=>{for(const q of [.55,-.55])spar([X(f)-7*d-q*s,y-.25,z0-7*s+q*d],[X(f)+7*d-q*s,y-.25,z0+7*s+q*d],.14,.14,4);tube(X(f),z0,.8,.8,y-1.6,y-.3,{n:10})})
   }
-  if(detail)for(const [f,z,y] of c.lamps||[]){spar([X(f),y-.9,z],[X(f),y+.6,z],.22);using({colour:[.3,.31,.31]},()=>spar([X(f)-.6,y+1.2,z],[X(f)+.5,y+1.2,z],.75,.75,10))}
+  if(detail)for(const [f,z,y] of c.lamps||[])if(fit)fit.lamp(X(f),y-.6,z,f<.5?.4*Math.sign(z):Math.PI-.4*Math.sign(z),.72,false);else{spar([X(f),y-.9,z],[X(f),y+.6,z],.22);using({colour:[.3,.31,.31]},()=>spar([X(f)-.6,y+1.2,z],[X(f)+.5,y+1.2,z],.75,.75,10))}
   if(detail&&c.catapult){const [f,y]=c.catapult;using({colour:dark},()=>box(X(f),y,0,1.2,.9,B*.8))}
   pen={...pen,over:c.island||0}
   const [bf,by,levels]=c.bridge||[c.funnels[0]?.[0]??.4,0,0],small=c.small?.5:L<150?.72:1
+  const wings=[]
   if(c.bridge){
     let y=by
     if(!c.small)tube(X(bf)+4.2*small,0,2.6*small,2.6*small,y-3.2,y+1.6) // conning tower
     for(let k=0;k<levels;k++){
       const w=(11.5-2.2*k)*small,l=(7-1.1*k)*small
+      wings.push([X(bf)-k*.7,y+2.5*Math.max(.8,small)+.18,l+1.6,c.flight?w*.8:Math.min(B*.92,w+(k?1.5:5*small)),w])
       using({kind:3},()=>box(X(bf)-k*.7,y,0,l,2.5*Math.max(.8,small),w,l*.22))
       using({kind:2,colour:c.paint?.flight?paint.deck:[.25,.19,.12]},()=>box(X(bf)-k*.7,y+2.5*Math.max(.8,small),0,l+1.6,.18,c.flight?w*.8:Math.min(B*.92,w+(k?1.5:5*small)),1))
       y+=2.5*Math.max(.8,small)+.18
     }
     if(detail){
       using({colour:[.3,.3,.28]},()=>box(X(bf)-levels*.6,y,0,4.4*small,1.05,6.4*small,.8,{lid:false})) // canvas round the upper bridge
-      box(X(bf)-levels*.6,y,0,1.2,1.5,1.2);if(detail>1){spar([X(bf)-1,y,0],[X(bf)-1,y+2.2,0],.14);using({colour:dark},()=>{spar([X(bf)-1,y+2.2,-1.8*small],[X(bf)-1,y+2.2,1.8*small],.22)})}
+      if(fit&&levels)fit.bridge(wings,[X(bf)-levels*.6,y,6.4*small]);else box(X(bf)-levels*.6,y,0,1.2,1.5,1.2);if(detail>1){spar([X(bf)-1,y,0],[X(bf)-1,y+2.2,0],.14);using({colour:dark},()=>{spar([X(bf)-1,y+2.2,-1.8*small],[X(bf)-1,y+2.2,1.8*small],.22)})}
     }
     // Searchlights on the wings of the bridge
-    if(detail&&!c.small)for(const z of [1,-1])for(const [x,h] of [[X(bf)-1.5,by+2.7],[X(c.funnels.at(-1)[0])-5.5,c.funnels.at(-1)[3]*.55]]){using({colour:[.3,.31,.31]},()=>spar([x-.6,h+1.2,z*4.4*small],[x+.5,h+1.2,z*4.4*small],.75,.75,10));spar([x,h-(h>by+3?h-top(.6)-3:0),z*4.4*small],[x,h+.7,z*4.4*small],.22)}
+    if(detail&&!c.small)for(const z of [1,-1])for(const [x,h] of [[X(bf)-1.5,by+2.7],[X(c.funnels.at(-1)[0])-5.5,c.funnels.at(-1)[3]*.55]]){if(fit){fit.lamp(x,h-.1,z*4.4*small,h>by+3?Math.PI-.5*z:.35*z);if(h>by+3)spar([x,top(.6)+1,z*4.4*small],[x,h-.2,z*4.4*small],.28);continue}using({colour:[.3,.31,.31]},()=>spar([x-.6,h+1.2,z*4.4*small],[x+.5,h+1.2,z*4.4*small],.75,.75,10));spar([x,h-(h>by+3?h-top(.6)-3:0),z*4.4*small],[x,h+.7,z*4.4*small],.22)}
   }
 
   // Funnels with casing, cap, steam pipes and stays
@@ -254,7 +270,7 @@ function build(c,detail){
     using({colour:dark},()=>{tube(x,0,l/2+.12,w/2+.12,high-1.5,high+.1,{lid:false,n:round+4});face(ring(x,0,l/2-.15,w/2-.15,round).map(([u,v])=>[u,high-.8,v]),null,[0,1,0])})
     if(detail){
       if(c.german&&!c.small&&!c.drums)tube(x,0,l/2+.35,w/2+.35,casing-.4,mix(casing,high,.55),{lid:false,n:round+4})
-      for(const s of [1,-1])spar([x+rake+s*(l/2+.35),casing,0],[x+s*(l/2+.35),high+(c.german?-1:1.2),0],.2)
+      if(fit)fit.funnel(x,l,w,casing,high,rake);else for(const s of [1,-1])spar([x+rake+s*(l/2+.35),casing,0],[x+s*(l/2+.35),high+(c.german?-1:1.2),0],.2)
       if(detail>1){if(!rake)for(const y of [.35,.7])tube(x,0,l/2+.09,w/2+.09,mix(casing,high,y),mix(casing,high,y)+.2,{lid:false,n:round+4});if(!c.flight)for(const s of [1,-1])for(const z of [1,-1])line([x+s*l*.35,high-2.4,z*w*.45],[x+s*(l*.5+3),top(f)+.3,z*(w*.5+4)])}
     }
   }
@@ -265,7 +281,7 @@ function build(c,detail){
   }
   pen={...pen,over:c.island||0,colour:paint.grey}
   // Ventilators between the funnels
-  if(detail&&!c.flight&&!c.drums)for(const [f,l,w] of c.funnels)for(const s of [1,-1])for(const z of [1,-1]){const x=X(f)+s*(l/2+2.4*small),y=top(f),h=c.small?1.4:5.4;spar([x,y,z*(w*.5+.9)],[x,y+h,z*(w*.5+.9)],.42*small,.42*small);spar([x,y+h,z*(w*.5+.9)],[x+.9*small,y+h+.55,z*(w*.5+.9)],.5*small,.85*small)}
+  if(detail&&!c.flight&&!c.drums)for(const [f,l,w] of c.funnels)for(const s of [1,-1])for(const z of [1,-1]){const x=X(f)+s*(l/2+2.4*small),y=top(f),h=c.small?1.4:5.4;if(fit){fit.cowl(x,y,z*(w*.5+.9),h,.42*small,.2*z);continue}spar([x,y,z*(w*.5+.9)],[x,y+h,z*(w*.5+.9)],.42*small,.42*small);spar([x,y+h,z*(w*.5+.9)],[x+.9*small,y+h+.55,z*(w*.5+.9)],.5*small,.85*small)}
 
   // The mast of a ship that steams and sails: yards with furled sails, shrouds and stays. plat is the height of the lower mast.
   function rigged(x,y,high,plat,i){
@@ -306,10 +322,12 @@ function build(c,detail){
       if(type==='h'){for(const h of [.62,1]){const at=mix(y,lower,h);tube(x,0,2.5,2.5,at-.4,at+1.3);using({kind:3},()=>tube(x,0,2.1,2.1,at+1.3,at+2.4))}}
       else{
         box(x,lower-.4,0,w*.9,.25,w,.7);using({kind:0},()=>box(x,lower-.15,0,w*.8,1.35,w*.9,.7,{lid:false}));using({kind:3},()=>box(x+.2,lower+1.2,0,w*.62,.9,w*.72,.6))
+        if(fit)fit.masthead(x,lower,w)
         if(type!=='p'&&L>150){tube(x+.2,0,1.5,1.5,lower-4.4,lower-2.4);spar([x+.4,lower-2,-1.9],[x+.4,lower-2,1.9],.16)} // director tower below the top
       }
     }
     const cross=mix(lower,high,.42),wide=B*(c.small?.3:.27)
+    if(fit&&type!=='n')fit.mast(x,y,lower,high,r,cross,wide,i||!c.bridge?undefined:by+2.7,X(bf))
     if(detail){
       using({colour:dark},()=>{spar([x,cross,-wide],[x,cross,wide],.13,.13,4);if(!c.small)spar([x,mix(lower,high,.75),-wide*.55],[x,mix(lower,high,.75),wide*.55],.1,.1,4)
         if(c.german&&!c.small)spar([x-.5,high*.9,0],[x-6.5,high*.98,0],.12,.07,4)})
@@ -332,7 +350,9 @@ function build(c,detail){
     const [l,w,h,barrels,reach,r]=gunTypes[m.type],kick=kickOf(r,m.battery||r<heaviest*.6),big=l>5.5,cased=m.type[0]==='c',y=m.y+sheer(.5-m.x/L)
     if(!detail&&l<4)continue
     // The barbette, a fixed drum below the turret
-    if(l>=5)tube(m.x,m.z,w*.52,w*.52,Math.min(y-1,top(.5-m.x/L)-.6),y)
+    if(fit&&cased&&m.type!=='cm'){const s=Math.sign(m.z);tube(m.x,m.z,1.35,1.35,y+.15,y+2.15);using({colour:dark},()=>box(m.x,y+1,m.z+s*1.32,.7,.7,.12))}
+    if(l>=5){const foot=Math.min(y-1,top(.5-m.x/L)-.6);tube(m.x,m.z,w*.52,w*.52,foot,y);if(fit)fit.drum(m.x,m.z,w*.52,Math.max(foot,deckAt(.5-m.x/L)),y)}
+    else if(fit&&c.flight&&m.y>c.flight.high+.3)tube(m.x,m.z,w*.55,w*.6,c.flight.high,y)
     else if(!cased&&!c.flight){const base=deckAt(.5-m.x/L);if(y-base>.5)tube(m.x,m.z,w*.55,w*.55,base,y,{n:10})}
     using({mount:[m.x,m.z,m.dir*rad,gunTypes[m.type][6]*rad]},()=>{
       // Drawn as if looking ahead; the shader turns it to its bearing.
@@ -355,13 +375,17 @@ function build(c,detail){
           using({colour:dark},()=>spar([x+back+1.6,y+h+.25,z-w*.42],[x+back+1.6,y+h+.25,z+w*.42],.32,.32,8)) // range-finder
           if(detail>1)box(x+back+.7,y+h,z,1.1,.35,1.1)
         }
+      }else if(fit&&!cased){if(l>1.5&&barrels<3&&r>.1)fit.shielded(x,y,z,l,w,h,barrels);else fit.light(x,y,z,l,w,h,barrels,reach,r)
       }else if(detail){
         const s=w/2;prism([[x+l*.45,z-s*.7],[x+l*.45,z+s*.7],[x-l*.35,z+s],[x-l*.35,z-s]],[[x+l*.32,z-s*.6],[x+l*.32,z+s*.6],[x-l*.35,z+s*.95],[x-l*.35,z-s*.95]],y+.5,y+h)
         using({colour:dark},()=>tube(x,z,.5,.5,y,y+1,{n:8}))
       }
+      if(fit&&(own||l>=5))fit.turret(x,y,z,l,w,h,own)
+      if(fit&&l<5&&!cased&&!(l>1.5&&barrels<3&&r>.1))return
       const from=l*.42,gy=y+h*.52,rise=reach*.07
       using({kick},()=>{for(const s of abreast[barrels-1]){
         const gz=z+s*w*(barrels>2?.29:.2)
+        if(fit){if(big)fit.bag(x+from-.2,gy,gz,r);else if(l<5&&!cased)fit.breech(x+from-.4,gy,gz,l,r);fit.barrel(x+from-(l<5?.4:.1),gy,gz,reach+(l<5?.4:.1),rise,r,big);continue}
         using({colour:big?[.05,.05,.052]:paint.grey},()=>spar([x+from-.6,gy,gz],[x+from+.9,gy+.06,gz],r*1.7,r*1.5))
         spar([x+from,gy,gz],[x+from+reach*.5,gy+rise*.5,gz],r*1.15,r*.9);spar([x+from+reach*.5,gy+rise*.5,gz],[x+from+reach,gy+rise,gz],r*.85,r*.62)
         if(detail>1&&big)using({colour:dark},()=>spar([x+from+reach-.1,gy+rise,gz],[x+from+reach+.03,gy+rise,gz],r*.42,r*.42))
@@ -369,13 +393,14 @@ function build(c,detail){
     })
   }
   // Embrasures of a battery in the hull
-  if(detail&&c.battery)using({colour:dark},()=>{for(const m of mounts(c).filter(m=>m.type[0]==='c')){const s=Math.sign(m.z),y=m.y+sheer(.5-m.x/L),p=point(.5-m.x/L,m.y+1,s);const a=m.type==='cm'?.65:2.6,b=m.type==='cm'?1.3:2.3;face([[p[0]+a,y,p[2]+s*.04],[p[0]-a,y,p[2]+s*.04],[p[0]-a,y+b,p[2]+s*.04],[p[0]+a,y+b,p[2]+s*.04]],null,[0,0,s])}})
+  if(detail&&c.battery)using({colour:dark},()=>{for(const m of mounts(c).filter(m=>m.type[0]==='c')){const s=Math.sign(m.z),y=m.y+sheer(.5-m.x/L),p=point(.5-m.x/L,m.y+1,s);const a=m.type==='cm'?.65:fit?1.75:2.6,b=m.type==='cm'?1.3:2.3;if(fit&&m.type!=='cm')using({colour:paint.hull},()=>{for(const [u,v,g,h] of [[p[0]+a+.1,y-.1,.2,b+.2],[p[0]-a-.1,y-.1,.2,b+.2],[p[0],y+b,a*2,.2],[p[0],y-.16,a*2,.2]])box(u,v,p[2],g,h,.3)});face([[p[0]+a,y,p[2]+s*.04],[p[0]-a,y,p[2]+s*.04],[p[0]-a,y+b,p[2]+s*.04],[p[0]+a,y+b,p[2]+s*.04]],null,[0,0,s])}})
 
   // Boats, davits, cranes and torpedo tubes
   if(detail&&c.boats){
     const [a,b,y]=c.boats,count=Math.max(1,Math.round((b-a)*L/11)),long=c.small?5.5:Math.min(12,(b-a)*L/count)
     for(let i=0;i<count;i++)for(const s of [1,-1]){
       const x=X(a+(b-a)*(i+.5)/count),z=s*Math.min(B*.32,half(a,8)*.8)*(c.small?.95:1),w=c.small?.8:1.55
+      if(fit){const how=c.small?'whaler':[late.has(c)?'motor':'steam','launch','cutter','cutter'][i%4];fit.boat(x,y,z,long*(how==='cutter'?.84:1),w*2,how);if(c.small||how==='cutter')fit.davits(x,z,deckAt(a+(b-a)*(i+.5)/count),y,long*.84,s,w+.35);else{fit.chocks(x,y,z,long,w*2);for(const d of [.24,-.24]){const u=x+d*long,foot=top(a);box(u,y-.55,z,.3,.22,w*2.4);for(const q of [-1,1])spar([u,foot,z+q*w],[u,y-.5,z+q*w],.09,.09,6)}}continue}
       using({colour:i%2?[.24,.25,.25]:[.16,.17,.18]},()=>prism([[x+long*.36,z],[x+long*.15,z+w*.55],[x-long*.36,z+w*.45],[x-long*.36,z-w*.45],[x+long*.15,z-w*.55]],[[x+long*.48,z],[x+long*.2,z+w],[x-long*.44,z+w*.8],[x-long*.44,z-w*.8],[x+long*.2,z-w]],y,y+1.5,{lidKind:5}))
       if(!c.small&&i===0)using({colour:[.25,.2,.12]},()=>tube(x-1,z,.8,.7,y+1.5,y+2.6,{n:8}))
       if(detail>1)for(const dx of [.3,-.3])spar([x+dx*long,y-1.5,z+s*w*.9],[x+dx*long,y+2.6,z+s*w*.5],.1,.1,4)
@@ -411,13 +436,15 @@ function build(c,detail){
     else{for(const z of [-w*.8,w*.8])mark(rect((a+b)/2,z,(a-b)*.86,.35),[.55,.54,.5]);mark(ring(a-L*.09,0,w*.62,w*.62,28),[.55,.54,.5]);using({kind:5,colour:[.42,.035,.03]},()=>face(ring(a-L*.09,0,w*.56,w*.56,28).map(([x,z])=>[x,high+.09,z]),null,[0,1,0]))}
     // Funnels bent down over the side
     for(const [f,l,z] of trunks)using({colour:paint.funnel},()=>{let was=[X(f),high-3.4,z-Math.sign(z)*4];for(const [out,down] of [[1.5,-3.2],[5,-4.4],[7,-7.5]]){const p=[X(f),high+down,z-Math.sign(z)*4+Math.sign(z)*out];spar(was,p,l/2);was=p}})
-    if(detail)for(const s of [1,-1])for(let f=from+.1;f<to-.06;f+=detail>1?.03:.09)line([X(f),high-1.2,s*(w+.9)],[X(f+.028),high-1.2,s*(w+.9)],[.2,.21,.22])
+    if(fit)fit.flightDeck()
+    else if(detail)for(const s of [1,-1])for(let f=from+.1;f<to-.06;f+=detail>1?.03:.09)line([X(f),high-1.2,s*(w+.9)],[X(f+.028),high-1.2,s*(w+.9)],[.2,.21,.22])
   }
   // Men on the bridge and the quarterdeck
   if(detail>1&&!c.flight){
-    let seed=23;const random=()=>(seed=seed*16807%2147483647)/2147483647
+    let seed=23;const coats=[[.02,.025,.05],[.03,.04,.075],[.5,.5,.48]],random=()=>(seed=seed*16807%2147483647)/2147483647
     for(let i=0;i<(c.small?14:26);i++){
       const f=i<8?bf:i<16?.3+random()*.3:.9+random()*.07,y=i<8?by+levels*2.68*Math.max(.8,small):deckAt(f),x=X(f)+(random()-.5)*(i<8?2.4:1),z=(random()-.5)*(i<8?4:half(f,6)*1.7)
+      if(fit){if(i<8)fit.man(x,y,z,random()*2-1,coats[i%3]);continue}
       using({kind:5,colour:[.035,.045,.075]},()=>box(x,y,z,.3,1.45,.42));using({kind:5,colour:[.5,.36,.28]},()=>box(x,y+1.45,z,.2,.25,.2))
     }
   }
@@ -545,12 +572,13 @@ void main(){
 
 const slots=['iPlace','iTurn','iState']
 /** All steel ships of a scene: two draws for each class and level of detail. */
-export function steelYard(scene,light,most,view,shadowView,shot){
+export function steelYard(scene,light,most,view,shadowView,shot,fittings){
   const kits=new Map()
   function kit(name,detail){
+    if(detail===2.5&&!craft.fine?.[name])detail=2 // only small craft have a medium version
     const key=name+detail
     if(kits.has(key))return kits.get(key)
-    const c=steel[name],air=isPlane(name),{mesh,lines}=air?buildPlane(name,detail):build(c,detail)
+    const c=steel[name],air=isPlane(name),{mesh,lines}=air?buildPlane(name,detail):build(c,detail,fittings,name)
     const uniforms={...light.uniforms,uLength:{value:air?planeLength(name):c.L},uTop:{value:air||c.old?40:c.deck[0][1]}}
     const store=Object.fromEntries(slots.map(s=>[s,new T.InstancedBufferAttribute(new Float32Array(most*8),4).setUsage(T.DynamicDrawUsage)]))
     const part=(geometry,Kind,line)=>{

@@ -82,7 +82,7 @@ async function wallShader(M,file){
   const shader={uniforms:{},vertexShader:'',fragmentShader:'#include <color_fragment>'}
   M.material({}).onBeforeCompile(shader)
   const code=shader.fragmentShader.replace(/varying [^;]+;/,'').replace('#include <color_fragment>','\nvoid paint()'),[helpers,pattern]=code.split('void paint()')
-  const metal=s=>s.replace(/\bvec([234])\b/g,'float$1').replace(/\bmod\(/g,'fmod(').replace(/\bsmoothstep\(/g,'ramp(').replace(/\bdiscard;/g,'{discard_fragment();return;}')
+  const metal=s=>s.replace(/\bvec([234])\b/g,'float$1').replace(/\bmod\(/g,'fmod(').replace(/\bsmoothstep\(/g,'ramp(').replace(/\batan\(/g,'atan2(').replace(/\bdiscard;/g,'{discard_fragment();return;}')
     .replace(/int kind=[^;]+;/,'').replace(/float tall=[^;]+;/,'').replace(/vPattern\.xy/g,'at')
   const left=/vPattern|#include|texture2D|gl_/.exec(metal(pattern))
   if(left||!/int kind=/.test(pattern)||!/float tall=/.test(pattern))throw Error('Shader code not known to the TV app: '+left?.[0])
@@ -101,7 +101,7 @@ function weave(m,from,to){
     for(let k=0;k<3;k++)out.writeFloatLE(m.at[i*3+k],o+k*4)
     for(let k=0;k<3;k++)out.writeInt8(m.normal[i*4+k],o+12+k)
     for(let k=0;k<3;k++)out[o+16+k]=m.colour[i*4+k]
-    // The kind of the pattern lies between 0 and 17 with a fraction, so 12 bits behind the point are enough.
+    // The kind of the pattern lies between 0 and 27 with a fraction, so 12 bits behind the point are enough.
     out[o+15]=Math.floor(m.pattern[i*3+2]+.001);out[o+19]=Math.round((m.pattern[i*3+2]+.001-out[o+15])*250)
     out.writeFloatLE(m.pattern[i*3],o+20);out.writeFloatLE(m.pattern[i*3+1],o+24)
   }

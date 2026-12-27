@@ -15,7 +15,7 @@ import {startOrders} from './startOrders.js'
 import {startHistorians} from './startHistorians.js'
 import {startRaids} from './startRaids.js'
 import {startWars} from './startWars.js'
-import {startScience} from './startScience.js'
+import {startFields,startScience} from './startScience.js'
 import {startFlights} from './startFlights.js'
 import {linerPicture,startLiners} from './startLiners.js'
 import {startAviation} from './startAviation.js'
@@ -26,7 +26,8 @@ import {startShipDetails} from './startShipDetails.js'
 import {ring} from './raidsScale.js'
 import {startSearch} from './startSearch.js'
 import {startLineages} from './startLineages.js'
-import {runEngines,startEngines} from './startEngines.js'
+import {engines as machines} from './engines/list.js'
+import {runEngines} from './startEngines.js'
 import './start.css'
 import {fetch} from './files.js'
 
@@ -49,8 +50,7 @@ const warTabs=()=>{
     .map(g=>({...g,rows:g.rows.map(b=>[b.name[language==='de'?1:0],yearText(b.year,language==='de'),'#'+b.id])}))
 }
 // Everything the app offers. Each entry opens its view directly. A section with tabs has a row of its own. Each tab is
-// {name,tone,rows} with rows of [name, years, address], where tone colours it. first is the tab open at the start, by its
-// number or as a mark on the tab, and
+// {name,tone,rows} with rows of [name, years, address], where tone colours it. The tab marked first is open at the start.
 // more holds links beside the title. The others are small cards of equal height with at most four links, [name, address],
 // and one short sentence. Cards of the same row stand side by side: 'archive' (which also holds the Enlightenment) or 'culture' (art, music, people, inventions), at most four.
 // Their covers in public/start measure 1000 x 500 pixels.
@@ -64,8 +64,8 @@ const sections=()=>[
     ]},
   {id:'expeditions',name:'Discovering the World',
     text:t('Voyages by sea, river, land, ice and air. Follow a journey stop by stop or compare several.','Reisen über See, Flüsse, Land, Eis und durch die Luft. Folgen Sie einer Reise von Station zu Station oder vergleichen Sie mehrere.'),
-    more:[[t('All expeditions','Alle Expeditionen'),'?list']],first:2,
-    tabs:journeyGroups.map(({name,tone,rows})=>({name:t(...name),tone,rows:rows.map(([id,years,en,de=en])=>[t(en,de),inGerman(years),'?route='+id])}))},
+    more:[[t('All expeditions','Alle Expeditionen'),'?list']],
+    tabs:journeyGroups.map(({name,tone,first,rows})=>({name:t(...name),tone,first,rows:rows.map(([id,years,en,de=en])=>[t(en,de),inGerman(years),'?route='+id])}))},
   {id:'battles',name:t('Battles','Schlachten'),
     text:t('Old plans, real terrain and the open sea, animated phase by phase.','Alte Pläne, echtes Gelände und offene See, Phase für Phase animiert.'),
     more:[[t('All battles','Alle Schlachten'),'']],tabs:warTabs()},
@@ -89,7 +89,7 @@ const sections=()=>[
     rows:[['1775-1788','The court of the Muses','Der Musenhof'],['1789-1795','Goethe finds Schiller','Goethe findet Schiller'],['1796-1805','Romantics in Jena','Romantiker in Jena'],['1816-1832','Visitors for old Goethe','Besuch beim alten Goethe']].map(([years,en,de])=>[t(en,de),links.weimar+'&years='+years])},
   {id:'inventions',row:'culture',name:t('Inventions and inventors','Erfindungen und Erfinder'),
     text:t('Drawings of inventions, the people behind them and the fairs that showed them.','Erfindungen in Zeichnungen, ihre Köpfe und die Ausstellungen, die sie zeigten.'),
-    rows:[[t('Inventions','Erfindungen'),'#history?inventions'],[t('German inventors','Deutsche Erfinder'),'#history?inventors'],[t('World’s fairs','Weltausstellungen'),'#history?fairs'],[t('Engines at work','Maschinen in Bewegung'),'#history?specials=running']]},
+    rows:[[t('Inventions','Erfindungen'),'#history?inventions'],[t('German inventors','Deutsche Erfinder'),'#history?inventors'],[t('World’s fairs','Weltausstellungen'),'#history?fairs'],[t('Machines at work','Maschinen in Bewegung'),'#history?specials=running']]},
   {id:'research',row:'research',name:t('Social Spaces and Structures','Soziale Räume und Strukturen'),kicker:t('Research · PhD project','Forschung · Promotionsprojekt'),
     lead:t('How did social hierarchy become established in the Neolithic?','Wie etablierte sich soziale Hierarchie in der Jungsteinzeit?'),
     text:t('The dissertation follows social differences between 4000 and 1701 BCE. Dated sites and test questions examine it with open data.','Die Dissertation verfolgt soziale Unterschiede zwischen 4000 und 1701 v. Chr. Datierte Fundorte und Prüffragen untersuchen sie mit offenen Daten.'),
@@ -101,6 +101,8 @@ const flights=[['moon','apollo11','Apollo 11',['on the way to the Moon','unterwe
   ['moon-artemis','artemis2','Artemis II',['around the Moon in 2026','2026 um den Mond']],['moon-mercury','friendship7','Friendship 7',['the first American in orbit','der erste Amerikaner in der Umlaufbahn']],['moon-launch','apollo11','Apollo 11',['lift-off on 16 July 1969','Start am 16. Juli 1969']]]
 const missions=[['apollo11','Apollo 11',1969],['artemis2','Artemis II',2026],['apollo17','Apollo 17',1972],['apollo8','Apollo 8',1968],['apollo13','Apollo 13',1970],['apollo12','Apollo 12',1969],['apollo14','Apollo 14',1971],['apollo15','Apollo 15',1971],['apollo16','Apollo 16',1972],
   ['explorer1','Explorer 1',1958],['freedom7','Freedom 7',1961],['friendship7','Friendship 7',1962],['surveyor1','Surveyor 1',1966],['blueghost','Blue Ghost 1',2025]]
+// Entries of the register: ships, aircraft, airships, tanks, guns and units of soldiers.
+const registered=4273
 const cardRows=['archive','culture','research']
 
 // Pictures of the history card, which change slowly. Each has a cut for phones and a -wide one for large screens.
@@ -154,16 +156,15 @@ export function createStart(go){
     input.placeholder=t('Event, person or place','Ereignis, Person oder Ort')
     input.setAttribute('aria-label',t('Search the history of the world','Weltgeschichte durchsuchen'))
     q('form button').textContent=t('Search','Suchen')
-    const sheets=regions.reduce((n,r)=>n+r.maps.length,0)
     q('dl').innerHTML=[
       ...archive?[[number(archive.count),t('events and journeys','Ereignisse und Reisen')],[archive.pages.map(p=>p.map(year)).reduce((a,b)=>[a[0],b[1]]).join(' – '),t('on one timeline','auf einer Zeitleiste')]]:[],
-      [battles.length,t('animated battles','animierte Schlachten')],[sheets,t('regional map sheets','regionale Kartenblätter')]
+      [battles.length,t('animated battles','animierte Schlachten')],[number(registered),t('ships, aircraft and armies','Schiffe, Flugzeuge und Armeen')]
     ].map(([value,name])=>`<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')
     const all=sections(),address=(id,to)=>to.startsWith('#')?to:links[id]+to
     const title=({id,name,to=links[id]})=>`<h2><a href="${to}">${name.replace(/\S+$/,word=>`<span>${word}${createElement(ArrowRight).outerHTML}</span>`)}</a></h2>`
     const cover=id=>`<a class="cover" href="${links[id]}" tabindex="-1" aria-hidden="true">${id==='history'?picture(covers[shown],true):picture(id)}</a>`
     const wide=section=>{
-      const {id,name,text,more,tabs}=section,open=Math.min(opened[id]??=section.first??Math.max(0,tabs.findIndex(tab=>tab.first)),tabs.length-1)
+      const {id,name,text,more,tabs}=section,open=Math.min(opened[id]??=Math.max(0,tabs.findIndex(tab=>tab.first)),tabs.length-1)
       return `<section class="wide ${id}">${cover(id)}
         <div class="head"><div>${title(section)}<p>${text}</p></div><nav aria-label="${name}">${more.map(([text,to])=>`<a href="${address(id,to)}">${text}</a>`).join('')}</nav></div>
         <div class="groupTabs" role="tablist" aria-label="${name}" data-section="${id}">${tabs.map(({name,tone,rows},i)=>`<button type="button" role="tab" id="${id}Tab${i}" aria-controls="${id}Group${i}" aria-selected="${i===open}" tabindex="${i===open?0:-1}" style="--tone:${tone}">${name}<span>${rows.length}</span></button>`).join('')}</div>
@@ -188,7 +189,7 @@ export function createStart(go){
     const fleet=links.ships+'?type=liner'
     const liners=`<section class="feature liners"><a class="cover" href="${fleet}">${picture('liners')}<span>${t('To one scale, from 1838 to 2004','In einem Maßstab, von 1838 bis 2004')}</span></a>
       <div class="about">${title({name:t('Famous ocean liners','Berühmte Ozeanliner'),to:links.liners})}
-        <p>${t('From the first steamers of 1838 to the Queen Mary 2: their lines, ports and wrecks on the map, and 82 ships as models to turn.','Von den ersten Dampfern von 1838 bis zur Queen Mary 2: ihre Linien, Häfen und Wracks auf der Karte und 82 Schiffe als Modelle zum Drehen.')}</p>
+        <p>${t('From the first steamers of 1838 to the Queen Mary 2: their lines, ports and wrecks on the map, and 83 ships as models to turn.','Von den ersten Dampfern von 1838 bis zur Queen Mary 2: ihre Linien, Häfen und Wracks auf der Karte und 83 Schiffe als Modelle zum Drehen.')}</p>
         <a class="all" href="${links.liners}">${t('Open the map','Karte öffnen')}</a><nav aria-label="${t('More on the liners','Mehr zu den Linern')}"><a href="${fleet}">${t('All models','Alle Modelle')}</a>${[['1912 Sinking of the Titanic','Titanic'],['1915 Sinking of the Lusitania','Lusitania'],['1956 The Andrea Doria and the Stockholm collide','Andrea Doria']].map(([event,name])=>`<a href="${links.history}?event=${encodeURIComponent(event)}">${name}</a>`).join('')}</nav></div>
       <ul aria-label="${t('Liners','Liner')}">${startLiners.map(([id,name,year])=>`<li><a href="${links.ships}?ship=${id}"><img src="./${linerPicture(id)}" alt="" loading="lazy"><strong>${name}</strong><small>${year}</small></a></li>`).join('')}</ul></section>`
     const plane=id=>links.aviation+'&aviation='+id
@@ -201,7 +202,7 @@ export function createStart(go){
       <div class="about">${title({name:t('Ships, aircraft and armies','Schiffe, Flugzeuge und Armeen'),to:links.ships})}
         <p>${t('Thousands of ships, 69 aircraft, 20 airships, 52 tanks, 144 guns and engines of war since antiquity and 62 units of soldiers, each a model to turn, with facts and sources.','Tausende Schiffe, 69 Flugzeuge, 20 Luftschiffe, 52 Panzer, 144 Geschütze seit der Antike und 62 Einheiten von Soldaten, alle als Modelle zum Drehen, mit Fakten und Quellen.')}</p>
         <a class="all" href="${links.ships}">${t('Open the register','Register öffnen')}</a><nav aria-label="${t('Parts of the register','Teile des Registers')}">${[['?part=ships','Ships','Schiffe'],['?part=planes','Aircraft','Flugzeuge'],['?part=airships','Airships','Luftschiffe'],['?type=tank','Tanks','Panzer'],['?type=cannon','Cannons','Kanonen'],['?type=greek','Greeks','Griechen'],['?type=roman','Romans','Römer'],['?part=units','All soldiers','Alle Soldaten']].map(([to,en,de])=>`<a href="${links.ships}${to}">${t(en,de)}</a>`).join('')}<a href="${links.models}">${t('All models of the atlas','Alle Modelle des Atlas')}</a></nav></div>
-      <ul aria-label="${t('Models','Modelle')}">${startRegister.map(([id,image,name,years])=>`<li><a href="${links.ships}?ship=${id}"><img src="./${image}.webp" alt="" loading="lazy"><strong>${t(name[0],name[1]||name[0])}</strong><small>${years[1]?spanText(years):year(years[0])}</small></a></li>`).join('')}</ul></section>`
+      <ul aria-label="${t('Models','Modelle')}">${startRegister.map(([id,image,name,years])=>`<li><a href="${links.ships}?ship=${id}"><img src="./${image}.webp" alt="" loading="lazy"><strong>${t(name[0],name[1]||name[0])}</strong><small>${years[1]?spanText(years):years[0]<0?year(years[0]):years[0]}</small></a></li>`).join('')}</ul></section>`
     const gun=id=>links.ships+'?ship='+id
     const firing=`<section class="feature firing"><a class="cover" href="${gun(startFiring[0][0])}"><img src="./start/firing/cover.webp" alt="" loading="lazy"><span>${t('A broadside of the Victory','Eine Breitseite der Victory')}</span></a>
       <div class="about">${title({name:t('Fire the guns','Feuer frei'),to:gun(startFiring[0][0])})}
@@ -228,9 +229,9 @@ export function createStart(go){
         <p>${t('Fly over three great cities as they once stood, down to the single house, and watch them grow through the years.','Fliegen Sie über drei große Städte, wie sie einst standen, bis hinab zum einzelnen Haus, und sehen Sie zu, wie sie über die Jahre wachsen.')}</p></div></div>
       <ol>${startCities.map(([to,image,years,name,text])=>`<li><a href="${to}"><img src="./start/${image}.webp" alt="" loading="lazy"><strong>${t(...name)}</strong><small>${spanText(years)}</small><span>${t(...text)}</span></a></li>`).join('')}</ol></section>`
     const engine=id=>links.history+'?specials='+id
-    const engines=`<section class="wide cities3d engines"><div class="head"><div>${title({name:t('Engines at work','Maschinen in Bewegung'),to:engine('running')})}
-        <p>${t('Look inside the engines that changed the world. Slow them down, turn them by hand, or follow a tour from part to part.','Schauen Sie in die Maschinen, die die Welt veränderten. Machen Sie sie langsamer, drehen Sie sie von Hand oder folgen Sie einem Rundgang von Teil zu Teil.')}</p></div></div>
-      <ol>${startEngines.map(({id,year,picture,name,text})=>`<li><a href="${engine(id)}"><img src="${picture}" alt="" loading="lazy" data-engine="${id}"><strong>${t(...name)}</strong><small>${year}</small><span>${t(...text)}</span></a></li>`).join('')}</ol></section>`
+    const engines=`<section class="wide cities3d engines"><div class="head"><div>${title({name:t('Machines at work','Maschinen in Bewegung'),to:engine('running')})}
+        <p>${t('Seven machines that changed the world, cut open and running, from Watt to Diesel.','Sieben Maschinen, die die Welt veränderten, aufgeschnitten und in Bewegung, von Watt bis Diesel.')}</p></div></div>
+      <ol>${machines.map(({id,year,picture,kind})=>`<li><a href="${engine(id)}"><img src="${picture}" alt="" loading="lazy" data-engine="${id}"><strong>${t(...kind)}</strong><small>${year}</small></a></li>`).join('')}</ol></section>`
     const historian=id=>links.historians+'&historians='+id
     const historians=`<section class="wide monks historians"><div class="head"><div>${title({name:t('Greek and Roman historians','Griechische und römische Historiker'),to:historian('cards')})}
         <p>${t('49 writers from Hecataeus to Procopius: their lives and works, the journeys they made, and what they say about the events on the map.','49 Autoren von Hekataios bis Prokop: ihr Leben und ihre Werke, ihre Reisen und was sie über die Ereignisse auf der Karte sagen.')}</p></div>
@@ -248,8 +249,8 @@ export function createStart(go){
         <a class="all" href="${links.civilisations}">${t('Open the comparison','Vergleich öffnen')}</a><nav aria-label="${t('Technologies','Technologien')}">${[['writing','Writing','Schrift'],['numbers','Numbers','Zahlen'],['wheel','Wheel','Rad'],['iron','Iron','Eisen'],['paper','Paper','Papier']].map(([id,en,de])=>`<a href="${links.civilisations}?tech=${id}">${t(en,de)}</a>`).join('')}</nav></div></section>`
     const science=`<section class="feature science"><a class="cover" href="${links.science}">${picture('science')}<span>${t('From Copernicus’ Sun to a black hole','Von Kopernikus’ Sonne bis zum Schwarzen Loch')}</span></a>
       <div class="about">${title({name:t('Science and discoveries','Wissenschaft und Entdeckungen'),to:links.science})}
-        <p>${t('387 discoveries and inventions in time, with pictures and sources: plants, animals, medicine, stars and numbers, and over a hundred by Greeks and Romans.','387 Entdeckungen und Erfindungen in der Zeit, mit Bildern und Quellen: Pflanzen, Tiere, Medizin, Sterne und Zahlen, und über hundert von Griechen und Römern.')}</p>
-        <a class="all" href="${links.science}">${t('Open the section','Bereich öffnen')}</a><nav aria-label="${t('More on science','Mehr zur Wissenschaft')}">${[['field=plants','Plants','Pflanzen'],['field=animals','Animals','Tiere'],['culture=greek','Greeks','Griechen'],['culture=roman','Romans','Römer']].map(([to,en,de])=>`<a href="${links.science}?${to}">${t(en,de)}</a>`).join('')}<a href="${links.history}?area=ś">${t('On the map','Auf der Karte')}</a></nav></div>
+        <p>${t('535 discoveries and inventions from Egyptian papyri to the Webb telescope, with pictures and sources, over a hundred of them by Greeks and Romans. Nine paths tell how one led to the next.','535 Entdeckungen und Erfindungen von ägyptischen Papyri bis zum Webb-Teleskop, mit Bildern und Quellen, über hundert davon von Griechen und Römern. Neun Pfade erzählen, wie eine zur nächsten führte.')}</p>
+        <a class="all" href="${links.science}">${t('Open the section','Bereich öffnen')}</a><nav aria-label="${t('More on science','Mehr zur Wissenschaft')}">${startFields.map(([id,en,de,colour])=>`<a class="field" style="--tone:${colour}" href="${links.science}?field=${id}">${t(en,de)}</a>`).join('')}<a href="${links.science}?culture=greek">${t('Greeks','Griechen')}</a><a href="${links.science}?culture=roman">${t('Romans','Römer')}</a><a href="${links.history}?area=ś">${t('On the map','Auf der Karte')}</a></nav></div>
       <ul aria-label="${t('Discoveries','Entdeckungen')}">${startScience.map(([key,image,years,...name])=>`<li><a href="${links.science}?entry=${encodeURIComponent(key)}"><img src="./science/${image}.webp" alt="" loading="lazy"><strong>${t(...name)}</strong><small>${t(...years)}</small></a></li>`).join('')}</ul></section>`
     const raid=id=>links.raids+'&raids='+encodeURIComponent(id)
     const raids=`<section class="feature raids"><a class="cover" href="${links.raids}">${picture('raids')}<span>${t('Share of the dwellings destroyed in each city by 1945','Anteil der zerstörten Wohnungen je Stadt bis 1945')}</span></a>
@@ -263,9 +264,23 @@ export function createStart(go){
         <p>${t(...text)}</p></div>
         <nav aria-label="${t(...name)}">${views.map(([id,en,de])=>`<a href="${to(id)}">${t(en,de)}</a>`).join('')}<a href="${links.history}?area=${area}">${t('On the map','Auf der Karte')}</a></nav></div>
       <ol>${people.map(([key,en,de,when,wann])=>`<li><a href="${to(key)}"><img src="./lineages/${file}/${key}-s.webp" alt="" loading="lazy"><strong>${t(en,de||en)}</strong><small>${t(when,wann||when)}</small></a></li>`).join('')}</ol></section>`
-    }).join('')
+    })
+    // Sections of one subject share a place, each under a tab of its own: [name, colour, section]. Pictures behind a closed tab are not loaded.
+    const tabbed=(id,name,all)=>{
+      const open=Math.min(opened[id]??=0,all.length-1)
+      return `<div class="bundle"><div class="groupTabs" role="tablist" aria-label="${name}" data-section="${id}">${all.map(([name,tone],i)=>`<button type="button" role="tab" id="${id}Tab${i}" aria-controls="${id}Group${i}" aria-selected="${i===open}" tabindex="${i===open?0:-1}" style="--tone:${tone}">${name}</button>`).join('')}</div>
+        ${all.map(([,,section],i)=>`<div role="tabpanel" id="${id}Group${i}" aria-labelledby="${id}Tab${i}"${i===open?'':' hidden'}>${section}</div>`).join('')}</div>`
+    }
     const [first,...others]=all.filter(s=>s.tabs).map(wide)
-    q('.sectionCards').innerHTML=first+'<section class="studio"></section>'+engines+cities3d+others[0]+moon+flyovers+aviation+register+firing+seaBattles+shipDetails+liners+historians+ruled+monks+science+civilisations+worldwars+raids+others.slice(1).join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
+    q('.sectionCards').innerHTML=first+'<section class="studio"></section>'+engines+cities3d+others[0]+moon
+      +tabbed('models',t('Ships, aircraft and armies','Schiffe, Flugzeuge und Armeen'),[
+        [t('All models','Alle Modelle'),'#5d7a28',register],[t('Fire the guns','Feuer frei'),'#a3402f',firing],[t('Ships in detail','Schiffe im Detail'),'#1a6c80',shipDetails],
+        [t('Ocean liners','Ozeanliner'),'#2a6099',liners],[t('Early aviation','Frühe Luftfahrt'),'#8f5b10',aviation],['Zeppelin'+t('s','e'),'#64509c',flyovers]])
+      +tabbed('people',t('Rulers, writers and orders','Herrscher, Autoren und Orden'),[
+        [t('Emperors of Rome','Kaiser Roms'),'#9a3f78',ruled[0]],[t('Shōguns','Shōgune'),'#a3402f',ruled[1]],[t('Historians','Historiker'),'#8f5b10',historians],[t('Orders','Orden'),'#2a6099',monks]])
+      +tabbed('knowledge',t('Science and civilisations','Wissenschaft und Kulturen'),[[t('Science','Wissenschaft'),'#116654',science],[t('Civilisations','Kulturen'),'#8f5b10',civilisations]])
+      +tabbed('wars',t('Wars','Kriege'),[[t('Sea battles in 3D','Seeschlachten in 3D'),'#1a6c80',seaBattles],[t('World Wars','Weltkriege'),'#a3402f',worldwars],[t('Bombing war','Bombenkrieg'),'#5d6470',raids]])
+      +others.slice(1).join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
       .map(row=>`<div class="cards ${row[0].row}${row.length<3?' flat':row.length===4?' four':''}">${row.map(card).join('')}</div>`).join('')
     q('.studio').replaceWith(painters.el)
     painters.render()

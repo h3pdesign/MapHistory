@@ -6,6 +6,13 @@ export const watteau=story('watteau',{
   work:'watteau-pilgrimage-to-cythera',outline,line:'#3c2c20',
   artist:['Antoine Watteau','Antoine Watteau'],title:['Pilgrimage to Cythera','Einschiffung nach Kythera'],
   parts:['ground','sky','far','trees','hill','boat','couples'],primed:['#d6c096','#bca478'],under:[[44,38,26],[96,82,54],[158,138,96],[216,200,160]],
+  details:{
+    0:['Oil on canvas, 1.29 by 1.94 metres. It hangs in the Louvre in Paris.','Öl auf Leinwand, 1,29 mal 1,94 Meter. Das Bild hängt im Louvre in Paris.'],
+    1:['The Academy ranked painting: history at the top, landscape and still life at the bottom. In its records the clerk crossed out Watteau’s title and wrote instead: a fête galante.','Die Akademie ordnete die Malerei nach Rang: Geschichte oben, Landschaft und Stillleben unten. Im Protokoll strich der Schreiber Watteaus Titel und setzte dafür: ein galantes Fest.'],
+    3:['The hat, the shell and the staff belong to pilgrims on their way to Santiago. Here they walk for love. The bow and quiver of Cupid hang on the statue.','Hut, Muschel und Stab gehören zu Pilgern auf dem Weg nach Santiago. Hier wandern sie für die Liebe. An der Statue hängen Bogen und Köcher von Amor.'],
+    5:['In 1961 the scholar Michael Levey turned the old title round: they stand on the island already and are leaving. The roses on the statue would then be their thanks.','1961 drehte der Forscher Michael Levey den alten Titel um: Sie sind schon auf der Insel und brechen auf. Die Rosen an der Statue wären dann ihr Dank.'],
+    7:['The second version, in Charlottenburg Palace, is nearly as large and tells more: more couples, more cupids and a ship with a mast. Frederick the Great bought it.','Die zweite Fassung im Schloss Charlottenburg ist fast gleich groß und erzählt mehr: mehr Paare, mehr Amoretten und ein Schiff mit Mast. Friedrich der Große kaufte sie.']
+  },
   chapters:[
     ['1702','room','ground',[valenciennes,paris],
       ['A roofer’s son','Der Sohn eines Dachdeckers'],

@@ -74,9 +74,9 @@ VEL|0|cannonboat|Vellebich~Velebit|||||||||gunboats
 DAL|0|cannonboat|Dalmat|||||||||gunboats
 SEE|0|cannonboat|Seehund|||||||||gunboats
 REK|0|cannonboat|Reka|||||||||gunboats
-ELI|0|aviso|Kaiserin Elisabeth|||||||||repeater
-GRF|0|aviso|Greif|||||||||repeater
-AND|0|aviso|Andreas Hofer|||||||||repeater
+ELI|0|paddleaviso|Kaiserin Elisabeth|||||||||repeater
+GRF|0|paddleaviso|Greif|||||||||repeater
+AND|0|paddleaviso|Andreas Hofer|||||||||repeater
 CAR|1|carignano|Principe di Carignano|Rear-Admiral Giovanni Vacca||||||||vacca
 CAS|1|mariapia|Castelfidardo|||||||||vacca
 ANC|1|mariapia|Ancona|||||||||ancona
@@ -92,7 +92,7 @@ ADE|1|screwfrigate|Maria Adelaide|Vice-Admiral Giovanni Battista Albini||||||||a
 EMA|1|screwfrigate|Vittorio Emanuele|||||||||albini
 UMB|1|screwfrigate|Principe Umberto|||||||||albini
 GAE|1|screwfrigate|Gaeta|||||||||albini
-GOV|1|aviso|Governolo|||||||||governolo
+GOV|1|paddleaviso|Governolo|||||||||governolo
 `
 const fates={
   ferdinand:['Leads the wedge through the Italian line and sinks the Re d’Italia with her bow','Führt den Keil durch die italienische Linie und versenkt mit ihrem Bug die Re d’Italia'],
@@ -132,7 +132,7 @@ export default steamBattle({
     ['14:20',['Palestro blows up','Die Palestro explodiert'],['For three hours the crew of the Palestro have fought the fire. The magazines are flooded, but ammunition brought up for the battle has been forgotten. Captain Cappellini lets anyone leave who wishes. The crew stay with him. At about half past two the ship blows up. 19 of 230 men are saved.','Drei Stunden lang hat die Besatzung der Palestro gegen das Feuer gekämpft. Die Pulverkammern sind geflutet, doch die für die Schlacht heraufgeschaffte Munition wurde vergessen. Kapitän Cappellini stellt jedem frei zu gehen. Die Besatzung bleibt bei ihm. Gegen halb drei fliegt das Schiff in die Luft. 19 von 230 Mann werden gerettet.']],
     ['14:40',['Lissa is held','Lissa ist gehalten'],['At dusk Persano steers for Ancona. He first reports a victory and is later dismissed. Italy receives Venetia all the same, through Prussia’s victory on land. The first battle between fleets of ironclads makes the ram famous. For thirty years almost every new battleship gets one, though guns soon decide at a distance.','In der Dämmerung läuft Persano nach Ancona ab. Er meldet zuerst einen Sieg und wird später entlassen. Italien erhält Venetien trotzdem, durch Preußens Sieg an Land. Die erste Schlacht zwischen Panzerflotten macht den Rammsporn berühmt. Dreißig Jahre lang bekommt ihn fast jedes neue Linienschiff, obwohl bald die Geschütze auf Entfernung entscheiden.']]
   ],
-  ships,fates,types:{Ironclad:'ferdinand habsburg salamander kaisermax juan drache eugen carignano mariapia reditalia palestro affondatore terribile','Two-decker':'twodecker','Frigate or brig':'screwfrigate radetzky screwcorvette','Gunboat or boat':'aviso cannonboat'},
+  ships,fates,types:{Ironclad:'ferdinand habsburg salamander kaisermax juan drache eugen carignano mariapia reditalia palestro affondatore terribile','Two-decker':'twodecker','Frigate or brig':'screwfrigate radetzky screwcorvette','Gunboat or boat':'paddleaviso cannonboat'},
   burning:{KAI:['11:08','12:40'],PAL:['11:05','14:31'],ANC:['11:04','11:12']},
   sinking:{ITA:[4.6,4.97,-105,-4]},
   gone:{ITA:4.97,PAL:7.62},blast:{PAL:7.5},

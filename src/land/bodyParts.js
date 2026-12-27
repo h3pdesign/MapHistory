@@ -1,48 +1,67 @@
-// Head, hands and feet of the soldiers, and their firearms, blades and points. Used by soldiers.js; sizes in metres.
-const brass=['#d0a545','metal'],steel=['#aeb4b8','metal'],gun=['#3c4145','metal'],walnut=['#5a3822','wood'],hide=['#6d4526','leather'],sole=['#2a1d14','leather'],black=['#1b1b1d','leather']
+// Head, hands and feet of the soldiers. Used by soldiers.js; sizes in metres.
+const brass=['#d0a545','metal'],steel=['#aeb4b8','metal'],hide=['#6d4526','leather'],sole=['#2a1d14','leather'],black=['#1b1b1d','leather']
 const bell=(v,at,wide)=>Math.exp(-(((v-at)/wide)**2)),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),step=(a,b,v)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t)}
 
 // The head from chin to crown: height, half width, reach to the front, reach to the back.
-const skull=[[-.128,.012,.052,.0],[-.12,.03,.074,.004],[-.1,.05,.083,.03],[-.07,.061,.081,.056],[-.04,.068,.085,.076],[0,.074,.088,.09],[.04,.077,.092,.098],[.07,.074,.085,.093],[.095,.061,.066,.075],[.114,.038,.04,.046],[.124,.012,.012,.014]]
+const skull=[[-.107,.012,.05,0],[-.103,.028,.069,.002],[-.093,.043,.079,.012],[-.078,.0485,.0815,.031],[-.06,.0565,.082,.053],[-.04,.0635,.083,.069],[-.015,.0695,.084,.082],[.01,.0715,.085,.09],[.035,.073,.0875,.095],[.06,.072,.087,.095],[.085,.064,.077,.086],[.105,.048,.056,.065],[.118,.028,.032,.038],[.124,.008,.009,.011]]
 const row=y=>{let i=skull.findIndex(r=>r[0]>=y);i=clamp(i<0?skull.length-1:i,1,skull.length-1);const at=j=>skull[clamp(j,0,skull.length-1)],[a,b,c,d]=[at(i-2),at(i-1),at(i),at(i+1)],t=clamp((y-b[0])/(c[0]-b[0]));return [1,2,3].map(k=>Math.max(.001,b[k]+.5*t*(c[k]-a[k]+t*(2*a[k]-5*b[k]+4*c[k]-d[k]+t*(3*(b[k]-c[k])+d[k]-a[k])))))}
 /** What brow, eyes, nose, cheeks, mouth and chin add to the front. */
 function features(y,z){
-  const q=Math.abs(z),t=clamp((.028-y)/.05),below=y<-.022?Math.exp(-(((y+.022)/.005)**2)):1
-  return .006*bell(y,.034,.009)*bell(q,.026,.024)-.011*bell(y,.016,.011)*bell(q,.031,.015)+(y<.034?(.004+.021*t)*below*Math.exp(-((z/(.0065+.005*t))**2)):0)
-    +.007*bell(y,-.0195,.007)*bell(q,.0125,.006)+.006*bell(y,-.006,.017)*bell(q,.046,.016)-.003*bell(y,-.034,.006)*bell(q,0,.02)
-    +.0055*bell(y,-.0445,.0045)*bell(q,0,.019)-.0035*bell(y,-.0505,.0022)*bell(q,0,.021)+.006*bell(y,-.0575,.0048)*bell(q,0,.015)-.0045*bell(y,-.069,.006)*bell(q,0,.018)+.007*bell(y,-.092,.014)*bell(q,0,.02)
+  const q=Math.abs(z),t=clamp((.03-y)/.046),below=y<-.018?Math.exp(-(((y+.018)/.0045)**2)):1
+  return .0055*bell(y,.034,.009)*bell(q,.024,.022)-.0125*bell(y,.0125,.0115)*bell(q,.031,.015)+(y<.036?(.003+.0205*t**1.15)*below*Math.exp(-((z/(.0062+.0042*t))**2)):0)
+    +.0085*bell(y,-.0155,.0058)*bell(q,.0118,.0052)+.0055*bell(y,-.009,.015)*bell(q,.044,.015)-.0035*bell(y,-.044,.014)*bell(q,.047,.013)-.0014*bell(q-.017+(y+.018)*.45,0,.004)*bell(y,-.031,.013)
+    -.0012*bell(y,-.03,.007)*bell(q,0,.004)+.0055*bell(y,-.0405,.0045)*bell(q,0,.019)+.006*bell(y,-.0515,.005)*bell(q,0,.016)-.0045*bell(y,-.0458,.0017)*bell(q,0,.02)-.0045*bell(y,-.0635,.006)*bell(q,0,.017)+.0065*bell(y,-.085,.012)*bell(q,0,.018)
 }
 const E=.92
-const surface=(y,z)=>{const [w,f]=row(y),s=clamp(Math.abs(z)/w)**(1/E),c=Math.sqrt(1-s*s);return f*c**E+features(y,z)*Math.min(1,c*3)}
+/** How far the face reaches to the front at a height and a place to the side. */
+export const surface=(y,z)=>{const [w,f]=row(y),s=clamp(Math.abs(z)/w)**(1/E),c=Math.sqrt(1-s*s);return f*c**E+features(y,z)*Math.min(1,c*3)}
 /** Rings of the head. grow tells how far hair or beard stands out at a height, an angle from the front and a place to the side. */
-const rings=(ys,n,grow)=>ys.map(y=>{const [w,f,b]=row(y);return Array.from({length:n},(_,i)=>{const u=i/n*2-1,a=Math.PI*Math.sign(u)*Math.abs(u)**1.35,c=Math.cos(a),s=Math.sin(a),z=w*Math.sign(s)*Math.abs(s)**E,d=grow?grow(y,a,z):0;return [(c>0?f:b)*Math.sign(c)*Math.abs(c)**E+(c>0?features(y,z)*Math.min(1,c*3):0)+d*c,y+(grow&&y>.09?d*(y-.09)*20:0),z+d*s]})})
+const rings=(ys,n,grow)=>ys.map(y=>{const [w,f,b]=row(y);return Array.from({length:n},(_,i)=>{const u=i/n*2-1,a=Math.PI*Math.sign(u)*Math.abs(u)**1.5,c=Math.cos(a),s=Math.sin(a),z=w*Math.sign(s)*Math.abs(s)**E,d=grow?grow(y,a,z):0;return [(c>0?f:b)*Math.sign(c)*Math.abs(c)**E+(c>0?features(y,z)*Math.min(1,c*3):0)+d*c,y+(grow&&y>.09?d*(y-.09)*20:0),z+d*s]})})
 const range=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1))
+const faceRows=[...range(-.107,-.068,8),...range(-.0645,-.02,20),...range(-.0175,.04,17),...range(.048,.124,9)]
+/** Lies on the face between a lower and an upper line, each [height, place to the side]. */
+const onFace=(k,low,high,look,out=.0013)=>{const at=([y,z],d)=>[surface(y,z)+d,y,z];k.loft(low.map((p,i)=>{const q=high[i],m=p.map((v,j)=>(v+q[j])/2);return [at(p,-.002),at(p,out*.55),at(m,out),at(q,out*.55),at(q,-.002)]}),look,{smooth:true})}
 
+/** o.hair, o.eyes: colours; o.beard, o.moustache (true, curl or long); o.head bare shows all hair; o.curls: rolled hair at the temples. */
 export function head(k,o,seed,skin){
-  const {ball,tube,bar,loft}=k,tone=o.hair||['#4b3020','#3a2418','#5f3f26'][seed%3],hair=[tone,'fur'],lip=['#a9695a','skin'],lid=['#b17f61','skin']
-  tube([[-.014,-.16,0],[-.008,-.11,0],[-.006,-.05,0]],[[.056,.056],[.05,.052],[.052,.056]],skin,{n:18})
-  for(const s of [-1,1])tube([[-.03,-.06,.045*s],[.012,-.1,.034*s],[.036,-.15,.012*s]],[.009,.012,.008],skin,{n:8})
-  loft(rings([...range(-.128,-.074,8),...range(-.07,.038,50),...range(.044,.124,11)],52),skin,{smooth:true})
+  const {ball,tube,loft,at}=k,tone=o.hair||['#4b3020','#33211a','#6b4a2c'][seed%3],hair=[tone,'fur'],dark=o.brows||(o.curls?'#4b3626':tone),lip=o.lip||['#b07a65','skin'],lid=o.lid||['#b98a6c','skin']
+  tube([[-.012,-.17,0],[-.01,-.1,0],[-.008,-.04,0]],[[.056,.058],[.051,.053],[.052,.056]],skin,{n:16,steps:3,relief:(u,w)=>.003*bell(Math.sin(w),1,.4)*bell(u,.6,.2)})
+  for(const s of [-1,1])tube([[-.028,-.045,.05*s],[.012,-.1,.032*s],[.036,-.155,.012*s]],[.008,.011,.007],skin,{n:7,steps:3})
+  loft(rings(faceRows,46),skin,{smooth:true})
   for(const s of [-1,1]){
-    const z=.031*s,y=.016,x=surface(y,z)
-    ball([x-.0015,y,z],[.0075,.0072,.0125],['#ded8cd','skin'],{n:14});ball([x+.0043,y,z-.001*s],[.0025,.0052,.0052],[o.eyes||(o.sandals||o.hair?'#4b3524':['#4b3524','#54697a','#5b6147'][seed%3]),'skin'],{n:12});ball([x+.0062,y,z-.001*s],[.001,.0024,.0024],['#0d0b0a','skin'],{n:8})
-    tube([[x-.002,y+.0005,z-.0145*s],[x+.0052,y+.0072,z-.004*s],[x+.0035,y+.007,z+.006*s],[x-.005,y+.0005,z+.0155*s]],[.002,.0029,.0029,.002],lid,{n:7});tube([[x-.001,y-.001,z-.0135*s],[x+.004,y-.0068,z],[x-.005,y-.001,z+.0145*s]],[.0016,.0019,.0016],lid,{n:6})
-    tube([[surface(.034,.012*s)+.001,.0335,.012*s],[surface(.039,.03*s)+.002,.0395,.03*s],[surface(.035,.047*s)+.001,.035,.047*s]],[[.0035,.0035],[.0042,.004],[.002,.0025]],hair,{n:7})
+    const z=.0305*s,y=.0115,x=surface(y,z)+.0012
+    // Eyeball, iris and pupil between two lids
+    ball([x-.0055,y,z],[.0105,.009,.0135],['#dcd5c8','skin'],{n:12});ball([x+.0032,y,z-.0006*s],[.0021,.0054,.0054],[o.eyes||(o.sandals||o.hair?'#4b3524':['#4b3524','#5a7080','#5f6547'][seed%3]),'skin'],{n:10});ball([x+.0049,y,z-.0006*s],[.0008,.0024,.0024],['#0d0b0a','skin'],{n:7})
+    at([x-.0055,y,z],[.12*s,0,-.12],()=>{ball([0,0,0],[.0125,.0112,.0158],skin,{n:14,to:1.27});ball([0,0,0],[.0119,.0106,.0152],skin,{n:14,from:Math.PI-1.05})})
+    tube([[x-.0035,y+.0006,z-.0133*s],[x+.0052,y+.0044,z-.004*s],[x+.0035,y+.0042,z+.006*s],[x-.0045,y+.0004,z+.0145*s]],[.0006,.0011,.0011,.0006],['#3a261c','skin'],{n:4,steps:3})
+    onFace(k,[[.0305,.0125*s],[.034,.024*s],[.0355,.036*s],[.031,.0485*s]],[[.0365,.0115*s],[.0405,.024*s],[.0405,.037*s],[.0325,.049*s]],[dark,'fur'],.0032)
     // Ear with its rim
-    tube([[.004,-.022,.069*s],[-.004,-.01,.08*s],[-.016,.016,.086*s],[-.008,.033,.082*s],[.005,.026,.076*s],[.008,.006,.073*s]],[.006,.0055,.005,.005,.0045,.004],skin,{n:7});ball([-.002,.006,.075*s],[.012,.02,.006],lid,{n:10})
-    ball([surface(-.023,.0095*s)-.002,-.0255,.0085*s],[.0045,.0024,.0035],['#5d3a2c','skin'],{n:7})
+    tube([[.004,-.024,.0665*s],[-.004,-.013,.0765*s],[-.015,.012,.0825*s],[-.008,.029,.079*s],[.004,.023,.0735*s],[.007,.005,.071*s]],[.0055,.0052,.0047,.0047,.0042,.0035],skin,{n:6,steps:3});ball([-.003,.003,.0725*s],[.0115,.019,.0055],lid,{n:8})
+    ball([surface(-.0195,.0085*s)-.0022,-.0215,.008*s],[.004,.002,.003],['#5d3a2c','skin'],{n:6})
   }
-  tube([-1,-.45,0,.45,1].map(s=>[surface(-.045,.021*s)+(s?.0004:-.0003),-.0465+(Math.abs(s)===.45?.0022:0)-(Math.abs(s)===1?.003:0),.021*s]),[.0012,.0027,.0024,.0027,.0012],lip,{n:7});tube([-1,0,1].map(s=>[surface(-.057,.018*s)+.0002,-.0565+Math.abs(s)*.006,.018*s]),[.0012,.0035,.0012],lip,{n:7})
+  const side=[-.0215,-.013,-.0045,0,.0045,.013,.0215]
+  onFace(k,side.map((z,i)=>[[-.0465,-.0462,-.0465,-.0462,-.0465,-.0462,-.0465][i],z]),side.map((z,i)=>[[-.0455,-.0405,-.0368,-.0382,-.0368,-.0405,-.0455][i],z]),lip);onFace(k,side.map((z,i)=>[[-.0475,-.0525,-.056,-.0565,-.056,-.0525,-.0475][i],z]),side.map((z,i)=>[i%6?-.0463:-.0468,z]),lip,.0015)
   const strand=(y,a)=>.0016*Math.sin(a*46+Math.sin(y*90)*2)+.0012*Math.sin(a*23+y*160)
-  if(o.head!=='bare')loft(rings(range(-.075,.1,26),72,(y,a)=>{const q=Math.abs(a),in_=Math.max(step(.05,.07,y),step(1.42,1.62,q)*step(-.075+Math.max(0,q-2)*-.0,-.045,y));return -.009+in_*(.0155+strand(y,a))}),hair,{smooth:true})
-  else loft(rings(range(-.08,.124,32),72,(y,a)=>{const q=Math.abs(a),in_=Math.max(step(.052,.074,y+.006*Math.sin(a*9)),step(1.3,1.55,q)*step(-.08,-.05,y));return -.009+in_*(.021+strand(y,a)*2)}),hair,{smooth:true})
-  if(o.beard)loft(rings(range(-.128,-.012,36),64,(y,a,z)=>{const q=Math.abs(a),mouth=bell(y,-.051,.0085)*bell(z,0,.02),edge=step(-.03,-.044,y+(q>.75?-.03*step(.75,1.4,q):0)),in_=edge*(1-step(1.45,1.7,q))*(1-clamp(mouth*1.6));return -.008+in_*(.019+strand(y,a)*1.6+.008*step(-.08,-.12,y))}),hair,{smooth:true})
-  if(o.beard)tube([[.055,-.105,0],[.072,-.135,0],[.068,-.165,0]],[[.036,.03],[.03,.024],[.008,.008]],hair,{n:16,steps:6,relief:(u,w)=>.002*Math.sin(w*9+u*14)})
-  if(o.moustache)for(const s of [-1,1])for(let i=0;i<3;i++)tube([[surface(-.036,.003*s)+.003,-.034-i*.0025,.002*s],[surface(-.04,.017*s)+.0045-i*.0006,-.0375-i*.003,.017*s],[surface(-.045,.032*s)+.003,-.044+(o.moustache==='curl'?.01:-.003*i),.034*s]],[.0032,.0036,.0012],hair,{n:6})
+  if(o.head!=='bare')loft(rings(range(-.075,.1,18),52,(y,a)=>{const q=Math.abs(a),in_=Math.max(step(.05,.07,y),step(1.42,1.62,q)*step(-.075,-.045,y));return -.009+in_*(.0155+strand(y,a))}),hair,{smooth:true})
+  else loft(rings(range(-.08,.124,26),64,(y,a)=>{const q=Math.abs(a),in_=Math.max(step(.052,.074,y+.006*Math.sin(a*9)),step(1.3,1.55,q)*step(-.08,-.05,y));return -.009+in_*(.021+strand(y,a)*2)}),hair,{smooth:true})
+  // Hair rolled over the ears
+  if(o.curls)for(const s of [-1,1])for(let i=0;i<o.curls;i++){const y=.004-i*.024;tube([[.02,y,.082*s],[-.01,y-.001,.087*s],[-.045,y-.002,.084*s]],[.0105,.0125,.0105],hair,{n:9,steps:3,relief:(u,w)=>.001*Math.sin(w*5+u*30)})}
+  if(o.beard){const long=o.beard==='long'?1:o.beard==='short'?.35:.7;loft(rings(range(-.107,-.008,26),48,(y,a,z)=>{const q=Math.abs(a),mouth=bell(y,-.0465,.0085)*bell(z,0,.021),edge=step(-.026,-.04,y+(q>.75?-.034*step(.75,1.4,q):0)),in_=edge*(1-step(1.45,1.7,q))*(1-clamp(mouth*1.6));return -.008+in_*(.011+.011*long+strand(y,a)*1.6+.008*long*step(-.07,-.105,y))}),hair,{smooth:true})
+    if(o.beard!=='short')tube([[.05,-.088,0],[.068,-.118,0],[.066,-.118-.045*long,0]],[[.036,.03],[.03,.024],[.008,.008]],hair,{n:12,steps:4,relief:(u,w)=>.002*Math.sin(w*9+u*14)})}
+  if(o.moustache)for(const s of [-1,1])for(let i=0;i<3;i++){const end=o.moustache==='curl'?.012:o.moustache==='long'?-.02:-.002;tube([[surface(-.031,.002*s)+.002,-.0305-i*.0024,.0015*s],[surface(-.036,.017*s)+.0042-i*.0005,-.0345-i*.0026,.017*s],[surface(-.043,.033*s)+.003,-.042+end-i*.002,.036*s]],[.0028,.0034,.0009],[dark,'fur'],{n:5,steps:3})}
 }
 
-/** A plate that lies on the head where cover(height, angle from the front, place to the side) is above a half, like the cheeks of a helmet. */
-export const shell=(k,look,from,to,cover,out=.013)=>k.loft(rings(range(from,to,Math.round((to-from)/.0035)),110,(y,a,z)=>-.016+(out+.016)*step(.35,.65,cover(y,Math.abs(a),Math.abs(z)))),look,{smooth:true})
+/** A strap from the temples to below the chin, close to the cheeks. */
+export function chinStrap(k,look,wide=.007,low=-.108,from=.03){
+  const path=s=>[[.012,from,.09*s],[.018,-.01,.0775*s],[surface(-.045,.057*s)+.002,-.05,.063*s],[surface(-.08,.04*s)+.003,-.082,.045*s]]
+  k.tube([...path(-1),[.052,low,0],...path(1).reverse()],Array(9).fill([wide,.0022]),look,{n:6,steps:3,across:[1,0,0]})
+}
+
+/**
+ * A plate that lies on the head. inside(height, angle from the front, place to the side) is how many metres a place lies within its edge.
+ * It rises from below the skin at the edge, so that the edge is smooth however coarse the rows are.
+ */
+export const shell=(k,look,from,to,inside,out=.013,n=84)=>k.loft(rings(range(from,to,Math.max(3,Math.round((to-from)/.0045))),n,(y,a,z)=>-.016+(out+.016)*step(-.003,.003,inside(y,Math.abs(a),Math.abs(z)))),look,{smooth:true})
 
 /** A hand. grip is the direction of what it holds, or null for a hand that hangs. from is the place of the elbow. */
 export function hand(k,at,from,side,look,grip,thick=.016){
@@ -83,32 +102,3 @@ export function foot(k,kind,look,skin,turn=0,side=1,laced=true){
   })
 }
 
-const across=(x,y,h,w,n=14,p=.75)=>Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2,c=Math.cos(a),s=Math.sin(a);return [x,y+h*Math.sign(s)*Math.abs(s)**p,w*Math.sign(c)*Math.abs(c)**p]})
-/** A blade with a ridge or a fuller, along x: rows of [place, half width, height of the middle line]. */
-export const blade=(k,rows,thick,look=steel)=>k.loft(rows.map(([x,w,y=0])=>[[x,y+w,0],[x,y+w*.25,thick],[x,y-w*.25,thick],[x,y-w,0],[x,y-w*.25,-thick],[x,y+w*.25,-thick]]),look)
-/** The point of a spear on its socket, from x on. */
-export const point=(k,x,long,wide,look=steel)=>{k.bar([x-.07,0,0],[x+.02,0,0],wide*.42,look,wide*.3,10);blade(k,[[x,wide*.25],[x+long*.12,wide*.6],[x+long*.32,wide],[x+long*.6,wide*.72],[x+long*.86,wide*.3],[x+long,.0008]],wide*.24,look)}
-
-/** A musket or rifle, lying along x with its wrist at the origin and the barrel above. */
-export function firearm(k,{long,butt=.36,barrel=gun,wood=walnut,flint=false,bands=2,bayonet=0,kind='sword',cover=true,sling=false,magazine=0,stockTo=.9}){
-  const {loft,bar,tube,box,ball,turned,ring}=k,end=long-butt,fore=end*stockTo
-  loft([across(-butt,-.052,.062,.021),across(-butt+.05,-.047,.056,.022),across(-butt*.6,-.03,.042,.02),across(-butt*.32,-.012,.026,.017),across(-.05,-.002,.0185,.0155),across(.02,-.003,.021,.017),across(.07,-.004,.024,.021),across(.16,-.004,.0235,.021),across(.24,-.003,.019,.018),across(fore*.7,0,.0165,.0165),across(fore,.002,.013,.014)],wood,{smooth:true})
-  loft([across(-butt-.006,-.052,.063,.0215),across(-butt+.004,-.052,.0635,.022)],flint?brass:steel)
-  bar([.03,.0135,0],[end,.0135,0],flint?.0125:.0118,barrel,.009,14);bar([end-.001,.0135,0],[end+.0015,.0135,0],.0055,['#0b0b0c','rubber'],.0055,10)
-  if(!flint&&cover)loft([across(.17,.012,.0165,.017,12,1),across(fore*.82,.012,.0145,.015,12,1)],wood)
-  for(let i=0;i<bands;i++){const x=.3+(fore-.33)*(bands===1?1:i/(bands-1));loft([across(x-.008,.004,.0215-i*.001,.0195-i*.001,14,1),across(x+.008,.004,.021-i*.001,.019-i*.001,14,1)],flint&&barrel[0]!==gun[0]?barrel:flint?brass:gun)}
-  // Trigger and its guard
-  tube([[-.035,-.017,0],[-.02,-.045,0],[.02,-.047,0],[.045,-.022,0]],[[.005,.002],[.006,.002],[.006,.002],[.005,.002]],flint?brass:gun,{n:6});tube([[.008,-.018,0],[.004,-.03,0],[.01,-.04,0]],[.003,.0025,.002],gun,{n:5})
-  if(flint){
-    box([.045,.0,.0195],[.13,.026,.005],steel);tube([[.02,.006,.024],[.012,.03,.025],[.03,.046,.024],[.044,.038,.023]],[.006,.006,.0055,.004],steel,{n:7});box([.05,.037,.022],[.014,.007,.012],['#6b6459','iron']);tube([[.078,.012,.023],[.07,.03,.023],[.075,.045,.022]],[[.008,.003],[.008,.003],[.006,.003]],steel,{n:6,across:[0,0,1]});box([.068,.01,.026],[.026,.008,.012],brass)
-    bar([.2,-.0195,0],[end-.03,-.009,0],.0042,steel,.0036,7);ball([end-.03,.0265,0],[.007,.004,.002],brass,{n:6})
-  }else{
-    // Bolt, magazine and sights
-    bar([-.045,.0165,0],[.13,.0165,0],.0145,gun,.0145,12);bar([-.062,.0165,0],[-.045,.0165,0],.009,steel,.012,10);tube([[.0,.0165,.012],[.0,.008,.036],[.004,-.012,.044]],[.0042,.0042,.0042],steel,{n:7});ball([.005,-.017,.045],.0085,steel,{n:9})
-    if(magazine)k.pad([.075,-.02-magazine/2,0],[.072,magazine,.024],gun,[],.004)
-    box([.21,.031,0],[.045,.008,.013],gun);box([.224,.038,0],[.004,.01,.012],gun);box([end-.02,.03,0],[.01,.015,.003],gun);bar([fore-.02,-.004,0],[end-.03,-.001,0],.003,steel,.003,6)
-  }
-  if(sling)tube([[-butt*.62,-.075,0],[-.03,-.075,0],[.17,-.055,0],[.36,-.018,0]],[[.012,.002],[.013,.002],[.013,.002],[.011,.002]],hide,{n:6,across:[0,0,1]})
-  if(bayonet&&kind==='socket'){bar([end-.075,.0135,0],[end-.005,.0135,0],.0145,steel,.0145,12);tube([[end-.03,.0135,.012],[end-.015,.0135,.03],[end+.02,.012,.034]],[.006,.0055,.006],steel,{n:7});k.at([0,.012,.034],[Math.PI/2,0,0],()=>blade(k,[[end+.015,.007],[end+.05,.0115],[end+bayonet*.75,.0075],[end+bayonet,.0006]],.004))}
-  else if(bayonet){bar([end-.1,-.012,0],[end+.012,-.012,0],.0115,kind==='brass'?brass:walnut,.011,10);box([end+.012,.0,0],[.008,.05,.014],kind==='brass'?brass:steel);k.at([0,-.012,0],[],()=>blade(k,kind==='needle'?[[end+.016,.007],[end+bayonet*.8,.0055],[end+bayonet,.0006]]:[[end+.016,.0115],[end+bayonet*.8,.0105],[end+bayonet,.0008]],.0035))}
-}

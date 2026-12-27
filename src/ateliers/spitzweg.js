@@ -6,6 +6,13 @@ export const spitzweg=story('spitzweg',{
   work:'spitzweg-the-poor-poet',outline,line:'#3a2c20',
   artist:['Carl Spitzweg','Carl Spitzweg'],title:['The Poor Poet','Der arme Poet'],
   parts:['ground','wall','roof','window','floor','stove','umbrella','bed','poet','books'],primed:['#dccca8','#c6b388'],under:[[42,30,20],[92,70,46],[152,122,84],[214,190,150]],
+  details:{
+    0:['Oil on canvas, 36.2 by 44.6 centimetres. It belongs to the Neue Pinakothek in Munich, a gift of his nephew Eugen in 1887.','Öl auf Leinwand, 36,2 mal 44,6 Zentimeter. Das Bild gehört der Neuen Pinakothek in München, ein Geschenk seines Neffen Eugen von 1887.'],
+    1:['For a model people have named the Munich poet Mathias Etenhueber, who lived a hundred years earlier and was always short of money.','Als Vorbild nannte man den Münchner Dichter Mathias Etenhueber, der hundert Jahre früher lebte und immer in Geldnot war.'],
+    4:['One of the big books is called Gradus ad Parnassum, steps to the mountain of the Muses. It was a school book for writing Latin verse.','Eines der großen Bücher heißt Gradus ad Parnassum, Stufen zum Berg der Musen. Es war ein Schulbuch für lateinische Verse.'],
+    6:['It was one of the first pictures he showed to the public. After the bad reviews he never signed one with his full name again, people say.','Es war eines der ersten Bilder, die er öffentlich zeigte. Nach den schlechten Kritiken soll er nie wieder mit vollem Namen unterschrieben haben.'],
+    7:['In 1976 the artist Ulay took the Berlin version off the wall and hung it in the flat of a Turkish family, as a protest. He gave it back the same day. In 1989 it was stolen for good.','1976 nahm der Künstler Ulay die Berliner Fassung von der Wand und hängte sie als Protest in die Wohnung einer türkischen Familie. Er gab sie am selben Tag zurück. 1989 verschwand sie endgültig.']
+  },
   chapters:[
     ['1833','room','ground',[munich],
       ['A pharmacist gives notice','Ein Apotheker kündigt'],
