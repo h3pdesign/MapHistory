@@ -78,7 +78,7 @@ struct FamilyTV: View {
             try? await Task.sleep(for:.milliseconds(60))
             guard let i=model.spot else {return}
             let b=model.drawing.boxes[i],wide=max(stage.width,size.width),high=max(stage.height,size.height)
-            let x=(wide-size.width)/2+Self.margin+(b.x+Self.box.width/2)*scale,y=(high-size.height)/2+Self.margin+(b.y+Self.box.height/2)*scale
+            let x=(wide-size.width)/2+Self.margin+(b.x+Self.box.width/2)*scale,y=(high-size.height)/2+Self.margin+(b.y+(b.high ?? Self.box.height)/2)*scale
             scroll.scrollTo(point:CGPoint(x:min(wide-stage.width,max(0,x-stage.width/2)),y:min(high-stage.height,max(0,y-stage.height/2))))
             guard focusing else {return}
             try? await Task.sleep(for:.milliseconds(40))
@@ -139,14 +139,14 @@ struct FamilyTV: View {
                 // With their values, because the views of an old tree may still be asked while the next one comes.
                 ForEach(Array(model.drawing.lines.enumerated()),id:\.offset) { _,line in TreeLine(line:line,scale:scale) }
                 ForEach(Array(model.drawing.boxes.enumerated()),id:\.offset) { i,b in
-                    Button {focus = .card} label: {PersonBox(model:model,id:b.id,scale:scale,tr:tr)}
-                        .buttonStyle(PersonStyle(tone:ruling(b.id).flatMap { model.tone(house:$0.house) ?? "#8a9691" },current:b.id==model.person,scale:scale))
+                    Button {focus = .card} label: {PersonBox(model:model,box:b,scale:scale,tr:tr)}
+                        .buttonStyle(PersonStyle(tone:ruling(b.id).flatMap { model.tone(house:$0.house) ?? "#8a9691" },current:b.id==model.person,outside:b.outside==true,scale:scale))
                         .focused($focus,equals:.box(i))
                         .onMoveCommand { direction in
                             let way:(Double,Double)=switch direction {case .left: (-1,0);case .right: (1,0);case .up: (0,-1);default: (0,1)}
                             if let next=model.neighbour(of:i,way.0,way.1) {focus = .box(next)}
                         }
-                        .accessibilityLabel((model.data?.people[b.id]?.name(tr) ?? "")+", "+model.life(b.id,tr)).accessibilityIdentifier("person "+b.id)
+                        .accessibilityLabel(model.told(b,tr)).accessibilityIdentifier("person "+b.id)
                         .offset(x:b.x*scale,y:b.y*scale)
                 }
             }
@@ -165,14 +165,24 @@ struct FamilyTV: View {
     /// The reign that a box names: the one of the shown throne, or the first one in a family.
     private func ruling(_ id:String)->FamilyTrees.Rule? {model.view.family ? model.rules(id).first:model.rules(id).first { $0.throne.id==model.view.throne }}
     private var key:some View {
-        HStack(spacing:24) {
-            sign("child",tr("child","Kind"))
-            if model.view.family {
-                HStack(spacing:10) {sign("partner","");Rings(tr:tr);Text(tr("marriage","Ehe"))}
-                sign("bond",tr("couple, no known marriage","Paar ohne bekannte Ehe"))
-            }else {sign("mother",tr("through the mother","über die Mutter"))}
-        }.font(.system(size:19)).foregroundStyle(Color.quiet).padding(.horizontal,18).padding(.vertical,10)
+        VStack(alignment:.leading,spacing:8) {
+            HStack(spacing:24) {
+                sign("child",tr("child","Kind"))
+                if model.view.family {
+                    HStack(spacing:10) {sign("partner","");Rings(tr:tr);Text(tr("marriage","Ehe"))}
+                    sign("bond",tr("no known marriage","ohne bekannte Ehe"))
+                }else {sign("mother",tr("through the mother","über die Mutter"))}
+            }
+            HStack(spacing:18) {
+                Text(tr("Children:","Kinder:"))
+                number("married",3,tr("in marriage","in der Ehe"));number("outside",2,tr("outside it","außerhalb"))
+                number("outside",0,tr("disputed","umstritten"));number("open",1,tr("unknown","unbekannt"))
+            }
+        }.font(.system(size:19)).foregroundStyle(Color.quiet).lineLimit(1).fixedSize().padding(.horizontal,18).padding(.vertical,10)
             .background(.white.opacity(0.92),in:RoundedRectangle(cornerRadius:12)).accessibilityElement(children:.combine)
+    }
+    private func number(_ kind:String,_ n:Int,_ name:String)->some View {
+        HStack(spacing:7) {CountPill(count:.init(kind:kind,n:n,doubt:n==0 ? 1:0),size:16);Text(name)}
     }
     private func sign(_ kind:String,_ name:String)->some View {
         HStack(spacing:10) {
@@ -182,6 +192,17 @@ struct FamilyTV: View {
     }
 }
 
+/// A number of children: gold in marriage, rose outside it, grey if that is not known.
+private struct CountPill: View {
+    let count:FamilyDrawing.Count
+    var size=18.0
+    var light=false
+    static func tone(_ kind:String)->Color {Color(hex:["married":"#8f5b00","outside":"#a02c62"][kind] ?? "#5c6b65")}
+    var body: some View {
+        let tone=light ? Color.white:Self.tone(count.kind)
+        Text(count.text).font(.system(size:size,weight:.bold)).monospacedDigit().fixedSize().foregroundStyle(tone).padding(.horizontal,size*0.45).frame(minWidth:size*1.6,minHeight:size*1.3).background(tone.opacity(0.16),in:Capsule())
+    }
+}
 private struct TreeLine: View {
     let line:FamilyDrawing.Line
     let scale:Double
@@ -193,22 +214,24 @@ private struct TreeLine: View {
         // Each line is a small picture of its own, because one for a whole tree would be too large.
         let x=line.points.map { $0[0]*scale },y=line.points.map { $0[1]*scale },left=x.min() ?? 0,top=y.min() ?? 0
         Path { path in path.addLines(zip(x,y).map { CGPoint(x:$0-left,y:$1-top) }) }
-            .stroke(Self.colour(line.kind),style:Self.style(line.kind,scale))
+            .stroke(line.lover==true ? Color(hex:"#d99ab6"):Self.colour(line.kind),style:Self.style(line.kind,scale))
             .frame(width:max(1,(x.max() ?? 0)-left),height:max(1,(y.max() ?? 0)-top)).offset(x:left,y:top).accessibilityHidden(true)
     }
 }
 
 private struct PersonBox: View {
     let model:FamilyTrees
-    let id:String
+    let box:FamilyDrawing.Box
     let scale:Double
     let tr:Lang
+    @Environment(\.isFocused) private var focused
+    private var id:String {box.id}
     var body: some View {
         let own=model.rules(id),here=model.view.family ? Array(own.prefix(1)):own.filter { $0.throne.id==model.view.throne }
         HStack(spacing:8*scale) {
-            if model.portraits?.people[id] != nil {Face(id:id,size:44*scale,round:8*scale)}
+            if model.portraits?.people[id] != nil {Face(id:id,size:44*scale,round:8*scale).opacity(box.outside==true ? 0.6:1).grayscale(box.outside==true ? 0.7:0)}
             VStack(alignment:.leading,spacing:2*scale) {
-            Text(model.data?.people[id]?.name(tr) ?? "").font(.system(size:13.4*scale,weight:here.isEmpty ? .medium:.semibold)).lineLimit(2).minimumScaleFactor(0.8).multilineTextAlignment(.leading)
+            Text(model.data?.people[id]?.name(tr) ?? "").font(.system(size:13.4*scale,weight:box.outside==true ? .regular:here.isEmpty ? .medium:.semibold)).lineLimit(box.rows?.isEmpty==false ? 1:2).minimumScaleFactor(0.8).multilineTextAlignment(.leading)
             Group {
                 if here.isEmpty {Text(model.life(id,tr))}
                 else {
@@ -216,8 +239,26 @@ private struct PersonBox: View {
                     Text("\(Image(systemName:"crown.fill")) ")+Text(model.view.family ? tr(here[0].throne.name)+" "+years:years)
                 }
             }.font(.system(size:12.4*scale)).lineLimit(1).minimumScaleFactor(0.75).monospacedDigit().opacity(0.8)
+            ForEach(Array((box.rows ?? []).enumerated()),id:\.offset) { _,row in union(row) }
             }
-        }.padding(.leading,13*scale).padding(.trailing,6*scale).frame(width:196*scale,height:60*scale,alignment:.leading)
+            if let counts=box.counts,!counts.isEmpty {
+                Spacer(minLength:0)
+                VStack(spacing:3*scale) {ForEach(Array(counts.enumerated()),id:\.offset) { _,one in CountPill(count:one,size:11*scale,light:focused) }}
+            }
+        }.padding(.leading,13*scale).padding(.trailing,6*scale).frame(width:196*scale,height:(box.high ?? 60)*scale,alignment:.leading)
+    }
+}
+private extension PersonBox {
+    /// Husband or wife with rings, a lover with a heart, and the number of children.
+    func union(_ row:FamilyDrawing.Union)->some View {
+        HStack(spacing:4*scale) {
+            if row.kind=="wed" {Rings(tr:tr).scaleEffect(0.55*scale).frame(width:13*scale,height:9*scale)}
+            if row.kind=="love" {Image(systemName:"heart.fill").font(.system(size:9*scale)).foregroundStyle(focused ? .white:CountPill.tone("outside")).frame(width:13*scale)}
+            Text(model.other(row,of:id,tr)).italic(row.kind=="love").lineLimit(1).truncationMode(.tail)
+            if row.others>0 {Text("+\(row.others)").opacity(0.7).fixedSize()}
+            Spacer(minLength:2)
+            CountPill(count:row.count,size:10.5*scale,light:focused)
+        }.font(.system(size:11.6*scale)).frame(height:15*scale)
     }
 }
 /// The small picture of a person, where there is a portrait.
@@ -242,6 +283,8 @@ private struct PersonStyle: ButtonStyle {
     /// The colour of the house of a ruler.
     let tone:String?
     let current:Bool
+    /// Somebody outside a marriage stands back.
+    var outside=false
     let scale:Double
     func makeBody(configuration:Configuration)->some View {Face(style:self,configuration:configuration)}
     private struct Face: View {
@@ -260,7 +303,10 @@ private struct PersonStyle: ButtonStyle {
                         }
                     }.clipShape(shape)
                 }
-                .overlay {shape.strokeBorder(focused ? .white:style.current ? Color.accent:tone?.opacity(0.45) ?? .edge,lineWidth:focused || style.current ? 3:1.5)}
+                .overlay {
+                    let back=style.outside && !focused && !style.current
+                    shape.strokeBorder(focused ? .white:style.current ? Color.accent:back ? Color(hex:"#d99ab6"):tone?.opacity(0.45) ?? .edge,style:StrokeStyle(lineWidth:focused || style.current ? 3:1.5,dash:back ? [6,5]:[]))
+                }
                 .shadow(color:.black.opacity(focused ? 0.3:0),radius:12,y:6)
                 .scaleEffect(configuration.isPressed ? 0.98:focused ? 1.06:1)
                 .animation(.easeOut(duration:0.15),value:focused)
@@ -375,14 +421,21 @@ private struct PersonCard: View {
                     fact(tr("Born","Geboren"),p.b,p.p,own)
                     fact(tr("Died","Gestorben"),p.d,p.q,own)
                 }
+                if let doubt=p?.x {
+                    Heading(text:tr("What is uncertain","Was unsicher ist"))
+                    Text(tr(doubt)).font(.system(size:22)).lineSpacing(3).padding(.horizontal,16).fixedSize(horizontal:false,vertical:true).accessibilityIdentifier("dispute")
+                }
                 people(tr("Parents","Eltern"),[p?.f,p?.m].compactMap(\.self))
-                ForEach(Array(model.couples(id).enumerated()),id:\.offset) { i,c in
+                let couples=model.couples(id)
+                if !own.isEmpty,!couples.isEmpty,let sum=model.sum(id) {children(sum)}
+                ForEach(Array(couples.enumerated()),id:\.offset) { i,c in
                     if let partner=c.partner {
-                        if i==0 {Heading(text:tr("Partner and children","Partner und Kinder"))}
-                        relative(partner,bond(c),rings:bond(c) != nil).padding(.top,i==0 ? 0:8)
-                        VStack(spacing:4) {ForEach(c.children,id:\.self) { relative($0) }}
+                        // The same heading for several couples appears once.
+                        if i==0 || (couples[i-1].lover==true) != (c.lover==true) {Heading(text:c.lover==true ? tr("Outside marriage","Außerhalb der Ehe"):tr("Partner and children","Partner und Kinder"))}
+                        relative(partner,bond(c),rings:bond(c) != nil,counts:own.isEmpty && model.rules(partner).isEmpty ? []:c.counts).padding(.top,i==0 ? 0:8)
+                        VStack(spacing:4) {ForEach(c.children,id:\.self) { relative($0,disputed($0)) }}
                             .padding(.leading,14).overlay(alignment:.leading) {Rectangle().fill(Color.hairline).frame(width:3)}.padding(.leading,16)
-                    }else {people(tr("Children","Kinder"),c.children)}
+                    }else {people(tr("Children, other parent unknown","Kinder, anderer Elternteil unbekannt"),c.children)}
                 }
                 people(tr("Brothers and sisters","Geschwister"),model.siblings(id))
                 let events=model.events(id)
@@ -415,7 +468,7 @@ private struct PersonCard: View {
                 .buttonStyle(.tv(.prominent)).focused(focus,equals:.card)
         }
     }
-    private func line(_ name:String,_ detail:String,_ tone:String?,rings:Bool=false)->some View {
+    private func line(_ name:String,_ detail:String,_ tone:String?,rings:Bool=false,counts:[FamilyDrawing.Count]=[])->some View {
         HStack(alignment:.firstTextBaseline,spacing:10) {
             if let tone {Circle().fill(Color(hex:tone)).frame(width:14,height:14).overlay {Circle().strokeBorder(.white,lineWidth:1.5)}}
             Text(name).font(.system(size:23,weight:.medium)).fixedSize(horizontal:false,vertical:true)
@@ -423,16 +476,33 @@ private struct PersonCard: View {
             HStack(spacing:8) {
                 if rings {Rings(tr:tr)}
                 Text(detail).font(.system(size:20)).monospacedDigit().multilineTextAlignment(.trailing)
+                ForEach(Array(counts.enumerated()),id:\.offset) { _,one in Text(one.text).font(.system(size:18,weight:.bold)).monospacedDigit().padding(.horizontal,8).background(.foreground.opacity(0.14),in:Capsule()).accessibilityLabel(one.told(tr)) }
             }.opacity(0.75).layoutPriority(1)
         }
     }
-    private func relative(_ id:String,_ detail:String?=nil,rings:Bool=false)->some View {
-        Button {model.visit(id);moved()} label: {line(model.data?.people[id]?.name(tr) ?? "",detail ?? model.life(id,tr),model.tone(id),rings:rings)}.buttonStyle(.tv(.row))
+    /// The life of a child whose parentage is disputed, with that word.
+    private func disputed(_ id:String)->String? {
+        model.data?.people[id]?.z==nil ? nil:[model.life(id,tr),tr("disputed","umstritten")].filter { !$0.isEmpty }.joined(separator:" · ")
+    }
+    @ViewBuilder private func children(_ sum:ChildSum)->some View {
+        let rows:[(FamilyDrawing.Count,String)]=[(.init(kind:"married",n:sum.married,doubt:0),tr("in marriage","in der Ehe")),(.init(kind:"outside",n:sum.outside,doubt:0),tr("outside marriage","außerhalb der Ehe")),
+            (.init(kind:"open",n:sum.open,doubt:0),tr("other parent or marriage unknown","anderer Elternteil oder Ehe ungeklärt")),(.init(kind:"outside",n:0,doubt:sum.doubt),tr("disputed","umstritten"))].filter { $0.0.n+$0.0.doubt>0 }
+        Heading(text:tr("Number of children","Zahl der Kinder"))
+        VStack(alignment:.leading,spacing:8) {
+            ForEach(rows.indices,id:\.self) { i in HStack(spacing:12) {CountPill(count:rows[i].0,size:20);Text(rows[i].1)}.accessibilityElement(children:.combine) }
+            if rows.isEmpty {Text(tr("no children known","keine Kinder bekannt")).foregroundStyle(Color.quiet)}
+            if sum.apart>0 {
+                Text(tr("\(sum.apart) of them \(sum.apart>1 ? "have":"has") no box here, mostly because they died young.","\(sum.apart) davon \(sum.apart>1 ? "haben":"hat") hier kein eigenes Feld, meist weil sie jung starben.")).font(.system(size:19)).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)
+            }
+        }.font(.system(size:22)).padding(.horizontal,16).accessibilityIdentifier("childSum")
+    }
+    private func relative(_ id:String,_ detail:String?=nil,rings:Bool=false,counts:[FamilyDrawing.Count]=[])->some View {
+        Button {model.visit(id);moved()} label: {line(model.data?.people[id]?.name(tr) ?? "",detail ?? model.life(id,tr),model.tone(id),rings:rings,counts:counts)}.buttonStyle(.tv(.row))
     }
     @ViewBuilder private func people(_ title:String,_ ids:[String])->some View {
         if !ids.isEmpty {
             Heading(text:title)
-            ForEach(ids,id:\.self) { relative($0) }
+            ForEach(ids,id:\.self) { relative($0,disputed($0)) }
         }
     }
     private func bond(_ c:Couple)->String? {
