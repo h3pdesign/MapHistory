@@ -87,3 +87,21 @@ export function joined(people,{trees,alone}){
   }
   return {trees:all.filter(rows=>rows.length>1),alone:all.filter(rows=>rows.length===1).map(([[key]])=>key)}
 }
+/** What q was to p, by father and adoption: [English, German], or null where they show no near kinship. All words are for men. */
+export function kinship(people,p,q){
+  const father=one=>one&&people.get(one.father),adopted=one=>one&&people.get(one.adopted)
+  const f=father(p),g=father(q)
+  if(f===q)return ['father','Vater']
+  if(g===p)return ['son','Sohn']
+  if(adopted(p)===q&&f&&f===g)return ['brother, who adopted him','Bruder, der ihn adoptierte']
+  if(adopted(q)===p&&f&&f===g)return ['brother, whom he adopted','Bruder, den er adoptierte']
+  if(adopted(p)===q)return ['adoptive father','Adoptivvater']
+  if(adopted(q)===p)return ['adopted son','Adoptivsohn']
+  if(f&&f===g)return ['brother','Bruder']
+  if(father(f)===q)return ['grandfather','Großvater']
+  if(father(g)===p)return ['grandson','Enkel']
+  if(father(f)&&father(f)===g)return ['uncle','Onkel']
+  if(father(g)&&father(g)===f)return ['nephew','Neffe']
+  if(father(f)&&father(f)===father(g))return ['cousin','Vetter']
+  return null
+}

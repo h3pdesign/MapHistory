@@ -244,6 +244,8 @@ Data: `data/lineages/rome.txt` and `data/consuls`. After a change run `python3 s
 - Pictures, texts and dates are those of the overviews. The labels say where a coin or bust is no certain portrait, and people without a picture are named as such.
 - `scripts/lineage_cut.py` frees busts and coins from their photographs and writes `public/lineages/cut`. Its first lines say how to prepare a new bust. Look at each result.
 - `src/rulers.js` is the page, `src/rulersRome.js`, `src/rulersShoguns.js` and `src/rulersHistorians.js` build the wings, `src/rulersHalls.js` holds the halls of Rome.
+- **The page of a historian** (`src/historianProfile.js`) counts everything from the data: years told, books left, passages, events in his own lifetime, places, journey, and who used whom. `books` in `data/historians.txt` gives the number of books and those that survive whole or in large part, after the works' own texts and general knowledge. Works whose number is disputed, such as the Histories and Annals of Tacitus, have none. `native` is the name in Greek or Latin. `scripts/historians.py` also writes the small maps of the homes.
+- **The page of a shogun** shows who held the office before and after, with the kinship that `kinship()` in `src/lineageData.js` reads from fathers and adoptions. More distant kin is not named.
 
 ### Ratings of rulers
 

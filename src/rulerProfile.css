@@ -1,7 +1,7 @@
 /* The figures on the page of a ruler, see rulerProfile.js. c0 to c5 are the six marks, always in this order and colour. */
 .rulerPage{--c0:light-dark(#ec4647,#eb6263);--c1:light-dark(#257de0,#338ced);--c2:light-dark(#f2a600,#d28e05);--c3:light-dark(#6a4ce2,#9887ef);--c4:light-dark(#00b894,#00a888);--c5:light-dark(#f47230,#e76624);
   --won:var(--c4);--lost:var(--c0);--open:light-dark(#9aa5a1,#7d8a86)}
-.rulerPage .c0{--c:var(--c0)}.rulerPage .c1{--c:var(--c1)}.rulerPage .c2{--c:var(--c2)}.rulerPage .c3{--c:var(--c3)}.rulerPage .c4{--c:var(--c4)}.rulerPage .c5{--c:var(--c5)}
+.rulerPage .cn{--c:var(--open)}.rulerPage .c0{--c:var(--c0)}.rulerPage .c1{--c:var(--c1)}.rulerPage .c2{--c:var(--c2)}.rulerPage .c3{--c:var(--c3)}.rulerPage .c4{--c:var(--c4)}.rulerPage .c5{--c:var(--c5)}
 .rulerPage :is(ul,ol){margin:0;padding:0;list-style:none}
 .rulerStage{display:grid;place-items:end center;height:min(400px,50dvh);padding:20px 16px 0;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 38%,#ffffff70,#fff0 62%),linear-gradient(165deg,color-mix(in oklab,var(--tone),#fff 42%),color-mix(in oklab,var(--tone),#000 22%))}
 .rulerStage.coin{place-items:center;padding-block:20px}
@@ -9,8 +9,8 @@
 .rulerStage.coin img{width:82%;height:auto;object-position:center}
 
 .rulerTiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.rulerTiles:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
-/* Five in two rows without a gap. */
+.rulerTiles:has(>:is(:nth-child(2),:nth-child(4)):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Two, four or five without a gap. */
 .rulerTiles:has(>:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}
 .rulerTiles:has(>:nth-child(5):last-child) li{grid-column:span 2}
 .rulerTiles:has(>:nth-child(5):last-child) li:nth-child(n+4){grid-column:span 3}
@@ -26,7 +26,7 @@
 
 .rulerBoard{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 :is(#atlas,#rulers) .rulerBoard .rulerCard{min-width:0;padding:17px 19px 18px;border:1px solid var(--line);border-radius:14px;background:light-dark(#fbfcfb,#212d2a)}
-.rulerCard:is(.ability,.against,.unrated),.unrated+.lived{grid-column:1/-1}
+.rulerCard:is(.ability,.against,.heirs),.unrated:last-child,.lived+.fought{grid-column:1/-1}
 .rulerSide{display:grid;grid-template-rows:auto 1fr;gap:14px;min-width:0}
 .personPage .rulerCard h3{margin:0 0 12px;font:normal 21px/1.2 var(--serif);letter-spacing:-.3px}
 .rulerCard p{margin:0;font-size:13.5px;line-height:1.5}
@@ -72,6 +72,7 @@
 .rulerCard .rulerPoles{display:grid;grid-template-columns:18px 1fr 18px;margin:0 92px 5px 108px}
 .rulerPoles svg:first-child{color:var(--c0)}.rulerPoles svg:last-child{color:var(--c1)}
 .rulerVoices{display:grid;gap:13px}
+.rulerVoices~.rulerQuiet{margin-top:15px}
 .rulerVoices li{display:grid;grid-template-columns:96px minmax(0,1fr) 80px;align-items:center;gap:12px;font-size:13.5px;line-height:1.25}
 .rulerVoices strong{font-weight:620}
 .rulerLean{position:relative;height:13px;border-radius:7px;background:linear-gradient(90deg,#0000 calc(50% - 1px),var(--muted) 0 calc(50% + 1px),#0000 0),var(--bar)}
@@ -101,6 +102,7 @@
 .rulerLife{padding-top:calc(var(--high)*13px)}
 .rulerLife .lane{position:relative;height:16px;border-radius:8px;background:var(--bar)}
 .rulerLife .reign{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--clear)}
+.rulerLife .inOffice{position:absolute;top:6px;height:4px;border-radius:2px;background:var(--surface)}
 .rulerLife .dot{position:absolute;bottom:calc(19px + var(--up)*13px);width:11px;height:11px;margin-left:-5px;border-radius:50%;background:var(--c)}
 .rulerLife .ages{position:relative;height:38px;margin-top:6px;font-size:12px;color:var(--muted)}
 .rulerLife .ages span{position:absolute;line-height:1.35;white-space:nowrap;transform:translateX(-50%);text-align:center}
@@ -145,13 +147,47 @@
 .rulerTable tbody td{font-variant-numeric:tabular-nums}
 .rulerTable .more{font-weight:720}
 .rulerTable tbody tr:first-child{font-size:15px}
-.rulerPage .rulerMore{grid-column:1/-1}
+/* The line of those who held an office */
+.handed{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr);align-items:end;gap:10px 14px}
+.handed>svg{align-self:center;margin-top:20px;width:22px;height:22px;color:var(--clear)}
+.heir>small{display:block;margin-bottom:6px;font-size:12.5px;color:var(--muted)}
+:is(#atlas,#rulers) .rulerPage .heir>:is(button,div){display:grid;grid-template-columns:58px minmax(0,1fr);align-items:center;justify-content:stretch;gap:12px;width:100%;height:auto;min-height:74px;padding:7px 10px 7px 8px;border:1px solid var(--line);border-radius:12px;text-align:left;font-size:13px;font-weight:450}
+:is(#atlas,#rulers) .rulerPage .heir>button:hover{border-color:var(--accent);background:none;color:inherit}
+:is(#atlas,#rulers) .rulerPage .heir.self>div{padding:6px 9px 6px 7px;border:2px solid var(--clear);background:color-mix(in srgb,var(--clear) 9%,var(--surface))}
+.heir .lineFace{width:58px;height:58px;border-radius:9px}
+.heir :is(strong,em,span>span){display:block;line-height:1.35}
+.heir strong{font-size:14.5px;font-weight:640}
+.heir span>span{color:var(--muted);font-variant-numeric:tabular-nums}
+.heir em{font-style:normal;color:var(--clear);font-weight:570}
+.officeLine{position:relative;height:30px;margin-top:22px;border-radius:6px;background:var(--bar)}
+:is(#atlas,#rulers) .rulerPage .officeLine>*{position:absolute;top:4px;bottom:4px;height:auto;min-width:0;min-height:0;padding:0;border:0;border-right:1.5px solid var(--surface);border-radius:0;background:color-mix(in srgb,var(--tone) 48%,var(--surface))}
+:is(#atlas,#rulers) .rulerPage .officeLine>button:hover{top:0;bottom:0;background:var(--tone)}
+:is(#atlas,#rulers) .rulerPage .officeLine>.self{top:-5px;bottom:-5px;z-index:1;min-width:5px;border-radius:3px;background:var(--clear);box-shadow:0 0 0 2px var(--surface)}
+.heirs .axis{position:relative;height:20px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.heirs .axis span{position:absolute;top:6px;transform:translateX(-50%)}
+.rulerCard .officeKey{display:flex;flex-wrap:wrap;gap:5px 18px;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.officeKey span{display:flex;align-items:center;gap:7px}
+.officeKey i{width:14px;height:14px;border-radius:4px;background:var(--tone)}
+.officeKey .own{font-weight:620;color:var(--text)}
+/* Dates and family beside the events */
+.rulerPage .rulerMore{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.rulerPage .rulerMore>*{margin:0}
+.rulerMore>:is(.personLinks,dl:first-child:not(:has(+section))){grid-column:1/-1}
+:is(#atlas,#rulers) .rulerPage .rulerMore>section{padding:14px 16px 6px;border-radius:10px;background:var(--soft)}
+.rulerMore section h3{margin-bottom:6px}
+.rulerMore section .personLinks{display:block}
+:is(#atlas,#rulers) .rulerPage .rulerMore section button{display:grid;grid-template-columns:15px minmax(0,1fr);justify-content:start;width:100%;height:auto;min-height:38px;padding:8px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;line-height:1.35;text-align:left}
 @media(max-width:900px){
+  .rulerPage .rulerMore{grid-template-columns:minmax(0,1fr)}
   .rulerBoard{grid-template-columns:minmax(0,1fr)}
   .rulerCard{grid-column:1/-1}
 }
 @media(max-width:700px){
   .rulerStage{height:300px}
+  .handed{grid-template-columns:minmax(0,1fr);justify-items:center;gap:8px}
+  .handed>svg{margin:0;transform:rotate(90deg)}
+  .heir{width:100%}
+  .heirs .axis span:nth-child(even){display:none}
   .rulerTiles,.rulerTiles:has(>:nth-child(5):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
   .rulerTiles:has(>:nth-child(5):last-child) li:nth-child(n){grid-column:auto}
   .rulerPage .rulerTiles li:last-child:nth-child(odd){grid-column:1/-1}

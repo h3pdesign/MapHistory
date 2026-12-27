@@ -2,7 +2,7 @@
 .toldBoard{display:flex;flex-wrap:wrap;align-items:stretch}
 :is(#atlas,#rulers) .toldBoard>*{flex:1 1 calc(50% - 7px)}
 .toldBoard>.rulerSide{grid-template-rows:none}
-:is(#atlas,#rulers) .toldBoard>.rulerCard:is(.told,.way,.passages,.wide,.chain){flex-basis:100%}
+:is(#atlas,#rulers) .toldBoard>.rulerCard:is(.told,.way,.passages,.wideCard,.chain){flex-basis:100%}
 .historianPage{--papyrus:light-dark(#efdcae,#d9c38f)}
 .historianPage .rulerStage img{width:auto;height:min(100%,var(--tall))}
 .historianPage .papyrusName{height:240px;place-items:center;padding:24px}
@@ -33,8 +33,8 @@
 .rulerCard .workShelf p{margin:3px 0 0}
 .workShelf .personLinks{margin-top:10px}
 .workShelf+.rulerQuiet{margin-top:5px}
-.historianPage .workShelf.columns{columns:3 240px;column-gap:28px}
-.workShelf.columns li:first-child{padding-top:13px;border-top:1px solid var(--line)}
+.historianPage .workShelf.inColumns{columns:3 240px;column-gap:28px}
+.workShelf.inColumns li:first-child{padding-top:13px;border-top:1px solid var(--line)}
 .rolls{display:flex;flex-wrap:wrap;gap:4px 3px;margin-top:10px}
 .rolls i{position:relative;width:10px;height:28px;border-radius:3px;background:linear-gradient(90deg,#0002,#fff6 40%,#0002),var(--papyrus);box-shadow:0 0 0 1px light-dark(#a37f45,#8d703f)}
 .rolls i::before{content:'';position:absolute;inset:11px 0;background:var(--clear)}
@@ -79,11 +79,12 @@
 
 /* Events with a passage */
 .toldList{display:grid;gap:0 30px}
-.toldList.columns{grid-template-columns:repeat(2,minmax(0,1fr))}
-.toldList li{display:grid;grid-template-columns:78px minmax(0,1fr);align-content:start;gap:2px 12px;padding:11px 0;border-top:1px solid var(--line)}
-.toldList:not(.columns) li:first-child{padding-top:0;border:0}
-.toldList .year{display:flex;align-items:start;gap:6px;grid-row:span 2;padding-top:2px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.toldList.inColumns{grid-template-columns:repeat(2,minmax(0,1fr))}
+.toldList li{display:grid;grid-template-columns:86px minmax(0,1fr);align-content:start;gap:2px 12px;padding:11px 0;border-top:1px solid var(--line)}
+.toldList:not(.inColumns) li:first-child{padding-top:0;border:0}
+.toldList .year{display:flex;white-space:nowrap;align-items:start;gap:6px;grid-row:span 2;padding-top:2px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .historianPage .toldList .year svg,.rulerCard .eye svg{flex:none;width:15px;height:15px;color:var(--c4)}
+.toldList .pinned{white-space:nowrap}
 .toldList em{display:flex;padding-top:1px}
 :is(#atlas,#rulers) .rulerPage .toldList button{display:inline;width:auto;height:auto;min-width:0;min-height:0;padding:0;justify-self:start;font-size:14.5px;font-weight:620;line-height:1.35;color:var(--text);text-align:left}
 :is(#atlas,#rulers) .rulerPage .toldList button:hover{background:none;color:var(--accent)}
@@ -95,8 +96,8 @@
   :is(#atlas,#rulers) .toldBoard>*{flex-basis:100%}
   .historianPage .papyrusName{height:170px}
   .wayBody{grid-template-columns:minmax(0,1fr)}
-  .toldList.columns{grid-template-columns:minmax(0,1fr)}
-  .toldList li{grid-template-columns:64px minmax(0,1fr);gap:2px 9px}
+  .toldList.inColumns{grid-template-columns:minmax(0,1fr)}
+  .toldList li{grid-template-columns:74px minmax(0,1fr);gap:2px 9px}
   .toldList .year{flex-wrap:wrap}
   .chain .links{grid-template-columns:minmax(0,1fr);justify-items:center;gap:11px}
   .chain .links>svg{transform:rotate(90deg)}

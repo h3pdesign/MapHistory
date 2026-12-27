@@ -2,6 +2,7 @@ import {createElement,ArrowRight,BookOpen,Eye,Hourglass,MapPin,Play,Quote,Route,
 import {read} from './vectorMap.js'
 import {years} from './people.js'
 import {lifeMap} from './lifeMap.js'
+import {booksLeft,length,marks,ownTime} from './historianYears.js'
 import './rulerProfile.css'
 import './historianProfile.css'
 
@@ -14,18 +15,6 @@ const once=file=>{
   return loaded.get(file)
 }
 const FEW=8
-/** Years between two years, without a year zero. */
-export const length=(a,b)=>b-a-(a<0&&b>0?1:0)
-/** Share of the years told that fall in the life, from 0 to 1. */
-export const ownTime=([a,b],born,died)=>Math.max(0,length(Math.max(a,born),Math.min(b,died)))/(length(a,b)||1)
-/** Books in the ranges that are left. */
-export const booksLeft=ranges=>ranges.reduce((sum,[a,b])=>sum+b-a+1,0)
-/** Round years for an axis with about five marks. */
-export function marks(from,to){
-  const step=[10,20,50,100,200,500,1000].find(n=>(to-from)/n<=6)||1000,found=[]
-  for(let year=Math.ceil(from/step)*step;year<=to;year+=step)found.push(year||1)
-  return found
-}
 
 export function historianProfile(i,{data,t,make,press,link,chips,name,short,picture,users,visit,play,allJourneys,quoteLink}){
   const {people,places,meetings,passages}=data,[key,,,,,,born,died,,,homes,{covers,works,used,journey}]=people[i],[a,b,...what]=covers
@@ -49,7 +38,7 @@ export function historianProfile(i,{data,t,make,press,link,chips,name,short,pict
 
   // The years told of and the life on one scale, with the events that have a passage.
   function time(){
-    const from=Math.min(a,born),to=Math.max(b,died),pad=(to-from)*.03,low=from-pad,span=to+pad-low,at=year=>(year-low)/span*100
+    const told=own.map(p=>p[0]),from=Math.min(a,born,...told),to=Math.max(b,died,...told),pad=(to-from)*.03,low=from-pad,span=to+pad-low,at=year=>(year-low)/span*100
     const bar=(kind,x,y)=>{const el=make('i',kind);el.style.cssText=`left:${at(x)}%;width:${at(y)-at(x)}%`;return el}
     const stacks=new Map(),dots=own.map(p=>{
       const dot=make('i','dot'+(inLife(p[0])?' own':'')),slot=Math.round(at(p[0])/1.6),up=stacks.get(slot)||0
@@ -58,7 +47,7 @@ export function historianProfile(i,{data,t,make,press,link,chips,name,short,pict
       dot.title=years(p[0])+': '+t(p[1],p[2])
       return dot
     })
-    const axis=make('div','axis',...marks(low,low+span).map(year=>{const el=make('span','',year===1?t('1 CE','1 n. Chr.'):years(year));el.style.left=at(year)+'%';return el}))
+    const axis=make('div','axis',...marks(low,low+span).filter(year=>at(year)>6&&at(year)<94).map(year=>{const el=make('span','',year===1?t('1 CE','1 n. Chr.'):years(year));el.style.left=at(year)+'%';return el}))
     const line=make('div','toldLine',dots.length>0&&make('div','dots',...dots),make('div','lane',bar('tells',a,b)),make('div','lane',bar('life',born,died)),axis)
     line.style.setProperty('--high',Math.max(0,...stacks.values()))
     line.setAttribute('aria-hidden','true')
@@ -67,7 +56,7 @@ export function historianProfile(i,{data,t,make,press,link,chips,name,short,pict
       :b<=born?t(`All of it lies before his birth, the last of it ${Math.max(1,length(b,born))} years.`,`Alles davon liegt vor seiner Geburt, das Letzte ${Math.max(1,length(b,born))} Jahre.`)
       :percent<1?t('Less than one percent of these years falls in his own lifetime.','Weniger als ein Prozent dieser Jahre fällt in seine eigene Lebenszeit.')
       :t(`About ${percent} % of these years fall in his own lifetime.`,`Etwa ${percent} % dieser Jahre fallen in seine eigene Lebenszeit.`)
-    return card('told',t('The years he tells of','Die Jahre, von denen er erzählt'),make('p','toldWhat',`${t(...what)}, ${years(a,b)}. ${words}`),line,
+    return card('told',t('The years he tells of','Die Jahre, von denen er erzählt'),make('p','toldWhat',`${t(...what)}, ${years(a,b)}. ${words}`.replace('..','.')),line,
       make('p','toldKey',make('span','',make('i','tells'),t('Years told','Erzählte Jahre')),make('span','',make('i','life'),t('His life, often only roughly known','Sein Leben, oft nur ungefähr bekannt')),
         own.length>0&&make('span','',make('i','dot'),t('Event with a passage','Ereignis mit Textstelle')),near>0&&make('span','',make('i','dot own'),t('In his lifetime','Zu seiner Lebenszeit'))))
   }
@@ -85,7 +74,7 @@ export function historianProfile(i,{data,t,make,press,link,chips,name,short,pict
       if(url)li.append(make('div','personLinks',link(t('Read in English','Auf Englisch lesen'),url)))
       return li
     }
-    return card('works'+(works.length>4?' wide':''),t('Works','Werke'),make('ul','workShelf'+(works.length>4?' columns':''),...works.map(row)),
+    return card('shelfCard'+(works.length>4?' wideCard':''),t('Works','Werke'),make('ul','workShelf'+(works.length>4?' inColumns':''),...works.map(row)),
       works.some(work=>work[5])&&quiet(t('Each scroll is one book. The pale ones are lost, or only fragments and excerpts are left. The strong ones survive whole or in large part.','Jede Rolle ist ein Buch. Die blassen sind verloren oder nur in Bruchstücken und Auszügen erhalten. Die kräftigen sind ganz oder zum großen Teil erhalten.')))
   }
 
@@ -122,7 +111,9 @@ export function historianProfile(i,{data,t,make,press,link,chips,name,short,pict
       side(t('Used by','Benutzt von'),later,t('Nobody of those shown here is known.','Von den hier Gezeigten ist niemand bekannt.'))))
   }
 
-  const entry=(year,title,act,...text)=>make('li',inLife(year)?'own':'',make('span','year',years(year)),press('',act,title,icon(MapPin)),make('p','',...text))
+  // The pin stays with the last word.
+  const pinned=title=>{const cut=title.lastIndexOf(' ')+1;return [title.slice(0,cut),make('span','pinned',title.slice(cut),icon(MapPin))]}
+  const entry=(year,title,act,...text)=>make('li','',make('span','year',years(year)),press('',act,...pinned(title)),make('p','',...text))
   const life=()=>lives.length?card('fromLife',t('From the life','Aus dem Leben'),make('ul','toldList',...lives.map(([year,,,,en,de,text,wort])=>entry(year,t(en,de),visit(year,en),t(text,wort))))):null
 
   function told(){
@@ -131,7 +122,7 @@ export function historianProfile(i,{data,t,make,press,link,chips,name,short,pict
       const li=entry(p[0],t(p[1],p[2]),visit(p[0],p[1]),t(p[9],p[10])+' ',quoteLink(p))
       if(inLife(p[0]))li.querySelector('.year').append(Object.assign(make('em','',icon(Eye)),{title:t('In his lifetime','Zu seiner Lebenszeit')}))
       return li
-    }),list=make('ul','toldList columns',...rows),el=card('passages',t(`Events with a passage (${own.length})`,`Ereignisse mit Textstelle (${own.length})`),list)
+    }),list=make('ul','toldList inColumns',...rows),el=card('passages',t(`Events with a passage (${own.length})`,`Ereignisse mit Textstelle (${own.length})`),list)
     if(own.length>FEW+2){
       const more=press('moreToggle',()=>{
         const all=more.getAttribute('aria-expanded')!=='true'
@@ -147,7 +138,7 @@ export function historianProfile(i,{data,t,make,press,link,chips,name,short,pict
     if(near)el.append(make('p','rulerQuiet eye',icon(Eye),t('This happened in his lifetime. It does not mean that he saw it himself.','Das geschah zu seiner Lebenszeit. Es heißt nicht, dass er es selbst sah.')))
     return el
   }
-  // A short list of works leaves space for the life below it, beside the map.
-  const few=works.length<=4,beside=make('div','rulerSide',few&&shelf(),life())
-  return {intro:[tiles()],board:make('div','rulerBoard toldBoard',time(),!few&&shelf(),beside.children.length>0&&beside,home(),way(),chain(),told())}
+  // Works and map stand side by side, and the life goes below the shorter one. A long list of works needs the whole width.
+  const few=works.length<=4,below=works.length===1,side=(...parts)=>make('div','rulerSide',...parts),events=life()
+  return {intro:[tiles()],board:make('div','rulerBoard toldBoard',time(),...few?[side(shelf(),below&&events),side(home(),!below&&events)]:[shelf(),events,home()],way(),chain(),told())}
 }
