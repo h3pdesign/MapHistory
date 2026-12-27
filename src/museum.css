@@ -1,0 +1,78 @@
+/* A museum for any collection: halls with a coloured wall lit from above, things that hang on it, things that stand on
+   plinths, labels and a plan of the halls. museum.js builds the parts. A page only sets the colours.
+
+   .hall             one room. --wall is its colour. The class light turns the lettering dark, for a pale wall.
+     .hallHead       number (.hallNo), title (h2), dates (small) and introduction (p), lettered on the wall
+     .hallWall       .exhibit, .exhibit, … hang on a common middle line
+     .hallFloor      .exhibit, .exhibit, … stand on plinths, every row on its own floor. --row is the height of a row.
+   .exhibit          a button or link: .exhibitThing (picture, drawing or canvas), in .exhibitCase if it is under glass, and
+                     .exhibitLabel (strong, small, span)
+   .hallPlan         the plan, one button for each hall */
+.hall{
+  --wall:#5b6b66;--ink:#fff;--quiet:#ffffffc4;--spot:#fff3d8;--floorTone:#8d6b4a;--stone:#e6e1d6;
+  /* The same wall by night is darker. */
+  --paint:light-dark(var(--wall),color-mix(in oklab,var(--wall),#000 34%));
+  position:relative;isolation:isolate;overflow:clip;color:var(--ink);
+  background:linear-gradient(#0003,#0000 7px),linear-gradient(color-mix(in oklab,var(--paint),#fff 13%),var(--paint) 340px,color-mix(in oklab,var(--paint),#000 12%))
+}
+.hall.light{--ink:light-dark(#1d2523,#f3f1ea);--quiet:light-dark(#46524e,#ffffffb8);--spot:#fff}
+.hallHead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 22px;align-items:baseline;max-width:860px;padding:44px 40px 10px}
+.hallHead:not(:has(.hallNo)){display:block}
+.hallHead .hallNo{grid-row:1/4;font:normal 76px/.8 var(--serif);letter-spacing:-3px;opacity:.5;font-variant-numeric:lining-nums}
+.hall .hallHead h2{margin:0;height:auto;font:normal 34px/1.1 var(--serif);letter-spacing:-.6px;color:inherit;text-wrap:balance}
+.hallHead small{font-size:13px;font-weight:560;color:var(--quiet);font-variant-numeric:tabular-nums}
+.hallHead p{margin:6px 0 0;font-size:15px;line-height:1.6;color:var(--ink);text-wrap:pretty}
+
+.hallWall{display:flex;flex-wrap:wrap;justify-content:space-evenly;align-items:center;gap:46px 44px;padding:34px 40px 60px}
+/* Skirting board and floor close a wall without plinths. */
+.hall:not(:has(.hallFloor))::after{content:'';display:block;height:44px;background:linear-gradient(#0007,#0000 60%),var(--floorTone);border-top:9px solid color-mix(in oklab,var(--paint),#fff 22%)}
+.hallFloor{
+  --row:460px;--deep:62px;
+  display:flex;flex-wrap:wrap;justify-content:space-evenly;padding:0 30px;
+  background:linear-gradient(#0000 calc(100% - var(--deep) - 9px),color-mix(in oklab,var(--paint),#fff 22%) 0 calc(100% - var(--deep)),color-mix(in oklab,var(--floorTone),#000 46%) 0,var(--floorTone)) 0 0/100% var(--row)
+}
+
+.hall .exhibit{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;height:auto;padding:0;border:0;border-radius:2px;background:none;color:inherit;font-weight:450;line-height:1.3;text-align:left;text-decoration:none;min-width:0}
+/* The lamp above. */
+.hall .exhibit::before{content:'';position:absolute;z-index:-1;inset:-80px -70px -10px;background:radial-gradient(closest-side,color-mix(in srgb,var(--spot),#0000 68%),color-mix(in srgb,var(--spot),#0000 88%) 55%,#0000);pointer-events:none}
+.hall .exhibit:hover{background:none;color:inherit}
+.hall .exhibit:focus-visible{outline:2px solid var(--spot);outline-offset:7px}
+.exhibitThing{display:block;transition:transform .25s}
+@media(hover:hover){.exhibit:hover .exhibitThing{transform:translateY(-3px)}}
+.exhibitLabel{display:grid;gap:1px;box-sizing:border-box;max-width:210px;padding:7px 11px 8px;background:light-dark(#f8f5ee,#d9d5ca);color:#22201c;border-radius:1px;box-shadow:0 1px 2px #0006}
+.exhibitLabel strong{font-size:12.5px;font-weight:640;overflow-wrap:anywhere}
+.exhibitLabel :is(small,span){font-size:11.5px;color:#5a544a}
+
+/* On a plinth the label stands on the front of the stone. */
+.hall .hallFloor .exhibit{height:var(--row);padding:0 12px 20px;justify-content:end;gap:0}
+.hall .hallFloor .exhibit::before{inset:40px -50px 70px}
+.hallFloor .exhibitThing{max-height:calc(var(--row) - 170px);margin-bottom:5px;filter:drop-shadow(0 5px 3px #0005)}
+.hallFloor .exhibitLabel{position:relative;align-content:center;align-self:stretch;min-width:178px;max-width:none;min-height:104px;padding:12px 13px;text-align:center;border-radius:0 0 1px 1px;background:linear-gradient(90deg,#0000 60%,#0000001f),linear-gradient(light-dark(var(--stone),color-mix(in srgb,var(--stone),#000 14%)),light-dark(color-mix(in srgb,var(--stone),#000 12%),color-mix(in srgb,var(--stone),#000 30%)));box-shadow:0 16px 14px -8px #000a}
+.hallFloor .exhibitLabel::before{content:'';position:absolute;inset:-9px -6px auto;height:9px;background:color-mix(in srgb,var(--stone),#fff 45%);box-shadow:0 2px 3px #0005;border-radius:1px}
+
+.hall .exhibitCase{display:block;margin-bottom:9px;padding:20px 22px 0;border:1px solid #ffffff5c;border-bottom:0;border-radius:2px 2px 0 0;background:linear-gradient(112deg,#ffffff38,#fff0 26% 58%,#ffffff24 74%,#fff0)}
+.hallFloor .exhibitCase .exhibitThing{margin:0}
+/* What a search leaves empty. */
+:is(.hallWall,.hallFloor):not(:has(>.exhibit:not([hidden]))){display:none}
+
+/* The plan of the halls. */
+.hallPlan{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px 20px;background:var(--surface);border-bottom:1px solid var(--line)}
+.hallPlan button{--wall:#5b6b66;flex:none;height:34px;padding:0 12px 0 5px;gap:8px;font-size:12.5px;font-weight:550;white-space:nowrap;border-radius:4px}
+.hallPlan i{display:grid;place-items:center;min-width:24px;height:24px;padding:0 4px;border-radius:2px;background:var(--wall);color:#fff;font:normal 14px/1 var(--serif)}
+.hallPlan .light i{color:#1d2523}
+.hallPlan [aria-current]{background:var(--tint);color:var(--accent)}
+
+@media(max-width:700px){
+  .hallHead{gap:3px 14px;padding:28px 18px 4px}
+  .hallHead .hallNo{font-size:50px}
+  .hall .hallHead h2{font-size:26px}
+  .hallHead p{grid-column:1/-1;font-size:14.5px}
+  .hallWall{gap:34px 20px;padding:24px 16px 40px}
+  .hallFloor{--row:330px;--deep:46px;padding:0 6px}
+  .hall .hallFloor .exhibit{padding:0 7px 14px}
+  .hallFloor .exhibitThing{max-height:calc(var(--row) - 142px)}
+  .hallFloor .exhibitLabel{min-width:148px;min-height:96px;padding:9px}
+  .exhibitLabel{max-width:160px}
+  .hallPlan{padding:6px 10px}
+}
+@media(prefers-reduced-motion:reduce){.exhibitThing{transition:none}}
