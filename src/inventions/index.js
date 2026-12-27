@@ -58,16 +58,19 @@ export const looks={
 /** A model for src/planeStage.js. run(seconds) lets its parts move on, motion is the name of the button for it, look the first view. */
 const felt='#24443a'
 export async function buildInvention(id){
-  const {draw,build,motion,look,finish}=await files[id](),k=landKit()
+  const {draw,build,motion,look,finish,use}=await files[id](),k=landKit()
   if(build)return {...build(),felt,look}
   // Everything that moves follows the seconds run.
   k.cycle({state:t=>t})
-  draw(k)
+  // What a use of the model has changed, see use.js
+  const state={}
+  draw(k,state)
   const {cycle,...model}=k.made(),movers=model.group.children.filter(m=>model.parts[m.userData.part]?.kind==='motion').map(m=>[m,model.parts[m.userData.part]])
   const more=finish?.(model)
   let clock=0
-  return {...model,muzzles:[],felt,motion,look,...more,dispose(){model.dispose();more?.free()},...movers.length?{run(seconds){
+  const pose=seconds=>{for(const [mesh,part] of movers)mesh.matrix.multiplyMatrices(part.base,part.pose(seconds))}
+  return {...model,muzzles:[],felt,motion,look,...more,use,pose,state,dispose(){model.dispose();more?.free()},...movers.length?{run(seconds){
     clock+=seconds
-    for(const [mesh,part] of movers)mesh.matrix.multiplyMatrices(part.base,part.pose(clock))
+    pose(clock)
   }}:{}}
 }

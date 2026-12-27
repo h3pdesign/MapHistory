@@ -21,6 +21,13 @@ test('every model of the museum stands for an invention and has its picture',()=
 
 test('every model made for the museum is shown, and says what it follows',()=>assert.deepEqual(Object.values(exhibits).flatMap(({own})=>own||[]).sort(),Object.keys(looks).sort()))
 
+test('machines are marked as usable when their model has controls',()=>{
+  for(const {own,used} of Object.values(exhibits)){
+    const path=new URL(`./inventions/${own}.js`,import.meta.url)
+    if(own&&existsSync(path))assert.equal(/^export function use\(/m.test(readFileSync(path,'utf8')),!!used,own)
+  }
+})
+
 test('photographs of the museum belong to an invention',()=>{
   const {pictures,licences}=read('inventions/museum.json')
   for(const [key,[picture,,,original,,licence]] of Object.entries(pictures)){

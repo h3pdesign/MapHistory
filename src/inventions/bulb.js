@@ -1,4 +1,6 @@
 import * as T from 'three'
+import {num,say} from '../labs/bench.js'
+import {knock,ring,wake} from './sound.js'
 import {brass,copper,dark,glass,halo,oak,post,steel,upright} from './tools.js'
 export const motion=['Switch on','Einschalten'],look=[20,10,1]
 const coal=['#241a14','shade']
@@ -26,4 +28,22 @@ export function finish({group}){
   thread.castShadow=false;thread.material.emissive.set('#ff8420');thread.material.emissiveIntensity=0
   light.position.set(0,1.36,0);shine.position.copy(light.position);shine.scale.setScalar(1.5);group.add(light,shine)
   return {glow(power){thread.material.emissiveIntensity=power*power*3.4;light.intensity=power*power*3.2;shine.material.opacity=power*.75},free(){shine.material.map.dispose();shine.material.dispose()}}
+}
+/** More current gives more light and a shorter life, until the thread burns through. */
+export function use(b,m){
+  const thread=m.group.children.find(o=>o.userData.key?.includes(coal[0]))
+  let volts=0,now=0,wear=0,broken=false
+  const light=b.reading(say('Light','Licht')),life=b.reading(say('Life of the thread','Lebensdauer des Fadens'))
+  const slider=b.slider(say('Current','Strom'),{min:0,max:150,step:5,value:0,show:v=>num(v)+' %'},v=>{volts=v;tell()})
+  const tell=()=>b.tell(broken?say('The thread has burnt through. Edison’s people tried thousands of materials to find one that lasted.','Der Faden ist durchgebrannt. Edisons Leute probierten Tausende Stoffe, um einen zu finden, der hält.'):!volts?say('Turn up the current until the charred thread glows.','Drehe den Strom auf, bis der verkohlte Faden glüht.'):volts<70?say('The thread is warm and glows dark red. Most of the current becomes heat.','Der Faden ist warm und glüht dunkelrot. Der meiste Strom wird zu Wärme.'):volts<=110?say('It shines yellow. There is almost no air in the glass, or the carbon would burn at once.','Er leuchtet gelb. Im Glas ist fast keine Luft, sonst würde die Kohle sofort verbrennen.'):say('Much brighter, but the carbon wears away fast. Watch the thread.','Viel heller, aber die Kohle zehrt sich rasch auf. Achte auf den Faden.'))
+  const swap=b.button(say('New lamp','Neue Lampe'),()=>{wake();knock({f:3200,long:.09,loud:.4});broken=false;wear=now=0;thread.visible=true;swap.disabled=true;slider.value=volts=100;tell()})
+  swap.disabled=true
+  m.spot([0,1.3,.1],.34,()=>{if(broken)return swap.click();wake();knock({f:1800,long:.03});slider.value=volts=volts?0:100;tell()})
+  tell()
+  return past=>{
+    now+=((broken?0:volts/100)-now)*Math.min(1,past*4)
+    if(now>1.12&&!broken&&(wear+=past*(now-1.1)*1.1)>1){broken=true;thread.visible=false;swap.disabled=false;wake();knock({f:5200,long:.05,loud:.7});ring({f:3900,long:.5,loud:.12});tell()}
+    m.glow(broken?now*.3:now)
+    light(broken||now<.02?'0 %':num(100*now**6)+' %');life(broken?say('over','vorbei'):now<.4?'–':now<=1.02&&now>=.98?say('as planned','wie geplant'):now<.98?say('longer','länger'):say('only 1/','nur 1/')+num(now**14))
+  }
 }

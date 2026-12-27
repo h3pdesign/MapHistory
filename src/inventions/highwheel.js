@@ -1,3 +1,5 @@
+import {num,say} from '../labs/bench.js'
+import {turning} from './use.js'
 import {across,black,brass,drum,iron,place,steel} from './tools.js'
 export const motion=['Ride','Fahren'],look=[24,9,1]
 const tyre=['#3a3835','rubber'],F=[.32,.64],R=[-.62,.2]
@@ -28,4 +30,9 @@ export function draw(k){
   k.loft([[-.13,1.44,.025],[-.11,1.465,.085],[-.05,1.475,.095],[.03,1.465,.05],[.11,1.455,.024],[.15,1.445,.014]].map(([x,y,w])=>k.oval(0,0,0,.013,w,18).map(([a,,b])=>[x,y+a-Math.abs(b)*.14,b])),['#5c3a22','leather'],{smooth:true});for(const s of [-1,1])k.bar([-.06,1.405,0],[-.06,1.455,s*.05],.006,steel,.006,6);k.bar([.07,1.425,0],[.07,1.45,0],.006,steel,.006,6)
   k.box([-.535,.62,.035],[.05,.01,.07],iron)
   for(const [[x,y],z] of [[F,.17],[R,.11]])for(const s of [-1,1]){k.bar([x,y,s*(z-.045)],[x,.02,s*(z+.12)],.01,brass,.013,10);k.box([x,.012,s*(z+.12)],[.07,.02,.07],brass)}
+}
+export function use(b,m){
+  const RATE=16.2,WAY=4.0,pace=b.reading(say('Speed','Tempo')),way=b.reading(say('With one turn of the pedals','Mit einer Pedalumdrehung'))
+  way(num(WAY,1)+' m');b.tell(say('The pedals sit on the wheel itself, so only a larger wheel goes further with each turn. The rider sat high above the ground, and a stone in the road could throw him over the handlebar.','Die Pedale sitzen am Rad selbst, deshalb kommt nur ein größeres Rad mit jeder Umdrehung weiter. Gesessen wurde hoch über dem Boden, und ein Stein konnte den Fahrer über den Lenker werfen.'))
+  return turning(b,m,say('Pedal','Treten'),{max:100/RATE,step:5/RATE,where:[.44,.56,.2],reach:0.16,show:v=>num(v*RATE)+say(' a minute',' je Minute')},(past,now)=>pace(num(now*RATE*WAY*.06)+' km/h'))
 }
