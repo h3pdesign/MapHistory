@@ -12,7 +12,7 @@ export const kinds={
   skin:['float coat(vec3 p){return n3(p*.3)*.35+(1.-abs(n3(p*2.6)-.5)*2.)*.65;}','.88+.2',.3]
 }
 // Lips, nipples, cheeks, elbows, knees, fingers and toes are redder, as places of the measured body.
-const blush=`{vec3 p=vec3(abs(vRest.x),vRest.yz);vec2 b=(p.xy-vec2(.088,1.198))/.0125,c=(p.xy-vec2(.036,1.5))/.02;float knee=(p.y-.45)/.035,r=dot(b,b),smile=1.-pow(p.x/.027,2.),lip=p.y-1.4702;
+export const blush=`{vec3 p=vec3(abs(vRest.x),vRest.yz);vec2 b=(p.xy-vec2(.088,1.198))/.0125,c=(p.xy-vec2(.036,1.5))/.02;float knee=(p.y-.45)/.035,r=dot(b,b),smile=1.-pow(p.x/.027,2.),lip=p.y-1.4702;
 float lips=smile<0.||p.z<.15?0.:smoothstep(-.0078*sqrt(smile),-.0055*sqrt(smile),lip)*(1.-smoothstep(.0045*sqrt(smile),.0066*sqrt(smile)-.0012*exp(-pow(p.x/.004,2.)),lip)),nipple=exp(-r*r*r)*step(.12,p.z),warm=exp(-dot(c,c))*step(.14,p.z)*.5+exp(-knee*knee)*step(.08,p.z)*step(p.x,.2)*.35+(1.-smoothstep(.66,.76,p.y))*step(.215,p.x)*.4+(1.-smoothstep(0.,.05,p.y))*smoothstep(.1,.2,p.z)*.4;
 diffuseColor.rgb*=mix(vec3(1.),vec3(.8,.5,.47),clamp(lips*.8+nipple*.7+warm*.55,0.,1.));wet=lips*.45;
 if(p.z>.13&&p.x>.014&&p.x<.046&&abs(p.y-1.5275)<.012){
@@ -24,7 +24,7 @@ if(p.z>.13&&p.x>.014&&p.x<.046&&abs(p.y-1.5275)<.012){
   diffuseColor.rgb*=1.-.75*(1.-smoothstep(.0003,.0011,abs(p.y-up-.0003)))*smoothstep(.0,.25,arc);diffuseColor.rgb*=1.-.3*(1.-smoothstep(.0002,.0008,abs(p.y-low)))*smoothstep(.3,.7,arc);
 }}`
 // Nails of fingers and toes: NAILS holds middle, way to the tip and way up of each, with half its length and width.
-const nail=count=>`if(vRest.y<.05||(vRest.y<.9&&abs(vRest.x)>.2))for(int i=0;i<${count};i++){vec3 d=vRest-nailAt[i];if(dot(d,d)>.0004)continue;vec3 way=nailWay[i].xyz,up=nailUp[i].xyz;float v=dot(d,way)/nailWay[i].w,u=dot(d,cross(way,up))/nailUp[i].w;if(dot(d,up)<-.0045)continue;
+export const nail=count=>`if(vRest.y<.05||(vRest.y<.9&&abs(vRest.x)>.2))for(int i=0;i<${count};i++){vec3 d=vRest-nailAt[i];if(dot(d,d)>.0004)continue;vec3 way=nailWay[i].xyz,up=nailUp[i].xyz;float v=dot(d,way)/nailWay[i].w,u=dot(d,cross(way,up))/nailUp[i].w;if(dot(d,up)<-.0045)continue;
   float tip=v>0.?.75:1.,edge=pow(abs(u),3.)+pow(abs(v)*mix(1.,.95,tip),3.),e=.06,on=1.-smoothstep(1.-e,1.+e,edge);
   diffuseColor.rgb*=1.-.3*(1.-smoothstep(.0,.35,abs(edge-1.08)));diffuseColor.rgb=mix(diffuseColor.rgb,mix(mix(vec3(.83,.55,.48),vec3(.86,.67,.6),1.-smoothstep(-.75,-.5,v+u*u*.3)),vec3(.86,.77,.68),smoothstep(.62,.74,v+u*u*.15)),on*.6);wet=max(wet,on*.35);}`
 /** Gives a standard material the look of a tissue. size: width of its grain in units of the model. vessels: how clearly a net of blood vessels shows. */

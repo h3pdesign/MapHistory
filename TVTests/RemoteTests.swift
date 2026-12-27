@@ -1144,6 +1144,31 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(app.buttons["putTogether"].firstMatch.waitForExistence(timeout:30),"back at the shelf with both")
         snapshot("The shelf with sodium")
     }
+    /// The body as woman and man, closed from outside and with its layers.
+    func testBodies() {
+        let app=launch("museum/biology/body"),body=app.buttons["table body"].firstMatch
+        XCTAssertTrue(body.waitForExistence(timeout:30))
+        focus(body,.down,in:app)
+        remote.press(.select)
+        let woman=app.buttons["Woman"].firstMatch
+        XCTAssertTrue(woman.waitForExistence(timeout:30),"the body came")
+        sleep(3)
+        snapshot("The man in layers")
+        focus(woman,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Female organs"].firstMatch.waitForExistence(timeout:10))
+        XCTAssertFalse(app.buttons["Male organs"].exists)
+        sleep(3)
+        snapshot("The woman in layers")
+        focus(app.buttons["Full body"].firstMatch,.down,in:app)
+        remote.press(.select)
+        sleep(3)
+        snapshot("The woman from outside")
+        focus(app.buttons["Man"].firstMatch,.up,in:app)
+        remote.press(.select)
+        sleep(3)
+        snapshot("The man from outside")
+    }
     func testBiology() {
         var app=launch("museum/biology")
         let surus=app.buttons["exhibit surus"].firstMatch

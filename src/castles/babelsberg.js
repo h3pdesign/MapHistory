@@ -237,7 +237,7 @@ function more(k,ground,p,data){
 }
 
 export const castle=surveyed({
-  id:'babelsberg',name:['Babelsberg Palace','Schloss Babelsberg'],place:['Germany','Deutschland'],spot:[13.0928,52.4073],zero:40,survey:120,park:90,office:'bb',
+  id:'babelsberg',region:'potsdam',name:['Babelsberg Palace','Schloss Babelsberg'],place:['Germany','Deutschland'],spot:[13.0928,52.4073],zero:40,survey:120,park:90,office:'bb',
   look:{wall:[WALL,PLASTER],trim:STONE,chimneys:false,windows:null,finial:0,roof:[METAL,PLAIN],parts:[],without:[[-30,-32],[48,-75],[66,-62],[50,-20],[40,80],[0,80]]},
   more,level:[[box(11.8,-37.6,34,-13.5),13.7],[box(36,-34,52.4,-26),14.6],[box(8.6,-43.4,41.6,-37.6),11.9],[box(41.6,-42,58,-34),12.1],[arc(...P(-5.5,-23.6),8.4,0,360,24),11.4],[box(1,-28,9.4,-19),11.4]],
   clear:(x,z)=>{const u=(x-20)*C+(z+25)*S,v=-(x-20)*S+(z+25)*C;return u>-26&&u<56&&v>-12&&v<22||u>8&&u<57&&v>-52&&v<=-12||u>-24&&u<=8&&v>-36&&v<=-12||Math.hypot(x-21,z-60)<18},

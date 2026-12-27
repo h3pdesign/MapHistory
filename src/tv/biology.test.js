@@ -46,7 +46,7 @@ test('everything in the museum of biology can be used in the Apple TV app',async
     await look()
     assert.ok(painted&&state?.controls?.length,id+' is not drawn: '+errors)
     if(kind==='life'||kind==='body'){
-      const file=meshes.get(kind==='life'?'skin':'bones'),head=await readFile(out+'/'+file)
+      const file=meshes.get(kind==='life'?'skin':'man-bones'),head=await readFile(out+'/'+file)
       assert.ok(state.told,id)
       if(kind==='life')assert.equal(rows,head.readInt32LE(0),id+' has other corners than its mesh')
     }
@@ -61,6 +61,16 @@ test('everything in the museum of biology can be used in the Apple TV app',async
       assert.ok(Math.max(...facts.skin.map(part=>part.row))<live.length/20,id)
     }
     if(kind==='body')assert.ok(aims,id+' never goes near a part')
+    if(kind==='body'){
+      const table=await read('biology/body'),press=async text=>{const key=state.controls.flatMap(c=>c.keys||[c]).find(c=>c.name===text||c.text===text)?.key;assert.ok(key,'no button '+text);act({key,act:'press'});await look()}
+      assert.ok(table.woman.female&&!table.woman.male&&table.man.male&&!table.man.female)
+      for(const form of ['woman','man'])for(const [layer,own] of Object.entries(table[form])){
+        const head=await readFile(`${out}/biology/${form}-${layer}.mesh`)
+        assert.equal(own.reduce((n,part)=>n+part.corners,0),head.readInt32LE(0),form+' '+layer)
+      }
+      const german=id.length%2===0
+      for(const [name,form] of [[german?'Frau':'Woman','woman'],[german?'Mann':'Man','man']]){await press(name);assert.ok(facts.skin.length&&facts.skin.every(part=>part.mesh.startsWith(form+'-')),name)}
+    }
     assert.deepEqual(errors,[],id)
     assert.ok(!lost,'a number is missing in '+id)
   }

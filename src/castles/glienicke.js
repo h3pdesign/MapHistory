@@ -232,7 +232,7 @@ function more(k,ground,p,data){
 }
 
 export const castle=surveyed({
-  id:'glienicke',name:['Glienicke Palace','Schloss Glienicke'],place:['Germany','Deutschland'],spot:[13.0953,52.4139],zero:30,survey:250,reach:250,park:150,office:'be',more,woods:[900,.12],
+  id:'glienicke',region:'potsdam',name:['Glienicke Palace','Schloss Glienicke'],place:['Germany','Deutschland'],spot:[13.0953,52.4139],zero:30,survey:250,reach:250,park:150,office:'be',more,woods:[900,.12],
   level:[[arc(...B.L(0,0),7.4,0,360,24),(x,z)=>{const [a,b]=B.own(x,z);return b>-.4?2:3.4}],[Q.box(-29,29,-6.4,-1.2),()=>6.2],[M.box(-14,12,-37,-10.4),()=>6.2]],
   clear:(x,z)=>{const [u,v]=M.own(x,z),[a,b]=B.own(x,z),[c,d]=Q.own(x,z);return taken(x,z,3)||u>18&&u<52&&v>-34&&v<-4||Math.abs(a)<14&&b>-14&&b<26||u>-22&&u<8&&v>0&&v<30||Math.abs(c)<30&&d>-40&&d<30||u<-21&&u>-70&&v>-30&&v<14},
   look:{loose:true,wall:['#e6dabb',PLAIN],roof:['#98a0a1',SLATE],openings:(k,ground,data)=>{for(const b of data){if(!b.foot[0])continue;const [x,z]=centre(b);if(taken(x,z)||Math.hypot(x-60.4,z-39.8)<4||hidden(b))b.skip=true}return []}},
