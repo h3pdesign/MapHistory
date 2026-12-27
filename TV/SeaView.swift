@@ -328,6 +328,15 @@ final class SeaCanvas: MTKView {
         }
         e.setFragmentTexture(booth.pictures["plate"] ?? blank,index:5)
         flat("card",booth.plate,5)
+        // The panes of a car come after all that is seen through them.
+        if let glass=facts.glass,let hull,let p=pipeline("pane",.over) {
+            set(e,view,scale:scale)
+            e.setFragmentTexture(booth.pictures["side"] ?? blank,index:5)
+            e.setDepthStencilState(far)
+            e.setRenderPipelineState(p)
+            e.setVertexBuffer(hull.points,offset:0,index:0)
+            e.drawIndexedPrimitives(type:.triangle,indexCount:glass.count,indexType:.uint32,indexBuffer:hull.index,indexBufferOffset:4*glass.from,instanceCount:1)
+        }
         if let guns,guns.busy,let each=buffer(guns.smoke),let p=pipeline("cloud",.ready) {
             e.setDepthStencilState(far)
             e.setRenderPipelineState(p)
