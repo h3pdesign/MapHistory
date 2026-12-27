@@ -33,6 +33,8 @@ struct TableState: Decodable, Equatable, Sendable {
     var readings:[[String]]?
     /// Whether the picture itself can be pressed.
     var point:Bool?
+    /// Of things put together: what came out.
+    var mix:MixOutcome?
 }
 struct TableShot: @unchecked Sendable {
     let image:CGImage?
@@ -86,6 +88,9 @@ struct TableShot: @unchecked Sendable {
     let shape:Double
     @ObservationIgnored private var busy=false
     @ObservationIgnored private var open=false
+    /// The one table that is laid. A page that leads to another one disappears only after that has opened its own,
+    /// and must not take the news that are meant for it.
+    private static weak var laid:TableModel?
     /// The way that is still to go, so that single steps of the remote become one movement.
     @ObservationIgnored private var ahead=CGVector.zero
     @ObservationIgnored private let table:ScienceData.Table
@@ -99,12 +104,13 @@ struct TableShot: @unchecked Sendable {
     }
     func open(_ tr:Lang) {
         let wide=table.staged ? 480:Self.wide
-        open=true;lost=false;state=TableState();hand=nil
+        open=true;lost=false;state=TableState();hand=nil;Self.laid=self
         send(["kind":table.kind,"id":table.id,"title":tr(table.name),"sub":table.when.map { tr($0) } ?? "","german":tr.de,"wide":wide,"high":Self.high,"dense":TablePage.wide/wide]) {DrawnMap.shared.table($0)}
     }
     func close() {
         guard open else {return}
         open=false
+        guard Self.laid === self else {return}
         DrawnMap.shared.tableClose()
         ToneSound.shared.stop()
     }
@@ -144,7 +150,7 @@ struct TableShot: @unchecked Sendable {
         }
     }
     func tick(_ dt:Double,_ input:PadInput) {
-        guard open else {return}
+        guard open,Self.laid === self else {return}
         stand?.tick(dt,input)
         if let hand,hand != .turn {
             steer(input.move.dx*dt*0.7,-input.move.dy*dt*0.7)
@@ -161,6 +167,8 @@ struct TableShot: @unchecked Sendable {
         guard !busy else {return}
         busy=true
         Task {
+            // Another page may have opened its table since the frame began.
+            guard Self.laid === self else {busy=false;return}
             let shot=await DrawnMap.shared.tableFrame()
             busy=false
             guard open else {return}
@@ -186,7 +194,8 @@ struct TableTV: View {
         let tr=Lang(de:de)
         Group {
             let list=start.kind=="invention" ? ScienceData.inventions:start.kind=="object" ? ScienceData.objects:start.kind=="element" || start.kind=="chemistry" ? ScienceData.chemistry:start.kind=="lab" || start.kind=="exhibit" ? ScienceData.shared?.tables ?? []:ScienceData.biology
-            if let data=ScienceData.shared,let i=list.firstIndex(where:{ $0.kind==start.kind && $0.id==start.id }) {
+            if start.kind=="mix",let data=ScienceData.shared,let table=MixShelf.table(start.id,tr) {TablePage(table:table,data:data,place:(0,1),tr:tr) {_ in}}
+            else if let data=ScienceData.shared,let i=list.firstIndex(where:{ $0.kind==start.kind && $0.id==start.id }) {
                 let table=list[i],near=list.filter { $0.halls[0]==table.halls[0] },at=near.firstIndex { $0.kind==table.kind && $0.id==table.id } ?? 0
                 TablePage(table:table,data:data,place:(at,near.count),tr:tr) { way in
                     guard near.indices.contains(at+way) else {return}
@@ -217,7 +226,7 @@ struct TablePage: View {
     private var above:Bool {["body","life","element"].contains(table.kind)}
 
     var body: some View {
-        let high=min(706,Self.wide*model.shape)
+        let high=min(table.kind=="mix" ? 610:706,Self.wide*model.shape)
         VStack(alignment:.leading,spacing:22) {
             header.disabled(steering)
             HStack(alignment:.top,spacing:50) {
@@ -234,7 +243,8 @@ struct TablePage: View {
                         }.accessibilityIdentifier("tableReadings")
                     }
                     if let facts=table.facts {ElementFacts(facts:facts,tr:tr)}
-                }.frame(width:Self.wide,alignment:.leading)
+                    if let mix=model.state.mix {MixText(mix:mix)}
+                }.frame(width:table.kind=="mix" ? high/model.shape:Self.wide,alignment:.leading)
                 VStack(alignment:.leading,spacing:14) {
                     // On a model the text stands above the buttons, which can be many.
                     if above,let told=model.state.told,!told.isEmpty {
@@ -256,6 +266,8 @@ struct TablePage: View {
                                 .buttonStyle(.tv).focused($focused,equals:-1).accessibilityIdentifier("tablePoint")
                         }
                         if let text=table.text,model.state.told != tr(text) {Text(tr(text)).font(.system(size:24)).lineSpacing(5).fixedSize(horizontal:false,vertical:true).padding(.top,8).accessibilityIdentifier("tableText")}
+                        if let mix=model.state.mix {MixFacts(mix:mix,tr:tr)}
+                        if table.deeds != nil {ElementChemistry(table:table,tr:tr)}
                         if let lines=table.lines {ElementLines(lines:lines,tr:tr)}
                         if let links=table.links {MuseumLinks(links:links,tr:tr)}
                         if !above,let told=model.state.told,!told.isEmpty,told != tr(table.ask) {Text(told).font(.system(size:24)).lineSpacing(4).fixedSize(horizontal:false,vertical:true).padding(.top,8).accessibilityIdentifier("tableTold")}
@@ -269,7 +281,7 @@ struct TablePage: View {
             }
         }
         .padding(.horizontal,90).padding(.top,50).frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.topLeading)
-        .onAppear {model.open(tr);Music.shared.set(table.kind=="object" ? .init(area:"N",from:1800,to:1815):.init(area:ScienceData.area,from:1700,to:1800))}
+        .onAppear {if table.kind=="mix" {MixChoice.shared.set(MixShelf.things(table.id).map(\.id))};model.open(tr);Music.shared.set(table.kind=="object" ? .init(area:"N",from:1800,to:1815):.init(area:ScienceData.area,from:1700,to:1800))}
         .onDisappear {model.close()}
         .onChange(of:tr.de) {model.open(tr)}
         .onFrame(full:steering) { dt,input in model.tick(dt,input) }
@@ -301,6 +313,9 @@ struct TablePage: View {
             if table.sound==true {
                 Button {GunSound.shared.toggle()} label: {Label(tr("Sound","Ton"),systemImage:GunSound.shared.on ? "speaker.wave.2":"speaker.slash").labelStyle(.iconOnly)}.buttonStyle(.tv).accessibilityValue(GunSound.shared.on ? "1":"0")
             }
+            if table.kind=="mix" {
+                NavigationLink(value:Destination.museum("chemistry",view:"mix")) {Label(tr("Take something else","Etwas anderes nehmen"),systemImage:"plus.square.on.square")}.buttonStyle(.tv).accessibilityIdentifier("mixShelf")
+            }
             if let event=table.event {
                 if table.kind=="animal" {
                     NavigationLink(value:Destination.history(area:"A",event:event)) {Label(tr("On the map","Auf der Karte"),systemImage:"map")}.buttonStyle(.tv).accessibilityIdentifier("tableEntry")
@@ -314,7 +329,7 @@ struct TablePage: View {
     private var picture:some View {
         ZStack {
             if let stand=model.stand {machine(stand)}
-            else {RadialGradient(colors:[Color(hex:["lab","chemistry"].contains(table.kind) ? "#0e191d":"#2b3a3f"),Color(hex:["lab","chemistry"].contains(table.kind) ? "#0e191d":"#141e22")],center:UnitPoint(x:0.5,y:0.3),startRadius:0,endRadius:640)}
+            else {RadialGradient(colors:[Color(hex:["lab","chemistry","mix"].contains(table.kind) ? "#0e191d":"#2b3a3f"),Color(hex:["lab","chemistry","mix"].contains(table.kind) ? "#0e191d":"#141e22")],center:UnitPoint(x:0.5,y:0.3),startRadius:0,endRadius:640)}
             if let image=model.image {Image(decorative:image,scale:1).resizable()}
             else if model.lost {Text(tr("This experiment could not be opened.","Dieses Experiment ließ sich nicht öffnen.")).foregroundStyle(.white)}
             GeometryReader { room in

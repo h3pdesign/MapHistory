@@ -73,6 +73,7 @@
 		8D98EA8B867D253451223566 /* Collections.swift in Sources */ = {isa = PBXBuildFile; fileRef = E110BFF204C35B8073C07433 /* Collections.swift */; };
 		8F0CD6385AECD9EC76D9D040 /* SVGPath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4914EEB424B89BB65DE87F52 /* SVGPath.swift */; };
 		8F4A8013DDB5CE8326F3CE01 /* ChemistryTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61CE02 /* ChemistryTV.swift */; };
+		8F4A8013DDB5CE8326F3CE4D /* MixTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61CE4E /* MixTV.swift */; };
 		8F4A8013DDB5CE8326F3CE03 /* WritersTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61CE04 /* WritersTV.swift */; };
 		8F4A8013DDB5CE8326F3BAEF /* NapoleonTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61B9C5 /* NapoleonTV.swift */; };
 		90562357E02B23CDA966F1F2 /* Moon.metal in Sources */ = {isa = PBXBuildFile; fileRef = 535FA54C0AD2E19AEC7D6434 /* Moon.metal */; };
@@ -256,6 +257,7 @@
 		80631FB29E16128A028F46ED /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		81AFD4FFA30E7ED92AAA858A /* ProTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProTests.swift; sourceTree = "<group>"; };
 		89EC62D3D8CF1A352C61CE02 /* ChemistryTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChemistryTV.swift; sourceTree = "<group>"; };
+		89EC62D3D8CF1A352C61CE4E /* MixTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MixTV.swift; sourceTree = "<group>"; };
 		89EC62D3D8CF1A352C61CE04 /* WritersTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WritersTV.swift; sourceTree = "<group>"; };
 		89EC62D3D8CF1A352C61B9C5 /* NapoleonTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NapoleonTV.swift; sourceTree = "<group>"; };
 		8A6A948171B02290FE562D2E /* FieldView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldView.swift; sourceTree = "<group>"; };
@@ -483,6 +485,7 @@
 				C55C35424732FC1C280EF5DA /* MuseumTV.swift */,
 				DF4293923B3B8C5567EBF1B9 /* Music.swift */,
 				89EC62D3D8CF1A352C61CE02 /* ChemistryTV.swift */,
+				89EC62D3D8CF1A352C61CE4E /* MixTV.swift */,
 				89EC62D3D8CF1A352C61CE04 /* WritersTV.swift */,
 				89EC62D3D8CF1A352C61B9C5 /* NapoleonTV.swift */,
 				1D365B5267A22F6632FBA55F /* NaviesTV.swift */,
@@ -1055,6 +1058,7 @@
 				15BF16B91F557FED4DA2BD65 /* MuseumTV.swift in Sources */,
 				098A059E68F91211B3BC046E /* Music.swift in Sources */,
 				8F4A8013DDB5CE8326F3CE01 /* ChemistryTV.swift in Sources */,
+				8F4A8013DDB5CE8326F3CE4D /* MixTV.swift in Sources */,
 				8F4A8013DDB5CE8326F3CE03 /* WritersTV.swift in Sources */,
 				8F4A8013DDB5CE8326F3BAEF /* NapoleonTV.swift in Sources */,
 				7C6937C5049F59FFC9F9D88A /* NaviesTV.swift in Sources */,

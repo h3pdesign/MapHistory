@@ -63,12 +63,13 @@ extension MuseumData {
         case "order": return .orders(.init(order:go[1]))
         case "animal": return .table(.init(kind:"animal",id:go[1]))
         case "battle": return .battle(go[1])
+        case "castle": return .castle(go[1],part:go.count>2 ? go[2]:nil)
         case "astronomer": return .astronomer(go[1])
         case "science": return .science(.init(entry:go[1]))
         case "napoleon": return .napoleon(go[1])
         case "writer": return .writer(go[1],work:go.count>2 ? Int(go[2]):nil)
         case "napoleon-march": return .museum("napoleon",view:"march")
-        case "object","element","chemistry","lab": return .table(.init(kind:go[0],id:go[1]))
+        case "object","element","chemistry","lab","mix": return .table(.init(kind:go[0],id:go[1]))
         case "bench": return .bench(go[1])
         case "unit": return .ships(.init(ship:go[1]))
         case "art": return .art(.init(work:go[1]))
@@ -80,7 +81,7 @@ extension MuseumData {
 }
 extension MuseumData.Link {
     @MainActor var page:Destination? {MuseumData.page(go)}
-    var icon:String {["battle":"flag.2.crossed","unit":"shield","art":"building.columns","event":"map","object":"rotate.3d","element":"atom","chemistry":"flask","science":"lightbulb"][go[0]] ?? "photo.artframe"}
+    var icon:String {["battle":"flag.2.crossed","unit":"shield","art":"building.columns","event":"map","object":"rotate.3d","element":"atom","chemistry":"flask","mix":"plus.square.on.square","science":"lightbulb"][go[0]] ?? "photo.artframe"}
 }
 extension MuseumData.Item {
     @MainActor var page:Destination? {
@@ -113,6 +114,7 @@ struct MuseumTV: View {
                     ForEach(data.views) { one in
                         Button(tr(one.tab)) {open=one.id}.buttonStyle(.tv(on:one.id==wing.id)).accessibilityIdentifier("wing "+one.id)
                     }
+                    if id=="castles" {NavigationLink(value:Destination.models(.init(group:"castles"))) {Label(tr("All as a gallery","Alle als Galerie"),systemImage:"square.grid.3x2")}.buttonStyle(.tv).accessibilityIdentifier("gallery")}
                     Spacer()
                     MusicButton(tr:tr)
                 }.padding(.horizontal,90).focusSection()
@@ -124,6 +126,7 @@ struct MuseumTV: View {
                 case "march": MarchWing(tr:tr)
                 case "fontane": FontaneRoom(tr:tr)
                 case "cabinet": ElementCabinet(elements:data.elements ?? [],halls:data.elementHalls ?? [],about:wing.text ?? [""],tr:tr)
+                case "mix": MixWing(wing:wing,tr:tr)
                 case "built": MonasteryPlans(models:data.models ?? [],tr:tr)
                 default: Halls(wing:wing,tr:tr).id(wing.id)
                 }
@@ -138,7 +141,7 @@ struct MuseumTV: View {
             guard let read=await Task.detached(operation:{ ()->MuseumData? in CollectionFiles.read("museums/"+id) }).value else {missing=true;return}
             open=view ?? read.views.first?.id ?? ""
             data=read
-            Music.shared.set(id=="orders" ? .init(area:OrdersData.area,from:1050,to:1350):id=="rulers" ? .init(area:HistoriansData.area,from:-500,to:500):id=="battles" ? .init(area:"w",from:1800,to:1815):id=="napoleon" ? .init(area:"N",from:1800,to:1815):id=="writers" ? .init(area:"w",from:1780,to:1840):id=="biology" || id=="astronomers" ? .init(area:ScienceData.area,from:1700,to:1800):.start)
+            Music.shared.set(id=="orders" ? .init(area:OrdersData.area,from:1050,to:1350):id=="rulers" ? .init(area:HistoriansData.area,from:-500,to:500):id=="battles" ? .init(area:"w",from:1800,to:1815):id=="castles" ? .init(area:"U",from:1200,to:1350):id=="napoleon" ? .init(area:"N",from:1800,to:1815):id=="writers" ? .init(area:"w",from:1780,to:1840):id=="biology" || id=="astronomers" ? .init(area:ScienceData.area,from:1700,to:1800):.start)
         }
     }
 }
@@ -235,6 +238,7 @@ private struct Exhibit: View {
     /// Pictures of any shape take about the same area, and no figure is much taller than its neighbours.
     static func height(_ item:MuseumData.Item,_ row:Int)->Double {
         let ratio=item.ratio ?? 0.7
+        if item.go[0]=="castle" {return row==0 ? 264:300}
         return switch row {
         case 0: min(330,270/ratio.squareRoot())
         case 1: ["battle","animal"].contains(item.go[0]) ? 250:item.go[0]=="order" ? 330:ratio<0.5 ? 320:min(270,215/ratio.squareRoot())
@@ -244,10 +248,10 @@ private struct Exhibit: View {
     }
     /// The height of a whole row with frames and names. A lazy row would take that of its first piece, and taller ones would cover the text above.
     static func shelf(_ items:[MuseumData.Item],_ row:Int)->CGFloat? {
-        row==3 ? nil:(items.map { height($0,row)+(row==0 ? ($0.frame=="scroll" ? 68:$0.frame==nil ? 0:32):row==1 ? 46:0) }.max() ?? 0)+175
+        row==3 ? nil:(items.map { height($0,row)+(row==0 ? ($0.frame=="scroll" ? 68:$0.frame==nil ? 0:32):row==1 ? 46:0) }.max() ?? 0)+(row==0 && items.first?.go[0]=="castle" ? 285:175)
     }
     var body: some View {
-        let told=["battle","astronomer","writer"].contains(item.go[0]),ratio=item.ratio ?? 0.7,figure=item.go[0]=="order",animal=item.go[0]=="animal"
+        let told=["battle","astronomer","writer"].contains(item.go[0]),ratio=item.ratio ?? 0.7,figure=item.go[0]=="order",animal=item.go[0]=="animal",part=row==0 && item.go[0]=="castle"
         let high=Self.height(item,row),wide=max(row==3 ? 260:200,min(item.go[0]=="battle" ? 680:480,high*ratio+(item.frame==nil ? 0:36)))
         VStack(spacing:0) {
             if row<3 {
@@ -258,12 +262,12 @@ private struct Exhibit: View {
                 }
                 if row==1 {
                     // The plinth, or the floor below the feet of a figure
-                    Rectangle().fill(LinearGradient(colors:[Color(hex:"#e6e0d3"),Color(hex:"#b9b1a0")],startPoint:.top,endPoint:.bottom)).frame(width:animal || item.go[0]=="battle" ? high*ratio*0.92:figure ? 190:150,height:figure || animal ? 14:46)
+                    Rectangle().fill(LinearGradient(colors:[Color(hex:"#e6e0d3"),Color(hex:"#b9b1a0")],startPoint:.top,endPoint:.bottom)).frame(width:animal || ["battle","castle"].contains(item.go[0]) ? high*ratio*0.92:figure ? 190:150,height:figure || animal || item.go[0]=="castle" ? 14:46)
                 }
             }
             VStack(spacing:3) {
                 Text(tr(item.name)).font(.system(size:22,weight:.semibold)).lineLimit(2)
-                ForEach(item.lines.indices,id:\.self) { Text(tr(item.lines[$0])).font(.system(size:18)).opacity(0.85).lineLimit(told && $0==item.lines.count-1 ? 3:2,reservesSpace:told && $0==item.lines.count-1) }
+                ForEach(item.lines.indices,id:\.self) { Text(tr(item.lines[$0])).font(.system(size:18)).opacity(0.85).lineLimit(part && $0==0 ? 7:told && $0==item.lines.count-1 ? 3:2,reservesSpace:part ? $0==0:told && $0==item.lines.count-1) }
             }.multilineTextAlignment(.center).minimumScaleFactor(0.85).padding(.top,14).padding(.horizontal,8).padding(.bottom,10).frame(width:max(wide,230)).frame(minHeight:row==3 ? 76:112,alignment:.top)
         }
     }
