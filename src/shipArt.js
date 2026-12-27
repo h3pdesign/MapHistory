@@ -177,12 +177,14 @@ export function battened(c,x,top,bottom,front,back,colour='#b5653a',n=6){
   },[x-back,top,x+front,bottom],colour)
   for(let i=0;i<=n;i++){const [a,b,d,e]=edge(i);stroke(c,[[a+2,b],[d-2,e]],'#4e2a17',1.7)}
 }
-export function flag(c,x,y,colours,{wide=17,tall=10,cross,upright}={}){
+export function flag(c,x,y,colours,{wide=17,tall=10,cross,upright,saltire,canton}={}){
   if(!colours)return
   stroke(c,[[x,y-2],[x,y+tall+5]],'#4a3a2a',1.4)
   const n=colours.length
   colours.forEach((colour,i)=>upright?block(c,x+i*wide/n,y,wide/n+.3,tall,colour):block(c,x,y+i*tall/n,wide,tall/n+.3,colour))
   if(cross){block(c,x+wide*.3,y,tall*.26,tall,cross);block(c,x,y+tall*.37,wide,tall*.26,cross)}
+  if(saltire){stroke(c,[[x+.8,y+.8],[x+wide-.8,y+tall-.8]],saltire,1.8);stroke(c,[[x+wide-.8,y+.8],[x+.8,y+tall-.8]],saltire,1.8)}
+  if(canton)block(c,x,y,wide*.42,tall*.6,canton)
 }
 function smoke(c,x,y,size=1,colour='#c6cbce'){
   aloft(c,c=>{

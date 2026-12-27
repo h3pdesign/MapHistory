@@ -191,7 +191,7 @@ craft.sub=(kit,c,detail)=>{
     for(const [a,b] of c.railings||[])for(const s of [1,-1])fit.railing(range(12,i=>{const p=mix(a,b,i/11);return [X(p),top(p),s*(read(c.casing,p)-.12)]}),{heights:[.45,.9],step:2.3})
     if(!fine||!c.casing||c.extra)return
     const clear=p=>p>c.casing[0][0]+.02&&p<c.casing.at(-1)[0]-.02&&read(c.casing,p)>.4&&![...c.guns||[],...c.lids||[]].some(([g])=>Math.abs(X(p)-X(g))<1.8)
-    for(const p of [.1,.22,.8,.88])if(clear(p))for(const s of [1,-1])fit.bollards([X(p),top(p),s*read(c.casing,p)*.62],Math.min(1,read(c.casing,p)*.7))
+    if(L>20)for(const p of [.1,.22,.8,.88])if(clear(p))for(const s of [1,-1])fit.bollards([X(p),top(p),s*read(c.casing,p)*.62],Math.min(1,read(c.casing,p)*.7))
     for(const p of [.08,.16,.93,.96])if(clear(p))for(const s of [1,-1])fit.chock([X(p),top(p),s*(read(c.casing,p)-.1)],.8)
     if(!c.round){
       const p=.9,x=X(p),y=top(p);using({kind:0,colour:darkTone},()=>turned([x,y,0],[x,y+.45,0],[[0,.25],[.1,.21],[.3,.13],[.65,.12],[.85,.21],[1,.18]],14))
