@@ -10,6 +10,7 @@ import {still} from './flow.js'
 import {fieldsOf,readTown} from './cityTown.js'
 import {Mesh,aqueduct,area,areas,along,bridge,colours,frame,house,houses,inside,lid,models,person,boughs,random,rider,tree,wall} from './cityModel.js'
 import {sureMark} from './certainty.js'
+import {fronts} from './parisHouses.js'
 import './cityView.css'
 import {fetch} from './files.js'
 
@@ -304,7 +305,7 @@ function material(options,clock){
           vec3 glass=mix(vec3(.035,.045,.085),vec3(.085,.04,.05),step(.5,fract(floor(atan(v.y,v.x)/6.28319*n)*.5)))*(.7+.7*chance(floor(v*18.)));
           float near_=clamp(1.7-30.*wide.x,0.,1.);
           paint=mix(paint*mix(1.,.6,step(r,.9)),mix(paint*(1.+.08*step(.92,r)),glass,open_),near_);
-        }else if(kind==24){
+        }${fronts}else if(kind==24){
           // Leaves in tufts.
           vec2 g=p+.3*sin(p.yx*3.1),h=p*1.7+.4*sin(p.yx*2.3+1.);
           float near_=clamp(1.7-2.6*max(wide.x,wide.y),0.,1.),tuft=chance(floor(g*2.6)),leaf=chance(floor(h*4.));
@@ -778,6 +779,8 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
   }
 
   // touch: which triangles belong to which monument
+  // A city may have houses of its own kind.
+  const home_=city.house||house
   const crossing=new RegExp(city.bridges||'^Pons ')
   let shown=[],marks=[],touch=[],built_,climb,news=new Set(),homes=[]
   function build(){
@@ -841,6 +844,8 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
         if(h){item.model={kind:'arcade',height:h};part(item,list=>{for(const way of item.ways)aqueduct(list,way,h,land.at)})}
       }else if(item.bridge)part(item,list=>{for(const way of town?spans(item.ways):item.ways)item.top=bridge(list,way,lift,land.at,item.name[0]==='Pons Sublicius',town?7.5:4.2,city.refuges?.test(item.name[0]))+2;const ruler=city.riders?.[item.name[0]];if(ruler?.[0]<=y0){const [,lon,lat,tall,turn]=ruler,[x,z]=place(lon,lat),a=turn*Math.PI/180;rider(list,{x,z,ux:-Math.cos(a),uz:-Math.sin(a)},item.top-2,tall,land.at(x,z)-3)}if(city.housed?.[item.name[0]]>=y0)onBridge(list,spans(item.ways),item.top-1.5)})
     }
+
+    if(river)for(const [first,a,b] of city.quays||[])if(first<=y0)shapes.quay(mesh,bank(place(...a),b&&place(...b)),lift,land.at)
 
     /* Houses, first as a map of what is free. */
     const {kind:style,share,tall:high}=city.houses(y0),[cx,cz]=heart
@@ -927,7 +932,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
         const part=new Mesh(),births=[],rises_=growing&&climb
         for(const h of q.houses){
           const a=part.count
-          house(part,h,land.at,style,near)
+          home_(part,h,land.at,style,near)
           if(rises_&&grown.has(h))births.push([a,part.count,grown.get(h),h.h*1.4+5])
         }
         for(const t of q.trees)tree(part,...t,near)
@@ -955,6 +960,15 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
     performance.measure('city',{start:began})
   }
 
+  // The shore of the river between two points, the shorter way round, or without b the whole shore on which a lies.
+  function bank(a,b){
+    const away=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]),nearest=(ring,p)=>ring.reduce((best,q,i)=>away(q,p)<away(ring[best],p)?i:best,0)
+    const ring=ringsOf(river).map(r=>[r,away(r[nearest(r,a)],a)+(b?away(r[nearest(r,b)],b):0)]).reduce((x,y)=>y[1]<x[1]?y:x)[0]
+    if(!b)return [...ring,ring[0]]
+    const i=nearest(ring,a),j=nearest(ring,b),n=ring.length,go=step=>{const out=[ring[i]];for(let k=i;k!==j;)out.push(ring[k=(k+step+n)%n]);return out},long=way=>way.slice(1).reduce((sum,p,k)=>sum+away(p,way[k]),0)
+    const one=go(1),two=go(-1)
+    return long(one)<long(two)?one:two
+  }
   // The sphere around the corners that a part of the ground uses, not around all of them.
   function boundsOf(tile){
     const box=new T.Box3(),{position}=tile.attributes
@@ -974,7 +988,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
   function onBridge(list,ways,y){
     const next=random(5)
     for(const way of ways)for(const [x,z,ux,uz] of along([way[0],way.at(-1)],6.6))for(const s of [-1,1])
-      house(list,{x:x-uz*s*6.4,z:z+ux*s*6.4,ux,uz,l:6.5,w:6.6,h:11+next()*4,tint:next(),shape:next()},()=>y,'northern',0)
+      home_(list,{x:x-uz*s*6.4,z:z+ux*s*6.4,ux,uz,l:6.5,w:6.6,h:11+next()*2,tint:next(),shape:next(),street:-s},()=>y,'northern',1)
   }
   // How far a new building has to rise: as much as it stands above the ground.
   function depth(list,from,to){
@@ -1079,7 +1093,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
     if(!force&&dressed&&Math.hypot(x-dressed.x,z-dressed.z)<reach*.25)return
     dressed={x,z}
     const began=performance.now(),close=(a,b)=>Math.hypot(a-x,b-z)<reach,lines=new Mesh(),folk=new Mesh()
-    for(const h of homes)if(close(h.x,h.z))house(null,h,land.at,manner,phone?1:2,lines)
+    for(const h of homes)if(close(h.x,h.z))home_(null,h,land.at,manner,phone?1:2,lines)
     for(const [a,b,look] of people)if(close(a,b))person(folk,a,land.at(a,b),b,look,manner)
     for(const q of blocks)if(Math.hypot(q.x-x,q.z-z)<reach+500)for(const t of q.trees)if(close(t[0],t[1]))boughs(folk,...t)
     for(const [mesh,list] of [[edges,lines],[crowd,folk]]){mesh.geometry.dispose();mesh.geometry=geometry(list);mesh.visible=list.count>0}

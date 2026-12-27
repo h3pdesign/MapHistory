@@ -55,7 +55,6 @@ a|3|1500||~|-||rect:2.34850,48.85026,60,40,37
 a|3|1676||~|-||rect:2.31270,48.85870,120,170,0
 b|2|1612||~|Pavilions of the Place Royale|Pavillons der Place Royale|rect:2.36549,48.85560,166,166,17 - rect:2.36549,48.85560,140,140,17
 b|2|1702||~|Hôtels of the Place Vendôme|Hôtels der Place Vendôme|rect:2.32944,48.86747,176,166,26 - rect:2.32944,48.86747,148,138,26 - rect:2.32944,48.86747,230,16,26
-b|3|1607|1874|~|Houses of the Place Dauphine|Häuser der Place Dauphine|way:2.34191,48.85689 2.34310,48.85667,13+way:2.34191,48.85664 2.34292,48.85607,13
 
 # Buildings that the plan leaves out
 x|1|1511|1762|~|Halle of the Foire Saint-Germain|Halle der Foire Saint-Germain|rect:2.33590,48.85205,125,95,97

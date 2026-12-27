@@ -15,10 +15,13 @@ export async function readTown(id,city){
 export function unpackTown(buffer){
   const data=new DataView(buffer),next=random(23),houses=[],trees=[]
   const from=n=>n?1400+n*2:-Infinity,until=n=>n===255?Infinity:1400+n*2
+  // Twelve bytes instead of ten say more about each house.
+  const count=data.getUint32(0,true),more=count>=2**31,size=more?12:10
   let at=4
-  for(const end=at+10*data.getUint32(0,true);at<end;at+=10){
-    const a=data.getUint8(at+4)/256*Math.PI
-    houses.push({x:data.getInt16(at,true)/4,z:data.getInt16(at+2,true)/4,ux:Math.cos(a),uz:Math.sin(a),l:data.getUint8(at+5)/8,w:data.getUint8(at+6)/8,h:data.getUint8(at+7)/8,first:from(data.getUint8(at+8)),last:until(data.getUint8(at+9)),tint:next(),shape:next()})
+  for(const end=at+size*(count%2**31);at<end;at+=size){
+    const a=data.getUint8(at+4)/256*Math.PI,h={x:data.getInt16(at,true)/4,z:data.getInt16(at+2,true)/4,ux:Math.cos(a),uz:Math.sin(a),l:data.getUint8(at+5)/8,w:data.getUint8(at+6)/8,h:data.getUint8(at+7)/8,first:from(data.getUint8(at+8)),last:until(data.getUint8(at+9)),tint:next(),shape:next()}
+    if(more){const rise=data.getUint8(at+10),v=data.getUint8(at+11);if(rise<255)h.rise=rise/8;h.sure=v&7;h.kind=v>>3&7;h.street=v&64?-1:1;h.corner=v>127}
+    houses.push(h)
   }
   const end=at+4+8*data.getUint32(at,true)
   for(at+=4;at<end;at+=8)trees.push({x:data.getInt16(at,true)/4,z:data.getInt16(at+2,true)/4,h:data.getUint8(at+4)/8,first:from(data.getUint8(at+5)),last:until(data.getUint8(at+6))})

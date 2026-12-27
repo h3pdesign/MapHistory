@@ -1,4 +1,5 @@
 import {european} from './europeanModels.js'
+import {parisHouse} from './parisHouses.js'
 
 // Paris from above between Henri IV and the Revolution, first of all around 1700. See src/rome3d.js for what each entry means.
 // The outlines and years come from data/plans/paris.txt, what the plan leaves out from data/plans/paris-town.txt, the ground
@@ -29,9 +30,20 @@ export const paris3d={
   // Bridges with bays for people on foot, and a king on horseback beside one: his first year, place, height and direction.
   refuges:/^Pont Neuf$/,riders:{'Pont Neuf':[1614,2.34083,48.85722,11,105]},
   gates:/^Porte /,squareGates:true,
-  houses:()=>({kind:'northern'}),
+  houses:()=>({kind:'northern'}),house:parisHouse,
   // The western tip of the island beyond the Pont Neuf, with the place around the king.
   clear:[[1607,null,'#c9ba96',[[2.3394,48.8573],[2.3398,48.8578],[2.3414,48.8575],[2.34145,48.8571],[2.3411,48.85665],[2.3402,48.8566]]]],
+  // Paved streets and trodden yards take the place of grass where the houses stand close.
+  paved:[
+    [1500,2000,'#b3a686',[[2.3330,48.8612],[2.3355,48.8632],[2.3415,48.8659],[2.3442,48.8669],[2.3525,48.8694],[2.3554,48.8691],[2.3633,48.8674],[2.3673,48.8607],[2.3685,48.8558],[2.3685,48.8531],[2.3622,48.8511],[2.3614,48.8508],[2.3560,48.8496],[2.3527,48.8475],[2.3506,48.8459],[2.3492,48.845],[2.3454,48.8449],[2.3430,48.8461],[2.3409,48.8473],[2.3405,48.8521],[2.3384,48.8537],[2.3378,48.8553],[2.3368,48.8578]]],
+    [1500,2000,'#b3a686',[[2.3330,48.8612],[2.3355,48.8632],[2.3415,48.8659],[2.3442,48.8669],[2.3525,48.8694],[2.3479,48.8707],[2.3431,48.8712],[2.3400,48.8715],[2.3310,48.8702],[2.3256,48.8689],[2.3245,48.8664],[2.3300,48.8648]]],
+    [1500,2000,'#b3a686',[[2.3409,48.8473],[2.3405,48.8521],[2.3384,48.8537],[2.3378,48.8553],[2.3368,48.8578],[2.3270,48.8601],[2.3250,48.855],[2.3275,48.8512],[2.3325,48.8487],[2.3380,48.849]]]
+  ],
+  // Quays of stone: since when, from where to where along the shore. Without a second point the whole shore of an island. The years are rounded.
+  quays:[[1600,[2.3228,48.8633],[2.3424,48.8587]],[1369,[2.3426,48.8586],[2.3466,48.8573]],[1643,[2.3468,48.8572],[2.3488,48.8566]],[1675,[2.3490,48.8565],[2.3510,48.8559]],
+    [1611,[2.3413,48.8574],[2.3466,48.8566]],[1643,[2.3413,48.8567],[2.3447,48.8547]],[1650,[2.3563,48.8509]],[1670,[2.3308,48.8600],[2.3404,48.8568]],[1313,[2.3406,48.8566],[2.3440,48.8541]],[1720,[2.3195,48.8620],[2.3303,48.8602]]],
+  // The houses around this square, the Place Dauphine, are of brick and stone.
+  brick:[[2.34196,48.85676],[2.34300,48.85655],[2.34283,48.85625]],
   walls:{default:[8,null,'limestone',70],'Wall of the Farmers-General':[3.3,null,'limestone',0]},
   sights:[
     [['Whole city','Ganze Stadt'],2.3415,48.8570,6900,-3,,.82],
@@ -91,7 +103,7 @@ export const paris3d={
     'Halle au Blé':['rotunda',30],'Mint':['palace',24],'Hôtel de la Marine':['palace',24],'Rotonde de la Villette':['rotunda',22],
     'Jacobin Club':['palace',12],'Salle du Manège (National Assembly)':['palace',12],
     'Palais Bourbon (National Assembly)':['palace',17],'Élysée':['palace',17],'Hôtel de Salm':['palace',16],'Odéon':['palace',22],
-    'Pavilions of the Place Royale':['royale',18,null,{rider:1639,ride:180}],'Hôtels of the Place Vendôme':['palace',20,null,{at:[2.32944,48.86747],rider:1699,ride:200,tall:14}],'Houses of the Place Dauphine':['palace',17,null,{tint:'brickwork'}],
+    'Pavilions of the Place Royale':['royale',18,null,{rider:1639,ride:180}],'Hôtels of the Place Vendôme':['palace',20,null,{at:[2.32944,48.86747],rider:1699,ride:200,tall:14}],
     'Halle of the Foire Saint-Germain':['palace',18,null,tile],'Hôtel-Dieu':['palace',19,null,tile],'Arsenal':['palace',14],
     'Hôpital Saint-Louis':['palace',17],'Hospital of the Salpêtrière':['palace',19],'Convent of the Val-de-Grâce':['palace',19],'Sorbonne':['palace',18],
     'Chapel of the Sorbonne':['church',42,null,parish(115,[],{ridge:22,dome:[2.34322,48.84842,6.5,42]})],
