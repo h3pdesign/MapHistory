@@ -1,5 +1,5 @@
 import {ShapeUtils,Vector2} from 'three'
-import {area,ASHLAR,at,frame,GLASS,IRON,LEAVES,outline,PLAIN,PLASTER,rect,SLATE,TILES,within} from './kit.js'
+import {area,ASHLAR,at,cutWall,frame,GLASS,IRON,LEAVES,outline,PLAIN,PLASTER,rect,SLATE,TILES,within} from './kit.js'
 import {props} from './props.js'
 
 // Castles from an official survey: measured walls and roofs, stored behind the heights of the land by scripts/castle_survey.py.
@@ -32,7 +32,7 @@ export function survey(buffer){
 export const SIDE=(CLOSE-1)*NEAR,PAVED=1000
 /** Lays gravel inside a ring, before the ground is painted: where the aerial picture showed parked cars or shadows. keep: where not. */
 export function pave(data,ring,keep){
-  const paved=data.around?.paved,xs=ring.map(q=>q[0]),zs=ring.map(q=>q[1]),e=SIDE/PAVED
+  const paved=data.around?.paved,xs=ring.map(q=>q[0]),zs=ring.map(q=>q[1]),e=SIDE/PAVED*.7
   if(paved)for(let z=Math.min(...zs);z<Math.max(...zs);z+=e)for(let x=Math.min(...xs);x<Math.max(...xs);x+=e)if(within(ring,x,z)&&!keep?.(x,z))paved[Math.floor((z/SIDE+.5)*PAVED)*PAVED+Math.floor((x/SIDE+.5)*PAVED)]=1
 }
 export const onPaving=(paved,x,z)=>paved[Math.floor((z/SIDE+.5)*PAVED)*PAVED+Math.floor((x/SIDE+.5)*PAVED)]
@@ -102,20 +102,9 @@ function body(k,ground,b,s,covered,cut){
     const clip=(r,at,side)=>r.flatMap((p,i)=>{const q=r[(i+1)%r.length],a=(p[1]-at)*side,b=(q[1]-at)*side,t=a/(a-b);return [...a>=0?[p]:[],...a*b<0?[p.map((v,j)=>v+(q[j]-v)*t)]:[]]})
     return own.flatMap(([to,ink,kind],i)=>{let r=f.rings[0];if(i)r=clip(r,own[i-1][0],1);if(i<own.length-1)r=clip(r,to,-1);return r.length>2?[[{...f,rings:[r]},{ink,kind:kind??wall.kind}]]:[]})
   }
-  /** A wall with openings, in strips from one column of them to the next. */
-  const open=(f,list,[ux,uz],d)=>{
-    const place=(u,v)=>[u*ux+f.n[0]*d,v,u*uz+f.n[2]*d],all=list.map(([[x,z],y,...o])=>[x*ux+z*uz,y,...o]).sort((a,b)=>a[0]-b[0]),cuts=all.map(([u,v,kind,w,h])=>outline(kind,w,h).map(([a,b])=>[a+u,b+v])),strips=[]
-    all.forEach(([u,,,w],i)=>{const last=strips.at(-1);if(last&&u-w/2<last[1]+.02){last[1]=Math.max(last[1],u+w/2);last[2].push(cuts[i])}else strips.push([u-w/2,u+w/2,[cuts[i]]])})
-    const clip=(ring,at,side)=>ring.flatMap((p,i)=>{const q=ring[(i+1)%ring.length],a=(p[0]-at)*side,b=(q[0]-at)*side,t=a/(a-b);return [...a>=0?[p]:[],...a*b<0?[[at,p[1]+(q[1]-p[1])*t]]:[]]})
-    strips.forEach(([,to,holes],i)=>{
-      let ring=f.rings[0].map(p=>[p[0]*ux+p[2]*uz,p[1]]);if(i)ring=clip(ring,(strips[i-1][1]+strips[i][0])/2,1);if(i<strips.length-1)ring=clip(ring,(to+strips[i+1][0])/2,-1)
-      const points=[ring,...holes].flat(),v=r=>r.map(p=>new Vector2(...p))
-      for(const t of ShapeUtils.triangulateShape(v(ring),holes.map(v))){let [a,b,c]=t.map(j=>points[j]);if((b[0]-a[0])*(c[1]-a[1])-(c[0]-a[0])*(b[1]-a[1])<0)[b,c]=[c,b];k.tri(place(...a),place(...b),place(...c),[a,b,c])}
-    })
-    all.forEach((o,i)=>k.closed(place,[-f.n[0],-f.n[2]],o,cuts[i]))
-  }
+  const open=(f,list,[ux,uz],d)=>cutWall(k,f.rings[0].map(p=>[p[0]*ux+p[2]*uz,p[1]]),list.map(([[x,z],...o])=>[x*ux+z*uz,...o]),(u,v)=>[u*ux+f.n[0]*d,v,u*uz+f.n[2]*d],[-f.n[0],-f.n[2]])
   const along=n=>{const l=Math.hypot(n[0],n[2])||1;return [n[2]/l,-n[0]/l]}
-  // paint(x, y, z) of a style gives other colours to a part of a building: the middle of each face decides.
+  // paint(x, y, z) and paintRoof of a style give other colours to a part of a building: the middle of each face decides. False leaves out a piece of the roof.
   const mid=f=>{const r=f.rings[0];return [0,1,2].map(i=>(Math.min(...r.map(p=>p[i]))+Math.max(...r.map(p=>p[i])))/2)},inkOf=(f,usual,paint)=>{const own=paint?.(...mid(f));return own?{ink:own[0],kind:own[1]??usual.kind}:usual}
   k.using(wall,()=>{
     for(const whole of walls)for(const [f,look] of layers(whole)){
@@ -126,6 +115,7 @@ function body(k,ground,b,s,covered,cut){
     for(const f of faces)if(f.kind===2)face(f,p=>f.n[1]<0?[p[0],p[2]]:[p[0],-p[2]])
   })
   for(const f of tops){
+    if(s.paintRoof?.(...mid(f))===false)continue
     const [ux,uz]=along(f.n),lean=Math.hypot(f.n[0],f.n[2]),flat=lean<.12
     // On a leaning face u runs level and v up the slope.
     k.using(flat&&s.flat?{ink:s.flat[0],kind:s.flat[1]}:inkOf(f,roofs,s.paintRoof),()=>face(f,flat?p=>[p[0],-p[2]]:p=>[p[0]*ux+p[2]*uz,p[1]/lean]))

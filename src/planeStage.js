@@ -215,6 +215,8 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
     // The wheels and rods of a train turn only while its engine runs.
     if(!calm&&spin>.003)plane.run?.(past*spin)
     plane.glow?.(spin)
+    // A machine that is being used, see src/inventions/use.js
+    plane.live?.(past)
     if(guns&&(!calm||guns.busy()))guns.step(past)
     if(guns?.high)widen(guns.high(),past)
     controls.update();draw()
@@ -238,7 +240,9 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
   const watch=new ResizeObserver(resize),sight=new IntersectionObserver(([e])=>{shown=e.isIntersecting});watch.observe(host);sight.observe(host)
   resize();view(38,16,.94);if(!still)frame=requestAnimationFrame(loop)
   return {
-    canvas,view,parts,times:load?.times,armed:!!guns,engine:!!plane.cycle,cold:!!guns&&plane.muzzles.every(m=>!m.cal),
+    canvas,camera,view,parts,times:load?.times,armed:!!guns,engine:!!plane.cycle,cold:!!guns&&plane.muzzles.every(m=>!m.cal),
+    /** Ends the slow turn of the model by itself. */
+    settle(){controls.autoRotate=false},
     /** Lets the propellers run fast while the engine is heard. */
     drive(on){driven=on},
     /** Fires all guns once. Gives back the seconds until they can fire again. */

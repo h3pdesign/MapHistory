@@ -1,4 +1,4 @@
-import {createElement,ChevronLeft,ChevronRight,FlaskConical,Landmark,MapPin,Play,Square,Rotate3d,X} from 'lucide'
+import {createElement,ChevronLeft,ChevronRight,FlaskConical,Landmark,MapPin,Play,Pointer,Square,Rotate3d,X} from 'lucide'
 import './inventionGallery.css'
 import {fetch} from './files.js'
 import {exhibit,hall,hallPlan,museumNav} from './museum.js'
@@ -79,7 +79,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
   }
   function stands(item){
     const b=exhibit({thing:Object.assign(new Image(),{loading:'lazy',decoding:'async',alt:'',width:528,height:352,src:item.model.picture}),label:[t(...item.names),date(item.row)+' · '+place(item.row)],open:()=>{leaving();open(item)}}),sign=make('small')
-    sign.append(createElement(Rotate3d),t('3D model','3D-Modell'))
+    sign.append(...item.model.used?[createElement(Pointer),t('Try it','Ausprobieren')]:[createElement(Rotate3d),t('3D model','3D-Modell')])
     b.lastChild.append(sign)
     b.classList.add('turns')
     return b
@@ -288,7 +288,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
   }
   // The model of an invention on its stand. The picture stays until the model stands, and for good where there is no WebGL.
   async function turn(box,item){
-    const {model,row}=item,name=t(...item.names),small=innerWidth<=900
+    const {model,row}=item,name=t(...item.names),small=innerWidth<=900,still=box.firstChild
     const label=t(`Model: ${name}. Turn it with the arrow keys, plus and minus bring it closer.`,`Modell: ${name}. Mit den Pfeiltasten drehen, mit Plus und Minus näher heran oder weiter weg.`)
     try{
       let made
@@ -300,9 +300,16 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
       }else{
         const [{planeStage},built]=await Promise.all([import('./planeStage.js'),model.build()])
         if(current!==item)return built.dispose()
-        made=planeStage(box,built,{title:name,sub:date(row),year:row[0],label})
+        // Most machines can be used, with controls below the model. The others only move.
+        const use=built.use&&await import('./inventions/use.js'),bench=use?.bench(box,label)
+        if(current!==item){bench?.dispose();return built.dispose()}
+        made=planeStage(bench?.screen||box,built,{title:name,sub:date(row),year:row[0],label})
         made.view(...built.look||[34,small?12:14,1.02])
-        if(built.motion&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+        if(bench){
+          use.start(bench,built,made)
+          const {dispose}=made
+          made.dispose=()=>{bench.dispose();dispose()}
+        }else if(built.motion&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
           const b=make('button'),say=on=>{b.replaceChildren(createElement(on?Square:Play),t(...on?['Stop','Anhalten']:built.motion));b.setAttribute('aria-pressed',on)}
           let on=false
           say(on)
@@ -313,7 +320,11 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
       }
       stage=made
       box.classList.add('ready')
-    }catch(e){console.warn(e)}
+    }catch(e){
+      console.warn(e)
+      box.classList.remove('inUse')
+      box.replaceChildren(still)
+    }
   }
   // An invention: on the left the model, photograph or drawing on the wall of its hall, on the right the label with everything about it.
   async function invention(show,section,item){

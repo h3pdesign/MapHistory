@@ -1,8 +1,11 @@
 import * as T from 'three'
+import {num,say} from '../labs/bench.js'
+import {steady} from './sound.js'
+import {turning} from './use.js'
 import {copper,drum,gone,place,upright} from './tools.js'
 export const motion=['Heat the water','Wasser erhitzen'],look=[26,12,1]
 const bronze=['#a8743a','bright'],flame=['#ffb04a','gem'],Y=1.52
-export function draw(k){
+export function draw(k,o){
   // The sphere takes a while to come up to speed.
   const turn=t=>{const s=Math.max(0,t-.6);return s<4?s*s*.9:14.4+(s-4)*7.2}
   k.pad([0,.04,0],[1.5,.08,1.2],['#8f8676','paint'],[],.03)
@@ -29,5 +32,13 @@ export function draw(k){
   }
   // Fire of logs below
   for(let i=0;i<6;i++){const a=i*Math.PI/3+.2;k.bar([Math.cos(a)*.3,.11,Math.sin(a)*.3],[Math.cos(a+2.8)*.06,.19,Math.sin(a+2.8)*.06],.032,['#4a3222','wood'],.026,9)}
-  for(let i=0;i<5;i++)k.moves(t=>{const a=i*1.257,f=t?.85+.3*Math.sin(t*(8+i)+i*2):.8;return place(Math.cos(a)*.09*(i?1:0),.17,Math.sin(a)*.09*(i?1:0)).scale(new T.Vector3(1,f,1))},()=>upright(k,[[0,0],[.03,.05],[.1,.042],[.19,.014],[.24,0]],i%2?['#ff7f2e','gem']:flame,[0,0,0],12))
+  for(let i=0;i<5;i++)k.moves(t=>{if(o.using&&o.fire<.08)return gone();const a=i*1.257,f=(o.using?.35+o.fire*.55:1)*(t?.85+.3*Math.sin(t*(8+i)+i*2):.8);return place(Math.cos(a)*.09*(i?1:0),.17,Math.sin(a)*.09*(i?1:0)).scale(new T.Vector3(1,f,1))},()=>upright(k,[[0,0],[.03,.05],[.1,.042],[.19,.014],[.24,0]],i%2?['#ff7f2e','gem']:flame,[0,0,0],12))
+}
+export function use(b,m){
+  const {s}=m,hiss=steady({f:5200,q:.5}),turns=b.reading(say('Turns a minute','Umdrehungen je Minute'))
+  Object.assign(s,{using:true,fire:0});m.at()
+  const tell=v=>b.tell(v<.1?say('Light the fire below the cauldron.','Mache Feuer unter dem Kessel.'):v<1?say('Steam rises through the two pipes into the ball and leaves it by two bent nozzles.','Dampf steigt durch die zwei Rohre in die Kugel und verlässt sie durch zwei gebogene Düsen.'):say('The steam that rushes out pushes the ball the other way, as in a rocket. Hero built a marvel, not a machine for work.','Der ausströmende Dampf stößt die Kugel in die andere Richtung, wie bei einer Rakete. Heron baute ein Wunderding, keine Arbeitsmaschine.'))
+  const step=turning(b,m,say('Fire','Feuer'),{max:2,where:[0,.24,.12],reach:0.2,show:v=>v?num(v*50)+' %':say('out','aus'),slow:1.8},(past,now,slider)=>{s.fire=slider.value;hiss.set(Math.min(.05,now*.03),.7+now*.2);turns(num(m.clock>4.6?now*68.8:Math.min(now*68.8,Math.max(0,m.clock-.6)*17)));tell(slider.value)})
+  b.onEnd(()=>hiss.stop())
+  return past=>{const c=m.clock;step(past);if(s.fire>=.08&&m.clock-c<past*.02)m.at(c+past*.02)}
 }
