@@ -167,7 +167,7 @@ for(const h of hand.filter(h=>h.key.startsWith('hunt:'))){
 }
 for(const h of hand.filter(h=>h.key.startsWith('liner:'))){
   h.done=true
-  const id=h.key.slice(6),size=h.size.map(Number),model={model:'liner',name:id,size,form:Object.fromEntries(h.form[0].split(' ').map(w=>w.split(/=(.*)/).slice(0,2)))}
+  const id=h.key.slice(6),size=h.size.map(Number),model={model:'liner',name:id,size,form:Object.fromEntries([['year',h.year],['name',h.name[0].replace(/,.*| \(.*/,'')],...h.form[0].split(' ').map(w=>w.split(/=(.*)/).slice(0,2))])}
   add(id,{n:h.name,c:h.country,k:h.kind,y:h.year,z:h.last!==h.year&&h.last,p:pictureOf(model)},{...facts(h),type:h.type||['Ocean liner','Ozeandampfer'],between:h.measure==='bp',model})
 }
 for(const s of ships){
