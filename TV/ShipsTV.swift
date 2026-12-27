@@ -127,6 +127,15 @@ private struct ShipPage: View {
     @State private var full=false
     @State private var ready=false
     @FocusState private var turning:Bool
+    @Environment(\.scenePhase) private var phase
+
+    private var drive:ShipData.Drive? {ship.drive.flatMap { ShipData.shared?.drives[$0] }}
+    private var moving:Bool {MotorSound.shared.running==ship.id}
+    /// Starts or stops the engine, or sets the sails.
+    private func move() {
+        guard let drive else {return}
+        if moving {MotorSound.shared.stop()} else {MotorSound.shared.start(ship.id,drive)}
+    }
 
     var body: some View {
         VStack(alignment:.leading,spacing:full ? 0:26) {
@@ -146,8 +155,11 @@ private struct ShipPage: View {
             stand?.tick(dt,input)
         }
         .defaultFocus($turning,true)
-        .onPlayPauseCommand {stand?.fire()}
-        .onDisappear {GunSound.shared.stop()}
+        .onPlayPauseCommand {if ready,stand?.guns==nil {move()} else {stand?.fire()}}
+        .onDisappear {GunSound.shared.stop();MotorSound.shared.silence()}
+        .onChange(of:ship.id) {MotorSound.shared.silence()}
+        .onChange(of:GunSound.shared.on) {if !$1 {MotorSound.shared.silence()}}
+        .onChange(of:phase) {if $1 != .active {MotorSound.shared.silence()}}
         .onAppear {
             turning=true
             #if DEBUG
@@ -177,8 +189,13 @@ private struct ShipPage: View {
                 Button {wall.step(-1)} label: {Label(tr("Previous model","Voriges Modell"),systemImage:"chevron.left")}.buttonStyle(.tv).disabled(i==0)
                 Button {wall.step(1)} label: {Label(tr("Next model","Nächstes Modell"),systemImage:"chevron.right")}.buttonStyle(.tv).disabled(i+1>=wall.found.count).accessibilityIdentifier("nextShip")
             }
+            if ready,let drive {
+                Button {move()} label: {
+                    Label(moving ? tr("Stop","Stopp"):drive.engine ? tr("Engine","Motor"):tr("Under way","In Fahrt"),systemImage:moving ? "stop.fill":drive.engine ? "gearshape":"sailboat")
+                }.buttonStyle(.tv).accessibilityValue(moving ? "1":"0").accessibilityIdentifier("runMotor")
+            }
             if let stand,ready,stand.guns != nil {
-                Button {GunSound.shared.toggle()} label: {Label(tr("Sound of the guns","Ton der Geschütze"),systemImage:GunSound.shared.on ? "speaker.wave.2":"speaker.slash").labelStyle(.iconOnly)}
+                Button {GunSound.shared.toggle()} label: {Label(tr("Sound","Ton"),systemImage:GunSound.shared.on ? "speaker.wave.2":"speaker.slash").labelStyle(.iconOnly)}
                     .buttonStyle(.tv).accessibilityValue(GunSound.shared.on ? "1":"0").accessibilityIdentifier("gunSound")
                 Button {stand.fire()} label: {Label(tr("Fire","Feuern"),systemImage:"flame").opacity(stand.loading ? 0.45:1)}
                     .buttonStyle(.tv).accessibilityValue(stand.loading ? "1":"0").accessibilityIdentifier("fireGuns")
@@ -196,6 +213,9 @@ private struct ShipPage: View {
         }
         .clipShape(RoundedRectangle(cornerRadius:full ? 0:20))
         .overlay(alignment:.bottom) {
+            if !full,moving,let drive {
+                Label(tr(drive.words),systemImage:"speaker.wave.2").font(.small).lineLimit(2).padding(.horizontal,22).padding(.vertical,12).background(.white.opacity(0.88),in:Capsule()).padding(20).accessibilityIdentifier("motorName")
+            }
             if full {
                 Hint(text:(stand?.guns==nil ? "":tr("Play fires · ","Wiedergabe feuert · "))+(GamePads.shared.connected ? tr("Sticks turn · Triggers zoom · Y closes","Sticks drehen · Trigger zoomen · Y schließt"):
                     tr("Arrows turn · Select goes closer · Hold goes back · Back closes","Pfeile drehen · Auswählen geht näher heran · Halten geht zurück · Zurück schließt")))
