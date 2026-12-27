@@ -4,7 +4,7 @@ MeAfyon 30.05 38.86 Dumlupınar
 MeLausanne 6.63 46.52 Lausanne
 MeSanRemo 7.77 43.82 San Remo
 MeMaysalun 36.07 33.59 Maysalun
-MeBaghdad 44.37 33.31 Baghdad~Bagdad
+MeBaghdad 44.39 33.336 Baghdad~Bagdad
 MeSuwayda 36.57 32.71 As-Suwayda~As-Suwaida
 MeTaif 40.42 21.27 Taif
 MeMecca 39.826 21.422 Mecca~Mekka

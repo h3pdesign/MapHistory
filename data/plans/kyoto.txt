@@ -1,0 +1,173 @@
+# Kyoto from Heian-kyō of 794 to today.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+# Built-up ground, water and streets
+g|9|794|1000|~|-||poly:135.717448,35.025828 135.742153,35.025828 135.742153,34.979243 135.717448,34.979243
+g|9|794|1467|~|-||poly:135.742153,35.025828 135.767078,35.025828 135.767078,34.979243 135.742153,34.979243
+g|9|1100|1591|~|-||poly:135.745118,35.036980 135.762686,35.036980 135.766529,35.030684 135.767078,35.025828 135.742153,35.025828
+g|9|1050|1945|~|-||poly:135.770921,35.018094 135.780254,35.018094 135.780254,34.989316 135.769274,34.989316 135.769823,35.001007 135.771250,35.010000
+g|9|1467|1591|~|-||poly:135.747863,35.035181 135.761039,35.035181 135.761588,35.020792 135.747863,35.020792+poly:135.748412,35.011799 135.763235,35.011799 135.763235,35.000107 135.748412,35.000107
+g|9|1591|1945|~|-||poly:135.745118,35.048221 135.756098,35.048671 135.762686,35.043275 135.768725,35.033382 135.770372,35.027986 135.770372,35.010000 135.767627,35.001007 135.764882,34.989316 135.764333,34.979423 135.745118,34.978973 135.744569,34.989316 135.743471,35.002805 135.736334,35.014497 135.734138,35.025288 135.736334,35.037879 135.739628,35.045074
+g|9|1890|1945|~|-||poly:135.770921,35.031584 135.783548,35.033382 135.791234,35.026188 135.787940,35.010000 135.780254,35.001906 135.780254,34.980322 135.769274,34.972229 135.745118,34.972229 135.728648,34.979423 135.726452,35.010000 135.727550,35.033382 135.736334,35.045074 135.745118,35.048221 135.762686,35.043275 135.768725,35.033382
+g|9|1945|||-||built:kyoto_today,30
+h|0|||~|-||waters:3000
+r|3|794||~|-||net:135.742153,35.025828 135.767078,35.025828 135.767078,34.979243 135.742153,34.979243
+r|3|1100||~|-||net:135.745118,35.036980 135.762686,35.036980 135.766529,35.030684 135.767078,35.025828 135.742153,35.025828 - poly:135.742153,35.025828 135.767078,35.025828 135.767078,34.979243 135.742153,34.979243
+r|3|1300||~|-||net:135.770921,35.018094 135.780254,35.018094 135.780254,34.989316 135.769274,34.989316 135.769823,35.001007 135.771250,35.010000 - poly:135.742153,35.025828 135.767078,35.025828 135.767078,34.979243 135.742153,34.979243 - poly:135.745118,35.036980 135.762686,35.036980 135.766529,35.030684 135.767078,35.025828 135.742153,35.025828
+r|3|1910||~|-||net:135.770921,35.031584 135.783548,35.033382 135.791234,35.026188 135.787940,35.010000 135.780254,35.001906 135.780254,34.980322 135.769274,34.972229 135.745118,34.972229 135.728648,34.979423 135.726452,35.010000 135.727550,35.033382 135.736334,35.045074 135.745118,35.048221 135.762686,35.043275 135.768725,35.033382 - poly:135.742153,35.025828 135.767078,35.025828 135.767078,34.979243 135.742153,34.979243 - poly:135.745118,35.036980 135.762686,35.036980 135.766529,35.030684 135.767078,35.025828 135.742153,35.025828 - poly:135.770921,35.018094 135.780254,35.018094 135.780254,34.989316 135.769274,34.989316 135.769823,35.001007 135.771250,35.010000
+r|2|1900|||-||net:main
+e|3|1877|||-||net:rail
+h|0||||Kamo River|Kamo|l:135.770921,35.007302
+h|1|1890|||Lake Biwa Canal|Biwa-See-Kanal|l:135.778058,35.015396
+w|1|794|1100|~|Limit of Heian-kyō|Grenze von Heian-kyō|line:135.717448,35.025828 135.767078,35.025828 135.767078,34.979243 135.717448,34.979243 135.717448,35.025828|The capital had a wall only on the south side. The western half was soon given up.|Nur im Süden hatte die Hauptstadt eine Mauer. Die Westhälfte wurde bald aufgegeben.
+w|0|1591|1870|~|Odoi, Hideyoshi’s earthen wall|Odoi, Erdwall Hideyoshis|line:135.745118,35.048221 135.756098,35.048671 135.762686,35.043275 135.768725,35.033382 135.770372,35.027986 135.770372,35.010000 135.767627,35.001007 135.764882,34.989316 135.764333,34.979423 135.745118,34.978973 135.744569,34.989316 135.743471,35.002805 135.736334,35.014497 135.734138,35.025288 135.736334,35.037879 135.739628,35.045074 135.745118,35.048221
+b|0|794|1227|~|Great palace of Heian|Großer Palast von Heian|poly:135.735565,35.025828 135.748741,35.025828 135.748741,35.013597 135.735565,35.013597
+b|1|1378|1477|~|Palace of Flowers (Muromachi)|Blumenpalast (Muromachi)|poly:135.756318,35.030684 135.758623,35.030684 135.758623,35.027537 135.756318,35.027537
+b|1|1587|1595|~|Jurakudai, Hideyoshi’s palace|Jurakudai, Palast Hideyoshis|poly:135.745118,35.023490 135.751157,35.023490 135.751157,35.018544 135.745118,35.018544
+w|0|794|980|~|Rajōmon gate|Rajōmon-Tor|l:135.742153,34.979243
+r|0|794|1200|~|Suzaku Avenue|Suzaku-Allee|way:135.742153,35.013597 135.742153,34.979423,84
+v|0|1467|1480|~|Burnt in the Ōnin War|Im Ōnin-Krieg verbrannt|poly:135.745118,35.036080 135.764882,35.036080 135.766529,35.018993 135.745118,35.018094
+v|0|1864|1870|~|Fire after the fighting at the palace gate|Brand nach den Kämpfen am Palasttor|poly:135.749510,35.017195 135.766529,35.017195 135.765980,34.989316 135.749510,34.989316
+i|0||1603||-|-|poly:135.744898,35.015936 135.751267,35.015936 135.751267,35.011709 135.744898,35.011709
+j|0|1467|||Kamigyō (upper town)|Kamigyō (Oberstadt)|l:135.753902,35.030684
+j|0|1467|||Shimogyō (lower town)|Shimogyō (Unterstadt)|l:135.755549,35.005503
+j|1|1050|||Gion||l:135.775862,35.004154
+j|1|1050|||Higashiyama||l:135.776960,34.994712
+j|2|1897|||Yoshida (university)|Yoshida (Universität)|l:135.780803,35.025288
+r|0|794|||Shijō||road:四条通
+r|1|794|||Karasuma||road:烏丸通
+r|1|794|||Sanjō||road:三条通
+r|1|1591|||Teramachi||road:寺町通
+x|1|1480|||Kitano shrine|Kitano-Schrein|l:135.734467,35.030864
+t|1|1582|1591|~|Honnō-ji, where Nobunaga died|Honnō-ji, wo Nobunaga starb|l:135.753024,35.005953
+x|1|1897|||Kyoto University|Universität Kyoto|l:135.780803,35.026637
+# Dated buildings, squares and parks: years from Wikidata, outlines from OpenStreetMap
+t|0|778||~|Kiyomizu-dera||at:135.785,34.994842,1318
+t|0|1397|||Golden Pavilion (Kinkaku-ji)|Goldener Pavillon (Kinkaku-ji)|at:135.728452,35.039484,210
+x|1|1877|||Kyoto Station|Bahnhof Kyoto|at:135.758287,34.985225,54657
+b|0|1331||~|Imperial Palace|Kaiserpalast|at:135.762479,35.025472,1215
+t|0|1482|||Silver Pavilion (Ginkaku-ji)|Silberner Pavillon (Ginkaku-ji)|l:135.79833,35.02667
+t|0|1450|||Ryōan-ji Temple|Ryōan-ji|at:135.718338,35.034419,32
+t|0|796||~|Tō-ji||at:135.747702,34.980356,1233
+f|0|1603|||Nijō Castle|Burg Nijō|at:135.747558,35.014285,527
+t|0|888||~|Ninna-ji Temple|Ninna-ji|at:135.713818,35.031088,840
+x|0|1897|||Kyoto National Museum|Nationalmuseum Kyōto|at:135.773121,34.989946,758
+t|0|1236|||Tōfuku-ji Temple|Tōfuku-ji|at:135.773759,34.975698,728
+t|1|1165|||Sanjūsangen-dō Temple|Sanjūsangen-dō|at:135.771767,34.987786,3071
+t|1|1291|||Nanzen-ji Temple|Nanzen-ji|at:135.794427,35.011227,291
+x|1|1964|||Kyoto Tower|Kyōto Tower|at:135.759325,34.987494,2252
+t|1|1591|||Honnō-ji (since 1591)|Honnō-ji (seit 1591)|at:135.768295,35.010323,970
+t|1|1325|||Daitoku-ji Temple|Daitoku-ji|at:135.746006,35.043936,661
+t|1|1234|||Chion-in Temple|Chion-in|at:135.783381,35.005224,2956
+x|1|1950|||Sanjō Ōhashi Bridge|Sanjō Ōhashi Brücke|l:135.77174,35.00907
+b|1|1620|||Katsura Imperial Villa|Katsura-Villa|at:135.709478,34.984035,1150
+t|1|1591|||Nishi Hongan-ji Temple|Nishi Hongan-ji|at:135.751697,34.992112,2471
+t|1|1337|||Myōshin-ji Temple|Myōshin-ji|at:135.720169,35.023128,826
+t|1|1606|||Kōdai-ji Temple||at:135.781103,35.000723,65
+t|1|1595|||Hōkō-ji, hall of the Great Buddha|Hōkō-ji, Halle des Großen Buddha|at:135.772041,34.992151,363
+t|1|1202|||Kennin-ji Temple|Kennin-ji|at:135.773749,35.001027,846
+t|1|1382|||Shōkoku-ji Temple|Shōkoku-ji|at:135.762384,35.033067,515
+t|1|1321|||Hongan-ji Temple|Hongan-ji|at:135.751175,34.991254,734
+t|1|1602|||Higashi Hongan-ji Temple|Higashi Hongan-ji|at:135.758498,34.99098,4763
+x|1|1963|||Kyoto-Kawaramachi Station|Bahnhof Kyoto-Kawaramachi|l:135.76931,35.00375
+t|1|1218|||Sennyū-ji Temple|Sennyū-ji|at:135.780658,34.977993,431
+b|1|1630|||Sentō Imperial Palace|Sentō-Palast|at:135.763714,35.023435,798
+o|1|1924|||Kyoto Botanical Garden||at:135.762983,35.048293,224186
+s|1|1942|||Nishikyogoku Athletic Stadium|Nishikyōgoku Athletic Stadium|l:135.71396,34.99348
+x|1|1997|||Nijō Station||at:135.741726,35.010939,1464
+x|1|1910|||Ryukokudai-mae-Fukakusa Station||at:135.770068,34.964428,999
+x|1|1915|||Gion-shijo Station|Bahnhof Gion-Shijō|l:135.77203,35.00381
+x|1|1938|||Nishiōji Station||at:135.732376,34.981067,321
+x|1|1928|||Jūjō Station||at:135.752425,34.973727,460
+x|1|1940|||Kamitobaguchi Station||l:135.75246,34.96538
+x|1|1928|||Tōji Station||l:135.75300,34.97990
+x|1|1910|||Tōfukuji Station||at:135.77008,34.981074,504
+x|1|1910|||Fushimi-Inari Station|Bahnhof Fushimi-Inari|at:135.769149,34.968455,60
+x|1|1910|||Toba-kaidō Station||l:135.77000,34.97320
+b|2|1659|||Shugaku-in Imperial Villa|Shugakuin-Villa|l:135.80174,35.05370
+t|2|991||~|Mibu-dera||at:135.743344,35.00161,616
+t|2|963||~|Rokuharamitsu-ji Temple|Rokuharamitsu-ji|at:135.773366,34.997107,706
+t|2|1440|||Hōkan-ji Temple|Yasaka-Pagode|at:135.779249,34.998556,166
+x|2|1928|||Nishi-Kyōgoku Station|Bahnhof Nishi-Kyōgoku|l:135.71832,34.99238
+t|2|1341|||Tōji-in Temple||at:135.723441,35.031559,656
+x|2|1963|||Karasuma Station|Bahnhof Karasuma|l:135.76028,35.00361
+t|2|988||~|Hōjū-ji Temple||at:135.772689,34.98764,253
+o|2|1886|||Maruyama Park|Maruyama-Park (Kyōto)|at:135.781476,35.003762,59108
+t|2|900||~|Kajū-ji Temple||l:135.80756,34.96121
+t|2|794||~|Shinsen-en, garden of the old palace|Shinsen-en, Garten des alten Palasts|l:135.74837,35.01138
+s|2|1610|||Minami-za||at:135.772379,35.003482,1188
+t|2|603||~|Kōryū-ji Temple|Kōryū-ji|at:135.707318,35.01553,933
+t|2|1221|||Daihōon-ji Temple|Daihōon-ji|at:135.739868,35.031856,790
+t|2|853||~|Eikan-dō Zenrin-ji Temple||at:135.795303,35.014588,350
+x|2|1925|||Ichijōji Station||l:135.78736,35.04408
+t|2|1150|||Shōren-in Temple||at:135.783211,35.007321,786
+n|2|1242|||Tsuki no wa no misasagi||l:135.781801,34.977404
+t|1|796|1233|~|Sai-ji||l:135.73815,34.98072
+t|2|822||~|Rokkaku-dō Temple|Rokkaku-dō|at:135.760375,35.007156,334
+t|2|1641|||Shisen-dō Temple|Shisen-dō|at:135.796193,35.04373,226
+t|2|1212|||Bukkō-ji Temple|Bukkō-ji|at:135.762261,35.000641,1360
+t|2|1879|||Kawaramachi Roman Catholic Church||at:135.769646,35.009734,626
+x|2|1925|||Chayama·Kyōto-Geijutsudaigaku Station|Bahnhof Chayama|l:135.78447,35.03814
+x|2|1925|||Mototanaka Station||l:135.78092,35.03486
+o|2|1903|||Kyoto City Zoo||at:135.786306,35.013034,39785
+t|2|1898|||St. Agnes Cathedral||at:135.759042,35.019789,369
+o|2|1949|||Kyoto Gyoen National Garden||at:135.763238,35.024093,869123
+t|2|938||~|Rozan-ji Temple||at:135.768345,35.024605,595
+t|2|601||~|Manshu-in Temple||at:135.80308,35.048938,280|7th century, source gives no year|7. Jahrhundert, Quelle nennt kein Jahr
+x|2|1925|||Shūgakuin Station||l:135.79050,35.05042
+x|2|1925|||Takaragaike Station||at:135.792344,35.058159,82
+t|2|1680|||Hōnen-in Temple|Hōnen-in-Tempel|at:135.797351,35.024056,2137
+t|2|1601|||Chishaku-in Temple|Chishaku-in|at:135.77639,34.988099,1444
+t|2|1077|1590|~|Hosshō-ji||l:135.78782,35.01378
+s|2|1960|||Rohm Theatre Kyoto||at:135.780741,35.014598,7808
+t|2|1175|||Konkaikōmyō-ji Temple||at:135.788035,35.0197,1006
+o|2|1653|||Shōsei Garden||at:135.763004,34.991353,34411
+t|2|1900|||Holy Annunciation Cathedral||at:135.764263,35.014428,232
+t|2|1406|||Honzen-ji Temple||at:135.768288,35.026493,1435
+x|2|2005|||Kyoto State Guest House||at:135.765951,35.024968,1147
+s|2|1995|||Kyoto Concert Hall||at:135.766679,35.049986,4306
+t|2|1601|||Enkō-ji Temple||at:135.797087,35.045133,610
+t|2|864||~|Konpuku-ji Temple||at:135.795223,35.042124,306
+t|2|984||~|Shinshōgokuraku-ji Temple||at:135.790416,35.0219,122
+t|2|1090||~|Shōgo-in Temple||at:135.780406,35.019211,403
+x|2|1898|||Kyoto Prefectural Library||at:135.782013,35.012966,1158
+t|2|1130|||Hōkongō-in Temple||at:135.71605,35.01907,780
+t|2|667||~|Seigan-ji Temple|Seigan-ji|at:135.767746,35.007372,492
+o|2|1894|||Murin-an||at:135.787266,35.011551,3430
+s|2|1901|||Senbonza Theater||at:135.74272,35.02703,523
+t|2|1335|||Myōan-ji Temple|Myōan-ji-Tempel|at:135.7732,34.978755,505
+t|2|1022||~|Hōjō-ji||l:135.76838,35.02233
+x|2|1982|||Kyoto City Library of Historical Documents||at:135.76783,35.019122,869
+t|2|1436|||Honpō-ji Temple||at:135.752193,35.035052,972
+t|2|899||~|Hōtō-ji Temple|Hōtō-ji|at:135.775228,34.96345,738
+t|2|1372|||Unryū-in Temple||at:135.780117,34.977138,328
+t|2|802||~|Seikan-ji Temple||at:135.788454,34.989786,181
+t|3|801||~|Imakumano Kannon-ji Temple|Imakumano Kannon-ji|at:135.781132,34.979844,1104|9th century, source gives no year|9. Jahrhundert, Quelle nennt kein Jahr
+s|3|1963|||Kyoto Municipal Gymnasium||at:135.715023,34.995247,7754
+t|3|1656|||Kōetsu-ji Temple||at:135.730288,35.053419,689
+t|3|1342|||Shinnyo-ji Temple||at:135.725185,35.030878,257
+o|3|1989|||Kyoto Research Park||l:135.73778,34.99483
+o|3|1995|||Umekōji Park||at:135.744499,34.987445,86528
+t|3|1003||~|Byōdō-ji Temple||at:135.760295,34.999492,520
+x|3|1904|||Kyoto Prefectural Office Former Building||at:135.755326,35.02107,2879
+t|3|1308|||Yūsei-ji Temple||at:135.737701,35.027112,997
+t|3|1594|||Yōgen-in Temple||at:135.773677,34.987901,921
+t|3|1611|||Zuisen-ji Temple||at:135.770913,35.008636,545
+t|3|860||~|Shōjōke-in Temple||at:135.76846,35.025217,421
+t|3|1603|||Kōshō-ji Temple||at:135.750191,35.036331,1716
+t|3|1382|||Daishō-ji Temple||at:135.758887,35.03101,199
+o|3|1964|||Takaragaike Park||l:135.78300,35.05830
+t|3|1587|||Daiun-in Temple||at:135.780072,35.002152,639
+x|3|1936|1997||Kujōyama Station||l:135.79231,35.00175
+x|3|1912|1997||Higashiyama-Sanjō Station||l:135.77868,35.00948
+x|3|1912|1997||Hinooka Station||l:135.79997,34.99686
+o|3|1904|||Okazaki Park||at:135.783188,35.014036,36035
+x|3|1912|1997||Keage Station||l:135.78903,35.00922
+t|3|1524|||Ryōtoku-ji Temple||at:135.706385,35.029573,425
+t|3|1057||~|Renge-ji Temple||at:135.715686,35.029386,243
+t|3|1857|||Sumino-bō Temple||at:135.72175,35.011527,247
+x|3|1886|||Kamino Bridge||l:135.70447,34.99886
+t|3|1169|||Chōfuku-ji Temple||at:135.700518,35.002501,319
+t|3|1616|||Jōshō-ji Temple||at:135.732671,35.055535,718
+t|3|806||~|Kannon-ji Temple, Kitano-tenmangu||at:135.734735,35.029018,96
+x|3|1913|||Ōkoku Bunko||at:135.727585,35.029324,247
+t|3|1346|||Genkō-an||at:135.731665,35.054856,469

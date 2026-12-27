@@ -1,10 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {existsSync,readFileSync,readdirSync} from 'node:fs'
+import {existsSync,mkdtempSync,readFileSync,readdirSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
 import {battles} from '../battles/index.js'
 import {battleGuns,gunsOf} from '../battles/guns.js'
+import {packGuns} from '../../scripts/tv-guns.mjs'
 import {startRegister} from '../startRegister.js'
 import {forms} from './build.js'
+import {cannons} from './cannons.js'
+import {guns} from './guns.js'
 import {airFacts,airshipModels,planeModels} from '../airRegister.js'
 import {landFacts,landModels,landPicture} from './register.js'
 
@@ -35,6 +39,17 @@ test('every tank, gun and unit has a form, a picture, sources and texts in both 
     assert.ok(!s.z||s.z>s.y,s.id)
     for(const de of [false,true])for(const row of landFacts(s.land,(en,d)=>de?d:en,String))assert.ok(!/undefined|NaN/.test(row.join()),`${s.id}: ${row}`)
   }
+})
+test('every gun that a battle can show is packed for the Apple TV with its paint',async()=>{
+  const out=mkdtempSync(tmpdir()+'/guns-'),ids=[...Object.keys(cannons),...Object.keys(guns)]
+  try{
+    await packGuns(out,ids)
+    for(const id of ids){
+      const data=readFileSync(`${out}/guns/${id}.mesh`),colours=new Set()
+      for(let i=12;i<data.length;i+=16)colours.add(data.readUIntBE(i,3))
+      assert.ok(colours.size>4&&!colours.has(0),id)
+    }
+  }finally{rmSync(out,{recursive:true})}
 })
 test('units stand after each number of a text',()=>{
   const range=(...range)=>landFacts({facts:{mm:88,range}},en=>en,String).at(-1)[1]

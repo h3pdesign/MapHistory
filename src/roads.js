@@ -162,7 +162,7 @@ export function roads(draw){
     if(!scene)return tell(view)
     const {years,size,named}=scene,{seen,line,place}=begin(ctx,view),near=Math.max(0,Math.log2(size/8)),mark=(about,where)=>tappable({marks:view.marks,theme:about.theme},about,where)
     // Behind armies and over the plans of cities the roads step back.
-    const calm=view.city?.35:armies?Math.min(1,.65+Math.max(0,size-20)/110):1
+    const calm=view.city?1-.65*(view.plan?.detail??1):armies?Math.min(1,.65+Math.max(0,size-20)/110):1
     const solid=strength(view.alpha)*calm,width=Math.min(3.2,.9+near*.4)*Math.sqrt(calm),late=years[0]>500,faint=Math.max(.6,Math.min(1,(size-10)/90))
     ctx.save()
     ctx.lineJoin=ctx.lineCap=view.moving?'butt':'round'

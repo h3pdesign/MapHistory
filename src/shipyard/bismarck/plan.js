@@ -18,7 +18,6 @@ export const deck=x=>smooth(q=>lineAt(sheer,q),x)
 /** The deck is arched: so much higher in the middle than at the side. */
 export const camber=x=>.4*(deckHalf(x)/18)**2
 export const levels={battery:12.7,armour:10.3,upperPlatform:7.95,middlePlatform:5.5,lowerPlatform:3.1,tank:1.75}
-export const belowDeck=Object.entries(levels)
 // The outline from the side. After the hull ends above the rudders, the tube of the middle propeller reaches back once more.
 export const stern=[[-3.3,16.65],[-2.6,15],[-2.05,13.9],[-1.2,11.6],[0,9.5],[1.5,8.6],[3,7.8],[6,7],[10.5,6.5],[14.8,6.1],[17.5,5.3],[18.2,4.2],[17.9,3.4],[17.2,3],[14,2.4],[15.5,1.8],[17.5,1.6],[21.4,1.3],[23.9,0]]
 export const stem=[[239.9,0],[240.7,5.4],[241.2,8.1],[241.55,9.6],[242,11.1],[242.9,12.9],[244.2,14.6],[245.7,16.2],[247.1,17.4],[247.75,18.15]]
