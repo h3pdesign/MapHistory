@@ -1,6 +1,6 @@
 export default {
   id:'switzerland',year:1513,theme:'countries',group:'modern',label:['History of Switzerland · Confederation to today','Geschichte der Schweiz · Eidgenossenschaft bis heute'],
-  author:'geoBoundaries · Overture Maps · Wikidata',credit:'geoBoundaries (CC BY 4.0) · © OpenStreetMap contributors, Overture Maps (ODbL) · Wikidata (CC0)',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#switzerland',
+  author:'geoBoundaries · Overture Maps · Wikidata',credit:'geoBoundaries (CC BY 4.0) · © OpenStreetMap contributors, Overture Maps (ODbL) · Wikidata (CC0)',source:'https://github.com/h3pdesign/Orbiseum/blob/main/docs/historical-maps.md#switzerland',
   // The whole history of Switzerland: the Confederation with its allied and subject lands by year, towns, routes, events.
   area:{id:'ì',name:['Switzerland','Schweiz'],view:[8.25,46.8,60]},
   closeUps:[[5.9,45.75,10.55,47.85,16000]],

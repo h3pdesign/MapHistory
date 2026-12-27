@@ -36,9 +36,15 @@ export function pave(data,ring,keep){
   if(paved)for(let z=Math.min(...zs);z<Math.max(...zs);z+=e)for(let x=Math.min(...xs);x<Math.max(...xs);x+=e)if(within(ring,x,z)&&!keep?.(x,z))paved[Math.floor((z/SIDE+.5)*PAVED)*PAVED+Math.floor((x/SIDE+.5)*PAVED)]=1
 }
 export const onPaving=(paved,x,z)=>paved[Math.floor((z/SIDE+.5)*PAVED)*PAVED+Math.floor((x/SIDE+.5)*PAVED)]
+/** The squares of the ways as 0 to 255 with soft edges, else a way that runs askew has teeth like a saw. */
+function soften(paved){
+  let from=Uint8Array.from(paved,on=>on?255:0),to=new Uint8Array(from.length)
+  for(const step of [1,PAVED,1,PAVED]){for(let i=step;i<from.length-step;i++)to[i]=(from[i-step]+2*from[i]+from[i+step]+2)>>2;[from,to]=[to,from]}
+  return from
+}
 export function plan({areas,lines,trees,paved},size){
   const canvas=document.createElement('canvas'),ways=document.createElement('canvas'),g=canvas.getContext('2d'),s=size/SIDE;canvas.width=canvas.height=size;ways.width=ways.height=PAVED
-  const w=ways.getContext('2d'),picture=w.createImageData(PAVED,PAVED);paved.forEach((on,i)=>{if(on)picture.data[i*4]=picture.data[i*4+3]=255});w.putImageData(picture,0,0)
+  const w=ways.getContext('2d'),picture=w.createImageData(PAVED,PAVED);soften(paved).forEach((v,i)=>{if(v){picture.data[i*4]=255;picture.data[i*4+3]=v}});w.putImageData(picture,0,0)
   g.fillRect(0,0,size,size);g.globalCompositeOperation='lighter';g.drawImage(ways,0,0,size,size);g.setTransform(s,0,0,s,size/2,size/2);g.lineCap=g.lineJoin='round'
   const path=points=>points.forEach(([x,z],i)=>i?g.lineTo(x,z):g.moveTo(x,z))
   g.fillStyle=g.strokeStyle='#0f0';g.beginPath();for(const [k,rings] of areas)if(k===1)for(const r of rings){path(r);g.closePath()}
@@ -207,6 +213,7 @@ const OFFICES={
   fr:['IGN, LiDAR HD, BD TOPO and BD ORTHO, Licence Ouverte 2.0','https://geoservices.ign.fr/'],
   // Land only: the castles themselves are drawn by hand after swissBUILDINGS3D and the Czech surface model.
   at:['BEV, Federal Office of Metrology and Surveying, CC BY 4.0, changed','https://data.bev.gv.at/'],
+  bz:['Autonomous Province of Bolzano/Bozen, South Tyrol, laser survey, CC0','https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Elevation:DigitalElevationModel-0.5m'],
   ch:['Federal Office of Topography swisstopo','https://www.swisstopo.admin.ch/en/free-geodata-ogd'],
   cz:['ČÚZK, State Administration of Land Surveying and Cadastre, CC BY 4.0, changed','https://geoportal.cuzk.gov.cz/'],
   // Read by scripts/castle_lidar.py: ground and town from a laser scan, the castle itself drawn by hand.

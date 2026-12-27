@@ -9,7 +9,7 @@ const look={
 }
 export default {
   id:'hanse',year:1398,group:'medieval',label:['1143–1669 · Hanseatic League','1143–1669 · Hanse'],
-  author:'Orbiseum after Wikidata and Viabundus, borders after Cliopatria and OpenHistoricalMap',credit:'Towns: Wikidata (CC0) and Viabundus (CC BY 4.0) · Borders: Cliopatria (CC BY 4.0)',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#hanseatic-league',
+  author:'Orbiseum after Wikidata and Viabundus, borders after Cliopatria and OpenHistoricalMap',credit:'Towns: Wikidata (CC0) and Viabundus (CC BY 4.0) · Borders: Cliopatria (CC BY 4.0)',source:'https://github.com/h3pdesign/Orbiseum/blob/main/docs/historical-maps.md#hanseatic-league',
   area:{id:'û',name:['Hanseatic League','Hanse'],view:[12.5,55.2,12]},
   span:[1143,1669],box:[-11,46,42,66],routes:'hanse',
   related:['medieval','germany','denmark','prussia','netherlands','russia','britain','renaissance','habsburg','thirty','vikings'],empire:'line',

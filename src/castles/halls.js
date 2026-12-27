@@ -35,7 +35,7 @@ export const hallOf=castle=>halls.find(h=>h.castles.includes(castle))
 
 /**
  * The parts of a castle, each at a place where it shows well: id, castle, English name of the sight or cut in the file of that castle, name, text.
- * public/castles/parts/<id>.webp is its picture, node scripts/castle-pictures.mjs --parts draws it.
+ * public/castles/parts/<id>.webp is its picture, node scripts/castle-pictures.mjs --parts draws it from the outline in scripts/castleTable/part.js.
  */
 export const parts=[
   ['gatehouse','harlech','Gate side',['Gatehouse','Torhaus'],['The gate was the weakest place, so it became the strongest building. Two towers flanked a passage with several doors one behind the other.','Das Tor war die schwächste Stelle, also wurde es zum stärksten Bau. Zwei Türme flankierten einen Gang mit mehreren Toren hintereinander.']],

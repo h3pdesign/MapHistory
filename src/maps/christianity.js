@@ -11,7 +11,7 @@ const look={
 }
 export default {
   id:'christianity',year:600,theme:'culture',group:'ancient',label:['30–1054 · Establishing of Christianity','30–1054 · Ausbreitung des Christentums'],
-  author:'Cliopatria · Orbiseum',credit:'Cliopatria / Natural Earth / Fousek et al. 2018 / Orbiseum',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#establishing-of-christianity',
+  author:'Cliopatria · Orbiseum',credit:'Cliopatria / Natural Earth / Fousek et al. 2018 / Orbiseum',source:'https://github.com/h3pdesign/Orbiseum/blob/main/docs/historical-maps.md#establishing-of-christianity',
   area:{id:'ê',name:['Establishing of Christianity','Ausbreitung des Christentums'],view:[20,42.5,5]},
   span:[-6,1054],box:[-25,8,110,71],over:true,routes:'christianity',
   related:['rome200','byzantium','migrations','medieval','britain','gallia','germany','africa','iran','caliphates','vikings','denmark','russia','crusades','templars','china'],
