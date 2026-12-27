@@ -27,7 +27,7 @@ export function land(x,z,natural,year){
     return z>44?lists+(-8.6-lists)*sinking(z,44,54):lists+bank
   }
   const d=far(around,x,z),south=sinking(z,20,85),east=sinking(x,0,50),foot=-14.5-1.5*south-2.5*east*(1-south)
-  const rise=south>.5?sinking(d,17,44):sinking(d,3,60),rough=Math.sin(x*.31+z*.17)*Math.sin(z*.27-x*.12)*Math.min(1,d/12)*.7
+  const rise=south>.5?sinking(d,17,44):sinking(d,3,60),rough=Math.sin(x*.31+z*.17)*Math.sin(z*.27-x*.12)*Math.min(1,d/12)*.25
   return foot+(natural-foot)*rise+rough
 }
 
