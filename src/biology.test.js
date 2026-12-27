@@ -39,6 +39,18 @@ test('every model builds, moves and stays finite',()=>{
   }
 })
 
+test('coats have their hairs, and an animal passes smoothly from standing to running',()=>{
+  for(const id of ['marengo','hachiko','dolly','cherami','mammoth','trex']){
+    const animal=creature(planOf(id),{fine:34,hairs:400}),[skin,hair]=animal.group.children,bones=skin.skeleton.bones,was=bones.map(b=>b.rotation.z)
+    assert.equal(!!hair,id!=='trex',id)
+    if(hair){assert.ok(hair.geometry.instanceCount>20,id);assert.ok([...hair.geometry.attributes.root.array,...hair.geometry.attributes.way.array].every(Number.isFinite),id)}
+    for(let i=0;i<240;i++){
+      animal.turn(i/60,Math.min(2,i/40),0,1/60)
+      bones.forEach((b,k)=>{assert.ok(Math.abs(b.rotation.z-was[k])<.45,id+': '+b.name+' jerks');was[k]=b.rotation.z})
+    }
+  }
+})
+
 test('every part of the body has its shape and every shape its text',()=>{
   const index=JSON.parse(read('../public/biology/body/index.json'))
   for(const {id} of layers)assert.deepEqual(index[id].map(row=>row[0]).sort(),parts.filter(p=>p.layer===id).map(p=>p.id).sort(),id)

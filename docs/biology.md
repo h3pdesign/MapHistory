@@ -6,6 +6,8 @@
 
 - `src/biology/animals.js`: 63 animals in seven halls, one row each, with story, size, source and the event on the map. The main facts were compared with the linked source on 27 December 2026. Sizes of living species are the usual ranges.
 - `src/biology/creature.js` builds an animal from a few points: chains of round bodies melt into one skin that bends with bones inside. `beasts.js` and `wild.js` hold the plans, `models.js` says which animal uses which. `beast` adds muscles, joints, toes, brow, cheek, mouth and nostrils from the same points; `cuts` take away what they touch. The head has a finer net than the body. Nothing is downloaded for a model.
+- `src/biology/pelt.js` lays the coat on the skin: hairs, wool or feathers as thin leaves in one draw call, fewer on phones. `coat.kind` chooses fur, shaggy, wool or feather; hide, scale and wet have none.
+- Movement: `move(pose,time,way,act)` of a plan says how bones stand, `way` being 0 at rest, 1 walking and up to 2 running. `creature.turn` lets bones follow a little later, so that one movement passes smoothly into the next, and closes the eyelids. `animalStage.js` holds the day of an animal (rest, walk, run, its special act), which ends when a visitor presses a button, and the pebbles or specks that pass by. `pace` of a plan is its speed in metres a second, so that feet do not slide. Visitors who ask for less motion see it at rest.
 - A new animal needs a row in `animals.js`, a line in `models.js` and its picture: `node scripts/biology_stills.mjs ID`.
 - What is approximate: coat, colour and build of each single animal, all colours of dinosaurs except the black feathers of Archaeopteryx, and faces. The models are not scans.
 
