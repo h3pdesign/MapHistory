@@ -5,8 +5,8 @@ import {greekHouse} from './greekHouses.js'
 // south, y up. All parts go into one list of triangles, so that a whole city needs only a few draw calls. The pattern of
 // a wall or roof comes from the shader in cityView.js, by the third number of `pattern`: the kind, and behind the point a
 // tenth of how much taller than wide one bay is, so that arches stay round.
-export const PLAIN=0,WINDOWS=1,ARCADE=2,TILES=3,OPEN=4,SEATS=5,COLUMNS=6,ORDER=7,ATTIC=8,FLUTES=9,FRIEZE=10,SLABS=11,MERLONS=12,ASHLAR=13,LATTICE=14,SPIRAL=15,HOUSE=16,WATER=17,STATUES=18,FIGURES=19,TRIGLYPHS=20,FRENCH=21,GOTHIC=22,ROSE=23,LEAVES=24,CASEMENT=25,PORTAL=26,SHINGLES=27
-export const colours={marble:'#e6dcc6',seat:'#d2c7b0',stone:'#d8c9a9',brick:'#c08a63',plaster:'#e0c79f',tile:'#a86b51',bronze:'#a08a55',lead:'#a9aca5',sand:'#dcc896',paving:'#d9cfb8',dark:'#6b5844',green:'#6d8750',water:'#4b8794',wood:'#8b6b48',gold:'#d9ad45',red:'#a9573c',shade:'#4d3d30',terrace:'#cdb78f',relief:'#cdb896',blue:'#5f7d9c',rock:'#b9ad90',limestone:'#d9ccac',slate:'#78828c',gilt:'#c9a850',river:'#416567',brickwork:'#a9583f',timber:'#b7a07b',sandstone:'#d2bd92',sooty:'#a99a7f',copper:'#7f9f8d',glass:'#8fa7ad',earth:'#8a9a5b'}
+export const PLAIN=0,WINDOWS=1,ARCADE=2,TILES=3,OPEN=4,SEATS=5,COLUMNS=6,ORDER=7,ATTIC=8,FLUTES=9,FRIEZE=10,SLABS=11,MERLONS=12,ASHLAR=13,LATTICE=14,SPIRAL=15,HOUSE=16,WATER=17,STATUES=18,FIGURES=19,TRIGLYPHS=20,FRENCH=21,GOTHIC=22,ROSE=23,LEAVES=24,CASEMENT=25,PORTAL=26,SHINGLES=27,INSULA=30,BLOCKS=31
+export const colours={marble:'#e6dcc6',seat:'#d2c7b0',stone:'#d8c9a9',brick:'#c08a63',plaster:'#e0c79f',tile:'#a86b51',bronze:'#a08a55',lead:'#a9aca5',sand:'#dcc896',paving:'#d9cfb8',dark:'#6b5844',green:'#6d8750',water:'#4b8794',wood:'#8b6b48',gold:'#d9ad45',red:'#a9573c',shade:'#4d3d30',terrace:'#cdb78f',relief:'#cdb896',blue:'#5f7d9c',rock:'#b9ad90',limestone:'#d9ccac',slate:'#78828c',gilt:'#c9a850',river:'#416567',brickwork:'#a9583f',timber:'#b7a07b',sandstone:'#d2bd92',sooty:'#93877a',copper:'#7f9f8d',glass:'#8fa7ad',earth:'#8a9a5b'}
 // Colours of the screen as the amounts of light that the graphics card reckons with, from 0 to 255.
 const light=v=>Math.round(255*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4))
 const rgb=Object.fromEntries(Object.entries(colours).map(([k,v])=>[k,hex(v).map(light)]))
@@ -745,7 +745,7 @@ export function bridge(m,line,river,ground,wood,half=4.2,refuges=false){
 /* Houses fill what is left of the city. Nothing is known of most of them. */
 export function random(seed){return ()=>{seed=seed+0x6d2b79f5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
 // free(x,z) is 1 where a house may stand, take fills the ground of one. streets are lines, tall(x,z) gives the usual height.
-export function houses({box:[x0,z0,x1,z1],free,take,streets,tall,kind,share=1}){
+export function houses({box:[x0,z0,x1,z1],free,take,streets,tall,kind,share=1,sizes,gap=2.6}){
   const next=random(7),out=[],cell=60,wide=Math.ceil((x1-x0)/cell),ways=new Map()
   for(const line of streets)for(const p of along(line,12)){const k=Math.floor((p[0]-x0)/cell)+wide*Math.floor((p[1]-z0)/cell);ways.has(k)?ways.get(k).push(p):ways.set(k,[p])}
   // Houses turn to the nearest street.
@@ -763,19 +763,19 @@ export function houses({box:[x0,z0,x1,z1],free,take,streets,tall,kind,share=1}){
     for(let i=0;i<=nl;i++)for(let j=0;j<=nw;j++){const [x,,z]=put(f,(i/nl-.5)*f.l,(j/nw-.5)*f.w,0);if(!free(x,z))return false}
     return true
   }
-  const tryAt=(x,z,ux,uz,l,w)=>{
+  const tryAt=(x,z,ux,uz,l,w,to)=>{
     if(!free(x,z))return
     const f={x,z,ux,uz,l,w}
     if(!fits(f))return
-    take({...f,l:l+2.6,w:w+2.6})
-    if(next()<share)out.push({...f,h:tall(x,z)*(.72+next()*.5),tint:next(),shape:next()})
+    take({...f,l:l+gap,w:w+gap})
+    if(next()<share)out.push({...f,h:tall(x,z)*(.72+next()*.5),tint:next(),shape:next(),...(to?{to}:{})})
   }
-  const sizes=kind==='huts'?[[8,6]]:kind==='greek'?[[46,24],[34,23],[23,22],[23,11.5],[23,11.5],[11.5,11],[11.5,11],[8,7.5]]:[[38,26],[27,18],[17,12],[12,9],[9,8]]
+  sizes??=kind==='huts'?[[8,6]]:kind==='greek'?[[46,24],[34,23],[23,22],[23,11.5],[23,11.5],[11.5,11],[11.5,11],[8,7.5]]:[[38,26],[27,18],[17,12],[12,9],[9,8]]
   for(const [l0,w0] of sizes){
     // First along the streets, then in rows behind them.
     for(const line of streets)for(const [x,z,ux,uz] of along(line,l0+4))for(const s of [-1,1]){
       const l=l0*(.8+next()*.3),w=w0*(.85+next()*.3),d=s*(w/2+6)
-      tryAt(x-uz*d,z+ux*d,ux,uz,l,w)
+      tryAt(x-uz*d,z+ux*d,ux,uz,l,w,-s)
     }
     const step=(l0+w0)/2+3
     for(let z=z0;z<z1;z+=step)for(let x=x0;x<x1;x+=step){

@@ -433,9 +433,39 @@ if(!tones||/^import /m.test(trees))throw Error('Family trees not found as expect
 await writeFile(out+'/familyTree.js',trees.replace(/^export /gm,'')+`
 var family={
   load(text){this.data=JSON.parse(text)},
-  ofThrone(id){return JSON.stringify(throneTree(this.data.thrones.find(t=>t.id===id)))},
-  ofPerson(id){return JSON.stringify(familyOf(this.data.people,id))},
-  couples(id){return JSON.stringify(couples(this.data.people,id))},
+  // The boxes of rulers in the tree of a throne are taller, those with a second line below the first even more.
+  ofThrone(id){
+    const throne=this.data.thrones.find(t=>t.id===id),rows=new Map([...new Set(throne.rulers.map(([own])=>own))].map(own=>[own,this.unions(own)])),high=own=>rows.get(own)?.length>1?94:76
+    const tree=throneTree(throne,94,high)
+    for(const b of tree.boxes){b.high=high(b.id);b.rows=rows.get(b.id)||[]}
+    return JSON.stringify(tree)
+  },
+  // In a family each partner of a ruler shows the number of their children, and whoever stood outside a marriage stands back.
+  ofPerson(id){
+    const {people}=this.data,tree=familyOf(people,id),near=new Map(couples(people,id).filter(c=>c.partner).map(c=>[c.partner,c])),own=people[id].c||[]
+    this.ruled??=new Set(this.data.thrones.flatMap(t=>t.rulers.map(([who])=>who)))
+    for(const b of tree.boxes){
+      const couple=near.get(b.id),child=own.includes(b.id)
+      b.outside=!!(couple?.lover||child&&people[b.id].w)||undefined
+      b.counts=couple&&(this.ruled.has(id)||this.ruled.has(b.id))?this.counts(id,couple):child&&people[b.id].z?[{kind:'outside',n:0,doubt:1}]:undefined
+    }
+    return JSON.stringify(tree)
+  },
+  couples(id){return JSON.stringify(couples(this.data.people,id).map(c=>({...c,counts:this.counts(id,c)})))},
+  sum(id){return JSON.stringify({...tally(this.data.people,id),apart:Object.values(this.data.people[id].y||{}).reduce((a,b)=>a+b,0)})},
+  // The number of one couple, as counts() and unions() in src/genealogy.js.
+  counts(id,group){
+    const sum=tally(this.data.people,id,[group]),kind=group.married?'married':group.lover?'outside':'open'
+    return [kind,...['married','outside','open'].filter(k=>k!==kind&&sum[k])].flatMap((k,i)=>(sum[k]||!i)&&(sum[k]||i||sum.doubt||group.partner)?[{kind:k,n:sum[k],doubt:i?0:sum.doubt}]:[])
+  },
+  unions(id){
+    const {people}=this.data,all=couples(people,id),sum=tally(people,id),wives=all.filter(c=>c.partner&&c.married),lovers=all.filter(c=>c.partner&&c.lover&&c.children.length),rows=[]
+    const alone=test=>all.some(c=>!c.partner&&c.children.some(k=>test(people[k]))),loose=sum.outside+sum.doubt>0&&(sum.outside>0||lovers.length>0||alone(p=>p.z))
+    if(wives.length)rows.push({kind:'wed',who:wives[0].partner,others:wives.length-1,count:{kind:'married',n:sum.married,doubt:loose?0:sum.doubt}})
+    if(loose)rows.push({kind:'love',who:lovers[0]?.partner,before:!lovers.length&&wives.length>0&&!alone(p=>p.w||p.z)||undefined,others:Math.max(0,lovers.length-1),count:{kind:'outside',n:sum.outside,doubt:sum.doubt}})
+    else if(sum.open)rows.push({kind:'open',who:all.find(c=>c.partner&&!c.married&&!c.lover)?.partner,others:0,count:{kind:'open',n:sum.open,doubt:0}})
+    return rows
+  },
   // No two houses of one throne share a colour before all are used, as in src/genealogy.js.
   tones(){
     const tones=${tones[1]},tone=this.data.houses.map(()=>null),count=(houses,c)=>houses.filter(h=>tone[h]===c).length
