@@ -13,6 +13,7 @@ True to the original: each front drawn after photographs, window by window, with
 3. **The land.** `python3 scripts/castle_land.py <id>`, then with a survey `python3 scripts/castle_survey.py <id>`. Both write `public/castles/<id>.dem`.
    Castles in Scotland and Wales: `python3 scripts/castle_lidar.py <id>` instead, with `survey`, `office:'sco'` or `'wal'` and a line `scan:{…}` in the file. It reads an open laser scan for the ground, rock, trees and the town around; the castle itself is drawn in `more`. `edinburghcastle.js` is the example; `isles.js` holds what these castles share: walls on slopes, houses with stepped gables, chimneys, guns, and round towers and curtain walls with walks.
    Castles in Switzerland: `office:'ch'` reads ground, trees, ways and the houses around from swisstopo. The castle itself is drawn by hand in `more`; its measured roofs are in swissBUILDINGS3D 3.0, a geodatabase to download by map sheet. `chillon.js` is the example.
+   Castles in Czechia: `office:'cz'` reads the same from ČÚZK. Its surface model of half a metre shows every roof and wall, so the castle is drawn after it by hand; `karlstejn.js` is the example.
 4. **The fronts.** `mason(k,…)` in `src/castles/facade.js` has windows, arches, gables, turrets, spires, balustrades, figures and roofs. A `face(left,right)` runs from left to right as seen from outside. Read places and heights off a photograph by the scale between ground and eaves.
 5. **Compare** views from every side with photographs, and correct.
 6. **Pictures.** `node scripts/castle-pictures.mjs <id>`; then the line in the list; then `node --test src/castles.test.js`.
@@ -35,4 +36,4 @@ The Apple TV app builds the castles with this same code (`src/tv/castles.js`), s
 
 ## Credits
 
-The office of the state stands in `sources` by itself: Bavaria CC BY 4.0, Mecklenburg-Vorpommern CC BY 4.0, Baden-Württemberg, Brandenburg, Rhineland-Palatinate and Saxony Datenlizenz Deutschland Namensnennung 2.0. Switzerland: name swisstopo. Scottish Public Sector LiDAR: Open Government Licence v3.0, except the point clouds of phase 2, which are non-commercial and not used. Welsh Government LiDAR 2020-2023: Open Government Licence v3.0.
+The office of the state stands in `sources` by itself: Bavaria CC BY 4.0, Mecklenburg-Vorpommern CC BY 4.0, Baden-Württemberg, Brandenburg, Rhineland-Palatinate and Saxony Datenlizenz Deutschland Namensnennung 2.0. Switzerland: name swisstopo. Czechia (ČÚZK): CC BY 4.0. Scottish Public Sector LiDAR: Open Government Licence v3.0, except the point clouds of phase 2, which are non-commercial and not used. Welsh Government LiDAR 2020-2023: Open Government Licence v3.0.
