@@ -2778,3 +2778,248 @@ fate Struck a reef off Haiti on 28 January 1946 and sank | Am 28. Januar 1946 vo
 en The schooner fished on the Grand Banks and raced against the fastest fishing boats of the United States. She won in 1921, 1922, 1931 and 1938. Sold in 1942, she carried freight in the Caribbean until she was lost.
 de Der Schoner fischte auf den Neufundlandbänken und segelte gegen die schnellsten Fischerboote der Vereinigten Staaten. Er siegte 1921, 1922, 1931 und 1938. 1942 verkauft, trug er Fracht in der Karibik, bis er verloren ging.
 see https://www.wjroue.ca/bluenose/bluenose/ William J. Roué, Bluenose
+
+# Russian and Soviet warships that fought in none of the 3D battles, models in src/russianClasses.js and src/famousCraft.js
+= steel:Novgorod | coast | russia | 1874
+model novgorod74 russian
+name Novgorod | Nowgorod
+built 1873 | Saint Petersburg, put together at Nikolayev | Sankt Petersburg, zusammengesetzt in Nikolajew
+rig Six steam engines with six screws, 6 to 7 knots. Two 28 cm guns | Sechs Dampfmaschinen mit sechs Schrauben, 6 bis 7 Knoten. Zwei 28-cm-Geschütze
+crew 149 | 149
+fate Struck from the list in 1903, broken up in 1911 | 1903 aus der Liste gestrichen, 1911 abgebrochen
+en Admiral Popov made her as round as a plate, 30.8 metres across, so that she could carry thick armour and heavy guns in the shallow water off the Dnieper. The rudder hardly worked: a full circle took three quarters of an hour, so she was steered with her screws. She and her sister ended as floating forts.
+de Admiral Popow ließ sie rund wie einen Teller bauen, 30,8 Meter im Durchmesser. So trug sie dicke Panzer und schwere Geschütze im flachen Wasser vor dem Dnjepr. Das Ruder wirkte kaum, ein voller Kreis dauerte eine Dreiviertelstunde. Man steuerte daher mit den Schrauben. Sie und ihre Schwester endeten als schwimmende Festungen.
+look Diameter, draught and guns are published figures. Cabins, funnels and boats are estimated. | Durchmesser, Tiefgang und Geschütze sind veröffentlichte Angaben. Kajüten, Schornsteine und Boote sind geschätzt.
+see https://www.navypedia.org/ships/russia/ru_bb_novgorod.htm Navypedia, Novgorod
+see https://www.amusingplanet.com/2019/09/russias-circular-warships.html Amusing Planet, Russia’s circular warships
+
+= steel:Pyotr Veliky | armour | russia | 1877
+model petr77 russian
+name Pyotr Veliky | Pjotr Weliki
+built 1872 | Saint Petersburg, Galerny Island | Sankt Petersburg, Galeereninsel
+rig Steam engines, designed for 13 knots. Four 30.5 cm guns in two turrets | Dampfmaschinen, entworfen für 13 Knoten. Vier 30,5-cm-Geschütze in zwei Türmen
+fate Rebuilt as a training ship by 1905, disarmed in 1918, then a depot ship under other names, struck in 1959 | Bis 1905 zum Schulschiff umgebaut, 1918 entwaffnet, dann unter anderen Namen Wohn- und Lagerschiff, 1959 gestrichen
+en Named after Peter the Great and drawn by Admiral Popov, she lay low in the water with one turret at each end and hardly any masts, when most battleships still carried sails. Her hull served for more than eighty years.
+de Nach Peter dem Großen benannt und von Admiral Popow entworfen, lag sie tief im Wasser, mit je einem Turm vorn und achtern und kaum Masten. Die meisten Panzerschiffe trugen damals noch Segel. Ihr Rumpf diente mehr als achtzig Jahre.
+look The model shows her as built, after published measures and descriptions. Houses and masts are estimated. | Das Modell zeigt sie im ersten Zustand nach veröffentlichten Maßen und Beschreibungen. Aufbauten und Masten sind geschätzt.
+see https://naval-encyclopedia.com/ww1/russia/petr-velikiy.php Naval Encyclopedia, Petr Velikiy
+
+= steel:Rurik | cruiser | russia | 1895
+model rurik95 russian
+name Rurik | Rjurik
+built 1892 | Saint Petersburg, Baltic Works | Sankt Petersburg, Baltische Werft
+rig Steam engines and sails, 18 knots. Four 20.3 cm and sixteen 15.2 cm guns | Dampfmaschinen und Segel, 18 Knoten. Vier 20,3-cm- und sechzehn 15,2-cm-Geschütze
+crew 683 | 683
+fate Sunk in the battle off Ulsan on 14 August 1904 | Am 14. August 1904 in der Schlacht bei Ulsan gesunken
+en Built to hunt British merchant ships on the oceans, with coal and sails for long voyages. In 1904 she raided from Vladivostok with the Rossiya and the Gromoboi. Off Ulsan Admiral Kamimura's armoured cruisers caught them. The fight lasted more than five hours. The Rurik was lost, the other two came home badly damaged.
+de Sie sollte auf den Weltmeeren britische Handelsschiffe jagen und hatte Kohle und Segel für lange Fahrten. 1904 lief sie mit Rossija und Gromoboi von Wladiwostok zu Vorstößen aus. Vor Ulsan stellten sie die Panzerkreuzer von Admiral Kamimura. Das Gefecht dauerte über fünf Stunden. Die Rjurik ging verloren, die beiden anderen kamen schwer beschädigt heim.
+look The model follows published measures and the number of guns. Rigging and houses are estimated. | Das Modell folgt veröffentlichten Maßen und der Zahl der Geschütze. Takelage und Aufbauten sind geschätzt.
+see https://www.navypedia.org/ships/russia/ru_cr_riurik.htm Navypedia, Rurik
+see https://www.kinenkan-mikasa.or.jp/en/tourmap/central_exhibition_data/urusan.html Memorial Ship Mikasa, battle off Ulsan
+
+= steel:Rossiya | cruiser | russia | 1897
+model rossiya russian
+name Rossiya | Rossija
+built 1896 | Saint Petersburg, Baltic Works | Sankt Petersburg, Baltische Werft
+rig Steam engines, 19.7 knots. Four 20.3 cm and sixteen 15.2 cm guns | Dampfmaschinen, 19,7 Knoten. Vier 20,3-cm- und sechzehn 15,2-cm-Geschütze
+crew 839 | 839
+fate Sold for breaking in 1922 | 1922 zum Abbruch verkauft
+en She led the cruisers of Vladivostok, which stopped Japanese transports in the summer of 1904. Off Ulsan she was hit again and again and still reached her port. In the First World War she served in the Baltic, at times as a minelayer with 100 mines.
+de Sie führte die Kreuzer von Wladiwostok, die im Sommer 1904 japanische Transporter aufbrachten. Vor Ulsan wurde sie immer wieder getroffen und erreichte doch ihren Hafen. Im Ersten Weltkrieg diente sie in der Ostsee, zeitweise als Minenleger mit 100 Minen.
+look The model follows published measures and the number of guns, not a yard plan. | Das Modell folgt veröffentlichten Maßen und der Zahl der Geschütze, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_cr_rossiya.htm Navypedia, Rossiya
+see https://naval-encyclopedia.com/ww1/russia/russian-cruisers.php Naval Encyclopedia, Russian cruisers
+
+= steel:Gromoboi | cruiser | russia | 1899
+model gromoboi russian
+built 1899 | Saint Petersburg, Baltic Works | Sankt Petersburg, Baltische Werft
+rig Steam engines, 19 knots. Four 20.3 cm and sixteen 15.2 cm guns | Dampfmaschinen, 19 Knoten. Vier 20,3-cm- und sechzehn 15,2-cm-Geschütze
+crew 874 | 874
+fate Broken up in 1922 | 1922 abgebrochen
+en Her name means the one who strikes with thunder. An improved Rossiya, with most guns behind armour. She fought off Ulsan in August 1904, was badly hit and escaped, and served in the Baltic in the First World War.
+de Der Name bedeutet etwa Donnerschläger. Eine verbesserte Rossija, bei der die meisten Geschütze hinter Panzer standen. Sie kämpfte im August 1904 vor Ulsan, wurde schwer getroffen und entkam. Im Ersten Weltkrieg diente sie in der Ostsee.
+look The model follows published measures and the number of guns, not a yard plan. | Das Modell folgt veröffentlichten Maßen und der Zahl der Geschütze, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_cr_gromoboy.htm Navypedia, Gromoboi
+see https://naval-encyclopedia.com/ww1/russia/russian-cruisers.php Naval Encyclopedia, Russian cruisers
+
+= steel:Retvizan | armour | russia | 1902
+model retvizan russian
+name Retvizan | Retwisan
+built 1900 | Philadelphia, Cramp | Philadelphia, Cramp
+rig Steam engines, 18 knots by contract. Four 30.5 cm and twelve 15.2 cm guns | Dampfmaschinen, 18 Knoten nach Vertrag. Vier 30,5-cm- und zwölf 15,2-cm-Geschütze
+fate Sunk at Port Arthur in December 1904, then the Japanese Hizen, sunk as a target in July 1924 | Im Dezember 1904 in Port Arthur gesunken, dann als Hizen japanisch, im Juli 1924 als Zielschiff versenkt
+en An American yard built this battleship for the Tsar. Her name comes from the Swedish Rättvisan, justice, a ship of the line taken in 1790. A Japanese torpedo put her aground at Port Arthur in the first night of the war. Repaired, she fought in the Yellow Sea in August 1904 and took more than twenty heavy hits.
+de Eine amerikanische Werft baute dieses Linienschiff für den Zaren. Der Name kommt vom schwedischen Rättvisan, Gerechtigkeit, einem 1790 eroberten Linienschiff. In der ersten Nacht des Krieges setzte ein japanischer Torpedo sie in Port Arthur auf Grund. Repariert kämpfte sie im August 1904 im Gelben Meer und bekam über zwanzig schwere Treffer.
+look The model follows descriptions and the number of guns. Its length and beam could not yet be compared with a source. | Das Modell folgt Beschreibungen und der Zahl der Geschütze. Länge und Breite ließen sich noch nicht mit einer Quelle vergleichen.
+see https://naval-encyclopedia.com/ww1/russia/retvizan.php Naval Encyclopedia, Retvizan
+see https://www.globalsecurity.org/military/world/russia/bb-retvizan.htm GlobalSecurity, Retvizan
+
+= steel:Tsesarevich | armour | russia | 1903
+model tsesarevich russian
+name Tsesarevich | Zessarewitsch
+built 1901 | La Seyne near Toulon | La Seyne bei Toulon
+rig Steam engines, 18 knots. Four 30.5 cm and twelve 15.2 cm guns in turrets | Dampfmaschinen, 18 Knoten. Vier 30,5-cm- und zwölf 15,2-cm-Geschütze in Türmen
+crew 779 | 779
+fate Renamed Grazhdanin in 1917, struck from the list in 1925 | 1917 in Graschdanin umbenannt, 1925 aus der Liste gestrichen
+en The French ship with the curved sides was the model for the five battleships of the Borodino class. As flagship in the Yellow Sea she was hit on the bridge on 10 August 1904. Admiral Vitgeft died, the rudder jammed and the line fell apart. She reached Tsingtao, where the Germans held her until the peace.
+de Das französische Schiff mit den eingezogenen Seiten war das Vorbild der fünf Linienschiffe der Borodino-Klasse. Als Flaggschiff im Gelben Meer erhielt sie am 10. August 1904 Treffer auf der Brücke. Admiral Witthöft starb, das Ruder klemmte, die Linie zerfiel. Sie erreichte Tsingtau, wo die Deutschen sie bis zum Frieden festhielten.
+look The model follows published measures and the plan of the guns, not a yard plan. | Das Modell folgt veröffentlichten Maßen und der Anordnung der Geschütze, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_bb_tsesarevich.htm Navypedia, Tsesarevich
+
+= steel:Bayan | cruiser | russia | 1902
+model bayan russian
+name Bayan | Bajan
+built 1900 | La Seyne near Toulon | La Seyne bei Toulon
+rig Steam engines, 21 knots. Two 20.3 cm and eight 15.2 cm guns | Dampfmaschinen, 21 Knoten. Zwei 20,3-cm- und acht 15,2-cm-Geschütze
+crew 573 | 573
+fate Sunk by siege guns at Port Arthur in December 1904, then the Japanese Aso | Im Dezember 1904 in Port Arthur durch Belagerungsgeschütze versenkt, dann als Aso japanisch
+en The only armoured cruiser of the squadron at Port Arthur. She often went out alone to scout. A mine damaged her on 27 July 1904, and in December howitzers on the hills sank her in the harbour. Japan raised her.
+de Der einzige Panzerkreuzer des Geschwaders in Port Arthur. Oft lief er allein zur Aufklärung aus. Am 27. Juli 1904 beschädigte ihn eine Mine, im Dezember versenkten ihn Haubitzen von den Höhen im Hafen. Japan hob ihn.
+look The model follows published measures and the number of guns, not a yard plan. | Das Modell folgt veröffentlichten Maßen und der Zahl der Geschütze, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_cr_bayan.htm Navypedia, Bayan
+see https://naval-encyclopedia.com/ww1/russia/russian-cruisers.php Naval Encyclopedia, Russian cruisers
+
+= steel:Askold | cruiser | russia | 1902
+model askold russian
+built 1900 | Kiel, Germania yard | Kiel, Germaniawerft
+rig Steam engines, 23 knots. Twelve 15.2 cm guns | Dampfmaschinen, 23 Knoten. Zwölf 15,2-cm-Geschütze
+crew 534 | 534
+fate Broken up in Germany in 1922 | 1922 in Deutschland abgebrochen
+en Five thin funnels in a row: British sailors off the Dardanelles in 1915 called her the Packet of Woodbines, after a brand of cigarettes. In August 1904 she had broken through the Japanese fleet and reached Shanghai. The Royal Navy took her in 1918 and named her Glory IV.
+de Fünf dünne Schornsteine in einer Reihe: Britische Matrosen vor den Dardanellen nannten sie 1915 Packet of Woodbines, nach einer Zigarettenmarke. Im August 1904 hatte sie die japanische Flotte durchbrochen und Schanghai erreicht. 1918 übernahm sie die Royal Navy als Glory IV.
+look The model follows published measures and photographs, not a yard plan. | Das Modell folgt veröffentlichten Maßen und Fotografien, keinem Werftplan.
+see https://navypedia.org/ships/russia/ru_cr_askold.htm Navypedia, Askold
+see https://www.awm.gov.au/collection/C00580 Australian War Memorial, the cruiser Askold at Mudros
+
+= steel:Bogatyr | cruiser | russia | 1902
+model oleg russian
+name Bogatyr | Bogatyr
+built 1901 | Stettin, Vulcan yard | Stettin, Vulcan-Werft
+rig Steam engines, 23 knots. Twelve 15.2 cm guns | Dampfmaschinen, 23 Knoten. Zwölf 15,2-cm-Geschütze
+crew 581 | 581
+fate Laid up in 1918, sold for breaking in 1922 | 1918 stillgelegt, 1922 zum Abbruch verkauft
+en The first of her class, sister of the Oleg that fought at Tsushima. A bogatyr is a hero of the old Russian tales. In 1904 she belonged to the cruisers of Vladivostok, from 1914 on she served in the Baltic.
+de Das erste Schiff seiner Klasse, Schwester der Oleg aus der Schlacht bei Tsushima. Ein Bogatyr ist ein Held der alten russischen Sagen. 1904 gehörte sie zu den Kreuzern von Wladiwostok, ab 1914 diente sie in der Ostsee.
+look The model is that of her sister Oleg, after published measures. | Das Modell ist das ihrer Schwester Oleg, nach veröffentlichten Maßen.
+see https://www.navypedia.org/ships/russia/ru_cr_bogatyr.htm Navypedia, Bogatyr
+see https://naval-encyclopedia.com/ww1/russia/russian-cruisers.php Naval Encyclopedia, Russian cruisers
+
+= steel:Novik | cruiser | russia | 1901
+model novik01 russian
+name Novik | Nowik
+built 1900 | Danzig, Schichau | Danzig, Schichau
+rig Steam engines, 25 knots. Six 12 cm guns | Dampfmaschinen, 25 Knoten. Sechs 12-cm-Geschütze
+crew 328 | 328
+fate Sunk by her crew at Korsakov on Sakhalin on 20 August 1904, then the Japanese Suzuya | Am 20. August 1904 bei Korsakow auf Sachalin von der Besatzung versenkt, dann als Suzuya japanisch
+en Small, almost without armour and faster than any other cruiser in the East. After the battle in the Yellow Sea she tried to run round Japan to Vladivostok. Off Sakhalin the cruiser Tsushima caught her. After the fight her crew sank her in shallow water. The Izumrud of Tsushima was built after her.
+de Klein, fast ohne Panzer und schneller als jeder andere Kreuzer im Osten. Nach der Schlacht im Gelben Meer wollte sie um Japan herum nach Wladiwostok. Vor Sachalin stellte sie der Kreuzer Tsushima. Nach dem Gefecht versenkte die Besatzung sie im flachen Wasser. Die Isumrud der Schlacht bei Tsushima wurde nach ihr gebaut.
+look The model follows published measures and that of the Izumrud, built after her. | Das Modell folgt veröffentlichten Maßen und dem der Isumrud, die nach ihr gebaut wurde.
+see https://navypedia.org/ships/russia/ru_cr_novik.htm Navypedia, Novik
+
+= steel:Steregushchy | destroyer | russia | 1903
+model steregushchy03 russian
+name Steregushchy | Steregustschi
+built 1903 | Put together at Port Arthur | Zusammengesetzt in Port Arthur
+rig Steam engines. One 7.5 cm and three 4.7 cm guns, two torpedo tubes | Dampfmaschinen. Ein 7,5-cm- und drei 4,7-cm-Geschütze, zwei Torpedorohre
+crew 49 on her last voyage | 49 auf der letzten Fahrt
+fate Sunk off Port Arthur on 10 March 1904 | Am 10. März 1904 vor Port Arthur gesunken
+en Coming back from a night patrol, she met four Japanese destroyers, and two cruisers came up. A shell stopped her boilers. She fought until no gun fired. Of the 49 men aboard only four lived. The Japanese took her in tow, but she sank. In Saint Petersburg a monument shows two sailors opening the sea valves, a story that was told later.
+de Auf dem Rückweg von einer Nachtfahrt traf sie auf vier japanische Zerstörer, zwei Kreuzer kamen hinzu. Ein Treffer setzte die Kessel außer Betrieb. Sie kämpfte, bis kein Geschütz mehr feuerte. Von 49 Mann an Bord lebten nur vier. Die Japaner nahmen sie in Schlepp, doch sie sank. In Sankt Petersburg zeigt ein Denkmal zwei Matrosen, die die Seeventile öffnen, eine später erzählte Geschichte.
+look Length, beam and guns are those published for her class. Number and place of the funnels are not certain. | Länge, Breite und Geschütze sind die ihrer Klasse. Zahl und Platz der Schornsteine sind nicht sicher.
+see https://www.rbth.com/history/332668-3-heroic-exploits-of-russians Russia Beyond, the fight of the Steregushchy
+see https://laststandonzombieisland.com/tag/sokol-class-destroyer/ Last Stand on Zombie Island, Sokol-class destroyers
+
+= steel:Delfin | submarine | russia | 1904
+model delfin russian
+built 1903 | Saint Petersburg, Baltic Works | Sankt Petersburg, Baltische Werft
+rig Petrol engine and electric motor, 9 knots, 7 under water. Two torpedoes in drop collars | Benzin- und Elektromotor, 9 Knoten, getaucht 7. Zwei Torpedos in Abwurfgerüsten
+crew 12 | 12
+fate Struck from the list in 1917 | 1917 aus der Liste gestrichen
+en The first submarine of the Russian navy, 19.6 metres long. In June 1904 she went down in the Neva during a practice dive with far too many men aboard, and 21 died. She was raised after four days and sent to Vladivostok, where petrol fumes blew up in 1905.
+de Das erste Unterseeboot der russischen Marine, 19,6 Meter lang. Im Juni 1904 sank es bei einer Tauchübung in der Newa mit viel zu vielen Männern an Bord, 21 starben. Nach vier Tagen gehoben, kam es nach Wladiwostok, wo 1905 Benzindämpfe explodierten.
+look The model follows published measures. Its shape is estimated from descriptions. | Das Modell folgt veröffentlichten Maßen. Die Form ist nach Beschreibungen geschätzt.
+see http://www.navypedia.org/ships/russia/ru_ss_no113.htm Navypedia, Delfin
+
+= steel:Rurik | cruiser | russia | 1909
+model rurik09 russian
+name Rurik | Rjurik
+built 1906 | Barrow, Vickers | Barrow, Vickers
+rig Steam engines, 21 knots. Four 25.4 cm and eight 20.3 cm guns in turrets | Dampfmaschinen, 21 Knoten. Vier 25,4-cm- und acht 20,3-cm-Geschütze in Türmen
+crew 936 | 936
+fate Struck from the list in 1923, broken up | 1923 aus der Liste gestrichen, abgebrochen
+en The last armoured cruiser of the Tsar came from England and was for years the flagship of the Baltic Fleet. In the First World War she ran aground off Gotland in February 1915 and struck a mine herself in November 1916.
+de Der letzte Panzerkreuzer des Zaren kam aus England und war jahrelang Flaggschiff der Baltischen Flotte. Im Ersten Weltkrieg lief er im Februar 1915 vor Gotland auf Grund und traf im November 1916 selbst auf eine Mine.
+look The model follows published measures and the plan of the guns, not a yard plan. | Das Modell folgt veröffentlichten Maßen und der Anordnung der Geschütze, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_cr_ryurik.htm Navypedia, Rurik
+see https://naval-encyclopedia.com/ww1/russia/rurik.php Naval Encyclopedia, Rurik
+
+= steel:Andrei Pervozvanny | armour | russia | 1911
+model andrei russian
+name Andrei Pervozvanny | Andrei Perwoswanny
+built 1906 | Saint Petersburg | Sankt Petersburg
+rig Steam engines, 18.5 knots. Four 30.5 cm and fourteen 20.3 cm guns | Dampfmaschinen, 18,5 Knoten. Vier 30,5-cm- und vierzehn 20,3-cm-Geschütze
+crew 956 | 956
+fate Broken up from December 1923 | Ab Dezember 1923 abgebrochen
+en Named after Saint Andrew. The lessons of Tsushima kept her on the slip so long that the Dreadnought had overtaken her when she was ready. The lattice masts, like those of American ships, were cut down in 1914. In the night of 18 August 1919 a British motor boat torpedoed her in the harbour of Kronstadt.
+de Nach dem Apostel Andreas benannt. Wegen der Lehren aus Tsushima dauerte der Bau so lange, dass die Dreadnought sie überholt hatte, als sie fertig war. Die Gittermasten nach amerikanischer Art kürzte man 1914. In der Nacht zum 18. August 1919 traf ein britisches Schnellboot sie im Hafen von Kronstadt mit einem Torpedo.
+look The model shows her before 1914 with lattice masts, after published measures and descriptions. | Das Modell zeigt sie vor 1914 mit Gittermasten, nach veröffentlichten Maßen und Beschreibungen.
+see https://naval-encyclopedia.com/ww1/russia/pervozvanny-class-battleships.php Naval Encyclopedia, Pervozvanny class
+
+= steel:Novik | destroyer | russia | 1913
+model novik13 russian
+name Novik | Nowik
+built 1911 | Saint Petersburg, Putilov works | Sankt Petersburg, Putilow-Werke
+rig Steam turbines, 37.3 knots on trials. Four 10.2 cm guns, eight torpedo tubes | Dampfturbinen, 37,3 Knoten bei der Probefahrt. Vier 10,2-cm-Geschütze, acht Torpedorohre
+crew 113 | 113
+fate Sunk by a mine in the Gulf of Finland on 28 August 1941 as the Yakov Sverdlov | Am 28. August 1941 als Jakow Swerdlow im Finnischen Meerbusen durch eine Mine gesunken
+en With oil-fired boilers she ran 37.3 knots and was for a time the fastest warship in the world. In August 1915 she fought two new German destroyers, the V 99 and the V 100, and the V 99 was lost. Dozens of Russian destroyers were built after her. She sank in 1941 while Tallinn was being given up. Divers found the wreck in 2018.
+de Mit Ölkesseln lief sie 37,3 Knoten und war eine Zeit lang das schnellste Kriegsschiff der Welt. Im August 1915 schlug sie sich mit zwei neuen deutschen Zerstörern, V 99 und V 100, V 99 ging verloren. Dutzende russischer Zerstörer entstanden nach ihrem Vorbild. 1941 sank sie bei der Räumung von Tallinn. 2018 fanden Taucher das Wrack.
+look The model follows published measures and the number of guns and tubes. Houses and places on deck are estimated. | Das Modell folgt veröffentlichten Maßen und der Zahl der Geschütze und Rohre. Aufbauten und Plätze an Deck sind geschätzt.
+see https://www.navypedia.org/ships/russia/ru_dd_novik.htm Navypedia, Novik
+see https://www.rbth.com/history/328549-russias-world-beating-destroyer Russia Beyond, the destroyer Novik
+
+= steel:Gangut | armour | russia | 1914
+model gangut russian
+built 1911 | Saint Petersburg, New Admiralty | Sankt Petersburg, Neue Admiralität
+rig Steam turbines, 23 knots. Twelve 30.5 cm guns in four turrets | Dampfturbinen, 23 Knoten. Zwölf 30,5-cm-Geschütze in vier Türmen
+crew 1140 | 1140
+fate Oktyabrskaya Revolyutsiya from 1925, struck from the list in 1956 | Ab 1925 Oktjabrskaja Rewoljuzija, 1956 aus der Liste gestrichen
+en One of the first four Russian dreadnoughts, with four triple turrets on one level so that all could fire to either side. She was named after Peter the Great's naval victory of 1714. In the First World War the class mostly guarded the mines of the Gulf of Finland. As Oktyabrskaya Revolyutsiya she defended Leningrad with her guns.
+de Eines der ersten vier russischen Großkampfschiffe, mit vier Drillingstürmen auf einer Höhe, damit alle nach jeder Seite feuern konnten. Der Name erinnert an den Seesieg Peters des Großen von 1714. Im Ersten Weltkrieg bewachte die Klasse meist die Minensperren im Finnischen Meerbusen. Als Oktjabrskaja Rewoljuzija verteidigte sie mit ihren Geschützen Leningrad.
+look The model follows published measures and the plan of the turrets, not a yard plan. | Das Modell folgt veröffentlichten Maßen und der Anordnung der Türme, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_bb_sevastopol.htm Navypedia, Sevastopol class
+
+= steel:Imperatritsa Mariya | armour | russia | 1915
+model mariya russian
+name Imperatritsa Mariya | Imperatriza Marija
+built 1913 | Nikolayev, Russud | Nikolajew, Russud
+rig Steam turbines, 21 knots. Twelve 30.5 cm guns in four turrets | Dampfturbinen, 21 Knoten. Zwölf 30,5-cm-Geschütze in vier Türmen
+crew 1220 | 1220
+fate Blew up and capsized at Sevastopol on 20 October 1916, raised in 1918, broken up in 1926 | Am 20. Oktober 1916 in Sewastopol explodiert und gekentert, 1918 gehoben, 1926 abgebrochen
+en With her the Black Sea Fleet had a ship that could stand up to the Goeben. She served for little more than a year. One morning a magazine burned in the harbour, some 25 explosions followed, and she turned over. About 320 men died. The cause was never found.
+de Mit ihr besaß die Schwarzmeerflotte ein Schiff, das der Goeben gewachsen war. Sie diente kaum mehr als ein Jahr. Eines Morgens brannte im Hafen eine Munitionskammer, etwa 25 Explosionen folgten, und sie kenterte. Rund 320 Mann starben. Die Ursache fand man nie.
+look The model follows published measures and the plan of the turrets, not a yard plan. | Das Modell folgt veröffentlichten Maßen und der Anordnung der Türme, keinem Werftplan.
+see https://navypedia.org/ships/russia/ru_bb_imperatritsa_maria.htm Navypedia, Imperatritsa Mariya class
+see https://www.globalsecurity.org/military/world/russia/bb-imperatritsa-maria.htm GlobalSecurity, Imperatritsa Mariya
+
+= steel:Bars | submarine | russia | 1915
+model bars15 russian
+built 1915 | Saint Petersburg, Baltic Works | Sankt Petersburg, Baltische Werft
+rig Diesel-electric. Four torpedo tubes, eight torpedoes in drop collars | Dieselelektrisch. Vier Torpedorohre, acht Torpedos in Abwurfgerüsten
+crew 33 | 33
+en The largest class of Russian submarines in the First World War. Besides their tubes they carried torpedoes in the open, held by collars after an idea of the engineer Drzewiecki. The class is credited with eight merchant ships.
+de Die größte Klasse russischer Unterseeboote im Ersten Weltkrieg. Neben den Rohren trugen sie Torpedos im Freien, gehalten von Gerüsten nach einer Idee des Ingenieurs Drzewiecki. Der Klasse werden acht Handelsschiffe zugeschrieben.
+look The model follows published measures. Its shape is estimated from descriptions. | Das Modell folgt veröffentlichten Maßen. Die Form ist nach Beschreibungen geschätzt.
+see https://naval-encyclopedia.com/ww1/russia/submarines.php Naval Encyclopedia, Russian submarines
+
+= steel:Krab | submarine | russia | 1915
+model krab russian
+built 1912 | Nikolayev | Nikolajew
+rig Engines on the surface, electric motors under water, 11.8 knots, 7.1 submerged. 60 mines, four torpedoes | Motoren über, Elektromotoren unter Wasser, 11,8 Knoten, getaucht 7,1. 60 Minen, vier Torpedos
+crew 53 | 53
+fate Scuttled off Sevastopol in 1919, raised in 1935 and broken up | 1919 vor Sewastopol versenkt, 1935 gehoben und abgebrochen
+en The first submarine ever designed to lay mines. Mikhail Naletov had thought of it during the war with Japan. Two tunnels in the stern held 60 mines, which slid out under water. In 1915 and 1916 she laid them off the Bosphorus and off Varna.
+de Das erste Unterseeboot, das als Minenleger entworfen wurde. Michail Naljotow hatte die Idee im Krieg gegen Japan. Zwei Tunnel im Heck fassten 60 Minen, die unter Wasser hinausglitten. 1915 und 1916 legte es sie vor dem Bosporus und vor Warna.
+look The model follows published measures. Its shape is estimated from descriptions. | Das Modell folgt veröffentlichten Maßen. Die Form ist nach Beschreibungen geschätzt.
+see http://www.navypedia.org/ships/russia/ru_ss_krab.htm Navypedia, Krab
+see https://naval-encyclopedia.com/ww1/russia/krab.php Naval Encyclopedia, Krab

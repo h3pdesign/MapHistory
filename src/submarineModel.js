@@ -11,7 +11,7 @@ const both=z=>z?[z,-z]:[0]
 craft.sub=(kit,c,detail)=>{
   const {using,box,tube,face,spar,line,prism}=kit,fit=craftFittings(kit),{turned,ball,pipe,hoop}=fit,{L,paint,below}=c,X=p=>(p-.5)*L,fine=detail>2,n=[30,60,90,200][Math.ceil(detail)]
   const steel=(draw,colour=paint)=>using({kind:0,colour},draw),shade=(k,colour=paint)=>colour.map(v=>v*k),seam=shade(c.round?.55:.4)
-  const own={turtle,brandtaucher,hunley,holland}[c.extra],base=c.lift?c.lift-Math.min(...(c.hull||[[0,0,0,0]]).map(s=>s[3])):0,WET=c.lift?-9:.16
+  const own={turtle,brandtaucher,hunley,holland,novgorod}[c.extra],base=c.lift?c.lift-Math.min(...(c.hull||[[0,0,0,0]]).map(s=>s[3])):0,WET=c.lift?-9:.16
   if(c.hull){hull();casing()}
   for(const s of c.sails||[])sail(s)
   own?.()
@@ -152,6 +152,9 @@ craft.sub=(kit,c,detail)=>{
     for(const [a,b,g] of c.rails||[]){const at=(p,s,u=0)=>[X(p),mix(top(a),top(b),(p-a)/(b-a))+.32+u,s*g/2];steel(()=>{for(const s of [1,-1]){const list=range(14,i=>{const p=mix(a,b,i/13);return [X(p),Math.max(top(p)+.16,at(p,s)[1]),s*g/2]});pipe(list,.075,5);for(const p of list)spar([p[0],p[1]-.6,p[2]],p,.05,.05,4)}for(let i=0;i<14;i++){const p=mix(a,b,i/13),y=Math.max(top(p)+.1,at(p,1)[1]-.08);spar([X(p),y,-g/2],[X(p),y,g/2],.045,.045,4)}},shade(1.5))}
     if(c.crane){const [p,z,y,l]=c.crane,a=[X(p),y+.5,z],b=[X(p)+l,Math.max(y+.5,top(p+l/L)+.4),z*.8];steel(()=>{turned([a[0],y-.1,z],[a[0],y+1,z],[[0,.32],[.5,.26],[1,.2]],12);for(const [u,v] of [[.18,.2],[.18,-.2],[-.18,.2],[-.18,-.2]])spar([a[0],a[1]+u,a[2]+v],[b[0],b[1]+u*.4,b[2]+v*.4],.035,.03,5);for(let i=0;i<10;i++){const q=k=>a.map((v,j)=>mix(v,b[j],k)),s=i%2?1:-1,e=q(i/10),f=q((i+1)/10),w=1-.06*i;for(const v of [.2,-.2])spar([e[0],e[1]-s*.18*w,e[2]+v*w],[f[0],f[1]+s*.18*w,f[2]+v*w],.018,.018,3)}},shade(1.2))}
     for(const [p,z] of c.cylinders||[]){const x=X(p),y=top(p)+.72,r=.72,l=3.7;steel(()=>{turned([x-l,y,z],[x+l,y,z],[[0,.01],[.012,r*.5],[.035,r*.85],[.06,r],[.94,r],[.965,r*.85],[.988,r*.5],[1,.01]],24);for(const q of [-.88,-.45,0,.45,.88])hoop([x+q*l,y,z],[0,r+.03,0],[0,0,r+.03],.04,26,5);for(const q of [-.7,-.25,.25,.7])box(x+q*l,y-r-.2,z,.24,.5,1.1,.03)},shade(1.02));using({colour:darkTone},()=>{hoop([x+l+.02,y,z],[0,.2,0],[0,0,.2],.02,12,4);for(const q of [0,1])spar([x+l,y+(q?.2:0),z+(q?0:.2)],[x+l,y-(q?.2:0),z-(q?0:.2)],.015,.015,3)})}
+    // Torpedoes in Drzewiecki's drop collars along the casing: [place, off the middle, height, length]. The two doors of the mine tunnels in the stern: off the middle, half width, height
+    for(const [p,z,y,l] of c.collars||[])for(const s of [1,-1]){const x=X(p);using({kind:4,colour:[.2,.17,.1]},()=>turned([x-l/2,y,s*z],[x+l/2,y,s*z],[[0,.03],[.1,.17],[.2,.22],[.88,.22],[.96,.15],[1,.02]],16));steel(()=>{for(const d of [.28,-.22]){hoop([x+d*l,y,s*z],[0,.27,0],[0,0,.27],.035,16,4);spar([x+d*l,y,s*(z-.2)],[x+d*l,y-.05,s*(z-.75)],.05,.05,5)}},shade(.8))}
+    if(c.stern2){const [z,r,y]=c.stern2,x=X(0)-.03;for(const s of [1,-1]){steel(()=>hoop([x,y,s*z],[0,r*.62,0],[0,0,r],.05,24,5));using({colour:blackTone},()=>face(range(20,i=>[x-.01,y+Math.cos(i/20*TURN)*r*.6,s*z+Math.sin(i/20*TURN)*r*.96]),null,[-1,0,0]))}}
     // Lids over the missiles: two rows on deck, three on the sail, or big doors in the flanks
     if(c.hatches){const [a,b,m,z,r]=c.hatches;for(let i=0;i<m;i++)for(const s of [1,-1]){const x=X(mix(a,b,i/(m-1))),y=top(x/L+.5);steel(()=>{turned([x,y-.02,s*z],[x,y+.07,s*z],[[0,r],[.6,r],[1,r*.93]],26);turned([x,y+.065,s*z],[x,y+.07,s*z],[[0,r*.93],[1,.01]],26)},shade(1.5));if(fine){line([x-r*.8,y+.08,s*z],[x+r*.8,y+.08,s*z],seam);steel(()=>box(x-r,y,s*z,.24,.1,.5,.03),shade(1.7))}}}
     if(c.round3){const [p,step,r,y]=c.round3;for(let i=0;i<3;i++){const x=X(p)+i*step;steel(()=>{turned([x,y-.12,0],[x,y+.1,0],[[0,r],[.7,r],[1,r*.8]],28);turned([x,y+.095,0],[x,y+.12,0],[[0,r*.8],[1,.01]],28)},shade(1.35));if(fine)for(const s of [1,-1])steel(()=>box(x-r*.9,y,s*.35,.3,.12,.16,.02),shade(1.6))}}
@@ -211,6 +214,39 @@ craft.sub=(kit,c,detail)=>{
     line([-.86,y+.98,0],[.06,y+ry*1.3+.3,.05],[.3,.24,.14]);line([-.86,y+.98,0],[-.5,y+1.1,0],[.3,.24,.14])
     // A staff on the stand
     using({kind:0,colour:[.2,.13,.07]},()=>{const [x,h]=c.points.ensign;spar([x,0,0],[x,h+.1,0],.028,.018,7)})
+  }
+  /** Popov's round armoured ship: a disc with a domed deck, an open barbette in the middle, two funnels side by side. */
+  function novgorod(){
+    const R=c.L/2,rim=.55,deck=r=>rim+1.05*(1-(r/R)**2),wall=[.055,.058,.056],plank=[.24,.185,.11],m=fine?96:40
+    steel(()=>turned([0,-c.deep,0],[0,rim,0],[[0,.02],[.001,R*.87],[.12,R*.955],[.3,R*.985],[.34,R*1.012],[1,R*1.012]],m),wall)
+    using({kind:2,colour:plank},()=>turned([0,rim-.02,0],[0,rim+1.05,0],range(9,i=>{const r=R*1.012*(1-i/8*.72);return [clamp((deck(Math.min(r,R))-rim+.02)/1.07),r]}),m))
+    if(fine)for(let i=0;i<72;i++){const a=i/72*TURN,on=r=>[r*Math.cos(a),deck(r)+.012,r*Math.sin(a)];line(on(5),on(10),[.07,.05,.03]);line(on(10),on(R),[.07,.05,.03])}
+    // Barbette with the turning platform and its two guns
+    steel(()=>{turned([0,rim+.5,0],[0,rim+3.35,0],[[0,4.95],[.93,4.85],[.97,4.72],[1,4.55]],m);turned([0,rim+3.35,0],[0,rim+2.1,0],[[0,4.55],[1,4.5]],m);if(fine)for(const y of [1.7,2.6])hoop([0,rim+y,0],[4.92,0,0],[0,0,4.92],.03,m,4)},wall)
+    using({kind:2,colour:shade(.75,plank)},()=>turned([0,rim+2.02,0],[0,rim+2.1,0],[[0,4.5],[.99,4.5],[1,.01]],m))
+    using({mount:[0,0,0,2.6]},()=>{for(const z of [1.35,-1.35]){
+      steel(()=>{for(const s of [.52,-.52])prism([[1.9,z+s-.09],[-2.1,z+s-.09],[-2.1,z+s+.09],[1.9,z+s+.09]],[[1.2,z+s-.09],[-1.3,z+s-.09],[-1.3,z+s+.09],[1.2,z+s+.09]],rim+2.1,rim+3.2);box(-1.7,rim+2.15,z,.8,.35,.9,.05)},[.13,.15,.13])
+      using({kind:4,colour:[.05,.052,.055],kick:70},()=>turned([-2.2,rim+3.45,z],[4.1,rim+3.75,z],[[0,.12],[.015,.42],[.1,.56],[.42,.55],[.44,.46],[.7,.37],[.97,.27],[1,.29]],22));using({kind:4,colour:blackTone,kick:70},()=>turned([4.09,rim+3.75,z],[4.12,rim+3.75,z],[[0,.15],[1,.005]],16))
+    }})
+    // The light house with cabins ahead of it, open bridge above
+    const cabin=(k,y0,y1)=>{const q=[[12.4,-.5],[12.4,.5],[10.6,3.1],[5.2,3.9],[5.2,-3.9],[10.6,-3.1]].map(([x,z])=>[(x-8.8)*k+8.8,z*k]);prism(q,q,y0,y1)},pale2=[.52,.5,.42]
+    steel(()=>cabin(1,rim+.2,rim+3),pale2);using({kind:2,colour:plank},()=>cabin(1.05,rim+3,rim+3.12))
+    if(detail)using({kind:4,colour:[.05,.07,.08]},()=>{for(const s of [1,-1])for(let i=0;i<4;i++){const x=6.1+i*1.15,z=mix(3.9,3.1,(x-5.2)/5.4);turned([x,rim+2.1,s*z],[x,rim+2.1,s*(z+.03)],[[0,.17],[.8,.17],[1,.004]],14)}})
+    // Funnels and ventilators on each side behind the barbette
+    for(const s of [1,-1]){
+      using({kind:0,colour:[.5,.33,.09]},()=>turned([-7.1,rim+.6,s*4.3],[-7.1,rim+8.4,s*4.3],[[0,1.05],[.1,1.02],[.11,.86],[.96,.86],[.97,.95],[1,.95]],26));using({kind:4,colour:blackTone},()=>turned([-7.1,rim+8.2,s*4.3],[-7.1,rim+8.42,s*4.3],[[0,.8],[1,.01]],22))
+      steel(()=>{for(const [x,z] of [[-5.4,6.3],[-9.2,2.4],[3.6,6.2]]){turned([x,rim+.6,s*z],[x,rim+3.1,s*z],[[0,.28],[1,.26]],14);turned([x-.1,rim+3.2,s*z],[x+.62,rim+3.3,s*z],[[0,.24],[.5,.34],[1,.5]],16)}},pale2)
+      if(fine)for(const d of [[-1.6,1.4],[1.6,1.4],[0,-1.8]])line([-7.1,rim+7,s*4.3],[-7.1+d[0]*1.7,rim+.8,s*(4.3+d[1])],[.05,.05,.05])
+      boat(-2.6,s*11.2);boat(-9.4,s*7.8)
+    }
+    // Wheel and compass aft, anchors, rails round the edge
+    steel(()=>{box(-11.6,rim+.4,0,2.6,1.9,3,.35)},pale2);if(!detail)return
+    using({kind:0,colour:[.16,.09,.04]},()=>{hoop([-10.1,rim+1.75,0],[0,.62,0],[0,0,.62],.035,22,5);for(let i=0;i<4;i++){const a=i/4*Math.PI;spar([-10.1,rim+1.75+Math.cos(a)*.75,Math.sin(a)*.75],[-10.1,rim+1.75-Math.cos(a)*.75,-Math.sin(a)*.75],.02,.02,5)}})
+    fit.railing(range(61,i=>{const a=i/60*TURN;return [R*.985*Math.cos(a),rim+.03,R*.985*Math.sin(a)]}),{heights:[.45,.95],step:2})
+    fit.railing([[5.2,rim+3.1,4],[10.7,rim+3.1,3.2],[12.6,rim+3.1,0],[10.7,rim+3.1,-3.2],[5.2,rim+3.1,-4]],{heights:[.45,.95],step:1.4})
+    steel(()=>{turned([12.9,rim+.2,0],[12.9,rim+1.2,0],[[0,.5],[.3,.3],[.7,.3],[1,.5]],16);spar([13.8,rim+.3,2.4],[14.6,rim+.2,5],.11,.08,7);spar([13.8,rim+.3,-2.4],[14.6,rim+.2,-5],.11,.08,7);spar([5.6,rim+3,0],[5.5,rim+13,0],.13,.05,8);spar([5.55,rim+10,-1.8],[5.55,rim+10,1.8],.05,.05,5)},[.3,.2,.09])
+    if(fine){for(const s of [1,-1]){line([5.5,rim+12.4,0],[2.4,rim+.9,s*8],[.08,.07,.05]);fit.gun20([-3.8,rim+.9,s*8.6],s*Math.PI/2);fit.man([-1.5,rim+1.05,s*7.2],s);fit.man([8.4,rim+3.12,s*1.4],s*.3,{pose:s>0?'glasses':'stand'})}line([5.5,rim+12.4,0],[14.8,rim+.3,0],[.08,.07,.05]);line([5.5,rim+12.4,0],[-13.8,rim+1,0],[.08,.07,.05]);fit.man([-9.4,rim+1,0],0,{pose:'hands'})}
+    function boat(x,z){const l=6.2,w=.85,y=rim+1.9,o=k=>[[x+l*.5*k,z],[x+l*.22,z+w*k],[x-l*.4*k,z+w*.8*k],[x-l*.4*k,z-w*.8*k],[x+l*.22,z-w*k]];using({kind:0,colour:[.5,.47,.4]},()=>prism(o(.72),o(1),y,y+.75));steel(()=>{for(const d of [.3,-.3]){const e=z+Math.sign(z)*-1.1;pipe([[x+d*l,rim+.5,e],[x+d*l,y+1.7,e],[x+d*l,y+1.9,z]],.05,6)}},[.05,.05,.05])}
   }
   /** Bauer's Brandtaucher: a flat-sided iron hull with a raised head, driven by a tread wheel. */
   function brandtaucher(){

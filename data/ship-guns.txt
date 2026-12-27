@@ -618,3 +618,43 @@ illustrious-1940 | Illustrious-class aircraft carrier | Flugzeugträger der Illu
 ~pt109 | Elco motor torpedo boat | Schnellboot der Elco-Werft | 1943 | pwpt | 1x37mm s;1x20mm aa;4x21in tt
 ~mas15 | Motor torpedo boat | Schnellboot | 1918 | nemas | 2x45cm tt
 ~mtb102 | Motor torpedo boat, prototype | Schnellboot, Prototyp | 1940 | nhmtb | 2x21in tt
+# Russian and Soviet ships of src/russianClasses.js
+@npnovg https://www.navypedia.org/ships/russia/ru_bb_novgorod.htm Navypedia, Novgorod
+@neruptr https://naval-encyclopedia.com/ww1/russia/petr-velikiy.php Naval Encyclopedia, Petr Velikiy
+@nprur95 https://www.navypedia.org/ships/russia/ru_cr_riurik.htm Navypedia, Rurik
+@nprossiya https://www.navypedia.org/ships/russia/ru_cr_rossiya.htm Navypedia, Rossiya
+@npgromo https://www.navypedia.org/ships/russia/ru_cr_gromoboy.htm Navypedia, Gromoboi
+@nptses https://www.navypedia.org/ships/russia/ru_bb_tsesarevich.htm Navypedia, Tsesarevich
+@npbayan https://www.navypedia.org/ships/russia/ru_cr_bayan.htm Navypedia, Bayan
+@npask https://navypedia.org/ships/russia/ru_cr_askold.htm Navypedia, Askold
+@npbog https://www.navypedia.org/ships/russia/ru_cr_bogatyr.htm Navypedia, Bogatyr
+@npnov01 https://navypedia.org/ships/russia/ru_cr_novik.htm Navypedia, Novik
+@lsozsok https://laststandonzombieisland.com/tag/sokol-class-destroyer/ Last Stand on Zombie Island, Sokol-class destroyers
+@npdelf http://www.navypedia.org/ships/russia/ru_ss_no113.htm Navypedia, Delfin
+@nprur09 https://www.navypedia.org/ships/russia/ru_cr_ryurik.htm Navypedia, Rurik
+@neandr https://naval-encyclopedia.com/ww1/russia/pervozvanny-class-battleships.php Naval Encyclopedia, Pervozvanny class
+@npnov13 https://www.navypedia.org/ships/russia/ru_dd_novik.htm Navypedia, Novik
+@npgang https://www.navypedia.org/ships/russia/ru_bb_sevastopol.htm Navypedia, Sevastopol class
+@npmar https://navypedia.org/ships/russia/ru_bb_imperatritsa_maria.htm Navypedia, Imperatritsa Mariya class
+@nebars https://naval-encyclopedia.com/ww1/russia/submarines.php Naval Encyclopedia, Russian submarines
+@npkrab http://www.navypedia.org/ships/russia/ru_ss_krab.htm Navypedia, Krab
+~novgorod74 | Round coast defence ship | Rundes Küstenpanzerschiff | 1874 | npnovg | 2x279mm s;2x87mm s
+~petr77 | Turret ship, single ship | Turmschiff, Einzelschiff | 1877 | neruptr | 4x305mm 2t2
+~rurik95 | Armoured cruiser, single ship | Panzerkreuzer, Einzelschiff | 1895 | nprur95 | 4x203mm s;16x152mm c;6x120mm s;10x47mm s;12x37mm s;6x38cm tt
+~rossiya | Armoured cruiser, single ship | Panzerkreuzer, Einzelschiff | 1897 | nprossiya | 4x203mm s;16x152mm c;12x75mm s;20x47mm s;18x37mm s;5x38cm tt
+~gromoboi | Armoured cruiser, single ship | Panzerkreuzer, Einzelschiff | 1899 | npgromo | 4x203mm c;16x152mm c;24x75mm s;12x47mm s;18x37mm s;4x38cm tt
+~retvizan | Battleship, single ship | Linienschiff, Einzelschiff | 1902
+~tsesarevich | Battleship, single ship | Linienschiff, Einzelschiff | 1903 | nptses | 4x305mm 2t2;12x152mm 6t2;20x75mm s;20x47mm s;8x37mm s;4x38.1cm tt
+~bayan | Bayan-class armoured cruiser | Panzerkreuzer der Bajan-Klasse | 1902 | npbayan | 2x203mm 2t1;8x152mm c;20x75mm s;8x47mm s;2x37mm s;2x38.1cm tt
+~askold | Protected cruiser, single ship | Geschützter Kreuzer, Einzelschiff | 1902 | npask | 12x152mm s;12x75mm s;2x63mm s;8x47mm s;2x37mm s;6x38.1cm tt
+bogatyr | Bogatyr-class protected cruiser | Geschützter Kreuzer der Bogatyr-Klasse | 1902 | npbog | 4x152mm 2t2;8x152mm s;12x75mm s;8x47mm s;10x37mm s;4x38.1cm tt
+~novik01 | Fast small cruiser, single ship | Schneller kleiner Kreuzer, Einzelschiff | 1901 | npnov01 | 6x120mm s;6x47mm s;2x37mm s;5x38.1cm tt
+~steregushchy03 | Destroyer of the enlarged Sokol class | Zerstörer der vergrößerten Sokol-Klasse | 1904 | lsozsok | 1x3in s;3x47mm s;2x15in tt
+~delfin | Submarine, single boat | Unterseeboot, Einzelboot | 1904 | npdelf | 2x38.1cm tt
+~rurik09 | Armoured cruiser, single ship | Panzerkreuzer, Einzelschiff | 1909 | nprur09 | 4x254mm 2t2;8x203mm 4t2;20x120mm c;4x47mm s;2x45cm tt
+~andrei | Andrei Pervozvanny-class battleship | Linienschiff der Andrei-Perwoswanny-Klasse | 1911 | neandr | 4x12in 2t2;8x8in 4t2;6x8in c;12x120mm c;2x47mm s
+~novik13 | Destroyer, first of a large series | Zerstörer, der erste einer großen Serie | 1913 | npnov13 | 4x102mm s;8x45cm tt
+~gangut | Gangut-class dreadnought | Großkampfschiff der Gangut-Klasse | 1914 | npgang | 12x305mm 4t3;16x120mm c;4x47mm s;4x45cm tt
+~mariya | Imperatritsa Mariya-class dreadnought | Großkampfschiff der Imperatriza-Marija-Klasse | 1915 | npmar | 12x305mm 4t3;20x130mm c;4x75mm s;4x47mm s;4x45cm tt
+~bars15 | Bars-class submarine | Unterseeboot der Bars-Klasse | 1915 | nebars | 4x457mm tt;1x63mm s;1x37mm s
+~krab | Minelaying submarine, single boat | U-Minenleger, Einzelboot | 1915 | npkrab | 4x45cm tt;1x37mm s
