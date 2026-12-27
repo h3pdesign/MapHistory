@@ -423,7 +423,8 @@ function standOf(M,spec,flagName,single){
   if(spec.model==='liner')return {name:spec.name,size:spec.size,form:Object.fromEntries(Object.entries(spec.form).map(([name,value])=>[name,String(value)]))}
   const ship=single?{kind:single.kind}:{kind:spec.kind,hull:spec.hull},steel=M.isSteel(spec.kind),oared=M.isOared(spec.kind),p=steel?M.steelPoints(spec.kind):M.pointsOf(M.formOf(ship)),look=M.lookOf[spec.look]??0,flags=[]
   const three=v=>[v[0],v[1],v[2]||0],size=steel?p.flag:p.length*.1
-  if(spec.flag){
+  // A navy whose ensign has no drawing yet has the flag "own". Her ships show none, as on the website.
+  if(spec.flag&&spec.flag!=='own'){
     const flown=name=>M.streaming(flagName(name),...M.AFT),cell=flown(spec.flag)
     flags.push([...three(p.oars?p.tower||p.ensign:p.ensign),p.oars&&!p.sails?3:size,cell,1])
     if(p.oars&&p.masts[1])flags.push([p.masts[1][0],p.masts[1][1]+.4,0,2,cell,2])
