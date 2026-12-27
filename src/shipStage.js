@@ -6,6 +6,8 @@ import {isSteel,steelYard,steelPoints,steelGuns} from './steelShip.js'
 import {steelFittings} from './steelFittings.js'
 import './uboatModel.js'
 import './smallCraft.js'
+import './submarineModel.js'
+import './famousCraft.js'
 import {isOared} from './oaredShip.js'
 import {firing,delayOf,shotDelay} from './firing.js'
 import {gunSound} from './gunSound.js'
@@ -173,8 +175,8 @@ function modelOfSpec(spec,{scene,light}){
     if(jack!==undefined&&p.jack&&!p.oars&&!p.small)flags.add(three(p.jack[0]),size*.6,jack,3)
   }flags.end()
   const masts=Math.max(...p.masts.map(m=>m[1]),p.height||0),out=!steel&&!p.oars?.2:steel?.03:.08
-  const box=new T.Box3(new T.Vector3(-p.length*.54,-2,-p.beam*.6),new T.Vector3(p.length*(.5+out),Math.max(masts,p.length*.12)*1.03,p.beam*.6))
-  return {length:p.length,beam:p.beam,keel:p.keel,wide:p.oars?p.beam*2.9:0,box,flags,casters:()=>[...yard.casters(),...steel?steel.casters():[]],shot:shot.value,guns:steel?turrets(steelGuns(spec.kind),train):broadsides(yard.guns(isOared(spec.kind)?spec.kind:formOf(ship),2)),update(view){yard.view.value.copy(view)},shadow(view){yard.shadowView.value.copy(view)},dispose(){yard.dispose();steel&&steel.dispose();flags.dispose()}}
+  const box=new T.Box3(new T.Vector3(-p.length*.54,-2,-p.beam*.6),new T.Vector3(p.length*(.5+out)+(p.ahead||0),Math.max(masts,p.length*.12)*1.03,p.beam*.6))
+  return {length:p.length,beam:p.beam,keel:p.keel,ashore:p.ashore,wide:p.oars?p.beam*2.9:0,box,flags,casters:()=>[...yard.casters(),...steel?steel.casters():[]],shot:shot.value,guns:steel?turrets(steelGuns(spec.kind),train):broadsides(yard.guns(isOared(spec.kind)?spec.kind:formOf(ship),2)),update(view){yard.view.value.copy(view)},shadow(view){yard.shadowView.value.copy(view)},dispose(){yard.dispose();steel&&steel.dispose();flags.dispose()}}
 }
 /**
  * Shows a model. spec: {model:'voyage',name}, {model:'liner',size,form}, {model:'fine',kind} or {model:'battle',kind,look,hull,nation,flag,jack,own}, where own are
@@ -193,12 +195,13 @@ export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1
   const from=Math.min(box.min.x,-L/2)-L*.07,to=Math.max(box.max.x,L/2)+L*.05,mid=(from+to)/2,long=to-from,wide=Math.max(B*1.75,L*.2,(ship.wide||0)*1.04),sea=L*.016,high=Math.max(L*.062,(ship.keel||0)*1.03-sea),lip=L*.012
   const kit=modelKit(),step=(l,w,y0,y1)=>kit.box(mid,y0,0,l,y1-y0,w,{cut:lip*.5})
   kit.using({kind:WOOD,colour:tint('#4a2817')},()=>{step(long+lip*3,wide+lip*3,-sea-high*.14,-sea);step(long+lip*1.6,wide+lip*1.6,-sea-high*.8,-sea-high*.14);step(long+lip*3.4,wide+lip*3.4,-sea-high,-sea-high*.8)})
+  if(ship.ashore)kit.using({kind:WOOD,colour:tint('#7a5230')},()=>step(long,wide,-sea,0)) // the first submarines stand dry
   kit.using({kind:METAL,colour:tint('#b98f38')},()=>{for(const s of [1,-1]){kit.spar([mid-long/2-lip,-sea+lip*.05,s*(wide/2+lip*.8)],[mid+long/2+lip,-sea+lip*.05,s*(wide/2+lip*.8)],lip*.09);kit.spar([mid+s*(long/2+lip*.8),-sea+lip*.05,-wide/2-lip],[mid+s*(long/2+lip*.8),-sea+lip*.05,wide/2+lip],lip*.09)}})
   const none=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1);none.needsUpdate=true
   const span={value:L},base=new T.Mesh(kit.made().mesh,new T.ShaderMaterial({uniforms:{...u,uSide:{value:none},uCloth:{value:none},uScale:{value:L/22},uSpan:span},vertexShader,fragmentShader,side:T.DoubleSide}));scene.add(base)
   const top=new T.PlaneGeometry(long,wide,90,40).rotateX(-Math.PI/2),rim=top.getAttribute('position'),lift=top.getAttribute('uv');for(let i=0;i<rim.count;i++)lift.setXY(i,Math.min(1,(long/2-Math.abs(rim.getX(i)))/(L*.03),(wide/2-Math.abs(rim.getZ(i)))/(L*.03)),0)
   const walls=new T.BoxGeometry(long,sea,wide).translate(0,-sea/2-.002,0),cast={value:new T.Vector4(L,B,0,ship.dry?0:1)},seaMaterial=new T.ShaderMaterial({uniforms:{...u,uHull:cast,uSpan:span},vertexShader:seaVertex,fragmentShader:seaFragment})
-  for(const g of [walls,top]){if(g===walls){const a=g.getAttribute('uv');for(let i=0;i<a.count;i++)a.setXY(i,0,0);const n=g.getAttribute('normal'),index=[...g.index.array].filter((_,i,all)=>n.getY(all[i-i%3])<.5);g.setIndex(index)}g.translate(mid,0,0);const m=new T.Mesh(g,seaMaterial);m.frustumCulled=false;scene.add(m)}
+  for(const g of ship.ashore?[]:[walls,top]){if(g===walls){const a=g.getAttribute('uv');for(let i=0;i<a.count;i++)a.setXY(i,0,0);const n=g.getAttribute('normal'),index=[...g.index.array].filter((_,i,all)=>n.getY(all[i-i%3])<.5);g.setIndex(index)}g.translate(mid,0,0);const m=new T.Mesh(g,seaMaterial);m.frustumCulled=false;scene.add(m)}
   const text=title&&plateTexture(title,sub),wPlate=Math.min(long*.5,high*.54*1024/192),plate=text&&new T.Mesh(new T.PlaneGeometry(wPlate,wPlate*192/1024),new T.MeshBasicMaterial({map:text,toneMapped:false}))
   if(plate){const h=wPlate*192/1024,room=high*.54;plate.scale.setScalar(Math.min(1,room/h));plate.position.set(mid,-sea-high*.47,wide/2+lip*.8+.002*L);scene.add(plate)}
   // A soft shadow on the table
