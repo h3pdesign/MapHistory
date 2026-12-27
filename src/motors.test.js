@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
+import {readFileSync,readdirSync,statSync} from 'node:fs'
 import {motorOf,driveOf,driveText,battleDrive,known,fielded,movingAt} from './motors.js'
 import {motorLoops,loopRate,hornOf} from './motorSound.js'
 import {introOf} from './otherSounds.js'
@@ -9,6 +9,7 @@ import {cryOf} from './trains/sound.js'
 import {tankShot} from './tankSound.js'
 import {landModels} from './land/register.js'
 import {carModels} from './cars/data.js'
+import {recordings} from './cars/recordings.js'
 import {trainModels} from './trains/data.js'
 import {airshipModels,planeModels} from './airRegister.js'
 import {battles,loadBattle} from './battles/index.js'
@@ -110,4 +111,14 @@ test('tanks are told apart by engine, tracks and gun, on a telephone too',()=>{
   assert.ok(of('t34').pace>of('tiger1').pace&&of('tiger1').mass===57&&of('mark4').era<1922)
   const shots=[[37,741],[88,773],[150,240]].map(([mm,speed])=>{const d=tankShot({mm,speed});assert.ok(d.every(v=>Math.abs(v)<=1));return onPhone(d)/Math.sqrt(d.reduce((s,v)=>s+v*v,0)/d.length)})
   assert.ok(shots[0]>shots[1]*1.1&&shots[1]>shots[2]*1.05,shots.join())
+})
+test('every recording of a car is there, small, and named with its source and licence on the page',()=>{
+  const files=readdirSync(new URL('../public/carsounds/',import.meta.url))
+  assert.deepEqual(files.sort(),Object.keys(recordings).map(id=>id+'.mp3').sort())
+  for(const [id,r] of Object.entries(recordings)){
+    const car=carModels.find(c=>c.id==='car-'+id),size=statSync(new URL(`../public/carsounds/${id}.mp3`,import.meta.url)).size
+    assert.ok(size<240000,id);assert.ok(car.land.sources.some(([name,url])=>url===r.url&&name[0].includes(r.licence)&&name[1].includes(r.by)),id)
+    assert.match(r.licence,/^CC(0| BY)/,id);assert.equal(motorOf('car-'+id).recording.id,id)
+    if(r.loop)assert.ok(r.loop[0]<r.loop[1]&&r.loop[1]<size/8000,id)
+  }
 })
