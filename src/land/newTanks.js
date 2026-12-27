@@ -22,7 +22,7 @@ function gunCarrier(k,high){
 /** The plates that hang in front of the wheels. */
 const skirts=(k,x0,x1,y,high,z,n)=>{const w=(x1-x0)/n;for(const s of mirror)for(let i=0;i<n;i++){k.box([x0+w*(i+.5),y,s*z],[w-.025,high,.012],k.P,[-s*.03,0,0]);k.stud([x0+w*(i+.12),y+high*.38,s*(z+.006)],.018,k.steel,[0,-s*Math.PI/2,0])}}
 /** A tyre with its rim for armoured cars, outside at s. */
-function tyre(k,x,s,z,r,w){
+export function tyre(k,x,s,z,r,w){
   k.at([x,r+.01,s*z],[0,s>0?-Math.PI/2:Math.PI/2,0],()=>{
     k.turned([[-w*.4,r*.55],[-w*.5,r*.72],[-w*.46,r*.93],[-w*.34,r],[w*.34,r],[w*.46,r*.93],[w*.5,r*.72],[w*.4,r*.55]],k.dark,{n:36})
     k.turned([[-w*.35,0],[-w*.35,r*.58],[w*.42,r*.58],[w*.42,r*.52],[w*.12,r*.44],[w*.16,r*.24],[w*.42,r*.2],[w*.46,0]],k.P,{n:28})
@@ -32,7 +32,7 @@ function tyre(k,x,s,z,r,w){
   k.bar([x,r,s*(z-w*.4)],[x,r,s*.25],.06,k.iron);k.box([x,r+.1,s*(z-w)],[.7,.05,.08],k.steel)
 }
 /** A mudguard bent round the upper half of a wheel. */
-const guard=(k,x,s,z,r,w,from=0,to=Math.PI)=>k.loft([-.5,.5].map(q=>[...Array.from({length:11},(_,i)=>[r,from+(to-from)*i/10]),...Array.from({length:11},(_,i)=>[r-.02,to-(to-from)*i/10])].map(([d,a])=>[x+Math.cos(a)*d,r*.86+Math.sin(a)*d,s*(z+q*w)])),k.P,{smooth:false})
+export const guard=(k,x,s,z,r,w,from=0,to=Math.PI)=>k.loft([-.5,.5].map(q=>[...Array.from({length:11},(_,i)=>[r,from+(to-from)*i/10]),...Array.from({length:11},(_,i)=>[r-.02,to-(to-from)*i/10])].map(([d,a])=>[x+Math.cos(a)*d,r*.86+Math.sin(a)*d,s*(z+q*w)])),k.P,{smooth:false})
 /** The small round turret with the 2-pounder of the Tetrarch and the Daimler. */
 function twoPounder(k,x,y){
   const {P,box}=k
@@ -122,26 +122,6 @@ export const newTanks={
     k.turned([[0,.66],[.46,.64],[.48,.6],[.5,0]],P,{centre:[.1,1.55,0],turn:up,n:36});box([-.62,1.8,0],[.42,.36,.8],P);box([.66,1.8,0],[.12,.42,.86],P);k.shield([.74,1.8,.04],[.16,.3,.36]);k.gun([.78,1.8,.04],1.25,.032,{collar:.3});k.mount([.72,1.8,.33],.1);k.mg([.78,1.8,.33],.36);k.cupola(-.1,2.04,-.24,.27,.2)
     k.mount([1.22,1.36,-.42],.11);k.mg([1.28,1.36,-.42],.38);box([1.23,1.38,.4],[.05,.24,.42],P);k.slit(1.26,1.4,.4,.3);for(const s of mirror){k.cross([-.35,1.33,s*1.0],.14);k.lamp(1.9,1.2,s*.78,.08)}k.exhaust(-2.45,1.0,0,.9,.09);k.grille(-2.1,-1.25,1.36,-.6,.6,7)
     k.equip({tow:[[2.25,.64,.45],[-2.35,.68,.45]],tools:[[-1.4,1.2,1.0]],scopes:[[.3,2.05,.25]],masts:[[-.9,1.5,.85]],jack:[[-1.9,1.22,-.95]],hatches:[[1.6,1.06,0,.4,.6]],bolts:[[[1.24,1.2,-.9],[1.24,1.2,.9],12]]})
-  }},
-  puma:{paint:german,draw(k){
-    const {body,box,P,tower}=k
-    for(const x of [2.05,.72,-.72,-2.05])for(const s of mirror)tyre(k,x,s,.99,.48,.3)
-    body([[-2.95,1.2],[-2.55,.62],[2.45,.62],[2.98,1.0],[1.7,1.55],[-2.0,1.6],[-2.85,1.45]],[[.62,.52],[1.12,.8],[1.14,.98],[1.6,.66]])
-    for(const s of mirror){body([[-2.85,1.08],[2.7,1.08],[2.45,1.24],[-2.6,1.24]],.16,P,s*.99);for(const e of [-1,1])box([e*2.78,1.0,s*.99],[.34,.02,.34],P,[0,0,-e*.75]);for(const x of [-1.4,1.4])box([x,1.0,s*1.12],[.62,.24,.06],P)}
-    tower([[.78,.4],[.3,.72],[-.7,.66],[-1.0,.36]],1.56,2.22,P,{top:.78});k.turned([[-.15,.27],[.15,.25],[.5,.13],[.54,.08]],P,{centre:[.72,1.88,0]});k.gun([1.15,1.88,0],2.65,.044,{brake:true,collar:.1});k.mg([.92,1.94,.2],.3)
-    k.hatch(-.25,2.22,.25,.22);k.hatch(-.25,2.22,-.27,.22);for(const s of mirror){k.cross([-.2,1.86,s*.63],.14,[-s*.24,0,0]);k.exhaust(-2.35,1.33,s*1.02,.7,.08);k.lamp(2.55,1.28,s*.75,.08)}k.slit(2.0,1.45,-.3,.26,[0,0,-.4]);k.slit(2.0,1.45,.3,.26,[0,0,-.4]);k.grille(-2.3,-1.4,1.62,-.45,.45,7)
-    k.equip({tow:[[2.85,.85,.35],[-2.85,.95,.35]],pots:[[.05,1.95,.72],[.05,1.95,-.72]],masts:[[-1.35,1.6,.45]],cans:[[.0,1.42,1.02],[.2,1.42,1.02]],scopes:[[.2,2.22,.25]],tools:[[1.0,1.26,-1.0,1.57]],bins:[[-.2,1.34,-1.0,.7,.18,.26]],hatches:[[1.85,1.52,0,.4,.5]]})
-  }},
-  sdkfz222:{paint:grey,draw(k){
-    const {body,box,P}=k
-    for(const x of [1.4,-1.4])for(const s of mirror){tyre(k,x,s,.82,.47,.24);guard(k,x,s,.83,.56,.27,x>0?.15:.1,x>0?Math.PI-.1:Math.PI-.15)}
-    body([[-2.38,.95],[-2.0,.55],[1.95,.55],[2.35,.82],[1.35,1.12],[.95,1.52],[-.85,1.52],[-1.25,1.3],[-2.3,1.12]],[[.55,.5],[.92,.66],[.94,.7],[1.52,.5]])
-    for(const s of mirror)body([[-.75,.62],[.75,.62],[.7,1.2],[-.7,1.2]],[[.62,.1],[.95,.26],[1.2,.1]],P,s*.72)
-    openTurret(k,[[.55,.28],[.3,.55],[-.45,.55],[-.7,.28]],1.52,1.92,{top:.76,thick:.05,breech:.1,shells:0});k.shield([.5,1.76,0],[.12,.22,.4]);k.gun([.52,1.78,.05],1.05,.02,{collar:.3});k.mg([.55,1.78,-.12],.4)
-    // The mesh over the turret that kept hand grenades out
-    for(let i=0;i<7;i++)for(const s of mirror)k.bar([-.42+i*.13,1.935,0],[-.42+i*.13,1.99,s*.4],.007,k.iron,.007,4);for(const z of [-.3,-.15,.15,.3])k.bar([-.48,1.95+Math.abs(z)*.13,z],[.4,1.95+Math.abs(z)*.13,z],.007,k.iron,.007,4)
-    for(const s of mirror){k.cross([-.0,1.02,s*.965],.13);k.lamp(2.0,1.08,s*.55,.09);k.slit(.75,1.35,s*.56,.02)}k.slit(1.17,1.34,-.2,.24,[0,0,-.75]);k.slit(1.17,1.34,.2,.24,[0,0,-.75]);k.grille(-2.05,-1.35,1.24,-.38,.38,6);k.wheel(-.05,.88,-1.0,.3,.14,'disc')
-    k.equip({tow:[[2.2,.7,.3],[-2.25,.8,.3]],cans:[[-1.0,1.4,.72]],masts:[[-.8,1.5,-.35]],tools:[[.0,1.24,.86,1.2]],bins:[[-2.4,1.0,0,.18,.26,.7]]})
   }},
   kv85:{tread:'waffle',paint:green,draw:k=>heavySoviet(k,{turret(){
     k.cast(k.round(-.05,1.4,1.55,1.1,14,2.5),[[1.84,.86],[2.02,1],[2.28,.97],[2.56,.8],[2.62,.55]]);k.shield([1.35,2.22,0],[.4,.56,.95]);k.gun([1.5,2.22,0],3.6,.064,{collar:.16});k.mg([1.5,2.25,.3],.32);k.cupola(-.6,2.58,-.42,.3,.2);k.hatch(-.4,2.6,.42,.22);k.mg([-1.6,2.25,.2],.35,0,Math.PI)

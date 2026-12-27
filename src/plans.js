@@ -977,8 +977,13 @@ export function plans(draw){
     const text=main&&fought(main)?nameIn(main.city,main.year,german)+' · '+fight.caption(german):main?caption(main.city,german):only&&size>4000?`${only.name} · ${german?'Überreste aller Zeiten':'remains of all periods'}`:temple&&size>4000?`${temple} · ${pale[german]}`:''
     if(text){
       ctx.font=`italic 13px ${serif}`
-      // Beside the compass of a narrow map there is room for half of it.
-      const parts=ctx.measureText(text).width>w-180?text.split(/ · (?=pale|blass)/):[text]
+      // Beside the compass of a narrow map it takes several lines.
+      const parts=[]
+      for(const word of text.split(' ')){
+        const line=parts.length?parts.at(-1)+' '+word:word
+        if(parts.length&&ctx.measureText(line).width<=w-180)parts[parts.length-1]=line
+        else parts.push(word)
+      }
       parts.forEach((part,i)=>{
         const wide=ctx.measureText(part).width,y=22+i*17
         boxes.push([w/2-wide/2-4,y-10,w/2+wide/2+4,y+10])
