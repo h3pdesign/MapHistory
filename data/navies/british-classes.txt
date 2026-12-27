@@ -296,7 +296,7 @@ Dasher | sunb | 1941-04-12 | 1942-07-01 | exp 1943-03-27
 rig Diesel engines, 16.5 knots | Dieselmotoren, 16,5 Knoten
 arms 3x4in;15x20mm aa;~16 planes
 ? The first escort carrier that the United States built for Britain | Der erste Geleitträger, den die Vereinigten Staaten für Großbritannien bauten
-Archer | sunb | 1939-12-14 | 1941-11-17 | sold 1945-03
+~Archer | sunb | 1939-12-14 | 1941-11-17 | sold 1945-03
 
 = carrier | activity42 | Escort carrier | Geleitträger | 156.1 x 20.2 | 375 | act
 rig Diesel engines, 18 knots | Dieselmotoren, 18 Knoten
