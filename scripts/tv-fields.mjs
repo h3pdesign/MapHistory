@@ -131,8 +131,8 @@ export async function packLandscapes(out,battles){
   for(const {data,entry} of battles){
     const look=sceneOf(data.id),light=groundMaterial({uniforms:{}},look).uniforms
     made[data.id]={sky:skyOf(data,entry,look).map(r=>r.map(round)),weather:look.weather.map(r=>[...r,0,0,0,0,0].slice(0,6)),wind:look.wind,season:light.uSeason.value.map(c=>c.toArray().map(v=>+v.toFixed(4))),
-      dry:light.uDry.value>0,ice:look.ice||0,snow:look.snow||0,shore:light.uShore.value,photo:!!look.photo,dust:!look.snow&&['summer','desert'].includes(look.season),modern:entry.year>1900,
-      fires:look.fires.map(f=>[...f,1].slice(0,5)),colours:data.colours.map(colour),coats:look.dress.map(d=>(d.coat||[]).map(colour)),pikes:look.dress.map(d=>!!d.pikes),paint:data.colours}
+      dry:light.uDry.value>0,ice:look.ice||0,snow:look.snow||0,shore:light.uShore.value,photo:!!look.photo,dust:!look.snow&&['summer','desert'].includes(look.season),modern:entry.year>1900,old:!!look.old,
+      fires:look.fires.map(f=>[...f,1].slice(0,5)),colours:data.colours.map(colour),coats:look.dress.map(d=>(d.coat||[]).map(colour)),pikes:look.dress.map(d=>!!d.pikes),flags:look.dress.map(d=>d.flags!==false),paint:data.colours}
     for(const what of ['land',...look.photo?['ground']:[]])await copyFile(new URL(`public/battles/${data.id}-${what}.webp`,root),`${out}/${data.id}-${what}.webp`)
   }
   const shapes=[['line',36],['column',36],['block',36],['square',36],['open',36],['horse',16],['trot',16],['crew',5],['tanks',5],['boats',2],['boats',4]]

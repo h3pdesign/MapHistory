@@ -46,6 +46,7 @@ function unitGlyph(type,code){
   const insignia={
     Infantry:'',
     Cavalry:'<path d="M-19 6l12 -12M-6 -8v16"/>',
+    Archers:'<path fill="none" d="M-17 -6q8 6 0 12ZM-19.5 0h10"/>',
     Square:'<rect x="-18" y="-5" width="10" height="10" fill="none"/>',
     Artillery:'<path d="M-20 0h14"/><circle cx="-16" r="2"/><circle cx="-10" r="2"/>',
     Airborne:'<path fill="none" d="M-19 -1a6 5 0 0 1 12 0ZM-19 -1l6 6 6 -6"/>',
@@ -159,7 +160,7 @@ export function createBattle(data,battles,choose){
           <label><input type="checkbox" id="showActions" checked>Show battle actions</label>
           <div class="battleKey">
             ${sea?'':'<span><b>➤</b>Moving</span><span><i></i>Engaging</span><span><i class="shot"></i>Firing</span>'}<span>${icon(Swords)}Fighting</span>
-            <span><em></em>Gunfire</span><span><em class="trail"></em>Past route</span>${areas.length?'<span><em class="ground"></em>Ground held</span>':''}
+            ${sea||battles.find(b=>b.id===data.id).year>1450?'<span><em></em>Gunfire</span>':barrages.length?'<span><em></em>Arrows</span>':''}<span><em class="trail"></em>Past route</span>${areas.length?'<span><em class="ground"></em>Ground held</span>':''}
           </div>
         </div>
         <div class="keyHint"></div>
@@ -197,7 +198,7 @@ export function createBattle(data,battles,choose){
       ${areas.length?`<g class="held">${armies.map((_,army)=>`<g fill="${colours[army]}" stroke="${colours[army]}">${areas.map(([side],i)=>side===army?`<path data-held="${i}"/>`:'').join('')}</g>`).join('')}</g>`:''}
       <g class="marches">${units.map(([army])=>`<path stroke="${colours[army]}"/>`).join('')}</g>
       <g class="combat">
-        ${barrages.map(([, ,unit])=>`<g class="fire"><title>${unit[2]} · artillery fire</title><path/><path/><circle r="5"/></g>`).join('')}
+        ${barrages.map(([, ,unit])=>`<g class="fire"><title>${unit[2]} · ${unit[1]==='Archers'?'arrows':'artillery fire'}</title><path/><path/><circle r="5"/></g>`).join('')}
         ${clashes.map(([,,, ,name])=>`<g class="clash"><title>Fighting · ${name}</title><circle r="14"/><circle r="11"/><g transform="translate(-8 -8)">${icon(Swords)}</g></g>`).join('')}
       </g>
       ${places.map(([x,y,name])=>`<text x="${x}" y="${y}">${name}</text>`).join('')}
@@ -225,7 +226,8 @@ export function createBattle(data,battles,choose){
     if(!at)return null
     const next=place(unit,Math.min(lastKey(unit),t+.01)),dx=next[0]-at[0],dy=next[1]-at[1],speed=Math.hypot(dx,dy)*100,fight=fightOf(unit,t),square=unit[4]&&t>=(unit[4][0]??7)&&t<(unit[4][1]??11)
     let toward
-    if(unit[1]==='Artillery'||unit[1]==='Ships'){
+    const shooting=unit[1]==='Archers'&&barrages.some(([from,to,u])=>u===unit&&t>=from&&t<to)
+    if(unit[1]==='Artillery'||unit[1]==='Ships'||shooting){
       // A battery points where it fires, or where it fires next or fired last.
       const wait=([from,to])=>t<from?from-t:t>=to?t-to+.01:0
       toward=barrages.filter(b=>b[2]===unit).sort((a,b)=>wait(a)-wait(b))[0]?.[3]
@@ -239,7 +241,7 @@ export function createBattle(data,battles,choose){
         if(far<near){near=far;toward=p}
       })
     }
-    return {place:at,toward:toward||[at[0]+1,at[1]],moving:speed>1.5,fight:!!fight,square}
+    return {place:at,toward:toward||[at[0]+1,at[1]],moving:speed>1.5,fight:!!fight||shooting,square}
   }
   const play3D={guns,state:unitState,time:()=>t,playing:()=>!!frame,pace:()=>5.5/Number(speed.value),
     shots:()=>barrages.filter(([from,to])=>t>=from&&t<to).map(([, ,unit,target])=>({unit:order.get(unit),target,ship:unit[1]==='Ships'})),
@@ -732,7 +734,7 @@ export function createBattle(data,battles,choose){
   function gunfire(){
     const from=heard
     heard=t
-    if(!frame||t<=from||t-from>.2||fought<1300||sea&&!relief.hidden)return
+    if(!frame||t<=from||t-from>.2||sea&&(fought<1300||!relief.hidden))return
     const box=relief.hidden?layer.getBoundingClientRect():relief.getBoundingClientRect(),seen=relief.hidden?field.getBoundingClientRect():box
     // Where a place is heard: how far, and from which side
     const ear=at=>{
@@ -748,10 +750,10 @@ export function createBattle(data,battles,choose){
         const [[,,unit],i]=firing.splice(Math.floor(Math.random()*firing.length),1)[0],at=place(unit,t)
         if(!at)continue
         const [far,pan]=ear(at)
-        later(n*140,()=>sound.guns(far,{cal:cals[i],pan}))
+        later(n*140,()=>unit[1]==='Archers'?sound.cold('arrow',far,pan):sound.guns(far,{cal:cals[i],pan}))
       }
     }
-    if(!sea)clashes.forEach(([a,b,x,y],i)=>{if(t>=a&&t<b&&beats(5,i*.37))sound.muskets(...ear([x,y]))})
+    if(!sea)clashes.forEach(([a,b,x,y],i)=>{if(t>=a&&t<b&&beats(fought<1450?9:5,i*.37))fought<1450?sound.cold('clash',...ear([x,y])):sound.muskets(...ear([x,y]))})
   }
   const later=(ms,run)=>ms?setTimeout(run,ms):run()
   function pause(){cancelAnimationFrame(frame);frame=0;transport();hear()}
@@ -807,7 +809,7 @@ export function createBattle(data,battles,choose){
     reports=units.map(unit=>report(unit,data))
     nodes.forEach(node=>delete node.dataset.activity)
     fights.forEach((g,i)=>g.querySelector('title').textContent=tr('Fighting')+' · '+tr(clashes[i][4]))
-    fire.forEach((g,i)=>g.querySelector('title').textContent=tr(barrages[i][2][2])+' · '+tr('artillery fire'))
+    fire.forEach((g,i)=>g.querySelector('title').textContent=tr(barrages[i][2][2])+' · '+tr(barrages[i][2][1]==='Archers'?'arrows':'artillery fire'))
     markers()
     phase=-1
     draw(t-start)
