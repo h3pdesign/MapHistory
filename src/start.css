@@ -166,6 +166,14 @@
 .cities3d.row li{flex:0 0 212px;scroll-snap-align:start}
 .cities3d.row.castles3d li{flex-basis:288px}
 .cities3d.row strong{margin-top:8px;font-size:14px}
+/* The battles as tables, in two rows that scroll sideways together. */
+.wide.battles ul:not([hidden]){grid-template:repeat(2,auto)/none;grid-auto-flow:column;grid-auto-columns:214px;justify-content:start;gap:14px 12px;padding:16px 20px 18px;overflow-x:auto;scrollbar-width:thin;scroll-padding:20px;scroll-snap-type:x proximity}
+.wide.battles li{scroll-snap-align:start}
+.battles.cities3d img{aspect-ratio:2;box-sizing:border-box;padding:6px 8px 0;object-fit:contain;background:radial-gradient(75% 90% at 50% 40%,color-mix(in srgb,var(--shade) 7%,var(--surface)),color-mix(in srgb,var(--shade) 24%,var(--surface)))}
+.wide.battles .few:not([hidden]){grid-template-rows:auto}
+.battles.cities3d.wide li a{display:flex;flex-flow:row wrap;justify-content:start;align-items:baseline;gap:0 7px}
+.battles.cities3d strong{max-width:calc(100% - 50px);margin-right:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.battles.cities3d small{white-space:nowrap}
 .engines .engineDrawing{aspect-ratio:16/10;border-radius:8px;touch-action:auto}
 .engines .engineDrawing .part{cursor:inherit}
 @media(max-width:700px){.cities3d ol{display:flex;gap:12px;overflow-x:auto;scrollbar-width:thin;scroll-padding:20px;scroll-snap-type:x proximity}.cities3d li{flex:0 0 78%;scroll-snap-align:start}.cities3d.row li,.cities3d.row.castles3d li{flex-basis:62%}}
