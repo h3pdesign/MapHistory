@@ -15,6 +15,18 @@ const aarhusCredits={
 const xml = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const doc = body => '<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document>'+body+'</Document></kml>'
 
+// The sheets of the landscapes in America and France, by region.
+const loc='Library of Congress, Geography and Map Division. Georeferenced. '
+const usgs='US Geological Survey, public domain. Cropped and reprojected.'
+const landscapeCredits={
+  'francisco/1859':'US Coast Survey, Entrance to San Francisco Bay, 1859. '+loc+'https://www.loc.gov/item/2006635241/',
+  'newyork/1775':'John Montresor, Plan de New-York, Le Rouge, Paris 1777. '+loc+'https://www.loc.gov/item/gm71000988/',
+  'saintmichel/cassini':'Cassini, Carte générale de la France. Archives nationales / IGN. Reprojected.',
+  'paris/cassini':'Cassini, Carte générale de la France. Archives nationales / IGN. Reprojected.',
+  canyon:usgs,helens:usgs,francisco:usgs,newyork:usgs,
+  montblanc:'IGN, Licence Ouverte 2.0. Reprojected.',saintmichel:'IGN, Licence Ouverte 2.0. Reprojected.',paris:'IGN, Licence Ouverte 2.0. Reprojected.'
+}
+
 export function features(d, pins, measure) {
   const [w,s,e,n]=d.bounds
   const feature=(name,type,coordinates,properties={})=>({type:'Feature',properties:{name,...properties},geometry:{type,coordinates}})
@@ -57,9 +69,9 @@ export async function save(format,d,map,view) {
   const collection=features(d,view.pins,view.measure)
   if(format==='geojson') return download(JSON.stringify(collection),prefix+'.geojson','application/geo+json')
   if(format==='kml') return download(asKML(collection),prefix+'.kml','application/vnd.google-earth.kml+xml')
-  if(format==='dem') return download(geoTIFF(d.values,d.nx,d.ny,d.bounds,d.coastal?demCredit:''),prefix+'-dem.tif','image/tiff')
+  if(format==='dem') return download(geoTIFF(d.values,d.nx,d.ny,d.bounds,d.id||d.coastal?demCredit:''),prefix+'-dem.tif','image/tiff')
   const canvas=map.canvas
-  const credit=map.id==='town'?mapCredit:aarhusCredits[map.id]||({aarhus62:'US Army Map Service, Arhus 1962',bryrup58:'US Army Map Service, Viborg and Esbjerg 1958',rugen29:'Special Charte der Insel Ruegen, Friedrich von Hagenow, 1829',rugen90:'Grosse Karte der Insel Ruegen, Gustav Mueller, 1890s-1900s'})[map.id]||(map.id?'Frems Amtskort over Danmark, c. 1900. Public domain.':'')
+  const credit=map.id==='town'?mapCredit:aarhusCredits[map.id]||landscapeCredits[map.id]||landscapeCredits[map.id?.split('/')[0]]||({aarhus62:'US Army Map Service, Arhus 1962',bryrup58:'US Army Map Service, Viborg and Esbjerg 1958',rugen29:'Special Charte der Insel Ruegen, Friedrich von Hagenow, 1829',rugen90:'Grosse Karte der Insel Ruegen, Gustav Mueller, 1890s-1900s'})[map.id]||(map.id?'Frems Amtskort over Danmark, c. 1900. Public domain.':'')
   if(format==='raster'){
     const {width,height}=canvas
     const pixels=canvas.getContext('2d').getImageData(0,0,width,height).data

@@ -26,7 +26,7 @@ const tsukuba=ship(137.2,22.9,{...old,ram:0,clipper:2.4,deck:[[0,8.2],[.77,6]],s
 
 // Carriers. The flight deck, the hangar, the trunked funnels and the platforms beside them come from src/steelShip.js and src/steelTowers.js.
 const sides=(list,z,h,type)=>list.flatMap(f=>[[f,z,h,f<.5?70:110,type],[f,-z,h,f<.5?-70:-110,type]]),late={...linoleum,grey:[.16,.2,.17],hull:[.15,.19,.165],flight:[.17,.2,.13]}
-const flattop=({L,B,deck:h,wide,high,from,to,planes,guns,trunks,lifts,island,form,paint=linoleum},draw=()=>{})=>{
+export const flattop=({L,B,deck:h,wide,high,from,to,planes,guns,trunks,lifts,island,form,paint=linoleum},draw=()=>{})=>{
   const c=ship(L,B,{paint,deck:[[0,h]],sheer:[[0,2],[.04,1.4],[.12,.4],[.2,0],[1,0]],clipper:5,form,crest:island?'flower':undefined,flight:{wing:planes,from,to,high,wide,hangar:[from+.12,to-.05],trunks,lifts}},k=>{
     // The bridge under the fore edge of the flight deck and the mooring deck aft
     const x=from*L+9;if(!island){k.house(high-3.6,2.4,x,x+9,wide*.33,{nose:.35,flat:.7,how:'glass'});k.stage(high-3.7,x-1.4,x+9,wide*.45,{nose:.3,flat:.8})}
@@ -47,7 +47,7 @@ const kaiyo=flattop({L:166.6,B:21.9,deck:9.2,wide:23.5,high:16.4,from:.02,to:.98
 const shinyo=flattop({L:198.3,B:25.6,deck:9.8,wide:24.5,high:17,from:.045,to:.955,planes:['zero44','kate'],guns:sides([.22,.8],12.4,13.4,'j5a'),trunks:[[.43,5.6,12.6]],lifts:[.26,.76],paint:late,form:{...liner,bulge:.6}})
 
 // Seaplane tenders
-function bridgeOf(k,x,{l=12,w=5.4,n=4,foot,arm=2.6}){
+export function bridgeOf(k,x,{l=12,w=5.4,n=4,foot,arm=2.6}){
   for(let i=0;i<n;i++){const y=foot+i*2.35,a=x+i*.6,b=x+l-i*1.2,q=w-i*.35;k.house(y,2.35,a,b,q,{nose:.9,flat:.3,tail:.6,...i===n-1&&{how:'glass'}});if(i<n-1)k.stage(y+2.35,a-.7,b+.9,q+.9,{nose:.9,flat:.3,tail:.8})}
   const y=foot+n*2.35;k.stage(y,x+n*.6-.9,x+l-n*1.2+1.6,w-n*.35+.6,{nose:.9,flat:.3,tail:.7});k.director(x+n*.6+2.8,0,y,arm,2.4,1.3)
 }
