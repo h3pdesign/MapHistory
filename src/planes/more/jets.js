@@ -4,21 +4,21 @@ import {airman,ball,board,bomb,box,canopy,colour,lamps,lining,sheet,strut,tub,tu
 // Forms of German jet and rocket aircraft for the register, see src/planes/more/index.js.
 const TAU=2*Math.PI,lerp=(a,b,k)=>a+(b-a)*k
 const letter=(text,x,y,h,colour='#e8e6df')=>({text,x,y,h,colour,face:'600'}),rings=(xs,top,low)=>xs.map(x=>[[x,top],[x,low]])
-const greens=more=>({top:['#4f5a45','#66694c'],under:'#93a6ad',pattern:'splinter',limit:-.2,mottle:'#4f5a45',frame:'#4b5340',side:'#4f5a45',cowl:'#4f5a45',spinner:'#4f5a45',...more})
+export const greens=more=>({top:['#4f5a45','#66694c'],under:'#93a6ad',pattern:'splinter',limit:-.2,mottle:'#4f5a45',frame:'#4b5340',side:'#4f5a45',cowl:'#4f5a45',spinner:'#4f5a45',...more})
 /** A place on a wing: rows as in the form, z out, k along the depth. */
-const on=(rows,z,k)=>{let i=0;while(i<rows.length-2&&z>rows[i+1][0])i++;const [a,b]=[rows[i],rows[i+1]],q=(z-a[0])/(b[0]-a[0]);return [lerp(a[1],b[1],q)+k*lerp(a[2],b[2],q),z]}
+export const on=(rows,z,k)=>{let i=0;while(i<rows.length-2&&z>rows[i+1][0])i++;const [a,b]=[rows[i],rows[i+1]],q=(z-a[0])/(b[0]-a[0]);return [lerp(a[1],b[1],q)+k*lerp(a[2],b[2],q),z]}
 /** Lines of a wing: joints at zs, spars at the depths given, and flaps [from, to, depth of the hinge]. */
-const plan=(rows,zs,spars,flaps)=>({
+export const plan=(rows,zs,spars,flaps)=>({
   lines:[...zs.map(z=>[on(rows,z,.02),on(rows,z,.98)]),...spars.map(k=>[on(rows,zs[0],k),...rows.slice(1,-1).filter(r=>r[0]>zs[0]&&r[0]<zs.at(-1)).map(r=>on(rows,r[0],k)),on(rows,zs.at(-1),k)])],
   cuts:flaps.map(([a,b,k])=>[on(rows,a,1),on(rows,a,k),on(rows,b,k),on(rows,b,1)])})
-const both=(a,b)=>({lines:[...a.lines,...b.lines],cuts:[...a.cuts,...b.cuts]})
+export const both=(a,b)=>({lines:[...a.lines,...b.lines],cuts:[...a.cuts,...b.cuts]})
 /** Cockpit of one man: hole from a to b, half width w, sill, height of the bulkheads, floor, seat [x, y] and the glass over it. */
-function cockpit(kit,{a,b,w,sill,ends,floor,seat,glass}){
+export function cockpit(kit,{a,b,w,sill,ends,floor,seat,glass}){
   const zinc=colour(kit,'zinc');tub(kit,[a,b,w,sill,floor]);[a,b].forEach((x,i)=>box(kit,x,(ends[i]+floor)/2,0,[.02,ends[i]-floor,w*1.5],zinc))
   board(kit,{x:a+.07,y:sill-.03,w:w*.9,h:.28});airman(kit,{x:seat[0],y:seat[1]});box(kit,seat[0]+.3,seat[1]+.66,0,[.03,.4,.32],zinc,.12);canopy(kit,{frame:.013,...glass})
 }
 /** A jet engine in its cowling: x the front, l the length, r the radius. Cone of the starter in front, the moving cone in the nozzle behind. */
-function nacelle(kit,{x,y,z=0,l,r,square=2}){
+export function nacelle(kit,{x,y,z=0,l,r,square=2}){
   const at=k=>x+l*k,{black,dark}=kit.materials,metal=colour(kit,'metal'),crank=colour(kit,'crank')
   kit.skin(...kit.rings([[at(.015),r*.8,r*.8,y],[at(.05),r*.91,r*.91,y],[at(.2),r,r,y],[at(.5),r,r,y],[at(.75),r*.93,r*.93,y],[at(.89),r*.75,r*.75,y],[at(.98),r*.62,r*.62,y]],{z,square,around:44,close:false,fine:4}),true)
   turned(kit,[[at(.03),r*.83],[x,r*.77],[x,r*.7],[at(.07),r*.68],[at(.2),r*.66]],{y,z,material:metal,sides:36});turned(kit,[[at(.2),r*.66],[at(.2)+.01,.001]],{y,z,material:black})
@@ -27,7 +27,7 @@ function nacelle(kit,{x,y,z=0,l,r,square=2}){
   for(const k of [.24,.52,.74])kit.add(new T.TorusGeometry(r*(k>.7?.938:1.003),.006,6,44).rotateY(Math.PI/2).translate(...kit.at(at(k),y,z)),dark)
 }
 /** The nozzle of a rocket engine at x, radius r. */
-const nozzle=(kit,x,y,r,z=0)=>{turned(kit,[[x-.1,r*.8],[x,r],[x-.03,r*.88],[x-.16,r*.4],[x-.2,.001]],{y,z,material:colour(kit,'crank'),sides:28})}
+export const nozzle=(kit,x,y,r,z=0)=>{turned(kit,[[x-.1,r*.8],[x,r],[x-.03,r*.88],[x-.16,r*.4],[x-.2,.001]],{y,z,material:colour(kit,'crank'),sides:28})}
 /** The small airscrew in the nose that drives a generator or counts the way. */
 function windmill(kit,x,y,r){for(const s of [1,-1])sheet(kit,[[x-.012,y,s*.01],[x+.012,y+.02,s*.01],[x+.02,y+.025,s*r],[x-.005,y-.012,s*r]],.006,colour(kit,'metal'));turned(kit,[[x-.05,.001],[x-.035,.018],[x+.03,.026]],{y,material:colour(kit,'metal'),sides:16})}
 

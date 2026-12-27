@@ -14,6 +14,7 @@ import {airFacts,airshipModels,planeModels} from './airRegister.js'
 import {bands,gunBadge,gunBand} from './shipGuns.js'
 import {modelTools} from './modelTools.js'
 import {driveOf} from './motors.js'
+import {wonderGroups,wonderLinks,wonderName,wonderSources,wonderText,wonders} from './wonderWeapons.js'
 import {century,grouped,tileWall} from './tileWall.js'
 import './shipRegister.css'
 
@@ -57,7 +58,9 @@ export const known={periods,kinds,countries,builds}
 /** The mark of a model that was never finished or only planned, nothing for one that was built. */
 export const buildMark=b=>b&&make('span','buildMark mark'+b,t(...builds[b]))
 // The parts of the register: name and the kinds that belong to it.
-const parts={ships:[['Ships','Schiffe'],Object.keys(kinds).slice(0,Object.keys(kinds).indexOf('tank'))],planes:[['Aircraft','Flugzeuge'],['pioneer','record','airliner','fighter','bomber','scout','special','naval']],airships:[['Airships','Luftschiffe'],['airship']],arms:[['Tanks and guns','Panzer und Geschütze'],['tank','cannon']],ordnance:[['Torpedoes, bombs and shells','Torpedos, Bomben und Granaten'],['torpedo','mine','bomb','rocket','shell']],units:[['Soldiers','Soldaten'],['greek','roman','ancient','medieval','foot','horse']]}
+const parts={ships:[['Ships','Schiffe'],Object.keys(kinds).slice(0,Object.keys(kinds).indexOf('tank'))],planes:[['Aircraft','Flugzeuge'],['pioneer','record','airliner','fighter','bomber','scout','special','naval']],airships:[['Airships','Luftschiffe'],['airship']],arms:[['Tanks and guns','Panzer und Geschütze'],['tank','cannon']],ordnance:[['Torpedoes, bombs and shells','Torpedos, Bomben und Granaten'],['torpedo','mine','bomb','rocket','shell']],units:[['Soldiers','Soldaten'],['greek','roman','ancient','medieval','foot','horse']],wonder:[wonderName,[]]}
+// The Wunderwaffen are taken from all other parts.
+const inPart=(s,part)=>!part||(part==='wonder'?wonders.has(s.id):parts[part][1].includes(s.k))
 const partOf=s=>Object.keys(parts).find(id=>parts[id][1].includes(s.k))
 // Models measured on plans or photographs of the very ship: what the look rests on, and where the plans are.
 const small=['Ladders, hatches, vents, rails and other small fittings are those usual at the time, not proven for this ship. The paint is simplified.','Leitern, Luken, Lüfter, Relings und andere kleine Teile sind die damals üblichen, für dieses Schiff nicht belegt. Der Anstrich ist vereinfacht.']
@@ -104,7 +107,7 @@ export function createShips(leave){
   el.id='ships'
   el.innerHTML=`<header><button class="icon" data-back></button><h1></h1><div class="spacer"></div></header>
     <div class="shipTools"><input type="search"><select data-kind></select><select data-country></select><select data-theme></select><select data-build></select><select data-order></select><button type="button" data-story aria-pressed="false"></button><span role="status"></span><div class="shipPeriods shipParts" role="group"></div><div class="shipPeriods" role="group"></div><div class="shipPeriods shipNations" role="group"></div></div>
-    <div class="shipWall"><p class="shipLead"></p><div class="gunLegend"></div><div class="shipSpecials"></div><div class="shipTiles"></div><button class="shipMore"></button></div>
+    <div class="shipWall"><p class="shipLead"></p><div class="wonderLead" hidden></div><div class="gunLegend"></div><div class="shipSpecials"></div><div class="shipTiles"></div><button class="shipMore"></button></div>
     <article class="shipOne" tabindex="-1" hidden></article>`
   document.body.append(el)
   const q=s=>el.querySelector(s),header=q('header'),wall=q('.shipWall'),tiles=q('.shipTiles'),one=q('.shipOne'),search=q('[type=search]'),kind=q('[data-kind]'),country=q('[data-country]'),theme=q('[data-theme]'),build=q('[data-build]'),order=q('[data-order]'),story=q('[data-story]'),more=q('.shipMore'),partChips=q('.shipParts'),chips=q('.shipPeriods:not(.shipParts,.shipNations)'),nations=q('.shipNations')
@@ -141,6 +144,7 @@ export function createShips(leave){
       theme:()=>[theme,grouped(found,s=>[...s.a||''].filter(id=>!theme.value||id===theme.value),[...themes.keys()]).sort((a,b)=>b[1].length-a[1].length),id=>t(...themes.get(id))],
       period:()=>[null,grouped(found,s=>periods.filter(p=>within(s,p)).map(p=>p[0]),periods.map(p=>p[0]).filter(id=>!period||id===period)),id=>t(...periods.find(p=>p[0]===id)[3])]
     }[order.value==='country'&&country.value?'kind':order.value]?.()
+    if(part==='wonder'&&order.value==='kind')return rows.groups(wonderGroups.map(([name,ids])=>({title:t(...name),items:ids.map(id=>byId.get(id)).filter(s=>found.includes(s))})).filter(g=>g.items.length))
     if(groups?.[1].length>1){
       const [field,list,title]=groups
       return rows.groups(list.map(([id,items])=>({title:title(id),items:items.toSorted((a,b)=>fame(b)-fame(a)),open:id?()=>{
@@ -178,13 +182,15 @@ export function createShips(leave){
   }
   function filter(){
     const terms=normalize(search.value.trim()).split(/\s+/),time=periods.find(p=>p[0]===period)
-    const fitting=ships.filter(s=>(!part||parts[part][1].includes(s.k))&&(!kind.value||s.k===kind.value)&&(!theme.value||s.a?.includes(theme.value))&&(!build.value||(s.b||0)===+build.value)&&(story.getAttribute('aria-pressed')!=='true'||s.s)&&(!guns||s.badge&&s.badge.scale+s.badge.level===guns)&&(!time||within(s,time))&&terms.every(w=>s.words.includes(w)))
+    const fitting=ships.filter(s=>inPart(s,part)&&(!kind.value||s.k===kind.value)&&(!theme.value||s.a?.includes(theme.value))&&(!build.value||(s.b||0)===+build.value)&&(story.getAttribute('aria-pressed')!=='true'||s.s)&&(!guns||s.badge&&s.badge.scale+s.badge.level===guns)&&(!time||within(s,time))&&terms.every(w=>s.words.includes(w)))
     found=country.value?fitting.filter(s=>s.c===country.value):fitting
     nationChips(fitting)
     // The ships found stand at the top.
     q('.shipSpecials').hidden=!!(part&&part!=='ships'||order.value!=='kind'||terms[0]||kind.value||country.value||theme.value||build.value||guns||time||story.getAttribute('aria-pressed')==='true')
     arrange()
     if(!found.length)tiles.append(make('p','nothing',t('No model matches. Try fewer filters.','Kein Modell passt dazu. Versuchen Sie es mit weniger Filtern.')))
+    q('.wonderLead').hidden=part!=='wonder'
+    q('.shipLead').hidden=part==='wonder'
     q('[role=status]').textContent=t(`${number(found.length)} models`,`${number(found.length)} Modelle`)
     q('.gunLegend').hidden=!!(part&&part!=='ships'||kind.value&&!parts.ships[1].includes(kind.value))
     for(const b of q('.gunLegend').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.guns===guns))
@@ -314,6 +320,7 @@ export function createShips(leave){
         d.battles&&section(t('Battles in 3D','Schlachten in 3D'),make('div','shipLinks',...d.battles.map(id=>{const b=battles.find(b=>b.id===id);return inward(`${t(...b.name)}, ${yearText({y:b.year})}`,`#${id}-3d`,Box)}))),
         d.events&&section(t('Events','Ereignisse'),make('ul','shipRows shipEvents',...d.events.map(e=>make('li','',make('div','',make('span','year',yearText({y:+e.split(' ')[0]})),button('shipTitle',()=>openLink('#history?event='+encodeURIComponent(e)),t(e.slice(e.indexOf(' ')+1),d.german[e]))))))),
         !!d.links?.length&&section(t('More on it','Mehr dazu'),make('div','shipLinks',...d.links.map(([name,to])=>inward(t(...name),to,to.startsWith('#forster')?Compass:null)))),
+        wonders.has(s.id)&&make('div','shipLinks',inward(t('All German Wunderwaffen','Alle deutschen Wunderwaffen'),'#ships?part=wonder')),
         section(t('Themes','Themen'),make('div','shipLinks',...[...s.a].map(id=>inward(t(...themes.get(id)),'#history?area='+id,Globe)))),
         section(t('How sure is the look?','Wie sicher ist das Aussehen?'),make('p','',d.look?t(...d.look):s.k==='tank'?t('The model has the size of the sources where one is given, and the known plan of wheels, turret and gun. Small fittings are simplified, and the paint is one that was in use, not that of a certain vehicle.','Das Modell hat die Maße der Quellen, wo sie genannt sind, und die bekannte Anordnung von Rädern, Turm und Kanone. Kleine Teile sind vereinfacht. Der Anstrich war so in Gebrauch, gehört aber zu keinem bestimmten Fahrzeug.'):s.k==='cannon'?t('Calibre, barrel and wheels follow the sources where they give them. The carriage shows the usual form of its army, details are simplified.','Kaliber, Rohr und Räder folgen den Quellen, soweit sie Angaben machen. Die Lafette zeigt die übliche Form ihrer Armee, Einzelheiten sind vereinfacht.'):t('Painted figures in the usual dress and arms of the unit. Dress changed with year, rank and supply. Shades and small details are approximate, and not every one is backed by the sources below.','Bemalte Figuren in der üblichen Kleidung und Bewaffnung der Einheit. Die Kleidung änderte sich mit Jahr, Rang und Nachschub. Farbtöne und Kleinigkeiten sind angenähert und nicht alle durch die Quellen unten belegt.'))),
         make('details','',make('summary','',t('Sources','Quellen')),make('ul','',...d.sources.map(([n,u])=>make('li','',outward(Array.isArray(n)?t(n[0],n[1]||n[0]):n,u)))))),
@@ -417,7 +424,7 @@ export function createShips(leave){
     order.setAttribute('aria-label',t('Order','Sortierung'))
     more.textContent=t('Show more models','Weitere Modelle zeigen')
     options(order,null,Object.entries(orders).map(([id,n])=>[id,t(...n)]))
-    options(kind,t('All types','Alle Typen'),Object.entries(kinds).filter(([id])=>has('k').has(id)&&(!part||parts[part][1].includes(id))).map(([id,n])=>[id,t(...n)]))
+    options(kind,t('All types','Alle Typen'),Object.entries(kinds).filter(([id])=>ships.some(s=>s.k===id&&inPart(s,part))).map(([id,n])=>[id,t(...n)]))
     theme.setAttribute('aria-label',t('Theme','Thema'))
     options(theme,t('All themes','Alle Themen'),[...themes].filter(([id])=>ships.some(s=>s.a?.includes(id))).map(([id,n])=>[id,t(...n)]).sort((a,b)=>a[1].localeCompare(b[1],language)))
     build.setAttribute('aria-label',t('Built or not','Gebaut oder nicht'))
@@ -428,6 +435,8 @@ export function createShips(leave){
     chips.replaceChildren(...[['','','',['All periods','Alle Zeiten']],...periods].map(([id,,,n])=>{const b=button('',()=>{period=id;filter()},t(...n));b.dataset.period=id;return b}))
     q('.shipLead').replaceChildren(t('Every ship of the expeditions, sea battles and voyages in this atlas, the famous ocean liners and the Kriegsmarine, with aircraft from Lilienthal’s glider to the jet, the Zeppelins, tanks from 1914 to the Leopard 2, guns and engines of war from the Greek catapult on, torpedoes, bombs and shells and soldiers from ancient Egypt to the 1980s. Each is a model on a stand. Choose one to turn it and read its story.','Alle Schiffe der Expeditionen, Seeschlachten und Fahrten dieses Atlas, die berühmten Ozeanliner und die Kriegsmarine, dazu Flugzeuge von Lilienthals Gleiter bis zum Strahljäger, die Zeppeline, Panzer von 1914 bis zum Leopard 2, Geschütze seit den griechischen Katapulten, Torpedos, Bomben und Granaten und Soldaten vom alten Ägypten bis in die 1980er Jahre. Alle sind Modelle auf einem Sockel. Wählen Sie eines, um es zu drehen und seine Geschichte zu lesen.'),' ',button('',()=>tiles.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),t('Go to the models by type','Zu den Modellen nach Typ')),' ',button('',()=>openLink('#models'),t('All models of the atlas, also rockets, machines and cities','Alle Modelle des Atlas, auch Raketen, Maschinen und Städte')),' ',
       button('',()=>{search.value='Kriegsmarine';part=kind.value=country.value=theme.value=build.value=period=guns='';story.setAttribute('aria-pressed','false');filter()},t('Show the Kriegsmarine','Kriegsmarine zeigen')))
+    q('.wonderLead').replaceChildren(make('div','',...wonderText.map(([name,text])=>make('section','',make('h3','',t(...name)),make('p','',t(...text))))),make('div','shipLinks',...wonderLinks.map(([name,to])=>inward(t(...name),to))),
+      make('details','',make('summary','',t('Sources','Quellen')),make('ul','',...wonderSources.map(([name,to])=>make('li','',outward(t(...name),to))))))
     q('.gunLegend').replaceChildren(legend('sail',true),legend('steel',true))
     q('.shipSpecials').replaceChildren(...Object.keys(specials).map(id=>specials[id].feature?featureCard(id):specialCard(id)))
     filter()
@@ -438,7 +447,7 @@ export function createShips(leave){
   const inBattle=query=>query.has('name')&&ships.find(s=>!s.t&&bare(s.n[0])===bare(query.get('name'))&&details.ships[s.id].battles?.some(b=>b[0]===query.get('battle')))
   function choosePart(id){
     part=id
-    if(id&&kind.value&&!parts[id][1].includes(kind.value))kind.value=''
+    if(id&&kind.value&&!ships.some(s=>s.k===kind.value&&inPart(s,id)))kind.value=''
     render()
   }
   let loading

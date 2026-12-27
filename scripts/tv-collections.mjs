@@ -344,7 +344,7 @@ await packCivilisations({out,save,known})
 await packScience({out,save,copy,known})
 await packZeppelins({out,save,copy})
 await packAviation({save,copy,out,known})
-await packEngines({save,copy:async file=>{await mkdir(out+'/models',{recursive:true});await copy(file)},known})
+await packEngines({out,save,copy:async file=>{await mkdir(out+'/models',{recursive:true});await copy(file)},known})
 // The hills of the Danish islands, which the map draws as pictures.
 await mkdir(out+'/danishcolonies',{recursive:true})
 for(const name of ['stcroix','stthomas'])await copy(`danishcolonies/${name}.webp`)
@@ -499,7 +499,6 @@ await save('studies',[...studies,...registers].map(([r,m])=>({id:r.id,title:r.ti
 for(const id of ['header','history','expeditions','battles','maps','research','genealogy','art','music','weimar','inventions','register','moon','raids','worldwars','seabattles','navies','armies','liners','historians','civilisations','science','zeppelins','aviation','enlightenment'])await copy('start/'+id+'.webp','start-'+id+'.webp')
 await copy('start/firing/cover.webp','start-firing.webp')
 await copy('start/city-paris.webp','start-cities.webp')
-await copy('models/machine-watt-engine.webp','start-engines.webp')
 await copy('ships/resolution/feature.webp','start-details.webp')
 await copy('start/atelier-friedrich-wanderer-above-the-sea-of-fog-2.webp','start-atelier.webp')
 await save('symbols',{
