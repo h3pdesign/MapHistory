@@ -5,7 +5,7 @@
 .closeDetail:is(#_,*):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .closeDetail svg{width:19px;height:19px}
 /* The rows at the top of these pages leave it its place. */
-@media(min-width:801px){:is(.bfWays,.bioWays,.chemWays,.nmWays,.amWays):is(#_#_,*){padding-right:42px}}
+@media(min-width:801px){:is(.bfWays,.bioWays,.chemWays,.nmWays,.wwWays,.amWays):is(#_#_,*){padding-right:42px}}
 .chemTry .chemWays:is(#_#_,*){padding-right:42px}
 /* On a phone the X lies on the picture, where the first button of its row had its place. */
 @media(max-width:900px){#castles:not(.immersive) .castleSwitches{right:58px}}

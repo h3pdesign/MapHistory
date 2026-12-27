@@ -28,6 +28,7 @@ class Element{
     this.dataset={}
     this.attributes={}
     this.className=''
+    if(tag==='input')this.value=''
     this.key=++count
   }
   get hidden(){return !!this.veiled}
@@ -60,6 +61,8 @@ class Element{
   }
   click(){this.onclick?.()}
   append(...nodes){this.childNodes.push(...this.take(nodes));changed()}
+  // The icon set adds its lines with this.
+  appendChild(node){this.append(node);return node}
   prepend(...nodes){this.childNodes.unshift(...this.take(nodes));changed()}
   before(...nodes){
     const home=this.parent
@@ -104,6 +107,8 @@ class Element{
   }
   setAttribute(name,value){this.attributes[name]=String(value);changed()}
   getAttribute(name){return this.attributes[name]??null}
+  /** All with a class. */
+  querySelectorAll(wanted){return this.children.flatMap(child=>[...child.className.split(' ').includes(wanted.slice(1))?[child]:[],...child.querySelectorAll(wanted)])}
   // Only the forms in use: a class, or the name of an element, or one of these within another.
   querySelector(wanted){
     const cut=wanted.indexOf(' ')
