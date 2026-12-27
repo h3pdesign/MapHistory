@@ -1,0 +1,1052 @@
+# Ships by class: the nuclear submarines of all navies, 1954 to today. Format as in data/navies/central-classes.txt. A name may stand in English and German: K-560 Severodvinsk / K-560 Sewerodwinsk.
+# Not here, because they have pages of their own in data/ships.txt: Nautilus, Triton, George Washington, Conqueror, K-3, K-19, K-64, K-219, K-278, K-284, TK-208 and Kursk.
+
+@seaw https://www.navypedia.org/ships/usa/us_ss_seawolf.htm Navypedia, Seawolf
+@skat https://www.navypedia.org/ships/usa/us_ss_skate.htm Navypedia, Skate class
+@hali https://www.navypedia.org/ships/usa/us_ss_halibut.htm Navypedia, Halibut
+@skip https://www.navypedia.org/ships/usa/us_ss_skipjack.htm Navypedia, Skipjack class
+@tull https://www.navypedia.org/ships/usa/us_ss_tullibee.htm Navypedia, Tullibee
+@thre https://www.navypedia.org/ships/usa/us_ss_thresher.htm Navypedia, Thresher class
+@stur https://www.navypedia.org/ships/usa/us_ss_sturgeon.htm Navypedia, Sturgeon class
+@losa https://www.navypedia.org/ships/usa/us_ss_los_angeles.htm Navypedia, Los Angeles class
+@sea21 https://www.navypedia.org/ships/usa/us_ss_seawolf95.htm Navypedia, Seawolf class
+@cart https://www.navypedia.org/ships/usa/us_ss_jimmy_carter.htm Navypedia, Jimmy Carter
+@virg https://www.navypedia.org/ships/usa/us_ss_virginia.htm Navypedia, Virginia class
+@gwa https://www.navypedia.org/ships/usa/us_ss_george_washington.htm Navypedia, George Washington class
+@etha https://www.navypedia.org/ships/usa/us_ss_ethan_allen.htm Navypedia, Ethan Allen class
+@lafa https://www.navypedia.org/ships/usa/us_ss_lafayette.htm Navypedia, Lafayette class
+@ohio https://www.navypedia.org/ships/usa/us_ss_ohio.htm Navypedia, Ohio class
+@virgs https://seaforces.org/usnships/ssn/Virginia-class.htm Seaforces, Virginia class
+@nrone https://www.navsea.navy.mil/Portals/103/Documents/TeamShips/SEA21/InactiveShips/Historic/2015/NR1-DOE-Final(2)11-3-15.pdf US Navy, NR-1
+@nov https://www.navypedia.org/ships/russia/ru_ss_k3.htm Navypedia, project 627
+@k27 https://www.navypedia.org/ships/russia/ru_ss_k27.htm Navypedia, project 645
+@hot https://www.navypedia.org/ships/russia/ru_ss_k19.htm Navypedia, project 658
+@ech1 https://www.navypedia.org/ships/russia/ru_ss_k45.htm Navypedia, project 659
+@papa https://www.navypedia.org/ships/russia/ru_ss_k162.htm Navypedia, project 661
+@yan https://www.navypedia.org/ships/russia/ru_ss_k137.htm Navypedia, project 667A
+@dl3 https://www.navypedia.org/ships/russia/ru_ss_k424.htm Navypedia, project 667BDR
+@dl4 https://www.navypedia.org/ships/russia/ru_ss_k51.htm Navypedia, project 667BDRM
+@ch1 https://www.navypedia.org/ships/russia/ru_ss_k43.htm Navypedia, project 670
+@ch2 https://www.navypedia.org/ships/russia/ru_ss_k452.htm Navypedia, project 670M
+@vc1 https://www.navypedia.org/ships/russia/ru_ss_k38.htm Navypedia, project 671
+@vc2 https://www.navypedia.org/ships/russia/ru_ss_k387.htm Navypedia, project 671RT
+@vc3 https://www.navypedia.org/ships/russia/ru_ss_k524.htm Navypedia, project 671RTM
+@alfa https://www.navypedia.org/ships/russia/ru_ss_k64.htm Navypedia, project 705
+@si1 https://www.navypedia.org/ships/russia/ru_ss_k239.htm Navypedia, project 945
+@si2 https://www.navypedia.org/ships/russia/ru_ss_k534.htm Navypedia, project 945A
+@aku https://www.navypedia.org/ships/russia/ru_ss_k284.htm Navypedia, project 971
+@typ https://www.navypedia.org/ships/russia/ru_ss_tk208.htm Navypedia, project 941
+@osc https://www.navypedia.org/ships/russia/ru_ss_k148.htm Navypedia, project 949A
+@675 http://russianships.info/eng/submarines/project_675.htm Russianships.info, project 675
+@dl1 http://russianships.info/eng/submarines/project_667b.htm Russianships.info, project 667B
+@dl2 http://russianships.info/eng/submarines/project_667bd.htm Russianships.info, project 667BD
+@rtm http://russianships.info/eng/submarines/project_671rtm.htm Russianships.info, project 671RTM
+@a971 http://russianships.info/eng/submarines/project_971.htm Russianships.info, project 971
+@t941 http://russianships.info/eng/submarines/project_941.htm Russianships.info, project 941
+@o949 http://russianships.info/eng/submarines/project_949.htm Russianships.info, project 949
+@o949a http://russianships.info/eng/submarines/project_949a.htm Russianships.info, project 949A
+@y885 http://russianships.info/eng/submarines/project_885.htm Russianships.info, project 885
+@b955 http://russianships.info/eng/submarines/project_955.htm Russianships.info, project 955
+@belg http://russianships.info/eng/submarines/project_09852.htm Russianships.info, project 09852
+@s1851 http://russianships.info/eng/submarines/project_1851.htm Russianships.info, project 1851
+@s1910 http://russianships.info/eng/submarines/project_1910.htm Russianships.info, project 1910
+@s10831 http://russianships.info/eng/submarines/project_10831.htm Russianships.info, project 10831
+@ech2 https://www.navypedia.org/ships/russia/ru_ss_k166.htm Navypedia, project 675
+@papf https://nuke.fas.org/guide/russia/theater/661.htm Federation of American Scientists, project 661
+@khab https://www.armyrecognition.com/news/navy-news/2026/khabarovsk-nuclear-submarine-poseidon-sea-trials Army Recognition, Khabarovsk
+@losh https://www.twz.com/28804/heres-everything-we-know-about-the-deadly-russian-submarine-fire The War Zone, The Russian submarine fire
+@drea https://www.navypedia.org/ships/uk/brit_ss_dreadnought.htm Navypedia, Dreadnought
+@vali https://www.navypedia.org/ships/uk/brit_ss_valiant.htm Navypedia, Valiant class
+@swif https://www.navypedia.org/ships/uk/brit_ss_swiftsure.htm Navypedia, Swiftsure class
+@traf https://www.navypedia.org/ships/uk/brit_ss_trafalgar.htm Navypedia, Trafalgar class
+@astu https://www.navypedia.org/ships/uk/brit_ss_astute.htm Navypedia, Astute class
+@reso https://www.navypedia.org/ships/uk/brit_ss_resolution.htm Navypedia, Resolution class
+@vang https://www.navypedia.org/ships/uk/brit_ss_vanguard.htm Navypedia, Vanguard class
+@astn https://www.naval-technology.com/projects/astute/ Naval Technology, Astute class
+@redo https://www.navypedia.org/ships/france/fr_ss_redoutable71.htm Navypedia, Le Redoutable class
+@infl https://www.navypedia.org/ships/france/fr_ss_inflexible.htm Navypedia, L’Inflexible
+@trio https://www.navypedia.org/ships/france/fr_ss_triomphant.htm Navypedia, Le Triomphant class
+@rubi https://www.navypedia.org/ships/france/fr_ss_rubis.htm Navypedia, Rubis class
+@amet https://www.navypedia.org/ships/france/fr_ss_amethyste.htm Navypedia, Améthyste class
+@suff https://www.navypedia.org/ships/france/fr_ss_suffren.htm Navypedia, Suffren class
+@rubg https://www.globalmilitary.net/ships/rubis/ GlobalMilitary, Rubis class
+@sufa https://www.armyrecognition.com/military-products/navy/submarines/attack-submarines/barracuda-class-suffren-class Army Recognition, Suffren class
+@c401 https://www.navypedia.org/ships/china/ch_ss_cz401.htm Navypedia, type 091
+@c406 https://www.navypedia.org/ships/china/ch_ss_cz406.htm Navypedia, type 092
+@c407 https://www.navypedia.org/ships/china/ch_ss_cz407.htm Navypedia, type 093
+@c409 https://www.navypedia.org/ships/china/ch_ss_cz409.htm Navypedia, type 094
+@chak2 https://www.navypedia.org/ships/india/in_ss_chakra2.htm Navypedia, Chakra
+@cfleet https://envantermedya.com/en/en-chinese-navy-submarines-fleet-guide/ Envanter Medya, Chinese submarines
+@chak https://nationalinterest.org/blog/buzz/india-leases-nuclear-submarines-russia-and-returns-them-early-208526 The National Interest, India leases nuclear submarines
+@ari https://news.usni.org/2018/11/12/first-nuclear-deterrence-patrol-marks-major-step-indian-submarine-force USNI News, First Indian deterrence patrol
+@arid https://thebulletin.org/premium/2026-09/indian-nuclear-weapons-2026/ Bulletin of the Atomic Scientists, Indian nuclear weapons 2026
+
+% eb | Groton, Electric Boat | Groton, Electric Boat
+% nn | Newport News Shipbuilding | Newport News Shipbuilding
+% mare | Mare Island, naval yard | Mare Island, Marinewerft
+% ports | Portsmouth, naval yard at Kittery | Portsmouth, Marinewerft in Kittery
+% ing | Pascagoula, Ingalls | Pascagoula, Ingalls
+% nysb | Camden, New York Shipbuilding | Camden, New York Shipbuilding
+% quin | Quincy, Fore River | Quincy, Fore River
+% sev | Severodvinsk | Sewerodwinsk
+% kom | Komsomolsk-on-Amur | Komsomolsk am Amur
+% gor | Gorky (Nizhny Novgorod), Krasnoye Sormovo | Gorki (Nischni Nowgorod), Krasnoje Sormowo
+% len | Leningrad, Admiralty | Leningrad, Admiralitätswerft
+% lena | Leningrad (St Petersburg), Admiralty | Leningrad (Sankt Petersburg), Admiralitätswerft
+% bar | Barrow-in-Furness | Barrow-in-Furness
+% birk | Birkenhead, Cammell Laird | Birkenhead, Cammell Laird
+% cher | Cherbourg, naval yard | Cherbourg, Marinewerft
+% huld | Huludao, Bohai | Huludao, Bohai
+% viza | Visakhapatnam | Visakhapatnam
+
++ serve | In service (December 2026) | Im Dienst (Dezember 2026)
++ out | Retired, date not certain | Ausgemustert, Datum nicht sicher
++ lost | Lost with all hands | Mit der ganzen Besatzung verloren
++ burnt | Sank after a fire | Nach einem Brand gesunken
++ tow | Sank under tow | Im Schlepp gesunken
++ kara | Sunk by the navy in the Kara Sea | Von der Marine in der Karasee versenkt
++ hulk | Became a training hulk | Wurde Schulhulk
++ school | Became a moored training ship | Wurde fest vertäutes Schulschiff
++ carrier | Later rebuilt to carry small deep-sea boats, in service | Später zum Träger kleiner Tiefseeboote umgebaut, im Dienst
++ laid | Laid up | Aufgelegt
++ refit | In refit | Im Umbau
++ trials | On trials (2026) | In Erprobung (2026)
++ gave | Returned | Zurückgegeben
++ devon | Museum ship at Devonport | Museumsschiff in Devonport
++ cite | Museum in the Cité de la Mer, Cherbourg | Museum in der Cité de la Mer, Cherbourg
+
+! usa usa50
+
+= submarine | seawolf575 | Attack submarine Seawolf | Jagd-U-Boot Seawolf | 102.9 x 8.4 | 105 | seaw
+rig One nuclear reactor cooled by liquid sodium, from 1960 by water | Ein mit flüssigem Natrium gekühlter Kernreaktor, ab 1960 mit Wasser
+arms 6x21in tt
+? The second nuclear submarine of the United States tried a reactor cooled by liquid sodium. It gave hotter steam, but leaked, and the navy chose water for all later boats. Seawolf got a water reactor too and later served for secret work on the sea floor. | Das zweite Atom-U-Boot der Vereinigten Staaten erprobte einen Reaktor mit flüssigem Natrium. Er lieferte heißeren Dampf, wurde aber undicht, und die Marine wählte für alle späteren Boote Wasser. Auch die Seawolf erhielt einen Wasserreaktor und diente später für geheime Arbeiten am Meeresgrund.
+Seawolf (SSN-575) | eb | 1955-07-21 | 1957-03-30 | struck 1987-07
+
+= submarine | skate578 | Skate-class attack submarine | Jagd-U-Boot der Skate-Klasse | 81.6 x 7.6 | 84 | skat
+rig One nuclear reactor, steam turbines on two shafts | Ein Kernreaktor, Dampfturbinen auf zwei Wellen
+arms 8x21in tt
+? The first nuclear submarines built in a series, smaller than the Nautilus. They opened the Arctic: the Skate came up through the ice at the North Pole in March 1959, the Sargo went there in winter, the Seadragon passed the Northwest Passage under water. | Die ersten in Serie gebauten Atom-U-Boote, kleiner als die Nautilus. Sie erschlossen die Arktis: Die Skate durchbrach im März 1959 das Eis am Nordpol, die Sargo fuhr im Winter dorthin, die Seadragon durchquerte getaucht die Nordwestpassage.
+Skate (SSN-578) | eb | 1957-05-16 | 1957-12-23 | struck 1986-10
+Swordfish (SSN-579) | ports | 1957-08-27 | 1958-09-15 | struck 1990-01
+Sargo (SSN-583) | mare | 1957-10-10 | 1958-10-01 | struck 1988-04
+Seadragon (SSN-584) | ports | 1958-08-16 | 1959-12-05 | struck 1986-04
+
+= submarine | halibut587 | Missile submarine Halibut | Raketen-U-Boot Halibut | 106.7 x 9.0 | 111 | hali
+rig One nuclear reactor, steam turbines on two shafts. Five Regulus serve in a hangar in the bow | Ein Kernreaktor, Dampfturbinen auf zwei Wellen. Fünf Marschflugkörper Regulus in einem Hangar im Bug
+arms 6x21in tt
+? The only nuclear submarine for the Regulus, a missile like a small jet that had to be rolled out and started on the surface. When Polaris took over, the large hangar made her the boat for secret work: she found a sunken Soviet submarine in the Pacific and tapped a Soviet cable in the Sea of Okhotsk. | Das einzige Atom-U-Boot für die Regulus, eine Rakete wie ein kleines Düsenflugzeug, die an der Oberfläche herausgerollt und gestartet werden musste. Als Polaris sie ablöste, machte der große Hangar die Halibut zum Boot für geheime Aufträge: Sie fand ein gesunkenes sowjetisches U-Boot im Pazifik und zapfte im Ochotskischen Meer ein sowjetisches Kabel an.
+Halibut (SSGN-587) | mare | 1959-01-09 | 1960-01-04 | struck 1986-04
+
+= submarine | skipjack585 | Skipjack-class attack submarine | Jagd-U-Boot der Skipjack-Klasse | 76.8 x 9.7 | 85 | skip
+rig One S5W nuclear reactor, steam turbines on one shaft | Ein Kernreaktor S5W, Dampfturbinen auf einer Welle
+arms 6x21in tt
+? The hull is shaped like a drop, with one propeller and the diving planes on the sail. This made the class the fastest American boats for years, and all later ones follow it. The Scorpion was lost in May 1968 southwest of the Azores with 99 men; why is still disputed. | Der Rumpf hat die Form eines Tropfens, mit einer Schraube und den Tiefenrudern am Turm. Damit waren die Boote jahrelang die schnellsten der Amerikaner, und alle späteren folgen ihnen. Die Scorpion ging im Mai 1968 südwestlich der Azoren mit 99 Mann verloren; die Ursache ist bis heute umstritten.
+Skipjack (SSN-585) | eb | 1958-05-26 | 1959-04-15 | struck 1990-04
+Scamp (SSN-588) | mare | 1960-10-08 | 1961-06-05 | struck 1988-04
+Scorpion (SSN-589) | eb | 1959-12-19 | 1960-07-29 | lost 1968-05
+Sculpin (SSN-590) | ing | 1960-03-31 | 1961-06-01 | struck 1990-03
+Shark (SSN-591) | nn | 1960-03-16 | 1961-02-09 | struck 1990-09
+Snook (SSN-592) | ing | 1960-10-31 | 1961-10-24 | struck 1986-11
+
+= submarine | tullibee597 | Attack submarine Tullibee | Jagd-U-Boot Tullibee | 83.2 x 7.1 | 56 | tull
+rig One small nuclear reactor, turbine and electric drive on one shaft | Ein kleiner Kernreaktor, Turbine und elektrischer Antrieb auf einer Welle
+arms 4x21in tt
+? Small, slow and very quiet, built to lie in wait for other submarines. The whole bow became a sonar, and the torpedo tubes moved to the sides behind it. That arrangement stayed with all later American boats. | Klein, langsam und sehr leise, gebaut, um anderen U-Booten aufzulauern. Der ganze Bug wurde zum Sonar, die Torpedorohre rückten dahinter an die Seiten. Diese Anordnung behielten alle späteren amerikanischen Boote.
+Tullibee (SSN-597) | eb | 1960-04-27 | 1960-11-09 | struck 1988-06
+
+= submarine | thresher593 | Thresher-class attack submarine | Jagd-U-Boot der Thresher-Klasse | 84.9 x 9.7 | 94 | thre
+rig One S5W nuclear reactor, steam turbines on one shaft. SUBROC missiles from the torpedo tubes | Ein Kernreaktor S5W, Dampfturbinen auf einer Welle. Raketen SUBROC aus den Torpedorohren
+arms 4x21in tt
+? A new start for quiet and depth: machinery on sprung rafts, stronger steel, a small sail. The Thresher was lost on a test dive on 10 April 1963 with all 129 on board. The navy then made the rules called SUBSAFE for every pipe and valve that holds back the sea. The class was afterwards called after the Permit. The Jack was longer for a trial drive, and so were the Flasher, Greenling and Gato. | Ein Neuanfang für Ruhe und Tiefe: Maschinen auf gefederten Flößen, festerer Stahl, ein kleiner Turm. Die Thresher ging am 10. April 1963 bei einer Tauchprobe mit allen 129 Menschen an Bord verloren. Danach schuf die Marine unter dem Namen SUBSAFE Regeln für jedes Rohr und Ventil, das dem Meer standhält. Die Klasse hieß fortan nach der Permit. Die Jack war für einen Versuchsantrieb länger, ebenso die Flasher, Greenling und Gato.
+Thresher (SSN-593) | ports | 1960-07-09 | 1961-08-03 | lost 1963-04-10
+Permit (SSN-594) | mare | 1961-07-01 | 1962-05-29 | struck 1991-06
+Plunger (SSN-595) | mare | 1961-12-09 | 1962-11-21 | struck 1990-02
+Barb (SSN-596) | ing | 1962-02-12 | 1963-08-24 | struck 1989-12
+Pollack (SSN-603) | nysb | 1962-03-17 | 1964-05-26 | struck 1989-03
+Haddo (SSN-604) | nysb | 1962-08-18 | 1964-12-16 | struck 1991-06
+Jack (SSN-605) | ports | 1963-04-24 | 1967-03-31 | struck 1990-07
+Tinosa (SSN-606) | ports | 1961-12-09 | 1964-10-17 | struck 1992-01
+Dace (SSN-607) | ing | 1962-08-18 | 1964-04-04 | struck 1988-12
+Guardfish (SSN-612) | nysb | 1965-05-15 | 1966-12-20 | struck 1992-02
+Flasher (SSN-613) | eb | 1963-06-22 | 1966-07-22 | struck 1992-05
+Greenling (SSN-614) | eb | 1964-04-04 | 1967-11-03 | struck 1994-04
+Gato (SSN-615) | eb | 1964-05-14 | 1968-01-25 | struck 1995-10
+Haddock (SSN-621) | ing | 1966-05-21 | 1967-12-22 | struck 1993-04
+
+= submarine | sturgeon637 | Sturgeon-class attack submarine | Jagd-U-Boot der Sturgeon-Klasse | 89.1 x 9.7 | 99 | stur
+rig One S5W nuclear reactor, steam turbines on one shaft | Ein Kernreaktor S5W, Dampfturbinen auf einer Welle
+arms 4x21in tt
+? The main attack submarine of the Cold War, 37 boats, that followed Soviet submarines close behind. The planes on the tall sail turn upright so that the boat can break through ice. From the Archerfish on they were three metres longer. The Parche received a long additional section for secret work on the sea floor in the Pacific and is the last of the class to have retired. | Das wichtigste Jagd-U-Boot des Kalten Kriegs, 37 Boote, die sowjetischen U-Booten dicht folgten. Die Ruder am hohen Turm lassen sich senkrecht stellen, damit das Boot durch Eis brechen kann. Ab der Archerfish waren sie drei Meter länger. Die Parche erhielt für geheime Arbeiten am Meeresgrund ein langes zusätzliches Stück und schied als letzte der Klasse aus.
+Sturgeon (SSN-637) | eb | 1966-02-26 | 1967-03-03 | struck 1994-08
+Whale (SSN-638) | quin | 1966-10-14 | 1968-10-12 | struck 1996-06
+Tautog (SSN-639) | ing | 1967 | 1968-08-17 | struck 1997-03
+Grayling (SSN-646) | ports | 1967-06-22 | 1969-10-11 | struck 1997-07
+Pogy (SSN-647) | ing | 1967-06-03 | 1971-05-15 | struck 1999-06
+Aspro (SSN-648) | ing | 1967-11-29 | 1969-02-20 | struck 1995-03
+Sunfish (SSN-649) | quin | 1966-10-14 | 1969-03-15 | struck 1997-03
+Pargo (SSN-650) | eb | 1966-09-17 | 1968-01-05 | struck 1995-04
+Queenfish (SSN-651) | nn | 1966-02-25 | 1966-12-06 | struck 1992-04
+Puffer (SSN-652) | ing | 1968-03-30 | 1969-08-09 | struck 1996-07
+Ray (SSN-653) | nn | 1966-06-21 | 1967-04-12 | struck 1993-03
+Sand Lance (SSN-660) | ports | 1969-11-11 | 1971-09-25 | struck 1998-08
+Lapon (SSN-661) | nn | 1966-12-16 | 1967-12-14 | struck 1992-08
+Gurnard (SSN-662) | mare | 1967-05-20 | 1968-12-06 | struck 1995-04
+Hammerhead (SSN-663) | nn | 1967-04-14 | 1968-06-28 | struck 1995-04
+Sea Devil (SSN-664) | nn | 1967-10-05 | 1969 | struck 1991-10
+Guitarro (SSN-665) | mare | 1968-07-27 | 1972-09-09 | struck 1992-05
+Hawkbill (SSN-666) | mare | 1969-04-12 | 1971-02-04 | struck 2000-03
+Bergall (SSN-667) | eb | 1968-02-17 | 1969-06-13 | struck 1997-06
+Spadefish (SSN-668) | nn | 1968-05-15 | 1969-08-14 | struck 1997-04
+Seahorse (SSN-669) | eb | 1968-06-15 | 1969-09-19 | struck 1995-08
+Finback (SSN-670) | nn | 1968-12-07 | 1970-02-04 | struck 1997-03
+Pintado (SSN-672) | mare | 1969-08-16 | 1971-09-11 | struck 1998-02
+Flying Fish (SSN-673) | eb | 1969-05-17 | 1970-04-29 | struck 1996-05
+Trepang (SSN-674) | eb | 1969-09-27 | 1970-08-14 | struck 1999-06
+Bluefish (SSN-675) | eb | 1970-01-10 | 1971-01-08 | struck 1996-06
+Billfish (SSN-676) | eb | 1970-05-01 | 1971-03-12 | struck 1999-07
+Drum (SSN-677) | mare | 1970-05-23 | 1972-04-15 | struck 1995-10
+Archerfish (SSN-678) | eb | 1971-01-16 | 1971-12-17 | struck 1998-03
+Silversides (SSN-679) | eb | 1971-06-04 | 1972-05-05 | struck 1994-07
+William H. Bates (SSN-680) | ing | 1971-12-11 | 1973-05-05 | struck 2000-02
+Batfish (SSN-681) | eb | 1971-10-09 | 1972 | struck 1999-03
+Tunny (SSN-682) | ing | 1972-06-10 | 1974-01-26 | struck 1998-03
+Parche (SSN-683) | ing | 1973-01-13 | 1974-08-17 | struck 2005-07
+Cavalla (SSN-684) | eb | 1972-02-19 | 1973-02-09 | struck 1998-03
+L. Mendel Rivers (SSN-686) | nn | 1973-06-02 | 1975-02-01 | struck 2001-05
+Richard B. Russell (SSN-687) | nn | 1974-01-12 | 1975-08-16 | struck 1994-06
+
+= submarine | narwhal671 | Attack submarine Narwhal | Jagd-U-Boot Narwhal | 96.0 x 11.5 | 120 | stur
+rig One S5G nuclear reactor whose water circulates by its own heat, steam turbines on one shaft | Ein Kernreaktor S5G, dessen Wasser durch die eigene Wärme umläuft, Dampfturbinen auf einer Welle
+arms 4x21in tt
+? In her reactor hot water rises and cold water sinks, so that the noisy pumps could rest at low speed. She was a single trial boat, but among the quietest of her time, and the idea returned in the Ohio class. | In ihrem Reaktor steigt heißes Wasser auf und kaltes sinkt ab, sodass die lauten Pumpen bei langsamer Fahrt ruhen konnten. Sie blieb ein einzelnes Versuchsboot, zählte aber zu den leisesten ihrer Zeit, und der Gedanke kehrte in der Ohio-Klasse wieder.
+Narwhal (SSN-671) | eb | 1967-09-09 | 1969-07-12 | struck 1999-07
+
+= submarine | lipscomb685 | Attack submarine Glenard P. Lipscomb | Jagd-U-Boot Glenard P. Lipscomb | 111.2 x 9.7 | 121 | stur
+rig One S5W nuclear reactor, turbine and electric drive on one shaft | Ein Kernreaktor S5W, Turbine und elektrischer Antrieb auf einer Welle
+arms 4x21in tt
+? A second trial of electric drive, which needs no noisy gears between turbine and shaft. She was quiet, but heavier, slower and prone to faults, and the navy built the fast Los Angeles class instead. | Ein zweiter Versuch mit elektrischem Antrieb, der ohne laute Getriebe zwischen Turbine und Welle auskommt. Sie war leise, aber schwerer, langsamer und anfällig, und die Marine baute stattdessen die schnelle Los-Angeles-Klasse.
+Glenard P. Lipscomb (SSN-685) | eb | 1973 | 1974-12-21 | struck 1990-07
+
+= submarine | losangeles688 | Los Angeles-class attack submarine | Jagd-U-Boot der Los-Angeles-Klasse | 109.7 x 10.1 | 141 | losa
+rig One S6G nuclear reactor, steam turbines on one shaft. Tomahawk and Harpoon missiles from the torpedo tubes | Ein Kernreaktor S6G, Dampfturbinen auf einer Welle. Tomahawk und Harpoon aus den Torpedorohren
+arms 4x21in tt
+? Sixty-two boats, more than of any other class of nuclear submarine. They were built for speed, to run ahead of the carriers. About 42 had been retired by the end of 2025; where no end is given here, the boat still served at the end of 2026 or the date of her end is not certain. | Zweiundsechzig Boote, mehr als von jeder anderen Klasse von Atom-U-Booten. Sie wurden auf Geschwindigkeit gebaut, um den Flugzeugträgern vorauszulaufen. Bis Ende 2025 waren etwa 42 ausgemustert; wo hier kein Ende steht, diente das Boot Ende 2026 noch, oder das Datum seines Endes ist nicht sicher.
+Los Angeles (SSN-688) | nn | 1974-04-06 | 1976-11-13 | struck 2011-02
+Baton Rouge (SSN-689) | nn | 1975-04-26 | 1977-06-25 | struck 1995-01
+Philadelphia (SSN-690) | eb | 1974-10-19 | 1977-06-25 | struck 2010-06
+Memphis (SSN-691) | nn | 1976-04-03 | 1977-12-17 | struck 2012-01
+Omaha (SSN-692) | eb | 1976-02-21 | 1978-03-11 | struck 1995-10
+Cincinnati (SSN-693) | nn | 1977-02-19 | 1978-06-10 | struck 1995-07
+Groton (SSN-694) | eb | 1976-10-09 | 1978-07-08 | struck 1997-11
+Birmingham (SSN-695) | nn | 1977-10-29 | 1978-12-16 | struck 1997-12
+New York City (SSN-696) | eb | 1977-06-18 | 1979-03-03 | struck 1997-04
+Indianapolis (SSN-697) | eb | 1977-07-30 | 1980-01-05 | struck 1998-12
+Bremerton (SSN-698) | eb | 1978-07-22 | 1981-03-28 | paid 2020
+Jacksonville (SSN-699) | eb | 1978-11-18 | 1981-05-16 | paid 2020
+Dallas (SSN-700) | eb | 1979-04-28 | 1981-07-18 | struck 2018-04
+La Jolla (SSN-701) | eb | 1979-08-11 | 1981 | school 2019-11
+Phoenix (SSN-702) | eb | 1979-12-08 | 1981-12-19 | struck 1998-07
+Boston (SSN-703) | eb | 1980-04-19 | 1982-01-30 | struck 1999-11
+Baltimore (SSN-704) | eb | 1980-12-13 | 1982-07-24 | struck 1998-07
+City of Corpus Christi (SSN-705) | eb | 1981-04-25 | 1983-01-08 | struck 2017-08
+Albuquerque (SSN-706) | eb | 1982-03-13 | 1983-05-21 | struck 2017-02
+Portsmouth (SSN-707) | eb | 1982-09-18 | 1983-10-01 | struck 2005-08
+Minneapolis-Saint Paul (SSN-708) | eb | 1983-03-19 | 1984-03-10 | struck 2008-08
+Hyman G. Rickover (SSN-709) | eb | 1983-08-27 | 1984-07-21 | struck 2007-12
+Augusta (SSN-710) | eb | 1984-01-21 | 1985-01-19 | struck 2009-02
+San Francisco (SSN-711) | nn | 1979-10-27 | 1981-04-24 | school 2017-11
+Atlanta (SSN-712) | nn | 1980-08-16 | 1982-03-06 | struck 1999-12
+Houston (SSN-713) | nn | 1981-03-21 | 1982-09-25 | struck 2017-08
+Norfolk (SSN-714) | nn | 1981-10-31 | 1983-05-21 | struck 2015-11
+Buffalo (SSN-715) | nn | 1982-05-08 | 1983-11-05 | struck 2019-01
+Salt Lake City (SSN-716) | nn | 1982-10-16 | 1984-05-12 | struck 2006-01
+Olympia (SSN-717) | nn | 1983-04-30 | 1984-11-17 | out
+Honolulu (SSN-718) | nn | 1983-09-24 | 1985-07-06 | struck 2007-11
+
+= submarine | losangeles719 | Los Angeles-class attack submarine with missile tubes | Jagd-U-Boot der Los-Angeles-Klasse mit Raketenschächten | 109.7 x 10.1 | 141 | losa
+rig One S6G nuclear reactor, steam turbines on one shaft. Twelve upright tubes for Tomahawk missiles in the bow | Ein Kernreaktor S6G, Dampfturbinen auf einer Welle. Zwölf senkrechte Schächte für Tomahawk im Bug
+arms 4x21in tt
+? From the Providence on, twelve upright tubes in the bow carry serve so that all torpedo tubes stay free. On 19 January 1991 the Louisville fired the first serve that a submarine used in war. | Ab der Providence nehmen zwölf senkrechte Schächte im Bug die Marschflugkörper auf, sodass alle Torpedorohre frei bleiben. Am 19. Januar 1991 schoss die Louisville den ersten Marschflugkörper ab, den ein U-Boot im Krieg einsetzte.
+Providence (SSN-719) | eb | 1984-08-04 | 1985-07-27 |
+Pittsburgh (SSN-720) | eb | 1984-12-08 | 1985-11-23 | struck 2020-04
+Chicago (SSN-721) | nn | 1984-10-13 | 1986-09-27 |
+Key West (SSN-722) | nn | 1985-07-20 | 1987-09-12 |
+Oklahoma City (SSN-723) | nn | 1985-11-02 | 1988-07-09 |
+Louisville (SSN-724) | eb | 1985-12-14 | 1986-11-08 | out
+Helena (SSN-725) | eb | 1986-06-28 | 1987-07-11 | paid 2025
+Newport News (SSN-750) | nn | 1986-03-15 | 1989-06-03 |
+
+= submarine | losangeles751 | Improved Los Angeles-class attack submarine | Verbessertes Jagd-U-Boot der Los-Angeles-Klasse | 109.7 x 10.1 | 141 | losa
+rig One S6G nuclear reactor, steam turbines on one shaft. Twelve upright tubes for Tomahawk missiles in the bow | Ein Kernreaktor S6G, Dampfturbinen auf einer Welle. Zwölf senkrechte Schächte für Tomahawk im Bug
+arms 4x21in tt
+? The last 23 boats are quieter. Their diving planes moved from the sail to the bow, and the sail was strengthened to break the ice of the Arctic. On 4 March 2026 one boat of the class, according to press reports the Charlotte, sank the Iranian frigate Dena south of Sri Lanka, the first ship torpedoed by an American submarine since 1945. | Die letzten 23 Boote sind leiser. Ihre Tiefenruder rückten vom Turm an den Bug, und der Turm wurde verstärkt, um das Eis der Arktis zu durchbrechen. Am 4. März 2026 versenkte ein Boot der Klasse, nach Presseberichten die Charlotte, südlich von Sri Lanka die iranische Fregatte Dena, das erste von einem amerikanischen U-Boot torpedierte Schiff seit 1945.
+San Juan (SSN-751) | eb | 1986-12-06 | 1988-08-06 | paid 2026-08-06
+Pasadena (SSN-752) | eb | 1987-09-12 | 1989-02-11 |
+Albany (SSN-753) | nn | 1987-06-13 | 1990-04-07 |
+Topeka (SSN-754) | eb | 1988-01-23 | 1989-10-21 |
+Miami (SSN-755) | eb | 1988-11-12 | 1990-06-30 | paid 2014
+Scranton (SSN-756) | nn | 1989-07-03 | 1991-01-26 |
+Alexandria (SSN-757) | eb | 1990-06-23 | 1991-06-29 | paid 2026
+Asheville (SSN-758) | nn | 1990-02-24 | 1991-09-28 |
+Jefferson City (SSN-759) | nn | 1990-08-17 | 1992-02-29 |
+Annapolis (SSN-760) | eb | 1991-05-18 | 1992-04-11 |
+Springfield (SSN-761) | eb | 1992-01-04 | 1993-01-09 |
+Columbus (SSN-762) | eb | 1992-08-01 | 1993-07-24 |
+Santa Fe (SSN-763) | eb | 1992-12-12 | 1994-01-08 |
+Boise (SSN-764) | nn | 1991-03-23 | 1992-11-07 |
+Montpelier (SSN-765) | nn | 1991-08-23 | 1993-03-13 |
+Charlotte (SSN-766) | nn | 1992-10-03 | 1994-09-16 |
+Hampton (SSN-767) | nn | 1992-04-03 | 1993-11-06 |
+Hartford (SSN-768) | eb | 1993-12-04 | 1994-12-10 |
+Toledo (SSN-769) | nn | 1993-08-28 | 1995-02-24 |
+Tucson (SSN-770) | nn | 1994-03-20 | 1995-08-18 |
+Columbia (SSN-771) | eb | 1994-09-24 | 1995-10-09 |
+Greeneville (SSN-772) | nn | 1994-09-17 | 1996-02-16 |
+Cheyenne (SSN-773) | nn | 1995-04-16 | 1996-09-13 |
+
+= submarine | seawolf21 | Seawolf-class attack submarine | Jagd-U-Boot der Seawolf-Klasse | 107.6 x 12.8 | 133 | sea21
+rig One S6W nuclear reactor, steam turbines and a pump jet | Ein Kernreaktor S6W, Dampfturbinen und ein Pumpstrahlantrieb
+arms 8x26.5in tt
+? Planned for the hunt under the ice of the Soviet missile submarines: very quiet, very deep diving, with eight wide torpedo tubes. When the Cold War ended, they were too expensive, and of 29 planned boats three were built. On 2 October 2021 the Connecticut struck an obstacle under water in the South China Sea. | Geplant für die Jagd unter dem Eis auf die sowjetischen Raketen-U-Boote: sehr leise, sehr tief tauchend, mit acht weiten Torpedorohren. Als der Kalte Krieg endete, waren sie zu teuer, und von 29 geplanten Booten entstanden drei. Am 2. Oktober 2021 lief die Connecticut im Südchinesischen Meer auf ein Hindernis unter Wasser.
+Seawolf (SSN-21) | eb | 1995-06-24 | 1997-07-19 | serve
+Connecticut (SSN-22) | eb | 1997-09-01 | 1998-12-11 | serve
+
+= submarine | carter23 | Special mission submarine Jimmy Carter | U-Boot Jimmy Carter für Sonderaufträge | 138.1 x 12.8 | 140 | cart
+rig One S6W nuclear reactor, steam turbines and a pump jet | Ein Kernreaktor S6W, Dampfturbinen und ein Pumpstrahlantrieb
+arms 8x26.5in tt
+? The third Seawolf is thirty metres longer. The additional part has a waist inside, like an hourglass, through which divers and unmanned vehicles reach the sea. What she does is secret. She carries the name of the president who had served in the first years of the nuclear submarines. | Die dritte Seawolf ist dreißig Meter länger. Das zusätzliche Stück ist innen eingeschnürt wie eine Sanduhr, dort gelangen Taucher und unbemannte Fahrzeuge ins Meer. Was sie tut, ist geheim. Sie trägt den Namen des Präsidenten, der in den ersten Jahren der Atom-U-Boote gedient hatte.
+Jimmy Carter (SSN-23) | eb | 2004-05-13 | 2005-02-19 | serve
+
+= submarine | virginia774 | Virginia-class attack submarine, blocks I and II | Jagd-U-Boot der Virginia-Klasse, Baulose I und II | 114.9 x 10.4 | 134 | virg virgs
+rig One S9G nuclear reactor that never needs new fuel, steam turbines and a pump jet. Twelve upright tubes for Tomahawk missiles | Ein Kernreaktor S9G, der nie neuen Brennstoff braucht, Dampfturbinen und ein Pumpstrahlantrieb. Zwölf senkrechte Schächte für Tomahawk
+arms 4x21in tt
+? Cheaper than the Seawolf and made for shallow coasts as well. Cameras on masts replace the periscope, so the control room could move down from the sail and become larger. Two yards build the parts and put them together in turn. | Billiger als die Seawolf und auch für flache Küsten gebaut. Kameras an Masten ersetzen das Sehrohr, deshalb konnte die Zentrale vom Turm weg nach unten rücken und größer werden. Zwei Werften bauen die Teile und setzen sie abwechselnd zusammen.
+Virginia (SSN-774) | eb | 2003-08-08 | 2004-10-23 | serve
+Texas (SSN-775) | nn | 2005-04-09 | 2006-09-09 | serve
+Hawaii (SSN-776) | eb | 2006-04-28 | 2007-05-05 | serve
+North Carolina (SSN-777) | nn | 2007-05-05 | 2008-05-03 | serve
+New Hampshire (SSN-778) | eb | 2008-02-21 | 2008-10-25 | serve
+New Mexico (SSN-779) | nn | 2009-01-17 | 2010-03-27 | serve
+Missouri (SSN-780) | eb | 2009-11-20 | 2010-07-31 | serve
+California (SSN-781) | nn | 2010-11-13 | 2011-10-29 | serve
+Mississippi (SSN-782) | eb | 2011-10-13 | 2012-06-02 | serve
+Minnesota (SSN-783) | nn | 2012-11-03 | 2013-09-07 | serve
+
+= submarine | virginia784 | Virginia-class attack submarine, blocks III and IV | Jagd-U-Boot der Virginia-Klasse, Baulose III und IV | 114.9 x 10.4 | 134 | virg virgs
+rig One S9G nuclear reactor that never needs new fuel, steam turbines and a pump jet. Two wide shafts for six Tomahawk missiles each | Ein Kernreaktor S9G, der nie neuen Brennstoff braucht, Dampfturbinen und ein Pumpstrahlantrieb. Zwei weite Schächte für je sechs Tomahawk
+arms 4x21in tt
+? The bow was made simpler: two wide shafts instead of twelve narrow ones, and a sonar shaped like a horseshoe. At the end of 2026 the next boats, from the Arkansas to the Barb, are still being built. From the Arizona on the class grows by 25 metres for more missiles. | Der Bug wurde einfacher: zwei weite Schächte statt zwölf enger und ein Sonar in Form eines Hufeisens. Ende 2026 sind die nächsten Boote, von der Arkansas bis zur Barb, noch im Bau. Ab der Arizona wächst die Klasse um 25 Meter für mehr Raketen.
+North Dakota (SSN-784) | eb | 2013-09-15 | 2014-10-25 | serve
+John Warner (SSN-785) | nn | 2014-09-10 | 2015-08-01 | serve
+Illinois (SSN-786) | eb | 2015-08-08 | 2016-10-29 | serve
+Washington (SSN-787) | nn | 2016-03-25 | 2017-10-07 | serve
+Colorado (SSN-788) | eb | 2016-12-29 | 2018-03-17 | serve
+Indiana (SSN-789) | nn | 2017-06-04 | 2018-09-29 | serve
+South Dakota (SSN-790) | eb | 2017-10-14 | 2019-02-02 | serve
+Delaware (SSN-791) | nn | 2018-12-17 | 2020-04-04 | serve
+Vermont (SSN-792) | eb | 2018-10-20 | 2020-04-18 | serve
+Oregon (SSN-793) | eb | 2019-10-05 | 2022 | serve
+Montana (SSN-794) | nn |  | 2022 | serve
+Hyman G. Rickover (SSN-795) | eb |  | 2023 | serve
+New Jersey (SSN-796) | nn |  | 2024-09 | serve
+Iowa (SSN-797) | eb |  | 2025-04-05 | serve
+Massachusetts (SSN-798) | nn | 2024-02 | 2026-03-28 | serve
+Idaho (SSN-799) | eb |  | 2026-04-25 | serve
+
+= submarine | gwash | George Washington-class missile submarine | Raketen-U-Boot der George-Washington-Klasse | 116.4 x 10.1 | 112 | gwa
+rig One S5W nuclear reactor, steam turbines on one shaft. 16 Polaris missiles | Ein Kernreaktor S5W, Dampfturbinen auf einer Welle. 16 Polaris-Raketen
+arms 6x21in tt
+? To have missile submarines quickly, the yard cut open a Skipjack on the slip and set in a part with 16 upright tubes. Each boat had two crews, blue and gold, that went on patrol in turn. | Um schnell Raketen-U-Boote zu haben, schnitt die Werft eine Skipjack auf der Helling auf und setzte ein Stück mit 16 senkrechten Rohren ein. Jedes Boot hatte zwei Besatzungen, blau und gold, die abwechselnd auf Patrouille gingen.
+Patrick Henry (SSBN-599) | eb | 1959-09-22 | 1960-04-11 | struck 1985-12
+Theodore Roosevelt (SSBN-600) | mare | 1959-10-03 | 1961-02-13 | struck 1982-12
+Robert E. Lee (SSBN-601) | nn | 1959-12-18 | 1960-09-16 | struck 1983-11
+Abraham Lincoln (SSBN-602) | ports | 1960-05-14 | 1961-03-08 | struck 1981-02
+
+= submarine | ethanallen608 | Ethan Allen-class missile submarine | Raketen-U-Boot der Ethan-Allen-Klasse | 125.1 x 10.1 | 110 | etha
+rig One S5W nuclear reactor, steam turbines on one shaft. 16 Polaris missiles | Ein Kernreaktor S5W, Dampfturbinen auf einer Welle. 16 Polaris-Raketen
+arms 4x21in tt
+? The first class planned for missiles from the start. On 6 May 1962 the Ethan Allen fired a Polaris with a live nuclear warhead that exploded over the Pacific, the only such full test the United States made of a missile from a submarine. In the end two of the boats carried commandos. | Die erste Klasse, die von Anfang an für Raketen geplant war. Am 6. Mai 1962 schoss die Ethan Allen eine Polaris mit scharfem Atomsprengkopf ab, der über dem Pazifik explodierte, der einzige so vollständige Versuch der Vereinigten Staaten mit einer Rakete vom U-Boot. Zuletzt trugen zwei der Boote Kampfschwimmer.
+Ethan Allen (SSBN-608) | eb | 1960-11-22 | 1961-08-08 | struck 1983-04
+Sam Houston (SSBN-609) | nn | 1961-02-02 | 1962-03-06 | struck 1991-09
+Thomas A. Edison (SSBN-610) | eb | 1961-06-15 | 1962-03-10 | struck 1986-04
+John Marshall (SSBN-611) | nn | 1961-07-15 | 1962-05-21 | struck 1992-07
+Thomas Jefferson (SSBN-618) | nn | 1962-02-24 | 1963-01-04 | struck 1986-04
+
+= submarine | lafayette616 | Lafayette-class missile submarine | Raketen-U-Boot der Lafayette-Klasse | 129.6 x 10.1 | 140 | lafa
+rig One S5W nuclear reactor, steam turbines on one shaft. 16 missiles: Polaris, later Poseidon, on twelve boats Trident | Ein Kernreaktor S5W, Dampfturbinen auf einer Welle. 16 Raketen: Polaris, später Poseidon, auf zwölf Booten Trident
+arms 4x21in tt
+? With 31 boats finished within four years the core of the American deterrent, together with the ten before them called the 41 for Freedom. The James Madison and the Benjamin Franklin give their names to the later groups, which are quieter. The Kamehameha was the last in service, as a transport for commandos. | Mit 31 Booten in vier Jahren der Kern der amerikanischen Abschreckung, zusammen mit den zehn davor die 41 für die Freiheit genannt. Nach der James Madison und der Benjamin Franklin heißen die späteren, leiseren Gruppen. Als letzte diente die Kamehameha, als Transporter für Kampfschwimmer.
+Lafayette (SSBN-616) | eb | 1962-05-08 | 1963-04-23 | struck 1991-08
+Alexander Hamilton (SSBN-617) | eb | 1962-08-18 | 1963-06-27 | struck 1993-02
+Andrew Jackson (SSBN-619) | mare | 1962-09-15 | 1963-07-03 | struck 1989-08
+John Adams (SSBN-620) | ports | 1963-01-12 | 1964-05-12 | struck 1989-03
+James Monroe (SSBN-622) | nn | 1962-08-04 | 1963-12-07 | struck 1990-09
+Nathan Hale (SSBN-623) | eb | 1963-01-12 | 1963-11-23 | struck 1986-12
+Woodrow Wilson (SSBN-624) | mare | 1963-02-22 | 1963-12-27 | struck 1994-09
+Henry Clay (SSBN-625) | nn | 1962-11-30 | 1964-02-20 | struck 1990-11
+Daniel Webster (SSBN-626) | eb | 1963-04-27 | 1964-04-09 | struck 1990-08
+James Madison (SSBN-627) | nn | 1963-03-15 | 1964-07-28 | struck 1992-11
+Tecumseh (SSBN-628) | eb | 1963-06-22 | 1964-05-29 | struck 1993-07
+Daniel Boone (SSBN-629) | mare | 1963-06-22 | 1964-04-23 | struck 1994-02
+John C. Calhoun (SSBN-630) | nn | 1963-06-22 | 1964-09-15 | struck 1994-03
+Ulysses S. Grant (SSBN-631) | eb | 1963-11-02 | 1964-07-17 | struck 1992-06
+Von Steuben (SSBN-632) | nn | 1963-10-18 | 1964-09-30 | struck 1994-02
+Casimir Pulaski (SSBN-633) | eb | 1964-02-01 | 1964-08-14 | struck 1994
+Stonewall Jackson (SSBN-634) | mare | 1963-11-30 | 1964-08-26 | struck 1995-02
+Sam Rayburn (SSBN-635) | nn | 1963-12-20 | 1964-12-02 | school 1989-08
+Nathanael Greene (SSBN-636) | ports | 1964-05-12 | 1964-12-19 | struck 1987-01
+Benjamin Franklin (SSBN-640) | eb | 1964-12-05 | 1965-10-22 | struck 1993-11
+Simon Bolivar (SSBN-641) | nn | 1964-08-22 | 1965-10-29 | struck 1995-02
+Kamehameha (SSBN-642) | mare | 1965-01-16 | 1965-12-10 | struck 2002-04
+George Bancroft (SSBN-643) | eb | 1965-03-20 | 1966-01-22 | struck 1993-09
+Lewis and Clark (SSBN-644) | nn | 1964-11-21 | 1965-12-22 | struck 1992-08
+James K. Polk (SSBN-645) | eb | 1965-05-22 | 1966-04-16 | struck 1999-07
+George C. Marshall (SSBN-654) | nn | 1965-05-21 | 1966-04-29 | struck 1992-09
+Henry L. Stimson (SSBN-655) | eb | 1965-11-13 | 1966-08-20 | struck 1993-05
+George Washington Carver (SSBN-656) | nn | 1965-08-14 | 1966-06-15 | struck 1993-03
+Francis Scott Key (SSBN-657) | eb | 1966-04-23 | 1966-12-03 | struck 1993-09
+Mariano G. Vallejo (SSBN-658) | mare | 1965-10-23 | 1966-12-16 | struck 1995-03
+Will Rogers (SSBN-659) | eb | 1966-07-21 | 1967-04-01 | struck 1993-04
+
+= submarine | ohio726 | Ohio-class submarine, rebuilt for serve | U-Boot der Ohio-Klasse, umgebaut für Marschflugkörper | 170.7 x 12.8 | 163 | ohio
+rig One S8G nuclear reactor, steam turbines on one shaft. First 24 Trident missiles, since the refit up to 154 Tomahawk | Ein Kernreaktor S8G, Dampfturbinen auf einer Welle. Zuerst 24 Trident-Raketen, seit dem Umbau bis zu 154 Tomahawk
+arms 4x21in tt
+? The first four boats of the class lost their nuclear missiles by treaty and were rebuilt from 2002 on. Each of 22 shafts holds seven serve two serve as locks for divers. The Florida first fired hers in war in March 2011, against Libya. | Die ersten vier Boote der Klasse gaben nach einem Vertrag ihre Atomraketen ab und wurden ab 2002 umgebaut. In 22 Schächten stehen je sieben Marschflugkörper, zwei dienen Tauchern als Schleuse. Die Florida setzte ihre im März 2011 gegen Libyen erstmals im Krieg ein.
+Ohio (SSGN-726) | eb | 1979-04-07 | 1981-11-11 | serve
+Michigan (SSGN-727) | eb | 1980-04-26 | 1982-09-11 | serve
+Florida (SSGN-728) | eb | 1981-11-14 | 1983-06-18 | serve
+Georgia (SSGN-729) | eb | 1982-11-06 | 1984-02-11 | serve
+
+= submarine | ohio726 | Ohio-class missile submarine | Raketen-U-Boot der Ohio-Klasse | 170.7 x 12.8 | 163 | ohio
+rig One S8G nuclear reactor, steam turbines on one shaft. 24 Trident missiles, by treaty 20 today | Ein Kernreaktor S8G, Dampfturbinen auf einer Welle. 24 Trident-Raketen, nach einem Vertrag heute 20
+arms 4x21in tt
+? The largest submarines of the United States and, since the 1990s, the only ones with nuclear ballistic missiles. The missiles stand in two rows of twelve behind the sail. Their successors of the Columbia class are being built; the first, the District of Columbia, is due at the end of the 2020s. | Die größten U-Boote der Vereinigten Staaten und seit den 1990er Jahren die einzigen mit atomaren ballistischen Raketen. Die Raketen stehen in zwei Reihen zu zwölf hinter dem Turm. Ihre Nachfolger der Columbia-Klasse sind im Bau; das erste Boot, die District of Columbia, soll Ende der 2020er Jahre fertig sein.
+Henry M. Jackson (SSBN-730) | eb | 1983-10-15 | 1984-10-06 | serve
+Alabama (SSBN-731) | eb | 1984-05-19 | 1985-05-25 | serve
+Alaska (SSBN-732) | eb | 1985-01-12 | 1986-01-25 | serve
+Nevada (SSBN-733) | eb | 1985-09-14 | 1986-08-16 | serve
+Tennessee (SSBN-734) | eb | 1986-12-13 | 1988-12-17 | serve
+Pennsylvania (SSBN-735) | eb | 1988-04-23 | 1989-09-09 | serve
+West Virginia (SSBN-736) | eb | 1989-10-14 | 1990-10-20 | serve
+Kentucky (SSBN-737) | eb | 1990-08-11 | 1991-07-13 | serve
+Maryland (SSBN-738) | eb | 1991-08-10 | 1992-06-13 | serve
+Nebraska (SSBN-739) | eb | 1992-08-15 | 1993-07-10 | serve
+Rhode Island (SSBN-740) | eb | 1993-07-17 | 1994-07-09 | serve
+Maine (SSBN-741) | eb | 1994-07-16 | 1995-07-29 | serve
+Wyoming (SSBN-742) | eb | 1995-07-15 | 1996-07-13 | serve
+Louisiana (SSBN-743) | eb | 1996-07-27 | 1997-09-06 | serve
+
+= submarine | nr1 | Deep-sea research submarine | Tiefsee-Forschungs-U-Boot | 41.8 x 3.8 | 11 | nrone
+rig One small nuclear reactor, two electric motors outside the hull, wheels for the sea floor | Ein kleiner Kernreaktor, zwei Elektromotoren außen am Rumpf, Räder für den Meeresboden
+? The smallest nuclear submarine of the navy. She could stay for weeks at 900 metres, look through windows, roll along the bottom on two wheels and pick things up with an arm. In 1976 she helped to recover an F-14 fighter lost off Scotland, in 1986 parts of the space shuttle Challenger. | Das kleinste Atom-U-Boot der Marine. Sie konnte wochenlang in 900 Metern Tiefe bleiben, durch Fenster sehen, auf zwei Rädern über den Grund rollen und mit einem Arm Dinge aufheben. 1976 half sie, einen vor Schottland verlorenen Jäger F-14 zu bergen, 1986 Teile der Raumfähre Challenger.
+NR-1 | eb | 1969-01-25 | 1969-10-27 | paid 2008-11-21
+
+! russia soviet
+
+= submarine | k3 | November-class attack submarine, project 627A | Jagd-U-Boot der November-Klasse, Projekt 627A | 107.4 x 7.9 | 104 | nov
+rig Two water-cooled nuclear reactors, steam turbines on two shafts, 30 knots under water | Zwei wassergekühlte Kernreaktoren, Dampfturbinen auf zwei Wellen, getaucht 30 Knoten
+arms 8x533mm tt
+? The sisters of the K-3. Two of them were lost. The K-8 burnt in the Bay of Biscay in April 1970 and sank with 52 men; she was the first Soviet nuclear submarine to go down. The K-159 lay as a hulk for years and sank on 30 August 2003 under tow to the breakers, with nine men on board. | Die Schwestern der K-3. Zwei gingen verloren. Die K-8 brannte im April 1970 im Golf von Biskaya und sank mit 52 Mann, als erstes sowjetisches Atom-U-Boot. Die K-159 lag jahrelang als Hulk und sank am 30. August 2003 im Schlepp zum Abwracken, neun Mann an Bord starben.
+K-5 | sev | 1958-09-01 | 1959-12-27 | struck 1990-07
+K-8 | sev | 1959-05-31 | 1959-12-31 | burnt 1970-04-12
+K-14 | sev | 1959-08-16 | 1959-12-30 | struck 1990-04
+K-52 | sev | 1960-08-28 | 1960-12-10 | struck 1987-09
+K-21 | sev | 1961-06-18 | 1961-10-31 | struck 1990-04
+K-11 | sev | 1961-09-01 | 1961-12-30 | struck 1990-04
+K-133 | sev | 1962-07-05 | 1962-10-29 | struck 1989-05
+K-181 | sev | 1962-09-07 | 1962-12-27 | struck 1987-09
+K-115 | sev | 1962-10-22 | 1962-12-31 | struck 1987-07
+K-159 | sev | 1963-06-06 | 1963-10-09 | struck 1989-05, tow 2003-08-30
+K-42 | sev | 1963-08-17 | 1963-11-30 | struck 1989-03
+K-50 | sev | 1963-12-16 | 1964-07-18 | struck 1990-04
+
+= submarine | k27 | Attack submarine K-27, project 645 | Jagd-U-Boot K-27, Projekt 645 | 109.8 x 8.3 | 89 | k27
+rig Two nuclear reactors cooled by lead and bismuth, steam turbines on two shafts | Zwei mit Blei und Wismut gekühlte Kernreaktoren, Dampfturbinen auf zwei Wellen
+arms 8x533mm tt
+? A trial boat with liquid metal in the reactors, which are small and strong, but must never cool down. On 24 May 1968 one of them failed at sea and radiation spread through the boat; several men died. She was never repaired and was sunk in a shallow bay of Novaya Zemlya in the Kara Sea, where she still lies. | Ein Versuchsboot mit flüssigem Metall in den Reaktoren, die klein und stark sind, aber nie erkalten dürfen. Am 24. Mai 1968 versagte einer davon auf See, Strahlung verbreitete sich im Boot, mehrere Männer starben. Sie wurde nie repariert und in einer flachen Bucht von Nowaja Semlja in der Karasee versenkt, wo sie noch liegt.
+K-27 | sev | 1962-04-01 | 1963-10-30 | struck 1979-02, kara 1981
+
+= submarine | k19 | Hotel-class missile submarine, project 658 | Raketen-U-Boot der Hotel-Klasse, Projekt 658 | 114.1 x 9.2 | 104 | hot
+rig Two water-cooled nuclear reactors, steam turbines on two shafts. Three ballistic missiles in the sail | Zwei wassergekühlte Kernreaktoren, Dampfturbinen auf zwei Wellen. Drei ballistische Raketen im Turm
+arms 4x533mm tt;4x400mm tt
+? The sisters of the K-19. Their first missiles had to be started on the surface; later all but one boat were rebuilt so that they could fire while submerged. | Die Schwestern der K-19. Ihre ersten Raketen mussten an der Oberfläche starten; später wurden alle Boote bis auf eines umgebaut, sodass sie getaucht schießen konnten.
+K-33 | sev | 1960-08-06 | 1960-12-24 | struck 1987-09
+K-55 | sev | 1960-09-18 | 1960-12-27 | struck 1989-03
+K-40 | sev | 1961-06-18 | 1961-12-27 | struck 1986-10
+K-16 | sev | 1961-07-31 | 1961-12-28 | struck 1989-03
+K-145 | sev | 1962-05-30 | 1962-10-28 | struck 1989-03
+K-149 | sev | 1962-07-20 | 1962-10-27 | struck 1995-11
+K-178 | sev | 1962-09-23 | 1962-12-08 | struck 1990-04
+
+= submarine | k45 | Echo I-class cruise missile submarine, project 659 | U-Boot mit Marschflugkörpern der Echo-I-Klasse, Projekt 659 | 111.2 x 9.2 | 104 | ech1
+rig Two water-cooled nuclear reactors, steam turbines on two shafts. Six P-5 cruise missiles in tubes along the deck | Zwei wassergekühlte Kernreaktoren, Dampfturbinen auf zwei Wellen. Sechs Marschflugkörper P-5 in Behältern am Deck
+arms 4x533mm tt;4x400mm tt
+? The first nuclear submarines of the Pacific Fleet, built on the Amur. Their missiles were aimed at cities on the coast. From about 1965 the tubes were removed and the boats served as attack submarines. | Die ersten Atom-U-Boote der Pazifikflotte, gebaut am Amur. Ihre Raketen zielten auf Städte an der Küste. Ab etwa 1965 wurden die Behälter entfernt, und die Boote dienten als Jagd-U-Boote.
+K-45 | kom | 1960-05-12 | 1961-06-28 | struck 1989-05
+K-59 | kom | 1960-09-25 | 1961-12-16 | struck 1989-03
+K-66 | kom | 1961-07-30 | 1962-06-30 | struck 1986-10
+K-122 | kom | 1961-09-17 | 1962-09-30 | struck 1985-10
+K-151 | kom | 1962-09-30 | 1963-07-28 | struck 1989-05
+
+= submarine | k166 | Echo II-class cruise missile submarine, project 675 | U-Boot mit Marschflugkörpern der Echo-II-Klasse, Projekt 675 | 115.4 x 9.3 | 104 | ech2 675
+rig Two water-cooled nuclear reactors, steam turbines on two shafts. Eight P-6 cruise missiles in tubes along the deck | Zwei wassergekühlte Kernreaktoren, Dampfturbinen auf zwei Wellen. Acht Marschflugkörper P-6 in Behältern am Deck
+arms 4x533mm tt;2x400mm tt
+? Built against American aircraft carriers. The boat had to surface, raise her tubes in pairs and guide the missiles with a large radar in the front of the sail that swung round for it. Several had bad accidents; the worst was on the K-31, by then called K-431, near Vladivostok. | Gebaut gegen amerikanische Flugzeugträger. Das Boot musste auftauchen, die Behälter paarweise aufrichten und die Raketen mit einem großen Radar lenken, das dafür vorn aus dem Turm herausschwenkte. Mehrere hatten schwere Unfälle; der schlimmste geschah auf der K-31, damals K-431 genannt, bei Wladiwostok.
+K-166 | sev | 1962-09-06 | 1963-10-31 | struck 1989-05-30
+K-104 | sev | 1963-06-16 | 1963-12-15 | struck 1990-04-19
+K-170 | sev | 1963-08-04 | 1963-12-26 | struck 1991-06-24
+K-172 | sev | 1963-12-25 | 1964-07-30 | struck 1990-04-19
+K-47 | sev | 1964-02-10 | 1964-08-31 | struck 1994-07-05
+K-1 | sev | 1964-04-30 | 1964-09-30 | struck 1992-07-03
+K-28 | sev | 1964-06-30 | 1964-12-16 | struck 1990-04-19
+K-74 | sev | 1964-09-30 | 1965-07-30 | struck 1990-04-19
+K-22 | sev | 1964-11-29 | 1965-08-07 | struck 1994-07-15
+K-35 | sev | 1965-01-27 | 1965-06-30 | struck 1993-06-20
+K-90 | sev | 1965-04-17 | 1965-09-25 | struck 1989-03-14
+K-116 | sev | 1965-06-19 | 1965-10-29 | struck 1985-09-10
+K-125 | sev | 1965-09-11 | 1965-12-18 | struck 1991-06-24
+K-128 | sev | 1965-12-30 | 1966-08-25 | struck 1990-04-19
+K-131 | sev | 1966-06-06 | 1966-09-30 | struck 1994-07-05
+K-135 | sev | 1966-07-27 | 1966-11-25 | struck 1989-03-14
+K-175 | kom | 1962-09-30 | 1963-12-30 | struck 1990-04-19
+K-184 | kom | 1963-08-25 | 1964-03-31 | struck 1990-04-19
+K-189 | kom | 1964-05-09 | 1965-07-24 | struck 1991-06-24
+K-57 | kom | 1964-09-26 | 1965-10-31 | struck 1992-07-03
+K-431 | kom | 1964-09-08 | 1965-09-30 | struck 1987-09-16
+K-48 | kom | 1965-06-16 | 1965-12-31 | struck 1990-04-19
+K-56 | kom | 1965-08-10 | 1966-08-26 | struck 1992-07-03
+K-10 | kom | 1965-09-29 | 1966-10-15 | struck 1989-05-30
+K-94 | kom | 1966-05-20 | 1966-12-27 | struck 1992-07-03
+K-108 | kom | 1966-08-26 | 1967-03-31 | struck 1990-04-19
+K-7 | kom | 1966-09-25 | 1967-09-30 | struck 1990-04-19
+K-23 | kom | 1967-06-18 | 1967-12-30 | struck 1991-06-24
+K-34 | kom | 1967-09-23 | 1968-12-30 | struck 1994-07-05
+
+= submarine | k162 | Papa-class cruise missile submarine, project 661 | U-Boot mit Marschflugkörpern der Papa-Klasse, Projekt 661 | 106.7 x 11.6 | 82 | papa papf
+rig Two water-cooled nuclear reactors, steam turbines on two shafts, 44.7 knots under water. Ten Ametist cruise missiles in the bow | Zwei wassergekühlte Kernreaktoren, Dampfturbinen auf zwei Wellen, getaucht 44,7 Knoten. Zehn Marschflugkörper Ametist im Bug
+arms 4x533mm tt
+? The fastest submarine ever built: 44.7 knots on trials. The hull was the first of titanium and so costly that the boat was nicknamed the golden fish. At full speed the water roared so loudly that nothing could stay hidden, and she remained alone. In 1978 she was renamed K-222. | Das schnellste je gebaute U-Boot: 44,7 Knoten bei der Erprobung. Der Rumpf war der erste aus Titan und so teuer, dass man das Boot den Goldfisch nannte. Bei voller Fahrt toste das Wasser so laut, dass nichts verborgen blieb, und sie blieb ein Einzelstück. 1978 wurde sie in K-222 umbenannt.
+K-162 | sev | 1968-12-21 | 1969-12-31 | struck 1989-03
+
+= submarine | k219 | Yankee-class missile submarine, project 667A | Raketen-U-Boot der Yankee-Klasse, Projekt 667A | 128.0 x 11.7 | 114 | yan
+rig Two water-cooled nuclear reactors, steam turbines on two shafts, 27 knots under water. 16 R-27 ballistic missiles | Zwei wassergekühlte Kernreaktoren, Dampfturbinen auf zwei Wellen, getaucht 27 Knoten. 16 ballistische Raketen R-27
+arms 4x533mm tt;2x400mm tt
+? The first Soviet submarines that matched the American ones, 16 missiles under water. To reach their targets they had to patrol close to the coasts of America. 34 were built on two yards in less than eight years. By treaty many lost their missile section from the 1970s on and got other work; the K-411 carried small deep-sea boats. | Die ersten sowjetischen U-Boote, die den amerikanischen entsprachen, mit 16 Raketen unter Wasser. Um ihre Ziele zu erreichen, mussten sie nahe an Amerikas Küsten fahren. 34 entstanden auf zwei Werften in weniger als acht Jahren. Nach einem Vertrag verloren viele ab den 1970er Jahren ihren Raketenteil und erhielten andere Aufgaben; die K-411 trug kleine Tiefseeboote.
+K-137 Leninets / K-137 Leninez | sev | 1966-09-11 | 1967-11-06 | struck 1994-04
+K-140 | sev | 1967-08-23 | 1967-12-30 | struck 1990-04
+K-26 | sev | 1967-12-23 | 1968-09-03 | struck 1988-07
+K-32 | sev | 1968-04-25 | 1968-10-26 | struck 1990-04
+K-216 | sev | 1968-08-06 | 1968-12-27 | struck 1988-07
+K-207 | sev | 1968-09-20 | 1968-12-30 | struck 1989-05
+K-210 | sev | 1968-12-29 | 1969-08-06 | struck 1988-07
+K-249 | sev | 1969-03-30 | 1969-09-27 | struck 1988-07
+K-253 | sev | 1969-06-05 | 1969-11-01 | struck 1993-06
+K-395 | sev | 1969-07-28 | 1969-12-05 | struck 2002-09
+K-408 | sev | 1969-09-04 | 1969-12-25 | struck 1988-07
+K-411 | sev | 1970-01-16 | 1970-08-31 | struck 2004-12
+K-418 | sev | 1970-03-14 | 1970-09-22 | struck 1989-03
+K-420 | sev | 1970-04-25 | 1970-10-29 | struck 1994-10
+K-423 | sev | 1970-07-04 | 1970-11-13 | struck 1994-09
+K-426 | sev | 1970-08-28 | 1970-12-22 | struck 1990-04
+K-415 | sev | 1970-09-26 | 1970-12-30 | struck 1988-07
+K-403 | sev | 1971-03-25 | 1971-08-12 | struck 2004-12
+K-245 | sev | 1971-08-09 | 1971-12-16 | struck 1992-03
+K-214 | sev | 1971-09-01 | 1971-12-31 | struck 1991-06
+K-228 | sev | 1972-05-03 | 1972-09-30 | struck 1994-09
+K-241 | sev | 1972-06-09 | 1972-10-23 | struck 1992-06
+K-444 | sev | 1972-08-01 | 1972-12-09 | struck 1994-09
+K-399 | kom | 1969-06-23 | 1969-12-24 | struck 1990-04
+K-434 | kom | 1970-05-29 | 1970-11-30 | struck 1989-03
+K-236 | kom | 1970-08-04 | 1970-12-27 | struck 1990-09
+K-389 | kom | 1971-06-27 | 1971-11-25 | struck 1990-04
+K-252 | kom | 1971-09-12 | 1971-12-31 | struck 1989-03
+K-258 | kom | 1972-05-26 | 1972-09-30 | struck 1991-06
+K-446 | kom | 1972-08-08 | 1972-12-30 | struck 1993-03
+K-451 | kom | 1973-04-29 | 1973-09-07 | struck 1991-06
+K-436 | kom | 1973-07-25 | 1973-12-05 | struck 1992-03
+K-430 | kom | 1974-07-28 | 1974-12-25 | struck 1995-01
+
+= submarine | k279 | Delta I-class missile submarine, project 667B | Raketen-U-Boot der Delta-I-Klasse, Projekt 667B | 139.0 x 11.7 | 120 | dl1
+rig Two water-cooled nuclear reactors, steam turbines on two shafts. Twelve R-29 ballistic missiles | Zwei wassergekühlte Kernreaktoren, Dampfturbinen auf zwei Wellen. Zwölf ballistische Raketen R-29
+arms 4x533mm tt;2x400mm tt
+? Their missiles flew so far, about 7,800 kilometres, that the boats could stay near home, in the Barents Sea or under the ice. The missiles were longer than the hull is high, hence the hump behind the sail. | Ihre Raketen flogen so weit, etwa 7.800 Kilometer, dass die Boote nahe der Heimat bleiben konnten, in der Barentssee oder unter dem Eis. Die Raketen waren länger, als der Rumpf hoch ist, daher der Buckel hinter dem Turm.
+K-279 | sev | 1972 | 1972-12-27 | struck 1992-03-14
+K-447 Kislovodsk / K-447 Kislowodsk | sev | 1972-12-31 | 1973-09-30 | struck 2004-03-05
+K-450 | sev | 1973-04-15 | 1973-12-29 | struck 1993-06-30
+K-385 | sev | 1973-06-18 | 1973-12-30 | struck 1994-11-30
+K-457 | sev | 1973-08-25 | 1973-12-30 | struck 1999
+K-465 | sev | 1973-12-02 | 1974-09-30 | struck 1994-01-25
+K-460 | sev | 1974-02-07 | 1974-09-20 | struck 1995-03-28
+K-472 | sev | 1974-04-26 | 1974-11-14 | struck 1995-03-28
+K-475 | sev | 1974-06-25 | 1974-12-23 | struck 1995-03-28
+K-171 | sev | 1974-08-04 | 1974-12-29 | struck 1995-03-28
+K-366 | kom | 1974-06-08 | 1974-12-30 | struck 1993-09-28
+K-417 | kom | 1975-05-06 | 1975-12-20 | struck 1995-01-12
+K-477 | kom | 1975-07-13 | 1975-12-30 | struck 1995-03-28
+K-497 | kom | 1976-04-29 | 1976-10-31 | struck 1995-03-28
+K-500 | kom | 1976-07-14 | 1976-12-19 | out
+K-512 | kom | 1976-09-26 | 1977-08-18 | struck 1995-03-28
+K-523 | kom | 1977-05-03 | 1977-10-30 | struck 1995-03-28
+K-530 | kom | 1977-07-23 | 1977-12-28 | struck 1999
+
+= submarine | k182 | Delta II-class missile submarine, project 667BD | Raketen-U-Boot der Delta-II-Klasse, Projekt 667BD | 155.0 x 11.9 | 135 | dl2
+rig Two water-cooled nuclear reactors, steam turbines on two shafts. 16 R-29D ballistic missiles | Zwei wassergekühlte Kernreaktoren, Dampfturbinen auf zwei Wellen. 16 ballistische Raketen R-29D
+arms 4x533mm tt;2x400mm tt
+? The Delta I made 16 metres longer for four more missiles. All four boats left the fleet on the same day. | Die Delta I um 16 Meter verlängert, für vier Raketen mehr. Alle vier Boote verließen die Flotte am selben Tag.
+K-182 | sev | 1975-01-12 | 1975-09-30 | struck 1995-03-28
+K-92 | sev | 1975-05-03 | 1975-12-17 | struck 1995-03-28
+K-193 | sev | 1975 | 1975-12-30 | struck 1995-03-28
+K-421 | sev | 1975 | 1975-12-30 | struck 1995-03-28
+
+= submarine | k424 | Delta III-class missile submarine, project 667BDR | Raketen-U-Boot der Delta-III-Klasse, Projekt 667BDR | 157.0 x 11.9 | 130 | dl3
+rig Two water-cooled nuclear reactors, steam turbines on two shafts. 16 R-29R ballistic missiles | Zwei wassergekühlte Kernreaktoren, Dampfturbinen auf zwei Wellen. 16 ballistische Raketen R-29R
+arms 4x533mm tt;2x400mm tt
+? The first Soviet submarines whose missiles carried several warheads each. The hump behind the sail grew even higher. After more than forty years the last of them served in the Pacific. | Die ersten sowjetischen U-Boote, deren Raketen mehrere Sprengköpfe trugen. Der Buckel hinter dem Turm wurde noch höher. Nach mehr als vierzig Jahren dienten die letzten im Pazifik.
+K-424 | sev | 1976-02-11 | 1976-12-30 | struck 1995-03-28
+K-441 | sev | 1976-05-25 | 1976-10-31 | struck 1995-03-28
+K-449 | sev | 1976-07-29 | 1976-12-26 | struck 2001-06-21
+K-455 | sev | 1976-08-16 | 1976-12-30 | struck 2000-04-30
+K-490 | sev | 1977-01-27 | 1977-09-30 | struck 2003-08
+K-487 | sev | 1977-04-04 | 1977-12-27 | struck 1998
+K-496 Borisoglebsk / K-496 Borissoglebsk | sev | 1977-08-13 | 1977-12-30 | struck 2009-08-14
+K-506 Zelenograd / K-506 Selenograd | sev | 1978-01-26 | 1978-11-30 | struck 2010-07
+K-211 Petropavlovsk-Kamchatsky / K-211 Petropawlowsk-Kamtschatski | sev | 1979-01-13 | 1979-09-28 | struck 2010-11-11
+K-223 Podolsk | sev | 1979-04-30 | 1979-11-27 | struck 2016
+K-180 | sev | 1980-01-08 | 1980-09-25 | struck 2003
+K-433 Svyatoy Georgiy Pobedonosets / K-433 Swjatoi Georgi Pobedonossez | sev | 1980-06-20 | 1980-12-15 | struck 2017
+BS-136 Orenburg | sev | 1981-04-15 | 1981-11-05 | carrier
+K-44 Ryazan / K-44 Rjasan | sev | 1982-01-19 | 1982-09-17 |
+
+! russia russian
+= submarine | k51 | Delta IV-class missile submarine, project 667BDRM | Raketen-U-Boot der Delta-IV-Klasse, Projekt 667BDRM | 166.3 x 11.7 | 135 | dl4
+rig Two water-cooled nuclear reactors, steam turbines on two shafts. 16 R-29RM ballistic missiles | Zwei wassergekühlte Kernreaktoren, Dampfturbinen auf zwei Wellen. 16 ballistische Raketen R-29RM
+arms 4x533mm tt
+? The last and quietest boats of the line that began with the K-137, for a long time the core of the Russian nuclear fleet in the north. The Yekaterinburg burnt in dock at the end of December 2011 and was repaired. The K-64, today BS-64 Podmoskovye, lost her missiles and carries small deep-sea boats under her hull. | Die letzten und leisesten Boote der Reihe, die mit der K-137 begann, lange der Kern der russischen Atomflotte im Norden. Die Jekaterinburg brannte Ende Dezember 2011 im Dock und wurde repariert. Die K-64, heute BS-64 Podmoskowje, gab ihre Raketen ab und trägt kleine Tiefseeboote unter dem Rumpf.
+K-51 Verkhoturye / K-51 Werchoturje | sev | 1984-03-07 | 1984-12-28 |
+K-84 Yekaterinburg / K-84 Jekaterinburg | sev | 1985-03-17 | 1985-12-30 |
+BS-64 Podmoskovye / BS-64 Podmoskowje | sev | 1986-02-02 | 1986-12-23 | carrier
+K-114 Tula | sev | 1987-01-22 | 1987-10-30 |
+K-117 Bryansk / K-117 Brjansk | sev | 1988-02-08 | 1988-09-30 |
+K-18 Karelia / K-18 Karelija | sev | 1989-02-02 | 1989-10-10 |
+K-407 Novomoskovsk / K-407 Nowomoskowsk | sev | 1990-02-28 | 1990-11-27 |
+
+! russia soviet
+= submarine | k43 | Charlie I-class cruise missile submarine, project 670 | U-Boot mit Marschflugkörpern der Charlie-I-Klasse, Projekt 670 | 95.6 x 9.6 | 86 | ch1
+rig One water-cooled nuclear reactor, steam turbines on one shaft. Eight Ametist cruise missiles in the bow | Ein wassergekühlter Kernreaktor, Dampfturbinen auf einer Welle. Acht Marschflugkörper Ametist im Bug
+arms 4x533mm tt;2x400mm tt
+? The first class that fired cruise missiles while submerged, from short range and with hardly any warning. The K-43 was lent to India, see INS Chakra. The K-429 sank twice, on 23 June 1983 during a test dive off Kamchatka and on 13 September 1985 at her berth. | Die erste Klasse, die Marschflugkörper getaucht abschoss, aus kurzer Entfernung und fast ohne Vorwarnung. Die K-43 wurde an Indien verliehen, siehe INS Chakra. Die K-429 sank zweimal, am 23. Juni 1983 bei einem Tauchversuch vor Kamtschatka und am 13. September 1985 am Liegeplatz.
+K-43 | gor | 1966-08-02 | 1967-11-06 | struck 1992-07
+K-87 | gor | 1968 | 1968-12-28 | struck 1990-04
+K-25 | gor | 1968-07-31 | 1968-12-30 | struck 1991-06
+K-143 | gor | 1969-04-29 | 1969-10-31 | struck 1993-06
+K-313 | gor | 1969-07-16 | 1969-12-16 | struck 1992-07
+K-308 | gor | 1970-02-19 | 1970-09-20 | struck 1992-07
+K-302 | gor | 1970-07-11 | 1970-12-01 | struck 1993-06
+K-320 | gor | 1971-03-27 | 1971-09-15 | struck 1994-07
+K-325 | gor | 1971-06-04 | 1971-11-05 | struck 1991-06
+K-429 | gor | 1972-04-22 | 1972-09-15 | hulk 1987-03
+K-201 | gor | 1972-08-26 | 1972-12-26 | struck 1994-10
+
+= submarine | k452 | Charlie II-class cruise missile submarine, project 670M | U-Boot mit Marschflugkörpern der Charlie-II-Klasse, Projekt 670M | 104.9 x 9.6 | 84 | ch2
+rig One water-cooled nuclear reactor, steam turbines on one shaft. Eight Malakhit cruise missiles in the bow | Ein wassergekühlter Kernreaktor, Dampfturbinen auf einer Welle. Acht Marschflugkörper Malachit im Bug
+arms 4x533mm tt;2x400mm tt
+? Nine metres longer, for a missile that flew almost twice as far. | Neun Meter länger, für eine Rakete, die fast doppelt so weit flog.
+K-452 Novgorod Velikiy / K-452 Nowgorod Weliki | gor | 1973-07-25 | 1973-12-30 | struck 1998-05
+K-458 | gor | 1975-06-30 | 1975-12-29 | struck 1991-06
+K-479 | gor | 1977-05-06 | 1977-09-30 | struck 1992-07
+K-503 | gor | 1978-09-22 | 1978-12-31 | struck 1993-06
+K-508 | gor | 1979-10-03 | 1979-12-30 | struck 1995-08
+K-209 | gor | 1980-09-16 | 1980-12-30 | struck 1995-08
+
+= submarine | k38 | Victor I-class attack submarine, project 671 | Jagd-U-Boot der Victor-I-Klasse, Projekt 671 | 93.0 x 10.6 | 68 | vc1
+rig Two water-cooled nuclear reactors, steam turbines on one shaft | Zwei wassergekühlte Kernreaktoren, Dampfturbinen auf einer Welle
+arms 6x533mm tt
+? The first Soviet boats shaped entirely for speed under water, with one propeller and a hull like a drop. They were to hunt the American missile submarines. On 21 March 1984 the K-314 surfaced in the Sea of Japan under the carrier Kitty Hawk and collided with her. | Die ersten ganz für die Fahrt unter Wasser geformten sowjetischen Boote, mit einer Schraube und einem Rumpf wie ein Tropfen. Sie sollten die amerikanischen Raketen-U-Boote jagen. Am 21. März 1984 tauchte die K-314 im Japanischen Meer unter dem Flugzeugträger Kitty Hawk auf und stieß mit ihm zusammen.
+K-38 | len | 1966-07-28 | 1967-11-05 | struck 1991-06
+K-69 | len | 1967-12-28 | 1968-11-06 | struck 1991-06
+K-147 | len | 1968-06-17 | 1968-12-21 | struck 1997-09
+K-53 | len | 1969-03-17 | 1969-09-30 | struck 1993-06
+K-306 | len | 1969-06-07 | 1969-12-05 | struck 1991-06
+K-323 | len | 1970-03-14 | 1970-09-23 | struck 1993-06
+K-370 | len | 1970-06-26 | 1970-12-05 | struck 1993-06
+K-438 | len | 1971-03-23 | 1971-09-15 | struck 1995-08
+K-367 | len | 1971-07-02 | 1971-12-05 | struck 1994-07
+K-314 | len | 1972-03-28 | 1972-11-06 | struck 1989-03
+K-398 | len | 1972-08-02 | 1972-12-15 | struck 1995-08
+K-454 | len | 1973-05-05 | 1973-10-30 | struck 1994-07
+K-462 | len | 1973-09-01 | 1973-12-30 | struck 1993-06
+K-469 | len | 1974-06-10 | 1974-09-30 | struck 1993-06
+K-481 | len | 1974-09-09 | 1974-12-27 | struck 1992-07
+
+= submarine | k387 | Victor II-class attack submarine, project 671RT | Jagd-U-Boot der Victor-II-Klasse, Projekt 671RT | 102.0 x 10.6 | 91 | vc2
+rig Two water-cooled nuclear reactors, steam turbines on one shaft | Zwei wassergekühlte Kernreaktoren, Dampfturbinen auf einer Welle
+arms 4x533mm tt;2x650mm tt
+? Longer, quieter and with the new wide torpedo of 65 centimetres against large ships. | Länger, leiser und mit dem neuen weiten Torpedo von 65 Zentimetern gegen große Schiffe.
+K-387 | gor | 1972-09-02 | 1972-12-30 | struck 1995-08
+K-371 | gor | 1974-07-30 | 1974-09-30 | struck 1996-07
+K-467 | gor | 1976-05-07 | 1976-11-30 | struck 1997-09
+K-488 | gor | 1977-10-08 | 1978-09-29 | struck 1993-06
+K-495 | len | 1975-08-26 | 1975-12-31 | struck 1993-06
+K-513 | len | 1976-08-21 | 1976-12-27 | struck 1993-06
+K-517 | len | 1978-08-24 | 1978-12-31 | struck 1993-06
+
+= submarine | k524 | Victor III-class attack submarine, project 671RTM | Jagd-U-Boot der Victor-III-Klasse, Projekt 671RTM | 106.1 x 10.8 | 92 | vc3 rtm
+rig Two water-cooled nuclear reactors, steam turbines on one shaft with two propellers one behind the other | Zwei wassergekühlte Kernreaktoren, Dampfturbinen auf einer Welle mit zwei Schrauben hintereinander
+arms 4x533mm tt;2x650mm tt
+? The drop-shaped pod on the tail fin puzzled the West; it holds the cable of a sonar that is towed far behind the boat. In November 1983 the K-324 caught the towed sonar of an American frigate in her propeller off the coast of America and had to surface. | Der tropfenförmige Behälter auf der Heckflosse gab dem Westen Rätsel auf; er enthält das Kabel eines Sonars, das weit hinter dem Boot geschleppt wird. Im November 1983 geriet der K-324 vor Amerikas Küste das Schleppsonar einer amerikanischen Fregatte in die Schraube, und sie musste auftauchen.
+K-524 | len | 1977-07-31 | 1977-12-28 | struck 2002
+K-254 | len | 1979-09-06 | 1979-12-30 | struck 1998
+K-502 Volgograd / K-502 Wolgograd | len | 1980-08-17 | 1980-12-31 | struck 2000
+K-527 | len | 1981-07-24 | 1981-12-30 | struck 1999
+K-298 | len | 1982-07-14 | 1982-12-27 | struck 1998
+K-358 | len | 1983-07-15 | 1983-12-29 | struck 1998
+K-299 | len | 1984-06-29 | 1984-12-22 | struck 2000
+K-244 | len | 1985-07-09 | 1985-12-25 | struck 1998
+K-292 Perm | len | 1987-04-29 | 1987-11-27 | struck 2006
+K-388 Petrozavodsk / K-388 Petrosawodsk | len | 1988-06-03 | 1988-11-30 | struck 2016
+K-138 Obninsk | len | 1989-08-05 | 1990 | paid 2026-06
+K-414 Daniil Moskovsky / K-414 Daniil Moskowski | len | 1990-08-31 | 1990-12-30 | paid 2022-10-28
+B-448 Tambov / B-448 Tambow | len | 1991-10-17 | 1992-09-24 |
+K-247 | kom | 1978-08-13 | 1978-12-30 | struck 1996-07
+K-507 | kom | 1978-10-01 | 1979-11-30 | struck 1998-05
+K-492 | kom | 1979-06-28 | 1979-12-30 | struck 1996-07
+K-412 | kom | 1979-09-06 | 1979-12-30 | struck 1996-07
+K-251 | kom | 1980-05-03 | 1980-09-30 | struck 1998-05
+K-255 | kom | 1980-07-20 | 1980-12-28 | struck 1998
+K-324 | kom | 1980-09-07 | 1980-12-30 | struck 2000
+K-305 | kom | 1981-05-17 | 1981-09-30 | struck 1998-05
+K-355 | kom | 1981-08-08 | 1981-12-29 | struck 1998-05
+K-360 | kom | 1982-04-27 | 1982-09-29 | struck 1998-05
+K-218 | kom | 1982-07-24 | 1982 | struck 1998-05
+K-242 | kom | 1983-04-29 | 1983-10-25 | struck 1998-05
+K-264 | kom | 1984-06-08 | 1984-10-26 | struck 2003
+
+= submarine | k64 | Alfa-class attack submarine, project 705 | Jagd-U-Boot der Alfa-Klasse, Projekt 705 | 81.4 x 9.5 | 31 | alfa
+rig One nuclear reactor cooled by lead and bismuth, steam turbines on one shaft, 40 knots under water | Ein mit Blei und Wismut gekühlter Kernreaktor, Dampfturbinen auf einer Welle, getaucht 40 Knoten
+arms 6x533mm tt
+? The six sisters of the K-64: small interceptors of titanium with about thirty men, who all worked in one room. They could outrun most torpedoes of their time. But the metal in the reactor had to be kept hot in port as well, and that was their end. | Die sechs Schwestern der K-64: kleine Abfangjäger aus Titan mit etwa dreißig Mann, die alle in einem Raum arbeiteten. Sie konnten den meisten Torpedos ihrer Zeit davonlaufen. Das Metall im Reaktor musste aber auch im Hafen heiß bleiben, und daran scheiterten sie.
+K-316 | len | 1974-07-25 | 1978-09-30 | struck 1990-04
+K-373 | len | 1978-04-19 | 1979-12-29 | struck 1990-04
+K-463 | len | 1981-03-31 | 1981-12-30 | struck 1990-04
+K-123 | sev | 1976-04-04 | 1977-12-12 | struck 1996-07
+K-432 | sev | 1977-11-03 | 1978-12-31 | struck 1990-04
+K-493 | sev | 1980-09-21 | 1981-09-30 | struck 1990-04
+
+= submarine | k239 | Sierra I-class attack submarine, project 945 | Jagd-U-Boot der Sierra-I-Klasse, Projekt 945 | 107.2 x 12.3 | 61 | si1
+rig One water-cooled nuclear reactor, steam turbines on one shaft | Ein wassergekühlter Kernreaktor, Dampfturbinen auf einer Welle
+arms 4x533mm tt;4x650mm tt
+? A hull of titanium, light, strong and not magnetic, but so expensive that only two boats were built this way before the design was changed. On 11 February 1992 the K-276 collided with the American submarine Baton Rouge near Murmansk. | Ein Rumpf aus Titan, leicht, fest und nicht magnetisch, aber so teuer, dass nur zwei Boote so entstanden, bevor der Entwurf geändert wurde. Am 11. Februar 1992 stieß die K-276 bei Murmansk mit dem amerikanischen U-Boot Baton Rouge zusammen.
+K-239 Karp | gor | 1983-07-29 | 1984-09-29 | laid
+K-276 Kostroma | gor | 1986-07-26 | 1987-10-27 | laid
+
+! russia russian
+= submarine | k534 | Sierra II-class attack submarine, project 945A | Jagd-U-Boot der Sierra-II-Klasse, Projekt 945A | 110.6 x 12.3 | 65 | si2
+rig One water-cooled nuclear reactor, steam turbines on one shaft | Ein wassergekühlter Kernreaktor, Dampfturbinen auf einer Welle
+arms 6x533mm tt
+? The second pair of titanium boats, quieter and with a broad, flat sail. | Das zweite Paar der Titanboote, leiser und mit breitem, flachem Turm.
+K-534 Nizhny Novgorod / K-534 Nischni Nowgorod | gor | 1989-07-08 | 1990-12-26 |
+B-336 Pskov / B-336 Pskow | gor | 1992-07-28 | 1993-12-14 |
+
+! russia soviet
+= submarine | k284 | Akula-class attack submarine, project 971, of the Soviet navy | Jagd-U-Boot der Akula-Klasse, Projekt 971, der sowjetischen Marine | 110.3 x 13.8 | 73 | aku a971
+rig One water-cooled nuclear reactor, steam turbines on one shaft | Ein wassergekühlter Kernreaktor, Dampfturbinen auf einer Welle
+arms 4x533mm tt;4x650mm tt
+? The steel counterpart of the Sierra, cheaper and built on two yards. Her quietness surprised the West. The small wings and combs on the sail feel the trail that another submarine leaves in the water. | Das Gegenstück der Sierra aus Stahl, billiger und auf zwei Werften gebaut. Seine Ruhe überraschte den Westen. Die kleinen Flügel und Kämme am Turm spüren die Spur, die ein anderes U-Boot im Wasser hinterlässt.
+K-263 Barnaul | kom | 1986-05-28 | 1987-12-30 | struck 2013
+K-322 Kashalot / K-322 Kaschalot | kom | 1987-07-18 | 1988-12-30 | struck 2019
+K-391 Bratsk | kom | 1989-04-14 | 1989-12-29 |
+K-331 Magadan | kom | 1990-06-23 | 1990-12-23 |
+K-480 Ak Bars | sev | 1988-04-16 | 1988-12-29 | struck 2002
+K-317 Pantera | sev | 1990-05-21 | 1990-12-27 |
+K-461 Volk / K-461 Wolk | sev | 1991-06-11 | 1991-12-29 |
+
+! russia russian
+= submarine | k335 | Akula-class attack submarine, project 971, of the Russian navy | Jagd-U-Boot der Akula-Klasse, Projekt 971, der russischen Marine | 113.1 x 13.8 | 73 | aku a971
+rig One water-cooled nuclear reactor, steam turbines on one shaft | Ein wassergekühlter Kernreaktor, Dampfturbinen auf einer Welle
+arms 4x533mm tt;4x650mm tt
+? Boats that were finished for Russia, improved step by step; the Gepard is three metres longer. The Nerpa waited 15 years on the slip. On trials in November 2008 gas against fire flooded two compartments by mistake and 20 people died. Later she served India as Chakra. | Boote, die für Russland fertig wurden, Schritt für Schritt verbessert; die Gepard ist drei Meter länger. Die Nerpa lag 15 Jahre auf der Helling. Bei der Erprobung im November 2008 strömte aus Versehen Löschgas in zwei Abteilungen, 20 Menschen starben. Später diente sie Indien als Chakra.
+K-419 Kuzbass / K-419 Kusbass | kom | 1992-05-18 | 1992-12-31 |
+K-295 Samara | kom | 1994-08-05 | 1995-07-17 |
+K-152 Nerpa | kom | 2006-06-30 | 2009-12-28 |
+K-328 Leopard | sev | 1992-06-28 | 1992-12-30 |
+K-154 Tigr | sev | 1993-06-26 | 1993-12-29 |
+K-157 Vepr / K-157 Wepr | sev | 1994-12-10 | 1995-11-25 |
+K-335 Gepard | sev | 1999-09-17 | 2001-12-03 |
+
+! russia soviet
+= submarine | tk208 | Typhoon-class missile submarine, project 941 | Raketen-U-Boot der Typhoon-Klasse, Projekt 941 | 172.0 x 23.3 | 163 | typ t941
+rig Two water-cooled nuclear reactors, steam turbines on two shafts, 27 knots under water. 20 R-39 ballistic missiles | Zwei wassergekühlte Kernreaktoren, Dampfturbinen auf zwei Wellen, getaucht 27 Knoten. 20 ballistische Raketen R-39
+arms 6x533mm tt
+? The sisters of the TK-208, the largest submarines ever built. Two long pressure hulls lie side by side under one skin, with the missiles between them in front of the sail. They could break through thick ice, and inside there were a small pool and a sauna. A seventh, the TK-210, was never finished. | Die Schwestern der TK-208, die größten je gebauten U-Boote. Zwei lange Druckkörper liegen unter einer Haut nebeneinander, dazwischen vor dem Turm die Raketen. Sie konnten dickes Eis durchbrechen, und innen gab es ein kleines Schwimmbecken und eine Sauna. Ein siebtes, die TK-210, wurde nie fertig.
+TK-202 | sev | 1982-09-23 | 1983-12-28 | struck 2000
+TK-12 Simbirsk | sev | 1983-12-17 | 1984-12-26 | struck 2005
+TK-13 | sev | 1985-04-30 | 1985-12-26 | struck 1998
+TK-17 Arkhangelsk / TK-17 Archangelsk | sev | 1986-12-12 | 1987-12-15 | struck 2013
+TK-20 Severstal / TK-20 Sewerstal | sev | 1989-04-11 | 1989-12-19 | struck 2013
+
+= submarine | k525 | Oscar I-class cruise missile submarine, project 949 | U-Boot mit Marschflugkörpern der Oscar-I-Klasse, Projekt 949 | 144.0 x 18.2 | 107 | o949
+rig Two water-cooled nuclear reactors, steam turbines on two shafts. 24 Granit cruise missiles in the sides | Zwei wassergekühlte Kernreaktoren, Dampfturbinen auf zwei Wellen. 24 Marschflugkörper Granit in den Seiten
+arms 4x533mm tt;4x650mm tt
+? Hunters of aircraft carriers. The missiles, as large as small aircraft, stand slanting between the two hulls, under six lids on each side. That is why the boats are so broad. | Jäger der Flugzeugträger. Die Raketen, groß wie kleine Flugzeuge, stehen schräg zwischen den beiden Hüllen, unter sechs Deckeln auf jeder Seite. Deshalb sind die Boote so breit.
+K-525 Arkhangelsk / K-525 Archangelsk | sev | 1980-05-03 | 1980-12-30 | struck 1996-07-31
+K-206 Murmansk | sev | 1982-12-10 | 1983-11-30 | struck 1998-01-07
+
+! russia russian
+= submarine | kursk | Oscar II-class cruise missile submarine, project 949A | U-Boot mit Marschflugkörpern der Oscar-II-Klasse, Projekt 949A | 154.8 x 18.2 | 109 | osc o949a
+rig Two water-cooled nuclear reactors, steam turbines on two shafts. 24 Granit cruise missiles in the sides | Zwei wassergekühlte Kernreaktoren, Dampfturbinen auf zwei Wellen. 24 Marschflugkörper Granit in den Seiten
+arms 4x533mm tt;4x650mm tt
+? The sisters of the Kursk, ten metres longer than the first two boats. Another sister, begun but not finished, became the Belgorod. | Die Schwestern der Kursk, zehn Meter länger als die ersten beiden Boote. Aus einer weiteren, begonnenen Schwester wurde die Belgorod.
+K-148 Krasnodar | sev | 1985-03-03 | 1986-09-30 | struck 1998-07
+K-173 Krasnoyarsk / K-173 Krasnojarsk | sev | 1986-03-27 | 1986-12-31 | struck 2010
+K-132 Irkutsk | sev | 1987-12-29 | 1988-12-30 | refit
+K-119 Voronezh / K-119 Woronesch | sev | 1988-12-16 | 1989-12-29 |
+K-410 Smolensk | sev | 1990-01-20 | 1990-12-22 |
+K-442 Chelyabinsk / K-442 Tscheljabinsk | sev | 1990-06-18 | 1990-12-28 |
+K-456 Tver / K-456 Twer | sev | 1991-06-28 | 1992-08-18 |
+K-266 Orel / K-266 Orjol | sev | 1992-05-22 | 1992-12-30 |
+K-186 Omsk | sev | 1993-05-10 | 1993-12-10 |
+K-150 Tomsk | sev | 1996-07-20 | 1996-12-30 |
+
+= submarine | belgorod | Special mission submarine Belgorod, project 09852 | U-Boot Belgorod für Sonderaufträge, Projekt 09852 | 184.0 x 18.2 | ? | belg
+rig Two water-cooled nuclear reactors, steam turbines on two shafts. Six Poseidon nuclear torpedoes | Zwei wassergekühlte Kernreaktoren, Dampfturbinen auf zwei Wellen. Sechs Atomtorpedos Poseidon
+? Begun in 1992 as a sister of the Kursk, then made some thirty metres longer. She is the longest submarine in service. She carries small deep-sea boats and is the first with the Poseidon, a torpedo with a reactor of its own. How she looks below the waterline is hardly known, so the model is partly a guess. | 1992 als Schwester der Kursk begonnen, dann um etwa dreißig Meter verlängert. Sie ist das längste U-Boot im Dienst. Sie trägt kleine Tiefseeboote und als erste die Poseidon, einen Torpedo mit eigenem Reaktor. Wie sie unter der Wasserlinie aussieht, ist kaum bekannt, das Modell ist daher teilweise geraten.
+BS-329 Belgorod | sev | 2019-04-23 | 2022-07-08 | serve
+
+= submarine | k560 | Yasen-class attack submarine, project 885 | Jagd-U-Boot der Jassen-Klasse, Projekt 885 | 139.2 x 13.0 | 85 | y885
+rig One water-cooled nuclear reactor, steam turbines on one shaft. Eight shafts for 32 cruise missiles | Ein wassergekühlter Kernreaktor, Dampfturbinen auf einer Welle. Acht Schächte für 32 Marschflugkörper
+arms 10x533mm tt
+? One type for all tasks: hunting submarines, sinking ships, hitting targets on land. A large round sonar fills the bow, so the torpedo tubes lie in the sides. From the Kazan on the boats are shorter and quieter. At the end of 2026 four more are being built and tested. | Ein Typ für alle Aufgaben: U-Boote jagen, Schiffe versenken, Ziele an Land treffen. Ein großes rundes Sonar füllt den Bug, deshalb liegen die Torpedorohre in den Seiten. Ab der Kasan sind die Boote kürzer und leiser. Ende 2026 werden vier weitere gebaut und erprobt.
+K-560 Severodvinsk / K-560 Sewerodwinsk | sev | 2010-06-15 | 2013-12-30 | serve
+K-561 Kazan / K-561 Kasan | sev | 2017 | 2021-05 | serve
+K-573 Novosibirsk / K-573 Nowosibirsk | sev | 2019-12-25 | 2021-12-21 | serve
+K-571 Krasnoyarsk / K-571 Krasnojarsk | sev | 2021-07-30 | 2023 | serve
+K-564 Arkhangelsk / K-564 Archangelsk | sev | 2023-11-29 | 2024-12-26 | serve
+K-572 Perm | sev | 2025-03-27 | 2026-11-27 | serve
+
+= submarine | k535 | Borei-class missile submarine, project 955 | Raketen-U-Boot der Borei-Klasse, Projekt 955 | 170.0 x 13.5 | 107 | b955
+rig One water-cooled nuclear reactor, steam turbines and a pump jet. 16 Bulava ballistic missiles | Ein wassergekühlter Kernreaktor, Dampfturbinen und ein Pumpstrahlantrieb. 16 ballistische Raketen Bulawa
+arms 8x533mm tt
+? The successors of the Typhoon and Delta, and the first Russian submarines with a pump jet. Parts of unfinished older boats went into the hulls. The sail leans forward. The first boat was launched as Yury Dolgoruky and is called St Petersburg today. | Die Nachfolger der Typhoon und der Delta und die ersten russischen U-Boote mit Pumpstrahlantrieb. In den Rümpfen stecken Teile unfertiger älterer Boote. Der Turm neigt sich nach vorn. Das erste Boot lief als Juri Dolgoruki vom Stapel und heißt heute Sankt Petersburg.
+K-535 Yury Dolgoruky / K-535 Juri Dolgoruki | sev | 2008-02-12 | 2012-12-29 | serve
+K-550 Alexander Nevsky / K-550 Alexander Newski | sev | 2010-12-02 | 2013-12-23 | serve
+K-551 Vladimir Monomakh / K-551 Wladimir Monomach | sev | 2012-12-30 | 2014-12-10 | serve
+
+= submarine | k549 | Borei-A-class missile submarine, project 955A | Raketen-U-Boot der Borei-A-Klasse, Projekt 955A | 170.0 x 13.5 | 107 | b955
+rig One water-cooled nuclear reactor, steam turbines and a pump jet. 16 Bulava ballistic missiles | Ein wassergekühlter Kernreaktor, Dampfturbinen und ein Pumpstrahlantrieb. 16 ballistische Raketen Bulawa
+arms 8x533mm tt
+? The improved Borei: smoother, quieter, with an upright sail and tail fins that turn as a whole. Two more, the Dmitry Donskoy and the Knyaz Potemkin, are being built. | Die verbesserte Borei: glatter, leiser, mit senkrechtem Turm und Heckrudern, die sich als Ganzes drehen. Zwei weitere, die Dmitri Donskoi und die Knjas Potjomkin, sind im Bau.
+K-549 Knyaz Vladimir / K-549 Knjas Wladimir | sev | 2017-11-17 | 2020 | serve
+K-552 Knyaz Oleg / K-552 Knjas Oleg | sev | 2020-07-16 | 2021-12-21 | serve
+K-553 Generalissimus Suvorov / K-553 Generalissimus Suworow | sev | 2021-12-25 | 2022-12-26 | serve
+K-554 Imperator Aleksandr III / K-554 Imperator Alexander III. | sev | 2022-12-29 | 2023-11-28 | serve
+K-555 Knyaz Pozharsky / K-555 Knjas Poscharski | sev | 2024-02-03 | 2025-07-24 | serve
+
+= submarine | khabarovsk | Special mission submarine Khabarovsk, project 09851 | U-Boot Chabarowsk für Sonderaufträge, Projekt 09851 | 135.0 x 13.5 | ? | khab
+rig One water-cooled nuclear reactor, steam turbines and a pump jet. Poseidon nuclear torpedoes | Ein wassergekühlter Kernreaktor, Dampfturbinen und ein Pumpstrahlantrieb. Atomtorpedos Poseidon
+? The first submarine built from the start for the Poseidon torpedo. She was begun in 2014, launched in November 2025 and went to sea for trials in August 2026. Hardly any photographs exist, so the model is partly a guess. | Das erste U-Boot, das von Anfang an für den Torpedo Poseidon gebaut wurde. Es wurde 2014 begonnen, lief im November 2025 vom Stapel und ging im August 2026 zur Erprobung in See. Es gibt kaum Fotos, das Modell ist daher teilweise geraten.
+Khabarovsk / Chabarowsk | sev | 2025-11 |  | trials
+
+! russia soviet
+= submarine | as23 | Deep-sea station, project 1851 | Tiefseestation, Projekt 1851 | 40.0 x 5.3 | 6 | s1851
+rig One small nuclear reactor | Ein kleiner Kernreaktor
+? Small boats of titanium for secret work on the sea floor, which a large submarine carries under her hull to the place. Little about them is published; the model follows a few photographs. | Kleine Boote aus Titan für geheime Arbeiten am Meeresgrund, die ein großes U-Boot unter dem Rumpf an ihren Einsatzort trägt. Wenig ist über sie bekannt; das Modell folgt einzelnen Fotos.
+AS-23 | lena | 1983-09-30 | 1986-12-30 |
+AS-21 | lena | 1991-04-29 | 1991-12-28 |
+AS-35 | lena | 1994-09-29 | 1995-10-12 |
+
+= submarine | as13 | Deep-sea station, project 1910 Kashalot | Tiefseestation, Projekt 1910 Kaschalot | 69.0 x 7.0 | 36 | s1910
+rig One nuclear reactor, small additional propellers to hover over the sea floor | Ein Kernreaktor, kleine zusätzliche Schrauben zum Schweben über dem Meeresgrund
+? NATO calls them Uniform. They dive far deeper than fighting submarines and can stand on the bottom. Little about them is published; the model follows a few photographs. | Die NATO nennt sie Uniform. Sie tauchen viel tiefer als Kampf-U-Boote und können auf dem Grund stehen. Wenig ist über sie bekannt; das Modell folgt einzelnen Fotos.
+AS-13 | lena | 1982-11-25 | 1986-12-31 |
+AS-15 | lena | 1988-04-29 | 1991-12-30 |
+AS-33 | lena | 1993-11-23 | 1994-12-16 |
+
+! russia russian
+= submarine | as31 | Deep-sea station Losharik, project 10831 | Tiefseestation Loscharik, Projekt 10831 | 69.0 x 7.0 | 25 | s10831 losh
+rig One nuclear reactor | Ein Kernreaktor
+? Her pressure hull is a row of balls of titanium, so she can work at great depth; the nickname comes from a horse made of juggling balls in a Soviet cartoon. On 1 July 2019 fire broke out near the coast of the Barents Sea and 14 men died. Her size and shape are secret, the model is a guess after a few photographs. | Ihr Druckkörper ist eine Reihe von Kugeln aus Titan, so kann sie in großer Tiefe arbeiten; der Spitzname stammt von einem Pferd aus Jonglierbällen in einem sowjetischen Trickfilm. Am 1. Juli 2019 brach vor der Küste der Barentssee Feuer aus, 14 Mann starben. Größe und Form sind geheim, das Modell ist nach wenigen Fotos geschätzt.
+AS-31 Losharik / AS-31 Loscharik | sev | 2003-08-05 |  |
+
+! britain white
+
+= submarine | dreadnoughts101 | Attack submarine Dreadnought | Jagd-U-Boot Dreadnought | 81.1 x 9.8 | 88 | drea
+rig One American S5W nuclear reactor, steam turbines on one shaft | Ein amerikanischer Kernreaktor S5W, Dampfturbinen auf einer Welle
+arms 6x21in tt
+? The first British nuclear submarine. Bow and middle were British, the stern with the reactor came from the United States; the crew called the bulkhead between them Checkpoint Charlie. On 3 March 1971 she came up through the ice at the North Pole, the first British submarine to do so. | Das erste britische Atom-U-Boot. Bug und Mitte waren britisch, das Heck mit dem Reaktor kam aus den Vereinigten Staaten; die Besatzung nannte das Schott dazwischen Checkpoint Charlie. Am 3. März 1971 tauchte sie als erstes britisches U-Boot am Nordpol durch das Eis auf.
+Dreadnought (S101) | bar | 1960-10-21 | 1963-04-17 | paid 1982
+
+= submarine | conqueror | Valiant- and Churchill-class attack submarine | Jagd-U-Boot der Valiant- und Churchill-Klasse | 86.9 x 10.1 | 103 | vali
+rig One PWR1 nuclear reactor, steam turbines on one shaft | Ein Kernreaktor PWR1, Dampfturbinen auf einer Welle
+arms 6x21in tt
+? The first class with a British reactor, and the sisters of the Conqueror. The Churchill tried the first pump jet at sea. The Courageous lies afloat at Devonport and is the only nuclear submarine in Britain that visitors can enter. | Die erste Klasse mit britischem Reaktor und die Schwestern der Conqueror. Die Churchill erprobte den ersten Pumpstrahlantrieb auf See. Die Courageous liegt schwimmend in Devonport und ist das einzige Atom-U-Boot in Großbritannien, das Besucher betreten können.
+Valiant (S102) | bar | 1963-12-03 | 1966-07-18 | paid 1994-06
+Warspite (S103) | bar | 1965-09-25 | 1967-04-18 | paid 1991-06
+Churchill (S46) | bar | 1968-12-20 | 1970-07-15 | paid 1991-02
+Courageous (S50) | bar | 1970-03-07 | 1971-10-16 | paid 1992-04, devon
+
+= submarine | swiftsure126 | Swiftsure-class attack submarine | Jagd-U-Boot der Swiftsure-Klasse | 82.9 x 9.8 | 97 | swif
+rig One PWR1 nuclear reactor, steam turbines and a pump jet | Ein Kernreaktor PWR1, Dampfturbinen und ein Pumpstrahlantrieb
+arms 5x21in tt
+? Shorter and fuller than the class before, with the diving planes low on the bow, so they dived deeper and ran faster. In 1999 the Splendid was the first British ship to fire Tomahawk missiles in war, against Yugoslavia. | Kürzer und völliger als die Klasse davor, mit den Tiefenrudern tief am Bug, deshalb tauchten sie tiefer und liefen schneller. 1999 schoss die Splendid als erstes britisches Schiff im Krieg Tomahawk ab, gegen Jugoslawien.
+Swiftsure (S126) | bar | 1971-09-07 | 1973-04-17 | paid 1992-05
+Sovereign (S108) | bar | 1973-02-17 | 1974-07-11 | paid 2006-09
+Superb (S109) | bar | 1974-11-30 | 1976-11-13 | paid 2008-09
+Sceptre (S104) | bar | 1976-11-20 | 1978-02-14 | paid 2010
+Spartan (S105) | bar | 1978-04-07 | 1979-09-22 | paid 2006-01
+Splendid (S106) | bar | 1979-10-05 | 1981-03-21 | paid 2004
+
+= submarine | trafalgar107 | Trafalgar-class attack submarine | Jagd-U-Boot der Trafalgar-Klasse | 85.4 x 9.8 | 97 | traf
+rig One PWR1 nuclear reactor, steam turbines and a pump jet, on the Trafalgar a propeller | Ein Kernreaktor PWR1, Dampfturbinen und ein Pumpstrahlantrieb, auf der Trafalgar eine Schraube
+arms 5x21in tt
+? The hull is covered with rubber tiles that swallow sound. The Trafalgar alone kept a propeller with seven blades instead of the pump jet. The Triumph fired missiles at Afghanistan in 2001 and Libya in 2011 and was the last of the class to leave the fleet, in July 2025. | Den Rumpf bedecken Gummifliesen, die Schall schlucken. Die Trafalgar behielt als einzige eine Schraube mit sieben Flügeln statt des Pumpstrahlantriebs. Die Triumph beschoss 2001 Afghanistan und 2011 Libyen und verließ die Flotte im Juli 2025 als letzte der Klasse.
+Trafalgar (S107) | bar | 1981-07-01 | 1983-05-27 | paid 2009-12
+Turbulent (S87) | bar | 1982-12-01 | 1984-04-28 | paid 2012-07
+Tireless (S88) | bar | 1984-03-17 | 1985-10-05 | paid 2014-06
+Torbay (S90) | bar | 1985-03-08 | 1987-02-07 | paid 2017-07
+Trenchant (S91) | bar | 1986-11-03 | 1989-01-14 | paid 2022-05
+Talent (S92) | bar | 1988-04-15 | 1990-05-12 | paid 2022-05
+Triumph (S93) | bar | 1991-02-16 | 1991-10-12 | paid 2025-07
+
+= submarine | astute119 | Astute-class attack submarine | Jagd-U-Boot der Astute-Klasse | 97.0 x 11.3 | 98 | astu astn
+rig One PWR2 nuclear reactor that never needs new fuel, steam turbines and a pump jet | Ein Kernreaktor PWR2, der nie neuen Brennstoff braucht, Dampfturbinen und ein Pumpstrahlantrieb
+arms 6x21in tt
+? The largest British attack submarines, with room for 38 torpedoes and Tomahawk missiles. Cameras on masts replace the periscope. The seventh and last boat, the Achilles, is being built at Barrow; she was first to be called Agincourt. | Die größten britischen Jagd-U-Boote, mit Platz für 38 Torpedos und Tomahawk. Kameras an Masten ersetzen das Sehrohr. Das siebte und letzte Boot, die Achilles, entsteht in Barrow; sie sollte zuerst Agincourt heißen.
+Astute (S119) | bar | 2007-06 | 2010-08-27 | serve
+Ambush (S120) | bar | 2011-01-06 | 2013-03-01 | serve
+Artful (S121) | bar | 2014-05-17 | 2016-03-18 | serve
+Audacious (S122) | bar | 2017-04-28 | 2021-09 | serve
+Anson (S123) | bar | 2021-04 | 2022-08-31 | serve
+Agamemnon (S124) | bar | 2024-10 | 2025-09-22 | serve
+
+= submarine | resolutions22 | Resolution-class missile submarine | Raketen-U-Boot der Resolution-Klasse | 129.5 x 10.1 | 143 | reso
+rig One PWR1 nuclear reactor, steam turbines on one shaft. 16 Polaris missiles | Ein Kernreaktor PWR1, Dampfturbinen auf einer Welle. 16 Polaris-Raketen
+arms 6x21in tt
+? They took over the British nuclear deterrent from the bombers. From 1969 one of the four was always at sea. The missiles came from the United States, the warheads from Britain. | Sie übernahmen die britische atomare Abschreckung von den Bombern. Ab 1969 war immer eines der vier Boote auf See. Die Raketen kamen aus den Vereinigten Staaten, die Sprengköpfe aus Großbritannien.
+Resolution (S22) | bar | 1966-09-15 | 1967-10-02 | paid 1994-10
+Repulse (S23) | bar | 1967-11-04 | 1968-09-28 | paid 1996-08
+Renown (S26) | birk | 1967-02-25 | 1968-11-15 | paid 1996-02
+Revenge (S27) | birk | 1968-03-15 | 1969-12-04 | paid 1995-05
+
+= submarine | vanguard28 | Vanguard-class missile submarine | Raketen-U-Boot der Vanguard-Klasse | 149.3 x 12.8 | 143 | vang
+rig One PWR2 nuclear reactor, steam turbines and a pump jet. 16 Trident missiles | Ein Kernreaktor PWR2, Dampfturbinen und ein Pumpstrahlantrieb. 16 Trident-Raketen
+arms 4x21in tt
+? The largest submarines Britain has built. Early in February 2009 the Vanguard and the French Le Triomphant ran into each other in the Atlantic, because each was too quiet for the other. A new class, again led by a Dreadnought, is being built to follow them. | Die größten U-Boote, die Großbritannien gebaut hat. Anfang Februar 2009 stießen die Vanguard und die französische Le Triomphant im Atlantik zusammen, weil jede für die andere zu leise war. Als Nachfolger ist eine neue Klasse im Bau, wieder mit einer Dreadnought als erstem Boot.
+Vanguard (S28) | bar | 1992-03-04 | 1993-08-14 | serve
+Victorious (S29) | bar | 1993-09-29 | 1995-01-07 | serve
+Vigilant (S30) | bar | 1995-10-14 | 1996-11-02 | serve
+Vengeance (S31) | bar | 1998-09-19 | 1999-11-27 | serve
+
+! france french
+= submarine | redoutable611 | Le Redoutable-class missile submarine | Raketen-U-Boot der Klasse Le Redoutable | 128.0 x 10.6 | 135 | redo infl
+rig One nuclear reactor, steam turbines and electric drive on one shaft. 16 ballistic missiles | Ein Kernreaktor, Dampfturbinen und elektrischer Antrieb auf einer Welle. 16 ballistische Raketen
+arms 4x55cm tt
+? France built its missile submarines without help from abroad, reactor, missiles and warheads. Charles de Gaulle watched the launch of the first in Cherbourg. The Inflexible was finished years later to an improved design. | Frankreich baute seine Raketen-U-Boote ohne fremde Hilfe, vom Reaktor bis zu Raketen und Sprengköpfen. Charles de Gaulle sah in Cherbourg dem Stapellauf des ersten zu. Die Inflexible entstand Jahre später nach verbessertem Entwurf.
+Le Redoutable (S611) | cher | 1967-03-29 | 1971-12-01 | paid 1991-12, cite 2002
+Le Terrible (S612) | cher | 1969-12-12 | 1973-01-01 | paid 1996-07
+Le Foudroyant (S610) | cher | 1971-12-04 | 1974-06-06 | paid 1998-04
+L’Indomptable (S613) | cher | 1974-09-17 | 1976-12-23 | paid 2005-05
+Le Tonnant (S614) | cher | 1977-09-17 | 1980-05-03 | paid 1999-09
+L’Inflexible (S615) | cher | 1982-06-23 | 1985-04-01 | paid 2008-01
+
+= submarine | triomphant616 | Le Triomphant-class missile submarine | Raketen-U-Boot der Klasse Le Triomphant | 138.0 x 12.5 | 111 | trio
+rig One K15 nuclear reactor, turbines, electric drive and a pump jet. 16 ballistic missiles | Ein Kernreaktor K15, Turbinen, elektrischer Antrieb und ein Pumpstrahlantrieb. 16 ballistische Raketen
+arms 4x21in tt
+? Built to be many times quieter than the class before. One of the four is always at sea. Today they carry the M51 missile. | Gebaut, um um ein Vielfaches leiser zu sein als die Klasse davor. Eines der vier Boote ist immer auf See. Heute tragen sie die Rakete M51.
+Le Triomphant (S616) | cher | 1994-03-26 | 1997-03-21 | serve
+Le Téméraire (S617) | cher | 1998-01-21 | 1999-12-23 | serve
+Le Vigilant (S618) | cher | 2003-09-19 | 2004 | serve
+Le Terrible (S619) | cher | 2008-03-21 | 2010-09-27 | serve
+
+= submarine | rubis601 | Rubis-class attack submarine | Jagd-U-Boot der Rubis-Klasse | 72.1 x 7.6 | 66 | rubi rubg
+rig One small nuclear reactor, turbines and electric drive on one shaft. Exocet missiles from the torpedo tubes | Ein kleiner Kernreaktor, Turbinen und elektrischer Antrieb auf einer Welle. Exocet aus den Torpedorohren
+arms 4x21in tt
+? The smallest nuclear attack submarines in any navy. The reactor and its steam generator stand in one block, which kept the hull short. | Die kleinsten atomaren Jagd-U-Boote aller Marinen. Reaktor und Dampferzeuger bilden einen Block, deshalb blieb der Rumpf kurz.
+Rubis (S601) | cher | 1979-07-07 | 1983-02-23 | paid 2022
+Saphir (S602) | cher | 1981-09-01 | 1984-07-06 | paid 2019
+Casabianca (S603) | cher | 1984-12-22 | 1987-05-13 | paid 2023
+Émeraude (S604) | cher | 1986-04-12 | 1988-09-15 | paid 2024
+
+= submarine | amethyste605 | Améthyste-class attack submarine | Jagd-U-Boot der Améthyste-Klasse | 73.6 x 7.6 | 66 | amet rubg
+rig One small nuclear reactor, turbines and electric drive on one shaft. Exocet missiles from the torpedo tubes | Ein kleiner Kernreaktor, Turbinen und elektrischer Antrieb auf einer Welle. Exocet aus den Torpedorohren
+arms 4x21in tt
+? The Rubis class with a longer bow and a new shape that made it much quieter. Fire destroyed the front of the Perle in dock in June 2020; the yard welded on the bow of the retired Saphir. | Die Rubis-Klasse mit längerem Bug und neuer, viel leiserer Form. Im Juni 2020 zerstörte Feuer im Dock das Vorschiff der Perle; die Werft schweißte ihr den Bug der ausgemusterten Saphir an.
+Améthyste (S605) | cher | 1988-05-14 | 1992-03-03 | serve
+Perle (S606) | cher | 1990-09-22 | 1993-07-07 | paid 2026-06
+
+= submarine | suffren635 | Suffren-class attack submarine | Jagd-U-Boot der Suffren-Klasse | 99.5 x 8.8 | 60 | suff sufa
+rig One K15 nuclear reactor, turbines, electric drive and a pump jet. Cruise missiles from the torpedo tubes | Ein Kernreaktor K15, Turbinen, elektrischer Antrieb und ein Pumpstrahlantrieb. Marschflugkörper aus den Torpedorohren
+arms 4x21in tt
+? The rudders at the stern form an X, which lets the boat turn quickly near the bottom. Commandos can leave through a hangar behind the sail. Two more, the Rubis and the Casabianca, are being built. | Die Ruder am Heck bilden ein X, damit kann das Boot nahe am Grund schnell drehen. Kampfschwimmer können durch einen Hangar hinter dem Turm aussteigen. Zwei weitere, die Rubis und die Casabianca, sind im Bau.
+Suffren (S635) | cher | 2019-08-01 | 2022-06-03 | serve
+Duguay-Trouin (S636) | cher | 2022-09-09 | 2024-04-04 | serve
+Tourville (S637) | cher | 2023-07-20 | 2025-07-04 | serve
+De Grasse (S638) | cher |  | 2026-11-20 | serve
+
+! china china
+= submarine | han401 | Han-class attack submarine, type 091 | Jagd-U-Boot der Han-Klasse, Typ 091 | 98.0 x 9.0 | 75 | c401
+rig One nuclear reactor, turbines and electric drive on one shaft | Ein Kernreaktor, Turbinen und elektrischer Antrieb auf einer Welle
+arms 6x533mm tt
+? The first Chinese nuclear submarine was launched during the Cultural Revolution and was a loud boat with many faults, in service only after years of trials. The first two are eight metres shorter than the others. Changzheng means Long March. | Das erste chinesische Atom-U-Boot lief während der Kulturrevolution vom Stapel, war laut und voller Mängel und kam erst nach Jahren der Erprobung in Dienst. Die ersten beiden sind acht Meter kürzer als die übrigen. Changzheng heißt Langer Marsch.
+Changzheng 1 (401) | huld | 1970-12-26 | 1974-08-01 | struck 2001
+Changzheng 2 (402) | huld | 1977 | 1980-12-30 | struck 2005
+Changzheng 3 (403) | huld | 1983 | 1984-12-25 |
+Changzheng 4 (404) | huld | 1987 | 1988 |
+Changzheng 5 (405) | huld | 1990-04-08 | 1990-12 |
+
+= submarine | xia406 | Xia-class missile submarine, type 092 | Raketen-U-Boot der Xia-Klasse, Typ 092 | 120.0 x 10.6 | 100 | c406
+rig One nuclear reactor, turbines and electric drive on one shaft. Twelve JL-1 ballistic missiles | Ein Kernreaktor, Turbinen und elektrischer Antrieb auf einer Welle. Zwölf ballistische Raketen JL-1
+arms 6x533mm tt
+? China’s first missile submarine and the only one of her class. She went to sea rarely and is not known to have made a regular patrol. | Chinas erstes Raketen-U-Boot und das einzige seiner Klasse. Sie fuhr selten zur See, von einer regelrechten Patrouille ist nichts bekannt.
+Changzheng 6 (406) | huld | 1981-04-30 | 1983-08-01 |
+
+= submarine | shang407 | Shang-class attack submarine, type 093 | Jagd-U-Boot der Shang-Klasse, Typ 093 | 107.0 x 11.0 | 100 | c407 cfleet
+rig One or two nuclear reactors, steam turbines on one shaft | Ein oder zwei Kernreaktoren, Dampfturbinen auf einer Welle
+arms 6x533mm tt
+? The second generation. China publishes neither numbers nor dates of its submarines, so all details rest on photographs and foreign estimates. Some sources count six boats of the older kind, others nine. | Die zweite Generation. China veröffentlicht weder Nummern noch Daten seiner U-Boote, alle Angaben beruhen auf Fotos und fremden Schätzungen. Manche Quellen zählen sechs Boote der älteren Art, andere neun.
+Changzheng 7 (407) | huld | 2002-12-24 | 2006-12 |
+Changzheng 8 (408) | huld | 2003-12 | 2007-03-08 |
+Changzheng 9 (409) | huld | 2010 | 2012 |
+Changzheng 10 (410) | huld | 2013 | 2015 |
+
+= submarine | shang093b | Shang-class submarine with missile shafts, type 093B | U-Boot der Shang-Klasse mit Raketenschächten, Typ 093B | 110.0 x 11.0 | 100 | cfleet
+rig One or two nuclear reactors, steam turbines and a pump jet. Probably 24 upright shafts for cruise missiles | Ein oder zwei Kernreaktoren, Dampfturbinen und ein Pumpstrahlantrieb. Wahrscheinlich 24 senkrechte Schächte für Marschflugkörper
+arms 6x533mm tt
+? Seen on satellite pictures from 2022 on. At least six had been launched by 2026. Their numbers and names are not known, so one page stands for all of them. | Seit 2022 auf Satellitenbildern zu sehen. Bis 2026 waren mindestens sechs vom Stapel gelaufen. Nummern und Namen sind nicht bekannt, eine Seite steht deshalb für alle.
+Type 093B / Typ 093B | huld | 2022 |  |
+
+= submarine | jin411 | Jin-class missile submarine, type 094 | Raketen-U-Boot der Jin-Klasse, Typ 094 | 137.0 x 12.5 | 140 | c409 cfleet
+rig Two nuclear reactors, steam turbines on one shaft. Twelve JL-2 or JL-3 ballistic missiles | Zwei Kernreaktoren, Dampfturbinen auf einer Welle. Zwölf ballistische Raketen JL-2 oder JL-3
+arms 6x533mm tt
+? With this class China has missile submarines on regular patrol for the first time. The missiles stand under a high hump behind the sail. Six boats are in service, one of them without a known number; numbers and dates are foreign estimates. | Mit dieser Klasse hat China erstmals Raketen-U-Boote auf regelmäßiger Patrouille. Die Raketen stehen unter einem hohen Buckel hinter dem Turm. Sechs Boote sind im Dienst, eines ohne bekannte Nummer; Nummern und Daten sind fremde Schätzungen.
+Changzheng 11 (411) | huld | 2004-07-28 | 2007-03 |
+Changzheng 13 (413) | huld | 2006 | 2009-10-01 |
+Changzheng 12 (412) | huld | 2009-12 | 2011 |
+Changzheng 14 (414) | huld | 2011 | 2012 |
+Changzheng 20 (420) | huld | 2014 | 2019 |
+
+! india india
+= submarine | k43 | Cruise missile submarine Chakra, lent by the Soviet Union | U-Boot Chakra mit Marschflugkörpern, von der Sowjetunion geliehen | 95.6 x 9.6 | 86 | ch1 chak
+rig One water-cooled nuclear reactor, steam turbines on one shaft. Eight Ametist cruise missiles in the bow | Ein wassergekühlter Kernreaktor, Dampfturbinen auf einer Welle. Acht Marschflugkörper Ametist im Bug
+arms 4x533mm tt;2x400mm tt
+? The former K-43. For three years India’s crews learned on her how to run a nuclear submarine, with Soviet specialists on board. No navy had lent such a boat to another before. | Die frühere K-43. Drei Jahre lang lernten Indiens Besatzungen auf ihr, ein Atom-U-Boot zu führen, mit sowjetischen Fachleuten an Bord. Nie zuvor hatte eine Marine einer anderen ein solches Boot geliehen.
+INS Chakra (K-43) | gor | 1966-08-02 | 1988 | gave 1991
+
+= submarine | k335 | Attack submarine Chakra, lent by Russia | Jagd-U-Boot Chakra, von Russland geliehen | 110.3 x 13.8 | 73 | chak2 chak
+rig One water-cooled nuclear reactor, steam turbines on one shaft | Ein wassergekühlter Kernreaktor, Dampfturbinen auf einer Welle
+arms 4x533mm tt;4x650mm tt
+? The Nerpa of the Akula class, lent for ten years. She went back in 2021, before the time was over. | Die Nerpa der Akula-Klasse, für zehn Jahre geliehen. Sie ging 2021 zurück, bevor die Zeit um war.
+INS Chakra (K-152) | kom | 2006-06-30 | 2012-04-04 | gave 2021
+
+= submarine | arihant | Arihant-class missile submarine | Raketen-U-Boot der Arihant-Klasse | 112.0 x 11.0 | 95 | ari
+rig One nuclear reactor, steam turbines on one shaft. Four shafts for ballistic missiles | Ein Kernreaktor, Dampfturbinen auf einer Welle. Vier Schächte für ballistische Raketen
+arms 6x533mm tt
+? The first nuclear submarine that a country outside the five old nuclear powers built for itself. In November 2018 the government announced her first patrol with the task of deterrence. Arihant means destroyer of enemies. | Das erste Atom-U-Boot, das ein Land außerhalb der fünf alten Atommächte selbst gebaut hat. Im November 2018 gab die Regierung ihre erste Patrouille zur Abschreckung bekannt. Arihant heißt Vernichter der Feinde.
+INS Arihant | viza | 2009 | 2016-08 | serve
+INS Arighaat | viza | 2017-11-19 | 2024-08-29 | serve
+
+= submarine | aridhaman | Improved Arihant-class missile submarine | Verbessertes Raketen-U-Boot der Arihant-Klasse | 130.0 x 11.0 | 95 | ari arid
+rig One nuclear reactor, steam turbines on one shaft. Eight shafts for ballistic missiles | Ein Kernreaktor, Dampfturbinen auf einer Welle. Acht Schächte für ballistische Raketen
+arms 6x533mm tt
+? Longer, with twice as many missiles. A fourth boat is to follow in 2027. | Länger, mit doppelt so vielen Raketen. Ein viertes Boot soll 2027 folgen.
+INS Aridhaman | viza | 2021-11 | 2026-04-03 | serve

@@ -63,6 +63,10 @@ export function partFacts(entry,mark,t,number){
         if(cm&&mark.cm&&Math.abs(Math.log(cm/mark.cm))<.2)ordnance.filter(o=>Math.abs(o.facts.mm/cm/10-1)<.03&&ordnanceOf(entry.ship,[`?x${cm}cm`],entry.ship.type).includes(o)).forEach(link)
       }
     }
+    if(kind==='missiles'&&rig){
+      const about=rig.map(s=>s.split('. ').filter(p=>/missile|torpedoes|Rakete|Marschflugkörper|Atomtorpedo|Tomahawk/.test(p)).join('. '))
+      if(about[0])rows.push(['',t(...about)])
+    }
     if(family==='drive'&&rig)rows.push([t('Drive','Antrieb'),t(...rig)])
     if(['bridge','crew','hammocks'].includes(kind)&&crew)rows.push([t('Crew','Besatzung'),t(...crew)])
     if(kind==='hull'&&entry.size.l)rows.push([t('Length','Länge'),number(entry.size.l)+' m'])
