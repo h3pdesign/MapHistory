@@ -24,7 +24,7 @@ export function gunBadge(count,weapons){
   const cm=Math.round(top.value*10)/10
   return {scale:'steel',level:top.level,value:cm,words:[`${top.n} × ${cm} cm`,`${top.n} × ${String(cm).replace('.',',')} cm`]}
 }
-const countWords=[['one','einem'],['two','zwei'],['three','drei'],['four','vier'],['five','fünf'],['six','sechs'],['seven','sieben'],['eight','acht'],['nine','neun'],['ten','zehn']],turretWords=[,['single','Einzel'],['twin','Doppel'],['triple','Drillings'],['quadruple','Vierlings']]
+const countWords=[['one','einem'],['two','zwei'],['three','drei'],['four','vier'],['five','fünf'],['six','sechs'],['seven','sieben'],['eight','acht'],['nine','neun'],['ten','zehn'],['eleven','elf'],['twelve','zwölf']],turretWords=[,['single','Einzel'],['twin','Doppel'],['triple','Drillings'],['quadruple','Vierlings']]
 const places={c:['in casemates in the ship’s side','in Kasematten an der Seite'],s:['on single mounts','auf Einzellafetten'],aa:['against aircraft','gegen Flugzeuge'],lower:['on the lower gun deck','im unteren Batteriedeck'],spar:['on the fourth gun deck','im vierten Batteriedeck'],middle:['on the middle gun deck','im mittleren Batteriedeck'],upper:['on the upper gun deck','im oberen Batteriedeck'],main:['on the gun deck','im Batteriedeck'],ends:['on quarterdeck and forecastle','auf Achterdeck und Back']}
 /** One line of the armament, such as "8x38cm 4t2", as [number, what, where]. The format is explained in data/ship-guns.txt. */
 export function gunWords(text,t,number){

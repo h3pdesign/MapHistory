@@ -276,8 +276,8 @@ let shipNames
   const guns=source.match(/^  function gunSection\([\s\S]*?(?=^  const section=)/m)
   if(!guns)throw Error('Guns of the ships register not found as expected')
   const lists=[],listed=new Map,{arms:weapons}=await load('public/ships/details.json')
-  const armed=['en','de'].map(l=>Function('t','number','make','section','outward','gunWords',guns[0]+'return gunSection')((en,de)=>l==='de'?de:en,n=>n.toLocaleString(l),
-    (tag,name,...inside)=>({tag,inside}),(title,list,note)=>({lines:(list?.inside||[]).map(({inside:[n,text]})=>[n.inside[0],text.inside[0],text.inside[1]?.inside?.[0]||'']),note:note.inside.filter(Boolean).join('')}),text=>text,gunWords))
+  const armed=['en','de'].map(l=>Function('gunWords','t','number','make','section','outward',guns[0]+'return gunSection')(gunWords,(en,de)=>l==='de'?de:en,n=>n.toLocaleString(l),
+    (tag,name,...inside)=>({tag,inside}),(title,list,note)=>({lines:(list?.inside||[]).map(({inside:[n,text]})=>[n.inside[0],text.inside[0],text.inside[1]?.inside?.[0]||'']),note:note.inside.filter(Boolean).join('')}),text=>text))
   // The colour of a ship's guns: 6 for the most or heaviest to 1, see src/shipGuns.js.
   const badgeOf=(count,list)=>{const b=gunBadge(count,list);return b&&{level:b.level,steel:b.scale==='steel'||undefined,text:b.words,rank:b.scale==='sail'?1e6+b.value*100:b.value*100+parseInt(b.words[0])}}
   const gunsOf=d=>{
