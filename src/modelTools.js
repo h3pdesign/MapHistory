@@ -14,7 +14,7 @@ const word=text=>Object.assign(document.createElement('span'),{textContent:text}
 export function modelTools(model,{id,drive,guns=false}){
   guns&&=model.armed
   if(!drive&&!guns)return ''
-  const box=document.createElement('div'),sound=button('gunSound',()=>{if(gunSound.toggle()&&running)gunSound.ready();mark()})
+  const box=document.createElement('div'),sound=button('gunSound',()=>{if(gunSound.toggle()&&running)gunSound.ready(true);mark()})
   const mark=()=>{const on=gunSound.on;sound.replaceChildren(createElement(on?Volume2:VolumeX));sound.setAttribute('aria-pressed',on);sound.title=say('Sound','Ton');sound.setAttribute('aria-label',sound.title)}
   let running=null
   box.className='gunTools'
@@ -33,7 +33,7 @@ export function modelTools(model,{id,drive,guns=false}){
       if(running){running.stop();running=null;return show()}
       // Whoever starts an engine wants to hear it.
       if(!gunSound.on){gunSound.toggle();mark()}
-      if(!gunSound.ready())return
+      if(!gunSound.ready(true))return
       const own=running={stop(){}}
       show()
       const {motor}=await import('./motorSound.js')

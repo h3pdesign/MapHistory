@@ -175,7 +175,7 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
     /** Lets the propellers run fast while the engine is heard. */
     drive(on){driven=on},
     /** Fires all guns once. Gives back the seconds until they can fire again. */
-    fire(){gunSound.ready();return guns.fire()},
+    fire(){gunSound.ready(true);return guns.fire()},
     // From above without the stand, the nose upwards, for the aircraft on the map. The picture is as wide as the wings are.
     above(){
       stand.visible=false;plane.group.rotation.z=0;scene.updateMatrixWorld()
