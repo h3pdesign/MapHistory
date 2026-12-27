@@ -224,6 +224,13 @@ A ship has a folder there with four files:
 - Not on the plans: radar, the two mounts with four 2 cm barrels, boats, paint. In the special the places of the boats are assumed. Windows, doors, furniture and machines are placed freely, and marked so.
 - [page.js](../src/shipyard/bismarck/page.js) sets `foot: 1`, so that [shipDrawing.js](../src/shipDrawing.js) gives metres only.
 
+## Steel ships in detail
+
+Further large warships use one shared drawing, [src/shipyard/steel](../src/shipyard/steel/): [hull.js](../src/shipyard/steel/hull.js) builds the hull from measured half-breadths, [fit.js](../src/shipyard/steel/fit.js) and [parts.js](../src/shipyard/steel/parts.js) hold guns, planes, screws and the contents of rooms, [draw.js](../src/shipyard/steel/draw.js) makes the seven sheets, [words.js](../src/shipyard/steel/words.js) the words every ship shares. Everything above the deck comes from the model of the ship in the register.
+
+- A new ship needs a folder with `ship.js` (measures), `texts.js` (words, sources, history, doubts) and `page.js`, a line in [shipSpecials.js](../src/shipSpecials.js) and [startShipDetails.js](../src/startShipDetails.js), a cover and a line in [steel.test.js](../src/shipyard/steel/steel.test.js), which compares the hull with the published figures and asks for words and sources for every part.
+- Iowa: measured on the [Booklet of General Plans of the Missouri, 1944](https://archive.org/details/bb63bogp1944). The plans are linked, not copied. There are no cross-sections in them, so the hull below the water follows its outlines on five decks. Sheet 5 was not seen.
+
 ## Models after plans and photographs
 
 - Admiral Graf Spee, Deutschland and Admiral Scheer: [panzerschiffe.js](../src/panzerschiffe.js), measured on the general plans 1:200 of [ship 124, Wilhelmshaven](https://archive.org/details/yn124bogp1934) and [ship 219, Deutsche Werke Kiel](https://archive.org/details/yn219bogp193x). No plan of the Scheer was found.
