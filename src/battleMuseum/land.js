@@ -3,7 +3,7 @@ import {fetch} from '../files.js'
 import {along} from '../battles/path.js'
 import {airAt,sceneOf} from '../battles/scenes.js'
 import {apart,clamp,dice,frame,many,rad,smooth} from './table.js'
-import {cloth,clothForm,eagled,flagFor} from './flags.js'
+import {cloth,clothForm,eagled,flagFor} from '../battles/flags.js'
 import {boat,cannon,craft,eagleTop,flame,foot,house,parachute,pole,rider,tank,tree,wool} from './tin.js'
 
 // A land battle on a table, twelve units wide: the measured heights, woods, villages and water of the 3D battle as a painted landscape,
