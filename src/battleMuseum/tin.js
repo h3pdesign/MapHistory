@@ -76,6 +76,8 @@ export const pole={x:.17,z:.1,foot:2.45,horse:2.75}
 const staff=(top=pole.foot)=>[[tube([pole.x,.05,pole.z],[pole.x,top,pole.z],.018,.014,5),wood],[tube([pole.x,top,pole.z],[pole.x,top+.13,pole.z],.034,.004,6),brass]]
 // Pliny names eagle, wolf, minotaur, horse and boar as the standards of the legions before Marius. This is a boar on its plate, with the crossbar below.
 const signum=()=>[[tube([pole.x,.05,pole.z],[pole.x,2.1,pole.z],.02,.016,5),wood],[box(pole.x,2.11,pole.z,.42,.03,.1),brass],[ball(pole.x,2.29,pole.z,.11,1.7,.95,.7,8,6),brass],[tube([pole.x+.12,2.3,pole.z],[pole.x+.3,2.24,pole.z],.07,.035,6),brass],...[-.1,.1].map(x=>[tube([pole.x+x,2.11,pole.z],[pole.x+x,2.26,pole.z],.022,.03,5),brass]),...[1.55,1.72,1.89].map(y=>[ball(pole.x,y,pole.z,.085,1,.3,1,9,5),brass])]
+/** The same alone, with the staff at 0,0 */
+export const signumForm=()=>painted(signum()).translate(-pole.x,0,-pole.z)
 /** The eagle of the French on the top of a staff at 0,0 */
 export const eagleTop=()=>painted([[box(0,.05,0,.14,.1,.09),brass],[ball(0,.21,0,.06,1,1.5,.9),brass],[ball(.03,.33,0,.032),brass],...[1,-1].map(k=>[new T.ConeGeometry(.055,.26,4).scale(1,1,.4).rotateZ(k*2.5).translate(-k*.12,.27,0),brass])])
 /** kind flag: carries the staff in place of a sabre */

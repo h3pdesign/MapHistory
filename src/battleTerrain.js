@@ -15,6 +15,7 @@ import {works} from './battleWorks.js'
 import {troops} from './battleTroops.js'
 import {ranks} from './battles/ranks.js'
 import {flyingArrows} from './battleArrows.js'
+import {battleBanners} from './battleBanners.js'
 import {sceneOf,skyOf,airAt} from './battles/scenes.js'
 
 // Least-squares fit from the 1200 × 702 plan to WGS 84 using the five
@@ -181,7 +182,7 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
     kinds.add(type==='Cavalry'?'horse'+army:type==='Armour'?'tank':type==='Ships'?'ship':(type==='Archers'?'bow':'foot')+army)
     if(boats)kinds.add('boat')
   }
-  const men=troops(scene,shared,{colours,dress:look.dress,kinds,phone}),armament=guns.length?battleGuns(scene,guns.map(g=>g[1])):null
+  const banners=entry.year>1900?null:battleBanners(scene,shared,battle.id,units),men=troops(scene,shared,{colours,dress:look.dress,kinds,phone,bare:true}),armament=guns.length?battleGuns(scene,guns.map(g=>g[1])):null
   const smoke=seaSmoke(scene,light,phone?1100:2600),sky=weather(scene,light,phone?800:1400),arrows=units.some(([, type])=>type==='Archers')?flyingArrows(scene,phone):null
 
   const camera=new T.PerspectiveCamera(30,1,1,12000),controls=new OrbitControls(camera,canvas)
@@ -227,10 +228,10 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
     man=manSize()
     const gun=gunSize(),close=man/inPixels(),gunPx=gun/inPixels()
     clearing.fill(0)
-    men.begin()
+    men.begin();banners?.begin()
     if(!figures){
       for(const v of view){v.yaw=v.front=null;if(v.gun>=0)armament.put(v.gun,null)}
-      men.end(false)
+      men.end(false);banners?.end(false)
       clearMap.needsUpdate=true
       return
     }
@@ -266,7 +267,8 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
         const pace=Math.max(v.pace,Math.min(1,hurry*2)*(go<1?1:0)),yaw=v.yaw+p[2]
         if(foot&&!wet&&(shape==='square'||shape==='open'||p[0]>=places[0][0]-.3))v.front.push([px,pz,yaw])
         if(!inView)continue
-        const flag=foot&&k===(shape==='line'?Math.ceil(n/3)+5:shape==='column'?3:shape==='block'?Math.floor(n/2):-1)&&!modern&&!bows&&shape!=='square'&&look.dress[v.army]?.flags!==false
+        const bears=k===(v.type==='Cavalry'?Math.floor(n/2):shape==='line'?Math.ceil(n/3)+5:shape==='column'?3:shape==='block'?Math.floor(n/2):-1)&&!modern&&!bows&&!wet&&shape!=='square',flag=foot&&bears&&look.dress[v.army]?.flags!==false
+        if(bears&&banners){const c=Math.cos(yaw),s=Math.sin(yaw),tall=scale*v.seen,a=v.type==='Cavalry'?.05:.1,b=v.type==='Cavalry'?.17:.03;banners.put(i,px+(c*a-s*b)*tall,pz+(s*a+c*b)*tall,tall,v.type==='Cavalry')}
         const pike=look.dress[v.army]?.pikes&&k%8>1&&k%8<7
         const kind=v.type==='Ships'?'ship':wet?'boat':v.type==='Armour'?'tank':v.type==='Cavalry'?'horse'+v.army+(k*5+i)%3:flag?'flag'+v.army:bows?'bow'+v.army:pike&&foot?'pike'+v.army:'foot'+v.army
         // A rank does not fall down to its aim in the same instant.
@@ -282,7 +284,7 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
         if(k>clearing[q*cw+p])clearing[q*cw+p]=k
       }
     })
-    men.end(!steps[step].lone)
+    men.end(!steps[step].lone);banners?.end(!steps[step].lone)
     clearMap.needsUpdate=true
   }
 
@@ -541,7 +543,7 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
     stopTone()
     cancelAnimationFrame(frame);w=0
     controls.dispose()
-    for(const thing of [armament,arrows,men,grown,built,ground.uPhoto.value,smoke,sky,light,land,beyond.geometry,mesh.geometry,terrain.rim.geometry,terrain.rim.material,terrain.shadow.geometry,terrain.shadow.material,...tiles.flat().map(m=>m.geometry),heightMap,clearMap,chart,cover])thing?.dispose()
+    for(const thing of [armament,arrows,banners,men,grown,built,ground.uPhoto.value,smoke,sky,light,land,beyond.geometry,mesh.geometry,terrain.rim.geometry,terrain.rim.material,terrain.shadow.geometry,terrain.shadow.material,...tiles.flat().map(m=>m.geometry),heightMap,clearMap,chart,cover])thing?.dispose()
     renderer.dispose()
     renderer.forceContextLoss()
   }
