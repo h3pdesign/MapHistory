@@ -16,6 +16,7 @@ import {townCard,townLine,townRecord,townUnder} from './townCard.js'
 import {createElement,Swords,Anchor,Amphora,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Brush,Compass,Crown,Cog,DraftingCompass,Route,ArrowRight,Play,Pause,Rotate3d,ChevronLeft,ChevronRight,TrainTrack,ScrollText,Rocket,FlaskConical,Moon as MoonIcon,Eye,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {begin,vectors} from './vectorMap.js'
+import {landGlow} from './battles/tones.js'
 import {tints as faithTones,keys as faithNames,yearOf as faithYear} from './confessions.js'
 import {iceSwitch,polar} from './ice.js'
 import {skyMoon} from './skyMoon.js'
@@ -1289,9 +1290,11 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     boxes.push([0,0,90,100],[w-70,h-250,w,h],[0,h-36,250,h])
     ctx.textBaseline='middle'
     ctx.lineJoin='round'
+    // Among the castles the names stay as quiet as those of castlesMap.js.
+    const castles=area.value==='ã'
     for(const {x,y,r,chosen,alone,half} of shown.sort((a,b)=>b.weight-a.weight)){
       if(!r[4]&&zoom<9&&!chosen)continue
-      ctx.font=(chosen||r[4]===2?'650':'550')+' 11.5px "Inter Variable",sans-serif'
+      ctx.font=(chosen||r[4]===2?'650':'550')+' '+(castles?10.5:11.5)+'px "Inter Variable",sans-serif'
       // Among the inventors a single invention goes by its own name.
       const named=area.value==='ŝ'&&r[2].includes('9')&&(chosen||alone)
       const label=clip(ctx,named?title(r):placeLabel(place(r),zoom>400),named?170:130),wide=ctx.measureText(label).width
@@ -1302,7 +1305,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
         box.text=label
         boxes.push(box)
         tags.push({x,y,half,r,box})
-        ctx.strokeStyle='#f7fbf4d9';ctx.lineWidth=3.2;ctx.strokeText(label,left,mid)
+        ctx.strokeStyle=castles?landGlow(.75):'#f7fbf4d9';ctx.lineWidth=castles?3:3.2;ctx.strokeText(label,left,mid)
         ctx.fillStyle='#16302a';ctx.fillText(label,left,mid)
         break
       }
