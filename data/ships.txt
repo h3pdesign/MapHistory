@@ -1516,7 +1516,7 @@ model moltke germanWar
 built 1911 | Hamburg, Blohm & Voss | Hamburg, Blohm & Voss
 rig Turbines, 25.5 knots. Ten 28 cm guns | Turbinen, 25,5 Knoten. Zehn 28-cm-Geschütze
 crew 1,053 | 1053
-fate Broken up in Turkey from 1971 | Ab 1971 in der Türkei abgebrochen
+fate Sold for breaking up in Turkey in 1971, gone by 1976 | 1971 in der Türkei zum Abbruch verkauft, bis 1976 abgebrochen
 en In August 1914 the Goeben escaped the British fleet and reached Constantinople together with the Breslau. As Yavuz Sultan Selim she fired on Sevastopol under the Ottoman flag, which drew the Ottoman Empire into the war. She stayed in the Turkish navy until after the Second World War, the last battlecruiser afloat.
 de Im August 1914 entkam die Goeben der britischen Flotte und erreichte zusammen mit der Breslau Konstantinopel. Als Yavuz Sultan Selim beschoss sie unter osmanischer Flagge Sewastopol und zog damit das Osmanische Reich in den Krieg. Bis nach dem Zweiten Weltkrieg blieb sie in der türkischen Marine, als letzter Schlachtkreuzer der Welt.
 
@@ -1525,7 +1525,7 @@ model emden08 germanWar
 built 1908 | Danzig, Imperial Dockyard | Danzig, Kaiserliche Werft
 rig Steam engines, 24 knots. Ten 10.5 cm guns | Dampfmaschinen, 24 Knoten. Zehn 10,5-cm-Geschütze
 crew 361 | 361
-fate Beached and lost on the Cocos Islands on 9 November 1914, 115 dead | Am 9. November 1914 auf den Kokosinseln auf Strand gesetzt und verloren, 115 Tote
+fate Beached and lost on the Cocos Islands on 9 November 1914, 134 dead | Am 9. November 1914 auf den Kokosinseln auf Strand gesetzt und verloren, 134 Tote
 en Alone in the Indian Ocean, the Emden took one merchant ship after another for two months, set the oil tanks of Madras on fire and sank a Russian cruiser at Penang. Her captain Karl von Müller was respected even by his enemies because he spared the crews. The Australian cruiser Sydney ended the voyage.
 de Allein im Indischen Ozean brachte die Emden zwei Monate lang ein Handelsschiff nach dem anderen auf, setzte die Öltanks von Madras in Brand und versenkte vor Penang einen russischen Kreuzer. Ihren Kommandanten Karl von Müller achteten auch die Gegner, weil er die Besatzungen schonte. Der australische Kreuzer Sydney beendete die Fahrt.
 
@@ -1553,7 +1553,7 @@ built 1915 | Wilhelmshaven, Imperial Dockyard | Wilhelmshaven, Kaiserliche Werft
 rig Turbines, 27.5 knots. Eight 30.5 cm guns | Turbinen, 27,5 Knoten. Acht 30,5-cm-Geschütze
 crew 1,182 | 1182
 fate Scuttled at Scapa Flow on 21 June 1919, raised in 1930 | Am 21. Juni 1919 in Scapa Flow selbst versenkt, 1930 gehoben
-en The last battlecruiser of the Imperial Navy came too late for the great battles. She led the line into internment at Scapa Flow. When her crew sank her there, she settled upright, and her funnels and masts stood above the water for years.
+en The last battlecruiser of the Imperial Navy came too late for the great battles. She went with the fleet into internment at Scapa Flow. When her crew sank her there, she settled upright, and her funnels and masts stood above the water for years.
 de Der letzte Große Kreuzer der Kaiserlichen Marine kam für die großen Schlachten zu spät. Er ging mit der Flotte nach Scapa Flow in die Internierung. Als die Besatzung ihn dort versenkte, setzte er aufrecht auf, und Schornsteine und Masten ragten jahrelang aus dem Wasser.
 
 = steel:Magdeburg | cruiser | germany | 1912
@@ -1691,9 +1691,9 @@ model alaska usa48
 built 1943 | Camden, New York Shipbuilding | Camden, New York Shipbuilding
 rig Turbines, 33 knots. Nine 12 inch guns | Turbinen, 33 Knoten. Neun 30,5-cm-Geschütze
 crew 1,517 | 1517
-fate Sold for breaking up in 1961 | 1961 zum Abbruch verkauft
-en Too large for a heavy cruiser and too weak for a battleship, the Alaska was meant to hunt fast German and Japanese raiders. When she arrived, none were left. She guarded the carriers off Iwo Jima and Okinawa and led the burning Franklin to safety.
-de Zu groß für einen Schweren Kreuzer und zu schwach für ein Schlachtschiff, sollte die Alaska schnelle deutsche und japanische Kreuzer jagen. Als sie kam, gab es keine mehr. Sie schützte die Träger vor Iwojima und Okinawa und begleitete die brennende Franklin in Sicherheit.
+fate Sold for breaking up in 1960 | 1960 zum Abbruch verkauft
+en Too large for a heavy cruiser and too weak for a battleship, the Alaska was meant to hunt fast German and Japanese raiders. When she arrived, none were left. She guarded the carriers off Iwo Jima and Okinawa and escorted the crippled Franklin to safety.
+de Zu groß für einen Schweren Kreuzer und zu schwach für ein Schlachtschiff, sollte die Alaska schnelle deutsche und japanische Kreuzer jagen. Als sie kam, gab es keine mehr. Sie schützte die Träger vor Iwojima und Okinawa und begleitete die schwer beschädigte Franklin in Sicherheit.
 
 = steel:Houston | cruiser | usa | 1930
 model northampton usa48
@@ -1763,7 +1763,7 @@ model brooklyn usa48
 built 1938 | Camden, New York Shipbuilding | Camden, New York Shipbuilding
 rig Turbines, 32.5 knots. Fifteen 6 inch guns | Turbinen, 32,5 Knoten. Fünfzehn 15,2-cm-Geschütze
 crew 868 | 868
-fate Sunk as General Belgrano on 2 May 1982, 368 dead | Am 2. Mai 1982 als General Belgrano versenkt, 368 Tote
+fate Sunk as General Belgrano on 2 May 1982, 323 dead | Am 2. Mai 1982 als General Belgrano versenkt, 323 Tote
 en The Phoenix came through Pearl Harbor and the whole Pacific War almost without a scratch. Argentina bought her in 1951. As General Belgrano she was sunk in the Falklands War by the British submarine Conqueror, the first ship ever sunk in war by a nuclear submarine.
 de Die Phoenix überstand Pearl Harbor und den ganzen Pazifikkrieg fast ohne Kratzer. 1951 kaufte Argentinien sie. Als General Belgrano wurde sie im Falklandkrieg vom britischen U-Boot Conqueror versenkt, das erste Schiff, das ein Atom-U-Boot im Krieg versenkte.
 
@@ -2073,7 +2073,7 @@ see https://www.ancientworldmagazine.com/articles/names-ancient-greek-ships/ Anc
 see https://www.gutenberg.org/ebooks/7142 Thucydides, The Peloponnesian War, book 6, chapter 53
 unsure part
 
-= find:paralos | galley | greece | -414 | -373
+= find:paralos | galley | greece | -427 | -373
 name Paralos | Paralos
 rig Three banks of oars, square sail for the voyage | Drei Reihen Riemen, Rahsegel für die Fahrt
 crew About 200, of them 170 rowers | Etwa 200, davon 170 Ruderer
@@ -2709,11 +2709,11 @@ look The ship measured 58.5 metres with her bowsprit. The hull of 40.9 metres an
 see https://www.vrak.se/en/explore/dive-deep-among-the-wrecks/1700-talet/1745-gotheborg Vrak, Museum of Wrecks, Götheborg
 see https://mb.cision.com/Public/2889/9274780/83458988857daa2d.pdf Swedish Ship Götheborg, Welcome aboard
 
-= find:america1851 | small | usa | 1851 | 1946
+= find:america1851 | small | usa | 1851 | 1945
 name America | America
 built 1851 | New York | New York
 rig Schooner with two masts | Schoner mit zwei Masten
-fate Destroyed in 1946 when the roof of her shed at Annapolis fell in | 1946 beim Einsturz des Schuppendachs in Annapolis zerstört
+fate Crushed in 1942 when her shed at Annapolis fell in under snow, broken up in 1945 | 1942 in Annapolis zerdrückt, als ihr Schuppen unter dem Schnee einstürzte, 1945 abgebrochen
 en On 22 August 1851 the schooner designed by George Steers won the race around the Isle of Wight. Her prize became the America’s Cup. In the Civil War she ran the blockade for the South, was sunk by her crew, raised, and then served the North.
 de Am 22. August 1851 gewann der von George Steers entworfene Schoner die Wettfahrt um die Isle of Wight. Aus seinem Preis wurde der America’s Cup. Im Bürgerkrieg durchbrach er für den Süden die Blockade, wurde von seiner Mannschaft versenkt, gehoben und diente dann dem Norden.
 see https://navalmarinearchive.com/research/docs/america_schooner_summary.html Naval Marine Archive, America, schooner yacht
@@ -2722,7 +2722,7 @@ see https://navalmarinearchive.com/research/docs/america_schooner_summary.html N
 name Flying Cloud | Flying Cloud
 built 1851 | Donald McKay, Boston | Donald McKay, Boston
 rig Three masts, full-rigged | Drei Masten, Vollschiff
-fate Stranded near St. John’s in 1874, burnt for her metal in 1875 | 1874 bei St. John’s gestrandet, 1875 wegen des Metalls verbrannt
+fate Stranded on Beacon Island bar in 1874, burnt for her metal in 1875 | 1874 auf der Barre von Beacon Island gestrandet, 1875 wegen des Metalls verbrannt
 en The clipper sailed from New York around Cape Horn to San Francisco in 89 days and 8 hours in 1854, a record. On 31 July 1851 she covered 374 miles in one day.
 de Der Klipper segelte 1854 in 89 Tagen und 8 Stunden von New York um Kap Hoorn nach San Francisco, ein Rekord. Am 31. Juli 1851 legte er an einem Tag 374 Meilen zurück.
 see https://navesinkmaritime.org/page-1228114 Navesink Maritime Heritage Association, Flying Cloud
