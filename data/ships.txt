@@ -2211,11 +2211,14 @@ see https://www.vikingenok.com/the-hedeby-3-knarr.html Enok, The Hedeby 3 knarr
 = find:skuldelev1 | sail | norse | 1030
 name Skuldelev 1, ocean-going cargo ship | Skuldelev 1, Hochseefrachter
 built 1030 | Sognefjord, Norway | Sognefjord, Norwegen
-rig One square sail | Ein Rahsegel
+rig One square sail of 90 m² and 4 oars | Ein Rahsegel von 90 m² und 4 Riemen
+crew 6 to 8 | 6 bis 8
 fate Sunk with four others to block Roskilde Fjord, excavated in 1962 | Mit vier anderen als Sperre im Roskilde-Fjord versenkt, 1962 ausgegraben
 en The knarr of heavy pine planks was built in western Norway for the open sea. It could carry more than 20 tons in its open hold. Such ships took settlers and goods across the North Atlantic.
 de Der Knorr aus schweren Kiefernplanken wurde in Westnorwegen für das offene Meer gebaut. Im offenen Laderaum trug er mehr als 20 Tonnen. Solche Schiffe brachten Siedler und Waren über den Nordatlantik.
-look The sail and the upper planks are reconstructed. | Das Segel und die oberen Planken sind rekonstruiert.
+look Built after the replica Ottar: 15.84 by 4.8 m, sail 90 m². Mast, sail, rudder and rigging are rebuilt, about 60% of the hull was found. The number of strakes and frames, the depth and the curves of the stems are estimates. | Nach dem Nachbau Ottar: 15,84 mal 4,8 m, Segel 90 m². Mast, Segel, Ruder und Takelage sind rekonstruiert, vom Rumpf wurden etwa 60 % gefunden. Zahl der Plankengänge und Spanten, Raumtiefe und Bogen der Steven sind geschätzt.
+see https://www.vikingeskibsmuseet.dk/en/professions/the-boat-collection/ottar Viking Ship Museum Roskilde, Ottar
+see https://www.vikingeskibsmuseet.dk/en/visit-the-museum/exhibitions/the-five-viking-ships/skuldelev-1 Viking Ship Museum Roskilde, Skuldelev 1
 see https://lex.dk/Skuldelevskibene Lex.dk, Skuldelevskibene
 see https://vikingeskibsmuseet.dk/en/visit-the-museum/exhibitions/the-five-viking-ships Viking Ship Museum Roskilde, The five Viking ships
 
@@ -2227,18 +2230,23 @@ crew 65 to 70 | 65 bis 70
 fate Sunk with four others to block Roskilde Fjord, excavated in 1962 | Mit vier anderen als Sperre im Roskilde-Fjord versenkt, 1962 ausgegraben
 en The great longship was built of Irish oak, most probably in Dublin, which was then a town of the Vikings. A tree for its keelson was felled in May or June 1042. It carried 60 oars and 65 to 70 men.
 de Das große Langschiff wurde aus irischer Eiche gebaut, sehr wahrscheinlich in Dublin, damals eine Stadt der Wikinger. Ein Baum für das Kielschwein wurde im Mai oder Juni 1042 gefällt. Es führte 60 Riemen und 65 bis 70 Mann.
-look Shields, sail and stems are reconstructed. | Schilde, Segel und Steven sind rekonstruiert.
+look Built after the replica Sea Stallion: 29.28 by 3.76 m, twelve strakes, frames 0.70 m apart, sail 112 m² on a yard of 12 m. About a quarter of the hull was found. The upper strakes, the fore stem, mast, sail, rudder and paint are rebuilt. The curves of the strakes are estimates. | Nach dem Nachbau Seehengst: 29,28 mal 3,76 m, zwölf Plankengänge, Spanten im Abstand von 0,70 m, Segel 112 m² an einer Rah von 12 m. Gefunden wurde etwa ein Viertel des Rumpfs. Obere Plankengänge, Vordersteven, Mast, Segel, Ruder und Bemalung sind rekonstruiert. Der Schwung der Plankengänge ist geschätzt.
+see https://www.vikingeskibsmuseet.dk/frontend/Dokumenter/Skuldelev2_b.pdf Crumlin-Pedersen, The Skuldelev Ships I, chapter on Skuldelev 2
+see https://www.vikingeskibsmuseet.dk/en/professions/the-boat-collection/sea-stallion-from-glendalough Viking Ship Museum Roskilde, Sea Stallion from Glendalough
 see https://www.vikingeskibsmuseet.dk/en/professions/education/the-longships/findings-of-longships-from-the-viking-age/skuldelev-2 Viking Ship Museum Roskilde, Skuldelev 2
 see https://vikingeskibsmuseet.dk/en/visit-the-museum/exhibitions/the-five-viking-ships Viking Ship Museum Roskilde, The five Viking ships
 
 = find:skuldelev3 | sail | norse | 1040
 name Skuldelev 3, coastal trader | Skuldelev 3, Küstenfrachter
 built 1040 | Denmark | Dänemark
-rig One square sail and a few oars | Ein Rahsegel und wenige Riemen
+rig One square sail of 45 m² and 5 oars | Ein Rahsegel von 45 m² und 5 Riemen
+crew 5 to 8 | 5 bis 8
 fate Sunk with four others to block Roskilde Fjord, excavated in 1962 | Mit vier anderen als Sperre im Roskilde-Fjord versenkt, 1962 ausgegraben
 en The small trader of Danish oak sailed along the coasts and in the Baltic. It could carry almost five tons.
 de Der kleine Frachter aus dänischer Eiche fuhr an den Küsten und auf der Ostsee. Er konnte fast fünf Tonnen tragen.
-look The number of oars and the sail are estimates. | Zahl der Riemen und Segel sind geschätzt.
+look Built after the replica Roar Ege: 14 by 3.3 m, eight strakes, keel 9 m, sail 45 m². About 75% of the hull was found with the whole fore stem. The stern, mast, sail and rudder are rebuilt. The number of frames, the depth and how far aft the find reaches are estimates. | Nach dem Nachbau Roar Ege: 14 mal 3,3 m, acht Plankengänge, Kiel 9 m, Segel 45 m². Gefunden wurden etwa 75 % des Rumpfs mit dem ganzen Vordersteven. Heck, Mast, Segel und Ruder sind rekonstruiert. Zahl der Spanten, Raumtiefe und wie weit der Fund nach achtern reicht, sind geschätzt.
+see https://exarc.net/issue-2020-2/ea/roar-ege-lifecycle-reconstructed-viking-ship EXARC Journal 2020/2, Roar Ege
+see https://www.vikingeskibsmuseet.dk/en/professions/education/boats-storage/roar-ege Viking Ship Museum Roskilde, Roar Ege
 see https://lex.dk/Skuldelevskibene Lex.dk, Skuldelevskibene
 see https://vikingeskibsmuseet.dk/en/visit-the-museum/exhibitions/the-five-viking-ships Viking Ship Museum Roskilde, The five Viking ships
 
@@ -2249,18 +2257,22 @@ crew 26 to 30 | 26 bis 30
 fate Sunk with four others to block Roskilde Fjord, excavated in 1962 | Mit vier anderen als Sperre im Roskilde-Fjord versenkt, 1962 ausgegraben
 en The small longship was built in Denmark between 1030 and 1050. Ships of this size guarded the coast and could land on any beach.
 de Das kleine Langschiff wurde zwischen 1030 und 1050 in Dänemark gebaut. Schiffe dieser Größe schützten die Küste und konnten an jedem Strand landen.
-look Shields and sail are reconstructed. | Schilde und Segel sind rekonstruiert.
+look Built after the published wreck and the replica Helge Ask: 17.3 by 2.47 m, seven strakes with their measured widths, frames 0.90 m apart, sail 46 m². About half of the hull was found, most of it to port. The after stem, mast, sail, rudder, shields and paint are rebuilt. The curves of the strakes are estimates. | Nach dem veröffentlichten Wrack und dem Nachbau Helge Ask: 17,3 mal 2,47 m, sieben Plankengänge in ihren gemessenen Breiten, Spanten im Abstand von 0,90 m, Segel 46 m². Gefunden wurde etwa die Hälfte des Rumpfs, meist an Backbord. Achtersteven, Mast, Segel, Ruder, Schilde und Bemalung sind rekonstruiert. Der Schwung der Plankengänge ist geschätzt.
+see https://www.vikingeskibsmuseet.dk/en/professions/the-boat-collection/helge-ask Viking Ship Museum Roskilde, Helge Ask
+see https://www.vikingeskibsmuseet.dk/frontend/Dokumenter/Skuldelev_5a.pdf Crumlin-Pedersen, The Skuldelev Ships I, chapter on Skuldelev 5
 see https://lex.dk/Skuldelevskibene Lex.dk, Skuldelevskibene
 see https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/viking-ships Encyclopedia.com, Viking Ships
 
 = find:skuldelev6 | boat | norse | 1030
 name Skuldelev 6, fishing boat | Skuldelev 6, Fischerboot
 built 1030 | Sognefjord, Norway | Sognefjord, Norwegen
-rig One square sail and oars | Ein Rahsegel und Riemen
+rig One square sail of 26 m², at first 14 oars, later fewer | Ein Rahsegel von 26 m², zuerst 14 Riemen, später weniger
 fate Sunk with four others to block Roskilde Fjord, excavated in 1962 | Mit vier anderen als Sperre im Roskilde-Fjord versenkt, 1962 ausgegraben
-en The boat was built in the west of Norway at about the same time and in the same region as Skuldelev 1. It served for fishing, with oars along the rails.
-de Das Boot wurde in Westnorwegen etwa zur selben Zeit und in derselben Gegend gebaut wie Skuldelev 1. Es diente dem Fischfang und hatte Riemen entlang der Reling.
-look The number of oars is an estimate. | Die Zahl der Riemen ist geschätzt.
+en The boat was built in the west of Norway at about the same time and in the same region as Skuldelev 1. It served for fishing with 14 oars. Later a plank was added on each side and it probably carried goods along the coast.
+de Das Boot wurde in Westnorwegen etwa zur selben Zeit und in derselben Gegend gebaut wie Skuldelev 1. Es diente mit 14 Riemen dem Fischfang. Später bekam es auf jeder Seite eine Planke mehr und trug wohl Fracht entlang der Küste.
+look Shown after its conversion, when a seventh strake was added, the rowlocks were taken off and fewer oars were used. After the replica Kraka Fyr: 11.2 by 2.5 m, sail 26 m². About 70% of the hull was found. The stems, mast, sail and rudder are rebuilt. The number of frames and of the oars left, and the depth, are estimates. | Gezeigt nach dem Umbau, als ein siebter Plankengang dazukam, die Dollen entfernt und weniger Riemen benutzt wurden. Nach dem Nachbau Kraka Fyr: 11,2 mal 2,5 m, Segel 26 m². Gefunden wurden etwa 70 % des Rumpfs. Steven, Mast, Segel und Ruder sind rekonstruiert. Zahl der Spanten und der verbliebenen Riemen und die Raumtiefe sind geschätzt.
+see https://www.vikingeskibsmuseet.dk/en/professions/the-boat-collection/kraka-fyr Viking Ship Museum Roskilde, Kraka Fyr
+see https://www.vikingeskibsmuseet.dk/en/visit-the-museum/exhibitions/the-five-viking-ships/skuldelev-6 Viking Ship Museum Roskilde, Skuldelev 6
 see https://lex.dk/Skuldelevskibene Lex.dk, Skuldelevskibene
 see https://vikingeskibsmuseet.dk/en/visit-the-museum/exhibitions/the-five-viking-ships Viking Ship Museum Roskilde, The five Viking ships
 

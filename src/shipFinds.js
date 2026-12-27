@@ -5,6 +5,7 @@ import {rigs} from './ships.js'
 // world and later replicas. data/ships.txt has their texts under `= find:<name>`. size is length and beam in metres.
 // kind longship: pairs of oars, step between them in metres, shields on each side, tall for the height of the side,
 // head of the stem (dragon, spiral), carved stems. kind ancient: a class of src/oaredShip.js and what differs from it.
+// kind skuldelev: src/skuldelevModel.js holds the measures.
 // The ships under sail use the hulls and rigs of src/ships.js; form is what differs from the measures of byBuild.
 const long=(size,look)=>({size,look:{kind:'longship',...look}}),old=(size,look)=>({size,look:{kind:'ancient',...look}})
 const plain={shields:0,pairs:0}
@@ -21,11 +22,11 @@ export const finds={
   ladby:long([21.5,2.9],{pairs:16,step:.94,tall:.27,shields:16,head:'dragon',curls:true,wide:.72,colour:'#7a5230'}),
   hedeby1:long([30.9,2.7],{pairs:30,step:.85,tall:.2,wide:.62,colour:'#805731',stripes:'#8f3a2a'}),
   roskilde6:long([36,3.7],{pairs:39,step:.79,tall:.2,wide:.68,shields:39,colour:'#75502c',stripes:'#a8332a'}),
-  skuldelev1:long([16,4.8],{...plain,tall:.52,wide:.92,cargo:true,colour:'#a07645'}),
-  skuldelev2:long([29.3,3.8],{pairs:30,step:.75,tall:.25,wide:.72,shields:30,colour:'#6f4a29',stripes:'#c08a2c'}),
-  skuldelev3:long([14,3.3],{...plain,pairs:3,step:4,tall:.5,wide:.86,cargo:true,colour:'#80582f',carved:true}),
-  skuldelev5:long([17.3,2.5],{pairs:13,step:.93,tall:.29,wide:.74,shields:13,colour:'#8a6236'}),
-  skuldelev6:long([11.2,2.2],{pairs:7,step:.95,tall:.42,wide:.7,colour:'#a07a48'}),
+  skuldelev1:{size:[15.84,4.8],look:{kind:'skuldelev'}},
+  skuldelev2:{size:[29.28,3.76],look:{kind:'skuldelev'}},
+  skuldelev3:{size:[14,3.3],look:{kind:'skuldelev'}},
+  skuldelev5:{size:[17.3,2.47],look:{kind:'skuldelev'}},
+  skuldelev6:{size:[11.2,2.5],look:{kind:'skuldelev'}},
   hedeby3:long([22,6.2],{...plain,tall:.46,wide:.96,cargo:true,colour:'#74502d'}),
   samaina:old([27.4,2.8],{of:'liburnian',L:25,B:2.8,out:1.95,wide:1.35,boar:true,shields:undefined,colours:'ionian',mast:11,mastAt:.05,levels:[{n:12,from:-.3,to:.27,y:.75,z:1.45,long:3.7,inside:.27},{n:13,from:-.32,to:.29,y:1.65,z:1.95,long:4,inside:.27}],men:{n:10}}),
   salaminia:old([36.8,5.5],{of:'trireme',colours:'ionian',mast:14}),

@@ -15,7 +15,7 @@ The wall shows the ships in groups with one row of the best known ones each. `or
 
 ## Aircraft and airships
 
-`#ships?part=planes` shows 130 aircraft, `#ships?part=airships` 20 airships. [airRegister.js](../src/airRegister.js) gathers them, so a new one of these themes appears by itself. Only its country may be missing there; `src/land/register.test.js` says so. The address of one is `#ships?ship=air-` and its id, such as `#ships?ship=air-spirit`.
+`#ships?part=planes` shows 160 aircraft, `#ships?part=airships` 20 airships. [airRegister.js](../src/airRegister.js) gathers them, so a new one of these themes appears by itself. Only its country may be missing there; `src/land/register.test.js` says so. The address of one is `#ships?ship=air-` and its id, such as `#ships?ship=air-spirit`.
 
 - Texts, figures and sources are those of [early aviation](aviation.md), the [bombing of Germany](historical-maps.md#bombing-of-germany) and the [Zeppelins](zeppelins.md).
 - The 16 aircraft of the sea battles have theirs in [navalPlaneData.js](../src/navalPlaneData.js), mostly after History of War. Figures of the Avenger's speed and range were not found there and are left out, as are some of the early Zero. Her size stands on the poster below.
@@ -25,10 +25,11 @@ The wall shows the ships in groups with one row of the best known ones each. `or
 - A new fine model: its form in navalPlaneForms.js, its drawing in `drawings`. `second` holds the lines of the lower wing of a biplane, which is drawn in `extra`. Then `node scripts/model-pictures.mjs plane-<id>`.
 - The 28 aircraft from 1930 on, those of the bombing of Germany and the airliners from the H.P.42 to the Boeing 314, have fine models too, in [src/planes](../src/planes), with the same parts. Seventeen are measured on posters of the same series, named in [drawings.js](../src/planes/drawings.js); ten of these show an earlier or a military version. No free drawing from all sides was found for the B-17, Me 262, H.P.42, Dragon Rapide, Electra, Boeing 247, Dewoitine 338, S-42, China Clipper, Empire and Boeing 314: outline after length, span and general knowledge. The Ju 88 is the night fighter G, the numbers on the fins of the P-51 and P-47 are invented. Draw their pictures with `node scripts/plane-pictures.mjs <id>` or `node scripts/early-plane-pictures.mjs`.
 - The 35 German and British aircraft from 1930 on that came with the special and experimental types are in [src/planes/more](../src/planes/more): six files of forms, each with a file of facts and sources beside it (`britishWar.js` and `britishWarData.js` and so on). One row there is all a new one needs for the register, the overview and its engine; [data.js](../src/planes/more/data.js) explains the row. Eighteen are measured on posters of the same series ([ARP-039](https://archive.org/details/ARP-039) Spitfire, 046 Hurricane, 047 Typhoon, 055 Beaufighter, 057 Hampden, 058 Blenheim, 048 Sunderland, 087 Ju 87, 096 Fi 156, 085 Do 217, 076 Fw 189, 095 Hs 129, 090 Me 410, 100 BV 141, 099 Me 323, 084 He 111, 097 BV 222, 093 He 177). No free drawing from all sides was found for the others: outline after length, span and general knowledge. Codes and numbers on the fuselages are often only typical ones. The BV 222 is the early version, its speed and range are those of the C; the figures of the Me 264 are those of its design. The Ho 229, Natter and P.1101 have no speed, because theirs was only calculated. The P.1101 is shown finished, which it never was. Size and speed of their engines in [motors.js](../src/motors.js) are general knowledge. Pictures: `node scripts/model-pictures.mjs plane-<id>`.
+- The 30 Soviet and Russian aircraft stand in the same folder in the five files `soviet….js`: fighters, bombers, giants, jets and large jets with helicopters. Eight are measured on posters of the same series: [059](https://archive.org/details/ARP-059) Il-2, 060 Pe-2, 061 I-16, 062 Il-4, 064 Pe-8, 065 Yak-1, 068 MiG-3, 070 SB. All others, and every one after 1945, follow length, span and general knowledge; paint and numbers are only typical. For the four modern MiG and Sukhoi with a probe on the nose the sources do not say if the length includes it; the model fits all into the given length. Blades and speed of rotors, gears and rates of fire in [motors.js](../src/motors.js) are general knowledge. The An-225 stands under Ukraine, where it was built.
 - Six German aircraft that were planned or begun and never flew are drawn in the same way, see [German Wunderwaffen](armies.md#german-wunderwaffen).
 - To keep the models light, `joined` puts all parts with a similar shine into one mesh with the colours in its points. Aim for at most 30 meshes, 65,000 triangles for a fighter and 110,000 for a large aircraft.
 - The first years of the Bf 109 G, Ju 88 and He 111 and that of the A6M5 are general knowledge.
-- Well-known aircraft without a model yet: French aircraft of the First World War and the aircraft of the Soviet Union.
+- Well-known aircraft without a model yet: French aircraft of the First World War and American jets.
 
 ## Two models side by side
 
@@ -138,6 +139,20 @@ A ship without a journey or battle, such as a find or a replica: add its measure
 
 A special with drawings of its own for one ship is added in [shipSpecials.js](../src/shipSpecials.js).
 
+## The five Skuldelev ships
+
+[skuldelevModel.js](../src/skuldelevModel.js) builds each ship plank by plank after the published wrecks and the museum's reconstructions. `ships` there holds the measures, `state` which parts the wreck kept. The button **What was found** shows the bare hull: dark for what was found, ochre for what was found in part or without a place in the texts used, pale for what is rebuilt. The Apple TV has no such button.
+
+| Ship | From sources | Estimated |
+| --- | --- | --- |
+| Skuldelev 1 | [Ottar](https://www.vikingeskibsmuseet.dk/en/professions/the-boat-collection/ottar): length, beam, draught, sail, 4 oars, crew, ochre on the sail, tar. [Museum](https://www.vikingeskibsmuseet.dk/en/visit-the-museum/exhibitions/the-five-viking-ships/skuldelev-1): pine planks, decks fore and aft, open hold, 60% kept | 12 strakes, 13 floor timbers, depth, keel, stems, height of the mast |
+| Skuldelev 2 | [Publication](https://www.vikingeskibsmuseet.dk/frontend/Dokumenter/Skuldelev2_b.pdf): length, beam, depth, frames 0.70 m apart, 21 aft and 16 forward of the mast, 11 or 12 strakes of 20 to 26 cm, sharp bottom, keelson, mast 1 m forward of the middle, which strakes and frames were found. [Sea Stallion](https://www.vikingeskibsmuseet.dk/en/professions/the-boat-collection/sea-stallion-from-glendalough): 60 oars, sail, yard, mast, painted strakes | slope of each strake, keel, stems |
+| Skuldelev 3 | [Roar Ege](https://exarc.net/issue-2020-2/ea/roar-ege-lifecycle-reconstructed-viking-ship) and its [page](https://www.vikingeskibsmuseet.dk/en/professions/education/boats-storage/roar-ege): length, beam, draught, keel, 8 strakes, 5 oar ports, sail, 75% kept, stern lost | widths and slope of the strakes, frames, depth, where the oar ports sit, where the find ends |
+| Skuldelev 5 | Publication, [part 1](https://www.vikingeskibsmuseet.dk/frontend/Dokumenter/Skuldelev_5a.pdf) and [part 2](https://www.vikingeskibsmuseet.dk/frontend/Dokumenter/Skuldelev_5b.pdf): length, beam, depth, draught, keel, width of the 7 strakes, frames 8A to 7F 0.90 m apart, stringers, oar ports, shields of 80 to 85 cm, carving to port, which parts were found. [Helge Ask](https://www.vikingeskibsmuseet.dk/en/professions/the-boat-collection/helge-ask): sail, paint | slope of the upper strakes, stems, height of the mast |
+| Skuldelev 6 | [Kraka Fyr](https://www.vikingeskibsmuseet.dk/en/professions/the-boat-collection/kraka-fyr): draught, sail, six strakes and a seventh added later, stems not found. [Museum](https://www.vikingeskibsmuseet.dk/en/visit-the-museum/exhibitions/the-five-viking-ships/skuldelev-6): length, beam, 14 oars at first, 70% kept | widths and slope of the strakes, frames, depth, the four oars left |
+
+Clench nails, deck planks, ropes, cargo, crew and where one plank meets the next are usual for the time and not taken from the wrecks.
+
 ## Cook's Resolution
 
 [The special](https://h3pdesign.github.io/MapHistory/#ships?special=resolution) shows side view, lengthwise section, a cross-section that moves along the ship, five decks, stern, lines and bow, and a sheet with enlarged fittings, in two states: spring 1772 with the works built for Joseph Banks, and July 1772 as she sailed.
@@ -245,6 +260,7 @@ Further large warships use one shared drawing, [src/shipyard/steel](../src/shipy
 - Iowa: measured on the [Booklet of General Plans of the Missouri, 1944](https://archive.org/details/bb63bogp1944). The plans are linked, not copied. There are no cross-sections in them, so the hull below the water follows its outlines on five decks. Sheet 5 was not seen.
 - Admiral Graf Spee: measured on the [plans of the naval yard at Wilhelmshaven, 1934](https://archive.org/details/yn124bogp1934), with 21 cross-sections, five decks and the longitudinal section. Rooms keep their German names. `base` is the waterline of the plan, `water` the one drawn, `asPlanned` keeps a room on its own side. Sources differ on the armour, see the page. Superstructure as in the 3D model.
 - Scharnhorst: measured on the [plans of the naval yard at Wilhelmshaven, 1936](https://archive.org/details/yn125bogp1936), with 27 cross-sections, nine decks and the longitudinal section. Rooms keep their German names. The plan shows her before the refit of 1939; bow, funnel cap and mainmast are drawn as after it.
+- Prinz Eugen: measured on the [plans of the Germaniawerft in Kiel, 1937](https://archive.org/details/yn564ga1937), with 25 cross-sections, eleven decks and the longitudinal section. Rooms keep their German names. The belt stands inside the bulge, so its plates use insets, and the slopes of the armoured deck end at its foot (third value of the slope). The raking bow and the funnel cap follow her later look.
 
 ## Models after plans and photographs
 

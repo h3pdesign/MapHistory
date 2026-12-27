@@ -5,6 +5,7 @@ import {modelKit,mix,smooth,tint,PAINT,SIDE,DECK,WINDOWS,CLOTH,WOOD,METAL,REED} 
 import {finds} from './shipFinds.js'
 import {ancientModel} from './oaredModel.js'
 import {victoryModel} from './victoryModel.js'
+import {skuldelevModel} from './skuldelevModel.js'
 import {range,hemp} from './shipParts.js'
 import {partsOf,person,wales,clinker,bulwark,breaks,ports,stern,beak,shrouds,mast as mastOf,sailRopes,edgeRopes,deckWork,steeringOar,oars as oarsAlong} from './sailModels.js'
 import {linerModel} from './linerModels.js'
@@ -655,6 +656,7 @@ export function voyageModel(name){
   if(fine[name])return fine[name]()
   if(steamers[name])return linerModel(sizes[name],steamers[name].form,steamers[name].extra)
   const find=finds[name];if(find?.look.kind==='ancient')return ancientModel(find)
+  if(find?.look.kind==='skuldelev')return {...skuldelevModel(name),cloth:clothPaint({})}
   const look=find?{...find.look,mark:find.look.stripes&&marks.stripes(find.look.stripes)}:vessels[name][2].look||{},kind=without[name]||look.kind,size=find?.size||sizes[name]||usual[kind],kit=modelKit()
   const {hull,...made}=builders[kind](kit,look,name,size)
   if(name==='framdrift')windmill(kit,hull);if(name==='victory')paddles(kit,hull);if(name==='stroch')wheelhouse(kit,hull)
