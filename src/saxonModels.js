@@ -1,12 +1,13 @@
-import {area,box,column,cornice,dome,drum,disc,extrude,frame,gable,hip,horse,inside,lid,back,pediment,put,side,skirt,statue,ARCADE,ASHLAR,CASEMENT,FRENCH,GOTHIC,LATTICE,MERLONS,SHINGLES,WINDOWS} from './cityModel.js'
+import {area,box,column,cornice,dome,drum,disc,extrude,frame,gable,hip,horse,inside,lid,back,pediment,put,rider,side,skirt,statue,ARCADE,ASHLAR,CASEMENT,FRENCH,GOTHIC,LATTICE,MERLONS,SHINGLES,WINDOWS} from './cityModel.js'
 import {european} from './europeanModels.js'
 import {frauenkirche} from './frauenkirche.js'
 import {zwinger} from './zwinger.js'
+import {semperoper,sempergalerie,guardhouse} from './semper.js'
 
 // The great buildings of Dresden between 1750 and 1944, for src/dresden3d.js. Measures are metres from the middle `at` of a
 // building, along the direction `turn` (clockwise from north) and to its right. They come from the parts of the buildings in
 // OpenStreetMap, the ground plans and photographs. o.year chooses the state of a building.
-const tau=Math.PI*2
+const tau=Math.PI*2,GRANITE=[.42,.38,.35]
 // The sandstone of the Elbe is ochre when new. Within some decades of coal smoke it turns dark.
 const stone=o=>o.year<1850?'sandstone':'sooty'
 const facing=(o,parts)=>{
@@ -157,17 +158,12 @@ const drawn={
   // Pöppelmann's Zwinger of 1709 to 1728.
   zwinger:(m,parts,h,y,o)=>zwinger(m,facing(o,parts),y,h,stone(o)),
   // Semper's gallery of 1847 to 1855, with an arch of triumph and a low dome in its middle.
-  gallery:(m,parts,h,y,o)=>{
-    const f=facing(o,parts),ink=stone(o),p=simple(parts[0],1.2),top=y+20.5
-    extrude(m,p,y-skirt,y+9.6,ink,null,ARCADE,5,9.6,y);extrude(m,p,y+9.6,top,ink,'lead',LATTICE,5,10.5);rim(m,p.ring,.5,y+9.2,y+10,ink);extrude(m,{ring:inset(p.ring,-.8),holes:[]},top-1,top,ink,'lead');balustrade(m,p,top,ink,{gap:12,tall:2.4})
-    hip(m,f,-58,-13,-9,9,top+.4,3.6,'glass');hip(m,f,13,58,-9,9,top+.4,3.6,'glass')
-    box(m,f,-13,13,-15.5,15.5,y-skirt,y+24.6,ink,ink,LATTICE,6.5,12.3,y);cornice(m,f,-13,13,-15.5,15.5,y+23.6,.7,1,ink)
-    for(const g of [f,back(f)])for(const a of [-12,-4.4,4.4,12]){column(m,...at(g,a,16.4),.62,y+1,y+22,ink,8);statue(m,...at(g,a,15.4),y+24.6,2.8,ink,{fine:false})}
-    drum(m,f.x,f.z,8.6,8.6,y+24.6,y+28,ink,8,LATTICE,16);lathe(m,f.x,f.z,[[9.1,y+28],[8.4,y+29.2,'copper'],[6.4,y+31.6,'copper'],[2.4,y+33.4,'copper'],[2.2,y+34.6,'glass'],[0,y+h,'copper']],8)
-  },
+  gallery:(m,parts,h,y,o)=>sempergalerie(m,facing(o,parts),y,stone(o)),
+  guardhouse:(m,parts,h,y,o)=>guardhouse(m,facing(o,parts),y,stone(o)),
   // Semper's theatres: `first` had a round front with a drum behind, the second one a flatter arc, a deep niche with the
   // panthers of Dionysus above the door, and a high stage.
   opera:(m,parts,h,y,o)=>{
+    if(!o.first)return semperoper(m,facing(o,parts),y,h,stone(o))
     const f=facing(o,parts),ink=stone(o),first=o.first,arc=(r,c,t,n=22)=>Array.from({length:n+1},(_,i)=>{const a=(i/n-.5)*2*t;return [c+r*Math.cos(a),r*Math.sin(a)]}).map(([a,b])=>at(f,a,b))
     const [r,c,t]=first?[31,0,Math.PI/2]:[34.3,4.7,1.29],close=(line,a,b)=>[...line,at(f,a,b),at(f,a,-b)],outer=close(arc(r,c,t),c-4,Math.sin(t)*r)
     const wall=(ring,y0,y1,kind,bay,roof)=>{extrude(m,{ring,holes:[]},y0,y1,ink,roof||'copper',kind,bay,y1-y0-1,Math.max(y,y0));rim(m,ring,.6,y1-.9,y1,ink)}
@@ -321,6 +317,8 @@ const drawn={
   // Ramparts of earth behind a wall of stone, with grass on their back. The long gallery of the Zwinger stands in their line.
   bulwark:(m,parts,h,y,o)=>{const f=facing(o,parts);for(const part of parts){const p=opened(simple(part,1.2),f,-68,64,30,130);extrude(m,p,y-skirt,y+h*.8,'sandstone',null,ASHLAR,3,1.5,y);extrude(m,p,y+h*.8,y+h,'earth','earth');rim(m,p.ring,.4,y+h*.72,y+h*.8,'sandstone')}},
   terrace:(m,parts,h,y,o)=>{for(const part of parts){extrude(m,part,y-12,y+h,stone(o),'terrace',ASHLAR,3,1.2,y);balustrade(m,{ring:part.ring},y+h,stone(o))}},
+  // A king on horseback or a figure, on a high base with steps.
+  monument:(m,parts,h,y,o)=>{const f=facing(o,parts),[x,z]=at(f,0,0);for(const [i,r] of [h*.36,h*.3,h*.24].entries())box(m,f,-r,r,-r*.8,r*.8,y-1,y+.3+i*.3,GRANITE);if(o.horse)rider(m,back(side(f)),y+.6,h-.6);else{box(m,f,-h*.17,h*.17,-h*.17,h*.17,y,y+h*.22,GRANITE);box(m,f,-h*.11,h*.11,-h*.11,h*.11,y+h*.22,y+h*.56,GRANITE);cornice(m,f,-h*.11,h*.11,-h*.11,h*.11,y+h*.52,.25,.3,GRANITE);statue(m,x,z,y+h*.56,h*.44,o.ink,{turn:Math.atan2(f.ux,f.uz),fine:true});if(o.four)for(const g of four(f))statue(m,...at(g,h*.15,h*.15),y+h*.22,h*.2,o.ink,{fine:false})}},
   // Augustus the Strong as a Roman on a rearing horse, all gilded.
   goldenrider:(m,parts,h,y,o)=>{const f=facing(o,parts),g=side(f),foot=h*.42,t=h*.46;box(m,f,-2.6,2.6,-1.7,1.7,y-3,y+.8,'sandstone');box(m,f,-2.1,2.1,-1.2,1.2,y+.8,y+foot,'sandstone');cornice(m,f,-2.1,2.1,-1.2,1.2,y+foot-.4,.35,.4,'sandstone');horse(m,g,y+foot,t,'gilt',1.6);statue(m,...at(g,0,-.1),y+foot+t*.5,h-foot-t*.5,'gilt')},
   // Warehouse of 1914 by Erlwein: concrete, with steep tiled roofs and rows of dormers.

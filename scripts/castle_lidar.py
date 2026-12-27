@@ -42,12 +42,12 @@ from shapely.ops import transform
 
 from castle_survey import CLOSE, HEAD, PAVED, STEP, WAYS, root
 
-SCOTLAND = 'https://srsp-open-data.s3.eu-west-2.amazonaws.com/lidar/{}/{}/27700/gridded/{}_50CM_{}_{}.tif'
+SCOTLAND = 'https://srsp-open-data.s3.eu-west-2.amazonaws.com/lidar/{}/{}/27700/gridded/{}_{}_{}_{}.tif'
 
 
-def scotland(phase, *tiles):
+def scotland(phase, *tiles, cell='50CM'):
     folder, end = f'phase-{phase}', f'PHASE{phase}'
-    return [[SCOTLAND.format(folder, kind.lower(), t, kind, end) for t in tiles] for kind in ('DSM', 'DTM')]
+    return [[SCOTLAND.format(folder, kind.lower(), t, cell, kind, end) for t in tiles] for kind in ('DSM', 'DTM')]
 
 
 WALES = 'https://dmwproductionblob.blob.core.windows.net/lidar-zips/2020-22/{0}/{1}{0}.tif'
@@ -93,6 +93,9 @@ SCANS = {
     'leeds': england('TQ8050'),
     'rochester': england('TQ7065'),
     'arundel': england('TQ0005'),
+    'blenheim': england('SP4015'),
+    'hamptoncourt': england('TQ1565'),
+    'balmoral': scotland(1, 'NO29', cell='1M'),
 }
 R = 2  # squares per metre
 
