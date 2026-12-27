@@ -46,8 +46,8 @@ export function smooth({bones,k,colour,points,cut,parts=4},names){
   }
   return list
 }
-/** The skin of the plan as a mesh whose points know their bones. fine: cells along its longest side. Chains in cuts take away what they touch: nostrils, mouth, folds. */
-function skin({chains},names,fine,paint,soft=1){
+/** The skin of the plan as a mesh whose points know their bones. mouth: points [x,y] from its corner to its front, above goes with the head, below with the jaw. fine: cells along its longest side. Chains in cuts take away what they touch: nostrils, mouth, folds. */
+function skin({chains},names,fine,paint,soft=1,mouth){
   const lines=chains.map(chain=>smooth(chain,names)),parts=lines.flat()
   const low=[1e9,1e9,1e9],high=[-1e9,-1e9,-1e9]
   for(const s of parts)if(!s.cut)for(const p of [s.a,s.b])for(let c=0;c<3;c++){const r=p[3]*(c===2?Math.max(1,p[4]):1);low[c]=Math.min(low[c],p[c]-r);high[c]=Math.max(high[c],p[c]+r)}
@@ -57,7 +57,7 @@ function skin({chains},names,fine,paint,soft=1){
   for(const s of parts)if(!s.cut&&(names[s.bone]==='head'||names[s.bone]==='jaw'))for(const p of [s.a,s.b])for(let c=0;c<3;c++){const r=p[3]*(c===2?Math.max(1,p[4]):1)+s.k*.3;face[0][c]=Math.min(face[0][c],p[c]-r);face[1][c]=Math.max(face[1][c],p[c]+r)}
   const wide=Math.max(...face[1].map((h,c)=>h-face[0][c])),dense=Math.max(step/3,wide/(fine*.62)),split=wide>0&&dense<step*.8
   const within=edge=>(x,y,z)=>x>face[0][0]+edge&&x<face[1][0]-edge&&y>face[0][1]+edge&&y<face[1][1]-edge&&z>face[0][2]+edge&&z<face[1][2]-edge
-  const nets=split?[net(lines,parts,names,low.map(v=>v-room),high.map(v=>v+room),step,paint,soft,((f)=>(x,y,z)=>!f(x,y,z))(within(step))),net(lines,parts,names,face[0].map(v=>v-dense*2),face[1].map(v=>v+dense*2),dense,paint,soft,within(0))]:[net(lines,parts,names,low.map(v=>v-room),high.map(v=>v+room),step,paint,soft)]
+  const nets=split?[net(lines,parts,names,low.map(v=>v-room),high.map(v=>v+room),step,paint,soft,mouth,((f)=>(x,y,z)=>!f(x,y,z))(within(step))),net(lines,parts,names,face[0].map(v=>v-dense*2),face[1].map(v=>v+dense*2),dense,paint,soft,mouth,within(0))]:[net(lines,parts,names,low.map(v=>v-room),high.map(v=>v+room),step,paint,soft,mouth)]
   const g=new T.BufferGeometry,total=nets.reduce((a,n)=>a+n.position.length/3,0),index=[]
   for(const [name,n,Kind] of [['position',3,Float32Array],['normal',3,Float32Array],['color',3,Float32Array],['skinIndex',4,Uint16Array],['skinWeight',4,Float32Array]]){const all=new Kind(total*n);let o=0;for(const m of nets){all.set(m[name],o);o+=m[name].length}g.setAttribute(name,new T.BufferAttribute(all,n))}
   let o=0;for(const m of nets){for(const i of m.index)index.push(i+o);o+=m.position.length/3}
@@ -78,7 +78,7 @@ function blend(paint,x,y,z,c,up,d){
   for(const [i,j,k] of [[0,0,0],[1,1,1],[-1,-1,1],[-1,1,-1],[1,-1,-1]]){paint(x+i*d,y+j*d,z+k*d,q.copy(base),up);c.add(q)}
   c.multiplyScalar(.2)
 }
-function net(lines,parts,names,low,high,step,paint,soft,keep){
+function net(lines,parts,names,low,high,step,paint,soft,mouth,keep){
   low=low.map(v=>v-step*3);high=high.map(v=>v+step*3)
   const B=8,[nx,ny,nz]=high.map((h,c)=>(Math.ceil(((h-low[c])/step+1)/B))*B),by=ny/B,bz=nz/B,field=new Float32Array(nx*ny*nz),around=new Array(nx/B*by*bz)
   // Within a chain the nearest stretch counts, chains melt into each other. Only blocks that the skin passes are looked at point by point.
@@ -128,16 +128,23 @@ function net(lines,parts,names,low,high,step,paint,soft,keep){
     }
     position=new Float32Array(p);normal=new Float32Array(q)
   }
-  const n=own.length,colours=new Float32Array(n*3),si=new Uint16Array(n*4),sw=new Float32Array(n*4),c=new T.Color,weights=new Float32Array(names.length)
+  const n=own.length,colours=new Float32Array(n*3),si=new Uint16Array(n*4),sw=new Float32Array(n*4),c=new T.Color,weights=new Float32Array(names.length),skull=names.indexOf('head'),chin=names.indexOf('jaw'),lip=new Uint8Array(n)
   for(let i=0;i<n;i++){
     const x=position[i*3],y=position[i*3+1],z=position[i*3+2],list=own[i]||parts;weights.fill(0);let sum=0;c.setRGB(0,0,0)
     let least=1e9;for(let p=0;p<list.length;p++){const d=near(list[p],x,y,z);far[p]=list[p].cut?Math.abs(d):Math.max(0,d);if(far[p]<least&&!list[p].cut)least=far[p]}
     for(let p=0;p<list.length;p++){const s=list[p],w=(s.cut?1.6:1)*Math.exp((least-far[p])/(s.k*.35+step*(s.cut?.5:.8)));if(w<1e-3)continue;weights[s.bone]+=w;c.r+=s.colour.r*w;c.g+=s.colour.g*w;c.b+=s.colour.b*w;sum+=w}
     c.multiplyScalar(1/(sum||1));paint&&(soft>1?blend(paint,x,y,z,c,normal[i*3+1],step*.6):paint(x,y,z,c,normal[i*3+1]));colours.set([c.r,c.g,c.b],i*3)
+    if(mouth){
+      let m=0;while(m<mouth.length-2&&x>mouth[m+1][0])m++
+      const [ax,ay]=mouth[m],[bx,by]=mouth[m+1],u=Math.max(0,Math.min(1,(x-mouth[0][0])/(mouth.at(-1)[0]-mouth[0][0])*5)),h=weights[skull],j=weights[chin],down=y<ay+(by-ay)*Math.min(1,(x-ax)/(bx-ax))?1:0
+      weights[skull]=h*(1-u)+(h+j)*u*(1-down);weights[chin]=j*(1-u)+(h+j)*u*down;if(u===1)lip[i]=1+down
+    }
     let all=0;const best=[]
     for(let k=0;k<4;k++){let b=0;for(let q=1;q<weights.length;q++)if(weights[q]>weights[b])b=q;best.push([b,weights[b]]);all+=weights[b];weights[b]=0}
     best.forEach(([b,w],k)=>{si[i*4+k]=b;sw[i*4+k]=all?w/all:k?0:1})
   }
+  // No skin from lip to lip.
+  if(mouth)faces=faces.filter((_,i)=>{const o=i-i%3,a=lip[faces[o]]|lip[faces[o+1]]|lip[faces[o+2]];return a!==3})
   return {position,normal,color:colours,skinIndex:si,skinWeight:sw,index:faces}
 }
 // Finer detail of the same kind comes in when one looks closely.
@@ -235,7 +242,7 @@ function skinAt(g,x,y,z){
  * In move, pose(name,{x,y,z}) bends a bone in radians: z lifts what points forward, y turns it to its left, x rolls. pose.lift(metres) raises the whole.
  */
 export function creature(plan,{fine=plan.fine||120,hairs=0}={}){
-  const full=both(plan),names=Object.keys(full.bones),geometry=skin(full,names,fine,plan.coat?.paint,plan.sea?7:1),material=coatOf(plan.coat),bones=names.map(()=>new T.Bone),group=new T.Group
+  const full=both(plan),names=Object.keys(full.bones),geometry=skin(full,names,fine,plan.coat?.paint,plan.sea?7:1,plan.mouth),material=coatOf(plan.coat),bones=names.map(()=>new T.Bone),group=new T.Group
   names.forEach((n,i)=>{const [up,x,y,z]=full.bones[n],p=full.bones[up];bones[i].name=n;bones[i].position.set(x-(p?.[1]||0),y-(p?.[2]||0),z-(p?.[3]||0));if(p)bones[names.indexOf(up)].add(bones[i])})
   const mesh=new T.SkinnedMesh(geometry,material),root=bones[0],rest=bones.map(b=>b.position.clone())
   mesh.add(root);mesh.updateMatrixWorld(true);mesh.bind(new T.Skeleton(bones));mesh.castShadow=mesh.receiveShadow=true;mesh.frustumCulled=false;group.add(mesh)
