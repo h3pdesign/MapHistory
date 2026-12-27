@@ -1,7 +1,8 @@
 // Packs the 3D sea battles of the website for Apple TV: ship models, flags, coasts and the course of every ship.
 // The shaders become Metal code, so the water, sky, ships and smoke stay those of the website.
 import {noise as pelt,relief as pelts} from '../src/biology/creature.js'
-import {kinds as tissues} from '../src/biology/tissue.js'
+import {look} from '../src/biology/body.js'
+import {blush,kinds as tissues,nail} from '../src/biology/tissue.js'
 import {mkdir,readFile,writeFile as write} from 'node:fs/promises'
 import {fileURLToPath} from 'node:url'
 import {build} from 'vite'
@@ -365,22 +366,27 @@ export async function packSea(out,battles,shaders,models={},measured={}){
       // src/biology/creature.js. Each bone has its place, a colour with the size of the coat, light of its own and how clear it is.
       const coats=['fur','wool','shaggy','hide','scale','feather','wet'],hairy=coats.map((name,i)=>{if(!pelts[name])throw Error('No coat '+name);return pelts[name].replace('coat(vec3 p)','coat'+i+'(vec3 p)')}).join('\n')
       // After the coats come the tissues of the body, see src/biology/tissue.js. A smooth one is an organ with less relief.
-      const inside=['fibre','organ','bone','skin','organ'],insides=inside.map(name=>tissues[name]),made=inside.slice(0,4).map((name,i)=>insides[i][0].replace('coat(vec3 p)','tissue'+i+'(vec3 p)')).join('\n')
+      const inside=['fibre','organ','bone','skin','organ','hair'],insides=inside.map(name=>tissues[name]),made=inside.map((name,i)=>i===4?'':insides[i][0].replace('coat(vec3 p)','tissue'+i+'(vec3 p)')).join('\n')
+      // Eyes, lips and nails are drawn at places of the measured body. A woman's skin holds the way back there in place of a colour, see scripts/tv-biology.mjs.
+      const {nails}=JSON.parse(await readFile('public/biology/body/index.json','utf8')),list=(name,type,row)=>`const ${type} ${name}[${nails.length}]={${nails.map(n=>`${type}(${row(n).map(v=>v.toFixed(5)).join()})`).join()}};`
+      const face=`if(k==10){vec3 rest=vRest*${look('skin','skin').size.toFixed(6)}+vec3((vGrain.x*.5+.5)*.12-.0602353,(vGrain.y*.5+.5)*.12-.0098824,(vGrain.z*.5+.5)*.12-.0602353),dye=c;float wet=0.;${list('nailAt','vec3',n=>n.slice(0,3))}${list('nailWay','vec4',n=>[...n.slice(3,6),n[9]])}${list('nailUp','vec4',n=>[...n.slice(6,9),n[10]])}
+${(blush+nail(nails.length)).replaceAll('vRest','rest').replaceAll('diffuseColor.rgb','dye').replaceAll('atan(','atan2(')}
+c=dye;gloss+=wet*.8;}`
       const skinned=[swap(bare(stand[0]),['void main(){','attribute vec4 aBone,aWeight,iX,iY,iZ,iTint,iGlow;varying vec4 vGlow;varying vec3 vRest,vBentX,vBentY,vBentZ;varying float vShiny;varying vec3 vGrain;\nvoid main(){'],
         ['vec3 p=position;','vec4 q=vec4(position,1.);vec3 p=vec3(dot(iX,q),dot(iY,q),dot(iZ,q));vGlow=iGlow;vShiny=aWeight.w/255.;vRest=position/max(iTint.w,.001);vBentX=iX.xyz;vBentY=iY.xyz;vBentZ=iZ.xyz;'],
-        ['vec3 n=normal;','vec3 n=normalize(vec3(dot(iX.xyz,normal),dot(iY.xyz,normal),dot(iZ.xyz,normal))+1e-6);'],['vColour=aColour;','vGrain=aColour*2.-1.;vColour=(aBone.w==37.?vec3(1.):aColour*aColour)*iTint.xyz;'],['vKind=aKind;','vKind=aBone.w;'],['vUv2=uv;','vUv2=vec2(0.);']),
+        ['vec3 n=normal;','vec3 n=normalize(vec3(dot(iX.xyz,normal),dot(iY.xyz,normal),dot(iZ.xyz,normal))+1e-6);'],['vColour=aColour;','vGrain=aColour*2.-1.;vColour=(aBone.w==37.||aBone.w==40.?vec3(1.):aColour*aColour)*iTint.xyz;'],['vKind=aKind;','vKind=aBone.w;'],['vUv2=uv;','vUv2=vec2(0.);']),
         swap(bare(stand[1]),['void main(){',`varying vec4 vGlow;varying vec3 vRest,vBentX,vBentY,vBentZ;varying float vShiny;varying vec3 vGrain;\n${pelt}\n${hairy}\n${made}
-float coat(int k,vec3 p){return ${coats.map((_,i)=>`k==${i}?coat${i}(p):`).join('')}${inside.map((_,i)=>i<4?`k==${coats.length+i}?tissue${i}(p):`:'tissue1(p)').join('')};}\nvoid main(){`],
+float coat(int k,vec3 p){return ${coats.map((_,i)=>`k==${i}?coat${i}(p):`).join('')}${inside.map((_,i)=>i===4?'':`k==${coats.length+i}?tissue${i}(p):`).join('')}tissue1(p)${''};}\nvoid main(){`],
           ['  else if(kind==18)gloss=1.6;',`  else if(kind>=30){
     int k=kind-30;float far=1.-smoothstep(.45,2.,length(fwidth(vRest))),high=mix(.5,coat(k,vRest),far);
     if(k<7){c*=.72*(k==6?.92+.16*high:.66+.62*high);gloss=k==6?1.1:k==3||k==4?.3:.1;through=k<3?.12:0.;}
     else{
-      c*=${insides.map(([,shade],i)=>(i<4?`k==${coats.length+i}?`:'')+shade+'*high').join(':')};gloss=k==9||k==10?.12:.8;through=k==10?.1:0.;
+      c*=${insides.map(([,shade],i)=>(i<insides.length-1?`k==${coats.length+i}?`:'')+shade+'*high').join(':')};gloss=k==9||k==10?.12:k==12?.4:.8;through=k==10?.1:0.;${face}
       if(vShiny>.01){vec3 v=vRest*.13+n3(vRest*.3)*.7;float net=(1.-smoothstep(.0,.045,abs(n3(v)-.5)))*.8+(1.-smoothstep(.0,.05,abs(n3(v*2.3+7.)-.5)))*.4;c=mix(c,vec3(.42,.03,.05),net*vShiny*far);}
     }
     if(far>.02){
       vec3 slope=vec3(coat(k,vRest+vec3(.2,0.,0.)),coat(k,vRest+vec3(0.,.2,0.)),coat(k,vRest+vec3(0.,0.,.2)))-coat(k,vRest);
-      vec3 lean=vec3(dot(vBentX,slope),dot(vBentY,slope),dot(vBentZ,slope))*(k==6?.4:k==5?.9:k==0?1.1:k<7?1.7:k==11?.13:k==8?.5:k==7?.95:k==9?.55:.3)*far;
+      vec3 lean=vec3(dot(vBentX,slope),dot(vBentY,slope),dot(vBentZ,slope))*(k==6?.4:k==5?.9:k==0?1.1:k<7?1.7:k==11?.13:k==8?.5:k==7?.95:k==9?.55:k==12?1.5:.3)*far;
       n=normalize(n-lean+n*dot(n,lean));
     }
   }
