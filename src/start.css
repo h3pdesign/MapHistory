@@ -310,3 +310,5 @@
   .about{padding:15px 16px}
   .about li a{padding:9px 0}
 }
+/* A phone held sideways shows the backdrop beside its camera. */
+#start::backdrop{background:light-dark(#f6f8f7,#121918)}
