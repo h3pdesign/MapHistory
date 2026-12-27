@@ -5,6 +5,7 @@ import {saxon} from './saxonModels.js'
 // data/plans/dresden.txt, what the plan leaves out from data/plans/dresden-town.txt. A city drawn in this way also has:
 //   timed   its houses come, change and go within its years, see scripts/cityhouses.py
 //   known   what the houses in the file of the town are drawn after, in the order of their number `sure`: colour and words
+//   hour    the hour it opens with; windows: share of them lit in the evening; lamps: how bright the street lamps are in a year
 //   paved   ground of streets and squares: first and last year, colour, outline
 //   roofed  kinds of models whose roof rises from every edge of the outline
 //   common  the models of unnamed buildings, by the kind of the plan
@@ -19,10 +20,12 @@ const tile={roof:'tile'},copper={roof:'copper'},gothic=(turn,ridge,towers,more)=
 export const dresden3d={
   id:'dresden',name:['Dresden','Dresden'],span:[1750,1944],usual:1930,shapes:saxon,town:true,timed:true,fields:true,labels:'light',
   ground:{file:'plans/dresden.dem',west:13.695,south:51.028,east:13.785,north:51.078,nx:394,ny:348,far:{cells:72,reach:110}},
-  river:104.5,water:'',waterName:['Elbe','Elbe'],waterAt:[13.7480,51.0547],beyond:'plans/dresden-river',heart:[13.7390,51.0515],country:'#a9ad6c',haze:'#d3d8c8',fog:[9000,30000],
+  river:104.5,water:'',waterName:['Elbe','Elbe'],waterAt:[13.7480,51.0547],beyond:'plans/dresden-river',heart:[13.7390,51.0515],country:'#a9ad6c',haze:'#d3d8c8',fog:[4500,26000],
   bridges:'^(Augustus|Marien|Albert|Carola) Bridge',
   gates:/(Tor|Seetor|Black Gate)( \(|$)/,squareGates:true,groves:/friedhof|burial ground|cemetery/i,
   houses:()=>({kind:'northern'}),clear:[],
+  // Oil lamps, then gas from 1828, then electric light in the main streets.
+  hour:16.25,windows:.42,lamps:year=>year<1828?.45:year<1890?.8:1,
   known:[
     ['#2f7d6b','measured today, and on the map of 1938','heute vermessen und auf der Karte von 1938'],
     ['#3f74b5','drawn one by one on the map of 1938, height estimated','einzeln auf der Karte von 1938 gezeichnet, Höhe geschätzt'],
