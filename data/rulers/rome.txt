@@ -1,0 +1,459 @@
+# How the rulers of Rome are rated on their pages. scripts/rulers.mjs builds public/lineages/ratings-rome.json from this file.
+# The marks are a judgement of this project after the ancient writers and the sources named on the page. They are no measurement.
+#
+# [key] war order money politics works future | army senate people later | start | sources
+#   marks 0 to 10, "-" where nothing can be said. start: 1 calm to 5 desperate. sources: 1 thin, 2 fair, 3 good
+# ruled: when the person really governed, where that differs from the terms of office
+# plus, minus: English | German
+# battle: year won|lost|open led|sent Exact English title of an event, or English | German where the map has none
+#   led = commanded in person or was with the army, sent = generals commanded
+# after: deified, condemned, or both. end KIND: keys. none KIND: keys of those without a rating
+scale: 80 | Outstanding | Herausragend
+scale: 65 | Strong | Stark
+scale: 50 | Capable | Solide
+scale: 35 | Weak | Schwach
+scale: 0 | Overwhelmed | Überfordert
+voice: army | The army | Das Heer
+voice: senate | The Senate | Der Senat
+voice: people | The people | Das Volk
+voice: later | Later writers | Die Nachwelt
+source: De Imperatoribus Romanis | https://www.roman-emperors.sites.luc.edu
+source: Livius: damnatio memoriae | https://www.livius.org/articles/concept/damnatio-memoriae
+source: Eutropius | https://www.livius.org/sources/content/eutropius-short-history/eutropius-short-history-9/
+end natural: augustus tiberius vespasian titus nerva trajan hadrian antoninus marcus verus severus claudius2 constantius1 galerius constantine constantius2 vetranio valentinian1 theodosius1 arcadius honorius constantius3 marcian leo1 leo2 zeno anastasius justin1 justinian olybrius q483783
+end murdered: caesar caligula galba vitellius domitian commodus pertinax caracalla geta elagabalus alexander maximinus maximus pupienus balbinus philip pacatian jotapian gallus volusian aemilian gallienus regalian aureolus aurelian septimius florian probus saturninus postumus laelian marius victorinus carausius constans dalmatius silvanus gratian marcus3 gratian2 constans2 valentinian3 petronius anthemius nepos avidius
+end executed: didius macrinus diadumenian niger saloninus quietus mussius proculus domalexander licinius licinius2 valens1 martinian crispus constgallus nepotianus procopius marcellus magnusmaximus victor eugenius constantine3 maximus3 jovinus sebastianus john majorian basiliscus marcus4 leontius
+end battle: gordian2 decius etruscus macrianus julianus allectus maxentius constantine2 julian valens
+end suicide: nero otho gordian1 bonosus maximian magnentius decentius
+end captivity: valerian
+end accident: theodosius2
+end disputed: diocletian claudius albinus gordian3 philip2 hostilian ingenuus quintillus tacitus carus numerian carinus severus2 daza jovian valentinian2 avitus libius
+after deified: caesar augustus claudius vespasian titus nerva trajan hadrian antoninus marcus verus pertinax severus caracalla alexander gordian1 gordian2 gordian3 philip philip2 decius etruscus gallienus claudius2 aurelian victorinus diocletian constantius1 galerius constantine constantius2 julian jovian valentinian1 theodosius1
+after condemned: nero carinus domitian geta macrinus diadumenian elagabalus maximinus maximus maxentius daza licinius crispus constantine2
+after both: commodus maximian carus numerian
+none others: gordian3 valentinian2 victor libius eugenius attalus
+none short: gordian2
+
+[q483783] 9 7 5 5 6 3 | 9 7 3 4 | 5 | 3
+ruled: -82-11 to -79
+plus: Beat Mithridates and all his enemies at home, then gave up power of his own will | Besiegte Mithridates und alle Gegner im Innern und gab die Macht dann freiwillig ab
+minus: Had thousands killed by published lists, and his order fell apart within ten years | Ließ Tausende nach öffentlichen Listen töten, und seine Ordnung zerfiel binnen zehn Jahren
+battle: -86 won led Sulla sacks Athens
+battle: -86 won led Sulla destroys a second Pontic army
+battle: -83 won led Sulla defeats Norbanus
+battle: -82 won led Sulla defeats the younger Marius at Sacriportus
+battle: -82 won led Battle of the Colline Gate
+[caesar] 10 8 8 6 8 5 | 10 3 9 9 | 5 | 3
+ruled: -49-01 to -44-03-15
+plus: One of the greatest generals of antiquity, spared beaten enemies and gave Rome its calendar | Einer der größten Feldherren der Antike, schonte besiegte Gegner und gab Rom seinen Kalender
+minus: Dictator for life, which drove senators he had pardoned to murder him | Seine Diktatur auf Lebenszeit trieb Senatoren, die er begnadigt hatte, zum Mord
+battle: -58 won led Caesar defeats Ariovistus
+battle: -52 lost led Vercingetorix wins at Gergovia
+battle: -52 won led Siege of Alesia
+battle: -48 lost led Siege of Dyrrhachium
+battle: -48 won led Pharsalus
+battle: -47 won led Caesar at Zela
+battle: -46 won led Battle of Thapsus
+battle: -45 won led Battle of Munda
+[augustus] 6 10 9 10 10 9 | 8 7 9 10 | 4 | 3
+plus: Turned a century of civil war into a lasting order and found the right men for every task | Machte aus einem Jahrhundert der Bürgerkriege eine dauerhafte Ordnung und fand für jede Aufgabe die richtigen Leute
+minus: Weak as a general himself, lost Germany and saw one heir after another die | Selbst kein starker Feldherr, verlor Germanien und sah einen Erben nach dem anderen sterben
+battle: -42 won led Battle of Philippi
+battle: -36 won sent Battle of Naulochus
+battle: -31 won led Battle of Actium
+battle: -19 won sent Agrippa ends the Cantabrian wars
+battle: -15 won sent Drusus and Tiberius conquer the Alps
+battle: 6 won sent Great revolt begins in Illyricum
+battle: 9 lost sent Varus loses three legions
+[tiberius] 8 8 9 4 4 3 | 6 2 3 5 | 2 | 3
+plus: Experienced, thrifty and careful, kept the peace at the frontiers and left a full treasury | Erfahren, sparsam und vorsichtig, hielt an den Grenzen Frieden und hinterließ volle Kassen
+minus: Withdrew to Capri and left Rome to Sejanus and to trials for treason | Zog sich nach Capri zurück und überließ Rom Sejan und den Hochverratsprozessen
+battle: 14 won sent Rhine legions mutiny
+battle: 16 won sent Germanicus defeats Arminius
+battle: 17 won sent Tacfarinas begins a war in North Africa
+battle: 21 won sent Florus and Sacrovir rebel in Gaul
+battle: 28 lost sent Frisians revolt against Rome
+[caligula] 2 3 2 2 5 1 | 4 1 5 1 | 1 | 2
+plus: Began with great popularity and started two large aqueducts | Begann sehr beliebt und ließ zwei große Aquädukte beginnen
+minus: Spent the savings of Tiberius and humiliated the Senate until his own guard killed him | Gab die Ersparnisse des Tiberius aus und demütigte den Senat, bis ihn die eigene Garde tötete
+[claudius] 6 8 7 5 8 3 | 7 2 6 6 | 3 | 3
+plus: Conquered southern Britain, built the harbour of Ostia and opened the Senate to Gauls | Eroberte Südbritannien, baute den Hafen von Ostia und öffnete den Senat für Gallier
+minus: Had many senators executed and passed over his own son in favour of Nero | Ließ viele Senatoren hinrichten und überging den eigenen Sohn zugunsten Neros
+battle: 42 won sent Mauretania comes under Roman rule
+battle: 43 won led Rome invades Britain
+battle: 51 won sent Caratacus loses his last battle
+[nero] 3 4 2 2 7 0 | 3 1 6 1 | 1 | 3
+plus: Five good years under Seneca and Burrus, a clever peace with Parthia and safer building rules after the fire | Fünf gute Jahre unter Seneca und Burrus, ein kluger Friede mit den Parthern und sicherere Bauregeln nach dem Brand
+minus: Murdered his mother, debased the coinage and left no heir but a civil war | Ließ seine Mutter ermorden, verschlechterte die Münzen und hinterließ statt eines Erben einen Bürgerkrieg
+battle: 58 won sent Corbulo captures Artaxata
+battle: 59 won sent Corbulo takes Tigranocerta
+battle: 61 won sent Boudica destroys Roman towns
+battle: 62 lost sent Roman army surrenders at Rhandeia
+[galba] 5 4 5 1 - 1 | 1 6 2 4 | 5 | 3
+plus: An honest governor with long experience | Ein redlicher Statthalter mit langer Erfahrung
+minus: Refused the guard its promised money and chose the wrong heir | Verweigerte der Garde das versprochene Geld und wählte den falschen Erben
+[vitellius] 3 2 1 2 - 0 | 6 2 4 1 | 5 | 3
+plus: Popular with the legions of the Rhine and mild towards some of his enemies | Bei den Rheinlegionen beliebt und gegen manche Gegner milde
+minus: Wasted money on banquets and lost control of his own soldiers | Verschwendete Geld für Gelage und verlor die Gewalt über die eigenen Soldaten
+battle: 69 lost sent Flavian army wins near Cremona
+[vespasian] 8 8 10 8 9 8 | 9 6 8 8 | 5 | 3
+plus: Restored the finances after the civil war, began the Colosseum and founded a dynasty | Ordnete nach dem Bürgerkrieg die Finanzen, begann das Kolosseum und gründete eine Dynastie
+minus: Known for greed, with a tax even on urine | Galt als geldgierig und besteuerte sogar den Urin
+battle: 69 won sent Flavian army wins near Cremona
+battle: 70 won sent Cerialis holds the bridge at Trier
+battle: 70 won sent Destruction of the Second Temple
+battle: 73 won sent Fall of Masada
+[titus] 8 7 6 8 8 5 | 9 8 10 9 | 3 | 3
+plus: Helped quickly after the eruption of Vesuvius and the fire of Rome, opened the Colosseum | Half nach dem Ausbruch des Vesuvs und dem Brand Roms rasch und eröffnete das Kolosseum
+minus: Ruled for just two years, too short for a real test | Regierte nur zwei Jahre, zu kurz für eine echte Probe
+battle: 70 won led Destruction of the Second Temple
+[domitian] 5 8 7 2 8 1 | 9 0 5 3 | 2 | 3
+plus: A strict and able administrator who watched over governors and strengthened the frontiers | Ein strenger und fähiger Verwalter, der Statthalter überwachte und die Grenzen stärkte
+minus: Ruled by fear, broke with the Senate and was killed at his own court | Regierte durch Furcht, brach mit dem Senat und wurde am eigenen Hof getötet
+battle: 83 won led Domitian fights the Chatti
+battle: 83 won sent Battle of Mons Graupius
+battle: 85 lost sent Dacians invade Moesia
+battle: 88 won sent Rome defeats Dacians at Tapae
+[nerva] 2 6 6 6 5 9 | 2 9 6 7 | 4 | 2
+plus: Ended the trials for treason and adopted Trajan, the best choice he could make | Beendete die Hochverratsprozesse und adoptierte Trajan, die beste Wahl, die er treffen konnte
+minus: Old, without support in the army and forced by the guard to give way | Alt, ohne Rückhalt im Heer und von der Garde zum Nachgeben gezwungen
+[trajan] 10 9 8 9 10 6 | 10 10 10 10 | 2 | 2
+plus: Led the Empire to its greatest size, built roads and harbours and supported poor children in Italy | Führte das Reich zu seiner größten Ausdehnung, baute Straßen und Häfen und förderte arme Kinder in Italien
+minus: The conquests in the East could not be held, and the succession stayed open until his death | Die Eroberungen im Osten ließen sich nicht halten, und die Nachfolge blieb bis zu seinem Tod offen
+battle: 101 won led Trajan fights at Tapae
+battle: 106 won led Trajan conquers Dacia
+battle: 116 won led Trajan captures Ctesiphon
+battle: 117 lost led Trajan fails to take Hatra
+battle: 115 won sent Jewish revolt devastates Cyrene
+[hadrian] 7 10 9 6 10 9 | 8 3 7 9 | 3 | 3
+plus: Gave up what could not be held, knew the provinces from his own travels and had the law put in order | Gab auf, was nicht zu halten war, kannte die Provinzen von eigenen Reisen und ließ das Recht ordnen
+minus: Executions at the start and the end of his reign, and a terrible war in Judaea | Hinrichtungen am Anfang und Ende seiner Herrschaft und ein furchtbarer Krieg in Judäa
+battle: 132 won sent Bar Kokhba revolt begins
+battle: 134 won sent Alans threaten Cappadocia
+[antoninus] 5 9 10 9 6 8 | 7 10 9 9 | 1 | 2
+plus: 22 years of peace, humane laws and the fullest treasury of his century | 22 Jahre Frieden, menschliche Gesetze und die vollste Staatskasse seines Jahrhunderts
+minus: Never left Italy and passed on dangers at the frontiers unsolved | Verließ Italien nie und gab die Gefahren an den Grenzen ungelöst weiter
+battle: 142 won sent Lollius Urbicus advances in Scotland | Lollius Urbicus rückt in Schottland vor
+[marcus] 7 9 6 9 6 2 | 8 9 9 10 | 5 | 3
+plus: Held the frontiers through plague and war, sold palace treasures instead of raising taxes | Hielt trotz Seuche und Krieg die Grenzen, verkaufte Schätze des Palastes, statt die Steuern zu erhöhen
+minus: Left the Empire to his unfit son Commodus | Überließ das Reich seinem ungeeigneten Sohn Commodus
+battle: 161 lost sent Parthians invade Syria
+battle: 166 won sent Roman generals defeat Parthia | Römische Feldherren besiegen die Parther
+battle: 170 lost led Marcomanni and Quadi break into Italy
+battle: 172 won sent Herdsmen’s revolt shakes the Nile Delta
+battle: 173 won led Romans fight Iazyges on the frozen Danube
+[verus] 5 5 4 6 4 - | 6 6 6 4 | 4 | 2
+plus: Loyal to his brother and wise enough to leave the Parthian war to able generals | Stand treu zu seinem Bruder und überließ den Partherkrieg klug fähigen Feldherren
+minus: Was said to prefer the pleasures of Antioch to the front | Zog der Front angeblich die Vergnügungen Antiochias vor
+battle: 166 won sent Roman generals defeat Parthia | Römische Feldherren besiegen die Parther
+[commodus] 2 2 2 2 3 0 | 6 0 5 1 | 2 | 3
+plus: Made peace on the Danube and was liked by soldiers and the crowd at first | Schloss Frieden an der Donau und war bei Soldaten und Menge anfangs beliebt
+minus: Left the state to favourites, fought as a gladiator and ruined finances and trust | Überließ den Staat Günstlingen, trat als Gladiator auf und zerrüttete Finanzen und Vertrauen
+battle: 184 won sent Ulpius Marcellus wins in Britain | Ulpius Marcellus siegt in Britannien
+[severus] 9 8 6 6 9 4 | 10 2 7 7 | 5 | 3
+plus: Won two civil wars and one against Parthia, furthered lawyers and built from Lepcis to Rome | Gewann zwei Bürgerkriege und einen Partherkrieg, förderte Juristen und baute von Leptis bis Rom
+minus: Bought the army with higher pay and less silver in the coins, and trusted two sons who hated each other | Band das Heer mit höherem Sold und schlechteren Münzen und vertraute zwei Söhnen, die einander hassten
+battle: 194 won sent Severus defeats Pescennius Niger near Issus
+battle: 197 won led Severus defeats Albinus at Lugdunum
+battle: 198 won led Severus sacks Ctesiphon
+battle: 199 lost led Hatra survives Severus
+battle: 208 open led Severus campaigns in Britain
+[caracalla] 6 5 3 1 8 0 | 9 0 3 2 | 2 | 3
+plus: Gave citizenship to almost all free people of the Empire and built vast baths in Rome | Gab fast allen Freien des Reiches das Bürgerrecht und baute in Rom riesige Thermen
+minus: Murdered his brother, ordered massacres and paid for the army with debased coins | Ermordete seinen Bruder, befahl Massaker und bezahlte das Heer mit schlechteren Münzen
+battle: 213 won led Caracalla campaigns against the Alamanni
+battle: 216 open led Caracalla attacks Arbela
+[macrinus] 2 4 6 3 - 1 | 2 4 3 3 | 4 | 2
+plus: Tried to put pay and coinage back on a sound footing | Versuchte, Sold und Münzen wieder zu ordnen
+minus: Lost to the Parthians, saved on the soldiers and never reached Rome | Unterlag den Parthern, sparte an den Soldaten und kam nie nach Rom
+battle: 217 open led Battle of Nisibis against the Parthians | Schlacht bei Nisibis gegen die Parther
+battle: 218 lost led Defeat near Antioch against Elagabalus | Niederlage bei Antiochia gegen Elagabal
+[elagabalus] 1 2 2 0 4 1 | 2 0 2 0 | 3 | 2
+plus: Left the daily business to his capable grandmother Julia Maesa | Überließ die Geschäfte seiner fähigen Großmutter Julia Maesa
+minus: A boy priest who forced his god from Emesa upon Rome. Hostile writers exaggerated much | Ein junger Priester, der Rom seinen Gott aus Emesa aufzwang. Feindliche Autoren übertrieben vieles
+battle: 218 won led Defeat of Macrinus near Antioch | Sieg über Macrinus bei Antiochia
+[alexander] 3 7 6 5 6 2 | 1 8 6 7 | 4 | 2
+plus: Ruled with the Senate and with great lawyers such as Ulpian | Regierte mit dem Senat und mit großen Juristen wie Ulpian
+minus: Stood under his mother’s influence and never won the respect of the army | Stand unter dem Einfluss seiner Mutter und gewann nie die Achtung des Heeres
+battle: 232 open led War against the Sasanian Ardashir | Krieg gegen den Sasaniden Ardaschir
+battle: 233 lost sent Alamanni break through the limes
+[maximinus] 8 3 2 1 - 1 | 6 0 1 2 | 4 | 2
+plus: A brave general who carried the war deep into Germany | Ein tapferer Feldherr, der den Krieg tief nach Germanien trug
+minus: Squeezed money from the rich and the towns until Africa and Italy rose against him | Presste Reiche und Städte aus, bis Africa und Italien sich gegen ihn erhoben
+battle: 235 won led Battle in a bog in Germany | Schlacht in einem Moor in Germanien
+battle: 238 lost led Siege of Aquileia | Belagerung von Aquileia
+[philip] 4 5 3 5 5 1 | 3 6 5 5 | 4 | 1
+plus: Freed himself quickly from a lost Persian war and celebrated 1000 years of Rome | Löste sich rasch aus einem verlorenen Perserkrieg und feierte 1000 Jahre Rom
+minus: Paid dearly for peace and gave the army of the Danube to the man who overthrew him | Bezahlte den Frieden teuer und gab das Donauheer dem Mann, der ihn stürzte
+battle: 247 won led Victory over the Carpi | Sieg über die Karpen
+battle: 249 lost led Decius defeats Philip near Verona
+[decius] 4 5 3 4 5 1 | 6 7 3 4 | 5 | 1
+plus: Wanted to renew the old virtues and went to the front himself | Wollte die alten Tugenden erneuern und ging selbst an die Front
+minus: Led his army into a swamp to its ruin and forced sacrifices on the whole Empire | Führte sein Heer in einem Sumpf ins Verderben und zwang das ganze Reich zu Opfern
+battle: 249 won led Decius defeats Philip near Verona
+battle: 250 lost led Goths surprise him at Beroea | Goten überraschen ihn bei Beroea
+battle: 251 lost led Decius falls at Abritus
+[gallus] 2 4 3 3 - 1 | 2 4 5 2 | 5 | 1
+plus: Took care that the victims of the plague in Rome were buried | Sorgte dafür, dass die Opfer der Seuche in Rom bestattet wurden
+minus: Paid the Goths and stayed in Italy while Persia took Antioch | Bezahlte die Goten und blieb in Italien, während Persien Antiochia nahm
+[valerian] 2 5 3 5 3 3 | 5 7 4 2 | 5 | 1
+plus: Saw that one man could no longer rule everything and shared the task with his son | Erkannte, dass einer allein nicht mehr alles regieren konnte, und teilte die Aufgabe mit seinem Sohn
+minus: The only emperor taken alive by an enemy, with his army | Der einzige Kaiser, der lebend in Feindeshand fiel, mitsamt seinem Heer
+battle: 260 lost led Shapur captures Emperor Valerian
+[gallienus] 7 8 3 6 6 3 | 5 1 5 5 | 5 | 2
+plus: Held the core of the Empire together in its worst years and reformed army and command | Hielt den Kern des Reiches in seinen schlimmsten Jahren zusammen und reformierte Heer und Führung
+minus: Gaul and the East went their own way, and the silver almost vanished from the coins | Gallien und der Osten lösten sich, und das Silber verschwand fast aus den Münzen
+battle: 260 won led Gallienus defeats Alamanni near Milan
+battle: 267 lost sent Heruli sack Athens
+[claudius2] 9 5 4 7 - 4 | 9 9 7 9 | 5 | 1
+plus: Broke the power of the Goths for a century | Brach die Macht der Goten für ein Jahrhundert
+minus: Died of the plague after less than two years, with Gaul and Palmyra still lost | Starb nach nicht einmal zwei Jahren an der Seuche, als Gallien und Palmyra noch verloren waren
+battle: 268 won led Victory over the Alamanni at Lake Garda | Sieg über die Alamannen am Gardasee
+battle: 268 won led Romans defeat Goths near Naissus
+[aurelian] 10 8 7 6 9 3 | 8 4 8 9 | 5 | 2
+plus: Reunited an Empire in three parts within five years and gave Rome its walls | Vereinte ein dreigeteiltes Reich in fünf Jahren wieder und gab Rom seine Mauern
+minus: So strict that his own officers killed him out of fear | So streng, dass ihn die eigenen Offiziere aus Angst töteten
+battle: 271 lost led Defeat by the Juthungi at Placentia | Niederlage gegen die Juthungen bei Placentia
+battle: 271 won led Victories at Fano and Pavia | Siege bei Fano und Pavia
+battle: 272 won led Aurelian defeats Zenobia
+battle: 273 won led Palmyra is punished after a second revolt
+battle: 274 won led Aurelian ends the Gallic Empire
+[tacitus] 5 4 4 5 - 1 | 3 8 5 5 | 4 | 1
+plus: Beat the Goths in Asia Minor at a great age | Schlug noch in hohem Alter die Goten in Kleinasien
+minus: Could not control his own officers and relatives | Konnte die eigenen Offiziere und Verwandten nicht im Zaum halten
+battle: 276 won led Victory over the Goths in Cilicia | Sieg über die Goten in Kilikien
+[probus] 9 6 7 6 6 3 | 5 8 7 8 | 5 | 1
+plus: Secured the Rhine and Danube and set idle soldiers to drain land and plant vines | Sicherte Rhein und Donau und ließ Soldaten im Frieden Land entwässern und Reben pflanzen
+minus: The hard labour cost him the love of the army and his life | Die harte Arbeit kostete ihn die Zuneigung des Heeres und das Leben
+battle: 278 won led Probus restores Roman control on the Rhine
+battle: 279 won sent Roman army besieges rebels at Cremna
+battle: 279 won sent Romans fight the Blemmyes in Egypt
+[carus] 8 4 4 4 - 3 | 8 3 4 6 | 4 | 1
+plus: Took the Persian capital in a single campaign | Nahm in einem einzigen Feldzug die persische Hauptstadt
+minus: Ruled for ten months only and never went to Rome | Regierte nur zehn Monate und kam nie nach Rom
+battle: 283 won led Carus takes Ctesiphon
+[carinus] 6 3 3 1 3 0 | 4 1 4 1 | 4 | 1
+plus: Stood his ground in the field to the last | Behauptete sich im Feld bis zuletzt
+minus: Made enemies of his own officers. The victor’s side painted him blacker still | Machte sich die eigenen Offiziere zu Feinden. Die Seite des Siegers malte ihn noch schwärzer
+battle: 285 won led Carinus beats Julianus near Verona | Carinus schlägt Julianus bei Verona
+battle: 285 lost led Diocletian prevails at the Margus
+[postumus] 8 7 5 6 5 3 | 6 - 7 7 | 5 | 1
+plus: Protected Gaul when Rome could not and struck the better coins | Schützte Gallien, als Rom es nicht konnte, und prägte die besseren Münzen
+minus: His state divided the Empire, and his own troops killed him | Sein Staat spaltete das Reich, und die eigenen Truppen töteten ihn
+battle: 260 won sent Raetian army defeats the Juthungi near Augsburg
+[victorinus] 7 4 3 3 - 2 | 5 - 4 5 | 4 | 1
+plus: An able general who took Autun back | Ein fähiger Feldherr, der Autun zurückgewann
+minus: Lost Spain to Rome and was killed for a private affair, so it was said | Verlor Spanien an Rom und wurde angeblich wegen einer Liebschaft getötet
+battle: 270 won led Siege of Autun | Belagerung von Autun
+[tetricus] 2 5 3 5 - 2 | 2 - 5 5 | 4 | 1
+plus: Gave up in time and spared Gaul a longer war | Gab rechtzeitig auf und ersparte Gallien einen längeren Krieg
+minus: Weak as a commander, with coins that were hardly worth their metal | Schwach als Heerführer, mit Münzen, die kaum ihr Metall wert waren
+battle: 274 lost led Aurelian ends the Gallic Empire
+[zenobia] 7 7 6 7 7 2 | 8 - 7 9 | 4 | 1
+ruled: 267 to 272
+plus: Built a realm from Egypt to Asia Minor within a few years and drew scholars to her court | Schuf in wenigen Jahren ein Reich von Ägypten bis Kleinasien und zog Gelehrte an ihren Hof
+minus: Challenged Rome without allies strong enough and lost it all within months | Forderte Rom ohne ausreichend starke Verbündete heraus und verlor in Monaten alles
+battle: 270 won sent Palmyra conquers Egypt
+battle: 272 lost led Aurelian defeats Zenobia
+[diocletian] 7 10 6 9 9 4 | 9 6 4 8 | 5 | 2
+plus: Ended fifty years of chaos, rebuilt provinces, army and taxes, and retired of his own will | Beendete fünfzig Jahre Chaos, erneuerte Provinzen, Heer und Steuern und trat freiwillig ab
+minus: His price edict failed, he persecuted the Christians, and the rule of four collapsed without him | Sein Preisedikt scheiterte, er verfolgte die Christen, und die Viererherrschaft zerfiel ohne ihn
+battle: 285 won led Diocletian prevails at the Margus
+battle: 297 won led Diocletian ends a revolt in Alexandria
+battle: 298 won sent Galerius defeats the Persians in Armenia | Galerius besiegt die Perser in Armenien
+[maximian] 7 5 5 3 7 1 | 7 4 4 3 | 4 | 2
+plus: Diocletian’s reliable sword in the West | Diokletians zuverlässiges Schwert im Westen
+minus: Could not give up power and turned against his son and his son-in-law | Konnte nicht von der Macht lassen und wandte sich gegen Sohn und Schwiegersohn
+battle: 289 lost sent Failed fleet against Carausius | Gescheiterte Flotte gegen Carausius
+battle: 297 won led War against the Moors in Africa | Krieg gegen die Mauren in Africa
+[carausius] 8 6 7 7 5 2 | 7 - 6 5 | 4 | 1
+plus: Held Britain with his fleet against the whole Empire and struck good silver again | Hielt Britannien mit seiner Flotte gegen das ganze Reich und prägte wieder gutes Silber
+minus: Lost Boulogne and was murdered by his own minister | Verlor Boulogne und wurde vom eigenen Minister ermordet
+battle: 289 won led Maximian’s fleet is beaten off | Maximians Flotte wird abgewehrt
+battle: 293 lost sent Constantius recaptures Boulogne
+[constantius1] 8 7 6 8 6 6 | 9 6 8 9 | 3 | 2
+ruled: 293-03-01 to 306-07-25
+plus: Won Britain back, ruled Gaul with a light hand and hardly persecuted the Christians | Gewann Britannien zurück, regierte Gallien mit leichter Hand und verfolgte die Christen kaum
+minus: Praised mostly by writers who served his son Constantine | Gelobt vor allem von Autoren, die seinem Sohn Konstantin dienten
+battle: 293 won led Constantius recaptures Boulogne
+battle: 296 won led Constantius recovers Britain
+battle: 298 won led Victory over the Alamanni at Langres | Sieg über die Alamannen bei Langres
+[galerius] 8 5 4 3 7 2 | 7 2 3 2 | 3 | 2
+ruled: 293 to 311-05
+plus: Won Rome’s greatest victory over the Persians and ended the persecution in the end | Errang Roms größten Sieg über die Perser und beendete zuletzt die Verfolgung
+minus: Drove the persecution of the Christians on and lost control of his fellow emperors | Trieb die Christenverfolgung voran und verlor die Kontrolle über seine Mitkaiser
+battle: 297 lost led Defeat by the Persians near Carrhae | Niederlage gegen die Perser bei Carrhae
+battle: 298 won led Victory over the Persians in Armenia | Sieg über die Perser in Armenien
+battle: 307 lost led Failed march on Rome | Gescheiterter Marsch auf Rom
+[daza] 3 4 3 2 3 0 | 4 - 3 1 | 3 | 2
+ruled: 305-05-01 to 313
+plus: Tried to organise the old cults as firmly as the Church | Versuchte, die alten Kulte so straff zu ordnen wie die Kirche
+minus: Went on persecuting after the edict and lost his army in a single day | Verfolgte auch nach dem Edikt weiter und verlor sein Heer an einem Tag
+battle: 313 lost led Licinius defeats Maximinus Daia
+[maxentius] 4 5 3 3 9 0 | 5 3 4 2 | 4 | 2
+plus: The last emperor to make Rome his real capital, with a basilica to match | Der letzte Kaiser, der Rom wirklich zur Hauptstadt machte, mit einer Basilika dazu
+minus: Left strong walls for an open battle with the Tiber at his back | Verließ starke Mauern für eine offene Schlacht mit dem Tiber im Rücken
+battle: 307 won sent Severus and Galerius fail before Rome | Severus und Galerius scheitern vor Rom
+battle: 312 lost led Battle of the Milvian Bridge
+[licinius] 6 6 5 4 4 0 | 6 - 5 3 | 4 | 2
+plus: Agreed on freedom of faith with Constantine and protected farmers from heavy burdens | Einigte sich mit Konstantin auf Glaubensfreiheit und schützte Bauern vor schweren Lasten
+minus: Had the families of his rivals killed and lost both wars against Constantine | Ließ die Familien seiner Gegner töten und verlor beide Kriege gegen Konstantin
+battle: 313 won led Licinius defeats Maximinus Daia
+battle: 316 lost led Defeat by Constantine at Cibalae | Niederlage gegen Konstantin bei Cibalae
+battle: 324 lost sent Battle of the Hellespont
+battle: 324 lost led Constantine defeats Licinius
+[constantine] 10 9 8 8 10 4 | 10 6 7 9 | 4 | 3
+plus: Never lost a great battle, gave the Empire a stable gold coin and a new capital | Verlor nie eine große Schlacht, gab dem Reich eine stabile Goldmünze und eine neue Hauptstadt
+minus: Had his son Crispus and his wife Fausta killed, and his heirs murdered each other | Ließ seinen Sohn Crispus und seine Frau Fausta töten, und seine Erben mordeten einander
+battle: 312 won led Battle of the Milvian Bridge
+battle: 316 won led Victory over Licinius at Cibalae | Sieg über Licinius bei Cibalae
+battle: 324 won led Constantine defeats Licinius
+battle: 324 won sent Battle of the Hellespont
+[constantine2] 3 4 - 2 - 0 | 5 - - 2 | 3 | 1
+plus: Let the bishop Athanasius return from exile | Ließ den Bischof Athanasius aus der Verbannung heimkehren
+minus: Attacked his own brother and rode into an ambush | Griff den eigenen Bruder an und ritt in einen Hinterhalt
+battle: 340 lost led Constantine II is killed near Aquileia
+[constans] 6 4 3 3 4 1 | 2 5 3 4 | 3 | 1
+plus: Secured the Rhine and crossed to Britain in winter | Sicherte den Rhein und fuhr mitten im Winter nach Britannien
+minus: Neglected and despised his soldiers, who left him without a fight | Vernachlässigte und verachtete seine Soldaten, die ihn kampflos verließen
+battle: 340 won sent Constantine II is killed near Aquileia
+battle: 342 won led Peace with the Franks on the Rhine | Friede mit den Franken am Rhein
+[constantius2] 5 7 5 5 7 3 | 5 6 5 4 | 4 | 3
+plus: Dutiful and steady, held the East against Persia for 24 years and won every civil war | Pflichtbewusst und beständig, hielt den Osten 24 Jahre gegen Persien und gewann jeden Bürgerkrieg
+minus: Suspicious, ruled by courtiers and ready to kill his own relatives | Misstrauisch, von Höflingen beeinflusst und bereit, eigene Verwandte zu töten
+battle: 348 open led Night battle at Singara
+battle: 350 won sent Nisibis withstands another Persian siege
+battle: 351 won led Battle of Mursa
+battle: 358 won led Constantius defeats the Limigantes
+battle: 359 lost sent Shapur II captures Amida
+battle: 360 lost sent Persians capture Singara
+[magnentius] 5 4 2 3 - 1 | 6 3 4 2 | 4 | 1
+plus: Won over the whole West almost without a fight | Gewann fast kampflos den ganzen Westen
+minus: The battle of Mursa cost the Empire soldiers it never replaced | Die Schlacht bei Mursa kostete das Reich Soldaten, die es nie ersetzte
+battle: 351 lost led Battle of Mursa
+battle: 353 lost led Last defeat at Mons Seleucus | Letzte Niederlage am Mons Seleucus
+[julian] 7 8 8 4 7 1 | 9 5 5 8 | 4 | 3
+ruled: 355-11-06 to 363-06-26
+plus: Saved Gaul, cut taxes and the court, and wrote better than any other emperor | Rettete Gallien, senkte Steuern und Hofkosten und schrieb besser als jeder andere Kaiser
+minus: His return to the old gods found few followers, and his Persian war ended in disaster | Seine Rückkehr zu den alten Göttern fand wenig Anhänger, und sein Perserkrieg endete im Unglück
+battle: 356 won led Julian recovers Cologne
+battle: 357 won led Battle of Strasbourg
+battle: 363 won led Julian captures Pirisabora
+battle: 363 won led Julian wins outside Ctesiphon
+battle: 363 lost led Retreat from Persia and death of Julian | Rückzug aus Persien und Tod Julians
+[jovian] 3 5 4 4 - 2 | 5 5 3 3 | 5 | 2
+plus: Brought the army home from Persia and let everyone keep their faith | Brachte das Heer aus Persien heim und ließ jedem seinen Glauben
+minus: Paid with Nisibis, which had never been taken by storm | Bezahlte mit Nisibis, das nie im Sturm genommen worden war
+[valentinian1] 9 8 7 7 7 6 | 9 3 6 8 | 4 | 3
+plus: The last strong defender of the Rhine, tolerant in religion and mindful of the poor | Der letzte starke Verteidiger des Rheins, in Glaubensfragen duldsam und um die Armen besorgt
+minus: A violent temper, which killed others and in the end himself | Ein Jähzorn, der andere und am Ende ihn selbst das Leben kostete
+battle: 367 won sent Several peoples attack Roman Britain
+battle: 368 won led Victory over the Alamanni at Solicinium | Sieg über die Alamannen bei Solicinium
+[valens] 3 6 7 3 6 1 | 4 4 4 1 | 4 | 3
+plus: Halved the taxes of the East and gave Constantinople its great aqueduct | Halbierte die Steuern des Ostens und gab Konstantinopel seinen großen Aquädukt
+minus: Did not wait for help at Adrianople and lost the army of the East | Wartete bei Adrianopel nicht auf Hilfe und verlor das Heer des Ostens
+battle: 366 won led Valens defeats Procopius
+battle: 369 open led War against the Goths beyond the Danube | Krieg gegen die Goten jenseits der Donau
+battle: 377 open sent Goths and Romans fight at Ad Salices
+battle: 378 lost led Battle of Adrianople
+[gratian] 5 5 4 5 4 3 | 3 5 5 5 | 4 | 2
+plus: Chose Theodosius to save the East | Wählte Theodosius, um den Osten zu retten
+minus: Preferred hunting and his Alan bodyguards to his own soldiers | Zog die Jagd und seine alanische Leibwache den eigenen Soldaten vor
+battle: 378 won sent Gratian defeats the Lentienses
+battle: 383 lost led Gratian’s army goes over to Maximus | Gratians Heer läuft zu Maximus über
+[theodosius1] 7 7 5 8 7 3 | 8 5 6 8 | 5 | 3
+plus: Settled the war with the Goths and united the Empire one last time | Beendete den Krieg mit den Goten und vereinte das Reich ein letztes Mal
+minus: The massacre at Thessalonica, laws against the old cults and two weak sons as heirs | Das Massaker von Thessaloniki, Gesetze gegen die alten Kulte und zwei schwache Söhne als Erben
+battle: 380 lost led Defeat by the Goths in Macedonia | Niederlage gegen die Goten in Makedonien
+battle: 388 won led Theodosius defeats Magnus Maximus
+battle: 394 won led Battle of the Frigidus
+[magnusmaximus] 6 6 4 4 - 1 | 8 4 5 5 | 4 | 2
+plus: An energetic ruler of Gaul, even in the words of his enemies | Selbst nach dem Urteil seiner Gegner ein tatkräftiger Herrscher Galliens
+minus: Drew troops out of Britain and overreached himself in Italy | Zog Truppen aus Britannien ab und übernahm sich in Italien
+battle: 383 won led Gratian’s army goes over to Maximus | Gratians Heer läuft zu Maximus über
+battle: 388 lost led Theodosius defeats Magnus Maximus
+[arcadius] 1 4 4 3 5 5 | 2 4 4 2 | 3 | 2
+ruled: 395-01-17 to 408-05-01
+plus: The East stayed whole under him, though others did the work | Der Osten blieb unter ihm ganz, auch wenn andere die Arbeit taten
+minus: Led by ministers and by his wife, he had John Chrysostom banished | Von Ministern und seiner Frau gelenkt, ließ er Johannes Chrysostomos verbannen
+battle: 400 won sent Goths are massacred in Constantinople
+[honorius] 0 3 2 2 3 1 | 2 3 2 0 | 5 | 2
+ruled: 395-01-17 to 423-08-15
+plus: Outlasted seven rivals behind the marshes of Ravenna | Überstand hinter den Sümpfen von Ravenna sieben Gegenkaiser
+minus: Had his best general Stilicho killed and watched the sack of Rome | Ließ seinen besten Feldherrn Stilicho töten und sah der Plünderung Roms zu
+battle: 402 won sent Battle of Pollentia
+battle: 406 won sent Radagaisus is defeated at Faesulae
+battle: 406 lost sent Vandals, Alans and Suebi cross the Rhine
+battle: 410 lost sent Sack of Rome
+[constantine3] 6 5 4 4 - 1 | 6 - 5 4 | 5 | 1
+plus: Restored the frontier on the Rhine for a time | Stellte die Rheingrenze eine Zeit lang wieder her
+minus: Lost Spain through his own general, and Britain was left without an army | Verlor Spanien durch den eigenen Feldherrn, und Britannien blieb ohne Heer
+battle: 411 lost led Siege of Arles | Belagerung von Arles
+[theodosius2] 3 6 5 4 9 3 | 4 5 7 6 | 3 | 2
+ruled: 414 to 450-07-28
+plus: The land walls of Constantinople, a law code and a school of higher learning | Die Landmauern Konstantinopels, ein Gesetzbuch und eine hohe Schule
+minus: Left politics to his sister and to courtiers and paid Attila ever more gold | Überließ die Politik seiner Schwester und Höflingen und zahlte Attila immer mehr Gold
+battle: 425 won sent Eastern army overthrows John in Ravenna | Oströmisches Heer stürzt Johannes in Ravenna
+battle: 441 lost sent Huns take Naissus
+battle: 447 lost sent Battle on the Utus
+[valentinian3] 1 3 2 2 4 0 | 2 3 3 1 | 5 | 2
+ruled: 437 to 455-03-16
+plus: Aetius defended Gaul in his name | Aetius verteidigte in seinem Namen Gallien
+minus: Lost Africa and killed the only general who could hold the West | Verlor Africa und tötete den einzigen Feldherrn, der den Westen halten konnte
+battle: 439 lost sent Vandals capture Carthage
+battle: 451 won sent Battle of the Catalaunian Plains
+battle: 452 lost sent Attila destroys Aquileia
+[marcian] 6 7 9 8 6 5 | 7 8 8 8 | 4 | 2
+plus: Refused Attila’s tribute, avoided great wars and left a hundred thousand pounds of gold | Verweigerte Attila den Tribut, mied große Kriege und hinterließ hunderttausend Pfund Gold
+minus: The Council of Chalcedon divided the churches of the East to this day | Das Konzil von Chalkedon spaltete die Kirchen des Ostens bis heute
+[avitus] 4 4 2 4 - 0 | 2 3 2 4 | 5 | 1
+plus: Won the Visigoths as allies for Rome | Gewann die Westgoten als Verbündete Roms
+minus: Hated in hungry Rome as a stranger from Gaul | Im hungernden Rom als Fremder aus Gallien verhasst
+battle: 456 won sent Ricimer defeats a Vandal fleet off Corsica
+battle: 456 lost led Defeat by Ricimer at Piacenza | Niederlage gegen Ricimer bei Piacenza
+[majorian] 8 8 6 7 5 2 | 6 7 7 9 | 5 | 2
+plus: Won back most of Gaul and Spain and made sensible laws, even to protect old buildings | Gewann den größten Teil Galliens und Spaniens zurück und erließ kluge Gesetze, sogar zum Schutz alter Bauten
+minus: Trusted Ricimer, who had him deposed and killed | Vertraute Ricimer, der ihn absetzen und töten ließ
+battle: 458 won led Victory over the Visigoths at Arles | Sieg über die Westgoten bei Arles
+battle: 460 lost sent Vandals seize Majorian’s fleet
+[anthemius] 4 5 3 5 - 1 | 4 5 3 5 | 5 | 1
+plus: Brought East and West together for a last great effort | Brachte Ost und West zu einer letzten großen Anstrengung zusammen
+minus: The fleet burned, and he fell out with Ricimer | Die Flotte verbrannte, und mit Ricimer überwarf er sich
+battle: 468 lost sent Vandals destroy a Roman fleet
+battle: 472 lost led Ricimer takes Rome | Ricimer nimmt Rom ein
+[nepos] 4 4 3 4 - 1 | 3 5 4 4 | 5 | 1
+ruled: 474-06 to 475-08
+plus: Made peace with Visigoths and Vandals | Schloss Frieden mit Westgoten und Vandalen
+minus: Gave up the Auvergne and lost Italy to his own general Orestes | Gab die Auvergne auf und verlor Italien an den eigenen Feldherrn Orestes
+[leo1] 4 6 3 7 6 4 | 5 6 7 6 | 4 | 2
+plus: Broke the power of the general Aspar and made laws in Greek | Brach die Macht des Heermeisters Aspar und erließ Gesetze auf Griechisch
+minus: The lost fleet of 468 emptied the treasury | Die verlorene Flotte von 468 leerte die Staatskasse
+battle: 468 lost sent Vandals destroy a Roman fleet
+[zeno] 4 5 4 7 4 3 | 4 3 2 4 | 5 | 2
+plus: Survived one revolt after another and led the Ostrogoths away to Italy | Überstand einen Aufstand nach dem anderen und lenkte die Ostgoten nach Italien ab
+minus: Never liked in Constantinople, and his attempt to unite the Church failed | In Konstantinopel nie beliebt, und sein Versuch, die Kirche zu einen, scheiterte
+battle: 479 lost sent Theoderic takes Dyrrhachium by a trick
+battle: 488 won sent Siege of the rebel Leontius in Isauria ends | Die Belagerung des Rebellen Leontios in Isaurien endet
+[basiliscus] 1 2 2 1 - 0 | 3 2 1 1 | 4 | 2
+plus: Took Constantinople without a battle | Nahm Konstantinopel ohne Schlacht
+minus: Quarrelled with the Church and his allies and lost all within twenty months | Überwarf sich mit der Kirche und seinen Verbündeten und verlor in zwanzig Monaten alles
+[anastasius] 6 9 10 6 8 3 | 6 6 5 7 | 3 | 2
+plus: The best treasurer on the throne: taxes down and yet 320,000 pounds of gold in reserve | Der beste Haushalter auf dem Thron: weniger Steuern und doch 320.000 Pfund Gold in Reserve
+minus: The quarrel over the faith led to riots and to the revolt of Vitalian | Der Streit um den Glauben führte zu Unruhen und zum Aufstand Vitalians
+battle: 498 won sent End of the war against the Isaurians | Ende des Krieges gegen die Isaurier
+battle: 503 lost sent Persians take Amida | Perser nehmen Amida
+battle: 515 won sent Fleet of the rebel Vitalian is destroyed | Flotte des Rebellen Vitalian wird vernichtet
+[justin1] 5 6 7 6 5 9 | 7 6 7 6 | 2 | 2
+plus: Made peace with the Church of Rome and opened the way for Justinian | Schloss Frieden mit der Kirche Roms und ebnete Justinian den Weg
+minus: Was said to be hardly able to read, so his nephew and officials did much of the work | Konnte angeblich kaum lesen, daher taten Neffe und Beamte viel von der Arbeit
+[justinian] 7 10 5 7 10 4 | 5 4 4 9 | 3 | 3
+plus: His collection of Roman law still shapes Europe, and Hagia Sophia still stands | Seine Sammlung des römischen Rechts prägt Europa bis heute, und die Hagia Sophia steht noch
+minus: Wars, taxes and plague exhausted the Empire, and Italy lay in ruins | Kriege, Steuern und Pest erschöpften das Reich, und Italien lag in Trümmern
+battle: 530 won sent Belisarius wins at Dara
+battle: 531 lost sent Persians win at Callinicum
+battle: 533 won sent Battle of Ad Decimum
+battle: 540 won sent Belisarius enters Ravenna
+battle: 540 lost sent Khusrau sacks Antioch
+battle: 546 lost sent Totila captures Rome
+battle: 552 won sent Totila falls at Taginae
+battle: 559 won sent Old Belisarius stops the Kutrigurs

@@ -1580,6 +1580,7 @@ event: 554 Justinian reorders Italy
 
 == - | Relatives | Verwandte | #888888
 [caesar] Julius Caesar | Julius Caesar
+text: Consul, conqueror of Gaul and victor of the civil war against Pompey. As dictator he reformed the calendar, settled veterans and gave citizenship to whole towns. Senators around Brutus and Cassius murdered him on the Ides of March. | Konsul, Eroberer Galliens und Sieger des Bürgerkriegs gegen Pompeius. Als Diktator reformierte er den Kalender, siedelte Veteranen an und gab ganzen Städten das Bürgerrecht. Senatoren um Brutus und Cassius ermordeten ihn an den Iden des März.
 wd: Q1048
 born: -100-07-13 | Suburra | Subura
 died: -44-03-15 | Theatre of Pompey | Theater des Pompeius
