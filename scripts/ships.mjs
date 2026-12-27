@@ -10,6 +10,7 @@ import '../src/unbuiltClasses.js'
 import '../src/sovietClasses.js'
 import '../src/coldWarClasses.js'
 import '../src/merchantClasses.js'
+import '../src/navies/index.js'
 import {approximate} from '../src/kriegsmarineClasses.js'
 import {modelOf} from '../src/shipModel.js'
 import {isOared} from '../src/oaredShip.js'
@@ -17,13 +18,15 @@ import {sizes} from '../src/voyageModels.js'
 
 const read=name=>fs.readFileSync(new URL('../'+name,import.meta.url),'utf8')
 const lines=name=>read(name).split('\n').filter(l=>l.trim()&&!l.startsWith('#'))
+// One set of files for each navy: data/navies/<navy>-ships.txt, -guns.txt and -history.txt
+const navies=part=>fs.readdirSync(new URL('../data/navies',import.meta.url)).filter(f=>f.endsWith(`-${part}.txt`)).sort().flatMap(f=>lines('data/navies/'+f))
 const cells=line=>line.split('|').map(s=>s.trim())
 const plain=text=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ø/gi,'o').replace(/æ/gi,'ae').replace(/ß/g,'ss').replace(/ł/gi,'l').toLowerCase()
 const slug=text=>plain(text).replace(/[ʻ’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
 const fail=text=>{throw Error(text)}
 
 // The famous liners and steamships bring their dated history along: `from` opens it, lines with a date and the sources go there.
-const liners=[],past=lines('data/ship-history.txt')
+const liners=[],past=[...lines('data/ship-history.txt'),...navies('history')]
 for(const line of [...lines('data/liners.txt'),...lines('data/steamships.txt')]){
   if(line[0]==='@'||/^\d{4}/.test(line))past.push(line)
   else if(line.startsWith('from '))past.push(`= ${liners.findLast(l=>l[0]==='=').slice(8).split(' ')[0]} ${line.slice(5)}`)
@@ -31,7 +34,7 @@ for(const line of [...lines('data/liners.txt'),...lines('data/steamships.txt')])
 }
 // Hand-written entries
 const hand=[],newShip=new Set
-for(const line of [...lines('data/ships.txt'),...liners]){
+for(const line of [...lines('data/ships.txt'),...navies('ships'),...liners]){
   if(line.startsWith('! ')){const [battle,...names]=line.slice(2).split(' ');names.forEach(n=>newShip.add(battle+' '+n));continue}
   if(line.startsWith('= ')){
     const [key,kind,country,year,last]=cells(line.slice(2))
@@ -49,7 +52,7 @@ const types=new Map(lines('data/ship-types.txt').flatMap(l=>{const [kinds,...res
 const weapons=(text,line)=>text.split(';').map(w=>/^(ram|(~?\d+|\?)( planes|x\S+( \S+)?))$/.test(w.trim())?w.trim():fail('Not a weapon: '+w+' in '+line))
 // Exact types and guns, see the first lines of data/ship-guns.txt
 const gunSource=new Map,usual=[],exact=new Map,glossary=[],arms=[]
-for(const line of lines('data/ship-guns.txt')){
+for(const line of [...lines('data/ship-guns.txt'),...navies('guns')]){
   if(line[0]==='@'){const [key,url,...title]=line.slice(1).split(' ');gunSource.set(key,[title.join(' '),url]);continue}
   if(line.startsWith('? ')){glossary.push(cells(line.slice(2)));continue}
   const c=cells(line.replace(/^< /,''))

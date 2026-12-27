@@ -1,0 +1,1 @@
+# Warships of both World Wars: Britain and the Commonwealth. Format as in data/ships.txt.
