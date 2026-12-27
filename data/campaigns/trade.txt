@@ -1,0 +1,171 @@
+# World trade: what was carried, by whom and where to. Format in scripts/campaigns.py.
+# The sides are kinds of goods. Routes at sea are approximate: they join ports by the usual winds, not by one ship’s log,
+# except where a card names a ship. Sources of each group stand in docs/historical-maps.md, World trade.
+title | Trade routes by goods | Handelswege nach Waren
+side M | #7a5c00 | Gold, silver and other metals | Gold, Silber und andere Metalle
+side L | #b0447c | Silk, porcelain and tea | Seide, Porzellan und Tee
+side S | #b8620c | Spices, incense and ivory | Gewürze, Weihrauch und Elfenbein
+side E | #2b2230 | Enslaved people | Versklavte Menschen
+side P | #4d7a1e | Sugar, cotton and other plantation goods | Zucker, Baumwolle und andere Plantagenwaren
+side F | #1f6f78 | Food, salt, furs and fertiliser | Lebensmittel, Salz, Felle und Dünger
+side O | #5a4a42 | Oil and ore | Öl und Erz
+side C | #2a5caa | Manufactured goods and containers | Fertigwaren und Container
+side X | #a02c2c | Crops, animals and diseases | Pflanzen, Tiere und Krankheiten
+side W | #6b3f8f | Contract workers | Vertragsarbeiter
+
++ india/indus:1,2 | T=S | -2600--1900 | 62,28,5 | 2600–1900 BCE Indus to Sumer | 2600–1900 v. Chr. Vom Indus nach Sumer
++ minoans/minoantrade | M=C
++ hittites/kanesh | A=M
++ phoenicia/trade | P=C
+
+= incense | -300-200 | 43,23,5 | 300 BCE–200 CE Incense Road | 300 v. Chr. – 200 n. Chr. Weihrauchstraße
+S s | Frankincense from Dhofar | Weihrauch aus Dhofar | 3rd century BCE–2nd century CE | 3. Jh. v. Chr. – 2. Jh. n. Chr. | Sumhuram 54.43,16.98; - 51.5,14.9; Qana 48.35,13.9
+S j | Incense Road to Gaza | Weihrauchstraße nach Gaza | 3rd century BCE–2nd century CE | 3. Jh. v. Chr. – 2. Jh. n. Chr. | Qana 48.33,14.01; Shabwa 47.02,15.37; Timna 45.81,15.02; Marib 45.33,15.43; Najran 44.2,17.52; - 41.6,20.6; Yathrib 39.61,24.47; Hegra 37.95,26.8; Petra 35.45,30.33; Avdat 34.77,30.79; Haluza 34.65,31.1; Gaza 34.45,31.5
+
+= silk | -130-1450 | 74,38,2.6 | 130 BCE–1450 CE Silk Roads | 130 v. Chr. – 1450 n. Chr. Seidenstraßen
+L j | From China to Samarkand | Von China nach Samarkand | from the 2nd century BCE | ab dem 2. Jh. v. Chr. | Chang’an 108.94,34.27; Lanzhou 103.83,36.06; Zhangye 100.45,38.93; Dunhuang 94.66,40.14; Turfan 89.19,42.95; Kucha 82.96,41.72; Kashgar 75.99,39.47; Osh 72.8,40.53; Samarkand 66.98,39.65
+L j | South of the desert | Südlich der Wüste | from the 2nd century BCE | ab dem 2. Jh. v. Chr. | Dunhuang 94.66,40.14; Miran 88.97,39.23; Niya 82.75,37.9; Khotan 79.92,37.11; Yarkand 77.24,38.42; Kashgar 75.99,39.47
+L j | From Samarkand to Antioch | Von Samarkand nach Antiochia | from the 1st century BCE | ab dem 1. Jh. v. Chr. | Samarkand 66.98,39.65; Bukhara 64.42,39.77; Merv 62.19,37.66; Nishapur 58.8,36.21; Rayy 51.45,35.59; Hamadan 48.51,34.8; Ctesiphon 44.58,33.09; Dura-Europos 40.73,34.75; Palmyra 38.27,34.55; Antioch 36.16,36.2
+P j | Cotton and pepper from India | Baumwolle und Pfeffer aus Indien | from the 1st century | ab dem 1. Jh. | Taxila 72.83,33.75; Peshawar 71.55,34.01; Kabul 69.17,34.53; Bamiyan 67.83,34.83; Balkh 66.9,36.76; Samarkand 66.98,39.65
+
+= monsoon | -50-500 | 52,20,3.4 | 50 BCE–500 CE With the monsoon to India | 50 v. Chr. – 500 n. Chr. Mit dem Monsun nach Indien
+S j | Up the Nile and across the desert | Den Nil hinauf und durch die Wüste | 1st century BCE–5th century CE | 1. Jh. v. Chr. – 5. Jh. n. Chr. | Alexandria 29.9,31.2; Memphis 31.25,29.85; Coptos 32.82,25.99; Berenike 35.47,23.91
+S s | Pepper from Muziris | Pfeffer aus Muziris | out in July, home in December or January | hin im Juli, zurück im Dezember oder Januar | Berenike 35.52,23.9; - 38.2,20; Ocelis 43.35,12.65; - 52.5,14.2; - 65,12.5; Muziris 76.15,10.17
+F s | Grain from Egypt to Rome | Getreide aus Ägypten nach Rom | 1st century BCE–4th century CE | 1. Jh. v. Chr. – 4. Jh. n. Chr. | Alexandria 29.88,31.25; - 30.4,35.8; - 26,34.6; Syracuse 15.35,37.05; Messina 15.6,38.1; Puteoli 14.1,40.8; Ostia 12.24,41.74
+
+= amber | 1-200 | 17,51,9 | 1–200 Amber Road | 1–200 Bernsteinstraße
+S j | Amber from the Baltic to Aquileia | Bernstein von der Ostsee nach Aquileia | 1st–2nd century | 1.–2. Jh. | Sambia 19.98,54.88; Vistula mouth 18.9,54.2; Calisia 18.09,51.76; Moravian Gate 17.8,49.55; Carnuntum 16.86,48.11; Savaria 16.62,47.23; Poetovio 15.87,46.42; Emona 14.51,46.05; Aquileia 13.37,45.77
+
++ africa/redsea:1,2 | E=S | 50-575 | 41,17,6 | 50–575 Ivory from Aksum | 50–575 Elfenbein aus Aksum
+
+= dhows | 750-1350 | 85,18,2.6 | 750–1350 Dhows and junks | 750–1350 Dauen und Dschunken
+L s 750-1100 | Dhows from Siraf to Guangzhou | Dauen von Siraf nach Guangzhou | 8th–11th century | 8.–11. Jh. | Basra 48.7,29.8; Siraf 52.33,27.63; - 56.7,26.3; Sohar 56.85,24.45; Quilon 76.5,8.85; - 80.5,5.5; - 95,6; Strait of Malacca 100.4,3.2; - 104.3,1.25; - 109.6,11; Guangzhou 113.65,22.3
+L s 820-840 | The ship of Belitung | Das Schiff von Belitung | about 830 | um 830 | Guangzhou 113.65,22.3; - 110.2,13; - 107.6,4; Belitung 107.6,-2.6
+L s 1000-1350 | Junks from Quanzhou | Dschunken aus Quanzhou | 11th–14th century | 11.–14. Jh. | Quanzhou 118.75,24.75; - 110.3,13.5; - 104.9,1.4; Palembang 104.95,-2.2; - 104.3,1.25; Strait of Malacca 100.4,3.2; - 95,6; - 80.5,5.5; Quilon 76.5,8.85; Calicut 75.7,11.25; Hormuz 56.5,27
+L s 1000-1350 | Copper coins for Japan | Kupfermünzen nach Japan | 11th–14th century | 11.–14. Jh. | Mingzhou 121.9,29.95; - 126.5,31.6; Hakata 130.35,33.68
+
++ africa/swahili:1,2,3 | S=M | 1000-1500 | 44,-5,4 | 1000–1500 Gold from Zimbabwe | 1000–1500 Gold aus Simbabwe
+
+= sahara | 800-1591 | 3,23,5 | 800–1591 Across the Sahara | 800–1591 Durch die Sahara
+M j | Gold of Ghana and Mali | Gold aus Ghana und Mali | 9th–16th century | 9.–16. Jh. | Djenné -4.55,13.91; Timbuktu -3.01,16.77; Taghaza -5.01,23.6; Sijilmasa -4.28,31.28; Fez -4.98,34.06
+F j | Salt from Taghaza | Salz aus Taghaza | 11th–16th century | 11.–16. Jh. | Taghaza -5.01,23.6; Oualata -7.02,17.3; Koumbi Saleh -7.97,15.76
+E j | People sold to the north | Menschen, nach Norden verkauft | from the 8th century | ab dem 8. Jh. | Lake Chad 14.3,13.5; Agadem 13.3,16.8; Bilma 12.93,18.69; Murzuk 13.92,25.92; Tripoli 13.19,32.89
+
++ hanse/axis1250 | H=F
++ hanse/bergen1350 | G=F
++ venice/flanders | T=S
++ venice/alexandria | T=S
++ mongols/plague | B=X
+
+= carreira | 1498-1650 | 50,2,1.4 | 1498–1650 Portugal’s road to India | 1498–1650 Portugals Weg nach Indien
+S s | Lisbon to Goa | Von Lissabon nach Goa | leaving in March, one voyage a year | Abfahrt im März, eine Reise im Jahr | Lisbon -9.35,38.62; - -18.5,28; - -21.5,14; - -30,-8; - -30,-25; - 5,-37; off the Cape 20,-36.5; Mozambique 40.85,-15.05; - 47,-3; Goa 73.75,15.45
+S s | Pepper from Cochin to Lisbon | Pfeffer von Cochin nach Lissabon | leaving in January | Abfahrt im Januar | Cochin 76.2,9.95; - 62,-8; - 37,-29; off the Cape 20,-35.6; St Helena -5.6,-15.85; - -21,4; - -30,25; Azores -27.3,38.4; Lisbon -9.35,38.62
+L s 1557-1639 | Silk for silver, Macau to Nagasaki | Seide gegen Silber, Macau–Nagasaki | 1557–1639 | 1557–1639 | Goa 73.75,15.45; Cochin 76.1,9.9; - 80.5,5.5; - 95,6; Malacca 102.2,2.15; - 104.3,1.25; Macau 113.6,22.1; Nagasaki 129.75,32.7
+C s 1500-1650 | Brass and cloth for gold | Messing und Stoffe gegen Gold | from 1482 | ab 1482 | Antwerp 3.6,51.45; - -6,48.8; Lisbon -9.35,38.62; - -18,25; - -18.5,14; - -9,3.8; Elmina -1.35,5.05
+
+= columbian | 1493-1650 | -45,20,2.2 | 1493–1650 Columbian exchange | 1493–1650 Kolumbianischer Austausch
+X s 1493-1520 | Horses, cattle and sugar cane go west | Pferde, Rinder und Zuckerrohr nach Westen | from September 1493 | ab September 1493 | Cádiz -6.35,36.5; Canaries -17.2,27.95; Dominica -61.5,15.5; La Isabela -71.08,19.95
+X s 1518-1520 | Smallpox reaches the Americas | Die Pocken erreichen Amerika | 1518–1520 | 1518–1520 | Seville -6.45,36.75; Canaries -16,28.6; - -59,16.5; Santo Domingo -69.9,18.4; Santiago de Cuba -75.9,19.9; - -85,22; Veracruz -96.05,19.22
+X s | Maize, beans, tobacco and tomatoes go east | Mais, Bohnen, Tabak und Tomaten nach Osten | from 1493 | ab 1493 | Veracruz -96.05,19.22; Havana -82.36,23.2; - -79.5,27; - -70,34; Azores -27.3,38.4; Seville -6.45,36.75
+X s 1550-1650 | Potatoes from the Andes | Kartoffeln aus den Anden | second half of the 16th century | zweite Hälfte des 16. Jh. | Callao -77.2,-12.05; - -81.8,-5; Panama -79.5,8.85
+X s 1500-1650 | Maize and cassava for Africa | Mais und Maniok für Afrika | 16th century | 16. Jh. | Salvador -38.55,-13.02; - -25,-22; - 0,-22; Luanda 13.15,-8.8
+X s 1500-1650 | Chillies reach India | Chili erreicht Indien | recorded in 1542 | belegt 1542 | Pernambuco -34.8,-8.05; - -28,-30; off the Cape 18,-36.8; Mozambique 40.85,-15.05; - 47,-3; Goa 73.75,15.45
+X s 1593-1650 | Sweet potatoes for Fujian | Süßkartoffeln für Fujian | 1593 | 1593 | Manila 120.85,14.5; - 118.5,18.5; Fuzhou 119.75,26
+
++ pirates/fleets | S=M
+
+= manila | 1565-1815 | 190,22,1.6 | 1565–1815 Manila galleons | 1565–1815 Manila-Galeonen
+M s | Silver from Acapulco to Manila | Silber von Acapulco nach Manila | about three months | etwa drei Monate | Acapulco 260.1,16.8; - 240,12.5; - 190,13; Guam 144.6,13.5; - 126,12.8; San Bernardino Strait 124.2,12.6; Manila 120.75,14.35
+L s | Silk and porcelain back to Acapulco | Seide und Porzellan zurück nach Acapulco | four to six months | vier bis sechs Monate | Manila 120.75,14.35; San Bernardino Strait 124.2,12.6; - 135,22; - 150,34; - 185,38.5; - 230,39.5; - 238,33; - 248,23; Acapulco 260.1,16.8
+L s | Chinese junks to Manila | Chinesische Dschunken nach Manila | each spring | jedes Frühjahr | Yuegang 118.05,24.35; - 119,20; Manila 120.6,14.4
+
+= voc | 1602-1795 | 60,5,1.3 | 1602–1795 Dutch East India Company | 1602–1795 Niederländische Ostindien-Kompanie
+M s | Silver from Texel to Batavia | Silber von Texel nach Batavia | 4,722 voyages out, all companies together | 4722 Ausreisen aller Kammern | Texel 4.7,53.05; - 1.5,51.05; - -6,48.7; - -18.5,28; - -21.5,14; - -29,-10; - -15,-34; Cape Town 18.35,-33.88; - 40,-38.5; - 88,-37; - 103,-15; Sunda Strait 105.2,-6.4; Batavia 106.85,-6.05
+S s | Pepper, nutmeg and cloves home | Pfeffer, Muskat und Nelken heim | 3,359 voyages home | 3359 Heimreisen | Batavia 106.85,-6.05; Sunda Strait 105.2,-6.4; - 70,-20; - 35,-33; Cape Town 18.35,-33.88; St Helena -5.6,-15.85; - -22,5; - -35,28; - -20,48; - -4,59.8; - 2,57; Texel 4.7,53.05
+S s | Nutmeg from Banda | Muskat von Banda | from 1621 | ab 1621 | Banda 129.88,-4.5; Ambon 128.1,-3.8; - 122.5,-6.2; Makassar 119.35,-5.15; Batavia 106.85,-6.05
+C s | Cotton cloth from Coromandel | Baumwollstoffe von Koromandel | 17th and 18th century | 17. und 18. Jh. | Pulicat 80.4,13.4; - 95,6; Malacca 102.2,2.15; - 105.2,.5; Batavia 106.85,-6.05
+M s 1641-1795 | Copper from Dejima | Kupfer aus Dejima | 1641–1795 | 1641–1795 | Dejima 129.8,32.7; - 122,25; - 111,13; - 107.3,-2.4; Batavia 106.85,-6.05
+
+= atlantic | 1525-1866 | -30,10,2 | 1525–1866 Atlantic slave trade | 1525–1866 Atlantischer Sklavenhandel
+E s | Luanda to Rio de Janeiro | Von Luanda nach Rio de Janeiro | about 45 of 100 people came from the region of Angola | etwa 45 von 100 Menschen kamen aus dem Raum Angola | Luanda 13.15,-8.8; - 0,-14; - -30,-22; Rio de Janeiro -43.15,-23
+E s | Ouidah to Salvador | Von Ouidah nach Salvador | about a million people from Ouidah | etwa eine Million Menschen aus Ouidah | Ouidah 2.08,6.28; - 3,1; - -15,-5; Salvador -38.55,-13.02
+E s 1655-1807 | Bonny to Kingston | Von Bonny nach Kingston | 1655–1807 | 1655–1807 | Bonny 7.12,4.25; - 4,.5; - -20,1; - -45,10; Barbados -59.75,13.15; - -68,15.8; Kingston -76.8,17.88
+E s 1525-1641 | Cacheu to Cartagena | Von Cacheu nach Cartagena | 1525–1641 | 1525–1641 | Cacheu -16.5,12.25; - -35,11.5; - -61,12.6; - -72.5,12.8; Cartagena -75.6,10.45
+E s 1670-1807 | Sierra Leone to Charleston | Von Sierra Leone nach Charleston | 1670–1807 | 1670–1807 | Bunce Island -13.3,8.5; - -30,12; - -58,20; - -74,29; Charleston -79.8,32.72
+E s 1670-1791 | Gorée to Saint-Domingue | Von Gorée nach Saint-Domingue | 1670–1791 | 1670–1791 | Gorée -17.42,14.65; - -35,15.5; - -60,18.6; Cap-Français -72.2,19.82
+E s 1800-1850 | Mozambique to Rio de Janeiro | Von Mosambik nach Rio de Janeiro | early 19th century | frühes 19. Jh. | Mozambique 40.85,-15.05; - 36,-28; off the Cape 18,-35.4; - -10,-28; Rio de Janeiro -43.15,-23
+E s 1860 | The Clotilda, last slave ship to the United States | Die Clotilda, letztes Sklavenschiff in die USA | 110 people, 1860 | 110 Menschen, 1860 | Ouidah 2.08,6.28; - 0,2; - -30,6; - -60,16.5; - -76,18.8; - -85.5,21.8; Mobile -88.05,30.15
+C s 1699-1807 | Cloth, guns and metal from Liverpool | Stoffe, Gewehre und Metall aus Liverpool | 1699–1807 | 1699–1807 | Liverpool -3.05,53.42; - -6,52; - -11,47; - -19,27; - -18.5,14; - -9,3.6; Bonny 7.12,4.25
+P s 1655-1838 | Jamaican sugar to Liverpool | Zucker aus Jamaika nach Liverpool | grown by enslaved people | von versklavten Menschen angebaut | Kingston -76.8,17.88; - -74.2,20; - -72,27; - -50,40; - -11,51; Liverpool -3.05,53.42
+P s 1550-1822 | Brazilian sugar to Lisbon | Zucker aus Brasilien nach Lissabon | from the middle of the 16th century | ab der Mitte des 16. Jh. | Salvador -38.55,-13.02; - -32,-4; - -30,22; Azores -27.3,38.4; Lisbon -9.35,38.62
+
++ danishcolonies/fredensborg1767 | E=E D=C
+
+= canton | 1757-1842 | 85,15,1.6 | 1757–1842 Tea, silver and opium | 1757–1842 Tee, Silber und Opium
+L s | Tea from Canton to London | Tee von Kanton nach London | about six months | etwa sechs Monate | Canton 113.65,22.1; - 111,13; - 107.3,-2.4; Sunda Strait 105.2,-6.4; - 70,-22; off the Cape 19,-36; St Helena -5.6,-15.85; - -22,5; - -33,30; - -8,49; London .9,51.5
+P s 1773-1839 | Opium from Calcutta to Canton | Opium von Kalkutta nach Kanton | sold against Chinese law | gegen chinesisches Gesetz verkauft | Calcutta 88.1,21.6; - 95,6; Strait of Malacca 100.4,3.2; - 104.3,1.25; - 110.5,13; Canton 113.65,22.1
+F s 1787-1841 | Sea otter furs for Canton | Seeotterfelle für Kanton | from the 1780s | ab den 1780er Jahren | Nootka 233.2,49.5; - 215,35; Hawaii 202,21; - 170,19.5; - 145,20.3; - 122,20.6; Canton 113.65,22.1
+
++ canada/voyageurs | T=F
++ usa/trade | F=E
+
+= ocean | 1776-1873 | 55,-3,3 | 1776–1873 Slave trade in the Indian Ocean | 1776–1873 Sklavenhandel im Indischen Ozean
+E j | Caravans from Lake Tanganyika | Karawanen vom Tanganjikasee | 19th century | 19. Jh. | Ujiji 29.67,-4.91; Tabora 32.8,-5.02; Mpwapwa 36.49,-6.34; Bagamoyo 38.9,-6.44
+E s | Kilwa and Zanzibar to Muscat | Von Kilwa und Sansibar nach Maskat | until 1873 | bis 1873 | Kilwa 39.6,-8.95; Zanzibar 39.15,-6.12; - 44,0; - 52,11.5; - 60,21; Muscat 58.65,23.65
+E s 1776-1822 | Kilwa to Mauritius | Von Kilwa nach Mauritius | from 1776 | ab 1776 | Kilwa 39.6,-8.95; - 48,-10.6; Mauritius 57.45,-20.1
+S s | Ivory and cloves to Bombay | Elfenbein und Nelken nach Bombay | 19th century | 19. Jh. | Zanzibar 39.15,-6.12; - 50,2; Bombay 72.75,18.9
+
+= cotton | 1793-1865 | -10,32,1.9 | 1793–1865 Cotton for the mills | 1793–1865 Baumwolle für die Fabriken
+P s | Cotton from New Orleans to Liverpool | Baumwolle von New Orleans nach Liverpool | picked by enslaved people | von versklavten Menschen gepflückt | New Orleans -89.3,28.9; - -82.5,24.2; - -79.5,27; - -60,38; - -11,51; Liverpool -3.05,53.42
+C s 1813-1865 | Machine-made cloth to Calcutta | Maschinenstoffe nach Kalkutta | after 1813 | nach 1813 | Liverpool -3.05,53.42; - -6,52; - -19,27; - -27,-5; - -15,-33; off the Cape 20,-37; - 60,-32; - 84,2; Calcutta 88.1,21.6
+
+= indenture | 1834-1920 | 70,-5,1.1 | 1834–1920 Workers under contract | 1834–1920 Arbeiter unter Vertrag
+W s | Calcutta to Mauritius | Von Kalkutta nach Mauritius | almost half a million people | fast eine halbe Million Menschen | Calcutta 88.1,21.6; - 84,5; Mauritius 57.45,-20.1
+W s 1838-1917 | Calcutta to Guyana and Trinidad | Von Kalkutta nach Guyana und Trinidad | 1838–1917 | 1838–1917 | Calcutta 88.1,21.6; - 84,2; - 45,-31; off the Cape 18,-35.6; St Helena -5.6,-15.85; - -35,1; Demerara -58.15,6.95; Port of Spain -61.6,10.6
+W s 1860-1911 | Madras to Natal | Von Madras nach Natal | 1860–1911 | 1860–1911 | Madras 80.4,13.1; - 81.5,4; - 55,-22; Durban 31.1,-29.85
+W s 1879-1916 | Calcutta to Fiji | Von Kalkutta nach Fidschi | 1879–1916 | 1879–1916 | Calcutta 88.1,21.6; - 88,0; - 105,-37; - 146,-44.5; - 170,-32; Suva 178.4,-18.25
+W s 1849-1874 | Macau to Peru | Von Macau nach Peru | Chinese workers, 1849–1874 | chinesische Arbeiter, 1849–1874 | Macau 113.6,22; - 124,21; - 150,34; - 210,34; - 262,-5; Callao 282.7,-12.05
+
+= tearace | 1866 | 60,5,1.2 | 1866 The great tea race | 1866 Das große Teerennen
+L s | The Ariel and the Taeping race home | Ariel und Taeping im Rennen | 30 May–6 September 1866, 99 days | 30. Mai – 6. September 1866, 99 Tage | Fuzhou 119.8,26.05; - 111.5,14; - 109,2; Anjer 105.85,-6.05; - 80,-16; off Mauritius 57.8,-22.2; off the Cape 18.5,-35.6; - -5,-18; - -25,6; - -30,30; the Lizard -5.2,49.7; London .9,51.5
+
+= guano | 1840-1930 | -50,0,1.2 | 1840–1930 Guano and saltpetre | 1840–1930 Guano und Salpeter
+F s 1840-1880 | Guano from the Chincha Islands to London | Guano von den Chincha-Inseln nach London | 1840s–1870s | 1840er bis 1870er Jahre | Chincha Islands -76.5,-13.65; - -86,-30; - -80,-55; Cape Horn -67,-57; - -45,-42; - -28,-5; - -33,30; - -8,49; London .9,51.5
+F s 1880-1930 | Saltpetre from Iquique to Hamburg | Salpeter von Iquique nach Hamburg | the last great sailing ships | die letzten großen Segelschiffe | Iquique -70.25,-20.2; - -84,-34; - -80,-55; Cape Horn -67,-57; - -45,-42; - -28,-5; - -33,30; - -7,49; - 1.5,51.05; Hamburg 8.6,53.95
+
++ australia/islanders | I=W
+
+= steam | 1869-1914 | 60,22,1.6 | 1869–1914 Steam through Suez | 1869–1914 Mit Dampf durch Suez
+C s | London to Bombay through the canal | Von London durch den Kanal nach Bombay | from November 1869 | ab November 1869 | London .9,51.5; - 1.5,51.05; - -6,48.7; - -9.9,38; Gibraltar -5.6,35.95; - 11,37.6; - 23,34; Port Said 32.35,31.4; Suez 32.56,29.85; - 38.2,20; Aden 45,12.6; Bombay 72.75,18.9
+L s | Tea steamers from Shanghai | Teedampfer aus Schanghai | from 1870 | ab 1870 | Shanghai 122.2,31.1; Hong Kong 114.2,22.2; - 110,11; Singapore 103.85,1.2; Strait of Malacca 100.4,3.2; - 95,6; Colombo 79.75,6.9; - 52.5,13; Aden 45,12.6
+P s 1900-1914 | Plantation rubber from Malaya | Plantagenkautschuk aus Malaya | from about 1900 | ab etwa 1900 | Singapore 103.85,1.2; - 100.4,3.2; - 95,5.6; Colombo 79.75,6.7; - 52.5,12.4; Aden 45,12.2
+O s 1886-1893 | The Glückauf, first modern oil tanker | Die Glückauf, erster moderner Öltanker | 1886–1893 | 1886–1893 | New York -73.8,40.45; - -50,41; - -8,49; - 1.5,51.05; Geestemünde 8.5,53.6
+
+= frozen | 1882-1939 | -110,-20,1.1 | 1882–1939 Meat and grain across the oceans | 1882–1939 Fleisch und Getreide über die Ozeane
+F s 1882 | The Dunedin carries frozen meat | Die Dunedin bringt Gefrierfleisch | 15 February–May 1882 | 15. Februar – Mai 1882 | Port Chalmers 170.85,-45.8; - 200,-54; - 260,-56.5; Cape Horn 293,-57; - 318,-42; - 332,-5; - 328,30; - 352,49; London 360,51.5
+F s 1883-1939 | Beef and wheat from the River Plate | Rindfleisch und Weizen vom Río de la Plata | from the 1880s | ab den 1880er Jahren | Buenos Aires -57.6,-34.75; - -52.5,-36; - -36,-18; - -29,0; - -22,17; - -12,45; - -6,48.7; London .9,51.5
+
+= panama | 1914-1945 | -85,18,2.4 | 1914–1945 Through the Panama Canal | 1914–1945 Durch den Panamakanal
+C s | New York to San Francisco | Von New York nach San Francisco | from 15 August 1914 | ab 15. August 1914 | New York -73.8,40.45; - -74.3,22; Colón -79.92,9.42; Panama -79.52,8.85; - -80.5,6.9; - -95,13; - -113,24; San Francisco -122.6,37.75
+O s | Copper and iron ore from Chile | Kupfer und Eisenerz aus Chile | 1914–1945 | 1914–1945 | Antofagasta -70.5,-23.6; - -82,-5; Panama -79.52,8.85; Colón -79.92,9.42; - -74,20.5; New York -73.8,40.45
+
+= oil | 1945-2026 | 65,22,1.4 | 1945–2026 Oil from the Gulf | 1945–2026 Öl vom Golf
+O s | Through Suez to Rotterdam | Durch den Suezkanal nach Rotterdam | canal closed 1967–1975 | Kanal 1967–1975 geschlossen | Ras Tanura 50.25,26.7; Hormuz 56.5,26.4; - 60,22; - 52,13; Bab el-Mandeb 43.35,12.6; Suez 32.56,29.85; Port Said 32.35,31.4; - 23,34; - 11,37.6; Gibraltar -5.6,35.95; - -9.9,38; - -6,48.7; - 1.5,51.05; Rotterdam 3.9,52
+O s 1967-2026 | Supertankers round the Cape | Supertanker um das Kap | from 1967 | ab 1967 | Ras Tanura 50.25,26.7; Hormuz 56.5,26.4; - 60.5,20; - 53,2; - 42,-15; - 33,-31; off the Cape 18,-35.6; - -13,2; - -19,16; - -12,45; - -6,48.7; - 1.5,51.05; Rotterdam 3.9,52
+O s 1960-2026 | To Japan by the Strait of Malacca | Durch die Straße von Malakka nach Japan | from the 1960s | ab den 1960er Jahren | Ras Tanura 50.25,26.7; Hormuz 56.5,26.4; - 61,22; - 80.5,5.4; - 95,6; Strait of Malacca 100.4,3.2; - 104.3,1.25; - 111,13; - 121.2,20.8; - 135,32; Yokohama 139.75,35.2
+
+= box | 1956-1989 | -45,38,2.2 | 1956–1989 The first container ships | 1956–1989 Die ersten Containerschiffe
+C s 1956-1964 | The Ideal X from Newark to Houston | Die Ideal X von Newark nach Houston | 26 April 1956, 58 containers | 26. April 1956, 58 Container | Newark -74.05,40.6; - -74.5,35.5; - -79.7,27; - -81.5,24.2; Houston -94.6,29.2
+C s 1966-1989 | The Fairland to Rotterdam | Die Fairland nach Rotterdam | 3 May 1966, 226 containers | 3. Mai 1966, 226 Container | Newark -74.05,40.6; - -50,42; - -7,49; - 1.5,51.05; Rotterdam 3.9,52
+
+= today | 1990-2026 | 80,15,1 | 1990–2026 The great routes of today | 1990–2026 Die großen Routen von heute
+C s | Containers, Shanghai to Rotterdam by Suez | Container, Schanghai–Rotterdam durch Suez | about 10,600 nautical miles, 27 days | etwa 10.600 Seemeilen, 27 Tage | Shanghai 122.4,31; - 119.5,23.6; - 111,13; Singapore 103.85,1.2; Strait of Malacca 100.4,3.2; - 95,6; - 80.5,5.5; - 52.5,13; Bab el-Mandeb 43.35,12.6; Suez 32.56,29.85; Port Said 32.35,31.4; - 23,34; - 11,37.6; Gibraltar -5.6,35.95; - -9.9,38; - -6,48.7; - 1.5,51.05; Rotterdam 3.9,52
+C s | Containers, Shanghai to Los Angeles | Container, Schanghai–Los Angeles | about 14 days | etwa 14 Tage | Shanghai 122.4,31; - 130.6,30.4; - 160,41; - 190,46; - 220,42; Los Angeles 241.7,33.6
+C s | Containers, Shanghai to New York by Panama | Container, Schanghai–New York durch Panama | about 28 days | etwa 28 Tage | Shanghai 122.4,31; - 130.6,30.2; - 180,36; - 235,24; Panama 280.48,8.85; Colón 280.08,9.42; - 285.7,22; New York 286.2,40.45
+O s | Iron ore from Australia to China | Eisenerz aus Australien nach China | Port Hedland | Port Hedland | Port Hedland 118.55,-20.2; - 115.8,-9; - 118.5,-1; - 119.5,4; - 119.8,12; - 119.5,23.6; - 123,31; Qingdao 120.6,35.9
+O s 2011-2026 | Iron ore from Brazil to China | Eisenerz aus Brasilien nach China | up to 400,000 tonnes in one ship | bis zu 400.000 Tonnen je Schiff | Ponta da Madeira -44.3,-2.4; - -33,-6; - -20,-28; off the Cape 18,-36; - 60,-24; Sunda Strait 105.2,-6.4; - 108,2; - 112,14; - 119.5,23.6; - 123,33; Yantai 121.6,37.7
+F s | Soybeans from Brazil to China | Sojabohnen aus Brasilien nach China | Santos | Santos | Santos -46.3,-24.1; - -20,-34; off the Cape 18,-37; - 60,-28; - 95,-2; Strait of Malacca 100.4,3.2; - 104.3,1.25; - 111,13; Shanghai 122.4,31
+C j 2011-2026 | Freight trains from Chongqing to Duisburg | Güterzüge von Chongqing nach Duisburg | about 10,300 km, 16 days in 2011 | etwa 10.300 km, 2011 in 16 Tagen | Chongqing 106.55,29.56; Xi’an 108.94,34.27; Lanzhou 103.83,36.06; Ürümqi 87.6,43.8; Dostyk 82.48,45.25; Astana 71.43,51.13; Moscow 37.62,55.75; Brest 23.7,52.1; Warsaw 21,52.23; Duisburg 6.73,51.43
+
+= detour | 2023-2026 | 45,5,1.1 | 2023–2026 Round Africa again | 2023–2026 Wieder um Afrika
+C s | Containers round the Cape | Container um das Kap | about 13,800 nautical miles, 35 days | etwa 13.800 Seemeilen, 35 Tage | Shanghai 122.4,31; - 119.5,23.6; - 111,13; Singapore 103.85,1.2; - 100.4,3.2; - 95,5.4; - 60,-20; - 33,-34; off the Cape 18,-35.9; - -13,1; - -19,16; - -12,45; - -6,48.7; - 1.5,51.05; Rotterdam 3.9,52
