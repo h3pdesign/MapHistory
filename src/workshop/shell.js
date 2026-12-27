@@ -214,7 +214,7 @@ export function openBench(host,bench,{setup,preset,open,changed,rests}){
     if(!past||past.t.length<2){course.hidden=true;return}
     course.hidden=false
     if(!course.firstChild)course.append(make('h3','',say('Course in time','Verlauf in der Zeit')),make('div','wsGraph'))
-    graph(course.lastChild,{xName:say('Time in s','Zeit in s'),lines:past.lines.map(line=>({...line,name:of(line.name)})),t:past.t})
+    graph(course.lastChild,{xName:past.xName?of(past.xName):say('Time in s','Zeit in s'),lines:past.lines.map(line=>({...line,name:of(line.name)})),t:past.t})
   }
   const show=()=>{values();lines()}
   function write(){
