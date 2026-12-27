@@ -46,7 +46,7 @@ enum CollectionFiles {
 
 /// A place in the app that the start page or another view can open directly.
 enum Destination: Hashable {
-    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),models(ModelsStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),aviation(AviationStart),wars(WarsStart),navies(NaviesStart),armies(ArmiesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String,phase:Double?=nil),city(String),castle(String),maps(String?),research(String?),questions,search(String)
+    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),models(ModelsStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),aviation(AviationStart),wars(WarsStart),navies(NaviesStart),armies(ArmiesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String,phase:Double?=nil),city(String),castle(String),maps(String?),research(String?),questions,search(String),laboratory(String?),table(TableStart)
 
     /// A page that a link of the website names, such as #moon?mission=apollo11 or #worldwars?war=2.
     init?(link:String) {
@@ -61,6 +61,7 @@ enum Destination: Hashable {
         }
         if let start=HistoriansStart(link:link) {self = .historians(start);return}
         if let start=CivStart(link:link) {self = .civilisations(start);return}
+        if let start=TableStart(link:link) {self = .table(start);return}
         if let start=ScienceStart(link:link) {self = .science(start);return}
         if let start=ZeppelinStart(link:link) {self = .zeppelins(start);return}
         if let start=AviationStart(link:link) {self = .aviation(start);return}
@@ -109,6 +110,8 @@ enum Destination: Hashable {
         case .historians(let start): HistoriansTV(start:start)
         case .civilisations(let start): CivilisationsTV(start:start)
         case .science(let start): ScienceTV(start:start)
+        case .laboratory(let hall): LaboratoryTV(hall:hall)
+        case .table(let start): TableTV(start:start)
         case .expeditions(let type): AtlasTV(journeys:type)
         case .journey(let id): AtlasTV(journeys:"",trip:id)
         case .battles: BattlesTV()
@@ -471,6 +474,8 @@ struct CollectionHome: View {
             let word=parts.count>1 ? String(parts[1]):"cards"
             return [.historians(HistoriansStart(link:"#historians="+word) ?? .init())]
         }
+        if parts.first=="lab" || parts.first=="exhibit",parts.count>1 {return [.table(.init(kind:String(parts[0]),id:String(parts[1])))]}
+        if parts.first=="laboratory" {return [.laboratory(parts.count>1 ? String(parts[1]):nil)]}
         if parts.first=="science" {return [.science(.init(field:parts.count>1 && parts[1] != "all" ? String(parts[1]):"",culture:parts.count>2 ? String(parts[2]):"",entry:UserDefaults.standard.string(forKey:"entry")))]}
         if parts.first=="civilisations" {return [.civilisations(.init(view:parts.count>1 ? String(parts[1]):"table",tech:parts.count>2 ? String(parts[2]):nil))]}
         if parts.first=="ships" {return [.ships(parts.last=="detail" ? .init(detail:parts.count>2 ? String(parts[1]):"resolution"):parts.count>2 && parts[1]=="part" ? .init(part:String(parts[2])):parts.count>2 && parts[1]=="order" ? Self.ordered(String(parts[2])):.init(ship:parts.count>1 ? String(parts[1]):nil))]}

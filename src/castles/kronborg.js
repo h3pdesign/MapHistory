@@ -2,6 +2,8 @@ import {arc,ASHLAR,BRICK,frame,GLASS,grow,IRON,LEAVES,PAVING,PLAIN,RUBBLE,TILES,
 import {drum,face,mason,side} from './facade.js'
 import {nordic} from './nordic.js'
 import {props} from './props.js'
+import {drawTown,townOf} from './town.js'
+import around from './towns/kronborg.js'
 
 // Kronborg. Outlines from OpenStreetMap in metres around 12.6215 E, 56.039 N. Heights from three air photographs, fitted to the corners of
 // castle and moat, and windows from photographs of every front. Level 0 is the court, about 9 m above the sea.
@@ -15,10 +17,11 @@ const battery=[[52,-44],[41,-51.8],[79,-67],[86,-62],[82,-21],[62,-23]]
 const platform=[...scarp,[74,88],[69,64],[60,48],[62.5,30],[64,0],[63,-22],[82,-21],[86,-62],[79,-67]]
 const far=(path,x,z,closed)=>{let d=1e9;for(let i=0;i<path.length-(closed?0:1);i++){const [ax,az]=path[i],[bx,bz]=path[(i+1)%path.length],ex=bx-ax,ez=bz-az,t=Math.max(0,Math.min(1,((x-ax)*ex+(z-az)*ez)/(ex*ex+ez*ez)));d=Math.min(d,Math.hypot(ax+ex*t-x,az+ez*t-z))}return d}
 const soft=(v,a,b)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t)}
+const town=townOf(around)
 export function land(x,z,natural){
   const d=Math.hypot(x,z)
-  if(d>620)return natural<.6-9?-12+Math.min(0,natural+9):natural
-  if(!within(land_,x,z)){const e=far(land_,x,z,true);return d>430&&natural>-7.6?natural:-9.4-Math.min(3,e*.35)}
+  if(d>620)return town.dry(x,z)?Math.max(natural,-7.4):natural<.6-9?-12+Math.min(0,natural+9):natural
+  if(!within(land_,x,z)){const e=far(land_,x,z,true);return d>330&&town.dry(x,z)?Math.max(natural,-7.4):d>430&&natural>-7.6?natural:-9.4-Math.min(3,e*.35)}
   const shore=far(coast,x,z),level=-9.2+soft(shore,0,26)*(LOW+9.2),rest=Math.min(natural,-4.5);let y=level+(rest-level)*soft(d,240,420)
   if(d>330)return Math.max(y,-9.3)
   // The outer rampart with its bastions.
@@ -286,14 +289,15 @@ function works(k,ground,m,n,{person,tree,boat,banner},story){
   const east=coast.slice(5,17);n.shore(east,SEA-1,SEA+1,{ink:'#a5a097',out:-1,wide:3,every:3})
   const clear=(x,z)=>within(platform,x,z)||within(moat,x,z)||far(moat,x,z,true)<6||!within(land_,x,z)||far(coast,x,z)<14
   for(const [x,z,h] of [[-100,130,13],[-78,150,14],[-62,162,12],[-150,40,13],[-168,58,14],[-176,40,12],[-160,-92,11],[-168,-104,12],[-120,-150,12],[-136,-160,13],[-150,-150,12],[-140,-140,11],[80,150,8],[96,128,8],[70,170,9],[84,60,5],[112,70,6],[-110,-165,10],[34,128,9],[28,122,9]])if(!clear(x,z))tree(x,z,{h,kind:'round',ink:['#4c6234','#5a6f3a','#435a30'][Math.floor(roll()*3)]})
-  for(let i=0;i<420;i++){const a=2.2+roll()*2.4,d=640+roll()*520,x=Math.cos(a)*d,z=Math.sin(a)*d;if(ground(x,z)>-6)tree(x,z,{h:8+roll()*6,kind:'crown'})}
+  // Helsingør with its harbour.
+  drawTown(k,town,{y:(x,z)=>ground(x,z),sea:SEA,clear:(x,z)=>x>-215&&Math.hypot(x,z)<330||!town.dry(x,z),tree})
   for(const [x,z,t] of [[-40,-121,120],[-30,-115,300],[10,-84,170],[13,-78,175],[-100,-94,20],[92,-30,0],[-113,10,190]])person(x,z,t,{coat:['#7d2f2a','#39506b','#6d6a3e'][Math.floor(roll()*3)]})
   for(const [x,z,t,l] of [[270,-150,40,9],[330,60,200,8],[230,170,150,10],[150,-280,70,8],[420,-60,310,11]])boat(x,z,SEA,t,{long:l,sail:'#f1ede2'})
 }
 
 export const castle={
   id:'kronborg',name:['Kronborg','Schloss Kronborg'],place:['Denmark','Dänemark'],spot:[12.6215,56.039],zero:9,dem:'kronborg',usual:2025,seed:21,reach:190,sea:{y:SEA,ink:'#4f7d86'},
-  soil:{uGrass:'#647f3c',uDry:'#8a9152',uSoil:'#8a7d60',uRock:'#8b8468',uTree:'#435a2c'},sun:[212,40],air:['#86acd2','#dbe4e6'],haze:.00014,
+  soil:{uGrass:'#647f3c',uDry:'#8a9152',uSoil:'#8a7d60',uRock:'#8b8468',uTree:'#435a2c'},sun:[212,40],air:['#86acd2','#dbe4e6'],haze:.00014,fade:[680,1180],fields:0,farthest:680,
   stages:[[2025,['Today','Heute'],['The palace of Frederik II as rebuilt after the fire of 1629, within its bastions by the Sound.','Das Schloss Friedrichs II., nach dem Brand von 1629 wieder aufgebaut, in seinen Bastionen am Sund.']]],
   home:[[12,8,0],38,19,165],cover:[[12,9,-2],35,16,140],mini:{view:[[13,14,0],210,24,150],foot:0},
   sights:[
@@ -308,6 +312,6 @@ export const castle={
   ],
   themes:[],
   sources:[['lex.dk: Kronborg','https://lex.dk/Kronborg'],['OpenStreetMap','https://www.openstreetmap.org/copyright']],
-  about:['Walls, court and moat follow OpenStreetMap; heights were worked out from three air photographs and the windows drawn after photographs of every front. Expected error of the heights: about one metre. The north front is known only from the air, and parts of the court behind the Trumpeter’s Tower are filled in after the rest. Inside there are no rooms.','Mauern, Hof und Graben folgen OpenStreetMap; die Höhen sind aus drei Luftbildern errechnet, die Fenster nach Fotos aller Seiten gezeichnet. Erwarteter Fehler der Höhen: rund ein Meter. Die Nordseite ist nur aus der Luft bekannt, Teile des Hofes hinter dem Trompeterturm sind nach dem Übrigen ergänzt. Innen gibt es keine Räume.'],
+  about:['Walls, court and moat follow OpenStreetMap; heights were worked out from three air photographs and the windows drawn after photographs of every front. Expected error of the heights: about one metre. The north front is known only from the air, and parts of the court behind the Trumpeter’s Tower are filled in after the rest. The houses of the town stand on their real outlines, their heights are partly recorded and partly estimated, and their windows and colours are only a likeness. Inside there are no rooms.','Mauern, Hof und Graben folgen OpenStreetMap; die Höhen sind aus drei Luftbildern errechnet, die Fenster nach Fotos aller Seiten gezeichnet. Erwarteter Fehler der Höhen: rund ein Meter. Die Nordseite ist nur aus der Luft bekannt, Teile des Hofes hinter dem Trompeterturm sind nach dem Übrigen ergänzt. Die Häuser der Stadt stehen auf ihren wirklichen Umrissen, ihre Höhen sind teils verzeichnet, teils geschätzt, ihre Fenster und Farben nur sinngemäß. Innen gibt es keine Räume.'],
   land,build
 }

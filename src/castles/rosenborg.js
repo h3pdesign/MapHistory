@@ -1,8 +1,10 @@
-import {ASHLAR,BRICK,frame,grow,IRON,LEAVES,PAVING,PLAIN,RUBBLE,TILES,within} from './kit.js'
+import {ASHLAR,BRICK,frame,IRON,LEAVES,PAVING,PLAIN,RUBBLE,TILES,within} from './kit.js'
 import {face,mason} from './facade.js'
 import {lakes,nordic} from './nordic.js'
 import {props} from './props.js'
 import {renaissance} from './renaissance.js'
+import {drawTown,townOf} from './town.js'
+import around from './towns/rosenborg.js'
 
 // Rosenborg. Outlines and heights of roofs and towers from OpenStreetMap in metres around 12.5773 E, 55.6858 N, storeys by the scale of a straight
 // view of the long front, windows and gables from photographs of three sides. Level 0 is the ground at the castle, the moat lies 4.2 m lower.
@@ -13,11 +15,15 @@ const moat=[[29.1,-49.9],[19.1,-36.7],[39.1,-12.7],[45.4,-20.1],[66.9,-8.2],[45.
 const wall=[[-38.6,12.6],[-35,7.3],[-1.8,34.4],[-6.5,39.5],[11.4,58.8],[28.2,27]],isle=[[-31.4,-30.8],[-72.1,-5.4],...wall,[39.1,6.1],[45.4,9.6],[66.9,-8.2],[45.4,-20.1],[39.1,-12.7],[19.1,-36.7]]
 const far=(ring,x,z)=>{let d=1e9;for(let i=0;i<ring.length;i++){const [ax,az]=ring[i],[bx,bz]=ring[(i+1)%ring.length],ex=bx-ax,ez=bz-az,t=Math.max(0,Math.min(1,((x-ax)*ex+(z-az)*ez)/(ex*ex+ez*ez)));d=Math.min(d,Math.hypot(ax+ex*t-x,az+ez*t-z))}return d}
 const soft=(v,a,b)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t)}
+// The King's Garden and the parade ground of the guards: drawn here, the town begins behind them.
+const garden=[[67,-162],[-60,-42],[-200,136],[-54,205],[204,322],[224,316],[382,-24],[94,-166]],town=townOf(around)
 const water=lakes([moat],{water:MOAT,deep:1.6,bank:3})
 export function land(x,z,natural){
   if(within(moat,x,z))return water(x,z,PARK)
   if(within(isle,x,z)){const d=far(moat,x,z),brick=z>8&&x<30;return brick?-.05-(d<1.2?4:0):Math.min(-.05,MOAT+.5+(3.65)*soft(d,.2,9))}
-  const d=Math.hypot(x,z),near=x+z<-38?-.1-2.1*soft(x+z,-60,-30)*(z<-40?1:.4):PARK;return water(x,z,near+(Math.max(-6,Math.min(6,natural))-near)*soft(d,150,380))
+  if(!within(garden,x,z))return town.dry(x,z)?PARK-.4:MOAT-2
+  const near=x+z<-38?-.1-2.1*soft(x+z,-60,-30)*(z<-40?1:.4):PARK
+  return water(x,z,PARK+(near-PARK)*soft(far(garden,x,z),0,16))
 }
 const BRICKS='#a98672',STONE='#bdac90',COPPER='#7fb39b',LEAD='#a7adb0',BLACK='#4b484b',GOLD='#d6ac3e',DARKBRONZE='#4f7f70'
 const ROWS=[[1.35,2.35],[5.2,2.35],[10,2.35]],LINES=[.6,2.4,3.95,6.3,7.75,8.8,11.1,12.6]
@@ -92,7 +98,6 @@ export function build(k,ground){
   function flag(x,z,y,h){loose('#3b3f3f',IRON,()=>{k.cone(x,z,.07,.03,y,y+h,6);for(let i=0;i<8;i++){const t=i/8*6.2832;k.beam([x,y+h*.24,z],[x+Math.cos(t)*.42,y+h*.24+(i%2?.16:-.12),z+Math.sin(t)*.42],.04)}});loose(GOLD,IRON,()=>{for(const [q,w] of [[.45,.2]]){k.cone(x,z,.03,w,y+h*q-w,y+h*q,9);k.cone(x,z,w,.03,y+h*q,y+h*q+w,9)}const q=[[x,y+h*.6,z],[x+h*.17,y+h*.6,z+.2],[x+h*.17,y+h*.73,z+.2],[x,y+h*.73,z]];k.quad(...q);k.quad(...[...q].reverse())})}
 
   /* ---- Bastions, moat and bridge ---- */
-  k.water(grow([...moat].reverse(),.6),MOAT)
   k.using({loose:true},()=>{
     story(['Moat and bastion','Graben und Bastion'],['Brick walls and a moat protected the summer house of the king. The kings lived here at times until the early 18th century. Their treasures have been kept in the castle since the middle of the 17th century, and it opened as a museum in 1838.','Ziegelmauern und ein Graben schützten das Lusthaus des Königs. Bis ins frühe 18. Jahrhundert wohnten die Könige zeitweise hier. Ihre Schätze liegen seit der Mitte des 17. Jahrhunderts im Schloss, 1838 wurde es als Museum geöffnet.'],()=>{
       const line=[...wall.slice(1)];for(let i=0;i<line.length-1;i++){const f=face(line[i],line[i+1]),q=(o,t)=>[f.at(-.1,o),f.at(f.long+.1,o),f.at(f.long+.1,-t),f.at(-.1,-t)];k.using({ink:'#9c9488',kind:RUBBLE},()=>k.solid(q(.3,1.4),MOAT-1.8,MOAT+.35,{under:false}));k.using({ink:'#a06f5e',kind:BRICK},()=>k.solid(q(0,1.2),MOAT+.35,.55,{under:false}));loose('#4f4c50',TILES,()=>k.roof(f.frame(f.long/2,-.6),f.long+.3,1.2,.55,.35,{over:.18}))}
@@ -121,21 +126,18 @@ export function build(k,ground){
     for(let i=0;i<7;i++)for(let j=0;j<4;j++){const x=27+i*8.6+j*3.7,z=-66+i*6-j*5.2;if(Math.hypot(x,z)>50){const y=ground(x,z);loose('#5b7a3a',LEAVES,()=>k.box(frame(x,z,125),6.2,3.6,y,y+.45));loose(['#c0566a','#d98a4e','#e4d6d0'][(i+j)%3],LEAVES,()=>{for(let q=0;q<6;q++)k.cone(x+(q%3-1)*1.6,z+(q%3-1)*1.1+(q>2?1:-1)*.7,.35,.1,y+.4,y+.8,5)})}}
     // The bowling green avenues of limes in the King's Garden.
     const lime=(a,b,e=8)=>{const f=face(a,b);for(let u=0;u<f.long;u+=e){const [x,z]=f.at(u,0);tree(x,z,{h:12+roll()*2,kind:'crown'})}}
-    for(const o of [-9,-3.5,3.5,9]){const f=face([52,40],[196,152]).part(18,170,o);lime(f.at(0),f.at(f.long))}for(const o of [-9,-3.5,3.5,9]){const f=face([84,-4],[214,96]).part(24,150,o);lime(f.at(0),f.at(f.long))}lime([2,100],[-62,190],9);lime([96,60],[60,112],9)
-    for(let i=0;i<60;i++){const x=95+roll()*150,z=-170+roll()*330;if(x+z*.4<120)continue;tree(x,z,{h:11+roll()*6,kind:'crown'})}for(const [x,z,h,q] of [[-7,-52,11],[4,-56,12],[22,-52,10],[52,-8,9],[31,-24,11],[-54,-2,9],[-60,-8,8],[-42,-24,9],[30,-54,8,'bush'],[58,-52,12],[-30,-60,12],[-20,-52,10]])tree(x,z,{h,kind:q||'round'})
-    for(let i=0;i<70;i++){const t=roll()*6.2832,R=190+roll()*230,x=Math.cos(t)*R,z=Math.sin(t)*R;if(x<-60&&z>-40&&z<120)continue;tree(x,z,{h:10+roll()*6,kind:'crown'})}
-    // Blocks of houses of the city beyond the garden.
-    [[262,30],[306,35],[350,40]].forEach(([R,N],q)=>{for(let i=0;i<N;i++){const t=(i+.5)/N*6.2832,x=Math.cos(t)*R,z=Math.sin(t)*R;if(x<-150&&z<60||i%6===q)continue
-      const f=face([x-Math.sin(t)*26,z+Math.cos(t)*26],[x+Math.sin(t)*26,z-Math.cos(t)*26]),y=Math.min(ground(...f.at(0)),ground(...f.at(f.long))),h=13+(i*7+q)%5
-      n.house(f.at(0),f.at(f.long),12,y-3,y+h,y+h+5,{ink:['#cdb48c','#b7856e','#d8cdb6','#a97a62','#c9b9a2'][(i*3+q)%5],roof:(i+q)%3?'#96604c':'#5a5658',kind:PLAIN,...!q&&{back:[1.8,5.2,8.6].map(v=>[y+v,span(2,f.long-2,3.6),{n:1,w:1.3,h:1.9,kind:'rect',over:false,sill:false,back:'dark'}])}})}})
+    for(const o of [-9,-3.5,3.5,9]){const f=face([52,40],[196,152]).part(42,170,o);lime(f.at(0),f.at(f.long))}for(const o of [-9,-3.5,3.5,9]){const f=face([84,-4],[214,96]).part(24,150,o);lime(f.at(0),f.at(f.long))}lime([2,100],[-62,190],9);lime([96,60],[60,112],9)
+    for(let i=0;i<60;i++){const x=95+roll()*150,z=-170+roll()*330;if(x+z*.4<120||!within(garden,x,z))continue;tree(x,z,{h:11+roll()*6,kind:'crown'})}for(const [x,z,h,q] of [[-7,-52,11],[4,-56,12],[22,-52,10],[52,-8,9],[31,-24,11],[-54,-2,9],[-60,-8,8],[-42,-24,9],[30,-54,8,'bush'],[58,-52,12],[-30,-60,12],[-20,-52,10]])tree(x,z,{h,kind:q||'round'})
     for(let i=0;i<22;i++){const [x,z]=i<12?P(2+roll()*44,13.5+roll()*3.6):i<17?P(8+roll()*20,-9-roll()*4):[48+roll()*20,40+roll()*14];person(x,z,roll()*360,{coat:['#7d2f2a','#39506b','#5a6a4a','#8a7a66','#40404a'][i%5]})}
     for(const u of [15.4,27.4]){const [x,z]=P(u,15.2);person(x,z,TURN+180,{coat:'#27304a'});loose('#17171a',PLAIN,()=>k.cone(x,z,.17,.13,1.6,1.96,8))}
   })
+  story(['The town','Die Stadt'],['Rosenborg once stood outside the ramparts of Copenhagen. Today the city surrounds the King’s Garden, and the Botanical Garden lies across the street.','Rosenborg stand einst vor den Wällen von Kopenhagen. Heute umgibt die Stadt den Königsgarten, und gegenüber liegt der Botanische Garten.'],()=>
+    drawTown(k,town,{y:PARK,sea:MOAT,open:garden,clear:(x,z)=>within(garden,x,z)&&Math.hypot(x,z)<170,tree}))
 }
 
 export const castle={
   id:'rosenborg',name:['Rosenborg Castle','Schloss Rosenborg'],place:['Denmark','Dänemark'],spot:[12.5773,55.6858],zero:9,dem:'rosenborg',usual:2025,seed:31,reach:230,
-  soil:{uGrass:'#6b8a40',uDry:'#7f8f4a',uSoil:'#837a62',uRock:'#7f7a62',uTree:'#435a2c'},sun:[235,38],air:['#86acd2','#dbe4e6'],haze:.00014,
+  soil:{uGrass:'#6b8a40',uDry:'#7f8f4a',uSoil:'#837a62',uRock:'#7f7a62',uTree:'#435a2c'},sun:[235,38],air:['#86acd2','#dbe4e6'],haze:.00014,sea:{y:MOAT,ink:'#3d5a58'},fade:[600,1050],fields:0,farthest:600,
   stages:[[2025,['Today','Heute'],['The castle in the King’s Garden in the middle of Copenhagen.','Das Schloss im Königsgarten mitten in Kopenhagen.']]],
   home:[[0,14,4],188,13,98],cover:[[0,15,3],180,8,84],mini:{view:[[0,12,4],190,24,110],foot:-5},
   sights:[
@@ -149,6 +151,6 @@ export const castle={
   ],
   themes:[],
   sources:[['lex.dk: Rosenborg Slot','https://lex.dk/Rosenborg_Slot'],['OpenStreetMap','https://www.openstreetmap.org/copyright']],
-  about:['Outlines and heights of roofs and towers follow OpenStreetMap; the storeys were read by scale from a straight view of the long front, windows and gables from photographs of three sides. Expected error of the heights: about one metre. The north-west gable is drawn like the south-east one. Garden, trees and the houses beyond are simplified.','Umrisse und Höhen von Dächern und Türmen folgen OpenStreetMap, die Geschosse wurden nach Maßstab aus einer geraden Ansicht der Langseite abgelesen, Fenster und Giebel aus Fotografien von drei Seiten. Erwarteter Fehler der Höhen: etwa ein Meter. Der Nordwestgiebel ist wie der im Südosten gezeichnet. Garten, Bäume und die Häuser dahinter sind vereinfacht.'],
+  about:['Outlines and heights of roofs and towers follow OpenStreetMap; the storeys were read by scale from a straight view of the long front, windows and gables from photographs of three sides. Expected error of the heights: about one metre. The north-west gable is drawn like the south-east one. Garden and trees are simplified. The houses of the town stand on their real outlines, their heights are partly recorded and partly estimated, and their windows and colours are only a likeness.','Umrisse und Höhen von Dächern und Türmen folgen OpenStreetMap, die Geschosse wurden nach Maßstab aus einer geraden Ansicht der Langseite abgelesen, Fenster und Giebel aus Fotografien von drei Seiten. Erwarteter Fehler der Höhen: etwa ein Meter. Der Nordwestgiebel ist wie der im Südosten gezeichnet. Garten und Bäume sind vereinfacht. Die Häuser der Stadt stehen auf ihren wirklichen Umrissen, ihre Höhen sind teils verzeichnet, teils geschätzt, ihre Fenster und Farben nur sinngemäß.'],
   land,build
 }

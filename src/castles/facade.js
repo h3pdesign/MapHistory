@@ -1,4 +1,4 @@
-import {arc,area,ASHLAR,at,frame,GLASS,grow,IRON,LEAVES,outline,PLAIN,rect,TILES,WOOD} from './kit.js'
+import {arc,area,ASHLAR,at,frame,GLASS,grow,IRON,LEAVES,outline,PLAIN,rect,SLATE,TILES,WOOD} from './kit.js'
 
 // Parts of real façades, set by hand after photographs: windows in groups under an arch, friezes, galleries, turrets, spires,
 // chimneys and roofs of sheet metal. A face runs from its left end to its right end as somebody sees it who stands before it.
@@ -186,5 +186,11 @@ export function mason(k,{stone='#dedbd1',trim='#d9d4c6',roof='#565c61',metal='#4
   }
   /** A leaning oval window in a moulded frame. */
   const oval=(f,u,y,a,b,{ink=trim}={})=>{const p=(t,q,o)=>{const [x,z]=f.at(u+Math.cos(t)*a*q,o);return [x,y+Math.sin(t)*b*q,z]},n=14;loose('#363e45',GLASS,()=>k.polygon(Array.from({length:n},(_,i)=>p(i/n*6.2832,1,.03))));loose(ink,PLAIN,()=>{for(let i=0;i<n;i++)k.beam(p(i/n*6.2832,1.12,.06),p((i+1)/n*6.2832,1.12,.06),.16,.13);k.beam(p(0,1,.05),p(Math.PI,1,.05),.05);k.beam(p(Math.PI/2,1,.05),p(-Math.PI/2,1,.05),.05)})}
-  return {figure,vase,balustrade,pilaster,pillar,hood,oval,loose,block,ledge,arch,lights,rows,dress,frieze,buttress,finial,spire,crown,chimney,dormer,saddle,gable,steps,turret,quoins}
+  // A dome of flat sides: [[radius, height]…] from below, n sides, the first corner at the bearing turn. ribs: colour of its edges.
+  const cupola=(x,z,list,{n=8,turn=22.5,ink=roof,kind=SLATE,ribs}={})=>{
+    const rings=list.map(([r,y])=>arc(x,z,Math.max(r,.01),turn,turn+360,n).map(([a,b])=>[a,y,b]))
+    loose(ink,kind,()=>{for(let i=1;i<rings.length;i++)for(let j=0;j<n;j++){const [a,b]=rings.slice(i-1,i+1),q=(j+1)%n;list[i][0]<.02?k.polygon([a[q],a[j],b[j]]):k.quad(a[q],a[j],b[j],b[q])}})
+    if(ribs)loose(ribs,PLAIN,()=>{for(let i=1;i<rings.length;i++)rings[i].forEach((p,j)=>k.beam(rings[i-1][j],p,.16,.12))})
+  }
+  return {cupola,figure,vase,balustrade,pilaster,pillar,hood,oval,loose,block,ledge,arch,lights,rows,dress,frieze,buttress,finial,spire,crown,chimney,dormer,saddle,gable,steps,turret,quoins}
 }
