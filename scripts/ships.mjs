@@ -37,7 +37,7 @@ for(const line of [...lines('data/ships.txt'),...liners]){
   }
   const [,field,rest]=/^(\S+) (.*)$/.exec(line)||fail('Cannot read: '+line),e=hand.at(-1)
   if(field==='see'){const [url,...title]=rest.split(' ');e.see.push([title.join(' '),url])}
-  else if(field==='en'||field==='de'||field==='link'||field==='data'||field==='unsure'||field==='measure')e[field]=rest
+  else if(field==='en'||field==='de'||field==='link'||field==='data'||field==='unsure'||field==='measure'||field==='state')e[field]=rest
   else if(field==='model'||field==='size')e[field]=rest.split(field==='size'?' x ':' ')
   else e[field]=cells(rest)
 }
@@ -133,6 +133,8 @@ function add(id,row,more){
   const clean=o=>Object.fromEntries(Object.entries(o).filter(([k,v])=>(v||k==='arms'&&v===0)&&!(Array.isArray(v)&&!v.length)))
   index.push(clean({id,...row}));details[id]=clean(more)
 }
+// What was never finished or only planned, `builds` in src/shipRegister.js
+const stateOf=h=>h.state&&({begun:1,planned:2}[h.state]||fail('No such state: '+h.state))
 const facts=e=>e&&{built:e.built&&[Number(e.built[0])||e.built[0],...e.built.slice(1)],rig:e.rig,crew:e.crew,fate:e.fate,story:e.en&&[e.en,e.de],look:e.look,see:e.see,unsure:e.unsure,days:e.days,data:e.data,link:e.link,size:e.size?.map(Number)}
 for(const [name,[en,de]] of Object.entries(vessels)){
   const e=hand.find(h=>h.key===name)
@@ -175,7 +177,7 @@ for(const h of hand.filter(h=>h.key.startsWith('find:'))){
 for(const h of hand.filter(h=>h.key.startsWith('liner:'))){
   h.done=true
   const id=h.key.slice(6),size=h.size.map(Number),model={model:'liner',name:id,size,form:Object.fromEntries([['year',h.year],['name',h.name[0].replace(/,.*| \(.*/,'')],...h.form[0].split(' ').map(w=>w.split(/=(.*)/).slice(0,2))])}
-  add(id,{n:h.name,c:h.country,k:h.kind,y:h.year,z:h.last!==h.year&&h.last,p:pictureOf(model)},{...facts(h),type:h.type||['Ocean liner','Ozeandampfer'],between:h.measure==='bp',model})
+  add(id,{n:h.name,c:h.country,k:h.kind,y:h.year,z:h.last!==h.year&&h.last,b:stateOf(h),p:pictureOf(model)},{...facts(h),type:h.type||['Ocean liner','Ozeandampfer'],between:h.measure==='bp',model})
 }
 for(const s of ships){
   const e=hand.find(h=>h.key==='battle:'+s.id),f=known.get(s.id),type=types.get(s.form)||words[s.word],model=e?.model?{model:'fine',kind:e.model[0]}:{model:'battle',...s.model}
@@ -207,7 +209,7 @@ const history={},classes=[]
   const ends={air:['Sunk by aircraft','Durch Flugzeuge versenkt'],havre:['Sunk in the air raid on Le Havre','Beim Luftangriff auf Le Havre versenkt'],mine:['Sunk by a mine','Durch eine Mine gesunken'],mtb:['Sunk by motor torpedo boats','Durch Schnellboote versenkt'],smtb:['Sunk by Soviet motor torpedo boats','Durch sowjetische Schnellboote versenkt'],sub:['Torpedoed by a submarine','Durch ein U-Boot torpediert'],ships:['Sunk in a fight with warships','Im Gefecht mit Kriegsschiffen versenkt'],ship:['Sunk by warships','Durch Kriegsschiffe versenkt'],both:['Sunk by ships and aircraft together','Durch Schiffe und Flugzeuge gemeinsam versenkt'],coast:['Sunk by coastal guns','Durch Küstenbatterien versenkt'],
     coll:['Sunk after a collision','Nach einer Kollision gesunken'],ram:['Rammed and sunk','Gerammt und gesunken'],acc:['Sunk in an accident','Durch einen Unfall gesunken'],scut:['Scuttled by her crew','Von der Besatzung selbst versenkt'],scutn:['Scuttled or beached at Narvik','Bei Narvik selbst versenkt oder auf Strand gesetzt'],narvik:['Sunk in the battles of Narvik','In den Gefechten von Narvik versenkt'],beach:['Run aground and lost','Gestrandet und verloren'],blown:['Blown up by her crew','Von der Besatzung gesprengt'],block:['Sunk as a blockship','Als Blockschiff versenkt'],sunk:['Sunk','Gesunken'],storm:['Lost in a storm','Im Sturm verloren'],own:['Sunk by mistake by a German boat','Irrtümlich von einem deutschen Boot versenkt'],const:['Lost at Constanța','In Constanța verloren'],fire:['Destroyed by fire','Durch Feuer zerstört'],mutiny:['Lost in a mutiny','Bei einer Meuterei verloren'],
     capt:['Captured at sea','Auf See erbeutet'],hit:['Badly damaged by aircraft','Durch Flugzeuge schwer beschädigt'],unk:['Missing with all hands, cause not certain','Mit der ganzen Besatzung vermisst, Ursache nicht sicher'],surr:['Surrendered','Übergeben'],intern:['Interned in Spain','In Spanien interniert'],deadlight:['Sunk by the Royal Navy in deep water north-west of Ireland, Operation Deadlight','Von der Royal Navy in tiefem Wasser nordwestlich von Irland versenkt, Operation Deadlight'],
-    raised:['Raised','Gehoben'],target:['Sunk as a target','Als Zielschiff versenkt'],scrap:['Broken up','Abgebrochen'],paid:['Taken out of service','Außer Dienst gestellt'],struck:['Struck from the list','Aus der Liste gestrichen'],sold:['Sold','Verkauft'],never:['Never commissioned','Nie in Dienst gestellt'],kept:['Preserved','Erhalten'],ferry:['Rebuilt as a ferry','Zur Fähre umgebaut'],
+    raised:['Raised','Gehoben'],target:['Sunk as a target','Als Zielschiff versenkt'],scrap:['Broken up','Abgebrochen'],paid:['Taken out of service','Außer Dienst gestellt'],struck:['Struck from the list','Aus der Liste gestrichen'],sold:['Sold','Verkauft'],never:['Never commissioned','Nie in Dienst gestellt'],unfinished:['Never finished','Nie fertiggestellt'],kept:['Preserved','Erhalten'],ferry:['Rebuilt as a ferry','Zur Fähre umgebaut'],
     ussr:['Handed over to the Soviet Union','An die Sowjetunion übergeben'],uk:['Handed over to Britain','An Großbritannien übergeben'],usa:['Handed over to the United States','An die Vereinigten Staaten übergeben'],fr:['Handed over to France','An Frankreich übergeben'],no:['Handed over to Norway','An Norwegen übergeben'],dk:['Handed over to Denmark','An Dänemark übergeben'],nl:['Handed over to the Netherlands','An die Niederlande übergeben'],gr:['Handed over to Greece','An Griechenland übergeben'],it:['Handed over to Italy','An Italien übergeben'],es:['Sold to Spain','An Spanien verkauft'],brd:['Taken over by the West German navy','Von der Bundesmarine übernommen'],jap:['Taken over by Japan','Von Japan übernommen'],yug:['Handed over to Yugoslavia','An Jugoslawien übergeben'],took:['Taken over by Germany','Von Deutschland übernommen'],sabot:['Destroyed by sabotage','Durch Sabotage zerstört'],fled:['Crew fled with her to Sweden','Von der Besatzung nach Schweden gebracht'],lost:['Destroyed','Zerstört']}
   const sources=new Map,yards=new Map,lost=new Map(lines('data/kriegsmarine-uboats-lost.txt').map(l=>{const [name,...rest]=cells(l);return [name,rest]}))
   const say=(date,de)=>{const [y,m,d]=date.split('-');return m?new Intl.DateTimeFormat(de?'de':'en-GB',{year:'numeric',month:'long',...d&&{day:'numeric'},timeZone:'UTC'}).format(new Date(Date.UTC(y,m-1,d||1))):y}
@@ -224,11 +226,11 @@ const history={},classes=[]
     const [name,yard,launched,commissioned,fate,older]=cells(line),[link,since]=older?.split(' ')||[],year=launched||commissioned||/took (\d{4})/.exec(fate)?.[1]
     if(yard&&!yards.has(yard)||!year)fail('Cannot read: '+line)
     if(group.w)group.arms??=arms.push({y:+(commissioned||year).slice(0,4),s:sources.get(group.book),w:group.w})-1
-    const id=used.has(slug(name))?slug(name)+'-'+(since||year.slice(0,4)):slug(name),unused=!commissioned&&/^(never|ussr)\b/.test(fate),model={model:'battle',kind:group.form,...!unused&&{flag:'german1938'}}
+    const id=used.has(slug(name))?slug(name)+'-'+(since||year.slice(0,4)):slug(name),unused=!commissioned&&/^(never|unfinished)\b/.test(fate),model={model:'battle',kind:group.form,...!unused&&{flag:'german1938'}}
     const rows=[],row=(date,text,book)=>{if(date)rows.push([date,...text,'navy-'+book])},see=[sources.get(group.book)],steps=[]
     if(launched)row(launched,common.launch,/^U \d/.test(name)?'np':group.book)
     if(commissioned)row(commissioned,common.commission,/^U \d/.test(name)?'np':group.book)
-    const step=(code,date,book,more=['',''])=>{const text=ends[code]||fail('No such end: '+code+' in '+line);steps.push([text,date]);if(code!=='never')row(date,text.map((t,i)=>t+more[i]),book)}
+    const step=(code,date,book,more=['',''])=>{const text=ends[code]||fail('No such end: '+code+' in '+line);steps.push([text,date]);if(!/^(never|unfinished)$/.test(code))row(date,text.map((t,i)=>t+more[i]),book)}
     for(const part of fate?fate.split(', '):[]){const [code,date]=part.split(' ');if(code!=='unk')step(code,date,group.book)}
     const end=lost.get(name)
     if(end){
@@ -238,12 +240,12 @@ const history={},classes=[]
       if(by||/°/.test(where))see.push(sources.get('hw'))
       if(later)step(later,'1945-11..1946-02','hw')
     }
-    const told=steps.map(([text,date])=>text.map((t,i)=>t+(date&&!date.includes('..')?', '+say(date,i):''))),first=steps.find(([text])=>text!==ends.took),taken=steps.find(([text])=>text===ends.took),y=+(since||(commissioned||taken?.[1]||year).slice(0,4)),z=Math.min(1945,+(first?.[1]||'1945').slice(0,4))
+    const told=steps.map(([text,date])=>text.map((t,i)=>t+(date&&!date.includes('..')?', '+say(date,i):''))),first=steps.find(([text])=>text!==ends.took&&text!==ends.unfinished),taken=steps.find(([text])=>text===ends.took),y=+(since||(commissioned||taken?.[1]||year).slice(0,4)),z=Math.min(1945,+(first?.[1]||'1945').slice(0,4))
     // What all ships of a class share stands once, see `classes` in src/shipRegister.js.
     // Ships that never came into service never flew the ensign and form a class of their own.
     const as=unused?'idle':'as'
     group[as]??=classes.push({type:group.type,kind:group.text,arms:group.arms,steel:true,...approximate.has(group.form)&&{typical:1},...group.size&&{size:group.size},...group.crew&&{crew:group.crew},rig:group.rig,model})-1
-    add(id,{n:[name,name],c:'germany',k:group.kind,y,z:z>y&&z,p:pictureOf(model)},{built:[launched?+launched.slice(0,4):'',...yard?yards.get(yard):[]],fate:told.length&&[0,1].map(i=>told.map(t=>t[i]).join('; ')),see,link})
+    add(id,{n:[name,name],c:'germany',k:group.kind,y,z:z>y&&z,b:/\bunfinished\b/.test(fate)?1:0,p:pictureOf(model)},{built:[launched?+launched.slice(0,4):'',...yard?yards.get(yard):[]],fate:told.length&&[0,1].map(i=>told.map(t=>t[i]).join('; ')),see,link})
     details[id].as=group[as]
     // A captured ship was taken over or raised before she was commissioned.
     history[id]=taken||steps[0]?.[0]===ends.raised?rows.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0):rows
@@ -254,7 +256,7 @@ const history={},classes=[]
 for(const h of hand.filter(h=>h.key.startsWith('steel:'))){
   h.done=true
   const name=h.key.slice(6),id=used.has(slug(name))?slug(name)+'-'+h.year:slug(name),[kind,flag]=h.model,model={model:'battle',kind,flag,...(flag==='white'&&{jack:'jack'})}
-  add(id,{n:h.name||[name,name],c:h.country,k:h.kind,y:h.year,p:pictureOf(model)},{...facts(h),steel:true,size:steelSize(kind)||fail('No class '+kind),model,...typeOf(id,kind)})
+  add(id,{n:h.name||[name,name],c:h.country,k:h.kind,y:h.year,b:stateOf(h),p:pictureOf(model)},{...facts(h),steel:true,size:steelSize(kind)||fail('No class '+kind),model,...typeOf(id,kind)})
 }
 const idle=[...exact].filter(([,e])=>!exactUsed.has(e)).map(([id])=>id)
 if(idle.length)console.warn('Types without a ship:',idle.join(' '))

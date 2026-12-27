@@ -11,11 +11,13 @@ import {guns} from './guns.js'
 import {fineGun} from './fineGuns.js'
 import {greatGuns,buildGreatGun} from './greatGuns.js'
 import {engines} from './engines.js'
+import {trebuchets} from './trebuchets.js'
 import {oldGuns} from './oldGuns.js'
 import {heavyGuns} from './heavyGuns.js'
+import {buildOrdnance,ordnanceForms} from './ordnanceForms.js'
 
 const tanks={...firstTanks,...moreTanks,...newTanks,...earlyTanks,...earlyTanks2}
-const own={...greatGuns,...engines,...oldGuns,...heavyGuns}
-export const forms={...unitForms,...tanks,...cannons,...guns,...own}
-/** The model of a unit, tank or cannon of src/land/data.js, for src/planeStage.js. */
-export const buildLand=id=>Object.hasOwn(tanks,id)?buildTank(id,tanks[id]):Object.hasOwn(cannons,id)?fineCannon(id):Object.hasOwn(guns,id)?fineGun(id):Object.hasOwn(own,id)?buildGreatGun(own[id]):buildUnit(unitForms[id])
+const own={...greatGuns,...engines,...trebuchets,...oldGuns,...heavyGuns}
+export const forms={...unitForms,...tanks,...cannons,...guns,...own,...ordnanceForms}
+/** The model of a unit, tank, cannon or weapon of src/land/data.js, for src/planeStage.js. */
+export const buildLand=id=>Object.hasOwn(ordnanceForms,id)?buildOrdnance(id):Object.hasOwn(tanks,id)?buildTank(id,tanks[id]):Object.hasOwn(cannons,id)?fineCannon(id):Object.hasOwn(guns,id)?fineGun(id):Object.hasOwn(own,id)?buildGreatGun(own[id]):buildUnit(unitForms[id])

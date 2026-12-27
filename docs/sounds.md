@@ -18,7 +18,9 @@ No sound is a recording. The browser works all of them out from the data of the 
 - **Aircraft** add the beat of the propeller tips, and tanks the links of their tracks, softer on rubber.
 - **Steam.** Paddle wheels, engines with pistons, turbines, turbines with electric drive and a reactor differ in the beat of the pistons, the whine and the turns of the screws. Merchant ships and liners sound their horn as they start, lower for a longer ship.
 - **Sails and oars.** Water along the hull, wind in the rigging and creaking timber, by the length of the ship.
+- **Muskets, rifles and automatic arms** are worked out sample by sample in [smallArms.js](../src/smallArms.js), each firearm of the soldiers by its lock and cartridge: the match fizzes, the flintlock clicks and its pan flashes before the dull bang, the percussion lock snaps, a rifle with smokeless powder cracks like a whip, then its bolt is worked; submachine guns pop, and automatic arms fire at the rate of their type. A blast of one or two thousandths of a second keeps them apart from cannons, also on the small loudspeaker of a phone. In the battles the year chooses them, in ragged volleys up to 1865, later scattered, with bursts from 1915 on.
 - **Bows and crossbows** have the falling tone of the string and its slap, the air along the arrow, the strike far off, then the quiver, the nock on the string and the wood as it bends; the crossbow also clicks as the nut takes the string.
+- **Engines before the cannon** ([siegeSound.js](../src/siegeSound.js)) are heard in step with their parts: the click of catch and ratchet, the blow of the arms with the hum of the cord, the sling through the air, creaking timber and rope while they are wound, and the shot as it strikes far off. A large engine sounds deeper.
 - **Guns** sound by calibre, powder and speed of the shell. Fixed and flexible machine guns of aircraft and tanks fire at the rate of their own type.
 
 ## iPhone on silent
@@ -37,6 +39,7 @@ A unit of a land battle that is no infantry, cavalry or artillery needs a line i
 
 - Looked up: [Maybach tank engines](https://www.panzerworld.com/german-armor-engines), [turns of U-boat screws](http://www.uboatarchive.net/KTB/KTBNotesPropulsion.htm), [Daimler-Benz boat and airship diesels](https://oldmachinepress.com/), [Junkers engines and the G 38](https://www.all-aero.com/), [Somua S 35](https://www.historyofwar.org/), [Char B1 bis and Japanese tanks](https://tanks-encyclopedia.com/), [pitch of ships' horns](https://www.law.cornell.edu/cfr/text/33/86.01).
 - The engines of the 33 tanks and armoured cars added on 27 December 2026 are named after [historyofwar.org](https://www.historyofwar.org/), except those of the T-54, T-62 and Ho-Ni I; their litres and turns are from general knowledge.
+- The engines of the 27 early tanks and armoured cars are named after the source on the page of each; litres, turns and in part the maker (Mark II Medium, T-18, Tsar Tank, Fiat 2000) are from general knowledge.
 - From general knowledge and not checked one by one: the other engines, sizes and gears of propellers, lengths of track links, speeds of shells, rates of fire, and turns at idle.
 - Where the engine of a boat is not certain, only its kind is named, such as "Diesel engine". The register calls S 2 to S 5 diesel boats; early German motor torpedo boats partly ran on petrol, and this is open.
 - A steamship's machinery follows from her type and year unless her page names it, so a single ship can differ. Where a page leaves it open, the line says that the engine is not known.

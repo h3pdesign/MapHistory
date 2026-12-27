@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Safari on iPhone and iPad enlarges the page at a tap on a field with small text, and leaves it so. This stops it there; two fingers still enlarge. -->
+  <script>if('standalone' in navigator)document.querySelector('meta[name=viewport]').content+=', maximum-scale=1'</script>
   <title>MapHistory · 3D terrain viewer</title>
   <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
   <link rel="icon" href="/mark.svg" type="image/svg+xml" sizes="any">

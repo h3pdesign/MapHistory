@@ -11,6 +11,7 @@ import {seaLight} from './seaLight.js'
 import {seaSmoke,puff} from './seaSmoke.js'
 import {groundMaterial,surroundings,heightTexture,skyDome,weather} from './battleLand.js'
 import {growth} from './battleGrowth.js'
+import {works} from './battleWorks.js'
 import {troops} from './battleTroops.js'
 import {ranks} from './battles/ranks.js'
 import {sceneOf,skyOf,airAt} from './battles/scenes.js'
@@ -34,9 +35,9 @@ function planGrid(buffer,{nx,ny,width,depth}){
   return {nx,ny,width,depth,values,min,max}
 }
 // Woods, houses and water of the plan, and how bright its paper is
-async function coverOf(id){
+async function pictureOf(name){
   const image=new Image()
-  image.src=`./battles/${id}-land.webp`
+  image.src=`./battles/${name}.webp`
   await image.decode()
   return image
 }
@@ -51,6 +52,11 @@ function paperOf(image){
   for(let i=0;i<data.length;i+=4)all.push((data[i]*.2126+data[i+1]*.7152+data[i+2]*.0722)/255)
   return all.sort((x,y)=>x-y)[Math.floor(all.length*.82)]
 }
+
+// What a slow device goes without, step by step: fewer pixels first, then shadows and fine forms, then trees, at last the landscape.
+const steps=[{pixels:1},{pixels:.75},{pixels:.75,plain:true,dark:false},{pixels:.6,plain:true,dark:false,share:.5},{pixels:.5,plain:true,dark:false,share:.25,lone:true}]
+// How far down this device had to go. The next battle begins there.
+let step=0
 
 /** Cuts the ground into tiles, each with every point of the heights and with every second one for the view from afar. */
 function tilesOf(mesh,nx,ny,size=70){
@@ -84,7 +90,7 @@ function tilesOf(mesh,nx,ny,size=70){
  */
 export async function battleTerrain(host,image,refresh,battle,entry,play){
   const {grid,gain,plan,title,units,colours}=battle,look=sceneOf(battle.id),{guns}=play
-  const [res,coverImage]=await Promise.all([fetch(grid?.file||'./waterloo.tif'),coverOf(battle.id)])
+  const [res,coverImage]=await Promise.all([fetch(grid?.file||'./waterloo.tif'),pictureOf(battle.id+'-land')])
   if(!res.ok)throw Error('Missing battlefield elevation')
   const buffer=await res.arrayBuffer()
   const [data]=await Promise.all([grid?planGrid(buffer,grid):readDEM(buffer),image.decode()])
@@ -94,7 +100,7 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
   const phone=matchMedia('(pointer:coarse)').matches||innerWidth<700,still=matchMedia('(prefers-reduced-motion:reduce)').matches
 
   const terrain=makeTerrain(data),{mesh}=terrain,{uv,position}=mesh.geometry.attributes
-  terrain.rim.geometry.dispose();terrain.rim.material.dispose();terrain.shadow.geometry.dispose();terrain.shadow.material.dispose();mesh.material.dispose()
+  mesh.material.dispose()
   const heights=Float32Array.from({length:nx*ny},(_,i)=>position.getY(i)),{texture:heightMap,low,span}=heightTexture(data,heights)
   // The material samples the original full-resolution plan without a second raster warp.
   const planUV=(u,v)=>{
@@ -104,7 +110,7 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
   }
   if(!grid)for(let i=0;i<uv.count;i++)uv.setXY(i,...planUV(uv.getX(i),uv.getY(i)))
 
-  const renderer=new T.WebGLRenderer({antialias:!phone||devicePixelRatio<2.5,stencil:true,powerPreference:'high-performance'})
+  const renderer=new T.WebGLRenderer({antialias:!phone||devicePixelRatio<2.5,alpha:true,stencil:true,powerPreference:'high-performance'})
   renderer.toneMapping=T.ACESFilmicToneMapping
   renderer.toneMappingExposure=1.12
   const canvas=renderer.domElement
@@ -118,23 +124,30 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
   const tiles=tilesOf(mesh,nx,ny)
   const beyond=new T.Mesh(surroundings(W,D,(x,z)=>planUV(x/W+.5,.5-z/D)),land.outside)
   beyond.frustumCulled=false
-  scene.add(mesh,beyond,skyDome(light))
+  const heaven=skyDome(light)
+  // The historical map lies on a block of earth, as on a table.
+  const table=new T.Group()
+  table.add(terrain.rim,terrain.shadow)
+  scene.add(mesh,beyond,heaven,table)
   const chart=new T.CanvasTexture(image),cover=new T.CanvasTexture(coverImage)
-  chart.anisotropy=Math.min(16,renderer.capabilities.getMaxAnisotropy())
+  chart.anisotropy=Math.min(phone?4:8,renderer.capabilities.getMaxAnisotropy())
   ground.chart.value=chart;ground.cover.value=cover
   ground.uPaper.value=paperOf(image);ground.sharpen.value=grid?0:1
   ground.uInterval.value=terrain.interval;ground.uMetres.value=span;ground.uLow.value=low
   ground.uIce.value=look.ice||0
   ground.uField.value=clamp(190*unit,7,26)
+  const [o,right,upward]=[[0,0],[1,0],[0,1]].map(p=>planUV(...p))
+  ground.uTurn.value.set(right[0]-o[0],upward[0]-o[0],o[0],right[1]-o[1],upward[1]-o[1],o[1],0,0,1)
   function tint({paper,ink,colour,dim=1}){
     ground.toneColour.value=paper?colour:-1
     ground.dim.value=dim
     if(paper){ground.tonePaper.value.fromArray(paper).multiplyScalar(grid?1.12:1);ground.toneInk.value.fromArray(ink)}
   }
   tint(tone)
-  const stopTone=onTone(()=>{tint(tone);request()})
+  const stopTone=onTone(()=>{tint(tone);joined=false;request()})
 
-  const settings={gain}
+  const settings={gain},sharp=phone?1536:2048
+  let painted,joined=false,landscape=false,figures=true
   // Where troops stand the wood opens.
   const cw=160,ch=Math.round(cw*D/W),clearing=new Uint8Array(cw*ch),clearMap=new T.DataTexture(clearing,cw,ch,T.RedFormat)
   clearMap.minFilter=clearMap.magFilter=T.LinearFilter
@@ -142,7 +155,25 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
   const flat=pixels(coverImage,coverImage.naturalWidth,coverImage.naturalHeight),wetAt=([x,y])=>flat.data[(clamp(Math.floor(y/plan.height*flat.height),0,flat.height-1)*flat.width+clamp(Math.floor(x/1200*flat.width),0,flat.width-1))*4+2]>128
   const across=(p,to=new T.Vector3())=>spot(p,to)
   const here=new T.Vector3(),there=new T.Vector3()
-  const grown=growth(scene,shared,{at:p=>{across(p,here);return [here.x,here.z]},plan,cover:flat,scene:look,phone})
+  const at=p=>{across(p,here);return [here.x,here.z]}
+  const built=look.works?works(scene,shared,{at,...look.works}):null
+  // Trees and houses are only made once somebody wants to see the landscape.
+  let grown=null,ended=false
+  async function grow(){
+    grown={update(){},dispose(){}}
+    let photo=null
+    if(look.photo){
+      const image=await pictureOf(battle.id+'-ground').catch(()=>null)
+      if(ended)return
+      if(image){
+        photo=pixels(image,1200,Math.round(plan.height))
+        ground.uPhoto.value=new T.CanvasTexture(image);ground.uReal.value=1
+        painted=null
+      }
+    }
+    grown=growth(scene,shared,{at,plan,cover:flat,photo,scene:look,phone})
+    if(photo)set(settings.gain,!!ground.uContours.value,landscape,figures)
+  }
 
   const kinds=new Set(),boats=units.some(([, type])=>type==='Ships')
   for(const [army,type] of units){
@@ -159,12 +190,12 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
   controls.enableDamping=!still
   controls.dampingFactor=.09
   controls.screenSpacePanning=false
-  let w,h,whole=1500,goal=0,frame=0,last=0,clock=0,touched=performance.now(),asked=true,ratio=1,slow=0
+  let w,h,whole=1500,goal=0,frame=0,last=0,clock=0,touched=performance.now(),asked=true,ratio=1,spent=0,counted=-6,wanted=false
   const zoomed=()=>whole/camera.position.distanceTo(controls.target)
   // Troops are drawn far larger than they were. Going nearer, they grow more slowly than the land around them.
   const inPixels=()=>2*camera.position.distanceTo(controls.target)*Math.tan(camera.fov*Math.PI/360)/h
-  const manSize=()=>Math.min(48,6*zoomed()**.74)*(phone?.9:1)*inPixels()
-  const gunSize=()=>Math.min(150,24*zoomed()**.62)*(phone?.85:1)*inPixels()
+  const manSize=()=>Math.min(70,(landscape?6:8.5)*zoomed()**.74)*(phone?.9:1)*inPixels()
+  const gunSize=()=>Math.min(190,(landscape?24:28)*zoomed()**.62)*(phone?.85:1)*inPixels()
 
   function request(){asked=true;touched=performance.now();if(!frame&&w&&h){last=performance.now();frame=requestAnimationFrame(tick)}}
   function spot([x,y],to){
@@ -193,9 +224,15 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
   let man=5
   function march(t,dt,jumped){
     man=manSize()
-    const gun=gunSize(),close=man/inPixels()
+    const gun=gunSize(),close=man/inPixels(),gunPx=gun/inPixels()
     clearing.fill(0)
     men.begin()
+    if(!figures){
+      for(const v of view){v.yaw=v.front=null;if(v.gun>=0)armament.put(v.gun,null)}
+      men.end(false)
+      clearMap.needsUpdate=true
+      return
+    }
     units.forEach((_,i)=>{
       const v=view[i],s=play.state(i)
       if(!s){v.yaw=null;if(v.gun>=0)armament.put(v.gun,null);v.seen=0;v.front=null;return}
@@ -215,8 +252,8 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
       v.step+=dt*(v.type==='Cavalry'?9.5:7.5)*(.35+.65*v.pace)
       v.seen=Math.min(1,fresh?1:v.seen+dt*2)
       ball.center.set(x,y,z);ball.radius=man*14
-      const inView=frustum.intersectsSphere(ball),fine=close>(phone?17:12)&&camera.position.distanceTo(ball.center)<camera.position.distanceTo(controls.target)*1.7
-      const cos=Math.cos(v.yaw),sin=Math.sin(v.yaw)
+      const inView=frustum.intersectsSphere(ball),fine=!steps[step].plain&&close>(phone?17:12)&&camera.position.distanceTo(ball.center)<camera.position.distanceTo(controls.target)*1.7
+      const level=fine?0:close>9&&!steps[step].plain?1:2,cos=Math.cos(v.yaw),sin=Math.sin(v.yaw)
       v.x=x;v.y=y;v.z=z;v.front??=[]
       v.front.length=0
       for(let k=0;k<n;k++){
@@ -233,10 +270,10 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
         const kind=v.type==='Ships'?'ship':wet?'boat':v.type==='Armour'?'tank':v.type==='Cavalry'?'horse'+v.army+(k*5+i)%3:flag?'flag'+v.army:pike&&foot?'pike'+v.army:'foot'+v.army
         // A rank does not fall down to its aim in the same instant.
         const ready=v.type==='Artillery'?0:clamp(v.aim*1.6-seed*.6)
-        men.put(kind,fine,v.army,px,pz,yaw,(v.type==='Artillery'?gun/3.3:scale)*v.seen,v.step+(shape==='open'||v.type==='Cavalry'?seed*6.28:(k%2)*.12),wet||v.type==='Ships'||v.type==='Armour'?0:pace,ready,seed)
+        men.put(kind,level,v.army,px,pz,yaw,(v.type==='Artillery'?gun/3.3:scale)*v.seen,v.step+(shape==='open'||v.type==='Cavalry'?seed*6.28:(k%2)*.12),wet||v.type==='Ships'||v.type==='Armour'?0:pace,ready,seed)
       }
       v.shape=shape
-      if(v.gun>=0){v.kick=Math.max(0,v.kick-dt*1.4);armament.put(v.gun,here.set(x,y,z),v.yaw,gun*v.seen,v.kick*v.kick)}
+      if(v.gun>=0){v.kick=Math.max(0,v.kick-dt*1.4);armament.put(v.gun,here.set(x,y,z),v.yaw,gun*v.seen,v.kick*v.kick,steps[step].plain||gunPx<36?2:inView&&gunPx>95&&!phone?0:1)}
       // Trees make room.
       const reach=scale*(foot?6.5:7),r=Math.ceil(reach/W*cw)+1,mx=(x/W+.5)*cw,mz=(z/D+.5)*ch
       for(let q=Math.max(0,Math.floor(mz-r));q<Math.min(ch,mz+r);q++)for(let p=Math.max(0,Math.floor(mx-r));p<Math.min(cw,mx+r);p++){
@@ -244,7 +281,7 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
         if(k>clearing[q*cw+p])clearing[q*cw+p]=k
       }
     })
-    men.end()
+    men.end(!steps[step].lone)
     clearMap.needsUpdate=true
   }
 
@@ -315,6 +352,14 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
 
   let lastT=null,seenFrom=new T.Matrix4()
   function lightUp(t){
+    if(!landscape){
+      // Even daylight, so that the map can be read at every hour
+      u.uSun.value.set(-.6,.68,-.42);u.uSunColour.value.set(2.2,2.05,1.85);u.uZenith.value.set(.3,.36,.44);u.uHorizon.value.set(.62,.63,.62)
+      u.uCloud.value=u.uMist.value=u.uHaze.value=0;u.uLight.value=.06
+      sky.set(0,0,ratio)
+      armament?.light(u)
+      return
+    }
     const [,,mist,rain,snowfall]=airAt(look.weather,t),{dark}=light.at(t)
     u.uMist.value=mist
     u.uHaze.value+=Math.min(.5,play.fights().length*.09)
@@ -323,13 +368,40 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
     sky.set(rain,snowfall,ratio)
     armament?.light(u)
   }
+  function sharpness(){
+    ratio=Math.min(phone?1.75:2,devicePixelRatio)*(landscape?steps[step].pixels:Math.max(.75,steps[step].pixels))
+    renderer.setPixelRatio(ratio)
+    renderer.setSize(w,h,false)
+    ground.uDetail.value=steps[step].plain?0:1
+  }
+  /** Measures how long pictures take while something moves, and goes down as many steps as that asks for. This empties the canvas, so it comes before the drawing. */
+  function lighten(took){
+    // A hidden page or a pause is no slow picture, and the first pictures after a change do not count.
+    if(took>2000||++counted<=0)return
+    spent+=took
+    if(spent<800)return
+    const each=spent/counted
+    spent=0;counted=0
+    if(each<38)return
+    const next=step+(each>150?3:each>70?2:1)
+    if(!landscape){
+      if(step<2){step=2;sharpness()}
+      return
+    }
+    counted=-3
+    if(next<steps.length){step=next;sharpness()}
+    else if(step<steps.length-1){step=steps.length-1;sharpness()}
+    // Whoever asks for the landscape again keeps it.
+    else if(!wanted){wanted=true;play.plain()}
+  }
   function tick(now){
     frame=0
     if(!w||!h||!host.clientWidth)return
-    const playing=play.playing(),t=play.time(),real=Math.min(.1,(now-last)/1000)
+    const playing=play.playing(),t=play.time(),took=now-last,real=Math.min(.1,took/1000)
     // At rest the picture needs only half as many frames, and none once nobody has touched it for a while.
-    if(!playing&&!asked&&now-last<30){frame=requestAnimationFrame(tick);return}
+    if(!playing&&!asked&&now-last<30){frame||=requestAnimationFrame(tick);return}
     last=now
+    if(playing||goal)lighten(took)
     if(!still||playing)clock+=real
     const jumped=lastT===null||Math.abs(t-lastT)>.35||t<lastT-1e-6
     if(goal){
@@ -351,30 +423,28 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
     u.uEye.value.copy(camera.position)
     lightUp(t)
     march(t,real,jumped)
-    if(jumped){
+    if(jumped&&figures){
       smoke.clear();landing.length=0
       // What has burned and fired in the last seconds is already in the air.
       for(let k=phone?30:55;k>0;k--)battleFire(clock-k*.2,clock-(k-1)*.2)
-    }else if(!still||playing)battleFire(clock-real,clock)
+    }else if(figures&&(!still||playing))battleFire(clock-real,clock)
     smoke.flush()
-    const step=zoomed()>2.4?0:1
-    for(const tile of tiles)tile.forEach((m,i)=>{m.visible=i===step})
-    grown.update(camera,frustum,u.uRise.value,ground.uLandscape.value>0)
+    const coarse=zoomed()>2.4&&!steps[step].plain?0:1
+    const simple=landscape&&steps[step].plain&&!ground.uContours.value
+    if(simple&&!joined){land.join(renderer,sharp);joined=true}
+    for(const tile of tiles)tile.forEach((m,i)=>{m.visible=i===coarse;m.material=!landscape?land.sheet:simple?land.simple:land.inside})
+    grown?.update(camera,frustum,u.uRise.value,landscape,steps[step])
     renderer.render(scene,camera)
     lastT=t
     if(!seenFrom.equals(toClip)){seenFrom.copy(toClip);touched=now;refresh()}
     asked=false
-    // A slow machine gets fewer pixels rather than a jerky picture.
-    slow=playing&&real>.034?slow+1:Math.max(0,slow-2)
-    if(slow>40&&ratio>.75){ratio=Math.max(.75,ratio*.75);slow=0;renderer.setPixelRatio(ratio);renderer.setSize(w,h,false)}
-    if(playing||goal||!still&&now-touched<45000)frame=requestAnimationFrame(tick)
+    // Moving the camera may have asked for the next picture already. A second one would run beside it for ever.
+    if(playing||goal||!still&&now-touched<45000)frame||=requestAnimationFrame(tick)
   }
   function resize(){
     w=host.clientWidth;h=host.clientHeight
     if(!w||!h){cancelAnimationFrame(frame);frame=0;return}
-    ratio=Math.min(phone?1.75:2,devicePixelRatio)
-    renderer.setPixelRatio(ratio)
-    renderer.setSize(w,h,false)
+    sharpness()
     const near=whole/(camera.position.distanceTo(controls.target)||whole)
     camera.aspect=w/h
     // The whole field fits when the zoom is 1.
@@ -411,14 +481,28 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
   trackpad(canvas,{zoom,rotate:deg=>controls.rotateLeft(-deg*Math.PI/180),
     swipe:(dx,dy)=>{controls.rotateLeft(dx*Math.PI/h);controls.rotateUp(dy*Math.PI/h)}})
   canvas.ondblclick=()=>zoom(zoomed()>1.01?1/zoomed():2.5)
-  function set(gain,contours,landscape=true){
+  /** whole: the landscape, otherwise the historical map on the relief. models: troops, guns and their fire */
+  function set(gain,contours,whole=false,models=true){
+    // Troops that come back stand in their places at once, with their smoke.
+    if(models&&!figures)lastT=null
+    if(!models&&figures){smoke.clear();landing.length=0}
+    figures=models
+    built?.show(models)
     settings.gain=gain
+    terrain.update({gain,contours,shade:true,opacity:1})
     mesh.scale.set(unit,unit*gain,unit)
     mesh.position.y=-low*unit*gain
+    table.scale.setScalar(unit)
+    table.position.y=(data.min-low)*unit*gain
     u.uRise.value=span*gain*unit
     ground.uContours.value=contours?1:0
-    ground.uLandscape.value=landscape?1:0
-    beyond.visible=landscape
+    landscape=whole
+    beyond.visible=heaven.visible=whole
+    table.visible=!whole
+    if(whole&&!grown)grow()
+    if(whole&&painted!==gain){land.paint(renderer,sharp);painted=gain;joined=false}
+    counted=-6;spent=0
+    if(w&&h)sharpness()
     request()
   }
   set(gain,false)
@@ -440,16 +524,17 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
     canvas.setAttribute('aria-label',t(title)+' · '+t(active?'3D terrain. Drag to move, right-drag to rotate, scroll to zoom.':'3D terrain. Drag to orbit, right-drag to pan, scroll to zoom.'))
   }
   function dispose(){
+    ended=true
     observer.disconnect()
     for(const kind of ['pointermove','pointerdown'])host.removeEventListener(kind,wake)
     stopTone()
     cancelAnimationFrame(frame);w=0
     controls.dispose()
-    for(const thing of [armament,men,grown,smoke,sky,light,land.inside,land.outside,beyond.geometry,mesh.geometry,...tiles.flat().map(m=>m.geometry),heightMap,clearMap,chart,cover])thing?.dispose()
+    for(const thing of [armament,men,grown,built,ground.uPhoto.value,smoke,sky,light,land,beyond.geometry,mesh.geometry,terrain.rim.geometry,terrain.rim.material,terrain.shadow.geometry,terrain.shadow.material,...tiles.flat().map(m=>m.geometry),heightMap,clearMap,chart,cover])thing?.dispose()
     renderer.dispose()
     renderer.forceContextLoss()
   }
   return {project,resize,reset,zoom,zoomed,redraw:request,set,panMode,dispose,
     /** How high a unit stands, for the sign above it. */
-    tall:type=>type==='Artillery'?gunSize()*.55:manSize()*(type==='Cavalry'?1.9:type==='Ships'?2.4:1.3),gunPixels:()=>gunSize()/inPixels(),manPixels:()=>manSize()/inPixels()}
+    tall:type=>!figures?0:type==='Artillery'?gunSize()*.55:manSize()*(type==='Cavalry'?1.9:type==='Ships'?2.4:1.3),gunPixels:()=>gunSize()/inPixels(),manPixels:()=>manSize()/inPixels()}
 }

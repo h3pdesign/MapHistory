@@ -80,7 +80,7 @@ n|1|1566|||Afsarwala Tomb||l:77.24792,28.59258
 x|1|1936|||Baroda House||at:77.230552,28.616842,1974
 x|1|1501|||Sher Mandal||at:77.24506,28.608658,205|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
 x|1|1930|||Travancore House||at:77.228147,28.619474,1144
-o|1|1984|||Appu Ghar||l:77.24336,28.61681
+o|1|1984|2008||Appu Ghar||l:77.24336,28.61681
 t|1|1885|||St. Stephen's Church||l:77.22320,28.65910
 x|1|2026|||Sarai Kale Khan RRTS station||l:77.25722,28.58876
 o|2|1921|||Ajmal Khan Park||at:77.19703,28.653484,94542

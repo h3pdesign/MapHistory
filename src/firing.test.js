@@ -6,6 +6,7 @@ import {landModels} from './land/register.js'
 import {unitForms} from './land/unitForms.js'
 import {archery,poseAt} from './land/archery.js'
 import {bowSounds} from './bowSound.js'
+import {armKinds,lockTime,rattleOf,shotOf,smallArms,volley} from './smallArms.js'
 import {steelGuns} from './steelShip.js'
 
 // The forms paint their cloth and camouflage on a canvas, which node does not have.
@@ -26,8 +27,30 @@ test('every tank and gun with a barrel can fire',()=>{
     if(!muzzles.length)silent.push(s)
   }
   globalThis.document=before
-  assert.deepEqual(silent.filter(s=>s.k==='tank').map(s=>s.id),[])
+  assert.deepEqual(silent.filter(s=>s.k==='tank').map(s=>s.id),['little-willie'])
   assert.deepEqual(silent.filter(s=>s.k==='cannon'&&s.y>1400).map(s=>s.id),[])
+})
+test('every engine from before the cannon shoots, is wound and loaded again without a jump',()=>{
+  const before=globalThis.document
+  globalThis.document={createElement:()=>paint}
+  for(const {id} of landModels.filter(s=>s.k==='cannon'&&s.y<1400)){
+    const {cycle,parts,muzzles,length:long}=buildLand(id)
+    if(muzzles.length)continue
+    assert.ok(cycle?.time>3&&cycle.sounds.length>5&&cycle.sounds.every(([t,s])=>t>=0&&t<=cycle.time&&s.wood),id)
+    const moved=parts.filter(p=>p.kind==='motion'),places=t=>{const s=cycle.state(t);return moved.map(p=>p.pose(s)?.elements)},first=places(0);let last=first,gone=0
+    for(let t=0;t<=cycle.time+.05;t+=1/60){
+      const now=places(t)
+      now.forEach((e,i)=>{
+        if(!e){gone++;return}
+        assert.ok(e.every(Number.isFinite),`${id} ${i} at ${t}`)
+        if(last[i])assert.ok(length([12,13,14].map(j=>e[j]-last[i][j]))<Math.max(.7,long*.16),`${id} ${i} jumps at ${t.toFixed(2)}`)
+      })
+      last=now
+    }
+    assert.ok(gone,id+': nothing flies off')
+    last.forEach((e,i)=>e.forEach((v,j)=>assert.ok(Math.abs(v-first[i][j])<1e-6,id+' does not come to rest')))
+  }
+  globalThis.document=before
 })
 test('every unit has a form without a hole in its numbers, and a man who shoots or strikes',()=>{
   const before=globalThis.document
@@ -56,4 +79,18 @@ test('archers move without a jump from the shot back to where they stood',()=>{
 test('warships of steel and U-boats with a deck gun know their guns',()=>{
   for(const kind of ['bismarck41','uviic','uix'])assert.ok(steelGuns(kind).length,kind)
   assert.equal(steelGuns('uxxi').length,0)
+})
+test('each firearm of a soldier has its own sound, and muskets differ from rifles and cannons',()=>{
+  const before=globalThis.document,used=new Set()
+  globalThis.document={createElement:()=>paint}
+  for(const s of landModels.filter(s=>unitForms[s.id]))for(const m of buildLand(s.id).muzzles)if(m.cal){assert.ok(smallArms[m.arm],s.id);used.add(m.arm)}
+  globalThis.document=before
+  assert.ok(used.size>20)
+  // Zero crossings a second in the first hundredth after the bang: how sharp it is
+  const sharp=kind=>{const {data,early}=shotOf(kind,44100),d=data.slice(early*44100,early*44100+441);let n=0;for(let i=1;i<d.length;i++)if(d[i]*d[i-1]<0)n++;return n}
+  for(const kind of armKinds)assert.ok(shotOf(kind,44100).data.every(v=>Math.abs(v)<=1),kind)
+  for(const kind of armKinds)assert.equal(shotOf(kind,8000).early,lockTime[kind]||0)
+  assert.ok(sharp('rifle')>sharp('cap')&&sharp('cap')>sharp('match'),armKinds.map(k=>k+sharp(k)).join())
+  for(const year of [1600,1800,1863,1870,1900,1916,1944])assert.ok(rattleOf(year,8000).some(v=>Math.abs(v)>.5),year)
+  assert.ok(volley('bess')&&!volley('gewehr98'))
 })

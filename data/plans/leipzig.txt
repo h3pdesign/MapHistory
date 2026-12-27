@@ -75,7 +75,7 @@ t|1|1896|||Reformierte Kirche||at:12.373379,51.344705,917
 x|1|1701|||Romanushaus||at:12.374762,51.342889,565
 o|1|1863|||Johannapark||l:12.36250,51.33460
 x|1|1750|||Barthels Hof||at:12.373705,51.341126,770
-o|1|1888|||Palmengarten||at:12.344426,51.335992,168549
+o|1|1899|||Palmengarten||at:12.344426,51.335992,168549
 x|1|1987|||Bowlingtreff Leipzig|Bowlingtreff|at:12.376676,51.335658,456
 t|2|1230|1943||St. Matthew|Matthäikirche|l:12.37111,51.34139
 x|2|1836|||Augusteum||at:12.379095,51.338664,3019

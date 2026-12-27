@@ -197,7 +197,7 @@
 .atSea .battleKey .hull{fill:#33505a}
 .atSea .battleKey .masts{fill:none;stroke:#fff;stroke-width:.7}
 .atSea .reliefField{background:#8ea7b3}
-.reliefTools #seaLook{width:auto;max-width:190px}
+.reliefTools :is(#seaLook,#battleLand){width:auto;max-width:190px}
 .reliefTools button{width:28px;height:28px;border-radius:6px}
 .reliefTools button svg{width:16px;height:16px}
 .reliefTools button[aria-pressed=true]{background:var(--fill);color:#fff}
