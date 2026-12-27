@@ -7,6 +7,7 @@ import {labOf,labs,labsIn} from './scienceLabs.js'
 import {benches} from './workshop/list.js'
 import {expected,ratio} from './workshop/heredity.js'
 import {arrival} from './workshop/earthquakes.js'
+import {absolute,apparent,cepheid} from './workshop/stars.js'
 import orbits,{sky} from './workshop/orbits.js'
 import {columnsOf,fit,readSetup,ticks,writeSetup} from './workshop/notebook.js'
 import {parsed} from './formula.js'
@@ -134,6 +135,9 @@ test('planets, earthquakes and peas keep to measured values',()=>{
   assert.deepEqual(ratio(expected(pea,pea,['R','Y'],.5)),[9,3,3,1])
   assert.deepEqual(ratio(expected(sweet,sweet,['F','L'],.5)),[9,3,3,1])
   assert.deepEqual(ratio(expected(sweet,sweet,['F','L'],0)),[3,1])
+  // Magnitudes of Sirius, Vega and Rigel (Chandra X-ray Center), and of Delta Cephei
+  for(const [t,r,M] of [[9940,1.71,1.8],[9600,2.5,.6],[12100,79,-6.7]])assert.ok(Math.abs(absolute(t,r)-M)<.7,t+': '+absolute(t,r))
+  assert.ok(Math.abs(apparent(cepheid(5.366),273)-3.9)<.2)
 })
 test('readings make a table, and curves through them are found',()=>{
   const line=fit('line',[[1,5],[2,7],[4,11]]),square=fit('square',[[1,3],[2,12],[3,27]])
