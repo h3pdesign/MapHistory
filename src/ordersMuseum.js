@@ -1,6 +1,8 @@
 import {habit} from './habits.js'
 import {exhibit,hall} from './museum.js'
 import {days,figuresOf,hours,models,offices,orderOf,partAt,planOrders} from './monasteryLife.js'
+import {castleOf} from './castles/index.js'
+import {openLink} from './links.js'
 import {cities} from './plans.js'
 import './ordersMuseum.css'
 
@@ -20,6 +22,8 @@ export function museumViews({t,make,press,tone,sign,ways,orders,groups,name,span
     const img=Object.assign(new Image(320,240),{src:`./orders/plans/${plan.id}.svg`,alt:'',loading:'lazy',decoding:'async'})
     return exhibit({thing:make('span','planFrame',img),label:[planName(plan),order,t(`As in ${plan.usual}`,`Stand ${plan.usual}`)],open:()=>showPlan(plan)})
   }
+  /** The monasteries among these plans that can be seen in 3D, each on its table. */
+  const solid=list=>list.map(plan=>castleOf(plan.id)).filter(Boolean).map(c=>exhibit({thing:Object.assign(new Image(640,600),{src:c.table,alt:'',loading:'lazy',decoding:'async',className:'solidHouse'}),label:[t(...c.name),t(...c.place),t('Open in 3D','In 3D öffnen')],open:()=>openLink(c.link)}))
   const plansOf=key=>(planOrders[key]||[]).map(id=>planOf.get(id))
   // The room of a family. own are its orders that fit the choices.
   function room(number,family,own,text,houses){
@@ -82,6 +86,8 @@ export function museumViews({t,make,press,tone,sign,ways,orders,groups,name,span
     const order=[...'EOBHWADKMF'],by=order.map(family=>[family,plans.filter(plan=>orderOf[plan.id]&&orders[place.get(orderOf[plan.id])][0]===family)])
     const wall=(title,colour,list)=>{const el=hall({title,wall:colour,light:false,dates:t(`${list.length} ground plans`,`${list.length} Grundrisse`),hanging:list.map(plan=>framed(plan,orderOf[plan.id]&&name(place.get(orderOf[plan.id]))))});el.classList.add('planHall');return el}
     return [make('h3','overviewHeading',t('How a monastery was built','Wie ein Kloster gebaut war')),make('p','overviewLead',t('Three patterns, drawn for this page. No house looked exactly like this. Tap a room to learn what it was for.','Drei Muster, für diese Seite gezeichnet. Kein Haus sah genau so aus. Tippen Sie auf einen Raum, um zu erfahren, wozu er diente.')),lesson(),
+      make('h3','overviewHeading',t('Monasteries in 3D','Klöster in 3D')),make('p','overviewLead',t('Rebuilt from surveys and photographs, with every wing, roof and tower. Walk around them in 3D.','Nachgebaut nach Vermessungen und Fotografien, mit jedem Flügel, Dach und Turm. In 3D können Sie um sie herumgehen.')),
+      hall({title:t('Models on the table','Modelle auf dem Tisch'),wall:'#6a5a78',light:false,standing:solid(plans)}),
       make('h3','overviewHeading',t(`${plans.length} monasteries from above`,`${plans.length} Klöster von oben`)),make('p','overviewLead',t('Churches are red, other buildings brown, north is at the top. Each opens on the map, where it grows through the years.','Kirchen sind rot, andere Gebäude braun, Norden ist oben. Jeder Plan öffnet sich auf der Karte, wo das Kloster durch die Jahre wächst.')),
       ...by.filter(([,list])=>list.length).map(([family,list])=>wall(t(...groups[family].slice(1,3)),walls[family],list)),
       wall(t('Early monasteries of Ireland and Britain','Frühe Klöster Irlands und Britanniens'),'#5b6b66',plansOf(''))]
@@ -131,5 +137,5 @@ export function museumViews({t,make,press,tone,sign,ways,orders,groups,name,span
       make('h3','overviewHeading',t('Who did what','Wer was tat')),make('div','officeGrid',...offices.map(([en,de,text,wort])=>make('section','',make('h4','',t(en,de)),make('p','',t(text,wort))))),
       make('small','overviewNote',t('After the Rule of Benedict, F. A. Gasquet, English Monastic Life (1904), and the Catholic Encyclopedia (1908).','Nach der Regel Benedikts, F. A. Gasquet, English Monastic Life (1904), und der Catholic Encyclopedia (1908).'))]
   }
-  return {room,houses,day,framed,plansOf}
+  return {room,houses,day,framed,solid,plansOf}
 }
