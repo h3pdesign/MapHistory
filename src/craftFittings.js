@@ -1,5 +1,6 @@
 // Fittings of submarines and small warships for the models of src/uboats.js and src/smallCraft.js: turned and bent parts, rails, light guns, deck guns,
 // hatches, bollards, anchors, life buoys and men. All of them are drawn with the tools of build() in src/steelShip.js, in metres; +x points to the bow.
+import {centralFlag} from './navies/centralFlags.js'
 import {named,namedAll} from './partMarks.js'
 const mix=(a,b,k)=>a+(b-a)*k,sub=(a,b)=>a.map((v,i)=>v-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
 const unit=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)}
@@ -175,6 +176,7 @@ export function craftFittings(kit){
     const star=(u,v,r,colour,e)=>{for(let k=0;k<5;k++){const p=(a,q)=>[u+q*Math.sin(a)*h/w,v-q*Math.cos(a)],a=k*2*Math.PI/5;shape(colour,[p(a,r),p(a+Math.PI/5,r*.4),[u,v],p(a-Math.PI/5,r*.4)],e)}}
     const pale=[.04,.13,.38],yellow=[.62,.45,.03],trade={reich:[0,black,white,red],germanTrade:[0,black,red,gold],netherlands:[0,red,white,pale],france:[1,pale,white,red],italy:[1,[.02,.25,.08],white,red],estonia:[0,[.02,.2,.5],black,white],luxembourg:[0,red,white,[.08,.4,.6]]},crosses={denmark:[red,white],norway:[red,white,blue],sweden:[pale,yellow],finland:[white,pale]}
     const stripes=()=>{for(let k=0;k<13;k++)patch(k%2?white:red,0,1,k/13,(k+1)/13)}
+    if(centralFlag(name,{patch,shape,star,red,white,blue,gold,black}))return
     if(name==='poland'){patch(white,0,1,0,.5);patch(red,0,1,.5,1);shape(red,[[.4,.08],[.6,.08],[.6,.3],[.5,.42],[.4,.3]],.012);shape(white,[[.43,.14],[.57,.14],[.54,.3],[.5,.36],[.46,.3]],.02)}
     else if(name==='soviet'){patch(white,0,1,0,.8);patch([.12,.3,.5],0,1,.8,1);star(.26,.42,.27,red,.012);const c=[.72,.4];for(let k=0;k<9;k++){const p=(a,r)=>[c[0]+r*Math.cos(a)*h/w,c[1]+r*Math.sin(a)],a=-1.4+k*.4,b=a+.4;shape(red,[p(a,.2),p(b,.2),p(b,.15),p(a,.15)],.012)}shape(red,[[.62,.62],[.65,.65],[.78,.33],[.75,.3]],.014);shape(red,[[.7,.3],[.8,.24],[.83,.34],[.73,.4]],.016)}
     else if(name==='ussr'){patch(red,0,1,0,1);star(.2,.13,.06,gold,.012);const c=[.2,.33];for(let k=0;k<9;k++){const p=(a,r)=>[c[0]+r*Math.cos(a)*h/w,c[1]+r*Math.sin(a)],a=-1.4+k*.4,b=a+.4;shape(gold,[p(a,.12),p(b,.12),p(b,.09),p(a,.09)],.012)}shape(gold,[[.14,.45],[.16,.47],[.24,.28],[.22,.26]],.014);shape(gold,[[.18,.26],[.25,.22],[.27,.28],[.2,.32]],.016)}

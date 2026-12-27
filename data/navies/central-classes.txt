@@ -14,6 +14,25 @@
 @a https://www.navypedia.org/ships/austrohungary/ah_index.htm Navypedia, naval ships of Austria-Hungary
 @ae https://www.armedconflicts.com/CP-SMS-Kaiserin-Elisabeth-1890-t30337 Armedconflicts.com, Kaiserin Elisabeth
 @o https://www.navypedia.org/ships/turkey/tu_index.htm Navypedia, naval ships of Turkey
+@na39 NA39URL Brassey's Naval Annual 1939, ships of the lesser navies
+@gr https://www.navypedia.org/ships/greece/gr_index.htm Navypedia, naval ships of Greece
+@nl https://www.navypedia.org/ships/netherlands/nl_index.htm Navypedia, naval ships of the Netherlands
+@sw https://www.navypedia.org/ships/sweden/sw_index.htm Navypedia, naval ships of Sweden
+@dk https://www.navypedia.org/ships/denmark/dk_index.htm Navypedia, naval ships of Denmark
+@no https://www.navypedia.org/ships/norway/no_index.htm Navypedia, naval ships of Norway
+@fi https://www.navypedia.org/ships/finland/fi_index.htm Navypedia, naval ships of Finland
+@pl https://www.navypedia.org/ships/poland/pl_index.htm Navypedia, naval ships of Poland
+@ro https://www.navypedia.org/ships/romania/ro_index.htm Navypedia, naval ships of Romania
+@yu https://www.navypedia.org/ships/yugoslavia/yu_index.htm Navypedia, naval ships of Yugoslavia
+@th https://www.navypedia.org/ships/thailand/th_index.htm Navypedia, naval ships of Thailand
+@ch https://www.navypedia.org/ships/china/ch_index.htm Navypedia, naval ships of China
+@br https://www.navypedia.org/ships/brazil/br_index.htm Navypedia, naval ships of Brazil
+@ar https://www.navypedia.org/ships/argentina/arg_index.htm Navypedia, naval ships of Argentina
+@chi https://www.navypedia.org/ships/chile/chi_index.htm Navypedia, naval ships of Chile
+@sp https://www.navypedia.org/ships/spain/sp_index.htm Navypedia, naval ships of Spain
+@pt https://www.navypedia.org/ships/portugal/pr_index.htm Navypedia, naval ships of Portugal
+@per https://www.navypedia.org/ships/peru/per_index.htm Navypedia, naval ships of Peru
+@es https://www.navypedia.org/ships/estonia/es_index.htm Navypedia, naval ships of Estonia
 
 % stt | Trieste, Stabilimento Tecnico Triestino | Triest, Stabilimento Tecnico Triestino
 % pola | Pola, naval yard | Pola, Seearsenal
@@ -26,6 +45,40 @@
 % cramp | Philadelphia, Cramp | Philadelphia, Cramp
 % gir | Bordeaux, Gironde yard | Bordeaux, Gironde-Werft
 % creus | Chalon-sur-Saône, Schneider-Creusot | Chalon-sur-Saône, Schneider-Creusot
+% oser | Genoa-Sestri, Odero | Genua-Sestri, Odero
+% oto | Livorno, Odero-Terni-Orlando | Livorno, Odero-Terni-Orlando
+% yarrow | Glasgow, Yarrow | Glasgow, Yarrow
+% camm | Birkenhead, Cammell Laird | Birkenhead, Cammell Laird
+% swan | Newcastle, Swan Hunter | Newcastle, Swan Hunter
+% vatyne | Newcastle, Vickers-Armstrongs | Newcastle, Vickers-Armstrongs
+% barrow | Barrow, Vickers | Barrow, Vickers
+% nysb | Camden, New York Shipbuilding | Camden, New York Shipbuilding
+% fore | Quincy, Fore River | Quincy, Fore River
+% loire | Nantes, Chantiers de la Loire | Nantes, Chantiers de la Loire
+% blain | Blainville, Chantiers Navals Français | Blainville, Chantiers Navals Français
+% havre | Le Havre, Augustin-Normand | Le Havre, Augustin-Normand
+% schelde | Vlissingen, De Schelde | Vlissingen, De Schelde
+% ndsm | Amsterdam, Nederlandsche Scheepsbouw | Amsterdam, Nederlandsche Scheepsbouw
+% rijks | Amsterdam, naval yard | Amsterdam, Rijkswerf
+% wilt | Schiedam, Wilton-Fijenoord | Schiedam, Wilton-Fijenoord
+% fijen | Rotterdam, Fijenoord | Rotterdam, Fijenoord
+% rdm | Rotterdam, Droogdok | Rotterdam, Droogdok
+% burg | Rotterdam, Burgerhout | Rotterdam, Burgerhout
+% lind | Gothenburg, Lindholmen | Göteborg, Lindholmen
+% gota | Gothenburg, Götaverken | Göteborg, Götaverken
+% erik | Gothenburg, Eriksberg | Göteborg, Eriksberg
+% kock | Malmö, Kockums | Malmö, Kockums
+% karl | Karlskrona, naval yard | Karlskrona, Marinewerft
+% finn | Stockholm, Finnboda | Stockholm, Finnboda
+% kbh | Copenhagen, naval yard | Kopenhagen, Orlogsværftet
+% cric | Turku, Crichton-Vulcan | Turku, Crichton-Vulcan
+% patt | Naples, Pattison | Neapel, Pattison
+% quar | Fiume, Quarnaro | Fiume, Quarnaro
+% kawa | Kobe, Kawasaki | Kobe, Kawasaki
+% hari | Harima, Japan | Harima, Japan
+% kiang | Shanghai, Kiangnan | Shanghai, Kiangnan
+% fer | Ferrol, naval yard | Ferrol, Marinewerft
+% carta | Cartagena, naval yard | Cartagena, Marinewerft
 % wil | Wilhelmshaven, naval yard | Wilhelmshaven, Kaiserliche Werft
 % kiel | Kiel, naval yard | Kiel, Kaiserliche Werft
 % danz | Danzig, naval yard | Danzig, Kaiserliche Werft
@@ -941,3 +994,399 @@ rig Triple-expansion steam engine, 1,200 hp, 15 knots | Dreifach-Expansionsmasch
 arms 2x4.7cm s;40 mines
 ? A small ship that changed a campaign. On 8 March 1915 she laid a single row of mines in the bay of Erenköy, where the Allied ships used to turn. Ten days later the Bouvet, the Irresistible and the Ocean were lost there, and the attack on the Dardanelles by sea was given up. | Ein kleines Schiff, das einen Feldzug veränderte. Am 8. März 1915 legte sie eine einzige Reihe Minen in die Bucht von Erenköy, wo die alliierten Schiffe zu wenden pflegten. Zehn Tage später gingen dort die Bouvet, die Irresistible und die Ocean verloren, und der Angriff auf die Dardanellen von See wurde aufgegeben.
 Nusret | gk | 1911-12-04 | 1913 | kept
+
+# The smaller navies
++ hel | Sunk by aircraft at Hel | Bei Hel durch Flugzeuge versenkt
++ ini | Interned in Sweden | In Schweden interniert
++ kra | Taken by Germany | Von Deutschland erbeutet
++ itx | Taken by Italy | Von Italien erbeutet
++ tkf | Taken over by France | Von Frankreich übernommen
++ bck | Returned to Greece | An Griechenland zurückgegeben
++ stay | Kept as a barracks or training ship | Als Wohn- oder Schulschiff weiter genutzt
++ mmine | Badly damaged by a mine and not repaired | Durch eine Mine schwer beschädigt und nicht repariert
++ red | Lost, cause not known | Verloren, Ursache unbekannt
++ exp | Sunk by an explosion | Durch eine Explosion gesunken
++ redsh | Badly damaged by warships and abandoned | Von Kriegsschiffen schwer beschädigt und aufgegeben
++ shipc | Sunk by a cruiser | Von einem Kreuzer versenkt
++ suba | Torpedoed by a submarine in peacetime | Im Frieden von einem U-Boot torpediert
++ coup | Sunk during a coup | Bei einem Staatsstreich versenkt
++ ar | Sold to Argentina | An Argentinien verkauft
++ towed | Sank under tow on her last voyage | Auf der letzten Reise im Schlepp gesunken
++ rofree | Returned to Romania | An Rumänien zurückgegeben
++ nlback | Returned to the Netherlands | An die Niederlande zurückgegeben
+
+! greece greek
+
+= armour | kilkis | Kilkis-class battleship | Linienschiff der Kilkis-Klasse | 116.4 x 23.5 | 744 | gr
+rig Triple-expansion steam engines, 10,000 hp, 17 knots | Dreifach-Expansionsmaschinen, 10.000 PS, 17 Knoten
+arms 4x30.5cm 2t2;8x20.3cm 4t2;8x17.8cm c;12x7.6cm s;2x53.3cm tt
+? The American battleships Mississippi and Idaho, bought in 1914 when a war with the Ottoman Empire seemed near. German dive bombers sank both at Salamis in April 1941; the picture of the sinking Kilkis went round the world. | Die amerikanischen Linienschiffe Mississippi und Idaho, 1914 gekauft, als ein Krieg mit dem Osmanischen Reich drohte. Deutsche Sturzkampfbomber versenkten beide im April 1941 bei Salamis; das Bild der sinkenden Kilkis ging um die Welt.
+Kilkis | cramp | 1905-09-30 | 1914-07-30 | air 1941-04-23
+Lemnos | cramp | 1905-12-09 | 1914-07-30 | hulk 1932, air 1941-04-23
+
+= cruiser | elli14 | Protected cruiser | Geschützter Kreuzer | 98.1 x 11.9 | 232 | gr
+rig Steam turbines, 7,500 hp, 20 knots | Dampfturbinen, 7.500 PS, 20 Knoten
+arms 3x15.2cm s;2x7.6cm s;2x5.7cm aa;2x45cm tt;110 mines
+? Built for China as the Fei Hung and bought in 1914. On 15 August 1940, a feast day, the Italian submarine Delfino torpedoed her at anchor off Tinos, two months before Italy declared war on Greece. The model shows her after the rebuilding of the 1920s. | Als Fei Hung für China gebaut und 1914 gekauft. Am 15. August 1940, einem Feiertag, torpedierte das italienische U-Boot Delfino sie vor Tinos vor Anker, zwei Monate bevor Italien Griechenland den Krieg erklärte. Das Modell zeigt sie nach dem Umbau der 1920er-Jahre.
+Elli | nysb | 1912-05-04 | 1914-05-14 | suba 1940-08-15
+
+= destroyer | aetos | Aetos-class destroyer | Zerstörer der Aetos-Klasse | 89.3 x 8.5 | 90 | gr
+rig Steam turbines, 22,000 hp, 32 knots | Dampfturbinen, 22.000 PS, 32 Knoten
+arms 4x10.2cm s;8x53.3cm tt
+? Built for Argentina and bought in 1912 on the eve of the Balkan War. The Greeks call them the wild beasts: eagle, hawk, lion and panther. The model shows them as built, with five funnels. | Für Argentinien gebaut und 1912 am Vorabend des Balkankriegs gekauft. Die Griechen nennen sie die wilden Tiere: Adler, Habicht, Löwe und Panther. Das Modell zeigt sie im Bauzustand mit fünf Schornsteinen.
+Aetos | camm | 1911-02-02 | 1912-09 | tkf 1916-12, bck 1918-12, scrap 1946
+Ierax | camm | 1911-03-15 | 1912-09 | tkf 1916-12, bck 1918-12, scrap 1946
+Panthir | camm | 1911-04-26 | 1912-09 | scrap 1946
+Leon | camm | 1911-07-15 | 1912-09 | tkf 1916-12, bck 1918-12, air 1941-05-15
+
+= destroyer | kountouriotis | Kountouriotis-class destroyer | Zerstörer der Kountouriotis-Klasse | 94.3 x 9.8 | 156 | gr
+rig Steam turbines, 44,000 hp, 38 knots | Dampfturbinen, 44.000 PS, 38 Knoten
+arms 4x12cm s;3x4cm aa;6x53.3cm tt
+? Italian destroyers of the Dardo type for the Greek navy. | Italienische Zerstörer vom Typ Dardo für die griechische Marine.
+Kountouriotis | oser | 1931-08-29 | 1932-11 | scrap 1946-09
+Hydra | oser | 1931-10-21 | 1932-11 | air 1941-04-22
+Psara | oser | 1932 | 1933-05 | air 1941-04-20
+Spetsai | oser | 1932 | 1933-05 | scrap 1947-09
+
+= destroyer | georgios | Vasilefs Georgios-class destroyer | Zerstörer der Vasilefs-Georgios-Klasse | 98.5 x 10.2 | 162 | gr
+rig Steam turbines, 34,000 hp, 36 knots | Dampfturbinen, 34.000 PS, 36 Knoten
+arms 4x12.8cm s;4x3.7cm aa;8x53.3cm tt
+? British hulls of the G class with German guns. The Vasilissa Olga was the most successful Greek ship of the war; her sister sailed for Germany as the ZG 3 Hermes. | Britische Rümpfe der G-Klasse mit deutschen Geschützen. Die Vasilissa Olga war das erfolgreichste griechische Schiff des Krieges; ihre Schwester fuhr als ZG 3 Hermes für Deutschland.
+Vasilefs Georgios | yarrow | 1938-03-03 | 1938-12 | scut 1941-04-20, kra 1942-03-21
+Vasilissa Olga | yarrow | 1938-06-02 | 1939-02 | air 1943-09-26
+
+= destroyer | adrias | Hunt-class escort destroyer | Geleitzerstörer der Hunt-Klasse | 85.3 x 9.6 | 168 | gr
+rig Steam turbines, 19,000 hp, 27 knots | Dampfturbinen, 19.000 PS, 27 Knoten
+arms 4x10.2cm 2t2;4x4cm aa;3x2cm aa;2x53.3cm tt
+? British escorts lent to the Greek navy in 1942. On 22 October 1943 a mine tore the bow off the Adrias near Kalymnos; her crew took her 730 miles to Alexandria without it. | Britische Geleitzerstörer, 1942 der griechischen Marine überlassen. Am 22. Oktober 1943 riss eine Mine der Adrias bei Kalymnos den Bug ab; ihre Besatzung brachte sie ohne ihn 730 Meilen weit nach Alexandria.
+Pindos | swan | 1941-11-05 | 1942-06 | uk 1959-11, scrap
+Kanaris | vatyne | 1941-12-18 | 1942-08 | uk 1959-11, scrap
+Adrias | swan | 1942-02-03 | 1942-08 | mmine 1943-10-22, scrap 1945-11
+Miaoulis | swan | 1942-04-13 | 1942-11 | uk 1960-09, scrap
+
+= submarine | katsonis | Katsonis-class submarine | U-Boot der Katsonis-Klasse | 62.5 x 5.3 | 39 | gr
+rig Diesel engines, 1,200 hp, 14 knots, and electric motors, 1,000 hp, 9.5 knots under water | Dieselmotoren, 1.200 PS, 14 Knoten, und Elektromotoren, 1.000 PS, 9,5 Knoten unter Wasser
+arms 1x10cm s;6x53.3cm tt
+? French-built boats. On Christmas Eve 1940 the Papanikolis sank an Italian transport in the Strait of Otranto; her conning tower stands before the Hellenic Maritime Museum in Piraeus. | In Frankreich gebaute Boote. Am Heiligabend 1940 versenkte die Papanikolis in der Straße von Otranto einen italienischen Transporter; ihr Turm steht vor dem Griechischen Schifffahrtsmuseum in Piräus.
+Katsonis | gir | 1926-03-20 | 1928-06 | ship 1943-09-14
+Papanikolis | loire | 1926-11-19 | 1927-12 | paid 1945
+
+= submarine | katsonis | Protefs-class submarine | U-Boot der Protefs-Klasse | 68.6 x 5.7 | 41 | gr
+rig Diesel engines, 1,420 hp, 14 knots, and electric motors, 1,200 hp, 9.5 knots under water | Dieselmotoren, 1.420 PS, 14 Knoten, und Elektromotoren, 1.200 PS, 9,5 Knoten unter Wasser
+arms 1x10cm s;1x4cm aa;8x53.3cm tt
+? The larger second group of French-built boats. | Die größere zweite Gruppe der in Frankreich gebauten Boote.
+Nirefs | loire | 1927-12 | 1930-03 | scrap 1952
+Triton | loire | 1928-04-04 | 1930-03 | ship 1942-11-16
+Protefs | loire | 1928-10-24 | 1929-08 | ram 1940-12-29
+Glafkos | blain | 1928 | 1930-12 | air 1942-04-04
+
+! netherlands dutch
+
+= armour | provincien | Coast defence ship | Küstenpanzerschiff | 103.5 x 17.1 | 448 | nl
+rig Triple-expansion steam engines, 8,000 hp, 16 knots | Dreifach-Expansionsmaschinen, 8.000 PS, 16 Knoten
+arms 2x28.3cm 2t1;4x15cm s;10x7.5cm s
+? She became known through the mutiny of February 1933, when her crew took her along the coast of Sumatra in protest against lower pay until a bomb from a flying boat hit her. As the Soerabaja she sank under Japanese bombs. | Bekannt wurde sie durch die Meuterei vom Februar 1933, als ihre Mannschaft aus Protest gegen Lohnkürzungen mit ihr an der Küste Sumatras entlangfuhr, bis die Bombe eines Flugboots sie traf. Als Soerabaja sank sie unter japanischen Bomben.
+De Zeven Provinciën | rijks | 1909-03-15 | 1910-10-06 | air 1942-02-18
+
+= cruiser | java25 | Java-class light cruiser | Leichter Kreuzer der Java-Klasse | 155.3 x 16.0 | 480 | nl
+rig Steam turbines, 65,000 hp, 30 knots | Dampfturbinen, 65.000 PS, 30 Knoten
+arms 10x15cm s;4x7.5cm aa;36 mines
+? Planned in the First World War for the East Indies. The Java was torpedoed in the Battle of the Java Sea and sank within a quarter of an hour. The Sumatra ended as part of the breakwater off the beaches of Normandy. | Im Ersten Weltkrieg für Niederländisch-Indien geplant. Die Java wurde in der Schlacht in der Javasee torpediert und sank binnen einer Viertelstunde. Die Sumatra endete als Teil des Wellenbrechers vor den Stränden der Normandie.
+Java | schelde | 1921-08-09 | 1925-05-01 | ship 1942-02-27
+Sumatra | ndsm | 1921-12-19 | 1926-05-26 | block 1944-06-09
+
+= cruiser | deruyter | Light cruiser | Leichter Kreuzer | 170.8 x 15.7 | 480 | nl
+rig Steam turbines, 66,000 hp, 32 knots | Dampfturbinen, 66.000 PS, 32 Knoten
+arms 7x15cm 3t2+1t1;10x4cm aa;2 planes
+? Flagship of Rear Admiral Karel Doorman. In the Battle of the Java Sea he led the last Allied squadron of the East Indies against the Japanese invasion fleet and went down with her. | Flaggschiff von Konteradmiral Karel Doorman. In der Schlacht in der Javasee führte er das letzte alliierte Geschwader Niederländisch-Indiens gegen die japanische Invasionsflotte und ging mit ihr unter.
+De Ruyter | wilt | 1935-05-11 | 1936-10-03 | ship 1942-02-28
+
+= cruiser | tromp38 | Light cruiser | Leichter Kreuzer | 132.0 x 12.4 | | nl
+rig Steam turbines, 56,000 hp, 33.5 knots | Dampfturbinen, 56.000 PS, 33,5 Knoten
+arms 6x15cm 3t2;4x4cm aa;6x53.3cm tt;1 planes
+? A small, fast cruiser that fought in the Badung Strait in February 1942 and served to the end of the war with the Allies. | Ein kleiner, schneller Kreuzer, der im Februar 1942 in der Badungstraße kämpfte und bis Kriegsende bei den Alliierten fuhr.
+Tromp | ndsm | 1937-05-24 | 1938-08-18 | stay 1955-12-01, scrap 1969
+
+= cruiser | heemskerck | Anti-aircraft cruiser | Flakkreuzer | 132.0 x 12.4 | | nl
+rig Steam turbines, 56,000 hp, 33.5 knots | Dampfturbinen, 56.000 PS, 33,5 Knoten
+arms 10x10.2cm 5t2;4x4cm aa;6x2cm aa
+? The sister of the Tromp escaped unfinished to Britain in May 1940 and was completed there against aircraft. | Die Schwester der Tromp entkam im Mai 1940 unfertig nach Großbritannien und wurde dort zur Flugabwehr fertig gebaut.
+Jacob van Heemskerck | ndsm | 1939-09-16 | 1941-02-11 | stay 1951, scrap 1970
+
+= destroyer | vanghent | Van Ghent-class destroyer | Zerstörer der Van-Ghent-Klasse | 98.2 x 9.5 | 120 | nl
+rig Steam turbines | Dampfturbinen
+arms 4x12cm s;2x7.5cm aa;6x53.3cm tt;32 mines;1 planes
+? Destroyers for the East Indies after a British design, with a small seaplane on board. All four were lost within a fortnight in February 1942. | Zerstörer für Niederländisch-Indien nach britischem Entwurf, mit einem kleinen Wasserflugzeug an Bord. Alle vier gingen im Februar 1942 binnen zwei Wochen verloren.
+Van Ghent | schelde | 1926-10-23 | 1928-05 | beach 1942-02-15
+Evertsen | burg | 1926-12-29 | 1928-05 | beach 1942-03-01
+Piet Hein | burg | 1927-04-02 | 1928-01 | ship 1942-02-19
+Kortenaer | burg | 1927-07-30 | 1928-09 | ship 1942-02-27
+
+= destroyer | vanghent | Van Galen-class destroyer | Zerstörer der Van-Galen-Klasse | 98.2 x 9.5 | 120 | nl
+rig Steam turbines, 31,000 hp, 36 knots | Dampfturbinen, 31.000 PS, 36 Knoten
+arms 4x12cm s;1x7.5cm aa;4x4cm aa;6x53.3cm tt;1 planes
+? The second four of the type. The Van Galen steamed up the New Waterway on 10 May 1940 to shell the airfield of Rotterdam and was sunk by bombers. | Die zweiten vier des Typs. Die Van Galen lief am 10. Mai 1940 den Nieuwe Waterweg hinauf, um den Flugplatz von Rotterdam zu beschießen, und wurde von Bombern versenkt.
+Van Galen | fijen | 1928-06-28 | 1929-10 | air 1940-05-10
+Witte de With | fijen | 1928-09-11 | 1930-02 | scut 1942-03-02
+Banckert | burg | 1929-11-14 | 1930-11 | scut 1942-03-02, jap 1944-04-20, nlback 1945, target 1949-09
+Van Nes | burg | 1930-03-30 | 1931-03 | air 1942-02-17
+
+= destroyer | sweers | Gerard Callenburgh-class destroyer | Zerstörer der Gerard-Callenburgh-Klasse | 107.0 x 10.6 | | nl
+rig Steam turbines, 37.5 knots | Dampfturbinen, 37,5 Knoten
+arms 6x10.2cm 3t2;4x4cm aa;8x53.3cm tt;24 mines
+? Towed unfinished to Britain in May 1940, the only one of four sisters to sail for the Netherlands. She fought at Cape Bon in 1941 and was sunk by U 431 off Algeria. | Im Mai 1940 unfertig nach Großbritannien geschleppt, als einzige von vier Schwestern für die Niederlande gefahren. Sie kämpfte 1941 bei Kap Bon und wurde vor Algerien von U 431 versenkt.
+Isaac Sweers | schelde | 1940-03-16 | 1941-03 | sub 1942-11-13
+
+= submarine | k14 | K XIV-class submarine | U-Boot der K-XIV-Klasse | 73.6 x 6.5 | 38 | nl
+rig Diesel engines, 3,200 hp, 17 knots, and electric motors, 960 hp, 9 knots under water | Dieselmotoren, 3.200 PS, 17 Knoten, und Elektromotoren, 960 PS, 9 Knoten unter Wasser
+arms 1x8.8cm s;2x4cm aa;8x53.3cm tt
+? The letter K stands for the colonies, for which these boats were built. The K XVI sank the Japanese destroyer Sagiri off Kuching on 24 December 1941 and was torpedoed herself a day later. | Der Buchstabe K steht für die Kolonien, für die diese Boote gebaut wurden. Die K XVI versenkte am 24. Dezember 1941 vor Kuching den japanischen Zerstörer Sagiri und wurde einen Tag später selbst torpediert.
+K XIV | rdm | 1931-07-11 | 1933-07 | struck 1946-04
+K XVII | fijen | 1932-07-26 | 1933-12 | mine 1941-12-21
+K XVIII | fijen | 1932-09-27 | 1934-03 | scut 1942-03-02
+K XV | rdm | 1932-12-10 | 1933-12 | struck 1946-04
+K XVI | rdm | 1933-04-08 | 1934-01 | sub 1941-12-25
+
+= submarine | o19 | O 19-class submarine | U-Boot der O-19-Klasse | 80.9 x 7.4 | 40 | nl
+rig Diesel engines, 5,300 hp, 19.5 knots, and electric motors, 1,000 hp, 9 knots under water | Dieselmotoren, 5.300 PS, 19,5 Knoten, und Elektromotoren, 1.000 PS, 9 Knoten unter Wasser
+arms 1x8.8cm s;2x4cm aa;8x53.3cm tt;40 mines
+? With the O 21 class the first submarines in service with the snorkel, a Dutch invention that Germany copied for its boats later in the war. | Mit der O-21-Klasse die ersten U-Boote im Dienst mit dem Schnorchel, einer niederländischen Erfindung, die Deutschland später im Krieg für seine Boote übernahm.
+O 19 | wilt | 1938-09-22 | 1939-07 | beach 1945-07-08
+O 20 | wilt | 1939-01-31 | 1939-08 | ship 1941-12-19
+
+= submarine | o21 | O 21-class submarine | U-Boot der O-21-Klasse | 77.7 x 6.8 | 39 | nl
+rig Diesel engines, 5,000 hp, 19.5 knots, and electric motors, 1,000 hp, 9 knots under water | Dieselmotoren, 5.000 PS, 19,5 Knoten, und Elektromotoren, 1.000 PS, 9 Knoten unter Wasser
+arms 1x8.8cm s;1x4cm aa;8x53.3cm tt
+? Four of the seven escaped to Britain in May 1940; the other three served in the Kriegsmarine as UD 3 to UD 5. In November 1941 the O 21 sank the German submarine U 95 near Gibraltar. | Vier der sieben entkamen im Mai 1940 nach Großbritannien; die übrigen drei fuhren als UD 3 bis UD 5 für die Kriegsmarine. Im November 1941 versenkte die O 21 bei Gibraltar das deutsche U-Boot U 95.
+O 21 | schelde | 1939-10-21 | 1940-05 | struck 1957-11
+O 23 | rdm | 1939-12-05 | 1940-06 | struck 1948-12
+O 22 | schelde | 1940-01-20 | 1940-05 | mine 1940-11
+O 24 | rdm | 1940-03-18 | 1940-07 | struck 1954-02
+
+! sweden sweden
+
+= armour | sverige | Sverige-class coast defence ship | Küstenpanzerschiff der Sverige-Klasse | 120.0 x 18.6 | 427 | sw
+rig Steam turbines, 25,400 hp, 22.5 knots | Dampfturbinen, 25.400 PS, 22,5 Knoten
+arms 4x28.3cm 2t2;8x15.2cm 1t2+6t1;6x7.5cm aa;2x53.3cm tt
+? Paid for by a public collection after the government had put off the building. The three ships were the backbone of Swedish neutrality in two world wars. The model shows them in the 1930s. | Mit einer Volkssammlung bezahlt, nachdem die Regierung den Bau verschoben hatte. Die drei Schiffe waren in zwei Weltkriegen das Rückgrat der schwedischen Neutralität. Das Modell zeigt sie in den 1930er-Jahren.
+Sverige | gota | 1915-05-03 | 1917-05-10 | struck 1953-01
+Drottning Victoria | gota | 1917-09-15 | 1921-03 | struck 1957-04
+Gustaf V | kock | 1918-01-31 | 1922-01 | hulk 1957-04, scrap 1970
+
+= armour | oscar2 | Coast defence ship | Küstenpanzerschiff | 95.6 x 15.4 | 331 | sw
+rig Triple-expansion steam engines, 9,400 hp, 18 knots | Dreifach-Expansionsmaschinen, 9.400 PS, 18 Knoten
+arms 2x21cm 2t1;8x15.2cm 4t2;10x5.7cm s;2x45cm tt
+? The last coast defence ship before the Sverige class. | Das letzte Küstenpanzerschiff vor der Sverige-Klasse.
+Oscar II | lind | 1905-06-06 | 1907-04 | struck 1950
+
+= armour | aran | Äran-class coast defence ship | Küstenpanzerschiff der Äran-Klasse | 89.7 x 15.0 | 275 | sw
+rig Triple-expansion steam engines, 6,500 hp, 17 knots | Dreifach-Expansionsmaschinen, 6.500 PS, 17 Knoten
+arms 2x21cm 2t1;6x15.2cm 6t1;10x5.7cm s;2x45cm tt
+? Small ships that could shelter among the skerries. | Kleine Schiffe, die zwischen den Schären Schutz finden konnten.
+Wasa | finn | 1901-05-29 | 1902-12-06 | struck 1940-03
+Äran | lind | 1901-08-14 | 1902-09-07 | struck 1947-06
+Tapperheten | kock | 1901-11-07 | 1903-04 | struck 1947-06
+Manligheten | kock | 1903-12-01 | 1904-12-03 | struck 1950-02
+
+= cruiser | fylgia | Armoured cruiser | Panzerkreuzer | 117.3 x 14.8 | 320 | sw
+rig Triple-expansion steam engines, 12,000 hp, 21.5 knots | Dreifach-Expansionsmaschinen, 12.000 PS, 21,5 Knoten
+arms 8x15.2cm 4t2;14x5.7cm s;2x45cm tt
+? The smallest armoured cruiser of her time, and for decades the ship on which Swedish cadets saw the world. | Der kleinste Panzerkreuzer seiner Zeit und jahrzehntelang das Schiff, auf dem schwedische Kadetten die Welt sahen.
+Fylgia | finn | 1905-12-21 | 1907-06-21 | struck 1953-01
+
+= cruiser | gotland | Aircraft cruiser | Flugzeugkreuzer | 134.8 x 15.4 | 480 | sw
+rig Steam turbines, 33,000 hp, 27.5 knots | Dampfturbinen, 33.000 PS, 27,5 Knoten
+arms 6x15.2cm 2t2+2t1;4x7.5cm aa;6x53.3cm tt;100 mines;8 planes
+? Half cruiser, half seaplane carrier. On 20 May 1941 she sighted the Bismarck and the Prinz Eugen in the Kattegat; her report reached London and began the hunt. | Halb Kreuzer, halb Flugzeugträger. Am 20. Mai 1941 sichtete sie im Kattegat die Bismarck und die Prinz Eugen; ihre Meldung erreichte London und leitete die Jagd ein.
+Gotland | gota | 1933-09-14 | 1934-12-14 | struck 1960-07
+
+= destroyer | goteborg | Göteborg-class destroyer | Zerstörer der Göteborg-Klasse | 94.6 x 9.0 | 155 | sw
+rig Steam turbines, 32,000 hp, 39 knots | Dampfturbinen, 32.000 PS, 39 Knoten
+arms 3x12cm s;6x2.5cm aa;6x53.3cm tt;20 mines
+? Sweden's best destroyers of the war years. On 17 September 1941 an explosion at the naval base of Hårsfjärden sank the Göteborg with two other destroyers. | Schwedens beste Zerstörer der Kriegsjahre. Am 17. September 1941 versenkte eine Explosion im Stützpunkt Hårsfjärden die Göteborg und zwei weitere Zerstörer.
+Göteborg | gota | 1935-10-14 | 1936-10 | exp 1941-09-17, raised 1943-09, struck 1958-08
+Stockholm | karl | 1936-03-24 | 1937-11 | struck 1964-01
+Malmö | erik | 1938-08-22 | 1939-08 | struck 1967-01
+Karlskrona | karl | 1939-06-19 | 1940-09 | struck 1974-07
+Norrköping | erik | 1940-08-05 | 1941-04 | struck 1965-02
+Gävle | gota | 1940-08-25 | 1941-06 | struck 1968-12
+
+! denmark danish
+
+= armour | trolle | Herluf Trolle-class coast defence ship | Küstenpanzerschiff der Herluf-Trolle-Klasse | 86.5 x 15.1 | 258 | dk
+rig Triple-expansion steam engines, 4,200 hp, 15.5 knots | Dreifach-Expansionsmaschinen, 4.200 PS, 15,5 Knoten
+arms 2x24cm 2t1;4x15cm c;10x5.7cm s;3x45cm tt
+? They guarded Copenhagen and the Danish straits during the First World War. | Sie sicherten im Ersten Weltkrieg Kopenhagen und die dänischen Meerengen.
+Herluf Trolle | kbh | 1899-09-01 | 1901-06-07 | struck 1932-04
+Olfert Fischer | kbh | 1903-05-09 | 1905-05-31 | target 1936-10
+
+= armour | skram | Coast defence ship | Küstenpanzerschiff | 87.4 x 15.7 | 258 | dk
+rig Triple-expansion steam engines, 5,400 hp, 16 knots | Dreifach-Expansionsmaschinen, 5.400 PS, 16 Knoten
+arms 2x24cm 2t1;4x15cm c;10x7.5cm s;4x45cm tt
+? Her crew sank her at Copenhagen on 29 August 1943, when the Danish navy scuttled its ships before the Germans could seize them. Raised, she became the German gunnery ship Adler. | Ihre Besatzung versenkte sie am 29. August 1943 in Kopenhagen, als die dänische Marine ihre Schiffe dem deutschen Zugriff entzog. Gehoben wurde sie zum deutschen Artillerieschulschiff Adler.
+Peder Skram | kbh | 1908-05-02 | 1908-09-24 | scut 1943-08-29, kra, air 1945-04, scrap 1949
+
+! finland own
+
+= armour | vaina | Väinämöinen-class coast defence ship | Küstenpanzerschiff der Väinämöinen-Klasse | 93.0 x 16.9 | 330 | fi
+rig Diesel-electric drive, 6,000 hp, 15 knots | Dieselelektrischer Antrieb, 6.000 PS, 15 Knoten
+arms 4x25.4cm 2t2;8x10.5cm 4t2;4x4cm aa;2x2cm aa
+? Named after heroes of the Kalevala, with very heavy guns on a small, broad hull for the skerries. The Ilmarinen ran into mines in September 1941 and took 271 men with her, the worst loss in the history of the Finnish navy. | Nach Helden des Kalevala benannt, mit sehr schweren Geschützen auf einem kleinen, breiten Rumpf für die Schären. Die Ilmarinen lief im September 1941 auf Minen und riss 271 Mann mit sich, der schwerste Verlust der finnischen Marine.
+Väinämöinen | cric | 1930-12-28 | 1932-12 | ussr 1947-03
+Ilmarinen | cric | 1931-07-09 | 1933-09 | mine 1941-09-13
+
+! romania own
+
+= destroyer | ferdinand | Regele Ferdinand-class destroyer | Zerstörer der Regele-Ferdinand-Klasse | 102.0 x 9.6 | 212 | ro
+rig Steam turbines, 52,000 hp, 37 knots | Dampfturbinen, 52.000 PS, 37 Knoten
+arms 5x12cm s;1x7.6cm aa;6x53.3cm tt;50 mines
+? They escorted the convoys to Sevastopol and helped to bring the troops back from the Crimea in 1944. | Sie begleiteten die Geleitzüge nach Sewastopol und halfen 1944, die Truppen von der Krim zurückzuholen.
+Regele Ferdinand | patt | 1928-12-02 | 1930-09 | ussr 1944-09-05, rofree 1951-07-03, struck 1961-04
+Regina Maria | patt | 1929-03-02 | 1930-09 | ussr 1944-09-05, rofree 1951-07, struck 1961-04
+
+= submarine | delfinul | Submarine | U-Boot | 68.0 x 5.9 | | ro
+rig Diesel engines, 800 hp, 14 knots, and electric motors, 800 hp, 9 knots under water | Dieselmotoren, 800 PS, 14 Knoten, und Elektromotoren, 800 PS, 9 Knoten unter Wasser
+arms 1x10.2cm s;6x53.3cm tt
+? The first Romanian submarine. | Das erste rumänische U-Boot.
+Delfinul | quar | 1930-06-22 | 1936-05 | ussr 1944-09-12, rofree 1945, struck 1958-01
+
+! yugoslavia own
+
+= destroyer | dubrovnik32 | Flotilla leader | Flottillenführer | 113.2 x 10.7 | | yu
+rig Steam turbines, 42,000 hp, 37 knots | Dampfturbinen, 42.000 PS, 37 Knoten
+arms 4x14cm s;2x8.4cm 1t2;6x4cm aa;6x53.3cm tt;40 mines
+? The pride of the Yugoslav navy sailed under three flags: as the Dubrovnik, as the Italian Premuda, which sank two motor torpedo boats, and as the German TA 32. | Der Stolz der jugoslawischen Marine fuhr unter drei Flaggen: als Dubrovnik, als italienische Premuda, die zwei Schnellboote versenkte, und als deutsches TA 32.
+Dubrovnik | yarrow | 1931-10-12 | 1932-05 | itx 1941-04-17, kra 1943-09-09, scut 1945-04-24
+
+= submarine | hrabri | Hrabri-class submarine | U-Boot der Hrabri-Klasse | 72.1 x 7.3 | 47 | yu
+rig Diesel engines, 2,400 hp, 15.7 knots, and electric motors, 1,600 hp, 10 knots under water | Dieselmotoren, 2.400 PS, 15,7 Knoten, und Elektromotoren, 1.600 PS, 10 Knoten unter Wasser
+arms 2x10.2cm s;6x53.3cm tt
+? Begun as boats of the British L class. In April 1941 the Nebojša broke out of Kotor and reached Alexandria. | Als Boote der britischen L-Klasse begonnen. Im April 1941 brach die Nebojša aus Kotor aus und erreichte Alexandria.
+Hrabri | barrow | 1927-06-15 | 1928-02 | itx 1941-04-17, scrap 1941
+Nebojša | barrow | 1927-07-15 | 1928-02 | struck 1958
+
+! thailand own
+
+= armour | thonburi | Thonburi-class coast defence ship | Küstenpanzerschiff der Thonburi-Klasse | 76.5 x 14.4 | 155 | th
+rig Diesel engines, 5,200 hp, 15.5 knots | Dieselmotoren, 5.200 PS, 15,5 Knoten
+arms 4x20.3cm 2t2;4x7.6cm s;4x4cm aa
+? Small ships with the guns of a heavy cruiser. In the Battle of Ko Chang on 17 January 1941 the Thonburi fought the French cruiser Lamotte-Picquet alone and ran aground in flames; her bridge and a turret stand at the Thai naval academy. | Kleine Schiffe mit den Geschützen eines Schweren Kreuzers. In der Schlacht bei Ko Chang am 17. Januar 1941 kämpfte die Thonburi allein gegen den französischen Kreuzer Lamotte-Picquet und lief brennend auf Grund; ihre Brücke und ein Turm stehen an der thailändischen Marineakademie.
+Sri Ayudhya | kawa | 1937-07-31 | 1938-06-16 | coup 1951-06-30
+Thonburi | kawa | 1938-01-31 | 1938-08-05 | redsh 1941-01-17, raised, stay, scrap 1967
+
+! china own
+
+= cruiser | haichi | Hai Chi-class protected cruiser | Geschützter Kreuzer der Hai-Chi-Klasse | 129.2 x 14.2 | 350 | ch
+rig Triple-expansion steam engines, 17,000 hp, 24 knots | Dreifach-Expansionsmaschinen, 17.000 PS, 24 Knoten
+arms 2x20.3cm s;10x12cm s;16x4.7cm s;5x45cm tt
+? The largest ship of the Chinese navy for a generation. In 1911 she was the first Chinese warship to visit New York. She was sunk in the Yangtze in 1937 to block the river. The model flies the flag of the republic. | Eine Generation lang das größte Schiff der chinesischen Marine. 1911 besuchte sie als erstes chinesisches Kriegsschiff New York. 1937 wurde sie im Jangtse versenkt, um den Fluss zu sperren. Das Modell führt die Flagge der Republik.
+Hai Tien | arm | 1897-11-25 | 1899 | beach 1904-04-25
+Hai Chi | arm | 1898-01-24 | 1899-05-10 | block 1937-08-11
+
+= cruiser | ninghai | Ning Hai-class light cruiser | Leichter Kreuzer der Ning-Hai-Klasse | 109.7 x 11.9 | 361 | ch
+rig Triple-expansion steam engines, 10,500 hp, 23 knots | Dreifach-Expansionsmaschinen, 10.500 PS, 23 Knoten
+arms 6x14cm 3t2;6x7.6cm aa;4x53.3cm tt;2 planes
+? The most modern ships of the Chinese fleet. Aircraft from the Japanese carrier Kaga sank both in the Yangtze in September 1937; raised, they sailed for Japan as the Ioshima and the Yasoshima until 1944. | Die modernsten Schiffe der chinesischen Flotte. Flugzeuge des japanischen Trägers Kaga versenkten beide im September 1937 im Jangtse; gehoben fuhren sie als Ioshima und Yasoshima bis 1944 für Japan.
+Ning Hai | hari | 1931-10-10 | 1932-07-31 | air 1937-09-23, jap 1944
+Ping Hai | kiang | 1935-09-29 | 1937-01 | air 1937-09-25, jap 1944
+
+! brazil own
+
+= armour | minas | Minas Geraes-class battleship | Schlachtschiff der Minas-Geraes-Klasse | 165.5 x 25.3 | 900 | br
+rig Triple-expansion steam engines, 23,500 hp, 21 knots | Dreifach-Expansionsmaschinen, 23.500 PS, 21 Knoten
+arms 12x30.5cm 6t2;22x12cm c;18x4.7cm s
+? The third navy in the world to have dreadnoughts was Brazil's, before Germany, France or Russia had finished one, and an arms race began in South America. In November 1910 the crews rose against flogging, with the guns turned on Rio de Janeiro. | Als dritte Marine der Welt hatte Brasilien Dreadnoughts in Auftrag, und in Südamerika begann ein Wettrüsten. Im November 1910 erhoben sich die Mannschaften gegen die Prügelstrafe und richteten die Geschütze auf Rio de Janeiro.
+Minas Geraes | arm | 1908-09-10 | 1910-01-05 | struck 1953-09, scrap 1954
+São Paulo | barrow | 1909-04-19 | 1910-07-12 | struck 1947-08, towed 1951-11
+
+= cruiser | bahia10 | Bahia-class light cruiser | Kleiner Kreuzer der Bahia-Klasse | 122.4 x 11.9 | 350 | br
+rig Steam turbines, 18,000 hp, 26.5 knots | Dampfturbinen, 18.000 PS, 26,5 Knoten
+arms 10x12cm s;6x4.7cm s;2x45cm tt
+? Two months after the end of the war in Europe a shot at a practice target hit the depth charges on the stern of the Bahia; she blew up in the Atlantic with most of her crew. | Zwei Monate nach dem Kriegsende in Europa traf ein Schuss beim Übungsschießen die Wasserbomben am Heck der Bahia; sie flog im Atlantik mit dem größten Teil der Mannschaft in die Luft.
+Bahia | arm | 1909-01-20 | 1910-03-02 | exp 1945-07-04
+Rio Grande do Sul | arm | 1909-04-20 | 1910-05-14 | struck 1948-06-08, scrap
+
+! argentina argentina
+
+= armour | rivadavia | Rivadavia-class battleship | Schlachtschiff der Rivadavia-Klasse | 181.3 x 30.0 | 1,130 / 1130 | ar
+rig Steam turbines, 39,500 hp, 22.5 knots | Dampfturbinen, 39.500 PS, 22,5 Knoten
+arms 12x30.5cm 6t2;12x15.2cm c;16x10.2cm s;2x53.3cm tt
+? Argentina's answer to Brazil, the only dreadnoughts that American yards built for another navy. | Argentiniens Antwort auf Brasilien, die einzigen Dreadnoughts, die amerikanische Werften für eine fremde Marine bauten.
+Rivadavia | fore | 1911-08-26 | 1914-12 | paid 1952, scrap 1957
+Moreno | nysb | 1911-09-23 | 1915-03 | stay 1949, scrap 1957
+
+= cruiser | mayo31 | Veinticinco de Mayo-class heavy cruiser | Schwerer Kreuzer der Veinticinco-de-Mayo-Klasse | 170.8 x 17.8 | 780 | ar
+rig Steam turbines, 85,000 hp, 32 knots | Dampfturbinen, 85.000 PS, 32 Knoten
+arms 6x19cm 3t2;12x10.2cm aa;6x4cm aa;6x53.3cm tt;2 planes
+? Built in Italy after the pattern of the Trento class. | In Italien nach dem Vorbild der Trento-Klasse gebaut.
+Veinticinco de Mayo | oto | 1929-08-11 | 1931-07-11 | struck 1960-03, scrap 1962
+Almirante Brown | oser | 1929-09-28 | 1931-07-18 | struck 1961-06, scrap 1962
+
+= cruiser | argentina39 | Light cruiser | Leichter Kreuzer | 164.9 x 17.2 | 800 | ar
+rig Steam turbines, 54,000 hp, 30 knots | Dampfturbinen, 54.000 PS, 30 Knoten
+arms 9x15.2cm 3t3;4x10.2cm aa;12x2.5cm aa;6x53.3cm tt;2 planes
+? Cruiser and training ship in one, with room for 60 cadets. | Kreuzer und Schulschiff in einem, mit Platz für 60 Kadetten.
+La Argentina | barrow | 1937-03-16 | 1939-01-31 | struck 1974-01-10, scrap 1975
+
+! spain own
+
+= armour | espana13 | España-class battleship | Schlachtschiff der España-Klasse | 139.9 x 24.0 | 854 | sp
+rig Steam turbines, 15,500 hp, 19.5 knots | Dampfturbinen, 15.500 PS, 19,5 Knoten
+arms 8x30.5cm 4t2;20x10.2cm c;4x4.7cm s
+? The smallest dreadnoughts ever built. None survived: one was wrecked on the coast of Morocco, one struck a Nationalist mine and one blew up in harbour, the last two on opposite sides of the Civil War. The Alfonso XIII bore the name España from 1931. | Die kleinsten Dreadnoughts, die je gebaut wurden. Keine blieb erhalten: Eine strandete vor Marokko, eine lief auf eine nationalspanische Mine und eine flog im Hafen in die Luft, die beiden letzten auf verschiedenen Seiten des Bürgerkriegs. Die Alfonso XIII hieß ab 1931 España.
+España | fer | 1912-02-05 | 1913-10-23 | beach 1923-08-26
+Alfonso XIII | fer | 1913-05-07 | 1915-08-16 | mine 1937-04-30
+Jaime I | fer | 1914-09-21 | 1921-12-20 | blew 1937-06-17
+
+= cruiser | libertad | Príncipe Alfonso-class light cruiser | Leichter Kreuzer der Príncipe-Alfonso-Klasse | 176.6 x 16.5 | 564 | sp
+rig Steam turbines, 80,000 hp, 33 knots | Dampfturbinen, 80.000 PS, 33 Knoten
+arms 8x15.2cm 3t2+2t1;4x10.2cm aa;12x53.3cm tt
+? The Libertad and the Miguel de Cervantes fought for the Republic, the Almirante Cervera for Franco. The Libertad was launched as the Príncipe Alfonso, carried King Alfonso XIII into exile in 1931 and ended as the Galicia. | Die Libertad und die Miguel de Cervantes kämpften für die Republik, die Almirante Cervera für Franco. Die Libertad lief als Príncipe Alfonso vom Stapel, brachte 1931 König Alfons XIII. ins Exil und endete als Galicia.
+Libertad | fer | 1925-01-23 | 1925-08-30 | struck 1970-02
+Almirante Cervera | fer | 1925-10-16 | 1927-05 | struck 1965-02
+Miguel de Cervantes | fer | 1928-05-19 | 1930-02-10 | struck 1964-08
+
+= cruiser | canarias | Canarias-class heavy cruiser | Schwerer Kreuzer der Canarias-Klasse | 193.6 x 19.5 | 1,200 / 1200 | sp
+rig Steam turbines, 90,000 hp, 33 knots | Dampfturbinen, 90.000 PS, 33 Knoten
+arms 8x20.3cm 4t2;4x12cm aa;4x4cm aa;4x2cm aa
+? The strongest ships of the Civil War, built after the British County class and finished in haste for Franco. The Baleares was torpedoed off Cape Palos in March 1938; the Canarias served until 1975, the last of the old heavy cruisers. | Die stärksten Schiffe des Bürgerkriegs, nach der britischen County-Klasse gebaut und in Eile für Franco fertiggestellt. Die Baleares wurde im März 1938 vor Kap Palos torpediert; die Canarias fuhr bis 1975 als letzter der alten Schweren Kreuzer.
+Canarias | fer | 1931-05-28 | 1936-10-01 | struck 1975-12, scrap 1978
+Baleares | fer | 1932-04-20 | 1936-12-28 | ship 1938-03-06
+
+= destroyer | churruca | Churruca-class destroyer | Zerstörer der Churruca-Klasse | 101.5 x 9.7 | 190 | sp
+rig Steam turbines, 42,000 hp, 36 knots | Dampfturbinen, 42.000 PS, 36 Knoten
+arms 5x12cm s;1x7.6cm aa;6x53.3cm tt
+? The destroyers of the Republic. Three of them sank the heavy cruiser Baleares in the night battle off Cape Palos in March 1938. | Die Zerstörer der Republik. Drei von ihnen versenkten im März 1938 im Nachtgefecht vor Kap Palos den Schweren Kreuzer Baleares.
+Sánchez Barcáiztegui | carta | 1926-07-23 | 1928-09 | struck 1964-07
+Almirante Ferrándiz | carta | 1928-05-21 | 1929-08 | shipc 1936-09-29
+José Luis Díez | carta | 1928-08-25 | 1929-09 | struck 1965-10
+Lepanto | carta | 1928-11-09 | 1930-08 | struck 1957-05
+Churruca | carta | 1929-07-20 | 1931-05 | struck 1963-10
+Alcalá Galiano | carta | 1929-12-20 | 1931-09 | struck 1957-06
+Almirante Valdés | carta | 1930-09-08 | 1933-03 | struck 1957-12
+Almirante Antequera | carta | 1930-12-29 | 1935-05 | struck 1965-12
+Almirante Miranda | carta | 1931-10-20 | 1936-07 | struck 1970-03
+Gravina | carta | 1931-12-24 | 1936-08 | struck 1963-10
+Escaño | carta | 1932-06-28 | 1936-09 | struck 1963-10
+Císcar | carta | 1932-11-25 | 1936-10 | air 1937-10-19, raised 1939, beach 1957-10-17
+Jorge Juan | carta | 1933-03-28 | 1937-08 | struck 1959-04
+Ulloa | carta | 1933-07-24 | 1937-11 | struck 1963-12
+
+= submarine | c3 | C 1-class submarine | U-Boot der C-1-Klasse | 75.3 x 6.3 | 40 | sp
+rig Diesel engines, 2,000 hp, 16.5 knots, and electric motors, 750 hp, 8.5 knots under water | Dieselmotoren, 2.000 PS, 16,5 Knoten, und Elektromotoren, 750 PS, 8,5 Knoten unter Wasser
+arms 1x7.6cm s;6x53.3cm tt
+? On 12 December 1936 the German submarine U 34 secretly torpedoed the C 3 off Málaga, long before the world was at war. | Am 12. Dezember 1936 torpedierte das deutsche U-Boot U 34 heimlich die C 3 vor Málaga, lange bevor Weltkrieg herrschte.
+C 1 Isaac Peral | carta | 1927-03-30 | 1928-07 | air 1938-10-09, struck 1950-01
+C 2 | carta | 1928-03-04 | 1928-07 | struck 1951-06
+C 3 | carta | 1929-02-20 | 1929-05 | sub 1936-12-12
+C 4 | carta | 1929-07-06 | 1929-09 | coll 1946-06-27
+C 5 | carta | 1929-10-28 | 1930-04 | red 1936-12
+C 6 | carta | 1929-12-26 | 1930-09 | scut 1937-10-20
+
+! poland own
+
+= auxiliary | gryf38 | Minelayer | Minenleger | 103.2 x 13.1 | 162 | pl
+rig Diesel engines, 6,000 hp, 20 knots | Dieselmotoren, 6.000 PS, 20 Knoten
+arms 6x12cm 2t2+2t1;4x4cm aa;600 mines
+? The largest Polish warship in September 1939. With the destroyer Wicher she drove off two German destroyers from the harbour of Hel on 3 September; bombers sank both a few hours later. | Das größte polnische Kriegsschiff im September 1939. Mit dem Zerstörer Wicher wies sie am 3. September vor dem Hafen von Hel zwei deutsche Zerstörer ab; wenige Stunden später versenkten Bomber beide.
+Gryf | havre | 1936-11-29 | 1938-02 | hel 1939-09-03
