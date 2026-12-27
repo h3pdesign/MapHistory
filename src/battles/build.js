@@ -33,7 +33,7 @@ export function battle({id,title,grid:{gain,...grid},plan,phases,armies,units,pl
     return [from,to,x,y,sector]
   })
   for(const name of rest.commands)de[name]=german(name)
-  const samples=['Infantry','Airborne','Armour','Cavalry','Artillery','Ships'].map(type=>[type,units.find(u=>u.type===type)?.code]).filter(([,code])=>code)
+  const samples=['Infantry','Archers','Airborne','Armour','Cavalry','Artillery','Ships'].map(type=>[type,units.find(u=>u.type===type)?.code]).filter(([,code])=>code)
   const square=units.find(u=>u.square)
   if(square)samples.push(['Square',square.code])
   return {
