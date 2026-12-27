@@ -124,7 +124,7 @@ export function createShips(leave){
   musicButton(header)
   languageButton(header)
   q('[data-back]').append(icon(ArrowLeft))
-  let ships=[],byId=new Map,details,history,found=[],period='',part='',guns='',current=null,special=null,stage=null,turn=0,top=0,clear=null
+  let ships=[],byId=new Map,details,history,found=[],period='',part='',guns='',fought=null,current=null,special=null,stage=null,turn=0,top=0,clear=null
 
   const nameOf=s=>t(...s.n),picture=s=>s.picture||(s.land?landPicture(s.id):`./ships/models/${s.p}.webp`)
   const typeOf=s=>t(...details.ships[s.id].type||kinds[s.k].slice(2))
@@ -190,9 +190,12 @@ export function createShips(leave){
     nations.scrollLeft=left
     if(held)nations.querySelector('[aria-pressed=true]').focus({preventScroll:true})
   }
+  // The models of one battle, as long as its name stands in the search.
+  const inFight=s=>!fought||(details.ships[s.id].battles?.map(b=>b[0])||s.land?.battles||[]).includes(fought.id)
   function filter(){
+    if(fought&&!fought.name.includes(search.value))fought=null
     const terms=normalize(search.value.trim()).split(/\s+/),time=periods.find(p=>p[0]===period)
-    const fitting=ships.filter(s=>inPart(s,part)&&(!kind.value||s.k===kind.value)&&(!theme.value||s.a?.includes(theme.value))&&(!build.value||(s.b||0)===+build.value)&&(story.getAttribute('aria-pressed')!=='true'||s.s)&&(!guns||s.badge&&s.badge.scale+s.badge.level===guns)&&(!time||within(s,time))&&terms.every(w=>s.words.includes(w)))
+    const fitting=ships.filter(s=>inPart(s,part)&&inFight(s)&&(!kind.value||s.k===kind.value)&&(!theme.value||s.a?.includes(theme.value))&&(!build.value||(s.b||0)===+build.value)&&(story.getAttribute('aria-pressed')!=='true'||s.s)&&(!guns||s.badge&&s.badge.scale+s.badge.level===guns)&&(!time||within(s,time))&&terms.every(w=>s.words.includes(w)))
     found=country.value?fitting.filter(s=>s.c===country.value):fitting
     nationChips(fitting)
     // The button tells how many of the filters behind it are in use.
@@ -509,11 +512,12 @@ export function createShips(leave){
   q('[data-back]').onclick=()=>back()||leave()
   el.addEventListener('close',quiet)
   el.place=()=>{
-    const ship=current,page=special,above=top,count=rows.shown,chosen=[search,kind,country,theme,build,order].map(field=>field.value),was=period,which=part,band=guns,told=story.getAttribute('aria-pressed')
+    const ship=current,page=special,above=top,count=rows.shown,fight=fought,chosen=[search,kind,country,theme,build,order].map(field=>field.value),was=period,which=part,band=guns,told=story.getAttribute('aria-pressed')
     return ()=>{
       part=which
       render()
       ;[search,kind,country,theme,build,order].forEach((field,i)=>{field.value=chosen[i]})
+      fought=fight
       period=was
       guns=band
       story.setAttribute('aria-pressed',told)
@@ -534,7 +538,8 @@ export function createShips(leave){
     if(link.includes('?')){
       part=Object.hasOwn(parts,query.get('part')||'')?query.get('part'):''
       render()
-      search.value=query.get('q')||battles.find(b=>b.id===query.get('battle'))?.name[language==='de'?1:0]||'';kind.value=query.get('type')||'';country.value=query.get('country')||'';theme.value=query.get('theme')||'';build.value=query.get('build')||'';order.value=Object.hasOwn(orders,query.get('order')||'')?query.get('order'):'kind';period=query.get('period')||'';guns='';story.setAttribute('aria-pressed',String(query.has('stories')))
+      fought=battles.find(b=>b.id===query.get('battle'))||null
+      search.value=query.get('q')||fought?.name[language==='de'?1:0]||'';kind.value=query.get('type')||'';country.value=query.get('country')||'';theme.value=query.get('theme')||'';build.value=query.get('build')||'';order.value=Object.hasOwn(orders,query.get('order')||'')?query.get('order'):'kind';period=query.get('period')||'';guns='';story.setAttribute('aria-pressed',String(query.has('stories')))
       filter()
     }
   }

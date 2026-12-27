@@ -6,13 +6,14 @@ import {musicButton} from './musicSwitch.js'
 import {gunSound} from './gunSound.js'
 import {battleSound,calibreOf,distanceIn} from './battleSound.js'
 import {fielded,movingAt} from './motors.js'
-import {createElement,Volume2,VolumeX,LayoutGrid,ChevronLeft,ChevronDown,ChevronRight,Play,Pause,RotateCcw,Swords,Hand,X,Plus,Minus,Scan} from 'lucide'
+import {createElement,Volume2,VolumeX,LayoutGrid,ChevronLeft,ChevronDown,ChevronRight,Play,Pause,RotateCcw,Swords,Hand,X,Plus,Minus,Scan,Globe,Rotate3d} from 'lucide'
 import {mapDetail} from './mapDetail.js'
 import {tonePicker,onTone} from './battles/tones.js'
 import {demCredit} from './export.js'
 import {fleetOf} from './fleet.js'
 import {sceneFleet} from './seaScenes.js'
-import {yearText} from './battles/index.js'
+import {battleOf,unarmed,yearText} from './battles/index.js'
+import {openLink} from './links.js'
 import {gunsOf} from './battles/guns.js'
 import {along} from './battles/path.js'
 import './waterloo.css'
@@ -171,6 +172,7 @@ export function createBattle(data,battles,choose){
       <div class="battleKicker">Battle phases · approximate times</div>
       <div class="phaseList">${phases.map(([time,name],i)=>`<button data-phase="${i}"><time>${time}</time>${name}</button>`).join('')}</div>
       ${data.totals?totalsTable(data):''}
+      <div class="battleWays"><button type="button" data-map>${icon(Globe)}On the world map</button>${unarmed.has(data.id)?'':`<a href="#ships?battle=${data.id}">${icon(Rotate3d)}${sea?'Ships of this battle':'Weapons and soldiers of this battle'}</a>`}</div>
       <details><summary>Sources and interpretation</summary>
       ${data.sources||planSources(data)}</details>
     </div>
@@ -182,6 +184,12 @@ export function createBattle(data,battles,choose){
     </div>`
   document.body.append(el)
   const get=s=>el.querySelector(s)
+  // The events are loaded with the tap. Of several at the place of the battle the weightiest one is that of the battle.
+  get('[data-map]').onclick=async()=>{
+    const {records}=await import('./records.js'),rows=await records().catch(()=>[])
+    const [row]=rows.filter(row=>battleOf(row)?.id===data.id).sort((a,b)=>b[4]-a[4])
+    if(row)openLink('#history?event='+encodeURIComponent(row[0]+' '+row[9]))
+  }
   const field=get('.field'),scene=document.createElement('div')
   scene.innerHTML=`<img alt="${data.plan.alt}" src="${data.plan.image}" draggable="false">${sea?`<svg viewBox="0 0 1200 ${height}" preserveAspectRatio="none" class="paper"><path fill-rule="evenodd" d="M9 9H1191V${height-9}H9Z${sea.keep.map(([x,y,w,h])=>`M${x} ${y}h${w}v${h}h${-w}Z`).join('')}"/></svg>`:''}
     <svg viewBox="0 0 1200 ${height}" preserveAspectRatio="none" class="formations">
