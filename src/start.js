@@ -59,7 +59,7 @@ const discoveries=()=>[
   machines.map(({id,year,picture,kind})=>({kind:['Machine at work','Maschine in Bewegung'],name:kind,years:()=>year,to:links.history+'?specials='+id,image:picture})),
   startShipDetails.map(([id,name,year])=>({kind:['Ship in detail','Schiff im Detail'],name:[name,name],years:()=>year,to:links.ships+'?special='+id,image:`./ships/${id}/cover.webp`})),
   startFlights.map(([id,year,...name])=>({kind:['Zeppelin flight','Zeppelinfahrt'],name,years:()=>year,to:links.zeppelins+'?flight='+id,image:`./start/flyovers/${id}.webp`})),
-  startScience.map(([key,image,years,...name])=>({kind:['Discovery','Entdeckung'],name,years:()=>t(...years),to:links.science+'?entry='+encodeURIComponent(key),image:`./science/${image}.webp`})),
+  startScience.map(([key,image,years,...name])=>({kind:['Science','Wissenschaft'],name,years:()=>t(...years),to:links.science+'?entry='+encodeURIComponent(key),image:`./science/${image}.webp`})),
   journeyGroups.flatMap(g=>g.rows).map(([id,years,en,de=en])=>({kind:['Journey','Reise'],name:[en,de],years:()=>inGerman(years),to:links.expeditions+'?route='+id}))
 ]
 // Everything the app offers. Each entry opens its view directly. A section with tabs has a row of its own. Each tab is
