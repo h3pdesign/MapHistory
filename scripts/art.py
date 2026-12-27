@@ -7,10 +7,12 @@ Reads the text files of data/art, see docs/art-and-music.md. Asks Wikidata for p
 Google Arts & Culture, and Wikimedia Commons for author and licence. Keeps only pictures in the public domain or
 under CC0, CC BY and CC BY-SA. Answers and downloads stay in FOLDER, so a second run needs no network. Writes
 public/art/works/ID.webp, up to 1280 pixels, ID-s.webp, up to 800 by 480, public/art/artists/KEY.webp, up to 720,
-KEY-s.webp, a square around the face, and public/art/art.json. Run scripts/history.py afterwards.
+KEY-s.webp, a square around the face, and public/art/art.json, with the halls of data/art/hang.txt. Works that stand on
+plinths need scripts/art_cut.py first. Run scripts/history.py afterwards.
 """
 import concurrent.futures,json,math,os,re,sys,unicodedata,urllib.parse
 from pathlib import Path
+from art_hang import hang
 from genealogy import ask_all
 from portraits import FREE,commons,fetch,plain,square
 
@@ -164,7 +166,7 @@ def main(folder):
     for x in [*works,*pieces]:
         for name in 'ca','top':
             if not x[name]:del x[name]
-    (OUT/'art.json').write_text(json.dumps(dict(licences=[list(x) for x in licences],museums=museums,people=people,works=works,pieces=pieces),ensure_ascii=False,separators=(',',':'))+'\n')
+    (OUT/'art.json').write_text(json.dumps(hang(dict(licences=[list(x) for x in licences],museums=museums,people=people,works=works,pieces=pieces)),ensure_ascii=False,separators=(',',':'))+'\n')
     print(len(people),'people,',len(works),'works,',len(pieces),'pieces of music,',len(ready),'pictures,',sum(f.stat().st_size for f in OUT.rglob('*.webp'))//1000000,'MB')
 
 if __name__=='__main__':

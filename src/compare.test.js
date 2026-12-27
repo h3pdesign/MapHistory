@@ -43,3 +43,27 @@ test('spacecraft have a scale, and it fits the published size',()=>{
   near('ranger',0,4.6);near('zond',0,9);near('sputnik2',1,4);near('surveyor',1,3.05);near('blueghost',1,2);near('luna9',1,2.7);near('slim',0,2.4)
   near('apollo',0,9.45,['descent','ascent']);near('apollo',1,6.99,['descent','ascent']);near('rover-vikram',0,.917);near('rover-apollorover',0,3.1);near('csm',1,11)
 })
+test('every part that the models name has its words, and the guns find their line in the armament',async()=>{
+  const {readdirSync}=await import('node:fs'),{partWords}=await import('./partWords.js'),{armsOf,partFacts,twinOf}=await import('./partFacts.js')
+  const files=readdirSync(new URL('.',import.meta.url),{recursive:true}).filter(f=>f.endsWith('.js')&&!f.endsWith('.test.js')).map(f=>readFileSync(new URL(f.replaceAll('\\','/'),import.meta.url),'utf8')).filter(s=>/from '[./]+partMarks\.js'/.test(s)),named=new Set()
+  for(const s of files){
+    for(const [,kind] of s.matchAll(/\b(?:start|named|part2?)\('(\w+)'/g))named.add(kind)
+    for(const [,names] of s.matchAll(/namedAll\(\{([^}]*)\}/g))for(const [,kind] of names.matchAll(/(\w+):'/g))named.add(kind)
+  }
+  assert.ok(named.size>90)
+  assert.deepEqual([...named].filter(k=>!partWords[k]),[])
+  for(const [kind,{n,text}] of Object.entries(partWords))assert.ok(n.length===2&&text.length===2&&[...n,...text].every(Boolean),kind)
+  const {w}=byId.get('bismarck').ship.arms
+  assert.deepEqual(armsOf(w,'turret',{cm:24.1,barrels:2}),['8x38cm 4t2'])
+  assert.deepEqual(armsOf(w,'gun',{cm:9.5,barrels:2}),['16x10.5cm aa'])
+  assert.deepEqual(armsOf(w,'gun',{cm:1}),[])
+  const t=en=>en,number=String
+  assert.match(partFacts(byId.get('iowa'),{kind:'turret',cm:36.5,barrels:3},t,number).rows[0][1],/^9 × 16-inch gun/)
+  assert.match(partFacts(byId.get('tiger1'),{kind:'tankturret'},t,number).rows[0][1],/88 mm/)
+  assert.equal(twinOf('turret',['gun','track'],'armour'),'gun')
+  assert.equal(twinOf('anchor',['gun'],'armour'),undefined)
+})
+test('joined geometries keep the marks of their parts',async()=>{
+  const {merged,named,stamped}=await import('./partMarks.js'),box=()=>stamped(new T.BoxGeometry(1,1,1)),list=[box(),named('funnel',box)(),named('hull',()=>named('gun',box,()=>({cm:15}))())()]
+  assert.deepEqual(merged(list).userData.marks.map(([at,m])=>[at,m?.kind,m?.cm]),[[0,undefined,undefined],[24,'funnel',undefined],[48,'gun',15]])
+})

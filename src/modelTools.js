@@ -40,6 +40,12 @@ export function modelTools(model,{id,drive,guns=false}){
       if(!gunSound.ready(true))return
       const own=running={stop(){}}
       show()
+      // A car of which there is a free recording is heard as it is. Without a connection its sound is worked out like the others.
+      if(drive.recording){
+        const {recordingOf,playRecording}=await import('./cars/recordingSound.js'),buffer=await recordingOf(gunSound.out(),drive.recording)
+        if(running!==own||!alive())return
+        if(buffer){const played=running=playRecording(buffer,drive.recording,gunSound.out(),{alive,done(){if(running===played){running=null;show()}}});return}
+      }
       const {motor,allLoops,playEvent}=await (drive.drive==='event'?import('./eventSound.js'):import('./motorSound.js'))
       if(running!==own||!box.isConnected)return
       if(playEvent){const played=running=playEvent(drive,gunSound.out(),id,{alive,done(){if(running===played){running=null;show()}}});return}
@@ -54,6 +60,7 @@ export function modelTools(model,{id,drive,guns=false}){
       start.setAttribute('aria-pressed',on);what.hidden=!on;model.drive?.(on)
     }
     what.textContent=driveText(drive,say,n=>n.toLocaleString(language==='de'?'de':'en'))
+    if(drive.recording)what.append(say('. Recording: ','. Aufnahme: ')+say(...drive.recording.what))
     what.setAttribute('role','status')
     show()
     box.prepend(what);box.append(start)

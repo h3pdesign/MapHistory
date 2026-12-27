@@ -1,5 +1,6 @@
 import {mix,tint,PAINT,WINDOWS,WOOD} from './modelKit.js'
 import {shipParts,between,range,far,iron,rope,hemp,dark,gold,pine,oak,planks,fresh,brass,black} from './shipParts.js'
+import {named} from './partMarks.js'
 
 // The fine work on the vessels of src/voyageModels.js that sail or are rowed: planks, rails, ports, sterns, rigging, what stands on
 // deck, and the crew. src/voyageModels.js builds hull and masts and calls these; src/shipParts.js has the single parts.
@@ -10,7 +11,8 @@ const paint=(kit,colour,draw)=>partsOf(kit).paint(colour,draw)
 const edgeOf=(hull,x,side,over=0)=>{const q=Math.max(.004,Math.min(.996,hull.s(x)));return hull.place(q,hull.top(q),side,over)}
 
 /** A member of the crew. near adds shoulders, hands, collar and shoes for small craft, which are seen from close by. */
-export function person(kit,x,y,z,coat='#2e4a66',{hat,sit,near,...more}={}){
+export const person=named('crew',(...a)=>drawPerson(...a))
+function drawPerson(kit,x,y,z,coat='#2e4a66',{hat,sit,near,...more}={}){
   const dir=more.dir||(z>0?1:-1),k=1.7/5.6,b=sit?y-1.5*k:y,skin=more.face||'#c58f68'
   partsOf(kit).figure(x,y,z,{coat,legs:'#6b5f48',hat:hat||null,sit,dir,...more})
   if(!hat)paint(kit,'#3a2718',()=>kit.ball(x-dir*.02,b+5.27*k,z,.115,.085,.115,6))
@@ -64,7 +66,8 @@ export function breaks(kit,hull,colour){
   }
 }
 /** Ports with frame, lid and gun where the drawing paints a row of them. */
-export function ports(kit,hull,{edge,ports:rows,sheer},{guns=true,lid='#8a2a1c'}={}){
+export const ports=named('gunport',(...a)=>drawPorts(...a))
+function drawPorts(kit,hull,{edge,ports:rows,sheer},{guns=true,lid='#8a2a1c'}={}){
   const [x0,ya]=edge[0],[x1,yd]=edge.at(-1),[a,b,d]=sheer||[ya,Math.max(...edge.map(p=>p[1])),yd],{cannon}=partsOf(kit),{k,v}=hull
   for(const {down,n,size=5,from=.16,to=.84} of [rows].flat())for(let i=0;i<n;i++)for(const side of [1,-1]){
     const u=mix(from,to,i/(n-1)),x=x0-20+(x1-x0+40)*u,y=hull.H((1-u)**2*a+2*u*(1-u)*(2*b-(a+d)/2)+u*u*d+down),s=hull.s(hull.at(x)),w=size*.62*k/2,h=size*.62*v/2;if(s<.03||s>.96||y+h>hull.top(s)-.05)continue
@@ -77,7 +80,8 @@ export function ports(kit,hull,{edge,ports:rows,sheer},{guns=true,lid='#8a2a1c'}
   }
 }
 /** The stern: windows, carved taffrail, galleries at the quarters, lanterns, rudder. */
-export function stern(kit,hull,{castle,form,rich,id}){
+export const stern=named('stern',(...a)=>drawStern(...a))
+function drawStern(kit,hull,{castle,form,rich,id}){
   const {h0,half,ends,place,L,B}=hull,{windows,leaves,lantern,paint:draw}=partsOf(kit),trim=castle||rich?gold:tint('#d9c48e'),wall=castle?'#8a3a24':form.wall||'#8a6a3a'
   if(form.transom&&h0>2&&L>=16&&!form.yacht){
     const w=half(0,h0*.8)*2,rows=h0>5&&castle?2:1,n=Math.max(3,Math.round(w*.84/.95)),a=Math.min(1.15,w*.8/n)
@@ -104,7 +108,8 @@ export function stern(kit,hull,{castle,form,rich,id}){
   draw(iron,()=>{for(const q of [.12,.42,.78])for(const s of [1,-1])kit.box(mix(foot,head,q)-wide*.15,y1*q,s*(t+.02),wide*1.1,.09,.03)})
 }
 /** The knee under the bowsprit with its rails and figure. */
-export function beak(kit,hull,{long,figure='bust',colour='#d6a03a',timber=oak}){
+export const beak=named('figurehead',(...a)=>drawBeak(...a))
+function drawBeak(kit,hull,{long,figure='bust',colour='#d6a03a',timber=oak}){
   const {h1,ends,half,L}=hull,{lion,bust,paint:draw,leaves}=partsOf(kit),y=h1*.74,x=ends(y)[1],tip=[x+long,y*1.12,0],foot=[ends(.3)[1]-.1,.25,0],thick=k=>mix(.17,.08,k)*Math.min(1.2,L/28)
   const bend=(a,b,c,k)=>a.map((v,i)=>(1-k)**2*v+2*k*(1-k)*b[i]+k*k*c[i]),cut=k=>bend(foot,[x+long*.45,y*.55,0],tip,k),brow=k=>bend([x-.15,y*1.02,0],[x+long*.5,y*.86,0],[tip[0]-.15,tip[1]+.05,0],k)
   wood(kit,timber,()=>{for(const s of [1,-1])kit.sheet(10,3,(a,v)=>{const p=between(cut(a),brow(a),v);return [p[0],p[1],s*thick(a)]});for(const e of [cut,brow])kit.sheet(10,1,(a,v)=>{const p=e(a);return [p[0]+.01,p[1],(v*2-1)*thick(a)]})})
@@ -113,7 +118,8 @@ export function beak(kit,hull,{long,figure='bust',colour='#d6a03a',timber=oak}){
   draw(fresh,()=>{for(let i=0;i<7;i++){const p=brow(.08+i*.1),w=mix(half(.945,h1*.8)*.7,.12,.08+i*.1);kit.box(p[0],p[1]+.02,0,.07,.05,w*2)}})
   const size=Math.min(1.7,L*.045);if(figure==='lion')lion(tip[0]+.1,tip[1]+.12,size,tint(colour));else if(figure)bust(tip[0]+.05,tip[1]+.05,size,{robe:colour,cloak:'#7a2c22',helmet:false})
 }
-export function anchors(kit,hull,{small}={}){
+export const anchors=named('anchor',(...a)=>drawAnchors(...a))
+function drawAnchors(kit,hull,{small}={}){
   const {L,top,place}=hull,{anchor,paint:draw}=partsOf(kit)
   for(const side of [1,-1]){
     const s=.925,l=L*.05+.55,a=place(s,top(s)-.12,side),b=[a[0]+.45,a[1]+.3,a[2]+side*.75],ring=[b[0]-.08,b[1]-.5,b[2]-side*.05],q=s-l/L,crown=place(q,Math.max(.35,top(q)-.75),side,.24)
@@ -123,7 +129,8 @@ export function anchors(kit,hull,{small}={}){
 
 /* ---- rigging ---- */
 /** Shrouds from the sides to a place on a mast: on deadeyes with ratlines, or only on tackles where a ship had no such thing. */
-export function shrouds(kit,hull,x,y,{n=5,spread=1,z=.12,plain=hull.L<16,lean=0}={}){
+export const shrouds=named('rigging',(...a)=>drawShrouds(...a))
+function drawShrouds(kit,hull,x,y,{n=5,spread=1,z=.12,plain=hull.L<16,lean=0}={}){
   const {setUp,ratlines,cord,block}=partsOf(kit),head=side=>[x+lean-.05,y,side*z]
   for(const side of [1,-1]){
     const xs=range(n,i=>x+(.35-i*.62)*spread)
@@ -136,7 +143,8 @@ export function shrouds(kit,hull,x,y,{n=5,spread=1,z=.12,plain=hull.L<16,lean=0}
   }
 }
 /** A mast in one or three pieces with its hoops, top and caps. at(y) gives where it stands at a height. */
-export function mast(kit,{at,y0,y1,split,r,colour,B,hoops,round,wide=.15}){
+export const mast=named('mast',(...a)=>drawMast(...a))
+function drawMast(kit,{at,y0,y1,split,r,colour,B,hoops,round,wide=.15}){
   const {top,paint:draw}=partsOf(kit),h=y1-y0,x=at(y0)
   if(!split)wood(kit,colour,()=>kit.spar([x,y0,0],[at(y1),y1,0],r,r*.5,12))
   else{
@@ -149,7 +157,8 @@ export function mast(kit,{at,y0,y1,split,r,colour,B,hoops,round,wide=.15}){
   if(hoops)draw(rope,()=>{const end=split?split-1:y0+h*.55;for(let q=y0+1.6;q<end;q+=1.1)kit.tube(at(q),0,r*1.02,r*1.02,q,q+.13,{n:12,lid:false})})
 }
 /** Foot ropes, robands and the ropes on the face of a square sail; spot is the cloth, tip gives places on the yard. */
-export function sailRopes(kit,spot,{tip,yard,wide,rows=[]}){
+export const sailRopes=named('rigging',(...a)=>drawSailRopes(...a))
+function drawSailRopes(kit,spot,{tip,yard,wide,rows=[]}){
   const {pull,paint:draw}=partsOf(kit),fine=Math.max(.012,Math.min(.03,wide*.0032))
   draw(hemp,()=>{kit.bar(range(15,i=>spot(i/14,1)),fine,4);for(const u of [0,1])kit.bar(range(11,i=>spot(u,i/10)),fine,4)})
   for(let i=0;i<=12;i++){const p=spot(i/12,.004),q=tip((i/6-1)*.86);kit.line(p,[q[0]-yard*.6,q[1]+yard*.8,q[2]],hemp)}
@@ -158,7 +167,8 @@ export function sailRopes(kit,spot,{tip,yard,wide,rows=[]}){
   if(wide>4)draw(iron,()=>{for(const s of [1,-1])kit.spar(tip(s*.95),tip(s*.98),yard*.72,yard*.7,7)})
 }
 /** Ropes along the edges of a fore and aft sail. at(u,v) is the cloth. */
-export function edgeRopes(kit,at,size){const r=Math.max(.01,Math.min(.026,size*.0032));paint(kit,hemp,()=>{kit.bar(range(13,i=>at(1,i/12)),r,4);kit.bar(range(13,i=>at(i/12,1)),r,4);kit.bar(range(9,i=>at(0,i/8)),r,4)})}
+export const edgeRopes=named('rigging',(...a)=>drawEdgeRopes(...a))
+function drawEdgeRopes(kit,at,size){const r=Math.max(.01,Math.min(.026,size*.0032));paint(kit,hemp,()=>{kit.bar(range(13,i=>at(1,i/12)),r,4);kit.bar(range(13,i=>at(i/12,1)),r,4);kit.bar(range(9,i=>at(0,i/8)),r,4)})}
 
 /* ---- on deck ---- */
 const crews={
@@ -225,13 +235,15 @@ function yacht(kit,hull,{masts,id,form}){
   else anchor([L*.4,deckAt(L*.4)+.12,-.12],[L*.31,deckAt(L*.31)+.1,-.16],{side:1,flat:[0,0,1]})
 }
 /** A steering oar at the side of the stern. */
-export function steeringOar(kit,hull,x,side,{long=1,colour='#8a5c30'}={}){
+export const steeringOar=named('rudder',(...a)=>drawSteeringOar(...a))
+function drawSteeringOar(kit,hull,x,side,{long=1,colour='#8a5c30'}={}){
   const p=edgeOf(hull,x,side,.12),d=hull.L*.012,a=[p[0]+.15,p[1]+hull.L*.028+.3,p[2]-side*.1],b=[p[0]-hull.L*.045*long,-.35,p[2]+side*.25],r=.045+hull.L*.0011,m=between(a,b,.52)
   wood(kit,colour,()=>{kit.spar(a,m,r,r*1.1,8);kit.spar(m,b,r*1.1,r*.8,8);const w=hull.L*.011+.1;for(const e of [1,-1])kit.face([m,[mix(m[0],b[0],.35)-w,mix(m[1],b[1],.35),mix(m[2],b[2],.35)],[b[0]-w,b[1],b[2]],[b[0]+w*.8,b[1],b[2]],[mix(m[0],b[0],.35)+w*.8,mix(m[1],b[1],.35),mix(m[2],b[2],.35)]].map(q=>[q[0],q[1],q[2]+e*.03]),null,[0,0,e]);kit.spar(a,[a[0]+.1,a[1]+.05,a[2]-side*.85],r*.55,r*.45,6)})
   paint(kit,rope,()=>{for(const h of [0,.12])kit.spar([p[0]-h*.1,p[1]-.02-h,p[2]-.1*side],[p[0]-h*.1,p[1]-.02-h,p[2]+.16*side],r*1.5,undefined,8)})
 }
 /** Oars in a row with their men. men(i,side) gives the look of a rower, or nothing. */
-export function oars(kit,hull,from,to,n,{long,y,colour='#c9a067',up=0,men,seat=y-.35}){
+export const oars=named('oar',(...a)=>drawOars(...a))
+function drawOars(kit,hull,from,to,n,{long,y,colour='#c9a067',up=0,men,seat=y-.35}){
   for(const side of [1,-1])for(let i=0;i<n;i++){
     const x=mix(from,to,i/(n-1)),w=hull.half(hull.s(x),y),a=[x+.1,y+.12,side*w*.5],b=[x-long*.2,-.05+up,side*(w+long*.72)],c=[b[0]-long*.05,b[1]-.16,b[2]+side*long*.17],r=Math.min(.045,.02+long*.006),q=between(a,b,.9)
     wood(kit,colour,()=>{kit.spar(a,q,r,r*.8,5);for(const e of [.022,-.022])kit.face([q,[mix(q[0],c[0],.35)-.09,mix(q[1],c[1],.35),mix(q[2],c[2],.35)],[c[0]-.1,c[1],c[2]],[c[0]+.1,c[1],c[2]],[mix(q[0],c[0],.35)+.09,mix(q[1],c[1],.35),mix(q[2],c[2],.35)]].map(p=>[p[0],p[1]+e,p[2]]),null,[0,Math.sign(e),0])})

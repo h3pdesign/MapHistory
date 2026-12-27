@@ -1,5 +1,5 @@
 #art{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:var(--surface)}
-#art[open]{display:grid;grid-template:var(--head) auto minmax(0,1fr)/minmax(0,1fr)}
+#art[open]{display:grid;grid-template:var(--head) auto auto minmax(0,1fr)/minmax(0,1fr)}
 #art [hidden]{display:none!important}
 #art h1{margin:0;font-size:16px;font-weight:650;letter-spacing:-.3px}
 #art.tabbed header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -19,13 +19,12 @@
 .artTools [role=status]{flex:1;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 #art .artTools .primary{flex:none;height:36px;padding:0 14px}
 #art .primary svg{width:15px;height:15px}
-.artWall,.artOne{grid-row:3;min-height:0;overflow:auto;overscroll-behavior:contain}
-.artOne{grid-row:2/4}
+#art .hallPlan{grid-row:3}
+.artWall,.artOne{grid-row:4;min-height:0;overflow:auto;overscroll-behavior:contain}
+.artOne{grid-row:2/5}
 .artOne:focus,.slides:focus{outline:0}
-.artWall{padding:8px 24px 32px}
-#art .artWall h2{margin:22px 0 12px;font:normal 25px/1.2 var(--serif);letter-spacing:-.4px}
 /* The painters at work. Where all their paintings follow below, the row needs no list. */
-#art .artWall .feature{margin:16px 0 28px;border:1px solid light-dark(#17130f,#3a3128);border-radius:12px;overflow:hidden}
+#art .artWall .feature{margin:20px 24px 24px;border:1px solid light-dark(#17130f,#3a3128);border-radius:12px;overflow:hidden}
 #art .artWall .feature h2{margin:0;font-size:29px;letter-spacing:-.35px}
 #art .feature p{margin-bottom:0}
 #art .studio.all :is(ul,.about .all){display:none}
@@ -35,6 +34,58 @@
 #art :is(.workTile,.workPicture){position:relative}
 #art .watch{display:flex;width:fit-content;height:42px;margin:14px auto 0;padding:0 18px;gap:8px}
 .nothing{padding:60px 0;text-align:center;color:var(--muted)}
+/* A search shows the finds without the words on the wall. */
+.artWall.searched .hallHead p{display:none}
+
+/* Works on the wall. --w is the width that src/art.js gives them, --f the width of the frame. */
+.work{--m:1;--f:clamp(8px,calc(var(--w)*var(--m)*.055px),17px);display:block;position:relative;width:fit-content;max-width:100%}
+.work img{display:block;width:calc(var(--w)*var(--m)*1px);max-width:100%;height:auto}
+.frame .work img{width:auto;max-height:calc(100dvh - var(--head) - 230px)}
+.frame .work{--w:290}
+/* Four sides of a moulding, light from above, then a flat band and a slip along the picture. */
+:is(.kind-p,.kind-m){border:var(--f) solid;border-color:var(--g1) var(--g2) var(--g3) var(--g2);padding:calc(var(--f)*.34);background:var(--g2);box-shadow:0 0 0 1px #0000006b,0 calc(var(--f)*1.3) calc(var(--f)*1.8) calc(var(--f)*-.35) #000000a6,inset 0 0 0 1px var(--g4),inset 0 2px 5px #0007}
+:is(.kind-p,.kind-m) img{outline:2px solid var(--g5);box-shadow:0 0 5px #0009}
+.work,.frame-gilt{--g1:#e3c27a;--g2:#b98d43;--g3:#8a6327;--g4:#6e4d1c;--g5:#f0d99b}
+.frame-gothic{--g1:#f0d488;--g2:#cfa44c;--g3:#a37a30;--g4:#7d3a2a;--g5:#f6e3a6}
+.frame-cassetta{--g1:#6d5138;--g2:#4c3624;--g3:#33241a;--g4:#c39a50;--g5:#d8b567}
+.frame-baroque{--g1:#d9b565;--g2:#9c7230;--g3:#5f431a;--g4:#3a270e;--g5:#e8cb84}
+.frame-ebony{--g1:#4b443f;--g2:#26211f;--g3:#141110;--g4:#5a514b;--g5:#a9864a}
+.frame-rococo{--g1:#f3e7c4;--g2:#d3b778;--g3:#ab8b4c;--g4:#efe6d3;--g5:#fbf3dc}
+.frame-rococo.kind-p{border-radius:5px}
+.frame-empire{--g1:#f1d694;--g2:#d0a857;--g3:#a57d36;--g4:#8a6528;--g5:#6e4d1c}
+.kind-m,.kind-m img{border-radius:50%}
+#art :is(.kind-m,.face){border:0;padding:calc(var(--f)*1.25);background:radial-gradient(closest-side,#0000 calc(100% - var(--f)*.95),var(--g4) calc(100% - var(--f)*.9),#0000 calc(100% - var(--f)*.7)),conic-gradient(var(--g1),var(--g2) 27%,var(--g3) 50%,var(--g2) 73%,var(--g1))}
+.kind-n img{filter:drop-shadow(0 9px 8px #0009)}
+:is(.kind-f,.kind-r,.kind-t) img{box-shadow:0 0 0 3px #00000026,0 0 0 4px #ffffff30,0 8px 14px -4px #0008}
+.kind-t img{box-shadow:0 7px 9px #0008}
+.kind-s{padding:calc(var(--f)*2);background:#f4efe3;border:4px solid #2a2421;box-shadow:inset 0 0 6px #0005,0 9px 14px -4px #000a}
+.kind-b{padding:0 7px 6px 0;background:repeating-linear-gradient(90deg,#efe5cd 0 1px,#c9b994 1px 2px);border-radius:1px 3px 3px 1px;box-shadow:-3px 0 0 #4a2f20,0 10px 14px -4px #000a}
+.kind-v{padding:6px;background:#efece4;border:3px solid #23211f;box-shadow:0 9px 14px -4px #000a}
+.hallFloor .work{align-self:center}
+.hallFloor :is(.work,.work img){max-width:none}
+.hallFloor .work img{max-height:calc(var(--row) - 170px);object-fit:contain;object-position:bottom}
+/* Portraits of people. */
+#art .face{--f:11px;border-radius:50%;box-shadow:0 0 0 1px #0006,0 12px 16px -4px #000a}
+#art .face :is(img,.noFace){width:112px;height:112px;border-radius:50%;object-fit:cover}
+.artWall .exhibitLabel{max-width:max(170px,min(230px,100%))}
+
+/* The page of a work, on the wall of its hall. */
+.artOne.onWall{--paint:light-dark(var(--wall),color-mix(in oklab,var(--wall),#000 34%));background:radial-gradient(ellipse 60% 520px at 34% 300px,#fff3d83d,#0000),linear-gradient(color-mix(in oklab,var(--paint),#fff 12%),var(--paint) 420px)}
+.onWall .artPage{grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);align-items:start}
+.onWall .artText{padding:24px 26px 22px;background:light-dark(#f8f5ee,var(--surface));border-radius:2px;box-shadow:0 3px 14px #0006}
+.onWall figure>.artCredit{margin-top:24px;text-align:center;color:#fff}
+.onWall .artCredit,.onWall .artPage>.more h3{text-shadow:0 1px 3px #0009}
+#art .onWall .artPage>.more{border-color:#ffffff3d;color:#fff}
+#art .onWall .more :is(strong,small){color:#fff;text-shadow:0 1px 3px #0009}
+.onWall .workTile img{box-shadow:0 5px 10px -2px #0009;border-radius:1px}
+.besideYou{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.trueSize{display:block;width:100%;height:190px;border-radius:3px;background:light-dark(#e2ddd1,#33403c)}
+.trueSize .ground{fill:light-dark(#b9a483,#54483a)}
+.trueSize :is(.visitor,.hand){fill:light-dark(#4b524f,#a9b6b0);stroke:none}
+.trueSize .hand path:first-child{fill:none;stroke:light-dark(#4b524f,#a9b6b0)}
+.besideYou small{display:block;margin-top:7px;font-size:12px;color:var(--muted)}
+@media(max-width:700px){.work{--m:.68} #art .face :is(img,.noFace){width:84px;height:84px} #art .face{--f:8px} .hallFloor .work img{max-height:calc(var(--row) - 142px)} .onWall .artText{padding:20px 18px}}
+
 /* Pictures keep their shape: each row shares its width by the ratio of width to height. */
 .works{display:flex;flex-wrap:wrap;gap:16px 12px}
 .works:after{content:'';flex:1e4 1 0}
@@ -58,7 +109,6 @@
 .artPage{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);gap:26px 44px;max-width:1240px;margin:0 auto;padding:28px 24px 40px}
 .artPage figure{margin:0;min-width:0}
 #art .frame{display:block;width:fit-content;max-width:100%;height:auto;margin:0 auto;padding:0;border:0;border-radius:3px;background:none;cursor:zoom-in}
-.frame img{display:block;max-width:100%;max-height:calc(100dvh - var(--head) - 190px);border-radius:3px}
 .artCredit{display:block;margin-top:9px;font-size:11.5px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
 .artCredit a{color:inherit}
 .artText .kicker{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
@@ -88,6 +138,8 @@
 .slides{position:fixed;inset:0;z-index:6;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) minmax(260px,360px);gap:0 34px;padding:max(24px,env(safe-area-inset-top)) 34px max(16px,env(safe-area-inset-bottom));background:#111715;color:#f1f4f2}
 .slides figure{grid-row:1;margin:0;min-height:0;display:grid;place-items:center}
 .slides img{max-width:100%;max-height:100%;min-height:0;object-fit:contain;animation:slide .8s}
+.slides figure{overflow:hidden;touch-action:none;cursor:zoom-in}
+.slides figure.zoomed{cursor:grab}
 .slides figure:has(img){grid-template:minmax(0,1fr)/minmax(0,1fr)}
 @keyframes slide{from{opacity:0}}
 .slideText{align-self:center;max-height:100%;overflow:auto}
@@ -108,14 +160,14 @@
   .artTools :is(input,select){min-width:0;font-size:16px}
   .artTools select{flex:0 1 140px}
   .artTools [role=status],#art .artTools .primary span{display:none}
-  .artWall{padding:0 14px 24px}
-  #art .artWall .feature{margin:14px 0 24px}
+  #art .artWall .feature{margin:14px}
   #art .workTile{flex-basis:calc(var(--ratio)*130px);max-width:calc(var(--ratio)*230px)}
   .faces{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:16px 10px}
   .faceTile :is(img,.noFace){width:88px;height:88px}
   #art .artBar{padding:8px 14px}
   .artPage{grid-template-columns:minmax(0,1fr);gap:20px;padding:16px 14px 28px}
-  .frame img{max-height:62dvh}
+  .frame .work img{max-height:56dvh}
+  .onWall .artPage{grid-template-columns:minmax(0,1fr)}
   #art .artText h2{font-size:27px}
   .slides{grid-template:minmax(0,1fr) auto auto/minmax(0,1fr);gap:14px 0;padding-inline:16px}
   .slideText{max-height:36dvh}

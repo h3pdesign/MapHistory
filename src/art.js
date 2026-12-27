@@ -1,4 +1,4 @@
-import {createElement,ArrowLeft,ArrowUpRight,ChevronLeft,ChevronRight,Landmark,MapPin,Paintbrush,Pause,Play,X} from 'lucide'
+import {createElement,ArrowLeft,ArrowUpRight,ChevronLeft,ChevronRight,Landmark,MapPin,Paintbrush,Pause,Play,X,ZoomIn,ZoomOut} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {music,setMusic} from './music.js'
@@ -9,6 +9,9 @@ import {moreOnMusicians} from './details.js'
 import {ateliers} from './ateliers/index.js'
 import {paintersAtWork} from './paintersAtWork.js'
 import {personPage} from './personPage.js'
+import {exhibit,hall,hallPlan} from './museum.js'
+import {pictureZoom} from './pictureZoom.js'
+import {trueSize} from './trueSize.js'
 import recordings from './pieces.json'
 import './art.css'
 import {locate} from './files.js'
@@ -30,9 +33,10 @@ const button=(name,action,...parts)=>{
 const icon=createElement
 const outward=(text,href)=>Object.assign(make('a','outward',text,icon(ArrowUpRight)),{href,target:'_blank',rel:'noopener'})
 const image=(src,alt='',lazy)=>Object.assign(new Image(),{src:'./art/'+src+'.webp',alt,decoding:'async',...lazy&&{loading:'lazy'}})
+// The colour is that of the wall on which the portraits of this period hang.
 const periods=[
-  ['antiquity',['Antiquity','Antike']],['medieval',['Middle Ages','Mittelalter']],['renaissance',['Renaissance','Renaissance']],['baroque',['Baroque','Barock']],
-  ['enlightenment',['18th century','18. Jahrhundert']],['romanticism',['Romanticism','Romantik']],['realism',['Realism','Realismus']]
+  ['antiquity',['Antiquity','Antike'],'#8a3a2d'],['medieval',['Middle Ages','Mittelalter'],'#2c3b59'],['renaissance',['Renaissance','Renaissance'],'#4b6352'],['baroque',['Baroque','Barock'],'#5f2136'],
+  ['enlightenment',['18th century','18. Jahrhundert'],'#58797d'],['romanticism',['Romanticism','Romantik'],'#3c5069'],['realism',['Realism','Realismus'],'#6d6456']
 ]
 const modes=[
   ['works',['Artworks','Kunstwerke']],['artist',['Artists','Künstler']],['atelier',['At the easel','An der Staffelei']],['musician',['Musicians','Musiker']]
@@ -42,15 +46,26 @@ const bornIn=p=>{
   return /BCE/.test(p.b[0])?-year:year
 }
 
-/** The sections Art and Music: a wall of works or people, one of them in detail, and a slide show of what the wall holds. */
+// What stands on a plinth: statues, and small things under glass.
+const stands=x=>x.k==='o'||x.k==='c'
+/** Width and height of a work on the wall in pixels. The larger work is the larger picture, but evened out: at one scale the Mona Lisa would be a stamp beside the Wedding at Cana. */
+export function onTheWall({k,cm:[height,width],s,cut}){
+  const [w,h]=cut||s,ratio=w/h
+  if(k==='o'||k==='c'){const tall=32*height**.36;return [tall*ratio,tall]}
+  const side=27*Math.sqrt(height*(width||height*ratio))**.38
+  return [side*Math.sqrt(ratio),side/Math.sqrt(ratio)]
+}
+
+/** The sections Art and Music: a museum with halls of works or people, one of them in detail, and a slide show of what the halls hold. */
 export function createArt(leave){
   const el=make('dialog')
   el.id='art'
   el.innerHTML=`<header><button class="icon" data-back></button><h1></h1><div class="spacer"></div></header>
     <div class="artTools"><div class="artModes" role="group"></div><input type="search"><select></select><span role="status"></span><button class="primary" data-slides></button></div>
+    <div data-plan></div>
     <div class="artWall"></div>
     <article class="artOne" tabindex="-1" hidden></article>
-    <div class="slides" tabindex="-1" hidden><figure></figure><div class="slideText"></div><div class="slideBar"><button data-by="-1"></button><button data-play></button><button data-by="1"></button><span></span><button data-end></button></div></div>`
+    <div class="slides" tabindex="-1" hidden><figure></figure><div class="slideText"></div><div class="slideBar"><button data-by="-1"></button><button data-play></button><button data-by="1"></button><span></span><button data-zoom></button><button data-end></button></div></div>`
   document.body.append(el)
   const q=s=>el.querySelector(s),header=q('header'),wall=q('.artWall'),one=q('.artOne'),search=q('input'),choice=q('select'),slides=q('.slides'),tools=q('.artTools')
   musicButton(header)
@@ -60,6 +75,18 @@ export function createArt(leave){
 
   // The painters at work above the works and the artists. Vermeer opens the row.
   const painters=paintersAtWork({first:'vermeer-girl-with-a-pearl-earring',open:id=>id?paint({id}):mode==='atelier'||choose('atelier')})
+
+  const plan=hallPlan(wall,()=>t('Halls','Säle'))
+  q('[data-plan]').replaceWith(plan.el)
+  const zoomSign=on=>{
+    q('[data-zoom]').replaceChildren(icon(on?ZoomOut:ZoomIn))
+    q('[data-zoom]').setAttribute('aria-label',on?t('Whole picture','Ganzes Bild'):t('Enlarge','Vergrößern'))
+  }
+  const zoom=pictureZoom(q('.slides figure'),on=>{
+    zoomSign(on)
+    // Whoever looks at a detail is not hurried on.
+    if(on&&playing){playing=false;draw(true)}
+  })
 
   const nameOf=x=>t(...x.n)
   const dates=p=>p.b[0]?t(...p.b)+' – '+t(...p.d):''
@@ -73,10 +100,15 @@ export function createArt(leave){
       p.works=data.works.filter(w=>w.by===key)
       p.pieces=data.pieces.filter(w=>w.by===key)
     }
+    data.halls.forEach((room,i)=>{
+      room.number=i+1
+      room.w=room.w.map(id=>data.works.find(w=>w.id===id))
+      for(const w of room.w)w.hall=room
+    })
   }
   function list(){
     const order=x=>periods.findIndex(([id])=>id===(x.kind?x:x.person).period)
-    const all=mode==='works'||mode==='atelier'?data.works.filter(w=>mode==='works'||ateliers[w.id]).sort((a,b)=>order(a)-order(b)||a.y-b.y):Object.values(data.people).filter(p=>p.kind===mode&&!p.key.startsWith('anon-')).sort((a,b)=>order(a)-order(b)||bornIn(a)-bornIn(b))
+    const all=mode==='works'||mode==='atelier'?data.halls.flatMap(room=>room.w).filter(w=>mode==='works'||ateliers[w.id]):Object.values(data.people).filter(p=>p.kind===mode&&!p.key.startsWith('anon-')).sort((a,b)=>order(a)-order(b)||bornIn(a)-bornIn(b))
     return all.map(x=>{
       const museum=data.museums[x.m]
       const words=x.kind?[...x.n,...x.t,...[...x.works,...x.pieces].flatMap(w=>w.n)]:[...x.n,...x.person.n,...x.t,...museum?[...museum.n,...museum.c]:[],String(Math.abs(x.y))]
@@ -97,23 +129,52 @@ export function createArt(leave){
     }
     return b
   }
+  /** A work in its frame. On the wall it has a size of its own, elsewhere it fills the place. */
+  function framed(x,large){
+    const box=make('span','work kind-'+x.k+' frame-'+x.hall.f),cut=x.cut&&!large
+    const picture=image(cut?'cut/'+x.id:'works/'+x.id+(large?'':'-s'),nameOf(x),!large)
+    const [w,h]=cut?x.cut:x.s
+    picture.width=w;picture.height=h
+    if(!large){
+      const size=onTheWall(x)
+      box.style.setProperty('--w',size[0].toFixed(1))
+      box.style.setProperty('--ratio',(w/h).toFixed(3))
+      // The preview is too small for the largest paintings on a sharp screen.
+      if(!cut&&Math.max(...size)>300)Object.assign(picture,{srcset:`./art/works/${x.id}-s.webp ${Math.round(w*Math.min(1,800/w,480/h))}w, ./art/works/${x.id}.webp ${w}w`,sizes:`(max-width:700px) ${Math.round(size[0]*.68)}px, ${Math.round(size[0])}px`})
+    }
+    box.append(picture)
+    return box
+  }
+  function onShow(i){
+    const {x}=i
+    let thing
+    if(x.kind){
+      const src=picture(x)
+      thing=make('span','work face',src?image(src+'-s','',true):initials(x))
+    }else{
+      thing=framed(x)
+      if(ateliers[x.id]&&mode!=='atelier')thing.append(easelMark())
+    }
+    return i.tile=exhibit({thing,cased:x.k==='c',open:()=>mode==='atelier'?paint(x):show(x),label:[nameOf(x),...x.kind?[dates(x)]:[x.known&&nameOf(x.person),yearText(x)]]})
+  }
+  // Works hang in the halls of the museum, portraits in one hall for each period.
+  const rooms=()=>mode==='works'||mode==='atelier'?data.halls.map(room=>({number:room.number,title:t(...room.n),dates:t(...room.d),text:t(...room.t),wall:room.c,items:items.filter(i=>i.x.hall===room)})):
+    periods.map(([id,name,wall])=>({title:t(...name),wall,items:items.filter(i=>i.period===id)})).filter(room=>room.items.length).map((room,i)=>({number:i+1,...room}))
   function drawWall(){
     const state=mode+language
     if(drawn!==state){
       drawn=state
       items=list()
-      wall.replaceChildren(...mode==='musician'?[]:[painters.el],...periods.flatMap(([id,name])=>{
-        const part=items.filter(i=>i.period===id)
-        if(!part.length)return []
-        const box=make('div',mode==='works'||mode==='atelier'?'works':'faces')
-        for(const i of part)box.append(i.tile=tile(i))
-        const section=make('section','',make('h2','',t(...name)),box)
-        for(const i of part)i.section=section
-        return [section]
-      }))
+      const shown=rooms().filter(room=>room.items.length).map(room=>{
+        const standing=room.items.filter(i=>stands(i.x)),el=hall({...room,hanging:room.items.filter(i=>!stands(i.x)).map(onShow),standing:standing.map(onShow)})
+        for(const i of room.items)i.section=el
+        return {...room,el}
+      })
+      wall.replaceChildren(...mode==='musician'?[]:[painters.el],...shown.map(room=>room.el))
       painters.el.classList.toggle('all',mode==='atelier')
       if(mode!=='musician')painters.render()
       wall.scrollTop=0
+      plan.draw(shown)
     }
     filter()
   }
@@ -122,6 +183,8 @@ export function createArt(leave){
     found=items.filter(i=>!(i.tile.hidden=!((!choice.value||choice.value===i.period)&&terms.every(w=>i.words.includes(w)))))
     for(const section of wall.children)if(section===painters.el)section.hidden=!!(choice.value||search.value.trim())
     else if(section.tagName==='SECTION')section.hidden=!found.some(i=>i.section===section)
+    wall.classList.toggle('searched',!!search.value.trim())
+    plan.draw()
     wall.querySelector('.nothing')?.remove()
     if(!found.length)wall.append(make('p','nothing',t('Nothing found. Try another name or period.','Nichts gefunden. Versuchen Sie einen anderen Namen oder Zeitraum.')))
     q('[role=status]').textContent=found.length
@@ -146,6 +209,7 @@ export function createArt(leave){
     }))
     q('[data-slides]').replaceChildren(icon(Play),make('span','',t('Slide show','Präsentation')))
     q('[data-slides]').setAttribute('aria-label',t('Slide show','Präsentation'))
+    zoomSign(false)
     for(const [name,sign,en,de] of [['by="-1"',ChevronLeft,'Previous','Zurück'],['by="1"',ChevronRight,'Next','Weiter'],['end',X,'Close','Schließen']]){
       const b=q(`.slideBar [data-${name}]`)
       b.replaceChildren(icon(sign))
@@ -167,8 +231,10 @@ export function createArt(leave){
     trail=[]
     one.hidden=true
     one.replaceChildren()
-    wall.hidden=tools.hidden=false
+    wall.hidden=tools.hidden=plan.el.hidden=false
+    one.classList.remove('onWall')
     drawWall()
+    plan.draw()
     const back=last&&items.find(i=>i.x===last)
     back?.tile.scrollIntoView({block:'center'})
     back?.tile.focus({preventScroll:true})
@@ -180,17 +246,31 @@ export function createArt(leave){
     return outward(t('Search Google Arts & Culture','Bei Google Arts & Culture suchen'),'https://artsandculture.google.com/search?q='+encodeURIComponent(words))
   }
   const strip=(title,works)=>works.length&&make('section','more',make('h3','',title),make('div','works',...works.map(w=>tile({x:w}))))
+  // Height and width, where a museum gives them for what the picture shows.
+  function measures(x){
+    if(x.about)return
+    const [h,w]=x.cm,number=v=>v.toLocaleString(language==='de'?'de-DE':'en-GB')
+    return w?number(h)+' × '+number(w)+' cm':t('Height ','Höhe ')+number(h)+' cm'
+  }
+  function beside(x){
+    const [height,width]=x.cm
+    if(x.about||x.k==='v'||x.k==='b'||x.k==='t'&&!width)return
+    const [w,h]=x.cut||x.s
+    return make('div','besideYou',trueSize({height,width:width||height*w/h,stands:stands(x),src:'./art/'+(x.cut?'cut/'+x.id:'works/'+x.id+'-s')+'.webp'}),
+      make('small','',Math.max(height,width||0)<45?t('In true proportion to a hand','Im wahren Verhältnis zu einer Hand'):t('In true proportion to a visitor 1.70 m tall','Im wahren Verhältnis zu einem Besucher von 1,70 m')))
+  }
   function workPage(x){
-    const museum=data.museums[x.m],frame=button('frame',()=>startSlides(x),image('works/'+x.id,nameOf(x)))
+    const museum=data.museums[x.m],frame=button('frame',()=>startSlides(x),framed(x,true))
     frame.setAttribute('aria-label',t('Large view','Große Ansicht'))
     const others=x.person.works.filter(w=>w!==x)
     return [make('figure','',frame,watch(x,'primary watch'),creditOf(x.p,data.licences)),make('div','artText',
-      make('p','kicker',yearText(x)),make('h2','',nameOf(x)),
+      make('p','kicker',[yearText(x),measures(x)].filter(Boolean).join(' · ')),make('h2','',nameOf(x)),
       x.known&&button('byLine',()=>show(x.person),facePath(x.person)&&image(facePath(x.person)+'-s'),make('span','',make('strong','',nameOf(x.person)),make('small','',dates(x.person)))),
       make('p','',t(...x.t)),
       museum&&make('div','museum',icon(Landmark),make('div','',make('small','',t('Today','Heute')),make('strong','',t(...museum.n)),make('span','',t(...museum.c)))),
-      make('div','artLinks',toMap(x),museum&&(x.url||museum.url)&&outward(x.url?t('Page of the museum','Seite des Museums'):t('Museum website','Website des Museums'),x.url||museum.url),google(x))),
-      strip(x.known?t('More by ','Mehr von ')+nameOf(x.person):t('More from this time','Mehr aus dieser Zeit'),others.slice(0,x.known?9:6))]
+      make('div','artLinks',toMap(x),museum&&(x.url||museum.url)&&outward(x.url?t('Page of the museum','Seite des Museums'):t('Museum website','Website des Museums'),x.url||museum.url),google(x)),beside(x)),
+      strip(x.known?t('More by ','Mehr von ')+nameOf(x.person):t('More from this time','Mehr aus dieser Zeit'),others.slice(0,x.known?9:6)),
+      strip(t(`Also in hall ${x.hall.number}, `,`Auch in Saal ${x.hall.number}, `)+t(...x.hall.n),x.hall.w.filter(w=>w!==x&&w.by!==x.by).slice(0,9))]
   }
   function listen(id){
     const piece=recordings.find(p=>p.id===id)
@@ -240,8 +320,11 @@ export function createArt(leave){
       after.disabled=around===found.length-1
       bar.append(before,after)
     }
+    // The page of a work has the wall of its hall.
+    one.classList.toggle('onWall',!x.kind)
+    if(!x.kind)one.style.setProperty('--wall',x.hall.c)
     one.replaceChildren(bar,make('div',x.kind?'personPage':'artPage',...x.kind?aboutPerson(x):workPage(x)))
-    wall.hidden=tools.hidden=true
+    wall.hidden=tools.hidden=plan.el.hidden=true
     one.hidden=false
     one.scrollTop=0
     one.focus({preventScroll:true})
@@ -280,9 +363,12 @@ export function createArt(leave){
     draw()
     slides.focus()
   }
-  function draw(){
-    const x=shown[slide],src=picture(x),figure=q('.slides figure'),img=src&&image(src,nameOf(x))
-    figure.replaceChildren(img||initials(x))
+  function draw(same){
+    const x=shown[slide],src=picture(x),figure=q('.slides figure'),img=!same&&src&&Object.assign(image(src,nameOf(x)),{draggable:false})
+    if(!same){
+      figure.replaceChildren(img||initials(x))
+      zoom.reset()
+    }
     const credit=x.p||x.works?.[0]?.p,museum=data.museums[x.m]
     q('.slideText').replaceChildren(make('h2','',nameOf(x)),make('p','kicker',x.kind?dates(x):[x.known&&nameOf(x.person),yearText(x),museum&&t(...museum.n)+', '+t(...museum.c)].filter(Boolean).join(' · ')),make('p','',t(...x.t)),
       x.pieces?.length?make('p','',x.pieces.map(p=>nameOf(p)+' ('+yearText(p)+')').join(' · ')):'',credit?creditOf(credit,data.licences):'')
@@ -309,7 +395,8 @@ export function createArt(leave){
   }
   q('[data-slides]').onclick=()=>startSlides()
   q('[data-end]').onclick=endSlides
-  q('[data-play]').onclick=()=>{playing=!playing;draw()}
+  q('[data-play]').onclick=()=>{playing=!playing;draw(true)}
+  q('[data-zoom]').onclick=zoom.toggle
   for(const b of slides.querySelectorAll('[data-by]'))b.onclick=()=>turn(+b.dataset.by)
   search.oninput=choice.onchange=()=>{filter();wall.scrollTop=0}
   const back=()=>{
@@ -324,7 +411,7 @@ export function createArt(leave){
     if(e.key==='Escape'&&back())e.preventDefault()
     if(slides.hidden||!['ArrowLeft','ArrowRight',' '].includes(e.key)||e.target.closest('button')&&e.key===' ')return
     e.preventDefault()
-    if(e.key===' '){playing=!playing;draw()}
+    if(e.key===' '){playing=!playing;draw(true)}
     else turn(e.key==='ArrowLeft'?-1:1)
   })
   el.addEventListener('close',()=>{
