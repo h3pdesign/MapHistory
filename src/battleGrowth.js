@@ -93,7 +93,7 @@ void main(){${vertex}p=laidDown(p,g);gl_Position=projectionMatrix*viewMatrix*vec
  * @param at turns plan coordinates into [x, z]
  * @param cover {data, width, height} of the picture with woods, houses and water
  */
-export function growth(scene,uniforms,{at,plan,cover,scene:{season,trees=['leaf'],houses='plaster',snow},phone,random=dice(4242)}){
+export function growth(scene,uniforms,{at,plan,cover,scene:{season,trees=['leaf'],houses='plaster',snow,shore=0},phone,random=dice(4242)}){
   const all=[],shared={...uniforms}
   const [treeLook,treeShadow]=materials(shared,true),[houseLook,houseShadow]=materials(shared,false)
   const read=(x,y,k)=>cover.data[(Math.min(cover.height-1,Math.max(0,Math.floor(y/plan.height*cover.height)))*cover.width+Math.min(cover.width-1,Math.max(0,Math.floor(x/1200*cover.width))))*4+k]
@@ -135,6 +135,8 @@ export function growth(scene,uniforms,{at,plan,cover,scene:{season,trees=['leaf'
   const loose=phone?350:1000
   for(let i=0;i<loose;i++){
     const x=random()*1200,y=random()*plan.height,village=read(x,y,1)>40
+    // None on the beach
+    if(shore&&[.4,.8,1.2].some(k=>read(x+k*shore*.35,y-k*shore,2)>60))continue
     if(read(x,y,2)<60&&(village||random()<(season==='desert'?.03:.3)))wood.push([x,y,3.6+random()*2.6])
   }
   for(const [x,y,size] of wood){
