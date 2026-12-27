@@ -1,5 +1,6 @@
-import {createElement,ArrowLeft,ArrowRight,Box,FlaskConical,Play} from 'lucide'
+import {createElement,Atom,ArrowLeft,ArrowRight,Box,FlaskConical,Play} from 'lucide'
 import {language} from './i18n.js'
+import {links,openLink} from './links.js'
 import {fields,halls,within} from './scienceData.js'
 import {labs,labsIn} from './scienceLabs.js'
 import {formula,raised} from './formula.js'
@@ -138,6 +139,7 @@ export function hallOf(field,{rows,measured,view,open,enter,rests,openLab,openEx
   // Its wall comes from the colour of the field, as on the plan.
   el.style.removeProperty('--wall')
   if(field.id==='astronomy')el.append(starDoor(enterSky))
+  if(field.id==='chemistry')el.append(make('div','sciWallHead',button('sciOwn',()=>openLink(links.chemistry),createElement(Atom),t('All elements and a laboratory: the museum of chemistry','Alle Elemente und ein Labor: das Museum der Chemie'))))
   const more=button('sciOwn',()=>openLab(chosen),createElement(FlaskConical),t('About this discovery','Zu dieser Entdeckung'))
   let chosen
   const chips=own.map(lab=>button('',()=>pick(lab,true),lab.space?make('small','','3D'):null,of(lab.title)))
