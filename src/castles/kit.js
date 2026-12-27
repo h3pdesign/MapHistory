@@ -41,6 +41,8 @@ export function outline(kind,w,h){
   const a=w/2
   if(kind==='slit')return [[-a,0],[a,0],[a,h],[-a,h]]
   if(kind==='rect')return [[-a,0],[a,0],[a,h],[-a,h]]
+  // A shallow arch over a straight opening.
+  if(kind==='segment'){const r=w*.2,R=(a*a+r*r)/2/r,e=Math.asin(a/R);return [[-a,0],[a,0],...Array.from({length:7},(_,i)=>{const t=e*(1-i/3);return [R*Math.sin(t),h-R+R*Math.cos(t)]})]}
   const rise=kind==='round'?a:w*.86,n=5,right=[],spring=h-rise
   // A pointed arch: each side is a part of a circle around the other foot.
   for(let i=0;i<=n;i++){

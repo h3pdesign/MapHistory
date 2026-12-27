@@ -1416,3 +1416,1210 @@ Pomodon | ports | 1945-06-12 | 1945-09-11 | struck 1970-08
 Remora | ports | 1945-07-12 | 1946-01-03 | gr 1973-10-29
 Sarda | ports | 1945-08-24 | 1946-04-19 | struck 1964-06
 Spinax | ports | 1945-11-25 | 1946-09-20 | paid 1969-10-11
+
+# Auxiliaries, landing ships, gunboats, cutters, minesweepers and submarine chasers
+@auxlost https://history.navy.mil/research/histories/ship-histories/casualties-navy-and-coast-guard-ships.html US Navy, Casualties: Navy and Coast Guard vessels sunk or damaged beyond repair
+@uscg https://www.history.uscg.mil/Browse-by-Topic/Assets/Water/All/Cutters-65-ft-or-greater/ US Coast Guard Historian’s Office, cutters
+@npalg https://www.navypedia.org/ships/usa/us_cg_algonquin.htm Navypedia, 165 foot cutters of the Algonquin class
+@nptam https://www.navypedia.org/ships/usa/us_cg_tampa.htm Navypedia, cutters of the Tampa class
+@npwin https://www.navypedia.org/ships/usa/us_cg_wind.htm Navypedia, icebreakers of the Wind class
+% pasb | Beaumont, Pennsylvania Shipyards | Beaumont, Pennsylvania Shipyards
+% mathis | Camden, John H. Mathis | Camden, John H. Mathis
+% stnd | New York, Standard Shipbuilding | New York, Standard Shipbuilding
+% ches | Chester Shipbuilding | Chester Shipbuilding
+% geps | New York, Gas Engine and Power and Seabury | New York, Gas Engine and Power and Seabury
+% lasb | San Pedro, Los Angeles Shipbuilding | San Pedro, Los Angeles Shipbuilding
+% toddn | New York, Todd Shipyard | New York, Todd Shipyard
+% psbd | Seattle, Puget Sound Bridge and Dredging | Seattle, Puget Sound Bridge and Dredging
+% spar | Sparrows Point, Bethlehem Steel | Sparrows Point, Bethlehem Steel
+% mary | Sparrows Point, Maryland Steel | Sparrows Point, Maryland Steel
+% csc | Wilmington, California, Consolidated Steel | Wilmington (Kalifornien), Consolidated Steel
+% cal | Wilmington, California, California Shipbuilding | Wilmington (Kalifornien), California Shipbuilding
+% oreg | Portland, Oregon Shipbuilding | Portland, Oregon Shipbuilding
+% ncsb | Wilmington, North Carolina Shipbuilding | Wilmington, North Carolina Shipbuilding
+% moore | Oakland, Moore Dry Dock | Oakland, Moore Dry Dock
+% geng | Alameda, General Engineering | Alameda, General Engineering
+% will | Portland, Willamette Iron and Steel | Portland, Willamette Iron and Steel
+% wins | Winslow, Washington, Winslow Marine Railway | Winslow (Washington), Winslow Marine Railway
+% assoc | Seattle, Associated Shipbuilders | Seattle, Associated Shipbuilders
+% sav | Savannah Machine and Foundry | Savannah Machine and Foundry
+% lwash | Houghton, Washington, Lake Washington Shipyards | Houghton (Washington), Lake Washington Shipyards
+% unit | Alameda, United Engineering | Alameda, United Engineering
+% comm | Portland, Commercial Iron Works | Portland, Commercial Iron Works
+% kiang | Shanghai, Kiangnan Dock | Shanghai, Kiangnan Dock
+% alab | Mobile, Alabama Dry Dock | Mobile, Alabama Dry Dock
+% balt | Baltimore Dry Dock | Baltimore Dry Dock
+% pusey | Wilmington, Pusey and Jones | Wilmington, Pusey and Jones
+% njdd | Elizabeth, New Jersey Dry Dock | Elizabeth, New Jersey Dry Dock
+% mvb | Evansville, Missouri Valley Bridge | Evansville, Missouri Valley Bridge
+% jeff | Jeffersonville Boat and Machine | Jeffersonville Boat and Machine
+% cbi | Seneca, Illinois, Chicago Bridge and Iron | Seneca (Illinois), Chicago Bridge and Iron
+% abc | Ambridge, American Bridge | Ambridge, American Bridge
+% nash | Nashville Bridge | Nashville Bridge
+% jak | Oyster Bay, Jakobson | Oyster Bay, Jakobson
+% penj | Camden, Penn-Jersey Shipbuilding | Camden, Penn-Jersey Shipbuilding
+% cons | New York, Consolidated Shipbuilding | New York, Consolidated Shipbuilding
+% albi | Portland, Albina Engine | Portland, Albina Engine
+% smith | Sturgeon Bay, Leathem D. Smith | Sturgeon Bay, Leathem D. Smith
+% sull | New York, Sullivan Dry Dock | New York, Sullivan Dry Dock
+% lawl | Boston, George Lawley | Boston, George Lawley
+% lude | Stamford, Luders Marine | Stamford, Luders Marine
+% gibb | Jacksonville, Gibbs Gas Engine | Jacksonville, Gibbs Gas Engine
+% ford | Detroit, Ford Motor Company | Detroit, Ford Motor Company
+% ucw | Oakland, Union Construction | Oakland, Union Construction
+% rich | Richmond, California, Kaiser | Richmond (Kalifornien), Kaiser
+% dravp | Pittsburgh, Dravo | Pittsburgh, Dravo
+% fish | Detroit, Fisher Boat Works | Detroit, Fisher Boat Works
++ cg | Handed over to the Coast Guard | An die Küstenwache übergeben
++ chinar | Handed over to China | An China übergeben
++ mexi | Handed over to Mexico | An Mexiko übergeben
++ philn | Handed over to the Philippines | An die Philippinen übergeben
++ korea | Handed over to South Korea | An Südkorea übergeben
++ vietn | Handed over to South Vietnam | An Südvietnam übergeben
++ domin | Handed over to the Dominican Republic | An die Dominikanische Republik übergeben
++ indon | Handed over to Indonesia | An Indonesien übergeben
++ kamid | Lost after a kamikaze hit | Nach einem Kamikazetreffer verloren
++ bikini | Sunk by the atomic bomb at Bikini | Durch die Atombombe vor Bikini versenkt
++ suic | Sunk by a Japanese explosive boat | Von einem japanischen Sprengboot versenkt
++ glide | Sunk by a German guided bomb | Von einer deutschen Lenkbombe versenkt
++ west | Lost in the explosion at West Loch, Pearl Harbor | Bei der Explosion im West Loch, Pearl Harbor, verloren
++ typh | Lost in a typhoon | In einem Taifun verloren
++ reef | Sunk as an artificial reef | Als künstliches Riff versenkt
++ loan | Lent to the Soviet Union | An die Sowjetunion verliehen
++ vanish | Sold and lost with all hands on her way | Verkauft und unterwegs mit der ganzen Besatzung verschollen
++ ownf | Sunk by mistake by an American steamer | Irrtümlich von einem amerikanischen Dampfer versenkt
+
+! usa usa48
+= auxiliary | proteus13 | Collier | Kohlendampfer | 159.2 x 19 | 158 | danfs auxlost
+rig Steam engines, 14 knots | Dampfmaschinen, 14 Knoten
+arms 4x4in
+? They followed the coal-burning fleet and loaded its bunkers with clamshell buckets that ran on wires between the towers. Jupiter, their sister, became the first American aircraft carrier, the Langley. Proteus and Nereus, sold in 1941, vanished with their crews like the Cyclops. | Sie folgten der kohlebefeuerten Flotte und füllten ihre Bunker mit Greifern, die an Seilen zwischen den Türmen liefen. Ihre Schwester Jupiter wurde zum ersten amerikanischen Flugzeugträger, der Langley. Proteus und Nereus, 1941 verkauft, verschwanden mit ihren Besatzungen wie die Cyclops.
+Neptune (AC-8) | mary | 1911-01-21 | 1911-09-20 | paid 1922-06-28, sold 1939-04-18
+Proteus (AC-9) | nn | 1912-09-14 | 1913-07-09 | paid 1924-03-25, vanish 1941-11
+Nereus (AC-10) | nn | 1913-04-26 | 1913-09-10 | paid 1922-06-30, vanish 1941-12
+Orion (AC-11) | mary | 1912-03-23 | 1912-07-29 | sold 1933-08-30
+Jason (AC-12) | mary | 1912-11-16 | 1913-06-26 | paid 1932-06-30, struck 1936-05-19
+
+! usa usa48
+= auxiliary | kanawha15 | Oiler | Öltanker | 145.2 x 17.1 | 150 | danfs auxlost
+rig Steam or diesel engines, 14 knots | Dampf- oder Dieselmaschinen, 14 Knoten
+arms 2x5in;4x3in aa
+? The first tankers built for the Navy, when the new battleships began to burn oil instead of coal. | Die ersten für die Marine gebauten Tanker, als die neuen Schlachtschiffe Öl statt Kohle zu verbrennen begannen.
+Kanawha | mare | 1914-07-11 | 1915-06-05 | air 1943-04-08
+Cuyama | mare | 1916-06-17 | 1917-04-02 | paid 1946-04-12
+
+! usa usa48
+= auxiliary | patoka21 | Patoka-class oiler | Öltanker der Patoka-Klasse | 145.5 x 18.3 | 168 | danfs auxlost
+rig Steam engine, 11 knots | Dampfmaschine, 11 Knoten
+arms 2x5in;2x3in aa
+? Tankers of the years after the First World War. Slow and old, they carried the oil of the Navy again from 1941 on. | Tanker aus den Jahren nach dem Ersten Weltkrieg. Langsam und alt brachten sie ab 1941 wieder das Öl der Marine.
+Brazos | bost | 1919-05-01 | 1919-10-01 | paid 1945-02-08
+Neches | bost | 1920-06-02 | 1920-10-25 | sub 1942-01-23
+Ramapo | nn | 1919-09-11 | 1919-11-15 | struck 1946-01-21
+Rapidan | nn | 1919-10-25 | 1922-01-01 | struck 1946-10-29
+Salinas | nn | 1920-05-05 |  | paid 1946-01-16, struck 1946-02-26
+Sapelo | nn | 1919-12-24 | 1920-02-19 | paid 1945-11-13
+Trinity | nn | 1920-07-03 | 1920-09-04
+Tippecanoe | nn | 1920-06-05 | 1940-03-06 | struck 1946-04-12
+
+! usa usa48
+= auxiliary | cimarron39 | Fleet oiler | Flottentanker | 168.6 x 22.9 | 304 | danfs auxlost
+rig Steam turbines, 18 knots | Dampfturbinen, 18 Knoten
+arms 1x5in;4x3in aa;8x40mm aa;8x20mm aa
+? Fast tankers that kept up with the carriers and filled two ships at once in motion. Without them the fleet could not have fought across the Pacific. The ships taken over from the oil companies were up to 16 m shorter; the model shows the Cimarron class. | Schnelle Tanker, die mit den Trägern mithielten und in Fahrt zwei Schiffe zugleich betankten. Ohne sie hätte die Flotte nicht über den Pazifik hinweg kämpfen können. Die von den Ölgesellschaften übernommenen Schiffe waren bis zu 16 m kürzer, das Modell zeigt die Cimarron-Klasse.
+Cimarron | sun | 1939-01-07 | 1939-03-20
+Platte | spar | 1939-07-08 | 1939-12-01
+Sabine | spar | 1940-04-27 | 1940-12-05
+Salamonie | nn | 1940-09-18 | 1941-04-28 | paid 1968-12-20, struck 1969-09-02
+Kaskaskia | nn | 1939-09-29 | 1940-10-29 | paid 1967-12-10
+Guadalupe | nn | 1940-01-26 | 1941-06-19
+Chicopee | sun | 1941 | 1942-02-09 | paid 1946-07-01, sold 1946-07-01
+Housatonic | sun | 1941 |  | paid 1946-03-11, sold 1947-10-14
+Merrimack | spar | 1941-07-01 | 1942-02-04 | paid 1954-12-20, struck 1959-02-04
+Kankakee | spar | 1942-01-24 | 1942-05-04 | paid 1965-08-10
+Lackawanna | spar | 1942-05-16 | 1942-07-10 | paid 1946-02-14
+Monongahela | sun | 1942 | 1942-09-11 | paid 1957-08-22, struck 1959-02-01
+Tappahannock | sun | 1942-04-18 | 1942-06-22
+Neshanic | spar | 1942-10-31 | 1943-02-20 | paid 1945-12-19, struck 1946-06-28
+Niobrara | spar | 1942-11-28 | 1943-03-13 | paid 1969-12-01
+Millicoma | sun | 1943-01-21 | 1943-03-05 | paid 1946-02-21, struck 1946-03-12
+Saranac | sun | 1942-12-21 | 1943-02-22 | struck 1956-03-26
+Neosho (AO-48) | spar | 1941-12-23 | 1942-09-16 | struck 1946-01-03
+Ashtabula | spar | 1943-05-22 | 1943-08-07
+Cacapon | spar | 1943-06-12 | 1943-09-21
+Caliente | spar | 1943-08-25 | 1943-10-22
+Chikaskia | spar | 1942-10-02 | 1943-11-10
+Elokomin | spar | 1943-10-19 | 1943-11-30
+Aucilla | spar | 1943-11-20 | 1943-12-22
+Marias | spar | 1943-12-21 | 1944-02-12
+Manatee | spar | 1944-02-18 | 1944-04-06
+Nantahala | spar | 1944-04-29 | 1944-06-19
+Severn | spar | 1944-05-31 | 1944-07-19
+Taluga | spar | 1944-07-10 | 1944-08-25
+Chipola | spar | 1944-10-21 | 1944-11-30
+Tolovana | spar | 1945-01-06 | 1945-02-24
+Allagash | spar | 1945-04-14 | 1945-08-21
+Caloosahatchee | spar | 1945-06-02 | 1945-10-10 | paid 1990-02-28
+Canisteo | spar | 1945-07-06 | 1945-12-03 | paid 1989-10-02
+Chukawan | spar | 1945-08-28 | 1946-01-22
+
+! usa usa48
+= auxiliary | vestal09 | Repair ship | Werkstattschiff | 142 x 18.4 | 466 | danfs auxlost
+rig Steam engines, 16 knots | Dampfmaschinen, 16 Knoten
+arms 2x5in;4x3in aa;4x40mm aa
+? Built as colliers and rebuilt in 1913 as floating workshops with foundry, smithy and machine shop. | Als Kohlendampfer gebaut und 1913 zu schwimmenden Werkstätten mit Gießerei, Schmiede und Maschinenhalle umgebaut.
+Prometheus | mare | 1908-12-05 | 1910-01-15 | paid 1946-07-01, struck 1946-07-31
+
+! usa usa48
+= auxiliary | medusa24 | Repair ship | Werkstattschiff | 147.4 x 21.4 | 512 | danfs auxlost
+rig Steam turbines, 16 knots | Dampfturbinen, 16 Knoten
+arms 4x5in;4x3in aa
+? The first ship the Navy built as a floating workshop. At Pearl Harbor her gunners shot down two aircraft and fired on a midget submarine. | Das erste Schiff, das die Marine als schwimmende Werkstatt baute. In Pearl Harbor schossen ihre Kanoniere zwei Flugzeuge ab und feuerten auf ein Kleinst-U-Boot.
+Medusa (AR-1) | puget | 1923-04-16 | 1924-09-18
+
+! usa usa48
+= auxiliary | vulcan41 | Vulcan-class repair ship | Werkstattschiff der Vulcan-Klasse | 161.4 x 22.4 | 1,297 / 1.297 | danfs auxlost
+rig Steam turbines, 19 knots | Dampfturbinen, 19 Knoten
+arms 4x5in;8x40mm aa;23x20mm aa
+? Large workshops for the whole fleet, able to mend a torn hull far from any yard. They served into the 1980s and 1990s. | Große Werkstätten für die ganze Flotte, die auch einen aufgerissenen Rumpf fern jeder Werft flicken konnten. Sie dienten bis in die 1980er und 1990er Jahre.
+Vulcan | nysb | 1940-12-14 | 1941-06-14 | paid 1991-09-30
+Ajax (AR-6) | lasb | 1942-08-22 | 1943-10-30 | paid 1986-12-31
+Hector | lasb | 1942-11-11 | 1944-02-07 | paid 1987-03-31
+Jason (ARH-1) | lasb | 1943-04-03 | 1944-06-19 | paid 1995-06-24
+
+! usa usa
+= auxiliary | dixie93 | Destroyer tender | Zerstörertender | 123.9 x 14.7 | 224 | danfs auxlost
+rig Steam engine, 14 knots | Dampfmaschine, 14 Knoten
+arms 2x3in
+? Fast freighters of the Morgan Line, bought in 1898 as auxiliary cruisers for the war with Spain. In the First World War they were mother ships of the destroyers, the Dixie at Queenstown in Ireland. | Schnelle Frachter der Morgan Line, 1898 als Hilfskreuzer für den Krieg gegen Spanien gekauft. Im Ersten Weltkrieg waren sie Mutterschiffe der Zerstörer, die Dixie in Queenstown in Irland.
+Dixie (AD-1) | nn | 1893 | 1898-04-19 | sold 1922-09-25
+Prairie (AD-5) | cramp | 1890 | 1898-04-08 | sold 1923-06-22
+
+! usa usa48
+= auxiliary | melville15 | Tender | Tender | 127.2 x 16.6 | 397 | danfs auxlost
+rig Steam turbines, 15 knots | Dampfturbinen, 15 Knoten
+arms 4x5in;1x3in
+? Mother ships with workshops, stores and bunks. The Melville cared for the American destroyers at Queenstown in 1917, the smaller Bushnell for submarines in Bantry Bay. | Mutterschiffe mit Werkstätten, Lagern und Kojen. Die Melville versorgte 1917 die amerikanischen Zerstörer in Queenstown, die kleinere Bushnell U-Boote in der Bantry Bay.
+Melville | nysb | 1915-03-02 | 1915-12-03 | paid 1946-08-09, struck 1947-04-23
+Bushnell (AS-2) | moran | 1915-02-09 | 1915-11-24 | paid 1946-09-13
+
+! usa usa48
+= auxiliary | dobbin24 | Dobbin-class destroyer tender | Zerstörertender der Dobbin-Klasse | 147.4 x 18.6 | 589 | danfs auxlost
+rig Steam turbines, 16 knots | Dampfturbinen, 16 Knoten
+arms 8x5in;4x3in aa
+? Both lay at Pearl Harbor with their destroyers alongside on 7 December 1941. A bomb that just missed the Dobbin killed men at one of her guns. | Beide lagen am 7. Dezember 1941 mit ihren Zerstörern in Pearl Harbor. Eine Bombe, die die Dobbin knapp verfehlte, tötete Männer an einem ihrer Geschütze.
+Dobbin | phil | 1921-05-05 | 1924-07-23 | paid 1946-09-27
+Whitney | bost | 1923-10-12 | 1924-09-02 | paid 1946-10-22, sold 1948-03-18
+
+! usa usa48
+= auxiliary | dixie40 | Dixie-class destroyer tender | Zerstörertender der Dixie-Klasse | 161.7 x 22.3 | 1,262 / 1.262 | danfs auxlost
+rig Steam turbines, 18 knots | Dampfturbinen, 18 Knoten
+arms 4x5in;8x40mm aa;20x20mm aa
+? A town in one hull: foundry, dentist, bakery and torpedo shop for a whole flotilla. The Dixie served for 42 years. | Eine Stadt in einem Rumpf: Gießerei, Zahnarzt, Bäckerei und Torpedowerkstatt für eine ganze Flottille. Die Dixie diente 42 Jahre.
+Dixie (AD-14) | nysb | 1939-05-27 | 1940-04-25 | paid 1982-06-15
+Prairie (AD-15) | nysb | 1939-12-09 | 1940-08-05 | paid 1993-03-26
+Piedmont | tampa | 1942-12-07 | 1944-01-05 | turk 1982-10-18
+Sierra | tampa | 1943-02-23 | 1944-03-20 | paid 1993-10-15
+Yosemite | tampa | 1943-05-16 | 1944-03-25 | paid 1994-01-27, fired 2003-11-18
+
+! usa usa48
+= auxiliary | fulton41 | Fulton-class submarine tender | U-Boot-Tender der Fulton-Klasse | 161.4 x 22.4 | 1,300 / 1.300 | danfs auxlost
+rig Diesel engines, electric drive, 15 knots | Dieselmotoren, elektrischer Antrieb, 15 Knoten
+arms 4x5in;8x40mm aa;23x20mm aa
+? They lay at Midway, Fremantle, Guam and Majuro and made the boats ready again between two patrols. The Fulton brought home 1,900 survivors of the Yorktown in June 1942. | Sie lagen in Midway, Fremantle, Guam und Majuro und machten die Boote zwischen zwei Fahrten wieder bereit. Die Fulton brachte im Juni 1942 1.900 Überlebende der Yorktown heim.
+Fulton | mare | 1940-12-27 | 1941-09-12 | paid 1991-09-30
+Sperry | moore | 1941-12-17 | 1942-05-01 | paid 1982-09-30
+Bushnell (AS-15) | mare | 1942-09-14 | 1943-04-10 | paid 1970-06-30, fired 1983-06-03
+Howard W. Gilmore | mare | 1943-09-16 | 1944-05-24 | paid 1980-09-30
+Nereus (AS-17) | mare | 1945-02-12 | 1945-10-27 | paid 1971-10-27
+Orion (AS-18) | moore | 1942-06-24 | 1943-09-30 | paid 1993-09-30
+Proteus (AS-19) | moore | 1942-11-12 | 1944-01-31 | paid 1992-07-11
+
+! usa usa48
+= auxiliary | curtiss40 | Curtiss-class seaplane tender | Flugzeugtender der Curtiss-Klasse | 160.7 x 21.1 | 1,195 / 1.195 | danfs auxlost
+rig Steam turbines, 19 knots | Dampfturbinen, 19 Knoten
+arms 4x5in;14x40mm aa;12x20mm aa
+? The first ships built to serve flying boats, with a hangar and a wide deck aft. The Albemarle looked after the Catalinas over the Atlantic. | Die ersten Schiffe, die für Flugboote gebaut wurden, mit Hangar und breitem Achterdeck. Die Albemarle versorgte die Catalinas über dem Atlantik.
+Albemarle (AV-5) | nysb | 1940-07-13 | 1940-12-20
+
+! usa usa48
+= auxiliary | currituck44 | Currituck-class seaplane tender | Flugzeugtender der Currituck-Klasse | 164.7 x 21.1 | 1,247 / 1.247 | danfs auxlost
+rig Steam turbines, 19 knots | Dampfturbinen, 19 Knoten
+arms 4x5in;20x40mm aa;20x20mm aa
+? Floating airfields for flying boats. The Norton Sound became the Navy’s ship for trials of rockets and missiles after the war. | Schwimmende Flugplätze für Flugboote. Die Norton Sound wurde nach dem Krieg zum Versuchsschiff der Marine für Raketen und Lenkwaffen.
+Currituck | phil | 1943-09-11 | 1944-06-26
+Norton Sound | lasb | 1943-11-28 | 1945-01-08 | paid 1986-12-11
+Pine Island | lasb | 1944-02-26 | 1945-04-26
+Salisbury Sound | lasb | 1944-06-18 | 1945-11-26 | sold 1972-02-07
+
+! usa usa48
+= auxiliary | barnegat41 | Barnegat-class small seaplane tender | Kleiner Flugzeugtender der Barnegat-Klasse | 95 x 12.5 | 215 | danfs auxlost
+rig Diesel engines, 18 knots | Dieselmotoren, 18 Knoten
+arms 2x5in;4x40mm aa;8x20mm aa
+? Small enough for a lagoon, with fuel and bombs for a squadron of Catalinas. After the war many served the Coast Guard as weather ships, others Norway, Italy, Greece and South Vietnam. | Klein genug für eine Lagune, mit Treibstoff und Bomben für eine Staffel Catalinas. Nach dem Krieg dienten viele der Küstenwache als Wetterschiffe, andere Norwegen, Italien, Griechenland und Südvietnam.
+Barnegat | puget | 1941-05-23 | 1941-07-03 | paid 1946-05-17
+Biscayne | puget | 1941-05-23 | 1941-07-03 | cg 1946-07-19
+Casco | puget | 1941-11-15 | 1941-12-27 | cg 1949-04-19
+Mackinac | puget | 1941-11-15 | 1942-01-24 | cg 1949
+Humboldt | bost | 1941-03-17 | 1941-10-07 | cg 1949-01-24
+Matagorda | bost | 1941-03-18 | 1941-12-16 | cg 1949-03-07
+Absecon | lwash | 1942-03-08 | 1943-01-28 | cg 1949-01-05, vietn 1972-07-15
+Chincoteague | lwash | 1942-04-15 | 1943-04-12 | cg 1949-03-07, vietn 1972-06-21
+Coos Bay | lwash | 1942-05-15 | 1943-05-15 | cg 1949-01-05
+Half Moon | lwash | 1942-07-12 | 1943-06-15 | cg 1948
+Rockaway | assoc | 1942-02-14 | 1943-01-06 | cg 1948-12-24
+San Pablo (AVP-30) | assoc | 1942-03-31 | 1943-03-15 | paid 1969-05-29, struck 1969-06-01
+Unimak | assoc | 1942-05-27 | 1943-12-31 | cg 1948-09-14
+Yakutat | assoc | 1942-07-02 | 1944-03-31 | cg 1948, vietn 1971-01-10
+Barataria | lwash | 1943-10-02 | 1944-08-13 | cg 1948
+Bering Strait | lwash | 1944-01-15 | 1944-07-19 | cg 1948-09-14, vietn 1971-01-01
+Castle Rock | lwash | 1944-03-11 | 1944-10-08 | cg 1948-09-16, vietn 1971-12-21
+Cook Inlet | lwash | 1944-05-13 | 1944-11-05 | cg 1948-09-20, vietn 1971-12-21
+Corson | lwash | 1944-07-16 | 1944-12-03 | paid 1956-03-09
+Duxbury Bay | lwash | 1944-10-02 | 1944-12-31
+Gardiners Bay | lwash | 1944-12-02 | 1945-02-11 | no 1958-05-17
+Floyds Bay | lwash | 1945-01-28 | 1945-03-25
+Greenwich Bay | lwash | 1945-03-17 | 1945-05-20 | struck 1966-07-01
+Onslow (AVP-48) | lwash | 1942-09-20 | 1943-12-22 | paid 1960-04-22, philn 1960-10-18
+Orca | lwash | 1942-10-04 | 1944-01-23
+Rehoboth | lwash | 1942-11-08 | 1944-02-23 | paid 1970-04-15, struck 1970-04-15
+San Carlos (AVP-51) | lwash | 1942-12-20 | 1944-03-21
+Shelikof | lwash | 1943-01-31 | 1944-04-17
+Suisun | lwash | 1943-03-14 | 1944-09-13 | struck 1966-04-01
+Timbalier | lwash | 1943-04-18 | 1946-05-24
+Valcour | lwash | 1943-06-05 | 1946-07-05 | paid 1973-01-15
+
+! usa usa48
+= auxiliary | aroostook17 | Minelayer | Minenleger | 120.4 x 15.9 | 314 | danfs auxlost
+rig Steam turbines, 20 knots | Dampfturbinen, 20 Knoten
+arms 1x5in;2x3in aa;300 mines
+? Built as the coastal steamer Bunker Hill and bought in 1917. In the summer of 1918 she laid her share of the mine barrage between Scotland and Norway, 56,000 American mines in all. In 1919 she waited in the Atlantic for the flying boats that crossed it first. | Als Küstendampfer Bunker Hill gebaut und 1917 gekauft. Im Sommer 1918 legte sie ihren Teil der Minensperre zwischen Schottland und Norwegen, zusammen 56.000 amerikanische Minen. 1919 wartete sie im Atlantik auf die Flugboote, die ihn als erste überquerten.
+Aroostook | cramp | 1907 | 1917-12-07 | paid 1919-10-18
+
+! usa usa48
+= auxiliary | haven44 | Haven-class hospital ship | Lazarettschiff der Haven-Klasse | 158.5 x 21.8 | 564 | danfs auxlost
+rig Steam turbines, 17 knots | Dampfturbinen, 17 Knoten
+? Fast freighters fitted out with 800 beds, operating rooms and cooled air. They reached Japan in 1945 to take home prisoners of war, and lay off Korea and Vietnam later. | Schnelle Frachter, ausgebaut mit 800 Betten, Operationssälen und gekühlter Luft. 1945 holten sie in Japan Kriegsgefangene heim, später lagen sie vor Korea und Vietnam.
+Haven | sun | 1944-06-24 | 1945-05-05
+Benevolence | sun | 1944-07-10 | 1945-05-12
+Tranquillity | sun | 1944-07-25 | 1945-04-24 | struck 1961-09-01
+Consolation | sun | 1944-08-01 | 1945-05-22
+Repose | sun | 1944-08-08 | 1945-05-26
+
+! usa usa48
+= auxiliary | hayes41 | Attack transport | Angriffstransporter | 149.9 x 21.2 | 512 | danfs auxlost
+rig Steam turbine, 18 knots | Dampfturbine, 18 Knoten
+arms 4x3in aa;4x40mm aa;8x20mm aa
+? Passenger ships of the President Lines, taken over before their first voyages round the world. The three Presidents were called the Unholy Four with the Crescent City, and landed Marines from Guadalcanal to Iwo Jima. The Crescent City was built to another design. | Fahrgastschiffe der President Lines, noch vor ihren ersten Weltreisen übernommen. Die drei Presidents hießen mit der Crescent City die Unheiligen Vier und landeten Marineinfanterie von Guadalcanal bis Iwojima. Die Crescent City war nach einem anderen Entwurf gebaut.
+President Jackson | nn | 1940-10-04 | 1941-12-15 | struck 1958-10-01
+President Adams | nn | 1941-01-31 | 1941-11-19 | struck 1958-10-01
+President Hayes | nn | 1940-10-04 | 1941-12-15 | struck 1958-10-01
+
+! usa usa48
+= auxiliary | gilliam44 | Gilliam-class attack transport | Angriffstransporter der Gilliam-Klasse | 129.9 x 17.7 | 283 | danfs auxlost
+rig Steam turbines, electric drive, 17 knots | Dampfturbinen, elektrischer Antrieb, 17 Knoten
+arms 1x5in;8x40mm aa;10x20mm aa
+? Small transports with 23 landing craft in davits and on the hatches. Many ended as targets at Bikini in 1946, where the Gilliam lay almost below the first bomb. | Kleine Transporter mit 23 Landungsbooten in Davits und auf den Luken. Viele endeten 1946 als Ziele vor Bikini, wo die Gilliam fast unter der ersten Bombe lag.
+Gilliam | csc | 1944-03-28 | 1944-08-01 | bikini 1946-07-01
+Appling | csc | 1944-04-09 | 1944-08-22 | paid 1946-12-20
+Audrain | csc | 1944-04-21 | 1944-09-02 | paid 1946-05-15
+Banner | csc | 1944-05-03 | 1944-09-16 | paid 1946-08-27, scutt 1948-02-16
+Barrow | csc | 1944-05-11 | 1944-09-28 | paid 1946-08-28, scutt 1948-05-11
+Berrien | csc | 1944-05-20 | 1944-10-08
+Bladen | csc | 1944-05-31 | 1944-10-18
+Bracken | csc | 1944-06-10 | 1944-10-04
+Briscoe | csc | 1944-06-19 | 1944-10-29
+Brule | csc | 1944-06-30 | 1944-10-31
+Burleson | csc | 1944-07-11 | 1944-11-08
+Butte | csc | 1944-07-20 | 1944-11-22
+Carlisle (APA-69) | csc | 1944-07-30 | 1944-11-29 | bikini 1946-07-01
+Carteret | csc | 1944-08-15 | 1944-12-03 | paid 1946-08-06, scutt 1948-04-19
+Catron | csc | 1944-08-28 | 1944-11-28 | paid 1946-08-29, scutt 1948-05-06
+Clarendon | csc | 1944-09-12 | 1944-12-14 | paid 1946-04-09
+Cleburne | csc | 1944-09-27 | 1944-12-22 | paid 1946-06-07
+Colusa | csc | 1944-10-07 | 1944-12-20 | paid 1946-05-16
+Cortland | csc | 1944-10-18 | 1945-01-01 | paid 1946-12-30
+Crenshaw | csc | 1944-10-27 | 1945-01-04 | paid 1946-04-19
+Crittenden | csc | 1944-11-06 | 1945-01-17
+Cullman | csc | 1944-11-17 | 1945-01-25 | paid 1946-05-22
+Dawson | csc | 1944-11-27 | 1945-02-04 | paid 1946-09-20, scutt 1948-04-19
+Elkhart | csc | 1944-12-05 | 1945-02-08 | paid 1946-04-12
+Fallon | csc | 1944-12-14 | 1945-02-14 | scutt 1948-03-11
+Fergus | csc | 1944-12-24 | 1945-02-20 | paid 1946-06-25
+Fillmore | csc | 1945-01-04 | 1945-02-25 | paid 1947-01-24
+Garrard | csc | 1945-01-13 | 1945-03-03 | sold 1963-06-03
+Gasconade | csc | 1945-01-23 | 1945-03-11 | paid 1946-08-28, scutt 1948-07-21
+Geneva | csc | 1945-01-31 | 1945-03-22 | paid 1947-01-23, struck 1947-02-25
+Niagara (APA-87) | csc | 1945-02-10 | 1945-03-29 | paid 1946-12-12, sold 1950-02-05
+Presidio | csc | 1945-02-17 | 1945-04-09 | paid 1946-06-20, struck 1947-08-01
+
+! usa usa48
+= auxiliary | haskell44 | Haskell-class attack transport | Angriffstransporter der Haskell-Klasse | 138.7 x 18.9 | 536 | danfs auxlost
+rig Steam turbine, 17 knots | Dampfturbine, 17 Knoten
+arms 1x5in;12x40mm aa;10x20mm aa
+? Victory ships turned into transports for 1,560 soldiers and their landing craft. More than a hundred were finished within half a year, in time for Iwo Jima and Okinawa. Of these, only the ones with a sure course of life are listed. | Victory-Schiffe, umgebaut zu Transportern für 1.560 Soldaten und ihre Landungsboote. Mehr als hundert wurden in einem halben Jahr fertig, rechtzeitig für Iwojima und Okinawa. Aufgeführt sind nur solche mit gesichertem Lebenslauf.
+Haskell | cal | 1944-06-13 | 1944-09-11
+Hendry | cal | 1944-06-24 | 1944-09-29 | paid 1946-02-21
+Highlands | cal | 1944-07-08 | 1944-10-05 | paid 1946-02-14
+Hinsdale | cal | 1944-07-22 | 1944-10-15 | paid 1946-04-08, struck 1946-05-01
+Hocking | cal | 1944-08-06 | 1944-10-22 | paid 1946-05-10
+Kenton | cal | 1944-08-21 | 1944-11-01 | paid 1946-03-28, struck 1946-04-12
+Kittson | cal | 1944-08-28 | 1944-11-05 | paid 1946-03-11
+La Grange | cal | 1944-09-01 | 1944-11-11 | paid 1945-10-27
+Lanier | cal | 1944-08-29 | 1944-12-22 | paid 1946-03-05
+Lubbock | kais | 1944-09-25 | 1944-10-18 | struck 1958-10-01
+Gage | oreg | 1944-10-14 | 1944-11-12 | struck 1958-10-01
+Napa | oreg | 1944-08-12 | 1944-10-01
+Newberry | oreg | 1944-08-24 | 1944-10-07 | struck 1946-03-12
+Missoula | rich | 1944-09-06 | 1944-10-27 | struck 1958-10-01
+Sanborn | kais | 1944-08-19 | 1944-10-03 | struck 1960-07-01
+Talladega | rich | 1944-08-17 | 1944-10-31
+Darke | oreg | 1944-08-29 | 1944-10-10 | paid 1946-04-17
+Deuel | oreg | 1944-09-09 | 1944-10-13 | paid 1956-06-27
+Dickens | oreg | 1944-09-08 | 1944-10-18 | paid 1946-05-21
+Mountrail | rich | 1944-09-20 | 1944-11-16
+Navarro | rich | 1944-10-03 | 1944-11-15
+Okaloosa | rich | 1944-10-22 | 1944-11-28 | struck 1958-10-01
+Bosque | cal | 1944-10-28 | 1944-12-17
+Botetourt | cal | 1944-10-19 | 1945-01-31
+Bollinger | kais | 1944-11-19 | 1944-12-09 | paid 1947-04-01
+Bottineau | kais | 1944-11-22 | 1944-12-30 | paid 1955-08-31
+Bronx | oreg | 1945-07-14 | 1945-08-27 | paid 1949-06-30
+Bexar | oreg | 1945-07-25 | 1945-10-09
+Dane | oreg | 1945-08-09 | 1945-10-29
+Glynn | oreg | 1945-08-25 | 1945-10-17 | struck 1960-07-01
+Rockbridge | kais | 1944-10-28 | 1944-11-18 | paid 1968-11-29, struck 1968-12-01
+Rockingham | kais | 1944-11-01 | 1944-11-22 | struck 1958-10-01
+Rockwall | kais | 1944-11-05 | 1945-01-14
+Lavaca | oreg | 1944-11-27 | 1944-12-17 | paid 1947-01-31
+Pickaway | rich | 1944-11-05 | 1944-12-12
+Menard | kais | 1944-10-11 | 1944-10-31 | paid 1955-10-18, struck 1961-09-01
+Montrose (APA-212) | rich | 1944-09-13 | 1944-11-02
+Sarasota | rich | 1944-06-14 | 1944-08-16 | paid 1974-04-28
+Sherburne | rich | 1944-07-10 | 1944-09-20 | struck 1958-10-01
+Telfair | rich | 1944-08-30 | 1944-10-31 | paid 1968
+Magoffin | kais | 1944-10-04 | 1944-10-25 | paid 1968-04-10
+Logan | kais | 1944-09-19 | 1944-10-14 | paid 1955-06-14, struck 1960-07-01
+Lowndes | oreg | 1944-07-18 | 1944-09-14 | paid 1946-04-17
+Karnes | oreg | 1944-11-07 | 1944-12-03 | paid 1946-04-11
+Kershaw | oreg | 1944-11-12 | 1944-12-02
+Bingham | rich | 1944-11-20 | 1944-12-23
+
+! usa usa48
+= auxiliary | tolland44 | Attack cargo ship | Angriffsfrachter | 140 x 19.2 | 395 | danfs auxlost
+rig Steam turbine, 16 knots | Dampfturbine, 16 Knoten
+arms 1x5in;8x40mm aa;16x20mm aa
+? Freighters of the C2 type that carried tanks, guns and ammunition to the beach in their own landing craft. | Frachter vom Typ C2, die Panzer, Geschütze und Munition mit eigenen Landungsbooten an den Strand brachten.
+Tolland | ncsb | 1944-06-26 | 1944-09-04
+Shoshone | ncsb | 1944-07-17 | 1944-09-24 | paid 1946-06-28, struck 1946-07-19
+Southampton (AKA-66) | ncsb | 1944-07-28 | 1944-09-16 | paid 1946-06-21, struck 1946-07-03
+Starr | ncsb | 1944-08-18 | 1944-09-29 | paid 1946-08-10
+Stokes | ncsb | 1944-08-31 | 1944-10-12 | paid 1946-07-09, struck 1946-07-19
+Suffolk (AKA-69) | ncsb | 1944-09-15 | 1944-10-23 | paid 1946-06-27, struck 1946-07-19
+Tate | ncsb | 1944-09-26 | 1944-11-25 | paid 1946-07-10, struck 1946-07-19
+Todd | toddn | 1944-10-10 | 1944-11-30 | paid 1946-06-25, struck 1946-07-19
+Caswell | ncsb | 1944-10-24 | 1944-12-13 | paid 1946-06-19
+New Hanover | ncsb | 1944-10-31 | 1944-12-22
+Lenoir | ncsb | 1944-11-06 | 1944-12-14 | paid 1946-06-13, sold 1947
+Alamance | ncsb | 1944-11-11 | 1944-12-22 | paid 1946-07-06
+Muliphen | fed | 1944-08-26 | 1944-10-23
+Theenim | fed | 1944-10-31 | 1944-12-22 | paid 1946-05-10, struck 1946-05-12
+Whiteside | moore | 1944-06-12 | 1944-09-11
+Whitley (AKA-91) | moore | 1944-06-22 | 1944-09-21 | struck 1973-05-01
+Wyandot | moore | 1944-06-28 | 1944-09-30
+Yancey | moore | 1944-07-08 | 1944-10-11 | paid 1971-01-20, struck 1971-10-01
+Winston | fed | 1944-11-30 | 1945-01-19
+Marquette | fed | 1945-04-29 | 1945-06-20
+Mathews | fed | 1944-12-22 | 1945-03-05 | paid 1968-10-31, struck 1968-11-01
+Merrick | fed | 1945-01-28 | 1945-03-31
+Montague | fed | 1945-02-12 | 1945-04-13
+Rolette | fed | 1945-03-11 | 1945-04-27 | paid 1956-05-01, struck 1960-07-01
+Oglethorpe | fed | 1945-04-15 | 1945-06-06 | struck 1968-11-01
+Union (AKA-106) | ncsb | 1944-11-23 | 1945-04-25
+Vermilion | ncsb | 1944-12-12 | 1945-06-23 | paid 1971-04-13
+Washburn | ncsb | 1944-12-18 | 1945-05-17
+Andromeda (AKA-15) | fed | 1942-12-22 | 1943-04-02 | paid 1956-05-01
+Thuban | fed | 1943-04-26 | 1943-06-10
+Virgo | fed | 1943-06-04 | 1943-07-16 | paid 1971-02-18, sold 1973-11-19
+Achernar | fed | 1943-12-03 | 1944-01-31
+Algol | moore | 1943-02-17 | 1944-07-21
+Arneb | moore | 1943-07-06 | 1944-04-28
+Capricornus | moore | 1943-08-14 | 1944-05-31
+Chara | fed | 1944-03-15 | 1944-06-14 | paid 1959-04-21
+Diphda | fed | 1944-05-11 | 1944-07-08 | paid 1956-05-11
+Leo | fed | 1944-07-29 | 1944-08-30 | paid 1955-02-11, struck 1960-07-01
+Sheliak | fed | 1944-10-17 | 1944-12-01 | paid 1946-05-10, struck 1946-05-21
+
+! usa usa48
+= auxiliary | mckinley43 | Amphibious force flagship | Führungsschiff für Landungen | 140 x 19.2 | 633 | danfs auxlost
+rig Steam turbine, 16 knots | Dampfturbine, 16 Knoten
+arms 2x5in;8x40mm aa;14x20mm aa
+? A freighter full of radios. From here admirals and generals led the landings from Kwajalein to Okinawa, with maps, radar and printing press on board. | Ein Frachter voller Funkgeräte. Von hier leiteten Admirale und Generale die Landungen von Kwajalein bis Okinawa, mit Karten, Radar und Druckerei an Bord.
+Appalachian | fed | 1943-01-29 | 1943-10-02 | paid 1947-05-21
+Blue Ridge | fed | 1943-03-07 | 1943-09-27 | paid 1947-03-14
+Rocky Mount | fed | 1943-03-07 | 1943-10-15 | struck 1960-07-01
+Catoctin | moore | 1943-01-23 | 1943-08-31
+Mount Olympus | ncsb | 1943-10-03 | 1944-05-24 | paid 1956-04-04, struck 1961-06-01
+Wasatch | ncsb | 1943-10-08 | 1944-05-20
+Auburn | ncsb | 1943-10-19 | 1944-07-20
+Eldorado | ncsb | 1943-10-26 | 1944-08-25
+Estes | ncsb | 1943-11-01 | 1944-10-09
+Panamint | ncsb | 1943-11-09 | 1944-10-14 | struck 1960-07-01
+Teton | ncsb | 1944-02-05 | 1944-10-18 | struck 1961-06-01
+
+! usa usa48
+= auxiliary | jamestown44 | Tender for motor torpedo boats | Schnellboot-Tender | 125.9 x 18.3 | 289 | danfs auxlost
+rig Steam turbine, 14 knots | Dampfturbine, 14 Knoten
+arms 1x5in;8x40mm aa;8x20mm aa
+? They lifted PT boats out of the water with their cranes and mended engines, propellers and planks. The Portunus and the Silenus were converted from landing ships and looked different; the model shows the Cyrene. | Sie hoben PT-Boote mit ihren Kränen aus dem Wasser und reparierten Motoren, Schrauben und Planken. Portunus und Silenus waren umgebaute Landungsschiffe und sahen anders aus, das Modell zeigt die Cyrene.
+Acontius | pusey | 1943-10-12 | 1944-06-23 | paid 1946-03-22
+Cyrene | pusey | 1944-02-08 | 1944-09-27
+Silenus | cbi | 1943-12-31 | 1944-06-08 | paid 1945-11-30, struck 1946-01-03
+Portunus | phil | 1943-02-11 | 1943-06-12 | struck 1946-11-13
+
+! usa usa48
+= auxiliary | pyro20 | Ammunition ship | Munitionsschiff | 147.1 x 18.6 | 289 | danfs auxlost
+rig Steam turbines, 13 knots | Dampfturbinen, 13 Knoten
+arms 4x5in;4x3in aa
+? The first ships the Navy built to carry powder and shells, with cooled holds. | Die ersten Schiffe, die die Marine für Pulver und Granaten baute, mit gekühlten Laderäumen.
+Pyro | puget | 1919-12-16 | 1920-08-10 | paid 1946-06-12
+Nitro | puget | 1919-12-16 | 1921-04-01 | paid 1945-11-30, sold 1949-09-19
+
+! usa usa48
+= auxiliary | mounthood44 | Ammunition ship | Munitionsschiff | 139.9 x 19.2 | 281 | danfs auxlost
+rig Steam turbine or diesel engines, 16 knots | Dampfturbine oder Dieselmotoren, 16 Knoten
+arms 1x5in;4x3in aa;4x40mm aa;10x20mm aa
+? Named after volcanoes and explosives. From 1945 on they handed bombs and shells to the carriers at sea, ship to ship on wires. | Nach Vulkanen und Sprengstoffen benannt. Ab 1945 übergaben sie den Trägern Bomben und Granaten auf See, an Seilen von Schiff zu Schiff.
+Lassen | tampa | 1940-01-10 | 1941-03-27
+Mount Baker | tampa | 1940-08-06 | 1941-05-16
+Rainier | tampa | 1941-03-01 | 1941-12-21 | paid 1970-08-07, struck 1970-08-07
+Shasta | tampa | 1941-07-09 | 1942-01-20
+Mauna Loa | tampa | 1943-04-14 | 1943-10-27
+Mazama | tampa | 1943-08-15 | 1944-03-10
+Wrangell | ncsb | 1944-04-14 | 1944-10-10 | paid 1970-12-21, struck 1976-10-01
+Akutan | tampa | 1944-09-17 | 1945-02-15 | paid 1946-10-19
+Firedrake (AE-14) | ncsb | 1944-05-12 | 1944-12-27
+Vesuvius | ncsb | 1944-05-26 | 1945-01-16 | struck 1973-08-14
+Mount Katmai | ncsb | 1945-01-06 | 1945-07-21
+Great Sitkin | ncsb | 1945-01-20 | 1945-08-11
+Paricutin | ncsb | 1945-01-30 | 1945-03-03
+Diamond Head | ncsb | 1945-02-03 | 1945-08-09
+
+! usa usa48
+= auxiliary | lst42 | Tank landing ship | Panzerlandungsschiff | 100 x 15.2 | 111 | danfs auxlost
+rig Two diesel engines, 12 knots | Zwei Dieselmotoren, 12 Knoten
+arms 7x40mm aa;12x20mm aa
+? A flat hull with doors in the bow that put 20 tanks on the beach. More than a thousand were built, most of them at yards on the Ohio and Illinois rivers. Shown here are those lost in the war and those with six or more battle stars. | Ein flacher Rumpf mit Toren im Bug, der 20 Panzer an den Strand setzte. Mehr als tausend wurden gebaut, die meisten auf Werften am Ohio und am Illinois. Hier stehen die im Krieg verlorenen und die mit sechs oder mehr Battle Stars.
+LST-6 | dravo | 1942-10-21 | 1943-01-30 | mine 1944-11-18
+LST-18 | dravp | 1943-02-15 | 1943-04-26 | paid 1946-04-03
+LST-22 | dravp | 1943-03-29 | 1943-05-29 | paid 1946-04-01
+LST-23 | dravp | 1943-03-13 | 1943-05-22 | paid 1946-05-24
+LST-33 | dravp | 1943-06-21 | 1943-08-04 | paid 1946-11-15
+LST-43 | dravp | 1943-08-28 | 1943-10-06 | west 1944-05-21
+LST-66 | jeff | 1943-01-16 | 1943-04-12 | paid 1946-03-26
+LST-67 | jeff | 1943-01-28 | 1943-04-20 | paid 1946-03-28
+LST-68 | jeff | 1943-03-08 | 1943-06-04 | paid 1946-03-07
+LST-69 | jeff | 1943-02-20 | 1943-05-20 | west 1944-05-21
+LST-158 | mvb | 1942-11-16 | 1943-02-10 | air 1943-07-11
+LST-167 | mvb | 1943-02-25 | 1943-04-27 | air 1943-09-25
+LST-168 | mvb | 1943-02-25 | 1943-05-03 | paid 1946-03-14
+LST-170 | mvb | 1943-02-27 | 1943-05-31 | paid 1946-04-06
+LST-171 | mvb | 1943-02-28 | 1943-06-05 | paid 1946-05-21
+LST-179 | mvb | 1943-05-30 | 1943-07-03 | west 1944-05-21
+LST-181 | jeff | 1943-07-03 | 1943-08-21 | paid 1946-03-04
+LST-203 | cbi | 1943-03-25 | 1943-04-22 | wreck 1943-10-02
+LST-206 | cbi | 1943-04-21 | 1943-06-07 | paid 1946-05-06
+LST-227 | cbi | 1943-09-21 | 1943-10-16 | paid 1946-01-22
+LST-228 | cbi | 1943-09-25 | 1943-10-25 | wreck 1944-01-21
+LST-241 | mvb | 1943-06-29 | 1943-07-31 | paid 1946-03-07
+LST-273 | abc | 1943-08-08 | 1943-09-24 | paid 1946-08-12
+LST-282 | abc | 1943-10-03 | 1943-11-12 | glide 1944-08-15
+LST-313 | nyn | 1942-12-30 | 1943-01-13 | air 1943-07-10
+LST-314 | phil | 1943 |  | mtb 1944-06-09
+LST-318 | nyn | 1943-01-28 | 1943-02-08 | air 1943-08-10
+LST-333 | nor | 1942-10-15 | 1942-11-20 | sub 1943-06-22
+LST-342 | nor | 1942 |  | sub 1943-07-18
+LST-348 | nor | 1943-02-07 | 1943-02-09 | sub 1944-02-20
+LST-349 | nor | 1943 |  | wreck 1944-02-26
+LST-353 | char | 1942-10-12 | 1942-11-27 | west 1944-05-21
+LST-359 | char | 1943-01-11 | 1943-02-09 | sub 1944-12-20
+LST-376 | beth | 1943-02-01 | 1943-02-05 | mtb 1944-06-09
+LST-395 | nn | 1942-11-23 |  | paid 1946-04-19
+LST-396 | nn | 1942-11-23 | 1942-12-23 | expl 1943-08-18
+LST-397 | nn | 1942-11-23 | 1942-12-28 | paid 1946-04-26
+LST-446 | kais | 1942-09-18 | 1942-11-30 | paid 1946-07-13
+LST-447 | kais | 1942-09-22 | 1942-12-13 | kami 1945-04-07
+LST-448 | kais | 1942-09-26 | 1942-12-23 | air 1943-10-05
+LST-452 | kais | 1942-10-10 | 1943-01-16 | paid 1946-06-12
+LST-454 | kais | 1942-10-14 | 1943-01-26 | paid 1946-03-25
+LST-456 | kais | 1942-10-20 | 1943-02-03
+LST-457 | kais | 1942-10-23 | 1943-02-06 | paid 1946-03-15
+LST-458 | kais | 1942-10-26 | 1943-02-10 | paid 1946-04-15
+LST-459 | kais | 1942-10-29 | 1943-02-13 | paid 1946-04-12
+LST-460 | kais | 1942-10-31 | 1943-02-15 | kami 1944-12-21
+LST-463 | kais | 1942-11-09 | 1943-02-23 | paid 1946-06-06
+LST-466 | kais | 1942-11-18 | 1943-03-01 | paid 1946-03-08
+LST-470 | kais | 1942-11-30 | 1943-03-09 | paid 1946-03-04
+LST-472 | kais | 1942-12-07 | 1943-03-13 | kami 1944-12-15
+LST-474 | kais | 1942-12-12 | 1943-03-19 | paid 1946-03-22
+LST-475 | kais | 1942-11-16 | 1943-03-20 | paid 1946-04-24
+LST-480 | rich | 1942 |  | west 1944-05-21
+LST-481 | rich | 1942-12-02 | 1943-05-15 | paid 1946-02-28
+LST-482 | rich | 1942-12-17 | 1943-03-20 | paid 1946-02-23
+LST-493 | mvb | 1943 |  | wreck 1945-04-12
+LST-496 | mvb | 1943-10-22 | 1943-12-27 | mine 1944-06-11
+LST-499 | mvb | 1943-11-05 | 1944-01-10 | mine 1944-06-08
+LST-523 | jeff | 1943-12-06 | 1944-02-03 | mine 1944-06-19
+LST-531 | mvb | 1943-11-24 | 1944-01-17 | mtb 1944-04-28
+LST-563 | mvb | 1944-05-01 | 1944-05-20 | wreck 1944-12-22
+LST-577 | mvb | 1944-06-16 | 1944-07-10 | sub 1945-02-11
+LST-666 | abc | 1944-04-24 | 1944-05-16 | paid 1946-06-20
+LST-675 | abc | 1944-06-02 | 1944-06-24 | wreck 1945-04-04
+LST-738 | dravp | 1944-04-01 | 1944-05-09 | kami 1944-12-15
+LST-749 | dravp | 1944 |  | kami 1944-12-21
+LST-750 | dravp | 1944-05-30 | 1944-06-29 | air 1944-12-28
+LST-808 | mvb | 1944-09-15 | 1944-09-29 | kamid 1945-05-18
+LST-855 | cbi | 1944-11-27 | 1944-12-21
+LST-906 | hing | 1944-03-11 | 1944-04-27 | wreck 1944-10-18
+LST-921 | hing | 1944-06-02 | 1944-06-23 | sub 1944-08-14
+LST-975 | hing | 1945-01-06 | 1945-02-03
+LST-1126 | cbi | 1945-02-09 | 1945-02-28
+
+! usa usa48
+= auxiliary | lsd43 | Dock landing ship | Docklandungsschiff | 139.5 x 22 | 326 | danfs auxlost
+rig Steam engines or turbines, 15 to 17 knots | Dampfmaschinen oder Dampfturbinen, 15 bis 17 Knoten
+arms 1x5in;12x40mm aa;16x20mm aa
+? A floating dock with a bow. The stern sinks, the gate opens, and loaded landing craft swim out. | Ein Schwimmdock mit Bug. Das Heck sinkt, das Tor öffnet sich, und beladene Landungsboote schwimmen hinaus.
+Ashland | moore | 1942-12-21 | 1943-06-05
+Belle Grove | moore | 1943-02-17 | 1943-08-09
+Carter Hall | moore | 1943-03-04 | 1943-09-18
+Epping Forest | moore | 1943-04-02 | 1943-10-11
+Gunston Hall | moore | 1943-05-01 | 1943-11-10
+Lindenwald | moore | 1943-06-11 | 1943-12-09 | paid 1967-11-30, struck 1967-12-01
+Oak Hill | moore | 1943-06-25 | 1944-01-05
+White Marsh | moore | 1943-07-19 | 1944-01-29
+Casa Grande | nn | 1944-04-11 | 1944-06-05
+Rushmore | nn | 1944-05-10 | 1944-07-03 | paid 1970-09-30
+Shadwell | nn | 1944-05-24 | 1944-07-24
+Cabildo | nn | 1944-12-22 | 1945-03-15
+Catamount | nn | 1945-01-27 | 1945-04-09
+Colonial | nn | 1945-02-28 | 1945-05-15
+Comstock | nn | 1945-04-28 | 1945-07-02
+
+! usa usa48
+= coast | lci42 | Infantry landing craft | Infanterie-Landungsboot | 48.3 x 7.2 | 29 | danfs auxlost
+rig Diesel engines, 15 knots | Dieselmotoren, 15 Knoten
+arms 4x20mm aa
+? Brought 200 soldiers across the sea and over two gangways to the beach. Some were rebuilt as gunboats with rockets. | Brachte 200 Soldaten über das Meer und über zwei Stege an den Strand. Manche wurden zu Kanonenbooten mit Raketen umgebaut.
+LCI(L)-1 |  | 1942 |  | air 1943-08-17
+LCI(L)-20 |  | 1942 |  | air 1944-01-22
+LCI(L)-32 |  | 1942 |  | mine 1944-01-26
+LCI(G)-82 |  | 1942 |  | suic 1945-04-04
+LCI(L)-85 |  | 1942 |  | mine 1944-06-06
+LCI(L)-91 |  | 1943 |  | coast 1944-06-06
+LCI(L)-92 |  | 1943 |  | coast 1944-06-06
+LCI(L)-93 |  | 1943 |  | coast 1944-06-06
+LCI(L)-219 |  | 1942 |  | air 1944-06-11
+LCI(L)-232 |  | 1942 |  | mine 1944-06-06
+LCI(L)-339 |  | 1942 |  | air 1943-09-04
+LCI(G)-365 |  | 1943 |  | suic 1945-01-10
+LCI(L)-416 |  | 1943 |  | mine 1944-06-09
+LCI(G)-459 |  | 1943 |  | mine 1944-09-19
+LCI(G)-468 |  | 1943 |  | air 1944-06-17
+LCI(G)-474 |  | 1943 |  | coast 1945-02-17
+LCI(L)-497 |  | 1943 |  | mine 1944-06-06
+LCI(L)-553 |  | 1943 |  | mine 1944-06-06
+LCI(L)-600 |  | 1944 |  | expl 1945-01-12
+LCI(L)-869 |  | 1944-09-29 | 1944-10-07
+LCI(L)-874 |  | 1944-10-06 | 1944-10-13
+LCI(L)-882 |  | 1944-10-18 | 1944-10-25
+LCI(L)-982 | orange | 1944-04-18 | 1944-05-16
+LCI(L)-1065 |  | 1944 |  | kami 1944-10-24
+LCI(L)-1098 | defoe | 1944-10-17 | 1944-10-23
+
+! usa usa48
+= coast | lcs44 | Support landing craft, a gunboat for the beach | Unterstützungslandungsboot, ein Kanonenboot für den Strand | 48.3 x 7.2 | 71 | danfs auxlost
+rig Diesel engines, 16 knots | Dieselmotoren, 16 Knoten
+arms 1x3in;4x40mm aa;4x20mm aa
+? Called the mighty midgets: the hull of an LCI with guns and rocket launchers. Off Okinawa they stood by the destroyers of the radar line and picked up their survivors. | Die mächtigen Zwerge: der Rumpf eines LCI mit Geschützen und Raketenwerfern. Vor Okinawa standen sie den Zerstörern der Radarlinie bei und bargen Überlebende.
+LCS(L)-7 |  | 1944 |  | suic 1945-02-16
+LCS(L)-15 |  | 1944 |  | kami 1945-04-22
+LCS(L)-26 |  | 1944 |  | suic 1945-02-16
+LCS(L)-33 |  | 1944 |  | kami 1945-04-12
+LCS(L)-49 |  | 1944 |  | suic 1945-02-16
+
+! usa usa48
+= auxiliary | lsm44 | Medium landing ship | Mittleres Landungsschiff | 62 x 10.5 | 58 | danfs auxlost
+rig Two diesel engines, 13 knots | Zwei Dieselmotoren, 13 Knoten
+arms 2x40mm aa;4x20mm aa
+? Smaller and faster than an LST, for five tanks, with a round bridge tower on one side of the open deck. The LSM(R) carried a gun and rocket launchers in place of tanks. | Kleiner und schneller als ein LST, für fünf Panzer, mit einem runden Brückenturm an einer Seite des offenen Decks. Die LSM(R) trugen statt der Panzer ein Geschütz und Raketenwerfer.
+LSM-12 |  | 1944 |  | suic 1945-04-04
+LSM-20 |  | 1944 |  | kami 1944-12-05
+LSM-45 | brow | 1944 |  | gr 1958-11-03
+LSM-59 |  | 1944 |  | kami 1945-06-21
+LSM-135 |  | 1944 |  | kami 1945-05-25
+LSM-149 |  | 1944 |  | wreck 1944-12-05
+LSM-161 | char | 1944-06-27 | 1944-08-16
+LSM(R)-190 | char | 1944 |  | kami 1945-05-04
+LSM(R)-194 | char | 1944 |  | kami 1945-05-04
+LSM(R)-195 | char | 1944 |  | kami 1945-05-03
+LSM-318 |  | 1944 |  | kami 1944-12-07
+LSM(R)-521 | brow | 1945-06-09 | 1945-08-01
+LSM(R)-523 | brow | 1945-06-09 | 
+
+! usa usa48
+= coast | erie36 | Erie-class gunboat | Kanonenboot der Erie-Klasse | 100.1 x 12.6 | 236 | danfs auxlost
+rig Steam turbines, 20 knots | Dampfturbinen, 20 Knoten
+arms 4x6in;16x28mm aa
+? The largest gunboats of the Navy, with the guns of a cruiser and a seaplane. The Charleston escorted ships to Alaska and shelled Attu in 1943. | Die größten Kanonenboote der Marine, mit den Geschützen eines Kreuzers und einem Wasserflugzeug. Die Charleston geleitete Schiffe nach Alaska und beschoss 1943 Attu.
+Charleston | char | 1936-02-25 | 1936-07-08 | paid 1946-05-10
+
+! usa usa48
+= coast | panay28 | River gunboat | Flusskanonenboot | 58.2 x 8.8 | 59 | danfs auxlost
+rig Steam engines, 15 knots | Dampfmaschinen, 15 Knoten
+arms 2x3in
+? Built at Shanghai for the Yangtze Patrol. The Oahu went to Manila in November 1941 with the Luzon and was sunk by the guns off Corregidor. | In Shanghai für die Jangtse-Patrouille gebaut. Die Oahu fuhr im November 1941 mit der Luzon nach Manila und wurde vor Corregidor von Geschützen versenkt.
+Oahu | kiang | 1927-11-26 | 1928-10-22 | coast 1942-05-05
+
+! usa usa48
+= coast | panay28 | River gunboat | Flusskanonenboot | 48.6 x 8.3 | 59 | danfs auxlost
+rig Steam engines, 14 knots | Dampfmaschinen, 14 Knoten
+arms 2x3in
+? The smallest of the six gunboats built at Shanghai for the upper Yangtze. The Tutuila lay at Chongqing when the war began and was given to China. The model shows her larger sister Panay. | Die kleinsten der sechs Kanonenboote, die in Shanghai für den oberen Jangtse gebaut wurden. Die Tutuila lag bei Kriegsbeginn in Chongqing und wurde China übergeben. Das Modell zeigt die größere Schwester Panay.
+Tutuila | kiang | 1927-06-14 | 1928-03-02 | chinar 1942-03-17
+
+! usa usa48
+= coast | luzon28 | River gunboat | Flusskanonenboot | 64.3 x 9.4 | 82 | danfs auxlost
+rig Steam engines, 16 knots | Dampfmaschinen, 16 Knoten
+arms 2x3in
+? The flagships of the patrols on the Yangtze and off Canton. The Mindanao fought off Bataan until aircraft sank her at Corregidor. | Die Flaggschiffe der Patrouillen auf dem Jangtse und vor Kanton. Die Mindanao kämpfte vor Bataan, bis Flugzeuge sie bei Corregidor versenkten.
+Mindanao | kiang | 1927-09-28 | 1928-07-10 | air 1942-05-05
+
+! usa usa48
+= coast | sacramento14 | Gunboat | Kanonenboot | 69 x 12.4 | 163 | danfs auxlost
+rig Steam engine, 12 knots | Dampfmaschine, 12 Knoten
+arms 3x4in
+? Escorted convoys from Gibraltar in the First World War and served off China afterwards. At Pearl Harbor her crew fired on the attackers and saved men of the Oklahoma. Her sailors called her the Galloping Ghost of the China Coast. | Geleitete im Ersten Weltkrieg Geleitzüge von Gibraltar aus und diente danach vor China. In Pearl Harbor schoss ihre Besatzung auf die Angreifer und rettete Männer der Oklahoma. Ihre Matrosen nannten sie den galoppierenden Geist der Chinaküste.
+Sacramento | cramp | 1914-02-21 | 1914-04-26 | paid 1946-02-06, sold 1947-08-23
+
+! usa usa48
+= coast | asheville20 | Asheville-class gunboat | Kanonenboot der Asheville-Klasse | 73.5 x 12.6 | 169 | danfs auxlost
+rig Steam turbine, 12 knots | Dampfturbine, 12 Knoten
+arms 3x4in
+? A gunboat for the Caribbean and the coast of China. The Tulsa escaped from Java to Australia in March 1942. | Ein Kanonenboot für die Karibik und die Küste Chinas. Die Tulsa entkam im März 1942 von Java nach Australien.
+Tulsa | char | 1922-08-25 | 1923-12-03 | paid 1946-03-06, struck 1946-04-17
+
+! usa usa48
+= coast | campbell36 | Treasury-class cutter of the Coast Guard | Kutter der Küstenwache, Treasury-Klasse | 99.7 x 12.5 | 223 | uscg
+rig Steam turbines, 20 knots | Dampfturbinen, 20 Knoten
+arms 2x5in;4x3in aa;2x20mm aa
+? Seven ships named after secretaries of the Treasury. In 1942 they were among the best convoy escorts the United States had. They served as command ships in the Pacific and as gun ships off Vietnam. | Sieben Schiffe, benannt nach Finanzministern. 1942 gehörten sie zu den besten Geleitschiffen der Vereinigten Staaten. Sie dienten als Führungsschiffe im Pazifik und mit ihren Geschützen vor Vietnam.
+Duane | phil | 1936-06-03 | 1936-08-01 | paid 1985-08-01, reef 1987-11-27
+Bibb (WPG-31) | char | 1937-01-14 | 1937-03-10 | paid 1985-09-30, reef 1987-11-28
+
+! usa usa48
+= coast | tampa21 | Tampa-class cutter of the Coast Guard | Kutter der Küstenwache, Tampa-Klasse | 73.2 x 11.9 | 122 | nptam
+rig Steam turbine, electric drive, 15 knots | Dampfturbine, elektrischer Antrieb, 15 Knoten
+arms 2x5in;1x3in aa
+? Built to watch the icebergs off Newfoundland. The Tampa saved 140 people from the burning liner Morro Castle in 1934 and escorted ships to Greenland in the war. | Gebaut, um vor Neufundland die Eisberge zu überwachen. Die Tampa rettete 1934 140 Menschen von dem brennenden Dampfer Morro Castle und geleitete im Krieg Schiffe nach Grönland.
+Tampa (WPG-48) | ucw | 1921-04-19 | 1921-09 | sold 1947
+Haida (WPG-45) | ucw | 1921-04-19 | 1921-10 | sold 1948-01
+Mojave (WPG-47) | ucw | 1921-09-07 | 1921-12 | sold 1947
+Modoc (WPG-46) | ucw | 1922-10-01 | 1922-12 | sold 1947
+
+! usa usa48
+= coast | escanaba32 | Algonquin-class cutter of the Coast Guard | Kutter der Küstenwache, Algonquin-Klasse | 50.3 x 11 | 61 | npalg
+rig Steam turbine, 13 knots | Dampfturbine, 13 Knoten
+arms 2x3in
+? Short, broad hulls to break the ice of harbours and lakes. In the war they brought convoys to Greenland. | Kurze, breite Rümpfe, um das Eis von Häfen und Seen zu brechen. Im Krieg brachten sie Geleitzüge nach Grönland.
+Onondaga (WPG-79) | defoe | 1934-08-02 | 1934-09 | sold 1954-12
+Tahoma (WPG-80) | defoe | 1934-09-05 | 1934-10 | sold 1955-10
+Algonquin (WPG-75) | pusey | 1934-07-25 | 1934-10 | sold 1948-07
+Comanche (WPG-76) | pusey | 1934-09-16 | 1934-12 | sold 1948-11
+Mohawk (WPG-78) | pusey | 1934-10-01 | 1935-01 | sold 1948-11
+
+! usa usa48
+= coast | icarus31 | Patrol cutter of the Coast Guard | Patrouillenkutter der Küstenwache | 50.3 x 7.7 | 44 | uscg
+rig Two diesel engines, 16 knots | Zwei Dieselmotoren, 16 Knoten
+arms 2x3in;2x20mm aa
+? Built to chase rum runners at the end of Prohibition. The Thetis sank U 157 off Cuba on 13 June 1942. | Gebaut, um am Ende der Prohibition Alkoholschmuggler zu jagen. Die Thetis versenkte am 13. Juni 1942 U 157 vor Kuba.
+Thetis (WPC-115) | bath | 1931 | 1931-12 | sold 1948-07-01
+
+! usa usa48
+= auxiliary | wind44 | Wind-class icebreaker of the Coast Guard | Eisbrecher der Küstenwache, Wind-Klasse | 82 x 19.4 | 316 | npwin
+rig Diesel engines, electric drive, 16 knots | Dieselmotoren, elektrischer Antrieb, 16 Knoten
+arms 4x5in;12x40mm aa;6x20mm aa
+? The strongest icebreakers of their time, with a screw at the bow and tanks that rock the hull free. Three went to the Soviet Union on loan. The second Northwind sailed through both polar seas until 1989. | Die stärksten Eisbrecher ihrer Zeit, mit einer Schraube am Bug und Tanks, die den Rumpf freischaukeln. Drei gingen leihweise an die Sowjetunion. Die zweite Northwind befuhr bis 1989 beide Polarmeere.
+Northwind (WAG-278) | wps | 1942-12-28 | 1944-02 | loan 1944, sold 1975
+Southwind | wps | 1943-03-08 | 1944-07 | loan 1945, sold 1976
+Westwind | wps | 1943-03-31 | 1944-09 | loan 1945, sold 1988
+Northwind (WAG-282) | wps | 1945-02-25 | 1945-07 | sold 1989
+
+! usa usa48
+= coast | auk42 | Auk-class minesweeper | Minensucher der Auk-Klasse | 67.4 x 9.8 | 105 | danfs auxlost
+rig Diesel engines, electric drive, 18 knots | Dieselmotoren, elektrischer Antrieb, 18 Knoten
+arms 1x3in;2x40mm aa;6x20mm aa
+? Large steel sweepers that went in ahead of the landing fleets, off Normandy, Anzio and Okinawa. Nine were lost. | Große Minensucher aus Stahl, die den Landungsflotten vorausfuhren, vor der Normandie, Anzio und Okinawa. Neun gingen verloren.
+Raven | nor | 1940-08-24 | 1940-11-11 | struck 1967-05-01
+Osprey (AM-56) | nor | 1940-08-24 | 1940-12-16 | mine 1944-06-05
+Auk (AM-57) | nor | 1941-08-26 | 1942-01-15
+Broadbill | defoe | 1942-05-21 | 1942-10-13 | paid 1954-01-25
+Chickadee | defoe | 1942-07-20 | 1942-11-09 | paid 1955-06-15, struck 1955-08-06
+Nuthatch | defoe | 1942-09-16 | 1942-11-19 | struck 1966-12-01
+Pheasant (AM-61) | defoe | 1942-10-24 | 1942-12-12 | struck 1966-12-01
+Sheldrake (AM-62) | geng | 1942-02-12 | 1942-10-14 | paid 1968-08-01, sold 1971-11-02
+Skylark | geng | 1942-03-12 | 1942-11-25 | mine 1945-03-28
+Starling (AM-64) | geng | 1942-04-11 | 1942-12-21 | mexi 1973-02-16
+Swallow (AM-65) | geng | 1942-05-06 | 1943-01-14 | kami 1945-04-22
+Heed | geng | 1942-06-19 | 1943-02-27 | struck 1967-03-01
+Herald | geng | 1942-07-04 | 1943-03-23 | paid 1955-04-15
+Motive | geng | 1942-08-17 | 1943-04-17 | struck 1966-12-01
+Oracle (AM-103) | geng | 1942-09-30 | 1943-05-14
+Pilot | pasb | 1942-07-05 | 1943-02-03
+Pioneer | pasb | 1942-07-26 | 1943-02-27
+Portent | pasb | 1942-08-16 | 1943-04-03 | mine 1944-01-22
+Prevail | pasb | 1942-09-13 | 1943-04-17 | struck 1964-01-10
+Pursuit | wins | 1942-06-12 | 1943-04-30 | paid 1960-06-30, struck 1960-07-01
+Requisite | wins | 1942-07-25 | 1943-06-07 | paid 1964-04-01, struck 1964-04-01
+Revenge | wins | 1942-11-07 | 1943-07-21 | struck 1966-11-01
+Sage | wins | 1942-11-21 | 1943-08-23 | paid 1973-07-03, mexi 1973-11-04
+Seer | ohio | 1942-05-23 | 1942-10-21 | paid 1962-12-15, no 1962-12-15
+Speed | ohio | 1942-04-18 | 1942-10-15
+Strive | ohio | 1942-05-16 | 1942-10-27 | paid 1955-01-08, struck 1959-10-01
+Steady | ohio | 1942-06-06 | 1942-11-16 | roc 1967-08-15
+Sustain | ohio | 1942-06-23 | 1942-11-09 | paid 1955-02-05, struck 1959-10-01
+Sway | mathis | 1942-09-29 | 1943-07-20 | mexi 1973-02-16
+Swerve | mathis | 1943-02-25 | 1944-01-23 | mine 1944-07-09
+Swift (AM-122) | mathis | 1942-12-05 | 1943-12-29 | struck 1972-07-01
+Symbol | sav | 1942-07-02 | 1942-12-10 | mexi 1972-09-19
+Threat | sav | 1942-08-15 | 1943-03-14 | struck 1972-07-01
+Tide | sav | 1942-09-07 | 1943-05-09 | mine 1944-06-07
+Token | gulf | 1942-03-28 | 1942-12-31 | struck 1966-12-01
+Tumult (AM-127) | gulf | 1942-04-19 | 1943-02-27 | struck 1967-05-01
+Velocity | gulf | 1942-04-15 | 1943-04-04
+Zeal | gulf | 1942-09-15 | 1943-07-09 | fired 1967-01-09
+Champion (AM-314) | geng | 1942-12-12 | 1943-09-08
+Chief | geng | 1943-01-05 | 1943-10-09 | paid 1955-03-15
+Competent | geng | 1943-01-30 | 1943-11-10 | paid 1955-04-15
+Defense | geng | 1943-02-18 | 1944-01-10 | paid 1955-04-15
+Devastator | geng | 1943-04-19 | 1944-01-12 | paid 1955-04-15
+Gladiator | geng | 1943-05-07 | 1944-02-25 | paid 1955-03-15
+Impeccable | geng | 1943-05-21 | 1944-04-24 | paid 1955-10-14
+Spear (AM-322) | assoc | 1943-02-25 | 1943-12-31 | mexi 1972-09-19
+Vigilance | assoc | 1943-04-05 | 1944-02-28 | philn 1967-08-19
+Ardent (AM-340) | geng | 1943-06-22 | 1944-05-25
+Dextrous | gulf | 1943-06-17 | 1943-09-08 | paid 1956-10-31
+Minivet | sav | 1944-11-08 | 1945-05-29 | mine 1945-12-29
+Murrelet | sav | 1944-12-29 | 1945-08-21 | philn 1969
+Peregrine (AM-373) | sav | 1945-02-17 | 1945-09-27 | paid 1969-01-31, struck 1969-02-01
+Pigeon (AM-374) | sav | 1945-03-28 | 1945-10-30 | struck 1966-12-01
+Pochard | sav | 1944-06-11 | 1944-11-27 | struck 1966-12-01
+Ptarmigan | sav | 1944-07-15 | 1945-01-15 | korea 1963-07-25
+Quail (AM-377) | sav | 1944-08-20 | 1945-03-05 | struck 1966-12-01
+Redstart | sav | 1944-10-18 | 1945-04-04 | struck 1965-04-01
+Roselle | gulf | 1944-08-29 | 1945-02-06
+Ruddy | gulf | 1944-10-29 | 1945-04-28
+Scoter | gulf | 1944-09-26 | 1945-03-17 | mexi 1972-09-19
+Shoveler | gulf | 1944-12-10 | 1945-05-22 | paid 1956-09-28, peru 1960-11-01
+Surfbird | ohio | 1944-08-31 | 1944-11-25
+Sprig | ohio | 1944-09-15 | 1945-04-04 | struck 1972-07-01
+Tanager (AM-385) | ohio | 1944-12-09 | 1945-07-28 | paid 1972-02-01
+Tercel | ohio | 1944-12-16 | 1945-08-21 | struck 1972-07-01
+Toucan | ohio | 1944-09-15 | 1944-11-25
+Towhee | ohio | 1945-01-06 | 1945-05-18 | paid 1969-04-30, struck 1970-03-06
+Waxwing | ohio | 1945-03-10 | 1945-08-06 | roc 1965-10-14
+Wheatear | ohio | 1945-04-21 | 1945-10-03
+Sentinel | ohio | 1942-06-04 | 1942-11-03 | air 1943-07-12
+Staff | ohio | 1942-06-17 | 1942-11-17
+Skill | ohio | 1942-06-22 | 1942-11-17 | sub 1943-09-25
+Dunlin | will | 1943-08-26 | 1945-02-16
+Gadwall | will | 1943-07-15 | 1945-06-23
+Gavia | will | 1943-09-18 | 1945-07-23
+Graylag | will | 1943-12-04 | 1945-08-31
+Harlequin | will | 1944-06-03 | 1945-09-28
+Harrier | will | 1944-06-07 | 1945-10-31
+
+! usa usa48
+= coast | pc42 | Adroit-class minesweeper | Minensucher der Adroit-Klasse | 52.9 x 7 | 65 | danfs auxlost
+rig Diesel engines, 17 knots | Dieselmotoren, 17 Knoten
+arms 1x3in;1x40mm aa
+? Minesweepers with the hull of a submarine chaser. They were too small for the heavy gear and became submarine chasers in 1944. The model shows a PC boat. | Minensucher mit dem Rumpf eines U-Jägers. Für das schwere Gerät waren sie zu klein und wurden 1944 zu U-Jägern. Das Modell zeigt ein PC-Boot.
+Adroit | comm | 1942-02-21 | 1942-07-28
+Advent | comm | 1942-03-12 | 1942-08-19
+Annoy | comm | 1942-04-06 | 1942-09-02
+Conflict (AM-86) | comm | 1942-04-18 | 1942-09-07
+Darin | comm | 1942-05-23 | 1942-10-10
+Dash | comm | 1942-06-20 | 1942-10-27
+Despite | dravp | 1942-03-28 | 1942-08-31
+Direct | dravp | 1942-04-25 | 1942-08-31
+Dynamic | dravp | 1942-05-26 | 1942-09-15
+Effective | dravp | 1942-06-13 | 1942-10-01
+Engage | dravp | 1942-07-11 | 1942-10-22
+Excel | jak | 1942-05-10 | 1942-12-10
+Exploit | jak | 1942-09-07 | 1943-02-05
+Fidelity | nash | 1942-02-28 | 1942-11-01
+Fierce | nash | 1942-03-05 | 1942-10-12
+Firm | penj | 1942-05-29 | 1943-04-10
+Force | penj | 1942-09-07 | 1943-06-16
+
+! usa usa48
+= coast | admirable43 | Admirable-class minesweeper | Minensucher der Admirable-Klasse | 56.2 x 10.1 | 104 | danfs auxlost
+rig Diesel engines, 15 knots | Dieselmotoren, 15 Knoten
+arms 1x3in;4x40mm aa;6x20mm aa
+? The most numerous minesweeper of the fleet, also good as an escort. In the summer of 1945 a number were handed to the Soviet Union at Cold Bay in Alaska, others went to China, Korea and Mexico after the war. | Der zahlreichste Minensucher der Flotte, auch als Geleitschiff brauchbar. Im Sommer 1945 erhielt die Sowjetunion eine Anzahl davon in Cold Bay in Alaska, andere gingen nach dem Krieg an China, Korea und Mexiko.
+Admirable | tampa | 1942-10-18 | 1943-04-20 | ussr 1945-07-18
+Adopt | tampa | 1942-10-18 | 1943-05-31 | ussr 1945
+Augury | tampa | 1943-02-23 | 1944-03-17 | ussr 1945
+Barrier | tampa | 1943-02-23 | 1944-05-10 | ussr 1945-07-18
+Bombard | tampa | 1943-02-23 | 1944-05-31 | ussr 1945-07-18
+Bond | will | 1942-10-21 | 1943-08-30 | ussr 1945-08-17
+Buoyant | will | 1942-11-24 | 1943-09-30 | paid 1946-05-29
+Candid | will | 1942-10-14 | 1943-10-31 | ussr 1945-08-16
+Capable (AM-155) | will | 1942-11-16 | 1943-12-05 | ussr 1945-08-16
+Captivate | will | 1942-12-01 | 1943-12-30 | ussr 1945-08-16
+Caravan | will | 1942-10-27 | 1944-01-21 | ussr 1945
+Caution | will | 1942-12-07 | 1944-02-10 | ussr 1945-08-16
+Change | will | 1942-12-15 | 1944-02-28
+Clamour | will | 1942-12-24 | 1944-03-14
+Climax | will | 1943-01-09 | 1944-03-24
+Compel | will | 1943-01 | 1944-04-08 | sold 1960-08-26
+Concise | will | 1943-02-06 | 1944-04-25
+Control | will | 1943-01-28 | 1944-05-11 | sold 1959-03-30
+Counsel | will | 1943-02-17 | 1944-05-27
+Crag | tampa | 1943-03-21 | 1945-08-01
+Cruise | tampa | 1943-03-21 | 1945-09-21
+Deft | tampa | 1943-03-28 | 1945-04-16 | paid 1946-11-09, chinar 1948-08-27
+Delegate | tampa | 1943-03-28 | 1945-04-30 | paid 1946-05-29, chinar 1946-05-29
+Density | tampa | 1944-02-06 | 1944-06-15
+Design | tampa | 1944-02-06 | 1944-06-29
+Device | tampa | 1944-05-21 | 1944-07-07 | paid 1954-02-04
+Diploma | tampa | 1944-05-21 | 1944-07-15
+Disdain (AM-222) | ohio | 1944-03-25 | 1944-12-26 | ussr 1945-05-21
+Dour | ohio | 1944-03-25 | 1944-11-04
+Eager | ohio | 1944-06-10 | 1944-11-23
+Execute | psbd | 1944-06-22 | 1944-11-15 | paid 1962-05-01, struck 1962-05-01
+Facility | psbd | 1944-06-22 | 1944-11-29
+Fancy | psbd | 1944-09-04 | 1944-12-13 | ussr 1945
+Fixity | psbd | 1944-09-04 | 1944-12-29 | paid 1946-11-06
+Garland (AM-238) | wins | 1944-02-20 | 1944-08-26 | struck 1960-04-01
+Gayety | wins | 1944-03-19 | 1945-09-23 | vietn 1962-04-17
+Hilarity | wins | 1944-07-30 | 1944-11-27 | mexi 1962-08-30
+Inaugural | wins | 1944-10-01 | 1944-12-30 | struck 1967-03-01
+Implicit | sav | 1943-09-06 | 1944-01-20 | paid 1946-11-16
+Incessant | sav | 1943-10-22 | 1944-03-25 | paid 1946-11-06, sold 1948-11-30
+Incredible | sav | 1943-11-21 | 1944-04-17 | paid 1960-05-30, sold 1960-08-08
+Indicative | sav | 1943-12-12 | 1944-06-26 | ussr 1945
+Inflict | sav | 1944-01-16 | 1944-08-28 | paid 1946-11-06
+Instill | sav | 1944-03-05 | 1944-05-22 | struck 1962-05-01
+Intrigue | sav | 1944-04-08 | 1944-07-31 | mexi 1962-08-30
+Invade | sav | 1944-02-06 | 1944-09-18 | mexi 1962-08-30
+Logic | ohio | 1943-04-10 | 1943-11-21 | chinar 1946-08-28
+Lucid | ohio | 1943-06-05 | 1943-12-01
+Magnet | ohio | 1943-06-05 | 1944-03-10 | struck 1948-03-12
+Mainstay | ohio | 1943-07-31 | 1944-04-24 | paid 1954-09-21, struck 1959-12-01
+Marvel (AM-262) | ohio | 1943-07-31 | 1944-06-09 | ussr 1945
+Measure | ohio | 1943-10-23 | 1944-05-03 | ussr 1945-05-21
+Method | ohio | 1943-10-23 | 1944-07-10 | ussr 1945
+Mirth | ohio | 1943-12-24 | 1944-08-12 | ussr 1945
+Nimble | ohio | 1943-12-24 | 1944-09-15 | chinar 1948-06-30
+Notable | gulf | 1943-06-12 | 1943-12-23 | paid 1946-05-29
+Nucleus | gulf | 1943-06-26 | 1944-02-11 | ussr 1945
+Opponent | gulf | 1943-06-12 | 1944-02-18 | sold 1961-02-03
+Palisade | gulf | 1943-06-26 | 1944-03-09 | ussr 1945-05-21
+Penetrate | gulf | 1943-09-11 | 1944-03-31 | ussr 1945-05-21
+Peril | gulf | 1943-07-25 | 1944-04-20 | ussr 1945-05-21
+Phantom | gulf | 1943-07-25 | 1944-05-17
+Pivot | gulf | 1943-11-11 | 1944-07-12 | paid 1946-11-06, chinar 1948-08-27
+Pledge | gulf | 1943-12-23 | 1944-07-29 | mine 1950-10-12
+Project | gulf | 1943-11-20 | 1944-08-22 | philn 1948-05-24
+Prime | gulf | 1944-01-22 | 1944-09-12 | chinar 1946-05-29
+Prowess | gulf | 1944-02-17 | 1944-09-27
+Quest | gulf | 1944-03-16 | 1944-10-25
+Rampart | gulf | 1944-03-30 | 1944-11-18 | ussr 1945
+Ransom | geng | 1943-09-18 | 1944-08-05 | struck 1962-05-01
+Rebel | geng | 1943-10-28 | 1944-09-12 | struck 1962-05-01
+Recruit (AM-285) | geng | 1943-12-11 | 1944-11-08 | struck 1962-05-01
+Refresh | geng | 1944-04-12 | 1945-04-10 | paid 1946-11-09, struck 1948-07-13
+Salute | wins | 1943-02-06 | 1943-12-04 | mine 1945-06-08
+Saunter | wins | 1943-02-20 | 1944-01-22 | paid 1945-10-27, struck 1945-11-13
+Scout (AM-296) | wins | 1943-05-02 | 1944-03-03 | mexi 1962-10-01
+Scrimmage | wins | 1943-05-16 | 1944-04-04 | struck 1960-04-01
+Scuffle | wins | 1943-08-08 | 1944-05-02 | mexi 1962-10-01
+Sentry | wins | 1943-08-15 | 1944-05-30 | vietn 1962-08-31
+Serene (AM-300) | wins | 1943-10-31 | 1944-06-24 | vietn 1964-01-24
+Shelter | wins | 1943-11-14 | 1944-07-09 | vietn 1964-01-24
+Signet | assoc | 1943-08-16 | 1944-06-20 | domin 1965-01-13
+Skirmish | assoc | 1943-08-16 | 1944-06-30 | struck 1965-01-01
+Scurry | char | 1943-10-01 | 1944-07-29 | fired 1973-08-14
+Spectacle | assoc | 1943-10-10 | 1944-08-11 | struck 1945-12-05
+Specter | assoc | 1944-02-15 | 1944-08-30 | mexi 1973-04-11
+Staunch (AM-307) | assoc | 1944-02-15 | 1944-09-09 | sold 1969-10-09
+Strategy | assoc | 1944-03-28 | 1944-09-22 | struck 1967-10-01
+Strength | assoc | 1944-03-28 | 1944-09-30 | struck 1967-04-01
+Success (AM-310) | assoc | 1944-05-11 | 1944-10-18 | struck 1962-05-01
+Superior | assoc | 1944-05-11 | 1944-11-01 | paid 1970-04-23, struck 1972-07-01
+Triumph (AM-323) | assoc | 1943-02-25 | 1944-02-03 | paid 1959, struck 1961-03-01
+Elusive | ohio | 1944-06-10 | 1945-02-19
+Embattle | ohio | 1944-09-17 | 1945-04-25
+Improve | sav | 1943-09-26 | 1944-02-29
+Jubilant | ohio | 1943-02-20 | 1943-08-27
+Knave | ohio | 1943-03-13 | 1943-10-14
+Lance (AM-257) | ohio | 1943-04-10 | 1943-11-04
+Pinnacle | gulf | 1943-09-11 | 1944-05-24
+Reform | geng | 1944-01-29 | 1945-02-28
+
+! usa usa48
+= coast | bird18 | Lapwing-class minesweeper | Minensucher der Lapwing-Klasse | 57.2 x 10.8 | 78 | danfs auxlost
+rig Steam engine, 14 knots | Dampfmaschine, 14 Knoten
+arms 2x3in
+? The Bird boats, all named after birds. In 1919 they cleared the mines between Scotland and Norway. Later they towed targets, served seaplanes and raised submarines, and in 1941 many were still at work from Manila to Iceland. | Die Vogelboote, alle nach Vögeln benannt. 1919 räumten sie die Minen zwischen Schottland und Norwegen. Später schleppten sie Ziele, versorgten Wasserflugzeuge und hoben U-Boote, und 1941 waren viele noch immer im Dienst, von Manila bis Island.
+Lapwing (AM-1) | toddn | 1918-03-14 | 1918-06-12 | paid 1945-11-29, sold 1946-08-19
+Owl (AM-2) | toddn | 1918-03-04 | 1918-07-11 | paid 1946-07-26
+Robin (AM-3) | toddn | 1918-06-17 | 1918-08-29 | paid 1945-11-09
+Swallow (AM-4) | toddn | 1918-07-04 | 1918-10-08 | wreck 1938-02-19, struck 1938-05-05
+Tanager (AM-5) | beths | 1918-03-02 | 1918-06-28 | coast 1942-05-04
+Cardinal | beths | 1918-03-29 | 1918-08-23 | wreck 1923-06-06
+Oriole (AM-7) | beths | 1918-07-03 | 1918-11-05 | paid 1946-02-06
+Curlew (AM-8) | beths | 1918-08-29 | 1919-01-07 | wreck 1925-12-15
+Finch (AM-9) | stnd | 1918-03-30 | 1918-09-10 | air 1942-04-11
+Heron | stnd | 1918-05-18 | 1918-10-30 | paid 1946-02-12
+Turkey | ches | 1918-04-30 | 1918-12-13 | paid 1945-11-06, struck 1945-11-28
+Woodcock (AM-14) | ches | 1918-05-12 | 1919-02-19 | struck 1947-04-23
+Partridge (AM-16) | ches | 1918-10-15 | 1919-06-17 | mtb 1944-06-11
+Brant | sun | 1918-05-30 | 1918-09-05
+Avocet | balt | 1918-03-09 | 1918-09-17 | paid 1945-12-10, sold 1946-12-12
+Bobolink | balt | 1918-06-15 | 1919-01-28 | paid 1946-02-22, sold 1946-10-05
+Lark (AM-21) | balt | 1918-08-06 | 1919-04-12 | paid 1946-02-07
+Widgeon | sun | 1918-05-05 | 1918-07-27 | paid 1947-02-05, struck 1947-12-23
+Teal | sun | 1918-05-25 | 1918-08-20 | paid 1945-12-05, struck 1945-12-05
+Penguin (AM-33) | njdd | 1918-06-12 | 1918-11-21 | air 1941-12-08
+Pelican (AM-27) | geps | 1918-06-12 | 1918-10-10 | struck 1945-12-19
+Bittern | alab | 1919-02-15 | 1919-05-28 | air 1941-12-10
+Sandpiper | phil | 1919-04-28 | 1919-10-09 | struck 1946-04-17
+Vireo | phil | 1919-05-26 | 1919-10-16
+Warbler | phil | 1919-07-30 | 1919-12-22 | struck 1947-06-10
+Willet | phil | 1919-09-11 | 1920-01-29 | struck 1947-12-05
+Rail | puget | 1918-04-25 | 1918-06-05
+Seagull | geps | 1918-12-24 | 1919-03-07 | paid 1946-09-05
+Tern | geps | 1919-03-22 | 1919-05-17 | paid 1945-11-23, struck 1945-12-05
+Thrush | pusey | 1918-09-15 | 1919-04-25 | paid 1945-12-13, struck 1946-01-08
+Redwing | balt | 1919-06-07 | 1919-10-17 | expl 1943-06-29
+Ortolan | beths | 1919-01-30 | 1919-09-17 | struck 1947-06-10
+Mallard | beths | 1918-12-17 | 1919-06-25 | paid 1946-12-10
+Chewink | toddn | 1918-12-21 | 1919-04-09 | paid 1947-02-04, fired 1947-07-31
+Pigeon (AM-47) | balt | 1919-01-29 | 1919-07-15 | air 1942-05-04
+Grebe | beths | 1918-12-17 | 1919-05-01 | wreck 1942-12-05
+Gannet | toddn | 1919-03-19 | 1919-07-10 | sub 1942-06-07
+Swan (AM-34) | alab | 1918-07-04 | 1919-01-31 | struck 1946-01-08
+Whippoorwill | alab | 1919-01-28 | 1919-04-01 | sold 1946-11-06
+Kingfisher (AM-25) | puget | 1918-03-30 | 1918-05-27 | paid 1946-02-06
+Sanderling | toddn | 1918-09-02 | 1918-12-04 | acc 1937-06-26
+Auk (AM-38) | toddn | 1918-09-28 | 1919-01-31
+Cormorant | toddn | 1919-02-05 | 1919-05-15 | paid 1946-03-29, sold 1947-01-08
+Peacock (AM-46) | beths | 1919-04-08 | 1919-12-27 | coll 1940-08-24, struck 1941-04-22
+Eider | pusey | 1918-05-27 | 1919-01-23
+Osprey (AM-29) | geps | 1918-11-19 | 1919-01-07
+Flamingo (AM-32) | njdd | 1918-08-24 | 1919-02-12
+
+! usa usa48
+= coast | eagle18 | Eagle boat | Eagle-Boot | 61.2 x 10.1 | 61 | danfs auxlost
+rig Steam turbine, 18 knots | Dampfturbine, 18 Knoten
+arms 2x4in;1x3in
+? Submarine chasers that Henry Ford built in Detroit like his cars, of flat steel plates on a moving line. Not one was ready for battle before the armistice. | U-Jäger, die Henry Ford in Detroit wie seine Autos baute, aus ebenen Stahlplatten am laufenden Band. Vor dem Waffenstillstand kam keines mehr zum Einsatz.
+Eagle 1 | ford | 1918-07-11 | 1918-10-27 | sold 1930-06-11
+Eagle 2 | ford | 1918-08-19 | 1918-11-07 | sold 1930-06-11
+Eagle 3 | ford | 1918-09-11 | 1918-11-11 | sold 1930-06-11
+Eagle 4 | ford | 1918-09-15 | 1918-11-14 | sold 1930-06-11
+Eagle 5 | ford | 1918-09-23 | 1918-11-19 | sold 1930-06-11
+Eagle 6 | ford | 1918-10-16 | 1918-11-21 | fired 1934-11-30
+Eagle 7 | ford | 1918-10-05 | 1918-11-24 | fired 1934-11-30
+Eagle 8 | ford | 1918-11-11 | 1919-10-31 | sold 1931-04-01
+Eagle 9 | ford | 1918-11-08 | 1919-10-27 | sold 1930-05-26
+Eagle 10 | ford | 1918-11-09 | 1919-10-31 | fired 1937-08-19
+Eagle 11 | ford | 1918-11-14 | 1919-05-29 | sold 1935-01-16
+Eagle 12 | ford | 1918-11-12 | 1919-11-06 | sold 1935-12-30
+Eagle 13 | ford | 1919-01-09 | 1919-04-02 | sold 1930-05-26
+Eagle 14 | ford | 1919-01-23 | 1919-06-17 | fired 1934-11-22
+Eagle 15 | ford | 1919-01-25 | 1919-06-11 | sold 1934-06-14
+Eagle 16 | ford | 1919-01-11 | 1919-06-05 | cg 1919
+Eagle 17 | ford | 1919-02-01 | 1919-07-03 | wreck 1922-05-22
+Eagle 18 | ford | 1919-02-10 | 1919-08-07 | sold 1930-06-11
+Eagle 19 | ford | 1919-01-30 | 1919-06-25 | fired 1946-08-06
+Eagle 20 | ford | 1919-02-15 | 1919-07-28 | cg 1919
+Eagle 21 | ford | 1919-02-15 | 1919-07-31 | cg 1919
+Eagle 22 | ford | 1919-02-10 | 1919-07-17 | cg 1919
+Eagle 23 | ford | 1919-02-20 | 1919-06-19 | sold 1930-06-11
+Eagle 24 | ford | 1919-02-24 | 1919-07-12 | sold 1930-06-11
+Eagle 25 | ford | 1919-02-19 | 1919-06-30 | acc 1920-06-11
+Eagle 26 | ford | 1919-03-01 | 1919-10-01 | sold 1938-08-29
+Eagle 27 | ford | 1919-03-01 | 1919-07-14 | sold 1946-06-04
+Eagle 28 | ford | 1919-03-01 | 1919-07-28 | sold 1930-06-11
+Eagle 29 | ford | 1919-03-08 | 1919-08-20 | sold 1930-06-11
+Eagle 30 | ford | 1919-03-08 | 1919-08-14 | cg 1919
+Eagle 31 | ford | 1919-03-08 | 1919-08-14 | sold 1923-05-18
+Eagle 32 | ford | 1919-03-15 | 1919-09-04 | sold 1947-03-03
+Eagle 33 | ford | 1919-03-15 | 1919-09-04 | sold 1930-06-11
+Eagle 34 | ford | 1919-03-15 | 1919-09-03 | sold 1932-06-09
+Eagle 35 | ford | 1919-03-22 | 1919-08-22 | sold 1938-06-07
+Eagle 36 | ford | 1919-03-22 | 1919-08-20 | sold 1936-02-27
+Eagle 37 | ford | 1919-03-25 | 1919-09-30 | sold 1930-06-11
+Eagle 38 | ford | 1919-03-29 | 1919-07-30 | sold 1947-03-03
+Eagle 39 | ford | 1919-03-29 | 1919-09-20 | sold 1938-06-07
+Eagle 40 | ford | 1919-04-05 | 1919-10-01 | fired 1934-11-19
+Eagle 41 | ford | 1919-04-05 | 1919-09-26 | sold 1930-06-11
+Eagle 42 | ford | 1919-05-17 | 1919-10-03 | sold 1930-06-11
+Eagle 43 | ford | 1919-05-17 | 1919-10-02 | sold 1930-05-26
+Eagle 44 | ford | 1919-05-24 | 1919-09-30 | sold 1938-05-14
+Eagle 45 | ford | 1919-05-17 | 1919-10-02 | sold 1930-06-11
+Eagle 46 | ford | 1919-05-24 | 1919-10-03 | sold 1936-12-10
+Eagle 47 | ford | 1919-06-19 | 1919-10-04 | sold 1935-12-30
+Eagle 48 | ford | 1919-05-24 | 1919-10-08 | sold 1946-10-10
+Eagle 49 | ford | 1919-06-14 | 1919-10-10 | sold 1930-09-20
+Eagle 50 | ford | 1919-07-18 | 1919-10-06 | sold 1930-06-11
+Eagle 51 | ford | 1919-06-14 | 1919-10-02 | sold 1938-08-29
+Eagle 52 | ford | 1919-07-09 | 1919-10-10 | sold 1938-08-29
+Eagle 53 | ford | 1919-08-13 | 1919-10-20 | sold 1938-08-26
+Eagle 54 | ford | 1919-07-17 | 1919-10-10 | sold 1930-05-26
+Eagle 55 | ford | 1919-07-22 | 1919-10-10 | sold 1947-03-03
+Eagle 57 | ford | 1919-07-29 | 1919-10-15 | sold 1947-03-05
+Eagle 58 | ford | 1919-08-02 | 1919-10-20 | sold 1940-06-30
+Eagle 59 | ford | 1919-04-12 | 1919-09-19 | sold 1938-08-29
+Eagle 60 | ford | 1919-08-13 | 1919-10-27 | sold 1938-08-29
+
+! usa usa48
+= coast | sc42 | Submarine chaser, 110 foot type | U-Jäger, 110-Fuß-Typ | 33.8 x 5.2 | 28 | danfs auxlost
+rig Two diesel engines, 15 to 21 knots | Zwei Dieselmotoren, 15 bis 21 Knoten
+arms 1x40mm aa;3x20mm aa
+? Wooden boats from small yards, called the Donald Duck Navy by their crews. Listed here are the boats lost in the war. | Holzboote kleiner Werften, von ihren Besatzungen Donald-Duck-Marine genannt. Hier stehen die im Krieg verlorenen Boote.
+SC-521 |  | 1942 |  | storm 1945-07-10
+SC-694 |  | 1942 |  | air 1943-08-23
+SC-696 |  | 1942 |  | air 1943-08-23
+SC-700 |  | 1942 |  | fire 1944-03-10
+SC-709 |  | 1942 |  | wreck 1943-01-21
+SC-740 |  | 1942 |  | wreck 1943-06-17
+SC-744 |  | 1942 |  | kami 1944-11-27
+SC-751 |  | 1942 |  | wreck 1943-06-22
+SC-984 |  | 1942 |  | wreck 1944-04-09
+SC-1019 |  | 1942 |  | wreck 1945-04-22
+SC-1024 |  | 1942 |  | coll 1943-03-02
+SC-1059 |  | 1943 |  | wreck 1944-12-12
+SC-1067 |  | 1943 |  | storm 1943-11-19
+
+! usa usa48
+= coast | sc17 | Submarine chaser of the First World War | U-Jäger des Ersten Weltkriegs | 33.5 x 4.5 | 27 | danfs auxlost
+rig Three petrol engines, 18 knots | Drei Benzinmotoren, 18 Knoten
+arms 1x3in
+? The splinter fleet: 441 wooden boats with listening gear, a hundred of them for France. They hunted U-boats from Plymouth, Queenstown and Corfu. | Die Splitterflotte: 441 Holzboote mit Horchgerät, hundert davon für Frankreich. Sie jagten U-Boote von Plymouth, Queenstown und Korfu aus.
+SC-60 |  | 1917 |  | coll 1918-10-01
+SC-132 |  | 1917 |  | coll 1918-06-05
+SC-187 |  | 1917 |  | coll 1918-08-04
+SC-209 |  | 1917 |  | ownf 1918-08-27
+SC-219 |  | 1917 |  | expl 1918-10-09
+
+! usa usa48
+= coast | pc42 | Submarine chaser, 173 foot type | U-Jäger, 173-Fuß-Typ | 52.9 x 7 | 65 | danfs auxlost
+rig Two diesel engines, 20 knots | Zwei Dieselmotoren, 20 Knoten
+arms 1x3in;1x40mm aa;3x20mm aa
+? Escorts for the coast that also led the landing craft to the beach. Listed are the boats lost and those whose life the Navy’s dictionary tells. | Geleitboote für die Küste, die auch die Landungsboote an den Strand führten. Aufgeführt sind die verlorenen Boote und die, deren Lebenslauf das Lexikon der Marine erzählt.
+PC-460 |  | 1941 |  | coll 1942-01-24
+PC-487 | cons | 1942-02-28 | 1942-06-02
+PC-496 |  | 1941 |  | sub 1943-06-04
+PC-558 |  | 1942 |  | sub 1944-05-09
+PC-566 | brow | 1942-03-31 | 1942-06-15
+PC-572 | albi | 1942-02-28 | 1942-06-19
+PC-580 | albi | 1942-04-29 | 1942-09-26
+PC-584 |  | 1942 |  | typh 1945-10-09
+PC-589 | smith | 1942-06-07 | 1942-07-23
+PC-590 |  | 1942 |  | typh 1945-10-09
+PC-597 | comm | 1942-09-07 | 1943-02-15
+PC-603 | cons | 1942-06-30 | 1942-10-01
+PC-618 | lawl | 1942-08-01 | 1942-09-07
+PC-777 | comm | 1943-04-08 | 
+PC-778 | comm | 1942-11-26 | 1943-04-30
+PC-781 | comm | 1942-12-24 | 1943-07-09
+PC-782 | comm | 1942-12-31 | 1943-07-19
+PC-814 |  | 1942 |  | typh 1945-12-12
+PC-815 |  | 1942 |  | coll 1945-09-11
+PC-817 | albi | 1943-03-04 | 1943-07-13
+PC-1079 | albi | 1942-08-25 | 1943-03-07
+PC-1110 | sull | 1943-10-16 | 1944-02-21
+PC-1116 | smith | 1943-08-28 | 1943-11-20
+PC-1119 | smith | 1943-11-06 | 
+PC-1129 |  | 1943 |  | suic 1945-01-31
+PC-1136 | defoe | 1943-03-05 | 1943-11-16
+PC-1137 | defoe | 1943-03-29 | 1943-10-23
+PC-1138 | defoe | 1943-04-19 | 1943-09-17
+PC-1140 | defoe | 1943-06-14 | 1944-01-22
+PC-1142 | defoe | 1943-08-20 | 1944-06-03
+PC-1175 | smith | 1943-08-07 | 1943-12-01
+PC-1177 | smith | 1943-09-18 | 1943-12-20
+PC-1178 | smith | 1943-10-02 | 1944-01-06
+PC-1186 | gibb | 1943-09-27 | 1944-06-09
+PC-1196 | cons | 1942-10-24 | 1943-04-07
+PC-1198 | cons | 1942-12-12 | 1943-05-03
+PC-1201 | cons | 1943-02-14 | 
+PC-1209 | cons | 1943-10-07 | 1944-05-01
+PC-1212 | lude | 1943-04-23 | 1943-09-18
+PC-1225 | smith | 1942-09-07 | 1943-01-12
+PC-1228 | smith | 1942-11-18 | 1943-05-21
+PC-1229 | smith | 1942-12-19 | 
+PC-1230 | smith | 1943-03-10 | 1943-07-15
+PC-1251 | brow | 1942-09-12 | 1943-02-27
+PC-1252 | brow | 1942-09-30 | 1943-03-27
+PC-1261 |  | 1943 |  | coast 1944-06-06
+PC-1546 | cons | 1944-01-30 | 1944-06-05
+PC-1603 |  | 1944 |  | kamid 1945-05-26
+
+! usa usa48
+= auxiliary | navajo40 | Fleet tug | Hochseeschlepper | 62.5 x 11.7 | 85 | danfs auxlost
+rig Diesel engines, electric drive, 16 knots | Dieselmotoren, elektrischer Antrieb, 16 Knoten
+arms 1x3in;2x40mm aa;2x20mm aa
+? They towed the damaged cruisers Houston and Canberra out of Japanese reach in October 1944 and pulled landing ships off the beaches. All but one bear the names of Indian peoples or rivers. | Sie schleppten im Oktober 1944 die beschädigten Kreuzer Houston und Canberra aus der Reichweite Japans und zogen Landungsschiffe von den Stränden. Sie tragen die Namen von Indianervölkern und Flüssen.
+Navajo | beths | 1939-08-17 | 1940-01-26 | sub 1943-09-12
+Cherokee | beths | 1939-11-10 | 1940-04-26 | cg 1946-06-29
+Apache | char | 1942-05-08 | 1942-12-12
+Arapaho | char | 1942-06-22 | 1943-01-20 | paid 1947-01-15
+Chippewa | char | 1942-07-25 | 1943-02-14
+Choctaw | char | 1942-10-18 | 1943-04-21
+Hopi | char | 1942-09-07 | 1943-03-31
+Kiowa | char | 1942-11-05 | 1943-06-07
+Menominee | unit | 1942-02-14 | 1942-09-25 | indon 1961-01-26
+Pawnee | unit | 1942-03-31 | 1942-11-07 | struck 1962-09-01
+Sioux (ATF-75) | unit | 1942-05-27 | 1942-12-06
+Ute | unit | 1942-06-24 | 1942-12-13 | paid 1974-08-30
+Bannock | char | 1943-01-07 | 1943-06-28 | paid 1955-11-25
+Carib | char | 1943-02-07 | 1943-07-24
+Chickasaw | unit | 1942-07-23 | 1943-02-04
+Cree | unit | 1942-08-17 | 1943-03-28
+Lipan | unit | 1942-09-17 | 1943-04-29
+Mataco | unit | 1942-10-14 | 1943-05-29
+Moreno (ATF-87) | cramp | 1942-07-09 | 1942-11-30 | struck 1961-09-01
+Narragansett | cramp | 1942-08-08 | 1943-01-15
+Nauset | cramp | 1942-09-07 | 1943-03-02 | air 1943-09-09
+Pinto | cramp | 1943-01-05 | 1943-04-01 | paid 1966-12-31, peru 1966-12-31
+Seneca | cramp | 1943-02-02 | 1943-04-30
+Abnaki | char | 1943-04-22 | 1943-11-15
+Achomawi | char | 1944-06-14 | 1944-11-10 | paid 1947-06-10
+Chowanoc | char | 1943-08-20 | 1944-02-21
+Cocopa | char | 1943-10-05 | 1944-03-25
+Hidatsa | char | 1943-12-29 | 1944-04-25
+Hitchiti | char | 1944-01-29 | 1944-05-27
+Jicarilla | char | 1944-02-25 | 1944-06-26
+Moctobi | char | 1944-03-25 | 1944-07-25
+Molala | unit | 1942-12-23 | 1943-09-29
+Munsee | unit | 1943-01-21 | 1943-10-30
+Pakana | unit | 1943-03-03 | 1943-12-17 | struck 1963-07-01
+Potawatomi | unit | 1943-04-03 | 1944-02-12 | chile 1963
+Quapaw | unit | 1943-05-15 | 1944-05-06
+Sarsi | unit | 1943-06-12 | 1944-06-24
+Serrano | unit | 1943-07-24 | 1944-09-22
+Takelma | unit | 1943-09-18 | 1944-08-03
+Tawakoni | unit | 1943-10-28 | 1944-09-15
+Tawasa | comm | 1943-02-22 | 1943-07-17
+Tekesta | comm | 1943-03-20 | 1943-08-16
+Tenino | unit | 1944-01-10 | 1944-11-18
+Tolowa | unit | 1944-05-17 | 1944-12-26 | struck 1970-11-11
+Wateree | unit | 1944-06-14 | 1945-02-17 | typh 1945-10-09
+Wenatchee | unit | 1944-09-07 | 1945-03-24
+Yuma | comm | 1943-07-17 | 1943-08-31 | paid 1955-11-11, struck 1959-03-25
+Zuni | comm | 1943-07-31 | 1943-10-09 | cg 1946-06-29

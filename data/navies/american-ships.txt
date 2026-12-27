@@ -1345,3 +1345,517 @@ en On 14 August 1945 she sank two Japanese escorts with the first homing torpedo
 de Am 14. August 1945 versenkte sie mit den ersten zielsuchenden Torpedos zwei japanische Geleitschiffe, die letzten im Krieg versenkten Kriegsschiffe. Am Tag darauf gab Japan auf. Als Schulboot tauchte sie dann öfter als jedes U-Boot vor ihr, 11.884 Mal.
 look Tower and deck follow the plans of the sister class Balao, with a gun before and behind the tower. Under water the form is estimated. | Turm und Deck folgen den Plänen der Schwesterklasse Balao, mit einem Geschütz vor und hinter dem Turm. Unter Wasser ist die Form geschätzt.
 see https://archive.org/details/dictionaryofamer07wash US Navy, Dictionary of American Naval Fighting Ships, volume 7
+
+# Auxiliaries, landing ships, gunboats, cutters, minesweepers and submarine chasers
+
+= steel:Cyclops | auxiliary | usa | 1910
+model cyclops10 usa
+built 1910 | Philadelphia, William Cramp | Philadelphia, William Cramp
+rig Steam engines, 15 knots | Dampfmaschinen, 15 Knoten
+crew 236 | 236
+fate Missing with 306 people since 4 March 1918 | Seit dem 4. März 1918 mit 306 Menschen vermisst
+en She left Rio de Janeiro in February 1918 with manganese ore, called at Barbados and steamed for Baltimore. No distress call was heard and no wreckage found. An engine was damaged and the ship overloaded, and a storm was reported on her way. No other loss of the Navy without a battle cost so many lives.
+de Im Februar 1918 verließ sie Rio de Janeiro mit Manganerz, lief Barbados an und nahm Kurs auf Baltimore. Kein Notruf wurde gehört, kein Wrackteil gefunden. Eine Maschine war beschädigt, das Schiff überladen, und auf ihrem Weg wurde ein Sturm gemeldet. Kein anderer Verlust der Marine außerhalb eines Gefechts kostete so viele Menschenleben.
+look The model shows the class. Guns, boats and rafts of the single ship differed and changed over the years. | Das Modell zeigt die Klasse. Geschütze, Boote und Flöße des einzelnen Schiffs waren verschieden und wechselten mit den Jahren.
+see https://archive.org/details/dictionaryofamer02wash US Navy, Dictionary of American Naval Fighting Ships, volume 2
+
+= steel:Vestal | auxiliary | usa | 1909
+model vestal09 usa48
+built 1908 | New York Navy Yard | New York, Marinewerft
+rig Steam engines, 16 knots | Dampfmaschinen, 16 Knoten
+crew 466 | 466
+fate Taken out of service on 14 August 1946, sold in 1950 | Am 14. August 1946 außer Dienst gestellt, 1950 verkauft
+en On 7 December 1941 she lay alongside the battleship Arizona. Two bombs had hit her when the Arizona blew up, and the blast swept her captain Cassin Young overboard. He swam back, countermanded the order to abandon ship and ran her aground on a shoal, where she stayed afloat enough to be saved. Young received the Medal of Honor. In 1942 and 1943 she mended battle damage at Tonga and Espiritu Santo.
+de Am 7. Dezember 1941 lag sie neben dem Schlachtschiff Arizona. Zwei Bomben hatten sie getroffen, als die Arizona explodierte und die Druckwelle ihren Kommandanten Cassin Young über Bord warf. Er schwamm zurück, widerrief den Befehl, das Schiff zu verlassen, und setzte es auf eine Untiefe, wo es gerettet werden konnte. Young erhielt die Medal of Honor. 1942 und 1943 behob sie Gefechtsschäden vor Tonga und Espiritu Santo.
+look The model shows the class. Guns, boats and rafts of the single ship differed and changed over the years. | Das Modell zeigt die Klasse. Geschütze, Boote und Flöße des einzelnen Schiffs waren verschieden und wechselten mit den Jahren.
+see https://archive.org/details/dictionaryofamer07wash US Navy, Dictionary of American Naval Fighting Ships, volume 7
+
+= steel:Oglala | auxiliary | usa | 1917
+model aroostook17 usa48
+built 1907 | Philadelphia, William Cramp | Philadelphia, William Cramp
+rig Steam turbines, 20 knots | Dampfturbinen, 20 Knoten
+crew 314 | 314
+fate Sunk at Pearl Harbor and raised, taken out of service on 11 July 1946 | In Pearl Harbor versenkt und gehoben, am 11. Juli 1946 außer Dienst gestellt
+en Built as the coastal steamer Massachusetts, she laid mines between Scotland and Norway in 1918 under the name Shawmut. At Pearl Harbor a torpedo ran under her and burst against the cruiser Helena at her side. The blast tore open the old hull, and she rolled over at the pier. Sailors said she had died of fright. She was raised in 1942 and served as a repair ship for engines.
+de Als Küstendampfer Massachusetts gebaut, legte sie 1918 unter dem Namen Shawmut Minen zwischen Schottland und Norwegen. In Pearl Harbor lief ein Torpedo unter ihr hindurch und explodierte am Kreuzer Helena neben ihr. Der Druck riss den alten Rumpf auf, und sie kenterte an der Pier. Die Matrosen sagten, sie sei vor Schreck gestorben. 1942 wurde sie gehoben und diente als Werkstattschiff für Motoren.
+look The model shows the class. Guns, boats and rafts of the single ship differed and changed over the years. | Das Modell zeigt die Klasse. Geschütze, Boote und Flöße des einzelnen Schiffs waren verschieden und wechselten mit den Jahren.
+see https://archive.org/details/dictionaryofamer05wash US Navy, Dictionary of American Naval Fighting Ships, volume 5
+
+= steel:Neosho (AO-23) | auxiliary | usa | 1939
+model cimarron39 usa48
+built 1939 | Kearny, Federal Shipbuilding | Kearny, Federal Shipbuilding
+rig Steam turbines, 18 knots | Dampfturbinen, 18 Knoten
+crew 304 | 304
+fate Bombed on 7 May 1942 in the Coral Sea, scuttled on 11 May | Am 7. Mai 1942 im Korallenmeer bombardiert, am 11. Mai versenkt
+en At Pearl Harbor she backed away from Battleship Row under fire, her tanks full of aviation petrol. In the Coral Sea a Japanese scout took her for a carrier. Seven bombs and a burning aircraft hit her, and the destroyer Sims beside her sank. For four days she drifted with her decks awash until the destroyer Henley took off 123 men. The error drew the Japanese aircraft away from the American carriers.
+de In Pearl Harbor legte sie unter Beschuss rückwärts von der Reihe der Schlachtschiffe ab, die Tanks voll Flugbenzin. Im Korallenmeer hielt ein japanischer Aufklärer sie für einen Träger. Sieben Bomben und ein brennendes Flugzeug trafen sie, der Zerstörer Sims neben ihr sank. Vier Tage trieb sie mit überspültem Deck, bis der Zerstörer Henley 123 Mann abbarg. Der Irrtum zog die japanischen Flugzeuge von den amerikanischen Trägern ab.
+look Length, beam and guns are published. Hull, houses and masts follow photographs and sister ships and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Rumpf, Aufbauten und Masten folgen Fotos und Schwesterschiffen und sind geschätzt.
+see https://archive.org/details/dictionaryofamer05wash US Navy, Dictionary of American Naval Fighting Ships, volume 5
+see https://history.navy.mil/research/histories/ship-histories/casualties-navy-and-coast-guard-ships.html US Navy, Casualties: Navy and Coast Guard vessels sunk or damaged beyond repair
+
+= steel:Mississinewa | auxiliary | usa | 1944
+model cimarron39 usa48
+built 1944 | Sparrows Point, Bethlehem Steel | Sparrows Point, Bethlehem Steel
+rig Steam turbines, 18 knots | Dampfturbinen, 18 Knoten
+crew 304 | 304
+fate Sunk by a manned torpedo at Ulithi on 20 November 1944 | Am 20. November 1944 vor Ulithi von einem bemannten Torpedo versenkt
+en The first ship sunk by a Kaiten, a torpedo steered by a man inside it. She lay at anchor in the lagoon of Ulithi with fuel for ships and aircraft when it struck in the early morning. The flames rose above her masts, and 63 men died. Oil leaked from the wreck after a typhoon in 2001, and in 2003 the Navy pumped her tanks dry.
+de Das erste Schiff, das ein Kaiten versenkte, ein Torpedo, den ein Mann im Inneren steuerte. Sie ankerte mit Treibstoff für Schiffe und Flugzeuge in der Lagune von Ulithi, als er am frühen Morgen einschlug. Die Flammen stiegen höher als die Masten, 63 Mann starben. 2001 lief nach einem Taifun Öl aus dem Wrack, 2003 pumpte die Marine die Tanks leer.
+look Length, beam and guns are published. Hull, houses and masts follow photographs and sister ships and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Rumpf, Aufbauten und Masten folgen Fotos und Schwesterschiffen und sind geschätzt.
+see https://archive.org/details/dictionaryofamer04wash US Navy, Dictionary of American Naval Fighting Ships, volume 4
+see https://history.navy.mil/research/histories/ship-histories/casualties-navy-and-coast-guard-ships.html US Navy, Casualties: Navy and Coast Guard vessels sunk or damaged beyond repair
+
+= steel:Pecos | auxiliary | usa | 1921
+model patoka21 usa48
+built 1921 | Boston Navy Yard | Boston, Marinewerft
+rig Steam engine, 11 knots | Dampfmaschine, 11 Knoten
+crew 168 | 168
+fate Sunk by aircraft south of Christmas Island on 1 March 1942 | Am 1. März 1942 südlich der Weihnachtsinsel durch Flugzeuge versenkt
+en On 1 March 1942 she took the survivors of the sunken carrier Langley from two destroyers and turned for Australia. That same day dive bombers from four Japanese carriers found her. She fought them for hours before she sank. The destroyer Whipple returned in the dark and picked up 232 people, then had to leave because of a submarine. Hundreds stayed behind.
+de Am 1. März 1942 übernahm sie von zwei Zerstörern die Überlebenden des versenkten Trägers Langley und nahm Kurs auf Australien. Noch am selben Tag fanden sie Sturzbomber von vier japanischen Trägern. Stundenlang wehrte sie sich, bevor sie sank. Der Zerstörer Whipple kehrte im Dunkeln um und rettete 232 Menschen, dann musste er wegen eines U-Bootes ablaufen. Hunderte blieben zurück.
+look Length, beam and guns are published. Hull, houses and masts follow photographs and sister ships and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Rumpf, Aufbauten und Masten folgen Fotos und Schwesterschiffen und sind geschätzt.
+see https://archive.org/details/dictionaryofamer05wash US Navy, Dictionary of American Naval Fighting Ships, volume 5
+see https://history.navy.mil/research/histories/ship-histories/casualties-navy-and-coast-guard-ships.html US Navy, Casualties: Navy and Coast Guard vessels sunk or damaged beyond repair
+
+= steel:Patoka | auxiliary | usa | 1919
+model patoka21 usa48
+built 1919 | Newport News | Newport News
+rig Steam engine, 11 knots | Dampfmaschine, 11 Knoten
+crew 168 | 168
+fate Taken out of service on 1 July 1946, sold in 1948 | Am 1. Juli 1946 außer Dienst gestellt, 1948 verkauft
+en The only tanker with a mast for airships. In 1924 a tower was built on her stern whose head stood 38 metres above the water. On 8 August 1924 the Shenandoah moored there, the first airship ever to do so at a ship, and the Los Angeles followed. The mast was taken down in the 1930s, and in the war she carried oil and supplies again. The model shows her without it.
+de Der einzige Tanker mit einem Mast für Luftschiffe. 1924 erhielt sie am Heck einen Turm, dessen Spitze 38 Meter über dem Wasser stand. Am 8. August 1924 machte dort die Shenandoah fest, das erste Luftschiff überhaupt, das an einem Schiff ankerte, und die Los Angeles folgte. In den 1930er Jahren wurde der Mast abgebaut, im Krieg brachte sie wieder Öl und Nachschub. Das Modell zeigt sie ohne ihn.
+look Length, beam and guns are published. Hull, houses and masts follow photographs and sister ships and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Rumpf, Aufbauten und Masten folgen Fotos und Schwesterschiffen und sind geschätzt.
+see https://archive.org/details/dictionaryofamer05wash US Navy, Dictionary of American Naval Fighting Ships, volume 5
+
+= steel:Maumee | auxiliary | usa | 1916
+model kanawha15 usa48
+built 1915 | Mare Island Navy Yard, California | Mare Island, Marinewerft (Kalifornien)
+rig Steam or diesel engines, 14 knots | Dampf- oder Dieselmaschinen, 14 Knoten
+crew 150 | 150
+fate Taken out of service in 1946, then handed over to China | 1946 außer Dienst gestellt, danach China übergeben
+en The first large ship of the Navy with diesel engines, set to work by a young lieutenant, Chester Nimitz. On 28 May 1917 she lay south of Greenland and gave oil to six destroyers bound for Ireland, while all kept moving. By July there were 34. A quarter of a century later Nimitz led the war in the Pacific, and his fleets lived on this art.
+de Das erste große Schiff der Marine mit Dieselmotoren, in Gang gebracht von einem jungen Leutnant, Chester Nimitz. Am 28. Mai 1917 gab sie südlich von Grönland sechs Zerstörern auf dem Weg nach Irland Öl ab, während alle in Fahrt blieben. Bis Juli waren es 34. Ein Vierteljahrhundert später führte Nimitz den Krieg im Pazifik, und seine Flotten lebten von dieser Kunst.
+look The model shows the class. Guns, boats and rafts of the single ship differed and changed over the years. | Das Modell zeigt die Klasse. Geschütze, Boote und Flöße des einzelnen Schiffs waren verschieden und wechselten mit den Jahren.
+see https://archive.org/details/dictionaryofamer04wash US Navy, Dictionary of American Naval Fighting Ships, volume 4
+
+= steel:Canopus (AS-9) | auxiliary | usa | 1922
+model canopus21 usa48
+built 1919 | Camden, New York Shipbuilding | Camden, New York Shipbuilding
+rig Steam engine, 13 knots | Dampfmaschine, 13 Knoten
+crew 314 | 314
+fate Scuttled off Bataan on 10 April 1942 | Am 10. April 1942 vor Bataan selbst versenkt
+en The Old Lady stayed at Bataan when the submarines left for Java. After two bomb hits her crew made her look like a wreck, with a list, blackened holes and smoke pots. By day nothing stirred, by night the workshops mended guns and tools for the army. Her sailors armed launches with plates of iron and fought in the jungle as infantry. When Bataan fell they backed her into deep water and sank her.
+de Die Alte Dame blieb vor Bataan, als die U-Boote nach Java gingen. Nach zwei Bombentreffern gab ihre Besatzung ihr das Aussehen eines Wracks, mit Schlagseite, geschwärzten Löchern und Rauchtöpfen. Am Tag rührte sich nichts, nachts reparierten die Werkstätten Geschütze und Gerät für das Heer. Ihre Matrosen panzerten Barkassen mit Eisenplatten und kämpften im Dschungel als Infanterie. Als Bataan fiel, fuhren sie sie rückwärts in tiefes Wasser und versenkten sie.
+look Length, beam and guns are published. Hull, houses and masts follow photographs and sister ships and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Rumpf, Aufbauten und Masten folgen Fotos und Schwesterschiffen und sind geschätzt.
+see https://archive.org/details/dictionaryofamer02wash US Navy, Dictionary of American Naval Fighting Ships, volume 2
+see https://history.navy.mil/research/histories/ship-histories/casualties-navy-and-coast-guard-ships.html US Navy, Casualties: Navy and Coast Guard vessels sunk or damaged beyond repair
+
+= steel:Holland (AS-3) | auxiliary | usa | 1926
+model holland26 usa48
+built 1926 | Bremerton, Puget Sound Navy Yard | Bremerton, Puget-Sund-Marinewerft
+rig Steam turbines, 16 knots | Dampfturbinen, 16 Knoten
+crew 398 | 398
+fate Taken out of service on 21 March 1947, sold in 1953 | Am 21. März 1947 außer Dienst gestellt, 1953 verkauft
+en In 1931 Captain Chester Nimitz led his submarine division from her. She lay off Manila when Japan attacked and ran south by night with spare parts and torpedoes for the submarines. At Darwin, Java and Fremantle she kept the boats of the Asiatic Fleet alive in the worst months of the war.
+de 1931 führte Kapitän Chester Nimitz von ihr aus seine U-Boot-Division. Als Japan angriff, lag sie vor Manila und lief nachts mit Ersatzteilen und Torpedos für die U-Boote nach Süden. In Darwin, auf Java und in Fremantle hielt sie die Boote der Asienflotte in den schwersten Monaten des Krieges am Leben.
+look Length, beam and guns are published. Hull, houses and masts follow photographs and sister ships and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Rumpf, Aufbauten und Masten folgen Fotos und Schwesterschiffen und sind geschätzt.
+see https://archive.org/details/dictionaryofamer03wash US Navy, Dictionary of American Naval Fighting Ships, volume 3
+
+= steel:Wright (AV-1) | auxiliary | usa | 1921
+model wright21 usa48
+built 1920 | Quincy, Bethlehem Steel | Quincy, Bethlehem Steel
+rig Steam turbine, 15 knots | Dampfturbine, 15 Knoten
+crew 288 | 288
+fate Taken out of service in 1946 as the San Clemente | 1946 als San Clemente außer Dienst gestellt
+en Begun as a freighter at Hog Island and finished as a tender for balloons, with a deep well in the hull to stow a filled one. The balloon was soon given up, and she looked after flying boats from Alaska to Haiti. Just before the attack on Pearl Harbor she had carried men and supplies to Wake Island. In 1945 she gave her name to a new carrier.
+de Auf Hog Island als Frachter begonnen und als Tender für Ballone vollendet, mit einem tiefen Schacht im Rumpf für einen gefüllten Ballon. Der Ballon wurde bald aufgegeben, und sie versorgte Flugboote von Alaska bis Haiti. Kurz vor dem Angriff auf Pearl Harbor hatte sie Männer und Nachschub auf die Insel Wake gebracht. 1945 gab sie ihren Namen an einen neuen Träger ab.
+look The model shows the class. Guns, boats and rafts of the single ship differed and changed over the years. | Das Modell zeigt die Klasse. Geschütze, Boote und Flöße des einzelnen Schiffs waren verschieden und wechselten mit den Jahren.
+see https://archive.org/details/dictionaryofamer08wash US Navy, Dictionary of American Naval Fighting Ships, volume 8
+
+= steel:Curtiss | auxiliary | usa | 1940
+model curtiss40 usa48
+built 1940 | Camden, New York Shipbuilding | Camden, New York Shipbuilding
+rig Steam turbines, 19 knots | Dampfturbinen, 19 Knoten
+crew 1,195 | 1.195
+fate Taken out of service on 24 September 1957 | Am 24. September 1957 außer Dienst gestellt
+en At Pearl Harbor she fired on a midget submarine that had slipped into the harbour, and the destroyer Monaghan rammed it. A burning aircraft then flew into her crane and a bomb burst in her hangar. She was back in service in January. Later she carried parts of nuclear bombs to the trials at Eniwetok, and in 1956 to 1957 she sailed to the Antarctic.
+de In Pearl Harbor schoss sie auf ein Kleinst-U-Boot, das in den Hafen geschlüpft war, und der Zerstörer Monaghan rammte es. Dann flog ein brennendes Flugzeug in ihren Kran, und eine Bombe explodierte im Hangar. Im Januar war sie wieder im Dienst. Später brachte sie Teile von Atombomben zu den Versuchen vor Eniwetok, 1956 bis 1957 fuhr sie in die Antarktis.
+look Length, beam and guns are published. Hull, houses and masts follow photographs and sister ships and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Rumpf, Aufbauten und Masten folgen Fotos und Schwesterschiffen und sind geschätzt.
+see https://archive.org/details/dictionaryofamer02wash US Navy, Dictionary of American Naval Fighting Ships, volume 2
+
+= steel:Relief (AH-1) | auxiliary | usa | 1920
+model relief20 usa48
+built 1919 | Philadelphia Navy Yard | Philadelphia, Marinewerft
+rig Steam turbines, 16 knots | Dampfturbinen, 16 Knoten
+crew 375 | 375
+fate Taken out of service on 11 June 1946, sold in 1948 | Am 11. Juni 1946 außer Dienst gestellt, 1948 verkauft
+en The first ship of the Navy planned from the keel up as a hospital, with beds for 500 patients. White with a green band, lit at night and without a gun, she carried the wounded from Tarawa, Kwajalein, Saipan, Peleliu and Okinawa.
+de Das erste Schiff der Marine, das vom Kiel an als Krankenhaus geplant war, mit Betten für 500 Patienten. Weiß mit grünem Band, nachts beleuchtet und ohne Geschütz, brachte sie Verwundete von Tarawa, Kwajalein, Saipan, Peleliu und Okinawa.
+look The model shows the class. Guns, boats and rafts of the single ship differed and changed over the years. | Das Modell zeigt die Klasse. Geschütze, Boote und Flöße des einzelnen Schiffs waren verschieden und wechselten mit den Jahren.
+see https://archive.org/details/dictionaryofamer06wash US Navy, Dictionary of American Naval Fighting Ships, volume 6
+
+= steel:Sanctuary | auxiliary | usa | 1945
+model haven44 usa48
+built 1944 | Chester, Sun Shipbuilding | Chester, Sun Shipbuilding
+rig Steam turbines, 17 knots | Dampfturbinen, 17 Knoten
+crew 564 | 564
+fate Taken out of service in the 1970s, broken up in 2011 | In den 1970er Jahren außer Dienst gestellt, 2011 abgebrochen
+en In September 1945 she took prisoners of war home from Japan. Rebuilt with a landing deck for helicopters, she lay off Da Nang from 1967 to 1971, close enough for a wounded man to be on the operating table within minutes. In her first year there she took in 5,354 patients. In 1972 she became the first ship of the Navy with women in her crew.
+de Im September 1945 holte sie Kriegsgefangene aus Japan heim. Mit einem Landedeck für Hubschrauber umgebaut, lag sie von 1967 bis 1971 vor Da Nang, nah genug, dass ein Verwundeter nach wenigen Minuten auf dem Operationstisch lag. Im ersten Jahr nahm sie dort 5.354 Patienten auf. 1972 wurde sie das erste Schiff der Marine mit Frauen in der Besatzung.
+look Length, beam and guns are published. Hull, houses and masts follow photographs and sister ships and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Rumpf, Aufbauten und Masten folgen Fotos und Schwesterschiffen und sind geschätzt.
+see https://archive.org/details/dictionaryofamer06wash US Navy, Dictionary of American Naval Fighting Ships, volume 6
+
+= steel:Henderson (AP-1) | auxiliary | usa | 1917
+model henderson17 usa48
+built 1916 | Philadelphia Navy Yard | Philadelphia, Marinewerft
+rig Steam turbines, 14 knots | Dampfturbinen, 14 Knoten
+crew 233 | 233
+fate Taken out of service in 1946 as the hospital ship Bountiful | 1946 als Lazarettschiff Bountiful außer Dienst gestellt
+en Built to carry a regiment of Marines, she sailed with the first convoy to France in June 1917. Between the wars she took Marines and their families to Haiti and China, in 1923 President Harding to Alaska. In 1944 she was painted white and became the hospital ship Bountiful, which brought the wounded home from Saipan, Leyte, Iwo Jima and Okinawa.
+de Für den Transport eines Regiments Marineinfanterie gebaut, fuhr sie im Juni 1917 mit dem ersten Geleitzug nach Frankreich. Zwischen den Kriegen brachte sie Marineinfanteristen und ihre Familien nach Haiti und China, 1923 Präsident Harding nach Alaska. 1944 wurde sie weiß gestrichen und als Bountiful zum Lazarettschiff, das Verwundete von Saipan, Leyte, Iwojima und Okinawa heimbrachte.
+look Length, beam and guns are published. Hull, houses and masts follow photographs and sister ships and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Rumpf, Aufbauten und Masten folgen Fotos und Schwesterschiffen und sind geschätzt.
+see https://archive.org/details/dictionaryofamer03wash US Navy, Dictionary of American Naval Fighting Ships, volume 3
+
+= steel:Mount Hood | auxiliary | usa | 1944
+model mounthood44 usa48
+built 1943 | Wilmington, North Carolina Shipbuilding | Wilmington, North Carolina Shipbuilding
+rig Steam turbine or diesel engines, 16 knots | Dampfturbine oder Dieselmotoren, 16 Knoten
+crew 281 | 281
+fate Blew up in Seeadler Harbor on 10 November 1944 | Am 10. November 1944 im Seeadlerhafen explodiert
+en She lay at anchor off Manus with 3,800 tons of bombs and shells, and boats were loading at her sides. At 8.55 in the morning she blew up. Of the ship and the 350 men on board or alongside nothing was left. The blast dug a trench in the sea bed and killed men on ships far around. Only 18 of her crew survived, because they had just gone ashore. The cause was never found.
+de Sie ankerte vor Manus mit 3.800 Tonnen Bomben und Granaten, und an ihren Seiten luden Boote. Um 8.55 Uhr morgens explodierte sie. Vom Schiff und von den rund 350 Männern an Bord und längsseits blieb nichts. Die Explosion riss einen Graben in den Meeresgrund und tötete Männer auf Schiffen weit umher. Nur 18 Mann der Besatzung überlebten, weil sie gerade an Land gegangen waren. Die Ursache wurde nie gefunden.
+look Length, beam and guns are published. Hull, houses and masts follow photographs and sister ships and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Rumpf, Aufbauten und Masten folgen Fotos und Schwesterschiffen und sind geschätzt.
+see https://archive.org/details/dictionaryofamer04wash US Navy, Dictionary of American Naval Fighting Ships, volume 4
+see https://history.navy.mil/research/histories/ship-histories/casualties-navy-and-coast-guard-ships.html US Navy, Casualties: Navy and Coast Guard vessels sunk or damaged beyond repair
+
+= steel:Mount McKinley | auxiliary | usa | 1944
+model mckinley43 usa48
+built 1943 | Wilmington, North Carolina Shipbuilding | Wilmington, North Carolina Shipbuilding
+rig Steam turbine, 16 knots | Dampfturbine, 16 Knoten
+crew 633 | 633
+fate Taken out of service in 1970 | 1970 außer Dienst gestellt
+en From her bridge General Douglas MacArthur watched the landing at Inchon on 15 September 1950, which turned the war in Korea. Before that she had led the landings at Peleliu, Leyte and Okinawa, and in 1946 carried the press and the scientists to the atomic tests at Bikini.
+de Von ihrer Brücke sah General Douglas MacArthur am 15. September 1950 die Landung von Incheon, die den Koreakrieg wendete. Zuvor hatte sie die Landungen auf Peleliu, Leyte und Okinawa geführt und 1946 Beobachter zu den Atomversuchen vor Bikini gebracht.
+look Length, beam and guns are published. Hull, houses and masts follow photographs and sister ships and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Rumpf, Aufbauten und Masten folgen Fotos und Schwesterschiffen und sind geschätzt.
+see https://archive.org/details/dictionaryofamer04wash US Navy, Dictionary of American Naval Fighting Ships, volume 4
+
+= steel:Panay | coast | usa | 1928
+model panay28 usa48
+built 1927 | Shanghai, Kiangnan Dock | Shanghai, Kiangnan Dock
+rig Steam engines, 15 knots | Dampfmaschinen, 15 Knoten
+crew 59 | 59
+fate Sunk by Japanese aircraft on the Yangtze on 12 December 1937 | Am 12. Dezember 1937 auf dem Jangtse durch japanische Flugzeuge versenkt
+en She had taken the last Americans out of Nanjing and lay above the city with large flags painted on her awnings. Japanese naval aircraft bombed her on a clear afternoon, while a cameraman on board filmed. Three men died and dozens were wounded. Japan apologised and paid two million dollars. She was the first American warship sunk by Japan, four years before Pearl Harbor.
+de Sie hatte die letzten Amerikaner aus Nanjing geholt und lag oberhalb der Stadt, große Flaggen auf die Sonnensegel gemalt. Japanische Marineflugzeuge bombardierten sie an einem klaren Nachmittag, während ein Kameramann an Bord filmte. Drei Menschen starben, Dutzende wurden verletzt. Japan entschuldigte sich und zahlte zwei Millionen Dollar. Sie war das erste amerikanische Kriegsschiff, das Japan versenkte, vier Jahre vor Pearl Harbor.
+look The model shows the class. Guns, boats and rafts of the single ship differed and changed over the years. | Das Modell zeigt die Klasse. Geschütze, Boote und Flöße des einzelnen Schiffs waren verschieden und wechselten mit den Jahren.
+see https://archive.org/details/dictionaryofamer05wash US Navy, Dictionary of American Naval Fighting Ships, volume 5
+
+= steel:Luzon | coast | usa | 1928
+model luzon28 usa48
+built 1927 | Shanghai, Kiangnan Dock | Shanghai, Kiangnan Dock
+rig Steam engines, 16 knots | Dampfmaschinen, 16 Knoten
+crew 82 | 82
+fate Scuttled off Corregidor on 6 May 1942, later the Japanese Karatsu | Am 6. Mai 1942 vor Corregidor selbst versenkt, später die japanische Karatsu
+en Flagship of the Yangtze Patrol. In November 1941 she left Shanghai for Manila, through a storm for which no river boat was built. In April 1942 she and other gunboats shelled Japanese landing barges off Bataan. Scuttled when Corregidor fell, she was raised by Japan and sailed as the Karatsu until the American submarine Narwhal torpedoed her in March 1944.
+de Flaggschiff der Jangtse-Patrouille. Im November 1941 verließ sie Shanghai und lief nach Manila, durch einen Sturm, für den kein Flussboot gebaut war. Im April 1942 beschoss sie mit anderen Kanonenbooten japanische Landungsboote vor Bataan. Beim Fall von Corregidor selbst versenkt, wurde sie von Japan gehoben und fuhr als Karatsu, bis das amerikanische U-Boot Narwhal sie im März 1944 torpedierte.
+look Length, beam and guns are published. Hull, houses and masts follow photographs and sister ships and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Rumpf, Aufbauten und Masten folgen Fotos und Schwesterschiffen und sind geschätzt.
+see https://archive.org/details/dictionaryofamer04wash US Navy, Dictionary of American Naval Fighting Ships, volume 4
+see https://history.navy.mil/research/histories/ship-histories/casualties-navy-and-coast-guard-ships.html US Navy, Casualties: Navy and Coast Guard vessels sunk or damaged beyond repair
+
+= steel:Wake | coast | usa | 1927
+model panay28 usa48
+built 1927 | Shanghai, Kiangnan Dock | Shanghai, Kiangnan Dock
+rig Steam engines, 14 knots | Dampfmaschinen, 14 Knoten
+crew 59 | 59
+fate Captured by Japan at Shanghai on 8 December 1941 | Am 8. Dezember 1941 in Shanghai von Japan erbeutet
+en The only American warship that surrendered in the Second World War. She lay at Shanghai with 14 men as a radio station when Japanese marines boarded her in the first hour of the war. Charges had been laid to sink her, but there was no time. Japan named her Tatara and later China had her twice, as the Tai Yuan, first under Chiang Kai-shek and then under Mao.
+de Das einzige amerikanische Kriegsschiff, das sich im Zweiten Weltkrieg ergab. Sie lag mit 14 Mann als Funkstation in Shanghai, als japanische Marinesoldaten sie in der ersten Stunde des Krieges enterten. Sprengladungen waren gelegt, doch die Zeit fehlte. Japan nannte sie Tatara, und China besaß sie später zweimal als Tai Yuan, erst unter Chiang Kai-shek, dann unter Mao.
+look The model shows the larger sister class of the Panay, scaled to her length. Hull and houses follow the plans of the Panay. | Das Modell zeigt die größere Schwesterklasse der Panay, auf ihre Länge gebracht. Rumpf und Aufbauten folgen den Plänen der Panay.
+see https://archive.org/details/dictionaryofamer08wash US Navy, Dictionary of American Naval Fighting Ships, volume 8
+see https://history.navy.mil/research/histories/ship-histories/casualties-navy-and-coast-guard-ships.html US Navy, Casualties: Navy and Coast Guard vessels sunk or damaged beyond repair
+
+= steel:Asheville | coast | usa | 1920
+model asheville20 usa48
+built 1918 | Charleston Navy Yard | Charleston, Marinewerft
+rig Steam turbine, 12 knots | Dampfturbine, 12 Knoten
+crew 169 | 169
+fate Sunk by Japanese warships south of Java on 3 March 1942 | Am 3. März 1942 südlich von Java von japanischen Kriegsschiffen versenkt
+en One of the last ships to leave Java. Slowed by engine trouble, she sailed alone for Australia and met two Japanese destroyers with a cruiser behind them. She fought for half an hour with her old guns. The Japanese picked up one man of about 160, Fred Brown, who died in a prison camp in 1945. Only after the war did the Navy learn her fate, from a sailor to whom he had told it.
+de Eines der letzten Schiffe, die Java verließen. Von Maschinenschäden gebremst, fuhr sie allein nach Australien und traf auf zwei japanische Zerstörer und einen Kreuzer dahinter. Eine halbe Stunde kämpfte sie mit ihren alten Geschützen. Die Japaner nahmen einen von rund 160 Mann auf, Fred Brown, der 1945 im Lager starb. Erst nach dem Krieg erfuhr die Marine ihr Schicksal von einem Matrosen, dem er davon erzählt hatte.
+look Length, beam and guns are published. Hull, houses and masts follow photographs and sister ships and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Rumpf, Aufbauten und Masten folgen Fotos und Schwesterschiffen und sind geschätzt.
+see https://archive.org/details/dictionaryofamer01wash US Navy, Dictionary of American Naval Fighting Ships, volume 1
+see https://history.navy.mil/research/histories/ship-histories/casualties-navy-and-coast-guard-ships.html US Navy, Casualties: Navy and Coast Guard vessels sunk or damaged beyond repair
+
+= steel:Erie | coast | usa | 1936
+model erie36 usa48
+built 1936 | New York Navy Yard | New York, Marinewerft
+rig Steam turbines, 20 knots | Dampfturbinen, 20 Knoten
+crew 236 | 236
+fate Torpedoed by U 163 off Curaçao on 12 November 1942 | Am 12. November 1942 vor Curaçao von U 163 torpediert
+en Built as large as the treaty of London allowed for a gunboat, and flagship for the patrols off Panama. A torpedo set her stern on fire while she escorted a convoy from Trinidad. The captain ran her onto the beach of Curaçao. She was pulled off and towed to Willemstad, where she rolled over on 5 December.
+de So groß gebaut, wie der Vertrag von London es einem Kanonenboot erlaubte, und Flaggschiff der Patrouillen vor Panama. Als sie einen Geleitzug aus Trinidad sicherte, setzte ein Torpedo ihr Heck in Brand. Der Kommandant ließ sie auf den Strand von Curaçao laufen. Sie wurde freigeschleppt und nach Willemstad gebracht, wo sie am 5. Dezember kenterte.
+look The model shows the class. Guns, boats and rafts of the single ship differed and changed over the years. | Das Modell zeigt die Klasse. Geschütze, Boote und Flöße des einzelnen Schiffs waren verschieden und wechselten mit den Jahren.
+see https://archive.org/details/dictionaryofamer02wash US Navy, Dictionary of American Naval Fighting Ships, volume 2
+see https://history.navy.mil/research/histories/ship-histories/casualties-navy-and-coast-guard-ships.html US Navy, Casualties: Navy and Coast Guard vessels sunk or damaged beyond repair
+
+= steel:Campbell (WPG-32) | coast | usa | 1936
+model campbell36 usa48
+built 1936 | Philadelphia Navy Yard | Philadelphia, Marinewerft
+rig Steam turbines, 20 knots | Dampfturbinen, 20 Knoten
+crew 223 | 223
+fate Taken out of service on 1 April 1982, sunk as a target on 29 November 1984 | Am 1. April 1982 außer Dienst gestellt, am 29. November 1984 als Zielschiff versenkt
+en On the evening of 22 February 1943, in the battle for convoy ON 166, she rammed U 606, which had surfaced after an attack by the Polish destroyer Burza. The diving plane of the boat cut open her engine room. Part of the crew was taken off, but the dog Sinbad, a rated sailor, stayed on board for luck. She was towed to Newfoundland. After the war she was called the Queen of the Seas, and served off Vietnam.
+de Am Abend des 22. Februar 1943 rammte sie in der Schlacht um den Geleitzug ON 166 U 606, das nach einem Angriff des polnischen Zerstörers Burza aufgetaucht war. Das Tiefenruder des Bootes schlitzte ihren Maschinenraum auf. Ein Teil der Besatzung ging von Bord, doch der Hund Sinbad, ein eingetragener Matrose, blieb als Glücksbringer. Sie wurde nach Neufundland geschleppt. Nach dem Krieg hieß sie die Königin der Meere und diente vor Vietnam.
+look The model shows the class. Guns, boats and rafts of the single ship differed and changed over the years. | Das Modell zeigt die Klasse. Geschütze, Boote und Flöße des einzelnen Schiffs waren verschieden und wechselten mit den Jahren.
+see https://www.history.uscg.mil/Browse-by-Topic/Assets/Water/All/Article/2060722/campbell-1936/ US Coast Guard Historian’s Office, Campbell
+
+= steel:Spencer (WPG-36) | coast | usa | 1937
+model campbell36 usa48
+built 1937 | New York Navy Yard | New York, Marinewerft
+rig Steam turbines, 20 knots | Dampfturbinen, 20 Knoten
+crew 223 | 223
+fate Taken out of service in 1974, sold on 8 October 1981 | 1974 außer Dienst gestellt, am 8. Oktober 1981 verkauft
+en On 17 April 1943 she forced U 175 to the surface with depth charges just ahead of convoy HX 233. She and the Duane fired until the boat was a wreck, and a party from the Spencer went aboard before it sank. A photographer stood on deck, and his pictures of the depth charges and the German crew in the water went round the world.
+de Am 17. April 1943 zwang sie U 175 dicht vor dem Geleitzug HX 233 mit Wasserbomben an die Oberfläche. Sie und die Duane schossen, bis das Boot ein Wrack war, und Männer der Spencer betraten es, bevor es sank. Ein Fotograf stand an Deck, und seine Bilder von den Wasserbomben und der deutschen Besatzung im Wasser gingen um die Welt.
+look The model shows the class. Guns, boats and rafts of the single ship differed and changed over the years. | Das Modell zeigt die Klasse. Geschütze, Boote und Flöße des einzelnen Schiffs waren verschieden und wechselten mit den Jahren.
+see https://www.history.uscg.mil/Browse-by-Topic/Assets/Water/All/Article/2082085/spencer-1937-wpgwhec-36/ US Coast Guard Historian’s Office, Spencer
+
+= steel:Taney | coast | usa | 1936
+model campbell36 usa48
+built 1936 | Philadelphia Navy Yard | Philadelphia, Marinewerft
+rig Steam turbines, 20 knots | Dampfturbinen, 20 Knoten
+crew 223 | 223
+fate Taken out of service on 7 December 1986, preserved at Baltimore | Am 7. Dezember 1986 außer Dienst gestellt, erhalten in Baltimore
+en She lay at Honolulu on 7 December 1941 and fired on the aircraft that flew over the port. She is the last warship still afloat that fought that day, and she was taken out of service on its 45th anniversary. In April 1944 she defended a convoy in the Mediterranean, in 1945 she led the air defence off Okinawa.
+de Am 7. Dezember 1941 lag sie in Honolulu und schoss auf die Flugzeuge über dem Hafen. Sie ist das letzte schwimmende Kriegsschiff, das an jenem Tag kämpfte, und wurde an seinem 45. Jahrestag außer Dienst gestellt. Im April 1944 verteidigte sie einen Geleitzug im Mittelmeer, 1945 leitete sie vor Okinawa die Luftabwehr.
+look The model shows the class. Guns, boats and rafts of the single ship differed and changed over the years. | Das Modell zeigt die Klasse. Geschütze, Boote und Flöße des einzelnen Schiffs waren verschieden und wechselten mit den Jahren.
+see https://www.history.uscg.mil/Browse-by-Topic/Assets/Water/All/Article/2055194/taney-1936/ US Coast Guard Historian’s Office, Taney
+
+= steel:Ingham | coast | usa | 1936
+model campbell36 usa48
+built 1936 | Philadelphia Navy Yard | Philadelphia, Marinewerft
+rig Steam turbines, 20 knots | Dampfturbinen, 20 Knoten
+crew 223 | 223
+fate Taken out of service on 27 May 1988, preserved at Key West | Am 27. Mai 1988 außer Dienst gestellt, erhalten in Key West
+en On 15 December 1942, ahead of convoy SC 112, she dropped depth charges on a contact in a rough sea. After the war the German lists showed that U 626 had never come back from there. In 1945 she led the landing on Corregidor. She served for more than fifty years, off Vietnam and in 1980 with the refugees from Cuba.
+de Am 15. Dezember 1942 warf sie vor dem Geleitzug SC 112 bei schwerer See Wasserbomben auf eine Ortung. Nach dem Krieg zeigten die deutschen Listen, dass U 626 von dort nie zurückgekehrt war. 1945 führte sie die Landung auf Corregidor. Sie diente mehr als fünfzig Jahre, auch vor Vietnam und 1980 bei den Flüchtlingen aus Kuba.
+look The model shows the class. Guns, boats and rafts of the single ship differed and changed over the years. | Das Modell zeigt die Klasse. Geschütze, Boote und Flöße des einzelnen Schiffs waren verschieden und wechselten mit den Jahren.
+see https://www.history.uscg.mil/Browse-by-Topic/Assets/Water/All/Article/2055201/ingham-1936/ US Coast Guard Historian’s Office, Ingham
+
+= steel:Alexander Hamilton | coast | usa | 1937
+model campbell36 usa48
+built 1937 | New York Navy Yard | New York, Marinewerft
+rig Steam turbines, 20 knots | Dampfturbinen, 20 Knoten
+crew 223 | 223
+fate Torpedoed by U 132 off Iceland on 29 January 1942 | Am 29. Januar 1942 vor Island von U 132 torpediert
+en She had brought a disabled supply ship almost to Reykjavik when a torpedo struck her engine room, seven weeks after the United States entered the war. 26 men died. She was towed for a day until she capsized, and the destroyer Ericsson sank her with gunfire. The Coast Guard lost no larger ship in the war at the hands of an enemy.
+de Sie hatte ein havariertes Versorgungsschiff fast bis Reykjavik gebracht, als ein Torpedo ihren Maschinenraum traf, sieben Wochen nach dem Kriegseintritt der Vereinigten Staaten. 26 Mann starben. Einen Tag lang wurde sie geschleppt, dann kenterte sie, und der Zerstörer Ericsson versenkte sie mit Geschützfeuer. Kein größeres Schiff der Küstenwache fiel in diesem Krieg einem Feind zum Opfer.
+look The model shows the class. Guns, boats and rafts of the single ship differed and changed over the years. | Das Modell zeigt die Klasse. Geschütze, Boote und Flöße des einzelnen Schiffs waren verschieden und wechselten mit den Jahren.
+see https://www.history.uscg.mil/Browse-by-Topic/Assets/Water/All/Article/2054716/alexander-hamilton-1937/ US Coast Guard Historian’s Office, Alexander Hamilton
+see https://history.navy.mil/research/histories/ship-histories/casualties-navy-and-coast-guard-ships.html US Navy, Casualties: Navy and Coast Guard vessels sunk or damaged beyond repair
+
+= steel:Escanaba | coast | usa | 1932
+model escanaba32 usa48
+built 1932 | Bay City, Michigan, Defoe Shipbuilding | Bay City (Michigan), Defoe Shipbuilding
+rig Steam turbine, 13 knots | Dampfturbine, 13 Knoten
+crew 61 | 61
+fate Destroyed by an explosion off Greenland on 13 June 1943 | Am 13. Juni 1943 vor Grönland durch eine Explosion zerstört
+en When the troopship Dorchester was torpedoed in February 1943, men of the Escanaba jumped into the icy water in rubber suits and tied lines to the freezing survivors. They saved 133. Four months later the cutter blew up in a convoy off Greenland and sank within three minutes. Two of her 105 men lived. Whether it was a mine or a torpedo is not known.
+de Als im Februar 1943 der Truppentransporter Dorchester torpediert wurde, sprangen Männer der Escanaba in Gummianzügen ins eiskalte Wasser und banden den erstarrten Überlebenden Leinen um. Sie retteten 133. Vier Monate später explodierte der Kutter in einem Geleitzug vor Grönland und sank in drei Minuten. Zwei seiner 105 Männer überlebten. Ob es eine Mine oder ein Torpedo war, ist nicht bekannt.
+look Length, beam and guns are published. Hull, houses and masts follow photographs and sister ships and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Rumpf, Aufbauten und Masten folgen Fotos und Schwesterschiffen und sind geschätzt.
+see https://www.history.uscg.mil/Browse-by-Topic/Assets/Water/All/Article/3196284/escanaba-1932/ US Coast Guard Historian’s Office, Escanaba
+see https://history.navy.mil/research/histories/ship-histories/casualties-navy-and-coast-guard-ships.html US Navy, Casualties: Navy and Coast Guard vessels sunk or damaged beyond repair
+
+= steel:Icarus (WPC-110) | coast | usa | 1932
+model icarus31 usa48
+built 1932 | Bath Iron Works, Maine | Bath Iron Works, Maine
+rig Two diesel engines, 16 knots | Zwei Dieselmotoren, 16 Knoten
+crew 44 | 44
+fate Sold on 1 July 1948 | Am 1. Juli 1948 verkauft
+en On 9 May 1942 a torpedo missed her off North Carolina and exploded in the shallow water. Her captain Maurice Jester turned to the spot and dropped depth charges until U 352 came up. She took 33 survivors out of the sea, the first German sailors whom American forces took prisoner in this war.
+de Am 9. Mai 1942 verfehlte sie vor North Carolina ein Torpedo und explodierte im flachen Wasser. Ihr Kommandant Maurice Jester drehte auf die Stelle zu und warf Wasserbomben, bis U 352 auftauchte. Sie nahm 33 Überlebende auf, die ersten deutschen Seeleute, die amerikanische Streitkräfte in diesem Krieg gefangen nahmen.
+look Length, beam and guns are published. Hull, houses and masts follow photographs and sister ships and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Rumpf, Aufbauten und Masten folgen Fotos und Schwesterschiffen und sind geschätzt.
+see https://www.history.uscg.mil/Browse-by-Topic/Assets/Water/All/Article/2489564/icarus-1932-wpc-110/ US Coast Guard Historian’s Office, Icarus
+
+= steel:Northland | coast | usa | 1927
+model northland27 usa48
+built 1927 | Newport News | Newport News
+rig Diesel engines, electric drive, 11 knots | Dieselmotoren, elektrischer Antrieb, 11 Knoten
+crew 107 | 107
+fate Taken out of service on 27 March 1946, then the first warship of Israel, the Eilat | Am 27. März 1946 außer Dienst gestellt, danach als Eilat das erste Kriegsschiff Israels
+en Built to follow the Bear to Alaska, with a thick hull and at first with sails. On 12 September 1941 she stopped the Norwegian sealer Buskø, which had landed a weather station for Germany in Greenland, three months before the United States entered the war. In 1944 she chased two German trawlers in the ice. Under the name Jewish State she carried refugees to Palestine, and in 1948 fought as the Eilat off Tel Aviv.
+de Als Nachfolgerin der Bear in Alaska gebaut, mit dickem Rumpf und anfangs mit Segeln. Am 12. September 1941 stoppte sie den norwegischen Robbenfänger Buskø, der für Deutschland eine Wetterstation in Grönland abgesetzt hatte, drei Monate vor dem Kriegseintritt der Vereinigten Staaten. 1944 jagte sie im Eis zwei deutsche Trawler. Als Jüdischer Staat brachte sie Flüchtlinge nach Palästina und kämpfte 1948 als Eilat vor Tel Aviv.
+look Length, beam and guns are published. Hull, houses and masts follow photographs and sister ships and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Rumpf, Aufbauten und Masten folgen Fotos und Schwesterschiffen und sind geschätzt.
+see https://www.history.uscg.mil/Browse-by-Topic/Assets/Water/All/Article/2527559/northland-1927-wpg-49/ US Coast Guard Historian’s Office, Northland
+
+= steel:Eastwind | auxiliary | usa | 1944
+model wind44 usa48
+built 1943 | Los Angeles, Western Pipe & Steel | Los Angeles, Western Pipe & Steel
+rig Diesel engines, electric drive, 16 knots | Dieselmotoren, elektrischer Antrieb, 16 Knoten
+crew 316 | 316
+fate Sold in 1972 | 1972 verkauft
+en In October 1944 her landing party took a German weather station on Little Koldewey off Greenland. On 16 October she found the ship Externsteine in the ice, fired three rounds across it, and the crew gave up. No other German surface ship was captured at sea by the United States. Her crew named the prize Eastbreeze. In 1961 she became the first cutter to sail round the world.
+de Im Oktober 1944 nahm ihr Landungstrupp eine deutsche Wetterstation auf Klein-Koldewey vor Grönland ein. Am 16. Oktober fand sie das Schiff Externsteine im Eis, feuerte drei Schüsse darüber hinweg, und die Besatzung gab auf. Kein anderes deutsches Überwasserschiff erbeuteten die Vereinigten Staaten auf See. Die Besatzung nannte die Beute Eastbreeze. 1961 fuhr sie als erster Kutter um die Welt.
+look Length, beam and guns are published. Hull, houses and masts follow photographs and sister ships and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Rumpf, Aufbauten und Masten folgen Fotos und Schwesterschiffen und sind geschätzt.
+see https://www.navypedia.org/ships/usa/us_cg_wind.htm Navypedia, icebreakers of the Wind class
+
+= steel:Terror (CM-5) | auxiliary | usa | 1942
+model terror42 usa48
+built 1941 | Philadelphia Navy Yard | Philadelphia, Marinewerft
+rig Steam turbines, 20 knots | Dampfturbinen, 20 Knoten
+crew 481 | 481
+fate Hit by a kamikaze off Okinawa on 1 May 1945, taken out of service in 1956 | Am 1. Mai 1945 vor Okinawa von einem Kamikaze getroffen, 1956 außer Dienst gestellt
+en The only large minelayer the Navy built as such. In November 1942 she closed the approach to Casablanca with a minefield. Off Iwo Jima and Okinawa she was the mother ship of the minesweepers. On 1 May 1945 a kamikaze struck behind her bridge, and 48 men died.
+de Der einzige große Minenleger, den die Marine als solchen baute. Im November 1942 schloss sie die Zufahrt nach Casablanca mit einem Minenfeld. Vor Iwojima und Okinawa war sie Mutterschiff der Minensucher. Am 1. Mai 1945 traf ein Kamikaze hinter der Brücke, 48 Mann starben.
+look Length, beam and guns are published. Hull, houses and masts follow photographs and sister ships and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Rumpf, Aufbauten und Masten folgen Fotos und Schwesterschiffen und sind geschätzt.
+see https://archive.org/details/dictionaryofamer07wash US Navy, Dictionary of American Naval Fighting Ships, volume 7
+
+= steel:Falcon (AM-28) | coast | usa | 1918
+model bird18 usa48
+built 1918 | New York, Gas Engine and Power and Seabury | New York, Gas Engine and Power and Seabury
+rig Steam engine, 14 knots | Dampfmaschine, 14 Knoten
+crew 78 | 78
+fate Taken out of service on 18 June 1946, sold in 1947 | Am 18. Juni 1946 außer Dienst gestellt, 1947 verkauft
+en The rescue ship of the submarines. She was there when the S-51 and the S-4 were raised. When the Squalus lay on the bottom in 73 metres of water, she lowered the new diving bell on 24 May 1939 and brought up 33 men in four trips. It was the first time a crew was saved from such a depth.
+de Das Rettungsschiff der U-Boote. Sie war dabei, als S-51 und S-4 gehoben wurden. Als die Squalus in 73 Metern Tiefe am Grund lag, ließ sie am 24. Mai 1939 die neue Tauchglocke hinab und holte in vier Fahrten 33 Mann herauf. Zum ersten Mal wurde eine Besatzung aus solcher Tiefe gerettet.
+look The model shows the class. Guns, boats and rafts of the single ship differed and changed over the years. | Das Modell zeigt die Klasse. Geschütze, Boote und Flöße des einzelnen Schiffs waren verschieden und wechselten mit den Jahren.
+see https://archive.org/details/dictionaryofamer02wash US Navy, Dictionary of American Naval Fighting Ships, volume 2
+
+= steel:Quail (AM-15) | coast | usa | 1919
+model bird18 usa48
+built 1918 | Chester Shipbuilding | Chester Shipbuilding
+rig Steam engine, 14 knots | Dampfmaschine, 14 Knoten
+crew 78 | 78
+fate Scuttled off Corregidor on 5 May 1942 | Am 5. Mai 1942 vor Corregidor selbst versenkt
+en The last minesweeper at Corregidor. When the island fell, her captain John Morrill and 17 men did not surrender. In an open launch 11 metres long, with a page from an atlas for a chart, they sailed 3,300 kilometres past Japanese patrols and reached Darwin on 6 June 1942.
+de Der letzte Minensucher vor Corregidor. Als die Insel fiel, ergaben sich ihr Kommandant John Morrill und 17 Mann nicht. In einer offenen Barkasse von 11 Metern Länge, eine Atlasseite als Seekarte, fuhren sie 3.300 Kilometer an japanischen Patrouillen vorbei und erreichten am 6. Juni 1942 Darwin.
+look The model shows the class. Guns, boats and rafts of the single ship differed and changed over the years. | Das Modell zeigt die Klasse. Geschütze, Boote und Flöße des einzelnen Schiffs waren verschieden und wechselten mit den Jahren.
+see https://archive.org/details/dictionaryofamer05wash US Navy, Dictionary of American Naval Fighting Ships, volume 5
+see https://history.navy.mil/research/histories/ship-histories/casualties-navy-and-coast-guard-ships.html US Navy, Casualties: Navy and Coast Guard vessels sunk or damaged beyond repair
+
+= steel:Pirate (AM-275) | coast | usa | 1944
+model admirable43 usa48
+built 1943 | Chickasaw, Alabama, Gulf Shipbuilding | Chickasaw (Alabama), Gulf Shipbuilding
+rig Diesel engines, 15 knots | Dieselmotoren, 15 Knoten
+crew 104 | 104
+fate Sunk by a mine off Wonsan on 12 October 1950 | Am 12. Oktober 1950 vor Wonsan durch eine Mine gesunken
+en North Korea had laid 3,000 mines off Wonsan, many of a Russian type from 1904. The Pirate ran onto one while she cleared a way for the landing and was gone within four minutes. Her sister Pledge stopped to help and struck another. The landing had to wait. We have lost control of the sea to a nation without a navy, the admiral on the spot reported.
+de Nordkorea hatte vor Wonsan 3.000 Minen gelegt, viele von einem russischen Typ von 1904. Die Pirate lief auf eine davon, als sie den Weg für die Landung räumte, und war in vier Minuten verschwunden. Ihre Schwester Pledge stoppte, um zu helfen, und traf die nächste. Die Landung musste warten. Wir haben die Seeherrschaft an ein Volk ohne Marine verloren, meldete der Admiral vor Ort.
+look Length, beam and guns are published. Hull, houses and masts follow photographs and sister ships and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Rumpf, Aufbauten und Masten folgen Fotos und Schwesterschiffen und sind geschätzt.
+see https://archive.org/details/dictionaryofamer05wash US Navy, Dictionary of American Naval Fighting Ships, volume 5
+
+= steel:Hazard | coast | usa | 1944
+model admirable43 usa48
+built 1944 | Winslow, Washington, Winslow Marine Railway | Winslow (Washington), Winslow Marine Railway
+rig Diesel engines, 15 knots | Dieselmotoren, 15 Knoten
+crew 104 | 104
+fate Taken out of service on 27 July 1946, preserved at Omaha | Am 27. Juli 1946 außer Dienst gestellt, erhalten in Omaha
+en She escorted ships to Okinawa and swept mines off Japan and Korea in 1945. No Sweep, No Invasion was painted on her funnel. In 1971 she was towed up the Missouri to Nebraska, 2,000 kilometres from the sea, where she has stood as a museum with all her gear, the last of her class in America.
+de Sie geleitete Schiffe nach Okinawa und räumte 1945 Minen vor Japan und Korea. Ohne Räumen keine Landung stand auf Englisch an ihrem Schornstein. 1971 wurde sie den Missouri hinauf nach Nebraska geschleppt, 2.000 Kilometer vom Meer entfernt, und steht dort mit ihrer ganzen Ausrüstung als Museum, die letzte ihrer Klasse in Amerika.
+look Length, beam and guns are published. Hull, houses and masts follow photographs and sister ships and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Rumpf, Aufbauten und Masten folgen Fotos und Schwesterschiffen und sind geschätzt.
+see https://archive.org/details/dictionaryofamer03wash US Navy, Dictionary of American Naval Fighting Ships, volume 3
+
+= steel:Seminole (AT-65) | auxiliary | usa | 1940
+model navajo40 usa48
+built 1939 | Staten Island, Bethlehem Steel | Staten Island, Bethlehem Steel
+rig Diesel engines, electric drive, 16 knots | Dieselmotoren, elektrischer Antrieb, 16 Knoten
+crew 85 | 85
+fate Sunk by Japanese destroyers off Guadalcanal on 25 October 1942 | Am 25. Oktober 1942 vor Guadalcanal von japanischen Zerstörern versenkt
+en She was unloading petrol for the airfield on Guadalcanal when three Japanese destroyers steamed into the sound in broad daylight. With an old gunboat of wood and iron she made for the shore, but in minutes both were on fire. Only one of her crew died.
+de Sie entlud Benzin für den Flugplatz auf Guadalcanal, als drei japanische Zerstörer am helllichten Tag in den Sund einliefen. Zusammen mit einem kleinen Patrouillenboot hielt sie auf die Küste zu, doch nach Minuten brannten beide. Nur einer ihrer Männer starb.
+look Length, beam and guns are published. Hull, houses and masts follow photographs and sister ships and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Rumpf, Aufbauten und Masten folgen Fotos und Schwesterschiffen und sind geschätzt.
+see https://archive.org/details/dictionaryofamer06wash US Navy, Dictionary of American Naval Fighting Ships, volume 6
+see https://history.navy.mil/research/histories/ship-histories/casualties-navy-and-coast-guard-ships.html US Navy, Casualties: Navy and Coast Guard vessels sunk or damaged beyond repair
+
+= steel:Eagle 56 | coast | usa | 1919
+model eagle18 usa48
+built 1919 | Detroit, Ford Motor Company | Detroit, Ford Motor Company
+rig Steam turbine, 18 knots | Dampfturbine, 18 Knoten
+crew 61 | 61
+fate Torpedoed by U 853 off Portland, Maine, on 23 April 1945 | Am 23. April 1945 vor Portland, Maine, von U 853 torpediert
+en She towed targets for bombers off Maine when she broke in two at noon, two weeks before the war in Europe ended. 49 men died, 13 lived. The Navy blamed a boiler, although survivors had seen a submarine with a red and yellow sign on its tower. In 2001 the Navy corrected its finding: she had been torpedoed by U 853. In 2018 divers found the wreck with the boilers whole.
+de Sie schleppte vor Maine Ziele für Bomber, als sie mittags zerbrach, zwei Wochen vor dem Ende des Krieges in Europa. 49 Mann starben, 13 überlebten. Die Marine gab einem Kessel die Schuld, obwohl Überlebende ein U-Boot mit rot-gelbem Zeichen am Turm gesehen hatten. 2001 berichtigte die Marine ihr Urteil: U 853 hatte sie torpediert. 2018 fanden Taucher das Wrack mit unversehrten Kesseln.
+look The model shows the class. Guns, boats and rafts of the single ship differed and changed over the years. | Das Modell zeigt die Klasse. Geschütze, Boote und Flöße des einzelnen Schiffs waren verschieden und wechselten mit den Jahren.
+see https://archive.org/details/dictionaryofamer06wash US Navy, Dictionary of American Naval Fighting Ships, volume 6
+see https://history.navy.mil/research/histories/ship-histories/casualties-navy-and-coast-guard-ships.html US Navy, Casualties: Navy and Coast Guard vessels sunk or damaged beyond repair
+
+= steel:LST-325 | auxiliary | usa | 1943
+model lst42 usa48
+built 1942 | Philadelphia Navy Yard | Philadelphia, Marinewerft
+rig Two diesel engines, 12 knots | Zwei Dieselmotoren, 12 Knoten
+crew 111 | 111
+fate Handed over to Greece in 1964, back since 2001, preserved at Evansville | 1964 an Griechenland übergeben, seit 2001 zurück, erhalten in Evansville
+en She landed soldiers in Sicily and on 7 June 1944 off Omaha Beach, and crossed the Channel more than forty times. From 1964 she sailed as the Greek Syros. In 2000 a group of veterans, 72 years old on average, repaired her on Crete and brought her home over 10,500 kilometres. She reached Mobile on 10 January 2001. She still sails the American rivers.
+de Sie landete Soldaten auf Sizilien und am 7. Juni 1944 vor Omaha Beach und überquerte den Ärmelkanal mehr als vierzigmal. Ab 1964 fuhr sie als griechische Syros. 2000 setzten Veteranen, im Schnitt 72 Jahre alt, sie auf Kreta instand und brachten sie über 10.500 Kilometer nach Hause. Am 10. Januar 2001 erreichte sie Mobile. Sie fährt noch immer auf den Flüssen Amerikas.
+look The model shows the class. Guns, boats and rafts of the single ship differed and changed over the years. | Das Modell zeigt die Klasse. Geschütze, Boote und Flöße des einzelnen Schiffs waren verschieden und wechselten mit den Jahren.
+see https://professionalmariner.com/the-return-of-lst-325/ Professional Mariner, The Return of LST 325
+see https://archive.org/details/dictionaryofamer07wash US Navy, Dictionary of American Naval Fighting Ships, volume 7
+
+= steel:LST-393 | auxiliary | usa | 1942
+model lst42 usa48
+built 1942 | Newport News | Newport News
+rig Two diesel engines, 12 knots | Zwei Dieselmotoren, 12 Knoten
+crew 111 | 111
+fate Sold in 1948, preserved at Muskegon on Lake Michigan | 1948 verkauft, erhalten in Muskegon am Michigansee
+en She made 30 trips to the beaches of Normandy and before that landed at Sicily and Salerno. After the war she carried new cars across Lake Michigan as the Highway 16 until 1973. She and the LST-325 are the only ones of a thousand that still look as they did in the war.
+de Sie fuhr dreißigmal zu den Stränden der Normandie und hatte zuvor auf Sizilien und bei Salerno gelandet. Nach dem Krieg brachte sie als Highway 16 bis 1973 neue Autos über den Michigansee. Sie und die LST-325 sind die einzigen von tausend, die noch aussehen wie im Krieg.
+look The model shows the class. Guns, boats and rafts of the single ship differed and changed over the years. | Das Modell zeigt die Klasse. Geschütze, Boote und Flöße des einzelnen Schiffs waren verschieden und wechselten mit den Jahren.
+see https://www.americanrifleman.org/articles/2021/5/31/the-uss-lst-393-world-war-ii-us-navy-tank-landing-ship American Rifleman, The USS LST-393
+see https://archive.org/details/dictionaryofamer07wash US Navy, Dictionary of American Naval Fighting Ships, volume 7
+
+= steel:LST-507 | auxiliary | usa | 1944
+model lst42 usa48
+built 1943 | Jeffersonville Boat and Machine | Jeffersonville Boat and Machine
+rig Two diesel engines, 12 knots | Zwei Dieselmotoren, 12 Knoten
+crew 111 | 111
+fate Sunk by German motor torpedo boats off Slapton on 28 April 1944 | Am 28. April 1944 vor Slapton von deutschen Schnellbooten versenkt
+en Exercise Tiger was the rehearsal for Utah Beach. In the night German boats from Cherbourg found eight landing ships with a single small escort. The LST-507 and the LST-531 burned and sank, the LST-289 reached port with a shattered stern. 749 Americans died, more than on the beach of Utah itself. It was kept secret for the sake of the landing.
+de Die Übung Tiger war die Generalprobe für den Strand Utah. In der Nacht fanden deutsche Boote aus Cherbourg acht Landungsschiffe mit einem einzigen kleinen Begleiter. LST-507 und LST-531 brannten und sanken, LST-289 kam mit zerfetztem Heck in den Hafen. 749 Amerikaner starben, mehr als am Strand Utah selbst. Der Landung wegen wurde es geheim gehalten.
+look The model shows the class. Guns, boats and rafts of the single ship differed and changed over the years. | Das Modell zeigt die Klasse. Geschütze, Boote und Flöße des einzelnen Schiffs waren verschieden und wechselten mit den Jahren.
+see https://archive.org/details/dictionaryofamer07wash US Navy, Dictionary of American Naval Fighting Ships, volume 7
+see https://history.navy.mil/research/histories/ship-histories/casualties-navy-and-coast-guard-ships.html US Navy, Casualties: Navy and Coast Guard vessels sunk or damaged beyond repair
+
+= steel:LST-779 | auxiliary | usa | 1944
+model lst42 usa48
+built 1944 | Pittsburgh, Dravo | Pittsburgh, Dravo
+rig Two diesel engines, 12 knots | Zwei Dieselmotoren, 12 Knoten
+crew 111 | 111
+fate Taken out of service on 18 May 1946, sold in 1947 | Am 18. Mai 1946 außer Dienst gestellt, 1947 verkauft
+en On 23 February 1945 she lay on the black beach of Iwo Jima when a Marine came aboard and asked for a large flag. Ensign Alan Wood gave him one that he had found in a store at Pearl Harbor. Carried up Mount Suribachi, it replaced a smaller flag, and Joe Rosenthal took the photograph that everyone knows.
+de Am 23. Februar 1945 lag sie am schwarzen Strand von Iwojima, als ein Marineinfanterist an Bord kam und um eine große Flagge bat. Fähnrich Alan Wood gab ihm eine, die er in einem Lager in Pearl Harbor gefunden hatte. Auf dem Suribachi ersetzte sie eine kleinere, und Joe Rosenthal machte das Foto, das jeder kennt.
+look The model shows the class. Guns, boats and rafts of the single ship differed and changed over the years. | Das Modell zeigt die Klasse. Geschütze, Boote und Flöße des einzelnen Schiffs waren verschieden und wechselten mit den Jahren.
+see https://archive.org/details/dictionaryofamer07wash US Navy, Dictionary of American Naval Fighting Ships, volume 7
+
+= steel:LCS(L)-102 | coast | usa | 1945
+model lcs44 usa48
+built 1945 | Portland, Commercial Iron Works | Portland, Commercial Iron Works
+rig Diesel engines, 16 knots | Dieselmotoren, 16 Knoten
+crew 71 | 71
+fate Handed over to Japan and Thailand, preserved at Mare Island since 2007 | An Japan und Thailand übergeben, seit 2007 auf Mare Island erhalten
+en The last of 130 gunboats that sailed close to the beach. Off Okinawa she stood on the radar line and picked up shipwrecked men. Later she served Japan and, as the Nakha, Thailand. Veterans searched for her, and in 2007 she came back to California on the deck of a freighter.
+de Das letzte von 130 Kanonenbooten, die dicht am Strand fuhren. Vor Okinawa stand sie in der Radarlinie und barg Schiffbrüchige. Später diente sie Japan und als Nakha Thailand. Veteranen suchten nach ihr, und 2007 kam sie an Deck eines Frachters nach Kalifornien zurück.
+look Length, beam and guns are published. Hull, houses and masts follow photographs and sister ships and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Rumpf, Aufbauten und Masten folgen Fotos und Schwesterschiffen und sind geschätzt.
+see https://usslcs102.org/history.html USS LCS(L)(3)-102, history of the ship
+
+= steel:SC-718 | coast | usa | 1943
+model sc42 usa48
+built 1943 | Detroit, Fisher Boat Works | Detroit, Fisher Boat Works
+rig Two diesel engines, 15 to 21 knots | Zwei Dieselmotoren, 15 bis 21 Knoten
+crew 28 | 28
+fate Handed over to Norway in October 1943 as the Hitra, preserved | Im Oktober 1943 als Hitra an Norwegen übergeben, erhalten
+en Under the name Hitra she was one of three fast boats that replaced the fishing vessels of the Shetland Bus. By night Norwegian crews took agents and weapons to the occupied coast and brought refugees back. The three made 114 trips and did not lose a man. She was found as a wreck in 1981, was restored and still sails.
+de Unter dem Namen Hitra war sie eines von drei schnellen Booten, die die Fischkutter des Shetland-Busses ablösten. Nachts brachten norwegische Besatzungen Agenten und Waffen an die besetzte Küste und Flüchtlinge zurück. Die drei machten 114 Fahrten und verloren keinen Mann. 1981 als Wrack gefunden, wurde sie restauriert und fährt noch immer.
+look The model shows the class. Guns, boats and rafts of the single ship differed and changed over the years. | Das Modell zeigt die Klasse. Geschütze, Boote und Flöße des einzelnen Schiffs waren verschieden und wechselten mit den Jahren.
+see https://museumships.us/norway/hitra Museum Ships, HNoMS Hitra
+
+= steel:PC-1264 | coast | usa | 1944
+model pc42 usa48
+built 1943 | New York, Consolidated Shipbuilding | New York, Consolidated Shipbuilding
+rig Two diesel engines, 20 knots | Zwei Dieselmotoren, 20 Knoten
+crew 65 | 65
+fate Taken out of service on 7 February 1946 | Am 7. Februar 1946 außer Dienst gestellt
+en With the destroyer escort Mason one of only two warships whose crews were almost all black, at a time when the Navy let black men serve only in the mess. Under Eric Purdon she escorted convoys along the east coast. In May 1945 Samuel Gravely came aboard, who later became the first black admiral of the Navy.
+de Neben dem Geleitzerstörer Mason eines von nur zwei Kriegsschiffen, deren Besatzung fast ganz aus Schwarzen bestand, zu einer Zeit, als die Marine Schwarze sonst fast nur in der Messe dienen ließ. Unter Eric Purdon geleitete sie Schiffe entlang der Ostküste. Im Mai 1945 kam Samuel Gravely an Bord, später der erste schwarze Admiral der Marine.
+look The model shows the class. Guns, boats and rafts of the single ship differed and changed over the years. | Das Modell zeigt die Klasse. Geschütze, Boote und Flöße des einzelnen Schiffs waren verschieden und wechselten mit den Jahren.
+see https://www.nationalww2museum.org/war/articles/uss-mason-us-navy National WWII Museum, USS Mason
