@@ -1483,7 +1483,8 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     stages.close()
     days.close()
     preset=false
-    range=lo&&scope.length?[Math.max(lo,Math.min(hi,extent()[0])),Math.min(hi,Math.max(lo,extent()[1]))]:null
+    // A link can ask for years before the events are loaded. filter() then checks them.
+    range=lo&&!every.length?[lo,hi]:lo&&scope.length?[Math.max(lo,Math.min(hi,extent()[0])),Math.min(hi,Math.max(lo,extent()[1]))]:null
     slice()
     return span()
   }
