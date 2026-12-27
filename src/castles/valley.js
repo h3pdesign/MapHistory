@@ -10,16 +10,16 @@ const lies=([ring,...holes],x,z)=>within(ring,x,z)&&!holes.some(h=>within(h,x,z)
 
 /**
  * A castle from the survey, see surveyed(), or one with a `build` of its own, in its valley. text: the file of towns/; river: height of the water;
- * vines: metres up to which vineyards get their rows; castles: others in sight, [[x, z, radius, height, ink]], as blocks of stone instead of houses; ink: colour of the water; more: options of drawTown.
+ * vines: metres up to which vineyards get their rows; castles: others in sight, [[x, z, radius, height, ink]], as blocks of stone instead of houses; ink: colour of the water; near: metres around a castle with a `build` that it draws itself, `clear` tells what of the rest it needs; more: options of drawTown.
  */
 export function inValley(text,{river,vines=650,castles=[],ink='#546a62',...more},castle){
   const data=townOf(text),others=[]
   data.houses=data.houses.filter(h=>{const [x,z]=h.rings[0][0],c=castles.find(c=>Math.hypot(x-c[0],z-c[1])<c[2]);if(c)others.push([h.rings[0],c]);return !c})
   let waters,forest
   // The survey has its own trees, paths and houses close to the castle.
-  const near=castle.survey||castle.build?246:60
+  const near=castle.near??(castle.survey||castle.build?246:60)
   const wet=(x,z)=>(waters||=mask(data.rivers,4)).inside(x,z),roofs=new Set(data.houses.flatMap(({rings:[r]})=>{const [w,e,n,s]=bounds(r).map((v,i)=>Math.floor(v/4+(i%2?.5:-.5))),all=[];for(let i=w;i<=e;i++)for(let j=n;j<=s;j++)all.push(i*4096+j);return all})),far=(x,z)=>Math.max(Math.abs(x),Math.abs(z))>near,own=castle.clear||(()=>false)
-  const made=castle.build?{...castle,wide:30,build(k,ground,built){castle.build(k,ground,built);draw(k,ground,props(k,ground),(x,z)=>!far(x,z))}}:surveyed({woods:[0,.15],wide:30,...castle,clear:(x,z)=>wet(x,z)||roofs.has(Math.floor(x/4)*4096+Math.floor(z/4))||own(x,z),more(k,ground,p,built=[]){
+  const made=castle.build?{...castle,wide:30,build(k,ground,built){castle.build(k,ground,built);draw(k,ground,props(k,ground),(x,z)=>!far(x,z)||own(x,z))}}:surveyed({woods:[0,.15],wide:30,...castle,clear:(x,z)=>wet(x,z)||roofs.has(Math.floor(x/4)*4096+Math.floor(z/4))||own(x,z),more(k,ground,p,built=[]){
     castle.more?.(k,ground,p,built)
     const feet=built.flatMap(b=>b.foot.map(r=>bounds(r))),bare=(x,z)=>own(x,z)||Math.hypot(x,z)<castle.survey||feet.some(([w,e,n,s])=>x>w-2&&x<e+2&&z>n-2&&z<s+2)
     draw(k,ground,p,bare)

@@ -4,7 +4,7 @@ import {links} from '../links.js'
 import {years} from '../people.js'
 import {halls,works} from './halls.js'
 import {hung} from './people.js'
-import {chip,commons,credit,eventLink,faceOf,framed,licensed,link,lived,oval,second,tale} from './parts.js'
+import {chip,commons,credit,eventLink,faceOf,framed,licensed,link,lived,oval,second,tale,unseen} from './parts.js'
 import {writers} from './writers.js'
 import {curved,travelMap} from './travelMap.js'
 
@@ -54,7 +54,7 @@ export function personPage(id,house){
   const own=house.journeys.filter(j=>j.who.includes(id)),on=[...works.values()].filter(w=>w.people.includes(id))
   const el=make('article','amPerson',
     make('div','amHero',ways(homeButton(house,String(halls.indexOf(p.hall)+1),of(p.hall.title)),at>=0&&near(hung[at-1]),at>=0&&near(hung[at+1])),
-      make('div','amHeroIn',oval(p,'eager'),make('div','',make('h2','',of(p.name)),make('p','amWhat',lived(p)),make('p','',of(p.text)),
+      make('div','amHeroIn',unseen[id]?framed(unseen[id]):oval(p,'eager'),make('div','',make('h2','',of(p.name)),make('p','amWhat',lived(p)),make('p','',of(p.text)),
         make('div','amLinks',link(`${links.history}?area=${p.area}&person=${id}`,Globe,t('On the globe','Auf dem Globus')),writers.includes(id)&&link(links.writers+'?writer='+id,BookOpen,t('In the museum of writers','Im Museum der Schriftsteller')))))),
     own.length>0&&section(t('Journeys','Reisen'),make('div','amTrips',own.map(j=>journeyChip(j,house)))),
     section(t('Places of a life','Orte eines Lebens'),map.el),
@@ -62,6 +62,7 @@ export function personPage(id,house){
     p.stories.length>0&&section(t('Stories','Geschichten'),make('div','amTaleList',p.stories.map(s=>tale(s)))),
     met.length>0&&section(t('People met','Begegnungen'),make('div','amChips',met.map(key=>{const n=often(key);return chip(house.people.get(key),()=>house.visit({person:key}),n>1&&t(n+' times',n+'-mal'))}))),
     on.length>0&&section(t('In the museum','Im Museum'),make('div','amThumbs',on.map(w=>button('amThumb',()=>house.visit({work:w.id}),framed(w.id),make('span','',second(w.name)))))))
+  if(unseen[id])el.append(section(t('Portrait','Bildnis'),make('p','amSource',t('No likeness is known. The title page of 1734 with the name stands in its place.','Ein Bildnis ist nicht bekannt. An seiner Stelle steht das Titelblatt von 1734 mit dem Namen.')),credit(unseen[id])))
   if(p.picture){
     const [file,author,licence,,...shows]=p.picture
     el.append(section(t('Portrait','Bildnis'),make('p','amSource',shows.length?of(shows)+', ':'',author?author+', ':'',licensed(licence),', ',commons(file))))

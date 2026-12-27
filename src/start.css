@@ -72,10 +72,8 @@
 /* History, expeditions and battles hold long lists. One group shows at a time, in its own colour. */
 .wide{display:grid;grid-template-columns:auto minmax(0,1fr)}
 .wide .cover{width:236px;height:104px;margin:18px 0 0 20px;border-radius:8px}
-.wide.history .cover{grid-column:1/-1;position:relative;width:auto;height:240px;margin:0;border-radius:0}
-.history .cover img{position:absolute;inset:0}
 .wide .head{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;padding:18px 22px 0}
-.wide.history .head{grid-column:1/-1}
+.wide[data-stage] .head{grid-column:1/-1}
 .head nav{display:flex;flex:none;gap:8px}
 .head nav a{padding:8px 13px;border:1px solid var(--line);border-radius:8px;font-size:13px;font-weight:570;white-space:nowrap;color:var(--text);text-decoration:none}
 .head nav a:hover{border-color:var(--accent);color:var(--accent)}
@@ -87,6 +85,47 @@
 .groupTabs [aria-selected=true]{color:var(--shade);box-shadow:inset 0 -3px var(--shade)}
 .groupTabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 @media(min-width:761px){.groupTabs{flex-wrap:wrap}.groupTabs button{padding:0 9px}}
+/* The large picture above the cards, see startStage.js. Its words lie on the lower edge, on phones below it. */
+#start .stage{grid-column:1/-1;position:relative;margin-top:16px;background:var(--hero);color:#fff}
+#start .stage .view{display:block;position:relative;overflow:hidden;aspect-ratio:20/9;color:#fff;text-decoration:none;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+#start .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;aspect-ratio:auto;border-radius:0;background:none;padding:0;pointer-events:none}
+#start .stage .told{position:absolute;left:0;right:0;bottom:0;padding:90px 150px 20px 24px;background:linear-gradient(transparent,color-mix(in srgb,var(--hero) 82%,transparent) 58%,color-mix(in srgb,var(--hero) 94%,transparent))}
+#start .told>*{display:block}
+#start .told strong{margin:0;max-width:none;white-space:normal;color:#fff;font:normal 34px/1.15 var(--serif);letter-spacing:-.4px}
+#start .told strong span{white-space:nowrap}
+#start .told strong svg{width:22px;height:22px;margin-left:10px;vertical-align:-1px;transition:transform .15s}
+#start .stage .view:hover strong svg{transform:translateX(4px)}
+#start .told small{margin-top:3px;font-size:14px;font-weight:550;color:#ffffffd9}
+#start .told>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;max-width:860px;min-height:3em;margin-top:6px;font-size:14.5px;line-height:1.5;color:#ffffffde}
+#start .stage .view:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+.turns{position:absolute;right:18px;bottom:20px;display:flex;gap:8px}
+#start .turns button{width:44px;height:44px;padding:0;border-radius:50%;background:color-mix(in srgb,var(--hero) 55%,transparent);box-shadow:inset 0 0 0 1px #ffffff5c;color:#fff}
+#start .turns button:hover{background:var(--fill)}
+/* Tables of the battles and portraits stand on a wall of the museums. */
+#start .stage:is(.tables,.figures) .view{aspect-ratio:auto;height:470px;background:radial-gradient(70% 90% at 50% 38%,var(--lobbyLit),var(--lobby))}
+#start .stage:is(.tables,.figures) img{object-fit:contain;object-position:50% 50%}
+#start .stage.tables img{inset:18px 0 auto;height:335px}
+#start .stage.tables .told{padding-top:40px;background:linear-gradient(transparent,color-mix(in srgb,var(--hero) 70%,transparent))}
+#start .stage.figures .view{height:400px}
+#start .stage.figures img{inset:0 7% 0 auto;width:36%;height:auto;max-height:100%;margin:auto 0;top:24px;bottom:24px;height:calc(100% - 48px)}
+#start .stage.figures .told{top:0;right:44%;display:flex;flex-direction:column;justify-content:center;padding:24px 0 24px 40px;background:none}
+#start .stage.figures .told>span{-webkit-line-clamp:7;margin-top:14px;font-size:16px;line-height:1.55}
+#start .stage.figures .told strong{font-size:42px}
+/* Cards with small pictures, in one to three rows that scroll sideways together. */
+.wide .shelf:not([hidden]){grid-template:repeat(3,auto)/none;grid-auto-flow:column;grid-auto-columns:calc((100% - 32px)/5);gap:8px;padding:16px 20px 18px;overflow-x:auto;scrollbar-width:thin;scroll-padding:20px;scroll-snap-type:x proximity}
+.wide .shelf.rows2:not([hidden]){grid-template-rows:repeat(2,auto)}
+.wide .shelf.rows1:not([hidden]){grid-template-rows:auto;grid-auto-columns:minmax(0,1fr)}
+.shelf li{scroll-snap-align:start}
+.wide .shelf a{flex-direction:row;align-items:center;justify-content:start;gap:11px;min-height:64px;padding:6px 10px 6px 6px;border:0;border-radius:9px;background:var(--soft)}
+.wide .shelf a:hover{background:color-mix(in srgb,var(--shade,var(--accent)) 14%,var(--surface))}
+.wide .shelf .now{background:color-mix(in srgb,var(--shade,var(--accent)) 14%,var(--surface));box-shadow:inset 0 0 0 1.5px var(--shade,var(--accent))}
+.shelf img{flex:none;width:70px;height:52px;border-radius:6px;object-fit:cover;object-position:50% 20%}
+.shelf span{min-width:0}
+.shelf :is(strong,small){display:block}
+.shelf strong{font-weight:600}
+.wide .shelf small{margin-top:3px;color:var(--shade,var(--muted))}
+:is(.monks,.battles) .now strong{color:var(--accent)}
+:is(.monks,.battles) .now img{outline:2px solid var(--accent);outline-offset:2px}
 /* Sections of one subject under tabs, see tabbed() in start.js. */
 .bundle{overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:12px}
 .bundle .groupTabs{margin-top:4px}
@@ -160,9 +199,6 @@
   #start .museums nav a{padding:7px 0}
 }
 .cities3d .model{background:var(--tint);object-fit:contain}
-.stories img{object-position:50% 22%}
-@media(min-width:701px){.cities3d.four ol{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:1000px){.cities3d:is(.stories,.four) ol{grid-template-columns:repeat(4,1fr)}}
 .cities3d.row ol{display:flex;gap:12px;overflow-x:auto;scrollbar-width:thin;scroll-padding:20px;scroll-snap-type:x proximity}
 .cities3d.row li{flex:0 0 212px;scroll-snap-align:start}
 .cities3d.row strong{margin-top:8px;font-size:14px}
@@ -370,7 +406,6 @@
   .surprise button{width:44px;padding:0}
   .surprise button span{display:none}
   .wide .cover{grid-column:1/-1;width:auto;height:96px;margin:0;border-radius:0}
-  .wide.history .cover{height:140px}
   .monks ol{padding:12px 16px;scroll-padding:16px}
   .monks li{flex-basis:124px}
   .rulers li{flex-basis:108px}
@@ -381,6 +416,18 @@
   /* Long lists are swept sideways, five to a column. */
   .wide ul{grid-template:repeat(5,minmax(52px,auto))/none;grid-auto-flow:column;grid-auto-columns:44%;padding:12px 12px 14px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:12px}
   .wide li{scroll-snap-align:start}
+  #start .stage .view{aspect-ratio:auto}
+  #start .stage .view::before{content:'';display:block;aspect-ratio:3/2}
+  #start .stage img{height:auto;aspect-ratio:3/2;inset:0 0 auto}
+  #start .stage .told,#start .stage.tables .told,#start .stage.figures .told{position:static;display:block;padding:12px 16px 16px;background:none}
+  #start .stage .told strong,#start .stage.figures .told strong{padding-right:104px;font-size:25px}
+  #start .stage .told>span,#start .stage.figures .told>span{-webkit-line-clamp:4;height:6em;margin-top:6px;font-size:14.5px;line-height:1.5}
+  #start .stage:is(.tables,.figures) .view{height:auto}
+  #start .stage.tables img{inset:10px 0 auto;height:auto}
+  #start .stage.figures img{inset:14px 0 auto;width:100%;height:auto;margin:0;max-height:min(58vw,300px)!important}
+  .turns{bottom:auto;right:12px;top:calc((100vw - 32px)*2/3 + 8px)}
+  .wide .shelf:not([hidden]){grid-auto-columns:68%;padding:12px 12px 14px;scroll-padding:12px;scrollbar-width:none}
+  .wide .shelf.rows1:not([hidden]){grid-auto-columns:78%}
   .about{padding:15px 16px}
   .about li a{padding:9px 0}
 }

@@ -99,7 +99,7 @@ Orbiseum is an interactive atlas and a set of museums for the browser and Apple 
 | [Napoleon](https://orbiseum.com/#napoleon) | Paintings, objects in 3D, the 26 marshals and the march on Moscow |
 | [Rulers and historians](https://orbiseum.com/#rulers) | Rome’s consuls and emperors, the shoguns, and the [writers from Herodotus to Procopius](https://orbiseum.com/#history?area=ģ&historians=cards) ([sources and limits](docs/historical-maps.md#greek-and-roman-historians)) |
 | [Monks and nuns](https://orbiseum.com/#history?area=ú&orders=cards) | Christian orders with their habits, their monasteries and their day by the hour |
-| [Enlightenment](https://orbiseum.com/#aufklaerung) | Ten halls, 31 journeys to travel along and Schiller’s room with a paper theatre |
+| [Enlightenment](https://orbiseum.com/#aufklaerung) | Eleven halls, 31 journeys to travel along, Schiller’s room with a paper theatre, a room on the French Revolution with Georg Forster, and the circle of Weimar and Jena |
 | [Writers](https://orbiseum.com/#writers) | Portraits, books and a room for Theodor Fontane |
 | [Biology](https://orbiseum.com/#biology) | Famous animals that walk, swim and fly, the human body, and how a life begins |
 | [Chemistry](https://orbiseum.com/#chemistry) | All 118 elements in 3D, a laboratory, and a table to combine them |

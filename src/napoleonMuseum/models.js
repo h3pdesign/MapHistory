@@ -153,7 +153,37 @@ function code(k){
     k.tube([[0,.112,-.36],[.02,.1,.1],[.03,.05,.4],[.05,-.02,.5]],[[.018,.003],[.018,.003],[.018,.003],[.018,.003]],['#2a4180','cloth'],{n:8})
   })
 }
-const makers={hat:{draw:hat,look:[62,9,1]},eagle:{draw:eagle,look:[66,6,1]},star:{draw:star,look:[8,3,1]},'camp-bed':{draw:bed,look:[34,12,1]},chappe:{draw:telegraph,look:[68,7,1]},column:{draw:column,look:[50,5,1]},code:{draw:code,look:[2,34,1]}}
+/** The Iron Cross of 1813 from the back, with letters, leaves and year, on its ribbon. */
+function ironCross(k){
+  const iron=['#1d1f22','satin'],raised=['#4a4e53','satin'],silver=['#c9ccd0','bright'],mid=1.05
+  // One arm, waist to edge, with sides that swing out; a full cross of four
+  const arm=(waist,end,wide)=>{const n=14,side=e=>[[e*waist,0],...Array.from({length:n+1},(_,i)=>{const f=i/n;return [e*(waist+(wide-waist)*(f*.35+.65*f**2.4)),waist+(end-waist)*f]})];return [...side(-1),...side(1).reverse()]}
+  // The two bars of the cross pass through each other, one a hair higher.
+  const cross=(waist,end,wide,z0,z1,look)=>{for(let i=0;i<4;i++){const a=i*PI/2,up=i%2*.0006,pts=arm(waist,end,wide).map(([x,y])=>[x*cos(a)+y*sin(a),mid+y*cos(a)-x*sin(a)]);k.loft([pts.map(([x,y])=>[x,y,z0]),pts.map(([x,y])=>[x,y,z1+up])],look)}}
+  cross(.17,.72,.45,-.04,.04,silver);cross(.145,.665,.4,-.045,.046,iron)
+  const line=(points,r=.013)=>k.tube(points.map(([x,y])=>[x,y,.05]),points.map(()=>[r,r]),raised,{n:8})
+  // Crown and the king's letters above
+  const top=mid+.42
+  line([[-.1,top+.1],[.1,top+.1]]);line([[-.1,top+.1],[-.125,top+.155],[-.07,top+.19],[0,top+.165],[.07,top+.19],[.125,top+.155],[.1,top+.1]],.01);line([[0,top+.1],[0,top+.2]],.01)
+  line([[-.13,top-.09],[-.13,top+.05],[-.045,top+.05]]);line([[-.13,top-.015],[-.06,top-.015]])
+  line([[-.005,top+.05],[.035,top-.09],[.072,top+.02],[.11,top-.09],[.15,top+.05]])
+  // Three oak leaves in the middle, lobed, each with its rib
+  for(const a of [0,2.15,-2.15]){
+    const half=[[.012,.015],[.034,.04],[.026,.056],[.05,.082],[.038,.1],[.05,.128],[.034,.142],[.03,.165],[0,.182]],turn=([x,y])=>[x*cos(a)+y*sin(a),mid+y*cos(a)-x*sin(a)]
+    const edge=[...half.map(([x,y])=>[-x,y]),...half.slice(0,-1).reverse()].map(turn)
+    k.loft([edge.map(([x,y])=>[x,y,.044]),edge.map(([x,y])=>[x,y,.056])],raised)
+    line([turn([0,.02]),turn([0,.16])],.006)
+  }
+  // The year below
+  const low=mid-.45,digit={1:[[[-.012,.05],[.014,.07],[.014,-.07]]],8:[[[0,.004],[-.03,.036],[0,.07],[.03,.036],[0,.004],[-.036,-.034],[0,-.07],[.036,-.034],[0,.004]]],3:[[[-.03,.055],[0,.07],[.03,.036],[-.004,.006],[.034,-.034],[0,-.07],[-.034,-.05]]]}
+  ;[1,8,1,3].forEach((d,i)=>{for(const way of digit[d])line(way.map(([x,y])=>[x-.15+i*.1,low+y]),.0105)})
+  k.at([0,mid+.77,0],[],()=>k.ring([0,0,0],.05,.013,silver));k.at([0,mid+.85,0],[0,PI/2,0],()=>k.ring([0,0,0],.062,.012,silver))
+  // Black ribbon with white edges
+  const strip=(x0,x1,z,look)=>k.loft([[2.62,1],[2.1,1],[1.9,.3]].map(([y,f])=>[[x0*f,y,-z],[x1*f,y,-z],[x1*f,y,z],[x0*f,y,z]]),look)
+  strip(-.19,.19,.01,['#17181a','cloth']);for(const e of [-1,1])strip(...[e*.125,e*.17].sort((a,b)=>a-b),.013,['#eeeae0','cloth'])
+  k.pad([0,.03,-.1],[.86,.06,.36],dark,[],.02);k.bar([0,.05,-.14],[0,2.58,-.14],.018,brass);k.bar([-.23,2.62,-.02],[.23,2.62,-.02],.016,brass);k.bar([0,2.58,-.14],[0,2.62,-.02],.014,brass);k.bar([0,mid,-.14],[0,mid,-.04],.014,brass)
+}
+const makers={'iron-cross':{draw:ironCross,look:[12,3,1]},hat:{draw:hat,look:[62,9,1]},eagle:{draw:eagle,look:[66,6,1]},star:{draw:star,look:[8,3,1]},'camp-bed':{draw:bed,look:[34,12,1]},chappe:{draw:telegraph,look:[68,7,1]},column:{draw:column,look:[50,5,1]},code:{draw:code,look:[2,34,1]}}
 export const modelled=Object.keys(makers)
 /** One of the objects for planeStage. That of the telegraph has send(sign), and passes its message on by itself until then. */
 export async function buildObject(id){
