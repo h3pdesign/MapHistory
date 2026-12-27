@@ -277,7 +277,7 @@ export function roads(draw){
       if(count>=16)break
       const text=plain(road.about.names[german]),parts=(road.lines||road.own).filter(seen)
       if(!parts.length||used.has(text))continue
-      const own={marks:view.marks,theme:road.about.theme,w:view.w,h:view.h}
+      const own={marks:view.marks,moving:view.moving,theme:road.about.theme,w:view.w,h:view.h}
       if(writeAlong(ctx,own,boxes,trail(parts,place,view.globe,size),road.about,{text,type:10.5,halo:ink.halo})){count++;used.add(text)}
     }
     ctx.font=`italic 600 11px ${serif}`;ctx.textBaseline='middle';ctx.textAlign='left';ctx.lineJoin='round'

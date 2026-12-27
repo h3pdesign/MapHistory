@@ -44,10 +44,11 @@ export async function packMaps(out){
   const made=await build({
     configFile:false,logLevel:'warn',root:src,publicDir:false,
     plugins:[{name:'tv',enforce:'pre',
-      resolveId(id){
+      resolveId(id,from){
         if(id.endsWith('/cityView.js'))return '\0none'
         if(id.endsWith('/shipDrawing.js'))return '\0ship'
         if(id==='ship-pages')return '\0pages'
+        if(/\/sound\.js$/.test(id)&&from?.includes('/inventions/'))return src+'tv/inventionSound.js'
         // Experiments in space need WebGL, and the app shows them not.
         if(/\/labs\/(space|instruments)\.js$/.test(id))return '\0space'
       },

@@ -337,3 +337,21 @@
 .ribandList.cargoList div{display:grid;gap:0 6px;padding:4px 6px;font-size:12.5px}#atlas .cargoList li>*{grid-template-columns:66px 1fr auto}
 .ribandList i{grid-column:2/-1;height:3px;margin-top:3px;border-radius:2px;background:linear-gradient(var(--tone),var(--tone)) 0/var(--part) 100% no-repeat}
 .ribandList [data-side=B]{--tone:var(--riband-B)}.ribandList [data-side=G]{--tone:var(--riband-G)}.ribandList [data-side=F]{--tone:var(--riband-F)}.ribandList [data-side=I]{--tone:var(--riband-I)}.ribandList [data-side=A]{--tone:var(--riband-A)}
+/* The bare globe: only the map, its bar and its buttons stay, until the same button brings the rest back. */
+#atlas.bareGlobe :is(.atlasPanel,.historyDock,.voyagePlayer,.historyMarkers,.eventCard,.eventTip,.developCity,.showWhole,#entry,#castleNear,#sure,#routeKey,#tripPin,#tripStart,#archiveOpen,#timeSwitch){display:none!important}
+#atlas[open].bareGlobe:not(.immersive):not(#_#_){grid-template:var(--head) minmax(0,1fr)/minmax(0,1fr)}
+#atlas[open].historical.immersive.bareGlobe:not(#_#_){grid-template-rows:100%}
+#atlas.bareGlobe:not(.immersive) .atlasMap{grid-column:1;grid-row:2}
+#clearGlobe[aria-pressed=true]{background:var(--fill);color:#fff}
+#atlas .atlasMap.solid #clearGlobe{display:none}
+#atlas .showWhole{left:96px;top:32px;transform:none}
+#atlas .showWhole svg{fill:none;width:16px;height:16px}
+#atlas .atlasMap.solid .showWhole{display:none}
+#atlas.immersive.timeHidden .showWhole:not([hidden]){display:flex}
+@media(max-width:760px){#atlas .showWhole{left:8px;top:auto;bottom:28px;z-index:3}}
+@media(max-height:480px) and (orientation:landscape){
+ #atlas .showWhole{left:auto;right:91px;top:auto;bottom:8px;padding:0 8px;z-index:3}
+ #atlas .showWhole svg{display:none}
+ #atlas:not(.historical.immersive) .atlasZoom #clearGlobe{grid-column:1/-1;width:auto}
+}
+@media(max-width:760px){#atlas .atlasMap:has(.showWhole:not([hidden])) #routeKey{display:none}}
