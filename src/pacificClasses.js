@@ -7,15 +7,15 @@ const kure={grey:[.17,.185,.19],hull:[.155,.17,.175],deck:[.25,.185,.115],flight
 const pairs=(list,z,h,type)=>list.flatMap(f=>[[f,z,h,90,type],[f,-z,h,-90,type]])
 
 // United States: carriers
-const yorktown={L:246.7,B:25.4,paint:sea,deck:[[0,10.4]],island:12.4,flight:{from:.012,to:.99,high:17.4,wide:27,us:1,hangar:[.12,.93],lifts:[.21,.47,.75]},
+const yorktown={L:246.7,B:25.4,paint:sea,deck:[[0,10.4]],island:12.4,flight:{wing:['f4f','sbd','tbd'],from:.012,to:.99,high:17.4,wide:27,us:1,hangar:[.12,.93],lifts:[.21,.47,.75]},
   guns:[...pairs([.09,.13],11.4,13.6,'u5'),...pairs([.88,.92],11.4,13.6,'u5'),[.355,14,18.4,0,'q28'],[.375,14,21.2,0,'q28'],[.585,14,21.2,180,'q28'],[.605,14,18.4,180,'q28']],
   houses:[[.36,.6,5.6,17.4,3],[.385,.45,6.4,20.4,3],[.39,.44,6.6,23.4,2.8],[.46,.575,6,20.4,9.6]],bridge:[.412,26.2,1],funnels:[[.517,23,5.4,32.5]],masts:[[.45,47,'p',34]]}
-const essex=at(yorktown,{L:265.8,B:28.4,paint:navy,island:14.4,deck:[[0,11]],flight:{from:.012,to:.985,high:18.3,wide:31,us:1,hangar:[.13,.93],lifts:[.2,.74]},
+const essex=at(yorktown,{L:265.8,B:28.4,paint:navy,island:14.4,deck:[[0,11]],flight:{wing:['f6f','sb2c','tbf'],from:.012,to:.985,high:18.3,wide:31,us:1,hangar:[.13,.93],lifts:[.2,.74]},
   guns:[[.33,16,19,0,'u52'],[.37,16,21.6,0,'u52'],[.56,16,21.6,180,'u52'],[.6,16,19,180,'u52'],...[.16,.2,.8,.84].map(f=>[f,-15.4,15,-90,'u5']),...pairs([.05,.95],8,13,'q40')],
   houses:[[.39,.545,6,18.3,3],[.4,.47,7,21.3,3],[.405,.46,7,24.3,2.8],[.465,.54,6.4,21.3,9]],bridge:[.425,27.1,1],funnels:[[.503,12,5.6,33.5]],masts:[[.462,50,'p',36]]})
-const independence=at(yorktown,{L:189.7,B:21.8,paint:navy,island:11.6,deck:[[0,9.4]],flight:{from:.06,to:.965,high:15.8,wide:22.6,us:1,hangar:[.17,.93],lifts:[.29,.68]},guns:pairs([.03,.97],2.4,9.6,'q40'),
+const independence=at(yorktown,{L:189.7,B:21.8,paint:navy,island:11.6,deck:[[0,9.4]],flight:{wing:['f6f','tbf'],from:.06,to:.965,high:15.8,wide:22.6,us:1,hangar:[.17,.93],lifts:[.29,.68]},guns:pairs([.03,.97],2.4,9.6,'q40'),
   houses:[[.31,.36,3.4,15.8,5]],bridge:[.33,20.8,1],funnels:[.45,.49,.56,.6].map(f=>[f,2.6,2.2,20.5]),masts:[[.37,36,'p',0]]})
-const casablanca=at(yorktown,{L:156.1,B:19.9,paint:navy,island:10.8,deck:[[0,8]],flight:{from:.045,to:.975,high:13.6,wide:24,us:1,hangar:[.17,.93],lifts:[.27,.77]},guns:[[.985,0,8.4,180,'u5'],...pairs([.12,.5,.9],11,11.6,'q40')],
+const casablanca=at(yorktown,{L:156.1,B:19.9,paint:navy,island:10.8,deck:[[0,8]],flight:{wing:['f4f','tbf'],from:.045,to:.975,high:13.6,wide:24,us:1,hangar:[.17,.93],lifts:[.27,.77]},guns:[[.985,0,8.4,180,'u5'],...pairs([.12,.5,.9],11,11.6,'q40')],
   houses:[[.25,.32,3.6,13.6,5.4]],bridge:[.275,19,1],funnels:[[.62,2,1.8,16.4],[.67,2,1.8,16.4]],masts:[[.315,34,'p',0]]})
 // Cruisers and destroyers
 const northampton={L:182.9,B:20.1,paint:sea,deck:[[0,9.6],[.5,7]],guns:[[.18,0,10.6,0,'u8'],[.255,0,13.2,0,'u8'],[.8,0,8.2,180,'u8']],funnels:[[.4,6,4.4,25],[.545,6.4,4.4,25]],masts:[[.335,42,'t',26],[.62,38,'t',22]],
@@ -44,17 +44,17 @@ const tennessee=at(colorado,{L:190.3,B:34.8,guns:[[.18,0,10.4,0,'u14'],[.255,0,1
 const pennsylvania=at(colorado,{L:185.3,B:32.4,guns:tennessee.guns.map(g=>g[4]==='u14'?g:[g[0],Math.sign(g[1])*12.6,...g.slice(2)]),funnels:[[.5,7,5,27]],masts:[[.36,46,'t',32],[.6,36,'p',0]]})
 
 // Japan: carriers
-const akagi={L:260.7,B:31.3,paint:kure,deck:[[0,12]],island:-13.6,flight:{from:.03,to:.985,high:19.4,wide:30,hangar:[.12,.95],trunks:[[.47,8.4,15.8]],lifts:[.29,.55,.8]},
+const akagi={L:260.7,B:31.3,paint:kure,deck:[[0,12]],island:-13.6,flight:{wing:['zero','val','kate'],from:.03,to:.985,high:19.4,wide:30,hangar:[.12,.95],trunks:[[.47,8.4,15.8]],lifts:[.29,.55,.8]},
   guns:[...pairs([.36,.4,.44],15,14.6,'j5a'),...pairs([.83,.87,.91],15,7.4,'j8s')],houses:[[.42,.455,5.2,19.4,3],[.425,.452,6,22.4,2.6]],bridge:[.438,25,1],funnels:[[.47,8,5,0]],masts:[[.46,38,'p',0]]}
-const kaga=at(akagi,{L:247.7,B:32.5,island:13.8,deck:[[0,12.4]],flight:{from:.02,to:.99,high:20.6,wide:30,hangar:[.11,.95],trunks:[[.44,8.4,15.8]],lifts:[.24,.53,.83]},
+const kaga=at(akagi,{L:247.7,B:32.5,island:13.8,deck:[[0,12.4]],flight:{wing:['zero','val','kate'],from:.02,to:.99,high:20.6,wide:30,hangar:[.11,.95],trunks:[[.44,8.4,15.8]],lifts:[.24,.53,.83]},
   guns:[...pairs([.33,.37,.52,.56],15.4,15,'j5a'),...pairs([.72,.76,.8,.84,.88],15,7.4,'j8s')],houses:[[.3,.335,4.6,20.6,3],[.303,.332,5.4,23.6,2.6]],bridge:[.316,26.2,1],masts:[[.34,39,'p',0]]})
-const soryu=at(akagi,{L:227.5,B:21.3,island:11.4,deck:[[0,9.6]],flight:{from:.04,to:.99,high:16.6,wide:25.4,hangar:[.13,.94],trunks:[[.43,6,13],[.475,6,13]],lifts:[.24,.52,.78]},
+const soryu=at(akagi,{L:227.5,B:21.3,island:11.4,deck:[[0,9.6]],flight:{wing:['zero','val','kate'],from:.04,to:.99,high:16.6,wide:25.4,hangar:[.13,.94],trunks:[[.43,6,13],[.475,6,13]],lifts:[.24,.52,.78]},
   guns:[...pairs([.2,.33],12.6,13.4,'j5a'),[.75,12.6,13.4,90,'j5a'],[.75,-12.6,13.4,-90,'j5a']],houses:[[.35,.385,4.4,16.6,3],[.353,.382,5.2,19.6,2.6]],bridge:[.367,22.2,1],funnels:[[.43,6,4,0],[.475,6,4,0]],masts:[[.39,35,'p',0]]})
 const hiryu=at(soryu,{L:227.4,B:22.3,island:-11.6,deck:[[0,10]],flight:{...soryu.flight,high:17.2,wide:26},houses:[[.485,.52,4.6,17.2,3],[.488,.517,5.4,20.2,2.6]],bridge:[.502,22.8,1],masts:[[.525,36,'p',0]]})
-const zuikaku=at(soryu,{L:257.5,B:26,island:12.8,deck:[[0,10.6]],flight:{from:.035,to:.975,high:17.6,wide:28.6,hangar:[.13,.94],trunks:[[.42,6.4,14.4],[.46,6.4,14.4]],lifts:[.24,.5,.76]},
+const zuikaku=at(soryu,{L:257.5,B:26,island:12.8,deck:[[0,10.6]],flight:{wing:['zero44','judy','kate'],from:.035,to:.975,high:17.6,wide:28.6,hangar:[.13,.94],trunks:[[.42,6.4,14.4],[.46,6.4,14.4]],lifts:[.24,.5,.76]},
   guns:pairs([.2,.25,.68,.73],14.2,14,'j5a'),houses:[[.33,.37,4.8,17.6,3],[.333,.367,5.6,20.6,2.8]],bridge:[.35,23.4,1],masts:[[.376,38,'p',0]]})
 // Light carriers without an island
-const zuiho=at(soryu,{L:205.5,B:18.2,island:0,deck:[[0,8.6]],flight:{from:.07,to:.96,high:14.4,wide:23,hangar:[.2,.93],trunks:[[.47,5.4,11.8]],lifts:[.3,.7]},guns:pairs([.3,.68],11.4,11.2,'j5a'),houses:[],bridge:undefined,funnels:[[.47,5,4,0]],masts:[]})
+const zuiho=at(soryu,{L:205.5,B:18.2,island:0,deck:[[0,8.6]],flight:{wing:['zero44','kate'],from:.07,to:.96,high:14.4,wide:23,hangar:[.2,.93],trunks:[[.47,5.4,11.8]],lifts:[.3,.7]},guns:pairs([.3,.68],11.4,11.2,'j5a'),houses:[],bridge:undefined,funnels:[[.47,5,4,0]],masts:[]})
 const chitose2=at(zuiho,{L:192.5,B:20.8,flight:{...zuiho.flight,trunks:[[.5,5.4,11.8]]},funnels:[[.5,5,4,0]]})
 // Battleships of Japan with the tall pagoda foremast
 const pagoda=(f,y,to,w=9)=>Array.from({length:6},(_,i)=>{const h=(to-y)/6;return [f-.021+i*.002,f+.021-i*.0022,w-(i%2?2.6:0)-i*.5,y+h*i,h]})
