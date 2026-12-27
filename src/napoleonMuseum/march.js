@@ -22,13 +22,14 @@ function band(way,name){
 export function chart(day=999,{words=true}={}){
   const lines=(way,name)=>band(until(way,day),name)
   const end=day>117?until(retreat,day).at(-1):until(advance,day).at(-1),[x,y]=at(end||advance[0])
-  const base=462,down=r=>base-(-r)*2.1+30
+  // As on Minard's sheet: freezing point on top, the colder the lower.
+  const down=r=>429-r*2.1
   const frost=day>117?cold.filter(([lon])=>until(retreat,day).some(p=>p[0]<=lon+.6)):[]
   const text=(cls,x,y,words)=>`<text class="${cls}" x="${x}" y="${y}">${words}</text>`
   return `<g class="nmIdle">${band(advance,'out')}${wings.map(w=>band(w.out,'out')).join('')}</g>`
     +wings.map(w=>lines(w.out,'out')).join('')+lines(advance,'out')+wings.map(w=>lines(w.back,'back')).join('')+lines(retreat,'back')
     +(words?places.map(([lon,lat,name])=>text('town',X(lon),Y(lat)-(lat>54.9?26:-18),of(name))).join(''):'')
-    +(frost.length&&words?`<path class="cold" d="M${frost.map(([lon,r])=>X(lon).toFixed(1)+' '+down(r).toFixed(1)).join('L')}"/>`+frost.map(([lon,r,en,de],i)=>`<circle class="cold" cx="${X(lon)}" cy="${down(r)}" r="3"/>`+text('degrees',X(lon),down(r)+(lon===29.2?-10:i%2&&lon<29?30:16),`${celsius(r)}°${lon>30||lon===28.5||lon===25.3?' · '+t(en,de):''}`)).join(''):'')
+    +(frost.length&&words?`<path class="cold" d="M${frost.map(([lon,r])=>X(lon).toFixed(1)+' '+down(r).toFixed(1)).join('L')}"/>`+frost.map(([lon,r,en,de],i)=>`<circle class="cold" cx="${X(lon)}" cy="${down(r)}" r="3"/>`+text('degrees',X(lon),down(r)+([33.2,29.2,27.2].includes(lon)?-10:16),`${celsius(r)}°${lon>30||lon===28.5||lon===25.3?' · '+t(en,de):''}`)).join(''):'')
     +(day<900?`<circle class="now" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7"/>`:'')
 }
 const svg=(inside,label)=>{const box=make('div');box.innerHTML=`<svg class="nmChart" viewBox="0 60 ${W} 460" role="img" aria-label="${label}">${inside}</svg>`;return box.firstChild}
