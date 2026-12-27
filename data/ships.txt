@@ -2932,7 +2932,7 @@ rig Steam turbines | Dampfturbinen
 fate Cancelled in February 1966 | Im Februar 1966 gestrichen
 en The new fleet carrier was to be called Queen Elizabeth and carry Phantoms and Buccaneers. In February 1966 the government gave her up to save money, and the minister for the navy resigned. A British carrier of this size came only half a century later.
 de Der neue Flottenträger sollte Queen Elizabeth heißen und Phantoms und Buccaneers tragen. Im Februar 1966 strich ihn die Regierung aus Geldnot, der Marineminister trat zurück. Ein britischer Träger dieser Größe kam erst ein halbes Jahrhundert später.
-look Length, flight deck and island are published measurements. The hull below, funnels, radar and aircraft are simplified. | Länge, Flugdeck und Insel sind veröffentlichte Maße. Der Rumpf darunter, Schornsteine, Radar und Flugzeuge sind vereinfacht.
+look Length, flight deck and island are published measurements. The hull below is estimated at 37.2 m in breadth. Funnels, radar and aircraft are simplified. | Länge, Flugdeck und Insel sind veröffentlichte Maße. Der Rumpf darunter ist auf 37,2 m Breite geschätzt. Schornsteine, Radar und Flugzeuge sind vereinfacht.
 see https://www.globalsecurity.org/military/world/europe/history/cva-01-hms-queen-elizabeth.htm GlobalSecurity.org, CVA-01
 unsure part
 
@@ -3152,7 +3152,7 @@ crew 3,400 | 3400
 fate Broken up on the slip from February 1992 | Ab Februar 1992 auf der Helling abgebrochen
 en The first Soviet carrier with nuclear power and catapults, planned for about 70 aircraft. A fifth of her was built when the Soviet Union fell apart. Ukraine inherited the hull and sold it as scrap.
 de Der erste sowjetische Träger mit Atomantrieb und Katapulten, geplant für etwa 70 Flugzeuge. Ein Fünftel war gebaut, als die Sowjetunion zerfiel. Die Ukraine erbte den Rumpf und verkaufte ihn als Schrott.
-look Length, breadth of the deck and number of aircraft are published. Island, radar and the places of lifts and catapults are estimated after the Admiral Kuznetsov. | Länge, Deckbreite und Zahl der Flugzeuge sind veröffentlicht. Insel, Radar und die Lage von Aufzügen und Katapulten sind nach der Admiral Kusnezow geschätzt.
+look Length, breadth of the deck (79.5 m) and number of aircraft are published. The breadth of the hull, 40 m, is estimated, and so are island, radar and the places of lifts and catapults, after the Admiral Kuznetsov. | Länge, Deckbreite (79,5 m) und Zahl der Flugzeuge sind veröffentlicht. Die Breite des Rumpfs, 40 m, ist geschätzt, ebenso Insel, Radar und die Lage von Aufzügen und Katapulten, nach der Admiral Kusnezow.
 see https://navypedia.org/ships/russia/ru_cv_ulyanovsk.htm Navypedia, Ulyanovsk
 unsure part
 
