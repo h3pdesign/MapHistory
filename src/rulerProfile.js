@@ -140,7 +140,8 @@ export async function openProfiles(data){
         }
         return make('li',mark===null?'none':mark<5?'cold':'warm',make('span','',words(ratings.voices[i])),bar,make('strong','',mark===null?t('unknown','unbekannt'):feel(mark)))
       })),after=ratings.after[p.key]
-      return card('popular',t('How popular?','Wie beliebt?'),make('p','rulerPoles',icon(ThumbsDown),make('span'),icon(ThumbsUp)),list,after&&make('p','rulerAfter',icon(Star),words(afters[after])+'.'))
+      return card('popular',t('How popular?','Wie beliebt?'),make('p','rulerPoles',icon(ThumbsDown),make('span'),icon(ThumbsUp)),list,after&&make('p','rulerAfter',icon(Star),words(afters[after])+'.'),
+        make('p','rulerQuiet',t('Our own judgement from general knowledge, no survey or measurement.','Unser eigenes Urteil nach allgemeinem Wissen, keine Umfrage oder Messung.')))
     }
 
     function battles(){
@@ -151,7 +152,7 @@ export async function openProfiles(data){
       return card('fought',t('Battles and campaigns','Schlachten und Feldzüge'),tally,make('ol','rulerBattles',...all.map(([year,kind,led,en,de,linked])=>{
         const who=make('small','',icon(led?Crown:Send),led?t('in person','selbst dabei'):t('through others','durch andere')),title=t(en,de)
         return make('li',kind,make('i'),make('span','year',date(String(year))),linked?press('',()=>event(year,en),title,icon(MapPin)):make('span','title',title),make('b','',words(results[kind])),who)
-      })),make('p','rulerQuiet',t('The best known ones, not all.','Die bekanntesten, nicht alle.')))
+      })),make('p','rulerQuiet',t('The best known ones, not all. The choice, the results and who commanded are our own judgement from general knowledge.','Die bekanntesten, nicht alle. Auswahl, Ausgang und Führung sind unser eigenes Urteil nach allgemeinem Wissen.')))
     }
 
     function life(){
