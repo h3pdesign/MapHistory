@@ -1,5 +1,5 @@
 import {geoDistance,geoInterpolate} from 'd3-geo'
-import {edges,SHEET,SEA,airship,balloon,bathyscaphe,bismarck,boat,britishShip,canoe,capsule,dhow,dinghy,doubleCanoe,egyptian,galley,junk,longship,marks,near,plane,raft,reed,sailing,solid,steamer,submarine,warship} from './shipArt.js'
+import {edges,SHEET,SEA,airship,balloon,bathyscaphe,bismarck,boat,britishShip,canoe,capsule,dhow,dinghy,doubleCanoe,egyptian,galley,junk,longship,marks,near,plane,raft,reed,sailing,sketch,solid,steamer,submarine,warship} from './shipArt.js'
 import {shipStyle} from './shipSize.js'
 
 // The vessels of the expeditions, drawn like the real ones where their look is known, otherwise like the type of their
@@ -249,27 +249,40 @@ export function shipPicture(name,wide,left=false,style=shipStyle()){
   const art=sheet(),c=art.getContext('2d')
   if(left){c.translate(art.width,0);c.scale(-1,1)}
   c.scale(scale,scale);c.translate(EDGE,EDGE);c.lineJoin=c.lineCap='round'
-  if(deep){
+  const air=sheet()
+  sketch(scale,air.getContext('2d'),()=>{
+    if(!deep)return vessels[name][2](c)
     // What lies behind the masts and the water go below the rest.
     const far=sheet(),sea=sheet()
     solid(vessels[name][2],c,far.getContext('2d'),sea.getContext('2d'),Math.max(1,.5/scale))
     c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='destination-over'
     c.drawImage(far,0,0);c.drawImage(sea,0,0)
-  }else vessels[name][2](c)
-  const shape=sheet(),s=shape.getContext('2d')
-  s.drawImage(art,0,0);s.globalCompositeOperation='source-in';s.fillStyle='#fffdf4';s.fillRect(0,0,shape.width,shape.height)
-  const picture=sheet(),p=picture.getContext('2d'),reach=Math.max(1.2,3.6*scale)
-  for(let i=0;i<20;i++)p.drawImage(shape,Math.cos(i*Math.PI/10)*reach,Math.sin(i*Math.PI/10)*reach)
+  })
+  // A thin dark line parts pale sails from the light edge around them. On the smallest pictures it would hide the ship.
+  const line=Math.max(.45,1.1*scale),turns=scale<.5?8:16,ring=(colour,reach)=>{
+    const shape=sheet(),s=shape.getContext('2d'),wider=sheet(),w=wider.getContext('2d')
+    s.drawImage(art,0,0);s.globalCompositeOperation='source-in';s.fillStyle=colour;s.fillRect(0,0,shape.width,shape.height)
+    for(let i=0;i<turns;i++)w.drawImage(shape,Math.cos(i*2*Math.PI/turns)*reach,Math.sin(i*2*Math.PI/turns)*reach)
+    return wider
+  }
   const done=sheet(),d=done.getContext('2d')
   d.shadowColor='#04161ecc';d.shadowBlur=3.4*scale;d.shadowOffsetY=1.4*scale
-  d.drawImage(picture,0,0)
-  d.shadowColor='transparent';d.drawImage(art,0,0)
+  d.drawImage(ring('#fffdf4',line+Math.max(.95,1.7*scale)),0,0)
+  d.shadowColor='transparent'
+  for(const layer of [ring(wide<26?'#3a302959':'#3a3029',line),air,art])d.drawImage(layer,0,0)
   pictures.set(key,done)
   return done
 }
-export function drawShip(ctx,name,x,y,wide,left,dpr=1){
-  const picture=shipPicture(name,Math.ceil(wide*dpr/8)*8,left),tall=wide*SHIP[1]/SHIP[0],[u,v]=keel(name)
-  ctx.drawImage(picture,x-wide*u,y-tall*v,wide,tall)
+// While the map moves, the picture at hand is good enough. At rest it is drawn in its own size and on whole pixels, so that
+// it is sharp. Tells what became of it: 1 a new picture was made, 0 it was there, -1 the one at hand has another size.
+const latest=new Map()
+export function drawShip(ctx,name,x,y,wide,left,dpr=1,moving=false){
+  const key=name+left+shipStyle(),size=Math.max(8,Math.round(wide*dpr/4)*4)
+  let picture=latest.get(key),made=0
+  if(!picture||!moving&&picture.width!==size){latest.set(key,picture=shipPicture(name,size,left));made=1}
+  const w=picture.width===size?size/dpr:wide,tall=w*SHIP[1]/SHIP[0],[u,v]=keel(name),whole=at=>moving?at:Math.round(at*dpr)/dpr
+  ctx.drawImage(picture,whole(x-w*u),whole(y-tall*v),w,picture.width===size?picture.height/dpr:tall)
+  return picture.width===size?made:-1
 }
 
 // Places along a journey where its ship may stand while the whole route is shown: the middle of each stretch by water
