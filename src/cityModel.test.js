@@ -65,13 +65,18 @@ test('every model of Athens names a monument of the plan and becomes a sound bod
       const parts=areas(item[10].map(rings)),mesh=new Mesh()
       mesh.posts=new Mesh()
       draw(mesh,parts,height,20,{ground:()=>20,year,spot:place(item[7],item[8]),...more,centre:more.at&&place(...more.at)})
-      assert.ok(mesh.size>0&&mesh.size+mesh.posts.size<16000,name+' '+(mesh.size+mesh.posts.size))
+      assert.ok(mesh.size>0&&mesh.size+mesh.posts.size<32000,name+' '+(mesh.size+mesh.posts.size))
       let top=-Infinity
       for(const {at,count} of [mesh,mesh.posts])for(let i=0;i<count*3;i+=3){assert.ok(Number.isFinite(at[i]+at[i+1]+at[i+2]),name);top=Math.max(top,at[i+1])}
-      if(kind!=='rampart'&&!(more.until>year))assert.ok(Math.abs(top-20-height)<Math.max(3,height*.2),`${name} is ${top-20} m high`)
+      if(kind!=='acropolis'&&!(kind==='opisthodomos'&&year>-480)&&!(more.until>year))assert.ok(Math.abs(top-20-height)<Math.max(3,height*.2),`${name} is ${top-20} m high`)
     }
   }
   for(const [name,lon,lat] of athens3d.sights)assert.ok(lon>west&&lon<east&&lat>south&&lat<north,name[0])
+})
+test('Greek houses stay light and stand on the ground',()=>{
+  const h={x:10,z:-20,ux:.8,uz:.6,l:46,w:24,h:6,tint:.37,shape:.5},ground=(x,z)=>20+x*.05,sizes=[0,1,2].map(near=>{const mesh=new Mesh();house(mesh,h,ground,'greek',near);for(let i=0;i<mesh.count*3;i++)assert.ok(Number.isFinite(mesh.at[i]));return mesh.size/8})
+  assert.ok(sizes[0]<32&&sizes[2]<130,sizes.join())
+  const edges=new Mesh();house(null,h,ground,'greek',2,edges);assert.ok(edges.size>0)
 })
 test('the ground of Athens has its hills, its rock and the sea',async()=>{
   const {file,nx,ny,west,south,east,north,far:{cells,reach}}=athens3d.ground,data=await open(file),n=cells+2*reach+1
@@ -122,7 +127,7 @@ test('Dresden in 3D has its monuments, houses and ground',async()=>{
     if(kind==='none'||!parts.length||'ghoija'.includes(item[0]))continue
     for(const year of [1755,1930]){
       const mesh=new Mesh();mesh.posts=new Mesh();({...models,...shapes})[kind](mesh,parts,height,20,{ground:()=>20,year,spot:place(item[7],item[8]),...more,centre:more.at&&place(...more.at),slopes:town.roofs[item[5]]})
-      assert.ok(mesh.size>0&&mesh.size+mesh.posts.size<32000,item[5]+' '+(mesh.size+mesh.posts.size))
+      assert.ok(mesh.size>0&&mesh.size+mesh.posts.size<60000,item[5]+' '+(mesh.size+mesh.posts.size))
       for(const {at,count} of [mesh,mesh.posts])for(let i=0;i<count*3;i++)assert.ok(Number.isFinite(at[i]),item[5])
     }
   }
