@@ -785,7 +785,11 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
     if(town_){const soil=city.soil?.(year())||'#c6b694';fill([town_],soil);trace(paint,s,[town_]);paint.strokeStyle=soil;paint.lineWidth=24*s;paint.globalAlpha=.6;paint.stroke();paint.globalAlpha=1}
     // Yards, gardens and workshops where a city has grown, in place of fields.
     if(city.timed)for(const item of now)if(item.kind==='g')fill(ringsOf(item),'#adaa7c')
-    for(const [,,ink,ring] of paved())fill([ring],ink)
+    for(const [,,ink,ring] of paved()){
+      // The paving ends little by little.
+      if(city.timed)for(const width of [44,30,18,8]){trace(paint,s,[ring]);paint.strokeStyle=ink;paint.lineWidth=width*s;paint.globalAlpha=.22;paint.stroke();paint.globalAlpha=1}
+      fill([ring],ink)
+    }
     for(const [,,ink,ring] of clear())fill([ring],ink)
     if(town){
       // Trodden earth around the houses, which makes the streets between them.
@@ -803,7 +807,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
     }
     for(const item of now)if(item.kind==='o'&&item.rank<9){fill(ringsOf(item),'#7f9a58');trace(paint,s,ringsOf(item));paint.strokeStyle='#b8a878';paint.lineWidth=3*s;paint.stroke()}
     if(river){fill(ringsOf(river),colours.water);trace(paint,s,ringsOf(river));paint.strokeStyle=town?'#c6b98f':'#8d8a5e';paint.lineWidth=(town?16:5)*s;paint.stroke();if(town)fill(ringsOf(river),colours.river)}
-    for(const item of now)if(item.kind==='h'&&item!==river&&item.rank<9)fill(ringsOf(item),town?colours.river:colours.water)
+    for(const item of now)if(item.kind==='h'&&item!==river&&item.rank<9){if(city.timed){trace(paint,s,ringsOf(item));paint.strokeStyle='#a99c74';paint.lineWidth=4*s;paint.stroke()}fill(ringsOf(item),town?colours.river:colours.water)}
     if(town)for(const item of now)if(item.kind==='e'){line_(item.ways,'#94876f',7);line_(item.ways,'#5f564a',near?1.5:2.6);if(near)line_(item.ways,'#94876f',1.2)}
     for(const item of now)if(item.kind==='q'&&streams[item.name[0]]){const w=streams[item.name[0]];line_(item.ways,'#8d8a5e',w+5);line_(item.ways,'#6d9190',w)}
     const roads=now.filter(i=>i.kind==='r'&&!i.bridge)
@@ -832,7 +836,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
       paint.setTransform(1,0,0,1,-(x0+x1)*s,-(z0+z1)*s)
     }
     if(fronts.length){edge(near?'#ddd0b0':'#c9bda2',near?6:4);for(const b of fronts)fill(b.rings,'#a79d7e')}
-    if(town)for(const item of now)if(item.rank===9&&'aoh'.includes(item.kind))fill(ringsOf(item),{a:'#d3c59c',o:'#7f9a55',h:'#5f8f98'}[item.kind])
+    if(town)for(const item of now)if(item.rank===9&&'aoh'.includes(item.kind)){if(city.timed&&item.kind==='h'){trace(paint,s,ringsOf(item));paint.strokeStyle='#d8cba6';paint.lineWidth=1.6*s;paint.stroke()}fill(ringsOf(item),{a:'#d3c59c',o:'#7f9a55',h:'#5f8f98'}[item.kind])}
     for(const item of now)if(item.kind==='a'&&item.rank<9||['temple','baths','bathsDome','court'].includes(item.model.kind)){
       const rings=item.parts.map(p=>p.ring)
       fill(rings,item.kind==='m'?'#b9b98a':'#d9cfb8')
@@ -855,7 +859,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
         paint.globalAlpha=alpha
         for(let i=0;i<seen.length;i+=100)fill(seen.slice(i,i+100).map(({x,z,ux,uz,l,w})=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[x+a*(l/2+d)*ux-b*(w/2+d)*uz,z+a*(l/2+d)*uz+b*(w/2+d)*ux])),'#4a3b28',alpha,'nonzero')
         paint.globalAlpha=alpha;paint.lineWidth=d*2.6*s
-        for(const item of now)if(item.model.kind!=='none'&&item.parts.length&&!'ghoijrwq'.includes(item.kind)){trace(paint,s,item.parts.map(p=>p.ring));paint.stroke()}
+        for(const item of now)if(item.model.kind!=='none'&&item.parts.length&&item.more?.shade!==false&&!'ghoijrwq'.includes(item.kind)){trace(paint,s,item.parts.map(p=>p.ring));paint.stroke()}
       }
       paint.globalAlpha=1
     }
