@@ -2,7 +2,7 @@
 const event=(key,zoom,area='N')=>`#history?area=${area}&event=${encodeURIComponent(key)}&years=${parseInt(key)-1}-${parseInt(key)+1}&zoom=${zoom}`
 const battle=(id,phase)=>`#${id}-3d?phase=${phase}&play`
 export default [
-  {name:['A boy from Corsica','Ein Junge aus Korsika'],when:['15 August 1769','15. August 1769'],to:event('1769 Birth of Napoleon Bonaparte',14),
+  {name:['A boy from Corsica','Ein Junge aus Korsika'],when:['15 August 1769','15. August 1769'],to:event('1769 Birth of Napoleon Bonaparte',14,'f'),
     text:['The island has been French for only a year when Napoleone Buonaparte is born in Ajaccio. At nine he comes to a military school in France. The other boys laugh at his accent. He is good at mathematics and becomes an officer of the artillery.','Erst seit einem Jahr gehört die Insel zu Frankreich, als Napoleone Buonaparte in Ajaccio zur Welt kommt. Mit neun kommt er auf eine Militärschule in Frankreich. Die anderen Jungen lachen über seinen Akzent. Er ist gut in Mathematik und wird Offizier der Artillerie.']},
   {name:['The guns of Toulon','Die Kanonen von Toulon'],when:['December 1793','Dezember 1793'],to:event('1793 Toulon falls, Bonaparte’s first success',12,'0'),
     text:['The Revolution has driven out many officers, and young men rise fast. The British hold the port of Toulon. Captain Bonaparte sees which fort commands the harbour, and when it falls, the fleet has to leave. He is made a general at twenty-four.','Die Revolution hat viele Offiziere vertrieben, und junge Männer steigen schnell auf. Die Briten halten den Hafen Toulon. Hauptmann Bonaparte erkennt, welches Fort den Hafen beherrscht, und als es fällt, muss die Flotte abziehen. Mit vierundzwanzig wird er General.']},
