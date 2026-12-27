@@ -65,7 +65,7 @@ export const sources=[
     for(const {name,rulers} of thrones)for(const [id,from,to,en] of rulers){
       const old=found.get(id),reign=both(name,span(from,to))
       if(old)old.words+=' '+normalize(name.join(' '))
-      else found.set(id,{...entry([en,people[id]?.de||en],reign,links.genealogy+'?person='+id,name.join(' ')),weight:to-from})
+      else found.set(id,{...entry([en,people[id]?.de||en],reign,links.genealogy+'?person='+id,[...name,...people[id]?.l?.slice(1)||[]].join(' ')),weight:to-from})
     }
     return [...found.values()]
   }}

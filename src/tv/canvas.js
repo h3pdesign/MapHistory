@@ -132,7 +132,8 @@ export class Path{
 const arcs=text=>[...text.matchAll(/\s*,?\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([-\d.]+)[\s,]+([01])[\s,]*([01])[\s,]*([-+]?(?:\d+\.?\d*|\.\d+))[\s,]*([-+]?(?:\d+\.?\d*|\.\d+))/g)].flatMap(m=>m.slice(1).map(Number))
 
 class Gradient{
-  constructor(...line){this.line=line;this.stops=[]}
+  // op is the number of the command, line where the gradient lies.
+  constructor(op,...line){this.op=op;this.line=line;this.stops=[]}
   addColorStop(at,text){this.stops.push(at,colour(text))}
 }
 const fresh=()=>({fillStyle:'#000000',strokeStyle:'#000000',globalAlpha:1,lineWidth:1,lineJoin:'miter',lineCap:'butt',font:'10px sans-serif',textAlign:'left',
@@ -142,6 +143,9 @@ const freed=new WeakMap()
 
 class Context{
   constructor(canvas){this.canvas=canvas;this.kept=[];Object.assign(this,fresh())}
+  // As in a browser, a colour that is missing leaves the one before.
+  get fillStyle(){return this.ink} set fillStyle(v){if(v!==undefined)this.ink=v}
+  get strokeStyle(){return this.pen} set strokeStyle(v){if(v!==undefined)this.pen=v}
   use(){if(current!==this.canvas.id){current=this.canvas.id;put(0,current)}}
   reset(){this.kept=[];this.seen=null;Object.assign(this,fresh())}
   save(){this.use();this.kept.push(Object.fromEntries(Object.keys(fresh()).map(k=>[k,this[k]])));put(11)}
@@ -155,8 +159,9 @@ class Context{
   scale(x,y){this.transform(x,0,0,y,0,0)}
   rotate(a){this.transform(Math.cos(a),Math.sin(a),-Math.sin(a),Math.cos(a),0,0)}
   beginPath(){this.use();put(3)}
-  moveTo(x,y){this.use();put(4,x,y)}
-  lineTo(x,y){this.use();put(5,x,y)}
+  // As in a browser, a point that is not a number is left out.
+  moveTo(x,y){if(x*y*0===0){this.use();put(4,x,y)}}
+  lineTo(x,y){if(x*y*0===0){this.use();put(5,x,y)}}
   closePath(){this.use();put(6)}
   arc(x,y,r,from,to,back=false){this.use();put(7,x,y,r,from,to,Number(back))}
   rect(x,y,w,h){this.use();put(8,x,y,w,h)}
@@ -179,7 +184,7 @@ class Context{
     this.use()
     if(path instanceof Path){put(3);this.follows(path)}else rule=path
     const even=Number(rule==='evenodd'),blend=blends[this.globalCompositeOperation]??0,style=this.fillStyle
-    if(style instanceof Gradient)put(20,...style.line,style.stops.length/2,...style.stops,this.globalAlpha,even,blend)
+    if(style instanceof Gradient)put(style.op,...style.line,style.stops.length/2,...style.stops,this.globalAlpha,even,blend)
     else put(14,colour(style),this.globalAlpha,even,blend)
   }
   stroke(path){
@@ -194,7 +199,9 @@ class Context{
   }
   strokeRect(x,y,w,h){this.beginPath();this.rect(x,y,w,h);this.stroke()}
   clearRect(x,y,w,h){this.use();put(2,x,y,w,h)}
-  createLinearGradient(...line){return new Gradient(...line)}
+  createLinearGradient(...line){return new Gradient(20,...line)}
+  createRadialGradient(...line){return new Gradient(28,...line)}
+  createConicGradient(...line){return new Gradient(29,...line)}
   measureText(text){
     const {id,wide}=fontOf(this.font),spacing=parseFloat(this.letterSpacing)||0,key=spacing?spacing+'|'+text:text
     let width=wide.get(key)

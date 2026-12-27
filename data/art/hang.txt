@@ -3,7 +3,7 @@
 # work|kind|height|width in centimetres. ~ before the height marks a size that is only good enough for hanging and is not shown.
 =#41616f|stone|Greece|Griechenland|c. 570 to 130 BCE|um 570 bis 130 v. Chr.|Gods, athletes and heroes. In four centuries sculptors go from the stiff youth of marble to bodies that turn, tire and suffer. Many of the bronzes are lost and survive only as Roman copies in stone.|Götter, Athleten und Helden. In vier Jahrhunderten gelangen die Bildhauer vom starren Jüngling aus Marmor zu Körpern, die sich drehen, ermüden und leiden. Viele Bronzen sind verloren und nur als römische Kopien in Stein erhalten.
 phidias-parthenon-frieze|r|~102|175
-ancient-pergamon-altar|v|~900|1350
+ancient-pergamon-altar|o|~970
 ancient-calf-bearer|o|165
 ancient-peplos-kore|o|120
 exekias-ajax-and-achilles-at-play|c|~61

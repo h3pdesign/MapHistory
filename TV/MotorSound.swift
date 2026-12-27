@@ -1,6 +1,7 @@
 import AVFoundation
 import JavaScriptCore
 import Observation
+import QuartzCore
 import os
 
 /// The engine, sails or oars of a model on its stand. src/tv/motors.js works out short loops, as the website does, and motor() in src/motorSound.js is ported here.
@@ -22,7 +23,6 @@ final class MotorSound {
     @ObservationIgnored private var engine:AVAudioEngine?
     @ObservationIgnored private var player:LoopPlayer?
     @ObservationIgnored private var work:Task<Void,Never>?
-    @ObservationIgnored private let maker=MotorMaker()
 
     /// Starts the vehicle, lets it idle for a moment and gets under way.
     func start(_ id:String,_ drive:ShipData.Drive) {
@@ -31,7 +31,7 @@ final class MotorSound {
         // Whoever starts an engine wants to hear it.
         if !GunSound.shared.on {GunSound.shared.toggle()}
         work=Task {
-            guard let (plan,samples)=await maker.make(drive.order,id),!Task.isCancelled,let player=play(plan,samples) else {if !Task.isCancelled {running=nil};return}
+            guard let (plan,samples)=await MotorMaker.shared.make(drive.order,id),!Task.isCancelled,let player=play(plan,samples) else {if !Task.isCancelled {running=nil};return}
             await run(plan,player)
         }
     }
@@ -80,23 +80,25 @@ final class MotorSound {
 
 /// Works out the loops on a queue of its own.
 private final class MotorMaker: @unchecked Sendable {
+    static let shared=MotorMaker()
     private let queue=DispatchQueue(label:"Motor",qos:.userInitiated)
     // Only for the queue.
     private var code:JSValue?
 
-    func make(_ drive:String,_ name:String) async->(MotorSound.Plan,[[Float]])? {
+    /// passing: one loop does for what comes by in a battle, under way and far off.
+    func make(_ drive:String,_ name:String,passing:Bool=false) async->(MotorSound.Plan,[[Float]])? {
         await withCheckedContinuation { done in
-            queue.async { [self] in done.resume(returning:autoreleasepool {work(drive,name)}) }
+            queue.async { [self] in done.resume(returning:autoreleasepool {work(drive,name,passing)}) }
         }
     }
-    private func work(_ drive:String,_ name:String)->(MotorSound.Plan,[[Float]])? {
+    private func work(_ drive:String,_ name:String,_ passing:Bool)->(MotorSound.Plan,[[Float]])? {
         if code==nil {
             let js=JSContext()
             js?.exceptionHandler={ _,error in NSLog("Motor: %@",error?.toString() ?? "") }
             js?.evaluateScript(CollectionFiles.text("motors.js") ?? "")
             code=js?.evaluateScript("motors")
         }
-        guard let word=try? JSONEncoder().encode(name),let said=code?.invokeMethod("motor",withArguments:["{\"drive\":\(drive),\"name\":\(String(decoding:word,as:UTF8.self))}"]),said.isString,
+        guard let word=try? JSONEncoder().encode(name),let said=code?.invokeMethod("motor",withArguments:["{\"drive\":\(drive),\"name\":\(String(decoding:word,as:UTF8.self)),\"passing\":\(passing)}"]),said.isString,
               let plan=try? JSONDecoder().decode(MotorSound.Plan.self,from:Data(said.toString().utf8)) else {return nil}
         let samples=plan.loops.indices.map { i->[Float] in
             guard let value=code?.invokeMethod("samples",withArguments:[i]),let js=value.context?.jsGlobalContextRef,let list=JSValueToObject(js,value.jsValueRef,nil),
@@ -139,7 +141,7 @@ private final class LoopPlayer: @unchecked Sendable {
             return noErr
         }
     }
-    private func render(_ out:UnsafeMutablePointer<Float>,_ count:Int) {
+    func render(_ out:UnsafeMutablePointer<Float>,_ count:Int) {
         // Keeps the last values when they are being written just now.
         _ = wanted.withLockIfAvailableUnchecked { list in for i in goal.indices {goal[i]=list[i]} }
         for i in 0..<count {out[i]=i+blown<horn.count ? horn[i+blown]:0}
@@ -177,5 +179,153 @@ private final class LoopPlayer: @unchecked Sendable {
             }
             return Float(sum*0.3/Double(h.tones.count)*loud)
         }
+    }
+}
+
+/// The engines, sails and oars of what is nearest to the ear in a battle: one aircraft, one ship and one tank at a time. Port of engine() in src/battleSound.js.
+@MainActor
+final class PassingSound {
+    static let shared=PassingSound()
+    enum Slot:String,Decodable,CaseIterable {case air,land,sea}
+    /// What comes by: its name, the order for src/tv/motors.js, how far it is in metres, from which side, and above 1 while it comes closer.
+    struct Near {let id,drive:String;var far:Double;var pan=0.0,tune=1.0}
+    private struct Passing {let id:String;let player:LoopPlayer;let plan:MotorSound.Plan;let since:Double}
+    private var passing:[Slot:Passing] = [:]
+    /// The loops of the last vehicles. nil while they are being made, or where there are none.
+    private var made:[String:(plan:MotorSound.Plan,samples:[[Float]])?] = [:]
+    private var order:[String]=[]
+    private var engine:AVAudioEngine?
+    private let mixer=PassingMixer()
+    private var active=false
+    #if DEBUG
+    private var told=0.0
+    #endif
+
+    /// Called about eight times a second while the battle plays, with nothing for a slot where nothing is near.
+    func hear(_ near:[Slot:Near]) {
+        guard GunSound.shared.on else {return stop()}
+        guard !near.isEmpty || active,start() else {return}
+        let now=CACurrentMediaTime()
+        for (i,slot) in Slot.allCases.enumerated() {
+            let next=near[slot],was=passing[slot]
+            if let next,let was,was.id==next.id {place(i,was,next,now);continue}
+            // It changes at most every second and a half.
+            if next != nil,let was,now-was.since<1.5 {mixer.move(i,0);continue}
+            guard let next else {passing[slot]=nil;mixer.set(i,nil);continue}
+            guard let kept=made[next.id] else {make(next);continue}
+            guard let kept else {continue}
+            let new=Passing(id:next.id,player:LoopPlayer(kept.plan,kept.samples,rate:mixer.rate),plan:kept.plan,since:now)
+            passing[slot]=new
+            mixer.set(i,new.player);place(i,new,next,now)
+        }
+        #if DEBUG
+        if now-told>2,UserDefaults.standard.bool(forKey:"tellSounds") {
+            told=now
+            NSLog("Passing: %@, peak %.3f",Slot.allCases.map { s in passing[s].map { "\(s) \($0.id) \(Int(near[s]?.far ?? 0)) m" } ?? "\(s) none" }.joined(separator:", "),mixer.peak())
+        }
+        #endif
+    }
+    func stop() {
+        guard active else {return}
+        active=false;passing = [:]
+        for i in Slot.allCases.indices {mixer.set(i,nil)}
+        engine?.pause()
+    }
+    private func place(_ i:Int,_ p:Passing,_ near:Near,_ now:Double) {
+        let drift=sin(now*0.7)*0.5+sin(now*1.9+1)*0.5,go=p.plan.tank ? 1-0.16*(drift+1)*0.5:1-0.012*drift
+        p.player.set(p.plan.loops.map { l in (Float(l.run*(l.slow<0.4 ? go.squareRoot():1)),Float((l.slow+(l.fast-l.slow)*go)*near.tune)) })
+        mixer.move(i,Float(1/(1+pow(near.far/130,1.25))),cut:Float(max(300,16000/(1+near.far/220))),pan:Float(min(0.8,max(-0.8,near.pan))))
+    }
+    private func make(_ near:Near) {
+        made[near.id] = .some(nil);order.append(near.id)
+        if order.count>12 {made[order.removeFirst()]=nil}
+        Task {
+            let done=await MotorMaker.shared.make(near.drive,near.id,passing:true)
+            if order.contains(near.id),let done,!done.0.loops.isEmpty {made[near.id]=(done.0,done.1)}
+        }
+    }
+    private func start()->Bool {
+        if engine==nil {
+            let engine=AVAudioEngine(),rate=engine.outputNode.outputFormat(forBus:0).sampleRate
+            guard rate>0,let format=AVAudioFormat(standardFormatWithSampleRate:rate,channels:2) else {return false}
+            mixer.rate=rate
+            let node=mixer.node(format)
+            engine.attach(node);engine.connect(node,to:engine.mainMixerNode,format:format)
+            engine.mainMixerNode.outputVolume=0.7
+            self.engine=engine
+        }
+        if engine?.isRunning != true {do {try engine?.start()} catch {NSLog("Passing: %@",String(describing:error));return false}}
+        active=true
+        return true
+    }
+}
+
+/// Mixes the three places of PassingSound: each fades, gets duller and moves from side to side. A new vehicle begins once the old one has faded.
+private final class PassingMixer: @unchecked Sendable {
+    private struct Place {var player:LoopPlayer?;var loud:Float=0,cut:Float=16000,pan:Float=0}
+    private struct Sound {var player:LoopPlayer?;var loud:Float=0,cut:Float=16000,pan:Float=0,a:Float=0,b:Float=0}
+    private static let most=4096
+    /// Set before the sound starts.
+    var rate=48000.0
+    private let wanted=OSAllocatedUnfairLock(uncheckedState:[Place](repeating:Place(),count:3))
+    private let loudest=OSAllocatedUnfairLock(uncheckedState:Float(0))
+    // Players are let go here, not by the audio thread.
+    private var kept:[LoopPlayer]=[]
+    // Only for the audio thread.
+    private var goal=[Place](repeating:Place(),count:3),now=[Sound](repeating:Sound(),count:3)
+    private let part=UnsafeMutablePointer<Float>.allocate(capacity:most)
+
+    deinit {part.deallocate()}
+    func set(_ i:Int,_ player:LoopPlayer?) {
+        if let player {kept.append(player);if kept.count>12 {kept.removeFirst()}}
+        wanted.withLockUnchecked { $0[i].player=player;if player==nil {$0[i].loud=0} }
+    }
+    func move(_ i:Int,_ loud:Float,cut:Float?=nil,pan:Float?=nil) {
+        wanted.withLockUnchecked { $0[i].loud=loud;if let cut {$0[i].cut=cut};if let pan {$0[i].pan=pan} }
+    }
+    /// The loudest moment since the last call.
+    func peak()->Float {loudest.withLockUnchecked { let p=$0;$0=0;return p }}
+
+    func node(_ format:AVAudioFormat)->AVAudioSourceNode {
+        AVAudioSourceNode(format:format) { [self] _,_,count,list in
+            let out=UnsafeMutableAudioBufferListPointer(list)
+            guard out.count>1,let left=out[0].mData?.assumingMemoryBound(to:Float.self),let right=out[1].mData?.assumingMemoryBound(to:Float.self) else {return noErr}
+            var from=0
+            while from<Int(count) {
+                let n=min(Self.most,Int(count)-from)
+                render(left+from,right+from,n)
+                from+=n
+            }
+            return noErr
+        }
+    }
+    private func render(_ left:UnsafeMutablePointer<Float>,_ right:UnsafeMutablePointer<Float>,_ count:Int) {
+        _ = wanted.withLockIfAvailableUnchecked { list in for i in goal.indices {goal[i]=list[i]} }
+        left.update(repeating:0,count:count);right.update(repeating:0,count:count)
+        let slow=Float(1-exp(-1/(0.12*rate))),quick=Float(1-exp(-1/(0.05*rate)))
+        for i in now.indices {
+            var s=now[i]
+            let g=goal[i],changes=s.player !== g.player
+            if changes,s.player==nil || s.loud<0.002 {
+                s=Sound(player:g.player,cut:g.cut,pan:g.pan)
+            }
+            guard let player=s.player else {now[i]=s;continue}
+            player.render(part,count)
+            let leaves=s.player !== g.player,want=leaves ? 0:g.loud,pace=leaves ? quick:slow
+            // Two gentle filters stand for the one of the browser. Edge and side move once for each piece.
+            let far=1-pow(1-slow,Float(count))
+            s.cut+=(g.cut-s.cut)*far;s.pan+=(g.pan-s.pan)*far
+            let k=1-exp(-2*Float.pi*min(s.cut*1.3,Float(rate)*0.45)/Float(rate)),turn=(s.pan+1)*Float.pi/4,l=cos(turn),r=sin(turn)
+            for n in 0..<count {
+                s.loud+=(want-s.loud)*pace
+                s.a+=(part[n]-s.a)*k;s.b+=(s.a-s.b)*k
+                left[n]+=s.b*s.loud*l;right[n]+=s.b*s.loud*r
+            }
+            now[i]=s
+        }
+        var top:Float=0
+        for n in 0..<count {top=max(top,abs(left[n]),abs(right[n]))}
+        if top>0.9 {for n in 0..<count {left[n]=tanh(left[n]);right[n]=tanh(right[n])}}
+        _ = loudest.withLockIfAvailableUnchecked { $0=max($0,top) }
     }
 }

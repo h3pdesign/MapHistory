@@ -34,7 +34,7 @@ const nameOf=(o,body)=>body==='craft'||body==='first'?[o.name,o.parent?.name].fi
 /** The marks of the parts in a scene, or in a list of things in it, without building anything. */
 export function marksIn(source,body){
   const all=new Set()
-  for(const root of [source].flat())root.traverseVisible(o=>{if(o.isMesh)for(const [,mark] of o.geometry.userData.marks||[[0,null]])all.add(mark||nameOf(o,body)||body)})
+  for(const root of [source].flat())root.traverseVisible(o=>{if(o.isMesh&&!o.userData.through)for(const [,mark] of o.geometry.userData.marks||[[0,null]])all.add(mark||nameOf(o,body)||body)})
   return [...all].map(m=>m.kind?m:{kind:m})
 }
 /** The parts of a scene: {scene, marks, light(strength), dispose()}. scene shows them as numbers, or after light() as a glow over the model. */
@@ -52,7 +52,7 @@ function partsOf(source,slot,body){
     return paints.get(mounts)
   }
   for(const root of [source].flat())root.updateMatrixWorld(true),root.traverseVisible(o=>{
-    if(!o.isMesh||o.material?.colorWrite===false||o.material?.opacity===0)return
+    if(!o.isMesh||o.userData.through||o.material?.colorWrite===false||o.material?.opacity===0)return
     const {geometry}=o,{position,aMount}=geometry.attributes
     if(!position)return
     // Parts of the spacecraft are meshes of their own with a name.
