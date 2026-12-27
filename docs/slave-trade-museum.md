@@ -23,8 +23,8 @@ Equiano, Mary Prince, Harriet Jacobs, Frederick Douglass and Dixon Denham were c
 
 ## Limits
 
-- The main dates and events of the lives were each compared with one account on 27 December 2026, named below the life (`lives` in people.js); Douglass only with his own book. Not found there and still from general knowledge: Diallo's letter to his father and Bath as the place of his portrait, the knife in Bakhita's story, Tippu Tip's help for Livingstone, Clarkson's chest, Tubman as a scout. Sources differ on the birth of Machbuba (1823 or 1825) and Tippu Tip (1832 or 1837), the death of Omar ibn Said (1863 or 1864) and the ransom of Cervantes, so no sum is given.
-- The texts on pictures were written from general knowledge and checked in part (the Zong).
+- The main dates and events of the lives were each compared with one account on 27 December 2026, named below the life (`lives` in people.js); Douglass only with his own book. Compared elsewhere: Diallo's letter (enslaved.org), Bakhita's razor (freerepublic.com, a reprint), Clarkson's chest (the-past.com), Tubman as a scout (army.mil), Tippu Tip's gifts to Livingstone (his Last Journals, 1867, Project Gutenberg). Sources differ on the birth of Machbuba (1823 or 1825) and Tippu Tip (1832 or 1837), the death of Omar ibn Said (1863 or 1864) and the ransom of Cervantes, so no sum is given.
+- Thirteen of the seventeen texts on pictures were compared with a museum, archive or study on 27 December 2026, named below the picture (`described` in works.js). The ransom print was compared with its own caption. The other three (caravan, Elmina, the medallion) had only the notes at Wikimedia Commons to compare with. Still general knowledge: where the people freed by the Royal Navy were taken, the losses of the army in Haiti, the share of women in the field gangs.
 - Numbers count those who set out on the last stage. People killed in raids and on the way to the coast are missing everywhere.
 - Slavery within Africa, in Asia east of India and of Native Americans is only touched on.
 - The museum is not in the Apple TV app.
