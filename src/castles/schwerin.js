@@ -9,7 +9,7 @@ const WALL='#e2c799',TRIM='#ecd8b0',PALE='#d9bd8c',RED='#a4523a',DARKRED='#7c423
 const T1=[-12.4,-43.1],T2=[-31.9,-26.1],T3=[-43,24.5],T4=[-1.8,50.6],MAIN=[41.4,18.9],DOME=[-10.1,-21.3],HALL=[-21,13.9],CLOCK=[2.8,26.4],CONE=[46.2,-13.6],ONION=[39.8,-28.3]
 // Faces of walls, from left to right as seen from outside. First the lake, then clockwise, then the court.
 const f={w1:F([-32.9,-21.6],[-36.2,-7]),w2:F([-36.3,-7.1],[-39,5.4]),w3:F([-38.4,5.6],[-41.7,20.4]),gate:F([-14.7,-39.5],[-27.9,-28.1]),s1:F([-41.3,28.4],[-32,34.2]),s2:F([-31.2,39.3],[-20.2,46.3]),s3:F([-18.2,43],[-6,50.6]),
-  e1:F([1.3,47.9],[24.8,30.9]),red:F([27.4,33.2],[37.7,22.3]),long:F([42.1,14],[46.3,-12.3]),church:F([39.3,-13.5],[40.6,-25.4]),north:F([36.8,-27.6],[19.8,-30.2]),k1:F([20.2,-33.1],[7.1,-35]),k2:F([7.1,-35.5],[-6.1,-37.7]),k3:F([-6.1,-37.7],[-8.8,-40.8]),kEast:F([19.1,-25.2],[21.8,-44.3]),
+  e1:F([1.3,47.9],[24.8,30.9]),red:F([27.4,33.2],[37.7,22.3]),long:F([42.1,14],[46.3,-12.3]),church:F([39.3,-13.5],[40.6,-25.4]),north:F([36.8,-27.6],[19.8,-30.2]),k1:F([20.2,-33.1],[7.1,-35]),k2:F([7.1,-35.5],[-6.1,-37.7]),k3:F([-6.1,-37.7],[-8.8,-40.8]),
   cw:F([-18,6.2],[-12.7,-17.2]),cs:F([.4,27.4],[-14.4,18]),ce:F([27.9,11.3],[4.5,28.6]),cl:F([31.3,-14.9],[27.9,11.3]),cn:F([4.4,-18.5],[31.3,-14.9]),ck:F([-5.5,-20.7],[4.5,-19]),stair:F([25,1.1],[23.3,11.9]),
   b1:F([-13.4,16.4],[-13.1,12.2]),b2:F([-13.1,12.2],[-14.9,8.7]),b3:F([-14.9,8.7],[-18,6.2]),gw:F([-15.3,5.6],[-10.9,-14.5]),gs:F([-.1,24.4],[-11.6,16.9]),ge:F([23.3,11.9],[6.8,24.2]),gl:F([29.3,-12.6],[27.2,1.4]),gn:F([-3.2,-17.8],[29.3,-12.6])}
 const FLOORS=[12.4,17.6,22.7],WALK=28.4
@@ -95,7 +95,7 @@ function openings(k,ground,data){
   // The southern front beside its middle part, and the kitchen houses to the north.
   palace(f.s1,[4.2,8.4],{attic:false});palace(f.s3,[2.6,6.8],{attic:false});for(const [g,at] of [[f.s1,[4.2,8.4]],[f.s3,[2.6,6.8]]])for(const c of at)for(const s of [-.5,.5])put(cross(g,c+s,WALK-.6,.75,1,{n:1,side:.08,hood:false}))
   palace(f.k1,[2.6,6.7,10.8],{attic:false});palace(f.k2,[3.4,6.7,10],{attic:false});palace(f.k3,[1.9],{attic:false,w:1.2})
-  for(const g of [f.k1,f.k2])string(g,29.05,{h:.3,o:.4});for(const y of FLOORS)put(cross(f.kEast,3.2,y,1.4,3))
+  for(const g of [f.k1,f.k2])string(g,29.05,{h:.3,o:.4});
   // The Long House to the gardens: three floors of terracotta arcades.
   for(const c of [7.2,11.2,15.4,19.7,23.8]){if(c!==15.4)put(lights(f.long,c,10.6,3,.85,2.9),lights(f.long,c,5.2,3,.75,2,{bow:false}));put(lights(f.long,c,15.4,3,.85,2.8))}
   for(const c of [6.6,14.7,22.8])for(const s of [-2,0,2])put(lights(f.long,c+s,20.5,2,.62,2.4,{bow:false,gap:.2}))
@@ -113,7 +113,7 @@ function openings(k,ground,data){
   string(f.cn,22);string(f.ck,22);cornice(f.ck,27.6);cornice(f.cn,28.6,{u1:13.3,rail:false})
   for(const c of [3.2,7.9])put(lights(f.ce,c,13.4,3,.8,2.8));string(f.ce,18.2,{h:.5,u1:11,ink:RED});loose(DARKRED,PLAIN,()=>{block(f.ce,0,11,20.4,23,.1);block(f.ce,0,11,23,23.4,.3)});loose('#b8694c',PLAIN,()=>{for(let i=0;i<15;i++)block(f.ce,.35+i*.7,.75+i*.7,20.8,22.5,.17)})
   for(const c of [14.4,19.6])for(const y of [13,17.2,21.2])for(const s of [-.65,.65])put(cross(f.ce,c+s,y,.95,2.2,{n:1}));for(const y of [16.4,20.4])string(f.ce,y,{u0:11,u1:23})
-  for(const c of [3,7.6,12.2,24])for(const s of [-1,1])put(lights(f.cl,c+s,20.3,2,.62,2.4,{bow:false,gap:.2}));for(const c of [2.6,7.6,12.6])put(lights(f.cl,c,17.2,2,.7,1.9,{bow:false}));string(f.cl,19.4,{h:.5,ink:RED});loose(RED,PLAIN,()=>block(f.cl,0,f.cl.long,23.5,23.9,.3))
+  for(const c of [3,7.6,12.2])for(const s of [-1,1])put(lights(f.cl,c+s,20.3,2,.62,2.4,{bow:false,gap:.2}));for(const c of [2.6,7.6,12.6])put(lights(f.cl,c,17.2,2,.7,1.9,{bow:false}));string(f.cl,19.4,{h:.5,ink:RED});loose(RED,PLAIN,()=>block(f.cl,0,f.cl.long,23.5,23.9,.3))
   // The galleries: arches below, three lights under a red arch above.
   const gallery=(g,n,y,h,w=2.6)=>{const e=g.long/n;for(let i=0;i<n;i++){const c=(i+.5)*e;put([[g.at(c),1.9,'round',Math.min(w,e-1.2),4,.9,'dark']],lights(g,c,y,3,.72,h));loose(PALE,PLAIN,()=>t.arch(g,c,1.9,5.9-Math.min(w,e-1.2)/2,Math.min(w,e-1.2)/2,.22,.1,8))}
     loose(PALE,PLAIN,()=>{for(let i=0;i<=n;i++){const c=Math.max(.3,Math.min(g.long-.3,i*e));block(g,c-.28,c+.28,1.7,6.2,.26);block(g,c-.36,c+.36,6.2,6.7,.38)}block(g,0,g.long,6.7,7.2,.42)});loose(RED,PLAIN,()=>{for(let i=0;i<=n;i++){const c=Math.max(.2,Math.min(g.long-.2,i*e));block(g,c-.18,c+.18,7.2,y+h+1,.14)}})}
