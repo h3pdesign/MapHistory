@@ -1,16 +1,16 @@
 import {createElement,Columns2,Pause,Play} from 'lucide'
 import './mapTimes.css'
 import {language,onLanguage,t} from './i18n.js'
-import {byAge} from './regions.js'
+import {byAge,smallFile,todaySmall} from './regions.js'
 
 const $=id=>document.getElementById(id)
 const escape=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')
 const later=ms=>new Promise(done=>setTimeout(done,ms))
 
 /** Ways of looking at the old maps: a line between two pictures, the journey through the years, all maps in one list, and what each one tells. */
-export function createMapTimes({view,update,showMap,second,dialog,modal,mobile,panel,run,notice,region,map,away,layer,open}){
+export function createMapTimes({view,update,showMap,second,dialog,modal,mobile,panel,run,notice,region,map,thumbnail,away,layer,open}){
   const {settings}=view,select=$('compareWith').querySelector('select')
-  let comparing=null,journey=null,stepping=false,arrived=false,before,texts
+  let comparing=null,journey=null,stepping=false,before,texts
   const line=document.createElement('div')
   line.id='mapDivider'
   line.hidden=true
@@ -144,7 +144,6 @@ export function createMapTimes({view,update,showMap,second,dialog,modal,mobile,p
         else{
           $('modern').checked=true
           $('blend').value=100
-          arrived=true
         }
         update()
       }
@@ -173,17 +172,65 @@ export function createMapTimes({view,update,showMap,second,dialog,modal,mobile,p
     texts??=await import('./regionStories.js')
     if(map()!==m)return
     const de=language==='de'?1:0,row=document.createElement('div')
-    const words=document.createElement('p'),by=document.createElement('small')
+    const words=document.createElement('p'),more=document.createElement('button')
     words.textContent=texts.stories[m.id]?.[de]||''
-    by.textContent=t(m.maker)
+    more.className='more'
+    const open=on=>{
+      words.classList.toggle('short',!on)
+      more.textContent=t(on?'Less':'More')
+      more.setAttribute('aria-expanded',on)
+    }
+    more.onclick=()=>open(words.classList.contains('short'))
+    open(false)
     row.className='sights'
+    row.setAttribute('role','group')
+    row.setAttribute('aria-label',t('Fly to'))
     for(const [name,at,near] of texts.sights[d.id]||[]){
       const b=document.createElement('button')
       b.textContent=name[de]
       b.onclick=()=>{view.look(at,near);if(mobile.matches)panel(false)}
       row.append(b)
     }
-    box.replaceChildren(words,by,row)
+    box.replaceChildren(words,more,row)
+    more.hidden=words.scrollHeight<=words.clientHeight+2
+  }
+
+  // One small picture for each sheet, the oldest first, and today at the end.
+  const todayShown=()=>$('modern').checked&&$('blend').value==='100'
+  function sheets(){
+    const d=region(),list=d.id?[...d.maps].sort((a,b)=>(a.made||3000)-(b.made||3000)):d.maps
+    const tile=(key,src,year,name,action)=>{
+      const b=document.createElement('button'),img=document.createElement('img'),label=document.createElement('span')
+      img.src=src
+      img.alt=''
+      label.textContent=year
+      b.append(img,label)
+      b.title=name
+      b.dataset.key=key
+      b.setAttribute('aria-label',year+' · '+name)
+      b.onclick=action
+      return b
+    }
+    $('sheets').hidden=!list.length
+    $('sheets').replaceChildren(...list.map((m,i)=>tile(m.id||'own'+d.maps.indexOf(m),m.id?'./'+smallFile(m):m.thumb??=thumbnail(m.canvas),t(m.year||'Own map'),t(m.name),()=>run(async()=>showMap(m===map()||m.id&&m.id===map()?.id?map():await layer(m))))),
+      ...(d.id?[tile('today','./'+todaySmall(d),t('Today'),t(d.sky?'Satellite picture':'Modern map'),()=>run(async()=>{
+        halt()
+        endCompare()
+        $('modern').checked=true
+        if(!await second('today')){$('modern').checked=false;return}
+        $('blend').value=100
+        update()
+      }))]:[]))
+    mark()
+  }
+  function mark(){
+    const m=map(),now=todayShown()?'today':m&&(m.id||'own'+region().maps.indexOf(m))
+    for(const b of $('sheets').children){
+      const on=b.dataset.key===now
+      if(on&&b.getAttribute('aria-pressed')!=='true')$('sheets').scrollTo({left:b.offsetLeft-($('sheets').clientWidth-b.offsetWidth)/2,behavior:'smooth'})
+      b.setAttribute('aria-pressed',on)
+      b.classList.toggle('beside',b.dataset.key===comparing)
+    }
   }
 
   async function gallery(){
@@ -196,9 +243,8 @@ export function createMapTimes({view,update,showMap,second,dialog,modal,mobile,p
   // A new sheet or landscape is shown.
   function sheet(){
     if(!stepping)halt()
-    // The journey ends with today in front, which would hide the sheet chosen next.
-    if(arrived&&!stepping){
-      arrived=false
+    // Today in front would hide the sheet that was chosen.
+    if(!stepping&&todayShown()){
       $('modern').checked=false
       $('blend').value=65
     }
@@ -208,13 +254,15 @@ export function createMapTimes({view,update,showMap,second,dialog,modal,mobile,p
     }
     labels()
     buttons()
+    sheets()
     story()
   }
   onLanguage(()=>{
     if(!region())return
     labels()
+    sheets()
     story()
   })
   if(region())sheet()
-  return {compare,play,gallery,sheet,stop(){halt();endCompare()},place:()=>comparing}
+  return {compare,play,gallery,sheet,mark,stop(){halt();endCompare()},place:()=>comparing}
 }
