@@ -1,5 +1,5 @@
-import {area,box,column,cornice,corners,dome,drum,disc,gable,hip,loft,pediment,put,back,side,skirt,ARCADE,ASHLAR,CASEMENT,FRENCH,GOTHIC,LATTICE,PLAIN,PORTAL,ROSE,SHINGLES,STATUES,WINDOWS} from './cityModel.js'
-import {axisOf,european} from './europeanModels.js'
+import {area,box,column,cornice,corners,dome,drum,disc,gable,hip,loft,pediment,put,back,rider,side,skirt,ARCADE,ASHLAR,CASEMENT,FRENCH,GOTHIC,LATTICE,PLAIN,PORTAL,ROSE,SHINGLES,STATUES,WINDOWS} from './cityModel.js'
+import {ahead,axisOf,european} from './europeanModels.js'
 
 // The great buildings of Paris between 1610 and 1789, for src/paris3d.js. Each is put together from wings and pavilions on a frame
 // of its own: metres from a place given in metres east and south of 2.34, 48.856, turned clockwise from east. Widths and heights of
@@ -72,7 +72,7 @@ function front(m,f,half,storeys,y){
     box(m,f,-wide,wide,-1.4,1,i?q:q-skirt,top,STONE);if(i===1)for(const e of [-1,1]){const p=(a,b,h)=>put(f,e*a,b,h),v=[p(wide,.6,q),p(half*.98,.6,q),p(half*.8,.6,q+high*.22),p(wide*1.08,.6,q+high*.5),p(wide,.6,q+high*.8)];for(let k=1;k<4;k++){const t=[v[0],v[k],v[k+1]];m.tri(...(e>0?t:t.reverse()),STONE);m.tri(...(e>0?[t[2],t[1],t[0]].map(([x,u,z])=>[x-f.uz*-.8,u,z-f.ux*.8]):t.map(([x,u,z])=>[x-f.uz*-.8,u,z-f.ux*.8]).reverse()),STONE)}}
     for(const k of spots)column(m,...at(f,k*wide,1+r*1.5),r,q+high*.06,top-high*.14,STONE,10)
     box(m,f,-wide,wide,0,1.4+r*2.6,q,q+high*.06,STONE);box(m,f,-wide-.3,wide+.3,0,1.4+r*2.7,top-high*.14,top-.5,STONE);box(m,f,-wide-.8,wide+.8,-1.4,2+r*2.8,top-.5,top,STONE,'lead')
-    if(i){pane(m,f,-wide*.4,wide*.4,1.06,q+high*.16,q+high*.8,STONE,LATTICE)}else{pane(m,f,-half*.22,half*.22,1.06,y,q+high*.66,STONE,PORTAL);for(const e of [-1,1])pane(m,f,e*half*.63-half*.09,e*half*.63+half*.09,1.06,q+high*.3,q+high*.66,'shade')}
+    if(i){pane(m,f,-wide*.4,wide*.4,1.06,q+high*.16,q+high*.8,STONE,LATTICE)}else{pane(m,f,-half*.22,half*.22,1.06,y,q+high*.66,'shade');for(const e of [-1,1])pane(m,f,e*half*.63-half*.09,e*half*.63+half*.09,1.06,q+high*.3,q+high*.66,'shade')}
     if(last){const n=storeys.length>2?8:2,w=wide+.8,rise=w*.4,h=a=>top+(n>2?rise*(1-(a/w)**2):rise*(1-Math.abs(a)/w)),o=1.6+r*2.7;for(let k=0;k<n;k++){const a=-w+2*w*k/n,b=-w+2*w*(k+1)/n;m.quad(put(f,a,o,top),put(f,b,o,top),put(f,b,o,h(b)),put(f,a,o,h(a)),STONE);m.quad(put(f,b,-1.4,top),put(f,a,-1.4,top),put(f,a,-1.4,h(a)),put(f,b,-1.4,h(b)),STONE);m.quad(put(f,a,o,h(a)),put(f,b,o,h(b)),put(f,b,-1.4,h(b)),put(f,a,-1.4,h(a)),'lead')}pane(m,f,-w*.2,w*.2,o+.1,top+.3,top+rise*.66,'relief')
       const [x,z]=at(f,0,.4);box(m,{...f,x,z},-.12,.12,-.12,.12,top+rise,top+rise+3,'gilt');box(m,{...f,x,z},-.8,.8,-.12,.12,top+rise+1.8,top+rise+2.05,'gilt')}
     q=top;s=wide
@@ -109,7 +109,7 @@ export const parisian={
       box(m,f,76,82.4,-62,62,y+21.6,y+24.6,STONE,'lead');roofs.flat(m,f,[61,82.4,-62,62],y+24.6,2.4)
       for(const [b0,b1] of [[-88,-62],[62,85]])wing(m,f,[61,84,b0,b1],y,[[9.4,FRENCH],[15.2,FRENCH]],{roof:'flat',rise:2.4,bay:7.6,posts:[1,2]})
       box(m,f,76,83.6,-13,13,y-skirt,y+9.4,STONE,STONE,FRENCH,8.6,9.4,y);box(m,f,76,84.6,-13,13,y+21.6,y+24.6,STONE)
-      const e=side(back(f));pane(m,e,-3.2,3.2,83.7,y,y+12,STONE,PORTAL)
+      const e=side(back(f));pane(m,e,-3.6,3.6,83.7,y,y+11.6,STONE,ARCADE)
       for(let i=0;i<14;i++){const b=(i<7?-1:1)*(17+(i%7)*6.9);for(const d of [-.95,.95])column(m,...at(f,80.9,b+d),.62,y+9.4,y+21.6,STONE,8,false)}
       for(const b of [-11.6,-9.6,-4.6,-2.7,2.7,4.6,9.6,11.6])column(m,...at(f,83.1,b),.66,y+9.4,y+21.6,STONE,8,false)
       pediment(m,f,72,85.4,-13.6,13.6,y+24.6,5.4,'lead',STONE,'relief',.7)
@@ -207,7 +207,7 @@ export const parisian={
     for(const r of [[-27,-4,-59,-50],[7,33,-59,-50]])w(r,[[6.8,ARCADE]],0,{roof:'flat',posts:[0,1]})
     const g=back(f);step(m,f,1,7.5,33,6,y,y+16.5);step(m,g,-1,7,-19,1.6,y,y+17)
     w([-5,8,-60.5,-48],[[7],[6.6]],0,{roof:null,posts:[0,2]});const [x,z]=at(f,1.5,-54.2);drum(m,x,z,5.6,5.6,y+13.6,y+17,STONE,16,ARCADE,8,1);dome(m,x,z,5.8,y+17,4.6,'lead',16);drum(m,x,z,1,1,y+21.4,y+24,STONE,8,ARCADE,8,1);drum(m,x,z,1.2,0,y+24,y+26,'lead',8)
-    for(const s of [f,g])pane(m,s,s===f?-1.8:-4.8,s===f?4.8:1.8,s===f?-47.9:60.6,y,y+6.4,STONE,PORTAL)
+    for(const s of [f,g])pane(m,s,s===f?-1.8:-4.8,s===f?4.8:1.8,s===f?-47.9:60.6,y,y+6.4,STONE,ARCADE)
   },
   // o.front: half its width, the heights of its storeys, and the year when it was built before the west end.
   church:(m,parts,h,y,o)=>{
@@ -216,6 +216,17 @@ export const parisian={
   },
   // The outline of today; o.more names what stands above it.
   palace:(m,parts,h,y,o)=>{european.palace(m,parts,h,y,o);extras[o.more]?.(m,y,o)},
+  // Hardouin-Mansart's fronts around the king on horseback: arches below, tall pilasters above, and roofs with dormers.
+  vendome:(m,parts,h,y,o)=>{
+    const f=frameAt(-772.4,-1275.6,26),w=r=>wing(m,f,r,y,[[5.8,ARCADE],[10.6,FRENCH,2]],{roof:'broken',rise:6.4,bay:4.4,posts:[1,2],dormers:4.4,stacks:15})
+    for(const s of [-1,1]){
+      w(s>0?[69,83,-88,88]:[-83,-69,-88,88]);for(const e of [-1,1])w([...(s>0?[8,69]:[-69,-8]),...(e>0?[74,88]:[-88,-74])])
+      step(m,side(s>0?f:back(f)),0,8.4,-69,.8,y,y+16.4)
+      // The corners of the square are cut off, each with a front of its own.
+      for(const e of [-1,1]){const t=Math.SQRT1_2,vx=-t*(s*f.ux-e*f.uz),vz=-t*(s*f.uz+e*f.ux);step(m,{...move(f,s*66,e*71),ux:vz,uz:-vx},0,7.6,-1.4,1,y,y+16.4)}
+    }
+    if(o.rider<=o.year)rider(m,{x:f.x,z:f.z,...ahead(o.ride)},y,o.tall)
+  },
   // The pump at the Pont Neuf that lifted water from the river, with its clock and bells.
   samaritaine:(m,parts,h,y)=>{
     const f=frameAt(132,-224,29),s=6.4
@@ -240,7 +251,7 @@ const extras={
     const f=frameAt(-2002,0,3.2);wing(m,f,[-13.4,13.4,6,70],y,[[11,LATTICE]],{roof:'hip',rise:3,bay:6.4});wing(m,f,[-7.6,7.6,4,76],y+10,[[12.4,LATTICE]],{roof:'hip',rise:13,bay:6.4})
     for(const r of [[-97.4,-79.6,-126,-108],[81.6,103.4,-122.4,-104]])wing(m,f,r,y,[[5.4],[5],[4.6]],{roof:'high',rise:8.4,dormers:5,stacks:12})
     const g=back(f),c=move(g,-6,0),[b,w]=[121.6,15],p=(u,v,q)=>put(c,u,v,q);box(m,c,-w,w,108,b,y-skirt,y+15.6,STONE,'slate',FRENCH,4.6,5.2,y);for(const a of [-13.6,-10.4,-7.2,7.2,10.4,13.6])box(m,c,a-.6,a+.6,b,b+.7,y,y+15.6,STONE)
-    pane(m,c,-5.6,5.6,b+.3,y,y+13.4,STONE,PORTAL);for(let k=0;k<10;k++){const u=-w+2*w*k/10,v=-w+2*w*(k+1)/10,r=e=>y+15.6+7.4*Math.sqrt(1-(e/w)**2*.999);m.quad(p(u,b+.8,y+15.5),p(v,b+.8,y+15.5),p(v,b+.8,r(v)),p(u,b+.8,r(u)),STONE);m.quad(p(u,b+.8,r(u)),p(v,b+.8,r(v)),p(v,108,r(v)),p(u,108,r(u)),'slate');m.quad(p(u*.86,b+.95,y+16),p(v*.86,b+.95,y+16),p(v*.86,b+.95,y+16+(r(v)-y-15.6)*.8),p(u*.86,b+.95,y+16+(r(u)-y-15.6)*.8),'relief')}
+    pane(m,c,-5.6,5.6,b+.3,y,y+13.4,STONE,ARCADE);for(let k=0;k<10;k++){const u=-w+2*w*k/10,v=-w+2*w*(k+1)/10,r=e=>y+15.6+7.4*Math.sqrt(1-(e/w)**2*.999);m.quad(p(u,b+.8,y+15.5),p(v,b+.8,y+15.5),p(v,b+.8,r(v)),p(u,b+.8,r(u)),STONE);m.quad(p(u,b+.8,r(u)),p(v,b+.8,r(v)),p(v,108,r(v)),p(u,108,r(u)),'slate');m.quad(p(u*.86,b+.95,y+16),p(v*.86,b+.95,y+16),p(v*.86,b+.95,y+16+(r(v)-y-15.6)*.8),p(u*.86,b+.95,y+16+(r(u)-y-15.6)*.8),'relief')}
   },
   royal:(m,y)=>{
     const f=frameAt(-220,-850,18.8);wing(m,f,[-20,34,28.6,40.4],y,[[6.6,ARCADE],[6.4],[4.4,CASEMENT]],{roof:'broken',rise:7,posts:[1,3],dormers:6,stacks:18});step(m,back(f),-7,8,-28.6,1.4,y,y+18)

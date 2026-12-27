@@ -230,7 +230,7 @@ const spot=(f,a,b)=>{const [x,,z]=put(f,a,b,0);return [x,z]}
 const mid=(f,a,b)=>{const [x,z]=spot(f,a,b);return {x,z}}
 const corner=(f,a,b)=>[[-a,-b],[a,-b],[a,b],[-a,b]].map(([p,q])=>spot(f,p,q))
 // A direction in degrees from north, as the frame of a horse and its rider.
-const ahead=(deg=180)=>{const a=deg*Math.PI/180;return {ux:-Math.cos(a),uz:-Math.sin(a)}}
+export const ahead=(deg=180)=>{const a=deg*Math.PI/180;return {ux:-Math.cos(a),uz:-Math.sin(a)}}
 function dormer(m,f,a,b,s,y){
   const p=(u,v,q)=>put(f,a+u*s,b-s*v,q);m.quad(p(-.75,0,y),p(.75,0,y),p(.75,0,y+1.9),p(-.75,0,y+1.9),STONE,CASEMENT,1,2,1,7)
   for(const e of [-1,1]){const w=[p(e*.75,0,y),p(e*.75,2,y),p(e*.75,2,y+1.9),p(e*.75,0,y+1.9)];m.quad(...(e>0?w:[w[1],w[0],w[3],w[2]]),'slate')}

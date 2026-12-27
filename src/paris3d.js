@@ -111,7 +111,7 @@ export const paris3d={
     'Halle au Blé':['rotunda',30],'Mint':['palace',24],'Hôtel de la Marine':['palace',24],'Rotonde de la Villette':['rotunda',22],
     'Jacobin Club':['palace',12],'Salle du Manège (National Assembly)':['palace',12],
     'Palais Bourbon (National Assembly)':['palace',17],'Élysée':['palace',17],'Hôtel de Salm':['palace',16],'Odéon':['palace',22],
-    'Pavilions of the Place Royale':['royale',18,null,{rider:1639,ride:180}],'Hôtels of the Place Vendôme':['palace',20,null,{at:[2.32944,48.86747],rider:1699,ride:200,tall:14}],
+    'Pavilions of the Place Royale':['royale',18,null,{rider:1639,ride:180}],'Hôtels of the Place Vendôme':['vendome',23,null,{at:[2.32944,48.86747],rider:1699,ride:200,tall:14}],
     'Halle of the Foire Saint-Germain':['palace',18,null,tile],'Hôtel-Dieu':['palace',19,null,tile],'Arsenal':['palace',14],
     'Hôpital Saint-Louis':['palace',17],'Hospital of the Salpêtrière':['palace',19],'Convent of the Val-de-Grâce':['palace',19],'Sorbonne':['palace',18],
     'Chapel of the Sorbonne':['church',51,null,parish(115,[],{ridge:25,front:[9.5,[12.5,9]],dome:[2.34322,48.84842,7.6,51]})],
