@@ -32,6 +32,11 @@ struct StandParts: @unchecked Sendable {
         let pace:Double?
         /// The parts of an invention in the order in which they are drawn: solid, shining, glass and halos.
         let items:[Item]?
+        /// Of an animal or the human body: the parts of its skin, each with the first of its bones. The places of the bones come for each picture.
+        let skin:[Skin]?
+        struct Skin:Decodable {let from,count,row:Int;let mesh:String?}
+        /// Little of it moves, so its shadow is drawn once.
+        let steady:Bool?
         /// From where it is seen first: angle, height and size.
         let look:[Double]?
         struct Part:Decodable {let from,count:Int}
@@ -93,6 +98,11 @@ struct StandParts: @unchecked Sendable {
     @ObservationIgnored private(set) var live:[Float]=[]
     @ObservationIgnored var fresh:[String:CGImage]=[:]
     @ObservationIgnored var moved=false
+    /// What came after the first time, such as another layer of the body.
+    @ObservationIgnored var added:StandParts?
+    /// The place that the view goes to: how far it lies from the middle, and where it is now.
+    @ObservationIgnored private var aim:SIMD3<Double>?
+    @ObservationIgnored private var place:SIMD3<Double>?
     @ObservationIgnored private var first=(angle:28.0,height:13.0,zoom:0.9)
     @ObservationIgnored private var turned=0.0
     @ObservationIgnored private var gone=0.0
@@ -134,14 +144,21 @@ struct StandParts: @unchecked Sendable {
         for (name,image) in new.pictures {fresh[name]=image}
         if let data=new.meshes["live"]?.points {
             live=data.withUnsafeBytes { Array($0.bindMemory(to:Float.self)) }
-            moved=true
+            if (new.facts ?? parts?.facts)?.steady != true {moved=true}
         }
         guard let f=new.facts else {return}
         if let look=f.look,look.count==3 {
-            first=(look[0],look[1],min(1,0.94*look[2]))
-            want=first;(angle,height,zoom)=first
+            first=(look[0],look[1],min(1.4,0.94*look[2]))
+            want=first
+            if parts==nil {(angle,height,zoom)=first}
         }
-        set(up:new,f)
+        var all=new
+        if let old=parts {
+            all.meshes.merge(old.meshes) { new,_ in new }
+            all.pictures.merge(old.pictures) { new,_ in new }
+            added=new
+        }
+        set(up:all,f)
     }
     private init?(_ spec:Spec) {
         self.spec=spec
@@ -190,11 +207,18 @@ struct StandParts: @unchecked Sendable {
         loaded=time+guns.fire(time,seen:light.eye.z<0 ? -1:1)
         loading=true
     }
+    /// Goes near a part: its place, how near, the angle and the height. Without them, back to the whole.
+    func aim(_ at:[Double]) {
+        guard at.count==6 else {aim=nil;reset();return}
+        turning=false
+        aim=SIMD3(at[0],at[1],at[2])
+        want=(angle+remainder(at[4]-angle,360),at[5],at[3])
+    }
     func turn(_ by:Double,_ up:Double) {
         turning=false
         want.angle+=by;want.height=min(83,max(-1.5,want.height+up))
     }
-    func zoom(by k:Double) {turning=false;want.zoom=min(6,max(0.6,want.zoom*k))}
+    func zoom(by k:Double) {turning=false;want.zoom=min(aim==nil ? 6:12,max(0.6,want.zoom*k))}
     func reset() {
         want=(angle+remainder(first.angle-angle,360),first.height,first.zoom)
         turning = !UIAccessibility.isReduceMotionEnabled
@@ -235,8 +259,10 @@ struct StandParts: @unchecked Sendable {
         }
         let k=still ? 1:1-exp(-dt*6)
         angle+=(want.angle-angle)*k;height+=(want.height-height)*k;zoom*=pow(want.zoom/zoom,k)
-        let middle=SIMD3(f.mid,(f.box[4]-f.sea-f.high)*0.47,0),aspect=max(0.1,stage.width/max(1,stage.height)),field=27*Double.pi/180
-        let far=distance(f,middle,aspect,tan(field/2)*0.96)/zoom,a=angle*Double.pi/180,e=height*Double.pi/180
+        let centre=SIMD3(f.mid,(f.box[4]-f.sea-f.high)*0.47,0),aspect=max(0.1,stage.width/max(1,stage.height)),field=27*Double.pi/180
+        let middle=(place ?? centre)+((aim ?? centre)-(place ?? centre))*k
+        place=middle
+        let far=distance(f,centre,aspect,tan(field/2)*0.96)/zoom,a=angle*Double.pi/180,e=height*Double.pi/180
         let eye=middle+SIMD3(sin(a)*cos(e),sin(e),cos(a)*cos(e))*far
         light.projection=View3D.single(View3D.perspective(field,aspect,f.length*0.01,f.length*30))
         light.view=View3D.single(View3D.look(eye,middle))

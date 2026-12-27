@@ -2,7 +2,7 @@ import * as T from 'three'
 import {noise} from './creature.js'
 
 // The surface of organs, muscles and bones: fine relief and shades, computed on the graphics card. Nothing is downloaded for it.
-const kinds={
+export const kinds={
   // Bundles along the grain, which stands in the attribute grain.
   fibre:['float coat(vec3 p){vec3 g=normalize(vGrain+1e-5);float l=dot(p,g);vec3 q=p-g*l+n3(p*.12)*1.2;return n3(q*.5+g*l*.025)*.45+n3(q*1.25+g*l*.05)*.35+n3(q*3.+g*l*.1)*.2;}','.7+.5',.95],
   // Soft organs: fine grain, and a net of thin vessels.
@@ -20,6 +20,7 @@ export function tissue(m,{kind='organ',size=.0012,vessels=0,deep=1}={}){
       .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
         if(coatFar>.02){vec3 slope=vec3(coat(coatAt+vec3(.25,0,0)),coat(coatAt+vec3(0,.25,0)),coat(coatAt+vec3(0,0,.25)))-coat(coatAt);vec3 lean=vBent*slope*${(relief*deep).toFixed(3)}*coatFar;normal=normalize(normal-lean+normal*dot(normal,lean));}`)
   }
+  m.userData.tissue={size,vessels}
   m.customProgramCacheKey=()=>['tissue',kind,size,vessels,deep].join()
   return m
 }
