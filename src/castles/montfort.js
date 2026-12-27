@@ -111,7 +111,7 @@ export const castle={
   id:'montfort',name:['Montfort Castle (Starkenberg)','Burg Montfort (Starkenberg)'],place:['Upper Galilee, Israel','Obergaliläa, Israel'],spot:[35.2262,33.0448],zero:280,dem:'montfort',usual:2009,seed:57,reach:420,
   soil:{uGrass:'#5d6e3c',uDry:'#85834f',uSoil:'#8f7a54',uRock:'#b3ab9b',uTree:'#4d6638'},sun:[205,40],air:['#7fb0dc','#e4e9ea'],haze:.0001,
   stages:[[2009,['About 2009','Um 2009'],['The ruin as photographs from 2005 to 2014 show it.','Die Ruine, wie Fotografien von 2005 bis 2014 sie zeigen.']]],
-  home:[[0,-2,16],318,16,210],cover:[[0,0,14],312,14,170],mini:{view:[[5,0,15],310,26,280],foot:-60},table:[14,14,112,310],
+  home:[[0,-2,16],318,16,210],cover:[[0,0,14],312,14,170],mini:{view:[[8,-6,18],310,34,440],foot:-60},table:[14,14,112,310],
   sights:[
     [['Gate tower and terrace','Torturm und Terrasse'],[-49,-12,-12],282,8,52],[['Great hall with its pier','Großer Saal mit seinem Pfeiler'],[-24,1,14],292,14,54],[['Living quarters','Wohnbau der Ritter'],[8,4,26],8,16,58],[['Keep','Bergfried'],[78,14,56],300,12,58],[['Great ditch','Großer Graben'],[121,8,66],180,28,74],[['Outer wall','Äußere Mauer'],[-88,-32,-14],262,14,84],[['Mill by the stream','Mühle am Bach'],[62,-70,-112],340,14,80],[['Whole spur from the south','Der ganze Sporn von Süden'],[20,0,24],200,26,240]
   ],
