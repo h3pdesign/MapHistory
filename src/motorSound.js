@@ -3,6 +3,7 @@
 // the blades of the propeller, the links of the tracks. Everything up to motorLoops() is plain arithmetic, so src/motors.test.js can measure it.
 import {TAU,rate,clamp,mix,dice,low,high,band,pipe,noise,add,each,level,knock,tone,wash as water} from './soundTools.js'
 import {hullLoops,introOf} from './otherSounds.js'
+import {cryOf,railLoops} from './trains/sound.js'
 
 /** Engines with cylinders at a speed: exhaust, valves or diesel knock, blower and propeller. rpm is that of the crankshaft. load: 0 idling to 1. */
 function cylinders(e,rpm,load,name,{prop,electric}={}){
@@ -109,11 +110,13 @@ export function motorLoops(m,name='',passing=false){
     }
     roll()
     if(sea)put(()=>water(m.length,.8,name),.12,.5)
+    if(m.at==='rail')railLoops(m,name,put)
   }else if(m.drive==='steam'){
     const loud=clamp(.55+m.length/500,.55,.95)
     put(()=>steam(m,0,name),loud*.6,0,1,1.8);put(()=>steam(m,1,name),0,loud,.5,1);put(()=>water(m.length,m.light?1:.6,name),.14,.5)
     if(m.sails)hullLoops({drive:'rig',length:m.length},name,put,passing)
   }else if(m.drive==='jet'){put(()=>jet(0,name,m.burn,m.beat),.5,0,1,1.7,m.count);put(()=>jet(1,name,m.burn,m.beat),0,1,.55,1,m.count);roll()}
+  else if(m.drive==='rail')railLoops(m,name,put)
   else if(m.drive==='glide'){hullLoops(m,name,put,passing)}
   else hullLoops(m,name,put,passing)
   return list
@@ -158,7 +161,7 @@ export function motor(m,{audio,to},name='',{loops,passing,alive}={}){
     return {...l,gain,sources}
   })
   dull.connect(out);(side?out.connect(side):out).connect(to)
-  const slow=m.engines?.[0].big||m.drive==='steam'?1.8:m.drive==='jet'?2.4:1,tank=!!m.tracks,wait=/motor|steam|jet/.test(m.drive)?1.1+slow*.9:0
+  const slow=m.engines?.[0].big||/steam|rail/.test(m.drive)?1.8:m.drive==='jet'?2.4:1,tank=!!m.tracks,wait=/motor|steam|jet|rail/.test(m.drive)?1.1+slow*.9:0
   // speed: 0 stopped, 1 idling, 2 under way. The sound follows it step by step.
   let speed=0,want=0,timer=0,since=0,drift=0,pitch=1,still=0,before=audio.currentTime
   function step(first){
@@ -189,7 +192,7 @@ export function motor(m,{audio,to},name='',{loops,passing,alive}={}){
   }
   /** What is heard once at the start: the pipe and the bell of a ship, a torpedo that leaves its tube. */
   function intro(){
-    const d=introOf(m,name);if(!d)return
+    const d=cryOf(m,name)||introOf(m,name);if(!d)return
     const s=audio.createBufferSource(),buffer=audio.createBuffer(1,d.length,rate);buffer.copyToChannel(d,0);s.buffer=buffer;s.connect(out);s.start(audio.currentTime+.1);nodes.push(s)
   }
   const made={

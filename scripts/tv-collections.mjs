@@ -311,7 +311,8 @@ let shipNames
   await save('ships/register',{
     periods:periods.map(([id,from,to,name])=>({id,from,to,name})),
     parts:Object.entries(sections).map(([id,[name,kinds]])=>({id,name,kinds})),
-    kinds:Object.entries(kinds).map(([id,n])=>({id,name:n.slice(0,2),one:n.slice(2)})),
+    // Apple TV has no trains.
+    kinds:Object.entries(kinds).filter(([id])=>!id.endsWith('train')).map(([id,n])=>({id,name:n.slice(0,2),one:n.slice(2)})),
     countries:Object.entries(countries).map(([id,name])=>({id,name})),
     // The heaviest band of each scale stands first.
     bands:Object.fromEntries(Object.entries(gunBands).map(([id,list])=>[id,list.map(([,name])=>name)])),
