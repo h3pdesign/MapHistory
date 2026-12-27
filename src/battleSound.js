@@ -51,7 +51,7 @@ export function battleSound({year,sea=false}){
     /** Muskets and rifles of one fight. */
     muskets(metres,pan=0){if(on&&!document.hidden&&room(1,1.5))gunSound.rattle({far:metres,pan,loud:.3})},
     /**
-     * The engine or sails of what is nearest to the ear: one aircraft and one ship at a time. place names which of the two, id the vehicle, drive() gives what moves it
+     * The engine or sails of what is nearest to the ear: one aircraft, one ship and one tank at a time. place names which of them, id the vehicle, drive() gives what moves it
      * (src/motors.js), tune is above 1 while it comes closer. Without an id nothing is near.
      */
     engine(place,id,drive,metres,pan=0,tune=1){

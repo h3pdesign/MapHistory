@@ -14,6 +14,7 @@ import {voyageModel} from './voyageModels.js'
 import {linerModel} from './linerModels.js'
 import {warshipModel} from './warshipModel.js'
 import {oaredModel,isOaredModel} from './oaredModel.js'
+import {warships,warshipFlags} from './warshipModels.js'
 
 // One ship as a model on a wooden stand, for the ships register. Ships of the battles come from the yards of the 3D
 // battles, the vessels of the expeditions from src/voyageModels.js, the famous liners from src/linerModels.js. All of them lie in the same light.
@@ -159,8 +160,9 @@ const isWarship=spec=>spec.model==='battle'&&!isSteel(spec.kind)
 const cellOf=name=>name in flagOf?streaming(flagOf[name],...AFT):undefined
 function modelOfSpec(spec,{scene,light,title,year}){
   const q=new T.Quaternion(),flat={x:0,y:0,z:0,q}
-  if(spec.model!=='battle'||isWarship(spec)){
-    const v=isWarship(spec)?isOaredModel(spec.kind)?oaredModel(spec.kind,spec):warshipModel(spec.own?ownKind(formOf(spec),spec.own):formOf(spec),{look:spec.look,hull:spec.hull,title,year}):spec.model==='liner'?linerModel(spec.size,spec.form):voyageModel(spec.name||spec.kind),recoil=v.mesh.hasAttribute('aHome'),shot={value:new T.Vector4(-1,0,0,0)},side=new T.CanvasTexture(v.side),cloth=new T.CanvasTexture(v.cloth)
+  const steam=spec.model==='battle'&&warships[spec.kind]
+  if(spec.model!=='battle'||steam||isWarship(spec)){
+    const v=steam?linerModel(steam.size,{...steam.form,flag:warshipFlags[spec.flag]||'none'}):isWarship(spec)?isOaredModel(spec.kind)?oaredModel(spec.kind,spec):warshipModel(spec.own?ownKind(formOf(spec),spec.own):formOf(spec),{look:spec.look,hull:spec.hull,title,year}):spec.model==='liner'?linerModel(spec.size,spec.form):voyageModel(spec.name||spec.kind),recoil=v.mesh.hasAttribute('aHome'),shot={value:new T.Vector4(-1,0,0,0)},side=new T.CanvasTexture(v.side),cloth=new T.CanvasTexture(v.cloth)
     for(const t of [side,cloth]){t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter}
     const uniforms={...light.uniforms,uSide:{value:side},uCloth:{value:cloth},uScale:{value:clamp(v.length/34,.16,2.4)},uSpan:{value:v.length},uShot:shot}
     const mesh=new T.Mesh(v.mesh,new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,defines:recoil?{GUNS:1}:{},side:T.DoubleSide})),lines=v.lines&&new T.LineSegments(v.lines,new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,defines:{LINES:1}}))
@@ -225,7 +227,7 @@ export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1
     Object.assign(camera,{left:-r,right:r,top:r,bottom:-r,near:1,far:r*4});camera.position.copy(centre).addScaledVector(u.uSun.value,r*2);camera.lookAt(centre);camera.updateProjectionMatrix();camera.updateMatrixWorld()
     both.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);ship.shadow?.(both)
     u.uShadowFrom.value.multiplyMatrices(new T.Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1),both)
-    for(const m of ship.casters()){const c=spec.model!=='battle'||isWarship(spec)?new T.Mesh(m.geometry,new T.MeshBasicMaterial({side:T.DoubleSide})):m;shades.add(c)}
+    for(const m of ship.casters()){const c=spec.model!=='battle'||warships[spec.kind]||isWarship(spec)?new T.Mesh(m.geometry,new T.MeshBasicMaterial({side:T.DoubleSide})):m;shades.add(c)}
     castShadows=()=>{renderer.setRenderTarget(shadow);renderer.clear();renderer.render(shades,camera);renderer.setRenderTarget(null)}
     castShadows();u.uShadow.value=shadow.depthTexture;u.uShadowOn.value=1
   }

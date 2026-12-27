@@ -7,6 +7,13 @@ export const rembrandt=story('rembrandt',{
   artist:['Rembrandt van Rijn','Rembrandt van Rijn'],title:['The Night Watch','Die Nachtwache'],
   parts:['ground','wall','floor','guards','flag','red','girl','drum','captain','lieutenant'],primed:['#7b6147','#634c36'],under:[[28,21,15],[76,57,39],[138,112,80],[212,190,150]],
   towns:[[4.3571,52.0116,'Delft'],[4.3124,52.08,'The Hague','Den Haag'],[4.64,52.38,'Haarlem'],[5.12,52.09,'Utrecht']],
+  details:{
+    0:['Oil on canvas, 3.79 by 4.54 metres today. It hangs in the Rijksmuseum in Amsterdam at the end of the Gallery of Honour, in a room built for it.','Öl auf Leinwand, heute 3,79 mal 4,54 Meter. Das Bild hängt im Rijksmuseum in Amsterdam am Ende der Ehrengalerie, in einem eigens gebauten Saal.'],
+    3:['The dog looks pale because its paint has worn off. What we see is partly the first sketch in chalky colour.','Der Hund wirkt blass, weil seine Farbe abgerieben ist. Was wir sehen, ist zum Teil die erste Skizze in kreidiger Farbe.'],
+    4:['The men show how a musket is used: one loads, one fires, one blows out the pan. Behind the captain once hung a cloud of powder smoke, which has nearly vanished.','Die Männer zeigen, wie man eine Muskete bedient: Einer lädt, einer schießt, einer bläst die Pfanne aus. Hinter dem Hauptmann hing einst eine Rauchwolke, die fast verschwunden ist.'],
+    6:['Between two men in the background an eye and a painter’s cap can be made out. Many think that Rembrandt looks at us there.','Zwischen zwei Männern im Hintergrund erkennt man ein Auge und eine Malermütze. Viele glauben, dass uns dort Rembrandt ansieht.'],
+    7:['We know the lost strips from a small copy by Gerrit Lundens. In 2021 a computer learned Rembrandt’s style from it, and for a time the missing parts hung beside the canvas as prints.','Die verlorenen Streifen kennen wir aus einer kleinen Kopie von Gerrit Lundens. 2021 malte ein Computer sie in Rembrandts Art nach, und eine Zeit lang hingen sie als Drucke neben dem Bild.']
+  },
   chapters:[
     ['1606','room','ground',[leiden,amsterdam],
       ['A miller’s son from Leiden','Ein Müllerssohn aus Leiden'],

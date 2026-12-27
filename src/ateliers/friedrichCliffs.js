@@ -6,6 +6,13 @@ export const friedrichCliffs=story('friedrichCliffs',{
   work:'friedrich-chalk-cliffs-on-rugen',outline,line:'#4a3a2c',
   artist:['Caspar David Friedrich','Caspar David Friedrich'],title:['Chalk Cliffs on Rügen','Kreidefelsen auf Rügen'],
   parts:['ground','sea','chalk','trees','grass','woman','kneeling','man'],primed:['#d3c7ab','#c2b393'],under:[[60,50,38],[112,98,74],[172,156,124],[224,212,184]],
+  details:{
+    0:['Oil on canvas, 90.5 by 71 centimetres. It hangs in the Kunst Museum Winterthur, in the Reinhart am Stadtgarten house.','Öl auf Leinwand, 90,5 mal 71 Zentimeter. Das Bild hängt im Kunst Museum Winterthur, im Haus Reinhart am Stadtgarten.'],
+    1:['The coast loses about 30 centimetres a year to the sea. The Wissower Klinken, long wrongly taken for this view, broke off in February 2005.','Die Küste verliert im Jahr etwa 30 Zentimeter an das Meer. Die Wissower Klinken, die man lange für diese Aussicht hielt, brachen im Februar 2005 ab.'],
+    2:['Three people stand in front, and three boats sail behind them. The museum therefore sees in the boats the same three once more, on the journey of life.','Vorn sind drei Menschen, hinten segeln drei Boote. Das Museum sieht in den Booten deshalb dieselben drei noch einmal, auf der Reise des Lebens.'],
+    5:['Some read the clothes as virtues: red for love, blue for faith, and green for hope in the leaves. Friedrich himself wrote nothing about it.','Manche lesen die Kleider als Tugenden: Rot für die Liebe, Blau für den Glauben und im Laub Grün für die Hoffnung. Friedrich selbst schrieb dazu nichts.'],
+    7:['For a long time the picture passed for a work of Carl Blechen. Only around 1920 was it given back to Friedrich.','Lange galt das Bild als Werk von Carl Blechen. Erst um 1920 schrieb man es wieder Friedrich zu.']
+  },
   chapters:[
     ['1818','room','ground',[dresden,greifswald,stralsund,cliffs],
       ['A journey for two, or three','Eine Reise zu zweit, oder zu dritt'],
