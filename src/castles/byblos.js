@@ -129,7 +129,7 @@ export function build(k,ground){
 }
 
 export const castle={
-  id:'byblos',name:['Byblos Castle','Burg Byblos'],place:['Byblos (Jbeil), Lebanon','Byblos (Dschubail), Libanon'],spot:[35.646455,34.119847],zero:0,dem:'byblos',usual:2026,seed:73,reach:420,
+  id:'byblos',name:['Byblos Castle','Burg Byblos'],place:['Byblos (Jbeil), Lebanon','Byblos (Dschubail), Libanon'],spot:[35.646455,34.119847],zero:0,dem:'byblos',usual:2018,seed:73,reach:420,
   soil:{uGrass:'#9c9a5e',uDry:'#c2a972',uSoil:'#b89f74',uRock:'#b3a68c',uTree:'#66784a'},sun:[232,42],air:['#4f90d8','#dfe8ee'],haze:.0001,sea:{y:0,ink:'#1f6285'},
   stages:[[2018,['About 2018','Um 2018'],['The castle as photographs from about 2005 to 2018 show it.','Die Burg, wie Fotografien von etwa 2005 bis 2018 sie zeigen.']]],
   home:[[0,33,4],236,11,128],cover:[[-2,33,4],238,9,112],mini:{view:[[0,30,4],236,30,190],foot:8},table:[-6,4,72,236],
