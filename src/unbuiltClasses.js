@@ -17,7 +17,7 @@ function basket(L,f,foot,top,low,high){
   drums.push([f,0,top,top+.35,high+.9,high+.9],[f,0,top+.35,top+1.5,high+.8,high+.8,'open'],[f,0,top+.35,top+3,high-.2,high-.2],[f,0,top+3,top+3.3,high+.2,high+.2])
   return {struts,drums}
 }
-const baskets=(c,...list)=>list.reduce((c,[f,foot,top,low=4.4,high=2.2])=>{const b=basket(c.L,f,foot,top,low,high);return {...c,struts:[...c.struts||[],...b.struts,[[f,0,top],[f,0,top+13],.16,.08]],drums:[...c.drums||[],...b.drums],masts:[...c.masts,[f,top+13,'n',top]],finders:[...c.finders||[],[f,top+3.3,1.6,2.6,0,.9]]}},{...c,masts:[]})
+export const baskets=(c,...list)=>list.reduce((c,[f,foot,top,low=4.4,high=2.2,pole=13])=>{const b=basket(c.L,f,foot,top,low,high);return {...c,struts:[...c.struts||[],...b.struts,[[f,0,top],[f,0,top+pole],.16,.08]],drums:[...c.drums||[],...b.drums],masts:[...c.masts,[f,top+pole,'n',top]],finders:[...c.finders||[],[f,top+3.3,1.6,2.6,0,.9]]}},{...c,masts:[]})
 
 // Germany
 const fleet={grey:[.2,.213,.218],hull:[.125,.137,.143],deck:[.27,.2,.125]}
