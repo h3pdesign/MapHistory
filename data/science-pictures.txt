@@ -128,6 +128,7 @@
 1054|A guest star shines by day|Crab Nebula.jpg
 1077|Constantine the African translates Arab medicine|Konstantinderafrikaner.jpg
 1079|Omar Khayyam's calendar|Omar Khayyam2.JPG
+1080|Al-Zarqali and the tables of Toledo|Azarquiel (MUNCYT, Eulogia Merle).jpg
 1088|Shen Kuo reads the past of the Earth|Beijing Ancient Observatory 20090715-19 (cropped).jpg
 1090|Trota and the medicine of Salerno|Trotula of Salerno Miscellanea medica XVIII Early 14th Century.jpg
 1154|Al-Idrisi's world map|TabulaRogeriana upside-down.jpg
@@ -140,6 +141,7 @@
 1259|Observatory of Maragha|Maragheh observatory1.jpg
 1260|Albertus Magnus looks for himself|Tommaso da modena, ritratti di domenicani (vescovo) 1352 150cm, treviso, ex convento di san niccolò, sala del capitolo.jpg
 1269|A letter on the magnet from an army camp|Epistola-de-magnete.jpg
+1279|Guo Shoujing builds an observatory for Kublai Khan|Dengfeng Observatory.jpg
 1300|The Dresden Codex calculates Venus|Dresden codex, page 2.jpg
 1303|Zhu Shijie solves equations with four unknowns|SIYUAN YUJIAN PDF-036-036.jpg
 1307|Al-Farisi explains the rainbow|Kamal-1.jpg
@@ -167,6 +169,7 @@
 1571|Francisco Hernández collects the plants of Mexico|Rerum medicarum Novae Hispaniae thesaurus Wellcome L0051556.jpg
 1572|Tycho Brahe observes a new star|Tycho-supernova-xray.jpg
 1576|Tycho Brahe builds Uraniborg|Uraniborgskiss 45.jpg
+1577|Taqi al-Din’s observatory in Istanbul|Taqi al din.jpg
 1583|Cesalpino sorts plants by their fruits|Andrea Cesalpino.jpg
 1583|Galileo and the swinging pendulum|Galileo Pendulum Clock.jpg
 1585|Stevin brings in the decimals|De Thiende.jpg
@@ -184,6 +187,7 @@
 1628|Harvey describes blood circulation|William Harvey ( 1578-1657) Venenbild.jpg
 1637|Descartes' Discourse on the Method|Frans Hals - Portret van René Descartes.jpg
 1638|Galileo's Two New Sciences|Galileo Galilei, Discorsi e Dimostrazioni Matematiche Intorno a Due Nuove Scienze, 1638 (1400x1400).png
+1639|Horrocks sees Venus cross the Sun|JeremiahHorrocks.jpg
 1643|Torricelli's mercury barometer|Evangelista Torricelli by Lorenzo Lippi (circa 1647, Galleria Silvano Lodi & Due).jpg
 1648|Air grows thinner on the mountain|Aerial image of Puy de Dôme (view from the west).jpg
 1654|A game of dice gives birth to probability|Pierre de Fermat3.jpg
@@ -209,12 +213,14 @@
 1694|Camerarius proves that plants have sexes|Rudolf Jakob Camerarius.jpg
 1704|Newton’s Opticks|Opticks.jpg
 1705|Maria Sibylla Merian prints the insects of Suriname|Merian Metamorphosis LX.jpg
+1706|Rømer’s three nights with the meridian circle|Ole Rømer at work.jpg
 1712|Kaempfer describes the ginkgo|Ginkgo biloba. filare.jpg
 1717|Lady Montagu sees smallpox beaten|Mary Wortley Montagu by Charles Jervas, after 1716.jpg
 1718|The fixed stars move|Arcturus (optical).png
 1727|Hales measures the sap of plants|Stephen Hales.jpg
 1728|Bradley proves that the Earth moves|James Bradley by Thomas Hudson.jpg
 1732|Linnaeus sets out for Lapland|Carolus Linnaeus by Hendrik Hollander 1853.jpg
+1734|Jai Singh’s observatory in Jaipur|Jantar Mantar at Jaipur.jpg
 1735|Linnaeus' Systema Naturae|Systema naturae.jpg
 1736|Euler's Königsberg bridges|The Seven Bridges of Königsberg, Fig. 3.png
 1736|Maupertuis measures the Earth in Lapland|Pierre-Louis Moreau de Maupertuis (Levrac-Tournières).jpg
@@ -250,6 +256,7 @@
 1787|Chladni makes sound visible|Chladni plate 16.jpg
 1787|Saussure climbs Mont Blanc|H-B de Saussure.gif
 1789|Lavoisier’s new chemistry|David - Portrait of Monsieur Lavoisier and His Wife.jpg
+1789|Herschel’s telescope of forty feet|Herschel 40 foot.jpg
 1793|Sprengel learns why flowers are bright|Geranium sylvaticum (1).JPG
 1793|Bats find their way with their ears|Portret van bioloog Lazzaro Spallanzani, RP-P-1909-5206 (cropped) (cropped).jpg
 1796|Cuvier proves that animals die out|Columbian mammoth.JPG
@@ -295,6 +302,7 @@
 1843|Anna Atkins prints algae with sunlight|Anna Atkins algae cyanotype.jpg
 1843|Lovelace's notes on the Analytical Engine|Ada Byron daguerreotype by Antoine Claudet 1843 or 1850 - cropped.png
 1844|The last great auks|Alca impennisAMF064LB.png
+1845|Lord Rosse sees a spiral of stars|Lossy-page1-6940px-Lord Rosse's Great Reflecting Telescope, at Parsonstown, Ireland RMG F8661 (cropped).jpg
 1846|Neptune observed in Berlin|Neptune Voyager2 color calibrated.png
 1846|Ether anaesthesia|Southworth & Hawes - First etherized operation (re-enactment).jpg
 1847|The gorilla enters science|Gorilla gorilla at the Bronx Zoo 007.jpg
@@ -499,6 +507,7 @@
 2022|The Webb telescope looks back 13 billion years|NASA’s Webb Reveals Cosmic Cliffs, Glittering Landscape of Star Birth.jpg
 1859|Maxwell finds a law in the crowd of molecules|YoungJamesClerkMaxwell.jpg
 1910|Millikan weighs the charge of the electron|Millikan's setup for the oil drop experiment.jpg
+1917|The Hooker Telescope sees its first star|100 inch Hooker Telescope 900 px.jpg
 1927|Electrons behave like waves|Davisson and Germer.jpg
 1942|Nuclear reactor|Stagg Field reactor.jpg
 1981|Scanning tunnelling microscope|Atomic resolution Au100.JPG

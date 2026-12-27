@@ -1,6 +1,7 @@
 import {begin,read,shape,strength,tappable} from './vectorMap.js'
 import {trail,writeAlong} from './routeLabels.js'
 import {language} from './i18n.js'
+import {aroundFrame} from './softEdge.js'
 
 // The railways of the world as they were built, one network for all historical maps, only shown while view.rails is set.
 // A map shows the tracks in use in its last visible year. The colour tells when each was opened, and those of the last
@@ -78,12 +79,16 @@ export function railways(draw){
     }
     return {year,size,fine:!!use}
   }
-  function base(ctx,view){
+  function base(screen,view){
     if(panel)refresh(view)
     const scene=gather(view)
     if(!scene)return
+    // A city plan with tracks of its own takes over from these at its edge.
+    const tracks=view.plan?.detail>.5&&view.plan.ways?.tracks,soft=tracks&&aroundFrame(screen,view,...tracks)
+    if(tracks&&!soft)return
+    const ctx=soft?soft.ctx:screen
     const {year,size,fine}=scene,{seen,line}=begin(ctx,view),near=Math.max(0,Math.log2(size/6))
-    const solid=strength(view.alpha)*(view.city?.45:1),width=Math.min(3,.65+near*.3),groups=ages.map(()=>[]),latest=[],all=[]
+    const solid=strength(view.alpha)*(soft?.8:view.city?.45:1),width=Math.min(3,.65+near*.3),groups=ages.map(()=>[]),latest=[],all=[]
     for(const item of chosen)if(seen(item)){
       groups[item.age].push(item);all.push(item)
       if(item.opened>year-NEW)latest.push(item)
@@ -106,6 +111,7 @@ export function railways(draw){
     // Close up the line looks like the sign of a railway on printed maps.
     if(size>500&&!view.moving)stroke(all,halo,Math.max(1,width-1.6),.9,[6,6])
     ctx.restore()
+    if(soft)soft.finish()
     // From afar the lines are too general to tell one from another.
     if(fine&&all.length)view.marks?.push({lines:all,quiet:true,pick:card})
     for(const road of world.named){
@@ -121,7 +127,7 @@ export function railways(draw){
     ctx.globalAlpha=strength(view.alpha)
     for(const road of world.named){
       const parts=road.parts.filter(p=>p.first<=year&&seen(p))
-      if(parts.length)writeAlong(ctx,{marks:view.marks,theme:road.about.theme,w:view.w,h:view.h},boxes,trail(parts,place,view.globe,size),road.about,{text:`${pick(road.about.names)} · ${road.to}`,type:10.5,halo})
+      if(parts.length)writeAlong(ctx,{marks:view.marks,moving:view.moving,theme:road.about.theme,w:view.w,h:view.h},boxes,trail(parts,place,view.globe,size),road.about,{text:`${pick(road.about.names)} · ${road.to}`,type:10.5,halo})
     }
     ctx.restore()
   }

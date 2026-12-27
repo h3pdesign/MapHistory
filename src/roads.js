@@ -1,6 +1,7 @@
 import {begin,course,free,read,shape,strength,tappable,vectors,write} from './vectorMap.js'
 import {trail,writeAlong} from './routeLabels.js'
 import {language} from './i18n.js'
+import {joined} from './joinRoads.js'
 
 // The roads of Europe and the Roman world, and those of East Asia in a file of their own, one network for all historical maps. Each map shows the roads of its
 // last 200 visible years, those of map.json only with view.europeRoads, those of east.json unless view.noRoads is set. The colour tells the period, the style of the line how well the course is known.
@@ -92,7 +93,7 @@ export function remain({kinds},[kind,state,first,last,words,id]){
 }
 
 export function roads(draw){
-  let map,key='',chosen=[],note=null
+  let map,key='',town,chosen=[],named=[],note=null
   const maps={}
   const remains=[],asked=new Set(),cells=new Map(),at=[0,0,0]
   function fetch(file,use){
@@ -150,19 +151,25 @@ export function roads(draw){
     if(!map)return null
     const {seen}=begin(null,view),near=size>=close?map.cells.filter(c=>seen(c.box)):[]
     for(const cell of near)fetch(cell.file,data=>cells.set(cell.file,unpack(data,10000)))
-    const fine=near.length>0&&near.every(c=>cells.has(c.file)),next=file+years+'|'+(fine?near.map(c=>c.file):'')
-    if(next!==key){
-      key=next
+    const fine=near.length>0&&near.every(c=>cells.has(c.file)),next=file+years+'|'+(fine?near.map(c=>c.file):''),ways=fine&&view.plan?.ways
+    if(next!==key||ways!==town){
+      key=next;town=ways
       chosen=(fine?near.flatMap(c=>cells.get(c.file)):map.lines).filter(r=>overlap(r.first,lasting(r),years))
+      named=map.named.filter(r=>overlap(r.first,r.last,years))
+      // Roads lead to the streets of the city whose plan is open.
+      if(ways){
+        const lead=roads=>roads.flatMap(r=>joined(r,ways.grounds,ways.ends,ways.box))
+        chosen=lead(chosen);named=named.map(r=>({...r,lines:lead(r.lines)}))
+      }
     }
-    return {years,size,named:map.named.filter(r=>overlap(r.first,r.last,years))}
+    return {years,size,named}
   }
   function base(ctx,view,armies=!view.theme?.id){
     const scene=gather(view)
     if(!scene)return tell(view)
     const {years,size,named}=scene,{seen,line,place}=begin(ctx,view),near=Math.max(0,Math.log2(size/8)),mark=(about,where)=>tappable({marks:view.marks,theme:about.theme},about,where)
     // Behind armies and over the plans of cities the roads step back.
-    const calm=view.city?1-.65*(view.plan?.detail??1):armies?Math.min(1,.65+Math.max(0,size-20)/110):1
+    const calm=view.city?1-.35*(view.plan?.detail??1):armies?Math.min(1,.65+Math.max(0,size-20)/110):1
     const solid=strength(view.alpha)*calm,width=Math.min(3.2,.9+near*.4)*Math.sqrt(calm),late=years[0]>500,faint=Math.max(.6,Math.min(1,(size-10)/90))
     ctx.save()
     ctx.lineJoin=ctx.lineCap=view.moving?'butt':'round'
@@ -277,7 +284,7 @@ export function roads(draw){
       if(count>=16)break
       const text=plain(road.about.names[german]),parts=(road.lines||road.own).filter(seen)
       if(!parts.length||used.has(text))continue
-      const own={marks:view.marks,theme:road.about.theme,w:view.w,h:view.h}
+      const own={marks:view.marks,moving:view.moving,theme:road.about.theme,w:view.w,h:view.h}
       if(writeAlong(ctx,own,boxes,trail(parts,place,view.globe,size),road.about,{text,type:10.5,halo:ink.halo})){count++;used.add(text)}
     }
     ctx.font=`italic 600 11px ${serif}`;ctx.textBaseline='middle';ctx.textAlign='left';ctx.lineJoin='round'
