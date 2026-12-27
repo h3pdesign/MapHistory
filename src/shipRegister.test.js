@@ -151,9 +151,10 @@ test('every steel ship has a place and a height for her flag',async()=>{
 
 test('ships that were never finished or only planned are marked',()=>{
   const marked=index.filter(s=>s.b!==undefined)
-  for(const s of marked)assert.ok(s.b===1||s.b===2,s.id)
+  for(const s of marked)assert.ok([1,2,3,4].includes(s.b),s.id)
   for(const id of ['graf-zeppelin','seydlitz-1939','lutzow-1939'])assert.equal(index.find(s=>s.id===id).b,1,id)
-  for(const id of ['bismarck','titanic','iowa'])assert.equal(index.find(s=>s.id===id).b,undefined,id)
+  for(const [id,b] of [['john-f-kennedy-cvn-79',3],['george-w-bush',4]])assert.equal(index.find(s=>s.id===id).b,b,id)
+  for(const id of ['bismarck','titanic','iowa','gerald-r-ford'])assert.equal(index.find(s=>s.id===id).b,undefined,id)
 })
 
 test('the Wunderwaffen stand in the group that their mark names',()=>{

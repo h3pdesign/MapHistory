@@ -59,7 +59,8 @@ export function sureMark(subject,level,why,parts){
 const carried=new Set(['eugen41','scheer34','seydlitz39','uviia','uviib','uviic41','uviid','uviif','uix','uixb','uixc','uixd','uxiv'])
 // Ships built after a wreck, after drawings of the ship, after a replica or the plan of a sister. All others without plans of their own are estimated.
 const after=new Set(['khufu','uluburun','kyrenia','marsala','nydam','oseberg','gokstad','ladby','hedeby1','hedeby3','skuldelev1','skuldelev2','skuldelev3','skuldelev5','skuldelev6','roskilde6','bremencog','gribshunden',
-  'salaminia','paralos','samaina','mora','matthew','goldenhind','halvemaen','duyfken','mayflower','batavia','endeavour','bounty','ward','campbeltown'])
+  'salaminia','paralos','samaina','mora','matthew','goldenhind','halvemaen','duyfken','mayflower','batavia','endeavour','bounty','ward','campbeltown',
+  'enterprise-cvn-65','nimitz','dwight-d-eisenhower','carl-vinson','theodore-roosevelt','abraham-lincoln','george-washington-cvn-73','john-c-stennis','harry-s-truman','ronald-reagan','george-h-w-bush','gerald-r-ford','john-f-kennedy-cvn-79','enterprise-cvn-80','doris-miller','william-j-clinton','george-w-bush'])
 /** How sure the model of a ship is. d is its row in public/ships/details.json, plans whether the register names what it was measured on,
  * unbuilt is set for a ship that was never finished, of which nothing can be measured. */
 export const shipLevel=(id,d,plans,unbuilt)=>plans?unbuilt||carried.has(d.model.kind)?'reconstructed':'measured':after.has(id)?'reconstructed':'estimated'
