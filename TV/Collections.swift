@@ -46,7 +46,7 @@ enum CollectionFiles {
 
 /// A place in the app that the start page or another view can open directly.
 enum Destination: Hashable {
-    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),models(ModelsStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),aviation(AviationStart),wars(WarsStart),navies(NaviesStart),armies(ArmiesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String,phase:Double?=nil),city(String),castle(String),maps(String?),research(String?),questions,search(String),laboratory(String?),table(TableStart),museum(String,view:String?=nil)
+    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),bench(String,preset:String?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),models(ModelsStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),aviation(AviationStart),wars(WarsStart),navies(NaviesStart),armies(ArmiesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String,phase:Double?=nil),city(String),castle(String),maps(String?),research(String?),questions,search(String),laboratory(String?),table(TableStart),museum(String,view:String?=nil)
 
     /// A page that a link of the website names, such as #moon?mission=apollo11 or #worldwars?war=2.
     init?(link:String) {
@@ -111,6 +111,7 @@ enum Destination: Hashable {
         case .civilisations(let start): CivilisationsTV(start:start)
         case .science(let start): ScienceTV(start:start)
         case .laboratory(let hall): LaboratoryTV(hall:hall)
+        case .bench(let id,let preset): WorkbenchTV(id:id,preset:preset)
         case .table(let start): TableTV(start:start)
         case .museum(let id,let view): MuseumTV(id:id,view:view)
         case .expeditions(let type): AtlasTV(journeys:type)
@@ -214,7 +215,7 @@ struct Section: Identifiable {
                     Entry(title:["Monks and nuns","Mönche und Nonnen"],route:.museum("orders")),Entry(title:["Daily life in a monastery","Alltag im Kloster"],route:.museum("orders",view:"day")),
                     Entry(title:["Famous animals","Berühmte Tiere"],route:.museum("biology")),Entry(title:["The human body","Der menschliche Körper"],route:.museum("biology",view:"body")),Entry(title:["Beginning of life","Beginn des Lebens"],route:.museum("biology",view:"life")),
                     Entry(title:["Old maps","Alte Karten"],route:.museum("maps")),Entry(title:["Art","Kunst"],route:.art(.init())),
-                    Entry(title:["Science: please touch","Wissenschaft zum Anfassen"],route:.laboratory(nil)),Entry(title:["Inventions to use","Erfindungen zum Benutzen"],route:.laboratory("inventions")),
+                    Entry(title:["Open laboratory","Offenes Labor"],route:.laboratory("open")),Entry(title:["Science: please touch","Wissenschaft zum Anfassen"],route:.laboratory(nil)),Entry(title:["Inventions to use","Erfindungen zum Benutzen"],route:.laboratory("inventions")),
                     Entry(title:["Ships and vehicles","Schiffe und Fahrzeuge"],route:.ships(.init()))])
     }
     @MainActor private static var expeditions:Section {
@@ -489,6 +490,7 @@ struct CollectionHome: View {
         }
         if ["lab","exhibit","invention","animal","body","life","touch"].contains(parts.first),parts.count>1 {return [.table(.init(kind:String(parts[0]),id:String(parts[1])))]}
         if parts.first=="museum",parts.count>1 {return [.museum(String(parts[1]),view:parts.count>2 ? String(parts[2]):nil)]}
+        if parts.first=="bench",parts.count>1 {return [.bench(String(parts[1]),preset:parts.count>2 ? String(parts[2]):nil)]}
         if parts.first=="laboratory" {return [.laboratory(parts.count>1 ? String(parts[1]):nil)]}
         if parts.first=="science" {return [.science(.init(field:parts.count>1 && parts[1] != "all" ? String(parts[1]):"",culture:parts.count>2 ? String(parts[2]):"",entry:UserDefaults.standard.string(forKey:"entry")))]}
         if parts.first=="civilisations" {return [.civilisations(.init(view:parts.count>1 ? String(parts[1]):"table",tech:parts.count>2 ? String(parts[2]):nil))]}

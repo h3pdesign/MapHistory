@@ -5,6 +5,7 @@ import {cultures,fields,halls,ofAtoms,periods,placeOf} from '../src/scienceData.
 import {labs} from '../src/scienceLabs.js'
 import {exhibits} from '../src/exhibits/list.js'
 import {parsed} from '../src/formula.js'
+import {benches} from '../src/workshop/list.js'
 import {startScience} from '../src/startScience.js'
 
 // A formula as nested lists, which TV/TableTV.swift lays out as MathML does on the page.
@@ -43,6 +44,11 @@ export async function packScience({out,save,copy,known}){
       return {kind:'exhibit',id,halls:[hall],name:title,ask:hint,entries:[index.get(entry)],sound:own.includes('.tone(')||undefined}
     }))]
   for(const {id,entries} of tables)if(entries.some(e=>e===undefined))throw Error('No entry for the experiment '+id)
+  // The open laboratory: each bench with its known experiments.
+  const open=await Promise.all(benches.map(async({id,field,name,text,load})=>{
+    await copy('science/labs/bench-'+id+'.webp')
+    return {id,field,name,text,picture:'science/labs/bench-'+id+'.webp',presets:(await load()).default.presets.map(own=>({id:own.id,name:own.name,entry:own.entry&&index.get(own.entry)}))}
+  }))
   const links=list=>(list||[]).map(([to,...name])=>({to,name}))
   await save('science/index',{
     fields:fields.map(({id,name,colour,text,links:more})=>({id,name,tone:colour.match(/#\w+/)[0],text,links:links(more)})),
@@ -50,6 +56,6 @@ export async function packScience({out,save,copy,known}){
     periods:periods.map(([from,to,name,text],i)=>({from,to,at:+placeOf(from).toFixed(5),name,text,start:both(de=>String(yearName(from,true,de))),dates:both(de=>yearName(from,true,de)+' – '+(i<periods.length-1?yearName(to,true,de):de?'heute':'today'))})),
     start:startScience.map(([key])=>index.get(key)),
     halls:halls.map(({id,name,colour,text})=>({id,name,tone:colour.match(/#\w+/)[0],text})),
-    tables,entries
+    tables,entries,benches:open
   })
 }
