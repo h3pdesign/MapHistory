@@ -35,6 +35,8 @@ struct ZeppelinData: Decodable, Sendable {
         let held:[Mooring]?
         let life:[Moment]?
         let facts:[Fact]
+        /// The engines of an airship.
+        let drive:ShipData.Drive?
         var small:[String] {years ?? year.map { [$0,$0] } ?? ["",""]}
         /// A photograph, or the model of the ship.
         var cover:String? {picture ?? ship.map { "zeppelins/ships/"+$0+".webp" }}
@@ -133,7 +135,11 @@ struct ZeppelinData: Decodable, Sendable {
     func turn(_ x:Double,_ y:Double) {want.x+=x;want.y+=y}
     func zoom(_ by:Double) {want.zoom+=by}
     func tick(_ dt:Double,_ input:PadInput) {
-        guard globe else {stand?.tick(dt,input);return}
+        guard globe else {
+            stand?.driven=MotorSound.shared.running != nil && MotorSound.shared.running==current?.id
+            stand?.tick(dt,input)
+            return
+        }
         want.x-=(input.move.dx+input.turn.dx)*dt*420;want.y-=(input.move.dy+input.turn.dy)*dt*420
         want.zoom+=input.zoom*dt*1.5
         guard !busy,!said.isEmpty else {return}
@@ -164,6 +170,9 @@ struct ZeppelinData: Decodable, Sendable {
         let next=ShipStand(airship:ship.id)
         await next?.build(title:tr(ship.name),sub:tr(ship.small)+" · "+tr(ship.length ?? ["",""]))
         guard !Task.isCancelled else {return}
+        #if DEBUG
+        if UserDefaults.standard.bool(forKey:"inside") {await next?.look()}
+        #endif
         stand=next?.parts==nil ? nil:next
     }
 }
@@ -178,6 +187,7 @@ struct ZeppelinsTV: View {
     @Environment(\.displayScale) private var density
     @AppStorage("languageDE") private var de=Lang.preferred
     @FocusState private var focused:String?
+    @Environment(\.scenePhase) private var phase
     private let relief=GlobeRelief.shared
     private var tr:Lang {Lang(de:de)}
     init(start:ZeppelinStart) {
@@ -211,7 +221,11 @@ struct ZeppelinsTV: View {
             .task {await relief.load()}
             .task(id:(model.globe ? "":model.current?.id ?? "")+(de ? " de":"")) {await model.build(tr)}
             .onChange(of:model.state.going) {UIApplication.shared.isIdleTimerDisabled=model.state.going}
+            .onChange(of:model.current?.id) {MotorSound.shared.silence()}
+            .onChange(of:GunSound.shared.on) {if !$1 {MotorSound.shared.silence()}}
+            .onChange(of:phase) {if $1 != .active {MotorSound.shared.silence()}}
             .onDisappear {
+                MotorSound.shared.silence()
                 UIApplication.shared.isIdleTimerDisabled=false
                 DrawnMap.shared.sceneRest(.zeppelins)
             }
@@ -382,12 +396,20 @@ struct ZeppelinsTV: View {
         } hold: {model.stand?.zoom(by:1/1.5)} exit: {close()}
         .accessibilityElement(children:.contain).accessibilityLabel(tr("Model of ","Modell von ")+tr(ship.name)).accessibilityValue(model.stand==nil ? "0":"1").accessibilityIdentifier("airshipModel")
     }
+    private static let note=["The models follow published measures and photographs. The ships of 1936 to 1940 carried swastikas on their tail fins. The models leave them out.","Die Modelle folgen veröffentlichten Maßen und Fotografien. Die Schiffe von 1936 bis 1940 trugen Hakenkreuze auf den Leitwerken. Die Modelle zeigen sie nicht."]
     private func hallDock(_ model:ZeppelinModel)->some View {
         HStack(spacing:14) {
-            Text(tr("The models follow published measures and photographs. The ships of 1936 to 1940 carried swastikas on their tail fins. The models leave them out.","Die Modelle folgen veröffentlichten Maßen und Fotografien. Die Schiffe von 1936 bis 1940 trugen Hakenkreuze auf den Leitwerken. Die Modelle zeigen sie nicht."))
-                .font(.system(size:20)).foregroundStyle(Color.quiet).lineLimit(2)
+            Text(tr(model.current == nil ? Self.note:MotorSound.shared.running != nil ? model.current?.drive?.words ?? ["",""]:model.stand?.inside==true ? ["The covering is clear. The rings, gas cells, tanks and rooms below it are simplified.","Die Hülle ist durchsichtig. Ringe, Gaszellen, Tanks und Räume darunter sind vereinfacht."]:["",""]))
+                .font(.system(size:20)).foregroundStyle(Color.quiet).lineLimit(2).accessibilityIdentifier("airshipNote")
             Spacer()
-            if model.current != nil {
+            if let ship=model.current {
+                if let drive=ship.drive,model.stand != nil {
+                    let moving=MotorSound.shared.running==ship.id
+                    Button {if moving {MotorSound.shared.stop()} else {MotorSound.shared.start(ship.id,drive)}} label: {
+                        Label(moving ? tr("Stop","Stopp"):tr("Engine","Motor"),systemImage:moving ? "stop.fill":"gearshape")
+                    }.buttonStyle(.tv).accessibilityValue(moving ? "1":"0").accessibilityIdentifier("runMotor")
+                }
+                LookInside(stand:model.stand,tr:tr)
                 Button {full=true} label: {Label(tr("Turn the model","Modell drehen"),systemImage:"rotate.3d")}.buttonStyle(.tv(.prominent)).focused($focused,equals:"full").accessibilityIdentifier("turnAirship")
             }
         }.frame(minHeight:66)
@@ -496,6 +518,7 @@ struct ZeppelinsTV: View {
                         size(tr(item.name),long,.accent)
                         size("Airbus A380",72.7,.quiet)
                     }
+                    if item.long != nil {Text(tr(Self.note)).font(.system(size:20)).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true).padding(.horizontal,16)}
                     if !item.facts.isEmpty {
                         Reading {
                             ForEach(item.facts.indices,id:\.self) { i in
