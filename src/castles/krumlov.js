@@ -1,7 +1,7 @@
 import {caps} from './caps.js'
 import {face,facesOf,mason} from './facade.js'
 import {fronts} from './fronts.js'
-import {arc,ASHLAR,GLASS,middle,outline,PAVING,PLAIN,PLASTER,RUBBLE,SLATE,TILES,within,WOOD} from './kit.js'
+import {arc,ASHLAR,GLASS,outline,PAVING,PLAIN,PLASTER,RUBBLE,SLATE,TILES,within,WOOD} from './kit.js'
 import {ruins} from './ruin.js'
 import {surveyed} from './survey.js'
 import {gap} from './wards.js'
@@ -19,7 +19,7 @@ function land(x,z,natural){if(within(WEST,x,z)||within(EAST,x,z))return 14;if(wi
 const story=(name,text)=>({item:{name,text}})
 
 function more(k,ground,p,data){
-  const {crag}=ruins(k,ground),m=mason(k,{stone:RAW,trim:WHITE,roof:TILE,metal:IRON}),{block,loose}=m,{cap}=caps(k,m),{P,on,ccw,square,plate,spread,glass,hip,flue,cornice}=fronts(k,m,cap,{rim:'#d9d0bd',flue:'#d8cdb8',roof:TILE})
+  const {crag}=ruins(k,ground),m=mason(k,{stone:RAW,trim:WHITE,roof:TILE,metal:IRON}),{block,loose}=m,{cap}=caps(k,m),{P,on,ccw,square,plate,spread,glass,hip,flue,cornice,town}=fronts(k,m,cap,{rim:'#d9d0bd',flue:'#d8cdb8',roof:TILE})
   built.length=0
   const mark=(ring,d=2.5)=>ring.forEach((q,i)=>built.push([q,ring[(i+1)%ring.length],d])),paint=(ink,kind,draw)=>k.using({ink,kind},draw)
   const wall=(ring,y0,y1,openings=[],{ink=RAW,kind=PLASTER,...o}={})=>{mark(ring);paint(ink,kind,()=>k.solid(ring,y0,y1,{openings,...o}))}
@@ -171,20 +171,10 @@ function more(k,ground,p,data){
   {const [x,z]=[188,94.5],R=square(x,z,6,6,12),f=facesOf(R);built.push([[x,z],[x+1,z],5]);const C=(r0,r1,y0,y1)=>loose(COPPER,PLAIN,()=>k.cone(x,z,r0,r1,y0,y1,8));wall(R,-22,10.4,f.flatMap(g=>[-9,-2,5].map(y=>glass(g,3,y+1.6,1.1,3.2,{kind:'round',rim:WHITE,bars:null}))),{ink:WHITE});loose(GREY,PLASTER,()=>{for(const g of f)for(const y of [-10,-3,4])for(const u of [.95,5.05])plate(g,u-.45,u+.45,y,y+5.4,.03)});cornice(R,10.4,{h:.5});C(4.2,2.3,10.4,13);C(2.3,2.9,13,14);C(2.9,2.6,14,15.6);C(2.6,1,15.6,17);C(1,1,17,18.6);C(1.3,.5,18.6,19.6);C(.3,.04,19.6,24)}
 
   /* ---- The town: houses from the map with roofs by rule ---- */
-  const walls=['#eadfc8','#e6d2a4','#ddc9b4','#efe9dc','#d9b98f','#cfd3c8','#e3c7a8','#d7c6b8','#ecd9b0','#e0b9a0'],roofs=['#a85a3f','#9c5640','#b0634a','#8a4c3b','#6b5a50'],{roll}=k
-  if(data.around){
-    for(const [kind,[r0]] of data.around.areas)if(kind>11){
-      const [cx,cz]=middle(r0);if(clear(cx,cz)||r0.filter(q=>mine.some(r=>within(r,...q))).length>r0.length/2)continue
-      const r=ccw(r0),h=kind-10,y=Math.min(...r.map(q=>ground(...q))),eave=y+h*.8,fs=facesOf(r),l=fs.reduce((a,b)=>b.long>a.long?b:a),d=l.d,n=l.n,us=r.map(q=>q[0]*d[0]+q[1]*d[1]),vs=r.map(q=>q[0]*n[0]+q[1]*n[1]),[u0,u1,v0,v1]=[Math.min(...us),Math.max(...us),Math.min(...vs),Math.max(...vs)],wide=v1-v0,long=u1-u0,cross=wide>long,a=cross?n:d,b=cross?d:n,s0=cross?v0:u0,s1=cross?v1:u1,t=cross?(u0+u1)/2:(v0+v1)/2,w=Math.min(wide,long),i=Math.min((s1-s0)*.42,w*.35),rise=Math.min(w*.42,6.5),at=s=>[a[0]*s+b[0]*t,a[1]*s+b[1]*t,eave+rise]
-      const ink=walls[Math.floor(roll()*walls.length)];k.using({ink,kind:PLASTER,loose:true},()=>k.solid(r,y-2,eave,{under:false}));k.using({loose:true},()=>hip(r,eave,at(s0+i),at(s1-i),{ink:roofs[Math.floor(roll()*roofs.length)],over:.35}))
-      if(Math.hypot(cx-50,cz-40)<210)loose('#3d4248',GLASS,()=>{for(const f of fs)if(f.long>3.4){const step=2.6,m=Math.floor((f.long-1)/step),o=(f.long-(m-1)*step)/2;for(let e=eave-1.7;e>y+1.4;e-=3)for(let j=0;j<m;j++)plate(f,o+j*step-.45,o+j*step+.45,e-.65,e+.65,.04)}})
-      if(long*wide>70){const [x,,z]=[at(s0+(s1-s0)*.4)[0],0,at(s0+(s1-s0)*.4)[1]];k.using({ink:'#e3ddd0',kind:PLASTER,loose:true},()=>k.solid(square(x+b[0]*1,z+b[1]*1,.9,1.3,l.turn),eave+rise*.5,eave+rise+1.3))}
-    }
-    data.around.areas=data.around.areas.filter(([kind])=>kind<10)
-  }
+  town(data,ground,(r,x,z)=>clear(x,z)||r.filter(q=>mine.some(w=>within(w,...q))).length>r.length/2,[50,40,210])
   for(const [x,z,h,kind='round'] of [[-104,38,22,'fir'],[-14,31,9],[4,24,10],[14,16,9],[24,18,8],[34,10,9],[48,10,8],[60,10,7],[96,34,8],[104,40,9],[112,42,8],[128,40,8],[126,52,9],[134,62,8],[102,-16,17],[-36,28,8],[-40,18,7]])p.tree(x,z,{kind,h,ink:['#55713f','#4b6638','#62794a'][Math.abs(Math.round(x+z))%3]})
   // The green slope between the walls and the river.
-  for(let i=0;i<150;i++){const t=roll(),x=-62+t*134,z=(x<-28?22:x<18?26-(x+28)*.42:x<48?6:14)+3+roll()*24,y=ground(x,z);if(y>-20.5&&y<6&&!built.some(([a,b,d])=>gap(x,z,a,b)<d+1.2))p.tree(x,z,{kind:i%3?'bush':'round',h:i%3?2.4+roll()*2.2:4.5+roll()*3,ink:['#4f6b3a','#5c7a43','#456034','#688449'][i%4]})}
+  for(let i=0;i<150;i++){const t=k.roll(),x=-62+t*134,z=(x<-28?22:x<18?26-(x+28)*.42:x<48?6:14)+3+k.roll()*24,y=ground(x,z);if(y>-20.5&&y<6&&!built.some(([a,b,d])=>gap(x,z,a,b)<d+1.2))p.tree(x,z,{kind:i%3?'bush':'round',h:i%3?2.4+k.roll()*2.2:4.5+k.roll()*3,ink:['#4f6b3a','#5c7a43','#456034','#688449'][i%4]})}
   for(const [x,z,y] of [[100,-6,5],[96,-2,5],[112,8,5],[118,4,5],[90,-14,5],[124,6,5],[108,-12,5],[-14,2,14.1],[24,-14,14.1],[-62,9.4,13.8],[-57,10.4,13.8],[-52,8.4,13.8],[-90,28],[-96,33],[162,3.4,1.5],[168,4,1.5]])p.person(x,z,undefined,y?{y}:{})
 }
 const F1=114.4
