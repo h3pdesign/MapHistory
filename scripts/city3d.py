@@ -1,7 +1,7 @@
-"""Build the ground of the 3D views of ancient cities: python3 scripts/city3d.py rome athens paris
+"""Build the ground of the 3D views of ancient cities: python3 scripts/city3d.py rome athens paris dresden
 
 Writes public/plans/<city>.dem: heights in decimetres as little-endian 16-bit numbers, row by row from the north-west,
-on the grid of `ground` in src/rome3d.js, src/athens3d.js and src/paris3d.js. Needs numpy, scipy, rasterio and Shapely.
+on the grid of `ground` in src/rome3d.js, src/athens3d.js, src/paris3d.js and src/dresden3d.js. Needs numpy, scipy, rasterio and Shapely.
 
 Copernicus GLO-30 (read from https://copernicus-dem-30m.s3.amazonaws.com) measures the surface of today with its houses.
 The lowest heights nearby, spread out again, give the ground between the houses. It still lies too high where modern Rome is
@@ -15,6 +15,9 @@ The ground of Paris is the bare surface without buildings that IGN measured (RGE
 Ouverte 2.0). Cuttings, quays and embankments of today are smoothed away; the hills keep their height. The country around it
 follows on a coarse grid, and public/plans/paris-river.json holds the Seine there, from the extract of Overture Maps in the
 folder named by the variable SOURCES (paris-wide_water.parquet: rivers in the box 2.05,48.72,2.63,48.99).
+
+Dresden lies in a wide flat valley. Its ground is Copernicus GLO-30 without the houses, as in Rome but smoothed more, and the
+Elbe with its meadows as in Paris (dresden-wide_water.parquet: the box 13.35,50.85,14.13,51.26).
 """
 import json
 import math
@@ -250,5 +253,61 @@ def paris():
         print(name, round(float(heights[round((P_NORTH - y) / (P_NORTH - P_SOUTH) * (P_NY - 1)), round((x - P_WEST) / (P_EAST - P_WEST) * (P_NX - 1))]), 1))
 
 
+# Dresden. The box and the grids are those of `ground` in src/dresden3d.js. The river has its usual level at the gauge of the city.
+D_WEST, D_SOUTH, D_EAST, D_NORTH = 13.695, 51.028, 13.785, 51.078
+D_NX, D_NY = 394, 348
+D_CELLS, D_REACH, D_RIVER = 72, 110, 104.5
+
+
+def dresden():
+    import pyarrow.parquet as pq
+    metre = 111195
+    wide = metre * math.cos(math.radians((D_SOUTH + D_NORTH) / 2))
+    n = D_CELLS + 2 * D_REACH + 1
+    dx, dy = (D_EAST - D_WEST) / D_CELLS, (D_NORTH - D_SOUTH) / D_CELLS
+    west, east, south, north = D_WEST - D_REACH * dx, D_EAST + D_REACH * dx, D_SOUTH - D_REACH * dy, D_NORTH + D_REACH * dy
+    # The box crosses the 51st parallel, so two tiles.
+    rows = []
+    for lat in (51, 50):
+        with rasterio.open('/vsicurl/' + TILE.format(lat, 13)) as data:
+            window = from_bounds(west - .01, max(south - .01, lat), east + .01, min(north + .01, lat + 1), data.transform)
+            window = window.round_offsets().round_lengths()
+            rows.append((data.read(1, window=window).astype(float), data.window_transform(window)))
+    surface, place = np.vstack([r[0] for r in rows]), rows[0][1]
+    disc = np.hypot(*np.mgrid[-4:5, -4:5]) <= 4.5
+    low = ndimage.percentile_filter(surface, 15, footprint=disc)
+    ground = ndimage.gaussian_filter((low + np.minimum(ndimage.grey_dilation(low, footprint=disc), surface)) / 2, 2)
+
+    def sample(nx, ny, box):
+        lon, lat = np.meshgrid(np.linspace(box[0], box[2], nx), np.linspace(box[3], box[1], ny))
+        return lon, lat, ndimage.map_coordinates(ground, [(lat - place.f) / place.e - .5, (lon - place.c) / place.a - .5], order=1, mode='nearest')
+
+    items = pq.read_table(Path(os.environ['SOURCES']) / 'dresden-wide_water.parquet').to_pylist()
+    shapes = [shapely.make_valid(shapely.from_wkb(r['geometry'])) for r in items if r['subtype'] == 'river']
+    elbe = shapely.union_all([s for s in shapes if 'Polygon' in s.geom_type]).intersection(shapely.box(west, south, east, north))
+    flat = shapely.transform(elbe, lambda p: p * [wide, metre])
+    # Only the Elbe, not the brooks: what is wider than 50 metres.
+    flat = shapely.MultiPolygon([p for p in shapely.get_parts(flat.buffer(-25).buffer(25).intersection(flat).simplify(4)) if p.geom_type == 'Polygon' and p.area > 40000])
+
+    lon, lat, heights = sample(D_NX, D_NY, (D_WEST, D_SOUTH, D_EAST, D_NORTH))
+    far = shapely.distance(flat, shapely.points(lon * wide, lat * metre))
+    heights = np.where(far < 12, D_RIVER, np.minimum(heights, D_RIVER + 1.5 + far * .1))
+    heights = np.where(far < 12, D_RIVER, np.maximum(heights, D_RIVER + 2 + np.minimum(far, 100) * .035))
+
+    lon, lat, country = sample(n, n, (west, south, east, north))
+    away = shapely.distance(flat, shapely.points(lon * wide, lat * metre))
+    cell = dx * wide * 1.5
+    country = np.where(away < cell, D_RIVER, np.maximum(np.minimum(country, D_RIVER + 2 + (away - cell) * .2), D_RIVER + 1))
+    (root / 'public/plans/dresden.dem').write_bytes(b''.join(np.round(h * 10).astype('<i2').tobytes() for h in (heights, country)))
+    x0, y0 = (D_WEST + D_EAST) / 2 * wide, (D_SOUTH + D_NORTH) / 2 * metre
+    hole = shapely.box(D_WEST * wide, D_SOUTH * metre, D_EAST * wide, D_NORTH * metre)
+    rings = [[np.round(np.array(r.coords)[:-1] * [1, -1] - [x0, -y0]).astype(int).tolist() for r in (p.exterior, *p.interiors)]
+             for p in shapely.get_parts(flat.difference(hole)) if p.geom_type == 'Polygon']
+    (root / 'public/plans/dresden-river.json').write_text(json.dumps(rings, separators=(',', ':')))
+    print('Dresden', heights.min(), heights.max(), 'country', country.min(), country.max(), len(rings), 'waters')
+    for name, x, y in [('Neumarkt', 13.7407, 51.0514), ('Theaterplatz', 13.7357, 51.0541), ('Altmarkt', 13.7379, 51.0498), ('Albertplatz', 13.7462, 51.0631), ('Hauptbahnhof', 13.7325, 51.0403)]:
+        print(name, round(float(heights[round((D_NORTH - y) / (D_NORTH - D_SOUTH) * (D_NY - 1)), round((x - D_WEST) / (D_EAST - D_WEST) * (D_NX - 1))]), 1))
+
+
 for city in sys.argv[1:]:
-    {'rome': rome, 'athens': athens, 'paris': paris}[city]()
+    {'rome': rome, 'athens': athens, 'paris': paris, 'dresden': dresden}[city]()

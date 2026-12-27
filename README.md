@@ -26,7 +26,7 @@ Orbiseum, called MapHistory until December 2026, is an interactive atlas for the
 </td>
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#history?area=R"><img src="docs/images/rome.webp" alt="Plan of ancient Rome with its walls, forums and baths"></a>
-<p><strong>City plans.</strong> Over 1,100 plans of cities, castles, cathedrals and monasteries, from Babylon and Machu Picchu to Paris, New York and Stonehenge. Walls, streets and temples appear and vanish with the timeline. <a href="https://h3pdesign.github.io/MapHistory/#rome-3d">Rome</a>, <a href="https://h3pdesign.github.io/MapHistory/#athens-3d">Athens</a> and <a href="https://h3pdesign.github.io/MapHistory/#paris-3d">Paris around 1700</a> also open in 3D, and so do <a href="https://h3pdesign.github.io/MapHistory/#castles">great castles</a>, stage by stage and cut open.</p>
+<p><strong>City plans.</strong> Over 1,100 plans of cities, castles, cathedrals and monasteries, from Babylon and Machu Picchu to Paris, New York and Stonehenge. Walls, streets and temples appear and vanish with the timeline. <a href="https://h3pdesign.github.io/MapHistory/#rome-3d">Rome</a>, <a href="https://h3pdesign.github.io/MapHistory/#athens-3d">Athens</a>, <a href="https://h3pdesign.github.io/MapHistory/#paris-3d">Paris around 1700</a> and <a href="https://h3pdesign.github.io/MapHistory/#dresden-city-3d">Dresden before 1945</a> also open in 3D, and so do <a href="https://h3pdesign.github.io/MapHistory/#castles">great castles</a>, stage by stage and cut open.</p>
 </td>
 </tr>
 <tr>
@@ -182,6 +182,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 
 | Source | Used for | Licence |
 | --- | --- | --- |
+| [Meilenblätter](https://kosm.geoinformation.htw-dresden.de/) of about 1781, through HTW Dresden | Built-up ground of old Dresden in 3D | Old map, no terms stated |
 | [ALPAGE](https://alpage.huma-num.fr), plans of Philibert Vasserot 1810–1836, through [Stanford](https://purl.stanford.edu/kk239hv5615) | Streets and houses of old Paris in 3D | ODbL |
 | [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), partly through [Overture Maps](https://docs.overturemaps.org/attribution/) | Monuments, city plans, rivers, sites, modern maps | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), also for the files derived from it |
 | [Ancient World Mapping Center](https://github.com/AWMC/geodata) | Roman provinces, frontiers, canals, aqueducts | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), also for the files derived from it |
