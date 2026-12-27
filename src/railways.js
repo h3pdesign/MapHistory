@@ -121,7 +121,7 @@ export function railways(draw){
     ctx.globalAlpha=strength(view.alpha)
     for(const road of world.named){
       const parts=road.parts.filter(p=>p.first<=year&&seen(p))
-      if(parts.length)writeAlong(ctx,{marks:view.marks,theme:road.about.theme,w:view.w,h:view.h},boxes,trail(parts,place,view.globe,size),road.about,{text:`${pick(road.about.names)} · ${road.to}`,type:10.5,halo})
+      if(parts.length)writeAlong(ctx,{marks:view.marks,moving:view.moving,theme:road.about.theme,w:view.w,h:view.h},boxes,trail(parts,place,view.globe,size),road.about,{text:`${pick(road.about.names)} · ${road.to}`,type:10.5,halo})
     }
     ctx.restore()
   }

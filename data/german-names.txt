@@ -1,0 +1,293 @@
+# Towns of East and West Prussia, Pomerania, the Neumark, Silesia and Posen that had a German name until 1945, read by scripts/german_names.py.
+# German name | name of today | how German writes it, if otherwise | longitude,latitude | country | since
+# since stands for the province of Posen: there the Polish name leads until Prussia took the land. Without it the German name leads until 1945.
+Allenburg|Druzhba|Druschba|21.1894,54.4922|RU|
+Allenstein|Olsztyn||20.4762,53.7767|PL|
+Damm|Dąbie||14.6665,53.3966|PL|
+Arnswalde|Choszczno||15.419,53.1688|PL|
+Auras|Uraz||16.8524,51.2445|PL|
+Bahn|Banie||14.6625,53.1003|PL|
+Bartenstein|Bartoszyce||20.8111,54.2515|PL|
+Bauerwitz|Baborów||17.9859,50.1564|PL|
+Belgard|Białogard||15.9901,54.0046|PL|
+Berent|Kościerzyna||17.9783,54.1221|PL|
+Berlinchen|Barlinek||15.2168,52.992|PL|
+Berneuchen|Barnówko||14.769,52.7844|PL|
+Bernstadt|Bierutów||17.5429,51.1242|PL|
+Bernstein|Pełczyce||15.3049,53.0431|PL|
+Betsche|Pszczew||15.7792,52.4798|PL|1793
+Beuthen|Bytom||18.9234,50.347|PL|
+Beuthen an der Oder|Bytom Odrzański||15.827,51.7307|PL|
+Bischofsburg|Biskupiec||20.96,53.86|PL|
+Bischofstein|Bisztynek||20.9016,54.0849|PL|
+Bischofswerder|Biskupiec||19.35,53.5|PL|
+Bolkenhain|Bolków||16.1007,50.9221|PL|
+Bomst|Babimost||15.8269,52.1621|PL|1793
+Braunsberg|Braniewo||19.8237,54.3816|PL|
+Breslau|Wrocław||17.03,51.11|PL|
+Brieg|Brzeg||17.4701,50.8619|PL|
+Briesen|Wąbrzeźno||18.9465,53.2799|PL|
+Bromberg|Bydgoszcz||18.0001,53.122|PL|1772
+Bublitz|Bobolice||16.5868,53.9532|PL|
+Bunzlau|Bolesławiec||15.5646,51.2627|PL|
+Bärwalde|Mieszkowice||14.4949,52.785|PL|
+Bärwalde|Barwice||16.3553,53.7432|PL|
+Bütow|Bytów||17.489,54.1694|PL|
+Cammin|Kamień Pomorski||14.7692,53.9725|PL|
+Christburg|Dzierzgoń||19.3468,53.9231|PL|
+Cosel|Koźle||18.1459,50.3336|PL|
+Crossen|Krosno Odrzańskie||15.0984,52.0466|PL|
+Daber|Dobra||15.3097,53.5862|PL|
+Danzig|Gdańsk||18.65,54.35|PL|
+Deutsch Eylau|Iława||19.5591,53.5979|PL|
+Deutsch Krone|Wałcz||16.4667,53.2707|PL|
+Deutsch Lissa|Leśnica||16.87,51.15|PL|
+Deutsch Wartenberg|Otyń||15.7101,51.8473|PL|
+Dirschau|Tczew||18.8,54.0869|PL|
+Domnau|Domnovo|Domnowo|20.8277,54.4239|RU|
+Dramburg|Drawsko Pomorskie||15.8126,53.5314|PL|
+Driesen|Drezdenko||15.8313,52.8394|PL|
+Drossen|Ośno Lubuskie||14.8709,52.4544|PL|
+Elbing|Elbląg||19.4,54.16|PL|
+Falkenberg|Niemodlin||17.6191,50.6423|PL|
+Falkenburg|Złocieniec||16.0091,53.5341|PL|
+Fiddichow|Widuchowa||14.3864,53.1279|PL|
+Fischhausen|Primorsk||20.0078,54.7289|RU|
+Flatow|Złotów||17.0332,53.3627|PL|
+Frankenstein|Ząbkowice Śląskie||16.8107,50.5889|PL|
+Frauenburg|Frombork||19.6822,54.3583|PL|
+Fraustadt|Wschowa||16.3166,51.804|PL|1793
+Freiburg|Świebodzice||16.3199,50.8593|PL|
+Freienwalde|Chociwel||15.3333,53.4625|PL|
+Freystadt|Kożuchów||15.5943,51.7454|PL|
+Freystadt|Kisielice||19.2654,53.606|PL|
+Friedeberg|Strzelce Krajeńskie||15.5335,52.879|PL|
+Friedeberg am Queis|Mirsk||15.3831,50.9702|PL|
+Friedland|Pravdinsk|Prawdinsk|21.0185,54.4464|RU|
+Friedland|Mieroszów||16.1861,50.6669|PL|
+Garnsee|Gardeja||18.9429,53.6096|PL|
+Gerdauen|Zheleznodorozhnyy|Schelesnodoroschny|21.3053,54.361|RU|
+Gilgenburg|Dąbrówno||20.0355,53.4319|PL|
+Glatz|Kłodzko||16.6545,50.4385|PL|
+Gleiwitz|Gliwice||18.6656,50.2943|PL|
+Glogau|Głogów||16.0922,51.6635|PL|
+Gnesen|Gniezno||17.6,52.54|PL|1793
+Goldberg|Złotoryja||15.9156,51.1237|PL|
+Gollnow|Goleniów||14.8284,53.5638|PL|
+Graudenz|Grudziądz||18.7489,53.4924|PL|
+Greifenberg|Gryfice||15.1993,53.9149|PL|
+Greifenhagen|Gryfino||14.4873,53.2524|PL|
+Greiffenberg|Gryfów Śląski||15.4146,51.0282|PL|
+Grottkau|Grodków||17.3846,50.6983|PL|
+Groß Strehlitz|Strzelce Opolskie||18.3009,50.5105|PL|
+Groß Wartenberg|Syców||17.7198,51.3081|PL|
+Grünberg|Zielona Góra||15.5051,51.9379|PL|
+Guben|Gubin||14.7255,51.9519|PL|
+Guhrau|Góra||16.539,51.6683|PL|
+Gumbinnen|Gusev|Gussew|22.2,54.59|RU|
+Guttentag|Dobrodzień||18.4444,50.7285|PL|
+Guttstadt|Dobre Miasto||20.3972,53.9868|PL|
+Habelschwerdt|Bystrzyca Kłodzka||16.6519,50.2969|PL|
+Hammerstein|Czarne||16.9401,53.6839|PL|
+Haynau|Chojnów||15.9335,51.2723|PL|
+Heiligenbeil|Mamonovo|Mamonowo|19.9392,54.4606|RU|
+Heilsberg|Lidzbark Warmiński||20.5801,54.1262|PL|
+Herrnstadt|Wąsosz||16.6901,51.5615|PL|
+Hirschberg|Jelenia Góra||15.7343,50.903|PL|
+Hohenfriedeberg|Dobromierz||16.2379,50.9111|PL|
+Hohenstein|Olsztynek||20.2827,53.5825|PL|
+Hundsfeld|Psie Pole||17.1119,51.1459|PL|
+Jacobshagen|Dobrzany||15.4294,53.3574|PL|
+Jauer|Jawor||16.1932,51.0505|PL|
+Kallies|Kalisz Pomorski||15.9053,53.2979|PL|
+Kamin|Kamień Krajeński||17.5202,53.5335|PL|
+Kanth|Kąty Wrocławskie||16.7705,51.0302|PL|
+Katscher|Kietrz||18.0023,50.08|PL|
+Kattowitz|Katowice||19.02,50.26|PL|
+Kauernik|Kurzętnik||19.5763,53.3983|PL|
+Kolberg|Kołobrzeg||15.5762,54.1758|PL|
+Konitz|Chojnice||17.5614,53.6954|PL|
+Konstadt|Wołczyn||18.0501,51.0191|PL|
+Krappitz|Krapkowice||17.9671,50.4747|PL|
+Kreuzburg|Kluczbork||18.2143,50.9728|PL|
+Kreuzburg|Slavskoye|Slawskoje|20.4424,54.4989|RU|
+Kulm|Chełmno||18.4237,53.3491|PL|
+Kulmsee|Chełmża||18.6112,53.1859|PL|
+Köben|Chobienia||16.4487,51.544|PL|
+Königsberg|Kaliningrad||20.51,54.71|RU|
+Königsberg in der Neumark|Chojna||14.4274,52.9635|PL|
+Königswalde|Lubniewice||15.2469,52.5142|PL|
+Körlin|Karlino||15.8773,54.0332|PL|
+Köslin|Koszalin||16.1825,54.19|PL|
+Küstrin|Kostrzyn nad Odrą||14.6371,52.579|PL|
+Labes|Łobez||15.6213,53.6392|PL|
+Lagow|Łagów||15.2932,52.3342|PL|
+Landeck|Lądek-Zdrój||16.8719,50.3458|PL|
+Landeshut|Kamienna Góra||16.034,50.7835|PL|
+Landsberg|Górowo Iławeckie||20.4938,54.2848|PL|
+Landsberg|Gorzów Śląski||18.423,51.0283|PL|
+Landsberg an der Warthe|Gorzów Wielkopolski||15.2401,52.7311|PL|
+Lauban|Lubań||15.2896,51.1201|PL|
+Lauenburg|Lębork||17.7503,54.5432|PL|
+Lautenburg|Lidzbark||19.8219,53.263|PL|
+Leba|Łeba||17.5571,54.7576|PL|
+Leobschütz|Głubczyce||17.8306,50.2005|PL|
+Leschnitz|Leśnica||18.19,50.43|PL|
+Lessen|Łasin||19.0871,53.5194|PL|
+Lewin|Lewin Kłodzki||16.2907,50.4058|PL|
+Liebau|Lubawka||16.0003,50.7069|PL|
+Liebemühl|Miłomłyn||19.838,53.7644|PL|
+Liebenau|Lubrza||15.4405,52.3075|PL|
+Liebenthal|Lubomierz||15.5116,51.0129|PL|
+Liebstadt|Miłakowo||20.0721,54.0103|PL|
+Liegnitz|Legnica||16.1616,51.2073|PL|
+Lippehne|Lipiany||14.9696,53.0032|PL|
+Lähn|Wleń||15.6744,51.0169|PL|
+Löbau|Lubawa||19.75,53.5045|PL|
+Löwen|Lewin Brzeski||17.6169,50.7487|PL|
+Löwenberg|Lwówek Śląski||15.5857,51.1106|PL|
+Lüben|Lubin||16.2054,51.397|PL|
+Marienburg|Malbork||19.0261,54.0373|PL|
+Marienwerder|Kwidzyn||18.9219,53.7348|PL|
+Marklissa|Leśna||15.2636,51.0231|PL|
+Massow|Maszewo||15.0614,53.4963|PL|
+Mehlsack|Pieniężno||20.1252,54.2327|PL|
+Memel|Klaipėda||21.1351,55.709|LT|
+Meseritz|Międzyrzecz||15.578,52.4445|PL|1793
+Mewe|Gniew||18.8252,53.8343|PL|
+Militsch|Milicz||17.2747,51.5319|PL|
+Mittelwalde|Międzylesie||16.6668,50.1478|PL|
+Mohrin|Moryń||14.398,52.8583|PL|
+Mohrungen|Morąg||19.928,53.9121|PL|
+Märkisch Friedland|Mirosławiec||16.0943,53.3418|PL|
+Mühlhausen|Młynary||19.7224,54.1873|PL|
+Münsterberg|Ziębice||17.0414,50.6012|PL|
+Namslau|Namysłów||17.7172,51.077|PL|
+Naugard|Nowogard||15.1192,53.6718|PL|
+Naumburg am Bober|Nowogród Bobrzański||15.2468,51.8019|PL|
+Naumburg am Queis|Nowogrodziec||15.3983,51.1973|PL|
+Neidenburg|Nidzica||20.4258,53.359|PL|
+Neisse|Nysa||17.334,50.474|PL|
+Neuenburg|Nowe||18.7291,53.6462|PL|
+Neuenburg|Nowogródek Pomorski||15.028,52.911|PL|
+Neumarkt|Środa Śląska||16.5936,51.1639|PL|
+Neurode|Nowa Ruda||16.5014,50.5791|PL|
+Neustadt|Prudnik||17.5801,50.3217|PL|
+Neustettin|Szczecinek||16.6931,53.7095|PL|
+Neustädtel|Nowe Miasteczko||15.7318,51.6904|PL|
+Neuteich|Nowy Staw||19.0084,54.1356|PL|
+Neuwedell|Drawno||15.7592,53.2199|PL|
+Nimptsch|Niemcza||16.8352,50.716|PL|
+Nörenberg|Ińsko||15.5468,53.4364|PL|
+Oberglogau|Głogówek||17.8608,50.3532|PL|
+Oels|Oleśnica||17.3795,51.2097|PL|
+Ohlau|Oława||17.2948,50.9424|PL|
+Oppeln|Opole||17.9222,50.6681|PL|
+Osterode|Ostróda||19.9633,53.7028|PL|
+Ottmachau|Otmuchów||17.1732,50.4655|PL|
+Parchwitz|Prochowice||16.3641,51.2735|PL|
+Passenheim|Pasym||20.7922,53.6522|PL|
+Patschkau|Paczków||17.0058,50.4637|PL|
+Peiskretscham|Pyskowice||18.6272,50.3983|PL|
+Pillau|Baltiysk|Baltijsk|19.91,54.65|RU|
+Pitschen|Byczyna||18.2145,51.1141|PL|
+Plathe|Płoty||15.2668,53.8016|PL|
+Polkwitz|Polkowice||16.0679,51.503|PL|
+Pollnow|Polanów||16.6859,54.1189|PL|
+Polzin|Połczyn-Zdrój||16.0924,53.7658|PL|
+Posen|Poznań||16.93,52.41|PL|1793
+Prausnitz|Prusice||16.9602,51.3712|PL|
+Preußisch Friedland|Debrzno||17.2355,53.5358|PL|
+Preußisch Holland|Pasłęk||19.6592,54.0655|PL|
+Preußisch Stargard|Starogard Gdański||18.5321,53.967|PL|
+Priebus|Przewóz||14.9484,51.4757|PL|
+Primkenau|Przemków||15.7861,51.527|PL|
+Putzig|Puck||18.4113,54.7206|PL|
+Pyritz|Pyrzyce||14.8938,53.1432|PL|
+Pölitz|Police||14.5732,53.5522|PL|
+Rastenburg|Kętrzyn||21.3746,54.0751|PL|
+Ratibor|Racibórz||18.2198,50.092|PL|
+Raudten|Rudna||16.2641,51.51|PL|
+Reetz|Recz||15.5461,53.2598|PL|
+Regenwalde|Resko||15.406,53.773|PL|
+Rehden|Radzyń Chełmiński||18.9372,53.3851|PL|
+Reichenbach|Dzierżoniów||16.6507,50.7284|PL|
+Reichenstein|Złoty Stok||16.8743,50.4432|PL|
+Reinerz|Duszniki-Zdrój||16.3904,50.4042|PL|
+Reppen|Rzepin||14.8394,52.3438|PL|
+Riesenburg|Prabuty||19.1986,53.7587|PL|
+Rosenberg|Susz||19.3386,53.7181|PL|
+Rosenberg|Olesno||18.4219,50.8766|PL|
+Rößel|Reszel||21.1459,54.0489|PL|
+Rügenwalde|Darłowo||16.411,54.4221|PL|
+Saalfeld|Zalewo||19.606,53.8459|PL|
+Sagan|Żagań||15.321,51.6151|PL|
+Schippenbeil|Sępopol||21.0137,54.2709|PL|
+Schivelbein|Świdwin||15.7712,53.7732|PL|
+Schlawa|Sława||16.0714,51.8771|PL|
+Schlawe|Sławno||16.6789,54.3629|PL|
+Schlochau|Człuchów||17.3581,53.6652|PL|
+Schloppe|Człopa||16.1223,53.0907|PL|
+Schneidemühl|Piła||16.7351,53.1512|PL|1772
+Schroda|Środa Wielkopolska||17.2755,52.2291|PL|1793
+Schurgast|Skorogoszcz||17.6782,50.7611|PL|
+Schweidnitz|Świdnica||16.4868,50.8422|PL|
+Schwerin an der Warthe|Skwierzyna||15.5018,52.5998|PL|1793
+Schwetz|Świecie||18.452,53.4024|PL|
+Schwiebus|Świebodzin||15.5325,52.2498|PL|
+Schömberg|Chełmsko Śląskie||16.0692,50.6661|PL|
+Schönau|Świerzawa||15.8938,51.0142|PL|
+Schönberg|Sulików||15.0678,51.0758|PL|
+Schöneck|Skarszewy||18.4461,54.0718|PL|
+Schönfließ|Trzcińsko-Zdrój||14.6073,52.9647|PL|
+Schönsee|Kowalewo Pomorskie||18.8984,53.1547|PL|
+Seeburg|Jeziorany||20.7462,53.9768|PL|
+Seidenberg|Zawidów||15.0645,51.0236|PL|
+Soldau|Działdowo||20.1786,53.2333|PL|
+Soldin|Myślibórz||14.8668,52.9249|PL|
+Sommerfeld|Lubsko||14.9718,51.7882|PL|
+Sonnenburg|Słońsk||14.8053,52.5699|PL|
+Sorau|Żary||15.1434,51.6386|PL|
+Sprottau|Szprotawa||15.5369,51.5656|PL|
+Steinau|Ścinawa||16.4255,51.4166|PL|
+Stettin|Szczecin||14.56,53.43|PL|
+Stolp|Słupsk||17.0313,54.4667|PL|
+Strasburg|Brodnica||19.4027,53.2557|PL|
+Strehlen|Strzelin||17.0712,50.781|PL|
+Striegau|Strzegom||16.3469,50.9598|PL|
+Stroppen|Strupina||16.8108,51.3882|PL|
+Tapiau|Gvardeysk|Gwardeisk|21.07,54.65|RU|
+Tempelburg|Czaplinek||16.2318,53.5605|PL|
+Thorn|Toruń||18.6,53.01|PL|
+Tilsit|Sovetsk|Sowetsk|21.89,55.08|RU|
+Tolkemit|Tolkmicko||19.5271,54.3202|PL|
+Tost|Toszek||18.5186,50.455|PL|
+Trachenberg|Żmigród||16.9085,51.4715|PL|
+Trebnitz|Trzebnica||17.0574,51.3069|PL|
+Treptow an der Rega|Trzebiatów||15.2657,54.0629|PL|
+Triebel|Trzebiel||14.819,51.6342|PL|
+Tuchel|Tuchola||17.8595,53.5879|PL|
+Tütz|Tuczno||16.1523,53.1922|PL|
+Ujest|Ujazd||18.3497,50.3897|PL|
+Vandsburg|Więcbork||17.4887,53.3511|PL|
+Waldenburg|Wałbrzych||16.2825,50.7659|PL|
+Wangerin|Węgorzyno||15.558,53.541|PL|
+Wansen|Wiązów||17.2016,50.8137|PL|
+Wartenburg|Barczewo||20.6903,53.8273|PL|
+Wartha|Bardo||16.7399,50.5059|PL|
+Wehlau|Znamensk|Snamensk|21.2331,54.619|RU|
+Winzig|Wińsko||16.6143,51.4704|PL|
+Wohlau|Wołów||16.6487,51.3364|PL|
+Woldenberg|Dobiegniew||15.7588,52.97|PL|
+Wollin|Wolin||14.6154,53.8438|PL|
+Wormditt|Orneta||20.1313,54.1156|PL|
+Wünschelburg|Radków||16.4015,50.5041|PL|
+Zanow|Sianów||16.2916,54.2264|PL|
+Zehden|Cedynia||14.203,52.8776|PL|
+Zempelburg|Sępólno Krajeńskie||17.5326,53.4527|PL|
+Ziegenhals|Głuchołazy||17.3835,50.3169|PL|
+Zielenzig|Sulęcin||15.1128,52.4413|PL|
+Zinten|Kornevo|Kornewo|20.2924,54.448|RU|
+Zobten|Sobótka||16.7455,50.8984|PL|
+Züllichau|Sulechów||15.6254,52.0852|PL|
+Zülz|Biała||17.6597,50.3854|PL|

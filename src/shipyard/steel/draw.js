@@ -107,7 +107,7 @@ export function steelDraw(ship){
       part('oil',clip(key+'db',h.outline,[box(ship.tank[0],0,ship.tank[1],ship.tank[2],'#e3dcc4',thin),many(span(ship.tank[0]+2,ship.tank[1]-1,2).map(x=>[[x,0],[x,ship.tank[2]]]),{w:.22,c:DIM})])),
       clip(key+'in',h.outline,middle.map(([id,x,x2,z,z2,f,,,name])=>part(id,box(x,z,x2,z2,tone(f),{w:.45}),hung(id,f)?.(x,x2,z,z2)||'',ship.namesOnLong!==false&&name&&(x2-x)>5&&!hung(id,f)?words((x+x2)/2,(z+z2)/2-.3,name,{s:Math.min(8,(x2-x)*17/name.length)}):''))),
       ship.shafts?part('shafts',ship.shafts.map(([a,b])=>bar(a,b,.45,DIM))):'',
-      clip(key+'dk',h.outline,platforms.map(([id,list,w=.6])=>part(id,line(list,{w,c:w>.9?BOOT:INK})))),
+      clip(key+'dk',h.outline,platforms.map(([id,list,w=.6,gap])=>part(id,(gap?[[list[0],[gap[0],list[0][1]]],[[gap[1],list[0][1]],list.at(-1)]]:[list]).map(l=>line(l,{w,c:w>.9?BOOT:INK}))))),
       part('bulkheads',clip(key+'bh',h.outline,[many(bulkheads.map(q=>Array.isArray(q)?[[q[0],0],[q[0],q[1]]]:[[q,0],[q,ship.bulkheadTop]]),{w:.9,c:INK})])),
       deckPlates.map(([id,a,b,z,mm])=>part(id,line([[a,z],[b,z]],{w:Math.max(.8,mm/90),c:BOOT}))),(ship.endPlates||[]).map(([id,x,z,z2,mm])=>part(id,box(x-mm/2000,z,x+mm/2000,z2,BOOT,{w:.5}))),
       part('upperDeck',line(deckLine(1,L-1),{w:.8,c:ship.wood===false?BOOT:TEAK})),
@@ -142,10 +142,11 @@ export function steelDraw(ship){
       inner.push(part(id,lanes.filter(([y,y2])=>y2>y).map(([y,y2])=>[box(y,b,y2,z2,tone(f),{w:.5}),crossIn(f)?crossIn(f)(y,y2,b,z2):f==='boiler'?boilers(y,y2,b,z2):f==='turbine'?turbines(y,y2,b,z2):f==='diesel'||f==='diesel2'?span(y+2.4,y2-1.6,3.1).map((q,i)=>[area([[q-1,b+.3],[q+1,b+.3],[q+.7,b+2],[q-.7,b+2]],SIDE,{w:.45}),ring(q,b+1.2,.62,{f:PALE,w:.45}),box(q-.42,b+2,q+.42,b+4.4,PALE,{w:.4}),box(q-.7,b+3.7,q+.7,b+4.3,DIM,{w:.35}),box(q-.2,b+4.4,q+.2,b+4.9,DIM,{w:.3}),span(3.2,4.7,.72).map(k=>ring(q+(i%2?.95:-.95),b+k,.3,{f:PALE,w:.45}))]):id==='magazine'&&!gun?span(y+.6,y2-.5,.9).map(q=>box(q-.2,b+.15,q+.2,Math.min(z2-.3,b+1.6),'#c7ad5a',{w:.25})):id==='shellRoom'&&!gun?span(y+.6,y2-.5,.9).map(q=>shellAt(q,b+.1,ship.shell?.r||.15,1.6)):
         f==='plot'||f==='radio'?(y2-y>5?[box((y+y2)/2-2,b+.1,(y+y2)/2+2,b+1.1,PALE,{w:.4}),man((y+y2)/2-3,b),man((y+y2)/2+3,b)]:man((y+y2)/2,b)):f==='generator'?span(y+1.6,y2-1.4,3.4).map(q=>[box(q-1,b+.2,q+1,b+Math.min(2.2,z2-b-.4),PALE,thin),ring(q,b+1.1,.6,{f:SIDE,w:.4})]):f==='coal'?area([[y,b],[y2,b],[y2,b+(z2-b)*.75],[(y+y2)/2,b+(z2-b)*.9],[y,b+(z2-b)*.75]],'#4b4642',{w:.3}):f==='chain'?many(span(y+.3,y2-.3,.4).map(q=>[[q,b+.2],[q,z2-.5]]),{w:.8}):''])))
     }
-    for(const [id,list,w=.6] of platforms){
+    // A gap is a room that breaks through a level deck: from, to, starboard and port side.
+    for(const [id,list,w=.6,gap] of platforms){
       if(x<list[0][0]||x>list.at(-1)[0])continue
       const z=lineAt(list,x);if(z<low+.3||z>top-.5)continue
-      const e=W(z);inner.push(part(id,line([[-e,z],[e,z]],{w,c:w>.9?BOOT:INK})))
+      const e=W(z);inner.push(part(id,(gap&&x>gap[0]&&x<gap[1]?[[-e,gap[2]],[gap[3],e]]:[[-e,e]]).map(([a,b])=>line([[a,z],[b,z]],{w,c:w>.9?BOOT:INK}))))
     }
     for(const [id,a,b,z,mm,slope,,reach] of deckPlates)if(x>=a&&x<=b){const e=Math.min(W(z),reach?.(x)??99),t=Math.max(.06,mm/1000);inner.push(part(id,slope?[area([[-e+slope[0],z],[e-slope[0],z],[e-slope[0],z-t],[-e+slope[0],z-t]],BOOT,thin),both(s=>area([[s*(e-slope[0]),z],[s*(W(slope[1])-(slope[2]||0)),slope[1]],[s*(W(slope[1])-(slope[2]||0)),slope[1]-t],[s*(e-slope[0]),z-t]],BOOT,thin))]:area([[-e,z],[e,z],[e,z-t],[-e,z-t]],BOOT,thin)))}
     const inset=(v,z)=>typeof v==='function'?Math.max(0,W(z)-v(x,z)):v

@@ -114,7 +114,7 @@ The **Start** tab or the MapHistory logo returns to the start page. Each section
 | Ships, vehicles and armies | [`#ships`](https://h3pdesign.github.io/MapHistory/#ships) |
 | Civilisations and their technology | [`#civilisations`](https://h3pdesign.github.io/MapHistory/#civilisations) |
 | Science and discoveries | [`#science`](https://h3pdesign.github.io/MapHistory/#science) |
-| Museum of biology: famous animals and the human body | [`#biology`](https://h3pdesign.github.io/MapHistory/#biology) |
+| Museum of biology: famous animals, the human body and the beginning of life | [`#biology`](https://h3pdesign.github.io/MapHistory/#biology) |
 | All models | [`#models`](https://h3pdesign.github.io/MapHistory/#models) |
 | Navies compared, from the Seven Years' War to 1945 | [`#navies`](https://h3pdesign.github.io/MapHistory/#navies) |
 | Armies, land battles and generals compared | [`#armies`](https://h3pdesign.github.io/MapHistory/#armies) |
@@ -151,7 +151,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [History of the World](docs/history-of-the-world.md) | The globe, the timeline, printed map sheets, city plans and the dates of towns |
 | [Historical maps](docs/historical-maps.md) | Every drawn map: contents, sources, licences, limits and how to rebuild it |
 | [Art and music](docs/art-and-music.md) | Works, artists and musicians: choice, sources, limits and format |
-| [Museum of biology](docs/biology.md) | Famous animals and the human body: sources, how the models are made, and how to add an animal |
+| [Museum of biology](docs/biology.md) | Famous animals, the human body and the beginning of life: sources, how the models are made, and how to add an animal |
 | [Music](docs/music.md) | The background music of each period and theme, recordings and sources |
 | [Event database and maps](docs/event-database.md) | File formats, and how to add events, regions, maps and campaigns |
 | [Discovering the World](docs/expeditions.md) | The expedition archive, its charts, and the voyages of Cook and Forster |

@@ -34,8 +34,8 @@ G s | Wine and salt from La Rochelle | Wein und Salz aus La Rochelle | 1370 – 
 
 = prussia1358 | 1358-1669 | 13,54.5,13 | 1358–1669 Grain and timber from Danzig | 1358–1669 Getreide und Holz aus Danzig
 G s | Danzig to Flanders and Holland | Von Danzig nach Flandern und Holland | 1358 – 1669 | 1358 – 1669 | Danzig 18.75,54.42; Bornholm 14.9,54.9; Øresund 12.65,55.9; Skagen 10.8,57.95; off Texel 4.5,53.1; Zwin 3.35,51.37
-G j | Vistula from Kraków to Danzig | Über die Weichsel von Krakau nach Danzig | 1358 – 1669 | 1358 – 1669 | Kraków 19.937,50.062; Sandomierz 21.75,50.68; Warsaw 21.02,52.25; Toruń 18.605,53.01; Danzig 18.65,54.349
-G j 1440-1525 | Danzig to Kaunas | Von Danzig nach Kaunas | about 1440 – 1525 | etwa 1440 – 1525 | Danzig 18.65,54.349; Elbląg 19.396,54.158; Königsberg 20.511,54.709; Tilsit 21.89,55.08; Kaunas 23.886,54.897
+G j | Vistula from Kraków to Danzig | Über die Weichsel von Krakau nach Danzig | 1358 – 1669 | 1358 – 1669 | Kraków 19.937,50.062; Sandomierz 21.75,50.68; Warsaw 21.02,52.25; Thorn 18.605,53.01; Danzig 18.65,54.349
+G j 1440-1525 | Danzig to Kaunas | Von Danzig nach Kaunas | about 1440 – 1525 | etwa 1440 – 1525 | Danzig 18.65,54.349; Elbing 19.396,54.158; Königsberg 20.511,54.709; Tilsit 21.89,55.08; Kaunas 23.886,54.897
 
 = daugava1229 | 1201-1500 | 27.5,55.9,24 | 1201–1500 Up the Daugava | 1201–1500 Die Düna hinauf
 G s | Visby to Riga | Von Visby nach Riga | 1201 – 1500 | 1201 – 1500 | Visby 18.27,57.64; Domesnäs 22.5,57.85; Riga 24.0,57.07
