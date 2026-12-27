@@ -1732,6 +1732,19 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(app.buttons["engine watt-engine"].hasFocus)
         snapshot("The wall with the engines")
     }
+    /// The flight over the North Pole goes over the pack ice of spring.
+    func testPackIce() {
+        let app=launch("zeppelins/flights/pole1926")
+        let fly=app.buttons["flyZeppelin"]
+        XCTAssertTrue(fly.waitForExistence(timeout:30))
+        sleep(3)
+        snapshot("The Arctic in spring")
+        remote.press(.select)
+        expectation(for:NSPredicate(format:"value == 'flight follow'"),evaluatedWith:app.otherElements["zeppelinStage"])
+        waitForExpectations(timeout:30)
+        sleep(12)
+        snapshot("Over the pack ice")
+    }
     func testZeppelins() {
         let app=launch("zeppelins")
         let first=app.buttons["zeppelin first1900"]
@@ -1768,6 +1781,7 @@ final class RemoteTests: XCTestCase {
         let ship=app.buttons["wall lz3"]
         XCTAssertTrue(ship.waitForExistence(timeout:10))
         focus(ship,.right,in:app)
+        snapshot("The wall of airships")
         remote.press(.select)
         let model=app.otherElements["airshipModel"]
         XCTAssertTrue(model.waitForExistence(timeout:10))

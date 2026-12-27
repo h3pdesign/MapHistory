@@ -25,7 +25,7 @@ async function makeGround(renderer,redraw){
   }
   const value=v=>({value:v}),v3=()=>value(new T.Vector3()),uniforms={
     basis:value(new T.Matrix3()),wide:value(.1),eye:v3(),haze:value(400),sun:v3(),day:value(1),ship:value(new T.Vector4(0,0,1,0)),shipSize:value(new T.Vector2()),
-    cloudy:value(1),clouds:value(200),cloudHigh:value(5),sky:value(new T.Color()),near:value(new T.Color()),back:value(new T.Matrix4()),thin:value(0),dip:value(0)
+    ice:value(0),cloudy:value(1),clouds:value(200),cloudHigh:value(5),sky:value(new T.Color()),near:value(new T.Color()),back:value(new T.Matrix4()),thin:value(0),dip:value(0)
   }
   const part=(kind,order,set)=>{
     const mesh=new T.Mesh(new T.BufferGeometry(),new T.ShaderMaterial({uniforms,...set}))
@@ -58,7 +58,7 @@ function numbers(scene){
   u.shipSize.value.toArray(d,24);d[26]=u.cloudy.value;d[27]=u.clouds.value
   u.sky.value.toArray(d,28);d[31]=u.cloudHigh.value
   u.near.value.toArray(d,32);d[35]=u.wide.value
-  d[36]=u.thin.value;d[37]=u.dip.value
+  d[36]=u.thin.value;d[37]=u.dip.value;d[38]=u.ice.value
   lights(scene,d,40)
   return d
 }
