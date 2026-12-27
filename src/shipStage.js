@@ -3,6 +3,8 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {seaLight,common,shade,finish} from './seaLight.js'
 import {shipYard,pointsOf,lookOf,formOf,ownKind} from './shipModel.js'
 import {isSteel,steelYard,steelPoints,steelGuns} from './steelShip.js'
+import {steelFittings} from './steelFittings.js'
+import './uboatModel.js'
 import {isOared} from './oaredShip.js'
 import {firing,delayOf,shotDelay} from './firing.js'
 import {gunSound} from './gunSound.js'
@@ -172,12 +174,12 @@ function modelOfSpec(spec,{scene,light,title,year}){
     }
     return {length:v.length,beam:v.beam,wide:v.wide,box,dry:v.dry,triangles:v.mesh.index.count/3,casters:()=>[mesh],shot:recoil&&shot.value,guns:broadsides(v.guns),update(){},dispose(){flags?.dispose();v.mesh.dispose();v.lines?.dispose();mesh.material.dispose();lines&&lines.material.dispose();side.dispose();cloth.dispose()}}
   }
-  const shot={value:new T.Vector4(-1,0,0,0)},yard=shipYard(scene,light,1,shot),flags=flagLocker(scene,light,6),steel=isSteel(spec.kind)&&steelYard(scene,light,1,yard.view,yard.shadowView,shot)
+  const shot={value:new T.Vector4(-1,0,0,0)},yard=shipYard(scene,light,1,shot),flags=flagLocker(scene,light,6),steel=isSteel(spec.kind)&&steelYard(scene,light,1,yard.view,yard.shadowView,shot,steelFittings)
   const ship=spec.own?{kind:ownKind(formOf(spec),spec.own)}:{kind:spec.kind,hull:spec.hull},p=steel?steelPoints(spec.kind):pointsOf(formOf(ship)),cell=cellOf(spec.flag),jack=cellOf(spec.jack)
-  if(steel)steel.add(spec.kind,2,{...flat,aim:0,trained:0})
+  if(steel)steel.add(spec.kind,3,{...flat,aim:0,trained:0})
   yard.end();steel&&steel.end()
   // Turrets are turned by drawing up the one ship of the yard again.
-  const train=(aim,trained)=>{steel.begin();steel.add(spec.kind,2,{...flat,aim,trained});steel.end()}
+  const train=(aim,trained)=>{steel.begin();steel.add(spec.kind,3,{...flat,aim,trained});steel.end()}
   const three=v=>[v[0],v[1],v[2]||0],size=steel?p.flag:p.length*.1
   flags.begin();if(cell!==undefined){
     flags.add(three(p.oars?p.tower||p.ensign:p.ensign),p.oars&&!p.sails?3:size,cell,1);if(p.oars&&p.masts[1])flags.add([p.masts[1][0],p.masts[1][1]+.4,0],2,cell,2)

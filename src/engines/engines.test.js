@@ -6,9 +6,10 @@ import * as diesel from './diesel/motion.js'
 import * as benz from './benz/motion.js'
 import {strokeOf} from './fourStroke.js'
 import {engines} from './list.js'
-import {machine as steamMachine} from './steam/index.js'
-import {machine as dieselMachine} from './diesel/index.js'
-import {machine as benzMachine} from './benz/index.js'
+import * as bessemer from './bessemer.js'
+import * as dynamo from './dynamo.js'
+import * as rocket from './rocket.js'
+import * as turbine from './turbine.js'
 
 const turns=Array.from({length:720},(_,i)=>i*Math.PI/360),apart=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
 
@@ -95,9 +96,55 @@ test('the engine of Benz runs at about 400 turns with the gas open and slower wi
   engine.state.gas=30
   assert.ok(measure(engine).fast<full.slow*.7)
 })
-test('every part of the texts is in its drawing, and each tour names only such parts',()=>{
-  const machines=[steamMachine,benzMachine,dieselMachine]
-  assert.equal(engines.length,machines.length)
+test('the Rocket lets steam to one side of the piston at a time and runs slower with more wagons',()=>{
+  for(const turn of turns){
+    const {near,far,nearOut,farOut}=rocket.valves(turn),{piston}=rocket.joints(turn)
+    assert.ok(piston>rocket.size.near&&piston<rocket.size.far&&!(near&&far)&&!(near&&nearOut)&&!(far&&farOut),String(turn))
+  }
+  const speeds=[0,13,40].map(tonnes=>{
+    const engine=rocket.machine.create()
+    engine.state.load=tonnes
+    for(let i=0;i<600;i++)engine.run(.2)
+    return engine.state.speed
+  })
+  assert.ok(speeds[0]>speeds[1]&&speeds[1]>speeds[2]&&speeds[2]>0,speeds.join())
+})
+test('the converter keeps its metal below the lip and away from the tuyeres until the air blows',()=>{
+  const engine=bessemer.machine.create(),s=engine.state
+  let least=9
+  for(let i=0;i<280;i++){
+    engine.run(6)
+    assert.ok(s.metal<=bessemer.holds(s.tilt)+1,String(s.minute))
+    if(!s.blast&&s.metal>5){
+      // The mouths of the tuyeres stand 63 below the trunnion while the vessel is upright.
+      const level=bessemer.levelOf(s.metal,s.tilt),lowest=Math.max(...[-24,24].map(x=>x*Math.sin(s.tilt)+63*Math.cos(s.tilt)))
+      assert.ok(level>=lowest,String(s.minute))
+    }
+    least=Math.min(least,s.carbon)
+  }
+  assert.ok(least<.1)
+})
+test('the dynamo excites itself above about 400 turns a minute only',()=>{
+  const amps=[300,1000].map(rpm=>{
+    const engine=dynamo.machine.create(),s=engine.state
+    s.rpm=rpm;s.current=0
+    for(let i=0;i<30;i++)engine.run(.1)
+    return s.amps
+  })
+  assert.ok(amps[0]<.5&&amps[1]>7.5&&amps[1]<8.5,amps.join())
+})
+test('the pressure falls step by step along the turbine, and more lamps open the valve',()=>{
+  const falls=Array.from({length:101},(_,i)=>turbine.pressureAt(i/100,5)),open=[0,75].map(load=>{
+    const engine=turbine.machine.create()
+    engine.state.load=load
+    for(let i=0;i<20;i++)engine.run(.1)
+    return engine.state
+  })
+  assert.ok(falls.every((p,i)=>!i||p<=falls[i-1])&&falls[0]===5&&Math.abs(falls[100]-1)<1e-9)
+  assert.ok(open[0].open<open[1].open&&open[0].speed>open[1].speed&&open[1].speed>17000)
+})
+test('every part of the texts is in its drawing, and each tour names only such parts',async()=>{
+  const machines=await Promise.all(engines.map(async({load})=>(await load()).machine))
   for(const {drawing,parts,tour,gauges} of machines){
     const drawn=new Set([...drawing('',en=>en).matchAll(/data-part="(\w+)"/g)].map(m=>m[1])),named=new Set(parts.map(p=>p[0]))
     for(const id of named)assert.ok(drawn.has(id),id)

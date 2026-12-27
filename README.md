@@ -155,6 +155,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Discovering the World](docs/expeditions.md) | The expedition archive, its charts, and the voyages of Cook and Forster |
 | [Battles](docs/battles.md) | Plans, terrain, sources, and how to add a battle |
 | [Ships in the register](docs/ships.md) | Models, facts and stories of all ships, and how to add one |
+| [Sounds of the vehicles](docs/sounds.md) | How engines, screws, sails and guns are made in the browser, with sources and limits |
 | [Tanks, guns and soldiers](docs/armies.md) | Models of land forces in the register, and the comparison of the armies, with sources and limits |
 | [The Moon](docs/moon.md) | Flights, landing sites, pictures and heights, and how to add a mission |
 | [Zeppelins](docs/zeppelins.md) | Flyovers, airships, sources, and how to add a flight |

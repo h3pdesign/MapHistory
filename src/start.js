@@ -26,7 +26,8 @@ import {startShipDetails} from './startShipDetails.js'
 import {ring} from './raidsScale.js'
 import {startSearch} from './startSearch.js'
 import {startLineages} from './startLineages.js'
-import {runEngines,startEngines} from './startEngines.js'
+import {engines as machines} from './engines/list.js'
+import {runEngines} from './startEngines.js'
 import './start.css'
 import {fetch} from './files.js'
 
@@ -89,7 +90,7 @@ const sections=()=>[
     rows:[['1775-1788','The court of the Muses','Der Musenhof'],['1789-1795','Goethe finds Schiller','Goethe findet Schiller'],['1796-1805','Romantics in Jena','Romantiker in Jena'],['1816-1832','Visitors for old Goethe','Besuch beim alten Goethe']].map(([years,en,de])=>[t(en,de),links.weimar+'&years='+years])},
   {id:'inventions',row:'culture',name:t('Inventions and inventors','Erfindungen und Erfinder'),
     text:t('Drawings of inventions, the people behind them and the fairs that showed them.','Erfindungen in Zeichnungen, ihre Köpfe und die Ausstellungen, die sie zeigten.'),
-    rows:[[t('Inventions','Erfindungen'),'#history?inventions'],[t('German inventors','Deutsche Erfinder'),'#history?inventors'],[t('World’s fairs','Weltausstellungen'),'#history?fairs'],[t('Engines at work','Maschinen in Bewegung'),'#history?specials=running']]},
+    rows:[[t('Inventions','Erfindungen'),'#history?inventions'],[t('German inventors','Deutsche Erfinder'),'#history?inventors'],[t('World’s fairs','Weltausstellungen'),'#history?fairs'],[t('Machines at work','Maschinen in Bewegung'),'#history?specials=running']]},
   {id:'research',row:'research',name:t('Social Spaces and Structures','Soziale Räume und Strukturen'),kicker:t('Research · PhD project','Forschung · Promotionsprojekt'),
     lead:t('How did social hierarchy become established in the Neolithic?','Wie etablierte sich soziale Hierarchie in der Jungsteinzeit?'),
     text:t('The dissertation follows social differences between 4000 and 1701 BCE. Dated sites and test questions examine it with open data.','Die Dissertation verfolgt soziale Unterschiede zwischen 4000 und 1701 v. Chr. Datierte Fundorte und Prüffragen untersuchen sie mit offenen Daten.'),
@@ -228,9 +229,9 @@ export function createStart(go){
         <p>${t('Fly over three great cities as they once stood, down to the single house, and watch them grow through the years.','Fliegen Sie über drei große Städte, wie sie einst standen, bis hinab zum einzelnen Haus, und sehen Sie zu, wie sie über die Jahre wachsen.')}</p></div></div>
       <ol>${startCities.map(([to,image,years,name,text])=>`<li><a href="${to}"><img src="./start/${image}.webp" alt="" loading="lazy"><strong>${t(...name)}</strong><small>${spanText(years)}</small><span>${t(...text)}</span></a></li>`).join('')}</ol></section>`
     const engine=id=>links.history+'?specials='+id
-    const engines=`<section class="wide cities3d engines"><div class="head"><div>${title({name:t('Engines at work','Maschinen in Bewegung'),to:engine('running')})}
-        <p>${t('Look inside the engines that changed the world. Slow them down, turn them by hand, or follow a tour from part to part.','Schauen Sie in die Maschinen, die die Welt veränderten. Machen Sie sie langsamer, drehen Sie sie von Hand oder folgen Sie einem Rundgang von Teil zu Teil.')}</p></div></div>
-      <ol>${startEngines.map(({id,year,picture,name,text})=>`<li><a href="${engine(id)}"><img src="${picture}" alt="" loading="lazy" data-engine="${id}"><strong>${t(...name)}</strong><small>${year}</small><span>${t(...text)}</span></a></li>`).join('')}</ol></section>`
+    const engines=`<section class="wide cities3d engines"><div class="head"><div>${title({name:t('Machines at work','Maschinen in Bewegung'),to:engine('running')})}
+        <p>${t('Seven machines that changed the world, cut open and running, from Watt to Diesel.','Sieben Maschinen, die die Welt veränderten, aufgeschnitten und in Bewegung, von Watt bis Diesel.')}</p></div></div>
+      <ol>${machines.map(({id,year,picture,kind})=>`<li><a href="${engine(id)}"><img src="${picture}" alt="" loading="lazy" data-engine="${id}"><strong>${t(...kind)}</strong><small>${year}</small></a></li>`).join('')}</ol></section>`
     const historian=id=>links.historians+'&historians='+id
     const historians=`<section class="wide monks historians"><div class="head"><div>${title({name:t('Greek and Roman historians','Griechische und römische Historiker'),to:historian('cards')})}
         <p>${t('49 writers from Hecataeus to Procopius: their lives and works, the journeys they made, and what they say about the events on the map.','49 Autoren von Hekataios bis Prokop: ihr Leben und ihre Werke, ihre Reisen und was sie über die Ereignisse auf der Karte sagen.')}</p></div>
