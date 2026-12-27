@@ -2,6 +2,7 @@ import {createElement,ChevronLeft,ChevronRight,LayoutGrid,MapPin,X} from 'lucide
 import './inventionGallery.css'
 import {fetch} from './files.js'
 import {personPage} from './personPage.js'
+import {sharper} from './sharper.js'
 import {platesOf} from './plates.js'
 import {livesOfInventors} from './details.js'
 import {backButton,goBack,leaving} from './trail.js'
@@ -135,11 +136,12 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
     wall.scrollTop=0
   }
   const link=(text,href)=>Object.assign(make('a',text),{href,target:'_blank',rel:'noopener'})
-  function figure(src,credit,name){
-    const [file,author,licence,address]=credit,box=make('figure'),words=make('figcaption')
+  function figure(src,credit,name,large){
+    const [file,author,licence,address]=credit,box=make('figure'),words=make('figcaption'),img=Object.assign(new Image(),{alt:name,src})
+    if(large)sharper(img,'./inventors/large/'+large+'.avif')
     box.className='inventionDrawing galleryPhoto'
     words.append(author?author+' · ':'',link(licence==='Public domain'?t(licence,'Gemeinfrei'):licence,address||commons(file)),' · ',link('Wikimedia Commons ↗︎',commons(file)))
-    box.append(Object.assign(new Image(),{alt:name,src}),words)
+    box.append(img,words)
     return box
   }
   // Leads to an item of any wall, or shows an event without a picture on the map.
@@ -173,7 +175,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
     }
     section.className='personPage lifePage'
     section.append(...personPage({
-      portrait:data.pictures[key]?[...figure('./art/people/'+key+'.webp',data.pictures[key],name).childNodes]:[make('small',t('No portrait with a clear licence was found.','Kein Bildnis mit klarer Lizenz gefunden.'))],
+      portrait:data.pictures[key]?[...figure('./art/people/'+key+'.webp',data.pictures[key],name,data.large.includes(key)&&key).childNodes]:[make('small',t('No portrait with a clear licence was found.','Kein Bildnis mit klarer Lizenz gefunden.'))],
       dates:born+' – '+died,name,text:[[english,german],lives[key]].filter(Boolean).map(text=>t(...text)),
       facts:[[t('Field','Gebiet'),t(...data.groups[group].slice(1))],...homes.length?[[t('Stations','Stationen'),...homes.map(([at,a,b])=>make('div',t(...data.places[at].slice(2))+' · '+(a===b?a:a+'–'+b)))]]:[]],
       heading:t('Inventions and events','Erfindungen und Ereignisse'),
@@ -207,7 +209,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
     if(!section.isConnected)return
     const day=value=>new Date(value+'T12:00').toLocaleDateString(t('en-GB','de-DE'),{day:'numeric',month:'long',year:'numeric'})
     section.querySelector('h2').after(make('small',day(item.first)+' – '+day(item.last)+(item.millions?' · '+item.about():'')))
-    if(item.picture)section.querySelector('p').before(figure(item.src,item.picture.slice(1),t(...item.names)))
+    if(item.picture)section.querySelector('p').before(figure(item.src,item.picture.slice(1),t(...item.names),item.picture[5]&&item.picture[0]))
   }
   function open(item){
     if(!item)return

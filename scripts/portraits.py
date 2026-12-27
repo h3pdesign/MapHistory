@@ -42,7 +42,7 @@ def commons(folder,names,width=330):
         path=os.path.join(folder,'c'+hashlib.md5('|'.join(part).encode()).hexdigest())
         if not os.path.exists(path):
             args=['curl','-s','-m','60','-A','data-build/1.0','https://commons.wikimedia.org/w/api.php']
-            for a in('action=query','prop=imageinfo','iiprop=extmetadata|url|mime',f'iiurlwidth={width}','iiextmetadatalanguage=en',
+            for a in('action=query','prop=imageinfo','iiprop=extmetadata|url|mime|size',f'iiurlwidth={width}','iiextmetadatalanguage=en',
                 'iiextmetadatafilter=LicenseShortName|LicenseUrl|Artist','format=json','redirects=1','titles='+'|'.join('File:'+n for n in part)):
                 args+=['--data-urlencode',a]
             for turn in range(6):
@@ -74,7 +74,7 @@ def fetch(folder,info,whole=False):
         if '/thumb/' not in address:
             def scaled(width):return address.replace('//upload.','//thumb.').replace('/commons/','/commons/thumb/')+'/%dpx-'%width+address.rsplit('/',1)[1]
             # whole takes the file itself instead, which is then a small one. Where Commons refuses it, one of its usual sizes.
-            addresses=[address,scaled(500),scaled(330),scaled(250)] if whole else [scaled(250)]
+            addresses=[address,scaled(960),scaled(500),scaled(330),scaled(250)] if whole else [scaled(250)]
         for address in addresses:
             for turn in range(3):
                 done=subprocess.run(['curl','-s','-m','60','-A','data-build/1.0','-o',path+'.part','-w','%{http_code}',address],capture_output=True,text=True).stdout
@@ -83,6 +83,15 @@ def fetch(folder,info,whole=False):
                 time.sleep(4*turn+2)
         return None
     return path
+
+def scan(path,info):
+    """The picture of fetch in colour. Commons also enlarges small files, which would only add bytes."""
+    from PIL import Image
+    Image.MAX_IMAGE_PIXELS=None
+    picture=Image.open(path).convert('RGBA')
+    picture=Image.alpha_composite(Image.new('RGBA',picture.size,'white'),picture).convert('RGB')
+    if picture.width>info['width']:picture=picture.resize((info['width'],info['height']),1)
+    return picture
 
 def square(picture,cascades,given,side=80):
     """The square around the largest upright face, otherwise the upper middle."""

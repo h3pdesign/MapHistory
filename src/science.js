@@ -6,6 +6,7 @@ import {areas} from './maps.js'
 import {yearName} from './civilisationYears.js'
 import {cultures,fields,filtersOf,matching,periods,placeOf} from './scienceData.js'
 import {fetch} from './files.js'
+import {sharper} from './sharper.js'
 import './science.css'
 
 // Science and discoveries: a timeline with a row for each field, cards with pictures, and a page for each entry.
@@ -191,6 +192,9 @@ export function createScience(leave){
     }
     const filter=(name,change)=>button('sciTag',()=>{detail.close();choose({field:'',culture:'',words:'',...change});bar.querySelector('input').value='';toResults()},name)
     const credit=row[4]&&credits.pictures[row[4].slice(8,-5)],shows=make('div','sciShows',picture)
+    // The card's picture is there at once, the large one follows. A small file keeps its own size.
+    if(credit?.[3])sharper(picture.firstChild,'./science/large/'+row[4].slice(8,-5)+'.avif')
+    else if(credit)picture.classList.add('small')
     if(credit)shows.append(make('p','sciCredit',t('Picture: ','Bild: '),outside('https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(credit[0].replaceAll(' ','_')),credit[0].replace(/\.\w+$/,'')),credit[1]?' · '+credit[1]:'',' · ',credits.licences[credit[2]][1]?outside(credits.licences[credit[2]][1],credits.licences[credit[2]][0]):t('Public domain','Gemeinfrei')))
     // The simplified drawing explains the machine that the picture shows.
     if(row[4]&&row[18])shows.append(Object.assign(make('img','sciDrawing'),{src:'./'+row[18],alt:t('Simplified drawing','Vereinfachte Zeichnung')}))

@@ -88,6 +88,7 @@
 .sciLarge{display:grid;place-items:center;min-height:180px;border-radius:10px;overflow:hidden;background:#e9eeeb}
 .sciLarge img{display:block;width:100%;max-height:min(560px,60dvh);object-fit:contain}
 .sciLarge.drawn img{padding:14px}
+.sciLarge.small img{width:auto;max-width:100%}
 .sciCredit{margin:8px 0 0;font-size:12px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
 .sciCredit a,.sciSource a{color:inherit}
 .sciDrawing{display:block;width:100%;margin-top:14px;padding:10px;border-radius:10px;background:#e9eeeb}

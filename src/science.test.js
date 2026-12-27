@@ -25,6 +25,7 @@ test('every entry of the science section matches its event',()=>{
 test('every picture of the science section exists with author and licence',async()=>{
   for(const row of rows)for(const file of [row[4],row[18]])if(file)await stat(new URL('public/'+file,root))
   for(const row of rows)if(row[4])assert.ok(licences[pictures[row[4].slice(8,-5)][2]],row[1])
+  for(const [name,[,,,large]] of Object.entries(pictures))if(large)await stat(new URL(`public/science/large/${name}.avif`,root))
   for(const [key,image] of startScience){
     assert.ok(rows.some(row=>row[0]+' '+row[1]===key),key)
     await stat(new URL(`public/science/${image}.webp`,root))

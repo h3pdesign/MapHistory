@@ -15,7 +15,7 @@ root = Path(__file__).resolve().parents[1]
 out = root/'public/inventions/plates'
 cache = Path(sys.argv[1]) if len(sys.argv)>1 else None
 known = {f'{year} {title}' for year,title in sqlite3.connect(root/'public/history/events.sqlite').execute('SELECT year,title_en FROM events')}
-WIDEST = 1100
+WIDEST = 1400
 
 def get(url,path):
     subprocess.run(['curl','-sLf','-m','60','--retry','3','--retry-delay','3','-A','data-build/1.0','-o',str(path),url],check=True)
@@ -30,8 +30,10 @@ def scan(name):
             get(re.search(r'https://patentimages[^"]*\.pdf',(cache/'page.html').read_text(errors='ignore'))[0],cache/'scan.pdf')
             subprocess.run(['pdftoppm','-r','300','-gray','-f',page,'-l',page,'-singlefile','-png',cache/'scan.pdf',path.with_suffix('')],check=True)
         return path
-    path = cache/hashlib.md5(name.encode()).hexdigest()
-    if not path.exists():get('https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/'+urllib.parse.quote(name)+'&width=960',path)
+    from portraits import commons,fetch,scan as opened
+    info = commons(cache,[name],1280)[name]
+    path = cache/(hashlib.md5(name.encode()).hexdigest()+'.png')
+    if not path.exists():opened(fetch(cache,info,True),info).save(path)
     return path
 def write(name,cut,path):
     from PIL import Image,ImageChops,ImageDraw

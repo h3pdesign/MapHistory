@@ -5,8 +5,10 @@ python3 scripts/science.py [FOLDER]          with FOLDER also the pictures, whic
 
 The entries stand in data/science.txt, their texts, sources, places and links in public/history. Run it after
 scripts/history.py. With FOLDER it fetches the files named in data/science-pictures.txt from Wikimedia Commons, only
-those in the public domain or under CC0, CC BY or CC BY-SA, writes public/science/NAME.webp and puts their authors and
-licences into public/science/pictures.json. Answers and downloads stay in FOLDER.
+those in the public domain or under CC0, CC BY or CC BY-SA, and writes public/science/NAME.webp for the cards and
+public/science/large/NAME.avif for the page of an entry, unless the file on Commons is hardly larger than the card. Their
+authors and licences go into public/science/pictures.json, with a 1 behind those that have a large picture. Answers and
+downloads stay in FOLDER.
 
 Columns of a row: year, English title, field, culture, picture or 0, German title, 1 if the year is exact, longitude,
 latitude, place in English and German, text in English and German, address and name of the source, people [English,
@@ -31,10 +33,9 @@ def read(kind):
 
 def pictures(cache,chosen):
     from concurrent.futures import ThreadPoolExecutor
-    from PIL import Image
-    from portraits import FREE,commons,fetch,plain
-    Image.MAX_IMAGE_PIXELS = None
-    found = commons(cache,list(dict.fromkeys(chosen.values())),500)
+    from portraits import FREE,commons,fetch,plain,scan
+    found = commons(cache,list(dict.fromkeys(chosen.values())),1280)
+    (folder/'large').mkdir(exist_ok=True)
     licences,shown = [],{}
     def save(item):
         name,file = item
@@ -42,18 +43,24 @@ def pictures(cache,chosen):
         meta = info['extmetadata']
         licence = meta['LicenseShortName']['value']
         assert FREE.match(licence),(file,licence)
-        picture = Image.open(fetch(cache,info,True)).convert('RGBA')
-        picture = Image.alpha_composite(Image.new('RGBA',picture.size,'white'),picture).convert('RGB')
-        picture.thumbnail((480,480))
-        picture.save(folder/(name+'.webp'),quality=58,method=6)
+        picture = scan(fetch(cache,info,True),info)
+        # A card is 4 to 3 and crops the picture, so the picture has to cover 480 by 360 pixels.
+        cover = max(480/picture.width,360/picture.height)
+        card = picture.resize((round(picture.width*cover),round(picture.height*cover)),1) if cover<1 else picture
+        card.save(folder/(name+'.webp'),quality=58,method=6)
+        large = folder/'large'/(name+'.avif')
+        picture.thumbnail((880,1120),1)
+        sharper = picture.width>card.width*1.2
+        if sharper:picture.save(large,quality=50)
+        else:large.unlink(missing_ok=True)
         author = plain(re.sub(r'\(?\S+@\S+\)?','',meta.get('Artist',{}).get('value','')))
         author = re.sub(r'No machine-readable author provided\. (.+?) assumed.*',r'\1',author).replace(' ,',',')
-        return name,info['title'],author,[licence,meta.get('LicenseUrl',{}).get('value','')]
+        return name,info['title'],author,[licence,meta.get('LicenseUrl',{}).get('value','')],sharper
     with ThreadPoolExecutor(3) as pool:
-        for name,title,author,licence in pool.map(save,chosen.items()):
+        for name,title,author,licence,sharper in pool.map(save,chosen.items()):
             if licence not in licences:licences.append(licence)
-            shown[name] = [title,author,licences.index(licence)]
-    for file in folder.glob('*.webp'):
+            shown[name] = [title,author,licences.index(licence),*[1]*sharper]
+    for file in [*folder.glob('*.webp'),*folder.glob('large/*')]:
         if file.stem not in chosen:file.unlink()
     write('pictures',{'licences':licences,'pictures':shown})
 
