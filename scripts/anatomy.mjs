@@ -75,8 +75,8 @@ function smooth([points,corners],times,gently=()=>1){
   }
   return [points,corners]
 }
-/** Where the skin is smoothed fully: not at the head, which was measured finely. */
-const plain=(x,y)=>y>1480?.05:y>1440?1-(y-1440)/40*.95:1
+/** Where the skin is smoothed fully: not at head, hands and feet, which are wrapped finely. */
+const plain=(x,y)=>1-.95*Math.max(0,Math.min(1,Math.max((y-1440)/40,Math.min((850-y)/40,(Math.abs(x)-205)/12),(130-y)/40)))
 /** The scalp under the measured hair, a little above the skin, so that no bald patch shows between the strands. */
 function scalp(){
   const near=new Set,cell=8,key=(x,y,z)=>Math.round(x/cell)+','+Math.round(y/cell)+','+Math.round(z/cell),[hair]=read(taken.hair[0]),[points,corners]=smooth(read(skin),100,plain)
@@ -97,10 +97,10 @@ for(const {id:layer} of layers){
     // The shapes of a part are thinned one by one, then joined.
     const all=[],tri=[]
     for(const [points,corners] of [...hand[id]?[closed[id]?weld(hand[id]()):hand[id]()]:[],...(taken[id]||[]).map(file=>file===skin?smooth(read(file),100,plain):read(file))]){
-      // The face keeps ten times as much as the rest of the skin. The points between the two stay where they are.
-      const face=id==='skin'&&corners.length>1e6?corners.map((_,i)=>{const t=(i-i%3),z=points[corners[t]*3+2],y=points[corners[t]*3+1];return y>1455&&z>90?1:0}):null
+      // Face, hands and feet keep more than the rest of the skin. The points between the two stay where they are.
+      const face=id==='skin'&&corners.length>1e6?corners.map((_,i)=>{const t=i-i%3,[x,y,z]=points.subarray(corners[t]*3,corners[t]*3+3);return y>1455&&z>90?1:y<850&&Math.abs(x)>215||y<110?2:0}):null
       const thin=(corners,error,...more)=>simple.simplify(corners,points,3,0,error,['ErrorAbsolute','Prune',...more])[0]
-      const kept=face?[...thin(corners.filter((_,i)=>face[i]),.1,'LockBorder'),...thin(corners.filter((_,i)=>!face[i]),loose.skin,'LockBorder')]:thin(corners,finer[id]||loose[layer])
+      const kept=face?[...thin(corners.filter((_,i)=>face[i]===1),.1,'LockBorder'),...thin(corners.filter((_,i)=>face[i]===2),.18,'LockBorder'),...thin(corners.filter((_,i)=>!face[i]),loose.skin,'LockBorder')]:thin(corners,finer[id]||loose[layer])
       const base=all.length/3;for(const v of points)all.push(v);for(const i of kept)tri.push(i+base)
     }
     const points=new Float32Array(all),corners=new Uint32Array(tri),[order,n]=pack.reorderMesh(corners,true,true),low=[1e9,1e9,1e9],high=[-1e9,-1e9,-1e9]

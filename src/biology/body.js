@@ -47,11 +47,11 @@ export function bodyStage(host,{label,rests,change,still,only}={}){
       const {layer:own}=m.userData,mine=id===chosen||id==='coronary'&&chosen==='heart',skin=own==='skin',ghost=closed[id]||skin&&closed[chosen]?false:skin?deep||chosen&&!mine:chosen&&!mine&&!(own===home&&(own==='female'||own==='male')) // These organs are understood together.
       m.visible=on.has(own)&&(!only||only.includes(id))&&(!closed[id]||!deep&&closed[id]===(goal?'woman':'man'))&&(!single[id]||single[id]===(goal?'woman':'man'))
       const material=m.material
-      const glass=skin&&ghost||!!ghost
+      const veil=id==='breasts'&&!mine,glass=veil||skin&&ghost||!!ghost
       if(material.userData.glass!==glass){
         material.dispose()
         const colour=tint[id]||layers.find(l=>l.id===own).colour
-        m.material=glass?glassy(new T.MeshStandardMaterial({color:colour,transparent:true,depthWrite:false,roughness:.5,opacity:skin?.55:.38}))
+        m.material=glass?glassy(new T.MeshStandardMaterial({color:colour,transparent:true,depthWrite:false,roughness:.5,opacity:veil?1.4:skin?.55:.38}))
           :tissue(new T.MeshPhysicalMaterial({color:colour,roughness:own==='bones'?.62:own==='skin'?.6:.44,clearcoat:own==='bones'||own==='skin'?0:.3,clearcoatRoughness:.4,sheen:own==='skin'?.4:0,sheenColor:new T.Color('#ffb59a')}),look(own,id))
         m.material.userData.glass=glass
       }
