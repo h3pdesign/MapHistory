@@ -8,10 +8,10 @@ float hash3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+
 float soft3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
   return mix(mix(mix(hash3(i),hash3(i+vec3(1,0,0)),f.x),mix(hash3(i+vec3(0,1,0)),hash3(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash3(i+vec3(0,0,1)),hash3(i+vec3(1,0,1)),f.x),mix(hash3(i+vec3(0,1,1)),hash3(i+vec3(1,1,1)),f.x),f.y),f.z);}`
 /**
- * Weathered stone. joints are width and height of its blocks. With carved, a texture made by scripts/sculpt, red and green are the direction of
+ * Weathered stone. joints are width and height of its blocks, fine makes the grain smaller for small works. With carved, a texture made by scripts/sculpt, red and green are the direction of
  * the surface and blue the light in the depths.
  */
-export function stone({colour='#e4dccb',stain='#a58f6f',rough=.72,joints,carved,grain=1}={}){
+export function stone({colour='#e4dccb',stain='#a58f6f',rough=.72,joints,carved,grain=1,fine=1}={}){
   const m=new T.MeshStandardMaterial({color:colour,roughness:rough,normalMap:carved||null}),v=n=>n.toFixed(4)
   m.onBeforeCompile=s=>{
     s.uniforms.uStain={value:new T.Color(stain)}
@@ -24,17 +24,29 @@ export function stone({colour='#e4dccb',stain='#a58f6f',rough=.72,joints,carved,
     s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vAt;varying vec3 vWay;uniform vec3 uStain;float depths=1.;${noise}`)
       .replace('#include <normal_fragment_maps>',carved?`vec3 q=texture2D(normalMap,vNormalMapUv).xyz;vec2 b=q.xy*2.-1.;depths=q.z;normal=normalize(tbn*vec3(b,sqrt(max(.04,1.-dot(b,b)))));`:'')
       .replace('#include <color_fragment>',`#include <color_fragment>
-        vec3 face=abs(normalize(vWay));float cloud=soft3(vAt*.9)*.55+soft3(vAt*3.7)*.3+soft3(vAt*vec3(15.,6.,15.))*.15;
+        vec3 face=abs(normalize(vWay));vec3 vein=vAt*${v(fine)};float cloud=soft3(vein*.9)*.55+soft3(vein*3.7)*.3+soft3(vein*vec3(15.,6.,15.))*.15;
         ${carved?'float deep=texture2D(normalMap,vNormalMapUv).z;':'float deep=1.;'}
         diffuseColor.rgb=mix(diffuseColor.rgb,uStain,clamp((cloud-.42)*.9,0.,.42)+(1.-deep)*.3);
-        diffuseColor.rgb*=.93+.14*soft3(vAt*vec3(42.,42.,42.))*${v(grain)};
+        diffuseColor.rgb*=.93+.14*soft3(vein*42.)*${v(grain)};
         ${joints?`{vec2 w=face.y>.7?vAt.xz:vec2(face.x>face.z?vAt.z:vAt.x,vAt.y);float row=floor(w.y/${v(joints[1])});w.x+=mod(row,2.)*${v(joints[0]/2)};
           vec2 e=min(fract(w/vec2(${v(joints[0])},${v(joints[1])})),1.-fract(w/vec2(${v(joints[0])},${v(joints[1])})))*vec2(${v(joints[0])},${v(joints[1])});
           float line=min(e.x,e.y),px=fwidth(w.x)+fwidth(w.y);diffuseColor.rgb*=1.-.4*(1.-smoothstep(.004,.006+px,line))*min(1.,.012/max(px,.004));
           diffuseColor.rgb*=.95+.1*hash3(vec3(floor(w.x/${v(joints[0])}),row,3.));}`:''}`)
       .replace('#include <aomap_fragment>','reflectedLight.indirectDiffuse*=depths;reflectedLight.directDiffuse*=mix(.5,1.,depths);reflectedLight.indirectSpecular*=depths;')
   }
-  m.customProgramCacheKey=()=>JSON.stringify([!!carved,joints,grain])
+  m.customProgramCacheKey=()=>JSON.stringify([!!carved,joints,grain,fine])
+  return m
+}
+/** Painted and gilded wood, for statues with colours. worn lets the ground show through on the edges and in the depths. */
+export function painted({worn=.5,fine=4}={}){
+  const m=new T.MeshStandardMaterial({vertexColors:true,metalness:1,roughness:1})
+  m.onBeforeCompile=s=>{
+    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec2 gilt;varying vec2 vGilt;varying vec3 vAt;').replace('#include <begin_vertex>','#include <begin_vertex>\nvGilt=gilt;vAt=position;')
+    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec2 vGilt;varying vec3 vAt;${noise}`)
+      .replace('#include <color_fragment>',`#include <color_fragment>\nfloat age=soft3(vAt*${(fine*2).toFixed(2)})*.6+soft3(vAt*${(fine*11).toFixed(2)})*.4;diffuseColor.rgb*=1.-${worn.toFixed(2)}*.6*smoothstep(.45,.8,age);`)
+      .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=clamp(vGilt.y+(age-.5)*.25,.08,1.);').replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=vGilt.x;')
+  }
+  m.customProgramCacheKey=()=>'painted'+worn+fine
   return m
 }
 /** A moulding along a path of [x,z]: profile are [out,y] from bottom to top, out to the right of the way. */
@@ -104,11 +116,18 @@ export function ionic(high,r,flutes=20){
   return merged(parts)
 }
 /** The same geometry in many places: [x,y,z,turn in degrees,scale]. */
-export function many(geometry,material,places,mirror){
+export function many(geometry,material,places){
   const mesh=new T.InstancedMesh(geometry,material,places.length),o=new T.Object3D()
-  places.forEach(([x,y,z,turn=0,s=1],i)=>{o.position.set(x,y,z);o.rotation.y=turn*Math.PI/180;o.scale.set(s*(mirror?-1:1),s,s);o.updateMatrix();mesh.setMatrixAt(i,o.matrix)})
+  places.forEach(([x,y,z,turn=0,s=1],i)=>{o.position.set(x,y,z);o.rotation.y=turn*Math.PI/180;o.scale.setScalar(s);o.updateMatrix();mesh.setMatrixAt(i,o.matrix)})
   mesh.castShadow=mesh.receiveShadow=true
   return mesh
+}
+/** The mirror image of a statue. */
+export function flipped(geometry){
+  const g=geometry.clone(),{position:p,normal:n}=g.attributes,i=g.index.array
+  for(let k=0;k<p.count;k++){p.setX(k,-p.getX(k));n.setX(k,-n.getX(k))}
+  for(let k=0;k<i.length;k+=3)[i[k+1],i[k+2]]=[i[k+2],i[k+1]]
+  return g
 }
 export const solid=(geometry,material)=>{const m=new T.Mesh(geometry,material);m.castShadow=m.receiveShadow=true;return m}
 
@@ -135,14 +154,23 @@ export function reliefWall(relief,{corner:[x,y,z],way:[a,b],long,high,rows:[r0,r
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(nor,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setAttribute('tangent',new T.Float32BufferAttribute(tan,4));g.setIndex(index)
   return g
 }
-/** The statues that pack() of scripts/sculpt/figure.py put into one file. */
-export async function loadStatues(name){
+/**
+ * The statues that pack() of scripts/sculpt/figure.py put into one file. With colours in the file, palette is a list of [colour,metal from 0 to 1,roughness],
+ * and the material is painted().
+ */
+export async function loadStatues(name,palette){
+  const inks=palette?.map(([colour,metal=0,rough=.6])=>[...new T.Color(colour).toArray(),metal,rough])
   const r=await fetch(`./art/models/${name}.bin`);if(!r.ok)throw Error(name)
-  const buffer=await r.arrayBuffer(),head=new Float32Array(buffer,0,1+6*new Float32Array(buffer,0,1)[0]),list=[];let o=head.byteLength
-  for(let i=0;i<head[0];i++){
-    const [n,f,x,y,z,span]=head.subarray(1+i*6),p=new Uint16Array(buffer,o,n*3),index=new Uint16Array(buffer,o+n*6,f*3),nor=new Int8Array(buffer,o+n*6+f*6,n*3)
-    o+=n*6+f*6+n*3;o+=(4-(n*6+f*6+n*3)%4)%4
-    const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(Float32Array.from(p,(v,k)=>v/65535*span+[x,y,z][k%3]),3));g.setAttribute('normal',new T.BufferAttribute(nor,3,true));g.setIndex(new T.BufferAttribute(index,1));list.push(g)
+  const buffer=await r.arrayBuffer(),count=Math.abs(new Float32Array(buffer,0,1)[0]),head=new Float32Array(buffer,0,1+6*count),list=[],shades=head[0]<0?1:0;let o=head.byteLength
+  for(let i=0;i<count;i++){
+    const [n,f,x,y,z,span]=head.subarray(1+i*6),p=new Uint16Array(buffer,o,n*3),index=new Uint16Array(buffer,o+n*6,f*3),nor=new Int8Array(buffer,o+n*6+f*6,n*3),ink=shades&&new Uint8Array(buffer,o+n*9+f*6,n)
+    const long=n*(9+shades)+f*6;o+=long+(4-long%4)%4
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(Float32Array.from(p,(v,k)=>v/65535*span+[x,y,z][k%3]),3));g.setAttribute('normal',new T.BufferAttribute(nor,3,true));g.setIndex(new T.BufferAttribute(index,1))
+    if(ink){
+      const c=new Float32Array(n*3),m=new Float32Array(n*2);for(let k=0;k<n;k++){const q=inks[ink[k]];c.set(q.slice(0,3),k*3);m.set(q.slice(3),k*2)}
+      g.setAttribute('color',new T.BufferAttribute(c,3));g.setAttribute('gilt',new T.BufferAttribute(m,2))
+    }
+    list.push(g)
   }
   return list
 }

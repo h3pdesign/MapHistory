@@ -20,6 +20,7 @@ import {wonderGroups,wonderLinks,wonderName,wonderSources,wonderText,wonders} fr
 import {century,grouped,tileWall} from './tileWall.js'
 import {sizeSlider} from './museum.js'
 import {shipMuseum} from './shipMuseum.js'
+import {fullScreenButton,leaveFullScreen} from './fullScreen.js'
 import {landLevel,shipLevel,sureMark} from './certainty.js'
 import './shipRegister.css'
 
@@ -399,7 +400,7 @@ export function createShips(leave){
     if(text)card.title=t(...text)
     return card
   }
-  function quiet(){stage?.dispose();stage=null;clear?.();clear=null;turn++}
+  function quiet(){leaveFullScreen();stage?.dispose();stage=null;clear?.();clear=null;turn++}
   /** Opens the page of a special, from src/shipSpecials.js. */
   async function showSpecial(id){
     leaving()
@@ -455,7 +456,7 @@ export function createShips(leave){
       stage.view(8,6,1.04,false)}
       host.classList.add('ready')
       if(weapons.length)host.parentElement.querySelector('figcaption').append(make('span','stageWeapons',`${t('In front','Davor')}: ${beside.map(o=>t(...o.n)).join(', ')}, ${stage.times>1?t(`drawn ${stage.times} times larger than the model`,`${stage.times}-mal größer gezeichnet als das Modell`):t('at the same scale as the model','im selben Maßstab wie das Modell')}`))
-      host.append(modelTools(stage,{id:s.id,drive,guns:true}))
+      host.append(modelTools(stage,{id:s.id,drive,guns:true}),fullScreenButton(host.parentElement))
       modelParts(stage,partEntry(s,d),host.parentElement)
     }catch(e){console.warn(e);host.parentElement.classList.add('flat')}
   }
