@@ -882,7 +882,7 @@ Adventure | devo | 1924-06-18 | 1927-05 | sold 1947-07
 @sgr https://www.navypedia.org/ships/uk/brit_ss_grampus.htm Navypedia, Grampus class
 @sxx https://www.navypedia.org/ships/uk/brit_ss_x.htm Navypedia, X-craft
 @aamc https://www.navypedia.org/ships/uk/brit_aux_amc.htm Navypedia, Armed merchant cruisers
-@eind http://www.navypedia.org/ships/india/in_es_sutlej.htm Navypedia, Sutlej class of India
+@eind https://www.navypedia.org/ships/india/in_es_sutlej.htm Navypedia, Sutlej class of India
 @st1 https://uboat.net/allies/warships/class/53.html uboat.net, T class submarines
 @ebat https://navyhistory.au/bathurst-class-minesweepers-corvettes/ Naval Historical Society of Australia, Bathurst class
 @svv https://uboat.net/allies/warships/ship/3585.html uboat.net, HMS Venturer
@@ -1079,7 +1079,7 @@ St. Laurent | vick | 1931-09-29 | 1932-04 | scrap 1945-11
 Fraser | vick | 1931-09-29 | 1932-04 | coll 1940-06-25
 Restigouche | port | 1931-09-30 | 1932-06 | scrap 1945-11
 Ottawa | port | 1931-09-30 | 1932-05 | sub 1942-09-14
-Assiniboine | whit | 1931-10-29 | 1932 | wreck 1945-11-10
+Assiniboine | whit | 1931-10-29 | 1931-10 | wreck 1945-11-10
 
 ! britain white
 = destroyer | hero36 | Destroyer, E and F classes | Zerstörer, E- und F-Klasse | 100.3 x 10.1 | 145 | deff
@@ -1370,8 +1370,8 @@ Alacrity | denn | 1944-09-01 | 1945-04 | scrap 1956-09
 rig Turbines, 19 knots | Turbinen, 19 Knoten
 arms 6x4in 3t2;2x20mm aa;4x0.5in aa
 ? Built in Scotland and England for the Royal Indian Navy | In Schottland und England für die Königlich Indische Marine gebaut
-Sutlej | denn | 1940-10-01 | 1941-04 | surv 1955, struck 1983
-Jumna | denn | 1940-11-16 | 1941-05 | surv 1957, struck 1983
+Sutlej | denn | 1940-10-01 | 1941-04 | struck 1983
+Jumna | denn | 1940-11-16 | 1941-05 | struck 1983
 Narbada | thor | 1942-11-21 | 1943-04 | pak 1948-10
 Godavari | thor | 1943-01-21 | 1943-06 | pak 1948-10
 
@@ -1391,7 +1391,7 @@ arms 3x4in aa;4x0.5in aa
 Yarra | cock | 1935-03-28 | 1936-01 | ships 1942-03-04
 Swan | cock | 1936-03-28 | 1937-01 | sold 1964-06
 Parramatta | cock | 1939-06-18 | 1940-04 | sub 1941-11-27
-Warrego | cock | 1940-02-10 | 1940-08 | surv 1955, scrap 1965-04
+Warrego | cock | 1940-02-10 | 1940-08 | scrap 1965-04
 
 ! britain white
 = coast | yarra36 | Sloop, Grimsby class | Sloop, Grimsby-Klasse | 81.2 x 11 | 100 | egri
