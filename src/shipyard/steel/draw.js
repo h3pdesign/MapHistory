@@ -162,6 +162,7 @@ export function steelDraw(ship){
     for(const [q,y,z,r] of balls)if(Math.abs(q-x)<r)above.push(part('directors',ring(y,z,r,{f:PALE,w:.6})))
     for(const [q,y,z] of lamps)if(Math.abs(q-x)<1)above.push(part('searchlights',lamp(y,z-.6)))
     for(const [q,y,z,l] of craft)if(Math.abs(q-x)<l*.45)above.push(part('boats',area([[-1.2,1.3],[-1,.3],[0,0],[1,.3],[1.2,1.3]].map(([a,b])=>[y+a,z+b]),'#e6cfa3',{w:.5})))
+    if(c.turntable){const [f,foot,top,ahead=0]=c.turntable;if(Math.abs(X(f)-x)<2)above.push(part('catapult',box(-2,Z(foot),2,Z(top)-1.25,PALE,{w:.5})));if(Math.abs(X(f)+ahead-x)<6)above.push(part('catapult',box(-.6,Z(top)-.85,.6,Z(top),PALE,{w:.5})))}
     for(const [k,q,y,z] of planes)if(Math.abs(q-x)<1.5)above.push(part('plane',box(y-5.4,z+2.2,y+5.4,z+2.45,'#8295a8',thin),ring(y,z+2.7,.7,{f:'#8295a8',w:.5}),box(y-.45,z-.2,y+.45,z+.6,PALE,thin)))
     for(const g of guns)if(g!==gun&&Math.abs(g.x-x)<Math.max(1,g.d[0]*.4))above.push(part(g.id,gunFront(g.y,g.z,g.d,g.own,Math.sign(g.y)||1)))
     const tower=!gun?'':[part('barbette',both(s=>box(s*((pitHere?.r??gun.d[1]/2)-(pitHere?.wall??.3)),pitHere?.floors.at(-1)??top,s*(pitHere?.r??gun.d[1]/2),gun.z+.1,BOOT,{w:.3}))),
@@ -189,6 +190,7 @@ export function steelDraw(ship){
     for(const [x,y,z,r] of balls)list.push([z+r,part('directors',ring(x,y,r,{f:PALE,w:.6}))])
     for(const [x,y,z] of lamps)list.push([z+1,part('searchlights',ring(x,y,1,{f:DIM,w:.4}),ring(x,y,.68,{f:'#f8f4dc',w:.4}))])
     for(const [x,y,z,l] of craft)list.push([z+1,part('boats',area([[x-l/2,y-l*.09],[x+l*.25,y-l*.11],[x+l/2,y],[x+l*.25,y+l*.11],[x-l/2,y+l*.09]],'#e6cfa3',{w:.5}),many(span(x-l*.35,x+l*.3,1.3).map(q=>[[q,y-l*.07],[q,y+l*.07]]),{w:.3}))])
+    if(c.turntable){const at=X(c.turntable[0]),x=at+(c.turntable[3]||0);list.push([Z(c.turntable[2]),part('catapult',ring(at,0,2.3,{f:DIM,w:.4}),box(at-1.2,-3,at+1.2,3,PALE,{w:.4}),box(x-6,-.6,x+6,.6,PALE,{w:.5}),many(span(x-5,x+5,1).map(q=>[[q,-.6],[q,.6]]),{w:.25}))])}
     for(const [k,x,y,z,turn] of planes)list.push([z+4,part('plane',planeAbove(k,x,y,turn))])
     for(const s of struts){const [a,b]=s;if(Math.hypot(a[0]-b[0],a[1]-b[1])>1.4)list.push([Math.max(a[2],b[2]),part(strutId(s),(a[1]||b[1]?both(k=>k):[1]).map(k=>bar([a[0],k*a[1]],[b[0],k*b[1]],Math.max(.14,s[2]+s[3]),DIM,{w:.3})))])}
     for(const q of masts)list.push([q.top,part('masts',ring(q.x,0,.42,{f:DIM,w:.5}))])
@@ -259,7 +261,7 @@ export function steelDraw(ship){
         part('shells',p.shells.flatMap(z=>both(s=>span(0,Math.floor((p.r-p.wall-p.stalk-.65)/.5),1).map(i=>shellAt(s*(p.stalk+.35+i*.5),z+.05,shell.r,shell.l))))),part('charges',p.charges.flatMap(z=>both(s=>span(0,Math.floor((p.r-p.wall-p.stalk-.65)/.5),1).map(i=>box(s*(p.stalk+.35+i*.5)-.17,z+.05,s*(p.stalk+.35+i*.5)+.17,z+1.45,'#c7ad5a',{w:.12}))))),
         `<g transform="translate(0 ${n(-up*10)})">${[part('turret',area(skin,SHELL,{w:.35}),area(hollow,ROOM,{w:.2}),man(back[0][0]*.62,hh*.1),man(back[0][0]*.3,hh*.1)),part('gun',bar([-l*.12,axis],[l*.42+reach*.2,axis],r*3,GUN,{w:.22}),bar([l*.42+reach*.2,axis],[l*.42+reach*.5,axis],r*2.4,GUN,{w:.22}),bar([l*.42+reach*.5,axis],[muzzle(g.d),axis],r*1.75,GUN,{w:.22}),line([[-l*.1,axis],[muzzle(g.d),axis]],{w:.16,c:PALE}),ring(l*.22,axis,.75,{f:SIDE,w:.22}))].join('')}</g>`]),
       big(15,1590,430,[part('shells',shell.kinds.map(([len,f],i)=>[shellAt(i*1.15,0,shell.r,len,f),line([[i*1.15-shell.r,.16],[i*1.15+shell.r,.16]],{w:.35,c:'#c9a24b'})])),part('charges',shell.charge.map(([len,rr],i)=>box(shell.kinds.length*1.15+i*.75-rr,0,shell.kinds.length*1.15+i*.75+rr,len,i%2?'#d9c9a0':'#c9a24b',{w:.12}))),man(-1.2,0),ruler(-1.8,-.25,4,1,.12,1.6)]),
-      planes[0]?big(4.6,1960,705,[part('plane',planeSide(planes[0][0],0,0)),man(-6.8,0),ruler(-5,-.8,10,2,.35,5)]):'',
+      planes[0]?big(4.6,1960,750,[part('plane',planeSide(planes[0][0],0,0)),man(-6.8,0),ruler(-5,-.8,10,2,.35,5)]):'',
       big(6,1440,1240,[part('propeller',screw(0,screws[0].r,screws[0].r,screws[0].blades||3)),man(screws[0].r+1.2,0)]),
       big(Math.min(6,38/(rudders[0].z2-rudders[0].z)),1990,1240,[part('rudder',area(rudders[0].side.map(([a,b])=>[a-rudders[0].x-2,b-rudders[0].z]),DIM,{w:.3})),man(-4.4,0)])])
   }
