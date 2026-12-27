@@ -117,7 +117,7 @@ The **Start** tab or the Orbiseum logo returns to the start page. Each section a
 | Museum of battles: a table model of every battle | [`#battlefields`](https://h3pdesign.github.io/MapHistory/#battlefields) |
 | Museum of castles and palaces: table models in halls by age, and the parts of a castle | [`#castles`](https://h3pdesign.github.io/MapHistory/#castles) |
 | Napoleon museum: paintings, objects in 3D, the 26 marshals and the march on Moscow | [`#napoleon`](https://h3pdesign.github.io/MapHistory/#napoleon) |
-| Museum of the Enlightenment: ten halls, 31 journeys to travel along and Schiller's room with a paper theatre | [`#aufklaerung`](https://h3pdesign.github.io/MapHistory/#aufklaerung) |
+| Museum of the Enlightenment: eleven halls, 31 journeys to travel along, Schiller's room with a paper theatre, a critical room on the French Revolution with Georg Forster, and the circle of Weimar and Jena year by year | [`#aufklaerung`](https://h3pdesign.github.io/MapHistory/#aufklaerung) |
 | Museum of writers: portraits, books and a room for Theodor Fontane | [`#writers`](https://h3pdesign.github.io/MapHistory/#writers) |
 | Museum of biology: famous animals, the human body and the beginning of life | [`#biology`](https://h3pdesign.github.io/MapHistory/#biology) |
 | Museum of chemistry: all 118 elements in 3D, a laboratory, and a table to combine them | [`#chemistry`](https://h3pdesign.github.io/MapHistory/#chemistry) |
