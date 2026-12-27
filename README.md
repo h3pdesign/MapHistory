@@ -160,12 +160,8 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Art and music](docs/art-and-music.md) | Works, artists and musicians: choice, sources, limits and format |
 | [Museum of battles](docs/battles.md#museum-of-battles) | Table models of all battles: how they are made, halls and pictures |
 | [Napoleon museum](docs/napoleon-museum.md) | Halls from Corsica to St Helena: pictures, objects, the march on Moscow, sources, and how to add a piece |
-<<<<<<< HEAD
 | [Museum of the World Wars](docs/world-wars-museum.md) | Its halls, the numbers of the dead, sources, rules, and how to add a picture or a theme |
-| [Museum of chemistry](docs/chemistry.md) | The elements and the laboratory: sources of all values, how the specimens are made, and how to add an experiment |
-=======
 | [Museum of chemistry](docs/chemistry.md) | The elements, the laboratory and the table for combining: sources of all values, how the specimens are made, and how to add an experiment |
->>>>>>> origin/main
 | [Museum of the Enlightenment](docs/enlightenment-museum.md) | Halls, journeys and Schiller's room: where people, pictures and texts come from, and how to add one |
 | [Museum of writers](docs/writers.md) | Who is shown, sources, how to add a writer, Fontane's room |
 | [Museum of biology](docs/biology.md) | Famous animals, the human body and the beginning of life: sources, how the models are made, and how to add an animal |
