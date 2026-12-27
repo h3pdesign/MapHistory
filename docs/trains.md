@@ -30,4 +30,4 @@ The models are drawn in the browser, so there is nothing to load but a small pic
 - No source with a figure was found for the length of Locomotion No. 1, the Crampton, the Jupiter, the Darjeeling engine and the Norfolk and Western class J, and for the top speed of the Jupiter, the Darjeeling engine and the Big Boy. Their pages leave these rows out.
 - Long trains are shown by their leading car. The Flying Hamburger has both of its cars, the Siemens railway one of its three carriages.
 - Parts of the texts follow general knowledge: the Rheingold, the run of the Zephyr from Denver, the first days of the Shinkansen, TGV and ICE, and the accident at Eschede.
-- Apple TV has no trains.
+- Apple TV shows the same models and facts. `rolling()` in `src/tv/stand.js` works out 40 places of each wheel and rod on one round, and the app moves between them.
