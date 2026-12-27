@@ -97,3 +97,7 @@ The Apple TV app builds the castles with this same code (`src/tv/castles.js`), s
 ## Credits
 
 The office of the state stands in `sources` by itself: Bavaria CC BY 4.0, Mecklenburg-Vorpommern CC BY 4.0, Baden-Württemberg, Brandenburg, Rhineland-Palatinate and Saxony Datenlizenz Deutschland Namensnennung 2.0. Switzerland: name swisstopo. Czechia (ČÚZK) and Austria (BEV): CC BY 4.0. Scottish Public Sector LiDAR: Open Government Licence v3.0, except the point clouds of phase 2, which are non-commercial and not used. Welsh Government LiDAR 2020-2023: Open Government Licence v3.0. France: IGN, LiDAR HD, BD TOPO and BD ORTHO, Licence Ouverte 2.0.
+
+## A town below a castle
+
+Heidelberg shows its old town. `scripts/heidelberg_town.py EXTRACTS TILES` writes `src/castles/towns/heidelberg.js`: a ground grid of 20 m and the roofs of the state's 3D survey (LoD2), the houses before the fire of 1693, which are invented along the old lanes, plain houses beyond the old town, the river, and the walls from the plan `data/plans/heidelbergcity.txt`. `src/castles/heidelbergTown.js` wraps the castle in `aboveTown({...})` and draws them by year, with bridges, gates and churches by hand. All bodies are `loose`. The town and the castle together must stay below the limit of 420,000 triangles in `src/castles.test.js`.
