@@ -131,7 +131,7 @@ export function ankylosaurus(){
   const c='#6f6248',spine=[[-1.9,1.5,0,.62,1.35],[-.9,1.5,0,.76,1.5],[.3,1.42,0,.74,1.45],[1.2,1.32,0,.52,1.25]],plate='#8d7c5a',look={colour:plate,rough:.8,coat:{kind:'scale',size:.05},both:true},knob=(bone,x,y,z,r,look2=look)=>[bone,new Knob(1,14,7,0,PI*2,0,PI/2).scale(r*1.15,r*.6,r).rotateX(Math.atan2(z,.75)).rotateZ(.12).translate(x,y,z),look2]
   const out=[]
   // Rows of plates over the back, the greatest in the middle, spikes along the flanks.
-  for(let i=0;i<9;i++)for(let j=0;j<4;j++){const x=1.35-i*.4+(j%2)*.2,k=min(1,(x+2.6)/1.2,(1.9-x)/1),w=[1.25,1.35,1.5,1.45,1.35,1.2][min(5,max(0,Math.round((x+2.2)/.7)))],r=.5+.26*max(0,k),a=.16+j*.36,y=1.44+r*cos(a)*.97,z=r*w*sin(a)*.98;out.push(knob(x>.2?'chest':'body',x,y,z,(.17-j*.012)*(.7+.3*k)))}
+  for(let i=0;i<9;i++)for(let j=0;j<4;j++){const x=1.15-i*.38+(j%2)*.2,k=min(1,(x+2.6)/1.2,(1.9-x)/1),n=max(1,spine.findIndex(p=>p[0]>=x)<0?3:spine.findIndex(p=>p[0]>=x)),u=max(0,(x-spine[n-1][0])/(spine[n][0]-spine[n-1][0])),[,cy,,r,w]=spine[n-1].map((v,c)=>v+(spine[n][c]-v)*min(1,u)),a=.16+j*.36,y=cy+r*cos(a)*.97,z=r*w*sin(a)*.98;out.push(knob(x>.2?'chest':'body',x,y,z,(.17-j*.012)*(.7+.3*k)))}
   for(let i=0;i<8;i++){const x=1.2-i*.46;out.push([x>.2?'chest':'body',horn([[x,1.3,.86-abs(x+.4)*.13,.13],[x-.06,1.26,1.05-abs(x+.4)*.13,.09],[x-.16,1.25,1.26-abs(x+.4)*.14,.01]],10,8).scale(1,1,1),{...look,both:true}])}
   for(let i=0;i<5;i++)out.push(knob(i<2?'tail':'tailLow',-2.6-i*.36,1.62-i*.12,.15-i*.018,.12-i*.012))
   return beast({colour:c,belly:'#a8956d',fine:170,muscle:.8,face:{lips:.3,brow:1.3},spine,neck:[[1.45,1.25,0,.42,1.1],[1.8,1.15,0,.33,1.1],[2,1.1,0,.3,1.15]],head:[[2.1,1.1,0,.29,1.25],[2.35,1.04,0,.25,1.25],[2.62,.92,0,.18,1.2],[2.72,.88,0,.15,1.15]],jaw:[[2.2,.86,0,.2,1.15],[2.5,.76,0,.12,1.2],[2.65,.74,0,.09,1.2]],
@@ -318,8 +318,8 @@ export function orca(){
     coat:{size:.09,paint(x,y,z,q){
       // The white of the chin, the belly with its two arms, and the patch behind the eye. A grey saddle lies behind the fin.
       const side=abs(z),low=y<-.42+.2*part(2.4,3.6,x)+(x>-1.9&&x<-.4?.62*part(.75,.0,abs(x+1.15+(y+.4)*.9)):0)
-      if(low&&x>-2.6&&(side<.5||x>2.6||x<-.3))q.lerp(tone(w),.97)
-      if(x>2.7&&y<-.2+.03*(x-2.7))q.lerp(tone(w),.97)
+      if(low&&x>-2.6&&(side<.5||x<-.3))q.lerp(tone(w),.97)
+      if(x>2.35-(y+.2)*.6&&y<-.2+.03*(x-2.7))q.lerp(tone(w),.97)
       if(Math.hypot((x-2.62-(y-.28)*.5)/.36,(y-.27)/.13)<1&&side>.35)q.lerp(tone(w),.97)
       if(y>.62&&x<-.2&&x>-1.25)q.lerp(tone('#8d9296'),part(.62,.76,y)*part(-1.25,-1,x)*part(-.2,-.4,x)*.75)
     }},actName:['Open the mouth','Maul öffnen'],act(pose,go){pose('jaw',{z:-.42*go})}})
