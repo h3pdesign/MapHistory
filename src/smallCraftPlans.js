@@ -225,6 +225,11 @@ const mtb102={boat:1,water:.36,deep:1.2,clean:1,wooden:1,rake:1.7,back:.1,entry:
   slabs:[[2.75,[[.412,1.05],[.416,1.35],[.48,1.35],[.485,1.1]],{wall:1.05,rail:0}]],tubs:[[.22,0,2,2.8,.6],[.68,0,2.2,3,.62]],tubes:[[.36,1.75,2.15,5,5.6,.28]],masts:[[.5,0,6.4,.4,{r:.05,yards:[[5.2,.9]],hoist:2.8,shrouds:[-1.1,.9]}]],directors:[[.43,0,2.75,'compass']],boxes:[[.6,.4,2.2,.9,.6,.3],[.75,.4,2.2,.8,.6,.3]],cowls:[[.53,.8,0,.8,.12],[.82,.7,0,.6,.12]],
   hatches:[[.12,0,.55,.55],[.87,.6,.55,.55]],drums:[[.95,1.3,0,1.9,.2],[.97,1.3,0,1.9,.2]],exhausts:[[.99,.35]],men:[[.425,.35,2.75,0,'hands',1],[.44,-.7,2.75,-20,'glasses'],[.225,0,2.1,0,'hands']],twins:[[.22,0,2.9,0],[.68,0,3.1,180]],buoys:[[.47,1.45,2.3]],wires:[[[.505,6.2],[.985,0],0],[[.5,6.2],[.02,0],0]]}
 
-export const plans={fletcher,sims,benham,porter,sumner,butler,ptboat,kagero,fubuki,akizuki,destroyer:boat1905,ruDestroyer:boat1905,acasta,mclass,leader,cossack41,v25,v1,g41:v25,
+// The Russian Novik of 1913: four funnels, one gun ahead and three aft, four twin mounts for torpedoes
+const novik13=at(leader,{scuttles:[[.04,.23,2.3,.62,.14],[.05,.23,2.3,.34,.14],[.7,.94,2.7,.55,.14]],houses:[[0,7.1,nose(.17,.232,2.3),{round:3}],[7.1,9,nose(.178,.21,1.5),{round:3,glass:[8.2,.45,.4]}],[0,3.6,[.262,.53,1.7]],[0,3.9,[.765,.815,1.6]]],slabs:[[7.15,[[.163,1.8],[.17,3.4],[.212,3.4],[.222,2]],{wall:1.05,cloth:1,posts:[[.207,3]],foot:4.8}]],
+  funnels:[.285,.355,.425,.495].map(f=>[f,2.3,1.8,3.2,10.8,.3,'plain']),banks:[[.565,0,0,6,2,6],[.625,0,0,174,2,6],[.685,0,0,6,2,6],[.74,0,0,174,2,6]],drums:[],lamps:[[.79,0,5.1,.5,180]],masts:[[.236,0,25,1,{r:.15,yards:[[16.4,2.8]],hoist:7.4,legs:[]}],[.715,0,15,.5,{r:.11,yards:[[11.6,1.5]]}]],
+  boats:[[.325,3.2,3.7,6.6,'whaler'],[.46,3.2,3.7,6,'whaler']],cowls:[[.32,1.3,3.3,1.4,.28],[.39,1.3,3.3,1.4,.28],[.46,1.3,3.3,1.4,.28]],boxes:[[.6,1.7,0,1.2,.6,.8],[.66,1.7,0,1.2,.6,.8]],rafts:[],men:[[.19,1.9,7.15,20,'glasses'],[.205,2,7.15,80],[.63,2.2,0,200]],wires:[[[.242,23],[.717,14.2],.8],[[.236,23],[.02,0],0]]})
+
+export const plans={fletcher,sims,benham,porter,sumner,butler,ptboat,kagero,fubuki,akizuki,destroyer:boat1905,ruDestroyer:boat1905,steregushchy03:boat1905,novik13,acasta,mclass,leader,cossack41,v25,v1,g41:v25,
   z1934,z1936,z1936b:z1936,z1936a,t1923,t1924:t1923,t1935,t1937:t1935,t1939,f1935,m1935,m1940,m1943:m1940,s1940,s1939,s1933,s1931:s1933,r41,r2,r17:r41,r130,r218:r130,
   havock93,ward18,campbeltown42,piorun40,pt109,mas15,mtb102}

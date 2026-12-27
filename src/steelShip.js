@@ -7,6 +7,7 @@ import {pacific,pacificGuns} from './pacificClasses.js'
 import {atlantic,atlanticGuns} from './atlanticClasses.js'
 import {kriegsmarine,kriegsmarineGuns} from './kriegsmarineClasses.js'
 import {capital,capitalLate,capitalGuns} from './capitalClasses.js'
+import {russian,russianGuns} from './russianClasses.js'
 import {refit} from './steelTowers.js'
 import {germanTurrets} from './panzerschiffe.js'
 import {japaneseTurrets} from './yamato.js'
@@ -15,7 +16,7 @@ import {usTurrets,usGuns} from './iowa.js'
 import {isPlane,buildPlane,planeLength,enlarged} from './aircraft.js'
 
 // Steel warships, built from the lists in steelClasses.js. The bow points to +x, starboard is +z, the water lies at y 0.
-const rad=Math.PI/180,steel={...modern,...ironclads,...pacific,...atlantic,...kriegsmarine,...capital,...capitalLate},gunTypes={...modernGuns,...ironGuns,...pacificGuns,...atlanticGuns,...kriegsmarineGuns,...hipperGuns,...usGuns,...capitalGuns}
+const rad=Math.PI/180,steel={...modern,...ironclads,...pacific,...atlantic,...kriegsmarine,...capital,...capitalLate,...russian},gunTypes={...modernGuns,...ironGuns,...pacificGuns,...atlanticGuns,...kriegsmarineGuns,...hipperGuns,...usGuns,...capitalGuns,...russianGuns}
 refit(steel)
 const smooth=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)}
 const mix=(a,b,k)=>a+(b-a)*k
@@ -23,8 +24,8 @@ const along=(list,f)=>{const i=Math.max(1,list.findIndex(p=>p[0]>=f)),[a,u]=list
 export const isSteel=kind=>kind in steel
 /** One class by its name, for others derived from it. */
 export const classOf=kind=>steel[kind]
-/** Adds classes that no battle has, see src/famousCraft.js. */
-export const enrol=list=>{Object.assign(steel,list)}
+/** Adds classes that no battle has, see src/famousCraft.js and src/unbuiltClasses.js, with the measures of their guns. modern: their boats are motor boats. */
+export const enrol=(list,guns={},modern=[])=>{Object.assign(steel,list);Object.assign(gunTypes,guns);for(const name of modern)late.add(steel[name])}
 /** Builders of vessels that a class names in `draw`. Their files add themselves here and are loaded only where such a vessel is shown, see src/shipStage.js. */
 export const craft={}
 const late=new Set([pacific,atlantic,kriegsmarine,capitalLate].flatMap(list=>Object.keys(list).map(name=>steel[name]))) // ships of the Second World War

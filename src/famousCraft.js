@@ -6,19 +6,19 @@ import {trim} from './steelClasses2.js'
 
 const mix=(a,b,k)=>a+(b-a)*k,at=(base,more)=>({...base,...more})
 /** Stations of a hull, [place, half breadth, top, bottom]: a middle body that closes to bow and stern within the shares fore and aft. The ends give top and bottom there. */
-function body(b,top,low,{fore=.3,aft=.4,full=2.2,lean=1.6,bow=[-.6,-1.4],stern=[-1,-1.6]}={}){
+export function body(b,top,low,{fore=.3,aft=.4,full=2.2,lean=1.6,bow=[-.6,-1.4],stern=[-1,-1.6]}={}){
   return Array.from({length:41},(_,i)=>{const k=i/40,p=k<.5?2*k*k*(1.5-k)+k*(1-2*k)*.5:1-(2*(1-k)*(1-k)*(1.5-(1-k))+(1-k)*(1-2*(1-k))*.5),q=Math.max(0,1-(1-p)/fore),r=Math.max(0,1-p/aft),f=(1-q**full)**(1/full),a=(1-r**lean),s=f*a,end=q?bow:stern
     return [p,Math.max(.03,b*s),mix(end[0],top,q?f:a),mix(end[1],low,q?f:a)]})
 }
 const grey=[.15,.158,.162],pale=[.27,.29,.29],black=[.028,.03,.032],red=[.13,.035,.028],planks=[.1,.088,.07]
 /** The points that flags and the stage need, and the deck guns for the fire button. */
-function sub(c){
+export function sub(c){
   const x=p=>(p-.5)*c.L,{top,staff=[.03,2.6]}=c,deck=c.deckHigh||1
-  return {draw:'sub',small:1,mounts:[],deck:[[0,deck]],paint:grey,below:red,...c,decks:(c.guns||[]).map(([p,reach,back,y])=>({x:x(p),z:0,dir:back?Math.PI:0,reach:2.4,cal:reach>4.4?.105:.088,light:false,mouths:[[reach,y+1.14,0]]})).concat(c.turret?[{x:x(c.turret[0]),z:0,dir:0,reach:2.3,cal:.203,light:false,mouths:[-1,1].map(s=>[c.turret[5],c.turret[1]+c.turret[4]*.56,s*c.turret[3]*.2])}]:[]),
+  return {draw:'sub',small:1,mounts:[],deck:[[0,deck]],paint:grey,below:red,...c,decks:(c.guns||[]).map(([p,reach,back,y])=>({x:x(p),z:0,dir:back?Math.PI:0,reach:2.4,cal:reach>4.4?.105:.088,light:false,mouths:[[reach,y+1.14,0]]})).concat([[c.turret,1],[c.after,-1]].filter(([t])=>t).map(([t,d])=>({x:x(t[0]),z:0,dir:d>0?0:Math.PI,reach:2.3,cal:c.calibre||.203,light:false,mouths:[-1,1].map(s=>[t[5],t[1]+t[4]*.56,s*t[3]*.2])}))),
     points:{height:top,deck,keel:c.lift?0:c.deep,small:true,low:true,ashore:!!c.lift,ahead:c.ahead||0,masts:[[x(c.sails?.[0]?.at||.5),top],[0,top],[0,top]],flag:c.flag||Math.max(.45,Math.min(2.6,c.L*.022)),ensign:[x(staff[0]),staff[1],staff[2]||0],staff:[x(staff[0]),staff[1]],jack:[[0,top],[0,top]],funnels:[]}}
 }
 // Fairwaters: [metres behind the front, half breadth]
-const oval=(l,w)=>[[0,.04],[.04*l,w*.34],[.14*l,w*.7],[.32*l,w*.97],[.52*l,w],[.74*l,w*.8],[.92*l,w*.42],[l,.05]]
+export const oval=(l,w)=>[[0,.04],[.04*l,w*.34],[.14*l,w*.7],[.32*l,w*.97],[.52*l,w],[.74*l,w*.8],[.92*l,w*.42],[l,.05]]
 const fin=(l,w)=>[[0,.03],[.02*l,w*.4],[.08*l,w*.75],[.25*l,w],[.5*l,w*.93],[.75*l,w*.58],[l,.04]]
 
 const submarines={
@@ -56,6 +56,16 @@ const submarines={
     slots:[[.08,.95,.9,.6,.2,.22],[.1,.92,.9,.6,.48,.22]],sails:[{at:.62,low:[[0,1.9],[.4,2.3],[3,2.6],[14,2.7],[26,2.5],[31,1.9]],h:3.9,y:3.4,rail:1},{at:.545,z:-1,low:oval(12.4,1.7),h:3.1,y:7.3,open:1.05}],hangar:[[.375,.628,.75,5.5,2.05]],
     poles:[[4.6,-1,10,17.4,.17,'peri'],[6,-1,10,16.8,.16,'peri'],[7.8,-.6,10,15.4,.1,'radar'],[9.4,-1,10,14,.16,'snort']],guns:[[.3,5.4,1,3.34]],aa:[[.6,7.35,0,3,.8],[.415,7.35,Math.PI,3,0],[.385,7.35,Math.PI,3,0]],rails:[[.64,.9,1.2]],staff:[.03,5.4],
     men:[[.53,-.4,9.3,.2,'glasses',1],[.515,-1.8,9.3,-.8,'glasses'],[.45,1.6,7.35,1.6]],wires:[[[.51,15,-1],[.985,6.4,0]],[[.47,15,-1],[.03,2.8,0]]],lids:[[.2,0,1,.9],[.25,0,2.2,1.1],[.35,1.4,1,.9]],crane:[.66,-2.3,3.7,9],railings:[[.08,.27]],fins:[[.0,.02,-6,-1,.12]],planes:[[.06,-3,.7,5,3.2],[.9,3.1,1.6,3,3.2]],screws:[[.045,-3.4,2.2,1.5,4]]}),
+  // Popov's round ship of 1874 is no submarine, but her parts are turned like theirs
+  novgorod74:Object.assign(sub({L:30.8,B:30.8,deep:4.1,top:13.6,flag:1.5,staff:[.04,5.6],extra:'novgorod',paint:[.055,.058,.056]}),{decks:[{x:0,z:0,dir:0,reach:2.6,cal:.279,light:false,mouths:[[4.1,4.3,1.35],[4.1,4.3,-1.35]]}]}),
+  delfin:sub({L:19.6,B:3.6,deep:3,top:4.6,flag:.75,staff:[.04,2.7],paint:[.2,.215,.21],below:red,form:2.2,hull:body(1.75,.75,-3,{fore:.4,aft:.5,full:1.9,lean:1.8,bow:[.55,-1.4],stern:[.2,-1.2]}),deckHigh:1.1,casing:[[.05,.08,.5],[.16,.5,.95],[.4,.75,1.1],[.7,.7,1.1],[.88,.35,1],[.97,.05,.85]],
+    slots:[],sails:[{at:.58,low:oval(1.9,.55),h:1.1}],poles:[[.75,0,2.2,4.3,.06,'peri']],railings:[[.25,.85]],men:[[.5,0,1.08,0,'stand',1],[.7,.2,1.08,.4]],fins:[[.0,.06,-2.4,.4,.04]],planes:[[.06,-1.1,.2,1.4,1],[.92,-.5,.2,1.2,.8]],screws:[[-.01,-1.2,0,.8,3]],collars:[[.36,1.55,.5,4.4]]}),
+  bars15:sub({L:68,B:4.5,deep:3.9,top:10.2,paint:[.14,.15,.15],form:2.2,hull:body(2.22,.9,-3.9,{fore:.4,aft:.42,full:1.8,lean:1.7,bow:[1.7,-1.2],stern:[.3,-1.2]}),deckHigh:1.9,casing:[[.01,.12,.8],[.06,.55,1.3],[.2,.85,1.7],[.45,1.1,1.85],[.7,1,1.95],[.87,.7,2.3],[.97,.3,2.6],[.998,.04,2.5]],
+    slots:[[.08,.94,.8,.45,.45,.14]],sails:[{at:.565,low:oval(5.4,.95),h:2.1,open:.95}],poles:[[1.9,0,3.7,8,.09,'peri'],[3,0,3.7,7.4,.09,'peri']],tallMasts:[[.7,9.4],[.36,9]],guns:[[.655,3.1,0,1.95],[.4,2.1,1,1.85]],staff:[.03,3.7],collars:[[.3,1.75,.95,5.2],[.42,1.9,.95,5.2],[.7,1.75,1,5.2],[.8,1.5,1.05,5.2]],
+    men:[[.55,.4,3.05,.2,'glasses',1],[.538,-.45,3.05,-.7]],wires:[[[.7,9.4,0],[.985,2.6,0]],[[.7,9.4,0],[.36,9,0]],[[.36,9,0],[.03,1.4,0]]],lids:[[.76,0,.9,.8],[.24,0,.9,.8],[.47,0,.8,.7]],fins:[[.0,.03,-3.4,-.3,.06]],planes:[[.05,-1.6,.2,2.2,1.7],[.93,-.9,.2,2,1.4]],screws:[[.04,-1.7,.9,.8,3]]}),
+  krab:sub({L:52.8,B:4.3,deep:3.9,top:9.4,paint:[.12,.13,.13],form:2.3,hull:body(2.1,.9,-3.9,{fore:.34,aft:.34,full:1.9,lean:2,bow:[1.6,-2],stern:[1,-1.4]}),deckHigh:2.5,casing:[[.0,1.35,2.1],[.03,1.55,2.35],[.15,1.65,2.5],[.45,1.7,2.55],[.6,1.6,2.55],[.75,1.05,2.5],[.9,.55,2.55],[.985,.06,2.4]],
+    slots:[[.05,.7,.9,.5,.35,.16],[.72,.94,.9,.5,.35,.14]],sails:[{at:.62,low:oval(5.6,1),h:2,open:.95}],poles:[[2,0,4.1,8.2,.1,'peri'],[3.2,0,4.1,7.6,.09,'peri']],guns:[[.71,2,0,2.55]],stern2:[.72,.62,1.75],staff:[.06,4.4],men:[[.605,.45,3.6,.2,'glasses',1],[.59,-.4,3.6,-.7]],
+    wires:[[[.58,6.6,0],[.98,2.5,0]],[[.56,6.6,0],[.02,2.2,0]]],lids:[[.8,0,.9,.8],[.4,0,.9,.8],[.2,0,1.2,1]],railings:[[.03,.45]],fins:[[.0,.035,-3.6,-.2,.06]],planes:[[.05,-1.7,.2,2.1,1.6],[.92,-.8,.2,1.9,1.4]],screws:[[.05,-1.9,.95,.8,3]]}),
   s13:sub({L:77.7,B:6.4,deep:4,top:11.2,paint:[.13,.142,.142],form:2.4,hull:body(3.2,1,-4,{fore:.38,aft:.42,full:2,bow:[2.2,-1.6],stern:[.2,-1.2]}),deckHigh:2.1,casing:[[.005,.12,.9],[.04,.7,1.35],[.15,1.2,1.75],[.3,1.55,1.95],[.5,1.7,2.05],[.68,1.5,2.2],[.82,1.1,2.6],[.92,.7,3.1],[.98,.3,3.4],[.998,.05,3.3]],
     slots:[[.08,.95,.7,.42,.25,.15],[.1,.92,.7,.42,.55,.15]],sails:[{at:.595,low:oval(8.6,1.2),h:3.1,open:1}],poles:[[3.2,0,5,10,.13,'peri'],[4.4,0,5,9.4,.12,'peri']],guns:[[.655,4.4,0,2.15]],aa:[[.505,2.08,Math.PI,1]],staff:[.03,3.6],banner:'soviet',men:[[.58,.55,4.1,.2,'glasses',1],[.565,-.6,4.1,-.8,'glasses']],
     wires:[[[.565,7.6,0],[.985,3.6,0]],[[.54,7.6,0],[.03,1.5,0]]],lids:[[.78,0,2,.8],[.25,0,2,.8],[.4,0,.8,.7]],railings:[[.63,.7]],fins:[[.0,.02,-3.4,-.5,.08]],planes:[[.06,-1.8,.4,2.9,2],[.92,-1,.2,2.4,1.7]],screws:[[.045,-2.1,1.2,.95,3]]}),

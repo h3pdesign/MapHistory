@@ -17,7 +17,7 @@ export const smallArms={
 export const volley=arm=>['match','flint','flintrifle','cap','powder'].includes(smallArms[arm]?.kind)
 
 const dice=seed=>()=>{seed=(seed*16807)%2147483647;return seed/2147483647}
-function sheet(rate,seconds,seed){
+export function sheet(rate,seconds,seed){
   const d=new Float32Array(Math.ceil(rate*seconds)),roll=dice(seed*7919+1)
   return {d,roll,
     // The blast at the mouth: up at once, down, and a little below zero, long seconds in all
@@ -56,7 +56,7 @@ const works={
   lever(s){s.tap(0,1300,.012,.7);s.tap(.05,2500,.008,.35);for(const [t,f] of [[.27,3100],[.33,3500]])s.tap(t,f,.03,.1);s.tap(.42,1500,.011,.8)},
   action(s){s.tap(0,1700,.007,.5);s.tap(.035,1200,.009,.5);for(const [t,f] of [[.26,4500],[.32,4900]])s.tap(t,f,.03,.09)}
 }
-function level(d,most){let peak=0;for(const v of d)peak=Math.max(peak,Math.abs(v));for(let i=0;i<d.length;i++)d[i]*=most/peak;return d}
+export function level(d,most){let peak=0;for(const v of d)peak=Math.max(peak,Math.abs(v));for(let i=0;i<d.length;i++)d[i]*=most/peak;return d}
 /** Seconds from the lock to the bang. */
 export const lockTime={match:.13,flint:.075,flintrifle:.07,cap:.012}
 export const armKinds=Object.keys(shots)
