@@ -6,6 +6,10 @@ import {test} from 'node:test'
 import {battles} from '../battles/index.js'
 import {landModels} from '../land/register.js'
 import {packMuseums} from '../../scripts/tv-museums.mjs'
+import {maps} from '../napoleonMuseum/halls.js'
+import {objects} from '../napoleonMuseum/objects.js'
+import {people} from '../napoleonMuseum/people.js'
+import {works} from '../napoleonMuseum/works.js'
 import {groups as families} from '../ordersMap.js'
 import {regions} from '../regions.js'
 import {labs} from '../scienceLabs.js'
@@ -23,13 +27,13 @@ test('every exhibit of the TV museums has its picture and a page to open',async(
   const pieces=museums['napoleon-pieces'],tables=museums['napoleon/tables'],march=museums['napoleon/march'],own=new Map(museums.napoleon.views[0].halls.flatMap(hall=>[...hall.hanging,...hall.standing]).map(item=>[item.go[1],item]))
   for(const name of ['napoleon-pieces','napoleon/tables','napoleon/march'])delete museums[name]
   Object.assign(known,{napoleon:new Set(pieces.map(p=>p.id)),object:new Set(tables.map(p=>p.id)),unit:new Set(landModels.map(m=>m.id)),art:new Set((await read('art/art.json')).works.map(w=>w.id)),'napoleon-march':new Set(['march'])})
-  assert.equal(pieces.length+tables.length,103+7)
+  assert.equal(pieces.length+tables.length,people.length+works.length+objects.length)
   for(const p of [...pieces,...tables]){
     assert.ok(own.has(p.id)&&existsSync(out+'/'+p.picture),p.id)
     assert.ok([p.name,p.text,...p.about||[p.ask]].every(pair=>pair.length===2&&pair.every(Boolean)),p.id)
   }
   const ways=[...pieces,...tables,...march.steps,march].flatMap(p=>p.links)
-  assert.equal(ways.filter(({go})=>go[0]==='event').length,7)
+  assert.equal(ways.filter(({go})=>go[0]==='event').length,Object.keys(maps).length)
   for(const {name,go:[kind,id,event]} of ways)assert.ok(name.every(Boolean)&&(kind==='event'?+event>0:known[kind].has(id)),kind+' '+id)
   assert.equal(march.steps.length,9)
   // The museum of chemistry: all elements and experiments, with facts in both languages and links that lead somewhere.

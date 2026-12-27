@@ -61,8 +61,31 @@
 .face{flex:none;border-radius:6px;object-fit:cover;background:var(--well);pointer-events:none}
 .person span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;font-weight:500;color:light-dark(#3d4a45,var(--text))}
 .person small{display:flex;align-items:center;gap:4px;max-width:100%;font-size:11px;font-weight:450;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
-.person small .rings{flex:none;margin:0;line-height:0;color:light-dark(#b77500,#e0a63c)}
+.person small .rings{flex:none;margin:0;line-height:0}
+.person small .rings,.person.ruler small .rings{color:light-dark(#b77500,#e0a63c)}
 .person .wed i{font-style:normal}
+/* Children: gold in marriage, rose outside it, grey if unknown. Lovers stand back behind the marriages. */
+#genealogy{--wed:light-dark(#8f5b00,#e8b45c);--love:light-dark(#a02c62,#f29bc0)}
+.count,.person .count{display:block;flex:none;min-width:17px;padding:1px 5px;border-radius:8px;font-size:10.5px;font-weight:700;line-height:14px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--tint-of);background:color-mix(in srgb,var(--tint-of) 16%,var(--surface))}
+#genealogy .count{color:var(--tint-of);font-weight:700}
+.count.married{--tint-of:var(--wed)}
+.count.outside{--tint-of:var(--love)}
+.count.open{--tint-of:var(--muted)}
+.person small .count{margin-left:auto}
+.person .counts{flex:none;display:grid;gap:3px}
+.heart,.person.ruler .heart{flex:none;line-height:0;color:var(--love)}
+.person.ruler :is(.love,.open){color:var(--muted);font-weight:450}
+.person .love b{font-style:italic}
+#genealogy .heart svg{width:12px;height:12px;margin:0 1px}
+.person.outside{border-style:dashed;border-color:color-mix(in srgb,var(--love) 45%,var(--surface));background:color-mix(in srgb,var(--love) 4%,var(--surface));box-shadow:none}
+.person.outside span:not(.count),.relative.outside>span:first-of-type{font-weight:450;color:var(--muted)}
+.person.outside .face,.relative.outside .face{opacity:.55;filter:grayscale(.7)}
+.treeDrawing .lover{stroke:color-mix(in srgb,var(--love) 45%,var(--page))}
+.sum{display:flex;align-items:center;gap:9px;padding:4px 0;font-size:13px}
+.sum .count{min-width:26px}
+.personCard .note{margin:4px 0 0;font-size:12px;line-height:1.45;color:var(--muted)}
+.relative>.count{flex:none;align-self:center}
+.relative.pictured>.count{flex:none}
 .native{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:450;color:var(--muted)}
 .person .native{font-size:11px}
 .person span:has(+.native){display:block;white-space:nowrap;text-overflow:ellipsis}
@@ -85,9 +108,9 @@
 .person:hover{border-color:var(--accent);box-shadow:var(--raised)}
 .person:not(.ruler):hover{background:var(--surface)}
 .person[aria-current=true]{outline:3px solid var(--accent);outline-offset:1px}
-.treeKey{position:absolute;left:16px;bottom:16px;display:flex;gap:3px 15px;margin:0;padding:7px 11px;background:color-mix(in srgb,var(--surface) 92.2%,transparent);border:1px solid var(--line);border-radius:8px;font-size:11.5px;color:var(--muted);pointer-events:none}
+.treeKey{position:absolute;left:16px;bottom:16px;display:flex;flex-wrap:wrap;max-width:calc(100% - 86px);gap:4px 13px;margin:0;padding:7px 11px;background:color-mix(in srgb,var(--surface) 92.2%,transparent);border:1px solid var(--line);border-radius:8px;font-size:11.5px;color:var(--muted);pointer-events:none}
 .treeKey i{width:22px;border-top:2px solid #9aaba4}
-.treeKey span{display:flex;align-items:center;gap:7px}
+.treeKey span{display:flex;align-items:center;gap:5px;white-space:nowrap}
 .treeKey .mother{border-top-style:dashed}
 .treeKey .partner{border-color:light-dark(#b77500,#e0a63c)}
 .treeKey .bond{border-top-style:dashed}

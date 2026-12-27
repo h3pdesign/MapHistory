@@ -32,9 +32,9 @@ Every theme and region opens with an introduction in English and German: a text 
 The texts are in `data/introductions.txt`. After a change, run `python3 scripts/introductions.py`. A new region needs an entry there, and an event that is renamed in the database must be renamed there too. The tests check both.
 
 ## Guided stories
-A story (`#story?id=augustus&step=4`) leads through views that exist anyway. `src/storyPlayer.js` draws the bar below the view, `src/stories/` holds the stories. The step moves on by itself after the time it takes to read it. A touch, a key or the wheel in the view pauses it. Whoever opens another section finds a button back to the story. With reduced motion nothing moves on by itself.
+A story (`#story?id=augustus&step=4`) leads through views that exist anyway. `src/storyPlayer.js` draws the bar below the view, `src/stories/` holds the stories. The step moves on by itself after the time it takes to read it. A touch, a key or the wheel in the view pauses it. Whoever opens another section finds a button back to the story. With reduced motion nothing moves on by itself. During a story the History map has no side panel and no timeline, and the card of the event shows only its title. The last step offers the next story and two links to go on.
 
-A new story needs an entry in `src/stories/index.js` and a file with its steps:
+A new story needs an entry in `src/stories/index.js` and a file with its steps (`more` holds the two links of the ending):
 
 - `name`, `when`, `text`: English and German. Keep the text to three or four short sentences, because a phone shows about 250 characters without scrolling.
 - `to`: the address of any view. `src/stories/stories.test.js` checks that the event, phase, moment, ship, work or city exists.
@@ -49,6 +49,7 @@ Addresses that were added for stories work everywhere:
 | `#history?area=2&days=ww2:bismarck&moment=3` | ships by day and hour at one moment |
 | `#rome-3d?year=-44&at=12.4738,41.8957` | a city in 3D in one year, looking at one place |
 | `#bismarck-3d?phase=8&play` | a battle from one phase on, playing |
+| `#napoleon?piece=march&step=8` | the march on Moscow at its eighth step |
 
 ## How sure is this?
 
@@ -541,7 +542,9 @@ The button “Rulers and family trees” in the history panel opens the year and
 - Coats of arms of 94 houses come from Wikimedia Commons under the same licences as the portraits. Houses that died out before arms began have none. A few old houses were given arms only by later heralds, which the picture says when pointed at.
 - Dates before about 1000 are often estimates and appear as “c.”. Where two people cannot be parent and child by their years, the link is left out.
 - Some families stand apart in a tree because no descent is known or it lies too far back. Descent in the earliest times is partly legend or disputed.
-- “Couple, no known marriage” means that Wikidata names only their children. Some of these couples are disputed, such as several children ascribed to Henry VIII.
+- Each ruler's box shows the number of children: gold for those of the marriages, rose for those born outside marriage, grey where the other parent or a marriage is unknown. A number with a question mark counts disputed children, such as several ascribed to Henry VIII. Lovers with children stand dimmed beside the marriages. A child born before the wedding of the parents counts as outside marriage where this is known.
+- Wikidata knows marriages, but not lovers. The 240 couples of rulers without a marriage there and the children of an unknown parent were looked through by hand, from general knowledge and not each with a source. The decisions stand in `data/genealogy/outside.txt`.
+- The numbers are of children known by name. Stillborn children are left out. About 700 entries of children who mostly died young are counted without a box of their own, but some are missing in Wikidata, above all before 1500, so a number can be too low.
 - Events are matched by name and year, by a script. A random sample of 70 showed one wrong link, which was corrected.
 - Portraits come from [Wikimedia Commons](https://commons.wikimedia.org): 2,152 pictures of rulers and of their husbands and wives, only files in the public domain or under CC0, CC BY or CC BY-SA. The person's details name the author and licence and link to the file, which is reduced in size here and cut to a square for the small pictures. All were looked through once. 22 were left out, because they show a tomb, a text, a coat of arms or somebody else.
 - Most pictures of people before about 1400 are coins, seals or much later imaginations, not likenesses. People without a free picture in Wikidata have none, and other relatives were not looked up.

@@ -27,7 +27,7 @@ export function createNapoleonMuseum(leave){
 
   // state: piece (its page is open), words (of the search)
   let state={piece:'',words:''},live,rooms=[],door
-  function visit(piece){leaving();enter({...state,piece})}
+  function visit(piece){leaving();enter({...state,piece,step:0})}
   function home(){
     const room=pieces.get(state.piece).hall.id
     leaving();enter({...state,piece:''})
@@ -47,7 +47,7 @@ export function createNapoleonMuseum(leave){
     find.placeholder=t('Search people and things','Personen und Dinge suchen');find.setAttribute('aria-label',find.placeholder);find.value=state.words
     tools.hidden=plan.el.hidden=!!state.piece
     if(state.piece){
-      live=piecePage(state.piece,{visit,home})
+      live=piecePage(state.piece,{visit,home,from:state.step})
       return wall.replaceChildren(live.el)
     }
     rooms=halls.map(own=>{
@@ -98,11 +98,11 @@ export function createNapoleonMuseum(leave){
   // A closed museum draws nothing and holds no model.
   el.addEventListener('close',()=>{live?.dispose();live=null;wall.replaceChildren()})
   el.place=()=>{const was={...state};return ()=>enter(was)}
-  /** Opens #napoleon, with ?piece=ID or ?hall=ID. */
+  /** Opens #napoleon, with ?piece=ID or ?hall=ID. &step=8 opens the march at its eighth step. */
   el.start=async link=>{
     const query=new URLSearchParams(link.split('?')[1]),piece=query.get('piece')
     if(!el.open)el.showModal()
-    enter({piece:pieces.has(piece)?piece:''})
+    enter({piece:pieces.has(piece)?piece:'',step:query.get('step')-1})
     toHall(query.get('hall'))
   }
   closeButton({name:'napoleon',view:el,watch:[wall],open:()=>state.piece&&'piece',close:home})
