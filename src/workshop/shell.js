@@ -12,6 +12,7 @@ import './workshop.css'
 //   world [width,height] in its own unit   live: time runs   snap: parts lie on a grid   ground(c,w,h,px) draws the table
 //   env    settings of the surroundings    tools {type:{name,base,props,turn,ends,reach}}   draw(c,part,px,info)
 //   simulate(state) gives {step(seconds),paint(c,px,top),values(selected),told(),info(part),changed(state)}
+//   changed(state) takes in a new setting and gives false; anything else asks for a new simulation
 //   presets, facts
 // A setting is {k,name,min,max,step,unit,digits} or {k,name,options}, with when(part) if it is not always there.
 const of=pair=>say(...pair)
@@ -80,7 +81,7 @@ export function openBench(host,bench,{setup,preset,open,changed,rests}){
   // Changes. keep() remembers what was there for one step back.
   const keep=()=>{const now=JSON.stringify(state);if(before.at(-1)!==now)before.push(now);if(before.length>60)before.shift();undo.disabled=!before.length}
   function rebuild(whole=true){
-    if(whole||!sim?.changed||sim.changed(state)===false)sim=bench.simulate(state)
+    if(whole||!sim?.changed||sim.changed(state)!==false)sim=bench.simulate(state)
     fresh=0
     show();redraw();trail()
   }
