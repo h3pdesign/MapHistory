@@ -6,6 +6,7 @@ import {motorLoops,loopRate,hornOf} from './motorSound.js'
 import {introOf} from './otherSounds.js'
 import {eventSound} from './eventSound.js'
 import {cryOf} from './trains/sound.js'
+import {tankShot} from './tankSound.js'
 import {landModels} from './land/register.js'
 import {trainModels} from './trains/data.js'
 import {airshipModels,planeModels} from './airRegister.js'
@@ -94,4 +95,18 @@ test('trains whistle before they start, except the first ones and the propeller'
 test('no kind of the register is silent',()=>{
   for(const s of landModels.filter(s=>s.k!=='cannon')){const m=driveOf(s);assert.ok(m,`${s.id} has no sound, see docs/sounds.md`);assert.ok(!/undefined|NaN/.test(say(m)),`${s.id}: ${say(m)}`)}
   for(const s of landModels){const m=driveOf(s);if(m?.drive==='event'){const d=eventSound(m,s.id);assert.ok(d.every(v=>Math.abs(v)<=1)&&onPhone(d)>.03,s.id)}}
+})
+test('tanks are told apart by engine, tracks and gun, on a telephone too',()=>{
+  const of=id=>driveOf(landModels.find(s=>s.id===id)),ids=['t34','tiger1','sherman','cromwell','mark4','abrams','m10'],mixes=ids.map(id=>{
+    const m=of(id),loops=motorLoops(m,id).filter(l=>l.run),d=new Float32Array(loopRate);sound(loops,id)
+    for(const l of loops)for(let i=0;i<d.length;i++)d[i]+=l.data[i%l.data.length]*l.run*Math.sqrt(l.copies)
+    assert.ok(onPhone(d)>.07,`${id} is too soft for a telephone`)
+    // Loudness of twelve bands from 400 to 6,000 Hz, in decibels against their mean
+    const bands=Array.from({length:12},(_,b)=>{const hz=400*15**(b/11),w=Math.PI*2*hz/loopRate,a=Math.sin(w)/8,b1=-2*Math.cos(w)/(1+a),b2=(1-a)/(1+a),g=a/(1+a);let x1=0,x2=0,y1=0,y2=0,sum=0;for(const x of d){const y=g*(x-x2)-b1*y1-b2*y2;x2=x1;x1=x;y2=y1;y1=y;sum+=y*y}return 10*Math.log10(sum)}),mean=bands.reduce((a,b)=>a+b)/12
+    return bands.map(v=>v-mean)
+  })
+  for(let i=0;i<ids.length;i++)for(let j=0;j<i;j++)assert.ok(Math.sqrt(mixes[i].reduce((s,v,k)=>s+(v-mixes[j][k])**2,0)/12)>1.5,`${ids[i]} sounds like ${ids[j]}`)
+  assert.ok(of('t34').pace>of('tiger1').pace&&of('tiger1').mass===57&&of('mark4').era<1922)
+  const shots=[[37,741],[88,773],[150,240]].map(([mm,speed])=>{const d=tankShot({mm,speed});assert.ok(d.every(v=>Math.abs(v)<=1));return onPhone(d)/Math.sqrt(d.reduce((s,v)=>s+v*v,0)/d.length)})
+  assert.ok(shots[0]>shots[1]*1.1&&shots[1]>shots[2]*1.05,shots.join())
 })

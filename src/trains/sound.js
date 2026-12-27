@@ -49,10 +49,11 @@ function motors({hz,whine,rods},run,name){
     if(rods){const knocks=new Float32Array(n);for(let i=0;i<20;i++)knock(knocks,i/5+roll()*.004,760+(i%2)*260,.008,.7+roll()*.4,{hiss:.4,roll});add(d,level(knocks),.35)}}
   return level(d)
 }
-/** Puts the loops of a train with put() of src/motorSound.js. A train with a diesel engine has only its wheels here. */
+/** Puts the loops of a train with put() of src/motorSound.js. A train with a diesel engine has here its wheels, and the electric motors that turn them. */
 export function railLoops(m,name,put){
   if(m.power==='steam'){put(()=>simmer(m,name),.42,.12);put(()=>chuffs(m,name),0,.95,.14,1)}
   else if(m.power==='electric'){put(()=>motors(m,false,name),.4,.12);put(()=>motors(m,true,name),0,.8,.16,1)}
+  else if(m.electric)put(()=>motors({hz:0,whine:330},true,name),0,.28,.16,1)
   put(()=>wheels(m,name),0,m.power==='steam'?.3:.5,.16,1)
 }
 /** Whistle or horn before the start. cry is a list of tones in hertz that sound together; a list in the list sounds after the one before. */

@@ -631,6 +631,7 @@ final class RemoteTests: XCTestCase {
         remote.press(.playPause)
         sleep(1)
         XCTAssertEqual(play.label,"Play")
+        XCTAssertTrue(app.staticTexts["chapterDetail"].exists,"The words on the painting are missing")
         let first=chapter.label
         focus(app.buttons["nextChapter"],.right,in:app)
         remote.press(.select);remote.press(.select)
@@ -641,6 +642,26 @@ final class RemoteTests: XCTestCase {
         remote.press(.menu)
         XCTAssertTrue(work.waitForExistence(timeout:10))
         XCTAssertFalse(chapter.exists)
+    }
+
+    /// An aircraft lets hear her engine and a galley her oars, and both fall silent again.
+    func testMotors() {
+        for (id,name) in [("air-b17","Engine"),("air-me262","Engine"),("victory-1795","Under way")] {
+            let app=launch("ships/"+id),motor=app.buttons["runMotor"]
+            XCTAssertTrue(motor.waitForExistence(timeout:30),id)
+            XCTAssertEqual(motor.label,name)
+            XCTAssertEqual(motor.value as? String,"0")
+            focus(motor,.up,in:app)
+            remote.press(.select)
+            XCTAssertTrue(app.staticTexts["motorName"].waitForExistence(timeout:5),id)
+            // It is still heard after the loops have been made.
+            sleep(6)
+            XCTAssertEqual(motor.value as? String,"1",id)
+            snapshot("Engine "+id)
+            remote.press(.select)
+            XCTAssertTrue(app.staticTexts["motorName"].waitForNonExistence(timeout:5),id)
+            XCTAssertEqual(motor.value as? String,"0",id)
+        }
     }
 
     /// The Christian orders: a card leads to its page, that to related orders and to the map, and Back returns step by step.

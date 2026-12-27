@@ -14,7 +14,8 @@ import {fleetOf} from '../src/fleet.js'
 import {demCredit} from '../src/export.js'
 import {bases,coarse,fromCatalogue,fromRegister,groups} from '../src/researchData.js'
 import {chart,fill,pValue} from '../src/questionCharts.js'
-import {packMaps} from './tv-maps.mjs'
+import {packMaps,packMotors} from './tv-maps.mjs'
+import {driveOf,driveText} from '../src/motors.js'
 import {packCities} from './tv-cities.mjs'
 import {packModels} from './tv-models.mjs'
 import {packSea} from './tv-sea.mjs'
@@ -98,6 +99,7 @@ await mkdir(out+'/earth',{recursive:true})
 for(const file of await readdir('public/earth'))await copy('earth/'+file)
 // The drawn maps, with the code that draws them.
 await packMaps(out)
+await packMotors(out)
 await copy('atlas-core.json')
 // Introductions to the regions, with their chapters by years.
 await copy('history/introductions.json','introductions.json')
@@ -302,9 +304,17 @@ let shipNames
   // Models of the same time stand together, those of the same country first.
   const partOf=s=>Object.keys(sections).find(id=>sections[id][1].includes(s.k)),near=s=>others.filter(o=>o!==s&&o.a[0]===s.a[0]&&partOf(o)===partOf(s)).sort((a,b)=>(b.c===s.c)-(a.c===s.c)||Math.abs(a.y-s.y)-Math.abs(b.y-s.y)).slice(0,6).map(o=>o.id)
   const grouped=new Map(modelList({ships:[],airships:[],missions:(await load('public/moon/missions.json')).missions,machines:(await load('public/specials/specials.json')),known:{kinds,countries},land:landModels}).list.filter(m=>m.link.startsWith('#ships?ship=')).map(m=>[m.link.slice(12),m.group]))
+  // What is heard of each, once for all that sound alike, for src/tv/motors.js.
+  const drives=[],driven=new Map,driveAt=(s,d)=>{
+    const m=driveOf(s,d)
+    if(!m)return
+    const order=JSON.stringify(m)
+    if(!driven.has(order))driven.set(order,drives.push({order,words:both(de=>driveText(m,(en,german)=>de?german:en,n=>number(n,de))),engine:/motor|jet|steam/.test(m.drive)})-1)
+    return driven.get(order)
+  }
   const soldiers=others.map(s=>{
     const d=s.land,facts=[0,1].map(de=>(d.air?airFacts:landFacts)(d,(en,german)=>de?german:en,n=>number(n,de)))
-    return {id:s.id,name:s.n,country:s.c,kind:s.k,from:s.y,to:s.z,model:'land-'+s.id,land:true,group:grouped.get(s.id),type:typed(s.type,s),story:d.text,facts:facts[0].map(([name,text],i)=>({name:[name,facts[1][i][0]],text:[text,facts[1][i][1]]})),doubts:seen.map(f=>f(s)),themes:s.a,length:s.l,near:near(s),
+    return {id:s.id,name:s.n,country:s.c,kind:s.k,from:s.y,to:s.z,model:'land-'+s.id,land:true,drive:driveAt(s),group:grouped.get(s.id),type:typed(s.type,s),story:d.text,facts:facts[0].map(([name,text],i)=>({name:[name,facts[1][i][0]],text:[text,facts[1][i][1]]})),doubts:seen.map(f=>f(s)),themes:s.a,length:s.l,near:near(s),
       happened:d.events?.map(e=>{const [year,...name]=e.split(' '),event=known.get(year+name.join(' '));if(!event||!d.german[e])throw Error('Unknown event of '+s.id+': '+e);return {event,year:+year,name:[name.join(' '),d.german[e]]}}),
       battles:d.battles?.map(id=>({id})),sources:d.sources.map(([name])=>Array.isArray(name)?name[0]:name)}
   })
@@ -320,7 +330,7 @@ let shipNames
     ships:[...(await load('public/ships/index.json')).map(s=>{
       const {id,n,c,k,y,z,p,g,t,m,a}=s,d=ships[id],days=d.days&&hourly(parseInt(d.days[0].split('event=')[1]))
       if(d.days&&!days)throw Error('No event for '+d.days[0])
-      return {id,name:n,country:c,kind:k,from:y,to:z,model:p,own:d.model.own?true:undefined,guns:g,common:t?true:undefined,men:m,type:typed(d.type,s),story:d.story,about:d.kind,
+      return {id,name:n,country:c,kind:k,from:y,to:z,model:p,own:d.model.own?true:undefined,drive:driveAt(s,d),guns:g,common:t?true:undefined,men:m,type:typed(d.type,s),story:d.story,about:d.kind,
         built:d.built&&both(de=>[/^\d+$/.test(d.built[0])?String(d.built[0]):'',d.built[1+de]].filter(Boolean).join(', ')),
         size:d.size&&both(de=>`${metres(d.size[0],de)} m ${de?'lang':'long'}, ${metres(d.size[1],de)} m ${de?'breit':'wide'}`+(d.rough?[' (estimated)',' (geschätzt)'][de]:d.between?[' (length between the perpendiculars)',' (Länge zwischen den Loten)'][de]:'')),
         rig:d.rig,armed:gunsOf(d),badge:m?undefined:badgeOf(g,weapons[d.arms]?.w),dated:d.as==null?undefined:true,crew:d.crew,fate:d.fate,doubts:doubts.map(f=>f(s,d)),themes:a,events:d.events,length:d.size?.[0],unsure:d.unsure&&(d.unsure==='all'?'all':'parts'),history:past.ships[id]?.map(([date,en,de])=>({date:both(de=>dated(date,de)),text:[en,de]})),voyager:d.model.model==='voyage'||undefined,liner:d.model.model==='liner'||undefined,steel:d.steel,link:d.link,
@@ -334,7 +344,7 @@ let shipNames
         }),
         sources:[...new Set([...d.measured?[d.measured[0]]:[],...(measured[d.model.kind]?.[2]||[]).map(s=>s[0]),...(past.ships[id]||[]).map(row=>past.sources[row[3]][0]),...(d.see||[]).map(s=>s[0]),...d.data?['Wikidata '+d.data+' (CC0)']:[],...weapons[d.arms]?.s?[weapons[d.arms].s[0]]:[],...(d.battles||[]).flatMap(([id])=>sources[id]).map(s=>s[0])])]}
     }),...soldiers],
-    arms:lists
+    arms:lists,drives
   })
 }
 await packLineages({out,save,known})

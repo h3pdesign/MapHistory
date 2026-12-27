@@ -33,6 +33,8 @@ const engines={
   rolls40:['Rolls-Royce','I6',7.4,1500,350,{out:'quiet'}],lanchester:['Lanchester','I6',4.8,2200,450,{}],austin:['Austin','I4',5.9,1500,400,{}],ehrhardt:['Daimler','I4',12,1000,350,{}],sunbeam:['Sunbeam','V12',15.9,2100,400,{out:'open'}],ricardo4:['Ricardo','I4',12.7,1200,350,{out:'pipe'}],libertyL12:['Liberty L-12','V12',27,1400,450,{out:'open',angles:[0,.0625,.1667,.2292,.3333,.3958,.5,.5625,.6667,.7292,.8333,.8958]}],
   fordT:['Ford Model T','I4',2.9,1600,450,{}],beaver:['Beaver','I4',6.6,1300,400,{}],holt:['Holt','I4',14,800,300,{}],daimler60:['Daimler-Benz','I4',9,1200,350,{}],daimlerK:['Daimler-Benz','I6',31,1300,350,{out:'open'}],maybachM:['Maybach','I6',23,1200,350,{out:'pipe'}],fiatA12:['Fiat A.12','I6',21.7,1400,400,{out:'open'}],fiat304:['Fiat 304','I4',6.2,1700,450,{}],
   ams18:['AMO/MS','I4',5.6,1800,500,{air:1}],siddeley8:['Armstrong Siddeley','V8',7.7,2000,500,{air:1}],siddeley4:['Armstrong Siddeley','F4',6.7,2200,600,{air:1}],siddeley12:['Armstrong Siddeley','V12',35.8,1500,450,{air:1,out:'open'}],
+  // German half-tracks and armoured cars
+  olympia:['Opel Olympia','I4',1.5,3000,700,{}],hl42:['Maybach HL 42','I6',4.2,2600,600,{}],hl108:['Maybach HL 108','V12',10.8,2600,550,{}],opel36:['Opel','I6',3.6,2800,600,{}],nagG:['Büssing-NAG G','I4',3.9,2000,500,{}],nagL8:['Büssing-NAG L8V','V8',7.9,2700,550,{}],
   // Aircraft
   wright:['Wright','I4',3.3,1090,500,{out:'stub'}],antoinette:['Antoinette 8V','V8',8,1100,450,{out:'stub'}],anzani:['Anzani','W3',3.4,1400,500,{air:1,out:'stub',angles:[0,.4167,.5833]}],d2:['Mercedes D II','I6',9.5,1400,350,{out:'open'}],
   curtiss:['Curtiss V-8','V8',8.2,1100,450,{out:'stub'}],roberts:['Roberts','I6',6,1200,450,{two:1,out:'open'}],argus:['Argus','I4',7,1250,400,{out:'open'}],renault12:['Renault 12F','V12',22,1600,400,{out:'open'}],salmson:['Salmson 9Z','R9',18.7,1600,400,{out:'open'}],
@@ -68,6 +70,7 @@ const engineOf=(id,count)=>{
 }
 // What a tank drives with, the length of one track link in metres ('r' behind it for links with rubber, 0 for wheels), and its guns: speed of the shell in m/s, machine-gun rounds a minute.
 const tanks={
+  sdkfz2:['olympia',1,'.075r'],sdkfz10:['hl42',1,'.14r'],'sdkfz10-4':['hl42',1,'.14r',900],sdkfz11:['hl42',1,'.14r'],sdkfz7:['hl62',1,'.17r'],'sdkfz7-1':['hl62',1,'.17r',900],'sdkfz7-2':['hl62',1,'.17r',820],sdkfz9:['hl108',1,'.22r'],'sdkfz4-1':['opel36',1,.12,340,850],'sdkfz250-1':['hl42',1,'.14r',0,850],'sdkfz250-9':['hl42',1,'.14r',900,850],sdkfz253:['hl42',1,'.14r'],'sdkfz251-1':['hl42',1,'.14r',0,850],'sdkfz251-9':['hl42',1,'.14r',385,850],'sdkfz251-16':['hl42',1,'.14r',0,850],'sdkfz251-21':['hl42',1,'.14r',800],'sdkfz251-22':['hl42',1,'.14r',792],sdkfz221:['horch',1,0,0,850],sdkfz223:['horch',1,0,0,850],sdkfz261:['horch',1,0],sdkfz247:['horch',1,0,0,850],'sdkfz231-6':['nagG',1,0,900,850],'sdkfz231-8':['nagL8',1,0,900,850],'sdkfz232-8':['nagL8',1,0,900,850],sdkfz263:['nagL8',1,0,0,850],sdkfz233:['nagL8',1,0,385,1200],'sdkfz234-1':['tatra103',1,0,900,1200],'sdkfz234-3':['tatra103',1,0,385,1200],'sdkfz234-4':['tatra103',1,0,792,1200],
   'little-willie':['knight',1,.2],'mark4-female':['knight',1,.2,0,550],'gun-carrier':['knight',1,.2,634],mark8:['libertyL12',1,.24,411,500],mark9:['ricardo',1,.2,0,600],'medium-b':['ricardo4',1,.18,0,600],'medium-c':['ricardo',1,.19,0,600],skeleton:['beaver',2,.18,0,500],ford3ton:['fordT',2,.15,0,500],'holt-electric':['holt',1,.2,200,450,{electric:1}],
   'tsar-tank':['sunbeam',2,0,0,600],lk2:['daimler60',1,.14,487,450],a7vu:['daimler165',2,.25,487,450],'k-wagen':['daimlerK',2,.3,465,450],char2c:['maybachM',2,.24,529,450],fiat2000:['fiatA12',1,.2,345,400],fiat3000:['fiat304',1,.15,0,600],t18:['ams18',1,.11,442,600],
   'vickers-medium':['siddeley8',1,.13,564,500],vickers6ton:['siddeley4',1,.09,0,500],independent:['siddeley12',1,.14,564,500],'carden-loyd':['fordT',1,.05,0,500],christie1931:['libertyL12',1,.24,610,500],'rolls-royce':['rolls40',1,0,0,500],'lanchester-car':['lanchester',1,0,0,500],'austin-car':['austin',1,0,0,600],ehrhardt:['ehrhardt',1,0,0,450],
@@ -188,7 +191,7 @@ export function motorOf(id){
   if(!air&&tanks[key]){
     const [e,n,link,v,mg,more]=tanks[key]
     const engine=e==='turbine'?{drive:'jet',name:['Lycoming AGT 1500'],count:n,geared:true}:{drive:'motor',engines:[engineOf(e,n)]}
-    return {...engine,...link&&{tracks:{link:parseFloat(link),rubber:/r$/.test(link)}},arms:{speed:v||undefined,mg},...more}
+    return {...engine,tank:true,era:1940,...link&&{tracks:{link:parseFloat(link),rubber:/r$/.test(link)}},arms:{speed:v||undefined,mg,tank:.95+.1*(([...id].reduce((s,c)=>s*31+c.charCodeAt(0)|0,7)>>>0)%97)/97},...more}
   }
   if(air&&airships[key]){const [e,n]=airships[key];return {drive:'motor',engines:[engineOf(e,n)],prop:{blades:/^db/.test(e)?4:e==='lycoming'?3:2,wide:e==='lycoming'?2.7:4.5,gear:/^db/.test(e)?.5:e==='lycoming'?.5:.55},at:'air'}}
   if(air&&planes[key]){
@@ -198,8 +201,10 @@ export function motorOf(id){
     return {drive:'motor',engines:[e].flat().map((id,i)=>engineOf(id,[n].flat()[i])),prop:{blades,wide,gear},arms:{mg,burst:fixed},at:'air'}
   }
 }
+// Weight and speed of a tank stand on its page. Under way it goes at a little over half its best speed.
+function tankOf({id,c,y,k,land:{facts:{t,kmh}={}}}){const m=k==='tank'&&motorOf(id);return m?{...m,nation:c,era:y,mass:number(t)||undefined,pace:number(kmh)?number(kmh)*.56/3.6:undefined}:undefined}
 /** The same for any entry of the register: s from its list, d what details.json has on a ship. */
-export const driveOf=(s,d)=>s.land?motorOf(s.id)||(/torpedo|mine|bomb|rocket|shell/.test(s.k)?ordnanceDrive(s):/^(greek|roman|ancient|medieval|foot|horse)$/.test(s.k)?unitDrive(s):undefined):shipDrive({id:s.id,k:s.k,y:d.built?.[0]>1700&&d.built[0]<s.y?d.built[0]:s.y,kind:d.model.kind||d.model.name,rig:d.rig?.[0],length:d.size?.[0]||s.l})
+export const driveOf=(s,d)=>s.land?tankOf(s)||motorOf(s.id)||(/torpedo|mine|bomb|rocket|shell/.test(s.k)?ordnanceDrive(s):/^(greek|roman|ancient|medieval|foot|horse)$/.test(s.k)?unitDrive(s):undefined):shipDrive({id:s.id,k:s.k,y:d.built?.[0]>1700&&d.built[0]<s.y?d.built[0]:s.y,kind:d.model.kind||d.model.name,rig:d.rig?.[0],length:d.size?.[0]||s.l})
 
 /** A ship of a sea battle by its kind of model and the type in the list of units. steam: she is drawn as a ship of iron or steam, oars: she is rowed. */
 export const battleDrive=(kind,type,{y,steam,oars,length})=>shipDrive({kind,y,length,k:oars?'galley':!steam?'frigate':/estroyer/.test(type)?'destroyer':/carrier/i.test(type)?'carrier':/^Cruiser/.test(type)?'cruiser':/attle|Ironclad/.test(type)?'armour':'steam',rig:/^(aviso|jamestown|patrickhenry)$/.test(kind)?'paddle wheels':''})
