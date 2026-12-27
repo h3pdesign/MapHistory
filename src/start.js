@@ -221,8 +221,13 @@ export function createStart(go){
     const drawn=id=>links.ships+'?special='+id
     const shipDetails=`<section class="feature shipDetails"><a class="cover" href="${drawn('arizona')}"><img src="./ships/arizona/feature.webp" alt="" loading="lazy"><span>${t('USS Arizona, half a year before Pearl Harbor, measured on her own plans','USS Arizona, ein halbes Jahr vor Pearl Harbor, gemessen an ihren eigenen Plänen')}</span></a>
       <div class="about">${title({name:t('Famous ships in full detail','Berühmte Schiffe in allen Einzelheiten'),to:links.ships})}
+<<<<<<< HEAD
         <p>${t(`${startShipDetails.length} ships cut open, from the Vasa to the Yorktown: rigging, every deck, cabins and guns, redrawn from original plans. Tap a part to learn what it was for and how sure it is.`,`${startShipDetails.length} Schiffe aufgeschnitten, von der Vasa bis zur Yorktown: Takelage, jedes Deck, Kammern und Geschütze, neu gezeichnet nach Originalplänen. Tippen Sie auf ein Teil und erfahren Sie, wozu es diente und wie sicher es belegt ist.`)}</p>
         <a class="all" href="${drawn('arizona')}">${t('Open the Arizona','Die Arizona öffnen')}</a></div>
+=======
+        <p>${t('Twenty-two ships cut open: rigging, every deck, cabins and guns, redrawn from original plans. Tap a part to learn what it was for and how sure it is.','Zweiundzwanzig Schiffe aufgeschnitten: Takelage, jedes Deck, Kammern und Geschütze, neu gezeichnet nach Originalplänen. Tippen Sie auf ein Teil und erfahren Sie, wozu es diente und wie sicher es belegt ist.')}</p>
+        <a class="all" href="${drawn('resolution')}">${t('Open the Resolution','Die Resolution öffnen')}</a></div>
+>>>>>>> origin/main
       <ul aria-label="${t('Ships','Schiffe')}">${startShipDetails.map(([id,name,year])=>`<li><a href="${drawn(id)}"><img src="./ships/${id}/cover.webp" alt="" loading="lazy"><strong>${name}</strong><small>${year}</small></a></li>`).join('')}</ul></section>`
     const order=id=>links.orders+'&orders='+id
     const monks=`<section class="wide monks"><div class="head"><div>${title({name:t('Monks, nuns and knights','Mönche, Nonnen und Ritter'),to:order('cards')})}

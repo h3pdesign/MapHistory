@@ -1,5 +1,5 @@
 import {face,mason} from './facade.js'
-import {area,ASHLAR,at,CLOTH,frame,IRON,PAVING,PLAIN,rect,SLATE,WOOD} from './kit.js'
+import {arc,area,ASHLAR,at,CLOTH,frame,IRON,PAVING,PLAIN,rect,SLATE,WOOD} from './kit.js'
 
 // Parts that the castles of Britain and Ireland share: walls on slopes, houses with stepped gables, chimneys, guns and windows.
 export const every=(from,to,n)=>Array.from({length:n},(_,i)=>from+(to-from)*(n>1?i/(n-1):0))
@@ -70,4 +70,22 @@ export function wards(k,{trim,middle=[0,0],paving=['#a59d8c',PAVING],bands}={}){
     }
   }
   return {tower,curtain,holes,facing,courses}
+}
+
+/**
+ * Bodies of large houses with battlements, over rings of any shape. looks(side): a letter for the direction in which a side of
+ * wards().facing looks; crest: its usual battlements; top and walk: ink of roofs and of the platforms of towers.
+ */
+export function bodies(k,m,{trim,crest,top,walk,looks,facing,rampart}){
+  const spread=(e,step,win,y)=>{const n=Math.max(1,Math.floor(e.l/step));return e.l<win.n*win.w+1.4?[]:m.rows(e.f,[[y,every(e.l/n/2,e.l-e.l/n/2,n),win]])}
+  /** A house: rows of windows [letters, height, metres between two, window], heights of its string courses. */
+  const body=(ring,y0,y1,wins=[],{out=0,rim=true,roof=top,courses=[],c}={})=>{
+    const r=area(ring)<0?[...ring].reverse():ring,fs=facing(r);k.solid(r,y0,y1,{out,top:roof,openings:fs.flatMap(e=>wins.flatMap(([on,y,step,win])=>on.includes(looks(e))?spread(e,step,win,y):[]))})
+    if(rim)k.parapet(r,y1,{...crest,...c});m.loose(trim,PLAIN,()=>{for(const y of courses)k.band(r,0,k.lengthOf(r,true),-.05,.14,y,y+.24,{closed:true})});return fs
+  }
+  /** A round tower, or one with n sides. */
+  const drum=(x,z,r,y0,y1,{n=16,turn=0,out=.4,holes=[],c}={})=>{const t=arc(x,z,r,turn,turn+360,n);k.solid(t,y0,y1,{out,top:walk,openings:holes});k.parapet(t,y1,{...crest,merlon:1.1,gap:.65,...c})}
+  /** A curtain wall on a slope, points as for rampart, with battlements or, without rim, a plain coping. */
+  const rail=(points,{rim=true,...o}={})=>{rampart(points,{thick:1.2,batter:.25,cope:!rim,...o});if(rim)for(let i=0;i<points.length-1;i++){const [a,b]=[points[i],points[i+1]];if(Math.abs(a[3]-b[3])<1.2)k.parapet([[b[0],b[1]],[a[0],a[1]]],(a[3]+b[3])/2,{closed:false,...crest,breast:.5,high:.7,merlon:1.6,gap:.7,thick:.4})}}
+  return {spread,body,drum,rail}
 }
