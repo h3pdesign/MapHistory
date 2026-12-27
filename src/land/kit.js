@@ -2,8 +2,8 @@ import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 
-// Tools for the models of soldiers, tanks and cannons. x points forward, y up, z to the right hand, all in metres.
-const finishes={cloth:{roughness:.94},leather:{roughness:.6},metal:{metalness:.82,roughness:.34},iron:{metalness:.6,roughness:.55},paint:{roughness:.72,metalness:.08},wood:{roughness:.62},skin:{roughness:.68},fur:{roughness:1},rubber:{roughness:.88},mail:{metalness:.55,roughness:.5},scale:{metalness:.7,roughness:.4},tartan:{roughness:.94},jaguar:{roughness:1}}
+// Tools for the models of soldiers, tanks, cannons and trains. x points forward, y up, z to the right hand, all in metres.
+const finishes={cloth:{roughness:.94},leather:{roughness:.6},metal:{metalness:.82,roughness:.34},iron:{metalness:.6,roughness:.55},paint:{roughness:.72,metalness:.08},enamel:{roughness:.36,metalness:.12},glass:{roughness:.08,metalness:.3},bright:{metalness:.8,roughness:.28},wood:{roughness:.62},skin:{roughness:.68},fur:{roughness:1},rubber:{roughness:.88},mail:{metalness:.55,roughness:.5},scale:{metalness:.7,roughness:.4},tartan:{roughness:.94},jaguar:{roughness:1}}
 const v=p=>p.isVector3?p.clone():new T.Vector3(...p)
 /** A seeded row of numbers, so that a model looks the same each time. */
 export const dice=seed=>{let s=seed;return ()=>(s=(s*16807)%2147483647)/2147483647}
@@ -232,7 +232,7 @@ export function landKit(fine=1){
     for(const [key,list] of bins){
       const [colour,finish,of]=JSON.parse(key),look=JSON.stringify([colour,finish]),camo=Array.isArray(colour),fineOnes=!camo&&fine===1&&sheets[finish]&&(!known||known.includes(finish))?surfaces[finish]||=sheet(finish):null,map=materials[look]?null:camo?camouflage(colour):fineOnes?.map||null
       // The stage is bright. Cloth and paint are toned down for it, so that they keep their colour.
-      const material=materials[look]||=new T.MeshStandardMaterial({color:new T.Color(camo||finish==='tartan'?'#ffffff':colour).multiplyScalar(['cloth','paint'].includes(finish)?.62:1),map,...fineOnes?{bumpMap:map,bumpScale:fineOnes.relief}:{},side:T.DoubleSide,...finishes[finish]}),geometry=mergeGeometries(list)
+      const material=materials[look]||=new T.MeshStandardMaterial({color:new T.Color(camo||finish==='tartan'?'#ffffff':colour).multiplyScalar(['cloth','paint','enamel'].includes(finish)?.62:1),map,...fineOnes?{bumpMap:map,bumpScale:fineOnes.relief}:{},side:T.DoubleSide,...finishes[finish]}),geometry=mergeGeometries(list)
       list.forEach(g=>g.dispose())
       const mesh=new T.Mesh(geometry,material);mesh.castShadow=mesh.receiveShadow=true
       if(parts[of]?.kind==='motion'){mesh.matrixAutoUpdate=false;mesh.matrix.multiplyMatrices(parts[of].base,parts[of].pose(play.state(0)))}
