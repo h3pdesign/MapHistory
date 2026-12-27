@@ -68,7 +68,7 @@ export const shellAt=(x,z,r,l,c='#5d6b52')=>area([[x-r,z],[x+r,z],[x+r,z+l*.6],[
 
 /** Aircraft of the ships, 10 units to the metre, nose to the right. Outlines only; the figures of length and span are published ones. */
 const craftOf={
-  kingfisher:{l:10.3,span:10.9,f:'#8295a8',float:1},ar196:{l:11,span:12.4,f:'#7f8f86',float:2},he60:{l:11.5,span:13.5,f:'#8b9298',float:2,two:1},walrus:{l:11.4,span:14,f:'#9aa1a3',float:0,two:1}
+  kingfisher:{l:10.3,span:10.9,f:'#8295a8',float:1},seagull:{l:9.6,span:10.97,f:'#8295a8',float:1,two:1},ar196:{l:11,span:12.4,f:'#7f8f86',float:2},he60:{l:11.5,span:13.5,f:'#8b9298',float:2,two:1},walrus:{l:11.4,span:14,f:'#9aa1a3',float:0,two:1}
 }
 // The Arado in the measures of src/navalPlaneForms.js: metres behind the nose and above the keel of the floats, or off the middle
 const arado={
