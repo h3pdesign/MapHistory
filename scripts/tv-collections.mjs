@@ -16,6 +16,7 @@ import {bases,coarse,fromCatalogue,fromRegister,groups} from '../src/researchDat
 import {chart,fill,pValue} from '../src/questionCharts.js'
 import {packMaps,packMotors} from './tv-maps.mjs'
 import {driveOf,driveText} from '../src/motors.js'
+import {packCastles} from './tv-castles.mjs'
 import {packCities} from './tv-cities.mjs'
 import {packModels} from './tv-models.mjs'
 import {packSea} from './tv-sea.mjs'
@@ -510,6 +511,7 @@ await save('studies',[...studies,...registers].map(([r,m])=>({id:r.id,title:r.ti
 for(const id of ['header','history','expeditions','battles','maps','research','genealogy','art','music','weimar','inventions','register','moon','raids','worldwars','seabattles','navies','armies','liners','historians','civilisations','science','zeppelins','aviation','enlightenment'])await copy('start/'+id+'.webp','start-'+id+'.webp')
 await copy('start/firing/cover.webp','start-firing.webp')
 await copy('start/city-paris.webp','start-cities.webp')
+await copy('start/castle-krak.webp','start-castles.webp')
 await copy('ships/resolution/feature.webp','start-details.webp')
 await copy('start/atelier-friedrich-wanderer-above-the-sea-of-fog-2.webp','start-atelier.webp')
 await save('symbols',{
@@ -641,6 +643,7 @@ const afloat=(await load('public/ships/details.json')).ships
 await packSea(out,atSea,null,await load('public/ships/models.json'),Object.fromEntries(Object.entries(afloat).filter(([,d])=>d.model?.own).map(([id,d])=>[id,d.model])))
 await packGuns(out,[...onLand])
 await packCities(out)
+await packCastles(out)
 
 // Research questions. The web figures are plain SVG, reduced here to shapes the TV can draw.
 function shapes(svg){

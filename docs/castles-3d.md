@@ -26,6 +26,10 @@ True to the original: each front drawn after photographs, window by window, with
 - The castle also needs a plan in `data/castles.txt`, which holds 514 already. `scripts/castles.py` builds `public/castles/map.json` from it.
 - Photographs are only looked at. Free licences count for plans and data, not for looking. Wikipedia is not a source.
 
+## Apple TV
+
+The Apple TV app builds the castles with this same code (`src/tv/castles.js`), so a new castle comes along by itself. Its Metal shader is made from the paint in `src/castles/view.js` by `scripts/tv-castles.mjs`; the build stops if it meets shader code it does not know. Light, sky, sea and cuts are written by hand in `TV/Castle.metal.in` and `TV/CastleView.swift` and must follow changes to them in `view.js`.
+
 ## Credits
 
 The office of the state stands in `sources` by itself: Bavaria CC BY 4.0, Mecklenburg-Vorpommern CC BY 4.0, Baden-Württemberg, Brandenburg, Rhineland-Palatinate and Saxony Datenlizenz Deutschland Namensnennung 2.0.
