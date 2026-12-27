@@ -178,6 +178,7 @@ private struct ShipPage: View {
             #if DEBUG
             let wait=UserDefaults.standard.double(forKey:"fire")
             if wait>0 {next?.rehearse(wait)}
+            if UserDefaults.standard.bool(forKey:"run"),!moving {move()}
             #endif
         }
     }
@@ -192,7 +193,7 @@ private struct ShipPage: View {
             }
             if ready,let drive {
                 Button {move()} label: {
-                    Label(moving ? tr("Stop","Stopp"):drive.engine ? tr("Engine","Motor"):tr("Under way","In Fahrt"),systemImage:moving ? "stop.fill":drive.engine ? "gearshape":"sailboat")
+                    Label(moving ? tr("Stop","Stopp"):drive.engine ? tr("Engine","Motor"):tr("Under way","In Fahrt"),systemImage:moving ? "stop.fill":drive.engine ? "gearshape":ship.kind.hasSuffix("train") ? "train.side.front.car":"sailboat")
                 }.buttonStyle(.tv).accessibilityValue(moving ? "1":"0").accessibilityIdentifier("runMotor")
             }
             if let stand,ready,stand.guns != nil {
