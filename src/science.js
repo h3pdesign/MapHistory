@@ -115,6 +115,9 @@ export function createScience(leave){
     try{
       const [{openBench},{default:code}]=await Promise.all([import('./workshop/shell.js'),bench.load()])
       if(working!==mine)return
+      // On a phone the row of benches is wider than the screen.
+      const row=lab.querySelector('nav'),here=row.querySelector('[aria-current]')
+      row.scrollLeft=here.offsetLeft-row.offsetLeft-20
       mine.table=openBench(host,code,{setup:shown.setup,preset:shown.try,rests:()=>detail.open||!el.open,open:name=>open(rows.find(row=>key(row)===name)),
         changed:({preset='',setup=''})=>{Object.assign(shown,{try:preset,setup});if(!detail.open)tell()}})
     }catch(error){
