@@ -10,7 +10,7 @@ import {arrival} from './workshop/earthquakes.js'
 import orbits,{sky} from './workshop/orbits.js'
 import {columnsOf,fit,readSetup,ticks,writeSetup} from './workshop/notebook.js'
 import {parsed} from './formula.js'
-import {cultures,fields,filtersOf,leads,matching,periods,placeOf} from './scienceData.js'
+import {cultures,fields,filtersOf,halls,leads,matching,ofAtoms,periods,placeOf,within} from './scienceData.js'
 const root=new URL('../',import.meta.url)
 const read=async name=>JSON.parse(await readFile(new URL('public/'+name+'.json',root)))
 const {rows,paths}=await read('science/science'),{pictures,licences}=await read('science/pictures')
@@ -76,7 +76,13 @@ test('every experiment belongs to entries, has a still and can be loaded',async(
     assert.ok(lab.title.length===2&&lab.ask.length===2,lab.id)
     await stat(new URL(`public/science/labs/${lab.id}.webp`,root))
   }
-  for(const {id} of fields)assert.ok(labsIn(id).length>1,id)
+  for(const {id} of halls)assert.ok(labsIn(id).length>1,id)
+  // The section on atoms has the entries of its experiments, and each of the others it names exists
+  const atoms=rows.filter(row=>within(row,'atoms'))
+  for(const lab of labsIn('atoms'))for(const entry of lab.entries)assert.ok(atoms.includes(known.get(entry)),entry)
+  for(const entry of ofAtoms)assert.ok(known.has(entry),entry)
+  assert.ok(atoms.length>40&&matching(rows,{field:'atoms'}).length===atoms.length)
+  assert.equal(filtersOf('#science?field=atoms',rows).field,'atoms')
   assert.equal(filtersOf('#science?lab=gears',rows).entry[1],'Antikythera mechanism')
 })
 test('what was measured names entries, in both languages, with formulas that can be drawn',async()=>{

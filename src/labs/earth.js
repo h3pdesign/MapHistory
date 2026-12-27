@@ -1,4 +1,4 @@
-import {arrow,disc,ink,line,num,say} from './bench.js'
+import {arrow,disc,ink,line,num,say,shine} from './bench.js'
 
 const rad=Math.PI/180
 /** Eratosthenes: two wells, one shadow, the size of the Earth. */
@@ -20,7 +20,7 @@ export function shadow(b){
       return
     }
     const r=Math.min(w*.36,h*.42),x=w*.62,y=h*.5,a=angle()*rad,place=(q,k)=>[x-k*Math.cos(q),y-k*Math.sin(q)]
-    const g=c.createLinearGradient(x-r,0,x+r,0);g.addColorStop(0,'#2f7f8c');g.addColorStop(.52,'#1b4650');g.addColorStop(1,'#0f2126');c.fillStyle=g;disc(c,x,y,r)
+    const g=c.createLinearGradient(x-r,0,x+r,0);g.addColorStop(0,'#4fb3c4');g.addColorStop(.3,'#2f7f8c');g.addColorStop(.52,'#1b4650');g.addColorStop(.62,'#0f2126');g.addColorStop(1,'#0a1518');shine(c,x-r*.12,y,r*1.3,'#5cc8ff');c.fillStyle=g;disc(c,x,y,r)
     c.strokeStyle=ink.sun;line(c,[0,y],[x-r,y]);const [ax,ay]=place(a,r+30);line(c,[0,ay],[ax,ay])
     c.strokeStyle='#e6eeec80';c.setLineDash([4,5]);line(c,[x,y],[x-r,y]);line(c,[x,y],place(a,r));c.setLineDash([])
     c.strokeStyle=ink.text;c.lineWidth=3;line(c,[x-r,y],[x-r-30,y]);line(c,place(a,r),place(a,r+30))
