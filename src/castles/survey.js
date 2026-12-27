@@ -189,7 +189,9 @@ const OFFICES={
   // Land only: the castle itself is drawn by hand after the roofs of swissBUILDINGS3D.
   ch:['Federal Office of Topography swisstopo','https://www.swisstopo.admin.ch/en/free-geodata-ogd'],
   // Read by scripts/castle_lidar.py: ground and town from a laser scan, the castle itself drawn by hand.
-  sco:['Scottish Public Sector LiDAR, Crown copyright Scottish Government, SEPA and others, Open Government Licence v3.0','https://remotesensingdata.gov.scot/']
+  sco:['Scottish Public Sector LiDAR, Crown copyright Scottish Government, SEPA and others, Open Government Licence v3.0','https://remotesensingdata.gov.scot/'],
+  wal:['Welsh Government LiDAR 2020-2023, Crown copyright, Open Government Licence v3.0','https://datamap.gov.wales/maps/lidar-viewer/'],
+  eng:['Environment Agency, LIDAR Composite, Crown copyright, Open Government Licence v3.0','https://environment.data.gov.uk/survey']
 }
 
 /**

@@ -16,6 +16,7 @@ import {bases,coarse,fromCatalogue,fromRegister,groups} from '../src/researchDat
 import {chart,fill,pValue} from '../src/questionCharts.js'
 import {packMaps,packMotors} from './tv-maps.mjs'
 import {driveOf,driveText} from '../src/motors.js'
+import {packCastles} from './tv-castles.mjs'
 import {packCities} from './tv-cities.mjs'
 import {packModels} from './tv-models.mjs'
 import {packSea} from './tv-sea.mjs'
@@ -49,6 +50,8 @@ import {habit} from '../src/habits.js'
 import {travellers} from '../src/travellers.js'
 
 const run=promisify(execFile)
+// SIPS names a stand-in where there is no Mac, for a run that only checks whether everything can be packed.
+const sips=process.env.SIPS||'/usr/bin/sips'
 const out=process.argv[2]
 if(!out)throw Error('Missing TV resources directory')
 await mkdir(out,{recursive:true})
@@ -372,7 +375,7 @@ for(const name of ['stcroix','stthomas'])await copy(`danishcolonies/${name}.webp
   const figure=spec=>habit(spec).replace('fill="#0002"','fill="#000" fill-opacity=".13"'),paint=async(svg,name,wide,high,size)=>{
     const file=out+'/orders/'+name+'.svg'
     await writeFile(file,svg.replace('<svg ',`<svg xmlns="http://www.w3.org/2000/svg" width="${wide}" height="${high}" `))
-    await run('/usr/bin/sips',['-s','format','png','-Z',String(size),file,'--out',out+'/orders/'+name+'.png'])
+    await run(sips,['-s','format','png','-Z',String(size),file,'--out',out+'/orders/'+name+'.png'])
     await rm(file)
   }
   const work=ways.map((way,k)=>[way,k]).filter(([way])=>way[7])
@@ -474,7 +477,7 @@ await save('inventions',{subjects:browse.subjects.map(([id,...name])=>({id,name}
   // Apple TV reads no SVG.
   const drawn=async(folder,file)=>{
     const to=folder+'/'+file.replace(/\.svg$/,'.png')
-    if(file.endsWith('.svg'))await run('/usr/bin/sips',['-s','format','png','-Z','1600','public/'+(folder==='plates'?'inventions/plates':folder)+'/'+file,'--out',out+'/'+to])
+    if(file.endsWith('.svg'))await run(sips,['-s','format','png','-Z','1600','public/'+(folder==='plates'?'inventions/plates':folder)+'/'+file,'--out',out+'/'+to])
     else await copy((folder==='plates'?'inventions/plates':folder)+'/'+file,to)
     return to
   }
@@ -510,6 +513,7 @@ await save('studies',[...studies,...registers].map(([r,m])=>({id:r.id,title:r.ti
 for(const id of ['header','history','expeditions','battles','maps','research','genealogy','art','music','weimar','inventions','register','moon','raids','worldwars','seabattles','navies','armies','liners','historians','civilisations','science','zeppelins','aviation','enlightenment'])await copy('start/'+id+'.webp','start-'+id+'.webp')
 await copy('start/firing/cover.webp','start-firing.webp')
 await copy('start/city-paris.webp','start-cities.webp')
+await copy('start/castle-krak.webp','start-castles.webp')
 await copy('ships/resolution/feature.webp','start-details.webp')
 await copy('start/atelier-friedrich-wanderer-above-the-sea-of-fog-2.webp','start-atelier.webp')
 await save('symbols',{
@@ -641,6 +645,7 @@ const afloat=(await load('public/ships/details.json')).ships
 await packSea(out,atSea,null,await load('public/ships/models.json'),Object.fromEntries(Object.entries(afloat).filter(([,d])=>d.model?.own).map(([id,d])=>[id,d.model])))
 await packGuns(out,[...onLand])
 await packCities(out)
+await packCastles(out)
 
 // Research questions. The web figures are plain SVG, reduced here to shapes the TV can draw.
 function shapes(svg){
