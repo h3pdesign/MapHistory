@@ -405,6 +405,7 @@ async function go(id,link=links[id],then,back=false){
     return
   }finally{ opening-- }
   if(turn!==request)return
+  if(newer)setTimeout(offerUpdate)
   // The options in a link describe how a view opened, not what it shows later. The museum of inventions keeps its address.
   if(!/^#history\?(inventions|inventors|fairs|specials)\b/.test(link)&&/^#(start|history|forster|maps|art|music|models|worldwars|civilisations)\?/.test(link))setLink(links[id])
   for(const v of views())if(v.open&&!dialogs[id].includes(v.id))v.close()
@@ -439,13 +440,34 @@ const openLink=hash=>{
   if(id)go(id,hash)
   return id
 }
+// Whether the website has been published again since this page was opened.
+async function outdated(){
+  const own=document.querySelector('script[type=module][src]')?.src.split('/').pop()
+  const page=await fetch(location.pathname,{cache:'no-store'}).then(r=>r.ok?r.text():'').catch(()=>'')
+  return !!own&&page.includes('type="module"')&&!page.includes(own)
+}
+// A page that was left open says so when someone returns to it. In a view the note belongs to that view, or it could not be pressed.
+let looked=Date.now(),newer
+function offerUpdate(){
+  newer??=Object.assign(document.createElement('button'),{type:'button',className:'newer',onclick:()=>location.reload()})
+  newer.replaceChildren(createElement(RotateCcw),t('A new version is ready. Load it'))
+  const place=[...document.querySelectorAll('dialog:modal')].at(-1)||document.body
+  if(newer.parentNode!==place)place.append(newer)
+}
+async function lookForUpdate(){
+  if(document.hidden||Date.now()-looked<120000)return
+  looked=Date.now()
+  if(newer||await outdated())offerUpdate()
+}
+if(!app&&import.meta.env.PROD){
+  document.addEventListener('visibilitychange',lookForUpdate)
+  setInterval(lookForUpdate,600000)
+}
 // Each update of the website replaces its files. A page that was open before cannot load further parts and starts again,
 // at the address that was asked for: go() has put the one before back by then.
 addEventListener('vite:preloadError',async()=>{
   const asked=location.href,turn=request
-  const own=document.querySelector('script[type=module][src]')?.src.split('/').pop()
-  const page=await fetch(location.pathname,{cache:'no-store'}).then(r=>r.ok?r.text():'').catch(()=>'')
-  if(own&&page.includes('type="module"')&&!page.includes(own)){
+  if(await outdated()){
     if(turn===request)history.replaceState(history.state,'',asked)
     location.reload()
   }
