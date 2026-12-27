@@ -498,5 +498,5 @@ export async function createSurface(host,redraw=()=>{}){
     lay(picture,{projection,lon,lat,turned})
     renderer.render(scene,camera)
   }
-  return Object.assign(paint,{setChart,maxSize:renderer.capabilities.maxTextureSize})
+  return Object.assign(paint,{setChart,maxSize:renderer.capabilities.maxTextureSize,dispose(){atlas.dispose();for(const texture of [...files.keys()])texture.dispose();renderer.dispose();renderer.forceContextLoss()}})
 }
