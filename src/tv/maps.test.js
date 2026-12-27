@@ -4,7 +4,8 @@ import {mkdtemp,readFile,rm} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {test} from 'node:test'
 import vm from 'node:vm'
-import {packMaps} from '../../scripts/tv-maps.mjs'
+import {engines as list} from '../engines/list.js'
+import {packMaps,packRunner} from '../../scripts/tv-maps.mjs'
 import {vessels} from '../ships.js'
 
 const frame={chart:'rome200',lang:'en',globe:true,lon:15,lat:41,tilt:0,zoom:4,w:860,h:470,scale:860,dpr:1,alpha:.75,river:'#2f7480',years:[100,200],
@@ -114,14 +115,34 @@ test('the Apple TV bundle lists the regions and draws a map with its buttons',as
     while(jobs.length)atlas.ring(jobs.shift())
   }
   assert.ok(voyage)
-  // The engines at work: a drawing, and a frame that moves it.
-  for(const id of ['watt-engine','benz-engine','diesel-engine']){
-    const given=x=>typeof x==='string'?JSON.parse(x):x
-    assert.ok(given(atlas.engine(JSON.stringify({id,german:false}))).length>200,id)
-    const moved=JSON.stringify(given(atlas.engineFrame(JSON.stringify({by:.1,speed:1}))))
-    assert.ok(given(moved).changes.length,id)
-    assert.ok(!/NaN|undefined/.test(moved),id)
-  }
-  atlas.engineRest()
   assert.deepEqual(errors,[])
+})
+
+test('the Apple TV bundle of the engines draws and moves every machine of the website',async t=>{
+  const out=await mkdtemp(tmpdir()+'/tv-')
+  t.after(()=>rm(out,{recursive:true}))
+  await packRunner(out)
+  const world=vm.createContext({})
+  vm.runInContext(await readFile(out+'/engines.js','utf8'),world)
+  const engines=vm.runInContext('engines',world)
+  await engines.ready
+  // What TV/EngineDrawing.swift can draw.
+  const missing=new Set(),swift=readFileSync(new URL('../../TV/EngineDrawing.swift',import.meta.url),'utf8')
+  for(const {id,load} of list){
+    const {machine}=await load(),rows=JSON.parse(engines.engine(JSON.stringify({id,german:true})))
+    assert.ok(rows.length>90,id)
+    for(const [,tag,attributes] of rows){
+      if(tag!=='stop'&&!swift.includes('"'+tag+'"'))missing.add(id+' '+tag)
+      for(const name of Object.keys(attributes))if(!/^(data-(?!part)|xmlns|viewBox|pointer-events|patternUnits|role|font-family|aria-)/.test(name))if(!swift.includes('"'+name+'"'))missing.add(id+' '+name)
+    }
+    for(let step=0;step<machine.tour.length;step++){
+      const moved=engines.engineFrame(JSON.stringify({by:.1,speed:machine.speed,step}))
+      const {changes,signs}=JSON.parse(moved)
+      assert.ok(changes&&changes.split('|').every(change=>/^\d+ [\w-]+ ./.test(change)),id+' '+step)
+      assert.ok(signs.length===machine.parts.length&&signs.every(at=>at.length===2),id)
+      assert.ok(!/NaN|undefined/.test(moved),id)
+    }
+    assert.ok(JSON.parse(engines.engine(JSON.stringify({id,german:false,cover:true}))).length<=rows.length,id)
+  }
+  assert.deepEqual([...missing],[])
 })

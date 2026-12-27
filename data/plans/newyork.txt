@@ -409,7 +409,7 @@ x|1|1909|||Queensboro Bridge||at:-73.954746,40.756841,7507
 t|0|1846|||Trinity Church||at:-74.012207,40.708053,1906
 o|1|1847|||Madison Square||at:-73.987965,40.742203,28065
 x|1|1907|||Plaza Hotel|The Plaza|at:-73.974494,40.76446,5087
-x|1|2008|||4 World Trade Center|Four World Trade Center|at:-74.011985,40.710286,4577
+x|1|2013|||4 World Trade Center|Four World Trade Center|at:-74.011985,40.710286,4577
 x|2|2015|||Whitney Museum of American Art||at:-74.008921,40.739645,2633
 x|2|1884|||Hotel Chelsea|Chelsea Hotel|at:-73.996865,40.744317,1348
 s|2|1932|||Radio City Music Hall||at:-73.979279,40.759812,4159
@@ -460,7 +460,7 @@ s|2|1924|||Broadway Theatre|The Broadway Theatre|at:-73.983355,40.763398,951
 x|2|1912|||14 Wall Street|Bankers Trust Building|at:-74.010757,40.707634,3049
 x|2|1982|||Intrepid Sea, Air & Space Museum|Intrepid Sea-Air-Space Museum|at:-73.999597,40.764597,1022
 s|2|1972|||Gershwin Theatre||at:-73.985204,40.762362,1973
-x|2|1923|||W. W. Norton & Company||at:-73.981182,40.75392,1841
+x|2|1931|||500 Fifth Avenue||at:-73.981182,40.75392,1841
 s|2|1962|||David Geffen Hall|Avery Fisher Hall|at:-73.982991,40.772856,4541
 x|2|1988|||Central Park Place||at:-73.982994,40.767122,865
 s|2|1913|||Palace Theatre||at:-73.984357,40.758591,1343
@@ -474,10 +474,10 @@ x|3|1967|||140 Broadway||at:-74.010034,40.708637,1887
 t|3|1986|||Jacob K. Javits Convention Center||at:-74.002211,40.758359,87693
 x|3|2018|||50 Hudson Yards||at:-74.000119,40.754519,5761
 s|3|1927|||Ed Sullivan Theater||at:-73.982789,40.763749,60
-s|3|1921|||Chicago The Musical Ambassador Theater|Ambassador Theatre|at:-73.98499,40.761236,813
+s|3|1921|||Ambassador Theatre||at:-73.98499,40.761236,813
 t|3|1897|||Congregation Shearith Israel|Shearith Israel|at:-73.977345,40.774856,987
 s|3|1907|||Belasco Theatre||at:-73.983801,40.756644,992
-x|3|2021|||Fuller Building||at:-73.97175,40.762257,1038
+x|3|1929|||Fuller Building||at:-73.97175,40.762257,1038
 t|3|1930|||Temple Emanu-El|Temple Emanu El|at:-73.96969,40.768027,2500
 x|3|1955|||Roosevelt Island Bridge||l:-73.94556,40.76333
 o|3|1850|||Tompkins Square Park||at:-73.981684,40.726486,40534
@@ -534,7 +534,7 @@ x|3|1889|||New York Times Building|41 Park Row|at:-74.006216,40.711599,711
 o|3|2010|||Brooklyn Bridge Park||at:-73.99993,40.698289,237985
 s|3|1924|||Al Hirschfeld Theatre||at:-73.989211,40.759253,1157
 s|3|1918|||Todd Haimes Theatre||at:-73.988042,40.756814,519
-t|3|2017|||Beth Hamedrash Hagadol||at:-73.98752,40.716941,2750
+t|3|1850|2017||Beth Hamedrash Hagadol||at:-73.98752,40.716941,2750
 t|3|1968|||St. Vartan Cathedral||at:-73.975217,40.745169,732
 o|3|2012|||Franklin D. Roosevelt Four Freedoms Park|Four Freedoms Memorial|at:-73.960446,40.750659,16360
 s|3|1998|||Lyric Theatre||at:-73.987484,40.75682,2200
@@ -555,7 +555,7 @@ s|3|1917|||Gerald Schoenfeld Theatre||at:-73.987438,40.758486,860
 x|3|1929|||The Beresford||at:-73.971676,40.782571,2611
 t|3|1890|||Park East Synagogue||at:-73.963364,40.767012,625
 x|3|1905|||145th Street Bridge||l:-73.93305,40.81946
-x|3|1889|||Little Red Lighthouse||at:-73.946963,40.850257,34
+x|3|1921|||Little Red Lighthouse||at:-73.946963,40.850257,34
 x|3|2018|||111 Murray Street||at:-74.01273,40.71544,931
 x|3|1886|||Potter Building||at:-74.006513,40.711575,1028
 x|3|1973|||1 Police Plaza||at:-74.001708,40.712208,7931

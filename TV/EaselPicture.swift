@@ -9,6 +9,8 @@ struct Atelier: Decodable, Sendable, Identifiable {
     struct Layer:Decodable,Sendable {let part,look:String;let r,share:Double}
     struct Step:Decodable,Sendable {
         let year,title,text,easel:[String]
+        /// More on the painting in the first chapter, something worth knowing in the others.
+        let detail:[String]?
         /// "room" or "easel", or a cut of the painting with its middle and width.
         let place:String?
         let cut:[Double]?

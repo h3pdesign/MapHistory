@@ -9,6 +9,7 @@
 # days: a link into the app and its name in English and German. link: another ship, its id or vessel:<name>. model: class and flag of a steel ship, or a fine model of a battle ship.
 # ! battle name name     from this battle on it is another ship of the same name. Otherwise a ship of the same name, navy and size
 #                      within 30 years is taken for the same one.
+# state: begun for a ship that was never finished, planned for one that was never begun.
 # look: what is uncertain about the model. data: entry of Wikidata with year and size. see: address and title of a source, may repeat.
 
 ! fourdays eendracht
@@ -1516,7 +1517,7 @@ model moltke germanWar
 built 1911 | Hamburg, Blohm & Voss | Hamburg, Blohm & Voss
 rig Turbines, 25.5 knots. Ten 28 cm guns | Turbinen, 25,5 Knoten. Zehn 28-cm-Geschütze
 crew 1,053 | 1053
-fate Broken up in Turkey from 1971 | Ab 1971 in der Türkei abgebrochen
+fate Sold for breaking up in Turkey in 1971, gone by 1976 | 1971 in der Türkei zum Abbruch verkauft, bis 1976 abgebrochen
 en In August 1914 the Goeben escaped the British fleet and reached Constantinople together with the Breslau. As Yavuz Sultan Selim she fired on Sevastopol under the Ottoman flag, which drew the Ottoman Empire into the war. She stayed in the Turkish navy until after the Second World War, the last battlecruiser afloat.
 de Im August 1914 entkam die Goeben der britischen Flotte und erreichte zusammen mit der Breslau Konstantinopel. Als Yavuz Sultan Selim beschoss sie unter osmanischer Flagge Sewastopol und zog damit das Osmanische Reich in den Krieg. Bis nach dem Zweiten Weltkrieg blieb sie in der türkischen Marine, als letzter Schlachtkreuzer der Welt.
 
@@ -1525,7 +1526,7 @@ model emden08 germanWar
 built 1908 | Danzig, Imperial Dockyard | Danzig, Kaiserliche Werft
 rig Steam engines, 24 knots. Ten 10.5 cm guns | Dampfmaschinen, 24 Knoten. Zehn 10,5-cm-Geschütze
 crew 361 | 361
-fate Beached and lost on the Cocos Islands on 9 November 1914, 115 dead | Am 9. November 1914 auf den Kokosinseln auf Strand gesetzt und verloren, 115 Tote
+fate Beached and lost on the Cocos Islands on 9 November 1914, 134 dead | Am 9. November 1914 auf den Kokosinseln auf Strand gesetzt und verloren, 134 Tote
 en Alone in the Indian Ocean, the Emden took one merchant ship after another for two months, set the oil tanks of Madras on fire and sank a Russian cruiser at Penang. Her captain Karl von Müller was respected even by his enemies because he spared the crews. The Australian cruiser Sydney ended the voyage.
 de Allein im Indischen Ozean brachte die Emden zwei Monate lang ein Handelsschiff nach dem anderen auf, setzte die Öltanks von Madras in Brand und versenkte vor Penang einen russischen Kreuzer. Ihren Kommandanten Karl von Müller achteten auch die Gegner, weil er die Besatzungen schonte. Der australische Kreuzer Sydney beendete die Fahrt.
 
@@ -1553,7 +1554,7 @@ built 1915 | Wilhelmshaven, Imperial Dockyard | Wilhelmshaven, Kaiserliche Werft
 rig Turbines, 27.5 knots. Eight 30.5 cm guns | Turbinen, 27,5 Knoten. Acht 30,5-cm-Geschütze
 crew 1,182 | 1182
 fate Scuttled at Scapa Flow on 21 June 1919, raised in 1930 | Am 21. Juni 1919 in Scapa Flow selbst versenkt, 1930 gehoben
-en The last battlecruiser of the Imperial Navy came too late for the great battles. She led the line into internment at Scapa Flow. When her crew sank her there, she settled upright, and her funnels and masts stood above the water for years.
+en The last battlecruiser of the Imperial Navy came too late for the great battles. She went with the fleet into internment at Scapa Flow. When her crew sank her there, she settled upright, and her funnels and masts stood above the water for years.
 de Der letzte Große Kreuzer der Kaiserlichen Marine kam für die großen Schlachten zu spät. Er ging mit der Flotte nach Scapa Flow in die Internierung. Als die Besatzung ihn dort versenkte, setzte er aufrecht auf, und Schornsteine und Masten ragten jahrelang aus dem Wasser.
 
 = steel:Magdeburg | cruiser | germany | 1912
@@ -1691,9 +1692,9 @@ model alaska usa48
 built 1943 | Camden, New York Shipbuilding | Camden, New York Shipbuilding
 rig Turbines, 33 knots. Nine 12 inch guns | Turbinen, 33 Knoten. Neun 30,5-cm-Geschütze
 crew 1,517 | 1517
-fate Sold for breaking up in 1961 | 1961 zum Abbruch verkauft
-en Too large for a heavy cruiser and too weak for a battleship, the Alaska was meant to hunt fast German and Japanese raiders. When she arrived, none were left. She guarded the carriers off Iwo Jima and Okinawa and led the burning Franklin to safety.
-de Zu groß für einen Schweren Kreuzer und zu schwach für ein Schlachtschiff, sollte die Alaska schnelle deutsche und japanische Kreuzer jagen. Als sie kam, gab es keine mehr. Sie schützte die Träger vor Iwojima und Okinawa und begleitete die brennende Franklin in Sicherheit.
+fate Sold for breaking up in 1960 | 1960 zum Abbruch verkauft
+en Too large for a heavy cruiser and too weak for a battleship, the Alaska was meant to hunt fast German and Japanese raiders. When she arrived, none were left. She guarded the carriers off Iwo Jima and Okinawa and escorted the crippled Franklin to safety.
+de Zu groß für einen Schweren Kreuzer und zu schwach für ein Schlachtschiff, sollte die Alaska schnelle deutsche und japanische Kreuzer jagen. Als sie kam, gab es keine mehr. Sie schützte die Träger vor Iwojima und Okinawa und begleitete die schwer beschädigte Franklin in Sicherheit.
 
 = steel:Houston | cruiser | usa | 1930
 model northampton usa48
@@ -1763,7 +1764,7 @@ model brooklyn usa48
 built 1938 | Camden, New York Shipbuilding | Camden, New York Shipbuilding
 rig Turbines, 32.5 knots. Fifteen 6 inch guns | Turbinen, 32,5 Knoten. Fünfzehn 15,2-cm-Geschütze
 crew 868 | 868
-fate Sunk as General Belgrano on 2 May 1982, 368 dead | Am 2. Mai 1982 als General Belgrano versenkt, 368 Tote
+fate Sunk as General Belgrano on 2 May 1982, 323 dead | Am 2. Mai 1982 als General Belgrano versenkt, 323 Tote
 en The Phoenix came through Pearl Harbor and the whole Pacific War almost without a scratch. Argentina bought her in 1951. As General Belgrano she was sunk in the Falklands War by the British submarine Conqueror, the first ship ever sunk in war by a nuclear submarine.
 de Die Phoenix überstand Pearl Harbor und den ganzen Pazifikkrieg fast ohne Kratzer. 1951 kaufte Argentinien sie. Als General Belgrano wurde sie im Falklandkrieg vom britischen U-Boot Conqueror versenkt, das erste Schiff, das ein Atom-U-Boot im Krieg versenkte.
 
@@ -2073,7 +2074,7 @@ see https://www.ancientworldmagazine.com/articles/names-ancient-greek-ships/ Anc
 see https://www.gutenberg.org/ebooks/7142 Thucydides, The Peloponnesian War, book 6, chapter 53
 unsure part
 
-= find:paralos | galley | greece | -414 | -373
+= find:paralos | galley | greece | -427 | -373
 name Paralos | Paralos
 rig Three banks of oars, square sail for the voyage | Drei Reihen Riemen, Rahsegel für die Fahrt
 crew About 200, of them 170 rowers | Etwa 200, davon 170 Ruderer
@@ -2210,11 +2211,14 @@ see https://www.vikingenok.com/the-hedeby-3-knarr.html Enok, The Hedeby 3 knarr
 = find:skuldelev1 | sail | norse | 1030
 name Skuldelev 1, ocean-going cargo ship | Skuldelev 1, Hochseefrachter
 built 1030 | Sognefjord, Norway | Sognefjord, Norwegen
-rig One square sail | Ein Rahsegel
+rig One square sail of 90 m² and 4 oars | Ein Rahsegel von 90 m² und 4 Riemen
+crew 6 to 8 | 6 bis 8
 fate Sunk with four others to block Roskilde Fjord, excavated in 1962 | Mit vier anderen als Sperre im Roskilde-Fjord versenkt, 1962 ausgegraben
 en The knarr of heavy pine planks was built in western Norway for the open sea. It could carry more than 20 tons in its open hold. Such ships took settlers and goods across the North Atlantic.
 de Der Knorr aus schweren Kiefernplanken wurde in Westnorwegen für das offene Meer gebaut. Im offenen Laderaum trug er mehr als 20 Tonnen. Solche Schiffe brachten Siedler und Waren über den Nordatlantik.
-look The sail and the upper planks are reconstructed. | Das Segel und die oberen Planken sind rekonstruiert.
+look Built after the replica Ottar: 15.84 by 4.8 m, sail 90 m². Mast, sail, rudder and rigging are rebuilt, about 60% of the hull was found. The number of strakes and frames, the depth and the curves of the stems are estimates. | Nach dem Nachbau Ottar: 15,84 mal 4,8 m, Segel 90 m². Mast, Segel, Ruder und Takelage sind rekonstruiert, vom Rumpf wurden etwa 60 % gefunden. Zahl der Plankengänge und Spanten, Raumtiefe und Bogen der Steven sind geschätzt.
+see https://www.vikingeskibsmuseet.dk/en/professions/the-boat-collection/ottar Viking Ship Museum Roskilde, Ottar
+see https://www.vikingeskibsmuseet.dk/en/visit-the-museum/exhibitions/the-five-viking-ships/skuldelev-1 Viking Ship Museum Roskilde, Skuldelev 1
 see https://lex.dk/Skuldelevskibene Lex.dk, Skuldelevskibene
 see https://vikingeskibsmuseet.dk/en/visit-the-museum/exhibitions/the-five-viking-ships Viking Ship Museum Roskilde, The five Viking ships
 
@@ -2226,18 +2230,23 @@ crew 65 to 70 | 65 bis 70
 fate Sunk with four others to block Roskilde Fjord, excavated in 1962 | Mit vier anderen als Sperre im Roskilde-Fjord versenkt, 1962 ausgegraben
 en The great longship was built of Irish oak, most probably in Dublin, which was then a town of the Vikings. A tree for its keelson was felled in May or June 1042. It carried 60 oars and 65 to 70 men.
 de Das große Langschiff wurde aus irischer Eiche gebaut, sehr wahrscheinlich in Dublin, damals eine Stadt der Wikinger. Ein Baum für das Kielschwein wurde im Mai oder Juni 1042 gefällt. Es führte 60 Riemen und 65 bis 70 Mann.
-look Shields, sail and stems are reconstructed. | Schilde, Segel und Steven sind rekonstruiert.
+look Built after the replica Sea Stallion: 29.28 by 3.76 m, sail 112 m² on a yard of 12 m. The twelve strakes and both stems were measured on the museum's drawings 1:80, and so were the parts found, about a quarter of the hull. The upper strakes, the fore stem, mast, sail, rudder and paint are rebuilt. | Nach dem Nachbau Seehengst: 29,28 mal 3,76 m, Segel 112 m² an einer Rah von 12 m. Die zwölf Plankengänge und beide Steven sind an den Zeichnungen des Museums im Maßstab 1:80 abgemessen, ebenso die gefundenen Teile, etwa ein Viertel des Rumpfs. Obere Plankengänge, Vordersteven, Mast, Segel, Ruder und Bemalung sind rekonstruiert.
+see https://www.vikingeskibsmuseet.dk/frontend/Dokumenter/Skuldelev2_b.pdf Crumlin-Pedersen, The Skuldelev Ships I, chapter on Skuldelev 2
+see https://www.vikingeskibsmuseet.dk/en/professions/the-boat-collection/sea-stallion-from-glendalough Viking Ship Museum Roskilde, Sea Stallion from Glendalough
 see https://www.vikingeskibsmuseet.dk/en/professions/education/the-longships/findings-of-longships-from-the-viking-age/skuldelev-2 Viking Ship Museum Roskilde, Skuldelev 2
 see https://vikingeskibsmuseet.dk/en/visit-the-museum/exhibitions/the-five-viking-ships Viking Ship Museum Roskilde, The five Viking ships
 
 = find:skuldelev3 | sail | norse | 1040
 name Skuldelev 3, coastal trader | Skuldelev 3, Küstenfrachter
 built 1040 | Denmark | Dänemark
-rig One square sail and a few oars | Ein Rahsegel und wenige Riemen
+rig One square sail of 45 m² and 5 oars | Ein Rahsegel von 45 m² und 5 Riemen
+crew 5 to 8 | 5 bis 8
 fate Sunk with four others to block Roskilde Fjord, excavated in 1962 | Mit vier anderen als Sperre im Roskilde-Fjord versenkt, 1962 ausgegraben
 en The small trader of Danish oak sailed along the coasts and in the Baltic. It could carry almost five tons.
 de Der kleine Frachter aus dänischer Eiche fuhr an den Küsten und auf der Ostsee. Er konnte fast fünf Tonnen tragen.
-look The number of oars and the sail are estimates. | Zahl der Riemen und Segel sind geschätzt.
+look Built after the replica Roar Ege: 14 by 3.3 m, eight strakes, keel 9 m, sail 45 m². About 75% of the hull was found with the whole fore stem. The stern, mast, sail and rudder are rebuilt. The number of frames, the depth and how far aft the find reaches are estimates. | Nach dem Nachbau Roar Ege: 14 mal 3,3 m, acht Plankengänge, Kiel 9 m, Segel 45 m². Gefunden wurden etwa 75 % des Rumpfs mit dem ganzen Vordersteven. Heck, Mast, Segel und Ruder sind rekonstruiert. Zahl der Spanten, Raumtiefe und wie weit der Fund nach achtern reicht, sind geschätzt.
+see https://exarc.net/issue-2020-2/ea/roar-ege-lifecycle-reconstructed-viking-ship EXARC Journal 2020/2, Roar Ege
+see https://www.vikingeskibsmuseet.dk/en/professions/education/boats-storage/roar-ege Viking Ship Museum Roskilde, Roar Ege
 see https://lex.dk/Skuldelevskibene Lex.dk, Skuldelevskibene
 see https://vikingeskibsmuseet.dk/en/visit-the-museum/exhibitions/the-five-viking-ships Viking Ship Museum Roskilde, The five Viking ships
 
@@ -2248,18 +2257,22 @@ crew 26 to 30 | 26 bis 30
 fate Sunk with four others to block Roskilde Fjord, excavated in 1962 | Mit vier anderen als Sperre im Roskilde-Fjord versenkt, 1962 ausgegraben
 en The small longship was built in Denmark between 1030 and 1050. Ships of this size guarded the coast and could land on any beach.
 de Das kleine Langschiff wurde zwischen 1030 und 1050 in Dänemark gebaut. Schiffe dieser Größe schützten die Küste und konnten an jedem Strand landen.
-look Shields and sail are reconstructed. | Schilde und Segel sind rekonstruiert.
+look Built after the published wreck and the replica Helge Ask: 17.3 by 2.47 m, frames 0.90 m apart, sail 46 m². The seven strakes and both stems were measured on the museum's drawings 1:80, and so were the parts found, about half of the hull and most of it to port. The after stem, mast, sail, rudder, shields and paint are rebuilt. | Nach dem veröffentlichten Wrack und dem Nachbau Helge Ask: 17,3 mal 2,47 m, Spanten im Abstand von 0,90 m, Segel 46 m². Die sieben Plankengänge und beide Steven sind an den Zeichnungen des Museums im Maßstab 1:80 abgemessen, ebenso die gefundenen Teile, etwa die Hälfte des Rumpfs, meist an Backbord. Achtersteven, Mast, Segel, Ruder, Schilde und Bemalung sind rekonstruiert.
+see https://www.vikingeskibsmuseet.dk/en/professions/the-boat-collection/helge-ask Viking Ship Museum Roskilde, Helge Ask
+see https://www.vikingeskibsmuseet.dk/frontend/Dokumenter/Skuldelev_5a.pdf Crumlin-Pedersen, The Skuldelev Ships I, chapter on Skuldelev 5
 see https://lex.dk/Skuldelevskibene Lex.dk, Skuldelevskibene
 see https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/viking-ships Encyclopedia.com, Viking Ships
 
 = find:skuldelev6 | boat | norse | 1030
 name Skuldelev 6, fishing boat | Skuldelev 6, Fischerboot
 built 1030 | Sognefjord, Norway | Sognefjord, Norwegen
-rig One square sail and oars | Ein Rahsegel und Riemen
+rig One square sail of 26 m², at first 14 oars, later fewer | Ein Rahsegel von 26 m², zuerst 14 Riemen, später weniger
 fate Sunk with four others to block Roskilde Fjord, excavated in 1962 | Mit vier anderen als Sperre im Roskilde-Fjord versenkt, 1962 ausgegraben
-en The boat was built in the west of Norway at about the same time and in the same region as Skuldelev 1. It served for fishing, with oars along the rails.
-de Das Boot wurde in Westnorwegen etwa zur selben Zeit und in derselben Gegend gebaut wie Skuldelev 1. Es diente dem Fischfang und hatte Riemen entlang der Reling.
-look The number of oars is an estimate. | Die Zahl der Riemen ist geschätzt.
+en The boat was built in the west of Norway at about the same time and in the same region as Skuldelev 1. It served for fishing with 14 oars. Later a plank was added on each side and it probably carried goods along the coast.
+de Das Boot wurde in Westnorwegen etwa zur selben Zeit und in derselben Gegend gebaut wie Skuldelev 1. Es diente mit 14 Riemen dem Fischfang. Später bekam es auf jeder Seite eine Planke mehr und trug wohl Fracht entlang der Küste.
+look Shown after its conversion, when a seventh strake was added, the rowlocks were taken off and fewer oars were used. After the replica Kraka Fyr: 11.2 by 2.5 m, sail 26 m². About 70% of the hull was found. The stems, mast, sail and rudder are rebuilt. The number of frames and of the oars left, and the depth, are estimates. | Gezeigt nach dem Umbau, als ein siebter Plankengang dazukam, die Dollen entfernt und weniger Riemen benutzt wurden. Nach dem Nachbau Kraka Fyr: 11,2 mal 2,5 m, Segel 26 m². Gefunden wurden etwa 70 % des Rumpfs. Steven, Mast, Segel und Ruder sind rekonstruiert. Zahl der Spanten und der verbliebenen Riemen und die Raumtiefe sind geschätzt.
+see https://www.vikingeskibsmuseet.dk/en/professions/the-boat-collection/kraka-fyr Viking Ship Museum Roskilde, Kraka Fyr
+see https://www.vikingeskibsmuseet.dk/en/visit-the-museum/exhibitions/the-five-viking-ships/skuldelev-6 Viking Ship Museum Roskilde, Skuldelev 6
 see https://lex.dk/Skuldelevskibene Lex.dk, Skuldelevskibene
 see https://vikingeskibsmuseet.dk/en/visit-the-museum/exhibitions/the-five-viking-ships Viking Ship Museum Roskilde, The five Viking ships
 
@@ -2709,11 +2722,11 @@ look The ship measured 58.5 metres with her bowsprit. The hull of 40.9 metres an
 see https://www.vrak.se/en/explore/dive-deep-among-the-wrecks/1700-talet/1745-gotheborg Vrak, Museum of Wrecks, Götheborg
 see https://mb.cision.com/Public/2889/9274780/83458988857daa2d.pdf Swedish Ship Götheborg, Welcome aboard
 
-= find:america1851 | small | usa | 1851 | 1946
+= find:america1851 | small | usa | 1851 | 1945
 name America | America
 built 1851 | New York | New York
 rig Schooner with two masts | Schoner mit zwei Masten
-fate Destroyed in 1946 when the roof of her shed at Annapolis fell in | 1946 beim Einsturz des Schuppendachs in Annapolis zerstört
+fate Crushed in 1942 when her shed at Annapolis fell in under snow, broken up in 1945 | 1942 in Annapolis zerdrückt, als ihr Schuppen unter dem Schnee einstürzte, 1945 abgebrochen
 en On 22 August 1851 the schooner designed by George Steers won the race around the Isle of Wight. Her prize became the America’s Cup. In the Civil War she ran the blockade for the South, was sunk by her crew, raised, and then served the North.
 de Am 22. August 1851 gewann der von George Steers entworfene Schoner die Wettfahrt um die Isle of Wight. Aus seinem Preis wurde der America’s Cup. Im Bürgerkrieg durchbrach er für den Süden die Blockade, wurde von seiner Mannschaft versenkt, gehoben und diente dann dem Norden.
 see https://navalmarinearchive.com/research/docs/america_schooner_summary.html Naval Marine Archive, America, schooner yacht
@@ -2722,7 +2735,7 @@ see https://navalmarinearchive.com/research/docs/america_schooner_summary.html N
 name Flying Cloud | Flying Cloud
 built 1851 | Donald McKay, Boston | Donald McKay, Boston
 rig Three masts, full-rigged | Drei Masten, Vollschiff
-fate Stranded near St. John’s in 1874, burnt for her metal in 1875 | 1874 bei St. John’s gestrandet, 1875 wegen des Metalls verbrannt
+fate Stranded on Beacon Island bar in 1874, burnt for her metal in 1875 | 1874 auf der Barre von Beacon Island gestrandet, 1875 wegen des Metalls verbrannt
 en The clipper sailed from New York around Cape Horn to San Francisco in 89 days and 8 hours in 1854, a record. On 31 July 1851 she covered 374 miles in one day.
 de Der Klipper segelte 1854 in 89 Tagen und 8 Stunden von New York um Kap Hoorn nach San Francisco, ein Rekord. Am 31. Juli 1851 legte er an einem Tag 374 Meilen zurück.
 see https://navesinkmaritime.org/page-1228114 Navesink Maritime Heritage Association, Flying Cloud
@@ -2777,3 +2790,981 @@ fate Struck a reef off Haiti on 28 January 1946 and sank | Am 28. Januar 1946 vo
 en The schooner fished on the Grand Banks and raced against the fastest fishing boats of the United States. She won in 1921, 1922, 1931 and 1938. Sold in 1942, she carried freight in the Caribbean until she was lost.
 de Der Schoner fischte auf den Neufundlandbänken und segelte gegen die schnellsten Fischerboote der Vereinigten Staaten. Er siegte 1921, 1922, 1931 und 1938. 1942 verkauft, trug er Fracht in der Karibik, bis er verloren ging.
 see https://www.wjroue.ca/bluenose/bluenose/ William J. Roué, Bluenose
+
+# Large warships that were begun and never finished, or only planned. Models: src/unbuiltClasses.js
+= steel:Battleship H | armour | germany | 1939
+name Battleship H | Schlachtschiff H
+model h39
+state begun
+built | Hamburg, Blohm & Voss | Hamburg, Blohm & Voss
+rig Diesel engines, 30 knots | Dieselmotoren, 30 Knoten
+fate Work stopped in September 1939, broken up on the slip in 1941 | Bau im September 1939 eingestellt, 1941 auf der Helling abgebrochen
+en The first of six battleships of the Z Plan, larger than the Bismarck and armed with eight 40.6 cm guns. Her keel was laid six weeks before the war. Then submarines came first, and the steel on the slip was scrapped.
+de Das erste von sechs Schlachtschiffen des Z-Plans, größer als die Bismarck und mit acht 40,6-cm-Geschützen. Sechs Wochen vor dem Krieg wurde der Kiel gelegt. Dann hatten U-Boote Vorrang, und der Stahl auf der Helling wurde verschrottet.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://german-navy.de/kriegsmarine/zplan/battleships/schlachtschiffh/index.html German Navy, Battleship H
+see https://ww2db.com/facility.php?q=210 World War II Database, Blohm und Voss
+
+= steel:H 44 | armour | germany | 1944
+model h44
+state planned
+rig 30 knots | 30 Knoten
+fate Only a study | Nur eine Studie
+en The last and largest study of the H series: 345 metres long, 141,500 tons and guns of 50.8 cm. Nobody meant to build her. The designers wanted to know how large a battleship would have to be to withstand bombs.
+de Die letzte und größte Studie der H-Reihe: 345 Meter lang, 141.500 Tonnen und Geschütze von 50,8 cm. Gebaut werden sollte sie nicht. Die Konstrukteure wollten wissen, wie groß ein Schlachtschiff sein müsste, um Bomben zu widerstehen.
+look Length and guns are published ones. The beam of 51.5 m and everything above the deck are estimated, drawn after the design of 1939. | Länge und Geschütze sind veröffentlichte Angaben. Die Breite von 51,5 m und alles über dem Deck sind geschätzt und nach dem Entwurf von 1939 gezeichnet.
+see https://german-navy.de/kriegsmarine/zplan/battleships/schlachtschiffh/designs/h44/index.html German Navy, design H 44
+
+= steel:Battlecruiser O | armour | germany | 1939
+name Battlecruiser O | Schlachtkreuzer O
+model o38
+state planned
+rig Diesel engines and steam turbines, 33 to 35 knots | Dieselmotoren und Dampfturbinen, 33 bis 35 Knoten
+crew 1,965 | 1965
+fate Never laid down | Nie auf Kiel gelegt
+en Three fast battlecruisers, O, P and Q, were to hunt convoys in the Atlantic and escape from any battleship. Their armour was thin for their size. The outbreak of war ended the plan within weeks.
+de Drei schnelle Schlachtkreuzer, O, P und Q, sollten im Atlantik Geleitzüge jagen und jedem Schlachtschiff davonlaufen. Für ihre Größe waren sie dünn gepanzert. Der Kriegsausbruch beendete den Plan nach wenigen Wochen.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://navypedia.org/ships/germany/ger_bb_p.htm Navypedia, battlecruisers O, P and Q
+unsure part
+
+= steel:Aircraft carrier B | carrier | germany | 1938
+name Aircraft carrier B | Flugzeugträger B
+model zeppelin38
+state begun
+built | Kiel, Krupp Germaniawerft | Kiel, Krupp Germaniawerft
+rig Steam turbines | Dampfturbinen
+fate Broken up on the slip from February 1940 | Ab Februar 1940 auf der Helling abgebrochen
+en The sister of the Graf Zeppelin had grown up to the armoured deck when work stopped in September 1939. She never received a name. The name Peter Strasser is often given, but it was never confirmed.
+de Die Schwester der Graf Zeppelin war bis zum Panzerdeck gebaut, als die Arbeit im September 1939 endete. Einen Namen erhielt sie nie. Oft wird Peter Strasser genannt, bestätigt ist das nicht.
+look The model shows the Graf Zeppelin, whose sister she was to be. | Das Modell zeigt die Graf Zeppelin, deren Schwester sie werden sollte.
+see https://www.german-navy.de/kriegsmarine/ships/carrier/flugzeugtragerb/history.html German Navy, Aircraft carrier B
+
+= steel:U 112 | submarine | germany | 1939
+model u112
+state planned
+rig Diesel engines and electric motors, 23 knots at the surface, 7 under water | Diesel- und Elektromotoren, 23 Knoten über Wasser, 7 unter Wasser
+crew 110 | 110
+fate Never laid down | Nie auf Kiel gelegt
+en The first of four cruiser submarines of type XI B. They were to fight merchant ships at the surface with four guns in two turrets and carry a small seaplane in a shaft. Britain’s defence at sea made such boats pointless.
+de Das erste von vier Kreuzer-U-Booten des Typs XI B. Sie sollten Handelsschiffe über Wasser mit vier Geschützen in zwei Türmen bekämpfen und in einem Schacht ein kleines Flugzeug mitführen. Gegen die britische Abwehr hätten solche Boote wenig ausgerichtet.
+look Length, beam and turrets are published ones. The shape of tower and casing is estimated after the description. | Länge, Breite und Türme sind veröffentlichte Angaben. Die Form von Turm und Verkleidung ist nach der Beschreibung geschätzt.
+see https://navypedia.org/ships/germany/ger_ss_xi.htm Navypedia, type XI submarines
+see https://uboat.net/boats/nc_112.html uboat.net, U 112
+unsure part
+
+= steel:Mackensen | armour | germany | 1915
+model mackensen
+state begun
+built 1917 | Hamburg, Blohm & Voss | Hamburg, Blohm & Voss
+rig Steam turbines, 28 knots | Dampfturbinen, 28 Knoten
+crew 1,186 | 1186
+fate Broken up at Kiel in 1922 | 1922 in Kiel abgebrochen
+en The first of four battlecruisers with 35 cm guns. She was launched in April 1917, but men and steel went to the submarines. The Allies wanted her handed over in 1918, and she could not even sail.
+de Der erste von vier Schlachtkreuzern mit 35-cm-Geschützen. Im April 1917 lief sie vom Stapel, doch Arbeiter und Stahl gingen an die U-Boote. Die Alliierten forderten 1918 ihre Auslieferung, dabei konnte sie noch nicht einmal fahren.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://naval-encyclopedia.com/ww1/germany/mackensen-class-battlecruiser.php Naval Encyclopedia, Mackensen class
+unsure part
+
+= steel:Ersatz Yorck | armour | germany | 1916
+model ersatzyorck
+state begun
+built | Hamburg, Vulcan | Hamburg, Vulcan
+rig Steam turbines, 27 knots | Dampfturbinen, 27 Knoten
+fate Broken up on the slip | Auf der Helling abgebrochen
+en The planned replacement for the lost cruiser Yorck was a larger Mackensen with 38 cm guns and a single wide funnel. Only a part of her hull was ever put together.
+de Der geplante Ersatz für den verlorenen Kreuzer Yorck war eine größere Mackensen mit 38-cm-Geschützen und einem einzigen breiten Schornstein. Nur ein Teil des Rumpfs wurde je zusammengebaut.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://www.navypedia.org/ships/germany/ger_bb_ersatz_york.htm Navypedia, Ersatz Yorck class
+see https://naval-encyclopedia.com/ww1/germany/mackensen-class-battlecruiser.php Naval Encyclopedia, Mackensen class
+
+= steel:Lion | armour | britain | 1939
+model lion39
+state begun
+built | Tyne, Vickers-Armstrong | Tyne, Vickers-Armstrong
+rig Steam turbines, 30 knots | Dampfturbinen, 30 Knoten
+crew 1,680 | 1680
+fate Suspended in October 1939, cancelled in 1945 | Im Oktober 1939 zurückgestellt, 1945 gestrichen
+en The successor of the King George V class, with nine 16 inch guns. Lion and Temeraire were begun in the last summer of peace. Escorts were needed more urgently, and work never got going again.
+de Die Nachfolgerin der King-George-V-Klasse, mit neun 40,6-cm-Geschützen. Lion und Temeraire wurden im letzten Friedenssommer begonnen. Geleitschiffe waren dringender, und der Bau kam nie wieder in Gang.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://navypedia.org/ships/uk/brit_bb1_lion42.htm Navypedia, Lion class
+unsure part
+
+= steel:G3 | armour | britain | 1921
+model g3
+state planned
+rig Steam turbines, 32 knots | Dampfturbinen, 32 Knoten
+crew 1,716 | 1716
+fate Cancelled under the Washington Treaty in 1922 | 1922 wegen des Washingtoner Vertrags gestrichen
+en Four battlecruisers with all nine heavy guns ahead of the funnels, the third turret behind the bridge. They were ordered in October 1921 and stopped three weeks later, when the great navies met in Washington. Nelson and Rodney show what remained of the idea.
+de Vier Schlachtkreuzer mit allen neun schweren Geschützen vor den Schornsteinen, der dritte Turm hinter der Brücke. Im Oktober 1921 wurden sie bestellt und drei Wochen später gestoppt, als die großen Marinen in Washington verhandelten. Nelson und Rodney zeigen, was von der Idee blieb.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://naval-encyclopedia.com/ww1/uk/g3-class-battlecruiser.php Naval Encyclopedia, G3 class
+unsure part
+
+= steel:N3 | armour | britain | 1921
+model n3
+state planned
+rig Steam turbines, 23 knots | Dampfturbinen, 23 Knoten
+fate Cancelled under the Washington Treaty in 1922 | 1922 wegen des Washingtoner Vertrags gestrichen
+en The slower and heavier sister design to the G3, with nine 18 inch guns. No British battleship ever carried a full set of guns that large.
+de Der langsamere und schwerere Bruder des G3-Entwurfs, mit neun 45,7-cm-Geschützen. Kein britisches Schlachtschiff hat je eine volle Bewaffnung dieser Größe getragen.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://naval-encyclopedia.com/ww1/uk/n3-class-battleships.php Naval Encyclopedia, N3 class
+see https://www.ospreypublishing.com/uk/discover/osprey-publishing/machine-of-the-month/super-battleships-of-world-war-i Osprey Publishing, Super-battleships of World War I
+unsure part
+
+= steel:Incomparable | armour | britain | 1915
+model incomparable
+state planned
+rig Steam turbines of 180,000 horsepower, 35 knots | Dampfturbinen mit 180.000 PS, 35 Knoten
+fate Given up after the Battle of Jutland | Nach der Skagerrakschlacht aufgegeben
+en Admiral Fisher’s last dream: a battlecruiser 1,000 feet long with six 20 inch guns, faster than any other large ship. Her armour would have been thin, and Jutland showed in 1916 what that meant.
+de Admiral Fishers letzter Traum: ein Schlachtkreuzer von 1.000 Fuß Länge mit sechs 50,8-cm-Geschützen, schneller als jedes andere große Schiff. Der Panzer wäre dünn gewesen, und die Skagerrakschlacht zeigte 1916, was das bedeutet.
+look Length, beam and turrets are published ones. Funnels, bridge and masts are estimated after the Repulse of 1916. | Länge, Breite und Türme sind veröffentlichte Angaben. Schornsteine, Brücke und Masten sind nach der Repulse von 1916 geschätzt.
+see https://www.globalsecurity.org/military/world/europe/history/hms-incomparable-specs.htm GlobalSecurity.org, HMS Incomparable
+unsure part
+
+= steel:Malta | carrier | britain | 1943
+model malta
+state planned
+rig Steam turbines, 33 knots | Dampfturbinen, 33 Knoten
+fate Cancelled at the end of 1945 | Ende 1945 gestrichen
+en Four carriers with an open hangar like the American ones were meant for more than 90 aircraft. They would have been the largest of the Royal Navy until 2017. The war was over before a keel was laid.
+de Vier Träger mit offener Halle nach amerikanischem Vorbild sollten über 90 Flugzeuge tragen. Sie wären bis 2017 die größten der Royal Navy gewesen. Der Krieg endete, bevor ein Kiel lag.
+look The length and the two islands are published. Beam, deck and all else are estimated. The aircraft are American types, as the Royal Navy flew them too. | Länge und die beiden Inseln sind veröffentlicht. Breite, Deck und alles Übrige sind geschätzt. Die Flugzeuge sind amerikanische Muster, wie sie auch die Royal Navy flog.
+see https://navygeneralboard.com/the-malta-class-the-carriers-that-never-were/ Navy General Board, The Malta class
+unsure part
+
+= steel:CVA-01 | carrier | britain | 1963
+model cva01
+state planned
+rig Steam turbines | Dampfturbinen
+fate Cancelled in February 1966 | Im Februar 1966 gestrichen
+en The new fleet carrier was to be called Queen Elizabeth and carry Phantoms and Buccaneers. In February 1966 the government gave her up to save money, and the minister for the navy resigned. A British carrier of this size came only half a century later.
+de Der neue Flottenträger sollte Queen Elizabeth heißen und Phantoms und Buccaneers tragen. Im Februar 1966 strich ihn die Regierung aus Geldnot, der Marineminister trat zurück. Ein britischer Träger dieser Größe kam erst ein halbes Jahrhundert später.
+look Length, flight deck and island are published measurements. The hull below is estimated at 37.2 m in breadth. Funnels, radar and aircraft are simplified. | Länge, Flugdeck und Insel sind veröffentlichte Maße. Der Rumpf darunter ist auf 37,2 m Breite geschätzt. Schornsteine, Radar und Flugzeuge sind vereinfacht.
+see https://www.globalsecurity.org/military/world/europe/history/cva-01-hms-queen-elizabeth.htm GlobalSecurity.org, CVA-01
+unsure part
+
+= steel:Habakkuk | carrier | britain | 1943
+name Habakkuk | Habakuk
+model habakkuk
+state planned
+rig Electric motors in nacelles along the sides | Elektromotoren in Gondeln an den Seiten
+fate Given up in 1943 | 1943 aufgegeben
+en A carrier made of ice: Geoffrey Pyke proposed a floating airfield of pykrete, frozen water with wood pulp, for the middle of the Atlantic. A model 18 metres long survived the summer of 1943 on Patricia Lake in Canada. By then escort carriers had closed the gap.
+de Ein Träger aus Eis: Geoffrey Pyke schlug für die Mitte des Atlantiks einen schwimmenden Flugplatz aus Pykrete vor, gefrorenem Wasser mit Holzbrei. Ein 18 Meter langes Modell überstand den Sommer 1943 auf dem Patricia Lake in Kanada. Da hatten Geleitträger die Lücke schon geschlossen.
+look Only length and beam are known, 610 by 91 metres. Everything else follows descriptions and is largely invented. | Bekannt sind nur Länge und Breite, 610 mal 91 Meter. Alles andere folgt Beschreibungen und ist weitgehend erfunden.
+see https://albertaaviationmuseum.com/operation-habbakuk-the-iceberg-aircraft-carrier/ Alberta Aviation Museum, Operation Habbakuk
+
+= steel:South Dakota | armour | usa | 1920
+model sodak20
+state begun
+built | New York Navy Yard | New York, Marinewerft
+rig Turbines with electric drive, 23 knots | Turbinen mit elektrischem Antrieb, 23 Knoten
+fate Work stopped in 1922, sold for breaking up in 1923 | Bau 1922 eingestellt, 1923 zum Abbruch verkauft
+en Six battleships of this class with twelve 16 inch guns each would have outgunned everything afloat. The Washington Treaty stopped them all in February 1922. This one was 38.5 per cent complete.
+de Sechs Schlachtschiffe dieser Klasse mit je zwölf 40,6-cm-Geschützen hätten allem überlegen sein sollen, was damals schwamm. Der Washingtoner Vertrag stoppte sie im Februar 1922 alle. Dieses war zu 38,5 Prozent fertig.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/usnshtp/bb/bb49cl.htm US Naval Historical Center, South Dakota class
+
+= steel:Constellation | armour | usa | 1920
+model constellation20
+state begun
+built | Newport News | Newport News
+rig Turbines with electric drive, 33 knots | Turbinen mit elektrischem Antrieb, 33 Knoten
+crew 1,297 | 1297
+fate Cancelled in August 1923 and broken up | Im August 1923 gestrichen und abgebrochen
+en One of six battlecruisers of the Lexington class. The treaty of 1922 allowed two of them, Lexington and Saratoga, to be finished as aircraft carriers. The other four, this one among them, were scrapped.
+de Einer von sechs Schlachtkreuzern der Lexington-Klasse. Der Vertrag von 1922 erlaubte, zwei davon, Lexington und Saratoga, als Flugzeugträger fertigzubauen. Die übrigen vier, auch dieser, wurden verschrottet.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://www.navypedia.org/ships/usa/us_bb_lexington.htm Navypedia, Lexington class
+see https://ibiblio.org/hyperwar/OnlineLibrary/photos/usnshtp/bb/cc1.htm US Naval Historical Center, Lexington class
+
+= steel:Washington | armour | usa | 1919
+model washington21
+state begun
+built 1921 | Camden, New York Shipbuilding | Camden, New York Shipbuilding
+rig Turbines with electric drive, 21 knots | Turbinen mit elektrischem Antrieb, 21 Knoten
+fate Sunk as a target on 25 November 1924 | Am 25. November 1924 als Zielschiff versenkt
+en A sister of the Colorado, three quarters complete when the treaty of 1922 forbade her. The navy tested mines, torpedoes, bombs and shells on the empty hull before she went down off the Virginia Capes.
+de Eine Schwester der Colorado, zu drei Vierteln fertig, als der Vertrag von 1922 sie verbot. Die Marine erprobte an dem leeren Rumpf Minen, Torpedos, Bomben und Granaten, bis er vor der Küste Virginias sank.
+look The model shows the Colorado as she looked in the twenties, whose sister she was to be. The basket masts are simplified. | Das Modell zeigt die Colorado im Zustand der zwanziger Jahre, deren Schwester sie werden sollte. Die Gittermasten sind vereinfacht.
+see https://www.history.navy.mil/research/histories/ship-histories/danfs/w/washington--battleship-no--47-.html Dictionary of American Naval Fighting Ships, Washington (Battleship No. 47)
+unsure part
+
+= steel:Tillman IV-2 | armour | usa | 1917
+model tillman
+state planned
+rig Steam turbines, 25 knots | Dampfturbinen, 25 Knoten
+fate Only a study | Nur eine Studie
+en Senator Benjamin Tillman was tired of ships that grew a little every year. He asked for the largest battleship that could pass the Panama Canal. This answer of January 1917 weighed 80,000 tons and carried fifteen 18 inch guns.
+de Senator Benjamin Tillman hatte genug von Schiffen, die jedes Jahr ein wenig größer wurden. Er fragte nach dem größten Schlachtschiff, das durch den Panamakanal passt. Diese Antwort vom Januar 1917 wog 80.000 Tonnen und trug fünfzehn 45,7-cm-Geschütze.
+look Beam, length at the water and the five turrets follow the drawing of 1917. Heights and small parts are estimated. | Breite, Länge an der Wasserlinie und die fünf Türme folgen der Zeichnung von 1917. Höhen und kleine Teile sind geschätzt.
+see https://ibiblio.org/hyperwar/OnlineLibrary/photos/images/s-file/s584117c.htm US Naval Historical Center, design IV-2 of 30 January 1917
+unsure part
+
+= steel:Montana | armour | usa | 1940
+model montana
+state planned
+rig Steam turbines, 28 knots | Dampfturbinen, 28 Knoten
+crew 2,149 | 2149
+fate Cancelled in July 1943 | Im Juli 1943 gestrichen
+en Five battleships with twelve 16 inch guns were to follow the Iowa class, slower but far better armoured. In May 1942, in the weeks between the Coral Sea and Midway, the navy put them off in favour of carriers.
+de Fünf Schlachtschiffe mit zwölf 40,6-cm-Geschützen sollten auf die Iowa-Klasse folgen, langsamer, aber weit besser gepanzert. Im Mai 1942, zwischen Korallenmeer und Midway, stellte die Marine sie zugunsten von Trägern zurück.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://www.historyofwar.org/articles/weapons_montana_class_battleships.html History of War, Montana class battleships
+see https://www.history.navy.mil/research/histories/ship-histories/danfs/m/montana-bb67.html Dictionary of American Naval Fighting Ships, Montana (BB-67)
+unsure part
+
+= steel:Kentucky | armour | usa | 1944
+model iowa
+state begun
+built 1950 | Norfolk Navy Yard | Norfolk, Marinewerft
+rig Steam turbines, 33 knots | Dampfturbinen, 33 Knoten
+fate Sold for breaking up in 1958 | 1958 zum Abbruch verkauft
+en The sixth ship of the Iowa class was almost three quarters complete when peace came. Plans to turn her into a missile ship failed. In 1956 her bow was cut off and fitted to her sister Wisconsin, which had been in a collision.
+de Das sechste Schiff der Iowa-Klasse war bei Kriegsende fast zu drei Vierteln fertig. Pläne für einen Umbau zum Raketenschiff scheiterten. 1956 schnitt man ihren Bug ab und setzte ihn an die Schwester Wisconsin, die einen Zusammenstoß gehabt hatte.
+look The model shows the Iowa, whose sister she was to be. | Das Modell zeigt die Iowa, deren Schwester sie werden sollte.
+see https://www.historyofwar.org/articles/weapons_USS_Kentucky_BB66.html History of War, USS Kentucky
+unsure part
+
+= steel:United States | carrier | usa | 1949
+model states58
+state begun
+built | Newport News | Newport News
+rig Steam turbines, 33 knots | Dampfturbinen, 33 Knoten
+fate Cancelled five days after the keel was laid | Fünf Tage nach der Kiellegung gestrichen
+en The first supercarrier had no island at all, so that large bombers could take off from her flat deck. The air force saw a rival. Five days after the keel was laid the secretary of defense stopped her, and the leading admirals rebelled in public.
+de Der erste Superträger hatte keine Insel, damit große Bomber von dem glatten Deck starten konnten. Die Luftwaffe sah darin einen Rivalen. Fünf Tage nach der Kiellegung stoppte der Verteidigungsminister den Bau, und die führenden Admirale begehrten öffentlich auf.
+look Length, beam, breadth of the deck, lifts, catapults and guns are published. Their exact places and the aircraft are estimated. | Länge, Breite, Deckbreite, Aufzüge, Katapulte und Geschütze sind veröffentlicht. Ihre genaue Lage und die Flugzeuge sind geschätzt.
+see https://www.navysite.de/cv/cv58.htm NavySite, USS United States (CVA 58)
+unsure part
+
+= steel:Tosa | armour | japan | 1920
+model tosa
+state begun
+built 1921 | Nagasaki, Mitsubishi | Nagasaki, Mitsubishi
+rig Steam turbines, 26 knots | Dampfturbinen, 26 Knoten
+crew About 1,400 | Etwa 1400
+fate Scuttled in February 1925 after tests | Im Februar 1925 nach Versuchen versenkt
+en She had just been launched when the Washington Treaty forbade her. The navy fired shells at the hull and blew charges against it. One shell that fell short dived and hit under the armour, and Japan built the Yamato with that in mind. Her sister Kaga became a carrier.
+de Sie war gerade vom Stapel gelaufen, als der Washingtoner Vertrag sie verbot. Die Marine beschoss den Rumpf und zündete Sprengladungen an ihm. Eine zu kurz liegende Granate tauchte und traf unter dem Panzer, und Japan baute die Yamato mit diesem Wissen. Die Schwester Kaga wurde Flugzeugträger.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://naval-encyclopedia.com/ww1/japan/tosa-class-battleship.php Naval Encyclopedia, Tosa class
+
+= steel:Amagi | armour | japan | 1920
+model amagi
+state begun
+built | Yokosuka Navy Yard | Yokosuka, Marinewerft
+rig Steam turbines, 30 knots | Dampfturbinen, 30 Knoten
+fate Wrecked on the slip by the earthquake of 1923 | 1923 auf der Helling durch das Erdbeben zerstört
+en Amagi and Akagi were to become aircraft carriers instead of battlecruisers. On 1 September 1923 the great Kanto earthquake bent the hull of the Amagi beyond repair. The battleship Kaga took her place.
+de Amagi und Akagi sollten statt Schlachtkreuzern Flugzeugträger werden. Am 1. September 1923 verbog das große Kantō-Erdbeben den Rumpf der Amagi unrettbar. Das Schlachtschiff Kaga trat an ihre Stelle.
+look Beam and turrets are published ones. Books differ on the length, from about 250 to 279 metres; the model has 250. The rest is estimated after ships of the same navy and time. | Breite und Türme sind veröffentlichte Angaben. Zur Länge widersprechen sich die Bücher, von etwa 250 bis 279 Meter; das Modell hat 250. Der Rest ist nach Schiffen derselben Marine und Zeit geschätzt.
+see https://www.navypedia.org/ships/japan/jap_bb_amagi.htm Navypedia, Amagi class
+
+= steel:Kii | armour | japan | 1921
+model amagi
+state planned
+rig Steam turbines, 30 knots | Dampfturbinen, 30 Knoten
+fate Cancelled in April 1924 | Im April 1924 gestrichen
+en Four fast battleships were to follow the Amagi class with thicker armour. They belonged to the fleet of eight battleships and eight battlecruisers that Japan gave up under the Washington Treaty.
+de Vier schnelle Schlachtschiffe sollten mit dickerem Panzer auf die Amagi-Klasse folgen. Sie gehörten zur Flotte aus acht Schlachtschiffen und acht Schlachtkreuzern, die Japan nach dem Washingtoner Vertrag aufgab.
+look The model is that of the Amagi, which had the same length, beam and turrets. | Das Modell ist das der Amagi, die gleiche Länge, Breite und Türme hatte.
+see https://navypedia.org/ships/japan/jap_bb_kii.htm Navypedia, Kii class
+
+= steel:No. 13 | armour | japan | 1922
+name No. 13 | Nr. 13
+model no13
+state planned
+rig Steam turbines, 30 knots | Dampfturbinen, 30 Knoten
+fate Cancelled under the Washington Treaty | Wegen des Washingtoner Vertrags gestrichen
+en The last four ships of the great Japanese building plan had only numbers, 13 to 16. With eight 46 cm guns and 30 knots they would have joined the power of the Yamato to the speed of a battlecruiser, twenty years earlier.
+de Die letzten vier Schiffe des großen japanischen Bauplans hatten nur Nummern, 13 bis 16. Mit acht 46-cm-Geschützen und 30 Knoten hätten sie die Kraft der Yamato mit dem Tempo eines Schlachtkreuzers verbunden, zwanzig Jahre früher.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://naval-encyclopedia.com/ww2/japan/battleships.php Naval Encyclopedia, Japanese battleships
+see https://www.ospreypublishing.com/uk/discover/osprey-publishing/machine-of-the-month/super-battleships-of-world-war-i Osprey Publishing, Super-battleships of World War I
+
+= steel:A-150 | armour | japan | 1941
+model a150
+state planned
+rig Steam turbines | Dampfturbinen
+fate Put off in 1941 and never begun | 1941 zurückgestellt und nie begonnen
+en The successor of the Yamato, often called Super Yamato, was to carry six guns of 51 cm. Carriers and escorts became more important. In 1945 the navy destroyed most papers about her, so little is known.
+de Die Nachfolgerin der Yamato, oft Super-Yamato genannt, sollte sechs Geschütze von 51 cm tragen. Träger und Geleitschiffe wurden wichtiger. 1945 vernichtete die Marine die meisten Unterlagen, deshalb ist wenig bekannt.
+look Known are the six guns of 51 cm in three turrets. Size and shape are those of the Yamato, because no measurements have survived. | Bekannt sind die sechs 51-cm-Geschütze in drei Türmen. Größe und Form sind die der Yamato, denn Maße sind nicht überliefert.
+see https://naval-encyclopedia.com/ww2/japan/battleships.php Naval Encyclopedia, Japanese battleships
+see https://nationalinterest.org/node/207602 The National Interest, Super Yamato
+
+= steel:Izmail | armour | russia | 1913
+name Izmail | Ismail
+model izmail
+state begun
+built 1915 | Saint Petersburg, Baltic Works | Sankt Petersburg, Baltische Werft
+rig Steam turbines, 26 knots | Dampfturbinen, 26 Knoten
+crew 1,252 | 1252
+fate Work stopped in 1917, later broken up | Bau 1917 eingestellt, später abgebrochen
+en Four battlecruisers with twelve guns each, all launched during the war. Their turrets and turbines had partly been ordered abroad and never came. After the revolution nobody could pay for them.
+de Vier Schlachtkreuzer mit je zwölf Geschützen, alle im Krieg vom Stapel gelaufen. Türme und Turbinen waren zum Teil im Ausland bestellt und kamen nie an. Nach der Revolution konnte niemand sie bezahlen.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://www.navypedia.org/ships/russia/ru_bb_izmail.htm Navypedia, Izmail class
+unsure part
+
+= steel:Sovetsky Soyuz | armour | russia | 1938
+name Sovetsky Soyuz | Sowjetski Sojus
+model soyuz
+state begun
+built | Leningrad, Ordzhonikidze Yard | Leningrad, Ordschonikidse-Werft
+rig Steam turbines, 28 knots | Dampfturbinen, 28 Knoten
+crew 1,664 | 1664
+fate Cancelled in 1948 and broken up | 1948 gestrichen und abgebrochen
+en Stalin’s battleships were to rival the largest of the world. Four were laid down. When Germany attacked in 1941 the work stopped, and armour plates went into the defence of Leningrad.
+de Stalins Schlachtschiffe sollten sich mit den größten der Welt messen. Vier wurden begonnen. Mit dem deutschen Angriff 1941 endete die Arbeit, und Panzerplatten wanderten in die Verteidigung Leningrads.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://www.navypedia.org/ships/russia/ru_bb_sovetskiy_soyuz.htm Navypedia, Sovetskiy Soyuz class
+unsure part
+
+= steel:Kronshtadt | armour | russia | 1939
+name Kronshtadt | Kronstadt
+model kronshtadt
+state begun
+built | Leningrad, Marti Yard | Leningrad, Marti-Werft
+rig Steam turbines, 33 knots | Dampfturbinen, 33 Knoten
+crew 1,037 | 1037
+fate Work stopped in 1941, later broken up | Bau 1941 eingestellt, später abgebrochen
+en A large cruiser with nine 30.5 cm guns, meant to catch the German Scharnhorst. About 12 per cent was done when war came. German troops captured her sister Sevastopol on the slip at Nikolayev in August 1941.
+de Ein großer Kreuzer mit neun 30,5-cm-Geschützen, gedacht als Gegner der deutschen Scharnhorst. Etwa 12 Prozent waren fertig, als der Krieg kam. Die Schwester Sewastopol fiel im August 1941 in Nikolajew auf der Helling deutschen Truppen in die Hände.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://www.navypedia.org/ships/russia/ru_bb_kronshtadt.htm Navypedia, Kronshtadt class
+
+= steel:Stalingrad | armour | russia | 1951
+model stalingrad
+state begun
+built 1953 | Nikolayev | Nikolajew
+rig Steam turbines, 34 knots | Dampfturbinen, 34 Knoten
+crew 1,481 | 1481
+fate Work stopped after Stalin’s death, middle part used as a target | Bau nach Stalins Tod eingestellt, Mittelteil als Ziel genutzt
+en The last battlecruiser that any navy began. Stalin wanted her, his admirals hardly did. He died in March 1953, and the yard stopped a few months later. A part of the hull was launched to test missiles on it.
+de Der letzte Schlachtkreuzer, den eine Marine begann. Stalin wollte ihn, seine Admirale kaum. Im März 1953 starb er, wenige Monate später stellte die Werft den Bau ein. Ein Teil des Rumpfs lief vom Stapel, um Raketen daran zu erproben.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://russianships.info/eng/warships/project_82.htm Russianships.info, Project 82
+see https://www.navypedia.org/ships/russia/ru_cr_stalingrad.htm Navypedia, Stalingrad class
+unsure part
+
+= steel:Ulyanovsk | carrier | russia | 1988
+name Ulyanovsk | Uljanowsk
+model ulyanovsk
+state begun
+built | Nikolayev | Nikolajew
+rig Nuclear reactors and steam turbines, 29 knots | Kernreaktoren und Dampfturbinen, 29 Knoten
+crew 3,400 | 3400
+fate Broken up on the slip from February 1992 | Ab Februar 1992 auf der Helling abgebrochen
+en The first Soviet carrier with nuclear power and catapults, planned for about 70 aircraft. A fifth of her was built when the Soviet Union fell apart. Ukraine inherited the hull and sold it as scrap.
+de Der erste sowjetische Träger mit Atomantrieb und Katapulten, geplant für etwa 70 Flugzeuge. Ein Fünftel war gebaut, als die Sowjetunion zerfiel. Die Ukraine erbte den Rumpf und verkaufte ihn als Schrott.
+look Length, breadth of the deck (79.5 m) and number of aircraft are published. The breadth of the hull, 40 m, is estimated, and so are island, radar and the places of lifts and catapults, after the Admiral Kuznetsov. | Länge, Deckbreite (79,5 m) und Zahl der Flugzeuge sind veröffentlicht. Die Breite des Rumpfs, 40 m, ist geschätzt, ebenso Insel, Radar und die Lage von Aufzügen und Katapulten, nach der Admiral Kusnezow.
+see https://navypedia.org/ships/russia/ru_cv_ulyanovsk.htm Navypedia, Ulyanovsk
+unsure part
+
+= steel:Francesco Caracciolo | armour | italy | 1914
+model caracciolo
+state begun
+built 1920 | Castellammare di Stabia | Castellammare di Stabia
+rig Steam turbines, 28 knots | Dampfturbinen, 28 Knoten
+fate Launched to clear the slip, cancelled in 1921 | Zur Räumung der Helling vom Stapel gelassen, 1921 gestrichen
+en Italy’s answer to the British Queen Elizabeth class: fast, with eight guns of 38 cm. The war ate up the steel. After it Italy had no money left to finish four such ships.
+de Italiens Antwort auf die britische Queen-Elizabeth-Klasse: schnell und mit acht 38-cm-Geschützen. Der Krieg verschlang den Stahl. Danach fehlte Italien das Geld, vier solche Schiffe fertigzubauen.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://navypedia.org/ships/italy/it_bb_caracciolo.htm Navypedia, Francesco Caracciolo class
+unsure part
+
+= steel:Impero | armour | italy | 1938
+model veneto
+state begun
+built 1939 | Genoa, Ansaldo | Genua, Ansaldo
+rig Steam turbines, 30 knots | Dampfturbinen, 30 Knoten
+fate Sunk at Trieste by bombs on 20 February 1945 | Am 20. Februar 1945 in Triest durch Bomben versenkt
+en The fourth ship of the Vittorio Veneto class was launched, but never got her guns. German troops seized the hull at Trieste in September 1943 and used it as a target. Allied bombers sank it.
+de Das vierte Schiff der Vittorio-Veneto-Klasse lief vom Stapel, erhielt aber nie seine Geschütze. Im September 1943 beschlagnahmten deutsche Truppen den Rumpf in Triest und nutzten ihn als Ziel. Alliierte Bomber versenkten ihn.
+look The model shows the Vittorio Veneto, whose sister she was to be. | Das Modell zeigt die Vittorio Veneto, deren Schwester sie werden sollte.
+see https://www.navypedia.org/ships/italy/it_bb_vittorio_veneto.htm Navypedia, Vittorio Veneto class
+unsure part
+
+= steel:Aquila | carrier | italy | 1941
+model aquila
+state begun
+built | Genoa, Ansaldo, rebuilt from the liner Roma | Genua, Ansaldo, Umbau des Passagierschiffs Roma
+rig Steam turbines, 30 knots | Dampfturbinen, 30 Knoten
+crew 1,420 | 1420
+fate Broken up in 1952 | 1952 abgebrochen
+en Italy went to war without a carrier. After the losses at Taranto and Matapan the liner Roma was rebuilt into one. She was almost ready when Italy signed the armistice in September 1943, and she never sailed.
+de Italien ging ohne Flugzeugträger in den Krieg. Nach den Verlusten von Tarent und Matapan wurde das Passagierschiff Roma dazu umgebaut. Als Italien im September 1943 den Waffenstillstand schloss, war sie fast fertig, und gefahren ist sie nie.
+look Length, beam and turrets are published ones. Island and deck follow descriptions, and small guns are left out. | Länge, Breite und Türme sind veröffentlichte Angaben. Insel und Deck folgen Beschreibungen, leichte Geschütze fehlen.
+see https://www.militaryfactory.com/ships/detail.php?ship_id=aquila-italian-aircraft-carrier Military Factory, Aquila
+unsure part
+
+= steel:Normandie | armour | france | 1913
+model normandie14
+state begun
+built 1914 | Saint-Nazaire | Saint-Nazaire
+rig Steam turbines and piston engines, 21 knots | Dampfturbinen und Kolbenmaschinen, 21 Knoten
+crew 1,200 | 1200
+fate Broken up in 1924 and 1925 | 1924 und 1925 abgebrochen
+en The first battleships with four guns in one turret. All five were launched, then the army took the workers and the guns. Only the Béarn was finished, as France’s first aircraft carrier.
+de Die ersten Schlachtschiffe mit vier Geschützen in einem Turm. Alle fünf liefen vom Stapel, dann holte sich das Heer Arbeiter und Geschütze. Nur die Béarn wurde fertig, als Frankreichs erster Flugzeugträger.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://www.navypedia.org/ships/france/fr_bb_normandie.htm Navypedia, Normandie class
+unsure part
+
+= steel:Lyon | armour | france | 1914
+model lyon
+state planned
+rig 21 knots | 21 Knoten
+fate Given up in August 1914 | Im August 1914 aufgegeben
+en Sixteen guns of 34 cm in four turrets would have been more than any other battleship carried. The four ships were to be ordered on 1 January 1915. The war came five months earlier.
+de Sechzehn 34-cm-Geschütze in vier Türmen hätte kein anderes Schlachtschiff getragen. Die vier Schiffe sollten am 1. Januar 1915 bestellt werden. Der Krieg kam fünf Monate früher.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://naval-encyclopedia.com/ww1/france/lyon-class-battleship.php Naval Encyclopedia, Lyon class
+
+= steel:Alsace | armour | france | 1940
+model gascogne
+state planned
+rig Steam turbines | Dampfturbinen
+fate Never begun | Nie begonnen
+en The successor of the Richelieu was approved on 15 April 1940. Ten weeks later France had signed the armistice. Whether she would have had nine or twelve guns of 38 cm was still open.
+de Die Nachfolgerin der Richelieu wurde am 15. April 1940 genehmigt. Zehn Wochen später hatte Frankreich den Waffenstillstand unterschrieben. Ob sie neun oder zwölf 38-cm-Geschütze bekommen hätte, war noch offen.
+look Several designs existed. The model shows the one with nine guns, 252 metres long. Beam and superstructure are estimated after the Richelieu. | Es gab mehrere Entwürfe. Das Modell zeigt den mit neun Geschützen, 252 Meter lang. Breite und Aufbauten sind nach der Richelieu geschätzt.
+see https://medium.com/@wows_historians/paper-ships-battleship-alsace-4b9ed3109151 Paper ships: Battleship Alsace
+see https://naval-encyclopedia.com/ww2/france/french-battleships.php Naval Encyclopedia, French battleships
+unsure part
+
+= steel:Joffre | carrier | france | 1938
+model joffre
+state begun
+built | Saint-Nazaire | Saint-Nazaire
+rig Steam turbines, 33 knots | Dampfturbinen, 33 Knoten
+crew 1,251 | 1251
+fate Broken up on the slip | Auf der Helling abgebrochen
+en France’s first real fleet carriers were to be Joffre and Painlevé. The flight deck lay off to the left to balance a large island. A quarter of the Joffre was done when France fell, and the Painlevé was never begun.
+de Frankreichs erste echte Flottenträger sollten Joffre und Painlevé werden. Das Flugdeck lag nach links versetzt, um eine große Insel auszugleichen. Als Frankreich fiel, war die Joffre zu einem Viertel fertig, die Painlevé noch gar nicht begonnen.
+look Length, beam and turrets are published ones. The model shows the flight deck on the middle line, and the island is estimated. | Länge, Breite und Türme sind veröffentlichte Angaben. Das Modell zeigt das Flugdeck auf der Mittellinie, und die Insel ist geschätzt.
+see https://navypedia.org/ships/france/fr_cv_joffre.htm Navypedia, Joffre class
+unsure part
+
+= steel:Salamis | armour | greece | 1913
+model salamis
+state begun
+built 1914 | Hamburg, Vulcan | Hamburg, Vulcan
+rig Steam turbines, 23 knots | Dampfturbinen, 23 Knoten
+fate Broken up at Bremen from 1932 | Ab 1932 in Bremen abgebrochen
+en Greece ordered her in Hamburg with guns from Bethlehem Steel in America. When the war cut off the guns, Britain bought them for monitors. Greece and the yard argued over the empty hull until 1932.
+de Griechenland bestellte sie in Hamburg, mit Geschützen von Bethlehem Steel aus Amerika. Als der Krieg die Lieferung verhinderte, kaufte Großbritannien die Geschütze für Monitore. Um den leeren Rumpf stritten Griechenland und die Werft bis 1932.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://navypedia.org/ships/greece/gr_bb_salamis.htm Navypedia, Salamis
+unsure part
+
+= steel:Ersatz Monarch | armour | austria | 1914
+model ersatzmonarch
+state planned
+rig Steam turbines, 21 knots | Dampfturbinen, 21 Knoten
+fate Never begun | Nie begonnen
+en Four larger successors of the Viribus Unitis with ten guns of 35 cm. The final design was ready in July 1914, the month in which Austria-Hungary went to war.
+de Vier größere Nachfolger der Viribus Unitis mit zehn 35-cm-Geschützen. Der endgültige Entwurf lag im Juli 1914 vor, in dem Monat, in dem Österreich-Ungarn in den Krieg zog.
+look Length, beam and guns are published ones. Which turrets stood above, the funnels and the masts are estimated. | Länge, Breite und Geschütze sind veröffentlichte Angaben. Welche Türme oben standen, Schornsteine und Masten sind geschätzt.
+see https://viribusunitis.ca/preliminary-designs---ersatz Viribus Unitis, designs of the Ersatz Monarch class
+
+= steel:Design 1047 | armour | netherlands | 1940
+name Design 1047 | Entwurf 1047
+model design1047
+state planned
+rig Steam turbines, 34 knots | Dampfturbinen, 34 Knoten
+fate Ended by the German invasion in May 1940 | Mit dem deutschen Einmarsch im Mai 1940 beendet
+en Three battlecruisers were to guard the Dutch East Indies against Japan. Germany supplied drawings, and the ships resembled the Scharnhorst. The design had just been finished when German troops crossed the border.
+de Drei Schlachtkreuzer sollten Niederländisch-Indien vor Japan schützen. Deutschland lieferte Zeichnungen, und die Schiffe ähnelten der Scharnhorst. Der Entwurf war eben fertig, als deutsche Truppen die Grenze überschritten.
+look Length, beam and turrets are published ones. Funnel, tower and masts are estimated. | Länge, Breite und Türme sind veröffentlichte Angaben. Schornstein, Turm und Masten sind geschätzt.
+see https://warshipsresearch.blogspot.com/2017/05/the-dutch-never-built-battle-cruiser-at.html Warships Research, the Dutch battlecruiser design
+see https://navweaps.com/Weapons/WNNeth_11-545.php NavWeaps, Dutch 28.3 cm guns
+unsure part
+
+# Russian and Soviet warships that fought in none of the 3D battles, models in src/russianClasses.js and src/famousCraft.js
+= steel:Novgorod | coast | russia | 1874
+model novgorod74 russian
+name Novgorod | Nowgorod
+built 1873 | Saint Petersburg, put together at Nikolayev | Sankt Petersburg, zusammengesetzt in Nikolajew
+rig Six steam engines with six screws, 6 to 7 knots. Two 28 cm guns | Sechs Dampfmaschinen mit sechs Schrauben, 6 bis 7 Knoten. Zwei 28-cm-Geschütze
+crew 149 | 149
+fate Struck from the list in 1903, broken up in 1911 | 1903 aus der Liste gestrichen, 1911 abgebrochen
+en Admiral Popov made her as round as a plate, 30.8 metres across, so that she could carry thick armour and heavy guns in the shallow water off the Dnieper. The rudder hardly worked: a full circle took three quarters of an hour, so she was steered with her screws. She and her sister ended as floating forts.
+de Admiral Popow ließ sie rund wie einen Teller bauen, 30,8 Meter im Durchmesser. So trug sie dicke Panzer und schwere Geschütze im flachen Wasser vor dem Dnjepr. Das Ruder wirkte kaum, ein voller Kreis dauerte eine Dreiviertelstunde. Man steuerte daher mit den Schrauben. Sie und ihre Schwester endeten als schwimmende Festungen.
+look Diameter, draught and guns are published figures. Cabins, funnels and boats are estimated. | Durchmesser, Tiefgang und Geschütze sind veröffentlichte Angaben. Kajüten, Schornsteine und Boote sind geschätzt.
+see https://www.navypedia.org/ships/russia/ru_bb_novgorod.htm Navypedia, Novgorod
+see https://www.amusingplanet.com/2019/09/russias-circular-warships.html Amusing Planet, Russia’s circular warships
+
+= steel:Pyotr Veliky | armour | russia | 1877
+model petr77 russian
+name Pyotr Veliky | Pjotr Weliki
+built 1872 | Saint Petersburg, Galerny Island | Sankt Petersburg, Galeereninsel
+rig Steam engines, designed for 13 knots. Four 30.5 cm guns in two turrets | Dampfmaschinen, entworfen für 13 Knoten. Vier 30,5-cm-Geschütze in zwei Türmen
+fate Rebuilt as a training ship by 1905, disarmed in 1918, then a depot ship under other names, struck in 1959 | Bis 1905 zum Schulschiff umgebaut, 1918 entwaffnet, dann unter anderen Namen Wohn- und Lagerschiff, 1959 gestrichen
+en Named after Peter the Great and drawn by Admiral Popov, she lay low in the water with one turret at each end and hardly any masts, when most battleships still carried sails. Her hull served for more than eighty years.
+de Nach Peter dem Großen benannt und von Admiral Popow entworfen, lag sie tief im Wasser, mit je einem Turm vorn und achtern und kaum Masten. Die meisten Panzerschiffe trugen damals noch Segel. Ihr Rumpf diente mehr als achtzig Jahre.
+look The model shows her as built, after published measures and descriptions. Houses and masts are estimated. | Das Modell zeigt sie im ersten Zustand nach veröffentlichten Maßen und Beschreibungen. Aufbauten und Masten sind geschätzt.
+see https://naval-encyclopedia.com/ww1/russia/petr-velikiy.php Naval Encyclopedia, Petr Velikiy
+
+= steel:Rurik | cruiser | russia | 1895
+model rurik95 russian
+name Rurik | Rjurik
+built 1892 | Saint Petersburg, Baltic Works | Sankt Petersburg, Baltische Werft
+rig Steam engines and sails, 18 knots. Four 20.3 cm and sixteen 15.2 cm guns | Dampfmaschinen und Segel, 18 Knoten. Vier 20,3-cm- und sechzehn 15,2-cm-Geschütze
+crew 683 | 683
+fate Sunk in the battle off Ulsan on 14 August 1904 | Am 14. August 1904 in der Schlacht bei Ulsan gesunken
+en Built to hunt British merchant ships on the oceans, with coal and sails for long voyages. In 1904 she raided from Vladivostok with the Rossiya and the Gromoboi. Off Ulsan Admiral Kamimura's armoured cruisers caught them. The fight lasted more than five hours. The Rurik was lost, the other two came home badly damaged.
+de Sie sollte auf den Weltmeeren britische Handelsschiffe jagen und hatte Kohle und Segel für lange Fahrten. 1904 lief sie mit Rossija und Gromoboi von Wladiwostok zu Vorstößen aus. Vor Ulsan stellten sie die Panzerkreuzer von Admiral Kamimura. Das Gefecht dauerte über fünf Stunden. Die Rjurik ging verloren, die beiden anderen kamen schwer beschädigt heim.
+look The model follows published measures and the number of guns. Rigging and houses are estimated. | Das Modell folgt veröffentlichten Maßen und der Zahl der Geschütze. Takelage und Aufbauten sind geschätzt.
+see https://www.navypedia.org/ships/russia/ru_cr_riurik.htm Navypedia, Rurik
+see https://www.kinenkan-mikasa.or.jp/en/tourmap/central_exhibition_data/urusan.html Memorial Ship Mikasa, battle off Ulsan
+
+= steel:Rossiya | cruiser | russia | 1897
+model rossiya russian
+name Rossiya | Rossija
+built 1896 | Saint Petersburg, Baltic Works | Sankt Petersburg, Baltische Werft
+rig Steam engines, 19.7 knots. Four 20.3 cm and sixteen 15.2 cm guns | Dampfmaschinen, 19,7 Knoten. Vier 20,3-cm- und sechzehn 15,2-cm-Geschütze
+crew 839 | 839
+fate Sold for breaking in 1922 | 1922 zum Abbruch verkauft
+en She led the cruisers of Vladivostok, which stopped Japanese transports in the summer of 1904. Off Ulsan she was hit again and again and still reached her port. In the First World War she served in the Baltic, at times as a minelayer with 100 mines.
+de Sie führte die Kreuzer von Wladiwostok, die im Sommer 1904 japanische Transporter aufbrachten. Vor Ulsan wurde sie immer wieder getroffen und erreichte doch ihren Hafen. Im Ersten Weltkrieg diente sie in der Ostsee, zeitweise als Minenleger mit 100 Minen.
+look The model follows published measures and the number of guns, not a yard plan. | Das Modell folgt veröffentlichten Maßen und der Zahl der Geschütze, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_cr_rossiya.htm Navypedia, Rossiya
+see https://naval-encyclopedia.com/ww1/russia/russian-cruisers.php Naval Encyclopedia, Russian cruisers
+
+= steel:Gromoboi | cruiser | russia | 1899
+model gromoboi russian
+built 1899 | Saint Petersburg, Baltic Works | Sankt Petersburg, Baltische Werft
+rig Steam engines, 19 knots. Four 20.3 cm and sixteen 15.2 cm guns | Dampfmaschinen, 19 Knoten. Vier 20,3-cm- und sechzehn 15,2-cm-Geschütze
+crew 874 | 874
+fate Broken up in 1922 | 1922 abgebrochen
+en Her name means the one who strikes with thunder. An improved Rossiya, with most guns behind armour. She fought off Ulsan in August 1904, was badly hit and escaped, and served in the Baltic in the First World War.
+de Der Name bedeutet etwa Donnerschläger. Eine verbesserte Rossija, bei der die meisten Geschütze hinter Panzer standen. Sie kämpfte im August 1904 vor Ulsan, wurde schwer getroffen und entkam. Im Ersten Weltkrieg diente sie in der Ostsee.
+look The model follows published measures and the number of guns, not a yard plan. | Das Modell folgt veröffentlichten Maßen und der Zahl der Geschütze, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_cr_gromoboy.htm Navypedia, Gromoboi
+see https://naval-encyclopedia.com/ww1/russia/russian-cruisers.php Naval Encyclopedia, Russian cruisers
+
+= steel:Retvizan | armour | russia | 1902
+model retvizan russian
+name Retvizan | Retwisan
+built 1900 | Philadelphia, Cramp | Philadelphia, Cramp
+rig Steam engines, 18 knots by contract. Four 30.5 cm and twelve 15.2 cm guns | Dampfmaschinen, 18 Knoten nach Vertrag. Vier 30,5-cm- und zwölf 15,2-cm-Geschütze
+fate Sunk at Port Arthur in December 1904, then the Japanese Hizen, sunk as a target in July 1924 | Im Dezember 1904 in Port Arthur gesunken, dann als Hizen japanisch, im Juli 1924 als Zielschiff versenkt
+en An American yard built this battleship for the Tsar. Her name comes from the Swedish Rättvisan, justice, a ship of the line taken in 1790. A Japanese torpedo put her aground at Port Arthur in the first night of the war. Repaired, she fought in the Yellow Sea in August 1904 and took more than twenty heavy hits.
+de Eine amerikanische Werft baute dieses Linienschiff für den Zaren. Der Name kommt vom schwedischen Rättvisan, Gerechtigkeit, einem 1790 eroberten Linienschiff. In der ersten Nacht des Krieges setzte ein japanischer Torpedo sie in Port Arthur auf Grund. Repariert kämpfte sie im August 1904 im Gelben Meer und bekam über zwanzig schwere Treffer.
+look The model follows descriptions and the number of guns. Its length and beam could not yet be compared with a source. | Das Modell folgt Beschreibungen und der Zahl der Geschütze. Länge und Breite ließen sich noch nicht mit einer Quelle vergleichen.
+see https://naval-encyclopedia.com/ww1/russia/retvizan.php Naval Encyclopedia, Retvizan
+see https://www.globalsecurity.org/military/world/russia/bb-retvizan.htm GlobalSecurity, Retvizan
+
+= steel:Tsesarevich | armour | russia | 1903
+model tsesarevich russian
+name Tsesarevich | Zessarewitsch
+built 1901 | La Seyne near Toulon | La Seyne bei Toulon
+rig Steam engines, 18 knots. Four 30.5 cm and twelve 15.2 cm guns in turrets | Dampfmaschinen, 18 Knoten. Vier 30,5-cm- und zwölf 15,2-cm-Geschütze in Türmen
+crew 779 | 779
+fate Renamed Grazhdanin in 1917, struck from the list in 1925 | 1917 in Graschdanin umbenannt, 1925 aus der Liste gestrichen
+en The French ship with the curved sides was the model for the five battleships of the Borodino class. As flagship in the Yellow Sea she was hit on the bridge on 10 August 1904. Admiral Vitgeft died, the rudder jammed and the line fell apart. She reached Tsingtao, where the Germans held her until the peace.
+de Das französische Schiff mit den eingezogenen Seiten war das Vorbild der fünf Linienschiffe der Borodino-Klasse. Als Flaggschiff im Gelben Meer erhielt sie am 10. August 1904 Treffer auf der Brücke. Admiral Witthöft starb, das Ruder klemmte, die Linie zerfiel. Sie erreichte Tsingtau, wo die Deutschen sie bis zum Frieden festhielten.
+look The model follows published measures and the plan of the guns, not a yard plan. | Das Modell folgt veröffentlichten Maßen und der Anordnung der Geschütze, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_bb_tsesarevich.htm Navypedia, Tsesarevich
+
+= steel:Bayan | cruiser | russia | 1902
+model bayan russian
+name Bayan | Bajan
+built 1900 | La Seyne near Toulon | La Seyne bei Toulon
+rig Steam engines, 21 knots. Two 20.3 cm and eight 15.2 cm guns | Dampfmaschinen, 21 Knoten. Zwei 20,3-cm- und acht 15,2-cm-Geschütze
+crew 573 | 573
+fate Sunk by siege guns at Port Arthur in December 1904, then the Japanese Aso | Im Dezember 1904 in Port Arthur durch Belagerungsgeschütze versenkt, dann als Aso japanisch
+en The only armoured cruiser of the squadron at Port Arthur. She often went out alone to scout. A mine damaged her on 27 July 1904, and in December howitzers on the hills sank her in the harbour. Japan raised her.
+de Der einzige Panzerkreuzer des Geschwaders in Port Arthur. Oft lief er allein zur Aufklärung aus. Am 27. Juli 1904 beschädigte ihn eine Mine, im Dezember versenkten ihn Haubitzen von den Höhen im Hafen. Japan hob ihn.
+look The model follows published measures and the number of guns, not a yard plan. | Das Modell folgt veröffentlichten Maßen und der Zahl der Geschütze, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_cr_bayan.htm Navypedia, Bayan
+see https://naval-encyclopedia.com/ww1/russia/russian-cruisers.php Naval Encyclopedia, Russian cruisers
+
+= steel:Askold | cruiser | russia | 1902
+model askold russian
+built 1900 | Kiel, Germania yard | Kiel, Germaniawerft
+rig Steam engines, 23 knots. Twelve 15.2 cm guns | Dampfmaschinen, 23 Knoten. Zwölf 15,2-cm-Geschütze
+crew 534 | 534
+fate Broken up in Germany in 1922 | 1922 in Deutschland abgebrochen
+en Five thin funnels in a row: British sailors off the Dardanelles in 1915 called her the Packet of Woodbines, after a brand of cigarettes. In August 1904 she had broken through the Japanese fleet and reached Shanghai. The Royal Navy took her in 1918 and named her Glory IV.
+de Fünf dünne Schornsteine in einer Reihe: Britische Matrosen vor den Dardanellen nannten sie 1915 Packet of Woodbines, nach einer Zigarettenmarke. Im August 1904 hatte sie die japanische Flotte durchbrochen und Schanghai erreicht. 1918 übernahm sie die Royal Navy als Glory IV.
+look The model follows published measures and photographs, not a yard plan. | Das Modell folgt veröffentlichten Maßen und Fotografien, keinem Werftplan.
+see https://navypedia.org/ships/russia/ru_cr_askold.htm Navypedia, Askold
+see https://www.awm.gov.au/collection/C00580 Australian War Memorial, the cruiser Askold at Mudros
+
+= steel:Bogatyr | cruiser | russia | 1902
+model oleg russian
+name Bogatyr | Bogatyr
+built 1901 | Stettin, Vulcan yard | Stettin, Vulcan-Werft
+rig Steam engines, 23 knots. Twelve 15.2 cm guns | Dampfmaschinen, 23 Knoten. Zwölf 15,2-cm-Geschütze
+crew 581 | 581
+fate Laid up in 1918, sold for breaking in 1922 | 1918 stillgelegt, 1922 zum Abbruch verkauft
+en The first of her class, sister of the Oleg that fought at Tsushima. A bogatyr is a hero of the old Russian tales. In 1904 she belonged to the cruisers of Vladivostok, from 1914 on she served in the Baltic.
+de Das erste Schiff seiner Klasse, Schwester der Oleg aus der Schlacht bei Tsushima. Ein Bogatyr ist ein Held der alten russischen Sagen. 1904 gehörte sie zu den Kreuzern von Wladiwostok, ab 1914 diente sie in der Ostsee.
+look The model is that of her sister Oleg, after published measures. | Das Modell ist das ihrer Schwester Oleg, nach veröffentlichten Maßen.
+see https://www.navypedia.org/ships/russia/ru_cr_bogatyr.htm Navypedia, Bogatyr
+see https://naval-encyclopedia.com/ww1/russia/russian-cruisers.php Naval Encyclopedia, Russian cruisers
+
+= steel:Novik | cruiser | russia | 1901
+model novik01 russian
+name Novik | Nowik
+built 1900 | Danzig, Schichau | Danzig, Schichau
+rig Steam engines, 25 knots. Six 12 cm guns | Dampfmaschinen, 25 Knoten. Sechs 12-cm-Geschütze
+crew 328 | 328
+fate Sunk by her crew at Korsakov on Sakhalin on 20 August 1904, then the Japanese Suzuya | Am 20. August 1904 bei Korsakow auf Sachalin von der Besatzung versenkt, dann als Suzuya japanisch
+en Small, almost without armour and faster than any other cruiser in the East. After the battle in the Yellow Sea she tried to run round Japan to Vladivostok. Off Sakhalin the cruiser Tsushima caught her. After the fight her crew sank her in shallow water. The Izumrud of Tsushima was built after her.
+de Klein, fast ohne Panzer und schneller als jeder andere Kreuzer im Osten. Nach der Schlacht im Gelben Meer wollte sie um Japan herum nach Wladiwostok. Vor Sachalin stellte sie der Kreuzer Tsushima. Nach dem Gefecht versenkte die Besatzung sie im flachen Wasser. Die Isumrud der Schlacht bei Tsushima wurde nach ihr gebaut.
+look The model follows published measures and that of the Izumrud, built after her. | Das Modell folgt veröffentlichten Maßen und dem der Isumrud, die nach ihr gebaut wurde.
+see https://navypedia.org/ships/russia/ru_cr_novik.htm Navypedia, Novik
+
+= steel:Steregushchy | destroyer | russia | 1903
+model steregushchy03 russian
+name Steregushchy | Steregustschi
+built 1903 | Put together at Port Arthur | Zusammengesetzt in Port Arthur
+rig Steam engines. One 7.5 cm and three 4.7 cm guns, two torpedo tubes | Dampfmaschinen. Ein 7,5-cm- und drei 4,7-cm-Geschütze, zwei Torpedorohre
+crew 49 on her last voyage | 49 auf der letzten Fahrt
+fate Sunk off Port Arthur on 10 March 1904 | Am 10. März 1904 vor Port Arthur gesunken
+en Coming back from a night patrol, she met four Japanese destroyers, and two cruisers came up. A shell stopped her boilers. She fought until no gun fired. Of the 49 men aboard only four lived. The Japanese took her in tow, but she sank. In Saint Petersburg a monument shows two sailors opening the sea valves, a story that was told later.
+de Auf dem Rückweg von einer Nachtfahrt traf sie auf vier japanische Zerstörer, zwei Kreuzer kamen hinzu. Ein Treffer setzte die Kessel außer Betrieb. Sie kämpfte, bis kein Geschütz mehr feuerte. Von 49 Mann an Bord lebten nur vier. Die Japaner nahmen sie in Schlepp, doch sie sank. In Sankt Petersburg zeigt ein Denkmal zwei Matrosen, die die Seeventile öffnen, eine später erzählte Geschichte.
+look Length, beam and guns are those published for her class. Number and place of the funnels are not certain. | Länge, Breite und Geschütze sind die ihrer Klasse. Zahl und Platz der Schornsteine sind nicht sicher.
+see https://www.rbth.com/history/332668-3-heroic-exploits-of-russians Russia Beyond, the fight of the Steregushchy
+see https://laststandonzombieisland.com/tag/sokol-class-destroyer/ Last Stand on Zombie Island, Sokol-class destroyers
+
+= steel:Delfin | submarine | russia | 1904
+model delfin russian
+built 1903 | Saint Petersburg, Baltic Works | Sankt Petersburg, Baltische Werft
+rig Petrol engine and electric motor, 9 knots, 7 under water. Two torpedoes in drop collars | Benzin- und Elektromotor, 9 Knoten, getaucht 7. Zwei Torpedos in Abwurfgerüsten
+crew 12 | 12
+fate Struck from the list in 1917 | 1917 aus der Liste gestrichen
+en The first submarine of the Russian navy, 19.6 metres long. In June 1904 she went down in the Neva during a practice dive with far too many men aboard, and 21 died. She was raised after four days and sent to Vladivostok, where petrol fumes blew up in 1905.
+de Das erste Unterseeboot der russischen Marine, 19,6 Meter lang. Im Juni 1904 sank es bei einer Tauchübung in der Newa mit viel zu vielen Männern an Bord, 21 starben. Nach vier Tagen gehoben, kam es nach Wladiwostok, wo 1905 Benzindämpfe explodierten.
+look The model follows published measures. Its shape is estimated from descriptions. | Das Modell folgt veröffentlichten Maßen. Die Form ist nach Beschreibungen geschätzt.
+see http://www.navypedia.org/ships/russia/ru_ss_no113.htm Navypedia, Delfin
+
+= steel:Rurik | cruiser | russia | 1909
+model rurik09 russian
+name Rurik | Rjurik
+built 1906 | Barrow, Vickers | Barrow, Vickers
+rig Steam engines, 21 knots. Four 25.4 cm and eight 20.3 cm guns in turrets | Dampfmaschinen, 21 Knoten. Vier 25,4-cm- und acht 20,3-cm-Geschütze in Türmen
+crew 936 | 936
+fate Struck from the list in 1923, broken up | 1923 aus der Liste gestrichen, abgebrochen
+en The last armoured cruiser of the Tsar came from England and was for years the flagship of the Baltic Fleet. In the First World War she ran aground off Gotland in February 1915 and struck a mine herself in November 1916.
+de Der letzte Panzerkreuzer des Zaren kam aus England und war jahrelang Flaggschiff der Baltischen Flotte. Im Ersten Weltkrieg lief er im Februar 1915 vor Gotland auf Grund und traf im November 1916 selbst auf eine Mine.
+look The model follows published measures and the plan of the guns, not a yard plan. | Das Modell folgt veröffentlichten Maßen und der Anordnung der Geschütze, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_cr_ryurik.htm Navypedia, Rurik
+see https://naval-encyclopedia.com/ww1/russia/rurik.php Naval Encyclopedia, Rurik
+
+= steel:Andrei Pervozvanny | armour | russia | 1911
+model andrei russian
+name Andrei Pervozvanny | Andrei Perwoswanny
+built 1906 | Saint Petersburg | Sankt Petersburg
+rig Steam engines, 18.5 knots. Four 30.5 cm and fourteen 20.3 cm guns | Dampfmaschinen, 18,5 Knoten. Vier 30,5-cm- und vierzehn 20,3-cm-Geschütze
+crew 956 | 956
+fate Broken up from December 1923 | Ab Dezember 1923 abgebrochen
+en Named after Saint Andrew. The lessons of Tsushima kept her on the slip so long that the Dreadnought had overtaken her when she was ready. The lattice masts, like those of American ships, were cut down in 1914. In the night of 18 August 1919 a British motor boat torpedoed her in the harbour of Kronstadt.
+de Nach dem Apostel Andreas benannt. Wegen der Lehren aus Tsushima dauerte der Bau so lange, dass die Dreadnought sie überholt hatte, als sie fertig war. Die Gittermasten nach amerikanischer Art kürzte man 1914. In der Nacht zum 18. August 1919 traf ein britisches Schnellboot sie im Hafen von Kronstadt mit einem Torpedo.
+look The model shows her before 1914 with lattice masts, after published measures and descriptions. | Das Modell zeigt sie vor 1914 mit Gittermasten, nach veröffentlichten Maßen und Beschreibungen.
+see https://naval-encyclopedia.com/ww1/russia/pervozvanny-class-battleships.php Naval Encyclopedia, Pervozvanny class
+
+= steel:Novik | destroyer | russia | 1913
+model novik13 russian
+name Novik | Nowik
+built 1911 | Saint Petersburg, Putilov works | Sankt Petersburg, Putilow-Werke
+rig Steam turbines, 37.3 knots on trials. Four 10.2 cm guns, eight torpedo tubes | Dampfturbinen, 37,3 Knoten bei der Probefahrt. Vier 10,2-cm-Geschütze, acht Torpedorohre
+crew 113 | 113
+fate Sunk by a mine in the Gulf of Finland on 28 August 1941 as the Yakov Sverdlov | Am 28. August 1941 als Jakow Swerdlow im Finnischen Meerbusen durch eine Mine gesunken
+en With oil-fired boilers she ran 37.3 knots and was for a time the fastest warship in the world. In August 1915 she fought two new German destroyers, the V 99 and the V 100, and the V 99 was lost. Dozens of Russian destroyers were built after her. She sank in 1941 while Tallinn was being given up. Divers found the wreck in 2018.
+de Mit Ölkesseln lief sie 37,3 Knoten und war eine Zeit lang das schnellste Kriegsschiff der Welt. Im August 1915 schlug sie sich mit zwei neuen deutschen Zerstörern, V 99 und V 100, V 99 ging verloren. Dutzende russischer Zerstörer entstanden nach ihrem Vorbild. 1941 sank sie bei der Räumung von Tallinn. 2018 fanden Taucher das Wrack.
+look The model follows published measures and the number of guns and tubes. Houses and places on deck are estimated. | Das Modell folgt veröffentlichten Maßen und der Zahl der Geschütze und Rohre. Aufbauten und Plätze an Deck sind geschätzt.
+see https://www.navypedia.org/ships/russia/ru_dd_novik.htm Navypedia, Novik
+see https://www.rbth.com/history/328549-russias-world-beating-destroyer Russia Beyond, the destroyer Novik
+
+= steel:Gangut | armour | russia | 1914
+model gangut russian
+built 1911 | Saint Petersburg, New Admiralty | Sankt Petersburg, Neue Admiralität
+rig Steam turbines, 23 knots. Twelve 30.5 cm guns in four turrets | Dampfturbinen, 23 Knoten. Zwölf 30,5-cm-Geschütze in vier Türmen
+crew 1140 | 1140
+fate Oktyabrskaya Revolyutsiya from 1925, struck from the list in 1956 | Ab 1925 Oktjabrskaja Rewoljuzija, 1956 aus der Liste gestrichen
+en One of the first four Russian dreadnoughts, with four triple turrets on one level so that all could fire to either side. She was named after Peter the Great's naval victory of 1714. In the First World War the class mostly guarded the mines of the Gulf of Finland. As Oktyabrskaya Revolyutsiya she defended Leningrad with her guns.
+de Eines der ersten vier russischen Großkampfschiffe, mit vier Drillingstürmen auf einer Höhe, damit alle nach jeder Seite feuern konnten. Der Name erinnert an den Seesieg Peters des Großen von 1714. Im Ersten Weltkrieg bewachte die Klasse meist die Minensperren im Finnischen Meerbusen. Als Oktjabrskaja Rewoljuzija verteidigte sie mit ihren Geschützen Leningrad.
+look The model follows published measures and the plan of the turrets, not a yard plan. | Das Modell folgt veröffentlichten Maßen und der Anordnung der Türme, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_bb_sevastopol.htm Navypedia, Sevastopol class
+
+= steel:Imperatritsa Mariya | armour | russia | 1915
+model mariya russian
+name Imperatritsa Mariya | Imperatriza Marija
+built 1913 | Nikolayev, Russud | Nikolajew, Russud
+rig Steam turbines, 21 knots. Twelve 30.5 cm guns in four turrets | Dampfturbinen, 21 Knoten. Zwölf 30,5-cm-Geschütze in vier Türmen
+crew 1220 | 1220
+fate Blew up and capsized at Sevastopol on 20 October 1916, raised in 1918, broken up in 1926 | Am 20. Oktober 1916 in Sewastopol explodiert und gekentert, 1918 gehoben, 1926 abgebrochen
+en With her the Black Sea Fleet had a ship that could stand up to the Goeben. She served for little more than a year. One morning a magazine burned in the harbour, some 25 explosions followed, and she turned over. About 320 men died. The cause was never found.
+de Mit ihr besaß die Schwarzmeerflotte ein Schiff, das der Goeben gewachsen war. Sie diente kaum mehr als ein Jahr. Eines Morgens brannte im Hafen eine Munitionskammer, etwa 25 Explosionen folgten, und sie kenterte. Rund 320 Mann starben. Die Ursache fand man nie.
+look The model follows published measures and the plan of the turrets, not a yard plan. | Das Modell folgt veröffentlichten Maßen und der Anordnung der Türme, keinem Werftplan.
+see https://navypedia.org/ships/russia/ru_bb_imperatritsa_maria.htm Navypedia, Imperatritsa Mariya class
+see https://www.globalsecurity.org/military/world/russia/bb-imperatritsa-maria.htm GlobalSecurity, Imperatritsa Mariya
+
+= steel:Bars | submarine | russia | 1915
+model bars15 russian
+built 1915 | Saint Petersburg, Baltic Works | Sankt Petersburg, Baltische Werft
+rig Diesel-electric. Four torpedo tubes, eight torpedoes in drop collars | Dieselelektrisch. Vier Torpedorohre, acht Torpedos in Abwurfgerüsten
+crew 33 | 33
+en The largest class of Russian submarines in the First World War. Besides their tubes they carried torpedoes in the open, held by collars after an idea of the engineer Drzewiecki. The class is credited with eight merchant ships.
+de Die größte Klasse russischer Unterseeboote im Ersten Weltkrieg. Neben den Rohren trugen sie Torpedos im Freien, gehalten von Gerüsten nach einer Idee des Ingenieurs Drzewiecki. Der Klasse werden acht Handelsschiffe zugeschrieben.
+look The model follows published measures. Its shape is estimated from descriptions. | Das Modell folgt veröffentlichten Maßen. Die Form ist nach Beschreibungen geschätzt.
+see https://naval-encyclopedia.com/ww1/russia/submarines.php Naval Encyclopedia, Russian submarines
+
+= steel:Krab | submarine | russia | 1915
+model krab russian
+built 1912 | Nikolayev | Nikolajew
+rig Engines on the surface, electric motors under water, 11.8 knots, 7.1 submerged. 60 mines, four torpedoes | Motoren über, Elektromotoren unter Wasser, 11,8 Knoten, getaucht 7,1. 60 Minen, vier Torpedos
+crew 53 | 53
+fate Scuttled off Sevastopol in 1919, raised in 1935 and broken up | 1919 vor Sewastopol versenkt, 1935 gehoben und abgebrochen
+en The first submarine ever designed to lay mines. Mikhail Naletov had thought of it during the war with Japan. Two tunnels in the stern held 60 mines, which slid out under water. In 1915 and 1916 she laid them off the Bosphorus and off Varna.
+de Das erste Unterseeboot, das als Minenleger entworfen wurde. Michail Naljotow hatte die Idee im Krieg gegen Japan. Zwei Tunnel im Heck fassten 60 Minen, die unter Wasser hinausglitten. 1915 und 1916 legte es sie vor dem Bosporus und vor Warna.
+look The model follows published measures. Its shape is estimated from descriptions. | Das Modell folgt veröffentlichten Maßen. Die Form ist nach Beschreibungen geschätzt.
+see http://www.navypedia.org/ships/russia/ru_ss_krab.htm Navypedia, Krab
+see https://naval-encyclopedia.com/ww1/russia/krab.php Naval Encyclopedia, Krab
+
+# Soviet and later Russian warships that fought in none of the 3D battles, models in src/sovietClasses.js
+= steel:Marat | armour | russia | 1921
+model marat
+built 1911 | Saint Petersburg, Baltic Works | Sankt Petersburg, Baltische Werft
+rig Steam turbines, 23 knots. Twelve 30.5 cm guns in four turrets | Dampfturbinen, 23 Knoten. Zwölf 30,5-cm-Geschütze in vier Türmen
+fate Bow destroyed by German bombers at Kronstadt on 23 September 1941, scrapped in 1953 | Bug am 23. September 1941 in Kronstadt von deutschen Bombern zerstört, 1953 verschrottet
+en She entered service in 1914 as the Petropavlovsk and was named after the French revolutionary Marat in 1921. In September 1941 her guns helped to hold the Germans off Leningrad. A one-ton bomb from a Ju 87 blew off her bow, and 326 men died with her captain Ivanov. She sank to the bottom of the shallow harbour, but the two after turrets fired again from October 1941 until June 1944.
+de Sie kam 1914 als Petropawlowsk in Dienst und erhielt 1921 den Namen des französischen Revolutionärs Marat. Im September 1941 halfen ihre Geschütze, die Deutschen vor Leningrad aufzuhalten. Eine Eintonnenbombe einer Ju 87 riss ihr den Bug ab, mit Kapitän Iwanow starben 326 Männer. Sie sackte im flachen Hafen auf den Grund, doch die beiden hinteren Türme feuerten von Oktober 1941 bis Juni 1944 wieder.
+look The model shows her about 1939, with the tower round the foremast and the funnel bent aft. Tower and funnel are estimated from descriptions. | Das Modell zeigt sie um 1939, mit dem Turm um den Vormast und dem nach hinten gezogenen Schornstein. Turm und Schornstein sind nach Beschreibungen geschätzt.
+see https://www.navypedia.org/ships/russia/ru_bb_sevastopol.htm Navypedia, Sevastopol class
+see https://en.topwar.ru/187309-geroicheskaja-borba-linkora-marat.html Military Review, The heroic struggle of the battleship Marat
+
+= steel:Parizhskaya Kommuna | armour | russia | 1921
+model parizhskaya
+name Parizhskaya Kommuna | Parischskaja Kommuna
+built 1911 | Saint Petersburg, Baltic Works | Sankt Petersburg, Baltische Werft
+rig Steam turbines, 23 knots. Twelve 30.5 cm guns in four turrets | Dampfturbinen, 23 Knoten. Zwölf 30,5-cm-Geschütze in vier Türmen
+fate Struck from the list in 1956 | 1956 aus der Liste gestrichen
+en The Sevastopol of 1914, renamed after the Paris Commune in 1921. In the winter of 1929 to 1930 she sailed from the Baltic to the Black Sea and stayed there as its only battleship. Bulges against torpedoes made her 32.5 metres broad. In 1943 she got her old name back.
+de Die Sewastopol von 1914, 1921 nach der Pariser Kommune umbenannt. Im Winter 1929 auf 1930 fuhr sie von der Ostsee ins Schwarze Meer und blieb dort das einzige Schlachtschiff. Wülste gegen Torpedos machten sie 32,5 Meter breit. 1943 bekam sie ihren alten Namen zurück.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_bb_sevastopol.htm Navypedia, Sevastopol class
+
+= steel:Chervona Ukraina | cruiser | russia | 1927
+model chervona
+name Chervona Ukraina | Tscherwona Ukraina
+built 1915 | Nikolayev, Russud | Nikolajew, Russud
+rig Steam turbines, 29.8 knots. Fifteen 13 cm guns | Dampfturbinen, 29,8 Knoten. Fünfzehn 13-cm-Geschütze
+fate Sunk by German dive bombers at Sevastopol on 12 November 1941, raised in 1947 | Am 12. November 1941 vor Sewastopol von deutschen Sturzkampfbombern versenkt, 1947 gehoben
+en Begun for the Tsar as the Admiral Nakhimov and finished by the Soviet Union after twelve years. She fought for Odessa and Sevastopol in 1941. Stukas caught her at the Count’s Pier in Sevastopol. Her guns were brought ashore and went on firing from the land front.
+de Für den Zaren als Admiral Nachimow begonnen und nach zwölf Jahren von der Sowjetunion fertiggestellt. 1941 kämpfte sie um Odessa und Sewastopol. Stukas trafen sie an der Grafskaja-Pier in Sewastopol. Ihre Geschütze kamen an Land und wurden dort für die Verteidigung der Küste eingesetzt.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_cr_admiral_nakhimov.htm Navypedia, Admiral Nakhimov class
+see https://en.topwar.ru/189093-boevye-korabli-krejsera-krasnye-svetlany-kotorym-ne-povezlo.html Military Review, Red Svetlanas
+
+= steel:Krasny Kavkaz | cruiser | russia | 1932
+model kavkaz
+name Krasny Kavkaz | Krasny Kawkas
+built 1916 | Nikolayev, Russud | Nikolajew, Russud
+rig Steam turbines, 29 knots. Four 18 cm guns in single turrets | Dampfturbinen, 29 Knoten. Vier 18-cm-Geschütze in Einzeltürmen
+crew 850 | 850
+fate Target ship, sunk in 1952 in trials of missiles | Zielschiff, 1952 bei der Erprobung von Raketen versenkt
+en A sister of the Chervona Ukraina, finished to a new plan with only four guns, but in turrets and with a very long range. On 29 December 1941 she moored in the harbour of Feodosiya under fire to land troops and was hit again and again; 27 of her crew died. Bombs nearly sank her days later. In April 1942 she became a Guards ship.
+de Eine Schwester der Tscherwona Ukraina, nach neuem Plan mit nur vier Geschützen fertiggestellt, dafür in Türmen und mit sehr großer Reichweite. Ende Dezember 1941 legte sie unter Feuer im Hafen von Feodossija an, um Truppen zu landen, und wurde immer wieder getroffen; 27 Mann der Besatzung starben. Tage später wäre sie nach Bombentreffern fast gesunken. Im April 1942 wurde sie Gardeschiff.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_cr_krasny_kavkaz.htm Navypedia, Krasny Kavkaz
+see https://en.topwar.ru/189093-boevye-korabli-krejsera-krasnye-svetlany-kotorym-ne-povezlo.html Military Review, Red Svetlanas
+see https://naval-encyclopedia.com/ww2/ussr/cruisers.php Naval Encyclopedia, Soviet cruisers
+
+= steel:Kirov | cruiser | russia | 1938
+model kirov38
+name Kirov | Kirow
+built 1936 | Leningrad, Ordzhonikidze Yard | Leningrad, Ordschonikidse-Werft
+rig Steam turbines, 35 knots. Nine 18 cm guns in three turrets | Dampfturbinen, 35 Knoten. Neun 18-cm-Geschütze in drei Türmen
+crew 734 | 734
+fate Training ship from 1961, struck from the list in 1974 | Ab 1961 Schulschiff, 1974 aus der Liste gestrichen
+en The first large warship laid down in the Soviet Union. In August 1941 she led the fleet out of Tallinn through the minefields to Kronstadt. During the siege of Leningrad she fired from the Neva. In April 1942 bombs and a shell killed 86 of her crew.
+de Das erste große Kriegsschiff, das in der Sowjetunion auf Kiel gelegt wurde. Im August 1941 führte sie die Flotte aus Tallinn durch die Minenfelder nach Kronstadt. Während der Belagerung Leningrads feuerte sie von der Newa aus. Im April 1942 töteten Bomben und eine Granate 86 Mann der Besatzung.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_cr_kirov.htm Navypedia, Kirov class
+see https://naval-encyclopedia.com/ww2/ussr/kirov-class-cruisers.php Naval Encyclopedia, Kirov-class cruisers
+
+= steel:Maxim Gorky | cruiser | russia | 1940
+model gorky
+name Maxim Gorky | Maxim Gorki
+built 1938 | Leningrad, Ordzhonikidze Yard | Leningrad, Ordschonikidse-Werft
+rig Steam turbines, 35 knots. Nine 18 cm guns in three turrets | Dampfturbinen, 35 Knoten. Neun 18-cm-Geschütze in drei Türmen
+crew 897 | 897
+fate Struck from the list in 1959 | 1959 aus der Liste gestrichen
+en An improved Kirov with a tower for a bridge in place of the heavy mast. In June 1941, in the first days of the war, a mine tore off her bow. She was given a new one and from Leningrad supported the troops with her guns until the siege was broken in 1944.
+de Eine verbesserte Kirow mit einem Brückenturm statt des schweren Mastes. Im Juni 1941, in den ersten Kriegstagen, riss ihr eine Mine den Bug ab. Sie bekam einen neuen und unterstützte die Truppen von Leningrad aus, bis der Belagerungsring 1944 gesprengt war.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see http://www.navypedia.org/ships/russia/ru_cr_maxim_gorkiy.htm Navypedia, Maxim Gorky class
+see https://naval-encyclopedia.com/ww2/ussr/kirov-class-cruisers.php Naval Encyclopedia, Kirov-class cruisers
+
+= steel:Leningrad | destroyer | russia | 1936
+model leningrad
+built 1933 | Leningrad, Zhdanov Yard | Leningrad, Schdanow-Werft
+rig Steam turbines, 36 knots, 43 on trials. Five 13 cm guns, eight torpedo tubes | Dampfturbinen, 36 Knoten, auf Probefahrt 43. Fünf 13-cm-Geschütze, acht Torpedorohre
+crew 250 | 250
+fate Target ship from 1958 | Ab 1958 Zielschiff
+en The first of six flotilla leaders, large destroyers that were to lead the others. In 1941 she laid mines in the Gulf of Finland and fired on the German advance. In November a mine that exploded beside her stopped both turbines. In early 1944 she fired about 650 shells to help break the siege of the city she was named after.
+de Der erste von sechs Flottillenführern, großen Zerstörern, die die anderen anführen sollten. 1941 legte sie Minen im Finnischen Meerbusen und beschoss den deutschen Vormarsch. Im November setzte eine Mine, die neben ihr hochging, beide Turbinen außer Gefecht. Anfang 1944 feuerte sie etwa 650 Granaten, um die Belagerung der Stadt zu sprengen, deren Namen sie trug.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_dd_leningrad.htm Navypedia, Leningrad class
+see https://naval-encyclopedia.com/ww2/ussr/leningrad-class-destroyer.php Naval Encyclopedia, Leningrad-class destroyer leader
+
+= steel:Tashkent | destroyer | russia | 1939
+model tashkent
+name Tashkent | Taschkent
+built 1937 | Livorno, OTO | Livorno, OTO
+rig Steam turbines, 43.5 knots on trials. Six 13 cm guns in twin turrets, nine torpedo tubes | Dampfturbinen, 43,5 Knoten auf Probefahrt. Sechs 13-cm-Geschütze in Zwillingstürmen, neun Torpedorohre
+crew 250 | 250
+fate Sunk by German bombers in Novorossiysk on 2 July 1942 | Am 2. Juli 1942 in Noworossijsk von deutschen Bombern versenkt
+en Built in Italy and one of the fastest warships of her time. On the night of 26 to 27 June 1942 she was the last large ship to break into besieged Sevastopol. She left with women, children, wounded and rolls of canvas from the burning Panorama of the siege of 1854. Dive bombers chased her for hours. She came through with a jammed rudder and a flooded bow, and was sunk in harbour five days later.
+de In Italien gebaut und eines der schnellsten Kriegsschiffe ihrer Zeit. In der Nacht zum 27. Juni 1942 gelangte sie als letztes großes Schiff in das belagerte Sewastopol. Sie nahm Frauen, Kinder, Verwundete und Bahnen des Panoramabildes der Belagerung von 1854 mit, das gebrannt hatte. Sturzkampfbomber verfolgten sie. Mit klemmendem Ruder und vollgelaufenem Bug kam sie durch und wurde fünf Tage später im Hafen versenkt.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_dd_tashkent.htm Navypedia, Tashkent
+see https://segodnia.ru/content/313915 Segodnia, How the Tashkent saved the Panorama (Russian)
+
+= steel:Gremyashchy | destroyer | russia | 1938
+model gnevny
+name Gremyashchy | Gremjaschtschi
+built 1937 | Leningrad, Zhdanov Yard | Leningrad, Schdanow-Werft
+rig Steam turbines, 37 knots. Four 13 cm guns, six torpedo tubes | Dampfturbinen, 37 Knoten. Vier 13-cm-Geschütze, sechs Torpedorohre
+crew 246 | 246
+fate Withdrawn from the fleet in 1956 | 1956 aus der Flotte genommen
+en One of 29 destroyers of project 7. With the Northern Fleet she met the Allied convoys to Murmansk and Archangel. She is credited with 63 convoys escorted, 112 air attacks fought off and 14 aircraft shot down. On 1 March 1943 she became a Guards ship.
+de Einer von 29 Zerstörern des Projekts 7. In der Nordflotte nahm sie die alliierten Geleitzüge nach Murmansk und Archangelsk in Empfang. Ihr werden 63 begleitete Geleitzüge, 112 abgewehrte Luftangriffe und 14 abgeschossene Flugzeuge zugeschrieben. Am 1. März 1943 wurde sie Gardeschiff.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_dd_gnevnyy.htm Navypedia, Gnevny class
+see https://wiki.lesta.ru/ru/%D0%93%D1%80%D0%B5%D0%BC%D1%8F%D1%89%D0%B8%D0%B9 Lesta, Gremyashchy (Russian)
+
+= steel:Soobrazitelny | destroyer | russia | 1941
+model storozhevoy
+name Soobrazitelny | Soobrasitelny
+built 1939 | Nikolayev, 61 Kommunar | Nikolajew, 61 Kommunar
+rig Steam turbines, 36 knots. Four 13 cm guns, six torpedo tubes | Dampfturbinen, 36 Knoten. Vier 13-cm-Geschütze, sechs Torpedorohre
+crew 207 to 273 | 207 bis 273
+fate Rescue ship from 1956 | Ab 1956 Rettungsschiff
+en A destroyer of project 7U, with the boilers set apart in two groups so that one hit could not stop the ship. That is why she has two funnels, while the Gremyashchy has one. She joined the Black Sea Fleet in the month of the German attack and outlived the war, while nine of the eighteen ships of her class were lost.
+de Ein Zerstörer des Projekts 7U. Die Kessel standen in zwei getrennten Gruppen, damit nicht ein Treffer das Schiff lahmlegte. Deshalb hat sie zwei Schornsteine, die Gremjaschtschi nur einen. Sie kam im Monat des deutschen Angriffs zur Schwarzmeerflotte und überstand den Krieg, während neun der achtzehn Schiffe der Klasse verloren gingen.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_dd_storozhevoy.htm Navypedia, Storozhevoy class
+see https://naval-encyclopedia.com/ww2/ussr/storozhevoi-class.php Naval Encyclopedia, Storozhevoi class
+
+= steel:Uragan | destroyer | russia | 1930
+model uragan
+built 1928 | Leningrad, Zhdanov Yard | Leningrad, Schdanow-Werft
+rig Steam turbines, 24 to 26 knots. Two 10.2 cm guns, three torpedo tubes | Dampfturbinen, 24 bis 26 Knoten. Zwei 10,2-cm-Geschütze, drei Torpedorohre
+crew 85 | 85
+fate Struck from the list in 1949 | 1949 aus der Liste gestrichen
+en The first of eighteen guard ships, small escorts between destroyer and minesweeper. All carried names of storms and weather, Uragan means hurricane. They were the first class of surface warships designed and built in the Soviet Union.
+de Das erste von achtzehn Wachschiffen, kleinen Geleitschiffen zwischen Zerstörer und Minensucher. Alle hießen nach Stürmen und Wetter, Uragan bedeutet Orkan. Sie waren die erste Klasse von Überwasserkriegsschiffen, die in der Sowjetunion entworfen und gebaut wurde.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://navypedia.org/ships/russia/ru_es_uragan.htm Navypedia, Uragan class
+see https://www.globalsecurity.org/military//world//russia//2.htm GlobalSecurity, Uragan type
+
+= steel:Dekabrist (D-1) | submarine | russia | 1930
+model dekabrist
+name Dekabrist (D-1) | Dekabrist (D-1)
+built 1928 | Leningrad, Ordzhonikidze Yard | Leningrad, Ordschonikidse-Werft
+rig Diesel-electric, 14 knots on the surface, 9 under water. Eight torpedo tubes, one 10.2 cm gun | Dieselelektrisch, 14 Knoten über, 9 unter Wasser. Acht Torpedorohre, ein 10,2-cm-Geschütz
+crew 47 | 47
+fate Lost with all 55 aboard in Motovsky Bay on 13 November 1940 | Am 13. November 1940 mit allen 55 Mann in der Motowski-Bucht verloren
+en The first submarine designed in the Soviet Union, by Boris Malinin and his bureau in Leningrad. Her name recalls the officers who rose against the Tsar in December 1825. She was lost in a practice dive, and nobody knows why. Her sister D-2 is a museum in Saint Petersburg.
+de Das erste in der Sowjetunion entworfene Unterseeboot, von Boris Malinin und seinem Büro in Leningrad. Der Name erinnert an die Offiziere, die sich im Dezember 1825 gegen den Zaren erhoben. Sie ging bei einer Tauchübung verloren, warum, weiß niemand. Ihr Schwesterboot D-2 ist Museum in Sankt Petersburg.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://navypedia.org/ships/russia/ru_ss_di.htm Navypedia, Series I submarines
+see https://en.topwar.ru/22461-podvodnye-lodki-tipa-dekabrist.html Military Review, Decembrist-class submarines
+
+= steel:L-3 Frunzovets | submarine | russia | 1933
+model l3
+name L-3 Frunzovets | L-3 Frunsowez
+built 1931 | Leningrad, Ordzhonikidze Yard | Leningrad, Ordschonikidse-Werft
+rig Diesel-electric, 14.8 knots on the surface, 8.5 under water. Six torpedo tubes, 20 mines, one 10.2 cm gun | Dieselelektrisch, 14,8 Knoten über, 8,5 unter Wasser. Sechs Torpedorohre, 20 Minen, ein 10,2-cm-Geschütz
+crew 54 | 54
+fate Broken up in 1971, conning tower kept in Moscow | 1971 abgebrochen, der Turm steht in Moskau
+en A minelayer of the Baltic Fleet. Mines slid out of two tunnels in her stern. Most of the ships credited to her ran on them. On the night of 16 April 1945 Vladimir Konovalov torpedoed the transport Goya off the Bay of Danzig. She sank in minutes with refugees and soldiers aboard. About 7,000 died, only 183 were saved.
+de Ein Minenleger der Baltischen Flotte. Die Minen glitten aus zwei Tunneln im Heck. Die meisten Schiffe, die man ihr zuschreibt, liefen darauf. In der Nacht des 16. April 1945 torpedierte Wladimir Konowalow vor der Danziger Bucht den Transporter Goya. Er sank in Minuten, an Bord waren Flüchtlinge und Soldaten. Etwa 7000 starben, nur 183 wurden gerettet.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_ss_lii.htm Navypedia, Series II submarines
+see https://en.topwar.ru/94039-samaya-krupnaya-pobeda-sovetskih-podvodnikov.html Military Review, The biggest victory of the Soviet submariners
+
+= steel:Shch-307 | submarine | russia | 1935
+model shch307
+name Shch-307 | Schtsch-307
+built 1934 | Leningrad, Baltic Works | Leningrad, Baltische Werft
+rig Diesel-electric. Six torpedo tubes, two 4.5 cm guns | Dieselelektrisch. Sechs Torpedorohre, zwei 4,5-cm-Geschütze
+crew 40 | 40
+fate Charging station from 1948, struck in 1957, conning tower kept in Moscow | Ab 1948 Ladestation, 1957 gestrichen, der Turm steht in Moskau
+en One of the Shchuka boats, the pikes, the most numerous class of medium submarines in the Soviet fleet. On 10 August 1941, west of the island of Dagö, she torpedoed the German submarine U-144. Her conning tower stands in the park of the Memorial of Victory in Moscow.
+de Eines der Schtschuka-Boote, der Hechte, der größten Klasse mittlerer Unterseeboote der sowjetischen Flotte. Am 10. August 1941 torpedierte sie westlich der Insel Dagö das deutsche Unterseeboot U 144. Ihr Turm steht im Park der Siegesgedenkstätte in Moskau.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://uboat.net/allies/warships/ship/5054.html uboat.net, ShCh-307
+see https://naval-encyclopedia.com/ww2/ussr/submarines.php Naval Encyclopedia, Soviet submarines
+
+= steel:M-35 | submarine | russia | 1941
+model m35
+built 1940 | Gorky, Krasnoye Sormovo | Gorki, Krasnoje Sormowo
+rig Diesel-electric, one screw, 13.5 knots on the surface, 7.7 under water. Two torpedo tubes, one 4.5 cm gun | Dieselelektrisch, eine Schraube, 13,5 Knoten über, 7,7 unter Wasser. Zwei Torpedorohre, ein 4,5-cm-Geschütz
+fate Struck from the list in 1956 | 1956 aus der Liste gestrichen
+en A Malyutka, a baby: 44.5 metres long, with two torpedoes and none to reload. These boats guarded the coasts. M-35 made many attacks on barges and convoys off Romania, the Crimea and Ukraine between 1941 and 1944. Most of her torpedoes missed.
+de Eine Maljutka, ein Kleines: 44,5 Meter lang, mit zwei Torpedos und keinem zum Nachladen. Solche Boote bewachten die Küsten. M-35 griff von 1941 bis 1944 vor Rumänien, der Krim und der Ukraine oft Leichter und Geleitzüge an. Die meisten Torpedos gingen vorbei.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://uboat.net/allies/warships/ship/4950.html uboat.net, M-35
+see https://naval-encyclopedia.com/ww2/ussr/submarines.php Naval Encyclopedia, Soviet submarines
+
+= steel:K-21 | submarine | russia | 1940
+model k21
+built 1939 | Leningrad, Sudomekh | Leningrad, Sudomech
+rig Diesel-electric, 22.5 knots on the surface, 10.3 under water. Ten torpedo tubes, 20 mines, two 10 cm guns | Dieselelektrisch, 22,5 Knoten über, 10,3 unter Wasser. Zehn Torpedorohre, 20 Minen, zwei 10-cm-Geschütze
+crew 66 | 66
+fate Museum in Severomorsk | Museum in Seweromorsk
+en A cruiser submarine, the largest and fastest Soviet type of the war. On 5 July 1942 Nikolai Lunin met the Tirpitz on her way to convoy PQ 17, fired at her and reported her position. He believed he had hit, but the German ship was undamaged. The boat is a memorial today, part of her is a museum.
+de Ein U-Kreuzer, der größte und schnellste sowjetische Typ des Krieges. Am 5. Juli 1942 traf Nikolai Lunin auf die Tirpitz, die zum Geleitzug PQ 17 lief, schoss auf sie und meldete ihren Standort. Er glaubte an einen Treffer, doch das deutsche Schiff blieb unbeschädigt. Heute ist das Boot Denkmal, ein Teil davon Museum.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see http://www.navypedia.org/ships/russia/ru_ss_kxiv.htm Navypedia, Series XIV submarines
+see https://murmansk.travel/en/places/670 Murmansk Travel, K-21
+
+= steel:MO-4 submarine chaser | boat | russia | 1936
+model mo4
+name MO-4 submarine chaser | U-Jäger MO-4
+built 1935 | Leningrad | Leningrad
+rig Three petrol engines, 25.5 knots. Two 4.5 cm guns, two machine guns, depth charges | Drei Benzinmotoren, 25,5 Knoten. Zwei 4,5-cm-Geschütze, zwei Maschinengewehre, Wasserbomben
+crew 21 | 21
+en The small hunters, called midges by their crews, had a hull of three layers of pine and stood a great deal of damage. They hunted submarines, swept and laid mines, escorted convoys and landed troops on every Soviet coast. In 1943 MO-065 became famous for guarding the transport Achilleon through air attacks although she had some 200 holes herself.
+de Die kleinen Jäger, von den Besatzungen Mücken genannt, hatten einen Rumpf aus drei Lagen Kiefernholz und vertrugen viel. Sie jagten Unterseeboote, räumten und legten Minen, begleiteten Geleitzüge und landeten Truppen an allen sowjetischen Küsten. MO-065 wurde 1943 berühmt, weil sie den Transporter Achilleon durch Luftangriffe brachte, obwohl sie selbst etwa 200 Treffer hatte.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_cf_mo4.htm Navypedia, MO-4 type
+see https://en.topwar.ru/33943-malye-ohotniki-mo-4-moshki.html Military Review, Small hunters MO-4
+
+= steel:G-5 motor torpedo boat | boat | russia | 1934
+model g5
+name G-5 motor torpedo boat | Torpedoschnellboot G-5
+built 1933 | Leningrad | Leningrad
+rig Two petrol engines, about 50 knots. Two torpedoes | Zwei Benzinmotoren, etwa 50 Knoten. Zwei Torpedos
+crew 6 to 7 | 6 bis 7
+en The office of the aircraft designer Andrei Tupolev drew her like the float of a seaplane and built her of light metal. The torpedoes lay in troughs at the stern and slid out backwards. Then the boat had to turn away quickly, because they ran after her. About 300 were built, 73 were lost in the war.
+de Das Büro des Flugzeugbauers Andrei Tupolew zeichnete sie wie den Schwimmer eines Wasserflugzeugs und baute sie aus Leichtmetall. Die Torpedos lagen in Rinnen am Heck und glitten nach hinten hinaus. Dann musste das Boot schnell abdrehen, denn sie liefen ihm nach. Etwa 300 wurden gebaut, 73 gingen im Krieg verloren.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_cf_g5.htm Navypedia, G-5 type
+see https://warhistory.org/article/soviet-g5-torpedo-boat WarHistory.org, Soviet G-5 torpedo boat
+
+= steel:Armoured boat of project 1124 | boat | russia | 1936
+model bk1124
+name Armoured boat of project 1124 | Panzerboot des Projekts 1124
+built 1936 | Zelenodolsk | Selenodolsk
+rig Two engines, 21 knots. Two 76 mm guns in tank turrets, machine guns | Zwei Motoren, 21 Knoten. Zwei 76-mm-Geschütze in Panzertürmen, Maschinengewehre
+crew 17 | 17
+en A tank for the river: engines, fuel, magazine and bridge lay behind armour, and the guns stood in the turrets of the T-34. She needed only 80 centimetres of water. In 1942 armoured boats crossed the Volga to Stalingrad night after night with troops, ammunition and food.
+de Ein Panzer für den Fluss: Motoren, Treibstoff, Munition und Brücke lagen hinter Panzerplatten, die Geschütze standen in Türmen des T-34. Sie brauchte nur 80 Zentimeter Wasser. 1942 fuhren Panzerboote Nacht für Nacht mit Soldaten, Munition und Verpflegung über die Wolga nach Stalingrad.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_cf_1124.htm Navypedia, project 1124
+see https://warhistory.org/article/bronekater-bk-1124bk-1125-armored-patrol-boats WarHistory.org, Bronekater BK 1124

@@ -79,13 +79,13 @@ t|1|1976|||Congregation Mikveh Israel||at:-75.147239,39.949099,1695
 s|1|1908|||The Met Philadelphia|The Met|at:-75.160297,39.969831,3944
 s|1|1997|||Liacouras Center||at:-75.158583,39.979814,10267
 t|2|1847|||National Shrine of Saint John Neumann||at:-75.144862,39.96925,398
-t|2|1794|||Mother Bethel A.M.E. Church||at:-75.152443,39.942839,349
+t|2|1889|||Mother Bethel A.M.E. Church||at:-75.152443,39.942839,349
 x|2|1740|||Betsy Ross House||at:-75.144625,39.952285,88
 t|2|1907|||St. Francis de Sales Roman Catholic Church||at:-75.215668,39.946953,148
 x|2|1888|1963||Baltimore & Ohio Railroad station|Baltimore and Ohio Railroad Passenger Station|l:-75.18030,39.95190
 x|2|1931|2005||Philadelphia Convention Hall and Civic Center||l:-75.19500,39.94740
 x|2|1995|||Penn Medicine station||at:-75.190382,39.947844,312
-o|2|1911|||Philadelphia Aquarium||at:-75.180869,39.965514,376515
+o|2|1911|1962||Philadelphia Aquarium||at:-75.180869,39.965514,376515
 x|2|1921|||Columbia Railroad Bridge||l:-75.20360,39.98560
 t|2|1855|||Protestant Episcopal Church of the Saviour||at:-75.197963,39.955366,999
 x|2|1881|1953||Broad Street Station|Philadelphia Broad Street Station|l:-75.16580,39.95300
@@ -102,9 +102,9 @@ x|2|1800|||Arch Street Friends Meeting House||at:-75.147407,39.951959,3544
 t|2|1763|||St. George's United Methodist Church||at:-75.145935,39.955237,410
 x|2|2004|||Entertainment Center||l:-75.12861,39.94083
 x|2|2004|||Cooper Street–Rutgers University||l:-75.12472,39.94778
-x|2|1805|||Market Street Bridge||l:-75.18030,39.95440
+x|2|1932|||Market Street Bridge||l:-75.18030,39.95440
 s|2|1927|||Palestra||at:-75.188747,39.95086,4718
-x|2|1805|||Schuylkill Permanent Bridge|Permanent Bridge|l:-75.18056,39.95444
+x|2|1805|1875||Schuylkill Permanent Bridge|Permanent Bridge|l:-75.18056,39.95444
 o|2|1812|||Fairmount Water Works||at:-75.180869,39.965514,376515
 x|2|1887|||Turtle Rock Light||l:-75.18970,39.97000
 x|2|1876|||Ohio House||at:-75.216185,39.984983,238
@@ -133,7 +133,7 @@ t|2|1913|||St. Joseph Polish Catholic Church||at:-75.109775,39.930342,808
 s|2|1995|||Freedom Mortgage Pavilion||at:-75.129816,39.940706,11908
 x|2|1896|||26th District Police and Patrol Station||at:-75.129722,39.980813,81
 x|2|1916|||Cooper Library in Johnson Park||l:-75.12528,39.94806
-x|2|2004|||B&O Railroad Bridge||l:-75.20580,39.93560
+x|2|1910|||B&O Railroad Bridge||l:-75.20580,39.93560
 x|2|1976|||Gray's Ferry Bridge||l:-75.20500,39.94110
 x|2|1983|||Passyunk Avenue Bridge||l:-75.20200,39.92000
 x|3|1902|2018||Philadelphia, Wilmington and Baltimore Railroad Bridge No. 1||l:-75.20500,39.94060

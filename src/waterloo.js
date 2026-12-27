@@ -140,6 +140,7 @@ export function createBattle(data,battles,choose){
         <label><input id="seaNames" type="checkbox" checked>Names</label>`:`
         <label>Relief <select id="battleGain">${[1,4,8,12,16].map(n=>`<option${n===data.gain?' selected':''}>${n}</option>`).join('')}</select>×</label>
         <label><input id="battleContours" type="checkbox">Contours</label>
+        <label><input id="battleModels" type="checkbox" checked>Models</label>
         <label><span>View</span> <select id="battleLand"><option value="map">Historical map</option><option value="land">Landscape</option></select></label>`}
       </div>
       <div class="detailControls">
@@ -238,7 +239,10 @@ export function createBattle(data,battles,choose){
     // On a very slow device the landscape gives way to the historical map.
     plain:()=>{get('#battleLand').value='map';setRelief()}}
   const directions=layer.querySelectorAll('.pursuit g')
+  // The room that the arrows of the campaign and their names take
+  let ways=[]
   function action(){
+    ways=[]
     directions.forEach((g,i)=>{
       const morning=t<0
       g.style.display=morning||t>13?'':'none'
@@ -250,6 +254,7 @@ export function createBattle(data,battles,choose){
       const [a,b]=screen([x,y]),[c,d]=screen(morning?(i?[x-10,y]:[x,y-10]):[x,y+10])
       g.setAttribute('transform','translate('+a+' '+b+') scale('+scale+')')
       g.firstElementChild.setAttribute('transform','rotate('+Math.atan2(a-c,d-b)*180/Math.PI+')')
+      ways.push({x:a,y:b-8*scale,radius:Math.max(14,caption.length*4)*scale,high:32*scale})
     })
     clashes.forEach(([from,to,x,y],i)=>{
       const g=fights[i]
@@ -514,7 +519,7 @@ export function createBattle(data,battles,choose){
         if(i===selected)select(i)
       }
     })
-    if(!sea){placeSigns(points,boxes);placeNames(boxes)}
+    if(!sea){boxes.push(...ways);placeSigns(points,boxes);placeNames(boxes)}
     if(!sea&&!relief.hidden)terrain.redraw()
   }
   // Names of ships, the most important first, where they do not cover one another.
@@ -688,10 +693,12 @@ export function createBattle(data,battles,choose){
   reset.onclick=()=>{terrain.reset();if(sea)get('#seaLook').value='follow'}
   // The historical map comes first; who prefers the landscape gets it in the next battle too.
   const kept='battle-ground'
-  function setRelief(){terrain.set(+get('#battleGain').value,get('#battleContours').checked,get('#battleLand').value==='land')}
+  function setRelief(){terrain.set(+get('#battleGain').value,get('#battleContours').checked,get('#battleLand').value==='land',get('#battleModels').checked)}
   if(!sea){
     try{if(localStorage.getItem(kept)==='land')get('#battleLand').value='land'}catch{}
+    try{if(localStorage.getItem('battle-models')==='off')get('#battleModels').checked=false}catch{}
     for(const id of ['#battleGain','#battleContours'])get(id).onchange=setRelief
+    get('#battleModels').onchange=()=>{setRelief();refresh();try{localStorage.setItem('battle-models',get('#battleModels').checked?'on':'off')}catch{}}
     get('#battleLand').onchange=()=>{setRelief();try{localStorage.setItem(kept,get('#battleLand').value)}catch{}}
   }
   // The guns are heard while the battle plays, in step with the shots that leave each battery on the map.

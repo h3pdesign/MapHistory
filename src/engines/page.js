@@ -1,4 +1,4 @@
-import {createElement,ChevronLeft,ChevronRight,Maximize,Minus,Pause,Play,Plus} from 'lucide'
+import {createElement,ChevronLeft,ChevronRight,Maximize,Minus,Pause,Play,Plus,X as Close} from 'lucide'
 import {readingTime} from '../readingTime.js'
 import {TAU,clamp} from './kit.js'
 import {loadEngine} from './list.js'
@@ -26,7 +26,7 @@ function show(section,machine,{t,make,drawing,name}){
   const paper=el('div','enginePaper'),now=el('p','engineNow'),zoom=el('div','engineZoom'),text=el('div','engineText'),steps=el('div','engineSteps')
   paper.innerHTML=machine.drawing(name,t)
   const svg=paper.querySelector('svg'),draw=machine.animate(svg),signs=svg.querySelector('[data-at=signs]')
-  let playing=!still,speed=machine.speed,view=[...whole],goal=null,step=0,picked=null,guided=false,next=0,time=0
+  let playing=!still,speed=machine.speed,view=[...whole],goal=null,step=0,picked=null,touring=false,guided=false,next=0,time=0
 
   // Numbers on the parts keep their size on the screen.
   signs.innerHTML=parts.map(([id],i)=>`<g class="engineSign" data-part="${id}"><circle r="9.500"/><text text-anchor="middle" dy=".36em">${i+1}</text></g>`).join('')
@@ -43,7 +43,7 @@ function show(section,machine,{t,make,drawing,name}){
   const zoomBy=(f,at=view)=>{goal=null;const w=clamp(view[2]*f,70,whole[2]),k=w/view[2];view=reach([at[0]+(view[0]-at[0])*k,at[1]+(view[1]-at[1])*k,w]);paint()}
   const point=e=>{const r=svg.getBoundingClientRect();return [view[0]+((e.clientX-r.left)/r.width-.5)*view[2],view[1]+((e.clientY-r.top)/r.height-.5)*view[2]/shape]}
 
-  // The text beside the drawing: a step of the tour or one part.
+  // The text beside the drawing: how to play, a step of the tour or one part. The engine runs without the tour.
   function focus(ids){
     svg.classList.toggle('picked',!!ids.length)
     for(const g of svg.querySelectorAll('.part'))g.classList.toggle('on',ids.includes(g.dataset.part))
@@ -51,13 +51,15 @@ function show(section,machine,{t,make,drawing,name}){
   }
   function tell(){
     const part=picked&&parts.find(p=>p[0]===picked),[,ids,,en,de,english,german]=tour[step]
-    text.replaceChildren(make('h3',part?parts.indexOf(part)+1+' · '+t(part[2],part[3]):t(en,de)),make('p',part?t(part[4],part[5]):t(english,german)))
-    focus(part?[picked]:ids)
+    text.replaceChildren(make('h3',part?parts.indexOf(part)+1+' · '+t(part[2],part[3]):touring?t(en,de):t('Play with it','Selbst ausprobieren')),
+      make('p',part?t(part[4],part[5]):touring?t(english,german):t('Stop it, change its speed, move the sliders, or tap a part. The tour explains it step by step.','Halten Sie sie an, ändern Sie das Tempo, bewegen Sie die Regler oder tippen Sie auf ein Teil. Der Rundgang erklärt sie Schritt für Schritt.')))
+    focus(part?[picked]:touring?ids:[])
+    section.classList.toggle('touring',touring)
     for(const [i,b] of [...steps.children].entries())b.setAttribute('aria-current',i===step&&!part?'step':'false')
     before.disabled=!part&&!step
     after.disabled=!part&&step===tour.length-1
     for(const b of list.children)b.setAttribute('aria-pressed',String(b.dataset.part===picked))
-    guide.replaceChildren(createElement(guided?Pause:Play),guided?t('Pause tour','Rundgang anhalten'):t('Play tour','Rundgang abspielen'))
+    guide.replaceChildren(createElement(guided?Pause:Play),guided?t('Pause tour','Rundgang anhalten'):touring?t('Play tour','Rundgang abspielen'):t('Take the tour','Rundgang starten'))
   }
   function go(i){
     step=clamp(i,0,tour.length-1)
@@ -84,9 +86,20 @@ function show(section,machine,{t,make,drawing,name}){
   guide.type='button'
   guide.onclick=()=>{
     guided=!guided
-    if(guided){play(true);go(step===tour.length-1?0:step)}
+    if(guided){touring=true;play(true);go(step===tour.length-1?0:step)}
     else tell()
   }
+  const leave=button(Close,t('End the tour','Rundgang beenden'),()=>{
+    touring=guided=false
+    step=0
+    picked=null
+    goal=[...whole]
+    setSpeed(machine.speed)
+    if(still){view=goal;goal=null}
+    tell()
+    paint()
+  })
+  leave.classList.add('engineLeave')
   steps.append(...tour.map(([,,,en,de],i)=>{
     const b=button(null,t(en,de),()=>manual(i))
     return b
@@ -115,7 +128,10 @@ function show(section,machine,{t,make,drawing,name}){
   const numbers=Object.assign(document.createElement('input'),{type:'checkbox',checked:matchMedia('(min-width: 900px)').matches})
   const count=()=>signs.toggleAttribute('hidden',!numbers.checked)
   numbers.onchange=count
-  const controls=el('div','engineControls',run,field(t('Speed','Tempo'),pace),field(t(...machine.hand||['Turn by hand','Von Hand drehen']),hand),field(t(...label),load,driven),field(t('Numbers','Nummern'),numbers))
+  const act=el('button','engineAct',machine.act&&t(...machine.act))
+  const controls=el('div','engineControls',run,field(t('Speed','Tempo'),pace),field(t(...machine.hand||['Turn by hand','Von Hand drehen']),hand),field(t(...label),load,driven),machine.act&&act,field(t('Numbers','Nummern'),numbers))
+
+  if(machine.act){act.type='button';act.onclick=()=>{machine.act[2](s);play(true)}}
 
   const list=el('div','engineParts',...parts.map(([id,,en,de],i)=>{
     const b=button(null,t(en,de),()=>{pick(id);if(picked)text.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'})})
@@ -230,7 +246,7 @@ function show(section,machine,{t,make,drawing,name}){
   more.onclick=drawing
   paper.append(now,zoom)
   section.append(el('div','engineHead',make('h2',name),make('p',t(...machine.intro))),
-    el('div','engineStage',el('div','engineMain',paper,key,controls,gauges),el('div','engineSide',el('div','engineTour',text,steps,el('div','engineNav',before,guide,after)),chart)),
+    el('div','engineStage',el('div','engineMain',paper,key,controls,gauges),el('div','engineSide',el('div','engineTour',leave,text,steps,el('div','engineNav',before,guide,after)),chart)),
     make('h3',t('All parts','Alle Teile')),list,
     el('p','engineNote',t(...machine.note),...machine.links.flatMap(([words,href])=>[' ',Object.assign(make('a',words+' ↗︎'),{href,target:'_blank',rel:'noopener'})])),more)
   count()

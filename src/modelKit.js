@@ -86,5 +86,5 @@ export function modelKit(){
     if(lines){lines.setAttribute('position',new T.Float32BufferAttribute(rope,3));lines.setAttribute('aColour',new T.Float32BufferAttribute(ropeCol,3))}
     return {mesh,lines}
   }
-  return {using,vertex,index,face,sheet,prism,rect,box,ring,tube,spar,bar,ball,line,made}
+  return {using,vertex,index,face,sheet,prism,rect,box,ring,tube,spar,bar,ball,line,made,size:()=>pos.length/3}
 }

@@ -27,7 +27,14 @@ const engines={
   m17:['Mikulin M-17','V12',46.9,1500,450,{out:'open'}],gaz203:['GAZ-203','I6',3.5,3600,700,{}],lycoming435:['Lycoming O-435','F6',7.1,2800,700,{air:1}],herculesJxd:['Hercules JXD','I6',5.2,3000,600,{out:'quiet'}],
   meadows:['Meadows','F12',8.9,2700,650,{}],daimler27:['Daimler','I6',4.1,3600,650,{out:'quiet'}],ford85:['Ford V8','V8',3.6,3500,600,{banks:'01001101'}],berliet:['Berliet','I4',8.5,1550,450,{diesel:1}],spaCv3:['Fiat-SPA CV3','I4',2.7,2400,650,{}],
   v54:['V-54','V12',38.8,2000,500,{diesel:1,out:'open'}],v55:['V-55','V12',38.8,2000,500,{diesel:1,out:'open'}],avds:['Continental AVDS-1790','V12',29.4,2400,650,{diesel:1,air:1,blower:.03}],
+  mb509:['Daimler-Benz MB 509','V12',44.5,2300,600,{out:'open'}],zundapp:['Zündapp','I2',.7,4500,1000,{two:1,air:1}],
   mb838:['MTU MB 838','V10',37.4,2200,600,{diesel:1,blower:.04}],mb873:['MTU MB 873','V12',47.6,2600,650,{diesel:1,blower:.05}],
+  // The first tanks and armoured cars, and those between the wars
+  rolls40:['Rolls-Royce','I6',7.4,1500,350,{out:'quiet'}],lanchester:['Lanchester','I6',4.8,2200,450,{}],austin:['Austin','I4',5.9,1500,400,{}],ehrhardt:['Daimler','I4',12,1000,350,{}],sunbeam:['Sunbeam','V12',15.9,2100,400,{out:'open'}],ricardo4:['Ricardo','I4',12.7,1200,350,{out:'pipe'}],libertyL12:['Liberty L-12','V12',27,1400,450,{out:'open',angles:[0,.0625,.1667,.2292,.3333,.3958,.5,.5625,.6667,.7292,.8333,.8958]}],
+  fordT:['Ford Model T','I4',2.9,1600,450,{}],beaver:['Beaver','I4',6.6,1300,400,{}],holt:['Holt','I4',14,800,300,{}],daimler60:['Daimler-Benz','I4',9,1200,350,{}],daimlerK:['Daimler-Benz','I6',31,1300,350,{out:'open'}],maybachM:['Maybach','I6',23,1200,350,{out:'pipe'}],fiatA12:['Fiat A.12','I6',21.7,1400,400,{out:'open'}],fiat304:['Fiat 304','I4',6.2,1700,450,{}],
+  ams18:['AMO/MS','I4',5.6,1800,500,{air:1}],siddeley8:['Armstrong Siddeley','V8',7.7,2000,500,{air:1}],siddeley4:['Armstrong Siddeley','F4',6.7,2200,600,{air:1}],siddeley12:['Armstrong Siddeley','V12',35.8,1500,450,{air:1,out:'open'}],
+  // German half-tracks and armoured cars
+  olympia:['Opel Olympia','I4',1.5,3000,700,{}],hl42:['Maybach HL 42','I6',4.2,2600,600,{}],hl108:['Maybach HL 108','V12',10.8,2600,550,{}],opel36:['Opel','I6',3.6,2800,600,{}],nagG:['Büssing-NAG G','I4',3.9,2000,500,{}],nagL8:['Büssing-NAG L8V','V8',7.9,2700,550,{}],
   // Aircraft
   wright:['Wright','I4',3.3,1090,500,{out:'stub'}],antoinette:['Antoinette 8V','V8',8,1100,450,{out:'stub'}],anzani:['Anzani','W3',3.4,1400,500,{air:1,out:'stub',angles:[0,.4167,.5833]}],d2:['Mercedes D II','I6',9.5,1400,350,{out:'open'}],
   curtiss:['Curtiss V-8','V8',8.2,1100,450,{out:'stub'}],roberts:['Roberts','I6',6,1200,450,{two:1,out:'open'}],argus:['Argus','I4',7,1250,400,{out:'open'}],renault12:['Renault 12F','V12',22,1600,400,{out:'open'}],salmson:['Salmson 9Z','R9',18.7,1600,400,{out:'open'}],
@@ -43,9 +50,14 @@ const engines={
   sakae:['Nakajima Sakae','R14',27.9,2550,500,{air:1,out:'open'}],kinsei:['Mitsubishi Kinsei','R14',32.3,2450,500,{air:1,out:'open'}],rapier:['Napier Rapier','H16',8.8,3700,800,{air:1,out:'open'}],
   sabre:['Napier Sabre','H24',36.7,3700,600,{sleeve:1,out:'stub',blower:.05}],mercury:['Bristol Mercury','R9',24.9,2750,500,{air:1,out:'open'}],argus10:['Argus As 10 C','V8',12.7,2000,500,{air:1,out:'open'}],argus410:['Argus As 410','V12',12,3100,600,{air:1,out:'stub'}],gnome14m:['Gnome-Rhône 14 M','R14',19,3030,550,{air:1,out:'stub'}],gnome14n:['Gnome-Rhône 14N','R14',38.7,2400,500,{air:1,out:'open'}],
   db603:['Daimler-Benz DB 603','V12',44.5,2700,550,{out:'stub',blower:.04}],fafnir:['BMW Bramo 323 Fafnir','R9',26.8,2500,500,{air:1,out:'open'}],bmw301:['BMW 301 R','R9',26.8,2500,500,{air:1,out:'open'}],sh14:['Siemens Sh 14 A','R7',7.7,2200,500,{air:1,out:'open'}],
+  m62:[['Shvetsov M-62','Schwezow M-62'],'R9',29.9,2200,500,{air:1,out:'open'}],m100:[['Klimov M-100','Klimow M-100'],'V12',36,2400,550,{out:'stub'}],m105:[['Klimov M-105','Klimow M-105'],'V12',35.1,2700,600,{out:'stub',blower:.03}],am35:['Mikulin AM-35A','V12',46.7,2050,500,{out:'stub',blower:.04}],am38:['Mikulin AM-38F','V12',46.7,2350,500,{out:'stub',blower:.03}],
+  ash82:[['Shvetsov ASh-82','Schwezow ASch-82'],'R14',41.2,2500,500,{air:1,out:'stub',blower:.04}],m88:[['Tumansky M-88','Tumanski M-88'],'R14',38.7,2400,500,{air:1,out:'open'}],m11:[['Shvetsov M-11','Schwezow M-11'],'R5',8.6,1600,450,{air:1,out:'open'}],m17:['Mikulin M-17','V12',46.9,1700,400,{out:'open'}],m34:['Mikulin M-34','V12',46.7,1850,400,{out:'open'}],
   // Airships
   nl1:['Daimler N','I4',3,700,300,{out:'pipe'}],daimler4:['Daimler','I4',14,1100,350,{out:'pipe'}],maybachAz:['Maybach AZ','I6',20.5,1200,350,{out:'pipe'}],maybachCx:['Maybach C-X','I6',22.7,1300,350,{out:'pipe'}],maybachHs:['Maybach HSLu','I6',22.7,1400,350,{out:'pipe'}],maybachMb:['Maybach Mb IVa','I6',23.1,1400,350,{out:'pipe'}],
   vl1:['Maybach VL 1','V12',33.3,1400,350,{out:'pipe'}],vl2:['Maybach VL 2','V12',33.3,1600,350,{out:'pipe'}],db602:['Daimler-Benz DB 602','V16',88.5,1400,350,{diesel:1,out:'pipe'}],lycoming:['Lycoming IO-360','F4',5.9,2500,700,{air:1,out:'quiet'}],
+  // Trains
+  bmwRail:['BMW VI','V12',46.9,1500,400,{out:'open'}],go5:['Maybach GO 5','V12',42.4,1400,500,{diesel:1,out:'pipe',big:1}],winton201:['Winton 201-A','I8',65.9,750,300,{diesel:1,two:1,blower:.04,out:'pipe',big:1}],emd567:['EMD 567','V16',148.7,800,275,{diesel:1,two:1,blower:.05,out:'pipe',big:1}],
+  md650:['Maybach MD 650','V12',64.5,1500,550,{diesel:1,blower:.05,out:'pipe',big:1}],deltic:['Napier Deltic','D18',88,1500,600,{diesel:1,two:1,blower:.05,out:'open',big:1}],valenta:['Paxman Valenta','V12',79,1500,750,{diesel:1,blower:.14,out:'pipe',big:1}],
   // Boats and ships
   f46:['Germaniawerft F 46','I6',345,470,160,{diesel:1,out:'pipe',big:1}],f46a9:['Germaniawerft F 46','I9',518,470,160,{diesel:1,out:'pipe',big:1}],man8:['MAN M8V 40/46','I8',462,470,160,{diesel:1,out:'pipe',big:1}],man9:['MAN M9V 40/46','I9',520,470,160,{diesel:1,out:'pipe',big:1}],man6:['MAN M6V 40/46','I6',347,520,180,{diesel:1,out:'pipe',big:1}],
   mwm127:['MWM RS 127 S','I6',50,1000,300,{diesel:1,big:1}],mwm134:['MWM RS 134 S','I6',90,850,280,{diesel:1,big:1}],deutz17:['Deutz','I8',22,1500,500,{diesel:1}],launchDiesel:[['Diesel engine','Dieselmotor'],'I6',70,900,300,{diesel:1,big:1}],boatDiesel:[['Diesel engine','Dieselmotor'],'V12',60,1500,400,{diesel:1,out:'pipe',big:1}],
@@ -58,6 +70,10 @@ const engineOf=(id,count)=>{
 }
 // What a tank drives with, the length of one track link in metres ('r' behind it for links with rubber, 0 for wheels), and its guns: speed of the shell in m/s, machine-gun rounds a minute.
 const tanks={
+  sdkfz2:['olympia',1,'.075r'],sdkfz10:['hl42',1,'.14r'],'sdkfz10-4':['hl42',1,'.14r',900],sdkfz11:['hl42',1,'.14r'],sdkfz7:['hl62',1,'.17r'],'sdkfz7-1':['hl62',1,'.17r',900],'sdkfz7-2':['hl62',1,'.17r',820],sdkfz9:['hl108',1,'.22r'],'sdkfz4-1':['opel36',1,.12,340,850],'sdkfz250-1':['hl42',1,'.14r',0,850],'sdkfz250-9':['hl42',1,'.14r',900,850],sdkfz253:['hl42',1,'.14r'],'sdkfz251-1':['hl42',1,'.14r',0,850],'sdkfz251-9':['hl42',1,'.14r',385,850],'sdkfz251-16':['hl42',1,'.14r',0,850],'sdkfz251-21':['hl42',1,'.14r',800],'sdkfz251-22':['hl42',1,'.14r',792],sdkfz221:['horch',1,0,0,850],sdkfz223:['horch',1,0,0,850],sdkfz261:['horch',1,0],sdkfz247:['horch',1,0,0,850],'sdkfz231-6':['nagG',1,0,900,850],'sdkfz231-8':['nagL8',1,0,900,850],'sdkfz232-8':['nagL8',1,0,900,850],sdkfz263:['nagL8',1,0,0,850],sdkfz233:['nagL8',1,0,385,1200],'sdkfz234-1':['tatra103',1,0,900,1200],'sdkfz234-3':['tatra103',1,0,385,1200],'sdkfz234-4':['tatra103',1,0,792,1200],
+  'little-willie':['knight',1,.2],'mark4-female':['knight',1,.2,0,550],'gun-carrier':['knight',1,.2,634],mark8:['libertyL12',1,.24,411,500],mark9:['ricardo',1,.2,0,600],'medium-b':['ricardo4',1,.18,0,600],'medium-c':['ricardo',1,.19,0,600],skeleton:['beaver',2,.18,0,500],ford3ton:['fordT',2,.15,0,500],'holt-electric':['holt',1,.2,200,450,{electric:1}],
+  'tsar-tank':['sunbeam',2,0,0,600],lk2:['daimler60',1,.14,487,450],a7vu:['daimler165',2,.25,487,450],'k-wagen':['daimlerK',2,.3,465,450],char2c:['maybachM',2,.24,529,450],fiat2000:['fiatA12',1,.2,345,400],fiat3000:['fiat304',1,.15,0,600],t18:['ams18',1,.11,442,600],
+  'vickers-medium':['siddeley8',1,.13,564,500],vickers6ton:['siddeley4',1,.09,0,500],independent:['siddeley12',1,.14,564,500],'carden-loyd':['fordT',1,.05,0,500],christie1931:['libertyL12',1,.24,610,500],'rolls-royce':['rolls40',1,0,0,500],'lanchester-car':['lanchester',1,0,0,500],'austin-car':['austin',1,0,0,600],ehrhardt:['ehrhardt',1,0,0,450],
   mark1:['knight',1,.2,411,550],mark4:['knight',1,.2,411,550],mark5:['ricardo',1,.2,411,600],whippet:['tylor',2,.2,0,600],schneider:['schneider',1,.2,200,450],stchamond:['panhard',1,.22,529,450,{electric:1}],ft:['renault18',1,.25,388,450],a7v:['daimler165',2,.25,487,450],
   panzer1:['krupp305',1,.09,0,680],panzer2:['hl62',1,.1,780,850],pz38t:['praga',1,.104,741,550],panzer3:['hl120',1,.12,835,850],panzer4:['hl120',1,.12,750,850],stug3:['hl120',1,.12,750,850],hetzer:['pragaAc',1,.104,750,850],
   panther:['hl230',1,.15,925,850],jagdpanther:['hl230',1,.15,1000,850],tiger1:['hl210',1,.13,773,850],tiger2:['hl230',1,.3,1000,850],elefant:['hl120',2,.13,1000,850,{electric:1}],
@@ -65,7 +81,7 @@ const tanks={
   stuart:['w670',1,'.14r',884,500],lee:['wright975',1,'.152r',588,500],sherman:['r975',1,'.152r',619,500],firefly:['multibank',1,'.152r',884,500],m10:['gm6046',2,'.152r',792,500],hellcat:['r975',1,.14,792,500],pershing:['gaf',1,.152,853,500],chaffee:['cadillac',2,.14,619,500],
   matilda:['aec',2,.1,792,750],crusader:['liberty',1,.1,792,750],churchill:['bedford',1,.21,853,750],cromwell:['meteor',1,.1,619,750],valentine:['aec190',1,.11,792,750],comet:['meteor',1,.1,787,750],
   charb1:['renaultB1',1,.2,490,750],somua:['somua',1,.075,671,750],r35:['renault447',1,.065,388,750],h39:['hotchkiss',1,.065,701,750],'7tp':['saurer',1,.09,800,600],hago:['mitsu6',1,.1,575,500],chiha:['mitsu12',1,.12,420,500],type89:['daimler89',1,.15,380,500],m13:['spa8',1,.09,630,600],semovente:['spa8',1,.09,450,600],
-  pz35t:['skodaT11',1,.11,675,550],marder3:['pragaAc',1,.104,790,850],wespe:['hl62',1,.1,470],hummel:['hl120',1,.12,520,850],nashorn:['hl120',1,.12,1000,850],brummbar:['hl120',1,.12,240,850],'panzer2-luchs':['hl66',1,.1,780,850],jagdpanzer4:['hl120',1,.12,750,850],jagdtiger:['hl230',1,.3,920,850],
+  pz35t:['skodaT11',1,.11,675,550],marder3:['pragaAc',1,.104,790,850],wespe:['hl62',1,.1,470],hummel:['hl120',1,.12,520,850],nashorn:['hl120',1,.12,1000,850],brummbar:['hl120',1,.12,240,850],'panzer2-luchs':['hl66',1,.1,780,850],jagdpanzer4:['hl120',1,.12,750,850],jagdtiger:['hl230',1,.3,920,850],maus:['mb509',1,.2,920,850,{electric:1}],e100:['hl230',1,.18,920,850],ratte:['mb501',8,.7,890,850],sdkfz303:['zundapp',1,.067],
   sdkfz222:['horch',1,0,780,850],puma:['tatra103',1,0,835,850],greyhound:['herculesJxd',1,0,884,500],daimler:['daimler27',1,0,792,750],
   t35:['m17',1,.16,387,600],t60:['gaz203',1,.111,815,600],kv85:['v2k',1,.162,792,600],su100:['v2',1,.172,895],t54:['v54',1,.137,895,650],t62:['v55',1,.137,1615,650],
   priest:['r975',1,'.152r',472,500],locust:['lycoming435',1,'.1r',884,500],m48:['avds',1,'.176r',1478,600],abrams:['turbine',1,'.194r',1575,750],
@@ -86,6 +102,19 @@ const planes={
   zero:['sakae',1,3,2.9,.69,900,520],zero44:['sakae',1,3,3.05,.583,900,500],val:['kinsei',1,3,3.2,.7,700,900],judy:['atsuta',1,3,3.2,.64,900,900],kate:['sakae',1,3,3.2,.69,700,700],swordfish:['pegasus',1,3,3.4,.5,600,850],seafox:['rapier',1,2,2.7,.39,600,600],ar196:['bmw132',1,3,3.3,.62,1050,520],kingfisher:['waspJunior',1,2,2.6,1,1200,600],jake:['kinsei',1,3,3.1,.7,700,700]
 }
 const airships={lz1:['nl1',2],lz3:['daimler4',2],lz4:['daimler4',2],lz7:['daimler4',3],lz10:['maybachAz',3],lz11:['maybachAz',3],lz17:['maybachAz',3],lz18:['maybachCx',4],lz24:['maybachCx',3],lz38:['maybachCx',4],lz45:['maybachCx',4],lz62:['maybachHs',6],lz104:['maybachHs',5],lz112:['maybachMb',7],lz120:['maybachMb',4],lz126:['vl1',5],lz127:['vl2',5],lz129:['db602',4],lz130:['db602',4],nt:['lycoming',3]}
+// Trains. Steam: turns of the driving wheels and beats of the steam to a turn, size of the engine from 0 to 1. Electric: the current of the wire and the tone of the motors in hertz.
+// Diesel: engine, number, electric drive. Then for all pace in metres a second, length of the bolted rails in metres (0 where they are welded) and the tones of whistle or horn.
+const chime=[311,370,466,622],trains={
+  locomotion:{power:'steam',turns:.7,beats:4,big:.15,pace:2.7,joints:4.6},adler:{power:'steam',turns:1.2,beats:4,big:.12,pace:5.2,joints:4.6,cry:[1150]},crampton:{power:'steam',turns:1.3,beats:4,big:.25,pace:8.6,joints:6,cry:[980]},jupiter:{power:'steam',turns:1.4,beats:4,big:.3,pace:6.9,joints:8.5,cry:[520,655]},
+  stirling:{power:'steam',turns:1.25,beats:4,big:.35,pace:9.7,joints:9,cry:[1050]},t3:{power:'steam',turns:1.6,beats:4,big:.2,pump:1,pace:5.5,joints:12,cry:[1250]},darjeeling:{power:'steam',turns:1.8,beats:4,big:.1,pump:1,pace:3.7,joints:8,cry:[1420]},p8:{power:'steam',turns:1.7,beats:4,big:.5,pump:1,pace:9.3,joints:15,cry:[880,1100]},
+  s36:{power:'steam',turns:1.7,beats:4,big:.55,pump:1,pace:10,joints:15,cry:[830,1040]},russianE:{power:'steam',turns:1.7,beats:4,big:.65,pump:1,pace:7,joints:12.5,cry:[420,530]},a3:{power:'steam',turns:1.7,beats:6,big:.5,pump:0,pace:10.8,joints:18.3,cry:[1000]},br01:{power:'steam',turns:1.7,beats:4,big:.7,pump:1,pace:10.7,joints:15,cry:[740,930]},
+  d51:{power:'steam',turns:1.7,beats:4,big:.55,pump:1,pace:7.5,joints:10,cry:[430,540,650]},bigboy:{power:'steam',turns:1.4,beats:4,big:1,twin:1,pump:1,pace:7.6,joints:11.9,cry:[220,277,330,440]},br52:{power:'steam',turns:1.7,beats:4,big:.65,pump:1,pace:7.5,joints:15,cry:[760,950]},r141:{power:'steam',turns:1.7,beats:4,big:.7,pump:1,pace:8.8,joints:18,cry:[330,415,494]},
+  garratt:{power:'steam',turns:1.5,beats:4,big:.8,twin:1,pump:1,pace:6.5,joints:12,cry:[370,466,554]},qj:{power:'steam',turns:1.7,beats:4,big:.8,pump:1,pace:8,joints:12.5,cry:[360,455,540]},br05:{power:'steam',turns:1.7,beats:6,big:.65,pump:1,pace:12.3,joints:15,cry:[740,930]},mallard:{power:'steam',turns:1.7,beats:6,big:.55,pace:10.8,joints:18.3,cry:[440,554,659]},j611:{power:'steam',turns:1.7,beats:4,big:.9,pump:1,pace:9.5,joints:11.9,cry:[247,311,370,494]},
+  siemens:{power:'electric',hz:0,whine:240,pace:1.9,joints:4},crocodile:{power:'electric',hz:16.7,whine:310,rods:1,pace:9,joints:15,cry:[870]},gg1:{power:'electric',hz:25,whine:420,pace:18,joints:11.9,cry:[311,415]},e94:{power:'electric',hz:16.7,whine:380,pace:15,joints:15,cry:[800]},
+  shinkansen:{power:'electric',hz:60,whine:620,pace:58,cry:[311,370]},tgv:{power:'electric',hz:50,whine:700,pace:72,cry:[[370],[311]]},ice1:{power:'electric',hz:16.7,whine:760,pace:70,cry:[[370],[660]]},fuxing:{power:'electric',hz:50,whine:880,pace:90,cry:[370,466]},
+  zeppelin:{engine:['bmwRail',1],prop:{blades:2,wide:2.8,gear:.62},pace:45,joints:15},hamburger:{engine:['go5',2],electric:true,pace:40,joints:15,cry:[370,466]},zephyr:{engine:['winton201',1],electric:true,pace:35,joints:11.9,cry:[277,349]},f7:{engine:['emd567',1],electric:true,pace:22,joints:11.9,cry:chime},
+  v200:{engine:['md650',2],pace:30,joints:30,cry:[[370],[660]]},tee:{engine:['md650',2],pace:36,joints:30,cry:[[370],[660]]},deltic:{engine:['deltic',2],electric:true,pace:38,joints:18.3,cry:[[311],[370]]},hst:{engine:['valenta',1],electric:true,pace:54,cry:[[311],[370]]}
+}
 
 // Ships whose engines are known by their kind of model
 const boats={
@@ -112,9 +141,9 @@ function turns(plant,k,y,length){
  * How a ship moves. rig is the text on her page, kind the name of her model. Gives {drive:'motor'|'steam'|'sail'|'oars'|'drift', …} for src/motorSound.js.
  */
 export function shipDrive({id='',k,y,kind='',rig='',length=60}){
-  const own=boats[kind]||/^uvii/.test(kind)&&['f46',2]||/^uix/.test(kind)&&['man9',2],size={length,horn:/liner|steam|auxiliary/.test(k)&&y>1845&&!['nautilus','triton'].includes(kind)}
+  const own=boats[kind]||/^uvii/.test(kind)&&['f46',2]||/^uix/.test(kind)&&['man9',2],size={length,...signals(k,y,kind),horn:/liner|steam|auxiliary/.test(k)&&y>1845&&!['nautilus','triton'].includes(kind)}
   if(own)return {drive:'motor',engines:[engineOf(...own)],at:'sea',...size}
-  if(k==='galley'||/oars/i.test(rig)&&k==='boat')return {drive:'oars',sails:!/^Oars, /.test(rig),...size}
+  if(k==='galley'||/oars/i.test(rig)&&k==='boat')return {drive:'oars',beat:timeOf(k,kind,y),sails:!/^Oars, /.test(rig),...size}
   if(kind==='trieste')return {drive:'drift',deep:true,...size}
   if(k==='boat')return {drive:/sail|mast/i.test(rig)?'sail':'drift',...size}
   if(['nautilus','triton'].includes(kind))return {drive:'steam',plant:'nuclear',rpm:190,...size}
@@ -129,24 +158,53 @@ export function shipDrive({id='',k,y,kind='',rig='',length=60}){
   return {drive:'steam',plant,rpm:turns(plant,k,y,length),geared:plant==='turbine'&&y>1916,light:/destroyer|coast/.test(k),sails:/masts/i.test(rig)&&y<1916&&k!=='liner',...size}
 }
 for(const p of morePlanes)if(p.motor)planes[p.id]=p.motor
+// A bell is named on ships from the end of the 15th century on, the boatswain's pipe belongs to warships of Europe and America.
+const signals=(k,y,kind)=>({bell:y>=1480&&/line|frigate|small|sail/.test(k)&&!/junk|bezaisen|raft|suhaili|gypsymoth|spray|mazurek/.test(kind),piped:y>=1600&&/line|frigate/.test(k)})
+// What kept rowers together: a piper on the warships of the ancient Mediterranean, drums in Korea and Japan, a whistle on the galleys of later times. Of the North nothing is known.
+const timeOf=(k,kind,y)=>k==='boat'?'':/kebune|panokseon|turtle/.test(kind)?'drum':/longship|oseberg|gokstad|ladby|hedeby|roskilde|skuldelev|mora|nydam|khufu/.test(kind)?'':y<500||kind==='olympias'?'pipe':y>1200&&/gal|lantern|turk/.test(kind)?'whistle':''
+/** Soldiers on the march and horsemen at a gallop. Steps a minute follow the drill books roughly, see docs/sounds.md. */
+function unitDrive({id,k,y,type:[type]}){
+  const armour=/Heavy|legion|lancer|Man-at-arms|Guard|centur|Pikemen|pikes/i.test(type)&&y<1700?y>1350?'plate':'mail':''
+  if(/avalry|lancer|Mounted/.test(type))return {drive:'ride',shod:y>=900&&id!=='mongol',armour}
+  const pace=id==='bersagliere'?180:/^(zulu-warrior|rifles)$/.test(id)?140:y<500?115:y<1700?100:y<1790?75:y<1815?100:114
+  return {drive:'march',pace,armour,sole:/egyptian|zulu|aztec|libyan|ashigaru/.test(id)?'bare':k==='roman'||y>=1700&&!(y>=1940&&/^(us|marine|viet)/.test(id))?'nails':y>=1940?'rubber':'leather',
+    beat:id==='hoplite-sparta'?'pipe':y>=1490&&y<1871&&!/zulu|rifles|highlander|ashigaru|aztec|conquistador/.test(id)?'drum':''}
+}
+const number=v=>typeof v==='number'?v:parseFloat(String([v].flat()[0]??'').replace(/^\D+/,'').replace(',',''))||0
+/** Torpedoes, mines, bombs, missiles and shells by the facts on their page. */
+function ordnanceDrive({id,k,y,land:{facts:f}}){
+  const key=id.slice(3),mass=number(f.mass)
+  if(k==='torpedo')return {drive:'torpedo',knots:number(f.knots)||number([/at (\d+)/.exec(f.runs?.[0])?.[1]])||40,power:/^(g7e|t5)$/.test(key)?'electric':y<1908?'air':'steam'}
+  if(k==='mine')return {drive:'event',kind:'mine',mass:number(f.charge),falls:key==='dc6'}
+  if(k==='bomb')return key==='upkeep'?{drive:'event',kind:'mine',mass:2720,bounces:true}:/littleboy|fatman/.test(key)?{drive:'event',kind:'atom'}:{drive:'event',kind:'bomb',mass:mass||20,fire:/^(b1e|4lb)$/.test(key),thin:key==='cookie'}
+  if(k==='rocket')return {drive:'event',kind:key==='v1'?'buzz':key==='v2'?'late':'rocket',howl:/nebel15|m13/.test(key),black:key==='congreve',size:key==='congreve'?.15:.35}
+  const mm=number(f.mm)||number(f.wide)*10||110,size=Math.min(1,mm/420)
+  return y<1850?{drive:'event',kind:'shot',size,way:/chain|bar/.test(key)?key:/grape|canister/.test(key)?'swarm':'',burst:key==='spherical'}:{drive:'event',kind:'shell',size,ring:/^(88|75us|76us|15in|38cm|16in|46cm)$/.test(key),burst:key==='75fr'?'air':''}
+}
 /** What is heard of a tank, an aircraft or an airship by its id in the register, or undefined for what has no motor and no wings. */
 export function motorOf(id){
+  if(id.startsWith('rail-')){
+    const m=trains[id.slice(5)]
+    return m&&(m.engine?{...m,drive:'motor',engines:[engineOf(...m.engine)],at:'rail'}:{...m,drive:'rail'})
+  }
   const air=id.startsWith('air-'),key=air?id.slice(4):id
   if(!air&&tanks[key]){
     const [e,n,link,v,mg,more]=tanks[key]
     const engine=e==='turbine'?{drive:'jet',name:['Lycoming AGT 1500'],count:n,geared:true}:{drive:'motor',engines:[engineOf(e,n)]}
-    return {...engine,...link&&{tracks:{link:parseFloat(link),rubber:/r$/.test(link)}},arms:{speed:v||undefined,mg},...more}
+    return {...engine,tank:true,era:1940,...link&&{tracks:{link:parseFloat(link),rubber:/r$/.test(link)}},arms:{speed:v||undefined,mg,tank:.95+.1*(([...id].reduce((s,c)=>s*31+c.charCodeAt(0)|0,7)>>>0)%97)/97},...more}
   }
   if(air&&airships[key]){const [e,n]=airships[key];return {drive:'motor',engines:[engineOf(e,n)],prop:{blades:/^db/.test(e)?4:e==='lycoming'?3:2,wide:e==='lycoming'?2.7:4.5,gear:/^db/.test(e)?.5:e==='lycoming'?.5:.55},at:'air'}}
   if(air&&planes[key]){
     const [e,n,blades,wide,gear,mg,fixed,name]=planes[key]
     if(!e)return {drive:'glide'}
-    if(e==='jet')return {drive:'jet',name:[name||'Junkers Jumo 004'],count:n,burn:/^Walter/.test(name)?'rocket':/^Argus/.test(name)?'pulse':'',arms:{burst:fixed}}
+    if(e==='jet')return {drive:'jet',name:[name||'Junkers Jumo 004'].flat(),count:n,burn:/^(Walter|Sänger|Dushkin)/.test(name)?'rocket':/^(Pabst|Lippisch)/.test(name)?'ram':/^Argus/.test(name)?'pulse':wide?'shaft':'',beat:wide&&gear*blades/60,arms:{burst:fixed}}
     return {drive:'motor',engines:[e].flat().map((id,i)=>engineOf(id,[n].flat()[i])),prop:{blades,wide,gear},arms:{mg,burst:fixed},at:'air'}
   }
 }
+// Weight and speed of a tank stand on its page. Under way it goes at a little over half its best speed.
+function tankOf({id,c,y,k,land:{facts:{t,kmh}={}}}){const m=k==='tank'&&motorOf(id);return m?{...m,nation:c,era:y,mass:number(t)||undefined,pace:number(kmh)?number(kmh)*.56/3.6:undefined}:undefined}
 /** The same for any entry of the register: s from its list, d what details.json has on a ship. */
-export const driveOf=(s,d)=>s.land?motorOf(s.id):shipDrive({id:s.id,k:s.k,y:d.built?.[0]>1700&&d.built[0]<s.y?d.built[0]:s.y,kind:d.model.kind||d.model.name,rig:d.rig?.[0],length:d.size?.[0]||s.l})
+export const driveOf=(s,d)=>s.land?tankOf(s)||motorOf(s.id)||(/torpedo|mine|bomb|rocket|shell/.test(s.k)?ordnanceDrive(s):/^(greek|roman|ancient|medieval|foot|horse)$/.test(s.k)?unitDrive(s):undefined):shipDrive({id:s.id,k:s.k,y:d.built?.[0]>1700&&d.built[0]<s.y?d.built[0]:s.y,kind:d.model.kind||d.model.name,rig:d.rig?.[0],length:d.size?.[0]||s.l})
 
 /** A ship of a sea battle by its kind of model and the type in the list of units. steam: she is drawn as a ship of iron or steam, oars: she is rowed. */
 export const battleDrive=(kind,type,{y,steam,oars,length})=>shipDrive({kind,y,length,k:oars?'galley':!steam?'frigate':/estroyer/.test(type)?'destroyer':/carrier/i.test(type)?'carrier':/^Cruiser/.test(type)?'cruiser':/attle|Ironclad/.test(type)?'armour':'steam',rig:/^(aviso|jamestown|patrickhenry)$/.test(kind)?'paddle wheels':''})
@@ -178,13 +236,18 @@ export const movingAt=(battle,units,t,place)=>Object.keys(fielded[battle]||{}).l
   return [{slot,id,drive,at}]
 }):[]
 
-const plans={I:['in line','in Reihe'],V:['V','V'],R:['radial','Stern'],F:['flat','Boxer'],H:['H','H'],W:['fan','Fächer'],X:['five blocks','fünf Blöcke']}
+const plans={I:['in line','in Reihe'],V:['V','V'],R:['radial','Stern'],F:['flat','Boxer'],H:['H','H'],W:['fan','Fächer'],X:['five blocks','fünf Blöcke'],D:['in triangles','im Dreieck']}
 /** The machinery in a few words. t picks the language, number writes a number in it. */
 export function driveText(m,t,number){
   if(m.drive==='motor')return [...m.engines.map(e=>`${e.count>1?e.count+' × ':''}${t(e.name[0],e.name[1]||e.name[0])}, ${/[VH]/.test(e.form)?e.plan:t(`${e.cylinders} cylinder${e.cylinders>1?'s':''}${e.cylinders>1?' '+plans[e.form][0]:''}`,`${e.cylinders} Zylinder${e.cylinders>1?' '+plans[e.form][1]:''}`)}`+(e.diesel?', '+t('diesel','Diesel'):'')),m.electric||m.pods?t('electric drive','elektrischer Antrieb'):''].filter(Boolean).join(', ')+(m.at==='sea'?'':`, ${number(m.engines[0].litres)} ${t(m.engines[0].count>1?'litres each':'litres','Liter')}`)
   if(m.drive==='jet'&&m.geared)return `${m.name[0]}, ${t('gas turbine','Gasturbine')}`
-  if(m.drive==='jet')return `${m.count} × ${m.name[0]}, ${m.burn==='rocket'?t('rocket engine','Raketentriebwerk'):m.burn==='pulse'?t('pulse jet','Pulsstrahltriebwerk'):m.count>1?t('jet engines','Strahltriebwerke'):t('jet engine','Strahltriebwerk')}`
+  if(m.drive==='jet')return `${m.count} × ${t(m.name[0],m.name[1]||m.name[0])}, ${m.burn==='rocket'?t('rocket engine','Raketentriebwerk'):m.burn==='pulse'?t('pulse jet','Pulsstrahltriebwerk'):m.burn==='ram'?m.count>1?t('ramjets','Staustrahltriebwerke'):t('ramjet','Staustrahltriebwerk'):m.burn==='shaft'?t(m.count>1?'gas turbines':'gas turbine',m.count>1?'Gasturbinen':'Gasturbine'):m.count>1?t('jet engines','Strahltriebwerke'):t('jet engine','Strahltriebwerk')}`
   if(m.drive==='steam')return t(...plants[m.plant])
-  return m.drive==='oars'?t('Oars','Ruder'):m.drive==='sail'?t('Wind in sails and ropes','Wind in Segeln und Tauwerk'):m.drive==='glide'?t('Wind on cloth, no engine','Wind am Tuch, kein Motor'):m.deep?t('Electric motors under water','Elektromotoren unter Wasser'):t('Water along the hull','Wasser am Rumpf')
+  if(m.drive==='rail')return m.power==='electric'?t('Electric motors','Elektromotoren'):t(`Steam, ${m.twin?'two engines with ':''}${m.beats} beats to a turn of the wheels`,`Dampf, ${m.twin?'zwei Triebwerke mit je ':''}${m.beats} Schläge${m.twin?'n':''} je Umdrehung der Räder`)
+  if(m.drive==='march')return [m.pace>=140?t('Running step','Laufschritt'):t('Marching','Marschschritt'),t(`about ${m.pace} steps a minute`,`etwa ${m.pace} Schritte in der Minute`),m.beat==='drum'?t('drum','Trommel'):m.beat?t('pipe','Flöte'):''].filter(Boolean).join(', ')
+  if(m.drive==='ride')return m.shod?t('Horses at a gallop, with iron shoes','Pferde im Galopp, mit Hufeisen'):t('Horses at a gallop, without shoes','Pferde im Galopp, ohne Hufeisen')
+  if(m.drive==='torpedo')return {electric:t('Electric motor under water','Elektromotor unter Wasser'),air:t('Engine driven by compressed air, under water','Druckluftmaschine unter Wasser'),steam:t('Engine driven by heated gas, under water','Maschine mit erhitztem Gas, unter Wasser')}[m.power]
+  if(m.drive==='event')return {bomb:t('Heard from about 260 m aside','Zu hören aus etwa 260 m Abstand'),atom:t('Heard from afar','Zu hören aus der Ferne'),mine:t('Heard close by','Zu hören aus der Nähe'),shot:t('Heard near the goal','Zu hören nahe dem Ziel'),shell:t('Heard near the goal','Zu hören nahe dem Ziel'),rocket:t('Heard near the start','Zu hören nahe dem Start'),buzz:t('The engine falls silent before the dive','Der Antrieb verstummt vor dem Sturz'),late:t('Faster than sound: it strikes before it is heard','Schneller als der Schall: erst der Einschlag, dann das Geräusch')}[m.kind]
+  return m.drive==='oars'?t('Oars','Ruder')+({pipe:t(', a piper gives the beat',', ein Flötenspieler gibt den Takt'),whistle:t(', a whistle gives the beat',', eine Pfeife gibt den Takt'),drum:t(', a drum gives the beat',', eine Trommel gibt den Takt')}[m.beat]||''):m.drive==='sail'?t('Wind in sails and ropes','Wind in Segeln und Tauwerk'):m.drive==='glide'?t('Wind on cloth, no engine','Wind am Tuch, kein Motor'):m.deep?t('Electric motors under water','Elektromotoren unter Wasser'):t('Water along the hull','Wasser am Rumpf')
 }
-export const known={engines,tanks,planes,airships}
+export const known={engines,tanks,planes,airships,trains}

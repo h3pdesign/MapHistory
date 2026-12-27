@@ -15,6 +15,13 @@ struct MapHistoryWidgets: WidgetBundle {
 let isGerman = Locale.preferredLanguages.first?.hasPrefix("de") == true
 func tr(_ english: String, _ german: String) -> String { isGerman ? german : english }
 
+extension Color {
+    /// The green of the website, which is lighter in the dark.
+    static let brand = Color(uiColor: UIColor { traits in
+        traits.userInterfaceStyle == .dark ? UIColor(red: 0.498, green: 0.804, blue: 0.718, alpha: 1) : UIColor(red: 0.067, green: 0.4, blue: 0.329, alpha: 1)
+    })
+}
+
 struct Event: Hashable, Identifiable {
     let year: Int
     let title, place, topic, text: String
@@ -185,7 +192,12 @@ struct EventText: View {
         HStack(spacing: 8) {
             RoundedRectangle(cornerRadius: 1.5).fill(event.tone).frame(width: 3).widgetAccentable()
             VStack(alignment: .leading, spacing: 1) {
-                Text(event.dateWithCalendar).font(.caption2.weight(.semibold)).foregroundStyle(event.tone).lineLimit(1).minimumScaleFactor(0.8)
+                // The small size has room for the short form only.
+                ViewThatFits(in: .horizontal) {
+                    Text(event.dateWithCalendar)
+                    Text(event.date + (event.isJulian ? tr(" · Julian", " · jul.") : ""))
+                }
+                .font(.caption2.weight(.semibold)).foregroundStyle(event.tone).lineLimit(1)
                 Text(event.title).font(.subheadline.weight(.semibold)).lineLimit(titleLines).minimumScaleFactor(0.85)
                 if textLines > 0 {
                     Text(event.text).font(.caption).foregroundStyle(.secondary).lineLimit(textLines)
@@ -260,6 +272,7 @@ struct SurpriseView: View {
                 Button(intent: NextSurprise()) { Image(systemName: "shuffle").font(.footnote.weight(.semibold)) }
                     .buttonStyle(.bordered)
                     .buttonBorderShape(.circle)
+                    .tint(.brand)
                     .accessibilityLabel(tr("Something else", "Etwas anderes"))
             }
             Spacer(minLength: 0)

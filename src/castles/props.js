@@ -25,13 +25,15 @@ export function props(k,ground){
     })
     if(saddle)loose({ink:saddle,kind:CLOTH},()=>k.beam(p(-.35,0,1.36),p(.25,0,1.38),.58,.5))
   }
-  /** A round tree, a cypress or a bush. */
+  /** A round tree, a cypress, a fir or a bush; crown and spruce are plainer ones for woods. */
   function tree(x,z,{y=ground(x,z)-.2,h=5+roll()*4,kind='round',ink=['#5d6d3a','#6b7a42','#55683c','#74804a'][Math.floor(roll()*4)]}={}){
     const n=6
-    if(kind!=='bush')loose({ink:'#5d4a35',kind:WOOD},()=>k.cone(x,z,h*.035+.04,h*.02+.02,y,y+h*.5,5))
+    if(['round','cypress','fir'].includes(kind))loose({ink:'#5d4a35',kind:WOOD},()=>k.cone(x,z,h*.035+.04,h*.02+.02,y,y+h*.5,5))
     loose({ink,kind:LEAVES},()=>{
       if(kind==='cypress'){k.cone(x,z,h*.05,h*.12,y+h*.08,y+h*.3,7);k.cone(x,z,h*.12,0,y+h*.3,y+h*1.15,7,{under:false});return}
       if(kind==='fir'){for(let i=0;i<4;i++)k.cone(x,z,h*(.21-i*.043),h*.015,y+h*(.16+i*.2),y+h*(.46+i*.19),7);return}
+      if(kind==='spruce'){for(let i=0;i<3;i++)k.cone(x,z,h*(.2-i*.05),h*.01,y+h*(.08+i*.24),y+h*(.45+i*.27),6,{under:false});return}
+      if(kind==='crown'){const r=h*(.22+roll()*.09),q=y+h*.5;k.cone(x,z,r*.7,r,q-h*.32,q,n,{under:false});k.cone(x,z,r,r*.62,q,q+h*.27,n,{under:false});k.cone(x,z,r*.62,0,q+h*.27,q+h*.42,n,{under:false});return}
       const blobs=kind==='bush'?2:4
       for(let i=0;i<blobs;i++){
         const a=roll()*6.3,d=h*(kind==='bush'?.25:.17)*(i?1:0),r=h*(kind==='bush'?.4:.24)*(.75+roll()*.45),cx=x+Math.cos(a)*d,cz=z+Math.sin(a)*d,cy=y+h*(kind==='bush'?.22:.62)+(i?(roll()-.3)*h*.2:0)

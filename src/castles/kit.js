@@ -120,7 +120,7 @@ export function castleKit(seed=7){
   }
   /**
    * One face of a wall with openings. place(u,v) gives the point on the wall for metres along and up, inward the direction into
-   * it. Each opening: [middle u, foot v, kind, wide, high, deep, back], where back 'dark', 'door' or 'glass' is what closes it.
+   * it. Each opening: [middle u, foot v, kind, wide, high, deep, back], where back 'dark', 'door', 'glass' or 'pane' (darker glass) is what closes it.
    */
   function pierced(place,wide,low,high,inward,openings,m){
     const cuts=openings.map(([u,v,k,w,h])=>outline(k,w,h).map(([a,b])=>[a+u,b+v])),v=r=>r.map(p=>new Vector2(...p)),deep=(p,d)=>{const q=place(...p);return [q[0]+inward[0]*d,q[1],q[2]+inward[1]*d]}
@@ -143,6 +143,7 @@ export function castleKit(seed=7){
       const paint=()=>{const pts=cut.map(p=>deep(p,d)),mid=deep([u,cut[0][1]+h/2],d);for(let j=0;j<n;j++){const p=pts[j],q=pts[(j+1)%n];tri(p,q,mid,[p,q,mid].map((_,e)=>e===2?[u,cut[0][1]+h/2]:cut[(j+e)%n]))}}
       if(back==='door')holding({ink:'#7a5a3a',kind:WOOD},paint)
       else if(back==='glass')holding({ink:'#5d6666',kind:GLASS},paint)
+      else if(back==='pane')holding({ink:'#363e45',kind:GLASS},paint)
       else if(back==='stone')paint()
       else holding({ink:'#2a221b',kind:DARK},paint)
     })

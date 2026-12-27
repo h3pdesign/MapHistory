@@ -3368,7 +3368,7 @@
 1917-02 | Flagship of the Grand Fleet under Beatty | Flaggschiff der Grand Fleet unter Beatty
 1918-11-15 | The surrender of the German fleet is signed on board | An Bord wird die Übergabe der deutschen Flotte unterschrieben
 1937-08..1941-01 | Rebuilt | Umgebaut
-1941-05-25 | Sails to support the evacuation of Crete | Läuft zur Unterstützung der Räumung Kretas aus
+1941-05-25 | Sails with the Formidable to attack the airfield of Scarpanto during the battle of Crete | Läuft während der Schlacht um Kreta mit der Formidable zum Angriff auf den Flugplatz von Scarpanto aus
 1941-12-19 | Mined by Italian divers at Alexandria | Von italienischen Kampfschwimmern in Alexandria mit einer Mine getroffen
 1948 | @sold
 
@@ -3439,7 +3439,7 @@
 1914-12-26 | Hits two mines off the Bosporus | Läuft vor dem Bosporus auf zwei Minen
 1918-01-20 | Sinks two monitors, then hits three mines and runs aground | Versenkt zwei Monitore, trifft dann auf drei Minen und läuft auf Grund
 1918-01-26 | Towed to safety | In Sicherheit geschleppt
-1971 | @scrap
+1971 | @sold
 
 = emden-1909 how-SMS_Emden
 1914-07-31 | Leaves Tsingtau | Verlässt Tsingtau
@@ -3594,6 +3594,7 @@
 1945-03-28 | Shells Minami Daito near Okinawa | Beschießt Minami Daito bei Okinawa | how-Alaska_CB1
 1947-02-17 | @paid | how-Alaska_CB1
 1960-06-01 | @struck | how-Alaska_CB1
+1960-06-30 | @sold
 
 = houston d3
 1928-05-01 | @laid Newport News
@@ -3661,7 +3662,7 @@
 1945 | @stars 9
 1946-07-03 | @paid
 1951-10-17 | In service in Argentina as 17 de Octubre, later General Belgrano | In Argentinien als 17 de Octubre im Dienst, später General Belgrano | how-Phoenix_CL46
-1982-05-02 | Sunk by HMS Conqueror, 368 dead | Von der Conqueror versenkt, 368 Tote | how-Phoenix_CL46
+1982-05-02 | Sunk by HMS Conqueror, 323 dead | Von der Conqueror versenkt, 323 Tote | how-Phoenix_CL46
 
 = helena d3
 1939-09-18 | @commission
@@ -3730,7 +3731,7 @@
 1942-08-24 | Sunk by aircraft of the Saratoga | Von Flugzeugen der Saratoga versenkt
 
 = hosho how-hosho
-1919-12-16 | @laid
+1920-12-16 | @laid
 1921-11-13 | @launch
 1922-12-16 | Completed | Fertiggestellt
 1923 | Her small island is removed | Der kleine Aufbau an Deck wird entfernt
@@ -4120,3 +4121,234 @@
 1937 | Built by Vosper at Portsmouth | Von Vosper in Portsmouth gebaut
 1940-05..1940-06 | Eight crossings to Dunkirk, flagship of Admiral Wake-Walker | Acht Fahrten nach Dünkirchen, Flaggschiff von Admiral Wake-Walker
 1943 | Handed to the army and named Vimy | An die Armee übergeben und Vimy genannt
+
+# Ships never finished or only planned
+@u-gn-h https://german-navy.de/kriegsmarine/zplan/battleships/schlachtschiffh/index.html German Navy, Battleship H
+@u-ww2-bv https://ww2db.com/facility.php?q=210 World War II Database, Blohm und Voss
+@u-ne-mack https://naval-encyclopedia.com/ww1/germany/mackensen-class-battlecruiser.php Naval Encyclopedia, Mackensen class
+@u-np-yorck https://www.navypedia.org/ships/germany/ger_bb_ersatz_york.htm Navypedia, Ersatz Yorck class
+@u-gn-b https://www.german-navy.de/kriegsmarine/ships/carrier/flugzeugtragerb/history.html German Navy, Aircraft carrier B
+@u-np-lion https://navypedia.org/ships/uk/brit_bb1_lion42.htm Navypedia, Lion class
+@u-ib-bb49 https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/usnshtp/bb/bb49cl.htm US Naval Historical Center, South Dakota class
+@u-np-lex https://www.navypedia.org/ships/usa/us_bb_lexington.htm Navypedia, Lexington class
+@u-da-bb47 https://www.history.navy.mil/research/histories/ship-histories/danfs/w/washington--battleship-no--47-.html Dictionary of American Naval Fighting Ships, Washington (Battleship No. 47)
+@u-hw-ky https://www.historyofwar.org/articles/weapons_USS_Kentucky_BB66.html History of War, USS Kentucky
+@u-ns-58 https://www.navysite.de/cv/cv58.htm NavySite, USS United States (CVA 58)
+@u-ne-tosa https://naval-encyclopedia.com/ww1/japan/tosa-class-battleship.php Naval Encyclopedia, Tosa class
+@u-np-amagi https://www.navypedia.org/ships/japan/jap_bb_amagi.htm Navypedia, Amagi class
+@u-np-soyuz https://www.navypedia.org/ships/russia/ru_bb_sovetskiy_soyuz.htm Navypedia, Sovetskiy Soyuz class
+@u-np-kron https://www.navypedia.org/ships/russia/ru_bb_kronshtadt.htm Navypedia, Kronshtadt class
+@u-ri-82 https://russianships.info/eng/warships/project_82.htm Russianships.info, Project 82
+@u-np-izm https://www.navypedia.org/ships/russia/ru_bb_izmail.htm Navypedia, Izmail class
+@u-np-uly https://navypedia.org/ships/russia/ru_cv_ulyanovsk.htm Navypedia, Ulyanovsk
+@u-np-car https://navypedia.org/ships/italy/it_bb_caracciolo.htm Navypedia, Francesco Caracciolo class
+@u-mf-aq https://www.militaryfactory.com/ships/detail.php?ship_id=aquila-italian-aircraft-carrier Military Factory, Aquila
+@u-np-vv https://www.navypedia.org/ships/italy/it_bb_vittorio_veneto.htm Navypedia, Vittorio Veneto class
+@u-np-norm https://www.navypedia.org/ships/france/fr_bb_normandie.htm Navypedia, Normandie class
+@u-np-jof https://navypedia.org/ships/france/fr_cv_joffre.htm Navypedia, Joffre class
+@u-np-sal https://navypedia.org/ships/greece/gr_bb_salamis.htm Navypedia, Salamis
+@u-np-p https://navypedia.org/ships/germany/ger_bb_p.htm Navypedia, battlecruisers O, P and Q
+@u-gn-h44 https://german-navy.de/kriegsmarine/zplan/battleships/schlachtschiffh/designs/h44/index.html German Navy, design H 44
+@u-np-xi https://navypedia.org/ships/germany/ger_ss_xi.htm Navypedia, type XI submarines
+@u-ne-g3 https://naval-encyclopedia.com/ww1/uk/g3-class-battlecruiser.php Naval Encyclopedia, G3 class
+@u-ne-n3 https://naval-encyclopedia.com/ww1/uk/n3-class-battleships.php Naval Encyclopedia, N3 class
+@u-gs-inc https://www.globalsecurity.org/military/world/europe/history/hms-incomparable-specs.htm GlobalSecurity.org, HMS Incomparable
+@u-gb-mal https://navygeneralboard.com/the-malta-class-the-carriers-that-never-were/ Navy General Board, The Malta class
+@u-gs-cva https://www.globalsecurity.org/military/world/europe/history/cva-01-hms-queen-elizabeth.htm GlobalSecurity.org, CVA-01
+@u-aam https://albertaaviationmuseum.com/operation-habbakuk-the-iceberg-aircraft-carrier/ Alberta Aviation Museum, Operation Habbakuk
+@u-hw-mon https://www.historyofwar.org/articles/weapons_montana_class_battleships.html History of War, Montana class battleships
+@u-da-mon https://www.history.navy.mil/research/histories/ship-histories/danfs/m/montana-bb67.html Dictionary of American Naval Fighting Ships, Montana (BB-67)
+@u-ib-til https://ibiblio.org/hyperwar/OnlineLibrary/photos/images/s-file/s584117c.htm US Naval Historical Center, design IV-2 of 30 January 1917
+@u-np-kii https://navypedia.org/ships/japan/jap_bb_kii.htm Navypedia, Kii class
+@u-ne-jap https://naval-encyclopedia.com/ww2/japan/battleships.php Naval Encyclopedia, Japanese battleships
+@u-ne-lyon https://naval-encyclopedia.com/ww1/france/lyon-class-battleship.php Naval Encyclopedia, Lyon class
+@u-me-als https://medium.com/@wows_historians/paper-ships-battleship-alsace-4b9ed3109151 Paper ships: Battleship Alsace
+@u-vu https://viribusunitis.ca/preliminary-designs---ersatz Viribus Unitis, designs of the Ersatz Monarch class
+@u-wr-1047 https://warshipsresearch.blogspot.com/2017/05/the-dutch-never-built-battle-cruiser-at.html Warships Research, the Dutch battlecruiser design
+
+= battleship-h u-gn-h
+1939-07-15 | @laid-at Hamburg
+1939-09-30 | Work suspended | Bau eingestellt
+1941-11-25 | Order to break up the steel on the slip | Befehl, den Stahl auf der Helling zu verschrotten | u-ww2-bv
+
+= h-44 u-gn-h44
+1944 | Design study | Entwurfsstudie
+
+= battlecruiser-o u-np-p
+1939-08-08 | The third ship, Q, is ordered | Das dritte Schiff, Q, wird bestellt
+1939-09 | Orders cancelled | Aufträge gestrichen
+
+= aircraft-carrier-b u-gn-b
+1938 | @laid-at Kiel
+1939-09-19 | Work stopped | Bau eingestellt
+1940-02-28 | Breaking up begins and takes four months | Der Abbruch beginnt und dauert vier Monate
+
+= u-112 u-np-xi
+1939-01-17 | Ordered from Deschimag at Bremen | Bei der Deschimag in Bremen bestellt
+1939-09-15 | Suspended | Zurückgestellt | u-np-xi
+1940-05 | Order cancelled | Auftrag gestrichen | u-np-xi
+
+= mackensen u-ne-mack
+1915-01-30 | @laid-at Hamburg
+1917-04-21 | @launch
+1919-11-17 | @struck
+1922 | Broken up at Kiel | In Kiel abgebrochen
+
+= ersatz-yorck u-np-yorck
+1916-07 | @laid-at Hamburg
+1918 | Work given up | Bau aufgegeben
+1919-11 | Sold unfinished | Unfertig verkauft
+
+= lion u-np-lion
+1939-06-01 | Her sister Temeraire is laid down at Birkenhead | Kiellegung der Schwester Temeraire in Birkenhead
+1939-07-04 | @laid
+1939-10 | Work suspended | Bau zurückgestellt
+1945 | Cancelled | Gestrichen
+
+= g3 u-ne-g3
+1921-10-24 | Ordered | Bestellt
+1921-11-18 | Suspended | Zurückgestellt
+1922-02-21 | Cancelled | Gestrichen
+
+= n3 u-ne-n3
+1922-02 | Cancelled | Gestrichen
+
+= incomparable u-gs-inc
+1915 | Designed for Lord Fisher | Für Lord Fisher entworfen
+
+= malta-1943 u-gb-mal
+1943-07 | Ordered | Bestellt
+1945-12 | Cancelled | Gestrichen
+
+= cva-01 u-gs-cva
+1963 | Construction approved | Bau genehmigt
+1966-02 | Cancelled | Gestrichen
+
+= habakkuk u-aam
+1943 | A model of ice is built on Patricia Lake in Canada | Ein Modell aus Eis entsteht auf dem Patricia Lake in Kanada
+1943-10 | The project ends | Das Projekt endet
+
+= south-dakota-1920 u-ib-bb49
+1920-03 | @laid
+1922-02 | Work stopped | Bau eingestellt
+1923-10 | Sold for breaking up | Zum Abbruch verkauft
+
+= constellation-1920 u-np-lex
+1920-08-18 | @laid-at Newport News
+1922-02 | Work stopped | Bau eingestellt
+1923-08-17 | Cancelled | Gestrichen
+
+= washington-1919 u-da-bb47
+1919-06-30 | @laid-at Camden
+1921-09-01 | @launch
+1922-02-08 | Work stopped at 75.9 per cent | Bau bei 75,9 Prozent eingestellt
+1924-11-25 | Sunk as a target | Als Zielschiff versenkt
+
+= tillman-iv-2 u-ib-til
+1917-01-30 | Date of the drawing | Datum der Zeichnung
+
+= montana u-hw-mon
+1942-05-20 | Construction suspended | Bau zurückgestellt
+1943-07-21 | Cancelled | Gestrichen | u-da-mon
+
+= kentucky u-hw-ky
+1940-09-09 | Ordered | Bestellt
+1946-08 | Work stopped | Bau eingestellt
+1948-08 | Work goes on for a time | Der Bau geht zeitweise weiter
+1950-01-20 | Floated out of the dock unfinished | Unfertig ausgedockt
+1956 | Her bow repairs the Wisconsin | Ihr Bug repariert die Wisconsin
+1958 | Sold for breaking up | Zum Abbruch verkauft
+
+= united-states-1949 u-ns-58
+1949-04-18 | @laid-at Newport News
+1949-04-23 | Construction cancelled | Bau gestrichen
+
+= tosa u-ne-tosa
+1920-02-16 | @laid-at Nagasaki
+1921-12-18 | @launch
+1922-02-05 | Work stopped | Bau eingestellt
+1925-02 | Scuttled after tests with shells and mines | Nach Versuchen mit Granaten und Minen versenkt
+
+= amagi u-np-amagi
+1920-12-16 | @laid-at Yokosuka
+1923-09-01 | Wrecked by the great earthquake | Durch das große Erdbeben zerstört
+
+= kii u-np-kii
+1921-10-12 | Ordered | Bestellt
+1924-04 | Cancelled | Gestrichen
+
+= no-13 u-ne-jap
+1923-11 | Cancelled | Gestrichen
+
+= a-150 u-ne-jap
+1938..1939 | First studies | Erste Studien
+1941 | Plans almost finished, then put off | Pläne fast fertig, dann zurückgestellt
+
+= izmail u-np-izm
+1913-12-19 | @laid
+1915-06-22 | @launch
+1917-12 | Work suspended | Bau eingestellt
+
+= sovetsky-soyuz u-np-soyuz
+1938-07-31 | @laid-at Leningrad
+1941-09 | Work suspended | Bau zurückgestellt
+1948-06 | Cancelled | Gestrichen
+
+= kronshtadt u-np-kron
+1939-11-30 | @laid-at Leningrad
+1941 | Work suspended at about 12 per cent | Bau bei etwa 12 Prozent eingestellt
+
+= stalingrad u-ri-82
+1951-12-31 | Laid down at Nikolayev | Kiellegung in Nikolajew
+1953-06-26 | Work stopped | Bau eingestellt
+
+= ulyanovsk u-np-uly
+1988-11-25 | Laid down at Nikolayev | Kiellegung in Nikolajew
+1991-11 | Work stopped at about 20 per cent | Bau bei etwa 20 Prozent eingestellt
+1992-02 | Breaking up begins | Der Abbruch beginnt
+
+= francesco-caracciolo u-np-car
+1914-10-16 | @laid
+1920-05-12 | @launch
+1921-01 | Cancelled | Gestrichen
+
+= impero u-np-vv
+1938-05-14 | Laid down at Genoa | Kiellegung in Genua
+1939-11-15 | @launch
+1943-09 | Seized by German troops | Von deutschen Truppen beschlagnahmt
+1945-02-20 | Sunk at Trieste by aircraft | In Triest von Flugzeugen versenkt
+
+= aquila u-mf-aq
+1941 | Rebuilding of the liner Roma begins at Genoa | Umbau des Passagierschiffs Roma beginnt in Genua
+1943-09-08 | Work stops with the armistice | Mit dem Waffenstillstand endet der Bau
+1944-06-16 | Damaged by bombs | Durch Bomben beschädigt
+1945-04-19 | Attacked by Italian divers so that she could not block the harbour | Angriff italienischer Kampfschwimmer, damit sie den Hafen nicht sperren kann
+1946 | Raised | Gehoben
+1952 | @scrap
+
+= normandie-1913 u-np-norm
+1913-04-18 | @laid-at Saint-Nazaire
+1914-10-19 | @launch
+1924..1925 | @scrap
+
+= lyon u-ne-lyon
+1914-08 | Given up at the outbreak of war | Bei Kriegsausbruch aufgegeben
+
+= alsace u-me-als
+1940-04-15 | Construction approved | Bau genehmigt
+
+= joffre u-np-jof
+1938-11-26 | @laid-at Saint-Nazaire
+
+= salamis u-np-sal
+1913-07-23 | @laid-at Hamburg
+1914-11-11 | @launch
+1914-12-31 | Work suspended | Bau eingestellt
+1932-04 | Contract cancelled | Vertrag aufgehoben
+
+= ersatz-monarch u-vu
+1914-07 | Final design | Endgültiger Entwurf
+
+= design-1047 u-wr-1047
+1940-04 | Last version of the design | Letzte Fassung des Entwurfs
+1940-05 | The German invasion ends the plan | Der deutsche Einmarsch beendet den Plan

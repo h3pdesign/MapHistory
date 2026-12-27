@@ -357,8 +357,11 @@ export function createAtlas(){
   // The ice of the last year among the journeys shown. The history panel has the same switch for its own years.
   const tripIce=iceSwitch(()=>draw())
   tripIce.label.className='iceSwitch'
-  el.querySelector('.voyageActions').after(tripIce.label,tripIce.key)
-  tripIce.label.before(shipControls())
+  // How the map is drawn stands folded below what it tells.
+  const tripLook=document.createElement('details'),lookName=document.createElement('summary')
+  tripLook.append(lookName,shipControls(),tripIce.label,tripIce.key)
+  el.querySelector('.stopCard').after(tripLook)
+  onLanguage(()=>{lookName.textContent=language==='de'?'Schiffe und Eis':'Ships and ice'})
   el.querySelector('.tripList').prepend(shipControls())
   let look=shipStyle()
   onShipSize(()=>{
@@ -505,11 +508,13 @@ export function createAtlas(){
   for(const event of ['pointerdown','wheel','keydown'])el.addEventListener(event,cancelFlight,true)
   // Centred on a pole, half of the flat map would be empty.
   const flatLat=(y,k)=>globe||k>=5?y:clamp(y,-58,58)
-  function historyCamera(x,y,k){
+  // aside is how far from the middle of the map the place shall stand, in pixels to the right and down.
+  function historyCamera(x,y,k,aside){
     // A place in the city that stands in 3D is shown there.
     if(solid?.ready&&solid.has(x,y)&&k>=solid.plan.view[2]*.5)return k>solid.plan.view[2]*1.5?solid.look(x,y):solid.home()
     closeRelief(true)
     cancelFlight()
+    if(aside&&middle)[x,y]=centreFor({...camera(),lat:y,scale:middle.fit*k},[x,y],...aside)
     y=flatLat(y,k)
     if(!Number.isFinite(lon)||!historical||matchMedia('(prefers-reduced-motion: reduce)').matches){
       lon=x;lat=y;zoom=k;draw();return
@@ -1293,7 +1298,7 @@ export function createAtlas(){
         if(rows.length===1)zoom=tripZoom(rows[0].id)
         draw()
       }
-      get('comparison').scrollIntoView({block:'nearest'})
+      panel.scrollTop=0
     }catch(error){
       console.error(error)
       get('atlasLoading').textContent=tr('Reisekarte konnte nicht geladen werden.')
@@ -1304,7 +1309,7 @@ export function createAtlas(){
   function comparisonGroups(){
     const {rows,records,features,legend,excluded,area}=comparison
     const box=get('comparison'),reset=document.createElement('button')
-    reset.textContent=language==='de'?'← Cook und Forster':'← Cook and Forster'
+    reset.textContent=language==='de'?'Zu Cook und Forster':'To Cook and Forster'
     reset.onclick=()=>{leaving();comparison=null;active=null;journeyMusic();update();overview()}
     const heading=document.createElement('strong')
     heading.textContent=(area?area[language==='de'?1:0]+' · ':'')+(rows.length-excluded.size)+' / '+rows.length
@@ -1312,7 +1317,14 @@ export function createAtlas(){
     list.className='compareList'
     list.scrollTop=0
     const previous=box.querySelector('.compareList')?.scrollTop||0
-    box.replaceChildren(reset,heading,list,...rows.length===1?[explorer(rows[0].id)]:[])
+    // One journey needs no list to choose from: its name and story stand at the top.
+    if(rows.length===1){
+      const [row]=rows,years=document.createElement('small')
+      years.textContent=[dates(row.years),travellers(row,language)].filter(Boolean).join(' · ')
+      heading.textContent=row[language]
+      heading.append(years)
+      box.replaceChildren(heading,explorer(row.id),reset)
+    }else box.replaceChildren(reset,heading,list)
     for(const [i,row] of rows.entries()){
       const {id}=row,record=records.get(id)
       const title=dates(row.years)+' · '+row[language]

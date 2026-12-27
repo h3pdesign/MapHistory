@@ -14,7 +14,8 @@ import {fleetOf} from '../src/fleet.js'
 import {demCredit} from '../src/export.js'
 import {bases,coarse,fromCatalogue,fromRegister,groups} from '../src/researchData.js'
 import {chart,fill,pValue} from '../src/questionCharts.js'
-import {packMaps} from './tv-maps.mjs'
+import {packMaps,packMotors} from './tv-maps.mjs'
+import {driveOf,driveText} from '../src/motors.js'
 import {packCities} from './tv-cities.mjs'
 import {packModels} from './tv-models.mjs'
 import {packSea} from './tv-sea.mjs'
@@ -98,6 +99,7 @@ await mkdir(out+'/earth',{recursive:true})
 for(const file of await readdir('public/earth'))await copy('earth/'+file)
 // The drawn maps, with the code that draws them.
 await packMaps(out)
+await packMotors(out)
 await copy('atlas-core.json')
 // Introductions to the regions, with their chapters by years.
 await copy('history/introductions.json','introductions.json')
@@ -256,8 +258,10 @@ let shipNames
 {
   const source=await readFile('src/shipRegister.js','utf8'),names=source.match(/^const periods=\[[\s\S]*?(?=^export const known)/m)
   if(!names)throw Error('Names of the ships register not found as expected')
-  const {periods,kinds,countries}=Function(names[0]+'return {periods,kinds,countries}')(),{ships,classes,battles:sources,events:shipEvents}=await load('public/ships/details.json'),past=await load('public/ships/history.json')
+  const {periods,kinds,countries,builds}=Function(names[0]+'return {periods,kinds,countries,builds}')(),{ships,classes,battles:sources,events:shipEvents}=await load('public/ships/details.json'),past=await load('public/ships/history.json')
   shipNames={kinds,countries}
+  // The type says as well what was never finished or only planned.
+  const typed=(type,s)=>s.b?(type||kinds[s.k].slice(2)).map((word,i)=>`${word} · ${builds[s.b][i]}`):type
   for(const d of Object.values(ships))Object.assign(d,classes[d.as])
   // How far the model can be trusted, in the words of page() there, and the plans of those that were measured.
   const plans=source.match(/^const small=[\s\S]*?(?=^\/\/ The themes)/m),certain=source.match(/^ {4}const doubts=(\[[\s\S]*?\]\.filter\(Boolean\))$/m)
@@ -300,16 +304,25 @@ let shipNames
   // Models of the same time stand together, those of the same country first.
   const partOf=s=>Object.keys(sections).find(id=>sections[id][1].includes(s.k)),near=s=>others.filter(o=>o!==s&&o.a[0]===s.a[0]&&partOf(o)===partOf(s)).sort((a,b)=>(b.c===s.c)-(a.c===s.c)||Math.abs(a.y-s.y)-Math.abs(b.y-s.y)).slice(0,6).map(o=>o.id)
   const grouped=new Map(modelList({ships:[],airships:[],missions:(await load('public/moon/missions.json')).missions,machines:(await load('public/specials/specials.json')),known:{kinds,countries},land:landModels}).list.filter(m=>m.link.startsWith('#ships?ship=')).map(m=>[m.link.slice(12),m.group]))
+  // What is heard of each, once for all that sound alike, for src/tv/motors.js.
+  const drives=[],driven=new Map,driveAt=(s,d)=>{
+    const m=driveOf(s,d)
+    if(!m)return
+    const order=JSON.stringify(m)
+    if(!driven.has(order))driven.set(order,drives.push({order,words:both(de=>driveText(m,(en,german)=>de?german:en,n=>number(n,de))),engine:/motor|jet|steam/.test(m.drive)})-1)
+    return driven.get(order)
+  }
   const soldiers=others.map(s=>{
     const d=s.land,facts=[0,1].map(de=>(d.air?airFacts:landFacts)(d,(en,german)=>de?german:en,n=>number(n,de)))
-    return {id:s.id,name:s.n,country:s.c,kind:s.k,from:s.y,to:s.z,model:'land-'+s.id,land:true,group:grouped.get(s.id),type:s.type,story:d.text,facts:facts[0].map(([name,text],i)=>({name:[name,facts[1][i][0]],text:[text,facts[1][i][1]]})),doubts:seen.map(f=>f(s)),themes:s.a,length:s.l,near:near(s),
+    return {id:s.id,name:s.n,country:s.c,kind:s.k,from:s.y,to:s.z,model:'land-'+s.id,land:true,drive:driveAt(s),group:grouped.get(s.id),type:typed(s.type,s),story:d.text,facts:facts[0].map(([name,text],i)=>({name:[name,facts[1][i][0]],text:[text,facts[1][i][1]]})),doubts:seen.map(f=>f(s)),themes:s.a,length:s.l,near:near(s),
       happened:d.events?.map(e=>{const [year,...name]=e.split(' '),event=known.get(year+name.join(' '));if(!event||!d.german[e])throw Error('Unknown event of '+s.id+': '+e);return {event,year:+year,name:[name.join(' '),d.german[e]]}}),
       battles:d.battles?.map(id=>({id})),sources:d.sources.map(([name])=>Array.isArray(name)?name[0]:name)}
   })
   await save('ships/register',{
     periods:periods.map(([id,from,to,name])=>({id,from,to,name})),
     parts:Object.entries(sections).map(([id,[name,kinds]])=>({id,name,kinds})),
-    kinds:Object.entries(kinds).map(([id,n])=>({id,name:n.slice(0,2),one:n.slice(2)})),
+    // Apple TV has no trains.
+    kinds:Object.entries(kinds).filter(([id])=>!id.endsWith('train')).map(([id,n])=>({id,name:n.slice(0,2),one:n.slice(2)})),
     countries:Object.entries(countries).map(([id,name])=>({id,name})),
     // The heaviest band of each scale stands first.
     bands:Object.fromEntries(Object.entries(gunBands).map(([id,list])=>[id,list.map(([,name])=>name)])),
@@ -317,7 +330,7 @@ let shipNames
     ships:[...(await load('public/ships/index.json')).map(s=>{
       const {id,n,c,k,y,z,p,g,t,m,a}=s,d=ships[id],days=d.days&&hourly(parseInt(d.days[0].split('event=')[1]))
       if(d.days&&!days)throw Error('No event for '+d.days[0])
-      return {id,name:n,country:c,kind:k,from:y,to:z,model:p,own:d.model.own?true:undefined,guns:g,common:t?true:undefined,men:m,type:d.type,story:d.story,about:d.kind,
+      return {id,name:n,country:c,kind:k,from:y,to:z,model:p,own:d.model.own?true:undefined,drive:driveAt(s,d),guns:g,common:t?true:undefined,men:m,type:typed(d.type,s),story:d.story,about:d.kind,
         built:d.built&&both(de=>[/^\d+$/.test(d.built[0])?String(d.built[0]):'',d.built[1+de]].filter(Boolean).join(', ')),
         size:d.size&&both(de=>`${metres(d.size[0],de)} m ${de?'lang':'long'}, ${metres(d.size[1],de)} m ${de?'breit':'wide'}`+(d.rough?[' (estimated)',' (geschätzt)'][de]:d.between?[' (length between the perpendiculars)',' (Länge zwischen den Loten)'][de]:'')),
         rig:d.rig,armed:gunsOf(d),badge:m?undefined:badgeOf(g,weapons[d.arms]?.w),dated:d.as==null?undefined:true,crew:d.crew,fate:d.fate,doubts:doubts.map(f=>f(s,d)),themes:a,events:d.events,length:d.size?.[0],unsure:d.unsure&&(d.unsure==='all'?'all':'parts'),history:past.ships[id]?.map(([date,en,de])=>({date:both(de=>dated(date,de)),text:[en,de]})),voyager:d.model.model==='voyage'||undefined,liner:d.model.model==='liner'||undefined,steel:d.steel,link:d.link,
@@ -331,7 +344,7 @@ let shipNames
         }),
         sources:[...new Set([...d.measured?[d.measured[0]]:[],...(measured[d.model.kind]?.[2]||[]).map(s=>s[0]),...(past.ships[id]||[]).map(row=>past.sources[row[3]][0]),...(d.see||[]).map(s=>s[0]),...d.data?['Wikidata '+d.data+' (CC0)']:[],...weapons[d.arms]?.s?[weapons[d.arms].s[0]]:[],...(d.battles||[]).flatMap(([id])=>sources[id]).map(s=>s[0])])]}
     }),...soldiers],
-    arms:lists
+    arms:lists,drives
   })
 }
 await packLineages({out,save,known})
@@ -342,7 +355,7 @@ await packCivilisations({out,save,known})
 await packScience({out,save,copy,known})
 await packZeppelins({out,save,copy})
 await packAviation({save,copy,out,known})
-await packEngines({save,copy:async file=>{await mkdir(out+'/models',{recursive:true});await copy(file)},known})
+await packEngines({out,save,copy:async file=>{await mkdir(out+'/models',{recursive:true});await copy(file)},known})
 // The hills of the Danish islands, which the map draws as pictures.
 await mkdir(out+'/danishcolonies',{recursive:true})
 for(const name of ['stcroix','stthomas'])await copy(`danishcolonies/${name}.webp`)
@@ -497,7 +510,6 @@ await save('studies',[...studies,...registers].map(([r,m])=>({id:r.id,title:r.ti
 for(const id of ['header','history','expeditions','battles','maps','research','genealogy','art','music','weimar','inventions','register','moon','raids','worldwars','seabattles','navies','armies','liners','historians','civilisations','science','zeppelins','aviation','enlightenment'])await copy('start/'+id+'.webp','start-'+id+'.webp')
 await copy('start/firing/cover.webp','start-firing.webp')
 await copy('start/city-paris.webp','start-cities.webp')
-await copy('models/machine-watt-engine.webp','start-engines.webp')
 await copy('ships/resolution/feature.webp','start-details.webp')
 await copy('start/atelier-friedrich-wanderer-above-the-sea-of-fog-2.webp','start-atelier.webp')
 await save('symbols',{

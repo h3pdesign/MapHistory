@@ -58,7 +58,7 @@ s|1|1960|||Hyochang Stadium|Hyochang-Stadion|at:126.960352,37.543513,10034
 a|1|2004|||Seoul Plaza||at:126.977994,37.565641,4155
 b|1|1863|||Unhyeongung||at:126.987363,37.57617,1930
 x|1|1905|||Dongdaemun Market||at:127.008822,37.570368,2384
-s|1|1950|||National Theater of Korea|Koreanisches Nationaltheater|at:126.999904,37.552469,4363
+s|1|1973|||National Theater of Korea|Koreanisches Nationaltheater|at:126.999904,37.552469,4363
 x|1|1539|1895||Gate of Welcoming Grace|Tor der Gnade|l:126.96030,37.57220
 w|1|1396|||Changuimun||at:126.966521,37.592612,79
 w|1|1396|||North Gate (Sukjeongmun)|Nordtor (Sukjeongmun)|at:126.981091,37.595525,100
@@ -83,14 +83,13 @@ t|2|1396|||Gaeunsa||at:127.028275,37.58999,277
 x|2|1935|||Sucheol-ri Station||l:127.02298,37.54335
 t|2|1921|||Cheondogyo Jungangdaegyodang||at:126.983228,37.574976,1034
 x|2|1930|||Yeonhui Station||at:126.937657,37.559179,860
-x|2|1929|||동막역||l:126.94449,37.54595
+x|2|1929|||Dongmak Station|Bahnhof Dongmak|l:126.94449,37.54595
 s|2|1987|||Sohn Kee-chung Sports Park||l:126.96597,37.55629
-s|2|1907|||Seoul Cinema||at:126.97842,37.566789,5024
 o|2|1983|||Jongmyo Square Park||l:126.992483,37.574787
 n|2|1396|||Jeongneung (Queen Sindeok)||l:127.00560,37.60220
 x|2|1923|||Dilkusha||at:126.963447,37.573049,200
 s|2|1997|||Kumho Art Hall||at:126.97294,37.570551,2151
 b|2|1905|||Gyeongungung Palace Yangijae||at:126.975477,37.566971,277
-s|2|1958|||Daehan Cinema||at:126.995333,37.561017,1431
-x|2|1782|||Junghuidang||l:126.98874,37.58277
+s|2|1958|2024||Daehan Cinema||at:126.995333,37.561017,1431
+x|2|1782|1891||Junghuidang||l:126.98874,37.58277
 t|2|1927|||Hyehwa-dong church||at:127.002308,37.585962,622

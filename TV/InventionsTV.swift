@@ -479,7 +479,7 @@ private struct InventionPage: View {
     }
     private func heading(_ text:String)->some View {Text(text).font(.caption24).padding(.top,10)}
     private func run(_ engine:EngineData.Engine)->some View {
-        Button {_=wall.follow("engine "+engine.id)} label: {Label(tr("See the engine at work","Die Maschine in Bewegung sehen"),systemImage:"play.circle")}.buttonStyle(.tv).accessibilityIdentifier("runEngine")
+        Button {_=wall.follow("engine "+engine.id)} label: {Label(tr("See it at work","In Bewegung sehen"),systemImage:"play.circle")}.buttonStyle(.tv).accessibilityIdentifier("runEngine")
     }
     @ViewBuilder private var picture:some View {
         switch item.what {

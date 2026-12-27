@@ -45,7 +45,7 @@ s|0|1773|||Teatro Fraschini||at:9.155738,45.188528,1476
 t|1|1228|||San Francesco d'Assisi||at:9.160142,45.187196,672
 b|1|1567|||Ghislieri College|Collegio Ghislieri|at:9.161381,45.186146,2860
 o|1|1773|||Pavia Botanic Garden||at:9.163234,45.186067,14856
-t|1|1901|||Santissimo Salvatore||at:9.138955,45.187732,1566
+t|1|657||~|Santissimo Salvatore||at:9.138955,45.187732,1566
 t|1|654||~|San Giovanni Domnarum||at:9.152892,45.18648,355
 t|1|679||~|Monastery of Santa Maria Teodote|Santa Maria Teodote|at:9.149284,45.185275,4465
 t|1|1130|||Santa Maria in Betlem||at:9.150595,45.177341,426

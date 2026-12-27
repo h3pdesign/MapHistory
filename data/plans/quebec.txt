@@ -68,7 +68,7 @@ x|1|1860|1883||Old Parliament Building||l:-71.20419,46.81367
 x|1|1913|||Quebec Arena||at:-71.230919,46.816673,1817
 x|1|1848|||Villa Bagatelle||l:-71.24675,46.78828
 t|1|1831|||St. Patrick's Church||at:-71.224063,46.804176,607
-x|1|1965|||Maison Jean-Baptiste-Chevalier|Maison historique Chevalier|at:-71.203199,46.812347,430
+x|1|1752|||Maison Jean-Baptiste-Chevalier|Maison historique Chevalier|at:-71.203199,46.812347,430
 x|1|1980|||Quebec City Courthouse||at:-71.216304,46.818632,10734
 x|1|1812|||Quebec City Martello Towers||at:-71.219526,46.803744,211
 s|1|1933|||Impérial Bell||at:-71.227718,46.813405,563
@@ -94,5 +94,5 @@ x|2|1850|||John Darlington Building||at:-71.205447,46.813381,70
 b|2|1840|||Archbishop's Palace||at:-71.205201,46.813999,1156
 x|2|1752|||Maison Guillaume-Estèbe||at:-71.202304,46.815091,7053
 s|2|2013|||Machine de cirque||at:-71.222178,46.825404,2411
-x|2|1690|||Ancien palais épiscopal de Québec||l:-71.20417,46.81361
+x|2|1693|1831||Ancien palais épiscopal de Québec||l:-71.20417,46.81361
 t|2|1848|||L'Anglicane||at:-71.184043,46.808605,267

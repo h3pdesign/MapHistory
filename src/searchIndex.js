@@ -11,7 +11,7 @@ import {castles3d} from './castles/index.js'
 const pages=[
   ['Maps in 3D','Karten in 3D',links.maps,'terrain relief gelande'],['Research','Forschung',links.research,'archaeology archaologie'],['Family trees of rulers','Stammbäume der Herrscher',links.genealogy,'genealogy genealogie kings konige emperors kaiser'],
   ['Artworks and painters','Kunstwerke und Maler',links.art,'art kunst painting gemalde'],['Composers and music','Komponisten und Musik',links.music,''],['Fly to the Moon','Zum Mond fliegen',links.moon,'moon landing mondlandung apollo space raumfahrt'],
-  ['Zeppelin flyovers','Zeppelinflüge',links.zeppelins,'airships luftschiffe'],['Ships, aircraft and armies','Schiffe, Flugzeuge und Armeen',links.ships,'register models modelle tanks panzer cannons kanonen soldiers soldaten'],
+  ['Zeppelin flyovers','Zeppelinflüge',links.zeppelins,'airships luftschiffe'],['Ships, aircraft and armies','Schiffe, Flugzeuge und Armeen',links.ships,'register models modelle trains züge lokomotiven tanks panzer cannons kanonen soldiers soldaten'],
   ['The World Wars','Die Weltkriege',links.worldwars,'world war ii world war i ww1 ww2 erster zweiter weltkrieg'],['Navies compared','Flotten im Vergleich',links.navies,'fleet marine'],['Armies compared','Armeen im Vergleich',links.armies,''],
   ['Civilisations and their technology','Kulturen und ihre Technik',links.civilisations,'writing schrift iron eisen wheel rad'],['Science and discoveries','Wissenschaft und Entdeckungen',links.science,'medicine medizin plants pflanzen animals tiere'],['Castles in 3D','Burgen in 3D',links.castles,'castle burg ritter knights fortress festung'],['Expeditions','Expeditionen',links.expeditions,'explorers entdecker journeys reisen']
 ]
@@ -33,9 +33,9 @@ export const sources=[
   {id:'events',name:['Events','Ereignisse'],load:async()=>(await records()).map(r=>({names:[r[9],r[10]],note:both(bce(r[0]),[r[7],r[8]]),to:'#history?event='+encodeURIComponent(r[0]+' '+r[9]),words:r.text,weight:r[4],loose:true}))},
   {id:'battles',name:['Battles in 2D and 3D','Schlachten in 2D und 3D'],load:async()=>battles.map(b=>entry(b.name,both(b.date,b.place),'#'+b.id,[...b.place,...b.sides,b.year,'battle schlacht'].join(' ')))},
   {id:'models',name:['Ships, aircraft and armies','Schiffe, Flugzeuge und Armeen'],async load(){
-    const [ships,air,land]=await Promise.all([json('ships/index'),import('./airRegister.js'),import('./land/register.js')])
+    const [ships,air,land,rail]=await Promise.all([json('ships/index'),import('./airRegister.js'),import('./land/register.js'),import('./trains/data.js')])
     const own=new Set(ships)
-    return [...ships,...air.planeModels,...land.landModels].map(s=>({...entry(s.n,span(s.y,s.z),links.ships+'?ship='+encodeURIComponent(s.id),s.k==='tank'?'tank panzer':own.has(s)?prefixes[s.c]:''),weight:s.s?2:1}))
+    return [...ships,...air.planeModels,...rail.trainModels,...land.landModels].map(s=>({...entry(s.n,span(s.y,s.z),links.ships+'?ship='+encodeURIComponent(s.id),s.k==='tank'?'tank panzer':s.land?.rail?'train railway locomotive zug eisenbahn lokomotive':own.has(s)?prefixes[s.c]:''),weight:s.s?2:1}))
   }},
   {id:'flights',name:['Space and zeppelins','Raumfahrt und Zeppeline'],async load(){
     const [moon,zeppelins]=await Promise.all([json('moon/missions'),json('zeppelins/zeppelins')])
@@ -44,5 +44,22 @@ export const sources=[
       ...zeppelins.ships.map(s=>entry(s.n,[s.no+' · '+s.a.slice(0,4),s.no+' · '+s.a.slice(0,4)],links.zeppelins+'?ship='+s.id,s.no)),
       ...zeppelins.people.map(p=>entry(p.n,p.y,links.zeppelins+'?person='+p.id))]
   }},
-  {id:'journeys',name:['Journeys','Reisen'],load:async()=>(await (await import('./catalogue.js')).expeditions()).map(r=>entry([r.en,r.de],[r.people+' · '+r.years,r.people+' · '+r.years.replace('BCE','v. Chr.').replace('c. ','ca. ')],links.expeditions+'?route='+r.id,r.people))}
+  {id:'journeys',name:['Journeys','Reisen'],load:async()=>(await (await import('./catalogue.js')).expeditions()).map(r=>entry([r.en,r.de],[r.people+' · '+r.years,r.people+' · '+r.years.replace('BCE','v. Chr.').replace('c. ','ca. ')],links.expeditions+'?route='+r.id,r.people))},
+  {id:'art',name:['Art and music','Kunst und Musik'],async load(){
+    const {people,works}=await json('art/art'),section=id=>people[id].kind==='musician'?links.music:links.art
+    const role={artist:['Artist','Künstler'],musician:['Musician','Musiker']}
+    return [...Object.entries(people).filter(([,p])=>p.b[0]).map(([id,p])=>({...entry(p.n,role[p.kind],section(id)+'?person='+id),weight:1})),
+      ...works.map(w=>entry(w.n,both(people[w.by].n,bce(w.y)),links.art+'?work='+w.id,people[w.by].n.join(' ')))]
+  }},
+  {id:'science',name:['Science','Wissenschaft'],load:async()=>(await json('science/science')).rows.map(r=>entry([r[1],r[5]],both(bce(r[0]),[r[9],r[10]]),links.science+'?entry='+encodeURIComponent(r[0]+' '+r[1])))},
+  // The family trees are large and wait for the first letter that is typed.
+  {id:'rulers',name:['Rulers','Herrscher'],late:true,async load(){
+    const {thrones,people}=await json('genealogy/genealogy'),found=new Map
+    for(const {name,rulers} of thrones)for(const [id,from,to,en] of rulers){
+      const old=found.get(id),reign=both(name,span(from,to))
+      if(old)old.words+=' '+normalize(name.join(' '))
+      else found.set(id,{...entry([en,people[id]?.de||en],reign,links.genealogy+'?person='+id,name.join(' ')),weight:to-from})
+    }
+    return [...found.values()]
+  }}
 ]
