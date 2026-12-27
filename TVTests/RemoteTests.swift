@@ -901,6 +901,65 @@ final class RemoteTests: XCTestCase {
             snapshot("Object "+object)
         }
     }
+    func testWriters() {
+        var app=launch("museum/writers")
+        let portrait=app.buttons["exhibit walther"].firstMatch,name=app.staticTexts["writerName"].firstMatch
+        XCTAssertTrue(portrait.waitForExistence(timeout:60),"the halls")
+        focus(portrait,.down,in:app)
+        remote.press(.down)
+        sleep(1)
+        snapshot("The shelf of the first hall")
+        let spine=app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'book ' AND hasFocus == true")).firstMatch
+        XCTAssertTrue(spine.exists,"a book can be reached")
+        remote.press(.select)
+        XCTAssertTrue(name.waitForExistence(timeout:20),"the page of the writer")
+        XCTAssertTrue(app.descendants(matching:.any)["bookFound"].firstMatch.waitForExistence(timeout:5),"the book is marked")
+        app=launch("museum/writers")
+        XCTAssertTrue(app.buttons["hall 1"].firstMatch.waitForExistence(timeout:60))
+        focus(app.buttons["hall 7"].firstMatch,.right,in:app)
+        remote.press(.select)
+        sleep(3)
+        snapshot("Hall 7")
+        app=launch("museum/writers/fontane")
+        let novels=app.buttons["fontane novels"].firstMatch
+        XCTAssertTrue(novels.waitForExistence(timeout:60),"Fontane's room")
+        focus(app.buttons["fontane life"].firstMatch,.down,in:app)
+        focus(novels,.right,in:app)
+        remote.press(.select)
+        sleep(1)
+        let title=app.staticTexts["novelTitle"].firstMatch,first=title.label
+        snapshot("Novels")
+        remote.press(.down)
+        remote.press(.left)
+        sleep(1)
+        XCTAssertNotEqual(title.label,first,"another novel is told")
+        focus(app.buttons["fontane truth"].firstMatch,.up,in:app)
+        remote.press(.select)
+        sleep(1)
+        snapshot("The real Effi Briest")
+        focus(app.buttons["fontane ballads"].firstMatch,.right,in:app)
+        remote.press(.select)
+        sleep(1)
+        snapshot("Ballads")
+        focus(app.buttons["fontane walks"].firstMatch,.right,in:app)
+        remote.press(.select)
+        sleep(1)
+        let place=app.staticTexts["walkName"].firstMatch,start=place.label
+        remote.press(.down)
+        remote.press(.down)
+        sleep(1)
+        snapshot("Walks")
+        XCTAssertNotEqual(place.label,start,"a pin tells its place")
+        app=launch("writer/fontane")
+        XCTAssertTrue(app.buttons["fontaneRoom"].firstMatch.waitForExistence(timeout:60))
+        for _ in 0..<2 {remote.press(.right)}
+        for _ in 0..<9 {remote.press(.down)}
+        sleep(1)
+        snapshot("Friends")
+        for _ in 0..<7 {remote.press(.down)}
+        sleep(1)
+        snapshot("Places of a life")
+    }
     func testChemistry() {
         var app=launch("museum/chemistry")
         let first=app.buttons["element H"].firstMatch
