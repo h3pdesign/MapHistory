@@ -255,7 +255,7 @@ export function createCastles(leave){
   /** Sets the castles that share their land with this one around it. Without them it stands alone, as others do. */
   async function withRegion(mine,buffer){
     try{
-      const {loadRegion,settle}=await import('./castles/regionView.js'),data=await loadRegion(castle,buffer,fetch,{small:innerWidth<=900})
+      const {loadRegion,settle}=await import('./castles/regionView.js'),data=await loadRegion(castle,buffer,{small:innerWidth<=900})
       if(mine!==asked||!stage)return
       stage.join(data,settle);drawNames()
     }catch(e){console.warn(e)}

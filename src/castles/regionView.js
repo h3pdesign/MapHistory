@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {fetch} from '../files.js'
 import {landOf,REACH,sizeOf} from './region.js'
 import {plan,SIDE} from './survey.js'
 
@@ -6,7 +7,7 @@ import {plan,SIDE} from './survey.js'
 /** The castles of each region by id, as in region.js. The first is the region itself. */
 export const inRegion={potsdam:['potsdam','sanssouci','orangerieschloss','neuespalais','charlottenhof','marmorpalais','cecilienhof','babelsberg','glienicke']}
 /** Fetches and builds the region of a castle, in a worker if there can be one. own: its own .dem. */
-export async function loadRegion(castle,own,fetch,{small=false}={}){
+export async function loadRegion(castle,own,{small=false}={}){
   const ids=inRegion[castle.region],get=file=>fetch(`./castles/${file}`).then(r=>{if(!r.ok)throw Error(file);return r.arrayBuffer()}),[region,...rest]=await Promise.all([get(`${castle.region}.region.dem`),...ids.map(id=>id===castle.id?own:get(id+'.dem'))]),buffers={region,...Object.fromEntries(ids.map((id,i)=>[id,rest[i]]))},given=[castle.region,castle.id,buffers,{small}]
   try{
     const worker=new Worker(new URL('./regionWorker.js',import.meta.url),{type:'module'})

@@ -20,7 +20,7 @@ const base=server.resolvedUrls.local[0],browser=await chromium.launch({args:['--
 const chosen=castles3d.filter(c=>!wanted.length||wanted.includes(c.id)),save=(file,url)=>writeFile(new URL('../'+file,import.meta.url),Buffer.from(url.split(',')[1],'base64')).then(()=>console.log(file))
 await mkdir(new URL('../public/castles/tables/',import.meta.url),{recursive:true});await mkdir(new URL('../public/castles/parts/',import.meta.url),{recursive:true})
 /** A castle that is a whole region has its land and its palaces in it only after join, see src/castles/regionView.js. */
-const whole="window.whole=async(stage,castle,buffer)=>{if(!castle.region||castle.survey)return;const {loadRegion,settle}=await import('/src/castles/regionView.js');stage.join(await loadRegion(castle,buffer,fetch.bind(window)),settle)}"
+const whole="window.whole=async(stage,castle,buffer)=>{if(!castle.region||castle.survey)return;const {loadRegion,settle}=await import('/src/castles/regionView.js');stage.join(await loadRegion(castle,buffer),settle)}"
 /** Runs draw, a function in the page, for each job on four pages at once. */
 async function each(jobs,draw){
   const todo=[...jobs]
