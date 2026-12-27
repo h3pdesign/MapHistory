@@ -11,3 +11,9 @@ new-mexico idaho | New Mexico-class battleship | Schlachtschiff der New-Mexico-K
 ~longisland | Escort carrier | Geleitträger | 1941 | danfs | 1x5in;~21 planes
 ~bogue | Bogue-class escort carrier | Geleitträger der Bogue-Klasse | 1942 | danfs | 2x5in aa;~24 planes
 ~wolverine | Training carrier | Schulträger | 1942 | danfs
+~newyork93 | Armoured cruiser | Panzerkreuzer | 1909 | danfs | 4x8in 2t2;8x5in
+~brooklyn96 | Armoured cruiser | Panzerkreuzer | 1896 | danfs | 8x8in 4t2;12x5in;5x18in tt
+~pittsburgh | Pennsylvania-class armoured cruiser | Panzerkreuzer der Pennsylvania-Klasse | 1905 | danfs | 4x8in 2t2;14x6in;18x3in;2x18in tt
+~seattle | Tennessee-class armoured cruiser | Panzerkreuzer der Tennessee-Klasse | 1906 | danfs | 4x10in 2t2;16x6in;22x3in;4x21in tt
+~omaha | Omaha-class light cruiser | Leichter Kreuzer der Omaha-Klasse | 1941 | danfs | 10x6in;8x3in aa;6x21in tt
+~pensacola43 | Pensacola-class heavy cruiser | Schwerer Kreuzer der Pensacola-Klasse | 1942 | danfs | 10x8in 2t3+2t2;8x5in aa
