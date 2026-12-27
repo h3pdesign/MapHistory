@@ -418,7 +418,7 @@ export async function packSea(out,battles,shaders,models={},measured={}){
 function standOf(M,spec,flagName,single){
   if(spec.model==='voyage')return {name:spec.name}
   if(spec.model==='fine')return {name:spec.kind}
-  if(spec.model==='liner')return {name:spec.name,size:spec.size,form:spec.form}
+  if(spec.model==='liner')return {name:spec.name,size:spec.size,form:Object.fromEntries(Object.entries(spec.form).map(([name,value])=>[name,String(value)]))}
   const ship=single?{kind:single.kind}:{kind:spec.kind,hull:spec.hull},steel=M.isSteel(spec.kind),oared=M.isOared(spec.kind),p=steel?M.steelPoints(spec.kind):M.pointsOf(M.formOf(ship)),look=M.lookOf[spec.look]??0,flags=[]
   const three=v=>[v[0],v[1],v[2]||0],size=steel?p.flag:p.length*.1
   if(spec.flag){

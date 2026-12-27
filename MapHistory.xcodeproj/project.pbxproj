@@ -106,6 +106,7 @@
 		F97922F06CC7E972D5FB9F5E /* ShipsTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9128B9FE0EFAC79ECEB3B420 /* ShipsTV.swift */; };
 		F9DE1573907AB5C8CB559C95 /* Sea.metal in Sources */ = {isa = PBXBuildFile; fileRef = 02375844435AA22A63775432 /* Sea.metal */; };
 		FA1D7874157153C143BD4D1B /* BattleTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8DD84B3CF5DBB7C4ABAFE18 /* BattleTV.swift */; };
+		FACBE7737FB9BE39C5B3A7F7 /* EngineRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BDD99F56A977EE77E45ACFD /* EngineRunner.swift */; };
 		FCAE3BC5D7776E8D1D49832F /* FamilyTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9755489B6D482D71ECDE962 /* FamilyTV.swift */; };
 		FCC1338724ABD5175B49B7F6 /* AtlasTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CB2B8F1F95BD1C831868D93 /* AtlasTV.swift */; };
 		FCDA8FBA5937D56628089E3C /* GlobeRelief.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DCB18398A2CF48A80ACC010 /* GlobeRelief.swift */; };
@@ -193,6 +194,7 @@
 		75A7E2D47715B3D14965D929 /* ShipStand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShipStand.swift; sourceTree = "<group>"; };
 		7684E21EEE28CDDEB8FE5D50 /* Timeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Timeline.swift; sourceTree = "<group>"; };
 		7A3A82E66AEC30EDA5CA6892 /* ShipDetailTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShipDetailTV.swift; sourceTree = "<group>"; };
+		7BDD99F56A977EE77E45ACFD /* EngineRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EngineRunner.swift; sourceTree = "<group>"; };
 		7D80EE17B05E1BCF22483966 /* WarsTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WarsTV.swift; sourceTree = "<group>"; };
 		7DCB18398A2CF48A80ACC010 /* GlobeRelief.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobeRelief.swift; sourceTree = "<group>"; };
 		80631FB29E16128A028F46ED /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -377,6 +379,7 @@
 				6EDF663117A8544AC9B674AD /* Earth.metal */,
 				EBE9B1C677A90FCF8CE54890 /* EaselPicture.swift */,
 				C4415427DA2AABA1977A4237 /* EngineDrawing.swift */,
+				7BDD99F56A977EE77E45ACFD /* EngineRunner.swift */,
 				6B5AA69A7C34563D2CC2B274 /* EngineTV.swift */,
 				B32B30C42DC5C2768BD861C3 /* FamilyTrees.swift */,
 				B9755489B6D482D71ECDE962 /* FamilyTV.swift */,
@@ -882,6 +885,7 @@
 				42C0E121A6EC2E1CCA9C3A44 /* Earth.metal in Sources */,
 				B68F9D4C74A2617449B275CB /* EaselPicture.swift in Sources */,
 				AAEC047A00BF7585CE33E290 /* EngineDrawing.swift in Sources */,
+				FACBE7737FB9BE39C5B3A7F7 /* EngineRunner.swift in Sources */,
 				9567C6FFE287FC0A64D85C76 /* EngineTV.swift in Sources */,
 				FCAE3BC5D7776E8D1D49832F /* FamilyTV.swift in Sources */,
 				DC6AD54FDCB3708C110B5A00 /* FamilyTrees.swift in Sources */,

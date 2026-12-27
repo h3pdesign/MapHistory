@@ -7,7 +7,7 @@ import {buildGun} from '../src/land/guns.js'
 /** Patches of paint do not show at this size, so that a painted part keeps its first colour. */
 class Paper{
   getContext(){
-    const paper=this,nothing=()=>{}
+    const paper=this,nothing=()=>({addColorStop(){}})
     return new Proxy({},{get:()=>nothing,set:(_,key,value)=>{if(key==='fillStyle')paper.colour??=value;return true}})
   }
 }
