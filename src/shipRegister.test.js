@@ -129,3 +129,10 @@ test('every steel ship has a place and a height for her flag',async()=>{
     assert.ok(flag>0&&ensign.every(Number.isFinite),kind)
   }
 })
+
+test('ships that were never finished or only planned are marked',()=>{
+  const marked=index.filter(s=>s.b!==undefined)
+  for(const s of marked)assert.ok(s.b===1||s.b===2,s.id)
+  for(const id of ['graf-zeppelin','seydlitz-1939','lutzow-1939'])assert.equal(index.find(s=>s.id===id).b,1,id)
+  for(const id of ['bismarck','titanic','iowa'])assert.equal(index.find(s=>s.id===id).b,undefined,id)
+})

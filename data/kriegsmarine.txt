@@ -163,8 +163,8 @@ Blücher | dwk | 1937-06-08 | 1939-09-20 | coast 1940-04-09
 rig Steam turbines, 132,000 hp, 32 knots | Dampfturbinen, 132.000 PS, 32 Knoten
 arms 8x20.3cm 4t2;12x10.5cm aa;12x3.7cm aa;8x2cm aa;12x53.3cm tt;3 planes
 ? Large heavy cruisers with thirsty and delicate engines, badly suited for raids in the Atlantic. Of five ships only three were finished. | Große Schwere Kreuzer mit durstigen und empfindlichen Maschinen, für Fahrten im Atlantik schlecht geeignet. Von fünf Schiffen wurden nur drei fertig.
-Seydlitz | weser | 1939-01-19 | | never, scut 1945-01-29, scrap 1958
-Lützow | weser | 1939-07-01 | | ussr 1940-05, scrap 1960
+Seydlitz | weser | 1939-01-19 | | unfinished, scut 1945-01-29, scrap 1958
+Lützow | weser | 1939-07-01 | | unfinished, ussr 1940-05, scrap 1960
 
 = cruiser | emden25 | Light cruiser, single ship | Leichter Kreuzer, Einzelschiff | 155.1 x 14.3 | 483 to 683 / 483 bis 683 | gnc
 rig Steam turbines, 29 knots | Dampfturbinen, 29 Knoten
@@ -199,11 +199,11 @@ arms 4x28cm 2t2;10x15cm c;4x8.8cm aa;4x3.7cm aa
 Schlesien | schd | 1906-05-28 | 1908-05-05 | mine 1945-05-03, blown 1945-05-04, scrap 1956 | schlesien 1936
 Schleswig-Holstein | gk | 1906-12-07 | 1908-07-06 | air 1944-12-18, ussr 1946, target 1948 | schleswig-holstein 1936
 
-= carrier | zeppelin38 | Aircraft carrier, never finished | Flugzeugträger, nie fertiggestellt | 262.5 x 27.0 | | gna
+= carrier | zeppelin38 | Graf Zeppelin-class aircraft carrier | Flugzeugträger der Graf-Zeppelin-Klasse | 262.5 x 27.0 | | gna
 rig Steam turbines, 200,000 hp, 34 knots planned | Dampfturbinen, 200.000 PS, 34 Knoten geplant
 arms 16x15cm c;12x10.5cm aa;22x3.7cm aa;28x2cm aa;~40 planes
 ? The only German aircraft carrier that was launched. Navy and air force quarrelled over the planes, the work stopped several times, and she never went to sea. The model shows her as planned. | Der einzige deutsche Flugzeugträger, der vom Stapel lief. Marine und Luftwaffe stritten um die Flugzeuge, die Arbeit ruhte mehrmals, und sie fuhr nie zur See. Das Modell zeigt sie wie geplant.
-Graf Zeppelin | dwk | 1938-12-08 | | never, scut 1945-04-25, ussr 1947, target 1947-08-16
+Graf Zeppelin | dwk | 1938-12-08 | | unfinished, scut 1945-04-25, ussr 1947, target 1947-08-16
 
 = auxiliary | freighter | Auxiliary cruiser | Hilfskreuzer | | about 350 / etwa 350 | gnx
 rig Merchant ship with diesel engines or steam turbines, 14 to 18 knots | Handelsschiff mit Dieselmotoren oder Dampfturbinen, 14 bis 18 Knoten
@@ -289,8 +289,8 @@ arms 5x12.7cm s;4x3.7cm aa;15x2cm aa;8x53.3cm tt
 Z 35 | weser | 1942-10-02 | 1943-09-22 | mine 1944-12-12
 Z 36 | weser | 1943-05-15 | 1944-02-19 | mine 1944-12-12
 Z 43 | weser | 1943-09-22 | 1944-03-24 | scut 1945-05-03
-Z 44 | weser | 1944-01-20 |  | never, scrap 1949
-Z 45 | weser | 1944-04-15 |  | never, scrap 1946
+Z 44 | weser | 1944-01-20 |  | unfinished, scrap 1949
+Z 45 | weser | 1944-04-15 |  | unfinished, scrap 1946
 
 = destroyer | t1923 | Torpedo boat, Type 1923 | Torpedoboot, Typ 1923 | 87.7 x 8.3 | about 120 / etwa 120 | gnt
 rig Steam turbines, 32 to 34 knots | Dampfturbinen, 32 bis 34 Knoten
@@ -2479,7 +2479,7 @@ rig 37.5 knots | 37,5 Knoten
 arms 5x12cm s;4x3.7cm aa;4x2cm aa;8x53.3cm tt
 ? Two unfinished Dutch destroyers, scuttled in Rotterdam in May 1940 and raised. Only the ZH 1 was completed. She fought the Allied destroyers off the Île de Batz three days after the landing in Normandy. The model shows this kind of ship in the size of the class. | Zwei unfertige niederländische Zerstörer, im Mai 1940 in Rotterdam selbst versenkt und gehoben. Nur ZH 1 wurde fertig. Er kämpfte drei Tage nach der Landung in der Normandie vor der Île de Batz gegen alliierte Zerstörer. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
 ZH 1 (Gerard Callenburg) | rdm | 1939-10-12 | 1942-10 | took 1940, ships 1944-06-09
-ZH 2 (Tjerk Hiddes) | rdm | 1939-10-12 | | took 1940-05, never, scrap 1942
+ZH 2 (Tjerk Hiddes) | rdm | 1939-10-12 | | took 1940-05, unfinished, scrap 1942
 
 = destroyer | galen | Destroyer, Dutch Van Galen class | Zerstörer, niederländische Van-Galen-Klasse | 98.1 x 9.5 |  | gcd
 rig 32 knots | 32 Knoten
@@ -2503,8 +2503,8 @@ Hermes (Vasilefs Georgios) | yar | 1938-03-03 | 1942-03-21 | took 1941-05, hit 1
 rig 32 knots | 32 Knoten
 arms 3x10.5cm s;2x3.7cm aa;6x2cm aa;4x53.3cm tt
 ? Two destroyers on the stocks at Horten in April 1940. Work went on slowly under German control, and neither was finished. First called ZN 4 and ZN 5. The model shows this kind of ship in the size of the class. | Zwei Zerstörer, die im April 1940 in Horten im Bau lagen. Unter deutscher Leitung ging die Arbeit langsam weiter, keiner wurde fertig. Sie hießen zuerst ZN 4 und ZN 5. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
-TA 7 | horten | 1941-05-29 | | took 1940-04, never, sabot 1944-04-27, scrap 1945
-TA 8 | horten | 1943-06-30 | | took 1940-04, never, no 1945, scrap 1956
+TA 7 | horten | 1941-05-29 | | took 1940-04, unfinished, sabot 1944-04-27, scrap 1945
+TA 8 | horten | 1943-06-30 | | took 1940-04, unfinished, no 1945, scrap 1956
 
 = destroyer | sleipner | Torpedo boat, Norwegian Sleipner class | Torpedoboot, norwegische Sleipner-Klasse | 74.1 x 7.8 |  | gct
 rig 30 knots | 30 Knoten
@@ -2559,8 +2559,8 @@ Krokodil (Hauk) | horten | 1902-06-03 | 1940 | no 1945, scrap 1947
 rig 34 knots | 34 Knoten
 arms 3x10.5cm s;2x3.7cm aa;9x2cm aa;6x53.3cm tt
 ? Six French boats taken unfinished in June 1940 and towed to Nantes. None was completed. TA 3 to TA 6 were never launched as far as the source says, so they have no page here. The model shows this kind of ship in the size of the class. | Sechs französische Boote, im Juni 1940 unfertig erbeutet und nach Nantes geschleppt. Keines wurde fertig. Für TA 3 bis TA 6 nennt die Quelle keinen Stapellauf, sie haben hier deshalb keine eigene Seite. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
-TA 1 | bret | 1940-03-12 | | took 1940-06, never, scut 1944-08-11, raised 1946-04-03, scrap 1952
-TA 2 | bret | 1940-05-23 | | took 1940-06, never, scut 1943-09-16, air 1944-08-11, scrap 1951
+TA 1 | bret | 1940-03-12 | | took 1940-06, unfinished, scut 1944-08-11, raised 1946-04-03, scrap 1952
+TA 2 | bret | 1940-05-23 | | took 1940-06, unfinished, scut 1943-09-16, air 1944-08-11, scrap 1951
 
 = destroyer | pomone | Torpedo boat, French La Melpomène class | Torpedoboot, französische La-Melpomène-Klasse | 80.7 x 8.0 |  | gca
 rig 35.5 knots | 35,5 Knoten
@@ -2627,7 +2627,7 @@ TA 40 (Pugnale) | crda | 1943-08-01 | 1944-10-17 | took 1943-09, blown 1945-05-0
 TA 41 (Lancia) | crda | 1944-05-07 | 1944-09-07 | took 1943-09, air 1945-02-17, blown 1945-05-01
 TA 42 (Alabarda) | crda | 1944-05-07 | 1944-09-27 | took 1943-09, air 1945-03-21
 TA 45 (Spica) | quar | 1944-01-30 | 1944-09-08 | took 1943-09, sunk 1945-04-13
-TA 46 (Fionda) | quar | 1944-01-31 | | took 1943-09, never, air 1945-02-20
+TA 46 (Fionda) | quar | 1944-01-31 | | took 1943-09, unfinished, air 1945-02-20
 TA 47 (Balestra) | quar | | | took 1943-09, never, hit 1945-02-20, yug 1949, scrap 1971
 
 = destroyer | ariete | Torpedo boat, Italian Spica class | Torpedoboot, italienische Spica-Klasse | 81.4 x 7.9 |  | gca
@@ -2658,7 +2658,7 @@ TA 43 (Beograd) | loirz | 1937-12-23 | 1944-01-17 | scut 1945-05-01
 rig 38.5 knots | 38,5 Knoten
 arms 3x10.5cm s;4x3.7cm aa;8x2cm aa;6x53.3cm tt
 ? An unfinished Italian destroyer. Three bombs hit her before she was ready. The model shows this kind of ship in the size of the class. | Ein unfertiger italienischer Zerstörer. Drei Bomben trafen ihn, bevor er fertig war. Das Modell zeigt diese Art Schiff in der Größe der Klasse.
-TA 33 (Squadrista) | orl | 1942-09-12 | | took 1943-09, never, air 1944-09-04
+TA 33 (Squadrista) | orl | 1942-09-12 | | took 1943-09, unfinished, air 1944-09-04
 
 = destroyer | usodimare | Destroyer, Italian Navigatori class | Zerstörer, italienische Navigatori-Klasse | 110.4 x 11.2 |  | gca
 rig 28 knots | 28 Knoten
@@ -2748,7 +2748,7 @@ arms 1x10.5cm s;2x3.7cm aa;10x2cm aa
 PA 1 | penh | 1940-10-16 | 1944-04-15 | took 1940-06, havre 1944-06-15
 PA 2 (Hallebarde) | penh | 1940-11-22 | 1943-11-10 | took 1940-06, havre 1944-06-15
 PA 3 | penh | 1940-11-29 | 1943 | took 1940-06, havre 1944-06-15
-PA 4 | penh | 1940-11-29 | | took 1940-06, never, sunk 1944-08
+PA 4 | penh | 1940-11-29 | | took 1940-06, unfinished, sunk 1944-08
 
 = cruiser | gazelle99 | Light cruiser, former Gazelle class | Kleiner Kreuzer, frühere Gazelle-Klasse | 105.0 x 12.2 |  | gcc
 rig 22.1 knots | 22,1 Knoten
