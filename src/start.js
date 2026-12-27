@@ -11,7 +11,7 @@ import {links} from './links.js'
 import {paintersAtWork,picture,turn} from './paintersAtWork.js'
 import {journeyGroups} from './startJourneys.js'
 import {startCities} from './startCities.js'
-import {startCastles} from './startCastles.js'
+import {mixCastles} from './startCastles.js'
 import {startComputers} from './startComputers.js'
 import {exhibits} from './exhibits.js'
 import {benches} from './workshop/list.js'
@@ -143,6 +143,8 @@ export function createStart(go){
   const q=s=>el.querySelector(s),input=q('input')
   const year=y=>number(Math.abs(y)).replace(/[.,]/g,'')+(y<0?t(' BCE',' v. Chr.'):t(' CE',' n. Chr.'))
   const still=matchMedia('(prefers-reduced-motion: reduce)')
+  // Chosen once, so that they stay when the language changes or the page is drawn again.
+  const shownCastles=mixCastles(castles3d)
   const painters=paintersAtWork(),today=startToday(discoveries())
   let archive,shown=0,flight=0
   // The open tab of each section, which stays when the language changes.
@@ -242,7 +244,7 @@ export function createStart(go){
     const castles=`<section class="wide cities3d row castles3d"><div class="head"><div>${title({name:t('Castles in 3D','Burgen in 3D'),to:links.castles})}
         <p>${t('Walk around great castles, see them grow stage by stage and cut them open to look into halls, cellars and stables.','Gehen Sie um große Burgen herum, sehen Sie zu, wie sie Stufe um Stufe wachsen, und schneiden Sie sie auf, um in Säle, Keller und Ställe zu blicken.')}</p></div>
         <nav aria-label="${t('More on castles','Mehr zu Burgen')}"><a href="${links.castles}">${t(`All ${castles3d.length} castles in 3D`,`Alle ${castles3d.length} Burgen in 3D`)}</a><a href="${links.history}?area=ã">${t(`${counted.castles} castles on the map`,`${counted.castles} Burgen auf der Karte`)}</a></nav></div>
-      <ol>${startCastles.map(id=>castles3d.find(c=>c.id===id)).map(c=>`<li><a href="${c.link}"><img src="${c.picture}" alt="" loading="lazy"><strong>${t(...c.name)}</strong><small>${spanText(c.years)}</small></a></li>`).join('')}</ol></section>`
+      <ol>${shownCastles.map(c=>`<li><a href="${c.link}"><img src="${c.picture}" alt="" loading="lazy"><strong>${t(...c.name)}</strong><small>${spanText(c.years)}</small></a></li>`).join('')}</ol></section>`
     const invention=event=>links.history+'?inventions='+encodeURIComponent(event)
     const engine=id=>links.history+'?specials='+id
     const engines=`<section class="wide cities3d row engines"><div class="head"><div>${title({name:t('Machines at work','Maschinen in Bewegung'),to:engine('running')})}

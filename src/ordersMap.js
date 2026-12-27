@@ -52,10 +52,10 @@ export function house({orders,list,chunks},id,i){
 // The buttons of the map, once they are there. The overview opens over them and answers to them.
 let desk,arrive
 const arrived=new Promise(done=>{arrive=done})
-/** Opens the overview: 'cards', 'tree', 'ways' or the key of an order. It needs no map. toMap() brings that once the overview leads to it. */
+/** Opens the overview: 'cards', 'houses', 'day', 'tree', 'ways' or the key of an order. It needs no map. toMap() brings that once the overview leads to it. */
 export async function openOverview(root,start,toMap){
   const [{openOrders},map]=await Promise.all([import('./ordersOverview.js'),facts()]),then=async act=>{await toMap();await arrived;act()}
-  return openOrders(root,{map,groups,colours:orderColours(map.orders,groups),show:k=>then(()=>desk.show(k)),visit:item=>then(()=>desk.visit(item))},start)
+  return openOrders(root,{map,groups,colours:orderColours(map.orders,groups),show:k=>then(()=>desk.show(k)),visit:item=>then(()=>desk.visit(item)),visitPlan:plan=>then(()=>desk.visitPlan(plan))},start)
 }
 const facts=()=>read('orders/map').then(data=>({total:data.total,dated:data.dated,orders:data.orders,best:data.best.map(([kind,first,last,lon,lat,name,german,text,about])=>({
   kind,first,last,spot:course([[lon,lat]]),
@@ -227,10 +227,10 @@ export function ordersMap(draw){
     }
     const overview=async start=>{
       try{
-        await (await import('./ordersOverview.js')).openOrders(host.closest('dialog')||document.body,{map,groups,colours,show:k=>desk.show(k),visit:item=>desk.visit(item)},start)
+        await (await import('./ordersOverview.js')).openOrders(host.closest('dialog')||document.body,{map,groups,colours,show:k=>desk.show(k),visit:item=>desk.visit(item),visitPlan:plan=>desk.visitPlan(plan)},start)
       }catch(error){console.error(error);all.textContent=german?'Übersicht nicht verfügbar':'Overview not available'}
     }
-    const all=button(make('div'),german?'Übersicht aller Orden':'Overview of all orders',()=>{leaving();overview('cards')})
+    const all=button(make('div'),german?'Museum der Mönche und Nonnen':'Museum of monks and nuns',()=>{leaving();overview('cards')})
     all.className='ordersOpen'
     for(const [id,[,en,de]] of Object.entries(groups)){
       const own=known.filter(([order])=>order[0]===id&&order[7]).sort(([a],[b])=>b[7]-a[7]),row=make('div','orderKeyRow'),b=button(row,'',()=>{
@@ -266,7 +266,8 @@ export function ordersMap(draw){
     choose(chosen,false)
     desk={choose,names:map.orders.map(order=>order[1]),
       show(k){choose(k);setTimeout(()=>about.scrollIntoView({block:'center'}),400)},
-      visit(item){choose(item.kind,false);api.setYears(item.first,item.last||2026);api.camera(...item.place.points,400)}}
+      visit(item){choose(item.kind,false);api.setYears(item.first,item.last||2026);api.camera(...item.place.points,400)},
+      visitPlan({span:[first,last],usual,view}){choose(-1);api.setYears(Math.max(first,usual-100),Math.min(last,usual));api.camera(...view)}}
     arrive()
     routes.controls(journeys,api)
   }

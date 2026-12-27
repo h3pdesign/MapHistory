@@ -8,7 +8,8 @@ data/orders.txt describes the orders. A house gets its order from P611, else fro
 descriptions. Eastern houses without an order go by country and church. Houses without an order show only if they have a date.
 data/orders-places.txt adds the best known houses with texts. Writes map.json and sites.json to public/orders, in the
 form of scripts/megaliths.py. Coordinates are steps in 1/10000 degree. data/orders-ways.txt tells what sets the orders apart,
-and overview.json holds it for src/ordersOverview.js with the number of houses founded in each century and in each country.
+and overview.json holds it for src/ordersOverview.js with the number of houses founded in each century and in each country,
+with the second figures of data/orders-habits.txt.
 """
 import json
 import math
@@ -294,6 +295,10 @@ def work(code, key):
         return ['Catholic Encyclopedia: Conceptionists', 'https://www.newadvent.org/cathen/04190c.htm']
     if code == 'Y':
         return ['New Catholic Encyclopedia: Religious Habit', NCE + 'religious-habit']
+    if code[0] == 'A' and code[1:].isdigit():
+        return ['Victoria and Albert Museum', 'https://collections.vam.ac.uk/item/O' + code[1:]]
+    if ' https://' in code:
+        return code.rsplit(' ', 1)
     name, item = WORKS[code] if code in WORKS else (f'Catholic Encyclopedia, volume {code[1:]}', VOLUMES[int(code[1:])])
     return [name, 'https://archive.org/details/' + item]
 
@@ -306,6 +311,13 @@ for s in kept:
         spread[s['key']][century(first_year(s['began']))] += 1
 for b in best:
     spread[b['key']][century(b['first'])] += 1
+# The second figure of an order: its name, the habit, the habit in words and the source.
+seconds = {}
+for line in (root / 'data/orders-habits.txt').read_text(encoding='utf-8').splitlines():
+    if line and not line.startswith('#'):
+        key, name, german, habit, words, kleid, code = [part.strip() for part in line.split('|')]
+        assert key in orders and key not in seconds and habit and words and kleid, line
+        seconds[key] = [[name, german], habit, [words, kleid], work(code, key)]
 ways = {}
 for line in (root / 'data/orders-ways.txt').read_text(encoding='utf-8').splitlines():
     if not line or line.startswith('#'):
@@ -318,7 +330,7 @@ for line in (root / 'data/orders-ways.txt').read_text(encoding='utf-8').splitlin
     ended = [0, 0] if end == '-' else [0, 3] if end == '?' else [int(end[1:]) * 100 - 10, 2] if end[0] == 'c' else [int(end), 1]
     ways[key] = [key, [[index[k.lstrip('~')], int(k[0] == '~')] for k in older.split()], [founder, german], ended, rule, life.replace(' ', ''), who, habit,
                  [words, kleid] if words else 0, work(code, key), [size, gross] if size else 0,
-                 sorted(spread[key].items()), [[k, n] for k, n in lands_of[key].most_common(6) if k]]
+                 sorted(spread[key].items()), [[k, n] for k, n in lands_of[key].most_common(6) if k], seconds.get(key, 0)]
 assert set(ways) == set(orders) - {'unknown'}, set(orders) ^ set(ways)
 (out / 'overview.json').write_text(json.dumps([ways[k] for k in orders if k in ways], ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
 if __name__ == '__main__':

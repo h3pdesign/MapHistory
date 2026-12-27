@@ -20,7 +20,7 @@ import {cityOf,sectionOf} from './links.js'
 import {startOrders} from './startOrders.js'
 import {startHistorians} from './startHistorians.js'
 import {museums} from './museums.js'
-import {startCastles} from './startCastles.js'
+import {mixCastles} from './startCastles.js'
 import {castles3d} from './castles/index.js'
 import {startComputers} from './startComputers.js'
 import {exhibits} from './exhibits.js'
@@ -133,9 +133,17 @@ test('every museum has a picture, both languages and links into the site',async(
   }
 })
 test('the castles, computers and benches on the start page exist, with a picture',async()=>{
-  const pictures=[...startCastles.map(id=>castles3d.find(c=>c.id===id)?.picture),...startComputers.map(([event])=>exhibits[event]?.picture),...benches.map(({id})=>`./science/labs/bench-${id}.webp`)]
+  const pictures=[...castles3d.map(c=>c.picture),...startComputers.map(([event])=>exhibits[event]?.picture),...benches.map(({id})=>`./science/labs/bench-${id}.webp`)]
   for(const picture of pictures){
     assert.ok(picture)
     await stat(new URL('../public/'+picture,import.meta.url))
   }
+})
+test('the castles on the start page come from many lands, each once, and change from visit to visit',()=>{
+  const lands=new Set(castles3d.map(c=>c.place[0])),mixes=Array.from({length:20},()=>mixCastles(castles3d))
+  for(const mix of mixes){
+    assert.equal(new Set(mix).size,14)
+    assert.equal(new Set(mix.map(c=>c.place[0])).size,Math.min(14,lands.size))
+  }
+  assert.ok(new Set(mixes.map(mix=>mix.map(c=>c.id).join())).size>15)
 })
