@@ -147,7 +147,7 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
   const stopTone=onTone(()=>{tint(tone);joined=false;request()})
 
   const settings={gain},sharp=phone?1536:2048
-  let painted,joined=false,landscape=false
+  let painted,joined=false,landscape=false,figures=true
   // Where troops stand the wood opens.
   const cw=160,ch=Math.round(cw*D/W),clearing=new Uint8Array(cw*ch),clearMap=new T.DataTexture(clearing,cw,ch,T.RedFormat)
   clearMap.minFilter=clearMap.magFilter=T.LinearFilter
@@ -172,7 +172,7 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
       }
     }
     grown=growth(scene,shared,{at,plan,cover:flat,photo,scene:look,phone})
-    if(photo)set(settings.gain,!!ground.uContours.value,landscape)
+    if(photo)set(settings.gain,!!ground.uContours.value,landscape,figures)
   }
 
   const kinds=new Set(),boats=units.some(([, type])=>type==='Ships')
@@ -227,6 +227,12 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
     const gun=gunSize(),close=man/inPixels(),gunPx=gun/inPixels()
     clearing.fill(0)
     men.begin()
+    if(!figures){
+      for(const v of view){v.yaw=v.front=null;if(v.gun>=0)armament.put(v.gun,null)}
+      men.end(false)
+      clearMap.needsUpdate=true
+      return
+    }
     units.forEach((_,i)=>{
       const v=view[i],s=play.state(i)
       if(!s){v.yaw=null;if(v.gun>=0)armament.put(v.gun,null);v.seen=0;v.front=null;return}
@@ -417,11 +423,11 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
     u.uEye.value.copy(camera.position)
     lightUp(t)
     march(t,real,jumped)
-    if(jumped){
+    if(jumped&&figures){
       smoke.clear();landing.length=0
       // What has burned and fired in the last seconds is already in the air.
       for(let k=phone?30:55;k>0;k--)battleFire(clock-k*.2,clock-(k-1)*.2)
-    }else if(!still||playing)battleFire(clock-real,clock)
+    }else if(figures&&(!still||playing))battleFire(clock-real,clock)
     smoke.flush()
     const coarse=zoomed()>2.4&&!steps[step].plain?0:1
     const simple=landscape&&steps[step].plain&&!ground.uContours.value
@@ -475,8 +481,13 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
   trackpad(canvas,{zoom,rotate:deg=>controls.rotateLeft(-deg*Math.PI/180),
     swipe:(dx,dy)=>{controls.rotateLeft(dx*Math.PI/h);controls.rotateUp(dy*Math.PI/h)}})
   canvas.ondblclick=()=>zoom(zoomed()>1.01?1/zoomed():2.5)
-  /** whole: the landscape, otherwise the historical map on the relief */
-  function set(gain,contours,whole=false){
+  /** whole: the landscape, otherwise the historical map on the relief. models: troops, guns and their fire */
+  function set(gain,contours,whole=false,models=true){
+    // Troops that come back stand in their places at once, with their smoke.
+    if(models&&!figures)lastT=null
+    if(!models&&figures){smoke.clear();landing.length=0}
+    figures=models
+    built?.show(models)
     settings.gain=gain
     terrain.update({gain,contours,shade:true,opacity:1})
     mesh.scale.set(unit,unit*gain,unit)
@@ -525,5 +536,5 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
   }
   return {project,resize,reset,zoom,zoomed,redraw:request,set,panMode,dispose,
     /** How high a unit stands, for the sign above it. */
-    tall:type=>type==='Artillery'?gunSize()*.55:manSize()*(type==='Cavalry'?1.9:type==='Ships'?2.4:1.3),gunPixels:()=>gunSize()/inPixels(),manPixels:()=>manSize()/inPixels()}
+    tall:type=>!figures?0:type==='Artillery'?gunSize()*.55:manSize()*(type==='Cavalry'?1.9:type==='Ships'?2.4:1.3),gunPixels:()=>gunSize()/inPixels(),manPixels:()=>manSize()/inPixels()}
 }

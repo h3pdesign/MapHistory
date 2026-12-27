@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {castleKit} from './kit.js'
+import {CLOSE,NEAR,plan,SIDE,survey} from './survey.js'
 
 // The picture of one castle. Stone, tiles and wood are painted by one shader from the kinds in kit.js. The land is a closed body
 // too, so a cut through castle and hill counts the faces behind the plane in the stencil: what lies in stone or earth there
@@ -91,26 +92,40 @@ float d=length(vAt.xz);
 vec2 plot=vAt.xz/vec2(92.,61.)+cloud(vAt.xz*.003)*4.;float tone=hash(floor(plot));vec2 e=min(fract(plot),1.-fract(plot));
 float field=smoothstep(330.,620.,d)*(1.-smoothstep(.05,.2,steep))*uFields;ink=mix(ink,mix(ink,mix(uGrass*.72,uDry*1.12,tone),.72),field);ink*=1.-field*.3*(1.-smoothstep(.0,.045,min(e.x,e.y)))*(1.-smoothstep(2000.,5000.,d));
 float grove=smoothstep(.56,.7,cloud(vAt.xz*.006+9.)*.7+soft(vAt.xz*.05)*.3)*smoothstep(280.,520.,d);ink=mix(ink,uTree*(.6+.8*soft(vAt.xz*.17)),grove*.8);
-air=mix(1.,air,.6);ink*=.78+.44*fine;bend+=vec3(soft(vAt.xz*2.3)-.5,0.,soft(vAt.zx*2.1+4.)-.5)*.5*(1.-smoothstep(40.,260.,length(vAt-cameraPosition)));
+vec4 lies=max(abs(vAt.x),abs(vAt.z))<uAround*.5?texture2D(uPlan,vAt.xz/uAround*vec2(1.,-1.)+.5):vec4(0.);
+ink=mix(ink,uTree*(.55+.5*mid),lies.b*.85*(1.-rocks));
+ink=mix(ink,uPath*(.8+.3*fine)*(.88+.24*mid),smoothstep(.35,.65,lies.r+(fine-.5)*.2)*.92);
+float wet=smoothstep(.4,.6,lies.g)*(1.-smoothstep(.1,.25,steep));
+air=mix(1.,air,.6);ink*=.78+.44*fine;
+if(wet>0.){float glance=pow(1.-max(normalize(cameraPosition-vAt).y,0.),4.);ink=mix(ink,mix(uWater*(.8+.4*mid),vec3(.55,.66,.74),glance*.8),wet);}
+bend+=(1.-wet*.8)*vec3(soft(vAt.xz*2.3)-.5,0.,soft(vAt.zx*2.1+4.)-.5)*.5*(1.-smoothstep(40.,260.,length(vAt-cameraPosition)));
 `
 /** Heights around a castle from its .dem: gives height(x, z) above level 0. */
 export function natural(buffer,zero){
-  const all=new Int16Array(buffer),read=(from,n,step)=>(x,z)=>{
-    const u=Math.max(0,Math.min(n-1.001,x/step+(n-1)/2)),v=Math.max(0,Math.min(n-1.001,z/step+(n-1)/2)),i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,g=(p,q)=>all[from+q*n+p]
+  const all=new Int16Array(buffer),read=(from,n,step,list=all)=>(x,z)=>{
+    const u=Math.max(0,Math.min(n-1.001,x/step+(n-1)/2)),v=Math.max(0,Math.min(n-1.001,z/step+(n-1)/2)),i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,g=(p,q)=>list[from+q*n+p]
     return ((g(i,j)*(1-a)+g(i+1,j)*a)*(1-b)+(g(i,j+1)*(1-a)+g(i+1,j+1)*a)*b)/10-zero
   }
-  const fine=read(0,FINE,STEP),far=read(FINE*FINE,FAR,WIDE),edge=(FINE-1)/2*STEP
-  return (x,z)=>{const d=Math.max(Math.abs(x),Math.abs(z)),k=Math.max(0,Math.min(1,(d-edge*.7)/(edge*.28)));return k<=0?fine(x,z):k>=1?far(x,z):fine(x,z)*(1-k)+far(x,z)*k}
+  const fine=read(0,FINE,STEP),far=read(FINE*FINE,FAR,WIDE),edge=(FINE-1)/2*STEP,HEAD=FINE*FINE+FAR*FAR
+  // Castles from a survey have a third, closer grid, stored as differences, see scripts/castle_survey.py.
+  let close,rim=(CLOSE-1)/2*NEAR
+  if(all.length>HEAD){const grid=new Int16Array(CLOSE*CLOSE);let sum=0;for(let i=0;i<grid.length;i++)grid[i]=sum+=all[HEAD+i];close=read(0,CLOSE,NEAR,grid)}
+  return (x,z)=>{
+    const d=Math.max(Math.abs(x),Math.abs(z)),k=Math.max(0,Math.min(1,(d-edge*.7)/(edge*.28)))
+    if(close&&d<rim){const c=Math.max(0,(d-rim*.8)/(rim*.2));return c?close(x,z)*(1-c)+fine(x,z)*c:close(x,z)}
+    return k<=0?fine(x,z):k>=1?far(x,z):fine(x,z)*(1-k)+far(x,z)*k
+  }
 }
 /** Builds a castle: sheets of triangles by years and the height of the ground. */
 export function raise(castle,buffer){
   const heights=buffer?natural(buffer,castle.zero):()=>0,ground=(x,z,year=castle.usual)=>castle.land(x,z,heights(x,z),year),kit=castleKit(castle.seed)
-  castle.build(kit,ground)
-  return {ground,sheets:[...kit.sheets.values()].filter(s=>s.n),count:kit.count()}
+  const data=buffer&&survey(buffer)
+  castle.build(kit,ground,data)
+  return {ground,around:data?.around,sheets:[...kit.sheets.values()].filter(s=>s.n),count:kit.count()}
 }
 
 export function castleStage(host,castle,buffer,{small=false,onPick,onMove}={}){
-  const {ground,sheets}=raise(castle,buffer),reach=castle.reach||150
+  const {ground,sheets,around}=raise(castle,buffer),reach=castle.reach||150
   const renderer=new T.WebGLRenderer({antialias:true,stencil:true,powerPreference:'high-performance'}),canvas=renderer.domElement
   renderer.localClippingEnabled=true;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false
   renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=castle.bright||.98
@@ -118,8 +133,9 @@ export function castleStage(host,castle,buffer,{small=false,onPick,onMove}={}){
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1.5,1,30000),air=castle.air||['#8fb4d6','#dfe3dd']
   scene.fog=new T.FogExp2(air[1],castle.haze||.000115)
   const heights=new T.WebGLRenderTarget(MAP,MAP,{type:T.HalfFloatType,format:T.RedFormat,minFilter:T.LinearMipmapLinearFilter,magFilter:T.LinearFilter,generateMipmaps:true})
-  const field=castle.field||[0,0,reach*2,reach*2],uniforms={uHeights:{value:heights.texture},uField:{value:new T.Vector4(...field)},uAir:{value:1},...Object.fromEntries(Object.entries({uGrass:'#686f4a',uDry:'#958c6c',uSoil:'#85725a',uRock:'#98907f',uTree:'#465137',...castle.soil}).map(([n,c])=>[n,{value:new T.Color(c)}])),uFields:{value:castle.fields??1}}
+  const field=castle.field||[0,0,reach*2,reach*2],uniforms={uHeights:{value:heights.texture},uField:{value:new T.Vector4(...field)},uAir:{value:1},...Object.fromEntries(Object.entries({uGrass:'#686f4a',uDry:'#958c6c',uSoil:'#85725a',uRock:'#98907f',uTree:'#465137',uPath:'#a3967c',uWater:'#4a6058',...castle.soil}).map(([n,c])=>[n,{value:new T.Color(c)}])),uFields:{value:castle.fields??1},uAround:{value:around?SIDE:0},uPlan:{value:null}}
   const keep=[],own=x=>{keep.push(x);return x}
+  if(around){const t=own(new T.CanvasTexture(plan(around,small?1024:2048)));t.anisotropy=8;uniforms.uPlan.value=t}
 
   // Light: a warm sun and the blue of the sky.
   const [east,high]=castle.sun||[232,38],sun=new T.DirectionalLight('#fff0d6',3.1),way=new T.Vector3(),c=castle.shade||[0,0,reach*1.25]
@@ -143,7 +159,7 @@ export function castleStage(host,castle,buffer,{small=false,onPick,onMove}={}){
   const parts={varyings:'\nvarying vec4 vInk;varying vec2 vWall;',head:'attribute vec4 ink;',vertex:'vInk=ink;vWall=wall;',paint:masonry}
   parts.head+='attribute vec2 wall;'
   const stone=own(painted(uniforms,parts)),inner=own(painted(uniforms,{...parts,room:true})),earth=own(painted(uniforms,{head:'',vertex:'',paint:land}))
-  earth.onBeforeCompile=(old=>s=>{old(s);s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 uGrass,uDry,uSoil,uRock,uTree;uniform float uFields;')})(earth.onBeforeCompile)
+  earth.onBeforeCompile=(old=>s=>{old(s);s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 uGrass,uDry,uSoil,uRock,uTree,uPath,uWater;uniform float uFields,uAround;uniform sampler2D uPlan;')})(earth.onBeforeCompile)
   inner.side=T.DoubleSide
   // Marks: 128 a room, 64 stone; the six bits below count.
   // Counting faces behind the plane, see above. The plane first writes its depth, which is wiped again before the picture.

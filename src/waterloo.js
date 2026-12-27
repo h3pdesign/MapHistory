@@ -140,6 +140,7 @@ export function createBattle(data,battles,choose){
         <label><input id="seaNames" type="checkbox" checked>Names</label>`:`
         <label>Relief <select id="battleGain">${[1,4,8,12,16].map(n=>`<option${n===data.gain?' selected':''}>${n}</option>`).join('')}</select>×</label>
         <label><input id="battleContours" type="checkbox">Contours</label>
+        <label><input id="battleModels" type="checkbox" checked>Models</label>
         <label><span>View</span> <select id="battleLand"><option value="map">Historical map</option><option value="land">Landscape</option></select></label>`}
       </div>
       <div class="detailControls">
@@ -688,10 +689,12 @@ export function createBattle(data,battles,choose){
   reset.onclick=()=>{terrain.reset();if(sea)get('#seaLook').value='follow'}
   // The historical map comes first; who prefers the landscape gets it in the next battle too.
   const kept='battle-ground'
-  function setRelief(){terrain.set(+get('#battleGain').value,get('#battleContours').checked,get('#battleLand').value==='land')}
+  function setRelief(){terrain.set(+get('#battleGain').value,get('#battleContours').checked,get('#battleLand').value==='land',get('#battleModels').checked)}
   if(!sea){
     try{if(localStorage.getItem(kept)==='land')get('#battleLand').value='land'}catch{}
+    try{if(localStorage.getItem('battle-models')==='off')get('#battleModels').checked=false}catch{}
     for(const id of ['#battleGain','#battleContours'])get(id).onchange=setRelief
+    get('#battleModels').onchange=()=>{setRelief();refresh();try{localStorage.setItem('battle-models',get('#battleModels').checked?'on':'off')}catch{}}
     get('#battleLand').onchange=()=>{setRelief();try{localStorage.setItem(kept,get('#battleLand').value)}catch{}}
   }
   // The guns are heard while the battle plays, in step with the shots that leave each battery on the map.
