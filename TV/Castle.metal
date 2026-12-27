@@ -122,7 +122,13 @@ else if(kind==17.){
   ink=mix(ink,float3(.72,.69,.62),frame*.8*there);ink=mix(ink,mix(float3(.035,.045,.055),float3(.2,.26,.32),tone*tone),pane*there);ink=mix(ink,float3(.62,.6,.54),pane*bar*there*.75);
   ink*=1.-smoothstep(.3,.9,wide)*.22;
 }
-else if(kind==16.){float w=cloud(vAt.xz*1.3);bend+=float3(w-.5,0.,soft(vAt.zx*1.7)-.5)*.35;ink*=.75+.5*w;}
+else if(kind==16.){
+  // Slow swell, short waves and the sky at a low angle; far off the waves lie flat, so that nothing flickers.
+  float2 p=vAt.xz;float3 eye=light.eye-vAt;float d=length(eye),calm=1.-smoothstep(90.,700.,d),swell=soft(p*float2(.05,.09)+cloud(p*.013)*2.),chop=soft(p*float2(.34,.6)+swell*2.),w=cloud(p*1.3);
+  ink*=.8+.2*cloud(p*.008)+.24*(swell-.5)+(.4*(chop-.5)+.3*(w-.5))*calm;
+  ink=mix(ink,float3(.44,.55,.61),min(.7,.03+.95*pow(1.-max(eye.y/d,0.),4.4))*(.8+.4*(chop*calm+swell*(1.-calm))));
+  bend+=float3(w+chop-1.,0.,soft(p.yx*1.7)-.5)*.3*calm;
+}
         colour=ink;
     }
     void ground() {

@@ -1,8 +1,9 @@
-import {surveyed} from './survey.js'
+import {inValley} from './valley.js'
+import town from './towns/sterrenberg.js'
 import {face,facesOf,mason} from './facade.js'
 import {roofer,turned} from './roofs.js'
 import {battler,front} from './battlements.js'
-import {arc,CLOTH,frame,grow,LEAVES,PLAIN,PLASTER,rect,RUBBLE,SLATE,TIMBER,WATER,within,WOOD} from './kit.js'
+import {arc,CLOTH,frame,grow,LEAVES,PLAIN,PLASTER,rect,RUBBLE,SLATE,TIMBER,within,WOOD} from './kit.js'
 
 // Two castles on one ridge, Sterrenberg in the north-west and Liebenstein in the south-east. The survey knows plain blocks here: all is drawn by hand on the measured heights, after photographs and the plan of 1914.
 const STONE='#a39a88',BROWN='#8f8576',CAP='#b5ab98',LEAD='#7c8287',ROOF='#4d535b',WHITE='#ece9e1',ROSE='#a5665a',TIMBERS='#7d705f'
@@ -138,15 +139,13 @@ function draw(k,ground){
   })
 }
 const skip=[[-90,-69],[-75,-75],[-110,-60],[-117,-62],[-117,-75],[52,80],[57,72],[64,68],[60.4,78.8],[71,90],[67,84.8],[90.7,97],[107,72],[78,41],[73,27],[67.6,26.4],[-74.5,-71.2],[88,73],[95,69]].map(([x,z])=>[x,z,{skip:true}])
-// The Rhine below, 1.4 km around, from OpenStreetMap; the measured land ends at 250 m.
-const RIVER=[[870,1400],[805,1275],[761,1150],[725,1077],[673,996],[604,918],[468,815],[179,474],[114,413],[-269,82],[-426,-21],[-475,-40],[-550,-85],[-613,-139],[-743,-278],[-816,-386],[-850,-461],[-908,-554],[-959,-621],[-1033,-916],[-1090,-1049],[-1144,-1211],[-1221,-1400],[-1400,-1400],[-1400,-1122],[-1357,-1013],[-1312,-727],[-1285,-659],[-1264,-550],[-1226,-443],[-1023,-121],[-889,-1],[-195,475],[-76,565],[44,680],[144,797],[256,964],[508,1400]]
 const WARDS=[[[-141,-82],[-124,-58],[-101,-50],[-60,-26],[-38,-3],[-12,-4],[-12,-20],[-20,-28],[-46,-50],[-66,-84],[-92,-100]],[[42,74],[53,48],[64,19],[88,30],[96,48],[118,64],[116,82],[98,104],[44,90]]]
-export const castle=surveyed({
+export const castle=inValley(town,{river:-84.4},{
   id:'sterrenberg',name:['Sterrenberg and Liebenstein','Sterrenberg und Liebenstein'],place:['Germany','Deutschland'],spot:[7.6344,50.2133],zero:150,survey:140,office:'rp',park:140,themes:[['g',['History of Germany','Geschichte Deutschlands']]],
   look:{wall:[STONE,RUBBLE],trim:CAP,roof:[ROOF,SLATE],chimneys:false,finial:0,parts:skip},
-  clear:(x,z)=>within(RIVER,x,z)||WARDS.some(r=>within(r,x,z)),woods:[380,.1],mini:{view:[[-10,60,0],200,14,260],foot:20},
+  clear:(x,z)=>WARDS.some(r=>within(r,x,z)),mini:{view:[[-10,60,0],200,14,260],foot:20},
   soil:{uGrass:'#5a693b',uDry:'#747649',uSoil:'#84765f',uRock:'#7d7468',uTree:'#4c6033',uPath:'#a99e88',uWater:'#4f6558'},
-  more:(k,ground)=>k.using({ink:STONE,kind:RUBBLE},()=>{draw(k,ground);k.using({ink:'#4f655f',kind:WATER,loose:true},()=>k.lid(RIVER,-85.5))}),
+  more:(k,ground)=>k.using({ink:STONE,kind:RUBBLE},()=>{draw(k,ground)}),
   about:['Heights of walls, roofs and ground come from the official survey of today and from its aerial picture. Keeps, houses, shield walls, gates, windows and terraces of both castles are drawn by hand after photographs from the Rhine, the ridge and the air, and after a plan of 1914, to about half a metre. The sides of Liebenstein towards the hill and the backs of the small houses are partly estimated, and the rooms are not shown.','Die Höhen von Mauern, Dächern und Gelände stammen aus der amtlichen Vermessung von heute und ihrem Luftbild. Bergfriede, Häuser, Schildmauern, Tore, Fenster und Terrassen beider Burgen sind von Hand nach Fotografien vom Rhein, vom Bergrücken und aus der Luft sowie nach einem Grundriss von 1914 gezeichnet, auf etwa einen halben Meter genau. Die Bergseiten von Liebenstein und die Rückseiten der kleinen Häuser sind teilweise geschätzt, die Räume fehlen.'],
   stages:[[2025,['Today','Heute'],['Sterrenberg was restored from 1968 on. Liebenstein is a ruin with a hotel in its dwelling tower.','Sterrenberg wurde ab 1968 wiederhergestellt. Liebenstein ist eine Ruine mit einem Hotel im Wohnturm.']]],
   home:[[-10,62,5],215,14,250],

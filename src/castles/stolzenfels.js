@@ -1,4 +1,5 @@
-import {surveyed} from './survey.js'
+import {inValley} from './valley.js'
+import town from './towns/stolzenfels.js'
 import {face,facesOf,mason,side} from './facade.js'
 import {roofer,turned} from './roofs.js'
 import {arc,CLOTH,DARK,frame,grow,LEAVES,PAVING,PLAIN,PLASTER,rect,RUBBLE,SLATE} from './kit.js'
@@ -149,10 +150,10 @@ function draw(k,ground){
   loose('#a99c88',PAVING,()=>k.lid(turned([[-5.2,-14.6],[1.4,-15.4],[5,-6.4],[9.6,5],[7.6,8],[4,9.8],[-4.2,9.8],[-7,17],[-4.6,5]]),12.1))
 }
 const skip=[[-.5,12.5],[-2,14],[9,33],[8,25],[27,-5],[23,-3.5],[32.5,-6],[31.8,-3.7],[7,-15],[10.8,4.6],[12.5,-2],[19,-2.5],[14,12],[13,6],[9.5,15],[14.5,6],[8.6,-3.2],[17.6,2],[10.8,-25],[15.6,-5],[-9.5,2],[-10,12],[-11,-11],[-5.7,-12.8]].map(([x,z])=>[x,z,{skip:true}])
-export const castle=surveyed({
+export const castle=inValley(town,{river:-67.4},{
   id:'stolzenfels',name:['Stolzenfels Castle','Schloss Stolzenfels'],place:['Germany','Deutschland'],spot:[7.59206,50.30308],zero:130,survey:110,office:'rp',park:70,themes:[['g',['History of Germany','Geschichte Deutschlands']]],
   look:{wall:[CREAM,PLASTER],trim:PALE,roof:[COPPER,SLATE],chimneys:false,finial:0,parts:skip},
-  clear:(x,z)=>x>-24&&x<41&&z>-54&&z<47&&!(x>30&&z<-12),woods:[380,.15],mini:{view:[[10,16,-4],70,14,150],foot:0},
+  clear:(x,z)=>x>-24&&x<41&&z>-54&&z<47&&!(x>30&&z<-12),mini:{view:[[10,16,-4],70,14,150],foot:0},
   soil:{uGrass:'#5a693b',uDry:'#747649',uSoil:'#84765f',uRock:'#8d8375',uTree:'#465a30',uPath:'#b9ae99',uWater:'#4f6558'},
   more:(k,ground)=>k.using({ink:CREAM,kind:PLASTER},()=>draw(k,ground)),
   about:['Outlines, heights and ground come from the official 3D survey of today. Walls, towers, battlements, windows, chapel and terraces are drawn by hand after photographs from the Rhine side and from the air, to about half a metre. The sides towards the hill and the inner court are estimated, and the rooms are not shown.','Umrisse, Höhen und Gelände stammen aus der amtlichen 3D-Vermessung von heute. Mauern, Türme, Zinnen, Fenster, Kapelle und Terrassen sind von Hand nach Fotografien von der Rheinseite und aus der Luft gezeichnet, auf etwa einen halben Meter genau. Die Seiten zum Berg und zum inneren Hof sind geschätzt, die Räume fehlen.'],

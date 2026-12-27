@@ -1,8 +1,9 @@
-import {surveyed} from './survey.js'
+import {inValley} from './valley.js'
+import town from './towns/katz.js'
 import {face,facesOf,mason} from './facade.js'
 import {roofer,turned} from './roofs.js'
 import {battler,front} from './battlements.js'
-import {arc,DARK,frame,LEAVES,PLAIN,rect,RUBBLE,SLATE,WATER,within} from './kit.js'
+import {arc,DARK,frame,LEAVES,PLAIN,rect,RUBBLE,SLATE} from './kit.js'
 
 // The survey joins keep, palace and north range to one flat block: all is drawn by hand on the measured heights, after photographs and the plan of the castle.
 const STONE='#9b8777',DARKER='#7e7164',PALE='#b0a695',LIGHT='#c0a78f',ROOF='#535a62',WOODEN='#8a3a33',WHITE='#ebe8e0',FRAME='#cbb9a4'
@@ -95,14 +96,12 @@ function draw(k,ground){
   })
 }
 const skip=[[36,6],[29,12],[34,10],[24,6],[13.5,-1],[-6,4],[4,-13],[10,-18],[-10,6],[17,-7],[18.6,-4],[12,-20],[2,11],[16,5]].map(([x,z])=>[x,z,{skip:true}])
-// The rivers below, 1.4 km around, from OpenStreetMap; the measured land ends at 250 m.
-const RIVER=[[-1400,-789],[-1358,-670],[-1334,-634],[-1309,-617],[-1286,-537],[-1280,-450],[-1262,-393],[-1252,-391],[-1256,-369],[-1110,-157],[-1095,-150],[-1077,-164],[-1063,-212],[-1065,-248],[-1225,-450],[-1221,-474],[-1043,-264],[-945,-171],[-808,-64],[-617,51],[-612,66],[-598,73],[-606,83],[-592,108],[-515,174],[-448,215],[-433,208],[-356,267],[-350,259],[-163,382],[-73,459],[-57,489],[-40,569],[-39,650],[-90,1000],[-87,1090],[-69,1201],[-36,1300],[14,1400],[233,1400],[178,1223],[155,1087],[162,968],[207,682],[208,556],[235,609],[235,679],[185,1055],[203,1199],[220,1248],[240,1241],[331,836],[312,716],[283,611],[206,444],[102,286],[40,208],[-35,145],[-167,69],[-349,-72],[-397,-103],[-464,-127],[-464,-138],[-700,-291],[-830,-393],[-956,-521],[-1090,-698],[-1120,-757],[-1151,-789],[-1230,-986],[-1245,-1049],[-1271,-1107],[-1296,-1134],[-1308,-1204],[-1324,-1236],[-1378,-1294],[-1400,-1352]]
-export const castle=surveyed({
+export const castle=inValley(town,{river:-81.9},{
   id:'katz',name:['Katz Castle','Burg Katz'],place:['Germany','Deutschland'],spot:[7.72397,50.15207],zero:150,survey:80,office:'rp',park:70,themes:[['g',['History of Germany','Geschichte Deutschlands']]],
   look:{wall:[STONE,RUBBLE],trim:FRAME,roof:[ROOF,SLATE],chimneys:false,finial:0,parts:skip},
-  clear:(x,z)=>within(RIVER,x,z)||x>-32&&x<46&&z>-17&&z<34||x>-10&&x<34&&z>-30&&z<0,woods:[380,.1],mini:{view:[[2,18,0],212,12,150],foot:-14},
+  clear:(x,z)=>x>-32&&x<46&&z>-17&&z<34||x>-10&&x<34&&z>-30&&z<0,mini:{view:[[2,18,0],212,12,150],foot:-14},
   soil:{uGrass:'#5a693b',uDry:'#747649',uSoil:'#84765f',uRock:'#8b7c6c',uTree:'#465a30',uPath:'#a99e88',uWater:'#4f6558'},
-  more:(k,ground)=>k.using({ink:STONE,kind:RUBBLE},()=>{draw(k,ground);k.using({ink:'#4f655f',kind:WATER,loose:true},()=>k.lid(RIVER,-83))}),
+  more:(k,ground)=>k.using({ink:STONE,kind:RUBBLE},()=>{draw(k,ground)}),
   about:['Heights of walls, roofs and ground come from the official survey of today and from its aerial picture. Keep, palace, turrets, loggia, windows, roofs and walls are drawn by hand after photographs from the Rhine, from Sankt Goar, the valley and the hill, and after a plan on the site, to about half a metre. The inner court is estimated, and the rooms are not shown.','Die Höhen von Mauern, Dächern und Gelände stammen aus der amtlichen Vermessung von heute und ihrem Luftbild. Bergfried, Palas, Türme, Loggia, Fenster, Dächer und Mauern sind von Hand nach Fotografien vom Rhein, aus Sankt Goar, vom Tal und vom Berg sowie nach einem Plan vor Ort gezeichnet, auf etwa einen halben Meter genau. Der Innenhof ist geschätzt, die Räume fehlen.'],
   stages:[[2025,['Today','Heute'],['Rebuilt from 1896 to 1899 around the broken keep.','Von 1896 bis 1899 um den zerstörten Bergfried wieder aufgebaut.']]],
   home:[[4,19,0],210,12,135],

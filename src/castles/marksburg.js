@@ -1,4 +1,5 @@
-import {surveyed} from './survey.js'
+import {inValley} from './valley.js'
+import town from './towns/marksburg.js'
 import {face,facesOf,mason,side} from './facade.js'
 import {roofer,turned} from './roofs.js'
 import {arc,DARK,frame,grow,LEAVES,PAVING,PLAIN,PLASTER,RUBBLE,SLATE,WOOD,rect} from './kit.js'
@@ -140,12 +141,12 @@ function draw(k,ground){
 // Every measured house without the windows by rule.
 const bare=[[-18,-28],[-24.5,-9.5],[-21,-2],[-24,-3],[-44,1],[-35,-4],[-8,-44],[17.6,38],[10,-42],[4,-25],[-2.5,-20],[-5,-31],[2,-44],[11,-50],[-9,-22],[-63,-13],[-60,-3],[-65,-11],[-66,-21],[-61,-28],[-22.5,29.5],[-22.5,27.5],[-21,14],[25,60]].map(([x,z])=>[x,z,{windows:null}])
 const skip=[[-32,10],[-28.7,11.3],[-49,5.7],[-30,27.5],[-21.9,29.4],[-49,-11]].map(([x,z])=>[x,z,{skip:true}])
-export const castle=surveyed({
+export const castle=inValley(town,{river:-86.6},{
   id:'marksburg',name:['Marksburg','Marksburg'],place:['Germany','Deutschland'],spot:[7.6495,50.272],zero:150,survey:110,office:'rp',park:70,themes:[['g',['History of Germany','Geschichte Deutschlands']]],
   look:{wall:[CREAM,PLASTER],trim:'#6b5a4c',roof:[ROOF,SLATE],chimneys:false,finial:0,parts:[...bare,...skip,
     [-35,-4,{wall:[BROWN,RUBBLE]}],[-44,1,{paint:(x,y,z)=>z<2&&x<-43?[BROWN,RUBBLE]:null}],[-24.5,-9.5,{}],[-21,0,{wall:[GREY,PLASTER]}],
     [-66,-21,{wall:[STONE,RUBBLE],eaves:0}],[-61,-28,{wall:[STONE,RUBBLE],eaves:0}],[-18,-28,{wall:[STONE,RUBBLE],eaves:0}],[-8,-44,{wall:[STONE,RUBBLE],eaves:0}],[2,-44,{wall:[STONE,RUBBLE],eaves:0}],[-5,-31,{wall:[STONE,RUBBLE]}],[4,-25,{wall:[STONE,RUBBLE]}],[-2.5,-20,{wall:[STONE,RUBBLE],eaves:0}],[-9,-22,{wall:[STONE,RUBBLE],eaves:0}],[25,60,{wall:['#b9ab95',PLASTER]}]]},
-  clear:(x,z)=>x>-77&&x<24&&z>-52&&z<45&&!(x>-13&&x<16&&z>-12&&z<28&&x+z*.2>-6),woods:[320,.15],mini:{view:[[-34,56,8],225,16,175],foot:20},
+  clear:(x,z)=>x>-77&&x<24&&z>-52&&z<45&&!(x>-13&&x<16&&z>-12&&z<28&&x+z*.2>-6),mini:{view:[[-34,56,8],225,16,175],foot:20},
   soil:{uGrass:'#5a693b',uDry:'#747649',uSoil:'#84765f',uRock:'#8d8375',uTree:'#465a30',uPath:'#b9ae99',uWater:'#4f6558'},
   more:(k,ground)=>k.using({ink:CREAM,kind:PLASTER},()=>draw(k,ground)),
   about:['Outlines, roofs, heights and ground come from the official 3D survey of today. Towers, turrets, windows, friezes and colours are drawn by hand after photographs from all sides, to about half a metre; the outer walls follow the measured surface and the plan of Ferdinand Luthmer of 1914. The sides towards the inner court and parts of the way up are estimated, and the rooms are not shown.','Umrisse, Dächer, Höhen und Gelände stammen aus der amtlichen 3D-Vermessung von heute. Türme, Türmchen, Fenster, Friese und Farben sind von Hand nach Fotografien von allen Seiten gezeichnet, auf etwa einen halben Meter genau; die äußeren Mauern folgen der gemessenen Oberfläche und dem Grundriss von Ferdinand Luthmer von 1914. Die Seiten zum inneren Hof und Teile des Aufgangs sind geschätzt, die Räume fehlen.'],

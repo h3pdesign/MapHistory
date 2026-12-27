@@ -1,8 +1,10 @@
-import {pave,surveyed} from './survey.js'
+import {inValley} from './valley.js'
+import town from './towns/andernach.js'
+import {pave} from './survey.js'
 import {face,mason} from './facade.js'
 import {roofer,turned} from './roofs.js'
 import {battler,front} from './battlements.js'
-import {arc,ASHLAR,frame,LEAVES,PLAIN,PLASTER,rect,RUBBLE,SLATE,WATER} from './kit.js'
+import {arc,ASHLAR,frame,LEAVES,PLAIN,PLASTER,rect,RUBBLE,SLATE} from './kit.js'
 
 // Town Castle of Andernach. Drawn by hand on the measured outlines and heights, after photographs from the town, the court, the moat and the square in the north.
 const TUFF='#c4ad8c',DARK='#7d7265',TRIM='#cdb794',BASALT='#4b4a49',ROOF='#565d66',CREAM='#d6cbb5',FRAME='#4a4541'
@@ -66,13 +68,12 @@ function draw(k,ground,p,data){
   for(const [x,z,h,ink] of [[25.5,1,14,'#5d7d38'],[31,-3,13,'#6d8a3a'],[-45,-21,11,'#5d7d38'],[-60,-30,18,'#3f5f3a'],[-70,28,17,'#4a6a38'],[-1,21.5,4,'#6d8a3a'],[-11,21,4,'#7a9440']])p.tree(x,z,{kind:'round',h,ink})
   for(const [x,z,b,c] of [[-10,3,200,'#8a4a4a'],[-6,-8,120,'#4f6a86'],[15,-5,250,'#7a5f86'],[-26,-6,80,'#4f6a5a']])p.person(x,z,b,{coat:c})
 }
-const RIVER=[[-1500,-798],[-1290,-727],[-1161,-657],[-1007,-538],[-954,-485],[-846,-413],[-614,-332],[-498,-309],[-432,-312],[-425,-341],[-320,-322],[-74,-301],[178,-306],[1121,-403],[1254,-429],[1262,-441],[1287,-435],[1370,-446],[1404,-460],[1500,-467],[1500,-713],[1316,-713],[1078,-681],[601,-665],[503,-650],[432,-622],[397,-587],[85,-558],[-201,-584],[-286,-578],[-491,-625],[-555,-613],[-738,-685],[-1004,-869],[-1386,-1094],[-1500,-1178]]
-export const castle=surveyed({
+export const castle=inValley(town,{river:-6.6},{
   id:'andernach',name:['Town Castle, Andernach','Stadtburg Andernach'],place:['Andernach, Germany','Andernach, Deutschland'],spot:[7.40513,50.43918],zero:60,survey:80,office:'rp',park:70,themes:[['g',['History of Germany','Geschichte Deutschlands']]],
   look:{wall:['#d2c4ac',PLASTER],trim:'#8d8069',roof:['#5b6068',SLATE],finial:0,without:[[-36,-17.5],[1,-17.5],[1,2],[-12,32],[-36,32]]},
-  clear:(x,z)=>x>-95&&x<60&&z>-75&&z<75||z<-300,woods:[120,.03],mini:{view:[[-8,12,4],120,20,110],foot:-1},
+  clear:(x,z)=>x>-95&&x<60&&z>-75&&z<75||z<-300,mini:{view:[[-8,12,4],120,20,110],foot:-1},
   soil:{uGrass:'#6f8a45',uDry:'#87865a',uSoil:'#8c7c66',uRock:'#8d8374',uTree:'#4c6433',uPath:'#aea191',uWater:'#4f6558'},
-  more:(k,ground,p,data)=>k.using({ink:TUFF,kind:RUBBLE},()=>{draw(k,ground,p,data);k.using({ink:'#546a62',kind:WATER,loose:true},()=>k.lid(RIVER,-8.4))}),
+  more:(k,ground,p,data)=>k.using({ink:TUFF,kind:RUBBLE},()=>{draw(k,ground,p,data)}),
   about:['Outlines and heights of towers, walls and ground come from the official survey of today and from its aerial picture. Keep, great hall, powder tower and walls are drawn by hand after photographs from the town, the court, the moat and the square in the north, to about half a metre. The openings in the hall and the wall walk are real holes. The houses around keep their measured shape without details.','Umrisse und Höhen von Türmen, Mauern und Gelände stammen aus der amtlichen Vermessung von heute und ihrem Luftbild. Bergfried, Palas, Pulverturm und Mauern sind von Hand nach Fotografien von der Stadtseite, aus dem Hof, dem Graben und vom Platz im Norden gezeichnet, auf etwa einen halben Meter genau. Die Öffnungen im Palas und im Wehrgang sind echte Löcher. Die Häuser ringsum behalten ihre gemessene Form ohne Einzelheiten.'],
   stages:[[2025,['Today','Heute'],['The ruin with its restored towers, in the garden of the old moat.','Die Ruine mit ihren restaurierten Türmen, im Garten des alten Grabens.']]],
   home:[[-10,11,4],110,18,85],

@@ -1,4 +1,6 @@
-import {pave,surveyed} from './survey.js'
+import {inValley} from './valley.js'
+import town from './towns/sayn.js'
+import {pave} from './survey.js'
 import {face,mason} from './facade.js'
 import {roofer,turned} from './roofs.js'
 import {battler,front} from './battlements.js'
@@ -89,10 +91,10 @@ function draw(k,ground,p,data){
   for(const [x,z,h,ink] of [[82,-15,14,'#4f6f35'],[91,-14.6,14.6,'#54743a'],[105,-16.4,13.6,'#4f6f35'],[112,-15.4,12.8,'#587a3b'],[76.6,-55.4,12,'#54743a'],[99.6,-56.4,16,'#4f6f35'],[53,0,10,'#5d7d38'],[128,-47,9,'#6d8a3a'],[-146,14,15,'#54703a'],[-150,-8,17,'#4f6a35'],[-136,40,7,'#6d8a3a'],[-142,76,13,'#54703a'],[-92,68,8,'#5d7d38']])p.tree(x,z,{kind:'round',h,ink});for(const [x,z] of [[-117.4,16],[-118,20],[-97.6,40.6],[-95.6,42.4]])p.tree(x,z,{kind:'crown',h:1.9,ink:'#5d7d38'})
   for(const [x,z,b,c] of [[108,-30,250,'#4f6a86'],[109.2,-29.2,240,'#8a4a4a'],[86,-34,110,'#4f6a5a'],[-105,40,200,'#7a5f86'],[-103.8,40.4,210,'#5a6a7a']])p.person(x,z,b,{coat:c})
 }
-export const castle=surveyed({
+export const castle=inValley(town,{river:-1000},{
   id:'sayn',name:['Sayn Castle and Palace','Burg und Schloss Sayn'],place:['Bendorf, Germany','Bendorf, Deutschland'],spot:[7.5784,50.4388],zero:100,survey:150,office:'rp',park:160,themes:[['g',['History of Germany','Geschichte Deutschlands']]],
   look:{wall:['#d8cdb8',PLASTER],trim:'#8d8069',roof:['#5e6067',SLATE],finial:0,dormers:false,eaves:(x,y,z)=>x<-30&&z<95?.32:0,without:[[-118,6],[-100,6],[-93,36],[40,-40],[40,-62],[158,-62],[158,-8],[60,0],[-49,46.5],[-49.3,47.7],[-86,49],[-92,64],[-108,64],[-108,46],[-118,30]]},
-  clear:(x,z)=>x>38&&x<156&&z>-58&&z<9||x>-170&&x<-76&&z>-14&&z<70||x>-88&&x<40&&z>-13&&z<20||x<-30&&z>20&&z<120&&x>-190,woods:[280,.2],mini:{view:[[20,14,-10],215,16,250],foot:-23},
+  clear:(x,z)=>x>38&&x<156&&z>-58&&z<9||x>-170&&x<-76&&z>-14&&z<70||x>-88&&x<40&&z>-13&&z<20||x<-30&&z>20&&z<120&&x>-190,mini:{view:[[20,14,-10],215,16,250],foot:-23},
   soil:{uGrass:'#6b8745',uDry:'#87865a',uSoil:'#8c7c66',uRock:'#8d8374',uTree:'#4c6433',uPath:'#b8ac96',uWater:'#4f6558'},
   more:(k,ground,p,data)=>k.using({ink:STONE,kind:RUBBLE},()=>draw(k,ground,p,data)),
   about:['Outlines and heights of walls, roofs and ground come from the official survey of today and from its aerial picture. The palace, the gate tower, the keep and the ruins are drawn by hand after photographs from the park, the court, the valley and the air, to about half a metre. Trees hide much of the ruins on the ridge, the northern side of the castle and the back of the palace: there, tops of walls and openings are estimated. The rooms are not shown.','Umrisse und Höhen von Mauern, Dächern und Gelände stammen aus der amtlichen Vermessung von heute und ihrem Luftbild. Schloss, Torturm, Bergfried und Ruinen sind von Hand nach Fotografien vom Park, aus dem Hof, aus dem Tal und aus der Luft gezeichnet, auf etwa einen halben Meter genau. Bäume verdecken große Teile der Ruinen auf dem Grat, die Nordseite der Burg und die Rückseite des Schlosses: Mauerkronen und Öffnungen sind dort geschätzt. Die Räume sind nicht gezeigt.'],

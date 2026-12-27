@@ -1,8 +1,9 @@
-import {surveyed} from './survey.js'
+import {inValley} from './valley.js'
+import town from './towns/heimburg.js'
 import {face,facesOf,mason} from './facade.js'
 import {roofer,turned} from './roofs.js'
 import {battler,front} from './battlements.js'
-import {arc,frame,grow,LEAVES,PLAIN,rect,RUBBLE,SLATE,WATER,within,WOOD} from './kit.js'
+import {arc,frame,grow,LEAVES,PLAIN,rect,RUBBLE,SLATE,WOOD} from './kit.js'
 
 // The Heimburg above Niederheimbach, also called Hohneck. All walls and houses are drawn by hand on the measured heights, after photographs from the hills, the river and the air.
 const STONE='#998d7c',PALE='#aa9e8c',TRIM='#a08a70',ROOF='#4c535d',FRAME='#d3bd94',WHITE='#eeece6'
@@ -71,13 +72,12 @@ function draw(k,ground,p){
   for(const [x,z,h,ink] of [[-8,-7.4,5.4,'#6b8a3c'],[-5.6,-9,4.6,'#7a9544'],[10.4,-9,5,'#5f7a38'],[13,-7.4,5,'#6b8a3c'],[1.6,-9,2,'#6f8a40'],[-6.6,22,5.4,'#8a9a5c'],[-28,-5,5,'#6b8a3c'],[-24,30,7,'#5f7a38'],[16,-22,11,'#6f8a40'],[30,14,8,'#7aa03a'],[24,22,7,'#5f7a38']])p.tree(x,z,{kind:h>3?'crown':'bush',h,ink})
   p.person(-14,6,110,{coat:'#4f6a86'});p.person(8,-3,200,{coat:'#8a5a4a'})
 }
-const RIVER=[[-18,-878],[-328,-981],[-336,-973],[-374,-969],[-399,-985],[-446,-995],[-549,-1088],[-761,-1208],[-979,-1400],[-1400,-1400],[-1400,-1169],[-1253,-1066],[-1200,-1054],[-1156,-1012],[-1155,-992],[-1091,-907],[-869,-756],[-536,-561],[-353,-481],[-324,-448],[-111,-300],[-29,-224],[175,61],[393,277],[509,406],[626,563],[647,568],[671,636],[722,715],[830,841],[947,953],[1080,1058],[1400,1273],[1400,545],[1351,498],[1180,372],[1145,337],[1081,231],[1000,67],[841,-143],[813,-206],[745,-321],[687,-401],[479,-604],[421,-645],[413,-642],[255,-733],[240,-752]],ISLE=[[596,-15],[461,-86],[237,-310],[172,-412],[134,-486],[124,-529],[251,-473],[314,-432],[476,-294],[521,-246],[589,-142],[755,54],[788,138],[834,201],[1083,449],[1212,557],[1318,682],[1331,739],[1324,745],[1288,717],[1140,583],[1080,484],[990,380]]
-export const castle=surveyed({
+export const castle=inValley(town,{river:-25.8},{
   id:'heimburg',name:['Heimburg','Heimburg'],place:['Niederheimbach, Germany','Niederheimbach, Deutschland'],spot:[7.8065,50.034],zero:100,survey:110,office:'rp',park:90,themes:[['g',['History of Germany','Geschichte Deutschlands']]],
   look:{wall:['#e6dfd0',PLAIN],trim:FRAME,roof:['#5d5a58',SLATE],finial:0,without:[[-42,8],[-13,-14],[7,-24],[14,-24],[38,-8],[38,6],[20,30],[-28,36],[-42,28]]},
-  clear:(x,z)=>within(RIVER,x,z)&&!within(ISLE,x,z)||x>-44&&x<37&&z>-28&&z<35||x>14&&x<70&&z>6&&z<58,woods:[420,.1],mini:{view:[[8,14,0],310,14,110],foot:3},
+  clear:(x,z)=>x>-44&&x<37&&z>-28&&z<35||x>14&&x<70&&z>6&&z<58,mini:{view:[[8,14,0],310,14,110],foot:3},
   soil:{uGrass:'#6b7a40',uDry:'#7f7d50',uSoil:'#8b7a60',uRock:'#7d7468',uTree:'#4c6033',uPath:'#b3a68e',uWater:'#4f6558'},
-  more:(k,ground,p)=>k.using({ink:STONE,kind:RUBBLE},()=>{draw(k,ground,p);k.using({ink:'#546a62',kind:WATER,loose:true},()=>k.lid(RIVER,-30.4,[ISLE]))}),
+  more:(k,ground,p)=>k.using({ink:STONE,kind:RUBBLE},()=>{draw(k,ground,p)}),
   about:['Heights of walls, roofs and ground come from the official survey of today and from its aerial picture. Towers, walls, wings and windows are drawn by hand after photographs from the hills, the river and the air, to about half a metre. The castle is a private home, so the sides towards the court are less certain.','Die Höhen von Mauern, Dächern und Gelände stammen aus der amtlichen Vermessung von heute und ihrem Luftbild. Türme, Mauern, Flügel und Fenster sind von Hand nach Fotografien von den Höhen, vom Fluss und aus der Luft gezeichnet, auf etwa einen halben Meter genau. Die Burg ist ein privates Wohnhaus, darum sind die Hofseiten weniger sicher.'],
   stages:[[2025,['Today','Heute'],['The old towers and walls hold the neo-Gothic houses of the 19th century. The castle is a private home and cannot be visited.','In den alten Türmen und Mauern stehen die neugotischen Häuser des 19. Jahrhunderts. Die Burg ist privat bewohnt und nicht zu besichtigen.']]],
   home:[[4,13,0],300,16,95],

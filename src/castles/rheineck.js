@@ -1,8 +1,10 @@
-import {pave,surveyed} from './survey.js'
+import {inValley} from './valley.js'
+import town from './towns/rheineck.js'
+import {pave} from './survey.js'
 import {face,mason} from './facade.js'
 import {roofer,turned} from './roofs.js'
 import {battler,front} from './battlements.js'
-import {arc,ASHLAR,frame,LEAVES,PLAIN,PLASTER,rect,RUBBLE,SLATE,WATER,within} from './kit.js'
+import {arc,ASHLAR,frame,LEAVES,PLAIN,PLASTER,rect,RUBBLE,SLATE,within} from './kit.js'
 
 // Rheineck Castle above Bad Breisig. Drawn by hand on the measured walls and heights, after photographs from the air on three sides and from the opposite hill.
 const STONE='#b7a58d',TRIM='#d3c2a6',BASALT='#4a4846',ROOF='#6d747c',LEAD='#c4cacd',PANE='#77706a'
@@ -59,13 +61,13 @@ function draw(k,ground,p,data){
   k.using({ink:'#94473a',kind:PLASTER,loose:true},()=>k.lid(turned(TENNIS),ground(-13,24)+.12))
   for(const [x,z,h,ink] of [[6.5,4.5,17,'#5d7d38'],[4.4,20.5,15,'#6d8a3a'],[12.6,15.5,18,'#5d7d38'],[17.5,27,12,'#6b4740'],[18.5,6,9,'#54703a']])p.tree(x,z,{kind:'round',h,ink});for(const [x,z] of [[21,-7],[23.4,-11.5],[21.6,-15]])p.tree(x,z,{kind:'crown',h:5,ink:'#8b9a3c'});p.person(.5,-14,200,{coat:'#4f6a86'})
 }
-const RIVER=[[-723,-1500],[-417,-1021],[263,-173],[306,4],[389,169],[481,130],[489,118],[503,133],[940,673],[1500,1448],[1500,888],[1382,728],[1260,590],[1191,540],[1102,440],[565,-250],[429,-449],[260,-642],[229,-710],[27,-946],[-24,-1042],[-163,-1250],[-310,-1500]],NEAR=[[-26,-20],[-24,-52],[14,-56],[22,-28],[44,14],[44,36],[32,48],[14,43],[-28,40],[-28,8]]
-export const castle=surveyed({
+const NEAR=[[-26,-20],[-24,-52],[14,-56],[22,-28],[44,14],[44,36],[32,48],[14,43],[-28,40],[-28,8]]
+export const castle=inValley(town,{river:-130.6},{
   id:'rheineck',name:['Rheineck Castle','Burg Rheineck'],place:['Bad Breisig, Germany','Bad Breisig, Deutschland'],spot:[7.3128,50.49597],zero:183,survey:120,office:'rp',park:90,themes:[['g',['History of Germany','Geschichte Deutschlands']]],
   look:{wall:[STONE,RUBBLE],trim:'#8d8069',roof:[ROOF,SLATE],finial:0,without:[[-20,-46],[24,-46],[44,14],[44,46],[14,46],[-22,24]]},
-  clear:(x,z)=>within(RIVER,x,z)||within(NEAR,x,z)||x>-10&&x<60&&z>-85&&z<-30,woods:[330,.3],mini:{view:[[12,8,0],60,22,130],foot:-10},
+  clear:(x,z)=>within(NEAR,x,z)||x>-10&&x<60&&z>-85&&z<-30,mini:{view:[[12,8,0],60,22,130],foot:-10},
   soil:{uGrass:'#6c7f42',uDry:'#7d8052',uSoil:'#7d6f5b',uRock:'#8d8374',uTree:'#4c6433',uPath:'#b3a68e',uWater:'#4f6558'},
-  more:(k,ground,p,data)=>k.using({ink:STONE,kind:RUBBLE},()=>{draw(k,ground,p,data);k.using({ink:'#546a62',kind:WATER,loose:true},()=>k.lid(RIVER,-131.8))}),
+  more:(k,ground,p,data)=>k.using({ink:STONE,kind:RUBBLE},()=>{draw(k,ground,p,data)}),
   about:['Outlines and heights of walls, roofs and ground come from the official survey of today and from its aerial picture. House, chapel, keep and windows are drawn by hand after photographs from the air on three sides, to about half a metre. The castle is private, so the walls towards the court are partly estimated. The rooms are not shown.','Umrisse und Höhen von Mauern, Dächern und Gelände stammen aus der amtlichen Vermessung von heute und ihrem Luftbild. Schloss, Kapelle, Bergfried und Fenster sind von Hand nach Luftfotografien von drei Seiten gezeichnet, auf etwa einen halben Meter genau. Die Burg ist in Privatbesitz, die Wände zum Hof sind daher teils geschätzt. Die Räume sind nicht gezeigt.'],
   stages:[[2025,['Today','Heute'],['The keep of the 12th century beside the house of the 1830s.','Der Bergfried des 12. Jahrhunderts neben dem Schloss der 1830er Jahre.']]],
   home:[[14,8,-2],60,22,105],

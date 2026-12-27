@@ -1,8 +1,9 @@
-import {surveyed} from './survey.js'
+import {inValley} from './valley.js'
+import town from './towns/klopp.js'
 import {face,facesOf,mason} from './facade.js'
 import {roofer,turned} from './roofs.js'
 import {battler,front} from './battlements.js'
-import {arc,CLOTH,frame,grow,LEAVES,PAVING,PLAIN,PLASTER,rect,RUBBLE,SLATE,WATER,within} from './kit.js'
+import {arc,CLOTH,frame,grow,LEAVES,PAVING,PLAIN,PLASTER,rect,RUBBLE,SLATE} from './kit.js'
 
 // Klopp Castle above Bingen, the town hall. Keep, house and gate are drawn by hand on the measured heights, after photographs from the court, the bridge, the town and the hills.
 const STONE='#948573',PALE='#cdbb98',ROOF='#4f5762',RED='#8b3d34',WHITE='#ebe8e0'
@@ -80,13 +81,12 @@ function draw(k,ground,p){
   for(const [x,z,h,ink] of [[-12.4,3.6,9,'#7d9440'],[9.6,7,9.6,'#7d9440'],[-13.6,19.4,8,'#54703a'],[-31,8.6,5,'#5f7a38'],[-6,34,8,'#6b853c'],[25,16,7.6,'#5f7a38'],[0,-37,7,'#6f8a40'],[24,-20,8,'#54703a'],[38,-8,6.4,'#5f7a38']])p.tree(x,z,{kind:'crown',h,ink})
   for(const [x,z,b,c] of [[-3.4,8.4,220,'#4f6a86'],[-1.6,7.4,240,'#8a5a4a'],[-22,-4,90,'#5b6b50'],[40,6,280,'#7a5f86']])p.person(x,z,b,{coat:c})
 }
-const RIVER=[[-1400,-640],[-1143,-553],[-1099,-563],[-871,-482],[-703,-455],[-619,-415],[-546,-304],[-533,-229],[-451,26],[-351,471],[-299,616],[-293,688],[-270,697],[-236,791],[-113,1038],[-73,1035],[-52,1030],[-207,692],[-284,467],[-442,-318],[-489,-430],[-367,-448],[425,-482],[425,-460],[441,-460],[441,-483],[1074,-573],[1099,-568],[1191,-490],[1201,-497],[1220,-476],[1400,-454],[1400,-569],[1223,-559],[1207,-573],[1213,-589],[1226,-593],[1400,-599],[1400,-1180],[1097,-1118],[1093,-1129],[658,-1037],[500,-1021],[61,-942],[-213,-878],[-555,-848],[-698,-853],[-937,-881],[-1262,-959],[-1400,-1033]],ISLE=[[-1107,-672],[-1164,-648],[-1220,-652],[-1347,-691],[-1386,-720],[-1296,-721]]
-export const castle=surveyed({
+export const castle=inValley(town,{river:-2.6},{
   id:'klopp',name:['Klopp Castle','Burg Klopp'],place:['Bingen, Germany','Bingen, Deutschland'],spot:[7.89645,49.9661],zero:80,survey:120,office:'rp',park:90,themes:[['g',['History of Germany','Geschichte Deutschlands']]],
   look:{wall:[WHITE,PLASTER],trim:PALE,roof:['#5d5a58',SLATE],finial:0,parts:[[-15.8,-15.3],[-14.6,-8],[1.1,-9.7],[-9.3,-5.4],[-12.3,-9.4],[46.9,4.5],[42.4,10.7],[38.9,15.6],[10.2,21.8]].map(([x,z])=>[x,z,{skip:true}]).concat([[-18.1,-34.7],[-8.3,-31.2],[-1.9,-28.7],[7.3,-16.8],[22.1,-4],[23.5,1.3],[47.5,-1.6]].map(([x,z])=>[x,z,{wall:[STONE,RUBBLE],roof:['#a39c90',PLAIN],windows:null}]))},
-  clear:(x,z)=>within(RIVER,x,z)&&!within(ISLE,x,z)||x>-40&&x<20&&z>-30&&z<34||x>33&&x<70&&z>-6&&z<24||x>-62&&x<-8&&z>10&&z<62||x>-70&&x<-20&&z>-30&&z<14||x>-30&&x<30&&z>-75&&z<-28,woods:[360,.1],mini:{view:[[0,58,2],215,14,120],foot:44},
+  clear:(x,z)=>x>-40&&x<20&&z>-30&&z<34||x>33&&x<70&&z>-6&&z<24||x>-62&&x<-8&&z>10&&z<62||x>-70&&x<-20&&z>-30&&z<14||x>-30&&x<30&&z>-75&&z<-28,mini:{view:[[0,58,2],215,14,120],foot:44},
   soil:{uGrass:'#6b7a40',uDry:'#857f56',uSoil:'#8b7a60',uRock:'#8d8374',uTree:'#4c6033',uPath:'#b3a68e',uWater:'#4f6558'},
-  more:(k,ground,p)=>k.using({ink:STONE,kind:RUBBLE},()=>{draw(k,ground,p);k.using({ink:'#546a62',kind:WATER,loose:true},()=>k.lid(RIVER,-8.6,[ISLE]))}),
+  more:(k,ground,p)=>k.using({ink:STONE,kind:RUBBLE},()=>{draw(k,ground,p)}),
   about:['Outlines and heights of walls and roofs come from the official survey of today and from its aerial picture. Keep, house, spire, gate and windows are drawn by hand after photographs from the court, the bridge, the town and the hills, to about half a metre. The house is an office, so its rooms are not shown.','Umrisse und Höhen von Mauern und Dächern stammen aus der amtlichen Vermessung von heute und ihrem Luftbild. Bergfried, Haus, Spitzhelm, Tor und Fenster sind von Hand nach Fotografien aus dem Hof, von der Brücke, aus der Stadt und von den Höhen gezeichnet, auf etwa einen halben Meter genau. Das Haus ist ein Amt, seine Räume sind nicht gezeigt.'],
   stages:[[2025,['Today','Heute'],['The town hall of Bingen, in the neo-Gothic house of 1879.','Das Rathaus von Bingen, im neugotischen Haus von 1879.']]],
   home:[[-2,58,2],222,14,95],

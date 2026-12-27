@@ -3,7 +3,9 @@ import {roofer,turned} from './roofs.js'
 import {battler} from './battlements.js'
 import {between,nearest} from './ruin.js'
 import {props} from './props.js'
-import {arc,ASHLAR,CLOTH,EARTH,frame,GLASS,grow,IRON,LEAVES,PAVING,PLAIN,PLASTER,rect,RUBBLE,SLATE,WATER,within,WOOD} from './kit.js'
+import {inValley} from './valley.js'
+import town from './towns/drachenfels.js'
+import {arc,ASHLAR,CLOTH,EARTH,frame,GLASS,grow,IRON,LEAVES,PAVING,PLAIN,PLASTER,rect,RUBBLE,SLATE,within,WOOD} from './kit.js'
 
 // Drachenfels in metres around 7.2102 E, 50.665 N; level 0 is 290 m above the sea, the terrace below the summit. Walls, paths and
 // houses follow OpenStreetMap (ODbL). Heights, windows and the broken tops were read off photographs over that plan.
@@ -26,7 +28,6 @@ const ROAD=[[43,46],[53,48],[56.4,30],[57.2,14],[58,-6],[58.2,-20],[57.6,-36],[5
 const RAIL=[[49.7,55.3],[52.3,44.9],[54.8,30.2],[55.3,8.8],[56.4,-15.3],[56,-39.1],[54.8,-51.6],[51.9,-74.2],[47.2,-95.6],[38.8,-119.9],[28.7,-142.1],[13,-167.6],[-9.8,-196.4],[-35.8,-220.8],[-62.6,-243.9]]
 const grade=z=>z>20?-1.4:-1.4-(20-z)*.115
 const WALKS=[[[-18.2,63.3],[-17.5,52.5],[-17.3,48.4],[-22.8,25.7],[-32,19.9],[-38.7,9.8],[-40.4,3.9],[-42.2,-17.4],[-49.5,-28.3],[-51.1,-41.9],[-53.9,-47],[-64,-57],[-82,-67],[-117,-81],[-142,-89],[-159,-118],[-162,-148],[-146,-168],[-92,-191]],[[29.4,17.7],[37.2,10.8],[39.6,-.7],[39,-5.5],[35.6,-13.8],[24.2,-32.2],[11.8,-49.5],[-5.5,-59.4],[-18.9,-55.7],[-20.1,-53.2],[-19.6,-49.3],[-14.1,-46.2],[-3.2,-50.8],[3.2,-49.9],[4.4,-46.7],[2.4,-42.3]],[[11.8,-49.5],[10.3,-47.2],[12.5,-33.3],[11.5,-24.8],[2,-38.8]]]
-const RIVER=[[303,1900],[156,1414],[17,1060],[-63,911],[-209,590],[-474,251],[-704,1],[-1046,-472],[-1282,-875],[-1817,-1900],[-1900,-1900],[-1900,-1315],[-1820,-1187],[-1711,-949],[-1575,-679],[-1444,-474],[-1299,-241],[-1056,196],[-895,445],[-738,692],[-570,941],[-440,1102],[-316,1359],[-243,1538],[-198,1900]]
 const mix=(a,b,t)=>a+(b-a)*t,soft=(x,a,b)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)}
 export function land(x,z,natural){
   // The satellite measured the crowns of the wood: the ground lies deeper.
@@ -166,18 +167,17 @@ export function build(k,ground){
   })
 
   /* ======== Wood and river ======== */
-  const greens=['#5b763b','#4f6a34','#68813f','#738b45','#466030'],free=(x,z)=>!within(grow(turned(EAST),1.5),x,z)&&!within(grow(turned(PLAZA),2),x,z)&&!within(grow(turned(GARDEN),2),x,z)&&!within(grow(turned(ROAD),2.5),x,z)&&!within(grow(turned(TOP),2.5),x,z)&&nearest(RAIL,x,z).d>4&&WALKS.every(q=>nearest(q,x,z).d>1.8)&&!within(RIVER,x,z),steep=(x,z)=>Math.hypot(ground(x+2,z)-ground(x-2,z),ground(x,z+2)-ground(x,z-2))/4
+  const greens=['#5b763b','#4f6a34','#68813f','#738b45','#466030'],free=(x,z)=>!within(grow(turned(EAST),1.5),x,z)&&!within(grow(turned(PLAZA),2),x,z)&&!within(grow(turned(GARDEN),2),x,z)&&!within(grow(turned(ROAD),2.5),x,z)&&!within(grow(turned(TOP),2.5),x,z)&&nearest(RAIL,x,z).d>4&&WALKS.every(q=>nearest(q,x,z).d>1.8),steep=(x,z)=>Math.hypot(ground(x+2,z)-ground(x-2,z),ground(x,z+2)-ground(x,z-2))/4
   const bare=[[[-44,-24],[-25,-41],[-20,-20],[-12,-8],[2,-3],[26,8],[24,12],[4,8],[-20,1],[-38,2]],[[22,-30],[8,-60],[-14,-62],[-26,-50],[-20,-40],[10,-10],[24,2]]],rows=[[-200,364],[-187,391],[-143,389],[-71,404],[-2,469],[30,434],[88,416],[125,387],[104,309],[53,309],[-99,258],[-162,258],[-164,301]]
-  for(const [n,from,to] of [[420,14,75],[620,60,170],[800,150,560]])for(let i=0,c=0;i<n*4&&c<n;i++){const a=roll()*6.2832,d=Math.sqrt(from*from+roll()*(to*to-from*from)),x=2+Math.cos(a)*d,z=-8+Math.sin(a)*d;if(!free(x,z)||steep(x,z)>1.4||bare.some(r=>within(r,x,z))||within(rows,x,z))continue;p.tree(x,z,{kind:'crown',h:from>100?14+roll()*9:from>50?9+roll()*7:6+roll()*4.5,ink:greens[Math.floor(roll()*5)]});c++}
+  for(const [n,from,to] of [[420,14,75],[620,60,170],[800,150,250]])for(let i=0,c=0;i<n*4&&c<n;i++){const a=roll()*6.2832,d=Math.sqrt(from*from+roll()*(to*to-from*from)),x=2+Math.cos(a)*d,z=-8+Math.sin(a)*d;if(!free(x,z)||steep(x,z)>1.4||bare.some(r=>within(r,x,z))||within(rows,x,z))continue;p.tree(x,z,{kind:'crown',h:from>100?14+roll()*9:from>50?9+roll()*7:6+roll()*4.5,ink:greens[Math.floor(roll()*5)]});c++}
   for(const [x,z,h] of [[-20,62.4,9],[-11,49.4,10],[-7,44,8],[-9,30,10],[-20,24,8],[-19,-47.6,7],[-8,-56,8],[7,-53,7],[14,-36,7],[15,-26,6],[9.6,-19,5],[-12,-47.4,4],[30,8,6]])p.tree(x,z,{h,ink:greens[Math.floor(roll()*5)]})
   for(const [x,z,h] of [[-14,-14,3],[-21,-17,3.4],[-23,-42,3.4],[6,-8,2.6],[11,-13,3],[17,0,2.6],[-26,-30,3.4],[-29,-22,4],[-30,-8,4],[-28,-44,5],[-24,-3,5]])p.tree(x,z,{kind:'bush',h,ink:'#6f8347'})
   // The vineyards on the southern slope.
   loose('#7f9148',LEAVES,()=>{for(let i=0;i<19;i++){const z=264+i*8;for(let x=-195;x<120;x+=12)if(within(rows,x,z)&&within(rows,x+11,z)){const a=ground(x,z),b=ground(x+11,z);k.beam([x,a+.7,z],[x+11,b+.7,z],1,1.5)}}})
   loose('#b3a78f',EARTH,()=>{for(const q of WALKS)for(let i=1;i<q.length;i++){const f=face(q[i-1],q[i]),n=Math.max(1,Math.round(f.long/4));for(let j=0;j<n;j++){const u=j*f.long/n,v=(j+1)*f.long/n,h=t=>Math.max(ground(...f.at(t)),ground(...f.at(t,1)),ground(...f.at(t,-1)))+.07;R.up([P(f.at(u,1),h(u)),P(f.at(v,1),h(v)),P(f.at(v,-1),h(v)),P(f.at(u,-1),h(u))])}}})
-  loose('#5a7074',WATER,()=>k.lid(turned(RIVER),-240))
 }
 
-export const castle={
+export const castle=inValley(town,{river:-241.6},{
   id:'drachenfels',name:['Drachenfels','Drachenfels'],place:['Königswinter, Germany','Königswinter, Deutschland'],spot:[7.2102,50.665],zero:290,dem:'drachenfels',usual:2025,seed:9,reach:110,farthest:1400,haze:.0001,air:['#7fa8d2','#dbe4e8'],sun:[222,38],
   soil:{uGrass:'#586f3b',uDry:'#77824d',uSoil:'#82765f',uRock:'#a99e8a',uTree:'#3f5730'},
   stages:[[2025,['Today','Heute'],['The keep and the walls of the hall stand as ruins on the rock. The terrace below was laid out anew in 2013.','Bergfried und Mauern des Palas stehen als Ruinen auf dem Fels. Die Terrasse darunter wurde 2013 neu angelegt.']]],
@@ -192,4 +192,4 @@ export const castle={
   about:['The outlines of walls, paths and houses follow OpenStreetMap. The size of the keep is that given in books. Heights, windows and broken tops were read off some forty photographs from the air, the Rhine, the terrace and the court, to about one metre. There is no survey behind this model: the heights of the paths and ledges, the shape of the rock and the walls hidden by trees are estimated.','Die Umrisse von Mauern, Wegen und Häusern folgen OpenStreetMap. Die Größe des Bergfrieds ist die in der Literatur genannte. Höhen, Fenster und abgebrochene Kronen wurden an rund vierzig Fotografien aus der Luft, vom Rhein, von der Terrasse und vom Hof abgelesen, auf etwa einen Meter. Eine Vermessung liegt dem Modell nicht zugrunde: Die Höhen der Wege und Absätze, die Form des Felsens und die von Bäumen verdeckten Mauern sind geschätzt.'],
   sources:[['KuLaDig: Drachenfels Castle','https://www.kuladig.de/Objektansicht/O-73681-20130909-3'],['Burgen-web: Burg Drachenfels','https://www.burgen-web.de/burgdrachenfels.pdf'],['OpenStreetMap and Overture Maps, ODbL','https://www.openstreetmap.org/copyright'],['Copernicus DEM GLO-30, © DLR e.V. 2010-2014 and Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA','https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM']],
   land,build
-}
+})

@@ -1,4 +1,5 @@
-import {surveyed} from './survey.js'
+import {inValley} from './valley.js'
+import town from './towns/sooneck.js'
 import {face,facesOf,mason,side} from './facade.js'
 import {roofer,turned} from './roofs.js'
 import {battler,front} from './battlements.js'
@@ -85,10 +86,10 @@ function draw(k,ground){
   })
 }
 const skip=[[-6,-17],[-18,-5],[-14,-9],[-10,-6],[-22,-6],[7,-20],[-25,-1],[8,-22]].map(([x,z])=>[x,z,{skip:true}])
-export const castle=surveyed({
+export const castle=inValley(town,{river:-136.1},{
   id:'sooneck',name:['Sooneck Castle','Burg Sooneck'],place:['Germany','Deutschland'],spot:[7.82493,50.01943],zero:210,survey:80,office:'rp',park:70,themes:[['g',['History of Germany','Geschichte Deutschlands']]],
   look:{wall:[STONE,RUBBLE],trim:FRAME,roof:['#74808c',SLATE],chimneys:false,finial:0,parts:skip},
-  clear:(x,z)=>x>-34&&x<34&&z>-26&&z<24||x>-46&&x<2&&z>-46&&z<-20,woods:[380,.1],mini:{view:[[-6,15,0],150,12,145],foot:-22},
+  clear:(x,z)=>x>-34&&x<34&&z>-26&&z<24||x>-46&&x<2&&z>-46&&z<-20,mini:{view:[[-6,15,0],150,12,145],foot:-22},
   soil:{uGrass:'#5a693b',uDry:'#747649',uSoil:'#84765f',uRock:'#94836c',uTree:'#465a30',uPath:'#a99e88',uWater:'#4f6558'},
   more:(k,ground)=>k.using({ink:STONE,kind:RUBBLE},()=>draw(k,ground)),
   about:['Heights of walls, roofs and ground come from the official survey of today and from its aerial picture. Keep, palace, turrets, battlements, windows and walls are drawn by hand after photographs from the Rhine side, the forest side and the air, to about half a metre. The west side towards the hill and the small inner yard are estimated, and the rooms are not shown.','Die Höhen von Mauern, Dächern und Gelände stammen aus der amtlichen Vermessung von heute und ihrem Luftbild. Bergfried, Palas, Türmchen, Zinnen, Fenster und Mauern sind von Hand nach Fotografien von der Rheinseite, der Waldseite und aus der Luft gezeichnet, auf etwa einen halben Meter genau. Die Westseite zum Berg und der kleine innere Hof sind geschätzt, die Räume fehlen.'],

@@ -97,7 +97,13 @@ else if(kind==17.){
   ink=mix(ink,vec3(.72,.69,.62),frame*.8*there);ink=mix(ink,mix(vec3(.035,.045,.055),vec3(.2,.26,.32),tone*tone),pane*there);ink=mix(ink,vec3(.62,.6,.54),pane*bar*there*.75);
   ink*=1.-smoothstep(.3,.9,wide)*.22;
 }
-else if(kind==16.){float w=cloud(vAt.xz*1.3);bend+=vec3(w-.5,0.,soft(vAt.zx*1.7)-.5)*.35;ink*=.75+.5*w;}
+else if(kind==16.){
+  // Slow swell, short waves and the sky at a low angle; far off the waves lie flat, so that nothing flickers.
+  vec2 p=vAt.xz;vec3 eye=cameraPosition-vAt;float d=length(eye),calm=1.-smoothstep(90.,700.,d),swell=soft(p*vec2(.05,.09)+cloud(p*.013)*2.),chop=soft(p*vec2(.34,.6)+swell*2.),w=cloud(p*1.3);
+  ink*=.8+.2*cloud(p*.008)+.24*(swell-.5)+(.4*(chop-.5)+.3*(w-.5))*calm;
+  ink=mix(ink,vec3(.44,.55,.61),min(.7,.03+.95*pow(1.-max(eye.y/d,0.),4.4))*(.8+.4*(chop*calm+swell*(1.-calm))));
+  bend+=vec3(w+chop-1.,0.,soft(p.yx*1.7)-.5)*.3*calm;
+}
 `
 export const land=`
 float big=cloud(vAt.xz*.012),mid=cloud(vAt.xz*.11+big*5.),fine=cloud(vAt.xz*1.1),steep=1.-face.y;
@@ -132,11 +138,11 @@ export function natural(buffer,zero){
     return k<=0?fine(x,z):k>=1?far(x,z):fine(x,z)*(1-k)+far(x,z)*k
   }
 }
-/** The lines of the grid of the land: close under the castle, wide far off. */
-export function gridLines(reach){
+/** The lines of the grid of the land: close under the castle, wide far off; wide: the widest step within 1.4 km, for a valley with a town. */
+export function gridLines(reach,wide=1e4){
   const near=reach*1.02,out=[]
   let x=0,step=2.3
-  while(x<12700){out.push(x);if(x>near)step*=1.17;x+=step}
+  while(x<12700){out.push(x);if(x>near)step*=1.17;if(x<1400)step=Math.min(step,wide);x+=step}
   out.push(12760)
   return [...out.slice(1).reverse().map(v=>-v),...out]
 }
@@ -210,7 +216,7 @@ export function castleStage(host,castle,buffer,{small=false,onPick,onMove}={}){
     return mesh
   })
   // The land: a grid, close under the castle and wide far off, with sides and a bottom.
-  const lines=gridLines(reach),n=lines.length
+  const lines=gridLines(reach,castle.wide),n=lines.length
   const field_=new T.Group(),soils=[...castle.lands||[],1e4].map((last,k,all)=>{
     const soil=own(new T.BufferGeometry())
     const total=n*n,at=new Float32Array((total+4*n+4)*3),normal=new Float32Array(at.length),h=new Float32Array(total),index=[]

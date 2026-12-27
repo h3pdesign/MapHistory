@@ -1,8 +1,10 @@
-import {pave,surveyed} from './survey.js'
+import {inValley} from './valley.js'
+import town from './towns/namedy.js'
+import {pave} from './survey.js'
 import {face,mason} from './facade.js'
 import {roofer,turned} from './roofs.js'
 import {battler,front} from './battlements.js'
-import {arc,frame,LEAVES,PLAIN,PLASTER,rect,RUBBLE,SLATE,WATER} from './kit.js'
+import {arc,frame,LEAVES,PLAIN,PLASTER,rect,RUBBLE,SLATE} from './kit.js'
 
 // Namedy Castle near Andernach. Drawn by hand on the measured outlines and heights, after photographs from the park, the garden court, the yard and the hall side.
 const OCHRE='#b19c80',WHITE='#e6e6e2',GREY='#cfc6b4',STONE='#8f7d69',BLUE='#626d79',RED='#a65f4c',TRIM='#8d8274',ROOF='#716f6d',DARK='#454b55',CREAM='#e9d8a8',WOOD='#3a2f2a',PANE='#eceae2'
@@ -84,13 +86,12 @@ function draw(k,ground,p,data){
   for(const [x,z,h,ink] of [[-24,6,5,'#6d8a3a'],[-17,11,4.5,'#5d7d38'],[-28,16,5,'#7a8f46'],[-14,-52,17,'#54703a'],[-4,-60,18,'#5d7d38'],[-58,6,20,'#5a6f5a'],[-66,-4,21,'#4f6a55'],[-40,24,15,'#5d7d38'],[-44,52,16,'#54703a'],[45,3,11,'#5d7d38'],[52,9,13,'#6d8a3a']])p.tree(x,z,{kind:'round',h,ink});for(const [x,z,ink] of [[5,-16,'#5d7d38'],[14.5,-7.5,'#5d7d38'],[17,-4.4,'#6d8a3a'],[8.6,27,'#a77d9a'],[-20.6,13,'#8d86a8']])p.tree(x,z,{kind:'crown',h:2.2,ink})
   for(const [x,z,b,c] of [[-3,15,200,'#4f6a86'],[-4.2,15.6,210,'#8a4a4a'],[30,22,120,'#4f6a5a'],[-24,40,20,'#7a5f86']])p.person(x,z,b,{coat:c})
 }
-const RIVER=[[-637,-1500],[-1,-766],[662,-59],[993,334],[1082,387],[1500,769],[1500,296],[1269,64],[1110,-76],[555,-602],[559,-628],[492,-753],[343,-1110],[174,-1336],[97,-1402],[-43,-1500]]
-export const castle=surveyed({
+export const castle=inValley(town,{river:-7.1},{
   id:'namedy',name:['Namedy Castle','Burg Namedy'],place:['Andernach, Germany','Andernach, Deutschland'],spot:[7.35656,50.45601],zero:60,survey:80,office:'rp',park:90,themes:[['g',['History of Germany','Geschichte Deutschlands']]],
   look:{wall:['#c4ab8b',PLASTER],trim:'#8d8069',roof:[ROOF,SLATE],finial:0,without:[[-32,-26],[4,-26],[32,4],[12,28],[-26,12]]},
-  clear:(x,z)=>x>-38&&x<50&&z>-80&&z<66||Math.hypot(x-20,z+30)<60||z<-500,woods:[260,.12],mini:{view:[[2,10,0],45,14,115],foot:-2},
+  clear:(x,z)=>x>-38&&x<50&&z>-80&&z<66||Math.hypot(x-20,z+30)<60||z<-500,mini:{view:[[2,10,0],45,14,115],foot:-2},
   soil:{uGrass:'#6f8a45',uDry:'#87865a',uSoil:'#8c7c66',uRock:'#8d8374',uTree:'#4c6433',uPath:'#b8ac96',uWater:'#4f6558'},
-  more:(k,ground,p,data)=>k.using({ink:OCHRE,kind:PLASTER},()=>{draw(k,ground,p,data);k.using({ink:'#546a62',kind:WATER,loose:true},()=>k.lid(RIVER,-8.1))}),
+  more:(k,ground,p,data)=>k.using({ink:OCHRE,kind:PLASTER},()=>{draw(k,ground,p,data)}),
   about:['Outlines and heights of walls, roofs and ground come from the official survey of today and from its aerial picture. Fronts, towers, domes and gables are drawn by hand after photographs from the park, the garden court, the yard and the hall side, to about half a metre. The court front of the west wing is half hidden by trees, so some of its windows are estimated. The rooms are not shown.','Umrisse und Höhen von Mauern, Dächern und Gelände stammen aus der amtlichen Vermessung von heute und ihrem Luftbild. Fronten, Türme, Hauben und Giebel sind von Hand nach Fotografien vom Park, aus dem Gartenhof, vom Wirtschaftshof und von der Saalseite gezeichnet, auf etwa einen halben Meter genau. Die Hofseite des Westflügels ist halb von Bäumen verdeckt, einige ihrer Fenster sind daher geschätzt. Die Räume sind nicht gezeigt.'],
   stages:[[2025,['Today','Heute'],['The palace as the years from 1896 to 1933 shaped it.','Das Schloss, wie es die Jahre von 1896 bis 1933 formten.']]],
   home:[[4,10,-2],48,10,80],

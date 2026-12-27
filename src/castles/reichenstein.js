@@ -1,4 +1,5 @@
-import {surveyed} from './survey.js'
+import {inValley} from './valley.js'
+import town from './towns/reichenstein.js'
 import {face,facesOf,mason,side} from './facade.js'
 import {roofer,turned} from './roofs.js'
 import {battler,front} from './battlements.js'
@@ -143,10 +144,10 @@ function draw(k,ground){
   })
 }
 const skip=[[-14.5,-1],[-4,-3],[-10,-95],[-9,-101],[-5,-89.8],[-6,-97],[-3.6,-104]].map(([x,z])=>[x,z,{skip:true}])
-export const castle=surveyed({
+export const castle=inValley(town,{river:-55.1},{
   id:'reichenstein',name:['Reichenstein Castle','Burg Reichenstein'],place:['Germany','Deutschland'],spot:[7.85354,50.00514],zero:130,survey:160,office:'rp',park:70,themes:[['g',['History of Germany','Geschichte Deutschlands']]],
   look:{wall:[STONE,RUBBLE],trim:RED,roof:['#747a80',SLATE],chimneys:false,finial:0,parts:skip},
-  clear:(x,z)=>x>-32&&x<36&&z>-56&&z<44||x>-31&&x<2&&z>-110&&z<-40||x>-62&&x<-40&&z>-119&&z<-100,woods:[380,.15],mini:{view:[[-4,2,-4],70,14,150],foot:-13},
+  clear:(x,z)=>x>-32&&x<36&&z>-56&&z<44||x>-31&&x<2&&z>-110&&z<-40||x>-62&&x<-40&&z>-119&&z<-100,mini:{view:[[-4,2,-4],70,14,150],foot:-13},
   soil:{uGrass:'#5a693b',uDry:'#747649',uSoil:'#84765f',uRock:'#7d7468',uTree:'#465a30',uPath:'#a0967f',uWater:'#4f6558'},
   more:(k,ground)=>k.using({ink:STONE,kind:RUBBLE},()=>draw(k,ground)),
   about:['Heights of walls, roofs and ground come from the official survey of today and from its aerial picture. Houses, towers, battlements, windows, chapel, bridge and garden walls are drawn by hand after photographs from the Rhine side and from the air, to about half a metre. The west side, the inner yard and the back of the hotel wing are estimated, and the rooms are not shown.','Die Höhen von Mauern, Dächern und Gelände stammen aus der amtlichen Vermessung von heute und ihrem Luftbild. Häuser, Türme, Zinnen, Fenster, Kapelle, Brücke und Gartenmauern sind von Hand nach Fotografien von der Rheinseite und aus der Luft gezeichnet, auf etwa einen halben Meter genau. Die Westseite, der innere Hof und die Rückseite des Hotelflügels sind geschätzt, die Räume fehlen.'],

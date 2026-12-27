@@ -1,4 +1,5 @@
-import {surveyed} from './survey.js'
+import {inValley} from './valley.js'
+import town from './towns/pfalz.js'
 import {drum,face,facesOf,mason,side} from './facade.js'
 import {roofer} from './roofs.js'
 import {arc,DARK,frame,grow,PAVING,PLAIN,PLASTER,rect,RUBBLE,SLATE,WOOD} from './kit.js'
@@ -192,9 +193,9 @@ function draw(k,ground){
   })
 }
 const SKIP=[[-.5,1],[13,19],[-9,0],[-1.8,-14],[-14,-10],[5,11],[4,-5],[-6,-15],[-12,-15]].map(([x,z])=>[x,z,{skip:true}])
-export const castle=surveyed({
+export const castle=inValley(town,{river:1.35,castles:[[-11,-520,60,14,'#8f7f68']]},{
   id:'pfalz',name:['Pfalzgrafenstein Castle','Burg Pfalzgrafenstein'],place:['Germany','Deutschland'],spot:[7.76553,50.08312],zero:70,survey:60,office:'rp',park:30,level:[[grow(COURT,.2),1.9]],clear:(x,z)=>x>-24&&x<20&&z>-24&&z<27,themes:[['g',['History of Germany','Geschichte Deutschlands']]],
-  look:{wall:[WHITE,PLASTER],trim:RED,parts:SKIP},woods:[700,.08],mini:{view:[[-1,13,2],235,16,92],foot:.6},
+  look:{wall:[WHITE,PLASTER],trim:RED,parts:SKIP},mini:{view:[[-1,13,2],235,16,92],foot:.6},
   soil:{uGrass:'#6d7a4a',uDry:'#a39a80',uSoil:'#958a74',uRock:'#a09684',uTree:'#4a6034',uPath:'#c2b8a2',uWater:'#4f6558'},
   more:(k,ground)=>k.using({ink:WHITE,kind:PLASTER},()=>draw(k,ground)),
   about:['Outline, heights and ground come from the official 3D survey of today. Walls, windows, oriels, dormers, domes and colours are drawn by hand after photographs from both banks, from the air and from the court, to about half a metre. The side of the gate and the walls of the court are partly estimated, the galleries are simplified, and the rooms are not shown.','Umriss, Höhen und Gelände stammen aus der amtlichen 3D-Vermessung von heute. Mauern, Fenster, Erker, Gauben, Hauben und Farben sind von Hand nach Fotografien von beiden Ufern, aus der Luft und aus dem Hof gezeichnet, auf etwa einen halben Meter genau. Die Torseite und die Hofwände sind zum Teil geschätzt, die Galerien vereinfacht, die Räume fehlen.'],

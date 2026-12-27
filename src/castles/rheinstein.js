@@ -1,4 +1,5 @@
-import {surveyed} from './survey.js'
+import {inValley} from './valley.js'
+import town from './towns/rheinstein.js'
 import {face,facesOf,mason,side} from './facade.js'
 import {roofer,turned} from './roofs.js'
 import {arc,CLOTH,DARK,EARTH,frame,grow,IRON,LEAVES,PAVING,PLAIN,PLASTER,rect,RUBBLE,SLATE,WOOD} from './kit.js'
@@ -92,10 +93,10 @@ function draw(k,ground){
     const p=turned([[-21,21],[-15,21.4],[-14.6,29.6],[-23.6,29.6]]);k.using({ink:'#d9d6cf',kind:PLASTER},()=>k.solid(p,-8,2.1));loose('#4a4d50',PLAIN,()=>k.lid(grow(p,.4),2.3));loose('#8a8d8e',PLAIN,()=>k.band(grow(p,.4),0,k.lengthOf(grow(p,.4)),-.05,.02,2.05,2.32));for(const f of [face([-23.6,29.6],[-14.6,29.6]),face([-14.6,29.6],[-15,21.4])])dress(f,[[-1.4,[f.long*.25,f.long*.7],w(1,f.long*.36,2.7,{bars:[4,2,'#4a4d50'],frame:['#4a4d50',.08]})]])
   })
 }
-export const castle=surveyed({
+export const castle=inValley(town,{river:-53.2},{
   id:'rheinstein',name:['Rheinstein Castle','Burg Rheinstein'],place:['Germany','Deutschland'],spot:[7.85847,49.99358],zero:130,survey:80,office:'rp',park:70,themes:[['g',['History of Germany','Geschichte Deutschlands']]],
   look:{wall:[STONE,RUBBLE],trim:SAND,roof:[ROOF,SLATE],chimneys:false,finial:0},
-  clear:(x,z)=>x>-32&&x<26&&z>-31&&z<31&&!(x>-14&&z<-18)&&!(x>6&&z>12),woods:[380,.08],mini:{view:[[-2,10,0],150,8,95],foot:-14},
+  clear:(x,z)=>x>-32&&x<26&&z>-31&&z<31&&!(x>-14&&z<-18)&&!(x>6&&z>12),mini:{view:[[-2,10,0],150,8,95],foot:-14},
   soil:{uGrass:'#5a693b',uDry:'#747649',uSoil:'#84765f',uRock:'#7d7468',uTree:'#465a30',uPath:'#b9ae99',uWater:'#4f6558'},
   more:(k,ground)=>k.using({ink:STONE,kind:RUBBLE},()=>draw(k,ground)),
   about:['Heights of walls and ground come from the official survey of the surface and from the aerial picture of today. All houses, towers, battlements, windows, the chapel and the walls are drawn by hand after photographs from all sides, to about half a metre. The north side over the cliff and the small inner yard are estimated, and the rooms are not shown.','Die Höhen von Mauern und Gelände stammen aus der amtlichen Vermessung der Oberfläche und aus dem Luftbild von heute. Alle Häuser, Türme, Zinnen, Fenster, die Kapelle und die Mauern sind von Hand nach Fotografien von allen Seiten gezeichnet, auf etwa einen halben Meter genau. Die Nordseite über dem Abgrund und der kleine innere Hof sind geschätzt, die Räume fehlen.'],
