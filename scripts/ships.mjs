@@ -209,7 +209,7 @@ for(const u of unnamed.values()){
 }
 const common={built:['Built','Gebaut'],laid:['Laid down','Kiellegung'],launch:['Launched','Stapellauf'],commission:['Commissioned','In Dienst gestellt'],paid:['Taken out of service','Außer Dienst gestellt'],reserve:['Placed in reserve','In die Reserve versetzt'],sold:['Sold','Verkauft'],struck:['Struck from the list','Aus der Liste gestrichen'],scrap:['Broken up','Abgebrochen'],
   thames:['Launched on the Thames','Stapellauf an der Themse'],'built-at':['Built at','Gebaut in'],'laid-at':['Laid down at','Kiellegung in'],'launch-at':['Launched at','Stapellauf in'],stars:['Battle stars for the Second World War:','Kampfsterne für den Zweiten Weltkrieg:']}
-// The ships of the Kriegsmarine by class, see the first lines of data/kriegsmarine.txt
+// Ships by class: those of the Kriegsmarine, see the first lines of data/kriegsmarine.txt, and of other navies in data/navies/<navy>-classes.txt
 const history={},classes=[]
 {
   // What became of a ship: a word of the data, English, German. The words of a handing over name the navy.
@@ -221,25 +221,31 @@ const history={},classes=[]
   const sources=new Map,yards=new Map,lost=new Map(lines('data/kriegsmarine-uboats-lost.txt').map(l=>{const [name,...rest]=cells(l);return [name,rest]}))
   const say=(date,de)=>{const [y,m,d]=date.split('-');return m?new Intl.DateTimeFormat(de?'de':'en-GB',{year:'numeric',month:'long',...d&&{day:'numeric'},timeZone:'UTC'}).format(new Date(Date.UTC(y,m-1,d||1))):y}
   const both=text=>{const [en,de=en]=text.split(' / ');return [en,de]}
-  let group
-  for(const line of lines('data/kriegsmarine.txt')){
+  const twice=[]
+  for(const [navy,file] of [['navy','data/kriegsmarine.txt'],...fs.readdirSync(new URL('../data/navies',import.meta.url)).filter(f=>f.endsWith('-classes.txt')).sort().map(f=>[f.slice(0,-12),'data/navies/'+f])]){
+  const own=navy==='navy',words=own?ends:{...ends}
+  let group,country=own&&'germany',flag=own&&'german1938'
+  sources.clear();yards.clear()
+  for(const line of lines(file)){
     const [mark,rest]=[line[0],line.slice(2)],c=cells(rest)
-    if(mark==='@'){const [key,url,...title]=line.slice(1).split(' ');sources.set(key,[title.join(' '),url]);books.set('navy-'+key,sources.get(key));continue}
+    if(mark==='@'){const [key,url,...title]=line.slice(1).split(' ');sources.set(key,[title.join(' '),url]);books.set(navy+'-'+key,sources.get(key));continue}
     if(mark==='%'){yards.set(c[0],c.slice(1));continue}
-    if(mark==='='){const [kind,form,en,de,size,crew,book]=c;group={kind,form,type:[en,de],size:size?size.split(' x ').map(Number):null,crew:crew&&both(crew),book};if(!steelSize(form)||!sources.has(book))fail('Check the class '+line);continue}
+    if(mark==='!'){[country,flag]=rest.split(' ');continue}
+    if(mark==='+'){words[c[0]]=c.slice(1);continue}
+    if(mark==='='){const [kind,form,en,de,size,crew,book]=c;group={kind,form,type:[en,de],size:size?size.split(' x ').map(Number):null,crew:crew&&both(crew),book};if(!steelSize(form)||!sources.has(book))fail('Check the class '+line);if(!country||!flag)fail('No line with ! before '+line);continue}
     if(line.startsWith('rig ')){group.rig=cells(line.slice(4));continue}
     if(line.startsWith('arms ')){group.w=weapons(line.slice(5),line);continue}
     if(mark==='?'){group.text=c;continue}
     const [name,yard,launched,commissioned,fate,older]=cells(line),[link,since]=older?.split(' ')||[],year=launched||commissioned||/took (\d{4})/.exec(fate)?.[1]
     if(yard&&!yards.has(yard)||!year)fail('Cannot read: '+line)
     if(group.w)group.arms??=arms.push({y:+(commissioned||year).slice(0,4),s:sources.get(group.book),w:group.w})-1
-    const id=used.has(slug(name))?slug(name)+'-'+(since||year.slice(0,4)):slug(name),unused=!commissioned&&/^(never|unfinished)\b/.test(fate),model={model:'battle',kind:group.form,...!unused&&{flag:'german1938'}}
-    const rows=[],row=(date,text,book)=>{if(date)rows.push([date,...text,'navy-'+book])},see=[sources.get(group.book)],steps=[]
-    if(launched)row(launched,common.launch,/^U \d/.test(name)?'np':group.book)
-    if(commissioned)row(commissioned,common.commission,/^U \d/.test(name)?'np':group.book)
-    const step=(code,date,book,more=['',''])=>{const text=ends[code]||fail('No such end: '+code+' in '+line);steps.push([text,date]);if(!/^(never|unfinished)$/.test(code))row(date,text.map((t,i)=>t+more[i]),book)}
+    const id=used.has(slug(name))?slug(name)+'-'+(since||year.slice(0,4)):slug(name),unused=!commissioned&&/^(never|unfinished)\b/.test(fate),model={model:'battle',kind:group.form,...!unused&&{flag,...flag==='white'&&{jack:'jack'}}}
+    const rows=[],row=(date,text,book)=>{if(date)rows.push([date,...text,navy+'-'+book])},see=[sources.get(group.book)],steps=[]
+    if(launched)row(launched,common.launch,own&&/^U \d/.test(name)?'np':group.book)
+    if(commissioned)row(commissioned,common.commission,own&&/^U \d/.test(name)?'np':group.book)
+    const step=(code,date,book,more=['',''])=>{const text=words[code]||fail('No such end: '+code+' in '+line);steps.push([text,date]);if(!/^(never|unfinished)$/.test(code))row(date,text.map((t,i)=>t+more[i]),book)}
     for(const part of fate?fate.split(', '):[]){const [code,date]=part.split(' ');if(code!=='unk')step(code,date,group.book)}
-    const end=lost.get(name)
+    const end=own&&lost.get(name)
     if(end){
       lost.delete(name)
       const [date,code,by,where,dead,commander,later]=end,who=both(by||''),place=both(where||''),n=+dead||0
@@ -247,16 +253,20 @@ const history={},classes=[]
       if(by||/°/.test(where))see.push(sources.get('hw'))
       if(later)step(later,'1945-11..1946-02','hw')
     }
-    const told=steps.map(([text,date])=>text.map((t,i)=>t+(date&&!date.includes('..')?', '+say(date,i):''))),first=steps.find(([text])=>text!==ends.took&&text!==ends.unfinished),taken=steps.find(([text])=>text===ends.took),y=+(since||(commissioned||taken?.[1]||year).slice(0,4)),z=Math.min(1945,+(first?.[1]||'1945').slice(0,4))
+    const told=steps.map(([text,date])=>text.map((t,i)=>t+(date&&!date.includes('..')?', '+say(date,i):''))),first=steps.find(([text])=>text!==ends.took&&text!==ends.unfinished),taken=steps.find(([text])=>text===ends.took),y=+(since||(commissioned||taken?.[1]||year).slice(0,4)),z=own?Math.min(1945,+(first?.[1]||'1945').slice(0,4)):+(first?.[1]||'').slice(0,4)
     // What all ships of a class share stands once, see `classes` in src/shipRegister.js.
     // Ships that never came into service never flew the ensign and form a class of their own.
     const as=unused?'idle':'as'
     group[as]??=classes.push({type:group.type,kind:group.text,arms:group.arms,steel:true,...approximate.has(group.form)&&{typical:1},...group.size&&{size:group.size},...group.crew&&{crew:group.crew},rig:group.rig,model})-1
-    add(id,{n:[name,name],c:'germany',k:group.kind,y,z:z>y&&z,b:/\bunfinished\b/.test(fate)?1:0,p:pictureOf(model)},{built:[launched?+launched.slice(0,4):'',...yard?yards.get(yard):[]],fate:told.length&&[0,1].map(i=>told.map(t=>t[i]).join('; ')),see,link})
+    add(id,{n:[name,name],c:country,k:group.kind,y,z:z>y&&z,b:/\bunfinished\b/.test(fate)?1:0,p:pictureOf(model)},{built:[launched?+launched.slice(0,4):'',...yard?yards.get(yard):[]],fate:told.length&&[0,1].map(i=>told.map(t=>t[i]).join('; ')),see,link})
     details[id].as=group[as]
+    if(!own)twice.push([name,country,y,id])
     // A captured ship was taken over or raised before she was commissioned.
     history[id]=taken||steps[0]?.[0]===ends.raised?rows.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0):rows
   }
+  }
+  // A ship may stand in one of the files only.
+  for(const [name,country,y,id] of twice)for(const h of hand)if(h.key.startsWith('steel:')&&h.country===country&&Math.abs(h.year-y)<4&&slug((h.name||[h.key.slice(6)])[0])===slug(name))fail(`${id} stands in two files`)
   if(lost.size)fail('No such boats: '+[...lost.keys()])
 }
 // Warships that fought in none of the battles above. They come last, so a ship with the same name keeps its address.
