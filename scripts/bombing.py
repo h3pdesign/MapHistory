@@ -10,7 +10,7 @@ rows need no change: 50,100 for Berlin (51,000) and 25,300 for Hamburg (25,300).
 
 map.json: cities [names, lon, lat, people in thousands, share, share of the inner city, exact shares, tons British, tons American,
 days with raids, months [month from January 1940, British, American, share of the final damage so far in hundredths]],
-raids [day from 1 January 1940, days, force, city, names, texts, source, address, start, tons, aircraft, dead, event], months [month, British, American] for all of Germany.
+raids [day from 1 January 1940, days, force, city, names, texts, source, address, start, tons, aircraft, dead, event, source of the dead with its address if it is another one], months [month, British, American] for all of Germany.
 """
 import csv, json, math, re, sys, unicodedata
 from collections import defaultdict
@@ -104,14 +104,14 @@ for file in sorted((root/'data').glob('chronology-*.txt')):
             events[line.split(' ', 1)[0]+' '+parts[1]] = parts
 raids = []
 for line in rows('bombing-raids.txt'):
-    when, days, force, name, start, planes, dead, known, event = line.split('|')
+    when, days, force, name, start, planes, dead, known, event, *proof = line.split('|')
     n, city = (date.fromisoformat(when)-FIRST).days, named[plain(name)]
     # The British lists give the evening or the day after for one night.
     sides = dict(B=slice(0, 1), A=slice(1, 2), J=slice(0, 2))[force]
     tons = float(known) if known else sum(sum(v[sides]) for d, v in city['days'].items() if n <= d <= n+int(days))
     parts = events[event]
     raids.append([n, int(days), force, cities.index(city), parts[1:3], parts[3:5], parts[5], parts[6], list(map(float, start.split())),
-                  round(tons), int(planes or 0), dead, event])
+                  round(tons), int(planes or 0), dead, event]+([proof] if proof else []))
     print(when, force, name, round(tons), 't', planes, 'aircraft')
 
 kept, index = [], {}

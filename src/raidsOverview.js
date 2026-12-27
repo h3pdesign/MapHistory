@@ -3,9 +3,10 @@ import {language} from './i18n.js'
 import {sureMark} from './certainty.js'
 import {personPage} from './personPage.js'
 import {backButton,goBack,leaving} from './trail.js'
+import {read} from './vectorMap.js'
 import {dayText,forces} from './raidsMap.js'
 import {planeOf,planePicture,planes} from './planeData.js'
-import {className,classes,middle,ring,shareText,toneOf} from './raidsScale.js'
+import {className,classes,deadText,middle,raidFigures,ring,rings,round as rounded,shareText,toneOf} from './raidsScale.js'
 import './ordersOverview.css'
 import './raidsOverview.css'
 
@@ -20,10 +21,8 @@ const make=(tag,name='',...parts)=>{
 const press=(name,run,...parts)=>Object.assign(make('button',name,...parts),{type:'button',onclick:run})
 const link=(text,href)=>Object.assign(make('a','',text+' ↗︎'),{href,target:'_blank',rel:'noopener'})
 const number=n=>n.toLocaleString(language==='de'?'de':'en')
-// Two digits are as exact as the sources allow.
-const round=n=>{const step=10**Math.max(0,Math.floor(Math.log10(n||1))-1);return number(Math.round(n/step)*step)}
+const round=n=>rounded(n,language==='de')
 const tons=n=>t(`${round(n)} tonnes`,`${round(n)} Tonnen`)
-const count=text=>text.replace(/\d+/g,n=>number(+n))
 const nameOf=c=>c.name||c.names[language==='de'?1:0]
 const figure=c=>{const el=make('span','raidFigure');el.innerHTML=c.share===null?'':ring(c.share,c.exact);return el}
 const monthName=(m,options)=>new Intl.DateTimeFormat(language==='de'?'de':'en-GB',{timeZone:'UTC',...options}).format(Date.UTC(1940,m,1))
@@ -67,7 +66,7 @@ const sorts={
 const sizes={100:['Over 100,000 people','Über 100.000 Einwohner'],20:['Over 20,000 people','Über 20.000 Einwohner'],0:['All towns','Alle Städte']}
 /** Opens the overview. start is a view, the German name of a town, the id of an aircraft, or what place() kept. */
 export async function openRaidsOverview(root,data,options,start='cities'){
-  const {cities,raids,months}=data,{visit,play}=options,rated=cities.filter(c=>c.share!==null)
+  const {cities,raids,months}=data,{visit,play,visitRaid}=options,rated=cities.filter(c=>c.share!==null)
   const el=make('dialog','ordersOverview raidsOverview'),tabs=make('div','overviewTabs'),body=make('div','overviewBody'),foot=make('footer'),heading=make('h2'),total=make('span')
   const backText=make('span'),back=press('overviewBack',()=>{leaving();choose(view)},createElement(LayoutGrid),backText),close=press('icon',()=>{leaving();el.close()},createElement(X))
   let view='cities',open=null,stage=null,turn=0,sort='share',size='100',scrolled=0
@@ -128,8 +127,8 @@ export async function openRaidsOverview(root,data,options,start='cities'){
   function overTime(){
     const sum=months.reduce((all,[,a,b])=>all+a+b,0),late=months.reduce((all,[m,a,b])=>all+(m>=54?a+b:0),0)
     return [make('p','overviewLead',t('In the first years few bombs reached their targets. Most fell when Germany had already lost the war: the last ten months brought more than all the years before.','In den ersten Jahren trafen nur wenige Bomben ihr Ziel. Die meisten fielen, als Deutschland den Krieg schon verloren hatte: Die letzten zehn Monate brachten mehr als alle Jahre davor.')),
-      facts([[tons(sum),'of bombs on Germany in the lists of missions','Bomben auf Deutschland in den Einsatzlisten'],[Math.round(late/sum*100)+' %','of them from July 1944 on','davon ab Juli 1944'],[t('300,000 to 400,000','300.000 bis 400.000'),'civilians killed or even more, by different counts','getötete Zivilisten oder noch mehr, je nach Zählung'],[t('13 million','13 Millionen'),'people without a home','Menschen ohne Wohnung'],[t('400 million m³','400 Mio. m³'),'of rubble','Trümmer']]),
-      make('h3','overviewHeading',t('Bombs on Germany in each month','Bomben auf Deutschland in jedem Monat')),monthChart(months,t('Bombs on Germany in each month','Bomben auf Deutschland in jedem Monat'),260),
+      facts([[t('300,000 to 400,000','300.000 bis 400.000'),'civilians killed or even more, by different counts','getötete Zivilisten oder noch mehr, je nach Zählung'],[tons(sum),'of bombs on Germany in the lists of missions','Bomben auf Deutschland in den Einsatzlisten'],[Math.round(late/sum*100)+' %','of them from July 1944 on','davon ab Juli 1944'],[t('13 million','13 Millionen'),'people without a home','Menschen ohne Wohnung'],[t('400 million m³','400 Mio. m³'),'of rubble','Trümmer']]),
+      make('h3','overviewHeading',t('Bombs on Germany in each month','Bomben auf Deutschland in jedem Monat')),make('p','raidMarksNote',t('Each circle is a great raid. The more bombs fell, the larger it is. Violet ones were flown by both air forces. Choose one to read about it.','Jeder Kreis ist ein großer Angriff. Je mehr Bomben fielen, desto größer ist er. Violette flogen beide Luftwaffen gemeinsam. Wähle einen, um mehr zu lesen.')),raidMarks(),monthChart(months,t('Bombs on Germany in each month','Bomben auf Deutschland in jedem Monat'),260),
       make('p','raidPlayRow',press('raidPlayButton',()=>{leaving();el.close();play()},createElement(Play),t('Play the air war on the map','Luftkrieg auf der Karte abspielen'))),
       make('p','raidBefore',t('Germany had bombed cities before: Warsaw in 1939, Rotterdam, London and Coventry in 1940. Over 43,500 civilians died in the raids on Britain by May 1941.','Deutschland hatte schon zuvor Städte bombardiert: 1939 Warschau, 1940 Rotterdam, London und Coventry. Bis Mai 1941 starben bei den Angriffen auf Großbritannien über 43.500 Zivilisten.')),
       sources()]
@@ -140,14 +139,49 @@ export async function openRaidsOverview(root,data,options,start='cities'){
   const craftOf=r=>[...r.craft.bombers,...r.craft.escorts].map(planeOf)
   const image=(p,alt='')=>Object.assign(make('img'),{src:planePicture(p.id),alt,loading:'lazy',width:528,height:352})
   const raidRow=(r,named=true)=>{
-    const about=[r.tons&&tons(r.tons)+t(' of bombs',' Bomben'),r.planes&&t(`about ${round(r.planes)} aircraft`,`etwa ${round(r.planes)} Flugzeuge`),r.dead&&t(`about ${count(r.dead)} dead`,`etwa ${count(r.dead)} Tote`)].filter(Boolean).join(' · ')
-    const row=make('li','raidRow',make('time','',dayText(r.day)),make('div','',named?press('raidTown',()=>visitPage(r.town),nameOf(r.town)):'',make('strong','',t(...r.names)),make('p','',t(...r.text)),make('small','',about+(about?' · ':''),link(r.book,r.url)),
-      make('div','raidCraft',...craftOf(r).map(p=>press('',()=>visitPlane(p),image(p),make('span','',p.name))))))
+    const german=language==='de',known=raidFigures(r,german),figures=make('div','raidFigures')
+    // The people come first. Where the sources give no number, the row says so.
+    if(r.dead)figures.append(make('strong','',deadText(r.dead,german)),make('span','',t('people killed','Tote')))
+    else figures.append(make('span','raidUncounted',t('No count of the dead in our sources','Keine Zahl der Toten in unseren Quellen')))
+    if(r.tons){const bar=make('i');bar.style.width=Math.max(1.5,r.tons/heaviest*100)+'%';figures.append(make('span','raidWeight',bar))}
+    figures.append(make('small','',known.slice(r.dead?1:0).join(' · ')))
+    const row=make('li','raidRow',make('time','',dayText(r.day)),make('div','',named?press('raidTown',()=>visitPage(r.town),nameOf(r.town)):'',make('strong','',t(...r.names)),make('p','',t(...r.text)),
+      make('div','raidMore',press('',()=>{leaving();el.close();visitRaid(r)},createElement(MapPin),t('On the map','Auf der Karte')),link(r.book,r.url),r.proof&&link(t('Number of dead: ','Zahl der Toten: ')+r.proof[0],r.proof[1]))),
+      figures,make('div','raidCraft',...craftOf(r).map(p=>press('',()=>visitPlane(p),image(p),make('span','',p.name)))))
     row.style.setProperty('--tone',forces[r.force][0])
+    row.raid=r
     return row
   }
-  const list=()=>[make('p','overviewLead',t('Raids that destroyed a city or changed the course of the air war. The colour tells who came. Below each are the types of aircraft of that time.','Angriffe, die eine Stadt zerstörten oder den Luftkrieg veränderten. Die Farbe zeigt, wer kam. Darunter stehen die Flugzeugtypen dieser Zeit.')),
-    make('div','raidSides',...Object.values(forces).map(([colour,...names])=>{const s=make('span','',t(...names));s.style.setProperty('--tone',colour);return s})),make('ol','raidList',...raids.map(r=>raidRow(r)))]
+  const heaviest=Math.max(...raids.map(r=>r.tons)),sides=()=>make('div','raidSides',...Object.values(forces).map(([colour,...names])=>{const s=make('span','',t(...names));s.style.setProperty('--tone',colour);return s}))
+  /** The great raids as circles over the months in which they fell, on the same scale as the bars below. */
+  function raidMarks(){
+    const lane=make('div','raidMarks'),columns=Array.from({length:64},()=>make('span'))
+    for(const r of raids){
+      const day=new Date(Date.UTC(1940,0,1+r.day)),name=`${nameOf(r.town)}, ${dayText(r.day)}: ${t(...r.names)}`
+      const b=press('',()=>{leaving();choose('raids');const row=[...body.querySelectorAll('.raidRow')].find(row=>row.raid===r);row.scrollIntoView({block:'center'});row.classList.add('found')},make('i'))
+      b.title=name;b.setAttribute('aria-label',name)
+      b.style.cssText=`--tone:${forces[r.force][0]};--size:${Math.max(.34,Math.sqrt(r.tons/heaviest))}`
+      columns[(day.getUTCFullYear()-1940)*12+day.getUTCMonth()].append(b)
+    }
+    lane.append(...columns)
+    return lane
+  }
+  // The raids follow the chapters of the theme, each with its own introduction and the bombs of its years.
+  function list(){
+    const lead=make('p','overviewLead',t('Raids that destroyed a city or changed the course of the air war. The bar shows the weight of the bombs, its colour who came. The numbers of dead are those of the sources named, and most are estimates.','Angriffe, die eine Stadt zerstörten oder den Luftkrieg veränderten. Der Balken zeigt das Gewicht der Bomben, seine Farbe, wer kam. Die Zahlen der Toten stammen aus den genannten Quellen, die meisten sind geschätzt.'))
+    const parts=[1940,1942,1943,1944,1945].map((from,i,all)=>{
+      const to=(all[i+1]||1946)-1,own=raids.filter(r=>{const year=+dayText(r.day,{year:'numeric'});return year>=from&&year<=to}),sum=months.reduce((n,[m,a,b])=>m>=(from-1940)*12&&m<(to-1939)*12?n+a+b:n,0)
+      const title=make('h3'),text=make('p')
+      return {from,title,text,el:make('section','raidChapter',make('div','raidIntro',make('span','raidYear',from===to?String(from):from+'–'+String(to).slice(2)),title,text,make('small','',tons(sum)+t(' of bombs on Germany',' Bomben auf Deutschland'))),make('ol','raidList',...own.map(r=>raidRow(r))))}
+    })
+    read('history/introductions').then(all=>{
+      for(const {from,title,text} of parts){
+        const chapter=all['ĉ'].chapters.find(({years:[lo,hi]})=>from>=lo&&from<=hi)
+        title.textContent=t(...chapter.name);text.textContent=t(...chapter.text)
+      }
+    }).catch(error=>console.warn('The chapters stay without their introductions.',error))
+    return [lead,sides(),...parts.map(part=>part.el)]
+  }
   const hangar=()=>[make('p','overviewLead',t('The bombers that came, the fighters that escorted them and those that met them. Choose one to turn its model.','Die Bomber, die kamen, die Jäger, die sie begleiteten, und jene, die ihnen entgegenflogen. Wähle ein Flugzeug, um sein Modell zu drehen.')),
     ...[['B','British bombers','Britische Bomber'],['A','American bombers and escorts','Amerikanische Bomber und Begleitjäger'],['D','German fighters and a bomber of the first years','Deutsche Jäger und ein Bomber der ersten Jahre']].flatMap(([side,...names])=>[make('h3','overviewHeading',t(...names)),
       make('div','planeTiles',...planes.filter(p=>p.side===side).map(p=>press('planeTile',()=>visitPlane(p),image(p),make('strong','',p.name),make('small','',t(...p.role)),make('small','',wingspan(p)))))]),
@@ -197,9 +231,11 @@ export async function openRaidsOverview(root,data,options,start='cities'){
   const visitPage=c=>{leaving();page(c)}
   function page(c){
     const own=raids.filter(r=>r.town===c),share=c.share===null?null:shareText(c.share,c.exact)
+    const both=share&&c.inner!==null,twin=make('span','raidFigure')
+    if(both)twin.innerHTML=rings(c.share,c.exact,c.inner,c.core)
     const about=make('div','personPage orderPage raidPage')
     about.style.setProperty('--tone',c.share===null?'#6d6a66':toneOf(c.exact||c.share))
-    about.append(...personPage({portrait:[figure(c),make('figcaption','',share?t('Dwellings destroyed by the end of the war','Bis Kriegsende zerstörte Wohnungen'):t('No figure that can be compared with other cities.','Keine Angabe, die sich mit anderen Städten vergleichen lässt.'))],
+    about.append(...personPage({portrait:[both?twin:figure(c),make('figcaption','',both?t('Dwellings destroyed by the end of the war. Outer ring: the whole city. Inner ring: the inner city.','Bis Kriegsende zerstörte Wohnungen. Äußerer Ring: die ganze Stadt. Innerer Ring: die Innenstadt.'):share?t('Dwellings destroyed by the end of the war','Bis Kriegsende zerstörte Wohnungen'):t('No figure that can be compared with other cities.','Keine Angabe, die sich mit anderen Städten vergleichen lässt.'))],
       dates:'1940–1945',name:nameOf(c),text:[],
       facts:[[t('Whole city','Ganze Stadt'),homes(c)],c.inner!==null&&[t('Inner city','Innenstadt'),shareText(c.inner,c.core)],c.people&&[t('People in 1939','Einwohner 1939'),t('about ','etwa ')+number(c.people*1000)],
         // The lists of missions lack part of the raids that show no tonnes.
