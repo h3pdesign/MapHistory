@@ -46,7 +46,7 @@ enum CollectionFiles {
 
 /// A place in the app that the start page or another view can open directly.
 enum Destination: Hashable {
-    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),bench(String,preset:String?=nil),astronomer(String),napoleon(String),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),models(ModelsStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),aviation(AviationStart),wars(WarsStart),navies(NaviesStart),armies(ArmiesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String,phase:Double?=nil),city(String),castle(String),maps(String?),research(String?),questions,search(String),laboratory(String?),table(TableStart),museum(String,view:String?=nil)
+    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),bench(String,preset:String?=nil),astronomer(String),napoleon(String),writer(String,work:Int?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),models(ModelsStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),aviation(AviationStart),wars(WarsStart),navies(NaviesStart),armies(ArmiesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String,phase:Double?=nil),city(String),castle(String),maps(String?),research(String?),questions,search(String),laboratory(String?),table(TableStart),museum(String,view:String?=nil)
 
     /// A page that a link of the website names, such as #moon?mission=apollo11 or #worldwars?war=2.
     init?(link:String) {
@@ -113,6 +113,7 @@ enum Destination: Hashable {
         case .laboratory(let hall): LaboratoryTV(hall:hall)
         case .astronomer(let id): AstronomerTV(id:id)
         case .napoleon(let id): NapoleonTV(id:id)
+        case .writer(let id,let work): WriterTV(id:id,work:work)
         case .bench(let id,let preset): WorkbenchTV(id:id,preset:preset)
         case .table(let start): TableTV(start:start)
         case .museum(let id,let view): MuseumTV(id:id,view:view)
@@ -217,6 +218,7 @@ struct Section: Identifiable {
                     Entry(title:["Monks and nuns","Mönche und Nonnen"],route:.museum("orders")),Entry(title:["Daily life in a monastery","Alltag im Kloster"],route:.museum("orders",view:"day")),
                     Entry(title:["Famous animals","Berühmte Tiere"],route:.museum("biology")),Entry(title:["The human body","Der menschliche Körper"],route:.museum("biology",view:"body")),Entry(title:["Beginning of life","Beginn des Lebens"],route:.museum("biology",view:"life")),
                     Entry(title:["Museum of chemistry","Museum der Chemie"],route:.museum("chemistry")),Entry(title:["Chemistry laboratory","Chemisches Labor"],route:.museum("chemistry",view:"lab")),
+                    Entry(title:["Museum of writers","Museum der Schriftsteller"],route:.museum("writers")),Entry(title:["Fontane’s room","Fontanes Zimmer"],route:.museum("writers",view:"fontane")),
                     Entry(title:["Napoleon","Napoleon"],route:.museum("napoleon")),Entry(title:["The march on Moscow","Der Marsch nach Moskau"],route:.museum("napoleon",view:"march")),
                     Entry(title:["Battles as table models","Schlachten als Tischmodelle"],route:.museum("battles")),Entry(title:["The great astronomers","Die großen Astronomen"],route:.museum("astronomers")),
                     Entry(title:["Old maps","Alte Karten"],route:.museum("maps")),Entry(title:["Art","Kunst"],route:.art(.init())),
@@ -495,6 +497,7 @@ struct CollectionHome: View {
         }
         if ["lab","exhibit","invention","animal","body","life","touch","object","element","chemistry"].contains(parts.first),parts.count>1 {return [.table(.init(kind:String(parts[0]),id:String(parts[1])))]}
         if parts.first=="museum",parts.count>1 {return [.museum(String(parts[1]),view:parts.count>2 ? String(parts[2]):nil)]}
+        if parts.first=="writer",parts.count>1 {return [.writer(String(parts[1]),work:parts.count>2 ? Int(parts[2]):nil)]}
         if parts.first=="napoleon",parts.count>1 {return [.napoleon(String(parts[1]))]}
         if parts.first=="astronomer",parts.count>1 {return [.astronomer(String(parts[1]))]}
         if parts.first=="bench",parts.count>1 {return [.bench(String(parts[1]),preset:parts.count>2 ? String(parts[2]):nil)]}

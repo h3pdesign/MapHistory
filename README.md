@@ -95,6 +95,7 @@ Orbiseum is an interactive atlas and a set of museums for the browser and Apple 
 | [Inventions](https://orbiseum.com/#history?inventions) | From the plough to the computer, with models to turn, inventors and world’s fairs |
 | [Ships and vehicles](https://orbiseum.com/#ships?view=museum) | Ships, aircraft, trains, cars, tanks and soldiers, each a model to turn |
 | [Battles](https://orbiseum.com/#battlefields) | A table model of every battle, with measured hills, tin soldiers and ships |
+| [Castles and palaces](https://orbiseum.com/#castles) | Table models in halls by age, and the parts of a castle |
 | [Napoleon](https://orbiseum.com/#napoleon) | Paintings, objects in 3D, the 26 marshals and the march on Moscow |
 | [Rulers and historians](https://orbiseum.com/#rulers) | Rome’s consuls and emperors, the shoguns, and the [writers from Herodotus to Procopius](https://orbiseum.com/#history?area=ģ&historians=cards) ([sources and limits](docs/historical-maps.md#greek-and-roman-historians)) |
 | [Monks and nuns](https://orbiseum.com/#history?area=ú&orders=cards) | Christian orders with their habits, their monasteries and their day by the hour |
