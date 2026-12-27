@@ -33,12 +33,14 @@ function plate(text,sub){
   return canvas
 }
 /** The water of the stand: a fine sheet and the four sides below it. Lift says how far a corner takes part in the swell. */
-function water(mid,long,wide,sea,L){
+function water(mid,long,wide,sea,L,open){
   const points=[],index=[],put=(x,y,z,n,lift)=>points.push(mid+x,y,z,...n,lift)/7-1
   for(let j=0;j<=40;j++)for(let i=0;i<=90;i++){
     const x=(i/90-.5)*long,z=(j/40-.5)*wide
     put(x,0,z,[0,1,0],Math.min(1,(long/2-Math.abs(x))/(L*.03),(wide/2-Math.abs(z))/(L*.03)))
-    if(i<90&&j<40){const k=j*91+i;index.push(k,k+91,k+1,k+91,k+92,k+1)}
+    // Cells that lie wholly in an open hull stay out. open is half her breadth at the water at 33 places from stern to bow.
+    const inside=open&&[0,1].every(a=>[0,1].every(b=>Math.abs((j+b)/40-.5)*wide<(open[Math.round((mid+((i+a)/90-.5)*long)/L*32+16)]||0)))
+    if(i<90&&j<40&&!inside){const k=j*91+i;index.push(k,k+91,k+1,k+91,k+92,k+1)}
   }
   const a=long/2,b=wide/2,top=-.002,low=-sea-.002
   for(const [p,q,n] of [[[-a,b],[a,b],[0,0,1]],[[a,-b],[-a,-b],[0,0,-1]],[[a,b],[a,-b],[1,0,0]],[[-a,-b],[-a,b],[-1,0,0]]]){
@@ -227,7 +229,7 @@ export function stand(text){
       const v=given.form?linerModel(given.size,given.form):voyageModel(given.name),p=v.mesh.attributes.position.array,box=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity]
       for(let i=0;i<p.length;i++){box[i%3]=Math.min(box[i%3],p[i]);box[3+i%3]=Math.max(box[3+i%3],p[i])}
       const arms=broadside(v.guns,v.mesh)
-      ship={arms,length:v.length,beam:v.beam,wide:v.wide||0,dry:!!v.dry,box}
+      ship={arms,water:v.water,length:v.length,beam:v.beam,wide:v.wide||0,dry:!!v.dry,box}
       give('ship',v.mesh)
       if(v.lines){
         const {position:q,aColour:c}=v.lines.attributes,out=new Float32Array(q.count*6)
@@ -243,7 +245,7 @@ export function stand(text){
     kit.using({kind:WOOD,colour:tint('#4a2817')},()=>{step(long+lip*3,wide+lip*3,-sea-high*.14,-sea);step(long+lip*1.6,wide+lip*1.6,-sea-high*.8,-sea-high*.14);step(long+lip*3.4,wide+lip*3.4,-sea-high,-sea-high*.8)})
     kit.using({kind:METAL,colour:tint('#b98f38')},()=>{for(const s of [1,-1]){kit.spar([mid-long/2-lip,-sea+lip*.05,s*(wide/2+lip*.8)],[mid+long/2+lip,-sea+lip*.05,s*(wide/2+lip*.8)],lip*.09);kit.spar([mid+s*(long/2+lip*.8),-sea+lip*.05,-wide/2-lip],[mid+s*(long/2+lip*.8),-sea+lip*.05,wide/2+lip],lip*.09)}})
     give('stand',kit.made().mesh)
-    water(mid,long,wide,sea,L)
+    water(mid,long,wide,sea,L,ship.water)
     const name=plate(title,sub)
     flush()
     native.paint('plate',name.canvas.id)

@@ -14,7 +14,7 @@ const bows={
 
 // Ornaments on the bow: the chrysanthemum of Japan, or the colour of the shield between gilded scrolls
 const crests=[['flower','fuji shikishima mikasa asama izumo yakumo azuma kasuga nisshin kirishima nagato fuso ise yamato musashi tone mogami mogami44 takao myoko nagara agano akagi kaga soryu hiryu zuikaku shokaku zuiho shoho chitose2 ryujo hosho junyo taiho shinano'],
-  [[.02,.035,.16],'olympia maine'],[[.5,.4,.1],'borodino oslyabya petropavlovsk potemkin varyag aurora oleg svetlana'],
+  [[.02,.035,.16],'olympia maine'],[[.5,.4,.1],'borodino oslyabya petropavlovsk potemkin varyag aurora oleg svetlana tsesarevich retvizan andrei gangut mariya rurik09 bayan askold rossiya gromoboi'],
   [[.6,.6,.57],'braunschweig deutschland nassau helgoland kaiser konig tann moltke seydlitz derfflinger hindenburg scharnhorst blucher emden08'],[[.3,.012,.012],'viribus nielsjuel'],[[.015,.05,.2],'averof']]
 
 /** Parts of a tower for a ship of this length. at: place of its middle, foot and top: heights. The parts are fields of a class, see src/steelShip.js. */
