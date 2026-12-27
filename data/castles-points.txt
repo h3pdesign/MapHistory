@@ -7,3 +7,4 @@ safed 35.4955 32.9685
 shaizar 36.5665 35.268
 valkhof 5.8703 51.848 nijmegen
 montoire 0.8572 47.75
+orangerieschloss 13.0298 52.4053 potsdam
