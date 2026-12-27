@@ -12,7 +12,7 @@ const white=[.6,.6,.57],glass=[.02,.03,.04]
 export const missileGuns={ak130:[7.6,5.2,3.6,2,5.4,.13,150],ak100:[5.2,3.9,3.2,1,4.4,.1,150],ak726:[5,4.4,2.6,2,3.2,.07,150],ak725:[4.6,3.9,2.3,2,2.6,.05,150],ak230:[2.4,2.2,1.7,2,1.5,.05,160],ak630:[2,1.9,2,1,1.3,.09,170],m25:[1.6,1.5,1.2,2,1.8,.05,170],open3:[2.4,1.9,1.9,1,3.4,.045,140,1],open5:[3.4,2.6,2.2,1,4.6,.075,140,1],open20:[1,1,1.7,1,1.4,.02,170,1]}
 
 /** Everything that stands on a deck. c.L and c.paint are needed, every list is optional. */
-function parts(kit,c,detail){
+export function parts(kit,c,detail){
   const {using,box,tube,face,spar,line,prism}=kit,fit=craftFittings(kit),{turned,ball,railing,man}=fit,{L,paint}=c,fine=detail>2,X=p=>(.5-p)*L
   const steel=(draw,colour=paint.grey)=>using({kind:0,colour},draw),shade=(k,colour=paint.grey)=>colour.map(v=>v*k)
   /** Places seen from a point that looks along way: ahead, up, to the right. */

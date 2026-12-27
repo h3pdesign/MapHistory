@@ -2726,3 +2726,149 @@
 1944-05-10 | @commission
 1945 | @stars 4
 1959-01-30 | @paid
+
+@nuke-hazegray https://www.losthistory.net/hazegray/navhist/carriers/us_super.htm Haze Gray, US supercarriers
+@nuke-danfs https://www.history.navy.mil/research/histories/ship-histories/danfs/e/enterprise-cvan-65-viii-2001-2017.html Naval History and Heritage Command, Enterprise VIII
+@nuke-usni https://news.usni.org/2026/07/03/uss-nimitz-an-aircraft-carriers-final-journey USNI News, An aircraft carrier’s final journey
+@nuke-ike https://news.usni.org/2024/07/20/carrier-dwight-d-eisenhower-returns-home-following-seven-month-fight-with-houthi-drones-missiles USNI News, Eisenhower returns home
+@nuke-kpbs https://www.kpbs.org/news/military/2011/12/30/2-uss-carl-vinson-buries-osama-bin-laden-at-sea KPBS San Diego, The burial at sea
+@nuke-bush https://georgewbush-whitehouse.archives.gov/news/releases/2003/05/print/20030501-12.html The White House, the president on board
+@nuke-sf72 https://www.seaforces.org/usnships/cvn/CVN-72-USS-Abraham-Lincoln.htm Seaforces, USS Abraham Lincoln
+@nuke-sf75 https://www.seaforces.org/usnships/cvn/CVN-75-USS-Harry-S-Truman.htm Seaforces, USS Harry S. Truman
+@nuke-centcom https://www.centcom.mil/MEDIA/NEWS-ARTICLES/News-Article-View/Article/884458/us-navy-rescues-iranian-fishing-vessel-from-pirates-in-arabian-sea/ US Central Command, the rescue of the fishermen
+@nuke-npr https://www.npr.org/blogs/thetwo-way/2013/07/10/200808005/in-a-first-unmanned-navy-jet-lands-on-aircraft-carrier NPR, An unmanned jet lands on a carrier
+
+= enterprise-cvn-65 d1
+1958-02-04 | @laid
+1960-09-24 | @launch Newport News Shipbuilding
+1961-11-25 | @commission
+1962-10 | In the blockade of Cuba | Bei der Blockade Kubas
+1964-07-31 | Begins the voyage round the world without fuel, back on 3 October | Beginn der Weltumrundung ohne Brennstoffaufnahme, zurück am 3. Oktober
+1965-12-02 | First strikes on Vietnam | Erste Angriffe auf Vietnam
+1969-01-14 | A rocket explodes on deck, 28 dead | Eine Rakete explodiert an Deck, 28 Tote
+1982 | Back from the shipyard with a new island | Mit neuer Insel zurück aus der Werft | nuke-hazegray
+2001-10-07 | First strikes on Afghanistan | Erste Angriffe auf Afghanistan | nuke-danfs
+2012-12-01 | @paid | nuke-danfs
+2017-02-03 | @struck | nuke-danfs
+
+= nimitz d1
+1968-06-22 | @laid
+1972-05-13 | @launch Newport News Shipbuilding
+1975-05-03 | @commission
+1980-04-24 | Eight helicopters leave for Iran to free the hostages, the attempt fails | Acht Hubschrauber starten zur Befreiung der Geiseln im Iran, der Versuch scheitert
+1981-05-26 | A Prowler crashes on deck at night, 14 dead | Eine Prowler stürzt nachts auf das Deck, 14 Tote
+1981-08-19 | Her Tomcats shoot down two Libyan fighters | Ihre Tomcats schießen zwei libysche Kampfflugzeuge ab
+1998-05-29 | Into the yard for new nuclear fuel, until 2001 | Für neuen Kernbrennstoff in die Werft, bis 2001
+2026-07-09 | Reaches Norfolk on her last voyage | Erreicht auf ihrer letzten Reise Norfolk | nuke-usni
+
+= dwight-d-eisenhower d1
+1970-08-15 | @laid
+1975-10-11 | @launch Newport News Shipbuilding
+1977-10-18 | @commission
+1990-08 | In the Red Sea after the attack on Kuwait | Im Roten Meer nach dem Angriff auf Kuwait
+1994-09-14 | Leaves for Haiti with soldiers and helicopters of the Army | Läuft mit Soldaten und Hubschraubern des Heeres nach Haiti aus
+1994-10-20 | Sails for the Mediterranean with women in the crew | Fährt mit Frauen in der Besatzung ins Mittelmeer
+2023-10-14 | Leaves Norfolk, fights in the Red Sea until June | Verlässt Norfolk, Kämpfe im Roten Meer bis Juni | nuke-ike
+2024-07-14 | Back in Norfolk | Zurück in Norfolk | nuke-ike
+
+= carl-vinson d1
+1975-10-11 | @laid
+1980-03-15 | @launch Newport News Shipbuilding
+1982-03-13 | @commission
+2001-10-07 | First strikes on Afghanistan | Erste Angriffe auf Afghanistan
+2010-01-15 | Brings help to Haiti after the earthquake | Bringt Hilfe nach Haiti nach dem Erdbeben
+2011-05 | Osama bin Laden is buried at sea | Osama bin Laden wird auf See bestattet | nuke-kpbs
+2021-08-02 | Sails with the first F-35C | Läuft mit den ersten F-35C aus
+
+= theodore-roosevelt d1
+1981-10-31 | @laid
+1984-10-27 | @launch Newport News Shipbuilding
+1986-10-25 | @commission
+1991-01-17 | In the Gulf War from the first day | Vom ersten Tag an im Golfkrieg
+1999-04-06 | In the war over Kosovo | Im Krieg um das Kosovo
+2001-10-15 | Reaches the Arabian Sea for the war in Afghanistan | Erreicht für den Krieg in Afghanistan das Arabische Meer
+2020-03-27 | At Guam with the coronavirus on board | Mit dem Coronavirus an Bord in Guam
+
+= abraham-lincoln d1
+1984-11-03 | @laid
+1988-02-13 | @launch Newport News Shipbuilding
+1989-11-11 | @commission
+1991-06 | Carries people away from the eruption of Pinatubo | Bringt Menschen vor dem Ausbruch des Pinatubo in Sicherheit
+2003-05-01 | President Bush speaks on board | Präsident Bush spricht an Bord | nuke-bush
+2005-01 | Helps off Sumatra after the tsunami | Hilft vor Sumatra nach dem Tsunami
+2025-11-21 | Sails for 321 days, until October 2026 | Läuft für 321 Tage aus, bis Oktober 2026 | nuke-sf72
+
+= george-washington-cvn-73 d1
+1986-08-25 | @laid
+1990-07-21 | @launch Newport News Shipbuilding
+1992-07-04 | @commission
+1994-06-05 | Off Normandy for the anniversary of D-Day | Vor der Normandie zum Jahrestag der Landung
+2001-09-11 | Off New York | Vor New York
+2008-05-22 | A fire damages many rooms | Ein Brand beschädigt viele Räume
+2008-09-25 | Reaches Yokosuka | Ankunft in Yokosuka
+2017-08-04 | Into the yard for new nuclear fuel, until May 2023 | Für neuen Kernbrennstoff in die Werft, bis Mai 2023
+2024-11 | Again based at Yokosuka | Wieder in Yokosuka stationiert
+
+= john-c-stennis d1
+1991-03-13 | @laid
+1993-11-13 | @launch Newport News Shipbuilding
+1995-12-09 | @commission
+2001-12-16 | Joins the war in Afghanistan | Kommt in den Krieg in Afghanistan
+2012-01-05 | The Kidd of her group frees Iranian fishermen from pirates | Die Kidd aus ihrem Verband befreit iranische Fischer von Piraten | nuke-centcom
+2021-05-07 | Into the yard for new nuclear fuel | Für neuen Kernbrennstoff in die Werft
+
+= harry-s-truman d1
+1993-11-29 | @laid
+1996-09-07 | @launch Newport News Shipbuilding
+1998-07-25 | @commission
+2005-09 | Helps New Orleans after the hurricane Katrina | Hilft New Orleans nach dem Hurrikan Katrina
+2024-12-22 | The Gettysburg shoots down one of her fighters by mistake | Die Gettysburg schießt versehentlich eines ihrer Kampfflugzeuge ab | nuke-sf75
+2025-02-12 | Collides with a freighter near Port Said | Stößt vor Port Said mit einem Frachter zusammen | nuke-sf75
+2026-09-30 | Into the yard for new nuclear fuel | Für neuen Kernbrennstoff in die Werft | nuke-sf75
+
+= ronald-reagan d1
+1998-02-12 | @laid
+2001-03 | @launch Newport News Shipbuilding
+2003-07-12 | @commission
+2011-03 | Helps Japan after the tsunami | Hilft Japan nach dem Tsunami
+2015-10-01 | Reaches her new home port Yokosuka | Ankunft im neuen Heimathafen Yokosuka
+2024-05 | Leaves Japan for Bremerton | Verlässt Japan nach Bremerton
+
+= george-h-w-bush d1
+2003-09-06 | @laid
+2006-09-23 | @launch Newport News Shipbuilding
+2009-01-10 | @commission
+2013-05 | The X-47B takes off, the first jet without a pilot | Die X-47B startet, das erste Strahlflugzeug ohne Piloten
+2013-07-10 | The X-47B lands on the deck | Die X-47B landet auf dem Deck | nuke-npr
+2014 | Strikes on the Islamic State | Angriffe auf den Islamischen Staat
+
+= gerald-r-ford d1
+2009-11-14 | @laid
+2013-10-11 | @launch Newport News Shipbuilding
+2013-11-09 | Christened by Susan Ford Bales, the president’s daughter | Getauft von Susan Ford Bales, der Tochter des Präsidenten
+2017-07-22 | @commission
+2021-06-18 | A charge of 18 tonnes explodes beside her as a test | Zur Probe explodiert neben ihr eine Ladung von 18 Tonnen
+2022-10-04 | Begins her first voyage with allies | Beginnt ihre erste Fahrt mit Verbündeten
+2023-05-02 | Sails for the Mediterranean, until January 2024 | Fahrt ins Mittelmeer, bis Januar 2024
+2025-06-24 | Leaves Norfolk for 326 days | Verlässt Norfolk für 326 Tage
+2026-05-16 | Back in Norfolk | Zurück in Norfolk
+
+= john-f-kennedy-cvn-79 d1
+2015-08-22 | @laid
+2019-10-29 | @launch Newport News Shipbuilding
+2019-12-07 | Christened by Caroline Kennedy | Getauft von Caroline Kennedy
+2026-01-28 | First trials at sea | Erste Erprobung auf See
+
+= enterprise-cvn-80 d1
+2022-04-05 | @laid
+2022-08-27 | Keel ceremony, with steel of the old Enterprise | Feier der Kiellegung, mit Stahl der alten Enterprise
+
+= doris-miller d1
+2020-01-20 | The Navy announces the name | Die Marine gibt den Namen bekannt
+2026-12-05 | @laid
+
+= william-j-clinton d1
+2025-01-13 | The name is announced | Der Name wird bekannt gegeben
+
+= george-w-bush d1
+2025-01-13 | The name is announced | Der Name wird bekannt gegeben
