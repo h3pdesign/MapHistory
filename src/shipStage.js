@@ -11,6 +11,8 @@ import './famousCraft.js'
 import './unbuiltModel.js'
 import './unbuiltClasses.js'
 import './sovietClasses.js'
+import './missileShip.js'
+import './coldWarClasses.js'
 import {craftFittings} from './craftFittings.js'
 import {isOared} from './oaredShip.js'
 import {firing,delayOf,shotDelay} from './firing.js'
@@ -195,7 +197,7 @@ export const AFT=[-.99,-.12]
 /** Ships of the battles that have a fine model for the table; those of steel are drawn by src/steelShip.js. */
 const isWarship=spec=>spec.model==='battle'&&!isSteel(spec.kind)
 const cellOf=name=>name in flagOf?streaming(flagOf[name],...AFT):undefined
-function modelOfSpec(spec,{scene,light,title,year}){
+export function modelOfSpec(spec,{scene,light,title,year}){
   const q=new T.Quaternion(),flat={x:0,y:0,z:0,q}
   const steam=spec.model==='battle'&&warships[spec.kind]
   if(spec.model!=='battle'||steam||isWarship(spec)){

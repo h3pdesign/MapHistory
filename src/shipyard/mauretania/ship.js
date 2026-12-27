@@ -6,6 +6,7 @@ import {lineAt} from '../bismarck/plan.js'
 import {steelDraw} from '../steel/draw.js'
 import {BOOT,DIM,GLASS,PALE,bar,railing} from '../steel/parts.js'
 import {across,cowl,cowlAbove,davits,details,domeAbove,furnish} from '../steel/liner.js'
+import {hullSide,profile} from './profile.js'
 import {plan} from './rooms.js'
 
 const L=240.8,base=10.35,F=x=>1-x/L,both=f=>[1,-1].map(f)
@@ -53,21 +54,20 @@ const zones=[[24.3,'Steering gear','Rudermaschine'],[41.8,'Shaft tunnels','Welle
 const area1=x=>zones.find(q=>x<q[0])||zones.at(-1),PAINT='#efe9da'
 const funnelStays=[98.2,122.7,149.7,175.6].map(x=>[[[x+1.6,42.5],[x+10,R]],[[x+1,42.5],[x+7.6,R]],[[x-5.9,41.5],[x-7.6,R]],[[x-5.7,41.5],[x-5,R]]]).flat()
 const level=(name,z,list,id='decks',from=1,to=L-1)=>[{name,id,hull:1,z:typeof z==='function'?span(0,L,8).concat(L).map(x=>[x,z(x)-.02]):z,height:typeof z==='function'?z(120)-.02:z,wide:13.5,from,to,rooms:list}]
-export const ship={model,name:'Mauretania',water:base,base,height:67,at:103,gunTypes:{},ids:{},stern,stem,cuts,camber:.35,
+export const ship={model,profile,name:'Mauretania',water:base,base,height:67,at:103,gunTypes:{},ids:{},stern,stem,cuts,camber:.35,
   colours:{hull:'#33302e',house:PAINT,deck:'#d8bb88',funnel:'#c9472a',roof:'#d9d3c3',slab:'#d8bb88'},bottom:'#8c2f25',asPlanned:true,tank:[27,222,1.45],holds,topHolds,furnish,across,namesOnLong:true,
   fills:{cabin:'#efe6cd',bunk:'#eee9dc',dining:'#ecd9bd',lounge:'#e6d3c4',galley:'#dfe3e4',stair:'#f3e6c8',uptake:'#e9d6cc',mail:'#dbe2cf',stowage:'#e3d3ad',shelves:'#ead9b5',water:'#cfe0e6',open:'#fbf7ec',lp:'#d5dfe4',scotch:'#f0e2da',coalFire:'#f0e2da',pumps:'#d5dfe4',winch:'#e6e3da',plain:'#eef0ee',steering:'#e6e3da'},
   platforms:[deckAt('decks',lower,7,238),deckAt('decks',main,7,239),deckAt('decks',upper,6,239.5),deckAt('decks',orlop,190.6,237),deckAt('upperDeck',shelter,200.8,239.8)],
   bulkheads:bulk.map(x=>[x,x>50&&x<200?main(x):upper(x)]),sections:zones.slice(0,-1).map((q,i)=>[i?zones[i-1][0]:6,q[0],['Steering','Tunnels','Auxiliary','Cond.','Engine rooms','Boiler room 4','Boiler room 3','Boiler room 2','Boiler room 1','Bunker','Cargo','','Trimming tank'][i]]),
   place:x=>area1(x)[1],where:x=>area1(x).slice(1),
   shafts:[[[10.7,4.6],[66,4.9]],[[34.4,4.7],[62,6.3]]],screws:[{x:10.7,y:2.9,z:4.6,r:2.6,blades:3,shaft:14,rise:.1},{x:34.4,y:7.3,z:4.7,r:2.6,blades:3,shaft:9,rise:.5}],rudders:[{x:2.2,x2:9.6,y:0,z:.7,z2:9.8,side:[[6.6,10],[4.5,10],[2.9,8],[2.2,5],[3,2.5],[4.8,1],[9.5,.7],[9.7,3.3],[7.4,3.3],[6.9,6.9]]}],keels:[75,165,1.6],
-  zones:[],aerials:[[[54.2,60],[199.7,58.6]],[[54.2,61.2],[199.7,59.8]],[[53.6,61],[94,R]],[[56.5,47],[84,R]],[[204.3,61],[238.5,25]],[[206.4,47],[237,25]],[[205.6,53],[213.5,22]],[[205.6,53],[217,22.3]],[[54.8,55],[47.8,B]],[[54.8,55],[50.5,B]]],
-  rails:[[0,16],[201.5,L]],ports:{r:.19,fill:'#e9e1cc',rows:[[4,199,1.4,1.95],[8,199,4,1.95],[12,86,6.6,2.1],[137,199,6.6,2.1],[202,234,1.4,1.95],[202,236,4.3,1.95],[202,232,6.9,1.95],[202,228,9.5,1.95]]},anchor:[[231,19]],man:208,capstans:[[8,2.6],[12,2.6],[222,2.2,232],[229,1.6]],hatches:[[205.5,0,5,4],[213,0,3.6,3.4],[219.5,0,3,2.6],[50,5,3,2],[50,-5,3,2]],
+  zones:[],aerials:[[[54.2,60],[199.7,58.6]],[[54.2,61.2],[199.7,59.8]]],
+  rails:[[0,16],[201.5,L]],ports:{r:.19,fill:'#e9e1cc'},anchor:[[231,19]],man:208,capstans:[[8,2.6],[12,2.6],[222,2.2,232],[229,1.6]],hatches:[[205.5,0,5,4],[213,0,3.6,3.4],[219.5,0,3,2.6],[50,5,3,2],[50,-5,3,2]],
   funnelMarks:[[.86,1.01,BOOT],[.14,.17,BOOT],[.35,.38,BOOT],[.52,.55,BOOT],[.7,.73,BOOT]],plainFunnel:true,davits:true,
   extra:()=>[part('cowls',cowls.map(([x,z,h])=>cowl(x,z,h))),part('masts',many(funnelStays,{w:.25}),area([[207.3,43.2],[209.6,43.2],[209.3,40.6],[207.7,40.6]],PAINT,{w:.5})),
     part('promenades',[[16.5,58.4,shelter(40),P-.1],[61,160,18.8,P-.1],[19,58.6,P+.05,B-.1],[61,154,P+.05,B-.1]].map(([a,b,z,z2])=>[many(span(a,b,3.4).map(x=>[[x,z],[x,z2]]),{w:.8,c:PAINT}),many(span(a,b,3.4).map(x=>[[x+.05,z],[x+.05,z2]]),{w:.25,c:DIM}),many([[[a,z+1.05],[b,z+1.05]],[[a,z+.55],[b,z+.55]]],{w:.3,c:DIM})])),
     part('rails',railing(19,58.6,B+.05),railing(61,66.5,B+.05),railing(186,200,B+.05),railing(63,180,R)),part('bridge',[19,20.4].map(x=>line([[x,B],[x,27.4]],{w:.6,c:DIM})),railing(18.8,20.6,27.56),box(191.9,28.1,193.3,29.4,PAINT,{w:.5}),railing(185,191.6,28.1)),...boats.map(x=>davits(x,B))],
-  onSide:()=>[part('doors',[[43,main],[52.5,main],[61,main],[79.5,main],[89.5,main],[131.5,main],[136,main],[178,main]].map(([x,f])=>box(x-.8,f(x)+.15,x+.8,f(x)+2.1,'#45413e',{w:.5,c:PAINT}))),part('ash',[107,131,157.7,186.4].map(x=>box(x-.7,main(x)+.3,x+.7,main(x)+1.9,'#45413e',{w:.5,c:'#b9ada0'}))),
-    part('coal',[90.8,96.8,102.8,109,115.3,121,126.8,131.7,137.6,143.5,150,157.1,161.7,166.5,174.8,180.6,187.4,193.7,200].map(x=>box(x-.4,lower(x)+.6,x+.4,lower(x)+1.35,'#45413e',{w:.4,c:'#b9ada0'}))),
+  onSide:kit=>[...hullSide(kit),
     part('propeller',area([[35.2,5.35],[47,5.9],[47,4.6],[35.2,4.1]],'#7a2c24',{w:.4}),area([[34.9,5.2],[33.6,4.9],[33.6,4.6],[34.9,4.2]],'#c9a24b',{w:.3}),area([[34,5.1],[33.8,7.3],[34.7,7.2],[35,5.1]],'#c9a24b',{w:.4}),area([[34,4.3],[34.5,2.1],[35.3,2.4],[35,4.3]],'#c9a24b',{w:.4}))],
   over:()=>[domeAbove(64,67.4,2.4),domeAbove(76.8,90.4,3.4),domeAbove(105.8,113.2,3.2),domeAbove(139.2,142.8,2.6),cowls.flatMap(([x,,,y])=>both(s=>cowlAbove(x,s*y))),part('masts',ring(56,0,.45,{f:DIM,w:.5}),ring(207,0,.45,{f:DIM,w:.5}),area([[207.2,-1],[208.6,-.8],[209.2,0],[208.6,.8],[207.2,1]],PALE,{w:.4}))],
   details:details({boiler:[6.7,5.45],blades:[3,4],r:2.6,funnel:[7.2,5.2],rudder:[[6.6,10],[4.5,10],[2.9,8],[2.2,5],[3,2.5],[4.8,1],[9.5,.7],[9.7,3.3],[7.4,3.3],[6.9,6.9]]}),

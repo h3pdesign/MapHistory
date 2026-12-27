@@ -1,5 +1,6 @@
 import {createElement,ChevronLeft,ChevronRight,LayoutGrid,MapPin,Rotate3d,X} from 'lucide'
 import {language} from './i18n.js'
+import {sureMark} from './certainty.js'
 import {personPage} from './personPage.js'
 import {backButton,goBack,leaving} from './trail.js'
 import {portrait} from './explorers.js'
@@ -116,6 +117,7 @@ export function openAviationOverview(root,{visit},start='aircraft'){
       links:p.links.map(([name,url])=>link(name,url))}))
     show(p,about)
     const own=turn
+    import('./airRegister.js').then(({planeSure})=>about.querySelector('h2').after(sureMark(...planeSure(p.id))))
     Promise.all([import('./modelTools.js'),import('./motors.js'),import('./planeStage.js'),import('./earlyPlaneModel.js')]).then(([{modelTools},{motorOf},{planeStage},{buildEarlyPlane}])=>{
       if(own!==turn||!host.isConnected)return
       stage=planeStage(host,buildEarlyPlane(p.id),{title:nameOf(p),sub:[p.year,p.span&&metres(p.span)].filter(Boolean).join(' · '),label:t(`Model of the ${p.name}. Turn it with the arrow keys, plus and minus bring it closer.`,`Modell: ${nameOf(p)}. Mit den Pfeiltasten drehen, mit Plus und Minus heranholen.`)})
