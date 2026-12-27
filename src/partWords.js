@@ -139,6 +139,10 @@ export const partWords={
   helicopter:row('air','Helicopter','Hubschrauber','It hunts submarines, scouts and rescues.','Er jagt U-Boote, klärt auf und rettet.'),
   helipad:row('air','Helicopter deck','Hubschrauberdeck','Helicopters land here.','Hier landen Hubschrauber.'),
   flightdeck:row('air','Flight deck','Flugdeck','Aircraft take off and land here. Wires across the deck stop them.','Hier starten und landen Flugzeuge. Seile quer über das Deck bremsen sie.'),
+  lift:row('air','Aircraft lift','Flugzeugaufzug','It carries aircraft between the hangar and the flight deck.','Er bringt Flugzeuge zwischen Hangar und Flugdeck auf und ab.'),
+  tug:row('air','Deck vehicles','Deckfahrzeuge','Low tractors, carts and a crane move aircraft and weapons about the flight deck.','Niedrige Schlepper, Karren und ein Kran bewegen Flugzeuge und Waffen auf dem Flugdeck.'),
+  sponson:row('body','Side platform','Seitenplattform','It widens the ship for weapons and gear beside the flight deck.','Sie verbreitert das Schiff für Waffen und Gerät neben dem Flugdeck.'),
+  gallery:row('body','Gangway','Laufgang','The crew walks here below the edge of the deck, past rafts and hoses.','Hier geht die Mannschaft unter der Deckskante an Rettungsinseln und Schläuchen vorbei.'),
   hangar:row('air','Hangar','Hangar','Aircraft are kept and repaired here, safe from wind and sea.','Hier stehen Flugzeuge geschützt vor Wind und See und werden repariert.'),
   // Body
   hull:row('body','Hull','Rumpf','It carries everything on board. Its shape decides on speed and on how the ship lies in the sea.','Er trägt alles an Bord. Seine Form entscheidet über Tempo und Lage in der See.'),

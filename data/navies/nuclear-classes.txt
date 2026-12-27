@@ -110,6 +110,7 @@
 + carrier | Later rebuilt to carry small deep-sea boats, in service | Später zum Träger kleiner Tiefseeboote umgebaut, im Dienst
 + laid | Laid up | Aufgelegt
 + refit | In refit | Im Umbau
++ building | Under construction (December 2026) | Im Bau (Dezember 2026)
 + trials | On trials (2026) | In Erprobung (2026)
 + gave | Returned | Zurückgegeben
 + devon | Museum ship at Devonport | Museumsschiff in Devonport
@@ -336,7 +337,7 @@ Minnesota (SSN-783) | nn | 2012-11-03 | 2013-09-07 | serve
 = submarine | virginia784 | Virginia-class attack submarine, blocks III and IV | Jagd-U-Boot der Virginia-Klasse, Baulose III und IV | 114.9 x 10.4 | 134 | virg virgs
 rig One S9G nuclear reactor that never needs new fuel, steam turbines and a pump jet. Two wide shafts for six Tomahawk missiles each | Ein Kernreaktor S9G, der nie neuen Brennstoff braucht, Dampfturbinen und ein Pumpstrahlantrieb. Zwei weite Schächte für je sechs Tomahawk
 arms 4x21in tt
-? The bow was made simpler: two wide shafts instead of twelve narrow ones, and a sonar shaped like a horseshoe. At the end of 2026 the next boats, from the Arkansas to the Barb, are still being built. From the Arizona on the class grows by 25 metres for more missiles. | Der Bug wurde einfacher: zwei weite Schächte statt zwölf enger und ein Sonar in Form eines Hufeisens. Ende 2026 sind die nächsten Boote, von der Arkansas bis zur Barb, noch im Bau. Ab der Arizona wächst die Klasse um 25 Meter für mehr Raketen.
+? The bow was made simpler: two wide shafts instead of twelve narrow ones, and a sonar shaped like a horseshoe. At the end of 2026 the next boats, from the Arkansas and the Utah to the Barb, are still being built. From the Arizona on the class grows by 25 metres for more missiles. | Der Bug wurde einfacher: zwei weite Schächte statt zwölf enger und ein Sonar in Form eines Hufeisens. Ende 2026 sind die nächsten Boote, von der Arkansas bis zur Barb, noch im Bau. Ab der Arizona wächst die Klasse um 25 Meter für mehr Raketen.
 North Dakota (SSN-784) | eb | 2013-09-15 | 2014-10-25 | serve
 John Warner (SSN-785) | nn | 2014-09-10 | 2015-08-01 | serve
 Illinois (SSN-786) | eb | 2015-08-08 | 2016-10-29 | serve
@@ -353,6 +354,8 @@ New Jersey (SSN-796) | nn |  | 2024-09 | serve
 Iowa (SSN-797) | eb |  | 2025-04-05 | serve
 Massachusetts (SSN-798) | nn | 2024-02 | 2026-03-28 | serve
 Idaho (SSN-799) | eb |  | 2026-04-25 | serve
+Arkansas (SSN-800) | nn | 2025-07 |  | building
+Utah (SSN-801) | eb | 2025 |  | building
 
 = submarine | gwash | George Washington-class missile submarine | Raketen-U-Boot der George-Washington-Klasse | 116.4 x 10.1 | 112 | gwa
 rig One S5W nuclear reactor, steam turbines on one shaft. 16 Polaris missiles | Ein Kernreaktor S5W, Dampfturbinen auf einer Welle. 16 Polaris-Raketen

@@ -848,3 +848,1560 @@ rig Turbines and diesel engines, 28 knots | Turbinen und Dieselmotoren, 28 Knote
 arms 4x4.7in aa;8x2pdr aa
 ? The first ship of the navy built from the start to lay mines, about 300 of them on a covered deck | Das erste Schiff der Marine, das von Anfang an zum Minenlegen gebaut wurde, mit etwa 300 Minen auf einem gedeckten Deck
 Adventure | devo | 1924-06-18 | 1927-05 | sold 1947-07
+
+# Destroyers, escorts, submarines, armed liners
+@dtri https://www.navypedia.org/ships/uk/brit_dd_tribal.htm Navypedia, Tribal class
+@djkn https://www.navypedia.org/ships/uk/brit_dd_j_k_n.htm Navypedia, J, K and N classes
+@dghi https://www.navypedia.org/ships/uk/brit_dd_g_h_i.htm Navypedia, G, H and I classes
+@dghl https://www.navypedia.org/ships/uk/brit_dd_g_h_i_leaders.htm Navypedia, Leaders of the G, H and I classes
+@dlma https://www.navypedia.org/ships/uk/brit_dd_l_m.htm Navypedia, L and M classes
+@deff https://www.navypedia.org/ships/uk/brit_dd_e_f.htm Navypedia, E and F classes
+@dabb https://www.navypedia.org/ships/uk/brit_dd_a-b.htm Navypedia, A and B classes
+@dcdd https://www.navypedia.org/ships/uk/brit_dd_c_d.htm Navypedia, C and D classes
+@dopp https://www.navypedia.org/ships/uk/brit_dd_o_p.htm Navypedia, O and P classes
+@dstw https://www.navypedia.org/ships/uk/brit_dd_s_t_u_v_w.htm Navypedia, S to W classes
+@dvvv https://www.navypedia.org/ships/uk/brit_dd_admiralty_v.htm Navypedia, Admiralty V class
+@dwww https://www.navypedia.org/ships/uk/brit_dd_admiralty_w.htm Navypedia, Admiralty W class
+@dsco https://www.navypedia.org/ships/uk/brit_dd_scott.htm Navypedia, Scott class
+@dbra https://www.navypedia.org/ships/uk/brit_dd_ex_brazilian.htm Navypedia, Havant class
+@dhun https://www.navypedia.org/ships/uk/brit_de_hunt_2.htm Navypedia, Hunt class, second type
+@dswi https://www.navypedia.org/ships/uk/brit_dd_swift.htm Navypedia, Swift
+@dlaf https://www.navypedia.org/ships/uk/brit_dd_laforey.htm Navypedia, Laforey class of 1913
+@ebla https://www.navypedia.org/ships/uk/brit_sl_black_swan.htm Navypedia, Black Swan class
+@ebl2 https://www.navypedia.org/ships/uk/brit_sl_black_swan_mod.htm Navypedia, Modified Black Swan class
+@egri https://www.navypedia.org/ships/uk/brit_sl_grimsby.htm Navypedia, Grimsby class
+@eflo https://www.navypedia.org/ships/uk/brit_o_esc_flower.htm Navypedia, Flower class
+@ecas https://www.navypedia.org/ships/uk/brit_o_esc_castle.htm Navypedia, Castle class
+@sk https://www.navypedia.org/ships/uk/brit_ss_k.htm Navypedia, K class submarines
+@sm https://www.navypedia.org/ships/uk/brit_ss_m.htm Navypedia, M class submarines
+@se1 https://www.navypedia.org/ships/uk/brit_ss_e.htm Navypedia, E class submarines, first group
+@se9 https://www.navypedia.org/ships/uk/brit_ss_e1.htm Navypedia, E class submarines, second group
+@st2 https://www.navypedia.org/ships/uk/brit_ss_t_war_1940.htm Navypedia, T class submarines, 1940 program
+@sss https://www.navypedia.org/ships/uk/brit_ss_s_war_1941.htm Navypedia, S class submarines, war program
+@suu https://www.navypedia.org/ships/uk/brit_ss_u_war_1940_1941.htm Navypedia, U class submarines, war program
+@sgr https://www.navypedia.org/ships/uk/brit_ss_grampus.htm Navypedia, Grampus class
+@sxx https://www.navypedia.org/ships/uk/brit_ss_x.htm Navypedia, X-craft
+@aamc https://www.navypedia.org/ships/uk/brit_aux_amc.htm Navypedia, Armed merchant cruisers
+@eind https://www.navypedia.org/ships/india/in_es_sutlej.htm Navypedia, Sutlej class of India
+@st1 https://uboat.net/allies/warships/class/53.html uboat.net, T class submarines
+@ebat https://navyhistory.au/bathurst-class-minesweepers-corvettes/ Naval Historical Society of Australia, Bathurst class
+@svv https://uboat.net/allies/warships/ship/3585.html uboat.net, HMS Venturer
+@dvam https://uboat.net/allies/warships/ship/4245.html uboat.net, HMAS Vampire
+
+% hall | Aberdeen, Hall Russell | Aberdeen, Hall Russell
+% denn | Dumbarton, Denny | Dumbarton, Denny
+% yarr | Glasgow, Yarrow | Glasgow, Yarrow
+% doxf | Sunderland, Doxford | Sunderland, Doxford
+% hali | Halifax, Halifax Shipyards | Halifax, Halifax Shipyards
+% smit | Middlesbrough, Smiths Dock | Middlesbrough, Smiths Dock
+% flem | Paisley, Fleming and Ferguson | Paisley, Fleming & Ferguson
+% furn | Haverton Hill, Furness | Haverton Hill, Furness
+% ails | Troon, Ailsa | Troon, Ailsa
+% lewi | Aberdeen, Lewis | Aberdeen, Lewis
+% robb | Leith, Robb | Leith, Robb
+% sthn | Saint John, Saint John Shipbuilding | Saint John, Saint John Shipbuilding
+% burr | Vancouver, Burrard | Vancouver, Burrard
+% cvic | Montreal, Canadian Vickers | Montreal, Canadian Vickers
+% coll | Collingwood, Collingwood Shipyards | Collingwood, Collingwood Shipyards
+% davi | Lauzon, Davie | Lauzon, Davie
+% king | Kingston, Kingston Shipbuilding | Kingston, Kingston Shipbuilding
+% mort | Quebec, Morton | Québec, Morton
+% port2 | Port Arthur, Port Arthur Shipbuilding | Port Arthur, Port Arthur Shipbuilding
+% sore | Sorel, Marine Industries | Sorel, Marine Industries
+% esqu | Esquimalt, Yarrows | Esquimalt, Yarrows
+% mord | Sydney, Morts Dock | Sydney, Morts Dock
+% will | Melbourne, Williamstown | Melbourne, Williamstown
+% work | Belfast, Workman Clark | Belfast, Workman Clark
+% barc | Glasgow, Barclay Curle | Glasgow, Barclay Curle
+
++ mine2 | Badly damaged by a mine, never repaired | Durch eine Mine schwer beschädigt, nie repariert
++ met | Rebuilt as a weather ship | Zum Wetterschiff umgebaut
++ surv | Survey ship | Vermessungsschiff
++ capt | Captured by Germany | Von Deutschland erbeutet
++ miss | Lost with all hands, cause not known | Mit der ganzen Besatzung verloren, Ursache unbekannt
++ troop | Troopship | Truppentransporter
++ tr | Handed over to Turkey | An die Türkei übergeben
++ saf | Handed over to South Africa | An Südafrika übergeben
++ eg | Handed over to Egypt | An Ägypten übergeben
++ wger | Handed over to West Germany | An die Bundesrepublik übergeben
++ dom | Sold to the Dominican Republic | An die Dominikanische Republik verkauft
++ isr | Handed over to Israel | An Israel übergeben
+
+! britain white
+= destroyer | swift10 | Flotilla leader | Flottillenführer | 107.8 x 10.4 | 126 | dswi
+rig Turbines, 35 knots | Turbinen, 35 Knoten
+arms 4x4in s;2x18in tt
+? The largest and fastest destroyer of her time, a costly wish of Admiral Fisher | Der größte und schnellste Zerstörer seiner Zeit, ein teurer Wunsch von Admiral Fisher
+Swift | camm | 1907-12-07 | 1910-02 | sold 1921-11
+
+! britain white
+= destroyer | mclass | Destroyer, Laforey class | Zerstörer, Laforey-Klasse | 81.9 x 8.5 | 73 | dlaf
+rig Turbines, 29 knots | Turbinen, 29 Knoten
+arms 3x4in s;4x21in tt
+? The first class whose ships all have names with one letter. They made up the Harwich flotilla in 1914. The model shows the sister class M | Die erste Klasse, deren Schiffe alle Namen mit einem Buchstaben tragen. Sie bildeten 1914 die Flottille von Harwich. Das Modell zeigt die Schwesterklasse M
+Laforey | fair | 1913-10-30 | 1914-02 | mine 1917-03-25
+Lawford | fair | 1913-10-30 | 1914-05 | sold 1922-08
+Louis | fair | 1913-12-30 | 1914-05 | wreck 1915-10-31
+Lance | thor | 1914-02-25 | 1914-07 | sold 1921-11
+Lennox | bear | 1914-03-17 | 1914-05 | sold 1921-10
+Legion | denn | 1914-02-03 | 1914-07 | sold 1921-05
+Loyal | denn | 1913-11-11 | 1914-05 | sold 1921-11
+Landrail | yarr | 1914-02-07 | 1914-06 | sold 1921-12
+Lookout | thor | 1914-04-27 | 1914-08 | sold 1922-08
+Lassoo | bear | 1915-08-24 | 1915-10 | sunk 1916-08-13
+
+! britain white
+= destroyer | walker18 | Destroyer, V class | Zerstörer, V-Klasse | 95.1 x 9 | 134 | dvvv
+rig Turbines, 34 knots | Turbinen, 34 Knoten
+arms 4x4in s;1x3in aa;4x21in tt
+? The V and W classes were the best destroyers of 1918 and the model for many navies. Twenty years later they led convoys through the Atlantic | Die V- und W-Klassen waren die besten Zerstörer von 1918 und das Vorbild vieler Marinen. Zwanzig Jahre später sicherten sie Geleitzüge im Atlantik
+Vanoc | john | 1917-06-14 | 1917-08 | scrap 1945-07
+Vanquisher | john | 1917-08-18 | 1917-10 | scrap 1947-03
+~Verdun | hawt | 1917-08-21 | 1917-11 | scrap 1946-03
+Vortigern | whit | 1917-10-15 | 1918-01 | mtb 1942-03-15
+Venetia | fair | 1917-10-29 | 1917-12 | mine 1940-10-19
+Vimy | bear | 1917-12-28 | 1918-03 | scrap 1947-03
+Viscount | thor | 1917-12-29 | 1918-03 | struck 1945-03
+Vidette | step | 1918-02-28 | 1918-04 | scrap 1947-03
+Vanity | bear | 1918-05-03 | 1918-06 | scrap 1947-03
+
+! britain white
+= destroyer | walker18 | Destroyer, W class | Zerstörer, W-Klasse | 95.1 x 9 | 134 | dwww
+rig Turbines, 34 knots | Turbinen, 34 Knoten
+arms 4x4in s;1x3in aa;6x21in tt
+? The V and W classes were the best destroyers of 1918 and the model for many navies. Twenty years later they led convoys through the Atlantic | Die V- und W-Klassen waren die besten Zerstörer von 1918 und das Vorbild vieler Marinen. Zwanzig Jahre später sicherten sie Geleitzüge im Atlantik
+Wakeful | john | 1917-10-06 | 1917-11 | mtb 1940-05-29
+Watchman | john | 1917-11-02 | 1918-01 | scrap 1945-07
+Walker | denn | 1917-11-29 | 1918-02 | scrap 1946-03
+Whirlwind | swan | 1917-12-15 | 1918-03 | sub 1940-07-05
+Winchelsea | whit | 1917-12-15 | 1918-03 | scrap 1945-03
+Walrus | fair | 1917-12-27 | 1918-03 | wreck 1938-02-12
+Warwick | hawt | 1917-12-28 | 1918-03 | sub 1944-02-20
+Westcott | denn | 1918-02-14 | 1918-04 | scrap 1946-01
+Westminster | scot | 1918-02-24 | 1918-04 | scrap 1947-03
+Wrestler | swan | 1918-02-25 | 1918-05 | mine2 1944-06-06
+Wessex | hawt | 1918-03-12 | 1918-05 | air 1940-05-24
+Wolfhound | fair | 1918-03-14 | 1918-04 | scrap 1948-02
+Wolsey | thor | 1918-03-16 | 1918-05 | scrap 1947-03
+Whitley | doxf | 1918-04-13 | 1918-10 | air 1940-05-19
+Woolston | thor | 1918-04-27 | 1918-06 | scrap 1947-02
+Wryneck | palm | 1918-05-13 | 1918-11 | air 1941-04-27
+Windsor | scot | 1918-06-21 | 1918-08 | scrap 1947-03
+
+! australia white
+= destroyer | walker18 | Destroyer, V class | Zerstörer, V-Klasse | 95.1 x 9 | 134 | dvvv
+rig Turbines, 34 knots | Turbinen, 34 Knoten
+arms 4x4in s;1x3in aa;4x21in tt
+? Older British destroyers that went to Australia in 1933. German propaganda called this flotilla a load of scrap iron, and its men took the name with pride | Ältere britische Zerstörer, die 1933 an Australien kamen. Die deutsche Propaganda nannte die Flottille einen Haufen Schrott, und ihre Männer trugen den Namen mit Stolz
+Vampire | whit | 1917-05-21 | 1917 | air 1942-04-09
+Vendetta | fair | 1917-09-03 | 1917-10 | scut 1948-07-02
+
+! australia white
+= destroyer | walker18 | Destroyer, W class | Zerstörer, W-Klasse | 95.1 x 9 | 134 | dwww
+rig Turbines, 34 knots | Turbinen, 34 Knoten
+arms 4x4in s;1x3in aa;6x21in tt
+? Older British destroyers that went to Australia in 1933. German propaganda called this flotilla a load of scrap iron, and its men took the name with pride | Ältere britische Zerstörer, die 1933 an Australien kamen. Die deutsche Propaganda nannte die Flottille einen Haufen Schrott, und ihre Männer trugen den Namen mit Stolz
+Waterhen | palm | 1918-03-26 | 1918-07 | air 1941-06-30
+Voyager | step | 1918-05-08 | 1918-06 | wreck 1942-09
+
+! australia white
+= destroyer | scott18 | Flotilla leader, Scott class | Flottillenführer, Scott-Klasse | 101.3 x 9.7 | 164 | dsco
+rig Turbines, 36 knots | Turbinen, 36 Knoten
+arms 5x4.7in s;1x3in aa;2x2pdr aa;6x21in tt
+? Destroyers for the commander of a flotilla, with a fifth gun between the funnels | Zerstörer für den Führer einer Flottille, mit einem fünften Geschütz zwischen den Schornsteinen
+Stuart | hawt | 1918-08-22 | 1918-12 | scrap 1947-02
+
+! britain white
+= destroyer | scott18 | Flotilla leader, Scott class | Flottillenführer, Scott-Klasse | 101.3 x 9.7 | 164 | dsco
+rig Turbines, 36 knots | Turbinen, 36 Knoten
+arms 5x4.7in s;1x3in aa;2x2pdr aa;6x21in tt
+? Destroyers for the commander of a flotilla, with a fifth gun between the funnels | Zerstörer für den Führer einer Flottille, mit einem fünften Geschütz zwischen den Schornsteinen
+Scott | camm | 1917-10-18 | 1918-01 | sub 1918-08-15
+Bruce | camm | 1918-02-26 | 1918-05 | target 1939-11-22
+Douglas | camm | 1918-05-08 | 1918-08 | scrap 1945-03
+Montrose | hawt | 1918-06-10 | 1918-09 | left 1944-06-10
+Campbell | camm | 1918-09-21 | 1918-12 | scrap 1947-02
+Mackay | camm | 1918-12-21 | 1919-05 | scrap 1947-02
+Malcolm | camm | 1919-05-29 | 1919-12 | scrap 1945-07
+
+! britain white
+= destroyer | acasta30 | Destroyer, A and B classes | Zerstörer, A- und B-Klasse | 98.5 x 9.8 | 138 | dabb
+rig Turbines, 35.25 knots | Turbinen, 35,25 Knoten
+arms 4x4.7in s;2x2pdr aa;8x21in tt
+? The first class after the First World War. All later British destroyers up to 1937 follow its plan with four single guns and two banks of tubes | Die erste Klasse nach dem Ersten Weltkrieg. Alle späteren britischen Zerstörer bis 1937 folgen ihrem Plan mit vier einzelnen Geschützen und zwei Rohrsätzen
+Anthony | scot | 1929-04-24 | 1930-02 | scrap 1948-02
+Ardent | scot | 1929-06-26 | 1930-04 | ships 1940-06-08
+Active | hawt | 1929-07-09 | 1930-02 | scrap 1947-07
+Antelope | hawt | 1929-07-27 | 1930-03 | scrap 1946-01
+Acasta | john | 1929-08-08 | 1930-02 | ships 1940-06-08
+Arrow | vick | 1929-08-22 | 1930-04 | left 1943-08-04
+Achates | john | 1929-10-04 | 1930-03 | ship 1942-12-31
+~Acheron | thor | 1930-03-18 | 1931-10 | mine 1940-12-17
+Blanche | hawt | 1930-05-29 | 1931-02 | mine 1939-11-13
+Keith | vick | 1930-07-10 | 1931-06 | air 1940-06-01
+Boreas | palm | 1930-07-18 | 1931-02 | gr 1944-04
+Brazen | palm | 1930-07-25 | 1931-04 | air 1940-07-20
+Basilisk | john | 1930-08-06 | 1931-03 | air 1940-06-01
+Boadicea | hawt | 1930-09-23 | 1931-04 | air 1944-06-13
+Beagle | john | 1930-09-26 | 1931-04 | scrap 1946-01
+Brilliant | swan | 1930-10-09 | 1931-02 | scrap 1947-08
+Bulldog | swan | 1930-12-06 | 1931-04 | scrap 1946-01
+
+! canada white
+= destroyer | acasta30 | Destroyer, River class | Zerstörer, River-Klasse | 97.5 x 9.9 | 138 | dabb
+rig Turbines, 35 knots | Turbinen, 35 Knoten
+arms 4x4.7in s;2x2pdr aa;8x21in tt
+? The first warships that were built for Canada, with stronger hulls against ice | Die ersten Kriegsschiffe, die für Kanada gebaut wurden, mit verstärktem Rumpf gegen Eis
+Saguenay | thor | 1930-07-11 | 1931-05 | paid 1942-12-15
+Skeena | thor | 1930-10-10 | 1931-06 | wreck 1944-10-25
+
+! britain white
+= destroyer | acasta30 | Destroyer, D class | Zerstörer, D-Klasse | 100.3 x 10.1 | 145 | dcdd
+rig Turbines, 36 knots | Turbinen, 36 Knoten
+arms 4x4.7in s;1x3in aa;8x21in tt
+? The first class after the First World War. All later British destroyers up to 1937 follow its plan with four single guns and two banks of tubes | Die erste Klasse nach dem Ersten Weltkrieg. Alle späteren britischen Zerstörer bis 1937 folgen ihrem Plan mit vier einzelnen Geschützen und zwei Rohrsätzen
+Daring | thor | 1932-04-07 | 1932-11 | sub 1940-02-18
+Defender | vick | 1932-04-07 | 1932-10 | air 1941-07-11
+Diamond | vick | 1932-04-08 | 1932-11 | air 1941-04-27
+Dainty | fair | 1932-05-03 | 1933-01 | air 1941-02-24
+Delight | fair | 1932-06-02 | 1933-01 | air 1940-07-29
+Decoy | thor | 1932-06-07 | 1933-04 | ca 1943, scrap 1946-01
+Diana | palm | 1932-06-16 | 1932-12 | ca 1940, coll 1940-10-22
+Duncan | port | 1932-07-07 | 1933-04 | scrap 1945-11
+Duchess | palm | 1932-07-19 | 1933-01 | coll 1939-12-12
+
+! canada white
+= destroyer | acasta30 | Destroyer, River class | Zerstörer, River-Klasse | 100.3 x 10.1 | 145 | dcdd
+rig Turbines, 36 knots | Turbinen, 36 Knoten
+arms 4x4.7in s;1x3in aa;8x21in tt
+? British ships of the C class that Canada bought in 1937 to 1939. They carried the names of Canadian rivers | Britische Schiffe der C-Klasse, die Kanada 1937 bis 1939 kaufte. Sie trugen die Namen kanadischer Flüsse
+St. Laurent | vick | 1931-09-29 | 1932-04 | scrap 1945-11
+Fraser | vick | 1931-09-29 | 1932-04 | coll 1940-06-25
+Restigouche | port | 1931-09-30 | 1932-06 | scrap 1945-11
+Ottawa | port | 1931-09-30 | 1932-05 | sub 1942-09-14
+Assiniboine | whit | 1931-10-29 | 1932 | wreck 1945-11-10
+
+! britain white
+= destroyer | hero36 | Destroyer, E and F classes | Zerstörer, E- und F-Klasse | 100.3 x 10.1 | 145 | deff
+rig Turbines, 36 knots | Turbinen, 36 Knoten
+arms 4x4.7in s;8x0.5in aa;8x21in tt
+? A steady development of the A class. The E and the F class laid mines, hunted submarines and escorted convoys from Norway to Java | Eine stetige Entwicklung aus der A-Klasse. Die Schiffe legten Minen, jagten U-Boote und sicherten Geleitzüge von Norwegen bis Java
+Escapade | scot | 1934-01-30 | 1934-09 | scrap 1947-02
+Electra | hawt | 1934-02-15 | 1934-09 | ships 1942-02-27
+Echo | denn | 1934-02-16 | 1934-10 | gr 1944-04
+Esk | swan | 1934-03-19 | 1934-10 | mine 1940-09-01
+Encounter | hawt | 1934-03-29 | 1934-11 | ships 1942-03-01
+Escort | scot | 1934-03-29 | 1934-11 | sub 1940-07-11
+Eclipse | denn | 1934-04-12 | 1934-12 | mine 1943-10-24
+Fearless | camm | 1934-05-12 | 1934-12 | air 1941-07-23
+Express | swan | 1934-05-29 | 1934-11 | ca 1943, struck 1946-01
+Forester | whit | 1934-06-28 | 1935-03 | scrap 1947-06
+Fame | vict | 1934-06-28 | 1935-04 | dom 1949-02
+Firedrake | vict | 1934-06-28 | 1935-05 | sub 1942-12-16
+Foresight | camm | 1934-06-29 | 1935-05 | air 1942-08-13
+Fortune | john | 1934-08-29 | 1935-04 | ca 1943, scrap 1946-01
+Fury | whit | 1934-09-10 | 1935-05 | mine2 1944-06-21
+Foxhound | john | 1934-10-12 | 1935-06 | ca 1944, scrap 1948
+
+! britain white
+= destroyer | hero36 | Destroyer, G, H and I classes | Zerstörer, G-, H- und I-Klasse | 98.5 x 10.1 | 145 | dghi
+rig Turbines, 36 knots | Turbinen, 36 Knoten
+arms 4x4.7in s;8x0.5in aa;8x21in tt
+? The best known British destroyers of the first war years: Narvik, Dunkirk, Crete, Malta. Fewer than half came through | Die bekanntesten britischen Zerstörer der ersten Kriegsjahre: Narvik, Dünkirchen, Kreta, Malta. Weniger als die Hälfte überstand den Krieg
+Glowworm | thor | 1935-07-22 | 1936-01 | ship 1940-04-08
+Greyhound | vick | 1935-08-15 | 1936-01 | air 1941-05-22
+Griffin | vick | 1935-08-15 | 1936-03 | ca 1943-03, scrap 1946-01
+Grafton | thor | 1935-09-18 | 1936-03 | sub 1940-05-29
+Gallant | step | 1935-09-26 | 1936-02 | left 1942-02-05
+~Garland | fair | 1935-10-24 | 1936-03 | pol 1940-05, nl 1947-11
+Gipsy | fair | 1935-11-07 | 1936-02 | mine 1939-11-21
+Grenade | step | 1935-11-12 | 1936-03 | air 1940-05-29
+Hostile | scot | 1936-01-24 | 1936-09 | mine 1940-08-23
+Hunter | swan | 1936-02-25 | 1936-09 | ships 1940-04-10
+Hereward | vict | 1936-03-10 | 1936-12 | air 1941-05-29
+Hero | vict | 1936-03-10 | 1936-10 | ca 1943-11, scrap 1946-03
+Hotspur | scot | 1936-03-23 | 1936-12 | dom 1948-11
+Hyperion | swan | 1936-04-08 | 1936-12 | mine 1940-12-22
+Hasty | denn | 1936-05-05 | 1936-11 | mtb 1942-06-15
+Havock | denn | 1936-07-07 | 1937-01 | wreck 1942-04-06
+Imogen | hawt | 1936-10-30 | 1937-06 | coll 1940-07-16
+Isis | yarr | 1936-11-12 | 1937-06 | sunk 1944-07-20
+Icarus | john | 1936-11-26 | 1937-05 | scrap 1946-10
+Imperial | hawt | 1936-12-11 | 1937-06 | air 1941-05-29
+Intrepid | whit | 1936-12-17 | 1937-07 | air 1943-09-26
+Ilex | john | 1937-01-28 | 1937-07 | struck 1946-01
+Ivanhoe | yarr | 1937-02-11 | 1937-08 | mine 1940-09-01
+Impulsive | whit | 1937-03-01 | 1938-01 | scrap 1946-01
+
+! britain white
+= destroyer | hardy36 | Flotilla leader, G, H and I classes | Flottillenführer, G-, H- und I-Klasse | 102.7 x 10.4 | 178 | dghl
+rig Turbines, 36.5 knots | Turbinen, 36,5 Knoten
+arms 5x4.7in s;8x0.5in aa;8x21in tt
+? Destroyers for the commander of a flotilla, with a fifth gun between the funnels | Zerstörer für den Führer einer Flottille, mit einem fünften Geschütz zwischen den Schornsteinen
+Grenville | yarr | 1935-08-15 | 1936-07 | mine 1940-01-19
+Hardy | camm | 1936-04-07 | 1936-12 | beach 1940-04-10
+Inglefield | camm | 1936-10-15 | 1937-06 | air 1944-02-25
+
+! britain white
+= destroyer | hero36 | Destroyer, Havant class | Zerstörer, Havant-Klasse | 98.5 x 10.1 | 145 | dbra
+rig Turbines, 35 knots | Turbinen, 35 Knoten
+arms 3x4.7in s;8x0.5in aa;8x21in tt
+? Ordered by Brazil and taken over at the outbreak of war. With three guns and many depth charges they became leaders of the Atlantic escorts | Von Brasilien bestellt und bei Kriegsbeginn übernommen. Mit drei Geschützen und vielen Wasserbomben führten sie Geleitgruppen im Atlantik
+Havant | whit | 1939-07-17 | 1939-12 | air 1940-06-01
+Hesperus | thor | 1939-08-01 | 1940-01 | scrap 1946-11
+Harvester | vick | 1939-09-29 | 1940-05 | sub 1943-03-11
+Hurricane | vick | 1939-09-29 | 1940-06 | sub 1943-12-24
+Havelock | whit | 1939-10-16 | 1940-02 | scrap 1946-10
+Highlander | thor | 1939-10-17 | 1940-03 | scrap 1946-05
+
+! britain white
+= destroyer | cossack41 | Destroyer, Tribal class | Zerstörer, Tribal-Klasse | 114.9 x 11.1 | 190 to 250 / 190 bis 250 | dtri
+rig Turbines, 36.25 knots | Turbinen, 36,25 Knoten
+arms 8x4.7in 4t2;4x2pdr aa;8x0.5in aa;4x21in tt
+? Large destroyers with eight guns against the heavy ships of Japan and Germany. Of the sixteen British ones twelve were lost | Große Zerstörer mit acht Geschützen als Antwort auf die schweren Schiffe Japans und Deutschlands. Von den sechzehn britischen gingen zwölf verloren
+Afridi | vict | 1937-06-08 | 1938-05 | air 1940-05-03
+Gurkha | fair | 1937-07-07 | 1938-10 | air 1940-04-09
+~Somali | swan | 1937-08-24 | 1938-12 | sub 1942-09-24
+Eskimo | vict | 1937-09-03 | 1938-12 | scrap 1949-06
+Mashona | vict | 1937-09-03 | 1939-03 | air 1941-05-28
+Mohawk | thor | 1937-10-05 | 1938-09 | ships 1941-04-16
+Matabele | scot | 1937-10-06 | 1939-01 | sub 1942-01-17
+Tartar | swan | 1937-10-21 | 1939-03 | scrap 1948-01
+Ashanti | denn | 1937-11-05 | 1938-12 | scrap 1949-04
+Punjabi | scot | 1937-12-18 | 1939-03 | coll 1942-05-01
+Bedouin | denn | 1937-12-21 | 1939-03 | both 1942-06-15
+Nubian | thor | 1937-12-21 | 1938-12 | scrap 1949-06
+
+! australia white
+= destroyer | cossack41 | Destroyer, Tribal class | Zerstörer, Tribal-Klasse | 114.9 x 11.1 | 190 to 250 / 190 bis 250 | dtri
+rig Turbines, 36.25 knots | Turbinen, 36,25 Knoten
+arms 6x4.7in 3t2;2x4in 1t2;4x2pdr aa;6x20mm aa;4x21in tt
+? The Tribal class built in Sydney, with two of the eight guns against aircraft | Die Tribal-Klasse, in Sydney gebaut, mit zwei der acht Geschütze gegen Flugzeuge
+Arunta | cock | 1940-11-30 | 1942-03 | sold 1968-11
+Warramunga | cock | 1942-02-06 | 1942-11 | scrap 1963-02
+Bataan | cock | 1944-01-15 | 1945-05 | scrap 1958-05
+
+! canada white
+= destroyer | cossack41 | Destroyer, Tribal class | Zerstörer, Tribal-Klasse | 114.9 x 11.4 | 190 to 250 / 190 bis 250 | dtri
+rig Turbines, 36.25 knots | Turbinen, 36,25 Knoten
+arms 6x4.7in 3t2;2x4in 1t2;4x2pdr aa;12x20mm aa;4x21in tt
+? The strongest Canadian ships of the war, feared in the night fights in the Channel in 1944 | Die stärksten kanadischen Schiffe des Krieges, gefürchtet in den Nachtgefechten im Kanal 1944
+Iroquois | vict | 1941-09-23 | 1942-12 | scrap 1966-09
+Athabaskan | vict | 1941-11-18 | 1943-02 | ships 1944-04-29
+Huron | vict | 1942-06-25 | 1943-07 | scrap 1965-08
+Haida | vict | 1942-08-25 | 1943-09 | kept 1964-08
+Micmac | hali | 1943-09-18 | 1945-09 | scrap 1964-03
+
+! britain white
+= destroyer | javelin39 | Destroyer, J and K classes | Zerstörer, J- und K-Klasse | 108.7 x 10.9 | 183 to 218 / 183 bis 218 | djkn
+rig Turbines, 36 knots | Turbinen, 36 Knoten
+arms 6x4.7in 3t2;4x2pdr aa;8x0.5in aa;10x21in tt
+? One funnel instead of two and six guns in closed twin mounts, a lower and harder target than the Tribals | Ein Schornstein statt zwei und sechs Geschütze in Doppellafetten, ein niedrigeres und schwereres Ziel als die Tribals
+Jervis | hawt | 1938-09-09 | 1939-08 | scrap 1949-01
+Jersey | whit | 1938-09-26 | 1939-04 | mine 1941-05
+Jackal | john | 1938-10-25 | 1939-04 | air 1942-05-12
+Kelly | hawt | 1938-10-25 | 1939-08 | air 1941-05-23
+Jupiter | yarr | 1938-10-27 | 1939-06 | sunk 1942-02-28
+Janus | swan | 1938-11-10 | 1939-08 | air 1944-01-23
+Jaguar | denn | 1938-11-22 | 1939-09 | sub 1942-03-26
+Juno | fair | 1938-12-08 | 1939-08 | air 1941-05-21
+Javelin | john | 1938-12-21 | 1939-06 | scrap 1949-06
+Kingston | whit | 1939-01-09 | 1939-09 | left 1942-04-11
+Kelvin | fair | 1939-01-19 | 1939-11 | scrap 1949-04
+Kipling | yarr | 1939-01-19 | 1939-12 | air 1942-05-11
+Khartoum | swan | 1939-02-06 | 1939-11 | exp 1940-06-23
+Kandahar | denn | 1939-03-21 | 1939-10 | mine 1941-12-20
+Kashmir | thor | 1939-04-04 | 1939-10 | air 1941-05-23
+Kimberley | thor | 1939-06-01 | 1939-12 | scrap 1949-03
+
+! australia white
+= destroyer | javelin39 | Destroyer, N class | Zerstörer, N-Klasse | 108.7 x 10.9 | 183 to 218 / 183 bis 218 | djkn
+rig Turbines, 36 knots | Turbinen, 36 Knoten
+arms 6x4.7in 3t2;1x4in aa;4x2pdr aa;4x20mm aa;5x21in tt
+? British ships under British names, but with Australian crews | Britische Schiffe mit britischen Namen, aber mit australischer Besatzung
+Napier | fair | 1940-05-22 | 1940-12 | back 1945-10, scrap 1956-01
+Nizam | john | 1940-07-04 | 1941-01 | back 1945-10, scrap 1955-11
+Nestor | fair | 1940-07-09 | 1941-02 | air 1942-06-16
+Norman | thor | 1940-10-30 | 1941-09 | back 1945-10, scrap 1958-05
+
+! britain white
+= destroyer | laforey41 | Destroyer, L and M classes | Zerstörer, L- und M-Klasse | 110.5 x 11.2 | 190 to 226 / 190 bis 226 | dlma
+rig Turbines, 36 knots | Turbinen, 36 Knoten
+arms 6x4.7in 3t2;1x4in aa;4x2pdr aa;2x20mm aa;4x21in tt
+? The first British destroyers with fully closed gun mounts. Four of them had eight 4 inch guns instead | Die ersten britischen Zerstörer mit ganz geschlossenen Lafetten. Vier von ihnen trugen stattdessen acht 10,2-cm-Geschütze
+Legion | hawt | 1939-12-26 | 1940-12 | air 1942-03-26
+Lightning | hawt | 1940-04-22 | 1941-05 | mtb 1943-03-12
+Marne | vict | 1940-10-30 | 1941-12 | tr 1959-03
+Lookout | scot | 1940-11-04 | 1942-01 | scrap 1948-01
+Lance | yarr | 1940-11-28 | 1941-05 | left 1942-04-09
+Martin | vict | 1940-12-12 | 1942-04 | sub 1942-11-10
+Lively | camm | 1941-01-28 | 1941-07 | air 1942-05-11
+Laforey | yarr | 1941-02-15 | 1941-08 | sub 1944-03-30
+Matchless | step | 1941-09-04 | 1942-02 | tr 1959-03
+Loyal | scot | 1941-10-08 | 1942-10 | mine2 1944-10-12
+Meteor | step | 1941-11-03 | 1942-08 | tr 1959-03
+Musketeer | fair | 1941-12-02 | 1942-09 | scrap 1955-12
+Milne | scot | 1941-12-30 | 1942-08 | tr 1959-03
+Mahratta | scot | 1942-07-28 | 1943-04 | sub 1944-02-25
+
+! britain white
+= destroyer | onslow41 | Destroyer, O class | Zerstörer, O-Klasse | 105.2 x 10.7 | 176 to 212 / 176 bis 212 | dopp
+rig Turbines, 37 knots | Turbinen, 37 Knoten
+arms 4x4.7in s;1x4in aa;4x2pdr aa;4x20mm aa;4x21in tt
+? Simpler ships for quick building in the war, with guns that were left over | Einfachere Schiffe für den schnellen Bau im Krieg, mit Geschützen aus alten Beständen
+Oribi | fair | 1941-01-14 | 1941-07 | tr 1946-01
+Offa | fair | 1941-03-11 | 1941-09 | pak 1949-11
+Onslow | john | 1941-03-31 | 1941-10 | pak 1949-11
+Onslaught | fair | 1941-10-09 | 1942-06 | pak 1951-03
+Opportune | thor | 1942-01-21 | 1942-08 | scrap 1955-11
+Obdurate | denn | 1942-02-19 | 1942-09 | scrap 1964-11
+Orwell | thor | 1942-04-02 | 1942-10 | scrap 1965-06
+Obedient | denn | 1942-04-30 | 1942-10 | scrap 1962-10
+
+! britain white
+= destroyer | onslow41 | Destroyer, P class | Zerstörer, P-Klasse | 105.2 x 10.7 | 176 to 212 / 176 bis 212 | dopp
+rig Turbines, 37 knots | Turbinen, 37 Knoten
+arms 5x4in s;4x2pdr aa;4x20mm aa;4x21in tt
+? Simpler ships for quick building in the war, with guns that were left over | Einfachere Schiffe für den schnellen Bau im Krieg, mit Geschützen aus alten Beständen
+Pakenham | hawt | 1941-01-28 | 1942-02 | ships 1943-04-16
+Penn | vict | 1941-02-12 | 1942-02 | scrap 1950-10
+Petard | vict | 1941-03-27 | 1942-06 | scrap 1967-06
+Pathfinder | hawt | 1941-04-10 | 1942-04 | left 1945-02-11
+Panther | fair | 1941-05-28 | 1941-12 | air 1943-10-09
+Porcupine | vict | 1941-06-10 | 1942-08 | left 1942-12-09
+Paladin | john | 1941-06-11 | 1941-12 | scrap 1962-10
+Partridge | fair | 1941-08-05 | 1942-02 | sub 1942-12-18
+
+! britain white
+= destroyer | savage43 | Destroyer, S to W classes | Zerstörer, S- bis W-Klasse | 110.6 x 10.9 | 180 to 225 / 180 bis 225 | dstw
+rig Turbines, 36.75 knots | Turbinen, 36,75 Knoten
+arms 4x4.7in s;2x40mm aa;8x20mm aa;8x21in tt
+? The standard destroyers of the last war years, with a bow like the Tribals and radar | Die Standardzerstörer der letzten Kriegsjahre, mit einem Bug wie die Tribals und mit Radar
+Troubridge | john | 1942-09-23 | 1943-03 | scrap 1970-02
+Savage | hawt | 1942-09-24 | 1943-06 | scrap 1962-04
+Grenville | swan | 1942-10-12 | 1943-05 | scrap 1983-02
+Saumarez | hawt | 1942-11-20 | 1943-07 | mine2 1946-10-22
+Scourge | camm | 1942-12-08 | 1943-07 | nl 1946-02
+~Venus | fair | 1943-02-23 | 1943-08 | scrap 1972-12
+Hardy | john | 1943-03-18 | 1943-08 | sub 1944-01-30
+Verulam | fair | 1943-04-22 | 1943-12 | scrap 1972-10
+Vigilant | swan | 1942-12-22 | 1943-09 | scrap 1965-06
+Virago | swan | 1943-02-04 | 1943-11 | scrap 1965-06
+Scorpion | camm | 1942-08-26 | 1943-05 | nl 1945-10
+Kempenfelt | john | 1943-05-08 | 1943-10 | yug 1956-10
+Whelp | hawt | 1943-06-03 | 1944-04 | saf 1953-02
+Swift | whit | 1943-06-15 | 1943-12 | mine 1944-06-24
+Volage | whit | 1943-12-15 | 1944-05 | scrap 1972-11
+
+! canada white
+= destroyer | savage43 | Destroyer, V class | Zerstörer, V-Klasse | 110.6 x 10.9 | 180 to 225 / 180 bis 225 | dstw
+rig Turbines, 36.75 knots | Turbinen, 36,75 Knoten
+arms 4x4.7in s;2x40mm aa;8x20mm aa;8x21in tt
+? Two ships of the V class that Britain handed to Canada when they were finished | Zwei Schiffe der V-Klasse, die Großbritannien bei Fertigstellung an Kanada übergab
+Algonquin | john | 1943-09-02 | 1944-02 | scrap 1971-04
+Sioux | whit | 1943-09-14 | 1944-02 | scrap 1965-08
+
+! britain white
+= destroyer | ledbury42 | Escort destroyer, Hunt class | Geleitzerstörer, Hunt-Klasse | 85.3 x 9.6 | 168 | dhun
+rig Turbines, 27 knots | Turbinen, 27 Knoten
+arms 6x4in 3t2;4x2pdr aa;2x20mm aa
+? Small destroyers without torpedoes, named after fox hunts. Their strong anti-aircraft fire made them the guards of the Malta convoys | Kleine Zerstörer ohne Torpedos, nach Fuchsjagden benannt. Ihr starkes Flugabwehrfeuer machte sie zu Wächtern der Malta-Geleitzüge
+Eridge | swan | 1940-08-20 | 1941-02 | left 1942-08-29
+Farndale | swan | 1940-09-30 | 1941-04 | scrap 1962-12
+Avon Vale | john | 1940-10-23 | 1941-02 | scrap 1958-05
+Heythrop | swan | 1940-10-30 | 1941-06 | sub 1942-03-20
+Blankney | john | 1940-12-19 | 1941-04 | scrap 1959-03
+Croome | step | 1941-01-30 | 1941-06 | scrap 1957-08
+Puckeridge | whit | 1941-03-06 | 1941-07 | sub 1943-09-06
+Exmoor | swan | 1941-03-12 | 1941-10 | dk 1953
+Badsworth | camm | 1941-03-17 | 1941-08 | no 1944-11
+Dulverton | step | 1941-04-01 | 1941-09 | air 1943-11-13
+Hurworth | vict | 1941-04-10 | 1941-10 | mine 1943-10-22
+Calpe | swan | 1941-04-28 | 1941-12 | dk 1952
+Middleton | vict | 1941-05-12 | 1942-01 | scrap 1957-10
+Southwold | whit | 1941-05-29 | 1941-10 | mine 1942-03-24
+Grove | swan | 1941-05-29 | 1942-02 | sub 1942-06-12
+Beaufort | camm | 1941-06-09 | 1941-11 | no 1952
+Lauderdale | thor | 1941-08-05 | 1941-12 | gr 1946-05
+Tetcott | whit | 1941-08-12 | 1941-12 | scrap 1956-09
+Ledbury | thor | 1941-09-27 | 1942-02 | scrap 1958-05
+Wilton | yarr | 1941-10-17 | 1942-02 | scrap 1959-11
+Bramham | step | 1942-01-29 | 1942-06 | gr 1943-03
+Zetland | yarr | 1942-03-07 | 1942-06 | no 1952
+
+! britain white
+= coast | starling43 | Sloop, Black Swan class | Sloop, Black-Swan-Klasse | 91.3 x 11.4 | 180 | ebla
+rig Turbines, 19.75 knots | Turbinen, 19,75 Knoten
+arms 6x4in 3t2;4x2pdr aa;2x20mm aa
+? Escorts with strong guns against aircraft, the beginning of the most successful class of U-boat hunters | Geleitschiffe mit starker Flugabwehr, der Anfang der erfolgreichsten Klasse von U-Boot-Jägern
+Flamingo | yarr | 1939-04-18 | 1939-12 | wger 1959-01
+Black Swan | yarr | 1939-07-07 | 1940-01 | scrap 1956-09
+Erne | furn | 1940-08-05 | 1941-04 | paid 1952-06
+Ibis | furn | 1940-11-28 | 1941-08 | air 1942-11-10
+
+! britain white
+= coast | starling43 | Sloop, Modified Black Swan class | Sloop, verbesserte Black-Swan-Klasse | 91.3 x 11.7 | 192 | ebl2
+rig Turbines, 19.75 knots | Turbinen, 19,75 Knoten
+arms 6x4in 3t2;12x20mm aa
+? The best hunters of submarines in the war. Captain Walker led six of them, his support group sank six boats on one patrol in 1944 | Die besten U-Boot-Jäger des Krieges. Kapitän Walker führte sechs von ihnen, seine Gruppe versenkte 1944 auf einer Fahrt sechs Boote
+Woodpecker | denn | 1942-06-29 | 1942-12 | sub 1944-02-27
+Cygnet | camm | 1942-07-28 | 1942-12 | scrap 1956-03
+Wren | denn | 1942-08-11 | 1943-02 | scrap 1956-02
+Whimbrel | yarr | 1942-08-25 | 1943-01 | eg 1949-11
+Chanticleer | denn | 1942-09-24 | 1943-03 | left 1943-11-18
+Kite | camm | 1942-10-13 | 1943-03 | sub 1944-08-21
+Wild Goose | yarr | 1942-10-14 | 1943-03 | scrap 1956-02
+Starling | fair | 1942-10-14 | 1943-04 | scrap 1965-07
+Crane | denn | 1942-11-09 | 1943-05 | scrap 1965-03
+Woodcock | fair | 1942-11-26 | 1943-05 | scrap 1955-11
+Pheasant | yarr | 1942-12-21 | 1943-05 | scrap 1963-01
+Redpole | yarr | 1943-02-25 | 1943-06 | scrap 1960-11
+Magpie | thor | 1943-03-24 | 1943-08 | scrap 1959-07
+Amethyst | step | 1943-05-07 | 1943-11 | scrap 1957-01
+Hart | step | 1943-07-07 | 1943-12 | wger 1959-05
+Lapwing | scot | 1943-07-16 | 1944-03 | sub 1945-03-20
+Lark | scot | 1943-08-28 | 1943-12 | left 1945-02-17
+Hind | denn | 1943-09-30 | 1944-04 | scrap 1958-12
+Peacock | thor | 1943-12-11 | 1944-05 | scrap 1958-05
+Alacrity | denn | 1944-09-01 | 1945-04 | scrap 1956-09
+
+! india white
+= coast | starling43 | Sloop, Sutlej class | Sloop, Sutlej-Klasse | 89.2 x 11.4 | 195 | eind
+rig Turbines, 19 knots | Turbinen, 19 Knoten
+arms 6x4in 3t2;2x20mm aa;4x0.5in aa
+? Built in Scotland and England for the Royal Indian Navy | In Schottland und England für die Königlich Indische Marine gebaut
+Sutlej | denn | 1940-10-01 | 1941-04 | struck 1983
+Jumna | denn | 1940-11-16 | 1941-05 | struck 1983
+Narbada | thor | 1942-11-21 | 1943-04 | pak 1948-10
+Godavari | thor | 1943-01-21 | 1943-06 | pak 1948-10
+
+! india white
+= coast | starling43 | Sloop, Modified Black Swan class | Sloop, verbesserte Black-Swan-Klasse | 91.3 x 11.7 | 219 | ebl2
+rig Turbines, 19.75 knots | Turbinen, 19,75 Knoten
+arms 6x4in 3t2;12x20mm aa
+? Built in Scotland and England for the Royal Indian Navy | In Schottland und England für die Königlich Indische Marine gebaut
+Kistna | yarr | 1943-04-22 | 1943-08 | struck 1982
+Cauvery | yarr | 1943-06-15 | 1943-10 | struck 1979
+
+! australia white
+= coast | yarra36 | Sloop, Grimsby class | Sloop, Grimsby-Klasse | 81.2 x 11 | 100 | egri
+rig Turbines, 16.5 knots | Turbinen, 16,5 Knoten
+arms 3x4in aa;4x0.5in aa
+? Slow escorts built in Sydney, for long voyages rather than for battle | Langsame Geleitschiffe aus Sydney, eher für lange Fahrten als für den Kampf gebaut
+Yarra | cock | 1935-03-28 | 1936-01 | ships 1942-03-04
+Swan | cock | 1936-03-28 | 1937-01 | sold 1964-06
+Parramatta | cock | 1939-06-18 | 1940-04 | sub 1941-11-27
+Warrego | cock | 1940-02-10 | 1940-08 | scrap 1965-04
+
+! britain white
+= coast | yarra36 | Sloop, Grimsby class | Sloop, Grimsby-Klasse | 81.2 x 11 | 100 | egri
+rig Turbines, 16.5 knots | Turbinen, 16,5 Knoten
+arms 2x4.7in s;1x3in aa;4x0.5in aa
+? Slow escorts for the stations overseas. The Wellington still lies on the Thames in London | Langsame Geleitschiffe für die Stationen in Übersee. Die Wellington liegt noch heute in London auf der Themse
+Grimsby | devo | 1933-07-19 | 1934-05 | air 1941-05-25
+Lowestoft | devo | 1934-04-11 | 1934-11 | sold 1946-10
+Wellington | devo | 1934-05-29 | 1935-01 | kept 1947-02
+Deptford | chat | 1935-02-05 | 1935-08 | sold 1948-03
+
+! britain white
+= coast | bluebell40 | Corvette, Flower class | Korvette, Flower-Klasse | 62.5 x 10.1 | 85 to 109 / 85 bis 109 | eflo
+rig Triple expansion steam engine, 16 knots | Dreifach-Expansionsmaschine, 16 Knoten
+arms 1x4in s;1x2pdr aa;2x20mm aa
+? Built after the plan of a whale catcher, so that small yards could make them. They rolled badly and were always wet, but without them there would have been no convoys in 1941 | Nach dem Plan eines Walfängers gebaut, damit auch kleine Werften sie bauen konnten. Sie rollten stark und waren immer nass, aber ohne sie hätte es 1941 keine Geleitzüge gegeben
+Gladiolus | smit | 1940-01-24 | 1940-04 | sub 1941-10-16
+Periwinkle | harb | 1940-02-24 | 1940-04 | usa 1942, sold 1947
+La Malouine | smit | 1940-03-21 | 1940-07 | scrap 1947-05
+Bluebell | flem | 1940-04-24 | 1940-07 | sub 1945-02-17
+Camellia | harb | 1940-05-04 | 1940-06 | sold 1946-08
+Arbutus | blyt | 1940-06-05 | 1940-10 | sub 1942-02-05
+Picotee | harb | 1940-07-19 | 1940-09 | sub 1941-08-12
+Sunflower | smit | 1940-08-19 | 1941-01 | scrap 1947-08
+Orchis | harb | 1940-09-15 | 1940-11 | mine2 1944-08-21
+Zinnia | smit | 1940-11-28 | 1941-03 | sub 1941-08-23
+Samphire | smit | 1941-04-14 | 1941-06 | sub 1943-01-30
+Stonecrop | smit | 1941-05-12 | 1941-07 | sold 1947-05
+Vetch | smit | 1941-05-27 | 1941-08 | sold 1945-08
+Snowflake | smit | 1941-08-22 | 1941-11 | met 1947
+Loosestrife | hall | 1941-08-25 | 1941-11 | sold 1946-10
+Lotus | robb | 1942-01-16 | 1942-05 | sold 1947
+Pink | robb | 1942-02-16 | 1942-07 | mine2 1944-06-27
+
+! canada white
+= coast | bluebell40 | Corvette, Flower class | Korvette, Flower-Klasse | 62.5 x 10.1 | 85 to 109 / 85 bis 109 | eflo
+rig Triple expansion steam engine, 16 knots | Dreifach-Expansionsmaschine, 16 Knoten
+arms 1x4in s;1x2pdr aa;4x0.5in aa
+? Canada built these corvettes from the Atlantic to the Great Lakes and the Pacific, and with them a navy. They bore the names of Canadian towns | Kanada baute diese Korvetten vom Atlantik bis zu den Großen Seen und zum Pazifik und schuf mit ihnen eine Marine. Sie trugen die Namen kanadischer Städte
+Windflower | davi | 1940-07-04 | 1941-05 | coll 1941-12-07
+Weyburn | port2 | 1940-07-26 | 1941-11 | mine 1943-02-22
+Chambly | cvic | 1940-07-29 | 1940-12 | sold 1952
+Spikenard | davi | 1940-08-10 | 1941-05 | sub 1942-02-11
+Agassiz | burr | 1940-08-15 | 1941-01 | scrap 1945-11
+Alberni | esqu | 1940-08-22 | 1941-02 | mine 1944-08-21
+Levis | davi | 1940-09-04 | 1941-05 | sub 1941-09-19
+Moose Jaw | coll | 1941-04-09 | 1941-06 | scrap 1949-09
+Sackville | sthn | 1941-05-15 | 1941-12 | surv 1952
+Shawinigan | davi | 1941-05-16 | 1941-09 | sub 1944-11-25
+Louisburg | mort | 1941-05-27 | 1941-10 | air 1943-02-06
+Oakville | port2 | 1941-06-21 | 1941-11 | sold 1946
+Charlottetown | king | 1941-09-10 | 1941-12 | sub 1942-09-11
+Port Arthur | port2 | 1941-09-18 | 1942-05 | sold 1945-10
+Regina | sore | 1941-10-14 | 1942-01 | sunk 1944-08-08
+Ville de Québec | mort | 1941-11-12 | 1942-05 | sold 1946
+
+! britain white
+= coast | hadleigh43 | Corvette, Castle class | Korvette, Castle-Klasse | 76.8 x 11.2 | 120 | ecas
+rig Triple expansion steam engine, 16.5 knots | Dreifach-Expansionsmaschine, 16,5 Knoten
+arms 1x4in s;10x20mm aa
+? A longer and drier corvette with the Squid, a mortar that threw three charges ahead of the ship, aimed by its sonar | Eine längere und trockenere Korvette mit dem Squid, einem Werfer, der drei Bomben vor das Schiff warf, gerichtet nach dem Sonar
+Hadleigh Castle | smit | 1943-06-21 | 1943-09 | scrap 1959-01
+Kenilworth Castle | smit | 1943-08-17 | 1943-11 | scrap 1959-06
+Oxford Castle | harb | 1943-12-11 | 1944-03 | scrap 1960-09
+Tintagel Castle | ails | 1943-12-13 | 1944-04 | scrap 1958-06
+Pevensey Castle | harb | 1944-01-11 | 1944-06 | met 1959
+Hurst Castle | cale | 1944-02-23 | 1944-06 | sub 1944-09-01
+Allington Castle | flem | 1944-02-29 | 1944-06 | scrap 1958-12
+Lancaster Castle | flem | 1944-04-14 | 1944-09 | scrap 1960-09
+Denbigh Castle | lewi | 1944-08-05 | 1944-12 | sub 1945-02-13
+
+! australia white
+= coast | armidale42 | Minesweeper and corvette, Bathurst class | Minensucher und Korvette, Bathurst-Klasse | 56.7 x 9.4 | 85 | ebat
+rig Triple expansion steam engines, 15 knots | Dreifach-Expansionsmaschinen, 15 Knoten
+arms 1x4in s;3x20mm aa
+? Sixty small ships that Australia built itself, for sweeping mines, escort and transport | Sechzig kleine Schiffe, die Australien selbst baute, zum Minensuchen, als Geleit und für Transporte
+Castlemaine | will | 1941-08-07 | 1942-06-17 | kept 1971
+Armidale | mord | 1942-01-24 | 1942-06-11 | air 1942-12-01
+
+! australia white
+= submarine | e11 | Submarine, E class | U-Boot, E-Klasse | 54.2 x 6.9 | 30 | se1
+rig Diesel engines and electric motors, 15 knots on the surface, 9 submerged | Dieselmotoren und Elektromotoren, 15 Knoten über Wasser, 9 getaucht
+arms 4x18in tt
+? The first two submarines of Australia. They came from England under their own power, half round the world | Die ersten beiden U-Boote Australiens. Sie kamen aus eigener Kraft aus England, um die halbe Welt
+AE2 | vick | 1913-06-18 | 1914-02 | scut 1915-04-30
+AE1 | vick | 1913-05-22 | 1914-02 | acc 1914-09-14
+
+! britain white
+= submarine | e11 | Submarine, E class | U-Boot, E-Klasse | 54.2 x 6.9 | 30 | se1
+rig Diesel engines and electric motors, 15 knots on the surface, 9 submerged | Dieselmotoren und Elektromotoren, 15 Knoten über Wasser, 9 getaucht
+arms 4x18in tt
+? The best British boats of the First World War. They passed the Dardanelles and the Øresund and fought in the Sea of Marmara and in the Baltic | Die besten britischen Boote des Ersten Weltkriegs. Sie durchbrachen die Dardanellen und den Öresund und kämpften im Marmarameer und in der Ostsee
+E1 | chat | 1912-11-09 | 1913-05 | scut 1918-04-08
+E3 | vick | 1912-10-29 | 1914-05 | sub 1914-10-18
+E4 | vick | 1912-02-05 | 1913-01 | sold 1922-02
+E7 | chat | 1913-10-02 | 1914-03 | sunk 1915-09-05
+E8 | chat | 1913-10-30 | 1914-06 | scut 1918-04-08
+
+! britain white
+= submarine | e11 | Submarine, E class | U-Boot, E-Klasse | 55.2 x 6.9 | 31 | se9
+rig Diesel engines and electric motors, 15 knots on the surface, 9 submerged | Dieselmotoren und Elektromotoren, 15 Knoten über Wasser, 9 getaucht
+arms 5x18in tt
+? The best British boats of the First World War. They passed the Dardanelles and the Øresund and fought in the Sea of Marmara and in the Baltic | Die besten britischen Boote des Ersten Weltkriegs. Sie durchbrachen die Dardanellen und den Öresund und kämpften im Marmarameer und in der Ostsee
+E9 | vick | 1913-11-29 | 1914-06 | scut 1918-04-08
+E15 | vick | 1914-04-23 | 1914-10 | coast 1915-04-15
+E14 | vick | 1914-07-07 | 1914-12 | mine 1918-01-27
+E12 | chat | 1914-09-05 | 1914-10 | sold 1921-03
+E13 | chat | 1914-09-22 | 1914-12 | beach 1915-08-18
+E18 | vick | 1915-03-04 | 1915-06 | ship 1916-05-24
+E19 | vick | 1915-05-13 | 1915-07 | scut 1918-04-08
+E20 | vick | 1915-06-12 | 1915-08 | sub 1915-11-05
+E22 | vick | 1915-08-27 | 1915-11 | sub 1916-04-25
+
+! britain white
+= submarine | k17 | Fleet submarine, K class | Flotten-U-Boot, K-Klasse | 100.6 x 8.1 | 59 | sk
+rig Steam turbines and electric motors, 24 knots on the surface, 9.5 submerged | Dampfturbinen und Elektromotoren, 24 Knoten über Wasser, 9,5 getaucht
+arms 2x4in s;1x3in aa;10x18in tt
+? Submarines with steam engines and two funnels, to keep up with the battle fleet. Closing all openings took minutes, and most of the class met with accidents | U-Boote mit Dampfmaschinen und zwei Schornsteinen, um mit der Schlachtflotte mitzuhalten. Alle Öffnungen zu schließen dauerte Minuten, und die meisten hatten schwere Unfälle
+K3 | vick | 1916-05-20 | 1916-08 | sold 1921-10
+K4 | vick | 1916-07-15 | 1917-01 | coll 1918-01-31
+K13 | fair | 1916-11-11 | 1917 | acc 1917-01-29, raised 1917, sold 1926-12
+K1 | port | 1916-11-14 | 1917-04 | coll 1917-11-17
+K5 | port | 1916-12-16 | 1917-05 | acc 1921-01-20
+K17 | vick | 1917-04-10 | 1917 | coll 1918-01-31
+K6 | devo | 1916-05-31 | 1917-06 | sold 1926-07
+
+! britain white
+= submarine | m1 | Submarine with a battleship gun, M class | U-Boot mit Schlachtschiffgeschütz, M-Klasse | 90.2 x 7.6 | 65 | sm
+rig Diesel engines and electric motors, 15 knots on the surface, 9 submerged | Dieselmotoren und Elektromotoren, 15 Knoten über Wasser, 9 getaucht
+arms 1x12in s;1x3in aa;4x18in tt
+? Built around the gun of an old battleship, which could fire from just below the surface. The next boat of the class later carried a seaplane, the third one mines | Um das Geschütz eines alten Schlachtschiffs gebaut, das noch dicht unter der Oberfläche feuern konnte. Das nächste Boot der Klasse trug später ein Wasserflugzeug, das dritte Minen
+M1 | vick | 1917-07-09 | 1918-04 | coll 1925-11-12
+M2 | vick | 1918-10-19 | 1920-02 | acc 1932-01-26
+M3 | arms | 1918-10-19 | 1920-07 | sold 1932-04
+
+! britain white
+= submarine | seal39 | Minelaying submarine, Grampus class | Minen-U-Boot, Grampus-Klasse | 89.3 x 7.8 | 59 | sgr
+rig Diesel engines and electric motors, 15.75 knots on the surface, 8.75 submerged | Dieselmotoren und Elektromotoren, 15,75 Knoten über Wasser, 8,75 getaucht
+arms 1x4in s;6x21in tt;50 mines
+? Fifty mines ran on rails under the high casing and fell from doors at the stern. The boats also carried supplies to Malta | Fünfzig Minen liefen auf Schienen unter dem hohen Oberdeck und fielen aus Klappen am Heck. Die Boote brachten auch Nachschub nach Malta
+Narwhal | vick | 1935-08-29 | 1936-02 | air 1940-07-30
+Grampus | chat | 1936-02-25 | 1937-03 | ships 1940-06-16
+Rorqual | vick | 1936-07-21 | 1937-02 | scrap 1946-03
+Cachalot | scot | 1937-12-02 | 1938-08 | ram 1941-07-30
+Seal | chat | 1938-09-27 | 1939-05 | capt 1940-05-05, scut 1945-05-03
+
+! britain white
+= submarine | triton38 | Submarine, T class | U-Boot, T-Klasse | 83.8 x 8.1 | 59 | st1
+rig Diesel engines and electric motors, 15.25 knots on the surface, 9 submerged | Dieselmotoren und Elektromotoren, 15,25 Knoten über Wasser, 9 getaucht
+arms 1x4in s;10x21in tt
+? Large boats with ten or eleven torpedo tubes, more at one stroke than any other navy fired. They fought in the Mediterranean and off Malaya | Große Boote mit zehn oder elf Torpedorohren, mehr auf einen Schlag als bei jeder anderen Marine. Sie kämpften im Mittelmeer und vor Malaya
+Triton | vick | 1937-10-05 | 1938-11-09 | mine 1940-12
+Triumph | vick | 1938-02-16 | 1939-05-02 | mine 1942-01
+Thunderbolt | camm | 1938-06-29 | 1940-10-26 | ship 1943-03
+Thistle | vick | 1938-10-25 | 1939-07-04 | sub 1940-04-10
+Trident | camm | 1938-12-07 | 1939-10-01 | scrap 1946-02
+Tribune | scot | 1938-12-08 | 1939-10-17 | scrap 1947-07
+Truant | vick | 1939-05-05 | 1939-10-30 | sold 1945-12-19
+Triad | vick | 1939-05-05 | 1939-09-16 | sub 1940-10-15
+Taku | camm | 1939-05-20 | 1940-01-03 | sold 1946-11
+Tarpon | scot | 1939-10-17 | 1940-03-08 | ship 1940-04-10
+Tigris | chat | 1939-10-31 | 1940-06-20 | ship 1943-02-27
+Tetrarch | vick | 1939-11-14 | 1940-02-15 | mine 1941-10
+Talisman | camm | 1940-01-29 | 1940-06-29 | mine 1942-09
+Torbay | chat | 1940-04-09 | 1941-01-14 | paid 1945-10-29
+Tuna | scot | 1940-05-10 | 1940-08-01 | sold 1945-12
+
+! britain white
+= submarine | triton38 | Submarine, T class | U-Boot, T-Klasse | 83.8 x 8.1 | 61 | st2
+rig Diesel engines and electric motors, 15.25 knots on the surface, 9 submerged | Dieselmotoren und Elektromotoren, 15,25 Knoten über Wasser, 9 getaucht
+arms 1x4in s;1x20mm aa;11x21in tt
+? Large boats with ten or eleven torpedo tubes, more at one stroke than any other navy fired. They fought in the Mediterranean and off Malaya | Große Boote mit zehn oder elf Torpedorohren, mehr auf einen Schlag als bei jeder anderen Marine. Sie kämpften im Mittelmeer und vor Malaya
+Thrasher | camm | 1940-11-28 | 1941-05 | scrap 1947-03
+Trusty | vick | 1941-03-14 | 1941-07 | scrap 1947-01
+Thorn | camm | 1941-03-18 | 1941-08 | ship 1942-08-06
+Turbulent | vick | 1941-05-12 | 1941-12 | mine 1943-03
+Tempest | camm | 1941-06-10 | 1941-12 | ship 1942-02-13
+Traveller | scot | 1941-08-27 | 1942-04 | mine 1942-12
+Trooper | scot | 1942-03-05 | 1942-08 | mine 1943-10
+P311 | vick | 1942-03-05 | 1942-08 | mine 1943-01
+Taurus | vick | 1942-06-27 | 1942-11 | nl 1948-06
+Tactician | vick | 1942-07-29 | 1942-11 | scrap 1963-12
+Truculent | vick | 1942-09-12 | 1942-12 | coll 1950-01-12
+Tally-Ho | vick | 1942-12-23 | 1943-04 | scrap 1967-02
+Tantalus | vick | 1943-02-24 | 1943-06 | scrap 1950-11
+
+! britain white
+= submarine | seraph42 | Submarine, S class | U-Boot, S-Klasse | 66.1 x 7.2 | 48 | sss
+rig Diesel engines and electric motors, 14.75 knots on the surface, 9 submerged | Dieselmotoren und Elektromotoren, 14,75 Knoten über Wasser, 9 getaucht
+arms 1x3in s;7x21in tt
+? The largest class of British submarines, sturdy boats of medium size | Die größte Klasse britischer U-Boote, robuste Boote mittlerer Größe
+P222 | vick | 1941-09-20 | 1942-05 | ship 1942-12-12
+Seraph | vick | 1941-10-25 | 1942-06 | scrap 1965-12
+Safari | camm | 1941-11-18 | 1942-03 | storm 1946-01-08
+Shakespeare | vick | 1941-12-08 | 1942-07 | scrap 1946-07
+Sahib | camm | 1942-01-19 | 1942-05 | ship 1943-04-24
+Splendid | chat | 1942-01-19 | 1942-08 | ship 1943-04-21
+Saracen | camm | 1942-02-16 | 1942-06 | ship 1943-08-14
+Sportsman | chat | 1942-04-17 | 1942-12 | fr 1951
+Sibyl | camm | 1942-04-29 | 1942-08 | scrap 1948-03
+Satyr | scot | 1942-09-28 | 1943-02 | fr 1952-02
+Stubborn | camm | 1942-11-11 | 1943-02 | target 1946-04-30
+Sceptre | scot | 1943-01-09 | 1943-04 | scrap 1949-09
+Syrtis | camm | 1943-02-04 | 1943-04 | mine 1944-03-28
+Stonehenge | camm | 1943-03-23 | 1943-06 | miss 1944-03-20
+Storm | camm | 1943-05-18 | 1943-08 | scrap 1949-09
+Stratagem | camm | 1943-06-21 | 1943-10 | ship 1944-11-22
+
+! britain white
+= submarine | upholder | Submarine, U class | U-Boot, U-Klasse | 60 x 4.9 | 31 to 33 / 31 bis 33 | suu
+rig Diesel engines and electric motors, 11.25 knots on the surface, 10 submerged | Dieselmotoren und Elektromotoren, 11,25 Knoten über Wasser, 10 getaucht
+arms 1x3in s;4x21in tt
+? Small boats planned for training. In the shallow clear water off Malta their size became a strength, and the Tenth Flotilla there cut the supplies of Rommel | Kleine Boote, für die Ausbildung geplant. Im flachen, klaren Wasser vor Malta wurde ihre Größe zum Vorteil, und die Zehnte Flottille dort störte den Nachschub Rommels
+Utmost | vick | 1940-04-20 | 1940-08 | ship 1942-11-24
+Upright | vick | 1940-04-21 | 1940-09 | scrap 1945-12
+Unique | vick | 1940-06-06 | 1940-09 | miss 1942-10
+Usk | vick | 1940-06-07 | 1940-10 | mine 1941-04
+Unbeaten | vick | 1940-07-09 | 1940-11 | acc 1942-11-11
+Urge | vick | 1940-08-19 | 1940-12 | sunk 1942-04
+Undaunted | vick | 1940-08-20 | 1940-12 | mine 1941-05
+Union | vick | 1940-10-01 | 1941-02 | ship 1941-07-20
+Ultimatum | vick | 1941-02-11 | 1941-07 | scrap 1949-12
+Umbra | vick | 1941-03-15 | 1941-09 | scrap 1946-07
+Una | chat | 1941-06-10 | 1941-09 | scrap 1949-04
+Unbending | vick | 1941-05-12 | 1941-11 | scrap 1949-12
+Unbroken | vick | 1941-11-04 | 1942-01 | ussr 1944, scrap 1950-05
+United | vick | 1941-12-18 | 1942-04 | scrap 1946-02
+Unruffled | vick | 1941-12-19 | 1942-04 | scrap 1946-01
+Untamed | vict | 1942-12-08 | 1943-04 | acc 1943-05-30, raised 1943, scrap 1946-02
+
+! britain white
+= submarine | upholder | Submarine, V class | U-Boot, V-Klasse | 60 x 4.9 | 37 | svv
+rig Diesel engines and electric motors | Dieselmotoren und Elektromotoren
+arms 1x3in s;4x21in tt
+? A slightly larger U class with a stronger hull. The model shows the Upholder | Eine etwas größere U-Klasse mit stärkerem Druckkörper. Das Modell zeigt die Upholder
+Venturer | vick | 1943-05-04 | 1943-08-19 | no 1946
+
+! britain white
+= submarine | x7 | Midget submarine, X class | Kleinst-U-Boot, X-Klasse | 15.7 x 1.8 | 4 | sxx
+rig Diesel engines and electric motors, 6.5 knots on the surface, 5.5 submerged | Dieselmotoren und Elektromotoren, 6,5 Knoten über Wasser, 5,5 getaucht
+arms 2 mines
+? Four men, a bus engine and two charges of two tons at the sides, which were dropped under the enemy. Large submarines towed the boats to Norway | Vier Mann, ein Busmotor und zwei Ladungen von je zwei Tonnen an den Seiten, die unter dem Gegner abgelegt wurden. Große U-Boote schleppten die Boote nach Norwegen
+X5 | vick |  | 1942 | sunk 1943-09-22
+X6 | vick |  | 1943 | scut 1943-09-22
+X7 | vick |  | 1943 | sunk 1943-09-22
+X8 | vick |  | 1943 | scut 1943-09-17
+X9 | vick |  | 1943 | sunk 1943-09-16
+X10 | vick |  | 1943 | scut 1943-10-03
+
+! britain white
+= auxiliary | jervisbay39 | Armed merchant cruiser | Hilfskreuzer | 161.7 x 20.8 |  | aamc
+rig Steam engines, 15 knots | Dampfmaschinen, 15 Knoten
+arms 7x6in s;2x3in aa
+? A liner of peacetime with old guns on her decks, sent to guard the convoys because cruisers were lacking | Ein Passagierschiff mit alten Geschützen auf den Decks, zum Schutz der Geleitzüge eingesetzt, weil Kreuzer fehlten
+Jervis Bay | vick | 1922-01-17 | 1939-10 | ship 1940-11-05
+
+! britain white
+= auxiliary | rawalpindi39 | Armed merchant cruiser | Hilfskreuzer | 166.9 x 21.7 |  | aamc
+rig Steam engines, 17 knots | Dampfmaschinen, 17 Knoten
+arms 8x6in s;2x3in aa
+? A liner of peacetime with old guns on her decks, sent to guard the convoys because cruisers were lacking | Ein Passagierschiff mit alten Geschützen auf den Decks, zum Schutz der Geleitzüge eingesetzt, weil Kreuzer fehlten
+Rajputana | harb | 1925-08-06 | 1939-12 | sub 1941-04-13
+Rawalpindi | harb | 1926-03-26 | 1939-09 | ships 1939-11-23
+
+! britain white
+= auxiliary | rawalpindi39 | Armed merchant cruiser | Hilfskreuzer | 168.4 x 21.4 |  | aamc
+rig Steam engines, 16 knots | Dampfmaschinen, 16 Knoten
+arms 8x6in s;2x3in aa
+? A liner of peacetime with old guns on her decks, sent to guard the convoys because cruisers were lacking. The model shows the Rawalpindi | Ein Passagierschiff mit alten Geschützen auf den Decks, zum Schutz der Geleitzüge eingesetzt, weil Kreuzer fehlten. Das Modell zeigt die Rawalpindi
+Transylvania | fair | 1925-03-11 | 1939-10 | sub 1940-08-10
+Forfar | fair | 1920-12-14 | 1939-11 | sub 1940-12-02
+Scotstoun | step | 1925-04-22 | 1939-10 | sub 1940-06-13
+
+# Frigates, the other types of the Hunt class, destroyers of 1907 to 1919
+@friv https://www.navypedia.org/ships/uk/brit_fr_river.htm Navypedia, River class
+@frca https://www.navypedia.org/ships/uk/brit_fr_river_later_can.htm Navypedia, River class, later Canadian ships
+@floc https://www.navypedia.org/ships/uk/brit_fr_loch.htm Navypedia, Loch class
+@fca1 https://www.navypedia.org/ships/uk/brit_fr_captain1.htm Navypedia, Captain class, first group
+@fca2 https://www.navypedia.org/ships/uk/brit_fr_captain2.htm Navypedia, Captain class, second group
+@dhu1 https://www.navypedia.org/ships/uk/brit_de_hunt_1.htm Navypedia, Hunt class, first type
+@dhu3 https://www.navypedia.org/ships/uk/brit_de_hunt_3.htm Navypedia, Hunt class, third type
+@dtr9 https://www.navypedia.org/ships/uk/brit_dd_tribal09.htm Navypedia, Tribal class of 1907
+@daco https://www.navypedia.org/ships/uk/brit_dd_h_acorn.htm Navypedia, Acorn class
+@dach https://www.navypedia.org/ships/uk/brit_dd_australian_i.htm Navypedia, Acheron class
+@daca https://www.navypedia.org/ships/uk/brit_dd_acasta.htm Navypedia, Acasta class of 1912
+@dfau https://www.navypedia.org/ships/uk/brit_dd_faulknor.htm Navypedia, Faulknor class
+@dmmm https://www.navypedia.org/ships/uk/brit_dd_m.htm Navypedia, M class of 1914
+@dmre https://www.navypedia.org/ships/uk/brit_dd_thornycroft_m.htm Navypedia, Repeat M class
+@drrr https://www.navypedia.org/ships/uk/brit_dd_admiralty_r.htm Navypedia, R class
+@dsss https://www.navypedia.org/ships/uk/brit_dd_admiralty_s.htm Navypedia, S class
+
+% hill | Bristol, Hill | Bristol, Hill
+% crow | Sunderland, Crown | Sunderland, Crown
+% ingl | Glasgow, Inglis | Glasgow, Inglis
+% grbr | Greenock, George Brown | Greenock, George Brown
+% burn | Burntisland | Burntisland
+% bost | Boston, Navy Yard | Boston, Marinewerft
+% hing | Hingham in Massachusetts, Bethlehem | Hingham in Massachusetts, Bethlehem
+% gtda | Lauzon, G. T. Davie | Lauzon, G. T. Davie
+
++ pt | Handed over to Portugal | An Portugal übergeben
++ burma | Handed over to Burma | An Birma übergeben
++ my | Handed over to Malaysia | An Malaysia übergeben
++ ecu | Handed over to Ecuador | An Ecuador übergeben
++ chile | Sold to Chile | An Chile verkauft
++ bra | Sold to Brazil | An Brasilien verkauft
++ siam | Sold to Siam | An Siam verkauft
++ japan | Captured by Japan | Von Japan erbeutet
++ lent | Lent to Japan until 1919 | Bis 1919 an Japan verliehen
++ ca2 | Handed over to Canada | An Kanada übergeben
++ break | Scuttled as a breakwater | Als Wellenbrecher versenkt
++ atom | Destroyed by the first British atomic bomb | Durch die erste britische Atombombe zerstört
++ power | Floating power station | Schwimmendes Kraftwerk
++ tail | Torn apart by a mine or torpedo, half of her joined to the Zubian | Durch Mine oder Torpedo zerrissen, eine Hälfte kam zur Zubian
+
+! britain white
+= coast | river42 | Frigate, River class | Fregatte, River-Klasse | 91.8 x 11.2 | 140 | friv
+rig Triple expansion steam engines, 20 knots | Dreifach-Expansionsmaschinen, 20 Knoten
+arms 2x4in s;6x20mm aa
+? The first ship called a frigate since the age of sail: twice the size of a corvette, with two engines and the range to cross the Atlantic with a convoy | Das erste Schiff seit der Segelzeit, das wieder Fregatte hieß: doppelt so groß wie eine Korvette, mit zwei Maschinen und genug Reichweite, um mit einem Geleitzug den Atlantik zu überqueren
+Aire | flem | 1943-04-22 | 1943-07 | wreck 1946-12-20
+Avon | hill | 1943-06-19 | 1943-09 | pt 1949-05
+Awe | flem | 1943-12-28 | 1944-04 | pt 1949-05
+Ballinderry | blyt | 1942-12-07 | 1943-09 | scrap 1961-07
+Bann | hill | 1942-12-29 | 1943-05 | ind 1945, struck 1979
+Cam | grbr | 1943-07-31 | 1944-01 | mine2 1944-07-18
+Chelmer | grbr | 1943-03-27 | 1943-09 | scrap 1957-08
+Dart | blyt | 1942-10-10 | 1943-05 | scrap 1956-11
+Derg | robb | 1943-01-07 | 1943-06 | scrap 1960-09
+Deveron | smit | 1942-10-12 | 1943-03 | pak 1948-10
+Dovey | flem | 1943-10-14 | 1944-02 | scrap 1955-11
+Ettrick | crow | 1943-02-22 | 1943-07 | scrap 1953-06
+Exe | flem | 1942-03-19 | 1942-08 | scrap 1956-09
+Fal | smit | 1942-11-09 | 1943-07 | burma 1947-05
+Halladale | ingl | 1944-01-28 | 1944-05 | sold 1949-04
+Helford | hall | 1943-02-06 | 1943-06 | scrap 1956-06
+Helmsdale | ingl | 1943-06-05 | 1943-10 | scrap 1957-11
+Itchen | flem | 1942-07-29 | 1942-12 | sub 1943-09-23
+Jed | hill | 1942-07-30 | 1942-11 | scrap 1957-05
+Kale | ingl | 1942-06-24 | 1942-12 | sold 1956-11
+Lagan | smit | 1942-07-28 | 1942-12 | left 1943-09-20
+Lochy | hall | 1943-10-30 | 1944-02 | scrap 1956-06
+Meon | ingl | 1943-08-04 | 1944-02 | scrap 1966-05
+Mourne | smit | 1942-09-24 | 1943-04 | sub 1944-06-15
+Moyola | smit | 1942-08-27 | 1943-01 | fr 1944-10
+Nadder | smit | 1943-09-15 | 1944-01 | pak 1948-10
+Nene | smit | 1942-12-09 | 1943-04 | scrap 1955-08
+Ness | robb | 1942-07-30 | 1942-12 | scrap 1956-09
+Nith | robb | 1942-09-25 | 1943-02 | eg 1948-11
+Odzani | smit | 1943-05-19 | 1943-09 | scrap 1957-06
+Plym | smit | 1943-02-04 | 1943-05 | atom 1952-10-03
+Rother | smit | 1941-11-20 | 1942-04 | scrap 1955-04
+Spey | smit | 1941-12-18 | 1942-05 | eg 1948-11
+Swale | smit | 1942-01-16 | 1942-06 | scrap 1955-02
+Taff | hill | 1943-09-11 | 1944-01 | scrap 1957-06
+Tavy | hill | 1943-04-03 | 1943-07 | scrap 1956-09
+Tay | smit | 1942-03-18 | 1942-08 | scrap 1956-09
+Tees | hall | 1943-05-20 | 1943-08 | scrap 1956-07
+Test | hall | 1942-05-30 | 1942-10 | scrap 1955-02
+Teviot | hall | 1942-10-12 | 1943-01 | scrap 1955-03
+Towy | smit | 1943-03-04 | 1943-06 | scrap 1956-07
+Trent | hill | 1942-10-10 | 1943-02 | ind 1946
+Tweed | ingl | 1942-11-24 | 1943-04 | sub 1944-01-07
+Usk | smit | 1943-04-03 | 1943-07 | eg 1948-11
+Waveney | smit | 1942-04-30 | 1942-09 | scrap 1957-12
+Wear | smit | 1942-06-01 | 1942-10 | scrap 1957-12
+Wye | robb | 1943-08-16 | 1944-02 | scrap 1955-02
+Barle | cvic | 1942-09-26 | 1943-04 | back 1946-02
+Cuckmere | cvic | 1942-10-24 | 1943-05 | left 1943-12-11
+Evenlode | cvic | 1942-11-09 | 1943-06 | back 1946-03
+Findhorn | cvic | 1942-12-05 | 1943-06 | back 1946-03
+Inver | cvic | 1942-12-12 | 1943-07 | back 1946-03
+Lossie | cvic | 1943-04-30 | 1943-08 | back 1946-01
+Parret | cvic | 1943-04-30 | 1943-08 | back 1946-02
+Shiel | cvic | 1943-05-26 | 1943-09 | back 1946-03
+
+! canada white
+= coast | river42 | Frigate, River class | Fregatte, River-Klasse | 91.8 x 11.2 | 140 | frca
+rig Triple expansion steam engines, 20 knots | Dreifach-Expansionsmaschinen, 20 Knoten
+arms 2x4in 1t2;1x12pdr;8x20mm aa
+? Canada built sixty of these frigates, most in Quebec and British Columbia, and named them after its towns. Many served again after 1953 as escorts of the Prestonian class | Kanada baute sechzig dieser Fregatten, die meisten in Québec und British Columbia, und nannte sie nach seinen Städten. Viele dienten nach 1953 noch einmal als Geleitschiffe der Prestonian-Klasse
+Annan | hall | 1943-12-29 | 1944-06 | dk 1945-11
+Monnow | hill | 1943-12-04 | 1944-08 | dk 1945-10
+Teme | smit | 1943-11-11 | 1944-02 | left 1945-03-29
+Ribble | blyt | 1943-11-10 | 1944-07 | scrap 1957-07
+Cape Breton | mort | 1942-11-24 | 1943-10 | break 1948
+Dunver | mort | 1942-11-10 | 1943-09 | break 1948
+Grou | cvic | 1943-08-07 | 1943-12 | scrap 1948
+Matane | cvic | 1943-05-29 | 1943-10 | break 1948
+Montreal | cvic | 1943-06-12 | 1943-11 | scrap 1948
+New Glasgow | esqu | 1943-05-05 | 1943-12 | paid 1967-01
+New Waterford | esqu | 1943-07-03 | 1944-01 | paid 1966-12
+Outremont | mort | 1943-07-03 | 1943-11 | paid 1965-06
+Port Colborne | esqu | 1943-04-21 | 1943-11 | scrap 1948
+Prince Rupert | esqu | 1943-02-03 | 1943-08 | break 1948
+St. Catharines | esqu | 1942-12-06 | 1943-07 | met 1950
+Saint John | cvic | 1943-08-25 | 1943-12 | scrap 1948
+Stormont | cvic | 1943-07-14 | 1943-11 | sold 1947
+Swansea | esqu | 1942-12-19 | 1943-10 | paid 1966-10
+Valleyfield | mort | 1943-07-17 | 1943-12 | sub 1944-05-07
+Waskesiu | esqu | 1942-12-06 | 1943-06 | paid 1946-01
+Wentworth | esqu | 1943-03-06 | 1943-12 | scrap 1948
+Antigonish | esqu | 1944-02-10 | 1944-07 | sold 1967
+Beacon Hill | esqu | 1943-11-06 | 1944-05 | sold 1968
+Buckingham | davi | 1944-04-28 | 1944-11 | scrap 1966
+Cap de la Madeleine | mort | 1944-05-13 | 1944-09 | scrap 1966
+Capilano | esqu | 1944-04-08 | 1944-08 | sold 1947
+Carlplace | davi | 1944-07-06 | 1944-12 | dom 1946
+Charlottetown | gtda | 1943-09-16 | 1944-04 | break 1948
+Chebogue | esqu | 1943-08-16 | 1944-02 | left 1944-10-04
+Coaticook | davi | 1943-11-25 | 1944-07 | sold 1947
+Eastview | cvic | 1943-11-17 | 1944-06 | break 1948
+Fort Erie | gtda | 1944-05-27 | 1944-10 | scrap 1966
+Glace Bay | gtda | 1944-04-26 | 1944-09 | chile 1946
+Hallowell | cvic | 1944-03-28 | 1944-08 | sold 1945-11
+Inch Arran | davi | 1944-06-06 | 1944-11 | sold 1966
+Joliette | mort | 1943-11-12 | 1944-06 | chile 1946
+Jonquière | gtda | 1943-10-28 | 1944-05 | sold 1967
+Kirkland Lake | mort | 1944-04-27 | 1944-08 | scrap 1947
+Kokanee | esqu | 1943-11-27 | 1944-06 | sold 1945-12
+La Hulloise | cvic | 1943-10-29 | 1944-05 | scrap 1966
+Lanark | cvic | 1943-12-10 | 1944-07 | scrap 1966
+La Salle | davi | 1943-11-12 | 1944-06 | break 1948
+Lauzon | gtda | 1944-06-10 | 1944-08 | sold 1963
+Levis | gtda | 1943-11-26 | 1944-07 | break 1948
+Longueuil | cvic | 1943-10-30 | 1944-05 | scrap 1948
+Magog | cvic | 1943-09-22 | 1944-05 | left 1944-10-14
+Orkney | esqu | 1943-09-18 | 1944-04 | sold 1947
+Penetang | davi | 1944-07-06 | 1944-10 | no 1956-01
+Poundmaker | cvic | 1944-04-21 | 1944-09 | peru 1947
+Prestonian | davi | 1944-06-22 | 1944-09 | no 1956-04
+Royal Mount | cvic | 1944-04-15 | 1944-08 | scrap 1947
+Runnymede | cvic | 1943-11-27 | 1944-06 | scrap 1948
+St. Pierre | davi | 1943-12-01 | 1944-08 | peru 1947
+St. Stephen | esqu | 1944-02-06 | 1944-07 | met 1947
+Ste. Thérèse | davi | 1943-10-16 | 1944-05 | sold 1967
+Sea Cliff | davi | 1944-07-08 | 1944-09 | chile 1946
+Springhill | esqu | 1943-09-07 | 1944-03 | scrap 1948
+Stettler | cvic | 1943-09-10 | 1944-05 | sold 1967
+Stone Town | cvic | 1944-03-28 | 1944-07 | met 1950
+Strathadam | esqu | 1944-03-20 | 1944-09 | sold 1947
+Sussexvale | davi | 1944-07-12 | 1944-11 | sold 1967
+Thetford Mines | mort | 1943-10-30 | 1944-05 | sold 1946
+Toronto | davi | 1943-09-18 | 1944-05 | no 1956-04
+Victoriaville | gtda | 1944-06-23 | 1944-11 | paid 1966
+
+! britain white
+= coast | loch44 | Frigate, Loch class | Fregatte, Loch-Klasse | 93.6 x 11.8 | 177 | floc
+rig Triple expansion steam engines, 19.5 knots | Dreifach-Expansionsmaschinen, 19,5 Knoten
+arms 1x4in s;4x2pdr aa;6x20mm aa
+? Built from parts that inland factories sent to the yards. Two Squids threw six heavy charges ahead of the ship, aimed by its sonar, the most effective weapon against submarines in the war | Aus Teilen gebaut, die Fabriken im Binnenland an die Werften lieferten. Zwei Squids warfen sechs schwere Bomben vor das Schiff, gerichtet nach dem Sonar, die wirksamste Waffe des Krieges gegen U-Boote
+Loch Arkaig | cale | 1945-06-07 | 1945-11 | scrap 1960-01
+Loch Craggie | harb | 1944-05-23 | 1944-10 | scrap 1963-07
+Loch Dunvegan | hill | 1944-03-25 | 1944-06 | scrap 1960-08
+Loch Eck | smit | 1944-04-25 | 1944-11 | nz 1948-10
+Loch Fada | john | 1943-12-14 | 1944-04 | scrap 1970-05
+Loch Fyne | burn | 1944-05-24 | 1944-11 | scrap 1970-07
+Loch Glendhu | burn | 1944-10-18 | 1945-02 | scrap 1957-11
+Loch Gorm | harb | 1944-06-08 | 1944-12 | sold 1961-09
+Loch Insh | robb | 1944-05-10 | 1944-10 | my 1964-10
+Loch Katrine | robb | 1944-08-21 | 1944-12 | nz 1949-07
+Loch Killin | burn | 1943-11-29 | 1944-04 | scrap 1960-08
+Loch Killisport | harb | 1944-07-06 | 1945-07 | scrap 1970-02
+Loch Lomond | cale | 1944-06-19 | 1944-11 | scrap 1968-09
+Loch More | cale | 1944-10-03 | 1945-02 | scrap 1963-08
+Loch Quoich | blyt | 1944-09-02 | 1945-01 | scrap 1957-11
+Loch Ruthven | hill | 1944-06-03 | 1944-10 | scrap 1966-11
+Loch Scavaig | hill | 1944-09-09 | 1944-12 | scrap 1959-09
+Loch Shin | swan | 1944-02-23 | 1944-10 | nz 1948-09
+Loch Tarbert | ails | 1944-10-19 | 1945-02 | scrap 1959-09
+Loch Tralaig | cale | 1945-02-12 | 1945-07 | scrap 1963-08
+Loch Achray | smit | 1944-07-07 | 1945-02 | nz 1948-09
+
+! canada white
+= coast | loch44 | Frigate, Loch class | Fregatte, Loch-Klasse | 93.6 x 11.8 | 177 | floc
+rig Triple expansion steam engines, 19.5 knots | Dreifach-Expansionsmaschinen, 19,5 Knoten
+arms 1x4in s;4x2pdr aa;6x20mm aa
+? Built from parts that inland factories sent to the yards. Two Squids threw six heavy charges ahead of the ship, aimed by its sonar, the most effective weapon against submarines in the war | Aus Teilen gebaut, die Fabriken im Binnenland an die Werften lieferten. Zwei Squids warfen sechs schwere Bomben vor das Schiff, gerichtet nach dem Sonar, die wirksamste Waffe des Krieges gegen U-Boote
+Loch Achanalt | robb | 1944-03-23 | 1944-08 | nz 1948-09
+Loch Alvie | barc | 1944-04-14 | 1944-08 | scrap 1965
+Loch Morlich | swan | 1944-01-25 | 1944-08 | nz 1949-04
+
+! britain white
+= coast | evarts43 | Frigate, Captain class | Fregatte, Captain-Klasse | 88.2 x 10.7 | 156 | fca1
+rig Diesel engines and electric motors, 19.5 knots | Dieselmotoren und Elektromotoren, 19,5 Knoten
+arms 3x3in s;2x40mm aa;8x20mm aa
+? American destroyer escorts, lent to Britain and named after captains of Nelson’s time. They rolled hard, but their diesels ran for weeks | Amerikanische Geleitzerstörer, an Großbritannien verliehen und nach Kapitänen der Zeit Nelsons benannt. Sie rollten heftig, aber ihre Diesel liefen wochenlang
+Bayntun | bost | 1942-06-27 | 1943-02 | back 1945-08
+Bazely | bost | 1942-06-27 | 1943-02 | back 1945-08
+Berry | bost | 1942-11-23 | 1943-03 | back 1946-02
+Blackwood | bost | 1942-11-23 | 1943-03 | sub 1944-06-15
+Burges | bost | 1943-01-26 | 1943-06 | back 1946-02
+Capel | bost | 1943-04-22 | 1943-08 | sub 1944-12-26
+Drury | bost | 1942-07-24 | 1943-04 | back 1945-08
+Cooke | bost | 1943-04-22 | 1943-08 | back 1946-03
+Dacres | bost | 1943-05-14 | 1943-08 | back 1946-01
+Domett | bost |  | 1943-09 | back 1946-03
+Foley | bost | 1943-05-19 | 1943-09 | back 1945-08
+Gardiner | bost | 1943-07-08 | 1943-09 | back 1946-02
+Garlies | bost | 1943-05-19 | 1943-09 | back 1945-08
+Goodall | bost | 1943-07-08 | 1943-10 | sub 1945-04-29
+Goodson | bost | 1943-07-08 | 1943-10 | left 1944-06-25
+Gore | bost | 1943-07-08 | 1943-10 | back 1946-05
+Gould | bost | 1943-06-04 | 1943-09 | sub 1944-03-01
+Grindall | bost | 1943-06-04 | 1943-09 | back 1945-08
+Inglis | bost | 1943-11-02 | 1943-12 | back 1946-03
+Inman | bost | 1943-11-02 | 1944-01 | back 1946-03
+Keats | bost | 1943-07-17 | 1943-10 | back 1946-02
+Kempthorne | bost | 1943-07-17 | 1943-10 | back 1945-08
+Kingsmill | bost | 1943-08-13 | 1943-10 | back 1945-08
+Lawford | bost | 1943-08-13 | 1943-11 | air 1944-06-08
+Lawson | bost | 1943-08-13 | 1943-11 | back 1946-03
+Pasley | bost | 1943-08-30 | 1943-11 | back 1946-03
+Loring | bost | 1943-08-30 | 1943-11 | back 1947-01
+Louis | bost |  | 1943-11 | back 1946-03
+Manners | bost |  | 1943-12 | left 1945-01-26
+Hoste | bost | 1943-09-24 | 1943-12 | back 1945-08
+Moorsom | bost |  | 1943-12 | back 1945-10
+Mounsey | bost | 1943-09-24 | 1943-12 | back 1946-02
+
+! britain white
+= coast | buckley43 | Frigate, Captain class | Fregatte, Captain-Klasse | 93.3 x 11.3 | 186 | fca2
+rig Turbines and electric motors, 23 knots | Turbinen und Elektromotoren, 23 Knoten
+arms 3x3in s;2x40mm aa;8x20mm aa
+? American destroyer escorts, lent to Britain and named after captains of Nelson’s time. They rolled hard, but they were faster than any surfaced submarine | Amerikanische Geleitzerstörer, an Großbritannien verliehen und nach Kapitänen der Zeit Nelsons benannt. Sie rollten heftig, waren aber schneller als jedes aufgetauchte U-Boot
+Affleck | hing | 1943-06-30 | 1943-09 | left 1944-12-27
+Aylmer | hing | 1943-07-10 | 1943-09 | back 1945-11
+Balfour | hing | 1943-07-10 | 1943-10 | back 1945-10
+Bentinck | hing | 1942-08-22 | 1943-05 | back 1946-01
+Bentley | hing | 1943-07-17 | 1943-10 | back 1945-11
+Bickerton | hing | 1943-07-24 | 1943-10 | sub 1944-08-22
+Bligh | hing | 1943-07-31 | 1943-10 | back 1945-11
+Braithwaite | hing | 1943-07-31 | 1943-11 | back 1945-11
+Bullen | hing | 1943-08-07 | 1943-10 | sub 1944-12-06
+Byard | hing | 1943-03-06 | 1943-06 | back 1945-12
+Byron | hing | 1943-08-14 | 1943-10 | back 1945-11
+Calder | hing | 1943-03-27 | 1943-07 | back 1945-10
+Conn | hing | 1943-08-21 | 1943-10 | back 1945-11
+Cosby | hing | 1943-10-30 | 1943-12 | back 1946-01
+Cotton | hing | 1943-08-21 | 1943-11 | back 1945-11
+Cranstoun | hing | 1943-08-28 | 1943-11 | back 1945-12
+Cubitt | hing | 1943-09-11 | 1943-11 | back 1946-03
+Curzon | hing | 1943-09-18 | 1943-11 | back 1946-03
+Dakins | hing | 1943-09-18 | 1943-11 | mine2 1944-12-25
+Deane | hing | 1943-09-29 | 1943-11 | back 1946-03
+Duckworth | hing | 1943-05-01 | 1943-08 | back 1945-12
+Duff | hing | 1943-05-22 | 1943-08 | mine2 1944-11-30
+Ekins | hing | 1943-10-02 | 1943-11 | mine2 1945-04-16
+Essington | hing | 1943-06-19 | 1943-09 | back 1945-10
+Fitzroy | hing | 1943-09-01 | 1943-10 | back 1946-01
+Halsted | hing | 1943-10-14 | 1943-11 | left 1944-06-11
+Hargood | hing | 1943-12-18 | 1944-02 | back 1946-02
+Holmes | hing | 1943-12-18 | 1944-01 | back 1945-12
+Hotham | hing | 1943-12-21 | 1944-02 | power 1946-03
+Narborough | hing | 1943-11-27 | 1944-01 | back 1946-02
+Redmill | hing | 1943-10-02 | 1943-11 | left 1945-04-27
+Retalick | hing | 1943-10-09 | 1943-12 | back 1945-10
+Riou | hing | 1943-10-23 | 1943-12 | back 1946-02
+Rowley | hing | 1943-10-30 | 1943-12 | back 1945-11
+Rupert | hing | 1943-10-31 | 1943-12 | back 1946-03
+Rutherford | hing | 1943-10-23 | 1943-12 | back 1945-10
+Seymour | hing | 1943-11-01 | 1943-12 | back 1946-01
+Spragge | hing | 1943-10-16 | 1944-01 | back 1946-02
+Stayner | hing | 1943-11-06 | 1943-12 | back 1945-11
+Stockham | hing | 1943-10-31 | 1943-12 | back 1946-01
+Thornborough | hing | 1943-11-13 | 1943-12 | back 1947-01
+Torrington | hing | 1943-11-27 | 1944-01 | back 1946-06
+Trollope | hing | 1943-11-20 | 1944-01 | left 1944-07-06
+Tyler | hing | 1943-11-20 | 1944-01 | back 1945-11
+Waldegrave | hing | 1943-12-04 | 1944-01 | back 1945-12
+Whitaker | hing | 1943-12-12 | 1944-01 | left 1944-11-01
+
+! britain white
+= destroyer | quantock40 | Escort destroyer, Hunt class | Geleitzerstörer, Hunt-Klasse | 85.3 x 8.8 | 147 | dhu1
+rig Turbines, 28 knots | Turbinen, 28 Knoten
+arms 4x4in 2t2;4x2pdr aa
+? The first type. An error in the design made it top-heavy, so it carried only two of the three planned gun mounts and served mostly in the Channel and the North Sea | Der erste Typ. Ein Rechenfehler im Entwurf machte ihn topplastig, deshalb trug er nur zwei der drei geplanten Lafetten und diente meist im Kanal und in der Nordsee
+Atherstone | camm | 1939-12-12 | 1940-03 | scrap 1957-11
+Hambledon | swan | 1939-12-12 | 1940-06 | scrap 1957-09
+Eglinton | vict | 1939-12-28 | 1940-08 | scrap 1956-05
+Fernie | john | 1940-01-09 | 1940-05 | scrap 1956-11
+Exmoor | vict | 1940-01-25 | 1940-10 | mtb 1941-02-25
+Berkeley | camm | 1940-01-29 | 1940-06 | air 1942-08-19
+Holderness | swan | 1940-02-08 | 1940-08 | scrap 1956-11
+Pytchley | scot | 1940-02-13 | 1940-10 | scrap 1956-12
+Garth | john | 1940-02-14 | 1940-07 | scrap 1958-08
+Cattistock | yarr | 1940-02-22 | 1940-08 | scrap 1957-06
+Quorn | whit | 1940-03-27 | 1940-08 | sunk 1944-08-03
+Mendip | swan | 1940-04-09 | 1940-10 | china 1948-05, eg 1949-11
+Quantock | scot | 1940-04-22 | 1941-02 | ecu 1954-10
+Cleveland | yarr | 1940-04-24 | 1940-09 | wreck 1957-06-28
+Tynedale | step | 1940-06-05 | 1940-11 | sub 1943-12-12
+Meynell | swan | 1940-06-07 | 1940-12 | ecu 1954-10
+Southdown | whit | 1940-07-05 | 1940-11 | scrap 1956-11
+Whaddon | step | 1940-07-16 | 1941-02 | scrap 1959-04
+Cotswold | yarr | 1940-07-18 | 1940-11 | scrap 1957-09
+Blencathra | camm | 1940-08-06 | 1940-12 | scrap 1957-01
+Liddesdale | vict | 1940-08-19 | 1941-02 | scrap 1948-01
+Cottesmore | yarr | 1940-09-05 | 1940-12 | eg 1950-09
+Brocklesby | camm | 1940-09-30 | 1941-05 | scrap 1968-10
+
+! britain white
+= destroyer | talybont42 | Escort destroyer, Hunt class | Geleitzerstörer, Hunt-Klasse | 85.3 x 9.6 | 168 | dhu3
+rig Turbines, 27 knots | Turbinen, 27 Knoten
+arms 4x4in 2t2;4x2pdr aa;3x20mm aa;2x21in tt
+? The third type gave up one gun mount for two torpedo tubes, and its funnel stands upright | Der dritte Typ gab eine Lafette für zwei Torpedorohre auf, und sein Schornstein steht senkrecht
+Bleasdale | vict | 1941-07-23 | 1942-04 | scrap 1956-09
+Airedale | john | 1941-08-12 | 1941-12 | air 1942-06-15
+Derwent | vick | 1941-08-22 | 1942-04 | left 1943-03-19
+Aldenham | camm | 1941-08-27 | 1942-01 | mine 1944-12-14
+Albrighton | john | 1941-10-11 | 1942-02 | wger 1959-05
+Belvoir | camm | 1941-11-18 | 1942-03 | scrap 1957-10
+Catterick | vick | 1941-11-22 | 1942-06 | gr 1946-05
+Blean | hawt | 1942-01-15 | 1942-08 | sub 1942-12-11
+Goathland | fair | 1942-02-03 | 1942-11 | mine2 1944-06-24
+Melbreak | swan | 1942-03-05 | 1942-10 | scrap 1956-11
+Penylan | vick | 1942-03-17 | 1942-08 | mtb 1942-12-03
+Haydon | vict | 1942-04-02 | 1942-10 | scrap 1958-05
+Holcombe | step | 1942-04-14 | 1942-09 | sub 1943-12-12
+Tanatside | yarr | 1942-04-30 | 1942-09 | gr 1946-05
+Limbourne | step | 1942-05-12 | 1942-10 | ships 1943-10-23
+Rockwood | vick | 1942-06-13 | 1942-11 | left 1943-11-11
+Wensleydale | yarr | 1942-06-20 | 1942-10 | left 1944-11
+Easton | whit | 1942-07-11 | 1942-12 | scrap 1953-01
+Eggesford | whit | 1942-09-12 | 1943-01 | wger 1959-05
+Stevenstone | whit | 1942-11-23 | 1943-03 | scrap 1959-09
+Talybont | whit | 1943-02-03 | 1943-05 | scrap 1961-03
+
+! britain white
+= destroyer | tartar09 | Destroyer, Tribal class of 1907 | Zerstörer, Tribal-Klasse von 1907 | 82.3 x 7.8 | 68 | dtr9
+rig Turbines, 33 knots | Turbinen, 33 Knoten
+arms 2x4in s;2x18in tt
+? The first British destroyers with turbines and oil fuel. Each yard drew its own, 76 to 85 m long, with three, four or even six funnels. The size given here is that of the model. The model shows one with four | Die ersten britischen Zerstörer mit Turbinen und Ölfeuerung. Jede Werft entwarf ihren eigenen, 76 bis 85 m lang, mit drei, vier oder sogar sechs Schornsteinen. Das angegebene Maß ist das des Modells. Das Modell zeigt einen mit vier
+Cossack | camm | 1907-02-16 | 1908-03 | sold 1919-12
+Mohawk | whit | 1907-03-15 | 1908-06 | sold 1919-05
+Ghurka | hawt | 1907-04-29 | 1908-12 | mine 1917-02-08
+Afridi | arms | 1907-05-08 | 1909-09 | sold 1919-12
+Tartar | thor | 1907-06-25 | 1908-04 | sold 1921-05
+Saracen | whit | 1908-03-31 | 1909-06 | sold 1919-10
+Amazon | thor | 1908-07-29 | 1909-04 | sold 1919-10
+Crusader | whit | 1909-03-20 | 1909-10 | sold 1920-06
+Nubian | thor | 1909-04-20 | 1909-08 | tail 1916-10-27
+Maori | denn | 1909-05-24 | 1909-11 | mine 1915-05-07
+Viking | palm | 1909-09-14 | 1910-06 | sold 1919-12
+Zulu | hawt | 1909-09-16 | 1910-03 | tail 1916-11-08
+Zubian | chat |  | 1917-07 | sold 1919-12
+
+! britain white
+= destroyer | acorn10 | Destroyer, Acorn class | Zerstörer, Acorn-Klasse | 75 x 7.7 | 72 | daco
+rig Turbines, 27 knots | Turbinen, 27 Knoten
+arms 2x4in s;2x12pdr;2x21in tt
+? The first destroyers after one common plan. In the war they went to the Mediterranean and hunted submarines there | Die ersten Zerstörer nach einem gemeinsamen Plan. Im Krieg kamen sie ins Mittelmeer und jagten dort U-Boote
+Cameleon | fair | 1910-06-02 | 1910-12 | sold 1921-12
+Comet | fair | 1910-06-23 | 1911-01 | sub 1918-08-06
+Redpole | whit | 1910-06-24 | 1911-02 | sold 1921-05
+Acorn | john | 1910-07-01 | 1910-11 | sold 1921-11
+Goldfinch | fair | 1910-07-12 | 1911-02 | wreck 1915-02-19
+Nemesis | hawt | 1910-08-09 | 1911-03 | lent 1917-06, sold 1921-11
+Rifleman | whit | 1910-08-22 | 1911-03 | sold 1921-05
+Larne | thor | 1910-08-23 | 1911-02 | sold 1921-05
+Alarm | john | 1910-08-29 | 1911-03 | sold 1921-05
+Hope | swan | 1910-09-06 | 1911-03 | sold 1920-02
+~Nereide | hawt | 1910-09-06 | 1911-04 | sold 1921-12
+Brisk | john | 1910-09-20 | 1911-06 | sold 1921-11
+Lyra | thor | 1910-10-04 | 1911-02 | sold 1921-05
+Staunch | denn | 1910-10-29 | 1911-03 | sub 1917-11-11
+Ruby | whit | 1910-11-04 | 1911-04 | sold 1921-05
+Martin | thor | 1910-12-15 | 1911-03 | sold 1920-08
+Sheldrake | denn | 1911-01-18 | 1911-05 | sold 1921-05
+Nymphe | hawt | 1911-01-31 | 1911-05 | sold 1921-05
+Minstrel | thor | 1911-02-02 | 1911-05 | lent 1917-06, sold 1921-12
+Fury | ingl | 1911-04-25 | 1912-02 | sold 1921-11
+
+! britain white
+= destroyer | acheron11 | Destroyer, Acheron class | Zerstörer, Acheron-Klasse | 75 x 7.8 | 70 | dach
+rig Turbines, 27 knots | Turbinen, 27 Knoten
+arms 2x4in s;2x12pdr;2x21in tt
+? An Acorn class with two funnels instead of three. They fought at Heligoland Bight, the Dogger Bank and Jutland | Eine Acorn-Klasse mit zwei statt drei Schornsteinen. Sie kämpfte in der Helgoländer Bucht, auf der Doggerbank und am Skagerrak
+Ferret | whit | 1911-04-12 | 1911-10 | sold 1921-05
+Forester | whit | 1911-06-01 | 1912-01 | sold 1921-11
+Badger | denn | 1911-07-11 | 1912-08 | sold 1921-05
+Sandfly | swan | 1911-07-26 | 1911-12 | sold 1921-05
+~Acheron | thor | 1911-07-26 | 1911-10 | sold 1921-05
+Hind | john | 1911-07-28 | 1911-11 | sold 1921-05
+Lapwing | camm | 1911-07-29 | 1912-04 | scrap 1921-10
+Defender | denn | 1911-08-30 | 1912-01 | sold 1921-11
+Jackal | hawt | 1911-09-09 | 1912-01 | scrap 1920-09
+Ariel | thor | 1911-09-26 | 1912-03 | mine 1918-08-02
+Beaver | denn | 1911-10-06 | 1912-11 | sold 1921-05
+Phoenix | vick | 1911-10-09 | 1912-05 | sub 1918-05-14
+Lizard | camm | 1911-10-10 | 1912-06 | sold 1921-11
+Goshawk | bear | 1911-10-18 | 1912-05 | sold 1921-11
+Archer | yarr | 1911-10-21 | 1912-03 | sold 1921-05
+Druid | denn | 1911-12-04 | 1912-03 | sold 1921-05
+Attack | yarr | 1911-12-12 | 1912-05 | sunk 1917-12-30
+Hornet | john | 1911-12-20 | 1912-03 | sold 1921-05
+Tigress | hawt | 1911-12-20 | 1912-03 | sold 1921-05
+~Hydra | john | 1912-02-19 | 1912-04 | sold 1921-05
+Firedrake | yarr | 1912-04-09 | 1912-09 | scrap 1921-10
+Lurcher | yarr | 1912-06-01 | 1912-10 | scrap 1922-06
+Oak | yarr | 1912-09-05 | 1912-11 | scrap 1921-05
+
+! australia white
+= destroyer | acheron11 | Destroyer, River class | Zerstörer, River-Klasse | 75 x 7.8 | 70 | dach
+rig Turbines, 27 knots | Turbinen, 27 Knoten
+arms 1x4in s;3x12pdr;3x18in tt
+? The first ships of the Australian navy, with three single tubes and other guns than their British sisters. The model shows the British type | Die ersten Schiffe der australischen Marine, mit drei einzelnen Rohren und anderen Geschützen als ihre britischen Schwestern. Das Modell zeigt den britischen Typ
+Parramatta | fair | 1910-02-09 | 1910-08 | scrap 1929
+Yarra | denn | 1910-04-08 | 1910-09 | scrap 1929
+Warrego | cock | 1911-04-04 | 1912-06 | hulk 1929
+Huon | cock | 1914-12-19 | 1915-12 | target 1930-04-09
+Torrens | cock | 1915-08-28 | 1916-07 | target 1930-11-24
+Swan | cock | 1915-12-11 | 1916-08 | scrap 1929-09
+
+! britain white
+= destroyer | acasta | Destroyer, Acasta class | Zerstörer, Acasta-Klasse | 81.5 x 8.2 | 73 | daca
+rig Turbines, 29 knots | Turbinen, 29 Knoten
+arms 3x4in s;2x21in tt
+? The class of the fourth flotilla, which was almost destroyed in the night of Jutland | Die Klasse der vierten Flottille, die in der Nacht der Skagerrakschlacht fast vernichtet wurde
+Christopher | hawt | 1912-08-29 | 1912-11 | scrap 1921-05
+Hardy | thor | 1912-10-10 | 1913-09 | scrap 1921-05
+Cockatrice | hawt | 1912-11-08 | 1913-03 | scrap 1921-05
+Achates | john | 1912-11-14 | 1913-03 | scrap 1921-05
+Contest | hawt | 1913-01-07 | 1913-06 | sub 1917-09-18
+Ambuscade | john | 1913-01-25 | 1913-06 | scrap 1921-09
+Paragon | thor | 1913-02-21 | 1913-12 | ships 1917-03-18
+Lynx | logl | 1913-03-20 | 1913-12 | mine 1915-08-09
+~Garland | camm | 1913-04-23 | 1913-12 | scrap 1921-09
+Midge | logl | 1913-05-22 | 1914-03 | scrap 1921-11
+Owl | logl | 1913-07-07 | 1914-04 | scrap 1921-11
+Porpoise | thor | 1913-07-07 | 1914-01 | bra 1920-03
+Unity | thor | 1913-09-18 | 1914-03 | scrap 1922-10
+Victor | thor | 1913-11-28 | 1914-06 | scrap 1923-01
+
+! britain white
+= destroyer | leader | Flotilla leader, Faulknor class | Flottillenführer, Faulknor-Klasse | 100.8 x 9.9 | 197 | dfau
+rig Turbines, 31 knots | Turbinen, 31 Knoten
+arms 6x4in s;1x2pdr aa;4x21in tt
+? Built for Chile and bought in 1914 | Für Chile gebaut und 1914 gekauft
+Botha | whit | 1914-12-02 | 1915-03 | chile 1920-05
+
+! britain white
+= destroyer | mclass | Destroyer, Laforey class | Zerstörer, Laforey-Klasse | 81.9 x 8.5 | 73 | dlaf
+rig Turbines, 29 knots | Turbinen, 29 Knoten
+arms 3x4in s;4x21in tt
+? The first class whose ships all have names with one letter. They made up the Harwich flotilla in 1914. The model shows the sister class M | Die erste Klasse, deren Schiffe alle Namen mit einem Buchstaben tragen. Sie bildeten 1914 die Flottille von Harwich. Das Modell zeigt die Schwesterklasse M
+Lark | yarr | 1913-05-26 | 1913-11 | sold 1923-01
+Linnet | yarr | 1913-08-16 | 1913-12 | sold 1921-11
+Lysander | swan | 1913-08-18 | 1913-12 | sold 1922-06
+Liberty | whit | 1913-09-15 | 1914 | sold 1921-11
+Leonidas | palm | 1913-10-30 | 1914-08 | sold 1921-05
+Llewellyn | bear | 1913-10-30 | 1914-03 | sold 1922-03
+Laverock | yarr | 1913-11-19 | 1914-10 | sold 1921-05
+Lucifer | palm | 1913-12-29 | 1914-08 | sold 1921-12
+Lydiard | fair | 1914-02-26 | 1914-06 | sold 1921-11
+
+! britain white
+= destroyer | mclass | Destroyer, M class | Zerstörer, M-Klasse | 83.3 x 8.2 | 80 | dmmm
+rig Turbines, 34 knots | Turbinen, 34 Knoten
+arms 3x4in s;1x2pdr aa;4x21in tt
+? The mass-built destroyer of the Grand Fleet. More than a hundred were ordered within two years | Der in Serie gebaute Zerstörer der Grand Fleet. Mehr als hundert wurden in zwei Jahren bestellt
+Miranda | yarr | 1914-05-27 | 1914-08 | sold 1921-10
+Meteor | thor | 1914-07-24 | 1914-09 | sold 1921-05
+Murray | palm | 1914-08-06 | 1914-12 | sold 1921-05
+Minos | yarr | 1914-08-06 | 1914-10 | sold 1920-08
+Mentor | hawt | 1914-08-21 | 1915 | sold 1921-05
+Mastiff | thor | 1914-09-05 | 1914-11 | sold 1921-05
+Myngs | palm | 1914-09-24 | 1915-02 | sold 1921-05
+Matchless | swan | 1914-10-05 | 1914-12 | sold 1921-10
+Milne | john | 1914-10-05 | 1914-12 | sold 1921-09
+Manly | yarr | 1914-10-12 | 1914-12 | sold 1921-10
+Morris | john | 1914-11-19 | 1914-12 | sold 1921-11
+Mansfield | hawt | 1914-12-03 | 1915 | sold 1921-10
+Moorsom | john | 1914-12-20 | 1915-02 | sold 1921-11
+
+! britain white
+= destroyer | mclass | Destroyer, M class | Zerstörer, M-Klasse | 83.4 x 8.2 | 80 | dmre
+rig Turbines, 34 knots | Turbinen, 34 Knoten
+arms 3x4in s;1x2pdr aa;4x21in tt
+? The mass-built destroyer of the Grand Fleet. More than a hundred were ordered within two years | Der in Serie gebaute Zerstörer der Grand Fleet. Mehr als hundert wurden in zwei Jahren bestellt
+Moon | yarr | 1915-06 |  | scrap 1921-05
+Mons | john | 1915-07 |  | sold 1921-11
+Mandate | fair | 1915-08 |  | scrap 1921-09
+Marne | john | 1915-08 |  | scrap 1921-09
+Michael | thor | 1915-08 |  | scrap 1921-09
+Morning Star | yarr | 1915-08 |  | sold 1921-12
+Marmion | swan | 1915-09 |  | coll 1917-10-21
+Manners | fair | 1915-09 |  | scrap 1921-10
+Martial | swan | 1915-10 |  | scrap 1921-05
+Milbrook | thor | 1915-10 |  | scrap 1921-09
+Mameluke | john | 1915-10 |  | scrap 1921-09
+Mystic | denn | 1915-11 |  | scrap 1921-11
+Maenad | denn | 1915-11 |  | scrap 1921-09
+Minion | thor | 1915-11 |  | scrap 1921-11
+Mounsey | yarr | 1915-11 |  | scrap 1921-11
+Mindful | fair | 1915-11 |  | scrap 1921-09
+Nessus | swan | 1915-11 |  | coll 1918-09-08
+Ossory | john | 1915-11 |  | scrap 1921-11
+Musketeer | yarr | 1915-12 |  | scrap 1921-11
+Marvel | denn | 1915-12 |  | scrap 1921-05
+Mischief | fair | 1915-12 |  | scrap 1921-11
+Magic | whit | 1916-01 |  | scrap 1921-09
+Munster | thor | 1916-01 |  | scrap 1921-11
+Napier | john | 1916-01 |  | scrap 1921-11
+Nonsuch | palm | 1916-02 |  | scrap 1921-05
+Noble | step | 1916-02 |  | scrap 1921-11
+Mary Rose | swan | 1916-03 |  | ships 1917-10-17
+Nepean | thor | 1916-03 |  | scrap 1921-11
+Nerissa | yarr | 1916-03 |  | scrap 1921-11
+Obdurate | scot | 1916-03 |  | scrap 1921-11
+Narwhal | denn | 1916-03 |  | coll 1919, scrap 1920
+Menace | swan | 1916-04 |  | scrap 1921-05
+Moresby | whit | 1916-04 |  | scrap 1921-05
+Opal | doxf | 1916-04 |  | wreck 1918-01-12
+Nicator | denn | 1916-04 |  | scrap 1921-05
+Narborough | john | 1916-04 |  | wreck 1918-01-12
+Nereus | thor | 1916-05 |  | scrap 1921-11
+Relentless | yarr | 1916-05 |  | scrap 1926-11
+Ophelia | doxf | 1916-05 |  | scrap 1921-11
+Paladin | scot | 1916-05 |  | scrap 1921-05
+Pelican | bear | 1916-05 |  | scrap 1921-11
+Penn | john | 1916-05 |  | scrap 1921-10
+Negro | palm | 1916-06 |  | coll 1916-12-21
+Opportune | doxf | 1916-06 |  | scrap 1923-12
+Orestes | doxf | 1916-06 |  | scrap 1921-10
+Nizam | step | 1916-06 |  | scrap 1921-05
+Nonpareil | step | 1916-06 |  | scrap 1921-05
+Partridge | swan | 1916-06 |  | ships 1917-12-12
+Observer | fair | 1916-06 |  | scrap 1921-10
+Pigeon | hawt | 1916-06 |  | scrap 1921-05
+Plover | hawt | 1916-06 |  | scrap 1921-05
+Medina | whit | 1916-06 |  | scrap 1921-05
+Peyton | denn | 1916-06 |  | scrap 1921-05
+Pellew | bear | 1916-06 |  | scrap 1921-05
+Pasley | swan | 1916-07 |  | scrap 1921-05
+Offa | fair | 1916-07 |  | scrap 1921-10
+Plucky | scot | 1916-07 |  | scrap 1921-05
+Peregrine | john | 1916-07 |  | scrap 1921-11
+Rapid | thor | 1916-08 |  | scrap 1927-04
+Oracle | doxf | 1916-08 |  | scrap 1921-10
+Norman | palm | 1916-08 |  | scrap 1921-05
+Medway | whit | 1916-08 |  | scrap 1921-05
+Rival | yarr | 1916-09 |  | scrap 1926-07
+Orpheus | doxf | 1916-09 |  | scrap 1921-11
+Parthian | scot | 1916-09 |  | scrap 1921-11
+Orcadia | fair | 1916-09 |  | scrap 1921-10
+Prince | step | 1916-09 |  | scrap 1921-05
+Ready | thor | 1916-10 |  | scrap 1926-07
+Northesk | palm | 1916-10 |  | scrap 1921-05
+Portia | scot | 1916-10 |  | scrap 1921-05
+Octavia | doxf | 1916-11 |  | scrap 1921-11
+Oriole | palm | 1916-11 |  | scrap 1921-05
+Norseman | doxf | 1916-11 |  | scrap 1921-05
+Oriana | fair | 1916-11 |  | scrap 1921-10
+Pheasant | fair | 1916-11 |  | mine 1917-03-01
+Orford | doxf | 1916-12 |  | scrap 1921-10
+Osiris | palm | 1916-12 |  | scrap 1921-05
+Oberon | doxf | 1916-12 |  | scrap 1921-05
+Pylades | step | 1916-12 |  | scrap 1921-05
+Phoebe | fair | 1916-12 |  | scrap 1921-11
+North Star | palm | 1917-01 |  | coast 1918-04-23
+Nugent | palm | 1917-04 |  | scrap 1921-05
+
+! canada white
+= destroyer | mclass | Destroyer, M class | Zerstörer, M-Klasse | 83.7 x 8.4 | 80 | dmre
+rig Turbines, 35 knots | Turbinen, 35 Knoten
+arms 3x4in s;1x2pdr aa;4x21in tt
+? Britain gave two destroyers and a cruiser to Canada in 1920 | Großbritannien gab 1920 zwei Zerstörer und einen Kreuzer an Kanada
+Patriot | thor | 1916-06 |  | ca 1920, scrap 1929
+Patrician | thor | 1916-07 |  | ca 1920, scrap 1929
+
+! britain white
+= destroyer | mclass | Destroyer, R class | Zerstörer, R-Klasse | 84.1 x 8.2 | 82 | drrr
+rig Turbines, 36 knots | Turbinen, 36 Knoten
+arms 3x4in s;1x2pdr aa;4x21in tt
+? The M class with geared turbines, which saved fuel. The model shows the M class, whose bridge stood a little further forward | Die M-Klasse mit Getriebeturbinen, die Brennstoff sparten. Das Modell zeigt die M-Klasse, deren Brücke etwas weiter vorn stand
+Romola | john | 1916-05-14 | 1916-08 | scrap 1930-03
+Sarpedon | hawt | 1916-06-01 | 1916-09 | scrap 1926-07
+Radstock | swan | 1916-06-03 | 1916-09 | scrap 1927-04
+Sable | whit | 1916-06-28 | 1916-11 | scrap 1927-08
+Rowena | john | 1916-07-01 | 1916-09 | scrap 1937-01
+Rocket | denn | 1916-07-02 | 1916-10 | scrap 1926-12
+Raider | swan | 1916-07-17 | 1916-10 | scrap 1927-04
+Sabrina | yarr | 1916-07-24 | 1916-09 | scrap 1926-11
+Restless | john | 1916-08-12 | 1916-10 | scrap 1936-11
+Setter | whit | 1916-08-18 | 1917-02 | coll 1917-05-17
+Rob Roy | denn | 1916-08-28 | 1916-10 | scrap 1926-07
+Sorceress | swan | 1916-08-29 | 1916-12 | scrap 1927-04
+Starfish | hawt | 1916-09-27 | 1916-12 | scrap 1928-04
+Rigorous | john | 1916-09-30 | 1916-11 | scrap 1926-11
+Strongbow | yarr | 1916-09-30 | 1916-11 | ships 1917-10-17
+Salmon | harg | 1916-10-07 | 1916-12 | scrap 1937-01
+Rosalind | thor | 1916-10-14 | 1916-12 | scrap 1926-07
+Redoubt | doxf | 1916-10-28 | 1917-03 | scrap 1926-07
+Simoom | john | 1916-10-30 | 1916-12 | ships 1917-01-23
+Sylph | harg | 1916-11-15 | 1917-02 | scrap 1926-12
+Stork | hawt | 1916-11-15 | 1917-02 | scrap 1927-10
+Redgauntlet | denn | 1916-11-23 | 1917-02 | scrap 1927-07
+Radiant | thor | 1916-11-25 | 1917-02 | siam 1920-09
+Surprise | yarr | 1916-11-25 | 1917-01 | mine 1917-12-23
+Torrent | swan | 1916-11-26 | 1917-02 | mine 1917-12-23
+Recruit | doxf | 1916-12-09 | 1917-04 | sub 1917-08-09
+Satyr | bear | 1916-12-27 | 1917-02 | scrap 1926-12
+Thruster | hawt | 1917-01-10 | 1917-03 | scrap 1937-03
+Sturgeon | step | 1917-01-11 | 1917-02 | scrap 1926-12
+Skate | john | 1917-01-11 | 1917-02 | scrap 1947-07
+Retriever | thor | 1917-01-15 | 1917-03 | scrap 1927-07
+Tempest | fair | 1917-01-26 | 1917-03 | scrap 1937-01
+Skilful | harg | 1917-02-03 | 1917-03 | scrap 1926-07
+Sybille | yarr | 1917-02-05 | 1917-02 | scrap 1926-11
+Torrid | swan | 1917-02-10 | 1917-05 | scrap 1937-03
+Sharpshooter | bear | 1917-02-27 | 1917-04 | scrap 1927-04
+Thisbe | harb | 1917-03-08 | 1917-06 | scrap 1936-08
+Springbok | harg | 1917-03-09 | 1917-04 | scrap 1926-12
+Taurus | thor | 1917-03-10 | 1917-05 | scrap 1930-03
+Tarpon | john | 1917-03-10 | 1917-04 | scrap 1927-08
+Truculent | yarr | 1917-03-24 | 1917-05 | scrap 1927-04
+Sceptre | step | 1917-04-18 | 1917-05 | scrap 1926-12
+Tetrarch | harg | 1917-04-20 | 1917-06 | scrap 1934-07
+Teazer | thor | 1917-04-21 | 1917-07 | scrap 1931-02
+Telemachus | john | 1917-04-21 | 1917-06 | scrap 1927-07
+Tyrant | yarr | 1917-05-19 | 1917-07 | scrap 1938-04
+Tenacious | harg | 1917-05-21 | 1917-08 | scrap 1928-06
+Tormentor | step | 1917-05-22 | 1917-08 | scrap 1929-11
+Tancred | bear | 1917-06-30 | 1917-09 | scrap 1928-05
+Ulleswater | yarr | 1917-08-04 | 1917-09 | sub 1918-08-15
+Tornado | step | 1917-08-04 | 1917-11 | mine 1917-12-23
+
+! britain white
+= destroyer | scimitar18 | Destroyer, S class | Zerstörer, S-Klasse | 84.1 x 8.2 | 90 | dsss
+rig Turbines, 36 knots | Turbinen, 36 Knoten
+arms 3x4in s;1x2pdr aa;4x21in tt
+? The last mass-built destroyers of the war, smaller and cheaper than the V and W classes. A few still fought in the Second World War | Die letzten in Serie gebauten Zerstörer des Krieges, kleiner und billiger als die V- und W-Klassen. Einige kämpften noch im Zweiten Weltkrieg
+Simoom | john | 1918-01 | 1918-03 | scrap 1931
+Scimitar | john | 1918-02 | 1918-04 | scrap 1947
+Tribune | whit | 1918-03 | 1918-07 | scrap 1931
+Torch | yarr | 1918-03 | 1918-05 | scrap 1929
+Scotsman | john | 1918-03 | 1918-06 | scrap 1937
+Senator | denn | 1918-04 | 1918-06 | scrap 1936
+Trinidad | whit | 1918-04 | 1918-09 | scrap 1932
+Shark | swan | 1918-04 | 1918-07 | scrap 1931
+Scout | john | 1918-04 | 1918-06 | scrap 1946
+Scythe | john | 1918-04 | 1918-07 | scrap 1931
+Sikh | fair | 1918-05 | 1918-06 | scrap 1927
+Sparrowhawk | swan | 1918-05 | 1918-09 | scrap 1931
+Sepoy | denn | 1918-05 | 1918-08 | scrap 1932
+Tomahawk | yarr | 1918-05 | 1918-07 | scrap 1928
+Speedy | thor | 1918-06 | 1918-08 | coll 1922
+Tilbury | swan | 1918-06 | 1918-09 | scrap 1931
+Tryphon | yarr | 1918-06 | 1918-09 | wreck 1919
+Sirdar | fair | 1918-07 | 1918-09 | scrap 1934
+Seraph | denn | 1918-07 | 1918-12 | scrap 1934
+Splendid | swan | 1918-07 | 1918-10 | scrap 1931
+Seabear | john | 1918-07 | 1918-09 | scrap 1931
+Trojan | whit | 1918-07 | 1918-12 | scrap 1936
+Tobago | thor | 1918-07 | 1918-10 | mine2 1920
+Swallow | scot | 1918-08 | 1918-09 | scrap 1936
+Steadfast | palm | 1918-08 | 1919-03 | scrap 1934
+Shamrock | doxf | 1918-08 | 1919 | scrap 1936
+Tactician | bear | 1918-08 | 1918-10 | scrap 1931
+Tintagel | swan | 1918-08 | 1918-12 | scrap 1932
+Seafire | john | 1918-08 | 1918-11 | scrap 1936
+~Somme | fair | 1918-09 | 1918-11 | scrap 1932
+Sabre | step | 1918-09 | 1918-11 | scrap 1945
+Searcher | john | 1918-09 | 1918-11 | scrap 1938
+Serapis | denn | 1918-09 | 1919-03 | scrap 1934
+Truant | whit | 1918-09 | 1919-03 | scrap 1931
+Sportive | swan | 1918-09 | 1918-12 | scrap 1936
+Tumult | yarr | 1918-09 | 1918-12 | scrap 1928
+Sterling | palm | 1918-10 | 1919-03 | scrap 1932
+Tara | bear | 1918-10 | 1918-12 | scrap 1931
+Tenedos | hawt | 1918-10 | 1919-06 | air 1942-04-05
+Seawolf | john | 1918-11 | 1919-01 | scrap 1931
+Thanet | hawt | 1918-11 | 1919-08 | ships 1942-01-27
+Trusty | whit | 1918-11 | 1919-05 | scrap 1936
+Spear | fair | 1918-11 | 1918-12 | scrap 1926
+Strenuous | scot | 1918-11 | 1919-01 | scrap 1932
+Serene | denn | 1918-11 | 1919-04 | scrap 1936
+~Turquoise | yarr | 1918-11 | 1919-03 | scrap 1932
+Sesame | denn | 1918-12 | 1919-03 | scrap 1934
+Spindrift | fair | 1918-12 | 1919-04 | scrap 1936
+Saladin | step | 1919-02 | 1919-04 | scrap 1947
+Stonehenge | palm | 1919-03 | 1919-09 | wreck 1920
+Tuscan | yarr | 1919-03 | 1919-06 | scrap 1932
+Tourmaline | thor | 1919-04 | 1919-12 | scrap 1931
+Stronghold | scot | 1919-05 | 1919-07 | ships 1942-03-02
+Sardonyx | step | 1919-05 | 1919-07 | scrap 1945
+Turbulent | hawt | 1919-05 | 1919 | scrap 1936
+Stormcloud | palm | 1919-05 | 1919-12 | scrap 1934
+Sturdy | scot | 1919-06 | 1919-10 | wreck 1940
+Shikari | doxf | 1919-07 | 1924-03 | scrap 1945
+Tyrian | yarr | 1919-07 | 1919 | scrap 1930
+Thracian | hawt | 1920-03 | 1922-04 | japan 1941
+
+! australia white
+= destroyer | scimitar18 | Destroyer, S class | Zerstörer, S-Klasse | 84.1 x 8.2 | 90 | dsss
+rig Turbines, 36 knots | Turbinen, 36 Knoten
+arms 3x4in s;1x2pdr aa;4x21in tt
+? The last mass-built destroyers of the war, smaller and cheaper than the V and W classes. A few still fought in the Second World War | Die letzten in Serie gebauten Zerstörer des Krieges, kleiner und billiger als die V- und W-Klassen. Einige kämpften noch im Zweiten Weltkrieg
+Success | doxf | 1918-06 | 1919-04 | scrap 1937
+Stalwart | swan | 1918-10 | 1918-12 | scrap 1937
+Tasmania | bear | 1918-11 | 1919-01 | scrap 1937
+Swordsman | scot | 1918-12 | 1919-03 | scrap 1937
+Tattoo | bear | 1918-12 | 1919-01 | scrap 1937
+
+! canada white
+= destroyer | scimitar18 | Destroyer, S class | Zerstörer, S-Klasse | 84.1 x 8.2 | 90 | dsss
+rig Turbines, 36 knots | Turbinen, 36 Knoten
+arms 3x4in s;1x2pdr aa;4x21in tt
+? The last mass-built destroyers of the war, smaller and cheaper than the V and W classes. A few still fought in the Second World War | Die letzten in Serie gebauten Zerstörer des Krieges, kleiner und billiger als die V- und W-Klassen. Einige kämpften noch im Zweiten Weltkrieg
+Toreador | thor | 1918-12 | 1919-04 | ca2 1928, scrap 1937
+Torbay | thor | 1919-03 | 1919-07 | ca2 1928, scrap 1937
+

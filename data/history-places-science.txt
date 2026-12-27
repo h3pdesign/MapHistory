@@ -1,4 +1,5 @@
 SciAbdera 24.98 40.934 Abdera
+SciAberdeen -2.0999 57.149 Aberdeen
 SciAcragas 13.585 37.29 Acragas~Akragas
 SciAegospotami 26.6 40.33 Aegospotami~Aigospotamoi
 SciAlexandria 29.9 31.2 Alexandria
@@ -18,6 +19,7 @@ SciBatavia 106.83 -6.17 Batavia, now Jakarta~Batavia, heute Jakarta
 SciBath -2.36 51.38 Bath
 SciBeijing 116.4 39.9 Beijing~Peking
 SciBelgrade 20.457 44.818 Belgrade~Belgrad
+SciBellLabs -74.0077 40.7363 Bell laboratories, New York~Bell-Laboratorien, New York
 SciBengkulu 102.95 -4.45 Manna, southern Sumatra~Manna, Südsumatra
 SciBerbice -57.95 4.7 Berbice River, Guyana~Fluss Berbice, Guyana
 SciBeringIsland 166.2 55 Bering Island~Beringinsel
@@ -84,6 +86,7 @@ SciFlamingCliffs 103.73 44.14 Flaming Cliffs, Mongolia~Flammende Klippen, Mongol
 SciFlorence 11.255 43.77 Florence~Florenz
 SciFoggia 15.545 41.462 Foggia
 SciForum 12.485 41.8925 Forum, Rome~Forum, Rom
+SciFrankfurt 8.65 50.118 Frankfurt am Main
 SciFreiburg 7.85 47.995 Freiburg im Breisgau
 SciGabon 9.45 0.39 Gabon Estuary~Gabun-Ästuar
 SciGaithersburg -77.218 39.135 Gaithersburg

@@ -146,7 +146,7 @@ function add(id,row,more){
   index.push(clean({id,...row}));details[id]=clean(more)
 }
 // What was never finished or only planned, `builds` in src/shipRegister.js
-const stateOf=h=>h.state&&({begun:1,planned:2}[h.state]||fail('No such state: '+h.state))
+const stateOf=h=>h.state&&({begun:1,planned:2,building:3,future:4}[h.state]||fail('No such state: '+h.state))
 const facts=e=>e&&{built:e.built&&[Number(e.built[0])||e.built[0],...e.built.slice(1)],rig:e.rig,crew:e.crew,fate:e.fate,story:e.en&&[e.en,e.de],look:e.look,see:e.see,unsure:e.unsure,days:e.days,data:e.data,link:e.link,size:e.size?.map(Number)}
 for(const [name,[en,de]] of Object.entries(vessels)){
   const e=hand.find(h=>h.key===name)
@@ -267,7 +267,7 @@ const history={},classes=[]
     // Ships that never came into service never flew the ensign and form a class of their own.
     const as=unused?'idle':'as'
     group[as]??=classes.push({type:group.type,kind:group.text,arms:group.arms,steel:true,...approximate.has(group.form)&&{typical:1},...group.size&&{size:group.size},...group.crew&&{crew:group.crew},rig:group.rig,model})-1
-    add(id,{n:[name,german],c:country,k:group.kind,y,z:z>y&&z,b:/\bunfinished\b/.test(fate)?1:0,p:pictureOf(model)},{built:[launched?+launched.slice(0,4):'',...yard?yards.get(yard):[]],fate:told.length&&[0,1].map(i=>told.map(t=>t[i]).join('; ')),see,link})
+    add(id,{n:[name,german],c:country,k:group.kind,y,z:z>y&&z,b:/\bunfinished\b/.test(fate)?1:/^(building|trials)\b/.test(fate)?3:0,p:pictureOf(model)},{built:[launched?+launched.slice(0,4):'',...yard?yards.get(yard):[]],fate:told.length&&[0,1].map(i=>told.map(t=>t[i]).join('; ')),see,link})
     details[id].as=group[as]
     if(!own)twice.push([name,country,y,id])
     // A captured ship was taken over or raised before she was commissioned.

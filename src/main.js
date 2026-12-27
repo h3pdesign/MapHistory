@@ -121,8 +121,8 @@ const openers={
     start.showModal()
     const asked=query(link)
     if(asked.has('search'))start.querySelector('[type=search]').select()
-    // The menu leads to these two sections, which have no view of their own.
-    for(const id of ['today','stories'])if(asked.has(id))start.querySelector('.'+id).scrollIntoView()
+    // The menu leads to these sections, which have no view of their own.
+    for(const id of ['today','stories','museums'])if(asked.has(id))start.querySelector('.'+id).scrollIntoView()
   },
   maps(link){
     const asked=query(link)
@@ -405,8 +405,8 @@ async function go(id,link=links[id],then,back=false){
     return
   }finally{ opening-- }
   if(turn!==request)return
-  // The options in a link describe how a view opened, not what it shows later.
-  if(/^#(start|history|forster|maps|art|music|models|worldwars|civilisations)\?/.test(link))setLink(links[id])
+  // The options in a link describe how a view opened, not what it shows later. The museum of inventions keeps its address.
+  if(!/^#history\?(inventions|inventors|fairs|specials)\b/.test(link)&&/^#(start|history|forster|maps|art|music|models|worldwars|civilisations)\?/.test(link))setLink(links[id])
   for(const v of views())if(v.open&&!dialogs[id].includes(v.id))v.close()
 }
 // What brings the present view back as it is: its own state and how far each part is scrolled.

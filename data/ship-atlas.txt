@@ -115,7 +115,7 @@
 1939 The carrier Courageous is lost | u-29 courageous-1928
 1940 Germany takes Bergen, Britain sinks the Königsberg | konigsberg
 1940 Attack on Mers el-Kébir | hood ark-royal
-1940 Battle of Calabria | warspite eagle-1918
+1940 Battle of Calabria | warspite eagle-1918 stuart-1918 nubian mohawk juno janus hereward hero hostile hasty ilex decoy dainty defender vampire voyager
 1940 Battle of Cape Spartivento | ark-royal renown
 1940 Altmark incident | cossack
 1941 The Bismarck is photographed near Bergen | bismarck
@@ -124,7 +124,7 @@
 1941 Swordfish from Victorious attack the Bismarck | bismarck victorious
 1941 A Catalina finds the Bismarck | bismarck
 1941 A torpedo cripples the Bismarck | bismarck ark-royal renown
-1941 Sinking of the Bismarck | bismarck king-george-v rodney dorsetshire norfolk
+1941 Sinking of the Bismarck | bismarck king-george-v rodney dorsetshire norfolk electra echo icarus achates-1929 antelope-1929 anthony mashona somali-1937 tartar eskimo punjabi
 1941 U 81 sinks the Ark Royal | ark-royal u-81
 1941 The battleship Barham blows up | barham u-331
 1941 HMAS Sydney and the Kormoran sink each other | kormoran
@@ -135,31 +135,31 @@
 1942 Battle of the Eastern Solomons | enterprise
 1942 Battle of the Santa Cruz Islands | enterprise hornet-1942
 1942 Naval battle of Guadalcanal | kirishima
-1942 Battle of the Barents Sea | deutschland-lutzow
-1943 Battle of the North Cape | scharnhorst-1936 duke-of-york
+1942 Battle of the Barents Sea | deutschland-lutzow onslow-1941 obdurate obedient-1942 orwell achates-1929
+1943 Battle of the North Cape | scharnhorst-1936 duke-of-york savage scorpion-1942 saumarez opportune virago musketeer matchless onslow-1941 orwell impulsive
 1944 Battle of the Sibuyan Sea | musashi yamato
 1944 Battle of Cape Engaño | zuikaku
-1945 Battle of the Malacca Strait | haguro
+1945 Battle of the Malacca Strait | haguro saumarez venus-1943 verulam vigilant-1942 virago
 1945 Last voyage of the Yamato | yamato
 1935 A new U 1 for the new navy | u-1
-1941 Germany loses its three best commanders | u-47 u-99 u-100
+1941 Germany loses its three best commanders | u-47 u-99 u-100 walker vanoc
 1940 The Arandora Star with its prisoners | u-47
 1940 The children of the City of Benares | u-48
-1941 The Enigma of U 110 | u-110
+1941 The Enigma of U 110 | u-110 bulldog
 1941 A U-boat surrenders to an aircraft | u-570
-1941 Convoy SC 42 off Greenland | u-501
+1941 Convoy SC 42 off Greenland | u-501 chambly moose-jaw skeena
 1941 An American destroyer is sunk before America’s war | u-552
 1941 U 68 sinks the tanker Darkdale off St Helena | u-68
 1942 Operation Paukenschlag before New York | u-123
 1942 U 156 shells the refinery of Aruba | u-156
 1942 The Laconia: rescuers under bombs | u-156
 1942 The first U-boat sunk off America | u-85
-1942 U-boats in the St Lawrence | u-553
+1942 U-boats in the St Lawrence | u-553 charlottetown weyburn
 1942 Saboteurs land from U-boats | u-202 u-584
 1942 U 166 off the mouth of the Mississippi | u-166
 1942 U 507 brings Brazil into the war | u-507
 1942 Ore ships sunk at anchor off Newfoundland | u-513 u-518
-1942 Two sailors die for the code books of U 559 | u-559
+1942 Two sailors die for the code books of U 559 | u-559 petard-1941 dulverton hurworth
 1942 The Nova Scotia and the order not to rescue | u-177
 1942 One survivor of the Ceramic | u-515
 1943 U 515 sinks seven ships in one night | u-515
@@ -178,7 +178,7 @@
 1984 A boat of type XXI becomes a museum | u-2540
 1945 The last ships sunk by a U-boat | u-2336
 1945 U 234 arrives with uranium for Japan | u-234
-1945 A submarine sinks another, both under water | u-864
+1945 A submarine sinks another, both under water | u-864 venturer
 1945 The last fight off the American coast | u-853
 1993 U 534 is raised from the Kattegat | u-534
 1936 Naval memorial at Laboe | u-995
@@ -194,21 +194,21 @@
 1914 The Goeben and Breslau reach the Dardanelles | goeben
 1914 Emden raids Penang | emden-1909
 1914 HMAS Sydney defeats the Emden | emden-1909 sydney
-1915 Battle of the Dogger Bank | blucher-1910
+1915 Battle of the Dogger Bank | blucher-1910 meteor-1914 milne-1914 miranda mastiff minos morris-1914 mentor
 1915 Allied fleet fails at the Dardanelles | queen-elizabeth-1915 majestic-1895 triumph canopus-1899 ocean irresistible-1898 agamemnon-1906 lord-nelson swiftsure vengeance albion-1898 cornwallis prince-george-1895
 1915 U 21 sinks two battleships off Gallipoli | majestic-1895 triumph
-1915 Gallipoli landings | queen-elizabeth-1915 goliath-1900
+1915 Gallipoli landings | queen-elizabeth-1915 goliath-1900 ae2 e14
 1915 Königsberg destroyed in the Rufiji | konigsberg-1907
 1918 Luigi Rizzo sinks the Szent István | szent-istvan
 1918 Viribus Unitis sunk at Pola | viribus-unitis
 1919 German fleet scuttled in Scapa Flow | hindenburg
 1940 Attack on Mers el-Kébir | dunkerque
 1940 Attack on Taranto | illustrious-1940 littorio vittorio-veneto
-1941 Battle of Cape Matapan | vittorio-veneto warspite valiant formidable-1939
+1941 Battle of Cape Matapan | vittorio-veneto warspite valiant formidable-1939 stuart-1918 jervis janus mohawk nubian greyhound-1935 griffin-1935 havock-1936 hotspur hasty hereward ilex vendetta
 1941 Atlantic Charter | augusta
 1941 Attack on Pearl Harbor | arizona oklahoma nevada phoenix-1938 helena san-francisco-1934 shokaku
 1941 Prince of Wales and Repulse sunk | repulse-1916
-1942 Battle of the Java Sea | houston
+1942 Battle of the Java Sea | houston electra encounter jupiter-1938
 1942 Battle of Sunda Strait | houston
 1942 Battle of the Coral Sea | lexington-1927 chicago shokaku shoho
 1942 Battle of Savo Island | quincy chicago
@@ -242,11 +242,11 @@
 1945 The Wilhelm Gustloff sinks | s-13-1941
 1941 A torpedo cripples the Bismarck | piorun
 1918 Luigi Rizzo sinks the Szent István | mas-15
-1940 Evacuation from Dunkirk | mtb-102
-1942 Operation Pedestal | eagle-1918 indomitable-1940 furious-1925
+1940 Evacuation from Dunkirk | mtb-102 wakeful grafton-1935 grenade keith basilisk-1930 havant malcolm windsor vimy winchelsea vanquisher icarus ivanhoe esk
+1942 Operation Pedestal | eagle-1918 indomitable-1940 furious-1925 ashanti penn ledbury bramham foresight-1934 eskimo somali-1937 tartar pathfinder-1941 unbroken fury icarus intrepid-1936 laforey-1941 lookout-1940 lightning
 1918 Battle of Imbros in the First World War | raglan
 1917 Second battle of Heligoland Bight | courageous glorious
-1940 Battle of Narvik | warspite
+1940 Battle of Narvik | warspite hardy hunter-1936 hotspur havock-1936 hostile eskimo bedouin punjabi forester foxhound-1934 icarus kimberley hero
 1943 Landing at Salerno | warspite unicorn-1941
 1944 The Normandy landings | warspite roberts-1941 ramillies-1916 erebus-1916
 1945 Battle of Okinawa | formidable-1939 indefatigable
@@ -256,18 +256,18 @@
 2021 The Ever Given blocks the Suez Canal | ever-given
 2024 The Dali brings down a bridge in Baltimore | dali
 1956 Container ship | ideal-x
-1914 Battle of Heligoland Bight | arethusa fearless lowestoft-1913 undaunted
+1914 Battle of Heligoland Bight | arethusa fearless lowestoft-1913 undaunted laforey lawford louis legion lennox lurcher firedrake-1912 defender-1911 goshawk ferret druid phoenix-1911
 1914 Battle of the Falkland Islands | bristol-1910
 1915 Gallipoli landings | dartmouth-1910
-1918 Raid on Zeebrugge | vindictive
+1918 Raid on Zeebrugge | vindictive warwick whirlwind north-star phoebe-1916
 1917 Second battle of Heligoland Bight | caledon
 1940 Battle of Calabria | orion-1932 neptune sydney-1934 gloucester-1937 liverpool-1937
 1940 Battle of Cape Spartivento | berwick-1926 sheffield manchester newcastle-1936 southampton
 1941 Battle of Cape Matapan | orion-1932 perth gloucester-1937
-1941 Battle of Crete | gloucester-1937 fiji orion-1932 dido naiad-1939 calcutta-1918 perth
+1941 Battle of Crete | gloucester-1937 fiji orion-1932 dido naiad-1939 calcutta-1918 perth kelly kashmir kipling kelvin kandahar jackal juno janus greyhound-1935 hereward imperial-1936 nubian napier nizam jervis
 1941 A torpedo cripples the Bismarck | sheffield
 1941 HMAS Sydney and the Kormoran sink each other | sydney-1934
-1942 Second battle of Sirte | cleopatra-1940 dido euryalus-1939 carlisle penelope-1935
+1942 Second battle of Sirte | cleopatra-1940 dido euryalus-1939 carlisle penelope-1935 jervis kipling kelvin kingston-1939 legion-1939 lively-1941 hasty havock-1936 hero southwold avon-vale beaufort-1941 dulverton hurworth eridge
 1942 Battle of Sunda Strait | perth
 1942 Battle of the Java Sea | perth
 1942 Battle of Savo Island | canberra-1927
@@ -282,6 +282,8 @@
 1944 Landing at Anzio | spartan penelope-1935
 1941 Convoys to Murmansk and Arkhangelsk | edinburgh trinidad sheffield
 1943 Allied landing on Sicily | newfoundland mauritius uganda
+1941 Siege of Tobruk | waterhen vendetta voyager vampire stuart-1918 parramatta grimsby jervis
+1943 Convoy ONS 5 beats the wolf packs | duncan-1932 sunflower snowflake loosestrife pink vidette tay
 1595 The fluyt, a ship made for freight | fluyt
 1717 Bellamy captures the Whydah | whydah
 1717 The Whydah sinks off Cape Cod | whydah

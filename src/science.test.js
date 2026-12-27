@@ -5,9 +5,14 @@ import {sectionOf} from './links.js'
 import {startFields,startScience} from './startScience.js'
 import {labOf,labs,labsIn} from './scienceLabs.js'
 import {benches} from './workshop/list.js'
+import {expected,ratio} from './workshop/heredity.js'
+import {arrival} from './workshop/earthquakes.js'
+import {weigh} from './workshop/minerals.js'
+import {absolute,apparent,cepheid} from './workshop/stars.js'
+import orbits,{sky} from './workshop/orbits.js'
 import {columnsOf,fit,readSetup,ticks,writeSetup} from './workshop/notebook.js'
 import {parsed} from './formula.js'
-import {cultures,fields,filtersOf,leads,matching,periods,placeOf} from './scienceData.js'
+import {cultures,fields,filtersOf,halls,leads,matching,ofAtoms,periods,placeOf,within} from './scienceData.js'
 const root=new URL('../',import.meta.url)
 const read=async name=>JSON.parse(await readFile(new URL('public/'+name+'.json',root)))
 const {rows,paths}=await read('science/science'),{pictures,licences}=await read('science/pictures')
@@ -73,7 +78,13 @@ test('every experiment belongs to entries, has a still and can be loaded',async(
     assert.ok(lab.title.length===2&&lab.ask.length===2,lab.id)
     await stat(new URL(`public/science/labs/${lab.id}.webp`,root))
   }
-  for(const {id} of fields)assert.ok(labsIn(id).length>1,id)
+  for(const {id} of halls)assert.ok(labsIn(id).length>1,id)
+  // The section on atoms has the entries of its experiments, and each of the others it names exists
+  const atoms=rows.filter(row=>within(row,'atoms'))
+  for(const lab of labsIn('atoms'))for(const entry of lab.entries)assert.ok(atoms.includes(known.get(entry)),entry)
+  for(const entry of ofAtoms)assert.ok(known.has(entry),entry)
+  assert.ok(atoms.length>40&&matching(rows,{field:'atoms'}).length===atoms.length)
+  assert.equal(filtersOf('#science?field=atoms',rows).field,'atoms')
   assert.equal(filtersOf('#science?lab=gears',rows).entry[1],'Antikythera mechanism')
 })
 test('what was measured names entries, in both languages, with formulas that can be drawn',async()=>{
@@ -112,6 +123,25 @@ test('every bench of the open lab has known experiments that can be built, saved
   const bench=(await benches[0].load()).default
   assert.equal(readSetup(bench,'nothing'),null)
   assert.deepEqual(readSetup(bench,'[[["lens",{"x":9999,"y":"<b>"}],["constructor",{}]],{}]').parts.map(({t,x,y})=>[t,x,y]),[['lens',bench.world[0],bench.world[1]/2]])
+})
+test('planets, earthquakes and peas keep to measured values',()=>{
+  const {parts}=orbits.presets.find(({id})=>id==='planets'),it=sky({parts:parts.map(p=>({a:0,...orbits.tools[p.t].base,...p})),env:{view:'inner'}})
+  for(let i=0;i<60*18;i++)it.step(it.view.pace/60)
+  // Years of the planets, and travel times of the United States Geological Survey for an earthquake 33 km deep
+  for(const [i,year] of [[1,.2408],[2,.6152],[3,1],[4,1.8809]])assert.ok(Math.abs(it.round(it.bodies[i])/it.view.time[0]-year)<.002,i+'')
+  for(const [degrees,p,gap] of [[10,141.3,111.9],[30,365.5,296.6],[60,603.2,490.9]]){const first=arrival('real','p',33,degrees).t;assert.ok(Math.abs(first-p)<3&&Math.abs(arrival('real','s',33,degrees).t-first-gap)<2,degrees+'')}
+  assert.equal(arrival('real','p',33,107),null)
+  assert.equal(arrival('real','s',33,120),null)
+  const pea={t:'pea',R:1,Y:1,P:2,T:2},sweet={t:'sweet',F:1,L:1,phase:'joined'}
+  assert.deepEqual(ratio(expected(pea,pea,['R','Y'],.5)),[9,3,3,1])
+  assert.deepEqual(ratio(expected(sweet,sweet,['F','L'],.5)),[9,3,3,1])
+  assert.deepEqual(ratio(expected(sweet,sweet,['F','L'],0)),[3,1])
+  // Magnitudes of Sirius, Vega and Rigel (Chandra X-ray Center), and of Delta Cephei
+  for(const [t,r,M] of [[9940,1.71,1.8],[9600,2.5,.6],[12100,79,-6.7]])assert.ok(Math.abs(absolute(t,r)-M)<.7,t+': '+absolute(t,r))
+  assert.ok(Math.abs(apparent(cepheid(5.366),273)-3.9)<.2)
+  // The crown and the gold weigh the same, but not in water
+  const gold=weigh({what:'gold',size:51.8}),crown=weigh({what:'crown',size:64.8})
+  assert.ok(Math.abs(gold.air-crown.air)<1&&gold.water-crown.water>12)
 })
 test('readings make a table, and curves through them are found',()=>{
   const line=fit('line',[[1,5],[2,7],[4,11]]),square=fit('square',[[1,3],[2,12],[3,27]])

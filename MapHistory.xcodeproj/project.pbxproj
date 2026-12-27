@@ -31,6 +31,7 @@
 		340FBA6645361AD66BF3F04A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 9C3671237C1574AF6FF9AEC1 /* PrivacyInfo.xcprivacy */; };
 		353D57EC6BC64180B7CBFD32 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 80631FB29E16128A028F46ED /* Assets.xcassets */; };
 		36B550CAF7B3000D4A666DCC /* MoonStage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FDAB6D6CA5B00A71B6B683D /* MoonStage.swift */; };
+		3A65E61DAFAEE42DAA931AA7 /* Field.metal in Sources */ = {isa = PBXBuildFile; fileRef = 260F0239BD58AD32BC2CE4BA /* Field.metal */; };
 		3B2B8D8493F08CD5F0D38E41 /* ProStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38F81FB07B51435F97CDCA17 /* ProStore.swift */; };
 		3B866A9ED041D1D4C2DC51D4 /* CastleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75D8F9775763122B391F977C /* CastleView.swift */; };
 		3E15F69920163789BBC4E0E1 /* HistoriansTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 927873971B89D8F86C24AF2D /* HistoriansTV.swift */; };
@@ -43,6 +44,7 @@
 		50265D76601C0D66F95A328E /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 9C3671237C1574AF6FF9AEC1 /* PrivacyInfo.xcprivacy */; };
 		519F73F5545F6C80740D627D /* ResearchTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2A88E821F60CD82F113701 /* ResearchTV.swift */; };
 		51DAE3475BC070B50231AA56 /* StudioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 492E5C61D64F1A8A3BB0E762 /* StudioView.swift */; };
+		53EF6E0426DFEC86221CDB7E /* FieldBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E217EC9353A0275EF6EFBB6 /* FieldBuilder.swift */; };
 		55E6A4B6539BBB4D69FD7772 /* ArmiesTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED207CBBC4D12781C12DDE8A /* ArmiesTV.swift */; };
 		57F0138D8AAD7B5706FA2E45 /* Input.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C9805C8FDAF304C33D5386B /* Input.swift */; };
 		59321B9FB83260E8E17D600D /* Introduction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00534831406F151A910A7188 /* Introduction.swift */; };
@@ -68,6 +70,7 @@
 		9204B4C780EACAB19E1FEF51 /* SearchTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 470CC1262D00F056AC649E98 /* SearchTV.swift */; };
 		922B0F53E10FC20846F6B5B2 /* TileWall.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AB93297DC8E443409F34451 /* TileWall.swift */; };
 		93208397AC2B5F26B2660EEC /* Vision.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 269E86BE21297116C4284AB1 /* Vision.xcassets */; };
+		93288B418D3AECFB84000E66 /* FieldScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CCDC5678CB71A7380BCD8D0 /* FieldScene.swift */; };
 		94AE7B188D063CADA12E5EA2 /* ShipGuns.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA3518D8CE804DB8E3D1BD38 /* ShipGuns.swift */; };
 		9567C6FFE287FC0A64D85C76 /* EngineTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B5AA69A7C34563D2CC2B274 /* EngineTV.swift */; };
 		9574F71211FBAAAAA31AB529 /* AtlasModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 032374E566C6058ADDAEBDC9 /* AtlasModel.swift */; };
@@ -98,6 +101,7 @@
 		CBA1A6BDC04DE9EEF33E67A8 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A50D46587A230C19B58B10A /* Theme.swift */; };
 		CDEC66132FC630BC513077BC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2EB47FA2C4FEA055FA6991FF /* Assets.xcassets */; };
 		D31681194B7521FFF60F3543 /* CityPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 663AF9AD212B663F3E561E45 /* CityPlan.swift */; };
+		D63549278ED57D380AFDB942 /* FieldView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6A948171B02290FE562D2E /* FieldView.swift */; };
 		D6EBC2607E936D024654D8E5 /* expeditions.sqlite in Resources */ = {isa = PBXBuildFile; fileRef = A70C49BED8CD27D970DF718C /* expeditions.sqlite */; };
 		D8AC21EDF6DAD551168D23A2 /* AirWing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3759A0D23A3BBD7CD37C529C /* AirWing.swift */; };
 		DC6AD54FDCB3708C110B5A00 /* FamilyTrees.swift in Sources */ = {isa = PBXBuildFile; fileRef = B32B30C42DC5C2768BD861C3 /* FamilyTrees.swift */; };
@@ -186,6 +190,7 @@
 		02375844435AA22A63775432 /* Sea.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Sea.metal; sourceTree = "<group>"; };
 		032374E566C6058ADDAEBDC9 /* AtlasModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AtlasModel.swift; sourceTree = "<group>"; };
 		09DA511DC6816B59FC31B82A /* ProMacTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProMacTests.swift; sourceTree = "<group>"; };
+		0CCDC5678CB71A7380BCD8D0 /* FieldScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldScene.swift; sourceTree = "<group>"; };
 		0DEFF8EEDBD84D6BEBC217A7 /* ProTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProTV.swift; sourceTree = "<group>"; };
 		0EBF3FB607A04F1F6C630C23 /* ProScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProScreen.swift; sourceTree = "<group>"; };
 		1185537A5A0F419A7A7C83A1 /* ShipData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShipData.swift; sourceTree = "<group>"; };
@@ -196,8 +201,10 @@
 		19A70BF775378C029013F9CD /* SheetDrawing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SheetDrawing.swift; sourceTree = "<group>"; };
 		1A2A88E821F60CD82F113701 /* ResearchTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResearchTV.swift; sourceTree = "<group>"; };
 		1D365B5267A22F6632FBA55F /* NaviesTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NaviesTV.swift; sourceTree = "<group>"; };
+		1E217EC9353A0275EF6EFBB6 /* FieldBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldBuilder.swift; sourceTree = "<group>"; };
 		1FE52F5F06E1A92C361226F9 /* sharpe1847.webp */ = {isa = PBXFileReference; path = sharpe1847.webp; sourceTree = "<group>"; };
 		2120D28AD8EF3F78F07785C1 /* MapHistoryMobile.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MapHistoryMobile.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		260F0239BD58AD32BC2CE4BA /* Field.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Field.metal; sourceTree = "<group>"; };
 		269E86BE21297116C4284AB1 /* Vision.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Vision.xcassets; sourceTree = "<group>"; };
 		2AB93297DC8E443409F34451 /* TileWall.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TileWall.swift; sourceTree = "<group>"; };
 		2BFD3CDFFA30716ECDC55B80 /* WorldMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorldMap.swift; sourceTree = "<group>"; };
@@ -233,6 +240,7 @@
 		7DCB18398A2CF48A80ACC010 /* GlobeRelief.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobeRelief.swift; sourceTree = "<group>"; };
 		80631FB29E16128A028F46ED /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		81AFD4FFA30E7ED92AAA858A /* ProTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProTests.swift; sourceTree = "<group>"; };
+		8A6A948171B02290FE562D2E /* FieldView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldView.swift; sourceTree = "<group>"; };
 		8BCC5B97623DD7AF61A3DC02 /* ProSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProSheet.swift; sourceTree = "<group>"; };
 		8CB2B8F1F95BD1C831868D93 /* AtlasTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AtlasTV.swift; sourceTree = "<group>"; };
 		8D2906F521D721F42BAAB7C5 /* ModelsTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelsTV.swift; sourceTree = "<group>"; };
@@ -428,6 +436,10 @@
 				6B5AA69A7C34563D2CC2B274 /* EngineTV.swift */,
 				B32B30C42DC5C2768BD861C3 /* FamilyTrees.swift */,
 				B9755489B6D482D71ECDE962 /* FamilyTV.swift */,
+				260F0239BD58AD32BC2CE4BA /* Field.metal */,
+				1E217EC9353A0275EF6EFBB6 /* FieldBuilder.swift */,
+				0CCDC5678CB71A7380BCD8D0 /* FieldScene.swift */,
+				8A6A948171B02290FE562D2E /* FieldView.swift */,
 				7DCB18398A2CF48A80ACC010 /* GlobeRelief.swift */,
 				DBB3A081F2232EB8BC447425 /* Globes.h */,
 				A52CA0A579A4D03DFDF3059F /* GunSound.swift */,
@@ -884,10 +896,11 @@
 				"$(SRCROOT)/TV/Sea.metal",
 				"$(SRCROOT)/TV/City.metal",
 				"$(SRCROOT)/TV/Castle.metal",
+				"$(SRCROOT)/TV/Field.metal",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "set -eu\nexport PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\ncd \"$SRCROOT\"\nnode scripts/tv-sea.mjs TV/Sea.metal\nnode scripts/tv-cities.mjs - TV/City.metal\nnode scripts/tv-castles.mjs - TV/Castle.metal\n";
+			shellScript = "set -eu\nexport PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\ncd \"$SRCROOT\"\nnode scripts/tv-sea.mjs TV/Sea.metal\nnode scripts/tv-cities.mjs - TV/City.metal\nnode scripts/tv-castles.mjs - TV/Castle.metal\nnode scripts/tv-fields.mjs TV/Field.metal\n";
 		};
 		7D34D8691FC1B7CA25BF518F /* Bundle MapHistory viewer */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -986,6 +999,10 @@
 				9567C6FFE287FC0A64D85C76 /* EngineTV.swift in Sources */,
 				FCAE3BC5D7776E8D1D49832F /* FamilyTV.swift in Sources */,
 				DC6AD54FDCB3708C110B5A00 /* FamilyTrees.swift in Sources */,
+				3A65E61DAFAEE42DAA931AA7 /* Field.metal in Sources */,
+				53EF6E0426DFEC86221CDB7E /* FieldBuilder.swift in Sources */,
+				93288B418D3AECFB84000E66 /* FieldScene.swift in Sources */,
+				D63549278ED57D380AFDB942 /* FieldView.swift in Sources */,
 				FCDA8FBA5937D56628089E3C /* GlobeRelief.swift in Sources */,
 				327BAF6ACC2247AAE61D2D28 /* GunSound.swift in Sources */,
 				3E15F69920163789BBC4E0E1 /* HistoriansTV.swift in Sources */,
