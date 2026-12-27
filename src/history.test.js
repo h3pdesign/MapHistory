@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile,readdir} from 'node:fs/promises'
 import {geoDistance} from 'd3-geo'
-import {byRank,chapterAt,cluster,firstFrom,mix,pickLabels,spread,ticks,timeScale,zoomStep} from './historyIndex.js'
+import {byRank,chapterAt,cluster,firstFrom,mix,pickLabels,periods,spread,ticks,timeScale,zoomStep} from './historyIndex.js'
 const read=async id=>JSON.parse(await readFile(new URL('../public/history/'+id+'.json',import.meta.url)))
 async function records(){
   const {pages}=await read('manifest')
@@ -155,4 +155,12 @@ test('the introduction follows the visible years',()=>{
   assert.equal(chapterAt(chapters,[-100,2026]),chapters[2])
   assert.equal(chapterAt(chapters,[0,299]),null)
   assert.equal(chapterAt(chapters,[-500,-300]),null)
+})
+
+test('a long list of events divides into periods that keep every event in order',async()=>{
+  const rows=await records(),parts=periods(rows)
+  assert.deepEqual(parts.flat(),rows)
+  assert.ok(parts.length>1&&parts.length<150,parts.length+' parts')
+  for(const part of parts)assert.ok(part.length<=400||part[0][0]===part.at(-1)[0])
+  assert.equal(periods(rows.slice(0,60)),null)
 })
