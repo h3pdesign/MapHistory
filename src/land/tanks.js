@@ -34,6 +34,23 @@ export function sherman(k,firefly=false){
   for(const s of mirror){k.star([-.35,1.45,s*1.32],.23,'#e6e2d6');k.lamp(2.2,1.45,s*.95,.08)}k.star([-1.75,1.82,0],.32,'#e6e2d6',[Math.PI/2-.0,0,.12]);k.tools(-1.6,1.76,.95);k.hatch(1.25,1.83,-.5,.24)
 }
 
+/** Hull and tracks of the Churchill. z, wide: place and width of the tracks. */
+export function churchillHull(k,z=1.35,wide=.52){
+  const {body,box,P,track,wheel}=k,line=[[-3.55,.75],[-3.3,.4],[-2.4,.04],[2.0,.04],[2.8,.3],[3.6,1.0],[3.65,1.3],[3.35,1.55],[2.8,1.6],[-2.9,1.5],[-3.5,1.15]]
+  track(line,z,wide,{link:.19,thick:.05});for(const s of mirror){for(const x of row(-2.4,1.95,11))wheel(x,.17,s*z,.13,wide-.06,'steel');body(line.map(([x,y])=>[x*.975,.8+(y-.8)*.9]),.2,P,s*z);wheel(3.2,1.2,s*z,.32,wide-.06,'spoke');wheel(-3.15,.95,s*z,.33,wide-.06,'sprocket')
+    box([-.3,1.2,s*(z+.27)],[.8,.65,.02],P);k.fender(-3.5,2.4,1.66,z,wide+.04)}
+  body([[-3.5,1.3],[-3.0,.4],[2.4,.4],[3.0,.75],[2.95,1.0],[2.25,1.1],[2.2,1.72],[-3.3,1.72]],1.08);k.at([0,0,0],[],()=>body([[-1.2,1.0],[2.25,1.0],[2.2,1.72],[-1.2,1.72]],1.12))
+  k.mount([2.25,1.42,-.55],.13);k.mg([2.3,1.42,-.55],.35);box([2.27,1.45,.5],[.06,.32,.4],P);k.slit(2.31,1.48,.5,.22)
+  for(const s of mirror){k.exhaust(-1.7,1.85,s*.45,1.2,.08);k.lamp(2.35,1.8,s*.9,.08)}
+}
+/** Hull and wheels of the Cromwell. more: metres that the longer Challenger adds, with its sixth wheel. */
+export function cromwellHull(k,more=0){
+  const {body,box,P}=k
+  k.running({z:1.26,wide:.36,ends:[[-2.7-more,.75,.34],[2.65,.82,.28]],road:row(-1.95-more,1.95,more?6:5),r:.4,y:.47,style:'bolts',link:.12})
+  body([[-3.1-more,1.25],[-2.85-more,.45],[2.5,.42],[3.05,.75],[2.95,1.0],[2.05,1.12],[2.0,1.6],[-1.4,1.6],[-1.5,1.4],[-3.05-more,1.4]],1.05);k.fender(-3.1-more,3.05,1.2,1.27,.42);for(const s of mirror){box([.2,1.35,s*1.3],[1.4,.26,.34],P);box([-2.1-more,1.32,s*1.3],[1.3,.2,.34],P)}
+  k.mount([2.05,1.35,-.5],.13);k.mg([2.1,1.35,-.5],.35);box([2.03,1.38,.5],[.06,.3,.4],P);k.slit(2.07,1.4,.5,.22);for(const s of mirror){k.lamp(2.6,1.22,s*.9,.08)}k.grille(-2.8-more,-1.7-more,1.42,-.8,.8,8)
+}
+
 export const tanks={
   panzer3:{paint:grey,draw(k){
     const {body,box,P,running,tower}=k
@@ -142,19 +159,13 @@ export const tanks={
     for(const s of mirror){box([-1.5,1.3,s*1.18],[1.0,.22,.32],P);k.exhaust(-2.2,1.32,s*1.18,.5,.1);k.lamp(2.75,1.0,s*.75,.08)}k.grille(-2.6,-1.6,1.36,-.7,.7,7)
   }},
   churchill:{tread:'plate',paint:british,draw(k){
-    const {body,box,P,running,tower,track,wheel}=k,line=[[-3.55,.75],[-3.3,.4],[-2.4,.04],[2.0,.04],[2.8,.3],[3.6,1.0],[3.65,1.3],[3.35,1.55],[2.8,1.6],[-2.9,1.5],[-3.5,1.15]]
-    track(line,1.35,.52,{link:.19,thick:.05});for(const s of mirror){for(const x of row(-2.4,1.95,11))wheel(x,.17,s*1.35,.13,.46,'steel');body(line.map(([x,y])=>[x*.975,.8+(y-.8)*.9]),.2,P,s*1.35);wheel(3.2,1.2,s*1.35,.32,.46,'spoke');wheel(-3.15,.95,s*1.35,.33,.46,'sprocket')
-      box([-.3,1.2,s*1.62],[.8,.65,.02],P);k.fender(-3.5,2.4,1.66,1.35,.56)}
-    body([[-3.5,1.3],[-3.0,.4],[2.4,.4],[3.0,.75],[2.95,1.0],[2.25,1.1],[2.2,1.72],[-3.3,1.72]],1.08);k.at([0,0,0],[],()=>body([[-1.2,1.0],[2.25,1.0],[2.2,1.72],[-1.2,1.72]],1.12))
-    tower([[1.1,.62],[.75,.9],[-1.0,.9],[-1.3,.6]],1.73,2.4,P,{top:.94});k.shield([1.1,2.08,0],[.12,.45,.7]);k.gun([1.12,2.08,0],1.95,.05,{collar:.08});k.cupola(-.35,2.39,-.35,.3,.12);k.hatch(-.25,2.41,.4,.22);k.mount([2.25,1.42,-.55],.13);k.mg([2.3,1.42,-.55],.35);box([2.27,1.45,.5],[.06,.32,.4],P);k.slit(2.31,1.48,.5,.22)
-    for(const s of mirror){k.exhaust(-1.7,1.85,s*.45,1.2,.08);k.lamp(2.35,1.8,s*.9,.08)}
+    const {P,tower}=k;churchillHull(k)
+    tower([[1.1,.62],[.75,.9],[-1.0,.9],[-1.3,.6]],1.73,2.4,P,{top:.94});k.shield([1.1,2.08,0],[.12,.45,.7]);k.gun([1.12,2.08,0],1.95,.05,{collar:.08});k.cupola(-.35,2.39,-.35,.3,.12);k.hatch(-.25,2.41,.4,.22)
   }},
   cromwell:{joint:'rivet',paint:british,draw(k){
-    const {body,box,P,running,tower,rivets}=k
-    running({z:1.26,wide:.36,ends:[[-2.7,.75,.34],[2.65,.82,.28]],road:row(-1.95,1.95,5),r:.4,y:.47,style:'bolts',link:.12})
-    body([[-3.1,1.25],[-2.85,.45],[2.5,.42],[3.05,.75],[2.95,1.0],[2.05,1.12],[2.0,1.6],[-1.4,1.6],[-1.5,1.4],[-3.05,1.4]],1.05);k.fender(-3.1,3.05,1.2,1.27,.42);for(const s of mirror){box([.2,1.35,s*1.3],[1.4,.26,.34],P);box([-2.1,1.32,s*1.3],[1.3,.2,.34],P)}
+    const {box,P,tower}=k;cromwellHull(k)
     tower([[1.05,.85],[1.0,.95],[-1.2,.95],[-1.25,.85]],1.62,2.3,P,{top:.97});for(const s of mirror)for(const x of [.8,-.1,-1.0])for(const y of [1.8,2.15])k.ball([x,y,s*.945],[.07,.07,.03],P);box([1.08,1.98,0],[.06,.42,.9],k.dark);k.gun([1.0,1.98,0],1.95,.056,{collar:.1});k.cupola(-.35,2.29,.4,.3,.14);k.hatch(-.15,2.31,-.4,.22)
-    k.mount([2.05,1.35,-.5],.13);k.mg([2.1,1.35,-.5],.35);box([2.03,1.38,.5],[.06,.3,.4],P);k.slit(2.07,1.4,.5,.22);for(const s of mirror){k.star([-.1,1.98,s*.955],.24,'#e6e2d6');k.lamp(2.6,1.22,s*.9,.08)}k.grille(-2.8,-1.7,1.42,-.8,.8,8)
+    for(const s of mirror)k.star([-.1,1.98,s*.955],.24,'#e6e2d6')
   }},
   charb1:{joint:'rivet',tread:'plate',paint:['#5f6b44','#8a7346','#4d5560'],draw(k){
     const {body,box,P,track,wheel,cast,round}=k,line=[[-3.1,.7],[-2.85,.3],[-2.2,.04],[1.9,.04],[2.65,.35],[3.1,.95],[3.1,1.35],[2.8,1.68],[2.2,1.78],[-2.2,1.55],[-2.95,1.2]]

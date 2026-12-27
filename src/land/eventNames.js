@@ -215,5 +215,11 @@ export const eventNames={
   '1915 Allies slip away from Anzac and Suvla':'Alliierte räumen Anzac und Suvla',
   '1965 Battle of Ia Drang':'Schlacht im Tal des Ia Drang',
   '1975 Fall of Saigon':'Fall von Saigon',
-  '1989 The last Soviet soldiers leave Afghanistan':'Die letzten sowjetischen Soldaten verlassen Afghanistan'
+  '1989 The last Soviet soldiers leave Afghanistan':'Die letzten sowjetischen Soldaten verlassen Afghanistan',
+  '1940 Operation Compass':'Operation Compass',
+  '1942 Bombing of Darwin':'Bombardierung von Darwin',
+  '1942 Fall of Bataan and Corregidor':'Fall von Bataan und Corregidor',
+  '1944 Battle of Saipan':'Schlacht um Saipan',
+  '1944 Battle of the Scheldt':'Schlacht an der Scheldemündung',
+  '1950 The Pusan Perimeter':'Der Pusan-Perimeter',
 }
