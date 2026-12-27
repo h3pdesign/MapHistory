@@ -54,11 +54,13 @@ float3 inHaze(float3 c,float3 world){
   return mix(c,skyColour(float3(d.x,abs(d.y)*.2,d.z)/max(far,1.)),k);
 }
 
+float crested(int i,float s){return i<3?s:s+.35*(s*s-1.);}
+float steepened(int i,float s){return i<3?1.:1.+.7*s;}
 void paint(){
   float3 p=position;p.xz+=light_.uEye.xz;
   float far=length(position.xz);
   float h=0.;
-  for(int i=0;i<6;i++){float4 w=light_.uWave[i];float k=light_.uWave[i].z;h+=w.w*light_.uSwell*sin(dot(w.xy,p.xz)*k-sqrt(9.81*k)*light_.uTime)*ramp(26./k,8./k,far);}
+  for(int i=0;i<6;i++){float4 w=light_.uWave[i];float k=light_.uWave[i].z;h+=w.w*light_.uSwell*crested(i,sin(dot(w.xy,p.xz)*k-sqrt(9.81*k)*light_.uTime))*ramp(26./k,8./k,far);}
   p.y=h;vWorld=p;vFlat=far;
   gl_Position=light_.projectionMatrix*light_.viewMatrix*float4(p,1.);
 }
@@ -91,29 +93,48 @@ float3 inHaze(float3 c,float3 world){
 }
 
 
+float cover(float2 p){
+  float4 a=uNoise.sample(tiled,p*.045+light_.uWind*light_.uTime*.00022),b=uNoise.sample(tiled,p*.17+light_.uWind*light_.uTime*.0004+.3);
+  return a.z*.6+b.z*.27+b.w*.13;
+}
+// How much sun comes through: patches of shade under broken cloud, none under a clear or a closed sky.
+float open(float3 world){
+  float broken=ramp(.2,.36,light_.uCloud)*(1.-ramp(.6,.9,light_.uCloud));
+  if(broken<.01)return 1.;
+  float want=mix(.74,.2,light_.uCloud);
+  return 1.-.62*broken*ramp(want,want+.2,cover(world.xz/1400.+light_.uSun.xz/(light_.uSun.y+.09)));
+}
+
+
 
 float sunlit(float3 world){
-  if(light_.uShadowOn<.5)return 1.;
+  float sky=open(world);
+  if(light_.uShadowOn<.5)return sky;
   float4 p=light_.uShadowFrom*float4(world,1.);
-  if(any(greaterThan(abs(p.xyz-.5),float3(.495))))return 1.;
+  if(any(greaterThan(abs(p.xyz-.5),float3(.495))))return sky;
   float2 px=1./float2(int2(uShadow.get_width(),uShadow.get_height()));
   float s=0.;
   for(int i=0;i<4;i++){float2 o=(float2(float(i&1),float(i>>1))-.5)*1.5;s+=step(p.z-.0012,uShadow.sample(nearby,p.xy+o*px));}
   float2 edge=ramp(.36,.49,abs(p.xy-.5));
-  return mix(s*.25,1.,max(edge.x,edge.y));
+  return sky*mix(s*.25,1.,max(edge.x,edge.y));
 }
 
+float crested(int i,float s){return i<3?s:s+.35*(s*s-1.);}
+float steepened(int i,float s){return i<3?1.:1.+.7*s;}
 void paint(){
   float3 to=light_.uEye-vWorld;float far=length(to);float3 v=to/far;
   float2 slope=float2(0.);float crest=0.;
   for(int i=0;i<6;i++){
     float4 w=light_.uWave[i];float a=w.w*light_.uSwell,phase=dot(w.xy,vWorld.xz)*w.z-sqrt(9.81*w.z)*light_.uTime,near=ramp(60./w.z,10./w.z,far);
-    slope+=w.xy*a*w.z*cos(phase)*near;crest+=a*sin(phase);
+    slope+=w.xy*a*w.z*cos(phase)*steepened(i,sin(phase))*near;crest+=a*sin(phase);
   }
   float2 p=vWorld.xz,flow=light_.uWind*light_.uTime;
   float4 a=uNoise.sample(tiled,p*.021+flow*.011),b=uNoise.sample(tiled,p*.083-flow.yx*float2(.013,-.013)+.37),c=uNoise.sample(tiled,p*.0043+flow*.0016);
-  float ripple=.10+.10*light_.uSwell;
-  float2 fine=(a.xy-.5)*ripple*1.5*ramp(1800.,60.,far)+(b.xy-.5)*ripple*1.7*ramp(420.,15.,far)+(c.xy-.5)*.16;
+  // Gusts roughen the water in patches, calm streaks lie between them.
+  float gust=ramp(.25,.75,c.z*.65+a.z*.35);
+  float ripple=(.10+.10*light_.uSwell)*(.6+.8*gust);
+  float4 e=uNoise.sample(tiled,p*.29+flow*.031+a.xy*.03);
+  float2 fine=(a.xy-.5)*ripple*1.5*ramp(1800.,60.,far)+(b.xy-.5)*ripple*1.7*ramp(420.,15.,far)+(e.xy-.5)*ripple*1.5*ramp(150.,8.,far)+(c.xy-.5)*.16;
   float3 n=normalize(float3(-slope.x-fine.x,1.,-slope.y-fine.y));
   float facing=max(dot(n,v),.02);
   float mirror=.02+.98*pow(1.-facing,5.);
@@ -130,16 +151,22 @@ void paint(){
   float2 bank=(p-light_.uShoalAt.xy)*light_.uShoalAt.zw+.5;
   float shallow=all(lessThan(abs(bank-.5),float2(.5)))?uShoal.sample(edged,bank).r:0.;
   float3 colour=mix(deep+through*.55,float3(.11,.17,.11)*day*(.8+.5*c.z),shallow*.75);
-  float3 sky=skyColour(normalize(r));
-  colour=mix(colour,sky*(.62+.3*c.z),mirror);
+  float3 up=normalize(r),sky=skyColour(up);
+  // The clouds stand in the water too, washed out by the waves.
+  float bank2=ramp(mix(.74,.2,light_.uCloud),mix(.94,.62,light_.uCloud),uNoise.sample(tiled,(up.xz/(up.y+.09)+light_.uEye.xz/1400.)*.045+light_.uWind*light_.uTime*.00022).z);
+  sky=mix(sky,light_.uSunColour*.2+light_.uHorizon*.45+light_.uZenith*.2,bank2*.45*(1.-ramp(.5,.9,light_.uCloud)));
+  sky*=.62+.3*c.z;
+  colour=mix(colour,sky,mirror);
   colour*=1.-.62*marks.g;
   float3 half2=normalize(light_.uSun+v);
   float glint=pow(max(dot(n,half2),0.),mix(90.,340.,ramp(900.,20.,far)))*lit*(1.-marks.g);
   colour+=light_.uSunColour*glint*1.5*(1.-ramp(.55,.9,light_.uCloud));
   float wild=ramp(1.7,3.4,light_.uSwell);
-  float cap=ramp(.62-.22*wild,.8-.16*wild,a.z*.55+b.z*.2+crest/(light_.uSwell*1.35+.2)*.22+wild*.1)*mix(.2,.75,wild)*ramp(4000.,500.,far);
+  float cap=ramp(.62-.22*wild,.8-.16*wild,a.z*.5+b.z*.16+e.z*.09+crest/(light_.uSwell*1.35+.2)*.24+wild*.1)*mix(.2,.75,wild)*ramp(4000.,500.,far);
   float streak=wild*.35*ramp(.5,.8,uNoise.sample(tiled,float2(dot(p,light_.uWind),dot(p,float2(-light_.uWind.y,light_.uWind.x)))*float2(.004,.05)).z);
-  float foam=clamp(cap*(.35+.65*ramp(.2,.8,b.w))+streak*b.z+marks.r*ramp(.25,.75,b.w*.6+a.w*.5+marks.r*.35),0.,1.);
+  // Foam breaks up into lace when seen from near.
+  float lace=mix(b.w,e.w*.6+b.w*.4,ramp(260.,30.,far));
+  float foam=clamp(cap*(.3+.7*ramp(.25,.75,lace))+streak*b.z*(.25+.75*lace)+marks.r*ramp(.36,.74,lace*.72+a.w*.3+marks.r*.24),0.,1.);
   colour=mix(colour,(light_.uSunColour*(.16+.2*lit)+light_.uHorizon*.42+light_.uZenith*.15),foam*.85);
   colour+=flashAt(vWorld)*float3(.9,.35,.08)*(.3+mirror)*.5;
   gl_FragColor=float4(inHaze(colour,vWorld),1.);
@@ -197,24 +224,47 @@ float3 inHaze(float3 c,float3 world){
   return mix(c,skyColour(float3(d.x,abs(d.y)*.2,d.z)/max(far,1.)),k);
 }
 
+
 float cover(float2 p){
   float4 a=uNoise.sample(tiled,p*.045+light_.uWind*light_.uTime*.00022),b=uNoise.sample(tiled,p*.17+light_.uWind*light_.uTime*.0004+.3);
-  return a.z*.62+b.z*.25+b.w*.13;
+  return a.z*.6+b.z*.27+b.w*.13;
 }
+// How much sun comes through: patches of shade under broken cloud, none under a clear or a closed sky.
+float open(float3 world){
+  float broken=ramp(.2,.36,light_.uCloud)*(1.-ramp(.6,.9,light_.uCloud));
+  if(broken<.01)return 1.;
+  float want=mix(.74,.2,light_.uCloud);
+  return 1.-.62*broken*ramp(want,want+.2,cover(world.xz/1400.+light_.uSun.xz/(light_.uSun.y+.09)));
+}
+
+float dice(float3 p){return fract(sin(dot(p,float3(12.99,78.23,37.72)))*43758.55);}
 void paint(){
   float3 d=normalize(vDir);
   float3 c=skyColour(float3(d.x,max(d.y,0.),d.z));
   float s=max(dot(d,light_.uSun),0.);
   c+=light_.uSunColour*(ramp(.99985,.99996,s)*9.+pow(s,900.)*1.3)*(1.-ramp(.55,.95,light_.uCloud));
+  // Stars on a dark night, fewer near the horizon
+  float night=ramp(.17,.1,light_.uZenith.b)*(1.-ramp(.5,.85,light_.uCloud));
+  if(night>.01&&d.y>.02){
+    float3 g=d*150.,cell=floor(g);float n=dice(cell);
+    float3 at=float3(dice(cell+3.1),dice(cell+7.7),dice(cell+11.3))*.5+.25;
+    c+=float3(.75,.85,1.)*step(.972,n)*ramp(.17,.03,length(g-cell-at))*(.25+30.*(n-.972))*(.8+.2*sin(light_.uTime*3.+n*900.))*ramp(.02,.3,d.y)*night;
+  }
   if(d.y>.004){
-    float2 p=d.xz/(d.y+.09);
-    float want=mix(.74,.2,light_.uCloud),k=cover(p),soft=mix(.2,.42,light_.uCloud);
+    float2 p=d.xz/(d.y+.09),drift=light_.uEye.xz/1400.;
+    // Thin streaks of high cloud
+    float2 q=float2(dot(p,light_.uWind),dot(p,float2(-light_.uWind.y,light_.uWind.x)));
+    float high=uNoise.sample(tiled,q*float2(.012,.05)+.6).z*.6+uNoise.sample(tiled,q*float2(.05,.21)+.1).z*.4;
+    c=mix(c,light_.uSunColour*(.16+.3*pow(s,8.))+light_.uHorizon*.5+light_.uZenith*.15,ramp(.5,.85,high)*.42*ramp(.02,.25,d.y)*(1.-ramp(.3,.8,light_.uCloud)));
+    p+=drift;
+    // The finest grain only frays the edges.
+    float want=mix(.74,.2,light_.uCloud),soft=mix(.2,.42,light_.uCloud),k=cover(p)+(uNoise.sample(tiled,p*.61+light_.uWind*light_.uTime*.0009).z-.5)*.11*ramp(.02,.2,d.y);
     float body=ramp(want,want+soft,k);
     float toward=cover(p+normalize(light_.uSun.xz)*.22/(.3+light_.uSun.y));
-    float light=clamp(.62+(k-toward)*2.6,0.,1.);
+    float light=clamp(.6+(k-toward)*3.1,0.,1.);
     float grey=ramp(.5,1.,light_.uCloud);
-    float3 cloud=light_.uSunColour*(.1+.3*light)*mix(1.,.35,body*.6)+light_.uHorizon*.42+light_.uZenith*.18;
-    cloud=mix(cloud,mix(light_.uZenith*.75,light_.uHorizon*.95,k),grey*.75);
+    float3 cloud=light_.uSunColour*(.08+.36*light)*mix(1.,.4,body*.6)+light_.uHorizon*.42+light_.uZenith*.18;
+    cloud=mix(cloud,mix(light_.uZenith*.62,light_.uHorizon*1.02,ramp(.2,.8,k+(k-toward)*1.4)),grey*.8);
     cloud+=light_.uSunColour*pow(s,12.)*.35*(1.-body)*(1.-grey);
     c=mix(c,cloud,body*ramp(.0,.13,d.y)*mix(.86,.96,light_.uCloud));
   }
@@ -392,16 +442,30 @@ float3 inHaze(float3 c,float3 world){
 }
 
 
+float cover(float2 p){
+  float4 a=uNoise.sample(tiled,p*.045+light_.uWind*light_.uTime*.00022),b=uNoise.sample(tiled,p*.17+light_.uWind*light_.uTime*.0004+.3);
+  return a.z*.6+b.z*.27+b.w*.13;
+}
+// How much sun comes through: patches of shade under broken cloud, none under a clear or a closed sky.
+float open(float3 world){
+  float broken=ramp(.2,.36,light_.uCloud)*(1.-ramp(.6,.9,light_.uCloud));
+  if(broken<.01)return 1.;
+  float want=mix(.74,.2,light_.uCloud);
+  return 1.-.62*broken*ramp(want,want+.2,cover(world.xz/1400.+light_.uSun.xz/(light_.uSun.y+.09)));
+}
+
+
 
 float sunlit(float3 world){
-  if(light_.uShadowOn<.5)return 1.;
+  float sky=open(world);
+  if(light_.uShadowOn<.5)return sky;
   float4 p=light_.uShadowFrom*float4(world,1.);
-  if(any(greaterThan(abs(p.xyz-.5),float3(.495))))return 1.;
+  if(any(greaterThan(abs(p.xyz-.5),float3(.495))))return sky;
   float2 px=1./float2(int2(uShadow.get_width(),uShadow.get_height()));
   float s=0.;
   for(int i=0;i<4;i++){float2 o=(float2(float(i&1),float(i>>1))-.5)*1.5;s+=step(p.z-.0012,uShadow.sample(nearby,p.xy+o*px));}
   float2 edge=ramp(.36,.49,abs(p.xy-.5));
-  return mix(s*.25,1.,max(edge.x,edge.y));
+  return sky*mix(s*.25,1.,max(edge.x,edge.y));
 }
 
 float band(float a,float b,float y,float w){return clamp((y-a)/w+.5,0.,1.)*clamp((b-y)/w+.5,0.,1.);}
@@ -743,16 +807,30 @@ float3 inHaze(float3 c,float3 world){
 }
 
 
+float cover(float2 p){
+  float4 a=uNoise.sample(tiled,p*.045+light_.uWind*light_.uTime*.00022),b=uNoise.sample(tiled,p*.17+light_.uWind*light_.uTime*.0004+.3);
+  return a.z*.6+b.z*.27+b.w*.13;
+}
+// How much sun comes through: patches of shade under broken cloud, none under a clear or a closed sky.
+float open(float3 world){
+  float broken=ramp(.2,.36,light_.uCloud)*(1.-ramp(.6,.9,light_.uCloud));
+  if(broken<.01)return 1.;
+  float want=mix(.74,.2,light_.uCloud);
+  return 1.-.62*broken*ramp(want,want+.2,cover(world.xz/1400.+light_.uSun.xz/(light_.uSun.y+.09)));
+}
+
+
 
 float sunlit(float3 world){
-  if(light_.uShadowOn<.5)return 1.;
+  float sky=open(world);
+  if(light_.uShadowOn<.5)return sky;
   float4 p=light_.uShadowFrom*float4(world,1.);
-  if(any(greaterThan(abs(p.xyz-.5),float3(.495))))return 1.;
+  if(any(greaterThan(abs(p.xyz-.5),float3(.495))))return sky;
   float2 px=1./float2(int2(uShadow.get_width(),uShadow.get_height()));
   float s=0.;
   for(int i=0;i<4;i++){float2 o=(float2(float(i&1),float(i>>1))-.5)*1.5;s+=step(p.z-.0012,uShadow.sample(nearby,p.xy+o*px));}
   float2 edge=ramp(.36,.49,abs(p.xy-.5));
-  return mix(s*.25,1.,max(edge.x,edge.y));
+  return sky*mix(s*.25,1.,max(edge.x,edge.y));
 }
 
 float band(float a,float b,float y,float w){return clamp((y-a)/w+.5,0.,1.)*clamp((b-y)/w+.5,0.,1.);}
@@ -1136,16 +1214,30 @@ float3 inHaze(float3 c,float3 world){
 }
 
 
+float cover(float2 p){
+  float4 a=uNoise.sample(tiled,p*.045+light_.uWind*light_.uTime*.00022),b=uNoise.sample(tiled,p*.17+light_.uWind*light_.uTime*.0004+.3);
+  return a.z*.6+b.z*.27+b.w*.13;
+}
+// How much sun comes through: patches of shade under broken cloud, none under a clear or a closed sky.
+float open(float3 world){
+  float broken=ramp(.2,.36,light_.uCloud)*(1.-ramp(.6,.9,light_.uCloud));
+  if(broken<.01)return 1.;
+  float want=mix(.74,.2,light_.uCloud);
+  return 1.-.62*broken*ramp(want,want+.2,cover(world.xz/1400.+light_.uSun.xz/(light_.uSun.y+.09)));
+}
+
+
 
 float sunlit(float3 world){
-  if(light_.uShadowOn<.5)return 1.;
+  float sky=open(world);
+  if(light_.uShadowOn<.5)return sky;
   float4 p=light_.uShadowFrom*float4(world,1.);
-  if(any(greaterThan(abs(p.xyz-.5),float3(.495))))return 1.;
+  if(any(greaterThan(abs(p.xyz-.5),float3(.495))))return sky;
   float2 px=1./float2(int2(uShadow.get_width(),uShadow.get_height()));
   float s=0.;
   for(int i=0;i<4;i++){float2 o=(float2(float(i&1),float(i>>1))-.5)*1.5;s+=step(p.z-.0012,uShadow.sample(nearby,p.xy+o*px));}
   float2 edge=ramp(.36,.49,abs(p.xy-.5));
-  return mix(s*.25,1.,max(edge.x,edge.y));
+  return sky*mix(s*.25,1.,max(edge.x,edge.y));
 }
 
 void paint(){
@@ -1314,16 +1406,30 @@ float3 inHaze(float3 c,float3 world){
 }
 
 
+float cover(float2 p){
+  float4 a=uNoise.sample(tiled,p*.045+light_.uWind*light_.uTime*.00022),b=uNoise.sample(tiled,p*.17+light_.uWind*light_.uTime*.0004+.3);
+  return a.z*.6+b.z*.27+b.w*.13;
+}
+// How much sun comes through: patches of shade under broken cloud, none under a clear or a closed sky.
+float open(float3 world){
+  float broken=ramp(.2,.36,light_.uCloud)*(1.-ramp(.6,.9,light_.uCloud));
+  if(broken<.01)return 1.;
+  float want=mix(.74,.2,light_.uCloud);
+  return 1.-.62*broken*ramp(want,want+.2,cover(world.xz/1400.+light_.uSun.xz/(light_.uSun.y+.09)));
+}
+
+
 
 float sunlit(float3 world){
-  if(light_.uShadowOn<.5)return 1.;
+  float sky=open(world);
+  if(light_.uShadowOn<.5)return sky;
   float4 p=light_.uShadowFrom*float4(world,1.);
-  if(any(greaterThan(abs(p.xyz-.5),float3(.495))))return 1.;
+  if(any(greaterThan(abs(p.xyz-.5),float3(.495))))return sky;
   float2 px=1./float2(int2(uShadow.get_width(),uShadow.get_height()));
   float s=0.;
   for(int i=0;i<4;i++){float2 o=(float2(float(i&1),float(i>>1))-.5)*1.5;s+=step(p.z-.0012,uShadow.sample(nearby,p.xy+o*px));}
   float2 edge=ramp(.36,.49,abs(p.xy-.5));
-  return mix(s*.25,1.,max(edge.x,edge.y));
+  return sky*mix(s*.25,1.,max(edge.x,edge.y));
 }
 
 void paint(){
@@ -1465,12 +1571,13 @@ void paint(){
   float hull=length(float2(pow(abs(e.x),1.6),e.y));
   float ring=ramp(1.55,1.02,hull)*ramp(.6,1.,hull)*(.35+.5*glmod(vForm.w,2.));
   float back=-(vAt.x+L);
-  float tail=back>-4.?exp(-back/(L*2.4))*ramp(B*(.75+back/L*.35),0.,abs(vAt.y))*ramp(-4.,3.,back)*vForm.z:0.;
-  float bow=ramp(3.2,0.,abs(abs(vAt.y)-max(0.,(L-vAt.x)*.24+1.)))*ramp(L*1.15,L*.8,vAt.x)*ramp(-L*1.4,L*.6,vAt.x)*vForm.z;
+  float tail=back>-4.?exp(-back/(L*2.4))*ramp(B*(.75+back/L*.35),0.,abs(vAt.y))*ramp(-4.,3.,back)*max(vForm.z,0.):0.;
+  float bow=ramp(3.2,0.,abs(abs(vAt.y)-max(0.,(L-vAt.x)*.24+1.)))*ramp(L*1.15,L*.8,vAt.x)*ramp(-L*1.4,L*.6,vAt.x)*abs(vForm.z);
   float dark=ramp(2.3,.7,hull)*.85;
   // Room inside the hull that the sea leaves out, on ships that float.
   float s=e.x*.5,wide=B*(s>.24?sqrt(max(0.,1.-pow((s-.24)/.26,2.1))):1.-.6*pow(max(0.,(-.2-s)/.3),1.6));
-  float dry=step(1.5,vForm.w)*step(abs(e.x),.98)*step(abs(vAt.y),wide*.94-.2);
+  // The edge runs over two points of the picture, so that the sea can cut it off without steps.
+  float dry=step(1.5,vForm.w)*clamp(.5+min((.98-abs(e.x))*L,wide*.94-.1-abs(vAt.y))*light_.uMarksAt.z*4.0,0.,1.);
   gl_FragColor=float4(max(ring,max(tail,bow*.8)),dark,dry,1.);
 }
 };
@@ -1496,12 +1603,12 @@ struct Vertex {
 constant Light &light_; constant float4x4 &view_;
 float3 position; float aEnd;  float vA; float4 gl_Position; float gl_PointSize;
 
-void paint(){float3 v=float3(light_.uWind.x*9.,-17.,light_.uWind.y*9.),box=float3(46.,34.,46.);float3 p=position*box+v*light_.uTime;p=glmod(p-light_.uEye+box*.5,box)-box*.5+light_.uEye;vA=ramp(23.,6.,length(p-light_.uEye));p+=v*aEnd*.045;gl_Position=light_.projectionMatrix*light_.viewMatrix*float4(p,1.);}
+void paint(){float3 v=float3(light_.uWind.x*9.,-17.,light_.uWind.y*9.),box=float3(46.,34.,46.);float3 p=position*box+v*light_.uTime;p=glmod(p-light_.uEye+box*.5,box)-box*.5+light_.uEye;vA=ramp(23.,6.,length(p-light_.uEye));p+=v*aEnd*.032;gl_Position=light_.projectionMatrix*light_.viewMatrix*float4(p,1.);}
 };
 struct Fragment {
 constant Light &light_; 
 float vA; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
-void paint(){gl_FragColor=float4(float3(.62,.68,.72),.55*light_.uRain*vA);}
+void paint(){gl_FragColor=float4(float3(.62,.68,.72),.42*light_.uRain*vA);}
 };
 vertex Out rainVertex(uint id [[vertex_id]],uint nth [[instance_id]],const device Point *points [[buffer(0)]],constant Light &light_ [[buffer(2)]],constant float4x4 &view_ [[buffer(4)]]) {
   Vertex m{light_,view_};
@@ -1549,10 +1656,10 @@ fragment float4 lanternInk(Out in [[stage_in]],bool front [[front_facing]],float
 namespace smoke {
 struct Point {packed_float3 position;};
 struct Each {packed_float4 iFrom; packed_float4 iMove; packed_float4 iForm;};
-struct Out {float4 place [[position]]; float2 vAt; float3 vWorld; float vAge; float vSeed; float vFade; int vKind [[flat]];};
+struct Out {float4 place [[position]]; float2 vAt; float3 vWorld; float vAge; float vSeed; float vFade; float vGlow; int vKind [[flat]];};
 struct Vertex {
 constant Light &light_; constant float4x4 &view_;
-float3 position; float4 iFrom; float4 iMove; float4 iForm; float2 vAt; float3 vWorld; float vAge; float vSeed; float vFade; int vKind; float4 gl_Position; float gl_PointSize;
+float3 position; float4 iFrom; float4 iMove; float4 iForm; float2 vAt; float3 vWorld; float vAge; float vSeed; float vFade; float vGlow; int vKind; float4 gl_Position; float gl_PointSize;
 
 
 
@@ -1578,7 +1685,7 @@ float3 inHaze(float3 c,float3 world){
 
 void paint(){
   float s=light_.uTime-iFrom.w,age=s/max(iMove.w,.001);
-  vKind=int(iForm.x+.5);vSeed=iForm.w;vAge=age;
+  float which=floor(iForm.x+.5);vKind=int(which);vGlow=iForm.x-which;vSeed=iForm.w;vAge=age;
   if(age<0.||age>=1.){gl_Position=float4(2.,2.,2.,1.);return;}
   bool falls=vKind==2||vKind==5;
   float3 p=iFrom.xyz+(falls?iMove.xyz*s-float3(0.,4.9*s*s,0.):iMove.xyz*(1.-exp(-1.9*s))/1.9);
@@ -1591,9 +1698,12 @@ void paint(){
   if(vKind==0||vKind==4)p.y=max(p.y,size*.5);
   if(vKind==2&&p.y<-1.){gl_Position=float4(2.,2.,2.,1.);return;}
   float a=vSeed*6.283+(vKind==0?s*.03*(fract(vSeed*3.7)-.5):0.),c=cos(a),d=sin(a);
-  if(vKind==2){c=1.;d=0.;}
+  if(vKind==2||vKind==3){c=1.;d=0.;}
   vAt=position.xy;
   float2 q=float2(c*vAt.x-d*vAt.y,d*vAt.x+c*vAt.y)*size;
+  // Columns of water and tongues of flame stand up.
+  if(vKind==2)q*=float2(.72,1.3);
+  if(vKind==3)q*=float2(.8,1.35);
   float4 mv=light_.viewMatrix*float4(p,1.);
   vFade=clamp((-mv.z-size*.35)/(size*.9+4.),0.,1.);
   mv.xy+=q;
@@ -1603,7 +1713,7 @@ void paint(){
 };
 struct Fragment {
 constant Light &light_; texture2d<float> uNoise;
-float2 vAt; float3 vWorld; float vAge; float vSeed; float vFade; int vKind; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+float2 vAt; float3 vWorld; float vAge; float vSeed; float vFade; float vGlow; int vKind; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
 
 
 
@@ -1631,27 +1741,34 @@ void paint(){
   if(r>1.){discard_fragment();gone_=true;return;}
   float4 n=uNoise.sample(tiled,vAt*.11+float2(vSeed,vSeed*1.7)+vAge*.02);
   float4 m=uNoise.sample(tiled,vAt*.27+float2(vSeed*2.3,vSeed*.6)-vAge*.03);
-  float body=ramp(1.,.3,r+(n.z-.5)*.75+(m.w-.5)*.35)*ramp(1.,.72,r);
+  // Smoke frays into wisps as it grows old.
+  float body=ramp(1.,.3,r+(n.z-.5)*.8+(m.w-.5)*(.35+.45*vAge))*ramp(1.,.72,r);
   // cover hides what lies behind; fire hides less than it shines.
   float3 c;float a,cover=1.;
   if(vKind==1){
-    a=pow(1.-vAge,1.5)*ramp(1.,0.,r+(m.w-.5)*.6)*vFade;
+    float core=ramp(.75,0.,r+(m.w-.5)*.7);
+    a=pow(1.-vAge,1.5)*(core+.22*pow(1.-r,2.))*vFade;
     c=float3(5.,2.4,.7);cover=.4;
   }else if(vKind==3){
-    float f=body*(1.-vAge)*ramp(0.,.12,vAge);
-    a=f;cover=.5;c=mix(float3(2.6,.5,.06),float3(3.4,1.9,.5),ramp(.25,.8,f+n.w*.3));
+    // A flame narrows towards its tip and is torn upwards.
+    float4 torn=uNoise.sample(tiled,float2(vAt.x*.2+vSeed*3.1,vAt.y*.09+vSeed-light_.uTime*.16));
+    float up=vAt.y*.5+.5,f=ramp(.75,.2,abs(vAt.x)/(1.02-.75*up)+(torn.z-.5)*1.5+(torn.w-.5)*.7)*ramp(1.,.6,r);
+    f*=(1.-vAge)*ramp(0.,.12,vAge)*vFade;
+    a=f*.75;cover=.55;c=mix(float3(1.7,.2,.012),float3(4.2,1.9,.38),ramp(.25,1.05,f*.7+(.6-up)*.7+(m.z-.5)*.8));
   }else if(vKind==5){
     a=ramp(1.,.3,r);
-    c=float3(1.6,.55,.12)*(1.-vAge)+.02;
+    c=vGlow<-.1?float3(.12,.085,.055)*(light_.uSunColour*.25+light_.uHorizon*.6):float3(1.6,.55,.12)*(1.-vAge)+.02;
   }else{
     // A round, lumpy shape gives the puff a sunlit and a shaded side.
     float seed=vSeed*6.283;
     float2 e=float2(cos(seed)*vAt.x-sin(seed)*vAt.y,sin(seed)*vAt.x+cos(seed)*vAt.y)*(vKind==2?0.:1.)+(m.xy-.5)*.9+(n.xy-.5)*.9;
     float3 sun=normalize((light_.viewMatrix*float4(light_.uSun,0.)).xyz);
     float lit=.5+.5*dot(normalize(float3(e,.75)),sun);
-    c=(vKind==4?float3(.07,.06,.055):vKind==2?float3(.85):float3(.6,.585,.55))*(light_.uSunColour*(.12+.42*lit*lit)+light_.uZenith*.35+light_.uHorizon*.42);
-    c+=flashAt(vWorld)*float3(1.,.42,.12)*.6;
-    a=body*(vKind==2?ramp(1.,.5,vAge)*.8:ramp(0.,.03,vAge)*pow(1.-vAge,.8)*(vKind==4?.9:.8))*vFade;
+    c=(vKind==4?float3(.07,.06,.055):vKind==2?float3(.85):float3(.6,.585,.55))*(light_.uSunColour*(.1+.46*lit*lit)*mix(.72,1.12,ramp(.25,.75,n.z*.6+m.z*.4))+light_.uZenith*.35+light_.uHorizon*.42);
+    // The light of a fire reaches the foot of a cloud, not its top.
+    float lift=max(vWorld.y,0.)/(light_.uFlashAt.z*.4+4.);c+=flashAt(vWorld)*float3(1.,.42,.12)*.6/(1.+lift*lift);
+    if(vGlow>.02)c=mix(c,float3(1.5,.5,.1),clamp(vGlow*1.6*pow(max(0.,1.-vAge*7.),2.)*ramp(.35,.7,m.z*.6+n.z*.4),0.,1.));
+    a=body*(vKind==2?ramp(1.,.5,vAge)*.8:ramp(0.,.03,vAge)*pow(1.-vAge,1.1)*(vKind==4?.9:.8))*vFade;
     c=inHaze(c,vWorld);
   }
   gl_FragColor=float4(c,1.);
@@ -1664,12 +1781,12 @@ vertex Out smokeVertex(uint id [[vertex_id]],uint nth [[instance_id]],const devi
   Vertex m{light_,view_};
   m.position=points[id].position;m.iFrom=all[nth].iFrom;m.iMove=all[nth].iMove;m.iForm=all[nth].iForm;
   m.paint();
-  Out o;o.place=m.gl_Position;o.vAt=m.vAt;o.vWorld=m.vWorld;o.vAge=m.vAge;o.vSeed=m.vSeed;o.vFade=m.vFade;o.vKind=m.vKind;
+  Out o;o.place=m.gl_Position;o.vAt=m.vAt;o.vWorld=m.vWorld;o.vAge=m.vAge;o.vSeed=m.vSeed;o.vFade=m.vFade;o.vGlow=m.vGlow;o.vKind=m.vKind;
   return o;
 }
 fragment float4 smokeInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]],texture2d<float> uNoise [[texture(0)]]) {
   Fragment m{light_,uNoise};
-  m.vAt=in.vAt;m.vWorld=in.vWorld;m.vAge=in.vAge;m.vSeed=in.vSeed;m.vFade=in.vFade;m.vKind=in.vKind;m.gl_FrontFacing=front;
+  m.vAt=in.vAt;m.vWorld=in.vWorld;m.vAge=in.vAge;m.vSeed=in.vSeed;m.vFade=in.vFade;m.vGlow=in.vGlow;m.vKind=in.vKind;m.gl_FrontFacing=front;
   m.paint();
   return m.gl_FragColor;
 }
@@ -1678,10 +1795,10 @@ fragment float4 smokeInk(Out in [[stage_in]],bool front [[front_facing]],constan
 namespace cloud {
 struct Point {packed_float3 position;};
 struct Each {packed_float4 iFrom; packed_float4 iMove; packed_float4 iForm;};
-struct Out {float4 place [[position]]; float2 vAt; float3 vWorld; float vAge; float vSeed; float vFade; int vKind [[flat]];};
+struct Out {float4 place [[position]]; float2 vAt; float3 vWorld; float vAge; float vSeed; float vFade; float vGlow; int vKind [[flat]];};
 struct Vertex {
 constant Light &light_; constant float4x4 &view_;
-float3 position; float4 iFrom; float4 iMove; float4 iForm; float2 vAt; float3 vWorld; float vAge; float vSeed; float vFade; int vKind; float4 gl_Position; float gl_PointSize;
+float3 position; float4 iFrom; float4 iMove; float4 iForm; float2 vAt; float3 vWorld; float vAge; float vSeed; float vFade; float vGlow; int vKind; float4 gl_Position; float gl_PointSize;
 
 
 
@@ -1707,7 +1824,7 @@ float3 inHaze(float3 c,float3 world){
 
 void paint(){
   float s=light_.uTime-iFrom.w,age=s/max(iMove.w,.001);
-  vKind=int(iForm.x+.5);vSeed=iForm.w;vAge=age;
+  float which=floor(iForm.x+.5);vKind=int(which);vGlow=iForm.x-which;vSeed=iForm.w;vAge=age;
   if(age<0.||age>=1.){gl_Position=float4(2.,2.,2.,1.);return;}
   bool falls=vKind==2||vKind==5;
   float3 p=iFrom.xyz+(falls?iMove.xyz*s-float3(0.,4.9*s*s,0.):iMove.xyz*(1.-exp(-1.9*s))/1.9);
@@ -1720,9 +1837,12 @@ void paint(){
   if(vKind==0||vKind==4)p.y=max(p.y,size*.5);
   if(vKind==2&&p.y<-1.){gl_Position=float4(2.,2.,2.,1.);return;}
   float a=vSeed*6.283+(vKind==0?s*.03*(fract(vSeed*3.7)-.5):0.),c=cos(a),d=sin(a);
-  if(vKind==2){c=1.;d=0.;}
+  if(vKind==2||vKind==3){c=1.;d=0.;}
   vAt=position.xy;
   float2 q=float2(c*vAt.x-d*vAt.y,d*vAt.x+c*vAt.y)*size;
+  // Columns of water and tongues of flame stand up.
+  if(vKind==2)q*=float2(.72,1.3);
+  if(vKind==3)q*=float2(.8,1.35);
   float4 mv=light_.viewMatrix*float4(p,1.);
   vFade=clamp((-mv.z-size*.35)/(size*.9+4.),0.,1.);
   mv.xy+=q;
@@ -1732,7 +1852,7 @@ void paint(){
 };
 struct Fragment {
 constant Light &light_; texture2d<float> uNoise;
-float2 vAt; float3 vWorld; float vAge; float vSeed; float vFade; int vKind; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+float2 vAt; float3 vWorld; float vAge; float vSeed; float vFade; float vGlow; int vKind; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
 
 
 
@@ -1760,27 +1880,34 @@ void paint(){
   if(r>1.){discard_fragment();gone_=true;return;}
   float4 n=uNoise.sample(tiled,vAt*.11+float2(vSeed,vSeed*1.7)+vAge*.02);
   float4 m=uNoise.sample(tiled,vAt*.27+float2(vSeed*2.3,vSeed*.6)-vAge*.03);
-  float body=ramp(1.,.3,r+(n.z-.5)*.75+(m.w-.5)*.35)*ramp(1.,.72,r);
+  // Smoke frays into wisps as it grows old.
+  float body=ramp(1.,.3,r+(n.z-.5)*.8+(m.w-.5)*(.35+.45*vAge))*ramp(1.,.72,r);
   // cover hides what lies behind; fire hides less than it shines.
   float3 c;float a,cover=1.;
   if(vKind==1){
-    a=pow(1.-vAge,1.5)*ramp(1.,0.,r+(m.w-.5)*.6)*vFade;
+    float core=ramp(.75,0.,r+(m.w-.5)*.7);
+    a=pow(1.-vAge,1.5)*(core+.22*pow(1.-r,2.))*vFade;
     c=mix(float3(1.5,.24,.015),float3(4.2,1.9,.36),ramp(.05,.8,a));cover=1.;
   }else if(vKind==3){
-    float f=body*(1.-vAge)*ramp(0.,.12,vAge);
-    a=f;cover=.92;c=mix(float3(2.6,.5,.06),float3(3.4,1.9,.5),ramp(.25,.8,f+n.w*.3));
+    // A flame narrows towards its tip and is torn upwards.
+    float4 torn=uNoise.sample(tiled,float2(vAt.x*.2+vSeed*3.1,vAt.y*.09+vSeed-light_.uTime*.16));
+    float up=vAt.y*.5+.5,f=ramp(.75,.2,abs(vAt.x)/(1.02-.75*up)+(torn.z-.5)*1.5+(torn.w-.5)*.7)*ramp(1.,.6,r);
+    f*=(1.-vAge)*ramp(0.,.12,vAge)*vFade;
+    a=f*1.;cover=.92;c=mix(float3(1.7,.2,.012),float3(4.2,1.9,.38),ramp(.25,1.05,f*.7+(.6-up)*.7+(m.z-.5)*.8));
   }else if(vKind==5){
     a=ramp(1.,.3,r);
-    c=float3(1.6,.55,.12)*(1.-vAge)+.02;
+    c=vGlow<-.1?float3(.12,.085,.055)*(light_.uSunColour*.25+light_.uHorizon*.6):float3(1.6,.55,.12)*(1.-vAge)+.02;
   }else{
     // A round, lumpy shape gives the puff a sunlit and a shaded side.
     float seed=vSeed*6.283;
     float2 e=float2(cos(seed)*vAt.x-sin(seed)*vAt.y,sin(seed)*vAt.x+cos(seed)*vAt.y)*(vKind==2?0.:1.)+(m.xy-.5)*.9+(n.xy-.5)*.9;
     float3 sun=normalize((light_.viewMatrix*float4(light_.uSun,0.)).xyz);
     float lit=.5+.5*dot(normalize(float3(e,.75)),sun);
-    c=(vKind==4?float3(.07,.06,.055):vKind==2?float3(.85):float3(.6,.585,.55))*(light_.uSunColour*(.12+.42*lit*lit)+light_.uZenith*.35+light_.uHorizon*.42);
-    c+=flashAt(vWorld)*float3(1.,.42,.12)*.6;
-    a=body*(vKind==2?ramp(1.,.5,vAge)*.8:ramp(0.,.03,vAge)*pow(1.-vAge,.8)*(vKind==4?.9:.95))*vFade;
+    c=(vKind==4?float3(.07,.06,.055):vKind==2?float3(.85):float3(.6,.585,.55))*(light_.uSunColour*(.1+.46*lit*lit)*mix(.72,1.12,ramp(.25,.75,n.z*.6+m.z*.4))+light_.uZenith*.35+light_.uHorizon*.42);
+    // The light of a fire reaches the foot of a cloud, not its top.
+    float lift=max(vWorld.y,0.)/(light_.uFlashAt.z*.4+4.);c+=flashAt(vWorld)*float3(1.,.42,.12)*.6/(1.+lift*lift);
+    if(vGlow>.02)c=mix(c,float3(1.5,.5,.1),clamp(vGlow*1.6*pow(max(0.,1.-vAge*7.),2.)*ramp(.35,.7,m.z*.6+n.z*.4),0.,1.));
+    a=body*(vKind==2?ramp(1.,.5,vAge)*.8:ramp(0.,.03,vAge)*pow(1.-vAge,1.1)*(vKind==4?.9:.95))*vFade;
     c=inHaze(c,vWorld);
   }
   gl_FragColor=float4(c,1.);
@@ -1793,12 +1920,12 @@ vertex Out cloudVertex(uint id [[vertex_id]],uint nth [[instance_id]],const devi
   Vertex m{light_,view_};
   m.position=points[id].position;m.iFrom=all[nth].iFrom;m.iMove=all[nth].iMove;m.iForm=all[nth].iForm;
   m.paint();
-  Out o;o.place=m.gl_Position;o.vAt=m.vAt;o.vWorld=m.vWorld;o.vAge=m.vAge;o.vSeed=m.vSeed;o.vFade=m.vFade;o.vKind=m.vKind;
+  Out o;o.place=m.gl_Position;o.vAt=m.vAt;o.vWorld=m.vWorld;o.vAge=m.vAge;o.vSeed=m.vSeed;o.vFade=m.vFade;o.vGlow=m.vGlow;o.vKind=m.vKind;
   return o;
 }
 fragment float4 cloudInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]],texture2d<float> uNoise [[texture(0)]]) {
   Fragment m{light_,uNoise};
-  m.vAt=in.vAt;m.vWorld=in.vWorld;m.vAge=in.vAge;m.vSeed=in.vSeed;m.vFade=in.vFade;m.vKind=in.vKind;m.gl_FrontFacing=front;
+  m.vAt=in.vAt;m.vWorld=in.vWorld;m.vAge=in.vAge;m.vSeed=in.vSeed;m.vFade=in.vFade;m.vGlow=in.vGlow;m.vKind=in.vKind;m.gl_FrontFacing=front;
   m.paint();
   return m.gl_FragColor;
 }
@@ -1933,16 +2060,30 @@ float3 inHaze(float3 c,float3 world){
 }
 
 
+float cover(float2 p){
+  float4 a=uNoise.sample(tiled,p*.045+light_.uWind*light_.uTime*.00022),b=uNoise.sample(tiled,p*.17+light_.uWind*light_.uTime*.0004+.3);
+  return a.z*.6+b.z*.27+b.w*.13;
+}
+// How much sun comes through: patches of shade under broken cloud, none under a clear or a closed sky.
+float open(float3 world){
+  float broken=ramp(.2,.36,light_.uCloud)*(1.-ramp(.6,.9,light_.uCloud));
+  if(broken<.01)return 1.;
+  float want=mix(.74,.2,light_.uCloud);
+  return 1.-.62*broken*ramp(want,want+.2,cover(world.xz/1400.+light_.uSun.xz/(light_.uSun.y+.09)));
+}
+
+
 
 float sunlit(float3 world){
-  if(light_.uShadowOn<.5)return 1.;
+  float sky=open(world);
+  if(light_.uShadowOn<.5)return sky;
   float4 p=light_.uShadowFrom*float4(world,1.);
-  if(any(greaterThan(abs(p.xyz-.5),float3(.495))))return 1.;
+  if(any(greaterThan(abs(p.xyz-.5),float3(.495))))return sky;
   float2 px=1./float2(int2(uShadow.get_width(),uShadow.get_height()));
   float s=0.;
   for(int i=0;i<4;i++){float2 o=(float2(float(i&1),float(i>>1))-.5)*1.5;s+=step(p.z-.0012,uShadow.sample(nearby,p.xy+o*px));}
   float2 edge=ramp(.36,.49,abs(p.xy-.5));
-  return mix(s*.25,1.,max(edge.x,edge.y));
+  return sky*mix(s*.25,1.,max(edge.x,edge.y));
 }
 
 void paint(){
@@ -2068,16 +2209,30 @@ float3 inHaze(float3 c,float3 world){
 }
 
 
+float cover(float2 p){
+  float4 a=uNoise.sample(tiled,p*.045+light_.uWind*light_.uTime*.00022),b=uNoise.sample(tiled,p*.17+light_.uWind*light_.uTime*.0004+.3);
+  return a.z*.6+b.z*.27+b.w*.13;
+}
+// How much sun comes through: patches of shade under broken cloud, none under a clear or a closed sky.
+float open(float3 world){
+  float broken=ramp(.2,.36,light_.uCloud)*(1.-ramp(.6,.9,light_.uCloud));
+  if(broken<.01)return 1.;
+  float want=mix(.74,.2,light_.uCloud);
+  return 1.-.62*broken*ramp(want,want+.2,cover(world.xz/1400.+light_.uSun.xz/(light_.uSun.y+.09)));
+}
+
+
 
 float sunlit(float3 world){
-  if(light_.uShadowOn<.5)return 1.;
+  float sky=open(world);
+  if(light_.uShadowOn<.5)return sky;
   float4 p=light_.uShadowFrom*float4(world,1.);
-  if(any(greaterThan(abs(p.xyz-.5),float3(.495))))return 1.;
+  if(any(greaterThan(abs(p.xyz-.5),float3(.495))))return sky;
   float2 px=1./float2(int2(uShadow.get_width(),uShadow.get_height()));
   float s=0.;
   for(int i=0;i<4;i++){float2 o=(float2(float(i&1),float(i>>1))-.5)*1.5;s+=step(p.z-.0012,uShadow.sample(nearby,p.xy+o*px));}
   float2 edge=ramp(.36,.49,abs(p.xy-.5));
-  return mix(s*.25,1.,max(edge.x,edge.y));
+  return sky*mix(s*.25,1.,max(edge.x,edge.y));
 }
 
 void paint(){
@@ -2208,16 +2363,30 @@ float3 inHaze(float3 c,float3 world){
 }
 
 
+float cover(float2 p){
+  float4 a=uNoise.sample(tiled,p*.045+light_.uWind*light_.uTime*.00022),b=uNoise.sample(tiled,p*.17+light_.uWind*light_.uTime*.0004+.3);
+  return a.z*.6+b.z*.27+b.w*.13;
+}
+// How much sun comes through: patches of shade under broken cloud, none under a clear or a closed sky.
+float open(float3 world){
+  float broken=ramp(.2,.36,light_.uCloud)*(1.-ramp(.6,.9,light_.uCloud));
+  if(broken<.01)return 1.;
+  float want=mix(.74,.2,light_.uCloud);
+  return 1.-.62*broken*ramp(want,want+.2,cover(world.xz/1400.+light_.uSun.xz/(light_.uSun.y+.09)));
+}
+
+
 
 float sunlit(float3 world){
-  if(light_.uShadowOn<.5)return 1.;
+  float sky=open(world);
+  if(light_.uShadowOn<.5)return sky;
   float4 p=light_.uShadowFrom*float4(world,1.);
-  if(any(greaterThan(abs(p.xyz-.5),float3(.495))))return 1.;
+  if(any(greaterThan(abs(p.xyz-.5),float3(.495))))return sky;
   float2 px=1./float2(int2(uShadow.get_width(),uShadow.get_height()));
   float s=0.;
   for(int i=0;i<4;i++){float2 o=(float2(float(i&1),float(i>>1))-.5)*1.5;s+=step(p.z-.0012,uShadow.sample(nearby,p.xy+o*px));}
   float2 edge=ramp(.36,.49,abs(p.xy-.5));
-  return mix(s*.25,1.,max(edge.x,edge.y));
+  return sky*mix(s*.25,1.,max(edge.x,edge.y));
 }
 
 void paint(){
@@ -2380,16 +2549,30 @@ float3 inHaze(float3 c,float3 world){
 }
 
 
+float cover(float2 p){
+  float4 a=uNoise.sample(tiled,p*.045+light_.uWind*light_.uTime*.00022),b=uNoise.sample(tiled,p*.17+light_.uWind*light_.uTime*.0004+.3);
+  return a.z*.6+b.z*.27+b.w*.13;
+}
+// How much sun comes through: patches of shade under broken cloud, none under a clear or a closed sky.
+float open(float3 world){
+  float broken=ramp(.2,.36,light_.uCloud)*(1.-ramp(.6,.9,light_.uCloud));
+  if(broken<.01)return 1.;
+  float want=mix(.74,.2,light_.uCloud);
+  return 1.-.62*broken*ramp(want,want+.2,cover(world.xz/1400.+light_.uSun.xz/(light_.uSun.y+.09)));
+}
+
+
 
 float sunlit(float3 world){
-  if(light_.uShadowOn<.5)return 1.;
+  float sky=open(world);
+  if(light_.uShadowOn<.5)return sky;
   float4 p=light_.uShadowFrom*float4(world,1.);
-  if(any(greaterThan(abs(p.xyz-.5),float3(.495))))return 1.;
+  if(any(greaterThan(abs(p.xyz-.5),float3(.495))))return sky;
   float2 px=1./float2(int2(uShadow.get_width(),uShadow.get_height()));
   float s=0.;
   for(int i=0;i<4;i++){float2 o=(float2(float(i&1),float(i>>1))-.5)*1.5;s+=step(p.z-.0012,uShadow.sample(nearby,p.xy+o*px));}
   float2 edge=ramp(.36,.49,abs(p.xy-.5));
-  return mix(s*.25,1.,max(edge.x,edge.y));
+  return sky*mix(s*.25,1.,max(edge.x,edge.y));
 }
 
 void paint(){
@@ -2397,12 +2580,18 @@ void paint(){
   float3 c=vC*(.72+.35*a.z+.25*b.z),n=normalize(vN);
 #ifdef HILLS
   // Woods and scrub in patches, bare rock and earth where it is steep.
-  float4 w=uNoise.sample(tiled,vWorld.xz*.00071+.3),d=uNoise.sample(tiled,vWorld.xz*.0113+vWorld.y*.013);
-  float scrub=ramp(.36,.6,w.x*.4+a.x*.3+d.y*.3);
-  c=mix(c,float3(.016,.03,.012)*(.6+b.z*.8),scrub*.85*ramp(3.,9.,vWorld.y));
+  float4 w=uNoise.sample(tiled,vWorld.xz*.00071+.3),d=uNoise.sample(tiled,vWorld.xz*.0113+vWorld.y*.013),t=uNoise.sample(tiled,vWorld.xz*.09+vWorld.y*.06);
+  float near=ramp(2600.,500.,length(light_.uEye-vWorld));
+  // Dry grass and green grass, then trees that stand closer together inside a wood than at its edge.
+  c=mix(c,c*float3(1.45,1.2,.85),ramp(.45,.75,w.w*.6+a.w*.4)*.8);
+  float scrub=ramp(.47,.6,w.z*.45+a.w*.3+d.z*.25+(t.z-.5)*.3*near)*ramp(3.,9.,vWorld.y);
+  c=mix(c,float3(.02,.036,.014)*(.55+b.z*.6+(t.z-.35)*1.1*near),scrub*.88);
   c=mix(c,float3(.2,.175,.13)*(.7+.6*b.x),ramp(.93,.8,n.y+(d.z-.5)*.2)*(1.-scrub*.7)*.75);
 #endif
   c=mix(c,float3(.36,.31,.2),ramp(1.4,.3,vWorld.y)*.7);
+  // Surf runs up and down the beach.
+  float reach=.75+.45*sin(light_.uTime*.7+a.z*9.+vWorld.x*.02)+(b.w-.5)*1.1;
+  c=mix(c,float3(.62,.64,.62),ramp(reach,reach-.35,vWorld.y)*(.35+.5*b.w)*clamp(light_.uSwell,.35,1.));
   float lit=sunlit(vWorld+n*.4);
   c*=light_.uSunColour*max(dot(n,light_.uSun),0.)*lit+light_.uZenith*.4+light_.uHorizon*.4+flashAt(vWorld)*float3(.5,.22,.06);
   gl_FragColor=float4(inHaze(c,vWorld),1.);
