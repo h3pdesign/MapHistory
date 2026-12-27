@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync,statSync} from 'node:fs'
 import {castles3d} from './castles/index.js'
+import {cities} from './plans.js'
 import {hallOf,halls,parts,placeOf} from './castles/halls.js'
 import {castleKit,PLASTER,TILES} from './castles/kit.js'
 import {raise} from './castles/view.js'
@@ -27,7 +28,7 @@ test('every castle stands in one hall of the museum, and every part of a castle 
 test('tables of the museum',t=>{const missing=castles3d.filter(c=>!existsSync(file(c.table))).map(c=>c.id);if(missing.length)t.diagnostic(`node scripts/castle-pictures.mjs --tables ${missing.join(' ')}`)})
 
 for(const entry of castles3d)test(`${entry.id}: texts, pictures and masonry of the castle in 3D`,async()=>{
-  assert.ok(plans.has(entry.plan),entry.plan+' is not in data/castles.txt')
+  assert.ok(plans.has(entry.plan)||entry.list==='monasteries'&&cities.some(c=>c.id===entry.plan&&c.region==='monasteries'),entry.plan+' is not in data/castles.txt')
   assert.ok(sectionOf(entry.link)&&[entry.name,entry.place,entry.about].every(both))
   for(const name of [entry.picture,`castles/${entry.id}.webp`])assert.ok(existsSync(file(name)),`${name}: run node scripts/castle-pictures.mjs ${entry.id}`)
   assert.ok(statSync(file(entry.picture)).size<120e3)
