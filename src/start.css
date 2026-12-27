@@ -201,6 +201,7 @@
 .science p{color:#c9d3cf}
 .science nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13.5px}
 #start .science nav a{color:#eef1ea}
+.science nav .field:before{content:'';display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:3px;background:var(--tone)}
 .science ul{scrollbar-color:#5b7280 transparent}
 .science li img{height:84px;object-position:50% 40%;background:#e9eeeb}
 .science li small{color:#a9bab6}
