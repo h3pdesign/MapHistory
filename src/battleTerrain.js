@@ -56,7 +56,7 @@ function paperOf(image){
 // What a slow device goes without, step by step: fewer pixels first, then shadows and fine forms, then trees, at last the landscape.
 const steps=[{pixels:1},{pixels:.75},{pixels:.75,plain:true,dark:false},{pixels:.6,plain:true,dark:false,share:.5},{pixels:.5,plain:true,dark:false,share:.25,lone:true}]
 // How far down this device had to go. The next battle begins there.
-let step=0;window.__lvl=v=>step=v // DEBUG
+let step=0
 
 /** Cuts the ground into tiles, each with every point of the heights and with every second one for the view from afar. */
 function tilesOf(mesh,nx,ny,size=70){
@@ -372,7 +372,6 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
   function lighten(took){
     // A hidden page or a pause is no slow picture, and the first pictures after a change do not count.
     if(took>2000||++counted<=0)return
-    if(window.__fix)return // DEBUG
     spent+=took
     if(spent<800)return
     const each=spent/counted
@@ -501,8 +500,6 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
   // The first picture is ready before the map gives way to it.
   renderer.compile(scene,camera)
 
-  window.__s=[scene,camera,renderer] // DEBUG
-  window.__view=(z,pol,az,at)=>{if(at)spot(at,controls.target);const o=camera.position.clone().sub(controls.target),q=new T.Spherical().setFromVector3(o);q.radius=whole/z;if(pol!==null)q.phi=pol;if(az!==null)q.theta=az;camera.position.setFromSpherical(q).add(controls.target);goal=0;request()} // DEBUG
   const point=new T.Vector4()
   /** Place on the screen, and up units above the ground. What lies behind the eye lands far outside. */
   function project(place,up=0){

@@ -31,13 +31,22 @@ export function battleGuns(scene,list){
   // A soft dark patch keeps the wheels on the ground.
   const patch=new T.CircleGeometry(.52,20).rotateX(-Math.PI/2),dark=new T.ShaderMaterial({transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6,
     vertexShader:'varying vec2 v;void main(){v=position.xz/.52;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 v;void main(){gl_FragColor=vec4(.03,.03,.04,.5*smoothstep(1.,.35,length(v)));}'})
+  let finest=null,asked=false
+  /** Loads the fine models once somebody goes that near. */
+  const fetchFinest=async()=>{
+    asked=true
+    const [a,b]=await Promise.all([import('./land/fineCannons.js'),import('./land/fineGuns.js')]).catch(()=>[])
+    if(a)finest={...a,...b}
+  }
   const model=(id,fine)=>{
-    const key=id+fine
-    if(!models.has(key))models.set(key,(Object.hasOwn(cannons,id)?buildCannon:buildGun)(id,fine))
+    const key=id+!!fine
+    if(!models.has(key))models.set(key,(Object.hasOwn(cannons,id)?fine?fine.fineCannon:buildCannon:fine?fine.fineGun:buildGun)(id,fine?.4:.34))
     return models.get(key)
   }
   const place=(id,fine)=>{
     const {group,box,length}=model(id,fine),gun=group.clone()
+    // There is nothing around to mirror, so that bare metal would be black.
+    if(fine)group.traverse(m=>{if(m.isMesh&&!m.userData.dull){m.userData.dull=true;for(const x of [m.material].flat())if(!x.userData.dull){x.userData.dull=true;x.metalness*=.45}}})
     gun.scale.setScalar(1/length)
     gun.position.set(-(box.max.x+box.min.x)/2/length,-box.min.y/length,0)
     return gun
@@ -45,11 +54,11 @@ export function battleGuns(scene,list){
   const plain=new T.MeshLambertMaterial({vertexColors:true}),outlines=new Map(list.map(id=>[id,null]))
   for(const id of outlines.keys()){
     // A gun behind armour has no wheels to show, and is plain enough as it is.
-    const m=model(id,.34),corners=m.group.children.reduce((n,{geometry:g})=>n+(g.index||g.attributes.position).count,0)
+    const m=model(id),corners=m.group.children.reduce((n,{geometry:g})=>n+(g.index||g.attributes.position).count,0)
     if(corners>4500)outlines.set(id,outline(m))
   }
   const batteries=list.map(id=>{
-    const battery=new T.Group(),under=new T.Mesh(patch,dark),forms=[null,place(id,.34),outlines.get(id)?new T.Mesh(outlines.get(id),plain):place(id,.34)]
+    const battery=new T.Group(),under=new T.Mesh(patch,dark),forms=[null,place(id),outlines.get(id)?new T.Mesh(outlines.get(id),plain):place(id)]
     under.position.y=.03
     battery.add(under,forms[1],forms[2])
     scene.add(battery)
@@ -68,8 +77,11 @@ export function battleGuns(scene,list){
       battery.position.copy(at)
       battery.quaternion.setFromAxisAngle(up,-yaw)
       battery.scale.setScalar(length)
-      // The finest form is only built when somebody goes that near.
-      if(at&&!level&&!forms[0])battery.add(forms[0]=place(id,1))
+      // The finest form is only made when somebody goes that near.
+      if(!level&&!forms[0]){
+        if(finest)battery.add(forms[0]=place(id,finest))
+        else{level=1;if(!asked)fetchFinest()}
+      }
       forms.forEach((gun,k)=>{
         if(!gun)return
         gun.visible=k===level
