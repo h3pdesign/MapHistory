@@ -1,5 +1,6 @@
 import {tint,mix,DECK,WOOD,METAL} from './modelKit.js'
 import {rope} from './linerParts.js'
+import {start} from './partMarks.js'
 
 // What a warship of 1860 to 1890 has beyond a steamer: guns behind ports, turrets, a ram, hammocks along the rail.
 // src/linerModels.js calls arm() when a form names one of these words. docs/ships.md explains them, "Ironclads and steam warships".
@@ -25,6 +26,7 @@ export function arm({kit,parts,L,B,px,at,deck,rim,edge,wide,roof,place,rail,o}){
     const a=[x,y+h,z-side*l*.42],m=barrel(a,[0,.03,side],l,cal);guns.push({at:m,way:[0,.03,side],cal,home:[x,y,z]})
   }
   // An armoured box with sloping sides on a low hull: from-to : height : slope : guns ahead : guns astern
+  start('casemate')
   const box=list(o.casemate)[0],inside=s=>box&&s>=box.a&&s<=box.b
   if(box){
     const [span,h,lean,ahead=0,astern=0]=box;[box.a,box.b]=span.split('-').map(q=>Number(q)/100)
@@ -38,6 +40,7 @@ export function arm({kit,parts,L,B,px,at,deck,rim,edge,wide,roof,place,rail,o}){
       for(const x of [a,b])for(let k=-4;k<5;k++){const e=q(x,1,.02),f=q(x,1,.98);kit.spar([e[0],e[1],e[2]*k/4.2],[f[0],f[1],f[2]*k/4.2],.05,.05,4)}
     })
     painted(tint('#a08a62'),()=>{for(let i=0;i<n;i++){const [c,d]=[q(xs[i],1,1),q(xs[i+1],1,1)];kit.face([c,d,[d[0],d[1],-d[2]],[c[0],c[1],-c[2]]],null,[0,1,0])}},DECK)
+    start('cannon')
     // Guns through the end walls
     for(const [x,way,count] of [[b,1,ahead],[a,-1,astern]])for(let i=0;i<count;i++){
       const v=.42,z=count>1?mix(-.55,.55,i/(count-1))*w(x):0,e=q(x,1,v),cal=.1,on=(k,y,c)=>[e[0]+k*way-(y/h*lean)*way,e[1]+y,z+c]
@@ -49,6 +52,7 @@ export function arm({kit,parts,L,B,px,at,deck,rim,edge,wide,roof,place,rail,o}){
   for(const [span,n,y,cal=.1] of list(o.guns)){
     const [a,b]=span.split('-').map(q=>Number(q)/100)
     for(let i=0;i<n;i++)for(const side of [1,-1]){
+      start('cannon',{bore:cal*100})
       const s=n>1?mix(a,b,i/(n-1)):(a+b)/2,x=px(s*100),open=!inside(s)&&y>rim(s)-.45,floor=open?deck(x):y-(.5+cal*2.4)
       if(open){const z=side*(wide(x)-Math.max(1.6,cal*17)*.3);recoils([x,floor,z],()=>carriage(x,floor,z,side,cal));for(const d of [-1,1])kit.line([x+d*cal*2,floor+.6,z],[x+d*1.1,floor+.7,side*(wide(x)-.05)],rope);continue}
       const wall=inside(s)?box.at:place,p=wall(s,y,side),w=.42+cal*2.2,h=.44+cal*2,q=(dx,dy,out)=>{return wall(s+dx/L,y+dy,side,out)}
@@ -59,6 +63,7 @@ export function arm({kit,parts,L,B,px,at,deck,rim,edge,wide,roof,place,rail,o}){
   }
   // Guns on pivots in the middle line, or on both sides if an offset is given: place : bore : bearing : offset
   for(const [p,cal=.1,way=0,off=0] of list(o.pivots))for(const s of off?[1,-1]:[1]){
+    start('cannon',{bore:cal*100})
     const x=px(Number(p)),y=roof(x),a=way*Math.PI/180*s,c=Math.cos(a),d=Math.sin(a),l=cal*19,h=.7+cal*3,z=off*s,on=(u,v,w)=>[x+u*c-w*d,v,z+u*d+w*c]
     metal(()=>{kit.bar(Array.from({length:25},(_,i)=>[x+l*.45*Math.cos(i/12*Math.PI),y+.05,z+l*.45*Math.sin(i/12*Math.PI)]),.06,4);kit.tube(x,z,.3,.3,y,y+.4,{n:10})},gunmetal)
     painted(oak,()=>{for(const q of [1,-1]){kit.spar(on(-l*.42,y+.42,q*cal*2),on(l*.42,y+.3,q*cal*2),.16,.16,4);kit.spar(on(-l*.2,y+.55,q*cal*2.1),on(l*.05,y+h-.05,q*cal*2.1),.15,.13,4);kit.spar(on(l*.22,y+.45,q*cal*2.1),on(l*.05,y+h-.05,q*cal*2.1),.15,.13,4)}},WOOD)
@@ -66,6 +71,7 @@ export function arm({kit,parts,L,B,px,at,deck,rim,edge,wide,roof,place,rail,o}){
   }
   // Turrets that turn, after Coles or Ericsson: place : radius : height : bore : bearing : guns : offset : height of the foot
   for(const [p,r,h,cal,way=0,n=2,off=0,foot] of list(o.turrets)){
+    start('turret',{bore:cal*100})
     const x=px(Number(p)),y=foot??roof(x),a=way*Math.PI/180,c=Math.cos(a),d=Math.sin(a),on=(u,v,w)=>[x+u*c-w*d,v,off+u*d+w*c],colour=o.turret||o.hull
     painted('#3a3c3f',()=>kit.tube(x,off,r+.3,r+.3,y,y+.22,{n:36}))
     painted(colour,()=>{kit.tube(x,off,r,r,y+.2,y+h,{n:40,lid:false});kit.tube(x,off,r+.05,r+.05,y+h-.16,y+h,{n:40,lid:false})})

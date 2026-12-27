@@ -17,12 +17,13 @@ export function southern(k,ground){
   /**
    * The houses of a town around the castle, from the mapped outlines: 'height x z dx dz …;' in metres, against the clock on the map.
    * Four corners get a hipped roof, others a flat one. Windows stand only on houses nearer than `near`.
+   * base: the level of the streets, or the ground as a function of the place.
    */
-  function town(text,{near=230,base=0,walls=['#d9b98f','#d3a987','#dcc6a2','#cfae8c','#e0cfae'],tiles='#c08a66',step=3.1,floor=3.6}={}){
+  function town(text,{near=230,base:foot=0,walls=['#d9b98f','#d3a987','#dcc6a2','#cfae8c','#e0cfae'],tiles='#c08a66',step=3.1,floor=3.6}={}){
     for(const [n,house] of text.split(';').entries()){
       const [h,...v]=house.split(' ').map(Number),ring=[];let x=0,z=0
       for(let i=0;i<v.length;i+=2)ring.push([x+=v[i],z+=v[i+1]])
-      const top=base+h+(n*7%5)*.35,m=ring.length,sides=ring.map((p,i)=>face(p,ring[(i+1)%m])),close=Math.hypot(ring[0][0],ring[0][1])<near
+      const base=typeof foot==='function'?Math.min(...ring.map(p=>foot(...p))):foot,top=base+h+(n*7%5)*.35,m=ring.length,sides=ring.map((p,i)=>face(p,ring[(i+1)%m])),close=Math.hypot(ring[0][0],ring[0][1])<near
       loose(walls[n%walls.length],PLASTER,()=>{for(const f of sides){const [a,b]=[f.at(0),f.at(f.long)];k.quad([a[0],base-2,a[1]],[b[0],base-2,b[1]],[b[0],top,b[1]],[a[0],top,a[1]])}})
       if(m===4&&Math.abs(sides[0].long-sides[2].long)<3&&Math.abs(sides[1].long-sides[3].long)<3){
         const f=sides[0].long>sides[1].long?sides[0]:sides[1],w=sides[0].long>sides[1].long?sides[1].long:sides[0].long,c=[0,1].map(i=>ring.reduce((s,p)=>s+p[i]/4,0))
