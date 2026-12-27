@@ -217,6 +217,36 @@ float arch(float2 p,float half_,float spring){return p.y<spring?abs(p.x)-half_:l
           near_=mix(near_,paint*mix(s.y<.34?.8:s.x<0.?.72:.42,.13,step(abs(s.x),.13)*step(.34,s.y)*step(s.y,.74)),upper*hole);near_=mix(near_,wood*1.6,upper*shut);
           near_*=(1.-.13*BAND(c.y,.95,1.1)*up)*base_;
           paint=mix(paint*.88,near_,far);
+        }else if(kind==30){
+          // A house of ancient Rome: shops with a small window above their wide doors, flats with larger ones under flat arches of brick.
+          float luck=chance(cell),shop=step(p.y,1.)*up,upper=step(1.,p.y),bricks=step(paint.b*3.5,paint.r),fine=clamp(1.7-26.*max(wide.x,wide.y),0.,1.);
+          float3 wood=mix(float3(.15,.075,.035),float3(.09,.05,.03),step(.6,luck)),pale=float3(.62,.5,.33),wall_=paint*(1.-.06*chance(cell+7.));
+          // Thin courses of brick with pale joints; plaster has a painted foot.
+          float2 row_=float2(p.x*9.+.5*step(.5,fract(p.y*24.)),p.y*48.);
+          wall_*=mix(1.,mix(1.,(.9+.2*chance(floor(row_)))*(1.+.16*step(.8,fract(row_.y))),fine),bricks);
+          wall_=mix(wall_,paint*float3(.6,.33,.26),(1.-bricks)*shop*step(c.y,.3)*.85);
+          float low=.3+.02*step(.5,luck),wide_=mix(.14,.19,step(.55,chance(cell+2.)))*step(.06,luck),high=.74-.05*step(.8,luck);
+          // The arch over an opening is flat and rises a little towards its middle.
+          float rise_=high+.05*(1.-c.x*c.x/.05),arch_=WITHIN(c.x,.25)*step(high+.02,c.y)*(1.-ramp(rise_+.05,rise_+.05+wide.y,c.y))*upper;
+          wall_=mix(wall_,mix(wall_*1.12,wall_*mix(1.,.8+.4*step(.5,fract(c.x*22.)),fine),bricks),arch_*step(.06,luck));
+          float hole=WITHIN(c.x,wide_)*BAND(c.y,low,high)*upper,sill=WITHIN(c.x,wide_+.05)*BAND(c.y,low-.035,low)*upper*step(.06,luck);
+          float2 s=c+lean*.4;
+          float in_=step(abs(s.x),wide_)*step(low,s.y)*step(s.y,high),bar=max(step(abs(s.x),.014),step(abs(s.y-low-(high-low)*.62),.016));
+          float3 near_=mix(wall_,pale,sill*.8);
+          near_=mix(near_,mix(wall_*(s.y<low?.85:s.x<0.?.75:.4),mix(float3(.028,.024,.022),wood*1.5,bar*(.35+.65*fine)),in_),hole);
+          float shut=WITHIN(abs(c.x)-wide_-.06,.055)*BAND(c.y,low,high)*step(.5,luck)*upper;
+          near_=mix(near_,mix(wood*1.5,float3(.1,.14,.09),step(.86,luck))*(1.-.35*step(.55,fract(c.y*20.))*fine),shut);
+          // Below: a beam of wood or stone, boards that slide in a groove, the door beside them, and the dark room behind.
+          float gate_=step(luck,.8),half_=mix(.13,.37,gate_),door_=WITHIN(c.x,half_)*BAND(c.y,-1.,.62)*shop,beam_=WITHIN(c.x,half_+.05)*BAND(c.y,.62,.69)*shop;
+          float2 d=c+lean*.5;
+          float inner=step(abs(d.x),half_)*step(d.y,.62),board=max(step(.36,luck)*step(c.x,half_*(luck*1.6-1.)),1.-gate_);
+          float3 room=mix(float3(.025,.019,.015),wood*.9,step(d.y,.24)*step(d.x,.12)*gate_);room=mix(room,float3(.2,.1,.05),step(abs(d.y-.42),.012)*step(.02,d.x)*fine);
+          near_=mix(near_,mix(mix(wall_*(d.x<0.?.7:.35),room,inner),wood*1.7*(1.-.35*step(.86,fract(c.x*18.))*fine),board),door_);
+          near_=mix(near_,mix(wood*1.5,pale,bricks),beam_);
+          float loft_=WITHIN(c.x,.075)*BAND(c.y,.76,.88)*shop*gate_;
+          near_=mix(near_,float3(.03,.026,.024),loft_);
+          near_*=(1.+.1*BAND(c.y,.965,1.1)-.17*BAND(c.y,.93,.965)*up)*base_;
+          paint=mix(paint*mix(.82,.88,bricks),near_,far);
         }else if(kind==17){
           // Small waves.
           float wave=sin(p.x*.9+sin(p.y*.37)*2.)*sin(p.y*1.3+sin(p.x*.21)*2.);
