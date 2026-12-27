@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
-import {castleKit,WATER} from './kit.js'
+import {castleKit,WATER,within} from './kit.js'
 import {CLOSE,NEAR,plan,SIDE,survey} from './survey.js'
 import {air as airs,daylight,dome as heavens,haze} from '../daylight.js'
 
@@ -68,7 +68,7 @@ if(uLamps>.8&&kind!=15.&&kind!=16.&&kind!=13.){
   float near_=1.-smoothstep(.62,.95,max(rim.x,rim.y)),wall=smoothstep(.95,.5,abs(face.y));
   glowed+=ink*vec3(1.,.62,.3)*near_*wall*(kind==14.?.12:1.)*(.5*exp(-max(up,0.)/9.)+.26*exp(-max(up,0.)/34.))*(.75+.5*soft(vec2(vWall.x*.16,2.)));
 }`
-const leafy=`if(kind==14.){vec3 look_=normalize(vAt-cameraPosition);reflectedLight.directDiffuse+=ink*directionalLights[0].color*(.05+.22*pow(max(dot(look_,uSun),0.),3.))*air;}`
+const leafy=`if(kind==14.){vec3 look_=normalize(vAt-cameraPosition);reflectedLight.directDiffuse+=ink*directionalLights[0].color*(.01+.13*pow(max(dot(look_,uSun),0.),3.))*air;}`
 
 /** Changes a Lambert material: paint gives the colour, `lit` how much light from the sky it gets, `bend` tilts the normal. */
 function painted(uniforms,{head='',varyings='',vertex='',paint,room=false,after=''}){
@@ -195,12 +195,18 @@ export function raise(castle,buffer){
 }
 
 /** The level of the largest still water of a castle and the box around it, or null. */
-function poolOf(sheets,sea){
+function poolOf(sheets,sea,around,ground,reach){
   if(sea)return {y:sea.y,box:new T.Box3(new T.Vector3(-3000,sea.y,-3000),new T.Vector3(3000,sea.y,3000))}
   const levels=new Map(),v=new T.Vector3()
   for(const s of sheets)for(let i=0;i<s.n;i+=3)if(s.colour[i*4+3]===WATER){
     const a=s.at,k=i*3,size=Math.abs((a[k+3]-a[k])*(a[k+8]-a[k+2])-(a[k+6]-a[k])*(a[k+5]-a[k+2])),y=Math.round(a[k+1]*10)/10,l=levels.get(y)||{y:a[k+1],size:0,box:new T.Box3()}
     l.size+=size;for(let j=0;j<9;j+=3)l.box.expandByPoint(v.set(a[k+j],a[k+j+1],a[k+j+2]));levels.set(y,l)
+  }
+  // Moats of a survey are painted on the land.
+  const wet=around?.areas.filter(([kind])=>kind===1).map(([,rings])=>rings)||[],step=Math.max(3,reach/45)
+  if(wet.length)for(let x=-reach*1.5;x<reach*1.5;x+=step)for(let z=-reach*1.5;z<reach*1.5;z+=step)if(wet.some(rings=>rings.reduce((odd,ring)=>odd!==within(ring,x,z),false))){
+    const y=ground(x,z),key=Math.round(y*2)/2,l=levels.get(key)||{y,size:0,box:new T.Box3()}
+    l.size+=step*step;l.box.expandByPoint(v.set(x,y,z));levels.set(key,l)
   }
   return [...levels.values()].sort((a,b)=>b.size-a.size).find(l=>l.size>200)||null
 }
@@ -269,7 +275,7 @@ void main(){gl_FragColor=vec4(firmament(normalize(v),uHigh,uLow,uGlow,uSun,uClou
     Object.assign(material,{stencilWrite:true,stencilRef:ref,stencilFunc:func,stencilFuncMask:mask,stencilWriteMask:255,stencilFail:T.KeepStencilOp,stencilZFail:T.KeepStencilOp,stencilZPass:T.ReplaceStencilOp})
     const mesh=new T.Mesh(sheet,material);mesh.renderOrder=order;mesh.frustumCulled=false;cutting.add(mesh);counted.push(mesh)
   }
-  const pool=!small&&poolOf(sheets,castle.sea)
+  const pool=!small&&poolOf(sheets,castle.sea,around,ground,reach)
   const meshes=sheets.map(s=>{
     const g=own(new T.BufferGeometry()),add=(name,list,width,normalized)=>g.setAttribute(name,new T.BufferAttribute(list.slice(0,s.n*width),width,normalized))
     add('position',s.at,3);add('normal',s.normal,4,true);add('wall',s.uv,2);add('ink',s.colour,4,true)
