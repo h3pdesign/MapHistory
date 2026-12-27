@@ -3,6 +3,7 @@
 import {copyFile,mkdir,readFile,writeFile} from 'node:fs/promises'
 import {fileURLToPath} from 'node:url'
 import {castles3d} from '../src/castles/index.js'
+import {parts} from '../src/castles/halls.js'
 import {SIDE} from '../src/castles/survey.js'
 import {packBuilder} from './tv-maps.mjs'
 import {land,masonry,noise,sky,soil} from '../src/castles/view.js'
@@ -33,6 +34,11 @@ export async function packCastles(out){
       stages:castle.stages.map(([year,name,text])=>({year,name,text})),home:view(castle.home),
       sights:castle.sights.map(([name,at,from,up,far,year,sun])=>({name,...view([at,from,up,far]),year,sun})),
       cuts:castle.cuts.map(([name,way,place,look])=>({name,way,place,look:view(look)})),
+      parts:parts.filter(p=>p.castle===c).map(({id,sight,name,text})=>{
+        const own=rows=>{const i=rows.findIndex(row=>row[0][0]===sight);return i<0?undefined:i},at=own(castle.sights),cut=at===undefined?own(castle.cuts):undefined
+        if(at===undefined&&cut===undefined)throw Error(`No place for ${id} in ${c.id}`)
+        return {id,name,text,sight:at,cut}
+      }),
       story:castle.story||[],about:castle.about,measured:!!castle.survey,sources:castle.sources.map(s=>s[0]),
       reach:castle.reach||150,farthest:castle.farthest||1500,bright:castle.bright||.98,haze:castle.haze||.000115,air:castle.air||['#8fb4d6','#dfe3dd'],sun:castle.sun||[232,38],shade:castle.shade||undefined,field:castle.field||undefined,
       soil:{...soil,...castle.soil},fields:castle.fields??1,side:SIDE,sea:castle.sea&&{y:castle.sea.y,ink:castle.sea.ink||'#3f6470'},cutStone:castle.cutStone||undefined,cutEarth:castle.cutEarth||undefined})

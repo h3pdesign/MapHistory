@@ -1,6 +1,6 @@
-// Pictures of the castles in 3D: node scripts/castle-pictures.mjs [krak ...] [--small] [--tables] [--parts]
+// Pictures of the castles in 3D: node scripts/castle-pictures.mjs [krak ...] [--small] [--views] [--tables] [--parts]
 // Writes public/start/castle-<id>.webp (a view for the start page and the lists), public/castles/<id>.webp (the small
-// castle on the map, on a clear ground; --small makes only this one) and public/castles/tables/<id>.webp (the castle on its table in
+// castle on the map, on a clear ground; --small makes only this one, --views only the first) and public/castles/tables/<id>.webp (the castle on its table in
 // the museum, see scripts/castleTable/table.js; --tables makes only this one). --parts draws only the parts of a castle that the
 // first hall of the museum explains, public/castles/parts/<part>.webp. Needs the development packages and Playwright with Chromium.
 import {mkdir,writeFile} from 'node:fs/promises'
@@ -12,7 +12,7 @@ import {parts} from '../src/castles/halls.js'
 
 let load=createRequire(import.meta.url)
 try{load.resolve('playwright')}catch{load=createRequire('/')}
-const {chromium}=load('playwright'),[small,tables,onlyParts]=['--small','--tables','--parts'].map(flag=>process.argv.includes(flag)),root=fileURLToPath(new URL('..',import.meta.url)),wanted=process.argv.slice(2).filter(a=>!a.startsWith('--'))
+const {chromium}=load('playwright'),[small,views,tables,onlyParts]=['--small','--views','--tables','--parts'].map(flag=>process.argv.includes(flag)),root=fileURLToPath(new URL('..',import.meta.url)),wanted=process.argv.slice(2).filter(a=>!a.startsWith('--'))
 const page_='<!doctype html><meta charset="utf-8"><style>body{margin:0}#stage{position:relative;width:100vw;height:100vh}canvas{width:100%;height:100%}</style><div id="stage"></div>'
 const server=await createServer({root,logLevel:'error',server:{port:0},plugins:[{name:'blank',configureServer:s=>{s.middlewares.use('/blank-castle',(_,res)=>{res.setHeader('content-type','text/html');res.end(page_)})}}]})
 await server.listen()
@@ -30,7 +30,7 @@ async function each(jobs,draw){
     await page.close()
   }))
 }
-if(!small&&!onlyParts)await each(chosen.map(({id})=>({id,file:`public/castles/tables/${id}.webp`})),async({id})=>{
+if(!small&&!views&&!onlyParts)await each(chosen.map(({id})=>({id,file:`public/castles/tables/${id}.webp`})),async({id})=>{
   const [{castleStage},{castles3d},{setTable}]=await Promise.all([import('/src/castles/view.js'),import('/src/castles/index.js'),import('/scripts/castleTable/table.js')]),castle=await castles3d.find(c=>c.id===id).load()
   const stage=castleStage(document.querySelector('#stage'),castle,await (await fetch(`/castles/${id}.dem`)).arrayBuffer(),{small:true}),S=1300
   stage.show(false)
@@ -56,7 +56,7 @@ if(onlyParts)await each(parts.filter(p=>!wanted.length||wanted.includes(p.id)).m
   return out.toDataURL('image/webp',.8)
 })
 if(!tables&&!onlyParts)for(const {id} of chosen){
-  for(const [file,width,height,bare] of [[`public/start/castle-${id}.webp`,960,600,false],[`public/castles/${id}.webp`,960,720,true]].slice(small?1:0)){
+  for(const [file,width,height,bare] of [[`public/start/castle-${id}.webp`,960,600,false],[`public/castles/${id}.webp`,960,720,true]].slice(small?1:0,views?1:2)){
     const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1})
     page.on('pageerror',e=>console.error(e.message))
     await page.goto(base+'blank-castle')

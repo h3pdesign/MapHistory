@@ -1010,6 +1010,48 @@ final class RemoteTests: XCTestCase {
             snapshot("Experiment "+lab)
         }
     }
+    /// Things from the shelf are put together, and a spark sets them off.
+    func testCombine() {
+        var app=launch("museum/chemistry/mix")
+        let tab=app.buttons["shelf elements"].firstMatch
+        XCTAssertTrue(tab.waitForExistence(timeout:60),"the shelf")
+        focus(tab,.right,in:app)
+        remote.press(.select)
+        focus(app.buttons["take H"].firstMatch,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["chosen H"].firstMatch.waitForExistence(timeout:10),"hydrogen is on the table")
+        snapshot("Hydrogen taken from the shelf")
+        app=launch("mix/H,O")
+        let title=app.staticTexts["mixTitle"].firstMatch,spark=app.buttons["Strike a spark"].firstMatch
+        XCTAssertTrue(spark.waitForExistence(timeout:60),"the table")
+        let before=title.label
+        focus(spark,.down,in:app)
+        remote.press(.select)
+        sleep(4)
+        XCTAssertNotEqual(title.label,before,"the spark sets it off")
+        XCTAssertTrue(app.staticTexts["mixFormula"].firstMatch.exists)
+        snapshot("Hydrogen and oxygen after the spark")
+    }
+    /// From what an element does with others to the table, and on to the shelf.
+    func testElementDeeds() {
+        let app=launch("element/Na"),title=app.staticTexts["mixTitle"].firstMatch
+        let deed=app.buttons["deed"].firstMatch
+        XCTAssertTrue(deed.waitForExistence(timeout:60),"what sodium does")
+        let any=app.buttons.matching(NSPredicate(format:"identifier == 'deed' AND hasFocus == true")).firstMatch
+        for _ in 0..<8 where !any.exists {remote.press(.down)}
+        XCTAssertTrue(any.exists,"a row can be reached")
+        snapshot("The row with the focus")
+        remote.press(.select)
+        sleep(4)
+        snapshot("Where the row leads")
+        XCTAssertTrue(title.waitForExistence(timeout:30),"it leads to the table")
+        sleep(3)
+        snapshot("Sodium and a partner")
+        focus(app.buttons["mixShelf"].firstMatch,.up,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["putTogether"].firstMatch.waitForExistence(timeout:30),"back at the shelf with both")
+        snapshot("The shelf with sodium")
+    }
     func testBiology() {
         var app=launch("museum/biology")
         let surus=app.buttons["exhibit surus"].firstMatch
@@ -1430,6 +1472,37 @@ final class RemoteTests: XCTestCase {
         remote.press(.select)
         sleep(2)
         snapshot("Krak in full screen")
+    }
+    /// The museum of castles: a part of a castle in its hall, and a castle on its table.
+    func testCastleMuseum() {
+        let app=launch("museum/castles"),first=app.buttons["exhibit harlech"].firstMatch
+        XCTAssertTrue(first.waitForExistence(timeout:30))
+        focus(first,.down,in:app)
+        snapshot("Parts of a castle")
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["castlePart"].waitForExistence(timeout:30))
+        XCTAssertEqual(app.staticTexts["castlePart"].label,"Gatehouse")
+        XCTAssertTrue(app.staticTexts["The castle is being built…"].waitForNonExistence(timeout:40))
+        sleep(3)
+        snapshot("The gatehouse of Harlech")
+        remote.press(.menu)
+        XCTAssertTrue(first.waitForExistence(timeout:10))
+        let hall=app.buttons["hall 4"]
+        for _ in 0..<4 where !hall.hasFocus {remote.press(.up);usleep(300_000)}
+        focus(hall,.right,in:app)
+        remote.press(.select)
+        sleep(2)
+        snapshot("The great age of castles")
+        remote.press(.down)
+        sleep(1)
+        remote.press(.down)
+        sleep(1)
+        snapshot("A castle on its table")
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Story"].waitForExistence(timeout:20))
+        // A cut shows a part too.
+        let cut=launch("castles/bodiam/building")
+        XCTAssertEqual(cut.staticTexts["castlePart"].waitForExistence(timeout:30) ? cut.staticTexts["castlePart"].label:"","Building site")
     }
     /// The gallery of the castles leads to each of them.
     func testCastleGallery() {

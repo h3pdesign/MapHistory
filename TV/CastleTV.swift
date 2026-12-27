@@ -8,7 +8,9 @@ struct CastleTV: View {
     @AppStorage("languageDE") private var de=Lang.preferred
     private var tr:Lang {Lang(de:de)}
     private let id:String
-    init(_ id:String) {self.id=id}
+    /// The part that the museum of castles sent us to.
+    private let part:String?
+    init(_ id:String,part:String?=nil) {self.id=id;self.part=part}
 
     var body: some View {
         Workspace(full:full) {
@@ -31,6 +33,12 @@ struct CastleTV: View {
             CastleField(scene:scene,crosshair:full && scene?.turning==false,tr:tr)
                 .overlay(alignment:.topTrailing) {
                     if let scene,let i=scene.chosen,let item=scene.model?.items[i] {CastleCard(scene:scene,item:item,interactive:!full,tr:tr).padding(28).padding(.top,full ? 30:0)}
+                    else if let part=scene?.part {
+                        Card {
+                            Text(tr(part.name)).font(.story(32)).accessibilityIdentifier("castlePart")
+                            Text(tr(part.text)).font(.small).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)
+                        }.frame(width:500).padding(28).padding(.top,full ? 30:0)
+                    }
                 }
                 .overlay(alignment:.bottom) {if full {Hint(text:hint)}}
                 .mapRemote(full) { x,y in scene?.turn(x*18,-y*8) } select: {
@@ -47,7 +55,7 @@ struct CastleTV: View {
             scene?.tick(dt,input)
         }
         .onAppear {
-            if scene==nil {scene=CastleScene(id)}
+            if scene==nil {scene=CastleScene(id);if let part {scene?.show(part:part)}}
             scene?.open()
             if let plan=scene?.plan {Music.shared.set(Music.Scene(area:"U",from:plan.years[0],to:plan.years.last!))}
             #if DEBUG
