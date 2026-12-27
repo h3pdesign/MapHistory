@@ -1,6 +1,7 @@
 import {pave,surveyed} from './survey.js'
 import {drum,face,mason} from './facade.js'
 import {arc,ASHLAR,frame,GLASS,LEAVES,PLAIN,PLASTER,SLATE,WATER} from './kit.js'
+import {gallery} from './potsdamPark.js'
 
 // Drawn by hand after photographs, on the measured plan. P(u, v): metres to the east along the garden front and to the south,
 // from the middle of the oval hall. Palace, colonnade and terraces mirror each other east and west.
@@ -18,6 +19,7 @@ const INNER=smooth([[33.6,-22.7],[33.3,-27],[32.2,-31.5],[30.3,-36.2],[27.4,-41]
 // The court with its colonnade, and the strip before the garden front.
 const COURT=[...OUTER,...mirror(OUTER),[-33,-13],[33,-13]].map(q=>P(...q)),TERRACE=[[-90,-11],[90,-11],[90,16],[-90,16]].map(q=>P(...q))
 function more(k,ground,p,data){
+  gallery(k,168.8,32.1,2.5)
   pave(data,COURT)
   for(let i=0;i<6;i++)pave(data,[...mirror(EDGE),...EDGE].map(([u,v])=>[u,v+i*STEP]).concat([[78.6,i<5?EDGE[7][1]+(i+1)*STEP-5:176],[2,i<5?EDGE[0][1]+(i+1)*STEP-5:176],[-2,i<5?EDGE[0][1]+(i+1)*STEP-5:176],[-78.6,i<5?EDGE[7][1]+(i+1)*STEP-5:176]]).map(q=>P(...q)))
   k.using({ink:WALL,kind:PLASTER},()=>{palace(k);k.using({loose:true},()=>garden(k,ground))})
@@ -186,23 +188,17 @@ function garden(k,ground){
     for(let i=0;i<12;i++){const a=(i+.5)*30/57.2958,d=30.5,p=[x+Math.sin(a)*d,z-Math.cos(a)*d],g=ground(...p);stone(()=>{k.cone(...p,1.35,1.25,g-.4,g+.35,14);k.cone(...p,.75,.65,g+.35,g+1.5,14);k.cone(...p,.85,.85,g+1.5,g+1.66,14)},'#d9d4c6');figure(p[0],g+1.66,p[1],2.3,{ink:'#ece8de',turn:i*30+195,arm:i%3===0});if(i%2===0)figure(p[0]+.5,g+1.66,p[1]+.3,1.2,{ink:'#ece8de',turn:i*30+195});const b=arc(x,z,34,i*30+7,i*30+23,4);loose('#d5cfc0',PLAIN,()=>k.band(b,0,k.lengthOf(b),-.5,0,g-.3,g+.5,{closed:false}))}
     for(const s of [-1,1]){const [a,b]=P(62*s,189),g=ground(a,b);stone(()=>{k.box(frame(a,b),1.9,1.9,g-.4,g+.5);k.box(frame(a,b),1.2,1.2,g+.5,g+2)},'#d9d4c6');k.using({ink:'#c7a79a',kind:PLAIN},()=>k.column(a,b,.36,g+2,g+6.4,{n:14}));figure(a,g+6.4,b,1.3,{ink:'#ece8de',turn:180})}
   })
-  // The Picture Gallery in the east: tall windows with marbles between them, a small dome over the middle.
-  {const y=ground(170,44)+1,list=[[[128.3,41.3],[142.8,40.3],3],[[143.8,41.2],[148.8,40.9],1],[[149.7,40],[163.5,39.1],3],[[176.6,38.4],[190.8,37.6],3],[[191.8,38.4],[196.8,38.1],1],[[197.7,37.2],[211.8,36.4],3],[[164.5,40.2],[168.2,41],1],[[168.2,41],[172,40.8],1],[[172,40.8],[175.7,39.6],1]]
-    for(const [a,b,n] of list){const f=face(a,b),e=f.long/n;m.dress(f,[[y,Array.from({length:n},(_,i)=>(i+.5)*e),{n:1,w:Math.min(2.1,f.long-.8),h:4.9,kind:'round',over:true,ink:STONE}]]);loose(STONE,PLAIN,()=>{block(f,0,f.long,y+6,y+6.35,.3);block(f,0,f.long,y-1.6,y-.5,.12)});if(n>1)for(let i=0;i<=n;i++){const u=Math.max(.6,Math.min(f.long-.6,i*e)),[x,z]=f.at(u,.55);stone(()=>k.box(frame(x,z,f.turn),.8,.8,y-1.6,y),'#d9d4c6');figure(x,y,z,2.1,{ink:'#ece8de',turn:f.turn+90,arm:i%2>0})}}
-    const [x,z]=[169.6,33],q=[[4.6,13.6],[4.2,15],[3.2,16.2],[1.8,17],[.8,17.3]];k.using({ink:COPPER,kind:PLAIN},()=>q.slice(1).forEach(([r,h],i)=>k.cone(x,z,q[i][0],r,q[i][1],h,28)));loose(STONE,PLAIN,()=>k.cone(x,z,.9,.8,17.2,18.5,12));loose('#d9a93a',PLAIN,()=>{k.cone(x,z,.9,.2,18.5,19.1,12);k.cone(x,z,.15,.4,19.1,19.6,8);k.cone(x,z,.4,.05,19.6,20.3,8)})}
-  // The tomb of the king, where he wished to lie beside his dogs.
-  {const [x,z]=P(74.5,8.6);k.using(story(['Grave of Frederick II','Grab Friedrichs II.'],['He wanted to lie here beside his dogs. That wish came true only on 17 August 1991, 205 years after his death.','Hier wollte er neben seinen Hunden liegen. Erst am 17. August 1991 ging der Wunsch in Erfüllung, 205 Jahre nach seinem Tod.']),()=>stone(()=>{for(let i=0;i<4;i++)k.box(frame(...P(74.5+i*1.6,8.6),90),1.9,.9,10.2,10.48)},'#b5ae9f'))}
 }
 const wide=(i)=>[...mirror(EDGE),...EDGE].map(([u,v])=>[u,v+i*STEP-(i>4?9.5:i>3?6.8:4.3)])
 export const castle=surveyed({
-  id:'sanssouci',name:['Sanssouci','Schloss Sanssouci'],place:['Germany','Deutschland'],spot:[13.0386,52.4042],zero:40,survey:170,park:60,office:'bb',
+  id:'sanssouci',region:'potsdam',name:['Sanssouci','Schloss Sanssouci'],place:['Germany','Deutschland'],spot:[13.0386,52.4042],zero:40,survey:170,park:60,office:'bb',
   look:{wall:['#dfb35c',PLASTER],trim:'#c9bfaa',chimneys:false,parts:[
     [0,0,{skip:true}],[45,-13,{skip:true}],[-70,-5,{skip:true}],[52,-1,{skip:true}],[-75,7,{skip:true}],
-    [170,30,{windows:null,name:['Picture Gallery','Bildergalerie'],text:['Built from 1755 to 1764 by Johann Gottfried Büring for the paintings of the king. It is among the oldest museum buildings that still stand.','1755 bis 1764 von Johann Gottfried Büring für die Gemälde des Königs erbaut. Sie gehört zu den ältesten erhaltenen Museumsbauten.']}]
+    [170,30,{skip:true}]
   ]},
   more,level:[[COURT,10.5],[TERRACE,10.32],...LEVELS.slice(1).map((y,i)=>[[...wide(i),...(i<5?wide(i+1).reverse():[[78.6,170],[-78.6,170]])].map(q=>P(...q)),y])],
   clear:(x,z)=>{const u=(x+11.1)*C-(z-8.4)*S,v=(x+11.1)*S+(z-8.4)*C;return Math.abs(u)<80&&v>-60&&v<232||Math.abs(u)<90&&v>-25&&v<10},
-  about:['Plan, heights, terraces and ground come from the official 3D survey of today. Palace, colonnade, terraces and fountain are drawn by hand after photographs and the aerial picture, to about half a metre. The windows of the side wings are estimated. Figures and ornament are simplified. The Picture Gallery is simplified. The inside is not shown.','Grundriss, Höhen, Terrassen und Gelände stammen aus der amtlichen 3D-Vermessung von heute. Schloss, Kolonnade, Terrassen und Fontäne sind von Hand nach Fotografien und dem Luftbild gezeichnet, auf etwa einen halben Meter genau. Die Fenster der Seitenflügel sind geschätzt. Figuren und Schmuck sind vereinfacht. Die Bildergalerie ist vereinfacht. Das Innere fehlt.'],
+  about:['Plan, heights, terraces and ground come from the official 3D survey of today. Palace, colonnade, terraces and fountain are drawn by hand after photographs and the aerial picture, to about half a metre. The windows of the side wings are estimated. Figures and ornament are simplified. The inside is not shown.','Grundriss, Höhen, Terrassen und Gelände stammen aus der amtlichen 3D-Vermessung von heute. Schloss, Kolonnade, Terrassen und Fontäne sind von Hand nach Fotografien und dem Luftbild gezeichnet, auf etwa einen halben Meter genau. Die Fenster der Seitenflügel sind geschätzt. Figuren und Schmuck sind vereinfacht. Das Innere fehlt.'],
   stages:[[2025,['Today','Heute'],['The palace above its six terraces, with the side wings of 1840 to 1842.','Das Schloss über seinen sechs Terrassen, mit den Seitenflügeln von 1840 bis 1842.']]],
   home:[[-6,2,60],168,17,190],
   sights:[[['Garden front','Gartenfront'],[-9,14,14],172,8,46],[['Oval hall','Ovaler Saal'],[-10.5,16,12],180,10,28],[['Court of honour','Ehrenhof'],[-13,13,-18],4,16,75],[['Colonnade','Kolonnade'],[16,14,-30],290,8,34],[['Terraces','Terrassen'],[-4,2,90],155,20,150],[['Great fountain','Große Fontäne'],[2,-2,205],185,14,90],[['From above','Von oben'],[-8,0,60],180,50,330]],

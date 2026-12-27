@@ -208,7 +208,8 @@ export function createCastles(leave){
   function tellPart(item){
     told.hidden=!item
     if(!item)return
-    told.replaceChildren(label(button('castleShut',()=>{stage.select(null);told.hidden=true},icon(X)),t('Close','Schließen')),make('strong','',of(item.name)),item.text&&make('p','',of(item.text)),...item.castle?[make('div','castleActions',button('',()=>{leaving();show(item.castle)},t('Open this castle','Diese Burg öffnen')))]:[])
+    const other=castles3d.find(c=>c!==entry&&(c===item.castle||c.id===item.castle))
+    told.replaceChildren(label(button('castleShut',()=>{stage.select(null);told.hidden=true},icon(X)),t('Close','Schließen')),make('strong','',of(item.name)),item.text&&make('p','',of(item.text)),...other?[make('div','castleActions',button('',()=>{leaving();show(other)},t(`Open ${other.name[0]}`,`${other.name[1]} öffnen`)))]:[])
   }
 
   const outward=([text,href])=>Object.assign(make('a','',text,icon(ArrowUpRight)),{href,target:'_blank',rel:'noopener'})
@@ -234,7 +235,7 @@ export function createCastles(leave){
       castle?.cuts.length&&make('div','castleSights',...castle.cuts.map(c=>button('',()=>{shown();setCut(c)},icon(Scissors),of(c[0])))),
       castle?.story&&make('div','castleStory',...castle.story.map(p=>make('p','',of(p)))),
       make('div','castleActions',button('',()=>openLink('#history?area=ã'),icon(Globe),t('Castles on the map','Burgen auf der Karte')),...(castle?.themes||[]).map(([area,name])=>button('',()=>openLink('#history?area='+area),icon(MapIcon),of(name)))),
-      castle&&make('details','',make('summary','',t('How exact is this?','Wie genau ist das?')),make('p','',of(castle.about)),make('p','',alpine[entry.id]?t('Mountains, valleys and lakes out to 70 km have their measured heights, from the Copernicus elevation model. Woods, meadows, rock, snow and water lie where satellite pictures of 2021 show them; single trees and the fine drawing of the rock are made up.','Berge, Täler und Seen bis in 70 km Entfernung haben ihre gemessenen Höhen, aus dem Höhenmodell Copernicus. Wald, Wiesen, Fels, Schnee und Wasser liegen dort, wo Satellitenbilder von 2021 sie zeigen; einzelne Bäume und die feine Zeichnung der Felsen sind erfunden.'):castle.survey?t('Beyond the garden the land follows the Copernicus elevation model; its fields and trees are made up.','Jenseits des Gartens folgt das Land dem Höhenmodell Copernicus, Felder und Bäume darauf sind erfunden.'):t('The land around follows the Copernicus elevation model. Its fields, trees and rocks are made up, and so are colours, people and tents.','Das Land ringsum folgt dem Höhenmodell Copernicus. Felder, Bäume und Felsen darauf sind erfunden, ebenso Farben, Menschen und Zelte.')),make('p','',t('The sun stands where it can stand at that hour in the course of the year. The lamps at the walls and the lit windows are made up.','Die Sonne steht dort, wo sie zu dieser Stunde im Lauf des Jahres stehen kann. Die Lampen an den Mauern und die hellen Fenster sind erfunden.')),make('p','castleSources',t('Sources: ','Quellen: '),...[...castle.sources,...alpine[entry.id]?[['ESA WorldCover 2021, contains modified Copernicus Sentinel data, CC BY 4.0','https://esa-worldcover.org/'],['Copernicus DEM GLO-30, DLR e.V. and Airbus Defence and Space','https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM']]:[]].flatMap((s,i)=>[i?', ':'',outward(s)]))),
+      castle&&make('details','',make('summary','',t('How exact is this?','Wie genau ist das?')),make('p','',of(castle.about)),make('p','',alpine[entry.id]?t('Mountains, valleys and lakes out to 70 km have their measured heights, from the Copernicus elevation model. Woods, meadows, rock, snow and water lie where satellite pictures of 2021 show them; single trees and the fine drawing of the rock are made up.','Berge, Täler und Seen bis in 70 km Entfernung haben ihre gemessenen Höhen, aus dem Höhenmodell Copernicus. Wald, Wiesen, Fels, Schnee und Wasser liegen dort, wo Satellitenbilder von 2021 sie zeigen; einzelne Bäume und die feine Zeichnung der Felsen sind erfunden.'):castle.region?t('From the New Palace to Glienicke, 7 by 4 km, land, waters, ways, trees and houses come from the survey of the state and OpenStreetMap. Beyond, the land follows the Copernicus elevation model, and its fields and trees are made up.','Vom Neuen Palais bis Glienicke, auf 7 mal 4 km, stammen Gelände, Gewässer, Wege, Bäume und Häuser aus der Vermessung des Landes und von OpenStreetMap. Jenseits davon folgt das Land dem Höhenmodell Copernicus, Felder und Bäume darauf sind erfunden.'):castle.survey?t('Beyond the garden the land follows the Copernicus elevation model; its fields and trees are made up.','Jenseits des Gartens folgt das Land dem Höhenmodell Copernicus, Felder und Bäume darauf sind erfunden.'):t('The land around follows the Copernicus elevation model. Its fields, trees and rocks are made up, and so are colours, people and tents.','Das Land ringsum folgt dem Höhenmodell Copernicus. Felder, Bäume und Felsen darauf sind erfunden, ebenso Farben, Menschen und Zelte.')),make('p','',t('The sun stands where it can stand at that hour in the course of the year. The lamps at the walls and the lit windows are made up.','Die Sonne steht dort, wo sie zu dieser Stunde im Lauf des Jahres stehen kann. Die Lampen an den Mauern und die hellen Fenster sind erfunden.')),make('p','castleSources',t('Sources: ','Quellen: '),...[...castle.sources,...alpine[entry.id]?[['ESA WorldCover 2021, contains modified Copernicus Sentinel data, CC BY 4.0','https://esa-worldcover.org/'],['Copernicus DEM GLO-30, DLR e.V. and Airbus Defence and Space','https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM']]:[]].flatMap((s,i)=>[i?', ':'',outward(s)]))),
       others.length&&make('h3','',t('Next in this hall','Als Nächstes in diesem Saal')),
       others.length&&make('div','castleTiles',...others.map(c=>button('',()=>{leaving();show(c)},Object.assign(new Image(),{src:c.picture,alt:'',loading:'lazy'}),make('strong','',of(c.name)),make('small','',of(c.place))))),
       make('div','castleActions',button('',()=>{leaving();gallery(room.id)},icon(Landmark),t(`Hall ${room.number}: `,`Saal ${room.number}: `)+of(room.title)),button('',()=>{leaving();gallery()},icon(LayoutGrid),t('All castles','Alle Burgen')))].filter(Boolean))
@@ -246,8 +247,19 @@ export function createCastles(leave){
     if(sight?.[5]&&sight[5]!==year){halt();setYear(sight[5])}
     stage?.setSun(sight?.[6])
     stage?.look(sight?sight.slice(1,5):castle.home)
+    // A palace in the park of all of them tells what it is and opens its own page.
+    const there=castles3d.find(c=>c.id===sight?.[7])
+    tellPart(there&&{name:there.name,text:there.about,castle:there.id})
   }
   function clear(){halt();stage?.dispose();stage=null;labels=[];lights.hidden=true;names.replaceChildren();told.hidden=true}
+  /** Sets the castles that share their land with this one around it. Without them it stands alone, as others do. */
+  async function withRegion(mine,buffer){
+    try{
+      const {loadRegion,settle}=await import('./castles/regionView.js'),data=await loadRegion(castle,buffer,{small:innerWidth<=900})
+      if(mine!==asked||!stage)return
+      stage.join(data,settle);drawNames()
+    }catch(e){console.warn(e)}
+  }
   async function show(next,at){
     const mine=++asked
     if(entry!==next){clear();castle=null;cut=null}
@@ -269,7 +281,14 @@ export function createCastles(leave){
       try{
         stage=castleStage(view,castle,buffer,{small:innerWidth<=900,onPick:tellPart,onMove:placeNames,beyond:far})
         stage.canvas.setAttribute('aria-label',t(`Model of ${castle.name[0]}. Drag to turn, two fingers or the wheel to come closer.`,`Modell von ${castle.name[1]}. Ziehen zum Drehen, zwei Finger oder Mausrad für nah und fern.`))
-        stage.setYear(year);stage.setTime(light);wait.hidden=true;view.style.backgroundImage=''
+        stage.setYear(year);stage.setTime(light)
+        // The whole region waits for its palaces. A single palace shows at once, and the others follow.
+        const others=castle.region&&withRegion(mine,buffer)
+        if(others&&!castle.survey){
+          wait.textContent=t('The palaces and the park are being built…','Die Schlösser und der Park werden gebaut…')
+          await others;if(mine!==asked||!stage)return
+        }
+        wait.hidden=true;view.style.backgroundImage=''
         drawSwitches();drawLights();drawNames()
       }catch(e){
         console.warn(e)
