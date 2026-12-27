@@ -337,6 +337,7 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
     mark()
     list.append(...buttons)
     api.playable?.(file,id=>buttons.find(b=>b.campaign?.days?.join()===file+','+id)?.click())
+    api.playable?.('journey',id=>buttons.find(b=>b.campaign?.id===id)?.click())
     const sides=offers.flatMap(([c,map])=>map.sides(c)).filter(([,name],i,all)=>all.findIndex(s=>s[1]===name)===i)
     key.append(...sides.map(([colour,...name])=>{const s=make('span',name[german]);s.style.setProperty('--tone',colour);return s}))
     const kinds=new Set(offers.flatMap(([c])=>c.routes.map(r=>r.kind)))

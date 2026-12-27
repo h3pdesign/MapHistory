@@ -1515,6 +1515,16 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     if(playable.has(file))playable.get(file)(voyage)
     else awaited={file,id:voyage,area:id}
   }
+  // A theme with one of its campaigns or people chosen in the panel. kind is what the map registers with api.playable.
+  async function openPart(id,kind,key){
+    if(!areas.some(a=>a.id===id))return
+    search.value=''
+    playable.delete(kind)
+    awaited={file:kind,id:key,area:id}
+    area.value=id
+    await enter()
+    if(awaited?.file===kind&&playable.has(kind)){awaited=null;playable.get(kind)(key)}
+  }
   // New words from outside, for which the filters of an earlier search no longer hold.
   let sought=false
   function find(words){
@@ -1561,7 +1571,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       await wall?.()
     }
   }
-  return {render,bookmark,stop,sifting,foundRoute:()=>!!trail,wallPlace,closePages,find,openYears,openDays,openEvent,openGallery,openHistorians,offerDays,setMap,playDays:days.open,
+  return {render,bookmark,stop,sifting,foundRoute:()=>!!trail,wallPlace,closePages,find,openYears,openDays,openPart,openEvent,openGallery,openHistorians,offerDays,setMap,playDays:days.open,
     // The buttons of another map follow, and what this one played ends.
     renewDays(){playable.clear();days.close()},offerStages,limitStages:stages.limit,home,years:span,showRoutes,showRoads,noRoutes:()=>!allRoutes.checked,noRoads:()=>!allRoads.checked,europeRoads:()=>europeRoads.checked,rails:()=>allRails.checked,ice:frost.years,moon,faiths:()=>({protestant:protestants.checked,catholic:catholics.checked}),noSmall:()=>!smallTowns.checked,noSagas,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
     setYears,only,closeCard,open(...event){visible=true;if(event[0])return openEvent(...event);if(scope.length){home();filter()}else enter()},close(){stop();halt();gallery?.close();closeOrders();visible=false;awaited=null;stages.close();days.close();offerStages(null);version++;closeCard()}}
