@@ -144,7 +144,7 @@ const rows=[
   ['amalienborg','castlesDenmark','Amalienborg','Schloss Amalienborg',1750,1900,12.59312,55.68408,125,12.589,55.6819,12.597,55.6863],
   ['frederiksberg','castlesDenmark','Frederiksberg Palace','Schloss Frederiksberg',1699,1900,12.52525,55.67186,131,12.5184,55.6686,12.5312,55.6758],
   ['clausholm','castlesDenmark','Clausholm Castle','Schloss Clausholm',1693,1900,10.17002,56.3847,150,10.1575,56.3778,10.1825,56.3916],
-  ['ledreborg','castlesDenmark','Ledreborg','Schloss Ledreborg',1739,1900,11.9431,55.6137,200,11.9338,55.6079,11.9582,55.6217],
+  ['ledreborg','castlesDenmark','Ledreborg','Schloss Ledreborg',1739,1900,11.95029,55.60544,200,11.9381,55.5985,11.9625,55.6123],
   ['hesselagergaard','castlesDenmark','Hesselagergård','Schloss Hesselagergård',1538,1900,10.76366,55.15848,70,10.7516,55.1516,10.7758,55.1654],
   ['broholm','castlesDenmark','Broholm','Schloss Broholm',1642,1900,10.72793,55.13717,91,10.7156,55.1348,10.7398,55.1486],
   ['riberhus','castlesDenmark','Riberhus','Riberhus',1115,1175,8.75635,55.3307,110,8.7412,55.3256,8.7654,55.3394],
