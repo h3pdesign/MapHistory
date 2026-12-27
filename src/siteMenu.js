@@ -10,7 +10,7 @@ export const groups=[
     [History,links.history,['History of the World','Weltgeschichte']],[Compass,links.expeditions,['Expeditions','Expeditionen']],[Swords,links.battles,['Battles','Schlachten']],
     [Mountain,links.maps,['Regional maps in 3D','Regionale Karten in 3D']],[Microscope,links.research,['Research','Forschung']]]],
   [['Models in 3D','Modelle in 3D'],[
-    [Boxes,links.models,['All models','Alle Modelle']],[Ship,links.ships,['Ships, aircraft and armies','Schiffe, Flugzeuge und Armeen']],[Castle,links.castles,['Castles','Burgen']],
+    [Boxes,links.models,['All models','Alle Modelle']],[Ship,links.ships,['Ships, vehicles and armies','Schiffe, Fahrzeuge und Armeen']],[Castle,links.castles,['Castles','Burgen']],
     [Building2,'#rome-3d',['Ancient Rome','Das antike Rom']],[Landmark,'#athens-3d',['Ancient Athens','Das antike Athen']],[Church,'#paris-3d',['Paris before 1789','Paris vor 1789']],
     [Cog,links.history+'?specials=running',['Machines at work','Maschinen in Bewegung']],[Moon,links.moon,['Fly to the Moon','Zum Mond fliegen']],[Globe,links.zeppelins,['Zeppelin flyovers','Zeppelinflüge']]]],
   [['Wars and powers','Kriege und Mächte'],[

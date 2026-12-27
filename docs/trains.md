@@ -1,6 +1,6 @@
 # Trains in the register
 
-The register [Ships, aircraft and armies](https://h3pdesign.github.io/MapHistory/#ships?part=trains) holds 37 famous trains, from Locomotion No. 1 of 1825 to the Fuxing of today: 21 steam locomotives, 8 with diesel or petrol engines and 8 electric ones. Each is a model on a piece of track, with facts, a short story and sources in English and German. **Engine** starts it: the whistle blows, wheels and rods turn, and the engine is heard. Stephenson's Rocket has [a page of its own](https://h3pdesign.github.io/MapHistory/#history?specials=rocket-engine), and railway guns stand among the guns.
+The register [Ships, vehicles and armies](https://h3pdesign.github.io/MapHistory/#ships?part=trains) holds 37 famous trains, from Locomotion No. 1 of 1825 to the Fuxing of today: 21 steam locomotives, 8 with diesel or petrol engines and 8 electric ones. Each is a model on a piece of track, with facts, a short story and sources in English and German. **Engine** starts it: the whistle blows, wheels and rods turn, and the engine is heard. Stephenson's Rocket has [a page of its own](https://h3pdesign.github.io/MapHistory/#history?specials=rocket-engine), and railway guns stand among the guns.
 
 ## Files
 
