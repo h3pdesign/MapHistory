@@ -4,6 +4,7 @@ import {fields,halls,within} from './scienceData.js'
 import {labs,labsIn} from './scienceLabs.js'
 import {formula,raised} from './formula.js'
 import {hall} from './museum.js'
+import './astronomers.css'
 import {benches} from './workshop/list.js'
 import {exhibits,exhibitsIn} from './exhibits/list.js'
 
@@ -26,6 +27,13 @@ export function doors(rows,paint,enter){
   return make('section','sciPlan',make('h2','',t('Ten halls','Zehn Säle')),make('p','',t('Each field has a hall with experiments, measurements and its whole collection. Atoms have a hall of their own.','Jedes Gebiet hat einen Saal mit Experimenten, Messungen und seiner ganzen Sammlung. Die Atome haben einen eigenen Saal.')),
     make('div','',halls.map(field=>paint(button('sciDoor',()=>enter(field.id),createElement(field.icon),make('span','sciNo',numberOf(field)),
       make('strong','',of(field.name)),make('small','',tries(labsIn(field.id).length)+' · '+t(`${rows.filter(row=>within(row,field.id)).length} entries`,`${rows.filter(row=>within(row,field.id)).length} Einträge`))),field))))
+}
+// Those whose portraits hang at the door of the hall of astronomers.
+const eight=['hipparchus','ulughbeg','copernicus','tycho','galileo','cherschel','leavitt','hubble']
+/** The way to the great astronomers (src/astronomers.js). */
+export function starDoor(enter){
+  return button('starDoor',enter,make('span','',make('strong','',t('The great astronomers','Die großen Astronomen')),make('small','',t('From Hipparchus to Vera Rubin: 39 lives with portraits, maps of their places, their discoveries and their instruments to use.','Von Hipparchos bis Vera Rubin: 39 Leben mit Porträts, Karten ihrer Orte, ihren Entdeckungen und ihren Instrumenten zum Benutzen.')),make('b','',t('Enter','Eintreten'),createElement(ArrowRight))),
+    make('span','',eight.map(id=>Object.assign(make('img'),{src:`./science/people/${id}.webp`,alt:'',loading:'lazy',decoding:'async',width:384,height:480}))))
 }
 /** The way into the open lab: a card for each bench. */
 export function workshop(paint,enter){
@@ -123,12 +131,13 @@ const FIRST=6
  * The hall of a field. rows are its entries, measured what is known of how they were found, board(row) gives [picture,year,title].
  * Gives back the hall and the end of its experiment.
  */
-export function hallOf(field,{rows,measured,view,open,enter,rests,openLab,openExhibit}){
+export function hallOf(field,{rows,measured,view,open,enter,rests,openLab,openExhibit,enterSky}){
   const at=halls.indexOf(field),own=labsIn(field.id),bench=table(rests),entries=rows.filter(row=>measured[row[0]+' '+row[1]])
   const el=hall({number:at+1,title:of(field.name),dates:tries(own.length)+' · '+t(`${rows.length} entries`,`${rows.length} Einträge`),text:of(field.text),light:false})
   el.classList.add('sciHall')
   // Its wall comes from the colour of the field, as on the plan.
   el.style.removeProperty('--wall')
+  if(field.id==='astronomy')el.append(starDoor(enterSky))
   const more=button('sciOwn',()=>openLab(chosen),createElement(FlaskConical),t('About this discovery','Zu dieser Entdeckung'))
   let chosen
   const chips=own.map(lab=>button('',()=>pick(lab,true),lab.space?make('small','','3D'):null,of(lab.title)))

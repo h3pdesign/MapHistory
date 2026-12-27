@@ -163,3 +163,20 @@ test('every exhibit stands in a hall, belongs to an entry and can be opened',asy
     assert.equal(typeof (await load())[id],'function',id)
   }
 })
+
+test('every astronomer has texts, places on a map, known events, instruments and friends',async()=>{
+  const read=async name=>JSON.parse(await readFile(new URL('../public/science/'+name,import.meta.url),'utf8'))
+  const {licences,people}=await read('astronomers.json'),maps=await read('astronomers-maps.json'),{rows}=await read('science.json'),known=new Set(rows.map(row=>row[0]+' '+row[1])),ids=new Set(people.map(([id])=>id))
+  const portraits=new Set(await readdir(new URL('../public/science/people/',import.meta.url)))
+  assert.equal(ids.size,people.length)
+  assert.equal(portraits.size,people.filter(person=>person.at(-1)).length)
+  for(const person of people){
+    const [id,,,,,room]=person,[places,events,instruments,others,sources,portrait]=person.slice(-6)
+    assert.ok(room>=1&&room<=6&&person.slice(7,11).every(Boolean)&&places.length&&sources.length,id)
+    assert.equal(maps[id][1].length,places.length,id)
+    for(const [year,title,,,entry] of events)assert.ok(!entry||known.has(year+' '+title),`${id}: ${year} ${title}`)
+    for(const lab of instruments)assert.ok(labs.some(own=>own.id===lab),`${id}: ${lab}`)
+    for(const [other] of others)assert.ok(ids.has(other),`${id}: ${other}`)
+    if(portrait)assert.ok(portraits.has(id+'.webp')&&licences[portrait[2]],id)
+  }
+})

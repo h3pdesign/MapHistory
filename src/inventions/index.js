@@ -8,6 +8,7 @@ const files={
   sphere:()=>import('./sphere.js'),sextant:()=>import('./sextant.js'),chronometer:()=>import('./chronometer.js'),gin:()=>import('./gin.js'),highwheel:()=>import('./highwheel.js'),xray:()=>import('./xray.js'),marconi:()=>import('./marconi.js'),baird:()=>import('./baird.js'),
   // Instruments of the science museum
   telescope:()=>science('buildTelescope',[-32,14,1]),microscope:()=>science('buildMicroscope',[24,14,1]),
+  reflector:()=>import('../observatory/reflector.js'),fakhri:()=>import('../observatory/fakhri.js'),
   // Computers, with the helps of panels.js
   abacus:()=>import('./abacus.js'),pascaline:()=>import('./pascaline.js'),difference:()=>import('./difference.js'),tabulator:()=>import('./tabulator.js'),z3:()=>import('./z3.js'),
   bombe:()=>import('./bombe.js'),colossus:()=>import('./colossus.js'),eniac:()=>import('./eniac.js'),baby:()=>import('./baby.js'),transistor:()=>import('./transistor.js'),
@@ -40,6 +41,8 @@ export const looks={
   baird:['The principle of Baird’s transmitter with a disc of thirty holes and the doll he used for tests. How the parts stand is estimated.','Das Prinzip von Bairds Sender mit einer Scheibe mit dreißig Löchern und der Puppe seiner Versuche. Die Anordnung der Teile ist geschätzt.'],
   telescope:['Galileo’s telescope of about 1610, covered with leather, one year or two after this patent application. The stand is made up.','Galileis mit Leder bezogenes Fernrohr von etwa 1610, ein bis zwei Jahre nach diesem Patentantrag. Der Ständer ist erfunden.'],
   microscope:['Robert Hooke’s microscope after the plate in his book of 1665, much later than the first ones. No early one from 1590 is known for certain.','Robert Hookes Mikroskop nach der Tafel in seinem Buch von 1665, viel jünger als die ersten. Ein sicheres Stück von 1590 ist nicht bekannt.'],
+  reflector:['Drawn after the telescope Newton gave to the Royal Society in 1671 and a replica of it, about eight times as large. Small parts are estimated.','Nach dem Fernrohr, das Newton 1671 der Royal Society gab, und einem Nachbau davon, etwa achtfach vergrößert. Kleine Teile sind geschätzt.'],
+  fakhri:['Reconstruction. Only the lower part of the arc in the rock is preserved. Its radius of 40 metres is measured, the round building with three storeys follows the foundations and reports, its ornaments are made up.','Rekonstruktion. Erhalten ist nur der untere Teil des Bogens im Fels. Sein Radius von 40 Metern ist gemessen, der runde Bau mit drei Stockwerken folgt den Grundmauern und Berichten, sein Schmuck ist erfunden.'],
   abacus:['A Chinese abacus with two beads above the bar and five below, a form that was common for centuries. Sizes are estimated.','Ein chinesischer Abakus mit zwei Kugeln über und fünf unter dem Steg, eine über Jahrhunderte übliche Form. Die Maße sind geschätzt.'],
   pascaline:['A Pascaline for money, about 45 centimetres wide, with six wheels for livres, one for twenty sous and one for twelve deniers. The inside and small parts are simplified.','Eine Pascaline für Geld, etwa 45 Zentimeter breit, mit sechs Rädern für Livres, einem für zwanzig Sous und einem für zwölf Deniers. Das Innere und kleine Teile sind vereinfacht.'],
   difference:['The part of the machine that Joseph Clement put together in 1832, 71 centimetres high. The model really calculates square numbers. Wheels and drive are simplified.','Der Teil der Maschine, den Joseph Clement 1832 zusammensetzte, 71 Zentimeter hoch. Das Modell rechnet die Quadratzahlen wirklich aus. Räder und Antrieb sind vereinfacht.'],
@@ -57,8 +60,10 @@ export const looks={
 }
 /** A model for src/planeStage.js. run(seconds) lets its parts move on, motion is the name of the button for it, look the first view. */
 const felt='#24443a'
-export async function buildInvention(id){
-  const {draw,build,motion,look,finish,use}=await files[id](),k=landKit()
+export const buildInvention=async id=>buildModel(await files[id]())
+/** The same for the module of a model that does not stand in this museum. */
+export async function buildModel({draw,build,motion,look,finish,use}){
+  const k=landKit()
   if(build)return {...build(),felt,look,use,pose(){},state:{}}
   // Everything that moves follows the seconds run.
   k.cycle({state:t=>t})
