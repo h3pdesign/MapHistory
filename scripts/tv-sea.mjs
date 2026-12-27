@@ -14,6 +14,8 @@ export {T,seaMaterial,skyMaterial,seaMesh,wakes,rainfall,lanterns,seaLight,shipY
 export {classes,modelOf,lookOf,formOf,ownKind,row,pitch} from './shipModel.js'
 export {hours,waves} from './seaLight.js'
 export {isSteel,steelYard,steelPoints,steelGuns} from './steelShip.js'
+export {craftFittings} from './craftFittings.js'
+export {plans} from './smallCraftPlans.js'
 export {planeLength} from './aircraft.js'
 export {isOared,armsOf} from './oaredShip.js'
 export {seaArrows} from './seaArrows.js'`}
@@ -259,7 +261,14 @@ export async function packSea(out,battles,shaders,models={},measured={}){
     }
     // Steel ships: one model for each class that sails in a battle.
     const steelHull=[[f3,'position'],[f3,'normal'],['float2','uv'],['colour','aColour'],['float','aKind'],['float4','aMount']],steelRope=[[f3,'position'],['colour','aColour']]
-    const own={value:null},steel=M.steelYard(scene,light,1,own,own,shot),classes=new Set(battles.flatMap(b=>b.sea.ships.map(s=>s.kind)).filter(M.isSteel)),plates={}
+    // Flags that the sheet does not have are painted into the model, as in src/shipStage.js and src/smallCraft.js.
+    const painted=new Set(Object.values(models).filter(m=>m.flag==='own').map(m=>m.kind)),near=(kit,c,name)=>{
+      const flag=c.flies||M.plans[name]?.banner?.[0]
+      if(!painted.has(name)||!flag)return
+      const {ensign:[x,y,z=0],flag:h}=M.steelPoints(name)
+      M.craftFittings(kit).banner(flag,[x,y+h/2,z],h)
+    }
+    const own={value:null},steel=M.steelYard(scene,light,1,own,own,shot,{near}),classes=new Set(battles.flatMap(b=>b.sea.ships.map(s=>s.kind)).filter(M.isSteel)),plates={}
     // The register shows more of them than the battles.
     for(const {kind} of Object.values(models))if(kind&&M.isSteel(kind))classes.add(kind)
     // The planes over a battle come from the same yard, with their bombs and torpedoes.
