@@ -83,3 +83,8 @@ test('a globe that was still loading does not come up over the start page',async
   assert.match(main,/classList\.toggle\('toStart',id==='start'\)/)
   assert.match(style,/\.toStart :is\(main,dialog\.view:not\(#start\)\)\{visibility:hidden\}/)
 })
+test('the regional maps in index.html stay hidden until the first view is there',async()=>{
+  const [main,style]=await Promise.all(['main.js','style.css'].map(f=>readFile(new URL(f,import.meta.url),'utf8')))
+  assert.match(main,/finally\(\(\)=>\{\s*document\.documentElement\.classList\.add\('ready'\)/)
+  assert.match(style,/:root:not\(\.ready\)\) :is\(main,/)
+})

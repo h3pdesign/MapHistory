@@ -245,6 +245,18 @@ Data: `data/lineages/rome.txt` and `data/consuls`. After a change run `python3 s
 - `scripts/lineage_cut.py` frees busts and coins from their photographs and writes `public/lineages/cut`. Its first lines say how to prepare a new bust. Look at each result.
 - `src/rulers.js` is the page, `src/rulersRome.js`, `src/rulersShoguns.js` and `src/rulersHistorians.js` build the wings, `src/rulersHalls.js` holds the halls of Rome.
 
+### Ratings of rulers
+
+The page of an emperor or shogun, in the museum and in the overviews on the maps, shows figures of the reign, a meter for how capable the ruler was, popularity, battles, a line of life and a comparison with every other rated ruler. 76 Romans, among them Caesar, Sulla and Zenobia, and 24 shoguns have a rating. Children, rulers in whose name others governed, very short reigns and people hardly known have none, and their pages say why.
+
+- **The marks are a judgement of this project, no measurement.** Six marks from 0 to 10 stand for war, administration and law, finances, politics, buildings and culture, and what came after. They were given from general knowledge of the ancient writers and of modern reference works. No published ranking was copied. Ancient writers were mostly senators and often hostile, above all to Caligula, Nero, Domitian, Commodus and Elagabalus. The marks for popularity are judged in the same way.
+- **The model** stands in `src/rulerScore.js`. It takes the mean of the known marks, weighted as the reader chooses, adds up to 6 points for a desperate start or takes up to 6 away for an easy one, and moves the result towards 50 for a short reign: years/(years+1) of the distance counts. The range shown is 6, 9 or 13 points to each side for good, fair and thin sources. The page lists these steps with the numbers of the ruler.
+- **Battles** are a choice of the best known ones. Those with a pin are events of the map, the others were written from general knowledge. "In person" means that the ruler commanded or was with the army.
+- **The size of the Empire** is measured on the borders of this map, without the parts that rivals held, for the year before the reign and its last year. It is shown for reigns of three years or more between 50 BCE and 395 CE. Books give up to 5 million km², because they count more desert.
+- **How they died and what became of their memory**: from general knowledge, the gods and the condemned compared in part with [Eutropius](https://www.livius.org/sources/content/eutropius-short-history/eutropius-short-history-9/) and the list of [Livius](https://www.livius.org/articles/concept/damnatio-memoriae). Deaths that ancient writers tell in different ways count as disputed.
+
+Data: `data/rulers/rome.txt` and `shoguns.txt`, whose first lines explain the format. After a change there, of an event title or of the Roman borders run `node scripts/rulers.mjs`. `src/rulerProfile.js` is the view.
+
 ## Persia and Alexander
 
 **550–30 BCE · Persia, Alexander and his successors** appears by itself when you choose **Persia and Alexander**. It shows the realms between Greece and India in 21 stages, from the kingdoms before Cyrus to the last Ptolemies. The borders follow the last visible year, so the timeline and playback move them too. With all years visible, the map shows Alexander's march and his empire in 323 BCE. Sixteen phases in the panel show 70 routes of armies and fleets, among them Cyrus, Xerxes, the Ten Thousand, Alexander as far as the Hyphasis, Seleucus, Antiochus III and the Parthians. A dashed line marks the Royal Road from Sardis to Susa. Towns appear from the time of their foundation.
