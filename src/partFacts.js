@@ -27,6 +27,7 @@ const pounders={1:3.7,2:4,3:4.7,6:5.7,12:7.6,14:7.6}
 export function armsOf(list,kind,{cm,barrels}={}){
   if(kind==='tubes')return list.filter(w=>/ tt$/.test(w))
   if(kind==='ram')return list.filter(w=>w==='ram')
+  if(kind==='mines')return list.filter(w=>/ mines$/.test(w))
   if(partWords[kind].family==='air')return list.filter(w=>/ planes$/.test(w))
   if(partWords[kind].family!=='gun')return []
   const guns=list.map(w=>({w,...gunBand(w)})).filter(g=>g.scale),shot=guns.filter(g=>g.scale==='shot')

@@ -238,7 +238,7 @@ export function createShips(leave){
     else if(arms.u)notes.push(t('This is the usual armament of ships of this navy with so many guns, not a list for this very ship.','Das ist die übliche Bewaffnung von Schiffen dieser Marine mit so vielen Kanonen, keine Liste genau dieses Schiffs.'))
     else notes.push(t(`As in ${arms.y}.`,`Stand ${arms.y}.`))
     if(arms)notes.push(arms.s?t('Source: ','Quelle: '):t('Not yet compared with a source.','Noch nicht mit einer Quelle verglichen.'))
-    return section(t('Guns','Bewaffnung'),arms&&make('ul','shipGuns',...arms.w.map(w=>{const [n,what,where]=gunWords(w,t,number);return make('li','',make('b','',n+(/^\d+$/.test(n)&&w!=='ram'&&!/planes/.test(w)?' ×':'')),make('span','',what,where&&make('small','',where)))})),make('p','',notes.join(' '),arms?.s&&outward(arms.s[0],arms.s[1])))
+    return section(t('Guns','Bewaffnung'),arms&&make('ul','shipGuns',...arms.w.map(w=>{const [n,what,where]=gunWords(w,t,number);return make('li','',make('b','',n+(/^\d+$/.test(n)&&w!=='ram'&&!/planes|mines/.test(w)?' ×':'')),make('span','',what,where&&make('small','',where)))})),make('p','',notes.join(' '),arms?.s&&outward(arms.s[0],arms.s[1])))
   }
   const section=(title,...parts)=>make('section','',make('h3','',title),...parts)
   /** The guns with their number in large figures, and a dot in the colour of the calibre for each of them, deck by deck. */
