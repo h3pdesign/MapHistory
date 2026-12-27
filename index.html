@@ -86,9 +86,15 @@
       </button>
       <label for="opacity">Opacity<output id="alpha"></output></label>
       <input id="opacity" type="range" min="0" max="100" value="75">
+      <div id="mapTimes" role="group" aria-label="More with old maps">
+        <button id="compareMaps" aria-pressed="false"><i data-icon="Columns2"></i>Compare</button>
+        <button id="playMaps" aria-pressed="false"><i data-icon="Play"></i>Through the years</button>
+      </div>
+      <label id="compareWith" hidden>Compare with<select></select></label>
+      <div id="mapStory" hidden></div>
     </section>
     <section class="extra">
-      <label><i data-icon="Globe"></i>Modern map<input type="checkbox" role="switch" id="modern"></label>
+      <label><i data-icon="Globe"></i><span id="modernName">Modern map</span><input type="checkbox" role="switch" id="modern"></label>
       <div id="modernOptions" hidden><label for="blend">Modern opacity<output id="modernAlpha"></output></label>
         <input type="range" id="blend" min="0" max="100" value="65"></div>
       <div class="siteRow"><button id="browse"><i data-icon="Landmark"></i>Archaeology <span id="siteCount">…</span><i data-icon="ChevronRight"></i></button><input id="sites" aria-label="Show archaeological sites" type="checkbox" role="switch"></div>
@@ -108,7 +114,7 @@
     </section>
   </aside>
   <button id="sources"><i data-icon="Info"></i>Data sources</button>
-  <div id="credits"><span hidden id="osmCredit">© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a><span id="ofmCredit"> · <a href="https://openfreemap.org/" target="_blank">OpenFreeMap</a> · <a href="https://openmaptiles.org/" target="_blank">© OpenMapTiles</a></span><span id="wmsCredit"> · © Natural Earth Data · © GEBCO Bathymetric Compilation Group 2019 · © <a href="https://terrestris.de/produkte/free-osm-wms/" target="_blank">terrestris</a></span></span><span id="siteCredit" hidden></span></div>
+  <div id="credits"><span hidden id="osmCredit">© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a><span id="ofmCredit"> · <a href="https://openfreemap.org/" target="_blank">OpenFreeMap</a> · <a href="https://openmaptiles.org/" target="_blank">© OpenMapTiles</a></span><span id="wmsCredit"> · © Natural Earth Data · © GEBCO Bathymetric Compilation Group 2019 · © <a href="https://terrestris.de/produkte/free-osm-wms/" target="_blank">terrestris</a></span></span><span id="skyCredit" hidden>Contains modified Copernicus Sentinel data 2023–2025</span><span id="siteCredit" hidden></span></div>
   <div id="message" role="status" popover="manual" hidden></div>
 </main>
 <dialog>
