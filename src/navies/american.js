@@ -2,11 +2,25 @@
 // Only the stand and the build of the register load this file.
 // Most are measured on the Navy's own booklets of general plans (public domain, archive.org, see docs/ships.md). `on` turns a place on such a sheet into the share of the length
 // from the bow: length, then where the bow and the stern stand on the sheet in pixels. Classes without `on` follow published sizes and photographs.
-import {enrol} from '../steelShip.js'
+import {classOf,enrol} from '../steelShip.js'
 import {carrier,storeys,withTower} from '../steelTowers.js'
 import {baskets} from '../unbuiltClasses.js'
 const at=(base,more)=>({...base,...more}),on=(bow,stern)=>x=>Math.round((bow-x)/(bow-stern)*1e4)/1e4
 const both=(list,z,h,type)=>list.flatMap(f=>[[f,z,h,90,type],[f,-z,h,-90,type]])
+/** What stood on the American ships from 1941 on, laid over the lists of a class: radar nets, whip aerials, life rafts, fire-control radar and light guns on the bridge. Places in metres from the first mast.
+ * net: height of the middle and half breadth of the large search radar, more: further nets [x, height, half breadth], rafts: [from, to, off the middle line, height], whips: [x, off the middle line, foot, length], nests: [x, off the middle line, height] */
+const fitted=(c,{net,more=[],rafts=[],whips=[],nests=[]})=>{
+  const f=x=>c.masts[0][0]+x/c.L,struts=[],drums=[],guns=[]
+  for(const [x,y,w] of [...net?[[-1.1,...net]]:[],...more]){
+    for(let i=0;i<=4;i++){const q=w*i/4;struts.push([[f(x),q,y-w*.94],[f(x),q,y+w*.94],i%4?.035:.08]);for(const s of i?[1,-1]:[0])struts.push([[f(x),0,y+s*q*.94],[f(x),w,y+s*q*.94],i%4?.035:.08])}
+    struts.push([[f(x),w*.5,y-w*.5],[f(x+.9),.05,y-w*.5],.07],[[f(x),w*.5,y+w*.5],[f(x+.9),.05,y],.07],[[f(x-.9),0,y],[f(x),0,y],.09],[[f(x-1),0,y-.3],[f(x-1),0,y+.3],.2])
+    drums.push([f(x+.5),0,y-w*.94-.7,y-w*.94,.5,.5])
+  }
+  for(const [a,b,z,y] of rafts)for(let x=a;x<=b-2;x+=3){for(const [u,v] of [[[x,y],[x+2.2,y]],[[x+2.2,y],[x+2.2,y+.9]],[[x+2.2,y+.9],[x,y+.9]],[[x,y+.9],[x,y]]])struts.push([[f(u[0]),z,u[1]],[f(v[0]),z,v[1]],.13]);for(const q of [.5,1.1,1.7])struts.push([[f(x+q),z,y],[f(x+q),z,y+.9],.03])}
+  for(const [x,z,y,h] of whips){struts.push([[f(x),z,y],[f(x),z*1.06,y+h],.07,.025]);drums.push([f(x),z,y,y+.5,.16,.16])}
+  for(const [x,z,y] of nests){drums.push([f(x),z,y,y+1.1,1.25,1.25,'open']);for(const s of z?[1,-1]:[1])guns.push([f(x),s*z+(c.island||0),y+.1,s*90,'q28'])}
+  return {...c,struts:[...c.struts||[],...struts],drums:[...c.drums||[],...drums],guns:[...c.guns,...guns]}
+}
 /** Heavy turrets on the middle line: [place, height] forward and aft. */
 const line=(type,fore,aft)=>[...fore.map(([f,h])=>[f,0,h,0,type]),...aft.map(([f,h])=>[f,0,h,180,type])]
 const tower=(c,at,foot,top,n,l,w,more)=>withTower(c,storeys(c.L,{at,foot,top,n,l,w,...more}))
@@ -83,5 +97,25 @@ const sable=at(wolverine,{L:163.1,B:17.7,funnels:[.37,.41].map(f=>[f,2.8,2.4,18]
 const midway45=flat({open:1,L:295,B:34.4,paint:navy,rise:[1.6,.3],clipper:6.6,deck:[[0,11.6]],island:16.4,flight:{wing:['f6f','sb2c','tbf'],from:.012,to:.965,high:18.4,wide:34.4,us:1,hangar:[.12,.92],lifts:[.15,.8]},
   guns:[...both([.13,.17,.21,.25,.7,.74,.78,.82],16,14.4,'u5'),...both([.06,.29,.33,.6,.66,.88,.94],14,14.4,'q40'),[.36,16.4,20.4,0,'q40'],[.555,16.4,20.4,180,'q40']],houses:[[.38,.54,6.4,18.4,3.2],[.45,.53,6.2,21.6,7]],bridge:[.41,31,1],funnels:[[.488,17,6,36]],masts:[[.44,52,'p',38]]},.412,21.6,34,4,16,7,2.2)
 
-enrol({southcarolina,delaware,florida,wyoming,arkansas,idaho,indiana95,iowa97,kearsarge,illinois,maine02,virginia06,connecticut06,langley22,ranger,wasp40,sangamon,commencement,charger,bogue,longisland,wolverine,sable,midway45},
-  {u12a:[10.4,8.4,2.9,2,11.4,.4,140],u12p:[9,7.8,2.9,2,8.2,.4,135],u13:[8.8,7.8,3,2,7.2,.44,135],u8s:[5.4,4.8,2.3,2,6.4,.26,135]},['arkansas','idaho','ranger','wasp40','sangamon','commencement','charger','bogue','longisland','midway45'])
+// What radar and light guns each carried from 1941 on
+const outfit={
+  // Classes of the 3D battles, richer in the register
+  essex:[classOf('essex'),{net:[43.4,2.7],more:[[-9.8,37.4,1.1]],rafts:[[-18,-4,3.1,20.3],[3,20,3.3,24]],whips:[[2,2.8,30.3,8],[19,2.6,30.3,8],[-13,2.2,21.3,7]],nests:[]}],
+  yorktown:[classOf('yorktown'),{net:[41.4,2.6],rafts:[[-21,-13,2.9,19.4],[4,28,3.1,24]],whips:[[4,2.6,30,8],[29,2.4,30,8],[-19,2,20.4,7]]}],
+  independence:[classOf('independence'),{net:[33,2.2],rafts:[[-9,-4,1.9,18]],whips:[[-8,1.5,23,7],[1.5,1.4,15.8,10]]}],
+  casablanca:[classOf('casablanca'),{net:[31,2.2],rafts:[[-7,-2,1.9,16]],whips:[[-6,1.5,21,7],[1.5,1.4,13.6,10]]}],
+  southdakota:[classOf('southdakota'),{net:[40,1.8],rafts:[[-24,-12,8.1,15.4],[4,16,8.1,15.4]],whips:[[8,4,16.4,9],[14,4,16.4,9]],nests:[[12,6,16.4],[17,6,16.4]]}],
+  northcarolina:[classOf('northcarolina'),{net:[40,1.8],rafts:[[-36,-24,7.6,15.4],[-14,-5,7.6,15.4]],whips:[[2,4,16.4,9],[9,4,16.4,9]],nests:[[-10,5.4,16.4],[3,5.6,16.4]]}],
+  alaska:[classOf('alaska'),{net:[41.6,2],more:[[37.1,34.4,1.4]],rafts:[[-10,2,6.1,15.6],[26,41,6.1,15.6]],whips:[[30,3,16.8,9],[46,3,16.8,9]],nests:[[27,4,16.8],[33,4,16.8]]}],
+  ranger:[ranger,{net:[42,2],rafts:[[4,13,2.4,19.3]],whips:[[6,-1.6,20.3,8],[11,1.6,20.3,7]],nests:[[8,0,20.3]]}],
+  wasp40:[wasp40,{net:[41.4,2],rafts:[[-9,10,2.8,19]],whips:[[-4,1.8,22.5,8],[6,2,22.5,7]]}],
+  midway45:[midway45,{net:[45,2.7],more:[[-9,39.2,1.2]],rafts:[[-17,12,3.3,20.5],[4,22,3.2,24.2],[4,22,3.2,26]],whips:[[5,3,28.6,9],[24,2.6,28.6,8],[-14,2.6,21.6,7]],nests:[[25.4,0,21.6]]}],
+  bogue:[bogue,{net:[33.4,1.9],rafts:[[-7.5,-1,2,18.6]],whips:[[-6,1.7,24,7],[0,1.6,16.4,9]]}],
+  charger:[charger,{net:[34.4,1.9],rafts:[[-7,0,2,19.2]],whips:[[-6,1.7,24,7],[1.4,1.6,17,9]]}],
+  sangamon:[sangamon,{net:[27.4,1.9],rafts:[[-5,2,2,15.2]],whips:[[-5,1.7,20.6,7],[4,1.6,13.2,9]]}],
+  commencement:[commencement,{net:[27.4,2.3],more:[[-3,23,1.1]],rafts:[[-5,2,2,15.2]],whips:[[-5,1.7,20.6,7],[4,1.6,13.2,9]]}],
+  arkansas:[arkansas,{net:[40.5,1.8],rafts:[[2,20,5.7,11.6]],whips:[[14,3,13.2,8]],nests:[[19,3.8,13.2],[24,3.8,13.2]]}],
+  idaho:[idaho,{net:[36.8,2],more:[[24.4,29.6,1.4]],rafts:[[4,18,6.7,11.6]],whips:[[9,4,13.6,8],[20,4,13.6,7]],nests:[[12,4.6,13.6],[17,4.6,13.6]]}]
+}
+enrol({southcarolina,delaware,florida,wyoming,arkansas,idaho,indiana95,iowa97,kearsarge,illinois,maine02,virginia06,connecticut06,langley22,ranger,wasp40,sangamon,commencement,charger,bogue,longisland,wolverine,sable,midway45,...Object.fromEntries(Object.entries(outfit).map(([name,[c,more]])=>[name,fitted(c,more)]))},
+  {u12a:[10.4,8.4,2.9,2,11.4,.4,140],u12p:[9,7.8,2.9,2,8.2,.4,135],u13:[8.8,7.8,3,2,7.2,.44,135],u8s:[5.4,4.8,2.3,2,6.4,.26,135]},['essex','yorktown','independence','casablanca','southdakota','northcarolina','alaska','arkansas','idaho','ranger','wasp40','sangamon','commencement','charger','bogue','longisland','midway45'])
