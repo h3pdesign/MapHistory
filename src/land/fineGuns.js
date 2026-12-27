@@ -7,8 +7,8 @@ import {guns} from './guns.js'
 const {dark,steel,wood,canvas}=looks
 const shieldEdge=.034
 
-export function fineGun(id){
-  const g=guns[id],f=gunFit[id]||{},k=landKit(),P=[g.paint,'paint'],kit=gunKit(k,P),{at,frame,loft,box,bar,tube,ball,turned,ring,pad}=k,{crisp,sheet,hex,rivets,crown,girder,hand,chain,seat,wheel,barrel,breeches,panorama,scope}=kit
+export function fineGun(id,fine=1){
+  const g=guns[id],f=gunFit[id]||{},k=landKit(fine),P=[g.paint,'paint'],kit=gunKit(k,P),{at,frame,loft,box,bar,tube,ball,turned,ring,pad}=k,{crisp,sheet,hex,rivets,crown,girder,hand,chain,seat,wheel,barrel,breeches,panorama,scope}=kit
   const R=(g.wheel||0)/2,half=(g.track||1.5)/2,H=g.high,cal=g.cal,L=g.barrel,T=g.trail,b=-L*g.back,m=b+L,u=cal*(f.u||1),old=g.tyre==='wood',side=f.side||cal*1.5+.06,axle=f.axle||0,sizes=Math.min(1,Math.max(.62,H))
   const ctx={k,kit,P,g,f,R,half,H,cal,L,T,b,m,u,side,sizes}
 
@@ -144,7 +144,7 @@ export function fineGun(id){
   // Ammunition on the ground behind the right wheel
   if(f.ammo!==false){
     const a={n:4,long:cal*(f.ammo?.cased===false?4.2:7),part:.6,...f.ammo},z=a.z??half+.34+cal,x0=a.x??-T*.3-.2
-    k.stays(()=>{
+    if(fine===1)k.stays(()=>{
       if(a.cased===false){for(let i=0;i<a.n;i++)kit.stand([x0-i*cal*1.7,0,z],()=>kit.shell(cal,a.long,a.look));for(let i=0;i<Math.min(3,a.n);i++)kit.stand([x0-i*cal*1.8-cal*.4,0,z+cal*2],()=>a.bags?turned([[0,0],[0,cal*.42],[cal*.12,cal*.46],[cal*1.7,cal*.46],[cal*1.8,cal*.4],[cal*1.8,0]],canvas,{n:16}):crisp([[0,0],[0,cal*.66],[cal*.08,cal*.66],[cal*.1,cal*.58],[cal*1.6,cal*.55],[cal*1.6,cal*.5],[cal*.3,cal*.5],[cal*.3,0]],looks.brass,{n:20}))}
       else{const w=Math.max(.2,cal*1.6*a.n),h=cal*1.5;kit.crate([x0,0,z],[a.long*1.12,h,w]);for(let i=0;i<a.n;i++)at([x0-a.long/2,h+cal*.62,z+(i-(a.n-1)/2)*cal*1.42],[],()=>kit.cased(cal,a.long,a.part,a.look))}
     })

@@ -8,6 +8,8 @@ import {packGuns} from '../../scripts/tv-guns.mjs'
 import {startRegister} from '../startRegister.js'
 import {forms} from './build.js'
 import {cannons} from './cannons.js'
+import {fineCannon} from './fineCannons.js'
+import {fineGun} from './fineGuns.js'
 import {guns} from './guns.js'
 import {airFacts,airshipModels,planeModels} from '../airRegister.js'
 import {landFacts,landModels,landPicture} from './register.js'
@@ -66,6 +68,18 @@ test('the guns in the 3D view of the battles have a model and stand for units th
     assert.equal(gunsOf({id,...battle}).length,artillery-ships,id)
   }
   for(const {id,sea} of battles)if(!sea&&!battleGuns[id])assert.ok(!(await import(`../battles/${id}.js`)).default.units.some(u=>u[1]==='Artillery'),`${id} has no guns`)
+})
+test('every gun that a battle can show has a medium model for near views',()=>{
+  const ids=new Set(Object.values(battleGuns).flat().flatMap(x=>typeof x==='string'?[x]:Object.values(x||{})).filter(Boolean)),before=globalThis.document
+  // Camouflage is painted on a sheet; here nobody looks at it.
+  const paper=new Proxy({},{get:()=>()=>paper,set:()=>true})
+  globalThis.document={createElement:()=>({getContext:()=>paper})}
+  try{
+    for(const id of ids){
+      const gun=(Object.hasOwn(cannons,id)?fineCannon:fineGun)(id,.4),triangles=gun.group.children.reduce((sum,{geometry:g})=>sum+(g.index||g.attributes.position).count/3,0)
+      assert.ok(triangles>5000&&triangles<14000,id+': '+triangles);gun.dispose()
+    }
+  }finally{globalThis.document=before}
 })
 test('battles and events of the units exist',()=>{
   const names=new Map(read('history/manifest').pages.flatMap((_,i)=>read('history/index-'+i)).map(r=>[r[0]+' '+r[9],r[10]]))
