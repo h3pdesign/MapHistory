@@ -143,28 +143,13 @@ export function build(k,ground){
     // Lamps of the forecourt.
     for(const [x,z] of [[34,-9],[35,16]])loose('#2f3634',IRON,()=>{k.cone(x,z,.12,.06,FORE,FORE+3.6,8);k.cone(x,z,.12,.26,FORE+3.6,FORE+4.2,6);k.cone(x,z,.3,.04,FORE+4.2,FORE+4.5,6)})
   })
-  /* A bridge of stone with round arches, [a, b] its middle line, high: its deck at both ends and in the middle. */
-  const vaulted=(a,b,w,c,y,crown,{pier=1.1,foot=SEA-1.5,spring=SEA-.1,ink='#9b8d7a'}={})=>{
-    const f=face(a,b),l=f.long,top=u=>y+crown*(1-(2*u/l-1)**2),s=(l-1.6-pier*(c-1))/c,up=Array.from({length:17},(_,i)=>{const u=l*(1-i/16);return [u-l/2,top(u)-.12]}),holes=[],own=Array.from({length:c},(_,i)=>{const u=.8+s/2+i*(s+pier),h=Math.min(s/2,top(u-s/2)-.75-spring,top(u+s/2)-.75-spring);holes.push([[u-s/2-l/2,foot+.2],[u-s/2-l/2,spring],...Array.from({length:9},(_,j)=>{const t=Math.PI*(1-(j+1)/10);return [u+Math.cos(t)*s/2-l/2,spring+Math.sin(t)*h]}),[u+s/2-l/2,spring],[u+s/2-l/2,foot+.2]]);return [u,h]})
-    k.using({ink,kind:RUBBLE},()=>k.plate(f.frame(l/2),[[-l/2,foot],[l/2,foot],...up],holes,w));const back=face(f.at(l,-w/2),f.at(0,-w/2)),front=f.part(0,l,w/2)
-    loose('#b5a890',PLAIN,()=>{for(const [g,m] of [[front,u=>u],[back,u=>l-u]])for(const [u,h] of own)for(let j=0;j<10;j++){const p=t=>n.at(g,m(u)+Math.cos(t)*(s/2+.18),spring+Math.sin(t)*(h+.18),.04);k.beam(p(j/10*Math.PI),p((j+1)/10*Math.PI),.36,.1)}
-      for(let i=0;i<16;i++){const u=l*i/16,v=l*(i+1)/16;for(const o of [-w/2,w/2])k.beam(n.at(f,u,top(u)-.04,o),n.at(f,v,top(v)-.04,o),.5,.24)}})
-    loose('#a39b8d',PAVING,()=>{for(let i=0;i<16;i++){const u=l*i/16,v=l*(i+1)/16;k.quad(n.at(f,u,top(u),w/2),n.at(f,v,top(v),w/2),n.at(f,v,top(v),-w/2),n.at(f,u,top(u),-w/2))}})
-    loose('#3f4a48',IRON,()=>{const e=Math.round(l/3);for(const o of [-w/2+.1,w/2-.1])for(let i=0;i<=e;i++){const u=l*i/e,v=l*(i+1)/e,[x,z]=f.at(u,o);k.cone(x,z,.09,.07,top(u),top(u)+1.1,6);k.cone(x,z,.11,.03,top(u)+1.1,top(u)+1.3,6);if(i<e)for(const h of [.5,1])k.beam(n.at(f,u,top(u)+h,o),n.at(f,v,top(v)+h,o),.05)}})
-    return f
-  }
   story(['River banks','Ufer'],['Walls of stone line the river through the middle of the town.','Mauern aus Stein fassen den Fluss mitten in der Stadt ein.'],()=>{
-    const rim=p=>Math.abs(p[0])>EDGE||Math.abs(p[1])>EDGE,top=BANK+.07
-    for(const [r,wide] of BANKS)for(let i=0;i<r.length;i++){
-      const j=(i+1)%r.length,[a,b,c,d]=[r[i],r[j],wide[j],wide[i]];if(rim(a)&&rim(b))continue
-      const flat=(p,q,s,t,y,ink,kind)=>loose(ink,kind,()=>{const l=[V(p,y),V(q,y),V(s,y),V(t,y)],up=(q[1]-p[1])*(s[0]-p[0])-(q[0]-p[0])*(s[1]-p[1]);k.polygon(up>0?l:l.reverse())}),mix=(p,q)=>[p[0]+(q[0]-p[0])*.17,p[1]+(q[1]-p[1])*.17]
-      loose('#9b9284',RUBBLE,()=>{const f=[V(a,SEA-1.6),V(b,SEA-1.6),V(b,top),V(a,top)];k.quad(...f);k.quad(...[...f].reverse())});flat(a,b,mix(b,c),mix(a,d),top+.05,'#b7ad98',PLAIN);flat(a,b,c,d,top,'#7c8a4c',EARTH)
-    }
+    n.quays(BANKS,{sea:SEA,top:BANK+.07,edge:EDGE})
     for(const r of HOLMS){k.using({ink:'#9b9284',kind:RUBBLE},()=>k.solid(r,SEA-1.6,BANK,{under:false}));k.using({ink:'#7c8a4c',kind:EARTH,loose:true},()=>k.lid(r,BANK+.03))}
   })
   story(['Stone bridges','Steinbrücken'],['A short bridge with two arches leads to the forecourt, and the street crosses the river on a long one with seven.','Eine kurze Brücke mit zwei Bögen führt zum Vorhof, und die Straße überquert den Fluss auf einer langen mit sieben.'],()=>{
-    vaulted([40,3],[56.5,4],5.2,2,FORE,.1);vaulted([64.5,4],[82.5,-55],11,7,BANK+.12,1.2)
-    vaulted([-124,23],[-103,-20],12,4,BANK+.12,.4);const f=face([3,53.4],[3,64.5]);loose('#8b8070',WOOD,()=>k.solid([f.at(0,1),f.at(f.long,1),f.at(f.long,-1),f.at(0,-1)],-.15,.05));rail(f,0,f.long,.05,.95);rail(f,0,f.long,.05,-.95)
+    n.vaulted([40,3],[56.5,4],5.2,2,FORE,.1,{sea:SEA});n.vaulted([64.5,4],[82.5,-55],11,7,BANK+.12,1.2,{sea:SEA})
+    n.vaulted([-124,23],[-103,-20],12,4,BANK+.12,.4,{sea:SEA});const f=face([3,53.4],[3,64.5]);loose('#8b8070',WOOD,()=>k.solid([f.at(0,1),f.at(f.long,1),f.at(f.long,-1),f.at(0,-1)],-.15,.05));rail(f,0,f.long,.05,.95);rail(f,0,f.long,.05,-.95)
   })
   /* ---- Life and town ---- */
   const coats=['#7d2f2a','#39506b','#5a6a4a','#8a7a66','#40404a'];for(let i=0;i<16;i++){const [x,z]=i<9?[26+k.roll()*10,-10+k.roll()*28]:[-3+k.roll()*14,34+k.roll()*12];person(x,z,k.roll()*360,{coat:coats[i%5],y:i<9?FORE+.02:.03})}
