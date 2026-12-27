@@ -390,13 +390,14 @@ struct BattleTV: View {
     @State private var stage=CGSize(width:1300,height:700)
     @State private var image:UIImage?
     @State private var pro=false
+    @Environment(\.tale) private var tale
     @AppStorage("languageDE") private var de=Lang.preferred
     private var tr:Lang {Lang(de:de)}
 
     init(_ battle:BattleInfo,phase:Double?=nil) {_model=State(initialValue:BattleModel(battle,phase:phase))}
 
     var body: some View {
-        Workspace(full:full) {
+        Workspace(full:full || tale != nil) {
             VStack(alignment:.leading,spacing:14) {
                 PageTitle(title:tr(model.info.name),note:tr(model.info.date)+" · "+tr(model.info.place),tr:tr)
                 HStack(spacing:10) {
@@ -455,6 +456,8 @@ struct BattleTV: View {
             if check.bool(forKey:"full") {full=true}
             #endif
         }
+        // A guided story plays the battle from one of its phases on.
+        .onChange(of:tale,initial:true) { _,next in if let next,next.kind=="battle" {model.seek(next.phase ?? 0);model.playing=true} }
         .onDisappear {model.close()}
         .onChange(of:ProStore.shared.hasPro) {_,has in model.unlock(has)}
         .fullScreenCover(isPresented:$pro) {ProTV(title:model.info.name.map { $0+" · 3D" }) {pro=false}}
