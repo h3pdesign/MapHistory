@@ -95,7 +95,7 @@ export function viewer(editPin,openSites) {
     camera.updateProjectionMatrix()
     request()
   }
-  new ResizeObserver(fit).observe(host)
+  new ResizeObserver(()=>{fit();if(settings.divide!=null)update()}).observe(host)
   controls.addEventListener('change',request)
   function aim(angle,polar) {
     camera.position.setFromSphericalCoords(span*5,polar,angle).add(controls.target)
@@ -351,7 +351,8 @@ export function viewer(editPin,openSites) {
     }
   }
   function update() {
-    terrain?.update(settings)
+    // The dividing line is kept as a share of the width, the shader wants pixels.
+    terrain?.update({...settings,split:settings.divide==null?-1:settings.divide*renderer.domElement.width})
     for (const m of models) {
       m.group.position.copy(position(m.point))
       m.group.visible=!settings.flat && !m.hidden
@@ -368,6 +369,18 @@ export function viewer(editPin,openSites) {
     m.group.scale.setScalar(m.size/m.span)
     m.group.rotation.y=-m.angle*Math.PI/180
     update()
+  }
+  // Brings a place to the middle, for the sights of a landscape.
+  function look([lon,lat],near=4) {
+    if(!d) return
+    const [w,s,e,n]=d.bounds
+    const target=position({u:(lon-w)/(e-w),v:(n-lat)/(n-s)})
+    camera.position.add(target).sub(controls.target)
+    controls.target.copy(target)
+    camera.zoom=near
+    camera.updateProjectionMatrix()
+    controls.update()
+    request()
   }
   function removeModel(m) {
     dispose(m.group)
@@ -410,5 +423,5 @@ export function viewer(editPin,openSites) {
     request()
   }
   tool('pan')
-  return { setDEM,setSites,setImage,settings,update,request,reset,tool,models,addModel,removeModel,arrange,pins,measure,clearMeasure }
+  return { setDEM,setSites,setImage,look,settings,update,request,reset,tool,models,addModel,removeModel,arrange,pins,measure,clearMeasure }
 }

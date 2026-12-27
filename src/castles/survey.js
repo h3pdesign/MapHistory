@@ -30,6 +30,11 @@ export function survey(buffer){
 }
 /** What lies around, painted from above on SIDE x SIDE metres: red for ways and yards, green for water, blue for woods. */
 export const SIDE=(CLOSE-1)*NEAR,PAVED=1000
+/** Lays gravel inside a ring, before the ground is painted: where the aerial picture showed parked cars or shadows. keep: where not. */
+export function pave(data,ring,keep){
+  const paved=data.around?.paved,xs=ring.map(q=>q[0]),zs=ring.map(q=>q[1]),e=SIDE/PAVED
+  if(paved)for(let z=Math.min(...zs);z<Math.max(...zs);z+=e)for(let x=Math.min(...xs);x<Math.max(...xs);x+=e)if(within(ring,x,z)&&!keep?.(x,z))paved[Math.floor((z/SIDE+.5)*PAVED)*PAVED+Math.floor((x/SIDE+.5)*PAVED)]=1
+}
 export const onPaving=(paved,x,z)=>paved[Math.floor((z/SIDE+.5)*PAVED)*PAVED+Math.floor((x/SIDE+.5)*PAVED)]
 export function plan({areas,lines,trees,paved},size){
   const canvas=document.createElement('canvas'),ways=document.createElement('canvas'),g=canvas.getContext('2d'),s=size/SIDE;canvas.width=canvas.height=size;ways.width=ways.height=PAVED
@@ -46,16 +51,17 @@ const newell=r=>{let x=0,y=0,z=0;r.forEach((a,i)=>{const b=r[(i+1)%r.length];x+=
 /**
  * Draws the buildings of a survey. style: wall and roof [ink, kind], trim ink, windows {kind, wide, high, every, story, from,
  * frame}, chimneys and dormers true, battle: breastwork on flat roofs. parts: [[x, z, style of the building there, with name and
- * text, windows: null for none]]; skip: true leaves it out, span: years.
+ * text, windows: null for none]]; skip: true leaves it out, span: years. without: a ring, buildings that begin in it are left out.
  */
-export function measured(k,ground,data,{parts=[],...style}){
+export function measured(k,ground,data,{parts=[],without,...style}){
   const inside=(b,x,z)=>b.foot.some(r=>within(r,x,z)),covered=(b,x,y,z)=>data.some(o=>o!==b&&!o.skip&&y<o.top-.5&&y>o.base-1&&inside(o,x,z))
   const styled=new Map()
   for(const [x,z,own] of parts){const b=data.find(b=>inside(b,x,z));if(b)styled.set(b,{...styled.get(b),...own})}
   for(const [b,own] of styled)b.skip=own.skip
+  if(without)for(const b of data)if(b.foot.some(r=>within(without,...r[0])))b.skip=true
   for(const b of data){
     const s={...style,...styled.get(b),windows:styled.get(b)?.windows===null?null:{...style.windows,...styled.get(b)?.windows}}
-    if(s.skip)continue
+    if(b.skip)continue
     // A long and narrow outline is a wall around a court, not a house.
     const edge=b.foot.reduce((n,r)=>n+r.reduce((m,p,i)=>m+Math.hypot(p[0]-r.at(i-1)[0],p[1]-r.at(i-1)[1]),0),0),size=b.foot.reduce((n,r)=>n+Math.abs(area(r)),0)
     if(size/edge<1.25&&edge>30)s.windows=s.battle=null
@@ -182,7 +188,13 @@ const OFFICES={
   sn:['GeoSN, dl-de/by-2-0, changed','https://www.landesvermessung.sachsen.de/'],
   mv:['GeoBasis-DE/M-V 2026, CC BY 4.0, changed','https://www.laiv-mv.de/'],
   // Read by scripts/castle_france.py.
-  fr:['IGN, LiDAR HD, BD TOPO and BD ORTHO, Licence Ouverte 2.0','https://geoservices.ign.fr/']
+  fr:['IGN, LiDAR HD, BD TOPO and BD ORTHO, Licence Ouverte 2.0','https://geoservices.ign.fr/'],
+  // Land only: the castle itself is drawn by hand after the roofs of swissBUILDINGS3D.
+  ch:['Federal Office of Topography swisstopo','https://www.swisstopo.admin.ch/en/free-geodata-ogd'],
+  // Read by scripts/castle_lidar.py: ground and town from a laser scan, the castle itself drawn by hand.
+  sco:['Scottish Public Sector LiDAR, Crown copyright Scottish Government, SEPA and others, Open Government Licence v3.0','https://remotesensingdata.gov.scot/'],
+  wal:['Welsh Government LiDAR 2020-2023, Crown copyright, Open Government Licence v3.0','https://datamap.gov.wales/maps/lidar-viewer/'],
+  eng:['Environment Agency, LIDAR Composite, Crown copyright, Open Government Licence v3.0','https://environment.data.gov.uk/survey']
 }
 
 /**
@@ -208,6 +220,9 @@ export function surveyed({look,woods=[250,.3],more,level,park=60,...castle}){
       // Trees stand where the survey saw them, the near ones finer.
       const water=areas.filter(a=>a[0]===1).map(a=>a[1]),wet=(x,z)=>water.some(r=>within(r[0],x,z)&&!r.slice(1).some(q=>within(q,x,z)))
       for(const [x,z,h] of trees)if(!castle.clear?.(x,z)&&!wet(x,z))grow(x,z,h,trees.length>400&&Math.hypot(x,z)>park*1.3)
+      // The town further away: outlines with a height, from scripts/castle_lidar.py.
+      const [ink,made]=look?.wall||[]
+      for(const [kind,[r]] of areas)if(kind>9){const h=kind-10,y=Math.min(...r.map(q=>ground(...q))),four=r.length===4;k.using({ink,kind:made,loose:true},()=>k.solid(r,y-1,y+h*(four?.7:.95),{top:[look.roof?.[0]||'#5f656b',SLATE],under:false}));if(four){const [a,b]=[0,1].map(i=>Math.hypot(r[i+1][0]-r[i][0],r[i+1][1]-r[i][1])),i=a>b?0:1,f=frame((r[0][0]+r[2][0])/2,(r[0][1]+r[2][1])/2,Math.atan2(r[i+1][0]-r[i][0],r[i][1]-r[i+1][1])*57.2958);k.using({ink:look.roof?.[0]||'#5f656b',kind:SLATE,loose:true},()=>k.roof(f,Math.max(a,b),Math.min(a,b),y+h*.7,h*.3,{hip:Math.min(a,b)*.4,over:.2}))}}
       for(const [kind,[r]] of areas)if(kind===3){const y=ground(...r[0]);k.using({ink:['#7d5a62','#8a7a4a','#5f7040'][Math.floor(roll()*3)],kind:LEAVES,loose:true},()=>k.solid(r,y-.4,y+.35,{under:false}))}
       for(let i=0,left=woods[0];i<woods[0]*6&&left>0;i++){
         const a=roll()*6.2832,d=(trees.length?250:park)+roll()**.8*430,x=Math.cos(a)*d,z=Math.sin(a)*d

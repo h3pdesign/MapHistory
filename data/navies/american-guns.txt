@@ -1,0 +1,13 @@
+# Types and guns: United States. Format as in data/ship-guns.txt. Its sources may be used here.
+oregon | Indiana-class battleship | Schlachtschiff der Indiana-Klasse | 1896 | danfs | 4x13in 2t2;8x8in 4t2;4x6in
+utah | Florida-class battleship | Schlachtschiff der Florida-Klasse | 1911 | danfs | 10x12in 5t2;16x5in;2x21in tt
+arkansas | Wyoming-class battleship | Schlachtschiff der Wyoming-Klasse | 1912 | danfs | 12x12in 6t2;21x5in;2x21in tt
+new-york | New York-class battleship | Schlachtschiff der New-York-Klasse | 1914 | danfs | 10x14in 5t2;21x5in;4x21in tt
+new-mexico idaho | New Mexico-class battleship | Schlachtschiff der New-Mexico-Klasse | 1918 | danfs | 12x14in 4t3
+~langley22 | Aircraft carrier | Flugzeugträger | 1922 | danfs | 4x5in;~34 planes
+~ranger | Aircraft carrier | Flugzeugträger | 1934 | danfs | 8x5in aa;~75 planes
+~wasp40 | Aircraft carrier | Flugzeugträger | 1940 | danfs | 8x5in aa;16x28mm aa;~80 planes
+~midway45 | Midway-class aircraft carrier | Flugzeugträger der Midway-Klasse | 1945 | danfs | 18x5in aa;~130 planes
+~longisland | Escort carrier | Geleitträger | 1941 | danfs | 1x5in;~21 planes
+~bogue | Bogue-class escort carrier | Geleitträger der Bogue-Klasse | 1942 | danfs | 2x5in aa;~24 planes
+~wolverine | Training carrier | Schulträger | 1942 | danfs

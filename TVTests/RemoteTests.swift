@@ -111,24 +111,27 @@ final class RemoteTests: XCTestCase {
 
     func testScience() {
         let app=launch("science")
-        XCTAssertTrue(app.staticTexts["387 entries"].waitForExistence(timeout:30))
+        let count=app.staticTexts.matching(NSPredicate(format:"label ENDSWITH ' entries'")).firstMatch
+        XCTAssertTrue(count.waitForExistence(timeout:30))
+        let all=count.label
         let time=app.buttons["scienceTime"]
         focus(time,.down,in:app)
+        let start=time.value as? String ?? ""
         for _ in 0..<4 {remote.press(.right)}
         XCTAssertTrue(time.hasFocus)
         let name=time.value as? String ?? ""
-        XCTAssertNotEqual(name,"Plimpton 322, triangles in clay")
+        XCTAssertNotEqual(name,start)
         remote.press(.select)
         XCTAssertTrue(app.staticTexts["entryName"].waitForExistence(timeout:10))
         XCTAssertEqual(app.staticTexts["entryName"].label,name)
         snapshot("Science entry")
         remote.press(.menu)
-        XCTAssertTrue(app.staticTexts["387 entries"].waitForExistence(timeout:10))
+        XCTAssertTrue(app.staticTexts[all].waitForExistence(timeout:10))
         // The card of the entry has the focus again.
         XCTAssertTrue(app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'entry ' AND hasFocus == true")).firstMatch.waitForExistence(timeout:5))
         focus(app.buttons["field animals"],.up,in:app)
         remote.press(.select)
-        XCTAssertFalse(app.staticTexts["387 entries"].waitForExistence(timeout:2))
+        XCTAssertFalse(app.staticTexts[all].waitForExistence(timeout:2))
         snapshot("Animals")
     }
 
@@ -954,6 +957,47 @@ final class RemoteTests: XCTestCase {
         sleep(4)
         snapshot("Notre-Dame")
     }
+    /// A castle with building stages is cut open, and a part of it is chosen in full screen.
+    func testCastles() {
+        let app=launch("castles/krak")
+        let year=app.buttons.matching(NSPredicate(format:"label CONTAINS 'Baybars'")).firstMatch
+        XCTAssertTrue(year.waitForExistence(timeout:30))
+        XCTAssertTrue(app.staticTexts["The castle is being built…"].waitForNonExistence(timeout:40))
+        XCTAssertFalse(app.staticTexts["The castle could not be built."].exists)
+        focus(year,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH '1271'")).firstMatch.waitForExistence(timeout:10))
+        let cut=app.buttons["Along the castle"]
+        for _ in 0..<25 where !(cut.exists && cut.hasFocus) {remote.press(.down);usleep(250_000)}
+        XCTAssertTrue(cut.exists && cut.hasFocus)
+        remote.press(.select)
+        sleep(3)
+        snapshot("Krak cut open")
+        remote.press(.select)
+        focus(app.buttons["View"],.up,in:app)
+        remote.press(.select)
+        let full=app.buttons["Full screen"]
+        XCTAssertTrue(full.waitForExistence(timeout:10))
+        focus(full,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(full.waitForNonExistence(timeout:10))
+        sleep(2)
+        remote.press(.select)
+        sleep(2)
+        snapshot("Krak in full screen")
+    }
+    /// The gallery of the castles leads to each of them.
+    func testCastleGallery() {
+        let app=launch("models/castles")
+        XCTAssertTrue(app.staticTexts["modelCount"].waitForExistence(timeout:30))
+        let first=app.buttons.matching(NSPredicate(format:"label BEGINSWITH 'Krak des Chevaliers'")).firstMatch
+        XCTAssertTrue(first.waitForExistence(timeout:20))
+        focus(first,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Glacis and towers"].waitForExistence(timeout:20))
+        remote.press(.menu)
+        XCTAssertTrue(app.staticTexts["modelCount"].waitForExistence(timeout:10))
+    }
     /// Whether the picture of an element changes by itself. What it says of itself is not enough: an engine once ran on while its drawing stood still.
     private func moves(_ element:XCUIElement,line:UInt=#line) {
         let before=element.screenshot().pngRepresentation
@@ -1665,10 +1709,12 @@ final class RemoteTests: XCTestCase {
     func testSpecials() {
         let app=launch("inventions/specials")
         let first=app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'machine '")).firstMatch
-        XCTAssertTrue(first.waitForExistence(timeout:20))
-        XCTAssertTrue(app.staticTexts["Steam engine"].exists)
+        XCTAssertTrue(app.staticTexts["Machines at work"].waitForExistence(timeout:20))
         sleep(2)
         snapshot("Specials")
+        // The running machines stand above the drawings, which are made as they come into sight.
+        for _ in 0..<5 where !first.exists {remote.press(.down);usleep(600_000)}
+        XCTAssertTrue(first.waitForExistence(timeout:5))
         focus(first,.down,in:app)
         remote.press(.select)
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH 'Later engraving'")).firstMatch.waitForExistence(timeout:10))

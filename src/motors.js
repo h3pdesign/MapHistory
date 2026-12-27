@@ -2,6 +2,7 @@
 // propellers, tracks and the machinery of ships, and how fast the guns fire. Sources and gaps: docs/sounds.md.
 
 import {morePlanes} from './planes/more/data.js'
+import {recordings} from './cars/recordings.js'
 
 /**
  * [name, layout and number of cylinders, litres, revolutions per minute at full power and idling, more].
@@ -36,6 +37,8 @@ const engines={
   // German half-tracks and armoured cars
   olympia:['Opel Olympia','I4',1.5,3000,700,{}],hl42:['Maybach HL 42','I6',4.2,2600,600,{}],hl108:['Maybach HL 108','V12',10.8,2600,550,{}],opel36:['Opel','I6',3.6,2800,600,{}],nagG:['Büssing-NAG G','I4',3.9,2000,500,{}],nagL8:['Büssing-NAG L8V','V8',7.9,2700,550,{}],
   // More of the Second World War
+  reinastella:['Renault Reinastella','I8',7.1,3000,600,{}],renault4:['Renault','I4',5.9,2200,600,{}],renaultAmc:['Renault','I4',11.1,2200,500,{out:'open'}],renaultD:['Renault','I6',9.5,2000,500,{}],renaultUe:['Renault 85','I4',2.1,2800,700,{}],delahaye:['Delahaye 135','I6',3.6,2800,650,{}],aster:['Aster','I4',10,1800,500,{diesel:1}],panhardSk:['Panhard SK','I4',6.3,2000,550,{out:'quiet'}],spa18:['SPA 18 VT','I4',4.1,2500,600,{}],spa15:['SPA 15 TB','V8',11.9,2400,550,{}],spaP:['SPA 342','V8',24,2100,500,{diesel:1,out:'open'}],spaAbm:['SPA ABM 1','I6',5,2700,600,{}],fiat122:['Polski Fiat 122','I6',3,2600,650,{}],toldiL8:['Büssing-NAG L8V','V8',7.9,2200,550,{}],weiss:['Manfred Weiss Z','V8',14.9,2200,500,{}],skodaT11:['Škoda T-11','I4',8.6,1800,500,{}],
+  ishikawajima:['Ishikawajima','I6',4.4,2400,600,{air:1}],type94:['Type 94','I4',2.6,2500,650,{air:1}],ikegai:['Ikegai','I4',4.1,2300,600,{diesel:1,air:1}],type100:['Type 100','V12',21.7,2000,500,{diesel:1,air:1,out:'open'}],type100six:['Type 100','I6',10.9,2000,550,{diesel:1,air:1}],type4:['Type 4','V12',37.7,1800,450,{diesel:1,air:1,out:'open'}],
   gaa:['Ford GAA','V8',18,2600,600,{out:'open'}],g200:['Wright G-200','R9',29.9,2300,500,{air:1,out:'open'}],white160:['White 160AX','I6',6.3,3000,550,{}],gmc270:['GMC 270','I6',4.4,3000,550,{}],meadowsEstl:['Meadows ESTL','I6',4.5,2800,600,{}],aec179:['AEC A179','I6',9.6,2200,500,{}],gm671:['General Motors 6-71M','I6',7,1900,600,{diesel:1,two:1,blower:.05}],paxman:['Paxman-Ricardo','V12',36,1500,450,{diesel:1,out:'open'}],rootes:['Rootes','I6',4.1,3200,650,{}],daimler18:['Daimler','I6',2.5,4200,750,{out:'quiet'}],meadowsDav:['Meadows D.A.V.','F12',16,2400,600,{}],
   nl38:['Maybach NL 38 TR','I6',3.8,3000,600,{}],bmw5:['BMW Va','I6',22.9,1400,400,{out:'open'}],gazAa:['GAZ-AA','I4',3.3,2200,550,{}],gazMm:['GAZ-MM','I4',3.3,2800,600,{}],v4:['V-4','I6',19.4,2000,500,{diesel:1,out:'open'}],v44:['V-44','V12',38.8,1800,500,{diesel:1,out:'open'}],
   // Aircraft
@@ -62,6 +65,7 @@ const engines={
   benz1886:['Benz','I1',.95,400,150,{out:'pipe'}],bugatti:['Bugatti','I8',2,5500,900,{out:'open'}],vw1200:['Volkswagen','F4',1.2,3600,800,{air:1}],m198:['Mercedes-Benz M 198','I6',3,5800,800,{}],citroenDs:['Citroën','I4',1.9,4500,750,{out:'quiet'}],
   cadillac390:['Cadillac','V8',6.4,4800,500,{banks:'01001101',out:'quiet'}],bmcA:['BMC A','I4',.85,5500,850,{}],jaguarXk:['Jaguar XK','I6',3.8,5500,700,{}],porsche901:['Porsche 901','F6',2,6100,900,{air:1}],
   royce40:['Rolls-Royce 40/50','I6',7,1200,250,{out:'quiet'}],citroen2cv:['Citroën','F2',.375,3500,700,{air:1}],colombo:['Ferrari 250','V12',3,7500,1000,{out:'open'}],ford289:['Ford 289','V8',4.7,4400,600,{banks:'01001101'}],trabant:['Trabant P 60','I2',.595,4200,900,{two:1,air:1}],
+  mercedesSsk:['Mercedes-Benz SSK','I6',7.1,3300,450,{out:'open'}],citroen11:['Citroën','I4',1.9,4250,650,{out:'quiet'}],bmwIsetta:['BMW','I1',.295,5800,900,{air:1}],fiat500:['Fiat','I2',.5,4400,850,{air:1}],lamborghini:['Lamborghini','V12',3.9,7000,1000,{out:'open'}],ea827:['Volkswagen','I4',1.5,5800,900,{}],
   // Trains
   bmwRail:['BMW VI','V12',46.9,1500,400,{out:'open'}],go5:['Maybach GO 5','V12',42.4,1400,500,{diesel:1,out:'pipe',big:1}],winton201:['Winton 201-A','I8',65.9,750,300,{diesel:1,two:1,blower:.04,out:'pipe',big:1}],emd567:['EMD 567','V16',148.7,800,275,{diesel:1,two:1,blower:.05,out:'pipe',big:1}],
   md650:['Maybach MD 650','V12',64.5,1500,550,{diesel:1,blower:.05,out:'pipe',big:1}],deltic:['Napier Deltic','D18',88,1500,600,{diesel:1,two:1,blower:.05,out:'open',big:1}],valenta:['Paxman Valenta','V12',79,1500,750,{diesel:1,blower:.14,out:'pipe',big:1}],
@@ -77,6 +81,8 @@ const engineOf=(id,count)=>{
 }
 // What a tank drives with, the length of one track link in metres ('r' behind it for links with rubber, 0 for wheels), and its guns: speed of the shell in m/s, machine-gun rounds a minute.
 const tanks={
+  ue:['renaultUe',1,.06],d1:['renault4',1,.13,480,750],amr33:['reinastella',1,.07,0,750],amr35:['renault4',1,.07,800,450],d2:['renaultD',1,.13,480,750],panhard178:['panhardSk',1,0,918,750],amc35:['renaultAmc',1,.1,671,750],lorraine37:['delahaye',1,.08],amx38:['aster',1,.12,671,750],m11:['spa8',1,.09,610,600],ab41:['spaAbm',1,0,830,600],l6:['spa18',1,.09,830,600],'semovente-47':['spa18',1,.09,630,600],'semovente-90':['spa8',1,.09,830],'semovente-105':['spa15',1,.09,510,600],p40:['spaP',1,.12,610,600],
+  tks:['fiat122',1,.055,870],toldi:['toldiL8',1,.09,800,700],turan:['weiss',1,.12,800,700],zrinyi:['weiss',1,.12,448],'tacam-r2':['skodaT11',1,.11,680,600],type92:['ishikawajima',1,.08,0,450],type94te:['type94',1,.075,0,500],type97te:['ikegai',1,.075,575],kami:['type100six',1,.1,780,500],chihe:['type100',1,.12,810,500],keto:['type100six',1,.09,800,500],honi3:['mitsu12',1,.12,683],horo:['mitsu12',1,.12,290],chito:['type4',1,.14,860,500],chiri:['bmw5',1,.14,860],
   'm2-light':['w670',1,'.14r',884,500],'m2-medium':['wright975',1,'.152r',884,500],m5:['cadillac',2,'.14r',884,500],jumbo:['gaa',1,'.152r',619,500],'sherman-e8':['gaa',1,'.152r',792,500],m6:['g200',1,'.152r',792,500],'m3-gun':['white160',1,'.1r',610],'m3-halftrack':['white160',1,'.1r',0,500],m16:['white160',1,'.1r',893,500],m12:['r975',1,'.152r',735,500],'m8-howitzer':['cadillac',2,'.14r',381,500],m36:['gaa',1,'.152r',823,500],m40:['r975',1,'.152r',853],m19:['cadillac',2,'.14r',875],t95:['gaf',1,'.152r',1130,500],staghound:['gmc270',2,0,884,500],
   lightmk6:['meadowsEstl',1,.09,0,500],matilda1:['ford85',1,.12,0,500],a9:['aec179',1,.11,792,500],a10:['aec179',1,.11,792,750],a13mk1:['liberty',1,.1,792,500],covenanter:['meadowsDav',1,.1,792,750],cavalier:['liberty',1,.1,853,750],centaur4:['liberty',1,.1,330,750],a30:['meteor',1,.1,884,500],crocodile:['bedford',1,.21,619,750],blackprince:['bedford',1,.21,884,750],tog2:['paxman',1,.24,884,750],tortoise:['meteor',1,.2,878,750],bishop:['aec190',1,.11,532],archer:['gm671',1,.11,884,500],achilles:['gm6046',2,'.152r',884,500],alecto:['meadows',1,.1,330],dingo:['daimler18',1,0,0,500],humber:['rootes',1,0,820,750],aec:['aec',1,0,792,750],marmon:['ford85',1,0,747,500],ram2:['r975',1,'.152r',853,500],sexton:['r975',1,'.152r',532,500],sentinel:['cadillac',3,.14,792,500],
   panzerjager1:['nl38',1,.09,775],'panzer4-d':['hl120',1,.12,385,850],'stug3-b':['hl120',1,.12,385],stuh42:['hl120',1,.12,470,850],stug4:['hl120',1,.12,750,850],'panzer4-70':['hl120',1,.12,925,850],sturmtiger:['hl230',1,.13,200,850],marder2:['hl62',1,.1,790,850],flammpanzer2:['hl62',1,.1,0,850],grille38:['pragaAc',1,.104,240,850],flakpanzer38:['pragaAc',1,.104,900],mobelwagen:['hl120',1,.12,820,850],wirbelwind:['hl120',1,.12,900,850],ostwind:['hl120',1,.12,820,850],bergepanther:['hl230',1,.15,780,850],neubaufahrzeug:['bmw5',1,.13,385,680],
@@ -126,7 +132,7 @@ const chime=[311,370,466,622],trains={
   zeppelin:{engine:['bmwRail',1],prop:{blades:2,wide:2.8,gear:.62},pace:45,joints:15},hamburger:{engine:['go5',2],electric:true,pace:40,joints:15,cry:[370,466]},zephyr:{engine:['winton201',1],electric:true,pace:35,joints:11.9,cry:[277,349]},f7:{engine:['emd567',1],electric:true,pace:22,joints:11.9,cry:chime},
   v200:{engine:['md650',2],pace:30,joints:30,cry:[[370],[660]]},tee:{engine:['md650',2],pace:36,joints:30,cry:[[370],[660]]},deltic:{engine:['deltic',2],electric:true,pace:38,joints:18.3,cry:[[311],[370]]},hst:{engine:['valenta',1],electric:true,pace:54,cry:[[311],[370]]}
 }
-const cars={benz:'benz1886',modelt:'fordT',bugatti35:'bugatti',beetle:'vw1200',sl300:'m198',ds19:'citroenDs',eldorado:'cadillac390',mini:'bmcA',etype:'jaguarXk',p911:'porsche901',silverghost:'royce40',cv2:'citroen2cv',samba:'vw1200',gto250:'colombo',mustang:'ford289',trabant:'trabant'}
+const cars={benz:'benz1886',modelt:'fordT',bugatti35:'bugatti',beetle:'vw1200',sl300:'m198',ds19:'citroenDs',eldorado:'cadillac390',mini:'bmcA',etype:'jaguarXk',p911:'porsche901',silverghost:'royce40',cv2:'citroen2cv',samba:'vw1200',gto250:'colombo',mustang:'ford289',trabant:'trabant',ssk:'mercedesSsk',traction:'citroen11',isetta:'bmwIsetta',fiat500:'fiat500',miura:'lamborghini',golf1:'ea827'}
 
 // Ships whose engines are known by their kind of model
 const boats={
@@ -153,7 +159,7 @@ function turns(plant,k,y,length){
  * How a ship moves. rig is the text on her page, kind the name of her model. Gives {drive:'motor'|'steam'|'sail'|'oars'|'drift', …} for src/motorSound.js.
  */
 export function shipDrive({id='',k,y,kind='',rig='',length=60}){
-  const own=boats[kind]||/^uvii/.test(kind)&&['f46',2]||/^uix/.test(kind)&&['man9',2],size={length,...signals(k,y,kind),horn:/liner|steam|auxiliary/.test(k)&&y>1845&&!['nautilus','triton'].includes(kind)}
+  const own=boats[kind]||/^uvii/.test(kind)&&['f46',2]||/^uix/.test(kind)&&['man9',2],size={length,...signals(k,y,kind),horn:/liner|steam|auxiliary|cargo/.test(k)&&y>1845&&!['nautilus','triton'].includes(kind)}
   if(own)return {drive:'motor',engines:[engineOf(...own)],at:'sea',...size}
   if(k==='galley'||/oars/i.test(rig)&&k==='boat')return {drive:'oars',beat:timeOf(k,kind,y),sails:!/^Oars, /.test(rig),...size}
   if(kind==='trieste')return {drive:'drift',deep:true,...size}
@@ -195,7 +201,7 @@ function ordnanceDrive({id,k,y,land:{facts:f}}){
 }
 /** What is heard of a tank, an aircraft or an airship by its id in the register, or undefined for what has no motor and no wings. */
 export function motorOf(id){
-  if(id.startsWith('car-')){const e=cars[id.slice(4)];return e&&{drive:'motor',engines:[engineOf(e,1)]}}
+  if(id.startsWith('car-')){const car=id.slice(4),e=cars[car],recording=recordings[car];return e&&{drive:'motor',car:true,engines:[engineOf(e,1)],...recording&&{recording:{id:car,...recording}}}}
   if(id.startsWith('rail-')){
     const m=trains[id.slice(5)]
     return m&&(m.engine?{...m,drive:'motor',engines:[engineOf(...m.engine)],at:'rail'}:{...m,drive:'rail'})

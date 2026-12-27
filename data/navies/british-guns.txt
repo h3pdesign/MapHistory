@@ -1,0 +1,1 @@
+# Types and guns: Britain and the Commonwealth. Format as in data/ship-guns.txt. Its sources may be used here.

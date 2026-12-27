@@ -1,5 +1,6 @@
 // Fittings of submarines and small warships for the models of src/uboats.js and src/smallCraft.js: turned and bent parts, rails, light guns, deck guns,
 // hatches, bollards, anchors, life buoys and men. All of them are drawn with the tools of build() in src/steelShip.js, in metres; +x points to the bow.
+import {named,namedAll} from './partMarks.js'
 const mix=(a,b,k)=>a+(b-a)*k,sub=(a,b)=>a.map((v,i)=>v-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
 const unit=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)}
 export const steelTone=[.13,.137,.142],darkTone=[.045,.048,.052],blackTone=[.018,.019,.021],rubber=[.03,.031,.033],brass=[.42,.31,.12],rail=[.2,.21,.22]
@@ -172,6 +173,7 @@ export function craftFittings(kit){
     const patch=(colour,u0,u1,v0,v1,e=0)=>using({kind:5,colour},()=>{const n=Math.max(1,Math.round((u1-u0)*10));for(const s of e?[1,-1]:[0])for(let i=0;i<n;i++){const a=mix(u0,u1,i/n),b=mix(u0,u1,(i+1)/n);face([at(a,v0,s*e),at(b,v0,s*e),at(b,v1,s*e),at(a,v1,s*e)],null,[0,0,s||1])}})
     const shape=(colour,list,e)=>using({kind:5,colour},()=>{for(const s of [1,-1])for(let i=1;i<list.length-1;i++)face([list[0],list[i],list[i+1]].map(([u,v])=>at(u,v,s*e)),null,[0,0,s])})
     const star=(u,v,r,colour,e)=>{for(let k=0;k<5;k++){const p=(a,q)=>[u+q*Math.sin(a)*h/w,v-q*Math.cos(a)],a=k*2*Math.PI/5;shape(colour,[p(a,r),p(a+Math.PI/5,r*.4),[u,v],p(a-Math.PI/5,r*.4)],e)}}
+    const pale=[.04,.13,.38],yellow=[.62,.45,.03],trade={reich:[0,black,white,red],germanTrade:[0,black,red,gold],netherlands:[0,red,white,pale],france:[1,pale,white,red],italy:[1,[.02,.25,.08],white,red],estonia:[0,[.02,.2,.5],black,white],luxembourg:[0,red,white,[.08,.4,.6]]},crosses={denmark:[red,white],norway:[red,white,blue],sweden:[pale,yellow],finland:[white,pale]}
     const stripes=()=>{for(let k=0;k<13;k++)patch(k%2?white:red,0,1,k/13,(k+1)/13)}
     if(name==='poland'){patch(white,0,1,0,.5);patch(red,0,1,.5,1);shape(red,[[.4,.08],[.6,.08],[.6,.3],[.5,.42],[.4,.3]],.012);shape(white,[[.43,.14],[.57,.14],[.54,.3],[.5,.36],[.46,.3]],.02)}
     else if(name==='soviet'){patch(white,0,1,0,.8);patch([.12,.3,.5],0,1,.8,1);star(.26,.42,.27,red,.012);const c=[.72,.4];for(let k=0;k<9;k++){const p=(a,r)=>[c[0]+r*Math.cos(a)*h/w,c[1]+r*Math.sin(a)],a=-1.4+k*.4,b=a+.4;shape(red,[p(a,.2),p(b,.2),p(b,.15),p(a,.15)],.012)}shape(red,[[.62,.62],[.65,.65],[.78,.33],[.75,.3]],.014);shape(red,[[.7,.3],[.8,.24],[.83,.34],[.73,.4]],.016)}
@@ -179,7 +181,16 @@ export function craftFittings(kit){
     else if(name==='russia'){patch(white,0,1,0,1/3);patch([.02,.07,.32],0,1,1/3,2/3);patch(red,0,1,2/3,1)}
     else if(name==='germany'){patch(black,0,1,0,1/3);patch(red,0,1,1/3,2/3);patch(gold,0,.84,2/3,1);patch(gold,.84,1,2/3,1);shape(gold,[[.34,.2],[.56,.2],[.56,.56],[.45,.78],[.34,.56]],.012);shape(black,[[.45,.28],[.53,.36],[.49,.6],[.45,.68],[.41,.6],[.37,.36]],.02)}
     else if(name==='union1775'){stripes();patch(blue,0,.42,0,.54,.012);patch(white,0,.42,.21,.33,.018);patch(white,.17,.25,0,.54,.018);patch(red,0,.42,.24,.3,.024);patch(red,.19,.23,0,.54,.024)}
+    // Flags of merchant ships
+    else if(trade[name]){const [upright,...tones]=trade[name];tones.forEach((tone,i)=>{const a=i/tones.length,b=(i+1)/tones.length;upright?patch(tone,a,b,0,1):patch(tone,0,1,a,b)})}
+    else if(crosses[name]){const [field,edge,inner]=crosses[name];patch(field,0,1,0,1);patch(edge,.28,.42,0,1,.01);patch(edge,0,1,.39,.61,.01);if(inner){patch(inner,.315,.385,0,1,.016);patch(inner,0,1,.445,.555,.016)}}
+    else if(name==='redEnsign'){patch(red,0,1,0,1);patch(blue,0,.5,0,.5,.01);for(const a of [[0,0,.5,.5],[0,.5,.5,0]])shape(white,[[a[0],Math.max(0,a[1]-.05)],[a[0]+.04,a[1]],[a[2],Math.min(.5,a[3]+.05)],[a[2]-.04,a[3]]],.014);patch(white,.2,.3,0,.5,.018);patch(white,0,.5,.17,.33,.018);patch(red,.22,.28,0,.5,.024);patch(red,0,.5,.2,.3,.024)}
+    else if(name==='japan'){patch(white,0,1,0,1);shape(red,Array.from({length:20},(_,i)=>[.5+.3*Math.cos(i*Math.PI/10)*h/w,.5+.3*Math.sin(i*Math.PI/10)]),.012)}
+    else if(name==='liberia'){for(let k=0;k<11;k++)patch(k%2?white:red,0,1,k/11,(k+1)/11);patch(blue,0,.29,0,5/11,.012);star(.145,.23,.15,white,.02)}
+    else if(name==='panama'){patch(white,0,1,0,1);patch(red,.5,1,0,.5,.01);patch(blue,0,.5,.5,1,.01);star(.25,.25,.15,blue,.014);star(.75,.75,.15,red,.014)}
+    else if(name==='singapore'){patch(red,0,1,0,.5);patch(white,0,1,.5,1);shape(white,Array.from({length:16},(_,i)=>[.16+.16*Math.cos(i*Math.PI/8)*h/w,.25+.16*Math.sin(i*Math.PI/8)]),.012);shape(red,Array.from({length:16},(_,i)=>[.2+.15*Math.cos(i*Math.PI/8)*h/w,.25+.15*Math.sin(i*Math.PI/8)]),.016)}
     else{stripes();patch(blue,0,.42,0,.54,.012);for(let j=0;j<5;j++)for(let i=0;i<6;i++)star(.035+i*.07,.055+j*.108,.03,white,.02)}
   }
-  return {sheet,banner,steel,turned,ball,pipe,hoop,swept,railing,ladder,bollards,chock,hatch,lid,anchor,buoy,man,gun20,gun37,deckGun}
+  return namedAll({flag:'banner',rail:'railing',ladder:'ladder',bollard:'bollards chock',hatch:'hatch lid',anchor:'anchor',buoy:'buoy',crew:'man'},{sheet,banner,steel,turned,ball,pipe,hoop,swept,railing,ladder,bollards,chock,hatch,lid,anchor,buoy,man,
+    gun20:named('gun',gun20,()=>({cm:2})),gun37:named('gun',gun37,()=>({cm:3.7})),deckGun:named('gun',deckGun,()=>({cm:9}))})
 }

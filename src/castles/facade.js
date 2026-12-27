@@ -51,7 +51,7 @@ export function mason(k,{stone='#dedbd1',trim='#d9d4c6',roof='#565c61',metal='#4
     if(rim)loose(rim[0],PLAIN,()=>{const a=u-all/2,b=u+all/2,e=rim[1];block(f,a-e,a,y,y+h,.06);block(f,b,b+e,y,y+h,.06);block(f,a-e,b+e,y+h,y+h+e,.06);for(let i=1;i<n;i++){const c=a+i*(w+gap)-gap/2;block(f,c-gap/2,c+gap/2,y,y+h,.03,-.3)}})
     if(hood)loose(ink,PLAIN,()=>{const e=(rim?rim[1]:0)+.16,a=u-all/2-e,b=u+all/2+e,c=y+h+e,p=(q,s)=>{const [x,z]=f.at(q,.08);return [x,s,z]},rise=hood==='arc'?all*.16+.08:0,m=hood==='arc'?6:1;for(let i=0;i<m;i++){const s=j=>[a+(b-a)*j/m,c+rise*Math.sin(j/m*Math.PI)];k.beam(p(...s(i)),p(...s(i+1)),.24,.15)}for(const q of [a,b]){block(f,q-.08,q+.08,c-.42,c+.05,.18);block(f,q-.14,q+.14,c-.56,c-.4,.22)}})
     // bars: [across, up, ink] of the small panes in each light.
-    if(bars)loose(bars[2]||'#d9d6cd',PLAIN,()=>{for(let i=0;i<n;i++){const a=u-all/2+i*(w+gap),o=.05-deep;for(let j=1;j<bars[0];j++)block(f,a+w*j/bars[0]-.03,a+w*j/bars[0]+.03,y,y+h-(kind==='rect'?0:w*.2),o,o-.02);for(let j=1;j<bars[1];j++)block(f,a,a+w,y+h*j/bars[1]-.03,y+h*j/bars[1]+.03,o,o-.02)}})
+    if(bars)loose(bars[2]||'#d9d6cd',PLAIN,()=>{for(let i=0;i<n;i++){const a=u-all/2+i*(w+gap),bar=(u0,u1,y0,y1)=>{const [p,q]=[f.at(u0,.05-deep),f.at(u1,.05-deep)];k.quad([p[0],y0,p[1]],[q[0],y0,q[1]],[q[0],y1,q[1]],[p[0],y1,p[1]])};for(let j=1;j<bars[0];j++)bar(a+w*j/bars[0]-.03,a+w*j/bars[0]+.03,y,y+h-(kind==='rect'?0:w*.2));for(let j=1;j<bars[1];j++)bar(a,a+w,y+h*j/bars[1]-.03,y+h*j/bars[1]+.03)}})
     if(n>1&&kind==='round')loose(shaft,PLAIN,()=>{for(let i=1;i<n;i++){const [x,z]=f.at(u-all/2+i*(w+gap)-gap/2,-.02);k.column(x,z,gap*.36,y,y+h-w/2+.05,{n:7})}})
     return open
   }
@@ -156,7 +156,8 @@ export function mason(k,{stone='#dedbd1',trim='#d9d4c6',roof='#565c61',metal='#4
   function figure(x,y,z,h,{ink=stone,turn=180,arm=false,n=8}={}){
     const a=turn*Math.PI/180,f=[Math.sin(a),-Math.cos(a)],r=[-f[1],f[0]],p=(u,v,o=0)=>[x+r[0]*u*h+f[0]*o*h,y+v*h,z+r[1]*u*h+f[1]*o*h]
     loose(ink,PLAIN,()=>{
-      k.cone(x,z,h*.17,h*.13,y,y+h*.5,n);k.cone(x,z,h*.12,h*.15,y+h*.48,y+h*.78,n);k.cone(x,z,h*.15,h*.05,y+h*.78,y+h*.85,n);k.cone(x,z,h*.05,h*.075,y+h*.83,y+h*.92,n);k.cone(x,z,h*.075,h*.03,y+h*.92,y+h,n)
+      const bare={under:false,over:false}
+      k.cone(x,z,h*.17,h*.13,y,y+h*.5,n,bare);k.cone(x,z,h*.12,h*.15,y+h*.48,y+h*.78,n,bare);k.cone(x,z,h*.15,h*.05,y+h*.78,y+h*.85,n,bare);k.cone(x,z,h*.05,h*.075,y+h*.83,y+h*.92,n,bare);k.cone(x,z,h*.075,h*.03,y+h*.92,y+h,n,bare)
       k.beam(p(.15,.78),p(.23,.58,.05),h*.07);k.beam(p(.23,.58,.05),p(.1,.5,.16),h*.06)
       arm?k.beam(p(-.15,.78),p(-.27,1.04,.05),h*.06):k.beam(p(-.15,.78),p(-.22,.52,.04),h*.07)
     })
@@ -169,7 +170,7 @@ export function mason(k,{stone='#dedbd1',trim='#d9d4c6',roof='#565c61',metal='#4
     loose(ink,PLAIN,()=>{
       block(f,u0,u1,y,y+h*.16,out+t*.8,out-t*.8);block(f,u0-.03,u1+.03,y+h*.84,y+h,out+t,out-t)
       for(let i=0;i<=n;i++){const u=Math.max(u0,Math.min(u1-pier,u0+i*e-pier/2));block(f,u,u+pier,y,y+h+.04,out+t+.03,out-t-.03)}
-      for(let i=0;i<n;i++){const a=u0+i*e+pier/2,m=Math.max(1,Math.round((e-pier)/step));for(let j=0;j<m;j++){const [x,z]=f.at(a+(j+.5)*(e-pier)/m,out);k.cone(x,z,.045,.085,y+h*.16,y+h*.38,5,{under:false});k.cone(x,z,.085,.04,y+h*.38,y+h*.84,5,{under:false})}}
+      for(let i=0;i<n;i++){const a=u0+i*e+pier/2,m=Math.max(1,Math.round((e-pier)/step));for(let j=0;j<m;j++){const [x,z]=f.at(a+(j+.5)*(e-pier)/m,out);k.cone(x,z,.045,.085,y+h*.16,y+h*.38,5,{under:false,over:false});k.cone(x,z,.085,.04,y+h*.38,y+h*.84,5,{under:false,over:false})}}
     })
   }
   /** A pilaster of blocks with a leafy capital: u its middle. */

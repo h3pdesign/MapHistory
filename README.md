@@ -55,7 +55,7 @@ MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joi
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#ships?special=victory-1795"><img src="docs/images/ship.webp" alt="HMS Victory cut open along the middle, with decks, guns and stores"></a>
 <p><strong>Greek and Roman historians.</strong> <a href="https://h3pdesign.github.io/MapHistory/#history?area=ģ&historians=cards">49 writers from Herodotus to Procopius</a> with their lives, works and journeys, and what they say about the events on the map. <a href="docs/historical-maps.md#greek-and-roman-historians">Sources and limits</a>.</p>
-<p><strong>Ships, vehicles and armies.</strong> 160 aircraft, 20 airships, 16 <a href="https://h3pdesign.github.io/MapHistory/#ships?part=cars">famous cars</a>, <a href="https://h3pdesign.github.io/MapHistory/#ships?part=trains">37 famous trains</a>, 219 tanks and armoured cars from 1914 to today, 150 guns and engines of war since antiquity, 110 units of soldiers from ancient Egypt to the 1980s, 76 torpedoes, bombs and shells and more than 3,900 <a href="https://h3pdesign.github.io/MapHistory/#ships">ships of the voyages and sea battles, and the famous ocean liners,</a> as coloured 3D models with facts and stories. Cook’s <a href="https://h3pdesign.github.io/MapHistory/#ships?special=resolution">Resolution</a>, Nelson’s <a href="https://h3pdesign.github.io/MapHistory/#ships?special=victory-1795">Victory</a> and the <a href="https://h3pdesign.github.io/MapHistory/#ships?special=dannebrog">Dannebroge</a> are drawn in full detail after original plans.</p>
+<p><strong>Ships, vehicles and armies.</strong> 160 aircraft, 20 airships, 22 <a href="https://h3pdesign.github.io/MapHistory/#ships?part=cars">famous cars</a>, <a href="https://h3pdesign.github.io/MapHistory/#ships?part=trains">37 famous trains</a>, 250 tanks and armoured cars from 1914 to today, 150 guns and engines of war since antiquity, 110 units of soldiers from ancient Egypt to the 1980s, 76 torpedoes, bombs and shells and more than 3,900 <a href="https://h3pdesign.github.io/MapHistory/#ships">ships of the voyages and sea battles, and the famous ocean liners,</a> as coloured 3D models with facts and stories. Cook’s <a href="https://h3pdesign.github.io/MapHistory/#ships?special=resolution">Resolution</a>, Nelson’s <a href="https://h3pdesign.github.io/MapHistory/#ships?special=victory-1795">Victory</a> and the <a href="https://h3pdesign.github.io/MapHistory/#ships?special=dannebrog">Dannebroge</a> are drawn in full detail after original plans.</p>
 </td>
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#art?show=atelier"><img src="docs/images/artist.webp" alt="Vermeer’s Girl with a Pearl Earring while it is being painted, beside a map of Delft"></a>
@@ -69,7 +69,7 @@ MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joi
 </td>
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#maps"><img src="docs/images/aarhus.webp" alt="A map of Aarhus from around 1900 laid over 3D terrain"></a>
-<p><strong>Regional maps.</strong> Old survey sheets of Aarhus, Bryrup and Rügen on 3D terrain. Add your own maps, terrain and models, and export the result.</p>
+<p><strong>Regional maps.</strong> Old maps of eleven landscapes on 3D terrain, from Aarhus and Rügen to the Grand Canyon, New York and Mont Blanc. Swipe between then and now or watch the years pass. Add your own maps, terrain and models, and export the result.</p>
 </td>
 </tr>
 <tr>
@@ -197,6 +197,8 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Copernicus GLO-30](https://registry.opendata.aws/copernicus-dem/) and [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) | Terrain and relief | See the credit below |
 | NASA, [Lunar Reconnaissance Orbiter](https://astrogeology.usgs.gov/search/map/moon_lro_lroc_wac_global_morphology_mosaic_100m) and [image library](https://images.nasa.gov/) | Pictures and heights of [the Moon](docs/moon.md), photographs of the flights | Public domain |
 | [Library of Congress](https://www.loc.gov/pictures/) and H. Vissering, [Zeppelin](https://www.gutenberg.org/ebooks/32570), 1922 | Photographs of [the Zeppelins](docs/zeppelins.md) | Public domain or no known restrictions |
+| [US Geological Survey](https://www.usgs.gov/), [Library of Congress](https://www.loc.gov/maps/), [IGN](https://geoservices.ign.fr/) and Archives nationales | Old maps of [landscapes in America and France](docs/regional-maps.md#landscapes-in-america-and-france) | Public domain, [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/) |
+| Copernicus Sentinel-2 | Satellite pictures of the same landscapes | Contains modified Copernicus Sentinel data 2023–2025 |
 | [Natural Earth](https://www.naturalearthdata.com/) | Coasts, rivers, land cover | Public domain |
 
 Terrain: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.

@@ -1,0 +1,943 @@
+# Ships by class: Germany before 1919, Austria-Hungary, the Ottoman Empire and the smaller navies. For sisters that share type, size, crew and guns. Format as in data/kriegsmarine.txt, and besides:
+# ! country flag                    what the classes below belong to, may stand several times
+# + word | English | Deutsch        one more word for what became of a ship, beside `ends` in scripts/ships.mjs
+# The keys of sources and yards count for this file only; data/navies/central-history.txt names a source of this file as central-key.
+
+@g https://www.navypedia.org/ships/germany/ger_battleships.htm Navypedia, battleships of Germany
+@gc https://www.navypedia.org/ships/germany/ger_cruisers.htm Navypedia, cruisers of Germany
+@gt https://navypedia.org/ships/germany/ger_torpedoes.htm Navypedia, torpedo ships of Germany
+@gx https://navypedia.org/ships/germany/ger_conc_amc1.htm Navypedia, German auxiliary cruisers of the First World War
+@gm https://www.navypedia.org/ships/germany/ger_mine.htm Navypedia, mine warfare ships of Germany
+@gu https://uboat.net/wwi/boats/ Gudmundur Helgason, uboat.net, U-boats of the First World War
+@tk14 https://archive.org/details/taschenbuchderkriegsflotten1914 Bruno Weyer, Taschenbuch der Kriegsflotten 1914
+
+@a https://www.navypedia.org/ships/austrohungary/ah_index.htm Navypedia, naval ships of Austria-Hungary
+@ae https://www.armedconflicts.com/CP-SMS-Kaiserin-Elisabeth-1890-t30337 Armedconflicts.com, Kaiserin Elisabeth
+@o https://www.navypedia.org/ships/turkey/tu_index.htm Navypedia, naval ships of Turkey
+
+% stt | Trieste, Stabilimento Tecnico Triestino | Triest, Stabilimento Tecnico Triestino
+% pola | Pola, naval yard | Pola, Seearsenal
+% danu | Fiume, Danubius | Fiume, Danubius
+% white | Fiume, Whitehead | Fiume, Whitehead
+% ujp | Budapest, Schoenichen | Budapest, Schoenichen
+% linz | Linz, Stabilimento Tecnico Triestino | Linz, Stabilimento Tecnico Triestino
+% tham | London, Thames Ironworks | London, Thames Ironworks
+% arm | Newcastle, Armstrong | Newcastle, Armstrong
+% cramp | Philadelphia, Cramp | Philadelphia, Cramp
+% gir | Bordeaux, Gironde yard | Bordeaux, Gironde-Werft
+% creus | Chalon-sur-Saône, Schneider-Creusot | Chalon-sur-Saône, Schneider-Creusot
+% wil | Wilhelmshaven, naval yard | Wilhelmshaven, Kaiserliche Werft
+% kiel | Kiel, naval yard | Kiel, Kaiserliche Werft
+% danz | Danzig, naval yard | Danzig, Kaiserliche Werft
+% gk | Kiel, Germaniawerft | Kiel, Germaniawerft
+% how | Kiel, Howaldtswerke | Kiel, Howaldtswerke
+% schd | Danzig, Schichau | Danzig, Schichau
+% schi | Elbing, Schichau | Elbing, Schichau
+% vul | Stettin, Vulcan | Stettin, Vulcan
+% vulh | Hamburg, Vulcan | Hamburg, Vulcan
+% bv | Hamburg, Blohm & Voss | Hamburg, Blohm & Voss
+% weser | Bremen, AG Weser | Bremen, AG Weser
+% fsg | Flensburg, Flensburger Schiffbau | Flensburg, Flensburger Schiffbau
+% teck | Geestemünde, Tecklenborg | Geestemünde, Tecklenborg
+% nept | Rostock, Neptun | Rostock, Neptun
+% leith | Leith, Ramage & Ferguson | Leith, Ramage & Ferguson
+% meyer | Papenburg, Meyer | Papenburg, Meyer
+
++ scapa | Scuttled by her crew at Scapa Flow | Von der Besatzung in Scapa Flow selbst versenkt
++ scapab | Beached at Scapa Flow when the fleet was scuttled | Bei der Selbstversenkung in Scapa Flow auf Strand gesetzt
++ hulk | Disarmed, then a barracks or training ship | Entwaffnet, danach Wohn- oder Schulschiff
++ owntorp | Sunk by the explosion of her own torpedo | Durch die Explosion des eigenen Torpedos gesunken
++ ownmine | Sunk by German mines | Durch deutsche Minen gesunken
++ blew | Sunk by an explosion on board | Durch eine Explosion an Bord gesunken
++ flanders | Scuttled when the Germans left Flanders | Beim Abzug aus Flandern selbst versenkt
++ usi | Interned in the United States | In den Vereinigten Staaten interniert
++ usw | Seized by the United States | Von den Vereinigten Staaten beschlagnahmt
++ noi | Interned in Norway | In Norwegen interniert
++ be | Handed over to Belgium | An Belgien übergeben
++ pl | Handed over to Poland | An Polen übergeben
++ br | Handed over to Brazil | An Brasilien übergeben
++ ja | Handed over to Japan | An Japan übergeben
++ yard | Sold unfinished | Unfertig verkauft
++ missing | Missing with all hands, cause not known | Mit der ganzen Besatzung verschollen, Ursache unbekannt
++ turk | Handed over to the Ottoman Empire | An das Osmanische Reich übergeben
++ tow | Sank on the way to surrender | Auf dem Weg zur Übergabe gesunken
++ museum | On display in the Deutsches Museum in Munich | Im Deutschen Museum in München ausgestellt
++ kapp | Scuttled at Kiel during the Kapp Putsch, later raised and broken up | In Kiel während des Kapp-Putschs versenkt, später gehoben und abgebrochen
++ rebuilt | Raised and repaired | Gehoben und repariert
+
+# Germany before 1919
+! germany germanWar
+
+= armour | kaiser | Kaiser-class battleship | Großlinienschiff der Kaiser-Klasse | 172.4 x 29.0 | 1,088 / 1088 | g
+rig Steam turbines, 31,000 hp, 21 knots | Dampfturbinen, 31.000 PS, 21 Knoten
+arms 10x30.5cm 5t2;14x15cm c;8x8.8cm s;5x50cm tt
+? The first German battleships with turbines and with a turret that fires over another. The König Albert lay in dock during the Battle of Jutland, the only modern battleship of the fleet to miss it. | Die ersten deutschen Linienschiffe mit Turbinen und mit einem Turm, der über einen anderen feuert. Die König Albert lag während der Skagerrakschlacht im Dock und fehlte dort als einziges modernes Linienschiff.
+König Albert | schd | 1912-04-27 | 1913-07-31 | scapa 1919-06-21, raised 1935, scrap 1936
+
+= armour | bayern | Bayern-class battleship | Großlinienschiff der Bayern-Klasse | 180.0 x 30.0 | 1,171 / 1171 | g
+rig Steam turbines, 48,000 hp, 21 knots | Dampfturbinen, 48.000 PS, 21 Knoten
+arms 8x38cm 4t2;16x15cm c;2x8.8cm aa;5x60cm tt
+? The first German battleships with 38 cm guns and the last that were finished. They came too late for Jutland. The Bayern struck a mine off Ösel in October 1917; the Baden became the flagship of the fleet. The British saved her at Scapa Flow and studied her closely before they sank her as a target. | Die ersten deutschen Linienschiffe mit 38-cm-Geschützen und die letzten, die fertig wurden. Für die Skagerrakschlacht kamen sie zu spät. Die Bayern lief im Oktober 1917 vor Ösel auf eine Mine; die Baden wurde Flaggschiff der Flotte. Die Briten retteten sie in Scapa Flow und untersuchten sie genau, ehe sie sie als Ziel versenkten.
+Bayern | how | 1915-02-18 | 1916-07-15 | scapa 1919-06-21, raised 1934, scrap 1935
+Baden | schd | 1915-10-30 | 1917-03-14 | scapab 1919-06-21, target 1921-08-16
+
+= armour | braunschweig | Braunschweig-class battleship | Linienschiff der Braunschweig-Klasse | 127.7 x 22.2 | 743 | g
+rig Triple-expansion steam engines, 17,000 hp, 18 knots | Dreifach-Expansionsmaschinen, 17.000 PS, 18 Knoten
+arms 4x28cm 2t2;14x17cm c;18x8.8cm s;6x45cm tt
+? Battleships of the time before the Dreadnought. Three of the five were among the few large ships that the Treaty of Versailles left to Germany. The Elsass guarded the Baltic and later sailed for the Reichsmarine until 1930. | Linienschiffe aus der Zeit vor der Dreadnought. Drei der fünf gehörten zu den wenigen großen Schiffen, die der Versailler Vertrag Deutschland ließ. Die Elsass sicherte die Ostsee und fuhr später bis 1930 für die Reichsmarine.
+Braunschweig | gk | 1902-12-20 | 1904-10-15 | struck 1931-03
+Elsass | schd | 1903-05-26 | 1904-11-29 | struck 1931-03
+Preussen | vul | 1903-10-30 | 1905-07-12 | struck 1929-04
+Lothringen | schd | 1904-05-27 | 1906-05-18 | struck 1931-03
+
+= armour | wittelsbach | Wittelsbach-class battleship | Linienschiff der Wittelsbach-Klasse | 126.8 x 22.8 | 683 | g
+rig Triple-expansion steam engines, 14,000 hp, 17.5 knots | Dreifach-Expansionsmaschinen, 14.000 PS, 17,5 Knoten
+arms 4x24cm 2t2;18x15cm c;12x8.8cm s;6x45cm tt
+? Five battleships with many quick-firing guns but a main battery of only 24 cm. In 1914 they served in the Baltic against Russia, from 1916 without guns as training ships and barracks. The Zähringen later became a target ship steered by wireless. | Fünf Linienschiffe mit vielen Schnellfeuergeschützen, aber einer Hauptartillerie von nur 24 cm. 1914 fuhren sie in der Ostsee gegen Russland, ab 1916 ohne Geschütze als Schul- und Wohnschiffe. Die Zähringen wurde später ein durch Funk gelenktes Zielschiff.
+Wittelsbach | wil | 1900-07-03 | 1902-10-15 | hulk 1916, scrap 1921
+Wettin | schd | 1901-06-06 | 1902-10-01 | hulk 1916, scrap 1922
+Zähringen | gk | 1901-06-12 | 1902-10-25 | hulk 1916, air 1944-12-18
+Schwaben | wil | 1901-08-19 | 1904-04-13 | hulk 1916, scrap 1921
+Mecklenburg | vul | 1901-11-09 | 1903-06-25 | hulk 1916, scrap 1921
+
+= armour | friedrich3 | Kaiser Friedrich III-class battleship | Linienschiff der Kaiser-Friedrich-III.-Klasse | 125.3 x 20.4 | 651 | g
+rig Triple-expansion steam engines, 13,000 hp, 17.5 knots | Dreifach-Expansionsmaschinen, 13.000 PS, 17,5 Knoten
+arms 4x24cm 2t2;14x15cm c;12x8.8cm s;6x45cm tt
+? The battleships with which the German fleet began to grow at the end of the 19th century, all named after emperors. By 1914 they were out of date. They guarded the coast for a few months and were then used as barracks, prison and workshop ships. | Mit diesen Linienschiffen begann die deutsche Flotte am Ende des 19. Jahrhunderts zu wachsen, alle nach Kaisern benannt. 1914 waren sie veraltet. Sie sicherten einige Monate die Küste und dienten dann als Wohn-, Gefangenen- und Werkstattschiffe.
+Kaiser Friedrich III | wil | 1896-07-01 | 1898-10-07 | hulk 1916, scrap 1920
+Kaiser Wilhelm II | wil | 1897-09-14 | 1900-02-13 | hulk 1916, scrap 1921
+Kaiser Wilhelm der Große (1899) | gk | 1899-06-01 | 1901-05-05 | hulk 1916, scrap 1920
+Kaiser Karl der Große | bv | 1899-10-18 | 1902-02-04 | hulk 1916, scrap 1920
+Kaiser Barbarossa | schd | 1900-04-21 | 1901-06-10 | hulk 1916, scrap 1920
+
+= armour | brandenburg | Brandenburg-class battleship | Linienschiff der Brandenburg-Klasse | 115.7 x 19.5 | 568 | g
+rig Triple-expansion steam engines, 10,000 hp, 16.5 knots | Dreifach-Expansionsmaschinen, 10.000 PS, 16,5 Knoten
+arms 6x28cm 3t2;8x10.5cm c;8x8.8cm s;6x45cm tt
+? The first ocean-going battleships of the German Empire, with three twin turrets on the middle line when others had two. In 1900 all four sailed to China. Their two sisters fought under the Ottoman flag as Barbaros Hayreddin and Turgut Reis. | Die ersten hochseefähigen Linienschiffe des Deutschen Reichs, mit drei Doppeltürmen auf der Mittellinie, als andere zwei hatten. 1900 fuhren alle vier nach China. Ihre beiden Schwestern kämpften unter osmanischer Flagge als Barbaros Hayreddin und Turgut Reis.
+Brandenburg | vul | 1891-09-21 | 1893-11-19 | hulk 1916, scrap 1920
+Wörth | gk | 1892-08-06 | 1893-10-31 | hulk 1916, scrap 1919
+
+= cruiser | roon | Roon-class armoured cruiser | Panzerkreuzer der Roon-Klasse | 127.8 x 20.2 | 633 | gc
+rig Triple-expansion steam engines, 19,000 hp, 21 knots | Dreifach-Expansionsmaschinen, 19.000 PS, 21 Knoten
+arms 4x21cm 2t2;10x15cm c;14x8.8cm s;4x45cm tt
+? Armoured cruisers that were too slow for the scouts of 1914. The Yorck came back from the raid on Yarmouth in thick fog, entered a German minefield in the Jade against orders and sank in the middle of the night. More than 300 men died. | Panzerkreuzer, die für die Aufklärer von 1914 zu langsam waren. Die Yorck kam im dichten Nebel vom Vorstoß gegen Yarmouth zurück, lief gegen den Befehl in der Jade in eine deutsche Minensperre und sank mitten in der Nacht. Mehr als 300 Mann starben.
+Roon | kiel | 1903-06-27 | 1906-04-05 | hulk 1916, scrap 1921
+Yorck | bv | 1904-05-14 | 1905-11-21 | ownmine 1914-11-04
+
+= cruiser | adalbert | Prinz Adalbert-class armoured cruiser | Panzerkreuzer der Prinz-Adalbert-Klasse | 126.5 x 19.6 | 586 | gc
+rig Triple-expansion steam engines, 17,000 hp, 20.5 knots | Dreifach-Expansionsmaschinen, 17.000 PS, 20,5 Knoten
+arms 4x21cm 2t2;10x15cm c;12x8.8cm s;4x45cm tt
+? Both sisters were lost in the Baltic. The Friedrich Carl struck Russian mines off Memel in November 1914. The Prinz Adalbert was hit by a torpedo of the British submarine E 8 off Libau; her magazine blew up, and of about 675 men only three lived. | Beide Schwestern gingen in der Ostsee verloren. Die Friedrich Carl lief im November 1914 vor Memel auf russische Minen. Die Prinz Adalbert traf vor Libau ein Torpedo des britischen U-Boots E 8; ihre Munition explodierte, und von etwa 675 Mann überlebten nur drei.
+Prinz Adalbert | kiel | 1901-06-22 | 1904-01-12 | sub 1915-10-23
+Friedrich Carl | bv | 1902-06-21 | 1903-12-12 | mine 1914-11-17
+
+= cruiser | heinrich | Armoured cruiser | Panzerkreuzer | 126.5 x 19.6 | 567 | gc
+rig Triple-expansion steam engines, 15,000 hp, 20 knots | Dreifach-Expansionsmaschinen, 15.000 PS, 20 Knoten
+arms 2x24cm s;10x15cm c;10x8.8cm s;4x45cm tt
+? A cheaper armoured cruiser with two single heavy guns. She took part in the raid on Scarborough, Hartlepool and Whitby in December 1914 and then served in the Baltic. | Ein billigerer Panzerkreuzer mit zwei einzelnen schweren Geschützen. Sie nahm im Dezember 1914 am Vorstoß gegen Scarborough, Hartlepool und Whitby teil und fuhr danach in der Ostsee.
+Prinz Heinrich | kiel | 1900-03-22 | 1902-03-11 | hulk 1916, scrap 1920
+
+= cruiser | furstbismarck | Armoured cruiser | Panzerkreuzer | 127.0 x 20.4 | 621 | gc
+rig Triple-expansion steam engines, 13,500 hp, 18.7 knots | Dreifach-Expansionsmaschinen, 13.500 PS, 18,7 Knoten
+arms 4x24cm 2t2;12x15cm c;10x8.8cm s;6x45cm tt
+? The first armoured cruiser of Germany, built for service overseas and with the guns of a battleship. She was flagship in East Asia until 1909 and a training ship during the war. | Der erste Panzerkreuzer Deutschlands, für den Dienst in Übersee gebaut und mit den Geschützen eines Linienschiffs. Sie war bis 1909 Flaggschiff in Ostasien und im Krieg Schulschiff.
+Fürst Bismarck | kiel | 1897-09-25 | 1900-04-01 | hulk 1915, scrap 1919
+
+= cruiser | louise | Victoria Louise-class protected cruiser | Großer Kreuzer der Victoria-Louise-Klasse | 110.6 x 17.4 | 477 | gc
+rig Triple-expansion steam engines, 10,000 hp, 19 knots | Dreifach-Expansionsmaschinen, 10.000 PS, 19 Knoten
+arms 2x21cm s;6x15cm c;11x8.8cm s;3x45cm tt
+? Five cruisers for the stations overseas, later the training ships on which the cadets of the navy learned to sail the world. The model shows them after the rebuilding of 1905 to 1911, with two funnels instead of three. | Fünf Kreuzer für die Stationen in Übersee, später die Schulschiffe, auf denen die Seekadetten die Welt befuhren. Das Modell zeigt sie nach dem Umbau von 1905 bis 1911, mit zwei statt drei Schornsteinen.
+Victoria Louise | weser | 1897-03-29 | 1899-02-20 | hulk 1915, scrap 1923
+Hertha | vul | 1897-04-14 | 1898-07-23 | hulk 1915, scrap 1920
+Freya | danz | 1897-04-27 | 1898-10-20 | hulk 1915, scrap 1921
+Vineta | danz | 1897-12-09 | 1899-09-13 | hulk 1915, scrap 1920
+Hansa | vul | 1898-03-12 | 1899-04-20 | hulk 1915, scrap 1920
+
+= cruiser | frauenlob | Gazelle-class light cruiser | Kleiner Kreuzer der Gazelle-Klasse | 105.0 x 12.2 | 249 to 270 / 249 bis 270 | gc
+rig Triple-expansion steam engines, 8,000 hp, 21.5 knots | Dreifach-Expansionsmaschinen, 8.000 PS, 21,5 Knoten
+arms 10x10.5cm s;2x45cm tt
+? The first light cruisers of the German navy, model for all that followed. The Ariadne ran into British battlecruisers at Heligoland in the first month of the war and was burnt out within half an hour. The old Medusa and Arcona still served as anti-aircraft batteries in the Second World War. | Die ersten Kleinen Kreuzer der deutschen Marine, Vorbild für alle weiteren. Die Ariadne lief im ersten Kriegsmonat vor Helgoland in britische Schlachtkreuzer und brannte binnen einer halben Stunde aus. Die alten Medusa und Arcona dienten noch im Zweiten Weltkrieg als Flakbatterien.
+Gazelle | gk | 1898-03-31 | 1900-10-06 | hulk 1916, scrap 1920
+Niobe | weser | 1899-07-18 | 1900-06-25 | yug 1925, mtb 1943-12-22
+Nymphe | gk | 1899-11-21 | 1900-09-20 | struck 1931-03, scrap 1932
+Thetis | danz | 1900-07-03 | 1901-09-14 | struck 1929-03, scrap 1930
+Ariadne | weser | 1900-08-10 | 1901-05-18 | ships 1914-08-28
+Amazone | gk | 1900-10-06 | 1901-11-15 | struck 1931-03, scrap 1954
+Medusa | weser | 1900-12-05 | 1901-07-26 | scut 1945-05-03, scrap 1948
+Arcona | weser | 1902-10-22 | 1903-05-12 | scut 1945-05-03, scrap 1948
+Undine | how | 1902-12-11 | 1904-01-05 | sub 1915-11-07
+
+= cruiser | bremen | Bremen-class light cruiser | Kleiner Kreuzer der Bremen-Klasse | 111.1 x 13.3 | 288 | gc
+rig Triple-expansion steam engines, 10,000 hp, 22 knots | Dreifach-Expansionsmaschinen, 10.000 PS, 22 Knoten
+arms 10x10.5cm s;10x3.7cm s;2x45cm tt
+? The class of the Leipzig, which was lost off the Falkland Islands. The Lübeck was the first large German warship with turbines. The Bremen struck Russian mines off Windau; most of her crew died with her. | Die Klasse der Leipzig, die bei den Falklandinseln verloren ging. Die Lübeck war das erste größere deutsche Kriegsschiff mit Turbinen. Die Bremen lief vor Windau auf russische Minen; der größte Teil der Besatzung ging mit ihr unter.
+Bremen | weser | 1903-07-09 | 1904-05-19 | mine 1915-12-17
+Berlin | danz | 1903-09-22 | 1905-04-04 | struck 1929, scut 1947
+Lübeck | vul | 1904-03-26 | 1905-04-26 | uk 1920, scrap 1922
+Danzig | danz | 1905-09-23 | 1907-12-01 | uk 1920, scrap 1922
+
+= cruiser | kolberg | Kolberg-class light cruiser | Kleiner Kreuzer der Kolberg-Klasse | 130.5 x 14.0 | 367 | gc
+rig Steam turbines, 19,000 hp, 25.5 knots | Dampfturbinen, 19.000 PS, 25,5 Knoten
+arms 12x10.5cm s;4x5.2cm s;2x45cm tt
+? The class with the first losses of the war at sea: the Mainz and the flagship Cöln sank in the Battle of Heligoland Bight on 28 August 1914. Of the crew of the Cöln a single stoker was found alive after three days in the water. The Augsburg had fired the first shots of the war against Russia at Libau on 2 August. | Die Klasse mit den ersten Verlusten im Seekrieg: Die Mainz und das Flaggschiff Cöln sanken am 28. August 1914 im Gefecht bei Helgoland. Von der Besatzung der Cöln wurde nach drei Tagen im Wasser ein einziger Heizer lebend gefunden. Die Augsburg hatte am 2. August vor Libau die ersten Schüsse des Kriegs gegen Russland abgegeben.
+Kolberg | schd | 1908-11-14 | 1910-06-21 | fr 1920, scrap 1929
+Mainz | vul | 1909-01-23 | 1909-10-01 | ships 1914-08-28
+Cöln | gk | 1909-06-05 | 1911-06-16 | ships 1914-08-28
+Augsburg | kiel | 1909-07-10 | 1910-10-01 | ja 1920, scrap 1922
+
+= cruiser | magdeburg | Magdeburg-class light cruiser | Kleiner Kreuzer der Magdeburg-Klasse | 138.7 x 13.5 | 354 | gc
+rig Steam turbines, 25,000 hp, 27.5 knots | Dampfturbinen, 25.000 PS, 27,5 Knoten
+arms 12x10.5cm s;2x50cm tt;120 mines
+? Sisters of the Magdeburg, whose code books helped Britain read the German signals. The Breslau escaped with the Goeben from the Mediterranean to Constantinople in August 1914. As Midilli she raided the Black Sea until she struck five mines off Imbros. | Schwestern der Magdeburg, deren Signalbücher den Briten halfen, den deutschen Funk zu lesen. Die Breslau entkam im August 1914 mit der Goeben durch das Mittelmeer nach Konstantinopel. Als Midilli fuhr sie im Schwarzen Meer, bis sie vor Imbros auf fünf Minen lief.
+Breslau (Midilli) | vul | 1911-05-16 | 1912-05-10 | turk 1914-08-16, mine 1918-01-20
+Strassburg | wil | 1911-08-24 | 1912-10-09 | it 1920
+Stralsund | weser | 1911-11-04 | 1912-12-10 | fr 1920, scrap 1935
+
+= cruiser | rostock | Karlsruhe-class light cruiser | Kleiner Kreuzer der Karlsruhe-Klasse | 142.2 x 13.7 | 373 | gc
+rig Steam turbines, 26,000 hp, 27.8 knots | Dampfturbinen, 26.000 PS, 27,8 Knoten
+arms 12x10.5cm s;2x50cm tt;120 mines
+? The most successful raider of the first months after the Emden. In the West Indies and off Brazil the Karlsruhe took 17 merchant ships in three months. On 4 November 1914 an explosion tore off her bow. The German navy kept the loss secret, and British cruisers went on looking for her until spring. | Nach der Emden der erfolgreichste Handelsstörer der ersten Monate. Die Karlsruhe brachte in Westindien und vor Brasilien in drei Monaten 17 Handelsschiffe auf. Am 4. November 1914 riss ihr eine Explosion den Bug ab. Die deutsche Marine hielt den Verlust geheim, und britische Kreuzer suchten sie noch bis zum Frühjahr.
+Karlsruhe | gk | 1912-11-11 | 1914-01-15 | blew 1914-11-04
+
+= cruiser | regensburg | Graudenz-class light cruiser | Kleiner Kreuzer der Graudenz-Klasse | 142.7 x 13.8 | 385 | gc
+rig Steam turbines, 26,000 hp, 27.5 knots | Dampfturbinen, 26.000 PS, 27,5 Knoten
+arms 7x15cm s;2x8.8cm aa;4x50cm tt;120 mines
+? Finished in the first days of the war, the Graudenz took part in the raids on Yarmouth and Scarborough and in the Battle of the Dogger Bank. She was given 15 cm guns in 1915. | Die Graudenz wurde in den ersten Kriegstagen fertig und nahm an den Vorstößen gegen Yarmouth und Scarborough und am Gefecht auf der Doggerbank teil. 1915 erhielt sie Geschütze von 15 cm.
+Graudenz | kiel | 1913-10-25 | 1914-08-10 | it 1920
+
+= cruiser | koenigsberg16 | Königsberg-class light cruiser of 1915 | Kleiner Kreuzer der Königsberg-Klasse von 1915 | 151.4 x 14.2 | 475 | gc
+rig Steam turbines, 31,000 hp, 27.5 knots | Dampfturbinen, 31.000 PS, 27,5 Knoten
+arms 8x15cm s;2x8.8cm aa;4x50cm tt;200 mines
+? Four cruisers with the names of ships lost overseas in 1914. They fought in the second battle of Heligoland Bight in November 1917, where the Königsberg was hit by a shell of the battlecruiser Repulse. She carried Admiral Meurer to the Firth of Forth to arrange the internment of the fleet. | Vier Kreuzer mit den Namen von Schiffen, die 1914 in Übersee verloren gingen. Sie kämpften im November 1917 im zweiten Seegefecht bei Helgoland, wo die Königsberg eine Granate des Schlachtkreuzers Repulse traf. Mit ihr fuhr Admiral Meurer in den Firth of Forth, um die Internierung der Flotte zu regeln.
+Königsberg (1915) | weser | 1915-12-18 | 1916-08-12 | fr 1920, scrap 1936
+Karlsruhe (1916) | kiel | 1916-01-31 | 1916-11-15 | scapa 1919-06-21
+Emden (1916) | weser | 1916-02-01 | 1916-12-16 | scapab 1919-06-21, fr 1920, scrap 1926
+Nürnberg (1916) | how | 1916-04-14 | 1917-02-15 | scapab 1919-06-21, target 1922-07-07
+
+= cruiser | coeln18 | Cöln-class light cruiser | Kleiner Kreuzer der Cöln-Klasse | 155.5 x 14.2 | 559 | gc
+rig Steam turbines, 31,000 hp, 27.5 knots | Dampfturbinen, 31.000 PS, 27,5 Knoten
+arms 8x15cm s;2x8.8cm aa;4x60cm tt;200 mines
+? The last light cruisers of the Imperial Navy. Ten were planned, two were finished. Their wrecks still lie on the bottom of Scapa Flow and are among the best known dives of Europe. | Die letzten Kleinen Kreuzer der Kaiserlichen Marine. Zehn waren geplant, zwei wurden fertig. Ihre Wracks liegen noch auf dem Grund von Scapa Flow und gehören zu den bekanntesten Tauchplätzen Europas.
+Cöln (1916) | bv | 1916-10-05 | 1918-01-17 | scapa 1919-06-21
+Dresden (1917) | how | 1917-04-25 | 1918-03-28 | scapa 1919-06-21
+
+= cruiser | brummer | Brummer-class minelaying cruiser | Minenkreuzer der Brummer-Klasse | 140.4 x 13.2 | 309 | gc
+rig Steam turbines, 33,000 hp, 28 knots | Dampfturbinen, 33.000 PS, 28 Knoten
+arms 4x15cm s;2x8.8cm aa;2x50cm tt;400 mines
+? Two fast minelayers with turbines that had been made for a Russian battlecruiser. From afar they looked like British cruisers. On 17 October 1917 they fell upon a convoy off Shetland and sank two destroyers and nine merchant ships. | Zwei schnelle Minenleger mit Turbinen, die für einen russischen Schlachtkreuzer gebaut worden waren. Aus der Ferne glichen sie britischen Kreuzern. Am 17. Oktober 1917 überfielen sie vor den Shetlandinseln einen Geleitzug und versenkten zwei Zerstörer und neun Handelsschiffe.
+Brummer | vul | 1915-12-11 | 1916-04-02 | scapa 1919-06-21
+Bremse | vul | 1916-03-11 | 1916-07-01 | scapa 1919-06-21, raised 1929
+
+= cruiser | hela | Aviso, small cruiser | Aviso, Kleiner Kreuzer | 105.0 x 11.0 | 178 | gc
+rig Triple-expansion steam engines, 6,000 hp, 20 knots | Dreifach-Expansionsmaschinen, 6.000 PS, 20 Knoten
+arms 4x8.8cm s;6x5cm s;3x45cm tt
+? The first German warship sunk by a submarine. On 13 September 1914 the E 9 of Max Horton met her south of Heligoland and hit her with two torpedoes. Almost all of her crew were saved. | Das erste deutsche Kriegsschiff, das ein U-Boot versenkte. Am 13. September 1914 traf die E 9 unter Max Horton sie südlich von Helgoland mit zwei Torpedos. Fast die ganze Besatzung wurde gerettet.
+Hela | weser | 1895-03-28 | 1896-05-03 | sub 1914-09-13
+
+= cruiser | geier | Bussard-class cruiser for the colonies | Kleiner Kreuzer der Bussard-Klasse für die Kolonien | 83.9 x 10.6 | 161 | gc
+rig Triple-expansion steam engines, 2,880 hp, 15.5 knots, sails | Dreifach-Expansionsmaschinen, 2.880 PS, 15,5 Knoten, Segel
+arms 8x10.5cm s;2x45cm tt
+? The last of six small cruisers for the colonies still in service overseas in 1914. Slow and short of coal, the Geier crossed the Pacific to Honolulu, where she was interned. In 1917 the Americans took her over as USS Schurz. | Der letzte von sechs kleinen Kreuzern für die Kolonien, der 1914 noch in Übersee fuhr. Langsam und ohne Kohlen erreichte die Geier über den Pazifik Honolulu, wo sie interniert wurde. 1917 übernahmen die Amerikaner sie als USS Schurz.
+Geier | wil | 1894-10-18 | 1895-10-24 | usi 1914-11-07, usw 1917-04-06, coll 1918-06-21
+
+= auxiliary | nautilus | Minelayer | Minenkreuzer | 98.2 x 11.2 | 201 | gm
+rig Triple-expansion steam engines, 6,600 hp, 20 knots | Dreifach-Expansionsmaschinen, 6.600 PS, 20 Knoten
+arms 8x8.8cm s;391 mines
+? The first German ship built as a minelayer. In August 1914 her mines lay before the Humber. | Das erste deutsche Schiff, das als Minenleger gebaut wurde. Im August 1914 lagen ihre Minen vor dem Humber.
+Nautilus | weser | 1906-08-28 | 1907-03 | struck 1919-03
+
+= auxiliary | nautilus | Minelayer | Minenkreuzer | 100.9 x 11.5 | 208 | gm
+rig Triple-expansion steam engines, 6,600 hp, 20 knots | Dreifach-Expansionsmaschinen, 6.600 PS, 20 Knoten
+arms 8x8.8cm s;288 mines
+? She laid mines before the Tyne in August 1914. On 2 July 1915 four Russian cruisers caught her in the fog off Gotland. Burning, the Albatross was run ashore near Östergarn on neutral Swedish ground; the people of the island buried her dead. | Sie legte im August 1914 Minen vor dem Tyne. Am 2. Juli 1915 stellten vier russische Kreuzer sie im Nebel vor Gotland. Brennend wurde die Albatross bei Östergarn auf neutralen schwedischen Grund gesetzt; die Bewohner der Insel begruben ihre Toten.
+Albatross | weser | 1907-10-23 | 1908-05 | ships 1915-07-02
+
+= coast | iltis | Iltis-class gunboat | Kanonenboot der Iltis-Klasse | 65.2 x 9.1 | 130 | tk14
+rig Triple-expansion steam engines, 1,300 hp, 13.5 knots | Dreifach-Expansionsmaschinen, 1.300 PS, 13,5 Knoten
+arms 2x10.5cm s;6x3.7cm s
+? Gunboats for the colonies and for China. Four of the six were scuttled at Tsingtau. The Panther went to Agadir in July 1911; the "Panther's leap" brought Europe to the edge of war. The Eber handed her guns to the liner Cap Trafalgar in 1914. | Kanonenboote für die Kolonien und China. Vier der sechs wurden in Tsingtau selbst versenkt. Die Panther lief im Juli 1911 nach Agadir; der „Panthersprung“ brachte Europa an den Rand des Kriegs. Die Eber gab 1914 ihre Geschütze an den Schnelldampfer Cap Trafalgar ab.
+Iltis | schd | 1898-08-04 | 1898-12-01 | scut 1914-09-28
+Jaguar | schd | 1898-09-19 | 1899-04-04 | scut 1914-11-07
+Tiger | danz | 1899-08-15 | 1900-04-03 | scut 1914-10-29
+Luchs | danz | 1899-10-18 | 1900-05-15 | scut 1914-09-28
+Panther (1901) | danz | 1901-04-01 | 1902-03-15 | sold 1931
+Eber | vul | 1903-06-06 | 1903-09-15 | scut 1917-10-26
+
+= auxiliary | hohenzollern | Imperial yacht | Kaiserliche Yacht | 122.0 x 14.0 | 354 | tk14
+rig Triple-expansion steam engines, 9,500 hp, 21.5 knots | Dreifach-Expansionsmaschinen, 9.500 PS, 21,5 Knoten
+arms 3x10.5cm s;12x5cm s
+? The yacht of Wilhelm II, white with golden funnels. The Kaiser spent more than four years of his life on board, most of all in the fjords of Norway, where he also was in July 1914 when Europe slid into war. | Die Yacht Wilhelms II., weiß mit goldgelben Schornsteinen. Der Kaiser verbrachte mehr als vier Jahre seines Lebens an Bord, vor allem in den Fjorden Norwegens, wo er auch im Juli 1914 war, als Europa in den Krieg glitt.
+Hohenzollern | vul | 1892-06-27 | 1893-04-08 | hulk 1914, scrap 1923
+
+= auxiliary | goetzen | Armed lake steamer | Bewaffneter Seendampfer | 71.6 x 10.1 | | g
+rig Triple-expansion steam engines, 500 hp, 8 knots | Dreifach-Expansionsmaschinen, 500 PS, 8 Knoten
+arms 1x10.5cm s;1x8.8cm s
+? Built at Papenburg, taken apart, shipped to Dar es Salaam in 5,000 crates and riveted together again on Lake Tanganyika. A gun of the cruiser Königsberg stood on her bow. Her crew sank her carefully greased. Raised in 1924, she still sails the lake as Liemba. | In Papenburg gebaut, zerlegt, in 5000 Kisten nach Daressalam verschifft und am Tanganjikasee wieder zusammengenietet. Am Bug stand ein Geschütz des Kreuzers Königsberg. Ihre Besatzung versenkte sie sorgfältig eingefettet. 1924 gehoben, fährt sie noch heute als Liemba auf dem See.
+Graf von Götzen | meyer | 1915-02-05 | 1915-06-09 | scut 1916-07-26, raised 1924-03-16
+
+= auxiliary | wolf | Auxiliary cruiser | Hilfskreuzer | 135.0 x 17.1 | 348 | gx
+rig Triple-expansion steam engine, 2,800 hp, 10.5 knots | Dreifach-Expansionsmaschine, 2.800 PS, 10,5 Knoten
+arms 7x15cm s;4x50cm tt;465 mines;1 planes
+? The longest voyage of a warship in the war: 451 days without a harbour, from Kiel to New Zealand and back, living from the coal of her prizes. The Wolf laid mines off the Cape, India and Australia and sank or captured 14 ships. Her seaplane Wölfchen scouted ahead. She came home in February 1918 with 467 prisoners on board. | Die längste Fahrt eines Kriegsschiffs im Krieg: 451 Tage ohne Hafen, von Kiel bis Neuseeland und zurück, versorgt mit der Kohle ihrer Prisen. Die Wolf legte Minen vor dem Kap, Indien und Australien und versenkte oder kaperte 14 Schiffe. Ihr Wasserflugzeug Wölfchen klärte voraus auf. Im Februar 1918 kam sie mit 467 Gefangenen heim.
+Wolf | fsg | 1913-03-08 | 1916-05-16 | fr 1919-04, scrap 1931
+
+= auxiliary | moewe | Auxiliary cruiser | Hilfskreuzer | 124.5 x 14.4 | 235 | gx
+rig Triple-expansion steam engine, 3,200 hp, 14 knots | Dreifach-Expansionsmaschine, 3.200 PS, 14 Knoten
+arms 4x15cm s;1x10.5cm s;4x50cm tt;500 mines
+? A banana boat that became the most successful surface raider of the war. Count Dohna-Schlodien broke through the blockade twice and took about 40 ships. The battleship King Edward VII sank on one of her mines. The Möwe was sunk by British aircraft in Norway in the next war as Oldenburg. | Ein Bananendampfer, der zum erfolgreichsten Handelsstörer des Kriegs über Wasser wurde. Graf Dohna-Schlodien durchbrach die Blockade zweimal und brachte etwa 40 Schiffe auf. Auf einer ihrer Minen sank das Schlachtschiff King Edward VII. Im nächsten Krieg wurde die Möwe als Oldenburg in Norwegen von britischen Flugzeugen versenkt.
+Möwe | teck | 1914-05-09 | 1915-12 | uk 1920-05, air 1945-04-07
+
+= auxiliary | wolf | Auxiliary cruiser | Hilfskreuzer | 131.7 x 16.5 | 307 | gx
+rig Triple-expansion steam engine, 3,000 hp, 13 knots | Dreifach-Expansionsmaschine, 3.000 PS, 13 Knoten
+arms 4x15cm s;1x10.5cm s;2x50cm tt
+? She met the British armed liner Alcantara north of Shetland on her first voyage. Both fired at close range and sank each other. | Auf der ersten Fahrt traf sie nördlich der Shetlandinseln den britischen Hilfskreuzer Alcantara. Beide schossen aus nächster Nähe und versenkten einander.
+Greif | nept | 1914-07-29 | 1916-01 | ships 1916-02-29
+
+= auxiliary | meteor | Auxiliary cruiser and minelayer | Hilfskreuzer und Minenleger | 89.1 x 11.3 | | gx
+rig Triple-expansion steam engine, 14 knots | Dreifach-Expansionsmaschine, 14 Knoten
+arms 2x8.8cm s;2x45cm tt;374 mines
+? The British steamer Vienna, seized at Hamburg in 1914. She laid mines off Archangel and in the Moray Firth and sank the boarding steamer Ramsey. When British cruisers came up, her commander sent crew and prisoners into a fishing boat and blew up the ship. | Der britische Dampfer Vienna, 1914 in Hamburg beschlagnahmt. Sie legte Minen vor Archangelsk und im Moray Firth und versenkte den Wachdampfer Ramsey. Als britische Kreuzer nahten, schickte ihr Kommandant Besatzung und Gefangene in ein Fischerboot und sprengte das Schiff.
+Meteor | leith | 1903-05 | 1915-05 | scut 1915-08-09
+
+= submarine | u1 | Submarine, the first of the German navy | U-Boot, das erste der deutschen Marine | 42.4 x 3.8 | 12 | gu
+rig Paraffin engines, 400 hp, electric motors, 400 hp, 10.8 knots, 8.7 under water | Petroleummotoren, 400 PS, E-Motoren, 400 PS, 10,8 Knoten, getaucht 8,7
+arms 1x45cm tt
+? The first U-boat of the German navy, launched on 4 August 1906 at Kiel. In 1907 she sailed from Wilhelmshaven around Skagen to Kiel in a storm. She trained crews and was given to the Deutsches Museum in 1921, where her side is cut open for visitors. | Das erste U-Boot der deutschen Marine, am 4. August 1906 in Kiel vom Stapel gelaufen. 1907 fuhr sie im Sturm von Wilhelmshaven um Skagen nach Kiel. Sie bildete Besatzungen aus und kam 1921 ins Deutsche Museum, wo ihre Seite für Besucher aufgeschnitten ist.
+U 1 | gk | 1906-08-04 | 1906-12-14 | struck 1919-02-19, museum
+
+= submarine | u19 | Type U 19 submarine | U-Boot Typ U 19 | 64.2 x 6.1 | 35 | gu
+rig Diesel engines, 1,700 hp, electric motors, 1,200 hp, 15.4 knots, 9.5 under water | Dieselmotoren, 1.700 PS, E-Motoren, 1.200 PS, 15,4 Knoten, getaucht 9,5
+arms 4x50cm tt;1x8.8cm s
+? The first German submarines with diesel engines. The U 20 sank the liner Lusitania on 7 May 1915 under Walther Schwieger; 1,198 people died. The U 21 of Otto Hersing was the first to sink a warship with a torpedo that ran by itself, the cruiser Pathfinder, and in May 1915 sank the battleships Triumph and Majestic off Gallipoli. | Die ersten deutschen U-Boote mit Dieselmotoren. Die U 20 versenkte am 7. Mai 1915 unter Walther Schwieger den Passagierdampfer Lusitania; 1198 Menschen starben. Die U 21 unter Otto Hersing versenkte als erstes U-Boot ein Kriegsschiff mit einem selbstlaufenden Torpedo, den Kreuzer Pathfinder, und im Mai 1915 vor Gallipoli die Linienschiffe Triumph und Majestic.
+U 20 | danz | 1912-12-18 | 1913-08-05 | blown 1916-11-05
+U 21 | danz | 1913-02-08 | 1913-10-22 | tow 1919-02-22
+
+= submarine | u35 | Type U 31 submarine | U-Boot Typ U 31 | 64.7 x 6.3 | 35 | gu
+rig Diesel engines, 1,850 hp, electric motors, 1,200 hp, 16.4 knots, 9.7 under water | Dieselmotoren, 1.850 PS, E-Motoren, 1.200 PS, 16,4 Knoten, getaucht 9,7
+arms 4x50cm tt;1x10.5cm s
+? The sister of the U 35 and next to her one of the most successful submarines ever, with about 138 ships. Max Valentiner commanded her for most of the war in the Mediterranean; in 1917 Wilhelm Canaris, later head of the military intelligence, led her for two months. | Die Schwester der U 35 und neben ihr eines der erfolgreichsten U-Boote überhaupt, mit etwa 138 Schiffen. Max Valentiner führte sie die meiste Zeit im Mittelmeer; 1917 hatte Wilhelm Canaris, später Chef der Abwehr, zwei Monate das Kommando.
+U 38 | gk | 1914-09-09 | 1914-12-15 | surr 1919-02-23, scrap 1921-07
+
+= submarine | u51 | Type U 51 submarine | U-Boot Typ U 51 | 65.2 x 6.4 | 36 | gu
+rig Diesel engines, 2,400 hp, electric motors, 1,200 hp, 17.1 knots, 9.1 under water | Dieselmotoren, 2.400 PS, E-Motoren, 1.200 PS, 17,1 Knoten, getaucht 9,1
+arms 4x50cm tt;2x8.8cm s
+? The U 53 of Hans Rose appeared at Newport, Rhode Island, on 7 October 1916, called politely on the American admirals and sank five ships off the coast the next day. In 1917 she sank the Jacob Jones, the first American destroyer lost in the war. | Die U 53 unter Hans Rose erschien am 7. Oktober 1916 in Newport, Rhode Island, machte den amerikanischen Admiralen höflich Besuch und versenkte am nächsten Tag vor der Küste fünf Schiffe. 1917 versenkte sie die Jacob Jones, den ersten amerikanischen Zerstörer, der im Krieg verloren ging.
+U 53 | gk | 1916-02-01 | 1916-04-22 | surr 1918-12-01, scrap 1919
+
+= submarine | u139 | Type U 139 cruiser submarine | U-Kreuzer Typ U 139 | 92.0 x 9.1 | 62 | gu
+rig Diesel engines, 3,500 hp, electric motors, 1,780 hp, 15.3 knots, 7.6 under water | Dieselmotoren, 3.500 PS, E-Motoren, 1.780 PS, 15,3 Knoten, getaucht 7,6
+arms 6x50cm tt;2x15cm s
+? Large submarines with the guns of a light cruiser, for war on the other side of the ocean. Lothar von Arnauld de la Perière, the most successful submarine commander in history, took the U 139 on her only voyage in autumn 1918. France used her as Halbronn until 1935. | Große U-Boote mit den Geschützen eines Leichten Kreuzers, für den Krieg auf der anderen Seite des Ozeans. Lothar von Arnauld de la Perière, der erfolgreichste U-Boot-Kommandant der Geschichte, führte die U 139 im Herbst 1918 auf ihrer einzigen Fahrt. Frankreich nutzte sie bis 1935 als Halbronn.
+U 139 | gk | 1917-12-03 | 1918-05-18 | surr 1918-11-24, fr 1919, scrap 1935
+
+= submarine | ub1 | Type UB I coastal submarine | Küsten-U-Boot Typ UB I | 28.1 x 3.2 | 14 | gu
+rig Diesel engine, 60 hp, electric motor, 120 hp, 6.5 knots, 5.5 under water | Dieselmotor, 60 PS, E-Motor, 120 PS, 6,5 Knoten, getaucht 5,5
+arms 2x45cm tt
+? Small boats that could travel by rail in pieces to Flanders and to the Adriatic. The UB 10 was the first in Flanders and led by 15 commanders one after another. | Kleine Boote, die zerlegt mit der Eisenbahn nach Flandern und an die Adria fahren konnten. Die UB 10 war das erste in Flandern und hatte nacheinander 15 Kommandanten.
+UB 10 | weser | 1915-02-20 | 1915-03-15 | flanders 1918-10-05
+
+= submarine | ub3 | Type UB III submarine | U-Boot Typ UB III | 55.3 x 5.8 | 34 | gu
+rig Diesel engines, 1,100 hp, electric motors, 788 hp, 13.6 knots, 8 under water | Dieselmotoren, 1.100 PS, E-Motoren, 788 PS, 13,6 Knoten, getaucht 8
+arms 5x50cm tt;1x8.8cm s
+? The boats from which the type VII of the next war was developed. The UB 68 was the last boat of Karl Dönitz in this war; on 4 October 1918 she had to surface amid a convoy off Malta and he was taken prisoner. The UB 110 was rammed by the destroyer Garry, raised and photographed by the British in every detail. | Aus diesen Booten wurde der Typ VII des nächsten Kriegs entwickelt. Die UB 68 war in diesem Krieg das letzte Boot von Karl Dönitz; am 4. Oktober 1918 musste sie vor Malta mitten in einem Geleitzug auftauchen, und er geriet in Gefangenschaft. Die UB 110 rammte der Zerstörer Garry; die Briten hoben sie und fotografierten jede Einzelheit.
+UB 68 | gk | 1917-07-04 | 1917-10-05 | ship 1918-10-04
+UB 110 | bv | 1917-09-01 | 1918-03-23 | ram 1918-07-19, raised 1918-10, scrap 1918-12
+
+= submarine | uc2 | Type UC II minelaying submarine | Minen-U-Boot Typ UC II | 50.4 x 5.2 | 26 | gu
+rig Diesel engines, 600 hp, electric motors, 620 hp, 12 knots, 7.4 under water | Dieselmotoren, 600 PS, E-Motoren, 620 PS, 12 Knoten, getaucht 7,4
+arms 18 mines;3x50cm tt;1x8.8cm s
+? Boats that dropped their mines through six shafts in the bow, straight before British and Mediterranean harbours. The UC 71 sank off Heligoland on the way to surrender; divers found traces that her own crew had let the water in. The UC 74 worked from Cattaro. | Boote, die ihre Minen durch sechs Schächte im Bug fallen ließen, direkt vor britischen Häfen und solchen am Mittelmeer. Die UC 71 sank auf dem Weg zur Übergabe vor Helgoland; Taucher fanden Spuren, dass die eigene Besatzung sie flutete. Die UC 74 fuhr von Cattaro aus.
+UC 71 | bv | 1916-08-12 | 1916-11-28 | tow 1919-02-20
+UC 74 | vulh | 1916-10-19 | 1916-11-26 | intern 1918-11-21, fr 1919-03-26, scrap 1921-07
+
+= destroyer | s90 | S 90-class large torpedo boat | Großes Torpedoboot der Klasse S 90 | 63.0 x 7.0 | 57 | gt
+rig Triple-expansion steam engines, 5,900 hp, 27 knots | Dreifach-Expansionsmaschinen, 5.900 PS, 27 Knoten
+arms 3x5cm s;3x45cm tt
+? The first large ocean-going torpedo boats of the German navy. The S 90 slipped out of besieged Tsingtau in the night of 17 October 1914, sank the Japanese cruiser Takachiho with her torpedoes and was scuttled on the Chinese coast. | Die ersten großen Hochsee-Torpedoboote der deutschen Marine. Die S 90 schlich in der Nacht des 17. Oktober 1914 aus dem belagerten Tsingtau, versenkte mit ihren Torpedos den japanischen Kreuzer Takachiho und wurde an der chinesischen Küste selbst versenkt.
+S 90 | schi | 1899-07-26 | 1899-10 | scut 1914-10-17
+S 91 | schi | 1899-09-25 | 1900-04 | struck 1921-03
+S 92 | schi | 1900-05-15 | 1900-06 | struck 1921-03
+S 93 | schi | 1900-03-24 | 1900-07 | struck 1921-03
+S 94 | schi | 1900-04-23 | 1900-07 | scut 1920-03-13
+S 95 | schi | 1900-02-20 | 1900-08 | struck 1921-03
+S 96 | schi | 1900-01-31 | 1900-09 | struck 1921-03
+S 97 (Sleipner) | schi | 1899-12-16 | 1900-05 | struck 1921-03
+S 98 | schi | 1900-07-28 | 1900-11 | struck 1921-03
+S 99 | schi | 1900-09-04 | 1900-12 | struck 1921-03
+S 100 | schi | 1900-11-13 | 1901-04 | coll 1915-10-15
+S 101 | schi | 1900-12-22 | 1901-04 | struck 1921-03
+
+= destroyer | s138 | S 138-class large torpedo boat | Großes Torpedoboot der Klasse S 138 | 70.7 x 7.8 | 80 | gt
+rig Triple-expansion steam engines, 11,000 hp, 30 knots | Dreifach-Expansionsmaschinen, 11.000 PS, 30 Knoten
+arms 1x8.8cm s;3x5.2cm s;3x45cm tt
+? The last German torpedo boats with piston engines. Several still sailed for the Reichsmarine. | Die letzten deutschen Torpedoboote mit Kolbenmaschinen. Mehrere fuhren noch für die Reichsmarine.
+S 138 | schi | 1906-09-22 | 1907-05 | mine 1918-07-07
+S 139 | schi | 1906-11-12 | 1907-07 | struck 1937-09
+S 140 | schi | 1906-12-22 | 1907-08 | struck 1921-03
+S 141 | schi | 1907-02-07 | 1907-09 | sold 1933-04
+S 142 | schi | 1907-03-06 | 1907-09 | struck 1920-12
+S 143 | schi | 1907-04-06 | 1907-10 | blew 1914-08-03, rebuilt, struck 1927-05
+S 144 | schi | 1907-04-27 | 1907-12 | struck 1928-10
+S 145 | schi | 1907-06-08 | 1907-12 | struck 1921-03
+S 146 | schi | 1907-06-27 | 1907-11 | struck 1928-10
+S 147 | schi | 1907-08-03 | 1908-04 | struck 1920-12
+S 148 | schi | 1907-09-11 | 1908-03 | struck 1928-10
+S 149 | schi | 1907-10-19 | 1908-07 | struck 1927-05
+
+= destroyer | s138 | V 150-class large torpedo boat | Großes Torpedoboot der Klasse V 150 | 72.5 x 7.8 | 84 | gt
+rig Triple-expansion steam engines, 10,900 hp, 30 knots | Dreifach-Expansionsmaschinen, 10.900 PS, 30 Knoten
+arms 2x8.8cm s;3x45cm tt
+? Among them are the torpedo boats with the longest service of the German navy: as T 151 to T 158 they recovered practice torpedoes until 1945. | Unter ihnen sind die Torpedoboote mit der längsten Dienstzeit der deutschen Marine: Als T 151 bis T 158 bargen sie bis 1945 Übungstorpedos.
+V 150 | vul | 1907-08-01 | 1907-11 | coll 1915-05-18
+V 151 | vul | 1907-09-14 | 1908-02 | surr 1945-05
+V 152 | vul | 1907-10-11 | 1908-04 | struck 1931-03
+V 153 | vul | 1907-11-13 | 1908-05 | usa 1945-12
+V 154 | vul | 1907-12-19 | 1908-06 | struck 1928-10
+V 155 | vul | 1908-01-28 | 1908-06 | air 1945-05-04
+V 156 | vul | 1908-02-29 | 1908-07 | scut 1945-05-03
+V 157 | vul | 1908-05-29 | 1908-08 | mine 1943-10-22
+V 158 | vul | 1908-06-23 | 1908-10 | ussr 1945
+V 159 | vul | 1908-07-18 | 1908-11 | uk 1920-08
+V 160 | vul | 1908-09-12 | 1908-12 | uk 1920-08
+
+= destroyer | v1 | V 1-class large torpedo boat | Großes Torpedoboot der Klasse V 1 | 71.1 x 7.6 | 74 | gt
+rig Steam turbines, 17,000 hp, 32 knots | Dampfturbinen, 17.000 PS, 32 Knoten
+arms 2x8.8cm s;4x50cm tt;18 mines
+? Smaller than the boats before them, so that they could manoeuvre with the fleet. Sailors called them the cripples of Admiral Lans. | Kleiner als die Boote vor ihnen, damit sie mit der Flotte manövrieren konnten. Die Seeleute nannten sie Lans-Krüppel, nach dem verantwortlichen Admiral.
+V 1 | vul | 1911-09-11 | 1912-01 | struck 1929-03
+V 2 | vul | 1911-10-14 | 1912-03 | struck 1929-11
+V 3 | vul | 1911-11-15 | 1912-05 | struck 1929-11
+V 5 | vul | 1913-04-25 | 1913-07 | struck 1929-11
+V 6 | vul | 1913-02-28 | 1913-05 | struck 1929-03
+
+= destroyer | v1 | G 7-class large torpedo boat | Großes Torpedoboot der Klasse G 7 | 71.5 x 7.6 | 74 | gt
+rig Steam turbines, 16,000 hp, 32 knots | Dampfturbinen, 16.000 PS, 32 Knoten
+arms 2x8.8cm s;4x50cm tt;18 mines
+? Boats of the Germaniawerft that served in both World Wars: four of the six were still in use in 1939. | Boote der Germaniawerft, die in beiden Weltkriegen dienten: Vier der sechs fuhren 1939 noch.
+G 7 | gk | 1911-11-07 | 1912-04 | ussr 1945-12
+G 8 | gk | 1911-12-21 | 1912-08 | uk 1946-01
+G 9 | gk | 1912-01-31 | 1912-09 | mine 1918-05-03
+G 10 | gk | 1912-03-15 | 1912-08 | scut 1945-05-05
+G 11 | gk | 1912-04-23 | 1912-08 | air 1945-04-03
+G 12 | gk | 1912-07-15 | 1912-10 | coll 1915-09-08
+
+= destroyer | v1 | S 13-class large torpedo boat | Großes Torpedoboot der Klasse S 13 | 71.5 x 7.4 | 74 | gt
+rig Steam turbines, 15,700 hp, 32.5 knots | Dampfturbinen, 15.700 PS, 32,5 Knoten
+arms 2x8.8cm s;4x50cm tt;18 mines
+? Small torpedo boats of the High Seas Fleet that later fought off the coast of Flanders. | Kleine Torpedoboote der Hochseeflotte, die später vor der Küste Flanderns kämpften.
+S 13 | schi | 1911-12-07 | 1912-07 | owntorp 1914-11-06
+S 14 | schi | 1912-03-02 | 1912-11 | blew 1915-02-19
+S 15 | schi | 1912-03-23 | 1912-11 | mine 1917-08-21
+S 16 | schi | 1912-04-20 | 1912-10 | mine 1918-01-20
+S 17 | schi | 1912-06-22 | 1912-12 | mine 1917-05-16
+S 18 | schi | 1912-08-10 | 1913-01 | struck 1931-03
+S 19 | schi | 1912-10-17 | 1913-03 | struck 1931-03
+S 20 | schi | 1912-12-04 | 1913-11 | ships 1917-06-05
+S 21 | schi | 1913-01-11 | 1913-06 | coll 1915-04-21
+S 22 | schi | 1913-02-15 | 1913-07 | mine 1916-03-26
+S 23 | schi | 1913-03-29 | 1913-11 | ussr 1946
+S 24 | schi | 1913-06-28 | 1913-08 | uk 1920
+
+= destroyer | v25 | V 25-class large torpedo boat | Großes Torpedoboot der Klasse V 25 | 78.5 x 8.3 | 83 | gt
+rig Steam turbines, 23,500 hp, 33.5 knots | Dampfturbinen, 23.500 PS, 33,5 Knoten
+arms 3x8.8cm s;6x50cm tt;24 mines
+? The first German torpedo boats that burned only oil. The V 25 vanished off Heligoland, the V 30 struck a mine on the way to internment, after the end of the war. | Die ersten deutschen Torpedoboote, die nur mit Öl fuhren. Die V 25 verschwand vor Helgoland, die V 30 lief nach Kriegsende auf der Fahrt in die Internierung auf eine Mine.
+V 25 | vul | 1914-01-29 | 1914-06 | mine 1915-02-13
+V 26 | vul | 1914-02-21 | 1914-08 | uk 1920-06
+V 28 | vul | 1914-05-09 | 1914-09 | uk 1920-06
+V 30 | vul | 1914-09-18 | 1914-11 | mine 1918-11-20
+
+= destroyer | v25 | S 31-class large torpedo boat | Großes Torpedoboot der Klasse S 31 | 79.6 x 8.3 | 83 | gt
+rig Steam turbines, 24,000 hp, 33.5 knots | Dampfturbinen, 24.000 PS, 33,5 Knoten
+arms 3x8.8cm s;6x50cm tt;24 mines
+? Boats of the yard in Elbing, sisters of the S 35 lost at Jutland. | Boote der Werft in Elbing, Schwestern der S 35, die in der Skagerrakschlacht verloren ging.
+S 31 | schi | 1913-12-20 | 1914-08 | mine 1915-08-19
+S 32 | schi | 1914-02-28 | 1914-09 | scapa 1919-06-21
+S 33 | schi | 1914-04-04 | 1914-10 | sub 1918-10-03
+S 34 | schi | 1914-06-13 | 1914-11 | mine 1918-10-03
+S 36 | schi | 1914-10-17 | 1915-01 | scapa 1919-06-21
+
+= destroyer | g41 | G 37-class large torpedo boat | Großes Torpedoboot der Klasse G 37 | 83.0 x 8.4 | 87 | gt
+rig Steam turbines, 24,000 hp, 34 knots | Dampfturbinen, 24.000 PS, 34 Knoten
+arms 3x8.8cm s;6x50cm tt;24 mines
+? The G 42 sank in the wild fight with the Broke and the Swift in the Strait of Dover on 21 April 1917, in which crews fought hand to hand. | Die G 42 sank am 21. April 1917 im wilden Gefecht mit der Broke und der Swift in der Straße von Dover, bei dem die Besatzungen Mann gegen Mann kämpften.
+G 37 | gk | 1914-12-17 | 1915-06 | mine 1917-11-04
+G 38 | gk | 1914-12-23 | 1915-07 | scapa 1919-06-21
+G 40 | gk | 1915-02-27 | 1915-09 | scapa 1919-06-21
+G 41 | gk | 1915-04-24 | 1915-10 | flanders 1918-10-03
+G 42 | gk | 1915-05-20 | 1915-11 | ships 1917-04-21
+
+= destroyer | g41 | V 43-class large torpedo boat | Großes Torpedoboot der Klasse V 43 | 83.1 x 8.3 | 87 | gt
+rig Steam turbines, 24,000 hp, 34.5 knots | Dampfturbinen, 24.000 PS, 34,5 Knoten
+arms 3x8.8cm s;6x50cm tt;24 mines
+? Sisters of the V 48, which was lost at Jutland together with the British destroyer Shark. | Schwestern der V 48, die in der Skagerrakschlacht verloren ging, nahe dem britischen Zerstörer Shark.
+V 43 | vul | 1915-01-27 | 1915-05 | usa 1920-10
+V 44 | vul | 1915-02-24 | 1915-07 | uk 1920-10
+V 45 | vul | 1915-03-29 | 1915-09 | scapa 1919-06-21
+V 46 | vul | 1914-12-23 | 1915-10 | fr 1920-10
+V 47 | vul | 1915-06-10 | 1915-11 | flanders 1918-11-02
+
+= destroyer | g41 | S 49-class large torpedo boat | Großes Torpedoboot der Klasse S 49 | 83.1 x 8.4 | 85 | gt
+rig Steam turbines, 24,000 hp, 34 knots | Dampfturbinen, 24.000 PS, 34 Knoten
+arms 3x8.8cm s;6x50cm tt;24 mines
+? In the night of 10 to 11 November 1916 a flotilla ran into the Russian mines in the Gulf of Finland and lost seven boats, among them the S 57, S 58 and S 59. | In der Nacht vom 10. auf den 11. November 1916 lief eine Flottille in die russischen Minen im Finnischen Meerbusen und verlor sieben Boote, darunter S 57, S 58 und S 59.
+S 49 | schi | 1915-04-10 | 1915-07 | scapa 1919-06-21
+S 50 | schi | 1915-04-24 | 1915-08 | scapa 1919-06-21
+S 51 | schi | 1915-04-29 | 1915-09 | scapab 1919-06-21, uk 1920
+S 52 | schi | 1915-06-12 | 1915-09 | scapa 1919-06-21
+S 53 | schi | 1915-09-18 | 1915-12 | scapa 1919-06-21
+S 54 | schi | 1915-10-11 | 1916-01 | scapa 1919-06-21
+S 55 | schi | 1915-11-06 | 1916-03 | scapa 1919-06-21
+S 56 | schi | 1915-12-11 | 1916-04 | scapa 1919-06-21
+S 57 | schi | 1916-01-08 | 1916-05 | mine 1916-11-10
+S 58 | schi | 1916-02-05 | 1916-06 | mine 1916-11-11
+S 59 | schi | 1916-02-16 | 1916-07 | mine 1916-11-11
+S 60 | schi | 1916-04-03 | 1916-08 | scapab 1919-06-21, ja 1920
+S 61 | schi | 1916-04-08 | 1916-09 | flanders 1918-11-02
+S 62 | schi | 1916-05-13 | 1916-11 | mine 1918-07-10
+S 63 | schi | 1916-05-27 | 1916-12 | it 1920-05
+S 64 | schi | 1916-08-21 | 1917-03 | mine 1917-10-18
+S 65 | schi | 1916-10-14 | 1917-04 | scapa 1919-06-21
+S 66 | schi | 1916-11-21 | 1917-05 | mine 1918-07-10
+
+= destroyer | g41 | V 67-class large torpedo boat | Großes Torpedoboot der Klasse V 67 | 82.0 x 8.3 | 85 | gt
+rig Steam turbines, 23,500 hp, 34 knots | Dampfturbinen, 23.500 PS, 34 Knoten
+arms 3x8.8cm s;6x50cm tt;24 mines
+? The largest class of German torpedo boats in the war. The V 71 and V 73 took off the crew of the sinking cruiser Rostock at Jutland. | Die größte Klasse deutscher Torpedoboote im Krieg. Die V 71 und V 73 nahmen in der Skagerrakschlacht die Besatzung des sinkenden Kreuzers Rostock auf.
+V 67 | vul | 1915-08-03 | 1915-11 | flanders 1918-11-02
+V 68 | vul | 1915-08-24 | 1915-12 | mine 1918-08-08
+V 69 | vul | 1915-08-18 | 1916-01 | flanders 1918-11-02
+V 70 | vul | 1915-10-14 | 1916-01 | scapa 1919-06-21
+V 71 | vul | 1915-09-01 | 1916-03 | uk 1920-05
+V 72 | vul | 1915-12-30 | 1916-03 | mine 1916-11-11
+V 73 | vul | 1915-09-24 | 1916-02 | scapab 1919-06-21, uk 1920
+V 74 | vul | 1915-10-29 | 1916-03 | flanders 1918-10-03
+V 75 | vul | 1916-01-15 | 1916-04 | mine 1916-11-10
+V 76 | vul | 1916-02-27 | 1916-06 | mine 1916-11-11
+V 77 | vul | 1916-02-28 | 1916-05 | flanders 1918-11-02
+V 78 | vul | 1916-02-19 | 1916-05 | scapa 1919-06-21
+V 79 | vul | 1916-04-18 | 1916-07 | fr 1920-06
+V 80 | vul | 1916-04-28 | 1916-07 | scapab 1919-06-21, ja 1920-10
+V 81 | vul | 1916-05-27 | 1916-07 | scapab 1919-06-21, uk 1920-10
+V 82 | vul | 1916-07-05 | 1916-08 | scapab 1919-06-21, uk 1920-10
+V 83 | vul | 1916-06-10 | 1916-10 | scapa 1919-06-21
+V 84 | vul | 1916-08-17 | 1916-11 | mine 1917-05-26
+
+= destroyer | g41 | G 85-class large torpedo boat | Großes Torpedoboot der Klasse G 85 | 83.0 x 8.4 | 87 | gt
+rig Steam turbines, 24,000 hp, 33.5 knots | Dampfturbinen, 24.000 PS, 33,5 Knoten
+arms 3x8.8cm s;6x50cm tt;24 mines
+? The G 88 was the first warship sunk by motor torpedo boats, off Zeebrugge on 8 April 1917. | Die G 88 war das erste Kriegsschiff, das Torpedoschnellboote versenkten, am 8. April 1917 vor Zeebrugge.
+G 85 | gk | 1915-07-24 | 1915-12 | ships 1917-04-21
+G 86 | gk | 1915-08-24 | 1916-01 | scapa 1919-06-21
+G 87 | gk | 1915-09-22 | 1916-02 | mine 1918-03-30
+G 88 | gk | 1915-10-16 | 1916-03 | mtb 1917-04-08
+G 89 | gk | 1915-12-11 | 1916-05 | scapa 1919-06-21
+G 90 | gk | 1916-01-15 | 1916-06 | mine 1916-11-11
+G 91 | gk | 1915-11-16 | 1916-07 | scapa 1919-06-21
+G 92 | gk | 1916-02-15 | 1916-08 | scapa 1919-06-21
+G 93 | gk | 1916-07-11 | 1916-09 | mine 1918-03-30
+G 94 | gk | 1916-08-01 | 1916-10 | mine 1918-03-30
+G 95 | gk | 1916-08-29 | 1916-11 | uk 1920-08
+
+= destroyer | b97 | B 97-class destroyer | Zerstörer der Klasse B 97 | 98.0 x 9.4 | 114 | gt
+rig Steam turbines, 40,000 hp, 36.5 knots | Dampfturbinen, 40.000 PS, 36,5 Knoten
+arms 4x10.5cm s;6x50cm tt;24 mines
+? Eight large destroyers built around turbines that lay ready in Germany for Russian ships. They were the fastest ships of the fleet. | Acht große Zerstörer, gebaut um Turbinen, die in Deutschland für russische Schiffe bereitlagen. Sie waren die schnellsten Schiffe der Flotte.
+B 97 | bv | 1914-12-15 | 1915-02 | it 1920-05
+B 98 | bv | 1915-01-02 | 1915-03 | uk 1920
+B 109 | bv | 1915-03-11 | 1915-06 | scapa 1919-06-21
+B 110 | bv | 1915-03-31 | 1915-06 | scapa 1919-06-21
+B 111 | bv | 1915-06-08 | 1915-08 | scapa 1919-06-21
+B 112 | bv | 1915-06-17 | 1915-09 | scapa 1919-06-21
+
+= destroyer | b97 | V 99-class destroyer | Zerstörer der Klasse V 99 | 99.0 x 9.4 | 114 | gt
+rig Steam turbines, 40,000 hp, 36.5 knots | Dampfturbinen, 40.000 PS, 36,5 Knoten
+arms 4x8.8cm s;6x50cm tt;24 mines
+? The V 99 met the Russian destroyer Novik in the Gulf of Riga on 17 August 1915, was badly hit and ran on mines. | Die V 99 traf am 17. August 1915 im Rigaischen Meerbusen auf den russischen Zerstörer Nowik, wurde schwer getroffen und lief auf Minen.
+V 99 | vul | 1915-02-09 | 1915-04 | ships 1915-08-17
+V 100 | vul | 1915-03-08 | 1915-06 | scapa 1919-06-21
+
+= destroyer | g101 | G 101-class destroyer | Zerstörer der Klasse G 101 | 95.3 x 9.5 | 104 | gt
+rig Steam turbines, 28,000 hp, 33.5 knots | Dampfturbinen, 28.000 PS, 33,5 Knoten
+arms 4x8.8cm s;6x50cm tt;24 mines
+? Ordered by Argentina as Santiago, San Luis, Santa Fe and Tucumán and taken over in 1914. All four fought at Jutland. | Von Argentinien als Santiago, San Luis, Santa Fe und Tucumán bestellt und 1914 übernommen. Alle vier kämpften in der Skagerrakschlacht.
+G 101 | gk | 1914-08-12 | 1915-03 | scapa 1919-06-21
+G 102 | gk | 1914-09-16 | 1915-04 | scapa 1919-06-21
+G 103 | gk | 1914-11-14 | 1915-05 | scapa 1919-06-21
+G 104 | gk | 1914-11-28 | 1915-06 | scapa 1919-06-21
+
+= destroyer | g41 | V 125-class large torpedo boat | Großes Torpedoboot der Klasse V 125 | 82.0 x 8.3 | 105 | gt
+rig Steam turbines, 23,500 hp, 34 knots | Dampfturbinen, 23.500 PS, 34 Knoten
+arms 3x10.5cm s;6x50cm tt;24 mines
+? The last torpedo boats that still reached the fleet. | Die letzten Torpedoboote, die noch zur Flotte kamen.
+V 125 | vul | 1917-05-18 | 1917-08 | uk 1919-07
+V 126 | vul | 1917-06-30 | 1917-09 | fr 1919-07
+V 127 | vul | 1917-07-28 | 1917-10 | ja 1919-07
+V 128 | vul | 1917-08-11 | 1917-11 | uk 1919-07
+V 129 | vul | 1917-10-19 | 1917-12 | scapa 1919-06-21
+V 130 | vul | 1917-11-20 | 1918-02 | fr 1920-08
+V 140 | vul | 1917-12-22 | 1918-11 | struck 1919-11
+
+= destroyer | s113 | Large destroyer of 1916 | Großer Zerstörer 1916 | 106.0 x 10.2 | 176 | gt
+rig Steam turbines, 45,000 hp, 34.5 knots | Dampfturbinen, 45.000 PS, 34,5 Knoten
+arms 4x15cm s;4x60cm tt;40 mines
+? The largest destroyers of their time, with the guns of a light cruiser. Two were finished and sailed for France as Amiral Sénès and for Italy as Premuda. | Die größten Zerstörer ihrer Zeit, mit den Geschützen eines Leichten Kreuzers. Zwei wurden fertig und fuhren als Amiral Sénès für Frankreich und als Premuda für Italien.
+S 113 | schi | 1918-01-31 | 1919-08 | fr 1920-05
+V 116 | vul | 1918-03-02 | 1918-07 | it 1920-05
+
+= coast | a1 | A 1-class coastal torpedo boat | Küstentorpedoboot der Klasse A 1 | 41.6 x 4.6 | 28 | gt
+rig Steam turbine, 1,200 hp, 20 knots | Dampfturbine, 1.200 PS, 20 Knoten
+arms 1x5cm s;2x45cm tt;4 mines
+? Small boats that went to Flanders by rail in three pieces and were put together at Antwerp. | Kleine Boote, die in drei Teilen mit der Bahn nach Flandern kamen und in Antwerpen zusammengesetzt wurden.
+A 1 | vulh | 1915-01-16 | 1915-01 | struck 1922-05
+A 2 | vulh | 1915-03-17 | 1915-03 | ships 1915-05-01
+A 3 | vulh | 1915-06-24 | 1915-07 | missing 1915-11-07
+A 4 | vulh | 1915-06-26 | 1915-06 | scut 1918-11-11
+A 5 | vulh | 1915-05-05 | 1915-05 | be 1919-06
+A 6 | vulh | 1915-04-03 | 1915-04 | ships 1915-05-01
+A 7 | vulh | 1915-02-02 | 1915-04 | ships 1918-03-21
+A 8 | vulh | 1915-04-25 | 1915-05 | be 1919-06
+A 9 | vulh | 1915-08-04 | 1915-08 | be 1919-06
+A 10 | vulh | 1915-08-16 | 1915-08 | mine 1918-02-07
+A 11 | vulh | 1915-06-04 | 1915-06 | be 1919-06
+A 12 | vulh | 1915-04-28 | 1915-05 | be 1919-06
+A 13 | vulh | 1915-05-15 | 1915-05 | air 1917-08-16
+A 14 | vulh | 1915-07-22 | 1915-07 | be 1919-06
+A 15 | vulh | 1915-07-10 | 1915-07 | ships 1915-08-23
+A 16 | vulh | 1915-06-16 | 1915-06 | be 1919-06
+A 17 | vulh | 1915-06-08 | 1915-07 | kapp 1920-03-13
+A 18 | vulh | 1915-07-02 | 1915-07 | struck 1922-01
+A 19 | vulh | 1915-09-09 | 1915-10 | ships 1918-03-21
+A 20 | vulh | 1915-08-27 | 1915-09 | be 1919-06
+A 21 | vulh | 1915-06-01 | 1915-06 | kapp 1920-03-13
+A 22 | vulh | 1915-05-22 | 1915-06 | struck 1922-05
+A 23 | vulh | 1915-05-05 | 1915-05 | struck 1922-05
+A 24 | vulh | 1915-06-12 | 1915-08 | struck 1922-05
+A 25 | vulh | 1915-07-13 | 1915-07 | struck 1922-05
+
+= coast | a26 | A 26-class coastal torpedo boat | Küstentorpedoboot der Klasse A 26 | 50.0 x 5.3 | 29 | gt
+rig Steam turbine, 3,250 hp, 25 knots | Dampfturbine, 3.250 PS, 25 Knoten
+arms 2x8.8cm s;1x45cm tt
+? The second and larger class of boats for the coast of Flanders, also used to sweep mines. | Die zweite, größere Klasse von Booten für die Küste Flanderns, auch zum Minensuchen verwendet.
+A 26 | schi | 1916-05-20 | 1916-07 | struck 1921-03
+A 27 | schi | 1916-05-27 | 1916-08 | uk 1920-08
+A 28 | schi | 1916-06-10 | 1916-08 | uk 1920-08
+A 29 | schi | 1916-06-15 | 1916-09 | uk 1920-08
+A 30 | schi | 1916-07-15 | 1916-09 | be 1919-06
+A 31 | schi | 1916-07-01 | 1916-09 | uk 1920-08
+A 32 | schi | 1916-07-15 | 1916-10 | beach 1917-10-25
+A 33 | schi | 1916-07-29 | 1916-10 | uk 1920-09
+A 34 | schi | 1916-07-20 | 1916-11 | uk 1920-09
+A 35 | schi | 1916-08-19 | 1916-12 | uk 1920-08
+A 36 | schi | 1916-08-14 | 1916-11 | uk 1920-08
+A 37 | schi | 1916-08-12 | 1916-11 | uk 1920-09
+A 38 | schi | 1916-10-17 | 1917-03 | uk 1920-09
+A 39 | schi | 1916-09-12 | 1916-12 | uk 1920-08
+A 40 | schi | 1916-09-02 | 1916-12 | be 1919-06
+A 41 | schi | 1916-12-08 | 1917-03 | uk 1920-08
+A 42 | schi | 1916-11-01 | 1917-01 | be 1919-06
+A 43 | schi | 1916-12-25 | 1917-04 | be 1919-06
+A 44 | schi | 1917-03-10 | 1917-04 | uk 1920-09
+A 45 | schi | 1916-11-08 | 1917-01 | uk 1920-09
+A 46 | schi | 1917-03-24 | 1917-05 | uk 1920-09
+A 47 | schi | 1917-04-23 | 1917-06 | be 1919-06
+A 48 | schi | 1917-06-09 | 1917-07 | uk 1920-09
+A 49 | schi | 1917-05-19 | 1917-07 | be 1919-06
+
+= coast | a56 | A 56-class coastal torpedo boat | Küstentorpedoboot der Klasse A 56 | 61.2 x 6.4 | 50 to 55 / 50 bis 55 | gt
+rig Steam turbine, 6,000 hp, 28 knots | Dampfturbine, 6.000 PS, 28 Knoten
+arms 2x8.8cm s;1x45cm tt
+? The largest class of these boats. Five became the first torpedo boats of Poland, as Ślązak, Krakowiak, Kujawiak, Góral and Podhalanin. | Die größte Klasse dieser Boote. Fünf wurden die ersten Torpedoboote Polens, als Ślązak, Krakowiak, Kujawiak, Góral und Podhalanin.
+A 56 | vul | 1917-02-28 | 1917-04 | mine 1918-03-12
+A 57 | vul | 1917-02-28 | 1917-04 | mine 1918-03-02
+A 58 | vul | 1917-03-31 | 1917-05 | mine 1918-08-15
+A 59 | vul | 1917-04-13 | 1917-06 | pl 1920-09
+A 60 | vul | 1917-05-15 | 1917-06 | mine 1917-11-30
+A 61 | vul | 1917-05-15 | 1917-07 | uk 1920-09
+A 62 | vul | 1917-06-08 | 1917-07 | uk 1920-09
+A 63 | vul | 1917-06-16 | 1917-08 | fr 1920-09
+A 64 | vul | 1918-03-30 | 1918-08 | pl 1920-09
+A 65 | vul | 1918-03-30 | 1918-08 | br 1920-09
+A 66 | vul | 1918-06-23 | 1918-09 | fr 1920-09
+A 68 | schi | 1917-04-11 | 1917-06 | pl 1920-09
+A 69 | schi | 1917-04-28 | 1917-07 | pl 1920-09
+A 70 | schi | 1917-05-19 | 1917-07 | ja 1920-09
+A 71 | schi | 1917-06-09 | 1917-08 | mine 1918-05-04
+A 72 | schi | 1917-06-30 | 1917-09 | mine 1918-05-14
+A 73 | schi | 1917-07-07 | 1917-09 | mine 1918-01-20
+A 74 | schi | 1917-08-04 | 1917-10 | br 1920-09
+A 75 | schi | 1917-08-11 | 1917-10 | fr 1920-09
+A 76 | schi | 1917-09-01 | 1917-11 | fr 1920-09
+A 77 | schi | 1917-09-22 | 1917-11 | mine 1918-01-20
+A 78 | schi | 1917-10-13 | 1917-12 | br 1920-09
+A 79 | schi | 1917-11-08 | 1918-01 | mine 1918-07-11
+A 80 | vul | 1917-10-24 | 1917-12 | pl 1920-09
+A 81 | vul | 1917-11-27 | 1918-01 | br 1920-09
+A 82 | vul | 1918-03-27 | 1918-06 | scut 1918-10-29
+A 86 | vul | 1918-02-05 | 1918-03 | fr 1920-09
+A 87 | vul | 1918-02-21 | 1918-04 | br 1920-09
+A 88 | vul | 1918-03-02 | 1918-04 | uk 1920-09
+A 89 | vul | 1918-03-22 | 1918-05 | uk 1920-09
+A 90 | vul | 1918-04-06 | 1918-06 | uk 1920-09
+A 91 | vul | 1918-04-27 | 1918-06 | uk 1920-09
+A 92 | schi | 1918-03-16 | 1918-05 | br 1920-09
+A 93 | schi | 1918-04-09 | 1918-06 | uk 1920-09
+A 94 | schi | 1918-04-27 | 1918-07 | uk 1920-09
+A 95 | schi | 1918-05-25 | 1918-08 | uk 1920-09
+
+# Austria-Hungary
++ nets | Lost in the net barrage of Otranto | In der Netzsperre von Otranto verloren
++ ro | Handed over to Romania | An Rumänien übergeben
++ pt | Handed over to Portugal | An Portugal übergeben
++ ruse | Raised, then in the Russian Black Sea Fleet | Gehoben, danach in der russischen Schwarzmeerflotte
++ back | Returned to the Ottoman Empire | An das Osmanische Reich zurückgegeben
+! austria austria
+
+= armour | viribus | Tegetthoff-class battleship | Schlachtschiff der Tegetthoff-Klasse | 152.2 x 27.3 | 1,087 / 1087 | a
+rig Steam turbines, 27,000 hp, 20 knots | Dampfturbinen, 27.000 PS, 20 Knoten
+arms 12x30.5cm 4t3;12x15cm c;18x6.6cm s;4x53.3cm tt
+? Sisters of the Viribus Unitis, with twelve heavy guns in four triple turrets. Both shelled the Italian coast on the first day of the war with Italy, 24 May 1915, and spent most of the war in Pola. | Schwestern der Viribus Unitis mit zwölf schweren Geschützen in vier Drillingstürmen. Beide beschossen am ersten Tag des Krieges mit Italien, dem 24. Mai 1915, die italienische Küste und lagen die meiste Zeit des Krieges in Pola.
+Tegetthoff | stt | 1912-03-21 | 1913-07 | it 1920, scrap 1924..1925
+Prinz Eugen | stt | 1912-11-30 | 1914-07 | fr 1920, target 1922-06-28
+
+= armour | radetzky10 | Radetzky-class battleship | Schlachtschiff der Radetzky-Klasse | 138.8 x 24.6 | 876 | a
+rig Triple-expansion steam engines, 19,800 hp, 20.5 knots | Dreifach-Expansionsmaschinen, 19.800 PS, 20,5 Knoten
+arms 4x30.5cm 2t2;8x24cm 4t2;20x10cm c;3x45cm tt
+? The last Austrian battleships with guns of several heavy sizes, finished when the Dreadnought had already made them old. In 1914 the Radetzky shelled the French batteries on Mount Lovćen above Cattaro into silence. | Die letzten österreichischen Schlachtschiffe mit schweren Geschützen mehrerer Größen, fertig, als die Dreadnought sie schon veraltet hatte. 1914 brachte die Radetzky die französischen Batterien auf dem Lovćen über Cattaro zum Schweigen.
+Erzherzog Franz Ferdinand | stt | 1908-09-30 | 1910-06-05 | it 1920, scrap 1926
+Radetzky | stt | 1909-07-03 | 1911-01-15 | it 1920, scrap 1920..1921
+Zrínyi | stt | 1910-04-12 | 1911-09-15 | it 1920, scrap 1920..1921
+
+= armour | erzkarl | Erzherzog Karl-class battleship | Schlachtschiff der Erzherzog-Karl-Klasse | 126.2 x 21.8 | 700 | a
+rig Triple-expansion steam engines, 18,000 hp, 20.5 knots | Dreifach-Expansionsmaschinen, 18.000 PS, 20,5 Knoten
+arms 4x24cm 2t2;12x19cm c;12x6.6cm s;2x45cm tt
+? Fast battleships with light main guns and an unusually strong second battery. In February 1918 they came from Pola to Cattaro to end the mutiny of the sailors there. | Schnelle Schlachtschiffe mit leichter Hauptartillerie und ungewöhnlich starker Mittelartillerie. Im Februar 1918 kamen sie von Pola nach Cattaro, um den Matrosenaufstand zu beenden.
+Erzherzog Karl | stt | 1903-10-04 | 1906-06-17 | fr 1920, scrap 1921
+Erzherzog Friedrich | stt | 1904-04-30 | 1907-01-31 | fr 1920, scrap 1921
+Erzherzog Ferdinand Max | stt | 1905-05-21 | 1907-12-21 | uk 1920, scrap 1921
+
+= armour | habsburg00 | Habsburg-class battleship | Schlachtschiff der Habsburg-Klasse | 114.6 x 19.8 | 638 | a
+rig Triple-expansion steam engines, 15,000 hp, 19 knots | Dreifach-Expansionsmaschinen, 15.000 PS, 19 Knoten
+arms 3x24cm 1t2+1t1;12x15cm c;10x6.6cm s;2x45cm tt
+? Small battleships for the Adriatic with only three heavy guns. They guarded the harbours during the war. | Kleine Schlachtschiffe für die Adria mit nur drei schweren Geschützen. Im Krieg sicherten sie die Häfen.
+Habsburg | stt | 1900-09-09 | 1902-12-31 | uk 1920, scrap 1921
+Árpád | stt | 1901-09-11 | 1903-06-15 | uk 1920, scrap 1921
+Babenberg | stt | 1902-10-04 | 1904-04-15 | uk 1920, scrap 1921
+
+= armour | monarch | Monarch-class coast defence ship | Küstenpanzerschiff der Monarch-Klasse | 99.2 x 17.0 | 426 | a
+rig Triple-expansion steam engines, 17.5 knots | Dreifach-Expansionsmaschinen, 17,5 Knoten
+arms 4x24cm 2t2;6x15cm c;14x4.7cm s;2x45cm tt
+? The first Austrian ships with their heavy guns in turrets fore and aft. In December 1917 the Italian torpedo boat MAS 9 under Luigi Rizzo crept into the harbour of Trieste and sank the Wien there. | Die ersten österreichischen Schiffe mit schweren Geschützen in Türmen vorn und achtern. Im Dezember 1917 schlich sich das italienische Torpedoboot MAS 9 unter Luigi Rizzo in den Hafen von Triest und versenkte dort die Wien.
+Monarch | pola | 1895-05-09 | 1898-05-11 | uk 1920, scrap
+Wien | stt | 1895-07-06 | 1898-05-13 | mtb 1917-12-10
+Budapest | stt | 1896-04-27 | 1898-05-12 | uk 1920, scrap
+
+= cruiser | georg | Armoured cruiser | Panzerkreuzer | 124.3 x 19.0 | 535 | a
+rig Triple-expansion steam engines, 22 knots | Dreifach-Expansionsmaschinen, 22 Knoten
+arms 2x24cm 1t2;5x19cm;4x15cm c;2x45cm tt
+? The largest cruiser of the Danube Monarchy. In May 1917 she came out of Cattaro to bring home the light cruisers after the battle in the Strait of Otranto; in February 1918 the mutiny of Cattaro began on board her. | Der größte Kreuzer der Donaumonarchie. Im Mai 1917 lief sie aus Cattaro aus, um die leichten Kreuzer nach dem Gefecht in der Straße von Otranto heimzuholen; im Februar 1918 begann auf ihr der Matrosenaufstand von Cattaro.
+Sankt Georg | pola | 1903-12-08 | 1905-07-21 | uk 1920, scrap
+
+= cruiser | karl6 | Armoured cruiser | Panzerkreuzer | 119.0 x 17.3 | 535 | a
+rig Triple-expansion steam engines, 12,000 hp, 20.8 knots | Dreifach-Expansionsmaschinen, 12.000 PS, 20,8 Knoten
+arms 2x24cm s;8x15cm c;18x4.7cm s;2x45cm tt
+? She helped to silence the batteries on Mount Lovćen that opened the way into Montenegro in January 1916. | Sie half im Januar 1916, die Batterien auf dem Lovćen niederzukämpfen, was den Weg nach Montenegro öffnete.
+Kaiser Karl VI | stt | 1898-10-04 | 1900-05-23 | uk 1920, scrap
+
+= cruiser | theresia | Armoured cruiser | Panzerkreuzer | 113.7 x 16.3 | 475 | a
+rig Triple-expansion steam engines, 9,000 hp, 19 knots | Dreifach-Expansionsmaschinen, 9.000 PS, 19 Knoten
+arms 2x24cm s;8x15cm c;12x4.7cm s;4x45cm tt
+? The first armoured cruiser of the Austrian navy. She was sent to Cuba in the war of 1898 and to China during the Boxer Rising. From 1917 crews of German submarines lived on board. | Der erste Panzerkreuzer der österreichischen Marine. Sie wurde im Krieg von 1898 nach Kuba und während des Boxeraufstands nach China geschickt. Ab 1917 wohnten Besatzungen deutscher U-Boote an Bord.
+Kaiserin und Königin Maria Theresia | stt | 1893-04-29 | 1894-11 | hulk 1917-01-31, uk 1920, scrap
+
+= cruiser | elisabeth | Protected cruiser | Geschützter Kreuzer | 103.7 x 14.7 | 426 | ae
+rig Triple-expansion steam engines, 8,000 hp, 19 knots | Dreifach-Expansionsmaschinen, 8.000 PS, 19 Knoten
+arms 8x15cm s;13x4.7cm s;4x40cm tt
+? Station ship in East Asia. In 1914 she took part in the defence of the German colony of Tsingtau; part of her guns and crew fought on land. Her crew sank her shortly before the surrender. | Stationsschiff in Ostasien. 1914 nahm sie an der Verteidigung der deutschen Kolonie Tsingtau teil; ein Teil ihrer Geschütze und ihrer Mannschaft kämpfte an Land. Kurz vor der Übergabe versenkte die Besatzung sie.
+Kaiserin Elisabeth | pola | 1890-09-25 | 1892-01-24 | scut 1914-11
+
+= cruiser | zenta | Zenta-class protected cruiser | Geschützter Kreuzer der Zenta-Klasse | 96.9 x 11.7 | 308 | a
+rig Triple-expansion steam engines, 8,160 hp, 20.8 knots | Dreifach-Expansionsmaschinen, 8.160 PS, 20,8 Knoten
+arms 8x12cm s;10x4.7cm s;2x45cm tt
+? The Zenta was blockading the coast of Montenegro on 16 August 1914 when the whole French Mediterranean fleet surprised her. She fought until she sank. | Die Zenta blockierte am 16. August 1914 die Küste Montenegros, als die ganze französische Mittelmeerflotte sie überraschte. Sie kämpfte, bis sie sank.
+Zenta | pola | 1897-08-18 | 1899-05-28 | ship 1914-08-16
+Aspern | pola | 1899-05-03 | 1900-05-29 | uk 1920, scrap 1920
+Szigetvár | pola | 1900-10-29 | 1901-09-30 | uk 1920, scrap 1920
+
+= cruiser | spaun | Light cruiser | Kleiner Kreuzer | 130.6 x 12.8 | | a
+rig Steam turbines, 27 knots | Dampfturbinen, 27 Knoten
+arms 7x10cm s;2x45cm tt
+? The first ship of the Austrian navy with turbines and the pattern for the Saida class. | Das erste Schiff der österreichischen Marine mit Turbinen und das Vorbild der Saida-Klasse.
+Admiral Spaun | pola | 1909-10-30 | 1910-11-15 | uk 1920, scrap
+
+= cruiser | saida | Novara-class light cruiser | Kleiner Kreuzer der Novara-Klasse | 130.6 x 12.8 | 340 | a
+rig Steam turbines, 25,600 hp, 27 knots | Dampfturbinen, 25.600 PS, 27 Knoten
+arms 9x10cm s;6x45cm tt
+? The most active cruisers of the Adriatic. On 15 May 1917 the three of them broke the line of drifters in the Strait of Otranto under Miklós Horthy, later regent of Hungary, and fought off British and Italian cruisers in the largest battle of the Adriatic war. | Die aktivsten Kreuzer der Adria. Am 15. Mai 1917 durchbrachen alle drei unter Miklós Horthy, dem späteren Reichsverweser Ungarns, die Sperre der Drifter in der Straße von Otranto und wehrten britische und italienische Kreuzer in der größten Schlacht des Adriakriegs ab.
+Saida | stt | 1912-10-26 | 1914-08-01 | it 1920
+Helgoland | danu | 1912-11-23 | 1914-08-29 | it 1920
+Novara | danu | 1913-02-15 | 1915-01-10 | fr 1920
+
+= destroyer | tatra | Tátra-class destroyer | Zerstörer der Tátra-Klasse | 84.0 x 7.8 | 105 | a
+rig Steam turbines, 20,600 hp, 32.5 knots | Dampfturbinen, 20.600 PS, 32,5 Knoten
+arms 2x10cm s;6x6.6cm s;4x45cm tt
+? The best destroyers of the Austrian fleet. The Lika and the Triglav ran into a minefield off Durazzo during a raid at the end of 1915. | Die besten Zerstörer der österreichischen Flotte. Die Lika und die Triglav gerieten Ende 1915 bei einem Vorstoß vor Durazzo in ein Minenfeld.
+Tátra | danu | 1912-11-04 | 1913 | it 1920
+Balaton | danu | 1912-11-16 | 1913 | it 1920
+Csepel | danu | 1912-12-30 | 1913 | it 1920
+Lika | danu | 1913-03-15 | 1914 | mine 1915-12-29
+Triglav | danu | 1913-12-22 | 1914 | mine 1915-12-29
+Orjen | danu | 1913-08-26 | 1914 | it 1920
+
+= destroyer | huszar | Huszár-class destroyer | Zerstörer der Huszár-Klasse | 68.4 x 6.3 | 70 | a
+rig Triple-expansion steam engines, 6,000 hp, 28 knots | Dreifach-Expansionsmaschinen, 6.000 PS, 28 Knoten
+arms 1x6.6cm s;7x4.7cm s;2x45cm tt
+? Small destroyers after a British design by Yarrow. | Kleine Zerstörer nach einem britischen Entwurf von Yarrow.
+Ulan | stt | 1906-04-08 | 1906-09 | gr 1920
+Streiter | stt | 1906-06-16 | 1906-12 | coll 1918-04-16
+Wildfang | stt | 1906-08-29 | 1907-06 | mine 1917-06-04
+Scharfschütze | stt | 1906-12-05 | 1907-09 | it 1920
+Uskoke | stt | 1907-07-20 | 1907-12 | it 1920
+Turul | danu | 1908-08-09 | 1908-12 | it 1920
+Pandur | danu | 1908-10-25 | 1909-01 | fr 1920
+Csikós | danu | 1909-01-24 | 1909-11 | it 1920
+Réka | danu | 1909-04-28 | 1909-12 | fr 1920
+Velebit | danu | 1909-07-24 | 1909-12 | it 1920
+Dinara | danu | 1909-10-16 | 1909-12 | it 1920
+Huszár | pola | 1910-12-20 | 1911-02 | it 1920
+
+= destroyer | tb82f | Seagoing torpedo boat of the 74 T type | Hochseetorpedoboot vom Typ 74 T | 58.2 x 5.8 | 38 | a
+rig Steam turbines, 28 knots | Dampfturbinen, 28 Knoten
+arms 2x6.6cm s;4x45cm tt
+? Torpedo boats of 250 tonnes for the open sea; the letter stands for the yard, T for Trieste. After the war they went to Romania and Yugoslavia, where some still served in the Second World War. | Torpedoboote von 250 Tonnen für die offene See; der Buchstabe steht für die Werft, T für Triest. Nach dem Krieg kamen sie nach Rumänien und Jugoslawien, wo einige noch im Zweiten Weltkrieg dienten.
+74 T | stt | 1913-08-28 | 1914-06 | ro 1920
+75 T | stt | 1913-11-20 | 1914-07 | ro 1920
+76 T | stt | 1913-12-15 | 1914-07 | yug 1920
+77 T | stt | 1914-01-30 | 1914-08 | yug 1920
+78 T | stt | 1914-03-04 | 1914-08 | yug 1920
+79 T | stt | 1914-04-30 | 1914-09 | yug 1920
+80 T | stt | 1914-08-03 | 1914-11 | ro 1920
+81 T | stt | 1914-08-06 | 1914-12 | ro 1920
+
+= destroyer | tb82f | Seagoing torpedo boat of the 82 F type | Hochseetorpedoboot vom Typ 82 F | 58.5 x 5.8 | 38 | a
+rig Steam turbines, 5,000 hp, 28 knots | Dampfturbinen, 5.000 PS, 28 Knoten
+arms 2x6.6cm s;4x45cm tt
+? The boats built at Fiume, F, near the 74 T type in size and guns. Portugal, Greece, Romania and Yugoslavia divided them after the war. | Die in Fiume, F, gebauten Boote, in Größe und Bewaffnung nahe am Typ 74 T. Nach dem Krieg teilten Portugal, Griechenland, Rumänien und Jugoslawien sie unter sich auf.
+82 F | danu | 1914-08-11 | 1916-08 | ro 1920
+83 F | danu | 1914-11-07 | 1915-08 | ro 1920
+84 F | danu | 1914-11-21 | 1916-11 | ro 1920
+85 F | danu | 1914-12-05 | 1915-12 | pt 1920
+86 F | danu | 1914-12-19 | 1916-05 | pt 1920
+87 F | danu | 1915-03-20 | 1915-10 | yug 1920
+88 F | danu | 1915-04-24 | 1915-11 | pt 1920
+89 F | danu | 1915-05-12 | 1916-03 | pt 1920
+90 F | danu | 1915-05-28 | 1916-08 | pt 1920
+91 F | danu | 1915-06-21 | 1916-07 | pt 1920
+92 F | danu | 1915-09-29 | 1916-03 | gr 1920
+93 F | danu | 1915-11-25 | 1916-04 | yug 1920
+94 F | danu | 1916-03-08 | 1916-06 | gr 1920
+95 F | danu | 1916-06-24 | 1916-09 | gr 1920
+96 F | danu | 1916-07-07 | 1916-11 | yug 1920
+97 F | danu | 1916-08-20 | 1916-12 | yug 1920
+
+= submarine | u5ah | U 5-class submarine | U-Boot der U-5-Klasse | 32.1 x 4.2 | 19 | a
+rig Petrol engines and electric motors | Benzinmotoren und Elektromotoren
+arms 2x45cm tt
+? Boats after the design of the American John Philip Holland. In the U 5 Georg von Trapp, later known through "The Sound of Music", sank the French cruiser Léon Gambetta on 27 April 1915. | Boote nach dem Entwurf des Amerikaners John Philip Holland. Mit dem U 5 versenkte Georg von Trapp, später durch „The Sound of Music“ bekannt, am 27. April 1915 den französischen Kreuzer Léon Gambetta.
+U 5 (Austria) | white | 1909-02-10 | 1910-04 | it 1920, scrap
+U 6 (Austria) | white | 1909 | 1910 | nets 1916-05-10
+U 12 (Austria) | white | 1911-03-14 | 1914 | mine 1916-08
+
+= submarine | u27ah | U 27-class submarine | U-Boot der U-27-Klasse | 37.7 x 4.4 | 19 | a
+rig Diesel engine, 300 hp, 9 knots, and electric motor, 280 hp, 5.7 knots under water | Dieselmotor, 300 PS, 9 Knoten, und Elektromotor, 280 PS, 5,7 Knoten unter Wasser
+arms 1x7.5cm s;2x45cm tt
+? The German type UB II, built under licence on the Adriatic. | Der deutsche Typ UB II, in Lizenz an der Adria gebaut.
+U 27 (Austria) | pola | 1916-10-19 | 1917-02 | it 1920, scrap
+U 28 (Austria) | pola | 1917-01-08 | 1917-05 | it 1920, scrap
+U 29 (Austria) | danu | 1916-10-21 | 1917-01 | it 1920, scrap
+U 30 (Austria) | danu | 1916-12-27 | 1917-02 | missing 1917-04
+U 31 (Austria) | danu | 1917-03-20 | 1917-04 | fr 1920, scrap
+U 32 (Austria) | danu | 1917-05-11 | 1917-06 | it 1920, scrap
+U 40 (Austria) | pola | 1917-04-21 | 1917-08 | it 1920, scrap
+
+= coast | temes | Temes-class river monitor | Donaumonitor der Temes-Klasse | 57.7 x 9.5 | 86 | a
+rig Triple-expansion steam engines, 1,400 hp, 13 knots | Dreifach-Expansionsmaschinen, 1.400 PS, 13 Knoten
+arms 2x12cm 2t1;1x12cm;2x3.7cm s
+? River monitors of the Danube flotilla with two guns forward and a howitzer aft. In the night of 28 to 29 July 1914 the Bodrog and her sisters fired on Belgrade, the first shots of the First World War. She is preserved in Belgrade as the Sava. | Flussmonitore der Donauflottille mit zwei Kanonen vorn und einer Haubitze achtern. In der Nacht vom 28. auf den 29. Juli 1914 beschossen die Bodrog und ihre Schwestern Belgrad, die ersten Schüsse des Ersten Weltkriegs. Als Sava ist sie in Belgrad erhalten.
+Temes | ujp | 1904-03-26 | 1904-11 | mine 1914-10-23, rebuilt 1916
+Bodrog | ujp | 1904-04-12 | 1904-08 | yug 1920, kept
+
+= coast | enns | Enns-class river monitor | Donaumonitor der Enns-Klasse | 57.9 x 10.3 | 95 | a
+rig Triple-expansion steam engines, 1,500 hp, 13 knots | Dreifach-Expansionsmaschinen, 1.500 PS, 13 Knoten
+arms 2x12cm 1t2;3x12cm;2x6.6cm s
+? Built for the war on the Danube against Serbia and Romania. Besides two guns in a turret they carried three howitzers. | Für den Krieg auf der Donau gegen Serbien und Rumänien gebaut. Neben zwei Kanonen in einem Turm trugen sie drei Haubitzen.
+Enns | linz | 1914-07 | 1914-10 | yug 1920
+Inn | linz | 1915-02 | 1915-04 | mine 1917-09-22, ro 1920
+
+# The Ottoman Empire
+! ottoman ottoman
+
+= armour | brandenburg | Barbaros Hayreddin-class battleship | Linienschiff der Barbaros-Hayreddin-Klasse | 115.7 x 19.5 | 568 | o
+rig Triple-expansion steam engines, 10,000 hp, 16.5 knots | Dreifach-Expansionsmaschinen, 10.000 PS, 16,5 Knoten
+arms 6x28cm 3t2;8x10.5cm s;8x8.8cm s;3x45cm tt
+? The German battleships Kurfürst Friedrich Wilhelm and Weissenburg, bought in 1910. Both fought the Greek fleet in 1912 and 1913 and guarded the Dardanelles in 1915. | Die deutschen Linienschiffe Kurfürst Friedrich Wilhelm und Weißenburg, 1910 gekauft. Beide kämpften 1912 und 1913 gegen die griechische Flotte und sicherten 1915 die Dardanellen.
+Barbaros Hayreddin | wil | 1891-06-30 | 1910 | sub 1915-08-08
+Turgut Reis | vul | 1891-12-14 | 1910 | hulk 1924, scrap 1950..1956
+
+= armour | mesudiye | Ironclad | Panzerschiff | 102.4 x 17.9 | | o
+rig Triple-expansion steam engines | Dreifach-Expansionsmaschinen
+arms 12x15.2cm c;14x7.6cm s
+? An ironclad of 1874, rebuilt as a small battleship at Genoa in 1903. Her two heavy turrets never got their guns and carried wooden dummies. On 13 December 1914 the British submarine B 11 dived under the mines of the Dardanelles and sank her at anchor. | Ein Panzerschiff von 1874, 1903 in Genua zum kleinen Linienschiff umgebaut. Seine zwei schweren Türme erhielten nie Geschütze und trugen hölzerne Attrappen. Am 13. Dezember 1914 tauchte das britische U-Boot B 11 unter den Minen der Dardanellen hindurch und versenkte sie vor Anker.
+Mesudiye | tham | 1874-10-28 | 1875 | sub 1914-12-13
+
+= cruiser | hamidiye | Protected cruiser | Geschützter Kreuzer | 112.0 x 14.5 | 302 | o
+rig Triple-expansion steam engines, 12,000 hp, 22 knots | Dreifach-Expansionsmaschinen, 12.000 PS, 22 Knoten
+arms 2x15.2cm s;8x12cm s;6x4.7cm s;2x45cm tt
+? In 1913 she slipped through the Greek blockade under Rauf Orbay and raided for months between Syros, Malta and the Red Sea. She became a legend and later trained the cadets of the republic. | 1913 entkam sie unter Rauf Orbay der griechischen Blockade und kreuzte monatelang zwischen Syros, Malta und dem Roten Meer. Sie wurde zur Legende und bildete später die Kadetten der Republik aus.
+Hamidiye | arm | 1903-09-25 | 1904-04-27 | scrap 1964..1966
+
+= cruiser | mecidiye | Protected cruiser | Geschützter Kreuzer | 102.4 x 12.8 | 312 | o
+rig Triple-expansion steam engines, 12,000 hp, 22 knots | Dreifach-Expansionsmaschinen, 12.000 PS, 22 Knoten
+arms 2x15.2cm s;8x12cm s;6x4.7cm s;2x45cm tt
+? Built in the United States. She struck a mine off Odessa in April 1915; the Russians raised her and used her as the Prut until the Germans took her in 1918. | In den Vereinigten Staaten gebaut. Im April 1915 lief sie vor Odessa auf eine Mine; die Russen hoben sie und fuhren sie als Prut, bis die Deutschen sie 1918 übernahmen.
+Mecidiye | cramp | 1903-07-25 | 1903-12-19 | mine 1915-04-03, ruse 1915, back 1918, scrap 1952..1956
+
+= destroyer | peyk | Peyk-i Şevket-class torpedo cruiser | Torpedokreuzer der Peyk-i-Şevket-Klasse | 80.1 x 8.4 | 105 | o
+rig Triple-expansion steam engines, 5,100 hp, 21 knots | Dreifach-Expansionsmaschinen, 5.100 PS, 21 Knoten
+arms 2x10.5cm s;6x5.7cm s;3x45cm tt
+? They escorted convoys in the Black Sea and laid mines. | Sie begleiteten Geleitzüge im Schwarzen Meer und legten Minen.
+Peyk-i Şevket | gk | 1906-11-15 | 1907-11 | scrap 1953
+Berk-i Satvet | gk | 1906-12-01 | 1907-11 | scrap 1953
+
+= destroyer | muavenet | Muavenet-i Milliye-class destroyer | Zerstörer der Muavenet-i-Milliye-Klasse | 74.2 x 7.9 | 90 | o
+rig Steam turbines, 17,500 hp, 32 knots | Dampfturbinen, 17.500 PS, 32 Knoten
+arms 2x7.5cm s;2x5.7cm s;3x45cm tt
+? Four boats of the German S 165 type, bought in 1910. In the night of 13 May 1915 the Muavenet-i Milliye drifted down the Dardanelles and sank the British battleship Goliath with three torpedoes. | Vier Boote vom deutschen Typ S 165, 1910 gekauft. In der Nacht des 13. Mai 1915 trieb die Muavenet-i Milliye die Dardanellen hinab und versenkte das britische Schlachtschiff Goliath mit drei Torpedos.
+Muavenet-i Milliye | schi | 1909-03-20 | 1910-08 | paid 1918-10
+Yadigar-i Millet | schi | 1909-04-24 | 1910-08 | air 1917-07-10
+Nümune-i Hamiyet | schi | 1909-07-03 | 1910-08 | paid 1918-10
+Gayret-i Vataniye | schi | 1909-09-30 | 1910-08 | beach 1916-08-27
+
+= destroyer | samsun | Samsun-class destroyer | Zerstörer der Samsun-Klasse | 58.2 x 6.3 | | o
+rig Triple-expansion steam engines, 5,950 hp, 28 knots | Dreifach-Expansionsmaschinen, 5.950 PS, 28 Knoten
+arms 1x6.5cm s;6x4.7cm s;2x45cm tt
+? Destroyers after the pattern of the French Durandal. | Zerstörer nach dem Vorbild der französischen Durandal.
+Samsun | gir | 1907 | 1907 | paid 1932, scrap 1949
+Taşoz | gir | 1907 | 1907 | paid 1932, scrap 1949
+Basra | gir | 1907 | 1907 | paid 1932, scrap 1949
+Yarhisar | gir | 1907 | 1907 | sub 1915-12-03
+
+= destroyer | sultanhisar | Demirhisar-class torpedo boat | Torpedoboot der Demirhisar-Klasse | 40.2 x 4.4 | 23 | o
+rig Triple-expansion steam engine, 2,200 hp, 26 knots | Dreifach-Expansionsmaschine, 2.200 PS, 26 Knoten
+arms 2x3.7cm s;3x45cm tt
+? The Sultanhisar caught the Australian submarine AE 2 in the Sea of Marmara on 30 April 1915 and sank her; the whole crew was saved. | Die Sultanhisar stellte am 30. April 1915 im Marmarameer das australische U-Boot AE 2 und versenkte es; die ganze Besatzung wurde gerettet.
+Demirhisar | creus | 1907 | 1907 | beach 1915-04-16
+Sultanhisar | creus | 1907 | 1907 | paid 1928, scrap 1935
+Sivrihisar | creus | 1907 | 1907 | paid 1928, scrap 1935
+Hamidabad | creus | 1907 | 1907 | ship 1917-10-31
+
+= auxiliary | nusret | Minelayer | Minenleger | 40.2 x 7.6 | | o
+rig Triple-expansion steam engine, 1,200 hp, 15 knots | Dreifach-Expansionsmaschine, 1.200 PS, 15 Knoten
+arms 2x4.7cm s;40 mines
+? A small ship that changed a campaign. On 8 March 1915 she laid a single row of mines in the bay of Erenköy, where the Allied ships used to turn. Ten days later the Bouvet, the Irresistible and the Ocean were lost there, and the attack on the Dardanelles by sea was given up. | Ein kleines Schiff, das einen Feldzug veränderte. Am 8. März 1915 legte sie eine einzige Reihe Minen in die Bucht von Erenköy, wo die alliierten Schiffe zu wenden pflegten. Zehn Tage später gingen dort die Bouvet, die Irresistible und die Ocean verloren, und der Angriff auf die Dardanellen von See wurde aufgegeben.
+Nusret | gk | 1911-12-04 | 1913 | kept

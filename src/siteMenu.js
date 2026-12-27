@@ -1,5 +1,5 @@
 // The menu "More" of the header: every section of the site in four groups. src/sections.js loads it at the first tap.
-import {Search,Anchor,Boxes,BookOpen,Building2,CalendarDays,Car,Castle,Cog,Compass,Crown,FlaskConical,Globe,Hammer,History,Landmark,Lightbulb,Microscope,Moon,Mountain,Music,Network,Palette,Plane,Ruler,Scale,Shield,Ship,Signpost,Swords,TrainFront,Church,createElement} from 'lucide'
+import {Search,Anchor,Boxes,BookOpen,Building2,CalendarDays,Car,Castle,Cog,Compass,Container,Crown,FlaskConical,Globe,Hammer,History,Landmark,Lightbulb,Microscope,Moon,Mountain,Music,Network,Palette,Plane,Ruler,Scale,Shield,Ship,Signpost,Swords,TrainFront,Church,createElement} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {links} from './links.js'
 
@@ -7,7 +7,7 @@ const t=(en,de)=>language==='de'?de:en
 // Each entry: icon, link and its names. A new section of the site gets a line here and one in pages of src/searchIndex.js.
 export const groups=[
   [['Maps and journeys','Karten und Reisen'],[
-    [History,links.history,['History of the World','Weltgeschichte']],[Compass,links.expeditions,['Expeditions','Expeditionen']],[Swords,links.battles,['Battles','Schlachten']],
+    [History,links.history,['History of the World','Weltgeschichte']],[Compass,links.expeditions,['Expeditions','Expeditionen']],[Swords,links.battles,['Battles','Schlachten']],[Container,links.trade,['World trade','Welthandel']],
     [Mountain,links.maps,['Regional maps in 3D','Regionale Karten in 3D']],[Microscope,links.research,['Research','Forschung']],
     [Moon,links.moon,['Fly to the Moon','Zum Mond fliegen']],[Globe,links.zeppelins,['Zeppelin flyovers','Zeppelinflüge']],
     [Signpost,links.start+'?stories',['Guided stories','Geführte Geschichten']],[CalendarDays,links.start+'?today',['On this day','An diesem Tag']]]],

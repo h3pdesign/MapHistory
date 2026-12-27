@@ -24,7 +24,7 @@ export const modelOf={136:['four',1],130:['four',.97],120:['three',1.08],112:['t
 addHulls(classes,modelOf)
 /** Kind of model of a ship: hull names the form of her navy and time, see src/sailHulls.js. */
 export const formOf=ship=>ship.hull&&modelOf[ship.hull+' '+ship.kind]?ship.hull+' '+ship.kind:ship.kind
-export const lookOf={chequer:0,black:1,yellow1:2,yellow2:3,red1:4,spanish3:5,trinidad:6,white1:25,oak:26,oakGreen:27,oakBlue:28,...oaredLooks}
+export const lookOf={chequer:0,black:1,yellow1:2,yellow2:3,red1:4,spanish3:5,trinidad:6,white1:25,oak:26,sovereign:26,oakGreen:27,oakBlue:28,...oaredLooks}
 const pitch=3.5
 /**
  * A class for one ship, from her length on the gun deck, her beam and the ports on a side of the lowest gun deck, 0 if unknown.

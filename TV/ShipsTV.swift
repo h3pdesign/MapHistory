@@ -186,8 +186,8 @@ private struct ShipPage: View {
             if let i=wall.place {Text("\(tr.number(i+1)) / \(tr.number(wall.found.count))").font(.small).foregroundStyle(Color.quiet).monospacedDigit()}
             Spacer()
             if let i=wall.place {
-                Button {wall.step(-1)} label: {Label(tr("Previous model","Voriges Modell"),systemImage:"chevron.left")}.buttonStyle(.tv).disabled(i==0)
-                Button {wall.step(1)} label: {Label(tr("Next model","Nächstes Modell"),systemImage:"chevron.right")}.buttonStyle(.tv).disabled(i+1>=wall.found.count).accessibilityIdentifier("nextShip")
+                Button {wall.step(-1)} label: {Label(tr("Previous model","Voriges Modell"),systemImage:"chevron.left").labelStyle(.iconOnly)}.buttonStyle(.tv).disabled(i==0)
+                Button {wall.step(1)} label: {Label(tr("Next model","Nächstes Modell"),systemImage:"chevron.right").labelStyle(.iconOnly)}.buttonStyle(.tv).disabled(i+1>=wall.found.count).accessibilityIdentifier("nextShip")
             }
             if ready,let drive {
                 Button {move()} label: {

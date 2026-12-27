@@ -1,4 +1,5 @@
 import {isPlane,buildPlane,enlarged} from './aircraft.js'
+import {named,start} from './partMarks.js'
 
 // Fine parts of the steel warships, for the model that turns on its stand in the ships register. The 3D battles show them only on the one ship seen up close.
 // They are what ships of the time commonly had. Where a plan shows more, a class draws it itself. Metres: x ahead, y up, z to starboard.
@@ -9,6 +10,8 @@ const canvas=[.33,.32,.28],wood=[.27,.19,.11],brass=[.4,.29,.1],white=[.62,.62,.
 
 export function steelFittings(kit,c,{L,B,top,deckAt,half,point,X,paint,dark,late}){
   const {using,vertex,index,face,prism,box,ring,tube,spar,line}=kit,small=!!c.small,size=small?.62:1
+  // Their names, see src/partMarks.js
+  boat=named('boat',boat);davits=named('davit',davits);cowl=named('cowl',cowl);hatch=named('hatch',hatch);reel=named('reel',reel);raft=named('raft',raft);man=named('crew',man);lamp=named('searchlight',lamp);fence=named('rail',fence);rungs=named('ladder',rungs);stairs=named('ladder',stairs)
   const thin=(a,b,r=.04,n=3)=>spar(a,b,r,r,n)
   const bar=(points,r,n=5)=>points.slice(1).forEach((p,i)=>spar(points[i],p,r,r,n))
   /** A smooth skin over rows of points. */
@@ -83,7 +86,7 @@ export function steelFittings(kit,c,{L,B,top,deckAt,half,point,X,paint,dark,late
     using({colour:black},()=>face(row(Math.PI/2,r*k*.93).map(p=>[p[0]-.04*c,p[1],p[2]-.04*s]),null,[c,0,s]))
     loop([x+r*1.3*c,y+h+r*1.3,z+r*1.3*s],[0,1,0],[-s,0,c],r*k,r*k,.045*Math.max(.7,r*1.6),12,4)
   }
-  const mushroom=(x,y,z,r=.3)=>turned(x,y,z,[[r*.6,0],[r*.6,r*1.5],[r*1.15,r*1.55],[r,r*2],[r*.4,r*2.4]],8)
+  const mushroom=named('cowl',(x,y,z,r=.3)=>turned(x,y,z,[[r*.6,0],[r*.6,r*1.5],[r*1.15,r*1.55],[r,r*2],[r*.4,r*2.4]],8))
   function hatch(x,y,z,l,w,how){
     box(x,y,z,l+.2,.45,w+.2,.12)
     if(how==='glass'){ // a skylight with two sloping rows of panes
@@ -94,7 +97,7 @@ export function steelFittings(kit,c,{L,B,top,deckAt,half,point,X,paint,dark,late
       prism(e,e.map(p=>p[0]>x?[p[0]-l*.55,p[1]]:p),y+.45,y+2.1);using({colour:dark},()=>box(x-l/2-.02,y+.5,z,.05,1.45,w*.66))
     }else{using({colour:canvas},()=>box(x,y+.45,z,l,.1,w,.08));using({colour:dark},()=>{for(const s of [1,-1])for(const q of [-.3,0,.3])box(x+q*l,y+.2,z+s*(w/2+.13),.1,.2,.08)})}
   }
-  const bollards=(x,y,z)=>{box(x,y,z,1.5,.1,.5,.1);for(const d of [.42,-.42])turned(x+d,y+.1,z,[[.17,0],[.15,.5],[.22,.55],[.2,.68]],8)}
+  const bollards=named('bollard',(x,y,z)=>{box(x,y,z,1.5,.1,.5,.1);for(const d of [.42,-.42])turned(x+d,y+.1,z,[[.17,0],[.15,.5],[.22,.55],[.2,.68]],8)})
   function reel(x,y,z,r=.5,w=1.1){for(const s of [1,-1]){spar([x,y+r*1.15,z+s*w/2],[x,y+r*1.15,z+s*(w/2+.05)],r,r,12);thin([x-.35,y,z+s*(w/2+.12)],[x,y+r*1.15,z+s*(w/2+.12)],.05);thin([x+.35,y,z+s*(w/2+.12)],[x,y+r*1.15,z+s*(w/2+.12)],.05)}using({colour:[.2,.17,.12]},()=>spar([x,y+r*1.15,z-w/2],[x,y+r*1.15,z+w/2],r*.72,r*.72,12))}
   const locker=(x,y,z,l=1.3,w=.6)=>{box(x,y+.08,z,l,.8,w,.05);using({colour:dark},()=>box(x,y+.6,z,l+.04,.05,w+.04))}
   /** A float of cork, flat or leaning against a wall. */
@@ -211,6 +214,74 @@ export function steelFittings(kit,c,{L,B,top,deckAt,half,point,X,paint,dark,late
     using({colour:dark},()=>spar([x+.1,y+2.35,-w*.36],[x+.1,y+2.35,w*.36],.16,.16,8));for(const s of [1,-1])using({colour:dark},()=>spar([x+.1,y+2.35,s*w*.34],[x+.1,y+2.35,s*w*.42],.22,.22,8))
   }
 
+  // Parts of a wall. p is a point on it, out the way it looks, both without height
+  const alongOf=out=>[-out[1],out[0]]
+  function slab(p,out,wide,y0,y1,deep){
+    const [u,v]=alongOf(out),at=(q,y,d)=>[p[0]+u*q+out[0]*d,y,p[1]+v*q+out[1]*d],a=wide/2
+    face([at(-a,y0,deep),at(a,y0,deep),at(a,y1,deep),at(-a,y1,deep)],null,[out[0],0,out[1]]);face([at(-a,y1,0),at(a,y1,0),at(a,y1,deep),at(-a,y1,deep)],null,[0,1,0])
+    for(const q of [1,-1])face([at(q*a,y0,0),at(q*a,y0,deep),at(q*a,y1,deep),at(q*a,y1,0)],null,[u*q,0,v*q])
+  }
+  function scuttle(x,y,z,out,r=.19){
+    const [u,v]=alongOf(out);spar([x-out[0]*.03,y,z-out[1]*.03],[x+out[0]*.07,y,z+out[1]*.07],r*1.35,r*1.28,9)
+    using({kind:6,colour:[.02,.03,.04]},()=>face(range(9,i=>{const w=i/9*2*Math.PI;return [x+out[0]*.075+u*r*Math.cos(w),y+r*Math.sin(w),z+out[1]*.075+v*r*Math.cos(w)]}),null,[out[0],0,out[1]]))
+    using({colour:dark},()=>slab([x+out[0]*.05,z+out[1]*.05],out,r*2.5,y+r*1.35,y+r*1.6,.1)) // the lip that keeps rain off
+  }
+  function door(x,y,z,out,high=1.75){
+    using({colour:dark},()=>slab([x,z],out,.86,y,y+high+.12,.05));slab([x,z],out,.7,y+.1,y+high,.1)
+    const [u,v]=alongOf(out);using({colour:dark},()=>{for(const h of [.4,1.3])slab([x-u*.36+out[0]*.1,z-v*.36+out[1]*.1],out,.16,y+h,y+h+.09,.04);thin([x+u*.24+out[0]*.15,y+.75,z+v*.24+out[1]*.15],[x+u*.24+out[0]*.15,y+1.1,z+v*.24+out[1]*.15],.022)})
+    using({kind:4,colour:brass},()=>spar([x+out[0]*.02,y+high+.36,z+out[1]*.02],[x+out[0]*.2,y+high+.32,z+out[1]*.2],.1,.07,6))
+  }
+  /** Walls and roof of a block: joints of the plates, doors, scuttles, pipes, a hose locker, a ladder to the roof, and what stands up there. */
+  function house(x,y,l,w,h,cut){
+    let seed=Math.round((x+500)*31+w*7+y*13)%2147483647||5;const random=()=>(seed=seed*16807%2147483647)/2147483647
+    const a=x+l/2-cut,b=x-l/2+cut,roof=y+h,storeys=Math.max(1,Math.round(h/2.7)),high=h/storeys,steps=Math.max(1,Math.round((a-b)/2.3))
+    for(const s of [1,-1]){
+      const z=s*w/2,out=[0,s]
+      using({colour:paint.grey.map(v=>v*.82)},()=>{for(let i=1;i<=storeys;i++)box((a+b)/2,y+i*high-.09,z,a-b,.09,.09);for(let i=1;i<steps/2;i++)box(mix(a,b,i*2/steps),y,z,.05,h-.1,.05)})
+      for(let f=0;f<storeys;f++)for(let i=0;i<steps;i++){
+        const u=mix(a,b,(i+.5)/steps),k=y+f*high,what=random()
+        if((i+f*2)%6===2)door(u,k+.12,z,out,Math.min(1.75,high-.45));else if(what<.62)scuttle(u,k+Math.min(1.6,high*.62),z,out)
+        else if(what<.74){using({colour:dark},()=>slab([u,z],out,.9,k+.9,k+1.6,.04));for(let q=0;q<4;q++)slab([u,z],out,.96,k+.92+q*.18,k+1,.09)}
+        else if(what<.84)slab([u,z],out,.6,k+.7,k+1.45,.28);else if(what<.9)lifebuoy(u,k+1.3,z+s*.08,out)
+      }
+      for(let i=0;i<Math.max(1,Math.round(l/9));i++){const u=mix(a,b,random());spar([u,y,z+s*.1],[u,roof-.12,z+s*.1],.06,.06,6);if(i%2)turned(u,roof,z-s*.4,[[.07,0],[.07,.9],[.13,.95],[.02,1.15]],7)}
+    }
+    if(w-cut*2>1.6)for(const s of [1,-1])if((s>0?x+l/2:x-l/2)&&h>1.9){door(x+s*l/2,y+.12,(random()-.5)*(w-cut*2-1.4),[s,0]);scuttle(x+s*l/2,y+1.6,(w/2-cut)*.8,[s,0]);scuttle(x+s*l/2,y+1.6,-(w/2-cut)*.8,[s,0])}
+    const e=[[x+l/2,-w/2+cut],[a,-w/2]],ring=[...e,[b,-w/2],[x-l/2,-w/2+cut],[x-l/2,w/2-cut],[b,w/2],[a,w/2],[x+l/2,w/2-cut]].map(([u,v])=>[u-Math.sign(u-x)*.12,roof,v-Math.sign(v)*.12]);fence(ring,{close:true,every:1.9})
+    // Clear places of the roof
+    const over=[...(c.houses||[]).filter(([,,,k,q])=>k+q>roof+.2).map(([p,q,v])=>[X(q)-.6,X(p)+.6,v/2+.6]),...(c.forms||[]).filter(([k,q])=>k+q>roof+.2).map(([,,d])=>[X(Math.max(...d.map(p=>p[0])))-.6,X(Math.min(...d.map(p=>p[0])))+.6,Math.max(...d.map(p=>p[1]))+.6]),...c.funnels.map(([p,q,v])=>[X(p)-q/2-2.4,X(p)+q/2+2.4,v/2+2.4]),...c.masts.map(([p])=>[X(p)-1.6,X(p)+1.6,1.6]),...(c.bridge?[[X(c.bridge[0])-5,X(c.bridge[0])+8,99]]:[])]
+    const guns=[...c.guns.filter(g=>g[2]>roof-2.4).map(([p,z,,,t])=>[X(p),z,kit.reach(t)+1.2]),...(c.single||[]).filter(g=>g[1]>roof-2.4).map(([p,,,t])=>[X(p),0,kit.reach(t)+1])]
+    if(c.boats&&c.boats[2]>roof-1)over.push([X(c.boats[1])-1,X(c.boats[0])+1,99])
+    const kinds=late?['mushroom','locker','mushroom','reel','raft']:['cowl','glass','locker','cowl','hatch','reel'];let n=0
+    for(let u=a-1.2;u>b+1;u-=2.1)for(const q of [.62,-.62,0]){
+      const v=q*(w/2-.4);if(random()<.4||Math.abs(v)+.9>w/2||over.some(([p,o,r])=>u+1>p&&u-1<o&&Math.abs(v)<r)||guns.some(([p,o,r])=>Math.hypot(u-p,v-o)<r))continue
+      const how=kinds[n++%kinds.length]
+      if(how==='mushroom')for(const d of [.4,-.4])mushroom(u+d,roof,v,.26);else if(how==='cowl')cowl(u,roof,v,1.3,.24,random()*.6-.3);else if(how==='locker')locker(u,roof,v,1.2,.55);else if(how==='reel')reel(u,roof,v,.4,.8)
+      else if(how==='raft')raft(u,roof,v,1.9,1.1);else hatch(u,roof,v,how==='glass'?1.8:1.2,1,how==='glass'?'glass':undefined)
+    }
+  }
+  /** An open platform of a tower: half breadths along the ship, floor, height of the rail, colour of the planks. */
+  function stage(edge,y,h,planks){
+    const whole=[...edge,...edge.toReversed().map(([u,v])=>[u,-v])];using({colour:paint.grey},()=>prism(whole,whole,y,y+.14));using({kind:2,colour:planks},()=>face(whole.map(([u,v])=>[u,y+.16,v]),null,[0,1,0]))
+    fence(whole.map(([u,v])=>[u,y+.14,v]),{close:true,high:h,every:1.3})
+    for(const s of [1,-1]){
+      using({colour:canvas},()=>edge.slice(1).forEach(([u,v],i)=>{const [q,r]=edge[i];if(i%2===0)face([[q,y+.25,s*r],[u,y+.25,s*v],[u,y+h*.9,s*v],[q,y+h*.9,s*r]],null,[0,0,s])}))
+      for(const [u,v] of edge.slice(1,-1))thin([u,y,s*(v-.1)],[u,y-1.2,s*(v-1.3)],.055,5)
+      const [u,v]=edge[Math.floor(edge.length/2)];man(u-.7,y+.16,s*(v-.45),s*1.2);using({colour:dark},()=>{turned(u-1.5,y+.16,s*(v-.35),[[.13,0],[.07,.12],[.07,.95]],7);spar([u-1.72,y+1.18,s*(v-.35)],[u-1.28,y+1.22,s*(v-.35)],.09,.13,7)})
+    }
+  }
+  /** Gear along the side of the hull: a boat boom, a ladder for boarding, and pipes that carry water away. */
+  function sides(){
+    for(const s of [1,-1]){
+      const at=(f,down,off)=>{const p=point(f,top(f)-down,s);return [p[0],p[1],p[2]+s*off]}
+      if(!c.flight){
+        using({colour:late?paint.grey:wood},()=>{const a=at(.3,1.1,.3),b=at(.3+15/L,1.1,.3);bar([a,at(.3+7.5/L,1.1,.3),b],.14,7)});using({colour:dark},()=>{for(const d of [1,7.5,14])spar(at(.3+d/L,1.1,0),at(.3+d/L,1.1,.42),.07,.07,5)})
+        const a=at(.72,.35,.35),b=at(.72+8/L,.35,.35);using({colour:wood},()=>{for(const d of [0,.7])spar([a[0],a[1]-d,a[2]],[b[0],b[1]-d,b[2]],.05,.05,4);for(let i=1;i<17;i++){const p=lerp(a,b,i/17);thin(p,[p[0],p[1]-.7,p[2]],.03)}})
+      }
+      const n=Math.round(L/11);for(let i=1;i<n;i++){const f=.12+.76*(i+(s>0?.2:.5))/n,p=at(f,Math.max(1.6,(top(f))*(.45+.2*(i%3))),0);spar([p[0],p[1],p[2]-s*.1],[p[0],p[1],p[2]+s*.14],.15,.15,7);using({colour:black},()=>spar([p[0],p[1],p[2]+s*.13],[p[0],p[1],p[2]+s*.15],.1,.1,7))}
+    }
+  }
+
   /** What belongs on an open bridge: rails and cloth round the wings, posts below them, instruments, lamps and flag lockers. levels: [x, height of the deck, length, breadth, breadth of the house] */
   function bridge(levels,upper){
     levels.forEach(([x,y,l,w,house],i)=>{
@@ -261,6 +332,7 @@ export function steelFittings(kit,c,{L,B,top,deckAt,half,point,X,paint,dark,late
       })
       using({kind:5,colour:c.crest},()=>face([at(-.22,.6,.13),at(.52,.6,.13),at(.45,-.22,.13),at(.15,-.52,.13),at(-.16,-.22,.13)],null,out))
     }
+    start('anchor')
     // Anchors in their hawse pipes and the cables to the capstans
     for(const s of [1,-1]){
       const f=small?.03:.034,p=point(f,top(f)-(small?1:2),s),q=point(f+.012,top(f)-(small?1:2),s),out=unit([-(q[2]-p[2])*s*Math.sign(p[0]-q[0])||.2,0,s]),k=small?.5:1
@@ -278,11 +350,12 @@ export function steelFittings(kit,c,{L,B,top,deckAt,half,point,X,paint,dark,late
       using({colour:dark},()=>{for(const g of [.012,.05,.16,.93,.985]){const e=point(g,top(g),s);for(const d of [.28,-.28])turned(e[0]+d,e[1]+.02,e[2]-s*.3,[[.12,0],[.09,.2],[.15,.3]],8)}})
     }
     if(c.flight)return
+    start('deck')
     // Hatches, skylights, ventilators, reels and lockers wherever the deck is clear
     const kinds=small?['hatch','vents','reel','locker']:['hatch','glass','vents','hood','reel','vents','hatch','lockers'];let k=0
     for(let f=.105;f<.965;f+=small?.03:.0165)for(const z of [0,1,-1]){
       const w=half(f,top(f)),x=X(f),y=deckAt(f),q=z*w*(.42+.2*random()),r=1.3*size
-      if((z?random()<.35:random()<.25)||!free(x,q,r))continue
+      if((z?random()<.22:random()<.15)||!free(x,q,r))continue
       const how=kinds[k++%kinds.length]
       if(how==='hatch')hatch(x,y,q,1.9*size,1.4*size);else if(how==='glass'&&!late)hatch(x,y,q,2.4,1.4,'glass');else if(how==='hood')hatch(x,y,q,1.6,1.1,'hood')
       else if(how==='vents'){if(late)for(const d of [-.5,.5])mushroom(x+d,y,q,.32*size);else cowl(x,y,q,1.5*size,.3*size,random()*.6-.3)}
@@ -313,15 +386,17 @@ export function steelFittings(kit,c,{L,B,top,deckAt,half,point,X,paint,dark,late
     // Aircraft ranged aft for a strike, the lightest foremost, and one on its way to the bow
     const many=Math.min(14,Math.floor((a-b)*.42/6.4)),range2=range(many,i=>[wing[Math.min(wing.length-1,Math.floor(i/many*wing.length))],b+15+(many-1-i)*6.4,(i%2?1:-1)*wide*.235]),built=new Map
     for(const [name,x0,z] of wing.length?[...range2,[wing[0],mix(b,a,.74),0]]:[])if(isPlane(name)){
+      start('aircraft')
       if(!built.has(name))built.set(name,buildPlane(name,1).mesh)
       const mesh=built.get(name),[p,n,k]=['position','normal','aColour'].map(q=>mesh.getAttribute(q)),by=1/enlarged;let low=Infinity
       for(let i=0;i<p.count;i++)low=Math.min(low,p.getY(i));const first=kit.count()
       using({kind:5},()=>{for(let i=0;i<p.count;i++){using({colour:[k.getX(i),k.getY(i),k.getZ(i)]},()=>vertex([x0+p.getX(i)*by,high+.05+(p.getY(i)-low)*by,z+p.getZ(i)*by],[n.getX(i),n.getY(i),n.getZ(i)]))}})
       for(const i of mesh.index.array)index.push(first+i)
     }
+    start('flightdeck')
     for(const mesh of built.values())mesh.dispose()
     let seed=7;const random=()=>(seed=seed*16807%2147483647)/2147483647,shirts=us?[[.5,.4,.03],[.05,.12,.4],[.45,.04,.04],[.4,.4,.38],[.1,.3,.08]]:[[.5,.49,.45],[.3,.26,.17]]
     for(let i=0;i<46;i++)man(mix(a-20,b+10,random()),high+.05,(random()*2-1)*w*.8,random()*6.3,shirts[i%shirts.length],shirts[i%shirts.length],[.06,.08,.13])
   }
-  return {thin,bar,boat,davits,chocks,cowl,mushroom,hatch,reel,locker,raft,lamp,man,barrel,bag,turret,drum,shielded,breech,light,funnel,mast,masthead,bridge,deck,flightDeck,fence,stairs,rungs,skin,turned,drawn,loop}
+  return {stage,house,scuttle,door,sides,thin,bar,boat,davits,chocks,cowl,mushroom,hatch,reel,locker,raft,lamp,man,barrel,bag,turret,drum,shielded,breech,light,funnel,mast,masthead,bridge,deck,flightDeck,fence,stairs,rungs,skin,turned,drawn,loop}
 }

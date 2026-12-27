@@ -1,0 +1,32 @@
+# Types and guns: France and Italy. Format as in data/ship-guns.txt. Its sources may be used here.
+
+@npcourbet https://www.navypedia.org/ships/france/fr_bb_courbet.htm Navypedia, Courbet class
+@npbretagne https://www.navypedia.org/ships/france/fr_bb_bretagne.htm Navypedia, Bretagne class
+@npdanton https://www.navypedia.org/ships/france/fr_bb_danton.htm Navypedia, Danton class
+@npbouvet https://www.navypedia.org/ships/france/fr_bb_bouvet.htm Navypedia, Bouvet
+@npsuffren https://www.navypedia.org/ships/france/fr_bb_suffren.htm Navypedia, Suffren
+@npcharlemagne https://www.navypedia.org/ships/france/fr_bb_charlemagne.htm Navypedia, Charlemagne class
+@nprichelieu https://www.navypedia.org/ships/france/fr_bb_richelieu.htm Navypedia, Richelieu class
+@npbearn https://www.navypedia.org/ships/france/fr_cv_bearn.htm Navypedia, Béarn
+@npteste https://www.navypedia.org/ships/france/fr_cv_commandant_teste.htm Navypedia, Commandant Teste
+@npdante https://www.navypedia.org/ships/italy/it_bb_dante_alighieri.htm Navypedia, Dante Alighieri
+@npcesare https://www.navypedia.org/ships/italy/it_bb_giulio_cesare.htm Navypedia, Cavour class
+@npduilio https://www.navypedia.org/ships/italy/it_bb_duilio.htm Navypedia, Caio Duilio class
+@npmargherita https://www.navypedia.org/ships/italy/it_bb_regina_margherita.htm Navypedia, Regina Margherita class
+
+~courbet | Dreadnought battleship, Courbet class | Dreadnought-Schlachtschiff, Courbet-Klasse | 1913 | npcourbet | 12x30.5cm 6t2;22x13.9cm c;4x4.7cm s;4x45cm tt
+~bretagne | Dreadnought battleship, Bretagne class | Dreadnought-Schlachtschiff, Bretagne-Klasse | 1915 | npbretagne | 10x34cm 5t2;22x13.9cm c;4x4.7cm s;4x45cm tt
+~danton | Battleship, Danton class | Linienschiff, Danton-Klasse | 1911 | npdanton | 4x30.5cm 2t2;12x24cm 6t2;16x7.5cm c;10x4.7cm s;2x45cm tt
+~bouvet | Battleship | Linienschiff | 1898 | npbouvet | 2x30.5cm 2t1;2x27.4cm 2t1;8x13.9cm 8t1;8x10cm s;12x4.7cm s;4x45cm tt
+~suffren | Battleship | Linienschiff | 1903 | npsuffren | 4x30.5cm 2t2;6x16.5cm 6t1;4x16.5cm c;8x10cm s;22x4.7cm s;4x45cm tt
+~charlemagne | Battleship, Charlemagne class | Linienschiff, Charlemagne-Klasse | 1899 | npcharlemagne | 4x30.5cm 2t2;10x13.9cm c;8x10cm s;20x4.7cm s;4x45cm tt
+~strasbourg | Fast battleship, Dunkerque class | Schnelles Schlachtschiff, Dunkerque-Klasse | 1938 |  | 8x33cm 2t4;16x13cm 3t4+2t2;8x3.7cm aa
+~jeanbart | Fast battleship, Richelieu class | Schnelles Schlachtschiff, Richelieu-Klasse | 1955 | nprichelieu | 8x38cm 2t4;9x15.2cm 3t3;24x10cm 12t2;28x5.7cm aa
+~bearn | Aircraft carrier | Flugzeugträger | 1927 | npbearn | 8x15.5cm c;6x7.5cm aa;4x55cm tt;~40 planes
+~teste | Seaplane carrier | Flugzeugmutterschiff | 1932 | npteste | 12x10cm s;8x3.7cm aa;~26 planes
+~dante | Dreadnought battleship | Dreadnought-Schlachtschiff | 1913 | npdante | 12x30.5cm 4t3;8x12cm 4t2;12x12cm c;13x7.6cm s;3x45cm tt
+~cesare | Battleship, Cavour class, rebuilt | Schlachtschiff, Cavour-Klasse, umgebaut | 1937 | npcesare | 10x32cm 2t3+2t2;12x12cm 6t2;8x10cm 4t2;12x3.7cm aa
+~doria | Dreadnought battleship, Caio Duilio class | Dreadnought-Schlachtschiff, Caio-Duilio-Klasse | 1916 | npduilio | 13x30.5cm 3t3+2t2;16x15.2cm c;19x7.6cm s;3x45cm tt
+~duilio | Battleship, Caio Duilio class, rebuilt | Schlachtschiff, Caio-Duilio-Klasse, umgebaut | 1940 | npduilio | 10x32cm 2t3+2t2;12x13.5cm 4t3;10x9cm aa;15x3.7cm aa
+~margherita | Battleship, Regina Margherita class | Linienschiff, Regina-Margherita-Klasse | 1904 | npmargherita | 4x30.5cm 2t2;4x20.3cm c;12x15.2cm c;20x7.6cm s;4x45cm tt
+~sardegna | Battleship, Re Umberto class | Linienschiff, Re-Umberto-Klasse | 1895 |  | 4x34.3cm 2t2;8x15.2cm c;16x12cm s;5x45cm tt

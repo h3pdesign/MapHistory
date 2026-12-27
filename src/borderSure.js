@@ -121,6 +121,7 @@ export const borders={
   switzerland:[[E,'Laid along the municipalities of today. Before 1218 the borders are rough, before 888 they only sketch peoples and realms.','Entlang heutiger Gemeinden gelegt. Vor 1218 sind die Grenzen grob, vor 888 deuten sie Völker und Reiche nur an.',1217],[R,...more(towns,'Small enclaves are left out.','Kleine Enklaven fehlen.')]],
   tahiti:null,technology:null,
   templars:[empire],thirty:[empire],
+  trade:null,
   uboats:[war],
   usa:[[E,...more(pieces,'The map shows claims, not who lived on the land. Colonial claims overlapped, and their inland borders are drawn as simple lines.','Die Karte zeigt Ansprüche, nicht wer auf dem Land lebte. Ansprüche der Kolonien überschnitten sich, ihre Grenzen im Landesinneren sind einfache Linien.'),1783],[R,...pieces]],
   venice:[[E,...more(mixed,'The narrow lands in Dalmatia before 1409, those in Albania and Greece, and Ragusa are drawn by hand.','Die schmalen Gebiete in Dalmatien vor 1409, die in Albanien und Griechenland und Ragusa sind von Hand gezeichnet.')]],

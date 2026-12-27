@@ -7,6 +7,8 @@ import {records} from './records.js'
 import {normalize} from './historyPanel.js'
 import {fetch} from './files.js'
 import {castles3d} from './castles/index.js'
+import {regions} from './regions.js'
+import germanNames from './de.json' with {type:'json'}
 import {stories} from './stories/index.js'
 
 const pages=[
@@ -17,7 +19,7 @@ const pages=[
   ['The World Wars','Die Weltkriege',links.worldwars,'world war ii world war i ww1 ww2 erster zweiter weltkrieg'],['Navies compared','Flotten im Vergleich',links.navies,'fleet marine'],['Armies compared','Armeen im Vergleich',links.armies,''],
   ['Civilisations and their technology','Kulturen und ihre Technik',links.civilisations,'writing schrift iron eisen wheel rad'],['Science and discoveries','Wissenschaft und Entdeckungen',links.science,'medicine medizin plants pflanzen animals tiere'],['Castles in 3D','Burgen in 3D',links.castles,'castle burg ritter knights fortress festung'],['Compare the sizes of models','Größen von Modellen vergleichen',links.compare,'true scale side by side maßstab größenvergleich size comparison'],['Expeditions','Expeditionen',links.expeditions,'explorers entdecker journeys reisen']
 ]
-const also={2:'world war ii ww2',1:'world war i ww1',R:'roman empire romisches reich rome rom',G:'ancient greece griechenland',V:'vikings wikinger',E:'pharaohs pharaonen'}
+const also={ť:'global trade handel container slave trade sklavenhandel silk road seidenstrasse columbian exchange kolumbianischer austausch',2:'world war ii ww2',1:'world war i ww1',R:'roman empire romisches reich rome rom',G:'ancient greece griechenland',V:'vikings wikinger',E:'pharaohs pharaonen'}
 // Ships are often searched with the prefix of their navy, which the register leaves out.
 const prefixes={britain:'hms',england:'hms',usa:'uss',germany:'sms kms'}
 const entry=(names,note,to,more='')=>({names,note,to,words:normalize([...names,more].join(' '))})
@@ -31,6 +33,7 @@ export const sources=[
   {id:'themes',name:['Themes','Themen'],load:async()=>[
     ...areas.filter(a=>a.id!=='A').map(a=>entry(a.name,['Theme with map and events','Thema mit Karte und Ereignissen'],'#history?area='+a.id,also[a.id])),
     ...stories.map(s=>entry(s.name,['Guided story','Geführte Geschichte'],links.story+'?id='+s.id,'story geschichte tour')),
+    ...regions.map(r=>entry([r.name,germanNames[r.name]||r.name],['Old maps in 3D','Alte Karten in 3D'],links.maps+'?region='+r.id,r.maps.map(m=>m.name+' '+m.maker).join(' '))),
     ...castles3d.map(c=>entry(c.name,['Castle in 3D','Burg in 3D'],c.link,c.place.join(' '))),
     ...pages.map(([en,de,to,more])=>entry([en,de],['Section','Bereich'],to,more))]},
   {id:'events',name:['Events','Ereignisse'],load:async()=>(await records()).map(r=>({names:[r[9],r[10]],note:both(bce(r[0]),[r[7],r[8]]),to:'#history?event='+encodeURIComponent(r[0]+' '+r[9]),words:r.text,weight:r[4],loose:true}))},
