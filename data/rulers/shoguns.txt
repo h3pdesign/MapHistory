@@ -1,0 +1,136 @@
+# How the shoguns are rated on their pages. The format stands at the top of rome.txt.
+scale: 80 | Outstanding | Herausragend
+scale: 65 | Strong | Stark
+scale: 50 | Capable | Solide
+scale: 35 | Weak | Schwach
+scale: 0 | Overwhelmed | Überfordert
+voice: army | The warriors | Die Krieger
+voice: court | The court in Kyoto | Der Hof in Kyōto
+voice: people | The people | Das Volk
+voice: later | Later writers | Die Nachwelt
+source: Brinkley, A History of the Japanese People, 1915 | https://www.gutenberg.org/ebooks/27604
+source: Nippon.com | https://www.nippon.com/en/
+end natural: takauji yoshiakira yoshimitsu yoshimochi yoshikazu yoshimasa yoshihisa yoshitane yoshizumi yoshiharu yoshihide yoshiaki ieyasu hidetada iemitsu ietsuna tsunayoshi ienobu ietsugu yoshimune ieshige ieharu ienari ieyoshi iesada iemochi yoshinobu yoritsune yoritsugu munetaka koreyasu hisaaki
+end murdered: yoriie sanetomo moriyoshi yoshinori
+end battle: yoshiteru
+end disputed: yoritomo yoshikatsu morikuni nariyoshi
+none others: yoriie sanetomo yoritsune yoritsugu munetaka koreyasu hisaaki morikuni yoshikazu yoshizumi iesada nariyoshi moriyoshi yoshihide ieshige
+
+[yoritomo] 6 10 8 10 7 3 | 9 5 6 8 | 5 | 2
+ruled: 1180 to 1199-02-09
+plus: Built the first government of the warriors, with stewards and constables in the provinces | Schuf die erste Regierung der Krieger, mit Verwaltern und Vögten in den Provinzen
+minus: Destroyed his own brothers, so that his wife’s family took over after him | Vernichtete die eigenen Brüder, sodass nach ihm die Familie seiner Frau die Macht übernahm
+battle: 1180 lost led Defeat at Ishibashiyama | Niederlage am Ishibashiyama
+battle: 1184 won sent Yoshitsune at Ichi-no-Tani
+battle: 1185 won sent Yoshitsune surprises Yashima
+battle: 1185 won sent Battle of Dan-no-ura
+battle: 1189 won led Yoshitsune’s death and the fall of Hiraizumi
+[takauji] 9 5 4 6 6 5 | 8 5 5 5 | 5 | 2
+ruled: 1336 to 1358-06-07
+plus: Generous and brave, he won the loyalty of warriors like no other | Freigebig und tapfer, gewann er die Treue der Krieger wie kein anderer
+minus: Changed sides twice, fought his own brother and left a divided country | Wechselte zweimal die Seite, bekämpfte den eigenen Bruder und hinterließ ein geteiltes Land
+battle: 1333 won led Attack on Rokuhara in Kyoto | Angriff auf Rokuhara in Kyōto
+battle: 1336 lost led Driven from Kyoto to Kyushu | Aus Kyōto nach Kyūshū vertrieben
+battle: 1336 won led Minatogawa
+battle: 1348 won sent Shijōnawate
+[yoshiakira] 6 5 4 5 3 7 | 5 4 4 4 | 5 | 1
+plus: Took Kyoto back every time and won over the great Yamana and Ōuchi | Gewann Kyōto jedes Mal zurück und zog die mächtigen Yamana und Ōuchi auf seine Seite
+minus: Could not end the war of the two courts | Konnte den Krieg der beiden Höfe nicht beenden
+[yoshimitsu] 8 9 9 10 10 6 | 8 7 6 8 | 3 | 2
+ruled: 1379 to 1408-05-31
+plus: United the two courts, broke the strongest lords and grew rich on trade with China | Vereinte die beiden Höfe, brach die stärksten Fürsten und wurde durch den Handel mit China reich
+minus: Took the title King of Japan from the Ming, which many never forgave | Nahm von den Ming den Titel König von Japan an, was ihm viele nie verziehen
+battle: 1391 won led Victory over the Yamana in Kyoto | Sieg über die Yamana in Kyōto
+battle: 1399 won sent Ōuchi Yoshihiro falls at Sakai | Ōuchi Yoshihiro fällt in Sakai
+[yoshimochi] 5 7 5 7 6 2 | 7 6 5 6 | 2 | 1
+ruled: 1408 to 1428-02-03
+plus: Two decades of relative peace in agreement with the great lords | Zwei Jahrzehnte relativer Friede im Einvernehmen mit den großen Fürsten
+minus: Broke off the profitable trade with China and refused to name an heir | Brach den einträglichen Handel mit China ab und wollte keinen Erben nennen
+battle: 1416 won sent Revolt of Uesugi Zenshū in the east | Aufstand des Uesugi Zenshū im Osten
+[yoshinori] 7 7 6 3 6 1 | 2 2 2 3 | 3 | 2
+plus: Made the shogunate strong once more and resumed the trade with China | Machte das Shōgunat noch einmal stark und nahm den Handel mit China wieder auf
+minus: Ruled by terror until one of his lords had him killed at a feast | Herrschte durch Schrecken, bis ihn einer seiner Fürsten bei einem Fest töten ließ
+battle: 1439 won sent The Kamakura branch of the Ashikaga is destroyed | Der Kamakura-Zweig der Ashikaga wird vernichtet
+[yoshimasa] 1 2 2 1 10 1 | 2 5 2 6 | 3 | 3
+plus: Patron of the arts whose taste still marks tea, gardens and ink painting | Förderer der Künste, dessen Geschmack Tee, Gärten und Tuschmalerei bis heute prägt
+minus: Let the quarrel over his heir grow into ten years of war and the ruin of Kyoto | Ließ den Streit um sein Erbe zu zehn Jahren Krieg und zum Untergang Kyōtos werden
+battle: 1467 open sent Ōnin War
+[yoshihisa] 5 4 3 4 5 1 | 5 5 4 5 | 5 | 1
+ruled: 1483 to 1489-04-26
+plus: Took the field himself to restore the authority of his office | Zog selbst ins Feld, um das Ansehen seines Amtes wiederherzustellen
+minus: Died in camp at twenty-three without an heir | Starb mit dreiundzwanzig im Lager und ohne Erben
+battle: 1487 open led Campaign against the Rokkaku in Ōmi | Feldzug gegen die Rokkaku in Ōmi
+[yoshitane] 5 3 3 4 3 1 | 4 4 3 4 | 5 | 1
+plus: Never gave up and came back after fifteen years | Gab nie auf und kam nach fünfzehn Jahren zurück
+minus: Depended on whichever lord held the capital | War abhängig vom jeweiligen Fürsten, der die Hauptstadt hielt
+battle: 1493 lost led Defeated in Kawachi and overthrown | In Kawachi besiegt und gestürzt
+battle: 1511 won sent Victory at Funaokayama in Kyoto | Sieg am Funaokayama in Kyōto
+[yoshiharu] 3 3 2 4 3 4 | 3 4 3 4 | 5 | 1
+ruled: 1527 to 1547
+plus: Kept the office alive in exile and secured it for his son | Hielt das Amt im Exil am Leben und sicherte es seinem Sohn
+minus: Driven from his own capital again and again | Immer wieder aus der eigenen Hauptstadt vertrieben
+battle: 1527 lost sent Defeat at Katsuragawa and flight from Kyoto | Niederlage am Katsuragawa und Flucht aus Kyōto
+[yoshiteru] 5 6 3 7 4 1 | 6 6 5 7 | 5 | 2
+plus: Won back respect by making peace between distant lords | Gewann Ansehen zurück, indem er zwischen fernen Fürsten Frieden stiftete
+minus: Had no army to protect him when it mattered | Hatte im entscheidenden Augenblick kein Heer, das ihn schützte
+battle: 1558 open led Fighting with Miyoshi Nagayoshi near Kyoto | Kämpfe mit Miyoshi Nagayoshi bei Kyōto
+battle: 1565 lost led Attack on his palace | Überfall auf seinen Palast
+[yoshiaki] 2 3 3 5 2 1 | 3 4 3 3 | 5 | 2
+ruled: 1568 to 1573
+plus: Drew half of Japan into an alliance against Nobunaga by letters alone | Zog allein mit Briefen halb Japan in ein Bündnis gegen Nobunaga
+minus: Overrated his strength and lost the capital and the shogunate | Überschätzte seine Kraft und verlor Hauptstadt und Shōgunat
+battle: 1573 lost led Surrender to Nobunaga at Makishima | Kapitulation vor Nobunaga in Makishima
+[ieyasu] 9 10 9 10 8 10 | 9 6 7 9 | 5 | 3
+ruled: 1600-10-21 to 1616-06-01
+plus: Patient, clever and careful, he founded an order that kept the peace for 250 years | Geduldig, klug und vorsichtig, gründete er eine Ordnung, die 250 Jahre Frieden hielt
+minus: Broke his word to Hideyoshi’s heir and wiped out the family | Brach sein Wort gegenüber Hideyoshis Erben und löschte dessen Familie aus
+battle: 1570 won led Anegawa
+battle: 1573 lost led Mikatagahara
+battle: 1575 won led Guns at Nagashino
+battle: 1584 won led Ieyasu holds Hideyoshi at Nagakute
+battle: 1600 won led Sekigahara
+battle: 1615 won led Osaka falls
+[hidetada] 4 9 8 7 7 7 | 6 5 5 6 | 2 | 3
+ruled: 1605-06-02 to 1632-03-14
+plus: Put laws and institutions in place of his father’s personal rule | Setzte Gesetze und Einrichtungen an die Stelle der persönlichen Herrschaft seines Vaters
+minus: Came too late to Sekigahara and persecuted the Christians harshly | Kam zu spät nach Sekigahara und verfolgte die Christen hart
+battle: 1600 lost led Held up at Ueda Castle | An der Burg Ueda aufgehalten
+battle: 1615 won led Osaka falls
+[iemitsu] 5 9 6 8 9 6 | 7 5 4 7 | 2 | 3
+plus: Completed the system of the Tokugawa with the lords’ regular duty in Edo | Vollendete das System der Tokugawa mit der regelmäßigen Pflicht der Fürsten in Edo
+minus: Spent his grandfather’s gold, and hunger and persecution led to the rising at Shimabara | Gab das Gold seines Großvaters aus, und Hunger und Verfolgung führten zum Aufstand von Shimabara
+battle: 1638 won sent Shimabara Rebellion
+[ietsuna] 3 7 5 6 6 3 | 6 6 6 6 | 3 | 2
+ruled: 1659 to 1680-06-04
+plus: Trusted able ministers and softened the harsh rule of his father | Vertraute fähigen Ministern und milderte die harte Herrschaft seines Vaters
+minus: Often ill, he left the decisions to others | Oft krank, überließ er die Entscheidungen anderen
+battle: 1669 won sent Shakushain’s war
+[tsunayoshi] - 7 3 5 9 4 | 4 7 2 4 | 1 | 3
+plus: Furthered learning and the arts and turned warriors into officials | Förderte Bildung und Künste und machte aus Kriegern Beamte
+minus: Harsh laws for the protection of dogs, empty coffers and debased coins | Harte Gesetze zum Schutz der Hunde, leere Kassen und schlechtere Münzen
+[ienobu] - 8 6 7 6 2 | 6 7 7 7 | 3 | 2
+plus: Ended the laws on animals at once and listened to the scholar Arai Hakuseki | Hob die Tiergesetze sofort auf und hörte auf den Gelehrten Arai Hakuseki
+minus: Died after three years with a child of three as heir | Starb nach drei Jahren und hinterließ ein dreijähriges Kind als Erben
+[yoshimune] - 9 9 8 7 5 | 7 6 6 9 | 4 | 3
+plus: Hard-working reformer who balanced the budget, heard complaints and allowed Western books | Fleißiger Reformer, der den Haushalt ordnete, Beschwerden anhörte und westliche Bücher zuließ
+minus: Higher rice taxes pressed on the farmers, and a famine struck in 1732 | Höhere Reissteuern drückten die Bauern, und 1732 kam eine Hungersnot
+[ieharu] - 4 5 4 5 3 | 5 5 3 4 | 3 | 2
+plus: Gave Tanuma Okitsugu a free hand for new ideas in trade | Ließ Tanuma Okitsugu freie Hand für neue Ideen im Handel
+minus: Left the state to one favourite, while bribery and famine spread | Überließ den Staat einem Günstling, während Bestechung und Hunger um sich griffen
+[ienari] - 4 2 6 8 3 | 5 6 4 3 | 2 | 2
+ruled: 1787 to 1841
+plus: Half a century of peace in which the culture of the towns flourished | Ein halbes Jahrhundert Frieden, in dem die Kultur der Städte blühte
+minus: Ruined the finances with an expensive court and more than fifty children | Ruinierte die Finanzen mit einem teuren Hof und mehr als fünfzig Kindern
+battle: 1837 won sent Ōshio Heihachirō’s rising
+[ieyoshi] - 4 3 4 4 2 | 5 5 3 4 | 4 | 2
+plus: Made way for reform after his father’s death | Machte nach dem Tod seines Vaters den Weg für Reformen frei
+minus: The reforms failed within two years, and nobody had an answer to Perry | Die Reformen scheiterten nach zwei Jahren, und auf Perry hatte niemand eine Antwort
+[iemochi] 3 4 3 5 - 2 | 5 7 5 6 | 5 | 2
+plus: Conscientious and liked, he sought peace with the court | Gewissenhaft und beliebt, suchte er den Ausgleich mit dem Hof
+minus: Too young for the crisis, and his war against Chōshū failed | Zu jung für die Krise, und sein Krieg gegen Chōshū scheiterte
+battle: 1864 won sent Fighting at the palace gate
+battle: 1866 lost sent Second war against Chōshū | Zweiter Krieg gegen Chōshū
+[yoshinobu] 4 8 5 7 5 3 | 3 6 5 7 | 5 | 3
+plus: Gave up power and Edo without a great battle and so spared Japan a longer civil war | Gab Macht und Edo ohne große Schlacht auf und ersparte Japan einen längeren Bürgerkrieg
+minus: Left his own army by ship at night after Toba and Fushimi | Verließ nach Toba und Fushimi nachts mit dem Schiff das eigene Heer
+battle: 1868 lost sent Toba and Fushimi
