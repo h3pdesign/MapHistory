@@ -18,6 +18,10 @@ section], 1 for an invention, drawing or 0, marks of its themes.
 Paths, from data/science-paths.txt: id, field, name and text in English and German, steps [year, English title, sentence in
 English and German]. What followed from an entry, from data/science-followed.txt, goes into public/science/followed.json,
 {year and title: [English, German]}, which the page loads when an entry is opened.
+
+How it was found out, from data/science-measured.txt, goes into public/science/measured.json: {year and title: {ask, how,
+found: [English, German], formula: [formula, its signs in English and German], value: [then in English and German, today in
+English and German]}}, where formula and value may be missing.
 """
 import json,re,sys,unicodedata
 from pathlib import Path
@@ -104,6 +108,23 @@ followed = {}
 for year,title,english,german in lines('science-followed.txt'):
     known(year,title,'science-followed.txt')
     followed[f'{year} {title}'] = [english,german]
+measured,entry,kinds = {},None,{'?':('ask',2),'~':('how',2),'!':('found',2),'f':('formula',3),'m':('value',4)}
+for line in (root/'data'/'science-measured.txt').read_text().splitlines():
+    if not line or line[0]=='#':continue
+    mark,rest = line[0],line[2:]
+    if mark=='=':
+        year,title = rest.split('|')
+        known(year,title,'science-measured.txt')
+        assert f'{year} {title}' not in measured,title
+        entry = measured[f'{year} {title}'] = {}
+        continue
+    name,count = kinds[mark]
+    # P(A|B) has a line of its own in it.
+    parts = [part.replace('\0','|') for part in re.sub(r'(?<=[(]\w)\|(?=\w[)])','\0',rest).split('|')]
+    assert len(parts)==count,(line,len(parts))
+    entry[name] = parts
+for key,entry in measured.items():assert {'ask','how','found'}<=set(entry),key
 write('science',{'rows':rows,'paths':paths})
 write('followed',followed)
+write('measured',measured)
 print(len(rows),'entries,',len(chosen),'pictures,',(folder/'science.json').stat().st_size,'bytes')

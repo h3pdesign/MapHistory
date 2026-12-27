@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync,readdirSync} from 'node:fs'
 import {battles,loadBattle} from './battles/index.js'
-import {gunBadge,gunBand} from './shipGuns.js'
+import {gunBadge,gunBand,gunWords} from './shipGuns.js'
 import {listed,shipsOf,vessels,flies} from './ships.js'
 import {sectionOf} from './links.js'
 import {voyageModel} from './voyageModels.js'
@@ -164,4 +164,12 @@ test('the Wunderwaffen stand in the group that their mark names',()=>{
 test('the packing for the Apple TV can read the parts of the register',()=>{
   const line=readFileSync(new URL('./shipRegister.js',import.meta.url),'utf8').match(/^const parts=(\{ships:.*\})$/m)
   assert.ok(Function('kinds','return '+line[1])({tank:[]}).units,'scripts/tv-collections.mjs knows only kinds in this line')
+})
+test('every armament can be put into words in both languages',()=>{
+  const {arms}=JSON.parse(readFileSync('public/ships/details.json','utf8'))
+  for(const [id,{w}] of Object.entries(arms))for(const text of w)for(const l of [0,1]){
+    let words
+    assert.doesNotThrow(()=>{words=gunWords(text,(...both)=>both[l],n=>n.toLocaleString(['en','de'][l]))},`${id}: ${text}`)
+    assert.ok(!/undefined|NaN/.test(words.join(' ')),`${id}: ${text}: ${words}`)
+  }
 })

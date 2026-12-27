@@ -2039,7 +2039,7 @@ float3 position; float3 normal; float2 uv; float3 aColour; float aKind;  float3 
 
 void paint(){
   float3 p=position;
-  #ifdef LINES
+    #ifdef LINES
   vKind=0.;vN=float3(0.,1.,0.);vUv2=float2(0.);
   #else
   vKind=aKind;float3 n=normal;vUv2=uv;
@@ -2103,8 +2103,9 @@ float sunlit(float3 world){
   return sky*mix(s*.25,1.,max(edge.x,edge.y));
 }
 
+
 void paint(){
-  int kind=int(vKind+.5);
+    int kind=int(vKind+.5);
   float3 c=vColour,n=normalize(vN),view=normalize(light_.uEye-vWorld);
   bool front=gl_FrontFacing;if(!front)n=-n;
   float2 q=vUv2;float gloss=.12,through=0.;
@@ -2143,7 +2144,7 @@ void paint(){
     c*=s*(.95+.1*grain.z);gloss=k==3||k==4?.9:k==1?.25:.05;
   }
   else c*=.9+.2*grain.z;
-  float lit=sunlit(vWorld+n*.0035*light_.uSpan),d=dot(n,light_.uSun);
+    float lit=sunlit(vWorld+n*.0035*light_.uSpan),d=dot(n,light_.uSun);
   float3 ambient=mix(light_.uHorizon*float3(.26,.28,.28),light_.uZenith*.45+light_.uHorizon*.5,n.y*.5+.5);
   float3 colour=c*(light_.uSunColour*(max(d,0.)*lit+max(-d,0.)*through*mix(.45,1.,lit))+ambient*(1.+through*.25));
   float edge=pow(1.-max(dot(n,view),0.),4.);
@@ -2191,7 +2192,7 @@ float3 position; float3 aColour;  float3 vWorld; float3 vN; float3 vColour; floa
 
 void paint(){
   float3 p=position;
-  #ifdef LINES
+    #ifdef LINES
   vKind=0.;vN=float3(0.,1.,0.);vUv2=float2(0.);
   #else
   vKind=aKind;float3 n=normal;vUv2=uv;
@@ -2255,8 +2256,9 @@ float sunlit(float3 world){
   return sky*mix(s*.25,1.,max(edge.x,edge.y));
 }
 
+
 void paint(){
-  int kind=int(vKind+.5);
+    int kind=int(vKind+.5);
   float3 c=vColour,n=normalize(vN),view=normalize(light_.uEye-vWorld);
   bool front=gl_FrontFacing;if(!front)n=-n;
   float2 q=vUv2;float gloss=.12,through=0.;
@@ -2295,7 +2297,7 @@ void paint(){
     c*=s*(.95+.1*grain.z);gloss=k==3||k==4?.9:k==1?.25:.05;
   }
   else c*=.9+.2*grain.z;
-  float lit=sunlit(vWorld+n*.0035*light_.uSpan),d=dot(n,light_.uSun);
+    float lit=sunlit(vWorld+n*.0035*light_.uSpan),d=dot(n,light_.uSun);
   float3 ambient=mix(light_.uHorizon*float3(.26,.28,.28),light_.uZenith*.45+light_.uHorizon*.5,n.y*.5+.5);
   float3 colour=c*(light_.uSunColour*(max(d,0.)*lit+max(-d,0.)*through*mix(.45,1.,lit))+ambient*(1.+through*.25));
   float edge=pow(1.-max(dot(n,view),0.),4.);
@@ -2362,6 +2364,9 @@ struct Fragment {
 constant Light &light_; texture2d<float> uNoise; depth2d<float> uShadow;
 float3 vWorld; float vSide; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragCoord; float4 gl_FragColor; bool gone_;
 
+#ifndef OPEN
+
+#endif
 
 
 
@@ -2409,8 +2414,9 @@ float sunlit(float3 world){
   return sky*mix(s*.25,1.,max(edge.x,edge.y));
 }
 
+
 void paint(){
-  float3 view=normalize(light_.uEye-vWorld);float2 p=vWorld.xz/light_.uSpan;
+    float3 view=normalize(light_.uEye-vWorld);float2 p=vWorld.xz/light_.uSpan;
   float4 a=uNoise.sample(tiled,p*2.6+light_.uTime*.004),b=uNoise.sample(tiled,p*6.3-light_.uTime*.006);
   float3 n=vSide>.5?normalize(float3((a.x+b.x-1.004)*.34,1.,(a.y+b.y-1.004)*.34)):float3(0.,0.,sign(view.z));
   float lit=sunlit(vWorld+float3(0.,.004*light_.uSpan,0.));

@@ -7,13 +7,14 @@ import {CLOSE,NEAR,plan,SIDE,survey} from './survey.js'
 // too, so a cut through castle and hill counts the faces behind the plane in the stencil: what lies in stone or earth there
 // is filled, what lies in a room stays open.
 const rad=Math.PI/180,FINE=97,STEP=30,FAR=65,WIDE=400,MAP=640
-const noise=`
+// scripts/tv-castles.mjs makes Metal code from these pieces for Apple TV.
+export const noise=`
 float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float soft(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
 float cloud(vec2 p){return soft(p)*.5+soft(p*2.1+7.3)*.27+soft(p*4.3+1.7)*.15+soft(p*8.7+3.1)*.08;}
 float grain(vec3 p,vec3 n){vec3 w=abs(n);w/=w.x+w.y+w.z;return cloud(p.zy)*w.x+cloud(p.xz)*w.y+cloud(p.xy)*w.z;}`
 // Light from the open sky: how much higher the castle stands around a point than the point itself.
-const sky=`
+export const sky=`
 uniform sampler2D uHeights;uniform vec4 uField;uniform float uAir;
 float open(vec3 p,vec3 n){
   float shut=0.;vec2 rim=abs(p.xz-uField.xy)/uField.zw*2.;float fade=1.-smoothstep(.75,.98,max(rim.x,rim.y));if(fade<=0.)return 1.;
@@ -30,6 +31,9 @@ float open(vec3 p,vec3 n){
   return 1.-min(shut,1.)*.8*fade;
 }`
 
+/** The colours of the land, where a castle has none of its own. */
+export const soil={uGrass:'#686f4a',uDry:'#958c6c',uSoil:'#85725a',uRock:'#98907f',uTree:'#465137',uPath:'#a3967c',uWater:'#4a6058'}
+
 /** Changes a Lambert material: paint gives the colour, `lit` how much light from the sky it gets, `bend` tilts the normal. */
 function painted(uniforms,{head='',varyings='',vertex='',paint,room=false}){
   const material=new T.MeshLambertMaterial({color:'#fff'})
@@ -45,7 +49,7 @@ function painted(uniforms,{head='',varyings='',vertex='',paint,room=false}){
   material.customProgramCacheKey=()=>paint.length+(room?'r':'')
   return material
 }
-const masonry=`
+export const masonry=`
 vec3 ink=vInk.rgb*vInk.rgb;float kind=floor(vInk.a*255.+.5),wide=max(length(dFdx(vWall)),length(dFdy(vWall)))+1e-5,near=1.-smoothstep(.12,.5,wide/.42);
 float big=grain(vAt*.045,face),mid=grain(vAt*.42+big*3.,face);
 vec3 along=abs(face.y)>.8?vec3(1,0,0):normalize(vec3(face.z,0.,-face.x)+1e-5);
@@ -83,7 +87,7 @@ else if(kind==14.){float leaf=grain(vAt*2.6,face);ink*=.45+1.1*leaf;bend+=(vec3(
 else if(kind==15.){float f=min(fract(vWall.x/.17+vWall.y/.17),fract(vWall.x/.17-vWall.y/.17));ink=mix(ink*.45,ink*(.7+.9*hash(floor(vec2(vWall.x/.17+vWall.y/.17,vWall.x/.17-vWall.y/.17)))),smoothstep(.0,.16,f));}
 else if(kind==16.){float w=cloud(vAt.xz*1.3);bend+=vec3(w-.5,0.,soft(vAt.zx*1.7)-.5)*.35;ink*=.75+.5*w;}
 `
-const land=`
+export const land=`
 float big=cloud(vAt.xz*.012),mid=cloud(vAt.xz*.11+big*5.),fine=cloud(vAt.xz*1.1),steep=1.-face.y;
 vec3 ink=mix(uGrass,uDry,smoothstep(.3,.68,mid*.55+big*.5));ink=mix(ink,uSoil,smoothstep(.5,.72,fine*.35+mid*.65)*.65);
 float rocks=smoothstep(.16,.42,steep+(fine-.5)*.25);ink=mix(ink,uRock*(.75+.5*cloud(vAt.xy*vec2(.7,2.4)+vAt.z*.7)),rocks);
@@ -116,6 +120,14 @@ export function natural(buffer,zero){
     return k<=0?fine(x,z):k>=1?far(x,z):fine(x,z)*(1-k)+far(x,z)*k
   }
 }
+/** The lines of the grid of the land: close under the castle, wide far off. */
+export function gridLines(reach){
+  const near=reach*1.02,out=[]
+  let x=0,step=2.3
+  while(x<12700){out.push(x);if(x>near)step*=1.17;x+=step}
+  out.push(12760)
+  return [...out.slice(1).reverse().map(v=>-v),...out]
+}
 /** Builds a castle: sheets of triangles by years and the height of the ground. */
 export function raise(castle,buffer){
   const heights=buffer?natural(buffer,castle.zero):()=>0,ground=(x,z,year=castle.usual)=>castle.land(x,z,heights(x,z),year),kit=castleKit(castle.seed)
@@ -133,7 +145,7 @@ export function castleStage(host,castle,buffer,{small=false,onPick,onMove}={}){
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1.5,1,30000),air=castle.air||['#8fb4d6','#dfe3dd']
   scene.fog=new T.FogExp2(air[1],castle.haze||.000115)
   const heights=new T.WebGLRenderTarget(MAP,MAP,{type:T.HalfFloatType,format:T.RedFormat,minFilter:T.LinearMipmapLinearFilter,magFilter:T.LinearFilter,generateMipmaps:true})
-  const field=castle.field||[0,0,reach*2,reach*2],uniforms={uHeights:{value:heights.texture},uField:{value:new T.Vector4(...field)},uAir:{value:1},...Object.fromEntries(Object.entries({uGrass:'#686f4a',uDry:'#958c6c',uSoil:'#85725a',uRock:'#98907f',uTree:'#465137',uPath:'#a3967c',uWater:'#4a6058',...castle.soil}).map(([n,c])=>[n,{value:new T.Color(c)}])),uFields:{value:castle.fields??1},uAround:{value:around?SIDE:0},uPlan:{value:null}}
+  const field=castle.field||[0,0,reach*2,reach*2],uniforms={uHeights:{value:heights.texture},uField:{value:new T.Vector4(...field)},uAir:{value:1},...Object.fromEntries(Object.entries({...soil,...castle.soil}).map(([n,c])=>[n,{value:new T.Color(c)}])),uFields:{value:castle.fields??1},uAround:{value:around?SIDE:0},uPlan:{value:null}}
   const keep=[],own=x=>{keep.push(x);return x}
   if(around){const t=own(new T.CanvasTexture(plan(around,small?1024:2048)));t.anisotropy=8;uniforms.uPlan.value=t}
 
@@ -186,7 +198,7 @@ export function castleStage(host,castle,buffer,{small=false,onPick,onMove}={}){
     return mesh
   })
   // The land: a grid, close under the castle and wide far off, with sides and a bottom.
-  const lines=(()=>{const near=reach*1.02,out=[];let x=0,step=2.3;while(x<12700){out.push(x);if(x>near)step*=1.17;x+=step}out.push(12760);return [...out.slice(1).reverse().map(v=>-v),...out]})(),n=lines.length
+  const lines=gridLines(reach),n=lines.length
   const field_=new T.Group(),soils=[...castle.lands||[],1e4].map((last,k,all)=>{
     const soil=own(new T.BufferGeometry())
     const total=n*n,at=new Float32Array((total+4*n+4)*3),normal=new Float32Array(at.length),h=new Float32Array(total),index=[]

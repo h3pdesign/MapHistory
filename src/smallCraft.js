@@ -5,6 +5,7 @@ import {craftFittings,smoothed,darkTone,blackTone,brass,rail} from './craftFitti
 import {plans} from './smallCraftPlans.js'
 import './navies/centralPlans.js'
 import './navies/latinPlans.js'
+import './navies/japanesePlans.js'
 import {steelFittings} from './steelFittings.js'
 import {start} from './partMarks.js'
 const mix=(a,b,k)=>a+(b-a)*k,rad=Math.PI/180,range=(n,make)=>Array.from({length:n},(_,i)=>make(i)),clamp=v=>Math.max(0,Math.min(1,v))
@@ -201,7 +202,7 @@ function draw(kit,c,ship,mounts,s,rich){
   start('gun')
   for(const [f,z,y0,way,kind] of s.light||[])for(const q of sides(z)){
     const x=X(f),y=y0||deckAt(f),t=(q<0?-way:way)*rad
-    if(kind==='40')bofors(x,y,q,t,2);else if(kind==='404')bofors(x,y,q,t,4);else if(kind==='37')own.gun37([x,y,q],t);else if(kind==='pom')bofors(x,y,q,t,4,1.3);else own.gun20([x,y,q],t,{shield:kind!=='bare',barrels:kind==='202'?2:kind==='204'?4:1})
+    if(kind==='40')bofors(x,y,q,t,2);else if(kind==='404')bofors(x,y,q,t,4);else if(kind==='37')own.gun37([x,y,q],t);else if(kind==='pom')bofors(x,y,q,t,4,1.3);else own.gun20([x,y,q],t,{shield:kind!=='bare',barrels:kind==='202'?2:kind==='203'?3:kind==='204'?4:1})
   }
   function bofors(x,y,z,t,n,long=2.3){
     const c0=Math.cos(t),s0=Math.sin(t),at=(a,h,d)=>[x+a*c0-d*s0,y+h,z+a*s0+d*c0],pairs=n===4?[.55,-.55]:[0]
