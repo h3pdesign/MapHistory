@@ -26,3 +26,20 @@ export function letter(k,sign,[x,y,z],size,look){
     p.slice(1).forEach(([a,b],i)=>{const [A,B]=p[i];k.box([x+(a+A)/2,y,z-(b+B)/2],[Math.hypot(a-A,b-B)+u*.5,size*.06,u*.6],look,[0,Math.atan2(b-B,a-A),0])})
   }
 }
+/** An induction coil on its board, 1.1 long: the winding, its two posts with a gap for the spark, and the hammer that breaks the current. */
+export function inductor(k,[x,y,z],s=1){
+  k.at([x,y,z],[],()=>{
+    k.pad([0,.035,0],[1.1,.07,.46],dark,[],.015);for(const e of [-1,1])k.turned(drum(-.018,.018,.165),['#1b1a1c','enamel'],{centre:[e*.34,.27,0],n:40})
+    k.turned([[-.32,0],[-.32,.135],...Array.from({length:31},(_,i)=>[-.3+i*.02,i%2?.132:.139]),[.32,.135],[.32,0]],['#1f4a3c','cloth'],{centre:[0,.27,0],n:36});k.turned(drum(-.4,.42,.035),iron,{centre:[0,.27,0],n:20})
+    for(const e of [-1,1])k.box([e*.34,.1,0],[.05,.08,.2],dark)
+    k.box([.47,.19,0],[.01,.24,.03],steel);k.turned(drum(-.02,.012,.032),iron,{centre:[.46,.27,0],n:18});k.box([.51,.17,0],[.02,.2,.035],brass);k.bar([.49,.25,0],[.54,.25,0],.01,brass,.01,10)
+    for(const e of [-1,1]){upright(k,[[.43,.02],[.45,.02],[.46,.012],[.56,.012],[.57,.028],[.6,.028],[.61,0]],brass,[e*.24,0,0],16);k.ball([e*.24,.585,0],.026,brass,{n:14})}
+    post(k,-.46,.07,.14,.9);post(k,-.46,.07,-.14,.9)
+  },s)
+}
+/** A soft light around a place, for lamps and tubes: fades with opacity of its material. */
+export function halo(...colours){
+  const canvas=Object.assign(document.createElement('canvas'),{width:128,height:128}),c=canvas.getContext('2d'),g=c.createRadialGradient(64,64,0,64,64,64)
+  colours.forEach((colour,i)=>g.addColorStop([0,.18,.5,1][i],colour));c.fillStyle=g;c.fillRect(0,0,128,128)
+  return new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(canvas),blending:T.AdditiveBlending,depthWrite:false,transparent:true,opacity:0}))
+}
