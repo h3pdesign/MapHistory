@@ -1,13 +1,13 @@
 // Ratings, battles and ends of the rulers for their pages: node scripts/rulers.mjs
 // Reads data/rulers/NAME.txt, whose first lines explain the format, and writes public/lineages/ratings/NAME.json.
 // Titles of battles must be events of the map or be given in both languages. For Rome it adds how large the Empire was before
-// and at the end of each rule, measured on the map of public/rome/phases.json. src/rulerProfile.js shows it all.
+// and at the end of each rule, measured on the map of public/rome/phases.json. For consuls it adds the places of battles and events. src/rulerProfile.js shows it all.
 import {mkdir,readFile,readdir,writeFile} from 'node:fs/promises'
 import {dated} from '../src/lineageData.js'
 
 const root=new URL('../',import.meta.url),json=async path=>JSON.parse(await readFile(new URL(path,root),'utf8'))
 const {pages}=await json('public/history/manifest.json'),events=new Map()
-for(const i of pages.keys())for(const row of await json(`public/history/index-${i}.json`))events.set(row[0]+' '+row[9],row[10])
+for(const i of pages.keys())for(const row of await json(`public/history/index-${i}.json`))events.set(row[0]+' '+row[9],[row[10],row[5],row[6]])
 const pair=(text,size=2)=>{
   const parts=text.split('|').map(part=>part.trim())
   if(parts.length!==size||!parts.every(Boolean))throw Error(size+' parts expected: '+text)
@@ -42,8 +42,9 @@ async function empire(){
 
 await mkdir(new URL('public/lineages/ratings/',root),{recursive:true})
 for(const file of (await readdir(new URL('data/rulers/',root))).filter(file=>file.endsWith('.txt'))){
-  const name=file.slice(0,-4),{people}=await json(`public/lineages/${name}.json`),keys=new Map(people.map(p=>[p.key,p]))
-  if(name==='rome')for(const p of (await json('public/lineages/rome-consuls.json')).people)keys.set(p.key,p)
+  // The consuls have ratings of their own, beside the emperors of the same lineage.
+  const name=file.slice(0,-4),lineage=name==='consuls'?'rome':name,{people}=await json(`public/lineages/${lineage}.json`),keys=new Map(people.map(p=>[p.key,p]))
+  if(lineage==='rome')for(const p of (await json('public/lineages/rome-consuls.json')).people)keys.set(p.key,p)
   const data={scale:[],voices:[],sources:[],end:{},after:{},none:{},people:{}}
   let one
   for(const [i,line] of (await readFile(new URL('data/rulers/'+file,root),'utf8')).split('\n').entries())try{
@@ -56,6 +57,8 @@ for(const file of (await readdir(new URL('data/rulers/',root))).filter(file=>fil
       if(one.marks.length!==6||one.voices.length!==4||!(start>=1&&start<=5&&sources>=1&&sources<=3))throw Error('marks')
       continue
     }
+    const share=/^share (\w+): (.+) to (.+)$/.exec(line)
+    if(share){(data.share??={})[share[1]]=share.slice(2);continue}
     const [,kind,which,value]=/^(\w+)(?: (\w+))?: (.+)$/.exec(line)
     if(kind==='scale'){const [from,...words]=pair(value,3);data.scale.push([+from,...words])}
     else if(kind==='voice')data.voices.push(pair(value,3).slice(1))
@@ -67,8 +70,15 @@ for(const file of (await readdir(new URL('data/rulers/',root))).filter(file=>fil
     else if(kind==='plus'||kind==='minus')one[kind]=pair(value)
     else if(kind==='battle'){
       const [,year,result,by,title]=/^(-?\d+) (won|lost|open) (led|sent) (.+)$/.exec(value),known=events.get(year+' '+title)
-      const words=known?[title,known]:pair(title)
-      ;(one.battles??=[]).push([+year,result,by==='led'?1:0,...words,known?1:0])
+      const words=known?[title,known[0]]:pair(title)
+      ;(one.battles??=[]).push([+year,result,by==='led'?1:0,...words,known?1:0,...known&&name==='consuls'?known.slice(1):[]])
+    }else if(kind==='post'){
+      const [year,...words]=pair(value,3)
+      ;(one.steps??=[]).push([+year,...words,0])
+    }else if(kind==='event'){
+      const [,year,title]=/^(-?\d+) (.+)$/.exec(value),known=events.get(year+' '+title)
+      if(!known)throw Error('no event of the map: '+value)
+      ;(one.steps??=[]).push([+year,title,known[0],1,...known.slice(1)])
     }else throw Error('unknown line')
   }catch(error){throw Error(`${file}:${i+1}: ${error.message}`)}
   if(name==='rome'){
@@ -81,7 +91,7 @@ for(const file of (await readdir(new URL('data/rulers/',root))).filter(file=>fil
       if(to-from>2&&sizes.every(Boolean))(data.size??={})[p.key]=sizes
     }
   }
-  for(const [key,one] of Object.entries(data.people))one.battles?.sort((a,b)=>a[0]-b[0])
+  for(const one of Object.values(data.people)){one.battles?.sort((a,b)=>a[0]-b[0]);one.steps?.sort((a,b)=>a[0]-b[0])}
   const text=JSON.stringify(data)
   await writeFile(new URL(`public/lineages/ratings/${name}.json`,root),text)
   console.log(name,Object.keys(data.people).length,'rated,',Math.round(text.length/1000),'KB')
