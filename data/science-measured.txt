@@ -71,7 +71,7 @@ f \frac{64}{38}·\frac{48}{24}·\frac{127}{32}=\frac{254}{19}|teeth of six wheel
 m 13.3684 turns a year|13,3684 Umläufe im Jahr|13.3687 turns a year|13,3687 Umläufe im Jahr
 = 480|Zu Chongzhi’s number for pi
 ? How exactly can pi be known?|Wie genau lässt sich Pi bestimmen?
-~ Probably with polygons of more than 12,000 sides, calculated with rods laid on a table. His book is lost.|Wahrscheinlich mit Vielecken von mehr als 12.000 Ecken, gerechnet mit Stäbchen auf dem Tisch. Sein Buch ist verloren.
+~ Probably with polygons of up to 24,576 sides, calculated with rods laid on a table. His book is lost.|Wahrscheinlich mit Vielecken von bis zu 24.576 Ecken, gerechnet mit Stäbchen auf dem Tisch. Sein Buch ist verloren.
 ! Seven correct decimals. Nobody did better for more than 900 years.|Sieben richtige Stellen. Mehr als 900 Jahre lang war niemand genauer.
 f π≈\frac{355}{113}||
 m between 3.1415926 and 3.1415927|zwischen 3,1415926 und 3,1415927|3.14159265…|3,14159265…
@@ -100,7 +100,7 @@ f R=\frac{h\cos α}{1-\cos α}|R radius, h height, α dip of the horizon, about 
 ~ Scholars in Isfahan observed the beginning of spring for years.|Gelehrte in Isfahan beobachteten jahrelang den Frühlingsbeginn.
 ! Eight leap years in 33 years fit better than our own rule of 97 in 400. Whether the calendar really used it is disputed.|Acht Schaltjahre in 33 Jahren passen besser als unsere Regel von 97 in 400. Ob der Kalender sie wirklich benutzte, ist umstritten.
 f 365+\frac{8}{33}|days in a year|Tage im Jahr
-m 365.2424 days|365,2424 Tage|365.2422 days; our calendar: 365.2425|365,2422 Tage; unser Kalender: 365,2425
+m 365.2424 days by this rule|365,2424 Tage nach dieser Regel|365.2422 days; our calendar: 365.2425|365,2422 Tage; unser Kalender: 365,2425
 = 1583|Galileo and the swinging pendulum
 ? Does a wide swing take longer than a narrow one?|Dauert eine weite Schwingung länger als eine enge?
 ~ Pendulums of the same length are let go from different heights and counted together.|Pendel gleicher Länge werden aus verschiedener Höhe losgelassen und gemeinsam gezählt.
@@ -141,7 +141,7 @@ m about 76 cm|rund 76 cm|760 mm at sea level on average|760 mm auf Meereshöhe i
 = 1648|Air grows thinner on the mountain
 ? Does the air weigh less higher up?|Wiegt die Luft weiter oben weniger?
 ~ Pascal’s brother-in-law Périer carried a barometer up the Puy de Dôme. A second one stayed in the valley and was watched all day.|Pascals Schwager Périer trug ein Barometer auf den Puy de Dôme. Ein zweites blieb im Tal und wurde den ganzen Tag beobachtet.
-! On top, about 1,000 metres higher, the mercury stood more than 8 centimetres lower. Below it had not moved.|Oben, rund 1000 Meter höher, stand das Quecksilber mehr als 8 Zentimeter tiefer. Unten hatte es sich nicht bewegt.
+! On top, more than 900 metres higher, the mercury stood about 8 centimetres lower. Below it had not moved.|Oben, über 900 Meter höher, stand das Quecksilber rund 8 Zentimeter tiefer. Unten hatte es sich nicht bewegt.
 = 1662|Boyle’s law of air
 ? How strongly does air push back?|Wie stark drückt Luft zurück?
 ~ Boyle shut air into the short arm of a bent tube and poured mercury into the long one.|Boyle schloss Luft im kurzen Schenkel eines gebogenen Rohrs ein und goss Quecksilber in den langen.
@@ -179,7 +179,7 @@ f F=G\frac{m_1m_2}{r^2}|F force, m masses, r distance, G constant of gravity|F K
 ~ Bradley followed the star Gamma Draconis with a telescope fixed to a chimney.|Bradley verfolgte den Stern Gamma Draconis mit einem Fernrohr, das an einem Schornstein befestigt war.
 ! Like rain that seems to come from the front when you run, starlight comes at a slant because the Earth moves.|Wie Regen, der beim Laufen von vorn zu kommen scheint, fällt Sternenlicht schräg ein, weil die Erde sich bewegt.
 f \tan α=\frac{v}{c}|α slant, v speed of the Earth, c speed of light|α Neigung, v Geschwindigkeit der Erde, c Lichtgeschwindigkeit
-m 20.2 seconds of arc|20,2 Bogensekunden|20.5 seconds of arc|20,5 Bogensekunden
+m about 20 seconds of arc|rund 20 Bogensekunden|20.5 seconds of arc|20,5 Bogensekunden
 = 1736|Euler's Königsberg bridges
 ? Is there a walk over all seven bridges that crosses each only once?|Gibt es einen Weg über alle sieben Brücken, der jede nur einmal nimmt?
 ~ Euler left out streets and distances and counted only how many bridges end at each piece of land.|Euler ließ Straßen und Entfernungen weg und zählte nur, wie viele Brücken an jedem Stück Land enden.
@@ -192,7 +192,7 @@ f p+\frac{1}{2}ρv^2+ρgh=\text{const}|p pressure, ρ density, v speed, h height
 = 1747|Lind's scurvy trial
 ? Which remedy helps against scurvy?|Welches Mittel hilft gegen Skorbut?
 ~ Lind took twelve sick sailors, as alike as possible, gave all the same food and each pair a different remedy.|Lind nahm zwölf kranke Matrosen, einander so ähnlich wie möglich, gab allen dasselbe Essen und je zweien ein anderes Mittel.
-! The two with oranges and lemons were almost well after six days. The others were not.|Die beiden mit Orangen und Zitronen waren nach sechs Tagen fast gesund. Die anderen nicht.
+! One of the two with oranges and lemons was fit for duty after six days, the other soon nursed the rest. Cider helped a little, the other remedies hardly at all.|Einer der beiden mit Orangen und Zitronen war nach sechs Tagen dienstfähig, der andere pflegte bald die übrigen. Apfelwein half ein wenig, die anderen Mittel kaum.
 = 1763|Bayes learns from what he sees
 ? How should an observation change what we believe?|Wie soll eine Beobachtung ändern, was wir glauben?
 ~ A thought: a ball lies somewhere on a table. Others are thrown, and we hear only whether they land to its left or right.|Ein Gedanke: Eine Kugel liegt irgendwo auf einem Tisch. Weitere werden geworfen, und wir hören nur, ob sie links oder rechts von ihr landen.
@@ -232,7 +232,7 @@ m red about 0.7 thousandths of a millimetre, violet 0.4|Rot rund 0,7 Tausendstel
 ? How exactly can the refraction of glass be measured?|Wie genau lässt sich die Brechung von Glas messen?
 ~ Fraunhofer sent sunlight through a narrow slit and a very good prism and looked with a telescope.|Fraunhofer schickte Sonnenlicht durch einen engen Spalt und ein sehr gutes Prisma und schaute mit einem Fernrohr.
 ! Dark lines cross the colours, always in the same places. He named the strongest with letters.|Dunkle Linien durchziehen die Farben, immer an denselben Stellen. Die stärksten benannte er mit Buchstaben.
-m 574 lines counted|574 Linien gezählt|many thousands|viele Tausend
+m more than 570 lines counted|mehr als 570 Linien gezählt|many thousands|viele Tausend
 = 1822|Fourier takes heat apart into waves
 ? How does heat spread in a bar of iron?|Wie breitet sich Wärme in einem Eisenstab aus?
 ~ Fourier put thermometers into bars and rings and described every distribution of heat as a sum of waves.|Fourier steckte Thermometer in Stäbe und Ringe und beschrieb jede Verteilung der Wärme als Summe von Wellen.
@@ -258,7 +258,7 @@ f f'=f\frac{c}{c-v}|f' heard tone, f played tone, c speed of sound, v speed of t
 ? How much work is in heat?|Wie viel Arbeit steckt in Wärme?
 ~ Joule let falling weights turn a paddle in water and measured how much warmer it became, to a hundredth of a degree.|Joule ließ sinkende Gewichte ein Schaufelrad in Wasser drehen und maß auf Hundertstel Grad, wie viel wärmer es wurde.
 ! The same work always gives the same heat.|Dieselbe Arbeit ergibt immer dieselbe Wärme.
-m 4.15 joules warm a gram of water by one degree (1850)|4,15 Joule erwärmen ein Gramm Wasser um ein Grad (1850)|4.19 joules|4,19 Joule
+m 4.16 joules warm a gram of water by one degree (1850)|4,16 Joule erwärmen ein Gramm Wasser um ein Grad (1850)|4.19 joules|4,19 Joule
 = 1847|Semmelweis's handwashing
 ? Why do more mothers die in the doctors’ ward than in that of the midwives?|Warum sterben auf der Station der Ärzte mehr Mütter als bei den Hebammen?
 ~ Semmelweis compared the lists of both wards. Only the doctors came from the dissecting room. From May 1847 they had to wash with chlorinated lime.|Semmelweis verglich die Listen beider Stationen. Nur die Ärzte kamen aus dem Seziersaal. Ab Mai 1847 mussten sie sich mit Chlorkalk waschen.
@@ -266,7 +266,7 @@ m 4.15 joules warm a gram of water by one degree (1850)|4,15 Joule erwärmen ein
 m 11.4 per cent died in 1846|1846 starben 11,4 Prozent|1.3 per cent in 1848|1848 noch 1,3 Prozent
 = 1851|Foucault's pendulum
 ? Can one see that the Earth turns without looking at the sky?|Kann man sehen, dass die Erde sich dreht, ohne zum Himmel zu blicken?
-~ A ball of 28 kilograms swings on a wire of 67 metres in the Panthéon. A point below it cuts marks into a ring of sand.|Eine Kugel von 28 Kilogramm schwingt an einem 67 Meter langen Draht im Panthéon. Eine Spitze darunter schneidet Kerben in einen Ring aus Sand.
+~ A ball of 28 kilograms swings on a wire of 67 metres in the Panthéon. A point below it draws its path in sand.|Eine Kugel von 28 Kilogramm schwingt an einem 67 Meter langen Draht im Panthéon. Eine Spitze darunter zeichnet den Weg in Sand.
 ! Every swing hits the sand a little farther on. The floor turns, the pendulum does not.|Jede Schwingung trifft den Sand ein wenig weiter. Der Boden dreht sich, das Pendel nicht.
 f ω=15°·\sin φ|ω turn in an hour, φ latitude. Paris: 11.3 degrees|ω Drehung je Stunde, φ geografische Breite. Paris: 11,3 Grad
 = 1854|Snow maps the Broad Street cholera outbreak
@@ -298,10 +298,10 @@ m eka-silicon: atomic mass 72, density 5.5|Eka-Silicium: Atommasse 72, Dichte 5,
 ? Does the Earth fly through an ether that carries the light?|Fliegt die Erde durch einen Äther, der das Licht trägt?
 ~ A beam is split, runs back and forth along two arms at right angles and meets itself again. The whole stands on stone that floats on mercury and is slowly turned.|Ein Strahl wird geteilt, läuft in zwei rechtwinkligen Armen hin und her und trifft wieder auf sich selbst. Alles steht auf einem Stein, der auf Quecksilber schwimmt und langsam gedreht wird.
 ! The stripes hardly moved. Light is equally fast in every direction, and Einstein’s theory starts from there.|Die Streifen bewegten sich kaum. Licht ist in jeder Richtung gleich schnell, und davon geht Einsteins Theorie aus.
-m expected 0.4 of a stripe, found less than 0.02|erwartet 0,4 Streifen, gefunden weniger als 0,02|still nothing, about a billion times more exact|noch immer nichts, rund eine Milliarde Mal genauer
+m less than a twentieth of the expected shift|weniger als ein Zwanzigstel der erwarteten Verschiebung|still nothing, about a billion times more exact|noch immer nichts, rund eine Milliarde Mal genauer
 = 1895|Röntgen discovers X-rays
 ? What makes the screen glow through black cardboard?|Was lässt den Schirm durch schwarzen Karton leuchten?
-~ Röntgen put paper, wood, metal and at last his wife’s hand between the tube and the plate, for about 15 minutes.|Röntgen hielt Papier, Holz, Metall und zuletzt die Hand seiner Frau zwischen Röhre und Platte, etwa 15 Minuten lang.
+~ Röntgen put paper, wood, metal and at last his wife’s hand between the tube and the plate.|Röntgen hielt Papier, Holz, Metall und zuletzt die Hand seiner Frau zwischen Röhre und Platte.
 ! The rays pass through flesh but less through bone and hardly through lead. Magnets do not bend them.|Die Strahlen gehen durch Fleisch, weniger durch Knochen und kaum durch Blei. Magnete lenken sie nicht ab.
 = 1896|Arrhenius calculates global warming
 ? What does more carbon dioxide do to the temperature?|Was macht mehr Kohlendioxid mit der Temperatur?
@@ -338,7 +338,7 @@ f E=mc^2|E energy, m mass, c speed of light|E Energie, m Masse, c Lichtgeschwind
 m 7.05 × 10²³ in a mole|7,05 × 10²³ in einem Mol|6.022 × 10²³|6,022 × 10²³
 = 1909|Haber's ammonia synthesis
 ? Can bread be made from air?|Lässt sich aus Luft Brot machen?
-~ Nitrogen and hydrogen are led over a catalyst again and again, at about 200 times the pressure of the air and 500 degrees.|Stickstoff und Wasserstoff strömen immer wieder über einen Katalysator, bei rund dem 200-fachen Druck der Luft und 500 Grad.
+~ Nitrogen and hydrogen are led over a catalyst again and again, under high pressure and at about 500 degrees.|Stickstoff und Wasserstoff strömen immer wieder über einen Katalysator, unter hohem Druck und bei rund 500 Grad.
 ! Ammonia drips from the device, the raw material of fertiliser, and of explosives.|Aus dem Gerät tropft Ammoniak, der Rohstoff für Dünger und für Sprengstoff.
 f \text{N}_2+3\text{H}_2⇌2\text{NH}_3|nitrogen, hydrogen, ammonia|Stickstoff, Wasserstoff, Ammoniak
 = 1911|Electricity without resistance
@@ -347,7 +347,7 @@ f \text{N}_2+3\text{H}_2⇌2\text{NH}_3|nitrogen, hydrogen, ammonia|Stickstoff, 
 ! At 4.2 degrees above absolute zero it vanishes all at once. A current in a ring runs on without a battery.|Bei 4,2 Grad über dem absoluten Nullpunkt verschwindet er auf einen Schlag. Ein Strom im Ring läuft ohne Batterie weiter.
 = 1911|Rutherford's nuclear atom
 ? How is the weight spread inside an atom?|Wie ist das Gewicht in einem Atom verteilt?
-~ Geiger and Marsden shot alpha particles at thin metal foil and counted flashes on a screen, in the dark, for hours.|Geiger und Marsden schossen Alphateilchen auf dünne Metallfolie und zählten im Dunkeln stundenlang Lichtblitze auf einem Schirm.
+~ Geiger and Marsden shot alpha particles at metal foils and plates and counted flashes on a screen, in the dark, for hours.|Geiger und Marsden schossen Alphateilchen auf Folien und Platten aus Metall und zählten im Dunkeln stundenlang Lichtblitze auf einem Schirm.
 ! About one in 8,000 came back. Rutherford: as if a shell bounced off tissue paper. Only a tiny heavy nucleus can do that.|Etwa eines von 8000 kam zurück. Rutherford: als pralle eine Granate von Seidenpapier ab. Das kann nur ein winziger schwerer Kern.
 f b=\frac{kq_1q_2}{2E}\cot\frac{θ}{2}|θ deflection, b distance from the centre line, q charges, E energy|θ Ablenkung, b Abstand von der Mittellinie, q Ladungen, E Energie
 = 1912|Henrietta Leavitt finds a ruler for space
@@ -388,7 +388,7 @@ m H₀ about 500 km/s per megaparsec|H₀ rund 500 km/s je Megaparsec|67 to 73|6
 f H=-\sum p\log_2p|H bits for each sign, p how likely each sign is|H Bits je Zeichen, p Wahrscheinlichkeit jedes Zeichens
 = 1949|Radiocarbon tells the age
 ? How old is a piece of wood?|Wie alt ist ein Stück Holz?
-~ Living things take up radioactive carbon with the air. After death it decays. Libby counted what was left in wood of known age from Egyptian tombs.|Lebendiges nimmt mit der Luft radioaktiven Kohlenstoff auf. Nach dem Tod zerfällt er. Libby zählte den Rest in Holz bekannten Alters aus ägyptischen Gräbern.
+~ Living things take up radioactive carbon with the air. After death it decays. Libby counted what was left in wood of known age, such as boards of an Egyptian funerary boat.|Lebendiges nimmt mit der Luft radioaktiven Kohlenstoff auf. Nach dem Tod zerfällt er. Libby zählte den Rest in Holz bekannten Alters, etwa in Brettern eines ägyptischen Totenschiffs.
 ! Measured and known ages agreed. What is left tells the age, up to about 50,000 years.|Gemessenes und bekanntes Alter stimmten überein. Der Rest verrät das Alter, bis rund 50.000 Jahre.
 f \frac{N}{N_0}=2^{-t/T}|N what is left, N₀ what was there, t age, T half-life|N was übrig ist, N₀ was da war, t Alter, T Halbwertszeit
 m half-life 5,568 years|Halbwertszeit 5568 Jahre|about 5,700 years|rund 5700 Jahre
@@ -427,7 +427,7 @@ m 3.5 degrees above absolute zero|3,5 Grad über dem absoluten Nullpunkt|2.725 d
 ? Is the ozone above Antarctica changing?|Ändert sich das Ozon über der Antarktis?
 ~ At Halley station the ultraviolet light of the Sun had been measured by the same method since 1957.|Auf der Station Halley maß man seit 1957 nach derselben Methode das ultraviolette Licht der Sonne.
 ! Every October there was less. Two years later the states agreed in Montreal to give up the gases that destroy it.|Jeden Oktober war es weniger. Zwei Jahre später beschlossen die Staaten in Montreal, auf die Gase zu verzichten, die es zerstören.
-m from about 300 to 200 Dobson units|von rund 300 auf 200 Dobson-Einheiten|recovering, normal around 2066|erholt sich, um 2066 wieder normal
+m 1950s: about 300 Dobson units in spring|1950er: im Frühling rund 300 Dobson-Einheiten|ozone hole: below 220; normal again around 2066|Ozonloch: unter 220; um 2066 wieder normal
 = 1995|First planet found around a Sun-like star
 ? Do other suns have planets?|Haben andere Sonnen Planeten?
 ~ A planet pulls its star to and fro. Mayor and Queloz measured this wobble in the colour of the light of 51 Pegasi.|Ein Planet zieht seinen Stern hin und her. Mayor und Queloz maßen dieses Zittern an der Farbe des Lichts von 51 Pegasi.
@@ -457,7 +457,7 @@ f θ≈\frac{λ}{D}|θ smallest detail, λ wavelength of 1.3 mm, D width of the 
 ? How much water runs through a plant?|Wie viel Wasser läuft durch eine Pflanze?
 ~ Hales set a sunflower in a pot covered with lead, so that water could escape only through the leaves, and weighed it morning and evening.|Hales setzte eine Sonnenblume in einen mit Blei abgedeckten Topf, sodass Wasser nur durch die Blätter entweichen konnte, und wog sie morgens und abends.
 ! Weight for weight the plant gave off many times as much as a person.|Auf das Gewicht bezogen gab die Pflanze ein Vielfaches dessen ab, was ein Mensch abgibt.
-m about 570 grams on a day in July|rund 570 Gramm an einem Julitag|a large birch: up to several hundred litres|eine große Birke: bis zu einigen Hundert Liter
+m about 570 grams in twelve hours of a summer’s day|rund 570 Gramm in zwölf Stunden eines Sommertags|a large birch: up to several hundred litres|eine große Birke: bis zu einigen Hundert Liter
 = 1793|Sprengel learns why flowers are bright
 ? Why does a flower have colours, spots and nectar?|Warum hat eine Blüte Farben, Flecken und Nektar?
 ~ Sprengel sat before flowers for hours, over several summers, and noted which insect did what in about 460 kinds.|Sprengel saß mehrere Sommer lang stundenlang vor Blüten und notierte bei rund 460 Arten, welches Insekt was tat.
@@ -478,7 +478,7 @@ m not to be seen|nicht zu sehen|300 millionths of a millimetre long (seen in 193
 = 1910|A fly with white eyes
 ? Where do the traits sit that are handed down?|Wo sitzen die Merkmale, die vererbt werden?
 ~ Morgan crossed one white-eyed male fly with red-eyed females, then their offspring with each other, and counted.|Morgan kreuzte eine männliche Fliege mit weißen Augen mit rotäugigen Weibchen, dann deren Nachkommen untereinander, und zählte.
-! White eyes came back in a good fifth, and only in males. So the trait hangs on the chromosome that decides the sex.|Weiße Augen kamen bei gut einem Fünftel wieder, und nur bei Männchen. Also hängt das Merkmal an dem Chromosom, das über das Geschlecht entscheidet.
+! White eyes came back in almost a fifth, and only in males. So the trait hangs on the chromosome that decides the sex.|Weiße Augen kamen bei knapp einem Fünftel wieder, und nur bei Männchen. Also hängt das Merkmal an dem Chromosom, das über das Geschlecht entscheidet.
 m 3,470 red to 782 white|3470 rote zu 782 weißen|3 to 1 by the rule; white-eyed flies die more often|3 zu 1 nach der Regel; weißäugige sterben öfter
 = 1935|The goslings that follow Konrad Lorenz
 ? How does a gosling know its mother?|Woran erkennt ein Gänseküken seine Mutter?
@@ -486,8 +486,8 @@ m 3,470 red to 782 white|3470 rote zu 782 weißen|3 to 1 by the rule; white-eyed
 ! Each group followed whom it had seen first, and that could not be undone later.|Jede Gruppe folgte dem, den sie zuerst gesehen hatte, und das ließ sich später nicht mehr ändern.
 = 1940|Bats see with sound
 ? How do bats avoid a wire in the dark?|Wie weichen Fledermäuse im Dunkeln einem Draht aus?
-~ Griffin and Galambos hung wires across a room and listened with a device for sounds too high for people.|Griffin und Galambos spannten Drähte durch einen Raum und lauschten mit einem Gerät für Töne, die Menschen nicht hören.
-! Bats call all the time. With ears or mouth closed they hit the wires. The time of the echo gives the distance.|Fledermäuse rufen ständig. Mit verschlossenen Ohren oder verschlossenem Maul stoßen sie an. Die Zeit des Echos ergibt den Abstand.
+~ Griffin and Galambos let bats fly between obstacles and listened with a device for sounds too high for people.|Griffin und Galambos ließen Fledermäuse zwischen Hindernissen fliegen und lauschten mit einem Gerät für Töne, die Menschen nicht hören.
+! Bats call all the time. With ears or mouth closed they hit everything. The time of the echo gives the distance.|Fledermäuse rufen ständig. Mit verschlossenen Ohren oder verschlossenem Maul stoßen sie an. Die Zeit des Echos ergibt den Abstand.
 f s=\frac{ct}{2}|s distance, c speed of sound, t time until the echo. One metre: 6 thousandths of a second|s Abstand, c Schallgeschwindigkeit, t Zeit bis zum Echo. Ein Meter: 6 Tausendstelsekunden
 = 1661|Malpighi sees the finest blood vessels
 ? How does blood get from the arteries to the veins?|Wie kommt das Blut von den Arterien in die Venen?
@@ -502,7 +502,6 @@ m the finest vessels, not measured|die feinsten Gefäße, nicht gemessen|5 to 10
 ? What does the body lack in diabetes?|Was fehlt dem Körper bei Diabetes?
 ~ Banting and Best made an extract from the pancreas and gave it to dogs with diabetes. In January 1922 the 14-year-old Leonard Thompson received it.|Banting und Best gewannen einen Auszug aus der Bauchspeicheldrüse und gaben ihn zuckerkranken Hunden. Im Januar 1922 bekam ihn der 14-jährige Leonard Thompson.
 ! After Collip had cleaned the extract, the boy’s blood sugar fell within a day.|Nachdem Collip den Auszug gereinigt hatte, fiel der Blutzucker des Jungen innerhalb eines Tages.
-m from 520 to 120 milligrams per decilitre|von 520 auf 120 Milligramm je Deziliter|healthy before a meal: 70 to 100|gesund und nüchtern: 70 bis 100
 = 1928|Fleming discovers penicillin
 ? Why do no bacteria grow around the mould?|Warum wachsen um den Schimmel keine Bakterien?
 ~ Fleming grew the mould in broth and tested the liquid, thinned more and more, on many kinds of bacteria.|Fleming züchtete den Schimmel in Brühe und prüfte die Flüssigkeit, immer weiter verdünnt, an vielen Arten von Bakterien.
@@ -514,21 +513,21 @@ m still worked when thinned 800 times|wirkte noch in 800-facher Verdünnung||
 ! Without protein it still worked, without DNA no longer.|Ohne Eiweiß wirkte er weiter, ohne DNA nicht mehr.
 = -540|Eupalinus digs a tunnel through a mountain
 ? How do two crews meet inside a mountain?|Wie treffen sich zwei Trupps in einem Berg?
-~ They dug from both sides at once. The line was probably set out over the ridge with poles and the height levelled around the mountain.|Man grub von beiden Seiten zugleich. Die Linie wurde wohl mit Stangen über den Kamm gelegt und die Höhe um den Berg herum übertragen.
-! Near the middle the crews turned on purpose, so that they could not miss each other.|Nahe der Mitte bogen die Trupps absichtlich ab, damit sie sich nicht verfehlen konnten.
+~ They dug from both sides at once. Perhaps the line was set out over the ridge with poles and the height levelled around the mountain.|Man grub von beiden Seiten zugleich. Die Linie wurde vielleicht mit Stangen über den Kamm gelegt und die Höhe um den Berg herum übertragen.
+! The northern crew left its straight line on the way, and still both met near the middle. How they laid out the line is not known for certain.|Der nördliche Trupp verließ unterwegs die gerade Linie, und doch trafen sich beide nahe der Mitte. Wie sie die Linie absteckten, ist nicht sicher bekannt.
 m 1,036 metres long, heights within about 60 cm|1036 Meter lang, Höhen auf rund 60 cm genau||
 = 50|Pont du Gard
 ? How does water flow 50 kilometres to Nîmes without a pump?|Wie fließt Wasser 50 Kilometer weit nach Nîmes, ohne Pumpe?
 ~ The channel follows the hills and falls by a tiny amount all the way. The bridge carries it across the river without losing height.|Die Rinne folgt den Hügeln und fällt auf dem ganzen Weg ein winziges Stück. Die Brücke trägt sie über den Fluss, ohne Höhe zu verlieren.
-! The whole way falls by only about 12.6 metres.|Der ganze Weg fällt nur um rund 12,6 Meter.
+! The whole way falls by only about 12.5 metres.|Der ganze Weg fällt nur um rund 12,5 Meter.
 f i=\frac{Δh}{l}|i slope, Δh fall, l length: about 25 centimetres in a kilometre|i Gefälle, Δh Höhenunterschied, l Länge: rund 25 Zentimeter auf einen Kilometer
 = 97|Frontinus takes charge of Rome’s water
 ? Where does Rome’s water disappear?|Wo verschwindet Roms Wasser?
 ~ Frontinus measured the channels at their beginning and compared that with the official lists.|Frontinus maß die Leitungen an ihrem Anfang und verglich das mit den amtlichen Listen.
-! Far more flowed in than was entered. He suspected theft, but he had measured only the width of the stream, not its speed.|Es floss weit mehr hinein, als verzeichnet war. Er vermutete Diebstahl, doch er hatte nur den Querschnitt gemessen, nicht das Tempo.
+! Far more flowed in than was entered. He suspected theft, but his figures give only the width of the stream, not its speed.|Es floss weit mehr hinein, als verzeichnet war. Er vermutete Diebstahl, doch seine Zahlen nennen nur den Querschnitt, nicht das Tempo.
 f Q=A·v|Q flow, A cross-section, v speed|Q Durchfluss, A Querschnitt, v Tempo
 = 125|The Pantheon rebuilt
 ? How does a dome of concrete hold without iron?|Wie hält eine Kuppel aus Beton ohne Eisen?
 ~ The builders mixed heavy stone into the concrete below and light volcanic stone above, and made the shell thinner towards the top.|Die Bauleute mischten unten schweres und oben leichtes vulkanisches Gestein in den Beton und machten die Schale nach oben dünner.
 ! The opening at the top saves weight where it would press most. No larger dome of plain concrete has been built since.|Die Öffnung oben spart Gewicht, wo es am meisten drücken würde. Eine größere Kuppel aus Beton ohne Eisen wurde seither nicht gebaut.
-m 43.3 metres wide, as high as it is wide|43,3 Meter weit, so hoch wie weit||
+m about 43 metres wide, as high as it is wide|rund 43 Meter weit, so hoch wie weit||
