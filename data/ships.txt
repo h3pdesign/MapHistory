@@ -1907,7 +1907,7 @@ en Schoolchildren had given money towards her, and Japan refused to scrap her in
 de Schulkinder hatten für sie Geld gespendet, und Japan weigerte sich, sie nach dem Vertrag von Washington abzuwracken. Die Schwester der Nagato kam kaum zum Kampf. An einem ruhigen Tag vor Anker explodierte eine Munitionskammer. Die Untersuchung verdächtigte einen Matrosen, bewiesen wurde die Ursache nie.
 
 = steel:Takao | cruiser | japan | 1932
-model takao japan
+model atago japan
 built 1930 | Yokosuka, naval yard | Yokosuka, Marinewerft
 rig Turbines, 34 knots. Ten 20.3 cm guns | Turbinen, 34 Knoten. Zehn 20,3-cm-Geschütze
 fate Sunk as a target in the Strait of Malacca on 29 October 1946 | Am 29. Oktober 1946 in der Straße von Malakka versenkt
