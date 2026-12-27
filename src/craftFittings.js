@@ -175,6 +175,8 @@ export function craftFittings(kit){
     const stripes=()=>{for(let k=0;k<13;k++)patch(k%2?white:red,0,1,k/13,(k+1)/13)}
     if(name==='poland'){patch(white,0,1,0,.5);patch(red,0,1,.5,1);shape(red,[[.4,.08],[.6,.08],[.6,.3],[.5,.42],[.4,.3]],.012);shape(white,[[.43,.14],[.57,.14],[.54,.3],[.5,.36],[.46,.3]],.02)}
     else if(name==='soviet'){patch(white,0,1,0,.8);patch([.12,.3,.5],0,1,.8,1);star(.26,.42,.27,red,.012);const c=[.72,.4];for(let k=0;k<9;k++){const p=(a,r)=>[c[0]+r*Math.cos(a)*h/w,c[1]+r*Math.sin(a)],a=-1.4+k*.4,b=a+.4;shape(red,[p(a,.2),p(b,.2),p(b,.15),p(a,.15)],.012)}shape(red,[[.62,.62],[.65,.65],[.78,.33],[.75,.3]],.014);shape(red,[[.7,.3],[.8,.24],[.83,.34],[.73,.4]],.016)}
+    else if(name==='ussr'){patch(red,0,1,0,1);star(.2,.13,.06,gold,.012);const c=[.2,.33];for(let k=0;k<9;k++){const p=(a,r)=>[c[0]+r*Math.cos(a)*h/w,c[1]+r*Math.sin(a)],a=-1.4+k*.4,b=a+.4;shape(gold,[p(a,.12),p(b,.12),p(b,.09),p(a,.09)],.012)}shape(gold,[[.14,.45],[.16,.47],[.24,.28],[.22,.26]],.014);shape(gold,[[.18,.26],[.25,.22],[.27,.28],[.2,.32]],.016)}
+    else if(name==='russia'){patch(white,0,1,0,1/3);patch([.02,.07,.32],0,1,1/3,2/3);patch(red,0,1,2/3,1)}
     else if(name==='germany'){patch(black,0,1,0,1/3);patch(red,0,1,1/3,2/3);patch(gold,0,.84,2/3,1);patch(gold,.84,1,2/3,1);shape(gold,[[.34,.2],[.56,.2],[.56,.56],[.45,.78],[.34,.56]],.012);shape(black,[[.45,.28],[.53,.36],[.49,.6],[.45,.68],[.41,.6],[.37,.36]],.02)}
     else if(name==='union1775'){stripes();patch(blue,0,.42,0,.54,.012);patch(white,0,.42,.21,.33,.018);patch(white,.17,.25,0,.54,.018);patch(red,0,.42,.24,.3,.024);patch(red,.19,.23,0,.54,.024)}
     else{stripes();patch(blue,0,.42,0,.54,.012);for(let j=0;j<5;j++)for(let i=0;i<6;i++)star(.035+i*.07,.055+j*.108,.03,white,.02)}

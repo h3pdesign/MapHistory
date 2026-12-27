@@ -6,7 +6,8 @@ import {fleetOf} from './fleet.js'
 import {sceneFleet} from './seaScenes.js'
 import {isSteel} from './steelShip.js'
 import {modelOf,lookOf} from './shipModel.js'
-import {battleOf,battles,loadBattle} from './battles/index.js'
+import {landModels} from './land/register.js'
+import {battleOf,battles,loadBattle,unarmed} from './battles/index.js'
 
 test('no steel ship takes the name of a sailing ship',()=>assert.deepEqual(Object.keys(modelOf).filter(isSteel),[]))
 
@@ -156,6 +157,10 @@ test('links lead to their section',()=>{
   for(const [hash,id] of [['','start'],['#history?area=G','history'],['#weimar','history'],['#forster-map','expeditions'],['#maps?region=rugen','maps'],['#research?region=aarhus','research'],['#unknown',null]])assert.equal(sectionOf(hash),id)
 })
 
+test('a land battle leads to its models in the register where there are some',()=>{
+  const armed=new Set(landModels.flatMap(s=>s.land.battles||[]))
+  for(const {id,sea} of battles)if(!sea)assert.equal(unarmed.has(id),!armed.has(id),id)
+})
 test('every battle is tied to its event in History of the World',()=>{
   const folder=new URL('../public/history/',import.meta.url),{pages}=JSON.parse(readFileSync(new URL('manifest.json',folder)))
   const rows=pages.flatMap((_,i)=>JSON.parse(readFileSync(new URL(`index-${i}.json`,folder))))
