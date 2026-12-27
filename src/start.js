@@ -190,7 +190,7 @@ export function createStart(go){
     const fleet=links.ships+'?type=liner'
     const liners=`<section class="feature liners"><a class="cover" href="${fleet}">${picture('liners')}<span>${t('To one scale, from 1838 to 2004','In einem Maßstab, von 1838 bis 2004')}</span></a>
       <div class="about">${title({name:t('Famous ocean liners','Berühmte Ozeanliner'),to:links.liners})}
-        <p>${t('From the first steamers of 1838 to the Queen Mary 2: their lines, ports and wrecks on the map, and 83 ships as models to turn.','Von den ersten Dampfern von 1838 bis zur Queen Mary 2: ihre Linien, Häfen und Wracks auf der Karte und 83 Schiffe als Modelle zum Drehen.')}</p>
+        <p>${t('From the first steamers of 1838 to the Queen Mary 2: their lines, ports and wrecks on the map, and 85 ships as models to turn.','Von den ersten Dampfern von 1838 bis zur Queen Mary 2: ihre Linien, Häfen und Wracks auf der Karte und 85 Schiffe als Modelle zum Drehen.')}</p>
         <a class="all" href="${links.liners}">${t('Open the map','Karte öffnen')}</a><nav aria-label="${t('More on the liners','Mehr zu den Linern')}"><a href="${fleet}">${t('All models','Alle Modelle')}</a>${[['1912 Sinking of the Titanic','Titanic'],['1915 Sinking of the Lusitania','Lusitania'],['1956 The Andrea Doria and the Stockholm collide','Andrea Doria']].map(([event,name])=>`<a href="${links.history}?event=${encodeURIComponent(event)}">${name}</a>`).join('')}</nav></div>
       <ul aria-label="${t('Liners','Liner')}">${startLiners.map(([id,name,year])=>`<li><a href="${links.ships}?ship=${id}"><img src="./${linerPicture(id)}" alt="" loading="lazy"><strong>${name}</strong><small>${year}</small></a></li>`).join('')}</ul></section>`
     const plane=id=>links.aviation+'&aviation='+id
