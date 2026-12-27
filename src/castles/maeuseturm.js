@@ -1,8 +1,9 @@
-import {surveyed} from './survey.js'
+import {inValley} from './valley.js'
+import town from './towns/maeuseturm.js'
 import {face,mason} from './facade.js'
 import {roofer,turned} from './roofs.js'
 import {battler} from './battlements.js'
-import {arc,ASHLAR,CLOTH,DARK,frame,GLASS,grow,PLAIN,PLASTER,rect,SLATE,WATER,within} from './kit.js'
+import {arc,ASHLAR,CLOTH,DARK,frame,GLASS,grow,PLAIN,PLASTER,rect,SLATE} from './kit.js'
 
 // The Mouse Tower on its island before Bingen. The survey knows one plain block here: the tower is drawn by hand on the measured heights, after photographs from all four sides.
 const CREAM='#e9dfc4',TRIM='#c6b18c',BASALT='#50545a'
@@ -57,14 +58,12 @@ function draw(k,ground,p){
     const f=frame(-10,-108,72),y=-2.3,at=(a,b)=>[f.x+a*f.ux-b*f.uz,f.z+a*f.uz+b*f.ux],hull=turned([[-42,-4],[-40,-4.7],[34,-4.7],[42,-1.6],[43,0],[42,1.6],[34,4.7],[-40,4.7],[-42,4]].map(q=>at(...q)));loose('#39434d',PLAIN,()=>k.solid(hull,y-1,y+1.7));loose('#8d4a3b',PLAIN,()=>k.solid(turned([[-24,-3.9],[31,-3.9],[31,3.9],[-24,3.9]].map(q=>at(...q))),y+1.6,y+2.7));loose('#e8e6df',PLAIN,()=>{k.solid(turned([[-38,-3.6],[-28,-3.6],[-28,3.6],[-38,3.6]].map(q=>at(...q))),y+1.6,y+4.2);k.solid(turned([[-33,-2.4],[-28.6,-2.4],[-28.6,2.4],[-33,2.4]].map(q=>at(...q))),y+4.2,y+6.6)});loose('#3a4a54',GLASS,()=>k.solid(turned([[-33.1,-2.5],[-28.5,-2.5],[-28.5,2.5],[-33.1,2.5]].map(q=>at(...q))),y+5,y+6))
   })
 }
-const RIVER=[[-1400,-1278],[-1357,-1073],[-1322,-1069],[-1265,-966],[-1085,-769],[-1031,-685],[-1064,-623],[-1036,-613],[-994,-641],[-951,-660],[-972,-690],[-1000,-687],[-984,-712],[-1045,-825],[-682,-309],[-603,-225],[-524,-160],[-430,-91],[-256,21],[-101,77],[8,110],[44,107],[53,100],[192,145],[210,153],[345,194],[448,208],[495,225],[662,233],[784,215],[1400,190],[1400,-310],[1237,-279],[938,-215],[724,-192],[610,-192],[453,-190],[214,-218],[-110,-296],[-221,-350],[-341,-435],[-432,-527],[-502,-569],[-654,-689],[-715,-763],[-845,-929],[-953,-1165],[-1001,-1400],[-1400,-1400]]
-const ISLE=[[44,-9],[7,13],[-69,11],[-92,-1],[-195,-28],[-229,-46],[-235,-57],[-228,-62],[-174,-62],[-104,-49],[-39,-35],[10,-13]]
-export const castle=surveyed({
+export const castle=inValley(town,{river:-2.25,castles:[[6,-386,40,22,'#8f7558']]},{
   id:'maeuseturm',name:['Mouse Tower','Mäuseturm'],place:['Bingen, Germany','Bingen, Deutschland'],spot:[7.8804,49.97206],zero:80,survey:140,office:'rp',park:120,reach:90,themes:[['g',['History of Germany','Geschichte Deutschlands']]],
   look:{wall:[CREAM,PLASTER],trim:TRIM,roof:[BASALT,SLATE],chimneys:false,finial:0,parts:[[-1,1.5,{skip:true}],[0,0,{skip:true}],[3,2,{skip:true}]]},
-  clear:(x,z)=>within(RIVER,x,z)&&!within(ISLE,x,z)||Math.hypot(x,z)<13||x>-27&&x<0&&Math.abs(z)<13||x>2&&x<46&&Math.abs(z)<20,woods:[420,.06],mini:{view:[[0,10,0],205,14,60],foot:-2},
+  clear:(x,z)=>Math.hypot(x,z)<13||x>-27&&x<0&&Math.abs(z)<13||x>2&&x<46&&Math.abs(z)<20,mini:{view:[[0,10,0],205,14,60],foot:-2},
   soil:{uGrass:'#64753f',uDry:'#83845a',uSoil:'#94866c',uRock:'#a89c88',uTree:'#4c6033',uPath:'#b9ac94',uWater:'#54695f'},
-  more:(k,ground,p)=>k.using({ink:CREAM,kind:PLASTER},()=>{draw(k,ground,p);k.using({ink:'#546a62',kind:WATER,loose:true},()=>k.lid(RIVER,-2.25))}),
+  more:(k,ground,p)=>k.using({ink:CREAM,kind:PLASTER},()=>{draw(k,ground,p)}),
   about:['The heights of tower, island and river bed come from the official survey of today. The tower with its turrets, oriel, windows and signs is drawn by hand after photographs from the four sides, to about 30 cm. The outline of river and island is that of OpenStreetMap; the reefs are placed roughly. The rooms inside are not shown.','Die Höhen von Turm, Insel und Flussbett stammen aus der amtlichen Vermessung von heute. Der Turm mit seinen Türmchen, Erker, Fenstern und Zeichen ist nach Fotografien von den vier Seiten von Hand gezeichnet, auf etwa 30 cm. Der Umriss von Fluss und Insel ist der von OpenStreetMap, die Riffe sind ungefähr gesetzt. Die Räume im Inneren sind nicht gezeigt.'],
   stages:[[2025,['Today','Heute'],['The tower has its form of 1855, when Prussia rebuilt the ruin in the Gothic style.','Der Turm hat seine Gestalt von 1855, als Preußen die Ruine in gotischen Formen wieder aufbaute.']]],
   home:[[0,10,0],200,7,52],

@@ -1,8 +1,10 @@
-import {pave,surveyed} from './survey.js'
+import {inValley} from './valley.js'
+import town from './towns/arenfels.js'
+import {pave} from './survey.js'
 import {face,mason} from './facade.js'
 import {roofer,turned} from './roofs.js'
 import {battler,front} from './battlements.js'
-import {arc,frame,GLASS,grow,LEAVES,PAVING,PLAIN,PLASTER,rect,RUBBLE,SLATE,WATER,within} from './kit.js'
+import {arc,frame,GLASS,grow,LEAVES,PAVING,PLAIN,PLASTER,rect,RUBBLE,SLATE,WATER} from './kit.js'
 
 // Arenfels Palace above Bad Hönningen. Drawn by hand on the measured walls and heights, after photographs from the vineyard, the court, the hill behind and from the air.
 const OCHRE='#e6cf9c',BROWN='#c3a47a',TRIM='#877a66',ROOF='#4a515b',LEAD='#5b6068',STONE='#8a7d6b',PANE='#cfc9bb'
@@ -86,13 +88,12 @@ function draw(k,ground,p){
   loose('#f0ece2',PLAIN,()=>{for(const [x,z] of [[25,25],[33,20],[28,28]]){const y=ground(x,z);k.cone(x,z,.05,.05,y,y+2.6,5);k.cone(x,z,2,.05,y+2.3,y+3.2,8)}})
   for(const [x,z,b,c] of [[-1,24,200,'#4f6a86'],[-2.2,25,210,'#8a5a4a'],[4,12,20,'#7a5f86'],[20,-22,200,'#4f6a5a']])p.person(x,z,b,{coat:c})
 }
-const RIVER=[[-1455,-1368],[-822,454],[-617,917],[-257,1500],[155,1500],[52,1334],[3,1303],[-26,1253],[-280,704],[-362,497],[-517,213],[-658,-273],[-760,-497],[-778,-576],[-863,-808],[-937,-916],[-989,-1047],[-1019,-1189],[-1119,-1500],[-1490,-1500]]
-export const castle=surveyed({
+export const castle=inValley(town,{river:-48.1},{
   id:'arenfels',name:['Arenfels Palace','Schloss Arenfels'],place:['Bad Hönningen, Germany','Bad Hönningen, Deutschland'],spot:[7.30707,50.52209],zero:100,survey:120,office:'rp',park:80,themes:[['g',['History of Germany','Geschichte Deutschlands']]],
   look:{wall:['#d9c39a',PLASTER],trim:'#8d8069',roof:['#5b6068',SLATE],finial:0,without:[[-28,-34],[-8,-36],[8,-62],[54,-42],[46,-24],[33,-24],[34,0],[18,32],[-26,16]]},
-  clear:(x,z)=>within(RIVER,x,z)||x>-34&&x<34&&z>-34&&z<52||x>8&&x<100&&z>26&&z<100||x>-60&&x<10&&z>30&&z<76,woods:[520,.08],mini:{view:[[2,24,0],200,14,130],foot:-8},
+  clear:(x,z)=>x>-34&&x<34&&z>-34&&z<52||x>8&&x<100&&z>26&&z<100||x>-60&&x<10&&z>30&&z<76,mini:{view:[[2,24,0],200,14,130],foot:-8},
   soil:{uGrass:'#6c7f42',uDry:'#87865a',uSoil:'#8c7c66',uRock:'#8d8374',uTree:'#4c6433',uPath:'#b3a68e',uWater:'#4f6558'},
-  more:(k,ground,p,data)=>k.using({ink:OCHRE,kind:PLASTER},()=>{pave(data,[[-13,15],[-7,-1],[8,6],[2,23],[4,28],[-12,33],[-17,28]]);pave(data,[[-7,-26],[16,-13],[27,-10],[38,-7],[42,-24],[12,-42],[4,-34]]);draw(k,ground,p);k.using({ink:'#546a62',kind:WATER,loose:true},()=>k.lid(RIVER,-49))}),
+  more:(k,ground,p,data)=>k.using({ink:OCHRE,kind:PLASTER},()=>{pave(data,[[-13,15],[-7,-1],[8,6],[2,23],[4,28],[-12,33],[-17,28]]);pave(data,[[-7,-26],[16,-13],[27,-10],[38,-7],[42,-24],[12,-42],[4,-34]]);draw(k,ground,p)}),
   about:['Outlines and heights of walls, roofs and ground come from the official survey of today and from its aerial picture. Towers, gables, windows and roofs are drawn by hand after photographs from the vineyard, the court, the hill behind and from the air, to about half a metre. The east side is little photographed, so its windows are partly estimated. The rooms are not shown.','Umrisse und Höhen von Mauern, Dächern und Gelände stammen aus der amtlichen Vermessung von heute und ihrem Luftbild. Türme, Giebel, Fenster und Dächer sind von Hand nach Fotografien vom Weinberg, aus dem Hof, vom Hang dahinter und aus der Luft gezeichnet, auf etwa einen halben Meter genau. Die Ostseite ist selten fotografiert, ihre Fenster sind teils geschätzt. Die Räume sind nicht gezeigt.'],
   stages:[[2025,['Today','Heute'],['The palace as the 19th century left it.','Das Schloss, wie es das 19. Jahrhundert hinterließ.']]],
   home:[[0,22,2],205,8,110],

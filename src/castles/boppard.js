@@ -1,8 +1,10 @@
-import {pave,surveyed} from './survey.js'
+import {inValley} from './valley.js'
+import town from './towns/boppard.js'
+import {pave} from './survey.js'
 import {face,mason} from './facade.js'
 import {roofer,turned} from './roofs.js'
 import {battler,front} from './battlements.js'
-import {arc,GLASS,grow,PAVING,PLAIN,PLASTER,RUBBLE,SLATE,WATER,within} from './kit.js'
+import {arc,GLASS,grow,PAVING,PLAIN,PLASTER,RUBBLE,SLATE} from './kit.js'
 
 // The Electoral Castle at Boppard. Keep, four wings, corner towers and the glass stair are drawn by hand on the measured walls, after photographs from the river, the square, the bank and the court.
 const WHITE='#f0eeea',GREY='#76727a',ROOF='#4b4f57',METAL='#5a565d',QUAY='#6d6558',PANE='#a9a6ab'
@@ -76,13 +78,12 @@ function draw(k,ground,p){
   p.tree(-24.6,9.6,{kind:'round',h:17,ink:'#6f8c42'});for(const [x,z,h] of [[14,32,12],[21,34,11],[-33,-20,6],[52,-23,8],[64,-23.4,8]])p.tree(x,z,{kind:'round',h,ink:'#638139'})
   for(const [x,z,b,c] of [[-19,5,90,'#4f6a86'],[-18.2,6,100,'#8a5a4a'],[8,-20,300,'#7a5f86'],[-4,-21,80,'#4f6a5a'],[4,6,200,'#8a6a4a']])p.person(x,z,b,{coat:c})
 }
-const RIVER=[[1400,317],[1346,249],[1311,189],[1204,76],[1041,-36],[953,-78],[899,-86],[893,-109],[837,-129],[787,-137],[624,-197],[425,-254],[-10,-250],[-103,-238],[-317,-256],[-398,-272],[-582,-339],[-752,-460],[-834,-576],[-929,-735],[-942,-913],[-931,-990],[-888,-1115],[-822,-1235],[-678,-1400],[-1005,-1400],[-1111,-1267],[-1167,-1154],[-1215,-967],[-1226,-828],[-1216,-708],[-1158,-563],[-1072,-403],[-944,-237],[-849,-167],[-741,-112],[-647,-78],[-560,-53],[-465,-42],[-230,-26],[-104,-24.6],[-40,-26.1],[8,-27.6],[60,-29.6],[104,-31.4],[243,-41],[305,-7],[542,85],[633,125],[781,235],[1070,508],[1151,569],[1321,725],[1400,808]]
-export const castle=surveyed({
+export const castle=inValley(town,{river:5.25},{
   id:'boppard',name:['Electoral Castle, Boppard','Kurfürstliche Burg, Boppard'],place:['Boppard, Germany','Boppard, Deutschland'],spot:[7.59353,50.23272],zero:60,survey:120,office:'rp',park:60,themes:[['g',['History of Germany','Geschichte Deutschlands']]],
   look:{wall:['#e9e3d6',PLASTER],trim:'#a79c8c',roof:['#585b61',SLATE],finial:0,without:[[-33,-15],[24.5,-15],[27,19],[-18,21],[-17,.6],[-33,.6]]},
-  clear:(x,z)=>within(RIVER,x,z)||x>-110&&x<110&&z>-32&&z<-13||x>-36&&x<30&&z>-20&&z<26,woods:[420,.1],mini:{view:[[-3,20,2],340,14,92],foot:6},
+  clear:(x,z)=>x>-110&&x<110&&z>-32&&z<-13||x>-36&&x<30&&z>-20&&z<26,mini:{view:[[-3,20,2],340,14,92],foot:6},
   soil:{uGrass:'#728247',uDry:'#8b8867',uSoil:'#94897a',uRock:'#8d8779',uTree:'#4c6433',uPath:'#a9a49b',uWater:'#4f6558'},
-  more:(k,ground,p,data)=>k.using({ink:WHITE,kind:PLASTER},()=>{pave(data,[[104,-31],[60,-29],[8,-27],[-40,-25.6],[-104,-24],[-104,-13],[-52,-12],[-48,22],[-20,26],[32,24],[32,-12],[104,-14]]);draw(k,ground,p);k.using({ink:'#546a62',kind:WATER,loose:true},()=>k.lid(RIVER,5.2))}),
+  more:(k,ground,p,data)=>k.using({ink:WHITE,kind:PLASTER},()=>{pave(data,[[104,-31],[60,-29],[8,-27],[-40,-25.6],[-104,-24],[-104,-13],[-52,-12],[-48,22],[-20,26],[32,24],[32,-12],[104,-14]]);draw(k,ground,p)}),
   about:['Outlines and heights of walls and roofs come from the official survey of today and from its aerial picture. Keep, wings, towers and windows are drawn by hand after photographs from the river, the square, the bank and the court, to about half a metre. The rooms are not shown.','Umrisse und Höhen von Mauern und Dächern stammen aus der amtlichen Vermessung von heute und ihrem Luftbild. Turm, Flügel, Ecktürme und Fenster sind von Hand nach Fotografien vom Fluss, vom Burgplatz, vom Ufer und aus dem Hof gezeichnet, auf etwa einen halben Meter genau. Die Räume sind nicht gezeigt.'],
   stages:[[2025,['Today','Heute'],['The castle after the restoration that ended in 2015.','Die Burg nach der Sanierung, die 2015 endete.']]],
   home:[[-3,18,-2],330,14,80],

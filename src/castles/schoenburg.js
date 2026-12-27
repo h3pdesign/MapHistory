@@ -1,4 +1,5 @@
-import {surveyed} from './survey.js'
+import {inValley} from './valley.js'
+import town from './towns/schoenburg.js'
 import {face,facesOf,mason} from './facade.js'
 import {roofer,turned} from './roofs.js'
 import {battler} from './battlements.js'
@@ -118,10 +119,10 @@ function draw(k,ground){
   })
 }
 const skip=[[-24.7,-19.1],[-26.2,-23.8],[-17.4,-35.7],[-23.9,-43.5],[-20.9,-27.6],[-28.2,-28.1],[-24.3,-36.3],[-17.0,4.2],[-10.1,27.9],[27.0,5.5],[-37.6,4.9],[24.3,11.1],[-24.9,-58.9],[4.3,28.1],[24.8,38.3],[-25.3,-7.4],[-19.5,-2.8],[-30.3,-14.5],[23.7,-4.4],[-30.7,-19.0],[-9.5,-42.2],[-8.2,-45.8],[23.9,0.7],[-12.5,9.5],[-4.4,8.1],[4.1,10.9],[5.1,10.4],[20.9,22.5],[7.6,-10.3],[0.9,2.2],[15.2,11.7],[15.7,12.1]].map(([x,z])=>[x,z,{skip:true}])
-export const castle=surveyed({
+export const castle=inValley(town,{river:-130.1},{
   id:'schoenburg',name:['Schönburg, Oberwesel','Schönburg, Oberwesel'],place:['Germany','Deutschland'],spot:[7.7323,50.10115],zero:200,survey:100,office:'rp',park:80,themes:[['g',['History of Germany','Geschichte Deutschlands']]],
   look:{wall:[STONE,RUBBLE],trim:FRAME,roof:['#6d7780',SLATE],chimneys:false,finial:0,parts:skip},
-  clear:(x,z)=>x>-46&&x<40&&z>-62&&z<44,woods:[400,.1],mini:{view:[[-4,8,-4],75,18,150],foot:-22},
+  clear:(x,z)=>x>-46&&x<40&&z>-62&&z<44,mini:{view:[[-4,8,-4],75,18,150],foot:-22},
   soil:{uGrass:'#5a693b',uDry:'#747649',uSoil:'#84765f',uRock:'#80776b',uTree:'#465a30',uPath:'#a99e88',uWater:'#4f6558'},
   more:(k,ground)=>k.using({ink:STONE,kind:RUBBLE},()=>draw(k,ground)),
   about:['Heights of walls, roofs and ground come from the official survey of today and from its aerial picture. Towers, houses, roofs, windows and the shield wall are drawn by hand after photographs from the air on both sides and from the court, to about half a metre. The houses around the inner court are simplified, the lawn north of the castle and the rooms are not shown.','Die Höhen von Mauern, Dächern und Gelände stammen aus der amtlichen Vermessung von heute und ihrem Luftbild. Türme, Häuser, Dächer, Fenster und die Schildmauer sind von Hand nach Fotografien aus der Luft von beiden Seiten und aus dem Hof gezeichnet, auf etwa einen halben Meter genau. Die Häuser am inneren Hof sind vereinfacht, die Wiese nördlich der Burg und die Räume fehlen.'],

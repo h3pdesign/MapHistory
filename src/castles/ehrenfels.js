@@ -1,8 +1,10 @@
-import {pave,surveyed} from './survey.js'
+import {inValley} from './valley.js'
+import town from './towns/ehrenfels.js'
+import {pave} from './survey.js'
 import {face,mason} from './facade.js'
 import {roofer,turned} from './roofs.js'
 import {battler} from './battlements.js'
-import {arc,frame,LEAVES,PLAIN,rect,RUBBLE,WATER,within} from './kit.js'
+import {arc,frame,LEAVES,PLAIN,rect,RUBBLE,within} from './kit.js'
 
 // Ehrenfels above the Binger Loch. The survey of the state across the river also covers this bank: walls and tops follow its heights, the rest is drawn after photographs from the river, the vineyards and the air.
 const STONE='#a48f7a',PALE='#b3a08a',GREY='#9a9388',RED='#96806c',TRIM='#c2b49c',TERRACE='#a5988a'
@@ -67,15 +69,14 @@ function draw(k,ground,p,data){
   for(const [x,z,h] of [[-16,19,3],[-10,20.4,3.4],[-4,20.6,2.6],[3,20.2,3.4],[9,21,2.8],[13.6,20.2,3.6],[-9,14.4,2.6],[-1,15.6,2.8],[6,17.4,2.4],[12,18.6,2.8],[19.6,14.6,2.4],[-22,20,2.6],[-13.6,12.6,3],[-33,8,4],[-36,-2,4.4],[-31,-12,4],[-27,-20,4.6],[-34,-26,4.6],[-24,-28,4],[25,12,3.4],[30,16,3.6],[20,19,3]])p.tree(x,z,{kind:'bush',h,ink:h>3.2?'#5d7a3a':'#4f6c34'})
   for(const [u,h,o] of [[0,5,1.5],[1.3,8,1.2],[2.6,6.4,1.1]]){for(let y=66;y<67+h+4;y+=.9)k.using({ink:'#4c6a36',kind:LEAVES,loose:true},()=>k.cone(...face([-10.2,1.6],[-12.8,8.7]).at(1.2+u*1.6+(y*3%1)*.3,.1),.95*o*.8,.55,y,y+1.05,6))}
   // The river, its islands, and the Mouse Tower where the toll was taken too.
-  const isle=[[66,374],[28,396],[-47,393],[-174,355],[-213,325],[-152,320],[-83,333]];k.using({ink:'#54707a',kind:WATER,loose:true},()=>k.lid(RIVER,-2.4));loose('#74884f',PLAIN,()=>k.solid(turned(isle),-4,-1.2));for(let i=0;i<34;i++){const x=-200+i*7,z=326+(x+200)*.22+(i%3)*8-6;if(within(isle,x,z)&&x<0)p.tree(x,z,{kind:'round',h:9+(i*5%4),ink:'#54733a'})}
+  const isle=[[66,374],[28,396],[-47,393],[-174,355],[-213,325],[-152,320],[-83,333]];loose('#74884f',PLAIN,()=>k.solid(turned(isle),-4,-1.2));for(let i=0;i<34;i++){const x=-200+i*7,z=326+(x+200)*.22+(i%3)*8-6;if(within(isle,x,z)&&x<0)p.tree(x,z,{kind:'round',h:9+(i*5%4),ink:'#54733a'})}
   k.using({ink:'#e4d3b4',kind:RUBBLE,...story(['Mouse Tower','Mäuseturm'],['It stands on its island in the Rhine and was the lookout of the toll station at Ehrenfels.','Er steht auf seiner Insel im Rhein und war der Wachturm der Zollstelle am Ehrenfels.'])},()=>{const f=frame(24,384,12);k.solid(rect(f,6.6,6.6),-3,17);R.crest(turned(rect(f,7.2,7.2)),17,{merlon:.9,gap:.6});k.solid(rect(frame(27.4,381.6,12),2.6,2.6),-3,22)})
   for(const [x,z,b,c] of [[4,-24.4,190,'#4f6a86'],[5.4,-24,200,'#8a4a4a'],[36,-19.4,90,'#5a6a7a']])p.person(x,z,b,{coat:c})
 }
-const RIVER=[[-1392,-1267],[-1399,-1080],[-1384,-901],[-1336,-691],[-1300,-686],[-1244,-584],[-1090,-433],[-1010,-302],[-1002,-383],[-1024,-442],[-1017,-447],[-661,74],[-581,157],[-409,292],[-234,403],[-79,460],[30,492],[74,482],[214,527],[245,547],[470,590],[516,608],[684,615],[805,597],[1400,573],[1400,76],[1234,104],[960,168],[603,198],[236,165],[-89,87],[-199,32],[-319,-52],[-411,-145],[-480,-186],[-632,-306],[-823,-547],[-932,-782],[-985,-1049],[-1094,-1339],[-1108,-1400],[-1392,-1400]]
-export const castle=surveyed({
+export const castle=inValley(town,{river:-2.4,castles:[[24,382,30]]},{
   id:'ehrenfels',name:['Ehrenfels Castle','Burg Ehrenfels'],place:['Rüdesheim, Germany','Rüdesheim, Deutschland'],spot:[7.8801,49.9755],zero:80,survey:120,office:'rp',park:90,themes:[['g',['History of Germany','Geschichte Deutschlands']]],
   look:{wall:[STONE,RUBBLE],trim:TRIM,finial:0},
-  clear:(x,z)=>x>-160&&x<200&&z>-120&&z<130||within(RIVER,x,z),woods:[280,.2],mini:{view:[[2,82,0],190,14,110],foot:58},
+  clear:(x,z)=>x>-160&&x<200&&z>-120&&z<130,mini:{view:[[2,82,0],190,14,110],foot:58},
   soil:{uGrass:'#71884a',uDry:'#8d8a5e',uSoil:'#94836e',uRock:'#81766c',uTree:'#4c6433',uPath:'#c2b7a2',uWater:'#4f6558'},
   more:(k,ground,p,data)=>k.using({ink:STONE,kind:RUBBLE},()=>draw(k,ground,p,data)),
   about:['The survey of Rhineland-Palatinate also covers this bank of the river. Heights of ground, walls and towers come from it, outlines from it and from OpenStreetMap. Windows, broken tops and stonework are drawn by hand after thirty photographs from the river, the vineyards and the air, to about half a metre. The walls inside the court are partly estimated. The Mouse Tower on its island is only sketched here, it has a model of its own.','Die Vermessung von Rheinland-Pfalz deckt auch dieses Ufer ab. Von ihr stammen die Höhen von Gelände, Mauern und Türmen, die Umrisse von ihr und aus OpenStreetMap. Fenster, abgebrochene Kronen und Mauerwerk sind von Hand nach dreißig Fotografien vom Fluss, aus den Weinbergen und aus der Luft gezeichnet, auf etwa einen halben Meter genau. Die Mauern im Hof sind zum Teil geschätzt. Der Mäuseturm auf seiner Insel ist hier nur angedeutet, er hat ein eigenes Modell.'],

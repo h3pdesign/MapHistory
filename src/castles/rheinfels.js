@@ -1,4 +1,5 @@
-import {surveyed} from './survey.js'
+import {inValley} from './valley.js'
+import town from './towns/rheinfels.js'
 import {face,facesOf,mason,side} from './facade.js'
 import {roofer,turned} from './roofs.js'
 import {arc,CLOTH,DARK,grow,EARTH,PAVING,PLAIN,PLASTER,RUBBLE,SLATE,WOOD} from './kit.js'
@@ -94,10 +95,10 @@ function draw(k,ground){
   })
 }
 const skip=[[5,-6],[43,1.5],[35,13],[22,20],[-26,-64],[-18,-60],[-33,-72],[-16,12]].map(([x,z])=>[x,z,{skip:true}])
-export const castle=surveyed({
+export const castle=inValley(town,{river:-42.3},{
   id:'rheinfels',name:['Rheinfels Castle','Burg Rheinfels'],place:['Germany','Deutschland'],spot:[7.705,50.1541],zero:110,survey:180,office:'rp',park:110,themes:[['g',['History of Germany','Geschichte Deutschlands']]],
   look:{wall:['#d8cfbd',PLASTER],trim:LIGHT,roof:[ROOF,SLATE],chimneys:false,finial:0,parts:[...skip,[67,45,{wall:['#b3a48b',RUBBLE]}],[38,56,{wall:['#b3a48b',RUBBLE]}],[46,12,{wall:[WHITE,PLASTER]}],[14,47,{wall:['#8d8474',PLASTER]}]]},
-  clear:(x,z)=>x>-56&&x<62&&z>-82&&z<34&&!(x>14&&z<-20)&&!(x>30&&z<-8)||x>-96&&x<-40&&z>-34&&z<16||x>-68&&x<-54&&z>-90&&z<-72||x>-30&&x<30&&z>30&&z<72,woods:[420,.1],mini:{view:[[-16,52,-28],130,28,240],foot:26},
+  clear:(x,z)=>x>-56&&x<62&&z>-82&&z<34&&!(x>14&&z<-20)&&!(x>30&&z<-8)||x>-96&&x<-40&&z>-34&&z<16||x>-68&&x<-54&&z>-90&&z<-72||x>-30&&x<30&&z>30&&z<72,mini:{view:[[-16,52,-28],130,28,240],foot:26},
   soil:{uGrass:'#5a693b',uDry:'#747649',uSoil:'#84765f',uRock:'#8d8375',uTree:'#465a30',uPath:'#b9ae99',uWater:'#4f6558'},
   more:(k,ground)=>k.using({ink:STONE,kind:RUBBLE},()=>draw(k,ground)),
   about:['Heights, ground and the houses of today come from the official 3D survey. The walls of the ruin are drawn by hand along the aerial picture, each to the height measured there, with openings after photographs from the air and from the valley, to about half a metre. The rooms and passages under the ground are not shown, and small remains are left out.','Höhen, Gelände und die heutigen Häuser stammen aus der amtlichen 3D-Vermessung. Die Mauern der Ruine sind von Hand nach dem Luftbild gezeichnet, jede bis zur dort gemessenen Höhe, mit Öffnungen nach Fotografien aus der Luft und aus dem Tal, auf etwa einen halben Meter genau. Unterirdische Räume und Gänge fehlen, kleine Mauerreste sind weggelassen.'],

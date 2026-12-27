@@ -1,8 +1,9 @@
-import {surveyed} from './survey.js'
+import {inValley} from './valley.js'
+import town from './towns/martinsburg.js'
 import {face,mason} from './facade.js'
 import {roofer,turned} from './roofs.js'
 import {battler,front} from './battlements.js'
-import {arc,frame,grow,PAVING,PLAIN,PLASTER,rect,RUBBLE,SLATE,WATER,within} from './kit.js'
+import {arc,frame,grow,PAVING,PLAIN,PLASTER,rect,RUBBLE,SLATE} from './kit.js'
 
 // The Martinsburg at Oberlahnstein. Drawn by hand on the measured walls, after photographs from the river side and after plan, court view and photographs in Luthmer's survey of monuments of 1914.
 const WHITE='#efede7',SAND='#c39a62',RED='#8c4a3d',STONE='#7a6b5b',BASALT='#3d3732',ROOF='#4c4d50',PANE='#e6e3dc'
@@ -80,13 +81,12 @@ function draw(k,ground,p){
   for(const [x,z,h,ink] of [[-28.4,4.6,8,'#7a3a34'],[-31,-13,7,'#5d7d38'],[-27.5,-4,6,'#3d5a34'],[-32,26,9,'#6d8a3a'],[6,30,12,'#5d7d38'],[16,20,13,'#6d8a3a'],[27,9,10,'#54703a'],[-27,-30,11,'#54703a']])p.tree(x,z,{kind:'round',h,ink})
   for(const [x,z,b,c] of [[-26,8,60,'#4f6a86'],[-27,9,70,'#8a5a4a'],[3,-10,200,'#7a5f86'],[-40,12,90,'#4f6a5a']])p.person(x,z,b,{coat:c})
 }
-const RIVER=[[1201,1400],[384,639],[364,598],[209,404],[47,165],[-19,105],[-12,94],[-162,-149],[-224,-280],[-313,-429],[-468,-639],[-573,-812],[-781,-1258],[-755,-1312],[-811,-1400],[-1099,-1400],[-998,-1119],[-850,-824],[-783,-610],[-737,-510],[-640,-345],[-558,-235],[-532,-218],[-531,-195],[-437,-49],[-418,69],[-391,108],[-376,92],[-366,94],[-363,157],[-183,409],[-174,450],[-156,479],[-156,504],[-62,623],[85,756],[330,1048],[423,1107],[426,1132],[468,1170],[540,1199],[616,1274],[790,1400]]
-export const castle=surveyed({
+export const castle=inValley(town,{river:2.75},{
   id:'martinsburg',name:['Martinsburg, Lahnstein','Martinsburg, Lahnstein'],place:['Oberlahnstein, Germany','Oberlahnstein, Deutschland'],spot:[7.60559,50.29751],zero:60,survey:120,office:'rp',park:70,themes:[['g',['History of Germany','Geschichte Deutschlands']]],
   look:{wall:['#e4ddcf',PLASTER],trim:'#a79c8c',roof:['#585b61',SLATE],finial:0,without:[[-27,-22],[1,-33],[9,-31],[27,-8],[29,4],[12,8],[5,23],[-10,23],[-26,0]]},
-  clear:(x,z)=>within(RIVER,x,z)||x>-60&&x<-8&&z>-32&&z<34||x>-26&&x<24&&z>-34&&z<30||x>-34&&x<-4&&z>30&&z<58||x>14&&x<34&&z>-26&&z<-4,woods:[420,.1],mini:{view:[[-4,18,2],285,14,96],foot:5},
+  clear:(x,z)=>x>-60&&x<-8&&z>-32&&z<34||x>-26&&x<24&&z>-34&&z<30||x>-34&&x<-4&&z>30&&z<58||x>14&&x<34&&z>-26&&z<-4,mini:{view:[[-4,18,2],285,14,96],foot:5},
   soil:{uGrass:'#6f8245',uDry:'#87865f',uSoil:'#8c8170',uRock:'#8d8779',uTree:'#4c6433',uPath:'#a9a290',uWater:'#4f6558'},
-  more:(k,ground,p)=>k.using({ink:WHITE,kind:PLASTER},()=>{draw(k,ground,p);k.using({ink:'#546a62',kind:WATER,loose:true},()=>k.lid(RIVER,1.9))}),
+  more:(k,ground,p)=>k.using({ink:WHITE,kind:PLASTER},()=>{draw(k,ground,p)}),
   about:['Outlines and heights of walls and roofs come from the official survey of today and from its aerial picture. Tower, wings and windows are drawn by hand after photographs of the river side and after the plan, the court view and the photographs in the survey of monuments of 1914, to about half a metre. For the court, the town side and the north side there is no recent photograph, so those windows are partly estimated. The rooms are not shown.','Umrisse und Höhen von Mauern und Dächern stammen aus der amtlichen Vermessung von heute und ihrem Luftbild. Turm, Flügel und Fenster sind von Hand nach Fotografien der Rheinseite sowie nach Grundriss, Hofansicht und Aufnahmen im Denkmälerwerk von 1914 gezeichnet, auf etwa einen halben Meter genau. Für Hof, Stadtseite und Nordseite lag keine neuere Aufnahme vor, die Fenster dort sind teils geschätzt. Die Räume sind nicht gezeigt.'],
   stages:[[2025,['Today','Heute'],['The castle with the museum of the carnival of Lahnstein.','Die Burg mit dem Fastnachtsmuseum von Lahnstein.']]],
   home:[[-7,18,0],292,12,82],

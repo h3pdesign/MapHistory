@@ -11,31 +11,42 @@ const read=text=>{
   return {
     land:times(rings),green:times(rings),
     streets:times(()=>[next()/10,ring()]),trees:times(()=>[next()/10,next()/10]),
-    houses:times(()=>({high:next()/10,lean:next()/10,rings:rings()}))
+    houses:times(()=>({high:next()/10,lean:next()/10,rings:rings()})),
+    // Only in files written with --valley, see valley.js.
+    ...i<all.length&&{rivers:times(rings),woods:times(rings),vines:times(rings)}
   }
 }
 const CELL=8,HALF=1440,WIDE=HALF*2/CELL
+
+/** Which squares of a map of 2880 m lie inside the areas: gives inside(x, z). */
+export function mask(areas,cell){
+  // Even-odd over all rings, row by row.
+  const wide=HALF*2/cell,cells=new Uint8Array(wide*wide),edges=areas.flat().flatMap(r=>r.map((p,i)=>[p,r[(i+1)%r.length]]))
+  for(let j=0;j<wide;j++){
+    const z=(j+.5)*cell-HALF,cross=edges.filter(([a,b])=>a[1]>z!==b[1]>z).map(([a,b])=>(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0]).sort((a,b)=>a-b)
+    for(let i=0;i<cross.length-1;i+=2)cells.fill(1,j*wide+Math.max(0,Math.ceil((cross[i]+HALF)/cell-.5)),j*wide+Math.min(wide,Math.ceil((cross[i+1]+HALF)/cell-.5)))
+  }
+  const at=v=>Math.floor((v+HALF)/cell)
+  return {cells,inside:(x,z)=>Math.abs(x)<HALF&&Math.abs(z)<HALF&&cells[at(z)*wide+at(x)]===1}
+}
 
 /** text: the export of a file of towns/. Gives the data and `dry(x, z)`: whether a place and all around it is land. */
 export function townOf(text){
   const data=read(text)
   let map
-  const paint=()=>{
-    // Even-odd over all rings of the land, row by row.
-    const cells=new Uint8Array(WIDE*WIDE),edges=data.land.flat().flatMap(r=>r.map((p,i)=>[p,r[(i+1)%r.length]]))
-    for(let j=0;j<WIDE;j++){
-      const z=(j+.5)*CELL-HALF,cross=edges.filter(([a,b])=>a[1]>z!==b[1]>z).map(([a,b])=>(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0]).sort((a,b)=>a-b)
-      for(let i=0;i<cross.length-1;i+=2)cells.fill(1,j*WIDE+Math.max(0,Math.ceil((cross[i]+HALF)/CELL-.5)),j*WIDE+Math.min(WIDE,Math.ceil((cross[i+1]+HALF)/CELL-.5)))
-    }
-    return cells
-  }
   data.dry=(x,z)=>{
-    map||=paint()
+    map||=mask(data.land,CELL).cells
     const i=Math.floor((x+HALF)/CELL),j=Math.floor((z+HALF)/CELL)
     for(let a=-2;a<3;a++)for(let b=-2;b<3;b++)if(!map[Math.max(0,Math.min(WIDE-1,j+b))*WIDE+Math.max(0,Math.min(WIDE-1,i+a))])return false
     return true
   }
   return data
+}
+
+/** Fills a ring with holes at the height h. */
+export const lids=k=>([ring,...holes],h)=>{
+  const v=r=>r.map(p=>new Vector2(...p)),all=[ring,...holes].flat()
+  for(const f of ShapeUtils.triangulateShape(v(ring),holes.map(v))){const p=f.map(i=>[all[i][0],h,all[i][1]]),up=(p[1][2]-p[0][2])*(p[2][0]-p[0][0])-(p[1][0]-p[0][0])*(p[2][2]-p[0][2])>0,[a,b,c]=up?p:[p[0],p[2],p[1]];k.tri(a,b,c,[a,b,c].map(q=>[q[0],q[2]]))}
 }
 
 /**
@@ -47,10 +58,7 @@ export function townOf(text){
 export function drawTown(k,data,{y=0,sea=y-2,clear=()=>false,open,ground='#a8a297',street='#77736e',lawn='#64803f',quay='#8f887c',tree,trees=600,
   walls=['#d9cfb8','#c7a98a','#e2ddd0','#b98268','#cbbd9c','#d8c08e','#cfc6b6'],roofs=[['#a4583f',TILES],['#4a4a4f',SLATE],['#94523d',TILES]],flat=[['#4c4d52',SLATE],['#63666a',SLATE],['#5b5653',SLATE]]}={}){
   const loose=(ink,kind,draw)=>k.using({ink,kind,loose:true},draw),chance=i=>{const s=Math.sin(i*127.1+3.7)*43758.5453;return s-Math.floor(s)}
-  const lid=([ring,...holes],h)=>{
-    const v=r=>r.map(p=>new Vector2(...p)),all=[ring,...holes].flat()
-    for(const f of ShapeUtils.triangulateShape(v(ring),holes.map(v))){const p=f.map(i=>[all[i][0],h,all[i][1]]),up=(p[1][2]-p[0][2])*(p[2][0]-p[0][0])-(p[1][0]-p[0][0])*(p[2][2]-p[0][2])>0,[a,b,c]=up?p:[p[0],p[2],p[1]];k.tri(a,b,c,[a,b,c].map(q=>[q[0],q[2]]))}
-  }
+  const lid=lids(k)
   // Ponds inside the open ring are the castle's own.
   const land=open?data.land.map(([ring,...holes])=>[ring,...holes.filter(h=>!h.some(p=>within(open,...p))),...within(ring,...open[0])?[open]:[]]):data.land
   const hills=typeof y==='function',known=new Map

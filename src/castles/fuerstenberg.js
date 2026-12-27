@@ -1,8 +1,9 @@
-import {surveyed} from './survey.js'
+import {inValley} from './valley.js'
+import town from './towns/fuerstenberg.js'
 import {face,mason} from './facade.js'
 import {roofer,turned} from './roofs.js'
 import {battler,front} from './battlements.js'
-import {arc,CLOTH,DARK,grow,LEAVES,PLAIN,PLASTER,rect,RUBBLE,SLATE,WATER,within,WOOD} from './kit.js'
+import {arc,CLOTH,DARK,grow,LEAVES,PLAIN,PLASTER,rect,RUBBLE,SLATE,WOOD} from './kit.js'
 
 // The ruin of Fürstenberg above Rheindiebach. The survey knows only the plain keep: all is drawn by hand on the measured heights, after photographs from every side and from the air.
 const STONE='#90877a',PALE='#a49785',PINK='#d9b9a0',TRIM='#c4a58c'
@@ -72,13 +73,12 @@ function draw(k,ground,p){
     p.person(20,37,120,{coat:'#8a5a4a'});p.person(18.6,38.4,120,{coat:'#4f6a86'});p.person(-1,4.4,30,{coat:'#5b6b50'})
   })
 }
-const RIVER=[[1306,-33],[1046,-115],[1038,-106],[1000,-103],[975,-119],[928,-128],[825,-222],[613,-341],[198,-710],[-84,-997],[-227,-1094],[-310,-1162],[-342,-1175],[-520,-1400],[-1046,-1400],[-1047,-1388],[-989,-1297],[-955,-1260],[-957,-1237],[-863,-1061],[-711,-890],[-229,-442],[-121,-359],[-3,-288],[121,-199],[174,-188],[217,-145],[219,-126],[282,-41],[505,110],[838,306],[1021,385],[1050,418],[1263,566],[1345,642],[1400,717],[1400,9]]
-export const castle=surveyed({
+export const castle=inValley(town,{river:-26.5},{
   id:'fuerstenberg',name:['Fürstenberg Castle','Burg Fürstenberg'],place:['Rheindiebach, Germany','Rheindiebach, Deutschland'],spot:[7.78732,50.04179],zero:100,survey:90,office:'rp',park:80,themes:[['g',['History of Germany','Geschichte Deutschlands']]],
   look:{wall:[STONE,RUBBLE],trim:TRIM,roof:['#4d535b',SLATE],chimneys:false,finial:0},
-  clear:(x,z)=>within(RIVER,x,z)||x>-26&&x<40&&z>-19&&z<36||x>34&&x<54&&z>-12&&z<16||x>-8&&z>-6&&z<130&&x>-20+z*.1&&x<130||x<-34&&x>-110&&z>0&&z<100,woods:[420,.16],mini:{view:[[8,60,4],140,14,120],foot:44},
+  clear:(x,z)=>x>-26&&x<40&&z>-19&&z<36||x>34&&x<54&&z>-12&&z<16||x>-8&&z>-6&&z<130&&x>-20+z*.1&&x<130||x<-34&&x>-110&&z>0&&z<100,mini:{view:[[8,60,4],140,14,120],foot:44},
   soil:{uGrass:'#6b7a40',uDry:'#93805c',uSoil:'#8f7458',uRock:'#7d7468',uTree:'#4c6033',uPath:'#b3a68e',uWater:'#4f6558'},
-  more:(k,ground,p)=>k.using({ink:STONE,kind:RUBBLE},()=>{draw(k,ground,p);k.using({ink:'#546a62',kind:WATER,loose:true},()=>k.lid(RIVER,-30.6))}),
+  more:(k,ground,p)=>k.using({ink:STONE,kind:RUBBLE},()=>{draw(k,ground,p)}),
   about:['Heights of walls and ground come from the official survey of today and from its aerial picture. Keep, shield wall, tower, hall and ring wall are drawn by hand after photographs from every side and from the air, to about half a metre. The patches of plaster are placed freely, and the outworks in the north-west lie under trees and are less certain.','Die Höhen von Mauern und Gelände stammen aus der amtlichen Vermessung von heute und ihrem Luftbild. Bergfried, Schildmauer, Turm, Palas und Ringmauer sind von Hand nach Fotografien von allen Seiten und aus der Luft gezeichnet, auf etwa einen halben Meter genau. Die Putzflecken sind frei gesetzt, und die Vorwerke im Nordwesten liegen unter Bäumen und sind weniger sicher.'],
   stages:[[2025,['Today','Heute'],['A ruin since 1689, open to walkers.','Seit 1689 Ruine, für Wanderer offen.']]],
   home:[[6,60,4],150,11,105],

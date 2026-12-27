@@ -1,8 +1,9 @@
-import {surveyed} from './survey.js'
+import {inValley} from './valley.js'
+import town from './towns/ehrenbreitstein.js'
 import {face,facesOf,mason} from './facade.js'
 import {roofer,turned} from './roofs.js'
 import {battler} from './battlements.js'
-import {arc,DARK,EARTH,grow,LEAVES,PAVING,PLAIN,PLASTER,RUBBLE,SLATE,WATER,within} from './kit.js'
+import {arc,DARK,EARTH,grow,LEAVES,PAVING,PLAIN,PLASTER,RUBBLE,SLATE,within} from './kit.js'
 
 // Outlines and heights are measured; façades, loopholes, gates and parapets are drawn by hand after photographs.
 // All points count from the middle of the north side of the upper court; the model's own middle lies 35 m east and 70 m south of it.
@@ -136,15 +137,13 @@ function draw(k,ground){
   })
 }
 const CASTLE=T([[-175,-190],[10,-190],[110,-95],[245,-60],[245,20],[140,125],[-30,130],[-100,250],[-105,330],[-175,330]])
-// The rivers below, 1.4 km around, from OpenStreetMap; the measured land ends at 250 m.
-const RIVER=[[-260,-1396],[-285,-1331],[-310,-1178],[-325,-1143],[-345,-1026],[-422,-742],[-484,-597],[-489,-563],[-521,-505],[-579,-334],[-629,-232],[-678,-162],[-802,-67],[-841,-63],[-847,-110],[-861,-114],[-885,-103],[-882,-81],[-993,-47],[-990,-15],[-950,-23],[-947,-15],[-985,-6],[-1030,-10],[-1106,-70],[-1119,-90],[-1114,-106],[-1080,-108],[-1084,-240],[-1116,-238],[-1175,-200],[-1234,-194],[-1241,-185],[-1237,-97],[-1176,-101],[-1128,-62],[-1106,-32],[-1109,-21],[-1400,-51],[-1400,187],[-1070,151],[-923,111],[-803,47],[-683,-43],[-668,-40],[-624,-76],[-612,-71],[-632,62],[-625,66],[-727,509],[-741,676],[-786,931],[-852,1142],[-865,1155],[-972,1400],[-664,1400],[-559,1128],[-424,646],[-414,337],[-360,154],[-293,-139],[-113,-759],[-71,-998],[82,-1400]]
-export const castle=surveyed({
+export const castle=inValley(town,{river:-38.1},{
   id:'ehrenbreitstein',name:['Ehrenbreitstein Fortress','Festung Ehrenbreitstein'],place:['Germany','Deutschland'],spot:[7.61519,50.36437],zero:100,survey:250,office:'rp',park:70,themes:[['g',['History of Germany','Geschichte Deutschlands']]],
   look:{wall:['#cfc4ae',PLASTER],trim:'#b7a88f',roof:['#545a61',SLATE],chimneys:false,finial:0,without:CASTLE},
   level:[[T([[5,-176],[11,-172],[20,-150],[36,-113],[52,-79],[54,-73],[77,-68],[97,-64],[105,-53],[107,-11],[110,-4],[151,10],[167,19],[174,30],[160,43.5],[79,14],[73,3],[89,9],[84,-41],[40,-51],[36,-43],[-6,-143],[3,-170]]),72.6],[T([[-116.6,136.4],[-111,138.4],[-102.6,138.8],[-95,136],[-89.6,131.4],[-87.6,126],[-74,134],[-134,226],[-149,219],[-142.6,200],[-131,172],[-124,152]]),71]],
-  clear:(x,z)=>{const [a,b]=[x+35,z+70];return within(RIVER,x,z)||within(CASTLE,x,z)&&!(a>108&&a<175&&b<-8)&&!(a<-112&&b<150)&&!(a>25&&b>128)},woods:[420,.05],mini:{view:[[0,70,0],215,24,560],foot:20},reach:300,farthest:1800,
+  clear:(x,z)=>{const [a,b]=[x+35,z+70];return within(CASTLE,x,z)&&!(a>108&&a<175&&b<-8)&&!(a<-112&&b<150)&&!(a>25&&b>128)},mini:{view:[[0,70,0],215,24,560],foot:20},reach:300,farthest:1800,
   soil:{uGrass:'#5f7040',uDry:'#7b7d50',uSoil:'#8d7d68',uRock:'#85766b',uTree:'#46592f',uPath:'#beb3a0',uWater:'#56685f'},
-  more:(k,ground)=>k.using({ink:STONE,kind:RUBBLE},()=>{draw(k,ground);k.using({ink:'#4f655f',kind:WATER,loose:true},()=>k.lid(RIVER,-38.5))}),
+  more:(k,ground)=>k.using({ink:STONE,kind:RUBBLE},()=>{draw(k,ground)}),
   about:['Outlines, heights of walls and roofs and the ground come from the official survey of today and its aerial picture. Fronts, arches, gates, loopholes and parapets are drawn by hand after photographs from the air, from the Rhine and from the courts. Where no photograph shows an outer wall, its rows of loopholes follow the walls beside it. The tents, stages and railings of today, the cable car, the lift and the rooms inside are not shown.','Umrisse, Höhen von Mauern und Dächern sowie das Gelände stammen aus der amtlichen Vermessung von heute und ihrem Luftbild. Fronten, Bögen, Tore, Schießscharten und Brüstungen sind von Hand nach Fotografien aus der Luft, vom Rhein und aus den Höfen gezeichnet. Wo keine Fotografie eine Außenmauer zeigt, folgen die Reihen der Scharten den Mauern daneben. Zelte, Bühnen und Geländer von heute, die Seilbahn, der Aufzug und die Räume im Inneren fehlen.'],
   stages:[[2025,['Today','Heute'],['The Prussian fortress built between 1817 and 1828 above the mouth of the Moselle.','Die preußische Festung, 1817 bis 1828 über der Mündung der Mosel erbaut.']]],
   home:[p([-10,40]).toSpliced(1,0,72),232,24,420],

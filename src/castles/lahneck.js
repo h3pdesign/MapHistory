@@ -1,8 +1,9 @@
-import {surveyed} from './survey.js'
+import {inValley} from './valley.js'
+import town from './towns/lahneck.js'
 import {face,facesOf,mason} from './facade.js'
 import {roofer,turned} from './roofs.js'
 import {battler,front} from './battlements.js'
-import {arc,DARK,frame,grow,LEAVES,PLAIN,PLASTER,rect,RUBBLE,SLATE,WOOD,WATER,within} from './kit.js'
+import {arc,DARK,frame,grow,LEAVES,PLAIN,PLASTER,rect,RUBBLE,SLATE,WOOD} from './kit.js'
 
 // Walls and roofs are drawn by hand on the measured heights, after photographs from the air and the ground and the plan of 1914.
 const STONE='#a39379',PALE='#c9bda5',KEEPER='#95836a',CREAM='#d6c7a2',DARKER='#857a68',ROOF='#4d545d',BLUE='#4b5766',FRAME='#b59a86',WHITE='#ebe8e0',RED='#9a4038'
@@ -96,14 +97,12 @@ function draw(k,ground){
   const yew=(x,z,r,h)=>loose('#3f5733',LEAVES,()=>{const y=ground(x,z);k.cone(x,z,r*.8,r,y-.3,y+h*.45,10);k.cone(x,z,r,r*.55,y+h*.45,y+h*.8,10);k.cone(x,z,r*.55,.1,y+h*.8,y+h,10)});yew(-37.8,-2.6,2.2,7);yew(-13.6,20.6,1.7,7.4);yew(-16.6,17,1.6,6.4)
 }
 const skip=[[-10,38],[0,37.4],[-60,10],[4,29],[9,0],[4.2,6.2],[-8,-8],[-3,-3],[-10,18],[-15,0],[13,9],[-9.4,14.6],[0,12],[-6,15.4],[22,0],[10.4,-19],[9,15],[-6,11],[16.6,0],[-14,5],[-9,10]].map(([x,z])=>[x,z,{skip:true}])
-// The rivers below, 1.4 km around, from OpenStreetMap; the measured land ends at 250 m.
-const RIVER=[[54,-183],[-149,-231],[-300,-244],[-628,-223],[-699,-217],[-749,-202],[-890,-194],[-1011,-211],[-1022,-205],[-1079,-220],[-1180,-273],[-1247,-347],[-1366,-599],[-1400,-713],[-1400,1],[-1315,177],[-1248,391],[-1202,491],[-1106,656],[-1024,766],[-997,783],[-996,806],[-902,952],[-883,1070],[-856,1109],[-841,1093],[-831,1095],[-828,1158],[-731,1285],[-661,1400],[-259,1400],[-418,1166],[-484,1106],[-478,1095],[-627,852],[-689,721],[-778,572],[-934,362],[-1038,189],[-1247,-262],[-1239,-265],[-1124,-179],[-821,-133],[-654,-166],[-501,-182],[-205,-188],[7,-128],[144,-73],[199,-62],[271,-66],[335,-85],[335,-102],[315,-94],[352,-121],[357,-106],[378,-119],[395,-171],[511,-314],[460,-350],[441,-320],[428,-324],[563,-497],[543,-494],[428,-344],[414,-340],[298,-204],[224,-169],[169,-166],[125,-176],[110,-164],[118,-162],[110,-154],[154,-139],[215,-135],[289,-164],[342,-202],[304,-143],[211,-106],[169,-103],[37,-164],[8,-168],[64,-162]]
-export const castle=surveyed({
+export const castle=inValley(town,{river:-67.4},{
   id:'lahneck',name:['Lahneck Castle','Burg Lahneck'],place:['Germany','Deutschland'],spot:[7.61212,50.30651],zero:130,survey:90,office:'rp',park:80,themes:[['g',['History of Germany','Geschichte Deutschlands']]],
   look:{wall:[STONE,RUBBLE],trim:FRAME,roof:[ROOF,SLATE],chimneys:false,finial:0,parts:skip},
-  clear:(x,z)=>within(RIVER,x,z)||x>-46&&x<30&&z>-19&&z<30&&!(x<-20&&z>14)||x>-24&&x<30&&z>20&&z<52||x>-74&&x<-42&&z>2&&z<22,woods:[380,.1],mini:{view:[[-4,26,0],222,12,185],foot:-16},
+  clear:(x,z)=>x>-46&&x<30&&z>-19&&z<30&&!(x<-20&&z>14)||x>-24&&x<30&&z>20&&z<52||x>-74&&x<-42&&z>2&&z<22,mini:{view:[[-4,26,0],222,12,185],foot:-16},
   soil:{uGrass:'#5a693b',uDry:'#747649',uSoil:'#84765f',uRock:'#8b8073',uTree:'#465a30',uPath:'#a99e88',uWater:'#4f6558'},
-  more:(k,ground)=>k.using({ink:STONE,kind:RUBBLE},()=>{draw(k,ground);k.using({ink:'#4f655f',kind:WATER,loose:true},()=>k.lid(RIVER,-68.5))}),
+  more:(k,ground)=>k.using({ink:STONE,kind:RUBBLE},()=>{draw(k,ground)}),
   about:['Heights of walls, roofs and ground come from the official survey of today and from its aerial picture. Keep, houses, chapel, turrets, windows and walls are drawn by hand after photographs from the Rhine, the Lahn, the court and the air, and after a plan of 1914, to about half a metre. Trees hide the outer walls in the west and south-west, so their height is estimated, and the rooms are not shown.','Die Höhen von Mauern, Dächern und Gelände stammen aus der amtlichen Vermessung von heute und ihrem Luftbild. Bergfried, Häuser, Kapelle, Türmchen, Fenster und Mauern sind von Hand nach Fotografien vom Rhein, von der Lahn, aus dem Hof und aus der Luft sowie nach einem Grundriss von 1914 gezeichnet, auf etwa einen halben Meter genau. Bäume verdecken die äußeren Mauern im Westen und Südwesten, ihre Höhe ist geschätzt, die Räume fehlen.'],
   stages:[[2025,['Today','Heute'],['The medieval castle of the archbishops of Mainz, rebuilt from 1854 in the English Gothic taste.','Die mittelalterliche Burg der Erzbischöfe von Mainz, ab 1854 im Geschmack der englischen Gotik ausgebaut.']]],
   home:[[-4,27,2],225,12,165],

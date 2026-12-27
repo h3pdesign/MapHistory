@@ -1,4 +1,5 @@
-import {surveyed} from './survey.js'
+import {inValley} from './valley.js'
+import town from './towns/gutenfels.js'
 import {face,facesOf,mason} from './facade.js'
 import {roofer,turned} from './roofs.js'
 import {battler,front} from './battlements.js'
@@ -83,10 +84,10 @@ function draw(k,ground){
   vines([[-4,36],[14,41],[34,52]],5,0,2.6);vines([[17,27],[30,32],[45,40]],5,0,2.5);vines([[50,30],[66,36]],7,0,2.5)
 }
 const skip=[[-32,-13],[10,15],[0,5],[5,-8],[-4,-3],[16,-7],[-8,-6],[12,9],[18,1],[40,-8]].map(([x,z])=>[x,z,{skip:true}])
-export const castle=surveyed({
+export const castle=inValley(town,{river:-98.7},{
   id:'gutenfels',name:['Gutenfels Castle','Burg Gutenfels'],place:['Germany','Deutschland'],spot:[7.76537,50.08775],zero:170,survey:100,office:'rp',park:80,themes:[['g',['History of Germany','Geschichte Deutschlands']]],
   look:{wall:[STONE,RUBBLE],trim:TRIM,roof:['#75808a',SLATE],chimneys:false,finial:0,parts:skip},
-  clear:(x,z)=>x>-62&&x<50&&z>-20&&z<24||x>-8&&x<70&&z>=24&&z<66,woods:[420,.1],mini:{view:[[-14,8,0],215,15,150],foot:-20},
+  clear:(x,z)=>x>-62&&x<50&&z>-20&&z<24||x>-8&&x<70&&z>=24&&z<66,mini:{view:[[-14,8,0],215,15,150],foot:-20},
   soil:{uGrass:'#5d6b3b',uDry:'#7a7a4b',uSoil:'#877861',uRock:'#80776b',uTree:'#465a30',uPath:'#a99e88',uWater:'#4f6558'},
   more:(k,ground)=>k.using({ink:STONE,kind:RUBBLE},()=>draw(k,ground)),
   about:['Heights of walls, roofs and ground come from the official survey of today and from its aerial picture. Palace, keep, battlements, windows and walls are drawn by hand after a photograph from the air, photographs of the palace, and the measured drawings by Cohausen and Ebhardt in the inventory of monuments of 1914, to about half a metre. The gatehouse and the side of the palace behind the keep are simplified, and the rooms are not shown.','Die Höhen von Mauern, Dächern und Gelände stammen aus der amtlichen Vermessung von heute und ihrem Luftbild. Palas, Bergfried, Zinnen, Fenster und Mauern sind von Hand nach einem Foto aus der Luft, Fotografien des Palas und den Bauaufnahmen von Cohausen und Ebhardt im Denkmälerverzeichnis von 1914 gezeichnet, auf etwa einen halben Meter genau. Das Torhaus und die Seite des Palas hinter dem Bergfried sind vereinfacht, die Räume fehlen.'],

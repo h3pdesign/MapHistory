@@ -1,8 +1,9 @@
-import {surveyed} from './survey.js'
+import {inValley} from './valley.js'
+import town from './towns/stahleck.js'
 import {face,facesOf,mason} from './facade.js'
 import {roofer,turned} from './roofs.js'
 import {battler,front} from './battlements.js'
-import {arc,CLOTH,frame,grow,LEAVES,PLAIN,PLASTER,rect,RUBBLE,SLATE,WATER,within,WOOD} from './kit.js'
+import {arc,CLOTH,frame,grow,LEAVES,PLAIN,PLASTER,rect,RUBBLE,SLATE,WATER,WOOD} from './kit.js'
 
 // The survey knows flat boxes here: all is drawn by hand on the measured heights, after photographs from every side and from the air.
 const STONE='#8c8478',BROWN='#83776a',CAP='#a99c88',ROOF='#4a5059',WHITE='#ebe7de',RED='#7f3b34'
@@ -136,14 +137,12 @@ function draw(k,ground){
   })
 }
 const skip=[[-1.95,23.95],[17,-41],[-2.8,-1.3],[1,-30],[-23.4,3.4],[-18,3],[-14,1],[-13,-4],[-13,0],[-5,8.5],[-10,13],[8,-27],[-2,-18],[22,-29],[18,-40],[21,-15],[27,-19],[-8,-16]].map(([x,z])=>[x,z,{skip:true}])
-// The Rhine below, 1.4 km around, from OpenStreetMap; the measured land ends at 250 m.
-const RIVER=[[1400,796],[1235,672],[1204,659],[706,38],[665,-27],[654,-103],[677,-293],[748,-654],[781,-954],[848,-1400],[373,-1400],[354,-1128],[268,-747],[267,-650],[278,-585],[312,-506],[355,-214],[364,46],[397,186],[496,400],[499,447],[556,538],[590,597],[683,773],[834,945],[1316,1392],[1328,1400],[1400,1400]],ISLE=[[412,-507],[378,-615],[374,-709],[387,-855],[463,-1125],[497,-1180],[524,-1204],[534,-1190],[547,-1113],[526,-776],[495,-620],[471,-553]]
-export const castle=surveyed({
+export const castle=inValley(town,{river:-78.1},{
   id:'stahleck',name:['Stahleck Castle','Burg Stahleck'],place:['Germany','Deutschland'],spot:[7.76574,50.05828],zero:150,survey:70,office:'rp',park:70,themes:[['g',['History of Germany','Geschichte Deutschlands']]],
   look:{wall:[STONE,RUBBLE],trim:CAP,roof:[ROOF,SLATE],chimneys:false,finial:0,parts:skip},
-  clear:(x,z)=>within(RIVER,x,z)&&!within(ISLE,x,z)||x>-46&&x<46&&z>-24&&z<24&&!(x<-24&&z<-6)||x>-6&&x<44&&z>-48&&z<0||x>-52&&x<-22&&z>24&&z<52||x>30&&x<46&&z>20&&z<42,woods:[380,.1],mini:{view:[[2,26,-6],330,14,135],foot:14},
+  clear:(x,z)=>x>-46&&x<46&&z>-24&&z<24&&!(x<-24&&z<-6)||x>-6&&x<44&&z>-48&&z<0||x>-52&&x<-22&&z>24&&z<52||x>30&&x<46&&z>20&&z<42,mini:{view:[[2,26,-6],330,14,135],foot:14},
   soil:{uGrass:'#5a693b',uDry:'#747649',uSoil:'#84765f',uRock:'#7d7468',uTree:'#4c6033',uPath:'#a99e88',uWater:'#4f6558'},
-  more:(k,ground)=>k.using({ink:STONE,kind:RUBBLE},()=>{draw(k,ground);k.using({ink:'#4f655f',kind:WATER,loose:true},()=>k.lid(RIVER,-79,[ISLE]))}),
+  more:(k,ground)=>k.using({ink:STONE,kind:RUBBLE},()=>{draw(k,ground)}),
   about:['Heights of walls, roofs and ground come from the official survey of today and from its aerial picture. Keep, hall, half-timbered houses, shield wall, gate, roofs and windows are drawn by hand after photographs from every side, from the court and from the air, to about half a metre. The rooms are not shown, and the timbers follow the real ones only in their main lines.','Die Höhen von Mauern, Dächern und Gelände stammen aus der amtlichen Vermessung von heute und ihrem Luftbild. Bergfried, Palas, Fachwerkhäuser, Schildmauer, Tor, Dächer und Fenster sind von Hand nach Fotografien von allen Seiten, aus dem Hof und aus der Luft gezeichnet, auf etwa einen halben Meter genau. Die Räume fehlen, und das Fachwerk folgt dem wirklichen nur in den Hauptlinien.'],
   stages:[[2025,['Today','Heute'],['A youth hostel since the 1920s, rebuilt step by step on the medieval ruin.','Seit den 1920er-Jahren Jugendherberge, Schritt für Schritt auf der mittelalterlichen Ruine wieder aufgebaut.']]],
   home:[[2,28,-6],330,13,130],

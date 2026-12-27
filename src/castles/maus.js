@@ -1,8 +1,9 @@
-import {surveyed} from './survey.js'
+import {inValley} from './valley.js'
+import town from './towns/maus.js'
 import {face,facesOf,mason} from './facade.js'
 import {roofer,turned} from './roofs.js'
 import {battler,front} from './battlements.js'
-import {arc,DARK,frame,grow,LEAVES,PLAIN,rect,RUBBLE,WATER,within} from './kit.js'
+import {arc,DARK,frame,grow,LEAVES,PLAIN,rect,RUBBLE} from './kit.js'
 
 // The survey knows plain blocks here: all is drawn by hand on the measured heights, after photographs and the plan of 1914.
 const STONE='#9c9384',DARKER='#837a6a',CAP='#bcb09a',LEAD='#8b939c',ROSE='#bb9f90',RED='#70453f',WHITE='#e9e5dc'
@@ -104,14 +105,12 @@ function draw(k,ground){
   tree(-1.4,-1.6,3.9,11.4,44);tree(4.6,21.6,2.9,8.6,36.2)
 }
 const skip=[[-3,10],[-9,-8],[-8,1],[-12,0],[-16,-9],[25,10],[13.6,-3.5],[-22,-18],[11,20],[-16.3,5],[-15.5,-18]].map(([x,z])=>[x,z,{skip:true}])
-// The rivers below, 1.4 km around, from OpenStreetMap; the measured land ends at 250 m.
-const RIVER=[[-1400,325],[-1194,332],[-1065,315],[-763,327],[-643,345],[-633,331],[-563,364],[-558,357],[-537,362],[-531,336],[-474,325],[-112,482],[-33,527],[98,629],[242,776],[334,888],[395,978],[598,1400],[848,1400],[773,1215],[758,1152],[732,1094],[706,1067],[695,997],[678,965],[625,908],[611,862],[570,799],[539,783],[531,755],[429,618],[373,563],[359,524],[306,466],[102,313],[-17,252],[-164,194],[-161,185],[-191,174],[-194,183],[-488,100],[-494,111],[-511,108],[-517,94],[-582,80],[-630,95],[-637,84],[-629,71],[-691,68],[-747,52],[-965,34],[-1026,34],[-1060,47],[-1279,51],[-1305,42],[-1400,38]]
-export const castle=surveyed({
+export const castle=inValley(town,{river:-82.8},{
   id:'maus',name:['Maus Castle','Burg Maus'],place:['Germany','Deutschland'],spot:[7.69594,50.17186],zero:150,survey:80,office:'rp',park:70,themes:[['g',['History of Germany','Geschichte Deutschlands']]],
   look:{wall:[STONE,RUBBLE],trim:ROSE,roof:[LEAD,PLAIN],chimneys:false,finial:0,parts:skip},
-  clear:(x,z)=>within(RIVER,x,z)||x>-31&&x<43&&z>-15&&z<29||x>-36&&x<18&&z>-28&&z<4,woods:[380,.1],mini:{view:[[-4,50,0],205,12,135],foot:16},
+  clear:(x,z)=>x>-31&&x<43&&z>-15&&z<29||x>-36&&x<18&&z>-28&&z<4,mini:{view:[[-4,50,0],205,12,135],foot:16},
   soil:{uGrass:'#5a693b',uDry:'#747649',uSoil:'#84765f',uRock:'#8b8073',uTree:'#465a30',uPath:'#a99e88',uWater:'#4f6558'},
-  more:(k,ground)=>k.using({ink:STONE,kind:RUBBLE},()=>{draw(k,ground);k.using({ink:'#4f655f',kind:WATER,loose:true},()=>k.lid(RIVER,-83.7))}),
+  more:(k,ground)=>k.using({ink:STONE,kind:RUBBLE},()=>{draw(k,ground)}),
   about:['Heights of walls, roofs and ground come from the official survey of today and from its aerial picture. Hall, tower house, keep, battlements, windows and walls are drawn by hand after photographs from the Rhine, the hill and the air, and after a plan of 1914, to about half a metre. The sides towards the court and the valley in the north are partly estimated, and the rooms are not shown.','Die Höhen von Mauern, Dächern und Gelände stammen aus der amtlichen Vermessung von heute und ihrem Luftbild. Palas, Wohnturm, Bergfried, Zinnen, Fenster und Mauern sind von Hand nach Fotografien vom Rhein, vom Berg und aus der Luft sowie nach einem Grundriss von 1914 gezeichnet, auf etwa einen halben Meter genau. Die Seiten zum Hof und zum Tal im Norden sind teilweise geschätzt, die Räume fehlen.'],
   stages:[[2025,['Today','Heute'],['Rebuilt around 1900 by the architect Wilhelm Gärtner on the medieval walls.','Um 1900 vom Architekten Wilhelm Gärtner auf den mittelalterlichen Mauern wieder aufgebaut.']]],
   home:[[-3,51,1],205,12,125],
