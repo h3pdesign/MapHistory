@@ -166,6 +166,7 @@ export const castle=surveyed({
   more,level:[[POND,-.45]],clear:(x,z)=>Math.hypot(x-26,z-1)<27,
 
   stages:[[2025,['Today','Heute'],['The castle in its pond in a side valley of the Spessart.','Das Schloss in seinem Weiher in einem Seitental des Spessarts.']]],
+  table:[24,3,46,282],
   home:[[22,7,1],278,14,66],
   sights:[[['Across the pond','Über den Weiher'],[22,7,0],283,4,62],[['Gate','Tor'],[10,4,13],205,7,24],[['Court','Hof'],[30,4,5],250,14,17],[['Arcade','Arkade'],[21,4,-1],178,8,15],[['From above','Von oben'],[24,3,3],240,55,65]],
   about:['Plan and heights come from the official 3D survey of today. The castle is drawn by hand after photographs of the pond side, the gate side and the court, with windows, gables and portals in their real places, to about half a metre. The fronts to the slope in the north and to the moat in the east are partly estimated. The mill and the farm buildings keep their measured walls. The inside is not shown.','Grundriss und Höhen stammen aus der amtlichen 3D-Vermessung von heute. Das Schloss ist von Hand nach Fotografien der Weiherseite, der Torseite und des Hofes gezeichnet, Fenster, Giebel und Portale stehen auf etwa einen halben Meter genau an ihrem Platz. Die Seiten zum Hang im Norden und zum Graben im Osten sind teils geschätzt. Mühle und Wirtschaftsgebäude behalten ihre vermessenen Mauern. Das Innere fehlt.'],
