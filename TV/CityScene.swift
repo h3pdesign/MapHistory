@@ -213,6 +213,13 @@ final class CityScene {
         if let first=s.first,now.year<first,let i=plan.periods.firstIndex(where:{ $0.year==plan.usual }) {choose(i)}
         fly(goal(s))
     }
+    /// A place of a guided story in its year, as #rome-3d?year=-44&at=12.4755,41.8950 opens it on the website.
+    func tell(_ year:Int,_ place:String?) {
+        selected=nil
+        choose(plan.periods.lastIndex { $0.year<=year } ?? 0)
+        guard let at=place.flatMap({ plan.places?[$0] }) else {return reset()}
+        fly(Pose(at:SIMD3(at[0],ground(at[0],at[1])+6,at[1]),distance:650,bearing:plan.sights[0].turn,down:1.02))
+    }
     func look(item i:Int) {
         guard let box=boxes[i] else {return}
         let c=(box.low+box.high)/2,wide=simd_length(box.high-box.low)

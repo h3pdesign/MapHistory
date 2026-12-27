@@ -113,7 +113,7 @@ struct MarchData: Decodable, Sendable {
     }
 }
 /// The chart as src/napoleonMuseum/march.js draws it, 1000 by 460 points.
-private struct MarchChart: View, Animatable {
+struct MarchChart: View, Animatable {
     let data:MarchData
     var day:Double
     let tr:Lang

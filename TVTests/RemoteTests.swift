@@ -859,6 +859,24 @@ final class RemoteTests: XCTestCase {
         sleep(3)
         snapshot("An event of his life")
     }
+    /// The battles of 1813 stand in a line, and each leads to the map or its table.
+    func testCampaigns() {
+        let app=launch("museum/napoleon")
+        let hall=app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'hall ' AND label CONTAINS 'wars of liberation'")).firstMatch
+        XCTAssertTrue(app.buttons["hall 1"].waitForExistence(timeout:20))
+        for _ in 0..<24 where !(hall.exists && hall.hasFocus) {remote.press(.right);usleep(300_000)}
+        XCTAssertTrue(hall.hasFocus)
+        remote.press(.select);sleep(2)
+        snapshot("The wars of liberation")
+        for _ in 0..<4 where !app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'fight ' AND hasFocus == true")).firstMatch.exists {remote.press(.down);sleep(1)}
+        let fight=app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'fight ' AND hasFocus == true")).firstMatch
+        XCTAssertTrue(fight.exists)
+        XCTAssertTrue(fight.label.contains("win"),fight.label)
+        snapshot("The line of battles")
+        remote.press(.select);sleep(4)
+        XCTAssertFalse(fight.exists)
+        snapshot("A battle of 1813")
+    }
     func testNapoleon() {
         var app=launch("museum/napoleon")
         let picture=app.buttons["exhibit letizia"].firstMatch,name=app.staticTexts["pieceName"].firstMatch
@@ -2339,6 +2357,47 @@ final class RemoteTests: XCTestCase {
         remote.press(.select);sleep(2)
         XCTAssertTrue(app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'person ' AND hasFocus == true")).firstMatch.exists)
         snapshot("Ruler of another year")
+    }
+    /// A story moves from step to step, lets people look around and leads on at its end.
+    func testStories() {
+        let app=launch("story/bismarck/2")
+        let step=app.staticTexts["storyStep"],play=app.buttons["storyPlay"]
+        XCTAssertTrue(step.waitForExistence(timeout:20))
+        XCTAssertEqual(step.label,"Out of the Baltic")
+        sleep(1)
+        XCTAssertTrue(play.hasFocus)
+        remote.press(.select);sleep(1)
+        XCTAssertEqual(play.label,"Play on")
+        focus(app.buttons["storyNext"],.right,in:app)
+        // The ships sail on to the next moment on the same map.
+        remote.press(.select);sleep(1)
+        XCTAssertEqual(step.label,"A picture from the air")
+        remote.press(.select);sleep(4)
+        XCTAssertEqual(step.label,"The pride of the navy")
+        XCTAssertTrue(app.descendants(matching:.any)["storyShip"].exists)
+        snapshot("A ship in a story")
+        focus(app.buttons["storyAround"],.right,in:app)
+        remote.press(.select);sleep(3)
+        XCTAssertTrue(app.staticTexts["shipName"].waitForExistence(timeout:10))
+        for _ in 0..<3 where !step.exists {remote.press(.menu);sleep(2)}
+        XCTAssertEqual(step.label,"The pride of the navy")
+        XCTAssertEqual(play.label,"Play on")
+    }
+    func testStoryEnd() {
+        let app=launch("story/augustus/13")
+        let step=app.staticTexts["storyStep"]
+        XCTAssertTrue(step.waitForExistence(timeout:20))
+        focus(app.buttons["storyNext"],.right,in:app)
+        remote.press(.select);sleep(1);remote.press(.select);sleep(4)
+        XCTAssertEqual(step.label,"A city of marble")
+        snapshot("The last step")
+        XCTAssertTrue(app.buttons["storyFollowing"].hasFocus)
+        remote.press(.select);sleep(3)
+        XCTAssertEqual(step.label,"The ship")
+        // By itself the story moves on.
+        let next=app.staticTexts.matching(NSPredicate(format:"identifier == 'storyStep' AND label == 'Out of the Baltic'")).firstMatch
+        XCTAssertTrue(next.waitForExistence(timeout:45))
+        snapshot("The next story")
     }
     /// Lovers and their children stand apart from the marriages, and the card counts all children.
     func testLovers() {

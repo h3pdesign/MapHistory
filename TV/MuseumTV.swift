@@ -19,6 +19,7 @@ struct MuseumData: Decodable, Sendable {
     struct Link:Decodable,Sendable {let name,go:[String]}
     /// A book on the shelf of a hall: its spine, whose it is, and the page it opens.
     struct Book:Decodable,Sendable {let written,colour,label,binding:String;let title,who,go:[String];let year:Int;let high,thick:Double}
+    struct Fight:Decodable,Sendable {let when,go:[String];let name:String;let his:Bool}
     struct Hall:Decodable,Sendable {
         let title:[String]
         let wall:String
@@ -27,6 +28,8 @@ struct MuseumData: Decodable, Sendable {
         let standing,coins,others:[Item]?
         let quotes:[Quote]?
         let books:[Book]?
+        /// The battles of a war in their order.
+        let course:[Fight]?
         let consuls:Bool?
         /// The rows of the hall, from the wall to the showcase.
         var rows:[[Item]] {[hanging,standing,coins,others].map { $0 ?? [] }}
@@ -201,6 +204,7 @@ private struct HallView: View {
                 }
             }.padding(.horizontal,90).focusSection()
             if let text=hall.text {Text(tr(text)).font(.system(size:25)).lineSpacing(4).opacity(0.92).frame(maxWidth:1450,alignment:.leading).fixedSize(horizontal:false,vertical:true).padding(.horizontal,90)}
+            if let course=hall.course {Course(battles:course,tr:tr)}
             if let quotes=hall.quotes,!quotes.isEmpty {
                 HStack(alignment:.top,spacing:24) {
                     ForEach(quotes.indices,id:\.self) { i in
@@ -231,6 +235,43 @@ private struct HallView: View {
     }
 }
 
+/// The battles of a war as a line of dots, light for the Allies and gold for Napoleon. Each leads to its place on the map or its table.
+private struct Course: View {
+    let battles:[MuseumData.Fight]
+    let tr:Lang
+    var body: some View {
+        VStack(alignment:.leading,spacing:14) {
+            ScrollView(.horizontal) {
+                HStack(spacing:0) {
+                    ForEach(battles.indices,id:\.self) { i in
+                        let b=battles[i]
+                        NavigationLink(value:MuseumData.page(b.go)) {
+                            VStack(spacing:6) {
+                                dot(b.his)
+                                Text(tr(b.when)).font(.system(size:19)).opacity(0.85)
+                                Text(b.name).font(.system(size:22,weight:.semibold))
+                            }.lineLimit(1).fixedSize().frame(minWidth:132)
+                        }
+                        .buttonStyle(ExhibitButton())
+                        // The line runs behind the dots from the first to the last.
+                        .background(alignment:.top) {
+                            HStack(spacing:0) {
+                                Rectangle().opacity(i==0 ? 0:0.4)
+                                Rectangle().opacity(i==battles.count-1 ? 0:0.4)
+                            }.frame(height:3).padding(.top,20)
+                        }
+                        .accessibilityLabel(tr(b.when)+", "+b.name+", "+won(b.his)).accessibilityIdentifier("fight \(i+1)")
+                    }
+                }.padding(.horizontal,90).padding(.vertical,12)
+            }.scrollIndicators(.hidden).scrollClipDisabled().padding(.vertical,-12).focusSection()
+            HStack(spacing:34) {
+                ForEach([true,false],id:\.self) { his in HStack(spacing:10) {dot(his);Text(won(his))} }
+            }.font(.system(size:20)).padding(.horizontal,90).accessibilityHidden(true)
+        }
+    }
+    private func won(_ his:Bool)->String {his ? tr("Napoleon wins","Napoleon siegt"):tr("The Allies win","Die Verbündeten siegen")}
+    private func dot(_ his:Bool)->some View {Circle().fill(his ? Color(hex:"#d9a93a"):.white).strokeBorder(Color(hex:"#26241f"),lineWidth:3).frame(width:22,height:22)}
+}
 private struct Exhibit: View {
     let item:MuseumData.Item
     let row:Int
