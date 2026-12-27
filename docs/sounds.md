@@ -1,6 +1,6 @@
 # Sounds of the vehicles
 
-Every tank, aircraft, airship and ship of the register has its own sound. The buttons **Engine** (motors, steam, jets) and **Under way** (sails, oars, gliders) on the stage of a model start it, and a line beside them names what is heard. In a 3D sea battle the nearest aircraft and the nearest ship are heard while it plays. In the land battles tanks are heard while they roll, aircraft until their troops have landed, and ships off the coast, on the map and in 3D.
+Every tank, aircraft, airship, ship, unit, torpedo, mine, bomb, missile and shell of the register has its own sound. Cannons are heard as they fire. The buttons **Engine** (motors, steam, jets), **Under way** (sails, oars, gliders), **March**, **Gallop**, **Run**, **Drop**, **Shot**, **Flight** and **Explosion** on the stage of a model start it, and a line beside them names what is heard. In a 3D sea battle the nearest aircraft and the nearest ship are heard while it plays. In the land battles tanks are heard while they roll, aircraft until their troops have landed, and ships off the coast, on the map and in 3D.
 
 No sound is a recording. The browser works all of them out from the data of the real machine when they are wanted, so there is no file to load. Nobody has compared them by ear with a running original, and they cannot be as rich as one.
 
@@ -10,14 +10,21 @@ No sound is a recording. The browser works all of them out from the data of the 
 | --- | --- |
 | [motors.js](../src/motors.js) | Engines, and which vehicle has which: number of engines, propeller, gear, track links, speed of the shell, rate of the machine guns. `shipDrive` finds the machinery of a ship |
 | [motorSound.js](../src/motorSound.js) | Makes short loops from it and plays them |
-| [motorWorker.js](../src/motorWorker.js) | Makes the loops of a battle beside the picture, so that it does not falter |
+| [soundTools.js](../src/soundTools.js) | Filters, knocks and tones that all of them share |
+| [motorWorker.js](../src/motorWorker.js) | Makes the loops beside the picture, so that it does not falter |
 | [modelTools.js](../src/modelTools.js) | The buttons on the stage |
 | [battleSound.js](../src/battleSound.js), [seaView.js](../src/seaView.js) | What is nearest in a battle, how far off and on which side |
 
 - **Motors.** Each cylinder is a small blow. Their number, order, angles and the turns a minute give the beat, the litres its depth, and diesel, two-stroke or open exhausts its colour. A radial engine with five or nine cylinders on one crank therefore throbs, and a V12 purrs.
 - **Aircraft** add the beat of the propeller tips, and tanks the links of their tracks, softer on rubber.
 - **Steam.** Paddle wheels, engines with pistons, turbines, turbines with electric drive and a reactor differ in the beat of the pistons, the whine and the turns of the screws. Merchant ships and liners sound their horn as they start, lower for a longer ship.
-- **Sails and oars.** Water along the hull, wind in the rigging and creaking timber, by the length of the ship.
+- **Sails.** The bow in the waves, the wind around the masts, ropes that each sing their own tone, canvas that flutters and claps, blocks and creaking timber, by the length of the ship. As she gets under way a ship from 1480 on rings her bell, and a warship from 1600 on first pipes with the boatswain's call.
+- **Oars** strike the water together. A piper gives the beat on ancient warships, a whistle on later galleys, a drum on Korean and Japanese ships. Longships have none, for nothing is known of one.
+- **Units** ([otherSounds.js](../src/otherSounds.js)) march or gallop: gravel under bare feet, leather, nailed boots or rubber, ringing armour, a drum for infantry of the 16th to 19th century, a pipe for Sparta. Horses before about 900 and those of the Mongols go without irons.
+- **Torpedoes** are heard as by a hydrophone, with an engine of cold air, heated gas or electricity.
+- **Bombs, shells, missiles and mines** ([eventSound.js](../src/eventSound.js)) are heard once, by someone beside the goal. The tone of a bomb follows its speed and drops as it passes. Shells crack and the largest roll like a train, armour rings, a V1 falls silent before its dive, and a V2 strikes before it is heard coming.
+- **Rocket launches** of the Moon page roar until the rocket has left the air ([launchSound.js](../src/moon/launchSound.js)). In space nothing is heard.
+- **Small loudspeakers.** A telephone gives back little below 450 Hz, so each of these sounds has a part above it, which the tests measure.
 - **Bows and crossbows** have the falling tone of the string and its slap, the air along the arrow, the strike far off, then the quiver, the nock on the string and the wood as it bends; the crossbow also clicks as the nut takes the string.
 - **Engines before the cannon** ([siegeSound.js](../src/siegeSound.js)) are heard in step with their parts: the click of catch and ratchet, the blow of the arms with the hum of the cord, the sling through the air, creaking timber and rope while they are wound, and the shot as it strikes far off. A large engine sounds deeper.
 - **Guns** sound by calibre, powder and speed of the shell. Fixed and flexible machine guns of aircraft and tanks fire at the rate of their own type.
@@ -42,5 +49,6 @@ A unit of a land battle that is no infantry, cavalry or artillery needs a line i
 - Where the engine of a boat is not certain, only its kind is named, such as "Diesel engine". The register calls S 2 to S 5 diesel boats; early German motor torpedo boats partly ran on petrol, and this is open.
 - A steamship's machinery follows from her type and year unless her page names it, so a single ship can differ. Where a page leaves it open, the line says that the engine is not known.
 - Of the troop carriers of D-Day only the main type is heard: Dakotas for the American landings and the 3rd Parachute Brigade, Stirlings for the 5th Parachute and the 6th Airlanding Brigade. Halifaxes and Albemarles flew too. The tanks at Omaha are heard as Shermans with the radial engine, those of the 21st Panzer Division as Panzer IV. All this is from general knowledge.
+- Steps a minute, the drum on the march, the piper, whistle and drum of the rowers, the first bells and boatswain's calls, the horses' irons, and how bombs and shells sound follow general knowledge and were not looked up one by one. The melodies are made up. A drum stands for the infantry of a whole period, though not every regiment drummed alike.
 - How loud the parts are against each other is an estimate.
 - Apple TV has none of these sounds yet.

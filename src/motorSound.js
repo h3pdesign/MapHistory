@@ -1,55 +1,8 @@
 // The sound of engines, screws, tracks and sails, worked out in the browser from the data in src/motors.js. No recordings, nothing to load.
 // Every sound is a few seconds that join without a seam: each firing of each cylinder at its moment, then the pipe it goes through, the valves,
 // the blades of the propeller, the links of the tracks. Everything up to motorLoops() is plain arithmetic, so src/motors.test.js can measure it.
-const TAU=Math.PI*2,rate=32000,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mix=(a,b,k)=>a+(b-a)*k
-/** The same vehicle always sounds the same, and a little different from its neighbour. */
-function dice(text){
-  let s=7
-  for(const c of text)s=(s*31+c.charCodeAt(0))%2147483646+1
-  return ()=>(s=s*16807%2147483647)/2147483647
-}
-// Filters that go round twice, so that the end runs into the beginning.
-function round(d,step){for(let turn=0;turn<2;turn++)for(let i=0;i<d.length;i++){const v=step(d[i],i,turn);if(turn)d[i]=v}return d}
-function low(d,hz){const k=1-Math.exp(-TAU*hz/rate);let y=0;return round(d,x=>y+=k*(x-y))}
-function high(d,hz){const k=1-Math.exp(-TAU*hz/rate);let y=0;return round(d,x=>x-(y+=k*(x-y)))}
-function band(d,hz,q){
-  const w=TAU*hz/rate,a=Math.sin(w)/2/q,b1=-2*Math.cos(w)/(1+a),b2=(1-a)/(1+a),g=a/(1+a);let x1=0,x2=0,y1=0,y2=0
-  return round(d,x=>{const y=g*(x-x2)-b1*y1-b2*y2;x2=x1;x1=x;y2=y1;y1=y;return y})
-}
-/** A pipe open at its end throws the pulse back upside down. */
-function pipe(d,metres,back){
-  const n=Math.max(2,Math.round(metres*2/420*rate)),line=new Float32Array(n);let at=0,y=0
-  return round(d,x=>{y+=.45*(line[at]-y);const v=x-back*y;line[at]=v;at=(at+1)%n;return v})
-}
-const noise=(n,roll)=>{const d=new Float32Array(n);for(let i=0;i<n;i++)d[i]=roll()*2-1;return d}
-const add=(d,other,level)=>{for(let i=0;i<d.length;i++)d[i]+=other[i]*level;return d}
-const each=(d,fn)=>{for(let i=0;i<d.length;i++)d[i]*=fn(i/d.length);return d}
-/** Sets the mean to nothing and the loudness to one value. */
-function level(d,want=.2){
-  let sum=0,power=0
-  for(const v of d)sum+=v
-  sum/=d.length
-  for(const v of d)power+=(v-sum)**2
-  const k=want/Math.sqrt(power/d.length||1)
-  for(let i=0;i<d.length;i++){const v=(d[i]-sum)*k;d[i]=Math.abs(v)<.6?v:Math.sign(v)*(.6+.38*Math.tanh((Math.abs(v)-.6)/.38))}
-  return d
-}
-/** Adds one knock at second t: a tone of hz that fades within `fade` seconds, its beginning rounded over `soft` seconds, with hiss of its own. */
-function knock(d,t,hz,fade,loud,{soft=0,hiss=0,roll,drop=0}={}){
-  const n=d.length,from=Math.floor(t*rate),long=Math.min(n,Math.ceil(fade*6*rate)),a=Math.exp(-1/(fade*rate)),w=TAU*hz/rate,rise=soft*rate
-  let e=loud,p=0
-  for(let i=0;i<long;i++){
-    const v=e*(Math.cos(p)+(hiss?hiss*(roll()*2-1):0))
-    d[(from+i)%n]+=i<rise?v*i/rise:v
-    e*=a;p+=w*(1-drop*i/long)
-  }
-}
-/** A tone with whole swings within the loop, and its overtones. */
-function tone(d,hz,loud,parts=[1]){
-  const n=d.length
-  parts.forEach((part,k)=>{const swings=Math.round(hz*(k+1)*n/rate);if(swings*rate/n<rate*.4)for(let i=0;i<n;i++)d[i]+=Math.sin(TAU*((swings*i/n)%1)+k)*loud*part})
-  return d
-}
+import {TAU,rate,clamp,mix,dice,low,high,band,pipe,noise,add,each,level,knock,tone,wash as water} from './soundTools.js'
+import {hullLoops,introOf} from './otherSounds.js'
 
 /** Engines with cylinders at a speed: exhaust, valves or diesel knock, blower and propeller. rpm is that of the crankshaft. load: 0 idling to 1. */
 function cylinders(e,rpm,load,name,{prop,electric}={}){
@@ -99,12 +52,6 @@ function tracks({link,rubber},speed,name){
   }
   return level(low(d,rubber?1500:6000))
 }
-/** Water along a hull: rush that swells and falls, at the bow of a fast ship a steady roar. fast 0 to 1. */
-function water(length,fast,name){
-  const roll=dice(name+'sea'),n=rate*7,d=low(noise(n,roll),mix(420,900,fast)),spray=high(noise(n,roll),1500),waves=clamp(Math.round(7/(2+length/28)),1,4)
-  each(d,p=>1+.45*(1-fast*.6)*Math.sin(TAU*waves*p)+.2*Math.sin(TAU*3*p+2));each(spray,p=>(.5+.5*Math.sin(TAU*waves*p-.7))**3)
-  return level(add(level(d),level(spray),.1+.16*(1-fast)),.2)
-}
 /** Steam engines with pistons, turbines, and what the screws or paddle wheels do. */
 function steam(m,load,name){
   const roll=dice(name+m.plant),rpm=m.rpm*(.94+dice(name)()*.12)*mix(.35,1,load),turn=60/rpm,{plant,length}=m,big=clamp(length/200,.15,1.3)
@@ -136,33 +83,6 @@ function steam(m,load,name){
 }
 /** The blades of a screw as they pass the hull. */
 function blades(d,beats,roll,loud){const n=d.length,wash=low(noise(n,roll),190);each(wash,p=>(.5+.5*Math.cos(TAU*beats*p))**3);return add(d,level(wash),loud)}
-/** Wood that works: the slip and stick of a joint, heard through a plank. */
-function creak(d,t,roll,big){
-  const n=d.length,long=.25+roll()*.8,first=26+roll()*40,hz=mix(620,210,big)*(.8+roll()*.5);let s=0
-  while(s<long){const q=s/long;knock(d,(t+s)%(n/rate),hz,.009,Math.sin(Math.PI*q)*(.6+roll()*.5));knock(d,(t+s)%(n/rate),hz*2.7,.004,Math.sin(Math.PI*q)*.3);s+=1/(first*(1+q*.8))}
-}
-/** Wind in the canvas and ropes. */
-function wind(length,name){
-  const roll=dice(name+'wind'),n=rate*9,big=clamp(length/75,.1,1),d=band(noise(n,roll),mix(620,330,big),.7),whistle=band(noise(n,roll),mix(1500,880,big)*(.9+roll()*.2),14),flaps=new Float32Array(n)
-  each(d,p=>.7+.25*Math.sin(TAU*2*p)+.18*Math.sin(TAU*5*p+1));each(whistle,p=>(.5+.5*Math.sin(TAU*3*p+.6))**2)
-  for(let i=0;i<Math.round(4+6*(1-big));i++)knock(flaps,roll()*9,mix(110,55,big),.03,.5+roll()*.6,{hiss:1.6,soft:.008,roll})
-  return level(add(add(level(d),level(whistle),.22),low(flaps,700),.12))
-}
-function timber(length,name){
-  const roll=dice(name+'wood'),d=new Float32Array(rate*11),big=clamp(length/70,0,1)
-  for(let i=0;i<Math.round(3+big*7);i++)creak(d,roll()*11,roll,big)
-  return level(d,.09)
-}
-/** Oars: the catch, the pull through the water, the knock on the pins. */
-function oars(length,name){
-  const roll=dice(name+'oars'),stroke=60/(length>25?26:30),strokes=4,seconds=stroke*strokes,n=Math.round(seconds*rate),d=new Float32Array(n),pull=low(noise(n,roll),800),men=clamp(Math.round(length),4,34)
-  for(let s=0;s<strokes;s++)for(let i=0;i<men;i++){
-    const t=(s*stroke+.15+roll()*.09*(1+length/40)+seconds)%seconds
-    knock(d,t,170+roll()*120,.02,.5+roll()*.4,{hiss:2.2,soft:.004,roll});knock(d,(t+stroke*.36)%seconds,310+roll()*160,.012,.4+roll()*.3)
-  }
-  each(pull,p=>Math.max(0,Math.sin(TAU*((p*strokes)%1)-.6))**1.5)
-  return level(add(level(low(d,2600)),level(pull),.8))
-}
 function jet(load,name,burn){
   const roll=dice(name+'jet'),n=rate*4,rpm=mix(3000,8700,load),d=low(noise(n,roll),mix(500,2400,load)),deep=band(noise(n,roll),mix(120,210,load),.7),tear=high(low(noise(n,roll),5200),1100)
   level(d);add(d,level(deep),.9);add(d,level(tear),.3*load)
@@ -190,62 +110,62 @@ export function motorLoops(m,name='',passing=false){
   }else if(m.drive==='steam'){
     const loud=clamp(.55+m.length/500,.55,.95)
     put(()=>steam(m,0,name),loud*.6,0,1,1.8);put(()=>steam(m,1,name),0,loud,.5,1);put(()=>water(m.length,m.light?1:.6,name),.14,.5)
-    if(m.sails)put(()=>wind(m.length,name),.08,.2)
+    if(m.sails)hullLoops({drive:'rig',length:m.length},name,put,passing)
   }else if(m.drive==='jet'){put(()=>jet(0,name,m.burn),.5,0,1,1.7,m.count);put(()=>jet(1,name,m.burn),0,1,.55,1,m.count);roll()}
-  else if(m.drive==='glide'){put(()=>beat(wind(12,name),90),.1,.7,.8,1.15)}
-  else{
-    const small=clamp(m.length/60,.3,1)
-    put(()=>water(m.length,m.deep?.3:.35,name),m.deep?.1:.35,m.deep?.25:.6)
-    if(m.deep)put(()=>level(tone(tone(new Float32Array(rate*3),96,1,[1,.5,.3]),377,.4,[1,.3])),.2,.55,.6,1)
-    if(m.drive==='sail'||m.sails)put(()=>wind(m.length,name),.2,m.drive==='sail'?.55:.2)
-    if(m.drive==='oars')put(()=>oars(m.length,name),0,.75,.7,1)
-    put(()=>timber(m.length,name),.5*small,.9*small)
-  }
+  else if(m.drive==='glide'){hullLoops(m,name,put,passing)}
+  else hullLoops(m,name,put,passing)
   return list
 }
 export const loopRate=rate
 /** Tones of a steam whistle or horn. Ships of 200 m and more sound between 70 and 200 Hz, small ones higher, as the rules for whistles ask (33 CFR 86.01). */
 export const hornOf=(length,name)=>{const k=dice(name+'horn'),low=length>=200?mix(125,78,clamp((length-200)/120,0,1)):length>=75?mix(280,140,(length-75)/125):mix(520,300,clamp(length/75,0,1)),f=low*(.95+k()*.1);return k()<.45?[f,f*1.26,f*1.5]:k()<.6?[f,f*1.19]:[f]}
 
-// The loops of what came by last in a battle. A worker works them out, so that the picture does not falter.
-const kept=new Map()
-let worker
-function work(m,name){
-  const here=()=>kept.set(name,motorLoops(m,name,true))
-  try{
-    if(worker===undefined){
-      worker=new Worker(new URL('./motorWorker.js',import.meta.url),{type:'module'})
-      worker.onmessage=({data:[name,loops]})=>kept.set(name,loops)
-      worker.onerror=()=>{worker=null;for(const [id,loops] of kept)if(!loops)kept.delete(id)}
-    }
-    if(worker)worker.postMessage([m,name]);else here()
-  }catch{worker=null;here()}
+// A worker works the loops out, so that the picture does not falter, or this page itself where there is none.
+const kept=new Map(),waiting=new Map()
+let worker,asked=0
+function work(m,name,passing){
+  return new Promise(done=>{
+    const here=()=>done(motorLoops(m,name,passing))
+    try{
+      if(worker===undefined){
+        worker=new Worker(new URL('./motorWorker.js',import.meta.url),{type:'module'})
+        worker.onmessage=({data:[id,loops]})=>{waiting.get(id)?.done(loops);waiting.delete(id)}
+        worker.onerror=()=>{worker=null;for(const {here} of waiting.values())here();waiting.clear()}
+      }
+      if(!worker)return here()
+      waiting.set(++asked,{done,here});worker.postMessage([asked,m,name,passing])
+    }catch{worker=null;here()}
+  })
 }
+/** All loops of a vehicle, for motor(). */
+export const allLoops=(m,name)=>work(m,name,false)
 /** The loops of a vehicle that comes by, or nothing as long as they are being made. Ask again a moment later. */
 export function passingLoops(m,name){
   const loops=kept.get(name)
-  if(!kept.has(name)){kept.set(name,null);if(kept.size>12)kept.delete(kept.keys().next().value);work(m,name);return kept.get(name)}
+  if(!kept.has(name)){kept.set(name,null);if(kept.size>12)kept.delete(kept.keys().next().value);work(m,name,true).then(loops=>kept.set(name,loops));return}
   if(loops){kept.delete(name);kept.set(name,loops)}
   return loops
 }
 /** Plays it. out: {audio, to}, where to is the place it is led to. Has to be made after the press of a button. */
-export function motor(m,{audio,to},name='',{passing,alive}={}){
+export function motor(m,{audio,to},name='',{loops,passing,alive}={}){
   const out=audio.createGain(),dull=audio.createBiquadFilter(),side=audio.createStereoPanner?.(),nodes=[]
   dull.frequency.value=16000;out.gain.value=0
-  const from=(passing||motorLoops(m,name)).map(l=>{
+  const from=(passing||loops||motorLoops(m,name)).map(l=>{
     const gain=audio.createGain(),buffer=audio.createBuffer(1,l.data.length,rate);buffer.copyToChannel(l.data,0);gain.gain.value=0;gain.connect(dull)
     const roll=dice(name+nodes.length),sources=Array.from({length:l.copies},(_,i)=>{const s=audio.createBufferSource(),off=l.copies>1?1+(roll()-.5)*.016:1;s.buffer=buffer;s.loop=true;s.connect(gain);s.start(0,roll()*buffer.duration);nodes.push(s);return {s,off}})
     return {...l,gain,sources}
   })
   dull.connect(out);(side?out.connect(side):out).connect(to)
-  const slow=m.engines?.[0].big||m.drive==='steam'?1.8:m.drive==='jet'?2.4:1,tank=!!m.tracks
+  const slow=m.engines?.[0].big||m.drive==='steam'?1.8:m.drive==='jet'?2.4:1,tank=!!m.tracks,wait=/motor|steam|jet/.test(m.drive)?1.1+slow*.9:0
   // speed: 0 stopped, 1 idling, 2 under way. The sound follows it step by step.
-  let speed=0,want=0,timer=0,since=0,drift=0,pitch=1,still=0
+  let speed=0,want=0,timer=0,since=0,drift=0,pitch=1,still=0,before=audio.currentTime
   function step(first){
     if(alive&&!alive())return stop()
-    const now=audio.currentTime,dt=.06
+    // On a busy device the steps come late, and then have to be larger.
+    const now=audio.currentTime,dt=first?.06:clamp(now-before,.02,.4)
+    before=now
     since+=dt
-    if(want===2&&speed>=1&&since<1.1+slow*.9);else speed+=clamp(want-speed,-dt/(slow*(speed>1?.9:.7)),dt/(speed<1?slow*.8:slow*1.5))
+    if(want===2&&speed>=1&&since<wait);else speed+=clamp(want-speed,-dt/(slow*(speed>1?.9:.7)),dt/(speed<1?slow*.8:slow*1.5))
     drift+=(Math.sin(since*.7)*.5+Math.sin(since*1.9+1)*.5-drift)*.05
     const go=clamp(speed-1,0,1)*(tank?1-.16*(drift+1)*.5:1-.012*drift),k=clamp((go-.12)/.4,0,1),turn=Math.min(1,speed)
     for(const l of from){
@@ -265,10 +185,15 @@ export function motor(m,{audio,to},name='',{passing,alive}={}){
       o.connect(g).connect(to);o.start(at);o.stop(at+long+.6);if(part===5&&f===tones.at(-1))o.onended=()=>g.disconnect()
     }
   }
+  /** What is heard once at the start: the pipe and the bell of a ship, a torpedo that leaves its tube. */
+  function intro(){
+    const d=introOf(m,name);if(!d)return
+    const s=audio.createBufferSource(),buffer=audio.createBuffer(1,d.length,rate);buffer.copyToChannel(d,0);s.buffer=buffer;s.connect(out);s.start(audio.currentTime+.1);nodes.push(s)
+  }
   const made={
     on:true,ended:false,
     /** Starts, idles for a moment and gets under way. What passes in a battle is under way at once. */
-    start(){want=2;since=0;if(passing)speed=2;else{out.gain.setTargetAtTime(1,audio.currentTime,.02);if(m.horn)horn()}step(true);timer||=setInterval(step,60)},
+    start(){want=2;since=0;if(passing)speed=2;else{out.gain.setTargetAtTime(1,audio.currentTime,.02);if(m.horn)horn();else intro()}step(true);timer||=setInterval(step,60)},
     /** Runs down. at once: is cut off within a moment. */
     stop(quick){want=0;made.on=false;if(quick){out.gain.setTargetAtTime(0,audio.currentTime,.05);clearInterval(timer);setTimeout(stop,250)}},
     /** Where it is heard: far in metres, pan from -1 to 1, tune above 1 while it comes closer. */
