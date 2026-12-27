@@ -566,3 +566,55 @@ nelson | Nelson-class battleship | Schlachtschiff der Nelson-Klasse | 1927 | kbi
 ~repulse | Renown-class battlecruiser | Schlachtkreuzer der Renown-Klasse | 1941 | renown | 6x15in 3t2;12x4in s;8x4in aa
 ~belfast | Edinburgh-class light cruiser | Leichter Kreuzer der Edinburgh-Klasse | 1939 |  | 12x6in 4t3;12x4in 6t2;6x21in tt
 illustrious-1940 | Illustrious-class aircraft carrier | Flugzeugträger der Illustrious-Klasse | 1940 |  | 16x4.5in 8t2;~36 planes
+
+# Famous submarines, destroyers and boats
+@uspro https://www.usni.org/magazines/proceedings/2007/april/our-archive-uss-holland-ss-1 Proceedings, USS Holland
+@neu9 https://naval-encyclopedia.com/ww1/germany/u9-class.php Naval Encyclopedia, U 9 class
+@neu31 https://naval-encyclopedia.com/ww1/germany/u-31-class.php Naval Encyclopedia, U 31 class
+@rne11 https://rnsubs.co.uk/boats/subs/e-class/e11.html Barrow Submariners Association, HMS E11
+@rnuph https://rnsubs.co.uk/boats/subs/u-class/upholder.html Barrow Submariners Association, HMS Upholder
+@dwah https://www.history.navy.mil/research/histories/ship-histories/danfs/w/wahoo-i.html Dictionary of American Naval Fighting Ships, Wahoo
+@npsur https://www.navypedia.org/ships/france/fr_ss_surcouf.htm Navypedia, Surcouf
+@npb1 https://www.navypedia.org/ships/japan/jap_ss_b1.htm Navypedia, B1 type submarines
+@npsto https://www.navypedia.org/ships/japan/jap_ss_sto.htm Navypedia, STo type submarines
+@nps9 https://www.navypedia.org/ships/russia/ru_ss_sixbis.htm Navypedia, IX-bis series submarines
+@somsc http://www.sommergibili.com/scire.htm Sommergibili.com, Scirè
+@rnorz https://rnsubs.co.uk/boats/subs/the-9th-foltilla/orzel.html Barrow Submariners Association, Orzeł
+@dgw https://www.history.navy.mil/research/histories/ship-histories/danfs/g/george-washington-iii.html Dictionary of American Naval Fighting Ships, George Washington
+@rncon https://rnsubs.co.uk/index.php?PageID=925 Barrow Submariners Association, HMS Conqueror
+@bw212 https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/seesysteme-bundeswehr/u-boot-klasse-212-a Bundeswehr, U-Boot-Klasse 212 A
+@ne26 https://naval-encyclopedia.com/ww1/uk/26-knotters.php Naval Encyclopedia, the 26-knotters
+@dward https://www.history.navy.mil/research/histories/ship-histories/danfs/w/ward.html Dictionary of American Naval Fighting Ships, Ward
+@hwcam https://www.historyofwar.org/articles/weapons_USS_Buchanan_DD131_HMS_Campbeltown.html History of War, USS Buchanan and HMS Campbeltown
+@ubpio https://uboat.net/allies/warships/ship/5423.html uboat.net, ORP Piorun
+@pwpt https://pacificwrecks.com/ship/ptboat/PT-109.html Pacific Wrecks, PT-109
+@nemas https://naval-encyclopedia.com/ww1/italy/motoscafo-armato-silurante.php Naval Encyclopedia, MAS boats
+@nhmtb https://www.nationalhistoricships.org.uk/register/486/mtb-102 National Historic Ships, MTB 102
+
+~turtle76 | One-man submarine | Einmann-Tauchboot | 1776
+~brandtaucher | Experimental submarine | Versuchs-Tauchboot | 1851
+~hunley | Submarine driven by hand | Unterseeboot mit Handantrieb | 1864
+~holland1900 | Submarine, first of the US Navy | Unterseeboot, das erste der US-Marine | 1900 | uspro | 1x18in tt;1x8in s
+~u9 | U 9-class submarine | U-Boot der U-9-Klasse | 1910 | neu9 | 4x45cm tt;1x3.7cm s
+~u35 | U 31-class submarine | U-Boot der U-31-Klasse | 1914 | neu31 | 4x50cm tt;1x8.8cm s
+~e11 | E-class submarine | Unterseeboot der E-Klasse | 1914 | rne11 | 5x45cm tt;1x12pdr s
+~upholder | U-class submarine | Unterseeboot der U-Klasse | 1940 | rnuph | 4x21in tt;1x3in s
+~gato42 | Gato-class submarine | Unterseeboot der Gato-Klasse | 1942 | dwah | 10x21in tt;1x3in s;2x20mm aa
+~surcouf | Cruiser submarine, single ship | U-Kreuzer, Einzelschiff | 1934 | npsur | 2x20.3cm 1t2;2x37mm aa;8x55cm tt;4x40cm tt
+~i19 | B1-type submarine | Unterseeboot des Typs B1 | 1941 | npb1 | 6x53cm tt;1x14cm s;2x25mm aa
+~i400 | Submarine aircraft carrier of the Sen Toku type | Unterseeischer Flugzeugträger des Typs Sen Toku | 1944 | npsto | 8x53cm tt;1x14cm s;10x25mm aa;3 planes
+~s13 | S-class submarine, series IX-bis | Unterseeboot der S-Klasse, Serie IX-bis | 1941 | nps9 | 6x53cm tt;1x10cm s;1x45mm aa
+~scire | Adua-class submarine, carrier of manned torpedoes | Unterseeboot der Adua-Klasse, Träger bemannter Torpedos | 1938 | somsc | 6x53cm tt
+~orzel | Orzeł-class submarine | Unterseeboot der Orzeł-Klasse | 1939 | rnorz | 12x55cm tt;1x10.5cm s;2x40mm aa
+~gwash | George Washington-class missile submarine | Raketen-U-Boot der George-Washington-Klasse | 1959 | dgw | 6x21in tt
+~k19 | Project 658 missile submarine | Raketen-U-Boot des Projekts 658 | 1961
+~conqueror | Churchill-class nuclear submarine | Atom-U-Boot der Churchill-Klasse | 1971 | rncon | 6x21in tt
+~kursk | Project 949A cruise missile submarine | U-Boot mit Marschflugkörpern, Projekt 949A | 1994
+~u212 | Type 212 A submarine | U-Boot der Klasse 212 A | 2005 | bw212 | 6x53.3cm tt
+~havock93 | Torpedo boat destroyer, the first of her kind | Torpedobootzerstörer, der erste seiner Art | 1894 | ne26 | 1x12pdr s;3x6pdr s;3x45cm tt
+~ward18 | Wickes-class destroyer | Zerstörer der Wickes-Klasse | 1941 | dward | 4x4in s;2x3in aa;12x21in tt
+~campbeltown42 | Town-class destroyer, rebuilt as an explosive ship | Zerstörer der Town-Klasse, zum Sprengschiff umgebaut | 1942 | hwcam | 1x12pdr s;8x20mm aa
+~piorun40 | N-class destroyer | Zerstörer der N-Klasse | 1941 | ubpio | 6x12cm 3t2;1x4in aa;5x21in tt
+~pt109 | Elco motor torpedo boat | Schnellboot der Elco-Werft | 1943 | pwpt | 1x37mm s;1x20mm aa;4x21in tt
+~mas15 | Motor torpedo boat | Schnellboot | 1918 | nemas | 2x45cm tt
+~mtb102 | Motor torpedo boat, prototype | Schnellboot, Prototyp | 1940 | nhmtb | 2x21in tt

@@ -29,6 +29,8 @@ export function gunKit(k,P){
   }
   const circle=(r,n,x=0,y=0,from=0,to=turn)=>Array.from({length:n},(_,i)=>{const a=lerp(from,to,i/(to-from<6?n-1:n));return [x+Math.cos(a)*r,y+Math.sin(a)*r]})
   const rounded=(w,h,r,n=4)=>[[1,1],[-1,1],[-1,-1],[1,-1]].flatMap(([a,b],i)=>circle(r,n,a*(w/2-r),b*(h/2-r),i*Math.PI/2,(i+1)*Math.PI/2))
+  /** A box without rounded edges, of 12 triangles. */
+  const brick=(p,[a,h,c],look,turned=[])=>at(p,turned,()=>loft([-a/2,a/2].map(x=>[[x,-h/2,-c/2],[x,-h/2,c/2],[x,h/2,c/2],[x,h/2,-c/2]]),look))
   /** A bolt head that looks along d. */
   const hex=(p,d,r=.011,look=P,h=r*.8)=>bar(p,p.map((q,i)=>q+d[i]*h),r,look,r*.85,6)
   /** Rivets from one place to another, about step apart, looking along d. */
@@ -127,12 +129,12 @@ export function gunKit(k,P){
     air({r,w=.2,look=P,n=8,tread='lug',size=.11}){
       wheels.holes({r,n,w,rim:'air',look,size,place:.6})
       const m=tread==='rib'?0:Math.round(r*62)
-      for(let i=0;i<m;i++)for(const s of [-1,1]){const a=(i+(s>0?.5:0))/m*turn;at([Math.cos(a)*(r-.006),Math.sin(a)*(r-.006),s*w*.235],[0,0,a],()=>{box([0,0,0],[.022,turn*r/m*.5,w*.44],rubber,[s*.32,0,0]);box([-.02,0,s*w*.225],[.045,turn*r/m*.42,.012],rubber)})}
+      for(let i=0;i<m;i++)for(const s of [-1,1]){const a=(i+(s>0?.5:0))/m*turn;at([Math.cos(a)*(r-.006),Math.sin(a)*(r-.006),s*w*.235],[0,0,a],()=>{brick([0,0,0],[.022,turn*r/m*.5,w*.44],rubber,[s*.32,0,0]);brick([-.02,0,s*w*.225],[.045,turn*r/m*.42,.012],rubber)})}
       if(!m)at([0,0,0],[0,Math.PI/2,0],()=>{for(const z of [-.36,-.12,.12,.36])crisp([[z*w-w*.075,r-.02],[z*w-w*.075,r],[z*w+w*.075,r],[z*w+w*.075,r-.02]],rubber,{n:48})})
     }
   }
-  /** Sets a wheel of the kind in its place; it turns when the gun rolls back. */
-  const wheel=([x,y,z],s,{kind,twin,...o})=>k.wheels([x,y,z],o.r,()=>{for(const e of twin?[0,1]:[0])at([x,y,z+s*e*(o.w||.1)*1.12],[0,s<0?Math.PI:0,0],()=>twin&&!e?wheels.rim(o.r,o.r*(kind==='air'?.66:.8),o.w||.1,kind==='air'?'air':o.rim||'solid',P):wheels[kind](o))})
+  /** Sets a wheel of the kind in its place; it turns when the gun rolls back, unless it is free. */
+  const wheel=([x,y,z],s,{kind,twin,free,...o})=>(free?draw=>draw():draw=>k.wheels([x,y,z],o.r,draw))(()=>{for(const e of twin?[0,1]:[0])at([x,y,z+s*e*(o.w||.1)*1.12],[0,s<0?Math.PI:0,0],()=>twin&&!e?wheels.rim(o.r,o.r*(kind==='air'?.66:.8),o.w||.1,kind==='air'?'air':o.rim||'solid',P):wheels[kind](o))})
 
   /** The mouth of a barrel at x with its rifling, and the dark of the bore. */
   function bore(x,cal,look=P,{grooves=24,deep=3,edge=.12}={}){
@@ -149,12 +151,12 @@ export function gunKit(k,P){
     one(x,r,q,look){crisp([[0,q],[r*.5,q*1.05],[r*1.1,q*1.5],[r*2.6,q*1.5],[r*2.7,q*1.4],[r*2.7,r]],look,{n:36});for(const s of [-1,1])box([r*1.85,0,s*q*1.46],[r*.75,q*1.5,q*.14],black);return r*2.7}
   }
   /** A barrel from rows of [share of its length, radius in calibres]. b is the end at the breech. Gives back the place of the muzzle. */
-  function barrel(b,L,cal,rows,{brake,look=P,grooves,n=40}={}){
+  function barrel(b,L,cal,rows,{brake,look=P,grooves,n=40,kind}={}){
     const m=b+L,r=cal/2;crisp(rows.map(([f,q])=>[b+L*f,cal*q]),look,{n})
     let x=m
     if(brake)at([m,0,0],[],()=>{x=m+brakes[brake](m,r,cal*rows.at(-1)[1],look)})
     if(brake)turned([[x-.002,0],[x-.001,r*1.02]],black,{n:28});else bore(m,cal,look,{grooves})
-    k.muzzle([x,0,0],cal);return x
+    k.muzzle([x,0,0],cal,kind);return x
   }
   /** What closes the barrel behind x: block that slides to the side, block that drops, screw on a hinge. u is the calibre that its size follows. */
   const breeches={
@@ -191,5 +193,5 @@ export function gunKit(k,P){
   function panorama([x,y,z],s=1){at([x,y,z],[],()=>{box([0,0,0],[.075,.1,.06],dark);hand([-.02,.0,-.05],.035,'z',{spokes:3,grip:false,s:-1});bar([0,.04,0],[0,.2,0],.024,dark,.022,14);crisp([[.2,.03],[.225,.034],[.24,.034],[.25,.03],[.25,0]],steel,{turn:[0,0,Math.PI/2],n:16});pad([.004,.283,0],[.05,.07,.046],dark,[],.01);box([.031,.288,0],[.004,.034,.03],glass);bar([0,.1,0],[-.085,.115,0],.018,dark,.02,12);bar([-.085,.115,0],[-.1,.117,0],.025,rubber,.027,12)},s)}
   /** A telescope along the barrel. */
   const scope=([x,y,z],l=.42)=>{bar([x,y,z],[x+l,y,z],.024,dark,.03,14);bar([x+l,y,z],[x+l+.002,y,z],.025,glass,.025,14);bar([x-.06,y,z],[x,y,z],.032,rubber,.026,12);for(const f of [.25,.7])box([x+l*f,y-.03,z],[.05,.05,.05],dark)}
-  return {crisp,sheet,circle,rounded,hex,rivets,crown,girder,hand,chain,seat,wheel,bore,barrel,breeches,shell,cased,stand,crate,panorama,scope}
+  return {brick,crisp,sheet,circle,rounded,hex,rivets,crown,girder,hand,chain,seat,wheel,bore,barrel,breeches,shell,cased,stand,crate,panorama,scope}
 }

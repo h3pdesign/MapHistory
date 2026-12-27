@@ -1,6 +1,7 @@
 import {begin,course,free,read,strength,town,vectors,write} from './vectorMap.js'
 import {language} from './i18n.js'
 import {castlePlans} from './castlePlans.js'
+import {castleOf} from './castles/index.js'
 
 // Castles and palaces of Europe and the crusader castles. The sign of each follows the years, from the first castle to the
 // palace, the fortress or the ruin that it became. scripts/castles.py builds the data, castlePlans.js names the ground plans.
@@ -53,8 +54,8 @@ export function castlesMap(draw){
   function load(){
     return loading??=read('castles/map').then(data=>{
       castles=data.map(([rank,dates,lon,lat,en,de,text,german,source,plan])=>({
-        rank,dates,spot:course([[lon,lat]]),
-        place:{names:[en,de],points:[lon,lat],plan,rank,record:[lon,lat,en,dates.map(([state,year,about])=>[state,year,9,about,'']),
+        rank,dates,spot:course([[lon,lat]]),three:castleOf(plan),
+        place:{names:[en,de],points:[lon,lat],plan,rank,get pages(){const three=castleOf(plan);return three?[[language==='de'?'Burg in 3D zeigen':'Show the castle in 3D',three.link]]:[]},record:[lon,lat,en,dates.map(([state,year,about])=>[state,year,9,about,'']),
           ['',0,0,''],states[(dates.findLast(([state])=>!'RX'.includes(state))||dates[0])[0]].slice(1),[text,german,source]]}
       }))
     }).catch(error=>{loading=null;throw error})
@@ -74,6 +75,13 @@ export function castlesMap(draw){
     }
     return pictures.get(key)
   }
+  // The castles in 3D stand on the map as small models. Their pictures load once one comes into view.
+  const minis=new Map()
+  function mini({id}){
+    if(!minis.has(id)){const image=new Image();image.onload=draw;image.src=`./castles/${id}.webp`;minis.set(id,image)}
+    const image=minis.get(id)
+    return image.complete&&image.naturalWidth?image:null
+  }
   function places(ctx,view,boxes=[]){
     if(!castles)return
     const {place,size}=begin(ctx,view),{globe,w,h,years,together}=view,german=Number(language==='de'),from=steps[Number(!!together)],year=years?.[1],large=together||size<14?5.5:size<40?7:9
@@ -85,12 +93,19 @@ export function castlesMap(draw){
       const state=stateIn(item.dates,year)
       if(!state||hidden.has(state)||lon!==undefined&&open(item.place.plan,lon,lat))continue
       place(vectors(item.spot,globe),0,at)
-      const [x,y,front]=at,r=large-item.rank*.8
+      const model=item.three&&size>=(together?60:22)&&state!=='X'&&mini(item.three),front=at[2],r=model?Math.min(34,13+size*.05):large-item.rank*.8
+      // A small model moves aside for a mark of events at its place.
+      const [x,y]=model&&[[0,0],[0,-r-13],[-r-14,0],[0,r+13],[r+14,0]].map(([a,b])=>[at[0]+a,at[1]+b]).find(([a,b])=>free(boxes,[a-r,b-r,a+r,b+r]))||at
       if(front<.05||x<-9||y<-9||x>w+9||y>h+9)continue
       const mark=town(view,item.place,x,y,r+1),box=[x-r,y-r,x+r,y+r]
       if(mark.hidden||!free(boxes,box))continue
       mark.drawn=true
       boxes.push(box)
+      if(model){
+        const wide=r*2.5,high=wide*model.naturalHeight/model.naturalWidth
+        ctx.drawImage(model,x-wide/2,y+r*.62-high,wide,high);shown.push([item,x,y,r,mark,state])
+        continue
+      }
       const {sheet,wide}=picture(state,r)
       ctx.drawImage(sheet,x-wide/2,y-wide/2,wide,wide)
       shown.push([item,x,y,r,mark,state])
