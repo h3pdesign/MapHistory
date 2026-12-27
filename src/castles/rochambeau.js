@@ -14,6 +14,14 @@ const BARE=[[[0.8,-33.2],[19.8,19.5],[-0.0,26.6],[-19.0,-26.1]],[[-32.1,-18.2],[
 
 /** Grass inside a ring, where the aerial picture shows it dry. */
 const lawn=(data,ring)=>{const g=data.around?.paved,xs=ring.map(q=>q[0]),zs=ring.map(q=>q[1]),i=v=>Math.floor((v/SIDE+.5)*PAVED),w=j=>((j+.5)/PAVED-.5)*SIDE;if(g)for(let r=i(Math.min(...zs));r<=i(Math.max(...zs));r++)for(let c=i(Math.min(...xs));c<=i(Math.max(...xs));c++)if(within(ring,w(c),w(r)))g[r*PAVED+c]=0}
+// The foot of both banks of the Loir as [u, v], every 6 m from u=-60 on, from the laser heights of the ground. The outline in the map has a point only every 30 m.
+const BANKS=[[-17,-17.5,-17.5,-17.2,-17.8,-17.8,-17.8,-17.6,-17.8,-18,-18.2,-18.2,-18.2,-18.6,-20,-20.7,-19,-18,-16.6,-16.5,-16.1,-16,-16,-16,-15.5,-15.2,-15],[-46.8,-46.8,-46.5,-45.8,-45.5,-45.4,-45,-45.7,-45.5,-45.5,-45.8,-46.1,-44.8,-43.1,-43.5,-44.8,-45,-44.2,-43,-42.9,-42,-41.3,-41.4,-41,-40.8,-40.2,-40.8]].map(l=>l.map((v,i)=>[i*6-60,v]))
+function river(data){
+  const ring=data.around?.areas.filter(a=>a[0]===1).map(a=>a[1][0]).sort((a,b)=>b.length-a.length)[0];if(!ring)return
+  const uv=([x,z])=>[.3387*x+.9409*z,-.9409*x+.3387*z],first=ring.reduce((m,q,i)=>uv(q)[0]<uv(ring[m])[0]?i:m,0),all=[...ring.slice(first),...ring.slice(0,first)],from=BANKS[0][0][0]-3,to=BANKS[0].at(-1)[0]+3
+  for(const bank of BANKS){const on=q=>{const [u,v]=uv(q);return u>from&&u<to&&v<0&&v>-60&&v>-31===(bank[0][1]>-31)},a=all.findIndex(on),b=all.findLastIndex(on);if(a>=0)all.splice(a,b-a+1,...(uv(all[a])[0]<uv(all[b])[0]?bank:[...bank].reverse()).map(q=>P(...q)))}
+  ring.splice(0,ring.length,...all)
+}
 /** Faces of a plan by the side they look to; c gives the place along the face for u or v. */
 const sides=({F})=>({north:(v,a,b)=>Object.assign(F(b,v,a,v),{c:u=>b-u}),south:(v,a,b)=>Object.assign(F(a,v,b,v),{c:u=>u-a}),east:(u,a,b)=>Object.assign(F(u,b,u,a),{c:v=>b-v}),west:(u,a,b)=>Object.assign(F(u,a,u,b),{c:v=>v-a})})
 const story=(name,text)=>({item:{name,text}})
@@ -67,7 +75,13 @@ function tools(k,m,o,ground){
 function more(k,ground,p,data){
   k.using({ink:WALL,kind:PLAIN},()=>{
   const m=mason(k,{stone:STONE,trim:STONE,roof:SLATES,metal:'#4f565d'}),o=valois(k,m,{stone:STONE,trim:STONE,slate:SLATES,lead:LEAD}),t=tools(k,m,o,ground),a={...sides(D),...t.on(D)},all=[k,m,o,t,a]
-  pave(data,box(-22,8,16,29));middle(...all);wing(...all,-29.3,-5.3,-16,7.3,-1);wing(...all,10.4,-6,23.6,7.3,1);stair(...all);k.using({loose:true},()=>{hemicycle(...all,ground);rock(...all,ground);garden(...all,ground)})
+  // Under the shadow of the house and the crown of the tree on the bank the aerial picture could not tell gravel from grass.
+  for(const r of [box(-22,8,16,29),[[-57,11],[-46,10],[-34.5,9.8],[-29.4,8],[-29.4,4.4],[24,4.4],[26.5,1],[33,1],[33,16],[12,18.5],[12,26],[-29.6,26],[-29.6,14.8],[-56,14]].map(q=>P(...q))])pave(data,r)
+  for(const r of [box(18,-12.4,43,-8),box(35,1.5,39,6.5)])lawn(data,r)
+  pave(data,[[8,-15.2],[25,-14.8],[43,-14.4],[43,-11.5],[25,-11.6],[8,-10.4]].map(q=>P(...q)));river(data)
+  // The great tree on the bank is 23 m high; the survey makes trees taller, to allow for missed tops.
+  for(const q of data.around?.trees||[])if(Math.hypot(q[0]-P(29.7,-19.9)[0],q[1]-P(29.7,-19.9)[1])<2)q[2]=23
+  middle(...all);wing(...all,-29.3,-5.3,-16,7.3,-1);wing(...all,10.4,-6,23.6,7.3,1);stair(...all);k.using({loose:true},()=>{hemicycle(...all,ground);rock(...all,ground);garden(...all,ground)})
 })}
 
 /** The iron grille before the foot of a tall window. */
@@ -163,12 +177,13 @@ function rock(k,m,o,t,a,ground){
 
 function garden(k,m,o,t,a,ground){
   const line=(u0,v0,u1,v1,h,w)=>{const n=Math.max(1,Math.round(Math.hypot(u1-u0,v1-v0)/3)),A=Math.atan2(v1-v0,u1-u0),c=Math.cos(A),s=Math.sin(A);for(let i=0;i<n;i++){const p=i/n,q=(i+1)/n,e=(r,d)=>P(u0+(u1-u0)*r-s*d,v0+(v1-v0)*r+c*d),[x,z]=e((p+q)/2,0),y=ground(x,z);k.solid([e(p,-w/2),e(q,-w/2),e(q,w/2),e(p,w/2)],y-.8,y+h)}}
-  k.using({ink:YEW,kind:CLOTH},()=>{line(-36,18,-30,18,1.9,2.4);line(26,16.4,52,18.4,1.6,1.6);for(const [p,q] of [[21,15],[12,-14.8]])0;for(const [p,q] of [[21.4,14.6],[5.4,8.6],[-6.6,-10.4],[-16.6,-19.6],[-23.6,-26.8]])line(p,-7.6,q,-7.6,.9,.9)})
-  for(const [u,v,r,h] of [[6.5,-13.4,1.4,2.7],[-9.6,-13.4,1.4,2.6],[-16.4,-13.6,1.5,2.8],[14.4,-13.4,1.4,2.6],[-26,-13.8,1.4,2.4]])t.bush(...P(u,v),r,h,'#486a35')
+  k.using({ink:YEW,kind:CLOTH},()=>{line(-55,16,-30.6,16.4,2.2,1.4);line(-55,18.2,-30.6,19.4,2.2,1.4);line(-31.2,16.4,-31.2,19.4,2.2,1.2);line(26,16.4,52,18.4,1.6,1.6);for(const [p,q] of [[21,15],[12,-14.8]])0;for(const [p,q] of [[21.4,14.6],[5.4,8.6],[-6.6,-10.4],[-16.6,-19.6],[-23.6,-26.8]])line(p,-7.6,q,-7.6,.9,.9)})
+  // Clipped bushes along the bank, where the aerial picture shows them.
+  for(const [u,v,r,h] of [[-68.5,-17.6,2,2.5],[-55.3,-17,2,2.5],[-44.2,-16.9,2,2.5],[-33,-17.4,2.1,2.6],[-22.3,-17.2,2.1,2.6],[-15,-17.3,1.9,2.5],[-4.7,-17.6,1.3,1.8],[6.4,-17.8,1.4,1.9],[44.3,-16.7,2.2,2.6],[54.6,-16,1.8,2.3],[66.6,-16,2.2,2.6],[74.6,-15.8,1.9,2.4],[85.2,-15.2,1.6,2.1],[-49.8,9,2.2,2.9]])t.bush(...P(u,v),r,h,'#486a35')
 }
 
 export const castle=surveyed({
-  id:'rochambeau',name:['Château de Rochambeau','Schloss Rochambeau'],place:['Thoré-la-Rochette, France','Thoré-la-Rochette, Frankreich'],spot:[0.982,47.7964],zero:75,survey:200,office:'fr',park:150,reach:230,woods:[60,.1],themes:[['6',['Baroque','Barock']]],
+  id:'rochambeau',name:['Château de Rochambeau','Schloss Rochambeau'],place:['Thoré-la-Rochette, France','Thoré-la-Rochette, Frankreich'],spot:[0.982,47.7964],zero:75,survey:200,office:'fr',park:150,reach:230,woods:[60,0],themes:[['6',['Baroque','Barock']]],
   clear:(x,z)=>{const v=-.9409*x+.3387*z,u=.3387*x+.9409*z;return clearOf(BARE)(x,z)||v>24&&v<45&&u>-82&&u<95},
   level:[[box(-26.5,10,7,33.4),3.15]],
   look:{loose:true,wall:['#ddd2ba',6],trim:'#e8dfcb',windows:{wide:.95,high:1.4,every:6,story:2.9},parts:[]},

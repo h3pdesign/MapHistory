@@ -12,7 +12,7 @@ const look={
 }
 export default {
   id:'venice',year:1495,group:'medieval',label:['697–1797 · Republic of Venice','697–1797 · Republik Venedig'],
-  author:'OpenHistoricalMap · Cliopatria · Orbiseum',credit:'OpenHistoricalMap / Cliopatria / Natural Earth / Orbiseum',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#republic-of-venice',
+  author:'OpenHistoricalMap · Cliopatria · Orbiseum',credit:'OpenHistoricalMap / Cliopatria / Natural Earth / Orbiseum',source:'https://github.com/h3pdesign/Orbiseum/blob/main/docs/historical-maps.md#republic-of-venice',
   area:{id:'è',name:['Republic of Venice','Republik Venedig'],view:[20,40.9,10.5]},
   span:[697,1797],box:[8.6,34.2,36.4,47.3],routes:'venice',
   related:['byzantium','crusades','ottoman','renaissance','medieval','leonardo','habsburg','mongols','france','naval'],
