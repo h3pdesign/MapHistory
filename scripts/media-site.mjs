@@ -2,7 +2,7 @@
 // The workflow of h3pdesign/MapHistory-media runs this on the main branch of this repository.
 import {cp,mkdir,writeFile} from 'node:fs/promises'
 import {dirname,join} from 'node:path'
-import {movables} from '../vite.config.js'
+import {movables} from './movables.mjs'
 
 const out=process.argv[2]
 if(!out)throw Error('Missing folder')
