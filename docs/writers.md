@@ -1,6 +1,6 @@
 # Museum of writers
 
-[The museum of writers](https://h3pdesign.github.io/MapHistory/#writers) shows 68 writers in ten halls, from the minnesingers to Herta Müller, with portraits and a shelf of their books. Theodor Fontane has a room of his own. "Writers in German" include those of Austria, Switzerland, Prague and Czernowitz. In the last hall hang three guests from England: Shakespeare, Austen and Dickens.
+[The museum of writers](https://orbiseum.com/#writers) shows 68 writers in ten halls, from the minnesingers to Herta Müller, with portraits and a shelf of their books. Theodor Fontane has a room of his own. "Writers in German" include those of Austria, Switzerland, Prague and Czernowitz. In the last hall hang three guests from England: Shakespeare, Austen and Dickens.
 
 `#writers?writer=goethe` opens a writer, `?hall=6` a hall, `?writer=fontane&poem=tay` one of Fontane's ballads.
 
