@@ -768,6 +768,64 @@ final class RemoteTests: XCTestCase {
         XCTAssertNotEqual(before,clock.value as? String)
         snapshot("Evening in the monastery")
     }
+    func testBiology() {
+        var app=launch("museum/biology")
+        let surus=app.buttons["exhibit surus"].firstMatch
+        XCTAssertTrue(surus.waitForExistence(timeout:30))
+        focus(surus,.down,in:app)
+        remote.press(.select)
+        let walk=app.buttons["Walk"].firstMatch
+        XCTAssertTrue(walk.waitForExistence(timeout:30),"the elephant came")
+        focus(walk,.down,in:app)
+        remote.press(.select)
+        focus(app.buttons["Beside a person"].firstMatch,.down,in:app)
+        remote.press(.select)
+        sleep(4)
+        snapshot("The elephant walks beside a person")
+        app=launch("museum/biology/body")
+        let body=app.buttons["table body"].firstMatch
+        XCTAssertTrue(body.waitForExistence(timeout:30))
+        snapshot("The wing of the body")
+        focus(body,.down,in:app)
+        remote.press(.select)
+        let muscles=app.buttons["Muscles"].firstMatch
+        XCTAssertTrue(muscles.waitForExistence(timeout:30),"the body came")
+        focus(muscles,.right,in:app)
+        remote.press(.select)
+        sleep(4)
+        snapshot("The muscles")
+        remote.press(.select)
+        let told=app.descendants(matching:.any)["tableTold"].firstMatch,before=told.label
+        focus(app.buttons["Skull"].firstMatch,.down,in:app)
+        remote.press(.select)
+        sleep(4)
+        XCTAssertNotEqual(before,told.label)
+        snapshot("The skull")
+        app=launch("museum/biology/life")
+        let womb=app.buttons["table womb"].firstMatch
+        XCTAssertTrue(womb.waitForExistence(timeout:30))
+        focus(womb,.down,in:app)
+        snapshot("The wing on the beginning of life")
+        remote.press(.select)
+        let ovaries=app.buttons["Ovaries"].firstMatch
+        XCTAssertTrue(ovaries.waitForExistence(timeout:30),"the model came")
+        focus(ovaries,.down,in:app)
+        remote.press(.select)
+        sleep(4)
+        snapshot("The ovaries")
+        app=launch("life/egg")
+        let step=app.buttons["tableSlider"].firstMatch
+        XCTAssertTrue(step.waitForExistence(timeout:30))
+        focus(step,.down,in:app)
+        remote.press(.right)
+        remote.press(.right)
+        sleep(5)
+        snapshot("Both nuclei meet")
+        app=launch("touch/heart")
+        XCTAssertTrue(app.buttons["tableGrip"].firstMatch.waitForExistence(timeout:30))
+        sleep(2)
+        snapshot("The heart to touch")
+    }
     func testInventionModels() {
         var app=launch("invention/enigma")
         let encipher=app.buttons["Encipher"]

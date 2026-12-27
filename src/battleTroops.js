@@ -39,25 +39,65 @@ function bar(from,to,r,end=r,sides=5){
 const move=(x,y,z,tilt=0)=>new T.Matrix4().makeTranslation(x,y,z).multiply(new T.Matrix4().makeRotationZ(tilt))
 
 // Of a man a few points high only the outline is left, and shadows need no more either.
-const dome={shako:black,bearskin:black,bicorne:black,kepi:COAT,pickel:black,helmet:'#4d5136',stahlhelm:'#474d49',broad:'#4a3a2c',slouch:'#8a7a5e',turban:white,crest:steel}
+const dome={shako:black,bearskin:black,bicorne:black,kepi:COAT,pickel:black,helmet:'#4d5136',stahlhelm:'#474d49',broad:'#4a3a2c',slouch:'#8a7a5e',turban:white,crest:steel,corinthian:'#b08d4a',tiara:'#b99a52',galea:'#a98a4c',nasal:'#8f9496',bascinet:'#a4a9ac',hood:'#6d5137'}
+const bladed=arms=>arms==='spear'||arms==='sword'||arms==='bow'
 const rod=(from,to,r,end)=>{const a=new T.Vector3(...from),d=new T.Vector3(...to).sub(a),g=new T.CylinderGeometry(end??r,r,d.length(),3,1,true).translate(0,d.length()/2,0);return g.applyMatrix4(new T.Matrix4().makeRotationFromQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),d.normalize())).setPosition(a))}
 const trunkOf=(low,high,r,x=0)=>new T.CylinderGeometry(r*1.05,r,high-low,4,1,true).rotateY(Math.PI/4).scale(.85,1,1.3).translate(x,(low+high)/2,0)
 const topOf=(y,x=0)=>new T.OctahedronGeometry(.08).scale(1,1.25,1).translate(x,y,0)
-function outline({head='shako',arms='musket',legs='#d9d3c2'}){
+// Arms of the time before gunpowder. Each piece comes with its place on the march and the one it takes in the fight.
+const turnedTo=(x,y,z,tilt,from)=>new T.Matrix4().makeTranslation(x,y,z).multiply(new T.Matrix4().makeRotationZ(tilt)).multiply(new T.Matrix4().makeTranslation(...from.map(v=>-v)))
+/** round: of a hoplite, oval: of the legions, kite: of the 11th century. On the march it hangs at the left side. */
+function shieldOf(kind,face,fine){
+  const n=fine?14:6,outline=kind==='round'?Array.from({length:n},(_,i)=>[Math.cos(i*2*Math.PI/n)*.25,Math.sin(i*2*Math.PI/n)*.25]):kind==='oval'?Array.from({length:n},(_,i)=>[Math.cos(i*2*Math.PI/n)*.19,Math.sin(i*2*Math.PI/n)*.34]):[[0,-.42],[.1,-.18],[.17,.06],[.15,.2],[.07,.27],[-.07,.27],[-.15,.2],[-.17,.06],[-.1,-.18]]
+  const g=new T.ShapeGeometry(new T.Shape(outline.map(p=>new T.Vector2(...p)))),p=g.attributes.position
+  // Hollow towards the man
+  for(let i=0;i<p.count;i++)p.setZ(i,-.9*(p.getX(i)**2+p.getY(i)**2*.25))
+  g.computeVertexNormals()
+  const front=g.clone().rotateY(Math.PI/2).translate(.24,.66,-.04)
+  return [g.rotateY(Math.PI-.35).translate(.03,.62,-.2),face||COAT,BODY,front]
+}
+function weapon(arms,fine){
+  const b=[],put=(from,to,r,end,paint,way)=>b.push([(fine===false?rod:bar)(from,to,r,end,4),paint,BODY,way])
+  if(arms==='spear'){
+    const way=turnedTo(.05,.84,.12,-1.62,[.1,1,.13])
+    put([.1,.05,.13],[.1,2,.13],.013,.01,wood,way)
+    if(fine!==false)put([.1,2,.13],[.1,2.16,.13],.024,.002,steel,way)
+  }else if(arms==='sword'){
+    const way=turnedTo(.3,.8,.1,-.95,[.08,.58,.13])
+    put([.08,.56,.13],[-.02,1.1,.13],.02,.008,steel,way)
+  }else{
+    // The bow stands in the left hand, the right one draws the string to the ear.
+    const curve=[[.02,-.62],[.13,-.34],[.17,0],[.13,.34],[.02,.62]],to=turnedTo(.33,.86,-.04,0,[.12,.62,-.15])
+    for(let i=0;i<4;i++)put([curve[i][0]-.05,.62+curve[i][1],-.15],[curve[i+1][0]-.05,.62+curve[i+1][1],-.15],.013,.013,wood,to)
+    if(fine!==false)for(const y of [-.62,.62])b.push([bar([-.03,.62+y,-.15],[-.03,.62,-.15],.004,.004,3),white,BODY,bar([.18,.86+y,-.04],[-.02,.88,.05],.004,.004,3)])
+    b.push([(fine===false?rod:bar)([-.12,.5,-.05],[-.17,1.08,-.05],.03,.03,4),leather,BODY])
+  }
+  return b
+}
+function lanceOf(fine){
+  const from=[.12,1.12,.16],way=turnedTo(.12,1.16,.16,-1.5,from)
+  const list=[[(fine===false?rod:bar)([.12,.45,.16],[.12,2.55,.16],.016,.01,4),wood,BODY,way]]
+  if(fine!==false)list.push([bar([.12,2.55,.16],[.12,2.72,.16],.026,.002,4),steel,BODY,way])
+  return list
+}
+function outline({head='shako',arms='musket',legs='#d9d3c2',tunic,shield,face}){
   const b=puppet()
   b.add(rod([0,.48,-.055],[0,0,-.055],.056,.05),legs,LEFT).add(rod([0,.48,.055],[0,0,.055],.056,.05),legs,RIGHT)
-  b.add(trunkOf(.42,.82,.1),COAT).add(topOf(.88),skin).add(topOf(.98),dome[head])
-  if(arms==='pike')b.add(rod([.1,.02,.06],[.1,2.6,.06],.012),wood,BODY,move(-.35,.72,0,-1.35))
+  b.add(trunkOf(.42,.82,.1),tunic||COAT).add(topOf(.88),skin).add(topOf(.98),dome[head])
+  if(shield&&arms!=='bow')b.add(...shieldOf(shield,face,false))
+  if(bladed(arms))for(const part of weapon(arms,false))b.add(...part)
+  else if(arms==='pike')b.add(rod([.1,.02,.06],[.1,2.6,.06],.012),wood,BODY,move(-.35,.72,0,-1.35))
   else if(arms==='flag')b.add(rod([.1,.1,.03],[.1,1.85,.03],.016),wood).add(new T.PlaneGeometry(.62,.46,3,1).translate(-.21,1.58,.03),FLAG,FLAG)
   else b.add(rod([-.05,.5,.1],[-.33,1.55,.1],.02,.01),wood,BODY,rod([-.05,.76,.06],[.95,.82,.05],.02,.01))
   return b.made()
 }
-function mounted({head='shako',legs='#d9d3c2',horse='#5b3d28'}){
+function mounted({head='shako',legs='#d9d3c2',horse='#5b3d28',tunic,lance}){
   const b=puppet()
   for(const [x,z,part] of [[.36,-.1,FORE],[.36,.1,HIND],[-.4,-.1,HIND],[-.4,.1,FORE]])b.add(rod([x,.7,z],[x,0,z],.06,.03),horse,part)
   b.add(new T.OctahedronGeometry(.24).scale(2.4,1,.9).translate(-.02,.78,0),horse).add(rod([.36,.84,0],[.7,1.24,0],.13,.07),horse).add(rod([.62,1.24,0],[.9,1.06,0],.08,.045),horse)
   b.add(rod([-.04,1.02,-.16],[.1,.5,-.2],.06),legs).add(rod([-.04,1.02,.16],[.1,.5,.2],.06),legs)
-  b.add(trunkOf(1,1.4,.1,-.04),COAT).add(topOf(1.46,-.03),skin).add(topOf(1.55,-.035),dome[head])
+  if(lance)for(const part of lanceOf(false))b.add(...part)
+  b.add(trunkOf(1,1.4,.1,-.04),tunic||COAT).add(topOf(1.46,-.03),skin).add(topOf(1.55,-.035),dome[head])
   return b.made()
 }
 
@@ -73,29 +113,39 @@ function hat(b,kind,y=.93,x=0,fine=true){
   else if(kind==='broad'){round(.12,.014,.012,'#4a3a2c');round(.062,.08,.055,'#4a3a2c',.05);if(fine)b.add(bar([x-.02,y+.05,.06],[x-.13,y+.09,.07],.02,.008),COAT)}
   else if(kind==='slouch'){round(.112,.014,.012,'#8a7a5e');round(.06,.07,.05,'#8a7a5e',.052)}
   else if(kind==='turban'){b.add(new T.SphereGeometry(.088,n,5).scale(1,.72,1).translate(x,y+.03,0),white);b.add(new T.SphereGeometry(.04,5,4).translate(x,y+.09,0),'#9a3328')}
+  else if(kind==='corinthian'||kind==='galea'){
+    const bronze=kind==='galea'?'#a98a4c':'#b08d4a',full=kind==='corinthian'
+    b.add(new T.SphereGeometry(.076,n,5,0,Math.PI*2,0,Math.PI*(full?.62:.5)).scale(1.08,1.12,1).translate(x-.004,y-.01,0),bronze)
+    if(full)b.add(new T.TorusGeometry(.085,.022,4,fine?8:5,Math.PI*.95).rotateZ(.35).translate(x-.01,y+.02,0),COAT)
+    else if(fine){for(const z of [-.02,0,.02])b.add(bar([x,y+.07,z],[x-.03,y+.24,z*2],.011,.006,3),'#3a2a26');for(const z of [-.062,.062])b.add(box(x+.02,y-.045,z,.05,.07,.012),bronze)}
+  }
+  else if(kind==='tiara'){b.add(new T.SphereGeometry(.078,n,5).scale(1.05,1.15,1.05).translate(x-.012,y,0),'#b99a52');b.add(new T.SphereGeometry(.045,5,4).translate(x+.03,y+.08,0),'#b99a52')}
+  else if(kind==='nasal'){b.add(new T.ConeGeometry(.08,.17,n).translate(x,y+.06,0),'#8f9496');b.add(new T.SphereGeometry(.07,n,5).translate(x-.012,y-.035,0),'#777c7e');if(fine)b.add(box(x+.078,y-.035,0,.012,.08,.018),'#8f9496')}
+  else if(kind==='bascinet'){b.add(new T.SphereGeometry(.078,n,5).scale(1,1.25,1).translate(x-.006,y,0),'#a4a9ac');if(fine)b.add(new T.ConeGeometry(.05,.1,5).rotateZ(-Math.PI/2).translate(x+.08,y-.035,0),'#8d9295');b.add(new T.CylinderGeometry(.07,.1,.07,n,1,true).translate(x,y-.09,0),'#8d9295')}
+  else if(kind==='hood')b.add(new T.SphereGeometry(.076,n,5).scale(1,1.05,1.02).translate(x-.02,y-.012,0),'#6d5137')
   else if(kind==='crest'){b.add(new T.SphereGeometry(.072,n,4,0,Math.PI*2,0,Math.PI/2).translate(x,y,0),steel);b.add(new T.TorusGeometry(.07,.022,4,6,Math.PI*.95).translate(x,y+.03,0),black)}
 }
 const long={musket:.86,rifle:.76,short:.62}
-/** arms: musket, rifle, short, pike or flag */
-function man({head='shako',arms='musket',legs='#d9d3c2',pack='#8a6a45',belts=white,trim='#d8b25a',epaulettes=false,skirt=true,fine=true}){
-  const b=puppet()
+/** arms: musket, rifle, short, pike, flag, spear, sword or bow. tunic: the cloth where it has not the colour of the army, face the same of the shield, arm of the sleeves. */
+function man({head='shako',arms='musket',legs='#d9d3c2',pack='#8a6a45',belts=white,trim='#d8b25a',epaulettes=false,skirt=true,fine=true,tunic,shield,face,arm:sleeve,boot=black}){
+  const b=puppet(),cloth=tunic||COAT
   for(const [z,part] of [[-.055,LEFT],[.055,RIGHT]]){
     b.add(bar([0,.48,z],[.005,.09,z],.05,.036,fine?6:4),legs,part)
-    b.add(box(.03,.03,z,.135,.06,.062),black,part)
-    if(fine)b.add(bar([.004,.2,z],[.004,.05,z],.043,.045,6),black,part)
+    b.add(box(.03,.03,z,.135,.06,.062),boot,part)
+    if(fine)b.add(bar([.004,.2,z],[.004,.05,z],.043,.045,6),boot,part)
   }
-  b.add(new T.CylinderGeometry(.088,.076,.33,fine?8:5).scale(.8,1,1.15).translate(0,.64,0),COAT)
-  if(skirt)b.add(new T.CylinderGeometry(.078,.11,.14,fine?8:5,1,true).scale(.85,1,1.1).translate(-.012,.44,0),COAT)
+  b.add(new T.CylinderGeometry(.088,.076,.33,fine?8:5).scale(.8,1,1.15).translate(0,.64,0),cloth)
+  if(skirt)b.add(new T.CylinderGeometry(.078,.11,.14,fine?8:5,1,true).scale(.85,1,1.1).translate(-.012,.44,0),cloth)
   if(fine){
     b.add(new T.SphereGeometry(.058,8,6).scale(.95,1.15,.88).translate(.008,.89,0),skin)
-    b.add(bar([0,.79,0],[0,.86,0],.034,.03,6),COAT)
+    b.add(bar([0,.79,0],[0,.86,0],.034,.03,6),cloth)
     b.add(new T.SphereGeometry(.052,6,4,0,Math.PI*2,0,Math.PI/2).translate(-.012,.885,0),hair)
     b.add(new T.ConeGeometry(.012,.03,3).rotateZ(-1.2).translate(.066,.888,0),skin)
     b.add(new T.CylinderGeometry(.04,.043,.022,7,1,true).translate(0,.842,0),trim)
     if(epaulettes)for(const z of [-.115,.115])b.add(new T.CylinderGeometry(.034,.036,.02,6).scale(1.15,1,1).translate(0,.8,z),trim)
     // Buttons down the front, and the tails of the coat turned back
     b.add(box(.074,.66,0,.008,.24,.018),trim)
-    if(skirt)for(const z of [-.045,.045])b.add(box(-.082,.41,z,.03,.15,.055),COAT)
+    if(skirt)for(const z of [-.045,.045])b.add(box(-.082,.41,z,.03,.15,.055),cloth)
     b.add(new T.CylinderGeometry(.084,.084,.026,8,1,true).scale(.84,1,1.14).translate(0,.5,0),belts||leather)
     if(belts){b.add(box(.012,.64,0,.15,.3,.024).applyMatrix4(new T.Matrix4().makeTranslation(0,.64,0).multiply(new T.Matrix4().makeRotationX(.62)).multiply(new T.Matrix4().makeTranslation(0,-.64,0))),belts);b.add(box(.012,.64,0,.148,.3,.024).applyMatrix4(new T.Matrix4().makeTranslation(0,.64,0).multiply(new T.Matrix4().makeRotationX(-.62)).multiply(new T.Matrix4().makeTranslation(0,-.64,0))),belts)}
     if(pack){b.add(box(-.115,.67,0,.085,.17,.17),pack);b.add(bar([-.115,.785,-.1],[-.115,.785,.1],.032,.032,6),'#8f8b80')}
@@ -105,20 +155,26 @@ function man({head='shako',arms='musket',legs='#d9d3c2',pack='#8a6a45',belts=whi
   }
   hat(b,head,.92,0,fine)
   const arm=(from,to)=>bar(from,to,.034,.026,fine?5:3)
-  if(arms==='pike'){
-    b.add(arm([0,.76,.1],[.09,.6,.09]),COAT).add(arm([0,.76,-.1],[.1,.74,.02]),COAT)
+  if(shield&&arms!=='bow')b.add(...shieldOf(shield,face,fine))
+  if(bladed(arms)){
+    const bow=arms==='bow',tone=sleeve||skin
+    for(const part of weapon(arms,fine))b.add(...part)
+    b.add(arm([0,.77,.1],[.09,.57,.12]),tone,BODY,arm([0,.77,.1],bow?[-.02,.88,.06]:arms==='sword'?[.28,.82,.1]:[.08,.84,.12]))
+    b.add(arm([0,.77,-.1],bow?[.06,.6,-.14]:[.05,.58,-.15]),tone,BODY,arm([0,.77,-.1],bow?[.33,.86,-.04]:[.2,.66,-.06]))
+  }else if(arms==='pike'){
+    b.add(arm([0,.76,.1],[.09,.6,.09]),cloth).add(arm([0,.76,-.1],[.1,.74,.02]),cloth)
     b.add(bar([.1,.02,.06],[.1,2.5,.06],.011,.009,4),wood,BODY,move(-.35,.72,0,-1.35)).add(new T.ConeGeometry(.024,.12,4).translate(.1,2.55,.06),steel,BODY,move(-.35,.72,0,-1.35))
   }else if(arms==='flag'){
-    b.add(arm([0,.76,.1],[.1,.62,.05]),COAT).add(arm([0,.76,-.1],[.1,.78,.0]),COAT)
+    b.add(arm([0,.76,.1],[.1,.62,.05]),cloth).add(arm([0,.76,-.1],[.1,.78,.0]),cloth)
     b.add(bar([.1,.1,.03],[.1,1.85,.03],.014,.011,5),wood)
-    const cloth=new T.PlaneGeometry(.62,.46,fine?8:4,2).translate(-.31,1.58,.03)
-    b.add(cloth.translate(.1,0,0),FLAG,FLAG)
+    const banner=new T.PlaneGeometry(.62,.46,fine?8:4,2).translate(-.31,1.58,.03)
+    b.add(banner.translate(.1,0,0),FLAG,FLAG)
   }else{
     // Shouldered on the march; the same piece levelled when he fires
     const l=long[arms],piece=[[bar([-.05,.5,.1],[-.1,.74,.1],.022,.02,4),wood],[bar([-.1,.74,.1],[-.1-.22*l,.74+l*.72,.1],.016,.011,fine?5:3),wood],[bar([-.095-.2*l,.74+l*.66,.1],[-.1-.33*l,.74+l*1.02,.1],.009,.006,4),steel]]
     const level=new T.Matrix4().makeTranslation(.1,.8,.045).multiply(new T.Matrix4().makeRotationZ(-1.87)).multiply(new T.Matrix4().makeTranslation(.09,-.66,-.1))
     for(const [g,paint] of piece)b.add(g,paint,BODY,level)
-    b.add(arm([0,.77,.1],[-.03,.56,.12]),COAT,BODY,arm([0,.77,.1],[.14,.76,.05])).add(arm([0,.77,-.1],[.03,.56,-.12]),COAT,BODY,arm([0,.77,-.1],[.34,.78,.03]))
+    b.add(arm([0,.77,.1],[-.03,.56,.12]),cloth,BODY,arm([0,.77,.1],[.14,.76,.05])).add(arm([0,.77,-.1],[.03,.56,-.12]),cloth,BODY,arm([0,.77,-.1],[.34,.78,.03]))
     if(fine){
       const hand=(x,y,z)=>new T.OctahedronGeometry(.03,1).translate(x,y,z)
       b.add(hand(-.035,.54,.12),skin,BODY,hand(.16,.76,.045)).add(hand(.034,.54,-.12),skin,BODY,hand(.36,.785,.03))
@@ -127,8 +183,8 @@ function man({head='shako',arms='musket',legs='#d9d3c2',pack='#8a6a45',belts=whi
   }
   return b.made()
 }
-function rider({head='shako',legs='#d9d3c2',horse='#5b3d28',trim='#d8b25a',belts=white,fine=true,sabre=true}){
-  const b=puppet(),n=fine?7:4
+function rider({head='shako',legs='#d9d3c2',horse='#5b3d28',trim='#d8b25a',belts=white,fine=true,sabre=true,tunic,lance,bard}){
+  const b=puppet(),cloth=tunic||COAT,n=fine?7:4
   for(const [x,z,part] of [[.36,-.1,FORE],[.36,.1,HIND],[-.4,-.1,HIND],[-.4,.1,FORE]]){
     b.add(bar([x,.66,z],[x+(x>0?.02:-.05),.36,z],.062,.036,fine?5:3),horse,part);b.add(bar([x+(x>0?.02:-.05),.36,z],[x,.05,z],.034,.028,fine?5:3),horse,part)
     if(fine)b.add(box(x+.012,.025,z,.09,.05,.066),black,part)
@@ -151,13 +207,17 @@ function rider({head='shako',legs='#d9d3c2',horse='#5b3d28',trim='#d8b25a',belts
   }
   b.add(box(-.05,.95,0,.42,.05,.37),COAT)
   for(const z of [-.2,.2]){b.add(bar([-.03,1.02,z*.6],[.13,.78,z*1.08],.06,.05,fine?5:3),legs);b.add(bar([.13,.78,z*1.08],[.05,.5,z*1.1],.045,.034,fine?5:3),black);if(fine)b.add(box(.09,.485,z*1.1,.13,.045,.055),black)}
-  b.add(new T.CylinderGeometry(.09,.078,.36,n).scale(.8,1,1.15).translate(-.04,1.2,0),COAT)
+  b.add(new T.CylinderGeometry(.09,.078,.36,n).scale(.8,1,1.15).translate(-.04,1.2,0),cloth)
   b.add(fine?new T.SphereGeometry(.058,8,6).scale(.95,1.15,.88).translate(-.03,1.46,0):new T.OctahedronGeometry(.066).translate(-.03,1.46,0),skin)
   hat(b,head,1.49,-.035,fine)
-  b.add(bar([-.03,1.34,-.1],[.14,1.12,-.04],.034,.028,4),COAT)
-  if(sabre){
+  b.add(bar([-.03,1.34,-.1],[.14,1.12,-.04],.034,.028,4),cloth)
+  // The cloth over the horse of a knight
+  if(bard)b.add(new T.CylinderGeometry(.24,.31,.42,fine?12:6,1,true).scale(2.1,1,.95).translate(-.02,.68,0),COAT)
+  if(lance)for(const part of lanceOf(fine))b.add(...part)
+  if(lance)b.add(bar([-.02,1.33,.11],[.12,1.12,.16],.034,.028,4),cloth)
+  else if(sabre){
     const up=new T.Matrix4().makeTranslation(-.02,1.32,.11).multiply(new T.Matrix4().makeRotationZ(1.05)).multiply(new T.Matrix4().makeTranslation(.02,-1.32,-.11))
-    b.add(bar([-.02,1.33,.11],[.13,1.14,.14],.034,.028,4),COAT,BODY,up);b.add(bar([.13,1.14,.14],[.1,1.62,.16],.011,.006,4),steel,BODY,up)
+    b.add(bar([-.02,1.33,.11],[.13,1.14,.14],.034,.028,4),cloth,BODY,up);b.add(bar([.13,1.14,.14],[.1,1.62,.16],.011,.006,4),steel,BODY,up)
   }
   return b.made()
 }
@@ -274,8 +334,8 @@ vec3 posed(out float ground,out vec2 turned){
 `
 const most=2200
 /**
- * @param dress for each army {foot, horse, legs, coat, arms, pikes, trim, epaulettes}
- * @param kinds what is needed: a set of foot, pike, flag, horse, tank, boat, ship
+ * @param dress for each army {foot, horse, legs, coat, arms, pikes, trim, epaulettes, tunic, shield, face, arm, boot, lance, bard, flags}, bow holds what is different for its archers
+ * @param kinds what is needed: a set of foot, bow, pike, flag, horse, tank, boat, ship
  */
 export function troops(scene,uniforms,{colours,dress,kinds,phone}){
   const shared={...uniforms},made=[],bins={}
@@ -316,12 +376,14 @@ ${finish}}`})
   const figure=how=>level=>level===2?outline(how):man({...how,fine:!level})
   colours.forEach((_,a)=>{
     const d=dress[a]||dress[0],room=most
+    const old={tunic:d.tunic,face:d.face,arm:d.arm,boot:d.boot}
+    if(kinds.has('bow'+a)){const own={...d,...d.bow};bin('bow'+a,figure({head:own.foot,arms:'bow',legs:own.legs,belts:null,pack:null,trim:own.trim,tunic:own.tunic,arm:own.arm,boot:own.boot}),ashore,room)}
     if(kinds.has('foot'+a)){
-      bin('foot'+a,figure({head:d.foot,arms:d.arms,legs:d.legs,belts:d.belts,pack:d.pack,skirt:d.skirt,trim:d.trim,epaulettes:d.epaulettes}),ashore,room)
-      bin('flag'+a,figure({head:d.foot,arms:'flag',legs:d.legs,belts:d.belts,pack:d.pack,skirt:d.skirt,trim:d.trim,epaulettes:d.epaulettes}),ashore,60)
+      bin('foot'+a,figure({...old,shield:d.shield,head:d.foot,arms:d.arms,legs:d.legs,belts:d.belts,pack:d.pack,skirt:d.skirt,trim:d.trim,epaulettes:d.epaulettes}),ashore,room)
+      if(d.flags!==false)bin('flag'+a,figure({...old,head:d.foot,arms:'flag',legs:d.legs,belts:d.belts,pack:d.pack,skirt:d.skirt,trim:d.trim,epaulettes:d.epaulettes}),ashore,60)
       if(d.pikes)bin('pike'+a,figure({head:d.foot,arms:'pike',legs:d.legs,belts:null,pack:null,skirt:true}),ashore,room)
     }
-    if(kinds.has('horse'+a))for(const [i,colour] of ['#5a3b26','#3a2a20','#7a6450'].entries())bin('horse'+a+i,level=>level===2?mounted({head:d.horse||d.foot,legs:d.legs,horse:colour}):rider({head:d.horse||d.foot,legs:d.legs,trim:d.trim,belts:d.belts,horse:colour,fine:!level}),ashore,400)
+    if(kinds.has('horse'+a))for(const [i,colour] of ['#5a3b26','#3a2a20','#7a6450'].entries())bin('horse'+a+i,level=>level===2?mounted({head:d.horse||d.foot,legs:d.legs,horse:colour,tunic:d.tunic,lance:d.lance}):rider({tunic:d.tunic,lance:d.lance,bard:d.bard,head:d.horse||d.foot,legs:d.legs,trim:d.trim,belts:d.belts,horse:colour,fine:!level}),ashore,400)
   })
   if(kinds.has('tank'))bin('tank',level=>tank({fine:!level}),ashore,200)
   if(kinds.has('boat'))bin('boat',level=>boat({fine:!level}),afloat,300)

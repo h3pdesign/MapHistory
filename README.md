@@ -36,7 +36,7 @@ MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joi
 </td>
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#austerlitz-3d"><img src="docs/images/austerlitz.webp" alt="The battle of Austerlitz on 3D terrain with French and Allied units"></a>
-<p><strong>Battles.</strong> More than 100 battles from Salamis in 480 BC to D-Day in 1944, played phase by phase on plans, sea charts and in 3D. Some 70 are sea battles, among them <a href="https://h3pdesign.github.io/MapHistory/#lepanto-3d">Lepanto</a>, <a href="https://h3pdesign.github.io/MapHistory/#trafalgar-3d">Trafalgar</a> and <a href="https://h3pdesign.github.io/MapHistory/#hamptonroads-3d">Hampton Roads</a>.</p>
+<p><strong>Battles.</strong> More than 100 battles from Marathon in 490 BC to D-Day in 1944, played phase by phase on plans, sea charts and in 3D. Some 70 are sea battles, among them <a href="https://h3pdesign.github.io/MapHistory/#lepanto-3d">Lepanto</a>, <a href="https://h3pdesign.github.io/MapHistory/#trafalgar-3d">Trafalgar</a> and <a href="https://h3pdesign.github.io/MapHistory/#hamptonroads-3d">Hampton Roads</a>.</p>
 </td>
 </tr>
 <tr>
@@ -114,6 +114,7 @@ The **Start** tab or the MapHistory logo returns to the start page. Each section
 | Ships, vehicles and armies | [`#ships`](https://h3pdesign.github.io/MapHistory/#ships) |
 | Civilisations and their technology | [`#civilisations`](https://h3pdesign.github.io/MapHistory/#civilisations) |
 | Science and discoveries | [`#science`](https://h3pdesign.github.io/MapHistory/#science) |
+| Museum of battles: a table model of every battle | [`#battlefields`](https://h3pdesign.github.io/MapHistory/#battlefields) |
 | Museum of biology: famous animals, the human body and the beginning of life | [`#biology`](https://h3pdesign.github.io/MapHistory/#biology) |
 | All models | [`#models`](https://h3pdesign.github.io/MapHistory/#models) |
 | Navies compared, from the Seven Years' War to 1945 | [`#navies`](https://h3pdesign.github.io/MapHistory/#navies) |
@@ -151,6 +152,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [History of the World](docs/history-of-the-world.md) | The globe, the timeline, printed map sheets, city plans and the dates of towns |
 | [Historical maps](docs/historical-maps.md) | Every drawn map: contents, sources, licences, limits and how to rebuild it |
 | [Art and music](docs/art-and-music.md) | Works, artists and musicians: choice, sources, limits and format |
+| [Museum of battles](docs/battles.md#museum-of-battles) | Table models of all battles: how they are made, halls and pictures |
 | [Museum of biology](docs/biology.md) | Famous animals, the human body and the beginning of life: sources, how the models are made, and how to add an animal |
 | [Music](docs/music.md) | The background music of each period and theme, recordings and sources |
 | [Event database and maps](docs/event-database.md) | File formats, and how to add events, regions, maps and campaigns |

@@ -68,7 +68,7 @@ export function makeBench(host,label,rests=()=>false){
       const box=make('div','labChoice'),keys=options.map(([id,text])=>{const b=make('button','',text);b.type='button';b.onclick=()=>{mark(id);change(id)};return b})
       const mark=id=>options.forEach(([own],i)=>keys[i].setAttribute('aria-pressed',String(own===id)))
       box.setAttribute('role','group');box.setAttribute('aria-label',name);box.append(...keys);mark(value);controls.append(box)
-      return {set:mark}
+      return {set:mark,box,keys}
     },
     button(name,press){const b=make('button','labKey',name);b.type='button';b.onclick=press;controls.append(b);return b},
     /** A value under the screen. Gives back a function that sets it. */
