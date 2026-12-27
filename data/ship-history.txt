@@ -3368,7 +3368,7 @@
 1917-02 | Flagship of the Grand Fleet under Beatty | Flaggschiff der Grand Fleet unter Beatty
 1918-11-15 | The surrender of the German fleet is signed on board | An Bord wird die Übergabe der deutschen Flotte unterschrieben
 1937-08..1941-01 | Rebuilt | Umgebaut
-1941-05-25 | Sails to support the evacuation of Crete | Läuft zur Unterstützung der Räumung Kretas aus
+1941-05-25 | Sails with the Formidable to attack the airfield of Scarpanto during the battle of Crete | Läuft während der Schlacht um Kreta mit der Formidable zum Angriff auf den Flugplatz von Scarpanto aus
 1941-12-19 | Mined by Italian divers at Alexandria | Von italienischen Kampfschwimmern in Alexandria mit einer Mine getroffen
 1948 | @sold
 
@@ -3439,7 +3439,7 @@
 1914-12-26 | Hits two mines off the Bosporus | Läuft vor dem Bosporus auf zwei Minen
 1918-01-20 | Sinks two monitors, then hits three mines and runs aground | Versenkt zwei Monitore, trifft dann auf drei Minen und läuft auf Grund
 1918-01-26 | Towed to safety | In Sicherheit geschleppt
-1971 | @scrap
+1971 | @sold
 
 = emden-1909 how-SMS_Emden
 1914-07-31 | Leaves Tsingtau | Verlässt Tsingtau
@@ -3594,6 +3594,7 @@
 1945-03-28 | Shells Minami Daito near Okinawa | Beschießt Minami Daito bei Okinawa | how-Alaska_CB1
 1947-02-17 | @paid | how-Alaska_CB1
 1960-06-01 | @struck | how-Alaska_CB1
+1960-06-30 | @sold
 
 = houston d3
 1928-05-01 | @laid Newport News
@@ -3661,7 +3662,7 @@
 1945 | @stars 9
 1946-07-03 | @paid
 1951-10-17 | In service in Argentina as 17 de Octubre, later General Belgrano | In Argentinien als 17 de Octubre im Dienst, später General Belgrano | how-Phoenix_CL46
-1982-05-02 | Sunk by HMS Conqueror, 368 dead | Von der Conqueror versenkt, 368 Tote | how-Phoenix_CL46
+1982-05-02 | Sunk by HMS Conqueror, 323 dead | Von der Conqueror versenkt, 323 Tote | how-Phoenix_CL46
 
 = helena d3
 1939-09-18 | @commission
@@ -3730,7 +3731,7 @@
 1942-08-24 | Sunk by aircraft of the Saratoga | Von Flugzeugen der Saratoga versenkt
 
 = hosho how-hosho
-1919-12-16 | @laid
+1920-12-16 | @laid
 1921-11-13 | @launch
 1922-12-16 | Completed | Fertiggestellt
 1923 | Her small island is removed | Der kleine Aufbau an Deck wird entfernt

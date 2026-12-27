@@ -1,8 +1,15 @@
+import {brace} from './archery.js'
+
 // Swords, spears, bows and firearms of the soldiers. Each is drawn lying along x with the first hand at the origin; sizes in metres.
 const steel=['#aeb4b8','metal'],bronze=['#b98a43','metal'],brass=['#d0a545','metal'],gun=['#3c4145','metal'],walnut=['#5a3822','wood'],ash=['#9a7447','wood'],black=['#1b1b1d','leather'],hide=['#6d4526','leather'],white=['#e9e5da','cloth'],dark=['#0b0b0c','rubber']
 
 /** A blade with a ridge or a fuller, along x: rows of [place, half width, height of the middle line]. */
 export const blade=(k,rows,thick,look=steel)=>k.loft(rows.map(([x,w,y=0])=>[[x,y+w,0],[x,y+w*.25,thick],[x,y-w*.25,thick],[x,y-w,0],[x,y-w*.25,-thick],[x,y+w*.25,-thick]]),look)
+/** An arrow or a bolt with its nock at a place, flying off when it is shot. Gives the number of its part. */
+export function arrow(k,at,way,long){
+  const {bar}=k,vane=long?[[.02,.004],[.04,.017],[.1,.014],[.125,.004]]:[[.005,.003],[.015,.013],[.075,.013],[.095,.004]],l=long||.34,r=long?.0042:.0055
+  k.frame(at,way,[0,1,0],()=>k.darts('arrow',()=>{bar([0,0,0],[l,0,0],r,ash,r,8);blade(k,[[l,.004],[l+.02,.011],[l+.065,.0005]],.006);for(let i=0;i<3;i++){const a=i*2.094+(long?0:Math.PI/2);k.loft([-.0008,.0008].map(d=>vane.map(([x,q])=>[x,q*Math.cos(a)-d*Math.sin(a),q*Math.sin(a)+d*Math.cos(a)])),white)}},false))
+}
 /** The point of a spear on its socket, from x on. */
 export const point=(k,x,long,wide,look=steel)=>{k.bar([x-.07,0,0],[x+.02,0,0],wide*.42,look,wide*.3,10);blade(k,[[x,wide*.25],[x+long*.12,wide*.6],[x+long*.32,wide],[x+long*.6,wide*.72],[x+long*.86,wide*.3],[x+long,.0008]],wide*.24,look)}
 
@@ -100,7 +107,7 @@ function firearm(k,o,sling){
 }
 
 /** Draws a weapon that the hands hold at two places. sling: true or its look, act: what it does in a fight, thrust or cast. */
-export function weapon(k,kind,hand,other,sling,act){
+export function weapon(k,kind,hand,other,sling,act,pull=1){
   const {bar,box,tube,ball,turned,frame,pad,ring}=k,u=other.map((v,i)=>v-hand[i]),far=Math.hypot(...u),along=d=>hand.map((v,i)=>v+u[i]/far*d)
   // The hands hold the weapon at two places. It is drawn lying along x, with the first hand at the origin and its upper side to the sky or the front.
   const held=draw=>frame(hand,u,[.6,1,0],act==='thrust'?()=>k.thrusts(kind==='eagle'||kind==='iklwa'?.2:.36,draw):act==='cast'&&kind!=='sling'?()=>k.darts(kind==='stickgrenade'?'bomb':'spear',draw):draw),shaft=(back,front,r,look=ash)=>bar([-back,0,0],[front,0,0],r,look,r*.85,10)
@@ -128,9 +135,8 @@ export function weapon(k,kind,hand,other,sling,act){
     // The hollow lance of the Polish hussars with its ball before the hand and a pennon of silk
     kopia(){bar([-.75,0,0],[0,0,0],.016,['#a02a26','paint'],.019,12);ball([.13,0,0],[.06,.065,.065],['#d9b04a','metal'],{n:18});bar([.17,0,0],[3.8,0,0],.026,['#a02a26','paint'],.011,14);for(let i=0;i<9;i++)ring([.4+i*.36,0,0],.0245-i*.0014,.003,['#d9b04a','metal'],[0,Math.PI/2,0],14);point(k,3.8,.2,.018);for(const s of [-1,1])k.loft(Array.from({length:12},(_,i)=>{const t=i/11,y=.03*Math.sin(t*9)*t,w=.12*(1-t*.75);return [[3.6-t*1.6,s*w+y,.02*Math.sin(t*12)],[3.6-t*1.6,y,.02*Math.sin(t*12)],[3.6-t*1.6,y,.02*Math.sin(t*12)+.002],[3.6-t*1.6,s*w+y,.02*Math.sin(t*12)+.002]]}),cloth2(s>0?'#e9e5da':'#b3282d'))},
     crossbow(){held(()=>{
-      loft2([[-.42,.03,.02],[-.2,.026,.021],[.0,.024,.021],[.3,.022,.019],[.44,.018,.016]],['#6b4a2b','wood']);tube([[.42,.0,-.36],[.47,.004,-.22],[.485,.006,0],[.47,.004,.22],[.42,.0,.36]],[[.008,.006],[.013,.009],[.017,.012],[.013,.009],[.008,.006]],['#4a3a2a','wood'],{n:9,steps:5,across:[0,1,0]});for(const s of [-1,1])bar([.42,.012,.355*s],[.1,.026,0],.0025,white,.0025,6)
+      loft2([[-.42,.03,.02],[-.2,.026,.021],[.0,.024,.021],[.3,.022,.019],[.44,.018,.016]],['#6b4a2b','wood']);const loose=1-pull,tip=.42+.022*loose,nut=.1+.26*loose;tube([[tip,.0,-.36],[.47+.01*loose,.004,-.22],[.485,.006,0],[.47+.01*loose,.004,.22],[tip,.0,.36]],[[.008,.006],[.013,.009],[.017,.012],[.013,.009],[.008,.006]],['#4a3a2a','wood'],{n:9,steps:5,across:[0,1,0]});for(const s of [-1,1])bar([tip,.012,.355*s],[nut,.026,0],.0025,white,.0025,6)
       turned([[-.011,0],[-.011,.016],[.011,.016],[.011,0]],['#d9ceb2','leather'],{centre:[.09,.018,0],turn:[0,Math.PI/2,0],n:16});tube([[.09,-.02,0],[.0,-.06,0],[-.16,-.075,0]],[.004,.005,.004],gun,{n:6,steps:4});tube([[.45,.02,-.03],[.56,.01,-.045],[.58,.005,0],[.56,.01,.045],[.45,.02,.03]],[.006,.006,.007,.006,.006],gun,{n:6,steps:4})
-      k.at([.1,.029,0],[],()=>k.darts('arrow',()=>{bar([0,0,0],[.34,0,0],.0055,ash,.005,8);blade(k,[[.34,.004],[.36,.01],[.4,.0005]],.007);for(const t of [0,2.1,4.2])box([.05,.008*Math.cos(t),.008*Math.sin(t)],[.09,.012,.0015],white,[t,0,0])}))
     })},
     lance(){shaft(.95,1.65,.015);point(k,1.65,.22,.022);bar([-1.03,0,0],[-.95,0,0],.004,steel,.015,8);for(const s of [-1,1])bar([1.28,.013*s,0],[1.62,.012*s,0],.0035,steel,.0035,6);tube([[-.03,-.012,0],[-.06,-.1,.02],[.0,-.13,.02],[.05,-.012,0]],[.004,.004,.004,.004],white,{n:6})},
     pike(){shaft(.9,2.1,.015,['#2b2724','wood']);point(k,2.1,.2,.02);for(const s of [-1,1])bar([1.75,.013*s,0],[2.05,.012*s,0],.0035,steel,.0035,6)},
@@ -163,8 +169,12 @@ export function weapon(k,kind,hand,other,sling,act){
     horsebow(){kinds.bow([[-.04,.52],[-.17,.44],[.0,.24]],['#3a2a1e','leather'])},
     yumi(){kinds.bow([[-.2,1.18],[-.22,1.05],[.0,.55]],['#1f1614','paint'],.58)},
     // tips: places behind the hand and above it from the end inwards, low: how much shorter the lower half is
-    bow(tips=[[-.13,.68],[-.16,.62],[.02,.36]],walnut=wood0,low=1){const h=hand,[,nock]=tips,part=(s,f)=>tips.map(([x,y])=>[h[0]+x,h[1]+y*s*f,h[2]]);tube([...part(1,1),[h[0]+.05,h[1],h[2]],...part(-1,low).reverse()],[[.005,.004],[.008,.006],[.016,.009],[.014,.014],[.016,.009],[.008,.006],[.005,.004]],walnut,{n:12,steps:7});for(let i=-4;i<5;i++)ring([h[0]+.05,h[1]+i*.012,h[2]],.0145,.003,hide,[Math.PI/2,0,0],14)
-      for(const s of [-1,1])bar([h[0]+nock[0],h[1]+nock[1]*(s<0?-low:1),h[2]],other,.0018,white,.0018,6);frame(other,h.map((v,i)=>v+(i===0?.1:0)-other[i]),[0,1,0],()=>k.darts('arrow',()=>{const l=Math.hypot(...h.map((v,i)=>v+(i===0?.1:0)-other[i]));bar([0,0,0],[l,0,0],.0042,ash,.0042,8);blade(k,[[l,.004],[l+.02,.011],[l+.065,.0005]],.005);for(let i=0;i<3;i++){const a=i*2.094;k.loft([-.0008,.0008].map(d=>[[.02,.004],[.04,.017],[.1,.014],[.125,.004]].map(([x,q])=>[x,q*Math.cos(a)-d*Math.sin(a),q*Math.sin(a)+d*Math.cos(a)])),white)}}))},
+    bow(tips=[[-.13,.68],[-.16,.62],[.02,.36]],walnut=wood0,low=1){
+      // When the string is let go, the limbs straighten and the tips move forward and apart.
+      const h=hand,loose=1-pull,[end,nock,mid]=tips,far=Math.min(nock[1]*1.1,Math.hypot(h[0]+nock[0]-.03,nock[1])),to=[-brace,far],ends=[nock,end].map((p,i)=>i?[p[0]+(to[0]-nock[0])*loose,p[1]+(to[1]-nock[1])*loose]:[p[0]+(to[0]-p[0])*loose,p[1]+(to[1]-p[1])*loose]),bent=[ends[1],ends[0],[mid[0]+.012*loose,mid[1]*(1+.05*loose)]]
+      const part=(s,f)=>bent.map(([x,y])=>[h[0]+x,h[1]+y*s*f,h[2]]);tube([...part(1,1),[h[0]+.05,h[1],h[2]],...part(-1,low).reverse()],[[.005,.004],[.008,.006],[.016,.009],[.014,.014],[.016,.009],[.008,.006],[.005,.004]],walnut,{n:12,steps:7});for(let i=-4;i<5;i++)ring([h[0]+.05,h[1]+i*.012,h[2]],.0145,.003,hide,[Math.PI/2,0,0],14)
+      for(const s of [-1,1])bar([h[0]+bent[1][0],h[1]+bent[1][1]*(s<0?-low:1),h[2]],other,.0018,white,.0018,6)
+    },
     sling(){const e=[hand[0]-.5,hand[1]+.33,hand[2]+.05];for(const d of [-.012,.012])tube([[hand[0],hand[1]+d,hand[2]],[hand[0]-.22,hand[1]+.2+d,hand[2]+.06],[e[0],e[1]+d,e[2]]],[.0035,.0035,.0035],hide,{n:7,steps:7});tube([[e[0]+.05,e[1],e[2]],[e[0]-.01,e[1]-.024,e[2]],[e[0]-.07,e[1]+.005,e[2]]],[[.012,.006],[.028,.006],[.012,.006]],hide,{n:10});k.darts('stone',()=>ball([e[0]-.01,e[1]+.004,e[2]],[.03,.02,.02],['#77777a','iron']))}
   }
   if(arms[kind])return held(()=>firearm(k,arms[kind],sling))

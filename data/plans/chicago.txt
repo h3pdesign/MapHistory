@@ -106,13 +106,13 @@ x|2|1992|||Heller International Building||at:-87.640409,41.880797,5068
 x|2|1982|||Madison Plaza||at:-87.634359,41.882282,2348
 t|2|1925|||Moody Church||at:-87.632678,41.911969,4792
 t|2|1901|||St. Hedwig's||at:-87.680662,41.921826,1580
-x|2|1890|||Grand Central Station||l:-87.63420,41.87330
+x|2|1890|1971||Grand Central Station||l:-87.63420,41.87330
 x|2|1892|||Ludington Building||at:-87.626375,41.869056,1768
-x|2|1950|||Inland Steel Building||at:-87.628596,41.881175,1477
+x|2|1958|||Inland Steel Building||at:-87.628596,41.881175,1477
 s|2|1926|||Nederlander Theatre||at:-87.628869,41.884953,2316
 x|2|1986|||Onterie Center||at:-87.616452,41.893862,3527
 s|1|1900|1982||Chicago Coliseum||l:-87.62500,41.85944
-s|2|1885|||West Side Park||at:-87.661112,41.874789,2961
+s|2|1885|1891||West Side Park||at:-87.661112,41.874789,2961
 s|2|1926|||Congress Theater||at:-87.692347,41.920228,4747
 t|2|1902|||St. Josaphat's||at:-87.662824,41.923665,1454
 x|2|1985|||425 South Financial Place||at:-87.632229,41.875934,2498
@@ -130,14 +130,14 @@ s|2|1970|2015||Bijou Theater||l:-87.63432,41.90717
 t|2|1898|||St. John Cantius|St. John Cantius Church|at:-87.65303,41.896855,1644
 s|2|1974|||Steppenwolf Theatre Company||at:-87.64868,41.91261,1247
 x|2|1909|||Brooks Building||at:-87.634793,41.877884,1358
-x|2|1879|||First Leiter Building||at:-87.634296,41.880968,2622
-x|2|1889|||Rand McNally Building||at:-87.633023,41.879065,4657
+x|2|1879|1972||First Leiter Building||at:-87.634296,41.880968,2622
+x|2|1890|1911|~|Rand McNally Building||at:-87.633023,41.879065,4657
 x|2|1885|1950||Palmer Mansion||l:-87.62662,41.90732
 x|2|1893|||Chicago Harbor Light||l:-87.59056,41.88944
 t|3|1971|||Sts. Volodymyr and Olha Ukrainian Catholic Church||at:-87.683782,41.895137,813
 t|3|1857|||Holy Family Catholic Church||at:-87.654713,41.86755,2079
 x|3|1902|||Cortland Street Drawbridge||l:-87.66400,41.91700
-x|3|1893|||Central Station||l:-87.62190,41.86810
+x|3|1893|1974||Central Station||l:-87.62190,41.86810
 t|3|1889|||St. Mary of Perpetual Help's Church||at:-87.652417,41.835797,1327
 x|3|1975|||30 North LaSalle||at:-87.632914,41.882846,2171
 x|3|1894|||New York Life Insurance Building||l:-87.63230,41.88140

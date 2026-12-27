@@ -18,7 +18,12 @@ No sound is a recording. The browser works all of them out from the data of the 
 - **Aircraft** add the beat of the propeller tips, and tanks the links of their tracks, softer on rubber.
 - **Steam.** Paddle wheels, engines with pistons, turbines, turbines with electric drive and a reactor differ in the beat of the pistons, the whine and the turns of the screws. Merchant ships and liners sound their horn as they start, lower for a longer ship.
 - **Sails and oars.** Water along the hull, wind in the rigging and creaking timber, by the length of the ship.
+- **Bows and crossbows** have the falling tone of the string and its slap, the air along the arrow, the strike far off, then the quiver, the nock on the string and the wood as it bends; the crossbow also clicks as the nut takes the string.
 - **Guns** sound by calibre, powder and speed of the shell. Fixed and flexible machine guns of aircraft and tanks fire at the rate of their own type.
+
+## iPhone on silent
+
+An iPhone on silent mutes sounds that a page makes itself. **Fire**, **Engine**, **Under way** and switching on the loudspeaker of a battle are heard all the same, because `ready(true)` in [gunSound.js](../src/gunSound.js) asks for the way of playing that videos have (`navigator.audioSession`). The sound that a battle brings along by itself keeps quiet on silent. WebKit has `audioSession` [from iOS 17 on](https://bugs.webkit.org/show_bug.cgi?id=237322); older ones follow the switch in every case. While such a sound plays, music from another app pauses.
 
 ## Adding a vehicle
 

@@ -409,7 +409,7 @@ x|1|1909|||Queensboro Bridge||at:-73.954746,40.756841,7507
 t|0|1846|||Trinity Church||at:-74.012207,40.708053,1906
 o|1|1847|||Madison Square||at:-73.987965,40.742203,28065
 x|1|1907|||Plaza Hotel|The Plaza|at:-73.974494,40.76446,5087
-x|1|2008|||4 World Trade Center|Four World Trade Center|at:-74.011985,40.710286,4577
+x|1|2013|||4 World Trade Center|Four World Trade Center|at:-74.011985,40.710286,4577
 x|2|2015|||Whitney Museum of American Art||at:-74.008921,40.739645,2633
 x|2|1884|||Hotel Chelsea|Chelsea Hotel|at:-73.996865,40.744317,1348
 s|2|1932|||Radio City Music Hall||at:-73.979279,40.759812,4159
