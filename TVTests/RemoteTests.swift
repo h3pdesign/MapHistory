@@ -683,7 +683,7 @@ final class RemoteTests: XCTestCase {
 
     /// An aircraft lets hear her engine and a galley her oars, and both fall silent again.
     func testMotors() {
-        for (id,name) in [("air-b17","Engine"),("air-me262","Engine"),("victory-1795","Under way")] {
+        for (id,name) in [("air-b17","Engine"),("air-me262","Engine"),("victory-1795","Under way"),("rail-mallard","Under way"),("car-beetle","Engine")] {
             let app=launch("ships/"+id),motor=app.buttons["runMotor"]
             XCTAssertTrue(motor.waitForExistence(timeout:30),id)
             XCTAssertEqual(motor.label,name)

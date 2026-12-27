@@ -20,6 +20,7 @@
 .galleryWall :is(.hallWall,.hallFloor){padding-inline:max(30px,50% - 640px)}
 /* A frame of dark wood and a mount. --w and --h are the sides of the picture. */
 .framed{--grow:1;position:relative;display:block;box-sizing:content-box;width:calc(var(--w)*var(--grow)*1px);height:calc(var(--h)*var(--grow)*1px);padding:12px;background:light-dark(#f4f0e6,#cfcabd);border:7px solid #2b2019;border-color:#4a382b #2b2019 #1d1510 #3a2b20;box-shadow:0 10px 16px -4px #0009,0 2px 3px #0006;box-sizing:content-box}
+.galleryWall .hallWall .framed{--grow:var(--show)}
 .framed img{display:block;width:100%;height:100%;object-fit:contain;box-shadow:0 0 0 1px #0002}
 .framed.paper img{mix-blend-mode:multiply;box-shadow:none}
 .framed:is(.screen,.portrait) img{object-fit:cover}
@@ -29,7 +30,7 @@
 .framed.screen{padding:0;border:9px solid #14181a;border-radius:5px}
 :is(.framed,.atWork)>i{position:absolute;inset:auto 10px 10px auto;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:#17443b;box-shadow:0 2px 6px #0008}
 :is(.framed,.atWork)>i svg{width:16px;height:16px;fill:currentColor}
-.hall .hallFloor .turns{width:min(314px,100%)}
+.hall .hallFloor .turns{width:min(314px*var(--show),100%)}
 .turns .exhibitThing{width:100%;height:auto;object-fit:contain;margin-bottom:-4px}
 .turns .exhibitLabel small:last-child{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:4px;color:#17614f;font-weight:600}
 .turns .exhibitLabel small svg{width:14px;height:14px}
@@ -107,13 +108,15 @@
   #atlas .galleryTools .galleryTabs~.campaigns{flex:1 1 0;min-width:0}
   .near>header>span{display:block}
   .galleryTabs{flex:1}
-  .galleryWall .framed{--grow:.56;padding:7px;border-width:5px}
+  .galleryWall .framed{padding:calc(7px*min(1,var(--show)));border-width:5px}
+  .galleryWall .hallWall .framed{--grow:calc(.56*var(--show))}
   .galleryWall .framed.screen{padding:0}
   .galleryWall :is(.hallWall,.hallFloor){padding-inline:10px}
   .galleryWall .hallWall{gap:26px 12px}
-  .galleryWall .hallWall .exhibit{width:calc(50% - 6px)}
+  .galleryWall .hallWall .exhibit{width:min(100%,(50% - 6px)*var(--show))}
   .galleryWall .hallFloor{--row:310px}
-  .hall .hallFloor .turns{width:50%}
+  .hall .hallFloor .turns{width:min(100%,50%*var(--show))}
+  .hallFloor .turns .exhibitLabel{min-width:0}
   .inventionGallery footer{padding-inline:12px}
   #atlas .inventionGallery footer button{padding:0 9px}
   #atlas .placeBody.galleryOne section:has(>.inventionDrawing){display:grid;grid-template-columns:minmax(0,1fr)}

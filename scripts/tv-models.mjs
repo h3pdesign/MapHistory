@@ -5,6 +5,8 @@ import {castles3d} from '../src/castles/index.js'
 import {engines} from '../src/engines/list.js'
 import {modelList} from '../src/modelList.js'
 import {landModels} from '../src/land/register.js'
+import {carModels} from '../src/cars/data.js'
+import {trainModels} from '../src/trains/data.js'
 import {startCities} from '../src/startCities.js'
 
 /** names: the kinds and countries of the ships register. known: the events by year and title. */
@@ -14,7 +16,7 @@ export async function packModels({out,save,copy,known,names}){
   if(!tables)throw Error('Groups of the models not found as expected')
   const {groups,orders}=Function(tables[0]+'return {groups,orders}')()
   const machines=await load('specials/specials'),events=new Map(machines.flatMap(s=>s[6].map(row=>[row[2],known.get(row[0]+row[1])])))
-  const {list:all}=modelList({ships:[],airships:(await load('zeppelins/zeppelins')).ships,missions:(await load('moon/missions')).missions,machines,known:names,land:landModels,castles:castles3d})
+  const {list:all}=modelList({ships:[],airships:(await load('zeppelins/zeppelins')).ships,missions:(await load('moon/missions')).missions,machines,known:names,land:landModels,cars:carModels,trains:trainModels,castles:castles3d})
   // Tanks, guns and units come from the register, as the ships do. Each names its group there.
   const own=m=>m.link.startsWith('#ships?ship='),registered=all.filter(own),list=all.filter(m=>!own(m))
   // A city of the start page that the list does not have yet stands there with its picture from that page.
