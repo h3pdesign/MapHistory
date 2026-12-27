@@ -10,6 +10,8 @@ import {sharper} from './sharper.js'
 import {platesOf} from './plates.js'
 import {livesOfInventors} from './details.js'
 import {backButton,goBack,leaving} from './trail.js'
+import {languageButton,onLanguage} from './i18n.js'
+import {musicButton} from './musicSwitch.js'
 import {enginePage,running,specialItems,specialPage} from './specials.js'
 import {engines} from './engines/list.js'
 import {links,openLink} from './links.js'
@@ -53,7 +55,10 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
   const bar=el.querySelector('header'),brand=host.querySelector('.brand')
   bar.prepend(backButton(),...brand?[brand.cloneNode(true),sectionTabs(id=>id==='history'&&!host.classList.contains('pageOnly')?q('[data-close]').click():openLink(links[id]))]:[])
   const q=s=>el.querySelector(s),wall=q('.galleryWall'),one=q('.galleryOne'),foot=q('footer'),search=q('input'),tabs=q('.galleryTabs'),chips=q('.galleryTabs~.campaigns'),status=q('[role=status]')
+  if(brand){musicButton(bar);languageButton(bar)}
   const plan=hallPlan(wall,()=>t('Halls','Säle'))
+  let nav=museumNav('inventions')
+  bar.after(nav)
   wall.before(plan.el)
   let rows,wallOf='inventions',items,rooms,periods,found=[],current=null,period=null,language=null,ready={},top=0,sections=new Map(),stage=null
   const count=n=>n.toLocaleString(t('en','de')),inPeriod=(row,p)=>row[0]>=(p[0]??-Infinity)&&row[0]<=(p[1]??Infinity)
@@ -136,13 +141,16 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
       drawn.push({el,number:room.number,title:t(...room.title),wall:room.wall})
     })
     wall.className='galleryWall '+wallOf
-    wall.replaceChildren(museumNav('inventions'),...drawn.length?drawn.map(d=>d.el):[make('p',t('Nothing found. Try another word or period.','Nichts gefunden. Versuchen Sie ein anderes Wort oder einen anderen Zeitraum.'))])
+    wall.replaceChildren(...drawn.length?drawn.map(d=>d.el):[make('p',t('Nothing found. Try another word or period.','Nichts gefunden. Versuchen Sie ein anderes Wort oder einen anderen Zeitraum.'))])
     plan.el.hidden=!drawn.length
     plan.draw(drawn.length<2?[]:drawn)
   }
   const fmt=year=>year<0?t(-year+' BCE',-year+' v. Chr.'):String(year)
   function labels(){
     q('h2').textContent=t(...walls[wallOf])
+    const next=museumNav('inventions')
+    nav.replaceWith(next)
+    nav=next
     tabs.setAttribute('aria-label',t('Wings of the museum','Flügel des Museums'))
     tabs.replaceChildren(...Object.entries(walls).map(([id,name])=>{
       const b=make('button',t(...name))
@@ -411,7 +419,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
     current=item
     if(!found.includes(item)){period=null;search.value='';labels()}
     const i=found.indexOf(item)
-    q('.galleryTools').hidden=wall.hidden=plan.el.hidden=true
+    q('.galleryTools').hidden=nav.hidden=wall.hidden=plan.el.hidden=true
     q('[data-all]').replaceChildren(createElement(Landmark),t('To the halls','Zu den Sälen'))
     one.hidden=foot.hidden=q('[data-all]').hidden=false
     el.classList.add('near')
@@ -445,7 +453,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
     const last=current
     current=null
     el.classList.remove('near')
-    q('.galleryTools').hidden=wall.hidden=false
+    q('.galleryTools').hidden=nav.hidden=wall.hidden=false
     one.hidden=foot.hidden=q('[data-all]').hidden=true
     one.replaceChildren()
     status.textContent=many(found.length)
@@ -480,7 +488,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
     e.preventDefault()
     goBack()
   })
-  return {
+  const api={
     close:()=>el.close(),
     // The wall or item in view for the way back, or nothing while the gallery is closed.
     place(){
@@ -515,4 +523,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
       else if(key)open(items.find(item=>item.person?.[0]===key||(item.row===key||!item.special&&item.row[0]+' '+item.row[9]===key)&&!item.engine||item.special?.file===key))
     }
   }
+  // The button in the header changes the language of what is open.
+  onLanguage(()=>{if(rows)api.place()?.().then(()=>{language=null}).catch(console.error)})
+  return api
 }

@@ -4,7 +4,7 @@
 
 ## Famous animals
 
-- `src/biology/animals.js`: 53 animals in seven halls, one row each, with story, size, source and the event on the map. The main facts were compared with the linked source on 27 December 2026. Sizes of living species are the usual ranges.
+- `src/biology/animals.js`: 63 animals in seven halls, one row each, with story, size, source and the event on the map. The main facts were compared with the linked source on 27 December 2026. Sizes of living species are the usual ranges.
 - `src/biology/creature.js` builds an animal from a few points: chains of round bodies melt into one skin that bends with bones inside. `beasts.js` and `wild.js` hold the plans, `models.js` says which animal uses which. `beast` adds muscles, joints, toes, brow, cheek, mouth and nostrils from the same points; `cuts` take away what they touch. The head has a finer net than the body. Nothing is downloaded for a model.
 - A new animal needs a row in `animals.js`, a line in `models.js` and its picture: `node scripts/biology_stills.mjs ID`.
 - What is approximate: coat, colour and build of each single animal, all colours of dinosaurs except the black feathers of Archaeopteryx, and faces. The models are not scans.
