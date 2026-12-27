@@ -58,7 +58,9 @@ export function mapHalls(host,{current,open}){
     const others=museumNav('maps')
     // The halls stand in a window above the map, which would stay in front of the next view.
     others.onclick=e=>{if(e.target.closest('a'))host.closest('dialog').close()}
-    halls.replaceChildren(others,...drawn.map(h=>h.el))
+    host.querySelector('.museumNav')?.remove()
+    host.prepend(others)
+    halls.replaceChildren(...drawn.map(h=>h.el))
     halls.scrollTop=0
     plan.draw(drawn)
   }

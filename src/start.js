@@ -149,6 +149,8 @@ export function createStart(go){
   // One museum opens the section with a large picture, another one on each visit. Only those whose picture is large enough take turns.
   const openers=museums.filter(m=>m.opens),opener=openers[Math.floor(Math.random()*openers.length)]
   const shownMuseums=[opener,...museums.filter(m=>m!==opener)]
+  // Below it the others fill every row: four and three abreast, or three and two on a tablet. In twelfths of the width.
+  const rest=museums.length-1,share=(k,many)=>12/(k>rest-(many-1)*((many-rest%many)%many)?many-1:many)
   const painters=paintersAtWork(),today=startToday(discoveries())
   let archive,shown=0,flight=0
   // The open tab of each section, which stays when the language changes.
@@ -243,7 +245,7 @@ export function createStart(go){
       <ol>${stories.map(({id,image,minutes,steps,name,text})=>`<li><a href="${links.story}?id=${id}"><img src="./${image}" alt="" loading="lazy"><strong>${t(...name)}</strong><small>${t(`${minutes} minutes · ${steps} steps`,`${minutes} Minuten · ${steps} Schritte`)}</small><span>${t(...text)}</span></a></li>`).join('')}</ol></section>`
     const houses=`<section class="museums"><div class="head"><h2>${t('The museums','Die Museen')}</h2>
         <p>${t('Walk through them, from hall to hall.','Gehen Sie hindurch, von Saal zu Saal.')}</p></div>
-      <ul>${shownMuseums.map(({to,image,name,text,more})=>`<li><a class="house" href="${to}"><img src="./${image}" alt="" loading="lazy"><strong>${t(...name)}</strong><span>${t(...text)}</span></a>
+      <ul>${shownMuseums.map(({to,image,name,text,more},k)=>`<li style="--wide:${share(k,4)};--narrow:${share(k,3)}"><a class="house" href="${to}"><img src="./${image}" alt="" loading="lazy"><strong>${t(...name)}</strong><span>${t(...text)}</span></a>
         <nav aria-label="${t(...name)}">${more.map(([name,to])=>`<a href="${to}">${t(...name)}</a>`).join('')}</nav></li>`).join('')}</ul></section>`
     const gallery=(to='')=>links.ships+'?view=gallery'+to
     const models=`<section class="wide cities3d row gallery"><div class="head"><div>${title({name:t('Gallery of ships and vehicles','Galerie der Schiffe und Fahrzeuge'),to:gallery()})}
