@@ -9,7 +9,7 @@ import {button,hanging,make,of,onShow,plain,standing,t} from './rulersParts.js'
 // The wing of Rome: busts on plinths, coins in showcases and the consuls of every year on marble tablets, like those that
 // Augustus had put up at the Forum. The people come from lineage.js, which also shows the page of each.
 // What the label need not say, because the thing itself shows it.
-const usual=/^(Ancient (portrait|bust|statue)|Coin with (this|his) portrait)$/
+export const usual=/^(Ancient (portrait|bust|statue)|Coin with (this|his) portrait)$/
 const SLAB=10
 export const rome={
   id:'rome',tab:['Rome','Rom'],title:['Consuls and emperors of Rome','Konsuln und Kaiser Roms'],letters:'SENATVS POPVLVSQVE ROMANVS',

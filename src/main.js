@@ -294,10 +294,19 @@ async function openArt(link){
 }
 // The museum of inventions and the overviews lie in the view of the globe, but need no map. They open without it.
 const pages=['inventions','inventors','fairs','specials','orders','historians','raids','aviation','lineage','page']
+const pageTitles={inventions:['Museum of inventions','Museum der Erfindungen'],inventors:['Inventors','Erfinder'],fairs:['World’s fairs','Weltausstellungen'],specials:['Machines at work','Maschinen in Bewegung'],orders:['Museum of monks and nuns','Museum der Mönche und Nonnen'],historians:['Historians','Historiker'],raids:['Bombing of Germany','Bombenkrieg'],aviation:['Early aviation','Frühe Luftfahrt'],lineage:['Family trees','Stammbäume']}
+// The page that stands without the globe. It belongs to the menu, not to the tab of History.
+let alone=''
+function nameAlone(id){
+  alone=id
+  markSection(id||section)
+  nameTab()
+}
 const isPage=link=>link.startsWith(links.history+'?')&&!query(link).has('event')&&pages.some(id=>query(link).has(id))
 async function openPage(asked){
   await needAtlas()
   const id=pages.find(id=>asked.has(id)),key=asked.get(id)||undefined,root=$('atlas')
+  if(pageTitles[id])nameAlone(id)
   // An overview leads to a place on the map of its theme.
   const toMap=(area,...years)=>async()=>{
     await openAtlas(true)
@@ -313,6 +322,7 @@ async function openPage(asked){
   }[id]??(id==='page'?undefined:()=>atlas.openGallery(id,key)))
 }
 async function openAtlas(historyMode,surprise,event){
+  if(alone)nameAlone('')
   await needAtlas()
   await atlas.open(historyMode,surprise,event)
 }
@@ -337,7 +347,7 @@ const scenes={start:['A',1919,2026],maps:['A',1919,2026],battles:['w',1800,1815]
 const titles={history:['History of the World','Weltgeschichte'],expeditions:['Expeditions','Expeditionen'],battles:['Battles','Schlachten'],maps:['Regional maps in 3D','Regionale Karten in 3D'],research:['Research','Forschung'],questions:['Research questions','Forschungsfragen'],
   genealogy:['Rulers and family trees','Herrscher und Stammbäume'],art:['Art','Kunst'],music:['Music','Musik'],ships:['Ships, vehicles and armies','Schiffe, Fahrzeuge und Armeen'],models:['All models','Alle Modelle'],moon:['Fly to the Moon','Zum Mond fliegen'],zeppelins:['Zeppelin flyovers','Zeppelinflüge'],
   worldwars:['The World Wars','Die Weltkriege'],navies:['Navies compared','Flotten im Vergleich'],armies:['Armies compared','Armeen im Vergleich'],civilisations:['Civilisations and their technology','Kulturen und ihre Technik'],science:['Science and discoveries','Wissenschaft und Entdeckungen'],castles:['Castles in 3D','Burgen in 3D'],compare:['Compare sizes','Größen vergleichen'],rulers:['Rulers and historians','Herrscher und Historiker'],biology:['Museum of biology','Museum der Biologie'],battlefields:['Museum of battles','Museum der Schlachten']}
-const nameTab=()=>{document.title=titles[section]?titles[section][language==='de'?1:0]+' · MapHistory':t('MapHistory · The history of the world, on maps')}
+const nameTab=()=>{const name=pageTitles[alone]||titles[section];document.title=name?name[language==='de'?1:0]+' · MapHistory':t('MapHistory · The history of the world, on maps')}
 resumeMusic()
 function enter(id){
   if(scenes[id]){
@@ -345,6 +355,7 @@ function enter(id){
     setScene({area,years})
   }
   section=id
+  alone=''
   markSection(id)
   nameTab()
   showBack()
@@ -364,6 +375,7 @@ function adopt(el,bar){
     goBack()
   })
   el.addEventListener('modechange',()=>{
+    if(alone&&el.open&&!el.classList.contains('pageOnly'))nameAlone('')
     const id=el.classList.contains('historical')?'history':'expeditions'
     if(!el.open||section===id||!dialogs[section]?.includes(el.id))return
     enter(id)
@@ -441,12 +453,13 @@ async function go(id,link=links[id],then,back=false){
 // What brings the present view back as it is: its own state and how far each part is scrolled.
 function capture(){
   if(!section)return
-  const id=section,region=d?.id,sheet=region&&{map:map?.id,compare:mapTimes?.place()}
+  const id=section,page=alone,region=d?.id,sheet=region&&{map:map?.id,compare:mapTimes?.place()}
   const back={art:()=>art?.place(),music:()=>art?.place(),ships:()=>ships?.place(),models:()=>models?.place(),moon:()=>moon?.place(),zeppelins:()=>zeppelins?.place(),worldwars:()=>worldwars?.place(),navies:()=>navies?.place(),armies:()=>armies?.place(),civilisations:()=>civilisations?.place(),science:()=>science?.place(),castles:()=>castles?.place(),compare:()=>compare?.place(),rulers:()=>rulers?.place(),biology:()=>biology?.place(),battlefields:()=>battlefields?.place(),genealogy:()=>genealogy?.place(),research:()=>research?.place(),
     battles:()=>battle?.place(),history:()=>atlas?.place(),expeditions:()=>atlas?.place(),maps:()=>()=>region&&startMaps(region,sheet)}[id]?.()
   const scrolled=views().filter(v=>v.open).flatMap(v=>[v,...v.querySelectorAll('*')]).filter(e=>e.scrollTop||e.scrollLeft).map(e=>[e,e.scrollLeft,e.scrollTop])
   return {id,page:back?.page,story:teller?.place(),async restore(){
     await back?.()
+    if(page&&section===id)nameAlone(page)
     for(const [e,left,top] of scrolled)e.scrollTo({left,top,behavior:'instant'})
   }}
 }

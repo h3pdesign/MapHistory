@@ -31,8 +31,9 @@ E j 50-250 | Kushan road to Bactria | Straße der Kuschan nach Baktrien | 2nd ce
 E a 335-375 | Samudragupta’s march south | Samudraguptas Südfeldzug | c. 350 | um 350 | Pataliputra 85.138,25.61; Prayaga 81.85,25.43; Kosala 82.18,21.35; Pishtapura 82.25,17.12; Vengi 81.09,16.81; Palakka 80,14.4; Kanchi 79.7,12.839
 E a 388-415 | Chandragupta II against the Satraps | Chandragupta II. gegen die Satrapen | c. 395–400 | um 395–400 | Pataliputra 85.138,25.61; Vidisha 77.806,23.525; Ujjain 75.768,23.183; Girinagara 70.457,21.523
 T j 399-412 | Faxian | Faxian | 401–411 | 401–411 | Purushapura 71.57,34.01; Mathura 77.674,27.504; Kannauj 79.92,27.055; Pataliputra 85.138,25.61; Tamralipti 87.92,22.29
-T s 399-412 | Faxian to Sri Lanka | Faxian nach Sri Lanka | c. 409–411 | um 409–411 | Tamralipti 87.92,22; 86,18; 83,12.5; 81.7,9.3; Anuradhapura 80.403,8.35
+T s 399-412 | Faxian to Sri Lanka | Faxian nach Sri Lanka | c. 409–411 | um 409–411 | Tamralipti 87.92,22; 86,18; 83,12.5; 81.7,9.3; 81.25,8.6
 V a 455-550 | Hunas | Hunas | c. 484–530 | um 484–530 | Purushapura 71.57,34.01; Sagala 74.523,32.493; Gwalior 78.142,26.23; Eran 78.17,24.09
+T j 399-412 | Faxian to Anuradhapura | Faxian nach Anuradhapura | c. 409–411 | um 409–411 | 81.25,8.6; Anuradhapura 80.403,8.35
 
 = harsha | 600-800 | 78.5,22.5,4.7 | Harsha, Chalukyas and Pallavas | Harsha, Chalukya und Pallava
 E a 610-640 | Harsha’s march on the Deccan | Harshas Zug zum Dekkan | c. 620–630 | um 620–630 | Kannauj 79.92,27.055; Gwalior 78.142,26.23; Ujjain 75.768,23.183; Narmada 76,22.25
@@ -42,11 +43,12 @@ T j 630-645 | Xuanzang | Xuanzang | 630–644 | 630–644 | Purushapura 71.57,34
 V a 711-713 | Arab army in Sindh | Arabisches Heer in Sindh | 711–713 | 711–713 | Makran 62.3,25.6; Debal 67.52,24.75; 68.4,25.4; 68.9,27.7; Multan 71.47,30.2
 
 = chola | 950-1174 | 81,17,4 | Cholas and Ghaznavids | Chola und Ghaznawiden
-S s 993-1017 | Cholas in Sri Lanka | Chola auf Sri Lanka | 993 and 1017 | 993 und 1017 | Nagapattinam 79.842,10.766; 80.3,9.9; 80.95,9.2; Anuradhapura 80.403,8.35; Polonnaruwa 81,7.94
+S s 993-1017 | Cholas cross to Sri Lanka | Chola setzen nach Sri Lanka über | 993 and 1017 | 993 und 1017 | Nagapattinam 79.842,10.766; 80.3,9.9; 80.95,9.2
 S a 1019-1024 | March to the Ganges | Zug zum Ganges | c. 1022–1023 | um 1022–1023 | Thanjavur 79.132,10.783; Kanchipuram 79.7,12.839; Vengi 81.09,16.81; Puri 85.4,19.9; Ganges 87.9,23.4
 S s 1025 | Raid on Srivijaya | Flottenzug gegen Srivijaya | 1025 | 1025 | Nagapattinam 79.842,10.766; 84,8.5; 91,7.2; Kadaram 100.35,5.7; 99.6,3.8; 102.4,1.6; 104.4,-1.2; Srivijaya 104.76,-2.99
 V a 1018-1019 | Mahmud to Kannauj | Mahmud nach Kannauj | 1018–1019 | 1018–1019 | Ghazni 68.418,33.553; 71.57,34.01; 74.3,32.3; 76.9,30.1; Mathura 77.674,27.504; Kannauj 79.92,27.055
 V a 1025-1026 | Mahmud to Somnath | Mahmud nach Somnath | 1025–1026 | 1025–1026 | Ghazni 68.418,33.553; Multan 71.47,30.2; 71.8,27; Anahilavada 72.12,23.86; Somnath 70.401,20.888
+S a 993-1017 | Cholas in Sri Lanka | Chola auf Sri Lanka | 993 and 1017 | 993 und 1017 | 80.95,9.2; Anuradhapura 80.403,8.35; Polonnaruwa 81,7.94
 
 = delhi | 1175-1400 | 77,22.5,4.7 | Sultanate of Delhi | Sultanat von Delhi
 V a 1175-1206 | Muhammad of Ghor | Muhammad von Ghur | 1191–1192 | 1191–1192 | Ghazni 68.418,33.553; 71.57,34.01; Lahore 74.32,31.57; Tarain 76.94,29.8; Delhi 77.21,28.64

@@ -18,7 +18,7 @@ import {modelTools} from './modelTools.js'
 import {driveOf} from './motors.js'
 import {wonderGroups,wonderLinks,wonderName,wonderSources,wonderText,wonders} from './wonderWeapons.js'
 import {century,grouped,tileWall} from './tileWall.js'
-import {sizeSlider} from './museum.js'
+import {museumNav,sizeSlider} from './museum.js'
 import {shipMuseum} from './shipMuseum.js'
 import {fullScreenButton,leaveFullScreen} from './fullScreen.js'
 import {landLevel,shipLevel,sureMark} from './certainty.js'
@@ -494,6 +494,8 @@ export function createShips(leave){
     el.setAttribute('aria-label',t('Ships, vehicles and armies','Schiffe, Fahrzeuge und Armeen'))
     q('h1').textContent=t('Ships, vehicles and armies','Schiffe, Fahrzeuge und Armeen')
     q('[data-back]').title=t('Back','Zurück')
+    q('.shipTools .museumNav')?.remove()
+    q('.shipTools').prepend(museumNav('ships'))
     search.placeholder=t('Ship, aircraft, car, train, tank, bomb, unit or battle','Schiff, Flugzeug, Auto, Zug, Panzer, Bombe, Einheit oder Schlacht')
     search.setAttribute('aria-label',t('Search the register','Register durchsuchen'))
     kind.setAttribute('aria-label',t('Type','Typ'))

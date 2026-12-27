@@ -14,7 +14,7 @@ const person={fine:110,bones:{body:['',0,1,0]},coat:{kind:'fur',size:.01},chains
  */
 export function animalStage(host,{id,label,rests,still=false,ground=true}={}){
   const plan=planOf(id),s=space(host,{label,still,rests,floor:ground&&!plan.sea&&!plan.air}),small=Math.min(innerWidth,innerHeight)<600
-  const animal=creature(plan,{fine:Math.round((plan.fine||120)*(small&&!still?1:1.35))}),box=animal.box.clone()
+  const animal=creature(plan,{fine:Math.round((plan.fine||120)*(small&&!still?1:still?1.7:1.45))}),box=animal.box.clone()
   s.scene.add(animal.group);s.fit(box);s.look(box,viewOf(id),false)
   let time=0,way=0,goal=0,deed=0,figure
   const envelope=t=>Math.min(1,t/.5)*Math.min(1,Math.max(0,3.2-t)/.6)

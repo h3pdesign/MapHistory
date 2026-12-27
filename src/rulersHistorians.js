@@ -7,8 +7,9 @@ import {button,hanging,make,of,plain,standing,t} from './rulersParts.js'
 
 // The wing of the Greek and Roman historians: their busts and later portraits, a sentence of theirs on papyrus, and a shelf
 // with the scrolls of their works. Their pages are those of historians.js.
-const halls=['classical','hellenistic','romans','empire','late'],walls=['#7d5320','#28605b','#7f3227','#30527f','#63386d']
-const texts=[
+export const walls=['#7d5320','#28605b','#7f3227','#30527f','#63386d']
+const halls=['classical','hellenistic','romans','empire','late']
+export const texts=[
   ['They were the first to ask why things happened and to weigh what witnesses told them. Herodotus travelled for his answers, and Thucydides wrote of a war that he had fought in himself.','Sie fragten als Erste, warum etwas geschah, und wogen ab, was Zeugen berichteten. Herodot reiste für seine Antworten, und Thukydides schrieb über einen Krieg, in dem er selbst gekämpft hatte.'],
   ['Alexander’s campaigns opened Egypt, Babylonia and India to Greek readers. Most works of this age are lost and known only from later writers who quoted them.','Alexanders Feldzüge öffneten griechischen Lesern Ägypten, Babylonien und Indien. Die meisten Werke dieser Zeit sind verloren und nur aus Zitaten späterer Autoren bekannt.'],
   ['Many of them had been senators, officers or officials and knew power from within. The earliest still wrote in Greek.','Viele von ihnen waren Senatoren, Offiziere oder Beamte und kannten die Macht von innen. Die frühesten schrieben noch Griechisch.'],

@@ -1,9 +1,12 @@
 import {createElement,ChevronLeft,ChevronRight,LayoutGrid,MapPin,X} from 'lucide'
-import {language} from './i18n.js'
+import {language,languageButton,onLanguage} from './i18n.js'
 import {read} from './vectorMap.js'
 import {habit} from './habits.js'
 import {hallPlan,museumNav} from './museum.js'
 import {figuresOf} from './monasteryLife.js'
+import {musicButton} from './musicSwitch.js'
+import {sectionTabs} from './sections.js'
+import {links,openLink} from './links.js'
 import {museumViews} from './ordersMuseum.js'
 import {personPage} from './personPage.js'
 import {backButton,goBack,leaving} from './trail.js'
@@ -116,6 +119,20 @@ export async function openOrders(root,options,start='cards'){
   // The dialog would stay in front of the next museum.
   nav.onclick=e=>{if(e.target.closest('a'))el.close()}
   const plan=hallPlan(body,()=>t('Halls','Säle'))
+  // Without the globe behind it, the museum is a page like the others, with the site's name and tabs. The Mac app has its own toolbar.
+  const brand=root.matches('.pageOnly')&&root.querySelector('.brand')
+  if(brand){
+    const bar=make('header','',backButton(),brand.cloneNode(true),sectionTabs(id=>openLink(links[id])),make('div','spacer'))
+    musicButton(bar)
+    const quiet=[languageButton(bar)]
+    let ready=false
+    // Opened anew in the other language, once every view has heard of it.
+    quiet.push(onLanguage(()=>{if(ready)setTimeout(()=>{if(el.isConnected)el.place()()})}))
+    ready=true
+    el.addEventListener('close',()=>quiet.forEach(stop=>stop()))
+    el.classList.add('page')
+    el.append(bar)
+  }
   el.append(nav,make('div','overviewHead',backButton(),back,heading,count,close),tabs,body,foot)
 
   const fits=k=>(!rule||ways[k][4]===rule)&&(!life||ways[k][5].includes(life))&&(!alive||!ways[k][3][1])
@@ -297,7 +314,7 @@ export async function openOrders(root,options,start='cards'){
   }
   // A view that closed while the data loaded must not lie over the next one.
   if(root.tagName==='DIALOG'&&!root.open)return
-  root.querySelector('.ordersOverview')?.remove()
+  root.querySelector('.ordersOverview')?.close()
   root.append(el)
   if(start.view)({view,rule,life,alive,scrolled}=start)
   else if(views[start])view=start

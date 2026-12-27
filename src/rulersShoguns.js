@@ -6,8 +6,8 @@ import {spanText,yearOf} from './lineageData.js'
 import {hanging,of,plain,standing,t} from './rulersParts.js'
 
 // The wing of the shoguns: hanging scrolls on the wall, wooden statues on plinths, one hall for each shogunate.
-const walls={kamakura:'#37505f',kenmu:'#6d5a2c',ashikaga:'#6e3a30',tokugawa:'#2f5a49'}
-const unlike=/Not a likeness|doubt|scholars|No portrait/
+export const walls={kamakura:'#37505f',kenmu:'#6d5a2c',ashikaga:'#6e3a30',tokugawa:'#2f5a49'}
+export const unlike=/Not a likeness|doubt|scholars|No portrait/
 export const shoguns={
   id:'shoguns',tab:['Shoguns','Shōgune'],title:['The shoguns of Japan','Die Shōgune Japans'],letters:'征夷大将軍',
   text:['From Minamoto no Yoritomo to the last Tokugawa: almost 700 years in which generals ruled in the emperor’s name. They look down from hanging scrolls, or sit carved in wood with the tall cap of the court.','Von Minamoto no Yoritomo bis zum letzten Tokugawa: fast 700 Jahre, in denen Feldherren im Namen des Kaisers herrschten. Sie blicken von Rollbildern herab oder sitzen, in Holz geschnitzt, mit der hohen Hofkappe da.'],

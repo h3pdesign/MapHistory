@@ -17,7 +17,8 @@ Part of a campaign is shared with the numbers of its routes, its years, view and
 "+ rome/trajan:4,5,6 | R=R | 114-117 | 44,35,7 | Trajan in the east | Trajan im Osten".
 A line "again" below a campaign tells that another file has the same war in detail, so the view of all maps leaves it out.
 A line "title | English | German" replaces the heading Campaigns above the buttons.
-Routes by sea need only their stops. sealanes.py leads them around land. It needs NumPy and Shapely.
+Routes by sea need only their stops. sealanes.py leads them around land and moves places inland
+to their harbour. It needs NumPy and Shapely. data/waterways.txt lists the rivers and canals that ships may use.
 Labels along the lines have at most three words, see scripts/shorten.py and data/short-names.txt.
 A line "told | English | German" says that these routes come from stories. They get a line style and the words on their card.
 A line "unit | 100000" keeps points to 1/100000 of a degree, for the ground plan of a siege. Otherwise it is 1/1000.
@@ -39,7 +40,7 @@ from pathlib import Path
 from time import strptime
 from shorten import short
 
-from sealanes import way
+from sealanes import leads
 
 root = Path(__file__).resolve().parents[1]
 out = root/'public/campaigns'
@@ -64,6 +65,18 @@ def years(text):
     return [first,last]
 
 minutes = lambda text:timegm(strptime(text,'%Y-%m-%dT%H:%M'))//60
+
+def places_of(text):
+    """The name, point and time of each place of a route."""
+    for place in text.split(';'):
+        place,_,when = place.partition('@')
+        *name,at = place.split()
+        x,y = map(float,at.split(','))
+        yield spell(' '.join(name)),(x,y),when
+
+# The routes at sea around land, by their stops.
+sailed = {tuple(at for _,at,_ in places_of(parts[5])) for file in (root/'data/campaigns').glob('*.txt') for parts in (line.split('|') for line in file.read_text().splitlines() if re.match(r'[^#=!+ ]\S* s[ |]',line))}
+sailed = leads(sorted(sailed))
 
 files,stops = {},defaultdict(list)
 for file in sorted((root/'data/campaigns').glob('*.txt')):
@@ -119,20 +132,18 @@ for file in sorted((root/'data/campaigns').glob('*.txt')):
                 span = years(limit[0]) if limit else campaign['years']
                 assert side in sides and kind in 'arsljdf' and len(text)==4 and campaign['years'][0]<=span[0]<=span[1]<=campaign['years'][1]
                 course,names,times,lost = [],[],[],False
-                for place in places.split(';'):
-                    place,_,when = place.partition('@')
-                    *name,at = place.split()
-                    x,y = map(float,at.split(','))
-                    name = spell(' '.join(name))
+                for name,(x,y),when in places_of(places):
                     # A dash, a question mark or nothing marks a bend of the line.
                     if name and not re.search(r'^-|\?$|^(turning point|steppe)$',name) and name not in names[-1:]:names.append(name)
-                    assert -90<=y<=90 and -360<=x<=360 and (not course or abs(x-course[-1][0])<180),place
-                    if course and kind=='s':course += way(course[-1],(x,y))
+                    assert -90<=y<=90 and -360<=x<=360 and (not course or abs(x-course[-1][0])<180),name
                     course.append((x,y))
                     if when:
-                        assert not lost and (not times or times[-1][1]<=minutes(when.strip('x '))),place
+                        assert not lost and (not times or times[-1][1]<=minutes(when.strip('x '))),name
                         lost = when.strip().endswith('x')
                         times.append([len(course)-1,minutes(when.strip('x '))])
+                if kind=='s':
+                    course,spots = sailed[tuple(course)]
+                    times = [[spots[n],when] for n,when in times]
                 points,last = [],(0,0)
                 for x,y in course:
                     point = (round(x*unit),round(y*unit))

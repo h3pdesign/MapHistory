@@ -134,7 +134,7 @@ U a 1849 | Görgei’s spring campaign | Görgeis Frühjahrsfeldzug | April–Ma
 
 = novara1857 | 1857-1859 | 60,5,1 | 1857–59 The Novara round the world | 1857–59 Die Novara um die Welt
 J s 1857-1858 | From Trieste to Sydney | Von Triest nach Sydney | April 1857–November 1858 | April 1857–November 1858 | Trieste 13.76,45.65; Gibraltar -5.355,36.14; Madeira -16.91,32.64; Rio de Janeiro -43.17,-22.9; Cape Town 18.42,-33.91; Saint Paul 77.53,-38.72; Galle 80.22,6.03; Madras 80.29,13.09; Car Nicobar 92.76,9.16; Singapore 103.85,1.28; Batavia 106.81,-6.11; Manila 120.97,14.59; Hong Kong 114.16,22.29; Shanghai 121.5,31.24; Sydney 151.21,-33.86
-J s 1858-1859 | From Sydney home | Von Sydney nach Hause | December 1858–August 1859 | Dezember 1858–August 1859 | Sydney 151.21,-33.86; Auckland 174.77,-36.84; Tahiti 210.43,-17.53; Valparaíso 288.37,-33.04; Gibraltar 354.645,36.14
+J s 1858-1859 | From Sydney home | Von Sydney nach Hause | December 1858–August 1859 | Dezember 1858–August 1859 | Sydney 151.21,-33.86; 172.6,-34.2; Auckland 174.77,-36.84; 210.28,-17.47; 210.4,-17.49; Tahiti 210.43,-17.53; 210.46,-17.46; Valparaíso 288.37,-33.04; Gibraltar 354.645,36.14
 J s 1859 | Back to Trieste | Zurück nach Triest | August 1859 | August 1859 | Gibraltar -5.355,36.14; Trieste 13.76,45.65
 
 = mexico1864 | 1864-1868 | -45,33,3 | 1864–67 Maximilian in Mexico | 1864–67 Maximilian in Mexiko

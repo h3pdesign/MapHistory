@@ -13,3 +13,11 @@
 1503|Leonardo’s digging machine|leonardo-excavator
 1508|Leonardo’s breathing tube for divers|leonardo-diver
 1515|Leonardo’s mechanical lion|leonardo-lion
+1480|Leonardo’s hoist with a lever|leonardo-hoist
+1480|Leonardo’s file-cutting machine|leonardo-file-cutter
+1481|Leonardo’s fan of guns|leonardo-fan-gun
+1481|Leonardo’s paddle boat|leonardo-paddle-boat
+1483|Leonardo’s bridge of interlocked logs|leonardo-log-bridge
+1487|Leonardo’s swing bridge|leonardo-swing-bridge
+1495|Leonardo’s spinning flyer|leonardo-flyer
+1503|Leonardo’s odometer|leonardo-odometer

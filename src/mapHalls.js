@@ -4,7 +4,7 @@ import {exhibit,hall,hallPlan,museumNav} from './museum.js'
 import {rooms,shapes} from './regionStories.js'
 import {ages,byAge,kinds,makerOf,regions,smallFile} from './regions.js'
 
-const colours=['#7a3f4b','#35606b','#6d6a45','#5a4a63','#8f5236','#4b5563']
+export const colours=['#7a3f4b','#35606b','#6d6a45','#5a4a63','#8f5236','#4b5563']
 const orders=[['place','By landscape'],['old','By age, oldest first'],['new','By age, newest first'],['maker','By maker']]
 let kind='',order='place'
 
@@ -58,7 +58,9 @@ export function mapHalls(host,{current,open}){
     const others=museumNav('maps')
     // The halls stand in a window above the map, which would stay in front of the next view.
     others.onclick=e=>{if(e.target.closest('a'))host.closest('dialog').close()}
-    halls.replaceChildren(others,...drawn.map(h=>h.el))
+    host.querySelector('.museumNav')?.remove()
+    host.prepend(others)
+    halls.replaceChildren(...drawn.map(h=>h.el))
     halls.scrollTop=0
     plan.draw(drawn)
   }
