@@ -58,6 +58,26 @@ export function mix(items){
   return [...counts].sort((a,b)=>b[1]-a[1]).map(([id,n])=>[id,at/items.length,(at+=n)/items.length])
 }
 
+// What a search shows beside the event it found: the events closest to it in place and time, a few from each place.
+// A century counts as much as 2.5 degrees. near is the farthest distance in degrees.
+export function surroundings(all,row,count=12,near=15){
+  const [x,y,z]=row.v??=vector(row),found=[],places=new Map()
+  for(const other of all){
+    if(other===row)continue
+    const v=other.v??=vector(other),gap=2*Math.asin(Math.min(1,Math.hypot(v[0]-x,v[1]-y,v[2]-z)/2))/rad
+    if(gap<=near)found.push([gap+Math.abs(other[0]-row[0])/40,other])
+  }
+  const kept=[row]
+  for(const [,other] of found.sort((a,b)=>a[0]-b[0])){
+    const place=other[5]+','+other[6],n=places.get(place)||0
+    if(n>2)continue
+    places.set(place,n+1)
+    kept.push(other)
+    if(kept.length>count)break
+  }
+  return kept
+}
+
 // Middle of a group on the sphere and the angle from there to its farthest event.
 export function spread(items){
   const vectors=items.map(vector)
