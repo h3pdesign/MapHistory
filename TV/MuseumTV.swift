@@ -15,6 +15,8 @@ struct MuseumData: Decodable, Sendable {
         let years:[Int]?
     }
     struct Quote:Decodable,Sendable {let text,from:[String]}
+    /// A way to another page of the app.
+    struct Link:Decodable,Sendable {let name,go:[String]}
     struct Hall:Decodable,Sendable {
         let title:[String]
         let wall:String
@@ -46,8 +48,9 @@ struct MuseumData: Decodable, Sendable {
     let offices:[Office]?
     let biology:Biology?
 }
-extension MuseumData.Item {
-    @MainActor var page:Destination? {
+extension MuseumData {
+    /// A page of the app by its kind and what it shows.
+    @MainActor static func page(_ go:[String])->Destination? {
         guard go.count>1 else {return nil}
         switch go[0] {
         case "rome","shoguns": return .lineage(.init(file:go[0],person:go[1]))
@@ -57,13 +60,30 @@ extension MuseumData.Item {
         case "battle": return .battle(go[1])
         case "astronomer": return .astronomer(go[1])
         case "science": return .science(.init(entry:go[1]))
+        case "napoleon": return .napoleon(go[1])
+        case "napoleon-march": return .museum("napoleon",view:"march")
+        case "object": return .table(.init(kind:"object",id:go[1]))
+        case "unit": return .ships(.init(ship:go[1]))
+        case "art": return .art(.init(work:go[1]))
+        case "event": return go.count>2 ? .history(area:go[1],event:Int(go[2])):nil
         case "map": return .maps(go[1]+"/"+(go.count>2 ? go[2]:"0"))
+        default: return nil
+        }
+    }
+}
+extension MuseumData.Link {
+    @MainActor var page:Destination? {MuseumData.page(go)}
+    var icon:String {["battle":"flag.2.crossed","unit":"shield","art":"building.columns","event":"map","object":"rotate.3d"][go[0]] ?? "photo.artframe"}
+}
+extension MuseumData.Item {
+    @MainActor var page:Destination? {
+        switch go.first {
         case "plan":
             guard let at,at.count>1,let wide,let years,years.count>1 else {return nil}
             // The plan fills about half of the picture.
             let zoom=min(1.2e5,1.6e7/max(100,wide))
             return .history(area:OrdersData.area,look:.init(from:years[0],to:years[1],at:at+[zoom]))
-        default: return nil
+        default: return MuseumData.page(go)
         }
     }
 }
@@ -94,6 +114,7 @@ struct MuseumTV: View {
                 case "body": if let own=data.biology {BodyWing(data:own,tr:tr)}
                 case "life": if let own=data.biology {LifeWing(data:own,tr:tr)}
                 case "lines": AstronomerChain(tr:tr)
+                case "march": MarchWing(tr:tr)
                 case "built": MonasteryPlans(models:data.models ?? [],tr:tr)
                 default: Halls(wing:wing,tr:tr).id(wing.id)
                 }
@@ -108,7 +129,7 @@ struct MuseumTV: View {
             guard let read=await Task.detached(operation:{ ()->MuseumData? in CollectionFiles.read("museums/"+id) }).value else {missing=true;return}
             open=view ?? read.views.first?.id ?? ""
             data=read
-            Music.shared.set(id=="orders" ? .init(area:OrdersData.area,from:1050,to:1350):id=="rulers" ? .init(area:HistoriansData.area,from:-500,to:500):id=="battles" ? .init(area:"w",from:1800,to:1815):id=="biology" || id=="astronomers" ? .init(area:ScienceData.area,from:1700,to:1800):.start)
+            Music.shared.set(id=="orders" ? .init(area:OrdersData.area,from:1050,to:1350):id=="rulers" ? .init(area:HistoriansData.area,from:-500,to:500):id=="battles" ? .init(area:"w",from:1800,to:1815):id=="napoleon" ? .init(area:"N",from:1800,to:1815):id=="biology" || id=="astronomers" ? .init(area:ScienceData.area,from:1700,to:1800):.start)
         }
     }
 }
@@ -117,12 +138,14 @@ private struct Halls: View {
     let wing:MuseumData.Wing
     let tr:Lang
     @FocusState private var focused:String?
+    /// A hall must not have the same id as its button above, or the page scrolls to the button.
+    private struct Room:Identifiable {let index:Int;var id:String {"room \(index)"}}
     var body: some View {
         ScrollViewReader { reader in
             ScrollView(.horizontal) {
                 HStack(spacing:12) {
                     ForEach(wing.halls.indices,id:\.self) { i in
-                        Button {withAnimation {reader.scrollTo(i,anchor:.top)}} label: {
+                        Button {withAnimation {reader.scrollTo(Room(index:i).id,anchor:.top)}} label: {
                             HStack(spacing:10) {
                                 Circle().fill(Color(hex:wing.halls[i].wall)).frame(width:16,height:16)
                                 Text("\(i+1)").foregroundStyle(.secondary).monospacedDigit()
@@ -140,7 +163,7 @@ private struct Halls: View {
                             Text(tr(text)).font(.system(size:26)).foregroundStyle(Color.quiet).frame(maxWidth:1400,alignment:.leading)
                         }.padding(.horizontal,90).padding(.bottom,26)
                     }
-                    ForEach(wing.halls.indices,id:\.self) { i in HallView(hall:wing.halls[i],number:i+1,tr:tr,focused:$focused).id(i) }
+                    ForEach(wing.halls.indices.map(Room.init)) { room in HallView(hall:wing.halls[room.index],number:room.index+1,tr:tr,focused:$focused) }
                     if let note=wing.note {Reading {Text(tr(note)).foregroundStyle(Color.quiet)}.padding(.horizontal,74).padding(.vertical,30)}
                 }.padding(.bottom,40)
             }.focusSection()
@@ -190,7 +213,7 @@ private struct HallView: View {
                         .buttonStyle(ExhibitButton()).focused($focused,equals:key)
                         .accessibilityLabel(([items[i].name]+items[i].lines).map { tr($0) }.joined(separator:", ")).accessibilityIdentifier("exhibit "+items[i].go[1])
                 }
-            }.padding(.horizontal,90).padding(.vertical,24)
+            }.frame(height:Exhibit.shelf(items,row),alignment:.bottom).padding(.horizontal,90).padding(.vertical,24)
         }.scrollIndicators(.hidden).scrollClipDisabled().padding(.vertical,-12).focusSection()
     }
 }
@@ -199,10 +222,23 @@ private struct Exhibit: View {
     let item:MuseumData.Item
     let row:Int
     let tr:Lang
+    /// Pictures of any shape take about the same area, and no figure is much taller than its neighbours.
+    static func height(_ item:MuseumData.Item,_ row:Int)->Double {
+        let ratio=item.ratio ?? 0.7
+        return switch row {
+        case 0: min(330,270/ratio.squareRoot())
+        case 1: ["battle","animal"].contains(item.go[0]) ? 250:item.go[0]=="order" ? 330:ratio<0.5 ? 320:min(270,215/ratio.squareRoot())
+        case 2: 170
+        default: 0
+        }
+    }
+    /// The height of a whole row with frames and names. A lazy row would take that of its first piece, and taller ones would cover the text above.
+    static func shelf(_ items:[MuseumData.Item],_ row:Int)->CGFloat? {
+        row==3 ? nil:(items.map { height($0,row)+(row==0 ? ($0.frame=="scroll" ? 68:$0.frame==nil ? 0:32):row==1 ? 46:0) }.max() ?? 0)+175
+    }
     var body: some View {
         let told=["battle","astronomer"].contains(item.go[0]),ratio=item.ratio ?? 0.7,figure=item.go[0]=="order",animal=item.go[0]=="animal"
-        // Pictures of any shape take about the same area, and no figure is much taller than its neighbours.
-        let high=row==3 ? 0:row==2 ? 170.0:row==1 ? (item.go[0]=="battle" ? 250:figure ? 330:animal ? 250:ratio<0.5 ? 320:min(270,215/ratio.squareRoot())):min(330,270/ratio.squareRoot()),wide=max(row==3 ? 260:200,min(item.go[0]=="battle" ? 680:480,high*ratio+(item.frame==nil ? 0:36)))
+        let high=Self.height(item,row),wide=max(row==3 ? 260:200,min(item.go[0]=="battle" ? 680:480,high*ratio+(item.frame==nil ? 0:36)))
         VStack(spacing:0) {
             if row<3 {
                 if let picture=item.picture {
