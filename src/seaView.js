@@ -9,6 +9,7 @@ import {isOared,armsOf} from './oaredShip.js'
 import {seaSmoke,puff,glow,chip} from './seaSmoke.js'
 import {seaArrows} from './seaArrows.js'
 import {airWing} from './airWing.js'
+import {planeLength as planeSize} from './aircraft.js'
 import {seaLand,shoalsOf} from './seaLand.js'
 import {wakeTrails} from './seaWake.js'
 import {gulls,wreckage} from './seaLife.js'
@@ -779,7 +780,7 @@ export function seaView(host,{data,year,fleet,time,playing,changed,free,boom,eng
   controls.addEventListener('change',()=>{moved=true;if(still)request()})
 
   // Where the ships were in the last third of a phase, in even steps, for their trails.
-  const shown=[],record=new Map(),stride=.03
+  const shown=[],best3=[],record=new Map(),stride=.03
   let past=[]
   function retrace(t){
     const last=Math.floor(t/stride),first=scenes?Math.floor(t):-Infinity
@@ -883,10 +884,12 @@ export function seaView(host,{data,year,fleet,time,playing,changed,free,boom,eng
     frustum.setFromProjectionMatrix(both)
     yard.view.value.copy(both)
     yard.begin();steel&&steel.begin();flags.begin();lights.begin();trails.begin();const seaPiece=clamp(far*2.6,420,5200);marks.begin(target.x,target.z,seaPiece);retrace(t)
-    // Ships that already show their finest model keep it a little longer, or they would flicker between two.
-    const order=state.filter(Boolean).map(s=>({s,d:Math.hypot(s.x-camera.position.x,s.y+15-camera.position.y,s.z-camera.position.z)})).sort((a,b)=>a.d*(shown[a.s.i]===2?.9:1)-b.d*(shown[b.s.i]===2?.9:1))
-    let fine=phone?3:7
-    for(const {s,d} of order){
+    // How fine a model is follows from the length of the ship on the screen, in points: light far away, the finest for the one ship in view.
+    // Ships that already show the finer model keep it a little longer, or they would flicker between two.
+    const scale=h/2/Math.tan(camera.fov*rad/2)*Math.sqrt(Math.min(2,ratio)),from=(limit,now,level)=>limit*(now>=level?.85:1)
+    const order=state.filter(Boolean).map(s=>({s,d:Math.hypot(s.x-camera.position.x,s.y+15-camera.position.y,s.z-camera.position.z)})).map(o=>({...o,wide:parts[o.s.i].length/Math.max(1,o.d)*scale})).sort((a,b)=>b.wide-a.wide)
+    let fine=phone?3:7,finest=weak?0:1
+    for(const {s,d,wide} of order){
       const ship=ships[s.i],p=parts[s.i]
       if(ship.kind!=='fort'){
       const going=way(s.i,t),pace=playing()?1:.75,slow=1-.65*ease((t-battleFrom[s.i]+.1)/.4)*ease((storming-.6-t)/.4)
@@ -897,11 +900,16 @@ export function seaView(host,{data,year,fleet,time,playing,changed,free,boom,eng
       sphere.center.set(s.x,s.y+p.height*.4,s.z);sphere.radius=metal[s.i]?p.length*.6:p.height*1.1
       const visible=frustum.intersectsSphere(sphere),near=Math.hypot(s.x-target.x,s.z-target.z)<(metal[s.i]?330:230)
       if(!visible&&!near)continue
-      const was=shown[s.i],detail=d<(was===2?560:520)&&visible&&fine-->0?2:d<(phone?900:1500)*(was?1.06:1)?1:0
+      const was=shown[s.i]??0,detail=!visible?0:wide>from(150,was,2)&&fine-->0?2:wide>from(45,was,1)?1:0
       shown[s.i]=detail
       if(metal[s.i]){
         const {aim,k}=train(s.i,t,dt,jumped)
-        steel.add(ship.kind,d<750&&visible&&(detail===2||fine-->0)?2:d<(phone?1500:2600)?1:0,{x:s.x,y:s.y,z:s.z,q:s.q,aim,trained:k,damage:Math.min(1,harm(s.i,t)*1.6)})
+        const how={x:s.x,y:s.y,z:s.z,q:s.q,aim,trained:k,damage:Math.min(1,harm(s.i,t)*1.6)},best=detail===2&&finest>0&&wide>from(Math.min(520,w*.7),best3[s.i]>0?3:0,3)&&steel.refined(ship.kind)
+        if(best)finest--
+        // The finest model comes in and goes out over half a second.
+        const now=best3[s.i]=clamp((best3[s.i]||0)+(best?1:-1)*(jumped?1:dt*2))
+        if(now>0&&steel.refined(ship.kind))steel.add(ship.kind,3,{...how,show:now})
+        if(!(now>=1))steel.add(ship.kind,detail,how)
         if(d<4200){
           // A ship under steam makes her own wind, so her flags stream aft unless she lies still.
           const colours=flagOf[ensigns[ship.army]],seed=s.i*1.7,size=p.flag,go=1.8*way(s.i,t),flown=cell=>streaming(cell,u.uWind.value.x-Math.sin(s.h*rad)*go,u.uWind.value.y+Math.cos(s.h*rad)*go)
@@ -946,7 +954,7 @@ export function seaView(host,{data,year,fleet,time,playing,changed,free,boom,eng
       }
     }
     let plane=null
-    if(air)air.draw(t,(kind,[x,y,z],q)=>{const d=Math.hypot(x-camera.position.x,y-camera.position.y,z-camera.position.z);const near=d*(heard?.kind===kind?.7:1);if(near<(plane?.near??700)&&near<700)plane={d,near,kind,x,y,z};if(d<9000)steel.add(kind,d<240?2:d<900?1:0,{x,y,z,q})})
+    if(air)air.draw(t,(kind,[x,y,z],q)=>{const d=Math.hypot(x-camera.position.x,y-camera.position.y,z-camera.position.z);const near=d*(heard?.kind===kind?.7:1);if(near<(plane?.near??700)&&near<700)plane={d,near,kind,x,y,z};const wide=planeSize(kind)/Math.max(1,d)*scale;if(d<9000)steel.add(kind,wide>42?2:wide>13?1:0,{x,y,z,q})})
     listen(plane,order,jumped)
     // Ships that blew up break in two and go down. Some stand on the bottom with bow and stern out of the water.
     if(steel)ships.forEach((ship,i)=>{
