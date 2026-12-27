@@ -100,7 +100,7 @@ x|2|1904|||Ochanomizu Station|Bahnhof Ochanomizu|l:139.76389,35.69972
 o|2|1684|||Koishikawa Botanical Garden|Koishikawa Botanischer Garten|at:139.744157,35.720225,156607
 x|2|1927|||Daikan-yama Station|Bahnhof Daikan-yama|at:139.703216,35.648121,626
 s|2|1926|||Meiji Jingu Stadium|Meiji-jingū Yakyūjō|at:139.71807,35.67449,18516
-t|2|1480|||Gokoku-ji Temple|Gokoku-ji|at:139.725655,35.721749,1063
+t|2|1681|||Gokoku-ji Temple|Gokoku-ji|at:139.725655,35.721749,1063
 n|2|1874|||Aoyama Cemetery|Friedhof Aoyama|at:139.72265,35.665811,249788
 x|2|1909|||Tamachi Station|Bahnhof Tamachi|at:139.747465,35.645667,4501
 x|2|2002|||Izumi Garden Tower||at:139.739501,35.664505,5330
@@ -112,7 +112,7 @@ n|2|1874|||Yanaka Cemetery|Friedhof Yanaka|at:139.771136,35.724368,104490
 x|2|1890|1923||Ryōunkaku||l:139.79316,35.71574
 x|2|1927|||Minami-Shinjuku Station||l:139.69853,35.68347
 x|2|2007|||Tokyo Midtown||at:139.730983,35.665783,2065
-o|2|2015|||Tokyo One Piece Tower||l:139.74556,35.65861
+o|2|2015|2020||Tokyo One Piece Tower||l:139.74556,35.65861
 t|2|1617|||Tsukiji Hongan-ji Temple|Tsukiji Hongan-ji|at:139.772281,35.66648,3523
 x|2|1993|||DN Tower 21||at:139.761037,35.675798,3521
 x|2|1990|||Etchūjima Station|Bahnhof Etchūjima|l:139.79269,35.66794
@@ -125,8 +125,8 @@ t|2|1625|||Kan'ei-ji Temple|Kan’ei-ji|at:139.774809,35.721818,2230
 x|2|1972|||Bakurochō Station|Bahnhof Bakurochō|l:139.78239,35.69336
 s|2|1989|||Bunkamura||at:139.695057,35.660762,6197
 x|2|1927|||Shimo-Ochiai Station||at:139.695237,35.715878,690
-x|2|1996|||Akasaka Blitz||at:139.735333,35.672521,2152
-x|2|1953|||Akihabara Radio Kaikan||at:139.771588,35.697758,205
+x|2|1996|2020||Akasaka Blitz||at:139.735333,35.672521,2152
+x|2|2014|||Akihabara Radio Kaikan||at:139.771588,35.697758,205
 n|2|1959|||Chidorigafuchi National Cemetery|Nationalfriedhof Chidorigafuchi|at:139.746914,35.690123,15654
 x|2|1966|2017||Sony Building||l:139.76317,35.67208
 x|2|1989|||Asahi Beer Hall|Firmensitz der Asahi-Gruppe|at:139.800321,35.709832,858
@@ -160,7 +160,7 @@ t|3|1274|||Tennō-ji Temple||at:139.771292,35.726709,1126
 x|3|2017|||GINZA SIX||at:139.764049,35.669533,8911
 t|3|1588|||Kappa-dera Temple|Sōgen-ji|l:139.78645,35.71524
 o|3|1931|||Sumida Park||at:139.803143,35.715507,210483
-x|3|1988|||Yebisu Garden Place||at:139.71356,35.642042,7824
+x|3|1994|||Yebisu Garden Place||at:139.71356,35.642042,7824
 x|3|1985|||Spiral||at:139.711763,35.663568,1368
 x|3|1991|||Shibuya O-East||at:139.695985,35.658689,62
 x|3|1978|||Laforet||at:139.705396,35.669077,2171
@@ -170,5 +170,5 @@ o|3|1952|||Kamezuka Park|Kamezuka-Park|at:139.740618,35.643212,10358
 x|3|1933|2004||Hakubutsukan-Dōbutsuen Station|Bahnhof Hakubutsukan-Dōbutsuen|l:139.77300,35.71860
 o|3|2006|||Kidzania Tokyo||l:139.79194,35.65583
 x|3|2000|||Shibuya Mark City||at:139.698787,35.658301,771
-s|3|1979|||Nippon Seinenkan||at:139.713514,35.67786,51146
+s|3|2017|||Nippon Seinenkan||at:139.713514,35.67786,51146
 o|3|1926|||Meiji Shrine Outer Garden||l:139.71833,35.67750

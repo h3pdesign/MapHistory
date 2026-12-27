@@ -181,7 +181,7 @@ export function buildPlane(id,{sharp=1}={}){
     g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(nor,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
     add(g,skins[key])
   }
-  const made={group,props,muzzles,length:L,span,tip:Math.min(0,middle-form.wing.at(-1)[1]-form.wing.at(-1)[2]),tail:form.tail?.at(-1)[0]||0,belly:Math.min(...form.body.map(([,,h,y])=>y-h)),box:new T.Box3().setFromObject(group),dispose(){for(const thing of trash)thing.dispose()}}
+  const made={group,props,muzzles,length:L,span,lift:form.lift,tip:Math.min(0,middle-form.wing.at(-1)[1]-form.wing.at(-1)[2]),tail:form.tail?.at(-1)[0]||0,belly:Math.min(...form.body.map(([,,h,y])=>y-h)),box:new T.Box3().setFromObject(group),dispose(){for(const thing of trash)thing.dispose()}}
   return form.draw?joined(made,trash):made
 }
 

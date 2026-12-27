@@ -9,6 +9,7 @@ import {rows as sovietFighters} from './sovietFightersData.js'
 import {rows as sovietGiants} from './sovietGiantsData.js'
 import {rows as sovietJets} from './sovietJetsData.js'
 import {rows as sovietLarge} from './sovietLargeData.js'
+import {rows as wonders} from './wondersData.js'
 
 /**
  * Facts of the aircraft whose models are in src/planes/more, in the shape of src/planeData.js: every figure comes from one of the pages in links, others are left out.
@@ -16,4 +17,4 @@ import {rows as sovietLarge} from './sovietLargeData.js'
  * archive.org from which the model is measured, other: it shows another version. motor: a line of `planes` in src/motors.js.
  * a: marks of the themes it belongs to, the Second World War if left out.
  */
-export const morePlanes=[...britishWar,...britishOdd,...germanWar,...germanGiants,...jets,...builds,...sovietFighters,...sovietBombers,...sovietGiants,...sovietJets,...sovietLarge]
+export const morePlanes=[...britishWar,...britishOdd,...germanWar,...germanGiants,...jets,...builds,...sovietFighters,...sovietBombers,...sovietGiants,...sovietJets,...sovietLarge,...wonders]

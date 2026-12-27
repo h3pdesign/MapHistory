@@ -933,6 +933,48 @@ final class RemoteTests: XCTestCase {
         sleep(4)
         snapshot("Notre-Dame")
     }
+    /// Whether the picture of an element changes by itself. What it says of itself is not enough: an engine once ran on while its drawing stood still.
+    private func moves(_ element:XCUIElement,line:UInt=#line) {
+        let before=element.screenshot().pngRepresentation
+        for _ in 0..<10 {
+            usleep(500_000)
+            if element.screenshot().pngRepresentation != before {return}
+        }
+        XCTFail("The picture stands still",line:line)
+    }
+    /// Every machine runs, and so does its diagram.
+    func testMachinesMove() {
+        for id in ["rocket","bessemer","dynamo","turbine","benz","diesel"] {
+            let app=launch("engines/\(id)-engine",["-list","gauges"])
+            let stage=app.otherElements["engineStage"]
+            XCTAssertTrue(stage.waitForExistence(timeout:30),id)
+            expectation(for:NSPredicate(format:"value BEGINSWITH 'runs'"),evaluatedWith:stage)
+            waitForExpectations(timeout:30)
+            moves(stage)
+            moves(app.images["engineChart"].exists ? app.images["engineChart"]:app.descendants(matching:.any)["engineChart"].firstMatch)
+        }
+    }
+    /// The machine of the button in focus runs on the start page.
+    func testMachinesAtStart() {
+        let app=launch()
+        let entries=app.buttons.matching(identifier:"engines-entry")
+        focus(entries.element(boundBy:1),.down,in:app)
+        let cover=app.buttons["engines"]
+        XCTAssertTrue(cover.waitForExistence(timeout:20))
+        sleep(2)
+        moves(cover)
+        snapshot("The machines on the start page")
+        // Back from its page, past the wall, it runs again.
+        remote.press(.select)
+        XCTAssertTrue(app.otherElements["engineStage"].waitForExistence(timeout:30))
+        remote.press(.menu)
+        XCTAssertTrue(app.buttons["engine benz-engine"].waitForExistence(timeout:10))
+        sleep(1)
+        remote.press(.menu)
+        XCTAssertTrue(cover.waitForExistence(timeout:20))
+        sleep(2)
+        moves(cover)
+    }
     func testEngines() {
         let app=launch("engines/watt-engine")
         let stage=app.otherElements["engineStage"]
@@ -949,6 +991,7 @@ final class RemoteTests: XCTestCase {
         let guide=app.buttons["engineGuide"]
         XCTAssertTrue(guide.hasFocus)
         snapshot("Watt's engine")
+        moves(stage)
         remote.press(.right)
         remote.press(.select)
         shows("runs 1 ")

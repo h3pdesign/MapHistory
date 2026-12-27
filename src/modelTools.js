@@ -1,4 +1,4 @@
-import {createElement,Cog,Flame,Sailboat,Swords,Target,Volume2,VolumeX} from 'lucide'
+import {createElement,Bomb,Cog,Flame,Footprints,Rocket,Sailboat,Swords,Target,Volume2,VolumeX} from 'lucide'
 import {language} from './i18n.js'
 import {gunSound} from './gunSound.js'
 import {driveText} from './motors.js'
@@ -29,21 +29,28 @@ export function modelTools(model,{id,drive,guns=false}){
       if(here)show()
       return false
     }
-    const motors=/motor|jet|steam/.test(drive.drive),what=document.createElement('small'),name=word(''),start=button('runMotor',async()=>{
+    const [icon,label]=/motor|jet|steam/.test(drive.drive)?[Cog,say('Engine','Motor')]:{
+      march:[Footprints,say('March','Marsch')],ride:[Footprints,say('Gallop','Galopp')],torpedo:[Cog,say('Run','Lauf')],
+      event:drive.kind==='mine'?[Bomb,say('Explosion','Explosion')]:/bomb|atom/.test(drive.kind)?[Bomb,say('Drop','Abwurf')]:[Rocket,/shot|shell/.test(drive.kind)?say('Shot','Schuss'):say('Flight','Flug')]
+    }[drive.drive]||[Sailboat,say('Under way','In Fahrt')]
+    const what=document.createElement('small'),name=word(''),start=button('runMotor',async()=>{
       if(running){running.stop();running=null;return show()}
       // Whoever starts an engine wants to hear it.
       if(!gunSound.on){gunSound.toggle();mark()}
       if(!gunSound.ready(true))return
       const own=running={stop(){}}
       show()
-      const {motor}=await import('./motorSound.js')
+      const {motor,allLoops,playEvent}=await (drive.drive==='event'?import('./eventSound.js'):import('./motorSound.js'))
       if(running!==own||!box.isConnected)return
-      running=motor(drive,gunSound.out(),id,{alive})
+      if(playEvent){const played=running=playEvent(drive,gunSound.out(),id,{alive,done(){if(running===played){running=null;show()}}});return}
+      const loops=await allLoops(drive,id)
+      if(running!==own||!alive())return
+      running=motor(drive,gunSound.out(),id,{loops,alive})
       running.start()
-    },createElement(motors?Cog:Sailboat),name)
+    },createElement(icon),name)
     const show=()=>{
       const on=!!running
-      name.textContent=on?say('Stop','Stopp'):motors?say('Engine','Motor'):say('Under way','In Fahrt')
+      name.textContent=on?say('Stop','Stopp'):label
       start.setAttribute('aria-pressed',on);what.hidden=!on;model.drive?.(on)
     }
     what.textContent=driveText(drive,say,n=>n.toLocaleString(language==='de'?'de':'en'))

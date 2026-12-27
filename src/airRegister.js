@@ -15,6 +15,7 @@ const kindOf={P:'pioneer',R:'record',L:'airliner',S:'airliner'},sides={B:'britai
 // First years in service that src/planeData.js does not give, from general knowledge.
 const since={bf109:1942,ju88:1939,he111:1937}
 const plain=['The shape is simplified. Paint and marks show a typical aircraft of the type.','Die Form ist vereinfacht. Anstrich und Zeichen zeigen ein typisches Flugzeug des Musters.']
+const drawn=['This aircraft was never finished. The model shows what was planned, with length and span after the sources where they give them; the rest of its form, paint and marks are estimated.','Dieses Flugzeug wurde nie fertig. Das Modell zeigt, was geplant war, mit Länge und Spannweite nach den Quellen, soweit sie Angaben machen; die übrige Form, Anstrich und Zeichen sind geschätzt.']
 const early=['Length and span follow the sources where they give them, other measures were read from drawings and photographs by eye. '+plain[0],'Länge und Spannweite folgen den Quellen, soweit sie Angaben machen, andere Maße sind nach Zeichnungen und Fotos geschätzt. '+plain[1]]
 const crosses=[' The swastikas that German aircraft carried from 1935 are left out.',' Die Hakenkreuze, die deutsche Flugzeuge ab 1935 trugen, fehlen.']
 const naval=['This is the small model that flies in the sea battle, with length and span of the type and few details. '+plain[0],'Das ist das kleine Modell, das in der Seeschlacht fliegt, mit Länge und Spannweite des Musters und wenigen Einzelheiten. '+plain[1]]
@@ -39,7 +40,7 @@ export const planeModels=[
   ...planes.map(p=>({id:'air-'+p.id,n:[p.name,p.name],c:sides[p.side],k:/ighter|Jet/.test(p.role[0])?'fighter':'bomber',y:p.since||since[p.id],a:'ĉ2',type:p.role,picture:planePicture(p.id),
     land:{air:true,facts:p,text:p.text,sources:withDrawing(p),look:german(shape(p.id,plain),sides[p.side],p.since||since[p.id]),links:[[['In the bombing of Germany','Im Bombenkrieg über Deutschland'],'#history?area=ĉ&raids='+p.id]]}})),
   ...morePlanes.map(p=>({id:'air-'+p.id,n:[p.name].flat().length>1?p.name:[p.name,p.name],c:p.c,k:p.kind,y:p.since,a:p.a||'2',type:p.role,picture:`./models/plane-${p.id}.webp`,
-    land:{air:true,facts:p,text:p.text,sources:named(p.poster?[...p.links,poster(p.name,p.poster)]:p.links),look:german(measured[p.poster?p.other?2:0:1],p.c,p.since),links:[]}})),
+    land:{air:true,facts:p,text:p.text,sources:named(p.poster?[...p.links,poster(p.name,p.poster)]:p.links),look:german(p.b?drawn:measured[p.poster?p.other?2:0:1],p.c,p.since),links:[]}})),
   ...navalPlanes.map(([id,name,type,c])=>{const f=navalFacts[id];return {id:'air-'+id,n:[name[0],name[0]],c,k:type[0]==='Fighter'?'fighter':'naval',y:f.since,a:'2n',type,picture:`./models/plane-${id}.webp`,
     land:{air:true,facts:f,text:f.text,battles:f.battles,...known(f.events),sources:named(drawings[id]?[...f.see,drawings[id]]:f.see),look:german(id in drawings?measured[otherVersion.includes(id)?2:drawings[id]?0:1]:naval,c,f.since),links:[]}}})
 ].map(p=>({...p,s:true,l:p.land.facts.length,b:p.land.facts.b}))
