@@ -11,12 +11,12 @@ from inspect import signature
 os.environ.setdefault('OMP_NUM_THREADS','1')
 from multiprocessing import Pool
 from pathlib import Path
-import cv2
 import numpy as np
 from PIL import Image
 sys.path.insert(0,str(Path(__file__).parent))
 import poses
 from figure import Volume
+from panels import finish
 
 # --fast is for a look only.
 HIGH,DEEP,LONG,WIDE=2.3,.6,31.2,4096
@@ -65,18 +65,6 @@ def build():
         for side,x,h in pool.imap_unordered(one,jobs):
             w=walls[side];a=round((x-1.3)/STEP);l,r=max(0,a),min(w.shape[1],a+h.shape[1]);n=min(len(w),len(h));w[:n,l:r]=np.maximum(w[:n,l:r],h[:n,l-a:r-a])
     return walls,len(jobs)
-def finish(h):
-    """Height with the top row first: directions, light in the depths, and the height at half the size."""
-    h=h[::-1];r=np.random.default_rng(1)
-    # The marble is worn: tiny unevenness everywhere, a few pits.
-    grain=sum(cv2.resize(r.normal(size=(h.shape[0]//d+2,h.shape[1]//d+2)).astype(np.float32),(h.shape[1],h.shape[0]),interpolation=cv2.INTER_CUBIC)*a for d,a in ((3,.00035),(9,.0007),(40,.0012)))
-    g=cv2.GaussianBlur(h,(0,0),1.1)+grain;gx=cv2.Sobel(g,cv2.CV_32F,1,0,ksize=3)/8/STEP;gy=-cv2.Sobel(g,cv2.CV_32F,0,1,ksize=3)/8/STEP
-    # Steep edges would only make flicker.
-    l=np.sqrt(gx*gx+gy*gy);c=np.minimum(1,2.2/np.maximum(l,1e-6));n=np.dstack([-gx*c,-gy*c,np.ones_like(gx)]);n/=np.linalg.norm(n,axis=2)[...,None]
-    air=np.ones_like(h)
-    for s,k in ((.02,2.6),(.06,2.),(.16,1.1)):air-=np.clip(cv2.GaussianBlur(h,(0,0),s/STEP)-h,0,.2)*k
-    size=(WIDE,304);small=lambda a:cv2.resize(a,size,interpolation=cv2.INTER_AREA);n=small(n);n/=np.linalg.norm(n,axis=2)[...,None]
-    return np.dstack([n[...,0]*.5+.5,n[...,1]*.5+.5,np.clip(small(air),.12,1)]),cv2.resize(cv2.GaussianBlur(h,(0,0),1.5),(size[0]//2,152),interpolation=cv2.INTER_AREA)/DEEP
 # Figures on the roof, about 1.2 m high: gods, a horse of the teams, a centaur, a griffin and a Triton.
 def roof():
     st=.013;out=[]
@@ -93,7 +81,7 @@ def roof():
 if __name__=='__main__':
     # Needs numpy, opencv, Pillow and fast-simplification. --roof makes only the figures on the roof.
     if '--roof' in sys.argv:sys.exit((Path(__file__).resolve().parents[2]/'public/art/models/pergamon-roof.bin').write_bytes(roof())*0)
-    walls,count=build();rows=[finish(h) for h in walls.values()];out=Path(__file__).resolve().parents[2]/'public/art/models';out.mkdir(exist_ok=True)
+    walls,count=build();rows=[finish(h,STEP,DEEP,(WIDE,304)) for h in walls.values()];out=Path(__file__).resolve().parents[2]/'public/art/models';out.mkdir(exist_ok=True)
     (out/'pergamon-roof.bin').write_bytes(roof())
     Image.fromarray((np.vstack([a for a,_ in rows])*255).round().astype(np.uint8)).save(out/'pergamon-normals.webp',quality=82,method=6)
     Image.fromarray((np.vstack([b for _,b in rows])*255).round().astype(np.uint8)).save(out/'pergamon-height.webp',quality=90,method=6)
