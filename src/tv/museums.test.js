@@ -6,6 +6,10 @@ import {test} from 'node:test'
 import {battles} from '../battles/index.js'
 import {landModels} from '../land/register.js'
 import {packMuseums} from '../../scripts/tv-museums.mjs'
+import {maps} from '../napoleonMuseum/halls.js'
+import {objects} from '../napoleonMuseum/objects.js'
+import {people as portrayed} from '../napoleonMuseum/people.js'
+import {works} from '../napoleonMuseum/works.js'
 import {groups as families} from '../ordersMap.js'
 import {regions} from '../regions.js'
 import {labs} from '../scienceLabs.js'
@@ -23,15 +27,28 @@ test('every exhibit of the TV museums has its picture and a page to open',async(
   const pieces=museums['napoleon-pieces'],tables=museums['napoleon/tables'],march=museums['napoleon/march'],own=new Map(museums.napoleon.views[0].halls.flatMap(hall=>[...hall.hanging,...hall.standing]).map(item=>[item.go[1],item]))
   for(const name of ['napoleon-pieces','napoleon/tables','napoleon/march'])delete museums[name]
   Object.assign(known,{napoleon:new Set(pieces.map(p=>p.id)),object:new Set(tables.map(p=>p.id)),unit:new Set(landModels.map(m=>m.id)),art:new Set((await read('art/art.json')).works.map(w=>w.id)),'napoleon-march':new Set(['march'])})
-  assert.equal(pieces.length+tables.length,103+7)
+  assert.equal(pieces.length+tables.length,portrayed.length+works.length+objects.length)
   for(const p of [...pieces,...tables]){
     assert.ok(own.has(p.id)&&existsSync(out+'/'+p.picture),p.id)
     assert.ok([p.name,p.text,...p.about||[p.ask]].every(pair=>pair.length===2&&pair.every(Boolean)),p.id)
   }
   const ways=[...pieces,...tables,...march.steps,march].flatMap(p=>p.links)
-  assert.equal(ways.filter(({go})=>go[0]==='event').length,7)
+  assert.equal(ways.filter(({go})=>go[0]==='event').length,Object.keys(maps).length)
   for(const {name,go:[kind,id,event]} of ways)assert.ok(name.every(Boolean)&&(kind==='event'?+event>0:known[kind].has(id)),kind+' '+id)
   assert.equal(march.steps.length,9)
+  // The museum of writers: every book on a shelf leads to its place on the page of its writer.
+  const people=museums['writers-people'],fontane=museums['writers-fontane'],authors=new Map(people.map(p=>[p.id,p])),shelved=museums.writers.views[0].halls.flatMap(hall=>hall.books)
+  delete museums['writers-people'];delete museums['writers-fontane']
+  known.writer=new Set(authors.keys())
+  assert.equal(shelved.length,people.reduce((sum,p)=>sum+p.works.length,0));assert.equal(new Set(shelved.map(b=>b.go.join())).size,shelved.length)
+  for(const {title,written,go:[,id,number]} of shelved)assert.ok(title.every(Boolean)&&authors.get(id).works[number].written===written,written)
+  assert.deepEqual([authors.get('storm').works[2].title,authors.get('shakespeare').works[0].title],[['The Rider on the White Horse','Der Schimmelreiter'],['Romeo and Juliet','Romeo und Julia']])
+  for(const p of people){
+    assert.ok([p.name,p.lived,p.home,p.room,p.short,p.text,p.credit,...p.works.flatMap(w=>[w.when,w.title,w.text]),...p.places.flatMap(w=>[w.when,w.name,w.text])].every(pair=>pair.length===2&&pair.every(word=>word&&!/undefined|NaN/.test(word))),p.id)
+    assert.ok(p.kin.every(({id})=>authors.has(id))&&p.events.every(({event})=>event>0)&&(!p.dots||p.dots.length===p.places.length),p.id)
+  }
+  assert.deepEqual([fontane.life.length,fontane.novels.length,fontane.poems.length,fontane.places.length,fontane.volumes.length],[13,17,3,27,5])
+  assert.ok(existsSync(out+'/'+fontane.picture)&&fontane.places.every(({book})=>fontane.volumes[book])&&fontane.poems.every(({verses})=>verses.every(verse=>verse.every(Boolean))))
   // The museum of chemistry: all elements and experiments, with facts in both languages and links that lead somewhere.
   const chemistry=museums['chemistry/tables'],signs=new Set(chemistry.filter(t=>t.kind==='element').map(t=>t.id)),discoveries=new Set((await read('science/science.json')).rows.map(([year,title])=>year+' '+title))
   delete museums['chemistry/tables']

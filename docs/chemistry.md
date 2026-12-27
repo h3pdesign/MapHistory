@@ -1,6 +1,6 @@
 # Museum of chemistry
 
-`#chemistry` has two wings. Code: `src/chemistry.js`, `src/chemistry/`, `src/chemistry.css`; test: `src/chemistry.test.js`.
+`#chemistry` has three wings: the elements, the laboratory, and a table on which visitors combine elements and substances. Code: `src/chemistry.js`, `src/chemistry/`, `src/chemistry.css`; test: `src/chemistry.test.js`.
 
 | Address | Shows |
 | --- | --- |
@@ -9,11 +9,15 @@
 | `#chemistry?element=Au` | An element |
 | `#chemistry?part=lab` | The laboratory |
 | `#chemistry?lab=flames` | An experiment |
+| `#chemistry?part=mix` | The empty table |
+| `#chemistry?mix=Na,Cl` | The table with up to three things: signs of elements, formulas, or solutions such as `HCl(aq)` |
 
 ## The elements
 
 - `elements.js`: halls, names, what is on show, and the texts, written for this museum. `entry` leads to the discovery in the museum of science.
 - `values.json`: mass, order of electrons, density, melting and boiling point, share of the crust, isotopes. Made by `python3 -I scripts/elements.py elements.db src/chemistry/values.json` from the database in the Python package [mendeleev](https://pypi.org/project/mendeleev/) (MIT), which holds values of the CRC Handbook of Chemistry and Physics, IUPAC and NUBASE2020. Values that were only calculated (from element 100 on, and the melting points of astatine and francium) are left out.
+- `uses.js`: what an element is good for and where it is dangerous, written for this museum from general knowledge. `traits.json`: electronegativity, ionisation energy, charges, radius, crystal, conduction of heat, from the same database.
+- `deeds.js`: the reactions on the page of an element. They are worked out by the rules of the table when the page opens.
 - Years of discovery come from the table in `src/labs/chemistry.js` (Royal Society of Chemistry).
 - `lines.js`: the visible lines, after the NIST Handbook of Basic Atomic Spectroscopic Data.
 - `specimens.js`: the 118 pieces, built by code after photographs and descriptions. Elements that nobody has seen, or only in traces, stand as an empty jar over a detector. The atom shows shells after Bohr, to count the electrons.
@@ -38,5 +42,24 @@
 The solubility of saltpetre and table salt and the standard potentials are textbook values that were not compared with a second source.
 
 A new experiment needs a function, a line in `labList.js`, a line in `before` of `scripts/chemistry_lab_stills.mjs` and its picture: `node scripts/chemistry_lab_stills.mjs ID`.
+
+## The table: what happens if …
+
+`mix.js` is the page, `vessel.js` draws the vessel, `words.js` says what came out, `try.js` decides what happens. The answer comes from one of these, and the page names which:
+
+| Case | Rule |
+| --- | --- |
+| Elements and substances | The atoms take the arrangement with the lowest Gibbs energy (`react.js`, simplex method with ideal gas mixtures), as soon as it is warm enough to begin. Heat and entropy of formation count as constant. |
+| The beginning | Known temperatures in `known.js`; for other pairs an estimate, for solids half of the melting point in kelvins (Tammann). The page says when it is an estimate. |
+| The flame | The temperature at which the products hold all the heat. It comes out about ten per cent too high at the hottest flames, because heat capacities rise with temperature: 3055 °C for hydrogen in oxygen, measured about 2800. |
+| Two metals | Heat of mixing after Miedema's model. |
+| Solutions | Standard potentials and solubility products at 25 °C (`wet.js`). |
+| Pairs of elements without data | Formula from the usual charges, heat from a line through the measured compounds of the same partner; half of those lie within 7 to 20 per cent. The page calls it an estimate. |
+
+Ammonia, methane, sulphur trioxide and nitrogen oxides form or fall apart only with a catalyst or great heat, because the energies alone would say otherwise (`react.js`). Explosions, speeds and side reactions in water are not calculated. For dangerous mixtures the page says what happens and why it is dangerous; it gives no recipe, and the amounts are the moles of the equation.
+
+`substances.json` holds 565 compounds and the forms of 104 elements. It is made, with `traits.json`, by `python3 -I scripts/substances.py`; the head of the script names the folders it needs. Sources: the Python package [chemicals](https://pypi.org/project/chemicals/) (MIT) with values of the CRC Handbook, the NASA database in [cantera](https://pypi.org/project/cantera/) (BSD), and single values from the NIST-JANAF tables, typed into the script with their source. Where no entropy was found it is estimated (mark `s`): half of these lie within 10 per cent, nine of ten within 32. Not compared with a second source: nickel oxide, the xenon fluorides, the beginnings in `known.js`.
+
+A new substance: a line in the script, its colour in `looks`, its place in `shelves` of `mix.js`. A new story for a pair: `stories` in `known.js`.
 
 The picture on the start page: `node scripts/museum-covers.mjs chemistry`.

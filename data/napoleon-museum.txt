@@ -39,6 +39,23 @@ waterloo | Battle of Waterloo 1815.PNG
 bellerophon | Napoleon on Board the Bellerophon - Sir William Quiller Orchardson.jpg
 dictating | Napoleon Las Casas.jpg
 deathbed | Napoleon death-Charles von Steuben-IMG 1512.JPG
+# The wars of liberation
+auszug | Auszug der ostpreussischen Landwehr ins Feld 1813.jpg
+volksopfer | Volksopfer 1813 by Arthur Kampf.jpg | .02 .015 .985 .968
+rogau | Arthur Kampf - Einsegnung von Lützows Schwarzen Freiwilligen in der Kirche zu Rogau bei Zobten in Schlesien im Jahre 1813 - 931 - Staatliche Kunsthalle Karlsruhe.jpg | .005 .005 .995 .985
+vorposten | Georg Friedrich Kersting - Theodor Körner, Friedrich Friesen und Heinrich Hartmann auf Vorposten (1815).jpg
+kranzwinderin | Georg Friedrich Kersting - Die Kranzwinderin (1815).jpg
+stegen | Ludwig von Herterich - Johanna Stegen - 8534 - Bavarian State Painting Collections.jpg | .012 .015 .985 .975
+abschied | Johann Peter Krafft - Der Abschied des Landwehrmannes - 2242 - Kunsthistorisches Museum.jpg
+hanau | Vernet-Battle of Hanau.jpg
+chasseur | Der Chasseur im Walde - Caspar David Friedrich.jpg
+katzbach | KaempfferKatzbachschlacht.jpg
+grossbeeren | Knotel-Battle of Grossbeeren.jpg
+kaub | Wilhelm Camphausen - Bluechers Rheinuebergang bei Kaub.png
+congress | Congresso de Viena, 1819.jpg
+wartburg | Wartburg-Studentenzug-1817.jpg
+heimkehr | Johann Peter Krafft - Die Heimkehr des Landwehrmannes - 2243 - Kunsthistorisches Museum.jpg
+germania | Nürnberg — GNM 2013-09-07 Mattes (108).JPG | .06 .02 .87 .9
 [person]
 carlo | Carlo Maria Bonaparte.jpg
 letizia | Letizia Bonaparte by Robert Lefèvre.jpg
@@ -105,3 +122,22 @@ macdonald | MacDonald par Antoine Jean Gros.jpg
 grouchy | EMMANUEL DE GROUCHY(1766-1847).jpg
 nelson | HoratioNelson1.jpg
 denon | Vivant Denon par Robert Lefèvre (1809).jpg
+# The wars of liberation
+schill | Ferdinand von Schill.png
+stein | LWL Museum für Kunst und Kultur-Rincklake-Freiherr vom Stein DSC5902.jpg | .1 .08 .9 .93
+hardenberg | Charles Augustus, Prince Hardenberg (1750–1822), after Thomas Lawrence.jpg
+scharnhorst | Johann Friedrich Bury - Bildnis des Generals von Scharnhorst.jpg
+gneisenau | August von Gneisenau.jpg
+clausewitz | Clausewitz.jpg
+yorck | Ludwig Yorck von Wartenburg.jpg | .01 .012 .99 .99
+arndt | Ernst Moritz Arndt.jpg
+jahn | Friedrich Ludwig Jahn.jpg
+luetzow | Adolf von Lützow (cropped).png
+koerner | Emma Sophie Körner Halbbildnis Theodor Körner.jpg
+friesen | Friedrich Friesen.jpg
+prochaska | Eleonore Prochaska.jpg
+schwarzenberg | Karl-Philipp zu Schwarzenberg (8166128).jpg
+barclay | Barclay1829.jpg
+wittgenstein | Pjotr-christianowitsch-wittgenstein.jpg
+buelow | Friedrich Wilhelm Bülow.jpg
+saxony | Fryderyk August I.jpg

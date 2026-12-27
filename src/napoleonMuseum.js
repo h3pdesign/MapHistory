@@ -6,12 +6,12 @@ import {closeButton} from './closeDetail.js'
 import {openLink} from './links.js'
 import {exhibit,hall,hallPlan,museumNav} from './museum.js'
 import {button,make,of,plain,t} from './biology/parts.js'
-import {halls,pieces} from './napoleonMuseum/halls.js'
+import {event,halls,pieces} from './napoleonMuseum/halls.js'
 import {piecePage,shown} from './napoleonMuseum/page.js'
 import './napoleonMuseum.css'
 
-// The Napoleon museum: paintings, portraits, objects in 3D and tables of the battles in halls from Corsica to St Helena, and a page for each piece. docs/napoleon-museum.md tells how.
-const ledge=['eagle','hat','star','chappe'],ways=[[['The march on Moscow','Der Marsch nach Moskau'],'march'],[['The 26 marshals','Die 26 Marschälle'],'#napoleon?hall=marshals'],[['His life as a guided story','Sein Leben als geführte Geschichte'],'#story?id=napoleon'],[['Europe under Napoleon on the map','Europa unter Napoleon auf der Karte'],'#history?area=N']]
+// The Napoleon museum: paintings, portraits, objects in 3D and tables of the battles in halls from Corsica to St Helena, the wars of liberation among them, and a page for each piece. docs/napoleon-museum.md tells how.
+const ledge=['eagle','hat','star','chappe'],ways=[[['The march on Moscow','Der Marsch nach Moskau'],'march'],[['The 26 marshals','Die 26 Marschälle'],'#napoleon?hall=marshals'],[['The wars of liberation','Die Befreiungskriege'],'#napoleon?hall=rising'],[['His life as a guided story','Sein Leben als geführte Geschichte'],'#story?id=napoleon'],[['Europe under Napoleon on the map','Europa unter Napoleon auf der Karte'],'#history?area=N']]
 
 export function createNapoleonMuseum(leave){
   const el=make('dialog');el.id='napoleon'
@@ -27,7 +27,7 @@ export function createNapoleonMuseum(leave){
 
   // state: piece (its page is open), words (of the search)
   let state={piece:'',words:''},live,rooms=[],door
-  function visit(piece){leaving();enter({...state,piece})}
+  function visit(piece){leaving();enter({...state,piece,step:0})}
   function home(){
     const room=pieces.get(state.piece).hall.id
     leaving();enter({...state,piece:''})
@@ -47,7 +47,7 @@ export function createNapoleonMuseum(leave){
     find.placeholder=t('Search people and things','Personen und Dinge suchen');find.setAttribute('aria-label',find.placeholder);find.value=state.words
     tools.hidden=plan.el.hidden=!!state.piece
     if(state.piece){
-      live=piecePage(state.piece,{visit,home})
+      live=piecePage(state.piece,{visit,home,from:state.step})
       return wall.replaceChildren(live.el)
     }
     rooms=halls.map(own=>{
@@ -56,7 +56,9 @@ export function createNapoleonMuseum(leave){
         tiles.push({tile,words:plain([...name,...lines].join(' '))})
         return tile
       }
-      return {id:own.id,number:own.number,title:of(own.title),wall:own.wall,tiles,el:hall({number:own.number,title:of(own.title),dates:own.dates,text:of(own.text),wall:own.wall,hanging:own.hang.map(id=>hung(id)),standing:own.stand.map(id=>hung(id))})}
+      const el=hall({number:own.number,title:of(own.title),dates:own.dates,text:of(own.text),wall:own.wall,hanging:own.hang.map(id=>hung(id)),standing:own.stand.map(id=>hung(id))})
+      if(own.battles.length)el.querySelector('.hallHead').after(course(own.battles))
+      return {id:own.id,number:own.number,title:of(own.title),wall:own.wall,tiles,el}
     })
     door=make('section','nmDoor',make('div','',make('h2','',t('Napoleon and his time','Napoleon und seine Zeit')),
       make('p','',t('From a house in Ajaccio to an island in the South Atlantic: paintings and portraits, his hat and his camp bed, the soldiers and the battles on the table, and those who paid for it all.','Von einem Haus in Ajaccio zu einer Insel im Südatlantik: Gemälde und Porträts, sein Hut und sein Feldbett, die Soldaten und die Schlachten auf dem Tisch, und die, die für alles bezahlten.')),
@@ -65,6 +67,12 @@ export function createNapoleonMuseum(leave){
     wall.replaceChildren(door,...rooms.map(r=>r.el))
     plan.draw(rooms)
     filter()
+  }
+  /** The battles of a war in their order, each a link to its place on the map or its table. */
+  function course(battles){
+    const day=on=>{const [n,month]=on.split(' ');return t(on,`${n}. ${{Mar:'März',May:'Mai',Oct:'Okt.'}[month]||month+'.'}`)}
+    return make('div','nmCourse',make('ol','',battles.map(([on,key,name,his])=>make('li',his?'his':'',Object.assign(make('a','',make('small','',day(on)),name),{href:key.startsWith('battle:')?'#battlefields?battle='+key.slice(7):event(key,9),title:his?t('Victory of Napoleon','Sieg Napoleons'):t('Victory of the Allies','Sieg der Verbündeten')})))),
+      make('p','',make('span','his',t('Napoleon wins','Napoleon siegt')),make('span','',t('The Allies win','Die Verbündeten siegen')),t('Each name leads to the battle.','Jeder Name führt zur Schlacht.')))
   }
   const toHall=id=>rooms.find(r=>r.id===id)?.el.scrollIntoView()
   function filter(){
@@ -90,11 +98,11 @@ export function createNapoleonMuseum(leave){
   // A closed museum draws nothing and holds no model.
   el.addEventListener('close',()=>{live?.dispose();live=null;wall.replaceChildren()})
   el.place=()=>{const was={...state};return ()=>enter(was)}
-  /** Opens #napoleon, with ?piece=ID or ?hall=ID. */
+  /** Opens #napoleon, with ?piece=ID or ?hall=ID. &step=8 opens the march at its eighth step. */
   el.start=async link=>{
     const query=new URLSearchParams(link.split('?')[1]),piece=query.get('piece')
     if(!el.open)el.showModal()
-    enter({piece:pieces.has(piece)?piece:''})
+    enter({piece:pieces.has(piece)?piece:'',step:query.get('step')-1})
     toHall(query.get('hall'))
   }
   closeButton({name:'napoleon',view:el,watch:[wall],open:()=>state.piece&&'piece',close:home})

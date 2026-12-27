@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile,readdir} from 'node:fs/promises'
-import {box,couples,familyOf,rulersIn,throneTree,yearOf} from './familyTree.js'
+import {box,couples,familyOf,rulersIn,tally,throneTree,yearOf} from './familyTree.js'
 
 const read=async file=>JSON.parse(await readFile(new URL('../public/'+file,import.meta.url),'utf8'))
 const {thrones,houses,people,places,events}=await read('genealogy/genealogy.json')
@@ -44,6 +44,23 @@ test('boxes of all trees stay apart',()=>{
   for(const id of new Set(thrones.flatMap(t=>t.rulers.map(([person])=>person)))){
     clear(familyOf(people,id),id)
     assert.equal(couples(people,id).flatMap(c=>c.children).length,(people[id].c||[]).length)
+  }
+})
+test('children in and outside marriage',()=>{
+  const of=name=>{const id=thrones.flatMap(t=>t.rulers).map(([id])=>id).find(id=>people[id].n===name);return {id,...tally(people,id)}}
+  const only=({married,outside})=>[married,outside]
+  assert.deepEqual(only(of('Louis XIV of France')),[6,12])
+  assert.deepEqual(only(of('Maria Theresa of Austria')),[16,0])
+  assert.deepEqual(only(of('William IV')),[2,10])
+  assert.deepEqual(only(of('Anne of Great Britain')),[5,0])
+  // Those ascribed to Henry VIII without proof are told apart.
+  const henry=of('Henry VIII of England')
+  assert.deepEqual([...only(henry),henry.doubt],[4,1,5])
+  // Every child of a ruler is counted once, and the couples add up to the whole.
+  for(const id of new Set(thrones.flatMap(t=>t.rulers.map(([person])=>person)))){
+    const sum=o=>Object.values(o).reduce((a,b)=>a+b,0),{c=[],y={}}=people[id]
+    assert.equal(sum(tally(people,id)),c.length+sum(y),people[id].n)
+    assert.equal(couples(people,id).reduce((n,g)=>n+sum(tally(people,id,[g])),0)+(couples(people,id).some(g=>!g.partner)?0:y['']||0),c.length+sum(y),people[id].n)
   }
 })
 test('the ruler of a year',()=>{

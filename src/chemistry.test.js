@@ -6,6 +6,13 @@ import {experiments} from './chemistry/labList.js'
 import {lines} from './chemistry/lines.js'
 import {boil,freed,holds,massOf,metals,MOLAR,salts,share,splitting,voltage,volumeOf} from './chemistry/labs/laws.js'
 import {arms,filled,formula,known,nameOf,signOf} from './chemistry/labs/molecules.js'
+import {ideas,readMix,shelved} from './chemistry/mix.js'
+import {stories} from './chemistry/known.js'
+import {atomsOf} from './chemistry/react.js'
+import {attempt,rightParts,thing} from './chemistry/try.js'
+import {useOf} from './chemistry/uses.js'
+import {solutions} from './chemistry/wet.js'
+import {told} from './chemistry/words.js'
 
 const read=path=>JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8')),there=path=>existsSync(new URL('../public/'+path,import.meta.url))
 const entries=new Set(read('../public/science/science.json').rows.map(r=>r[0]+' '+r[1]))
@@ -56,4 +63,38 @@ test('molecules are recognised however they are built',()=>{
   assert.equal(new Set(signs).size,known.length)
   const of=name=>{const own=known.find(k=>k.name[0].startsWith(name));return formula(filled(own.atoms,own.bonds).atoms)}
   for(const [name,text] of [['Water','H₂O'],['Caffeine','C₈H₁₀N₄O₂'],['Aspirin','C₉H₈O₄'],['Vanillin','C₈H₈O₃'],['Glycine','C₂H₅NO₂'],['Benzene','C₆H₆'],['Freon','CCl₂F₂']])assert.equal(of(name),text)
+})
+test('what an element is good for is told for all that have a use',()=>{
+  for(const {sign,number} of elements)if(number<104)assert.ok(useOf(sign).length===2&&useOf(sign)[0]!==useOf('Og')[0],sign)
+  for(const {sign} of elements)assert.ok(useOf(sign).every(s=>s.length>8),sign)
+})
+const go=(ids,given={})=>attempt(ids,{celsius:20,bar:1,parts:rightParts(ids.map(thing)),...given}),written=r=>r.equation&&[r.equation.left,r.equation.right].map(side=>side.map(([n,f])=>(n>1?n+' ':'')+f).join(' + ')).join(' = ')
+test('the table gives known reactions, and nothing where nothing happens',()=>{
+  assert.equal(go(['H','O']).kind,'sleeps')
+  for(const [ids,given,text] of [
+    [['H','O'],{spark:true},'2 H2 + O2 = 2 H2O'],[['Na','Cl'],{celsius:120},'2 Na + Cl2 = 2 NaCl'],[['Fe2O3','Al'],{spark:true},'Fe2O3 + 2 Al = 2 Fe + Al2O3'],[['Na','H2O'],{},'2 Na + 2 H2O = 2 NaOH + H2'],
+    [['Ca','H2O'],{},'Ca + 2 H2O = Ca(OH)2 + H2'],[['Fe','Cl'],{celsius:300},'2 Fe + 3 Cl2 = 2 FeCl3'],[['Mg','CO2'],{celsius:700},'2 Mg + CO2 = 2 MgO + C'],[['Hg','S'],{},'Hg + S = HgS']
+  ]){const r=go(ids,given);assert.equal(r.kind,'reacts',ids.join('+'));assert.deepEqual(written(r).split(' = ').map(s=>s.split(' + ').sort()),text.split(' = ').map(s=>s.split(' + ').sort()))}
+  for(const ids of [['Au','O'],['He','F'],['Ne','Na'],['Cu','HCl(aq)'],['Pt','HNO3(aq)']])assert.ok(['never','calm'].includes(go(ids).kind),ids.join('+'))
+  // Limestone burns from about 850 °C; ammonia after Haber at 200 bar and at one
+  assert.equal(go(['CaCO3'],{celsius:700}).kind,'alone');assert.equal(go(['CaCO3'],{celsius:950}).kind,'reacts')
+  const ammonia=bar=>go(['N','H'],{celsius:450,bar,helper:true}).lost[0];assert.ok(ammonia(200)>.4&&ammonia(200)<.65);assert.ok(ammonia(1)<.03)
+  assert.equal(go(['Cu','Sn'],{celsius:1100}).kind,'alloy');assert.equal(go(['Fe','Pb'],{celsius:1600}).kind,'layers')
+  assert.equal(go(['Au','HNO3+HCl(aq)']).kind,'wet');assert.equal(go(['Pb(NO3)2(aq)','KI(aq)']).solid.formula,'PbI2')
+})
+test('no atom is lost, and every result can be told',()=>{
+  const count=list=>list.reduce((sum,[n,atoms])=>{for(const [sign,k] of Object.entries(atoms))sum[sign]=(sum[sign]||0)+n*k;return sum},{})
+  const ids=[...elements.map(e=>e.sign),...shelved,...solutions.map(s=>s.id)]
+  for(let i=0;i<ids.length;i++)for(let j=i;j<ids.length;j++){
+    if((i*7+j*13)%23)continue
+    const own=i===j?[ids[i]]:[ids[i],ids[j]],parts=rightParts(own.map(thing)),r=attempt(own,{celsius:i%2?20:800,bar:1,parts}),name=own.join('+')
+    if(r.kind==='reacts'){const before=count(own.map((id,k)=>[parts[k],thing(id).atoms])),after=count(r.after.map(f=>[f.n,f.s.atoms]));const whole=Object.values(before).reduce((a,b)=>a+b);for(const sign of Object.keys(before))near(after[sign]||0,before[sign],2e-4*whole)}
+    for(const e of [r.equation,r.left&&r])if(e)assert.deepEqual(Object.entries(count(e.left.map(([n,f])=>[n,atomsOf(f)]))).sort(),Object.entries(count(e.right.map(([n,f])=>[n,atomsOf(f)]))).sort(),name)
+    const w=told(r,{celsius:20});assert.ok(w.title&&w.text&&!/undefined|null|NaN|\[object/.test([w.title,w.text,w.story,w.sure,...w.facts.flat()].join()),name)
+  }
+})
+test('stories, shelf, ideas and links from the laboratory lead to things that exist',()=>{
+  for(const [name,[en,de,lab]] of Object.entries(stories)){assert.ok(en&&de,name);if(lab)assert.ok(experiments.some(e=>e.id===lab),name)}
+  for(const id of [...shelved,...ideas.flat().filter(id=>typeof id==='string'),...experiments.flatMap(e=>(e.mix||[]).flat())])assert.ok(thing(id),id)
+  assert.deepEqual(readMix('Na,Cl,Quatsch'),['Na','Cl'])
 })

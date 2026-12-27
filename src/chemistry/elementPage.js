@@ -6,6 +6,8 @@ import {elementOf,elements,halls} from './elements.js'
 import {yearText} from './cabinet.js'
 import {lines} from './lines.js'
 import {experiments} from './labList.js'
+import {useOf} from './uses.js'
+import {traitOf} from './react.js'
 import stills from './stills.json'
 
 export const still=(e,loading='lazy')=>Object.assign(new Image(...stills[e.sign]),{src:`./chemistry/elements/${e.sign}.webp`,alt:'',loading,decoding:'async'})
@@ -19,6 +21,8 @@ export function lasts(seconds){
 /** Share of the crust: per cent, or grams in a tonne. */
 const share=v=>v>=1e3?num(v/1e4,v<1e4?2:1)+' %':v>=.001?t(`${num(v,v<.01?3:v<1?2:v<10?1:0)} g in a tonne`,`${num(v,v<.01?3:v<1?2:v<10?1:0)} g je Tonne`):t('less than 1 g in 1000 tonnes','weniger als 1 g in 1000 Tonnen')
 const raisedConfig=text=>{const el=make('span','chemShells');for(const [,core,shell,many] of text.matchAll(/(\[\w+\])|(\d[spdf])(\d*)/g))el.append(core?core+' ':shell,...(core?[]:[make('sup','',many||'1'),' ']));return el}
+
+const cells={bcc:()=>t('cube with one inside','Würfel mit einem innen'),fcc:()=>t('cube, faces filled','Würfel, Flächen besetzt'),hcp:()=>t('hexagonal layers','sechseckige Schichten'),dia:()=>t('as in diamond','wie im Diamant')}
 
 /** A strip of light with the lines of an element. */
 function spectrum(sign){
@@ -41,8 +45,8 @@ function phases(e){
   return {bar,ends}
 }
 
-/** The page of an element. visit(sign) goes to another, home() back to its hall, lab(id) to an experiment, rests() tells that something covers the page. */
-export function elementPage(sign,{visit,home,lab,rests}){
+/** The page of an element. visit(sign) goes to another, home() back to its hall, lab(id) to an experiment, mix(ids,heat) to the table where things are combined, rests() tells that something covers the page. */
+export function elementPage(sign,{visit,home,lab,mix,rests}){
   const e=elementOf(sign),room=halls.find(h=>h.id===e.hall),host=make('div','chemStage'),keys=make('div','chemKeys'),wait=make('p','chemWait',still(e,'eager'))
   host.append(wait)
   const step=(to,icon)=>{if(!to)return null;const b=button('icon',()=>visit(to.sign),createElement(icon));b.title=b.ariaLabel=`${to.number} ${of(to.name)}`;return b}
@@ -55,19 +59,27 @@ export function elementPage(sign,{visit,home,lab,rests}){
   if(e.half)fact(t(`Half of it decays in (form ${e.half[0]})`,`Die Hälfte zerfällt in (Form ${e.half[0]})`),lasts(e.half[1]))
   else fact(t('Stable forms','Stabile Formen'),String(e.stable))
   fact(t('Electrons in shells','Elektronen in Schalen'),e.shells.join(' · '));fact(t('Order of the electrons','Ordnung der Elektronen'),raisedConfig(e.config))
-  const tries=experiments.filter(own=>own.signs?.includes(sign))
+  const own=traitOf(sign)
+  if(own.en)fact(t('Pull on electrons (Pauling)','Zug auf Elektronen (Pauling)'),num(own.en,2))
+  if(own.ion)fact(t('Energy to take one away','Energie, um eines zu lösen'),num(own.ion,1)+' eV')
+  if(own.states)fact(t('Usual charges','Übliche Ladungen'),own.states.map(v=>v>0?'+'+v:'−'+-v).join(', '))
+  if(own.radius)fact(t('Radius of the atom','Radius des Atoms'),own.radius+' pm')
+  if(own.cell)fact(t('Order in the crystal','Ordnung im Kristall'),cells[own.cell]())
+  if(own.heat)fact(t('Conducts heat','Leitet Wärme'),num(own.heat,own.heat<10?2:0)+' W/(m·K)')
+  const deeds=make('section','chemDeeds'),tries=experiments.filter(own=>own.signs?.includes(sign))
   const el=make('article','chemElement',
     make('div','chemShow',host,keys),
     make('div','chemText',make('div','chemWays',button('chemHome',home,make('i','',String(halls.indexOf(room)+1)),of(room.title)),make('span','spacer'),step(elements[e.number-2],ArrowLeft),step(elements[e.number],ArrowRight)),
       make('div','chemName',make('div','chemSign',make('small','',String(e.number)),make('b','',sign)),make('div','',make('h2','',of(e.name)),make('p','',of(e.shown)))),
-      make('p','chemStory',of(e.text)),phase?.bar,facts,lines[sign]&&spectrum(sign),
-      (e.entry||tries.length>0)&&make('div','chemLinks',...tries.map(own=>button('chemLink',()=>lab(own.id),createElement(FlaskConical),of(own.title))),
+      make('p','chemStory',of(e.text)),make('h3','chemHead',t('What it is good for','Wozu es gut ist')),make('p','chemStory',of(useOf(sign))),deeds,make('h3','chemHead',t('Measured','Gemessen')),phase?.bar,facts,lines[sign]&&spectrum(sign),
+      (e.entry||tries.length>0)&&make('h3','chemHead',t('Further on','Weiter')),(e.entry||tries.length>0)&&make('div','chemLinks',...tries.map(own=>button('chemLink',()=>lab(own.id),createElement(FlaskConical),of(own.title))),
         e.entry&&button('chemLink',()=>openLink(links.science+'?entry='+encodeURIComponent(e.entry)),createElement(Lightbulb),t('How it was discovered','Zur Entdeckung'))),
       make('p','chemSource',t('Values: CRC Handbook of Chemistry and Physics, IUPAC, NUBASE2020. More: ','Werte: CRC Handbook of Chemistry and Physics, IUPAC, NUBASE2020. Mehr: '),Object.assign(make('a','','Royal Society of Chemistry',createElement(ExternalLink)),{href:`https://periodic-table.rsc.org/element/${e.number}`,target:'_blank',rel:'noopener'}),make('br'),
         e.hall==='atoms'||e.shown[0].startsWith('Nothing')?t('Nobody has seen this element. The empty jar stands for that.','Dieses Element hat niemand gesehen. Dafür steht die leere Glocke.'):t('The model is built after photographs and descriptions, it is not a scan.','Das Modell ist nach Fotografien und Beschreibungen gebaut, kein Scan.'))))
   el.style.setProperty('--wall',room.wall)
   let stage,ended=false
   // A frame first, so that the page is there before the model is built.
+  setTimeout(async()=>{const {deedsOf}=await import('./deeds.js');if(!ended)deeds.append(...deedsOf(sign,mix))},60)
   setTimeout(async()=>{
     try{
       const {elementStage}=await import('./elementStage.js')

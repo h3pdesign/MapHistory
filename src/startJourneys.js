@@ -182,3 +182,8 @@ export const journeyGroups=[
     ['hindenburg','1937','Hindenburg']
   ]}
 ]
+// Journeys whose portrait in public/expeditions/portraits has another name, and those without one. start.test.js checks them.
+const faces={'battuta-china':'battuta','roman-polybius':'polybius','roman-gallus':'marib','roman-balbus':'garama','roman-juba':'juba','roman-jutland':'tiberius','roman-atlas':'highatlas','roman-muziris':'muziris','roman-amber':'amber','roman-nile':'nero','roman-agricola':'agricola','roman-seres':'tashkurgan','viking-iceland':'ingolfr','viking-volga':'rus','viking-seine':'ragnar','viking-med':'hastein','viking-army':'greatarmy','viking-greeks':'varangians','viking-erik':'erik',vinland:'leif','viking-karlsefni':'karlsefni','viking-cnut':'cnut','viking-ingvar':'ingvar','viking-hardrada':'harald',endeavour:'cook',resolution:'cook',discovery:'cook',bounty:'bligh','humboldt-russia':'humboldt','hedin-1899':'hedin',everest:'tenzing','ross-antarctic':'jcross',vega:'nordenskiold',greenland:'nansen',fram:'nansen',belgica:'gerlache',gjoa:'amundsen',norge:'nobile',mosaic:'polarstern','kon-tiki':'heyerdahl','graf-america':'zeppelin','graf-orient':'zeppelin','graf-arctic':'zeppelin'}
+export const faceless=['scylax','ganying','songyun','marignolli','cabezadevaca','champlain','transglobe','brendan','l59-africa','lz126-atlantic','hindenburg']
+/** The small portrait for a journey, or that of its map. */
+export const faceOf=id=>faceless.includes(id)?`./start/journeys/${id}-s.avif`:`./expeditions/portraits/${faces[id]||id}-s.webp`
