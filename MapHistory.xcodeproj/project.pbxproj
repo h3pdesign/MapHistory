@@ -82,6 +82,7 @@
 		B68F9D4C74A2617449B275CB /* EaselPicture.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBE9B1C677A90FCF8CE54890 /* EaselPicture.swift */; };
 		B7C9ED527AC454F92C171124 /* ProStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38F81FB07B51435F97CDCA17 /* ProStore.swift */; };
 		BDD3817541A7155E2E8C7D8C /* RemoteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6497B378C4F94B49CE37917 /* RemoteTests.swift */; };
+		BE0D9F708D106B40A80AFEA9 /* MotorSound.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6182E296092B8C9DCBC85713 /* MotorSound.swift */; };
 		BFA527468A83382042E8D87D /* MapHistoryTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = D943E6F203C95809FDCE04E8 /* MapHistoryTV.swift */; };
 		C205F15E753C21A3AE935E8E /* ProTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DEFF8EEDBD84D6BEBC217A7 /* ProTV.swift */; };
 		C6DD1AE33CB9923A0A7C3A79 /* WarsTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D80EE17B05E1BCF22483966 /* WarsTV.swift */; };
@@ -183,6 +184,7 @@
 		492E5C61D64F1A8A3BB0E762 /* StudioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioView.swift; sourceTree = "<group>"; };
 		535FA54C0AD2E19AEC7D6434 /* Moon.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Moon.metal; sourceTree = "<group>"; };
 		58C0C5B3D85F33B200FDF91C /* AtelierTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AtelierTV.swift; sourceTree = "<group>"; };
+		6182E296092B8C9DCBC85713 /* MotorSound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotorSound.swift; sourceTree = "<group>"; };
 		663AF9AD212B663F3E561E45 /* CityPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityPlan.swift; sourceTree = "<group>"; };
 		66909B0A23B7027246626B5B /* RegionalTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegionalTV.swift; sourceTree = "<group>"; };
 		6B5AA69A7C34563D2CC2B274 /* EngineTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EngineTV.swift; sourceTree = "<group>"; };
@@ -399,6 +401,7 @@
 				535FA54C0AD2E19AEC7D6434 /* Moon.metal */,
 				6FDAB6D6CA5B00A71B6B683D /* MoonStage.swift */,
 				41FA5656A26F20AA3FE6E039 /* MoonTV.swift */,
+				6182E296092B8C9DCBC85713 /* MotorSound.swift */,
 				DF4293923B3B8C5567EBF1B9 /* Music.swift */,
 				1D365B5267A22F6632FBA55F /* NaviesTV.swift */,
 				926C5DB1BE463B66AFCD41C3 /* OrdersTV.swift */,
@@ -904,6 +907,7 @@
 				90562357E02B23CDA966F1F2 /* Moon.metal in Sources */,
 				36B550CAF7B3000D4A666DCC /* MoonStage.swift in Sources */,
 				1D44033E37DB9EA9B9DB559F /* MoonTV.swift in Sources */,
+				BE0D9F708D106B40A80AFEA9 /* MotorSound.swift in Sources */,
 				098A059E68F91211B3BC046E /* Music.swift in Sources */,
 				7C6937C5049F59FFC9F9D88A /* NaviesTV.swift in Sources */,
 				2CC6AC8AE12FCD67EE31095E /* OrdersTV.swift in Sources */,
