@@ -179,7 +179,7 @@ export const castle=surveyed({
   clear:clearOf(BARE),
   // The laser puts the water too low, photographs show it 2 m below the court.
   land:(x,z,y)=>within(YARD,x,z)?.2:within(HULL,x,z)?-1.2:Math.max(y,-1.2),
-  look:{wall:['#ddd2bc',6],trim:'#e6dfcf',windows:{wide:.9,high:1.5,every:3.2,story:3},parts:[]},
+  look:{loose:true,wall:['#ddd2bc',6],trim:'#e6dfcf',windows:{wide:.9,high:1.5,every:3.2,story:3},parts:[]},
   more,
   about:['The ground, trees and houses around come from the laser survey of the French mapping agency. The level of the water is read off photographs. The outline of the castle comes from OpenStreetMap and the aerial picture. The ridge and eaves of the main wing are measured by laser; over the west wing the survey has a gap, its roof is drawn as high as the main one after photographs. Fronts, dormers, turrets and chimneys are drawn by hand after photographs, to about half a metre. The carving, above all at the great stair, is much simplified. The inside is missing.','Gelände, Bäume und Häuser ringsum stammen aus der Laservermessung des französischen Kartenamts. Die Höhe des Wassers ist aus Fotografien abgelesen. Der Umriss des Schlosses folgt OpenStreetMap und dem Luftbild. First und Traufe des Hauptflügels sind mit Laser gemessen; über dem Westflügel hat die Vermessung eine Lücke, sein Dach ist nach Fotografien so hoch gezeichnet wie das andere. Fronten, Gauben, Türme und Kamine sind von Hand nach Fotografien gezeichnet, auf etwa einen halben Meter genau. Der Bauschmuck, vor allem an der großen Treppe, ist stark vereinfacht. Das Innere fehlt.'],
   stages:[[2026,['Today','Heute'],['The castle on its island in the Indre.','Das Schloss auf seiner Insel in der Indre.']]],

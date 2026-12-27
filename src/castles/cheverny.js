@@ -118,7 +118,7 @@ export const castle=surveyed({
   id:'cheverny',name:['Château de Cheverny','Schloss Cheverny'],place:['France','Frankreich'],spot:[1.45802,47.50022],zero:91,survey:170,office:'fr',park:130,reach:170,woods:[180,.3],themes:[['6',['Baroque','Barock']]],
   clear:clearOf([Q.box(-46,-27,38,9),Q.ring(COURT)]),
   level:[[Q.ring(COURT),1]],
-  look:{wall:['#ddd3bd',6],trim:'#e6dfcf',eaves:0,windows:{wide:1,high:1.6,every:5.6,story:3.7,sill:false},parts:[]},
+  look:{loose:true,wall:['#ddd3bd',6],trim:'#e6dfcf',eaves:0,windows:{wide:1,high:1.6,every:5.6,story:3.7,sill:false},parts:[]},
   more,
   about:['The ground, trees and houses around come from the laser survey of the French mapping agency, and so do the outline of the house and the heights of its roofs. All fronts, dormers, chimneys and lanterns are drawn by hand after photographs, to about half a metre. The two halves are drawn as exact mirror images. Estimated are the side towards the east, the arches of the bridge and the back of the roofs. The busts and garlands are simplified, and the inside is not shown.','Gelände, Bäume und Häuser ringsum stammen aus der Laservermessung des französischen Kartenamts, ebenso der Umriss des Hauses und die Höhen seiner Dächer. Alle Fronten, Gauben, Kamine und Laternen sind von Hand nach Fotografien gezeichnet, auf etwa einen halben Meter genau. Die beiden Hälften sind genaue Spiegelbilder. Geschätzt sind die Ostseite, die Bögen der Brücke und die Rückseiten der Dächer. Büsten und Girlanden sind vereinfacht, das Innere fehlt.'],
   stages:[[2026,['Today','Heute'],['The house has been open to visitors since 1922.','Seit 1922 ist das Haus für Besucher geöffnet.']]],

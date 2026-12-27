@@ -210,7 +210,7 @@ export const castle=surveyed({
   id:'chambord',name:['Château de Chambord','Schloss Chambord'],place:['France','Frankreich'],spot:[1.51718,47.6161],zero:77,survey:170,office:'fr',park:110,reach:150,themes:[['5',['Renaissance','Renaissance']]],
   clear:clearOf(BARE),
   level:[[box(-1.6,-15,8,.6),-2.4],[box(-50.5,8.3,56,77),1]],
-  look:{wall:['#d9ceb6',PLASTER],trim:'#e6dfcf',windows:{wide:.9,high:1.5,every:3.2,story:3},parts:[]},
+  look:{loose:true,wall:['#d9ceb6',PLASTER],trim:'#e6dfcf',windows:{wide:.9,high:1.5,every:3.2,story:3},parts:[]},
   more,
   about:['The ground, trees and houses around come from the laser survey of the French mapping agency, and so do the outline of the castle and the heights of its roofs. Fronts, dormers, chimneys and the lantern are drawn by hand after photographs, to about half a metre; the fronts to the side courts and some chimneys behind others are estimated, ornament is simplified. The lantern is missing in the survey; its height follows the 53 m that the castle gives. The inside is not shown.','Gelände, Bäume und Häuser ringsum stammen aus der Laservermessung des französischen Kartenamts, ebenso der Umriss des Schlosses und die Höhen seiner Dächer. Fronten, Gauben, Kamine und die Laterne sind von Hand nach Fotografien gezeichnet, auf etwa einen halben Meter genau; die Fronten zu den Seitenhöfen und einige verdeckte Kamine sind geschätzt, der Schmuck ist vereinfacht. Die Laterne fehlt in der Vermessung, ihre Höhe folgt den 53 m, die das Schloss angibt. Das Innere fehlt.'],
   stages:[[2026,['Today','Heute'],['The castle with its moat and the French gardens, first laid out in 1734.','Das Schloss mit seinem Wassergraben und den französischen Gärten, die zuerst 1734 angelegt wurden.']]],

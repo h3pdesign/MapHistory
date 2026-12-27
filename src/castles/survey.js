@@ -51,7 +51,8 @@ const newell=r=>{let x=0,y=0,z=0;r.forEach((a,i)=>{const b=r[(i+1)%r.length];x+=
 /**
  * Draws the buildings of a survey. style: wall and roof [ink, kind], trim ink, windows {kind, wide, high, every, story, from,
  * frame}, chimneys and dormers true, battle: breastwork on flat roofs. parts: [[x, z, style of the building there, with name and
- * text, windows: null for none]]; skip: true leaves it out, span: years. without: a ring, buildings that begin in it are left out.
+ * text, windows: null for none]]; skip: true leaves it out, span: years. loose: neighbours only, left out of the small picture
+ * on the map. without: a ring, buildings that begin in it are left out.
  */
 export function measured(k,ground,data,{parts=[],without,...style}){
   const inside=(b,x,z)=>b.foot.some(r=>within(r,x,z)),covered=(b,x,y,z)=>data.some(o=>o!==b&&!o.skip&&y<o.top-.5&&y>o.base-1&&inside(o,x,z))
@@ -65,7 +66,7 @@ export function measured(k,ground,data,{parts=[],without,...style}){
     // A long and narrow outline is a wall around a court, not a house.
     const edge=b.foot.reduce((n,r)=>n+r.reduce((m,p,i)=>m+Math.hypot(p[0]-r.at(i-1)[0],p[1]-r.at(i-1)[1]),0),0),size=b.foot.reduce((n,r)=>n+Math.abs(area(r)),0)
     if(size/edge<1.25&&edge>30)s.windows=s.battle=null
-    const item=s.name&&{name:s.name,text:s.text},hold={...item?{item}:{},...s.span?{span:s.span}:{}}
+    const item=s.name&&{name:s.name,text:s.text},hold={...item?{item}:{},...s.span?{span:s.span}:{},...s.loose?{loose:true}:{}}
     k.using(hold,()=>body(k,ground,b,s,covered))
   }
 }
