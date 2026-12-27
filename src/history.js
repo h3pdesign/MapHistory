@@ -11,7 +11,7 @@ import {onShipSize,shipChoice,shipControls} from './shipSize.js'
 import {voyageOf} from './voyages.js'
 import {stagesOf} from './stages.js'
 import {townCard,townLine,townRecord,townUnder} from './townCard.js'
-import {createElement,Swords,Anchor,Amphora,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Brush,Compass,Crown,Cog,DraftingCompass,Route,ArrowRight,Play,Pause,Rotate3d,ChevronLeft,ChevronRight,TrainTrack,ScrollText,Rocket,FlaskConical,Moon as MoonIcon,X} from 'lucide'
+import {createElement,Swords,Anchor,Amphora,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Brush,Compass,Crown,Cog,DraftingCompass,Route,ArrowRight,Play,Pause,Rotate3d,ChevronLeft,ChevronRight,TrainTrack,ScrollText,Rocket,FlaskConical,Moon as MoonIcon,Eye,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {begin,vectors} from './vectorMap.js'
 import {tints as faithTones,keys as faithNames,yearOf as faithYear} from './confessions.js'
@@ -21,7 +21,7 @@ import {download} from './export.js'
 import {battleOf,phaseOf} from './battles/index.js'
 import {openLink} from './links.js'
 import {leaving} from './trail.js'
-import {byRank,cluster,mix,spread,firstFrom,pickLabels,ticks,timeScale,zoomStep,chapterAt} from './historyIndex.js'
+import {byRank,cluster,mix,spread,surroundings,firstFrom,pickLabels,ticks,timeScale,zoomStep,chapterAt} from './historyIndex.js'
 import {setScene} from './music.js'
 import {readingTime} from './readingTime.js'
 import './history.css'
@@ -207,6 +207,28 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       offer.hidden=false
     }).catch(()=>{offered=null})
   }
+  // After a search the globe shows only what was found, without maps and routes. An event that was chosen from it stands
+  // there with its surroundings, which `focus` lists. The button brings everything back, also while the words stay.
+  let sifted=false,focus=null,every=[]
+  const whole=make('button')
+  whole.className='developCity showWhole'
+  whole.hidden=true
+  whole.onclick=()=>sift(false)
+  map.append(whole)
+  const sifting=()=>sifted&&!stages.plan&&!days.on()
+  function sift(on,rows=null){
+    sifted=on
+    focus=on?rows:null
+    levels.clear()
+    whole.hidden=!on
+    draw()
+  }
+  // Moves the map to all that a search found.
+  function toFound(){
+    if(!sifted||!ranked.length)return
+    const {point,angle}=spread(ranked)
+    camera(...point,Math.max(1,Math.min(6,.8/angle)))
+  }
   // The topics whose events are shown, '' for all. Works of art and music would cover the map, so they are not part
   // of all and join by their own button.
   const noSagas=()=>!chosen.has('')&&!chosen.has('t')&&area.value!==SAGAS
@@ -343,6 +365,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       q(id).setAttribute('aria-label',label)
     }
     q('eraReset').textContent=t('All years','Alle Jahre')
+    whole.replaceChildren(createElement(Eye),t('Show all','Alles zeigen'))
     q('eraRails').replaceChildren(createElement(TrainTrack),make('span',t('Railways','Eisenbahnen')))
     stop()
   }
@@ -350,9 +373,12 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     if(trail)clear()
     trail=null
   }
-  function closeCard(){
+  // Without words in the search, the globe then shows everything again. keep leaves the event that was found in view.
+  function closeCard(keep){
     card.hidden=true
     selected=listed=routed=null
+    if(sifted&&keep===true)return paintLanes(),draw()
+    if(sifted)sift(!!search.value.trim())
     dropTrail()
     paintLanes()
     draw()
@@ -417,6 +443,11 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   }
   async function choose(row,near=null,centre=true){
     if(!row)return
+    if(sifted&&!focus?.includes(row)){
+      const [found,...near]=surroundings(every.filter(r=>r[2]!==ART),row)
+      // The event itself comes first, so that a group around it goes by its name.
+      sift(true,[found,...near.sort(byRank)])
+    }
     selected=row
     listed=routed=null
     group=near||rows.filter(r=>r[5]===row[5]&&r[6]===row[6])
@@ -434,7 +465,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     const c=categories[row[3]]
     card.style.setProperty('--tone',c[2])
     showCard(group,row)
-    if(centre)camera(row[5],row[6],journey?1.7:Math.max(4,region().view[2]),journey?undefined:besideCard())
+    if(centre)camera(row[5],row[6],journey?1.7:focus?Math.max(4,Math.min(40,.6/spread(focus).angle)):Math.max(4,region().view[2]),journey?undefined:besideCard())
     draw()
   }
   // Where the card covers the middle of a small map, the place stands in what stays free, beside the card or below it.
@@ -443,19 +474,22 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     const {offsetLeft:left,offsetWidth:wide}=card,half=map.clientWidth/2
     return left>=half||left+wide<=half?undefined:left>100?[left/2-half,0]:[0,map.clientHeight*.35]
   }
+  // The surroundings of an event that was found can lie outside the theme, the years or the words of the search.
+  const pick=(row,near)=>focus&&!rows.includes(row)?visit(row):choose(row,near,false)
   function showCard(group,row){
     card.hidden=false
     q('hideEvent').setAttribute('aria-label',t('Close','Schließen'))
     card.onpointerdown=stop
     placeCard(card,group,row,item=>date(item)+' · '+title(item),item=>{
       stop()
-      choose(item,group,false)
+      pick(item,group)
     },note,line)
     aboutTown()
   }
   function openPlan(plan){
     stages.close()
     closeCard()
+    sift(false)
     if(yearShown(plan,span())===null)setYears(...plan.span)
     camera(...plan.view)
   }
@@ -504,7 +538,9 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     more.onclick=()=>openRoutes([town])
   }
   // Leads from the card of an event to another one, or to the same one on the map of another theme.
-  async function visit(row,id=area.value,years){
+  // found: it comes from a search, so only its surroundings are shown with it.
+  async function visit(row,id=area.value,years,found=false){
+    const around=id===area.value?focus:null
     if(routes.alone())return openLink('#history?event='+encodeURIComponent(row[0]+' '+row[9])+(id===area.value?'':'&area='+encodeURIComponent(id)))
     leaving()
     stop()
@@ -527,6 +563,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     if(years)setRange(...years)
     else if(row[0]<lo||row[0]>hi)setRange(row[0]-half,row[0]+half)
     if(!rows.includes(row))only(null)
+    if(found||around)sift(true,around?.includes(row)?around:null)
     choose(row)
   }
   function drawing(name,row){
@@ -925,7 +962,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     ranked=[...rows].sort(byRank)
     placeCount=new Set(rows.map(r=>r[5]+','+r[6])).size
     levels.clear()
-    if(listed||routed||selected&&rows[selected.index]!==selected)closeCard()
+    if(listed||routed||focus&&!selected||selected&&rows[selected.index]!==selected)closeCard()
     page=selected?Math.floor(selected.index/24):0
     heading()
     relist()
@@ -955,6 +992,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     try{
       const all=await records()
       if(token!==version)return
+      every=all
       const covered=covering(area.value)
       const wanted=(r,art)=>r[2]===ART&&(art||chosen.has(ART))||(r[2]!==ART||area.value===ART)&&(chosen.has('')||chosen.has(r[3])||chosen.has('b')&&r[3]==='w')
       markTopics()
@@ -965,7 +1003,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       if(range&&!stages.plan&&(!scope.length||range[1]<extent()[0]||range[0]>extent()[1]))range=null
       slice()
       // On a phone the list lies below the map, so the first results come into view.
-      if(sought)pages.reveal(results.children[2]||results.lastElementChild)
+      if(sought){pages.reveal(results.children[2]||results.lastElementChild);toFound()}
       sought=false
     }catch(e){count.textContent=t('Could not load timeline','Zeitleiste nicht verfügbar');console.error(e)}
   }
@@ -1146,10 +1184,10 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     tip.hidden=true
     const items=button.group,{point,angle}=spread(items)
     const closer=Math.min(closest(...point)*2/3,zoom*Math.max(1.8,Math.min(6,.34*Math.min(map.clientWidth,map.clientHeight)/(angle*button.scale))))
-    if(items.length===1)return choose(items[0],null,false)
-    const ordered=[...items].sort((a,b)=>a.index-b.index)
+    if(items.length===1)return pick(items[0],focus?items:null)
+    const ordered=[...items].sort(focus?(a,b)=>a[0]-b[0]:(a,b)=>a.index-b.index)
     if(items.includes(selected))return choose(selected,ordered,false)
-    closeCard()
+    closeCard(true)
     listed=ordered
     card.style.removeProperty('--tone')
     showCard(ordered)
@@ -1197,7 +1235,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     if(k!==zoom)tip.hidden=true
     zoom=k
     const scale=projection.scale(),size=zoomStep(scale,44)
-    if(!levels.has(size))levels.set(size,cluster(ranked,size))
+    if(!levels.has(size))levels.set(size,cluster(focus||ranked,size))
     const shown=[]
     // Where the towns of the map tell the events themselves, only the chosen one lies over them.
     const [west,south,east,north]=region().clear||[]
@@ -1245,7 +1283,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   function names(ctx,shown,w,h){
     const boxes=shown.map(({x,y,half})=>[x-half-2,y-half-2,x+half+2,y+half+2])
     tags=[]
-    boxes.push([0,0,90,100],[w-70,h-210,w,h],[0,h-36,250,h])
+    boxes.push([0,0,90,100],[w-70,h-250,w,h],[0,h-36,250,h])
     ctx.textBaseline='middle'
     ctx.lineJoin='round'
     for(const {x,y,r,chosen,alone,half} of shown.sort((a,b)=>b.weight-a.weight)){
@@ -1356,6 +1394,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   }
   protestants.onchange=catholics.onchange=()=>{offerFaiths();draw()}
   allRoutes.onchange=europeRoads.onchange=allRoads.onchange=allRails.onchange=e=>{
+    if(e.target.checked)sift(false)
     offerRails();offerLayers()
     // The card of a hidden route or road closes, that of a town stays.
     if(!e.target.checked&&routed?.found.some(({about})=>!about.place))closeCard()
@@ -1364,24 +1403,38 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   smallTowns.onchange=()=>draw()
   // Someone who chooses a campaign or an expedition wants to see it.
   function showRoutes(){
+    sift(false)
     allRoutes.checked=true
     offerLayers()
     draw()
   }
   function showRoads(){
+    sift(false)
     europeRoads.checked=true
     offerLayers()
     draw()
   }
   // A search looks through all years unless the person chose some.
+  let settling
   search.oninput=()=>{
     if(preset){range=null;preset=false}
-    filter()
+    sift(!!search.value.trim())
+    const done=filter()
+    clearTimeout(settling)
+    settling=setTimeout(()=>done.then(()=>{if(visible&&!selected)toFound()}),500)
+  }
+  // Enter opens the best match, first one whose title has the words.
+  search.onkeydown=e=>{
+    if(e.key!=='Enter'||!search.value.trim())return
+    e.preventDefault()
+    clearTimeout(settling)
+    const words=normalize(search.value.trim()).split(/\s+/)
+    choose(ranked.find(r=>words.every(w=>normalize(r[9]+' '+r[10]).includes(w)))||ranked[0])
   }
   q('eraReset').onclick=()=>{stop();halt();range=null;preset=false;slice()}
   q('eraPrev').onclick=()=>{stop();choose(rows[(selected?.index??0)-1])}
   q('eraNext').onclick=()=>{stop();choose(rows[(selected?.index??-1)+1])}
-  q('hideEvent').onclick=()=>{stop();closeCard();list();q('eraPrev').disabled=true;q('eraNext').disabled=!rows.length}
+  q('hideEvent').onclick=()=>{stop();closeCard(true);list();q('eraPrev').disabled=true;q('eraNext').disabled=!rows.length}
   scrub.oninput=()=>{stop();choose(rows[+scrub.value])}
   play.onclick=()=>{
     if(playing)return stop()
@@ -1464,20 +1517,21 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   function find(words){
     search.value=words
     sought=!!words
+    sift(sought)
     if(words)everything()
   }
   // An event with its card, on the map of its own theme if the link names no other.
   // years limits the timeline around it, zoom brings the map closer.
-  async function openEvent(key,id,years,zoom){
+  async function openEvent(key,id,years,zoom,found){
     const row=(await records().catch(()=>null))?.find(r=>r[0]+' '+r[9]===key)
-    if(row)await visit(row,areas.some(a=>a.id===id)?id:row[2]===ART?ART:themeFor(row),years)
+    if(row)await visit(row,areas.some(a=>a.id===id)?id:row[2]===ART?ART:themeFor(row),years,found)
     else if(!scope.length)await enter()
     if(row&&zoom)camera(row[5],row[6],zoom)
   }
   const wallPlace=()=>gallery?.place()||el.querySelector('.ordersOverview[open]')?.place(),closePages=()=>{gallery?.close();closeOrders()}
   // The theme, years, search and open card for the way back. The map itself is up to src/atlas.js.
   function bookmark(){
-    const highlights=major.checked,words=search.value,own=new Set(chosen),years=kept||{range,preset},card={selected,group,listed,routed}
+    const highlights=major.checked,words=search.value,own=new Set(chosen),years=kept||{range,preset},card={selected,group,listed,routed},seen=[sifted,focus]
     const id=entered,plan=stages.plan,stage=stages.stage,voyage=days.place(),wall=wallPlace()
     return async()=>{
       gallery?.close()
@@ -1496,13 +1550,14 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
         if(playable.has(voyage.file))playable.get(voyage.file)(voyage.id)
         else awaited={...voyage,area:id}
       }
+      sift(...seen)
       if(rows.includes(card.selected))choose(card.selected,card.group,false)
       else if(card.listed){listed=card.listed;showCard(listed)}
       else if(card.routed)openRoutes(card.routed.found,card.routed.current)
       await wall?.()
     }
   }
-  return {render,bookmark,wallPlace,closePages,find,openYears,openDays,openEvent,openGallery,openHistorians,offerDays,setMap,playDays:days.open,
+  return {render,bookmark,stop,sifting,foundRoute:()=>!!trail,wallPlace,closePages,find,openYears,openDays,openEvent,openGallery,openHistorians,offerDays,setMap,playDays:days.open,
     // The buttons of another map follow, and what this one played ends.
     renewDays(){playable.clear();days.close()},offerStages,limitStages:stages.limit,home,years:span,showRoutes,showRoads,noRoutes:()=>!allRoutes.checked,noRoads:()=>!allRoads.checked,europeRoads:()=>europeRoads.checked,rails:()=>allRails.checked,ice:frost.years,moon,faiths:()=>({protestant:protestants.checked,catholic:catholics.checked}),noSmall:()=>!smallTowns.checked,noSagas,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
     setYears,only,closeCard,open(...event){visible=true;if(event[0])return openEvent(...event);if(scope.length){home();filter()}else enter()},close(){stop();halt();gallery?.close();closeOrders();visible=false;awaited=null;stages.close();days.close();offerStages(null);version++;closeCard()}}
