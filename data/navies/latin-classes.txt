@@ -2,3 +2,158 @@
 # ! country flag                    what the classes below belong to, may stand several times
 # + word | English | Deutsch        one more word for what became of a ship, beside `ends` in scripts/ships.mjs
 # The keys of sources and yards count for this file only; data/navies/latin-history.txt names a source of this file as latin-key.
+
+@an15 https://archive.org/details/brasseysnavala1915brasuoft Brassey’s Naval Annual 1915, plates of the French and Italian navies
+@courbet https://www.navypedia.org/ships/france/fr_bb_courbet.htm Navypedia, Courbet class
+@bretagne https://www.navypedia.org/ships/france/fr_bb_bretagne.htm Navypedia, Bretagne class
+@danton https://www.navypedia.org/ships/france/fr_bb_danton.htm Navypedia, Danton class
+@republique https://www.navypedia.org/ships/france/fr_bb_republique.htm Navypedia, République class
+@liberte https://www.navypedia.org/ships/france/fr_bb_liberte.htm Navypedia, Liberté class
+@charlemagne https://www.navypedia.org/ships/france/fr_bb_charlemagne.htm Navypedia, Charlemagne class
+@massena https://www.navypedia.org/ships/france/fr_bb_massena.htm Navypedia, Masséna
+@jaureguiberry https://www.navypedia.org/ships/france/fr_bb_jaureguiberry.htm Navypedia, Jauréguiberry
+@carnot https://www.navypedia.org/ships/france/fr_bb_carnot.htm Navypedia, Carnot
+@martel https://www.navypedia.org/ships/france/fr_bb_c_martel.htm Navypedia, Charles Martel
+@henri https://www.navypedia.org/ships/france/fr_bb_henry_iv.htm Navypedia, Henri IV
+@elena https://www.navypedia.org/ships/italy/it_bb_regina_elena.htm Navypedia, Regina Elena class
+@bon https://www.navypedia.org/ships/italy/it_bb_ammiraglio_di_saint_bon.htm Navypedia, Ammiraglio di Saint Bon class
+@miraglia https://www.navypedia.org/ships/italy/it_cv_giuseppe_miraglia.htm Navypedia, Giuseppe Miraglia
+
+% brest | Brest, naval yard | Brest, Marinewerft
+% lorient | Lorient, naval yard | Lorient, Marinewerft
+% toulon | Toulon, naval yard | Toulon, Marinewerft
+% cherbourg | Cherbourg, naval yard | Cherbourg, Marinewerft
+% rochefort | Rochefort, naval yard | Rochefort, Marinewerft
+% loire | Saint-Nazaire, Chantiers de la Loire | Saint-Nazaire, Chantiers de la Loire
+% penhoet | Saint-Nazaire, Chantiers de Penhoët | Saint-Nazaire, Chantiers de Penhoët
+% seyne | La Seyne, Forges et Chantiers de la Méditerranée | La Seyne, Forges et Chantiers de la Méditerranée
+% gironde | Bordeaux, Chantiers de la Gironde | Bordeaux, Chantiers de la Gironde
+% spezia | La Spezia, naval yard | La Spezia, Marinewerft
+% castel | Castellammare di Stabia, naval yard | Castellammare di Stabia, Marinewerft
+% venice | Venice, naval yard | Venedig, Marinewerft
+% ansaldo | Genoa, Ansaldo | Genua, Ansaldo
+% odero | Genoa, Odero | Genua, Odero
+
++ hulk | Turned into a hulk | Zum Hulk gemacht
++ train | Turned into a training ship | Zum Schulschiff umgebaut
++ boom | Exploded in harbour | Im Hafen explodiert
++ wreck | Wrecked and given up | Gestrandet und aufgegeben
+
+! france french
+
+= armour | courbet | Dreadnought battleship, Courbet class | Dreadnought-Schlachtschiff, Courbet-Klasse | 166 x 27 | 1,108 / 1108 | courbet
+rig Steam turbines, 21 knots | Dampfturbinen, 21 Knoten
+arms 12x30.5cm 6t2; 22x13.9cm c; 4x4.7cm s; 4x45cm tt
+? The first French dreadnoughts, with one turret on each side amidships. They guarded the mouth of the Adriatic from 1914 on. | Die ersten französischen Dreadnoughts, mit je einem Turm an jeder Seite mittschiffs. Sie bewachten ab 1914 den Ausgang der Adria.
+Jean Bart | brest | 1911-09-22 | 1913-06-05 | hulk 1937, scut 1942-11-27, scrap 1945
+
+= armour | oldCourbet | Battleship, Courbet class, as rebuilt between the wars | Schlachtschiff, Courbet-Klasse, nach dem Umbau zwischen den Kriegen | 166 x 27 | 1,108 / 1108 | courbet
+rig Steam turbines, 21 knots | Dampfturbinen, 21 Knoten
+arms 12x30.5cm 6t2; 22x13.9cm c; 7x7.5cm aa
+? Between the wars the two funnels in front became one, and a mast on three legs carried the directors. By 1940 she was a training ship and helped to cover the retreat in Normandy. | Zwischen den Kriegen wurde aus den beiden vorderen Schornsteinen einer, und ein Mast auf drei Beinen trug die Feuerleitung. 1940 war sie Schulschiff und half, den Rückzug in der Normandie zu decken.
+Paris | seyne | 1912-09-28 | 1914-08-01 | uk 1940-07, scrap 1955
+
+= armour | provence | Battleship, Bretagne class, as rebuilt between the wars | Schlachtschiff, Bretagne-Klasse, nach dem Umbau zwischen den Kriegen | 166 x 26.9 | 1,133 / 1133 | bretagne
+rig Steam turbines, 21 knots | Dampfturbinen, 21 Knoten
+arms 10x34cm 5t2; 14x13.9cm c; 8x7.5cm aa
+? Five turrets on the middle line, so that all ten guns could fire to either side. At Mers el-Kébir she was hit and set on the ground, and later brought to Toulon. | Fünf Türme auf der Mittellinie, sodass alle zehn Geschütze nach jeder Seite feuern konnten. In Mers-el-Kébir wurde sie getroffen und auf Grund gesetzt, später kam sie nach Toulon.
+Provence | lorient | 1913-04-20 | 1915-06 | scut 1942-11-27
+
+= armour | lorraine | Battleship, Bretagne class, with a hangar in place of the middle turret | Schlachtschiff, Bretagne-Klasse, mit Hangar statt des mittleren Turms | 166 x 26.9 | 1,133 / 1133 | bretagne
+rig Steam turbines, 21 knots | Dampfturbinen, 21 Knoten
+arms 8x34cm 4t2; 14x13.9cm c; 8x10cm aa; ~3 planes
+? In the 1930s she gave up her middle turret for a catapult and aircraft. Interned at Alexandria in 1940, she joined the Allies and shelled German positions in the south of France in 1944. | In den 1930er Jahren gab sie den mittleren Turm für Katapult und Flugzeuge her. 1940 in Alexandria festgehalten, schloss sie sich den Alliierten an und beschoss 1944 deutsche Stellungen in Südfrankreich.
+Lorraine | penhoet | 1913-09-30 | 1916-07 | train 1945, scrap 1954
+
+= armour | danton | Battleship, Danton class | Linienschiff, Danton-Klasse | 146.6 x 25.8 | 923 | danton
+rig Steam turbines, 19 knots | Dampfturbinen, 19 Knoten
+arms 4x30.5cm 2t2; 12x24cm 6t2; 16x7.5cm c; 10x4.7cm s; 2x45cm tt
+? Five funnels and two sizes of heavy guns: when these six came into service, the British Dreadnought had already made them old. They served in the Mediterranean and off the Dardanelles. | Fünf Schornsteine und zwei Arten schwerer Geschütze: Als diese sechs in Dienst kamen, waren sie durch die britische Dreadnought schon veraltet. Sie dienten im Mittelmeer und vor den Dardanellen.
+Condorcet | loire | 1909-08-20 | 1911-07-25 | train 1927, lost 1944-08
+Diderot | loire | 1909-04-19 | 1911-08-01 | train 1927, struck 1936
+Mirabeau | lorient | 1909-10-28 | 1911-08-01 | wreck 1919-02-13, struck 1921-10
+Vergniaud | gironde | 1910-04-12 | 1911-09-22 | target 1921-10, scrap 1928
+Voltaire | seyne | 1909-01-16 | 1911-08-01 | train 1927, struck 1935
+
+= armour | patrie | Battleship, République class | Linienschiff, République-Klasse | 135.3 x 24.3 | 766 | republique
+rig Piston engines, 19 knots | Kolbenmaschinen, 19 Knoten
+arms 4x30.5cm 2t2; 12x16.5cm 6t2;6x16.5cm c; 25x4.7cm s; 2x45cm tt
+? The first French battleships of nearly 15,000 tonnes, with their medium guns in twin turrets along the sides. | Die ersten französischen Linienschiffe mit fast 15.000 Tonnen, mit der Mittelartillerie in Doppeltürmen an den Seiten.
+République | brest | 1902-09-04 | 1906-12 | struck 1921-01
+Patrie | seyne | 1903-12-17 | 1906-12 | target 1921-01, struck 1928-01
+
+= armour | democratie | Battleship, Liberté class | Linienschiff, Liberté-Klasse | 133.8 x 24.3 | 769 | liberte
+rig Piston engines, 19 knots | Kolbenmaschinen, 19 Knoten
+arms 4x30.5cm 2t2; 6x19.4cm 6t1;4x19.4cm c; 13x6.5cm s; 10x4.7cm s; 2x45cm tt
+? Like the République, but with larger single guns at the sides. The Liberté blew up at Toulon in 1911, because her old powder had decayed. | Wie die République, aber mit größeren Einzelgeschützen an den Seiten. Die Liberté flog 1911 in Toulon in die Luft, weil sich ihr altes Pulver zersetzt hatte.
+Démocratie | brest | 1904-04-30 | 1908-01 | struck 1921-01
+Justice | seyne | 1904-10-27 | 1908-02 | struck 1922-01
+Liberté | loire | 1905-04-19 | 1908-03 | boom 1911-09-25
+Vérité | gironde | 1907-05-28 | 1908-06 | struck 1922-01
+
+= armour | charlemagne | Battleship, Charlemagne class | Linienschiff, Charlemagne-Klasse | 117.7 x 20.3 | | charlemagne
+rig Piston engines, 18 knots | Kolbenmaschinen, 18 Knoten
+arms 4x30.5cm 2t2; 10x13.9cm c; 8x10cm s; 20x4.7cm s; 4x45cm tt
+? The first French battleships with their heavy guns in pairs, two before and two behind. Thick masts carried guns against torpedo boats. | Die ersten französischen Linienschiffe mit paarweise aufgestellten schweren Geschützen, zwei vorn und zwei hinten. Dicke Masten trugen Geschütze gegen Torpedoboote.
+Charlemagne | brest | 1895-10-17 | 1897-09-12 | struck 1920-06
+Saint-Louis | lorient | 1896-09-02 | 1900-09-15 | train 1919-02, hulk 1920-06
+
+= armour | massena | Battleship | Linienschiff | 112.7 x 20.3 | 667 | massena
+rig Piston engines, 17 knots | Kolbenmaschinen, 17 Knoten
+arms 2x30.5cm 2t1; 2x27.4cm 2t1; 8x13.9cm 8t1; 8x10cm s; 12x4.7cm s; 4x45cm tt
+? Single heavy guns stood at the bow, at the stern and at each side. Old and worn out, she was sunk off Cape Helles as a breakwater for the retreat from Gallipoli. | Einzelne schwere Geschütze standen am Bug, am Heck und an jeder Seite. Alt und verbraucht, wurde sie vor Kap Helles als Wellenbrecher für den Rückzug von Gallipoli versenkt.
+Masséna | loire | 1895-07-24 | 1898-06 | block 1915-11-09
+
+= armour | jaureguiberry | Battleship | Linienschiff | 108.5 x 22.2 | 631 | jaureguiberry
+rig Piston engines, 17 knots | Kolbenmaschinen, 17 Knoten
+arms 2x30.5cm 2t1; 2x27.4cm 2t1; 8x13.9cm 4t2; 4x6.5cm s; 12x4.7cm s; 4x45cm tt
+? The first battleship with small guns in twin turrets. In 1915 she fired on the Turkish positions at the Dardanelles and on Haifa. | Das erste Linienschiff mit kleineren Geschützen in Doppeltürmen. 1915 beschoss sie die türkischen Stellungen an den Dardanellen und Haifa.
+Jauréguiberry | seyne | 1893-10-27 | 1897-01-30 | struck 1920-06
+
+= armour | carnot | Battleship | Linienschiff | 114 x 21.5 | 647 | carnot
+rig Piston engines, 17.8 knots | Kolbenmaschinen, 17,8 Knoten
+arms 2x30.5cm 2t1; 2x27.4cm 2t1; 8x13.9cm 8t1; 4x6.5cm s; 12x4.7cm s; 4x45cm tt
+? One of five battleships built after the same order but each to her own plan. By the First World War she lay in reserve. | Eines von fünf Linienschiffen, die nach derselben Vorgabe, aber jedes nach eigenem Plan gebaut wurden. Im Ersten Weltkrieg lag sie in Reserve.
+Carnot | toulon | 1894-07-12 | 1897-07 | struck 1919-10
+
+= armour | martel | Battleship | Linienschiff | 115.5 x 21.7 | 644 | martel
+rig Piston engines, 18 knots | Kolbenmaschinen, 18 Knoten
+arms 2x30.5cm 2t1; 2x27.4cm 2t1; 8x13.9cm 8t1; 4x6.5cm s; 12x4.7cm s; 4x45cm tt
+? Her sides lean inwards far more than on ships of other navies, and she carried a high flying deck between two thick masts. | Ihre Seiten neigen sich viel stärker nach innen als bei Schiffen anderer Marinen, und zwischen zwei dicken Masten trug sie ein hohes Laufdeck.
+Charles Martel | brest | 1893-08-29 | 1897-06 | struck 1919-10
+
+= armour | henri | Coast defence battleship | Küstenpanzerschiff | 108 x 22.2 | 464 | henri
+rig Piston engines, 17 knots | Kolbenmaschinen, 17 Knoten
+arms 2x27.4cm 2t1; 1x13.9cm 1t1;4x13.9cm c;2x13.9cm s; 12x4.7cm s; 2x45cm tt
+? Her after deck lay almost at the water, to give the guns of enemies nothing to aim at. A small turret fires over a larger one, the first of this kind on a battleship. She shelled Kum Kale in 1915. | Ihr Achterdeck lag fast am Wasser, um den Geschützen der Gegner kein Ziel zu bieten. Ein kleiner Turm schießt über einen größeren hinweg, der erste dieser Art auf einem Linienschiff. 1915 beschoss sie Kum Kale.
+Henri IV | cherbourg | 1899-08-23 | 1903-09 | struck 1920
+
+! italy italy1861
+
+= armour | cavour | Dreadnought battleship, Cavour class | Dreadnought-Schlachtschiff, Cavour-Klasse | 176.1 x 28 | 1,235 / 1235 | an15
+rig Steam turbines, 21.6 knots | Dampfturbinen, 21,6 Knoten
+arms 13x30.5cm 3t3+2t2; 18x12cm c; 14x7.6cm s; 3x45cm tt
+? Thirteen heavy guns in five turrets, of which two fire over the ones beside them. | Dreizehn schwere Geschütze in fünf Türmen, von denen zwei über den Nachbarturm hinwegschießen.
+Leonardo da Vinci | odero | 1911-10-14 | 1914-05-17 | boom 1916-08-02, raised 1919-09, sold 1923
+
+= armour | elena | Battleship, Regina Elena class | Linienschiff, Regina-Elena-Klasse | 144.6 x 22.4 | 764 | elena
+rig Piston engines, 21 knots | Kolbenmaschinen, 21 Knoten
+arms 2x30.5cm 2t1; 12x20.3cm 6t2; 16x7.6cm s; 2x45cm tt
+? Vittorio Cuniberti drew these fast, light battleships and later proposed a ship with heavy guns only, the idea behind the Dreadnought. | Vittorio Cuniberti entwarf diese schnellen, leichten Linienschiffe und schlug später ein Schiff nur mit schweren Geschützen vor, den Gedanken der Dreadnought.
+Regina Elena | spezia | 1904-06-19 | 1907-09-11 | struck 1923-02
+Vittorio Emanuele | castel | 1904-10-12 | 1908-08-01 | struck 1923-04
+Roma | spezia | 1907-04-21 | 1908-12-17 | hulk 1927-09, scrap 1932
+Napoli | castel | 1905-09-10 | 1908-09-01 | struck 1926-09
+
+= armour | bon | Battleship, Ammiraglio di Saint Bon class | Linienschiff, Ammiraglio-di-Saint-Bon-Klasse | 111.8 x 21.1 | 565 | bon
+rig Piston engines, 18 knots | Kolbenmaschinen, 18 Knoten
+arms 4x25.4cm 2t2; 8x15.2cm c; 8x12cm s; 4x45cm tt
+? Small battleships with one mast between two funnels. In the First World War they guarded Venice as floating batteries. | Kleine Linienschiffe mit einem Mast zwischen zwei Schornsteinen. Im Ersten Weltkrieg schützten sie Venedig als schwimmende Batterien.
+Ammiraglio di Saint Bon | venice | 1897-04-29 | 1901-02-01 | struck 1920-06
+Emanuele Filiberto | castel | 1897-09-29 | 1901-09-06 | struck 1920-03
+
+= carrier | miraglia | Seaplane tender | Flugzeugmutterschiff | 121.2 x 15 | 196 | miraglia
+rig Steam turbines, 21 knots | Dampfturbinen, 21 Knoten
+arms 4x10.2cm s; ~20 planes
+? Begun as the train ferry Città di Messina and finished with two hangars and two catapults. In the war she carried spare aircraft to the battleships, and for a long time she was the only ship of the Italian navy built to carry aircraft. | Als Eisenbahnfähre Città di Messina begonnen und mit zwei Hangars und zwei Katapulten vollendet. Im Krieg brachte sie Ersatzflugzeuge zu den Schlachtschiffen, und lange war sie das einzige Schiff der italienischen Marine, das für Flugzeuge gebaut war.
+Giuseppe Miraglia | spezia | 1923-12-20 | 1927 | struck 1950
