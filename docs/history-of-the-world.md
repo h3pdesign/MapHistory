@@ -129,6 +129,10 @@ Paris opens with the link `#paris-3d` and shows the years 1610 to 1789, first 17
 
 `src/paris3d.js` describes the city, `src/europeanModels.js` holds churches, palaces and forts, and `src/cityTown.js` reads the houses and draws the fields. `scripts/city3d.py paris` makes the ground and `scripts/cityhouses.py` the houses and trees (`paris-town.json` and `paris-town.dem`). Another European city can use all of it with `town`, `fields` and `labels:'light'`.
 
+### Light over the cities in 3D
+
+`src/cityLight.js` gives every city morning, day, evening and night, and every hour between them on a slider. The sun stands where it does in the middle of May at the latitude of the city. At dusk windows and street lamps are lit, late at night fewer. The river mirrors its banks near the view, but not on phones. What is lit where is invented. A city can set in its file `hour` (the hour it opens with), `windows` (share of windows lit in the evening) and `lamps` (brightness of street lamps in a year). Apple TV keeps its own light.
+
 ### Dresden in 3D
 
 Dresden opens with the link `#dresden-city-3d`, because `#dresden-3d` belongs to the battle of 1813. It shows the years 1750 to 1944, first 1930, so the city before its destruction in February 1945. Unlike Paris it changes much within its years: ramparts fall, Semper builds two theatres, suburbs and railways grow.

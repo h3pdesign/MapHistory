@@ -22,10 +22,18 @@
 #atlas .cityPeriods button{border:1px solid var(--line)}
 #atlas :is(.citySights,.cityPeriods) button:hover{background:var(--tint)}
 #atlas .cityPeriods [aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
-.cityFoot{position:absolute;left:12px;bottom:12px;width:min(330px,calc(100% - 84px));display:grid;gap:8px;justify-items:start;pointer-events:none}
+.cityFoot{position:absolute;left:12px;bottom:12px;width:min(500px,calc(100% - 84px));display:grid;gap:8px;justify-items:start;pointer-events:none}
 .cityCard,.cityAbout{background:var(--surface);border-radius:12px;box-shadow:var(--floating);padding:14px 16px;line-height:1.45;pointer-events:auto}
-.cityCard{position:relative;width:100%}
+.cityCard{position:relative;width:min(330px,100%)}
 .cityYear{margin:0;padding:5px 11px;border-radius:8px;background:#0d2b35d0;color:#fff;font-size:12px;font-weight:600}
+.cityLine{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cityLight{display:flex;align-items:center;gap:1px;padding:3px;border-radius:17px;background:var(--surface);box-shadow:var(--floating);pointer-events:auto}
+#atlas .cityLight button{display:grid;place-items:center;width:32px;height:28px;padding:0;border:0;border-radius:14px;background:none}
+#atlas .cityLight button:hover{background:var(--tint)}
+#atlas .cityLight button[aria-pressed=true]{background:var(--fill);color:#fff}
+.cityLight svg{width:16px;height:16px}
+.cityLight input{width:92px;height:4px;margin:0 6px;border-radius:2px;background:linear-gradient(90deg,#16224a 14%,#e79a5f 24%,#8fbfe6 36%,#8fbfe6 66%,#e98a4c 79%,#16224a 90%)}
+.cityLight output{min-width:38px;padding:0;background:none;color:var(--text);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
 .cityCard h2,.cityAbout h2{font:600 18px var(--serif);margin:0 34px 4px 0}
 .cityCard p{margin:3px 0 0;font-size:13px}
 .cityCard p:empty{display:none}
@@ -51,6 +59,7 @@
   .cityTime{grid-template-columns:auto auto minmax(0,1fr);gap:8px 12px}
   .cityPeriods{grid-column:1/-1;max-width:none;margin:0 -16px;padding:0 16px}
   .cityAbout,.cityKnown{left:8px;width:calc(100% - 62px)}
+  .cityLight :is(input,output){display:none}
   .cityCard{padding:9px 12px;max-height:180px;overflow:auto}
   .cityCard h2{font-size:16px}
   .cityCard p{font-size:12px}
