@@ -58,7 +58,7 @@ medieval-lewis-chessmen|c|~10
 =#2f5347|gothic|Gold grounds|Goldgründe|1131 to 1411|1131 bis 1411|Behind the saints of Byzantium and Italy shines heaven itself, in leaf gold. In Padua Giotto paints the sky blue instead, and gives his figures weight and grief.|Hinter den Heiligen von Byzanz und Italien leuchtet der Himmel selbst, in Blattgold. In Padua malt Giotto ihn stattdessen blau und gibt seinen Figuren Gewicht und Trauer.
 medieval-our-lady-of-vladimir|p|104|69
 medieval-deesis-mosaic-in-hagia-sophia|f|~400|315
-nicola-pulpit-in-the-pisa-baptistery|v|~465
+nicola-pulpit-in-the-pisa-baptistery|o|465
 cimabue-santa-trinita-maesta|n|385|223
 giovanni-pulpit-of-santandrea|o|455
 giotto-lamentation-of-christ|f|185|200
@@ -142,7 +142,7 @@ riemenschneider-altar-of-the-holy-blood|v|~900
 durer-melencolia-i|s|24|18.5
 durer-the-rhinoceros|s|23.5|29.8
 grunewald-isenheim-altarpiece|n|~500
-stoss-angelic-salutation|v|~372|320
+stoss-angelic-salutation|n|~545|390
 durer-the-four-apostles|n|212.8|152
 cranach-martin-luther|p|~39|26
 altdorfer-the-battle-of-alexander-at-issus|p|158.4|120.3
