@@ -52,19 +52,19 @@ a|2|1607||~|Place Dauphine||poly:2.34196,48.85676 2.34300,48.85655 2.34283,48.85
 a|2|1600||~|Place du Carrousel||rect:2.33270,48.86175,120,110,27
 a|1|1763||~|Place Louis XV (de la Concorde)||rect:2.32120,48.86556,250,170,26
 a|3|1500||~|-||rect:2.34850,48.85026,60,40,37
-a|3|1676||~|-||rect:2.31270,48.85870,120,170,0
+a|3|1688||~|-||circle:2.33709,48.85752,58
 b|2|1612||~|Pavilions of the Place Royale|Pavillons der Place Royale|rect:2.36549,48.85560,166,166,17 - rect:2.36549,48.85560,140,140,17
 b|2|1702||~|Hôtels of the Place Vendôme|Hôtels der Place Vendôme|rect:2.32944,48.86747,176,166,26 - rect:2.32944,48.86747,148,138,26 - rect:2.32944,48.86747,230,16,26
-b|3|1607|1874|~|Houses of the Place Dauphine|Häuser der Place Dauphine|way:2.34191,48.85689 2.34310,48.85667,13+way:2.34191,48.85664 2.34292,48.85607,13
 
 # Buildings that the plan leaves out
+b|1|1608|1813|~|Samaritaine||rect:2.34180,48.85802,13,12,29
 x|1|1511|1762|~|Halle of the Foire Saint-Germain|Halle der Foire Saint-Germain|rect:2.33590,48.85205,125,95,97
 b|1|1163|1877|~|Hôtel-Dieu||way:2.34725,48.85345 2.34860,48.85285,24
 b|1|1600||~|Arsenal||way:2.36260,48.85055 2.36420,48.84965 2.36580,48.84850,18+rect:2.36440,48.85060,90,16,140
 b|1|1612|||Hôpital Saint-Louis||rect:2.36790,48.87395,122,122,42 - rect:2.36790,48.87395,98,98,42
 b|2|1658||~|Hospital of the Salpêtrière|Hospital der Salpêtrière|rect:2.36500,48.83850,150,17,154+rect:2.36330,48.83975,120,17,154+rect:2.36560,48.83800,17,70,154+rect:2.36270,48.84010,17,70,154+rect:2.36470,48.83770,130,15,154
 b|2|1650||~|Convent of the Val-de-Grâce|Kloster Val-de-Grâce|rect:2.34230,48.83975,85,72,113 - rect:2.34230,48.83975,59,46,113
-b|1|1627||~|Sorbonne||rect:2.34325,48.84885,110,75,25 - rect:2.34325,48.84885,84,49,25
+b|1|1627||~|Sorbonne||rect:2.34343,48.84880,48,66,25 - rect:2.34343,48.84880,26,46,25
 t|1|1642|||Chapel of the Sorbonne|Kapelle der Sorbonne|osm:Chapelle Sainte-Ursule
 t|1|1625||~|Port-Royal||rect:2.33860,48.83880,40,18,100
 x|1|1662||~|Gobelins||rect:2.35260,48.83460,90,14,30+rect:2.35190,48.83430,80,14,120
