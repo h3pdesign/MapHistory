@@ -181,10 +181,41 @@ export function fit(line,wide,type,{w,h},taken,gap=2){
   }
   return null
 }
+// Drawn letters, for the time in which the map moves. Text at a new angle and size is drawn anew by the graphics card in every
+// frame, which took ten times as long as all lands and borders where a thousand letters follow the routes of a theme. A
+// letter copied from this sheet costs next to nothing and is only a little softer, until the map rests.
+const CELLS=32,ROWS=40,sheets=new Map(),USUAL=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÄÖÜäöüßé0123456789·–-.,’']
+function drawn(ctx,letter,font,type,halo,colour,dots){
+  const cell=Math.ceil((type*2+4)*dots),name=font+dots
+  let sheet=sheets.get(name)
+  if(!sheet){
+    // Another screen or size of the window needs other sheets.
+    if(sheets.size>7)sheets.clear()
+    const pen=document.createElement('canvas').getContext('2d')
+    Object.assign(pen.canvas,{width:cell*CELLS,height:cell*ROWS})
+    Object.assign(pen,{font,textAlign:'center',textBaseline:'middle',lineJoin:'round',lineWidth:3})
+    sheets.set(name,sheet={pen,places:new Map()})
+  }
+  const {pen,places}=sheet,kind=(halo?'|':' ')+colour,add=sign=>{
+    if(places.has(sign+kind))return
+    if(places.size===CELLS*ROWS){places.clear();pen.setTransform(1,0,0,1,0,0);pen.clearRect(0,0,pen.canvas.width,pen.canvas.height)}
+    const at=places.size
+    places.set(sign+kind,at)
+    pen.setTransform(dots,0,0,dots,(at%CELLS+.5)*cell,(Math.floor(at/CELLS)+.5)*cell)
+    pen[halo?'strokeStyle':'fillStyle']=colour
+    pen[halo?'strokeText':'fillText'](sign,0,0)
+  }
+  // The usual letters of a colour go in at once, because each change of the sheet makes the browser copy it.
+  if(!places.has('a'+kind))USUAL.forEach(add)
+  add(letter)
+  const at=places.get(letter+kind)
+  const size=cell/dots
+  ctx.drawImage(pen.canvas,at%CELLS*cell,Math.floor(at/CELLS)*cell,cell,cell,-size/2,-size/2,size,size)
+}
 // Writes the label along the line, if there is room, and tells whether it did.
 export function writeAlong(ctx,view,taken,line,about,{short,text,colour=about.colour,halo='#fbf5e4',type=10,gap}={}){
   if(line.length<2)return false
-  let font,wide,spot=null
+  let font,wide,tall,spot=null
   // The smallest form with the shortest date comes first: where it finds no room, the other would not either.
   const forms=text?[[text,type]]:[[labelText(about,short,true),Math.min(type,9)],[labelText(about,short),type]]
   for(const [words,high] of forms){
@@ -192,7 +223,7 @@ export function writeAlong(ctx,view,taken,line,about,{short,text,colour=about.co
     const face=`italic 600 ${high}px ${serif}`
     const long=measure(ctx,face,words),found=fit(line,long,high,view,taken,gap)
     if(!found)break
-    text=words;font=face;wide=long;spot=found
+    text=words;font=face;wide=long;tall=high;spot=found
   }
   if(!spot)return false
   const {x,y,angle,bulge,chord,boxes}=spot
@@ -202,7 +233,8 @@ export function writeAlong(ctx,view,taken,line,about,{short,text,colour=about.co
   ctx.save()
   ctx.translate(x,y);ctx.rotate(angle)
   ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round'
-  if(Math.abs(bulge)<2)write(ctx,text,0,0,colour,halo,3)
+  const moving=view.moving||view.passing
+  if(Math.abs(bulge)<2&&!moving)write(ctx,text,0,0,colour,halo,3)
   else{
     // Each letter follows the bend. All halos come first, so that none covers a letter.
     const letters=[...text].map((letter,i,all)=>{
@@ -210,11 +242,13 @@ export function writeAlong(ctx,view,taken,line,about,{short,text,colour=about.co
       return [letter,s,bulge*(1-(2*s/chord)**2),Math.atan(-8*bulge*s/chord**2)]
     })
     ctx.strokeStyle=halo;ctx.lineWidth=3;ctx.fillStyle=colour
-    const {a,b,c,d:e,e:left,f:top}=ctx.getTransform()
+    const {a,b,c,d:e,e:left,f:top}=ctx.getTransform(),dots=length(a,b)
     for(const draw of ['strokeText','fillText'])for(const [letter,s,d,turn] of letters){
+      if(letter===' ')continue
       const cos=Math.cos(turn),sin=Math.sin(turn)
       ctx.setTransform(a*cos+c*sin,b*cos+e*sin,c*cos-a*sin,e*cos-b*sin,a*s+c*d+left,b*s+e*d+top)
-      ctx[draw](letter,0,0)
+      if(moving)drawn(ctx,letter,font,tall,draw==='strokeText',draw==='strokeText'?halo:colour,Math.round(dots*100)/100)
+      else ctx[draw](letter,0,0)
     }
   }
   ctx.restore()
