@@ -1,0 +1,157 @@
+# Tehran from the Safavid wall to today.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+# Built-up ground, water and streets
+g|9|1554|1870|~|-||poly:51.410803,35.681852 51.418000,35.686169 51.425751,35.685450 51.431840,35.683651 51.432947,35.677805 51.431840,35.671510 51.425751,35.668363 51.415786,35.667913 51.409142,35.670161 51.408035,35.676007
+g|9|1868|1932|~|-||poly:51.410803,35.701637 51.419107,35.701637 51.425751,35.701188 51.435715,35.698490 51.444573,35.693094 51.447341,35.686799 51.446788,35.676906 51.445127,35.669712 51.439037,35.664316 51.430179,35.659819 51.412464,35.660269 51.403606,35.660718 51.395856,35.666114 51.391427,35.671510 51.390873,35.679604 51.392534,35.688597 51.396963,35.693993 51.403606,35.698490
+g|9|1925|1955|~|-||poly:51.380355,35.712879 51.455645,35.712879 51.455645,35.657121 51.380355,35.657121
+g|9|1955|||-||built:tehran_today,30
+r|3|1600||~|-||net:51.410803,35.681852 51.418000,35.686169 51.425751,35.685450 51.431840,35.683651 51.432947,35.677805 51.431840,35.671510 51.425751,35.668363 51.415786,35.667913 51.409142,35.670161 51.408035,35.676007
+r|3|1870||~|-||net:51.410803,35.701637 51.419107,35.701637 51.425751,35.701188 51.435715,35.698490 51.444573,35.693094 51.447341,35.686799 51.446788,35.676906 51.445127,35.669712 51.439037,35.664316 51.430179,35.659819 51.412464,35.660269 51.403606,35.660718 51.395856,35.666114 51.391427,35.671510 51.390873,35.679604 51.392534,35.688597 51.396963,35.693993 51.403606,35.698490 - poly:51.410803,35.681852 51.418000,35.686169 51.425751,35.685450 51.431840,35.683651 51.432947,35.677805 51.431840,35.671510 51.425751,35.668363 51.415786,35.667913 51.409142,35.670161 51.408035,35.676007
+r|3|1930||~|-||net:51.380355,35.712879 51.455645,35.712879 51.455645,35.657121 51.380355,35.657121 - poly:51.410803,35.681852 51.418000,35.686169 51.425751,35.685450 51.431840,35.683651 51.432947,35.677805 51.431840,35.671510 51.425751,35.668363 51.415786,35.667913 51.409142,35.670161 51.408035,35.676007 - poly:51.410803,35.701637 51.419107,35.701637 51.425751,35.701188 51.435715,35.698490 51.444573,35.693094 51.447341,35.686799 51.446788,35.676906 51.445127,35.669712 51.439037,35.664316 51.430179,35.659819 51.412464,35.660269 51.403606,35.660718 51.395856,35.666114 51.391427,35.671510 51.390873,35.679604 51.392534,35.688597 51.396963,35.693993 51.403606,35.698490
+r|2|1920|||-||net:main
+e|3|1935|||-||net:rail
+w|0|1554|1868||Wall of Shah Tahmasp|Mauer des Schahs Tahmasp|line:51.410803,35.681852 51.414678,35.686169 51.421875,35.685899 51.425751,35.685450 51.431840,35.683651 51.432947,35.677805 51.431840,35.671510 51.425751,35.668363 51.415786,35.667913 51.409142,35.670161 51.408035,35.676007 51.410803,35.681852|With 114 towers, one for each surah of the Quran. The line is simplified.|Mit 114 Türmen, einem für jede Sure des Korans. Der Verlauf ist vereinfacht.
+w|0|1868|1932|~|Wall of Naser al-Din Shah|Mauer Naser ad-Din Schahs|line:51.410803,35.701637 51.419107,35.701637 51.425751,35.701188 51.435715,35.698490 51.444573,35.693094 51.447341,35.686799 51.446788,35.676906 51.445127,35.669712 51.439037,35.664316 51.430179,35.659819 51.412464,35.660269 51.403606,35.660718 51.395856,35.666114 51.391427,35.671510 51.390873,35.679604 51.392534,35.688597 51.396963,35.693993 51.403606,35.698490 51.410803,35.701637|Rampart and ditch with twelve gates after the example of Paris, pulled down around 1932. The line is simplified.|Wall und Graben mit zwölf Toren nach dem Vorbild von Paris, um 1932 abgetragen. Der Verlauf ist vereinfacht.
+f|0|1554|1925|~|Citadel (Arg)|Zitadelle (Arg)|poly:51.418000,35.685540 51.423315,35.685360 51.423536,35.678525 51.418443,35.678345
+j|0|1554|||Bazaar|Basar|l:51.421875,35.675557
+j|1|1554|||Oudlajan||l:51.427411,35.680953
+j|1|1554|||Sangelaj||l:51.414678,35.679154
+j|1|1554|||Chaleh Meydan||l:51.427411,35.673309
+j|1|1868|||Dowlat||l:51.421322,35.691295
+j|1|1868|||Lalezar||l:51.421875,35.693993
+x|1|1935|||Railway station|Bahnhof|l:51.398070,35.657571
+x|1|1951|1979||Embassy of the United States|Botschaft der USA|l:51.423536,35.707933|Occupied on 4 November 1979.|Am 4. November 1979 besetzt.
+r|1|1868|||Valiasr Street (Pahlavi)|Valiasr-Straße (Pahlavi)|road:ولی عصر+road:ولیعصر
+r|1|1868|||Lalezar Street|Lalezar-Straße|road:لاله زار
+r|1|1934|||Enqelab Street (Shah Reza)|Enqelab-Straße (Schah Reza)|road:انقلاب اسلامی+road:انقلاب
+# Dated buildings, squares and parks: years from Wikidata, outlines from OpenStreetMap
+t|1|1943|||Soviet embassy, conference of 1943|Sowjetische Botschaft, Konferenz von 1943|at:51.414051,35.698666,2326
+b|0|1779|||Golestan Palace|Golestanpalast|l:51.42028,35.67972
+x|0|1934|||University of Tehran|Universität Teheran|at:51.395009,35.704217,2264
+x|1|1937|||National Museum of Iran|Iranisches Nationalmuseum|l:51.41461,35.68704
+x|0|1977|||Tehran Museum of Contemporary Art|Teheraner Museum für Zeitgenössische Kunst|at:51.390488,35.71121,4769
+x|0|1962|2017||Plasco Building|Passage Plasko|l:51.42083,35.69472
+b|1|1937|||Marble Palace|Marmorpalast|at:51.401986,35.689046,1419
+x|1|1851|||Dar ul-Funun|Dar al-Fonun|l:51.42192,35.68375
+t|0|1970|||Saint Sarkis Cathedral|Sankt Sarkis Kathedrale|at:51.415101,35.71494,554
+t|1|1824|||Shah Mosque||at:51.421559,35.67608,4785
+s|0|1934|||Shahid Shiroudi Stadium|Shahid-Shiroudi-Stadion|at:51.427993,35.71079,10826
+s|0|1972|||City Theater of Tehran|Schahr-Theater|at:51.405607,35.700128,2281
+s|1|1967|||Vahdat Hall|Talar-e Rudaki|at:51.411022,35.699402,3859
+o|1|1966|||Laleh Park|Laleh-Park|at:51.3929,35.711441,263025
+x|1|1868|1947||Dowlat Tekiyeh||l:51.42061,35.67850
+x|1|1955|||Treasury of National Jewels||at:51.419289,35.693148,2541
+b|1|1867|||Shams-ol-Emareh||at:51.421993,35.678957,561
+o|1|1951|||City Park|Park-e Schahr|at:51.41375,35.683196,239032
+x|1|1912|||Abgineh Museum of Tehran|Iranisches Museum für Glas und Keramik|at:51.415092,35.693431,432
+t|1|1884|||Sepahsalar Mosque||at:51.432949,35.688527,1693
+a|1|1867|||Toopkhaneh Square|Tupchaneh-Platz|l:51.42150,35.68569
+x|1|1932|||Prison of the SAVAK|Gefängnis des SAVAK|at:51.418864,35.687153,2425
+t|1|1662|||Jameh Mosque of Tehran||l:51.42433,35.67519
+t|1|1938|||Saint Mary Armenian Church|Kirche der Heiligen Muttergottes|at:51.414846,35.695748,487
+x|0|1906|||Baharestan, first parliament|Baharestan, erstes Parlament|at:51.433369,35.69032,3199
+t|1|1965|||Abrishami Synagogue|Abrischami-Synagoge|at:51.403933,35.712363,1240
+n|1|1855|||Dulab Cemetery||at:51.47042,35.6759,63938
+n|1|1855|||Polish War Cemetery||at:51.47042,35.6759,63938
+t|1|1936|||Cathedral of the Consolata|Kathedrale der Consolata|at:51.408592,35.696857,637
+t|1|1950|||Saint Joseph Cathedral|Kathedrale St. Josef|at:51.421684,35.704762,639
+o|1|1807|||Negarestan Garden||at:51.432793,35.694506,13772
+t|1|1966|||Saint Abraham Church||at:51.386866,35.703451,267
+t|1|1876|||Saint Peter Church|St. Peter|at:51.414953,35.691672,287
+b|1|1801|||Moshir al-Dawla Mansion||at:51.422707,35.696345,624|19th century, source gives no year|19. Jahrhundert, Quelle nennt kein Jahr
+t|1|1945|||Saint Nicholas Church||at:51.426007,35.708135,256
+t|1|1951|||Saint Mary Greek Church||at:51.426041,35.70675,249
+t|1|1986|||Saint Vartan Church|Wartananz-Kirche|at:51.454041,35.720124,629
+t|1|1768|||Saints Thaddeus and Bartholomew Church|St. Thaddäus und Bartholomäus|at:51.427555,35.670396,177
+x|1|2010|||Javadieh Bridge||l:51.39250,35.65806
+x|1|1946|||Tehran Courthouse||at:51.418539,35.681629,4462
+n|1|1855|||Sar-e Qabr-e Agha Mausoleum||l:51.42850,35.66550
+t|1|1790|||Saint George Armenian Church|Armenische Kirche St. Georg|at:51.412103,35.673827,620
+b|2|1900|||Moghadam House||at:51.404748,35.686923,452
+o|2|1965|||Daneshju Park||at:51.406346,35.70043,28758
+t|2|1917|||Adrian Temple||at:51.413893,35.695676,211
+x|2|1990|||Sepehr Tower||at:51.427359,35.706191,1222
+t|2|1945|||Fakhr al-Dawla Mosque||at:51.4372,35.698158,392
+t|2|1846|||Haj Rajab Ali Mosque||at:51.412788,35.677475,347
+t|2|1854|||Sheikh Abdolhossein Mosque||at:51.419225,35.674737,515
+t|2|1801|||Seyyed Azizollah Mosque||at:51.422108,35.675121,856|19th century, source gives no year|19. Jahrhundert, Quelle nennt kein Jahr
+x|2|1926|1960||Telegraph Office Building||l:51.42156,35.68511
+a|2|1930|||Hasan Abad Square|Hasan Ābād|at:51.410138,35.686123,6142
+t|2|1893|||Majd al-Dawla Mosque||at:51.412628,35.686186,4263
+n|2|1902|||Najmabadi Mausoleum||l:51.40597,35.69147
+x|2|1875|1927||Imperial Bank Building||l:51.42306,35.68611
+t|2|1599|||Agha Mahmud Mosque||at:51.425851,35.678241,1010
+t|2|1893|||Nizam al-Dawla Mosque||at:51.424369,35.684432,545
+n|2|1799|||Imamzadeh Pir Ata||l:51.42792,35.67872
+t|2|1871|||Haj Qanbar Ali Khan Mosque||l:51.43158,35.67867
+b|2|1878|||Masudiyeh Mansion||at:51.428532,35.689088,325
+a|2|1901|||Hafte Tir Square||at:51.425947,35.716169,5771|20th century, source gives no year|20. Jahrhundert, Quelle nennt kein Jahr
+a|2|1945|||Imam Hossein Square||at:51.448184,35.702025,8328
+b|2|1798|1920||Qajar Palace||l:51.44822,35.72886
+a|2|1901|||Shohada Square||l:51.44731,35.68964|20th century, source gives no year|20. Jahrhundert, Quelle nennt kein Jahr
+w|2|1868|1932||Qazvin Gate (Naser Wall)||l:51.39458,35.67522
+w|2|1847|||Mohammadiyeh Gate||l:51.41708,35.66964
+t|2|1959|||Saint Thomas Church|Thomaskirche|at:51.393721,35.719071,1564
+x|2|1901|||Tafazzoli House||l:51.39878,35.70442|20th century, source gives no year|20. Jahrhundert, Quelle nennt kein Jahr
+x|2|1956|||Ali Shariati House||l:51.38453,35.71242
+x|2|1959|||Bank Melli Iran||at:51.399628,35.700657,421
+o|2|2011|||Velayat Park||l:51.38139,35.64556
+b|2|1801|||Teymurtash House||at:51.385198,35.690645,542|19th century, source gives no year|19. Jahrhundert, Quelle nennt kein Jahr
+n|2|1631|||Imamzadeh Masum||l:51.37519,35.67022
+a|2|1901|||Rah Ahan Square||at:51.397991,35.659262,2781|20th century, source gives no year|20. Jahrhundert, Quelle nennt kein Jahr
+o|2|1997|||Razi Park||l:51.39111,35.67083
+t|2|1820|1948||Citadel Mosque||l:51.41850,35.67960
+b|2|1801|||Haft Tan House||at:51.423228,35.672291,952|19th century, source gives no year|19. Jahrhundert, Quelle nennt kein Jahr
+b|2|1906|||Nasir al-Din Mirza House||at:51.419446,35.683165,311
+n|2|1497|||Imamzadeh Zeid||l:51.42006,35.67486
+s|2|1957|||Shohadaye Hafte Tir Arena||at:51.416091,35.684886,2438
+b|2|1930|||Saleh House||at:51.409273,35.691819,302
+b|2|1801|||Dabir al-Molk House||at:51.43557,35.68235,678|19th century, source gives no year|19. Jahrhundert, Quelle nennt kein Jahr
+b|2|1837|||Qavam al-Dawla Mansion||at:51.434394,35.683458,431
+b|2|1801|||Ettehadieh House (Lalehzar)||at:51.421938,35.691162,399|19th century, source gives no year|19. Jahrhundert, Quelle nennt kein Jahr
+x|2|1923|1968||Tehran Municipality Building||l:51.42142,35.68633
+n|2|1201|||Imamzadeh Yahya||l:51.43486,35.67772|13th century, source gives no year|13. Jahrhundert, Quelle nennt kein Jahr
+a|2|1801|||Moniriyeh Square||l:51.40161,35.68114|19th century, source gives no year|19. Jahrhundert, Quelle nennt kein Jahr
+b|2|1931|||Professor Adl House||at:51.403514,35.688524,535
+b|2|1801|||Minaei House||at:51.402853,35.683324,393|19th century, source gives no year|19. Jahrhundert, Quelle nennt kein Jahr
+b|2|1955|||Fazel Araghi House||at:51.417439,35.700603,419
+x|2|1920|||Shahriar Fariborz House||at:51.416103,35.697357,328
+x|2|1901|||Hushang Ebtehaj House||at:51.420557,35.700159,269|20th century, source gives no year|20. Jahrhundert, Quelle nennt kein Jahr
+a|2|1934|||Ferdowsi Square||l:51.41906,35.70156
+n|2|1481|||Imamzadeh Ismail||l:51.42875,35.67278
+x|2|1901|||Lashgarnevis House||l:51.42589,35.68286|20th century, source gives no year|20. Jahrhundert, Quelle nennt kein Jahr
+x|2|1854|||Imam Jomeh House||at:51.423824,35.682339,395
+b|2|1801|||Aziz al-Soltan House||l:51.42500,35.69181|19th century, source gives no year|19. Jahrhundert, Quelle nennt kein Jahr
+b|2|1801|||Sadeq Hedayat House||at:51.424566,35.69955,328|19th century, source gives no year|19. Jahrhundert, Quelle nennt kein Jahr
+b|2|1901|||Moin al-Tojar House||at:51.423523,35.689714,143|20th century, source gives no year|20. Jahrhundert, Quelle nennt kein Jahr
+a|2|1901|||Palestine Square||l:51.40357,35.706448|20th century, source gives no year|20. Jahrhundert, Quelle nennt kein Jahr
+b|3|1950|||Thomas Thomasian House||at:51.420577,35.705789,205
+s|3|1901|||Ministry of Interior Main Hall||at:51.402019,35.719905,2489|20th century, source gives no year|20. Jahrhundert, Quelle nennt kein Jahr
+b|3|1940|||Amir Khosrow Afshar House||at:51.427882,35.70461,210
+x|3|1940|||Malek osh-Shoara Bahar House||at:51.427897,35.708077,200
+b|3|1874|||Eshratabad Palace||l:51.44169,35.70942
+x|3|1901|||Rajai House||l:51.43806,35.68992|20th century, source gives no year|20. Jahrhundert, Quelle nennt kein Jahr
+w|3|1868|1932||Shah Abdol-Azim Gate (Naser Wall)||l:51.43094,35.66039
+w|3|1868|1932||Yusef Abad Gate||l:51.41286,35.70131
+w|3|1868|1932||Dulab Gate (Naser Wall)||l:51.44636,35.67886
+x|3|1974|2019||Gisha Bridge||l:51.38139,35.72500
+s|3|2010|||Eyvan-e Shams Hall||at:51.395287,35.72513,1581
+b|3|1921|||Ettehadieh House (Vesal Shirazi Street)||at:51.398863,35.70627,510
+s|3|1940|||Boulevard Cinema||at:51.392045,35.70721,259
+t|3|1973|||Zargarian Synagogue||at:51.389533,35.707202,206
+x|3|1970|||Saman Twin Towers||at:51.398738,35.709827,625
+a|3|1901|||Razi Square||l:51.39583,35.66694|20th century, source gives no year|20. Jahrhundert, Quelle nennt kein Jahr
+a|3|1901|||Hor Square||l:51.39286,35.68817|20th century, source gives no year|20. Jahrhundert, Quelle nennt kein Jahr
+o|3|1882|||Shah Garden||l:51.38786,35.68472
+s|3|1964|||Sangelaj Theater||at:51.410043,35.681467,626
+b|3|1894|||Mostowfi House||at:51.41463,35.676526,527
+n|3|1585|||Imamzadeh Naser al-Din||l:51.41606,35.67219
+x|3|1801|2000||Tehran Arsenal||l:51.41917,35.68472|19th century, source gives no year|19. Jahrhundert, Quelle nennt kein Jahr
+n|3|1801|||Imamzadeh Vali||l:51.41892,35.67556|19th century, source gives no year|19. Jahrhundert, Quelle nennt kein Jahr
+a|3|1853|||Sabzeh Square||at:51.419958,35.677339,3036
+x|3|1936|||Bank Melli Water Tower||l:51.41694,35.69192
+b|3|1893|||Nasir al-Dawla Mansion||at:51.434469,35.681364,382
+t|3|1886|||Memarbashi Mosque||at:51.435564,35.679021,692
+x|3|1936|||Shahrbani Palace||at:51.417571,35.687598,6379
+s|3|1933|||Nader Cinema||at:51.422029,35.689822,1724
+b|3|1801|||Fakhr al-Molk House||at:51.433604,35.68217,205|19th century, source gives no year|19. Jahrhundert, Quelle nennt kein Jahr

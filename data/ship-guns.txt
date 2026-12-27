@@ -42,6 +42,35 @@
 @clowes2 https://archive.org/details/royalnavyhistory02clowuoft William Laird Clowes, The Royal Navy, vol. 2, gun establishment of 1677
 @james2 https://archive.org/details/navalhistoryofgr02jameuoft William James, The Naval History of Great Britain, vol. 2, p. 51, guns of the Spanish ships taken at Cape St Vincent
 @tuxen https://archive.org/details/dendanskeognorsk00tuxe J. C. Tuxen, Den danske og norske Sømagt, 1875
+@hw-dreadnought https://www.historyofwar.org/articles/weapons_HMS_Dreadnought.html History of War, HMS Dreadnought
+@hw-majestic https://www.historyofwar.org/articles/weapons_HMS_Majestic.html History of War, HMS Majestic
+@hw-canopus https://www.historyofwar.org/articles/weapons_HMS_Canopus.html History of War, HMS Canopus
+@hw-triumph https://www.historyofwar.org/articles/weapons_HMS_Triumph.html History of War, HMS Triumph
+@hw-sydney https://www.historyofwar.org/articles/weapons_HMAS_Sydney.html History of War, HMAS Sydney
+@hw-emden https://www.historyofwar.org/articles/weapons_SMS_Emden.html History of War, SMS Emden
+@hw-konigsberg https://www.historyofwar.org/articles/weapons_SMS_Konigsberg.html History of War, SMS Königsberg
+@hw-magdeburg https://www.historyofwar.org/articles/weapons_SMS_Magdeburg.html History of War, SMS Magdeburg
+@hw-hindenburg https://www.historyofwar.org/articles/weapons_SMS_Hindenburg.html History of War, SMS Hindenburg
+@hw-blucher https://www.historyofwar.org/articles/weapons_SMS_Blucher.html History of War, SMS Blücher
+@hw-nevada https://www.historyofwar.org/articles/weapons_USS_Nevada.html History of War, USS Nevada
+@hw-arizona https://www.historyofwar.org/articles/weapons_USS_Arizona.html History of War, USS Arizona
+@hw-nc https://www.historyofwar.org/articles/weapons_USS_North_Carolina_BB55.html History of War, USS North Carolina
+@hw-sd https://www.historyofwar.org/articles/weapons_USS_Alabama_BB60.html History of War, USS Alabama
+@hw-alaska https://www.historyofwar.org/articles/weapons_USS_Alaska_CB1.html History of War, USS Alaska
+@hw-brooklyn https://www.historyofwar.org/articles/weapons_USS_Brooklyn_CL40.html History of War, USS Brooklyn
+@hw-wichita https://www.historyofwar.org/articles/weapons_USS_Wichita_CA45.html History of War, USS Wichita
+@hw-baltimore https://www.historyofwar.org/articles/weapons_USS_Baltimore_CA68.html History of War, USS Baltimore
+@hw-shoho https://www.historyofwar.org/articles/weapons_shoho.html History of War, Shoho
+@hw-ryujo https://www.historyofwar.org/articles/weapons_ryujo.html History of War, Ryujo
+@hw-hosho https://www.historyofwar.org/articles/weapons_hosho.html History of War, Hosho
+@hw-junyo https://www.historyofwar.org/articles/weapons_junyo.html History of War, Junyo
+@hw-taiho https://www.historyofwar.org/articles/weapons_taiho.html History of War, Taiho
+@hw-shinano https://www.historyofwar.org/articles/weapons_shinano.html History of War, Shinano
+@npoltava https://www.navypedia.org/ships/russia/ru_bb_poltava.htm Navypedia, Poltava class
+@nvaryag http://www.navypedia.org/ships/russia/ru_cr_varyag.htm Navypedia, Varyag
+@nniels http://www.navypedia.org/ships/denmark/dk_bb_niels_iuel.htm Navypedia, Niels Iuel
+@nwepotemkin https://www.newworldencyclopedia.org/entry/Russian_battleship_Potemkin New World Encyclopedia, Russian battleship Potemkin
+@averof https://averof.hellenicnavy.gr/en/battleship-g-averof/history/launching-and-extra-features/ Hellenic Navy, the Georgios Averof
 < england line | 1660 | 1699 | 100 | clowes2 | 26x42pdr lower;28x18pdr middle;44x6pdr upper;2x3pdr ends
 < england line | 1660 | 1699 | 90 | clowes2 | 26x32pdr lower;26x18pdr middle;36x6pdr upper;2x3pdr ends
 < england line | 1660 | 1699 | 70 | clowes2 | 26x32pdr lower;26x12pdr upper;14x6pdr ends;4x3pdr ends
@@ -488,3 +517,50 @@ krona-1676 | | | 1676 | tuxen | 34x36/30/24/12pdr lower;36x24pdr middle;36x12pdr
 fredericus-iv elephant-1710 | | | 1709 | tuxen | ?x36pdr lower
 dannebroge justitia tre-lover-1710 prinds-christian-1710 sophia-hedevig wenden dronning-louisa haffru beskjermer ebenetzer | | | 1709 | tuxen | ?x24pdr lower
 santisima-trinidad-1797 | Four-decked ship of the line, 136 guns | Vierdecker-Linienschiff, 136 Kanonen | 1797 | james2 | 30x36libra lower;32x18libra middle;32x12libra upper;32x8libra spar
+~dreadnought | Dreadnought, the first of her kind | Dreadnought, das erste Schiff dieser Art | 1906 | hw-dreadnought | 10x12in 5t2;24x12pdr s;5x18in tt
+~majestic | Majestic-class battleship | Linienschiff der Majestic-Klasse | 1895 | hw-majestic | 4x12in 2t2;12x6in c;16x12pdr s;5x18in tt
+~canopus | Canopus-class battleship | Linienschiff der Canopus-Klasse | 1899 | hw-canopus | 4x12in 2t2;12x6in c;10x12pdr s;4x18in tt
+~triumph | Swiftsure-class battleship | Linienschiff der Swiftsure-Klasse | 1904 | hw-triumph | 4x10in 2t2;14x7.5in c;14x14pdr s;2x18in tt
+sydney | Chatham-class light cruiser | Leichter Kreuzer der Chatham-Klasse | 1913 | hw-sydney | 8x6in s;2x21in tt
+goeben | Moltke-class battlecruiser | Großer Kreuzer der Moltke-Klasse | 1914 | an14 | 10x28cm 5t2;12x15cm c;4x50cm tt
+~emden08 | Dresden-class light cruiser | Kleiner Kreuzer der Dresden-Klasse | 1909 | hw-emden | 10x10.5cm s;8x5cm s;2x45cm tt
+konigsberg-1907 | Königsberg-class light cruiser of 1905 | Kleiner Kreuzer der Königsberg-Klasse von 1905 | 1907 | hw-konigsberg | 10x10.5cm s;8x5cm s;2x45cm tt
+~magdeburg | Magdeburg-class light cruiser | Kleiner Kreuzer der Magdeburg-Klasse | 1912 | hw-magdeburg | 12x10.5cm s;2x50cm tt
+~hindenburg | Derfflinger-class battlecruiser | Großer Kreuzer der Derfflinger-Klasse | 1917 | hw-hindenburg | 8x30.5cm 4t2;14x15cm c;4x8.8cm aa;4x60cm tt
+~blucher | Large armoured cruiser, single ship | Großer Panzerkreuzer, Einzelschiff | 1910 | hw-blucher | 12x21cm 6t2;8x15cm c;16x8.8cm s;4x45cm tt
+~maine | Second-class battleship, single ship | Linienschiff zweiter Klasse, Einzelschiff | 1895 | danfs | 4x10in 2t2;6x6in s
+~olympia | Protected cruiser, single ship | Geschützter Kreuzer, Einzelschiff | 1895 | danfs | 4x8in 2t2;10x5in s
+~texas | New York-class battleship | Schlachtschiff der New-York-Klasse | 1914 | danfs | 10x14in 5t2;21x5in c;4x21in tt
+~nevada | Nevada-class battleship | Schlachtschiff der Nevada-Klasse | 1916 | hw-nevada | 10x14in 2t3+2t2;21x5in c;2x21in tt
+~arizona | Pennsylvania-class battleship | Schlachtschiff der Pennsylvania-Klasse | 1916 | hw-arizona | 12x14in 4t3;22x5in c;2x21in tt
+~northcarolina | North Carolina-class battleship | Schlachtschiff der North-Carolina-Klasse | 1941 | hw-nc | 9x16in 3t3;20x5in 10t2
+~southdakota | South Dakota-class battleship | Schlachtschiff der South-Dakota-Klasse | 1942 | hw-sd | 9x16in 3t3;20x5in 10t2
+~alaska | Alaska-class large cruiser | Großer Kreuzer der Alaska-Klasse | 1944 | hw-alaska | 9x12in 3t3;12x5in 6t2;56x40mm aa
+~brooklyn | Brooklyn-class light cruiser | Leichter Kreuzer der Brooklyn-Klasse | 1938 | hw-brooklyn | 15x6in 5t3;8x5in aa
+~wichita | Heavy cruiser, single ship | Schwerer Kreuzer, Einzelschiff | 1939 | hw-wichita | 9x8in 3t3;8x5in aa
+~baltimore | Baltimore-class heavy cruiser | Schwerer Kreuzer der Baltimore-Klasse | 1943 | hw-baltimore | 9x8in 3t3;12x5in 6t2;48x40mm aa
+juneau | Atlanta-class light cruiser | Leichter Kreuzer der Atlanta-Klasse | 1942 | danfs | 16x5in 8t2;8x21in tt
+indianapolis | Portland-class heavy cruiser | Schwerer Kreuzer der Portland-Klasse | 1942 | danfs | 9x8in 3t3;8x5in aa
+~lexington | Lexington-class aircraft carrier | Flugzeugträger der Lexington-Klasse | 1927 | danfs | 8x8in 4t2;12x5in aa;~78 planes
+~shokaku | Shokaku-class aircraft carrier | Flugzeugträger der Shōkaku-Klasse | 1944 | oni222 | 16x12.7cm 8t2;~72 planes
+~shoho | Zuiho-class light aircraft carrier | Leichter Flugzeugträger der Zuihō-Klasse | 1942 | hw-shoho | 8x12.7cm 4t2;~30 planes
+~ryujo | Light aircraft carrier, single ship | Leichter Flugzeugträger, Einzelschiff | 1941 | hw-ryujo | 8x12.7cm 4t2;22x25mm aa;48 planes
+~hosho | Light aircraft carrier, single ship | Leichter Flugzeugträger, Einzelschiff | 1922 | hw-hosho | 4x5.5in s;2x3in aa;21 planes
+~junyo | Junyo-class aircraft carrier | Flugzeugträger der Junyō-Klasse | 1942 | hw-junyo | 12x12.7cm 6t2;24x25mm aa;53 planes
+~taiho | Aircraft carrier, single ship | Flugzeugträger, Einzelschiff | 1944 | hw-taiho | 12x10cm 6t2;51x25mm aa;~60 planes
+~shinano | Aircraft carrier, single ship | Flugzeugträger, Einzelschiff | 1944 | hw-shinano | 16x12.7cm 8t2;145x25mm aa;47 planes
+mutsu | Nagato-class battleship | Schlachtschiff der Nagato-Klasse | 1942 | oni41 | 8x16in 4t2;8x12.7cm aa
+takao | Takao-class heavy cruiser | Schwerer Kreuzer der Takao-Klasse | 1942 | oni41 | 10x20.3cm 5t2
+~potemkin | Battleship, single ship | Linienschiff, Einzelschiff | 1905 | nwepotemkin | 4x12in 2t2;16x6in c;14x75mm s;5x15in tt
+~petropavlovsk | Poltava-class battleship | Linienschiff der Poltawa-Klasse | 1899 | npoltava | 4x12in 2t2;8x15.2cm 4t2+4t1;2x45cm tt;4x38.1cm tt
+~varyag | Protected cruiser, single ship | Geschützter Kreuzer, Einzelschiff | 1901 | nvaryag | 12x15.2cm s;12x75mm s;6x38.1cm tt
+~viribus | Tegetthoff-class battleship | Schlachtschiff der Tegetthoff-Klasse | 1912 | an14 | 12x30.5cm 4t3;12x15cm c
+~averof | Armoured cruiser, single ship | Panzerkreuzer, Einzelschiff | 1911 | averof | 4x23.4cm 2t2;8x19cm 4t2;14x75mm s;3x45cm tt
+~nielsjuel | Coast defence ship, single ship | Küstenpanzerschiff, Einzelschiff | 1923 | nniels | 10x14.9cm s;4x57mm aa;2x45cm tt
+~veneto | Littorio-class battleship | Schlachtschiff der Littorio-Klasse | 1940 |  | 9x38.1cm 3t3;12x15.2cm 4t3;12x9cm aa
+~richelieu | Richelieu-class battleship | Schlachtschiff der Richelieu-Klasse | 1940 |  | 8x38cm 2t4;9x15.2cm 3t3;12x10cm aa
+~dunkerque | Dunkerque-class battleship | Schlachtschiff der Dunkerque-Klasse | 1937 |  | 8x33cm 2t4;16x13cm 3t4+2t2
+nelson | Nelson-class battleship | Schlachtschiff der Nelson-Klasse | 1927 | kbismarck | 9x16in 3t3;12x6in 6t2
+~repulse | Renown-class battlecruiser | Schlachtkreuzer der Renown-Klasse | 1941 | renown | 6x15in 3t2;12x4in s;8x4in aa
+~belfast | Edinburgh-class light cruiser | Leichter Kreuzer der Edinburgh-Klasse | 1939 |  | 12x6in 4t3;12x4in 6t2;6x21in tt
+illustrious-1940 | Illustrious-class aircraft carrier | Flugzeugträger der Illustrious-Klasse | 1940 |  | 16x4.5in 8t2;~36 planes

@@ -249,6 +249,12 @@ const history={},classes=[]
   }
   if(lost.size)fail('No such boats: '+[...lost.keys()])
 }
+// Large warships that fought in none of the battles above. They come last, so a ship with the same name keeps its address.
+for(const h of hand.filter(h=>h.key.startsWith('steel:'))){
+  h.done=true
+  const name=h.key.slice(6),id=used.has(slug(name))?slug(name)+'-'+h.year:slug(name),[kind,flag]=h.model,model={model:'battle',kind,flag,...(flag==='white'&&{jack:'jack'})}
+  add(id,{n:h.name||[name,name],c:h.country,k:h.kind,y:h.year,p:pictureOf(model)},{...facts(h),steel:true,size:steelSize(kind)||fail('No class '+kind),model,...typeOf(id,kind)})
+}
 const idle=[...exact].filter(([,e])=>!exactUsed.has(e)).map(([id])=>id)
 if(idle.length)console.warn('Types without a ship:',idle.join(' '))
 const open=hand.filter(h=>!h.done)
