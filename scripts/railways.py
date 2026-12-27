@@ -472,7 +472,9 @@ index={'mid':[],'near':[],'stations':[]}
 far=collections.defaultdict(list)
 for (s,o),(opened,last,closed,names,notes,by) in links.items():
     if notes&(MAIN|SECOND) or opened<=1870:far[opened,last,0,('',''),notes&(MAIN|SECOND),0].append([cells[s],cells[o]])
-print('far',write(out/'map.json',join(far,.03),50))
+# Pieces shorter than a dot on the screen are left out, which keeps the file that every map loads small.
+long=lambda key,p:length(p)>=(3 if key[4]&MAIN else 5)
+print('far',write(out/'map.json',{k:[c for c in p if long(k,c)] for k,p in join(far,.035).items()},50))
 for square,groups in tiles(join(loose(grid(cells,links)),.004),10).items():
     write(out/'mid'/f'{square[0]}_{square[1]}.json',groups,1000);index['mid'].append(square)
 def level(line):
