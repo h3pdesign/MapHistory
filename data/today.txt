@@ -80,7 +80,7 @@ skip 1673 | Jolliet and Marquette reach the Mississippi
 1212-07-16 | Battle of Las Navas de Tolosa
 1215-06-15 | Magna Carta
 1227-07-22 | Battle of Bornhöved
-1241-04-09 | Mongols win at Legnica
+1241-04-09 | Mongols win at Liegnitz
 1258-02-10 | Mongols sack Baghdad
 1260-09-03 | Battle of Ayn Jalut
 1307-10-13 | The Templars are arrested
@@ -88,7 +88,7 @@ skip 1673 | Jolliet and Marquette reach the Mississippi
 1346-08-26 | Battle of Crécy
 1348-04-07 | Charles University is founded
 1389-06-15 | Battle of Kosovo
-1410-07-15 | Battle of Grunwald
+1410-07-15 | Battle of Tannenberg (Grunwald)
 1415-07-06 | Execution of Jan Hus
 1415-10-25 | Battle of Agincourt
 1431-05-30 | Execution of Joan of Arc
