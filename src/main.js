@@ -13,6 +13,7 @@ import { save, demCredit } from './export.js'
 import { BookOpenText } from 'lucide'
 import {markSection,sectionTabs,studyTabs} from './sections.js'
 import {cityOf,links,sectionOf} from './links.js'
+import {seaWars} from './voyages.js'
 import {detailOpen} from './closeDetail.js'
 import {backButton,goBack,leaving,onlyWhen,startTrail} from './trail.js'
 import {app,macApp as native,touchApp} from './app.js'
@@ -149,9 +150,15 @@ const openers={
       const at=query(link).get('at')?.split(',').map(Number)
       return atlas.openRelief({id:city,year:+query(link).get('year')||undefined,at:at?.every(Number.isFinite)&&at.length===2?at:undefined})
     }
+    const moment=query(link).has('moment')?+query(link).get('moment'):undefined
     if(query(link).has('days')){
       const [file,id]=query(link).get('days').split(':')
-      return atlas.openDays(query(link).get('area'),file,id,+query(link).get('moment'))
+      return atlas.openDays(query(link).get('area'),file,id,moment??0)
+    }
+    // The map of ships in motion, with the war or voyage of src/voyages.js.
+    if(link.startsWith(links.fleets)){
+      const war=seaWars.find(w=>w.id===query(link).get('war'))||seaWars[0]
+      return atlas.openDays(war.area,war.file,war.id,moment)
     }
     const area=query(link).get('area'),chart=query(link).get('chart'),words=query(link).get('q')
     if(query(link).has('home')){
@@ -491,7 +498,7 @@ async function go(id,link=links[id],then,back=false){
   if(turn!==request)return
   if(newer)setTimeout(offerUpdate)
   // The options in a link describe how a view opened, not what it shows later. The museum of inventions and the overviews keep their address.
-  if((!isPage(link)||query(link).has('page'))&&/^#(start|history|forster|maps|art|music|models|civilisations)\?/.test(link))setLink(links[id])
+  if((!isPage(link)||query(link).has('page'))&&/^#(start|history|fleets|forster|maps|art|music|models|civilisations)\?/.test(link))setLink(links[id])
   for(const v of views())if(v.open&&!dialogs[id].includes(v.id))v.close()
 }
 // What brings the present view back as it is: its own state and how far each part is scrolled.
