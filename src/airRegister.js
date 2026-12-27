@@ -26,28 +26,32 @@ const war=['Length and span follow the sources, all other measures general knowl
 const ships=['The model follows the published length and diameter and photographs. Small parts are simplified.','Das Modell folgt der veröffentlichten Länge, dem Durchmesser und Fotos. Kleine Teile sind vereinfacht.']
 const later=[' It is the night fighter Ju 88 G with radial engines; engines and guns in the table are those of an earlier version.',' Es ist der Nachtjäger Ju 88 G mit Sternmotoren; Motoren und Bewaffnung in der Tabelle sind die einer früheren Ausführung.']
 const shape=(id,plain)=>id in modelDrawings?measured[otherModel.includes(id)?2:modelDrawings[id]?0:1].map((s,i)=>id==='ju88'?s+later[i]:s):plain,withDrawing=p=>named(modelDrawings[p.id]?[...p.links,modelDrawings[p.id]]:p.links)
-// The text on the look, and how sure it is: only an outline measured on a drawing of the type itself counts as measured.
-const german=(look,c,year,sure={0:'measured',2:'reconstructed'}[measured.findIndex(m=>look[0].startsWith(m[0]))]||'estimated')=>({sure,look:c==='germany'&&year>1934?look.map((s,i)=>s+crosses[i]):look})
+const german=(look,c,year)=>c==='germany'&&year>1934?look.map((s,i)=>s+crosses[i]):look
 const known=events=>({events,german:Object.fromEntries((events||[]).map(e=>[e,airEvents[e]]))})
 const named=list=>list.map(([name,url])=>[[name].flat(),url])
 
+// How sure the look is: only an outline measured on a drawing of the type itself counts as measured.
+const sureOf=look=>({0:'measured',2:'reconstructed'})[measured.findIndex(m=>look[0].startsWith(m[0]))]||'estimated'
 /** The aircraft of the early aviation, of the First World War, of the bombing war and of the sea battles. */
 export const planeModels=[
   ...craft.map(p=>({id:'air-'+p.id,n:[p.name,p.german||p.name],c:lands[p.id],k:kindOf[p.group],y:p.year,a:'ă',type:p.role,picture:craftPicture(p.id),
-    land:{air:true,facts:p,text:p.text,...known(p.event&&[p.event]),sources:withDrawing(p),...german(shape(p.id,early),lands[p.id],p.year),
+    land:{air:true,facts:p,text:p.text,...known(p.event&&[p.event]),sources:withDrawing(p),look:german(shape(p.id,early),lands[p.id],p.year),
       links:[...crewOf(p.id).map(f=>[[f.name,f.german||f.name],'#history?area=ă&aviation='+f.id]),p.trip&&[['Follow the flight stop by stop','Den Flug Station für Station verfolgen'],'#forster?route='+p.trip],[['Page in Early aviation','Seite in der Frühen Luftfahrt'],'#history?area=ă&aviation='+p.id]].filter(Boolean)}})),
   ...warPlanes.map(p=>({id:'air-'+p.id,n:[p.name,p.name],c:sides[p.side],k:p.kind,y:p.since,a:'1',type:p.role,picture:warPlanePicture(p.id),
     land:{air:true,facts:p,text:p.text,...known(p.events),sources:named(p.links),look:war,links:[]}})),
   ...planes.map(p=>({id:'air-'+p.id,n:[p.name,p.name],c:sides[p.side],k:/ighter|Jet/.test(p.role[0])?'fighter':'bomber',y:p.since||since[p.id],a:'ĉ2',type:p.role,picture:planePicture(p.id),
-    land:{air:true,facts:p,text:p.text,sources:withDrawing(p),...german(shape(p.id,plain),sides[p.side],p.since||since[p.id]),links:[[['In the bombing of Germany','Im Bombenkrieg über Deutschland'],'#history?area=ĉ&raids='+p.id]]}})),
+    land:{air:true,facts:p,text:p.text,sources:withDrawing(p),look:german(shape(p.id,plain),sides[p.side],p.since||since[p.id]),links:[[['In the bombing of Germany','Im Bombenkrieg über Deutschland'],'#history?area=ĉ&raids='+p.id]]}})),
   ...morePlanes.map(p=>({id:'air-'+p.id,n:[p.name].flat().length>1?p.name:[p.name,p.name],c:p.c,k:p.kind,y:p.since,a:p.a||'2',type:p.role,picture:`./models/plane-${p.id}.webp`,
-    land:{air:true,facts:p,text:p.text,sources:named(p.poster?[...p.links,poster(p.name,p.poster)]:p.links),...german(p.b?drawn:measured[p.poster?p.other?2:0:1],p.c,p.since),links:[]}})),
+    land:{air:true,facts:p,text:p.text,sources:named(p.poster?[...p.links,poster(p.name,p.poster)]:p.links),look:german(p.b?drawn:measured[p.poster?p.other?2:0:1],p.c,p.since),links:[]}})),
   ...navalPlanes.map(([id,name,type,c])=>{const f=navalFacts[id];return {id:'air-'+id,n:[name[0],name[0]],c,k:type[0]==='Fighter'?'fighter':'naval',y:f.since,a:'2n',type,picture:`./models/plane-${id}.webp`,
-    land:{air:true,facts:f,text:f.text,battles:f.battles,...known(f.events),sources:named(drawings[id]?[...f.see,drawings[id]]:f.see),...german(id in drawings?measured[otherVersion.includes(id)?2:drawings[id]?0:1]:naval,c,f.since),links:[]}}})
+    land:{air:true,facts:f,text:f.text,battles:f.battles,...known(f.events),sources:named(drawings[id]?[...f.see,drawings[id]]:f.see),look:german(id in drawings?measured[otherVersion.includes(id)?2:drawings[id]?0:1]:naval,c,f.since),links:[]}}})
 ].map(p=>({...p,s:true,l:p.land.facts.length,b:p.land.facts.b}))
+for(const {land} of planeModels)land.sure=sureOf(land.look)
+/** What the pages of aircraft outside the register need for the mark of certainty.js. */
+export const planeSure=id=>{const {sure,look}=planeModels.find(p=>p.id==='air-'+id).land;return ['model',sure,look]}
 /** The airships of public/zeppelins/zeppelins.json. */
 export const airshipModels=({ships:list,flights})=>list.map(s=>({id:'air-'+s.id,n:s.n[0]===s.no?s.n:s.n.map(n=>`${n} (${s.no})`),c:'germany',k:'airship',y:+s.a.slice(0,4),z:+(s.z||'').slice(0,4)||undefined,a:s.g==='war'?'ž1':'ž',s:true,l:s.size[0],type:s.t,picture:`./zeppelins/ships/${s.id}.webp`,
-  land:{air:true,facts:{length:s.size[0],wide:s.size[1],gas:s.size[2],engine:s.engines,speed:s.v,aboard:s.people},text:s.p,sources:named([s.src]),...german(ships,'germany',+s.a.slice(0,4)),
+  land:{air:true,facts:{length:s.size[0],wide:s.size[1],gas:s.size[2],engine:s.engines,speed:s.v,aboard:s.people},text:s.p,sources:named([s.src]),look:german(ships,'germany',+s.a.slice(0,4)),
     links:[...flights.filter(f=>f.ship===s.id).map(f=>[f.n,'#zeppelins?flight='+f.id]),[['Life story','Lebenslauf'],'#zeppelins?ship='+s.id]]}}))
 
 /** The facts as rows of a name and a text. t picks the language, number writes a number in it. */
@@ -58,5 +62,3 @@ export function airFacts({facts:f},t,number){
     [t('Engines','Motoren'),say(f.engine)],[t('Arms','Bewaffnung'),say(f.arms)],[t('Bombs','Bomben'),f.bombs&&t('up to ','bis ')+number(f.bombs)+' kg'],[t('Top speed','Höchstgeschwindigkeit'),about(f.speed,' km/h')],[t('Range','Reichweite'),about(+f.range,' km')],[t('Built','Gebaut'),say(f.built)]
   ].filter(row=>row[1])
 }
-/** What the pages of aircraft outside the register need for the mark of certainty.js. */
-export const planeSure=id=>{const {sure='estimated',look}=planeModels.find(p=>p.id==='air-'+id).land;return ['model',sure,look]}
