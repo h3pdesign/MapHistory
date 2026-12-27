@@ -1,0 +1,238 @@
+import {createElement,Cake,Coins,Crown,Flag,Hammer,Handshake,Hourglass,Landmark,Map as Realm,MapPin,Scale,Send,Skull,Sprout,Star,Swords,ThumbsDown,ThumbsUp} from 'lucide'
+import {fetch} from './files.js'
+import {dated,yearOf} from './lineageData.js'
+import {criteria,means,moment,place,score,views,yearsOf} from './rulerScore.js'
+import './rulerProfile.css'
+
+// What the page of a ruler shows beside the dates of lineage.js: figures of the reign, a meter for how capable the ruler was,
+// popularity, battles and a comparison. The marks are a judgement and stand in data/rulers, scripts/rulers.mjs builds the
+// files and rulerScore.js is the model.
+const signs=[Swords,Scale,Coins,Handshake,Landmark,Sprout]
+const titles=[['War','Krieg'],['Administration and law','Verwaltung und Recht'],['Finances','Finanzen'],['Politics','Politik'],['Buildings and culture','Bauten und Kultur'],['What came after','Nachfolge und Erbe']]
+const short=[['War','Krieg'],['Law','Recht'],['Money','Geld'],['Politics','Politik'],['Culture','Kultur'],['Legacy','Erbe']]
+const views2={even:['All alike','Alles gleich'],war:['War','Krieg'],peace:['Peace','Frieden'],legacy:['Lasting works','Bleibendes']}
+const ends={natural:['Natural death','Natürlicher Tod'],murdered:['Murdered','Ermordet'],executed:['Put to death','Hingerichtet'],battle:['Fell in battle','In der Schlacht gefallen'],suicide:['Took their own life','Selbsttötung'],captivity:['Died in captivity','In Gefangenschaft gestorben'],accident:['Accident','Unfall'],disputed:['Disputed','Umstritten']}
+const afters={deified:['Raised to the gods after death','Nach dem Tod vergöttlicht'],condemned:['Memory condemned after death','Andenken nach dem Tod geächtet'],both:['Raised to the gods and also condemned','Vergöttlicht und auch geächtet']}
+const results={won:['Won','Gewonnen'],lost:['Lost','Verloren'],open:['Undecided','Unentschieden']}
+const starts=[['very easy','sehr leicht'],['easy','leicht'],['normal','normal'],['hard','schwer'],['desperate','verzweifelt']]
+const known=[['thin','dünn'],['fair','mittel'],['good','gut']]
+const why={
+  child:['No rating: a child or youth in whose name others governed.','Keine Wertung: ein Kind oder Jugendlicher, in dessen Namen andere regierten.'],
+  others:['No rating: others governed in this ruler’s name.','Keine Wertung: In diesem Namen regierten andere.'],
+  junior:['No rating: only a junior emperor, who never ruled alone.','Keine Wertung: nur Unterkaiser, der nie selbst regierte.'],
+  short:['No rating: the rule was too short for a fair judgement.','Keine Wertung: Die Herrschaft war zu kurz für ein gerechtes Urteil.'],
+  unknown:['No rating: too little is known about this rule.','Keine Wertung: Über diese Herrschaft ist zu wenig bekannt.']
+}
+const load=async path=>{
+  const response=await fetch(path,{cache:'no-cache'})
+  if(!response.ok)throw Error(path)
+  return response.json()
+}
+
+/** Reads the ratings beside the people of a lineage. data is what load() in lineage.js gives. */
+export async function openProfiles(data){
+  const [ratings,shapes]=await Promise.all([load(`./lineages/ratings/${data.name}.json`),load('./lineages/cut/museum.json')])
+  const holders=[...data.people.values()].filter(p=>p.ruler),rated=Object.entries(ratings.people).map(([key,one])=>({...one,key}))
+  const reign=p=>{
+    const own=ratings.people[p.key]?.ruled
+    if(own)return [own]
+    const terms=(p.terms||[]).filter(([office])=>!['consul','suffect'].includes(office)),chief=terms.filter(([office])=>office!=='caesar')
+    return (chief.length?chief:terms).map(([,a,b])=>[a,b])
+  }
+  for(const one of rated)one.years=yearsOf(reign(data.people.get(one.key)))
+  const lengths=holders.map(p=>yearsOf(reign(p))),average=means(rated)
+  let weights='even',other=''
+
+  const has=p=>p.ruler||Boolean(ratings.people[p.key])
+  /** The cut-out of a bust or coin that the museum has, or nothing. */
+  const cut=p=>['bust','coin'].includes(shapes[data.name]?.[p.key]?.[0])&&`./lineages/cut/${data.name}/${p.key}.webp`
+
+  function page(p,{t,make,press,words,name,face,date,visit,event}){
+    const german=t(0,1)===1,number=(n,digits=0)=>n.toLocaleString(german?'de':'en',{minimumFractionDigits:digits,maximumFractionDigits:digits})
+    const icon=node=>createElement(node,{'aria-hidden':'true'}),one=rated.find(r=>r.key===p.key),terms=reign(p),years=yearsOf(terms)
+    const card=(kind,title,...parts)=>make('section','rulerCard '+kind,make('h3','',title),...parts.flat())
+    const about=text=>dated(text).about,from=terms[0][0],to=terms.at(-1)[1]
+
+    // The figures of the reign.
+    function tiles(){
+      const list=make('ul','rulerTiles'),tile=(color,sign,value,label,note)=>list.append(make('li','c'+color,icon(sign),make('strong','',value),make('span','',label),note&&make('small','',note)))
+      const long=years>=1.95?number(years<10?Math.round(years*2)/2:years,years<10&&Math.round(years*2)%2?1:0)+t(' years',' Jahre'):years>=.95?t('about 1 year','etwa 1 Jahr'):dated(from).month&&dated(to).month&&years>.12?Math.round(years*12)+t(' months',' Monate'):t('under a year','unter einem Jahr')
+      const rank=p.ruler&&place(years,lengths)
+      tile(1,Hourglass,long,t('in power','an der Macht'),rank&&rank<=lengths.length/2&&t(`${rank}. longest of ${lengths.length}`,`Platz ${rank} von ${lengths.length}`))
+      if(p.born){
+        // Where only the year is known, the age is the difference of the years and may be one too high.
+        const exact=[p.born[0],from].every(d=>dated(d).month),age=Math.floor(moment(from)-moment(p.born[0])+1e-6)
+        tile(2,Cake,(about(p.born[0])||!exact?t('about ','etwa '):'')+age,t('years old at the start','Jahre alt beim Antritt'))
+      }
+      const consul=(p.terms||[]).filter(([office])=>['consul','suffect'].includes(office)).length
+      if(consul)tile(3,Landmark,consul+'×',t('consul','Konsul'))
+      const size=ratings.size?.[p.key]
+      if(size){
+        const change=Math.round((size[1]/size[0]-1)*100)
+        tile(4,Realm,number(size[1]/1000,1)+t(' m km²',' Mio. km²'),t('Empire at the end','Reich am Ende'),change?(change>0?'+':'−')+Math.abs(change)+t(' % since the start',' % seit dem Antritt'):t('as large as at the start','so groß wie beim Antritt'))
+      }
+      const end=ratings.end[p.key]
+      if(end){
+        const same=holders.filter(h=>ratings.end[h.key]===end).length
+        tile(0,end==='natural'?Sprout:Skull,words(ends[end]),t('how it ended','so endete es'),p.ruler&&end!=='disputed'&&t(`like ${same} of ${holders.length}`,`wie ${same} von ${holders.length}`))
+      }
+      const after=ratings.after[p.key]
+      if(after)tile(5,Star,words({deified:['Divine','Vergöttlicht'],condemned:['Condemned','Geächtet'],both:['Contested','Zwiespältig']}[after]),t('memory after death','Andenken nach dem Tod'),after==='both'&&t('divine and condemned','vergöttlicht und geächtet'))
+      return list
+    }
+
+    // Everything that depends on the chosen weights is drawn again when they change.
+    const result=r=>score(r,r.years,views[weights]),level=total=>ratings.scale.findIndex(([least])=>total>=least)
+    const word=total=>words(ratings.scale[level(total)].slice(1))
+    const meter=make('div','rulerMeter'),strip=make('div','rulerStrip'),duel=make('div','rulerDuel')
+    function drawMeter(){
+      const {total,spread,ability,bonus,proof}=result(one),point=(value,r)=>{const a=Math.PI*(1-value/100);return `${(100+r*Math.cos(a)).toFixed(2)} ${(100-r*Math.sin(a)).toFixed(2)}`}
+      const arc=(a,b,r)=>`M${point(a,r)}A${r} ${r} 0 0 1 ${point(b,r)}`,bounds=[...ratings.scale.map(([least])=>least)].reverse(),dial=make('div','rulerDial')
+      dial.innerHTML=`<svg viewBox="0 0 200 112" role="img" aria-label="${total} ${t('of','von')} 100">${bounds.map((least,i)=>{const next=bounds[i+1]??100;return `<path class="l${4-i}${total>=least&&(total<next||next===100)?' on':''}" d="${arc(least+(i?.7:0),next-(next===100?0:.7),84)}"/>`}).join('')}
+        <path class="range" d="${arc(Math.max(0,total-spread),Math.min(100,total+spread),68)}"/><path class="needle" d="M${point(total,74)}L${point(total,94)}"/></svg>`
+      dial.append(make('strong','',String(total)),make('span','',word(total)))
+      const n=(value,digits=0)=>(value>0?'+':value<0?'−':'')+number(Math.abs(value),digits)
+      const steps=make('details','rulerSums',make('summary','',t('How this is worked out','So wird gerechnet')),make('ol','',
+        make('li','',t(`The mean of the marks, weighted as chosen: ${number(ability)} of 100.`,`Mittel der Noten, gewichtet wie gewählt: ${number(ability)} von 100.`)),
+        make('li','',t(`Conditions at the start were ${starts[one.start-1][0]}: ${n(bonus)||0} points.`,`Die Lage beim Antritt war ${starts[one.start-1][1]}: ${n(bonus)||0} Punkte.`)),
+        make('li','',t(`A short rule proves little. After ${number(one.years,1)} years ${Math.round(proof*100)} % of the distance to the middle (50) counts.`,`Eine kurze Herrschaft beweist wenig. Nach ${number(one.years,1)} Jahren zählen ${Math.round(proof*100)} % des Abstands zur Mitte (50).`)),
+        make('li','',t(`Result ${total}, give or take ${spread}, because the sources are ${known[one.sources-1][0]}.`,`Ergebnis ${total}, plus oder minus ${spread}, denn die Quellenlage ist ${known[one.sources-1][1]}.`))),
+        make('p','',data.name==='rome'?t('The marks are our own judgement after ancient writers and modern reference works, no measurement. Ancient writers were mostly senators and often took sides.','Die Noten sind unser eigenes Urteil nach antiken Autoren und modernen Nachschlagewerken, keine Messung. Antike Autoren waren meist Senatoren und oft Partei.')
+          :t('The marks are our own judgement after works of reference, no measurement.','Die Noten sind unser eigenes Urteil nach Nachschlagewerken, keine Messung.')),
+        make('p','rulerSources',t('To read on: ','Zum Weiterlesen: '),...ratings.sources.flatMap(([label,href],i)=>[i?' · ':'',Object.assign(make('a','',label),{href,target:'_blank',rel:'noopener'})])))
+      steps.open=meter.querySelector('details')?.open||false
+      const all=rated.map(r=>result(r).total),rank=place(total,all)
+      meter.replaceChildren(dial,make('p','rulerRank',t(`Place ${rank} of ${all.length} rated rulers`,`Platz ${rank} von ${all.length} bewerteten Herrschern`)),make('p','rulerMay',t(`Likely between ${Math.max(0,total-spread)} and ${Math.min(100,total+spread)}`,`Wahrscheinlich zwischen ${Math.max(0,total-spread)} und ${Math.min(100,total+spread)}`)),steps)
+    }
+    function marks(){
+      const list=make('ul','rulerMarks')
+      one.marks.forEach((mark,i)=>{
+        const bar=make('i','rulerBar',make('b'),make('em'))
+        bar.style.setProperty('--at',(mark??0)*10+'%')
+        bar.style.setProperty('--mean',average[i]*10+'%')
+        list.append(make('li','c'+i+(mark===null?' none':''),icon(signs[i]),make('span','',words(titles[i])),make('strong','',mark===null?'–':String(mark)),bar))
+      })
+      return [list,make('p','rulerKey',make('i'),t('Marks from 0 to 10. The line marks the mean of all rated rulers.','Noten von 0 bis 10. Der Strich zeigt das Mittel aller bewerteten Herrscher.'))]
+    }
+    function choice(){
+      const group=make('div','rulerWeights',make('span','',t('What counts most?','Was zählt am meisten?')))
+      group.setAttribute('role','group')
+      group.setAttribute('aria-label',t('What counts most?','Was zählt am meisten?'))
+      for(const [id,title] of Object.entries(views2)){
+        const b=Object.assign(press('',()=>{
+          weights=id
+          for(const each of group.querySelectorAll('button'))each.setAttribute('aria-pressed',String(each===b))
+          drawMeter();drawStrip();drawDuel()
+        },words(title)),{value:id})
+        b.setAttribute('aria-pressed',String(id===weights))
+        group.append(b)
+      }
+      return group
+    }
+
+    function popularity(){
+      const feel=mark=>words(mark<=1?['hated','verhasst']:mark<=3?['disliked','unbeliebt']:mark<=6?['divided','geteilt']:mark<=8?['liked','beliebt']:['revered','verehrt'])
+      const list=make('ul','rulerVoices',...one.voices.map((mark,i)=>{
+        const bar=make('i','rulerLean',make('b'))
+        if(mark!==null){
+          bar.style.setProperty('--from',Math.min(mark,5)*10+'%')
+          bar.style.setProperty('--wide',Math.max(1.5,Math.abs(mark-5)*10)+'%')
+        }
+        return make('li',mark===null?'none':mark<5?'cold':'warm',make('span','',words(ratings.voices[i])),bar,make('strong','',mark===null?t('unknown','unbekannt'):feel(mark)))
+      })),after=ratings.after[p.key]
+      return card('popular',t('How popular?','Wie beliebt?'),make('p','rulerPoles',icon(ThumbsDown),make('span'),icon(ThumbsUp)),list,after&&make('p','rulerAfter',icon(Star),words(afters[after])+'.'),
+        make('p','rulerQuiet',t('Our own judgement from general knowledge, no survey or measurement.','Unser eigenes Urteil nach allgemeinem Wissen, keine Umfrage oder Messung.')))
+    }
+
+    function battles(){
+      const all=one.battles
+      if(!all)return card('fought',t('Battles','Schlachten'),make('p','rulerQuiet',t('No great battle is known from this rule.','Aus dieser Herrschaft ist keine große Schlacht bekannt.')))
+      const count=kind=>all.filter(b=>b[1]===kind).length,kinds=['won','open','lost'].filter(count)
+      const tally=make('div','rulerTally',...kinds.map(kind=>{const part=make('span',kind,make('strong','',String(count(kind))),words(results[kind]));part.style.flexGrow=count(kind);return part}))
+      return card('fought',t('Battles and campaigns','Schlachten und Feldzüge'),tally,make('ol','rulerBattles',...all.map(([year,kind,led,en,de,linked])=>{
+        const who=make('small','',icon(led?Crown:Send),led?t('in person','selbst dabei'):t('through others','durch andere')),title=t(en,de)
+        return make('li',kind,make('i'),make('span','year',date(String(year))),linked?press('',()=>event(year,en),title,icon(MapPin)):make('span','title',title),make('b','',words(results[kind])),who)
+      })),make('p','rulerQuiet',t('The best known ones, not all. Those with a pin name their source on the map. The choice, the other results and who commanded are our own judgement.','Die bekanntesten, nicht alle. Die mit Nadel nennen ihre Quelle auf der Karte. Auswahl, übrige Ergebnisse und Führung sind unser eigenes Urteil.')))
+    }
+
+    function life(){
+      if(!p.born||!p.died)return null
+      const a=moment(p.born[0]),end=Math.max(moment(p.died[0]),moment(to)),at=text=>Math.max(0,Math.min(100,(moment(text)-a)/(end-a)*100)),line=make('div','rulerLife'),bar=make('div','lane')
+      for(const [x,y] of terms){
+        const part=make('i','reign')
+        part.style.cssText=`left:${at(x)}%;width:${Math.max(.8,at(y)-at(x))}%`
+        bar.append(part)
+      }
+      const lanes=new Map()
+      for(const [year,kind,,en,de] of one?.battles||[]){
+        // The dot stands in the middle of its year, a second one of the same year above it.
+        const dot=make('i','dot '+kind),same=lanes.get(year)||0
+        lanes.set(year,same+1)
+        dot.style.cssText=`left:${Math.max(0,Math.min(100,((year<0?year+1:year)+.5-a)/(end-a)*100))}%;--up:${same}`
+        dot.title=`${date(String(year))}: ${t(en,de)}`
+        bar.append(dot)
+      }
+      const label=(text,value,where,kind='')=>{const el=make('span',kind+(where>78?' last':where<22?' first':''),make('b','',value),text);el.style.left=where+'%';return el}
+      const begin=at(from),stop=at(to),marks=[label(t('born','geboren'),date(p.born[0]),0)]
+      marks.push(label(t('comes to power','kommt an die Macht'),date(from),begin,'mid'))
+      if(stop<96&&stop-begin>45)marks.push(label(t('loses power','Ende der Macht'),date(to),stop,'mid'))
+      marks.push(label(t('died','gestorben'),date(p.died[0]),100))
+      line.style.setProperty('--high',Math.max(0,...lanes.values()))
+      line.append(bar,make('div','ages',...marks))
+      const share=Math.round(years/(end-a)*100)
+      return card('lived',t('Life and rule','Leben und Herrschaft'),line,make('p','rulerQuiet',share?t(`${share} % of this life was spent in power.`,`${share} % dieses Lebens an der Macht.`):t('Less than one percent of this life was spent in power.','Weniger als ein Prozent dieses Lebens an der Macht.'),one?.battles&&' '+t('The dots are battles.','Die Punkte sind Schlachten.')))
+    }
+
+    // All rated rulers by their result, as faces stacked on a scale.
+    function drawStrip(){
+      const step=matchMedia('(max-width:700px)').matches?5:3,low=10,stacks=new Map(),field=make('div','field')
+      for(const r of [...rated].sort((a,b)=>(a.key===p.key?-1:0)-(b.key===p.key?-1:0))){
+        const {total}=result(r),slot=Math.min(Math.floor((Math.max(low,total)-low)/step),Math.floor((99-low)/step)),up=stacks.get(slot)||0,who=data.people.get(r.key)
+        stacks.set(slot,up+1)
+        const b=press(r.key===p.key?'self':r.key===other?'rival':'',()=>r.key===p.key||visit(r.key),face(who))
+        b.style.cssText=`left:${slot*step/(100-low)*100}%;--up:${up}`
+        b.title=`${name(who)}: ${total}`
+        b.setAttribute('aria-label',b.title)
+        field.append(b)
+      }
+      field.style.setProperty('--high',Math.max(...stacks.values()))
+      strip.replaceChildren(field,make('div','axis',...[20,40,60,80,100].map(n=>{const s=make('span','',String(n));s.style.left=(n-low)/(100-low)*100+'%';return s})))
+    }
+    function drawDuel(){
+      // The one before is the most natural rival, unless somebody was chosen.
+      const order=rated.map(r=>r.key),own=order.indexOf(p.key),key=other&&other!==p.key?other:order[own-1]||order[own+1],rival=rated.find(r=>r.key===key),q=data.people.get(key)
+      const spot=(value,i,r=78)=>{const a=-Math.PI/2+i*Math.PI/3;return [(120+value/10*r*Math.cos(a)).toFixed(1),(108+value/10*r*Math.sin(a)).toFixed(1)]}
+      const shape=(r,name)=>`<polygon class="${name}" points="${r.marks.map((mark,i)=>spot(mark??0,i).join()).join(' ')}"/>${r.marks.map((mark,i)=>mark===null?'':`<circle class="${name}" cx="${spot(mark,i)[0]}" cy="${spot(mark,i)[1]}" r="3.4"/>`).join('')}`
+      const radar=make('div','rulerRadar')
+      radar.innerHTML=`<svg viewBox="0 0 240 216" aria-hidden="true">${[2.5,5,7.5,10].map(v=>`<polygon class="grid" points="${criteria.map((_,i)=>spot(v,i).join()).join(' ')}"/>`).join('')}${criteria.map((_,i)=>`<path class="grid" d="M120 108L${spot(10,i).join(' ')}"/>`).join('')}${shape(rival,'theirs')}${shape(one,'ours')}${short.map((title,i)=>{const [x,y]=spot(12,i);return `<text x="${x}" y="${+y+4}" text-anchor="${i%3===0?'middle':i<3?'start':'end'}">${words(title)}</text>`}).join('')}</svg>`
+      const list=make('select')
+      list.setAttribute('aria-label',t('Compare with','Vergleichen mit'))
+      list.append(...rated.filter(r=>r.key!==p.key).map(r=>new Option(name(data.people.get(r.key)),r.key)))
+      list.value=key
+      list.onchange=()=>{other=list.value;drawDuel();drawStrip()}
+      const head=(who,kind,...parts)=>make('th',kind,face(who),...parts),open=press('',()=>visit(key),t('Open page','Seite öffnen'))
+      const row=(title,a,b,digits=0)=>{
+        const cell=(value,more)=>make('td',more?'more':'',value===null?'–':number(value,digits))
+        return make('tr','',make('th','',title),cell(a,a!==null&&b!==null&&a>b),cell(b,a!==null&&b!==null&&b>a))
+      }
+      const won=r=>(r.battles||[]).filter(b=>b[1]==='won').length
+      duel.replaceChildren(radar,make('div','rulerTable',make('table','',make('thead','',make('tr','',make('td','',t('Compare with','Vergleichen mit')),head(p,'ours',make('span','',name(p))),head(q,'theirs',list,open))),
+        make('tbody','',row(t('Result','Ergebnis'),result(one).total,result(rival).total),...titles.map((title,i)=>row(words(title),one.marks[i],rival.marks[i])),
+          row(t('Years in power','Jahre an der Macht'),one.years,rival.years,1),row(t('Battles won (of those listed)','Gewonnene Schlachten (der genannten)'),won(one),won(rival))))))
+    }
+
+    function none(){
+      const age=p.born&&moment(to)-moment(p.born[0]),kind=ratings.none[p.key]||(p.terms.every(([office])=>['caesar','consul','suffect'].includes(office))?'junior':age&&age<18?'child':years<.5&&dated(from).month?'short':'unknown')
+      return card('unrated',t('How capable?','Wie fähig?'),make('p','',words(why[kind])))
+    }
+    const board=make('div','rulerBoard')
+    if(one){
+      drawMeter();drawStrip();drawDuel()
+      board.append(card('ability',t('How capable?','Wie fähig?'),choice(),make('div','rulerAbility',meter,make('div','',...marks()))),make('div','rulerSide',popularity(),life()),battles(),
+        card('against',t('In comparison','Im Vergleich'),make('p','rulerQuiet',t('Every rated ruler by result. A tap on a face opens the page.','Alle bewerteten Herrscher nach Ergebnis. Ein Tipp auf ein Gesicht öffnet die Seite.')),strip,duel))
+    }else board.append(none(),...[life()].filter(Boolean))
+    const sides=one&&make('ul','rulerSides',make('li','plus',icon(ThumbsUp),make('span','',words(one.plus)+'.')),make('li','minus',icon(ThumbsDown),make('span','',words(one.minus)+'.')))
+    return {intro:[tiles(),sides].filter(Boolean),board}
+  }
+  return {has,cut,page}
+}
