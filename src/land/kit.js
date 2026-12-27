@@ -225,7 +225,8 @@ export function landKit(fine=1){
   const cycle=c=>{play=c}
   function moves(pose,draw){
     const base=place,around=part
-    if(fine<1||known){const here=pose(rest());if(here){place=base.clone().multiply(here);draw()}}
+    // Apple TV draws everything as it stands, only trains roll there too.
+    if((fine<1||known)&&!(known&&play?.rolls)){const here=pose(rest());if(here){place=base.clone().multiply(here);draw()}}
     else{part=parts.length;parts.push({kind:'motion',base,pose});place=new T.Matrix4();draw()}
     place=base;part=around
   }

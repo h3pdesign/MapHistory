@@ -7,6 +7,7 @@ import {onScheme,shade} from './scheme.js'
 import {start as startPart} from './partMarks.js'
 import {marksIn,partPicker} from './partPick.js'
 import {onTap} from './partTap.js'
+import {sharpness} from './sharpness.js'
 import {bodyOf} from './partWords.js'
 
 // Two models side by side in metres, for src/compare.js. Each keeps the scene and the light it was made for. The camera has no perspective, so that sizes in the
@@ -248,8 +249,7 @@ export function compareStage(host,{label='',changed=()=>{},tapped=()=>{},still=f
     // A view the person has chosen grows and shrinks with the window too.
     const filled=slots.some(Boolean),kept=free&&w&&filled?moving?.to||present():null,fit=kept&&framing(world,kept.a,kept.e).zoom
     w=clientWidth;h=clientHeight
-    // No more points than a 4K screen has, so that a very large window stays quick.
-    renderer.setPixelRatio(Math.min(2,devicePixelRatio||1,Math.sqrt(8.3e6/(w*h))));renderer.setSize(w,h,false);Object.assign(camera,{left:-w/2,right:w/2,top:h/2,bottom:-h/2});camera.updateProjectionMatrix()
+    renderer.setPixelRatio(sharpness(w,h));renderer.setSize(w,h,false);Object.assign(camera,{left:-w/2,right:w/2,top:h/2,bottom:-h/2});camera.updateProjectionMatrix()
     if(!free)view(at,true)
     else if(kept){moving=null;look({...kept,zoom:kept.zoom*framing(world,kept.a,kept.e).zoom/fit})}
     // Resizing empties the canvas. Drawing at once keeps it from flickering.

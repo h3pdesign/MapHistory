@@ -1,3 +1,5 @@
+import {num,say} from '../labs/bench.js'
+import {knock,steady,wake} from './sound.js'
 import {black,drum,iron,oak,place,steel,upright} from './tools.js'
 import {face,lamps} from './panels.js'
 export const motion=['Run the tape','Den Lochstreifen laufen lassen'],look=[28,20,1.04]
@@ -49,4 +51,41 @@ export function draw(k){
     k.pad([0,.34,-.01],[.19,.06,.15],black,[],.01);for(let r=0;r<3;r++)for(let i=0;i<9;i++)upright(k,drum(0,.006,.006),['#d9d2c0','enamel'],[(i-4)*.017,.352-r*.012,.05+r*.017],8);k.turned(drum(-.12,.12,.016),black,{centre:[0,.385,-.05],n:16});k.box([0,.42,-.055],[.12,.08,.003],paper,[-.15,0,0])
     k.box([0,.18,.24],[.16,.014,.15],oak);k.box([0,.29,.31],[.16,.08,.012],oak);for(const X of [-.07,.07])for(const z of [.18,.31])k.box([X,z>.2?.16:.09,z],[.012,z>.2?.32:.18,.012],oak)
   })
+}
+const WHEELS=[41,31]
+/** A tape with a message under it: signs of two wheels with 41 and 31 pins, mixed with language, which leaves a trace in 55 of 100 signs. */
+export function tapeOf(long,random=Math.random){
+  const pins=WHEELS.map(n=>Array.from({length:n},()=>+(random()<.5))),start=WHEELS.map(n=>Math.floor(random()*n))
+  return {pins,start,signs:Uint8Array.from({length:long},(_,i)=>pins[0][(i+start[0])%41]^pins[1][(i+start[1])%31]^+(random()>=.55))}
+}
+/** How often tape and wheels agree in one position. */
+export function agree({pins,signs},a,b){let n=0;for(let i=0;i<signs.length;i++)n+=pins[0][(i+a)%41]^pins[1][(i+b)%31]^signs[i]^1;return n}
+/** The true work of the machine: it counts for each start of two wheels, and the right one stands out. */
+export function use(b,m){
+  const ALL=41*31,hiss=steady({f:2400,q:.6});let long=3000,tape,counts=[],best=0,run=false,now=0,rest=0
+  const setting=b.reading(say('Wheels tried','Geprüfte Stellungen')),top=b.reading(say('Highest count','Höchste Zählung')),odds=b.reading(say('Above chance','Über dem Zufall')),took=b.reading(say('Time in 1944','Zeit im Jahr 1944'))
+  const over=n=>(n-long/2)/Math.sqrt(long/4)
+  const map=m.inset(say('Counts for 41 × 31 starts','Zählungen für 41 × 31 Stellungen'),(c,z)=>{
+    c.fillStyle='#0d1716';c.fillRect(0,0,z,z);const w=z/41,h=z/31
+    counts.forEach((n,i)=>{const v=Math.max(0,Math.min(1,(over(n)+1)/6));c.fillStyle=`rgb(${30+225*v} ${50+150*v*v} ${52+20*v})`;c.fillRect(i%41*w,(i/41|0)*h,w-.6,h-.6)})
+    if(counts.length){c.strokeStyle='#fff';c.lineWidth=3;c.beginPath();c.arc((best%41+.5)*w,((best/41|0)+.5)*h,13,0,7);c.stroke()}
+  },{round:false})
+  const show=()=>{setting(num(counts.length)+say(' of ',' von ')+num(ALL));top(counts.length?num(counts[best])+say(' of ',' von ')+num(long):'–');odds(counts.length?num(over(counts[best]),1)+' σ':'–');took(num(counts.length*long/25000)+' s');map()}
+  const fresh=()=>{tape=tapeOf(long);counts=[];best=0;run=false;go.textContent=say('Run the tape','Lochstreifen laufen lassen');show();b.tell(say('The tape holds a message in the secret code of the German high command. For every start of two wheels the machine counts how often tape and wheels agree. Chance gives one half. Language leaves a trace: at the right start it is a little more.','Auf dem Streifen steht eine Nachricht im Geheimcode der deutschen Führung. Für jede Stellung zweier Räder zählt die Maschine, wie oft Streifen und Räder übereinstimmen. Der Zufall ergibt die Hälfte. Sprache hinterlässt eine Spur: Bei der richtigen Stellung ist es etwas mehr.'))}
+  const start=()=>{wake();if(counts.length===ALL)fresh();run=!run;go.textContent=run?say('Stop','Anhalten'):say('Go on','Weiter')}
+  b.slider(say('Length of the tape','Länge des Streifens'),{min:500,max:8000,step:500,value:long,show:v=>num(v)+say(' signs',' Zeichen')},v=>{long=v;fresh()})
+  const go=b.button('',start);go.classList.add('main');b.button(say('Another tape','Anderer Streifen'),()=>{wake();fresh()})
+  m.spot([-.95,.6,.14],.3,start);b.onEnd(()=>hiss.stop());fresh()
+  const end=()=>{
+    run=false;go.textContent=say('Next tape','Nächster Streifen');const [p,q]=tape.start,right=best===q*41+p,sure=over(counts[best])
+    for(let i=0;i<9;i++)knock({f:2100,long:.03,loud:.5,delay:i*.09+Math.random()*.03})
+    b.tell(right&&sure>4?say(`Found: wheel one starts at ${p+1}, wheel two at ${q+1}. The count lies ${num(sure,1)} times the usual spread above chance. The other wheels follow in the same way.`,`Gefunden: Rad eins beginnt bei ${p+1}, Rad zwei bei ${q+1}. Die Zählung liegt ${num(sure,1)}-mal die übliche Streuung über dem Zufall. Die anderen Räder folgen auf dieselbe Weise.`)
+      :right?say('The highest count is the right one, but it hardly stands out. With so short a tape nobody could have trusted it.','Die höchste Zählung ist die richtige, aber sie ragt kaum heraus. Bei einem so kurzen Streifen hätte ihr niemand trauen können.'):say('The highest count is chance. The tape is too short: try a longer one.','Die höchste Zählung ist Zufall. Der Streifen ist zu kurz: Versuche einen längeren.'))
+  }
+  return past=>{
+    now+=((run?1:0)-now)*Math.min(1,past*2);if(!run&&now<.01)now=0;hiss.set(now*.07,.5+now*.6);if(now)m.at(m.clock+past*now)
+    if(!run||now<.4)return
+    rest+=past*85;let more=false;while(rest>=1&&counts.length<ALL){rest--;const i=counts.length;counts.push(agree(tape,i%41,i/41|0));if(counts[i]>counts[best])best=i;more=true}
+    if(more)show();if(counts.length===ALL)end()
+  }
 }

@@ -13,7 +13,7 @@ const glyphs={O:[round],0:[round],U:[[[0,1],[0,.2],[.18,0],[.47,0],[.65,.2],[.65
 export function railKit(gauge=1.435,fine=1){
   const k=landKit(fine),{add,at,box,bar,loft,moves}=k,round=n=>fine<1?Math.max(8,Math.round(n*fine)):n
   // Everything that moves follows the metres run.
-  k.cycle({state:d=>d})
+  k.cycle({state:d=>d,rolls:true})
   const across=gauge/2+.065,put=(g,z,look)=>{g.translate(0,0,z);add(g,look)}
   /** A body turned around an axle: rows of [z, radius]. */
   const spun=(rows,look,n=36,[x,y,z]=[0,0,0])=>{const g=new T.LatheGeometry(rows.map(([a,r])=>new T.Vector2(Math.max(r,.0001),a)),round(n));g.rotateX(Math.PI/2);g.translate(x,y,z);add(g,look)}

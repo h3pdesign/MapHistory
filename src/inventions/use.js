@@ -1,6 +1,7 @@
 import * as T from 'three'
 import './use.css'
 import {makeBench,say} from '../labs/bench.js'
+import {place} from './tools.js'
 
 // How the models of inventions are used: buttons and sliders of the science museum's experiments below the model, and places on the model that can be pressed.
 // The file of a model exports use(b,m). b is the bench of src/labs/bench.js. m, made here, moves and marks the model. use gives back a step(seconds) that is
@@ -50,6 +51,14 @@ export function start(b,model,stage){
       const paper=Object.assign(document.createElement('canvas'),{width:Math.round(wide*px),height:Math.round(high*px)}),map=own(new T.CanvasTexture(paper));map.colorSpace=T.SRGBColorSpace;map.anisotropy=8
       const mesh=new T.Mesh(own(shape||new T.PlaneGeometry(wide,high)),own(new T.MeshStandardMaterial({map,roughness:.9,...look})));mesh.receiveShadow=true;mesh.userData.key='';group.add(mesh)
       return {mesh,map,c:paper.getContext('2d'),w:paper.width,h:paper.height,changed(){map.needsUpdate=true}}
+    },
+    /** Lamps on the front of a machine, all in one picture: at and turn place its middle, dot(x,y,r,colour,power) lights one, y counts downwards from there. */
+    lights(at,[wide,high],px,turn=[]){
+      const sheet=Object.assign(document.createElement('canvas'),{width:Math.round(wide*px),height:Math.round(high*px)}),c=sheet.getContext('2d'),map=own(new T.CanvasTexture(sheet));map.colorSpace=T.SRGBColorSpace;map.anisotropy=8
+      const mesh=new T.Mesh(own(new T.PlaneGeometry(wide,high)),own(new T.MeshBasicMaterial({map,transparent:true,depthWrite:false,toneMapped:false})));mesh.applyMatrix4(place(...at,turn));mesh.userData.key='';group.add(mesh)
+      const clear=()=>{c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,sheet.width,sheet.height);c.setTransform(px,0,0,px,sheet.width/2,sheet.height/2)}
+      clear()
+      return {mesh,c,clear,changed(){map.needsUpdate=true},dot(x,y,r,colour,power=1){if(power<.03)return;c.fillStyle=colour;for(const [size,part] of [[2,.28],[1,1]]){c.globalAlpha=Math.min(1,power)*part;c.beginPath();c.arc(x,y,r*size,0,7);c.fill()}c.globalAlpha=1}}
     },
     /** A view beside the model, such as through a lens. draw(c,size) works in dots; the result draws again. */
     inset(name,draw,{round=true}={}){

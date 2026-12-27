@@ -50,6 +50,7 @@
 .shipSpecial small{font-size:12px;font-weight:600;color:var(--accent)}
 .shipSpecial strong{font:normal 20px/1.2 var(--serif)}
 .shipTiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(206px,1fr));gap:14px}
+#ships .shipTiles{grid-template-columns:repeat(auto-fill,minmax(min(100%,206px*var(--show)),1fr))}
 :is(#ships,#models,#castles) .shipTile{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;justify-content:stretch;gap:2px;height:auto;padding:0 0 11px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);text-align:left;line-height:1.35;content-visibility:auto;contain-intrinsic-size:auto 220px}
 :is(#ships,#models,#castles) .shipTile:hover{border-color:var(--accent)}
 .shipTile img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin-bottom:7px}
@@ -168,6 +169,7 @@
   #ships .shipLead .shipLinks button{flex:none}
   .gunLegend .gunBands>span:first-child{flex-basis:100%}
   .shipTiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  #ships .shipTiles{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px*var(--show)),1fr))}
   .shipTile :is(strong,small){padding:0 9px}
   .shipBar{padding:8px 14px}
   /* Beside the way back there is room for signs only. */
@@ -179,6 +181,14 @@
   #ships .shipHead h2{font-size:27px}
 }
 @media(prefers-reduced-motion:reduce){.shipStage canvas{animation:none}}
+/* Full screen: the model with its buttons, the card of a part and the list of parts. */
+#ships figure.wholeScreen{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr)}
+#ships .wholeScreen .shipStage{grid-area:1/1;height:100%;border:0;border-radius:0}
+.wholeScreen .shipStage canvas{touch-action:none}
+#ships .wholeScreen figcaption{display:none}
+#ships .wholeScreen .partCard{grid-area:1/1;align-self:start;width:min(430px,calc(100% - 78px));max-height:min(58%,360px);margin:calc(12px + env(safe-area-inset-top)) 12px 12px;padding:12px 14px;box-shadow:0 6px 24px #0003}
+#ships .wholeScreen .partKinds{min-width:0;margin:0;padding:8px 12px}
+@media(max-height:500px){#ships .wholeScreen .partKinds{display:none}}
 .shipHistory{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.45}
 .shipHistory li{display:grid;grid-template-columns:7.6em minmax(0,1fr);gap:0 12px;padding:7px 0;border-top:1px solid var(--line);break-inside:avoid}
 .shipHistory .year{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}

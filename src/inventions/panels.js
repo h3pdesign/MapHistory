@@ -7,12 +7,12 @@ export function words(k,text,[x,y,z],size,look){
   const step=size*.72,signs=[...String(text)]
   signs.forEach((sign,i)=>{if(sign!==' ')letter(k,{0:'O',1:'I'}[sign]||sign,[x+(i-(signs.length-1)/2)*step,y,z],size,look)})
 }
-/** Lamps in groups that go on and off by themselves, many of them as plain boxes. spots: [x,y,z] on the present face, groups: how many patterns, pace: seconds of a step. */
-export function lamps(k,spots,r,look,{groups=6,pace=.16,share=.5,seed=1}={}){
+/** Lamps in groups that go on and off by themselves, many of them as plain boxes. spots: [x,y,z] on the present face, groups: how many patterns, pace: seconds of a step, off() hides them all. */
+export function lamps(k,spots,r,look,{groups=6,pace=.16,share=.5,seed=1,off=()=>false}={}){
   for(let g=0;g<groups;g++){
     const mine=spots.filter((_,i)=>(i*7+(i>>2)*3+seed)%groups===g)
     if(!mine.length)continue
-    k.moves(t=>{const s=Math.floor(t/pace),q=Math.sin((s+1)*(12.9898+g*7.13)+g*4.1+seed)*43758.5;return q-Math.floor(q)<share?place(0,0,0):gone()},()=>{for(const p of mine)spots.length>60?k.box(p,[r*1.7,r*1.6,r*1.7],look):upright(k,drum(0,r*.8,r),look,p,8)})
+    k.moves(t=>{if(off())return gone();const s=Math.floor(t/pace),q=Math.sin((s+1)*(12.9898+g*7.13)+g*4.1+seed)*43758.5;return q-Math.floor(q)<share?place(0,0,0):gone()},()=>{for(const p of mine)spots.length>60?k.box(p,[r*1.7,r*1.6,r*1.7],look):upright(k,drum(0,r*.8,r),look,p,8)})
   }
 }
 /** An electron valve that stands: glass, silvered top, glowing wire and base. */
