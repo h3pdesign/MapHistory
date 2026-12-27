@@ -4,7 +4,7 @@
 import {craft} from './steelShip.js'
 import {craftFittings,darkTone,blackTone,rail} from './craftFittings.js'
 import {outfit} from './shipOutfit.js'
-import {start} from './partMarks.js'
+import {start,startFunnel} from './partMarks.js'
 const mix=(a,b,k)=>a+(b-a)*k,rad=Math.PI/180,range=(n,make)=>Array.from({length:n},(_,i)=>make(i)),clamp=v=>Math.max(0,Math.min(1,v))
 const read=(list,p)=>{const i=Math.max(1,list.findIndex(s=>s[0]>=p)),b=list.at(-1)[0]<p?list.length-1:i,[a,u]=list[b-1],[z,v]=list[b];return mix(u,v,clamp((p-a)/(z-a||1)))}
 const white=[.6,.6,.57],glass=[.02,.03,.04]
@@ -42,11 +42,12 @@ export function parts(kit,c,detail){
     if(fine&&h>1.5&&l>3){const o=.12,q=[[x+l/2-ahead-o,y+h,z-w/2+side+o],[x+l/2-ahead-o,y+h,z+w/2-side-o],[x-l/2+astern+o,y+h,z+w/2-side-o],[x-l/2+astern+o,y+h,z-w/2+side+o]];railing([...q,q[0]],{step:2.6,heights:[.5,1],r:.022})}
   }
   start('house')
-  // Round towers: [p, z, radius, foot, height, taper, colour]
-  for(const [p,z,r,y,h,taper=1,colour] of c.drums||[])steel(()=>tube(X(p),z,r,r,y,y+h,{taper,n:fine?26:14}),colour)
+  // Round towers: [p, z, radius, foot, height, taper, colour, mouth: height of the top if it is a funnel]
+  for(const [p,z,r,y,h,taper=1,colour,mouth] of c.drums||[]){if(mouth)startFunnel(X(p),mouth,z,r);steel(()=>tube(X(p),z,r,r,y,y+h,{taper,n:fine?26:14}),colour)}
   start('funnel')
   // Funnels: [p, z, length, breadth, foot, top, lean aft, black cap, colour, bands [from, to, colour] in parts of the height, 1 for a round funnel]
   for(const [p,z,l,w,y,t,lean=0,cap=1.6,colour,bands=[],round] of c.stacks||[]){
+    startFunnel(X(p)-lean,t,z,Math.min(l,w*1.6)/2)
     const o=(k,g=0)=>{const q=round?1:1-.12*k,x=X(p)-lean*k,a=l/2*q+g,b=w/2*q+g,e=Math.min(a,b)*.45;if(round)return range(fine?28:14,i=>{const w=i/(fine?28:14)*2*Math.PI;return [x+a*Math.cos(w),z+b*Math.sin(w)]});return [[x+a-e,z-b],[x+a,z-b+e],[x+a,z+b-e],[x+a-e,z+b],[x-a+e,z+b],[x-a,z+b-e],[x-a,z-b+e],[x-a+e,z-b]]},k=clamp(1-cap/(t-y))
     steel(()=>prism(o(0),o(k),y,mix(y,t,k)),colour);for(const [a,b,tone] of bands)steel(()=>prism(o(a,.04),o(b,.04),mix(y,t,a),mix(y,t,b)),tone);using({kind:0,colour:blackTone},()=>{prism(o(k,.05),o(1,.05),mix(y,t,k),t);for(const s of [.5,-.5])tube(X(p)-lean+s*l*.42,z,Math.min(l*.17,w*.36),w*.34,t,t+.35,{n:14})})
     if(fine&&!round)steel(()=>{for(const s of [1,-1])for(let i=0;i<4;i++)box(X(p)-lean*.3+(i-1.5)*l*.17,mix(y,t,.3),z+s*w*.485,l*.1,(t-y)*.16,.1)},shade(.45))

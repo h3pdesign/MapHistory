@@ -116,6 +116,10 @@ final class DrawnMap {
     func stand(_ order:String) async->StandParts? {
         await withCheckedContinuation { done in engine.stand(order) { done.resume(returning:$0) } }
     }
+    func table(_ order:String) {engine.table(order)}
+    func tableAct(_ order:String) {engine.tableAct(order)}
+    func tableClose() {engine.tableClose()}
+    func tableFrame() async->TableShot {await withCheckedContinuation { done in engine.tableFrame { done.resume(returning:$0) } }}
     func technology(_ order:String) async->CGImage? {await withCheckedContinuation { done in engine.technology(order) { done.resume(returning:$0) } }}
     /// The map of a World War, "ww1" or "ww2", on one of its days.
     func war(_ war:String,at:Int,world:Bool,german:Bool,size:CGSize) async->CGImage? {

@@ -6,9 +6,11 @@ import {fetch} from '../files.js'
 import {EARTH,EARTH_R,GAP,MOON,flight,kindOf,moonPlace,onEarth,onMoon,route} from './flight.js'
 import {flame as makeFlame,metresOf,parachutes,rocket,rover,rocketHeight,roverMetresOf,spacecraft,standing,thing} from './craft.js'
 import {launchPad,release} from './pads.js'
-import {region,smoke,surroundings} from './base.js'
+import {hour,lamps,plants,region,smoke,surroundings} from './base.js'
 import {squares} from './squares.js'
 import {airColour,airShell,earthLook,earthTiles,makeSight} from './earthLook.js'
+import {startGround} from './startGround.js'
+import {sunPlace} from './sunlight.js'
 
 /** One metre in the units of the scene. */
 const METRE=.001/MOON
@@ -30,9 +32,8 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},l
   paper.setAttribute('aria-hidden','true')
   host.append(renderer.domElement,paper)
   renderer.domElement.tabIndex=0
-  scene.add(new T.HemisphereLight('#ffffff','#59626f',1.5))
-  const sun=new T.DirectionalLight('#fff6e6',2.7)
-  scene.add(sun,sun.target)
+  const fill=new T.HemisphereLight('#ffffff','#59626f',1.5),sun=new T.DirectionalLight('#fff6e6',2.7),spots=new T.DirectionalLight('#ffe9c8',0)
+  scene.add(fill,sun,sun.target,spots,spots.target)
   let W=1,H=1,ratio=1,dirty=true,frame=0,disposed=false
 
   const loader=new T.TextureLoader()
@@ -78,7 +79,7 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},l
   const earth=new T.Group(),sea=globe(EARTH_R,fine?new T.MeshBasicMaterial({color:'#2c5a62'}):simple(earthMap),256)
   earth.position.copy(EARTH)
   earth.add(sea)
-  const sight=makeSight(),air=new T.Mesh(new T.SphereGeometry(EARTH_R*1.035,96,64),airShell(sight))
+  const sight=makeSight(),clock={value:0},glow={value:new T.Vector4()},air=new T.Mesh(new T.SphereGeometry(EARTH_R*1.035,96,64),airShell(sight,clock))
   earth.add(air)
   scene.add(moon,earth)
   {
@@ -93,12 +94,12 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},l
     const g=new T.BufferGeometry()
     g.setAttribute('position',new T.BufferAttribute(at,3))
     g.setAttribute('color',new T.BufferAttribute(tint,3))
-    var stars=new T.Points(g,new T.PointsMaterial({size:1.7,sizeAttenuation:false,vertexColors:true}))
+    var stars=new T.Points(g,new T.PointsMaterial({size:1.7,sizeAttenuation:false,vertexColors:true,transparent:true}))
     scene.add(stars)
   }
 
   /* Finer pictures of both globes, which load as the camera comes closer. */
-  let moonSquares=null,earthSquares=null,earthAsked=null
+  let moonSquares=null,earthSquares=null,earthAsked=null,looks=null
   fetch('./moon/tiles/index.json').then(r=>r.json()).then(levels=>{
     moonSquares=squares({parent:scene,radius:1,wake:()=>wake(),base:4096,direction:onMoon,limit:!fine?16:H*ratio>1300?40:28,picture:fine?null:picture,anisotropy:Math.min(8,renderer.capabilities.getMaxAnisotropy()),
       levels:levels.map(({name,across,tiles})=>({size:360/across,west:-180,north:90,pixels:1024,tiles:tiles||null,file:id=>`./moon/tiles/${name}-${id}.webp`})),
@@ -111,6 +112,7 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},l
   function detailedEarth(){
     earthAsked??=earthTiles(renderer,sight).then(({world,levels})=>{
       if(disposed)return
+      looks=world
       sea.material.dispose()
       sea.material=earthLook(world)
       sea.scale.setScalar(1-2e-4)
@@ -210,31 +212,63 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},l
   function useStart(id){
     if(start?.id===id)return
     if(!starts.has(id)){
-      const name=regionOf(id),at=name==='cape'?[-80.575,28.53]:data.pads[name].at,made={id,group:null,base:null,shade:null,pad:data.pads[id].at}
+      const name=regionOf(id),at=name==='cape'?[-80.575,28.53]:data.pads[name].at,pad=data.pads[id].at,made={id,group:null,base:null,shade:null,pad}
       starts.set(id,made)
-      Promise.all([picture(`starts/${name}-wide.webp`),picture(`starts/${id}.webp`)]).then(([wide,near])=>{
+      if(fine)fineStart(made,name,at).catch(e=>console.warn(e))
+      else Promise.all([picture(`starts/${name}-wide.webp`),picture(`starts/${id}.webp`)]).then(([wide,near])=>{
         if(disposed)return
-        made.group=lay([{at,half:30000,map:wide},{at:data.pads[id].at,half:4000,map:near}],onEarth,EARTH_R)
+        made.group=lay([{at,half:30000,map:wide},{at:pad,half:4000,map:near}],onEarth,EARTH_R)
         earth.add(made.group)
         wake()
-        if(!fine)return
-        return region(name).then(list=>{
-          if(disposed)return
-          const base=made.base=surroundings(list,made.pad),up=onEarth(...made.pad),south=Y.clone().negate().projectOnPlane(up).normalize()
-          base.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(new V().crossVectors(up,south),up,south))
-          base.scale.setScalar(METRE)
-          base.position.copy(up).multiplyScalar(EARTH_R)
-          base.visible=false
-          earth.add(base)
-          const walls=base.getObjectByName('buildings')
-          if(walls){made.shade=new T.Mesh(walls.geometry,dim);made.shade.matrixAutoUpdate=false;made.shade.visible=false;scene.add(made.shade)}
-          wake()
-        })
       }).catch(e=>console.warn(e))
     }
     if(start?.group)start.group.visible=false
     for(const o of [start?.base,start?.shade])if(o)o.visible=false
     start=starts.get(id)
+    if(fine)forget()
+  }
+  /** Pictures from 1600 km across down to the pad, buildings, plants and lamps. The near ones come first, so that a flight can start. */
+  async function fineStart(made,name,at){
+    await detailedEarth()
+    if(disposed||!looks)return
+    const {id,pad}=made,ground=made.ground=startGround({radius:EARTH_R,world:{...looks,flame:glow},time:clock}),cape=name==='cape',hilly=['xichang','tanegashima'].includes(name)
+    const plain=async file=>{const t=await loader.loadAsync(`./moon/starts/${file}.webp`);await t.image.decode?.().catch(()=>{});t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());return t}
+    const net=async file=>new Float32Array(new Int16Array(await(await fetch(`./moon/starts/${file}.bin`)).arrayBuffer()))
+    const part=async(order,file,at,half,high)=>{
+      const [map,kinds,heights]=await Promise.all([plain(file),plain(file+'-kind'),high?net(file):null])
+      return {order,direction:onEarth(...at),half,map,kinds,heights}
+    }
+    const list=[part(2,name+'-wide',at,30000,hilly),part(3,id,pad,4000,hilly),...cape?[part(4,id+'-close',pad,700)]:[]]
+    const near=await Promise.all(list)
+    if(disposed)return
+    near.forEach(ground.add)
+    made.group=ground.group
+    earth.add(ground.group)
+    if(start===made)wake()
+    const [more,data]=await Promise.all([Promise.all([part(0,name+'-far',at,800000),part(1,name+'-mid',at,160000)]),region(name)])
+    if(disposed||!starts.has(id))return
+    more.forEach(ground.add)
+    const base=made.base=surroundings(data,pad,5000,ground.rise),up=onEarth(...pad),south=Y.clone().negate().projectOnPlane(up).normalize()
+    base.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(new V().crossVectors(up,south),up,south))
+    base.scale.setScalar(METRE)
+    base.position.copy(up).multiplyScalar(EARTH_R)
+    base.visible=false
+    // In Florida the photograph shows the roads better than drawn ones.
+    if(cape)base.getObjectByName('floor')?.removeFromParent()
+    const green=plants(near[1].kinds.image,4000,ground.rise)
+    if(green)base.add(green)
+    base.add(lamps(data,pad,ground.rise))
+    earth.add(base)
+    const walls=base.getObjectByName('buildings')
+    if(walls){made.shade=new T.Mesh(walls.geometry,dim);made.shade.matrixAutoUpdate=false;made.shade.visible=false;scene.add(made.shade)}
+    wake()
+  }
+  /** Forgets the ground of launch sites that were left. */
+  function forget(){
+    for(const [id,made] of starts)if(made!==start&&starts.size>2&&made.base){
+      starts.delete(id);made.ground.dispose()
+      for(const o of [made.base,made.shade])if(o){o.removeFromParent();o.traverse(x=>x.geometry?.dispose())}
+    }
   }
   /** The launch site that is looked at from near. Everything on the Earth that does not belong to it is hidden then. */
   function alone(){
@@ -246,7 +280,7 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},l
   function nearStart(){
     if(!data)return
     const e=camera.position.distanceTo(EARTH)-EARTH_R
-    if(e<.6){
+    if(e<(playing?2.6:.6)){
       let best=null
       if(playing)best=playing.now.rocket?state.mission.pad:null
       else if(state.mode==='earth'){
@@ -256,15 +290,16 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},l
       }
       if(best)useStart(best)
     }
-    if(start?.group)start.group.visible=e<.6
+    if(start?.ground?.group&&start.group){if(start.ground.show(playing?1-smoothstep(e,1.5,2.5):1-smoothstep(e,.35,.6),instant?1:pause/500))unsettled=true}
+    else if(start?.group)start.group.visible=e<.6
     // Roads and buildings only from near, where they are more than dots
-    if(start?.group)start.group.children[1].material.userData.uniforms.hole.value.z=0
+    if(start?.ground)start.ground.open([0,0],0);else if(start?.group)start.group.children[1].material.userData.uniforms.hole.value.z=0
     if(start?.base){
       const {base,shade}=start
       base.visible=show.craft&&e<.02
-      for(const o of base.children)o.visible=o.name!=='floor'||e<.007
+      for(const o of base.children){o.visible=o.name==='lamps'?day<.6:o.name==='buildings'||e<.007;if(o.name==='lamps')o.material.opacity=(1-day)*lerp(1,.3,smoothstep(e,.0008,.005))}
       if(shade){
-        shade.visible=base.visible&&e<.007
+        shade.visible=base.visible&&e<.007&&day>.25
         if(shade.visible){earth.updateMatrix();base.updateMatrix();const up=onEarth(...start.pad,turnNow());throwShadow(shade,flatten2.multiplyMatrices(earth.matrix,base.matrix),up.clone().multiplyScalar(EARTH_R).add(EARTH),up,.25*METRE)}
       }
     }
@@ -365,13 +400,43 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},l
     camera.updateMatrixWorld()
     stars.position.copy(camera.position)
     // Down here it is day.
-    stars.visible=ray.copy(camera.position).sub(EARTH).length()-EARTH_R>.02
+    const above=ray.copy(camera.position).sub(EARTH).length()-EARTH_R
     // At a landing site the light comes from the north-west, as on the pictures of the ground.
     if(state.mode==='site'&&site&&!playing)sun.position.copy(at).addScaledVector(site.parts[0].east,-D*.75).addScaledVector(site.parts[0].north,D*.3).addScaledVector(up,D*.62)
     else sun.position.copy(camera.position).addScaledVector(right,-D*.9).addScaledVector(up,D*.8)
     sun.target.position.copy(at)
+    // On a flight the Sun stands as it did on that day, as far as the Earth is near.
+    truth=playing&&fine?instant?1:Math.min(1,truth+pause/900):0
+    if(truth&&truth<1)unsettled=true
+    const up2=ray.divideScalar(above+EARTH_R),sky=playing&&fine?up2.dot(sunward(playing)):1,far=camera.position.distanceTo(EARTH)/EARTH_R,near=truth*(1-smoothstep(far,2.2,4))
+    // From high above, the Sun is seen past the edge of the Earth.
+    day=lerp(1,smoothstep(sky,-.10,.12),truth)
+    const lit=lerp(1,smoothstep(sky+Math.sqrt(Math.max(0,1-1/far**2)),-.06,.10),near)
+    if(near){const old=sun.position.clone().sub(at).normalize();sun.position.copy(old.lerp(sunDirection,near).normalize()).multiplyScalar(D).add(at)}
+    sun.intensity=2.7*lit
+    sun.color.set('#fff6e6').lerp(low,near*(1-smoothstep(sky+.6*smoothstep(above,.05,.3),.02,.32))*.75)
+    fill.intensity=lerp(1.5,lerp(.42,1.5,day),near)
+    spots.intensity=near*lerp(.55,lerp(1.7,.9,smoothstep(above,.004,.09)),1-day)
+    if(spots.intensity){spots.target.position.copy(at);spots.position.copy(at).addScaledVector(e2,D).addScaledVector(right,D*.9).addScaledVector(up,-D*.2);spots.target.updateMatrixWorld()}
+    // By day no stars are seen from down here.
+    stars.material.opacity=Math.max(smoothstep(above,.015,.12),truth*(1-smoothstep(sky,-.22,-.06)))
+    stars.visible=stars.material.opacity>0
     sun.target.updateMatrixWorld()
     camera.D=D
+  }
+  /** The direction to the Sun: that of the launch, and on the way home that of the landing. */
+  let truth=0,day=1
+  const sunDirection=new V(),low=new T.Color('#ff9a55')
+  function sunward({flight:f,t}){
+    f.suns??=(()=>{
+      const {m}=f,first=onEarth(...sunPlace(m.a),f.turnAt(0)),end=f.phases.find(p=>p.id==='entry')
+      if(!end)return [first,first,0]
+      // Where only the day is known, the landing is in the late morning.
+      const at=m.z.length>12?sunPlace(m.z):[m.down[0]+30,sunPlace(m.z+' 12:00')[1]]
+      return [first,onEarth(...at,f.turnAt(f.total)),end.from]
+    })()
+    const [a,b,at]=f.suns
+    return sunDirection.copy(a).lerp(b,at?smoothstep(t,at-6,at-1):0).normalize()
   }
   /** Starts a smooth change to whatever is wanted next. */
   function glide(time=1500){
@@ -410,7 +475,16 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},l
     for(const o of [heat,dust,boom])o.renderOrder=5
     for(const o of [r.group,c.group,ship,rest,drive,person,slab,dust,boom,steam])if(o){root.add(o);o.visible=false}
     scene.add(root)
-    actors={m,root,rocket:r,craft:c,ship,rest,rover:drive,person,pad:slab,steam,fire,chutes,heat,dust,boom,free:[fire,heat,dust,boom,r.flame,steam]}
+    // Shadows of the tower and the rocket for the first moments of a start by day
+    const shades=!fine?[]:[slab,r.group].map(o=>{
+      const home=r.flame.parent
+      r.flame.removeFromParent()
+      const shade=o.clone();home.add(r.flame)
+      shade.traverse(x=>{if(x.isMesh)x.material=dim;if(['floor','pit'].includes(x.name))x.visible=false})
+      shade.visible=false;shade.matrixAutoUpdate=false;root.add(shade)
+      return shade
+    })
+    actors={m,root,shades,rocket:r,craft:c,ship,rest,rover:drive,person,pad:slab,steam,fire,chutes,heat,dust,boom,free:[fire,heat,dust,boom,r.flame,steam]}
   }
   const aim=new T.Quaternion()
   /** Sets a model at a point, as large as the given share of the view and at least in its real size, its nose along a direction. */
@@ -462,11 +536,16 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},l
       flame.scale.set(1,flick,1)
       if(launch&&padSpot&&u<.7){
         padAt(a.pad,padSpot,a.rocket.height)
+        {const up=onEarth(...padSpot),high=(p.distanceTo(EARTH)-EARTH_R)/METRE;glow.value.set(up.x,up.y,up.z,smoothstep(u,.002,.03)/(1+(high/900)**2)*flick)}
         release(a.pad,smoothstep(u,0,.05))
+        if(a.shades.length&&day>.3&&u<.24){
+          const up=onEarth(...padSpot,turnNow()),floor=a.pad.position.clone().addScaledVector(up,-a.pad.userData.top*a.rocket.height*METRE)
+          ;[a.pad,a.rocket.group].forEach((o,i)=>{o.updateMatrix();a.shades[i].visible=true;throwShadow(a.shades[i],o.matrix,floor,up,.3*METRE)})
+        }
         const age=u*(n.phase.to-n.phase.from)*.32
         if(fine&&age<1.65){
           a.steam.quaternion.copy(a.pad.quaternion);a.steam.scale.setScalar(METRE);a.steam.position.copy(onEarth(...padSpot,turnNow())).multiplyScalar(EARTH_R).add(EARTH)
-          a.steam.material.uniforms.age.value=age;a.steam.material.uniforms.tall.value=a.rocket.height;a.steam.visible=true
+          a.steam.material.uniforms.age.value=age;a.steam.material.uniforms.tall.value=a.rocket.height;a.steam.material.uniforms.day.value=day;a.steam.visible=true
         }
       }
       return s
@@ -628,7 +707,8 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},l
     o.visible=true
     // The satellite picture opens where the pit for the flames is.
     const pit=o.userData.hole
-    if(pit&&start?.group)start.group.children[1].material.userData.uniforms.hole.value.set(...pit.at.map(v=>v/4000),pit.half/4000)
+    if(pit&&start?.ground)start.ground.open(pit.at,pit.half)
+    else if(pit&&start?.group)start.group.children[1].material.userData.uniforms.hole.value.set(...pit.at.map(v=>v/4000),pit.half/4000)
     return deep
   }
 
@@ -833,14 +913,22 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},l
       const seen=playing||state.mode==='journey'?1:1-smoothstep(e,.05,.4),high=Math.max(1e-7,e/EARTH_R)
       earth.updateMatrix()
       sight.eyeAt.value.copy(camera.position).applyMatrix4(flatten.copy(earth.matrix).invert()).divideScalar(EARTH_R)
-      sight.sunAt.value.copy(sun.position).sub(sun.target.position).normalize().applyAxisAngle(Y,-turnNow()*rad)
+      sight.sunAt.value.copy(truth===1?sunDirection:sun.position.clone().sub(sun.target.position)).normalize().applyAxisAngle(Y,-turnNow()*rad)
+      sight.truth.value=truth
+      clock.value=now/1000%3600
+      hour(day)
+      if(start?.pad)sight.clear.value.set(...onEarth(...start.pad),.035)
       sight.eyeHigh.value=high;sight.natural.value=seen;sight.airy.value=lerp(.24,lerp(.5,.13,smoothstep(high,.0002,.006)),seen)
       // Down here the sky is clear, so that nothing hides the launch site.
-      sight.cloudy.value=playing||state.mode==='journey'?smoothstep(high,.012,.05):0
+      sight.cloudy.value=playing||state.mode==='journey'?smoothstep(high,.003,.016):0
     }
+    glow.value.w=0
     nearStart()
     moonSquares?.(camera,H*ratio,camera.position.length()<4)
-    earthSquares?.(camera,H*ratio,e<EARTH_R*3)
+    // Up to 12 km high the pictures around the launch site reach beyond the horizon, and the globe below them need not be drawn.
+    const covered=!!start?.ground?.full&&start.group.visible&&e<.0068
+    sea.visible=!covered
+    earthSquares?.(camera,H*ratio,e<EARTH_R*3&&!covered)
     pose(now)
     stand()
     moveCrowd(now)

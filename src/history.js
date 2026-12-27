@@ -21,7 +21,7 @@ import {download} from './export.js'
 import {battleOf,phaseOf} from './battles/index.js'
 import {openLink} from './links.js'
 import {leaving} from './trail.js'
-import {byRank,cluster,mix,spread,firstFrom,pickLabels,ticks,timeScale,zoomStep,chapterAt} from './historyIndex.js'
+import {byRank,cluster,mix,spread,firstFrom,pickLabels,periods,ticks,timeScale,zoomStep,chapterAt} from './historyIndex.js'
 import {setScene} from './music.js'
 import {readingTime} from './readingTime.js'
 import './history.css'
@@ -355,7 +355,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     selected=listed=routed=null
     dropTrail()
     paintLanes()
-    draw()
+    routes.again()
   }
   function line(b,row){
     const c=categories[row[3]],badge=make('span'),text=make('span',title(row))
@@ -435,7 +435,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     card.style.setProperty('--tone',c[2])
     showCard(group,row)
     if(centre)camera(row[5],row[6],journey?1.7:Math.max(4,region().view[2]),journey?undefined:besideCard())
-    draw()
+    routes.again()
   }
   // Where the card covers the middle of a small map, the place stands in what stays free, beside the card or below it.
   // Its text comes later, so below counts with the greatest height.
@@ -450,7 +450,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     placeCard(card,group,row,item=>date(item)+' · '+title(item),item=>{
       stop()
       choose(item,group,false)
-    },note,line)
+    },note,line,items=>periods(items)?.map(part=>[spanText([part[0][0],part.at(-1)[0]]),part]))
     aboutTown()
   }
   function openPlan(plan){
@@ -486,7 +486,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       text.append(make('small',when(item)))
       b.append(badge,text)
     })
-    draw()
+    routes.again()
   }
   // The marker of an event covers the town below it. The card and the name beside the marker lead there.
   const below=({x,y,half,r})=>townUnder(routes.towns(),{x,y,half,names:[r[7],r[8]].map(name=>name.split(' · ')[0])})

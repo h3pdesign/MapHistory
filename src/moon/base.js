@@ -13,9 +13,9 @@ export function between(from,to){
 /** Points written as differences, in metres. */
 const open=(list,from)=>{const out=[];let x=0,y=0;for(let i=from;i<list.length;i+=2){x+=list[i]/2;y+=list[i+1]/2;out.push([x,y])}return out}
 const WALLS=['#dcdad2','#cfcbc0','#d9d4c6','#c3c4c2','#e4e3de'],ROOFS=['#efeeea','#e2e0da','#cfd0cf','#dcd6c8','#bdbfc0'],ROAD='#8b8983',TRACK='#b9ab8f',RAIL='#5e5953',TANK='#eceeec'
-/** The surroundings of a pad: x points east, z south, one unit is a metre, and the ground bends away like the Earth. */
-export function surroundings(data,pad,far=5000){
-  const to=between(data.at,pad),at=[],colour=[],flat=[],paint=[],shade={},drop=(x,y)=>-(x*x+y*y)/2/R
+/** The surroundings of a pad: x points east, z south, one unit is a metre, and the ground bends away like the Earth. rise tells its height. */
+export function surroundings(data,pad,far=5000,rise=()=>0){
+  const to=between(data.at,pad),at=[],colour=[],flat=[],paint=[],shade={},drop=(x,y)=>rise(x,y)-(x*x+y*y)/2/R
   const col=c=>shade[c]??=new T.Color(c).toArray()
   const tri=(list,colours,c,...points)=>{for(const p of points)list.push(p[0],p[1],-p[2]);const k=col(c);for(let i=0;i<points.length;i++)colours.push(...k)}
   const quad=(c,a,b,d,e)=>tri(at,colour,c,a,b,d,a,d,e)
@@ -78,6 +78,41 @@ export function surroundings(data,pad,far=5000){
   return group
 }
 const wall=new T.MeshStandardMaterial({vertexColors:true,roughness:.85,side:T.DoubleSide}),street=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide})
+/** Lets the parts that take no light of their own follow the hour: 1 by day, 0 by night. */
+export const hour=day=>{street.color.setRGB(.10+.90*day,.11+.89*day,.15+.85*day)}
+const leaf=new T.MeshStandardMaterial({roughness:1,flatShading:true})
+/** Trees and shrubs where the small picture of the ground is blue, up to 1500 m from the pad and more of them near it. half: metres
+ * from the middle of that picture to its edge. The places of single plants are made up. */
+export function plants(picture,half,rise){
+  const n=picture.width,paper=new OffscreenCanvas(n,n),ctx=paper.getContext('2d',{willReadFrequently:true})
+  ctx.drawImage(picture,0,0)
+  const kind=ctx.getImageData(0,0,n,n).data,places=[]
+  for(let i=1;i<30000&&places.length<3400;i++){
+    const a=i*2.3999632,u=(i*.754878)%1,r=130+1370*u**1.6,x=Math.cos(a)*r,y=Math.sin(a)*r,k=4*(Math.floor((1-y/half)/2*n)*n+Math.floor((x/half+1)/2*n))
+    if(kind[k+2]>150&&kind[k+1]<60&&kind[k]<60)places.push([x,y,(i*.56984)%1])
+  }
+  if(!places.length)return null
+  const shape=new T.IcosahedronGeometry(1,1),p=shape.attributes.position
+  for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=.84+.3*Math.abs(Math.sin(x*7.1+z*5.3+y*3.7));p.setXYZ(i,x*k,Math.max(-.35,y*k),z*k)}
+  const mesh=new T.InstancedMesh(shape,leaf,places.length),m=new T.Matrix4(),q=new T.Quaternion(),up=new T.Vector3(0,1,0),c=new T.Color()
+  places.forEach(([x,y,k],i)=>{const s=1.1+2.2*k*k,high=s*(.8+.5*((k*7.3)%1));m.compose(new T.Vector3(x,rise(x,y)-(x*x+y*y)/2/R+high*.3,-y),q.setFromAxisAngle(up,k*40),new T.Vector3(s,high,s));mesh.setMatrixAt(i,m);mesh.setColorAt(i,c.setHSL(.215+.045*((k*3.7)%1),.40+.16*((k*5.1)%1),.085+.06*((k*9.7)%1)))})
+  return Object.assign(mesh,{name:'plants'})
+}
+/** Lamps along the roads, as points of light for a start by night. */
+export function lamps(data,pad,rise,far=2600){
+  const to=between(data.at,pad),at=[]
+  for(const r of data.r){
+    if(r[0]<0||r[0]<10)continue
+    let left=0,last=null
+    for(const p of open(r,1).map(p=>to(...p))){
+      if(last){const long=Math.hypot(p[0]-last[0],p[1]-last[1]);for(;left<long;left+=75){const k=left/long,x=last[0]+(p[0]-last[0])*k,y=last[1]+(p[1]-last[1])*k;if(Math.hypot(x,y)<far)at.push(x,rise(x,y)-(x*x+y*y)/2/R+8,-y)}left-=long}
+      last=p
+    }
+  }
+  const g=new T.BufferGeometry()
+  g.setAttribute('position',new T.Float32BufferAttribute(at,3))
+  return Object.assign(new T.Points(g,new T.PointsMaterial({color:'#ffc478',size:2,sizeAttenuation:false,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending})),{name:'lamps',renderOrder:3})
+}
 const regions=new Map()
 /** The file of a region, loaded once. */
 export const region=name=>{if(!regions.has(name))regions.set(name,fetch(`./moon/starts/${name}.json`).then(r=>{if(!r.ok)throw Error(name);return r.json()}));return regions.get(name)}
@@ -87,7 +122,7 @@ export function smoke(){
   const n=90,seed=new Float32Array(n*3),g=new T.BufferGeometry()
   for(let i=0;i<n;i++)seed.set([(i*.618034)%1,(i*.754878)%1,(i*.569840)%1],i*3)
   g.setAttribute('position',new T.BufferAttribute(seed,3))
-  const material=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{age:{value:0},high:{value:700},tall:{value:50},unit:{value:1}},
+  const material=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{age:{value:0},high:{value:700},tall:{value:50},unit:{value:1},day:{value:1}},
     vertexShader:`#include <common>
       #include <logdepthbuf_pars_vertex>
       uniform float age,high,tall,unit;varying float show,tone;
@@ -103,11 +138,11 @@ export function smoke(){
       }`,
     fragmentShader:`#include <common>
       #include <logdepthbuf_pars_fragment>
-      varying float show,tone;
+      varying float show,tone;uniform float day;
       void main(){
         #include <logdepthbuf_fragment>
         vec2 p=gl_PointCoord*2.-1.;float r=dot(p,p),a=1.-smoothstep(.15,1.,r);if(a*show<.01)discard;
-        gl_FragColor=vec4(mix(vec3(.62,.60,.58),vec3(.95,.94,.92),clamp(.62-p.y*.4-p.x*.2+tone*.15,0.,1.)),a*show*.5);
+        gl_FragColor=vec4(mix(vec3(.62,.60,.58),vec3(.95,.94,.92),clamp(.62-p.y*.4-p.x*.2+tone*.15,0.,1.))*mix(vec3(.62,.40,.24)*(1.1-tone*.7),vec3(1.),day),a*show*.5);
       }`})
   const o=new T.Points(g,material)
   o.frustumCulled=false

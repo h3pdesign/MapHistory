@@ -1,16 +1,17 @@
-import {arc,at,frame,grow,rect,within,CLOTH,DARK,PAVING,PLAIN,PLASTER,WOOD} from './kit.js'
+import {arc,at,frame,grow,rect,within,ASHLAR,CLOTH,DARK,PAVING,PLAIN,PLASTER,RUBBLE,WOOD} from './kit.js'
 import {props} from './props.js'
 
 // Krak des Chevaliers. The outlines come from the plan of data/plans/krak.txt, in metres around 36.29477 E, 34.7569 N. Heights,
 // vaults and the depth of the ditch come from the section on plate VI of Rey 1871, whose scale is 7.65 points to the metre.
+// The slope of the glacis, colours of the stone, black basalt at the foot, arches and embrasures follow about 150 photographs.
 // Level 0 is the lower courtyard, about 668 m above the sea.
 const HOSPITAL='#1d1b1b',SULTAN='#d3a63a'
-const outer=[[-67.8,79.5],[-62.6,82.8],[-54.4,80.4],[-30.2,85.2],[-15.1,86.7],[6.2,89.3],[20.6,91.2],[46.6,90.8],[55,67.4],[63.1,56],[70.7,-1.1],[62.6,-44.7],[56,-44.7],[57.2,-88],[50,-102],[35.9,-98],[24.1,-102.1],[12.8,-108.5],[-11.6,-114.2],[-20.8,-114.3],[-43.8,-89.6],[-49.8,-79.1],[-56,-44.6],[-57.8,-34.5],[-64.9,5.1],[-66.6,14.3],[-72.6,48.3],[-69.9,67.9]]
+const outer=[[-66.5,78],[-62.6,80.5],[-54.4,80.4],[-30.2,85.2],[-15.1,86.7],[6.2,89.3],[20.6,91.2],[46.6,90.8],[55,67.4],[63.1,56],[70.7,-1.1],[62.6,-44.7],[56,-44.7],[57.2,-88],[50,-102],[35.9,-98],[24.1,-102.1],[12.8,-108.5],[-11.6,-114.2],[-20.8,-114.3],[-43.8,-89.6],[-49.8,-79.1],[-56,-44.6],[-57.8,-34.5],[-64.9,5.1],[-66.6,14.3],[-72.6,48.3],[-69,68]]
 const mass=[[39,18],[32.5,-9.5],[27.7,-22.8],[24.2,-46.3],[25.8,-46.5],[24.2,-58.5],[21.7,-58.4],[13.9,-68.4],[-.9,-74.8],[-11,-72],[-24.5,-66],[-32.8,-19.2],[-35.4,-6.8],[-40.6,30.5],[-41,41],[-33,46],[-10.5,47],[0,52],[10,47.5],[27,39.8],[33,43],[42,40],[43.7,18.2]]
 const court=[[-7,-3.4],[-7,-31.8],[-19.5,-32],[-20.6,-57],[-2.5,-56],[-1.7,-42.2],[.6,-41.8],[.6,-31.9],[8,-32.5],[12.7,-14.5],[15.2,-3.4]]
 const sinking=(x,a,b)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)}
 const far=(ring,x,z)=>{let d=1e9;for(let i=0;i<ring.length;i++){const [ax,az]=ring[i],[bx,bz]=ring[(i+1)%ring.length],ex=bx-ax,ez=bz-az,t=Math.max(0,Math.min(1,((x-ax)*ex+(z-az)*ez)/(ex*ex+ez*ez)));d=Math.min(d,Math.hypot(ax+ex*t-x,az+ez*t-z))}return d}
-const around=grow(outer,-1.5)
+const around=grow(outer,-2.8)
 
 /** The land: natural is the height of today's ground above the lower courtyard. Before the outer wall the hill sloped down evenly. */
 export function land(x,z,natural,year){
@@ -21,7 +22,9 @@ export function land(x,z,natural,year){
   if(within(around,x,z)){
     if(within(mass,x,z)||z>54)return -10
     const lists=-7+1.3*sinking(z,-60,40)-(x>0?1:0)
-    return z>44?lists+(-8.6-lists)*sinking(z,44,54):lists
+    // To the east and north the inner castle stands on a bank of rock.
+    const bank=3.3*(1-sinking(far(mass,x,z),.5,8.5))*Math.max(sinking(x,2,14),1-sinking(z,-74,-62))*(1-sinking(z,8,18))
+    return z>44?lists+(-8.6-lists)*sinking(z,44,54):lists+bank
   }
   const d=far(around,x,z),south=sinking(z,20,85),east=sinking(x,0,50),foot=-14.5-1.5*south-2.5*east*(1-south)
   const rise=south>.5?sinking(d,17,44):sinking(d,3,60),rough=Math.sin(x*.31+z*.17)*Math.sin(z*.27-x*.12)*Math.min(1,d/12)*.7
@@ -30,7 +33,15 @@ export function land(x,z,natural,year){
 
 export function build(k,ground){
   const p=props(k,ground),{person,horse,tree,rock,banner,tent,trebuchet,lean,barrel,well,cart,loose}=p,u=k.using,{roll}=k
-  const stone='#cdbc9b',pale='#d8c9a9',warm='#c2ac85',floor=['#b9a785',PAVING],roofs=['#c2b293',PAVING]
+  const stone='#cfc5b0',pale='#d8cdb6',warm='#cdbf9f',white='#d6cfc0',basalt='#77736b',floor=['#b5a98f',PAVING],roofs=['#bdb39d',PAVING]
+  // Stones stained by rain and iron, and pale ones put in later: courses a finger's breadth before the wall. taken: heights with openings.
+  const stains=(ring,a,b,taken=[],share=1)=>{
+    const long=k.lengthOf(ring),n=Math.round(long*(b-a)/20*share),inks=['#cbb791','#bcb19b','#dad0bd','#d0bf9f','#b5ac99','#d6ccb8','#c3b79e']
+    for(let i=0;i<n;i++){
+      const y=Math.round((a+roll()*(b-a-1.4))/.43)*.43,high=.43*(1+Math.floor(roll()*2.6)),l=.8+roll()*3,s=roll()*(long-l),ink=inks[Math.floor(roll()*inks.length)]
+      if(!taken.some(([p,q])=>y<q+.25&&y+high>p-.25))loose({ink,kind:ASHLAR},()=>k.band(ring,s,s+l,-.02,.022,y,y+high))
+    }
+  }
   const slits=(ring,y,every,{high=1.9,wide=.16,deep=.9,skip=()=>false}={})=>{
     const out=[],n=ring.length
     for(let i=0;i<n;i++){const [ax,az]=ring[i],[bx,bz]=ring[(i+1)%n],l=Math.hypot(bx-ax,bz-az),m=Math.floor(l/every);for(let j=0;j<m;j++){const t=(j+.5)/m,q=[ax+(bx-ax)*t,az+(bz-az)*t];if(!skip(...q))out.push([q,y,'slit',wide,high,deep])}}
@@ -45,15 +56,18 @@ export function build(k,ground){
     if(out)k.solid(ring,y0,foot,{out})
     if(corbel){k.corbels(ring,y1-.7,{out:.55,every:1.05,high:.7});k.band(ring,0,k.lengthOf(ring),-.6,.62,y1,y1+.12)}
     if(box)k.boxes(ring,y1-.35,box)
+    stains(ring,Math.max(y0,-14.5),y1-(corbel||box?1.2:.4),[...rows.map(([y,,h=2])=>[y,y+h]),...[...openings,...windows].map(o=>[o[1],o[1]+o[4]])])
     k.parapet(ring,y1,{out:corbel?.6:0,...crown})
   })
 
   u({ink:stone},()=>{
   /* The inner castle */
   // The vaulted buildings around the courtyard carry the upper terrace. The first castle was all on this level.
-  const arches=[...[-16.5,-12,-7.5].map(x=>[[x,-57],.1,'pointed',3,4.6,2.6]),[[-4.4,-56],.1,'pointed',2.4,4.2,2.2],[[2.5,-3.4],.1,'pointed',2.8,5,2.4],[[-.6,-3.4],.1,'pointed',2.6,5,2.4],[[14,-9],.1,'pointed',1.8,3,1.5,'door'],[[10.6,-23],.1,'pointed',3.2,4.4,3],[[.6,-36.5],.1,'pointed',2.6,4.2,3],[[-20,-45],.1,'pointed',2.6,4.2,2],[[-19.8,-37],.1,'pointed',2.6,4.2,2],[[-7,-19.5],.1,'pointed',1.9,3.6,1.2,'door'],[[-7,-10],.1,'pointed',1.9,3.6,1.2,'door'],...[-28,-23.7,-14.8,-6.2].map(z=>[[-7,z],1.6,'pointed',.9,2.2,.7,'glass'])]
+  const arches=[...[-16.5,-12,-7.5].map(x=>[[x,-57],.1,'pointed',3,4.6,2.6]),[[-4.4,-56],.1,'pointed',2.4,4.2,2.2],[[7.6,-3.4],.1,'pointed',4.4,5.7,3],[[2.2,-3.4],.1,'pointed',4.2,5.5,3],[[14,-9],.1,'pointed',1.8,3,1.5,'door'],[[10.6,-23],.1,'pointed',3.2,4.4,3],[[.6,-36.5],.1,'pointed',2.6,4.2,3],[[-20,-45],.1,'pointed',2.6,4.2,2],[[-19.8,-37],.1,'pointed',2.6,4.2,2],[[-7,-19.5],.1,'pointed',1.9,3.6,1.2,'door'],[[-7,-10],.1,'pointed',1.9,3.6,1.2,'door'],[[-17,-32],.1,'pointed',1.4,2.7,1,'door'],[[-13.6,-32],3.1,'rect',.6,1.6,.8,'glass'],[[-12.8,-32],3.1,'rect',.6,1.6,.8,'glass'],[[-13.2,-32],5.4,'round',1.1,1.1,.8,'glass'],...[-28,-23.7,-14.8,-6.2].map(z=>[[-7,z],1.6,'pointed',.9,2.2,.7,'glass'])]
   const outside=[...slits(mass,2.2,8.5,{high:1.7,skip:(x,z)=>z>17||within(rect(frame(30,-17,109),14,12),x,z)}),[[28.9,-19.6],.05,'pointed',3.1,4.6,2.8,'door'],[[24.9,-52.6],4,'pointed',.9,2.3,.8,'glass']]
   k.solid(mass,-14,0,{top:floor})
+  u({ink:basalt,kind:RUBBLE},()=>k.solid(grow(mass,.12),-14,-3.9))
+  stains(mass,-3.6,8,[[0,4.7],[1.6,4]])
   named(['Galleries around the courtyard','Gewölbte Gänge um den Hof'],['Vaulted rooms stand along the whole wall and open on the courtyard: stores, kitchens, stables. They belong to the first castle of the Hospitallers, built after the earthquake of 1170.','Gewölbte Räume säumen die ganze Mauer und öffnen sich zum Hof: Lager, Küchen, Ställe. Sie gehören zur ersten Burg der Johanniter, gebaut nach dem Erdbeben von 1170.'],()=>k.solid(mass,-2,8.8,{holes:[court],yard:arches,openings:outside,top:floor}))
   // Rooms within it, seen where the castle is cut open.
   u({ink:pale},()=>{
@@ -71,17 +85,24 @@ export function build(k,ground){
     named(['South tower of the first castle','Südturm der ersten Burg'],['The main tower looked at the ridge, from where every attack had to come. Its place is known, its height is a guess.','Der Hauptturm blickte auf den Bergrücken, von dem jeder Angriff kommen musste. Sein Platz ist bekannt, seine Höhe geschätzt.'],()=>tower(rect(frame(-1,45,95),15,14),-14,19,{rows:[[4,[180,150,210]],[11,[180,95,265]]],openings:[[5,8.85,'pointed',1.3,2.5,1.2,'door']]}))
     for(const [x,z,t] of [[33,-13,107],[27.6,-25,107]])tower(rect(frame(x,z,t),6,7.5),-14,14.6,{rows:[[3,[100]],[10,[100]]]})
     k.stairs([-6,30,8.8],[-6,36,11.6],2,{solidTo:8.6})
-    lean([-20,24],[-26,-2],4.4,8.8,2.3,3.5);lean([18,30],[24,8],-4.2,8.8,2.3,3.5)
+    lean([-20,24],[-26,-2],4.4,8.8,2.3,3.5,{ink:'#94805f',kind:WOOD});lean([18,30],[24,8],-4.2,8.8,2.3,3.5,{ink:'#94805f',kind:WOOD})
   })
 
   named(['Great glacis','Großes Glacis'],['After 1203 a mountain of masonry was laid against the west and south of the castle. It held the walls in an earthquake, kept miners away and gave no foothold. An Arab writer called it “the hill”.','Nach 1203 wurde ein Berg aus Mauerwerk vor die West- und Südseite gelegt. Er stützte die Mauern bei Erdbeben, hielt Mineure fern und bot keinen Halt. Ein arabischer Autor nannte ihn „den Hügel“.'],()=>u({span:[1203,1e4],tone:.97},()=>{
-    // [foot x, z, y, edge x, z, y]
-    const list=[[50,52.6,-9,41,41,3.5],[40,56.6,-9.5,36,46,4.5],[29,58,-9.5,27,41,5],[11.3,64.4,-9.8,7.5,53.5,6],[1,63.4,-9.8,-1.5,56.5,6],[-9,60.2,-9.8,-8.3,52.8,6],[-28,56.2,-9.8,-29,47,6],[-38,54,-9.8,-37,50.9,6.6],[-46.8,51.3,-9,-45.5,48.2,7],[-46.8,40,-8.4,-48,39.6,7.4],[-45.6,28,-7.8,-41.6,29.6,7.8],[-43,0,-7.4,-36.6,-6,8],[-42,-13,-7.4,-41,-13.5,7.6],[-39.6,-21,-7.6,-34,-19.4,8],[-35,-44,-8,-29.6,-43,7.2],[-30.6,-69.4,-8.4,-26.4,-66,6]]
-    const p3=(a,i)=>[a[i],a[i+2],a[i+1]],inner=a=>{const [cx,cz]=[-1,5],dx=cx-a[3],dz=cz-a[4],l=Math.hypot(dx,dz);return [a[3]+dx/l*2.5,a[4]+dz/l*2.5]}
+    // [foot x, z, y, edge x, z, y]. In the south it rises to the walk between the towers, which stand out of it.
+    const list=[[47,53.5,-9,41,43,7],[38,57.4,-9.4,35.7,47.5,8.5],[30,59,-9.5,29.4,46,13],[24,60.6,-9.7,25,43.4,15.8],[11.3,64.6,-9.8,10,50.2,15.8],[-9,61.8,-9.8,-11,47.6,15.5],[-28,58,-9.8,-28.5,45.6,15.3],[-38,56.4,-9.8,-36,44,15],[-48.8,53.2,-9.2,-38.6,42,15],[-49.2,42,-8.5,-40,38,13],[-47.4,30,-7.9,-41.2,30,8.8],[-45.4,12,-7.6,-38.7,12,8.6],[-43.4,-1,-7.4,-37,-3,8.5],[-42.2,-13,-7.4,-36,-13,8.3],[-39.8,-22,-7.6,-34,-21,8],[-35.2,-44,-8,-30,-43,7.5],[-30.8,-69.4,-8.4,-26.6,-66,6.6]]
+    const p3=(a,i)=>[a[i],a[i+2],a[i+1]],inner=a=>{const [cx,cz]=[-1,5],dx=cx-a[3],dz=cz-a[4],l=Math.hypot(dx,dz);return [a[3]+dx/l*2.5,a[4]+dz/l*2.5]},rows=22,joints=new Map(),joint=(i,y,x,cols)=>{if(x<=0||x>=cols)return x<=0?0:1;const key=i+'|'+y+'|'+x;if(!joints.has(key))joints.set(key,(x+(y%2?.28:-.18)+(roll()-.5)*.4)/cols);return joints.get(key)}
     let run=0
     for(let i=0;i<list.length-1;i++){
       const a=list[i],b=list[i+1],A=p3(a,0),B=p3(b,0),C=p3(b,3),D=p3(a,3),[bx,bz]=inner(b),[ax,az]=inner(a),l=Math.hypot(b[0]-a[0],b[1]-a[1]),s=Math.hypot(D[0]-A[0],D[1]-A[1],D[2]-A[2]),deep=v=>[v[0],-13,v[2]]
-      k.quad(B,A,D,C,[[-run-l,0],[-run,0],[-run,s],[-run-l,s]]);k.quad(C,D,[ax,D[1],az],[bx,C[1],bz]);k.quad([ax,D[1],az],[ax,-13,az],[bx,-13,bz],[bx,C[1],bz])
+      // Block by block, each with its own tone; every third one stands out a hand's breadth.
+      const on=(x,y)=>A.map((v,j)=>(v*(1-x)+B[j]*x)*(1-y)+(D[j]*(1-x)+C[j]*x)*y),e=on(1,.5).map((v,j)=>v-on(0,.5)[j]),f=on(.5,1).map((v,j)=>v-on(.5,0)[j]),n=[f[1]*e[2]-f[2]*e[1],f[2]*e[0]-f[0]*e[2],f[0]*e[1]-f[1]*e[0]],size=Math.hypot(...n),out=n.map(v=>v/size),cols=Math.max(1,Math.round(l/2.4))
+      for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+        const y0=y/rows,y1=(y+1)/rows,x0=joint(i,y,x,cols),x1=joint(i,y,x+1,cols),q=[on(x1,y0),on(x0,y0),on(x0,y1),on(x1,y1)],t=[[-run-x1*l,y0*s],[-run-x0*l,y0*s],[-run-x0*l,y1*s],[-run-x1*l,y1*s]],dark=i<8&&y<4
+        u(dark?{ink:basalt,kind:RUBBLE,tone:.85+roll()*.35}:{ink:white,tone:.91+roll()*.12},()=>k.quad(...q,t))
+        if(roll()<.3)loose(dark?{ink:basalt,kind:RUBBLE}:{ink:roll()<.12?'#cdbfa3':white,tone:.93+roll()*.12},()=>{const h=.05+roll()*.07,r=q.map(p=>p.map((v,j)=>v+out[j]*h));k.quad(...r,t);for(let j=0;j<4;j++)k.quad(q[j],q[(j+1)%4],r[(j+1)%4],r[j])})
+      }
+      k.quad(C,D,[ax,D[1],az],[bx,C[1],bz]);k.quad([ax,D[1],az],[ax,-13,az],[bx,-13,bz],[bx,C[1],bz])
       k.quad(deep(B),deep(A),A,B);k.quad([bx,-13,bz],[ax,-13,az],deep(A),deep(B));run+=l
       if(i===0)k.polygon([A,deep(A),[ax,-13,az],[ax,D[1],az],D]);if(i===list.length-2)k.polygon([B,C,[bx,C[1],bz],[bx,-13,bz],deep(B)])
     }
@@ -101,7 +122,7 @@ export function build(k,ground){
       }
     })
     named(['West tower','Westturm'],['Behind the great hall this tower guards the western wall. Three large slits open on the level of the walk.','Hinter dem großen Saal bewacht dieser Turm die Westmauer. Auf Höhe des Wehrgangs öffnen sich drei große Scharten.'],()=>{
-      tower([[-20.2,-17.8],[-20.6,-6.2],[-35.4,-6.8],...arc(-34.6,-13,6.4,185,355,9).slice(1,-1),[-34.2,-19.2]],-13,16.2,{rows:[[2,[250,285]],[10.4,[240,272,305],2.4]],openings:[[[-20.4,-14.5],8.9,'pointed',1.2,2.3,1,'door'],[[-20.4,-9],10,'pointed',.8,1.6,.7,'glass']]})
+      tower([[-20.2,-17.8],[-20.6,-6.2],[-35.4,-6.8],...arc(-34.6,-13,6.4,185,355,9).slice(1,-1),[-34.2,-19.2]],-13,16.2,{rows:[[2,[250,285]],[10.4,[240,272,305],2.4]],openings:[[[-20.4,-12],8.9,'pointed',5,5.4,1.6,'dark']]})
       u({ink:pale},()=>k.vault(frame(-30,-12.7,96),13,7.4,8.9,11.4,15,{ribs:2,groin:true}))
     })
     // The three great towers to the south.
@@ -127,14 +148,19 @@ export function build(k,ground){
       u({ink:pale},()=>{for(const [a,b] of [[9,16.4],[18,25.2]]){k.solid(arc(-38.6,40.4,5.6,0,360,28),a,b-1.6,{inside:true})}})
     })
     named(['Lodgings of the knights','Wohnbau der Ritter'],['Two storeys between the towers, now a ruin. The rooms looked on the courtyard.','Zwei Geschosse zwischen den Türmen, heute eine Ruine. Die Räume blickten auf den Hof.'],()=>{
-      const r=[[-28.6,29.4],[-12.6,30.4],[-11,46.6],[-29,44.4]]
-      k.solid(r,-10,21.6,{openings:[...[-26,-22.6,-18,-14.8].flatMap(x=>[[[x,30],12.2,'pointed',.7,1.9,.8,'glass'],[[x,30],18,'pointed',.7,1.9,.8,'glass']]),[[-20.4,30],8.85,'pointed',1.5,2.6,1.2,'door'],[[-15,46],12,'slit',.17,2,1],[[-20,45.6],12,'slit',.17,2,1],[[-25,45],12,'slit',.17,2,1],[[-17.5,46],18,'slit',.17,2,1],[[-23,45.3],18,'slit',.17,2,1]],top:roofs})
-      k.parapet([[-29,44.4],[-11,46.6]],21.6,{closed:false,out:0});k.parapet([[-12.6,30.4],[-28.6,29.4]],21.6,{closed:false,out:0,loops:false,high:.05,gap:.001,breast:.8})
-      u({ink:pale},()=>{k.vault(frame(-20.4,37.4,95),14.6,9.4,8.9,11.6,15,{ribs:3,groin:true});k.vault(frame(-20.4,37.4,95),14.6,9.4,16.6,18.6,20.8,{ribs:3})})
+      const r=[[-28.6,29.4],[-12.6,30.4],[-11.6,43.8],[-29,41.8]]
+      k.solid(r,-10,21.6,{openings:[...[-26,-22.6,-18,-14.8].flatMap(x=>[[[x,30],12.2,'pointed',.7,1.9,.8,'glass'],[[x,30],18,'pointed',.7,1.9,.8,'glass']]),[[-20.4,30],8.85,'pointed',1.5,2.6,1.2,'door'],[[-14.5,43.5],17.2,'slit',.17,2,1],[[-19,43],15.6,'pointed',1.1,2.2,.8,'door'],[[-22.5,42.5],17.2,'slit',.17,2,1],[[-26,42.1],17.2,'slit',.17,2,1]],top:roofs})
+      k.parapet([[-29,41.8],[-11.6,43.8]],21.6,{closed:false,out:0});k.parapet([[-29.4,45.5],[-11,47.6]],15.3,{closed:false,out:0});k.parapet([[-12.6,30.4],[-28.6,29.4]],21.6,{closed:false,out:0,loops:false,high:.05,gap:.001,breast:.8})
+      u({ink:pale},()=>{k.vault(frame(-20.4,36.3,96),14.6,8.6,8.9,11.6,15,{ribs:3,groin:true});k.vault(frame(-20.4,36.3,96),14.6,8.6,16.6,18.6,20.8,{ribs:3})})
     })
     named(['Place of arms','Waffenplatz'],['The mass of masonry between the towers is 18 metres deep. Engines could stand on it to shoot at the ridge.','Der Mauerblock zwischen den Türmen ist 18 Meter tief. Auf ihm konnten Wurfmaschinen stehen, die den Bergrücken beschossen.'],()=>{
-      const r=[[3.4,29.8],[27.6,18],[27.6,40.4],[9.6,48.4],[5,50]]
-      k.solid(r,-10,15.9,{openings:[[[14,24.6],8.85,'pointed',2,3.2,2,'door']],top:roofs});k.parapet([[9.6,48.4],[27.6,40.4]],15.9,{closed:false,breast:1.4,high:1.3})
+      const r=[[3.4,29.8],[27.6,18],[27.6,42],[10,49.8],[5,51]]
+      k.solid(r,-10,15.9,{openings:[[[22.3,20.6],8.85,'pointed',5.6,5.4,4,'dark'],[[16.1,23.6],8.85,'pointed',3.2,3.8,2.4,'dark']],top:roofs})
+      // The breastwork has square openings, each large enough for an archer, under a coping.
+      const f=frame(18.8,45.7,66),l=19
+      k.plate(f,[[-l/2,15.8],[l/2,15.8],[l/2,20.4],[-l/2,20.4]],[-7.5,-4.5,-1.5,1.5,4.5,7.5].map(a=>[[a-.5,17.5],[a+.5,17.5],[a+.5,19.2],[a-.5,19.2]]),1)
+      k.solid(rect(f,l+.1,1.25),20.35,20.6)
+      k.stairs([4.6,27.9,8.8],[14.2,23.2,15.9],1.9,{solidTo:8.6});k.solid(rect(frame(15,22.8,116),1.9,1.9),8.6,15.9,{top:roofs})
       trebuchetSmall()
     })
     function trebuchetSmall(){const f=frame(17,35,180);loose({ink:'#80613c',kind:WOOD},()=>{const q=(a,b,h)=>{const [x,z]=at(f,a,b);return [x,16+h,z]};for(const s of [-1,1]){k.beam(q(-2.4,s,.15),q(2.4,s,.15),.28);k.beam(q(-1.6,s,.2),q(0,s,4),.24);k.beam(q(1.6,s,.2),q(0,s,4),.24)}k.beam(q(0,-1.3,4),q(0,1.3,4),.22);k.beam(q(-4.4,0,1.1),q(1.4,0,5),.24);k.beam(q(1.4,-.6,3.6),q(1.4,.6,3.6),1,1.2);k.beam(q(1.4,0,4.9),q(1.4,0,3.8),.12)})}
@@ -147,12 +173,14 @@ export function build(k,ground){
     })
     k.parapet([[24.2,-58.5],[21.7,-58.4],[13.9,-68.4],[-.9,-74.8],[-11,-72]].reverse(),8.8,{closed:false,out:0,thick:.7,breast:1.15,left:true})
     // Wooden lean-to along the western wall and a threshing floor.
-    lean([-28.6,28],[-24.8,3],4.6,8.8,2.4,3.7);named(['Stone floor','Steinerner Tisch'],['A round platform of cut stone, one foot high, perhaps for threshing grain.','Eine runde Plattform aus Quadern, einen Fuß hoch, vielleicht zum Dreschen von Getreide.'],()=>k.solid(arc(3,13,3.6,0,360,28),8.7,9.15))
+    lean([-28.6,28],[-24.8,3],4.6,8.8,2.4,3.5,{ink:'#94805f',kind:WOOD});named(['Stone floor','Steinerner Tisch'],['A round platform of cut stone, one foot high, perhaps for threshing grain.','Eine runde Plattform aus Quadern, einen Fuß hoch, vielleicht zum Dreschen von Getreide.'],()=>k.solid(arc(3,13,3.6,0,360,28),8.7,9.15))
+    // Shafts that let light and air into the stores below.
+    for(const [x,z] of [[-14,6],[-14,14],[-14,21],[-5,3],[-4,21],[11,7],[13,14],[19,2],[-23,-40],[-22,-52],[-12,-64],[2,-66]]){const q=rect(frame(x,z,8),1.5,1.5);k.solid(q,8.7,9.1,{holes:[grow(q,-.3)]});loose({ink:'#2a221b',kind:DARK},()=>k.lid(grow(q,-.3),8.84))}
     // North tower with its three tall arches.
     named(['Latrine tower','Latrinenturm'],['About a dozen latrines on the upper level emptied through a shaft behind the three great arches. The postern at its foot was hidden by the buttress. Arabs called it the Tower of the King’s Daughter.','Rund ein Dutzend Latrinen im Obergeschoss leerten sich durch einen Schacht hinter den drei großen Bögen. Der Strebepfeiler verbarg die Pforte am Fuß. Araber nannten ihn den Turm der Königstochter.'],()=>{
       const f=frame(-17.2,-70.4,66),r=rect(f,15.8,12.4)
       const north=t=>at(f,t,-6.2)
-      tower(r,-13,15.4,{openings:[...[-4.7,0,4.7].map(t=>[north(t),-6,'pointed',3.1,13.6,1.4,'stone']),...[-5.8,-3.5,-1.2,1.2,3.5,5.8].map(t=>[north(t),8.6,'pointed',1.7,2.6,.4,'stone']),[at(f,-7.9,1),3,'slit',.17,2,1],[at(f,0,6.2),8.85,'pointed',1.2,2.3,.8,'door']],rows:[[12,[336,20,300]]],corbel:true,out:1.6,foot:-6.4})
+      tower(r,-13,15.4,{openings:[...[-4.7,0,4.7].map(t=>[north(t),-6,'pointed',3.1,13.6,1.4,'stone']),...[-5.8,-3.5,-1.2,1.2,3.5,5.8].map(t=>[north(t),8.6,'pointed',1.7,2.6,.4,'stone']),[at(f,-7.9,1),3,'slit',.17,2,1],[at(f,0,6.2),8.85,'pointed',1.2,2.3,.8,'door']],rows:[[12,[336,20]]],windows:[[at(f,-7.9,-1),11.2,'round',1.1,2.8,.8,'glass']],out:1.6,foot:-6.4})
       u({ink:pale},()=>k.vault(f,11,7,8.9,11,14.2,{ribs:2}))
     })
   })
@@ -177,24 +205,34 @@ export function build(k,ground){
     k.solid(hall,8.7,11.6,{openings:[[[-8.3,-24],9.3,'pointed',1.1,1.7,.5,'glass'],[[-8.3,-10],9.3,'pointed',1.1,1.7,.5,'glass'],[[-14,-31],9.2,'pointed',1.4,1.9,.5,'glass']],top:roofs});k.parapet(hall,11.6,{loops:false,high:.05,gap:.001,breast:.6})
     u({ink:'#e6dabd'},()=>k.vault(frame(-13.4,-16.8,179),25,7,.05,5.2,9.7,{ribs:3,groin:true,inkRib:'#cdb98f'}))
   }))
-  // The front of the gallery stands in the courtyard: six bays, two with doors, four with tracery.
-  named(['Loggia','Loggia'],['Four openings with twin lights and a round window above, two doors. The capitals carry leaves, the buttresses hold the vault and drain the roof into the cistern.','Vier Öffnungen mit Doppelbögen und Rundfenster darüber, zwei Türen. Die Kapitelle tragen Blattwerk, die Pfeiler halten das Gewölbe und leiten den Regen in die Zisterne.'],()=>u({...span,ink:'#e2d3b2',kind:PLAIN},()=>{
-    const x=-1.2,bay=4.45,z0=-30.6
+  // The front of the gallery stands in the courtyard: seven bays, two with doors, five with tracery.
+  named(['Loggia','Loggia'],['Five openings with twin lights and a rose above, two doors. The capitals carry leaves, the buttresses hold the vault and drain the roof into the cistern.','Fünf Öffnungen mit Doppelbögen und einer Rose darüber, zwei Türen. Die Kapitelle tragen Blattwerk, die Pfeiler halten das Gewölbe und leiten den Regen in die Zisterne.'],()=>u({...span,ink:'#d3c4a4',kind:ASHLAR},()=>{
+    const x=-1.2,bay=3.89,z0=-30.7
     k.solid([[-7.2,-31.9],[-7.2,-3.3],[x+.35,-3.3],[x+.35,-31.9]],7.6,8.8,{top:roofs})
     k.band([[x+.35,-31.2],[x+.35,-3.5]].reverse(),0,27.7,-.1,.22,8.3,8.75,{closed:false})
-    for(let i=0;i<=6;i++){const z=z0+i*bay;k.solid(rect(frame(x+.35,z,90),1.5,.95),0,6.4);k.solid(rect(frame(x+.1,z,90),1,.8),6.3,8.3);k.solid(rect(frame(x+.35,z,90),1.66,1.1),0,.35)}
-    for(let i=0;i<6;i++){
-      const z=z0+(i+.5)*bay,door=i===1||i===4,f=frame(x,z,180),plate=(holes,y0,y1,w,d)=>window_(f,holes,y0,y1,w,d)
-      if(door){plate([['pointed',0,.02,2.2,4.6]],0,7.7,bay-.9,.45);u({ink:'#f0e2bf'},()=>{for(const s of [-1,1])k.column(x+.3,z+s*1.28,.11,.1,2.9)})}
+    // Buttresses with a stepped foot and a gabled head; one goes up to the eaves.
+    for(let i=0;i<=7;i++){
+      const z=z0+i*bay,top=i===3?7.1:5.5,f=frame(x+.35,z,90)
+      k.solid(rect(f,1.5,.9),0,top);k.solid(rect(f,1.72,1.12),0,.45);k.solid(rect(f,1.62,1.02),.45,.62);k.solid(rect(f,1.64,1.04),top-.16,top);k.roof(f,1.5,.9,top,.62,{over:.08,gable:{ink:'#d3c4a4',kind:PLAIN}})
+    }
+    for(let i=0;i<7;i++){
+      const z=z0+(i+.5)*bay,door=i===2||i===5,f=frame(x,z,180),foot=door?.02:.95,wide=door?2.5:2.6,high=door?5.2:5.1
+      window_(f,[['pointed',0,foot,wide,high]],0,7.7,bay+.02,.6)
+      // Two mouldings follow the arch, the outer one as a hood.
+      u({ink:'#dccfb2',kind:PLAIN,loose:true},()=>{for(const [o,off,w] of [[.12,.33,.17],[-.1,.2,.14]]){const line=arch(0,foot,wide+o*2,high+o).slice(2);for(let j=1;j<line.length;j++){const p=([a,y])=>{const [px,pz]=at(f,a,0);return [px+off,y,pz]};k.beam(p(line[j-1]),p(line[j]),w)}}})
+      if(door)u({ink:'#dccfb2',kind:PLAIN},()=>{for(const s of [-1,1])for(const o of [0,.3])k.column(x-.1-o,z+s*(1.13-o*.25),.1,.02,3.05)})
       else{
-        // The parapet, two lights and a rose under one arch.
-        plate([['pointed',-.72,1.35,1.12,3.1],['pointed',.72,1.35,1.12,3.1],['rose',0,5.15,.72]],0,7.7,bay-.9,.4)
-        u({ink:'#f0e2bf'},()=>{for(const s of [-1.42,0,1.42])k.column(x+.22,z+s,.09,1.3,3.3)})
+        // Two lights and a rose under one arch, set back in it, on a sill.
+        u({ink:'#d9cbad',kind:PLAIN},()=>{
+          window_(frame(x-.06,z,180),[['pointed',-.64,1.02,1.08,3],['pointed',.64,1.02,1.08,3],['rose',0,4.75,.66]],.9,6.2,2.9,.22)
+          k.solid(rect(frame(x+.1,z,180),2.6,.8),.82,1.02)
+          for(const s of [-1.22,0,1.22])for(const o of [-.1,.12])k.column(x+.06+o,z+s,.085,1.02,3.3)
+        })
       }
     }
     k.solid([[-7.2,-31.2],[-7.2,-3.5],[x-.4,-3.5],[x-.4,-31.2]],-.1,.18,{top:floor})
-    // Ribs of the six small vaults.
-    u({ink:'#dccaa4',kind:PLAIN,loose:true},()=>{for(let i=0;i<=6;i++)for(const s of [0,1])if(i+s<=6)for(let j=0;j<10;j++){const p=q=>[-7+(x+6.6)*q/10,4.6+3*Math.sin(q/10*Math.PI)**.7,z0+(i+s*q/10)*bay];k.beam(p(j),p(j+1),.24)}})
+    // Ribs of the seven small vaults.
+    u({ink:'#dccaa4',kind:PLAIN,loose:true},()=>{for(let i=0;i<=7;i++)for(const s of [0,1])if(i+s<=7)for(let j=0;j<10;j++){const p=q=>[-7+(x+6.6)*q/10,4.6+3*Math.sin(q/10*Math.PI)**.7,z0+(i+s*q/10)*bay];k.beam(p(j),p(j+1),.24)}})
   }))
   /** A plate of stone with real openings, seen from both sides. */
   function window_(f,holes,y0,y1,w,thick){
@@ -204,7 +242,7 @@ export function build(k,ground){
   function arch(u0,v0,w,h){const out=[[u0-w/2,v0],[u0+w/2,v0]],rise=w*.86,n=6;for(let i=0;i<=n;i++){const t=i/n*Math.PI/3;out.push([u0-w/2+w*Math.cos(t),v0+h-rise+w*Math.sin(t)*rise/(w*.866)])}for(let i=n-1;i>=0;i--){const t=i/n*Math.PI/3;out.push([u0+w/2-w*Math.cos(t),v0+h-rise+w*Math.sin(t)*rise/(w*.866)])}return out}
   u({span:[1170,1249]},()=>k.solid([[-7.2,-32],[-7.2,-3.2],[-2.8,-3.2],[-2.8,-32]],-.2,8.8,{top:floor,openings:[-26,-17,-8].map(z=>[[-2.8,z],.1,'pointed',2.4,4.4,2])}))
   // The gentle stair from the lower to the upper courtyard.
-  k.stairs([5.2,-23.5,0],[10,-3.6,8.8],3.6,{solidTo:-.2,tread:.6})
+  k.stairs([8.9,-21.4,0],[13.2,-3.6,8.8],3.5,{solidTo:-.2,tread:.6})
   well(2.4,-37,0)
 
   /* The approach: ramps, turns and gates to the east */
@@ -228,8 +266,9 @@ export function build(k,ground){
     /* The outer ward */
     const curtain=['Built around the middle of the 13th century: 3 metres thick, with round towers, vaulted niches for crossbows and stone boxes on corbels, from which the foot of the wall could be covered.','Um die Mitte des 13. Jahrhunderts gebaut: 3 Meter dick, mit Rundtürmen, gewölbten Nischen für Armbrüste und steinernen Kästen auf Konsolen, von denen sich der Mauerfuß decken ließ.']
     named(['Outer wall','Äußere Mauer'],curtain,()=>{
-      k.solid(outer,-25,0,{holes:[grow(outer,-3.2)],openings:slits(outer,-6.4,6.4,{high:2.6}),top:roofs})
-      k.solid(grow(outer,.02),-25,-11.5,{out:1.5,holes:[grow(outer,-1)]})
+      k.solid(outer,-25,0,{holes:[grow(outer,-3.2)],openings:slits(outer,-6.4,6.4,{high:2.6}),top:roofs,yard:slits(grow(outer,-3.2),-6.6,6.2,{skip:(x,z)=>z>50||x>0&&z>-46}).map(([q])=>[q,-6.7,'pointed',2.1,2.9,1.5,'dark'])})
+      u({ink:basalt,kind:RUBBLE},()=>k.solid(grow(outer,.02),-25,-12.7,{out:1.5,holes:[grow(outer,-1)]}))
+      stains(outer,-12.4,-1,[[-6.4,-3.8]],1.3)
       const s=i=>{let d=0;for(let j=0;j<i;j++)d+=Math.hypot(outer[j+1][0]-outer[j][0],outer[j+1][1]-outer[j][1]);return d}
       // The southern front stands higher.
       const south=[[-66,78],[-54.4,80.4],[-30.2,85.2],[-15.1,86.7],[6.2,89.3],[20.6,91.2],[45.4,90.8]],inner=[[45,87.2],[20.6,87.8],[6.2,86],[-15.1,83.4],[-30.2,81.8],[-54,77.2],[-64,75]]
@@ -245,19 +284,20 @@ export function build(k,ground){
       const ring=arc(x,z,r,0,360,30);tower(ring,-25,top,{rows:[[-7,[b-45,b,b+45],2.4],[-1.6,[b-55,b,b+55],1.8]],out:1.2,foot:-11,box:{every:3.6,wide:1.6,deep:.75,hold:2,from:0,to:k.lengthOf(ring)}})
       u({ink:pale},()=>k.solid(arc(x,z,r-2.4,0,360,16),-7.6,-3.6,{inside:true}))
     })
-    small(-57,-39.6,5.2,3.2,275);small(-66,9.6,5.4,3.2,275);small(-73.6,52.4,6,3.4,265)
+    small(-57,-39.6,5.2,1.9,275);small(-66,9.6,5.4,1.9,275);small(-73.6,52.4,6,2.1,265)
     named(['Tower of the windmill','Turm der Windmühle'],['Corbels around its top and its Arabic name, Burj at-Tahuna, show that a windmill stood here to grind the garrison’s grain. The mill is drawn after Viollet-le-Duc.','Konsolen am oberen Rand und der arabische Name Burdsch at-Tahuna zeigen, dass hier eine Windmühle das Korn der Besatzung mahlte. Die Mühle ist nach Viollet-le-Duc gezeichnet.'],()=>{
       const x=-47.6,z=-86.4
       tower(arc(x,z,5.4,0,360,30),-25,3,{rows:[[-7,[270,310,350],2.4]],out:1.2,foot:-11,box:{every:3.6,wide:1.6,deep:.75}})
       k.solid(arc(x,z,2.9,0,360,24),2.9,7.2,{openings:[[140,3.05,'pointed',1,2,.6,'door'],[320,4.6,'slit',.3,1,.5]]});k.corbels(arc(x,z,2.9,0,360,24),6.3,{out:.7,every:1.5,high:.8})
-      loose({ink:'#8a6a45',kind:WOOD},()=>k.cone(x,z,3.5,3.2,7.1,9.6,16));loose({ink:'#a87d4c',kind:WOOD},()=>k.cone(x,z,3.7,.2,9.6,13,16))
+      loose({ink:'#8a6a45',kind:WOOD},()=>k.cone(x,z,3.5,3.2,7.1,9.6,16));loose({ink:'#8f7857',kind:WOOD},()=>k.cone(x,z,3.7,.2,9.6,13,16))
       const f=frame(x,z,315),hub=at(f,4,0);loose({ink:'#6d5233',kind:WOOD},()=>{
         k.beam([x,10,z],[hub[0],10.2,hub[1]],.35);for(let i=0;i<4;i++){const a=.5+i*Math.PI/2,q=(r,o)=>{const [u,v]=at(f,4,Math.cos(a)*r-Math.sin(a)*o);return [u,10.2+Math.sin(a)*r+Math.cos(a)*o,v]};k.beam(q(0,0),q(6.4,0),.2);k.beam(q(1.4,1.2),q(6.3,1.2),.08);for(let j=0;j<7;j++)k.beam(q(1.4+j*.8,0),q(1.4+j*.8,1.2),.06);k.using({ink:'#e8dcc0',kind:CLOTH},()=>{const c=[q(1.4,.1),q(6.2,.1),q(6.2,1.15),q(1.4,1.15)];k.quad(...c);k.quad(...[...c].reverse())})}
       })
     })
     named(['Northern gate and barbican','Nordtor und Barbakane'],['Two towers cover a small gate to the north. Their masonry was renewed several times, so the shape is simplified.','Zwei Türme decken ein kleines Tor nach Norden. Ihr Mauerwerk wurde mehrmals erneuert, die Form ist vereinfacht.'],()=>{
-      small(-16.4,-115.4,5.2,2.8,340);small(20.4,-112.6,6.6,3,15);small(46,-102.4,6.4,3,45)
-      wall([12.8,-108.5],[-11.6,-114.2],-3.4,-1,2.4,[[[.6,-111.3],0,'slit',.17,1.4,.6]],{top:roofs});k.parapet([[12.8,-108.5],[-11.6,-114.2]],2.4,{closed:false})
+      small(-16.4,-115.4,5.2,1.9,340);small(20.4,-112.6,6.6,2.1,15);small(46,-102.4,6.4,2.1,45)
+      const g=[[12.8,-108.5],[-11.6,-114.2]],on=(t,o)=>[12.8-24.4*t+o*.227,-108.5-5.7*t-o*.974]
+      wall(...g,-3.4,-25,1.2,[[on(.56,3.4),-13.4,'pointed',2,3.4,1.6,'door'],...[.2,.36,.76].map(t=>[on(t,3.4),-6.4,'slit',.17,2.4,1]),...[.28,.68].map(t=>[on(t,3.4),-1.6,'slit',.17,1.6,.8])],{top:roofs});k.parapet([on(0,3.4),on(1,3.4)],1.2,{closed:false})
     })
     named(['Main gate','Haupttor'],['The only great entrance lies high on the steep eastern side, reached by a wooden bridge. The inscription of Sultan Baybars stands above it.','Der einzige große Eingang liegt hoch an der steilen Ostseite, erreichbar über eine Holzbrücke. Über ihm steht die Inschrift des Sultans Baibars.'],()=>{
       const f=frame(59.6,-43,80),r=rect(f,8.6,9.6)
@@ -266,7 +306,7 @@ export function build(k,ground){
     })
     // Squares that stand out a little from the eastern wall.
     for(const [x,z,t] of [[66.4,-24,79],[69.8,14,98],[66.6,36,98]])tower(rect(frame(x,z,t),4.4,8),-25,1.2,{rows:[[-6,[t]]],box:{every:3.8,wide:1.3,deep:.6}})
-    small(54.6,66,6,3.2,120)
+    small(54.6,66,6,2,120)
     named(['Stables and terrace','Stall und Terrasse'],['A vault 60 metres long under the terrace held horses. Sixty knights with three horses each and their sergeants with two needed far more room, so many animals grazed outside.','Ein 60 Meter langes Gewölbe unter der Terrasse nahm Pferde auf. Sechzig Ritter mit je drei und ihre Sergeanten mit je zwei Pferden brauchten viel mehr Platz, deshalb weideten viele Tiere draußen.'],()=>{
       const r=[[-52,76.8],[-46,73.8],[21,82.4],[44,82],[46,88],[20.6,88],[6.2,86.4],[-15,84],[-30,82.2]]
       k.solid(r,-12,1,{top:floor,openings:[[[-18,77.4],-6.2,'pointed',2,3.4,1.6,'door'],[[4,80.2],-5.2,'pointed',.9,1.6,1,'dark'],[[14,81.5],-5.2,'pointed',.9,1.6,1,'dark'],[[-8,78.6],-5.2,'pointed',.9,1.6,1,'dark']]})
@@ -275,10 +315,13 @@ export function build(k,ground){
     })
     named(['Cistern in the ditch','Zisterne im Graben'],['The old southern ditch between the two walls was dammed and filled by an aqueduct. It gave water and kept miners from the glacis.','Der alte Südgraben zwischen beiden Mauern wurde gestaut und durch ein Aquädukt gefüllt. Er lieferte Wasser und hielt Mineure vom Glacis fern.'],()=>{
       k.water([[-50.6,55],[-46.8,73.8],[21,82.4],[36,82.2],[35,57.5],[29,57.6],[11.3,64],[-28,56],[-47,51.6]],-6.6)
-      wall([36,83],[35,57],2.4,-12,.2,[],{top:roofs})
+      u({ink:basalt,kind:RUBBLE},()=>{wall([36,83],[35,57],2.4,-12,-1.4,[],{top:roofs});wall([-46.6,73.4],[21,82],1.2,-12,-3.6)})
     })
     named(['Aqueduct','Aquädukt'],['It led water from the hill in the south over arches to the castle.','Es führte Wasser vom Hügel im Süden über Bögen zur Burg.'],()=>{
-      const f=frame(-50.6,98.5,177),l=36;k.plate(f,[[-l/2,-19],[l/2,-19],[l/2,-9.4],[-l/2,-9.4]],[-13.5,-8,-2.5,3,8.5].map(a=>arch(a,-18.5,4.1,7.4)),1.8);k.solid(rect(f,l,2.1),-9.5,-9.1)
+      const f=frame(-50.6,98.5,177),l=36,round=(c,y,w,h)=>[[c-w/2,y],[c+w/2,y],...Array.from({length:13},(_,i)=>{const t=i/12*Math.PI;return [c+w/2*Math.cos(t),y+h-w/2+w/2*Math.sin(t)]})]
+      k.plate(f,[[-l/2,-19],[l/2,-19],[l/2,-9.4],[-l/2,-9.4]],[...[-9.6,-3.9,1.8,7.5].map(c=>round(c,-18.5,4.5,7)),...[-6.75,-1.05,4.65].map(c=>round(c,-12.6,.7,1.6))],1.8)
+      for(const c of [-12.45,-6.75,-1.05,4.65,10.35])k.solid(rect(frame(...at(f,c,0),177),1.5,2.2),-19,-14.3)
+      k.solid(rect(f,l,2.1),-9.5,-9.25);for(const o of [-.75,.75])k.solid(rect(frame(...at(f,0,o),177),l,.4),-9.3,-8.85)
     })
   })
   // The southern towers before the siege.
@@ -315,6 +358,7 @@ export function build(k,ground){
       u({ink:'#efe2bf'},()=>k.band(r,0,k.lengthOf(r),-.1,.05,3.6,4.3));u({ink:pale},()=>k.solid(arc(-62,73.5,4.7,22.5,382.5,8),-.2,4.6,{inside:true}))
       u({part:'core'},()=>k.solid(arc(-62,73.5,1.1,22.5,382.5,8),-.25,4.7))
     })
+    u({ink:white},()=>{const q=[[-73,57],[-70.6,67.5]];wall(q[0],q[1],3,-16,5,[[[-71.8,62],1,'slit',.18,2.2,1.2],[[-71.8,62],-7,'slit',.18,2.4,1.2]],{top:roofs});const out=[q[1],q[0]];k.corbels(out,4.3,{closed:false,out:.6,every:1.05,high:.7});k.parapet(out,5,{closed:false,out:.6})})
     named(['Tower of Qalawun','Turm des Qalawun'],['The great square tower, 16 by 18 metres, dates from 1285 by its inscription. Its vaults rest on a central pier of 6 by 6 metres. It rises about 32 metres from its foot to the merlons.','Der große viereckige Turm, 16 mal 18 Meter, stammt laut Inschrift von 1285. Seine Gewölbe ruhen auf einem Mittelpfeiler von 6 mal 6 Metern. Vom Fuß bis zu den Zinnen misst er etwa 32 Meter.'],()=>{
       const f=frame(-24.4,93.2,186),r=rect(f,17.8,16)
       k.solid(r,-25,9.8,{out:0,openings:[...[-4.6,-1.5,1.5,4.6].map(t=>[at(f,8.9,t),4.6,'slit',.18,2.3,1.2]),...[-1,1].flatMap(s=>[1,5].map(a=>[at(f,a,s*8),4.6,'slit',.18,2.3,1.2])),[at(f,-8.9,3),1.05,'pointed',1.3,2.4,1,'door']],top:roofs})
@@ -363,16 +407,17 @@ export const castle={
     [1290,['Under the Mamluks','Unter den Mamluken'],['The sultans repair the south with stronger towers. The chapel becomes a mosque.','Die Sultane erneuern den Süden mit stärkeren Türmen. Die Kapelle wird zur Moschee.']]
   ],
   // Name, place of interest [x, y, z], bearing from which the view looks at it, height of the eye in degrees, distance.
+  soil:{uGrass:'#636b42',uDry:'#938b66',uSoil:'#8a6f52',uRock:'#9a9284',uTree:'#3f5230'},sun:[170,34],
   home:[[-2,2,0],222,24,330],
-  cover:[[0,0,8],214,15,262],fields:.55,mini:{view:[[-4,-3,0],212,24,330],foot:-13},
+  cover:[[-7,1,18],225,10,197],fields:.55,mini:{view:[[-4,-3,0],212,24,330],foot:-13},
   sights:[
     [['From the south-west','Von Südwesten'],[-6,4,10],225,13,250],[['Glacis and towers','Glacis und Türme'],[-14,8,44],200,20,95],[['Lower courtyard','Unterer Hof'],[-3,3,-26],55,42,58],
-    [['Loggia','Loggia'],[-1.5,4.2,-17],84,2,13,1260,[96,40]],[['Way in','Eingang'],[50,-4,-12],85,26,120],[['Windmill','Windmühle'],[-47,3,-86],318,14,50,1260],[['Siege camp','Belagerer'],[-20,-4,140],165,20,150,1271]
+    [['Loggia','Loggia'],[-1.5,4.1,-18],56,8,12,1260,[96,40]],[['Way in','Eingang'],[50,-4,-12],85,26,120],[['Windmill','Windmühle'],[-47,3,-86],318,14,50,1260],[['Siege camp','Belagerer'],[-20,-4,140],165,20,150,1271]
   ],
   story:[['The Hospitallers received the older castle in 1142 from the count of Tripoli. About sixty knights and some two thousand men could hold it. No attack succeeded for 129 years; Saladin looked at it in 1188 and marched on.','Die Johanniter erhielten die ältere Burg 1142 vom Grafen von Tripolis. Etwa sechzig Ritter und rund zweitausend Mann konnten sie halten. 129 Jahre lang scheiterte jeder Angriff; Saladin besah sie 1188 und zog weiter.']],
   themes:[['k',['Crusades','Kreuzzüge']]],
   cuts:[[['Along the castle','Der Länge nach'],[1,0],-6,[[-6,2,0],96,8,230]],[['Through the hall','Durch den Saal'],[0,1],-14,[[0,2,-14],178,10,150]],[['Through the stables','Durch den Stall'],[0,1],82.6,[[0,0,80],178,9,120]]],
-  about:['The outlines follow a survey of today’s walls and the plan of Guillaume Rey, who measured the castle in 1859. Heights, vaults and ditch come from his section. The southern towers before 1271, the first castle, the tower above the gate and all furnishings are guesses.','Die Umrisse folgen den heutigen Mauern und dem Plan von Guillaume Rey, der die Burg 1859 vermaß. Höhen, Gewölbe und Graben stammen aus seinem Schnitt. Geraten sind die Südtürme vor 1271, die erste Burg, der Turm über dem Tor und die gesamte Einrichtung.'],
+  about:['The outlines follow a survey of today’s walls and the plan of Guillaume Rey, who measured the castle in 1859. Heights, vaults and ditch come from his section; the glacis, the loggia, the terraces and the colour of the stone were drawn after photographs. The southern towers before 1271, the first castle, the tower above the gate and all furnishings are guesses.','Die Umrisse folgen den heutigen Mauern und dem Plan von Guillaume Rey, der die Burg 1859 vermaß. Höhen, Gewölbe und Graben stammen aus seinem Schnitt; Glacis, Loggia, Terrassen und die Farbe des Steins sind nach Fotografien gezeichnet. Geraten sind die Südtürme vor 1271, die erste Burg, der Turm über dem Tor und die gesamte Einrichtung.'],
   sources:[['Rey, Étude sur les monuments de l’architecture militaire des croisés, 1871','https://archive.org/details/etudesurlesmonu00reygoog'],['French Ministry of Culture: Crac des Chevaliers','https://archeologie.culture.gouv.fr/crac-chevaliers']],
   land,build
 }
