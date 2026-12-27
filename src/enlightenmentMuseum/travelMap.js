@@ -1,7 +1,8 @@
 import {createElement,Pause,Play} from 'lucide'
 import {button,make,t} from '../biology/parts.js'
 import {readingTime} from '../readingTime.js'
-import {paint} from './ground.js'
+import {SEA,smooth} from '../curve.js'
+import {leave,show as ground,viewOf} from './ground.js'
 
 // A map on which someone travels: numbered stops, the way between them, and a portrait that moves along with a coach or a ship.
 const svg=(tag,attributes={},...parts)=>{
@@ -12,12 +13,14 @@ const svg=(tag,attributes={},...parts)=>{
 }
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches
 const coach='M-9 3h3m7 0h4m-13 0v-8q0-3 3-3h9l4 7v4h-2M-6 3a2.4 2.4 0 1 0 .1 0M5 3a2.4 2.4 0 1 0 .1 0M-6-4h5v3h-5z',ship='M-9 2h18l-3 5h-12zM0 1v-11q7 3 7 9zM-1.5 0v-8q-5 3-5.5 8z'
-/** The frame in degrees around the points for a map of this shape, with room for the names. Vertical degrees are longer, as on the globe at this latitude. */
-export function frameOf(points,wide,high,least=1.6){
-  const lon=points.map(p=>p[0]),lat=points.map(p=>p[1]),x=(Math.min(...lon)+Math.max(...lon))/2,y=(Math.min(...lat)+Math.max(...lat))/2
-  const tall=1/Math.cos(y*Math.PI/180),span=Math.max((Math.max(...lon)-Math.min(...lon))*1.3,(Math.max(...lat)-Math.min(...lat))*1.38*tall*wide/high,least*tall)
-  const half=span/2,up=span*high/wide/tall/2
-  return {west:x-half,east:x+half,south:y-up,north:y+up}
+/** The points of leg n with rounded corners, also at its stops, where it takes the direction of the legs before and after. */
+export function curved(legs,n){
+  const {points,sea}=legs[n],same=(a,b)=>a&&a[0]===b[0]&&a[1]===b[1],before=legs[n-1]?.points,after=legs[n+1]?.points
+  const lead=same(before?.at(-1),points[0])?[before.at(-2)]:[],end=same(after?.[0],points.at(-1))?[after[1]]:[]
+  const flat=smooth([...lead,...points,...end].flat(),sea?SEA:undefined),all=[]
+  for(let i=0;i<flat.length;i+=2)all.push([flat[i],flat[i+1]])
+  const first=all.findIndex((p,i)=>i>=lead.length&&same(p,points[0])),last=all.findLastIndex((p,i)=>i<all.length-end.length&&same(p,points.at(-1)))
+  return all.slice(first,last+1)
 }
 /** Names beside their dots, where there is room: [x, y, words, weight] gives [x, y, anchor] or null for each. */
 export function label(dots,wide,high,type){
@@ -37,12 +40,13 @@ export function label(dots,wide,high,type){
  * way: {colour, face: address of a portrait, legs: [{points: [[lon, lat]], sea, from, to: numbers of its stops}],
  * stops: [{at: [lon, lat], name, when, tales: [{title, text, href}]}]}. Every leg leads from one stop to a later one.
  * others are lines of further journeys, [{points, colour, open, title}], shown as far as Europe reaches. key heads the list of stops.
+ * year is that of the borders on the map.
  */
-export function travelMap(way,{key,others=[],numbered=true}={}){
+export function travelMap(way,{key,others=[],numbered=true,year}={}){
   const canvas=make('canvas'),over=svg('svg',{'aria-hidden':way?'true':'false'}),board=make('div','amBoard',canvas,over),told=make('ol','amStops')
   const start=button('amPlay',()=>playing?stop():play()),el=make('div','amTravel',make('div','amMap',board),way&&make('div','amWay',make('div','amWayHead',make('h3','',key),start),told))
   canvas.setAttribute('aria-hidden','true')
-  let ended=false,playing=null,at=0,size='',lines=[],face,place,redraw
+  let ended=false,playing=null,at=0,size='',lines=[],face,place,redraw,own,close=false
   const rows=(way?.stops||[]).map((s,i)=>{
     const row=make('li','',button('amStop',()=>{stop();show(i)},make('i','',numbered?String(i+1):''),make('span','',make('strong','',s.name),s.when&&make('small','',s.when))),
       make('div','amTales',(s.tales||[]).map(({title,text,href})=>make('div','',make('b','',title),make('p','',text),href&&Object.assign(make('a','',t('On the globe','Auf dem Globus')),{href})))))
@@ -59,10 +63,10 @@ export function travelMap(way,{key,others=[],numbered=true}={}){
   function move(leg,part){
     if(!face)return
     lines.forEach(({done,total},i)=>{done.setAttribute('stroke-dasharray',`${i<leg?total:i===leg?total*part:0} ${total+9}`)})
-    const {done,total}=lines[Math.min(leg,lines.length-1)]||{},own=way.legs[leg]
+    const {done,total}=lines[Math.min(leg,lines.length-1)]||{},{sea}=way.legs[leg]||{}
     const p=done?done.getPointAtLength(total*part):{x:place(way.stops[0].at)[0],y:place(way.stops[0].at)[1]}
     face.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`)
-    face.lastChild.lastChild.setAttribute('d',own?.sea?ship:coach)
+    face.lastChild.lastChild.setAttribute('d',sea?ship:coach)
   }
   const settle=()=>{const leg=way.legs.findLastIndex(l=>l.to<=at);leg<0?move(0,0):move(leg,1)}
   function show(i,follow=true){
@@ -104,11 +108,10 @@ export function travelMap(way,{key,others=[],numbered=true}={}){
     const wide=board.clientWidth,high=board.clientHeight,now=wide+'x'+high
     if(ended||!wide||now===size)return
     size=now
-    const points=way?way.legs.flatMap(l=>l.points).concat(way.stops.map(s=>s.at)):others.flatMap(o=>o.points).filter(p=>p[0]>-12),frame=frameOf(points,wide,high)
-    place=([lon,lat])=>[(lon-frame.west)/(frame.east-frame.west)*wide,(frame.north-lat)/(frame.north-frame.south)*high]
-    const sharp=Math.min(devicePixelRatio||1,1500/wide)
-    Object.assign(canvas,{width:Math.round(wide*sharp),height:Math.round(high*sharp)})
-    paint(canvas,frame,()=>!ended&&size===now).catch(error=>console.error(error))
+    const legs=way?.legs.map((_,i)=>curved(way.legs,i)),view=viewOf(way?legs.flat().concat(way.stops.map(s=>s.at)):others.flatMap(o=>o.points).filter(p=>p[0]>-12),wide,high)
+    place=view.projection
+    own={board,canvas,view,year}
+    if(close)ground(own)
     over.setAttribute('viewBox',`0 0 ${wide} ${high}`)
     const line=points=>'M'+points.map(p=>place(p).map(v=>v.toFixed(1)).join(' ')).join('L')
     over.replaceChildren(...others.map(({points,colour,open,title})=>{
@@ -118,8 +121,8 @@ export function travelMap(way,{key,others=[],numbered=true}={}){
       return group
     }))
     if(!way)return
-    lines=way.legs.map(({points,sea})=>{
-      const d=line(points),all={fill:'none','stroke-linejoin':'round','stroke-linecap':'round'},done=svg('path',{d,...all,stroke:way.colour,'stroke-width':3.6})
+    lines=way.legs.map(({sea},i)=>{
+      const d=line(legs[i]),all={fill:'none','stroke-linejoin':'round','stroke-linecap':'round'},done=svg('path',{d,...all,stroke:way.colour,'stroke-width':3.6})
       over.append(svg('path',{d,...all,stroke:'#fdf7e8','stroke-width':6,'stroke-opacity':.75}),svg('path',{d,...all,stroke:way.colour,'stroke-width':2,'stroke-opacity':.6,'stroke-dasharray':sea?'1 6':'7 5'}),done)
       return {done,total:done.getTotalLength()}
     })
@@ -141,6 +144,9 @@ export function travelMap(way,{key,others=[],numbered=true}={}){
   }
   const sizes=new ResizeObserver(()=>{cancelAnimationFrame(redraw);redraw=requestAnimationFrame(draw)})
   sizes.observe(board)
+  // The globe loads once the map comes near.
+  const sight=new IntersectionObserver(([{isIntersecting}])=>{if(!isIntersecting)return;close=true;sight.disconnect();if(own)ground(own)},{rootMargin:'300px'})
+  sight.observe(board)
   if(way)mark()
-  return {el,play,dispose(){ended=true;stop();cancelAnimationFrame(redraw);sizes.disconnect()}}
+  return {el,play,dispose(){ended=true;stop();cancelAnimationFrame(redraw);sizes.disconnect();sight.disconnect();leave(board)}}
 }

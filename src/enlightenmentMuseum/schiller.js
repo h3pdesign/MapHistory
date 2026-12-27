@@ -66,7 +66,7 @@ export function schillerRoom(house,state,turned){
   const travel=id=>{
     const j=own.find(j=>j.id===id)
     map?.dispose()
-    map=travelMap(journeyWay(j,house.people),{key:of(j.name)})
+    map=travelMap(journeyWay(j,house.people),{key:of(j.name),year:j.years[0]})
     about.replaceChildren(of(j.text))
     mapHost.replaceChildren(map.el,make('div','amLinks',link(`${links.history}?area=${j.area}&journey=${j.id}`,Globe,t('This journey on the globe','Diese Reise auf dem Globus'))))
   }

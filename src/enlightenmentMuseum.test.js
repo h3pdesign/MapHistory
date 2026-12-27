@@ -6,7 +6,8 @@ import {journeys,readJourneys} from './enlightenmentMuseum/journeys.js'
 import {hung,mergePeople,themes} from './enlightenmentMuseum/people.js'
 import {scene} from './enlightenmentMuseum/scenes.js'
 import {goethe,grave,life,plays,poems} from './enlightenmentMuseum/schillerTexts.js'
-import {frameOf,label} from './enlightenmentMuseum/travelMap.js'
+import {viewOf} from './enlightenmentMuseum/ground.js'
+import {curved,label} from './enlightenmentMuseum/travelMap.js'
 import {writers} from './enlightenmentMuseum/writers.js'
 import {museums} from './museums.js'
 
@@ -76,9 +77,15 @@ test('Schiller’s room has nine plays with a backdrop, and its links lead to ev
   const known=new Set(json('writers/writers').writers.map(w=>w.id))
   for(const id of writers)assert.ok(known.has(id)&&people.has(id),id)
 })
-test('the map frames all points, and names keep off each other',()=>{
-  const f=frameOf([[8,50],[14,53]],800,500)
-  assert.ok(f.west<8&&f.east>14&&f.south<50&&f.north>53)
+test('the map frames all points, bends its ways and keeps names off each other',()=>{
+  for(const j of ways){
+    const legs=j.legs.map((_,i)=>curved(j.legs,i)),{projection}=viewOf(legs.flat(),800,500)
+    legs.forEach((points,i)=>{for(const [k,n] of [[0,0],[-1,-1]])assert.deepEqual(points.at(k),j.legs[i].points.at(n),j.id)})
+    for(const [x,y] of legs.flat().map(projection))assert.ok(x>40&&x<760&&y>40&&y<460,j.id)
+  }
+  // Two legs that meet at a stop go on in one direction there.
+  const [a1,b1]=[0,1].map(i=>curved([{points:[[8,50],[10,50]]},{points:[[10,50],[10,52]]}],i)),turn=(p,q)=>Math.atan2(q[1]-p[1],(q[0]-p[0])*Math.cos(50*Math.PI/180))
+  assert.ok(Math.abs(turn(a1.at(-2),a1.at(-1))-turn(b1[0],b1[1]))<.35)
   const [a,b]=label([[100,100,'Weimar'],[104,100,'Jena']],400,300,14)
   assert.ok(a&&(!b||a[0]!==b[0]||a[1]!==b[1]))
 })

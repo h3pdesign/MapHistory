@@ -118,7 +118,8 @@
 .amTravel{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,350px);border-radius:10px;overflow:hidden;background:light-dark(#f6efdf,#26231c);color:light-dark(#2f2618,#efe6d2);box-shadow:0 0 0 1px light-dark(#d9cba9,#453e2f)}
 .amTravel:not(:has(.amWay)){grid-template-columns:minmax(0,1fr)}
 .amMap{padding:10px;min-width:0}
-.amBoard{position:relative;height:min(66dvh,560px);overflow:hidden;border-radius:4px;background:#d9cda9;box-shadow:0 0 0 1px #8a7447}
+.amBoard{position:relative;height:min(66dvh,560px);overflow:hidden;border-radius:4px;background:radial-gradient(ellipse at 42% 44%,#245359,#112f39 68%,#0a222c);box-shadow:0 0 0 1px #8a7447}
+.amBoard>div{position:absolute;inset:0}
 .amBoard :is(canvas,svg){position:absolute;inset:0;width:100%;height:100%}
 .amBoard path{fill:none}
 .amFace path:first-of-type{fill:#fff}

@@ -1,62 +1,62 @@
-import {fetch} from '../files.js'
+import {geoOrthographic} from 'd3-geo'
+import {kingdomMap} from '../kingdomMap.js'
 
-// The ground of a flat map: the relief tiles of the globe (scripts/earth.py) in the colours of old paper, with blue water.
-// A tile stacks two grey pictures of 1080 pixels with an edge of 2: the relief above, and below it the distance to the shore.
-const TILE=1080,EDGE=2,FULL=TILE+2*EDGE,FLAT=138
-let levels
-const index=()=>levels??=fetch('./earth/index.json').then(r=>{if(!r.ok)throw Error('earth');return r.json()}).then(list=>list.map(level=>({...level,tiles:new Set(level.tiles)}))).catch(error=>{levels=null;throw error})
-const held=new Map()
-function picture(name){
-  if(!held.has(name)){
-    held.set(name,fetch(`./earth/${name}.webp`).then(r=>{if(!r.ok)throw Error(name);return r.blob()}).then(createImageBitmap).catch(()=>{held.delete(name)}))
-    // A few maps fit in the memory of a phone.
-    if(held.size>24){const [old,image]=held.entries().next().value;held.delete(old);image.then(bitmap=>bitmap?.close())}
+// The ground of the travel maps: the globe of the site at rest, with its relief (src/atlasSurface.js) and the lands of the year
+// (public/germany), in the map colours chosen there. All travel maps share one globe, which moves to the map that was painted last.
+const rad=Math.PI/180
+/** The view of the globe that holds all points, with room for the names. least is the smallest height in degrees. */
+export function viewOf(points,w,h,least=2.4){
+  const projection=geoOrthographic().translate([w/2,h/2]).scale(1e4)
+  let lon=points[0][0],lat=points[0][1],box
+  // The middle of the points on the map, which shifts a little each time the globe turns.
+  for(let i=0;i<6;i++){
+    projection.rotate([-lon,-lat])
+    const placed=points.map(projection),x=placed.map(p=>p[0]),y=placed.map(p=>p[1])
+    box=[Math.min(...x),Math.min(...y),Math.max(...x),Math.max(...y)]
+    ;[lon,lat]=projection.invert([(box[0]+box[2])/2,(box[1]+box[3])/2])
   }
-  return held.get(name)
+  projection.rotate([-lon,-lat])
+  const scale=1e4*Math.min(w/1.3/Math.max(1,box[2]-box[0]),h/1.38/Math.max(1,box[3]-box[1]),h/(least*rad)/1e4)
+  // The whole globe is the farthest view.
+  projection.scale(Math.max(scale,Math.min(w,h)*.47)).clipExtent([[0,0],[w,h]])
+  return {projection,lon,lat,w,h}
 }
-/** The tiles for a frame, the coarse ones first. A finer level that does not cover all of it stands on the next one. */
-export function choose(list,{west,east,south,north},density){
-  let k=list.findIndex(level=>TILE/level.size>=density*.7)
-  if(k<0)k=list.length-1
-  const found=[]
-  for(let first=true;k>=0;k--){
-    const {size,west:left,north:top,tiles}=list[k],near=[]
-    let whole=true
-    for(let y=Math.floor((top-north)/size);y<=Math.floor((top-south)/size);y++)for(let x=Math.floor((west-left)/size);x<=Math.floor((east-left)/size);x++){
-      const id=(x%Math.round(360/size)+Math.round(360/size))%Math.round(360/size)+'-'+y
-      if(tiles.has(id))near.push({name:k+'-'+id,west:left+x*size,north:top-y*size,size});else whole=false
-    }
-    if(first&&near.length>12)continue
-    first=false
-    found.unshift(...near)
-    if(whole)break
-  }
-  return found
+
+let globe,lands,shown,frame,parting
+const again=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>shown&&picture(shown))}
+function start(){
+  const host=document.createElement('div')
+  return Promise.all([import('../atlasSurface.js').then(m=>m.createSurface(host,again)),import('../battles/tones.js')]).then(([paint,tones])=>({host,paint,tones}))
 }
-/** Paints the frame on the canvas. still() tells whether it is wanted when the tiles have arrived. */
-export async function paint(canvas,frame,still){
-  const {width,height}=canvas,{west,east,south,north}=frame,x=width/(east-west),y=height/(north-south)
-  const tiles=choose(await index(),frame,x),images=await Promise.all(tiles.map(tile=>picture(tile.name)))
-  if(!still()||!width)return
-  const sheets=[0,FULL].map(top=>{
-    const ctx=Object.assign(document.createElement('canvas'),{width,height}).getContext('2d',{willReadFrequently:true})
-    ctx.fillStyle=top?'#fff':`rgb(${FLAT},${FLAT},${FLAT})`
-    ctx.fillRect(0,0,width,height)
-    images.forEach((image,i)=>{
-      if(!image)return
-      const {west:a,north:b,size}=tiles[i],left=Math.round((a-west)*x),upper=Math.round((north-b)*y)
-      ctx.drawImage(image,EDGE,top+EDGE,TILE,TILE,left,upper,Math.round((a+size-west)*x)-left,Math.round((north-b+size)*y)-upper)
-    })
-    return ctx.getImageData(0,0,width,height).data
-  })
-  const ctx=canvas.getContext('2d'),result=ctx.createImageData(width,height),[relief,shore]=sheets,out=result.data
-  for(let i=0;i<out.length;i+=4){
-    const light=Math.max(-1,Math.min(1,(relief[i]-FLAT)/70)),water=Math.max(0,Math.min(1,(130-shore[i])/14)),land=1-water
-    const deep=water*Math.min(1,Math.max(0,(110-shore[i])/110))
-    out[i]=(238+light*(light>0?12:62))*land+(150-deep*16)*water
-    out[i+1]=(228+light*(light>0?14:68))*land+(186-deep*13)*water
-    out[i+2]=(203+light*(light>0?16:78))*land+(196-deep*9)*water
-    out[i+3]=255
+function picture({board,canvas,view,year}){
+  const {w,h}=view,dpr=Math.min(devicePixelRatio||1,2),ctx=canvas.getContext('2d')
+  if(globe?.paint){
+    const {host,paint,tones:{tone}}=globe
+    if(host.parentNode!==board)board.prepend(host)
+    paint({...view,dpr,globe:true,turned:0,tilt:0,blend:0,gain:3,tone:tone.globe,dim:tone.dim||1})
   }
-  ctx.putImageData(result,0,0)
+  if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr))Object.assign(canvas,{width:Math.round(w*dpr),height:Math.round(h*dpr)})
+  ctx.setTransform(dpr,0,0,dpr,0,0)
+  ctx.clearRect(0,0,w,h)
+  if(year)lands.base(ctx,{...view,globe:true,surface:true,alpha:.5,years:[year,year],noRoutes:true,noRoads:true})
+}
+/** Shows the globe on a board, below the canvas for the lands. year is that of the borders, if any. */
+export function show(next){
+  clearTimeout(parting)
+  shown=next
+  if(!globe){
+    const own=globe={}
+    start().then(found=>{Object.assign(own,found);again()}).catch(error=>console.error(error))
+  }
+  if(next.year&&!lands){
+    lands=kingdomMap(again,'germany')
+    lands.load().then(again).catch(error=>console.error(error))
+  }
+  again()
+}
+/** A map that leaves gives the globe back. Without another one the graphics card is free again after a while. */
+export function leave(board){
+  if(shown?.board!==board)return
+  shown=null
+  parting=setTimeout(()=>{globe?.paint?.dispose();globe=null},2e4)
 }

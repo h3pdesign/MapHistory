@@ -6,7 +6,7 @@ import {halls,works} from './halls.js'
 import {hung} from './people.js'
 import {chip,commons,credit,eventLink,faceOf,framed,licensed,link,lived,oval,second,tale} from './parts.js'
 import {writers} from './writers.js'
-import {travelMap} from './travelMap.js'
+import {curved,travelMap} from './travelMap.js'
 
 // The pages of a work, a person and a journey, and the overview of all journeys. house is {people, journeys, visit(state), home()}.
 
@@ -48,7 +48,7 @@ export const journeyChip=(j,house)=>{
 }
 export function personPage(id,house){
   const p=house.people.get(id),at=hung.indexOf(id),near=key=>{const o=house.people.get(key);return o&&[()=>house.visit({person:key}),of(o.name)]}
-  const {way,left}=lifeWay(p),map=travelMap(way,{key:t('A life','Ein Leben')})
+  const {way,left}=lifeWay(p),map=travelMap(way,{key:t('A life','Ein Leben'),year:p.homes[Math.floor(p.homes.length/2)]?.from})
   const met=[...new Set(p.meetings.flatMap(m=>m.who))].filter(key=>key!==id),often=key=>p.meetings.filter(m=>m.who.includes(key)).length
   met.sort((a,b)=>often(b)-often(a))
   const own=house.journeys.filter(j=>j.who.includes(id)),on=[...works.values()].filter(w=>w.people.includes(id))
@@ -77,10 +77,10 @@ export function journeyPage(id,house){
   // Legs that follow each other make one line.
   const others=j?[]:all.flatMap(o=>{
     const lines=[]
-    for(const {points} of o.legs){const last=lines.at(-1),end=last?.at(-1);end&&end[0]===points[0][0]&&end[1]===points[0][1]?last.push(...points.slice(1)):lines.push([...points])}
+    o.legs.forEach((_,i)=>{const points=curved(o.legs,i),last=lines.at(-1),end=last?.at(-1);end&&end[0]===points[0][0]&&end[1]===points[0][1]?last.push(...points.slice(1)):lines.push([...points])})
     return lines.map(points=>({points,colour:o.colour,title:of(o.name),open:()=>visit(o.id)}))
   })
-  const map=travelMap(j&&journeyWay(j,house.people),{key:t('The way','Der Weg'),others}),rest=[...all]
+  const map=travelMap(j&&journeyWay(j,house.people),{key:t('The way','Der Weg'),others,year:j?j.years[0]:1780}),rest=[...all]
   const list=make('div','amLists',parts.map(([name,fits])=>{
     const own=rest.filter(fits);for(const o of own)rest.splice(rest.indexOf(o),1)
     return section(of(name),make('div','amTrips',own.map(o=>{const c=journeyChip(o,house);if(o===j)c.setAttribute('aria-current','true');return c})))
