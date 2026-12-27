@@ -2042,9 +2042,12 @@ void paint(){
   #ifdef LINES
   vKind=0.;vN=float3(0.,1.,0.);vUv2=float2(0.);
   #else
-  vKind=aKind;vN=normal;vUv2=uv;
+  vKind=aKind;float3 n=normal;vUv2=uv;
   #endif
-    vColour=aColour;vWorld=(float4(p,1.)).xyz;gl_Position=light_.projectionMatrix*light_.viewMatrix*float4(vWorld,1.);
+    #ifndef LINES
+  vN=n;
+  #endif
+  vColour=aColour;vWorld=(float4(p,1.)).xyz;gl_Position=light_.projectionMatrix*light_.viewMatrix*float4(vWorld,1.);
 }
 };
 struct Fragment {
@@ -2120,7 +2123,7 @@ void paint(){
     float pane=clamp((.4-abs(fract(q.x/1.7)-.5)*1.7)/w.x+.5,0.,1.)*clamp((q.y-1.05)/w.y+.5,0.,1.)*clamp((1.85-q.y)/w.y+.5,0.,1.)*step(abs(n.y),.5);
     float3 r=reflect(-view,n);c=mix(c*(.92+.16*grain.z),float3(.02,.03,.04)+.2*skyColour(float3(r.x,abs(r.y),r.z)),pane);
   }else if(kind==4){c*=uCloth.sample(edged,q).rgb*(.9+.2*grain.z);through=.5;gloss=0.;}
-  else if(kind==5){c*=.62+.75*uNoise.sample(tiled,float2(q.x*.05,q.y*.8)/light_.uScale+vWorld.y*.01/light_.uScale).z;gloss=.3;}
+  else if(kind==5||kind==8){c*=.62+.75*uNoise.sample(tiled,float2(q.x*.05,q.y*.8)/light_.uScale+vWorld.y*.01/light_.uScale).z;gloss=.3;}
   else if(kind==6)gloss=1.2;
   else if(kind==7){c*=.7+.5*uNoise.sample(tiled,float2(q.x*.3,q.y*2.3)).w+.12*sin(q.y*110.);gloss=.05;}
   else if(kind==8){float f=fwidth(q.x);c*=mix(float3(1.),float3(.27,.18,.04),.3*clamp(1.-abs(fract(q.x*3.+.5)-.5)/3./(.04+f*.7),0.,1.)*(1.-ramp(.1,.3,f)));through=.25;gloss=.05;}
@@ -2191,9 +2194,12 @@ void paint(){
   #ifdef LINES
   vKind=0.;vN=float3(0.,1.,0.);vUv2=float2(0.);
   #else
-  vKind=aKind;vN=normal;vUv2=uv;
+  vKind=aKind;float3 n=normal;vUv2=uv;
   #endif
-    vColour=aColour;vWorld=(float4(p,1.)).xyz;gl_Position=light_.projectionMatrix*light_.viewMatrix*float4(vWorld,1.);
+    #ifndef LINES
+  vN=n;
+  #endif
+  vColour=aColour;vWorld=(float4(p,1.)).xyz;gl_Position=light_.projectionMatrix*light_.viewMatrix*float4(vWorld,1.);
 }
 };
 struct Fragment {
@@ -2269,7 +2275,7 @@ void paint(){
     float pane=clamp((.4-abs(fract(q.x/1.7)-.5)*1.7)/w.x+.5,0.,1.)*clamp((q.y-1.05)/w.y+.5,0.,1.)*clamp((1.85-q.y)/w.y+.5,0.,1.)*step(abs(n.y),.5);
     float3 r=reflect(-view,n);c=mix(c*(.92+.16*grain.z),float3(.02,.03,.04)+.2*skyColour(float3(r.x,abs(r.y),r.z)),pane);
   }else if(kind==4){c*=uCloth.sample(edged,q).rgb*(.9+.2*grain.z);through=.5;gloss=0.;}
-  else if(kind==5){c*=.62+.75*uNoise.sample(tiled,float2(q.x*.05,q.y*.8)/light_.uScale+vWorld.y*.01/light_.uScale).z;gloss=.3;}
+  else if(kind==5||kind==8){c*=.62+.75*uNoise.sample(tiled,float2(q.x*.05,q.y*.8)/light_.uScale+vWorld.y*.01/light_.uScale).z;gloss=.3;}
   else if(kind==6)gloss=1.2;
   else if(kind==7){c*=.7+.5*uNoise.sample(tiled,float2(q.x*.3,q.y*2.3)).w+.12*sin(q.y*110.);gloss=.05;}
   else if(kind==8){float f=fwidth(q.x);c*=mix(float3(1.),float3(.27,.18,.04),.3*clamp(1.-abs(fract(q.x*3.+.5)-.5)/3./(.04+f*.7),0.,1.)*(1.-ramp(.1,.3,f)));through=.25;gloss=.05;}
