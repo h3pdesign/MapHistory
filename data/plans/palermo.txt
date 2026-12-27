@@ -146,7 +146,7 @@ t|3|1725|||Oratorio dell'Immacolatella|Oratorio dell’Immacolatella|at:13.36646
 s|3|1861|||Teatro Garibaldi||at:13.368434,38.114526,322
 t|3|1687|||San Gregorio papa|Chiesa di San Gregorio Papa|at:13.354264,38.11883,491
 b|3|1905|1959||Villa Deliella||l:13.35331,38.13068
-x|3|1980|||Villa Zito||at:13.349008,38.134255,771
+x|3|1701|||Villa Zito||at:13.349008,38.134255,771|18th century, source gives no year|18. Jahrhundert, Quelle nennt kein Jahr
 t|3|1526|||Santa Maria di Portosalvo||at:13.367844,38.118429,452
 x|3|1891|1974||Palermo Lolli railway station||l:13.34578,38.12331
 o|3|2010|||Parco Uditore||at:13.327566,38.129629,72297

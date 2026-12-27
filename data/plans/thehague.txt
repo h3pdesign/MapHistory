@@ -95,7 +95,7 @@ t|2|1951|||Thomaskerk||at:4.271888,52.057269,1104
 t|2|1900|||Sint-Agneskerk||at:4.280949,52.073756,1756
 t|2|1920|2018||Sacramentskerk||l:4.26202,52.08138
 t|2|1937|||Pniëlkerk||at:4.260438,52.09055,2069
-s|2|2014|||Zuiderstrandtheater||at:4.258553,52.097273,5126
+s|2|2014|2023||Zuiderstrandtheater||at:4.258553,52.097273,5126
 t|2|1920|||Prinses Julianakerk||at:4.261728,52.090117,657
 x|2|1962|||Panoramaflat||at:4.284722,52.080537,593
 s|2|1920|||Theater De Regentes||at:4.283932,52.077512,115
@@ -124,7 +124,7 @@ x|2|1938|||Wassenaarseweg 80||at:4.31974,52.093661,1940
 x|2|1933|||Kantoorgebouw Centrale Onderlinge||at:4.317369,52.103509,934
 x|2|1951|||Bunkerhuis||at:4.325482,52.102266,301
 x|2|1881|||Paramaribohofje||l:4.30833,52.09083
-s|2|1984|||Dr. Anton Philipszaal||at:4.318371,52.07742,9420
+s|2|1987|2015||Dr. Anton Philipszaal||at:4.318371,52.07742,9420
 b|2|1290||~|Grafelijke Zalen||at:4.31338,52.079613,1562
 x|2|1932|||Plein 26||at:4.314834,52.080379,294
 x|2|1636|||Sint Sebastiaansdoelen||at:4.314028,52.081251,432

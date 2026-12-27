@@ -18,9 +18,9 @@ export function modelList({ships,airships,missions,machines,known,land=[],castle
     return best&&{group:'ships',name:[en,de],count:of.length,picture:`./ships/models/${best.p}.webp`,link:'#ships?type='+id}
   }).filter(Boolean)
   const list=[
-    ...ships.map(s=>({group:'ships',name:s.n,year:s.y,picture:`./ships/models/${s.p}.webp`,link:'#ships?ship='+s.id,about:known.kinds[s.k].slice(2),land:known.countries[s.c]})),
+    ...ships.map(s=>({group:'ships',name:s.n,year:s.y,picture:`./ships/models/${s.p}.webp`,link:'#ships?ship='+s.id,about:known.kinds[s.k].slice(2),land:known.countries[s.c],b:s.b})),
     ...Object.entries(specials).map(([id,s])=>({group:'detail',name:s.title,year:ships.find(x=>x.id===id)?.y,picture:s.cover||s.feature.picture,link:'#ships?special='+id})),
-    ...land.map(s=>({group:{tank:'tanks',cannon:'cannons',greek:'ancient',roman:'ancient',ancient:'ancient',torpedo:'ordnance',mine:'ordnance',bomb:'ordnance',rocket:'ordnance',shell:'ordnance'}[s.k]||'units',name:s.n,year:s.y,picture:`./army/models/${s.id}.webp`,link:'#ships?ship='+s.id,about:s.type,land:known.countries[s.c]})),
+    ...land.map(s=>({group:{tank:'tanks',cannon:'cannons',greek:'ancient',roman:'ancient',ancient:'ancient',torpedo:'ordnance',mine:'ordnance',bomb:'ordnance',rocket:'ordnance',shell:'ordnance'}[s.k]||'units',name:s.n,year:s.y,picture:`./army/models/${s.id}.webp`,link:'#ships?ship='+s.id,about:s.type,land:known.countries[s.c],b:s.b})),
     ...planes.map(p=>({group:'planes',name:[p.name],year:p.since,picture:`./bombing/planes/${p.id}.webp`,link:'#history?area=ĉ&raids='+p.id,about:p.role,land:airNations[p.side]})),
     ...warPlanes.map(p=>({group:'planes',name:[p.name],year:p.since,picture:warPlanePicture(p.id),link:'#ships?ship=air-'+p.id,about:p.role,land:airNations[p.side]})),
     ...early.map(p=>({group:'planes',name:p.german?[p.name,p.german]:[p.name],year:p.year,picture:craftPicture(p.id),link:'#history?area=ă&aviation='+p.id,about:p.role})),

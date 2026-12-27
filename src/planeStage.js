@@ -4,6 +4,7 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {firing,runBack} from './firing.js'
 import {gunSound} from './gunSound.js'
+import {smallArms,volley} from './smallArms.js'
 import {seaLight} from './seaLight.js'
 import {siege} from './siege.js'
 import {beside} from './beside.js'
@@ -63,21 +64,24 @@ function battery(scene,{group,muzzles,parts=[],footed},size,year,{speed,mg,burst
   }
   function fire(){
     let t=now+.05,heard=0
+    const lines=order.filter(m=>volley(m.arm)).length
+    // Time for the lock, which is heard before the bang
+    if(lines)t+=.1
     const list=[]
     group.updateMatrixWorld(true)
     for(const m of order){
-      const at=new T.Vector3(...m.at).applyMatrix4(group.matrixWorld).toArray(),way=new T.Vector3(...m.way).transformDirection(group.matrixWorld).toArray(),cal=m.cal*grow
-      const rounds=m.kind==='mg'?9:m.kind==='burst'?m.cal<.02?16:8:1,pause=m.kind==='mg'?mg?60/mg:.085:m.kind==='burst'&&burst?60/burst:m.cal<.02?.07:m.cal<.03?.09:.17
+      const at=new T.Vector3(...m.at).applyMatrix4(group.matrixWorld).toArray(),way=new T.Vector3(...m.way).transformDirection(group.matrixWorld).toArray(),cal=m.cal*grow,arm=smallArms[m.arm],{rounds:own=1}=arm||{}
+      const rounds=arm?own:m.kind==='mg'?9:m.kind==='burst'?m.cal<.02?16:8:1,pause=arm?.rate?60/arm.rate:m.kind==='mg'?mg?60/mg:.085:m.kind==='burst'&&burst?60/burst:m.cal<.02?.07:m.cal<.03?.09:.17
       // Barrels of one kind fire together when they fire fast. Others take turns.
       const from=m.kind==='burst'||m.kind==='mg'?t+(list.length%4)*.03:t
       for(let i=0;i<rounds;i++){
         const when=from+i*pause+(i?Math.random()*.012:0);list.push({part:m.part,when,cal:m.cal,rocket:m.kind==='rocket'})
         if(m.kind==='rocket')smoke.rocket({at,way,cal},when,flies)
-        else smoke.shot({at,way,cal,black:black&&m.kind!=='burst',small:rounds>1},when)
-        if(heard++<48)gunSound.play({cal:m.cal,black,delay:when-now,rocket:m.kind==='rocket',speed:m.kind==='gun'?speed:0,loud:rounds>1?m.kind==='mg'?.28:.5:rockets?.6:1})
+        else smoke.shot({at,way,cal,black:black&&m.kind!=='burst',small:arm?m.kind==='burst':rounds>1},when)
+        if(heard++<48)gunSound.play(arm?{arm:m.arm,delay:when-now,loud:m.kind==='burst'?.55:.9}:{cal:m.cal,black,delay:when-now,rocket:m.kind==='rocket',speed:m.kind==='gun'?speed:0,loud:rounds>1?m.kind==='mg'?.28:.5:rockets?.6:1})
       }
       if(m.kind==='rocket')t+=Math.max(.14,Math.min(.7,5/rockets))
-      else if(m.kind==='gun')t+=guns>4?.13:.75
+      else if(m.kind==='gun')t+=arm&&volley(m.arm)&&lines>1?.05+Math.random()*.17:arm?.45+Math.random()*.3:guns>4?.13:.75
     }
     // Swords, spears and bows, one man a little after the other
     let turn=now-.12,release=0
@@ -169,7 +173,7 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
   const size=Math.max(plane.span,plane.length,plane.footed?plane.box.max.y:0),stand=new T.Group(),owned=[],own=t=>{owned.push(t);return t}
   if(!plane.footed)plane.group.rotation.z=3*rad
   scene.add(plane.group,stand)
-  const {footed}=plane,soil=footed?size*.018:0,floor=footed?plane.box.min.y-soil:plane.belly-size*.13,wood=own(new T.MeshStandardMaterial({color:'#4a2a18',roughness:.42})),brass=own(new T.MeshStandardMaterial({color:'#c9a24a',metalness:.9,roughness:.28}))
+  const {footed}=plane,soil=footed?size*.018:0,floor=footed?plane.box.min.y-soil:plane.belly-size*.13-(plane.lift||0),wood=own(new T.MeshStandardMaterial({color:'#4a2a18',roughness:.42})),brass=own(new T.MeshStandardMaterial({color:'#c9a24a',metalness:.9,roughness:.28}))
   const reach=footed?plane.foot.getSize(new T.Vector3()):null,long=footed?reach.x+size*.12:size*.34,deep=footed?reach.z+size*.12:size*.19,high=size*(footed?.055:.036),mid=footed?plane.foot.getCenter(new T.Vector3()):new T.Vector3(),part=(g,m,x,y,z)=>{const mesh=new T.Mesh(own(g),m);mesh.position.set(x,y,z);mesh.castShadow=mesh.receiveShadow=true;stand.add(mesh);return mesh}
   stand.position.set(mid.x,0,mid.z)
   part(new RoundedBoxGeometry(long,high,deep,5,high*.25),wood,0,floor-high/2,0);part(new RoundedBoxGeometry(long*1.07,high*.42,deep*1.13,4,high*.15),wood,0,floor-high*1.1,0)
@@ -191,7 +195,7 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
     const a=angle*rad,e=height*rad,dir=new T.Vector3(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e)),right=new T.Vector3(Math.cos(a),0,-Math.sin(a)),up=new T.Vector3().crossVectors(dir,right),v=Math.tan(camera.fov/2*rad)*.95,k=v*camera.aspect
     let far=size*.3
     const {min,max}=plane.box,low=floor-high*1.3
-    for(const p of footed?[-1,1].flatMap(x=>[-1,1].flatMap(z=>[[mid.x+x*long*.53,low,mid.z+z*deep*.56],[x<0?min.x:max.x,max.y*.8,z<0?min.z:max.z],[mid.x,max.y,mid.z+z*reach.z/2]])):[[min.x,0,0],[max.x,0,0],[plane.tip||0,.5,min.z],[plane.tip||0,.5,max.z],[min.x,max.y,0],...[-1,1].flatMap(x=>[-1,1].map(z=>[x*long*.53,low,z*deep*.56]))].concat(load?corners(load.box):[])){const q=new T.Vector3(...p).sub(centre),d=q.dot(dir);far=Math.max(far,Math.abs(q.dot(right))/k+d,Math.abs(q.dot(up))/v+d)}
+    for(const p of footed?[-1,1].flatMap(x=>[-1,1].flatMap(z=>[[mid.x+x*long*.53,low,mid.z+z*deep*.56],[x<0?min.x:max.x,max.y*.8,z<0?min.z:max.z],[mid.x,max.y,mid.z+z*reach.z/2]])):[[min.x,0,0],[min.x,0,-plane.tail||0],[min.x,0,plane.tail||0],[max.x,0,0],[plane.tip||0,.5,min.z],[plane.tip||0,.5,max.z],[min.x,max.y,0],...[-1,1].flatMap(x=>[-1,1].map(z=>[x*long*.53,low,z*deep*.56]))].concat(load?corners(load.box):[])){const q=new T.Vector3(...p).sub(centre),d=q.dot(dir);far=Math.max(far,Math.abs(q.dot(right))/k+d,Math.abs(q.dot(up))/v+d)}
     camera.position.copy(centre).addScaledVector(dir,far/zoom);controls.update();if(still)draw()
   }
   const draw=()=>renderer.render(scene,camera)

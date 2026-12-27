@@ -3,7 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MapHistory · 3D terrain viewer</title>
+  <!-- Safari on iPhone and iPad enlarges the page at a tap on a field with small text, and leaves it so. This stops it there; two fingers still enlarge. -->
+  <script>if('standalone' in navigator)document.querySelector('meta[name=viewport]').content+=', maximum-scale=1'</script>
+  <title>MapHistory · The history of the world, on maps</title>
+  <meta name="description" content="Follow events, expeditions and battles across globes, historical maps and real terrain. In English and German, free and without ads.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MapHistory">
+  <meta property="og:title" content="MapHistory · The history of the world, on maps">
+  <meta property="og:description" content="Follow events, expeditions and battles across globes, historical maps and real terrain.">
+  <meta property="og:url" content="https://h3pdesign.github.io/MapHistory/">
+  <meta property="og:image" content="https://h3pdesign.github.io/MapHistory/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
   <link rel="icon" href="/mark.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180">
@@ -21,7 +33,7 @@
   <a id="beta" class="outline" href="https://testflight.apple.com/join/uv3X4rk4" target="_blank" rel="noopener" aria-label="Mac and Apple TV beta on TestFlight" title="Mac and Apple TV beta on TestFlight"><i data-icon="FlaskConical"></i><span>TestFlight beta</span></a>
   <button id="import" class="outline" aria-label="Import"><i data-icon="Upload"></i><span>Import</span></button>
   <button id="export" class="primary" aria-label="Export"><i data-icon="Download"></i><span>Export</span><i data-icon="ChevronDown"></i></button>
-  <button id="help" class="icon" title="Viewer guide" aria-label="Viewer guide"><i data-icon="CircleHelp"></i></button>
+  <button id="help" class="icon" title="Guide to the maps" aria-label="Guide to the maps"><i data-icon="CircleHelp"></i></button>
 </header>
 <main>
   <div id="view">

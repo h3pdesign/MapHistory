@@ -2,16 +2,7 @@ import SwiftUI
 
 /// What src/tv/engines.js says about one picture of a running engine.
 struct EngineFrame: Decodable, Sendable {
-    /// An element of the drawing gets another attribute.
-    struct Change:Decodable,Sendable {
-        let id:Int
-        let name,value:String
-        init(from decoder:any Decoder) throws {
-            var list=try decoder.unkeyedContainer()
-            id=try list.decode(Int.self);name=try list.decode(String.self);value=try list.decode(String.self)
-        }
-    }
-    let changes:[Change]
+    let changes:EngineMoves.Changes
     let phrase:[String]
     let load:Double
     /// The place in the round of the engine, from 0 to 1.
@@ -23,6 +14,20 @@ struct EngineFrame: Decodable, Sendable {
     let loop:[[Double]]?
     let trace:[[Double]]
     let at:[Double]
+}
+
+struct EngineMoves: Decodable, Sendable {
+    /// New attributes of elements, as "id name value|id name value". Split here, off the main thread.
+    struct Changes:Decodable,Sendable {
+        let list:[(id:Int,name:String,value:String)]
+        init(from decoder:any Decoder) throws {
+            list=try decoder.singleValueContainer().decode(String.self).split(separator:"|").compactMap { one in
+                let part=one.split(separator:" ",maxSplits:2)
+                return part.count==3 ? Int(part[0]).map { ($0,String(part[1]),String(part[2])) }:nil
+            }
+        }
+    }
+    let changes:Changes
 }
 
 /// The drawing of a running engine: the elements of its SVG, which src/tv/engines.js moves and a Canvas draws.
@@ -74,8 +79,8 @@ struct EngineFrame: Decodable, Sendable {
         }
         guard !all.isEmpty else {return nil}
     }
-    func change(_ changes:[EngineFrame.Change]) {
-        for change in changes where all.indices.contains(change.id) {
+    func change(_ changes:EngineMoves.Changes) {
+        for change in changes.list where all.indices.contains(change.id) {
             all[change.id].said[change.name]=change.value
             all[change.id].ready=false
         }
@@ -101,10 +106,12 @@ struct EngineFrame: Decodable, Sendable {
     private static func turn(_ text:String?)->CGAffineTransform {
         guard let text else {return .identity}
         var made=CGAffineTransform.identity
-        for part in text.matches(of:/(\w+)\(([^)]*)\)/) {
-            let v=part.output.2.split(whereSeparator:{ $0==" " || $0=="," }).compactMap { Double($0) }
+        // Read by hand, because a regular expression takes most of the time of a picture.
+        for part in text.split(separator:")") {
+            guard let open=part.firstIndex(of:"(") else {continue}
+            let v=part[part.index(after:open)...].split(whereSeparator:{ $0==" " || $0=="," }).compactMap { Double($0) }
             guard let x=v.first else {continue}
-            switch part.output.1 {
+            switch part[..<open].trimmingPrefix(while:{ $0==" " }) {
             case "translate": made=made.translatedBy(x:x,y:v.count>1 ? v[1]:0)
             case "scale": made=made.scaledBy(x:x,y:v.count>1 ? v[1]:x)
             case "rotate":
@@ -130,7 +137,9 @@ struct EngineFrame: Decodable, Sendable {
         case "circle":
             let r=e.number("r")
             e.path=Path(ellipseIn:CGRect(x:e.number("cx")-r,y:e.number("cy")-r,width:2*r,height:2*r))
-        case "rect": e.path=Path(CGRect(x:e.number("x"),y:e.number("y"),width:e.number("width"),height:e.number("height")))
+        case "rect":
+            let r=e.number("rx",e.number("ry")),box=CGRect(x:e.number("x"),y:e.number("y"),width:max(0,e.number("width")),height:max(0,e.number("height")))
+            e.path=r>0 ? Path(roundedRect:box,cornerSize:CGSize(width:min(r,box.width/2),height:min(r,box.height/2)),style:.circular):Path(box)
         case "line":
             e.path=Path { p in
                 p.move(to:CGPoint(x:e.number("x1"),y:e.number("y1")));p.addLine(to:CGPoint(x:e.number("x2"),y:e.number("y2")))
@@ -145,15 +154,33 @@ struct EngineFrame: Decodable, Sendable {
         return pattern.kids.compactMap { kid in
             if !kid.ready {read(kid)}
             guard case .colour(let colour)=kid.stroke else {return nil}
-            var made=Path()
-            for i in Int((box.minX/wide).rounded(.down))...Int((box.maxX/wide).rounded(.up)) {
-                for j in Int((box.minY/high).rounded(.down))...Int((box.maxY/high).rounded(.up)) {
-                    made.addPath(kid.path,transform:CGAffineTransform(translationX:Double(i)*wide,y:Double(j)*high).concatenating(pattern.turn))
+            let columns=Int((box.minX/wide).rounded(.down))...Int((box.maxX/wide).rounded(.up)),rows=Int((box.minY/high).rounded(.down))...Int((box.maxY/high).rounded(.up))
+            let made=CGMutablePath()
+            func add(_ a:CGPoint,_ b:CGPoint) {made.move(to:a,transform:pattern.turn);made.addLine(to:b,transform:pattern.turn)}
+            var last=CGPoint.zero
+            kid.path.forEach { step in
+                switch step {
+                case .move(let to): last=to
+                case .line(let to):
+                    let from=last
+                    last=to
+                    // A stroke from edge to edge of its tile goes on in the next one. Drawn as one line it takes a fraction of the time.
+                    if from.x==to.x,abs(from.y-to.y)==high {
+                        for i in columns {let x=Double(i)*wide+from.x;add(CGPoint(x:x,y:Double(rows.lowerBound)*high),CGPoint(x:x,y:Double(rows.upperBound+1)*high))}
+                    }else if from.y==to.y,abs(from.x-to.x)==wide {
+                        for j in rows {let y=Double(j)*high+from.y;add(CGPoint(x:Double(columns.lowerBound)*wide,y:y),CGPoint(x:Double(columns.upperBound+1)*wide,y:y))}
+                    }else {
+                        for i in columns {for j in rows {
+                            let x=Double(i)*wide,y=Double(j)*high
+                            add(CGPoint(x:from.x+x,y:from.y+y),CGPoint(x:to.x+x,y:to.y+y))
+                        }}
+                    }
+                default: assertionFailure("A pattern has straight strokes only")
                 }
             }
             // Of a line on the edge of its tile only one half shows.
             let edge=kid.path.boundingRect.width==0 && kid.path.boundingRect.minX==0
-            return (made,colour,(kid.width ?? 1)*(edge ? 0.5:1))
+            return (Path(made),colour,(kid.width ?? 1)*(edge ? 0.5:1))
         }
     }
 

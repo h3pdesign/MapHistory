@@ -1,4 +1,5 @@
 import {gunSound} from './gunSound.js'
+import {battery,poundsOf} from './shipCannon.js'
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
 /** Calibre in metres of the guns that a battery or ship stands for: by the pounds in the name of its model, else by its kind and year. */
@@ -13,7 +14,7 @@ export function calibreOf(type,model,year){
  * so that a battle of a hundred ships stays a rumble with single shots in it.
  */
 export function battleSound({year,sea=false}){
-  const black=year<1892,ends=[],passing=new Map()
+  const {make,lock}=battery({year,count:60})(0),sail=sea&&year<1862,black=year<1892,ends=[],passing=new Map()
   let motor=null
   let on=false,wash=null,recent=0
   function water(){
@@ -46,10 +47,10 @@ export function battleSound({year,sea=false}){
     /** One battery or broadside at a distance in metres: count shots over some seconds. pan is -1 for the left edge of the picture and 1 for the right one. */
     guns(metres,{cal=.12,count=3,over=.9,pan=0}={}){
       if(!on||document.hidden||!room(count,1.2+cal*3))return
-      for(let k=0;k<count;k++)gunSound.play({cal:cal*(.92+Math.random()*.16),black,far:metres,pan,loud:.85/Math.sqrt(count),delay:count>1?(k+Math.random()*.6)/count*over:0})
+      for(let k=0;k<count;k++){const bore=cal*(.92+Math.random()*.16);gunSound.play({cal:bore,gun:sail?{pounds:poundsOf(bore),make,lock}:undefined,black,far:metres,pan,loud:.85/Math.sqrt(count),delay:count>1?(k+Math.random()*.6)/count*over:0})}
     },
     /** Muskets and rifles of one fight. */
-    muskets(metres,pan=0){if(on&&!document.hidden&&room(1,1.5))gunSound.rattle({far:metres,pan,loud:.3})},
+    muskets(metres,pan=0){if(on&&!document.hidden&&room(1,1.5))gunSound.rattle({year,far:metres,pan,loud:.5})},
     /**
      * The engine or sails of what is nearest to the ear: one aircraft, one ship and one tank at a time. place names which of them, id the vehicle, drive() gives what moves it
      * (src/motors.js), tune is above 1 while it comes closer. Without an id nothing is near.

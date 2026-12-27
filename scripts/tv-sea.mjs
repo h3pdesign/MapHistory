@@ -120,7 +120,7 @@ ${body(vertexOnly(v),ship).replace(/#define LINES/,'')}
 };
 struct Fragment {
 constant Light &light_;${ship?' constant Kit &kit_;':''} ${maps.map(([n,[t]])=>`${t} ${n};`).join(' ')}
-${varying.map(q=>`${q.type} ${q.name};`).join(' ')} bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+${varying.map(q=>`${q.type} ${q.name};`).join(' ')} bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragCoord; float4 gl_FragColor; bool gone_;
 ${body(f,ship)}
 };
 ${lines?'#undef LINES\n':''}vertex Out ${name}Vertex(uint id [[vertex_id]],uint nth [[instance_id]],const device Point *points [[buffer(0)]],${each.length?'const device Each *all [[buffer(1)]],':''}${heads},constant float4x4 &view_ [[buffer(4)]]) {
@@ -132,7 +132,7 @@ ${lines?'#undef LINES\n':''}vertex Out ${name}Vertex(uint id [[vertex_id]],uint 
 }
 fragment float4 ${name}Ink(Out in [[stage_in]],bool front [[front_facing]],${points?'float2 spot [[point_coord]],':''}${heads}${maps.map(([n,[t,i]])=>`,${t} ${n} [[texture(${i})]]`).join('')}) {
   Fragment m{light_,${ship?'kit_,':''}${maps.map(q=>q[0]).join(',')}};
-  ${varying.map(q=>`m.${q.name}=in.${q.name};`).join('')}m.gl_FrontFacing=front;${points?'m.gl_PointCoord=spot;':''}
+  ${varying.map(q=>`m.${q.name}=in.${q.name};`).join('')}m.gl_FrontFacing=front;m.gl_FragCoord=in.place;${points?'m.gl_PointCoord=spot;':''}
   m.paint();
   return m.gl_FragColor;
 }
@@ -315,10 +315,10 @@ export async function packSea(out,battles,shaders,models={},measured={}){
     c*=s*(.95+.1*grain.z);gloss=k==3||k==4?.9:k==1?.25:.05;
   }
 `+plain)
-      // The recoil of the models built from plans is left out, as the app does not fire them.
-      const shaded=([vertexShader,fragmentShader],lines='')=>({vertexShader:lines+vertexShader.replace(/#ifdef GUNS[^]*?#endif\n/g,''),fragmentShader})
+      // The recoil of the models built from plans, what was found of a wreck and the dry inside of its hull are left out in the app.
+      const bare=code=>code.replace(/#ifdef (GUNS|FINDS|OPEN)[^]*?#endif\n/g,''),shaded=([vertexShader,fragmentShader],lines='')=>({vertexShader:lines+bare(vertexShader),fragmentShader:bare(fragmentShader)})
       code+=metal('stand',shaded(stand),corners)+metal('line',shaded(stand,'#define LINES\n'),[[f3,'position'],[f3,'aColour']])
-      code+=metal('resin',{vertexShader:resin[0].replaceAll('uv.x','aLift'),fragmentShader:resin[1]},[[f3,'position'],[f3,'normal'],['float','aLift']])
+      code+=metal('resin',{vertexShader:resin[0].replaceAll('uv.x','aLift'),fragmentShader:bare(resin[1])},[[f3,'position'],[f3,'normal'],['float','aLift']])
       code+=metal('card',card,[[f3,'position'],['float2','uv']])+metal('shadow',shadow,[[f3,'position'],['float2','uv']])+metal('ground',ground,corner)
       const some=battles.find(b=>b.sea.land)
       M.seaLand(scene,light,some.sea,some.sea.ships,some.units,{metres:some.sea.metres,height:some.plan.height})
@@ -418,7 +418,7 @@ export async function packSea(out,battles,shaders,models={},measured={}){
 function standOf(M,spec,flagName,single){
   if(spec.model==='voyage')return {name:spec.name}
   if(spec.model==='fine')return {name:spec.kind}
-  if(spec.model==='liner')return {name:spec.name,size:spec.size,form:spec.form}
+  if(spec.model==='liner')return {name:spec.name,size:spec.size,form:Object.fromEntries(Object.entries(spec.form).map(([name,value])=>[name,String(value)]))}
   const ship=single?{kind:single.kind}:{kind:spec.kind,hull:spec.hull},steel=M.isSteel(spec.kind),oared=M.isOared(spec.kind),p=steel?M.steelPoints(spec.kind):M.pointsOf(M.formOf(ship)),look=M.lookOf[spec.look]??0,flags=[]
   const three=v=>[v[0],v[1],v[2]||0],size=steel?p.flag:p.length*.1
   if(spec.flag){
