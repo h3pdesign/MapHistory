@@ -12,6 +12,7 @@ import '../src/coldWarClasses.js'
 import '../src/merchantClasses.js'
 import '../src/navies/index.js'
 import {approximate} from '../src/kriegsmarineClasses.js'
+import {landModels} from '../src/land/register.js'
 import {modelOf} from '../src/shipModel.js'
 import {isOared} from '../src/oaredShip.js'
 import {sizes} from '../src/voyageModels.js'
@@ -132,7 +133,9 @@ for(const id of listed)for(const name of new Set(shipsOf(id).map(s=>s.name).filt
   voyages.get(name).push([id,j.year,j.years,j.people,j.en,j.de,sources.get(id)||''])
 }
 
-const exactUsed=new Set,index=[],details={},pictures=new Map(),used=new Set
+const exactUsed=new Set,index=[],details={},pictures=new Map()
+// Tanks, guns and soldiers stand in the same register, so a ship never takes the address of one, as the carrier Archer would.
+const used=new Set(landModels.map(s=>s.id))
 const pictureOf=({own,...m})=>{const key=m.model==='voyage'?m.name:m.model==='liner'?'liner-'+m.name:[m.hull,m.kind,m.look,m.nation||'',m.flag].filter(Boolean).join('-').toLowerCase();pictures.set(key,m);return key}
 function add(id,row,more){
   if(used.has(id))fail('Two ships with the id '+id)
@@ -223,7 +226,7 @@ const history={},classes=[]
   const sources=new Map,yards=new Map,lost=new Map(lines('data/kriegsmarine-uboats-lost.txt').map(l=>{const [name,...rest]=cells(l);return [name,rest]}))
   const say=(date,de)=>{const [y,m,d]=date.split('-');return m?new Intl.DateTimeFormat(de?'de':'en-GB',{year:'numeric',month:'long',...d&&{day:'numeric'},timeZone:'UTC'}).format(new Date(Date.UTC(y,m-1,d||1))):y}
   const both=text=>{const [en,de=en]=text.split(' / ');return [en,de]}
-  const twice=[]
+  const twice=[],elder=new Set(hand.filter(h=>h.key.startsWith('steel:')).map(h=>slug(h.key.slice(6)))) // their pages keep their addresses
   for(const [navy,file] of [['navy','data/kriegsmarine.txt'],...fs.readdirSync(new URL('../data/navies',import.meta.url)).filter(f=>f.endsWith('-classes.txt')).sort().map(f=>[f.slice(0,-12),'data/navies/'+f])]){
   const own=navy==='navy',words=own?ends:{...ends}
   let group,country=own&&'germany',flag=own&&'german1938'
@@ -235,19 +238,20 @@ const history={},classes=[]
     if(mark==='>')continue // see `finer`
     if(mark==='!'){[country,flag]=rest.split(' ');continue}
     if(mark==='+'){words[c[0]]=c.slice(1);continue}
-    if(mark==='='){const [kind,form,en,de,size,crew,book]=c;group={kind,form,type:[en,de],size:size?size.split(' x ').map(Number):null,crew:crew&&both(crew),book};if(!steelSize(form)||!sources.has(book))fail('Check the class '+line);if(!country||!flag)fail('No line with ! before '+line);continue}
+    if(mark==='='){const [kind,form,en,de,size,crew,book]=c;group={kind,form,type:[en,de],size:size?size.split(' x ').map(Number):null,crew:crew&&both(crew),book:book.split(' ')[0],end:book.split(' ').at(-1)};if(!steelSize(form)||book.split(' ').some(b=>!sources.has(b)))fail('Check the class '+line);if(!country||!flag)fail('No line with ! before '+line);continue}
     if(line.startsWith('rig ')){group.rig=cells(line.slice(4));continue}
     if(line.startsWith('arms ')){group.w=weapons(line.slice(5),line);continue}
     if(mark==='?'){group.text=c;continue}
-    const [name,yard,launched,commissioned,fate,older]=cells(line),[link,since]=older?.split(' ')||[],year=launched||commissioned||/took (\d{4})/.exec(fate)?.[1]
+    // A ~ before the name: the address without a year belongs to a page outside the ships register, such as a tank.
+    const [named,yard,launched,commissioned,fate,older]=cells(line),name=named.replace(/^~/,''),[link,since]=older?.split(' ')||[],year=launched||commissioned||/took (\d{4})/.exec(fate)?.[1]
     if(yard&&!yards.has(yard)||!year)fail('Cannot read: '+line)
     if(group.w)group.arms??=arms.push({y:+(commissioned||year).slice(0,4),s:sources.get(group.book),w:group.w})-1
-    const id=used.has(slug(name))?slug(name)+'-'+(since||year.slice(0,4)):slug(name),unused=!commissioned&&/^(never|unfinished)\b/.test(fate),model={model:'battle',kind:group.form,...!unused&&{flag,...flag==='white'&&{jack:'jack'}}}
-    const rows=[],row=(date,text,book)=>{if(date)rows.push([date,...text,navy+'-'+book])},see=[sources.get(group.book)],steps=[]
+    const id=name!==named||used.has(slug(name))||!own&&elder.has(slug(name))?slug(name)+'-'+(since||year.slice(0,4)):slug(name),unused=!commissioned&&/^(never|unfinished)\b/.test(fate),model={model:'battle',kind:group.form,...!unused&&{flag,...flag==='white'&&{jack:'jack'}}}
+    const rows=[],row=(date,text,book)=>{if(date)rows.push([date,...text,navy+'-'+book])},see=[...new Set([group.book,group.end])].map(b=>sources.get(b)),steps=[]
     if(launched)row(launched,common.launch,own&&/^U \d/.test(name)?'np':group.book)
     if(commissioned)row(commissioned,common.commission,own&&/^U \d/.test(name)?'np':group.book)
     const step=(code,date,book,more=['',''])=>{const text=words[code]||fail('No such end: '+code+' in '+line);steps.push([text,date]);if(!/^(never|unfinished)$/.test(code))row(date,text.map((t,i)=>t+more[i]),book)}
-    for(const part of fate?fate.split(', '):[]){const [code,date]=part.split(' ');if(code!=='unk')step(code,date,group.book)}
+    for(const part of fate?fate.split(', '):[]){const [code,date]=part.split(' ');if(code!=='unk')step(code,date,group.end)}
     const end=own&&lost.get(name)
     if(end){
       lost.delete(name)

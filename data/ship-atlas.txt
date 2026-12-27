@@ -252,3 +252,29 @@
 2021 The Ever Given blocks the Suez Canal | ever-given
 2024 The Dali brings down a bridge in Baltimore | dali
 1956 Container ship | ideal-x
+1914 Battle of Heligoland Bight | arethusa fearless lowestoft-1913 undaunted
+1914 Battle of the Falkland Islands | bristol-1910
+1915 Gallipoli landings | dartmouth-1910
+1918 Raid on Zeebrugge | vindictive
+1917 Second battle of Heligoland Bight | caledon
+1940 Battle of Calabria | orion-1932 neptune sydney-1934 gloucester-1937 liverpool-1937
+1940 Battle of Cape Spartivento | berwick-1926 sheffield manchester newcastle-1936 southampton
+1941 Battle of Cape Matapan | orion-1932 perth gloucester-1937
+1941 Battle of Crete | gloucester-1937 fiji orion-1932 dido naiad-1939 calcutta-1918 perth
+1941 A torpedo cripples the Bismarck | sheffield
+1941 HMAS Sydney and the Kormoran sink each other | sydney-1934
+1942 Second battle of Sirte | cleopatra-1940 dido euryalus-1939 carlisle penelope-1935
+1942 Battle of Sunda Strait | perth
+1942 Battle of the Java Sea | perth
+1942 Battle of Savo Island | canberra-1927
+1942 Operation Pedestal | manchester nigeria kenya cairo-1918 phoebe-1939 sirius-1940 charybdis
+1942 Battle of the Barents Sea | sheffield jamaica-1940
+1943 Battle of the North Cape | sheffield jamaica-1940
+1943 Landing at Salerno | uganda
+1944 The Normandy landings | scylla diadem-1942 orion-1932 mauritius danae-1918 frobisher durban emerald-1920
+1942 The Queen Mary cuts a cruiser in two | curacoa
+1914 Battle of Coronel | glasgow-1914 good-hope monmouth-1914
+1943 Battle of Kolombangara | leander-1931
+1944 Landing at Anzio | spartan penelope-1935
+1941 Convoys to Murmansk and Arkhangelsk | edinburgh trinidad sheffield
+1943 Allied landing on Sicily | newfoundland mauritius uganda
