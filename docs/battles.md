@@ -361,7 +361,7 @@ The [1908 plan from J. W. Haweis](https://commons.wikimedia.org/wiki/File:Plan_o
 
 **Apple TV** has the same landscape as a third view beside the 3D terrain and the 2D map, and remembers the choice. `scripts/tv-fields.mjs` turns the shaders of `src/battleLand.js`, `battleGrowth.js`, `battleTroops.js` and `seaSmoke.js` into `TV/Field.metal`. `src/tv/fields.js` builds woods, villages, obstacles and figures in the app with the code of the website, and `TV/FieldScene.swift` is the port of `src/battleTerrain.js`. Change a formation or the fire in both places. A slow device goes down the same steps as on the website, except for the one joined picture of map and land. The guns have one level of detail.
 
-- **Woods, villages and water** come from `public/battles/<id>-land.webp`, about 200 KB for all 37. [scripts/battle-land.py](../scripts/battle-land.py) reads them from the map of the battle by colour or by its tree signs, or traces them by hand where the map is an engraving. A new land battle needs a line there and one in `scenes.js`. Small woods, streams and hamlets are left out, edges are up to about 100 m off.
+- **Woods, villages and water** come from `public/battles/<id>-land.webp`, about 200 KB for all 37. [scripts/battle-land.py](../scripts/battle-land.py) reads them from the map of the battle by colour or by its tree signs, or traces them by hand where the map is an engraving. A new land battle needs a line there and one in `scenes.js`. Streams that begin or end in the open grow thin there. Small woods, streams and hamlets are left out, edges are up to about 100 m off.
 - **Light** follows date, place and hour of each phase. Nights are lighter than they were, so that the map can be read.
 - **Weather** follows the accounts of the battle where they tell of it: fog at Austerlitz, Jena, Fredericksburg, Chattanooga and Sedan, snow at Eylau and Rivoli, rain at Dresden, the storm over Ligny. Leipzig follows the [reconstruction of the weather of October 1813](http://www.winterplanet.de/1813/Napoleon-1813.html), Gettysburg the [readings of Michael Jacobs](https://celebrategettysburg.com/curb-appeal-copy/), Vitoria's drizzle [warhistory.org](https://warhistory.org/article/battle-of-vitoria-21-june-1813). Elsewhere it is the usual weather of the season, and all amounts of cloud and mist are estimates.
 - **Invented:** single trees and houses, fields, the land beyond the edge of the map, the number and exact dress of the figures. One figure stands for hundreds of men, and troops are drawn far larger than they were. Coats have the colour of the army on the map.
@@ -372,7 +372,29 @@ The [1908 plan from J. W. Haweis](https://commons.wikimedia.org/wiki/File:Plan_o
 
 [The museum of battles](https://h3pdesign.github.io/MapHistory/#battlefields) shows every battle as a model on a table, in 14 halls by period. Turn the table, go through the phases, or lay the old map over the ground. `#battlefields?battle=austerlitz` opens one battle, `?hall=emperor` a hall, `?kind=sea` the sea battles.
 
-The tables are built from the files of the battles, nothing is drawn by hand. `src/battleMuseum/land.js` makes the ground, woods, villages and tin soldiers, `sea.js` the water, coast and ships, `tin.js` the forms, `table.js` what both share. The code is loaded when a battle is opened. The halls show pictures of the tables, `public/battles/tables`.
+The tables are built from the files of the battles, nothing is drawn by hand. `src/battleMuseum/land.js` makes the ground, woods, villages and tin soldiers, `sea.js` the water, coast and ships, `tin.js` the forms, `table.js` what both share. The code is loaded when a battle is opened. The halls show pictures of the tables, `public/battles/tables`. The more ships or formations a battle has, the smaller they are on its table. On the open sea the lines may lie further apart than they did, so that both can be told from each other.
+
+### Flags of the land battles
+
+`src/battles/flags.js` draws the flags for the tables and for the 3D battles, where `src/battleBanners.js` lets them stream with the wind, and says which side carried which (`carried`). They show the pattern of the time, simplified, not the flag of each regiment. Ships fly the ensigns of the sea battles (`flagSheet` in `src/seaView.js`).
+
+| Side | Flag | After |
+| --- | --- | --- |
+| Marathon, Carthage | none, no flags are known | |
+| Rome at Cannae | a boar on a staff, one of the five standards before Marius | Pliny, Natural History 10.16 |
+| Hastings | dragon standard; gonfanon with a cross | [Flags in the Bayeux Tapestry](https://penelope.uchicago.edu/~grout/encyclopaedia_romana/britannia/anglo-saxon/flowers/gonfanon.html). The colours are assumed |
+| Agincourt | royal arms and Saint George; lilies and the [oriflamme](https://www.luminarium.org/encyclopedia/oriflamme.htm) | the oriflamme had several forms |
+| Sweden 1632 and 1634 | crown and GARS on a plain field | [Gush, Swedish army](https://warfare.ueuo.com/Renaissance/21_Swedish.htm). The field follows the names of the brigades, elsewhere it is assumed |
+| Emperor, Spain, Bavaria | eagle on yellow, ragged cross of Burgundy, lozenges | [Gush, Imperialists](https://www.warfarewest.x10host.com/Renaissance/17_Imperialist.htm). Who carried which is assumed |
+| France | 1794 (second battalions), 1804, 1812, 1815 and 1854 patterns | [1794](https://www.warflag.com/napflags/flaghtml/fran1794.htm), [1804 to 1815](https://tmg110.tripod.com/frarmy3.htm). Vitoria keeps the pattern of 1804, which is assumed |
+| Austria | yellow with the double eagle and a border of flames | [Austrian flags](http://uniform-evolution.0catch.com/austria30.html) |
+| Russia | cross, corners and orange disc of 1797 to 1803; the colours changed with the regiment | [The trophies of Austerlitz](https://www.napoleon-series.org/military-info/Despeche/Issue1/c_TrophiesofAusterlitz.html) |
+| Prussia, Poland, Westphalia, Nassau, Portugal, Mamluks | general forms | general knowledge, no source read |
+| Union | 34 stars, from July 1863 on 35 | dates of the flag acts |
+| Confederacy | Stars and Bars, Army of Northern Virginia, Hardee, Polk, Bragg and Van Dorn patterns | [Chickamauga blog](https://chickamaugablog.wordpress.com/2016/04/23/flags-flags-and-more-flags-a-confederate-odyssey/) for Shiloh and Chickamauga. For Vicksburg and Chattanooga the split among the divisions is partly assumed |
+| 1944 | flags of the United States and Britain, the cross on German vehicles | Troops carried no colours in battle, so the 3D view shows none |
+
+The mound of the Lion at Waterloo, raised after the battle, is taken off the table. The 3D view still has it. Apple TV keeps plain flags in the colour of the army.
 
 - **A new battle** needs a place in `src/battleMuseum/halls.js`: the hall takes it by its war or year, and `moments` names the phase that decided it (counted from 0). Without it the phase with the most fighting is shown. Then run `node scripts/battle_stills.mjs <id>` for its picture. A test tells what is missing.
 - **Waterloo** has heights of its own for the table, `public/battles/waterloo.dem`, cut from its terrain by `node scripts/waterloo-grid.mjs`.

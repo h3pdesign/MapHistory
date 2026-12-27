@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {pelt} from './pelt.js'
 
 // Animals from a few points: chains of round bodies melt into one skin, which bends with the bones inside it.
 // Metres, y up, the head towards +x. What stands at z>0 is mirrored to the other side.
@@ -23,7 +24,7 @@ export function both(plan){
     const other=geometry.clone().scale(1,1,-1),i=other.index
     if(i){const a=i.array;for(let k=0;k<a.length;k+=3)[a[k],a[k+1]]=[a[k+1],a[k]]}
     else for(const {array:a,itemSize:n} of Object.values(other.attributes))for(let k=0;k<a.length;k+=n*3)for(let c=0;c<n;c++)[a[k+c],a[k+n+c]]=[a[k+n+c],a[k+c]]
-    extras.push([own(bone,'L'),geometry,look],[own(bone,'R'),other,look])
+    extras.push([own(bone,'L'),geometry,look],[own(bone,'R'),other,look.lid?{...look,lid:look.lid.map((v,i)=>i%3===2?-v:v)}:look])
   }
   return {bones,chains,extras}
 }
@@ -70,6 +71,12 @@ function even(normal,index,times){
     for(let i=0;i<sum.length;i+=3){const l=1/(Math.hypot(sum[i],sum[i+1],sum[i+2])||1);normal[i]=sum[i]*l;normal[i+1]=sum[i+1]*l;normal[i+2]=sum[i+2]*l}
   }
   return normal
+}
+/** The colour around a point: on wet skin without hair the edge of a patch would show the steps of the net. */
+function blend(paint,x,y,z,c,up,d){
+  const base=c.clone(),q=new T.Color;c.setRGB(0,0,0)
+  for(const [i,j,k] of [[0,0,0],[1,1,1],[-1,-1,1],[-1,1,-1],[1,-1,-1]]){paint(x+i*d,y+j*d,z+k*d,q.copy(base),up);c.add(q)}
+  c.multiplyScalar(.2)
 }
 function net(lines,parts,names,low,high,step,paint,soft,keep){
   low=low.map(v=>v-step*3);high=high.map(v=>v+step*3)
@@ -126,13 +133,14 @@ function net(lines,parts,names,low,high,step,paint,soft,keep){
     const x=position[i*3],y=position[i*3+1],z=position[i*3+2],list=own[i]||parts;weights.fill(0);let sum=0;c.setRGB(0,0,0)
     let least=1e9;for(let p=0;p<list.length;p++){const d=near(list[p],x,y,z);far[p]=list[p].cut?Math.abs(d):Math.max(0,d);if(far[p]<least&&!list[p].cut)least=far[p]}
     for(let p=0;p<list.length;p++){const s=list[p],w=(s.cut?1.6:1)*Math.exp((least-far[p])/(s.k*.35+step*(s.cut?.5:.8)));if(w<1e-3)continue;weights[s.bone]+=w;c.r+=s.colour.r*w;c.g+=s.colour.g*w;c.b+=s.colour.b*w;sum+=w}
-    c.multiplyScalar(1/(sum||1));paint?.(x,y,z,c,normal[i*3+1]);colours.set([c.r,c.g,c.b],i*3)
+    c.multiplyScalar(1/(sum||1));paint&&(soft>1?blend(paint,x,y,z,c,normal[i*3+1],step*.6):paint(x,y,z,c,normal[i*3+1]));colours.set([c.r,c.g,c.b],i*3)
     let all=0;const best=[]
     for(let k=0;k<4;k++){let b=0;for(let q=1;q<weights.length;q++)if(weights[q]>weights[b])b=q;best.push([b,weights[b]]);all+=weights[b];weights[b]=0}
     best.forEach(([b,w],k)=>{si[i*4+k]=b;sw[i*4+k]=all?w/all:k?0:1})
   }
   return {position,normal,color:colours,skinIndex:si,skinWeight:sw,index:faces}
 }
+// Finer detail of the same kind comes in when one looks closely.
 export const noise=`
 float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
@@ -153,10 +161,10 @@ export function coatOf({kind='fur',size=.012,rough=kind==='wet'?.32:kind==='hide
   m.onBeforeCompile=s=>{
     s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vRest;varying mat3 vBent;').replace('#include <begin_vertex>','#include <begin_vertex>\nvRest=position;vBent=normalMatrix;')
       .replace('#include <skinnormal_vertex>',`#include <skinnormal_vertex>\n#ifdef USE_SKINNING\nvBent=normalMatrix*mat3(skinMatrix);\n#endif`).replace('#include <begin_vertex>','#include <begin_vertex>\n#ifndef USE_SKINNING\nvBent=normalMatrix;\n#endif').replace('vBent=normalMatrix;\n#ifndef','#ifndef')
-    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vRest;varying mat3 vBent;float coatHigh,coatFar;vec3 coatAt;${noise}${relief[kind]}`)
-      .replace('#include <color_fragment>',`#include <color_fragment>\ncoatAt=vRest/${size.toFixed(5)};coatFar=1.-smoothstep(.45,2.,length(fwidth(coatAt)));coatHigh=mix(.5,coat(coatAt),coatFar);diffuseColor.rgb*=${kind==='wet'?'.92+.16':'.66+.62'}*coatHigh;`)
+    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vRest;varying mat3 vBent;float coatHigh,coatFar,fineFar;vec3 coatAt;${noise}${relief[kind]}`)
+      .replace('#include <color_fragment>',`#include <color_fragment>\ncoatAt=vRest/${size.toFixed(5)};coatFar=1.-smoothstep(.45,2.,length(fwidth(coatAt)));coatHigh=mix(.5,coat(coatAt),coatFar);fineFar=1.-smoothstep(.45,1.8,length(fwidth(coatAt*4.7)));if(fineFar>.02)coatHigh+=(coat(coatAt*4.7)-.5)*.42*fineFar;diffuseColor.rgb*=${kind==='wet'?'.92+.16':'.66+.62'}*coatHigh;`)
       .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-        if(coatFar>.02){vec3 slope=vec3(coat(coatAt+vec3(.2,0,0)),coat(coatAt+vec3(0,.2,0)),coat(coatAt+vec3(0,0,.2)))-coat(coatAt);vec3 lean=vBent*slope*${((kind==='wet'?.4:kind==='feather'?.9:kind==='fur'?1.1:1.7)*deep).toFixed(3)}*coatFar;normal=normalize(normal-lean+normal*dot(normal,lean));}`)
+        if(coatFar>.02){vec3 slope=vec3(coat(coatAt+vec3(.2,0,0)),coat(coatAt+vec3(0,.2,0)),coat(coatAt+vec3(0,0,.2)))-coat(coatAt);if(fineFar>.02){vec3 f=coatAt*4.7;slope+=(vec3(coat(f+vec3(.2,0,0)),coat(f+vec3(0,.2,0)),coat(f+vec3(0,0,.2)))-coat(f))*.6*fineFar;}vec3 lean=vBent*slope*${((kind==='wet'?.4:kind==='feather'?.9:kind==='fur'?1.1:1.7)*deep).toFixed(3)}*coatFar;normal=normalize(normal-lean+normal*dot(normal,lean));}`)
   }
   m.customProgramCacheKey=()=>['coat',kind,size,deep].join()
   return m
@@ -189,9 +197,12 @@ export function topAt(x,...chains){
   return a[1]+a[3]+(b[1]+b[3]-a[1]-a[3])*t
 }
 /** Eyes with a lid around them. pupil: 'round', 'slit', 'bar' (lies flat, as in horses and sheep) or none for eyes that look all dark. face: where the left one looks. */
-export function eyes(bone,x,y,z,r,colour='#1a0f08',{pupil,face=[.4,.12,1],lid='#17110d'}={}){
+export function eyes(bone,x,y,z,r,colour='#1a0f08',{pupil,face=[.4,.12,1],lid='#17110d',lash}={}){
   const way=new T.Vector3(...face).normalize(),turn=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,0,1),way),put=(g,far)=>g.applyQuaternion(turn).translate(x+way.x*far,y+way.y*far,z+way.z*far)
   const list=[[bone,orb(x,y,z,r),{colour,rough:.06,both:true}],[bone,put(new T.TorusGeometry(r*.98,r*.27,8,22).scale(1.12,.86,1),r*.34),{colour:lid,rough:.55,both:true}]]
+  if(lash)for(let i=0;i<9;i++){const a=(i/8-.5)*2,c=[a*r*1.05,r*(1.02-.35*a*a)],l=r*.75*lash;list.push([bone,put(horn([[...c,0,r*.05],[c[0]+a*l*.3,c[1]+l*.12,l*.6,r*.035],[c[0]+a*l*.45,c[1]+l*.45,l,r*.008]],5,5),r*.45),{colour:lid,rough:.6,both:true}])}
+  // The eyelid is half a ball that rests inside the head and turns over the eye for a blink.
+  list.push([bone,put(new T.SphereGeometry(r*1.12,16,8,0,2*Math.PI,0,Math.PI/2).rotateX(Math.PI/2),0),{both:true,rough:.8,lid:[x,y,z,way.x,way.y,way.z]}])
   if(pupil)list.push([bone,put(new T.SphereGeometry(r*.5,14,10).scale(pupil==='slit'?.45:pupil==='bar'?1.5:1,pupil==='bar'?.6:1,.5),r*.8),{colour:'#070505',rough:.05,both:true}])
   return list
 }
@@ -210,36 +221,58 @@ export function cup(at,long,wide,up,open,round=1.7,curl=1.2){
   return [make(false),make(true)]
 }
 
+/** Colour of the skin at the point of it next to x, y, z. */
+function skinAt(g,x,y,z){
+  const p=g.attributes.position.array,c=g.attributes.color.array;let best=1e9,at=0
+  for(let i=0;i<p.length;i+=3){const d=(p[i]-x)**2+(p[i+1]-y)**2+(p[i+2]-z)**2;if(d<best){best=d;at=i}}
+  return '#'+new T.Color(c[at],c[at+1],c[at+2]).getHexString()
+}
+
 /**
  * Builds an animal. plan is {bones,chains,extras,coat,move(pose,time,way)}. Gives back {group,names,box,turn(time,way,go)}, go being the special act from 0 to 1.
+ * past: seconds since the last call, for smooth changes. shut: how far the eyes are closed, 0 to 1.
+ * hairs: how many hairs or feathers stand on the skin, see pelt.js.
  * In move, pose(name,{x,y,z}) bends a bone in radians: z lifts what points forward, y turns it to its left, x rolls. pose.lift(metres) raises the whole.
  */
-export function creature(plan,{fine=plan.fine||120}={}){
+export function creature(plan,{fine=plan.fine||120,hairs=0}={}){
   const full=both(plan),names=Object.keys(full.bones),geometry=skin(full,names,fine,plan.coat?.paint,plan.sea?7:1),material=coatOf(plan.coat),bones=names.map(()=>new T.Bone),group=new T.Group
   names.forEach((n,i)=>{const [up,x,y,z]=full.bones[n],p=full.bones[up];bones[i].name=n;bones[i].position.set(x-(p?.[1]||0),y-(p?.[2]||0),z-(p?.[3]||0));if(p)bones[names.indexOf(up)].add(bones[i])})
   const mesh=new T.SkinnedMesh(geometry,material),root=bones[0],rest=bones.map(b=>b.position.clone())
   mesh.add(root);mesh.updateMatrixWorld(true);mesh.bind(new T.Skeleton(bones));mesh.castShadow=mesh.receiveShadow=true;mesh.frustumCulled=false;group.add(mesh)
-  const looks=new Map
-  for(const [bone,g,{colour='#ddd',rough=.5,coat,shiny=0}] of full.extras){
+  const looks=new Map,lids=[]
+  for(let [bone,g,{colour='#ddd',rough=.5,coat,shiny=0,lid}] of full.extras){
+    if(lid)colour=skinAt(geometry,lid[0],lid[1]+(plan.coat?.open?.[0]?.[3]||0)*.9,lid[2])
     const key=colour+rough+shiny+JSON.stringify(coat||0);if(!looks.has(key)){const m=coat?coatOf(coat):new T.MeshPhysicalMaterial({roughness:rough,clearcoat:shiny});if(coat)m.vertexColors=false;m.color.set(colour);if(coat)m.color.multiplyScalar(.72);m.side=T.DoubleSide;looks.set(key,m)}
-    const [,x,y,z]=full.bones[bone],own=new T.Mesh(g.translate(-x,-y,-z),looks.get(key));own.castShadow=true;bones[names.indexOf(bone)].add(own)
+    const [,x,y,z]=full.bones[bone],[a,b,c]=lid||[x,y,z],own=new T.Mesh(g.translate(-a,-b,-c),looks.get(key));own.position.set(a-x,b-y,c-z);own.castShadow=!lid;
+    if(lid)lids.push([own,new T.Vector3(-lid[5],0,lid[3]).normalize()])
+    bones[names.indexOf(bone)].add(own)
   }
   const pose=(name,{x=0,y=0,z=0})=>{for(const [n,m] of [[name,1],[name+'L',1],[name+'R',-1]]){const i=names.indexOf(n);if(i>=0)bones[i].rotation.set(x*m,y*m,z)}}
   pose.lift=(y,x=0)=>{root.position.set(rest[0].x+x,rest[0].y+y,rest[0].z)}
   pose.slide=(name,x)=>{const i=names.indexOf(name);bones[i].position.x=rest[i].x+x}
   pose.tip=(z,x=0,y=0)=>root.rotation.set(x,y,z)
-  plan.move?.(pose,0,0);group.updateMatrixWorld(true)
-  return {group,names,box:new T.Box3().setFromObject(group,true),turn(time,way,go=0){plan.move?.(pose,time,way,go);group.updateMatrixWorld(true)}}
+  const blink=k=>{for(const [lid,axis] of lids){lid.visible=k>.02;lid.quaternion.setFromAxisAngle(axis,(1-k)*Math.PI*.98)}}
+  // What a bone does follows what the movement asks for a little later, so that nothing jerks when one movement gives way to another.
+  const now=bones.map(()=>new T.Vector3),want=new T.Vector3,chest=bones[Math.max(0,names.indexOf('chest'))],high=new T.Vector3
+  const settle=past=>{const k=past?1-Math.exp(-past*16):1;bones.forEach((b,i)=>{want.set(b.rotation.x,b.rotation.y,b.rotation.z);now[i].lerp(want,k);b.rotation.set(now[i].x,now[i].y,now[i].z)});want.copy(root.position);root.position.copy(high.lerp(want,k))}
+  plan.move?.(pose,0,0);settle(0);blink(0);group.updateMatrixWorld(true)
+  const box=new T.Box3().setFromObject(group,true);mesh.boundingSphere=box.getBoundingSphere(new T.Sphere)
+  const hair=hairs&&pelt(mesh,names,plan.coat||{},hairs);if(hair)group.add(hair)
+  return {group,names,box,turn(time,way,go=0,past=0,shut=0){plan.move?.(pose,time,way,go);settle(past);blink(shut);if(!plan.sea&&!plan.air)chest.scale.z=1+.014*Math.sin(time*1.7);group.updateMatrixWorld(true)}}
 }
-/** The walk of four legs named fore, foreLow, foreFoot, hind, hindLow, hindFoot. far: how wide the step is, quick: steps a second. */
-export function walk(pose,time,on,{far=.36,quick=1,lift=.02,trot=false}={}){
-  const p=time*quick*2*Math.PI
-  for(const [leg,side,at] of [['hind','L',0],['fore','L',trot?.5:.25],['hind','R',.5],['fore','R',trot?0:.75]]){
+/**
+ * The walk of four legs named fore, foreLow, foreFoot, hind, hindLow, hindFoot. far: how wide the step is, quick: steps a second.
+ * on: 0 stands, 1 walks, 2 runs. Light animals gallop, the hind legs and then the fore legs together; heavy ones only walk faster.
+ */
+export function walk(pose,time,on,{far=.36,quick=1,lift=.02,trot=false,gallop=quick>.65}={}){
+  const p=time*quick*2*Math.PI,run=gallop?Math.max(0,on-1):0,mix=(a,b)=>a+(b-a)*run
+  on=Math.min(on,1)+Math.max(0,on-1)*(gallop?.45:.15)
+  for(const [leg,side,at] of [['hind','L',0],['fore','L',mix(trot?.5:.25,.42)],['hind','R',mix(.5,.12)],['fore','R',mix(trot?0:.75,trot?-.46:.54)]]){
     const a=p-at*2*Math.PI,swing=Math.max(0,Math.cos(a)),k=on,front=leg==='fore'
     pose(leg+side,{z:k*far*Math.sin(a)})
     pose(leg+'Low'+side,{z:k*(front?-1.25:-1.05)*far*swing*(front?1:.9)})
     pose(leg+'Foot'+side,{z:k*(front?-.9:1.1)*far*swing})
   }
-  pose.lift(k2(p)*lift*on)
+  pose.lift(k2(p)*lift*on*(1-run)+run*lift*2.2*Math.sin(p-.6));pose.tip(run*.055*Math.sin(p+.5));pose('chest',{z:run*-.09*Math.sin(p+.9)})
 }
 const k2=p=>Math.abs(Math.sin(p))-.5

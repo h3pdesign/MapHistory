@@ -14,7 +14,7 @@ struct ProScreen: View {
             ScrollView {
                 VStack(spacing: 22) {
                     VStack(spacing: 6) {
-                        Text(verbatim: "MapHistory Pro").font(.largeTitle.weight(.bold))
+                        Text(verbatim: "Orbiseum Pro").font(.largeTitle.weight(.bold))
                         Text(tr(ProText.lead)).foregroundStyle(.secondary)
                     }
                     VStack(alignment: .leading, spacing: 14) {

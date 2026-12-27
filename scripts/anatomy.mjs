@@ -5,12 +5,12 @@
 import {mkdirSync,readFileSync,readdirSync,writeFileSync} from 'node:fs'
 import {createRequire} from 'node:module'
 import {layers,parts} from '../src/biology/anatomy.js'
-import {female} from './anatomy_female.mjs'
+import {female,male} from './anatomy_female.mjs'
 
 const {MeshoptEncoder:pack,MeshoptSimplifier:simple}=createRequire(import.meta.url)(process.env.MESHOPT||'meshoptimizer')
 await pack.ready;await simple.ready
 const [folder,skin]=process.argv.slice(2),out='public/biology/body/'
-// Names in BodyParts3D for each part, the first that fits wins. Left out: hair, the outer sexual organs (the museum shows them in section), and what lies inside other parts.
+// Names in BodyParts3D for each part, the first that fits wins. Left out: hair, the outer sexual organs (anatomy_female.mjs shapes them as a dissection), and what lies inside other parts.
 const none=/penis|pubic hair|head hair|eyebrow|urethra|papillary|valve|labial|gingiva|central canal|interpeduncular|interosseous membrane|inguinal|taenia|great cardiac|trochlea/
 const own={
   teeth:/tooth/,jaw:/^mandible/,hyoid:/^hyoid bone/,discs:/intervertebral disk/,neckspine:/cervical vertebra$|^atlas|^axis/,chestspine:/thoracic vertebra$/,backspine:/lumbar vertebra$/,sacrum:/^sacrum/,
@@ -32,10 +32,10 @@ const own={
   insula:/insula|cingulate|short gyrus/,temporal:/temporal gyrus|fusiform/,occipital:/occipital lobe/,parietal:/postcentral|parietal lobule|angular gyrus|supramarginal/,frontal:/precentral|frontal gyrus|orbital gyri/
 }
 // How far the simplified surface may lie from the measured one, in millimetres.
-const loose={skin:.45,muscles:.6,bones:.3,organs:.25,male:.05,female:.08,blood:.25,brain:.25},finer={teeth:.15,hand:.2,foot:.25,skull:.25,heart:.15,coronary:.15,arteries:.2,veins:.2,larynx:.2,face:.35,ears:.15,hyoid:.15,intercostal:.9}
+const loose={skin:.3,muscles:.6,bones:.3,organs:.25,male:.05,female:.08,blood:.25,brain:.25},finer={teeth:.15,hand:.2,foot:.25,skull:.25,heart:.15,coronary:.15,arteries:.2,veins:.2,larynx:.2,face:.35,ears:.15,hyoid:.15,intercostal:.9}
 
 const words=new Map(readFileSync(folder+'/parts_list_e.txt','utf8').trim().split(/\r?\n/).slice(1).map(row=>row.split('\t')))
-const files=readdirSync(folder+'/stl').filter(f=>f.endsWith('.stl')),taken={},left=[]
+const hand={...female,...male},files=readdirSync(folder+'/stl').filter(f=>f.endsWith('.stl')),taken={},left=[]
 for(const file of files){
   const name=(words.get(file.slice(0,-4))||'').replace(/, nsn$/,'').trim()
   if(name==='skin'||!name||none.test(name)&&!/gluteus/.test(name)||/costal cartilage/.test(name)&&['FMA4.stl','FMA8.stl'].includes(file))continue
@@ -56,16 +56,25 @@ function read(file){
   }
   return [new Float32Array(points),index.filter((_,i)=>{const t=i-i%3;return index[t]!==index[t+1]&&index[t+1]!==index[t+2]&&index[t]!==index[t+2]})]
 }
+/** Takes the steps of the 3 mm grid out of the skin: points move to the middle of their neighbours and a little back, so that nothing shrinks. */
+function smooth([points,corners],times){
+  const sum=new Float32Array(points.length),many=new Uint16Array(points.length/3);for(const i of corners)many[i]+=2
+  for(let t=0;t<times*2;t++){
+    sum.fill(0);for(let k=0;k<corners.length;k+=3)for(let c=0;c<3;c++){const a=corners[k+c],b=corners[k+(c+1)%3],d=corners[k+(c+2)%3];for(let o=0;o<3;o++)sum[a*3+o]+=points[b*3+o]+points[d*3+o]}
+    const by=t%2?-.53:.5;for(let i=0;i<many.length;i++)for(let o=0;o<3;o++)points[i*3+o]+=(sum[i*3+o]/many[i]-points[i*3+o])*by
+  }
+  return [points,corners]
+}
 mkdirSync(out,{recursive:true})
 const index={}
 for(const {id:layer} of layers){
   const chunks=[],rows=[];let place=0,faces=0
   const add=bytes=>{const o=place;chunks.push(bytes);place+=bytes.length;const rest=(4-place%4)%4;if(rest){chunks.push(new Uint8Array(rest));place+=rest}return [o,bytes.length]}
   for(const {id} of parts.filter(p=>p.layer===layer)){
-    if(!taken[id]&&!female[id])throw Error('No shape for '+id)
+    if(!taken[id]&&!hand[id])throw Error('No shape for '+id)
     // The shapes of a part are thinned one by one, then joined.
     const all=[],tri=[]
-    for(const [points,corners] of female[id]?[female[id]()]:taken[id].map(read)){
+    for(const [points,corners] of hand[id]?[hand[id]()]:taken[id].map(file=>layer==='skin'?smooth(read(file),24):read(file))){
       const [kept]=simple.simplify(corners,points,3,0,(finer[id]||loose[layer]),['ErrorAbsolute','Prune'])
       const base=all.length/3;for(const v of points)all.push(v);for(const i of kept)tri.push(i+base)
     }

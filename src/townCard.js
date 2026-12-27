@@ -141,7 +141,7 @@ const books={
   m:['Usual dates of megaliths','Übliche Zeiten von Megalithen','historical-maps.md#megalithic-sites'],
   g:['Phoenicians, Greek colonies and Carthage','Phönizier, griechische Kolonien und Karthago','historical-maps.md#phoenicians-greek-colonies-and-carthage'],
   n:['Minoan world','Minoische Welt','historical-maps.md#minoan-world'],
-  o:['Arctic and Antarctica','Arktis und Antarktis','historical-maps.md#arctic-and-antarctica'],d:['MapHistory','MapHistory','historical-maps.md'],
+  o:['Arctic and Antarctica','Arktis und Antarktis','historical-maps.md#arctic-and-antarctica'],d:['Orbiseum','Orbiseum','historical-maps.md'],
   i:['Road book of Villuga, 1546','Straßenbuch von Villuga, 1546'],h:['Gough Map, about 1370','Gough-Karte, um 1370'],t:['List of medieval towns, about 1300','Liste mittelalterlicher Städte, um 1300']
 }
 const hosts={'treccani.it':'Enciclopedia Treccani','hansischergeschichtsverein.de':'Hanse-Lexikon','openstreetmap.org':'OpenStreetMap','wikidata.org':'Wikidata','historicengland.org.uk':'Historic England'}

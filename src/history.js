@@ -1470,7 +1470,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     try{
       const res=await fetch('./history/events.sqlite')
       if(!res.ok)throw Error()
-      download(await res.blob(),'MapHistory-events.sqlite','application/vnd.sqlite3')
+      download(await res.blob(),'Orbiseum-events.sqlite','application/vnd.sqlite3')
     }catch{count.textContent=t('Download failed','Download fehlgeschlagen')}
   }
   onLanguage(()=>{

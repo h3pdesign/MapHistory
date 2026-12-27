@@ -36,7 +36,9 @@ function skinned({plan,full,names,...own},from,name){
   // The app gives place, slope and colour of each corner, so that a coat can be painted with the code of the website.
   if(paint)for(let i=0;i<made.length;i+=7){c.setRGB(made[i+4],made[i+5],made[i+6]);paint(made[i],made[i+1],made[i+2],c,made[i+3]);made[i+4]=c.r;made[i+5]=c.g;made[i+6]=c.b}
   const hard=[]
-  for(const [bone,g,{colour='#ddd',rough=.5,coat,shiny=0}] of full.extras){
+  // Eyelids stay away: nobody blinks here, and at rest they would lie over the eyes.
+  for(const [bone,g,{colour='#ddd',rough=.5,coat,shiny=0,lid}] of full.extras){
+    if(lid)continue
     const p=g.attributes.position.array,n=g.attributes.normal.array,index=g.index?.array,at=names.indexOf(bone)+from,look=coat?COAT+coats.indexOf(coat.kind):0,gloss=Math.min(1,shiny*.6+Math.max(0,.75-rough))
     c.set(colour);if(coat)c.multiplyScalar(.72)
     for(let k=0,count=index?.length??p.length/3;k<count;k++){const i=(index?index[k]:k)*3;hard.push(p[i],p[i+1],p[i+2],n[i],n[i+1],n[i+2],c.r,c.g,c.b,at,look,gloss)}

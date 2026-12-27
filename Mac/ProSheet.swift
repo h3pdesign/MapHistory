@@ -10,7 +10,7 @@ struct ProCommands: Commands {
     @FocusedValue(\.mapSession) private var session
     var body: some Commands {
         CommandGroup(after: .appInfo) {
-            Button("MapHistory Pro…") { session?.showsPro = true }.disabled(session == nil)
+            Button("Orbiseum Pro…") { session?.showsPro = true }.disabled(session == nil)
         }
     }
 }
@@ -28,7 +28,7 @@ struct ProSheet: View {
             VStack(spacing: 18) {
                 Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 64, height: 64).accessibilityHidden(true)
                 VStack(spacing: 6) {
-                    Text(verbatim: "MapHistory Pro").font(.largeTitle.weight(.bold))
+                    Text(verbatim: "Orbiseum Pro").font(.largeTitle.weight(.bold))
                     Text(tr(ProText.lead)).foregroundStyle(.secondary)
                 }
                 VStack(alignment: .leading, spacing: 11) {

@@ -1,6 +1,6 @@
 export default {
   id:'malta',year:-3600,theme:'countries',group:'ancient',label:['6500 BCE to today · Malta','6500 v. Chr. bis heute · Malta'],
-  author:'Wikidata · OpenStreetMap · Megalithic Portal · MapHistory',credit:'© OpenStreetMap / Overture Maps / Wikidata / MapHistory',
+  author:'Wikidata · OpenStreetMap · Megalithic Portal · Orbiseum',credit:'© OpenStreetMap / Overture Maps / Wikidata / Orbiseum',
   source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#malta',
   area:{id:'à',name:['Malta','Malta'],view:[14.39,35.94,400]},
   // The sites lie over the maps of their time and never replace them.

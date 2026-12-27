@@ -9,11 +9,11 @@ import './questions.css'
 
 const folder='https://github.com/h3pdesign/MapHistory/tree/main/forschungsfragen'
 const words={
-  de:{title:'Forschungsfragen',back:'Zurück zu MapHistory',overview:'Überblick',question:'Frage',result:'Ergebnis',joint:'p, gemeinsam korrigiert',expect:'Bei Hierarchie zu erwarten',counter:'Gegenerklärung',
+  de:{title:'Forschungsfragen',back:'Zurück zu Orbiseum',overview:'Überblick',question:'Frage',result:'Ergebnis',joint:'p, gemeinsam korrigiert',expect:'Bei Hierarchie zu erwarten',counter:'Gegenerklärung',
     finding:'Befund',meaning:'Bedeutung für die Leitfrage',limits:'Grenzen',checks:'Gegenproben',check:'Gegenprobe',ref:'Manuskript',map:'Region in der Forschungsansicht öffnen',svg:'Abbildung · SVG',gaps:'Noch nicht prüfbar',method:'Methode und Quellen',
     methodText:'Die Prüfregeln standen vor der Auswertung fest. Sie stammen von Claude. Der Verfasser der Dissertation hat sie bestätigt. F1 bis F6 und F7 bis F11 sind je als Gruppe korrigiert. Jeder Test vergleicht den Befund mit zufälligen Zuordnungen. „Nicht nachgewiesen“ heißt nicht „widerlegt“. Gesperrte Quellen sind nicht verwendet.',
     files:'Regeln, Daten, Skripte und Ergebnisse',gestuetzt:'Befund stützt die Erwartung',offen:'Nicht nachgewiesen',gegen:'Befund spricht gegen die Erwartung',paths:'Regionale Pfade gestützt',nav:'Fragen'},
-  en:{title:'Research questions',back:'Back to MapHistory',overview:'Overview',question:'Question',result:'Result',joint:'p, jointly corrected',expect:'Expected with hierarchy',counter:'Alternative explanation',
+  en:{title:'Research questions',back:'Back to Orbiseum',overview:'Overview',question:'Question',result:'Result',joint:'p, jointly corrected',expect:'Expected with hierarchy',counter:'Alternative explanation',
     finding:'Finding',meaning:'Meaning for the main question',limits:'Limits',checks:'Robustness checks',check:'Check',ref:'Manuscript',map:'Open region in the research view',svg:'Figure · SVG',gaps:'Not testable yet',method:'Method and sources',
     methodText:'The test rules were fixed before the analysis. They were written by Claude. The author of the dissertation has confirmed them. F1 to F6 and F7 to F11 are each corrected as a group. Each test compares the finding with random allocations. “Not demonstrated” does not mean “refuted”. Restricted sources are not used.',
     files:'Rules, data, scripts and results (German)',gestuetzt:'Finding supports the expectation',offen:'Not demonstrated',gegen:'Finding contradicts the expectation',paths:'Regional paths supported',nav:'Questions'}
@@ -72,7 +72,7 @@ export function createQuestions() {
     if(!b)return
     if('back' in b.dataset)el.close()
     if(b.dataset.go)article.querySelector('#q-'+b.dataset.go).scrollIntoView()
-    if(b.dataset.svg)download(chart(b.dataset.svg,results,lang()),`MapHistory-${b.dataset.svg}.svg`,'image/svg+xml')
+    if(b.dataset.svg)download(chart(b.dataset.svg,results,lang()),`Orbiseum-${b.dataset.svg}.svg`,'image/svg+xml')
   }
   el.addEventListener('close',()=>{if(location.hash==='#questions')history.replaceState(history.state,'',location.pathname+location.search)})
   onLanguage(render)

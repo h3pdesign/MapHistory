@@ -9,9 +9,19 @@ import {beginnings} from './touchList.js'
 // The wing on reproduction, as a biology book for schools tells it: models of organs and cells, the pelvis in section, the cycle, intercourse (in words only),
 // fertilisation, the weeks to birth, twins, and planning. docs/biology.md names the sources.
 const openstax='https://openstax.org/books/anatomy-and-physiology-2e/pages/'
-export const sources=[['OpenStax, Anatomy and Physiology 2e, 27 and 28',openstax+'28-1-fertilization'],['Cleveland Clinic, Fetal development','https://my.clevelandclinic.org/health/articles/fetal-development-stages-of-growth'],['NHS, How well contraception works','https://www.nhs.uk/contraception/choosing-contraception/how-well-it-works-at-preventing-pregnancy/']]
+export const sources=[['OpenStax, Anatomy and Physiology 2e, 27',openstax+'27-1-anatomy-and-physiology-of-the-testicular-reproductive-system'],['OpenStax, Anatomy and Physiology 2e, 28',openstax+'28-1-fertilization'],['Cleveland Clinic, Fetal development','https://my.clevelandclinic.org/health/articles/fetal-development-stages-of-growth'],['NHS, How well contraception works','https://www.nhs.uk/contraception/choosing-contraception/how-well-it-works-at-preventing-pregnancy/']]
 
 // The pelvis in section, as medical books show it: drawings of simple shapes in 440 x 330, the front to the left. Each part: place of its number, its text in lifeTexts.js.
+// The section of a man, and the way of the sperm cells through it.
+const male=`<path class="s" d="M96 0Q84 70 98 128 104 150 116 158 82 170 74 206 68 238 84 246 100 250 104 236 104 262 122 284 142 300 164 290 186 278 184 244 220 236 262 250 330 274 352 226 380 160 366 0z"/>
+      <path class="h" d="M328 0L348 0Q360 56 354 106 348 146 326 168 320 164 328 140 338 108 332 62z"/><ellipse class="h" cx="140" cy="126" rx="12" ry="25" transform="rotate(-24 140 126)"/>
+      <path class="b n" d="M300 0Q290 60 314 116 326 150 304 186 292 214 300 246" stroke-width="24"/><path class="l n" d="M300 0Q290 60 314 116 326 150 304 186 292 214 300 246"/>
+      <path class="u" d="M172 96Q176 62 218 64 262 68 258 104 254 132 218 134 176 130 172 96z"/><path class="g" d="M258 112Q288 92 296 112 290 134 262 134 246 128 258 112z"/><path class="g" d="M204 134Q222 126 246 136 254 156 232 166 206 166 204 134z"/>
+      <path class="p" d="M196 152Q150 146 118 164 88 178 80 206 76 226 82 238 92 244 98 236 100 206 124 190 160 172 200 174z"/>
+      <path class="w n" d="M218 134Q222 154 212 164 160 156 122 176 92 194 88 242" stroke-width="4"/>
+      <path class="v" d="M160 222Q182 200 174 168 158 116 152 92 160 42 214 42 272 44 274 92 270 122 242 146" fill="none"/>
+      <path class="g" d="M116 246Q118 222 142 220 166 222 166 250 162 278 140 280 118 276 116 246z"/><path class="v" d="M160 222Q180 232 174 258 168 278 156 278" fill="none" stroke-width="8"/><path class="l n" d="M126 238q16 8 30 0M122 252q18 8 38 0M128 266q14 6 28 0"/>`
+const road='<path d="M140 250Q152 232 160 222 180 232 174 258 168 274 160 270M160 222Q182 200 174 168 158 116 152 92 160 42 214 42 272 44 274 92 270 122 242 146L216 154Q206 164 190 161 152 162 122 176 92 194 88 242"/>'
 export const bodies=[
   {name:['Female pelvis','Weibliches Becken'],view:['Cut through the middle, seen from the side','In der Mitte geschnitten, von der Seite gesehen'],
     art:`<path class="s" d="M92 0Q64 60 72 116 78 158 100 186 118 206 128 224 136 246 156 256 168 262 180 257 196 264 212 257 226 252 240 256 254 266 268 262 312 262 348 236 388 200 384 120 380 50 362 0z"/>
@@ -25,16 +35,18 @@ export const bodies=[
       <path class="c" d="M142 190Q126 196 128 212 132 230 143 236 150 234 148 226 138 214 146 202z"/><path class="f" d="M150 236Q152 258 166 262 178 262 176 250 170 240 164 234zM182 250Q188 266 202 264 214 262 214 252 206 246 196 250z"/>`,
     parts:[[246,56,'ovary'],[222,14,'tube'],[148,48,'womb'],[198,78,'lining'],[266,158,'neck'],[232,202,'vagina'],[136,212,'clitoris'],[164,256,'labia'],[179,206,'urethraF'],[184,134,'bladder'],[110,160,'bone'],[300,120,'bowel']]},
   {name:['Male pelvis','Männliches Becken'],view:['Cut through the middle, seen from the side; below right the penis cut across','In der Mitte geschnitten, von der Seite gesehen; unten rechts der Penis quer geschnitten'],
-    art:`<path class="s" d="M96 0Q84 70 98 128 104 150 116 158 82 170 74 206 68 238 84 246 100 250 104 236 104 262 122 284 142 300 164 290 186 278 184 244 220 236 262 250 330 274 352 226 380 160 366 0z"/>
-      <path class="h" d="M328 0L348 0Q360 56 354 106 348 146 326 168 320 164 328 140 338 108 332 62z"/><ellipse class="h" cx="140" cy="126" rx="12" ry="25" transform="rotate(-24 140 126)"/>
-      <path class="b n" d="M300 0Q290 60 314 116 326 150 304 186 292 214 300 246" stroke-width="24"/><path class="l n" d="M300 0Q290 60 314 116 326 150 304 186 292 214 300 246"/>
-      <path class="u" d="M172 96Q176 62 218 64 262 68 258 104 254 132 218 134 176 130 172 96z"/><path class="g" d="M258 112Q288 92 296 112 290 134 262 134 246 128 258 112z"/><path class="g" d="M204 134Q222 126 246 136 254 156 232 166 206 166 204 134z"/>
-      <path class="p" d="M196 152Q150 146 118 164 88 178 80 206 76 226 82 238 92 244 98 236 100 206 124 190 160 172 200 174z"/>
-      <path class="w n" d="M218 134Q222 154 212 164 160 156 122 176 92 194 88 242" stroke-width="4"/>
-      <path class="v" d="M160 222Q182 200 174 168 158 116 152 92 160 42 214 42 272 44 274 92 270 122 242 146" fill="none"/>
-      <path class="g" d="M116 246Q118 222 142 220 166 222 166 250 162 278 140 280 118 276 116 246z"/><path class="v" d="M160 222Q180 232 174 258 168 278 156 278" fill="none" stroke-width="8"/><path class="l n" d="M126 238q16 8 30 0M122 252q18 8 38 0M128 266q14 6 28 0"/>
+    art:male+`
       <g transform="translate(396 284)"><circle class="s" r="37"/><circle class="b" r="32"/><path class="p" d="M-2-23Q-26-24-26-4-24 10-2 6zM2-23Q26-24 26-4 24 10 2 6z"/><circle class="p" cy="17" r="11"/><path class="w n" d="M-5 17h10" stroke-width="3"/></g>`,
-    parts:[[140,250,'testicle'],[176,262,'epididymis'],[152,76,'duct'],[282,112,'vesicle'],[228,150,'prostate'],[172,150,'urethra'],[98,192,'penis'],[396,276,'spongy'],[214,98,'bladder'],[136,124,'bone'],[306,150,'bowel']]}
+    parts:[[140,250,'testicle'],[176,262,'epididymis'],[152,76,'duct'],[282,112,'vesicle'],[228,150,'prostate'],[172,150,'urethra'],[98,192,'penis'],[396,276,'spongy'],[214,98,'bladder'],[136,124,'bone'],[306,150,'bowel']]},
+  {name:['The way of the sperm cells','Der Weg der Spermien'],view:['The male pelvis again, with the way in gold and its six stops in order','Noch einmal das männliche Becken, mit dem Weg in Gold und seinen sechs Stationen der Reihe nach'],
+    art:`<g opacity=".45">${male}</g><g fill="none" stroke="#fff" stroke-width="9">${road}</g><g fill="none" stroke="#c47f12" stroke-width="4.5">${road}</g>`,
+    parts:[
+      [140,250,['Made in the testicle','Entstehung im Hoden','In fine coiled tubes of the testicle, sperm cells grow from stem cells. Each round takes about 64 days, and new ones start all the time.','In feinen gewundenen Kanälchen des Hodens entstehen Spermien aus Stammzellen. Jeder Durchgang dauert etwa 64 Tage, und ständig beginnen neue.']],
+      [176,262,['Ripening in the epididymis','Reifung im Nebenhoden','In about 12 days they pass through a coiled tube that would be 6 metres long if stretched out, and become able to swim. At its end they wait.','In etwa 12 Tagen durchlaufen sie einen aufgewundenen Gang, der gestreckt 6 Meter lang wäre, und werden dabei schwimmfähig. An seinem Ende warten sie.']],
+      [152,76,['Up the sperm duct','Den Samenleiter hinauf','At an ejaculation the muscles in the wall of the duct tighten in waves and carry the cells up into the body and around the bladder.','Beim Samenerguss ziehen sich die Muskeln in der Wand des Samenleiters in Wellen zusammen und tragen die Zellen hinauf in den Körper und um die Blase herum.']],
+      [274,120,['Fluid from the seminal vesicle','Flüssigkeit aus der Bläschendrüse','It gives about 60 percent of the semen, with fructose, a sugar from which the cells draw energy.','Sie gibt etwa 60 Prozent des Spermas dazu, mit Fruktose, einem Zucker, aus dem die Zellen Energie gewinnen.']],
+      [230,150,['Through the prostate','Durch die Prostata','Here the duct opens into the urethra, and the prostate adds a milky fluid. A ring of muscle closes the bladder, so that no urine flows and no semen gets in.','Hier mündet der Gang in die Harnröhre, und die Prostata gibt eine milchige Flüssigkeit dazu. Ein Ringmuskel verschließt die Blase, damit kein Harn fließt und kein Sperma hineingelangt.']],
+      [122,176,['Out through the urethra','Hinaus durch die Harnröhre','Muscles of the pelvic floor tighten in a quick rhythm and drive out the semen, a few millilitres. Sperm cells make up only about 5 percent of it, the rest is fluid.','Muskeln des Beckenbodens ziehen sich in schnellem Takt zusammen und treiben das Sperma hinaus, einige Milliliter. Nur etwa 5 Prozent davon sind Spermien, der Rest ist Flüssigkeit.']]]}
 ]
 export const contact=[
   [['Closeness','Nähe'],['Sexual intercourse is a way in which adults share closeness and pleasure, and the way in which most children are conceived. It needs the free consent of both, who can change their minds at any time. The law of each country sets the age from which it is allowed.','Geschlechtsverkehr ist eine Art, wie Erwachsene Nähe und Lust teilen, und der Weg, auf dem die meisten Kinder gezeugt werden. Er braucht die freie Zustimmung beider, die es sich jederzeit anders überlegen können. Ab welchem Alter er erlaubt ist, regelt das Gesetz jedes Landes.']],
@@ -57,9 +69,11 @@ function drawing({name,view,art,parts}){
   const fig=make('div','lifeArt'),told=make('p','lifeTold'),keys=[]
   fig.innerHTML=`<svg viewBox="0 0 440 330" role="img">${art}</svg>`
   fig.firstChild.setAttribute('aria-label',of(name)+'. '+of(view))
-  const pick=i=>{const [en,de,...text]=organs[parts[i][2]];for(const [k,all] of keys.entries())for(const b of all)b.setAttribute('aria-pressed',String(k===i));told.replaceChildren(make('strong','',of([en,de])),' ',of(text))}
+  // A part has its text in lifeTexts.js or brings its own.
+  const own=id=>organs[id]||id
+  const pick=i=>{const [en,de,...text]=own(parts[i][2]);for(const [k,all] of keys.entries())for(const b of all)b.setAttribute('aria-pressed',String(k===i));told.replaceChildren(make('strong','',of([en,de])),' ',of(text))}
   const list=make('div','lifeNames',parts.map(([x,y,id],i)=>{
-    const name=of(organs[id]),b=button('',()=>pick(i),make('i','',i+1),name),dot=button('',()=>pick(i),i+1)
+    const name=of(own(id)),b=button('',()=>pick(i),make('i','',i+1),name),dot=button('',()=>pick(i),i+1)
     dot.setAttribute('aria-label',name);dot.title=name;dot.style.cssText=`left:${x/4.4}%;top:${y/3.3}%`;fig.append(dot);keys[i]=[b,dot]
     return b
   }))

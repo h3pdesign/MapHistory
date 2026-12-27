@@ -1,4 +1,4 @@
-import {createElement,ArrowLeft,ArrowRight,Bird,ExternalLink,Fish,Footprints,MapPin,PersonStanding,Sparkles} from 'lucide'
+import {createElement,ArrowLeft,ArrowRight,Bird,ExternalLink,FastForward,Fish,Footprints,MapPin,PersonStanding,Rabbit,Sparkles} from 'lucide'
 import {exhibit,hall} from '../museum.js'
 import {openLink} from '../links.js'
 import {animals,halls} from './animals.js'
@@ -46,19 +46,23 @@ export function animalPage(id,{visit,home,rests}){
       make('p','bioSource',t('Source: ','Quelle: '),Object.assign(make('a','',own.source,createElement(ExternalLink)),{href:own.href,target:'_blank',rel:'noopener'}),make('br'),
         t('The model is built by hand after measurements and pictures. Coat, colour and build of this single animal are approximate.','Das Modell ist von Hand nach Maßen und Bildern gebaut. Fell, Farbe und Gestalt dieses einen Tieres sind Annäherungen.'))))
   el.style.setProperty('--wall',room.wall)
-  let stage,ended=false
+  let stage,ended=false,ways=[]
+  // The buttons follow what the animal does by itself.
+  const show=to=>ways.forEach((b,i)=>b.setAttribute('aria-pressed',String(Math.ceil(to)===i+1)))
   // A frame first, so that the page is there before the model is built.
   setTimeout(async()=>{
     try{
       const {animalStage}=await import('./animalStage.js')
       if(ended)return
-      stage=animalStage(host,{id,label:of(own.name)+'. '+t('Model to turn','Modell zum Drehen'),rests})
+      stage=animalStage(host,{id,told:to=>show(to),label:of(own.name)+'. '+t('Model to turn','Modell zum Drehen'),rests})
       host.dataset.place=stage.info.sea?'sea':stage.info.air?'air':'land'
       wait.remove()
       stage.canvas.addEventListener('pointerdown',()=>stage.free(true),{once:true})
-      const {sea,air,actName}=stage.info
+      const {sea,air,actName,paces}=stage.info
       const toggle=(icon,words,act)=>{const b=button('',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));act(on)},createElement(icon),words);b.setAttribute('aria-pressed','false');return b}
-      keys.append(...[['ham','koko'].includes(id)?null:toggle(sea?Fish:air?Bird:Footprints,sea?t('Swim','Schwimmen'):air?t('Fly','Fliegen'):t('Walk','Gehen'),on=>stage.way(on)),
+      const go=(to,icon,words)=>toggle(icon,words,on=>{const now=on?to:0;stage.way(now);show(now)})
+      ways=paces?[go(1,sea?Fish:air?Bird:Footprints,sea?t('Swim','Schwimmen'):air?t('Fly','Fliegen'):t('Walk','Gehen')),go(2,sea||air?FastForward:Rabbit,sea||air?t('Faster','Schneller'):t('Run','Laufen'))]:[]
+      keys.append(...[...ways,
         actName&&button('',()=>stage.act(),createElement(Sparkles),of(actName)),toggle(PersonStanding,t('Beside a person','Neben einem Menschen'),on=>stage.beside(on))].filter(Boolean))
     }catch(error){
       console.error(error)

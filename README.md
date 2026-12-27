@@ -2,19 +2,19 @@
 
 <img src="public/mark.svg" alt="" width="72">
 
-# MapHistory
+# Orbiseum
 
-**The history of the world, on maps**
+**World history in maps and museums**
 
 Follow events, expeditions and battles across globes, historical maps and real terrain.
 
-[**Open MapHistory**](https://h3pdesign.github.io/MapHistory/) · [Mac and Apple TV beta](https://testflight.apple.com/join/uv3X4rk4) · [Documentation](#documentation) · [Sources and licences](#sources-and-licences)
+[**Open Orbiseum**](https://h3pdesign.github.io/MapHistory/) · [Mac and Apple TV beta](https://testflight.apple.com/join/uv3X4rk4) · [Documentation](#documentation) · [Sources and licences](#sources-and-licences)
 
 <a href="https://h3pdesign.github.io/MapHistory/#history"><img src="docs/images/history.webp" alt="History of the World: a globe with the events, borders and sea routes of 1661 to 1742 above a timeline" width="900"></a>
 
 </div>
 
-MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joins one large event database with drawn historical maps, printed maps from the archives and modern elevation data. Everything is available in English and German. The website is free, has no ads and needs no account. Files you open stay on your computer.
+Orbiseum, called MapHistory until December 2026, is an interactive atlas for the browser, the Mac and Apple TV. It joins one large event database with drawn historical maps, printed maps from the archives and modern elevation data. Everything is available in English and German. The website is free, has no ads and needs no account. Files you open stay on your computer.
 
 ## What it shows
 
@@ -94,17 +94,17 @@ MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joi
 <img src="docs/images/phone-battle.webp" alt="Battle of Austerlitz on a phone" width="230">
 </p>
 
-## Get MapHistory
+## Get Orbiseum
 
 | | |
 | --- | --- |
 | **Web** | [h3pdesign.github.io/MapHistory](https://h3pdesign.github.io/MapHistory/), in any browser with WebGL 2 |
 | **Mac** | [TestFlight beta](https://testflight.apple.com/join/uv3X4rk4), macOS 26 or later |
-| **Apple TV** | [TestFlight beta](https://testflight.apple.com/join/uv3X4rk4), tvOS 18 or later. Open the link on an iPhone or iPad signed in to the same App Store account, then install MapHistory from TestFlight on the Apple TV |
+| **Apple TV** | [TestFlight beta](https://testflight.apple.com/join/uv3X4rk4), tvOS 18 or later. Open the link on an iPhone or iPad signed in to the same App Store account, then install Orbiseum from TestFlight on the Apple TV |
 
 Apps for iPhone, iPad, Apple Vision Pro and Apple Watch are in this repository but not released yet. The website works on phones and tablets.
 
-The **Start** tab or the MapHistory logo returns to the start page. Each section also has its own address:
+The **Start** tab or the Orbiseum logo returns to the start page. Each section also has its own address:
 
 | Section | Address |
 | --- | --- |
@@ -116,6 +116,7 @@ The **Start** tab or the MapHistory logo returns to the start page. Each section
 | Science and discoveries | [`#science`](https://h3pdesign.github.io/MapHistory/#science) |
 | Museum of battles: a table model of every battle | [`#battlefields`](https://h3pdesign.github.io/MapHistory/#battlefields) |
 | Museum of biology: famous animals, the human body and the beginning of life | [`#biology`](https://h3pdesign.github.io/MapHistory/#biology) |
+| Museum of chemistry: all 118 elements in 3D and a laboratory | [`#chemistry`](https://h3pdesign.github.io/MapHistory/#chemistry) |
 | All models | [`#models`](https://h3pdesign.github.io/MapHistory/#models) |
 | Navies compared, from the Seven Years' War to 1945 | [`#navies`](https://h3pdesign.github.io/MapHistory/#navies) |
 | Armies, land battles and generals compared | [`#armies`](https://h3pdesign.github.io/MapHistory/#armies) |
@@ -153,6 +154,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Historical maps](docs/historical-maps.md) | Every drawn map: contents, sources, licences, limits and how to rebuild it |
 | [Art and music](docs/art-and-music.md) | Works, artists and musicians: choice, sources, limits and format |
 | [Museum of battles](docs/battles.md#museum-of-battles) | Table models of all battles: how they are made, halls and pictures |
+| [Museum of chemistry](docs/chemistry.md) | The elements and the laboratory: sources of all values, how the specimens are made, and how to add an experiment |
 | [Museum of biology](docs/biology.md) | Famous animals, the human body and the beginning of life: sources, how the models are made, and how to add an animal |
 | [Music](docs/music.md) | The background music of each period and theme, recordings and sources |
 | [Event database and maps](docs/event-database.md) | File formats, and how to add events, regions, maps and campaigns |
@@ -172,7 +174,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 
 ## Sources and licences
 
-© 2026 Hilthart Pedersen for the design, texts and code of MapHistory. Maps, data and pictures from others keep the rights and licences of their sources, as listed in the documentation and in the views. The main ones are:
+© 2026 Hilthart Pedersen for the design, texts and code of Orbiseum. Maps, data and pictures from others keep the rights and licences of their sources, as listed in the documentation and in the views. The main ones are:
 
 | Source | Used for | Licence |
 | --- | --- | --- |
@@ -191,6 +193,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Wikidata](https://www.wikidata.org) | Houses of the [Christian monastic orders](docs/historical-maps.md#christian-monastic-orders), towns of the [Hanseatic League](docs/historical-maps.md#hanseatic-league), sites of [Malta](docs/historical-maps.md#malta) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | [Wikidata](https://www.wikidata.org) | People and dates of the [rulers and family trees](docs/history-of-the-world.md#rulers-and-family-trees) and of the [consuls and emperors of Rome](docs/historical-maps.md#consuls-and-emperors-of-rome), museums of [art and music](docs/art-and-music.md) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | [Wikimedia Commons](https://commons.wikimedia.org) | Portraits in the [family trees](docs/history-of-the-world.md#rulers-and-family-trees), coins and busts of the [consuls and emperors of Rome](docs/historical-maps.md#consuls-and-emperors-of-rome), pictures of [art and music](docs/art-and-music.md), author and licence shown with each | Public domain, CC0, CC BY and CC BY-SA |
+| [mendeleev](https://pypi.org/project/mendeleev/) by Łukasz Mentel, with values of the CRC Handbook, IUPAC and NUBASE2020 | The values of the [elements](docs/chemistry.md) in the museum of chemistry | MIT |
 | [BodyParts3D](https://doi.org/10.18908/lsdba.nbdc00837-000), © The Database Center for Life Science | The [human body](docs/biology.md#human-body) in the museum of biology, simplified, also the files in `public/biology/body` | [CC BY-SA 2.1 JP](https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en) |
 | [Megaliths of OpenStreetMap](https://doi.org/10.5281/zenodo.23685254) | Megalithic sites in Europe | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), also for the file derived from it |
 | [Megalithic tombs of Ireland](https://doi.org/10.5281/zenodo.25284765), National Monuments Service | Megalithic sites in Ireland | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |

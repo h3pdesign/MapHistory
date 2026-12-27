@@ -63,6 +63,14 @@ struct ScienceData: Decodable, Sendable {
         /// Drawn on the stage of src/exhibits/stage.js.
         var staged:Bool {kind=="exhibit" || kind=="touch"}
     }
+    /// A bench of the open laboratory, from src/workshop/list.js, with its known experiments.
+    struct Bench:Decodable,Sendable {
+        struct Preset:Decodable,Sendable {let id:String;let name:[String];let entry:Int?}
+        let id,field:String
+        let name,text:[String]
+        let picture:String
+        let presets:[Preset]
+    }
     /// What can be used in the museum of biology.
     static let biology:[Table]=CollectionFiles.read("biology/tables") ?? []
     /// The machines of src/inventions that can be used.
@@ -74,6 +82,7 @@ struct ScienceData: Decodable, Sendable {
     let halls:[Hall]
     let tables:[Table]
     let entries:[Entry]
+    let benches:[Bench]
     static let area="ś"
     static let shared:ScienceData?=CollectionFiles.read("science/index")
     static let symbols=["plants":"leaf","animals":"pawprint","medicine":"cross.case","astronomy":"moon.stars","mathematics":"function","physics":"atom","chemistry":"flask","atoms":"circle.dotted.circle","earth":"globe.europe.africa","technology":"gearshape.2"]
@@ -462,13 +471,14 @@ struct LaboratoryTV: View {
                 let found=(data.tables+ScienceData.inventions).filter { hall.isEmpty || $0.halls.contains(hall) }
                 HStack(alignment:.firstTextBaseline,spacing:24) {
                     Text(tr("The laboratory","Das Labor")).font(.story(48)).accessibilityAddTraits(.isHeader)
-                    Text(tr("\(found.count) to try for yourself","\(found.count) zum Ausprobieren")).font(.small).foregroundStyle(Color.quiet).accessibilityIdentifier("tableCount")
+                    Text(tr("\(found.count+(hall.isEmpty || hall=="open" ? data.benches.count:0)) to try for yourself","\(found.count+(hall.isEmpty || hall=="open" ? data.benches.count:0)) zum Ausprobieren")).font(.small).foregroundStyle(Color.quiet).accessibilityIdentifier("tableCount")
                     Spacer()
                     MusicButton(tr:tr)
                 }.focusSection()
                 ScrollView(.horizontal) {
                     HStack(spacing:10) {
                         Button(tr("All halls","Alle Säle")) {hall=""}.buttonStyle(.tv(on:hall.isEmpty))
+                        Button {hall="open"} label: {Label(tr("Open laboratory","Offenes Labor"),systemImage:"testtube.2")}.buttonStyle(.tv(on:hall=="open")).accessibilityIdentifier("hall open")
                         ForEach(data.halls,id:\.id) { h in
                             Button {hall=h.id} label: {Label(tr(h.name),systemImage:ScienceData.symbols[h.id] ?? "lightbulb")}.buttonStyle(.tv(on:hall==h.id)).accessibilityIdentifier("hall "+h.id)
                         }
@@ -478,6 +488,7 @@ struct LaboratoryTV: View {
                 ScrollView {
                     LazyVStack(alignment:.leading,spacing:18) {
                         if let own=data.halls.first(where:{ $0.id==hall }) {Text(tr(own.text)).font(.system(size:23)).lineSpacing(3).frame(maxWidth:1400,alignment:.leading).fixedSize(horizontal:false,vertical:true)}
+                        if hall.isEmpty || hall=="open" {benches(data,tr)}
                         shelf(tr("Experiments","Experimente"),found.filter { $0.kind=="lab" },data,tr)
                         shelf(tr("Inventions to use","Erfindungen zum Benutzen"),found.filter { $0.kind=="invention" },data,tr)
                         shelf(tr("Please touch","Bitte anfassen"),found.filter { $0.kind=="exhibit" },data,tr)
@@ -487,6 +498,24 @@ struct LaboratoryTV: View {
         }.padding(.horizontal,90).padding(.top,50)
             .foregroundStyle(Color.ink).frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.topLeading).background(.white).ignoresSafeArea()
             .onAppear {Music.shared.set(.init(area:ScienceData.area,from:1700,to:1800))}
+    }
+    /// The nine benches where readers set up experiments of their own.
+    @ViewBuilder private func benches(_ data:ScienceData,_ tr:Lang)->some View {
+        Text(tr("Open laboratory","Offenes Labor")).font(.story(34)).padding(.top,10).accessibilityAddTraits(.isHeader)
+        Text(tr("Nine benches where you set up experiments of your own, change one thing at a time and measure.","Neun Tische, an denen Sie eigene Versuche aufbauen, eine Sache nach der anderen ändern und messen.")).font(.system(size:23)).foregroundStyle(Color.quiet)
+        LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:22,alignment:.top),count:4),alignment:.leading,spacing:22) {
+            ForEach(data.benches,id:\.id) { bench in
+                NavigationLink(value:Destination.bench(bench.id)) {
+                    VStack(alignment:.leading,spacing:0) {
+                        FilledPicture(file:bench.picture,size:480).frame(maxWidth:.infinity).frame(height:225).clipped()
+                        VStack(alignment:.leading,spacing:6) {
+                            Text(tr(bench.name)).font(.system(size:24,weight:.semibold)).foregroundStyle(Color(hex:data.halls.first { $0.id==bench.field }?.tone ?? "#444444"))
+                            Text(tr(bench.text)).font(.system(size:19)).foregroundStyle(Color.quiet).lineLimit(3,reservesSpace:true)
+                        }.multilineTextAlignment(.leading).padding(16).frame(maxWidth:.infinity,alignment:.leading)
+                    }
+                }.buttonStyle(CoverButton()).accessibilityLabel(tr(bench.name)).accessibilityIdentifier("bench "+bench.id)
+            }
+        }.focusSection()
     }
     @ViewBuilder private func shelf(_ title:String,_ tables:[ScienceData.Table],_ data:ScienceData,_ tr:Lang)->some View {
         if !tables.isEmpty {

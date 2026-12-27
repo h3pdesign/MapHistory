@@ -55,7 +55,7 @@ export function features(head,jaw,eye,c,{cheek=1,brow=1,mouth=1,nose=1,dark='#1c
  * A four-legged animal from the side. Points are [x,y,z,radius,width]. spine runs from the rump to the chest, neck up, head to the muzzle,
  * fore and hind from the shoulder or hip over two joints to the toes. muscle: how much the muscles show, 0 for none. face: see features. foot is the look of hoofs, or claws:[count,length,colour].
  */
-export function beast({spine,neck,head,jaw,fore,hind,tail,colour='#777',belly,parts=[],extras=[],hoof,claws,coat={},stride={},eye,calm={},act,actName,fine,bones={},cuts=[],muscle=1,face={}}){
+export function beast({spine,neck,head,jaw,fore,hind,tail,colour='#777',belly,parts=[],extras=[],hoof,claws,coat={},stride={},eye,calm={},act,actName,fine,bones={},cuts=[],muscle=1,face={},whisk}){
   const at=(list,i)=>list[Math.min(i,list.length-1)].slice(0,3),mid=list=>at(list,list.length>>1),k=(list,m=.8)=>mean(list)*m,c=colour
   const toe=fore.at(-1),heel=hind.at(-1),legs=(name,n)=>Array.from({length:n-1},(_,i)=>i===0?name:i===1?name+'Low':name+'Foot')
   const toes=(bone,p)=>claws&&claws[0]>2?Array.from({length:claws[0]},(_,i)=>{const r=p[3]*(p[4]||1),u=(i/(claws[0]-1)-.5)*1.45*r,b=min(.36*p[3]*(p[4]||1),1.5*r/claws[0]*.68),l=p[3]*(1.05-abs(i/(claws[0]-1)-.5)*.5);return [bone,b*.35,c,[p[0]+p[3]*.1,max(b,p[1]+p[3]*.15),p[2]+u*.8,b*.95],[p[0]+l*.75,max(b,p[1]+p[3]*.12),p[2]+u,b*1.05],[p[0]+l*1.2,b*.9,p[2]+u*1.05,b*.85]]}):[]
@@ -73,9 +73,9 @@ export function beast({spine,neck,head,jaw,fore,hind,tail,colour='#777',belly,pa
       [tail.slice(1).map((_,i,l)=>i<l.length/2?'tail':'tailLow'),k(tail),c,...tail],
       [legs('fore',fore.length),k(fore,.7),c,...fore],[legs('hind',hind.length),k(hind,.7),c,...hind],...built,...toes('foreFoot',toe),...toes('hindFoot',heel),...look.parts,...parts],
     cuts:[...look.cuts,...cuts],
-    extras:[...eye?eyes('head',...eye):[],...nail('foreFoot',toe),...nail('hindFoot',heel),...extras],
-    coat:{...coat,paint(x,y,z,q,up){if(belly)q.lerp(tone(belly),part(.1,-.75,up)*.85);coat.paint?.(x,y,z,q,up)}},
-    actName,
+    extras:[...eye?eyes('head',...eye):[],...nail('foreFoot',toe),...nail('hindFoot',heel),...whisk?[whiskers(head,...whisk)]:[],...extras],
+    coat:{open:[...eye?[[eye[0],eye[1],eye[2]+eye[3]*.4,eye[3]*2.3+(coat.kind==='shaggy'?coat.size*.7:0)]]:[],...lines(look.cuts.filter(c=>c[2]!==colour))],...coat,paint(x,y,z,q,up){if(belly)q.lerp(tone(belly),part(.1,-.75,up)*.85);coat.paint?.(x,y,z,q,up)}},
+    actName,pace:fore[0][1]*(stride.far??.36)*(stride.quick||1)*4.6,runs:(stride.quick??1)>.65?2:1.5,
     move(pose,t,on,go=0){
       walk(pose,t,on,stride)
       const n=calm.neck??.05,w=calm.tail??.14
@@ -92,7 +92,7 @@ export function horse({colour='#5a3420',mane='#1a120d',legs='#20150f',blaze,star
     head:[[1.1,2.01,0,.112,.75],[1.22,1.9,0,.112,.76],[1.38,1.71,0,.075,.78],[1.5,1.565,0,.066,.92]],jaw:[[1.13,1.865,0,.112,.5],[1.33,1.66,0,.052,.72],[1.45,1.53,0,.04,.95]],
     fore:[[.5,1.13,.17,.14,.62],[.46,.87,.185,.085],[.53,.5,.175,.05],[.52,.18,.175,.034],[.565,.085,.175,.042]],hind:[[-.62,1.14,.16,.235,.72],[-.42,.9,.195,.13,.82],[-.8,.555,.175,.054],[-.75,.18,.175,.037],[-.7,.085,.175,.044]],
     parts:[['body',.12,colour,[-.74,1.32,.11,.19],[-.56,1.02,.16,.17]],['neckTop',.03,colour,[1.03,1.93,.045,.05],[.8,1.52,.09,.06],[.68,1.34,.1,.07]],['chest',.05,colour,[.72,1.22,.09,.1],[.66,1.06,.09,.09]]],
-    tail:[[-.93,1.44,0,.05],[-1,1.37,0,.04],[-1.03,1.28,0,.03]],hoof:'#2a221c',eye:[1.235,1.935,.073,.02],
+    tail:[[-.93,1.44,0,.05],[-1,1.37,0,.04],[-1.03,1.28,0,.03]],hoof:'#2a221c',eye:[1.235,1.935,.073,.02,'#1a0f08',{lash:1}],
     extras:[ear([1.06,2.1,.052],.155,.075,.22,colour,{round:1.15,open:[.9,0,.5]}),
       ...upright?[['neckTop',crest([[.9,1.99,0,.05],[1.02,2.12,0,.06],[1.12,2.17,0,.045]],.4),{colour:mane,coat:hair}],['neck',crest([[.5,1.64,0,.03],[.64,1.75,0,.07],[.8,1.89,0,.08],[.96,2.05,0,.065]],.4),{colour:mane,coat:hair}]]:[['neckTop',locks([[.93,2.0],[1.04,2.1],[1.1,2.13]],8,.3,{side:.085,r:.024}),{colour:mane,coat:hair}],['neck',locks([[.5,1.63],[.64,1.76],[.8,1.88],[.95,2.01]],20,.33,{side:.12,r:.027}),{colour:mane,coat:hair}],['head',locks([[1.1,2.13,-.02],[1.15,2.1,.02]],4,.2,{side:.02,back:-.1,r:.018}),{colour:mane,coat:hair}]],
       ['tail',crest([[-.89,1.48,0,.03],[-1.03,1.4,0,.062],[-1.08,1.1,0,.09]],.8),{colour:mane,coat:hair}],['tailLow',mergeGeometries([0,1,2,3,4,5,6].map(i=>{const u=(i-3)/3;return horn([[-1.06+abs(u)*.02,1.24,u*.045,.05],[-1.11+abs(u)*.03,.9,u*.07,.045],[-1.09+u*.02,.6+abs(u)*.05,u*.065,.032],[-1.04+u*.03,.38+abs(u)*.1,u*.05,.004]],8,16)})),{colour:mane,coat:hair}]],
@@ -133,14 +133,16 @@ export function elephant({colour='#8b857c',african=false,wool=false,white=false,
     neck:[[.95,2.2+h,0,.6,.75],[1.25,2.38+h,0,.5,.75],[1.4,2.45+h,0,.45,.8]],
     head:[[1.42,2.62+h,0,wool?.44:.42,.85],[1.6,2.35+h,0,.38,.8],[1.76,2.1+h,0,.27,.85]],jaw:[[1.42,2.15+h,0,.28,.7],[1.72,1.86+h,0,.13,.9],[1.86,1.76+h,0,.05]],
     fore:[[.82,1.95,.32,.34,.65],[.76,1.35,.36,.24],[.82,.72,.35,.2],[.8,.16,.35,.2]],hind:[[-1,1.9,.3,.42,.7],[-.82,1.15,.34,.27],[-1.06,.6,.33,.19],[-1.02,.16,.33,.19]],
-    tail:[[-1.62,2.1,0,.09],[-1.76,1.75,0,.05],[-1.78,1.2,0,.03],[-1.76,.95,0,.045],[-1.75,.8,0,.012]],
+    tail:wool?[[-1.36,1.95,0,.16],[-1.62,1.74,0,.09],[-1.72,1.4,0,.05],[-1.74,1.1,0,.045],[-1.74,.9,0,.015]]:[[-1.5,2.15,0,.12],[-1.7,1.85,0,.06],[-1.77,1.25,0,.033],[-1.76,.95,0,.045],[-1.75,.8,0,.012]],
     bones:{trunk:['head',...trunk[1].slice(0,2),0],trunkMid:['trunk',...trunk[2].slice(0,2),0],trunkLow:['trunkMid',...trunk[4].slice(0,2),0]},
-    parts:[[['head','trunk','trunk','trunkMid','trunkLow'],.22,c,...trunk],...!african?[['head',.12,c,[1.45,2.9+h,.13,.18],[1.5,2.75+h,.13,.2]]]:[],...wool?[['chest',.3,c,[.7,2.95,0,.35,.8],[.95,2.75,0,.4,.8]],['body',.3,c,[-.6,1.35,.2,.4],[.5,1.4,.2,.42]]]:[]],
-    extras:[...eyes('head',1.7,2.38+h,.318,.034,'#3a2312'),
-      ...[0,1,2].flatMap(i=>[['foreFoot',orb(.965-.035*(i-1)**2-.02*i,.075,.265+i*.085,.05,.4,1,.9),{colour:'#b3a78f',rough:.6}],['hindFoot',orb(-.862-.035*(i-1)**2-.02*i,.07,.25+i*.08,.046,.4,1,.9),{colour:'#b3a78f',rough:.6}]]),
-      ['head',flap(african?[[0,.2],[-.35,.55],[-.95,.45],[-1.1,-.15],[-.72,-.75],[-.3,-.85],[0,-.35],[0,.2]]:wool?[[0,.12],[-.2,.22],[-.36,.05],[-.3,-.22],[-.08,-.2],[0,.12]]:[[0,.25],[-.3,.42],[-.72,.26],[-.72,-.25],[-.42,-.8],[-.1,-.42],[0,.25]],[1.46,2.4+h,.355],[1,0,african?-.8:-.72],[0,1,.12],.03,african?.09:.06),{colour:c,both:true,coat:skin}],
-      ...tusks?[['head',horn(wool?[[1.75,2.28,.17,.1],[2.05,1.8,.3,.1],[2.4,1.35,.55,.095],[2.85,1.3,.62,.08],[3.1,1.6,.4,.055],[3.05,1.95,.12,.02]]:african?[[1.75,1.98,.18,.09],[2.05,1.62,.24,.085],[2.45,1.45,.28,.065],[2.8,1.6,.26,.02]]:[[1.75,1.86,.17,.07],[2.02,1.56,.21,.065],[2.02+tusks*.6,1.42,.23,.045],[2.02+tusks,1.5,.22,.015]],14,40),{colour:'#efe4c8',rough:.35}]]:[]],
-    coat:{...skin,paint(x,y,z,q){if(!african&&!wool)q.lerp(tone('#c99a86'),part(.5,1.5,wave(x,y,z,9)*.5+part(1.55,2.2,x)*1.1)*.4)
+    parts:[[['head','trunk','trunk','trunkMid','trunkLow'],.22,c,...trunk],...!african?[['head',.12,c,[1.45,2.9+h,.13,.18],[1.5,2.75+h,.13,.2]]]:[],...tusks?[['head',.07,c,...wool?[[1.6,2.66,.15,.17],[1.77,2.32,.2,.155],[1.87,2.12,.24,.13]]:african?[[1.58,2.3,.15,.15],[1.75,2.02,.195,.135],[1.85,1.88,.215,.115]]:[[1.58,2.18,.14,.13],[1.74,1.9,.175,.11],[1.82,1.78,.185,.092]]]]:[],...wool?[['head',.05,c,[1.4,2.92,.42,.1,.6],[1.27,2.76,.56,.15,.4],[1.22,2.52,.6,.11,.4]],['chest',.3,c,[.7,2.95,0,.35,.8],[.95,2.75,0,.4,.8]],['body',.3,c,[-.6,1.35,.2,.4],[.5,1.4,.2,.42]]]:[]],
+    extras:[...eyes('head',1.7,2.38+h,wool?.352:.318,wool?.042:.036,'#3a2312',{pupil:'round',lash:1.2}),
+      ...[0,1,2].flatMap(i=>[['foreFoot',orb((wool?.995:.965)-.035*(i-1)**2-.02*i,.075,.265+i*.085,.05,.4,1,.9),{colour:'#b3a78f',rough:.6}],['hindFoot',orb((wool?-.832:-.862)-.035*(i-1)**2-.02*i,.07,.25+i*.08,.046,.4,1,.9),{colour:'#b3a78f',rough:.6}]]),
+      ...wool?[]:[['head',flap(african?[[0,.2],[-.35,.55],[-.95,.45],[-1.1,-.15],[-.72,-.75],[-.3,-.85],[0,-.35],[0,.2]]:[[0,.25],[-.3,.42],[-.72,.26],[-.72,-.25],[-.42,-.8],[-.1,-.42],[0,.25]],[1.46,2.4+h,.355],[1,0,african?-.8:-.72],[0,1,.12],.03,african?.09:.06),{colour:c,both:true,coat:skin}]],
+      ...tusks?[['head',horn(wool?[[1.6,2.66,.15,.09],[1.8,2.26,.21,.1],[2.05,1.8,.33,.1],[2.4,1.35,.55,.095],[2.85,1.3,.62,.08],[3.1,1.6,.4,.055],[3.05,1.95,.12,.02]]:african?[[1.58,2.3,.15,.08],[1.77,1.98,.2,.09],[2.05,1.62,.25,.085],[2.45,1.45,.28,.065],[2.8,1.6,.26,.02]]:[[1.58,2.18,.14,.065],[1.76,1.86,.18,.07],[2.02,1.56,.21,.065],[2.02+tusks*.6,1.42,.23,.045],[2.02+tusks,1.5,.22,.015]],14,40),{colour:'#efe4c8',rough:.35,both:true}]]:[]],
+    coat:{...skin,...wool?{open:[[1.7,2.76,.37,.085],...[0,1,2].flatMap(i=>[[.995-.035*(i-1)**2-.02*i,.09,.265+i*.085,.085],[-.832-.035*(i-1)**2-.02*i,.085,.25+i*.08,.08]])],
+      // Long hair hangs from belly, flanks, throat and tail.
+      grow:(x,y,z,bone)=>/^tail/.test(bone)?.35+.75*part(1.75,1.25,y):/^(body|chest|neck)/.test(bone)?.75+1.35*part(2.05,1.35,y):/^(fore|hind)$/.test(bone)?1.5:1}:{},paint(x,y,z,q){if(!african&&!wool)q.lerp(tone('#c99a86'),part(.5,1.5,wave(x,y,z,9)*.5+part(1.55,2.2,x)*1.1)*.4)
       if(wool)q.lerp(tone('#2c1a10'),part(1.5,.8,y)*.6)}},
     stride:{far:.3,quick:.5,lift:.03},calm:{neck:.035,tail:.25},actName:['Raise the trunk','Rüssel heben'],
     act(pose,go,t,on){const s=sin(t*1.1)*.1;pose('trunk',{z:s*.6+go*.9,y:sin(t*.6)*.1});pose('trunkMid',{z:s+go*1.35});pose('trunkLow',{z:s*1.4+go*1});pose('head',{z:go*.22});pose('jaw',{z:-go*.25})}})
@@ -150,13 +152,18 @@ export function rhino({wool=false}={}){
   return beast({fine:145,colour:c,face:{lips:.15,cheek:.8},spine:[[-1,1.28,0,.46,1],[-.5,1.18,0,.6,1],[.1,1.18,0,.62,1],[.6,wool?1.38:1.3,0,.55,.88]],
     neck:[[.75,1.28,0,.48,.8],[1.05,1.2,0,.38,.8],[1.25,1.16,0,.33,.8]],head:[[1.28,1.18,0,.31,.75],[1.55,1.02,0,.24,.72],[1.82,.86,0,.17,.85],[1.94,.8,0,.13,.9]],jaw:[[1.4,.95,0,.2,.7],[1.72,.72,0,.11,.8],[1.88,.68,0,.075,.9]],
     fore:[[.62,1.1,.28,.27,.7],[.52,.72,.3,.18],[.6,.36,.29,.115],[.6,.1,.29,.13]],hind:[[-.92,1.15,.26,.36,.7],[-.75,.75,.3,.2],[-.98,.38,.28,.11],[-.92,.1,.28,.13]],
-    tail:[[-1.42,1.35,0,.06],[-1.52,1.1,0,.04],[-1.52,.8,0,.03]],eye:[1.6,1.1,.165,.022],
+    tail:[[-1.42,1.35,0,.06],[-1.52,1.1,0,.04],[-1.52,.8,0,.03]],eye:[1.6,1.1,wool?.178:.165,wool?.027:.022],
     // The folds of the armour.
     parts:wool?[['chest',.2,c,[.55,1.75,0,.25,.8],[.75,1.65,0,.25,.8]]]:[['chest',.03,c,[.86,.95,.33,.12,.5],[.72,1.55,.24,.12,.6]],['chest',.03,c,[.3,.8,.46,.1,.5],[.28,1.5,.38,.11,.5]],['body',.03,c,[-.6,.85,.48,.1,.5],[-.62,1.5,.37,.11,.5]],['body',.03,c,[-.72,.82,.42,.09],[-1.12,.85,.32,.09]],['chest',.03,c,[.42,.82,.42,.08],[.75,.86,.36,.08]]],
     extras:[ear([1.28,1.42,.17],.24,.14,.4,c),['head',horn(wool?[[1.86,1,0,.13],[2,1.3,0,.085],[2.02,1.68,0,.05],[1.92,2.02,0,.01]]:[[1.88,.95,0,.115],[1.95,1.12,0,.075],[1.96,1.3,0,.035],[1.93,1.4,0,.008]]),{colour:'#4a413a',rough:.6}],...wool?[['head',horn([[1.55,1.22,0,.1],[1.6,1.42,0,.05],[1.58,1.58,0,.01]]),{colour:'#4a413a',rough:.6}]]:[],
       ...[-1,0,1].flatMap(i=>[['foreFoot',orb(.71-abs(i)*.03,.05,.29+i*.085,.05,.8,1,1),{colour:'#4d453e'}],['hindFoot',orb(-.81-abs(i)*.03,.05,.28+i*.085,.05,.8,1,1),{colour:'#4d453e'}]])],
     coat:{...skin,paint(x,y,z,q){if(!wool)q.lerp(tone('#b08a7a'),part(.3,.8,wave(x,y,z,8))*.3)}},stride:{far:.3,quick:.7,lift:.02},calm:{neck:.05,tail:.3}})
 }
+/** Whiskers on both sides of the muzzle: the head, their length and colour. */
+const whiskers=(head,long,colour)=>{const [x,y,,r,w=1]=head.at(-1);return ['head',mergeGeometries(Array.from({length:14},(_,i)=>{const s=i%2?1:-1,row=(i>>1)%3-1,k=i%7/7,at=[x-r*(.1+k*.7),y-r*(.1+row*.28),s*r*w*(.86-.1*abs(row))],l=long*(.7+k*.4);return horn([[...at,long*.008],[at[0]-l*.12,at[1]+l*(.04-row*.09),at[2]+s*l*.5,long*.006],[at[0]-l*.45,at[1]-l*(.1+row*.2),at[2]+s*l*.92,long*.0015]],4,7)})),{colour,rough:.4}]}
+/** Points along the lines of a mouth and the nostrils that hair leaves free. */
+const lines=cuts=>cuts.flatMap(([,,,...points])=>points.slice(1).flatMap((b,i)=>{const a=points[i];return Array.from({length:9},(_,k)=>[0,1,2,3].map(c=>(a[c]+(b[c]-a[c])*k/8)*(c===3?1.7:1)))}))
+
 /** Dogs and their like. size: height at the shoulder in metres. */
 export function dog({colour='#8a6a45',belly='#e8dcc4',size=.6,thick=1,long=1,muzzle=1,ears='up',curl=false,fur=.014,mask,saddle,socks,paint,shag=0}={}){
   const g=size/.6,r=thick,L=long,plan=beast({colour,belly,fine:135,face:{lips:.5,nose:0,brow:.7,cheek:.8},
@@ -164,7 +171,7 @@ export function dog({colour='#8a6a45',belly='#e8dcc4',size=.6,thick=1,long=1,muz
     neck:[[.27*L,.52,0,.1*r,.9],[.36*L,.62,0,.078*r],[.41*L,.68,0,.07*r]],head:[[.43*L-.01,.715,0,.079,.98],[.43*L+.05,.71,0,.064,1.02],[.43*L+.085,.678,0,.045,.95],[.43*L+.09+.07*muzzle,.667,0,.036],[.43*L+.1+.1*muzzle,.663,0,.031]],jaw:[[.43*L+.03,.665,0,.05],[.43*L+.08+.06*muzzle,.635,0,.022],[.43*L+.09+.08*muzzle,.632,0,.017]],
     fore:[[.23*L,.46,.07*r,.062*r,.8],[.2*L,.34,.075*r,.04*r],[.23*L,.13,.07*r,.024*r],[.25*L,.03,.07*r,.03*r]],hind:[[-.27*L,.47,.06*r,.085*r,.7],[-.2*L,.32,.075*r,.05*r],[-.33*L,.17,.07*r,.022*r],[-.28*L,.03,.07*r,.029*r]],
     tail:curl?[[-.34*L,.56,0,.034],[-.4*L,.66,0,.042],[-.33*L,.735,0,.045],[-.24*L,.7,.0,.038],[-.24*L,.64,.0,.02]]:[[-.34*L,.54,0,.03*r],[-.46*L,.46,0,.032*r+shag*.01],[-.56*L,.36,0,.03*r+shag*.012],[-.62*L,.31,0,.012]],
-    eye:[.43*L+.082,.728,.037,.0098],claws:[4,.012,'#221c18'],
+    eye:[.43*L+.082,.728,.037,.0098],claws:[4,.012,'#221c18'],whisk:[.05,'#d8d0c4'],
     parts:shag?[['body',.05,colour,[-.2*L,.38,.05,.07],[.15*L,.33,.05,.08]]]:[],
     extras:[['head',orb(.43*L+.128+.1*muzzle,.678,0,.0135,.9,.8,1.1),{colour:'#0d0a09',rough:.25}],
       ears==='up'?ear([.43*L-.02,.76,.043],.088,.066,.28,colour,{round:1.25,inner:'#a88474'}):['head',leaf([[0,0],[.035,-.03],[.03,-.1],[0,-.13],[-.035,-.09],[-.03,-.02],[0,0]].map(([a,b])=>[a*(r>1.2?1.2:1),b]),[.43*L-.012,.768,.062],[1,0,-.15],[0,1,-.22],.012),{colour:mask||colour,rough:.9,both:true}]],
@@ -180,8 +187,8 @@ export function dog({colour='#8a6a45',belly='#e8dcc4',size=.6,thick=1,long=1,muz
 export function scaled(plan,g){
   if(abs(g-1)<.01)return plan
   const f=v=>v*g,p=plan.coat.paint,grow=([b,k,c,...points])=>[b,k*g,c,...points.map(([x,y,z,r,w=1])=>[x*g,y*g,z*g,r*g,w])]
-  return {...plan,bones:Object.fromEntries(Object.entries(plan.bones).map(([n,[u,...at]])=>[n,[u,...at.map(f)]])),chains:plan.chains.map(grow),cuts:plan.cuts?.map(grow),
-    extras:plan.extras.map(([b,geo,look])=>[b,geo.scale(g,g,g),look.coat?{...look,coat:{...look.coat,size:look.coat.size*g}}:look]),coat:{...plan.coat,size:plan.coat.size*g,paint:p&&((x,y,z,q,up)=>p(x/g,y/g,z/g,q,up))}}
+  return {...plan,pace:plan.pace&&plan.pace*g,bones:Object.fromEntries(Object.entries(plan.bones).map(([n,[u,...at]])=>[n,[u,...at.map(f)]])),chains:plan.chains.map(grow),cuts:plan.cuts?.map(grow),
+    extras:plan.extras.map(([b,geo,look])=>[b,geo.scale(g,g,g),look.coat?{...look,coat:{...look.coat,size:look.coat.size*g}}:look.lid?{...look,lid:look.lid.map((v,i)=>i<3?v*g:v)}:look]),coat:{...plan.coat,size:plan.coat.size*g,long:plan.coat.long&&plan.coat.long*g,low:plan.coat.low&&plan.coat.low*g,open:plan.coat.open?.map(o=>o.map(f)),grow:plan.coat.grow&&((x,y,z,b)=>plan.coat.grow(x/g,y/g,z/g,b)),paint:p&&((x,y,z,q,up)=>p(x/g,y/g,z/g,q,up))}}
 }
 export function sheep(){
   return beast({colour:'#e9e0cd',fine:130,muscle:.85,face:{lips:.25,cheek:.7},spine:[[-.42,.62,0,.21,1],[-.15,.6,0,.235,1.05],[.18,.6,0,.235,1.03],[.36,.64,0,.2,.95]],neck:[[.42,.7,0,.16],[.52,.82,0,.125],[.57,.9,0,.105]],
@@ -204,7 +211,7 @@ export function giraffe(){
   const c='#e2c79a',plan=beast({colour:c,fine:190,face:{lips:.25,cheek:.7},spine:[[-.62,2.35,0,.42,.85],[-.2,2.4,0,.47,.88],[.25,2.55,0,.5,.82],[.6,2.72,0,.42,.7]],
     neck:[[.72,2.85,0,.34,.62],[1.05,3.45,0,.21,.7],[1.35,4.1,0,.165,.75],[1.55,4.65,0,.135,.85]],head:[[1.58,4.78,0,.15,.85],[1.78,4.68,0,.125,.8],[2.02,4.48,0,.08,.8],[2.12,4.4,0,.068,.9]],jaw:[[1.68,4.6,0,.11,.7],[1.95,4.4,0,.05],[2.06,4.33,0,.038]],
     fore:[[.6,2.45,.22,.2,.65],[.52,1.85,.23,.125],[.58,1.05,.21,.075],[.57,.26,.21,.05],[.62,.12,.21,.065]],hind:[[-.62,2.2,.2,.28,.65],[-.42,1.72,.23,.15],[-.78,1.02,.21,.068],[-.7,.26,.21,.05],[-.65,.12,.21,.065]],
-    tail:[[-1,2.5,0,.05],[-1.12,2.05,0,.03],[-1.13,1.6,0,.022]],hoof:'#3a2f26',eye:[1.76,4.76,.1,.03],
+    tail:[[-1,2.5,0,.05],[-1.12,2.05,0,.03],[-1.13,1.6,0,.022]],hoof:'#3a2f26',eye:[1.76,4.76,.1,.03,'#1a0f08',{lash:1.3}],
     extras:[ear([1.52,4.88,.12],.2,.1,1.1,c,{round:1.3,open:[.6,.5,.4]}),['head',horn([[1.6,4.9,.06,.035],[1.56,5.05,.07,.028],[1.55,5.1,.07,.036]],12,8),{colour:'#3a2618',rough:.9,both:true}],['neck',crest([[.55,3.2,0,.05],[.86,3.62,0,.08],[1.18,4.25,0,.075]],.35),{colour:'#7b4a24',coat:hair}],['neckTop',crest([[1.16,4.2,0,.075],[1.34,4.62,0,.07],[1.46,4.88,0,.04]],.35),{colour:'#7b4a24',coat:hair}],['tailLow',crest([[-1.13,1.85,0,.03],[-1.15,1.5,0,.07],[-1.12,1.15,0,.01]],.8),{colour:'#1a120d',coat:hair}]],
     coat:{size:.022,deep:.4,paint(x,y,z,q){
       // Patches: the cell of the nearest of scattered points, with pale lines between them.

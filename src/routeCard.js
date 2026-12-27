@@ -152,7 +152,7 @@ export async function routeCard(section,{about,theme},{events,choose,row,details
     if(open)link(t('All stops','Alle Stationen'),'Discovering the World','#forster?route='+expedition,()=>open(expedition))
   }
   if(theme?.area&&region)link(pick(theme.area.name),t('Open this theme','Dieses Thema öffnen'),'#history',()=>region(theme.area.id))
-  if(theme?.source&&!expedition)link(t('Sources','Quellen'),theme.credit||'MapHistory',theme.source)
+  if(theme?.source&&!expedition)link(t('Sources','Quellen'),theme.credit||'Orbiseum',theme.source)
   links.hidden=!links.childElementCount
   try{
     if(expedition&&details){

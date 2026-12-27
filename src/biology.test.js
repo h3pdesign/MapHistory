@@ -1,3 +1,4 @@
+import {woman} from './biology/woman.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync,readdirSync} from 'node:fs'
@@ -39,10 +40,32 @@ test('every model builds, moves and stays finite',()=>{
   }
 })
 
+test('coats have their hairs, and an animal passes smoothly from standing to running',()=>{
+  for(const id of ['marengo','hachiko','dolly','cherami','mammoth','trex']){
+    const animal=creature(planOf(id),{fine:34,hairs:400}),[skin,hair]=animal.group.children,bones=skin.skeleton.bones,was=bones.map(b=>b.rotation.z)
+    assert.equal(!!hair,id!=='trex',id)
+    if(hair){assert.ok(hair.geometry.instanceCount>20,id);assert.ok([...hair.geometry.attributes.root.array,...hair.geometry.attributes.way.array].every(Number.isFinite),id)}
+    for(let i=0;i<240;i++){
+      animal.turn(i/60,Math.min(2,i/40),0,1/60)
+      bones.forEach((b,k)=>{assert.ok(Math.abs(b.rotation.z-was[k])<.45,id+': '+b.name+' jerks');was[k]=b.rotation.z})
+    }
+  }
+})
+
 test('every part of the body has its shape and every shape its text',()=>{
   const index=JSON.parse(read('../public/biology/body/index.json'))
   for(const {id} of layers)assert.deepEqual(index[id].map(row=>row[0]).sort(),parts.filter(p=>p.layer===id).map(p=>p.id).sort(),id)
   for(const {id,name,text} of parts)assert.ok([...name,...text].every(s=>s?.length>1),id)
+})
+
+test('the woman is shaped from the measured man: wider arch and hips, narrower shoulders, no point torn away',()=>{
+  const wider=(x,y,z,layer='bones')=>woman(x,y,z,layer)[0]/x
+  assert.ok(wider(.035,.765,.07)>1.1&&wider(.13,1.33,.07)<.9&&wider(.12,.9,.05)>1)
+  assert.ok(woman(0,1.6,.1,'bones')[0]===0)
+  for(const layer of ['skin','muscles','bones','organs','blood'])for(let y=.01;y<1.64;y+=.01)for(let x=.005;x<.34;x+=.005){
+    const a=woman(x,y,.08,layer),b=woman(x+.001,y+.001,.081,layer)
+    assert.ok(a.every(Number.isFinite)&&Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])<.006,`${layer} ${x} ${y}`)
+  }
 })
 
 test('every exhibit is drawn, named in two languages, and leads to a part of the body',()=>{
