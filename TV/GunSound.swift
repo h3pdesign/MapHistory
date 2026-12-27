@@ -57,6 +57,7 @@ final class GunSound {
         play(rocket ? howls.randomElement():shot(cal * .random(in:0.96...1.04),1),0,0,loud)
     }
     func stop() {
+        PassingSound.shared.stop()
         guard active else {return}
         active=false
         for voice in voices {voice.stop()}
