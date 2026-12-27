@@ -75,6 +75,8 @@ export function ruins(k,ground){
     }
     for(const e of edges)face(e,point,low)
     k.lid(crown[0],high,crown.slice(1))
+    // Closed below as well, or a cut through the castle shows its fill where it should not.
+    k.lid(rings[0],low,rings.slice(1),true)
   }
   function tunnel(a,b){a.forEach((p,i)=>{const j=(i+1)%a.length;quad(p,a[j],b[j],b[i])})}
   function close(ring,back){

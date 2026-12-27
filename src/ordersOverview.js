@@ -280,6 +280,8 @@ export async function openOrders(root,options,start='cards'){
     if(places.length>1)extra.push(make('section','',make('h3','',t('Where its houses stand on the map','Wo die Häuser auf der Karte stehen')),make('p','landList',places.map(([code,n])=>`${land(code)} ${number(n)}`).join(' · '))))
     const drawn=museum.plansOf(ways[k][0])
     if(drawn.length)extra.push(make('section','',make('h3','',t('Ground plans','Grundrisse')),make('div','planRow',...drawn.map(plan=>museum.framed(plan)))))
+    const solid=museum.solid(drawn)
+    if(solid.length)extra.push(make('section','',make('h3','','In 3D'),make('div','planRow',...solid)))
     const best=map.best.filter(item=>item.kind===k)
     if(best.length)extra.push(make('section','',make('h3','',t('Best known houses','Bekannteste Häuser')),make('div','personLinks',...best.map(item=>press('',()=>{leaving();el.close();visit(item)},createElement(MapPin),`${item.place.names[language==='de'?1:0].split(' · ').at(-1)}, ${item.first}`)))))
     const about=tone(make('div','personPage orderPage'),k)
