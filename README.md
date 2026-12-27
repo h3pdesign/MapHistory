@@ -101,7 +101,7 @@ Orbiseum is an interactive atlas and a set of museums for the browser and Apple 
 | [Enlightenment](https://orbiseum.com/#aufklaerung) | Ten halls, 31 journeys to travel along and Schiller’s room with a paper theatre |
 | [Writers](https://orbiseum.com/#writers) | Portraits, books and a room for Theodor Fontane |
 | [Biology](https://orbiseum.com/#biology) | Famous animals that walk, swim and fly, the human body, and how a life begins |
-| [Chemistry](https://orbiseum.com/#chemistry) | All 118 elements in 3D and a laboratory |
+| [Chemistry](https://orbiseum.com/#chemistry) | All 118 elements in 3D, a laboratory, and a table to combine them |
 | [Old maps](https://orbiseum.com/#maps?all) | Old maps framed in halls, each to lay over the terrain in 3D |
 
 ## On the phone
@@ -173,7 +173,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Art and music](docs/art-and-music.md) | Works, artists and musicians: choice, sources, limits and format |
 | [Museum of battles](docs/battles.md#museum-of-battles) | Table models of all battles: how they are made, halls and pictures |
 | [Napoleon museum](docs/napoleon-museum.md) | Halls from Corsica to St Helena: pictures, objects, the march on Moscow, sources, and how to add a piece |
-| [Museum of chemistry](docs/chemistry.md) | The elements and the laboratory: sources of all values, how the specimens are made, and how to add an experiment |
+| [Museum of chemistry](docs/chemistry.md) | The elements, the laboratory and the table for combining: sources of all values, how the specimens are made, and how to add an experiment |
 | [Museum of the Enlightenment](docs/enlightenment-museum.md) | Halls, journeys and Schiller's room: where people, pictures and texts come from, and how to add one |
 | [Museum of writers](docs/writers.md) | Who is shown, sources, how to add a writer, Fontane's room |
 | [Museum of biology](docs/biology.md) | Famous animals, the human body and the beginning of life: sources, how the models are made, and how to add an animal |
@@ -216,6 +216,8 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Wikidata](https://www.wikidata.org) | People and dates of the [rulers and family trees](docs/history-of-the-world.md#rulers-and-family-trees) and of the [consuls and emperors of Rome](docs/historical-maps.md#consuls-and-emperors-of-rome), museums of [art and music](docs/art-and-music.md) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | [Wikimedia Commons](https://commons.wikimedia.org) | Portraits in the [family trees](docs/history-of-the-world.md#rulers-and-family-trees), coins and busts of the [consuls and emperors of Rome](docs/historical-maps.md#consuls-and-emperors-of-rome), pictures of [art and music](docs/art-and-music.md), author and licence shown with each | Public domain, CC0, CC BY and CC BY-SA |
 | [mendeleev](https://pypi.org/project/mendeleev/) by Łukasz Mentel, with values of the CRC Handbook, IUPAC and NUBASE2020 | The values of the [elements](docs/chemistry.md) in the museum of chemistry | MIT |
+| [chemicals](https://pypi.org/project/chemicals/) by Caleb Bell and contributors, with values of the CRC Handbook | Heats and entropies of the [substances](docs/chemistry.md) that visitors combine | MIT |
+| [Cantera](https://cantera.org), with the NASA database of McBride, Gordon and Reno (1993) | Heats and entropies of gases there | BSD 3-Clause |
 | [BodyParts3D](https://doi.org/10.18908/lsdba.nbdc00837-000), © The Database Center for Life Science | The [human body](docs/biology.md#human-body) in the museum of biology, simplified, also the files in `public/biology/body` | [CC BY-SA 2.1 JP](https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en) |
 | [Megaliths of OpenStreetMap](https://doi.org/10.5281/zenodo.23685254) | Megalithic sites in Europe | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), also for the file derived from it |
 | [Megalithic tombs of Ireland](https://doi.org/10.5281/zenodo.25284765), National Monuments Service | Megalithic sites in Ireland | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |

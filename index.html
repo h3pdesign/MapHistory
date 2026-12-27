@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Safari on iPhone and iPad enlarges the page at a tap on a field with small text, and leaves it so. This stops it there; two fingers still enlarge. -->
   <script>if('standalone' in navigator)document.querySelector('meta[name=viewport]').content+=', maximum-scale=1'</script>
+  <!-- The chosen look (src/looks.js) stands before the first paint. -->
+  <script>try{const look=localStorage.getItem('maphistory.look');if(look)document.documentElement.dataset.look=look}catch{}</script>
   <title>Orbiseum · World history in maps and museums</title>
   <meta name="description" content="Follow events, expeditions and battles across globes, historical maps and real terrain. In English and German, free and without ads.">
   <meta property="og:type" content="website">

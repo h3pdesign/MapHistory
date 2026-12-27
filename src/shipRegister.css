@@ -16,7 +16,7 @@
 .shipTools [data-more] svg{width:15px;height:15px}
 .shipTools [data-more] small{display:grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:var(--fill);color:#fff;font-size:11.5px;font-weight:650}
 #ships .shipTools [data-more][aria-expanded=true]{background:var(--tint);border-color:var(--accent);color:var(--accent)}
-#shipFilters{box-sizing:border-box;flex:1 1 100%;width:100%;min-width:0;display:flex;flex-wrap:wrap;gap:10px;padding:12px;border-radius:10px;background:light-dark(#f3f6f4,var(--sunken))}
+#shipFilters{box-sizing:border-box;flex:1 1 100%;width:100%;min-width:0;display:flex;flex-wrap:wrap;gap:10px;padding:12px;border-radius:10px;background:light-dark(var(--soft),var(--sunken))}
 :is(#ships,#models,#castles) .shipTools [data-story]{height:36px;padding:0 13px;border:1px solid var(--edge);font-size:13px;font-weight:570}
 :is(#ships,#models,#castles) .shipTools [data-story][aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
 .shipTools [role=status]{flex:1;font-size:12.5px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -90,6 +90,8 @@
 .shipGlance dd{margin:0;max-width:40ch;font-size:15px;font-weight:600;line-height:1.35;font-variant-numeric:tabular-nums}
 .shipTold{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;align-content:start;padding:24px max(24px,calc(50% - 710px)) 48px}
 .shipSpecs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px 28px;margin:0;padding-bottom:22px;border-bottom:1px solid var(--line)}
+/* .wide of start.css is a grid. */
+:is(.shipGlance,.shipSpecs) .wide{display:block}
 .shipSpecs .wide{grid-column:span 2}
 .shipSpecs dd{margin:1px 0 0;font-size:16px;font-weight:600;line-height:1.35;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .shipPage figure{display:grid;grid-template-columns:minmax(0,1fr);margin:0;min-width:0}

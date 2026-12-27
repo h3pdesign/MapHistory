@@ -216,6 +216,7 @@ struct Section: Identifiable {
                     Entry(title:["Rulers and historians","Herrscher und Historiker"],route:.museum("rulers",view:"rome")),Entry(title:["Shoguns","Shōgune"],route:.museum("rulers",view:"shoguns")),
                     Entry(title:["Monks and nuns","Mönche und Nonnen"],route:.museum("orders")),Entry(title:["Daily life in a monastery","Alltag im Kloster"],route:.museum("orders",view:"day")),
                     Entry(title:["Famous animals","Berühmte Tiere"],route:.museum("biology")),Entry(title:["The human body","Der menschliche Körper"],route:.museum("biology",view:"body")),Entry(title:["Beginning of life","Beginn des Lebens"],route:.museum("biology",view:"life")),
+                    Entry(title:["Museum of chemistry","Museum der Chemie"],route:.museum("chemistry")),Entry(title:["Chemistry laboratory","Chemisches Labor"],route:.museum("chemistry",view:"lab")),
                     Entry(title:["Napoleon","Napoleon"],route:.museum("napoleon")),Entry(title:["The march on Moscow","Der Marsch nach Moskau"],route:.museum("napoleon",view:"march")),
                     Entry(title:["Battles as table models","Schlachten als Tischmodelle"],route:.museum("battles")),Entry(title:["The great astronomers","Die großen Astronomen"],route:.museum("astronomers")),
                     Entry(title:["Old maps","Alte Karten"],route:.museum("maps")),Entry(title:["Art","Kunst"],route:.art(.init())),
@@ -492,7 +493,7 @@ struct CollectionHome: View {
             let word=parts.count>1 ? String(parts[1]):"cards"
             return [.historians(HistoriansStart(link:"#historians="+word) ?? .init())]
         }
-        if ["lab","exhibit","invention","animal","body","life","touch","object"].contains(parts.first),parts.count>1 {return [.table(.init(kind:String(parts[0]),id:String(parts[1])))]}
+        if ["lab","exhibit","invention","animal","body","life","touch","object","element","chemistry"].contains(parts.first),parts.count>1 {return [.table(.init(kind:String(parts[0]),id:String(parts[1])))]}
         if parts.first=="museum",parts.count>1 {return [.museum(String(parts[1]),view:parts.count>2 ? String(parts[2]):nil)]}
         if parts.first=="napoleon",parts.count>1 {return [.napoleon(String(parts[1]))]}
         if parts.first=="astronomer",parts.count>1 {return [.astronomer(String(parts[1]))]}

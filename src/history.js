@@ -32,7 +32,7 @@ import {introduction} from './introduction.js'
 import {fold,gatherLinks,layerRow,normalize,shorten,tabs,themeChooser} from './historyPanel.js'
 import {fetch} from './files.js'
 import {read,records} from './records.js'
-import {onScheme,readable,shade} from './scheme.js'
+import {ink,onScheme,readable,shade} from './scheme.js'
 import {creditOf,loadArt} from './artData.js'
 import {engines} from './engines/list.js'
 
@@ -853,7 +853,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     const kinds=Object.entries(categories).filter(([id])=>id!=='t'||ranked.some(r=>r[3]==='t')),lane=(h-top-foot)/kinds.length
     const [lo,hi]=span(),x=timeScale(lo,hi,w-left-8),at=y=>left+4+x(y)
     laneView={x,left:left+4,top,lane,kinds}
-    ctx.fillStyle=shade('#5a6864','#a3b1ac')
+    ctx.fillStyle=ink('--muted')
     ctx.textAlign='center'
     for(const y of rows.length?ticks(lo,hi,x):[]){
       const label=fmt(y),half=ctx.measureText(label).width/2
@@ -861,9 +861,10 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       ctx.fillRect(at(y),top,.5,h-top-foot)
     }
     ctx.textAlign='left'
+    const stripes=[ink('--stripe'),ink('--stripe2')]
     kinds.forEach(([,c],i)=>{
       const y=top+i*lane
-      ctx.fillStyle=i%2?shade('#f6f8f7','#222d2a'):shade('#eef2f0','#2a3633')
+      ctx.fillStyle=stripes[i%2]
       ctx.globalAlpha=.75
       ctx.fillRect(left,y,w-left,lane)
       ctx.globalAlpha=1
@@ -902,20 +903,20 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       if(row[4]===2)bin[1]++
       bins.set(i,bin)
     }
-    const max=Math.max(...[...bins.values()].map(b=>b[0]))
+    const max=Math.max(...[...bins.values()].map(b=>b[0])),accent=ink('--accent'),pale=ink('--pale')
     for(const [i,counts] of bins)counts.forEach((n,j)=>{
       const tall=n?2+(h-4)*Math.sqrt(n/max):0
-      ctx.fillStyle=j?shade('#116654','#7fcdb7'):shade('#a5c4ba','#3f655a')
+      ctx.fillStyle=j?accent:pale
       ctx.fillRect(i*5,h-tall,4,tall)
     })
     const [a,b]=span().map(x)
-    ctx.fillStyle=shade('#ffffffb8','#1c2624b8')
+    ctx.fillStyle=ink('--veil')
     ctx.fillRect(0,0,a,h)
     ctx.fillRect(b,0,w-b,h)
-    ctx.strokeStyle=shade('#116654','#7fcdb7')
+    ctx.strokeStyle=accent
     ctx.lineWidth=1.5
     ctx.strokeRect(Math.max(1,a),1,Math.min(w-1,b)-Math.max(1,a),h-2)
-    ctx.fillStyle=shade('#116654','#7fcdb7')
+    ctx.fillStyle=accent
     for(const edge of [Math.max(2,a),Math.min(w-2,b)])ctx.fillRect(edge-2,h/2-7,4,14)
   }
   // The family trees cover Europe since 324.

@@ -4,6 +4,7 @@ import {name as siteName,subtitle} from './name.js'
 import {musicButton} from './musicSwitch.js'
 import {resumeMusic,setScene} from './music.js'
 import './style.css'
+import './looks.js'
 import { archaeology } from './sites.js'
 import {Landmark, ChevronRight, Database, createElement, Layers, Map, MapPin, MapPinned, ChevronDown, PanelLeftClose, Upload, Download, CircleHelp, Eye, EyeOff, MountainSnow, Mountain, Sun, ChartNoAxesGantt, Box, Plus, Minus, Info, Orbit, Hand, Ruler, Maximize, RotateCcw, Crosshair, X, Trash2, Settings2, FileImage, Globe, Check, LocateFixed, FlaskConical, Columns2, Play, Images} from 'lucide'
 import { readDEM, dimensions } from './geo.js'
@@ -12,6 +13,7 @@ import { save, demCredit } from './export.js'
 import { BookOpenText } from 'lucide'
 import {markSection,sectionTabs,studyTabs} from './sections.js'
 import {cityOf,links,sectionOf} from './links.js'
+import {detailOpen} from './closeDetail.js'
 import {backButton,goBack,leaving,onlyWhen,startTrail} from './trail.js'
 import {app,macApp as native,touchApp} from './app.js'
 import {withPro} from './pro.js'
@@ -112,8 +114,9 @@ const loadStart=async()=>{
   start??=adopt(createStart(go),'header')
 }
 const openers={
-  async start(link){
+  async start(link,back){
     if(!start)await loadStart()
+    if(!back&&!start.open)start.visit()
     start.showModal()
     const asked=query(link)
     if(asked.has('search'))start.querySelector('[type=search]').select()
@@ -488,7 +491,7 @@ function capture(){
   const back={art:()=>art?.place(),music:()=>art?.place(),ships:()=>ships?.place(),models:()=>models?.place(),moon:()=>moon?.place(),zeppelins:()=>zeppelins?.place(),worldwars:()=>worldwars?.place(),navies:()=>navies?.place(),armies:()=>armies?.place(),civilisations:()=>civilisations?.place(),science:()=>science?.place(),castles:()=>castles?.place(),compare:()=>compare?.place(),rulers:()=>rulers?.place(),biology:()=>biology?.place(),napoleon:()=>napoleon?.place(),chemistry:()=>chemistry?.place(),battlefields:()=>battlefields?.place(),writers:()=>writers?.place(),aufklaerung:()=>aufklaerung?.place(),genealogy:()=>genealogy?.place(),research:()=>research?.place(),
     battles:()=>battle?.place(),history:()=>atlas?.place(),expeditions:()=>atlas?.place(),maps:()=>()=>region&&startMaps(region,sheet)}[id]?.()
   const scrolled=views().filter(v=>v.open).flatMap(v=>[v,...v.querySelectorAll('*')]).filter(e=>e.scrollTop||e.scrollLeft).map(e=>[e,e.scrollLeft,e.scrollTop])
-  return {id,page:back?.page,story:teller?.place(),async restore(){
+  return {id,detail:detailOpen(),page:back?.page,story:teller?.place(),async restore(){
     await back?.()
     if(page&&section===id)nameAlone(page)
     for(const [e,left,top] of scrolled)e.scrollTo({left,top,behavior:'instant'})

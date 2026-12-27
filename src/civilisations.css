@@ -1,5 +1,5 @@
 /* Comparison of civilisations. The shape of a mark tells the origin, its colour only helps. */
-#civilisations{--own:light-dark(#116654,#7fcdb7);--brought:light-dark(#a0522d,#e0a27c);inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:light-dark(#f6f8f7,#121918)}
+#civilisations{--own:light-dark(#116654,#7fcdb7);--brought:light-dark(#a0522d,#e0a27c);inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:var(--page)}
 #civilisations[open]{display:flex;flex-direction:column}
 #civilisations [hidden]{display:none!important}
 #civilisations>header{flex:none}

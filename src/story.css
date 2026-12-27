@@ -1,10 +1,12 @@
 /* The bar of a guided story. The views give way to it, so that it covers none of their buttons. */
 :root{--tale:0px}
 :root.telling{--tale:calc(150px + env(safe-area-inset-bottom))}
+:root.told{--tale:calc(202px + env(safe-area-inset-bottom))}
 :root.aside{--tale:calc(52px + env(safe-area-inset-bottom))}
 :is(.telling,.aside) dialog.view[open]{height:calc(100dvh - var(--tale))!important;inset:0 0 auto;margin:0}
+:is(.telling,.aside) #atlas .inventionGallery[open]{height:calc(100dvh - var(--tale))}
 :is(.telling,.aside) body.sectioned>main{height:calc(100dvh - var(--head) - var(--tabs,0px) - var(--tale))}
-.storyBar{position:fixed;inset:auto 0 0;z-index:20;height:var(--tale);display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) auto;column-gap:20px;padding:0 24px env(safe-area-inset-bottom);background:var(--surface);color:var(--text);border-top:1px solid var(--line);box-shadow:0 -6px 20px #0a20281a}
+.storyBar{position:fixed;inset:auto 0 0;z-index:20;height:var(--tale);display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) auto;column-gap:20px;padding:0 24px env(safe-area-inset-bottom);background:var(--surface);color:var(--text);border-top:1px solid var(--line);box-shadow:0 -6px 20px #0a20281a}
 .storyWay{grid-column:1/-1;height:3px;margin:0 -24px;background:var(--line)}
 .storyWay i{display:block;height:100%;background:var(--accent);transform-origin:0 0}
 .loading .storyWay i{opacity:.5}
@@ -17,38 +19,45 @@
 .storyBar .storyText h2{margin:0 0 5px;font:22px/1.2 var(--serif);height:auto}
 .storyText h2 span{margin-left:12px;font:13px 'Inter Variable',sans-serif;color:var(--muted)}
 .storyBar .storyText p{margin:0;max-width:92ch;font-size:15px;line-height:1.5}
+.storyOn{grid-area:3/1/auto/-1;display:flex;gap:8px;margin:0 -24px;padding:0 24px 10px;overflow-x:auto;scrollbar-width:none}
+.storyOn:empty{display:none}
+.storyBar .storyOn button{flex:none;height:42px;padding:0 14px;border:1px solid var(--edge);border-radius:9px;color:var(--accent);white-space:nowrap}
+.storyBar .storyOn button:first-child{background:var(--fill);border-color:var(--fill);color:#fff}
 .storyBar .storyBack{display:none}
 .storyBar.away{display:flex;align-items:center;gap:8px}
-.away :is(.storyWay,.storyText,.storyHead small,[data-play],[data-prev],[data-next]){display:none}
+.away :is(.storyOn,.storyWay,.storyText,.storyHead small,[data-play],[data-prev],[data-next]){display:none}
 .storyBar.away .storyBack{display:flex;flex:1;min-width:0;justify-content:flex-start;height:40px;padding:0 10px;color:var(--accent);white-space:nowrap;overflow:hidden}
 .away .storyHead{grid-template-columns:44px}
 /* The story tells what the texts of a battle or a hunt would say again. */
 .telling #battle .battlePlayer{min-height:0}
 .telling #battle .battlePlayer>:is(h2,p),.telling .dayPlayer .stageText{display:none}
+/* The panel and the timeline make room for the map. */
+#atlas[open].historical:not(.immersive):is(.telling *):not(#_#_){grid-template:var(--head) minmax(0,1fr)/minmax(0,1fr)}
+.telling #atlas.historical:not(.immersive) .atlasMap{grid-column:1}
+.telling #atlas.historical:not(.immersive) :is(.historyDock,.atlasPanel){display:none}
+/* The card says what the marker is. Its text would cover the marker and tell the same again. */
+.telling #atlas .eventCard :is(.placePicker,.aboutTown,section>:not(small,h2)){display:none}
 @media(max-width:900px),(max-height:480px){
   :root.telling:has(.sections){--tabs:0px}
   .telling .sections{display:none}
   .aside .sections{bottom:var(--tale)}
-  /* The panel and the timeline make room for the map. */
-  #atlas[open].historical:not(.immersive):is(.telling *):not(#_#_){grid-template:var(--head) minmax(0,1fr)/minmax(0,1fr)}
-  .telling #atlas.historical:not(.immersive) .atlasMap{grid-column:1}
-  .telling #atlas.historical:not(.immersive) :is(.historyDock,.atlasPanel){display:none}
-  /* The card says what the marker is. Its text would cover the marker and tell the same again. */
-  .telling #atlas .eventCard :is(.placePicker,.aboutTown,section>:not(small,h2)){display:none}
 }
 @media(max-width:600px) and (min-height:481px){
   :root.telling{--tale:calc(232px + env(safe-area-inset-bottom))}
-  .storyBar{grid-template:auto auto minmax(0,1fr)/minmax(0,1fr);padding:0 14px env(safe-area-inset-bottom)}
+  :root.told{--tale:calc(284px + env(safe-area-inset-bottom))}
+  .storyBar{grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr);padding:0 14px env(safe-area-inset-bottom)}
   .storyWay{margin:0 -14px}
   .storyHead{grid-area:2/1;grid-template-columns:minmax(0,1fr) repeat(4,44px);align-items:center;padding-top:5px}
   .storyHead small{grid-column:1;text-align:left}
   .storyText{grid-area:3/1;padding:6px 0 10px}
+  .storyOn{grid-area:4/1;margin:0 -14px;padding:0 14px 10px}
   .storyBar .storyText h2{font-size:19px}
   .storyText h2 span{margin-left:8px;font-size:12px}
   .storyBar .storyText p{font-size:14px;line-height:1.43}
 }
 @media(max-height:480px){
   :root.telling{--tale:calc(104px + env(safe-area-inset-bottom))}
+  :root.told{--tale:calc(154px + env(safe-area-inset-bottom))}
   .storyBar .storyText h2{font-size:17px}
   .storyBar .storyText p{font-size:13.5px}
   .storyText{padding:8px 0}

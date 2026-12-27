@@ -15,7 +15,7 @@
 .siteMenu:not(#_#_) ul{display:block;margin:0;padding:0;list-style:none}
 .siteMenu:not(#_#_) li{margin:0;padding:0;border:0}
 .siteMenu:not(#_#_) a{position:static;display:flex;align-items:center;gap:9px;min-height:36px;padding:5px 9px;border-radius:8px;color:var(--text);font:550 13.5px/1.3 'Inter Variable',sans-serif;text-decoration:none}
-.siteMenu:not(#_#_) .seek{grid-column:1/-1;min-height:40px;padding:5px 13px;border:1px solid var(--edge);color:var(--muted)}
+.siteMenu:not(#_#_) .seek{grid-column:1/-2;min-height:40px;padding:5px 13px;border:1px solid var(--edge);color:var(--muted)}
 .siteMenu:not(#_#_) a:hover,.siteMenu:not(#_#_) [aria-current]{background:var(--tint);color:var(--accent)}
 .siteMenu:not(#_#_) a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .siteMenu a:not(#_)[aria-current]:after{content:none}
@@ -98,10 +98,11 @@
 @media(max-width:1560px){#battle.tabbed .battleTop>span{display:none}}
 @media(min-width:901px) and (max-width:1000px){#research.tabbed header{gap:7px}.sections:not(#_#_) button{padding:0 5px;font-size:12px}}
 @media(max-width:560px){
-  #battle.tabbed :is(.brand,.spacer,.languageChoice,#backBattle){display:none}
+  #battle.tabbed :is(.brand,.spacer,.languageChoice){display:none}
   #battle.tabbed .battleTop{padding:0 6px!important;gap:5px}
   #battle.tabbed .battleTop h1{flex:1;min-width:0}
   #battle.tabbed #battleChoice{width:100%;font-size:14px;padding-left:8px}
+  #battle.tabbed #backBattle{width:28px;border:0}
   #battle.tabbed :is(#battleMode,#plateOnly){font-size:11px;padding:0 6px}
 }
 .tabbed .brand:focus-visible,.sectioned .brand:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}

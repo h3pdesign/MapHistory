@@ -10,7 +10,7 @@
 #battles .cards button:first-child{display:flex;flex-direction:column;align-items:stretch;justify-content:start;gap:3px;padding:0 0 16px;text-align:left;font-size:12px;font-weight:450;line-height:1.5;color:var(--muted);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
 #battles .cards button:first-child:hover{border-color:var(--accent)}
 #battles .cards img{display:block;width:100%;aspect-ratio:2;object-fit:cover;margin-bottom:10px;filter:brightness(1.1) var(--map-tone)}
-#battles .cards [data-relief]{position:absolute;top:10px;right:10px;display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:0;border-radius:18px;background:light-dark(#fffffff0,#1c2624f0);color:var(--text);font-size:12px;font-weight:600;box-shadow:0 1px 5px #0f2b2440}
+#battles .cards [data-relief]{position:absolute;top:10px;right:10px;display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:0;border-radius:18px;background:color-mix(in srgb,var(--surface) 94.1%,transparent);color:var(--text);font-size:12px;font-weight:600;box-shadow:0 1px 5px #0f2b2440}
 #battles .cards [data-relief] svg{width:16px;height:16px}
 #battles .sea img{filter:none}
 #battles .cards :is(span,strong){padding:0 16px}

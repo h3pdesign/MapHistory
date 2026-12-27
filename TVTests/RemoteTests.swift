@@ -901,6 +901,56 @@ final class RemoteTests: XCTestCase {
             snapshot("Object "+object)
         }
     }
+    func testChemistry() {
+        var app=launch("museum/chemistry")
+        let first=app.buttons["element H"].firstMatch
+        XCTAssertTrue(first.waitForExistence(timeout:60),"the periodic table")
+        XCTAssertEqual(app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'element '")).count,118)
+        for mode in ["state","year","density","crust"] {
+            let button=app.buttons["cabinet "+mode].firstMatch
+            if mode=="state" {focus(app.buttons["cabinet halls"].firstMatch,.down,in:app)}
+            focus(button,.right,in:app)
+            remote.press(.select)
+            sleep(1)
+            snapshot("Periodic table by "+mode)
+        }
+        focus(app.buttons["cabinet year"].firstMatch,.left,in:app)
+        remote.press(.select)
+        let slider=app.buttons["cabinetSlider"].firstMatch
+        focus(slider,.right,in:app)
+        let before=slider.value as? String
+        remote.press(.right)
+        XCTAssertNotEqual(slider.value as? String,before,"the year moves")
+        app=launch("museum/chemistry")
+        XCTAssertTrue(first.waitForExistence(timeout:60))
+        let cases=app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'element ' AND hasFocus == true")).firstMatch
+        for _ in 0..<6 where !cases.exists {remote.press(.down)}
+        XCTAssertTrue(cases.exists,"a case can be reached")
+        remote.press(.select)
+        XCTAssertTrue(app.descendants(matching:.any)["elementFacts"].firstMatch.waitForExistence(timeout:30),"the page of an element")
+        snapshot("An element from the table")
+        app=launch("element/U")
+        let dark=app.buttons["Switch off the light"].firstMatch
+        XCTAssertTrue(dark.waitForExistence(timeout:60),"uranium")
+        sleep(2)
+        focus(dark,.down,in:app)
+        remote.press(.select)
+        sleep(2)
+        snapshot("Uranium in the dark")
+        app=launch("element/Na")
+        let atom=app.buttons["Atom"].firstMatch
+        XCTAssertTrue(atom.waitForExistence(timeout:60),"sodium")
+        sleep(2)
+        focus(atom,.right,in:app)
+        remote.press(.select)
+        sleep(2)
+        snapshot("The atom of sodium")
+        for lab in ["flames","alkali"] {
+            app=launch("chemistry/"+lab)
+            sleep(5)
+            snapshot("Experiment "+lab)
+        }
+    }
     func testBiology() {
         var app=launch("museum/biology")
         let surus=app.buttons["exhibit surus"].firstMatch

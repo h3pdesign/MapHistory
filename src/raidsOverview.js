@@ -4,6 +4,7 @@ import {sureMark} from './certainty.js'
 import {personPage} from './personPage.js'
 import {fullScreenButton,leaveFullScreen} from './fullScreen.js'
 import {backButton,goBack,leaving} from './trail.js'
+import {detailPage} from './closeDetail.js'
 import {read} from './vectorMap.js'
 import {dayText,forces} from './raidsMap.js'
 import {planeOf,planePicture,planes} from './planeData.js'
@@ -69,7 +70,7 @@ const sizes={100:['Over 100,000 people','Über 100.000 Einwohner'],20:['Over 20,
 export async function openRaidsOverview(root,data,options,start='cities'){
   const {cities,raids,months}=data,{visit,play,visitRaid}=options,rated=cities.filter(c=>c.share!==null)
   const el=make('dialog','ordersOverview raidsOverview'),tabs=make('div','overviewTabs'),body=make('div','overviewBody'),foot=make('footer'),heading=make('h2'),total=make('span')
-  const backText=make('span'),back=press('overviewBack',()=>{leaving();choose(view)},createElement(LayoutGrid),backText),close=press('icon',()=>{leaving();el.close()},createElement(X))
+  const backText=make('span'),back=press('overviewBack',()=>{leaving();choose(view)},createElement(LayoutGrid),backText),close=press('icon',()=>{if(shut())return;leaving();el.close()},createElement(X))
   let view='cities',open=null,stage=null,turn=0,sort='share',size='100',scrolled=0
   el.tabIndex=body.tabIndex=-1
   heading.id='raidsTitle'
@@ -249,11 +250,12 @@ export async function openRaidsOverview(root,data,options,start='cities'){
   // Leafing follows the list of the cards. A town that is not on it opens the list of all.
   const order=()=>{if(open?.id)return planes;const own=listed();return own.includes(open)?own:[...cities].sort(sorts.name[2])}
   const step=by=>{const all=order(),next=all[all.indexOf(open)+by];if(next)(next.id?planePage:page)(next)}
+  const shut=detailPage({name:'raids',view:el,open:()=>!back.hidden&&'page',close:()=>choose(view)})
   el.onkeydown=e=>{
-    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();goBack()}
+    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();shut()||goBack()}
     else if(open&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
   }
-  el.addEventListener('cancel',e=>{e.preventDefault();goBack()})
+  el.addEventListener('cancel',e=>{e.preventDefault();shut()||goBack()})
   el.addEventListener('close',()=>{quiet();el.remove()})
   // What the way back shows again.
   el.place=()=>{

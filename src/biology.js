@@ -2,6 +2,7 @@ import {createElement,ArrowLeft} from 'lucide'
 import {onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {leaving} from './trail.js'
+import {closeButton} from './closeDetail.js'
 import {hallPlan,museumNav} from './museum.js'
 import {animals} from './biology/animals.js'
 import {animalPage,animalsWing} from './biology/animalsWing.js'
@@ -114,5 +115,6 @@ export function createBiology(leave){
       rooms.find(r=>r.id===query.get('hall'))?.el.scrollIntoView()
     }
   }
+  closeButton({name:'biology',view:el,watch:[wall],open:()=>state.animal&&'animal',close:home})
   return el
 }
