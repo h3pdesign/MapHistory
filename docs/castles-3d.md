@@ -41,7 +41,7 @@ The mapping agency IGN gives heights of the ground and of every surface by laser
 
 - An opening must lie wholly inside its wall, both in height and between the corners. Otherwise it is left out, though its frame is drawn. On a round wall use `drum` and `side`.
 - The outline of a wall runs against the clock on the map.
-- Draw thin parts, gardens and people with `loose`: they need not be closed bodies, and the small picture on the map leaves them out.
+- Draw thin parts, gardens and people with `loose`: they need not be closed bodies, and the small picture on the map leaves them out. A dome or roof that is no closed body gets `loose:'roof'`, so that the small picture keeps it.
 - Colours come out stronger than written, so choose pale ones.
 - Lasers miss thin points: spires are higher than the survey says.
 - A model stays under 420,000 triangles; most need 100,000 to 300,000. It loads only when it is opened.
