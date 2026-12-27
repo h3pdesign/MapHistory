@@ -1,4 +1,4 @@
-import {createElement,ArrowLeft,ArrowLeftRight,Minus,Plus,Search,X} from 'lucide'
+import {createElement,ArrowLeft,ArrowLeftRight,Minus,Plus,Search} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {leaving} from './trail.js'
@@ -6,7 +6,8 @@ import {yearText} from './artData.js'
 import {fetch} from './files.js'
 import {known} from './shipRegister.js'
 import {compareList,measuresOf,pairs} from './compareData.js'
-import {partFacts,twinOf} from './partFacts.js'
+import {factLines,fillCard,heavy,kindButtons,pressKind} from './partCard.js'
+import {twinOf} from './partFacts.js'
 import {bodyOf,partWords} from './partWords.js'
 import './compare.css'
 
@@ -36,8 +37,8 @@ export function createCompare(leave){
       <div class="compareScene"><div class="compareStage"><div class="compareView"></div><svg aria-hidden="true"></svg><div class="compareNames" aria-hidden="true"></div>
         <p class="compareWait" role="status"></p><div class="compareRuler" aria-hidden="true"><i></i><span></span></div>
         <div class="compareLooks" role="group"></div><div class="compareNear" role="group"></div></div>
-        <section class="comparePart" aria-live="polite" hidden></section></div>
-      <div class="compareParts" role="group"></div>
+        <section class="partCard" aria-live="polite" hidden></section></div>
+      <div class="partKinds" role="group"></div>
       <div class="compareText"><p class="compareSay" aria-live="polite"></p><table></table><div class="compareNotes"></div><h2></h2><div class="comparePairs"></div></div>
     </div>`
   document.body.append(el)
@@ -155,43 +156,35 @@ export function createCompare(leave){
   }
   // One part of a model, what it is for and what is known about it, beside the part of the other model that does the same work.
   // part is {slot, mark} after a tap, {kind} after a choice from the list below the picture.
-  const like=(a,b)=>!a?.cm||!b?.cm||Math.abs(Math.log(a.cm/b.cm))<.12,heavy=(marks,cm)=>marks.reduce((a,b)=>cm?Math.abs(Math.log((b.cm||.1)/cm))<Math.abs(Math.log((a.cm||.1)/cm))?b:a:(b.cm||0)>(a.cm||0)?b:a,marks[0])
+  const like=(a,b)=>!a?.cm||!b?.cm||Math.abs(Math.log(a.cm/b.cm))<.12
   function choose(next){
     part=next
     drawPart()
     // On a phone the card stands below the picture.
-    if(part)q('.comparePart').scrollIntoView({block:'nearest'})
+    if(part)q('.partCard').scrollIntoView({block:'nearest'})
     if(!part)return stage?.light()
     const {slot,mark,sides}=part
     stage.light((m,i)=>m===mark&&i===slot?partWords[m.kind].family==='body'?.4:.62:m.kind===sides[i]?.kind&&partWords[m.kind].family!=='body'&&like(m,sides[i])?mark?.3:.55:0)
   }
   function drawParts(){
-    const kinds=new Set(parts.flat().map(m=>m.kind))
-    q('.compareParts').replaceChildren(...kinds.size?[make('span','',t('Tap a part of a model, or choose one:','Tippen Sie auf ein Teil eines Modells oder wählen Sie eines:')),make('div','',...Object.keys(partWords).filter(k=>kinds.has(k)).map(k=>{
-      const b=button('',()=>choose(part?.kind===k?null:{kind:k}),of(partWords[k].n));b.dataset.kind=k;return b
-    }))]:[])
+    kindButtons(q('.partKinds'),parts.flat(),t('Tap a part of a model, or choose one:','Tippen Sie auf ein Teil eines Modells oder wählen Sie eines:'),choose)
     drawPart()
   }
   function drawPart(){
-    const box=q('.comparePart'),kinds=parts.map(p=>new Set(p.map(m=>m.kind)))
+    const box=q('.partCard'),kinds=parts.map(p=>new Set(p.map(m=>m.kind)))
     box.hidden=!part
-    for(const b of q('.compareParts').querySelectorAll('button'))b.setAttribute('aria-pressed',String((part?.mark?.kind||part?.kind)===b.dataset.kind))
+    pressKind(q('.partKinds'),part?.mark?.kind||part?.kind)
     if(!part)return
-    const kind=part.mark?.kind||part.kind,{n,text}=partWords[kind],number=v=>figure(v,2)
+    const kind=part.mark?.kind||part.kind
     part.sides=pair.map((e,i)=>{
       if(i===part.slot)return part.mark
       const twin=twinOf(kind,[...kinds[i]],bodyOf(e))
       return twin&&(heavy(parts[i].filter(m=>m.kind===twin),part.mark?.cm)||{kind:twin})
     })
-    const close=button('icon',()=>{choose(null);stage?.canvas.focus({preventScroll:true})},createElement(X));close.title=t('Close','Schließen');close.setAttribute('aria-label',close.title)
-    box.replaceChildren(close,make('h3','',of(n)),make('p','',of(text)),make('div','',...pair.map((e,i)=>{
-      const mark=part.sides[i],{rows,links}=mark?partFacts(e,mark,t,number):{rows:[],links:[]}
-      return make('div','of'+i,make('small','',name(e)),mark&&mark.kind!==kind&&make('strong','',of(partWords[mark.kind].n)),
-        ...rows.map(([a,b])=>make('p','',a&&make('span','',a+': '),b)),
-        !rows.length&&make('p','none',mark?t('No figures for it here yet.','Dazu gibt es hier noch keine Angaben.'):t('Nothing like it on this model.','An diesem Modell gibt es nichts Vergleichbares.')),
-        links.length&&make('p','',...links.flatMap(([n,href],i)=>[i?', ':'',Object.assign(make('a','',of(n)),{href})])))
-    })))
-    box.scrollTop=0
+    fillCard(box,kind,pair.map((e,i)=>{
+      const mark=part.sides[i]
+      return make('div','of'+i,make('small','',name(e)),mark&&mark.kind!==kind&&make('strong','',of(partWords[mark.kind].n)),...factLines(e,mark))
+    }),()=>{choose(null);stage?.canvas.focus({preventScroll:true})})
   }
   function say(){
     wait.hidden=!busy&&!failed

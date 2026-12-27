@@ -36,4 +36,5 @@ export const gneisenau={L:234.9,B:30,german:1,paint,lines,deck:[[0,h(14.1)]],cli
   struts:[strut([120.6,6.5,25.4],[109.4,3.1,29.2],.42,.24),strut([121,6.5,26],[109.4,3.1,29.4],.07),strut([84.6,10.5,15.8],[73,9.8,16.6],.3,.18),strut([84.6,10.5,16],[73,9.8,16.8],.07),strut([125.7,0,36.2],[125.7,7.5,36.2],.12,.07),strut([102.4,0,44],[102.4,6,44],.12,.07),strut([129.6,2,29.6],[132.6,1.4,32],.12)],
   craft:[...pair(112.3,7.5,h(17),11.6),...pair(86,6.2,h(17),9.2),...pair(92,8.4,h(14.7),7.6),...pair(143,11,h(15.4),10)],plane:['ar196',f(79.6),h(25),90]}
 /** After her refit of 1939 the mainmast of the Scharnhorst stood on three legs behind the aircraft hangar. */
-export const scharnhorst={...gneisenau,masts:[gneisenau.masts[0],[f(75.6),h(52),'p',0]],struts:[...gneisenau.struts.filter(s=>s[0][0]!==f(102.4)),strut([75.6,0,42],[75.6,6,42],.12,.07),strut([72,2.6,16.7],[75.5,.2,31],.26,.18)]}
+// Her catapult reaches forward over the hangar, so that the plane stands clear of that mast.
+export const scharnhorst={...gneisenau,turntable:[f(79.4),h(23.4),h(25),2.6],plane:['ar196',f(83.2),h(25.05),0],masts:[gneisenau.masts[0],[f(75.6),h(52),'p',0]],struts:[...gneisenau.struts.filter(s=>s[0][0]!==f(102.4)),strut([75.6,0,42],[75.6,6,42],.12,.07),strut([72,2.6,16.7],[75.5,.2,31],.26,.18)]}
