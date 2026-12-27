@@ -96,6 +96,17 @@ The mapping agency IGN gives heights of the ground and of every surface by laser
 
 The Apple TV app builds the castles with this same code (`src/tv/castles.js`), so a new castle comes along by itself. Its Metal shader is made from the paint in `src/castles/view.js` by `scripts/tv-castles.mjs`; the build stops if it meets shader code it does not know. Light, sky, sea and cuts are written by hand in `TV/Castle.metal.in` and `TV/CastleView.swift` and must follow changes to them in `view.js`.
 
+## Several palaces in one landscape
+
+Potsdam is one landscape with nine entries: `potsdam` shows all palaces and the whole Park Sanssouci, the eight palaces have their own pages and see the others around them. A castle belongs to it by `region:'potsdam'`.
+
+- `scripts/castle_region.py potsdam` writes `public/castles/potsdam.region.dem`: heights every 8 m, waters, ways, woods, trees and houses of 6.8 x 3.9 km. It reads the state's height models and Overture extracts, see its head. Houses within the circles `drawn` are left out, because they are drawn by hand.
+- `src/castles/region.js` lays that land around the castle shown and sets the other palaces into it, each from its own file and `.dem`. Nothing is baked, so a change to a palace shows everywhere. It runs in a worker, `regionWorker.js`, about 2 seconds after the castle itself is on the screen.
+- `src/castles/regionView.js` makes the meshes. Triangles are sorted by size, and a far palace leaves out those smaller than a pixel. Phones get at most 90,000 triangles for each palace of the whole, 42,000 for each neighbour, half of the trees and coarser land.
+- `src/castles/potsdamPark.js` holds the garden buildings. `lawns` in `potsdam.js` are circles without trees, where the survey took a building for one. `since` tells from which year each palace stands there. A sight with an id as its last value shows a palace and leads to its page.
+- To add a palace: `region` in its file, its id in `members` of region.js, `inRegion` of regionView.js, `since` of potsdam.js and `castles` of the script. A test compares them.
+- Apple TV shows the eight palaces one by one, without this landscape.
+
 ## Credits
 
 The office of the state stands in `sources` by itself: Bavaria CC BY 4.0, Mecklenburg-Vorpommern CC BY 4.0, Baden-Württemberg, Brandenburg, Rhineland-Palatinate and Saxony Datenlizenz Deutschland Namensnennung 2.0. Switzerland: name swisstopo. Czechia (ČÚZK) and Austria (BEV): CC BY 4.0. Scottish Public Sector LiDAR: Open Government Licence v3.0, except the point clouds of phase 2, which are non-commercial and not used. Welsh Government LiDAR 2020-2023: Open Government Licence v3.0. France: IGN, LiDAR HD, BD TOPO and BD ORTHO, Licence Ouverte 2.0.

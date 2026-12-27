@@ -178,7 +178,7 @@ function more(k,ground,p,data){
 }
 
 export const castle=surveyed({
-  id:'marmorpalais',name:['Marble Palace','Marmorpalais'],place:['Germany','Deutschland'],spot:[13.0699,52.4123],zero:31,survey:120,park:90,office:'bb',
+  id:'marmorpalais',region:'potsdam',name:['Marble Palace','Marmorpalais'],place:['Germany','Deutschland'],spot:[13.0699,52.4123],zero:31,survey:120,park:90,office:'bb',
   look:{wall:[RED,BRICK],trim:PALE,chimneys:false,windows:null,finial:0,roof:[ROOF,PLAIN],parts:[],without:box(-52,-36,19,36)},
   more,level:[[box(-50,-36,11,36),G-.1]],
   clear:(x,z)=>{const u=(x+4.6)*C+(z+42.4)*S,v=-(x+4.6)*S+(z+42.4)*C;return u>-62&&u<18&&Math.abs(v)<36},
