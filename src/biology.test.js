@@ -6,6 +6,7 @@ import {animals,halls} from './biology/animals.js'
 import {models,planOf} from './biology/models.js'
 import {creature} from './biology/creature.js'
 import {layers,parts} from './biology/anatomy.js'
+import {beginnings,touches} from './biology/touchList.js'
 
 const read=path=>readFileSync(new URL(path,import.meta.url),'utf8')
 const events=new Set(readdirSync(new URL('../data/',import.meta.url)).filter(f=>f.startsWith('chronology')).flatMap(f=>read('../data/'+f).split('\n')).map(row=>{const [head,en]=row.split('|');return head.replace('~','').split(' ')[0]+' '+en}))
@@ -42,9 +43,20 @@ test('every part of the body has its shape and every shape its text',()=>{
   for(const {id,name,text} of parts)assert.ok([...name,...text].every(s=>s?.length>1),id)
 })
 
+test('every exhibit is drawn, named in two languages, and leads to a part of the body',()=>{
+  for(const [list,file] of [[touches,'touch'],[beginnings,'beginning']]){
+    const code=read(`./biology/${file}.js`)
+    for(const {id,title,hint,organ} of list){
+      assert.ok(code.includes(`export function ${id}(s){`),id)
+      assert.ok([...title,...hint].length===4,id)
+      if(organ)assert.ok(parts.some(p=>p.id===organ),organ)
+    }
+  }
+})
+
 test('the discoveries about the body lead to entries of the museum of science',()=>{
-  const source=read('./biology/bodyWing.js'),keys=[...source.matchAll(/\['(-?\d+ [^']+)',/g)].map(m=>m[1])
-  assert.ok(keys.length>=9)
+  const source=[['bodyWing','found'],['lifeWing','lifeFound']].map(([file,list])=>read(`./biology/${file}.js`).split(`const ${list}=[[`)[1].split(']]')[0]).join('],['),keys=[...source.matchAll(/(?:^|\[)'(-?\d+ (?:[^'\\]|\\')+)',/g)].map(m=>m[1].replaceAll("\\'","'"))
+  assert.ok(keys.length>=15)
   const entries=new Set(JSON.parse(read('../public/science/science.json')).rows.map(r=>r[0]+' '+r[1]))
   for(const key of keys)assert.ok(entries.has(key),key)
 })
