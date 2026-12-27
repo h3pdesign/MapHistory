@@ -3,6 +3,7 @@
 // Lengths, beams, guns, tubes and funnels follow published sources (data/navies/british-classes.txt); houses, bridges, heights and colours are set by hand after photographs.
 import {flotilla} from './centralBoats.js'
 import {body,oval,sub} from '../famousCraft.js'
+import {classOf} from '../steelShip.js'
 
 const nose=(a,b,w)=>[[a,w*.3],[a+.003,w*.66],[a+.008,w*.92],[a+.013,w],[b,w]],round=v=>Math.round(v*100)/100
 const home={grey:[.17,.19,.2],hull:[.145,.165,.175]},old={grey:[.15,.158,.162],hull:[.13,.138,.142]},western={grey:[.36,.41,.42],hull:[.32,.38,.4]}
@@ -85,3 +86,16 @@ export const submarines={
   x7:sub({L:15.7,B:1.77,deep:1.6,top:2.6,flag:.4,staff:[.06,1.5],paint:east,form:2.3,hull:body(.88,.35,-1.5,{fore:.34,aft:.46,full:2,lean:1.8,bow:[.2,-1],stern:[-.25,-.8]}),tanks:[.24,.74,1.12,.2,-1.05],deckHigh:.6,casing:[[.12,.06,.2],[.2,.34,.5],[.5,.42,.6],[.78,.36,.55],[.88,.06,.3]],
     sails:[{at:.52,low:oval(1.1,.2),h:.22,y:.55}],poles:[[.3,0,.6,2.4,.035,'peri'],[1.6,.12,.6,1.7,.05,'snort']],lids:[[.66,0,.62,.56],[.4,0,.62,.56]],seams:[.24,.36,.48,.6,.74],men:[[.44,0,.6,0,'stand',1]],railings:[],fins:[[.0,.06,-1.2,.25,.03]],planes:[[.04,-.45,.1,.8,.8]],screws:[[-.01,-.45,0,.42,3]]})
 }
+
+// Motor torpedo boats, gun boats and steam gun boats. Their decks are in ./centralPlans.js.
+const small=(base,L,B,deck,mast,more={})=>({...classOf(base),L,B,german:0,paint:{grey:[.2,.22,.225],hull:[.18,.2,.205]},deck:[[0,deck]],sheer:[[0,.45],[.3,.1],[1,-.35]],masts:[mast],single:[],guns:[],houses:[],funnels:[],tubes:[],battery:[],boats:undefined,...more})
+const long={sheer:[[0,1.1],[.3,.3],[1,-.3]]}
+export const craft={
+  cmb40:small('mas15',13.7,2.59,.95,[.6,2.6,'p',0],{sheer:[[0,.2],[.3,.05],[1,-.35]]}),
+  cmb55:small('mas15',18.3,3.35,1.15,[.56,3.4,'p',0],{sheer:[[0,.25],[.3,.05],[1,-.4]]}),
+  mtb1:small('mas15',18.4,4.22,1.55,[.5,5,'p',0]),
+  vosper40:small('mtb102',22.1,5.84,1.75,[.5,6.6,'p',0]),
+  mgb81:small('mtb102',21.9,6.27,1.8,[.47,6.8,'p',0]),
+  fairmilec41:small('mtb102',33.5,5.31,2.1,[.43,9,'p',0],long),
+  fairmiled42:small('mtb102',35.1,6.48,2.2,[.41,9.4,'p',0],long),
+  greygoose42:small('mtb102',44.4,7.11,2.5,[.4,11.5,'p',0],long)}
