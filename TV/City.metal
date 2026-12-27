@@ -294,6 +294,42 @@ float arch(float2 p,float half_,float spring){return p.y<spring?abs(p.x)-half_:l
           float3 glass=mix(float3(.035,.045,.085),float3(.085,.04,.05),step(.5,fract(floor(atan2(v.y,v.x)/6.28319*n)*.5)))*(.7+.7*chance(floor(v*18.)));
           float near_=clamp(1.7-30.*wide.x,0.,1.);
           paint=mix(paint*mix(1.,.6,step(r,.9)),mix(paint*(1.+.08*step(.92,r)),glass,open_),near_);
+        }else if(kind==28||kind==29){
+          // 28: plaster, windows with small panes, shops of wood. 29: dressed stone, arches at street level, windows in frames.
+          bool cut_=kind==29;
+          float luck=chance(cell),own=chance(float2(floor(p.x/7.),3.)),level_=cell.y,shop=step(level_,.5)*up,high=min(.84,cut_?.86:.8)-.025*min(level_,6.);
+          float half_=cut_?.2:.19,low=cut_?.13:.2;
+          float3 pale=cut_?paint*1.1:float3(.74,.68,.55),wall_=paint*(cut_?1.:.94+.1*grain(p*float2(1.7,2.3)));
+          // Joints between the stones.
+          if(cut_){float2 s=float2(p.x*3.4,p.y*7.);s.x+=.5*step(.5,fract(floor(s.y)*.5));float close_=clamp(1.5-3.*max(wide.x*3.4,wide.y*7.),0.,1.);wall_*=(1.-.13*close_*max(step(.93,fract(s.x)),step(.9,fract(s.y))))*(.95+.09*chance(floor(s))*close_);}
+          // The head of a window is a flat arch in stone and straight in plaster.
+          float bow=cut_?.045*(1.-c.x*c.x/(half_*half_)):0.,frame_=WITHIN(c.x,half_+.045)*BAND(c.y,low-.035,high+bow+.05),hole=WITHIN(c.x,half_)*BAND(c.y,low,high+bow);
+          float2 s=c+lean*.2;
+          float pane=clamp(1.7-22.*max(wide.x,wide.y),0.,1.);
+          float bar=max(step(abs(s.x),.017),max(step(.86,fract((s.x+half_)/half_*2.)),step(.86,fract((s.y-low)/(high-low)*5.))));
+          float3 glass=mix(float3(.055,.062,.066),mix(float3(.03,.038,.045),float3(.15,.19,.21),step(.62,chance(floor(float2(s.x/half_*2.,s.y*7.))+cell*9.))*.6),pane);
+          float3 near_=mix(wall_,pale,frame_*(cut_?.75:.5));
+          near_=mix(near_,mix(wall_*(s.y<low?.95:s.x<0.?.78:.42),mix(glass,float3(.42,.39,.33),mix(.16,bar,pane)),step(abs(s.x),half_)*step(low,s.y)*step(s.y,high+bow)),hole);
+          near_=mix(near_,near_*.5,hole*BAND(c.y,high+bow-.05,high+bow+.02));
+          // A rail of iron or wood before the window.
+          near_=mix(near_,cut_?float3(.03,.028,.026):float3(.16,.1,.06),WITHIN(c.x,half_+.01)*max(BAND(c.y,low+.2,low+.225),BAND(c.y,low,low+.21)*step(.72,fract(c.x*26.))*pane)*step(.5,level_));
+          if(!cut_){
+            // Shutters on some houses, on all their windows.
+            float3 wood=own<.55?float3(.3,.25,.18):own<.75?float3(.14,.17,.14):float3(.2,.11,.07);
+            near_=mix(near_,wood*(1.3-.35*step(.5,fract(c.y*20.))),WITHIN(abs(c.x)-half_-.07,.062)*BAND(c.y,low,high)*step(own,.42)*step(.12,luck)*step(.5,level_));
+          }
+          // At street level: shops with a counter below a beam, or arches of stone, and here and there a door.
+          bool door=luck<.3;
+          float3 timber=own<.3?float3(.16,.09,.05):own<.55?float3(.09,.13,.1):own<.8?float3(.2,.07,.045):float3(.1,.12,.15);
+          float arch_=arch(float2(c.x,c.y*tall),door?.24:.36,(door?.24:.36)*.9+tall*.28),mouth=cut_?(1.-ramp(-edge,edge,arch_)):WITHIN(c.x,door?.2:.41)*BAND(c.y,-1.,.7);
+          float3 inner=door?timber*(1.1-.3*step(.9,fract(c.x*9.))):c.y<.24?timber*1.5*(1.-.25*step(.9,fract(c.x*7.))):mix(float3(.035,.026,.02),float3(.2,.17,.12),step(.88,fract(c.x*8.+.5))*.6);
+          float3 street_=mix(wall_,pale,cut_?(1.-ramp(-edge,edge,arch_-.05))*.6:0.);
+          street_=mix(street_,inner*(1.-.5*BAND(c.y,.6,.72)),mouth);
+          if(!cut_)street_=mix(street_,timber*1.8,WITHIN(c.x,.5)*BAND(c.y,.7,.83)*step(luck,.86));
+          near_=mix(near_,street_,shop);
+          // Bands between the storeys, soot and rain below the sills.
+          near_*=(1.+.08*BAND(c.y,.95,1.1)-.16*BAND(c.y,.92,.95)*up)*base_*(1.-.1*WITHIN(c.x,half_)*BAND(c.y,-.1,low)*(1.-shop));
+          paint=mix(paint*(cut_?.86:.84),near_,far);
         }else if(kind==24){
           // Leaves in tufts.
           float2 g=p+.3*sin(p.yx*3.1),h=p*1.7+.4*sin(p.yx*2.3+1.);

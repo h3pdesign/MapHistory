@@ -11,6 +11,7 @@ import {haze as haze_,lampsOf,lights,pondOf,shine,skyOf,sunAt,water} from './cit
 import {fieldsOf,readTown} from './cityTown.js'
 import {Mesh,hex,aqueduct,area,areas,along,bridge,colours,frame,house,houses,inside,lid,models,person,boughs,random,rider,tree,wall} from './cityModel.js'
 import {sureMark} from './certainty.js'
+import {fronts} from './parisHouses.js'
 import './cityView.css'
 import {fetch} from './files.js'
 
@@ -315,7 +316,7 @@ function material(options,clock,light){
           vec3 glass=mix(vec3(.035,.045,.085),vec3(.085,.04,.05),step(.5,fract(floor(atan(v.y,v.x)/6.28319*n)*.5)))*(.7+.7*chance(floor(v*18.)));
           float near_=clamp(1.7-30.*wide.x,0.,1.);
           paint=mix(paint*mix(1.,.6,step(r,.9)),mix(paint*(1.+.08*step(.92,r)),glass,open_),near_);
-        }else if(kind==24){
+        }${fronts}else if(kind==24){
           // Leaves in tufts.
           vec2 g=p+.3*sin(p.yx*3.1),h=p*1.7+.4*sin(p.yx*2.3+1.);
           float near_=clamp(1.7-2.6*max(wide.x,wide.y),0.,1.),tuft=chance(floor(g*2.6)),leaf=chance(floor(h*4.));
@@ -912,6 +913,8 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
       }else if(item.bridge)part(item,list=>{for(const way of town?spans(item.ways):item.ways)item.top=bridge(list,way,lift,land.at,item.name[0]==='Pons Sublicius',town?7.5:4.2,city.refuges?.test(item.name[0]))+2;const ruler=city.riders?.[item.name[0]];if(ruler?.[0]<=y0){const [,lon,lat,tall,turn]=ruler,[x,z]=place(lon,lat),a=turn*Math.PI/180;rider(list,{x,z,ux:-Math.cos(a),uz:-Math.sin(a)},item.top-2,tall,land.at(x,z)-3)}if(city.housed?.[item.name[0]]>=y0)onBridge(list,spans(item.ways),item.top-1.5)})
     }
 
+    if(river)for(const [first,a,b] of city.quays||[])if(first<=y0)shapes.quay(mesh,bank(place(...a),b&&place(...b)),lift,land.at)
+
     /* Houses, first as a map of what is free. */
     const {kind:style,share,tall:high}=city.houses(y0),[cx,cz]=heart
     let list=[],bounds,free_
@@ -1026,6 +1029,15 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
     performance.measure('city',{start:began})
   }
 
+  // The shore of the river between two points, the shorter way round, or without b the whole shore on which a lies.
+  function bank(a,b){
+    const away=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]),nearest=(ring,p)=>ring.reduce((best,q,i)=>away(q,p)<away(ring[best],p)?i:best,0)
+    const ring=ringsOf(river).map(r=>[r,away(r[nearest(r,a)],a)+(b?away(r[nearest(r,b)],b):0)]).reduce((x,y)=>y[1]<x[1]?y:x)[0]
+    if(!b)return [...ring,ring[0]]
+    const i=nearest(ring,a),j=nearest(ring,b),n=ring.length,go=step=>{const out=[ring[i]];for(let k=i;k!==j;)out.push(ring[k=(k+step+n)%n]);return out},long=way=>way.slice(1).reduce((sum,p,k)=>sum+away(p,way[k]),0)
+    const one=go(1),two=go(-1)
+    return long(one)<long(two)?one:two
+  }
   // The sphere around the corners that a part of the ground uses, not around all of them.
   function boundsOf(tile){
     const box=new T.Box3(),{position}=tile.attributes
@@ -1054,7 +1066,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
   function onBridge(list,ways,y){
     const next=random(5)
     for(const way of ways)for(const [x,z,ux,uz] of along([way[0],way.at(-1)],6.6))for(const s of [-1,1])
-      drawHouse(list,{x:x-uz*s*6.4,z:z+ux*s*6.4,ux,uz,l:6.5,w:6.6,h:11+next()*4,tint:next(),shape:next()},()=>y,'northern',0)
+      drawHouse(list,{x:x-uz*s*6.4,z:z+ux*s*6.4,ux,uz,l:6.5,w:6.6,h:11+next()*2,tint:next(),shape:next(),street:-s},()=>y,'northern',city.house?1:0)
   }
   // How far a new building has to rise: as much as it stands above the ground.
   function depth(list,from,to){
