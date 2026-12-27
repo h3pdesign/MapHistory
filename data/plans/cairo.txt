@@ -138,7 +138,7 @@ b|2|1337||~|Palace of Yashbak|Palast des Prinzen Yaschbak|at:31.254736,30.032535
 t|2|1734|||Al-Kikhia mosque|Moschee des ʿUthmān Katchudā|at:31.246401,30.049133,689
 t|2|1432|||Khanqah-Mausoleum of Sultan Barsbay||at:31.277543,30.047426,1974
 x|2|1960|||Maspero television building||at:31.231247,30.053561,15229
-b|2|1266||~|Ablaq Palace||at:31.258973,30.029312,9091
+b|2|1313|1830|~|Ablaq Palace||at:31.258973,30.029312,9091
 x|2|1950|||Headquarters of the Arab League|Hauptquartier der Arabischen Liga|l:31.23472,30.04417
 b|2|1909|||Dubara Palace|Villa Casdagli|at:31.233773,30.042307,666
 t|2|1909|||Church of Saint Joseph|St. Joseph|at:31.243898,30.04778,1548

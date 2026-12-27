@@ -6,6 +6,7 @@ import {landModels} from './land/register.js'
 import {unitForms} from './land/unitForms.js'
 import {archery,poseAt} from './land/archery.js'
 import {bowSounds} from './bowSound.js'
+import {armKinds,lockTime,rattleOf,shotOf,smallArms,volley} from './smallArms.js'
 import {steelGuns} from './steelShip.js'
 
 // The forms paint their cloth and camouflage on a canvas, which node does not have.
@@ -26,8 +27,10 @@ test('every tank and gun with a barrel can fire',()=>{
     if(!muzzles.length)silent.push(s)
   }
   globalThis.document=before
-  assert.deepEqual(silent.filter(s=>s.k==='tank').map(s=>s.id),[])
-  assert.deepEqual(silent.filter(s=>s.k==='cannon'&&s.y>1400).map(s=>s.id),[])
+  // The Goliath has no gun, it is itself the charge.
+  assert.deepEqual(silent.filter(s=>s.k==='tank').map(s=>s.id),['sdkfz303'])
+  // Of the V-3 only the lower part of the barrel is shown.
+  assert.deepEqual(silent.filter(s=>s.k==='cannon'&&s.y>1400).map(s=>s.id),['de-v3'])
 })
 test('every engine from before the cannon shoots, is wound and loaded again without a jump',()=>{
   const before=globalThis.document
@@ -78,4 +81,18 @@ test('archers move without a jump from the shot back to where they stood',()=>{
 test('warships of steel and U-boats with a deck gun know their guns',()=>{
   for(const kind of ['bismarck41','uviic','uix'])assert.ok(steelGuns(kind).length,kind)
   assert.equal(steelGuns('uxxi').length,0)
+})
+test('each firearm of a soldier has its own sound, and muskets differ from rifles and cannons',()=>{
+  const before=globalThis.document,used=new Set()
+  globalThis.document={createElement:()=>paint}
+  for(const s of landModels.filter(s=>unitForms[s.id]))for(const m of buildLand(s.id).muzzles)if(m.cal){assert.ok(smallArms[m.arm],s.id);used.add(m.arm)}
+  globalThis.document=before
+  assert.ok(used.size>20)
+  // Zero crossings a second in the first hundredth after the bang: how sharp it is
+  const sharp=kind=>{const {data,early}=shotOf(kind,44100),d=data.slice(early*44100,early*44100+441);let n=0;for(let i=1;i<d.length;i++)if(d[i]*d[i-1]<0)n++;return n}
+  for(const kind of armKinds)assert.ok(shotOf(kind,44100).data.every(v=>Math.abs(v)<=1),kind)
+  for(const kind of armKinds)assert.equal(shotOf(kind,8000).early,lockTime[kind]||0)
+  assert.ok(sharp('rifle')>sharp('cap')&&sharp('cap')>sharp('match'),armKinds.map(k=>k+sharp(k)).join())
+  for(const year of [1600,1800,1863,1870,1900,1916,1944])assert.ok(rattleOf(year,8000).some(v=>Math.abs(v)>.5),year)
+  assert.ok(volley('bess')&&!volley('gewehr98'))
 })

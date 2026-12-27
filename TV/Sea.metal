@@ -67,7 +67,7 @@ void paint(){
 };
 struct Fragment {
 constant Light &light_; texture2d<float> uNoise; depth2d<float> uShadow; texture2d<float> uMarks; texture2d<float> uShoal;
-float3 vWorld; float vFlat; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+float3 vWorld; float vFlat; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragCoord; float4 gl_FragColor; bool gone_;
 
 
 
@@ -185,7 +185,7 @@ vertex Out waterVertex(uint id [[vertex_id]],uint nth [[instance_id]],const devi
 }
 fragment float4 waterInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]],texture2d<float> uNoise [[texture(0)]],depth2d<float> uShadow [[texture(1)]],texture2d<float> uMarks [[texture(2)]],texture2d<float> uShoal [[texture(3)]]) {
   Fragment m{light_,uNoise,uShadow,uMarks,uShoal};
-  m.vWorld=in.vWorld;m.vFlat=in.vFlat;m.gl_FrontFacing=front;
+  m.vWorld=in.vWorld;m.vFlat=in.vFlat;m.gl_FrontFacing=front;m.gl_FragCoord=in.place;
   m.paint();
   return m.gl_FragColor;
 }
@@ -201,7 +201,7 @@ void paint(){vDir=position;gl_Position=light_.projectionMatrix*float4(turnOf(lig
 };
 struct Fragment {
 constant Light &light_; texture2d<float> uNoise;
-float3 vDir; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+float3 vDir; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragCoord; float4 gl_FragColor; bool gone_;
 
 
 
@@ -285,7 +285,7 @@ vertex Out skyVertex(uint id [[vertex_id]],uint nth [[instance_id]],const device
 }
 fragment float4 skyInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]],texture2d<float> uNoise [[texture(0)]]) {
   Fragment m{light_,uNoise};
-  m.vDir=in.vDir;m.gl_FrontFacing=front;
+  m.vDir=in.vDir;m.gl_FrontFacing=front;m.gl_FragCoord=in.place;
   m.paint();
   return m.gl_FragColor;
 }
@@ -412,7 +412,7 @@ void paint(){
 };
 struct Fragment {
 constant Light &light_; constant Kit &kit_; texture2d<float> uNoise; depth2d<float> uShadow;
-float3 vWorld; float3 vNormal2; float3 vColour; float2 vUv2; float4 vKind; float vCloth; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+float3 vWorld; float3 vNormal2; float3 vColour; float2 vUv2; float4 vKind; float vCloth; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragCoord; float4 gl_FragColor; bool gone_;
 
 
 
@@ -654,7 +654,7 @@ vertex Out hullVertex(uint id [[vertex_id]],uint nth [[instance_id]],const devic
 }
 fragment float4 hullInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]],constant Kit &kit_ [[buffer(3)]],texture2d<float> uNoise [[texture(0)]],depth2d<float> uShadow [[texture(1)]]) {
   Fragment m{light_,kit_,uNoise,uShadow};
-  m.vWorld=in.vWorld;m.vNormal2=in.vNormal2;m.vColour=in.vColour;m.vUv2=in.vUv2;m.vKind=in.vKind;m.vCloth=in.vCloth;m.gl_FrontFacing=front;
+  m.vWorld=in.vWorld;m.vNormal2=in.vNormal2;m.vColour=in.vColour;m.vUv2=in.vUv2;m.vKind=in.vKind;m.vCloth=in.vCloth;m.gl_FrontFacing=front;m.gl_FragCoord=in.place;
   m.paint();
   return m.gl_FragColor;
 }
@@ -778,7 +778,7 @@ void paint(){
 };
 struct Fragment {
 constant Light &light_; constant Kit &kit_; texture2d<float> uNoise; depth2d<float> uShadow;
-float3 vWorld; float3 vNormal2; float3 vColour; float2 vUv2; float4 vKind; float vCloth; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+float3 vWorld; float3 vNormal2; float3 vColour; float2 vUv2; float4 vKind; float vCloth; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragCoord; float4 gl_FragColor; bool gone_;
 
 
 
@@ -1020,7 +1020,7 @@ vertex Out ropeVertex(uint id [[vertex_id]],uint nth [[instance_id]],const devic
 }
 fragment float4 ropeInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]],constant Kit &kit_ [[buffer(3)]],texture2d<float> uNoise [[texture(0)]],depth2d<float> uShadow [[texture(1)]]) {
   Fragment m{light_,kit_,uNoise,uShadow};
-  m.vWorld=in.vWorld;m.vNormal2=in.vNormal2;m.vColour=in.vColour;m.vUv2=in.vUv2;m.vKind=in.vKind;m.vCloth=in.vCloth;m.gl_FrontFacing=front;
+  m.vWorld=in.vWorld;m.vNormal2=in.vNormal2;m.vColour=in.vColour;m.vUv2=in.vUv2;m.vKind=in.vKind;m.vCloth=in.vCloth;m.gl_FrontFacing=front;m.gl_FragCoord=in.place;
   m.paint();
   return m.gl_FragColor;
 }
@@ -1071,7 +1071,7 @@ void paint(){
 };
 struct Fragment {
 constant Light &light_; texture2d<float> uSheet;
-float2 vUv2; float3 vWorld; float3 vN; float vCell; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+float2 vUv2; float3 vWorld; float3 vN; float vCell; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragCoord; float4 gl_FragColor; bool gone_;
 
 
 
@@ -1117,7 +1117,7 @@ vertex Out flagVertex(uint id [[vertex_id]],uint nth [[instance_id]],const devic
 }
 fragment float4 flagInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]],texture2d<float> uSheet [[texture(4)]]) {
   Fragment m{light_,uSheet};
-  m.vUv2=in.vUv2;m.vWorld=in.vWorld;m.vN=in.vN;m.vCell=in.vCell;m.gl_FrontFacing=front;
+  m.vUv2=in.vUv2;m.vWorld=in.vWorld;m.vN=in.vN;m.vCell=in.vCell;m.gl_FrontFacing=front;m.gl_FragCoord=in.place;
   m.paint();
   return m.gl_FragColor;
 }
@@ -1188,7 +1188,7 @@ void paint(){
 };
 struct Fragment {
 constant Light &light_; constant Kit &kit_; texture2d<float> uNoise; depth2d<float> uShadow;
-float3 vWorld; float3 vNormal2; float3 vColour; float3 vBody; float2 vUv2; float3 vWhat; float vShow; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+float3 vWorld; float3 vNormal2; float3 vColour; float3 vBody; float2 vUv2; float3 vWhat; float vShow; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragCoord; float4 gl_FragColor; bool gone_;
 
 
 
@@ -1319,7 +1319,7 @@ vertex Out steelVertex(uint id [[vertex_id]],uint nth [[instance_id]],const devi
 }
 fragment float4 steelInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]],constant Kit &kit_ [[buffer(3)]],texture2d<float> uNoise [[texture(0)]],depth2d<float> uShadow [[texture(1)]]) {
   Fragment m{light_,kit_,uNoise,uShadow};
-  m.vWorld=in.vWorld;m.vNormal2=in.vNormal2;m.vColour=in.vColour;m.vBody=in.vBody;m.vUv2=in.vUv2;m.vWhat=in.vWhat;m.vShow=in.vShow;m.gl_FrontFacing=front;
+  m.vWorld=in.vWorld;m.vNormal2=in.vNormal2;m.vColour=in.vColour;m.vBody=in.vBody;m.vUv2=in.vUv2;m.vWhat=in.vWhat;m.vShow=in.vShow;m.gl_FrontFacing=front;m.gl_FragCoord=in.place;
   m.paint();
   return m.gl_FragColor;
 }
@@ -1387,7 +1387,7 @@ void paint(){
 };
 struct Fragment {
 constant Light &light_; constant Kit &kit_; texture2d<float> uNoise; depth2d<float> uShadow;
-float3 vWorld; float3 vNormal2; float3 vColour; float3 vBody; float2 vUv2; float3 vWhat; float vShow; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+float3 vWorld; float3 vNormal2; float3 vColour; float3 vBody; float2 vUv2; float3 vWhat; float vShow; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragCoord; float4 gl_FragColor; bool gone_;
 
 
 
@@ -1519,7 +1519,7 @@ vertex Out stayVertex(uint id [[vertex_id]],uint nth [[instance_id]],const devic
 }
 fragment float4 stayInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]],constant Kit &kit_ [[buffer(3)]],texture2d<float> uNoise [[texture(0)]],depth2d<float> uShadow [[texture(1)]]) {
   Fragment m{light_,kit_,uNoise,uShadow};
-  m.vWorld=in.vWorld;m.vNormal2=in.vNormal2;m.vColour=in.vColour;m.vBody=in.vBody;m.vUv2=in.vUv2;m.vWhat=in.vWhat;m.vShow=in.vShow;m.gl_FrontFacing=front;
+  m.vWorld=in.vWorld;m.vNormal2=in.vNormal2;m.vColour=in.vColour;m.vBody=in.vBody;m.vUv2=in.vUv2;m.vWhat=in.vWhat;m.vShow=in.vShow;m.gl_FrontFacing=front;m.gl_FragCoord=in.place;
   m.paint();
   return m.gl_FragColor;
 }
@@ -1542,7 +1542,7 @@ void paint(){
 };
 struct Fragment {
 constant Light &light_; 
-float vK; float vPower; float3 vN; float3 vV; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+float vK; float vPower; float3 vN; float3 vV; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragCoord; float4 gl_FragColor; bool gone_;
 void paint(){gl_FragColor=float4(float3(.8,.88,1.)*pow(abs(dot(normalize(vN),normalize(vV))),2.)*mix(.5,.13,vK)*vPower,1.);}
 };
 vertex Out beamVertex(uint id [[vertex_id]],uint nth [[instance_id]],const device Point *points [[buffer(0)]],const device Each *all [[buffer(1)]],constant Light &light_ [[buffer(2)]],constant float4x4 &view_ [[buffer(4)]]) {
@@ -1554,7 +1554,7 @@ vertex Out beamVertex(uint id [[vertex_id]],uint nth [[instance_id]],const devic
 }
 fragment float4 beamInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]]) {
   Fragment m{light_,};
-  m.vK=in.vK;m.vPower=in.vPower;m.vN=in.vN;m.vV=in.vV;m.gl_FrontFacing=front;
+  m.vK=in.vK;m.vPower=in.vPower;m.vN=in.vN;m.vV=in.vV;m.gl_FrontFacing=front;m.gl_FragCoord=in.place;
   m.paint();
   return m.gl_FragColor;
 }
@@ -1577,7 +1577,7 @@ void paint(){
 };
 struct Fragment {
 constant Light &light_; 
-float2 vAt; float4 vForm; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+float2 vAt; float4 vForm; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragCoord; float4 gl_FragColor; bool gone_;
 
 void paint(){
   float L=vForm.x*.5,B=vForm.y*.5;
@@ -1604,7 +1604,7 @@ vertex Out wakeVertex(uint id [[vertex_id]],uint nth [[instance_id]],const devic
 }
 fragment float4 wakeInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]]) {
   Fragment m{light_,};
-  m.vAt=in.vAt;m.vForm=in.vForm;m.gl_FrontFacing=front;
+  m.vAt=in.vAt;m.vForm=in.vForm;m.gl_FrontFacing=front;m.gl_FragCoord=in.place;
   m.paint();
   return m.gl_FragColor;
 }
@@ -1621,7 +1621,7 @@ void paint(){float3 v=float3(light_.uWind.x*9.,-17.,light_.uWind.y*9.),box=float
 };
 struct Fragment {
 constant Light &light_; 
-float vA; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+float vA; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragCoord; float4 gl_FragColor; bool gone_;
 void paint(){gl_FragColor=float4(float3(.62,.68,.72),.42*light_.uRain*vA);}
 };
 vertex Out rainVertex(uint id [[vertex_id]],uint nth [[instance_id]],const device Point *points [[buffer(0)]],constant Light &light_ [[buffer(2)]],constant float4x4 &view_ [[buffer(4)]]) {
@@ -1633,7 +1633,7 @@ vertex Out rainVertex(uint id [[vertex_id]],uint nth [[instance_id]],const devic
 }
 fragment float4 rainInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]]) {
   Fragment m{light_,};
-  m.vA=in.vA;m.gl_FrontFacing=front;
+  m.vA=in.vA;m.gl_FrontFacing=front;m.gl_FragCoord=in.place;
   m.paint();
   return m.gl_FragColor;
 }
@@ -1649,7 +1649,7 @@ void paint(){float4 p=light_.viewMatrix*float4(position.xyz,1.);vA=1.;gl_Positio
 };
 struct Fragment {
 constant Light &light_; 
-float vA; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+float vA; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragCoord; float4 gl_FragColor; bool gone_;
 void paint(){float r=length(gl_PointCoord-.5)*2.;gl_FragColor=float4(float3(1.,.72,.34)*pow(max(0.,1.-r),2.)*1.6,1.);}
 };
 vertex Out lanternVertex(uint id [[vertex_id]],uint nth [[instance_id]],const device Point *points [[buffer(0)]],constant Light &light_ [[buffer(2)]],constant float4x4 &view_ [[buffer(4)]]) {
@@ -1661,7 +1661,7 @@ vertex Out lanternVertex(uint id [[vertex_id]],uint nth [[instance_id]],const de
 }
 fragment float4 lanternInk(Out in [[stage_in]],bool front [[front_facing]],float2 spot [[point_coord]],constant Light &light_ [[buffer(2)]]) {
   Fragment m{light_,};
-  m.vA=in.vA;m.gl_FrontFacing=front;m.gl_PointCoord=spot;
+  m.vA=in.vA;m.gl_FrontFacing=front;m.gl_FragCoord=in.place;m.gl_PointCoord=spot;
   m.paint();
   return m.gl_FragColor;
 }
@@ -1709,7 +1709,7 @@ void paint(){
   if(vKind==4)p.y+=s*2.6;
   if(vKind==3)p.y+=s*4.;
   float size=mix(iForm.y,iForm.z,vKind==1?sqrt(age):1.-pow(1.-age,2.2));
-  if(vKind==0||vKind==4)p.y=max(p.y,size*.5);
+  if(vKind==0||vKind==4||vKind==6)p.y=max(p.y,size*.5);
   if(vKind==2&&p.y<-1.){gl_Position=float4(2.,2.,2.,1.);return;}
   float a=vSeed*6.283+(vKind==0?s*.03*(fract(vSeed*3.7)-.5):0.),c=cos(a),d=sin(a);
   if(vKind==2||vKind==3){c=1.;d=0.;}
@@ -1727,7 +1727,7 @@ void paint(){
 };
 struct Fragment {
 constant Light &light_; texture2d<float> uNoise;
-float2 vAt; float3 vWorld; float vAge; float vSeed; float vFade; float vGlow; int vKind; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+float2 vAt; float3 vWorld; float vAge; float vSeed; float vFade; float vGlow; int vKind; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragCoord; float4 gl_FragColor; bool gone_;
 
 
 
@@ -1778,11 +1778,11 @@ void paint(){
     float2 e=float2(cos(seed)*vAt.x-sin(seed)*vAt.y,sin(seed)*vAt.x+cos(seed)*vAt.y)*(vKind==2?0.:1.)+(m.xy-.5)*.9+(n.xy-.5)*.9;
     float3 sun=normalize((light_.viewMatrix*float4(light_.uSun,0.)).xyz);
     float lit=.5+.5*dot(normalize(float3(e,.75)),sun);
-    c=(vKind==4?float3(.07,.06,.055):vKind==2?float3(.85):float3(.6,.585,.55))*(light_.uSunColour*(.1+.46*lit*lit)*mix(.72,1.12,ramp(.25,.75,n.z*.6+m.z*.4))+light_.uZenith*.35+light_.uHorizon*.42);
+    c=(vKind==4?float3(.07,.06,.055):vKind==6?float3(.5,.41,.29):vKind==2?float3(.85):float3(.6,.585,.55))*(light_.uSunColour*(.1+.46*lit*lit)*mix(.72,1.12,ramp(.25,.75,n.z*.6+m.z*.4))+light_.uZenith*.35+light_.uHorizon*.42);
     // The light of a fire reaches the foot of a cloud, not its top.
     float lift=max(vWorld.y,0.)/(light_.uFlashAt.z*.4+4.);c+=flashAt(vWorld)*float3(1.,.42,.12)*.6/(1.+lift*lift);
     if(vGlow>.02)c=mix(c,float3(1.5,.5,.1),clamp(vGlow*1.6*pow(max(0.,1.-vAge*7.),2.)*ramp(.35,.7,m.z*.6+n.z*.4),0.,1.));
-    a=body*(vKind==2?ramp(1.,.5,vAge)*.8:ramp(0.,.03,vAge)*pow(1.-vAge,1.1)*(vKind==4?.9:.8))*vFade;
+    a=body*(vKind==2?ramp(1.,.5,vAge)*.8:ramp(0.,.03,vAge)*pow(1.-vAge,1.1)*(vKind==4?.9:vKind==6?.42:.8))*vFade;
     c=inHaze(c,vWorld);
   }
   gl_FragColor=float4(c,1.);
@@ -1800,7 +1800,7 @@ vertex Out smokeVertex(uint id [[vertex_id]],uint nth [[instance_id]],const devi
 }
 fragment float4 smokeInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]],texture2d<float> uNoise [[texture(0)]]) {
   Fragment m{light_,uNoise};
-  m.vAt=in.vAt;m.vWorld=in.vWorld;m.vAge=in.vAge;m.vSeed=in.vSeed;m.vFade=in.vFade;m.vGlow=in.vGlow;m.vKind=in.vKind;m.gl_FrontFacing=front;
+  m.vAt=in.vAt;m.vWorld=in.vWorld;m.vAge=in.vAge;m.vSeed=in.vSeed;m.vFade=in.vFade;m.vGlow=in.vGlow;m.vKind=in.vKind;m.gl_FrontFacing=front;m.gl_FragCoord=in.place;
   m.paint();
   return m.gl_FragColor;
 }
@@ -1848,7 +1848,7 @@ void paint(){
   if(vKind==4)p.y+=s*2.6;
   if(vKind==3)p.y+=s*4.;
   float size=mix(iForm.y,iForm.z,vKind==1?sqrt(age):mix(1.-exp(-3.2*s),age,.3));
-  if(vKind==0||vKind==4)p.y=max(p.y,size*.5);
+  if(vKind==0||vKind==4||vKind==6)p.y=max(p.y,size*.5);
   if(vKind==2&&p.y<-1.){gl_Position=float4(2.,2.,2.,1.);return;}
   float a=vSeed*6.283+(vKind==0?s*.03*(fract(vSeed*3.7)-.5):0.),c=cos(a),d=sin(a);
   if(vKind==2||vKind==3){c=1.;d=0.;}
@@ -1866,7 +1866,7 @@ void paint(){
 };
 struct Fragment {
 constant Light &light_; texture2d<float> uNoise;
-float2 vAt; float3 vWorld; float vAge; float vSeed; float vFade; float vGlow; int vKind; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+float2 vAt; float3 vWorld; float vAge; float vSeed; float vFade; float vGlow; int vKind; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragCoord; float4 gl_FragColor; bool gone_;
 
 
 
@@ -1917,11 +1917,11 @@ void paint(){
     float2 e=float2(cos(seed)*vAt.x-sin(seed)*vAt.y,sin(seed)*vAt.x+cos(seed)*vAt.y)*(vKind==2?0.:1.)+(m.xy-.5)*.9+(n.xy-.5)*.9;
     float3 sun=normalize((light_.viewMatrix*float4(light_.uSun,0.)).xyz);
     float lit=.5+.5*dot(normalize(float3(e,.75)),sun);
-    c=(vKind==4?float3(.07,.06,.055):vKind==2?float3(.85):float3(.6,.585,.55))*(light_.uSunColour*(.1+.46*lit*lit)*mix(.72,1.12,ramp(.25,.75,n.z*.6+m.z*.4))+light_.uZenith*.35+light_.uHorizon*.42);
+    c=(vKind==4?float3(.07,.06,.055):vKind==6?float3(.5,.41,.29):vKind==2?float3(.85):float3(.6,.585,.55))*(light_.uSunColour*(.1+.46*lit*lit)*mix(.72,1.12,ramp(.25,.75,n.z*.6+m.z*.4))+light_.uZenith*.35+light_.uHorizon*.42);
     // The light of a fire reaches the foot of a cloud, not its top.
     float lift=max(vWorld.y,0.)/(light_.uFlashAt.z*.4+4.);c+=flashAt(vWorld)*float3(1.,.42,.12)*.6/(1.+lift*lift);
     if(vGlow>.02)c=mix(c,float3(1.5,.5,.1),clamp(vGlow*1.6*pow(max(0.,1.-vAge*7.),2.)*ramp(.35,.7,m.z*.6+n.z*.4),0.,1.));
-    a=body*(vKind==2?ramp(1.,.5,vAge)*.8:ramp(0.,.03,vAge)*pow(1.-vAge,1.1)*(vKind==4?.9:.95))*vFade;
+    a=body*(vKind==2?ramp(1.,.5,vAge)*.8:ramp(0.,.03,vAge)*pow(1.-vAge,1.1)*(vKind==4?.9:vKind==6?.42:.95))*vFade;
     c=inHaze(c,vWorld);
   }
   gl_FragColor=float4(c,1.);
@@ -1939,7 +1939,7 @@ vertex Out cloudVertex(uint id [[vertex_id]],uint nth [[instance_id]],const devi
 }
 fragment float4 cloudInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]],texture2d<float> uNoise [[texture(0)]]) {
   Fragment m{light_,uNoise};
-  m.vAt=in.vAt;m.vWorld=in.vWorld;m.vAge=in.vAge;m.vSeed=in.vSeed;m.vFade=in.vFade;m.vGlow=in.vGlow;m.vKind=in.vKind;m.gl_FrontFacing=front;
+  m.vAt=in.vAt;m.vWorld=in.vWorld;m.vAge=in.vAge;m.vSeed=in.vSeed;m.vFade=in.vFade;m.vGlow=in.vGlow;m.vKind=in.vKind;m.gl_FrontFacing=front;m.gl_FragCoord=in.place;
   m.paint();
   return m.gl_FragColor;
 }
@@ -1983,7 +1983,7 @@ void paint(){
 };
 struct Fragment {
 constant Light &light_; 
-float3 vWorld; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+float3 vWorld; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragCoord; float4 gl_FragColor; bool gone_;
 
 
 
@@ -2019,7 +2019,7 @@ vertex Out arrowVertex(uint id [[vertex_id]],uint nth [[instance_id]],const devi
 }
 fragment float4 arrowInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]]) {
   Fragment m{light_,};
-  m.vWorld=in.vWorld;m.gl_FrontFacing=front;
+  m.vWorld=in.vWorld;m.gl_FrontFacing=front;m.gl_FragCoord=in.place;
   m.paint();
   return m.gl_FragColor;
 }
@@ -2052,7 +2052,7 @@ void paint(){
 };
 struct Fragment {
 constant Light &light_; texture2d<float> uNoise; depth2d<float> uShadow; texture2d<float> uSide; texture2d<float> uCloth;
-float3 vWorld; float3 vN; float3 vColour; float2 vUv2; float vKind; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+float3 vWorld; float3 vN; float3 vColour; float2 vUv2; float vKind; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragCoord; float4 gl_FragColor; bool gone_;
 
 
 
@@ -2169,7 +2169,7 @@ vertex Out standVertex(uint id [[vertex_id]],uint nth [[instance_id]],const devi
 }
 fragment float4 standInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]],texture2d<float> uNoise [[texture(0)]],depth2d<float> uShadow [[texture(1)]],texture2d<float> uSide [[texture(5)]],texture2d<float> uCloth [[texture(6)]]) {
   Fragment m{light_,uNoise,uShadow,uSide,uCloth};
-  m.vWorld=in.vWorld;m.vN=in.vN;m.vColour=in.vColour;m.vUv2=in.vUv2;m.vKind=in.vKind;m.gl_FrontFacing=front;
+  m.vWorld=in.vWorld;m.vN=in.vN;m.vColour=in.vColour;m.vUv2=in.vUv2;m.vKind=in.vKind;m.gl_FrontFacing=front;m.gl_FragCoord=in.place;
   m.paint();
   return m.gl_FragColor;
 }
@@ -2204,7 +2204,7 @@ void paint(){
 };
 struct Fragment {
 constant Light &light_; texture2d<float> uNoise; depth2d<float> uShadow; texture2d<float> uSide; texture2d<float> uCloth;
-float3 vWorld; float3 vN; float3 vColour; float2 vUv2; float vKind; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+float3 vWorld; float3 vN; float3 vColour; float2 vUv2; float vKind; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragCoord; float4 gl_FragColor; bool gone_;
 
 
 
@@ -2322,7 +2322,7 @@ vertex Out lineVertex(uint id [[vertex_id]],uint nth [[instance_id]],const devic
 }
 fragment float4 lineInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]],texture2d<float> uNoise [[texture(0)]],depth2d<float> uShadow [[texture(1)]],texture2d<float> uSide [[texture(5)]],texture2d<float> uCloth [[texture(6)]]) {
   Fragment m{light_,uNoise,uShadow,uSide,uCloth};
-  m.vWorld=in.vWorld;m.vN=in.vN;m.vColour=in.vColour;m.vUv2=in.vUv2;m.vKind=in.vKind;m.gl_FrontFacing=front;
+  m.vWorld=in.vWorld;m.vN=in.vN;m.vColour=in.vColour;m.vUv2=in.vUv2;m.vKind=in.vKind;m.gl_FrontFacing=front;m.gl_FragCoord=in.place;
   m.paint();
   return m.gl_FragColor;
 }
@@ -2360,7 +2360,7 @@ void paint(){float3 p=position;vSide=normal.y;if(p.y>-.001)p.y=swell(p.xz)*aLift
 };
 struct Fragment {
 constant Light &light_; texture2d<float> uNoise; depth2d<float> uShadow;
-float3 vWorld; float vSide; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+float3 vWorld; float vSide; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragCoord; float4 gl_FragColor; bool gone_;
 
 
 
@@ -2443,7 +2443,7 @@ vertex Out resinVertex(uint id [[vertex_id]],uint nth [[instance_id]],const devi
 }
 fragment float4 resinInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]],texture2d<float> uNoise [[texture(0)]],depth2d<float> uShadow [[texture(1)]]) {
   Fragment m{light_,uNoise,uShadow};
-  m.vWorld=in.vWorld;m.vSide=in.vSide;m.gl_FrontFacing=front;
+  m.vWorld=in.vWorld;m.vSide=in.vSide;m.gl_FrontFacing=front;m.gl_FragCoord=in.place;
   m.paint();
   return m.gl_FragColor;
 }
@@ -2459,7 +2459,7 @@ void paint(){vUv2=uv;gl_Position=light_.projectionMatrix*light_.viewMatrix*float
 };
 struct Fragment {
 constant Light &light_; texture2d<float> uSide;
-float2 vUv2; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+float2 vUv2; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragCoord; float4 gl_FragColor; bool gone_;
 void paint(){gl_FragColor=uSide.sample(edged,vUv2);
 gl_FragColor.rgb=display(gl_FragColor.rgb);
 }
@@ -2473,7 +2473,7 @@ vertex Out cardVertex(uint id [[vertex_id]],uint nth [[instance_id]],const devic
 }
 fragment float4 cardInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]],texture2d<float> uSide [[texture(5)]]) {
   Fragment m{light_,uSide};
-  m.vUv2=in.vUv2;m.gl_FrontFacing=front;
+  m.vUv2=in.vUv2;m.gl_FrontFacing=front;m.gl_FragCoord=in.place;
   m.paint();
   return m.gl_FragColor;
 }
@@ -2489,7 +2489,7 @@ void paint(){vUv2=uv;gl_Position=light_.projectionMatrix*light_.viewMatrix*float
 };
 struct Fragment {
 constant Light &light_; 
-float2 vUv2; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+float2 vUv2; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragCoord; float4 gl_FragColor; bool gone_;
 void paint(){float r=(length(vUv2-.5)*128.-10.)/54.;gl_FragColor=float4(0.,0.,0.,r<.55?mix(.62,.32,clamp(r/.55,0.,1.)):mix(.32,0.,clamp((r-.55)/.45,0.,1.)));}
 };
 vertex Out shadowVertex(uint id [[vertex_id]],uint nth [[instance_id]],const device Point *points [[buffer(0)]],constant Light &light_ [[buffer(2)]],constant float4x4 &view_ [[buffer(4)]]) {
@@ -2501,7 +2501,7 @@ vertex Out shadowVertex(uint id [[vertex_id]],uint nth [[instance_id]],const dev
 }
 fragment float4 shadowInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]]) {
   Fragment m{light_,};
-  m.vUv2=in.vUv2;m.gl_FrontFacing=front;
+  m.vUv2=in.vUv2;m.gl_FrontFacing=front;m.gl_FragCoord=in.place;
   m.paint();
   return m.gl_FragColor;
 }
@@ -2517,7 +2517,7 @@ void paint(){vUv2=position.xy*.5+.5;gl_Position=float4(position.xy,.99999,1.);}
 };
 struct Fragment {
 constant Light &light_; 
-float2 vUv2; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+float2 vUv2; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragCoord; float4 gl_FragColor; bool gone_;
 void paint(){float2 p=(vUv2-float2(.5,.7))/float2(1.2,.9);gl_FragColor=float4(mix(float3(.973,.98,.976),float3(.875,.91,.91),clamp(length(p),0.,1.)),1.);}
 };
 vertex Out groundVertex(uint id [[vertex_id]],uint nth [[instance_id]],const device Point *points [[buffer(0)]],constant Light &light_ [[buffer(2)]],constant float4x4 &view_ [[buffer(4)]]) {
@@ -2529,7 +2529,7 @@ vertex Out groundVertex(uint id [[vertex_id]],uint nth [[instance_id]],const dev
 }
 fragment float4 groundInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]]) {
   Fragment m{light_,};
-  m.vUv2=in.vUv2;m.gl_FrontFacing=front;
+  m.vUv2=in.vUv2;m.gl_FrontFacing=front;m.gl_FragCoord=in.place;
   m.paint();
   return m.gl_FragColor;
 }
@@ -2545,7 +2545,7 @@ void paint(){vWorld=position;vN=normal;vC=aColour;gl_Position=light_.projectionM
 };
 struct Fragment {
 constant Light &light_; texture2d<float> uNoise; depth2d<float> uShadow;
-float3 vWorld; float3 vN; float3 vC; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+float3 vWorld; float3 vN; float3 vC; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragCoord; float4 gl_FragColor; bool gone_;
 
 
 
@@ -2630,7 +2630,7 @@ vertex Out coastVertex(uint id [[vertex_id]],uint nth [[instance_id]],const devi
 }
 fragment float4 coastInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]],texture2d<float> uNoise [[texture(0)]],depth2d<float> uShadow [[texture(1)]]) {
   Fragment m{light_,uNoise,uShadow};
-  m.vWorld=in.vWorld;m.vN=in.vN;m.vC=in.vC;m.gl_FrontFacing=front;
+  m.vWorld=in.vWorld;m.vN=in.vN;m.vC=in.vC;m.gl_FrontFacing=front;m.gl_FragCoord=in.place;
   m.paint();
   return m.gl_FragColor;
 }

@@ -74,7 +74,6 @@ t|1|1954|||St. Peter's Lutheran Church||at:-75.707324,45.418329,741
 t|1|1981|||Palais des congrès de Gatineau||at:-75.713452,45.426873,15126
 t|1|1930|||St. Matthew's Anglican Church||at:-75.690272,45.404386,1167
 b|1|1909|||Booth House||at:-75.692245,45.416441,432
-x|2|1939|||Canadian Psychological Association||at:-75.694104,45.4209,1017
 t|2|1877|||First Baptist Church||at:-75.693165,45.420715,620
 x|2|1908|1927||The Arena||l:-75.69200,45.42220
 s|2|1982|||Gladstone Theatre||at:-75.714427,45.404066,414

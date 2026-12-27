@@ -97,18 +97,18 @@ x|2|1927|||Rushall||at:144.992046,-37.783212,354
 x|2|1884|||Victoria Bridge||l:145.01500,-37.81220
 x|2|1889|||Merri||at:144.993098,-37.777858,225
 x|2|1888|||Westgarth||at:144.99931,-37.780658,73
-x|2|2018|||Arden||l:144.94031,-37.80193
-x|2|2018|||Anzac||l:144.97200,-37.83310
+x|2|2025|||Arden||l:144.94031,-37.80193
+x|2|2025|||Anzac||l:144.97200,-37.83310
 o|2|1846|||Royal Botanic Gardens Victoria||at:144.973223,-37.830451,210381
-x|2|1888|||Federal Hotel||l:144.95670,-37.81830
+x|2|1888|1973||Federal Hotel||l:144.95670,-37.81830
 t|2|1856|||St Luke's Anglican Church, South Melbourne||at:144.961151,-37.832495,512
 s|2|1883|||Brunswick Street Oval||l:144.98091,-37.78904
 x|2|1885|||North Fitzroy railway station|Bahnhof North Fitzroy|l:144.98000,-37.78028
 a|2|1980|||City Square||at:144.967104,-37.815929,3028
 s|2|1929|||Forum Theatre|Forum Melbourne|at:144.969377,-37.816441,2134
 s|2|1982|||Hamer Hall||at:144.967984,-37.820158,2999
-x|2|1889|||APA Building||at:144.963936,-37.817202,697
-x|2|2018|||Town Hall||l:144.96713,-37.81593
+x|2|1889|1980||APA Building||at:144.963936,-37.817202,697
+x|2|2025|||Town Hall||l:144.96713,-37.81593
 o|2|2000|||Birrarung Marr||at:144.974505,-37.81913,73310
 x|2|1972|||140 William Street||at:144.958855,-37.815868,1717
 s|2|1886|||Her Majesty's Theatre||at:144.969622,-37.810932,1753
@@ -116,7 +116,7 @@ t|2|1857|||Wesley Church||at:144.967904,-37.810179,525
 s|2|1967|||La Mama Theatre||at:144.967679,-37.79908,125
 s|2|1912|2020||Palace Theatre||l:144.97222,-37.81139
 s|2|2022|||Show Court Arena||at:144.980435,-37.821935,3482
-x|2|2018|||State Library||l:144.96239,-37.80763
+x|2|2025|||State Library||l:144.96239,-37.80763
 t|2|1838|||Scots' Church||at:144.968498,-37.814547,901
 s|2|1887|||Storey Hall||at:144.963745,-37.81034,1150
 s|2|1897|||Carlton Recreation Ground||l:144.96167,-37.78389
@@ -152,7 +152,7 @@ o|3|1901|||Alexandra Gardens||at:144.973663,-37.821242,84494
 o|3|1854|||Kings Domain||l:144.97800,-37.82830
 s|3|1928|||Comedy Theatre||at:144.970166,-37.810252,1186
 x|3|2012|||RMIT Design Hub||at:144.962661,-37.80633,1076
-x|3|2018|||Parkville||l:144.95917,-37.79989
+x|3|2025|||Parkville||l:144.95917,-37.79989
 x|3|1893|||Wilam Hall||at:144.967989,-37.805761,969
 x|3|1873|||Horticultural Hall||l:144.96650,-37.80738
 x|3|1912|||Commonwealth Offices Building||at:144.977147,-37.812411,1477
