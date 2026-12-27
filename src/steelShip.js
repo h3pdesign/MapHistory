@@ -107,7 +107,7 @@ function build(c,detail){
   }
   const line=(a,b,colour=dark)=>{rope.push(a[0],a[1],a[2]+pen.over,b[0],b[1],b[2]+pen.over);ropeCol.push(...colour,...colour)}
   // Ships of the 1860s have forms of their own, see src/ironclads.js.
-  if(c.draw){c.draw({using,vertex,index,face,prism,box,ring,tube,spar,line},c,detail);return made()}
+  if(c.draw){c.draw({using,tint:colour=>{pen.colour=colour},vertex,index,face,prism,box,ring,tube,spar,line},c,detail);return made()}
 
   // Hull and decks
   const stations=[],n=[18,34,64][detail]
