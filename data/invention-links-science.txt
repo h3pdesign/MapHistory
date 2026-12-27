@@ -50,3 +50,56 @@
 2015|Space itself trembles|1960|Laser|Laser light measures the tiny change in length.|Laserlicht misst die winzige Längenänderung.
 1928|Raman and the blue of the sea|1960|Laser|Laser light makes the weak Raman effect easy to use.|Laserlicht macht den schwachen Raman-Effekt gut nutzbar.
 1910|A fly with white eyes|1973|Genes moved between species|From the first gene with a place to genes that can be moved.|Vom ersten Gen mit festem Platz zu Genen, die man verpflanzen kann.
+-1700|The square root of two on a clay tablet|-450|A length that no fraction can express|Babylon calculated the number, the Greeks proved that no fraction fits.|Babylon berechnete die Zahl, die Griechen bewiesen, dass kein Bruch passt.
+-1700|The square root of two on a clay tablet|-1800|Plimpton 322, triangles in clay|Both show how well Babylon knew the right angle.|Beide zeigen, wie gut Babylon den rechten Winkel kannte.
+-1465|A ceiling full of stars for Senenmut|-687|MUL.APIN, the star list of Mesopotamia|Two old lists of the sky, on the Nile and on the Tigris.|Zwei alte Verzeichnisse des Himmels, am Nil und am Tigris.
+-350|Babylon follows Jupiter with geometry|1377|Oresme asks whether the Earth turns|Oresme drew motion in the same way 1,700 years later.|Oresme zeichnete Bewegung 1700 Jahre später auf dieselbe Weise.
+-28|A black spot on the Sun|1610|Galileo’s Starry Messenger|With the telescope Galileo soon saw spots on the Sun as well.|Mit dem Fernrohr sah Galilei bald auch Flecken auf der Sonne.
+400|Hypatia teaches in Alexandria|150|Ptolemy’s Almagest|She helped with her father’s commentary on this book.|Sie half beim Kommentar ihres Vaters zu diesem Buch.
+724|China measures a line across the land|-240|Eratosthenes measures Earth|The same question, answered with shadows both times.|Dieselbe Frage, beide Male mit Schatten beantwortet.
+850|Al-Jahiz and the Book of Animals|-335|Aristotle opens the Lyceum|Al-Jahiz quotes Aristotle and contradicts him.|Al-Dschahiz zitiert Aristoteles und widerspricht ihm.
+855|Al-Kindi breaks secret writing by counting|1590|Viète breaks a Spanish cipher|Viète too looked for patterns in the signs.|Auch Viète suchte nach Mustern in den Zeichen.
+984|Ibn Sahl finds the law of the bent ray|1020|Ibn al-Haytham’s optics|Ibn al-Haytham knew his work on lenses.|Ibn al-Haitham kannte seine Arbeit über Linsen.
+1020|Ibn al-Haytham’s optics|1307|Al-Farisi explains the rainbow|Al-Farisi wrote a commentary on this book and went beyond it.|Al-Farisi schrieb einen Kommentar zu diesem Buch und kam darüber hinaus.
+1050|A triangle of numbers in China|1303|Zhu Shijie solves equations with four unknowns|Zhu prints the triangle at the front of his book.|Zhu stellt das Dreieck an den Anfang seines Buchs.
+1077|Constantine the African translates Arab medicine|1090|Trota and the medicine of Salerno|His translations made the school of Salerno famous.|Seine Übersetzungen machten die Schule von Salerno berühmt.
+1121|Al-Khazini’s balance of wisdom|-215|Archimedes tests the golden crown|The balance in water carries the thought of Archimedes further.|Die Waage im Wasser führt den Gedanken des Archimedes fort.
+1240|Ibn al-Baytar lists 1,400 remedies|50|Dioscorides describes medicines|He takes over the old book and adds hundreds of remedies.|Er übernimmt das alte Buch und ergänzt Hunderte Mittel.
+1245|An emperor studies birds|-345|Aristotle studies the animals of a lagoon|The emperor corrects Aristotle from his own experience.|Der Kaiser berichtigt Aristoteles aus eigener Erfahrung.
+1269|A letter on the magnet from an army camp|1600|Gilbert's De Magnete|Gilbert repeated his trials and built on them.|Gilbert wiederholte seine Versuche und baute darauf auf.
+1269|A letter on the magnet from an army camp|1119|Sailors use the magnetic compass at sea|Peregrinus explains the needle that sailors already used.|Peregrinus erklärt die Nadel, die Seeleute schon benutzten.
+1424|Al-Kashi calculates pi to 16 places|1428|Ulugh Beg’s observatory|Al-Kashi worked at the court of Ulugh Beg.|Al-Kaschi arbeitete am Hof Ulugh Begs.
+1424|Al-Kashi calculates pi to 16 places|480|Zu Chongzhi’s number for pi|Zu Chongzhi’s record had stood for more than 900 years.|Der Rekord von Zu Chongzhi hatte über 900 Jahre bestanden.
+1585|Stevin brings in the decimals|1614|Napier's logarithms|Napier made decimals common in his tables.|Napier machte die Dezimalzahlen in seinen Tafeln üblich.
+1648|Air grows thinner on the mountain|1643|Torricelli's mercury barometer|Pascal had Torricelli’s tube carried up a mountain.|Pascal ließ Torricellis Rohr auf einen Berg tragen.
+1686|Halley draws a map of the winds|1817|Humboldt draws lines of equal warmth|Two maps that made weather and climate visible.|Zwei Karten, die Wetter und Klima sichtbar machten.
+1705|Maria Sibylla Merian prints the insects of Suriname|1669|The butterfly inside the caterpillar|Both showed that insects change and do not arise from mud.|Beide zeigten, dass Insekten sich verwandeln und nicht aus Schlamm entstehen.
+1717|Lady Montagu sees smallpox beaten|1796|Jenner tests a smallpox vaccine|Jenner had himself been treated with the older method as a boy.|Jenner war als Junge selbst nach dem älteren Verfahren behandelt worden.
+1787|Chladni makes sound visible|1816|Sophie Germain wins a prize for vibrating plates|Germain explained Chladni’s figures.|Germain erklärte die Figuren Chladnis.
+1814|Fraunhofer finds dark lines in sunlight|1859|Spectral analysis|Kirchhoff explained the dark lines through the elements.|Kirchhoff erklärte die dunklen Linien durch die Elemente.
+1859|Spectral analysis|1868|Helium is found on the Sun|The new method found an element on the Sun first.|Das neue Verfahren fand ein Element zuerst auf der Sonne.
+1842|Doppler and the changing tone|1929|The universe grows|The shifted colours of galaxies are read with Doppler’s idea.|Die verschobenen Farben der Galaxien liest man mit Dopplers Idee.
+1842|Doppler and the changing tone|1995|First planet found around a Sun-like star|The star sways, and its colours shift by a trace.|Der Stern schwankt, und seine Farben verschieben sich ein wenig.
+1854|Boole turns logic into algebra|1948|Shannon measures information|Shannon brought Boole’s algebra into the circuits.|Shannon brachte Booles Algebra in die Schaltungen.
+1847|Semmelweis's handwashing|1858|Florence Nightingale draws the causes of death|Both proved with figures that cleanliness saves lives.|Beide bewiesen mit Zahlen, dass Sauberkeit Leben rettet.
+1901|Annie Cannon puts the stars in order|1925|Stars are made of hydrogen|Cecilia Payne worked with Cannon’s classified stars.|Cecilia Payne arbeitete mit den von Cannon geordneten Sternen.
+1905|Nettie Stevens finds what makes a male|1910|A fly with white eyes|Morgan showed with flies that a trait hangs on the sex chromosome.|Morgan zeigte an Fliegen, dass ein Merkmal am Geschlechtschromosom hängt.
+1908|Perrin counts the atoms|1905|Einstein’s remarkable year|Perrin tested what Einstein had calculated.|Perrin prüfte, was Einstein berechnet hatte.
+1912|X-rays show the inside of crystals|1895|Röntgen discovers X-rays|Now it was clear what Röntgen’s rays are: very short waves.|Nun war klar, was Röntgens Strahlen sind: sehr kurze Wellen.
+1912|X-rays show the inside of crystals|1953|The double helix|The shape of DNA was read from such spots.|Aus solchen Flecken las man die Gestalt der DNA.
+1912|X-rays show the inside of crystals|1945|Dorothy Hodgkin sees the shape of penicillin|Hodgkin mastered the method for ever larger molecules.|Hodgkin beherrschte das Verfahren für immer größere Moleküle.
+1913|Moseley gives every element its number|1869|Mendeleev's periodic system|Moseley explained the order that Mendeleev had found.|Moseley erklärte die Ordnung, die Mendelejew gefunden hatte.
+1928|Dirac’s equation predicts antimatter|1911|Cloud chamber|The first track of antimatter was photographed in such a chamber.|In einer solchen Kammer wurde die erste Spur der Antimaterie fotografiert.
+1924|Bose counts light in a new way|1995|Atoms march in step|The state foreseen with Einstein was made from cold atoms.|Der mit Einstein vorausgesagte Zustand wurde aus kalten Atomen hergestellt.
+1927|A priest thinks out the Big Bang|1929|The universe grows|Lemaître had already found the growth of the universe in Einstein’s equations.|Lemaître hatte das Wachsen des Weltalls schon in Einsteins Gleichungen gefunden.
+1939|Pauling explains how atoms hold together|1953|The double helix|Pauling too looked for the shape of DNA, and was wrong.|Auch Pauling suchte die Gestalt der DNA und irrte sich.
+1944|Genes are made of DNA|1953|The double helix|Now everyone wanted to know how DNA is built.|Nun wollten alle wissen, wie die DNA gebaut ist.
+1970|Vera Rubin and the invisible matter|1998|The universe grows faster and faster|Dark matter and dark energy make up about 95 per cent of the universe.|Dunkle Materie und Dunkle Energie machen rund 95 Prozent des Weltalls aus.
+1956|The ghost particle is caught|1998|Neutrinos have a mass|The ghost particle even weighs something.|Das Geisterteilchen wiegt sogar etwas.
+1972|A herb against malaria|1897|Mosquitoes carry malaria|First the carrier was known, then a remedy that works.|Erst kannte man die Überträger, dann ein Mittel, das wirkt.
+2003|The small people of Flores|2010|A finger bone reveals an unknown people|Two unknown kinds of humans within seven years.|Zwei unbekannte Menschenarten in sieben Jahren.
+2004|A fish that could do push-ups|1861|Archaeopteryx, half reptile and half bird|Two animals between the great groups.|Zwei Tiere zwischen den großen Gruppen.
+2020|A computer folds the proteins|1945|Dorothy Hodgkin sees the shape of penicillin|What Hodgkin needed years for takes minutes today.|Wofür Hodgkin Jahre brauchte, dauert heute Minuten.
+2022|The Webb telescope looks back 13 billion years|1990|Hubble Space Telescope|Webb sees with warmth what Hubble cannot see with light.|Webb sieht mit Wärme, was Hubble mit Licht nicht sehen kann.
+1999|420,000 years of air in the ice|1896|Arrhenius calculates global warming|The ice confirms the link between gas and warmth.|Das Eis bestätigt den Zusammenhang von Gas und Wärme.
+1958|Keeling measures the air on Mauna Loa|1999|420,000 years of air in the ice|The curve goes on where the ice ends.|Die Kurve geht weiter, wo das Eis endet.
