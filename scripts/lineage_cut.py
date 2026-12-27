@@ -27,7 +27,7 @@ FLAT=re.compile(r'ivory|silver plate|mosaic|sarcophagus|column|inlaid',re.I)
 STATUES={'shoguns':'yoritsune yoshikazu yoshikatsu yoshitane yoshihide yoshiaki','historians':'herodotus thucydides xenophon ptolemy polybius posidonius caesar plutarch ammianus'}
 
 # Photographs on a black ground, cut out by brightness: the share of the rows that stays, down to the block under the neck.
-DARK={'rome/caesar':.94}
+DARK={'rome/caesar':.94,'historians/caesar':.94}
 # Justinian in rome/justinian.webp: middle and radius of the halo, then the brooch and shoulders, down to the last row.
 HALO=(180,163),163
 SHOULDERS=[(0,342),(14,333),(30,331),(30,284),(18,268),(24,260),(44,250),(56,250),(76,250),(90,254),(90,280),(180,300),(262,295),(285,304),(310,320),(332,337),(348,356),(361,378),(361,436),(0,436)]
