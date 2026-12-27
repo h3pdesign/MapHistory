@@ -9,8 +9,10 @@ The register [Ships, aircraft and armies](https://h3pdesign.github.io/MapHistory
 | `units.js`, `arms.js`, `moreGuns.js` | Facts and texts in both languages, keys of the sources, events and battles |
 | `sources.js` | The sources with their addresses |
 | `unitForms.js` | Dress, arms and formation of each unit, in the words of `soldiers.js` |
-| `soldiers.js` | Draws figures, horses, headgear, weapons and shields |
-| `bodyParts.js` | Faces, hands, feet, blades and firearms of the figures |
+| `soldiers.js` | Draws the figures: poses, coats, armour and equipment |
+| `garment.js` | The surface of a clothed body with its folds. Belts, buttons, pockets and seams are laid on it by height and angle |
+| `bodyParts.js`, `headgear.js` | Faces, hands and feet; hats and helmets |
+| `weapons.js`, `shields.js`, `horse.js` | Each firearm by its pattern, blades and spears; shields; horses with their tack |
 | `tanks.js`, `moreTanks.js`, `tankKit.js`, `tankFit.js` | Each tank from its own measures, the parts that all have in common, and the fittings of each one: tools, ropes, spare links, boxes, aerials |
 | `cannons.js` | Guns on wooden carriages from calibre, length of barrel and height of wheels |
 | `guns.js` | Measures of the steel guns with recoil cylinders and shields, and their light form for the battlefields |
@@ -43,7 +45,7 @@ In the 3D view of a land battle each battery stands on the terrain as a small gu
 - **Guns of the 20th century, second row** (`heavyGuns.js` and the later rows of `guns.js`). Calibre and barrel follow the sources; where a source gives the barrel only in calibres, its length is worked out from that. Wheels, trails, shields and mounts are estimated for all of them. So are the barrels of the 17 cm gun 18, the 6-pounder and the 3.7-inch mountain howitzer. Left out or simplified: cranes and railings of the railway guns.
 - **Steel guns seen from near** (`gunFit.js`). Forms of shield, breech, cylinders, wheels and trail were drawn by eye after photographs of guns in museums, not from plans, so places of rivets, handles, sights, tools and the ammunition beside them are typical, not measured. Barrel profiles are estimated between breech and muzzle. The measures in `guns.js` did not change.
 - **Ship guns** stand on a piece of deck, cut open towards the viewer. Their figures come from the panels on HMS Victory, as copied by a visitor.
-- **Units** show the usual dress and arms. Shades, small details and part of the arms named come from general knowledge and were not checked one by one. The Don Cossacks had no uniform, and the yellow facings of the British redcoat stand for no certain regiment. Faces are invented, the eagles on plates are simplified, and the tartan shows the colours of the regiment, not its exact sett.
+- **Units** show the usual dress and arms. Shades, small details and part of the arms named come from general knowledge and were not checked one by one. The Don Cossacks had no uniform, and the yellow facings of the British redcoat stand for no certain regiment. Each army carries its own pattern of firearm; its outline follows the type, small parts are simplified. The numbers and places of pouches, straps and buttons are typical ones. Faces are invented, the eagles on plates are simplified, and the tartan shows the colours of the regiment, not its exact sett.
 - **Strength** is given only where a source gives it. It is missing for the Thessalian cavalry, the cataphracts, the Prussian, French and British infantry of the Seven Years' War, the 95th Rifles, the Ottoman infantry of 1915 and some others.
 - No Wikipedia article was used. German vehicles show the cross, but no swastika.
 
