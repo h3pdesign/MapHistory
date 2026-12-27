@@ -59,6 +59,8 @@ export function slinger({high,long,rest,sling,stone,floor,heavy:[mass,middle],we
       let turn=mass*g*middle*Math.cos(a)
       if(weight&&!weight.hang)turn-=weight.mass*g*weight.arm*Math.cos(a)
       if(men&&a>men.until&&!free)turn-=men.force*men.arm*Math.cos(a)*Math.min(1,t/.25)
+      // Afterwards the men hold the arm at their ropes.
+      if(men&&free)turn-=men.force*men.arm*(a-men.until+.35)
       if(cord)turn-=cord.force*(a-cord.slack)
       w+=turn/inertia*dt;v-=g*dt;V-=g*dt
       if(free){const calm=Math.exp(-(.35+.45*(t-free.t))*dt*(men?5:1));w*=calm;u*=Math.exp(-1.2*dt);v*=Math.exp(-1.2*dt);if(weight?.hang){U*=calm;V*=calm}}

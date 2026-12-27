@@ -85,6 +85,7 @@ export const eventNames={
   '-52 Siege of Alesia':'Belagerung von Alesia',
   '626 Avars and Persians besiege Constantinople':'Awaren und Perser belagern Konstantinopel',
   '1044 A Song handbook records recipes for gunpowder':'Ein Handbuch der Song nennt Rezepte für Schießpulver',
+  '1127 The Jurchen take Kaifeng and the Song move south':'Die Jurchen nehmen Kaifeng ein, die Song ziehen nach Süden',
   '1273 Xiangyang falls':'Xiangyang fällt',
   '1291 The fall of Acre':'Der Fall von Akkon',
   '1340 Siege of Tournai':'Belagerung von Tournai',
