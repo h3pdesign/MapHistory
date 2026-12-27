@@ -55,7 +55,12 @@ struct ScienceData: Decodable, Sendable {
         let entries:[Int]
         let picture:String?
         let sound:Bool?
+        /// Of an invention: its event, its date and what its model follows.
+        let event:Int?
+        let when,note:[String]?
     }
+    /// The machines of src/inventions that can be used.
+    static let inventions:[Table]=CollectionFiles.read("inventions/models") ?? []
     let fields:[Field]
     let cultures:[Culture]
     let periods:[Period]
@@ -448,7 +453,7 @@ struct LaboratoryTV: View {
         let tr=Lang(de:de)
         VStack(alignment:.leading,spacing:16) {
             if let data=ScienceData.shared {
-                let found=data.tables.filter { hall.isEmpty || $0.halls.contains(hall) }
+                let found=(data.tables+ScienceData.inventions).filter { hall.isEmpty || $0.halls.contains(hall) }
                 HStack(alignment:.firstTextBaseline,spacing:24) {
                     Text(tr("The laboratory","Das Labor")).font(.story(48)).accessibilityAddTraits(.isHeader)
                     Text(tr("\(found.count) to try for yourself","\(found.count) zum Ausprobieren")).font(.small).foregroundStyle(Color.quiet).accessibilityIdentifier("tableCount")
@@ -461,12 +466,14 @@ struct LaboratoryTV: View {
                         ForEach(data.halls,id:\.id) { h in
                             Button {hall=h.id} label: {Label(tr(h.name),systemImage:ScienceData.symbols[h.id] ?? "lightbulb")}.buttonStyle(.tv(on:hall==h.id)).accessibilityIdentifier("hall "+h.id)
                         }
+                        Button {hall="inventions"} label: {Label(tr("Inventions","Erfindungen"),systemImage:"lightbulb")}.buttonStyle(.tv(on:hall=="inventions")).accessibilityIdentifier("hall inventions")
                     }.padding(.horizontal,90).padding(.vertical,12)
                 }.scrollIndicators(.hidden).padding(.horizontal,-90).padding(.vertical,-12).focusSection()
                 ScrollView {
                     LazyVStack(alignment:.leading,spacing:18) {
                         if let own=data.halls.first(where:{ $0.id==hall }) {Text(tr(own.text)).font(.system(size:23)).lineSpacing(3).frame(maxWidth:1400,alignment:.leading).fixedSize(horizontal:false,vertical:true)}
                         shelf(tr("Experiments","Experimente"),found.filter { $0.kind=="lab" },data,tr)
+                        shelf(tr("Inventions to use","Erfindungen zum Benutzen"),found.filter { $0.kind=="invention" },data,tr)
                         shelf(tr("Please touch","Bitte anfassen"),found.filter { $0.kind=="exhibit" },data,tr)
                     }.padding(.horizontal,90).padding(.top,6).padding(.bottom,70)
                 }.padding(.horizontal,-90).focusSection()
@@ -480,12 +487,12 @@ struct LaboratoryTV: View {
             Text(title).font(.story(34)).padding(.top,10).accessibilityAddTraits(.isHeader)
             LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:22,alignment:.top),count:4),alignment:.leading,spacing:22) {
                 ForEach(tables,id:\.id) { table in
-                    let entry=data.entries[table.entries[0]],tone=data.halls.first { $0.id==table.halls[0] }?.tone ?? "#444444"
+                    let entry=table.entries.first.map { data.entries[$0] },tone=data.halls.first { $0.id==table.halls[0] }?.tone ?? "#444444"
                     NavigationLink(value:Destination.table(.init(kind:table.kind,id:table.id))) {
                         VStack(alignment:.leading,spacing:0) {
-                            Group {if let picture=table.picture {FilledPicture(file:picture,size:480)} else {EntryPicture(entry:entry,data:data,size:480)}}.frame(maxWidth:.infinity).frame(height:225).clipped()
+                            Group {if let picture=table.picture {FilledPicture(file:picture,size:480)} else if let entry {EntryPicture(entry:entry,data:data,size:480)}}.frame(maxWidth:.infinity).frame(height:225).clipped()
                             VStack(alignment:.leading,spacing:6) {
-                                HStack(spacing:8) {Image(systemName:ScienceData.symbols[table.halls[0]] ?? "lightbulb");Text(tr(entry.when)).monospacedDigit()}.font(.system(size:18,weight:.semibold)).foregroundStyle(Color(hex:tone))
+                                HStack(spacing:8) {Image(systemName:ScienceData.symbols[table.halls[0]] ?? "lightbulb");Text(tr(table.when ?? entry?.when ?? [""])).monospacedDigit()}.font(.system(size:18,weight:.semibold)).foregroundStyle(Color(hex:tone))
                                 Text(tr(table.name)).font(.system(size:22,weight:.semibold)).lineLimit(1).minimumScaleFactor(0.8)
                                 Text(tr(table.ask)).font(.system(size:19)).foregroundStyle(Color.quiet).lineLimit(2,reservesSpace:true)
                             }.multilineTextAlignment(.leading).padding(16).frame(maxWidth:.infinity,alignment:.leading)
