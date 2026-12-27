@@ -179,9 +179,9 @@ export async function openLineage(root,area,start='cards'){
     ].filter(fact=>fact&&fact[1])
     const cut=p.picture&&profiles?.has(p)&&profiles.cut(p),shown=p.picture&&Object.assign(picture(p),{alt:words(p.picture.caption)||name(p),loading:'eager'})
     if(cut)shown.src=cut
-    const portrait=p.picture?[cut?make('div','rulerStage'+(/Coin/.test(p.picture.caption[0])?' coin':''),shown):shown,make('figcaption','',words(p.picture.caption)&&make('span','',words(p.picture.caption)+'. '),make('small','',
+    const portrait=p.picture?[cut?make('div','rulerStage'+(/Coin/.test(p.picture.caption[0])?' coin':''),shown):shown,make('figcaption','',words(p.picture.caption)&&make('span','',words(p.picture.caption).replace(/\.$/,'')+'. '),make('small','',
       ...[p.picture.author&&p.picture.author+' · ',(p.picture.licence==='Public domain'?t('Public domain','Gemeinfrei'):p.picture.licence)+' · ',cut&&t('cut out','freigestellt')+' · ',link('Wikimedia Commons',p.picture.url)].filter(Boolean)))]
-      :[make('div','lineNone',make('b','',name(p).replace(/^\P{L}+/u,'')[0])),make('figcaption','',words(p.nopicture)||t('No portrait of this person has been found that is certain and free to use.','Ein gesichertes und frei nutzbares Bildnis dieser Person wurde nicht gefunden.'))]
+      :[p.native?make('div','lineNone lineScrollName',make('b','',...[...p.native].map(sign=>make('span','',sign)))):make('div','lineNone',make('b','',name(p).replace(/^\P{L}+/u,'')[0])),make('figcaption','',words(p.nopicture)||t('No portrait of this person has been found that is certain and free to use.','Ein gesichertes und frei nutzbares Bildnis dieser Person wurde nicht gefunden.'))]
     const onEvent=(year,en)=>{openLink(`#history?area=${encodeURIComponent(area)}&event=${encodeURIComponent(year+' '+en)}`);el.close()}
     const events=(p.events||[]).map(([year,en,de])=>press('',()=>onEvent(year,en),createElement(MapPin),`${date(String(year))} · ${t(en,de||en)}`))
     const about=tone(make('div','personPage orderPage linePage'),p)
