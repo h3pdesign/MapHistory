@@ -1,4 +1,5 @@
-import {createElement,ArrowLeft,ArrowRight,ChevronLeft,ChevronRight,DoorOpen,Lightbulb,Map as MapIcon,Route,X} from 'lucide'
+import {createElement,ArrowLeft,ArrowRight,ChevronLeft,ChevronRight,DoorOpen,Map as MapIcon,Route,X} from 'lucide'
+import {museumNav} from './museum.js'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {links} from './links.js'
@@ -382,7 +383,7 @@ export function createScience(leave){
     const years=rows.map(([year])=>year),greek=rows.filter(row=>row[3]==='greek'||row[3]==='roman').length
     const hero=make('div','sciHero',make('div','',make('div','',make('small','',`${yearName(years[0],false,language==='de')} – ${years.at(-1)}`),make('h2','',heading.textContent),
       make('p','',t(`How people learned what the world is made of: ${rows.length} discoveries and inventions from nine fields, with pictures and sources. ${greek} of them were made by Greeks and Romans. Every entry also stands on the map.`,`Wie Menschen lernten, woraus die Welt besteht: ${rows.length} Entdeckungen und Erfindungen aus neun Gebieten, mit Bildern und Quellen. ${greek} davon gelangen Griechen und Römern. Jeder Eintrag steht auch auf der Karte.`)),
-      make('p','sciWays',link('',links.history+'?area=ś',createElement(MapIcon),t('On the map','Auf der Karte')),link('',links.inventions,createElement(Lightbulb),t('Gallery of inventions','Galerie der Erfindungen')),link('',links.civilisations,createElement(ArrowRight),t('Civilisations compared','Kulturen im Vergleich')))),
+      make('p','sciWays',link('',links.history+'?area=ś',createElement(MapIcon),t('On the map','Auf der Karte')),link('',links.civilisations,createElement(ArrowRight),t('Civilisations compared','Kulturen im Vergleich')))),
       make('div','sciWall',['Dürer draws a rhinoceros he never saw','Antikythera mechanism','The largest flower in the world','Copernicus places the Sun at the centre','Butterflies in disguise','The first picture of a black hole'].map(name=>rows.find(row=>row[1]===name)).filter(Boolean).map(row=>{
         const b=button('',()=>open(row),image(row,''))
         b.title=title(row)
@@ -408,7 +409,7 @@ export function createScience(leave){
     room=make('div','sciRoom')
     standing?.hall?.dispose()
     standing=null
-    page.replaceChildren(hero,bar,doors(rows,paint,enter),workshop(paint,enterWorkshop),laboratory(paint,openLab),room,
+    page.replaceChildren(museumNav('science'),hero,bar,doors(rows,paint,enter),workshop(paint,enterWorkshop),laboratory(paint,openLab),room,
       make('section','sciPaths',make('h2','',t('Paths through the discoveries','Pfade durch die Entdeckungen')),make('p','',t('Ten stories, each told step by step.','Zehn Geschichten, jede Schritt für Schritt erzählt.')),make('div','',paths.map(pathCard))),
       make('section','sciTime',make('h2','',t('Every entry in time','Alle Einträge in der Zeit')),make('p','',t('Each dot is an entry. Periods with many entries take more room.','Jeder Punkt ist ein Eintrag. Zeiten mit vielen Einträgen bekommen mehr Platz.')),chart),results,
       make('section','sciNotes',make('h2','',t('About this page','Zu dieser Seite')),
