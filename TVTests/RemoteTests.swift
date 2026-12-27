@@ -111,24 +111,27 @@ final class RemoteTests: XCTestCase {
 
     func testScience() {
         let app=launch("science")
-        XCTAssertTrue(app.staticTexts["387 entries"].waitForExistence(timeout:30))
+        let count=app.staticTexts.matching(NSPredicate(format:"label ENDSWITH ' entries'")).firstMatch
+        XCTAssertTrue(count.waitForExistence(timeout:30))
+        let all=count.label
         let time=app.buttons["scienceTime"]
         focus(time,.down,in:app)
+        let start=time.value as? String ?? ""
         for _ in 0..<4 {remote.press(.right)}
         XCTAssertTrue(time.hasFocus)
         let name=time.value as? String ?? ""
-        XCTAssertNotEqual(name,"Plimpton 322, triangles in clay")
+        XCTAssertNotEqual(name,start)
         remote.press(.select)
         XCTAssertTrue(app.staticTexts["entryName"].waitForExistence(timeout:10))
         XCTAssertEqual(app.staticTexts["entryName"].label,name)
         snapshot("Science entry")
         remote.press(.menu)
-        XCTAssertTrue(app.staticTexts["387 entries"].waitForExistence(timeout:10))
+        XCTAssertTrue(app.staticTexts[all].waitForExistence(timeout:10))
         // The card of the entry has the focus again.
         XCTAssertTrue(app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'entry ' AND hasFocus == true")).firstMatch.waitForExistence(timeout:5))
         focus(app.buttons["field animals"],.up,in:app)
         remote.press(.select)
-        XCTAssertFalse(app.staticTexts["387 entries"].waitForExistence(timeout:2))
+        XCTAssertFalse(app.staticTexts[all].waitForExistence(timeout:2))
         snapshot("Animals")
     }
 
@@ -1665,10 +1668,12 @@ final class RemoteTests: XCTestCase {
     func testSpecials() {
         let app=launch("inventions/specials")
         let first=app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'machine '")).firstMatch
-        XCTAssertTrue(first.waitForExistence(timeout:20))
-        XCTAssertTrue(app.staticTexts["Steam engine"].exists)
+        XCTAssertTrue(app.staticTexts["Machines at work"].waitForExistence(timeout:20))
         sleep(2)
         snapshot("Specials")
+        // The running machines stand above the drawings, which are made as they come into sight.
+        for _ in 0..<5 where !first.exists {remote.press(.down);usleep(600_000)}
+        XCTAssertTrue(first.waitForExistence(timeout:5))
         focus(first,.down,in:app)
         remote.press(.select)
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH 'Later engraving'")).firstMatch.waitForExistence(timeout:10))

@@ -1,0 +1,1 @@
+# Types and guns: United States. Format as in data/ship-guns.txt. Its sources may be used here.
