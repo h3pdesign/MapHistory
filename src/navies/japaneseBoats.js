@@ -55,6 +55,16 @@ const mikura43=escort({L:78.8,B:9.05,deck:[6.2,5.1,3.3,3.1],step:.3,bridge:[.235
   plan:{rake:2.2,transom:1,stern:.72,deckColour:[.16,.17,.172],guns:{...shields,j10t:'j10'},light:[[.345,2.2,0,70,'203'],[.6,1.3,5.7,110,'203'],[.665,1.4,5.7,110,'20']],racks:[[.965,1.9,6]],throwers:[[.86,2.4],[.89,2.4],[.92,2.3]]}})
 const ukuru44=escort({L:78.8,B:9.1,deck:[6.2,5.1,3.3,3.1],step:.3,bridge:[.235,.32,2.6,2],funnels:[[.46,3,2,11.4,.4]],guns:[[.15,0,0,'j12k'],[.735,5.7,180,'j10t']],boats:[[.42,3.4,6.4],[.54,3.4,5.6]],houses:[[2.4,.56,.765,2.1]],
   plan:{rake:1.8,transom:1,stern:.78,deckColour:[.16,.17,.172],guns:{...shields,j10t:'j10'},light:[[.345,2.2,0,70,'203'],[.6,1.3,5.7,110,'203'],[.665,1.4,5.7,110,'20'],[.38,3,0,90,'20']],racks:[[.965,1,6]],throwers:[.83,.85,.87,.89,.91,.93].map(f=>[f,2.9])}})
+// The numbered escorts: one gun on the forecastle, one aft, and depth charges over the whole stern; type C with diesel engines, type D with a taller funnel for boilers
+const cd1=escort({L:67.5,B:8.4,deck:[5.6,4.6,2.9,2.7],step:.3,bridge:[.235,.32,2.4,2],funnels:[[.47,2.4,1.8,9.8,.3]],guns:[[.14,0,0,'j12k'],[.745,0,180,'j12k']],boats:[[.43,3,5.6]],houses:[[2.2,.54,.68,1.8]],
+  plan:{rake:1.6,transom:1,stern:.8,deckColour:[.16,.17,.172],guns:shields,light:[[.36,2.4,0,70,'203'],[.6,1.2,5,110,'203']],racks:[[.965,.9,6]],throwers:[.8,.83,.86,.89,.92,.94].map(f=>[f,2.6])}})
+const cd2=escort({L:69.5,B:8.6,deck:[5.7,4.7,3,2.8],step:.3,bridge:[.235,.32,2.4,2],funnels:[[.485,3,2.3,11.6,.3]],guns:[[.14,0,0,'j12k'],[.75,0,180,'j12k']],boats:[[.42,3.1,5.6]],houses:[[2.3,.55,.69,1.9]],
+  plan:{rake:1.6,transom:1,stern:.8,deckColour:[.16,.17,.172],guns:shields,light:[[.365,2.4,0,70,'203'],[.61,1.2,5.2,110,'203']],racks:[[.965,.9,6]],throwers:[.81,.84,.87,.9,.92,.94].map(f=>[f,2.7])}})
+// Minesweepers
+const w23=flotilla({L:76.2,B:8,deck:[5.2,4.4,2.6,2.5],step:.27,bridge:[.215,.28,2,1],late:1,paint:iron,banks:[],funnels:[[.4,2.6,1.9,10.6,.4],[.51,2.6,1.9,10.2,.4]],guns:guns([[.13,0,0],[.75,0,180]],'j12k'),masts:[[.3,20],[.66,15]],boats:[[.455,2.9,5.6]],houses:[[2.2,.36,.58,1.7]],
+  plan:{deckColour:linoleum,guns:shields,light:[[.62,1.2,0,110,'202']],racks:[[.965,1.4,2.6]]}})
+const w41=flotilla({L:72.5,B:7.85,deck:[5.4,4.5,2.6,2.5],step:.3,bridge:[.225,.295,2.1,2],late:1,paint:iron,banks:[],funnels:[[.46,3,2,10.6,.5]],guns:guns([[.145,0,0],[.76,0,180]],'j12k'),masts:[[.32,20],[.65,14]],boats:[[.42,2.9,5.6],[.53,2.9,5]],houses:[[2.2,.38,.66,1.7]],
+  plan:{rake:2.4,deckColour:linoleum,guns:shields,light:[[.575,1.2,4.8,110,'203'],[.35,2.2,0,80,'20']],racks:[[.965,1.5,3]],throwers:[[.88,2]]}})
 
 /** Name: [class, deck plan] */
-export const boats={akatsuki32,asashio37,shiratsuyu36,hatsuharu33,minekaze20,kamikaze23,mutsuki26,wakatake22,isokaze17,kaba15,matsu44,chidori34,otori36,shimushu40,mikura43,ukuru44}
+export const boats={cd1,cd2,w23,w41,akatsuki32,asashio37,shiratsuyu36,hatsuharu33,minekaze20,kamikaze23,mutsuki26,wakatake22,isokaze17,kaba15,matsu44,chidori34,otori36,shimushu40,mikura43,ukuru44}

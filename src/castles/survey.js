@@ -61,7 +61,7 @@ export function measured(k,ground,data,{parts=[],without,...style}){
   for(const [b,own] of styled)b.skip=own.skip
   if(without)for(const b of data)if(b.foot.some(r=>within(without,...r[0])))b.skip=true
   for(const b of data){
-    const s={...style,...styled.get(b),windows:styled.get(b)?.windows===null?null:{...style.windows,...styled.get(b)?.windows}}
+    const s={...style,...styled.get(b),windows:(styled.get(b)||{windows:style.windows}).windows===null?null:{...style.windows,...styled.get(b)?.windows}}
     if(b.skip)continue
     // A long and narrow outline is a wall around a court, not a house.
     const edge=b.foot.reduce((n,r)=>n+r.reduce((m,p,i)=>m+Math.hypot(p[0]-r.at(i-1)[0],p[1]-r.at(i-1)[1]),0),0),size=b.foot.reduce((n,r)=>n+Math.abs(area(r)),0)
