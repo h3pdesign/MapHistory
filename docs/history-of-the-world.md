@@ -117,6 +117,20 @@ Paris opens with the link `#paris-3d` and shows the years 1610 to 1789, first 17
 
 `src/paris3d.js` describes the city, `src/europeanModels.js` holds churches, palaces and forts, and `src/cityTown.js` reads the houses and draws the fields. `scripts/city3d.py paris` makes the ground and `scripts/cityhouses.py` the houses and trees (`paris-town.json` and `paris-town.dem`). Another European city can use all of it with `town`, `fields` and `labels:'light'`.
 
+### Dresden in 3D
+
+Dresden opens with the link `#dresden-city-3d`, because `#dresden-3d` belongs to the battle of 1813. It shows the years 1750 to 1944, first 1930, so the city before its destruction in February 1945. Unlike Paris it changes much within its years: ramparts fall, Semper builds two theatres, suburbs and railways grow.
+
+- **From the plan:** outlines, names and years of buildings, ramparts, moats, streets, railways and bridges. `data/plans/dresden-town.txt` adds what only the 3D view needs: buildings that the plan only names, gardens, meadows, rows of trees, and 1,070 blocks of houses.
+- **From the survey of about 1781:** the ground that was built on, taken from the red areas of the [Meilenblätter](https://kosm.geoinformation.htw-dresden.de/). Houses stand along its edges; how the ground was divided is a guess.
+- **From OpenStreetMap through Overture:** the houses outside the destroyed quarters, as they stand today, without large halls and slabs. Some are younger than 1944.
+- **Heights with a source:** Frauenkirche ([Frauenkirche Dresden](https://www.frauenkirche-dresden.de/statistical-data)), Hofkirche ([Structurae](https://structurae.net/en/structures/holy-trinity-cathedral)), tower of the palace, Kreuzkirche and Dreikönigskirche ([city of Dresden](https://www.dresden.de/de/tourismus/sehen/sehenswuerdigkeiten/aussichtspunkte.php)), New Town Hall ([city of Dresden](https://www.dresden.de/media/pdf/presseamt/rathausturm_dt.pdf)). Others are estimates, many near the heights in OpenStreetMap.
+- **Invented:** houses in the quarters that burned in 1945, along the streets, and in which year each house came; trees, fields, and the soot on the sandstone from 1850 on.
+- **Weak points:** shapes before a rebuilding are mostly those of after it (palace before 1889, Albertinum, Japanese Palace); the bridges have the same arches in all years, though the Augustus Bridge of 1731 had 17 and that of 1910 has nine; churches of the 19th century follow a common pattern.
+- **Ground:** Copernicus GLO-30 without the buildings of today, with the river at 104.5 metres.
+
+`src/dresden3d.js` describes the city and `src/saxonModels.js` draws its great buildings. `scripts/city3d.py dresden` makes the ground and `scripts/cityhouses.py` the houses; a city with `timed` clears and frees the ground of its houses as buildings come and go.
+
 More cities of Europe, from their beginnings to today:
 
 - **Versailles** (from 1624, usual year 1715): the palace, gardens, Trianons and town in about 300 parts. Buttons lead to the palace, the groves, the Trianons, the Queen's Hamlet and the town.

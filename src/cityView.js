@@ -403,7 +403,7 @@ function geometry(mesh,keep){
 }
 
 /** The models, sights and years of a city. */
-export const cityFile=async id=>(await ({rome:()=>import('./rome3d.js'),paris:()=>import('./paris3d.js'),athens:()=>import('./athens3d.js')})[id]())[id+'3d']
+export const cityFile=async id=>(await ({rome:()=>import('./rome3d.js'),paris:()=>import('./paris3d.js'),athens:()=>import('./athens3d.js'),dresden:()=>import('./dresden3d.js')})[id]())[id+'3d']
 /**
  * Shows a city in 3D over the map in `host`. from is the place, scale and direction of the map, or null for the whole
  * city; setYear(year) moves the timeline, turned(degrees) reports how far the view is turned, ready() that it stands.
@@ -542,12 +542,12 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
   const ringOf=numbers=>{const r=line(numbers),a=r[0],b=r.at(-1);if(Math.hypot(a[0]-b[0],a[1]-b[1])<.2)r.pop();return r}
   for(const item of items){
     item.parts=areas(item.areas.map(ringOf).filter(r=>r.length>2));item.ways=item.lines.map(line);item.spot=place(...item.points)
-    const [kind,height,source,more={}]=city.models[item.name[0]]||usual[item.kind]||['none',0]
+    const [kind,height,source,more={}]=city.models[item.name[0]]||city.common?.[item.kind]||usual[item.kind]||['none',0]
     // A square with a colonnade in the plan gets one here too.
     item.model=item.kind==='a'&&item.parts[0]?.holes.length&&!height?{kind:'court',height:11}:{kind:item.parts.length?kind:'none',height,source}
     item.more=more.at?{...more,centre:place(...more.at)}:more
     if(town){
-      item.more={...more,slopes:town.roofs[item.name[0]]}
+      item.more={...item.more,slopes:town.roofs[item.name[0]]}
       if(more.dome)Object.assign(item.more,{centre:place(...more.dome),domeRadius:more.dome[2]})
       // Rank 9 is ground that is only painted.
       if(item.rank===9)item.model={kind:'none',height:0}
@@ -557,6 +557,15 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
   const river=items.find(i=>i.kind==='h'&&i.name[0]===(city.water??'Tiber')&&i.parts.length)
   // The river can have no name in the plan. Then the city gives it, with its place.
   if(river&&city.waterName)Object.assign(river,{name:city.waterName,spot:place(...city.waterAt)})
+  // Streets of today that cross the river where no bridge stood in these years.
+  if(city.timed&&river){
+    const wet=([x,z])=>river.parts.some(p=>inside(p.ring,x,z)),named=new RegExp(city.bridges)
+    for(const item of items)if(item.kind==='r'&&!named.test(item.name[0]))item.ways=item.ways.flatMap(way=>{
+      const parts=[[way[0]]]
+      way.slice(1).forEach((b,i)=>{const a=way[i];if([.25,.5,.75].some(t=>wet([a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])])))parts.push([b]);else parts.at(-1).push(b)})
+      return parts.filter(p=>p.length>1)
+    })
+  }
   const phone=Math.min(innerWidth,innerHeight)<700
 
   const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'}),canvas=renderer.domElement
@@ -659,6 +668,8 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
   const cleared=city.clear.map(([from,to,ink,ring,trees])=>[from,to,ink,ring.map(p=>place(...p)),trees])
   const clear=()=>cleared.filter(([from,to])=>from<=year()&&(to??Infinity)>=year())
 
+  const squares_=(city.paved||[]).map(([from,to,ink,ring])=>[from,to,ink,ring.map(p=>place(...p))]),paved=()=>squares_.filter(([from,to])=>from<=year()&&to>=year())
+
   // s: pixels of a metre. The sharp sheet starts at x0, z0 and gets kerbs and paving.
   function draw(paint,s,now,town_,x0=-x1,z0=-z1,near){
     const next=random(3),W=2*x1*s,H=2*z1*s
@@ -675,6 +686,9 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
     paint.lineJoin=paint.lineCap='round'
     const line_=(ways,ink,width)=>{trace(paint,s,ways,false);paint.strokeStyle=ink;paint.lineWidth=width*s;paint.stroke()}
     if(town_){fill([town_],'#c6b694');trace(paint,s,[town_]);paint.strokeStyle='#c6b694';paint.lineWidth=24*s;paint.globalAlpha=.6;paint.stroke();paint.globalAlpha=1}
+    // Yards, gardens and workshops where a city has grown, in place of fields.
+    if(city.timed)for(const item of now)if(item.kind==='g')fill(ringsOf(item),'#adaa7c')
+    for(const [,,ink,ring] of paved())fill([ring],ink)
     for(const [,,ink,ring] of clear())fill([ring],ink)
     if(town){
       // Trodden earth around the houses, which makes the streets between them.
@@ -693,11 +707,13 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
     for(const item of now)if(item.kind==='o'&&item.rank<9){fill(ringsOf(item),'#7f9a58');trace(paint,s,ringsOf(item));paint.strokeStyle='#b8a878';paint.lineWidth=3*s;paint.stroke()}
     if(river){fill(ringsOf(river),colours.water);trace(paint,s,ringsOf(river));paint.strokeStyle=town?'#c6b98f':'#8d8a5e';paint.lineWidth=(town?16:5)*s;paint.stroke();if(town)fill(ringsOf(river),colours.river)}
     for(const item of now)if(item.kind==='h'&&item!==river&&item.rank<9)fill(ringsOf(item),town?colours.river:colours.water)
+    if(town)for(const item of now)if(item.kind==='e'){line_(item.ways,'#94876f',7);line_(item.ways,'#5f564a',near?1.5:2.6);if(near)line_(item.ways,'#94876f',1.2)}
     for(const item of now)if(item.kind==='q'&&streams[item.name[0]]){const w=streams[item.name[0]];line_(item.ways,'#8d8a5e',w+5);line_(item.ways,'#6d9190',w)}
     const roads=now.filter(i=>i.kind==='r'&&!i.bridge)
     for(const item of roads)line_(item.ways,'#9a8963',wide(item.rank)+(near?1.6:2.5))
     // Raised walks on both sides of a roadway of dark stone. From afar both blend into one tone.
     for(const item of roads)line_(item.ways,near?'#ddd0b0':'#c9bda2',wide(item.rank)+(near?1:0))
+    if(city.timed&&river){fill(ringsOf(river),colours.river);line_(ringsOf(river).map(r=>[...r,r[0]]),colours.river,7)}
     if(near){
       const inView=(x,z)=>x>x0-3&&z>z0-3&&(x-x0)*s<paint.canvas.width+3*s&&(z-z0)*s<paint.canvas.height+3*s
       for(const item of roads)line_(item.ways,'#80755f',wide(item.rank)*.7+.5)

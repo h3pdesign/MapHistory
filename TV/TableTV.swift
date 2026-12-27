@@ -91,7 +91,7 @@ struct TableShot: @unchecked Sendable {
 
     init(_ table:ScienceData.Table) {
         self.table=table
-        stand=["invention","animal","body","life"].contains(table.kind) ? ShipStand.invention():nil
+        stand=["invention","object","animal","body","life"].contains(table.kind) ? ShipStand.invention():nil
         shape=table.staged ? 320.0/480:Self.high/Self.wide
     }
     func open(_ tr:Lang) {
@@ -181,7 +181,7 @@ struct TableTV: View {
     var body: some View {
         let tr=Lang(de:de)
         Group {
-            let list=start.kind=="invention" ? ScienceData.inventions:start.kind=="lab" || start.kind=="exhibit" ? ScienceData.shared?.tables ?? []:ScienceData.biology
+            let list=start.kind=="invention" ? ScienceData.inventions:start.kind=="object" ? ScienceData.objects:start.kind=="lab" || start.kind=="exhibit" ? ScienceData.shared?.tables ?? []:ScienceData.biology
             if let data=ScienceData.shared,let i=list.firstIndex(where:{ $0.kind==start.kind && $0.id==start.id }) {
                 let table=list[i],near=list.filter { $0.halls[0]==table.halls[0] },at=near.firstIndex { $0.kind==table.kind && $0.id==table.id } ?? 0
                 TablePage(table:table,data:data,place:(at,near.count),tr:tr) { way in
@@ -251,6 +251,7 @@ struct TablePage: View {
                                 .buttonStyle(.tv).focused($focused,equals:-1).accessibilityIdentifier("tablePoint")
                         }
                         if let text=table.text,model.state.told != tr(text) {Text(tr(text)).font(.system(size:24)).lineSpacing(5).fixedSize(horizontal:false,vertical:true).padding(.top,8).accessibilityIdentifier("tableText")}
+                        if let links=table.links {MuseumLinks(links:links,tr:tr)}
                         if !above,let told=model.state.told,!told.isEmpty,told != tr(table.ask) {Text(told).font(.system(size:24)).lineSpacing(4).fixedSize(horizontal:false,vertical:true).padding(.top,8).accessibilityIdentifier("tableTold")}
                         if let note=table.note {Text(tr(note)).font(.system(size:20)).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)}
                     }.padding(14).frame(maxWidth:.infinity,alignment:.leading)
@@ -262,13 +263,17 @@ struct TablePage: View {
             }
         }
         .padding(.horizontal,90).padding(.top,50).frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.topLeading)
-        .onAppear {model.open(tr);Music.shared.set(.init(area:ScienceData.area,from:1700,to:1800))}
+        .onAppear {model.open(tr);Music.shared.set(table.kind=="object" ? .init(area:"N",from:1800,to:1815):.init(area:ScienceData.area,from:1700,to:1800))}
         .onDisappear {model.close()}
         .onChange(of:tr.de) {model.open(tr)}
         .onFrame(full:steering) { dt,input in model.tick(dt,input) }
         .onChange(of:model.state.controls==nil) { _,none in
             // The first thing to use takes the focus once it is there.
             if !none,focused==nil {focused=model.state.controls?.first.map { $0.keys?.first?.key ?? $0.key }}
+        }
+        .onChange(of:model.stand?.parts==nil) { _,none in
+            // An object that is only turned has no controls.
+            if !none,table.kind=="object",focused==nil,model.state.controls?.isEmpty != false {focused = -2}
         }
         .alert(writing.flatMap { w in model.state.controls?.first { $0.key==w.key }?.name } ?? "",isPresented:Binding(get:{writing != nil},set:{ if !$0 {writing=nil} })) {
             TextField("",text:Binding(get:{writing?.text ?? ""},set:{writing?.text=$0}))
