@@ -60,9 +60,9 @@ if(!tables&&!onlyParts)for(const {id} of chosen){
     page.on('pageerror',e=>console.error(e.message))
     await page.goto(base+'blank-castle')
     const url=await page.evaluate(async([id,bare])=>{
-      const [{castleStage},{castles3d}]=await Promise.all([import('/src/castles/view.js'),import('/src/castles/index.js')]),castle=await castles3d.find(c=>c.id===id).load()
+      const [{castleStage},{castles3d}]=await Promise.all([import('/src/castles/view.js'),import('/src/castles/index.js')]),castle=await castles3d.find(c=>c.id===id).load(),far=bare?null:await (await import('/src/castles/beyond.js')).beyond(castle)
       Object.defineProperty(window,'devicePixelRatio',{value:2})
-      const stage=castleStage(document.querySelector('#stage'),castle,await (await fetch(`/castles/${id}.dem`)).arrayBuffer())
+      const stage=castleStage(document.querySelector('#stage'),castle,await (await fetch(`/castles/${id}.dem`)).arrayBuffer(),{beyond:far})
       stage.show(false);stage.look(bare?castle.mini.view:castle.cover||castle.home,true)
       bare?stage.bare(castle.mini.foot):stage.paint()
       // Drawn at double size and made smaller, for smooth edges. The small castle is cut to its outline and gets a dark rim.

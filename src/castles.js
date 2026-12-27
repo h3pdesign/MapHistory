@@ -7,6 +7,7 @@ import {leaving} from './trail.js'
 import {closeButton} from './closeDetail.js'
 import {fetch} from './files.js'
 import {app} from './app.js'
+import {alpine,beyond} from './castles/beyond.js'
 import {castles3d} from './castles/index.js'
 import {hallOf,halls,parts,placeOf} from './castles/halls.js'
 import {exhibit,hall,hallPlan,museumNav} from './museum.js'
@@ -207,7 +208,7 @@ export function createCastles(leave){
   function tellPart(item){
     told.hidden=!item
     if(!item)return
-    told.replaceChildren(label(button('castleShut',()=>{stage.select(null);told.hidden=true},icon(X)),t('Close','Schließen')),make('strong','',of(item.name)),item.text&&make('p','',of(item.text)))
+    told.replaceChildren(label(button('castleShut',()=>{stage.select(null);told.hidden=true},icon(X)),t('Close','Schließen')),make('strong','',of(item.name)),item.text&&make('p','',of(item.text)),...item.castle?[make('div','castleActions',button('',()=>{leaving();show(item.castle)},t('Open this castle','Diese Burg öffnen')))]:[])
   }
 
   const outward=([text,href])=>Object.assign(make('a','',text,icon(ArrowUpRight)),{href,target:'_blank',rel:'noopener'})
@@ -233,7 +234,7 @@ export function createCastles(leave){
       castle?.cuts.length&&make('div','castleSights',...castle.cuts.map(c=>button('',()=>{shown();setCut(c)},icon(Scissors),of(c[0])))),
       castle?.story&&make('div','castleStory',...castle.story.map(p=>make('p','',of(p)))),
       make('div','castleActions',button('',()=>openLink('#history?area=ã'),icon(Globe),t('Castles on the map','Burgen auf der Karte')),...(castle?.themes||[]).map(([area,name])=>button('',()=>openLink('#history?area='+area),icon(MapIcon),of(name)))),
-      castle&&make('details','',make('summary','',t('How exact is this?','Wie genau ist das?')),make('p','',of(castle.about)),make('p','',castle.survey?t('Beyond the garden the land follows the Copernicus elevation model; its fields and trees are made up.','Jenseits des Gartens folgt das Land dem Höhenmodell Copernicus, Felder und Bäume darauf sind erfunden.'):t('The land around follows the Copernicus elevation model. Its fields, trees and rocks are made up, and so are colours, people and tents.','Das Land ringsum folgt dem Höhenmodell Copernicus. Felder, Bäume und Felsen darauf sind erfunden, ebenso Farben, Menschen und Zelte.')),make('p','',t('The sun stands where it can stand at that hour in the course of the year. The lamps at the walls and the lit windows are made up.','Die Sonne steht dort, wo sie zu dieser Stunde im Lauf des Jahres stehen kann. Die Lampen an den Mauern und die hellen Fenster sind erfunden.')),make('p','castleSources',t('Sources: ','Quellen: '),...castle.sources.flatMap((s,i)=>[i?', ':'',outward(s)]))),
+      castle&&make('details','',make('summary','',t('How exact is this?','Wie genau ist das?')),make('p','',of(castle.about)),make('p','',alpine[entry.id]?t('Mountains, valleys and lakes out to 70 km have their measured heights, from the Copernicus elevation model. Woods, meadows, rock, snow and water lie where satellite pictures of 2021 show them; single trees and the fine drawing of the rock are made up.','Berge, Täler und Seen bis in 70 km Entfernung haben ihre gemessenen Höhen, aus dem Höhenmodell Copernicus. Wald, Wiesen, Fels, Schnee und Wasser liegen dort, wo Satellitenbilder von 2021 sie zeigen; einzelne Bäume und die feine Zeichnung der Felsen sind erfunden.'):castle.survey?t('Beyond the garden the land follows the Copernicus elevation model; its fields and trees are made up.','Jenseits des Gartens folgt das Land dem Höhenmodell Copernicus, Felder und Bäume darauf sind erfunden.'):t('The land around follows the Copernicus elevation model. Its fields, trees and rocks are made up, and so are colours, people and tents.','Das Land ringsum folgt dem Höhenmodell Copernicus. Felder, Bäume und Felsen darauf sind erfunden, ebenso Farben, Menschen und Zelte.')),make('p','',t('The sun stands where it can stand at that hour in the course of the year. The lamps at the walls and the lit windows are made up.','Die Sonne steht dort, wo sie zu dieser Stunde im Lauf des Jahres stehen kann. Die Lampen an den Mauern und die hellen Fenster sind erfunden.')),make('p','castleSources',t('Sources: ','Quellen: '),...[...castle.sources,...alpine[entry.id]?[['ESA WorldCover 2021, contains modified Copernicus Sentinel data, CC BY 4.0','https://esa-worldcover.org/'],['Copernicus DEM GLO-30, DLR e.V. and Airbus Defence and Space','https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM']]:[]].flatMap((s,i)=>[i?', ':'',outward(s)]))),
       others.length&&make('h3','',t('Next in this hall','Als Nächstes in diesem Saal')),
       others.length&&make('div','castleTiles',...others.map(c=>button('',()=>{leaving();show(c)},Object.assign(new Image(),{src:c.picture,alt:'',loading:'lazy'}),make('strong','',of(c.name)),make('small','',of(c.place))))),
       make('div','castleActions',button('',()=>{leaving();gallery(room.id)},icon(Landmark),t(`Hall ${room.number}: `,`Saal ${room.number}: `)+of(room.title)),button('',()=>{leaving();gallery()},icon(LayoutGrid),t('All castles','Alle Burgen')))].filter(Boolean))
@@ -258,12 +259,15 @@ export function createCastles(leave){
       story();page.scrollTop=0
       const [made,buffer,{castleStage},spot]=await Promise.all([entry.load(),fetch(`./castles/${entry.id}.dem`).then(r=>{if(!r.ok)throw Error(t('The land could not be loaded.','Das Gelände konnte nicht geladen werden.'));return r.arrayBuffer()}),import('./castles/view.js'),import('./castleNear.js').then(m=>m.castleOnMap(next.id)).catch(console.warn)])
       if(mine!==asked||!el.open)return
+      // Without what lies beyond, the castle still stands on its own land.
+      const far=await beyond(made).catch(console.warn)
+      if(mine!==asked||!el.open)return
       castle=made;onMap=spot;year=castle.stages.some(s=>s[0]===at)?at:castle.usual
       story();drawTimes();tell()
       await new Promise(done=>setTimeout(done,30))
       if(mine!==asked||!el.open)return
       try{
-        stage=castleStage(view,castle,buffer,{small:innerWidth<=900,onPick:tellPart,onMove:placeNames})
+        stage=castleStage(view,castle,buffer,{small:innerWidth<=900,onPick:tellPart,onMove:placeNames,beyond:far})
         stage.canvas.setAttribute('aria-label',t(`Model of ${castle.name[0]}. Drag to turn, two fingers or the wheel to come closer.`,`Modell von ${castle.name[1]}. Ziehen zum Drehen, zwei Finger oder Mausrad für nah und fern.`))
         stage.setYear(year);stage.setTime(light);wait.hidden=true;view.style.backgroundImage=''
         drawSwitches();drawLights();drawNames()

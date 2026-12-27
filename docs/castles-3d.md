@@ -84,6 +84,15 @@ The mapping agency IGN gives heights of the ground and of every surface by laser
 - Water (`WATER`, `sea`) mirrors the castle: the largest level surface of it is drawn a second time from below. Phones only mirror the sky.
 - Everything added to the paint after the light (`shine`, `glowing`) is not on Apple TV yet. There `glaze` mixes in a fixed colour.
 
+## Mountains and castles in the distance
+
+`src/castles/beyond.js` holds what lies beyond the land of a castle. It loads with the castles named there and with no other, about 0.5 MB each.
+
+- **Mountains.** `alpine` names the castles with the real Alps around them out to 70 km. To add one, write its id there (`own:true` if it draws woods and town itself, as those with `inValley` do), then run `python3 scripts/castle_alps.py ID`, about a minute. It works anywhere, not only in the Alps. Heights come from Copernicus GLO-30, sunk with the curve of the Earth. Woods, meadows, rock, snow and water come from ESA WorldCover and its Sentinel-2 pictures of 2021. The castle keeps its own land up to 260 m (`from`), then the measured one takes over. Trees stand where the pictures show woods, up to 1.4 km; how they stand there is made up.
+- **Castles in sight.** `inSight` pairs castles, each with the first year it stood as drawn. Both need mountains and may lie at most 1.1 km apart to the north and to the east. The other castle is built from its own file and its own survey, without rooms and small trimmings, and stands on its own ground. It has a name, tells about itself when tapped, and opens from there.
+- Further away than that, a castle needs finer land around it than the far mountains have. Pairs that would profit, with their distance in metres: Pfalzgrafenstein and Gutenfels 512, Drachenfels and Drachenburg 489, Mouse Tower and Ehrenfels 381, Lahneck and Martinsburg 1098, Pena and the Castle of the Moors 558, Pena and Sintra 1115, Stolzenfels and Martinsburg 1142, Rheinfels and Katz 1372, Stolzenfels and Lahneck 1476, Beynac and Castelnaud 2711, and the palaces of Potsdam.
+- The Apple TV app shows neither yet.
+
 ## Trees
 
 `tree(x,z,{h,kind,ink})` in `props.js` and `pine` in `southern.js` plant the standard trees. Use them and don't build trees from cones. `kind` is `round` or `crown` (oak, linden, beech, or a fruit tree below 5 m, chosen by the place), `bush`, `cypress`, `fir`, `spruce`; `src/trees.js` holds the models and draws them.
@@ -98,7 +107,7 @@ The Apple TV app builds the castles with this same code (`src/tv/castles.js`), s
 
 ## Credits
 
-The office of the state stands in `sources` by itself: Bavaria CC BY 4.0, Mecklenburg-Vorpommern CC BY 4.0, Baden-Württemberg, Brandenburg, Rhineland-Palatinate and Saxony Datenlizenz Deutschland Namensnennung 2.0. Switzerland: name swisstopo. Czechia (ČÚZK) and Austria (BEV): CC BY 4.0. Scottish Public Sector LiDAR: Open Government Licence v3.0, except the point clouds of phase 2, which are non-commercial and not used. Welsh Government LiDAR 2020-2023: Open Government Licence v3.0. France: IGN, LiDAR HD, BD TOPO and BD ORTHO, Licence Ouverte 2.0.
+The office of the state stands in `sources` by itself: Bavaria CC BY 4.0, Mecklenburg-Vorpommern CC BY 4.0, Baden-Württemberg, Brandenburg, Rhineland-Palatinate and Saxony Datenlizenz Deutschland Namensnennung 2.0. Switzerland: name swisstopo. Czechia (ČÚZK) and Austria (BEV): CC BY 4.0. ESA WorldCover 2021 (contains modified Copernicus Sentinel data): CC BY 4.0. Scottish Public Sector LiDAR: Open Government Licence v3.0, except the point clouds of phase 2, which are non-commercial and not used. Welsh Government LiDAR 2020-2023: Open Government Licence v3.0. France: IGN, LiDAR HD, BD TOPO and BD ORTHO, Licence Ouverte 2.0.
 
 ## A town below a castle
 
