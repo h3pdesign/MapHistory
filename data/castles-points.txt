@@ -9,3 +9,4 @@ valkhof 5.8703 51.848 nijmegen
 montoire 0.8572 47.75
 orangerieschloss 13.0298 52.4053 potsdam
 marmorpalais 13.0699 52.4123 potsdam
+charlottenhof 13.0257 52.3962 potsdam
