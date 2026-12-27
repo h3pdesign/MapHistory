@@ -2,6 +2,7 @@ import {landKit} from './kit.js'
 import {gunKit,looks} from './gunKit.js'
 import {gunFit} from './gunFit.js'
 import {guns} from './guns.js'
+import {start} from '../partMarks.js'
 
 // The steel guns of guns.js as they are seen from near in the register. The measures come from there, what only one gun has from gunFit.js, and the parts from gunKit.js.
 const {dark,steel,wood,canvas}=looks
@@ -12,6 +13,7 @@ export function fineGun(id,fine=1){
   const R=(g.wheel||0)/2,half=(g.track||1.5)/2,H=g.high,cal=g.cal,L=g.barrel,T=g.trail,b=-L*g.back,m=b+L,u=cal*(f.u||1),old=g.tyre==='wood',side=f.side||cal*1.5+.06,axle=f.axle||0,sizes=Math.min(1,Math.max(.62,H))
   const ctx={k,kit,P,g,f,R,half,H,cal,L,T,b,m,u,side,sizes}
 
+  start('barrel')
   // Barrel, breech, cradle and the cylinders that take the recoil
   const low={kind:'box',r:.78,w:1.15,front:.62,y:1,...f.low},lr=low.r*cal,top=-low.y*cal,front=b+L*low.front,highs=f.highs||(['above','both'].includes(g.recoil)?[{r:.62,front:.55}]:[])
   function gun(){
@@ -37,6 +39,7 @@ export function fineGun(id,fine=1){
       crisp([[x1-cal*.12,0],[x1-cal*.12,r*.6],[x1,r*.94],[x1+cal*.1,r],[x2-cal*.4,r],[x2-cal*.4,r*1.1],[x2,r*1.1],[x2+cal*.08,r*.85],[x2+cal*.08,0]],P,{centre:[0,y,z],n:26});crisp([[x2+cal*.08,r*.42],[x2+cal*.34,r*.38],[x2+cal*.34,0]],dark,{centre:[0,y,z],n:14});crown(x2+cal*.08,r*.68,6,cal*.05,dark,1,[y,z])
       for(const q of h.bands||[.22,.8]){const x=x1+(x2-x1)*q;crisp([[x-cal*.22,r*1.02],[x-cal*.22,r*1.12],[x+cal*.22,r*1.12],[x+cal*.22,r*1.02]],P,{centre:[0,y,z],n:26});if(!h.free){crisp([[x-cal*.22,cal*.9],[x-cal*.22,cal*1.14],[x+cal*.22,cal*1.14],[x+cal*.22,cal*.9]],P,{n:30});box([x,(h.y??1.06)*cal*.96,z*.7],[cal*.44,cal*.42,r*1.5],P);for(const s of [-1,1])hex([x,cal*.98,z*.7+s*r*.85],[0,1,0],cal*.09,dark,cal*.16)}}
     }
+    start('carriage')
     // Trunnions, and the toothed arc by which the barrel is raised
     const ty=top*.55;bar([0,ty,-side-.055],[0,ty,side+.055],cal*.4+.012,steel,cal*.4+.012,20)
     if(f.arc!==false){const r=Math.min(H-R*.55,H*.46),n=16,a0=f.arc?.[0]??-2.25,a1=f.arc?.[1]??-1.25,teeth=Array.from({length:n*2+1},(_,i)=>{const a=a0+(a1-a0)*i/(n*2),q=r+(i%2?0:.014);return [Math.cos(a)*q,Math.sin(a)*q]});at([0,ty,-side*.45],[],()=>sheet([...teeth,...kit.circle(r-.055,10,0,0,a0,a1).toReversed()],.022,dark));for(const a of [a0,a1])bar([Math.cos(a)*(r-.05),ty+Math.sin(a)*(r-.05),-side*.4],[Math.cos(a)*r*.35,top-lr,-side*.35],.013,P,.013,8)}
@@ -45,6 +48,7 @@ export function fineGun(id,fine=1){
   at([0,H,0],[0,0,g.tilt],gun)
 
   if(f.build){f.build(ctx);return k.made(f.scale||1.4)}
+  start('wheel')
   // Axle and wheels
   const w={kind:old?'wood':g.tyre==='steel'?'holes':'air',w:old?.066:g.tyre==='steel'?.1:.19*Math.min(1,R/.5),r:R,...g.tyre==='twin'?{twin:true}:{},...f.wheel}
   for(const x of g.axles?[-g.axles,g.axles]:[axle]){
@@ -55,6 +59,7 @@ export function fineGun(id,fine=1){
   }
   if(g.axles)for(const s of [-1,1])girder([[g.axles+.22,R+.15,R-.03,s*half*.55],[-g.axles-.22,R+.15,R-.03,s*half*.55]],.09,P)
 
+  start('carriage')
   // Cheeks that hold the trunnions, with ribs and caps
   const ty=top*.55,foot=R+(old?.02:.06),cheek=f.cheek||[[.26,foot],[.13,H+ty-.05],[.09,H+ty+cal*.4+.05],[-.09,H+ty+cal*.4+.05],[-.15,H+ty-.05],[-.4,foot],[-.4,foot-.13],[.26,foot-.13]]
   for(const s of [-1,1]){
@@ -65,6 +70,7 @@ export function fineGun(id,fine=1){
   box([-.07,foot-.06,0],[.56,.13,side*2],P)
   if(!old)crisp([[0,side*.95],[.05,side*.95],[.05,side*.7],[.1,side*.7]],P,{centre:[-.07,foot-.2,0],turn:[0,0,Math.PI/2],n:28})
 
+  start('trail')
   // Trail
   const t={kind:g.mount==='split'?'split':g.mount==='pole'?'pole':'box',h:.2,t:.05,spread:.32,...f.trail}
   function spade(x,z,wide,{deep=.2,s=0}={}){
@@ -101,6 +107,7 @@ export function fineGun(id,fine=1){
     }
   }
 
+  start('gunshield')
   // Shield: rows [height, x, half width, half width of the opening], each a bend or a corner. The part between two rows is flat.
   function plates(rows,windows=[],{thick=.008,off=0}={}){
     for(let i=1;i<rows.length;i++){
@@ -129,6 +136,7 @@ export function fineGun(id,fine=1){
     const mid=rows[Math.min(2,rows.length-1)],up=rows.at(-2);for(const s of [-1,1]){bar([up[1]-.012,up[0]-.06,s*up[2]*.62],[-.3,foot+.02,s*(side+.02)],.013,P,.013,8);bar([mid[1]-.012,mid[0],s*mid[2]*.75],[-.05,foot+.02,s*(side+.02)],.012,P,.012,8);for(const q of [.45,.88])for(let i=1;i<rows.length;i++){const [A,B]=[rows[i-1],rows[i]],z=s*mid[2]*q;if(Math.abs(z)<A[2]-.02&&Math.abs(z)<B[2]-.02&&Math.abs(z)>Math.max(A[3]||0,B[3]||0)+.02)frame([A[1]-.018,A[0],z],[B[1]-A[1],B[0]-A[0],0],[-1,0,0],()=>box([Math.hypot(B[1]-A[1],B[0]-A[0])/2,.008,0],[Math.hypot(B[1]-A[1],B[0]-A[0]),.022,.03],P))}}
   }
 
+  start('scope')
   // The wheels for laying, the sight, seats
   if(f.laying!==false){
     const z=-side-.13,q=sizes;hand([-.34*q,H-.16*q,z],.095*q+.02,'z',{s:-1,spokes:old?5:4});bar([-.34*q,H-.16*q,z],[-.34*q,H-.16*q,-side*.4],.014,dark,.014,8);pad([-.33*q,H-.16*q,-side-.035],[.13*q,.15*q,.07],P,[],.015)
@@ -137,10 +145,12 @@ export function fineGun(id,fine=1){
   }
   const sy=H+(f.sightY??.02);if(f.sight==='scope'){bar([-.2,sy-.05,-side-.03],[-.2,H-.12,-side-.03],.016,dark);scope([-.3,sy+.06,-side-.05],.4*sizes+.06)}else if(f.sight!==false){bar([-.14,H-.12,-side-.045],[-.14,sy+.1,-side-.045],.018,dark,.018,10);box([-.12,sy+.02,-side-.03],[.1,.14,.035],P);panorama([-.14,sy+.12,-side-.05],sizes)}
   if(f.seats)for(const s of [].concat(f.seats)){const [x,y,z]=Array.isArray(s)?s:[-.85,R+.2,s*(side+.24)];seat([x,y,z],[x+.16,y-.16,Math.sign(z)*side])}
+  start('carriage')
   // Struts that carry the weight of a long barrel, [x, y, X, Y, z, radius]: a housing and a rod
   for(const [x,y,X,Y,z,r] of f.struts||[])for(const s of [-1,1]){const [a,c]=y>Y?[[x,y],[X,Y]]:[[X,Y],[x,y]],p=q=>[a[0]+(c[0]-a[0])*q,a[1]+(c[1]-a[1])*q,s*z];if(s>0)bar([c[0],c[1],-z],[c[0],c[1],z],r*.5,P,r*.5,14);bar(p(0),p(.74),r,P,r,20);for(const q of [.02,.7])bar(p(q),p(q+.05),r*1.12,P,r*1.12,20);bar(p(.74),p(1),r*.6,steel,r*.6,14);for(const q of [0,1])bar([...p(q).slice(0,2),s*z-r],[...p(q).slice(0,2),s*z+r],r*.6,dark,r*.6,12)}
 
   f.extra?.(ctx)
+  start('ammo')
   // Ammunition on the ground behind the right wheel
   if(f.ammo!==false){
     const a={n:4,long:cal*(f.ammo?.cased===false?4.2:7),part:.6,...f.ammo},z=a.z??half+.34+cal,x0=a.x??-T*.3-.2

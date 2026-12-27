@@ -1,4 +1,296 @@
 # Ships by class: Japan. For sisters that share type, size, crew and guns. Format as in data/kriegsmarine.txt, and besides:
 # ! country flag                    what the classes below belong to, may stand several times
 # + word | English | Deutsch        one more word for what became of a ship, beside `ends` in scripts/ships.mjs
+# > class ships                     the ships of 3D battles that stand in the register as this finer class
 # The keys of sources and yards count for this file only; data/navies/japanese-history.txt names a source of this file as japanese-key.
+
+@nachi https://www.navypedia.org/ships/japan/jap_cr_nachi.htm Navypedia, Myōkō class
+@aoba https://www.navypedia.org/ships/japan/jap_cr_aoba.htm Navypedia, Aoba class
+@furu https://www.navypedia.org/ships/japan/jap_cr_furutaka.htm Navypedia, Furutaka class
+@takao https://www.navypedia.org/ships/japan/jap_cr_takao.htm Navypedia, Takao class
+@mogami https://www.navypedia.org/ships/japan/jap_cr_mogami.htm Navypedia, Mogami class
+@tenryu https://www.navypedia.org/ships/japan/jap_cr_tenryu.htm Navypedia, Tenryū class
+@kuma https://www.navypedia.org/ships/japan/jap_cr_kuma.htm Navypedia, Kuma class
+@nagara https://www.navypedia.org/ships/japan/jap_cr_nagara.htm Navypedia, Nagara class
+@yubari https://www.navypedia.org/ships/japan/jap_cr_yubari.htm Navypedia, Yūbari
+@agano https://www.navypedia.org/ships/japan/jap_cr_agano.htm Navypedia, Agano class
+@katori https://www.navypedia.org/ships/japan/jap_cr_katori.htm Navypedia, Katori class
+@chik https://www.navypedia.org/ships/japan/jap_cr_chikuma.htm Navypedia, Chikuma class
+@hiei https://www.navypedia.org/ships/japan/jap_bb_hiei.htm Navypedia, Hiei
+@sats https://www.navypedia.org/ships/japan/jap_bb_satsuma.htm Navypedia, Satsuma
+@aki https://www.navypedia.org/ships/japan/jap_bb_aki.htm Navypedia, Aki
+@kawa https://www.navypedia.org/ships/japan/jap_bb_kawachi.htm Navypedia, Kawachi class
+@ibuki https://www.navypedia.org/ships/japan/jap_cr_ibuki.htm Navypedia, Ibuki class
+@unryu https://www.navypedia.org/ships/japan/jap_cv_unryu.htm Navypedia, Unryū class
+@ryuho https://www.navypedia.org/ships/japan/jap_cv_ryuho.htm Navypedia, Ryūhō
+@taiyo https://www.navypedia.org/ships/japan/jap_cv_taiyo.htm Navypedia, Taiyō class
+@kaiyo https://www.navypedia.org/ships/japan/jap_cv_kaiyo.htm Navypedia, Kaiyō
+@miz https://www.navypedia.org/ships/japan/jap_aux_mizuho.htm Navypedia, Mizuho
+@nis https://www.navypedia.org/ships/japan/jap_aux_nisshin.htm Navypedia, Nisshin
+@akit https://www.navypedia.org/ships/japan/jap_aux_akitsushima.htm Navypedia, Akitsushima
+@waka https://www.navypedia.org/ships/japan/jap_aux_wakamiya.htm Navypedia, Wakamiya
+@haze https://hazegray.org/navhist/carriers/ijn_sea.htm Andrew Toppan, World Aircraft Carriers List, Japanese seaplane ships
+@tsuk https://warhistory.org/article/tsukuba-class War History, Tsukuba class
+@janac https://www.ibiblio.org/hyperwar/Japan/IJN/JANAC-Losses/ Joint Army-Navy Assessment Committee, Japanese Naval and Merchant Shipping Losses, 1947 (HyperWar)
+@oni https://archive.org/details/ONI222JTheJapaneseNavy US Office of Naval Intelligence, ONI 222-J, The Japanese Navy, 1945
+
+% yok | Yokosuka, naval yard | Yokosuka, Marinewerft
+% kure | Kure, naval yard | Kure, Marinewerft
+% sas | Sasebo, naval yard | Sasebo, Marinewerft
+% mai | Maizuru, naval yard | Maizuru, Marinewerft
+% nag | Nagasaki, Mitsubishi | Nagasaki, Mitsubishi
+% myo | Yokohama, Mitsubishi | Yokohama, Mitsubishi
+% mko | Kobe, Mitsubishi | Kobe, Mitsubishi
+% kob | Kobe, Kawasaki | Kobe, Kawasaki
+% ura | Uraga Dock | Uraga, Uraga Dock
+% ish | Tokyo, Ishikawajima | Tokio, Ishikawajima
+% dunc | Port Glasgow, Duncan | Port Glasgow, Duncan
+% wes | Bremen, Deschimag | Bremen, Deschimag
+% fuj | Osaka, Fujinagata | Osaka, Fujinagata
+
++ carrier | Sunk by carrier aircraft | Durch Trägerflugzeuge versenkt
++ hitsub | Torpedoed by a submarine, survived | Von einem U-Boot torpediert, überstanden
++ hithms | Badly damaged in battle | Im Gefecht schwer beschädigt
++ home | Took soldiers and settlers home until | Brachte Soldaten und Siedler heim bis
++ bikini | Sunk after the atomic bomb tests at Bikini | Nach den Atombombenversuchen von Bikini gesunken
++ refit | Rebuilt | Umgebaut
++ made | Became an aircraft carrier | Wurde Flugzeugträger
++ turned | Capsized at her moorings after air attacks | Nach Luftangriffen am Liegeplatz gekentert
++ tend | In service as a tender | Als Tender im Dienst
++ burnt | Blown up in harbour by accident | Im Hafen durch einen Unfall explodiert
++ bottom | Sunk at her moorings by aircraft | An ihrem Liegeplatz durch Flugzeuge versenkt
+
+! japan japan
+
+> nachi haguro myoko
+> atago chokai
+> mikuma suzuya kumano
+> mogami43 mogami
+> tone42 tone chikuma
+> kuma tama
+> natori nagara isuzu
+> agano2 noshiro yahagi
+> oyodo oyodo
+
+= cruiser | nachi | Myōkō-class heavy cruiser | Schwerer Kreuzer der Myōkō-Klasse | 203.8 x 20.7 | about 920 / etwa 920 | nachi
+rig Steam turbines, 130,000 hp, 33 knots | Dampfturbinen, 130.000 PS, 33 Knoten
+arms 10x20.3cm 5t2;8x12.7cm 4t2;16x61cm tt;3 planes
+? Ten heavy guns in five turrets on a ship of treaty size, bought with cramped quarters and more weight than was admitted. The four sisters fought from the Java Sea to the Strait of Malacca. | Zehn schwere Geschütze in fünf Türmen auf einem Schiff in Vertragsgröße, erkauft mit engen Quartieren und mehr Gewicht, als man zugab. Die vier Schwestern kämpften von der Javasee bis zur Straße von Malakka.
+Nachi | kure | 1927-06-15 | 1928-11-26 | carrier 1944-11-05
+Ashigara | kob | 1928-04-22 | 1929-08-20 | sub 1945-06-08
+
+= cruiser | atago | Takao-class heavy cruiser | Schwerer Kreuzer der Takao-Klasse | 203.8 x 20.7 | 773 | takao
+rig Steam turbines, 130,000 hp, 34 knots | Dampfturbinen, 130.000 PS, 34 Knoten
+arms 10x20.3cm 5t2;8x12.7cm 4t2;16x61cm tt;3 planes
+? The class with the great castle of a bridge, meant to lead the fleet at night. In October 1944 two American submarines put three of the four sisters out of the war within an hour. | Die Klasse mit der mächtigen Brückenburg, gebaut, um die Flotte bei Nacht zu führen. Im Oktober 1944 setzten zwei amerikanische U-Boote binnen einer Stunde drei der vier Schwestern außer Gefecht.
+Atago | kure | 1930-06-16 | 1932-03-30 | sub 1944-10-23
+
+= cruiser | maya | Takao-class heavy cruiser, rebuilt as an anti-aircraft cruiser | Schwerer Kreuzer der Takao-Klasse, umgebaut zum Flugabwehrkreuzer | 203.8 x 20.7 | 996 | takao
+rig Steam turbines, 130,000 hp, 34 knots | Dampfturbinen, 130.000 PS, 34 Knoten
+arms 8x20.3cm 4t2;12x12.7cm 6t2;16x61cm tt;3 planes
+? After bombs had hit her at Rabaul in 1943 she lost her third turret and took anti-aircraft guns in its place. | Nach Bombentreffern bei Rabaul 1943 verlor sie ihren dritten Turm und erhielt an seiner Stelle Flugabwehrgeschütze.
+Maya | kob | 1930-11-08 | 1932-06-30 | refit 1944-04, sub 1944-10-23
+
+= cruiser | mikuma | Mogami-class heavy cruiser | Schwerer Kreuzer der Mogami-Klasse | 200.6 x 20.2 | about 850 / etwa 850 | mogami
+rig Steam turbines, 152,000 hp, 35 knots | Dampfturbinen, 152.000 PS, 35 Knoten
+arms 10x20.3cm 5t2;8x12.7cm 4t2;12x61cm tt;3 planes
+? Built with fifteen 15.5 cm guns to count as light cruisers, then given heavy guns in 1939 and 1940. After the Battle of Midway the Mogami rammed the Mikuma in the dark, and carrier aircraft caught the damaged pair. | Mit fünfzehn 15,5-cm-Geschützen als leichte Kreuzer gebaut und 1939/40 mit schweren Geschützen versehen. Nach der Schlacht bei Midway rammte die Mogami im Dunkeln die Mikuma, und Trägerflugzeuge stellten das beschädigte Paar.
+Mikuma | nag | 1934-05-31 | 1935-08-29 | carrier 1942-06-06
+
+= cruiser | furutaka | Furutaka-class heavy cruiser | Schwerer Kreuzer der Furutaka-Klasse | 185.2 x 16.9 | 639 | furu
+rig Steam turbines, 33 knots | Dampfturbinen, 33 Knoten
+arms 6x20.3cm 3t2;4x12cm s;8x61cm tt;1 planes
+? The first Japanese cruisers with 20 cm guns, at first six single mountings, after the rebuilding of the 1930s three twin turrets. Both belonged to the squadron that sank four Allied cruisers off Savo in August 1942. The model shows them rebuilt. | Die ersten japanischen Kreuzer mit 20-cm-Geschützen, anfangs in sechs Einzeltürmen, nach dem Umbau der 1930er-Jahre in drei Doppeltürmen. Beide gehörten zu dem Geschwader, das im August 1942 vor Savo vier alliierte Kreuzer versenkte. Das Modell zeigt sie nach dem Umbau.
+Furutaka | nag | 1925-02-25 | 1926-03-31 | ships 1942-10-11
+Kako | kob | 1925-04-10 | 1926-07-20 | sub 1942-08-10
+
+= cruiser | aoba | Aoba-class heavy cruiser | Schwerer Kreuzer der Aoba-Klasse | 185.2 x 17.6 | 657 | aoba
+rig Steam turbines, 33 knots | Dampfturbinen, 33 Knoten
+arms 6x20.3cm 3t2;4x12cm s;8x61cm tt;2 planes
+? Half-sisters of the Furutaka, built with twin turrets from the start. The Aoba came home from one disaster after another and ended on the bottom of the harbour of Kure. | Halbschwestern der Furutaka, von Anfang an mit Doppeltürmen. Die Aoba kehrte aus einem Unglück nach dem anderen heim und endete auf dem Grund des Hafens von Kure.
+Aoba | nag | 1926-09-25 | 1927-09-20 | hithms 1942-10-11, hitsub 1944-10-23, bottom 1945-07-28
+Kinugasa | kob | 1926-10-24 | 1927-09-30 | carrier 1942-11-14
+
+= cruiser | tenryu | Tenryū-class light cruiser | Leichter Kreuzer der Tenryū-Klasse | 142.9 x 12.3 | 327 | tenryu
+rig Steam turbines, 51,000 hp, 33 knots | Dampfturbinen, 51.000 PS, 33 Knoten
+arms 4x14cm s;1x8cm aa;6x53.3cm tt
+? Large leaders for flotillas of destroyers, the first modern light cruisers of Japan. Old and slow by 1941, they still served at Wake, in New Guinea and in the Solomons. | Große Führungsschiffe für Zerstörerflottillen, die ersten modernen leichten Kreuzer Japans. 1941 alt und langsam, dienten sie noch vor Wake, Neuguinea und den Salomonen.
+Tenryū | yok | 1918-03-11 | 1919-11-20 | sub 1942-12-18
+Tatsuta | sas | 1918-05-29 | 1919-03-31 | sub 1944-03-13
+
+= cruiser | kuma | Kuma-class light cruiser | Leichter Kreuzer der Kuma-Klasse | 162.2 x 14.2 | 450 | kuma
+rig Steam turbines, 90,000 hp, 36 knots | Dampfturbinen, 90.000 PS, 36 Knoten
+arms 7x14cm s;8x53.3cm tt;1 planes
+? The first of fourteen cruisers of 5,500 tons that led the destroyers and submarines of the fleet from 1920 to the end of the war. | Die ersten von vierzehn Kreuzern mit 5500 Tonnen, die von 1920 bis zum Kriegsende die Zerstörer und U-Boote der Flotte führten.
+Kuma | sas | 1919-07-14 | 1920-08-31 | sub 1944-01-11
+Kiso | nag | 1920-12-14 | 1921-05-04 | carrier 1944-11-13
+
+= cruiser | kitakami | Kuma-class light cruiser, rebuilt as a torpedo cruiser | Leichter Kreuzer der Kuma-Klasse, umgebaut zum Torpedokreuzer | 162.2 x 17.4 | about 450 / etwa 450 | kuma
+rig Steam turbines, 90,000 hp, 36 knots | Dampfturbinen, 90.000 PS, 36 Knoten
+arms 4x14cm s;40x61cm tt
+? In 1941 two cruisers received forty tubes for the long-range oxygen torpedo, to break the enemy line before the great battle. That battle never came, and they carried troops instead. In 1945 the Kitakami was rebuilt again, for eight Kaiten, manned suicide torpedoes. The model shows her in 1941. | 1941 erhielten zwei Kreuzer vierzig Rohre für den weitreichenden Sauerstofftorpedo, um vor der großen Schlacht die feindliche Linie zu brechen. Diese Schlacht kam nie, und so beförderten sie Truppen. 1945 wurde die Kitakami noch einmal umgebaut, für acht Kaiten, bemannte Selbstmordtorpedos. Das Modell zeigt sie im Jahr 1941.
+Kitakami | sas | 1920-07-03 | 1921-04-15 | hitsub 1944-01-27, home 1945-11, scrap 1946
+Ōi | kob | 1920-07-15 | 1921-10-03 | sub 1944-07-19
+
+= cruiser | natori | Nagara-class light cruiser | Leichter Kreuzer der Nagara-Klasse | 162.2 x 14.2 | 450 | nagara
+rig Steam turbines, 90,000 hp, 36 knots | Dampfturbinen, 90.000 PS, 36 Knoten
+arms 7x14cm s;8x61cm tt;1 planes
+? Like the Kuma class, but with the larger 61 cm torpedo. Six ships, none survived the war. | Wie die Kuma-Klasse, aber mit dem größeren 61-cm-Torpedo. Sechs Schiffe, keines überstand den Krieg.
+Natori | nag | 1922-02-16 | 1922-09-15 | sub 1944-08-18
+Yura | sas | 1922-02-15 | 1923-03-20 | air 1942-10-25
+Kinu | kob | 1922-05-29 | 1922-11-10 | carrier 1944-10-26
+Abukuma | ura | 1923-03-16 | 1925-05-26 | air 1944-10-26
+
+= cruiser | sendai | Sendai-class light cruiser | Leichter Kreuzer der Sendai-Klasse | 162.2 x 14.2 | about 450 / etwa 450 | oni
+rig Steam turbines, 90,000 hp, 35 knots | Dampfturbinen, 90.000 PS, 35 Knoten
+arms 7x14cm s;8x61cm tt;1 planes
+? The last cruisers of 5,500 tons, with four funnels. They led flotillas of destroyers in the Java Sea and in the night battles of the Solomons. | Die letzten Kreuzer mit 5500 Tonnen, mit vier Schornsteinen. Sie führten Zerstörerflottillen in der Javasee und in den Nachtgefechten bei den Salomonen.
+Sendai | nag | 1923 | 1924 | ship 1943-11-03
+Jintsū | kob | 1923 | 1925 | ships 1943-07-13
+Naka | myo | 1925 | 1925 | carrier 1944-02-17
+
+= cruiser | yubari | Light cruiser, a trial design | Leichter Kreuzer, Versuchsbau | 138.9 x 12.0 | 328 | yubari
+rig Steam turbines, 57,750 hp, 35 knots | Dampfturbinen, 57.750 PS, 35 Knoten
+arms 6x14cm;4x61cm tt
+? The designer Yuzuru Hiraga showed with her that a ship of little more than half the size could carry the broadside of the 5,500-ton cruisers. Her curved funnel uptakes and her hull plates that bear load became the pattern of the heavy cruisers. | Der Konstrukteur Yuzuru Hiraga zeigte mit ihr, dass ein kaum mehr als halb so großes Schiff die Breitseite der 5500-Tonnen-Kreuzer tragen konnte. Ihre zusammengeführten Rauchzüge und die mittragende Außenhaut wurden zum Vorbild der schweren Kreuzer.
+Yūbari | sas | 1923-03-05 | 1923-07-31 | sub 1944-04-28
+
+= cruiser | agano2 | Agano-class light cruiser | Leichter Kreuzer der Agano-Klasse | 174.5 x 15.2 | 730 | agano
+rig Steam turbines, 100,000 hp, 35 knots | Dampfturbinen, 100.000 PS, 35 Knoten
+arms 6x15.2cm 3t2;4x7.6cm 2t2;8x61cm tt;2 planes
+? New leaders for the destroyers, handsome ships that came too late. The Sakawa brought men home after the war and then lay among the target ships of the first atomic bomb at Bikini. | Neue Führungsschiffe für die Zerstörer, elegante Schiffe, die zu spät kamen. Die Sakawa brachte nach dem Krieg Menschen heim und lag dann unter den Zielschiffen der ersten Atombombe von Bikini.
+Agano | sas | 1941-10-22 | 1942-10-31 | sub 1944-02-17
+Sakawa | sas | 1944-04-09 | 1944-11-30 | bikini 1946-07-02
+
+= cruiser | katori | Katori-class training cruiser | Schulkreuzer der Katori-Klasse | 133.5 x 16.6 | 315 and 275 cadets / 315 und 275 Kadetten | katori
+rig Steam turbines and diesel engines, 8,000 hp, 18 knots | Dampfturbinen und Dieselmotoren, 8000 PS, 18 Knoten
+arms 4x14cm 2t2;2x12.7cm 1t2;4x53.3cm tt;1 planes
+? Built for the training voyages of the cadets. The war made them flagships of submarines and escorts, for which they were too slow and too thin-skinned. | Für die Ausbildungsreisen der Kadetten gebaut. Der Krieg machte sie zu Flaggschiffen von U-Booten und Geleitern, wofür sie zu langsam und zu schwach geschützt waren.
+Katori | myo | 1939-06-17 | 1940-04-20 | both 1944-02-17
+Kashima | myo | 1939-09-25 | 1940-05-31 | home 1946-11, scrap 1947
+Kashii | myo | 1941-02-14 | 1941-07 | carrier 1945-01-12
+
+= cruiser | chikuma12 | Chikuma-class protected cruiser | Geschützter Kreuzer der Chikuma-Klasse | 144.8 x 14.2 | 414 | chik
+rig Steam turbines, 26 knots | Dampfturbinen, 26 Knoten
+arms 8x15.2cm s;3x45cm tt
+? The fast scouts of the fleet in the First World War. In 1914 they searched the Pacific and the Indian Ocean for the German East Asia Squadron and the Emden. | Die schnellen Aufklärer der Flotte im Ersten Weltkrieg. 1914 suchten sie im Pazifik und im Indischen Ozean nach dem deutschen Ostasiengeschwader und der Emden.
+Chikuma | sas | 1911-04-01 | 1912-05-17 | struck 1931, target 1935
+Hirado | kob | 1911-06-29 | 1912-06 | scrap 1947
+Yahagi | nag | 1911-10-03 | 1912-07-27 | scrap 1947
+
+= armour | kirishima | Kongō-class battleship | Schlachtschiff der Kongō-Klasse | 222.0 x 31.0 | about 1,300 / etwa 1300 | hiei
+rig Steam turbines, 136,000 hp, 30 knots | Dampfturbinen, 136.000 PS, 30 Knoten
+arms 8x35.6cm 4t2;14x15.2cm c;8x12.7cm 4t2;3 planes
+? Built as a battlecruiser on British lines. The Washington treaties left her half disarmed as a training ship, on which the Emperor reviewed his fleet; by 1940 she was a fast battleship again. In the night battle off Guadalcanal American ships crippled her steering from a few hundred metres, and aircraft hunted her down by day. Her tower differed from that of her sister Kirishima, whose model stands here. | Nach britischem Vorbild als Schlachtkreuzer gebaut. Die Flottenverträge ließen sie halb entwaffnet als Schulschiff übrig, von dem aus der Kaiser seine Flotte besichtigte; 1940 war sie wieder ein schnelles Schlachtschiff. Im Nachtgefecht vor Guadalcanal zerschossen amerikanische Schiffe aus wenigen hundert Metern ihre Ruderanlage, und bei Tag stellten Flugzeuge sie. Ihr Turm unterschied sich von dem der Schwester Kirishima, deren Modell hier steht.
+Hiei | yok | 1912-11-21 | 1914-08-04 | refit 1940-01, air 1942-11-13
+
+= armour | satsuma | Satsuma-class battleship | Schlachtschiff der Satsuma-Klasse | 146.9 x 25.4 | 887 | sats
+rig Triple expansion engines, 18 knots | Dreifachexpansionsmaschinen, 18 Knoten
+arms 4x30.5cm 2t2;12x25.4cm 6t2;12x12cm;5x45cm tt
+? The largest warship of her day and the first battleship built in Japan. She was planned with twelve guns of 30.5 cm before the British Dreadnought, but money after the war with Russia allowed only four, with twelve of 25.4 cm. | Zu ihrer Zeit das größte Kriegsschiff und das erste in Japan gebaute Schlachtschiff. Noch vor der britischen Dreadnought war sie mit zwölf Geschützen zu 30,5 cm geplant, doch nach dem Krieg gegen Russland reichte das Geld nur für vier und zwölf zu 25,4 cm.
+Satsuma | yok | 1906-11-15 | 1910-03-25 | target 1924-09-07
+
+= armour | aki | Satsuma-class battleship, altered | Schlachtschiff der Satsuma-Klasse, abgewandelt | 150.0 x 25.4 | about 930 / etwa 930 | aki
+rig Steam turbines, 20 knots | Dampfturbinen, 20 Knoten
+arms 4x30.5cm 2t2;12x25.4cm 6t2;8x15.2cm c;5x45cm tt
+? The first Japanese battleship with turbines, two knots faster than her half-sister Satsuma and known by her three funnels. | Das erste japanische Schlachtschiff mit Turbinen, zwei Knoten schneller als die Halbschwester Satsuma und an drei Schornsteinen zu erkennen.
+Aki | kure | 1907-04-15 | 1911-03-11 | target 1924-09-02
+
+= armour | kawachi11 | Kawachi-class battleship | Schlachtschiff der Kawachi-Klasse | 160.6 x 25.7 | about 1,000 / etwa 1000 | kawa
+rig Steam turbines, 25,000 hp, 20 knots | Dampfturbinen, 25.000 PS, 20 Knoten
+arms 12x30.5cm 6t2;10x15.2cm c;8x12cm;12x7.6cm
+? The first Japanese dreadnought. Her magazine blew up at anchor in Tokuyama Bay in July 1918; more than 600 men died. | Das erste japanische Großkampfschiff. Im Juli 1918 explodierte ihre Munitionskammer in der Bucht von Tokuyama vor Anker, mehr als 600 Mann starben.
+Kawachi | yok | 1910-10-15 | 1912-03-31 | burnt 1918-07-12
+
+= armour | settsu12 | Kawachi-class battleship | Schlachtschiff der Kawachi-Klasse | 160.6 x 25.7 | 986 | kawa
+rig Steam turbines, 25,000 hp, 20 knots | Dampfturbinen, 25.000 PS, 20 Knoten
+arms 12x30.5cm 6t2;10x15.2cm c;8x12cm;12x7.6cm
+? The sister of the Kawachi, with a clipper bow. Disarmed by the Treaty of Washington she became a target steered by radio, on which the airmen of the carriers practised before Pearl Harbor. | Die Schwester der Kawachi, mit einem Klipperbug. Durch den Washingtoner Vertrag entwaffnet, wurde sie zum funkgesteuerten Zielschiff, an dem die Flieger der Träger vor Pearl Harbor übten.
+Settsu | kure | 1911-03-30 | 1912-07-01 | bottom 1945-07-24
+
+= armour | ibuki09 | Ibuki-class armoured cruiser, later battlecruiser | Panzerkreuzer der Ibuki-Klasse, später Schlachtkreuzer | 147.8 x 23.0 | 844 | ibuki
+rig Steam turbines, 21 knots | Dampfturbinen, 21 Knoten
+arms 4x30.5cm 2t2;8x20.3cm 4t2;14x12cm;3x45cm tt
+? In November 1914 she guarded the convoy that took the first Australians and New Zealanders to Egypt. When the Emden appeared at the Cocos Islands, the Ibuki asked to fight her, but had to stay with the transports. | Im November 1914 sicherte sie den Geleitzug, der die ersten Australier und Neuseeländer nach Ägypten brachte. Als die Emden bei den Kokosinseln auftauchte, bat die Ibuki um das Gefecht, musste aber bei den Transportern bleiben.
+Ibuki | kure | 1907-11-21 | 1909-11-01 | scrap 1924
+
+= armour | kurama11 | Ibuki-class armoured cruiser, later battlecruiser | Panzerkreuzer der Ibuki-Klasse, später Schlachtkreuzer | 147.8 x 23.0 | 844 | ibuki
+rig Triple expansion engines, 21 knots | Dreifachexpansionsmaschinen, 21 Knoten
+arms 4x30.5cm 2t2;8x20.3cm 4t2;14x12cm;3x45cm tt
+? The sister of the Ibuki, with piston engines and tripod masts. | Die Schwester der Ibuki, mit Kolbenmaschinen und Dreibeinmasten.
+Kurama | yok | 1907-10-21 | 1911-02-28 | scrap 1924
+
+= armour | tsukuba | Tsukuba-class armoured cruiser, later battlecruiser | Panzerkreuzer der Tsukuba-Klasse, später Schlachtkreuzer | 137.2 x 22.9 | 818 | tsuk
+rig Triple expansion engines, 20,500 hp, 20 knots | Dreifachexpansionsmaschinen, 20.500 PS, 20 Knoten
+arms 4x30.5cm 2t2;12x15.2cm c;12x12cm;3x45cm tt
+? The first large armoured ships built in Japan, begun in haste during the war with Russia. As cruisers with the guns of a battleship they came before the British battlecruisers. | Die ersten in Japan gebauten großen Panzerschiffe, im Krieg gegen Russland eilig begonnen. Als Kreuzer mit den Geschützen eines Schlachtschiffs kamen sie den britischen Schlachtkreuzern zuvor.
+Tsukuba | kure | 1905-12-26 | 1907-01 | burnt 1917-01-14
+Ikoma | kure | 1906-04-09 | 1908-03 | scrap 1924
+
+= carrier | unryu | Unryū-class aircraft carrier | Flugzeugträger der Unryū-Klasse | 227.4 x 22.0 | about 1,600 / etwa 1600 | unryu
+rig Steam turbines, 152,000 hp, 34 knots | Dampfturbinen, 152.000 PS, 34 Knoten
+arms 12x12.7cm 6t2;~65 planes
+? After Midway Japan ordered a series of carriers after the pattern of the Hiryū. When the first were ready, there were no trained airmen and hardly any fuel for them. | Nach Midway bestellte Japan eine Serie von Trägern nach dem Muster der Hiryū. Als die ersten fertig waren, fehlten ausgebildete Flieger und fast jeder Treibstoff.
+Unryū | yok | 1943-09-25 | 1944-08-06 | sub 1944-12-19
+Amagi | nag | 1943-10-15 | 1944-08-10 | turned 1945-07-29, scrap 1947
+Katsuragi | kure | 1944-01-19 | 1944-10-15 | home 1946-11, scrap 1947
+Kasagi | nag | 1944-10-19 | | unfinished, scrap 1947
+Aso | kure | 1944-11-01 | | unfinished, scrap 1947
+Ikoma | kob | 1944-11-17 | | unfinished, scrap 1947
+
+= carrier | ryuho | Light aircraft carrier | Leichter Flugzeugträger | 215.6 x 19.6 | 989 | ryuho
+rig Steam turbines, 26 knots | Dampfturbinen, 26 Knoten
+arms 8x12.7cm 4t2;~31 planes
+? Built as the submarine tender Taigei and planned from the start so that she could become a carrier. In the yard at Yokosuka a bomb of the Doolittle raid hit her in April 1942. | Als U-Boot-Tender Taigei gebaut und von Anfang an so geplant, dass sie Träger werden konnte. In der Werft von Yokosuka traf sie im April 1942 eine Bombe des Doolittle-Angriffs.
+Ryūhō | yok | 1933-11-16 | 1942-11-28 | hitsub 1942-12-12, hit 1945-03-19, scrap 1946
+
+= carrier | taiyo | Taiyō-class escort carrier | Geleitträger der Taiyō-Klasse | 180.2 x 22.7 | 747 to 850 / 747 bis 850 | taiyo
+rig Steam turbines, 25,200 hp, 21 knots | Dampfturbinen, 25.200 PS, 21 Knoten
+arms 8x12.7cm 4t2;4x25mm aa;~27 planes
+? Three liners of the Nippon Yūsen line to Europe, the Kasuga Maru, Yawata Maru and Nitta Maru, made into carriers without catapults. They mostly ferried aircraft, and submarines sank all three. The model shows eight guns of 12.7 cm; the Taiyō had six of 12 cm. | Drei Passagierschiffe der Nippon Yūsen für die Fahrt nach Europa, Kasuga Maru, Yawata Maru und Nitta Maru, umgebaut zu Trägern ohne Katapulte. Sie brachten meist Flugzeuge an die Front, und U-Boote versenkten alle drei. Das Modell zeigt acht Geschütze zu 12,7 cm; die Taiyō hatte sechs zu 12 cm.
+Taiyō | nag | 1940-09-19 | 1941-09-15 | sub 1944-08-18
+Un'yō | nag | 1939-10-31 | 1942-05-31 | sub 1944-09-17
+Chūyō | nag | 1939-05-20 | 1942-11-25 | sub 1943-12-04
+
+= carrier | kaiyo | Escort carrier | Geleitträger | 166.6 x 21.9 | 829 | kaiyo
+rig Steam turbines, 23 knots | Dampfturbinen, 23 Knoten
+arms 8x12.7cm 4t2;~24 planes
+? The former liner Argentina Maru of the South America line. | Das frühere Passagierschiff Argentina Maru der Südamerikalinie.
+Kaiyō | nag | 1938-12-09 | 1943-11-23 | bottom 1945-07-28, scrap 1946
+
+= carrier | shinyo | Escort carrier | Geleitträger | 198.3 x 25.6 | about 940 / etwa 940 | janac
+rig Turbo-electric drive, 22 knots | Turboelektrischer Antrieb, 22 Knoten
+arms 8x12.7cm 4t2;~33 planes
+? The German liner Scharnhorst of the Norddeutscher Lloyd, caught in Japan by the outbreak of war in 1939 and bought by the navy in 1942. Not to be confused with the battleship of the same name. | Das deutsche Passagierschiff Scharnhorst des Norddeutschen Lloyd, 1939 vom Kriegsausbruch in Japan überrascht und 1942 von der Marine gekauft. Nicht zu verwechseln mit dem gleichnamigen Schlachtschiff.
+Shin'yō | wes | 1934-12 | 1943-12 | sub 1944-11-17
+
+= auxiliary | wakamiya | Seaplane carrier | Flugzeugmutterschiff | 111.3 x 14.7 | 234 | waka
+rig Triple expansion engine, 10 knots | Dreifachexpansionsmaschine, 10 Knoten
+arms 2x7.6cm s;2x4.7cm aa;4 planes
+? The former British steamer Lethington, taken in the war with Russia. In September 1914 her Farman seaplanes scouted and bombed the Germans at Tsingtao, the first air raids from a ship in history. The aircraft of the model are only like the real ones. | Der frühere britische Dampfer Lethington, im Krieg gegen Russland aufgebracht. Im September 1914 erkundeten und bombardierten ihre Farman-Wasserflugzeuge die Deutschen in Tsingtau, die ersten Luftangriffe von einem Schiff aus in der Geschichte. Die Flugzeuge des Modells sind den echten nur ähnlich.
+Wakamiya | dunc | 1901-09-21 | 1914-08-17 | struck 1931-04
+
+= auxiliary | chitose38 | Chitose-class seaplane tender | Wasserflugzeugträger der Chitose-Klasse | 192.5 x 18.8 | | haze
+rig Steam turbines and diesel engines, 29 knots | Dampfturbinen und Dieselmotoren, 29 Knoten
+arms 4x12.7cm 2t2;12x25mm aa;~24 planes
+? Four catapults and two dozen seaplanes; later they could also launch twelve midget submarines through their stern. After Midway both were rebuilt as light aircraft carriers. | Vier Katapulte und zwei Dutzend Wasserflugzeuge; später konnten sie auch zwölf Kleinst-U-Boote durch das Heck aussetzen. Nach Midway wurden beide zu leichten Flugzeugträgern umgebaut.
+Chitose | kure | 1936-11-29 | 1938-07-25 | made 1944-01 | chitose-1944 1938
+Chiyoda | kure | 1937-11-19 | 1938-12-15 | made 1943-10-31 | chiyoda 1938
+
+= auxiliary | mizuho | Seaplane tender | Wasserflugzeugträger | 192.5 x 18.8 | | miz
+rig Diesel engines, 15,200 hp, 22 knots | Dieselmotoren, 15.200 PS, 22 Knoten
+arms 6x12.7cm 3t2;12x25mm aa;~24 planes
+? Like the Chitose, but with diesel engines only. She was the first Japanese warship of her size that an American submarine sank. | Wie die Chitose, aber nur mit Dieselmotoren. Sie war das erste japanische Kriegsschiff ihrer Größe, das ein amerikanisches U-Boot versenkte.
+Mizuho | kob | 1938-05-16 | 1939-02-25 | sub 1942-05-02
+
+= auxiliary | nisshin42 | Seaplane tender and minelayer | Wasserflugzeugträger und Minenleger | 192.5 x 19.7 | | nis
+rig Diesel engines, 47,000 hp, 28 knots | Dieselmotoren, 47.000 PS, 28 Knoten
+arms 6x14cm 3t2;18x25mm aa;~20 planes
+? Armed like a cruiser and able to carry seaplanes, mines or midget submarines. At Guadalcanal she served as a fast transport for tanks and heavy guns. | Bewaffnet wie ein Kreuzer und eingerichtet für Wasserflugzeuge, Minen oder Kleinst-U-Boote. Vor Guadalcanal diente sie als schneller Transporter für Panzer und schwere Geschütze.
+Nisshin | kure | 1939-11-30 | 1942-02-27 | air 1943-07-22
+
+= auxiliary | akitsushima | Flying boat tender | Flugboottender | 118.0 x 15.8 | | akit
+rig Diesel engines, 8,000 hp, 19 knots | Dieselmotoren, 8000 PS, 19 Knoten
+arms 4x12.7cm 2t2;4x25mm aa
+? Her crane could lift a flying boat of the type Kawanishi H8K on to the stern for repairs. | Ihr Kran konnte ein Flugboot vom Typ Kawanishi H8K zur Reparatur auf das Heck heben.
+Akitsushima | kob | 1941-07-25 | 1942-04-29 | carrier 1944-09-24

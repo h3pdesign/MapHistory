@@ -2,3 +2,246 @@
 # ! country flag                    what the classes below belong to, may stand several times
 # + word | English | Deutsch        one more word for what became of a ship, beside `ends` in scripts/ships.mjs
 # The keys of sources and yards count for this file only; data/navies/american-history.txt names a source of this file as american-key.
+
+@danfs https://archive.org/details/dictionaryofamer01wash US Navy, Dictionary of American Naval Fighting Ships, volumes 1 to 8
+@cvs https://uss-bennington.org/essex.html USS Bennington, aircraft carriers of the US Navy
+% nn | Newport News | Newport News
+% nyn | New York Navy Yard | New York, Marinewerft
+% nysb | Camden, New York Shipbuilding | Camden, New York Shipbuilding
+% phil | Philadelphia Navy Yard | Philadelphia, Marinewerft
+% nor | Norfolk Navy Yard | Norfolk, Marinewerft
+% cramp | Philadelphia, William Cramp | Philadelphia, William Cramp
+% fore | Quincy, Fore River | Quincy, Fore River
+% beth | Quincy, Bethlehem Steel | Quincy, Bethlehem Steel
+% union | San Francisco, Union Iron Works | San Francisco, Union Iron Works
+% bath | Bath Iron Works, Maine | Bath Iron Works, Maine
+% moran | Seattle, Moran Brothers | Seattle, Moran Brothers
+% kais | Vancouver, Washington, Kaiser | Vancouver (Washington), Kaiser
+% stac | Tacoma, Seattle-Tacoma Shipbuilding | Tacoma, Seattle-Tacoma Shipbuilding
+% todd | Tacoma, Todd-Pacific | Tacoma, Todd-Pacific
+% sun | Chester, Sun Shipbuilding | Chester, Sun Shipbuilding
+% fed | Kearny, Federal Shipbuilding | Kearny, Federal Shipbuilding
+% ohio | Lorain, American Ship Building | Lorain, American Ship Building
++ atom | Sunk in the atomic tests at Bikini | Bei den Atomversuchen vor Bikini versenkt
++ fired | Sunk as a target | Als Zielschiff versenkt
++ helo | Handed over to Spain as the Dédalo | Als Dédalo an Spanien übergeben
++ franc | Handed over to France as the Bois Belleau | Als Bois Belleau an Frankreich übergeben
+
+! usa usa
+= armour | indiana95 | Indiana-class battleship | Schlachtschiff der Indiana-Klasse | 106.9 x 21.1 | 473 | danfs
+rig Steam engines, 15 knots | Dampfmaschinen, 15 Knoten
+arms 4x13in 2t2;8x8in 4t2;4x6in
+? The first true battleships of the United States, low in the water and heavily armed. They fought in the war with Spain and trained gunners in the First World War. | Die ersten echten Schlachtschiffe der Vereinigten Staaten, niedrig im Wasser und schwer bewaffnet. Sie kämpften im Krieg gegen Spanien und bildeten im Ersten Weltkrieg Geschützmannschaften aus.
+Indiana | cramp | 1893-02-28 | 1895-11-20 | paid 1919-01-31, fired 1920-11
+Massachusetts | cramp | 1893-06-10 | 1896-06-10 | paid 1919-03-31, fired 1921-01-06
+
+= armour | iowa97 | Battleship | Schlachtschiff | 110.5 x 22 | 486 | danfs
+rig Steam engines, 16 knots | Dampfmaschinen, 16 Knoten
+arms 4x12in 2t2;8x8in 4t2;6x4in
+? A larger Indiana with a high forecastle and very tall funnels. She fired the first shot of the battle of Santiago in 1898 and was a training ship in the First World War. | Eine größere Indiana mit hoher Back und sehr hohen Schornsteinen. In der Seeschlacht vor Santiago gab sie 1898 den ersten Schuss ab, im Ersten Weltkrieg war sie Schulschiff.
+Iowa | cramp | 1896-03-28 | 1897-06-16 | paid 1919-03-31, fired 1923-03
+
+= armour | kearsarge | Kearsarge-class battleship | Schlachtschiff der Kearsarge-Klasse | 114.4 x 22 | 553 | danfs
+rig Steam engines, 16 knots | Dampfmaschinen, 16 Knoten
+arms 4x13in 2t2;4x8in 2t2;14x5in
+? On these ships the turrets of the 8 inch guns stood on the roofs of the main turrets and turned with them. | Auf diesen Schiffen standen die Türme der 20,3-cm-Geschütze auf den Dächern der Haupttürme und drehten sich mit ihnen.
+Kearsarge | nn | 1898-03-24 | 1900-02-20 | paid 1920-05, sold 1955-08-09
+Kentucky | nn | 1898-03-24 | 1900-05-15 | paid 1920-05-29, sold 1924-01-23
+
+= armour | illinois | Illinois-class battleship | Schlachtschiff der Illinois-Klasse | 114.4 x 22 | 536 | danfs
+rig Steam engines, 16 knots | Dampfmaschinen, 16 Knoten
+arms 4x13in 2t2;14x6in
+? Their two funnels stood side by side. In both classes before them a sea from ahead washed over the guns, so they were given a high forecastle. | Ihre beiden Schornsteine standen nebeneinander. Bei den Klassen davor überspülte die See von vorn die Geschütze, deshalb erhielten sie eine hohe Back.
+Illinois | nn | 1898-10-04 | 1901-09-16 | sold 1956-05-18
+Alabama | cramp | 1898-05-18 | 1900-10-16 | paid 1920-05-07, fired 1921-09-27
+Wisconsin | union | 1898-11-26 | 1901-02-04 | paid 1920-05-15, sold 1922-01-26
+
+= armour | maine02 | Maine-class battleship | Schlachtschiff der Maine-Klasse | 120 x 22 | 561 | danfs
+rig Steam engines, 18 knots | Dampfmaschinen, 18 Knoten
+arms 4x12in 2t2;16x6in;2x18in tt
+? Faster than all American battleships before them. In the First World War they trained crews on the Atlantic coast. | Schneller als alle amerikanischen Schlachtschiffe vor ihnen. Im Ersten Weltkrieg bildeten sie an der Atlantikküste Mannschaften aus.
+Maine | cramp | 1901-07-27 | 1902-12-29 | paid 1920-05-15, sold 1922-01-23
+Missouri | nn | 1901-12-28 | 1903-12-01 | paid 1919-09-08, sold 1922-01
+Ohio | union | 1901-05-18 | 1904-10-04 | paid 1922-05-31, sold 1923-03-24
+
+= armour | virginia06 | Virginia-class battleship | Schlachtschiff der Virginia-Klasse | 134.5 x 23.2 | 812 | danfs
+rig Steam engines, 19 knots | Dampfmaschinen, 19 Knoten
+arms 4x12in 2t2;8x8in 4t2;12x6in;4x21in tt
+? Two of the four 8 inch turrets stood on top of the main turrets once more. They sailed round the world with the Great White Fleet, escorted convoys in 1918 and brought soldiers home. | Zwei der vier 20,3-cm-Türme standen noch einmal auf den Haupttürmen. Sie fuhren mit der Großen Weißen Flotte um die Welt, begleiteten 1918 Geleitzüge und holten Soldaten heim.
+Virginia | nn | 1904-04-05 | 1906-05-07 | paid 1920-08-13, fired 1923-09-05
+Nebraska | moran | 1904-10-07 | 1907-07-01 | paid 1920-07-02, sold 1923-11
+Georgia | bath | 1904-10-11 | 1906-09-24 | paid 1920-07-15, sold 1923-11-01
+New Jersey | fore | 1904-11-10 | 1906-05-12 | paid 1920-08-06, fired 1923-09-05
+Rhode Island | fore | 1904-05-17 | 1906-02-19 | paid 1920-06-30, sold 1923-11-01
+
+= armour | connecticut06 | Connecticut-class battleship | Schlachtschiff der Connecticut-Klasse | 139.1 x 23.4 | 827 | danfs
+rig Steam engines, 18 knots | Dampfmaschinen, 18 Knoten
+arms 4x12in 2t2;8x8in 4t2;12x7in;4x21in tt
+? The last American battleships planned before the Dreadnought. The Connecticut led the Great White Fleet round the world, in 1918 the class escorted convoys. | Die letzten amerikanischen Schlachtschiffe, die vor der Dreadnought geplant wurden. Die Connecticut führte die Große Weiße Flotte um die Welt, 1918 begleitete die Klasse Geleitzüge.
+Connecticut | nyn | 1904-09-29 | 1906-09-29 | paid 1923-03-01, sold 1923-11-01
+Louisiana | nn | 1904-08-27 | 1906-06-02 | paid 1920-10-20, sold 1923-11-01
+Vermont | fore | 1905-08-31 | 1907-03-04 | paid 1920-06-30, struck 1923-11-10
+Kansas | nysb | 1905-08-12 | 1907-04-18 | struck 1923-08-24
+Minnesota | nn | 1905-04-08 | 1907-03-09 | paid 1921-12-01, sold 1924-01-23
+New Hampshire | nysb | 1906-06-30 | 1908-03-19 | paid 1921-05-21, sold 1923-11-01
+
+= armour | southcarolina | South Carolina-class battleship | Schlachtschiff der South-Carolina-Klasse | 138.2 x 24.5 | 869 | danfs
+rig Steam engines, 18.5 knots | Dampfmaschinen, 18,5 Knoten
+arms 8x12in 4t2;22x3in;2x21in tt
+? Planned before the Dreadnought was known. For the first time in the world turrets stood one above the other on the middle line, so that all guns could fire to either side. | Geplant, bevor die Dreadnought bekannt war. Zum ersten Mal auf der Welt standen Türme überhöht auf der Mittellinie, so dass alle Geschütze nach beiden Seiten schießen konnten.
+South Carolina | cramp | 1908-07 | 1910-03-01 | paid 1921-12-15, sold 1924-04-24
+Michigan | nysb | 1908-05-26 | 1910-01-04 | paid 1922-02-11, scrap 1924
+
+= armour | delaware | Delaware-class battleship | Schlachtschiff der Delaware-Klasse | 158.2 x 26 | 933 | danfs
+rig Delaware: steam engines, North Dakota: turbines, 21 knots | Delaware: Dampfmaschinen, North Dakota: Turbinen, 21 Knoten
+arms 10x12in 5t2;14x5in;2x21in tt
+? The Delaware joined the British Grand Fleet at Scapa Flow at the end of 1917. | Die Delaware stieß Ende 1917 in Scapa Flow zur britischen Grand Fleet.
+Delaware | nn | 1909-02-06 | 1910-04-04 | paid 1923-11-10, sold 1924-02-05
+North Dakota | fore | 1908-11-10 | 1910-04-11 | paid 1923-11-22, sold 1931-03-16
+
+= armour | florida | Florida-class battleship | Schlachtschiff der Florida-Klasse | 159 x 26.9 | 1,001 / 1001 | danfs
+rig Turbines, 20.8 knots | Turbinen, 20,8 Knoten
+arms 10x12in 5t2;16x5in;2x21in tt
+? The Florida served with the British Grand Fleet in 1918, the Utah guarded convoys from Ireland. | Die Florida diente 1918 bei der britischen Grand Fleet, die Utah schützte von Irland aus Geleitzüge.
+Florida | nyn | 1910-05-12 | 1911-09-15 | paid 1931-02-16, scrap
+
+! usa usa48
+= armour | wyoming | Wyoming-class battleship | Schlachtschiff der Wyoming-Klasse | 171.3 x 28.4 | 1,063 / 1063 | danfs
+rig Turbines, 20.5 knots | Turbinen, 20,5 Knoten
+arms 12x12in 6t2;21x5in;2x21in tt
+? Six turrets on the middle line. With the Grand Fleet in 1918, from 1931 a training ship. In the Second World War more anti-aircraft gunners learned their trade on her than on any other ship. | Sechs Türme auf der Mittellinie. 1918 bei der Grand Fleet, ab 1931 Schulschiff. Im Zweiten Weltkrieg lernten auf ihr mehr Flakschützen ihr Handwerk als auf jedem anderen Schiff.
+Wyoming | cramp | 1911-05-25 | 1912-09-25 | paid 1947-08-01, sold 1947-10-30
+
+= armour | southdakota | South Dakota-class battleship | Schlachtschiff der South-Dakota-Klasse | 207.3 x 33 | 1,793 / 1793 | danfs
+rig Turbines, 27 knots | Turbinen, 27 Knoten
+arms 9x16in 3t3;20x5in 10t2
+? Short and well armoured, meant to keep pace with the carriers. | Kurz und gut gepanzert, um mit den Flugzeugträgern mitzuhalten.
+Indiana | nn | 1941-11-21 | 1942-04-30 | paid 1947-09-11, struck 1962-06-01
+
+= armour | alaska | Alaska-class large cruiser | Großer Kreuzer der Alaska-Klasse | 246.4 x 27.8 | 1,517 / 1517 | danfs
+rig Turbines, 33 knots | Turbinen, 33 Knoten
+arms 9x12in 3t3;12x5in 6t2
+? Between cruiser and battleship. They guarded the fast carriers off Japan in 1945. | Zwischen Kreuzer und Schlachtschiff. 1945 schützten sie vor Japan die schnellen Flugzeugträger.
+Guam | nysb | 1943-11-12 | 1944-09-17 | paid 1947-02-17, struck 1960-06-01
+Hawaii | nysb | 1945-11-03 | | unfinished, struck 1958-06-09
+
+= carrier | essex | Essex-class aircraft carrier | Flugzeugträger der Essex-Klasse | 265.8 x 28.4 | 3,448 / 3448 | danfs cvs
+rig Turbines, 33 knots | Turbinen, 33 Knoten
+arms 12x5in aa;~90 planes
+? Twenty-four were built, the backbone of the fleet in the last two years of the war in the Pacific. Not one was sunk. Many got an angled deck later and served until the seventies. | Vierundzwanzig wurden gebaut, das Rückgrat der Flotte in den letzten beiden Jahren des Pazifikkriegs. Keiner wurde versenkt. Viele erhielten später ein Winkeldeck und dienten bis in die siebziger Jahre.
+Wasp (CV-18) | beth | 1943-08-17 | 1943-11-24 | paid 1972-07-01
+Hancock | beth | 1944-01-24 | 1944-04-15 | paid 1976-01-30
+Randolph | nn | 1944-06-28 | 1944-10-09 | paid 1969-02-13
+Bennington | nyn | 1944-02-26 | 1944-08-06 | paid 1970-01-15
+Shangri-La | nor | 1944-02-24 | 1944-09-15 | paid 1971-07-30
+Bon Homme Richard | nyn | 1944-04-29 | 1944-11-26 | paid 1971-07-02
+Antietam | phil | 1944-08-20 | 1945-01-28 | paid 1963-05-08
+Boxer | nn | 1944-12-14 | 1945-04-16 | paid 1969-12-01
+Lake Champlain | nor | 1944-11-02 | 1945-06-03 | paid 1966-05-02
+
+= carrier | independence | Independence-class light carrier | Leichter Flugzeugträger der Independence-Klasse | 189.7 x 21.8 | 1,569 / 1569 | danfs cvs
+rig Turbines, 31 knots | Turbinen, 31 Knoten
+arms 26x40mm aa;~33 planes
+? Begun as cruisers of the Cleveland class and finished as carriers, because the fleet needed flight decks at once. | Als Kreuzer der Cleveland-Klasse begonnen und als Flugzeugträger vollendet, weil die Flotte sofort Flugdecks brauchte.
+Independence | nysb | 1942-08-22 | 1943-01-14 | paid 1946-08-28, fired 1951
+Belleau Wood | nysb | 1942-12-06 | 1943-03-31 | paid 1947-01-13, franc 1953-09-05
+Cowpens | nysb | 1943-01-17 | 1943-05-28 | paid 1947-01-13, struck 1959-11-01
+Monterey | nysb | 1943-02-28 | 1943-06-17 | paid 1956-01-16
+Cabot | nysb | 1943-04-04 | 1943-07-24 | paid 1955-01-21, helo 1967-08-30
+Bataan | nysb | 1943-08-01 | 1943-11-17 | paid 1954-04-09, struck 1959-09-01
+San Jacinto | nysb | 1943-09-26 | 1943-11-15 | paid 1947-03-01, sold 1971-12-15
+
+= carrier | bogue | Bogue-class escort carrier | Geleitträger der Bogue-Klasse | 151.1 x 21.2 | 890 | danfs
+rig Turbine, 18 knots | Turbine, 18 Knoten
+arms 2x5in aa;~24 planes
+? Cargo ships with a flight deck. In the Atlantic they hunted U-boats with small groups of destroyers, in the Pacific they ferried aircraft. Most ships of this class went to Britain. | Frachter mit einem Flugdeck. Im Atlantik jagten sie mit kleinen Gruppen von Zerstörern U-Boote, im Pazifik überführten sie Flugzeuge. Die meisten Schiffe dieser Klasse gingen an Großbritannien.
+Card | stac | 1942-02-21 | 1942-11-08 | paid 1946-05-13
+Copahee | stac | 1941-10-21 | 1942-06-15 | paid 1946-07-05
+Core | stac | 1942-05-15 | 1942-12-10 | paid 1946-10-04
+Nassau | stac | 1942-04-04 | 1942-08-20 | struck 1959-03-01
+Altamaha | stac | 1942-05-25 | 1942-09-15 | paid 1946-09-27
+Barnes | stac | 1942-05-22 | 1943-02-20 | paid 1946-08-29
+Breton | stac | 1942-06-27 | 1943-04-12 | paid 1946-08-30
+Croatan | stac | 1942-08 | 1943-04-28 | paid 1946-05-20
+Prince William | stac | 1942-08-23 | 1943-04-09 | paid 1946-08-29
+
+= carrier | charger | Escort carrier | Geleitträger | 150 x 21.2 | 856 | danfs
+rig Diesel engines, 17 knots | Dieselmotoren, 17 Knoten
+arms 1x5in;4x3in aa;~15 planes
+? Begun as the cargo ship Rio de la Plata and meant for Britain. In Chesapeake Bay American and British pilots learned to land on small decks on her. | Als Frachter Rio de la Plata begonnen und für Großbritannien bestimmt. In der Chesapeake Bay lernten auf ihr amerikanische und britische Piloten, auf kleinen Decks zu landen.
+Charger | sun | 1941-03-01 | 1942-03-03 | paid 1946-03-15, sold 1947-01-30
+
+= carrier | sangamon | Sangamon-class escort carrier | Geleitträger der Sangamon-Klasse | 168.7 x 22.9 | 1,080 / 1080 | danfs
+rig Turbines, 18 knots | Turbinen, 18 Knoten
+arms 2x5in aa;~30 planes
+? Four fast tankers of the Navy, rebuilt in 1942 in time for the landing in Morocco. Later they fought off Samar and Okinawa. | Vier schnelle Tanker der Marine, 1942 rechtzeitig für die Landung in Marokko umgebaut. Später kämpften sie vor Samar und Okinawa.
+Sangamon | fed | 1939-11-04 | 1942-08-25 | paid 1945-10-24, struck 1945-11-01
+Suwannee | fed | 1939-03-04 | 1942-09-24 | paid 1947-01-08
+Chenango | sun | 1939-04-01 | 1942-09-19 | paid 1946-08-14
+Santee | sun | 1939-03-04 | 1942-08-24 | struck 1959-03-01
+
+= carrier | commencement | Commencement Bay-class escort carrier | Geleitträger der Commencement-Bay-Klasse | 169.9 x 22.9 | 1,066 / 1066 | danfs
+rig Turbines, 19 knots | Turbinen, 19 Knoten
+arms 2x5in aa;~33 planes
+? The last escort carriers, built after the model of the Sangamon class. Only some of them came to the front before the war ended. | Die letzten Geleitträger, nach dem Vorbild der Sangamon-Klasse gebaut. Nur einige kamen vor Kriegsende noch zum Einsatz.
+Commencement Bay | stac | 1944-05-09 | 1944-11-27 | paid 1946-11-30
+Block Island (CVE-106) | stac | 1944-06-10 | 1944-12-30 | paid 1954-08-27
+Gilbert Islands | todd | 1944-07-20 | 1945-02-05 | paid 1946-05-21, struck 1961-06
+Kula Gulf | todd | 1944-08-15 | 1945-05-12 | paid 1955-12-15
+Cape Gloucester | todd | 1944-09-12 | 1945-03-05 | paid 1946-11-05
+Salerno Bay | stac | 1944-09-26 | 1945-05-19 | paid 1954-02-16
+Vella Gulf | todd | 1944-10-19 | 1945-04-09 | paid 1946-08-09
+Siboney | todd | 1944-11-09 | 1945-05-14 | struck 1970-06-01
+Puget Sound | todd | 1944-11-20 | 1945-06-18 | sold 1962-01-10
+Bairoko | todd | 1945-01-25 | 1945-07-16 | paid 1955-02-18
+
+= carrier | casablanca | Casablanca-class escort carrier | Geleitträger der Casablanca-Klasse | 156.1 x 19.9 | 860 | danfs
+rig Steam engines, 19 knots | Dampfmaschinen, 19 Knoten
+arms 1x5in;16x40mm aa;~28 planes
+? Fifty of them left one yard within a year. They covered landings, hunted submarines and ferried aircraft. | Fünfzig von ihnen verließen binnen eines Jahres dieselbe Werft. Sie deckten Landungen, jagten U-Boote und überführten Flugzeuge.
+Casablanca | kais | 1943-04-05 | 1943-07-08 | paid 1946-06-10
+Anzio | kais | 1943-05-01 | 1943-08-27 | paid 1946-08-05
+Corregidor | kais | 1943-05-12 | 1943-08-31 | paid 1958-09-04
+Mission Bay | kais | 1943-05-26 | 1943-09-13 | paid 1947-02-21, struck 1958-09-01
+Manila Bay | kais | 1943-07-10 | 1943-10-05 | paid 1946-07-31, struck 1958-05-27
+Natoma Bay | kais | 1943-07-20 | 1943-10-14 | sold 1959-07-30
+Tripoli | kais | 1943 | 1943-10-31 | paid 1958-11-25, struck 1959-02-01
+Wake Island | kais | 1943-09-15 | 1943-11-07 | paid 1946-04-05
+Solomons | kais | 1943-10-06 | 1943-11-21 | paid 1946-05-15
+Kasaan Bay | kais | 1943-10-24 | 1943-12-04 | paid 1946-07-06, sold 1960-02-02
+Tulagi | kais | 1943-11-15 | 1943-12-21 | paid 1946-04-30, struck 1946-05-08
+Nehenta Bay | kais | 1943-11-28 | 1944-01-03 | paid 1946-05-15
+Hoggatt Bay | kais | 1943-12-04 | 1944-01-11 | paid 1946-07-20, sold 1960-03-31
+Kadashan Bay | kais | 1943-12-11 | 1944-01-18 | paid 1946-06-14
+Marcus Island | kais | 1943-12-16 | 1944-01-26 | paid 1946-12-12
+Savo Island | kais | 1943-12-22 | 1944-02-03 | paid 1946-12-12, sold 1960-02-29
+Petrof Bay | kais | 1944-01-05 | 1944-02-18 | paid 1946-07-31, sold 1959-07-30
+Rudyerd Bay | kais | 1944-01-12 | 1944-02-25 | paid 1946-06-11, struck 1959-08-01
+Saginaw Bay | kais | 1944-01-19 | 1944-03-02 | paid 1946-06-19, sold 1959-11-27
+Sargent Bay | kais | 1944-01-31 | 1944-03-09 | paid 1946-07-23, sold 1959-07-30
+Shamrock Bay | kais | 1944-02-04 | 1944-03-15 | paid 1946-07-06
+Shipley Bay | kais | 1944-02-12 | 1944-03-21 | struck 1959-03-01
+Sitkoh Bay | kais | 1944-02-19 | 1944-03-28 | paid 1954-07-27, sold 1960-08-30
+Steamer Bay | kais | 1944-02-26 | 1944-04-04 | struck 1959-03-01
+Cape Esperance | kais | 1944-03-03 | 1944-04-09 | paid 1959-01-15, sold 1959-05-14
+Takanis Bay | kais | 1944-03-10 | 1944-04-15 | paid 1946-05-01, sold 1960-06-29
+Thetis Bay | kais | 1944-03-16 | 1944-04-21 | paid 1964-03-01, sold 1964-12
+Makassar Strait | kais | 1944-03-22 | 1944-04-27 | paid 1946-08-09, struck 1958-09-01
+Windham Bay | kais | 1944-03-29 | 1944-05-03 | struck 1959-02-01
+Makin Island | kais | 1944-04-05 | 1944-05-09 | paid 1946-04-19, sold 1947-01
+Lunga Point | kais | 1944-04-11 | 1944-05-14 | paid 1946-10-24, struck 1960-04-01
+Salamaua | kais | 1944-04-22 | 1944-05-26 | paid 1946-05-09
+Hollandia | kais | 1944-04-28 | 1944-06-01 | paid 1947-01-17
+Kwajalein | kais | 1944-05-04 | 1944-06-07 | paid 1946-08-16, struck 1960-04-01
+Admiralty Islands | kais | 1944-05-10 | 1944-06-13 | paid 1946-04-24
+Bougainville | kais | 1944-05-16 | 1944-06-18 | paid 1946-11-03
+Matanikau | kais | 1944-05-22 | 1944-06-24 | paid 1946-10-11, struck 1960-04-01
+Attu | kais | 1944-05-27 | 1944-06-30 | paid 1946-06-08
+Roi | kais | 1944-06-02 | 1944-07-06 | paid 1946-05-09, sold 1946-12-31
+Munda | kais | 1944 | 1944-07-08 | paid 1946-09-13
+
+= carrier | sable | Training carrier | Schulträger | 163.1 x 17.7 | 300 | danfs
+rig Paddle steamer, 18 knots | Raddampfer, 18 Knoten
+
+? The paddle steamer Greater Buffalo, rebuilt like the Wolverine for training pilots on Lake Michigan. | Der Raddampfer Greater Buffalo, wie die Wolverine umgebaut, um auf dem Michigansee Piloten auszubilden.
+Sable | ohio | 1924 | 1943-05-08 | paid 1945-11-07, struck 1945-11-28

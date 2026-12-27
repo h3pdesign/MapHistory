@@ -1,1 +1,240 @@
 # Warships of both World Wars: France and Italy. Format as in data/ships.txt.
+
+= steel:Courbet | armour | france | 1913
+model courbet french
+built 1911 | Brest, naval yard | Brest, Marinewerft
+rig Steam turbines, 21 knots. Twelve 30.5 cm guns | Dampfturbinen, 21 Knoten. Zwölf 30,5-cm-Geschütze
+crew 1,108 | 1108
+fate Sunk on 9 June 1944 as a breakwater off Normandy | Am 9. Juni 1944 vor der Normandie als Wellenbrecher versenkt
+en The first dreadnought of France led the fleet that sank the Austrian cruiser Zenta in August 1914. In June 1940 she fired on German tanks near Cherbourg and escaped to Portsmouth. Four years later, without engines, she was towed across the Channel and sunk to shelter the landing beach at Ouistreham, still flying the French flag.
+de Der erste Dreadnought Frankreichs führte die Flotte, die im August 1914 den österreichischen Kreuzer Zenta versenkte. Im Juni 1940 beschoss sie deutsche Panzer bei Cherbourg und entkam nach Portsmouth. Vier Jahre später wurde sie ohne Maschinen über den Kanal geschleppt und versenkt, um den Landungsstrand bei Ouistreham zu schützen, noch immer unter französischer Flagge.
+look Length, beam and guns are published ones. Turrets, funnels and masts stand as on the plates of the Naval Annual of 1915, houses and small fittings are set by eye. | Länge, Breite und Geschütze sind veröffentlichte Angaben. Türme, Schornsteine und Masten stehen wie auf den Tafeln des Naval Annual von 1915, Aufbauten und Kleinteile sind nach Augenmaß gesetzt.
+see https://www.navypedia.org/ships/france/fr_bb_courbet.htm Navypedia, Courbet class
+see https://archive.org/details/brasseysnavala1915brasuoft Brassey’s Naval Annual 1915
+unsure part
+
+= steel:Bretagne | armour | france | 1915
+model bretagne french
+built 1913 | Brest, naval yard | Brest, Marinewerft
+rig Steam turbines, 20 knots. Ten 34 cm guns | Dampfturbinen, 20 Knoten. Zehn 34-cm-Geschütze
+crew 1,133 | 1133
+fate Blew up under British fire at Mers el-Kébir on 3 July 1940 | Am 3. Juli 1940 in Mers-el-Kébir unter britischem Feuer explodiert
+en She and her two sisters were the strongest ships France finished in the First World War. On 3 July 1940 she lay with her stern to the quay at Mers el-Kébir when British battleships opened fire. Within minutes she burned, turned over and sank with 977 men. The model shows her as she was in 1915.
+de Sie und ihre beiden Schwestern waren die stärksten Schiffe, die Frankreich im Ersten Weltkrieg fertigstellte. Am 3. Juli 1940 lag sie in Mers-el-Kébir mit dem Heck an der Mole, als britische Schlachtschiffe das Feuer eröffneten. Binnen Minuten brannte sie, kenterte und sank mit 977 Mann. Das Modell zeigt sie im Zustand von 1915.
+look Length, beam and guns are published ones. Turrets, funnels and masts stand as on the plates of the Naval Annual of 1915, houses and small fittings are set by eye. | Länge, Breite und Geschütze sind veröffentlichte Angaben. Türme, Schornsteine und Masten stehen wie auf den Tafeln des Naval Annual von 1915, Aufbauten und Kleinteile sind nach Augenmaß gesetzt.
+see https://www.navypedia.org/ships/france/fr_bb_bretagne.htm Navypedia, Bretagne class
+see https://archive.org/details/brasseysnavala1915brasuoft Brassey’s Naval Annual 1915
+unsure part
+
+= steel:Danton | armour | france | 1911
+model danton french
+built 1909 | Brest, naval yard | Brest, Marinewerft
+rig Steam turbines, 19 knots. Four 30.5 cm and twelve 24 cm guns | Dampfturbinen, 19 Knoten. Vier 30,5-cm- und zwölf 24-cm-Geschütze
+crew 923 | 923
+fate Sunk by the German submarine U 64 south-west of Sardinia on 19 March 1917 | Am 19. März 1917 südwestlich von Sardinien vom deutschen U-Boot U 64 versenkt
+en On the way from Toulon to Corfu two torpedoes of U 64 hit her. She took 45 minutes to sink, so that most of the crew and of the sailors she carried were saved, but 296 men died. In 2007 a survey for a gas pipeline found her upright on the bottom, about 1,000 metres down, with many turrets still in place.
+de Auf dem Weg von Toulon nach Korfu trafen sie zwei Torpedos von U 64. Sie brauchte 45 Minuten zum Sinken, sodass die meisten Männer der Besatzung und der mitfahrenden Seeleute gerettet wurden, doch 296 starben. 2007 fand man sie bei Messungen für eine Gasleitung aufrecht auf dem Grund, in etwa 1000 Metern Tiefe, viele Türme noch an ihrem Platz.
+look Length, beam and guns are published ones. Turrets, funnels and masts stand as on the plates of the Naval Annual of 1915, houses and small fittings are set by eye. | Länge, Breite und Geschütze sind veröffentlichte Angaben. Türme, Schornsteine und Masten stehen wie auf den Tafeln des Naval Annual von 1915, Aufbauten und Kleinteile sind nach Augenmaß gesetzt.
+see https://www.navypedia.org/ships/france/fr_bb_danton.htm Navypedia, Danton class
+see https://archive.org/details/brasseysnavala1915brasuoft Brassey’s Naval Annual 1915
+unsure part
+
+= steel:Bouvet | armour | france | 1898
+model bouvet french
+built 1896 | Lorient, naval yard | Lorient, Marinewerft
+rig Piston engines, 18 knots. Two 30.5 cm and two 27.4 cm guns | Kolbenmaschinen, 18 Knoten. Zwei 30,5-cm- und zwei 27,4-cm-Geschütze
+crew About 710 | Etwa 710
+fate Sunk by a mine in the Dardanelles on 18 March 1915 | Am 18. März 1915 in den Dardanellen durch eine Mine gesunken
+en On 18 March 1915 the Allied fleet tried to force the Dardanelles. As the Bouvet turned to leave the strait, she struck one of the mines the Nusret had laid ten days before. She turned over and was gone in about two minutes, with some 640 men. By evening two British battleships had sunk as well, and the fleet never tried again.
+de Am 18. März 1915 versuchte die alliierte Flotte, die Dardanellen zu erzwingen. Als die Bouvet abdrehte, lief sie auf eine der Minen, die die Nusret zehn Tage zuvor gelegt hatte. Sie kenterte und verschwand in etwa zwei Minuten, mit rund 640 Mann. Bis zum Abend sanken auch zwei britische Linienschiffe, und die Flotte versuchte es nie wieder.
+look Length, beam and guns are published ones. Superstructure, masts and small guns follow descriptions and are estimated. | Länge, Breite und Geschütze sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze folgen Beschreibungen und sind geschätzt.
+see https://www.navypedia.org/ships/france/fr_bb_bouvet.htm Navypedia, Bouvet
+unsure part
+
+= steel:Suffren | armour | france | 1903
+model suffren french
+built 1899 | Brest, naval yard | Brest, Marinewerft
+rig Piston engines, 18 knots. Four 30.5 cm guns | Kolbenmaschinen, 18 Knoten. Vier 30,5-cm-Geschütze
+crew About 660 | Etwa 660
+fate Sunk by the German submarine U 52 off Portugal on 26 November 1916 | Am 26. November 1916 vor Portugal vom deutschen U-Boot U 52 versenkt
+en She led the French ships at the Dardanelles and was badly hit there on 18 March 1915. In November 1916 she was steaming alone to Lorient for repairs when a torpedo of U 52 hit her off Lisbon. Her magazine blew up and she sank within seconds. The submarine found nobody to save.
+de Sie führte die französischen Schiffe an den Dardanellen und wurde dort am 18. März 1915 schwer getroffen. Im November 1916 fuhr sie allein zur Reparatur nach Lorient, als sie vor Lissabon ein Torpedo von U 52 traf. Ihre Munition explodierte, und sie sank binnen Sekunden. Das U-Boot fand niemanden, den es retten konnte.
+look Length, beam and guns are published ones. Turrets, funnels and masts stand as on the plates of the Naval Annual of 1915, houses and small fittings are set by eye. | Länge, Breite und Geschütze sind veröffentlichte Angaben. Türme, Schornsteine und Masten stehen wie auf den Tafeln des Naval Annual von 1915, Aufbauten und Kleinteile sind nach Augenmaß gesetzt.
+see https://www.navypedia.org/ships/france/fr_bb_suffren.htm Navypedia, Suffren
+see https://archive.org/details/brasseysnavala1915brasuoft Brassey’s Naval Annual 1915
+unsure part
+
+= steel:Gaulois | armour | france | 1899
+model charlemagne french
+built 1896 | Brest, naval yard | Brest, Marinewerft
+rig Piston engines, 18 knots. Four 30.5 cm guns | Kolbenmaschinen, 18 Knoten. Vier 30,5-cm-Geschütze
+crew About 690 | Etwa 690
+fate Sunk by the German submarine UB 47 in the Aegean on 27 December 1916 | Am 27. Dezember 1916 in der Ägäis vom deutschen U-Boot UB 47 versenkt
+en Hit below the water on 18 March 1915 in the Dardanelles, she only just reached the Rabbit Islands and was run aground there to save her. Repaired at Toulon, she came back to the Aegean, where a torpedo sank her off Cape Maleas. Nearly all her men were rescued.
+de Am 18. März 1915 in den Dardanellen unter Wasser getroffen, erreichte sie gerade noch die Kanincheninseln und wurde dort auf Grund gesetzt. In Toulon repariert, kehrte sie in die Ägäis zurück, wo sie vor Kap Maleas ein Torpedo versenkte. Fast alle Männer wurden gerettet.
+look Length, beam and guns are published ones. Turrets, funnels and masts stand as on the plates of the Naval Annual of 1915, houses and small fittings are set by eye. | Länge, Breite und Geschütze sind veröffentlichte Angaben. Türme, Schornsteine und Masten stehen wie auf den Tafeln des Naval Annual von 1915, Aufbauten und Kleinteile sind nach Augenmaß gesetzt.
+see https://www.navypedia.org/ships/france/fr_bb_charlemagne.htm Navypedia, Charlemagne class
+see https://archive.org/details/brasseysnavala1915brasuoft Brassey’s Naval Annual 1915
+unsure part
+
+= steel:Strasbourg | armour | france | 1938
+model strasbourg french
+built 1936 | Saint-Nazaire, Chantiers de Penhoët | Saint-Nazaire, Chantiers de Penhoët
+rig Steam turbines, 29.5 knots. Eight 33 cm guns | Dampfturbinen, 29,5 Knoten. Acht 33-cm-Geschütze
+crew About 1,300 | Etwa 1300
+fate Scuttled at Toulon on 27 November 1942, sunk again by bombers in August 1944 | Am 27. November 1942 in Toulon selbst versenkt, im August 1944 von Bombern erneut versenkt
+en She was the only large ship to escape from Mers el-Kébir on 3 July 1940. Hidden by smoke, she left the harbour under fire, passed the mines at the entrance and outran the Hood and aircraft of the Ark Royal to Toulon. When German troops reached that port in 1942, her admiral had her sunk at the quay.
+de Sie war das einzige große Schiff, das am 3. Juli 1940 aus Mers-el-Kébir entkam. Im Rauch verborgen verließ sie unter Feuer den Hafen, fuhr an den Minen der Einfahrt vorbei und entkam der Hood und den Flugzeugen der Ark Royal nach Toulon. Als deutsche Truppen 1942 diesen Hafen erreichten, ließ ihr Admiral sie am Kai versenken.
+look Length, beam and guns are published ones. Superstructure, masts and small guns follow descriptions and are estimated. | Länge, Breite und Geschütze sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze folgen Beschreibungen und sind geschätzt.
+see http://www.navypedia.org/ships/france/fr_bb_dunkerque.htm Navypedia, Dunkerque class
+see https://www.hazegray.org/navhist/battleships/fran_dr.htm Haze Gray, French battleships
+unsure part
+
+= steel:Jean Bart | armour | france | 1949
+model jeanbart french
+built 1940 | Saint-Nazaire, Chantiers de la Loire et Penhoët | Saint-Nazaire, Chantiers de la Loire et Penhoët
+rig Steam turbines, 32 knots. Eight 38 cm guns | Dampfturbinen, 32 Knoten. Acht 38-cm-Geschütze
+crew 2,134 | 2134
+fate Sold for breaking up in 1970 | 1970 zum Abbruch verkauft
+en On 19 June 1940, with German troops a few kilometres away, tugs pulled her out of her dock at Saint-Nazaire, with one turret and engines that had never turned. She reached Casablanca, where she fought the American battleship Massachusetts in November 1942 without leaving the quay. She was finished only after the war, the last battleship ever completed, and shelled Port Said in 1956. The model shows her in the 1950s.
+de Am 19. Juni 1940, als deutsche Truppen nur noch wenige Kilometer entfernt waren, zogen Schlepper sie in Saint-Nazaire aus dem Dock, mit einem Turm und Maschinen, die noch nie gelaufen waren. Sie erreichte Casablanca, wo sie im November 1942 vom Kai aus gegen das amerikanische Schlachtschiff Massachusetts kämpfte. Erst nach dem Krieg wurde sie fertig, als letztes Schlachtschiff überhaupt, und beschoss 1956 Port Said. Das Modell zeigt sie in den 1950er Jahren.
+look Length, beam and guns are published ones. Superstructure, masts and small guns follow descriptions and are estimated. | Länge, Breite und Geschütze sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze folgen Beschreibungen und sind geschätzt.
+see https://www.navypedia.org/ships/france/fr_bb_richelieu.htm Navypedia, Richelieu class
+unsure part
+
+= steel:Béarn | carrier | france | 1927
+model bearn french
+built 1920 | La Seyne, Forges et Chantiers de la Méditerranée | La Seyne, Forges et Chantiers de la Méditerranée
+rig Steam turbines and piston engines, 21.5 knots. Up to 40 aircraft | Dampfturbinen und Kolbenmaschinen, 21,5 Knoten. Bis zu 40 Flugzeuge
+crew 865 | 865
+fate Struck from the list in 1966 and broken up | 1966 aus der Liste gestrichen und abgebrochen
+en Launched as a battleship of the Normandie class, she became the first aircraft carrier of France and stayed the only one until 1945. Too slow for a fight, she carried gold to Canada and American aircraft towards France in 1940. France fell before they arrived, and she was laid up at Martinique until 1943.
+de Als Schlachtschiff der Normandie-Klasse vom Stapel gelaufen, wurde sie der erste Flugzeugträger Frankreichs und blieb bis 1945 der einzige. Für ein Gefecht zu langsam, brachte sie 1940 Gold nach Kanada und sollte amerikanische Flugzeuge nach Frankreich bringen. Frankreich fiel vor ihrer Ankunft, und sie lag bis 1943 vor Martinique fest.
+look Length, beam and guns are published ones. Superstructure, masts and small guns follow descriptions and are estimated. | Länge, Breite und Geschütze sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze folgen Beschreibungen und sind geschätzt.
+see https://www.navypedia.org/ships/france/fr_cv_bearn.htm Navypedia, Béarn
+unsure part
+
+= steel:Commandant Teste | carrier | france | 1932
+model teste french
+built 1929 | Bordeaux, Chantiers de la Gironde | Bordeaux, Chantiers de la Gironde
+rig Steam turbines, 20.5 knots. Up to 26 seaplanes | Dampfturbinen, 20,5 Knoten. Bis zu 26 Wasserflugzeuge
+crew 644 | 644
+fate Scuttled at Toulon on 27 November 1942, raised, sunk again in 1944, sold in 1950 | Am 27. November 1942 in Toulon selbst versenkt, gehoben, 1944 erneut versenkt, 1950 verkauft
+en A floating airfield for seaplanes: they were shot from four catapults, landed on the water and were lifted back by five cranes into the great hangar amidships. She lay at Mers el-Kébir under British fire without a hit and went on to rescue men from the Bretagne.
+de Ein schwimmender Flugplatz für Wasserflugzeuge: Vier Katapulte schossen sie ab, sie landeten auf dem Wasser und wurden von fünf Kränen in den großen Hangar mittschiffs zurückgehoben. In Mers-el-Kébir lag sie ohne Treffer im britischen Feuer und rettete danach Männer der Bretagne.
+look Length, beam and guns are published ones. Superstructure, masts and small guns follow descriptions and are estimated. | Länge, Breite und Geschütze sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze folgen Beschreibungen und sind geschätzt.
+see https://www.navypedia.org/ships/france/fr_cv_commandant_teste.htm Navypedia, Commandant Teste
+unsure part
+
+= steel:Dante Alighieri | armour | italy | 1913
+model dante italy1861
+built 1910 | Castellammare di Stabia, naval yard | Castellammare di Stabia, Marinewerft
+rig Steam turbines, 22.8 knots. Twelve 30.5 cm guns | Dampfturbinen, 22,8 Knoten. Zwölf 30,5-cm-Geschütze
+crew 981 | 981
+fate Struck from the list in 1928 and broken up | 1928 aus der Liste gestrichen und abgebrochen
+en The first dreadnought of Italy and the first battleship designed with three guns in a turret. All twelve could fire to either side. In the war she was the flagship in the southern Adriatic and shelled Durazzo in October 1918. She bears the name of the poet of the Divine Comedy.
+de Der erste Dreadnought Italiens und das erste Schlachtschiff, das mit drei Geschützen in einem Turm entworfen wurde. Alle zwölf konnten nach jeder Seite feuern. Im Krieg war sie Flaggschiff in der südlichen Adria und beschoss im Oktober 1918 Durazzo. Sie trägt den Namen des Dichters der Göttlichen Komödie.
+look Length, beam and guns are published ones. Turrets, funnels and masts stand as on the plates of the Naval Annual of 1915, houses and small fittings are set by eye. | Länge, Breite und Geschütze sind veröffentlichte Angaben. Türme, Schornsteine und Masten stehen wie auf den Tafeln des Naval Annual von 1915, Aufbauten und Kleinteile sind nach Augenmaß gesetzt.
+see https://www.navypedia.org/ships/italy/it_bb_dante_alighieri.htm Navypedia, Dante Alighieri
+see https://archive.org/details/brasseysnavala1915brasuoft Brassey’s Naval Annual 1915
+unsure part
+
+= steel:Conte di Cavour | armour | italy | 1937
+model cesare italy1861
+built 1911 | La Spezia, naval yard | La Spezia, Marinewerft
+rig Steam turbines, 27 knots after the rebuilding. Ten 32 cm guns | Dampfturbinen, nach dem Umbau 27 Knoten. Zehn 32-cm-Geschütze
+crew About 1,240 | Etwa 1240
+fate Torpedoed at Taranto in November 1940, scuttled in 1943, sunk by bombers in 1945 | Im November 1940 in Tarent torpediert, 1943 selbst versenkt, 1945 von Bombern versenkt
+en Finished in 1915 with thirteen guns, she was cut open from 1933 to 1937 and came out ten metres longer, much faster and with a new face. On the night of 11 November 1940 a torpedo of a British Swordfish hit her at Taranto and she sank to the shallow bottom. She was raised, but never sailed again.
+de 1915 mit dreizehn Geschützen fertiggestellt, wurde sie von 1933 bis 1937 aufgeschnitten und kam zehn Meter länger, viel schneller und mit neuem Gesicht zurück. In der Nacht zum 12. November 1940 traf sie in Tarent der Torpedo einer britischen Swordfish, und sie sank auf den flachen Grund. Sie wurde gehoben, fuhr aber nie wieder.
+look Length, beam and guns are published ones. Superstructure, masts and small guns follow descriptions and are estimated. | Länge, Breite und Geschütze sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze folgen Beschreibungen und sind geschätzt.
+see https://www.navypedia.org/ships/italy/it_bb_giulio_cesare.htm Navypedia, Cavour class
+unsure part
+
+= steel:Giulio Cesare | armour | italy | 1937
+model cesare italy1861
+built 1911 | Genoa, Ansaldo | Genua, Ansaldo
+rig Steam turbines, 27 knots after the rebuilding. Ten 32 cm guns | Dampfturbinen, nach dem Umbau 27 Knoten. Zehn 32-cm-Geschütze
+crew About 1,240 | Etwa 1240
+fate Handed over to the Soviet Union in 1949, sunk as Novorossiysk by an explosion at Sevastopol on 29 October 1955 | 1949 an die Sowjetunion übergeben, als Noworossijsk am 29. Oktober 1955 in Sewastopol durch eine Explosion gesunken
+en Off Punta Stilo, on 9 July 1940, a shell of the Warspite hit her from about 24 kilometres, one of the longest hits ever scored by a ship under way. After the war she went to the Soviet Union as Novorossiysk. In 1955 an explosion under her bow, probably a German mine left from the war, sank her in the harbour of Sevastopol with more than 600 men.
+de Vor Punta Stilo traf sie am 9. Juli 1940 eine Granate der Warspite aus rund 24 Kilometern, einer der weitesten Treffer, die je ein fahrendes Schiff erzielte. Nach dem Krieg kam sie als Noworossijsk an die Sowjetunion. 1955 versenkte sie im Hafen von Sewastopol eine Explosion unter dem Bug, wahrscheinlich eine deutsche Mine aus dem Krieg, mit mehr als 600 Mann.
+look Length, beam and guns are published ones. Superstructure, masts and small guns follow descriptions and are estimated. | Länge, Breite und Geschütze sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze folgen Beschreibungen und sind geschätzt.
+see https://www.navypedia.org/ships/italy/it_bb_giulio_cesare.htm Navypedia, Cavour class
+unsure part
+
+= steel:Andrea Doria | armour | italy | 1916
+model doria italy1861
+built 1913 | La Spezia, naval yard | La Spezia, Marinewerft
+rig Steam turbines, 21 knots. Thirteen 30.5 cm guns | Dampfturbinen, 21 Knoten. Dreizehn 30,5-cm-Geschütze
+crew 1,233 | 1233
+fate Struck from the list in 1956 and broken up | 1956 aus der Liste gestrichen und abgebrochen
+en Named after the admiral of Genoa, she waited through the First World War at Taranto for an Austrian fleet that did not come out. The model shows her as she was then. Rebuilt from 1937 to 1940 like the Caio Duilio, she escorted convoys to Africa, and after the war she was for a time the flagship of the new Italian navy.
+de Nach dem Admiral von Genua benannt, wartete sie den Ersten Weltkrieg über in Tarent auf eine österreichische Flotte, die nicht auslief. Das Modell zeigt sie in dieser Zeit. Von 1937 bis 1940 wie die Caio Duilio umgebaut, sicherte sie Geleitzüge nach Afrika, und nach dem Krieg war sie zeitweise Flaggschiff der neuen italienischen Marine.
+look Length, beam and guns are published ones. Turrets, funnels and masts stand as on the plates of the Naval Annual of 1915, houses and small fittings are set by eye. | Länge, Breite und Geschütze sind veröffentlichte Angaben. Türme, Schornsteine und Masten stehen wie auf den Tafeln des Naval Annual von 1915, Aufbauten und Kleinteile sind nach Augenmaß gesetzt.
+see https://www.navypedia.org/ships/italy/it_bb_duilio.htm Navypedia, Caio Duilio class
+see https://archive.org/details/brasseysnavala1915brasuoft Brassey’s Naval Annual 1915
+unsure part
+
+= steel:Caio Duilio | armour | italy | 1940
+model duilio italy1861
+built 1913 | Castellammare di Stabia, naval yard | Castellammare di Stabia, Marinewerft
+rig Steam turbines, 26 knots after the rebuilding. Ten 32 cm guns | Dampfturbinen, nach dem Umbau 26 Knoten. Zehn 32-cm-Geschütze
+crew 1,485 | 1485
+fate Struck from the list in 1956 and broken up | 1956 aus der Liste gestrichen und abgebrochen
+en In service since 1915, she was completely rebuilt at Genoa from 1937 to 1940. Hit by a torpedo at Taranto in November 1940, she was run ashore and back at sea half a year later. In 1943 she sailed to Malta with the fleet and ended her days as a training ship.
+de Seit 1915 im Dienst, wurde sie von 1937 bis 1940 in Genua völlig umgebaut. Im November 1940 in Tarent von einem Torpedo getroffen, wurde sie auf Strand gesetzt und war ein halbes Jahr später wieder auf See. 1943 fuhr sie mit der Flotte nach Malta und endete als Schulschiff.
+look Length, beam and guns are published ones. Superstructure, masts and small guns follow descriptions and are estimated. | Länge, Breite und Geschütze sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze folgen Beschreibungen und sind geschätzt.
+see https://www.navypedia.org/ships/italy/it_bb_duilio.htm Navypedia, Caio Duilio class
+unsure part
+
+= steel:Regina Margherita | armour | italy | 1904
+model margherita italy1861
+built 1901 | La Spezia, naval yard | La Spezia, Marinewerft
+rig Piston engines, 20 knots. Four 30.5 cm guns | Kolbenmaschinen, 20 Knoten. Vier 30,5-cm-Geschütze
+crew 812 | 812
+fate Sunk by mines off Valona on 11 December 1916 | Am 11. Dezember 1916 vor Valona durch Minen gesunken
+en Leaving Valona on a stormy night, she ran on two mines laid by the German submarine UC 14 and sank within minutes. 675 men died, among them the general commanding the Italian troops in Albania.
+de Als sie in einer stürmischen Nacht Valona verließ, lief sie auf zwei Minen des deutschen U-Boots UC 14 und sank binnen Minuten. 675 Männer starben, darunter der General der italienischen Truppen in Albanien.
+look Length, beam and guns are published ones. Turrets, funnels and masts stand as on the plates of the Naval Annual of 1915, houses and small fittings are set by eye. | Länge, Breite und Geschütze sind veröffentlichte Angaben. Türme, Schornsteine und Masten stehen wie auf den Tafeln des Naval Annual von 1915, Aufbauten und Kleinteile sind nach Augenmaß gesetzt.
+see https://www.navypedia.org/ships/italy/it_bb_regina_margherita.htm Navypedia, Regina Margherita class
+see https://archive.org/details/brasseysnavala1915brasuoft Brassey’s Naval Annual 1915
+unsure part
+
+= steel:Benedetto Brin | armour | italy | 1905
+model margherita italy1861
+built 1901 | Castellammare di Stabia, naval yard | Castellammare di Stabia, Marinewerft
+rig Piston engines, 20 knots. Four 30.5 cm guns | Kolbenmaschinen, 20 Knoten. Vier 30,5-cm-Geschütze
+crew About 900 | Etwa 900
+fate Blew up at Brindisi on 27 September 1915 | Am 27. September 1915 in Brindisi explodiert
+en She bears the name of the engineer who built the modern Italian navy and designed her before he died. On 27 September 1915 her after magazine exploded in the harbour of Brindisi. More than 450 men died. Italy blamed Austrian saboteurs, but decaying powder is possible as well.
+de Sie trägt den Namen des Ingenieurs, der die moderne italienische Marine aufbaute und sie vor seinem Tod entwarf. Am 27. September 1915 explodierte im Hafen von Brindisi ihre hintere Munitionskammer. Mehr als 450 Männer starben. Italien gab österreichischen Saboteuren die Schuld, doch auch zersetztes Pulver ist möglich.
+look Length, beam and guns are published ones. Turrets, funnels and masts stand as on the plates of the Naval Annual of 1915, houses and small fittings are set by eye. | Länge, Breite und Geschütze sind veröffentlichte Angaben. Türme, Schornsteine und Masten stehen wie auf den Tafeln des Naval Annual von 1915, Aufbauten und Kleinteile sind nach Augenmaß gesetzt.
+see https://www.navypedia.org/ships/italy/it_bb_regina_margherita.htm Navypedia, Regina Margherita class
+see https://archive.org/details/brasseysnavala1915brasuoft Brassey’s Naval Annual 1915
+unsure part
+
+= steel:Sardegna | armour | italy | 1895
+model sardegna italy1861
+built 1890 | La Spezia, naval yard | La Spezia, Marinewerft
+rig Piston engines, 20 knots. Four 34.3 cm guns | Kolbenmaschinen, 20 Knoten. Vier 34,3-cm-Geschütze
+crew About 790 | Etwa 790
+fate Struck from the list in 1923 | 1923 aus der Liste gestrichen
+en When she entered service she was one of the fastest battleships in the world. Her huge guns stood in the open behind low armour. In the First World War the old ship protected Venice, and in 1918 she lay off Constantinople with the Allied fleet.
+de Als sie in Dienst kam, war sie eines der schnellsten Linienschiffe der Welt. Ihre riesigen Geschütze standen offen hinter niedrigem Panzer. Im Ersten Weltkrieg schützte das alte Schiff Venedig, und 1918 lag sie mit der alliierten Flotte vor Konstantinopel.
+look Length, beam and guns are published ones. Superstructure, masts and small guns follow descriptions and are estimated. | Länge, Breite und Geschütze sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze folgen Beschreibungen und sind geschätzt.
+see https://www.navypedia.org/ships/italy/it_bb.htm Navypedia, capital ships of Italy
+unsure part
+
+= steel:France | armour | france | 1914
+model courbet french
+built 1912 | Saint-Nazaire, Chantiers de la Loire | Saint-Nazaire, Chantiers de la Loire
+rig Steam turbines, 21 knots. Twelve 30.5 cm guns | Dampfturbinen, 21 Knoten. Zwölf 30,5-cm-Geschütze
+crew 1,108 | 1108
+fate Struck a rock in Quiberon Bay and sank on 26 August 1922 | Am 26. August 1922 in der Bucht von Quiberon auf einen Felsen gelaufen und gesunken
+en In July 1914, still on trials, she carried President Poincaré to Saint Petersburg and was on her way home when Austria sent its ultimatum to Serbia. In 1919 her crew raised the red flag off Sevastopol and refused to fight the Bolsheviks. Three years later an uncharted rock ended her career in peace.
+de Im Juli 1914, noch auf Probefahrten, brachte sie Präsident Poincaré nach Sankt Petersburg und war auf der Heimfahrt, als Österreich Serbien das Ultimatum stellte. 1919 hisste ihre Besatzung vor Sewastopol die rote Fahne und weigerte sich, gegen die Bolschewiki zu kämpfen. Drei Jahre später beendete ein Felsen, der auf keiner Karte stand, im Frieden ihre Laufbahn.
+look Length, beam and guns are published ones. Turrets, funnels and masts stand as on the plates of the Naval Annual of 1915, houses and small fittings are set by eye. | Länge, Breite und Geschütze sind veröffentlichte Angaben. Türme, Schornsteine und Masten stehen wie auf den Tafeln des Naval Annual von 1915, Aufbauten und Kleinteile sind nach Augenmaß gesetzt.
+see https://www.navypedia.org/ships/france/fr_bb_courbet.htm Navypedia, Courbet class
+see https://archive.org/details/brasseysnavala1915brasuoft Brassey’s Naval Annual 1915
+unsure part
