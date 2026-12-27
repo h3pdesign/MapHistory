@@ -3,7 +3,7 @@ import * as T from 'three'
 import {landKit} from '../land/kit.js'
 import {coach} from './shell.js'
 
-export const chrome=['#d8dadc','chrome'],nickel=['#cfc6b0','chrome'],brass=['#c79b3b','chrome'],steel=['#8d9196','metal'],black=['#141414','paint'],rubber=['#1b1b1c','rubber'],dark=['#0b0b0c','shade'],glass=['#8fa5a2','glass'],lens=['#f3f6f4','lens'],amber=['#d9730f','gem'],red=['#a80f12','gem']
+export const chrome=['#d8dadc','chrome'],nickel=['#cfc6b0','chrome'],brass=['#c79b3b','chrome'],steel=['#8d9196','metal'],black=['#141414','paint'],rubber=['#1b1b1c','rubber'],dark=['#0b0b0c','shade'],glass=['#8fa5a2','pane'],lens=['#f3f6f4','lens'],amber=['#d9730f','gem'],red=['#a80f12','gem']
 const turn=[0,Math.PI/2,0]
 
 /**

@@ -9,6 +9,7 @@ import {modelList} from './modelList.js'
 import {buildMark,known} from './shipRegister.js'
 import {landModels} from './land/register.js'
 import {carModels} from './cars/data.js'
+import {trainModels} from './trains/data.js'
 import {castles3d} from './castles/index.js'
 import {century,tileWall} from './tileWall.js'
 
@@ -35,6 +36,7 @@ const groups={
   planes:[['Aircraft','Flugzeuge'],'#history?area=ĉ&raids=aircraft'],
   airships:[['Airships','Luftschiffe'],'#zeppelins?list=ships','whole'],
   cars:[['Cars','Autos'],'#ships?part=cars'],
+  trains:[['Trains','Züge'],'#ships?part=trains'],
   rockets:[['Rockets','Raketen'],'#moon','night'],
   craft:[['Spacecraft, landers and rovers','Raumschiffe, Landegeräte und Fahrzeuge'],'#moon','night'],
   machines:[['Machines in drawings','Maschinen in Zeichnungen'],'#history?specials','sheet'],
@@ -84,7 +86,7 @@ export function createModels(leave){
     el.setAttribute('aria-label',title)
     q('h1').textContent=title
     q('[data-back]').title=t('Back','Zurück')
-    search.placeholder=t('Ship, tank, aircraft, car, castle, battle','Schiff, Panzer, Flugzeug, Auto, Burg, Schlacht')
+    search.placeholder=t('Ship, tank, aircraft, castle, battle','Schiff, Panzer, Flugzeug, Burg, Schlacht')
     search.setAttribute('aria-label',t('Search the models','Modelle durchsuchen'))
     order.setAttribute('aria-label',t('Order','Sortierung'))
     const chosen=order.value||'group'
@@ -97,12 +99,12 @@ export function createModels(leave){
       b.dataset.group=id
       return b
     }))
-    q('.shipLead').textContent=t('Everything this atlas shows as a model: ships on their stands, tanks, cannons and soldiers, aircraft, airships, cars, rockets and landers, the machines that drove them, castles, whole cities and the battles in 3D. Choose one to open it.','Alles, was dieser Atlas als Modell zeigt: Schiffe auf ihren Sockeln, Panzer, Kanonen und Soldaten, Flugzeuge, Luftschiffe, Autos, Raketen und Landegeräte, die Maschinen, die sie antrieben, Burgen, ganze Städte und die Schlachten in 3D. Wählen Sie eines, um es zu öffnen.')
+    q('.shipLead').textContent=t('Everything this atlas shows as a model: ships on their stands, tanks, cannons and soldiers, aircraft, airships, cars, trains, rockets and landers, the machines that drove them, castles, whole cities and the battles in 3D. Choose one to open it.','Alles, was dieser Atlas als Modell zeigt: Schiffe auf ihren Sockeln, Panzer, Kanonen und Soldaten, Flugzeuge, Luftschiffe, Autos, Züge, Raketen und Landegeräte, die Maschinen, die sie antrieben, Burgen, ganze Städte und die Schlachten in 3D. Wählen Sie eines, um es zu öffnen.')
     filter()
   }
   let loading
   const load=()=>loading??=Promise.all(['ships/index','zeppelins/zeppelins','moon/missions','specials/specials'].map(n=>fetch(`./${n}.json`).then(r=>{if(!r.ok)throw Error(t('The models could not be loaded.','Die Modelle konnten nicht geladen werden.'));return r.json()}))).then(([ships,air,moon,machines])=>{
-    ({kinds,list}=modelList({ships,airships:air.ships,missions:moon.missions,machines,known,land:landModels,cars:carModels,castles:castles3d}))
+    ({kinds,list}=modelList({ships,airships:air.ships,missions:moon.missions,machines,known,land:landModels,cars:carModels,trains:trainModels,castles:castles3d}))
     for(const m of list)m.words=normalize([...m.name,...groups[m.group][0],...m.about||[],...m.land||[],...m.where||[],...m.b?known.builds[m.b]:[],m.year??''].join(' '))
     onLanguage(render)
   }).catch(e=>{loading=null;throw e})

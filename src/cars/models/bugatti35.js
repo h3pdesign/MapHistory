@@ -53,7 +53,7 @@ export function build(){
   box([-.5,.3,0],[1,.02,.6],black);box([0,.33,0],[2.2,.05,.46],dark);box([-.12,.5,0],[.02,.4,.7],black)
   // Outside brake lever, exhaust, small screen, filler on the tail
   tube([[-.05,.45,.45],[-.02,.62,.47],[-.1,.8,.47]],[[.006,.012],[.006,.01],[.008,.008]],steel,{n:8});tube([[.9,.52,-.31],[.75,.42,-.39],[.3,.34,-.43],[-1,.3,-.4],[-1.9,.32,-.3]],.027,steel,{n:14})
-  at([-.03,1.03,.13],[0,0,.5],()=>{draw.grid([[-.12,.12].map(z=>[0,0,z]),[-.11,.11].map(z=>[0,.14,z])],['#9fb4b2','glass']);tube([[0,0,-.12],[0,.14,-.11],[0,.145,0],[0,.14,.11],[0,0,.12]],.004,nickel,{n:6})})
+  at([-.03,1.03,.13],[0,0,.5],()=>{draw.grid([[-.12,.12].map(z=>[0,0,z]),[-.11,.11].map(z=>[0,.14,z])],['#9fb4b2','pane']);tube([[0,0,-.12],[0,.14,-.11],[0,.145,0],[0,.14,.11],[0,0,.12]],.004,nickel,{n:6})})
   turned([[0,.055],[.012,.05],[.016,.03],[.04,.028],[.044,.001]],nickel,{centre:[-1.22,.915,0],turn:[0,0,Math.PI/2+.12]});bar([-1.255,.965,-.045],[-1.255,.965,.045],.007,nickel)
   // Wheels cast in one piece with their drums: eight flat spokes and a ring of bolts
   const w=wheel({r:.36,wide:.125,rim:.262,style:'cast',colour:cast,draw:({kit,h,rim,across})=>{
