@@ -159,7 +159,7 @@ function battery(scene,{group,muzzles,parts=[],footed},size,year,{speed,mg,burst
 }
 /**
  * Shows a model on a stand that can be turned. plane comes from buildPlane of src/planeModel.js, or is another {group,props,length,span,belly,box,dispose}
- * with its nose towards +x. A model with footed stands on the base with a floor of earth, others are held by a rod. still draws single pictures, for scripts/plane-pictures.mjs.
+ * with its nose towards +x. A model with footed stands on the base with a floor of earth, or of felt in the colour plane.felt, others are held by a rod. still draws single pictures, for scripts/plane-pictures.mjs.
  * weapons are ids of src/land/ordnance.js that lie in front of the stand. year tells which powder its guns burn, arms how fast they fire (motorOf of src/motors.js). Gives back {canvas,view(angle,height,zoom),above(),armed,fire(),dispose}.
  */
 export function planeStage(host,plane,{title='',sub='',label='',still=false,year=1940,arms,weapons=[]}={}){
@@ -177,7 +177,7 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
   const reach=footed?plane.foot.getSize(new T.Vector3()):null,long=footed?reach.x+size*.12:size*.34,deep=footed?reach.z+size*.12:size*.19,high=size*(plane.run?.034:footed?.055:.036),mid=footed?plane.foot.getCenter(new T.Vector3()):new T.Vector3(),part=(g,m,x,y,z)=>{const mesh=new T.Mesh(own(g),m);mesh.position.set(x,y,z);mesh.castShadow=mesh.receiveShadow=true;stand.add(mesh);return mesh}
   stand.position.set(mid.x,0,mid.z)
   part(new RoundedBoxGeometry(long,high,deep,5,high*.25),wood,0,floor-high/2,0);part(new RoundedBoxGeometry(long*1.07,high*.42,deep*1.13,4,high*.15),wood,0,floor-high*1.1,0)
-  if(footed){const earth=own(ground(plane.earth));part(new RoundedBoxGeometry(long*.965,soil*2,deep*.965-size*.012,3,soil*.4),own(new T.MeshStandardMaterial({map:earth,bumpMap:earth,bumpScale:2,roughness:1})),0,floor,0)}
+  if(footed){const earth=plane.felt?null:own(ground(plane.earth));part(new RoundedBoxGeometry(long*.965,soil*2,deep*.965-size*.012,3,soil*.4),own(new T.MeshStandardMaterial({...earth?{map:earth,bumpMap:earth,bumpScale:2}:{color:plane.felt},roughness:1})),0,floor,0)}
   else part(new T.CylinderGeometry(size*.0065,size*.0085,plane.belly-floor+.25,20),brass,0,(plane.belly+floor)/2+.1,0),part(new T.CylinderGeometry(size*.024,size*.028,size*.008,32),brass,0,floor+size*.004,0)
   if(title){const w=Math.min(long*.62,high*4.2),map=own(plate(title,sub)),sheet=new T.Mesh(own(new T.PlaneGeometry(w,w*200/1024)),own(new T.MeshStandardMaterial({map,metalness:.35,roughness:.4})));sheet.scale.setScalar(Math.min(1,high*.8/(w*200/1024)));sheet.position.set(0,floor-high*.5,deep/2+.01);stand.add(sheet)}
   // To the left of the name plate, away from the buttons, for an aircraft below its nose
@@ -213,6 +213,7 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
     if(!calm)for(const wheel of plane.props)wheel.rotation.x+=past*((plane.parked?0:1.4)+(plane.parked?9:22)*spin)
     // The wheels and rods of a train turn only while its engine runs.
     if(!calm&&spin>.003)plane.run?.(past*spin)
+    plane.glow?.(spin)
     if(guns&&(!calm||guns.busy()))guns.step(past)
     if(guns?.high)widen(guns.high(),past)
     controls.update();draw()
