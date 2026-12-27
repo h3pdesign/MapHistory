@@ -13,9 +13,11 @@ export function framed(id,large){
   return el
 }
 export const faceOf=p=>p.picture&&`./art/people/${p.id}.webp`
+// Nobody drew them, as far as we know. A page with their name stands for them.
+export const unseen={amo:'amo-title'}
 /** A portrait in an oval, or the initials where no free portrait exists. */
 export function oval(p,loading){
-  const el=make('span','amOval',faceOf(p)?image(faceOf(p),240,320,loading):make('b','',of(p.name).split(/[\s-]+/).filter(w=>/^\p{Lu}/u.test(w)).map(w=>w[0]).join('').slice(0,3)))
+  const el=make('span','amOval',faceOf(p)?image(faceOf(p),240,320,loading):unseen[p.id]?image(`./aufklaerung/${unseen[p.id]}.webp`,...pictures[unseen[p.id]],loading):make('b','',of(p.name).split(/[\s-]+/).filter(w=>/^\p{Lu}/u.test(w)).map(w=>w[0]).join('').slice(0,3)))
   el.style.setProperty('--tone',p.colour)
   return el
 }

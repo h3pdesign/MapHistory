@@ -152,6 +152,8 @@
 .amTales p{margin:2px 0 3px}
 .amTales a{font-size:12.5px;color:var(--accent)}
 
+#aufklaerung .amHeroIn>.amFrame{width:190px}
+
 /* Schiller's room: plum walls and candle light. */
 .amRoom{--wall:#5b2f3a;padding-bottom:56px;background:light-dark(#fbf7ee,#1c1917)}
 .amRoomHero{padding:14px max(20px,50% - 560px) 44px;color:#fbeed6;background:radial-gradient(ellipse 45% 80% at 25% 50%,#a5604d,#0000),linear-gradient(#41202b,#5b2f3a)}
@@ -217,6 +219,81 @@
 .amGrave{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 34px;margin-top:20px}
 .am-goethe .amFrame{background:#efe6d0;padding:14px}
 
+/* The room of the French Revolution, dark red, and that of the circle of Weimar and Jena, green as the park on the Ilm. */
+.amUprising .amRoomHero{background:radial-gradient(ellipse 45% 80% at 25% 50%,#8f3b35,#0000),linear-gradient(#2b1518,#4e2024)}
+.amMuses .amRoomHero{background:radial-gradient(ellipse 45% 80% at 25% 50%,#7d8a53,#0000),linear-gradient(#23332a,#3d5340)}
+#aufklaerung .amRoom h4{font-size:19px;line-height:1.25}
+#aufklaerung .amRoomPart>h4{margin-top:30px}
+.amRoomPart>:is(.amPromises,.amDead,.amVoices,.amBlame,.amSides,.amTables,.amCircle,.amPost){margin-top:24px}
+.amPromises,.amVoices,.amTables{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:18px}
+:is(.amPromises,.amTables)>article{display:flex;flex-direction:column;padding:18px 20px 20px;border-radius:12px;background:light-dark(#fffdf7,#27231f);box-shadow:0 1px 3px #0003,0 12px 24px -16px #0007}
+.amPromises small,.amTables small{font-size:13px;color:var(--muted)}
+.amPromises q{margin-top:5px;font:italic 20px/1.32 var(--serif)}
+.amPromises article>b{margin-top:12px;font-size:13.5px;color:light-dark(#9c2f2c,#f0a08c)}
+:is(.amPromises,.amTables,.amVoice,.amDead,.amBlame,.amWho) p{margin:6px 0 0;font-size:14.5px;line-height:1.58;text-wrap:pretty}
+:is(.amPromises,.amTables) .amLinks{margin-top:auto;padding-top:14px}
+.amDead{display:grid;gap:24px}
+#aufklaerung .amDead h4{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-size:17px}
+.amDead h4 b{font-weight:600;font-variant-numeric:tabular-nums}
+.amBar{position:relative;display:block;height:13px;margin-top:7px;border-radius:0 4px 4px 0;background:light-dark(#00000010,#ffffff14)}
+.amBar i{position:absolute;inset:0 auto 0 0;width:max(2px,var(--least));border-radius:0 4px 4px 0;background:light-dark(#9c2f2c,#d9614f)}
+.amBar i:first-child:not(:only-child){border-radius:0}
+.amBar .amUnsure{left:max(2px,var(--least));width:calc(var(--most) - var(--least));opacity:.42}
+.amDead+div{margin-top:34px}
+.amShares{display:flex;gap:2px;margin-top:12px}
+.amShares span{flex:1 1 0;min-width:74px;padding:10px 10px 12px;border-radius:4px;background:light-dark(#efe3d2,#3a322b);font-size:13px;line-height:1.35}
+.amShares b{display:block;font:normal 25px/1.1 var(--serif)}
+.am-forster .amLife{margin-bottom:30px}
+#aufklaerung .amPost button{border-left:5px solid var(--tone)}
+#aufklaerung .amPost button[aria-pressed=true]{border-color:var(--tone);background:var(--tone);color:#fff}
+.amPost [data-tone='0']{--tone:#c79a2b}
+.amPost [data-tone='1']{--tone:#5f7f98}
+.amPost [data-tone='2']{--tone:#8a4a7d}
+.amPost [data-tone='3']{--tone:#b0372c}
+.amLetter{min-height:210px;box-sizing:border-box;margin-top:16px;padding:26px 34px 28px;border-left:5px solid var(--tone);border-radius:3px;background:light-dark(#fffdf6,#28241f);box-shadow:0 1px 3px #0003,0 12px 26px -14px #0007}
+.amLetter small{font-size:14px;color:var(--muted)}
+.amLetter q{display:block;margin-top:9px;max-width:820px;font:italic 25px/1.4 var(--serif);text-wrap:pretty}
+.amLetter p{margin:14px 0 0;max-width:720px;font-size:15px;line-height:1.6}
+.amSides,.amBlame{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 46px}
+.amSides ul{margin:10px 0 0;padding:0;list-style:none}
+.amSides li{padding:11px 0;border-top:1px solid var(--edge);font-size:15px;line-height:1.6;text-wrap:pretty}
+.amBlame>div{padding-top:13px;border-top:2px solid light-dark(#b98a5a,#8a6540)}
+.amVoice{display:flex;flex-direction:column;gap:14px;margin:0;padding:20px;border-radius:12px;background:light-dark(#fffdf7,#27231f);box-shadow:0 1px 3px #0003,0 12px 24px -16px #0007}
+.amRoom .amVoice blockquote{padding:0;border:0}
+.amRoom .amVoice q{font-size:20px;line-height:1.36}
+.amVoice p{margin-top:10px}
+.amSpoken b{display:block;font-size:14px;font-weight:600}
+.amSpoken small{font-size:12.5px;color:var(--muted)}
+
+/* Year by year: two towns that fill and empty. */
+.amYears{display:flex;align-items:center;gap:18px}
+#aufklaerung .amYears output{padding:0;border:0;background:none;color:inherit;font:normal 46px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+.amYears input{flex:1;min-width:0;height:5px;padding:0;border:0;border-radius:3px;background:light-dark(#0002,#fff3);accent-color:#4c6b4d}
+#aufklaerung .amYears .amPlay{flex:none;height:38px;padding:0 15px 0 12px;border-radius:19px;background:#4c6b4d;color:#fff;font-size:13px}
+.amTowns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+#aufklaerung .amTown{min-height:128px;padding:15px 18px 18px;border-radius:14px;background:light-dark(#eef0e2,#262b23)}
+#aufklaerung .amTown:last-child{grid-column:1/-1;min-height:0}
+.amTown.empty{visibility:hidden}
+#aufklaerung .amTown h4{display:flex;align-items:baseline;gap:9px;font-size:22px}
+.amTown h4 small{font:500 13px/1 system-ui,sans-serif;color:var(--muted)}
+.amFolk{display:flex;flex-wrap:wrap;gap:12px 6px;margin-top:12px;min-height:88px}
+#aufklaerung .amSoul{display:flex;flex-direction:column;justify-content:start;align-items:center;gap:5px;width:74px;height:auto;padding:4px 0;border-radius:9px;background:none;color:inherit;font-size:11.5px;font-weight:500;line-height:1.2;text-align:center;white-space:normal;transition:opacity .25s}
+#aufklaerung .amSoul:hover{background:light-dark(#0000000d,#ffffff14)}
+.amSoul .amOval{width:46px;padding:3px}
+.amSoul .amOval b{font-size:14px}
+.amSoul small{display:block;color:var(--muted)}
+.amSoul.guest .amOval{outline:2px dashed light-dark(#6d7f52,#a9bd8a);outline-offset:2px}
+#aufklaerung .amSoul[aria-pressed=true]{background:#4c6b4d;color:#fff}
+.amSoul.far{opacity:.28}
+.amCircle>.amSource{margin-top:12px}
+.amYear{min-height:240px;margin-top:20px}
+.amWho{max-width:760px;margin-bottom:20px}
+.amFaces{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:12px}
+#aufklaerung .amFaces button{width:42px;height:auto;padding:0;background:none}
+.amFaces .amOval{width:42px;padding:3px;box-shadow:none}
+.amFaces .amOval b{font-size:12px}
+.amOval img[src*='/amo-title.']{object-position:50% 78%}
+
 @media(max-width:900px){
   .amTravel{grid-template-columns:minmax(0,1fr)}
   .amBoard{height:min(46dvh,440px)}
@@ -224,7 +301,7 @@
   .amWayHead{padding-left:16px}
   .amStops{max-height:290px;padding-inline:12px}
   .amLife{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .amPoem,.amGrave,.amPair{grid-template-columns:minmax(0,1fr)}
+  .amPoem,.amGrave,.amPair,.amSides,.amBlame{grid-template-columns:minmax(0,1fr)}
   .amPair .amFrame{max-width:320px}
 }
 @media(max-width:800px){
@@ -274,6 +351,15 @@
   .amVerses{margin-inline:-6px;padding:20px 18px}
   .amVerses p{font-size:16px}
   .amVerses.both p{gap:9px}
+  .amLetter{padding:20px 18px 22px}
+  .amLetter q{font-size:21px}
+  .amYears{flex-wrap:wrap;gap:10px 16px}
+  .amYears input{order:1;flex-basis:100%}
+  .amTowns{grid-template-columns:minmax(0,1fr);gap:9px}
+  #aufklaerung .amTown{min-height:0;padding:11px 7px 13px 10px;border-radius:11px}
+  .amFolk{gap:9px 1px}
+  #aufklaerung .amSoul{width:63px;font-size:11px}
+  .amSoul .amOval{width:38px}
   .amLine{grid-template-columns:minmax(0,1fr);gap:0}
   .amLine>:last-child{font-size:14px;line-height:1.4}
 }
