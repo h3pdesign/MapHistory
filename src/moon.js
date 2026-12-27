@@ -1,4 +1,4 @@
-import {createElement,ArrowLeft,ArrowUpRight,Box,Globe,Minus,Moon,Orbit,Pause,Play,Plus,Rocket,RotateCcw,Route,Tag,Search} from 'lucide'
+import {createElement,ArrowLeft,ArrowUpRight,Box,Globe,Minus,Moon,Orbit,Pause,Play,Plus,Rocket,RotateCcw,Route,Tag,Search,Volume2,VolumeX} from 'lucide'
 import {sureMark} from './certainty.js'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
@@ -6,6 +6,8 @@ import {openLink} from './links.js'
 import {leaving} from './trail.js'
 import {fetch} from './files.js'
 import {holding} from './holding.js'
+import {gunSound} from './gunSound.js'
+import {hearLaunch} from './moon/launchSound.js'
 import {rocketNames} from './modelsData.js'
 import './moon.css'
 
@@ -156,6 +158,8 @@ export function createMoon(leave){
   }
   async function fly(m,at=0,going=true){
     if(!scene)return
+    // Within the press, or the browser stays silent.
+    if(going)gunSound.ready()
     if(mode!=='flight')leaving()
     mode='flight';phase=null
     mark()
@@ -166,15 +170,17 @@ export function createMoon(leave){
   }
   function controls(m){
     const range=Object.assign(make('input'),{type:'range',min:0,max:1000,value:0}),play=button('moonPlay',()=>scene.pause()),name=make('strong'),when=make('small'),pace=button('moonPace',()=>{fast=fast===1?2:fast===2?.5:1;scene.pace(fast);pace.textContent=fast.toLocaleString(language)+'×'})
-    const held=holding(range)
+    const held=holding(range),sound=button('moonAgain',()=>{if(gunSound.toggle())gunSound.ready(true);loudness()}),loudness=()=>{sound.replaceChildren(icon(gunSound.on?Volume2:VolumeX));sound.title=t('Sound of the launch','Ton des Starts');sound.setAttribute('aria-label',sound.title);sound.setAttribute('aria-pressed',gunSound.on)}
+    loudness()
     let fast=1
     pace.textContent='1×'
     pace.title=t('Speed','Tempo')
     range.setAttribute('aria-label',t('Moment of the flight','Zeitpunkt des Flugs'))
     range.oninput=()=>{scene.pause(true);scene.seek(range.value/1000*scene.playing.flight.total)}
-    player.replaceChildren(play,make('div','moonPhase',name,when),range,make('div','moonMarks'),pace,button('moonAgain',()=>{scene.seek(0);scene.pause(false)},icon(RotateCcw)),button('moonEnd',()=>go(m.orbit||!m.at?m.orbit?'earth':'moon':'site',m),t('End','Beenden')))
+    player.replaceChildren(play,make('div','moonPhase',name,when),range,make('div','moonMarks'),pace,button('moonAgain',()=>{scene.seek(0);scene.pause(false)},icon(RotateCcw)),sound,button('moonEnd',()=>go(m.orbit||!m.at?m.orbit?'earth':'moon':'site',m),t('End','Beenden')))
     player.querySelector('.moonAgain').title=t('From the beginning','Von vorn')
     player.update=p=>{
+      hearLaunch(p,()=>el.open&&mode==='flight')
       if(!play.matches(`[data-going="${p.going}"]`)){play.dataset.going=p.going;play.replaceChildren(icon(p.going?Pause:Play));play.title=p.going?t('Pause','Anhalten'):t('Play','Abspielen');play.setAttribute('aria-label',play.title)}
       if(!held())range.value=p.t/p.flight.total*1000
       range.style.setProperty('--pct',p.t/p.flight.total*100+'%')

@@ -63,7 +63,7 @@ const after=new Set(['khufu','uluburun','kyrenia','marsala','nydam','oseberg','g
 /** How sure the model of a ship is. d is its row in public/ships/details.json, plans whether the register names what it was measured on. */
 export const shipLevel=(id,d,plans)=>plans?carried.has(d.model.kind)?'reconstructed':'measured':after.has(id)?'reconstructed':'estimated'
 // No engine from before gunpowder survives whole. They follow old rules and texts.
-const engines=new Set(['gr-gastraphetes','gr-lithobolos','gr-polybolos','ro-scorpion','ro-ballista','ro-carroballista','ro-onager','cn-traction','cn-triple-bow','trebuchet','springald','kr-hwacha'])
+const engines=new Set(['gr-gastraphetes','gr-lithobolos','gr-polybolos','ro-scorpion','ro-ballista','ro-carroballista','ro-onager','cn-traction','cn-whirlwind','cn-seven-pole','cn-triple-bow','perriere','mangonel','couillard','trebuchet','springald','kr-hwacha'])
 /** How sure the model of a tank, gun, unit or aircraft of the register is. */
 export const landLevel=s=>s.land.sure||(engines.has(s.id)||['greek','roman','ancient','medieval'].includes(s.k)?'reconstructed':'estimated')
 
