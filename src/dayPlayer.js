@@ -44,18 +44,21 @@ export function dayPlayer(dock,{camera}){
     }
     voyage.show(time)
   }
-  function start(){
-    if(at===last())go(0)
+  // Up to the end, or without a stop up to one moment, whose view then stays all the way.
+  function start(until){
+    const direct=until!==undefined
+    if(!direct&&at===last())go(0)
     play.replaceChildren(createElement(Pause),'Pause')
     // From where the clock stands. A moment just reached stays for as long as it takes to read.
-    let from=now,since=performance.now()+(now===voyage.moments[at][0]?readingTime(story.textContent,READ):0)
+    let from=now,since=performance.now()+(!direct&&now===voyage.moments[at][0]?readingTime(story.textContent,READ):0)
     const step=time=>{
       playing=requestAnimationFrame(step)
-      const target=voyage.moments[at+1]?.[0]
+      const target=voyage.moments[direct?until:at+1]?.[0]
       if(time<since)return
       const part=Math.min(1,(time-since)/SAIL)
-      show(from+(target-from)*ease(part))
+      show(from+(target-from)*ease(part),!direct)
       if(part<1)return
+      if(direct)return pause()
       from=target
       since=time+readingTime(story.textContent,READ)
       if(at===last())pause()
@@ -65,6 +68,14 @@ export function dayPlayer(dock,{camera}){
   function go(index){
     at=-1
     show(voyage.moments[Math.max(0,Math.min(last(),index))][0])
+  }
+  // Lets the ships sail on to a later moment, or shows it at once.
+  function sail(index){
+    pause()
+    const [time,,,,,view]=voyage.moments[index]
+    if(time<=now||matchMedia('(prefers-reduced-motion: reduce)').matches)return go(index)
+    if(view)camera(...view)
+    start(index)
   }
   function text(){
     const german=Number(language==='de'),moment=voyage.moments[at]
@@ -114,16 +125,16 @@ export function dayPlayer(dock,{camera}){
     dock.classList.remove('developing')
     leave()
   }
-  play.onclick=()=>playing?pause():start()
+  play.onclick=()=>{playing?pause():start()}
   q('[data-prev]').onclick=()=>{pause();go(at-1)}
   q('[data-next]').onclick=()=>{pause();go(at+1)}
   q('[data-close]').onclick=close
   scrub.oninput=()=>{pause();show(Number(scrub.value))}
   onLanguage(labels)
   return {
-    pause,close,
+    pause,close,sail,
     on:()=>!!voyage,
-    // Where a campaign stands, for the way back from a scene in 3D: its file and id, and the clock. return(place) keeps it for the next open().
+    // Where a campaign stands, for the way back from a scene in 3D: its file and id, and the clock. return(place) keeps it for the next open(), also with the number of a moment instead of the clock.
     place:()=>voyage?.days?{file:voyage.days[0],id:voyage.days[1],now}:null,
     return(place){back=place},
     // next has the name of the campaign, its file and id as days, its clock and moments, byDay where no hours are known, a link to a scene in 3D as the last of a moment, show(minutes) and leave(). It plays at once,
@@ -139,6 +150,7 @@ export function dayPlayer(dock,{camera}){
       labels()
       const place=back?.id===next.days?.[1]?back:null
       back=null
+      if(place?.moment>=0)return go(place.moment)
       if(place){at=-1;return show(place.now)}
       go(0)
       if(!matchMedia('(prefers-reduced-motion: reduce)').matches)start()

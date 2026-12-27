@@ -497,7 +497,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     more.onclick=()=>openRoutes([town])
   }
   // Leads from the card of an event to another one, or to the same one on the map of another theme.
-  async function visit(row,id=area.value){
+  async function visit(row,id=area.value,years){
     leaving()
     stop()
     gallery?.close()
@@ -516,7 +516,8 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       await enter()
     }
     const [lo,hi]=span(),half=Math.max(25,(hi-lo)/2)
-    if(row[0]<lo||row[0]>hi)setRange(row[0]-half,row[0]+half)
+    if(years)setRange(...years)
+    else if(row[0]<lo||row[0]>hi)setRange(row[0]-half,row[0]+half)
     if(!rows.includes(row))only(null)
     choose(row)
   }
@@ -1434,6 +1435,20 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     if(other)camera(...other.view)
     else if(place?.length===2&&place.every(Number.isFinite))camera(...place,40)
   }
+  // A campaign that plays by day and hour, at one of its moments. From an earlier moment its ships sail there.
+  async function openDays(id,file,voyage,moment){
+    if(days.place()?.id===voyage&&area.value===id)return days.sail(moment)
+    if(area.value!==id||search.value){
+      search.value=''
+      area.value=id
+      await enter()
+    }
+    stop()
+    closeCard()
+    days.return({file,id:voyage,moment})
+    if(playable.has(file))playable.get(file)(voyage)
+    else awaited={file,id:voyage,area:id}
+  }
   // New words from outside, for which the filters of an earlier search no longer hold.
   let sought=false
   function find(words){
@@ -1442,10 +1457,12 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     if(words)everything()
   }
   // An event with its card, on the map of its own theme if the link names no other.
-  async function openEvent(key,id){
+  // years limits the timeline around it, zoom brings the map closer.
+  async function openEvent(key,id,years,zoom){
     const row=(await records().catch(()=>null))?.find(r=>r[0]+' '+r[9]===key)
-    if(row)await visit(row,areas.some(a=>a.id===id)?id:row[2]===ART?ART:themeFor(row))
+    if(row)await visit(row,areas.some(a=>a.id===id)?id:row[2]===ART?ART:themeFor(row),years)
     else if(!scope.length)await enter()
+    if(row&&zoom)camera(row[5],row[6],zoom)
   }
   // The theme, years, search and open card for the way back. The map itself is up to src/atlas.js.
   function bookmark(){
@@ -1474,8 +1491,8 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       await wall?.()
     }
   }
-  return {render,bookmark,find,openYears,openEvent,openGallery,openHistorians,offerDays,setMap,playDays:days.open,
+  return {render,bookmark,find,openYears,openDays,openEvent,openGallery,openHistorians,offerDays,setMap,playDays:days.open,
     // The buttons of another map follow, and what this one played ends.
     renewDays(){playable.clear();days.close()},offerStages,limitStages:stages.limit,home,years:span,showRoutes,showRoads,noRoutes:()=>!allRoutes.checked,noRoads:()=>!allRoads.checked,europeRoads:()=>europeRoads.checked,rails:()=>allRails.checked,ice:frost.years,moon,faiths:()=>({protestant:protestants.checked,catholic:catholics.checked}),noSmall:()=>!smallTowns.checked,noSagas,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
-    setYears,only,open(event,id){visible=true;if(event)return openEvent(event,id);if(scope.length){home();filter()}else enter()},close(){stop();halt();gallery?.close();closeOrders();visible=false;awaited=null;stages.close();days.close();offerStages(null);version++;closeCard()}}
+    setYears,only,closeCard,open(...event){visible=true;if(event[0])return openEvent(...event);if(scope.length){home();filter()}else enter()},close(){stop();halt();gallery?.close();closeOrders();visible=false;awaited=null;stages.close();days.close();offerStages(null);version++;closeCard()}}
 }

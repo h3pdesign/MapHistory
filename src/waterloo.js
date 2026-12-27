@@ -791,8 +791,9 @@ export function createBattle(data,battles,choose){
   el.place=()=>({time:t-start,relief:!relief.hidden})
   el.restore=({time,relief:solid})=>{
     seek(time)
-    if(solid===relief.hidden)mode.click()
+    if(solid===relief.hidden&&!mode.disabled)return mode.onclick()
   }
+  el.play=()=>{if(!frame)play.onclick()}
   el.destroy=()=>{
     dropMusic()
     pause()

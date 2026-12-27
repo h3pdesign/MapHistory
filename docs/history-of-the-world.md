@@ -31,6 +31,25 @@ Every theme and region opens with an introduction in English and German: a text 
 
 The texts are in `data/introductions.txt`. After a change, run `python3 scripts/introductions.py`. A new region needs an entry there, and an event that is renamed in the database must be renamed there too. The tests check both.
 
+## Guided stories
+A story (`#story?id=augustus&step=4`) leads through views that exist anyway. `src/storyPlayer.js` draws the bar below the view, `src/stories/` holds the stories. The step moves on by itself after the time it takes to read it. A touch, a key or the wheel in the view pauses it. Whoever opens another section finds a button back to the story. With reduced motion nothing moves on by itself.
+
+A new story needs an entry in `src/stories/index.js` and a file with its steps:
+
+- `name`, `when`, `text`: English and German. Keep the text to three or four short sentences, because a phone shows about 250 characters without scrolling.
+- `to`: the address of any view. `src/stories/stories.test.js` checks that the event, phase, moment, ship, work or city exists.
+- `flat`: the address instead of a 3D city for the apps without Pro. For a battle the 2D map opens by itself.
+- `stay`: the least time in milliseconds, for scenes that play.
+
+Addresses that were added for stories work everywhere:
+
+| Address | Opens |
+|---|---|
+| `#history?area=R&event=KEY&years=-57--47&zoom=2.4` | an event, with the years of the timeline and the zoom of the globe |
+| `#history?area=2&days=ww2:bismarck&moment=3` | ships by day and hour at one moment |
+| `#rome-3d?year=-44&at=12.4738,41.8957` | a city in 3D in one year, looking at one place |
+| `#bismarck-3d?phase=8&play` | a battle from one phase on, playing |
+
 ## City plans
 
 The History globe zooms in to about a metre per pixel across the Roman, Greek and Byzantine world, in large cities of Europe, in New York, Boston, Washington and San Francisco, in Marrakesh, in Sydney, in Beijing, in the cities of the world where most events of the map happened (listed under *Cities where events occur*) and in the lands of the Maya, the Aztecs and the Inca. Close up, every historical map shows ground plans there: ancient **Rome**, **Alexandria**, **Babylon**, **Athens** with Piraeus, **Sparta**, and **Byzantium**, later **Constantinople**, and from their beginnings to today **London**, **Paris**, **Berlin**, **Hamburg** and, since 938, **Beijing**. The Egyptian and Roman sites listed below have plans too. So has **Stonehenge** with its landscape. Buttons under *City plans* open them, sorted by region, and so does the card of such a town or site. A plan shows the state of the last visible year, so walls, forums, baths and churches appear and vanish with the timeline. For a long period it shows a usual year, which stands at the top of the map: 320 for Rome, 200 for Alexandria, 565 for Constantinople, 540 BCE for Babylon, 410 BCE for Athens, 250 for Sparta, 1750 for London, Hamburg and Beijing, 1789 for Paris, 1800 for Berlin. A click on a name tells its years and how certain it is.

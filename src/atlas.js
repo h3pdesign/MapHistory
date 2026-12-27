@@ -295,27 +295,35 @@ export function createAtlas(){
   }
   // here is true if the view starts where the map is, or the centre, scale and direction of another. Otherwise it shows the whole city.
   const openRelief=(city,here)=>withPro(()=>showRelief(city,here))
-  async function showRelief({id},here=false){
-    if(solid?.id===id)return here?undefined:solid.home()
+  // year and at, a longitude and latitude, come from a link.
+  async function showRelief({id,year:asked,at},here=false){
+    if(asked)chronicle.closeCard()
+    const goTo=([from,to])=>{if(asked)chronicle.setYears(Math.max(from,asked-25)||1,Math.min(to,asked))}
+    if(solid?.id===id){
+      goTo(solid.span)
+      return at?solid.look(...at):here?undefined:solid.home()
+    }
     leaving()
     closeRelief(true)
-    const asked=reliefAsked,plan=cities.find(c=>c.id===id),{cityFile,openCity}=await import('./cityView.js'),city=await cityFile(id)
-    if(asked!==reliefAsked||!historical)return
+    const turn=reliefAsked,plan=cities.find(c=>c.id===id),{cityFile,openCity}=await import('./cityView.js'),city=await cityFile(id)
+    if(turn!==reliefAsked||!historical)return
     cancelFlight()
     cancelAnimationFrame(righting)
     hideEntry()
     if(!here){[lon,lat,zoom]=plan.view;turnTo(0)}
     // The timeline goes to a time that the city has in 3D.
     chronicle.limitStages(city.span)
+    goTo(city.span)
     const year=ground.yearOf(plan,chronicle.years())
     const outside=year===null||year<city.span[0]||year>city.span[1]
     // Some cities have a usual year of their own in 3D.
-    if(city.usual!==plan.usual&&(outside||ground.yearOf({...plan,usual:city.usual},chronicle.years())===city.usual))chronicle.setYears(city.usual-25,city.usual)
+    if(!asked&&city.usual!==plan.usual&&(outside||ground.yearOf({...plan,usual:city.usual},chronicle.years())===city.usual))chronicle.setYears(city.usual-25,city.usual)
     else if(outside)chronicle.setYears(...city.span)
-    const from=here===true?{lon,lat,scale:mapScale(),turned}:here||null
+    const from=at?{lon:at[0],lat:at[1],scale:.8,turned:0}:here===true?{lon,lat,scale:mapScale(),turned}:here||null
     solid=openCity({host,id,city,year:ground.yearOf(plan,chronicle.years())??plan.usual,from,
       setYear:year=>chronicle.setYears(Math.max(city.span[0],year-25)||1,year),turned:showTurn,ready:draw})
     solid.plan=plan
+    solid.span=city.span
     host.classList.add('solid')
     link('#'+id+'-3d')
     draw()
@@ -1905,7 +1913,7 @@ export function createAtlas(){
     place,
     get visible(){return el.open},
     close:()=>el.close(),
-    openExpedition,openRelief,async openYears(...args){await chronicle.openYears(...args);return regionChart()},find:words=>chronicle.find(words),openGallery:(...args)=>chronicle.openGallery(...args),openHistorians:start=>chronicle.openHistorians(start),
+    openExpedition,openRelief,async openYears(...args){await chronicle.openYears(...args);return regionChart()},async openDays(...args){await chronicle.openDays(...args);return regionChart()},find:words=>chronicle.find(words),openGallery:(...args)=>chronicle.openGallery(...args),openHistorians:start=>chronicle.openHistorians(start),
     // surprise: begin with a journey at random, unless the view is already open.
     async open(historyMode=false,surprise=false,event){
       surprise&&=!el.open||historical
