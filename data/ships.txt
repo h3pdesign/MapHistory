@@ -285,7 +285,7 @@ fate Broken up in 1769 | 1769 abgewrackt
 en George Anson sailed round the world in the Centurion from 1740 to 1744. Scurvy and storms killed most of the men who had left with his squadron. Off the Philippines he took the treasure ship from Acapulco with more than a million pieces of eight.
 de George Anson umsegelte mit der Centurion von 1740 bis 1744 die Erde. Skorbut und Stürme töteten die meisten Männer seines Geschwaders. Vor den Philippinen nahm er das Schatzschiff aus Acapulco mit mehr als einer Million Silberpesos.
 
-= gavriil | small | russia
+= stgabriel | small | russia
 built 1728 | Lower Kamchatka | Untere Kamtschatka
 rig Mainmast with square sails, small mizzen | Großmast mit Rahsegeln, kleiner Besan
 crew 44 | 44

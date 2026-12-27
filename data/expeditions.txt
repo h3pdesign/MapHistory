@@ -7645,7 +7645,7 @@ verendrye|1731|1731–1743|river|Pierre de La Vérendrye · Louis-Joseph de La V
 -101.3 47.4
 -98.3 49.97 Fort La Reine|1743-07-02|The Western Sea was not found, but the prairies are on the map.|Das Westmeer ist nicht gefunden, aber die Prärie steht auf der Karte.
 
-chelyuskin|1741|1741–1742|polar|Semyon Chelyuskin|By sledge to the northern tip of Asia|Mit dem Schlitten zur Nordspitze Asiens|https://mmflota.ru/index.php/news/280-let-tomu-nazad-semen-chelyuskin-dostig-severnoj-okonechnosti-evrazii-i-rossii
+chelyuskin|1741|1741–1742|land|Semyon Chelyuskin|By sledge to the northern tip of Asia|Mit dem Schlitten zur Nordspitze Asiens|https://mmflota.ru/index.php/news/280-let-tomu-nazad-semen-chelyuskin-dostig-severnoj-okonechnosti-evrazii-i-rossii
 87.96 65.8 Turukhansk~Turuchansk|1741-12-05|He leaves with three men and dog sledges in the polar night.|Er bricht in der Polarnacht mit drei Männern und Hundeschlitten auf.
 90 69.4
 97 71

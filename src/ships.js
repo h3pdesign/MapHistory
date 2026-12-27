@@ -81,7 +81,7 @@ export const vessels={
   strug:['Russian river boat','Russisches Flussboot',boat({sail:'#e8dcc0',mast:1,colour:'#8d6236',band:'#5f3f20',crew:6})],
   frederik:['Holstein ship on the Volga','Holsteinisches Schiff auf der Wolga',boat({sail:'#efe3c6',mast:2,colour:'#94652f',band:'#2b4b9b',crew:6})],
   lineship:['HMS Centurion','HMS Centurion',full({build:'galleon',hull:edges.twodecker,colour:'#b07a35',bands:[[2,5,'#23211f'],[13,2,'#23211f'],[27,4,'#23211f']],ports:[{down:10,n:10,size:4.2},{down:19,n:11,size:5}],sign:flags.navy,clear:16,tall:-2})],
-  gavriil:['St Gabriel','St. Gabriel',small('#8a5a30',[{x:92,top:14,wide:62,square:2},{x:144,top:46,wide:34,lateen:true}],flags.russia,{jibs:1})],
+  stgabriel:['St Gabriel','St. Gabriel',small('#8a5a30',[{x:92,top:14,wide:62,square:2},{x:144,top:46,wide:34,lateen:true}],flags.russia,{jibs:1})],
   packet:['St Peter','St. Peter',twoMasts({colour:'#8a5a30',bands:[[2,5,'#23211f']],sign:flags.russia})],
   endeavour:['HMS Endeavour','HMS Endeavour',britishShip('endeavour')],
   resolution:['HMS Resolution','HMS Resolution',britishShip('resolution')],
@@ -214,7 +214,7 @@ const lists={
   andree:'ornen',alcock:'vimy',n25:'wal',norge:'norge',lindbergh:'spirit','wilkins-arctic':'lockheed',italia:'italia','wilkins-antarctic':'lockheed',southerncross:'fokker',byrd:'ford',zeppelin:'zeppelin','l59-africa':'l59','lz126-atlantic':'lz126','graf-america':'zeppelin','graf-orient':'zeppelin','graf-brazil':'zeppelin','graf-arctic':'zeppelin',hindenburg:'hindenburg',johnson:'jason',beinhorn:'klemm steamer@5 klemm@6',ellsworth:'polarstar',earhart:'electra',breitling:'orbiter',gagarin:'vostok',
   scylax:'trireme',hyecho:'sewn',masudi:'dhow',zhoudaguan:'junk',marignolli:'round junk@7 dhow@10 round@12',eanes:'caravel',choebu:'junk',pinzon:'caravel',cortereal:'caravel',abreu:'nau junk@4',leo:'round',solis:'caravel',grijalva:'caravel',cabezadevaca:'carrack',seydi:'dhow',tensho:'nau',davis:'englishship',cavendish:'englishship',raleigh:'englishship river=rowboat',
   janszoon:'duyfken',paez:'dhow',munk:'englishship',pelsaert:'indiaman rowboat@2 dutchship@3',xuxiake:'junk',moskvitin:'strug',vries:'dutchship',raposo:'dugout',
-  'bering-1728':'gavriil river=strug',verendrye:'birch',wallis:'oldship',pike:'rowboat',fraser:'birch',mamiya:'rowboat',manjiro:'whaler',huc:'junk',mcclintock:'sailsteamer',mouhot:'ship river=dugout','stanley-1871':'dhow river=dugout',meyer:'dhow',marchand:'dugout',kawaguchi:'steamer',stefansson:'karluk',rosssmith:'vimy',worldflight:'cruiser1924',leahy:'schooner -@4 river=rowboat',triton:'triton',malama:'hokulea',
+  'bering-1728':'stgabriel river=strug',verendrye:'birch',wallis:'oldship',pike:'rowboat',fraser:'birch',mamiya:'rowboat',manjiro:'whaler',huc:'junk',mcclintock:'sailsteamer',mouhot:'ship river=dugout','stanley-1871':'dhow river=dugout',meyer:'dhow',marchand:'dugout',kawaguchi:'steamer',stefansson:'karluk',rosssmith:'vimy',worldflight:'cruiser1924',leahy:'schooner -@4 river=rowboat',triton:'triton',malama:'hokulea',
   'st-roch':'stroch','kon-tiki':'kontiki',bombard:'heretique',nautilus:'nautilus',trieste:'trieste',murphy:'steamer',chichester:'gypsymoth',knoxjohnston:'suhaili',ra:'ra',hokulea:'hokulea',chojnowska:'mazurek',brendan:'brendan',tigris:'tigris',transglobe:'bowring river=whaleboat rowboat@12 bowring@14',mosaic:'polarstern ice=polarstern'
 }
 

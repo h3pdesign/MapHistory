@@ -322,7 +322,7 @@ koch | Koch, a Russian ship for the ice | Kotsche, ein russisches Schiff für da
 strug | Strug, a Russian river boat | Strug, ein russisches Flussboot
 frederik | Flat-bottomed ship with sails and oars | Flachbodenschiff mit Segeln und Riemen
 lineship | Fourth-rate ship of the line, 60 guns | Linienschiff vierten Ranges, 60 Kanonen
-gavriil | Small decked sailing ship | Kleines gedecktes Segelschiff
+stgabriel | Small decked sailing ship | Kleines gedecktes Segelschiff
 packet | Brig, called a packet boat, 14 guns | Brigg, Paketboot genannt, 14 Kanonen
 endeavour | Bark, a former Whitby collier | Bark, ein früheres Kohlenschiff aus Whitby
 victory-1795 |  |  | 1778 | victory | 30x32pdr lower;30x24pdr middle;32x12pdr upper;12x12pdr ends
