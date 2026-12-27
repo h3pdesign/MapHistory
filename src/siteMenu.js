@@ -1,6 +1,7 @@
 // The menu "More" of the header: the sections of the site in four groups. What stands in the header at every width (History, Expeditions, Battles, Models) is left out. src/sections.js loads it at the first tap.
 import {Award,Search,Anchor,BookOpen,Atom,Building2,CalendarDays,Castle,Church,Cog,Columns3,Container,Crown,FlaskConical,Globe,Landmark,Lightbulb,Map as MapIcon,Microscope,Moon,Mountain,Music,Network,Palette,PawPrint,Pickaxe,Plane,Ruler,Scale,Shield,Ship,Signpost,Swords,createElement} from 'lucide'
 import {language,onLanguage} from './i18n.js'
+import {lookDots} from './looks.js'
 import {links} from './links.js'
 import {museums} from './museums.js'
 
@@ -27,10 +28,12 @@ export function siteMenu(bar){
   const box=document.createElement('div')
   box.className='siteMenu'
   box.popover='auto'
+  const dots=lookDots()
   onLanguage(()=>{
     box.setAttribute('role','group')
     box.setAttribute('aria-label',t('All sections','Alle Bereiche'))
     box.innerHTML=`<a class="seek" href="${links.start}?search">${createElement(Search).outerHTML}${t('Search everything','Alles durchsuchen')}</a>`+groups.map(([name,rows])=>`<div><h2>${t(...name)}</h2><ul>${rows.map(([icon,to,names])=>`<li><a href="${to}">${createElement(icon).outerHTML}${t(...names)}</a></li>`).join('')}</ul></div>`).join('')
+    box.querySelector('.seek').after(dots)
   })
   box.addEventListener('click',e=>{if(e.target.closest('a'))box.hidePopover()})
   // The arrow keys walk through the links.

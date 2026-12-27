@@ -93,7 +93,7 @@
 .orderPage figcaption{margin-top:11px;font-size:13px;line-height:1.5}
 .orderPage figcaption small{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
 .orderPage .personText .kicker{color:var(--clear)}
-.orderPage .personText dl{background:light-dark(#f3f6f4,#243230)}
+.orderPage .personText dl{background:var(--soft)}
 .orderPage .personText dt{padding-top:4px}
 .orderPage .personText dd{padding-top:4px}
 :is(#atlas,#rulers) .orderPage .personLinks :is(a,button){background:var(--surface)}

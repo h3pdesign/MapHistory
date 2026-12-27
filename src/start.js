@@ -1,5 +1,6 @@
 import {createElement,ArrowRight,Coffee,HandHeart,Heart,Search,Wallet} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
+import {lookCards} from './looks.js'
 import {musicButton} from './musicSwitch.js'
 import {battles,yearText} from './battles/index.js'
 import './battles/tones.js'
@@ -133,10 +134,12 @@ export function createStart(go){
     </div></div>
     <div class="wrap sectionCards"></div>
     ${donations.length||touchApp?'<section class="wrap support"></section>':''}
+    <section class="wrap support looks"></section>
     <footer class="wrap"></footer></div>`
   document.body.append(el)
   musicButton(el.querySelector('header'))
   languageButton(el.querySelector('header'))
+  lookCards(el.querySelector('.looks'))
   const q=s=>el.querySelector(s),input=q('input')
   const year=y=>number(Math.abs(y)).replace(/[.,]/g,'')+(y<0?t(' BCE',' v. Chr.'):t(' CE',' n. Chr.'))
   const still=matchMedia('(prefers-reduced-motion: reduce)')
