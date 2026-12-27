@@ -20,7 +20,7 @@ import {museums} from './museums.js'
 import {stories} from './stories/index.js'
 import {castles3d} from './castles/index.js'
 import {startOrders} from './startOrders.js'
-import {startHistorians} from './startHistorians.js'
+import {startBusts,startHistorians} from './startHistorians.js'
 import {startRaids} from './startRaids.js'
 import {startWars} from './startWars.js'
 import {startScience} from './startScience.js'
@@ -32,7 +32,7 @@ import {startSeaBattles} from './startSeaBattles.js'
 import {startShipDetails} from './startShipDetails.js'
 import {ring} from './raidsScale.js'
 import {startSearch} from './startSearch.js'
-import {startLineages} from './startLineages.js'
+import {startFace,startLineages} from './startLineages.js'
 import {startToday} from './startToday.js'
 import {engines as machines} from './engines/list.js'
 import {runEngines} from './startEngines.js'
@@ -273,7 +273,7 @@ export function createStart(go){
     const historians=`<section class="wide monks historians"><div class="head"><div>${title({name:t('Greek and Roman historians','Griechische und römische Historiker'),to:links.rulers+'?wing=historians'})}
         <p>${t('49 writers from Hecataeus to Procopius: their lives and works, the journeys they made, and what they say about the events on the map.','49 Autoren von Hekataios bis Prokop: ihr Leben und ihre Werke, ihre Reisen und was sie über die Ereignisse auf der Karte sagen.')}</p></div>
         <nav aria-label="${t('Historians','Historiker')}">${[['journeys','Journeys','Reisen'],['references','Passages','Textstellen'],['time','Timeline','Zeitleiste']].map(([id,en,de])=>`<a href="${historian(id)}">${t(en,de)}</a>`).join('')}<a href="${links.historians}">${t('On the map','Auf der Karte')}</a></nav></div>
-      <ol>${startHistorians.map(([id,en,de,years,jahre])=>`<li><a href="${historian(id)}"><img src="./art/people/${id}.webp" alt="" loading="lazy"><strong>${t(en,de)}</strong><small>${t(years,jahre)}</small></a></li>`).join('')}</ol></section>`
+      <ol>${startHistorians.map(([id,en,de,years,jahre])=>`<li><a href="${historian(id)}"><img${startBusts.includes(id)?` class="cutOut" src="./lineages/cut/historians/${id}.webp"`:` src="./art/people/${id}.webp"`} alt="" loading="lazy"><strong>${t(en,de)}</strong><small>${t(years,jahre)}</small></a></li>`).join('')}</ol></section>`
     const warCard=([to,image,years,...name])=>`<li><a href="${to}"><img src="./${image}" alt="" loading="lazy"><strong>${t(...name)}</strong><small>${years}</small></a></li>`
     const worldwars=`<section class="feature worldwars"><a class="cover" href="${links.worldwars}">${picture('worldwars')}<span>${t('Europe in September 1916 and November 1942','Europa im September 1916 und im November 1942')}</span></a>
       <div class="about">${title({name:t('The World Wars','Die Weltkriege'),to:links.worldwars})}
@@ -290,12 +290,14 @@ export function createStart(go){
         <p>${t('The great raids of 1940 to 1945 on the map, and how much of each city lay in ruins at the end.','Die großen Angriffe von 1940 bis 1945 auf der Karte, und wie viel von jeder Stadt am Ende in Trümmern lag.')}</p>
         <a class="all" href="${links.raids}">${t('Open the map','Karte öffnen')}</a><nav aria-label="${t('More on the bombing war','Mehr zum Bombenkrieg')}"><a href="${raid('cities')}">${t('All cities','Alle Städte')}</a><a href="${raid('months')}">${t('Month by month','Monat für Monat')}</a><a href="${raid('raids')}">${t('Great raids','Große Angriffe')}</a><a href="${raid('aircraft')}">${t('Aircraft in 3D','Flugzeuge in 3D')}</a></nav></div>
       <ul aria-label="${t('Cities','Städte')}">${startRaids.map(([en,de,share,exact])=>`<li><a href="${raid(de)}">${ring(share,exact)}<strong>${t(en,de)}</strong></a></li>`).join('')}</ul></section>`
-    const ruled=startLineages.map(({area,file,name,text,views,people})=>{
+    const ruled=startLineages.map(lineage=>{
+      const {area,name,text,views,people}=lineage
       const to=id=>`${links.history}?area=${area}&lineage=${id}`
+      const face=key=>{const [file,cut]=startFace(lineage,key);return `<img${cut?' class="cutOut"':''} src="./lineages/${file}.webp" alt="" loading="lazy">`}
       return `<section class="wide monks rulers"><div class="head"><div>${title({name:t(...name),to:links.rulers+(area==='R'?'':'?wing=shoguns')})}
         <p>${t(...text)}</p></div>
         <nav aria-label="${t(...name)}">${views.map(([id,en,de])=>`<a href="${to(id)}">${t(en,de)}</a>`).join('')}<a href="${links.history}?area=${area}">${t('On the map','Auf der Karte')}</a></nav></div>
-      <ol>${people.map(([key,en,de,when,wann])=>`<li><a href="${to(key)}"><img src="./lineages/${file}/${key}-s.webp" alt="" loading="lazy"><strong>${t(en,de||en)}</strong><small>${t(when,wann||when)}</small></a></li>`).join('')}</ol></section>`
+      <ol>${people.map(([key,en,de,when,wann])=>`<li><a href="${to(key)}">${face(key)}<strong>${t(en,de||en)}</strong><small>${t(when,wann||when)}</small></a></li>`).join('')}</ol></section>`
     })
     // Sections of one subject share a place, each under a tab of its own: [name, colour, section]. Pictures behind a closed tab are not loaded.
     const tabbed=(id,name,all)=>{

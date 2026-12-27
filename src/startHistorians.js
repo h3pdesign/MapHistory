@@ -1,3 +1,5 @@
+// Busts and statues, shown without their background from public/lineages/cut/historians (scripts/lineage_cut.py).
+export const startBusts=['herodotus','thucydides','xenophon','polybius','caesar','plutarch','ammianus']
 // Greek and Roman historians on the start page: key, English and German name, dates. The test compares them with public/historians.
 export const startHistorians=[
   ['herodotus','Herodotus','Herodot','c. 484–425 BCE','um 484–425 v. Chr.'],['thucydides','Thucydides','Thukydides','c. 460–400 BCE','um 460–400 v. Chr.'],['xenophon','Xenophon','Xenophon','c. 430–354 BCE','um 430–354 v. Chr.'],
